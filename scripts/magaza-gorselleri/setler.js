@@ -454,7 +454,12 @@ const SETLER = {
                 iddialar: ['cihazlar', 'tv', 'tablet', 'cihaz-agi'],
             }),
             // Play telefon galerisi en fazla 8 kare: gerisi uretilir, yuklenmez.
-            kare('09-gizlilik', ORTAK.gizlilik, { magazaDisi: true }),
+            // "Ücretsiz" yasagi yalniz App Store'da (Apple 2.3.7); Play'de serbest.
+            kare(
+                '09-gizlilik',
+                { ...ORTAK.gizlilik, maddeler: [{ ikon: 'hediye', metin: 'Ücretsiz ve reklamsız' }, ...ORTAK.gizlilik.maddeler.slice(1)] },
+                { magazaDisi: true }
+            ),
 
             kare('10-vakit-sesi', {
                 baslik: 'Vakit girince\nkendi sesiniz',

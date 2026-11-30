@@ -322,16 +322,23 @@ describe('magaza pazarlama gorselleri — diller (metinler/<dil>.json)', () => {
 });
 
 describe('magaza pazarlama gorselleri — fiyat sozu (Apple 2.3.7)', () => {
-    // App Store ekran goruntusunde "ucretsiz/free" olmaz; 0.72.1 alt baslik yuzunden reddedildi.
+    // Yalniz App Store: ekran goruntusunde "ucretsiz/free" olmaz (0.72.1 alt baslik yuzunden reddedildi).
+    // Play'de bu soz gorselde serbesttir; Play setleri bilincli olarak denetlenmez.
     const { FIYAT } = require(path.join(KOK, 'scripts/app-store-kayit-denetle'));
-    it('Turkce kaynak ve butun gorsel cevirileri fiyat sozu icermez', () => {
-        const kaynak = fs.readFileSync(path.join(KOK, 'scripts/magaza-gorselleri/setler.js'), 'utf8');
-        expect(FIYAT.test(kaynak.replace(/\/\/.*$|\/\*[\s\S]*?\*\//gm, ''))).toBe(false);
+    it('App Store gorsel metinleri ve cevirileri fiyat sozu icermez', () => {
         const klasor = path.join(KOK, 'scripts/magaza-gorselleri/metinler');
-        for (const f of fs.readdirSync(klasor)) {
-            const degerler = Object.values(JSON.parse(fs.readFileSync(path.join(klasor, f), 'utf8'))) as string[];
-            expect({ f, fiyat: degerler.filter((v) => FIYAT.test(v)) }).toEqual({ f, fiyat: [] });
-        }
+        const ceviriler = fs.readdirSync(klasor).map((f) => JSON.parse(fs.readFileSync(path.join(klasor, f), 'utf8')) as Record<string, string>);
+        for (const [ad, s] of setler.filter(([, x]) => x.magaza === 'appstore'))
+            for (const k of s.kareler)
+                for (const m of metinleri(k)) {
+                    const hali = [m, ...ceviriler.map((c) => c[m]).filter(Boolean)];
+                    expect({ set: ad, kare: k.ad, fiyat: hali.filter((v) => FIYAT.test(v)) }).toEqual({ set: ad, kare: k.ad, fiyat: [] });
+                }
+    });
+
+    it('Play gizlilik karesi "ucretsiz" maddesini korur', () => {
+        const k = SETLER['play-telefon'].kareler.find((x: Kare) => x.ad === '09-gizlilik');
+        expect(k.maddeler[0].metin).toBe('Ücretsiz ve reklamsız');
     });
 });
 
