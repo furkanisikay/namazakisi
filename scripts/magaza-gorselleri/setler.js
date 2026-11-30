@@ -168,7 +168,7 @@ const ORTAK = {
         vakit: 1,
         yerlesim: 'liste',
         maddeler: [
-            { ikon: 'hediye', metin: 'Ücretsiz ve reklamsız' },
+            { ikon: 'reklamYok', metin: 'Reklam gösterilmez' },
             { ikon: 'kilit', metin: 'Hesap açmanız gerekmez' },
             { ikon: 'bulutYok', metin: 'Vakitler internetsiz hesaplanır' },
             { ikon: 'kod', metin: 'Açık kaynak, GPLv3' },

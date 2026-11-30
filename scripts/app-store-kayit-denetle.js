@@ -16,6 +16,12 @@ const AD = 'Namaz Akışı';
 /** Apple karakter sayar (kod noktası). */
 const uzunluk = (s) => [...s].length;
 
+/**
+ * Apple 2.3.7: ad, alt baslik ve anahtar kelimede fiyat sozu ("ucretsiz", "free") olmaz; aciklamada
+ * olabilir (0.72.1 bu yuzden reddedildi). Kaydi olan dillerdeki karsiliklar; "ad-free" fiyat degildir.
+ */
+const FIYAT = /(?<![-\w])free\b|ücretsiz|gratis|gratuit|grátis|kostenlos|percuma|za darmo|darmow|besplat|бесплат|безкошт|δωρεάν|免费|無料|무료|miễn phí|ฟรี|مجان|مفت|חינם|ফ্রি|मुफ़्त|मुफ्त|मोफत|ಉಚಿತ|ఉచిత|இலவச|സൗജന്യ|મફત/i;
+
 function kayitOku(dil) {
     const dosya = path.join(KLASOR, dil + '.json');
     if (!fs.existsSync(dosya)) return { hata: ['dosya yok: ' + path.relative(process.cwd(), dosya)] };
@@ -42,6 +48,8 @@ function kayitDenetle(kayit) {
     if (typeof kayit.name === 'string' && !kayit.name.startsWith(AD)) hatalar.push('ad "' + AD + '" ile başlamalı');
     if (typeof kayit.description === 'string' && !kayit.description.includes(DEPO)) hatalar.push('açıklamada depo bağlantısı yok');
     if (typeof kayit.keywords === 'string' && /\s,|,\s|\n/.test(kayit.keywords)) hatalar.push('anahtar kelimelerde virgül çevresinde boşluk var');
+    for (const alan of ['name', 'subtitle', 'keywords'])
+        if (typeof kayit[alan] === 'string' && FIYAT.test(kayit[alan])) hatalar.push(alan + ' fiyat sozu iceriyor (Apple 2.3.7)');
     const hepsi = Object.values(kayit).filter((v) => typeof v === 'string').join('\n');
     if (/[—]/.test(hepsi)) hatalar.push('uzun çizgi (—) kullanılmış');
     return hatalar;
@@ -73,4 +81,4 @@ if (require.main === module) {
     process.exit(hataVar ? 1 : 0);
 }
 
-module.exports = { KLASOR, kayitOku, kayitDenetle, hepsiniDenetle, uzunluk };
+module.exports = { KLASOR, FIYAT, kayitOku, kayitDenetle, hepsiniDenetle, uzunluk };

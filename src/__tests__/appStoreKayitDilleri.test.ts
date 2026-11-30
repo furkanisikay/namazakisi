@@ -7,9 +7,10 @@ const { ASC_DILLERI, BIRINCIL_YEREL } = require('../../scripts/app-store-dilleri
   ASC_DILLERI: Record<string, string[]>;
   BIRINCIL_YEREL: string;
 };
-const { hepsiniDenetle, kayitDenetle } = require('../../scripts/app-store-kayit-denetle.js') as {
+const { hepsiniDenetle, kayitDenetle, FIYAT } = require('../../scripts/app-store-kayit-denetle.js') as {
   hepsiniDenetle: (diller: string[]) => Record<string, string[]>;
   kayitDenetle: (kayit: Record<string, unknown>) => string[];
+  FIYAT: RegExp;
 };
 const fs = require('fs') as typeof import('fs');
 const path = require('path') as typeof import('path');
@@ -48,5 +49,17 @@ describe('App Store mağaza kaydı dilleri', () => {
     expect(hatalar.some((h) => h.startsWith('name'))).toBe(true);
     expect(hatalar).toContain('açıklamada depo bağlantısı yok');
     expect(hatalar).toContain('anahtar kelimelerde virgül çevresinde boşluk var');
+  });
+
+  // Apple 2.3.7: 0.72.1 alt başlıktaki "Ücretsiz" yüzünden reddedildi. Açıklamada serbest.
+  test('Türkçe ad, alt başlık ve anahtar kelimede fiyat sözü yok', () => {
+    const md = fs.readFileSync(path.join(KOK, 'docs/app-store/magaza-metinleri.md'), 'utf8');
+    for (const alan of ['ad', 'alt başlık', 'anahtar kelimeler']) {
+      const m = md.match(new RegExp('#### App Store — ' + alan + '\\n\\n```\\n([^`]+)```'));
+      expect(m).not.toBeNull();
+      expect({ alan, fiyat: FIYAT.test(m![1]) }).toEqual({ alan, fiyat: false });
+    }
+    expect(kayitDenetle({ subtitle: 'Free, ad-free adhan times' })).toContain('subtitle fiyat sozu iceriyor (Apple 2.3.7)');
+    expect(FIYAT.test('Ad-free adhan times & qibla')).toBe(false);
   });
 });

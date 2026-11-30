@@ -32,7 +32,7 @@ Namaz Akışı: Namaz Vakti
 #### App Store — alt başlık
 
 ```
-Ücretsiz, reklamsız ezan vakti
+Reklamsız ezan vakti ve kıble
 ```
 
 #### App Store — anahtar kelimeler
@@ -46,7 +46,7 @@ kıble,kaza,imsak,iftar,sahur,oruç,hatırlatma,alarm,internetsiz,diyanet,tesbih
 #### App Store — promosyon metni
 
 ```
-Vakti kaçırmamanız için hatırlatır, vakit daraldıkça ısrarlı olur. Ücretsiz, reklamsız, internetsiz ve 78 dilde. Verileriniz telefonunuzda kalır.
+Vakti kaçırmamanız için hatırlatır, vakit daraldıkça ısrarlı olur. Reklamsız, internetsiz ve 78 dilde. Verileriniz telefonunuzda kalır.
 ```
 
 #### App Store — açıklama
