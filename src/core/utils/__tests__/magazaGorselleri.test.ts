@@ -321,6 +321,20 @@ describe('magaza pazarlama gorselleri — diller (metinler/<dil>.json)', () => {
     });
 });
 
+describe('magaza pazarlama gorselleri — fiyat sozu (Apple 2.3.7)', () => {
+    // App Store ekran goruntusunde "ucretsiz/free" olmaz; 0.72.1 alt baslik yuzunden reddedildi.
+    const { FIYAT } = require(path.join(KOK, 'scripts/app-store-kayit-denetle'));
+    it('Turkce kaynak ve butun gorsel cevirileri fiyat sozu icermez', () => {
+        const kaynak = fs.readFileSync(path.join(KOK, 'scripts/magaza-gorselleri/setler.js'), 'utf8');
+        expect(FIYAT.test(kaynak.replace(/\/\/.*$|\/\*[\s\S]*?\*\//gm, ''))).toBe(false);
+        const klasor = path.join(KOK, 'scripts/magaza-gorselleri/metinler');
+        for (const f of fs.readdirSync(klasor)) {
+            const degerler = Object.values(JSON.parse(fs.readFileSync(path.join(klasor, f), 'utf8'))) as string[];
+            expect({ f, fiyat: degerler.filter((v) => FIYAT.test(v)) }).toEqual({ f, fiyat: [] });
+        }
+    });
+});
+
 describe('magaza pazarlama gorselleri — ham kare secimi', () => {
     const sahtePng = (dosya: string, gen: number, yuk: number) => {
         fs.mkdirSync(path.dirname(dosya), { recursive: true });
