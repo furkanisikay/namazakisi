@@ -1,5 +1,8 @@
 # CLAUDE.md — Namaz Akışı
 
+Depo türü: herkese açık
+Takip sayfası: kuruluşun proje listesinde (Softivation/furkan-dusunce, PROJELER.md)
+
 > Proje kuralları, komutlar, mimari ve genel tuzaklar **[AGENTS.md](./AGENTS.md)**'dedir — tek doğru kaynak. Alan bilgisi `docs/ajan/` altındadır; AGENTS.md sonundaki konu dizininden dokunduğun alanın belgesini işe başlamadan oku.
 
 @AGENTS.md
