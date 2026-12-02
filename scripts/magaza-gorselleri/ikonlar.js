@@ -10,6 +10,8 @@ const YOL = {
     titresim:
         '<rect x="8" y="4" width="8" height="16" rx="2"/><path d="M4 8v8M2 10v4M20 8v8M22 10v4"/>',
     hediye: '<path d="M4 11h16v9H4z"/><path d="M3 7h18v4H3zM12 7v13"/><path d="M12 7c-2-3-5-3-5-1s3 1 5 1c2 0 5 1 5-1s-3-2-5 1z"/>',
+    // Reklam bandi (kenarli dikdortgen + 'AD' yerine iki cizgi), ustu cizili: "reklam gosterilmez".
+    reklamYok: '<rect x="3.5" y="6.5" width="17" height="11" rx="2"/><path d="M7.5 10.5h6M7.5 13.5h4"/><path d="M4 4l16 16"/>',
     kilit: '<rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/>',
     bulutYok:
         '<path d="M7 18h10a4 4 0 0 0 .7-7.94A6 6 0 0 0 6.2 9.6 4.2 4.2 0 0 0 7 18z"/><path d="M4 4l16 16"/>',

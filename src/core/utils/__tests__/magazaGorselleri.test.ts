@@ -231,7 +231,9 @@ function baslikSigarMi(setListesi: [string, Set][]) {
             expect({ set: ad, kare: k.ad, satir: satirlar.length <= 2 }).toEqual({ set: ad, kare: k.ad, satir: true });
             // Saat karelerinde baslik kendiliginden kirilir: toplam iki satira sigmali.
             const sinir = s.yon === 'kare' ? 2 : 1;
-            for (const sat of satirlar) {
+            // Yatay sablon basligi TEK satira birlestirir (sablon.js > yatay): butunu sigmali.
+            const olculen = s.yon === 'yatay' ? [satirlar.join(' ')] : satirlar;
+            for (const sat of olculen) {
                 const oran = metinGenisligi(sat, o.baslikPx) / o.baslikGen;
                 expect({ set: ad, kare: k.ad, sat, sigar: oran <= sinir }).toEqual({ set: ad, kare: k.ad, sat, sigar: true });
             }
@@ -244,7 +246,10 @@ function altSatirSigarMi(setListesi: [string, Set][]) {
         for (const k of s.kareler) {
             if (!k.alt) continue;
             expect(o.altSatir).toBeGreaterThan(0);
-            const satir = Math.ceil(metinGenisligi(k.alt, o.altPx, false) / o.altGen);
+            // Yatay alt satir tek satirdir ve tahmin orada gercek cizimden ~%8 dar cikar
+            // (Ingilizce iPad karelerinde yasandi): yataya pay birak.
+            const pay = s.yon === 'yatay' ? 0.92 : 1;
+            const satir = Math.ceil(metinGenisligi(k.alt, o.altPx, false) / (o.altGen * pay));
             expect({ set: ad, kare: k.ad, satir: satir <= o.altSatir }).toEqual({ set: ad, kare: k.ad, satir: true });
         }
     }
@@ -313,6 +318,27 @@ describe('magaza pazarlama gorselleri — diller (metinler/<dil>.json)', () => {
                 expect(html).toContain(`lang="${d}"`);
                 expect({ kare: k.ad, turkce: /[ğışĞİŞ]/.test(html.replace(/Namaz Akışı/g, '')) }).toEqual({ kare: k.ad, turkce: false });
             }
+    });
+});
+
+describe('magaza pazarlama gorselleri — fiyat sozu (Apple 2.3.7)', () => {
+    // Yalniz App Store: ekran goruntusunde "ucretsiz/free" olmaz (0.72.1 alt baslik yuzunden reddedildi).
+    // Play'de bu soz gorselde serbesttir; Play setleri bilincli olarak denetlenmez.
+    const { FIYAT } = require(path.join(KOK, 'scripts/app-store-kayit-denetle'));
+    it('App Store gorsel metinleri ve cevirileri fiyat sozu icermez', () => {
+        const klasor = path.join(KOK, 'scripts/magaza-gorselleri/metinler');
+        const ceviriler = fs.readdirSync(klasor).map((f) => JSON.parse(fs.readFileSync(path.join(klasor, f), 'utf8')) as Record<string, string>);
+        for (const [ad, s] of setler.filter(([, x]) => x.magaza === 'appstore'))
+            for (const k of s.kareler)
+                for (const m of metinleri(k)) {
+                    const hali = [m, ...ceviriler.map((c) => c[m]).filter(Boolean)];
+                    expect({ set: ad, kare: k.ad, fiyat: hali.filter((v) => FIYAT.test(v)) }).toEqual({ set: ad, kare: k.ad, fiyat: [] });
+                }
+    });
+
+    it('Play gizlilik karesi "ucretsiz" maddesini korur', () => {
+        const k = SETLER['play-telefon'].kareler.find((x: Kare) => x.ad === '09-gizlilik');
+        expect(k.maddeler[0].metin).toBe('Ücretsiz ve reklamsız');
     });
 });
 
