@@ -89,7 +89,8 @@ it('hata ekranı (ErrorBoundary) İngilizce', () => {
       </ErrorBoundary>,
     );
     expect(e.getByText('Something went wrong')).toBeTruthy();
-    expect(turkceKalanlar(e.toJSON() as never, YASAKLI)).toEqual([]);
+    // Yığın izi dosya yolu taşır (veri); depo klasörünün adı ("NamazAkisi-…") yasaklı sözcüğe takılmasın.
+    expect(turkceKalanlar(e.toJSON() as never, YASAKLI).filter((m) => !/^\s*at /m.test(m))).toEqual([]);
   } finally {
     sus.mockRestore();
   }
