@@ -96,7 +96,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
         tarih: '2026-11-07',
         baslik: 'Hatırlatma sesini siz seçin',
         aciklama:
-            'Namaz Muhafızı adımları ve vakit bildirimleri için uygulamanın seslerinden birini seçebilir ya da kendi ses dosyanızı ekleyebilirsiniz.',
+            '"Vakit çıkmadan" hatırlatmaları ve vakit bildirimleri için uygulamanın seslerinden birini seçebilir ya da kendi ses dosyanızı ekleyebilirsiniz.',
         detayAciklama:
             'Bir hatırlatma adımının ayarlarında ya da Hatırlatmalar > Vakit girince sayfasında ses satırına dokunduğunuzda liste açılır: uygulamanın sesi, dört yeni ses ve eklediğiniz dosyalar. Her sesi seçmeden önce dinleyebilirsiniz. "Kendi dosyanızdan seçin" ile telefonunuzdaki bir ses dosyasını, örneğin bir ezan kaydını ekleyebilirsiniz; bildirim sesi en çok 30 saniye çaldığı için daha uzun bir dosyanın ilk 30 saniyesi kullanılır. Eklediğiniz sesleri listeden silebilirsiniz.',
         ikon: 'music',
@@ -2030,17 +2030,17 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
     {
         id: 'uygulama-dili',
         platformlar: ['android', 'ios'],
-        surum: '0.71.0',
-        tarih: '2026-10-24',
-        baslik: 'Uygulamayı İngilizce de kullanabilirsiniz',
-        aciklama: 'Ayarlar › Dil bölümünden İngilizceyi seçebilirsiniz. Bildirimler, sesli okuma ve widget da seçtiğiniz dilde olur.',
+        surum: '0.72.0',
+        tarih: '2026-11-07',
+        baslik: 'Uygulama 78 dilde',
+        aciklama: 'Ayarlar › Dil bölümünden 78 dilden birini seçebilirsiniz. Bildirimler, sesli okuma ve widget da seçtiğiniz dilde olur.',
         detayAciklama:
-            'Telefonunuzun dili İngilizceyse uygulama kendiliğinden İngilizce açılır. "Cihazın dili" ya da Türkçe seçeneğiyle istediğiniz zaman değiştirebilirsiniz.',
+            'Telefonunuzun dili bu dillerden biriyse uygulama kendiliğinden o dilde açılır. "Cihazın dili" seçeneğiyle ya da listeden başka bir dil seçerek istediğiniz zaman değiştirebilirsiniz. Arapça, Urduca ve Farsça gibi dillerde ekran sağdan sola dizilir.',
         ikon: 'language',
         hedefSayfa: 'DilAyarlari',
         ctaEtiketi: 'Dil ayarını açın',
         detaylar: [
-            'İngilizce çeviri beta aşamasındadır.',
+            'Türkçe dışındaki çeviriler beta aşamasındadır.',
             'Dil, namaz vakitlerinin hesabını değiştirmez.',
             'Türkçe dışındaki dillerde ayetler QuranEnc mealiyle gösterilir; hadisler gösterilmez.',
         ],
@@ -3774,9 +3774,9 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
         tarih: '2026-10-22',
         baslik: 'Allah kabul etsin',
         aciklama:
-            'Namazı işaretlediğinizde artık "Kılındı" değil, "Allah kabul etsin" yazar. Cuma, kandil, bayram ve Ramazan günlerinde başlıkta kısa bir selam görürsünüz.',
+            'Namazı işaretlediğinizde "Allah kabul etsin" yazar. Cuma, kandil, bayram ve Ramazan günlerinde başlıkta kısa bir selam görürsünüz.',
         detayAciklama:
-            'Kıldım düğmesi, saat ve sesli asistan aynı duayı söyler; beş vakti tamamladığınız gün kısa bir kart çıkar. Kandil ve bayram günleri Diyanet takviminden alınır. Vakit simgeleri de yenilendi: her vakit saatinizdeki simgeyle aynı.',
+            'Kıldım düğmesi, saat ve sesli asistan aynı duayı söyler; beş vakti tamamladığınız gün kısa bir kart çıkar. Kandil ve bayram günleri Diyanet takviminden alınır. Her vaktin simgesi saatinizdekiyle aynıdır.',
         detaylar: [
             'Kıldım sonrası "Allah kabul etsin" — sabah ve yatsıda kısa selam',
             'Beş vakit tamam olunca kısa bir dua kartı',
@@ -7653,12 +7653,12 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
         aciklama:
             'Her vakit için bildirim sesini ayrı seçin; telefonunuzdaki bir ses dosyasını, örneğin sevdiğiniz bir ezan kaydını da ekleyebilirsiniz.',
         detayAciklama:
-            'Hatırlatmalar > Vakit girince sayfasında açık her vaktin altında ses satırı var. Telefonun seslerinden seçebilir ya da kendi dosyanızı ekleyebilirsiniz. Eklediğiniz dosya telefonunuzun Bildirimler klasörüne kopyalanır; asıl dosyayı silseniz de ses çalmaya devam eder. Aynı yol Namaz Muhafızı adımlarında da var.',
+            'Hatırlatmalar > Vakit girince sayfasında açık her vaktin altında ses satırı var. Telefonun seslerinden seçebilir ya da kendi dosyanızı ekleyebilirsiniz. Eklediğiniz dosya telefonunuzun Bildirimler klasörüne kopyalanır; asıl dosyayı silseniz de ses çalmaya devam eder. Aynı yol "Vakit çıkmadan" hatırlatmalarında da var.',
         detaylar: [
             'Sabah, öğle, ikindi, akşam ve yatsı için ayrı ses',
             'Kendi ses dosyanız: MP3, M4A, OGG ya da WAV',
             'Seçtiğiniz ses bildirim gelince çalar, bildirimi kapatınca susar',
-            'Namaz Muhafızı adımlarında da kendi dosyanızı seçebilirsiniz',
+            '"Vakit çıkmadan" hatırlatmalarında da kendi dosyanızı seçebilirsiniz',
         ],
         ikon: 'music',
         hedefSayfa: 'VakitGirinceAyarlari',
@@ -9632,12 +9632,11 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
         aciklama:
             'Evdeki Android TV’de Namaz Akışı’nı açın, ekrandaki kare kodu telefonunuzla okutun: konumunuz TV’ye gelir, vakitler büyük ekranda sizin şehrinize göre görünür.',
         detayAciklama:
-            'Konum, evinizin Wi-Fi ağında doğrudan TV’ye gider; hesap açılmaz, sunucuya gönderilmez. Wi-Fi ya da kamera yoksa telefonunuzdaki 7 haneli kodu TV’ye kumandayla girebilirsiniz. Bildirim izni ya da tam zamanlı hatırlatma izni sonradan kapanırsa ana ekran bunu söyler ve tek dokunuşla açmanızı sağlar.',
+            'Konum, evinizin Wi-Fi ağında doğrudan TV’ye gider; hesap açılmaz, sunucuya gönderilmez. Wi-Fi ya da kamera yoksa telefonunuzdaki 7 haneli kodu TV’ye kumandayla girebilirsiniz.',
         detaylar: [
             'TV’deki kare kodu okutun, konum TV’ye gelsin',
             'Wi-Fi yoksa 7 haneli kodla aktarın',
             'Hesap yok, sunucu yok; veri evinizden çıkmaz',
-            'Kapanan izinler ana ekranda tek dokunuşla onarılır',
         ],
         ikon: 'tv',
         hedefSayfa: 'TelevizyonAyarlari',
@@ -10678,9 +10677,9 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
         tarih: '2026-10-19',
         baslik: 'Daha sade uygulama',
         aciklama:
-            'Daha az bildirim, gece sessiz saatler ve tüm hatırlatmalar tek sayfada. Yeni sekmeler: Bugün, Kıble, Kaza, İlerleme, Ayarlar.',
+            'Daha az bildirim, gece sessiz saatler ve tüm hatırlatmalar tek sayfada. Sekmeler: Bugün, Kıble, Kaza, İlerleme, Ayarlar.',
         detayAciklama:
-            'Ayarlar artık ne yapmak istediğinize göre sıralı: Hatırlatmalar, Namaz vakitleri, Görünüm, Saat ve widget, Yedek, Yardım. Hatırlatmalar sayfasında en üstte "Ne kadar hatırlatalım?" sorusu var; altında her hatırlatma tek satır ve bir anahtar: vakit girince, vakit çıkmadan, gece sessiz saatler, cuma, camiye gitme vakti, yatmadan önce, toplantı çakışırsa, nafile, Ramazan, günü tamamlamadıysam ve özel gün. Normal düzey artık vakit başına üç hatırlatma gönderir ve telefonu titretir; sesli okuma yalnız siz açarsanız konuşur. Gece sessiz saatlerde (varsayılan 23:00 ile imsak arası) vakit çıkmadan hatırlatması gelmez; yatsı hatırlatmaları sessizlik başlamadan önce gelir, kurduğunuz sabah alarmı yine çalar. "Vakit çıkmadan" sayfasında her vakit için ayrı düzey seçebilirsiniz, örneğin akşam için Hafif. Mevcut ayarlarınız değişmedi: Hatırlatmalar sayfasındaki "Daha az bildirim" önerisiyle tek dokunuşta geçebilir, isterseniz geri alabilirsiniz. Ayrıntılı ayar "Kendim ayarlayayım" altında durur. Sesli okuma ve alarm izni bir kez sorulur, tüm hatırlatmalarda geçerlidir. Ana ekranda uyarılar üst üste yığılmaz; vakit kartı bildiğiniz görünümünde; "Kılındı olarak işaretle" düğmesi dokununca yumuşakça "Kılındı"ya dönüşür, yanlışlıkla işaretlediyseniz aynı düğmeye bir kez daha dokunarak geri alabilirsiniz. Alttaki sekmeler de sadeleşti: Kıble artık kendi sekmesinde; seri, kılma oranı ve rozetler tek "İlerleme" sekmesinde. Kaza defterinde kalan sayı ve vakit satırları öne çıktı; hedef, tempo, yeniden hesaplama ve geçmiş "Diğer" menüsünde. Vakitleri takvime ekledikten sonra ayar değiştirirseniz "Şimdi aktarın" bandı çıkar (bir sonraki aktarımınızdan itibaren).',
+            'Ayarlar üç grupta toplanır: Namaz, Ekran ve cihazlar, Hesap. Hatırlatmalar sayfasında en üstte "Ne kadar hatırlatalım?" sorusu var; altında her hatırlatma tek satır ve bir anahtar: vakit girince, vakit çıkmadan, gece sessiz saatler, cuma, camiye gitme vakti, yatmadan önce, toplantı çakışırsa, nafile, Ramazan, günü tamamlamadıysam ve özel gün. Normal düzey vakit başına üç hatırlatma gönderir ve telefonu titretir; sesli okuma yalnız siz açarsanız konuşur. Gece sessiz saatlerde (varsayılan 23:00 ile imsak arası) vakit çıkmadan hatırlatması gelmez; yatsı hatırlatmaları sessizlik başlamadan önce gelir, kurduğunuz sabah alarmı yine çalar. "Vakit çıkmadan" sayfasında her vakit için ayrı düzey seçebilirsiniz, örneğin akşam için Hafif. Hatırlatmalar sayfasındaki "Daha az bildirim" önerisiyle daha az bildirime tek dokunuşta geçebilir, isterseniz geri alabilirsiniz. Ayrıntılı ayar "Kendim ayarlayayım" altında durur. Sesli okuma ve alarm izni bir kez sorulur, tüm hatırlatmalarda geçerlidir. Ana ekranda uyarılar üst üste yığılmaz; "Kılındı olarak işaretle" düğmesine dokununca düğmede "Allah kabul etsin" yazar; yanlışlıkla işaretlediyseniz aynı düğmeye bir kez daha dokunarak geri alabilirsiniz. Kıble kendi sekmesinde; seri, kılma oranı ve rozetler tek "İlerleme" sekmesinde. Kaza defterinde kalan sayı ve vakit satırları öne çıktı; hedef, tempo, yeniden hesaplama ve geçmiş "Diğer" menüsünde. Vakitleri takvime ekledikten sonra ayar değiştirirseniz "Şimdi aktarın" bandı çıkar (bir sonraki aktarımınızdan itibaren).',
         detaylar: [
             'Normal düzey: vakit başına üç hatırlatma, titreşimli; sesli okuma yalnız siz açarsanız',
             'Gece sessiz saatler: 23:00 ile imsak arası hatırlatma gelmez, yatsı hatırlatması yatmadan önce gelir',
@@ -10690,13 +10689,12 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
             'Sesli okuma ve alarm izni bir kez, her hatırlatmada geçerli',
             'Mezhep "Namaz vakitleri"nde, özel gün "Hatırlatmalar"da, kurulum "Yardım"da',
             "Android'de camide ve namaz vakitlerinde sessize alma tek sayfada: Namazda sessiz",
-            'Ana ekranda tek uyarı alanı; vakit kartı eski görünümünde, işaretleme ve geri alma aynı düğmede',
+            'Ana ekranda tek uyarı alanı; işaretleme ve geri alma aynı düğmede',
             'Durum adları her yerde aynı: Kılındı, Kılınmadı, Vakti geldi, Henüz girmedi',
             'Gün batarken bugünün ikindisini henüz kılmadıysanız bunu hatırlatır',
             'Kıble kendi sekmesinde; seri, kılma oranı ve rozetler "İlerleme"de',
             'Kaza Defteri sade: kalan, vakit satırları ve "Kıldım"; gerisi "Diğer"de',
             'Bir sonraki takvime aktarımdan sonra, bekleyen değişiklik varsa ekranda söylenir',
-            'Ayarlarınız ve kayıtlarınız aynen korundu',
         ],
         ikon: 'leaf',
         hedefSayfa: 'Hatirlatmalar',
@@ -10715,7 +10713,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
         aciklama:
             'Galaxy Watch gibi Wear OS saatinizde vakti ve kalan süreyi kadranda görür, bilekten "Kıldım" der, tesbihat sayarsınız. Uyandırmanın ve sesli okumanın saatte mi telefonda mı olacağını siz seçersiniz.',
         detayAciklama:
-            `Kadranı özelleştirirken bir yuvaya Namaz Akışı'nı seçebilirsiniz: vaktin çıkmasına kalan süre, bugün kılınan vakit sayısı, günün beş vaktinin dağılımı ya da kerahat vakti. "Kalan süre" yuvası yalnız süreyi gösterir ("Öğle 1:23"); çıkış saati ve sıradaki namaz için ayrı "Vakit çıkış saati" ve "Sıradaki namaz" yuvaları var; kadranınızda bu yuva boş kaldıysa "Kalan süre"yi yeniden seçin. Güneş bir namaz vakti olmadığı için listede ve sıradaki vakitte artık görünmez; sabah vaktinde sıradaki namaz öğledir. "Bugün" kutucuğunda beş vakti tek bakışta görür, kıldığınız vakte iki kez dokunarak işaretlersiniz; kılmadığınız bir vaktin son dakikalarında kadranda bir sayaç belirir. Tesbihat sayacında ekrana dokunarak ya da tacı çevirerek sayarsınız; her 33'te saat belirgin şekilde titrer, ekran kapansa da kaldığınız yerden sürdürürsünüz. Ayarlar > Saat'ten uyandırmanın ve sesli okumanın nerede duyulacağını seçersiniz: uyandırmayı saate verirseniz yanınızda uyuyan uyanmaz, saatte kapatmazsanız telefonunuz 3 dakika sonra yedek olarak çalar. Saatteki düğmeyle Namaz modunu açabilir, Camideyim sorusunu bilekten cevaplayabilirsiniz.`,
+            `Kadranı özelleştirirken bir yuvaya Namaz Akışı'nı seçebilirsiniz: vaktin çıkmasına kalan süre, bugün kılınan vakit sayısı, günün beş vaktinin dağılımı ya da kerahat vakti. "Kalan süre" yuvası yalnız süreyi gösterir ("Öğle 1:23"); çıkış saati ve sıradaki namaz için ayrı "Vakit çıkış saati" ve "Sıradaki namaz" yuvaları var. Güneş bir namaz vakti olmadığı için listede ve sıradaki vakitte görünmez; sabah vaktinde sıradaki namaz öğledir. "Bugün" kutucuğunda beş vakti tek bakışta görür, kıldığınız vakte iki kez dokunarak işaretlersiniz; kılmadığınız bir vaktin son dakikalarında kadranda bir sayaç belirir. Tesbihat sayacında ekrana dokunarak ya da tacı çevirerek sayarsınız; her 33'te saat belirgin şekilde titrer, ekran kapansa da kaldığınız yerden sürdürürsünüz. Ayarlar > Akıllı saat'ten uyandırmanın ve sesli okumanın nerede duyulacağını seçersiniz: uyandırmayı saate verirseniz yanınızda uyuyan uyanmaz, saatte kapatmazsanız telefonunuz 3 dakika sonra yedek olarak çalar. Saatteki düğmeyle Namaz modunu açabilir, Camideyim sorusunu bilekten cevaplayabilirsiniz.`,
         detaylar: [
             'Kadranda çubuksuz kalan süre, günlük ilerleme, gün dağılımı ve kerahat yuvaları',
             '"Bugün" kutucuğunda iki dokunuşla işaretleme',
@@ -10741,9 +10739,9 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
         tarih: '2026-10-18',
         baslik: 'Tüm Hatırlatmalar Aynı Ekranda',
         aciklama:
-            'Namaz muhafızı, nafile, cuma, camiye gitme, yatış ve takvim hatırlatmaları aynı ekranı ve aynı seçenekleri kullanır: birden çok hatırlatma, tekrar ve sesli okuma.',
+            'Vakit çıkmadan, nafile, cuma, camiye gitme, yatış ve takvim hatırlatmaları aynı ekranı ve aynı seçenekleri kullanır: birden çok hatırlatma, tekrar ve sesli okuma.',
         detayAciklama:
-            'Bir hatırlatmanın ayarı üç bölümden oluşur: ne zaman gelsin, nasıl uyarsın ve isteğe bağlı gelişmiş ayarlar (tekrar, ton). "Bildirim" ve "Sesli okuma" birbirinden bağımsız açılıp kapanır. Sesli okunan cümleyi her hatırlatmada kendiniz yazabilirsiniz: vakit adı ve dakika gibi parçaları dokunarak eklersiniz, "Dinle" ile nasıl okunacağını duyarsınız. Namaz muhafızı dışındaki hatırlatmalarda cümleyi boş bırakırsanız hatırlatmanın kendi cümlesi okunur; muhafızda boş bırakılan adım sesli okumaz. Cuma, camiye gitme, yatış ve takvim uyarısında en fazla üç hatırlatma kurabilirsiniz; "Akışı önizle" hangi saatlerde hatırlatılacağınızı gösterir.',
+            'Bir hatırlatmanın ayarı üç bölümden oluşur: ne zaman gelsin, nasıl uyarsın ve isteğe bağlı gelişmiş ayarlar (tekrar, sertlik). "Bildirim" ve "Sesli okuma" birbirinden bağımsız açılıp kapanır. Sesli okunan cümleyi her hatırlatmada kendiniz yazabilirsiniz: vakit adı ve dakika gibi parçaları dokunarak eklersiniz, "Dinle" ile nasıl okunacağını duyarsınız. "Vakit çıkmadan" dışındaki hatırlatmalarda cümleyi boş bırakırsanız hatırlatmanın kendi cümlesi okunur; "Vakit çıkmadan"da boş bırakılan adım sesli okumaz. Cuma, camiye gitme, yatış ve takvim uyarısında en fazla üç hatırlatma kurabilirsiniz; "Akışı önizle" hangi saatlerde hatırlatılacağınızı gösterir.',
         ikon: 'sliders-h',
         hedefSayfa: 'Hatirlatmalar',
         ctaEtiketi: 'İnceleyin',
@@ -10754,7 +10752,6 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
             'Sesli okuma cümlesini her hatırlatmada kendiniz yazın',
             'Cuma, camiye gitme, yatış ve takvim uyarısında en fazla üç hatırlatma',
             'Akış önizlemesi saatleri gösterir',
-            'Mevcut ayarlarınız aynen korundu',
         ],
     },
     // Cuma namazı hatırlatması (#173) + tekrar + ortak model (PR-A).
@@ -10890,7 +10887,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
         kartGoster: true,
         yetenek: 'gercekAlarm',
         detaylar: [
-            'Namaz muhafızında ve nafile hatırlatmalarında kullanılabilir',
+            'Vakit çıkmadan, nafile, cuma, camiye gitme, yatmadan önce ve toplantı hatırlatmalarında kullanılabilir',
             'Alarm yalnız ilk uyarıda ya da her uyarıda çalabilir',
             'Alarmı durdurmak namazı kılındı saymaz; "Kıldım" düğmesi ya da uygulama işaretler',
             'Alarmın çalamadığı durumlarda aynı hatırlatma bildirim olarak gelir',
@@ -10933,7 +10930,9 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
         yetenek: 'appleWatch',
         detaylar: [
             'Saat uygulamasını iPhone\'unuzdaki Watch uygulamasından yükleyebilirsiniz',
-            'Hatırlatmalar iPhone bildirimleriyle bileğinize gelir; saat ikinci bir bildirim kurmaz',
+            'Telefonunuz yanınızda değilken de hatırlatmalar bileğinize gelir',
+            'İmsak ve teheccüd için saat yalnız titreşimle uyandırır',
+            'Saatte kıble pusulası ve günün beş vaktini gösteren bir kadran da var',
             'Telefonunuz yanınızda değilken dediğiniz "Kıldım", bağlantı kurulunca işlenir',
             'Tesbihat sayacı yalnız saatte tutulur ve 90 dakika sonra sıfırlanır',
         ],
@@ -11102,7 +11101,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
         aciklama:
             'Vaktin son dakikaları, iftar ve sahur sayacı durum çubuğunda kalan süreyle görünür; Samsung cihazlarda Now Bar\'a da taşınır. Neyin ne zaman görüneceğini siz seçersiniz.',
         detayAciklama:
-            `Kalan süreyi bildirim panelini açmadan görebilirsiniz; bildirimde vaktin ne kadarının geçtiği bir çubukla gösterilir, vakit sayacındaki "Kıldım" düğmesiyle tek dokunuşta işaretlersiniz. Ayarlar'daki "Now Bar ve canlı sayaçlar" sayfasında her vakti, iftarı, sahuru, cumayı, nafileleri ve seriyi tek tek açabilir, geri sayımın "vakit girince" mi yoksa "son dakikalarda" mı başlayacağını seçebilirsiniz. Aynı anda yalnız bir sayaç öne çıkar; Wear OS saatiniz de aynı seçimi kullanır. Bu gösterimi telefonunuzun bildirim ayarlarındaki "Canlı güncellemeler" seçeneğiyle kapatabilirsiniz.`,
+            `Kalan süreyi bildirim panelini açmadan görebilirsiniz; bildirimde vaktin ne kadarının geçtiği bir çubukla gösterilir, vakit sayacındaki "Kıldım" düğmesiyle tek dokunuşta işaretlersiniz. Ayarlar'daki "Canlı sayaçlar" sayfasında her vakti, iftarı, sahuru, cumayı, nafileleri ve seriyi tek tek açabilir, geri sayımın "vakit girince" mi yoksa "son dakikalarda" mı başlayacağını seçebilirsiniz. Aynı anda yalnız bir sayaç öne çıkar; Wear OS saatiniz de aynı seçimi kullanır. Bu gösterimi telefonunuzun bildirim ayarlarındaki "Canlı güncellemeler" seçeneğiyle kapatabilirsiniz.`,
         ikon: 'stopwatch',
         hedefSayfa: 'NowBarAyarlari',
         ctaEtiketi: 'Seçimlerinizi yapın',
@@ -11124,7 +11123,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
         aciklama:
             'Telefonunuzun bekletebildiği bildirim sayısı sınırlıdır; uygulama sınıra yaklaştığınızda sizi önceden uyarır ve yer açmanın en kolay yollarını önerir.',
         detayAciklama:
-            'iPhone aynı anda en fazla 64 bildirim bekletir, Android de uygulama başına sınırlı sayıda alarm tutar; fazlası hata vermeden sessizce düşer. Namaz Muhafızı ve Nafile Namazlar ekranlarının üstündeki kart, kurulu bütün hatırlatmalarınızı sayar. Sığmayacak bir hatırlatma eklemeye çalıştığınızda ekleme yapılmaz; nedenini ve yer açma yollarını görürsünüz. Her öneri gerçekten hesaplanır, tek dokunuşla uygulanır ve geri alınabilir.',
+            'iPhone aynı anda en fazla 64 bildirim bekletir, Android de uygulama başına sınırlı sayıda alarm tutar; fazlası hata vermeden sessizce düşer. Hatırlatmalar, Vakit çıkmadan ve Nafile Namazlar sayfalarının üstündeki kart, kurulu bütün hatırlatmalarınızı sayar. Sığmayacak bir hatırlatma eklemeye çalıştığınızda ekleme yapılmaz; nedenini ve yer açma yollarını görürsünüz. Her öneri gerçekten hesaplanır, tek dokunuşla uygulanır ve geri alınabilir.',
         ikon: 'layer-group',
         hedefSayfa: 'MuhafizAyarlari',
         ctaEtiketi: 'Bildirimlerinizi görün',
@@ -11132,7 +11131,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
         detaylar: [
             'Kart sınıra yaklaşınca turuncu, aşınca kırmızı olur ve kaç bildirimin gelmeyeceğini söyler',
             'Öneriler anlam kaybı en az olandan başlar: tekrarları seyrekleştirmek, nazik hatırlatmayı tek seferlik yapmak, iPhone’da nafileyi günü gününe kurmak',
-            'Sert ve acil tonlu hatırlatmalara hiç dokunulmaz',
+            'Sert ve acil hatırlatmalara hiç dokunulmaz',
             'Android’de kart yalnız sınıra çok yaklaştığınızda görünür',
         ],
     },
@@ -11151,9 +11150,9 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
         tarih: '2026-10-13',
         baslik: 'Her Vakte Kendi Hatırlatma Akışı',
         aciklama:
-            'Namaz Muhafızı\'nda her vakit için 1 ile 6 arasında hatırlatma kurar; ne zaman başlayacağını, tonunu ve sesli okunup okunmayacağını vakit vakit seçersiniz.',
+            '"Vakit çıkmadan" sayfasında her vakit için 1 ile 6 arasında hatırlatma kurar; ne zaman başlayacağını, sertliğini ve sesli okunup okunmayacağını vakit vakit seçersiniz.',
         detayAciklama:
-            `Her vakit için "1. hatırlatma, 2. hatırlatma…" diye kendi akışınızı kurarsınız; numaralar zamana göre kendiliğinden sıralanır. Hatırlatmaların vaktin çıkışına doğru mu yoksa vakit girer girmez başlayıp çıkana kadar mı süreceğini seçersiniz; zaman şeridi bugünkü planı gösterir. Bir hatırlatmayı vaktin o günkü uzunluğu kadar erkene alabilirsiniz; çok uzun aralıklarda bildirim yağmuru olmasın diye tekrar sıklığı gerektiğinde seyreltilir ve bu adımın altında söylenir. Her hatırlatmada Nazik, Uyarı, Sert ya da Acil tonu ayrı seçersiniz; Acil ton yalnız vaktin son 15 dakikasında Rahatsız Etmeyin'i deler. İstemediğiniz adımı tek dokunuşla kapatırsınız; kapattığınız adım ayarlarını unutmaz. Hazır yoğunluklar (Hafif, Normal, Yoğun) gereksiz tekrarlar yerine son dakikalarda sesli okumayı kullanır; sesli okuma siz onaylamadan açılmaz. "Akışı önizle" ile o vakitte alacağınız tüm hatırlatmaları önceden görür ve dinlersiniz.`,
+            `Her vakit için "1. hatırlatma, 2. hatırlatma…" diye kendi akışınızı kurarsınız; numaralar zamana göre kendiliğinden sıralanır. Hatırlatmaların vaktin çıkışına doğru mu yoksa vakit girer girmez başlayıp çıkana kadar mı süreceğini seçersiniz; zaman şeridi bugünkü planı gösterir. Bir hatırlatmayı vaktin o günkü uzunluğu kadar erkene alabilirsiniz; çok uzun aralıklarda bildirim yağmuru olmasın diye tekrar sıklığı gerektiğinde seyreltilir ve bu adımın altında söylenir. Her hatırlatmada sertliği ayrı seçersiniz: Nazik, Uyarı, Sert ya da Acil. Acil yalnız vaktin son 15 dakikasında Rahatsız Etmeyin'i deler. İstemediğiniz adımı tek dokunuşla kapatırsınız; kapattığınız adım ayarlarını unutmaz. Hazır yoğunluklar (Hafif, Normal, Yoğun) gereksiz tekrarlar yerine son dakikalarda sesli okumayı kullanır; sesli okuma siz onaylamadan açılmaz. "Akışı önizle" ile o vakitte alacağınız tüm hatırlatmaları önceden görür ve dinlersiniz.`,
         ikon: 'shield-alt',
         hedefSayfa: 'MuhafizAyarlari',
         ctaEtiketi: 'Hatırlatmalarınızı düzenleyin',
@@ -11161,8 +11160,8 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
         detaylar: [
             'Vakit başına en fazla 6 hatırlatma; istemediğinizi silin ya da kapatın',
             'Vaktin çıkışına doğru ya da vakit girer girmez başlayan hatırlatma',
-            'Ton (Nazik, Uyarı, Sert, Acil) her hatırlatmada ayrı seçilir',
-            'Vaktin bitmesine çok varken sert ton bile "vakit çıkıyor" demez',
+            'Sertlik (Nazik, Uyarı, Sert, Acil) her hatırlatmada ayrı seçilir',
+            'Vaktin bitmesine çok varken sert hatırlatma bile "vakit çıkıyor" demez',
             'Bir vaktin ayarını tek dokunuşla diğer vakitlere kopyalayın',
             '"Akışı önizle" ile tüm hatırlatmaları önceden görün ve dinleyin',
         ],
@@ -11266,14 +11265,14 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
         tarih: '2026-10-20',
         baslik: "iPad'de Geniş Düzen",
         aciklama:
-            "Namaz Akışı artık iPad'de ekranın tamamını kullanır: solda vakit kartı ve geri sayım, sağda günlük akış.",
+            "Namaz Akışı iPad'de ekranın tamamını kullanır: solda vakit kartı ve geri sayım, sağda günlük akış.",
         detayAciklama:
             "iPad'de ana ekran iki sütunda açılır; şu anki vakti ve günün tüm vakitlerini aynı anda görürsünüz. Ayar ekranları ortada okunaklı bir genişlikte durur. Kayıtlarınız ve ayarlarınız iPhone'dakiyle aynı şekilde çalışır.",
         ikon: 'tablet-alt',
         detaylar: [
             'Solda vakit kartı ve geri sayım, sağda günlük akış',
             'Ayar ekranları ortada okunaklı genişlikte',
-            'Uygulama dikey ve tam ekran açılır',
+            'Yatay tuttuğunuzda vakit kartı, günlük akış ve "Bu hafta" yan yana durur',
         ],
         yetenek: 'ipad',
     },
@@ -11295,6 +11294,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
             'Geniş ekranda solda vakit kartı, sağda günlük akış',
             'Tablette ve katlanabilir iç ekranda yatay kullanım',
             'Yarı açık katlanabilirde üstte büyük geri sayım, altta günlük akış',
+            'Tablet yatayken Görünüm > Ev ekranı ile büyük bir vakit panosu açabilirsiniz',
             'Galaxy Z Flip kapak ekranı için widget',
             'Telefon ekranında düzen aynı kalır',
         ],
@@ -11404,7 +11404,6 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
             'Her hatırlatma adımı için ayrı ses ve titreşim',
             'Seçmeden önce dinleyin; dilediğinizde uygulama sesine geri dönün',
             'Hazır yoğunluğa geçseniz de seçtiğiniz sesler korunur',
-            'Yeni bir izin istenmez',
         ],
     },
     {
