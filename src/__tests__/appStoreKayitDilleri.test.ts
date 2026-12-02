@@ -60,6 +60,6 @@ describe('App Store mağaza kaydı dilleri', () => {
       expect({ alan, fiyat: FIYAT.test(m![1]) }).toEqual({ alan, fiyat: false });
     }
     expect(kayitDenetle({ subtitle: 'Free, ad-free adhan times' })).toContain('subtitle fiyat sozu iceriyor (Apple 2.3.7)');
-    expect(FIYAT.test('Ad-free adhan times & qibla')).toBe(false);
+    expect(FIYAT.test('Ad-free adhan times & qibla')).toBe(true);
   });
 });

@@ -18,9 +18,10 @@ const uzunluk = (s) => [...s].length;
 
 /**
  * Apple 2.3.7: ad, alt baslik ve anahtar kelimede fiyat sozu ("ucretsiz", "free") olmaz; aciklamada
- * olabilir (0.72.1 bu yuzden reddedildi). Kaydi olan dillerdeki karsiliklar; "ad-free" fiyat degildir.
+ * olabilir (0.72.1 bu yuzden reddedildi). Kaydi olan dillerdeki karsiliklar; "ad-free" de yakalanir
+ * (ikinci ret sirasinda alt baslikta kalan tek "free" buydu; Apple hangi sozu kastettigini yazmadi).
  */
-const FIYAT = /(?<![-\w])free\b|ücretsiz|gratis|gratuit|grátis|kostenlos|percuma|za darmo|darmow|besplat|бесплат|безкошт|δωρεάν|免费|無料|무료|miễn phí|ฟรี|مجان|مفت|חינם|ফ্রি|मुफ़्त|मुफ्त|मोफत|ಉಚಿತ|ఉచిత|இலவச|സൗജന്യ|મફત/i;
+const FIYAT = /\bfree\b|ücretsiz|gratis|gratuit|grátis|kostenlos|percuma|za darmo|darmow|besplat|бесплат|безкошт|δωρεάν|免费|無料|무료|miễn phí|ฟรี|مجان|مفت|חינם|ফ্রি|मुफ़्त|मुफ्त|मोफत|ಉಚಿತ|ఉచిత|இலவச|സൗജന്യ|મફત/i;
 
 function kayitOku(dil) {
     const dosya = path.join(KLASOR, dil + '.json');

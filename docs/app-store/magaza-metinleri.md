@@ -32,7 +32,7 @@ Namaz Akışı: Namaz Vakti
 #### App Store — alt başlık
 
 ```
-Reklamsız ezan vakti ve kıble
+Namazı kaçırtmaz. Reklamsız.
 ```
 
 #### App Store — anahtar kelimeler
