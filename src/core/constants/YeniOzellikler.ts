@@ -2026,12 +2026,12 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
             },
         },
     },
-    // Arayüz dili: İngilizce (beta) ve dil seçici (spec 2026-10-24 §9).
+    // Arayüz dili: 78 dil (Türkçe dışındakiler beta) ve dil seçici (spec 2026-10-24 §9).
     {
         id: 'uygulama-dili',
         platformlar: ['android', 'ios'],
-        surum: '0.72.0',
-        tarih: '2026-11-07',
+        surum: '0.71.0',
+        tarih: '2026-10-24',
         baslik: 'Uygulama 78 dilde',
         aciklama: 'Ayarlar › Dil bölümünden 78 dilden birini seçebilirsiniz. Bildirimler, sesli okuma ve widget da seçtiğiniz dilde olur.',
         detayAciklama:
@@ -2046,13 +2046,13 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
         ],
         ceviri: {
             en: {
-                baslik: 'Use the app in English',
-                aciklama: 'Choose English in Settings › Language. Notifications, read-aloud and widgets follow the language you choose.',
+                baslik: 'The app speaks 78 languages',
+                aciklama: 'Choose any of 78 languages in Settings › Language. Notifications, read-aloud and widgets follow the language you choose.',
                 detayAciklama:
-                    'If your phone is set to English, the app opens in English. You can switch to "Device language" or Turkish at any time.',
+                    'If your phone is set to one of these languages, the app opens in it. You can switch to "Device language" or pick another language at any time. Arabic, Urdu, Persian and similar languages are laid out right to left.',
                 ctaEtiketi: 'Open language settings',
                 detaylar: [
-                    'The English translation is in beta.',
+                    'Translations other than Turkish are in beta.',
                     "The language doesn't change how prayer times are calculated.",
                     'In languages other than Turkish, Quran verses are shown with the QuranEnc translation; hadith are not shown.',
                 ],
@@ -4637,13 +4637,13 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
         },
     },
     // Cihazlar arası eşitleme (#288). Yalnız Android: Drive yetkisi yerleşik Google
-    // hesabı onayıyla alınır. iOS'ta iCloud yolu ayrı bayrağa bağlı ve henüz açık değil.
+    // hesabı onayıyla alınır. iOS'ta iCloud yolu ayrı bayrağa bağlı (app.json'da açık, cihazda denenmedi); duyurusu yok.
     {
         id: 'cihazlar-arasi-esitleme-drive',
         platformlar: ['android'],
         surum: '0.69.0',
         tarih: '2026-10-22',
-        baslik: 'Verileriniz Tüm Cihazlarınızda',
+        baslik: 'Verileriniz tüm cihazlarınızda',
         aciklama:
             'Kıldığınız namazları, seri ve kaza defterinizi kendi Google Drive alanınızda saklayıp diğer telefonunuz ya da tabletinizle eşitleyebilirsiniz. Veriler sizin belirlediğiniz parolayla şifrelenir.',
         detayAciklama:
@@ -9628,7 +9628,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
         platformlar: ['android', 'ios'],
         surum: '0.55.0',
         tarih: '2026-10-20',
-        baslik: 'Vakitler Televizyonda',
+        baslik: 'Vakitler televizyonda',
         aciklama:
             'Evdeki Android TV’de Namaz Akışı’nı açın, ekrandaki kare kodu telefonunuzla okutun: konumunuz TV’ye gelir, vakitler büyük ekranda sizin şehrinize göre görünür.',
         detayAciklama:
@@ -9649,7 +9649,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
         platformlar: ['android', 'ios'],
         surum: '0.52.0',
         tarih: '2026-10-19',
-        baslik: 'Kıbleyi Kamerayla Bulun',
+        baslik: 'Kıbleyi kamerayla bulun',
         aciklama:
             'Kıble sekmesinde telefonunuzu dik tutup kamerayla çevrenize bakın: Kâbe işareti kıble yönünde belirir, yanında Kâbe’ye uzaklığınız yazar. Pusula açılır açılmaz döner ve titremeden akar.',
         detayAciklama:
@@ -10709,7 +10709,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
         platformlar: ['android'],
         surum: '0.47.0',
         tarih: '2026-10-18',
-        baslik: 'Wear OS Saatinizde Namaz Akışı',
+        baslik: 'Wear OS saatinizde Namaz Akışı',
         aciklama:
             'Galaxy Watch gibi Wear OS saatinizde vakti ve kalan süreyi kadranda görür, bilekten "Kıldım" der, tesbihat sayarsınız. Uyandırmanın ve sesli okumanın saatte mi telefonda mı olacağını siz seçersiniz.',
         detayAciklama:
@@ -10737,7 +10737,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
         platformlar: ['android', 'ios'],
         surum: '0.40.0',
         tarih: '2026-10-18',
-        baslik: 'Tüm Hatırlatmalar Aynı Ekranda',
+        baslik: 'Tüm hatırlatmalar aynı ekranda',
         aciklama:
             'Vakit çıkmadan, nafile, cuma, camiye gitme, yatış ve takvim hatırlatmaları aynı ekranı ve aynı seçenekleri kullanır: birden çok hatırlatma, tekrar ve sesli okuma.',
         detayAciklama:
@@ -10761,7 +10761,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
         platformlar: ['android', 'ios'],
         surum: '0.37.0',
         tarih: '2026-10-17',
-        baslik: 'Cuma Namazı Hatırlatması',
+        baslik: 'Cuma namazı hatırlatması',
         aciklama:
             'Her cuma, öğle vaktinden istediğiniz kadar önce hatırlatalım — camiye rahatça yetişin.',
         detayAciklama:
@@ -10784,7 +10784,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
         platformlar: ['android', 'ios'],
         surum: '0.37.0',
         tarih: '2026-10-17',
-        baslik: 'Camiye Zamanında Yetişin',
+        baslik: 'Camiye zamanında yetişin',
         aciklama:
             'Camide kılmak istediğiniz vakitleri seçin; ezandan, camiye yürüme süreniz kadar önce hatırlatalım.',
         detayAciklama:
@@ -10806,7 +10806,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
         platformlar: ['android', 'ios'],
         surum: '0.37.0',
         tarih: '2026-10-17',
-        baslik: 'Yatmadan Önce Hatırlatma',
+        baslik: 'Yatmadan önce hatırlatma',
         aciklama:
             'Her zamanki yatış saatinizi girin; yatsıyı işaretlemediyseniz uyumadan önce hatırlatalım, gün sonunda eksik vakitlerinizi tek bildirimde görün.',
         detayAciklama:
@@ -10827,7 +10827,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
         platformlar: ['android', 'ios'],
         surum: '0.37.0',
         tarih: '2026-10-17',
-        baslik: 'Toplantı Vakte Denk Gelirse Haber Verelim',
+        baslik: 'Toplantı vakte denk gelirse haber verelim',
         aciklama:
             'Takviminizdeki bir etkinlik bir namaz vaktinin sonunu kaplıyorsa, etkinlik başlamadan önce "toplantıdan önce kılın" diye uyaralım.',
         detayAciklama:
@@ -10850,7 +10850,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
         platformlar: ['android', 'ios'],
         surum: '0.34.0',
         tarih: '2026-10-17',
-        baslik: 'Nafile Namaz Vakitleri',
+        baslik: 'Nafile namaz vakitleri',
         aciklama:
             'Kuşluk, evvâbîn ve teheccüd vakitlerini ana ekranda görebilir, namaz hatırlatmasındaki gibi birden çok hatırlatma kurabilirsiniz.',
         detayAciklama:
@@ -10876,7 +10876,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
         platformlar: ['android', 'ios'],
         surum: '0.34.0',
         tarih: '2026-10-17',
-        baslik: 'Hatırlatmalarda Gerçek Alarm',
+        baslik: 'Hatırlatmalarda gerçek alarm',
         aciklama:
             'İstediğiniz hatırlatma adımında "Gerçek alarm"ı açın: o adımda telefonunuzun alarmı çalar, sessiz moddayken de duyulur.',
         detayAciklama:
@@ -10899,7 +10899,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
         platformlar: ['android', 'ios'],
         surum: '0.33.0',
         tarih: '2026-10-16',
-        baslik: 'Kaza Defteri Her Hareketi Hatırlıyor',
+        baslik: 'Kaza Defteri her hareketi hatırlıyor',
         aciklama:
             'Eklediğiniz, kıldığınız ve bildirimden gelen her kaza ayrı bir satır olarak saklanır; yeniden hesapladığınızda emeğiniz kaybolmaz. İsterseniz kılınmayan farzlar namaz günü bitince kendiliğinden eklenir.',
         detayAciklama:
@@ -10944,7 +10944,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
         platformlar: ['ios'],
         surum: '0.31.0',
         tarih: '2026-10-13',
-        baslik: 'iPhone\'da Kilit Ekranı ve Dinamik Ada',
+        baslik: 'iPhone\'da kilit ekranı ve Dinamik Ada',
         aciklama:
             'Vakti ve çıkışına kalan süreyi kilit ekranına, StandBy\'a ve ana ekrana widget olarak ekleyebilirsiniz; vakit çıkarken geri sayım Dinamik Ada\'da görünür.',
         detayAciklama:
@@ -10966,7 +10966,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
         platformlar: ['android', 'ios'],
         surum: '0.31.0',
         tarih: '2026-10-13',
-        baslik: 'Yolculukta Bilgi Kartı',
+        baslik: 'Yolculukta bilgi kartı',
         aciklama:
             'İkamet yerinizden yaklaşık 90 km uzaklaştığınızda ana ekranda, Diyanet\'in yolculuk (seferîlik) fetvalarını mezhebinize göre özetleyen kısa bir bilgi kartı görürsünüz.',
         detayAciklama:
@@ -10987,7 +10987,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
         platformlar: ['android'],
         surum: '0.31.0',
         tarih: '2026-10-13',
-        baslik: 'Bilekliğinizde Tek Bakışta Okunur',
+        baslik: 'Bilekliğinizde tek bakışta okunur',
         aciklama:
             'Hatırlatma başlıkları vakit adı ve kalan süreyle başlar: "Yatsı · 25 dk kaldı". Galaxy Fit, Mi Band gibi küçük ekranlarda bile önemli kısım görünür.',
         detayAciklama:
@@ -11008,7 +11008,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
         platformlar: ['android', 'ios'],
         surum: '0.31.0',
         tarih: '2026-10-13',
-        baslik: 'Sade Görünüm',
+        baslik: 'Sade görünüm',
         aciklama:
             'Ana ekranda yalnız şu anki vakit, kalan süre ve büyük bir "Kıldım" düğmesi: büyüklerimiz için tek bakışta anlaşılan, dokununca sesli okunan bir ekran.',
         detayAciklama:
@@ -11031,7 +11031,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
         platformlar: ['android'],
         surum: '0.31.0',
         tarih: '2026-10-13',
-        baslik: 'Otomasyonlarla Kullanın',
+        baslik: 'Otomasyonlarla kullanın',
         aciklama:
             'Vakit girince telefonunuz sessize alınsın, camiye girince bir şey kapansın: Samsung Rutinler, Tasker ve MacroDroid ile Namaz Akışı\'nı birlikte kullanabilirsiniz.',
         detayAciklama:
@@ -11054,7 +11054,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
         platformlar: ['android', 'ios'],
         surum: '0.31.0',
         tarih: '2026-10-13',
-        baslik: 'Her Farzla Bir Kaza',
+        baslik: 'Her farzla bir kaza',
         aciklama:
             'Kaza borcunuz varsa, ana ekranda bir farzı kıldım olarak işaretlediğinizde bir kaza kılmanızı öneririz; tek dokunuşla defterinizden düşebilirsiniz.',
         detayAciklama:
@@ -11097,7 +11097,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
         platformlar: ['android'],
         surum: '0.31.0',
         tarih: '2026-10-13',
-        baslik: 'Geri Sayım Durum Çubuğunda ve Now Bar\'da',
+        baslik: 'Geri sayım durum çubuğunda ve Now Bar\'da',
         aciklama:
             'Vaktin son dakikaları, iftar ve sahur sayacı durum çubuğunda kalan süreyle görünür; Samsung cihazlarda Now Bar\'a da taşınır. Neyin ne zaman görüneceğini siz seçersiniz.',
         detayAciklama:
@@ -11119,7 +11119,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
         platformlar: ['android', 'ios'],
         surum: '0.31.0',
         tarih: '2026-10-13',
-        baslik: 'Bildirim Sınırı Rehberi',
+        baslik: 'Bildirim sınırı rehberi',
         aciklama:
             'Telefonunuzun bekletebildiği bildirim sayısı sınırlıdır; uygulama sınıra yaklaştığınızda sizi önceden uyarır ve yer açmanın en kolay yollarını önerir.',
         detayAciklama:
@@ -11148,7 +11148,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
         platformlar: ['android', 'ios'],
         surum: '0.31.0',
         tarih: '2026-10-13',
-        baslik: 'Her Vakte Kendi Hatırlatma Akışı',
+        baslik: 'Her vakte kendi hatırlatma akışı',
         aciklama:
             '"Vakit çıkmadan" sayfasında her vakit için 1 ile 6 arasında hatırlatma kurar; ne zaman başlayacağını, sertliğini ve sesli okunup okunmayacağını vakit vakit seçersiniz.',
         detayAciklama:
@@ -11174,7 +11174,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
         platformlar: ['android'],
         surum: '0.31.0',
         tarih: '2026-10-13',
-        baslik: 'Camideyim: Camiye Girince Telefonunuz Anlar',
+        baslik: 'Camideyim: camiye girince telefonunuz anlar',
         aciklama:
             'Hangi camiye giderseniz gidin, vakit yakınında birkaç dakika kaldığınızda Namaz modu kendiliğinden açılır; emin olunamayan durumlarda önce size sorulur.',
         detayAciklama:
@@ -11197,7 +11197,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
         platformlar: ['android'],
         surum: '0.31.0',
         tarih: '2026-10-13',
-        baslik: 'Telefonunuza "Namaz" Modu',
+        baslik: 'Telefonunuza "Namaz" modu',
         aciklama:
             'Telefonunuzun Rahatsız Etmeyin/mod ayarlarına "Namaz" eklenir; cuma hutbesinde, vakit girince ya da camideyken kendiliğinden açılır.',
         detayAciklama:
@@ -11220,7 +11220,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
         platformlar: ['android', 'ios'],
         surum: '0.31.0',
         tarih: '2026-10-13',
-        baslik: 'Özel Günlerde Hatırlatmalar Durur',
+        baslik: 'Özel günlerde hatırlatmalar durur',
         aciklama:
             'Özel gün modu açıkken seçtiğiniz tarihler boyunca namaz hatırlatmaları da durur; tarihler bitince kendiliğinden geri gelir.',
         detayAciklama:
@@ -11257,13 +11257,13 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
         ],
     },
     // iPad desteği (Apple eşitliği): Android tablet düzeninin (#283) iPad ikizi. Postür ve
-    // kapak ekranı cümleleri yok; iPad'de uygulama yalnız dikey ve tam ekran açılır.
+    // kapak ekranı cümleleri yok; iPad'de uygulama dikey, yatay ve Split View'da çalışır.
     {
         id: 'ipad-duzeni',
         platformlar: ['ios'],
         surum: '0.57.0',
         tarih: '2026-10-20',
-        baslik: "iPad'de Geniş Düzen",
+        baslik: "iPad'de geniş düzen",
         aciklama:
             "Namaz Akışı iPad'de ekranın tamamını kullanır: solda vakit kartı ve geri sayım, sağda günlük akış.",
         detayAciklama:
@@ -11284,7 +11284,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
         platformlar: ['android'],
         surum: '0.31.0',
         tarih: '2026-10-13',
-        baslik: 'Katlanabilir ve Tablet Ekranlara Uygun Düzen',
+        baslik: 'Katlanabilir ve tablet ekranlara uygun düzen',
         aciklama:
             'Tabletlerde ve katlanabilir telefonların iç ekranında ana ekran iki sütunda açılır; yarı açık katlanabilir telefonda üst yarıda büyük bir geri sayım görürsünüz.',
         detayAciklama:
@@ -11306,7 +11306,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
         platformlar: ['android'],
         surum: '0.31.0',
         tarih: '2026-10-13',
-        baslik: 'Widget ve Tek Dokunuşla "Kıldım"',
+        baslik: 'Widget ve tek dokunuşla "Kıldım"',
         aciklama:
             'Ana ekran widget\'ından, hızlı ayarlar kutusundan ya da uygulama kısayolundan, uygulamayı açmadan vakti görüp "Kıldım" diyebilirsiniz.',
         detayAciklama:
@@ -11326,7 +11326,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
         platformlar: ['android'],
         surum: '0.30.0',
         tarih: '2026-09-29',
-        baslik: 'Konumunuz Değişince Haber Veriyoruz',
+        baslik: 'Konumunuz değişince haber veriyoruz',
         aciklama:
             'Başka bir ilçeye ya da şehre geçtiğinizde uygulama vakitleri kendiliğinden günceller ve bunu sessiz bir bildirimle size söyler.',
         detayAciklama:
@@ -11347,7 +11347,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
         platformlar: ['android', 'ios'],
         surum: '0.29.0',
         tarih: '2026-09-29',
-        baslik: 'Vakit Saatleri Ana Ekranda',
+        baslik: 'Vakit saatleri ana ekranda',
         aciklama:
             'Günlük Akış her vaktin giriş saatini gösterir ve kıldığınız namazları yeşil bir zincirle birbirine bağlar.',
         detayAciklama:
@@ -11366,7 +11366,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
         platformlar: ['android'],
         surum: '0.25.0',
         tarih: '2026-08-28',
-        baslik: 'Serinizi Kurtaracak Geri Sayım',
+        baslik: 'Serinizi kurtaracak geri sayım',
         aciklama:
             'Gün bitmeden namazlarınız eksikse, kalan süreyi bildirim gölgeliğinde büyük bir geri sayımla görürsünüz.',
         detayAciklama:
@@ -11390,7 +11390,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
         platformlar: ['android'],
         surum: '0.25.0',
         tarih: '2026-08-28',
-        baslik: 'Hatırlatma Sesini ve Titreşimi Siz Seçin',
+        baslik: 'Hatırlatma sesini ve titreşimi siz seçin',
         aciklama:
             'Her hatırlatma adımı için telefonunuzdaki seslerden birini ya da kendi müziğinizi seçebilir, titreşimi ayrıca açabilirsiniz.',
         detayAciklama:
@@ -11411,7 +11411,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
         platformlar: ['android', 'ios'],
         surum: '0.25.0',
         tarih: '2026-08-27',
-        baslik: 'Konumunuzu Tek Dokunuşla Yenileyin',
+        baslik: 'Konumunuzu tek dokunuşla yenileyin',
         aciklama:
             'Otomatik konum kullanıyorsanız ana ekrandaki konum rozetine dokunarak vakitleri anında güncel konumunuza göre hesaplatabilirsiniz.',
         detayAciklama:
@@ -11432,7 +11432,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
         platformlar: ['android', 'ios'],
         surum: '0.25.0',
         tarih: '2026-08-27',
-        baslik: 'Serinizi 2 Günde Kurtarın',
+        baslik: 'Serinizi 2 günde kurtarın',
         aciklama:
             'Uzun bir seriyi bir gün kaçırdığınızda serinizi geri almak için 2 gün tam kılmanız yeterli.',
         detayAciklama:
@@ -11450,7 +11450,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
         platformlar: ['android', 'ios'],
         surum: '0.24.0',
         tarih: '2026-06-14',
-        baslik: 'Yedekleme & Aktarım',
+        baslik: 'Yedekleme ve aktarım',
         aciklama:
             'Verilerinizi tek bir dosyaya yedekleyin ve dilediğiniz zaman geri yükleyin.',
         detayAciklama:
@@ -11470,7 +11470,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
         platformlar: ['android', 'ios'],
         surum: '0.22.0',
         tarih: '2026-06-05',
-        baslik: 'Namaz Vakitleri Takviminizde',
+        baslik: 'Namaz vakitleri takviminizde',
         aciklama:
             'Seçtiğiniz namaz vakitlerini telefonunuzun takvimine otomatik etkinlik olarak ekleyebilirsiniz. Böylece günlük planınızı vakitlere göre rahatça yaparsınız.',
         detayAciklama:
