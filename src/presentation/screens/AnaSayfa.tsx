@@ -34,6 +34,7 @@ import { ONARIM_METINLERI } from '../../core/anaEkran/kurulumOnarimi';
 import { DurumAlani, DurumSeridi, type DurumAlaniOgesi } from '../components/home/DurumAlani';
 import { durumlariBirlestir } from '../../core/anaEkran/durumAlani';
 import { kerahatMetniSec, type KerahatTuru } from '../../core/anaEkran/kerahatNotu';
+import { vakitAraligiMetni } from '../../core/anaEkran/vakitAraligi';
 import { useEkranSinifi } from '../hooks/useEkranSinifi';
 import { useKatlanmaPosturu } from '../hooks/useKatlanmaPosturu';
 import { gunDuzeniSec } from '../../core/utils/katlanmaPosturu';
@@ -957,18 +958,12 @@ export const AnaSayfa: React.FC = () => {
         const suankiIndex = uiNamazlar.findIndex(n => n.namazAdi === suankiVakitAdi);
         const sonrakiNamaz = uiNamazlar[suankiIndex + 1];
 
-        // Eğer vakit gunes ise, UI'da Ogle gosteriyoruz.
-        // Vakit aralığı: Ogle Saati - Ikindi Saati olmalı (Normal bir vakit gibi)
-        // VakitKarti'na "Vakit Girmedi" durumunu yansıtmak için kilitli prop'u var.
-
-        if (sonrakiNamaz) {
-          vakitAraligi = `${suankiNamaz.saat} - ${sonrakiNamaz.saat}`;
-        } else {
-          // Yatsı zincirin son vaktidir; çıkışı ertesi imsaktır ve servis onu
-          // `vakitBilgisi.saat` olarak zaten verir ("..." yazmak bitişi gizliyordu).
-          const cikis = vakitBilgisi.saat;
-          vakitAraligi = `${suankiNamaz.saat} - ${cikis.getHours().toString().padStart(2, '0')}:${cikis.getMinutes().toString().padStart(2, '0')}`;
-        }
+        vakitAraligi = vakitAraligiMetni({
+          vakit: vakitBilgisi.vakit,
+          girisSaati: suankiNamaz.saat,
+          sonrakiGirisSaati: sonrakiNamaz?.saat,
+          cikis: vakitBilgisi.saat,
+        });
       }
     }
 
