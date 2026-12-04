@@ -36,7 +36,6 @@ export const anaEkran: Sozluk['anaEkran'] = {
     yukleniyor: 'Wird geladen...',
     tekrarDene: 'Erneut versuchen',
     sadeyeDon: 'Zur einfachen Ansicht zurück',
-    gelecekGunler: 'Zu zukünftigen Tagen können Sie nicht wechseln',
   },
   akis: {
     baslik: 'Tagesablauf',

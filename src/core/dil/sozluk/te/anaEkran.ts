@@ -36,7 +36,6 @@ export const anaEkran: Sozluk['anaEkran'] = {
     yukleniyor: 'లోడ్ అవుతోంది...',
     tekrarDene: 'మళ్లీ ప్రయత్నించండి',
     sadeyeDon: 'సరళ వీక్షణకు తిరిగి వెళ్లండి',
-    gelecekGunler: 'భవిష్యత్ రోజులకు వెళ్లలేరు',
   },
   akis: {
     baslik: 'నమాజ్ కాలక్రమం',

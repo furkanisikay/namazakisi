@@ -36,7 +36,6 @@ export const anaEkran: Sozluk['anaEkran'] = {
     yukleniyor: 'Birimo gufunguka...',
     tekrarDene: 'Kongera kugerageza',
     sadeyeDon: 'Gusubira ku migaragarire yoroshye',
-    gelecekGunler: 'Ntimushobora kujya ku minsi izaza',
   },
   akis: {
     baslik: 'Urutonde rw’iswala',

@@ -36,7 +36,6 @@ export const anaEkran: Sozluk['anaEkran'] = {
     yukleniyor: 'Φόρτωση...',
     tekrarDene: 'Δοκιμάστε ξανά',
     sadeyeDon: 'Επιστροφή στην απλή προβολή',
-    gelecekGunler: 'Δεν μπορείτε να μεταβείτε σε μελλοντικές ημέρες',
   },
   akis: {
     baslik: 'Ροή προσευχών',

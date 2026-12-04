@@ -36,7 +36,6 @@ export const anaEkran: Sozluk['anaEkran'] = {
     yukleniyor: 'A carregar...',
     tekrarDene: 'Tentar novamente',
     sadeyeDon: 'Voltar à vista simples',
-    gelecekGunler: 'Não pode avançar para dias futuros',
   },
   akis: {
     baslik: 'Orações do dia',

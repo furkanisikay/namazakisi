@@ -36,7 +36,6 @@ export const anaEkran: Sozluk['anaEkran'] = {
     yukleniyor: 'Pedtagad...',
     tekrarDene: 'Ulit manem',
     sadeyeDon: 'Embalingan sa simple a ilay',
-    gelecekGunler: 'Di makaludep sa manga gay a mawma pan',
   },
   akis: {
     baslik: 'Kasunudan nu manga sambayang',

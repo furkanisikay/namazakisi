@@ -36,7 +36,6 @@ export const anaEkran: Sozluk['anaEkran'] = {
     yukleniyor: 'בטעינה...',
     tekrarDene: 'ניסיון חוזר',
     sadeyeDon: 'חזרה לתצוגה הפשוטה',
-    gelecekGunler: 'אי אפשר לעבור לימים עתידיים',
   },
   akis: {
     baslik: 'מהלך היום',

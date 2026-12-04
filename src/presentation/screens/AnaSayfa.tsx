@@ -76,8 +76,9 @@ const KAZA_ONERI_GECIKMESI_MS = 1600;
 
 // Baslangic sayfasi
 const GECMIS_GUN_SAYISI = 90; // 3 ay geri
-const GELECEK_GUN_SAYISI = 1; // 1 gun ileri (yarin)
-const TOPLAM_SAYFA_SAYISI = GECMIS_GUN_SAYISI + 1 + GELECEK_GUN_SAYISI; // 3 ay geri + bugun + yarin
+// Ileriki gunler YALNIZ vakit gormek icindir: isaretleme kilitli kalir (VakitAkisi + namazToggle).
+const GELECEK_GUN_SAYISI = 30;
+const TOPLAM_SAYFA_SAYISI = GECMIS_GUN_SAYISI + 1 + GELECEK_GUN_SAYISI;
 const BASLANGIC_SAYFA_INDEKSI = GECMIS_GUN_SAYISI; // bugun
 const SAYFA_INDEKSLERI = Array.from({ length: TOPLAM_SAYFA_SAYISI }, (_, i) => i);
 
@@ -376,11 +377,10 @@ export const AnaSayfa: React.FC = () => {
     () => ISOTarihiDateNesnesiNeCevir(gunEkle(bugunuAl(), -GECMIS_GUN_SAYISI)),
     []
   );
-  const tarihSeciciEnYeni = useMemo(() => {
-    const sinir = ISOTarihiDateNesnesiNeCevir(aktifGun);
-    sinir.setHours(23, 59, 59, 999);
-    return sinir;
-  }, [aktifGun]);
+  const tarihSeciciEnYeni = useMemo(
+    () => ISOTarihiDateNesnesiNeCevir(gunEkle(bugunuAl(), GELECEK_GUN_SAYISI)),
+    []
+  );
 
   const handleTarihSecildi = useCallback((event: DateTimePickerEvent, date?: Date) => {
     setTarihSeciciGorunur(Platform.OS === 'ios');
@@ -390,16 +390,13 @@ export const AnaSayfa: React.FC = () => {
 
     const tarih = tarihiISOFormatinaCevir(date);
 
-    // Gelecek tarih secilmisse engelle
-    if (gelecekGuneGecisMi(tarih, aktifGun)) {
-      return;
-    }
-
     // Programatik geçiş: setPage'in tetikleyeceği onPageSelected'ın seçilen günü
     // "gelecek gün" sanıp aktif güne geri-snap etmesini önle (#13 kök neden).
     // Bayrak yalnız GERÇEKTEN farklı sayfaya geçişte set edilir; aynı sayfaya
     // setPage event üretmez ve bayrak asılı kalıp sonraki kaydırmayı bozardı.
     const indeks = tarihiSayfaIndeksineCevir(tarih);
+    // Sayfa araliginin disi (secici sinirlari asilirsa) yok sayilir.
+    if (indeks < 0 || indeks >= TOPLAM_SAYFA_SAYISI) return;
     dispatch(tarihiDegistir(tarih));
     namazlariGetir(tarih);
     if (indeks !== mevcutSayfaIndeksiRef.current) {
@@ -408,7 +405,7 @@ export const AnaSayfa: React.FC = () => {
       setMevcutSayfaIndeksi(indeks);
       mevcutSayfaIndeksiRef.current = indeks;
     }
-  }, [aktifGun, dispatch, namazlariGetir, tarihiSayfaIndeksineCevir]);
+  }, [dispatch, namazlariGetir, tarihiSayfaIndeksineCevir]);
 
   // Initial Load - Aktif güne git
   useEffect(() => {
@@ -734,6 +731,8 @@ export const AnaSayfa: React.FC = () => {
   // Sadece AKTİF günde + "kılındı" yönünde işaretlerken uyarı çıkar; geçmiş gün ve
   // "kılmadım" (geri alma) doğrudan geçer.
   const namazToggle = async (namazAdi: NamazAdi, tamamlandi: boolean) => {
+    // İleriki günün vakti girmemiştir: işaretlenemez (satırlar da dokunulmazdır).
+    if (gelecekGuneGecisMi(mevcutTarih, aktifGun)) return;
     if (tamamlandi && mekruhBilgi.mekruhMu && mevcutTarih === aktifGun) {
       setKerahatOnayBekleyen(namazAdi);
       return;
@@ -988,9 +987,11 @@ export const AnaSayfa: React.FC = () => {
         <Text className="text-xl font-bold" style={{ color: renkler.metin }}>
           {tarihiGorunumFormatinaCevir(sayfaTarihi)}
         </Text>
-        <Text className="text-sm mt-2" style={{ color: renkler.metinIkincil }}>
-          {metinler.anaEkran.sayfa.gecmisGun}
-        </Text>
+        {sayfaTarihi < aktifGun && (
+          <Text className="text-sm mt-2" style={{ color: renkler.metinIkincil }}>
+            {metinler.anaEkran.sayfa.gecmisGun}
+          </Text>
+        )}
       </View>
     );
     const gorunenVakitAdi = namazGorunenAdi(suankiVakitAdi, sayfaTarihiDate, cumaEtiketi);
@@ -1044,6 +1045,7 @@ export const AnaSayfa: React.FC = () => {
           toplamSayi={toplam}
           onVakitTikla={handleVakitTikla}
           aktifGunMu={aktifGunKontrol}
+          gelecekGunMu={gelecekGuneGecisMi(sayfaTarihi, aktifGun)}
           kilitli={kilitli}
           gunTarihiIso={sayfaTarihi}
           cumaEtiketi={cumaEtiketi}
@@ -1221,22 +1223,9 @@ export const AnaSayfa: React.FC = () => {
           const yeniIndeks = e.nativeEvent.position;
           const yeniTarih = sayfaIndeksiniTariheCevir(yeniIndeks);
 
-          // Programatik geçiş (açılış snap'i / tarih seçici / aktif güne dönüş) ise toast
-          // ve geri-snap YAPMA — yalnız state'i senkronize et. Bayrağı tüket.
-          const programatik = programatikGecisRef.current;
+          // Programatik geçiş bayrağını tüket. İleriki günlere kaydırmak serbesttir
+          // (yalnız vakit görmek için); işaretleme VakitAkisi ve namazToggle'da kilitlidir.
           programatikGecisRef.current = false;
-
-          // Gelecek günlere kayma engeli — SADECE kullanıcı ELLE gelecek bir güne kaydırınca.
-          // Programatik geçişler (ör. gece yarısı pager initialPage=bugün iken aktif gün dün)
-          // yanlışlıkla "gelecek gün" sayılıp toast tetiklemesin (#13 + gece yarısı bug).
-          if (!programatik && gelecekGuneGecisMi(yeniTarih, aktifGun)) {
-            HaptikServisi.uyariTitresimi();
-            kisaBildirimGoster(ma.sayfa.gelecekGunler);
-            // Aktif gune geri don
-            programatikGecisRef.current = true;
-            pagerRef.current?.setPage(tarihiSayfaIndeksineCevir(aktifGun));
-            return;
-          }
 
           setMevcutSayfaIndeksi(yeniIndeks);
           mevcutSayfaIndeksiRef.current = yeniIndeks;
