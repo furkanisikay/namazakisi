@@ -1,0 +1,64 @@
+# tohum: gecmis
+# hazirlik: animasyon-acik
+# Ilerleme: sayfa yuklenirken kaydirma + gecmis aylara gitme (oklar, yana kaydirma,
+# "Bu ay"; aylik kilma orani ayni aya gecer). Kayit hareketin kanitidir.
+appId: com.furkanisikay.namazakisi
+---
+- runFlow: _acilis.yaml
+- startRecording: ozk/ilerleme-gecmis-ay
+- tapOn: "(İlerleme|Progress)"
+# Yuklenirken kaydirma (acilis koreografisi surerken).
+- swipe:
+    start: "50%, 75%"
+    end: "50%, 35%"
+    duration: 300
+- swipe:
+    start: "50%, 35%"
+    end: "50%, 75%"
+    duration: 300
+- extendedWaitUntil:
+    visible:
+      id: "gok-paneli-govde"
+    timeout: 60000
+- waitForAnimationToEnd:
+    timeout: 5000
+- tapOn:
+    id: "ay-onceki"
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: ozk/33a-ilerleme-gecen-ay
+- tapOn:
+    id: "ay-onceki"
+- waitForAnimationToEnd:
+    timeout: 3000
+# Panelde saga kaydirma = daha eski ay.
+- swipe:
+    start: "15%, 55%"
+    end: "85%, 55%"
+    duration: 400
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: ozk/33b-ilerleme-eski-ay
+# Sola kaydirma = daha yeni ay.
+- swipe:
+    start: "85%, 55%"
+    end: "15%, 55%"
+    duration: 400
+- waitForAnimationToEnd:
+    timeout: 3000
+- scrollUntilVisible:
+    element:
+      text: "(Aylık|Monthly)"
+    direction: DOWN
+- tapOn: "(Aylık|Monthly)"
+- scrollUntilVisible:
+    element:
+      text: "(Vakit vakit|By prayer)"
+    direction: DOWN
+- takeScreenshot: ozk/33c-ilerleme-aylik-gecmis
+- tapOn:
+    id: "ay-bu-ay"
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: ozk/33d-ilerleme-aylik-bu-ay
+- stopRecording

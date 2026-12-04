@@ -176,6 +176,13 @@ hazirlik_uygula() {
 ' | tr '
 ' ' ')"
       ;;
+    animasyon-acik)
+      # Hareketin kendisi kanit (ekran kaydi): emulator-runner animasyonlari kapatir,
+      # Reanimated bunu "hareketi azalt" sayar. Kayit suresince acilir, hazirlik_bitir kapatir.
+      for a in window_animation_scale transition_animation_scale animator_duration_scale; do
+        adb shell settings put global "$a" 1
+      done
+      ;;
     dunya-kl|dunya-kl-video)
       # Dunya konumu kareleri: cihaz Kuala Lumpur saatinde (yoksa vakitler Istanbul saatiyle
       # gosterilir; imsak gece yarisina duser). `-video`: kart gecisi icin animasyonlar ACIK
@@ -234,6 +241,11 @@ hazirlik_bitir() {
       adb exec-out screencap -p > "$CIKIS/${PROFIL}-$2/46-katlanabilir-masaustu.png" || true
       adb emu sensor set hinge-angle0 180 || true
       adb shell settings delete global display_features || true
+      ;;
+    animasyon-acik)
+      for a in window_animation_scale transition_animation_scale animator_duration_scale; do
+        adb shell settings put global "$a" 0
+      done
       ;;
     dunya-kl|dunya-kl-video)
       if [ "$1" = "dunya-kl-video" ]; then
@@ -302,6 +314,17 @@ performans_olc() {
   done
   tohumla ozellik "$tema"
   maestro test scripts/maestro/performans/ilerleme-ac.yaml || echo "UYARI: ilerleme-ac tamamlanamadi"
+  # 0) Acilista: sayfa acilir acilmaz (gok paneli acilis koreografisi surerken) kaydirma —
+  # kullanicinin "yuklenirken kaydirinca takiliyor" dedigi an.
+  local boyut0 w0 h0
+  boyut0=$(adb shell wm size | sed -n 's/.*: *\([0-9]*x[0-9]*\).*/\1/p' | tail -1)
+  w0=${boyut0%x*}; h0=${boyut0#*x}
+  adb shell dumpsys gfxinfo "$PAKET" reset >/dev/null
+  for i in 1 2 3; do
+    adb shell input swipe "$((w0 / 2))" "$((h0 * 3 / 4))" "$((w0 / 2))" "$((h0 / 3))" 300
+    adb shell input swipe "$((w0 / 2))" "$((h0 / 3))" "$((w0 / 2))" "$((h0 * 3 / 4))" 300
+  done
+  adb shell dumpsys gfxinfo "$PAKET" framestats > "$CIKIS/performans-ilerleme-acilista.txt"
   sleep 24   # acilis koreografisi + tek nefeslik nabiz/parilti bitsin (sonlu; bosta sifir hareket)
   local boyut w h
   boyut=$(adb shell wm size | sed -n 's/.*: *\([0-9]*x[0-9]*\).*/\1/p' | tail -1)
@@ -322,7 +345,7 @@ performans_olc() {
   adb shell dumpsys gfxinfo "$PAKET" framestats > "$CIKIS/performans-ilerleme-kaydirma.txt"
   {
     echo "### Ilerleme performansi (gfxinfo, $(git rev-parse --short HEAD))"
-    for tur in bosta kaydirma; do
+    for tur in acilista bosta kaydirma; do
       echo ""
       echo "**$tur**"
       echo '```'
