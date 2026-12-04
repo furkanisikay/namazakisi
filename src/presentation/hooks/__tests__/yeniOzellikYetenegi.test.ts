@@ -193,10 +193,10 @@ describe('yeni özellik yeteneği — iPhone bildirim sesi', () => {
     expect(yeniOzellikGorunurMu(ses)).toBe(true);
   });
 
-  it('Android\'in ses öğeleri Android\'de kalır (sistem seçicisi/titreşim iPhone\'da yok)', () => {
-    const bul = (id: string) => YENI_OZELLIKLER.find((o) => o.id === id)!.platformlar;
-    expect(bul('muhafiz-bildirim-sesi-secimi')).toEqual(['android']);
-    expect(bul('vakit-girdi-sesi-ve-kendi-dosyaniz')).toEqual(['android']);
+  it('Android\'in ses öğesi Android\'de kalır (sistem seçicisi/titreşim iPhone\'da yok)', () => {
+    const android = YENI_OZELLIKLER.find((o) => o.id === 'vakit-girdi-sesi-ve-kendi-dosyaniz')!;
+    expect(android.platformlar).toEqual(['android']);
+    expect(android.oncekiIdler).toContain('muhafiz-bildirim-sesi-secimi');
   });
 });
 

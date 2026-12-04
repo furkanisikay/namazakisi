@@ -85,8 +85,8 @@ export interface YeniOzellik {
 export type YeniOzellikCevirisi = Pick<YeniOzellik, 'baslik' | 'aciklama' | 'detayAciklama' | 'ctaEtiketi' | 'detaylar'>;
 
 export const YENI_OZELLIKLER: YeniOzellik[] = [
-    // iPhone'da bildirim sesi seçimi. Android'in öğeleri ('muhafiz-bildirim-sesi-secimi',
-    // 'vakit-girdi-sesi-ve-kendi-dosyaniz') sistem ses seçicisini, titreşimi ve sonuna kadar
+    // iPhone'da bildirim sesi seçimi. Android'in öğesi ('vakit-girdi-sesi-ve-kendi-dosyaniz')
+    // sistem ses seçicisini, titreşimi ve sonuna kadar
     // çalan sesi anlatır — iPhone'da üçü de yok; yol farklı olduğundan iki öğe (günün ayeti
     // öğeleriyle aynı gerekçe). Yetenek: kendi dosyanızı ekleyen native ikili.
     {
@@ -96,7 +96,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
         tarih: '2026-11-07',
         baslik: 'Hatırlatma sesini siz seçin',
         aciklama:
-            'Namaz Muhafızı adımları ve vakit bildirimleri için uygulamanın seslerinden birini seçebilir ya da kendi ses dosyanızı ekleyebilirsiniz.',
+            '"Vakit çıkmadan" hatırlatmaları ve vakit bildirimleri için uygulamanın seslerinden birini seçebilir ya da kendi ses dosyanızı ekleyebilirsiniz.',
         detayAciklama:
             'Bir hatırlatma adımının ayarlarında ya da Hatırlatmalar > Vakit girince sayfasında ses satırına dokunduğunuzda liste açılır: uygulamanın sesi, dört yeni ses ve eklediğiniz dosyalar. Her sesi seçmeden önce dinleyebilirsiniz. "Kendi dosyanızdan seçin" ile telefonunuzdaki bir ses dosyasını, örneğin bir ezan kaydını ekleyebilirsiniz; bildirim sesi en çok 30 saniye çaldığı için daha uzun bir dosyanın ilk 30 saniyesi kullanılır. Eklediğiniz sesleri listeden silebilirsiniz.',
         ikon: 'music',
@@ -114,7 +114,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
             en: {
                 baslik: 'Choose your reminder sound',
                 aciklama:
-                    'Pick one of the app’s sounds for Prayer Guardian steps and prayer time notifications, or add your own sound file.',
+                    'Pick one of the app’s sounds for "Before the time ends" reminders and prayer time notifications, or add your own sound file.',
                 detayAciklama:
                     'Tap the sound row in a reminder step’s settings or on Reminders > At prayer time to open the list: the app sound, four new sounds and the files you added. You can listen to each sound before choosing it. With "Choose your own file" you can add a sound file from your phone, such as an adhan recording; a notification sound plays for up to 30 seconds, so the first 30 seconds of a longer file are used. You can delete the sounds you added from the list.',
                 ctaEtiketi: 'Choose your sound',
@@ -2026,33 +2026,33 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
             },
         },
     },
-    // Arayüz dili: İngilizce (beta) ve dil seçici (spec 2026-10-24 §9).
+    // Arayüz dili: 78 dil (Türkçe dışındakiler beta) ve dil seçici (spec 2026-10-24 §9).
     {
         id: 'uygulama-dili',
         platformlar: ['android', 'ios'],
         surum: '0.71.0',
         tarih: '2026-10-24',
-        baslik: 'Uygulamayı İngilizce de kullanabilirsiniz',
-        aciklama: 'Ayarlar › Dil bölümünden İngilizceyi seçebilirsiniz. Bildirimler, sesli okuma ve widget da seçtiğiniz dilde olur.',
+        baslik: 'Uygulama 78 dilde',
+        aciklama: 'Ayarlar › Dil bölümünden 78 dilden birini seçebilirsiniz. Bildirimler, sesli okuma ve widget da seçtiğiniz dilde olur.',
         detayAciklama:
-            'Telefonunuzun dili İngilizceyse uygulama kendiliğinden İngilizce açılır. "Cihazın dili" ya da Türkçe seçeneğiyle istediğiniz zaman değiştirebilirsiniz.',
+            'Telefonunuzun dili bu dillerden biriyse uygulama kendiliğinden o dilde açılır. "Cihazın dili" seçeneğiyle ya da listeden başka bir dil seçerek istediğiniz zaman değiştirebilirsiniz. Arapça, Urduca ve Farsça gibi dillerde ekran sağdan sola dizilir.',
         ikon: 'language',
         hedefSayfa: 'DilAyarlari',
         ctaEtiketi: 'Dil ayarını açın',
         detaylar: [
-            'İngilizce çeviri beta aşamasındadır.',
+            'Türkçe dışındaki çeviriler beta aşamasındadır.',
             'Dil, namaz vakitlerinin hesabını değiştirmez.',
             'Türkçe dışındaki dillerde ayetler QuranEnc mealiyle gösterilir; hadisler gösterilmez.',
         ],
         ceviri: {
             en: {
-                baslik: 'Use the app in English',
-                aciklama: 'Choose English in Settings › Language. Notifications, read-aloud and widgets follow the language you choose.',
+                baslik: 'The app speaks 78 languages',
+                aciklama: 'Choose any of 78 languages in Settings › Language. Notifications, read-aloud and widgets follow the language you choose.',
                 detayAciklama:
-                    'If your phone is set to English, the app opens in English. You can switch to "Device language" or Turkish at any time.',
+                    'If your phone is set to one of these languages, the app opens in it. You can switch to "Device language" or pick another language at any time. Arabic, Urdu, Persian and similar languages are laid out right to left.',
                 ctaEtiketi: 'Open language settings',
                 detaylar: [
-                    'The English translation is in beta.',
+                    'Translations other than Turkish are in beta.',
                     "The language doesn't change how prayer times are calculated.",
                     'In languages other than Turkish, Quran verses are shown with the QuranEnc translation; hadith are not shown.',
                 ],
@@ -3774,9 +3774,9 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
         tarih: '2026-10-22',
         baslik: 'Allah kabul etsin',
         aciklama:
-            'Namazı işaretlediğinizde artık "Kılındı" değil, "Allah kabul etsin" yazar. Cuma, kandil, bayram ve Ramazan günlerinde başlıkta kısa bir selam görürsünüz.',
+            'Namazı işaretlediğinizde "Allah kabul etsin" yazar. Cuma, kandil, bayram ve Ramazan günlerinde başlıkta kısa bir selam görürsünüz.',
         detayAciklama:
-            'Kıldım düğmesi, saat ve sesli asistan aynı duayı söyler; beş vakti tamamladığınız gün kısa bir kart çıkar. Kandil ve bayram günleri Diyanet takviminden alınır. Vakit simgeleri de yenilendi: her vakit saatinizdeki simgeyle aynı.',
+            'Kıldım düğmesi, saat ve sesli asistan aynı duayı söyler; beş vakti tamamladığınız gün kısa bir kart çıkar. Kandil ve bayram günleri Diyanet takviminden alınır. Her vaktin simgesi saatinizdekiyle aynıdır.',
         detaylar: [
             'Kıldım sonrası "Allah kabul etsin" — sabah ve yatsıda kısa selam',
             'Beş vakit tamam olunca kısa bir dua kartı',
@@ -3790,7 +3790,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
                 aciklama:
                     'When you mark a prayer, it says "May Allah accept it". On Fridays, Eid and in Ramadan you see a short greeting at the top.',
                 detayAciklama:
-                    'The I\'ve prayed button, your watch and the voice assistant say the same prayer; on a day you complete all five prayers, a short card appears. Each prayer now has its own icon, the same as on your watch.',
+                    'The I\'ve prayed button, your watch and the voice assistant say the same prayer; on a day you complete all five prayers, a short card appears. Each prayer has its own icon, the same as on your watch.',
                 detaylar: [
                     '"May Allah accept it" after you pray — a short greeting at Fajr and Isha',
                     'A short card when all five prayers are done',
@@ -3801,7 +3801,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
             id: {
                 baslik: 'Semoga Allah menerimanya',
                 aciklama: 'Saat Anda menandai salat, tampil "Semoga Allah menerimanya". Pada hari Jumat, Hari Raya, dan bulan Ramadan, Anda melihat salam singkat di bagian atas.',
-                detayAciklama: 'Tombol Sudah salat, jam tangan Anda, dan asisten suara mengucapkan doa yang sama; pada hari Anda menunaikan kelima salat, muncul kartu singkat. Setiap waktu salat kini memiliki ikon sendiri, sama seperti di jam tangan Anda.',
+                detayAciklama: 'Tombol Sudah salat, jam tangan Anda, dan asisten suara mengucapkan doa yang sama; pada hari Anda menunaikan kelima salat, muncul kartu singkat. Setiap waktu salat memiliki ikon sendiri, sama seperti di jam tangan Anda.',
                 detaylar: [
                     '"Semoga Allah menerimanya" setelah salat — salam singkat saat Subuh dan Isya',
                     'Kartu singkat saat kelima salat telah ditunaikan',
@@ -3812,7 +3812,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
             de: {
                 baslik: 'Möge Allah es annehmen',
                 aciklama: 'Wenn Sie ein Gebet markieren, erscheint „Möge Allah es annehmen“. Freitags, an den Festtagen und im Ramadan sehen Sie oben einen kurzen Gruß.',
-                detayAciklama: 'Die Taste „Ich habe gebetet“, Ihre Uhr und der Sprachassistent sprechen dasselbe Bittgebet; an einem Tag, an dem Sie alle fünf Gebete verrichten, erscheint eine kurze Karte. Jedes Gebet hat jetzt ein eigenes Symbol, dasselbe wie auf Ihrer Uhr.',
+                detayAciklama: 'Die Taste „Ich habe gebetet“, Ihre Uhr und der Sprachassistent sprechen dasselbe Bittgebet; an einem Tag, an dem Sie alle fünf Gebete verrichten, erscheint eine kurze Karte. Jedes Gebet hat ein eigenes Symbol, dasselbe wie auf Ihrer Uhr.',
                 detaylar: [
                     '„Möge Allah es annehmen“ nach dem Gebet — ein kurzer Gruß zu Fajr und Isha',
                     'Eine kurze Karte, wenn alle fünf Gebete verrichtet sind',
@@ -3823,7 +3823,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
             fr: {
                 baslik: 'Qu’Allah l’accepte',
                 aciklama: 'Quand vous marquez une prière, l’application vous dit « Qu’Allah l’accepte ». Le vendredi, pendant l’Aïd et pendant le Ramadan, une courte salutation apparaît en haut de l’écran.',
-                detayAciklama: 'Le bouton « J’ai prié », votre montre et l’assistant vocal disent la même invocation ; le jour où vous accomplissez les cinq prières, une courte carte apparaît. Chaque prière a désormais sa propre icône, la même que sur votre montre.',
+                detayAciklama: 'Le bouton « J’ai prié », votre montre et l’assistant vocal disent la même invocation ; le jour où vous accomplissez les cinq prières, une courte carte apparaît. Chaque prière a sa propre icône, la même que sur votre montre.',
                 detaylar: [
                     '« Qu’Allah l’accepte » après la prière — une courte salutation à Fajr et à Isha',
                     'Une courte carte quand les cinq prières sont accomplies',
@@ -3834,7 +3834,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
             bs: {
                 baslik: 'Allah kabul ejlesun',
                 aciklama: 'Kada označite namaz, aplikacija kaže „Allah kabul ejlesun”. Petkom, za bajram i u ramazanu na vrhu vidite kratku čestitku.',
-                detayAciklama: 'Dugme „Klanjano”, Vaš sat i glasovni asistent izgovaraju istu dovu; na dan kada klanjate svih pet vakata pojavljuje se kratka kartica. Svaki vakat sada ima vlastitu ikonu, istu kao na Vašem satu.',
+                detayAciklama: 'Dugme „Klanjano”, Vaš sat i glasovni asistent izgovaraju istu dovu; na dan kada klanjate svih pet vakata pojavljuje se kratka kartica. Svaki vakat ima vlastitu ikonu, istu kao na Vašem satu.',
                 detaylar: [
                     '„Allah kabul ejlesun” nakon namaza — kratak selam u zoru i na jaciji',
                     'Kratka kartica kada su klanjani svi vakti',
@@ -3845,7 +3845,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
             ru: {
                 baslik: 'Да примет Аллах',
                 aciklama: 'Когда вы отмечаете намаз, приложение говорит «Да примет Аллах». По пятницам, в праздники Ид и в Рамадан вверху появляется короткое приветствие.',
-                detayAciklama: 'Кнопка «Намаз совершён», часы и голосовой помощник произносят одно и то же пожелание; в день, когда совершены все пять намазов, появляется короткая карточка. У каждого намаза теперь свой значок — такой же, как на часах.',
+                detayAciklama: 'Кнопка «Намаз совершён», часы и голосовой помощник произносят одно и то же пожелание; в день, когда совершены все пять намазов, появляется короткая карточка. У каждого намаза свой значок — такой же, как на часах.',
                 detaylar: [
                     '«Да примет Аллах» после намаза — короткое приветствие на Фаджр и Иша',
                     'Короткая карточка, когда совершены все пять намазов',
@@ -3856,7 +3856,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
             ms: {
                 baslik: 'Semoga Allah menerimanya',
                 aciklama: 'Apabila anda menandakan solat, aplikasi mengucapkan "Semoga Allah menerimanya". Pada hari Jumaat, Hari Raya dan bulan Ramadan, anda melihat ucapan ringkas di bahagian atas.',
-                detayAciklama: 'Butang Sudah solat, jam tangan anda dan pembantu suara mengucapkan doa yang sama; pada hari anda melengkapkan kelima-lima waktu, satu kad ringkas dipaparkan. Setiap waktu solat kini mempunyai ikonnya sendiri, sama seperti di jam tangan anda.',
+                detayAciklama: 'Butang Sudah solat, jam tangan anda dan pembantu suara mengucapkan doa yang sama; pada hari anda melengkapkan kelima-lima waktu, satu kad ringkas dipaparkan. Setiap waktu solat mempunyai ikonnya sendiri, sama seperti di jam tangan anda.',
                 detaylar: [
                     '"Semoga Allah menerimanya" selepas anda solat — ucapan ringkas pada waktu Subuh dan Isyak',
                     'Kad ringkas apabila kelima-lima waktu selesai',
@@ -3867,7 +3867,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
             ar: {
                 baslik: 'تقبّل الله',
                 aciklama: 'عند وضع علامة على صلاة يظهر «تقبّل الله». وفي الجمعة والعيد ورمضان تظهر تحية قصيرة في الأعلى.',
-                detayAciklama: 'زر «صلّيتُ» وساعتك والمساعد الصوتي تقول الدعاء نفسه؛ وفي اليوم الذي تكتمل فيه الصلوات الخمس تظهر بطاقة قصيرة. ولكل صلاة الآن أيقونتها الخاصة، كما في ساعتك.',
+                detayAciklama: 'زر «صلّيتُ» وساعتك والمساعد الصوتي تقول الدعاء نفسه؛ وفي اليوم الذي تكتمل فيه الصلوات الخمس تظهر بطاقة قصيرة. ولكل صلاة أيقونتها الخاصة، كما في ساعتك.',
                 detaylar: [
                     '«تقبّل الله» بعد الصلاة — وتحية قصيرة عند الفجر والعشاء',
                     'بطاقة قصيرة عند اكتمال الصلوات الخمس',
@@ -3878,7 +3878,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
             ur: {
                 baslik: 'اللہ قبول فرمائے',
                 aciklama: 'نماز پر نشان لگانے پر “اللہ قبول فرمائے” کہا جاتا ہے۔ جمعہ، عید اور رمضان میں اوپر ایک مختصر سلام نظر آتا ہے۔',
-                detayAciklama: '“نماز پڑھ لی” کا بٹن، آپ کی گھڑی اور صوتی معاون ایک ہی دعا کہتے ہیں؛ جس دن پانچوں نمازیں مکمل ہوں، ایک مختصر کارڈ نظر آتا ہے۔ اب ہر نماز کا اپنا آئیکن ہے، بالکل گھڑی کی طرح۔',
+                detayAciklama: '“نماز پڑھ لی” کا بٹن، آپ کی گھڑی اور صوتی معاون ایک ہی دعا کہتے ہیں؛ جس دن پانچوں نمازیں مکمل ہوں، ایک مختصر کارڈ نظر آتا ہے۔ ہر نماز کا اپنا آئیکن ہے، بالکل گھڑی کی طرح۔',
                 detaylar: [
                     'نماز کے بعد “اللہ قبول فرمائے” — فجر اور عشاء میں ایک مختصر سلام',
                     'پانچوں نمازیں مکمل ہونے پر ایک مختصر کارڈ',
@@ -3889,7 +3889,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
             es: {
                 baslik: 'Que Allah lo acepte',
                 aciklama: 'Cuando marca un rezo, aparece «Que Allah lo acepte». Los viernes, en el Eid y en Ramadán verá un breve saludo arriba.',
-                detayAciklama: 'El botón «Ya recé», su reloj y el asistente de voz dicen la misma súplica; el día en que completa los cinco rezos aparece una tarjeta breve. Cada rezo tiene ahora su propio icono, el mismo que en su reloj.',
+                detayAciklama: 'El botón «Ya recé», su reloj y el asistente de voz dicen la misma súplica; el día en que completa los cinco rezos aparece una tarjeta breve. Cada rezo tiene su propio icono, el mismo que en su reloj.',
                 detaylar: [
                     '«Que Allah lo acepte» después de rezar — un breve saludo en Fajr e Isha',
                     'Una tarjeta breve cuando completa los cinco rezos',
@@ -3900,7 +3900,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
             nl: {
                 baslik: 'Moge Allah het accepteren',
                 aciklama: 'Als u een gebed markeert, staat er "Moge Allah het accepteren". Op vrijdag, met Eid en tijdens ramadan ziet u bovenaan een korte groet.',
-                detayAciklama: 'De knop Gebeden, uw horloge en de spraakassistent zeggen dezelfde smeekbede; op een dag waarop u alle vijf gebeden voltooit, verschijnt een korte kaart. Elk gebed heeft nu een eigen pictogram, hetzelfde als op uw horloge.',
+                detayAciklama: 'De knop Gebeden, uw horloge en de spraakassistent zeggen dezelfde smeekbede; op een dag waarop u alle vijf gebeden voltooit, verschijnt een korte kaart. Elk gebed heeft een eigen pictogram, hetzelfde als op uw horloge.',
                 detaylar: [
                     '"Moge Allah het accepteren" na het gebed — een korte groet bij Fajr en Isha',
                     'Een korte kaart als alle vijf gebeden zijn verricht',
@@ -3911,7 +3911,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
             sq: {
                 baslik: 'Allahu e pranoftë',
                 aciklama: 'Kur shënoni një namaz, shfaqet "Allahu e pranoftë". Në xhuma, në Bajram dhe në Ramazan shihni një urim të shkurtër në krye.',
-                detayAciklama: 'Butoni "E fala", ora dhe asistenti zanor thonë të njëjtën lutje; në ditën kur i plotësoni të pesë vaktet shfaqet një kartë e shkurtër. Çdo vakt tani ka ikonën e vet, të njëjtën si në orë.',
+                detayAciklama: 'Butoni "E fala", ora dhe asistenti zanor thonë të njëjtën lutje; në ditën kur i plotësoni të pesë vaktet shfaqet një kartë e shkurtër. Çdo vakt ka ikonën e vet, të njëjtën si në orë.',
                 detaylar: [
                     '"Allahu e pranoftë" pas namazit — një urim i shkurtër në sabah dhe në jaci',
                     'Një kartë e shkurtër kur plotësohen të pesë vaktet',
@@ -3922,7 +3922,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
             hi: {
                 baslik: 'अल्लाह क़बूल करे',
                 aciklama: 'नमाज़ पर निशान लगाने पर “अल्लाह क़बूल करे” कहा जाता है। जुमा, ईद और रमज़ान में ऊपर एक छोटा सा सलाम दिखता है।',
-                detayAciklama: '“नमाज़ पढ़ ली” का बटन, आपकी घड़ी और वॉइस असिस्टेंट एक ही दुआ कहते हैं; जिस दिन पाँचों नमाज़ें पूरी हों, एक छोटा कार्ड दिखता है। अब हर नमाज़ का अपना आइकन है, बिल्कुल घड़ी की तरह।',
+                detayAciklama: '“नमाज़ पढ़ ली” का बटन, आपकी घड़ी और वॉइस असिस्टेंट एक ही दुआ कहते हैं; जिस दिन पाँचों नमाज़ें पूरी हों, एक छोटा कार्ड दिखता है। हर नमाज़ का अपना आइकन है, बिल्कुल घड़ी की तरह।',
                 detaylar: [
                     'नमाज़ के बाद “अल्लाह क़बूल करे” — फ़ज्र और इशा में एक छोटा सा सलाम',
                     'पाँचों नमाज़ें पूरी होने पर एक छोटा कार्ड',
@@ -3933,7 +3933,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
             bn: {
                 baslik: 'আল্লাহ কবুল করুন',
                 aciklama: 'নামাজ চিহ্নিত করলে "আল্লাহ কবুল করুন" বলা হয়। শুক্রবার, ঈদ ও রমজানে ওপরে একটি ছোট শুভেচ্ছা দেখতে পাবেন।',
-                detayAciklama: '"নামাজ পড়েছি" বোতাম, আপনার ঘড়ি ও ভয়েস অ্যাসিস্ট্যান্ট একই দোয়া বলে; যেদিন পাঁচ ওয়াক্তই পূর্ণ করেন, সেদিন একটি ছোট কার্ড দেখা যায়। প্রতিটি নামাজের এখন নিজস্ব আইকন আছে, আপনার ঘড়ির মতোই।',
+                detayAciklama: '"নামাজ পড়েছি" বোতাম, আপনার ঘড়ি ও ভয়েস অ্যাসিস্ট্যান্ট একই দোয়া বলে; যেদিন পাঁচ ওয়াক্তই পূর্ণ করেন, সেদিন একটি ছোট কার্ড দেখা যায়। প্রতিটি নামাজের নিজস্ব আইকন আছে, আপনার ঘড়ির মতোই।',
                 detaylar: [
                     'নামাজের পর "আল্লাহ কবুল করুন" — ফজর ও ইশায় একটি ছোট শুভেচ্ছা',
                     'পাঁচ ওয়াক্ত পূর্ণ হলে একটি ছোট কার্ড',
@@ -3944,7 +3944,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
             fa: {
                 baslik: 'قبول باشد',
                 aciklama: 'وقتی نمازی را علامت می‌زنید، «قبول باشد» گفته می‌شود. روزهای جمعه، عید و در رمضان تبریکی کوتاه در بالا می‌بینید.',
-                detayAciklama: 'دکمهٔ «خواندم»، ساعت شما و دستیار صوتی همین دعا را می‌گویند؛ در روزی که هر پنج نماز را کامل کنید، کارتی کوتاه نمایش داده می‌شود. هر نماز اکنون نماد خودش را دارد، همان که روی ساعت شماست.',
+                detayAciklama: 'دکمهٔ «خواندم»، ساعت شما و دستیار صوتی همین دعا را می‌گویند؛ در روزی که هر پنج نماز را کامل کنید، کارتی کوتاه نمایش داده می‌شود. هر نماز نماد خودش را دارد، همان که روی ساعت شماست.',
                 detaylar: [
                     '«قبول باشد» پس از نماز — و سلامی کوتاه هنگام صبح و عشا',
                     'کارتی کوتاه وقتی هر پنج نماز خوانده شود',
@@ -3955,7 +3955,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
             ps: {
                 baslik: 'الله دې قبول کړي',
                 aciklama: 'کله چې یو لمونځ نښه کړئ، «الله دې قبول کړي» وايي. د جمعې، اختر او رمضان په ورځو کې په پورته برخه کې یو لنډ سلام ګورئ.',
-                detayAciklama: 'د «لمونځ مې وکړ» تڼۍ، ستاسو ساعت او غږیز مرستیال همغه دعا وايي؛ په هغه ورځ چې ټول پنځه لمونځونه بشپړ کړئ، یو لنډ کارت ښکاري. اوس هر لمونځ خپله نښه لري، لکه ستاسو په ساعت کې.',
+                detayAciklama: 'د «لمونځ مې وکړ» تڼۍ، ستاسو ساعت او غږیز مرستیال همغه دعا وايي؛ په هغه ورځ چې ټول پنځه لمونځونه بشپړ کړئ، یو لنډ کارت ښکاري. هر لمونځ خپله نښه لري، لکه ستاسو په ساعت کې.',
                 detaylar: [
                     'له لمانځه وروسته «الله دې قبول کړي» — د سهار او ماسخوتن په وخت لنډ سلام',
                     'کله چې ټول پنځه لمونځونه بشپړ شي، یو لنډ کارت',
@@ -3966,7 +3966,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
             ckb: {
                 baslik: 'خوا قبوڵی بکات',
                 aciklama: 'کاتێک نوێژێک نیشانە دەکەن، دەڵێت «خوا قبوڵی بکات». ڕۆژانی ھەینی، جەژن و لە ڕەمەزاندا سڵاوێکی کورت لە سەرەوە دەبینن.',
-                detayAciklama: 'دوگمەی «نوێژم کرد»، کاتژمێرەکەتان و یاریدەدەری دەنگی ھەمان دوعا دەڵێن؛ لەو ڕۆژەی ھەر پێنج نوێژەکە تەواو دەکەن، کارتێکی کورت دەردەکەوێت. ھەر نوێژێک ئێستا ئایکۆنی خۆی ھەیە، ھەمان ئەوەی سەر کاتژمێرەکەتان.',
+                detayAciklama: 'دوگمەی «نوێژم کرد»، کاتژمێرەکەتان و یاریدەدەری دەنگی ھەمان دوعا دەڵێن؛ لەو ڕۆژەی ھەر پێنج نوێژەکە تەواو دەکەن، کارتێکی کورت دەردەکەوێت. ھەر نوێژێک ئایکۆنی خۆی ھەیە، ھەمان ئەوەی سەر کاتژمێرەکەتان.',
                 detaylar: [
                     '«خوا قبوڵی بکات» دوای نوێژکردن — سڵاوێکی کورت لە بەیانی و خەوتناندا',
                     'کارتێکی کورت کاتێک ھەر پێنج نوێژەکە کراون',
@@ -3977,7 +3977,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
             ug: {
                 baslik: 'ئاللاھ قوبۇل قىلسۇن',
                 aciklama: 'نامازنى بەلگىلىگىنىڭىزدە «ئاللاھ قوبۇل قىلسۇن» دەپ يېزىلىدۇ. جۈمە، ھېيت ۋە رامىزان كۈنلىرىدە ئۈستىدە قىسقا بىر سالام كۆرىسىز.',
-                detayAciklama: '«ناماز ئوقۇدۇم» كۇنۇپكىسى، سائىتىڭىز ۋە ئاۋازلىق ياردەمچى ئوخشاش دۇئانى ئېيتىدۇ؛ بەش ۋاق نامازنى تولۇق ئوقۇغان كۈنىڭىزدە قىسقا بىر كارتا چىقىدۇ. ھەر بىر نامازنىڭ ئەمدى ئۆز بەلگىسى بار، سائىتىڭىزدىكى بىلەن ئوخشاش.',
+                detayAciklama: '«ناماز ئوقۇدۇم» كۇنۇپكىسى، سائىتىڭىز ۋە ئاۋازلىق ياردەمچى ئوخشاش دۇئانى ئېيتىدۇ؛ بەش ۋاق نامازنى تولۇق ئوقۇغان كۈنىڭىزدە قىسقا بىر كارتا چىقىدۇ. ھەر بىر نامازنىڭ ئۆز بەلگىسى بار، سائىتىڭىزدىكى بىلەن ئوخشاش.',
                 detaylar: [
                     'ناماز ئوقۇغاندىن كېيىن «ئاللاھ قوبۇل قىلسۇن» — بامدات ۋە خۇپتەندە قىسقا سالام',
                     'بەش ۋاق ناماز تولۇق بولغاندا قىسقا بىر كارتا',
@@ -3988,7 +3988,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
             az: {
                 baslik: 'Allah qəbul etsin',
                 aciklama: 'Namazı qeyd etdikdə "Allah qəbul etsin" deyilir. Cümə, bayram və Ramazan günlərində yuxarıda qısa təbrik görürsünüz.',
-                detayAciklama: 'Qıldım düyməsi, saatınız və səsli köməkçi eyni duanı deyir; beş vaxtı tamamladığınız gün qısa kart çıxır. Hər namazın indi öz nişanı var, saatınızdakı ilə eyni.',
+                detayAciklama: 'Qıldım düyməsi, saatınız və səsli köməkçi eyni duanı deyir; beş vaxtı tamamladığınız gün qısa kart çıxır. Hər namazın öz nişanı var, saatınızdakı ilə eyni.',
                 detaylar: [
                     'Namazdan sonra "Allah qəbul etsin" — sübhdə və işada qısa salam',
                     'Beş vaxt tamamlananda qısa kart',
@@ -3999,7 +3999,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
             uz: {
                 baslik: 'Аллоҳ қабул қилсин',
                 aciklama: 'Намозни белгилаганингизда «Аллоҳ қабул қилсин» деб ёзилади. Жума, ҳайит ва Рамазон кунларида тепада қисқа салом кўрасиз.',
-                detayAciklama: '«Ўқидим» тугмаси, соатингиз ва овозли ёрдамчи бир хил дуони айтади; беш вақтни тўлиқ ўқиган кунингиз қисқа карточка чиқади. Ҳар бир намознинг энди ўз белгиси бор, соатингиздагидек.',
+                detayAciklama: '«Ўқидим» тугмаси, соатингиз ва овозли ёрдамчи бир хил дуони айтади; беш вақтни тўлиқ ўқиган кунингиз қисқа карточка чиқади. Ҳар бир намознинг ўз белгиси бор, соатингиздагидек.',
                 detaylar: [
                     'Ўқиганингиздан кейин «Аллоҳ қабул қилсин» — бомдод ва хуфтонда қисқа салом',
                     'Беш вақт тўлиқ бўлганда қисқа карточка',
@@ -4021,7 +4021,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
             ky: {
                 baslik: 'Алла кабыл кылсын',
                 aciklama: 'Намазды белгилегениңизде «Алла кабыл кылсын» деп айтылат. Жума күнү, айтта жана Рамазанда жогору жакта кыска куттуктоо көрүнөт.',
-                detayAciklama: '«Окудум» баскычы, саатыңыз жана үн жардамчысы бир эле дубаны айтат; беш намаздын баарын окуган күнү кыска карточка пайда болот. Ар бир намаздын эми өз белгиси бар, саатыңыздагыдай эле.',
+                detayAciklama: '«Окудум» баскычы, саатыңыз жана үн жардамчысы бир эле дубаны айтат; беш намаздын баарын окуган күнү кыска карточка пайда болот. Ар бир намаздын өз белгиси бар, саатыңыздагыдай эле.',
                 detaylar: [
                     'Намаздан кийин «Алла кабыл кылсын» — багымдатта жана куптанда кыска тилек',
                     'Беш намаздын баары окулганда кыска карточка',
@@ -4032,7 +4032,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
             tg: {
                 baslik: 'Худо қабул кунад',
                 aciklama: 'Вақте ки намозро қайд мекунед, «Худо қабул кунад» гуфта мешавад. Дар рӯзҳои ҷумъа, ид ва дар Рамазон дар боло табрики кӯтоҳ мебинед.',
-                detayAciklama: 'Тугмаи «Хондам», соати Шумо ва ёрдамчии овозӣ ҳамон дуоро мегӯянд; дар рӯзе, ки ҳар панҷ вақтро пурра мекунед, корти кӯтоҳ пайдо мешавад. Ҳоло ҳар намоз нишонаи худро дорад, ҳамон тавре ки дар соататон.',
+                detayAciklama: 'Тугмаи «Хондам», соати Шумо ва ёрдамчии овозӣ ҳамон дуоро мегӯянд; дар рӯзе, ки ҳар панҷ вақтро пурра мекунед, корти кӯтоҳ пайдо мешавад. Ҳар намоз нишонаи худро дорад, ҳамон тавре ки дар соататон.',
                 detaylar: [
                     '«Худо қабул кунад» пас аз намоз — саломи кӯтоҳ дар бомдод ва хуфтан',
                     'Корти кӯтоҳ ҳангоми пурра шудани ҳар панҷ вақт',
@@ -4043,7 +4043,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
             sw: {
                 baslik: 'Mwenyezi Mungu aikubali',
                 aciklama: 'Unapoweka alama Swala, inasema "Mwenyezi Mungu aikubali". Siku za Ijumaa, Idi na katika Ramadhani unaona salamu fupi juu.',
-                detayAciklama: 'Kitufe cha Nimeswali, saa yako na msaidizi wa sauti husema dua ile ile; siku unayokamilisha Swala zote tano, kadi fupi inaonekana. Kila Swala sasa ina ikoni yake, ile ile kama kwenye saa yako.',
+                detayAciklama: 'Kitufe cha Nimeswali, saa yako na msaidizi wa sauti husema dua ile ile; siku unayokamilisha Swala zote tano, kadi fupi inaonekana. Kila Swala ina ikoni yake, ile ile kama kwenye saa yako.',
                 detaylar: [
                     '"Mwenyezi Mungu aikubali" baada ya kuswali — salamu fupi wakati wa Alfajiri na Isha',
                     'Kadi fupi Swala zote tano zikikamilika',
@@ -4054,7 +4054,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
             ha: {
                 baslik: 'Allah ya karɓa',
                 aciklama: 'Idan kuka yi alamar salla, tana cewa "Allah ya karɓa". A ranar Jummaʼa, Sallah da Ramadan kuna ganin gajeriyar gaisuwa a sama.',
-                detayAciklama: 'Maɓallin Na yi salla, agogonku da mataimakin murya suna faɗin adduʼa ɗaya; a ranar da kuka kammala salloli biyar duka, ƙaramin kati yana bayyana. Yanzu kowace salla tana da alamarta, iri ɗaya da ta agogonku.',
+                detayAciklama: 'Maɓallin Na yi salla, agogonku da mataimakin murya suna faɗin adduʼa ɗaya; a ranar da kuka kammala salloli biyar duka, ƙaramin kati yana bayyana. Kowace salla tana da alamarta, iri ɗaya da ta agogonku.',
                 detaylar: [
                     '"Allah ya karɓa" bayan kun yi salla — gajeriyar gaisuwa a Asuba da Isha',
                     'Ƙaramin kati idan an kammala salloli biyar duka',
@@ -4065,7 +4065,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
             am: {
                 baslik: 'አላህ ይቀበለው',
                 aciklama: 'ሶላትን ምልክት ሲያደርጉ “አላህ ይቀበለው” ይላል። በዓርብ፣ በዒድ እና በረመዳን ከላይ አጭር ሰላምታ ያያሉ።',
-                detayAciklama: 'የ“ሰገድኩ” አዝራር፣ ሰዓትዎ እና የድምፅ ረዳቱ ተመሳሳይ ዱዓ ይላሉ፤ አምስቱንም ሶላቶች ባጠናቀቁበት ቀን አጭር ካርድ ይታያል። እያንዳንዱ ሶላት አሁን ልክ እንደ ሰዓትዎ የራሱ ምልክት አለው።',
+                detayAciklama: 'የ“ሰገድኩ” አዝራር፣ ሰዓትዎ እና የድምፅ ረዳቱ ተመሳሳይ ዱዓ ይላሉ፤ አምስቱንም ሶላቶች ባጠናቀቁበት ቀን አጭር ካርድ ይታያል። እያንዳንዱ ሶላት ልክ እንደ ሰዓትዎ የራሱ ምልክት አለው።',
                 detaylar: [
                     'ከሰገዱ በኋላ “አላህ ይቀበለው” — በፈጅር እና በኢሻ አጭር ሰላምታ',
                     'አምስቱም ሶላቶች ሲጠናቀቁ አጭር ካርድ',
@@ -4076,7 +4076,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
             om: {
                 baslik: 'Rabbiin haa qeebalu',
                 aciklama: 'Yeroo salaata mallatteessitan, "Rabbiin haa qeebalu" jedha. Guyyaa Jimaataa, Iidaafi Ramadaana keessa gubbaatti nagaa gabaabaa ilaaltu.',
-                detayAciklama: "Qabduun \"Ani salaateera\", sa'aatiin keessaniifi gargaaraan sagalee kadhannaa tokkicha jedhu; guyyaa salaata shanan hunda guuttan kaardiin gabaabaan mul'ata. Salaanni hundi amma mallattoo ofii qaba, kan sa'aatii keessan irratti mul'atu wajjin tokko.",
+                detayAciklama: "Qabduun \"Ani salaateera\", sa'aatiin keessaniifi gargaaraan sagalee kadhannaa tokkicha jedhu; guyyaa salaata shanan hunda guuttan kaardiin gabaabaan mul'ata. Salaanni hundi mallattoo ofii qaba, kan sa'aatii keessan irratti mul'atu wajjin tokko.",
                 detaylar: [
                     "Erga salaattanii booda \"Rabbiin haa qeebalu\" — Subhiifi Ishaa'iitti nagaa gabaabaa",
                     'Yeroo salaanni shananuu xumuramu kaardii gabaabaa',
@@ -4087,7 +4087,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
             so: {
                 baslik: 'Alle ha aqbalo',
                 aciklama: 'Marka aad calaamadeyso salaad, wuxuu leeyahay "Alle ha aqbalo". Maalinta Jimcaha, Ciidda iyo Ramadaanka waxaad kor ka arkaysaa salaan gaaban.',
-                detayAciklama: 'Badhanka Waan tukaday, saacaddaada iyo kaaliyaha codku waxay sheegaan isla ducada; maalinta aad dhammaystirto shanta salaadood, kaar gaaban ayaa soo baxa. Salaad kasta hadda waxay leedahay calaamad u gaar ah, oo la mid ah tan saacaddaada.',
+                detayAciklama: 'Badhanka Waan tukaday, saacaddaada iyo kaaliyaha codku waxay sheegaan isla ducada; maalinta aad dhammaystirto shanta salaadood, kaar gaaban ayaa soo baxa. Salaad kasta waxay leedahay calaamad u gaar ah, oo la mid ah tan saacaddaada.',
                 detaylar: [
                     '"Alle ha aqbalo" kadib marka aad tukato — salaan gaaban Subax iyo Cishe',
                     'Kaar gaaban marka shanta salaadood la dhammeeyo',
@@ -4098,7 +4098,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
             ff: {
                 baslik: 'Yo Alla jaɓu',
                 aciklama: 'So on maandinii juulde, hino wi’a “Yo Alla jaɓu”. E aljuma, e juldeere e e Suumayee hiɗon njiya salminaango famɗungo dow.',
-                detayAciklama: 'Butoŋ Mi juulii, montoro mon e ballotooɗo hito hino wi’a du’aaru wootere; ñalawma ɗo on timminii juulɗe njoy ɗen fow, kaartal famɗungal hino ɓanngoo. Juulde kala jooni hino jogii maande mayre, wootere e montoro mon.',
+                detayAciklama: 'Butoŋ Mi juulii, montoro mon e ballotooɗo hito hino wi’a du’aaru wootere; ñalawma ɗo on timminii juulɗe njoy ɗen fow, kaartal famɗungal hino ɓanngoo. Juulde kala hino jogii maande mayre, wootere e montoro mon.',
                 detaylar: [
                     '“Yo Alla jaɓu” caggal nde juulu-ɗon — salminaango famɗungo e subaka e geeƴe',
                     'Kaartal famɗungal so juulɗe njoy ɗen fow timmii',
@@ -4120,7 +4120,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
             zh: {
                 baslik: '愿真主准承',
                 aciklama: '标记礼拜时，会显示“愿真主准承”。在主麻日、节日和斋月，顶部会显示一句简短的问候。',
-                detayAciklama: '“我礼了”按钮、手表和语音助手说的是同一句祈祷；五番礼拜全部完成的日子，会出现一张简短的卡片。现在每番礼拜都有自己的图标，与手表上的相同。',
+                detayAciklama: '“我礼了”按钮、手表和语音助手说的是同一句祈祷；五番礼拜全部完成的日子，会出现一张简短的卡片。每番礼拜都有自己的图标，与手表上的相同。',
                 detaylar: [
                     '礼拜后显示“愿真主准承”——晨礼和宵礼时附带一句简短的问候',
                     '五番礼拜全部完成时显示一张简短的卡片',
@@ -4131,7 +4131,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
             ta: {
                 baslik: 'அல்லாஹ் ஏற்றுக்கொள்வானாக',
                 aciklama: 'தொழுகையைக் குறிக்கும்போது "அல்லாஹ் ஏற்றுக்கொள்வானாக" எனச் சொல்லும். வெள்ளிக்கிழமை, பெருநாள், ரமழான் நாட்களில் மேலே ஒரு சிறிய வாழ்த்தைக் காண்பீர்கள்.',
-                detayAciklama: '"தொழுதேன்" பொத்தான், உங்கள் வாட்ச், குரல் உதவியாளர் ஆகியவை ஒரே துஆவைச் சொல்லும்; ஐந்து தொழுகைகளையும் நிறைவு செய்யும் நாளில் ஒரு சிறிய அட்டை தோன்றும். ஒவ்வொரு தொழுகைக்கும் இப்போது தனி ஐகான் உள்ளது, உங்கள் வாட்ச்சில் உள்ளதைப் போலவே.',
+                detayAciklama: '"தொழுதேன்" பொத்தான், உங்கள் வாட்ச், குரல் உதவியாளர் ஆகியவை ஒரே துஆவைச் சொல்லும்; ஐந்து தொழுகைகளையும் நிறைவு செய்யும் நாளில் ஒரு சிறிய அட்டை தோன்றும். ஒவ்வொரு தொழுகைக்கும் தனி ஐகான் உள்ளது, உங்கள் வாட்ச்சில் உள்ளதைப் போலவே.',
                 detaylar: [
                     'தொழுத பின் "அல்லாஹ் ஏற்றுக்கொள்வானாக" — ஃபஜ்ரிலும் இஷாவிலும் சிறிய வாழ்த்து',
                     'ஐந்து தொழுகைகளும் நிறைவடைந்தால் ஒரு சிறிய அட்டை',
@@ -4142,7 +4142,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
             ml: {
                 baslik: 'അല്ലാഹു സ്വീകരിക്കട്ടെ',
                 aciklama: 'നമസ്കാരം അടയാളപ്പെടുത്തുമ്പോൾ “അല്ലാഹു സ്വീകരിക്കട്ടെ” എന്ന് പറയും. വെള്ളിയാഴ്ചകളിലും പെരുന്നാളിലും റമദാനിലും മുകളിൽ ഒരു ചെറിയ ആശംസ കാണാം.',
-                detayAciklama: '“ഞാൻ നമസ്കരിച്ചു” ബട്ടണും വാച്ചും വോയ്സ് അസിസ്റ്റന്റും ഒരേ ദുആ പറയും; അഞ്ച് നമസ്കാരങ്ങളും പൂർത്തിയാക്കുന്ന ദിവസം ഒരു ചെറിയ കാർഡ് കാണാം. ഓരോ നമസ്കാരത്തിനും ഇപ്പോൾ വാച്ചിലേതുപോലെ സ്വന്തം ഐക്കണുണ്ട്.',
+                detayAciklama: '“ഞാൻ നമസ്കരിച്ചു” ബട്ടണും വാച്ചും വോയ്സ് അസിസ്റ്റന്റും ഒരേ ദുആ പറയും; അഞ്ച് നമസ്കാരങ്ങളും പൂർത്തിയാക്കുന്ന ദിവസം ഒരു ചെറിയ കാർഡ് കാണാം. ഓരോ നമസ്കാരത്തിനും വാച്ചിലേതുപോലെ സ്വന്തം ഐക്കണുണ്ട്.',
                 detaylar: [
                     'നമസ്കരിച്ചശേഷം “അല്ലാഹു സ്വീകരിക്കട്ടെ” — സുബ്‌ഹിലും ഇശായിലും ഒരു ചെറിയ ആശംസ',
                     'അഞ്ച് നമസ്കാരങ്ങളും പൂർത്തിയാകുമ്പോൾ ഒരു ചെറിയ കാർഡ്',
@@ -4153,7 +4153,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
             th: {
                 baslik: 'ขออัลลอฮ์ทรงตอบรับ',
                 aciklama: 'เมื่อคุณทำเครื่องหมายละหมาด จะแสดงว่า "ขออัลลอฮ์ทรงตอบรับ" ในวันศุกร์ วันอีด และเดือนเราะมะฎอน คุณจะเห็นคำทักทายสั้น ๆ ที่ด้านบน',
-                detayAciklama: 'ปุ่ม "ละหมาดแล้ว" นาฬิกา และผู้ช่วยเสียงจะกล่าวดุอาอ์เดียวกัน ในวันที่คุณละหมาดครบทั้งห้าเวลา จะมีการ์ดสั้น ๆ ปรากฏ ตอนนี้แต่ละเวลาละหมาดมีไอคอนของตัวเอง เหมือนกับบนนาฬิกา',
+                detayAciklama: 'ปุ่ม "ละหมาดแล้ว" นาฬิกา และผู้ช่วยเสียงจะกล่าวดุอาอ์เดียวกัน ในวันที่คุณละหมาดครบทั้งห้าเวลา จะมีการ์ดสั้น ๆ ปรากฏ แต่ละเวลาละหมาดมีไอคอนของตัวเอง เหมือนกับบนนาฬิกา',
                 detaylar: [
                     '"ขออัลลอฮ์ทรงตอบรับ" หลังละหมาด — คำทักทายสั้น ๆ ตอนซุบฮ์และอีซา',
                     'การ์ดสั้น ๆ เมื่อละหมาดครบทั้งห้าเวลา',
@@ -4164,7 +4164,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
             ko: {
                 baslik: '하나님께서 받아주시길',
                 aciklama: '예배를 표시하면 "하나님께서 받아주시길"이라고 말해 줍니다. 금요일, 이드, 라마단에는 위쪽에 짧은 인사가 보입니다.',
-                detayAciklama: '예배 드렸어요 버튼, 시계, 음성 비서가 같은 기도를 말합니다. 다섯 번의 예배를 모두 드린 날에는 짧은 카드가 나타납니다. 이제 예배마다 시계와 같은 아이콘이 있습니다.',
+                detayAciklama: '예배 드렸어요 버튼, 시계, 음성 비서가 같은 기도를 말합니다. 다섯 번의 예배를 모두 드린 날에는 짧은 카드가 나타납니다. 예배마다 시계와 같은 아이콘이 있습니다.',
                 detaylar: [
                     '예배 뒤 "하나님께서 받아주시길" — 새벽 예배와 밤 예배에는 짧은 인사',
                     '다섯 번의 예배를 모두 드리면 짧은 카드',
@@ -4175,7 +4175,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
             vi: {
                 baslik: 'Cầu xin Allah chấp nhận',
                 aciklama: 'Khi bạn đánh dấu một lần Salah, ứng dụng nói “Cầu xin Allah chấp nhận”. Vào thứ Sáu, ngày Eid và trong Ramadan, bạn thấy một lời chào ngắn ở phía trên.',
-                detayAciklama: 'Nút Tôi đã hành lễ, đồng hồ và trợ lý giọng nói đều nói cùng một lời cầu xin; vào ngày bạn hoàn thành đủ năm lần Salah, một thẻ ngắn sẽ hiện ra. Mỗi giờ Salah giờ có biểu tượng riêng, giống trên đồng hồ của bạn.',
+                detayAciklama: 'Nút Tôi đã hành lễ, đồng hồ và trợ lý giọng nói đều nói cùng một lời cầu xin; vào ngày bạn hoàn thành đủ năm lần Salah, một thẻ ngắn sẽ hiện ra. Mỗi giờ Salah có biểu tượng riêng, giống trên đồng hồ của bạn.',
                 detaylar: [
                     '“Cầu xin Allah chấp nhận” sau khi hành lễ — một lời chào ngắn vào Fajr và ‘Isha’',
                     'Một thẻ ngắn khi đủ năm lần Salah',
@@ -4186,7 +4186,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
             pt: {
                 baslik: 'Que Allah aceite',
                 aciklama: 'Quando marca uma oração, aparece «Que Allah aceite». Às sextas-feiras, no Eid e no Ramadão, vê uma breve saudação no topo.',
-                detayAciklama: 'O botão «Rezei», o seu relógio e o assistente de voz dizem a mesma súplica; no dia em que completa as cinco orações, aparece um cartão breve. Cada oração tem agora o seu próprio ícone, o mesmo que no relógio.',
+                detayAciklama: 'O botão «Rezei», o seu relógio e o assistente de voz dizem a mesma súplica; no dia em que completa as cinco orações, aparece um cartão breve. Cada oração tem o seu próprio ícone, o mesmo que no relógio.',
                 detaylar: [
                     '«Que Allah aceite» depois de rezar — uma breve saudação no Fajr e no Ishá',
                     'Um cartão breve quando completa as cinco orações',
@@ -4197,7 +4197,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
             it: {
                 baslik: 'Che Allah l’accetti',
                 aciklama: 'Quando segna una preghiera, compare «Che Allah l’accetti». Il venerdì, nei giorni di Eid e nel Ramadan vede in alto un breve saluto.',
-                detayAciklama: 'Il pulsante Ho pregato, l’orologio e l’assistente vocale dicono la stessa invocazione; nel giorno in cui compie tutte e cinque le preghiere compare una breve scheda. Ogni preghiera ha ora la sua icona, la stessa dell’orologio.',
+                detayAciklama: 'Il pulsante Ho pregato, l’orologio e l’assistente vocale dicono la stessa invocazione; nel giorno in cui compie tutte e cinque le preghiere compare una breve scheda. Ogni preghiera ha la sua icona, la stessa dell’orologio.',
                 detaylar: [
                     '«Che Allah l’accetti» dopo la preghiera — un breve saluto al Fajr e all’Isha',
                     'Una breve scheda quando tutte e cinque le preghiere sono compiute',
@@ -4208,7 +4208,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
             sv: {
                 baslik: 'Må Allah acceptera det',
                 aciklama: 'När du markerar en bön står det ”Må Allah acceptera det”. På fredagar, vid eid och under ramadan ser du en kort hälsning högst upp.',
-                detayAciklama: 'Knappen Jag har bett, din klocka och röstassistenten säger samma bön; en dag då du förrättar alla fem bönerna visas ett litet kort. Varje bön har nu en egen ikon, samma som på klockan.',
+                detayAciklama: 'Knappen Jag har bett, din klocka och röstassistenten säger samma bön; en dag då du förrättar alla fem bönerna visas ett litet kort. Varje bön har en egen ikon, samma som på klockan.',
                 detaylar: [
                     '”Må Allah acceptera det” efter bönen – en kort hälsning vid Fajr och Isha',
                     'Ett litet kort när alla fem bönerna är förrättade',
@@ -4219,7 +4219,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
             uk: {
                 baslik: 'Нехай Аллаг прийме',
                 aciklama: 'Коли ви позначаєте молитву, застосунок каже «Нехай Аллаг прийме». У п’ятницю, на Ід і в Рамадан угорі з’являється коротке привітання.',
-                detayAciklama: 'Кнопка «Молитву здійснено», ваш годинник і голосовий помічник кажуть те саме дуа; у день, коли ви здійснили всі п’ять молитов, з’являється коротка картка. Тепер кожна молитва має власний значок, такий самий, як на годиннику.',
+                detayAciklama: 'Кнопка «Молитву здійснено», ваш годинник і голосовий помічник кажуть те саме дуа; у день, коли ви здійснили всі п’ять молитов, з’являється коротка картка. Кожна молитва має власний значок, такий самий, як на годиннику.',
                 detaylar: [
                     '«Нехай Аллаг прийме» після молитви — коротке привітання у Фаджр та Іша',
                     'Коротка картка, коли всі п’ять молитов здійснено',
@@ -4230,7 +4230,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
             ro: {
                 baslik: 'Allah să primească',
                 aciklama: 'Când marcați o rugăciune, aplicația spune „Allah să primească”. Vinerea, de Bayram și în Ramadan vedeți sus un scurt salut.',
-                detayAciklama: 'Butonul „M-am rugat”, ceasul și asistentul vocal spun aceeași urare; în ziua în care efectuați toate cele cinci rugăciuni apare un card scurt. Fiecare rugăciune are acum propria pictogramă, aceeași ca pe ceas.',
+                detayAciklama: 'Butonul „M-am rugat”, ceasul și asistentul vocal spun aceeași urare; în ziua în care efectuați toate cele cinci rugăciuni apare un card scurt. Fiecare rugăciune are propria pictogramă, aceeași ca pe ceas.',
                 detaylar: [
                     '„Allah să primească” după rugăciune — un scurt salut la Fajr și Ișa',
                     'Un card scurt când toate cele cinci rugăciuni sunt efectuate',
@@ -4241,7 +4241,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
             hr: {
                 baslik: 'Allah kabul ejlesun',
                 aciklama: 'Kad označite namaz, piše „Allah kabul ejlesun“. Petkom, za bajram i u ramazanu na vrhu vidite kratku čestitku.',
-                detayAciklama: 'Gumb „Klanjano“, vaš sat i glasovni pomoćnik izgovaraju istu dovu; na dan kad klanjate svih pet namaza pojavljuje se kratka kartica. Svaki namaz sada ima vlastitu ikonu, istu kao na vašem satu.',
+                detayAciklama: 'Gumb „Klanjano“, vaš sat i glasovni pomoćnik izgovaraju istu dovu; na dan kad klanjate svih pet namaza pojavljuje se kratka kartica. Svaki namaz ima vlastitu ikonu, istu kao na vašem satu.',
                 detaylar: [
                     '„Allah kabul ejlesun“ nakon klanjanja — kratak selam za sabah i jaciju',
                     'Kratka kartica kad klanjate svih pet namaza',
@@ -4252,7 +4252,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
             sr: {
                 baslik: 'Аллах примио',
                 aciklama: 'Када означите намаз, апликација каже „Аллах примио”. Петком, за бајрам и у рамазану на врху видите кратку честитку.',
-                detayAciklama: 'Дугме „Клањано”, ваш сат и гласовни асистент изговарају исту дову; на дан када клањате свих пет намаза појављује се кратка картица. Сваки намаз сада има сопствену иконицу, исту као на вашем сату.',
+                detayAciklama: 'Дугме „Клањано”, ваш сат и гласовни асистент изговарају исту дову; на дан када клањате свих пет намаза појављује се кратка картица. Сваки намаз има сопствену иконицу, исту као на вашем сату.',
                 detaylar: [
                     '„Аллах примио” после намаза — кратак селам у зору и на јацији',
                     'Кратка картица када је клањано свих пет намаза',
@@ -4263,7 +4263,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
             el: {
                 baslik: 'Ας τη δεχτεί ο Αλλάχ',
                 aciklama: 'Όταν σημειώνετε μια προσευχή, λέει «Ας τη δεχτεί ο Αλλάχ». Την Παρασκευή, στο Μπαϊράμι και στο Ραμαζάνι βλέπετε έναν σύντομο χαιρετισμό στην κορυφή.',
-                detayAciklama: 'Το κουμπί «Προσευχήθηκα», το ρολόι σας και ο φωνητικός βοηθός λένε την ίδια ευχή· την ημέρα που ολοκληρώνετε και τις πέντε προσευχές εμφανίζεται μια σύντομη κάρτα. Κάθε προσευχή έχει πλέον το δικό της εικονίδιο, ίδιο με αυτό του ρολογιού σας.',
+                detayAciklama: 'Το κουμπί «Προσευχήθηκα», το ρολόι σας και ο φωνητικός βοηθός λένε την ίδια ευχή· την ημέρα που ολοκληρώνετε και τις πέντε προσευχές εμφανίζεται μια σύντομη κάρτα. Κάθε προσευχή έχει το δικό της εικονίδιο, ίδιο με αυτό του ρολογιού σας.',
                 detaylar: [
                     '«Ας τη δεχτεί ο Αλλάχ» μετά την προσευχή — ένας σύντομος χαιρετισμός στη Φατζρ και στην ‘Ισά’',
                     'Μια σύντομη κάρτα όταν ολοκληρωθούν και οι πέντε προσευχές',
@@ -4274,7 +4274,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
             ku: {
                 baslik: 'Xwedê qebûl bike',
                 aciklama: 'Gava hûn nimêjekê nîşan dikin, “Xwedê qebûl bike” tê gotin. Rojên înê, di cejnan û di Remezanê de li jorê silaveke kurt dibînin.',
-                detayAciklama: 'Bişkoka “Min nimêj kir”, saeta we û alîkarê dengî heman duayê dibêjin; di roja ku hûn her pênc nimêjan temam dikin de karteke kurt xuya dibe. Êdî her nimêj îkoneke xwe heye, heman ya li ser saeta we.',
+                detayAciklama: 'Bişkoka “Min nimêj kir”, saeta we û alîkarê dengî heman duayê dibêjin; di roja ku hûn her pênc nimêjan temam dikin de karteke kurt xuya dibe. Her nimêj îkoneke xwe heye, heman ya li ser saeta we.',
                 detaylar: [
                     'Piştî nimêjê “Xwedê qebûl bike” — di Sibê û Eşayê de silaveke kurt',
                     'Gava her pênc nimêj temam bibin karteke kurt',
@@ -4285,7 +4285,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
             tk: {
                 baslik: 'Alla kabul etsin',
                 aciklama: 'Namazy belläniňizde “Alla kabul etsin” diýilýär. Anna günleri, baýramda we Oraza aýynda ýokarda gysga gutlag görýärsiňiz.',
-                detayAciklama: 'Okadym düwmesi, sagadyňyz we sesli kömekçi şol bir dogany aýdýar; bäş wagty tamamlan günüňizde gysga karta peýda bolýar. Her namazyň indi öz nyşany bar, sagadyňyzdaky bilen birmeňzeş.',
+                detayAciklama: 'Okadym düwmesi, sagadyňyz we sesli kömekçi şol bir dogany aýdýar; bäş wagty tamamlan günüňizde gysga karta peýda bolýar. Her namazyň öz nyşany bar, sagadyňyzdaky bilen birmeňzeş.',
                 detaylar: [
                     'Okanyňyzdan soň “Alla kabul etsin” — ertir we ýassy wagtynda gysga gutlag',
                     'Bäş wagt tamamlananda gysga karta',
@@ -4296,7 +4296,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
             tt: {
                 baslik: 'Аллаһ кабул кылсын',
                 aciklama: 'Намазны билгеләгәч «Аллаһ кабул кылсын» дип әйтә. Җомгада, гаетләрдә һәм Рамазанда өстә кыска сәламләү күренә.',
-                detayAciklama: '«Укыдым» төймәсе, сәгатегез һәм тавышлы ярдәмче бер үк доганы әйтә; биш вакытны да укыган көнне кыска карточка күренә. Хәзер һәр намазның сәгатьтәге кебек үз билгесе бар.',
+                detayAciklama: '«Укыдым» төймәсе, сәгатегез һәм тавышлы ярдәмче бер үк доганы әйтә; биш вакытны да укыган көнне кыска карточка күренә. Һәр намазның сәгатьтәге кебек үз билгесе бар.',
                 detaylar: [
                     'Намаздан соң «Аллаһ кабул кылсын» — иртәнге һәм ястүдә кыска сәламләү',
                     'Биш вакыт тулы булганда кыска карточка',
@@ -4307,7 +4307,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
             sd: {
                 baslik: 'الله قبول ڪري',
                 aciklama: 'نماز تي نشان لڳائڻ تي “الله قبول ڪري” ٻڌائي ٿو. جمعي، عيد ۽ رمضان ۾ مٿان هڪ ننڍو سلام ڏسو ٿا.',
-                detayAciklama: '“نماز پڙهي ورتي” وارو بٽڻ، اوهان جي واچ ۽ آواز وارو مددگار ساڳي دعا چون ٿا؛ جنهن ڏينهن پنجئي نمازون پوريون ٿين، هڪ ننڍو ڪارڊ ظاهر ٿئي ٿو. هر نماز جو هاڻي پنهنجو نشان آهي، اوهان جي واچ وانگر.',
+                detayAciklama: '“نماز پڙهي ورتي” وارو بٽڻ، اوهان جي واچ ۽ آواز وارو مددگار ساڳي دعا چون ٿا؛ جنهن ڏينهن پنجئي نمازون پوريون ٿين، هڪ ننڍو ڪارڊ ظاهر ٿئي ٿو. هر نماز جو پنهنجو نشان آهي، اوهان جي واچ وانگر.',
                 detaylar: [
                     'نماز کان پوءِ “الله قبول ڪري” — فجر ۽ عشاء تي ننڍو سلام',
                     'پنجئي نمازون پوريون ٿيڻ تي ننڍو ڪارڊ',
@@ -4318,7 +4318,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
             pl: {
                 baslik: 'Niech Allah przyjmie',
                 aciklama: 'Po oznaczeniu modlitwy pojawia się „Niech Allah przyjmie”. W piątki, w Bajram i w ramadanie u góry widać krótkie pozdrowienie.',
-                detayAciklama: 'Przycisk „Odprawiono”, zegarek i asystent głosowy mówią tę samą modlitwę; w dniu, w którym odprawisz wszystkie pięć modlitw, pojawia się krótka karta. Każda modlitwa ma teraz własną ikonę, taką samą jak na zegarku.',
+                detayAciklama: 'Przycisk „Odprawiono”, zegarek i asystent głosowy mówią tę samą modlitwę; w dniu, w którym odprawisz wszystkie pięć modlitw, pojawia się krótka karta. Każda modlitwa ma własną ikonę, taką samą jak na zegarku.',
                 detaylar: [
                     '„Niech Allah przyjmie” po modlitwie — krótkie pozdrowienie o Fadżr i Isza',
                     'Krótka karta po odprawieniu wszystkich pięciu modlitw',
@@ -4329,7 +4329,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
             ja: {
                 baslik: 'アッラーが受け入れてくださいますように',
                 aciklama: '礼拝を記録すると、「アッラーが受け入れてくださいますように」と表示されます。金曜日、イード、ラマダーンには上部に短いあいさつが表示されます。',
-                detayAciklama: '「礼拝しました」ボタン、ウォッチ、音声アシスタントが同じ祈りの言葉を伝えます。5回の礼拝をすべて終えた日には、短いカードが表示されます。各礼拝にはウォッチと同じ専用のアイコンが付きました。',
+                detayAciklama: '「礼拝しました」ボタン、ウォッチ、音声アシスタントが同じ祈りの言葉を伝えます。5回の礼拝をすべて終えた日には、短いカードが表示されます。各礼拝にはウォッチと同じ専用のアイコンがあります。',
                 detaylar: [
                     '礼拝の後に「アッラーが受け入れてくださいますように」、ファジュルとイシャーには短いあいさつ',
                     '5回の礼拝をすべて終えたときの短いカード',
@@ -4340,7 +4340,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
             gu: {
                 baslik: 'અલ્લાહ કબૂલ કરે',
                 aciklama: 'તમે નમાઝ નોંધો, ત્યારે તે "અલ્લાહ કબૂલ કરે" કહે છે. શુક્રવારે, ઈદે અને રમઝાનમાં તમને ઉપર એક ટૂંકો સલામ દેખાય છે.',
-                detayAciklama: '"નમાઝ પઢી લીધી" બટન, તમારી ઘડિયાળ અને વૉઇસ સહાયક એક જ દુઆ કહે છે; જે દિવસે તમે પાંચેય નમાઝો પૂરી કરો, ત્યારે એક ટૂંકું કાર્ડ દેખાય છે. હવે દરેક નમાઝનું પોતાનું ચિહ્ન છે, તમારી ઘડિયાળ પર છે તેવું જ.',
+                detayAciklama: '"નમાઝ પઢી લીધી" બટન, તમારી ઘડિયાળ અને વૉઇસ સહાયક એક જ દુઆ કહે છે; જે દિવસે તમે પાંચેય નમાઝો પૂરી કરો, ત્યારે એક ટૂંકું કાર્ડ દેખાય છે. દરેક નમાઝનું પોતાનું ચિહ્ન છે, તમારી ઘડિયાળ પર છે તેવું જ.',
                 detaylar: [
                     'નમાઝ પછી "અલ્લાહ કબૂલ કરે" — ફજર અને ઈશાએ ટૂંકો સલામ',
                     'પાંચેય નમાઝો પૂરી થાય ત્યારે ટૂંકું કાર્ડ',
@@ -4351,7 +4351,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
             bg: {
                 baslik: 'Аллах да приеме',
                 aciklama: 'Когато отбележите намаз, приложението казва „Аллах да приеме“. В петък, на Байрам и през Рамазан горе виждате кратък поздрав.',
-                detayAciklama: 'Бутонът „Изпълних“, часовникът ви и гласовият асистент казват една и съща дуа; в ден, в който изпълните и петте намаза, се появява кратка карта. Всеки намаз вече има своя икона, същата като на часовника ви.',
+                detayAciklama: 'Бутонът „Изпълних“, часовникът ви и гласовият асистент казват една и съща дуа; в ден, в който изпълните и петте намаза, се появява кратка карта. Всеки намаз има своя икона, същата като на часовника ви.',
                 detaylar: [
                     '„Аллах да приеме“ след намаза — кратък поздрав при Зора и Нощ',
                     'Кратка карта, когато и петте намаза са изпълнени',
@@ -4362,7 +4362,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
             mk: {
                 baslik: 'Аллах нека прими',
                 aciklama: 'Кога ќе означите намаз, пишува „Аллах нека прими“. Во петок, на Бајрам и во рамазан горе гледате кратка честитка.',
-                detayAciklama: 'Копчето Клањав, вашиот часовник и гласовниот асистент ја кажуваат истата дова; во денот кога ќе ги клањате сите пет намази, се појавува кратка картичка. Секој намаз сега има своја икона, иста како на вашиот часовник.',
+                detayAciklama: 'Копчето Клањав, вашиот часовник и гласовниот асистент ја кажуваат истата дова; во денот кога ќе ги клањате сите пет намази, се појавува кратка картичка. Секој намаз има своја икона, иста како на вашиот часовник.',
                 detaylar: [
                     '„Аллах нека прими“ по клањањето — кратка честитка на сабах и јација',
                     'Кратка картичка кога ќе се клањаат сите пет намази',
@@ -4373,7 +4373,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
             fil: {
                 baslik: 'Tanggapin nawa ni Allah',
                 aciklama: 'Kapag minarkahan ninyo ang isang dasal, sinasabi nitong "Tanggapin nawa ni Allah". Tuwing Biyernes, Eid at sa Ramadan, may maikling pagbati sa itaas.',
-                detayAciklama: 'Iisang panalangin ang sinasabi ng button na Nagdasal ako, ng inyong relo at ng voice assistant; sa araw na makumpleto ninyo ang limang dasal, may lalabas na maikling card. May sariling icon na ang bawat dasal, kapareho ng nasa relo.',
+                detayAciklama: 'Iisang panalangin ang sinasabi ng button na Nagdasal ako, ng inyong relo at ng voice assistant; sa araw na makumpleto ninyo ang limang dasal, may lalabas na maikling card. May sariling icon ang bawat dasal, kapareho ng nasa relo.',
                 detaylar: [
                     '"Tanggapin nawa ni Allah" pagkatapos magdasal — maikling pagbati sa Fajr at Isha',
                     'Maikling card kapag tapos ang limang dasal',
@@ -4384,7 +4384,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
             te: {
                 baslik: 'అల్లాహ్ స్వీకరించుగాక',
                 aciklama: 'మీరు నమాజ్‌ను గుర్తించినప్పుడు, "అల్లాహ్ స్వీకరించుగాక" అని చెబుతుంది. శుక్రవారాలు, ఈద్, రమదాన్‌లో పైభాగంలో చిన్న శుభాకాంక్ష కనిపిస్తుంది.',
-                detayAciklama: 'ఆచరించాను బటన్, మీ వాచ్, వాయిస్ అసిస్టెంట్ ఒకే దుఆ చెబుతాయి; ఐదు నమాజ్‌లూ పూర్తి చేసిన రోజున చిన్న కార్డు కనిపిస్తుంది. ప్రతి నమాజ్‌కు ఇప్పుడు దాని సొంత ఐకాన్ ఉంది, మీ వాచ్‌లో ఉన్నట్లే.',
+                detayAciklama: 'ఆచరించాను బటన్, మీ వాచ్, వాయిస్ అసిస్టెంట్ ఒకే దుఆ చెబుతాయి; ఐదు నమాజ్‌లూ పూర్తి చేసిన రోజున చిన్న కార్డు కనిపిస్తుంది. ప్రతి నమాజ్‌కు దాని సొంత ఐకాన్ ఉంది, మీ వాచ్‌లో ఉన్నట్లే.',
                 detaylar: [
                     'నమాజ్ తర్వాత "అల్లాహ్ స్వీకరించుగాక" — ఫజ్ర్, ఇషాలో చిన్న శుభాకాంక్ష',
                     'ఐదు నమాజ్‌లూ పూర్తయినప్పుడు చిన్న కార్డు',
@@ -4395,7 +4395,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
             kn: {
                 baslik: 'ಅಲ್ಲಾಹು ಸ್ವೀಕರಿಸಲಿ',
                 aciklama: 'ನೀವು ನಮಾಝನ್ನು ಗುರುತಿಸಿದಾಗ "ಅಲ್ಲಾಹು ಸ್ವೀಕರಿಸಲಿ" ಎಂದು ಕಾಣಿಸುತ್ತದೆ. ಶುಕ್ರವಾರ, ಈದ್ ಮತ್ತು ರಮದಾನ್‌ನಲ್ಲಿ ಮೇಲ್ಭಾಗದಲ್ಲಿ ಸಣ್ಣ ಶುಭಾಶಯ ಕಾಣಿಸುತ್ತದೆ.',
-                detayAciklama: '"ನಮಾಝ್ ಮಾಡಿದೆ" ಬಟನ್, ನಿಮ್ಮ ವಾಚ್ ಮತ್ತು ಧ್ವನಿ ಸಹಾಯಕ ಒಂದೇ ದುಆ ಹೇಳುತ್ತವೆ; ನೀವು ಐದೂ ನಮಾಝ್‌ಗಳನ್ನು ಪೂರ್ಣಗೊಳಿಸಿದ ದಿನ ಒಂದು ಸಣ್ಣ ಕಾರ್ಡ್ ಕಾಣಿಸುತ್ತದೆ. ಪ್ರತಿ ನಮಾಝ್ ಸಮಯಕ್ಕೂ ಈಗ ತನ್ನದೇ ಐಕಾನ್ ಇದೆ, ನಿಮ್ಮ ವಾಚ್‌ನಲ್ಲಿರುವಂತೆಯೇ.',
+                detayAciklama: '"ನಮಾಝ್ ಮಾಡಿದೆ" ಬಟನ್, ನಿಮ್ಮ ವಾಚ್ ಮತ್ತು ಧ್ವನಿ ಸಹಾಯಕ ಒಂದೇ ದುಆ ಹೇಳುತ್ತವೆ; ನೀವು ಐದೂ ನಮಾಝ್‌ಗಳನ್ನು ಪೂರ್ಣಗೊಳಿಸಿದ ದಿನ ಒಂದು ಸಣ್ಣ ಕಾರ್ಡ್ ಕಾಣಿಸುತ್ತದೆ. ಪ್ರತಿ ನಮಾಝ್ ಸಮಯಕ್ಕೂ ತನ್ನದೇ ಐಕಾನ್ ಇದೆ, ನಿಮ್ಮ ವಾಚ್‌ನಲ್ಲಿರುವಂತೆಯೇ.',
                 detaylar: [
                     'ನಮಾಝಿನ ನಂತರ "ಅಲ್ಲಾಹು ಸ್ವೀಕರಿಸಲಿ" — ಫಜ್ರ್ ಮತ್ತು ಇಶಾ ಸಮಯದಲ್ಲಿ ಸಣ್ಣ ಶುಭಾಶಯ',
                     'ಐದೂ ನಮಾಝ್‌ಗಳು ಪೂರ್ಣಗೊಂಡಾಗ ಒಂದು ಸಣ್ಣ ಕಾರ್ಡ್',
@@ -4406,7 +4406,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
             mr: {
                 baslik: 'अल्लाह कबूल करो',
                 aciklama: 'नमाजची नोंद केल्यावर “अल्लाह कबूल करो” म्हटले जाते. जुमा, ईद आणि रमजानमध्ये वर एक छोटा सलाम दिसतो.',
-                detayAciklama: '“नमाज पढली” बटण, तुमचे घड्याळ आणि व्हॉइस असिस्टंट एकच दुआ म्हणतात; ज्या दिवशी पाचही नमाज पूर्ण होतात, त्या दिवशी एक छोटे कार्ड दिसते. आता प्रत्येक नमाजचे स्वतःचे चिन्ह आहे, अगदी घड्याळाप्रमाणे.',
+                detayAciklama: '“नमाज पढली” बटण, तुमचे घड्याळ आणि व्हॉइस असिस्टंट एकच दुआ म्हणतात; ज्या दिवशी पाचही नमाज पूर्ण होतात, त्या दिवशी एक छोटे कार्ड दिसते. प्रत्येक नमाजचे स्वतःचे चिन्ह आहे, अगदी घड्याळाप्रमाणे.',
                 detaylar: [
                     'नमाजनंतर “अल्लाह कबूल करो” — फज्र आणि इशाला एक छोटा सलाम',
                     'पाचही नमाज पूर्ण झाल्यावर एक छोटे कार्ड',
@@ -4417,7 +4417,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
             pa: {
                 baslik: 'اللہ قبول کرے',
                 aciklama: 'نماز تے نشان لاؤن تے “اللہ قبول کرے” آکھیا جاندا اے۔ جمعہ، عید تے رمضان وچ اُتے اک نکا جہیا سلام نظر آؤندا اے۔',
-                detayAciklama: '“نماز پڑھ لئی” دا بٹن، تہاڈی گھڑی تے آواز والا معاون اکو دعا آکھدے نیں؛ جس دن پنجے نمازاں پوریاں ہوون، اک نکا کارڈ نظر آؤندا اے۔ ہن ہر نماز دا اپنا آئیکن اے، بالکل گھڑی وانگ۔',
+                detayAciklama: '“نماز پڑھ لئی” دا بٹن، تہاڈی گھڑی تے آواز والا معاون اکو دعا آکھدے نیں؛ جس دن پنجے نمازاں پوریاں ہوون، اک نکا کارڈ نظر آؤندا اے۔ ہر نماز دا اپنا آئیکن اے، بالکل گھڑی وانگ۔',
                 detaylar: [
                     'نماز توں بعد “اللہ قبول کرے” — فجر تے عشاء وچ اک نکا سلام',
                     'پنجے نمازاں پوریاں ہون تے اک نکا کارڈ',
@@ -4428,7 +4428,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
             as: {
                 baslik: 'আল্লাহে কবুল কৰক',
                 aciklama: 'আপুনি নামাজ চিহ্নিত কৰিলে “আল্লাহে কবুল কৰক” বুলি কয়। শুক্ৰবাৰে, ঈদত আৰু ৰমজানত ওপৰত এটা চমু শুভেচ্ছা দেখা পায়।',
-                detayAciklama: 'নামাজ পঢ়িছোঁ বুটাম, আপোনাৰ ঘড়ী আৰু কণ্ঠ সহায়কে একেটা দুআ কয়; যিদিনা পাঁচো ওৱাক্ত সম্পূৰ্ণ কৰে, সেইদিনা এখন চমু কাৰ্ড দেখা যায়। প্ৰতিটো নামাজৰ এতিয়া নিজা আইকন আছে, আপোনাৰ ঘড়ীৰ দৰেই।',
+                detayAciklama: 'নামাজ পঢ়িছোঁ বুটাম, আপোনাৰ ঘড়ী আৰু কণ্ঠ সহায়কে একেটা দুআ কয়; যিদিনা পাঁচো ওৱাক্ত সম্পূৰ্ণ কৰে, সেইদিনা এখন চমু কাৰ্ড দেখা যায়। প্ৰতিটো নামাজৰ নিজা আইকন আছে, আপোনাৰ ঘড়ীৰ দৰেই।',
                 detaylar: [
                     'নামাজ পঢ়াৰ পিছত “আল্লাহে কবুল কৰক” — ফজৰ আৰু ঈশ্বাত এটা চমু শুভেচ্ছা',
                     'পাঁচো ওৱাক্ত সম্পূৰ্ণ হ’লে এখন চমু কাৰ্ড',
@@ -4439,7 +4439,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
             ne: {
                 baslik: 'अल्लाहले स्वीकार गरून्',
                 aciklama: 'नमाजमा चिन्ह लगाउँदा “अल्लाहले स्वीकार गरून्” भनिन्छ। शुक्रबार, ईद र रमजानमा माथि एउटा छोटो शुभकामना देखिन्छ।',
-                detayAciklama: '“नमाज पढें” बटन, तपाईंको घडी र भ्वाइस असिस्टेन्टले उही दुआ भन्छन्; पाँचै वक्तको नमाज पूरा भएको दिन एउटा छोटो कार्ड देखिन्छ। अब हरेक नमाजको आफ्नै आइकन छ, घडीमा जस्तै।',
+                detayAciklama: '“नमाज पढें” बटन, तपाईंको घडी र भ्वाइस असिस्टेन्टले उही दुआ भन्छन्; पाँचै वक्तको नमाज पूरा भएको दिन एउटा छोटो कार्ड देखिन्छ। हरेक नमाजको आफ्नै आइकन छ, घडीमा जस्तै।',
                 detaylar: [
                     'नमाजपछि “अल्लाहले स्वीकार गरून्” — फज्र र इशामा एउटा छोटो शुभकामना',
                     'पाँचै वक्तको नमाज पूरा हुँदा एउटा छोटो कार्ड',
@@ -4450,7 +4450,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
             si: {
                 baslik: 'අල්ලාහ් පිළිගනු මැනව',
                 aciklama: 'ඔබ සලාතයක් සලකුණු කළ විට, එය "අල්ලාහ් පිළිගනු මැනව" යැයි කියයි. සිකුරාදා, ඊද් සහ රමළාන් කාලයේ ඉහළින් කෙටි සුබපැතුමක් දිස් වේ.',
-                detayAciklama: 'ඉටු කළෙමි බොත්තම, ඔබගේ ඔරලෝසුව සහ හඬ සහායකයා එකම දුආව කියයි; ඔබ සලාත් පහම සම්පූර්ණ කරන දිනයක කෙටි කාඩ්පතක් දිස් වේ. දැන් සෑම සලාතයකටම ඔබගේ ඔරලෝසුවේ මෙන්ම වෙනම නිරූපකයක් ඇත.',
+                detayAciklama: 'ඉටු කළෙමි බොත්තම, ඔබගේ ඔරලෝසුව සහ හඬ සහායකයා එකම දුආව කියයි; ඔබ සලාත් පහම සම්පූර්ණ කරන දිනයක කෙටි කාඩ්පතක් දිස් වේ. සෑම සලාතයකටම ඔබගේ ඔරලෝසුවේ මෙන්ම වෙනම නිරූපකයක් ඇත.',
                 detaylar: [
                     'ඔබ ඉටු කළ පසු "අල්ලාහ් පිළිගනු මැනව" — ෆජ්ර් සහ ඉෂා වේලාවේ කෙටි සුබපැතුමක්',
                     'සලාත් පහම නිම වූ විට කෙටි කාඩ්පතක්',
@@ -4461,7 +4461,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
             km: {
                 baslik: 'សូមអល់ឡោះទទួលយក',
                 aciklama: 'នៅពេលអ្នកសម្គាល់សឡាត វានិយាយថា «សូមអល់ឡោះទទួលយក»។ នៅថ្ងៃសុក្រ ថ្ងៃបុណ្យ និងក្នុងខែរ៉ម៉ាហ្ទន អ្នកឃើញការជូនពរខ្លីមួយនៅខាងលើ។',
-                detayAciklama: 'ប៊ូតុង បានសឡាតហើយ នាឡិការបស់អ្នក និងជំនួយការសំឡេង និយាយទូអាដូចគ្នា នៅថ្ងៃដែលអ្នកបំពេញសឡាតគ្រប់ប្រាំពេល កាតខ្លីមួយនឹងបង្ហាញ។ ឥឡូវសឡាតនីមួយៗមានរូបតំណាងផ្ទាល់ខ្លួន ដូចនៅលើនាឡិការបស់អ្នក។',
+                detayAciklama: 'ប៊ូតុង បានសឡាតហើយ នាឡិការបស់អ្នក និងជំនួយការសំឡេង និយាយទូអាដូចគ្នា នៅថ្ងៃដែលអ្នកបំពេញសឡាតគ្រប់ប្រាំពេល កាតខ្លីមួយនឹងបង្ហាញ។ សឡាតនីមួយៗមានរូបតំណាងផ្ទាល់ខ្លួន ដូចនៅលើនាឡិការបស់អ្នក។',
                 detaylar: [
                     '«សូមអល់ឡោះទទួលយក» ក្រោយអ្នកសឡាត — ការជូនពរខ្លីនៅពេលស៊ូពុស និងអ៊ីស្ហា',
                     'កាតខ្លីមួយនៅពេលសឡាតគ្រប់ប្រាំពេលរួចរាល់',
@@ -4505,7 +4505,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
             mg: {
                 baslik: "Raisin'Allah anie",
                 aciklama: "Rehefa manamarika soalat ianao, dia milaza hoe « Raisin'Allah anie » izy. Isaky ny Zoma, amin'ny Eid sy amin'ny Ramadany, misy fiarahabana fohy eo ambony.",
-                detayAciklama: "Vavaka iray ihany no lazain'ny bokotra « Nivavaka aho », ny famantaranandronao ary ny mpanampy am-peo; amin'ny andro anatanterahanao ny soalat dimy, misy karatra fohy miseho. Manana ny sary famantarany manokana ny soalat tsirairay izao, mitovy amin'ny ao amin'ny famantaranandronao.",
+                detayAciklama: "Vavaka iray ihany no lazain'ny bokotra « Nivavaka aho », ny famantaranandronao ary ny mpanampy am-peo; amin'ny andro anatanterahanao ny soalat dimy, misy karatra fohy miseho. Manana ny sary famantarany manokana ny soalat tsirairay, mitovy amin'ny ao amin'ny famantaranandronao.",
                 detaylar: [
                     "« Raisin'Allah anie » aorian'ny nivavahanao — fiarahabana fohy amin'ny Fajr sy ny Isha",
                     'Karatra fohy rehefa vita ny soalat dimy',
@@ -4516,7 +4516,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
             lg: {
                 baslik: 'Allah akkirize',
                 aciklama: 'Bw’oteeka akabonero ku sswala, egamba “Allah akkirize”. Ku Lwakutaano, ku Idd ne mu Lamanzaane olaba okulamusa okumpi waggulu.',
-                detayAciklama: 'Eppeesa Nsaaze, essaawa yo ey’omukono n’omuyambi w’eddoboozi bigamba okusaba kwe kumu; ku lunaku lw’omaliriza esswala zonna ettaano, kaadi entono erabika. Buli sswala kati erina akabonero kaayo, nga kafaanana n’ak’oku ssaawa yo.',
+                detayAciklama: 'Eppeesa Nsaaze, essaawa yo ey’omukono n’omuyambi w’eddoboozi bigamba okusaba kwe kumu; ku lunaku lw’omaliriza esswala zonna ettaano, kaadi entono erabika. Buli sswala erina akabonero kaayo, nga kafaanana n’ak’oku ssaawa yo.',
                 detaylar: [
                     '“Allah akkirize” ng’omaze okusaala — okulamusa okumpi ku Subuhi ne ku Ishai',
                     'Kaadi entono ng’esswala zonna ettaano ziwedde',
@@ -4549,7 +4549,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
             ln: {
                 baslik: 'Allah andimela bino',
                 aciklama: "Ntango botii elembo na losambo, aplikasiɔ elobaka “Allah andimela bino”. Na mokɔlɔ ya Jumu'a, na Eid mpe na Ramadan bomonaka mbote mokuse na likolo.",
-                detayAciklama: 'Bouton Nasambeli, montre na bino mpe mosungi ya mongongo balobaka libondeli mɔkɔ; na mokɔlɔ oyo bosambeli losambo nyɔnsɔ mitano, kalati moke emonanaka. Sikoyo losambo mokomoko ezali na elembo na yango, ndenge mɔkɔ na montre na bino.',
+                detayAciklama: 'Bouton Nasambeli, montre na bino mpe mosungi ya mongongo balobaka libondeli mɔkɔ; na mokɔlɔ oyo bosambeli losambo nyɔnsɔ mitano, kalati moke emonanaka. Losambo mokomoko ezali na elembo na yango, ndenge mɔkɔ na montre na bino.',
                 detaylar: [
                     '“Allah andimela bino” nsima ya losambo — mbote mokuse na Fajr mpe na Isha',
                     'Kalati moke ntango losambo nyɔnsɔ mitano esili',
@@ -4571,7 +4571,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
             mos: {
                 baslik: 'Allah na reege',
                 aciklama: 'Y sã n gʋls pʋʋsgo, a yetame "Allah na reege". Arzũma, Kibsa la Ramadaan pʋgẽ, y yãta pʋʋsg-n-barka bilf yĩngrẽ.',
-                detayAciklama: 'M pʋʋsa bʋtõ wã, y nug-lɛɛrã la koɛɛg sõngdã yetame dua a ye; raar ning y sẽn pids pʋʋs-rãmbã a nu wã fãa, kaart bilf pukda. Pʋʋsg fãa tara a meng wilgri masã, wala y nug-lɛɛrã zugu.',
+                detayAciklama: 'M pʋʋsa bʋtõ wã, y nug-lɛɛrã la koɛɛg sõngdã yetame dua a ye; raar ning y sẽn pids pʋʋs-rãmbã a nu wã fãa, kaart bilf pukda. Pʋʋsg fãa tara a meng wilgri, wala y nug-lɛɛrã zugu.',
                 detaylar: [
                     '"Allah na reege" y sẽn pʋʋs poorẽ — barka bilf Fagir la Sãanfo wakatẽ',
                     'Kaart bilf pʋʋs-rãmbã a nu wã fãa sã n pida',
@@ -4604,7 +4604,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
             ak: {
                 baslik: 'Allah nnye ntom',
                 aciklama: 'Sɛ wokyerɛ Nyamefrɛ bi a, ɛka sɛ "Allah nnye ntom". Wɔ Efiada, Eid ne Ramadan mu no, wohunu nkyia tiawa bi wɔ soro.',
-                detayAciklama: 'Mayɛ Nyamefrɛ bɔtɔm no, wo wɔɔkye ne nne boafoɔ no ka mpaeɛ koro no ara; da a woawie Nyamefrɛ anum no nyinaa no, kaad tiawa bi da adi. Seesei Nyamefrɛ biara wɔ ne ankasa agyiraeɛ, te sɛ deɛ ɛwɔ wo wɔɔkye so.',
+                detayAciklama: 'Mayɛ Nyamefrɛ bɔtɔm no, wo wɔɔkye ne nne boafoɔ no ka mpaeɛ koro no ara; da a woawie Nyamefrɛ anum no nyinaa no, kaad tiawa bi da adi. Nyamefrɛ biara wɔ ne ankasa agyiraeɛ, te sɛ deɛ ɛwɔ wo wɔɔkye so.',
                 detaylar: [
                     '"Allah nnye ntom" sɛ woayɛ Nyamefrɛ akyi — nkyia tiawa wɔ Fajr ne Isha',
                     'Kaad tiawa sɛ Nyamefrɛ anum no nyinaa awie a',
@@ -4615,7 +4615,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
             ceb: {
                 baslik: 'Dawaton unta sa Allah',
                 aciklama: 'Inig marka ninyo sa usa ka Salah, moingon kini og "Dawaton unta sa Allah". Sa Biyernes, Eid ug sa Ramadan makita ninyo ang mubong pagtimbaya sa ibabaw.',
-                detayAciklama: 'Ang buton nga Nag-ampo ko, ang inyong relo ug ang voice assistant nag-ingon sa samang pag-ampo; sa adlaw nga makompleto ninyo ang lima ka Salah, makita ang mubong card. Ang matag Salah aduna nay kaugalingong icon, parehas sa inyong relo.',
+                detayAciklama: 'Ang buton nga Nag-ampo ko, ang inyong relo ug ang voice assistant nag-ingon sa samang pag-ampo; sa adlaw nga makompleto ninyo ang lima ka Salah, makita ang mubong card. Ang matag Salah adunay kaugalingong icon, parehas sa inyong relo.',
                 detaylar: [
                     '"Dawaton unta sa Allah" human kamo makaampo — mubong pagtimbaya sa Fajr ug Isha',
                     'Mubong card kon mahuman ang lima ka Salah',
@@ -4637,13 +4637,13 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
         },
     },
     // Cihazlar arası eşitleme (#288). Yalnız Android: Drive yetkisi yerleşik Google
-    // hesabı onayıyla alınır. iOS'ta iCloud yolu ayrı bayrağa bağlı ve henüz açık değil.
+    // hesabı onayıyla alınır. iOS'ta iCloud yolu ayrı bayrağa bağlı (app.json'da açık, cihazda denenmedi); duyurusu yok.
     {
         id: 'cihazlar-arasi-esitleme-drive',
         platformlar: ['android'],
         surum: '0.69.0',
         tarih: '2026-10-22',
-        baslik: 'Verileriniz Tüm Cihazlarınızda',
+        baslik: 'Verileriniz tüm cihazlarınızda',
         aciklama:
             'Kıldığınız namazları, seri ve kaza defterinizi kendi Google Drive alanınızda saklayıp diğer telefonunuz ya da tabletinizle eşitleyebilirsiniz. Veriler sizin belirlediğiniz parolayla şifrelenir.',
         detayAciklama:
@@ -6616,9 +6616,12 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
             },
         },
     },
-    // Cihaz ağı v2: şifreli TV eşitlemesi + Cihazlarım (tasarım 2026-10-21).
+    // Televizyon: telefondan konum aktarma (kare kod / 7 haneli kod, 0.55) + cihaz ağı v2:
+    // şifreli TV eşitlemesi ve Cihazlarım (0.65). 7 haneli kod Türkiye'ye özgüdür: o madde
+    // yalnız Türkçede durur, çevirilerde anlatılmaz (nöbetçi `yeniOzellikDili.test.ts`).
     {
         id: 'cihaz-agi-tv-esitleme',
+        oncekiIdler: ['televizyona-konum-aktarma'],
         platformlar: ['android', 'ios'],
         surum: '0.65.0',
         tarih: '2026-10-21',
@@ -6628,6 +6631,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
         detayAciklama:
             'Telefon ile TV, ilk eşleştirmede birbirini onaylar: telefonunuzda TV’nin adını görür, TV’de kumandayla “Ekleyin”e basarsınız. Sonrası şifrelidir ve yalnız evinizin Wi-Fi ağında gider. TV’de durumunuzun sayılması varsayılan olarak kapalıdır; açmazsanız TV yalnız vakitleri gösterir. Ramazan’da iftar ve sahur sayacı, cuma günü cuma kartı da büyük ekranda görünür.',
         detaylar: [
+            'TV’deki kare kodu okutun, vakitler şehrinize göre görünsün; Wi-Fi ya da kamera yoksa 7 haneli kodu girin',
             'Telefonda ve TV’de çift onaylı eşleştirme',
             'Bilgiler şifreli, yalnız ev ağınızda',
             'Vakit daralınca TV’de sessiz hatırlatma bandı',
@@ -7643,9 +7647,12 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
             },
         },
     },
-    // Vakit girdi bildirimine vakit başına ses + kendi ses dosyanız (ezan kaydı dahil).
+    // Android'de bildirim sesi: adım başına ses + titreşim (0.24, 0.25) ve vakit girdi
+    // bildirimine vakit başına ses + kendi ses dosyanız, ezan kaydı dahil (0.64). Yetenek:
+    // kendi dosyanızı ekleyen native ikili. Titreşim maddesi yalnız Türkçede durur.
     {
         id: 'vakit-girdi-sesi-ve-kendi-dosyaniz',
+        oncekiIdler: ['muhafiz-titresim-kanali', 'muhafiz-bildirim-sesi-secimi'],
         platformlar: ['android'],
         surum: '0.64.0',
         tarih: '2026-10-21',
@@ -7653,12 +7660,13 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
         aciklama:
             'Her vakit için bildirim sesini ayrı seçin; telefonunuzdaki bir ses dosyasını, örneğin sevdiğiniz bir ezan kaydını da ekleyebilirsiniz.',
         detayAciklama:
-            'Hatırlatmalar > Vakit girince sayfasında açık her vaktin altında ses satırı var. Telefonun seslerinden seçebilir ya da kendi dosyanızı ekleyebilirsiniz. Eklediğiniz dosya telefonunuzun Bildirimler klasörüne kopyalanır; asıl dosyayı silseniz de ses çalmaya devam eder. Aynı yol Namaz Muhafızı adımlarında da var.',
+            'Hatırlatmalar > Vakit girince sayfasında açık her vaktin altında ses satırı var. Telefonun seslerinden seçebilir ya da kendi dosyanızı ekleyebilirsiniz. Eklediğiniz dosya telefonunuzun Bildirimler klasörüne kopyalanır; asıl dosyayı silseniz de ses çalmaya devam eder. Aynı yol "Vakit çıkmadan" hatırlatmalarında da var.',
         detaylar: [
             'Sabah, öğle, ikindi, akşam ve yatsı için ayrı ses',
             'Kendi ses dosyanız: MP3, M4A, OGG ya da WAV',
             'Seçtiğiniz ses bildirim gelince çalar, bildirimi kapatınca susar',
-            'Namaz Muhafızı adımlarında da kendi dosyanızı seçebilirsiniz',
+            '"Vakit çıkmadan" hatırlatmalarında da kendi dosyanızı seçebilirsiniz',
+            '"Vakit çıkmadan" hatırlatmalarında her adımın titreşimini ayrıca açabilirsiniz',
         ],
         ikon: 'music',
         hedefSayfa: 'VakitGirinceAyarlari',
@@ -7671,85 +7679,85 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
                 aciklama:
                     'Choose a separate notification sound for each prayer; you can also add a sound file from your phone, such as a favorite adhan recording.',
                 detayAciklama:
-                    'Under Reminders › When a prayer time begins, each enabled prayer has a sound row. Pick one of your phone\'s sounds or add your own file. The file is copied to your phone\'s Notifications folder, so the sound keeps playing even if you delete the original. The same option is available in Prayer Guardian steps.',
+                    'Under Reminders › When a prayer time begins, each enabled prayer has a sound row. Pick one of your phone\'s sounds or add your own file. The file is copied to your phone\'s Notifications folder, so the sound keeps playing even if you delete the original. The same option is available in "Before the time ends" reminders.',
                 ctaEtiketi: 'Choose a sound',
                 detaylar: [
                     'A separate sound for Fajr, Dhuhr, Asr, Maghrib and Isha',
                     'Your own sound file: MP3, M4A, OGG or WAV',
                     'The sound plays when the notification arrives and stops when you dismiss it',
-                    'You can pick your own file in Prayer Guardian steps too',
+                    'You can pick your own file in "Before the time ends" reminders too',
                 ],
             },
             id: {
                 baslik: 'Putar suara pilihan Anda saat masuk waktu salat',
                 aciklama: 'Pilih suara notifikasi terpisah untuk setiap waktu salat; Anda juga dapat menambahkan file suara dari ponsel, misalnya rekaman azan favorit Anda.',
-                detayAciklama: 'Di Pengingat › Saat masuk waktu, setiap waktu salat yang aktif memiliki baris suara. Pilih salah satu suara ponsel atau tambahkan file Anda sendiri. File disalin ke folder Notifikasi di ponsel Anda, sehingga suara tetap berbunyi meskipun file aslinya dihapus. Pilihan yang sama tersedia di langkah-langkah Penjaga Salat.',
+                detayAciklama: 'Di Pengingat › Saat masuk waktu, setiap waktu salat yang aktif memiliki baris suara. Pilih salah satu suara ponsel atau tambahkan file Anda sendiri. File disalin ke folder Notifikasi di ponsel Anda, sehingga suara tetap berbunyi meskipun file aslinya dihapus. Pilihan yang sama tersedia di langkah-langkah "Sebelum waktu berakhir".',
                 ctaEtiketi: 'Pilih suara',
                 detaylar: [
                     'Suara terpisah untuk Subuh, Dzuhur, Ashar, Maghrib, dan Isya',
                     'File suara Anda sendiri: MP3, M4A, OGG, atau WAV',
                     'Suara berbunyi saat notifikasi datang dan berhenti saat Anda menutupnya',
-                    'Anda juga dapat memilih file sendiri di langkah-langkah Penjaga Salat',
+                    'Anda juga dapat memilih file sendiri di langkah-langkah "Sebelum waktu berakhir"',
                 ],
             },
             de: {
                 baslik: 'Ihr eigener Ton zum Beginn der Gebetszeit',
                 aciklama: 'Wählen Sie für jede Gebetszeit einen eigenen Benachrichtigungston; Sie können auch eine Audiodatei von Ihrem Telefon hinzufügen, etwa Ihre liebste Adhan-Aufnahme.',
-                detayAciklama: 'Unter Erinnerungen › Bei Beginn der Gebetszeit hat jede eingeschaltete Gebetszeit eine Zeile für den Ton. Wählen Sie einen Ton Ihres Telefons oder fügen Sie Ihre eigene Datei hinzu. Die Datei wird in den Ordner „Notifications“ Ihres Telefons kopiert, sodass der Ton weiter erklingt, auch wenn Sie das Original löschen. Dieselbe Möglichkeit gibt es in den Schritten des Gebetswächters.',
+                detayAciklama: 'Unter Erinnerungen › Bei Beginn der Gebetszeit hat jede eingeschaltete Gebetszeit eine Zeile für den Ton. Wählen Sie einen Ton Ihres Telefons oder fügen Sie Ihre eigene Datei hinzu. Die Datei wird in den Ordner „Notifications“ Ihres Telefons kopiert, sodass der Ton weiter erklingt, auch wenn Sie das Original löschen. Dieselbe Möglichkeit gibt es in den Schritten von „Bevor die Zeit endet“.',
                 ctaEtiketi: 'Ton wählen',
                 detaylar: [
                     'Ein eigener Ton für Fajr, Dhuhr, Asr, Maghrib und Isha',
                     'Ihre eigene Audiodatei: MP3, M4A, OGG oder WAV',
                     'Der Ton erklingt, wenn die Benachrichtigung kommt, und verstummt, wenn Sie sie schließen',
-                    'Auch in den Schritten des Gebetswächters können Sie eine eigene Datei wählen',
+                    'Auch in den Schritten von „Bevor die Zeit endet“ können Sie eine eigene Datei wählen',
                 ],
             },
             fr: {
                 baslik: 'Votre propre son au début de l’heure de prière',
                 aciklama: 'Choisissez un son de notification distinct pour chaque prière ; vous pouvez aussi ajouter un fichier audio de votre téléphone, par exemple un enregistrement d’adhan que vous aimez.',
-                detayAciklama: 'Dans Rappels › Au début de l’heure, chaque prière activée a une ligne de son. Choisissez parmi les sons du téléphone ou ajoutez votre propre fichier. Le fichier est copié dans le dossier Notifications de votre téléphone ; le son continue de jouer même si vous supprimez l’original. La même option existe dans les étapes du Gardien de la prière.',
+                detayAciklama: 'Dans Rappels › Au début de l’heure, chaque prière activée a une ligne de son. Choisissez parmi les sons du téléphone ou ajoutez votre propre fichier. Le fichier est copié dans le dossier Notifications de votre téléphone ; le son continue de jouer même si vous supprimez l’original. La même option existe dans les étapes de « Avant la fin de l’heure ».',
                 ctaEtiketi: 'Choisir un son',
                 detaylar: [
                     'Un son distinct pour Fajr, Dhuhr, Asr, Maghrib et Isha',
                     'Votre propre fichier audio : MP3, M4A, OGG ou WAV',
                     'Le son joue à l’arrivée de la notification et s’arrête quand vous la fermez',
-                    'Vous pouvez aussi choisir votre propre fichier dans les étapes du Gardien de la prière',
+                    'Vous pouvez aussi choisir votre propre fichier dans les étapes de « Avant la fin de l’heure »',
                 ],
             },
             bs: {
                 baslik: 'Vaš vlastiti zvuk kada vakat nastupi',
                 aciklama: 'Odaberite poseban zvuk obavještenja za svaki vakat; možete dodati i zvučnu datoteku s telefona, na primjer omiljeni snimak ezana.',
-                detayAciklama: 'U Podsjetnici › Kada vakat nastupi svaki uključeni vakat ima red za zvuk. Odaberite jedan od zvukova telefona ili dodajte vlastitu datoteku. Datoteka se kopira u mapu Obavještenja na telefonu, pa zvuk radi i ako izbrišete original. Ista mogućnost postoji i u koracima Čuvara namaza.',
+                detayAciklama: 'U Podsjetnici › Kada vakat nastupi svaki uključeni vakat ima red za zvuk. Odaberite jedan od zvukova telefona ili dodajte vlastitu datoteku. Datoteka se kopira u mapu Obavještenja na telefonu, pa zvuk radi i ako izbrišete original. Ista mogućnost postoji i u koracima podsjetnika „Prije isteka vakta”.',
                 ctaEtiketi: 'Odaberite zvuk',
                 detaylar: [
                     'Poseban zvuk za zoru, podne, ikindiju, akšam i jaciju',
                     'Vaša vlastita zvučna datoteka: MP3, M4A, OGG ili WAV',
                     'Zvuk svira kada stigne obavještenje i prestaje kada ga zatvorite',
-                    'Vlastitu datoteku možete odabrati i u koracima Čuvara namaza',
+                    'Vlastitu datoteku možete odabrati i u koracima podsjetnika „Prije isteka vakta”',
                 ],
             },
             ru: {
                 baslik: 'Свой звук при наступлении времени намаза',
                 aciklama: 'Выберите отдельный звук уведомления для каждого намаза; можно также добавить звуковой файл с телефона, например любимую запись азана.',
-                detayAciklama: 'В разделе Напоминания › С наступлением времени у каждого включённого намаза есть строка звука. Выберите один из звуков телефона или добавьте свой файл. Файл копируется в папку уведомлений телефона, поэтому звук продолжит играть, даже если удалить оригинал. Та же возможность есть в шагах Стража намаза.',
+                detayAciklama: 'В разделе Напоминания › С наступлением времени у каждого включённого намаза есть строка звука. Выберите один из звуков телефона или добавьте свой файл. Файл копируется в папку уведомлений телефона, поэтому звук продолжит играть, даже если удалить оригинал. Та же возможность есть в шагах раздела «До конца времени».',
                 ctaEtiketi: 'Выбрать звук',
                 detaylar: [
                     'Отдельный звук для Фаджра, Зухра, Асра, Магриба и Иша',
                     'Свой звуковой файл: MP3, M4A, OGG или WAV',
                     'Звук играет при поступлении уведомления и умолкает, когда вы его закрываете',
-                    'Свой файл можно выбрать и в шагах Стража намаза',
+                    'Свой файл можно выбрать и в шагах раздела «До конца времени»',
                 ],
             },
             ms: {
                 baslik: 'Mainkan bunyi anda sendiri apabila masuk waktu solat',
                 aciklama: 'Pilih bunyi pemberitahuan berasingan bagi setiap waktu; anda juga boleh menambah fail bunyi dari telefon anda, seperti rakaman azan kegemaran anda.',
-                detayAciklama: 'Di Peringatan › Apabila masuk waktu, setiap waktu yang dihidupkan mempunyai baris bunyi. Pilih salah satu bunyi telefon anda atau tambah fail anda sendiri. Fail itu disalin ke folder Pemberitahuan telefon anda, jadi bunyi tetap dimainkan walaupun anda memadam fail asal. Pilihan yang sama tersedia dalam langkah Penjaga Solat.',
+                detayAciklama: 'Di Peringatan › Apabila masuk waktu, setiap waktu yang dihidupkan mempunyai baris bunyi. Pilih salah satu bunyi telefon anda atau tambah fail anda sendiri. Fail itu disalin ke folder Pemberitahuan telefon anda, jadi bunyi tetap dimainkan walaupun anda memadam fail asal. Pilihan yang sama tersedia dalam langkah "Sebelum waktu tamat".',
                 ctaEtiketi: 'Pilih bunyi',
                 detaylar: [
                     'Bunyi berasingan untuk Subuh, Zohor, Asar, Maghrib dan Isyak',
                     'Fail bunyi anda sendiri: MP3, M4A, OGG atau WAV',
                     'Bunyi dimainkan apabila pemberitahuan sampai dan berhenti apabila anda menutupnya',
-                    'Anda juga boleh memilih fail anda sendiri dalam langkah Penjaga Solat',
+                    'Anda juga boleh memilih fail anda sendiri dalam langkah "Sebelum waktu tamat"',
                 ],
             },
             ar: {
@@ -7767,241 +7775,241 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
             ur: {
                 baslik: 'نماز کا وقت شروع ہونے پر اپنی پسند کی آواز',
                 aciklama: 'ہر نماز کے لیے الگ اطلاع کی آواز منتخب کریں؛ فون سے کوئی آواز کی فائل بھی شامل کی جا سکتی ہے، جیسے پسندیدہ اذان کی ریکارڈنگ۔',
-                detayAciklama: 'یاد دہانیاں › وقت شروع ہونے پر میں ہر آن نماز کی آواز کی ایک قطار ہے۔ فون کی آوازوں میں سے کوئی چنیں یا اپنی فائل شامل کریں۔ فائل فون کے Notifications فولڈر میں نقل ہو جاتی ہے، اس لیے اصل فائل حذف کرنے پر بھی آواز بجتی رہتی ہے۔ یہی سہولت نماز محافظ کے مراحل میں بھی ہے۔',
+                detayAciklama: 'یاد دہانیاں › وقت شروع ہونے پر میں ہر آن نماز کی آواز کی ایک قطار ہے۔ فون کی آوازوں میں سے کوئی چنیں یا اپنی فائل شامل کریں۔ فائل فون کے Notifications فولڈر میں نقل ہو جاتی ہے، اس لیے اصل فائل حذف کرنے پر بھی آواز بجتی رہتی ہے۔ یہی سہولت “وقت نکلنے سے پہلے” کے مراحل میں بھی ہے۔',
                 ctaEtiketi: 'آواز منتخب کریں',
                 detaylar: [
                     'فجر، ظہر، عصر، مغرب اور عشاء کے لیے الگ آواز',
                     'اپنی آواز کی فائل: MP3، M4A، OGG یا WAV',
                     'آواز اطلاع آنے پر بجتی ہے اور اطلاع بند کرنے پر رک جاتی ہے',
-                    'نماز محافظ کے مراحل میں بھی اپنی فائل چنی جا سکتی ہے',
+                    '“وقت نکلنے سے پہلے” کے مراحل میں بھی اپنی فائل چنی جا سکتی ہے',
                 ],
             },
             es: {
                 baslik: 'Su propio sonido al comenzar la hora del rezo',
                 aciklama: 'Elija un sonido de notificación distinto para cada rezo; también puede añadir un archivo de sonido de su teléfono, como su grabación favorita del adhan.',
-                detayAciklama: 'En Recordatorios › Al comenzar la hora, cada rezo activado tiene una fila de sonido. Elija uno de los sonidos de su teléfono o añada su propio archivo. El archivo se copia en la carpeta de notificaciones de su teléfono, así que el sonido sigue funcionando aunque borre el original. La misma opción está disponible en los pasos del Guardián del rezo.',
+                detayAciklama: 'En Recordatorios › Al comenzar la hora, cada rezo activado tiene una fila de sonido. Elija uno de los sonidos de su teléfono o añada su propio archivo. El archivo se copia en la carpeta de notificaciones de su teléfono, así que el sonido sigue funcionando aunque borre el original. La misma opción está disponible en los pasos de «Antes de que termine la hora».',
                 ctaEtiketi: 'Elegir un sonido',
                 detaylar: [
                     'Un sonido distinto para Fajr, Dhuhr, Asr, Maghrib e Isha',
                     'Su propio archivo de sonido: MP3, M4A, OGG o WAV',
                     'El sonido suena al llegar la notificación y calla al cerrarla',
-                    'También puede elegir su propio archivo en los pasos del Guardián del rezo',
+                    'También puede elegir su propio archivo en los pasos de «Antes de que termine la hora»',
                 ],
             },
             nl: {
                 baslik: 'Uw eigen geluid wanneer een gebedstijd begint',
                 aciklama: 'Kies voor elk gebed een eigen meldingsgeluid; u kunt ook een geluidsbestand van uw telefoon toevoegen, zoals een geliefde opname van de adhan.',
-                detayAciklama: 'Onder Herinneringen › Bij gebedstijd heeft elk ingeschakeld gebed een geluidsregel. Kies een van de geluiden van uw telefoon of voeg uw eigen bestand toe. Het bestand wordt naar de map Meldingen van uw telefoon gekopieerd, zodat het geluid blijft werken, ook als u het origineel verwijdert. Dezelfde optie is beschikbaar in de stappen van de Gebedswachter.',
+                detayAciklama: 'Onder Herinneringen › Bij gebedstijd heeft elk ingeschakeld gebed een geluidsregel. Kies een van de geluiden van uw telefoon of voeg uw eigen bestand toe. Het bestand wordt naar de map Meldingen van uw telefoon gekopieerd, zodat het geluid blijft werken, ook als u het origineel verwijdert. Dezelfde optie is beschikbaar in de stappen van "Voordat de tijd afloopt".',
                 ctaEtiketi: 'Een geluid kiezen',
                 detaylar: [
                     'Een apart geluid voor Fajr, Dhuhr, Asr, Maghrib en Isha',
                     'Uw eigen geluidsbestand: MP3, M4A, OGG of WAV',
                     'Het geluid speelt wanneer de melding komt en stopt wanneer u die sluit',
-                    'Ook in de stappen van de Gebedswachter kunt u uw eigen bestand kiezen',
+                    'Ook in de stappen van "Voordat de tijd afloopt" kunt u uw eigen bestand kiezen',
                 ],
             },
             sq: {
                 baslik: 'Luani tingullin tuaj kur hyn koha e namazit',
                 aciklama: 'Zgjidhni një tingull të veçantë njoftimi për çdo vakt; mund të shtoni edhe një skedar zëri nga telefoni, si një regjistrim ezani që e pëlqeni.',
-                detayAciklama: 'Te Kujtesat › Kur hyn koha, çdo vakt i aktivizuar ka një rresht tingulli. Zgjidhni një nga tingujt e telefonit ose shtoni skedarin tuaj. Skedari kopjohet në dosjen e Njoftimeve të telefonit, prandaj tingulli vazhdon të luhet edhe nëse e fshini origjinalin. I njëjti opsion është edhe në hapat e Rojtarit të namazit.',
+                detayAciklama: 'Te Kujtesat › Kur hyn koha, çdo vakt i aktivizuar ka një rresht tingulli. Zgjidhni një nga tingujt e telefonit ose shtoni skedarin tuaj. Skedari kopjohet në dosjen e Njoftimeve të telefonit, prandaj tingulli vazhdon të luhet edhe nëse e fshini origjinalin. I njëjti opsion është edhe në hapat e "Para se të dalë koha".',
                 ctaEtiketi: 'Zgjidhni një tingull',
                 detaylar: [
                     'Tingull i veçantë për sabahun, drekën, ikindinë, akshamin dhe jacinë',
                     'Skedari juaj i zërit: MP3, M4A, OGG ose WAV',
                     'Tingulli luhet kur vjen njoftimi dhe ndalet kur e mbyllni',
-                    'Skedarin tuaj mund ta zgjidhni edhe në hapat e Rojtarit të namazit',
+                    'Skedarin tuaj mund ta zgjidhni edhe në hapat e "Para se të dalë koha"',
                 ],
             },
             hi: {
                 baslik: 'नमाज़ का वक़्त शुरू होने पर अपनी आवाज़ बजाएं',
                 aciklama: 'हर नमाज़ के लिए सूचना की अलग आवाज़ चुनें; अपने फ़ोन से कोई आवाज़ की फ़ाइल भी जोड़ी जा सकती है, जैसे पसंदीदा अज़ान की रिकॉर्डिंग।',
-                detayAciklama: 'रिमाइंडर › वक़्त शुरू होने पर में हर चालू नमाज़ की एक आवाज़ वाली लाइन है। फ़ोन की आवाज़ों में से कोई एक चुनें या अपनी फ़ाइल जोड़ें। फ़ाइल फ़ोन के Notifications फ़ोल्डर में कॉपी हो जाती है, इसलिए असली फ़ाइल मिटाने पर भी आवाज़ बजती रहती है। यही विकल्प नमाज़ मुहाफ़िज़ के क़दमों में भी है।',
+                detayAciklama: 'रिमाइंडर › वक़्त शुरू होने पर में हर चालू नमाज़ की एक आवाज़ वाली लाइन है। फ़ोन की आवाज़ों में से कोई एक चुनें या अपनी फ़ाइल जोड़ें। फ़ाइल फ़ोन के Notifications फ़ोल्डर में कॉपी हो जाती है, इसलिए असली फ़ाइल मिटाने पर भी आवाज़ बजती रहती है। यही विकल्प "वक़्त निकलने से पहले" के क़दमों में भी है।',
                 ctaEtiketi: 'आवाज़ चुनें',
                 detaylar: [
                     'फ़ज्र, ज़ुहर, अस्र, मग़रिब और इशा के लिए अलग आवाज़',
                     'अपनी आवाज़ की फ़ाइल: MP3, M4A, OGG या WAV',
                     'आवाज़ सूचना आने पर बजती है और सूचना हटाने पर रुक जाती है',
-                    'नमाज़ मुहाफ़िज़ के क़दमों में भी अपनी फ़ाइल चुनी जा सकती है',
+                    '"वक़्त निकलने से पहले" के क़दमों में भी अपनी फ़ाइल चुनी जा सकती है',
                 ],
             },
             bn: {
                 baslik: 'নামাজের ওয়াক্ত শুরু হলে নিজের শব্দ বাজান',
                 aciklama: 'প্রতিটি নামাজের জন্য আলাদা নোটিফিকেশনের শব্দ বেছে নিন; ফোন থেকে নিজের শব্দের ফাইলও যোগ করতে পারেন, যেমন প্রিয় কোনো আযানের রেকর্ডিং।',
-                detayAciklama: 'রিমাইন্ডার › নামাজের ওয়াক্ত শুরু হলে-তে চালু থাকা প্রতিটি নামাজের একটি শব্দের সারি আছে। ফোনের শব্দগুলোর একটি বেছে নিন বা নিজের ফাইল যোগ করুন। ফাইলটি আপনার ফোনের Notifications ফোল্ডারে কপি হয়, তাই মূল ফাইল মুছে ফেললেও শব্দ বাজতে থাকে। নামাজ প্রহরীর ধাপগুলোতেও একই বিকল্প আছে।',
+                detayAciklama: 'রিমাইন্ডার › নামাজের ওয়াক্ত শুরু হলে-তে চালু থাকা প্রতিটি নামাজের একটি শব্দের সারি আছে। ফোনের শব্দগুলোর একটি বেছে নিন বা নিজের ফাইল যোগ করুন। ফাইলটি আপনার ফোনের Notifications ফোল্ডারে কপি হয়, তাই মূল ফাইল মুছে ফেললেও শব্দ বাজতে থাকে। "ওয়াক্ত শেষ হওয়ার আগে"-এর ধাপগুলোতেও একই বিকল্প আছে।',
                 ctaEtiketi: 'শব্দ বেছে নিন',
                 detaylar: [
                     'ফজর, যোহর, আসর, মাগরিব ও ইশার জন্য আলাদা শব্দ',
                     'নিজের শব্দের ফাইল: MP3, M4A, OGG বা WAV',
                     'নোটিফিকেশন এলে শব্দ বাজে এবং সরিয়ে দিলে থেমে যায়',
-                    'নামাজ প্রহরীর ধাপগুলোতেও নিজের ফাইল বেছে নিতে পারেন',
+                    '"ওয়াক্ত শেষ হওয়ার আগে"-এর ধাপগুলোতেও নিজের ফাইল বেছে নিতে পারেন',
                 ],
             },
             fa: {
                 baslik: 'صدای خودتان هنگام رسیدن وقت نماز',
                 aciklama: 'برای هر نماز صدای اعلان جداگانه‌ای انتخاب کنید؛ می‌توانید فایل صوتی‌ای از تلفن خود، مانند ضبط اذانی که دوست دارید، هم بیفزایید.',
-                detayAciklama: 'در یادآوری‌ها › هنگام رسیدن وقت، هر نماز روشن یک ردیف صدا دارد. یکی از صداهای تلفن را برگزینید یا فایل خودتان را بیفزایید. فایل در پوشهٔ اعلان‌های تلفن کپی می‌شود، پس حتی اگر اصلش را پاک کنید صدا پخش می‌شود. همین گزینه در مرحله‌های نگهبان نماز هم هست.',
+                detayAciklama: 'در یادآوری‌ها › هنگام رسیدن وقت، هر نماز روشن یک ردیف صدا دارد. یکی از صداهای تلفن را برگزینید یا فایل خودتان را بیفزایید. فایل در پوشهٔ اعلان‌های تلفن کپی می‌شود، پس حتی اگر اصلش را پاک کنید صدا پخش می‌شود. همین گزینه در مرحله‌های «پیش از پایان وقت» هم هست.',
                 ctaEtiketi: 'انتخاب صدا',
                 detaylar: [
                     'صدایی جداگانه برای صبح، ظهر، عصر، مغرب و عشا',
                     'فایل صوتی خودتان: MP3، M4A، OGG یا WAV',
                     'صدا با رسیدن اعلان پخش می‌شود و با بستن آن قطع می‌شود',
-                    'در مرحله‌های نگهبان نماز هم می‌توانید فایل خودتان را برگزینید',
+                    'در مرحله‌های «پیش از پایان وقت» هم می‌توانید فایل خودتان را برگزینید',
                 ],
             },
             ps: {
                 baslik: 'د لمانځه د وخت په پیل کې خپل غږ وغږوئ',
                 aciklama: 'د هر لمانځه لپاره د خبرتیا جلا غږ وټاکئ؛ کولای شئ له خپل موبایل څخه د غږ فایل هم اضافه کړئ، لکه د اذان یو خوښ ثبت.',
-                detayAciklama: 'په یادونې › د وخت په پیل کې برخه کې، هر فعال لمونځ د غږ کرښه لري. د خپل موبایل له غږونو یو وټاکئ یا خپل فایل اضافه کړئ. فایل ستاسو د موبایل Notifications پوښۍ ته کاپي کېږي، نو که اصلي فایل ړنګ کړئ هم غږ کار کوي. همدا انتخاب د لمانځه ساتونکي په ګامونو کې هم شته.',
+                detayAciklama: 'په یادونې › د وخت په پیل کې برخه کې، هر فعال لمونځ د غږ کرښه لري. د خپل موبایل له غږونو یو وټاکئ یا خپل فایل اضافه کړئ. فایل ستاسو د موبایل Notifications پوښۍ ته کاپي کېږي، نو که اصلي فایل ړنګ کړئ هم غږ کار کوي. همدا انتخاب د «د وخت له وتلو مخکې» په ګامونو کې هم شته.',
                 ctaEtiketi: 'غږ وټاکئ',
                 detaylar: [
                     'د سهار، ماسپښین، مازدیګر، ماښام او ماسخوتن لپاره جلا غږ',
                     'ستاسو خپل د غږ فایل: MP3، M4A، OGG یا WAV',
                     'غږ د خبرتیا په راتلو غږېږي او کله چې یې وتړئ درېږي',
-                    'د لمانځه ساتونکي په ګامونو کې هم خپل فایل ټاکلای شئ',
+                    'د «د وخت له وتلو مخکې» په ګامونو کې هم خپل فایل ټاکلای شئ',
                 ],
             },
             ckb: {
                 baslik: 'کاتێک کاتی نوێژ دێت دەنگی خۆتان لێبدەن',
                 aciklama: 'بۆ ھەر نوێژێک دەنگێکی جیای ئاگادارکردنەوە ھەڵبژێرن؛ دەتوانن فایلێکی دەنگیش لە مۆبایلەکەتانەوە زیاد بکەن، وەک تۆمارێکی بانگی دڵخوازتان.',
-                detayAciklama: 'لە بیرخستنەوەکان › کاتێک کاتی نوێژ دێت، ھەر نوێژێکی چالاک ڕیزێکی دەنگی ھەیە. یەکێک لە دەنگەکانی مۆبایلەکەتان ھەڵبژێرن یان فایلی خۆتان زیاد بکەن. فایلەکە کۆپی دەکرێت بۆ بوخچەی ئاگادارکردنەوەکانی مۆبایلەکەتان، بۆیە تەنانەت ئەگەر ئەسڵەکەی بسڕنەوە دەنگەکە ھەر لێدەدرێت. ھەمان ھەڵبژاردە لە ھەنگاوەکانی پارێزەری نوێژیشدا ھەیە.',
+                detayAciklama: 'لە بیرخستنەوەکان › کاتێک کاتی نوێژ دێت، ھەر نوێژێکی چالاک ڕیزێکی دەنگی ھەیە. یەکێک لە دەنگەکانی مۆبایلەکەتان ھەڵبژێرن یان فایلی خۆتان زیاد بکەن. فایلەکە کۆپی دەکرێت بۆ بوخچەی ئاگادارکردنەوەکانی مۆبایلەکەتان، بۆیە تەنانەت ئەگەر ئەسڵەکەی بسڕنەوە دەنگەکە ھەر لێدەدرێت. ھەمان ھەڵبژاردە لە ھەنگاوەکانی «پێش دەرچوونی کات»یشدا ھەیە.',
                 ctaEtiketi: 'ھەڵبژاردنی دەنگ',
                 detaylar: [
                     'دەنگێکی جیا بۆ بەیانی، نیوەڕۆ، عەسر، ئێوارە و خەوتنان',
                     'فایلی دەنگی خۆتان: MP3، M4A، OGG یان WAV',
                     'دەنگەکە کاتێک ئاگادارکردنەوەکە دێت لێدەدرێت و کاتێک لای دەبەن دەوەستێت',
-                    'لە ھەنگاوەکانی پارێزەری نوێژیشدا دەتوانن فایلی خۆتان ھەڵبژێرن',
+                    'لە ھەنگاوەکانی «پێش دەرچوونی کات»یشدا دەتوانن فایلی خۆتان ھەڵبژێرن',
                 ],
             },
             ug: {
                 baslik: 'ناماز ۋاقتى كىرگەندە ئۆز ئاۋازىڭىز ياڭرىسۇن',
                 aciklama: 'ھەر بىر ناماز ئۈچۈن ئايرىم ئۇقتۇرۇش ئاۋازى تاللاڭ؛ تېلېفونىڭىزدىكى بىر ئاۋاز ھۆججىتىنى، مەسىلەن ياقتۇرىدىغان بىر ئەزان ئۈنىنىمۇ قوشالايسىز.',
-                detayAciklama: 'ئەسكەرتىشلەر › ۋاقىت كىرگەندە بېتىدە ئوچۇق ھەر بىر نامازنىڭ ئاستىدا ئاۋاز قۇرى بار. تېلېفونىڭىزنىڭ ئاۋازلىرىدىن بىرىنى تاللاڭ ياكى ئۆز ھۆججىتىڭىزنى قوشۇڭ. ھۆججەت تېلېفونىڭىزنىڭ ئۇقتۇرۇشلار قىسقۇچىغا كۆچۈرۈلىدۇ، شۇڭا ئەسلى ھۆججەتنى ئۆچۈرسىڭىزمۇ ئاۋاز ياڭراۋېرىدۇ. ناماز قوغدىغۇچى قەدەملىرىدىمۇ ئوخشاش تاللاش بار.',
+                detayAciklama: 'ئەسكەرتىشلەر › ۋاقىت كىرگەندە بېتىدە ئوچۇق ھەر بىر نامازنىڭ ئاستىدا ئاۋاز قۇرى بار. تېلېفونىڭىزنىڭ ئاۋازلىرىدىن بىرىنى تاللاڭ ياكى ئۆز ھۆججىتىڭىزنى قوشۇڭ. ھۆججەت تېلېفونىڭىزنىڭ ئۇقتۇرۇشلار قىسقۇچىغا كۆچۈرۈلىدۇ، شۇڭا ئەسلى ھۆججەتنى ئۆچۈرسىڭىزمۇ ئاۋاز ياڭراۋېرىدۇ. «ۋاقىت چىقىشتىن بۇرۇن» قەدەملىرىدىمۇ ئوخشاش تاللاش بار.',
                 ctaEtiketi: 'ئاۋاز تاللاڭ',
                 detaylar: [
                     'بامدات، پېشىن، ئەسىر، شام ۋە خۇپتەن ئۈچۈن ئايرىم ئاۋاز',
                     'ئۆز ئاۋاز ھۆججىتىڭىز: MP3، M4A، OGG ياكى WAV',
                     'ئاۋاز ئۇقتۇرۇش كەلگەندە ياڭرايدۇ، ئۇقتۇرۇشنى تاقىسىڭىز توختايدۇ',
-                    'ناماز قوغدىغۇچى قەدەملىرىدىمۇ ئۆز ھۆججىتىڭىزنى تاللىيالايسىز',
+                    '«ۋاقىت چىقىشتىن بۇرۇن» قەدەملىرىدىمۇ ئۆز ھۆججىتىڭىزنى تاللىيالايسىز',
                 ],
             },
             az: {
                 baslik: 'Vaxt daxil olanda öz səsinizi çalın',
                 aciklama: 'Hər namaz üçün ayrıca bildiriş səsi seçin; telefonunuzdan, məsələn, sevdiyiniz azan qeydi kimi bir səs faylı da əlavə edə bilərsiniz.',
-                detayAciklama: 'Xatırlatmalar › Vaxt daxil olanda bölməsində hər açıq vaxtın səs sətri var. Telefonunuzun səslərindən birini seçin və ya öz faylınızı əlavə edin. Fayl telefonunuzun Notifications qovluğuna köçürülür, ona görə əslini silsəniz də səs çalmağa davam edir. Eyni seçim Namaz Qoruyucusunun addımlarında da var.',
+                detayAciklama: 'Xatırlatmalar › Vaxt daxil olanda bölməsində hər açıq vaxtın səs sətri var. Telefonunuzun səslərindən birini seçin və ya öz faylınızı əlavə edin. Fayl telefonunuzun Notifications qovluğuna köçürülür, ona görə əslini silsəniz də səs çalmağa davam edir. Eyni seçim "Vaxt çıxmazdan əvvəl" addımlarında da var.',
                 ctaEtiketi: 'Səs seçin',
                 detaylar: [
                     'Sübh, zöhr, əsr, məğrib və işa üçün ayrıca səs',
                     'Öz səs faylınız: MP3, M4A, OGG və ya WAV',
                     'Səs bildiriş gələndə çalır və bildirişi bağladıqda susur',
-                    'Namaz Qoruyucusunun addımlarında da öz faylınızı seçə bilərsiniz',
+                    '"Vaxt çıxmazdan əvvəl" addımlarında da öz faylınızı seçə bilərsiniz',
                 ],
             },
             uz: {
                 baslik: 'Намоз вақти кирганда ўз овозингиз янграсин',
                 aciklama: 'Ҳар бир намоз учун алоҳида билдиришнома овозини танланг; телефонингиздаги овоз файлини, масалан, ёқтирган азон ёзувингизни ҳам қўшишингиз мумкин.',
-                detayAciklama: 'Эслатмалар › Намоз вақти кирганда бўлимида ёқилган ҳар бир намознинг овоз қатори бор. Телефон овозларидан бирини танланг ёки ўз файлингизни қўшинг. Файл телефонингизнинг Билдиришномалар жилдига нусхаланади, шунинг учун асл файлни ўчирсангиз ҳам овоз янграйверади. Худди шу имконият Намоз муҳофизи қадамларида ҳам бор.',
+                detayAciklama: 'Эслатмалар › Намоз вақти кирганда бўлимида ёқилган ҳар бир намознинг овоз қатори бор. Телефон овозларидан бирини танланг ёки ўз файлингизни қўшинг. Файл телефонингизнинг Билдиришномалар жилдига нусхаланади, шунинг учун асл файлни ўчирсангиз ҳам овоз янграйверади. Худди шу имконият «Вақт чиқмасдан» қадамларида ҳам бор.',
                 ctaEtiketi: 'Овоз танлаш',
                 detaylar: [
                     'Бомдод, пешин, аср, шом ва хуфтон учун алоҳида овоз',
                     'Ўз овоз файлингиз: MP3, M4A, OGG ёки WAV',
                     'Овоз билдиришнома келганда янграйди ва уни ёпганингизда тўхтайди',
-                    'Намоз муҳофизи қадамларида ҳам ўз файлингизни танлашингиз мумкин',
+                    '«Вақт чиқмасдан» қадамларида ҳам ўз файлингизни танлашингиз мумкин',
                 ],
             },
             kk: {
                 baslik: 'Намаз уақыты кіргенде өз дыбысыңыз ойнасын',
                 aciklama: 'Әр намаз уақыты үшін хабарландыру дыбысын бөлек таңдаңыз; телефоныңыздағы дыбыс файлын, мысалы, ұнайтын азан жазбасын да қоса аласыз.',
-                detayAciklama: 'Еске салғыштар › Уақыт кіргенде бетінде қосулы әр уақыттың астында дыбыс жолы бар. Телефонның дыбыстарынан таңдай аласыз немесе өз файлыңызды қоса аласыз. Қосқан файлыңыз телефоныңыздың Хабарландырулар қалтасына көшіріледі; түпнұсқа файлды жойсаңыз да, дыбыс ойнай береді. Дәл осындай мүмкіндік Намаз сақшысының қадамдарында да бар.',
+                detayAciklama: 'Еске салғыштар › Уақыт кіргенде бетінде қосулы әр уақыттың астында дыбыс жолы бар. Телефонның дыбыстарынан таңдай аласыз немесе өз файлыңызды қоса аласыз. Қосқан файлыңыз телефоныңыздың Хабарландырулар қалтасына көшіріледі; түпнұсқа файлды жойсаңыз да, дыбыс ойнай береді. Дәл осындай мүмкіндік «Уақыт шықпай тұрып» қадамдарында да бар.',
                 ctaEtiketi: 'Дыбыс таңдау',
                 detaylar: [
                     'Таң, бесін, екінті, ақшам және құптан үшін бөлек дыбыс',
                     'Өз дыбыс файлыңыз: MP3, M4A, OGG немесе WAV',
                     'Таңдаған дыбыс хабарландыру келгенде ойнайды, хабарландыруды жапқанда тоқтайды',
-                    'Намаз сақшысының қадамдарында да өз файлыңызды таңдай аласыз',
+                    '«Уақыт шықпай тұрып» қадамдарында да өз файлыңызды таңдай аласыз',
                 ],
             },
             ky: {
                 baslik: 'Намаз убактысы киргенде өз үнүңүздү коюңуз',
                 aciklama: 'Ар бир намаз үчүн өзүнчө билдирме үнүн тандаңыз; телефонуңуздагы үн файлын, мисалы, жакшы көргөн азан жазууңузду да кошо аласыз.',
-                detayAciklama: 'Эскертмелер › Намаз убактысы киргенде бөлүмүндө күйгүзүлгөн ар бир намаздын үн сабы бар. Телефонуңуздун үндөрүнүн бирин тандаңыз же өз файлыңызды кошуңуз. Файл телефонуңуздун билдирмелер папкасына көчүрүлөт, ошондуктан түп нускасын өчүрсөңүз да үн ойной берет. Ушундай эле мүмкүнчүлүк Намаз сакчысынын кадамдарында да бар.',
+                detayAciklama: 'Эскертмелер › Намаз убактысы киргенде бөлүмүндө күйгүзүлгөн ар бир намаздын үн сабы бар. Телефонуңуздун үндөрүнүн бирин тандаңыз же өз файлыңызды кошуңуз. Файл телефонуңуздун билдирмелер папкасына көчүрүлөт, ошондуктан түп нускасын өчүрсөңүз да үн ойной берет. Ушундай эле мүмкүнчүлүк «Убакыт бүтөрдөн мурун» кадамдарында да бар.',
                 ctaEtiketi: 'Үн тандоо',
                 detaylar: [
                     'Багымдат, бешим, аср, шам жана куптан үчүн өзүнчө үн',
                     'Өз үн файлыңыз: MP3, M4A, OGG же WAV',
                     'Үн билдирме келгенде ойнойт жана аны жапканыңызда токтойт',
-                    'Намаз сакчысынын кадамдарында да өз файлыңызды тандай аласыз',
+                    '«Убакыт бүтөрдөн мурун» кадамдарында да өз файлыңызды тандай аласыз',
                 ],
             },
             tg: {
                 baslik: 'Ҳангоми расидани вақт садои худатонро гузоред',
                 aciklama: 'Барои ҳар намоз садои ҷудогонаи огоҳинома интихоб кунед; инчунин метавонед файли садоро аз телефонатон, масалан сабти азони дӯстдоштаатонро, илова кунед.',
-                detayAciklama: 'Дар Ёдовариҳо › Ҳангоми расидани вақт ҳар намози фаъол сатри садо дорад. Яке аз садоҳои телефонатонро интихоб кунед ё файли худатонро илова кунед. Файл ба ҷузвдони огоҳиномаҳои телефонатон нусхабардорӣ мешавад, бинобар ин ҳатто агар нусхаи аслиро нест кунед, садо садо медиҳад. Ҳамин имкон дар қадамҳои Нигаҳбони намоз низ ҳаст.',
+                detayAciklama: 'Дар Ёдовариҳо › Ҳангоми расидани вақт ҳар намози фаъол сатри садо дорад. Яке аз садоҳои телефонатонро интихоб кунед ё файли худатонро илова кунед. Файл ба ҷузвдони огоҳиномаҳои телефонатон нусхабардорӣ мешавад, бинобар ин ҳатто агар нусхаи аслиро нест кунед, садо садо медиҳад. Ҳамин имкон дар қадамҳои «Пеш аз анҷоми вақт» низ ҳаст.',
                 ctaEtiketi: 'Садо интихоб кунед',
                 detaylar: [
                     'Садои ҷудогона барои бомдод, пешин, аср, шом ва хуфтан',
                     'Файли садои худатон: MP3, M4A, OGG ё WAV',
                     'Садо ҳангоми омадани огоҳинома садо медиҳад ва ҳангоми пӯшидани он хомӯш мешавад',
-                    'Дар қадамҳои Нигаҳбони намоз низ файли худатонро интихоб карда метавонед',
+                    'Дар қадамҳои «Пеш аз анҷоми вақт» низ файли худатонро интихоб карда метавонед',
                 ],
             },
             sw: {
                 baslik: 'Cheza sauti yako mwenyewe wakati wa Swala unapoingia',
                 aciklama: 'Chagua sauti tofauti ya arifa kwa kila Swala; unaweza pia kuongeza faili la sauti kutoka kwenye simu yako, kama rekodi ya Adhana unayoipenda.',
-                detayAciklama: 'Chini ya Vikumbusho › Wakati wa Swala unapoingia, kila Swala iliyowashwa ina safu ya sauti. Chagua mojawapo ya sauti za simu yako au uongeze faili lako mwenyewe. Faili linanakiliwa kwenye folda ya Notifications ya simu yako, kwa hivyo sauti inaendelea kucheza hata ukifuta faili la asili. Chaguo hilo hilo linapatikana katika hatua za Mlinzi wa Swala.',
+                detayAciklama: 'Chini ya Vikumbusho › Wakati wa Swala unapoingia, kila Swala iliyowashwa ina safu ya sauti. Chagua mojawapo ya sauti za simu yako au uongeze faili lako mwenyewe. Faili linanakiliwa kwenye folda ya Notifications ya simu yako, kwa hivyo sauti inaendelea kucheza hata ukifuta faili la asili. Chaguo hilo hilo linapatikana katika hatua za "Kabla wakati haujaisha".',
                 ctaEtiketi: 'Chagua sauti',
                 detaylar: [
                     'Sauti tofauti kwa Alfajiri, Adhuhuri, Alasiri, Magharibi na Isha',
                     'Faili lako mwenyewe la sauti: MP3, M4A, OGG au WAV',
                     'Sauti inacheza arifa inapofika na inasimama ukiiondoa',
-                    'Unaweza kuchagua faili lako mwenyewe katika hatua za Mlinzi wa Swala pia',
+                    'Unaweza kuchagua faili lako mwenyewe katika hatua za "Kabla wakati haujaisha" pia',
                 ],
             },
             ha: {
                 baslik: 'Kunna sautinku idan lokacin salla ya yi',
                 aciklama: 'Ku zaɓi sautin sanarwa daban ga kowace salla; kuna kuma iya ƙara fayil na sauti daga wayarku, kamar naɗin kiran salla da kuka fi so.',
-                detayAciklama: 'A Tunatarwa › Idan lokacin salla ya yi, kowace sallar da aka kunna tana da layin sauti. Ku zaɓi ɗaya daga cikin sautukan wayarku ko ku ƙara fayil ɗinku. Ana kwafin fayil ɗin zuwa babin Notifications na wayarku, don haka sautin yana ci gaba da kunnawa ko da kun share na asali. Zaɓi iri ɗaya yana samuwa a matakan Mai Tsaron Salla.',
+                detayAciklama: 'A Tunatarwa › Idan lokacin salla ya yi, kowace sallar da aka kunna tana da layin sauti. Ku zaɓi ɗaya daga cikin sautukan wayarku ko ku ƙara fayil ɗinku. Ana kwafin fayil ɗin zuwa babin Notifications na wayarku, don haka sautin yana ci gaba da kunnawa ko da kun share na asali. Zaɓi iri ɗaya yana samuwa a matakan "Kafin lokaci ya fita".',
                 ctaEtiketi: 'Zaɓi sauti',
                 detaylar: [
                     'Sauti daban ga Asuba, Azahar, Laʼasar, Magariba da Isha',
                     'Fayil na sautinku: MP3, M4A, OGG ko WAV',
                     'Sautin yana kunnawa idan sanarwa ta zo kuma yana tsayawa idan kuka kawar da ita',
-                    'Kuna iya zaɓar fayil ɗinku a matakan Mai Tsaron Salla ma',
+                    'Kuna iya zaɓar fayil ɗinku a matakan "Kafin lokaci ya fita" ma',
                 ],
             },
             am: {
                 baslik: 'የሶላት ሰዓት ሲገባ የራስዎን ድምፅ ያጫውቱ',
                 aciklama: 'ለእያንዳንዱ ሶላት የተለየ የማሳወቂያ ድምፅ ይምረጡ፤ እንደሚወዱት የአዛን ቅጂ ያለ የድምፅ ፋይል ከስልክዎም ማከል ይችላሉ።',
-                detayAciklama: 'በአስታዋሾች › የሶላት ሰዓት ሲገባ ስር፣ እያንዳንዱ የበራ ሶላት የድምፅ ረድፍ አለው። ከስልክዎ ድምፆች አንዱን ይምረጡ ወይም የራስዎን ፋይል ያክሉ። ፋይሉ ወደ ስልክዎ የማሳወቂያዎች አቃፊ ይቀዳል፤ ስለዚህ ዋናውን ቢሰርዙትም ድምፁ መጫወቱን ይቀጥላል። ተመሳሳይ አማራጭ በሶላት ጠባቂ ደረጃዎች ውስጥም ይገኛል።',
+                detayAciklama: 'በአስታዋሾች › የሶላት ሰዓት ሲገባ ስር፣ እያንዳንዱ የበራ ሶላት የድምፅ ረድፍ አለው። ከስልክዎ ድምፆች አንዱን ይምረጡ ወይም የራስዎን ፋይል ያክሉ። ፋይሉ ወደ ስልክዎ የማሳወቂያዎች አቃፊ ይቀዳል፤ ስለዚህ ዋናውን ቢሰርዙትም ድምፁ መጫወቱን ይቀጥላል። ተመሳሳይ አማራጭ በ“ሰዓቱ ከማለቁ በፊት” ደረጃዎች ውስጥም ይገኛል።',
                 ctaEtiketi: 'ድምፅ ምረጥ',
                 detaylar: [
                     'ለፈጅር፣ ለዙህር፣ ለአስር፣ ለመግሪብ እና ለኢሻ የተለየ ድምፅ',
                     'የራስዎ የድምፅ ፋይል፦ MP3፣ M4A፣ OGG ወይም WAV',
                     'ድምፁ ማሳወቂያው ሲደርስ ይጫወታል፤ ሲያሰናብቱት ይቆማል',
-                    'በሶላት ጠባቂ ደረጃዎች ውስጥም የራስዎን ፋይል መምረጥ ይችላሉ',
+                    'በ“ሰዓቱ ከማለቁ በፊት” ደረጃዎች ውስጥም የራስዎን ፋይል መምረጥ ይችላሉ',
                 ],
             },
             om: {
                 baslik: 'Yeroo yeroon salaataa gahu sagalee ofii keessanii taphachiisaa',
                 aciklama: 'Salaata tokkoon tokkoof sagalee beeksisaa addaa filadhaa; faayilii sagalee bilbila keessan irra jiru, kan akka galmee azaanaa jaallattanii, dabaluus dandeessu.',
-                detayAciklama: "Yaadachiisa › Yeroo yeroon salaataa gahu jalatti, salaanni banaa ta'e hundi sarara sagalee qaba. Sagalee bilbila keessanii keessaa tokko filadhaa ykn faayilii ofii keessanii dabalaa. Faayiliin gara kuusaa Notifications bilbila keessaniitti garagalfama, kanaaf isa jalqabaa haqxanis sagaleen taphachuu itti fufa. Filannoon kun tarkaanfiilee Eegduu Salaataa keessattis ni jira.",
+                detayAciklama: "Yaadachiisa › Yeroo yeroon salaataa gahu jalatti, salaanni banaa ta'e hundi sarara sagalee qaba. Sagalee bilbila keessanii keessaa tokko filadhaa ykn faayilii ofii keessanii dabalaa. Faayiliin gara kuusaa Notifications bilbila keessaniitti garagalfama, kanaaf isa jalqabaa haqxanis sagaleen taphachuu itti fufa. Filannoon kun tarkaanfiilee \"Osoo yeroon hin xumuramin\" keessattis ni jira.",
                 ctaEtiketi: 'Sagalee filadhaa',
                 detaylar: [
                     "Subhii, Zuhrii, Asrii, Maghribaafi Ishaa'iif sagalee addaa",
                     'Faayilii sagalee ofii keessanii: MP3, M4A, OGG ykn WAV',
                     'Sagaleen yeroo beeksisni dhufu taphatee yeroo cuftan dhaabata',
-                    'Tarkaanfiilee Eegduu Salaataa keessattis faayilii ofii keessanii filachuu dandeessu',
+                    'Tarkaanfiilee "Osoo yeroon hin xumuramin" keessattis faayilii ofii keessanii filachuu dandeessu',
                 ],
             },
             so: {
                 baslik: 'Ciyaar codkaaga marka waqti salaadeed galo',
                 aciklama: 'Dooro cod ogeysiis oo gooni ah salaad kasta; waxaad sidoo kale ku dari kartaa fayl cod ah oo taleefankaaga ku jira, sida duubis aadaan oo aad jeceshahay.',
-                detayAciklama: 'Xusuusinta › Marka waqti salaadeed galo hoostiisa, salaad kasta oo shidan waxay leedahay saf cod. Ka dooro codadka taleefankaaga ama ku dar faylkaaga. Faylka waxaa loo koobiyeeyaa galka ogeysiisyada taleefankaaga, sidaas darteed codku wuu sii ciyaarayaa xitaa haddii aad tirtirto kii asalka ahaa. Isla doorashadan waxaa laga heli karaa tallaabooyinka Ilaaliyaha Salaadda.',
+                detayAciklama: 'Xusuusinta › Marka waqti salaadeed galo hoostiisa, salaad kasta oo shidan waxay leedahay saf cod. Ka dooro codadka taleefankaaga ama ku dar faylkaaga. Faylka waxaa loo koobiyeeyaa galka ogeysiisyada taleefankaaga, sidaas darteed codku wuu sii ciyaarayaa xitaa haddii aad tirtirto kii asalka ahaa. Isla doorashadan waxaa laga heli karaa tallaabooyinka "Ka hor dhammaadka waqtiga".',
                 ctaEtiketi: 'Dooro cod',
                 detaylar: [
                     'Cod gooni ah Subax, Duhur, Casar, Maghrib iyo Cishe',
                     'Faylkaaga codka: MP3, M4A, OGG ama WAV',
                     'Codku wuxuu ciyaaraa marka ogeysiisku yimaado wuxuuna joogsadaa marka aad iska xirto',
-                    'Faylkaaga waxaad sidoo kale ka dooran kartaa tallaabooyinka Ilaaliyaha Salaadda',
+                    'Faylkaaga waxaad sidoo kale ka dooran kartaa tallaabooyinka "Ka hor dhammaadka waqtiga"',
                 ],
             },
             ff: {
@@ -8019,313 +8027,313 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
             yo: {
                 baslik: 'Ohùn tiyín nígbà tí àkókò ìrun bá wọlé',
                 aciklama: 'Ẹ yan ohùn ìfitónilétí ọ̀tọ̀ fún ìrun kọ̀ọ̀kan; ẹ tún lè fi fáìlì ohùn kan láti fóònù yín kún un, bí àkọsílẹ̀ ìpè ìrun tí ẹ fẹ́ràn.',
-                detayAciklama: 'Lábẹ́ Ìránnilétí › Nígbà tí àkókò ìrun bá wọlé, ìrun kọ̀ọ̀kan tí ó wà ní títàn ní ìlà ohùn. Ẹ yan ọ̀kan nínú àwọn ohùn fóònù yín tàbí kí ẹ fi fáìlì tiyín kún un. A ń ṣe ẹ̀dà fáìlì náà sínú fóldà Notifications fóònù yín, nítorí náà ohùn náà yóò máa dún kódà tí ẹ bá pa èyí àkọ́kọ́ rẹ́. Àṣàyàn kan náà wà nínú àwọn ìgbésẹ̀ Olùṣọ́ Ìrun.',
+                detayAciklama: 'Lábẹ́ Ìránnilétí › Nígbà tí àkókò ìrun bá wọlé, ìrun kọ̀ọ̀kan tí ó wà ní títàn ní ìlà ohùn. Ẹ yan ọ̀kan nínú àwọn ohùn fóònù yín tàbí kí ẹ fi fáìlì tiyín kún un. A ń ṣe ẹ̀dà fáìlì náà sínú fóldà Notifications fóònù yín, nítorí náà ohùn náà yóò máa dún kódà tí ẹ bá pa èyí àkọ́kọ́ rẹ́. Àṣàyàn kan náà wà nínú àwọn ìgbésẹ̀ "Kí àkókò tó parí".',
                 ctaEtiketi: 'Yan ohùn kan',
                 detaylar: [
                     'Ohùn ọ̀tọ̀ fún Subh, Ṭḥuhr, ‘Asr, Mọgrib àti ‘Iṣā’',
                     'Fáìlì ohùn tiyín: MP3, M4A, OGG tàbí WAV',
                     'Ohùn náà ń dún nígbà tí ìfitónilétí bá dé, ó sì ń dúró nígbà tí ẹ bá pa á rẹ́',
-                    'Ẹ tún lè yan fáìlì tiyín nínú àwọn ìgbésẹ̀ Olùṣọ́ Ìrun',
+                    'Ẹ tún lè yan fáìlì tiyín nínú àwọn ìgbésẹ̀ "Kí àkókò tó parí"',
                 ],
             },
             zh: {
                 baslik: '礼拜时间开始时播放您自己的声音',
                 aciklama: '为每番礼拜选择单独的通知声音；也可以从手机中添加声音文件，例如您喜欢的宣礼录音。',
-                detayAciklama: '在 提醒 › 礼拜时间开始时 中，每番已开启的礼拜都有一行声音设置。从手机的声音中选择一个，或添加您自己的文件。文件会复制到手机的“通知”文件夹，因此即使删除原文件，声音也会继续播放。礼拜守护的步骤中也有同样的选项。',
+                detayAciklama: '在 提醒 › 礼拜时间开始时 中，每番已开启的礼拜都有一行声音设置。从手机的声音中选择一个，或添加您自己的文件。文件会复制到手机的“通知”文件夹，因此即使删除原文件，声音也会继续播放。“时间结束前”的步骤中也有同样的选项。',
                 ctaEtiketi: '选择声音',
                 detaylar: [
                     '晨礼、晌礼、晡礼、昏礼和宵礼各有单独的声音',
                     '您自己的声音文件: MP3、M4A、OGG 或 WAV',
                     '通知送达时播放声音，关闭通知时停止',
-                    '在礼拜守护的步骤中也可以选择您自己的文件',
+                    '在“时间结束前”的步骤中也可以选择您自己的文件',
                 ],
             },
             ta: {
                 baslik: 'தொழுகை நேரம் தொடங்கும்போது உங்கள் சொந்த ஒலி',
                 aciklama: 'ஒவ்வொரு தொழுகைக்கும் தனி அறிவிப்பு ஒலியைத் தேர்ந்தெடுக்கலாம்; உங்களுக்குப் பிடித்த பாங்கு ஒலிப்பதிவு போன்ற ஒலிக் கோப்பை ஃபோனிலிருந்தும் சேர்க்கலாம்.',
-                detayAciklama: 'நினைவூட்டல்கள் › தொழுகை நேரம் தொடங்கும்போது பகுதியில், இயக்கப்பட்ட ஒவ்வொரு தொழுகைக்கும் ஒலி வரிசை உள்ளது. உங்கள் ஃபோனின் ஒலிகளில் ஒன்றைத் தேர்ந்தெடுக்கலாம் அல்லது உங்கள் சொந்தக் கோப்பைச் சேர்க்கலாம். கோப்பு உங்கள் ஃபோனின் Notifications கோப்புறைக்கு நகலெடுக்கப்படுவதால், மூலக் கோப்பை நீக்கினாலும் ஒலி தொடர்ந்து ஒலிக்கும். இதே வசதி தொழுகைக் காவலர் படிகளிலும் உள்ளது.',
+                detayAciklama: 'நினைவூட்டல்கள் › தொழுகை நேரம் தொடங்கும்போது பகுதியில், இயக்கப்பட்ட ஒவ்வொரு தொழுகைக்கும் ஒலி வரிசை உள்ளது. உங்கள் ஃபோனின் ஒலிகளில் ஒன்றைத் தேர்ந்தெடுக்கலாம் அல்லது உங்கள் சொந்தக் கோப்பைச் சேர்க்கலாம். கோப்பு உங்கள் ஃபோனின் Notifications கோப்புறைக்கு நகலெடுக்கப்படுவதால், மூலக் கோப்பை நீக்கினாலும் ஒலி தொடர்ந்து ஒலிக்கும். இதே வசதி "நேரம் முடியும் முன்" படிகளிலும் உள்ளது.',
                 ctaEtiketi: 'ஒலியைத் தேர்ந்தெடுக்க',
                 detaylar: [
                     'ஃபஜ்ர், லுஹர், அஸர், மஃரிப், இஷா ஒவ்வொன்றுக்கும் தனி ஒலி',
                     'உங்கள் சொந்த ஒலிக் கோப்பு: MP3, M4A, OGG அல்லது WAV',
                     'அறிவிப்பு வரும்போது ஒலி ஒலிக்கும், அறிவிப்பை மூடும்போது நிற்கும்',
-                    'தொழுகைக் காவலர் படிகளிலும் உங்கள் சொந்தக் கோப்பைத் தேர்ந்தெடுக்கலாம்',
+                    '"நேரம் முடியும் முன்" படிகளிலும் உங்கள் சொந்தக் கோப்பைத் தேர்ந்தெடுக்கலாம்',
                 ],
             },
             ml: {
                 baslik: 'നമസ്കാര സമയം ആകുമ്പോൾ സ്വന്തം ശബ്ദം',
                 aciklama: 'ഓരോ നമസ്കാരത്തിനും പ്രത്യേക അറിയിപ്പ് ശബ്ദം തിരഞ്ഞെടുക്കുക; ഇഷ്ടപ്പെട്ട ബാങ്ക് റെക്കോർഡിംഗ് പോലെ ഫോണിലെ ഒരു ശബ്ദ ഫയലും ചേർക്കാം.',
-                detayAciklama: 'ഓർമ്മപ്പെടുത്തലുകൾ › നമസ്കാര സമയം ആകുമ്പോൾ എന്നതിൽ ഓണാക്കിയ ഓരോ നമസ്കാരത്തിനും ഒരു ശബ്ദ വരിയുണ്ട്. ഫോണിലെ ശബ്ദങ്ങളിൽ ഒന്ന് തിരഞ്ഞെടുക്കുകയോ സ്വന്തം ഫയൽ ചേർക്കുകയോ ചെയ്യാം. ഫയൽ ഫോണിന്റെ Notifications ഫോൾഡറിലേക്ക് പകർത്തുന്നതിനാൽ യഥാർത്ഥ ഫയൽ ഇല്ലാതാക്കിയാലും ശബ്ദം പ്ലേ ചെയ്യും. നമസ്കാര കാവൽ ഘട്ടങ്ങളിലും ഇതേ സൗകര്യമുണ്ട്.',
+                detayAciklama: 'ഓർമ്മപ്പെടുത്തലുകൾ › നമസ്കാര സമയം ആകുമ്പോൾ എന്നതിൽ ഓണാക്കിയ ഓരോ നമസ്കാരത്തിനും ഒരു ശബ്ദ വരിയുണ്ട്. ഫോണിലെ ശബ്ദങ്ങളിൽ ഒന്ന് തിരഞ്ഞെടുക്കുകയോ സ്വന്തം ഫയൽ ചേർക്കുകയോ ചെയ്യാം. ഫയൽ ഫോണിന്റെ Notifications ഫോൾഡറിലേക്ക് പകർത്തുന്നതിനാൽ യഥാർത്ഥ ഫയൽ ഇല്ലാതാക്കിയാലും ശബ്ദം പ്ലേ ചെയ്യും. “സമയം തീരും മുമ്പ്” ഘട്ടങ്ങളിലും ഇതേ സൗകര്യമുണ്ട്.',
                 ctaEtiketi: 'ശബ്ദം തിരഞ്ഞെടുക്കുക',
                 detaylar: [
                     'സുബ്‌ഹ്, ളുഹർ, അസ്ർ, മഗ്‌രിബ്, ഇശാ എന്നിവയ്ക്ക് പ്രത്യേക ശബ്ദം',
                     'സ്വന്തം ശബ്ദ ഫയൽ: MP3, M4A, OGG അല്ലെങ്കിൽ WAV',
                     'അറിയിപ്പ് എത്തുമ്പോൾ ശബ്ദം പ്ലേ ചെയ്യും, അറിയിപ്പ് ഒഴിവാക്കുമ്പോൾ നിൽക്കും',
-                    'നമസ്കാര കാവൽ ഘട്ടങ്ങളിലും സ്വന്തം ഫയൽ തിരഞ്ഞെടുക്കാം',
+                    '“സമയം തീരും മുമ്പ്” ഘട്ടങ്ങളിലും സ്വന്തം ഫയൽ തിരഞ്ഞെടുക്കാം',
                 ],
             },
             th: {
                 baslik: 'เล่นเสียงของคุณเองเมื่อเข้าเวลาละหมาด',
                 aciklama: 'เลือกเสียงแจ้งเตือนแยกสำหรับแต่ละเวลาละหมาด และเพิ่มไฟล์เสียงจากโทรศัพท์ได้ด้วย เช่น ไฟล์บันทึกเสียงอะซานที่คุณชอบ',
-                detayAciklama: 'ในการเตือน › เมื่อเข้าเวลาละหมาด แต่ละเวลาที่เปิดไว้จะมีแถวเสียง เลือกเสียงจากเสียงของโทรศัพท์หรือเพิ่มไฟล์ของคุณเอง ไฟล์จะถูกคัดลอกไปยังโฟลเดอร์การแจ้งเตือนของโทรศัพท์ เสียงจึงยังเล่นได้แม้คุณลบไฟล์ต้นฉบับ ตัวเลือกเดียวกันนี้มีในขั้นตอนของผู้พิทักษ์ละหมาดด้วย',
+                detayAciklama: 'ในการเตือน › เมื่อเข้าเวลาละหมาด แต่ละเวลาที่เปิดไว้จะมีแถวเสียง เลือกเสียงจากเสียงของโทรศัพท์หรือเพิ่มไฟล์ของคุณเอง ไฟล์จะถูกคัดลอกไปยังโฟลเดอร์การแจ้งเตือนของโทรศัพท์ เสียงจึงยังเล่นได้แม้คุณลบไฟล์ต้นฉบับ ตัวเลือกเดียวกันนี้มีในขั้นตอนของ "ก่อนหมดเวลา" ด้วย',
                 ctaEtiketi: 'เลือกเสียง',
                 detaylar: [
                     'เสียงแยกสำหรับซุบฮ์ ดุฮ์ริ อัสร์ มักริบ และอีซา',
                     'ไฟล์เสียงของคุณเอง: MP3, M4A, OGG หรือ WAV',
                     'เสียงจะเล่นเมื่อการแจ้งเตือนมาถึงและหยุดเมื่อคุณปิดการแจ้งเตือน',
-                    'คุณเลือกไฟล์ของคุณเองในขั้นตอนของผู้พิทักษ์ละหมาดได้ด้วย',
+                    'คุณเลือกไฟล์ของคุณเองในขั้นตอนของ "ก่อนหมดเวลา" ได้ด้วย',
                 ],
             },
             ko: {
                 baslik: '예배 시간이 시작될 때 원하는 소리로',
                 aciklama: '예배마다 다른 알림 소리를 선택하세요. 좋아하는 아잔 녹음처럼 휴대전화의 소리 파일을 추가할 수도 있습니다.',
-                detayAciklama: '예배 알림 › 예배 시간이 시작될 때에서 켜 둔 예배마다 소리 항목이 있습니다. 휴대전화의 소리 중 하나를 고르거나 내 파일을 추가하세요. 파일은 휴대전화의 알림 폴더에 복사되므로 원본을 삭제해도 소리가 계속 재생됩니다. 예배 지킴이 단계에서도 같은 옵션을 쓸 수 있습니다.',
+                detayAciklama: '예배 알림 › 예배 시간이 시작될 때에서 켜 둔 예배마다 소리 항목이 있습니다. 휴대전화의 소리 중 하나를 고르거나 내 파일을 추가하세요. 파일은 휴대전화의 알림 폴더에 복사되므로 원본을 삭제해도 소리가 계속 재생됩니다. "시간 종료 전" 단계에서도 같은 옵션을 쓸 수 있습니다.',
                 ctaEtiketi: '소리 선택',
                 detaylar: [
                     '새벽, 정오, 오후, 저녁, 밤 예배마다 다른 소리',
                     '내 소리 파일: MP3, M4A, OGG, WAV',
                     '알림이 오면 소리가 재생되고 알림을 닫으면 멈춤',
-                    '예배 지킴이 단계에서도 내 파일 선택 가능',
+                    '"시간 종료 전" 단계에서도 내 파일 선택 가능',
                 ],
             },
             vi: {
                 baslik: 'Phát âm thanh riêng khi vào giờ Salah',
                 aciklama: 'Chọn âm thanh thông báo riêng cho từng giờ Salah; bạn cũng có thể thêm tệp âm thanh từ điện thoại, như một bản ghi Azan yêu thích.',
-                detayAciklama: 'Trong Lời nhắc › Khi vào giờ Salah, mỗi giờ Salah đang bật có một dòng âm thanh. Chọn một âm thanh của điện thoại hoặc thêm tệp của riêng bạn. Tệp được sao chép vào thư mục Thông báo của điện thoại, nên âm thanh vẫn phát dù bạn xóa tệp gốc. Lựa chọn tương tự cũng có trong các bước của Bảo vệ Salah.',
+                detayAciklama: 'Trong Lời nhắc › Khi vào giờ Salah, mỗi giờ Salah đang bật có một dòng âm thanh. Chọn một âm thanh của điện thoại hoặc thêm tệp của riêng bạn. Tệp được sao chép vào thư mục Thông báo của điện thoại, nên âm thanh vẫn phát dù bạn xóa tệp gốc. Lựa chọn tương tự cũng có trong các bước của “Trước khi hết giờ”.',
                 ctaEtiketi: 'Chọn âm thanh',
                 detaylar: [
                     'Âm thanh riêng cho Fajr, Zhuhr, ‘Asr, Maghrib và ‘Isha’',
                     'Tệp âm thanh của riêng bạn: MP3, M4A, OGG hoặc WAV',
                     'Âm thanh phát khi thông báo đến và dừng khi bạn đóng thông báo',
-                    'Bạn cũng có thể chọn tệp riêng trong các bước của Bảo vệ Salah',
+                    'Bạn cũng có thể chọn tệp riêng trong các bước của “Trước khi hết giờ”',
                 ],
             },
             pt: {
                 baslik: 'O seu próprio som quando começa a hora da oração',
                 aciklama: 'Escolha um som de notificação diferente para cada oração; também pode adicionar um ficheiro de som do telemóvel, como uma gravação do Azán de que goste.',
-                detayAciklama: 'Em Lembretes › Quando começa a hora, cada oração ativada tem uma linha de som. Escolha um dos sons do telemóvel ou adicione um ficheiro seu. O ficheiro é copiado para a pasta de notificações do telemóvel, por isso o som continua a tocar mesmo que elimine o original. A mesma opção existe nos passos do Guardião da Oração.',
+                detayAciklama: 'Em Lembretes › Quando começa a hora, cada oração ativada tem uma linha de som. Escolha um dos sons do telemóvel ou adicione um ficheiro seu. O ficheiro é copiado para a pasta de notificações do telemóvel, por isso o som continua a tocar mesmo que elimine o original. A mesma opção existe nos passos de «Antes do fim da hora».',
                 ctaEtiketi: 'Escolher um som',
                 detaylar: [
                     'Um som diferente para o Fajr, o Zuhr, o Assr, o Magrib e o Ishá',
                     'Um ficheiro de som seu: MP3, M4A, OGG ou WAV',
                     'O som toca quando chega a notificação e para quando a fecha',
-                    'Também pode escolher um ficheiro seu nos passos do Guardião da Oração',
+                    'Também pode escolher um ficheiro seu nos passos de «Antes do fim da hora»',
                 ],
             },
             it: {
                 baslik: 'Un suono suo all’inizio dell’orario',
                 aciklama: 'Scelga un suono di notifica diverso per ogni preghiera; può anche aggiungere un file audio dal telefono, come una registrazione dell’adhan che ama.',
-                detayAciklama: 'In Promemoria › All’inizio dell’orario ogni preghiera attiva ha una riga per il suono. Scelga uno dei suoni del telefono o aggiunga un suo file. Il file viene copiato nella cartella delle notifiche del telefono, così il suono continua a funzionare anche se elimina l’originale. La stessa opzione c’è nei passaggi del Custode della preghiera.',
+                detayAciklama: 'In Promemoria › All’inizio dell’orario ogni preghiera attiva ha una riga per il suono. Scelga uno dei suoni del telefono o aggiunga un suo file. Il file viene copiato nella cartella delle notifiche del telefono, così il suono continua a funzionare anche se elimina l’originale. La stessa opzione c’è nei passaggi di «Prima della fine».',
                 ctaEtiketi: 'Scegliere un suono',
                 detaylar: [
                     'Un suono diverso per Fajr, Zuhr, Asr, Maghrib e Isha',
                     'Un suo file audio: MP3, M4A, OGG o WAV',
                     'Il suono parte all’arrivo della notifica e si ferma quando la chiude',
-                    'Può scegliere un suo file anche nei passaggi del Custode della preghiera',
+                    'Può scegliere un suo file anche nei passaggi di «Prima della fine»',
                 ],
             },
             sv: {
                 baslik: 'Spela ditt eget ljud när en bönetid börjar',
                 aciklama: 'Välj ett eget aviseringsljud för varje bön; du kan också lägga till en ljudfil från telefonen, till exempel en inspelning av ett böneutrop du tycker om.',
-                detayAciklama: 'Under Påminnelser › När en bönetid börjar har varje påslagen bön en ljudrad. Välj ett av telefonens ljud eller lägg till en egen fil. Filen kopieras till telefonens mapp för aviseringar, så ljudet fortsätter att spelas även om du raderar originalet. Samma alternativ finns i Bönevaktens steg.',
+                detayAciklama: 'Under Påminnelser › När en bönetid börjar har varje påslagen bön en ljudrad. Välj ett av telefonens ljud eller lägg till en egen fil. Filen kopieras till telefonens mapp för aviseringar, så ljudet fortsätter att spelas även om du raderar originalet. Samma alternativ finns i stegen i ”Innan tiden slutar”.',
                 ctaEtiketi: 'Välj ett ljud',
                 detaylar: [
                     'Ett eget ljud för Fajr, Dhuhr, Asr, Maghrib och Isha',
                     'Din egen ljudfil: MP3, M4A, OGG eller WAV',
                     'Ljudet spelas när aviseringen kommer och slutar när du stänger den',
-                    'Du kan välja en egen fil även i Bönevaktens steg',
+                    'Du kan välja en egen fil även i stegen i ”Innan tiden slutar”',
                 ],
             },
             uk: {
                 baslik: 'Власний звук, коли настає час молитви',
                 aciklama: 'Виберіть окремий звук сповіщення для кожної молитви; можна також додати звуковий файл з телефона, наприклад улюблений запис азану.',
-                detayAciklama: 'У розділі Нагадування › Коли настає час молитви кожна ввімкнена молитва має рядок звуку. Виберіть один зі звуків телефона або додайте власний файл. Файл копіюється до папки сповіщень телефона, тож звук лунатиме, навіть якщо видалити оригінал. Те саме доступне в кроках Вартового молитви.',
+                detayAciklama: 'У розділі Нагадування › Коли настає час молитви кожна ввімкнена молитва має рядок звуку. Виберіть один зі звуків телефона або додайте власний файл. Файл копіюється до папки сповіщень телефона, тож звук лунатиме, навіть якщо видалити оригінал. Те саме доступне в кроках розділу «До кінця часу».',
                 ctaEtiketi: 'Вибрати звук',
                 detaylar: [
                     'Окремий звук для Фаджр, Зугр, Аср, Магріб та Іша',
                     'Власний звуковий файл: MP3, M4A, OGG або WAV',
                     'Звук лунає, коли надходить сповіщення, і зупиняється, коли ви його закриваєте',
-                    'Власний файл можна вибрати і в кроках Вартового молитви',
+                    'Власний файл можна вибрати і в кроках розділу «До кінця часу»',
                 ],
             },
             ro: {
                 baslik: 'Propriul sunet la începutul timpului rugăciunii',
                 aciklama: 'Alegeți un sunet de notificare separat pentru fiecare rugăciune; puteți adăuga și un fișier audio de pe telefon, de exemplu o înregistrare de adhan preferată.',
-                detayAciklama: 'La Mementouri › Când începe timpul unei rugăciuni, fiecare rugăciune activată are un rând de sunet. Alegeți unul dintre sunetele telefonului sau adăugați propriul fișier. Fișierul este copiat în dosarul Notificări al telefonului, așa că sunetul se redă în continuare chiar dacă ștergeți originalul. Aceeași opțiune există și în pașii Gardianului rugăciunii.',
+                detayAciklama: 'La Mementouri › Când începe timpul unei rugăciuni, fiecare rugăciune activată are un rând de sunet. Alegeți unul dintre sunetele telefonului sau adăugați propriul fișier. Fișierul este copiat în dosarul Notificări al telefonului, așa că sunetul se redă în continuare chiar dacă ștergeți originalul. Aceeași opțiune există și în pașii din „Înainte de sfârșitul timpului”.',
                 ctaEtiketi: 'Alegeți un sunet',
                 detaylar: [
                     'Un sunet separat pentru Fajr, Dhuhr, Asr, Maghrib și Ișa',
                     'Propriul fișier audio: MP3, M4A, OGG sau WAV',
                     'Sunetul se redă când sosește notificarea și se oprește când o închideți',
-                    'Puteți alege propriul fișier și în pașii Gardianului rugăciunii',
+                    'Puteți alege propriul fișier și în pașii din „Înainte de sfârșitul timpului”',
                 ],
             },
             hr: {
                 baslik: 'Vlastiti zvuk kad nastupi vrijeme namaza',
                 aciklama: 'Odaberite zaseban zvuk obavijesti za svaki namaz; možete dodati i zvučnu datoteku s telefona, primjerice omiljenu snimku ezana.',
-                detayAciklama: 'U Podsjetnici › Kad nastupi vrijeme namaza svaki uključeni namaz ima redak za zvuk. Odaberite jedan od zvukova telefona ili dodajte vlastitu datoteku. Datoteka se kopira u mapu Obavijesti na telefonu, pa se zvuk reproducira i ako izbrišete izvornik. Ista je mogućnost dostupna i u koracima Čuvara namaza.',
+                detayAciklama: 'U Podsjetnici › Kad nastupi vrijeme namaza svaki uključeni namaz ima redak za zvuk. Odaberite jedan od zvukova telefona ili dodajte vlastitu datoteku. Datoteka se kopira u mapu Obavijesti na telefonu, pa se zvuk reproducira i ako izbrišete izvornik. Ista je mogućnost dostupna i u koracima podsjetnika „Prije isteka vremena“.',
                 ctaEtiketi: 'Odaberite zvuk',
                 detaylar: [
                     'Zaseban zvuk za sabah, podne, ikindiju, akšam i jaciju',
                     'Vlastita zvučna datoteka: MP3, M4A, OGG ili WAV',
                     'Zvuk se reproducira kad stigne obavijest i zaustavlja se kad je odbacite',
-                    'Vlastitu datoteku možete odabrati i u koracima Čuvara namaza',
+                    'Vlastitu datoteku možete odabrati i u koracima podsjetnika „Prije isteka vremena“',
                 ],
             },
             sr: {
                 baslik: 'Ваш сопствени звук када наступи време намаза',
                 aciklama: 'Изаберите посебан звук обавештења за сваки намаз; можете додати и звучну датотеку са телефона, на пример омиљени снимак езана.',
-                detayAciklama: 'У Подсетници › Када наступи време сваки укључени намаз има ред за звук. Изаберите један од звукова телефона или додајте сопствену датотеку. Датотека се копира у фасциклу Обавештења на телефону, па звук ради и ако избришете оригинал. Иста могућност постоји и у корацима Чувара намаза.',
+                detayAciklama: 'У Подсетници › Када наступи време сваки укључени намаз има ред за звук. Изаберите један од звукова телефона или додајте сопствену датотеку. Датотека се копира у фасциклу Обавештења на телефону, па звук ради и ако избришете оригинал. Иста могућност постоји и у корацима подсетника „Пре истека времена”.',
                 ctaEtiketi: 'Изаберите звук',
                 detaylar: [
                     'Посебан звук за сабах, подне, икиндију, акшам и јацију',
                     'Ваша сопствена звучна датотека: MP3, M4A, OGG или WAV',
                     'Звук свира када стигне обавештење и престаје када га затворите',
-                    'Сопствену датотеку можете изабрати и у корацима Чувара намаза',
+                    'Сопствену датотеку можете изабрати и у корацима подсетника „Пре истека времена”',
                 ],
             },
             el: {
                 baslik: 'Ο δικός σας ήχος όταν αρχίζει μια ώρα προσευχής',
                 aciklama: 'Επιλέξτε ξεχωριστό ήχο ειδοποίησης για κάθε προσευχή· μπορείτε επίσης να προσθέσετε ένα αρχείο ήχου από το τηλέφωνό σας, όπως μια αγαπημένη ηχογράφηση του Αδάν.',
-                detayAciklama: 'Στις Υπενθυμίσεις › Όταν αρχίζει μια ώρα προσευχής, κάθε ενεργή προσευχή έχει μια γραμμή ήχου. Επιλέξτε έναν από τους ήχους του τηλεφώνου ή προσθέστε δικό σας αρχείο. Το αρχείο αντιγράφεται στον φάκελο Notifications του τηλεφώνου, ώστε ο ήχος να συνεχίσει να παίζει ακόμη κι αν διαγράψετε το αρχικό. Η ίδια επιλογή υπάρχει και στα βήματα του Φύλακα προσευχής.',
+                detayAciklama: 'Στις Υπενθυμίσεις › Όταν αρχίζει μια ώρα προσευχής, κάθε ενεργή προσευχή έχει μια γραμμή ήχου. Επιλέξτε έναν από τους ήχους του τηλεφώνου ή προσθέστε δικό σας αρχείο. Το αρχείο αντιγράφεται στον φάκελο Notifications του τηλεφώνου, ώστε ο ήχος να συνεχίσει να παίζει ακόμη κι αν διαγράψετε το αρχικό. Η ίδια επιλογή υπάρχει και στα βήματα της ενότητας «Πριν λήξει η ώρα».',
                 ctaEtiketi: 'Επιλογή ήχου',
                 detaylar: [
                     'Ξεχωριστός ήχος για Φατζρ, Δουχρ, ‘Ασρ, Μάγριμπ και ‘Ισά’',
                     'Το δικό σας αρχείο ήχου: MP3, M4A, OGG ή WAV',
                     'Ο ήχος παίζει όταν έρχεται η ειδοποίηση και σταματά όταν την παραβλέψετε',
-                    'Μπορείτε να επιλέξετε δικό σας αρχείο και στα βήματα του Φύλακα προσευχής',
+                    'Μπορείτε να επιλέξετε δικό σας αρχείο και στα βήματα της ενότητας «Πριν λήξει η ώρα»',
                 ],
             },
             ku: {
                 baslik: 'Gava dema nimêjê dest pê dike dengê xwe lê bidin',
                 aciklama: 'Ji bo her nimêjê dengekî agahdariyê yê cuda hilbijêrin; hûn dikarin pelekî dengî ji telefona xwe jî zêde bikin, wekî tomareke ezanê ya ku hûn jê hez dikin.',
-                detayAciklama: 'Di Bîranîn › Gava dema nimêjê dest pê dike de, her nimêja vekirî rêzeke dengî heye. Yek ji dengên telefona xwe hilbijêrin an pelê xwe zêde bikin. Pel li peldanka Notifications a telefona we tê kopîkirin, ji ber vê heke hûn ya eslî jê bibin jî deng lê dide. Heman vebijark di gavên Parêzvanê Nimêjê de jî heye.',
+                detayAciklama: 'Di Bîranîn › Gava dema nimêjê dest pê dike de, her nimêja vekirî rêzeke dengî heye. Yek ji dengên telefona xwe hilbijêrin an pelê xwe zêde bikin. Pel li peldanka Notifications a telefona we tê kopîkirin, ji ber vê heke hûn ya eslî jê bibin jî deng lê dide. Heman vebijark di gavên “Berî ku dem biqede” de jî heye.',
                 ctaEtiketi: 'Dengekî hilbijêrin',
                 detaylar: [
                     'Ji bo Sibe, Nîvro, Esir, Êvar û Eşayê dengekî cuda',
                     'Pelê we yê dengî: MP3, M4A, OGG an WAV',
                     'Deng gava agahdarî tê lê dide û gava hûn wê bigirin disekine',
-                    'Hûn dikarin di gavên Parêzvanê Nimêjê de jî pelê xwe hilbijêrin',
+                    'Hûn dikarin di gavên “Berî ku dem biqede” de jî pelê xwe hilbijêrin',
                 ],
             },
             tk: {
                 baslik: 'Namaz wagty girende öz sesiňizi çalyň',
                 aciklama: 'Her namaz üçin aýratyn habarnama sesini saýlaň; telefonyňyzdaky ses faýlyny, meselem, halaýan azan ýazgyňyzy hem goşup bilersiňiz.',
-                detayAciklama: 'Ýatlatmalar › Namaz wagty girende bölüminde açyk her namazyň ses setiri bar. Telefonyňyzyň seslerinden birini saýlaň ýa-da öz faýlyňyzy goşuň. Faýl telefonyňyzyň Notifications bukjasyna göçürilýär, şonuň üçin asyl faýly pozsaňyz hem ses çalynmagyny dowam edýär. Şol saýlaw Namaz goragçysynyň ädimlerinde hem bar.',
+                detayAciklama: 'Ýatlatmalar › Namaz wagty girende bölüminde açyk her namazyň ses setiri bar. Telefonyňyzyň seslerinden birini saýlaň ýa-da öz faýlyňyzy goşuň. Faýl telefonyňyzyň Notifications bukjasyna göçürilýär, şonuň üçin asyl faýly pozsaňyz hem ses çalynmagyny dowam edýär. Şol saýlaw “Wagt çykmazdan öň” ädimlerinde hem bar.',
                 ctaEtiketi: 'Ses saýlaň',
                 detaylar: [
                     'Ertir, öýle, ikindi, agşam we ýassy üçin aýratyn ses',
                     'Öz ses faýlyňyz: MP3, M4A, OGG ýa-da WAV',
                     'Ses habarnama gelende çalynýar we ony ýapanyňyzda togtaýar',
-                    'Namaz goragçysynyň ädimlerinde hem öz faýlyňyzy saýlap bilersiňiz',
+                    '“Wagt çykmazdan öň” ädimlerinde hem öz faýlyňyzy saýlap bilersiňiz',
                 ],
             },
             tt: {
                 baslik: 'Намаз вакыты кергәч үз тавышыгыз яңгырасын',
                 aciklama: 'Һәр намаз өчен аерым хәбәрнамә тавышы сайлагыз; телефоныгыздагы тавыш файлын да өсти аласыз, мәсәлән, яраткан азан язмасын.',
-                detayAciklama: 'Искәртүләр › Вакыт кергәч бүлегендә кабызылган һәр намазның тавыш юлы бар. Телефоныгызның тавышларыннан берсен сайлагыз яки үз файлыгызны өстәгез. Файл телефоныгызның хәбәрнамәләр папкасына күчерелә, шуңа күрә төп файлны бетерсәгез дә тавыш яңгыравын дәвам итә. Шул ук мөмкинлек Намаз сакчысы адымнарында да бар.',
+                detayAciklama: 'Искәртүләр › Вакыт кергәч бүлегендә кабызылган һәр намазның тавыш юлы бар. Телефоныгызның тавышларыннан берсен сайлагыз яки үз файлыгызны өстәгез. Файл телефоныгызның хәбәрнамәләр папкасына күчерелә, шуңа күрә төп файлны бетерсәгез дә тавыш яңгыравын дәвам итә. Шул ук мөмкинлек «Вакыт чыкканчы» адымнарында да бар.',
                 ctaEtiketi: 'Тавыш сайлау',
                 detaylar: [
                     'Иртәнге, өйлә, икенде, ахшам һәм ястү өчен аерым тавыш',
                     'Үз тавыш файлыгыз: MP3, M4A, OGG яки WAV',
                     'Тавыш хәбәрнамә килгәч яңгырый һәм аны япкач туктый',
-                    'Намаз сакчысы адымнарында да үз файлыгызны сайлый аласыз',
+                    '«Вакыт чыкканчы» адымнарында да үз файлыгызны сайлый аласыз',
                 ],
             },
             sd: {
                 baslik: 'نماز جو وقت ٿيڻ تي پنهنجو آواز وڄايو',
                 aciklama: 'هر نماز لاءِ الڳ اطلاع جو آواز چونڊيو؛ فون مان ڪا آواز واري فائل به شامل ڪري سگهو ٿا، جهڙوڪ پسنديده اذان جي رڪارڊنگ.',
-                detayAciklama: 'ياددهانيون › نماز جو وقت ٿيڻ تي ۾ هر چالو نماز لاءِ آواز جي قطار آهي. فون جي آوازن مان ڪو چونڊيو يا پنهنجي فائل شامل ڪريو. فائل فون جي اطلاعن واري فولڊر ۾ نقل ٿئي ٿي، ان ڪري اصل فائل ختم ڪرڻ باوجود آواز وڄندو رهي ٿو. ساڳيو اختيار نماز محافظ جي قدمن ۾ به آهي.',
+                detayAciklama: 'ياددهانيون › نماز جو وقت ٿيڻ تي ۾ هر چالو نماز لاءِ آواز جي قطار آهي. فون جي آوازن مان ڪو چونڊيو يا پنهنجي فائل شامل ڪريو. فائل فون جي اطلاعن واري فولڊر ۾ نقل ٿئي ٿي، ان ڪري اصل فائل ختم ڪرڻ باوجود آواز وڄندو رهي ٿو. ساڳيو اختيار “وقت ختم ٿيڻ کان اڳ” جي قدمن ۾ به آهي.',
                 ctaEtiketi: 'آواز چونڊيو',
                 detaylar: [
                     'فجر، ظهر، عصر، مغرب ۽ عشاء لاءِ الڳ آواز',
                     'پنهنجي آواز واري فائل: MP3، M4A، OGG يا WAV',
                     'آواز اطلاع اچڻ تي وڄي ٿو ۽ اطلاع هٽائڻ تي بند ٿئي ٿو',
-                    'نماز محافظ جي قدمن ۾ به پنهنجي فائل چونڊي سگهو ٿا',
+                    '“وقت ختم ٿيڻ کان اڳ” جي قدمن ۾ به پنهنجي فائل چونڊي سگهو ٿا',
                 ],
             },
             pl: {
                 baslik: 'Własny dźwięk na początku czasu modlitwy',
                 aciklama: 'Wybierz osobny dźwięk powiadomienia dla każdej modlitwy; możesz też dodać plik dźwiękowy z telefonu, np. ulubione nagranie adhanu.',
-                detayAciklama: 'W Przypomnienia › Na początku czasu modlitwy każda włączona modlitwa ma wiersz dźwięku. Wybierz jeden z dźwięków telefonu lub dodaj własny plik. Plik jest kopiowany do folderu Powiadomienia w telefonie, więc dźwięk gra nawet po usunięciu oryginału. Ta sama opcja jest dostępna w krokach Strażnika modlitwy.',
+                detayAciklama: 'W Przypomnienia › Na początku czasu modlitwy każda włączona modlitwa ma wiersz dźwięku. Wybierz jeden z dźwięków telefonu lub dodaj własny plik. Plik jest kopiowany do folderu Powiadomienia w telefonie, więc dźwięk gra nawet po usunięciu oryginału. Ta sama opcja jest dostępna w krokach sekcji „Przed końcem czasu”.',
                 ctaEtiketi: 'Wybierz dźwięk',
                 detaylar: [
                     'Osobny dźwięk dla Fadżr, Zuhr, Asr, Maghrib i Isza',
                     'Własny plik dźwiękowy: MP3, M4A, OGG lub WAV',
                     'Dźwięk gra po nadejściu powiadomienia i zatrzymuje się po jego odrzuceniu',
-                    'Własny plik możesz wybrać także w krokach Strażnika modlitwy',
+                    'Własny plik możesz wybrać także w krokach sekcji „Przed końcem czasu”',
                 ],
             },
             ja: {
                 baslik: '礼拝時間になったら好きな音を鳴らす',
                 aciklama: '礼拝ごとに別の通知音を選べます。お気に入りのアザーンの録音など、スマートフォン内の音声ファイルも追加できます。',
-                detayAciklama: 'リマインダー › 礼拝時間になったとき で、オンにした各礼拝に音の行があります。スマートフォンの音から選ぶか、自分のファイルを追加してください。ファイルはスマートフォンの通知フォルダにコピーされるため、元のファイルを削除しても音は鳴り続けます。礼拝見守りの手順でも同じことができます。',
+                detayAciklama: 'リマインダー › 礼拝時間になったとき で、オンにした各礼拝に音の行があります。スマートフォンの音から選ぶか、自分のファイルを追加してください。ファイルはスマートフォンの通知フォルダにコピーされるため、元のファイルを削除しても音は鳴り続けます。「時間が終わる前に」の手順でも同じことができます。',
                 ctaEtiketi: '音を選ぶ',
                 detaylar: [
                     'ファジュル、ズフル、アスル、マグリブ、イシャーごとに別の音',
                     '自分の音声ファイル：MP3、M4A、OGG、WAV',
                     '音は通知が届くと鳴り、通知を閉じると止まります',
-                    '礼拝見守りの手順でも自分のファイルを選べます',
+                    '「時間が終わる前に」の手順でも自分のファイルを選べます',
                 ],
             },
             gu: {
                 baslik: 'નમાઝનો સમય શરૂ થાય ત્યારે તમારો પોતાનો અવાજ વગાડો',
                 aciklama: 'દરેક નમાઝ માટે અલગ નોટિફિકેશન અવાજ પસંદ કરો; તમે તમારા ફોનમાંથી અવાજની ફાઇલ પણ ઉમેરી શકો છો, જેમ કે મનપસંદ અઝાનનું રેકોર્ડિંગ.',
-                detayAciklama: 'રિમાઇન્ડર › નમાઝનો સમય શરૂ થાય ત્યારે હેઠળ, ચાલુ દરેક નમાઝની અવાજની એક લાઇન છે. તમારા ફોનના અવાજોમાંથી એક પસંદ કરો કે તમારી પોતાની ફાઇલ ઉમેરો. ફાઇલ તમારા ફોનના Notifications ફોલ્ડરમાં કૉપિ થાય છે, તેથી તમે મૂળ ફાઇલ ડિલીટ કરો તો પણ અવાજ વાગતો રહે છે. આ જ વિકલ્પ નમાઝ મુહાફિઝનાં પગલાંમાં પણ છે.',
+                detayAciklama: 'રિમાઇન્ડર › નમાઝનો સમય શરૂ થાય ત્યારે હેઠળ, ચાલુ દરેક નમાઝની અવાજની એક લાઇન છે. તમારા ફોનના અવાજોમાંથી એક પસંદ કરો કે તમારી પોતાની ફાઇલ ઉમેરો. ફાઇલ તમારા ફોનના Notifications ફોલ્ડરમાં કૉપિ થાય છે, તેથી તમે મૂળ ફાઇલ ડિલીટ કરો તો પણ અવાજ વાગતો રહે છે. આ જ વિકલ્પ "સમય પૂરો થાય તે પહેલાં"નાં પગલાંમાં પણ છે.',
                 ctaEtiketi: 'અવાજ પસંદ કરો',
                 detaylar: [
                     'ફજર, ઝોહર, અસર, મગરિબ અને ઈશા માટે અલગ અવાજ',
                     'તમારી પોતાની અવાજની ફાઇલ: MP3, M4A, OGG કે WAV',
                     'નોટિફિકેશન આવે ત્યારે અવાજ વાગે છે અને તમે તેને હટાવો ત્યારે બંધ થાય છે',
-                    'નમાઝ મુહાફિઝનાં પગલાંમાં પણ તમે તમારી પોતાની ફાઇલ પસંદ કરી શકો છો',
+                    '"સમય પૂરો થાય તે પહેલાં"નાં પગલાંમાં પણ તમે તમારી પોતાની ફાઇલ પસંદ કરી શકો છો',
                 ],
             },
             bg: {
                 baslik: 'Ваш собствен звук при настъпване на времето за намаз',
                 aciklama: 'Изберете отделен звук за известие за всеки намаз; можете да добавите и звуков файл от телефона си, например любим запис на езан.',
-                detayAciklama: 'В Напомняния › При настъпване на времето за намаз всеки включен намаз има ред за звук. Изберете един от звуците на телефона или добавете свой файл. Файлът се копира в папката за известия на телефона ви, така че звукът продължава да се възпроизвежда, дори ако изтриете оригинала. Същата възможност има и в стъпките на Пазителя на намаза.',
+                detayAciklama: 'В Напомняния › При настъпване на времето за намаз всеки включен намаз има ред за звук. Изберете един от звуците на телефона или добавете свой файл. Файлът се копира в папката за известия на телефона ви, така че звукът продължава да се възпроизвежда, дори ако изтриете оригинала. Същата възможност има и в стъпките на „Преди края на времето“.',
                 ctaEtiketi: 'Изберете звук',
                 detaylar: [
                     'Отделен звук за Зора, Обяд, Следобяд, Залез и Нощ',
                     'Ваш собствен звуков файл: MP3, M4A, OGG или WAV',
                     'Звукът се възпроизвежда при пристигане на известието и спира, когато го затворите',
-                    'Можете да изберете собствен файл и в стъпките на Пазителя на намаза',
+                    'Можете да изберете собствен файл и в стъпките на „Преди края на времето“',
                 ],
             },
             mk: {
                 baslik: 'Пуштете свој звук кога ќе настапи времето за намаз',
                 aciklama: 'Изберете посебен звук за известување за секој намаз; можете да додадете и звучна датотека од телефонот, на пример омилена снимка од езан.',
-                detayAciklama: 'Во Потсетници › Кога настапува времето, секој вклучен намаз има ред за звук. Изберете еден од звуците на телефонот или додајте своја датотека. Датотеката се копира во папката за известувања на телефонот, па звукот продолжува да се пушта и ако ја избришете изворната. Истата опција е достапна и во чекорите на Чуварот на намазот.',
+                detayAciklama: 'Во Потсетници › Кога настапува времето, секој вклучен намаз има ред за звук. Изберете еден од звуците на телефонот или додајте своја датотека. Датотеката се копира во папката за известувања на телефонот, па звукот продолжува да се пушта и ако ја избришете изворната. Истата опција е достапна и во чекорите на „Пред истекот на времето“.',
                 ctaEtiketi: 'Изберете звук',
                 detaylar: [
                     'Посебен звук за сабах, пладне, икиндија, акшам и јација',
                     'Ваша звучна датотека: MP3, M4A, OGG или WAV',
                     'Звукот се пушта кога ќе пристигне известувањето и запира кога ќе го затворите',
-                    'Своја датотека можете да изберете и во чекорите на Чуварот на намазот',
+                    'Своја датотека можете да изберете и во чекорите на „Пред истекот на времето“',
                 ],
             },
             fil: {
                 baslik: 'Patugtugin ang sarili ninyong tunog pagpasok ng oras ng dasal',
                 aciklama: 'Pumili ng hiwalay na tunog ng notification para sa bawat dasal; maaari rin kayong magdagdag ng sound file mula sa telepono, tulad ng paborito ninyong recording ng adhan.',
-                detayAciklama: 'Sa Mga paalala › Kapag pumasok ang oras ng dasal, may hilera ng tunog ang bawat naka-on na dasal. Pumili ng isa sa mga tunog ng telepono o idagdag ang sarili ninyong file. Kinokopya ang file sa folder na Notifications ng telepono, kaya patuloy na tutunog ito kahit burahin ninyo ang orihinal. Available din ang parehong opsyon sa mga hakbang ng Tagabantay ng Dasal.',
+                detayAciklama: 'Sa Mga paalala › Kapag pumasok ang oras ng dasal, may hilera ng tunog ang bawat naka-on na dasal. Pumili ng isa sa mga tunog ng telepono o idagdag ang sarili ninyong file. Kinokopya ang file sa folder na Notifications ng telepono, kaya patuloy na tutunog ito kahit burahin ninyo ang orihinal. Available din ang parehong opsyon sa mga hakbang ng "Bago matapos ang oras".',
                 ctaEtiketi: 'Pumili ng tunog',
                 detaylar: [
                     'Hiwalay na tunog para sa Fajr, Dhuhr, Asr, Maghrib at Isha',
                     'Sarili ninyong sound file: MP3, M4A, OGG o WAV',
                     'Tumutunog ang tunog pagdating ng notification at humihinto kapag dinismiss ninyo ito',
-                    'Mapipili rin ninyo ang sarili ninyong file sa mga hakbang ng Tagabantay ng Dasal',
+                    'Mapipili rin ninyo ang sarili ninyong file sa mga hakbang ng "Bago matapos ang oras"',
                 ],
             },
             te: {
                 baslik: 'నమాజ్ సమయం ప్రారంభమైనప్పుడు మీ సొంత సౌండ్',
                 aciklama: 'ప్రతి నమాజ్‌కు వేరే నోటిఫికేషన్ సౌండ్‌ను ఎంచుకోండి; మీకు ఇష్టమైన అజాన్ రికార్డింగ్ వంటి సౌండ్ ఫైల్‌ను మీ ఫోన్ నుండి కూడా జోడించవచ్చు.',
-                detayAciklama: 'రిమైండర్‌లు › నమాజ్ సమయం ప్రారంభమైనప్పుడు కింద, ఆన్ చేసిన ప్రతి నమాజ్‌కు సౌండ్ వరుస ఉంటుంది. మీ ఫోన్ సౌండ్‌లలో ఒకదాన్ని ఎంచుకోండి లేదా మీ సొంత ఫైల్‌ను జోడించండి. ఫైల్ మీ ఫోన్ నోటిఫికేషన్‌ల ఫోల్డర్‌కు కాపీ చేయబడుతుంది, కాబట్టి అసలు ఫైల్‌ను తొలగించినా సౌండ్ ప్లే అవుతూనే ఉంటుంది. నమాజ్ సంరక్షకుడి దశల్లో కూడా ఇదే ఎంపిక ఉంది.',
+                detayAciklama: 'రిమైండర్‌లు › నమాజ్ సమయం ప్రారంభమైనప్పుడు కింద, ఆన్ చేసిన ప్రతి నమాజ్‌కు సౌండ్ వరుస ఉంటుంది. మీ ఫోన్ సౌండ్‌లలో ఒకదాన్ని ఎంచుకోండి లేదా మీ సొంత ఫైల్‌ను జోడించండి. ఫైల్ మీ ఫోన్ నోటిఫికేషన్‌ల ఫోల్డర్‌కు కాపీ చేయబడుతుంది, కాబట్టి అసలు ఫైల్‌ను తొలగించినా సౌండ్ ప్లే అవుతూనే ఉంటుంది. "సమయం ముగిసే ముందు" దశల్లో కూడా ఇదే ఎంపిక ఉంది.',
                 ctaEtiketi: 'సౌండ్‌ను ఎంచుకోండి',
                 detaylar: [
                     'ఫజ్ర్, జుహ్ర్, అస్ర్, మగ్రిబ్, ఇషాకు వేర్వేరు సౌండ్',
                     'మీ సొంత సౌండ్ ఫైల్: MP3, M4A, OGG లేదా WAV',
                     'నోటిఫికేషన్ వచ్చినప్పుడు సౌండ్ ప్లే అవుతుంది, మీరు దాన్ని తీసివేసినప్పుడు ఆగుతుంది',
-                    'నమాజ్ సంరక్షకుడి దశల్లో కూడా మీ సొంత ఫైల్‌ను ఎంచుకోవచ్చు',
+                    '"సమయం ముగిసే ముందు" దశల్లో కూడా మీ సొంత ఫైల్‌ను ఎంచుకోవచ్చు',
                 ],
             },
             kn: {
@@ -8343,121 +8351,121 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
             mr: {
                 baslik: 'नमाजची वेळ सुरू झाल्यावर तुमचा आवाज वाजवा',
                 aciklama: 'प्रत्येक नमाजसाठी सूचनेचा वेगळा आवाज निवडा; तुमच्या फोनमधील आवाजाची फाइलही जोडता येते, उदाहरणार्थ आवडत्या अजानचे रेकॉर्डिंग.',
-                detayAciklama: 'आठवणी › नमाजची वेळ सुरू झाल्यावर येथे प्रत्येक सुरू असलेल्या नमाजसाठी आवाजाची एक ओळ आहे. फोनच्या आवाजांमधून एक निवडा किंवा तुमची फाइल जोडा. फाइल फोनच्या Notifications फोल्डरमध्ये कॉपी होते, त्यामुळे मूळ फाइल हटवली तरी आवाज वाजत राहतो. हाच पर्याय नमाज रक्षकाच्या पायऱ्यांमध्येही आहे.',
+                detayAciklama: 'आठवणी › नमाजची वेळ सुरू झाल्यावर येथे प्रत्येक सुरू असलेल्या नमाजसाठी आवाजाची एक ओळ आहे. फोनच्या आवाजांमधून एक निवडा किंवा तुमची फाइल जोडा. फाइल फोनच्या Notifications फोल्डरमध्ये कॉपी होते, त्यामुळे मूळ फाइल हटवली तरी आवाज वाजत राहतो. हाच पर्याय "वेळ संपण्यापूर्वी"च्या पायऱ्यांमध्येही आहे.',
                 ctaEtiketi: 'आवाज निवडा',
                 detaylar: [
                     'फज्र, जोहर, असर, मगरिब आणि इशासाठी वेगळा आवाज',
                     'तुमची स्वतःची आवाजाची फाइल: MP3, M4A, OGG किंवा WAV',
                     'आवाज सूचना आल्यावर वाजतो आणि सूचना बंद केल्यावर थांबतो',
-                    'नमाज रक्षकाच्या पायऱ्यांमध्येही तुमची फाइल निवडता येते',
+                    '"वेळ संपण्यापूर्वी"च्या पायऱ्यांमध्येही तुमची फाइल निवडता येते',
                 ],
             },
             pa: {
                 baslik: 'نماز دا وقت شروع ہون تے اپنی پسند دی آواز',
                 aciklama: 'ہر نماز لئی وکھری اطلاع دی آواز چُنو؛ فون توں کوئی آواز دی فائل وی شامل کیتی جا سکدی اے، جیویں پسندیدہ اذان دی ریکارڈنگ۔',
-                detayAciklama: 'یاد دہانیاں › وقت شروع ہون تے وچ ہر چالو نماز دی آواز دی اک قطار اے۔ فون دیاں آوازاں وچوں کوئی چُنو یا اپنی فائل شامل کرو۔ فائل فون دے Notifications فولڈر وچ نقل ہو جاندی اے، ایس لئی اصل فائل مٹاؤن تے وی آواز وجدی رہندی اے۔ ایہو سہولت نماز محافظ دے قدماں وچ وی اے۔',
+                detayAciklama: 'یاد دہانیاں › وقت شروع ہون تے وچ ہر چالو نماز دی آواز دی اک قطار اے۔ فون دیاں آوازاں وچوں کوئی چُنو یا اپنی فائل شامل کرو۔ فائل فون دے Notifications فولڈر وچ نقل ہو جاندی اے، ایس لئی اصل فائل مٹاؤن تے وی آواز وجدی رہندی اے۔ ایہو سہولت “وقت نکلن توں پہلاں” دے قدماں وچ وی اے۔',
                 ctaEtiketi: 'آواز چُنو',
                 detaylar: [
                     'فجر، ظہر، عصر، مغرب تے عشاء لئی وکھری آواز',
                     'اپنی آواز دی فائل: MP3، M4A، OGG یا WAV',
                     'آواز اطلاع آؤن تے وجدی اے تے اطلاع بند کرن تے رُک جاندی اے',
-                    'نماز محافظ دے قدماں وچ وی اپنی فائل چُنی جا سکدی اے',
+                    '“وقت نکلن توں پہلاں” دے قدماں وچ وی اپنی فائل چُنی جا سکدی اے',
                 ],
             },
             as: {
                 baslik: 'নামাজৰ সময় আৰম্ভ হ’লে নিজৰ ধ্বনি বজাওক',
                 aciklama: 'প্ৰতিটো নামাজৰ বাবে বেলেগ জাননী ধ্বনি বাছনি কৰক; আপোনাৰ ফ’নৰ পৰা প্ৰিয় আজানৰ ৰেকৰ্ডিঙৰ দৰে ধ্বনি ফাইলো যোগ কৰিব পাৰে।',
-                detayAciklama: 'সোঁৱৰণী › নামাজৰ সময় আৰম্ভ হ’লেত অন থকা প্ৰতিটো নামাজৰ এটা ধ্বনিৰ শাৰী আছে। আপোনাৰ ফ’নৰ ধ্বনিৰ এটা বাছি লওক বা নিজৰ ফাইল যোগ কৰক। ফাইলটো আপোনাৰ ফ’নৰ Notifications ফ’ল্ডাৰলৈ প্ৰতিলিপি কৰা হয়, সেয়ে মূল ফাইল মচিলেও ধ্বনি বাজি থাকে। নামাজ প্ৰহৰীৰ পদক্ষেপতো একেটা বিকল্প আছে।',
+                detayAciklama: 'সোঁৱৰণী › নামাজৰ সময় আৰম্ভ হ’লেত অন থকা প্ৰতিটো নামাজৰ এটা ধ্বনিৰ শাৰী আছে। আপোনাৰ ফ’নৰ ধ্বনিৰ এটা বাছি লওক বা নিজৰ ফাইল যোগ কৰক। ফাইলটো আপোনাৰ ফ’নৰ Notifications ফ’ল্ডাৰলৈ প্ৰতিলিপি কৰা হয়, সেয়ে মূল ফাইল মচিলেও ধ্বনি বাজি থাকে। “ওৱাক্ত শেষ হোৱাৰ আগতে”ৰ পদক্ষেপতো একেটা বিকল্প আছে।',
                 ctaEtiketi: 'ধ্বনি বাছনি কৰক',
                 detaylar: [
                     'ফজৰ, জোহৰ, আছৰ, মাগৰিব আৰু ঈশ্বাৰ বাবে বেলেগ ধ্বনি',
                     'আপোনাৰ নিজৰ ধ্বনি ফাইল: MP3, M4A, OGG বা WAV',
                     'জাননী আহিলে ধ্বনি বাজে আৰু জাননী আঁতৰালে বন্ধ হয়',
-                    'নামাজ প্ৰহৰীৰ পদক্ষেপতো নিজৰ ফাইল বাছনি কৰিব পাৰে',
+                    '“ওৱাক্ত শেষ হোৱাৰ আগতে”ৰ পদক্ষেপতো নিজৰ ফাইল বাছনি কৰিব পাৰে',
                 ],
             },
             ne: {
                 baslik: 'नमाजको समय सुरु हुँदा आफ्नै ध्वनि बजाउनुहोस्',
                 aciklama: 'हरेक नमाजका लागि छुट्टै सूचना ध्वनि छान्नुहोस्; मनपर्ने अजानको रेकर्डिङजस्तो फोनको ध्वनि फाइल पनि थप्न सक्नुहुन्छ।',
-                detayAciklama: 'रिमाइन्डर › नमाजको समय सुरु हुँदामा सक्रिय हरेक नमाजको ध्वनि पङ्क्ति हुन्छ। फोनका ध्वनिमध्ये एउटा छान्नुहोस् वा आफ्नै फाइल थप्नुहोस्। फाइल फोनको Notifications फोल्डरमा कपी हुन्छ, त्यसैले मूल फाइल मेटाए पनि ध्वनि बजिरहन्छ। नमाज रक्षकका चरणमा पनि यही विकल्प उपलब्ध छ।',
+                detayAciklama: 'रिमाइन्डर › नमाजको समय सुरु हुँदामा सक्रिय हरेक नमाजको ध्वनि पङ्क्ति हुन्छ। फोनका ध्वनिमध्ये एउटा छान्नुहोस् वा आफ्नै फाइल थप्नुहोस्। फाइल फोनको Notifications फोल्डरमा कपी हुन्छ, त्यसैले मूल फाइल मेटाए पनि ध्वनि बजिरहन्छ। "समय सकिनुअघि"का चरणमा पनि यही विकल्प उपलब्ध छ।',
                 ctaEtiketi: 'ध्वनि छान्नुहोस्',
                 detaylar: [
                     'फज्र, जुहर, अस्र, मगरिब र इशाका लागि छुट्टै ध्वनि',
                     'आफ्नै ध्वनि फाइल: MP3, M4A, OGG वा WAV',
                     'सूचना आउँदा ध्वनि बज्छ र सूचना हटाउँदा रोकिन्छ',
-                    'नमाज रक्षकका चरणमा पनि आफ्नै फाइल छान्न सक्नुहुन्छ',
+                    '"समय सकिनुअघि"का चरणमा पनि आफ्नै फाइल छान्न सक्नुहुन्छ',
                 ],
             },
             si: {
                 baslik: 'සලාත් වේලාවක් ආරම්භ වන විට ඔබගේම ශබ්දය වාදනය කරන්න',
                 aciklama: 'සෑම සලාතයකටම වෙනම දැනුම්දීම් ශබ්දයක් තෝරන්න; ප්‍රියතම අදාන් පටිගත කිරීමක් වැනි ශබ්ද ගොනුවක් ඔබගේ දුරකථනයෙන් ද එක් කළ හැක.',
-                detayAciklama: 'සිහිකැඳවීම් › සලාත් වේලාවක් එළඹෙන විට යටතේ, ක්‍රියාත්මක සෑම සලාතයකටම ශබ්ද පේළියක් ඇත. ඔබගේ දුරකථනයේ ශබ්දවලින් එකක් තෝරන්න හෝ ඔබගේම ගොනුවක් එක් කරන්න. ගොනුව ඔබගේ දුරකථනයේ Notifications ෆෝල්ඩරයට පිටපත් වන බැවින්, මුල් ගොනුව මැකුවද ශබ්දය දිගටම වාදනය වේ. සලාත් ආරක්ෂකයාගේ පියවරවල ද එම විකල්පයම ඇත.',
+                detayAciklama: 'සිහිකැඳවීම් › සලාත් වේලාවක් එළඹෙන විට යටතේ, ක්‍රියාත්මක සෑම සලාතයකටම ශබ්ද පේළියක් ඇත. ඔබගේ දුරකථනයේ ශබ්දවලින් එකක් තෝරන්න හෝ ඔබගේම ගොනුවක් එක් කරන්න. ගොනුව ඔබගේ දුරකථනයේ Notifications ෆෝල්ඩරයට පිටපත් වන බැවින්, මුල් ගොනුව මැකුවද ශබ්දය දිගටම වාදනය වේ. "වේලාව අවසන් වීමට පෙර" පියවරවල ද එම විකල්පයම ඇත.',
                 ctaEtiketi: 'ශබ්දයක් තෝරන්න',
                 detaylar: [
                     'ෆජ්ර්, ලුහර්, අසර්, මග්රිබ් සහ ඉෂා සඳහා වෙනම ශබ්දයක්',
                     'ඔබගේම ශබ්ද ගොනුව: MP3, M4A, OGG හෝ WAV',
                     'දැනුම්දීම පැමිණි විට ශබ්දය වාදනය වී ඔබ එය ඉවත් කළ විට නවතී',
-                    'සලාත් ආරක්ෂකයාගේ පියවරවල ද ඔබගේම ගොනුව තෝරා ගත හැක',
+                    '"වේලාව අවසන් වීමට පෙර" පියවරවල ද ඔබගේම ගොනුව තෝරා ගත හැක',
                 ],
             },
             km: {
                 baslik: 'លេងសំឡេងផ្ទាល់ខ្លួនពេលចូលពេលសឡាត',
                 aciklama: 'ជ្រើសសំឡេងជូនដំណឹងដាច់ដោយឡែកសម្រាប់សឡាតនីមួយៗ អ្នកក៏អាចបន្ថែមឯកសារសំឡេងពីទូរសព្ទរបស់អ្នកបានដែរ ដូចជាការថតអាហ្សានដែលអ្នកចូលចិត្ត។',
-                detayAciklama: 'នៅ ការរំលឹក › ពេលចូលពេលសឡាត សឡាតនីមួយៗដែលបានបើកមានជួរសំឡេង។ ជ្រើសសំឡេងមួយនៃទូរសព្ទ ឬបន្ថែមឯកសារផ្ទាល់ខ្លួន។ ឯកសារត្រូវបានចម្លងទៅថត Notifications នៃទូរសព្ទ ដូច្នេះសំឡេងនៅតែលេង ទោះបីអ្នកលុបឯកសារដើមក៏ដោយ។ ជម្រើសដូចគ្នាមាននៅក្នុងជំហាននៃអ្នកការពារសឡាតដែរ។',
+                detayAciklama: 'នៅ ការរំលឹក › ពេលចូលពេលសឡាត សឡាតនីមួយៗដែលបានបើកមានជួរសំឡេង។ ជ្រើសសំឡេងមួយនៃទូរសព្ទ ឬបន្ថែមឯកសារផ្ទាល់ខ្លួន។ ឯកសារត្រូវបានចម្លងទៅថត Notifications នៃទូរសព្ទ ដូច្នេះសំឡេងនៅតែលេង ទោះបីអ្នកលុបឯកសារដើមក៏ដោយ។ ជម្រើសដូចគ្នាមាននៅក្នុងជំហាននៃ «មុនពេលផុត» ដែរ។',
                 ctaEtiketi: 'ជ្រើសសំឡេង',
                 detaylar: [
                     'សំឡេងដាច់ដោយឡែកសម្រាប់ស៊ូពុស ហ្ស៊ូហូរ អាសើរ ម៉ាហ្គ្រិប និងអ៊ីស្ហា',
                     'ឯកសារសំឡេងផ្ទាល់ខ្លួន៖ MP3, M4A, OGG ឬ WAV',
                     'សំឡេងលេងពេលការជូនដំណឹងមកដល់ ហើយឈប់ពេលអ្នកបិទវា',
-                    'អ្នកអាចជ្រើសឯកសារផ្ទាល់ខ្លួនក្នុងជំហាននៃអ្នកការពារសឡាតផងដែរ',
+                    'អ្នកអាចជ្រើសឯកសារផ្ទាល់ខ្លួនក្នុងជំហាននៃ «មុនពេលផុត» ផងដែរ',
                 ],
             },
             he: {
                 baslik: 'צליל משלכם כשזמן התפילה מגיע',
                 aciklama: "אפשר לבחור צליל התראה נפרד לכל תפילה, וגם להוסיף קובץ צליל מהטלפון, למשל הקלטה אהובה של אד'אן.",
-                detayAciklama: 'בתזכורות › כשזמן התפילה מגיע, לכל תפילה פעילה יש שורת צליל. אפשר לבחור אחד מהצלילים של הטלפון או להוסיף קובץ משלכם. הקובץ מועתק לתיקייה Notifications בטלפון, כך שהצליל ממשיך להתנגן גם אם מוחקים את המקור. אותה אפשרות קיימת גם בשלבים של שומר התפילה.',
+                detayAciklama: 'בתזכורות › כשזמן התפילה מגיע, לכל תפילה פעילה יש שורת צליל. אפשר לבחור אחד מהצלילים של הטלפון או להוסיף קובץ משלכם. הקובץ מועתק לתיקייה Notifications בטלפון, כך שהצליל ממשיך להתנגן גם אם מוחקים את המקור. אותה אפשרות קיימת גם בשלבים של "לפני שהזמן מסתיים".',
                 ctaEtiketi: 'בחירת צליל',
                 detaylar: [
                     "צליל נפרד לפג'ר, לזוהר, לעצר, למגרב ולעשאא",
                     'קובץ צליל משלכם: MP3, M4A, OGG או WAV',
                     'הצליל מתנגן כשההתראה מגיעה ונעצר כשסוגרים אותה',
-                    'אפשר לבחור קובץ משלכם גם בשלבים של שומר התפילה',
+                    'אפשר לבחור קובץ משלכם גם בשלבים של "לפני שהזמן מסתיים"',
                 ],
             },
             ka: {
                 baslik: 'საკუთარი ხმა ლოცვის დროის დადგომისას',
                 aciklama: 'აირჩიეთ ცალკე შეტყობინების ხმა ყოველი ლოცვისთვის; შეგიძლიათ ტელეფონიდან ხმოვანი ფაილიც დაამატოთ, მაგალითად, საყვარელი აზანის ჩანაწერი.',
-                detayAciklama: 'შეხსენებები › ლოცვის დროის დადგომისას: ყოველ ჩართულ ლოცვას ხმის სტრიქონი აქვს. აირჩიეთ ტელეფონის რომელიმე ხმა ან დაამატეთ საკუთარი ფაილი. ფაილი ტელეფონის Notifications საქაღალდეში კოპირდება, ამიტომ ხმა ორიგინალის წაშლის შემდეგაც ჟღერს. იგივე შესაძლებლობა ლოცვის მცველის ნაბიჯებშიცაა.',
+                detayAciklama: 'შეხსენებები › ლოცვის დროის დადგომისას: ყოველ ჩართულ ლოცვას ხმის სტრიქონი აქვს. აირჩიეთ ტელეფონის რომელიმე ხმა ან დაამატეთ საკუთარი ფაილი. ფაილი ტელეფონის Notifications საქაღალდეში კოპირდება, ამიტომ ხმა ორიგინალის წაშლის შემდეგაც ჟღერს. იგივე შესაძლებლობა „დროის დასრულებამდე“ ნაბიჯებშიცაა.',
                 ctaEtiketi: 'ხმის არჩევა',
                 detaylar: [
                     'ცალკე ხმა ფაჯრის, ზუჰრის, ასრის, მაღრიბისა და იშასთვის',
                     'საკუთარი ხმოვანი ფაილი: MP3, M4A, OGG ან WAV',
                     'ხმა შეტყობინების მოსვლისას ჟღერს და მისი დახურვისას წყდება',
-                    'საკუთარი ფაილის არჩევა ლოცვის მცველის ნაბიჯებშიც შეგიძლიათ',
+                    'საკუთარი ფაილის არჩევა „დროის დასრულებამდე“ ნაბიჯებშიც შეგიძლიათ',
                 ],
             },
             lt: {
                 baslik: 'Savas garsas prasidėjus maldos laikui',
                 aciklama: 'Kiekvienai maldai pasirinkite atskirą pranešimo garsą; galite pridėti ir garso failą iš telefono, pavyzdžiui, mėgstamą azano įrašą.',
-                detayAciklama: 'Skiltyje Priminimai › Prasidėjus laikui kiekviena įjungta malda turi garso eilutę. Pasirinkite vieną iš telefono garsų arba pridėkite savo failą. Failas nukopijuojamas į telefono aplanką „Notifications“, todėl garsas skamba ir ištrynus originalą. Ta pati galimybė yra ir Maldos sargo žingsniuose.',
+                detayAciklama: 'Skiltyje Priminimai › Prasidėjus laikui kiekviena įjungta malda turi garso eilutę. Pasirinkite vieną iš telefono garsų arba pridėkite savo failą. Failas nukopijuojamas į telefono aplanką „Notifications“, todėl garsas skamba ir ištrynus originalą. Ta pati galimybė yra ir „Prieš baigiantis laikui“ žingsniuose.',
                 ctaEtiketi: 'Pasirinkti garsą',
                 detaylar: [
                     'Atskiras garsas Fajr, Dhuhr, Asr, Maghrib ir Isha maldoms',
                     'Jūsų garso failas: MP3, M4A, OGG arba WAV',
                     'Garsas skamba atėjus pranešimui ir nutyla jį uždarius',
-                    'Savo failą galite pasirinkti ir Maldos sargo žingsniuose',
+                    'Savo failą galite pasirinkti ir „Prieš baigiantis laikui“ žingsniuose',
                 ],
             },
             mg: {
                 baslik: "Alefaso ny feonao manokana rehefa manomboka ny fotoanan'ny soalat",
                 aciklama: "Mifidiana feo fampandrenesana samihafa ho an'ny soalat tsirairay; azonao ampidirina koa ny rakitra feo avy ao amin'ny findainao, toy ny firaketana Azan tianao.",
-                detayAciklama: "Ao amin'ny Fampahatsiahivana › Rehefa manomboka ny fotoanan'ny soalat, manana andalana feo ny soalat tsirairay mandeha. Fidio ny iray amin'ireo feon'ny findainao na ampidiro ny rakitrao manokana. Adika ao amin'ny lahatahiry Notifications ao amin'ny findainao ny rakitra, ka mbola maneno ny feo na dia fafanao aza ny tany am-boalohany. Misy safidy mitovy amin'izany koa ao amin'ny dingana Mpiambina ny soalat.",
+                detayAciklama: "Ao amin'ny Fampahatsiahivana › Rehefa manomboka ny fotoanan'ny soalat, manana andalana feo ny soalat tsirairay mandeha. Fidio ny iray amin'ireo feon'ny findainao na ampidiro ny rakitrao manokana. Adika ao amin'ny lahatahiry Notifications ao amin'ny findainao ny rakitra, ka mbola maneno ny feo na dia fafanao aza ny tany am-boalohany. Misy safidy mitovy amin'izany koa ao amin'ny dingana « Alohan'ny hifaranan'ny fotoana ».",
                 ctaEtiketi: 'Mifidiana feo',
                 detaylar: [
                     "Feo samihafa ho an'ny Fajr, Zohr, Asr, Maghrib ary Isha",
                     'Ny rakitra feonao manokana: MP3, M4A, OGG na WAV',
                     'Maneno ny feo rehefa tonga ny fampandrenesana ary mijanona rehefa esorinao izy',
-                    "Azonao fidiana koa ny rakitrao manokana ao amin'ny dingana Mpiambina ny soalat",
+                    "Azonao fidiana koa ny rakitrao manokana ao amin'ny dingana « Alohan'ny hifaranan'ny fotoana »",
                 ],
             },
             lg: {
@@ -8571,13 +8579,13 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
             ceb: {
                 baslik: 'Patingoga ang inyong kaugalingong tingog inig sugod sa oras sa Salah',
                 aciklama: 'Pagpili og lahi nga tingog sa pahibalo sa matag Salah; makadugang usab kamo og sound file gikan sa inyong telepono, sama sa paboritong rekording sa adhan.',
-                detayAciklama: 'Sa Mga pahinumdom › Inig sugod sa oras sa Salah, ang matag naka-on nga Salah adunay laray sa tingog. Pagpili og usa sa mga tingog sa inyong telepono o idugang ang inyong kaugalingong file. Kopyahon ang file ngadto sa Notifications folder sa inyong telepono, busa magpadayon ang tingog bisan papason ninyo ang orihinal. Ang samang kapilian anaa usab sa mga lakang sa Bantay sa Salah.',
+                detayAciklama: 'Sa Mga pahinumdom › Inig sugod sa oras sa Salah, ang matag naka-on nga Salah adunay laray sa tingog. Pagpili og usa sa mga tingog sa inyong telepono o idugang ang inyong kaugalingong file. Kopyahon ang file ngadto sa Notifications folder sa inyong telepono, busa magpadayon ang tingog bisan papason ninyo ang orihinal. Ang samang kapilian anaa usab sa mga lakang sa "Una matapos ang oras".',
                 ctaEtiketi: 'Pagpili og tingog',
                 detaylar: [
                     'Lahi nga tingog alang sa Fajr, Dhuhr, Asr, Maghrib ug Isha',
                     'Inyong kaugalingong sound file: MP3, M4A, OGG o WAV',
                     'Motingog ang tingog inig abot sa pahibalo ug mohunong inig sira ninyo niini',
-                    'Makapili usab kamo og kaugalingong file sa mga lakang sa Bantay sa Salah',
+                    'Makapili usab kamo og kaugalingong file sa mga lakang sa "Una matapos ang oras"',
                 ],
             },
             nqo: {
@@ -9622,35 +9630,13 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
             },
         },
     },
-    // Android TV panosuna telefondan konum aktarma (QR / 7 haneli kod) + ana ekranda izin onarımı.
-    {
-        id: 'televizyona-konum-aktarma',
-        platformlar: ['android', 'ios'],
-        surum: '0.55.0',
-        tarih: '2026-10-20',
-        baslik: 'Vakitler Televizyonda',
-        aciklama:
-            'Evdeki Android TV’de Namaz Akışı’nı açın, ekrandaki kare kodu telefonunuzla okutun: konumunuz TV’ye gelir, vakitler büyük ekranda sizin şehrinize göre görünür.',
-        detayAciklama:
-            'Konum, evinizin Wi-Fi ağında doğrudan TV’ye gider; hesap açılmaz, sunucuya gönderilmez. Wi-Fi ya da kamera yoksa telefonunuzdaki 7 haneli kodu TV’ye kumandayla girebilirsiniz. Bildirim izni ya da tam zamanlı hatırlatma izni sonradan kapanırsa ana ekran bunu söyler ve tek dokunuşla açmanızı sağlar.',
-        detaylar: [
-            'TV’deki kare kodu okutun, konum TV’ye gelsin',
-            'Wi-Fi yoksa 7 haneli kodla aktarın',
-            'Hesap yok, sunucu yok; veri evinizden çıkmaz',
-            'Kapanan izinler ana ekranda tek dokunuşla onarılır',
-        ],
-        ikon: 'tv',
-        hedefSayfa: 'TelevizyonAyarlari',
-        ctaEtiketi: 'TV’ye aktarın',
-        kartGoster: true,
-    },
     // Kıble ekranı: kendi kamera görünümümüz + 3B pusula (Google kıble bulucu kaldırıldı).
     {
         id: 'kible-kamera-ve-3b-pusula',
         platformlar: ['android', 'ios'],
         surum: '0.52.0',
         tarih: '2026-10-19',
-        baslik: 'Kıbleyi Kamerayla Bulun',
+        baslik: 'Kıbleyi kamerayla bulun',
         aciklama:
             'Kıble sekmesinde telefonunuzu dik tutup kamerayla çevrenize bakın: Kâbe işareti kıble yönünde belirir, yanında Kâbe’ye uzaklığınız yazar. Pusula açılır açılmaz döner ve titremeden akar.',
         detayAciklama:
@@ -10678,25 +10664,13 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
         tarih: '2026-10-19',
         baslik: 'Daha sade uygulama',
         aciklama:
-            'Daha az bildirim, gece sessiz saatler ve tüm hatırlatmalar tek sayfada. Yeni sekmeler: Bugün, Kıble, Kaza, İlerleme, Ayarlar.',
+            'Daha az bildirim, gece sessiz saatler ve tüm hatırlatmalar tek sayfada. Sekmeler: Bugün, Kıble, Kaza, İlerleme, Ayarlar.',
         detayAciklama:
-            'Ayarlar artık ne yapmak istediğinize göre sıralı: Hatırlatmalar, Namaz vakitleri, Görünüm, Saat ve widget, Yedek, Yardım. Hatırlatmalar sayfasında en üstte "Ne kadar hatırlatalım?" sorusu var; altında her hatırlatma tek satır ve bir anahtar: vakit girince, vakit çıkmadan, gece sessiz saatler, cuma, camiye gitme vakti, yatmadan önce, toplantı çakışırsa, nafile, Ramazan, günü tamamlamadıysam ve özel gün. Normal düzey artık vakit başına üç hatırlatma gönderir ve telefonu titretir; sesli okuma yalnız siz açarsanız konuşur. Gece sessiz saatlerde (varsayılan 23:00 ile imsak arası) vakit çıkmadan hatırlatması gelmez; yatsı hatırlatmaları sessizlik başlamadan önce gelir, kurduğunuz sabah alarmı yine çalar. "Vakit çıkmadan" sayfasında her vakit için ayrı düzey seçebilirsiniz, örneğin akşam için Hafif. Mevcut ayarlarınız değişmedi: Hatırlatmalar sayfasındaki "Daha az bildirim" önerisiyle tek dokunuşta geçebilir, isterseniz geri alabilirsiniz. Ayrıntılı ayar "Kendim ayarlayayım" altında durur. Sesli okuma ve alarm izni bir kez sorulur, tüm hatırlatmalarda geçerlidir. Ana ekranda uyarılar üst üste yığılmaz; vakit kartı bildiğiniz görünümünde; "Kılındı olarak işaretle" düğmesi dokununca yumuşakça "Kılındı"ya dönüşür, yanlışlıkla işaretlediyseniz aynı düğmeye bir kez daha dokunarak geri alabilirsiniz. Alttaki sekmeler de sadeleşti: Kıble artık kendi sekmesinde; seri, kılma oranı ve rozetler tek "İlerleme" sekmesinde. Kaza defterinde kalan sayı ve vakit satırları öne çıktı; hedef, tempo, yeniden hesaplama ve geçmiş "Diğer" menüsünde. Vakitleri takvime ekledikten sonra ayar değiştirirseniz "Şimdi aktarın" bandı çıkar (bir sonraki aktarımınızdan itibaren).',
+            'Ayarlar üç grupta toplanır: Namaz, Ekran ve cihazlar, Hesap. Hatırlatmalar sayfasında en üstte "Ne kadar hatırlatalım?" sorusu var; altında her hatırlatma tek satır ve bir anahtar: vakit girince, vakit çıkmadan, gece sessiz saatler, cuma, camiye gitme vakti, yatmadan önce, toplantı çakışırsa, nafile, Ramazan, günü tamamlamadıysam ve özel gün. Normal düzey vakit başına üç hatırlatma gönderir ve telefonu titretir; sesli okuma yalnız siz açarsanız konuşur. Gece sessiz saatlerde (varsayılan 23:00 ile imsak arası) vakit çıkmadan hatırlatması gelmez; yatsı hatırlatmaları sessizlik başlamadan önce gelir, kurduğunuz sabah alarmı yine çalar. "Vakit çıkmadan" sayfasında her vakit için ayrı düzey seçebilirsiniz, örneğin akşam için Hafif. Hatırlatmalar sayfasındaki "Daha az bildirim" önerisiyle daha az bildirime tek dokunuşta geçebilir, isterseniz geri alabilirsiniz. Ayrıntılı ayar "Kendim ayarlayayım" altında durur. Sesli okuma ve alarm izni bir kez sorulur, tüm hatırlatmalarda geçerlidir. Ana ekranda uyarılar üst üste yığılmaz; "Kılındı olarak işaretle" düğmesine dokununca düğmede "Allah kabul etsin" yazar; yanlışlıkla işaretlediyseniz aynı düğmeye bir kez daha dokunarak geri alabilirsiniz. Kıble kendi sekmesinde; seri, kılma oranı ve rozetler tek "İlerleme" sekmesinde. Kaza defterinde kalan sayı ve vakit satırları öne çıktı; hedef, tempo, yeniden hesaplama ve geçmiş "Diğer" menüsünde. Vakitleri takvime ekledikten sonra ayar değiştirirseniz "Şimdi aktarın" bandı çıkar (bir sonraki aktarımınızdan itibaren).',
         detaylar: [
-            'Normal düzey: vakit başına üç hatırlatma, titreşimli; sesli okuma yalnız siz açarsanız',
-            'Gece sessiz saatler: 23:00 ile imsak arası hatırlatma gelmez, yatsı hatırlatması yatmadan önce gelir',
-            'Her vakit için ayrı düzey: örneğin akşam Hafif, diğerleri Normal',
-            'Kurulumda kısa sorular: Kıldım\'ı işaretleyecek misiniz, sabah alarmı, cuma',
             'Tüm hatırlatmalar tek sayfada, her biri tek satır',
-            'Sesli okuma ve alarm izni bir kez, her hatırlatmada geçerli',
-            'Mezhep "Namaz vakitleri"nde, özel gün "Hatırlatmalar"da, kurulum "Yardım"da',
-            "Android'de camide ve namaz vakitlerinde sessize alma tek sayfada: Namazda sessiz",
-            'Ana ekranda tek uyarı alanı; vakit kartı eski görünümünde, işaretleme ve geri alma aynı düğmede',
-            'Durum adları her yerde aynı: Kılındı, Kılınmadı, Vakti geldi, Henüz girmedi',
-            'Gün batarken bugünün ikindisini henüz kılmadıysanız bunu hatırlatır',
+            'Gece sessiz saatler: 23:00 ile imsak arası hatırlatma gelmez, yatsı hatırlatması yatmadan önce gelir',
             'Kıble kendi sekmesinde; seri, kılma oranı ve rozetler "İlerleme"de',
-            'Kaza Defteri sade: kalan, vakit satırları ve "Kıldım"; gerisi "Diğer"de',
-            'Bir sonraki takvime aktarımdan sonra, bekleyen değişiklik varsa ekranda söylenir',
-            'Ayarlarınız ve kayıtlarınız aynen korundu',
         ],
         ikon: 'leaf',
         hedefSayfa: 'Hatirlatmalar',
@@ -10711,11 +10685,11 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
         platformlar: ['android'],
         surum: '0.47.0',
         tarih: '2026-10-18',
-        baslik: 'Wear OS Saatinizde Namaz Akışı',
+        baslik: 'Wear OS saatinizde Namaz Akışı',
         aciklama:
             'Galaxy Watch gibi Wear OS saatinizde vakti ve kalan süreyi kadranda görür, bilekten "Kıldım" der, tesbihat sayarsınız. Uyandırmanın ve sesli okumanın saatte mi telefonda mı olacağını siz seçersiniz.',
         detayAciklama:
-            `Kadranı özelleştirirken bir yuvaya Namaz Akışı'nı seçebilirsiniz: vaktin çıkmasına kalan süre, bugün kılınan vakit sayısı, günün beş vaktinin dağılımı ya da kerahat vakti. "Kalan süre" yuvası yalnız süreyi gösterir ("Öğle 1:23"); çıkış saati ve sıradaki namaz için ayrı "Vakit çıkış saati" ve "Sıradaki namaz" yuvaları var; kadranınızda bu yuva boş kaldıysa "Kalan süre"yi yeniden seçin. Güneş bir namaz vakti olmadığı için listede ve sıradaki vakitte artık görünmez; sabah vaktinde sıradaki namaz öğledir. "Bugün" kutucuğunda beş vakti tek bakışta görür, kıldığınız vakte iki kez dokunarak işaretlersiniz; kılmadığınız bir vaktin son dakikalarında kadranda bir sayaç belirir. Tesbihat sayacında ekrana dokunarak ya da tacı çevirerek sayarsınız; her 33'te saat belirgin şekilde titrer, ekran kapansa da kaldığınız yerden sürdürürsünüz. Ayarlar > Saat'ten uyandırmanın ve sesli okumanın nerede duyulacağını seçersiniz: uyandırmayı saate verirseniz yanınızda uyuyan uyanmaz, saatte kapatmazsanız telefonunuz 3 dakika sonra yedek olarak çalar. Saatteki düğmeyle Namaz modunu açabilir, Camideyim sorusunu bilekten cevaplayabilirsiniz.`,
+            `Kadranı özelleştirirken bir yuvaya Namaz Akışı'nı seçebilirsiniz: vaktin çıkmasına kalan süre, bugün kılınan vakit sayısı, günün beş vaktinin dağılımı ya da kerahat vakti. "Kalan süre" yuvası yalnız süreyi gösterir ("Öğle 1:23"); çıkış saati ve sıradaki namaz için ayrı "Vakit çıkış saati" ve "Sıradaki namaz" yuvaları var. Güneş bir namaz vakti olmadığı için listede ve sıradaki vakitte görünmez; sabah vaktinde sıradaki namaz öğledir. "Bugün" kutucuğunda beş vakti tek bakışta görür, kıldığınız vakte iki kez dokunarak işaretlersiniz; kılmadığınız bir vaktin son dakikalarında kadranda bir sayaç belirir. Tesbihat sayacında ekrana dokunarak ya da tacı çevirerek sayarsınız; her 33'te saat belirgin şekilde titrer, ekran kapansa da kaldığınız yerden sürdürürsünüz. Ayarlar > Akıllı saat'ten uyandırmanın ve sesli okumanın nerede duyulacağını seçersiniz: uyandırmayı saate verirseniz yanınızda uyuyan uyanmaz, saatte kapatmazsanız telefonunuz 3 dakika sonra yedek olarak çalar. Saatteki düğmeyle Namaz modunu açabilir, Camideyim sorusunu bilekten cevaplayabilirsiniz.`,
         detaylar: [
             'Kadranda çubuksuz kalan süre, günlük ilerleme, gün dağılımı ve kerahat yuvaları',
             '"Bugün" kutucuğunda iki dokunuşla işaretleme',
@@ -10732,18 +10706,18 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
     },
     // Ortak hatırlatma modülü (plan 2026-10-17 + 2026-10-18): her hatırlatma yüzeyi aynı
     // ekranı ve aynı seçenekleri kullanır. Ses ve titreşim seçimi yalnız Android'de olduğu
-    // için metin onlardan söz etmez (Android'e özgü duyuru: 'muhafiz-bildirim-sesi-secimi').
+    // için metin onlardan söz etmez (Android'e özgü duyuru: 'vakit-girdi-sesi-ve-kendi-dosyaniz').
     {
         id: 'ek-hatirlatmalar-ortak-takvim',
         oncekiIdler: ['birlesik-hatirlatma-modulu'],
         platformlar: ['android', 'ios'],
         surum: '0.40.0',
         tarih: '2026-10-18',
-        baslik: 'Tüm Hatırlatmalar Aynı Ekranda',
+        baslik: 'Tüm hatırlatmalar aynı ekranda',
         aciklama:
-            'Namaz muhafızı, nafile, cuma, camiye gitme, yatış ve takvim hatırlatmaları aynı ekranı ve aynı seçenekleri kullanır: birden çok hatırlatma, tekrar ve sesli okuma.',
+            'Vakit çıkmadan, nafile, cuma, camiye gitme, yatış ve takvim hatırlatmaları aynı ekranı ve aynı seçenekleri kullanır: birden çok hatırlatma, tekrar ve sesli okuma.',
         detayAciklama:
-            'Bir hatırlatmanın ayarı üç bölümden oluşur: ne zaman gelsin, nasıl uyarsın ve isteğe bağlı gelişmiş ayarlar (tekrar, ton). "Bildirim" ve "Sesli okuma" birbirinden bağımsız açılıp kapanır. Sesli okunan cümleyi her hatırlatmada kendiniz yazabilirsiniz: vakit adı ve dakika gibi parçaları dokunarak eklersiniz, "Dinle" ile nasıl okunacağını duyarsınız. Namaz muhafızı dışındaki hatırlatmalarda cümleyi boş bırakırsanız hatırlatmanın kendi cümlesi okunur; muhafızda boş bırakılan adım sesli okumaz. Cuma, camiye gitme, yatış ve takvim uyarısında en fazla üç hatırlatma kurabilirsiniz; "Akışı önizle" hangi saatlerde hatırlatılacağınızı gösterir.',
+            'Bir hatırlatmanın ayarı üç bölümden oluşur: ne zaman gelsin, nasıl uyarsın ve isteğe bağlı gelişmiş ayarlar (tekrar, sertlik). "Bildirim" ve "Sesli okuma" birbirinden bağımsız açılıp kapanır. Sesli okunan cümleyi her hatırlatmada kendiniz yazabilirsiniz: vakit adı ve dakika gibi parçaları dokunarak eklersiniz, "Dinle" ile nasıl okunacağını duyarsınız. "Vakit çıkmadan" dışındaki hatırlatmalarda cümleyi boş bırakırsanız hatırlatmanın kendi cümlesi okunur; "Vakit çıkmadan"da boş bırakılan adım sesli okumaz. Cuma, camiye gitme, yatış ve takvim uyarısında en fazla üç hatırlatma kurabilirsiniz; "Akışı önizle" hangi saatlerde hatırlatılacağınızı gösterir.',
         ikon: 'sliders-h',
         hedefSayfa: 'Hatirlatmalar',
         ctaEtiketi: 'İnceleyin',
@@ -10754,7 +10728,6 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
             'Sesli okuma cümlesini her hatırlatmada kendiniz yazın',
             'Cuma, camiye gitme, yatış ve takvim uyarısında en fazla üç hatırlatma',
             'Akış önizlemesi saatleri gösterir',
-            'Mevcut ayarlarınız aynen korundu',
         ],
     },
     // Cuma namazı hatırlatması (#173) + tekrar + ortak model (PR-A).
@@ -10764,7 +10737,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
         platformlar: ['android', 'ios'],
         surum: '0.37.0',
         tarih: '2026-10-17',
-        baslik: 'Cuma Namazı Hatırlatması',
+        baslik: 'Cuma namazı hatırlatması',
         aciklama:
             'Her cuma, öğle vaktinden istediğiniz kadar önce hatırlatalım — camiye rahatça yetişin.',
         detayAciklama:
@@ -10787,7 +10760,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
         platformlar: ['android', 'ios'],
         surum: '0.37.0',
         tarih: '2026-10-17',
-        baslik: 'Camiye Zamanında Yetişin',
+        baslik: 'Camiye zamanında yetişin',
         aciklama:
             'Camide kılmak istediğiniz vakitleri seçin; ezandan, camiye yürüme süreniz kadar önce hatırlatalım.',
         detayAciklama:
@@ -10809,7 +10782,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
         platformlar: ['android', 'ios'],
         surum: '0.37.0',
         tarih: '2026-10-17',
-        baslik: 'Yatmadan Önce Hatırlatma',
+        baslik: 'Yatmadan önce hatırlatma',
         aciklama:
             'Her zamanki yatış saatinizi girin; yatsıyı işaretlemediyseniz uyumadan önce hatırlatalım, gün sonunda eksik vakitlerinizi tek bildirimde görün.',
         detayAciklama:
@@ -10830,7 +10803,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
         platformlar: ['android', 'ios'],
         surum: '0.37.0',
         tarih: '2026-10-17',
-        baslik: 'Toplantı Vakte Denk Gelirse Haber Verelim',
+        baslik: 'Toplantı vakte denk gelirse haber verelim',
         aciklama:
             'Takviminizdeki bir etkinlik bir namaz vaktinin sonunu kaplıyorsa, etkinlik başlamadan önce "toplantıdan önce kılın" diye uyaralım.',
         detayAciklama:
@@ -10853,7 +10826,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
         platformlar: ['android', 'ios'],
         surum: '0.34.0',
         tarih: '2026-10-17',
-        baslik: 'Nafile Namaz Vakitleri',
+        baslik: 'Nafile namaz vakitleri',
         aciklama:
             'Kuşluk, evvâbîn ve teheccüd vakitlerini ana ekranda görebilir, namaz hatırlatmasındaki gibi birden çok hatırlatma kurabilirsiniz.',
         detayAciklama:
@@ -10879,7 +10852,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
         platformlar: ['android', 'ios'],
         surum: '0.34.0',
         tarih: '2026-10-17',
-        baslik: 'Hatırlatmalarda Gerçek Alarm',
+        baslik: 'Hatırlatmalarda gerçek alarm',
         aciklama:
             'İstediğiniz hatırlatma adımında "Gerçek alarm"ı açın: o adımda telefonunuzun alarmı çalar, sessiz moddayken de duyulur.',
         detayAciklama:
@@ -10890,7 +10863,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
         kartGoster: true,
         yetenek: 'gercekAlarm',
         detaylar: [
-            'Namaz muhafızında ve nafile hatırlatmalarında kullanılabilir',
+            'Vakit çıkmadan, nafile, cuma, camiye gitme, yatmadan önce ve toplantı hatırlatmalarında kullanılabilir',
             'Alarm yalnız ilk uyarıda ya da her uyarıda çalabilir',
             'Alarmı durdurmak namazı kılındı saymaz; "Kıldım" düğmesi ya da uygulama işaretler',
             'Alarmın çalamadığı durumlarda aynı hatırlatma bildirim olarak gelir',
@@ -10902,7 +10875,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
         platformlar: ['android', 'ios'],
         surum: '0.33.0',
         tarih: '2026-10-16',
-        baslik: 'Kaza Defteri Her Hareketi Hatırlıyor',
+        baslik: 'Kaza Defteri her hareketi hatırlıyor',
         aciklama:
             'Eklediğiniz, kıldığınız ve bildirimden gelen her kaza ayrı bir satır olarak saklanır; yeniden hesapladığınızda emeğiniz kaybolmaz. İsterseniz kılınmayan farzlar namaz günü bitince kendiliğinden eklenir.',
         detayAciklama:
@@ -10933,7 +10906,9 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
         yetenek: 'appleWatch',
         detaylar: [
             'Saat uygulamasını iPhone\'unuzdaki Watch uygulamasından yükleyebilirsiniz',
-            'Hatırlatmalar iPhone bildirimleriyle bileğinize gelir; saat ikinci bir bildirim kurmaz',
+            'Telefonunuz yanınızda değilken de hatırlatmalar bileğinize gelir',
+            'İmsak ve teheccüd için saat yalnız titreşimle uyandırır',
+            'Saatte kıble pusulası ve günün beş vaktini gösteren bir kadran da var',
             'Telefonunuz yanınızda değilken dediğiniz "Kıldım", bağlantı kurulunca işlenir',
             'Tesbihat sayacı yalnız saatte tutulur ve 90 dakika sonra sıfırlanır',
         ],
@@ -10945,7 +10920,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
         platformlar: ['ios'],
         surum: '0.31.0',
         tarih: '2026-10-13',
-        baslik: 'iPhone\'da Kilit Ekranı ve Dinamik Ada',
+        baslik: 'iPhone\'da kilit ekranı ve Dinamik Ada',
         aciklama:
             'Vakti ve çıkışına kalan süreyi kilit ekranına, StandBy\'a ve ana ekrana widget olarak ekleyebilirsiniz; vakit çıkarken geri sayım Dinamik Ada\'da görünür.',
         detayAciklama:
@@ -10967,7 +10942,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
         platformlar: ['android', 'ios'],
         surum: '0.31.0',
         tarih: '2026-10-13',
-        baslik: 'Yolculukta Bilgi Kartı',
+        baslik: 'Yolculukta bilgi kartı',
         aciklama:
             'İkamet yerinizden yaklaşık 90 km uzaklaştığınızda ana ekranda, Diyanet\'in yolculuk (seferîlik) fetvalarını mezhebinize göre özetleyen kısa bir bilgi kartı görürsünüz.',
         detayAciklama:
@@ -10982,34 +10957,13 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
             '"Burası evim" ile ikamet yerinizi tek dokunuşla güncelleyebilirsiniz',
         ],
     },
-    // Bileklik dostu başlıklar (#287) — kart kapalı; rehber yalnız Android'de.
-    {
-        id: 'bileklik-dostu-basliklar',
-        platformlar: ['android'],
-        surum: '0.31.0',
-        tarih: '2026-10-13',
-        baslik: 'Bilekliğinizde Tek Bakışta Okunur',
-        aciklama:
-            'Hatırlatma başlıkları vakit adı ve kalan süreyle başlar: "Yatsı · 25 dk kaldı". Galaxy Fit, Mi Band gibi küçük ekranlarda bile önemli kısım görünür.',
-        detayAciklama:
-            'Bileklikler telefon bildiriminin başlığından yalnız ilk birkaç kelimeyi gösterir. Namaz muhafızı, cuma, camiye gidiş ve yatmadan önce hatırlatmalarının başlıkları bu yüzden vakit adı ve süreyle başlar. "Öğle vakti girdi" gibi vakit bildirimleri aynı kalır; otomasyonlarınız çalışmaya devam eder. Saat ve widget sayfasındaki rehber, bilekliğinize yalnız namaz hatırlatmalarının gitmesi için neler yapabileceğinizi anlatır.',
-        ikon: 'clock',
-        hedefSayfa: 'SaatVeWidgetAyarlari',
-        ctaEtiketi: 'Rehberi inceleyin',
-        kartGoster: false,
-        detaylar: [
-            'Acil hatırlatmalarda vakit adı büyük harfle yazılır: "İKİNDİ · 3 dk · VAKİT ÇIKIYOR"',
-            'Bileklik uygulamaları bildirimleri uygulama bazında seçer; rehber dürüstçe neyin mümkün olduğunu anlatır',
-            '"Kıldım" düğmesinin bileklikte görünmesi modele göre değişir',
-        ],
-    },
     // Sade görünüm (#295) — yaşlı kullanıcılar için tek ekran.
     {
         id: 'sade-gorunum',
         platformlar: ['android', 'ios'],
         surum: '0.31.0',
         tarih: '2026-10-13',
-        baslik: 'Sade Görünüm',
+        baslik: 'Sade görünüm',
         aciklama:
             'Ana ekranda yalnız şu anki vakit, kalan süre ve büyük bir "Kıldım" düğmesi: büyüklerimiz için tek bakışta anlaşılan, dokununca sesli okunan bir ekran.',
         detayAciklama:
@@ -11032,7 +10986,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
         platformlar: ['android'],
         surum: '0.31.0',
         tarih: '2026-10-13',
-        baslik: 'Otomasyonlarla Kullanın',
+        baslik: 'Otomasyonlarla kullanın',
         aciklama:
             'Vakit girince telefonunuz sessize alınsın, camiye girince bir şey kapansın: Samsung Rutinler, Tasker ve MacroDroid ile Namaz Akışı\'nı birlikte kullanabilirsiniz.',
         detayAciklama:
@@ -11055,7 +11009,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
         platformlar: ['android', 'ios'],
         surum: '0.31.0',
         tarih: '2026-10-13',
-        baslik: 'Her Farzla Bir Kaza',
+        baslik: 'Her farzla bir kaza',
         aciklama:
             'Kaza borcunuz varsa, ana ekranda bir farzı kıldım olarak işaretlediğinizde bir kaza kılmanızı öneririz; tek dokunuşla defterinizden düşebilirsiniz.',
         detayAciklama:
@@ -11098,11 +11052,11 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
         platformlar: ['android'],
         surum: '0.31.0',
         tarih: '2026-10-13',
-        baslik: 'Geri Sayım Durum Çubuğunda ve Now Bar\'da',
+        baslik: 'Geri sayım durum çubuğunda ve Now Bar\'da',
         aciklama:
             'Vaktin son dakikaları, iftar ve sahur sayacı durum çubuğunda kalan süreyle görünür; Samsung cihazlarda Now Bar\'a da taşınır. Neyin ne zaman görüneceğini siz seçersiniz.',
         detayAciklama:
-            `Kalan süreyi bildirim panelini açmadan görebilirsiniz; bildirimde vaktin ne kadarının geçtiği bir çubukla gösterilir, vakit sayacındaki "Kıldım" düğmesiyle tek dokunuşta işaretlersiniz. Ayarlar'daki "Now Bar ve canlı sayaçlar" sayfasında her vakti, iftarı, sahuru, cumayı, nafileleri ve seriyi tek tek açabilir, geri sayımın "vakit girince" mi yoksa "son dakikalarda" mı başlayacağını seçebilirsiniz. Aynı anda yalnız bir sayaç öne çıkar; Wear OS saatiniz de aynı seçimi kullanır. Bu gösterimi telefonunuzun bildirim ayarlarındaki "Canlı güncellemeler" seçeneğiyle kapatabilirsiniz.`,
+            `Kalan süreyi bildirim panelini açmadan görebilirsiniz; bildirimde vaktin ne kadarının geçtiği bir çubukla gösterilir, vakit sayacındaki "Kıldım" düğmesiyle tek dokunuşta işaretlersiniz. Ayarlar'daki "Canlı sayaçlar" sayfasında her vakti, iftarı, sahuru, cumayı, nafileleri ve seriyi tek tek açabilir, geri sayımın "vakit girince" mi yoksa "son dakikalarda" mı başlayacağını seçebilirsiniz. Aynı anda yalnız bir sayaç öne çıkar; Wear OS saatiniz de aynı seçimi kullanır. Bu gösterimi telefonunuzun bildirim ayarlarındaki "Canlı güncellemeler" seçeneğiyle kapatabilirsiniz.`,
         ikon: 'stopwatch',
         hedefSayfa: 'NowBarAyarlari',
         ctaEtiketi: 'Seçimlerinizi yapın',
@@ -11112,28 +11066,6 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
             'Vakit sayacında tek dokunuşla "Kıldım"',
             'Beş vakit ayrı ayrı; cuma, nafileler ve seri için de sayaç',
             'Sayaç tam zamanında başlar; uygulamanın açık olması gerekmez',
-        ],
-    },
-    // Bildirim sınırı rehberi (#298).
-    {
-        id: 'bildirim-siniri-rehberi',
-        platformlar: ['android', 'ios'],
-        surum: '0.31.0',
-        tarih: '2026-10-13',
-        baslik: 'Bildirim Sınırı Rehberi',
-        aciklama:
-            'Telefonunuzun bekletebildiği bildirim sayısı sınırlıdır; uygulama sınıra yaklaştığınızda sizi önceden uyarır ve yer açmanın en kolay yollarını önerir.',
-        detayAciklama:
-            'iPhone aynı anda en fazla 64 bildirim bekletir, Android de uygulama başına sınırlı sayıda alarm tutar; fazlası hata vermeden sessizce düşer. Namaz Muhafızı ve Nafile Namazlar ekranlarının üstündeki kart, kurulu bütün hatırlatmalarınızı sayar. Sığmayacak bir hatırlatma eklemeye çalıştığınızda ekleme yapılmaz; nedenini ve yer açma yollarını görürsünüz. Her öneri gerçekten hesaplanır, tek dokunuşla uygulanır ve geri alınabilir.',
-        ikon: 'layer-group',
-        hedefSayfa: 'MuhafizAyarlari',
-        ctaEtiketi: 'Bildirimlerinizi görün',
-        kartGoster: false,
-        detaylar: [
-            'Kart sınıra yaklaşınca turuncu, aşınca kırmızı olur ve kaç bildirimin gelmeyeceğini söyler',
-            'Öneriler anlam kaybı en az olandan başlar: tekrarları seyrekleştirmek, nazik hatırlatmayı tek seferlik yapmak, iPhone’da nafileyi günü gününe kurmak',
-            'Sert ve acil tonlu hatırlatmalara hiç dokunulmaz',
-            'Android’de kart yalnız sınıra çok yaklaştığınızda görünür',
         ],
     },
     // Namaz Muhafızı: vakte özel adımlar + sesli okuma (0.24), adım aç/kapa (0.24), giriş
@@ -11149,11 +11081,11 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
         platformlar: ['android', 'ios'],
         surum: '0.31.0',
         tarih: '2026-10-13',
-        baslik: 'Her Vakte Kendi Hatırlatma Akışı',
+        baslik: 'Her vakte kendi hatırlatma akışı',
         aciklama:
-            'Namaz Muhafızı\'nda her vakit için 1 ile 6 arasında hatırlatma kurar; ne zaman başlayacağını, tonunu ve sesli okunup okunmayacağını vakit vakit seçersiniz.',
+            '"Vakit çıkmadan" sayfasında her vakit için 1 ile 6 arasında hatırlatma kurar; ne zaman başlayacağını, sertliğini ve sesli okunup okunmayacağını vakit vakit seçersiniz.',
         detayAciklama:
-            `Her vakit için "1. hatırlatma, 2. hatırlatma…" diye kendi akışınızı kurarsınız; numaralar zamana göre kendiliğinden sıralanır. Hatırlatmaların vaktin çıkışına doğru mu yoksa vakit girer girmez başlayıp çıkana kadar mı süreceğini seçersiniz; zaman şeridi bugünkü planı gösterir. Bir hatırlatmayı vaktin o günkü uzunluğu kadar erkene alabilirsiniz; çok uzun aralıklarda bildirim yağmuru olmasın diye tekrar sıklığı gerektiğinde seyreltilir ve bu adımın altında söylenir. Her hatırlatmada Nazik, Uyarı, Sert ya da Acil tonu ayrı seçersiniz; Acil ton yalnız vaktin son 15 dakikasında Rahatsız Etmeyin'i deler. İstemediğiniz adımı tek dokunuşla kapatırsınız; kapattığınız adım ayarlarını unutmaz. Hazır yoğunluklar (Hafif, Normal, Yoğun) gereksiz tekrarlar yerine son dakikalarda sesli okumayı kullanır; sesli okuma siz onaylamadan açılmaz. "Akışı önizle" ile o vakitte alacağınız tüm hatırlatmaları önceden görür ve dinlersiniz.`,
+            `Her vakit için "1. hatırlatma, 2. hatırlatma…" diye kendi akışınızı kurarsınız; numaralar zamana göre kendiliğinden sıralanır. Hatırlatmaların vaktin çıkışına doğru mu yoksa vakit girer girmez başlayıp çıkana kadar mı süreceğini seçersiniz; zaman şeridi bugünkü planı gösterir. Bir hatırlatmayı vaktin o günkü uzunluğu kadar erkene alabilirsiniz; çok uzun aralıklarda bildirim yağmuru olmasın diye tekrar sıklığı gerektiğinde seyreltilir ve bu adımın altında söylenir. Her hatırlatmada sertliği ayrı seçersiniz: Nazik, Uyarı, Sert ya da Acil. Acil yalnız vaktin son 15 dakikasında Rahatsız Etmeyin'i deler. İstemediğiniz adımı tek dokunuşla kapatırsınız; kapattığınız adım ayarlarını unutmaz. Hazır yoğunluklar (Hafif, Normal, Yoğun) gereksiz tekrarlar yerine son dakikalarda sesli okumayı kullanır; sesli okuma siz onaylamadan açılmaz. "Akışı önizle" ile o vakitte alacağınız tüm hatırlatmaları önceden görür ve dinlersiniz.`,
         ikon: 'shield-alt',
         hedefSayfa: 'MuhafizAyarlari',
         ctaEtiketi: 'Hatırlatmalarınızı düzenleyin',
@@ -11161,57 +11093,35 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
         detaylar: [
             'Vakit başına en fazla 6 hatırlatma; istemediğinizi silin ya da kapatın',
             'Vaktin çıkışına doğru ya da vakit girer girmez başlayan hatırlatma',
-            'Ton (Nazik, Uyarı, Sert, Acil) her hatırlatmada ayrı seçilir',
-            'Vaktin bitmesine çok varken sert ton bile "vakit çıkıyor" demez',
+            'Sertlik (Nazik, Uyarı, Sert, Acil) her hatırlatmada ayrı seçilir',
+            'Vaktin bitmesine çok varken sert hatırlatma bile "vakit çıkıyor" demez',
             'Bir vaktin ayarını tek dokunuşla diğer vakitlere kopyalayın',
             '"Akışı önizle" ile tüm hatırlatmaları önceden görün ve dinleyin',
         ],
     },
-    // Camideyim (#297) + harita ve güven puanı (Faz 2) — yalnız Android; kart iOS'ta da
-    // görüneceği için kapalı.
+    // Namazda sessiz: Camideyim (#297) + harita ve güven puanı (Faz 2) + Namaz modu —
+    // yalnız Android (iPhone'un yolu ayrı duyuru: 'ios-namazda-sessiz-odak'); kart kapalı.
     {
         id: 'camideyim',
-        oncekiIdler: ['camideyim-harita'],
+        oncekiIdler: ['camideyim-harita', 'namaz-modu'],
         platformlar: ['android'],
         surum: '0.31.0',
         tarih: '2026-10-13',
-        baslik: 'Camideyim: Camiye Girince Telefonunuz Anlar',
+        baslik: 'Namazda telefonunuz kendiliğinden sessize geçer',
         aciklama:
-            'Hangi camiye giderseniz gidin, vakit yakınında birkaç dakika kaldığınızda Namaz modu kendiliğinden açılır; emin olunamayan durumlarda önce size sorulur.',
+            'Camiye girdiğinizde, cuma hutbesinde ya da isterseniz her vakit girince telefonunuzda "Namaz" modu açılır; emin olunamayan durumlarda önce size sorulur.',
         detayAciklama:
-            `Tek bir konum seçmeniz gerekmez: telefonunuz yakınınızdaki camileri izler ve ezan vaktine yakınlığı, cuma namazını, caminin binası içinde olup olmadığınızı ve hızınızı birlikte değerlendirir. Güven yüksekse Namaz modu kendiliğinden açılır; trafikte caminin önünde beklemek gibi sınırda durumlarda sessiz bir bildirimle "Camide misiniz?" diye sorulur, önünden geçerken ya da vakit dışında uğradığınızda hiçbir şey olmaz. Camideyken hatırlatmalarınız iptal edilmez, sessiz gelir; çıkınca "Kıldınız mı?" diye sorulur. Haritada camileri ve algılama alanlarını görür, bir camiye dokunarak alanı daraltabilir, favorilere ekleyebilir ya da "Cami değil" diye işaretleyebilirsiniz; iş yerinizdeki mescidi kendiniz ekleyebilirsiniz. Konumunuz telefonunuzdan çıkmaz.`,
+            `Telefonunuz yakınınızdaki camileri izler; ezan vaktine yakınlığı, caminin içinde olup olmadığınızı ve hızınızı birlikte değerlendirir. Önünden geçerken ya da vakit dışında uğradığınızda hiçbir şey olmaz. Aramaların ve bildirimlerin namazda ne yapacağını telefonunuzun kendi ayarlarında siz seçersiniz. "Kıldım" dediğinizde mod kapanır; elle kapatırsanız o vakit için yeniden açılmaz. Haritada camileri görür, algılama alanını daraltabilir, iş yerinizdeki mescidi kendiniz ekleyebilirsiniz. Konumunuz telefonunuzdan çıkmaz.`,
         ikon: 'mosque',
         hedefSayfa: 'CamideyimAyarlari',
-        ctaEtiketi: 'Camideyim ayarını açın',
+        ctaEtiketi: 'Namazda sessiz ayarını açın',
         kartGoster: false,
         detaylar: [
-            'Türkiye\'deki camiler uygulamanın içinde (OpenStreetMap verisi)',
+            'Camide, cuma hutbesinde ve isterseniz her vakit girince açılır',
             'Akıllı, otomatik ya da sorarak açılış; yakındaki tüm camiler ya da yalnız seçtikleriniz',
             'Haritada alanı 10–150 m arasında ayarlama, iğne koyarak yer ekleme',
-            'Camideyken hatırlatmalar sessiz gelir, sesli okuma konuşmaz',
-            '"Son algılamalar" ile neden algılandığını görebilirsiniz',
+            'Hatırlatmalar iptal edilmez, sessiz gelir; sesli okuma konuşmaz',
             'Harita: © OpenStreetMap katkıcıları, OpenFreeMap',
-        ],
-    },
-    {
-        id: 'namaz-modu',
-        platformlar: ['android'],
-        surum: '0.31.0',
-        tarih: '2026-10-13',
-        baslik: 'Telefonunuza "Namaz" Modu',
-        aciklama:
-            'Telefonunuzun Rahatsız Etmeyin/mod ayarlarına "Namaz" eklenir; cuma hutbesinde, vakit girince ya da camideyken kendiliğinden açılır.',
-        detayAciklama:
-            'Aramaların, bildirimlerin ve ekranın namazda ne yapacağını telefonunuzun kendi ayarlarında siz seçersiniz; Namaz Akışı yalnız ne zaman açılacağını söyler. "Kıldım" dediğinizde mod kapanır. Modu elle kapatırsanız o vakit için yeniden açılmaz.',
-        ikon: 'moon',
-        hedefSayfa: 'NamazModuAyarlari',
-        ctaEtiketi: 'Namaz modunu açın',
-        kartGoster: false,
-        detaylar: [
-            'Cuma hutbesinde kendiliğinden açılır',
-            'İsterseniz her vakit girince birkaç dakika',
-            '"Kıldım" deyince kapanır',
-            'Hatırlatmalarınız iptal edilmez',
         ],
     },
     // Bilinçli olarak NÖTR ve kartsız (#272): özel gün etiketi açıklanmaz,
@@ -11221,7 +11131,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
         platformlar: ['android', 'ios'],
         surum: '0.31.0',
         tarih: '2026-10-13',
-        baslik: 'Özel Günlerde Hatırlatmalar Durur',
+        baslik: 'Özel günlerde hatırlatmalar durur',
         aciklama:
             'Özel gün modu açıkken seçtiğiniz tarihler boyunca namaz hatırlatmaları da durur; tarihler bitince kendiliğinden geri gelir.',
         detayAciklama:
@@ -11258,22 +11168,22 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
         ],
     },
     // iPad desteği (Apple eşitliği): Android tablet düzeninin (#283) iPad ikizi. Postür ve
-    // kapak ekranı cümleleri yok; iPad'de uygulama yalnız dikey ve tam ekran açılır.
+    // kapak ekranı cümleleri yok; iPad'de uygulama dikey, yatay ve Split View'da çalışır.
     {
         id: 'ipad-duzeni',
         platformlar: ['ios'],
         surum: '0.57.0',
         tarih: '2026-10-20',
-        baslik: "iPad'de Geniş Düzen",
+        baslik: "iPad'de geniş düzen",
         aciklama:
-            "Namaz Akışı artık iPad'de ekranın tamamını kullanır: solda vakit kartı ve geri sayım, sağda günlük akış.",
+            "Namaz Akışı iPad'de ekranın tamamını kullanır: solda vakit kartı ve geri sayım, sağda günlük akış.",
         detayAciklama:
             "iPad'de ana ekran iki sütunda açılır; şu anki vakti ve günün tüm vakitlerini aynı anda görürsünüz. Ayar ekranları ortada okunaklı bir genişlikte durur. Kayıtlarınız ve ayarlarınız iPhone'dakiyle aynı şekilde çalışır.",
         ikon: 'tablet-alt',
         detaylar: [
             'Solda vakit kartı ve geri sayım, sağda günlük akış',
             'Ayar ekranları ortada okunaklı genişlikte',
-            'Uygulama dikey ve tam ekran açılır',
+            'Yatay tuttuğunuzda vakit kartı, günlük akış ve "Bu hafta" yan yana durur',
         ],
         yetenek: 'ipad',
     },
@@ -11285,7 +11195,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
         platformlar: ['android'],
         surum: '0.31.0',
         tarih: '2026-10-13',
-        baslik: 'Katlanabilir ve Tablet Ekranlara Uygun Düzen',
+        baslik: 'Katlanabilir ve tablet ekranlara uygun düzen',
         aciklama:
             'Tabletlerde ve katlanabilir telefonların iç ekranında ana ekran iki sütunda açılır; yarı açık katlanabilir telefonda üst yarıda büyük bir geri sayım görürsünüz.',
         detayAciklama:
@@ -11295,6 +11205,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
             'Geniş ekranda solda vakit kartı, sağda günlük akış',
             'Tablette ve katlanabilir iç ekranda yatay kullanım',
             'Yarı açık katlanabilirde üstte büyük geri sayım, altta günlük akış',
+            'Tablet yatayken Görünüm > Ev ekranı ile büyük bir vakit panosu açabilirsiniz',
             'Galaxy Z Flip kapak ekranı için widget',
             'Telefon ekranında düzen aynı kalır',
         ],
@@ -11306,7 +11217,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
         platformlar: ['android'],
         surum: '0.31.0',
         tarih: '2026-10-13',
-        baslik: 'Widget ve Tek Dokunuşla "Kıldım"',
+        baslik: 'Widget ve tek dokunuşla "Kıldım"',
         aciklama:
             'Ana ekran widget\'ından, hızlı ayarlar kutusundan ya da uygulama kısayolundan, uygulamayı açmadan vakti görüp "Kıldım" diyebilirsiniz.',
         detayAciklama:
@@ -11326,7 +11237,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
         platformlar: ['android'],
         surum: '0.30.0',
         tarih: '2026-09-29',
-        baslik: 'Konumunuz Değişince Haber Veriyoruz',
+        baslik: 'Konumunuz değişince haber veriyoruz',
         aciklama:
             'Başka bir ilçeye ya da şehre geçtiğinizde uygulama vakitleri kendiliğinden günceller ve bunu sessiz bir bildirimle size söyler.',
         detayAciklama:
@@ -11347,7 +11258,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
         platformlar: ['android', 'ios'],
         surum: '0.29.0',
         tarih: '2026-09-29',
-        baslik: 'Vakit Saatleri Ana Ekranda',
+        baslik: 'Vakit saatleri ana ekranda',
         aciklama:
             'Günlük Akış her vaktin giriş saatini gösterir ve kıldığınız namazları yeşil bir zincirle birbirine bağlar.',
         detayAciklama:
@@ -11366,7 +11277,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
         platformlar: ['android'],
         surum: '0.25.0',
         tarih: '2026-08-28',
-        baslik: 'Serinizi Kurtaracak Geri Sayım',
+        baslik: 'Serinizi kurtaracak geri sayım',
         aciklama:
             'Gün bitmeden namazlarınız eksikse, kalan süreyi bildirim gölgeliğinde büyük bir geri sayımla görürsünüz.',
         detayAciklama:
@@ -11382,37 +11293,12 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
             'Gün sonu hatırlatması kapalıysa çıkmaz',
         ],
     },
-    // Hatırlatma sesi seçimi (0.24) + titreşim (0.25) — yalnız Android (sistem ses seçicisi ve titreşim;
-    // seçimi yok; platform yeteneği kuralı).
-    {
-        id: 'muhafiz-bildirim-sesi-secimi',
-        oncekiIdler: ['muhafiz-titresim-kanali'],
-        platformlar: ['android'],
-        surum: '0.25.0',
-        tarih: '2026-08-28',
-        baslik: 'Hatırlatma Sesini ve Titreşimi Siz Seçin',
-        aciklama:
-            'Her hatırlatma adımı için telefonunuzdaki seslerden birini ya da kendi müziğinizi seçebilir, titreşimi ayrıca açabilirsiniz.',
-        detayAciklama:
-            'Bir adımın ayarlarında bildirim sesi satırına dokunduğunuzda telefonunuzun ses seçicisi açılır; sistem seslerinden birini ya da cihazınıza eklediğiniz bir müziği seçersiniz. Sesi kaydetmeden önce dinleyebilir, dilediğinizde tek dokunuşla uygulama sesine dönebilirsiniz. Seçim adım adım yapılır: nazik hatırlatma için sakin bir ses, son dakikalar için dikkat çekici bir ses kullanabilirsiniz. Titreşim bildirimden ve sesli okumadan bağımsızdır; açtığınız adım belirgin bir desenle, uygulama açıkken de titrer. Hazır yoğunluklardan birine geçseniz bile seçtiğiniz sesler korunur.',
-        ikon: 'music',
-        hedefSayfa: 'MuhafizAyarlari',
-        ctaEtiketi: 'Sesinizi seçin',
-        kartGoster: true,
-        detaylar: [
-            'Telefonunuzun seslerinden seçin ya da kendi müziğinizi kullanın',
-            'Her hatırlatma adımı için ayrı ses ve titreşim',
-            'Seçmeden önce dinleyin; dilediğinizde uygulama sesine geri dönün',
-            'Hazır yoğunluğa geçseniz de seçtiğiniz sesler korunur',
-            'Yeni bir izin istenmez',
-        ],
-    },
     {
         id: 'konumu-tek-dokunusla-yenile',
         platformlar: ['android', 'ios'],
         surum: '0.25.0',
         tarih: '2026-08-27',
-        baslik: 'Konumunuzu Tek Dokunuşla Yenileyin',
+        baslik: 'Konumunuzu tek dokunuşla yenileyin',
         aciklama:
             'Otomatik konum kullanıyorsanız ana ekrandaki konum rozetine dokunarak vakitleri anında güncel konumunuza göre hesaplatabilirsiniz.',
         detayAciklama:
@@ -11433,7 +11319,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
         platformlar: ['android', 'ios'],
         surum: '0.25.0',
         tarih: '2026-08-27',
-        baslik: 'Serinizi 2 Günde Kurtarın',
+        baslik: 'Serinizi 2 günde kurtarın',
         aciklama:
             'Uzun bir seriyi bir gün kaçırdığınızda serinizi geri almak için 2 gün tam kılmanız yeterli.',
         detayAciklama:
@@ -11451,7 +11337,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
         platformlar: ['android', 'ios'],
         surum: '0.24.0',
         tarih: '2026-06-14',
-        baslik: 'Yedekleme & Aktarım',
+        baslik: 'Yedekleme ve aktarım',
         aciklama:
             'Verilerinizi tek bir dosyaya yedekleyin ve dilediğiniz zaman geri yükleyin.',
         detayAciklama:
@@ -11471,7 +11357,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
         platformlar: ['android', 'ios'],
         surum: '0.22.0',
         tarih: '2026-06-05',
-        baslik: 'Namaz Vakitleri Takviminizde',
+        baslik: 'Namaz vakitleri takviminizde',
         aciklama:
             'Seçtiğiniz namaz vakitlerini telefonunuzun takvimine otomatik etkinlik olarak ekleyebilirsiniz. Böylece günlük planınızı vakitlere göre rahatça yaparsınız.',
         detayAciklama:

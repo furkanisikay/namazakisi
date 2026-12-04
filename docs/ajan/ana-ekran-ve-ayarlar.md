@@ -42,6 +42,7 @@ Katmanlar: `screens/AnaSayfa.tsx` → `components/home/*` (`GunSayfasiDuzeni`, `
 
 - **Kerahat (mekruh) vakti UYARIR, ENGELLEMEZ: uyarı bandı + işaretlemeden önce `KerahatOnayModal`, onayla işaretle.** `mekruhBilgi.mekruhMu` ile `kilitli=true` yapmak düğmeyi `disabled` edip kılınan namazın işaretlenmesini engelliyordu (#82). `AnaSayfa.namazToggle` modalı yalnız `tamamlandi && mekruhBilgi.mekruhMu && mevcutTarih===aktifGun` iken açar (geçmiş gün ve geri alma doğrudan geçer).
 - **`vakitBilgisi.vakit==='gunes'` kilidi kerahat DEĞİLDİR ("Öğle vakti henüz girmedi"), KORUNMALI.**
+- **Vakit kartının aralığı servisin çıkış anından yazılır (`core/anaEkran/vakitAraligi.ts`), listedeki "sonraki namaz"dan DEĞİL:** günlük listede güneş satırı yok, sabahın çıkışı öğle girişi görünüyordu (kullanıcı şikâyeti 2026-12-02). Nöbetçi: `vakitAraligi.test.ts`.
 
 ## Sade görünüm (issue #295)
 
