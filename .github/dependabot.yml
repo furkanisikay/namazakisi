@@ -24,6 +24,16 @@ updates:
     commit-message:
       prefix: "chore(deps)"
     open-pull-requests-limit: 5
+    # Tek haftalık PR: master'a her birleştirme mağaza sürümü keser ve sürüm commit'i
+    # lockfile'ı değiştirip açık PR'ları çakıştırır; 6 ayrı PR = 6 sürüm + 6 rebase.
+    groups:
+      npm-yama-ve-minor:
+        applies-to: version-updates
+        patterns:
+          - "*"
+        update-types:
+          - "minor"
+          - "patch"
     # Major sürümler kırıcı olabilir; bilinçli yükseltme için ayrı tutulur
     ignore:
       - dependency-name: "*"
