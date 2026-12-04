@@ -4,7 +4,25 @@
 # "Bu ay"; aylik kilma orani ayni aya gecer). Kayit hareketin kanitidir.
 appId: com.furkanisikay.namazakisi
 ---
-- runFlow: _acilis.yaml
+# Ortak acilis yerine: gecmis tohumundaki ek kayitlar puani yukseltir, ana ekran capasindan
+# ONCE "Yeni seviyeniz" kutlamasi acilir (capayi ortuyor).
+- launchApp:
+    stopApp: true
+- extendedWaitUntil:
+    visible:
+      id: "kutlama-devam"
+    timeout: 90000
+    optional: true
+- repeat:
+    while:
+      visible:
+        id: "kutlama-devam"
+    commands:
+      - tapOn:
+          id: "kutlama-devam"
+- extendedWaitUntil:
+    visible: "(İlerleme|Progress)"
+    timeout: 60000
 - startRecording: ozk/ilerleme-gecmis-ay
 - tapOn: "(İlerleme|Progress)"
 # Yuklenirken kaydirma (acilis koreografisi surerken).
