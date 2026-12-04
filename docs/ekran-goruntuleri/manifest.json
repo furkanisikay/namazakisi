@@ -2,7 +2,7 @@
   "aciklama": "Otomatik uretilir (scripts/belge-gorselleri.js). Elle duzenlemeyin.",
   "magaza": {
     "appStore": {
-      "surum": "0.70.1"
+      "surum": "0.72.1"
     },
     "googlePlay": {
       "uretim": "0.72.1",
@@ -51,43 +51,43 @@
       "ogeler": [
         {
           "dosya": "01-muhafiz.webp",
-          "kimlik": "360:/image/thumb/PurpleSource221/v4/d2/45/8a/d2458a90-b794-75d7-16d3-eaffefc4750e/01-muhafiz.png"
+          "kimlik": "360:/image/thumb/PurpleSource211/v4/a8/a2/ac/a8a2ac30-b997-e2eb-1042-8516fce0c7e7/01-muhafiz.png"
         },
         {
           "dosya": "02-sabah.webp",
-          "kimlik": "360:/image/thumb/PurpleSource221/v4/79/38/27/79382794-636a-72b1-fa99-5f8856721982/02-sabah.png"
+          "kimlik": "360:/image/thumb/PurpleSource221/v4/f8/50/43/f850436a-9294-dcf5-df29-29c5792fdc67/02-sabah.png"
         },
         {
           "dosya": "03-takvim.webp",
-          "kimlik": "360:/image/thumb/PurpleSource211/v4/24/8e/7a/248e7ae5-69a9-54ca-e13e-ac969f162d8b/03-takvim.png"
+          "kimlik": "360:/image/thumb/PurpleSource221/v4/93/c5/4f/93c54fb0-9cdb-df7f-1469-f8b5b0a934f1/03-takvim.png"
         },
         {
           "dosya": "04-camide.webp",
-          "kimlik": "360:/image/thumb/PurpleSource211/v4/79/cd/1b/79cd1b11-1d1f-6464-2aa9-e136992493ea/04-camide.png"
+          "kimlik": "360:/image/thumb/PurpleSource211/v4/71/ae/18/71ae1834-eebf-1b29-8bad-758a3d334cd9/04-camide.png"
         },
         {
           "dosya": "05-saat.webp",
-          "kimlik": "360:/image/thumb/PurpleSource211/v4/c5/96/70/c596700a-9f45-897b-e423-12a631682b04/05-saat.png"
+          "kimlik": "360:/image/thumb/PurpleSource211/v4/26/b3/80/26b38089-60f9-27b0-43c1-fde3ddabc8de/05-saat.png"
         },
         {
           "dosya": "06-bilek.webp",
-          "kimlik": "360:/image/thumb/PurpleSource221/v4/b0/60/4d/b0604dc0-4fc6-b5be-6abc-195af509cab2/06-bilek.png"
+          "kimlik": "360:/image/thumb/PurpleSource221/v4/a5/b7/26/a5b726ea-0ff9-99de-8acd-f1fd0e0a20c3/06-bilek.png"
         },
         {
           "dosya": "07-kible.webp",
-          "kimlik": "360:/image/thumb/PurpleSource221/v4/d7/58/c4/d758c4a3-7a42-7c9c-18e0-362f4b356b8e/07-kible.png"
+          "kimlik": "360:/image/thumb/PurpleSource211/v4/c5/ce/47/c5ce47f4-82b7-0d38-ed06-b46d44ce7871/07-kible.png"
         },
         {
           "dosya": "08-kaza.webp",
-          "kimlik": "360:/image/thumb/PurpleSource211/v4/05/8c/df/058cdf9f-a587-9c02-39e5-80d288652f97/08-kaza.png"
+          "kimlik": "360:/image/thumb/PurpleSource211/v4/46/23/25/46232592-7ca3-6e6e-cfdb-0c419371db65/08-kaza.png"
         },
         {
           "dosya": "09-cihazlar.webp",
-          "kimlik": "360:/image/thumb/PurpleSource221/v4/3f/30/a2/3f30a2a7-9aa7-b8e9-a2f0-cecd9132bef0/09-cihazlar.png"
+          "kimlik": "360:/image/thumb/PurpleSource211/v4/a0/af/e9/a0afe900-3f05-87c4-7228-cce70382f57c/09-cihazlar.png"
         },
         {
           "dosya": "10-gizlilik.webp",
-          "kimlik": "360:/image/thumb/PurpleSource221/v4/3c/ab/aa/3cabaaad-364b-c4d6-af7e-461ec156332e/10-gizlilik.png"
+          "kimlik": "360:/image/thumb/PurpleSource221/v4/cc/4a/a9/cc4aa92d-18ba-036e-ce04-f455f09a3706/10-gizlilik.png"
         }
       ]
     },
