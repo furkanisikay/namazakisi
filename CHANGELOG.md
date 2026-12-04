@@ -5,6 +5,17 @@ Bu dosyada projenin tüm önemli değişiklikleri belgelenmiştir.
 Format [Keep a Changelog](https://keepachangelog.com/tr/1.0.0/) standardına dayanmaktadır.
 [Semantik Sürümleme](https://semver.org/lang/tr/) kullanılmaktadır.
 
+## [0.73.0] - 2026-12-04
+
+### Eklendi
+- [ana-ekran] ileriki 30 günün vakitleri görülebilir (#413)
+
+## [0.72.2] - 2026-12-04
+
+### Düzeltildi
+- [ana-ekran] sabahın çıkışı güneşin doğuşu; Neler Yeni duyuruları sadeleşti (#412)
+- [app-store] App Store kaydı 39 dilde, alt başlıklardan fiyat sözü kaldırıldı; iOS derleme adı düzeltildi (#411)
+
 ## [0.72.1] - 2026-11-24
 
 ### Düzeltildi
