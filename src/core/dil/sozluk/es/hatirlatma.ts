@@ -138,7 +138,7 @@ export const hatirlatma: Sozluk['hatirlatma'] = {
     muhasebeBaslik: 'Balance del día',
     muhasebeAciklama: 'Muestra los rezos sin marcar; si solo falta uno, puede marcarlo o añadirlo a qada desde la notificación.',
     sesliAltBaslik: 'Lectura en voz alta del recordatorio antes de dormir',
-    not: 'El primer recordatorio llega {dk} min antes de acostarse; las repeticiones llevan el mismo contenido. La hora de Isha es larga; el aviso «la hora termina» del Guardián llega de madrugada, y este recordatorio llega antes de dormirse. No se envía en los días de impedimento.',
+    not: 'El primer recordatorio llega {dk} min antes de acostarse; las repeticiones llevan el mismo contenido. No se envía en los días de impedimento.',
   },
   pencere: {
     seviye: { nazik: 'Recordatorio suave', uyari: 'Aviso', sert: 'Aviso firme', acil: 'Urgente' },

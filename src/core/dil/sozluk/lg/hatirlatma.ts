@@ -114,7 +114,7 @@ export const hatirlatma: Sozluk['hatirlatma'] = {
     muhasebeBaslik: 'Okwekebera ku nkomerero y’olunaku',
     muhasebeAciklama: 'Eraga esswala ezitateereddwako kabonero; bw’eba emu yokka ebula, osobola okugiteekako akabonero oba okugigatta ku Qadha okuva mu bubaka.',
     sesliAltBaslik: 'Okusoma mu ddoboozi okw’ekijjukizo eky’okwebaka',
-    not: 'Ekijjukizo ekisooka kituuka eddakiika {dk} nga tonnatuuka ku ssaawa y’okwebaka; okuddiŋŋana kulina ebiri mu kyo bye bimu. Ekiseera kya Ishai kiwanvu; okulabula kw’Omukuumi “ekiseera kiggwaako” kujja kumpi n’enkya, n’olwekyo ekijjukizo kino kituuka nga tonnebaka. Tekisindikibwa mu nnaku ez’ensonga.',
+    not: 'Ekijjukizo ekisooka kituuka eddakiika {dk} nga tonnatuuka ku ssaawa y’okwebaka; okuddiŋŋana kulina ebiri mu kyo bye bimu. Tekisindikibwa mu nnaku ez’ensonga.',
   },
   pencere: {
     seviye: { nazik: 'Ekijjukizo kya mpola', uyari: 'Okulabula', sert: 'Okulabula okukakali', acil: 'Kya mangu' },

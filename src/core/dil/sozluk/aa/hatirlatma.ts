@@ -115,7 +115,7 @@ export const hatirlatma: Sozluk['hatirlatma'] = {
     muhasebeBaslik: 'Ayroh ellecabo ubla',
     muhasebeAciklama: 'Calaamisime wee salat ubulsa; inki sa raqtek, warsak calaamisaanam hinnay qadaal ossaanam duddan.',
     sesliAltBaslik: 'Xiinam dumak kassisiyyah afak kawsiyya',
-    not: 'Naharsi kassisiyya xiino waktik {dk} daq dumak yamaate; qagissa inki maxco luk yamaate. Qisha wakti xeer le; Dacrisiyyah “wakti duddumta” kassisiyya saakuh xayyo yamaate, toh sabbatah ama kassisiyya xiinam dumak yamaate. Xiqitta le ayyaamal ma rubimta.',
+    not: 'Naharsi kassisiyya xiino waktik {dk} daq dumak yamaate; qagissa inki maxco luk yamaate. Xiqitta le ayyaamal ma rubimta.',
   },
   pencere: {
     seviye: { nazik: 'Nagay kassisiyya', uyari: 'Digaala', sert: 'Gibdi digaala', acil: 'Sissik le' },

@@ -114,7 +114,7 @@ export const hatirlatma: Sozluk['hatirlatma'] = {
     muhasebeBaslik: 'Mapitio ya mwisho wa siku',
     muhasebeAciklama: 'Huonyesha Swala zisizowekwa alama; ikiwa imekosekana moja tu, unaweza kuiwekea alama au kuiongeza kwenye Qadha kutoka kwenye arifa.',
     sesliAltBaslik: 'Kusoma kwa sauti kwa kikumbusho cha kabla ya kulala',
-    not: 'Kikumbusho cha kwanza kinafika dakika {dk} kabla ya wakati wa kulala; marudio yana maudhui yale yale. Wakati wa Isha ni mrefu; tahadhari ya Mlinzi ya “wakati unaisha” inakuja karibu na asubuhi, kwa hivyo kikumbusho hiki kinafika kabla hujalala. Hakitumwi wakati wa siku za udhuru.',
+    not: 'Kikumbusho cha kwanza kinafika dakika {dk} kabla ya wakati wa kulala; marudio yana maudhui yale yale. Hakitumwi wakati wa siku za udhuru.',
   },
   pencere: {
     seviye: { nazik: 'Kikumbusho cha upole', uyari: 'Onyo', sert: 'Onyo kali', acil: 'Haraka' },

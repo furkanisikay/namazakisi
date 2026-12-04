@@ -115,7 +115,7 @@ export const hatirlatma: Sozluk['hatirlatma'] = {
     muhasebeBaslik: 'Da awieɛ nhwɛmu',
     muhasebeAciklama: 'Ɛkyerɛ Nyamefrɛ a wɔnkyerɛɛ; sɛ baako pɛ na aka a, wobɛtumi akyerɛ anaa de aka Qada ho firi amaneɛbɔ no mu.',
     sesliAltBaslik: 'Nne kenkan ma nna berɛ nkaeɛ',
-    not: 'Nkaeɛ a edi kan ba sima {dk} ansa na nna berɛ adu; deɛ ɛsan ba no kura nsɛm koro no ara. Isha berɛ ware; Wɛmfoɔ no "berɛ reba awieɛ" kɔkɔbɔ ba bɛn anɔpa, enti nkaeɛ yi ba ansa na nna afa wo. Wɔmmena wɔ nna a wowɔ kwan mu.',
+    not: 'Nkaeɛ a edi kan ba sima {dk} ansa na nna berɛ adu; deɛ ɛsan ba no kura nsɛm koro no ara. Wɔmmena wɔ nna a wowɔ kwan mu.',
   },
   pencere: {
     seviye: { nazik: 'Nkaeɛ brɛoo', uyari: 'Kɔkɔbɔ', sert: 'Kɔkɔbɔ a emu yɛ den', acil: 'Ntɛmntɛm' },

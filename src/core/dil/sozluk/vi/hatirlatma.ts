@@ -114,7 +114,7 @@ export const hatirlatma: Sozluk['hatirlatma'] = {
     muhasebeBaslik: 'Xem lại cuối ngày',
     muhasebeAciklama: 'Hiển thị các Salah chưa đánh dấu; nếu chỉ thiếu một, bạn có thể đánh dấu hoặc thêm vào Salah bù từ thông báo.',
     sesliAltBaslik: 'Đọc to cho lời nhắc trước khi ngủ',
-    not: 'Lời nhắc đầu tiên đến {dk} phút trước giờ ngủ; các lần lặp lại có cùng nội dung. Giờ ‘Isha’ kéo dài; cảnh báo “sắp hết giờ” của Bảo vệ Salah đến gần sáng, nên lời nhắc này đến trước khi bạn ngủ. Không gửi trong những ngày được miễn.',
+    not: 'Lời nhắc đầu tiên đến {dk} phút trước giờ ngủ; các lần lặp lại có cùng nội dung. Không gửi trong những ngày được miễn.',
   },
   pencere: {
     seviye: { nazik: 'Lời nhắc nhẹ nhàng', uyari: 'Cảnh báo', sert: 'Cảnh báo nghiêm khắc', acil: 'Khẩn cấp' },

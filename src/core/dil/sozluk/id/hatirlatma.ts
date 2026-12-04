@@ -114,7 +114,7 @@ export const hatirlatma: Sozluk['hatirlatma'] = {
     muhasebeBaslik: 'Muhasabah akhir hari',
     muhasebeAciklama: 'Menampilkan waktu salat yang belum ditandai; jika hanya satu, Anda dapat menandainya dari notifikasi atau menambahkannya ke qada.',
     sesliAltBaslik: 'Pembacaan suara pada pengingat sebelum tidur',
-    not: 'Pengingat pertama datang {dk} mnt sebelum tidur; pengulangan membawa isi yang sama. Waktu Isya panjang; peringatan "waktu hampir habis" dari Penjaga Salat baru datang menjelang pagi, sedangkan pengingat ini datang sebelum Anda terlelap. Tidak dikirim selama rentang hari khusus.',
+    not: 'Pengingat pertama datang {dk} mnt sebelum tidur; pengulangan membawa isi yang sama. Tidak dikirim selama rentang hari khusus.',
   },
   pencere: {
     seviye: { nazik: 'Pengingat lembut', uyari: 'Peringatan', sert: 'Peringatan tegas', acil: 'Mendesak' },

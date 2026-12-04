@@ -120,7 +120,7 @@ export const hatirlatma = {
     muhasebeBaslik: 'Gün sonu muhasebesi',
     muhasebeAciklama: 'İşaretlenmemiş vakitleri gösterir; tek eksik varsa bildirimden işaretleyebilir ya da kazaya ekleyebilirsiniz.',
     sesliAltBaslik: 'Yatış hatırlatmasında sesli okuma',
-    not: 'İlk hatırlatma yatıştan {dk} dk önce gelir; tekrarlar aynı içeriği taşır. Yatsı vakti uzundur; muhafızın “vakit çıkıyor” uyarısı sabaha kalır, bu hatırlatma uykuya dalmadan önce gelir. Özel gün aralığında gönderilmez.',
+    not: 'İlk hatırlatma yatıştan {dk} dk önce gelir; tekrarlar aynı içeriği taşır. Özel gün aralığında gönderilmez.',
   },
   /** Ortak hatırlatma penceresi (adım listesi, adım ayrıntısı) — `components/hatirlatma/pencereTanimi`. */
   pencere: {

@@ -115,7 +115,7 @@ export const hatirlatma: Sozluk['hatirlatma'] = {
     muhasebeBaslik: 'Pagsusuri sa katapusan ng araw',
     muhasebeAciklama: 'Ipinapakita ang mga dasal na walang marka; kung isa lang ang kulang, mamarkahan ninyo ito o maidaragdag sa qada mula sa notification.',
     sesliAltBaslik: 'Pagbasa nang malakas para sa paalala bago matulog',
-    not: 'Darating ang unang paalala {dk} min bago ang oras ng pagtulog; pareho ang laman ng mga pag-uulit. Mahaba ang oras ng Isha; dumarating ang alerto ng Tagabantay na "matatapos ang oras" malapit sa umaga, kaya dumarating ang paalalang ito bago kayo makatulog. Hindi ito ipinapadala sa mga araw na may dahilan.',
+    not: 'Darating ang unang paalala {dk} min bago ang oras ng pagtulog; pareho ang laman ng mga pag-uulit. Hindi ito ipinapadala sa mga araw na may dahilan.',
   },
   pencere: {
     seviye: { nazik: 'Mahinahong paalala', uyari: 'Babala', sert: 'Mahigpit na babala', acil: 'Agaran' },

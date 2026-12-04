@@ -114,7 +114,7 @@ export const hatirlatma: Sozluk['hatirlatma'] = {
     muhasebeBaslik: 'Gün ahyry gözden geçirmesi',
     muhasebeAciklama: 'Bellenmedik namazlary görkezýär; diňe biri galan bolsa, ony habarnamadan belläp ýa-da kaza goşup bilersiňiz.',
     sesliAltBaslik: 'Ýatmazdan öň ýatlatma üçin sesli okamak',
-    not: 'Ilkinji ýatlatma ýatmak wagtyndan {dk} min öň gelýär; gaýtalamalar şol bir mazmuny göterýär. Ýassy wagty uzyn; Goragçynyň “wagt çykýar” duýduryşy ertire ýakyn gelýär, şonuň üçin bu ýatlatma uka gitmezden öň gelýär. Ötünçli günlerde iberilmeýär.',
+    not: 'Ilkinji ýatlatma ýatmak wagtyndan {dk} min öň gelýär; gaýtalamalar şol bir mazmuny göterýär. Ötünçli günlerde iberilmeýär.',
   },
   pencere: {
     seviye: { nazik: 'Mylaýym ýatlatma', uyari: 'Duýduryş', sert: 'Berk duýduryş', acil: 'Gyssagly' },

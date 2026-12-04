@@ -115,7 +115,7 @@ export const hatirlatma: Sozluk['hatirlatma'] = {
     muhasebeBaslik: 'Ƴeewndo gasgol ñalawma',
     muhasebeAciklama: 'Hino holla juulɗe ɗe maandinaaka; so gooto tan ŋakkii, hiɗon mbaawi maandinde ndee walla ɓeydude ndee e qadaa iwrude e tintinal.',
     sesliAltBaslik: 'Janngugol e hito ngam siftinoore ɗaanaade',
-    not: 'Siftinoore arannde hino ara {dk} hj adii waqutu ɗaanaade; ruttinooje ɗin hino jogii ko woni e mum gootum. Waqutu geeƴe ko juutuɗo; jeertinol "waqutu hino gasa" Ndeenoowo oo hino ara ɓadii bimmbi, ɗum noon ndee siftinoore hino ara adii nde ɗaanoton. Neldetaake e ñalɗe caɗeele.',
+    not: 'Siftinoore arannde hino ara {dk} hj adii waqutu ɗaanaade; ruttinooje ɗin hino jogii ko woni e mum gootum. Neldetaake e ñalɗe caɗeele.',
   },
   pencere: {
     seviye: { nazik: 'Siftinoore newnde', uyari: 'Jeertinol', sert: 'Jeertinol tiiɗngol', acil: 'Teeŋtungal' },

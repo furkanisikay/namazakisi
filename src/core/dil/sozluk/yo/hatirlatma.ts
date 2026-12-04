@@ -114,7 +114,7 @@ export const hatirlatma: Sozluk['hatirlatma'] = {
     muhasebeBaslik: 'Àyẹ̀wò òpin ọjọ́',
     muhasebeAciklama: 'Ó ń fi àwọn ìrun tí a kò sàmì sí hàn; tí ọ̀kan ṣoṣo bá kù, ẹ lè sàmì sí i tàbí kí ẹ fi kún Ƙaḍā’ láti inú ìfitónilétí.',
     sesliAltBaslik: 'Kíkà sókè fún ìránnilétí àkókò oorun',
-    not: 'Ìránnilétí àkọ́kọ́ ń dé ní ìṣẹ́jú {dk} ṣáájú àkókò oorun; àwọn àtúnsọ ní ohun kan náà. Àkókò ‘Iṣā’ gùn; ìkìlọ̀ “àkókò ń parí” ti Olùṣọ́ Ìrun ń dé nítòsí àárọ̀, nítorí náà ìránnilétí yìí ń dé kí oorun tó gbé yín lọ. A kì í fi ránṣẹ́ ní àwọn ọjọ́ àwáwí.',
+    not: 'Ìránnilétí àkọ́kọ́ ń dé ní ìṣẹ́jú {dk} ṣáájú àkókò oorun; àwọn àtúnsọ ní ohun kan náà. A kì í fi ránṣẹ́ ní àwọn ọjọ́ àwáwí.',
   },
   pencere: {
     seviye: { nazik: 'Ìránnilétí jẹ́jẹ́', uyari: 'Ìkìlọ̀', sert: 'Ìkìlọ̀ líle', acil: 'Kánjúkánjú' },
