@@ -20,6 +20,38 @@ sonraki sürümde üslup kayar.
 
 Dil başına not: Türkçe `#### X.Y.Z`, İngilizce `#### X.Y.Z [en-US]` (saat için `#### X.Y.Z (saat) [en-US]`). İngilizce not, varsayılan kayıt dili İngilizce olduğundan kendi notu olmayan dillerde gösterilir; yazılmazsa betik yalnız Türkçeyi gönderir.
 
+#### 0.73.0
+
+Üretimdeki önceki sürüm 0.72.1; not 0.72.2 ile 0.73.0 arasını kapsar. Saat uygulamasında kullanıcıya görünen değişiklik yok.
+
+```
+- İleriki günlerin namaz vakitlerine bakın: ana ekranı kaydırın ya da tarihe dokunun (30 gün).
+- Ana ekranda sabah namazının bitişi güneşin doğuşu olarak gösterilir.
+- "Neler Yeni" sayfası sadeleşti.
+- Kararlılık iyileştirmeleri.
+```
+
+#### 0.73.0 [en-US]
+
+```
+- See prayer times for the days ahead: swipe the home screen or tap the date (30 days).
+- The home screen shows sunrise as the end of the Fajr time.
+- A simpler "What's new" page.
+- Stability improvements.
+```
+
+#### 0.73.0 (saat)
+
+```
+- Kararlılık iyileştirmeleri.
+```
+
+#### 0.73.0 (saat) [en-US]
+
+```
+- Stability improvements.
+```
+
 #### 0.72.1
 
 Üretimdeki önceki sürüm 0.70.1; not 0.71.0 ile 0.72.1 arasını kapsar. iPhone bildirim sesi iOS'a özgü olduğu için girmedi.
