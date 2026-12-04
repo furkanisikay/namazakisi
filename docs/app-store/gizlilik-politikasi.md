@@ -25,10 +25,10 @@ Namaz vakitleri bulunduğunuz yerin enlem ve boylamından hesaplanır. Konumunuz
 
 - yalnızca bu hesap için kullanılır,
 - telefonunuzun içinde saklanır ve **geliştiriciye ulaşmaz**; bizim bir sunucumuz yoktur,
-- "Konumumu kullan" seçeneğinde, bulunduğunuz yerin adını (ilçe ve şehir) gösterebilmek
-  için koordinatınız telefonunuzun kendi konum hizmetine (Android'de Google, iPhone'da
-  Apple) iletilir; bu hizmet yer adını kendi sunucularında bulabilir ve bu işlem o
-  şirketin gizlilik koşullarına tabidir. Şehrinizi elle seçerseniz bu aktarım olmaz,
+- "Konumumu kullan" seçeneğinde bulunduğunuz yerin adı (ilçe ve şehir), telefonunuzun
+  kendi konum hizmetinden alınır. Bu, harita ve hava durumu uygulamalarının da kullandığı,
+  telefonunuzda zaten bulunan hizmettir (Android'de Google, iPhone'da Apple) ve kendi
+  gizlilik koşullarına göre çalışır. Şehrinizi elle seçerseniz bu adım da olmaz,
 - Wear OS saat uygulamasını kullanıyorsanız, saatteki kıble pusulası için
   **yaklaşık** konumunuz (yaklaşık 11 km hassasiyetle yuvarlanmış enlem ve boylam)
   telefonunuzdan **yalnızca kendi saatinize**, Google'ın Wear OS veri eşitlemesiyle
@@ -119,11 +119,11 @@ durumlarda ve yalnızca bilgi **indirmek** için kullanılır:
    ayrıca uygulamanın içinde çevrimdışı olarak da bulunur.
 2. **Güncelleme kontrolü (yalnız Android):** Yeni sürüm olup olmadığı sorulur.
    iOS'ta güncellemeler App Store üzerinden gelir; uygulama böyle bir istek yapmaz.
-3. **Cami haritası:** Camideyim'deki haritayı açtığınızda harita görselleri
-   OpenFreeMap'ten (`tiles.openfreemap.org`) indirilir. Bu sırada o sunucu, haritada
-   baktığınız bölgenin görsellerini istediğinizi ve internet adresinizi görür.
-   Koordinatınız ya da cami bilgileriniz gönderilmez. Haritayı açmazsanız bu istek
-   yapılmaz.
+3. **Cami haritası:** Camideyim'deki haritayı açtığınızda harita görselleri, açık
+   kaynaklı harita hizmeti OpenFreeMap'ten (`tiles.openfreemap.org`) indirilir. Her
+   harita uygulamasında olduğu gibi yalnızca ekranda baktığınız bölgenin görselleri
+   istenir; konumunuz, cami bilgileriniz ya da başka bir bilginiz gönderilmez.
+   Haritayı açmazsanız bu indirme de olmaz.
 
 ## Verilerinizin saklanması
 
