@@ -584,7 +584,10 @@ async function birincilDil() {
     // Apple, yayindaki surum dahil acik HER surumde o yerelin gorselini ister (yoksa 409). Yayindaki
     // surum duzenlenemez: yeni dil, onu tasiyan surum yayina ciktiktan sonra birincil yapilir.
     const ACIK = [...DUZENLENEBILIR, 'WAITING_FOR_REVIEW', 'IN_REVIEW', 'PENDING_DEVELOPER_RELEASE', 'READY_FOR_SALE'];
-    const acik = (await surumler()).filter((s) => ACIK.includes(s.attributes.appStoreState));
+    // Yerini yenisine birakmis eski surumler de READY_FOR_SALE doner; yayindaki yalniz en yenisidir.
+    const tum = await surumler();
+    const canli = tum.find((s) => s.attributes.appStoreState === 'READY_FOR_SALE');
+    const acik = tum.filter((s) => ACIK.includes(s.attributes.appStoreState) && (s.attributes.appStoreState !== 'READY_FOR_SALE' || s === canli));
     if (!acik.length) throw new Error('Acik surum yok.');
     for (const sv of acik) {
         const ad = sv.attributes.versionString + ' (' + sv.attributes.appStoreState + ')';
