@@ -23,6 +23,8 @@ interface VakitAkisiProps {
     toplamSayi: number;
     onVakitTikla: (namazAdi: string, tamamlandi: boolean) => void;
     aktifGunMu?: boolean;
+    /** İleriki bir gün: vakitler yalnız görünür, hiçbiri işaretlenemez ("Henüz girmedi"). */
+    gelecekGunMu?: boolean;
     /** Aktif vakit kilitli mi (orn: gunes/kerahat vaktinde ogle kilitleniyor) */
     kilitli?: boolean;
     /**
@@ -65,6 +67,7 @@ export const VakitAkisi = React.memo<VakitAkisiProps>(({
     toplamSayi,
     onVakitTikla,
     aktifGunMu = false,
+    gelecekGunMu = false,
     kilitli = false,
     gunTarihiIso,
     cumaEtiketi = false,
@@ -115,8 +118,8 @@ export const VakitAkisi = React.memo<VakitAkisiProps>(({
 
                     // Vakit gecti mi kontrolu (sadece aktif gun icin) — saat GOSTERILEN
                     // gunun takvim gunune kurulur, `new Date()`in gunune DEGIL.
-                    const gecmisMi = aktifGunMu ? vakitGectiMi(namaz.saat, gunTarihi, new Date()) : true;
-                    const gelecekMi = aktifGunMu && !gecmisMi && !aktifMi;
+                    const gecmisMi = aktifGunMu ? vakitGectiMi(namaz.saat, gunTarihi, new Date()) : !gelecekGunMu;
+                    const gelecekMi = !gecmisMi && !aktifMi;
                     // Aktif vakit kilitliyse (orn: gunes/kerahat vaktinde ogle) de pasif olarak isaretle
                     const pasifMi = gelecekMi || (aktifMi && kilitli);
                     const aktifVeAcik = aktifMi && !pasifMi;
@@ -140,7 +143,7 @@ export const VakitAkisi = React.memo<VakitAkisiProps>(({
                     // ya da şu an kilitli (güneş → öğle) olan "henüz girmedi", girmiş/geçmiş olan "vakti geldi".
                     // Vakti ÇIKMIŞ: geçmiş günün her vakti; aktif günde girişi geçmiş ama şu anki
                     // olmayan vakit (ör. öğle sürerken sabah). → "Kılınmadı".
-                    const vaktiCikti = !aktifMi && (aktifGunMu ? gecmisMi : true);
+                    const vaktiCikti = !aktifMi && gecmisMi;
                     const durum = namazDurumuSec(tamamlandi, !pasifMi, vaktiCikti);
                     const durumMetni = NAMAZ_DURUMLARI[durum].etiket;
                     const durumEtiketi = NAMAZ_DURUMLARI_KUCUK[durum];

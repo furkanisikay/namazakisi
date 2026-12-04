@@ -36,7 +36,6 @@ export const anaEkran: Sozluk['anaEkran'] = {
     yukleniyor: 'Ampidirina...',
     tekrarDene: 'Andramo indray',
     sadeyeDon: "Miverina amin'ny endrika tsotra",
-    gelecekGunler: "Tsy afaka mankany amin'ny andro ho avy ianao",
   },
   akis: {
     baslik: "Filaharan'ny soalat",

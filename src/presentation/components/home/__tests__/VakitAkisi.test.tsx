@@ -2,7 +2,7 @@ import React from 'react';
 import { render, fireEvent } from '@testing-library/react-native';
 import type { ReactTestInstance } from 'react-test-renderer';
 import { NamazAdi } from '../../../../core/constants/UygulamaSabitleri';
-import { bugunuAl, dunuAl, ISOTarihiDateNesnesiNeCevir } from '../../../../core/utils/TarihYardimcisi';
+import { bugunuAl, dunuAl, gunEkle, ISOTarihiDateNesnesiNeCevir } from '../../../../core/utils/TarihYardimcisi';
 import * as gunNavigasyon from '../../../../core/utils/gunNavigasyonYardimcisi';
 
 // @expo/vector-icons'i sade string'e indir (render sırasında native font yüklemesini engeller)
@@ -127,6 +127,27 @@ describe('VakitAkisi Bileşeni', () => {
     expect(onVakitTikla).toHaveBeenCalledTimes(4);
     expect(onVakitTikla).toHaveBeenCalledWith(NamazAdi.Sabah, true);
     expect(onVakitTikla).toHaveBeenCalledWith(NamazAdi.Aksam, true);
+  });
+
+  it('NÖBETÇİ: ileriki günde vakitler görünür ama HİÇBİRİ işaretlenemez', () => {
+    // İleriki günlere gezinme yalnız vakit görmek içindir (sahip kararı 2026-12-04).
+    const yarin = gunEkle(bugunuAl(), 1);
+    const onVakitTikla = jest.fn();
+    const { getByLabelText } = render(
+      <VakitAkisi
+        {...varsayilanProps}
+        onVakitTikla={onVakitTikla}
+        namazlar={namazUret(yarin, SAATLER)}
+        suankiVakitAdi=""
+        aktifGunMu={false}
+        gelecekGunMu
+        gunTarihiIso={yarin}
+      />
+    );
+    for (const ad of [NamazAdi.Sabah, NamazAdi.Ogle, NamazAdi.Ikindi, NamazAdi.Aksam, NamazAdi.Yatsi]) {
+      fireEvent.press(getByLabelText(`${ad} vakti, ${SAATLER[ad]}, henüz girmedi`));
+    }
+    expect(onVakitTikla).not.toHaveBeenCalled();
   });
 
   it('bugüne bakarken henüz girmemiş vakit PASİF kalır (kilit korunmalı)', () => {

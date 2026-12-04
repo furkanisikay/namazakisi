@@ -36,7 +36,6 @@ export const anaEkran: Sozluk['anaEkran'] = {
     yukleniyor: 'ߊ߬ ߓߍ߫ ߟߊߘߏ߲߬...',
     tekrarDene: 'ߊ߬ ߞߍ߫ ߕߎߜߎ߲',
     sadeyeDon: 'ߛߋߜߌ߲ ߢߍ߫ ߣߐߜߐߡߊ߲ ߡߊ߬',
-    gelecekGunler: 'ߊߟߎ߫ ߕߍ߫ ߛߋ߫ ߞߊ߬ ߕߊ߯ ߟߏ߲ ߣߕߊ߬ ߟߎ߬ ߟߊ߫',
   },
   akis: {
     baslik: 'ߛߊߟߌ ߥߊ߯ߕߌ߫ ߛߌߙߊ',

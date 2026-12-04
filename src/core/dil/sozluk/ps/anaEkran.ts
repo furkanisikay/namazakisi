@@ -36,7 +36,6 @@ export const anaEkran: Sozluk['anaEkran'] = {
     yukleniyor: 'راوړل کېږي...',
     tekrarDene: 'بیا هڅه وکړئ',
     sadeyeDon: 'ساده بڼې ته ورګرځئ',
-    gelecekGunler: 'راتلونکو ورځو ته نه شئ تللای',
   },
   akis: {
     baslik: 'ورځنی بهیر',

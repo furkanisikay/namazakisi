@@ -36,7 +36,6 @@ export const anaEkran: Sozluk['anaEkran'] = {
     yukleniyor: 'Жүктөлүүдө...',
     tekrarDene: 'Кайра аракет кылуу',
     sadeyeDon: 'Жөнөкөй көрүнүшкө кайтуу',
-    gelecekGunler: 'Келечектеги күндөргө өтүүгө болбойт',
   },
   akis: {
     baslik: 'Намаз убактыларынын тизмеги',

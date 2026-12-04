@@ -85,6 +85,27 @@ export interface YeniOzellik {
 export type YeniOzellikCevirisi = Pick<YeniOzellik, 'baslik' | 'aciklama' | 'detayAciklama' | 'ctaEtiketi' | 'detaylar'>;
 
 export const YENI_OZELLIKLER: YeniOzellik[] = [
+    {
+        id: 'ileriki-gunlerin-vakitleri',
+        platformlar: ['android', 'ios'],
+        surum: '0.73.0',
+        tarih: '2026-12-04',
+        baslik: 'İleriki günlerin vakitlerine bakın',
+        aciklama:
+            'Ana ekranı sola kaydırarak ya da tarihe dokunarak önümüzdeki 30 günün namaz vakitlerini görebilirsiniz.',
+        detayAciklama:
+            'İleriki günlerde vakitler yalnız bilgi içindir; vakti girmemiş bir namaz işaretlenemez.',
+        ikon: 'calendar-day',
+        ceviri: {
+            en: {
+                baslik: 'See prayer times for the days ahead',
+                aciklama:
+                    'Swipe left on the home screen or tap the date to see prayer times for the next 30 days.',
+                detayAciklama:
+                    'Times on upcoming days are for reference only; a prayer whose time has not begun cannot be marked.',
+            },
+        },
+    },
     // iPhone'da bildirim sesi seçimi. Android'in öğesi ('vakit-girdi-sesi-ve-kendi-dosyaniz')
     // sistem ses seçicisini, titreşimi ve sonuna kadar
     // çalan sesi anlatır — iPhone'da üçü de yok; yol farklı olduğundan iki öğe (günün ayeti

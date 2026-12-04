@@ -36,7 +36,6 @@ export const anaEkran = {
     yukleniyor: 'Yükleniyor...',
     tekrarDene: 'Tekrar Dene',
     sadeyeDon: 'Sade görünüme dönün',
-    gelecekGunler: 'Gelecek günlere gidemezsiniz',
   },
   akis: {
     baslik: 'Günlük Akış',
