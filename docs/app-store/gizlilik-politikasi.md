@@ -112,13 +112,18 @@ hiçbir ağ kullanılmaz. iPhone ilk aktarımda "yerel ağ" izni sorar.
 ## İnternet kullanımı
 
 Uygulama namaz vakitleri için internete **ihtiyaç duymaz**. İnternet yalnızca şu
-iki durumda ve yalnızca bilgi **indirmek** için kullanılır:
+durumlarda ve yalnızca bilgi **indirmek** için kullanılır:
 
 1. **Şehir listesi:** Konumu elle seçerken il ve ilçe listesi `turkiyeapi.dev`
    adresinden indirilir. Bu istekte size ait hiçbir bilgi gönderilmez; liste
    ayrıca uygulamanın içinde çevrimdışı olarak da bulunur.
 2. **Güncelleme kontrolü (yalnız Android):** Yeni sürüm olup olmadığı sorulur.
    iOS'ta güncellemeler App Store üzerinden gelir; uygulama böyle bir istek yapmaz.
+3. **Cami haritası:** Camideyim'deki haritayı açtığınızda harita görselleri
+   OpenFreeMap'ten (`tiles.openfreemap.org`) indirilir. Bu sırada o sunucu, haritada
+   baktığınız bölgenin görsellerini istediğinizi ve internet adresinizi görür.
+   Koordinatınız ya da cami bilgileriniz gönderilmez. Haritayı açmazsanız bu istek
+   yapılmaz.
 
 ## Verilerinizin saklanması
 
