@@ -26,8 +26,12 @@ it('İngilizcede yalnız çevirisi olan öğeler, sıra ve kimlik korunur', () =
 });
 
 it('Türkiye\'ye özgü yol (7 haneli TV kodu) çeviride anlatılmaz', () => {
-  const tv = YENI_OZELLIKLER.find((o) => o.id === 'televizyona-konum-aktarma');
-  expect(tv?.ceviri?.en).toBeUndefined();
+  // Kod maddesi yalnız Türkçede durur; çevirilerin hiçbirinde "7" geçmez.
+  const tv = YENI_OZELLIKLER.find((o) => o.id === 'cihaz-agi-tv-esitleme')!;
+  expect(tv.detaylar?.join(' ')).toContain('7 haneli');
+  for (const c of Object.values(tv.ceviri ?? {})) {
+    expect([c.baslik, c.aciklama, c.detayAciklama ?? '', ...(c.detaylar ?? [])].join(' ')).not.toMatch(/7/);
+  }
 });
 
 it('dil duyurusu seçilebilir dil sayısını söyler (dil eklenince metin bayatlamasın)', () => {
