@@ -194,6 +194,17 @@ Kayıt için (üretimdeki not, mağazadan okundu).
 
 Öteki dillerin notu `docs/app-store/app-store-kayitlari/<dil>.json > whatsNew` alanındadır (o sürüm için yazılır; `scripts/app-store-surum.js diller` yazar).
 
+#### 0.73.0
+
+Yayındaki önceki sürüm 0.72.1.
+
+```
+- İleriki günlerin namaz vakitlerine bakın: ana ekranı kaydırın ya da tarihe dokunun (30 gün).
+- Ana ekranda sabah namazının bitişi güneşin doğuşu olarak gösterilir.
+- "Neler Yeni" sayfası sadeleşti.
+- Kararlılık iyileştirmeleri.
+```
+
 #### 0.72.1
 
 Yayındaki önceki sürüm 0.70.1; not 0.71.0 ile 0.72.1 arasını kapsar. Android'e özgü Google Drive girmez; iPhone'da duvar kâğıdı Kısayollar ile yapılır.
