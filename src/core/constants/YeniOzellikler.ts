@@ -86,6 +86,26 @@ export type YeniOzellikCevirisi = Pick<YeniOzellik, 'baslik' | 'aciklama' | 'det
 
 export const YENI_OZELLIKLER: YeniOzellik[] = [
     {
+        id: 'ilerleme-gecmis-aylar',
+        platformlar: ['android', 'ios'],
+        surum: '0.74.0',
+        tarih: '2026-12-04',
+        baslik: 'Geçmiş aylarınıza dönüp bakın',
+        aciklama:
+            'İlerleme ekranında gök panelini yana kaydırarak ya da oklara dokunarak önceki ayların namazlarını görebilirsiniz.',
+        detayAciklama:
+            'Aylık kılma oranı da seçtiğiniz aya geçer. "Bu ay" ile bugüne dönersiniz.',
+        ikon: 'calendar-alt',
+        ceviri: {
+            en: {
+                baslik: 'Look back at past months',
+                aciklama:
+                    'On the Progress screen, swipe the sky panel sideways or tap the arrows to see your prayers in earlier months.',
+                detayAciklama: 'The monthly prayer rate follows the month you pick. Tap "This month" to come back.',
+            },
+        },
+    },
+    {
         id: 'ileriki-gunlerin-vakitleri',
         platformlar: ['android', 'ios'],
         surum: '0.73.0',

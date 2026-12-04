@@ -16,8 +16,9 @@
  * bir "overshoot" bağımsız bir animasyon katmanı ister, bu da G matrisi kadar
  * karmaşıklık ekler — sıfır-riskli olma amacını boşa çıkarırdı.)
  */
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import Animated, {
+  cancelAnimation,
   useAnimatedProps,
   useReducedMotion,
   useSharedValue,
@@ -29,6 +30,7 @@ import { GunDurumu, IzgaraGunu } from '../../../core/seri/aylikIzgara';
 import { gunTamMi } from '../../../core/seri/gunTamMi';
 import { besTeBesMi } from '../../../core/seri/zincir';
 import { GOK_TONLARI, GOK_ZAMANLAMA } from './sabitler';
+import { useGokDurdurmaSayaci } from './gokHareketi';
 
 const AnimatedG = Animated.createAnimatedComponent(G);
 
@@ -226,6 +228,17 @@ export const AnimasyonluYildiz: React.FC<AnimasyonluYildizProps> = ({
     // aynı gerekçe.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  // Kaydırma başlayınca açılış hemen son karesine atlar: açılış sürerken her kare
+  // bütün Svg'yi yeniden rasterletir, kaydırmayla yarışıp sayfayı takılttırıyordu.
+  const durdurma = useGokDurdurmaSayaci();
+  const ilkDurdurma = useRef(durdurma);
+  useEffect(() => {
+    if (durdurma === ilkDurdurma.current) return;
+    cancelAnimation(opacity);
+    opacity.value = baseOpacity;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [durdurma]);
 
   const animatedProps = useAnimatedProps(() => ({ opacity: opacity.value }));
 

@@ -5,7 +5,10 @@
  * - haftalık hedef sabit "35 namaz" DEĞİL, seri tam gün eşiğinden türer.
  */
 import React from 'react';
-import { cleanup, render, fireEvent } from '@testing-library/react-native';
+import { act, cleanup, render, fireEvent, waitFor } from '@testing-library/react-native';
+import { RefreshControl } from 'react-native';
+import { bugunuAl } from '../../../../core/utils/TarihYardimcisi';
+import { anahtardanAyBasi, tarihtenAyAnahtari } from '../../../../core/seri/ayGezinmesi';
 import { useAppDispatch, useAppSelector } from '../../../store/hooks';
 import { IlerlemeSayfasi } from '../IlerlemeSayfasi';
 import { aylikIstatistikleriYukle, haftalikIstatistikleriYukle } from '../../../store/namazSlice';
@@ -16,6 +19,10 @@ jest.mock('../../../store/hooks', () => ({ useAppSelector: jest.fn(), useAppDisp
 jest.mock('../../../store/namazSlice', () => ({
   haftalikIstatistikleriYukle: jest.fn(() => ({ type: 'namaz/haftalik' })),
   aylikIstatistikleriYukle: jest.fn(() => ({ type: 'namaz/aylik' })),
+}));
+
+jest.mock('../../../../data/local/LocalNamazServisi', () => ({
+  localIlkKayitTarihi: jest.fn(() => Promise.resolve('2025-01-10')),
 }));
 
 const mockOdak = { odakta: true };
@@ -139,6 +146,32 @@ describe('IlerlemeSayfasi', () => {
     fireEvent.press(getByLabelText('Aylık'));
     expect(aylikIstatistikleriYukle).toHaveBeenCalled();
     expect(getByText('Ekim 2026')).toBeTruthy();
+  });
+
+  it('GEÇMİŞ AY: aylık kartta önceki aya gidilir, "Bu ay" ile dönülür; ileri ok bu ayda kapalı', async () => {
+    const { getByLabelText, getAllByLabelText, queryByLabelText } = render(<IlerlemeSayfasi />);
+    fireEvent.press(getByLabelText('Aylık'));
+    expect(aylikIstatistikleriYukle).toHaveBeenLastCalledWith(undefined);
+    expect(queryByLabelText('Bu ay')).toBeNull();
+    expect(getAllByLabelText('Sonraki ay')[0].props.accessibilityState).toEqual({ disabled: true });
+    // İlk kayıt ayı okununca önceki ok açılır.
+    await waitFor(() => expect(getAllByLabelText('Önceki ay')[0].props.accessibilityState).toEqual({ disabled: false }));
+    fireEvent.press(getAllByLabelText('Önceki ay')[0]);
+    const gecenAy = anahtardanAyBasi(tarihtenAyAnahtari(bugunuAl()) - 1);
+    expect(aylikIstatistikleriYukle).toHaveBeenLastCalledWith(gecenAy);
+    fireEvent.press(getAllByLabelText('Bu ay')[0]);
+    expect(aylikIstatistikleriYukle).toHaveBeenLastCalledWith(undefined);
+  });
+
+  it('YÜKLENİRKEN TAKILMA: yenileme göstergesi slice yüklemesine bağlı DEĞİL (yalnız aşağı çekince döner)', async () => {
+    useAppSelectorMock.mockImplementation((selector: (s: ReturnType<typeof stateOlustur>) => unknown) => {
+      const st = stateOlustur();
+      return selector({ ...st, namaz: { ...st.namaz, yukleniyor: true } });
+    });
+    const ekran = render(<IlerlemeSayfasi />);
+    const yenileme = ekran.UNSAFE_getByType(RefreshControl);
+    expect(yenileme.props.refreshing).toBe(false);
+    await act(async () => {}); // ilk kayıt okuması boşalsın
   });
 
   it('haftalık hedef seri eşiğinden türer (eşik 3 → 21 namaz; sabit 35 / %80 YOK)', () => {

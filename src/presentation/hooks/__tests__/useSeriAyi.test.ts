@@ -101,6 +101,27 @@ describe('useSeriAyi', () => {
     await waitFor(() => expect(result.current.yukleniyor).toBe(false));
   });
 
+  it('GEÇMİŞ AY: verilen ay okunur; yeni ay okunurken eskisi ekranda kalır (spinnere dönmez)', async () => {
+    const { result, rerender } = renderHook(({ ay }: { ay?: number }) => useSeriAyi(ay), {
+      initialProps: { ay: 2026 * 12 + 9 }, // Ekim 2026
+    });
+    await waitFor(() => expect(result.current.yukleniyor).toBe(false));
+    expect(result.current.ayAnahtari).toBe(2026 * 12 + 9);
+    expect(localTarihAraligindakiNamazlariGetir).toHaveBeenLastCalledWith('2026-09-28', '2026-11-01');
+
+    let coz!: (v: unknown) => void;
+    (localTarihAraligindakiNamazlariGetir as jest.Mock).mockImplementationOnce(
+      () => new Promise((r) => { coz = r; })
+    );
+    rerender({ ay: 2026 * 12 + 8 }); // Eylül
+    // Okuma sürerken: yükleniyor kapısı kapanmaz, Ekim çizilmeye devam eder.
+    expect(result.current.yukleniyor).toBe(false);
+    expect(result.current.ayAnahtari).toBe(2026 * 12 + 9);
+    await act(async () => coz({ basarili: true, veri: [] }));
+    expect(result.current.ayAnahtari).toBe(2026 * 12 + 8);
+    expect(result.current.izgara[0].tarih).toBe('2026-08-31');
+  });
+
   it('NÖBETÇİ: ay–yıl sırası dilden gelir (Korece yıl önce)', async () => {
     aktifDiliKur('ko');
     try {

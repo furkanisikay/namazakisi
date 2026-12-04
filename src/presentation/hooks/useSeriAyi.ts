@@ -46,6 +46,7 @@ import { namazGunuHesapla } from '../../domain/services/SeriHesaplayiciServisi';
 import { aylikIzgaraOlustur, izgaraAraligi, IzgaraGunu } from '../../core/seri/aylikIzgara';
 import { zincirBaglari, ZincirBagi } from '../../core/seri/zincir';
 import { ozelGunKumesi } from '../../core/seri/ozelGunKumesi';
+import { ayAnahtari, anahtardanAy } from '../../core/seri/ayGezinmesi';
 
 export interface SeriAyiSonucu {
   /** İlk yükleme sürüyor mu (henüz ne veri ne hata var). */
@@ -58,6 +59,8 @@ export interface SeriAyiSonucu {
   zincirler: ZincirBagi[];
   /** "Temmuz 2026" biçiminde görüntülenen ay adı. */
   ayAdi: string;
+  /** Çizilen ayın anahtarı (`yil * 12 + ay`). */
+  ayAnahtari: number;
   /** `namazGunuHesapla`'dan gelen ISO tarih — takvim günü DEĞİLDİR. */
   bugun: string;
   /** `seriSlice.ayarlar.tamGunEsigi`. */
@@ -72,12 +75,15 @@ interface OkumaDurumu {
   yukleniyor: boolean;
   hata: string | null;
   kayitlar: Record<string, boolean[]>;
+  /** `kayitlar`'ın ait olduğu ay anahtarı; ilk okuma bitmeden `null`. */
+  ay: number | null;
 }
 
 const BASLANGIC_OKUMA_DURUMU: OkumaDurumu = {
   yukleniyor: true,
   hata: null,
   kayitlar: {},
+  ay: null,
 };
 
 // UI'a giden TEK ve DAİMA SABİT hata metni — LocalNamazServisi'nin ham
@@ -88,7 +94,12 @@ const BASLANGIC_OKUMA_DURUMU: OkumaDurumu = {
 // sözlükten yeniden okur (dil sonradan değişirse bayat kalmaz).
 export const kibarHataMetni = (): string => metin().seri.sekme.hataOkunamadi;
 
-export function useSeriAyi(): SeriAyiSonucu {
+/**
+ * `gorunenAy` (ay anahtarı, `core/seri/ayGezinmesi`) verilirse o ay çizilir; yoksa bugünü
+ * içeren ay. Ay değişince eski ay, yenisi okunana kadar ekranda KALIR (yükleniyor kapısı
+ * yalnız ilk okumada): gezinmede panel spinner'a dönüp sayfa boyu zıplamaz.
+ */
+export function useSeriAyi(gorunenAy?: number): SeriAyiSonucu {
   const dispatch = useAppDispatch();
   const ayarlar = useAppSelector((s) => s.seri.ayarlar);
   const ozelGunAyarlari = useAppSelector((s) => s.seri.ozelGunAyarlari);
@@ -143,8 +154,7 @@ export function useSeriAyi(): SeriAyiSonucu {
   }, [ayarlar.gunBitisSaati, konumKoordinatlari, hesapSurumu]);
 
   const bugunTarihi = ISOTarihiDateNesnesiNeCevir(bugun);
-  const yil = bugunTarihi.getFullYear();
-  const ay = bugunTarihi.getMonth();
+  const hedefAy = gorunenAy ?? ayAnahtari(bugunTarihi.getFullYear(), bugunTarihi.getMonth());
 
   const [okuma, setOkuma] = useState<OkumaDurumu>(BASLANGIC_OKUMA_DURUMU);
   const [yenidenDeneSayaci, setYenidenDeneSayaci] = useState(0);
@@ -157,7 +167,8 @@ export function useSeriAyi(): SeriAyiSonucu {
       // TEK KAYNAK: `aylikIzgaraOlustur`'un çizdiği aralıkla BİREBİR aynı
       // fonksiyon (`izgaraAraligi`, `core/seri/aylikIzgara.ts`) — önceden bu
       // 5 satır burada AYRICA hesaplanıyordu (ikiz kod, inceleme bulgusu).
-      const { baslangic: izgaraBaslangici, bitis: izgaraBitisi } = izgaraAraligi(yil, ay);
+      const hedef = anahtardanAy(hedefAy);
+      const { baslangic: izgaraBaslangici, bitis: izgaraBitisi } = izgaraAraligi(hedef.yil, hedef.ay);
 
       const yanit = await localTarihAraligindakiNamazlariGetir(izgaraBaslangici, izgaraBitisi);
       if (iptal) {
@@ -172,7 +183,7 @@ export function useSeriAyi(): SeriAyiSonucu {
           izgaraBaslangici,
           izgaraBitisi,
         });
-        setOkuma({ yukleniyor: false, hata: kibarHataMetni(), kayitlar: {} });
+        setOkuma({ yukleniyor: false, hata: kibarHataMetni(), kayitlar: {}, ay: null });
         return;
       }
 
@@ -180,13 +191,16 @@ export function useSeriAyi(): SeriAyiSonucu {
       for (const gun of yanit.veri) {
         kayitlar[gun.tarih] = gun.namazlar.map((n) => n.tamamlandi);
       }
-      setOkuma({ yukleniyor: false, hata: null, kayitlar });
+      setOkuma({ yukleniyor: false, hata: null, kayitlar, ay: hedefAy });
     })();
 
     return () => {
       iptal = true;
     };
-  }, [yil, ay, yenidenDeneSayaci]);
+  }, [hedefAy, yenidenDeneSayaci]);
+
+  // Çizilen ay = verisi okunmuş ay (yeni ay okunurken eskisi kalır).
+  const { yil, ay } = anahtardanAy(okuma.ay ?? hedefAy);
 
   const dondurulmusTarihler = useMemo(() => ozelGunKumesi(ozelGunAyarlari), [ozelGunAyarlari]);
 
@@ -212,11 +226,12 @@ export function useSeriAyi(): SeriAyiSonucu {
   return {
     // Namaz okuması bitse bile seri slice'ı henüz hidrate değilse `yukleniyor`
     // true kalır (yukarıdaki `seriHidrateEdildi` yorumu).
-    yukleniyor: okuma.yukleniyor || !seriHidrateEdildi,
+    yukleniyor: (okuma.yukleniyor && okuma.ay === null) || !seriHidrateEdildi,
     hata: okuma.hata,
     izgara,
     zincirler,
     ayAdi,
+    ayAnahtari: ayAnahtari(yil, ay),
     bugun,
     tamGunEsigi: ayarlar.tamGunEsigi,
     mevcutSeri,

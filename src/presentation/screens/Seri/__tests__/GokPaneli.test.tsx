@@ -50,6 +50,8 @@ jest.mock('react-native-reanimated', () => {
   };
 });
 
+jest.mock('@expo/vector-icons/FontAwesome5', () => 'FontAwesome5');
+
 import { GokPaneli } from '../GokPaneli';
 import { Parilti } from '../Parilti';
 import { BugununNabzi } from '../BugununNabzi';
@@ -676,5 +678,62 @@ describe('GokPaneli', () => {
     act(() => tree.update(ui(1)));
     // Nabız + parıltı → ikisi de durdurulur.
     expect(cancelAnimationMock.mock.calls.length).toBeGreaterThanOrEqual(2);
+  });
+
+  test('YÜKLENİRKEN TAKILMA: kaydırma başlayınca açılış (bağ + yıldızlar) son karesine atlar', () => {
+    cancelAnimationMock.mockClear();
+    const { izgara, zincirler } = ornekIzgaraKur();
+    const ui = (n: number) => (
+      <GokHareketiBaglami.Provider value={n}>
+        <GokPaneli izgara={izgara} zincirler={zincirler} ayAdi="Temmuz 2026" bugun="2026-07-10" tamGunEsigi={TAM_GUN_ESIGI} mevcutSeri={3} />
+      </GokHareketiBaglami.Provider>
+    );
+    const tree = render(ui(0));
+    genislikSimuleEt(tree, 350);
+    expect(cancelAnimationMock).not.toHaveBeenCalled();
+    act(() => tree.update(ui(1)));
+    // Her yıldız ve her bağ kendi açılışını keser (nabız/parıltı bunun üstüne).
+    expect(cancelAnimationMock.mock.calls.length).toBeGreaterThanOrEqual(izgara.length + zincirler.length);
+  });
+
+  test('AY GEZİNTİSİ: gezinme verilince başlıkta oklar çizilir; sınırdaki ok devre dışıdır', () => {
+    const { izgara, zincirler } = ornekIzgaraKur();
+    const onceki = jest.fn();
+    const buAya = jest.fn();
+    const tree = render(
+      <GokPaneli
+        izgara={izgara}
+        zincirler={zincirler}
+        ayAdi="Temmuz 2026"
+        bugun="2026-07-10"
+        tamGunEsigi={TAM_GUN_ESIGI}
+        mevcutSeri={3}
+        gezinme={{ onceki, buAya }}
+        ayAnahtari={2026 * 12 + 6}
+      />
+    );
+    // Genişlik gelmeden ok yok (panel henüz çizilmedi).
+    expect(tree.root.findAllByProps({ testID: 'ay-onceki' })).toHaveLength(0);
+    genislikSimuleEt(tree, 350);
+    const oncekiOk = tree.root.findAll((n) => n.props.testID === 'ay-onceki' && typeof n.props.onPress !== 'undefined')[0];
+    act(() => oncekiOk.props.onPress());
+    expect(onceki).toHaveBeenCalledTimes(1);
+    const sonrakiOk = tree.root.findAll((n) => n.props.testID === 'ay-sonraki' && n.props.accessibilityState)[0];
+    expect(sonrakiOk.props.accessibilityState).toEqual({ disabled: true });
+    const buAyCipi = tree.root.findAll((n) => n.props.testID === 'ay-bu-ay' && typeof n.props.onPress === 'function')[0];
+    act(() => buAyCipi.props.onPress());
+    expect(buAya).toHaveBeenCalledTimes(1);
+    // Ay adı okların altına girmesin: sağdan pay bırakılır.
+    const ayAdi = tree.root.findByProps({ testID: 'gok-ay-adi' });
+    expect(ayAdi.props.style.right).toBeGreaterThan(100);
+  });
+
+  test('AY GEZİNTİSİ: gezinme yoksa ok çizilmez (Seri tek başına)', () => {
+    const { izgara, zincirler } = ornekIzgaraKur();
+    const tree = render(
+      <GokPaneli izgara={izgara} zincirler={zincirler} ayAdi="Temmuz 2026" bugun="2026-07-10" tamGunEsigi={TAM_GUN_ESIGI} mevcutSeri={3} />
+    );
+    genislikSimuleEt(tree, 350);
+    expect(tree.root.findAllByProps({ testID: 'ay-onceki' })).toHaveLength(0);
   });
 });

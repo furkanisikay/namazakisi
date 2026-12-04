@@ -24,6 +24,11 @@ export const ilerleme: Sozluk['ilerleme'] = {
     vakitVakit: 'ওৱাক্ত অনুসৰি',
     yuzdeErisim: '{ad}: {n} শতাংশ',
   },
+  ayGezinme: {
+    onceki: 'পূৰ্বৰ মাহ',
+    sonraki: 'পিছৰ মাহ',
+    buAy: 'এই মাহ',
+  },
   rozetler: {
     baslik: 'স্তৰ আৰু বেজ',
     seviye: 'স্তৰ {n}',

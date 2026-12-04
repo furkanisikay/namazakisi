@@ -28,6 +28,11 @@ export const ilerleme: Sozluk['ilerleme'] = {
     vakitVakit: 'Po namazima',
     yuzdeErisim: '{ad}: {n} posto',
   },
+  ayGezinme: {
+    onceki: 'Prethodni mjesec',
+    sonraki: 'Sljedeći mjesec',
+    buAy: 'Ovaj mjesec',
+  },
   rozetler: {
     baslik: 'Razina i značke',
     seviye: 'Razina {n}',

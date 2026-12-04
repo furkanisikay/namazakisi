@@ -24,6 +24,11 @@ export const ilerleme: Sozluk['ilerleme'] = {
     vakitVakit: 'Nyamefrɛ biara',
     yuzdeErisim: '{ad}: ɔha mu {n}',
   },
+  ayGezinme: {
+    onceki: 'Ɔsram a atwam',
+    sonraki: 'Ɔsram a ɛdi hɔ',
+    buAy: 'Ɔsram yi',
+  },
   rozetler: {
     baslik: 'Gyinabea ne agyiraeɛ',
     seviye: 'Gyinabea {n}',

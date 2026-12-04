@@ -21,6 +21,7 @@ import {
   ayinSonGunuAl,
   ayAdiniAl,
   tarihAraliginiAl,
+  ISOTarihiDateNesnesiNeCevir,
 } from '../../core/utils/TarihYardimcisi';
 
 interface NamazState {
@@ -177,11 +178,15 @@ export const haftalikIstatistikleriYukle = createAsyncThunk(
  */
 export const aylikIstatistikleriYukle = createAsyncThunk(
   'namaz/aylikIstatistikleriYukle',
-  async () => {
+  /** `ayBasi`: gösterilecek ayın herhangi bir günü (ISO); yoksa bu ay. */
+  async (ayBasi: string | undefined) => {
     const bugun = bugunuAl();
-    const ayinBaslangici = ayinIlkGunuAl(bugun);
-    const ayinBitisi = ayinSonGunuAl(bugun);
-    const tarihObj = new Date(bugun);
+    const ayinBaslangici = ayinIlkGunuAl(ayBasi ?? bugun);
+    // Bu ayda gelecek günler sayılmaz (kılınmamış gibi oranı düşürüyordu).
+    const sonGun = ayinSonGunuAl(ayinBaslangici);
+    const ayinBitisi = sonGun > bugun ? bugun : sonGun;
+    // `new Date('YYYY-MM-DD')` UTC okur; batıdaki saat diliminde önceki aya kayardı.
+    const tarihObj = ISOTarihiDateNesnesiNeCevir(ayinBaslangici);
 
     const yanit = await LocalNamazServisi.localTarihAraligindakiNamazlariGetir(
       ayinBaslangici,

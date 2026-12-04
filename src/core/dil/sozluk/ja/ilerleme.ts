@@ -24,6 +24,11 @@ export const ilerleme: Sozluk['ilerleme'] = {
     vakitVakit: '礼拝ごと',
     yuzdeErisim: '{ad}：{n}パーセント',
   },
+  ayGezinme: {
+    onceki: '前の月',
+    sonraki: '次の月',
+    buAy: '今月',
+  },
   rozetler: {
     baslik: 'レベルとバッジ',
     seviye: 'レベル{n}',

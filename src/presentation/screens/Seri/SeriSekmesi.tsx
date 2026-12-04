@@ -34,6 +34,7 @@ import { useMetin } from '../../hooks/useMetin';
 import { YuklemeGostergesi } from '../../components/YuklemeGostergesi';
 import { Tesbih } from './Tesbih';
 import { GokPaneli } from './GokPaneli';
+import type { AyGezinmeIslemleri } from './AyOklari';
 
 /**
  * `SERI_HEDEFLERI[].ad` Title Case'dir (ör. "İlk Hafta"); `Tesbih` sentence-case
@@ -51,11 +52,18 @@ function hedefAdiniSecCumleDurumu(hedef: SeriHedefi | null): string | undefined 
   return seriHedefiCumleAdi(hedef.rozetId) ?? hedef.ad;
 }
 
-export const SeriSekmesi: React.FC<{ gomulu?: boolean }> = ({ gomulu = false }) => {
+export const SeriSekmesi: React.FC<{
+  gomulu?: boolean;
+  /** Çizilecek ay (ay anahtarı); yoksa bugünü içeren ay. */
+  gorunenAy?: number;
+  /** Verilirse gök panelinde ay okları ve yana kaydırma açılır. */
+  gezinme?: AyGezinmeIslemleri;
+}> = ({ gomulu = false, gorunenAy, gezinme }) => {
   const renkler = useRenkler();
   const m = useMetin().seri.sekme;
   const enUzunSeri = useAppSelector((s) => s.seri.seriDurumu?.enUzunSeri ?? 0);
-  const { yukleniyor, hata, izgara, zincirler, ayAdi, bugun, tamGunEsigi, mevcutSeri, yenidenDene } = useSeriAyi();
+  const { yukleniyor, hata, izgara, zincirler, ayAdi, ayAnahtari, bugun, tamGunEsigi, mevcutSeri, yenidenDene } =
+    useSeriAyi(gorunenAy);
 
   // Gömülüyken dış ScrollView'da `flex-1` sıfır yüksekliğe iner → "Yeniden deneyin"
   // görünmezdi. İçerik yüksekliği + alt sınır kullanılır.
@@ -130,6 +138,8 @@ export const SeriSekmesi: React.FC<{ gomulu?: boolean }> = ({ gomulu = false }) 
           bugun={bugun}
           tamGunEsigi={tamGunEsigi}
           mevcutSeri={mevcutSeri}
+          gezinme={gezinme}
+          ayAnahtari={ayAnahtari}
         />
 
         {/* Serinin dayandığı söz (issue #72) — sakin bir alıntı; imza öğesi gök paneli kalır.
