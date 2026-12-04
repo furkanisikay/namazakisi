@@ -108,3 +108,19 @@ describe('takvimCakismaAyarlariniBirlestir', () => {
         expect(r.aktif).toBe(true);
     });
 });
+
+describe('haricTakvimler (sayılmayan takvimler)', () => {
+    it('yoksa alan YAZILMAZ (eski kayıt birebir); geçerli kimlikler tekilleşir, bozuklar atılır', () => {
+        expect(takvimCakismaAyarlariniNormalize({}).haricTakvimler).toBeUndefined();
+        expect(takvimCakismaAyarlariniNormalize({ haricTakvimler: ['a', 'a', '', 5, null, 'b'] }).haricTakvimler).toEqual(['a', 'b']);
+        expect(takvimCakismaAyarlariniNormalize({ haricTakvimler: 'a' }).haricTakvimler).toBeUndefined();
+    });
+
+    it('şişkin kayıt kırpılır; boş listeyle birleştirme alanı siler', () => {
+        const cok = Array.from({ length: 150 }, (_, i) => `t${i}`);
+        expect(takvimCakismaAyarlariniNormalize({ haricTakvimler: cok }).haricTakvimler).toHaveLength(100);
+        const ayar = takvimCakismaAyarlariniNormalize({ haricTakvimler: ['a'] });
+        expect(takvimCakismaAyarlariniBirlestir(ayar, { haricTakvimler: [] }).haricTakvimler).toBeUndefined();
+        expect(takvimCakismaAyarlariniBirlestir(ayar, { baslikGoster: true }).haricTakvimler).toEqual(['a']);
+    });
+});
