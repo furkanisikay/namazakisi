@@ -5,6 +5,11 @@ Bu dosyada projenin tüm önemli değişiklikleri belgelenmiştir.
 Format [Keep a Changelog](https://keepachangelog.com/tr/1.0.0/) standardına dayanmaktadır.
 [Semantik Sürümleme](https://semver.org/lang/tr/) kullanılmaktadır.
 
+## [0.75.0] - 2026-12-05
+
+### Eklendi
+- [ilerleme] geçmiş aylar görülebilir, yüklenirken kaydırma takılmaz (#416)
+
 ## [0.74.0] - 2026-12-05
 
 ### Eklendi
