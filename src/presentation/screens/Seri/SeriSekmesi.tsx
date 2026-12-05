@@ -106,10 +106,6 @@ export const SeriSekmesi: React.FC<{
     );
   }
 
-  if (yukleniyor) {
-    return <View testID="seri-yukleniyor" style={durumKabi} />;
-  }
-
   const sonrakiHedef = sonrakiHedefiBul(mevcutSeri);
 
   // Yüklenirken bekleme göstergesi YOK: sayfa son hâlinin iskeletiyle (boş gök paneli) hemen
