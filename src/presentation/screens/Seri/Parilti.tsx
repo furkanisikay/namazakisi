@@ -13,9 +13,9 @@
  * İÇİ DÜZ RENKLİ DAİRE DEĞİL — Faz 1'in kendi dersi (AGENTS.md, hâlenin
  * RadialGradient'le kurulma nedeni: "düz düşük-opaklık daire sert kenarlı
  * görünür; CSS blur'ün yumuşaklığı böyle taşınmaz") burada da geçerli. Bu
- * yüzden animasyonlanan Animated.View'in İÇİNDE statik mini bir `<Svg>` + tek
- * `RadialGradient` dolgulu daire var; animasyon YALNIZ dış View'in
- * opacity'sinde kalır (kompozitör katmanı), ana Svg ağacına dokunmaz.
+ * yüzden hâle View'in kendi `backgroundImage: radial-gradient(...)`'idir (ayrı
+ * Svg YOK — her parıltı tek yerel düğüm); animasyon YALNIZ View'in opacity'sinde
+ * kalır (kompozitör katmanı), ana Svg ağacına dokunmaz.
  *
  * KONUMLANDIRMA: `sol`/`ust` çağıran tarafından (GokPaneli) panelin piksel
  * uzayında (Svg'nin DIŞINDAKİ katman) hesaplanır — `ust` hesabına
@@ -51,7 +51,6 @@ import Animated, {
   withRepeat,
   withTiming,
 } from 'react-native-reanimated';
-import Svg, { Circle, Defs, RadialGradient, Stop } from 'react-native-svg';
 import { GOK_ZAMANLAMA } from './sabitler';
 import { useGokDurdurmaSayaci } from './gokHareketi';
 
@@ -126,18 +125,19 @@ export const Parilti: React.FC<PariltiProps> = ({ sol, ust, boyut, renk, indeks,
       // Opaklık animasyonu önbellekli donanım katmanı üzerinde: Android her karede
       // içerdeki Svg'yi yeniden çizmez/ekran dışı tampona almaz, yalnız katman alfası değişir.
       renderToHardwareTextureAndroid
-      style={[{ position: 'absolute', left: sol, top: ust, width: boyut, height: boyut }, animatedStyle]}
-    >
-      <Svg width={boyut} height={boyut}>
-        <Defs>
-          <RadialGradient id="pariltiGradyan" cx="50%" cy="50%" r="50%">
-            <Stop offset="0" stopColor={renk} stopOpacity={0.5} />
-            <Stop offset="0.55" stopColor={renk} stopOpacity={0.16} />
-            <Stop offset="1" stopColor={renk} stopOpacity={0} />
-          </RadialGradient>
-        </Defs>
-        <Circle cx={boyut / 2} cy={boyut / 2} r={boyut / 2} fill="url(#pariltiGradyan)" />
-      </Svg>
-    </Animated.View>
+      // Hâle düz bir View'in radyal degradesi: eskiden her parıltı kendi Svg'sini taşıyordu
+      // (ayda ~30 Svg × 6 düğüm); şimdi tek düğüm. Duraklar eski Svg ile aynı.
+      style={[
+        {
+          position: 'absolute',
+          left: sol,
+          top: ust,
+          width: boyut,
+          height: boyut,
+          backgroundImage: `radial-gradient(circle closest-side, ${renk}80 0%, ${renk}29 55%, ${renk}00 100%)`,
+        },
+        animatedStyle,
+      ]}
+    />
   );
 };

@@ -28,10 +28,6 @@ import { SERI_SOZU } from '../../../core/data/SeriSozu';
 import { hadisGosterilir } from '../../../core/icerik/nassDili';
 import { bicim } from '../../../core/dil/aktifDil';
 import { useMetin } from '../../hooks/useMetin';
-// Barrel (`../../components`) yerine doğrudan dosyadan import edilir: barrel
-// `AnimasyonluButon` üzerinden `expo-haptics`'i de sürükler, bu da testte
-// gereksiz bir native-köprü mock zinciri gerektirirdi.
-import { YuklemeGostergesi } from '../../components/YuklemeGostergesi';
 import { Tesbih } from './Tesbih';
 import { GokPaneli } from './GokPaneli';
 import type { AyGezinmeIslemleri } from './AyOklari';
@@ -62,8 +58,20 @@ export const SeriSekmesi: React.FC<{
   const renkler = useRenkler();
   const m = useMetin().seri.sekme;
   const enUzunSeri = useAppSelector((s) => s.seri.seriDurumu?.enUzunSeri ?? 0);
-  const { yukleniyor, hata, izgara, zincirler, ayAdi, ayAnahtari, bugun, tamGunEsigi, mevcutSeri, yenidenDene } =
-    useSeriAyi(gorunenAy);
+  const {
+    yukleniyor,
+    hata,
+    izgara,
+    zincirler,
+    oncesiBagli,
+    sonrasiBagli,
+    ayAdi,
+    ayAnahtari,
+    bugun,
+    tamGunEsigi,
+    mevcutSeri,
+    yenidenDene,
+  } = useSeriAyi(gorunenAy);
 
   // Gömülüyken dış ScrollView'da `flex-1` sıfır yüksekliğe iner → "Yeniden deneyin"
   // görünmezdi. İçerik yüksekliği + alt sınır kullanılır.
@@ -99,18 +107,24 @@ export const SeriSekmesi: React.FC<{
   }
 
   if (yukleniyor) {
-    return (
-      <View testID="seri-yukleniyor" style={durumKabi}>
-        <YuklemeGostergesi mesaj={m.yukleniyor} />
-      </View>
-    );
+    return <View testID="seri-yukleniyor" style={durumKabi} />;
   }
 
   const sonrakiHedef = sonrakiHedefiBul(mevcutSeri);
 
+  // Yüklenirken bekleme göstergesi YOK: sayfa son hâlinin iskeletiyle (boş gök paneli) hemen
+  // çizilir, yıldızlar veri gelince oynar. Eski küçük gösterge önce kısa bir kutu çizip veri
+  // gelince sayfayı aşağı itiyordu. Sayılar yükleme bitene kadar görünmez (önce 0 sonra 25 olmasın).
+  const sayilar = yukleniyor ? { opacity: 0 } : undefined;
+
   const govde = (
-      <View className={gomulu ? '' : 'p-4 pb-10'}>
-        <View className="flex-row items-end mb-3">
+      <View
+        testID={yukleniyor ? 'seri-yukleniyor' : undefined}
+        accessibilityLabel={yukleniyor ? m.yukleniyor : undefined}
+        accessibilityState={{ busy: yukleniyor }}
+        className={gomulu ? '' : 'p-4 pb-10'}
+      >
+        <View className="flex-row items-end mb-3" style={sayilar} importantForAccessibility={yukleniyor ? 'no-hide-descendants' : 'auto'}>
           <View>
             <Text style={{ fontSize: 40, fontWeight: '700', color: renkler.metin, letterSpacing: -1 }}>
               {mevcutSeri}
@@ -127,7 +141,7 @@ export const SeriSekmesi: React.FC<{
           </View>
         </View>
 
-        <View className="mb-5">
+        <View className="mb-5" style={sayilar} importantForAccessibility={yukleniyor ? 'no-hide-descendants' : 'auto'}>
           <Tesbih mevcutSeri={mevcutSeri} hedefGun={sonrakiHedef?.gun ?? null} hedefAdi={hedefAdiniSecCumleDurumu(sonrakiHedef)} />
         </View>
 
@@ -140,6 +154,9 @@ export const SeriSekmesi: React.FC<{
           mevcutSeri={mevcutSeri}
           gezinme={gezinme}
           ayAnahtari={ayAnahtari}
+          oncesiBagli={oncesiBagli}
+          sonrasiBagli={sonrasiBagli}
+          bos={yukleniyor}
         />
 
         {/* Serinin dayandığı söz (issue #72) — sakin bir alıntı; imza öğesi gök paneli kalır.

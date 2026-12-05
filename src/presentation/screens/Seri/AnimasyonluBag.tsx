@@ -50,9 +50,12 @@ export interface AnimasyonluBagProps {
    * oluyorsa (veri değişimiyle sonradan beliren bir bağ) animasyon
    * OYNATILMAZ, NİHAİ (dashoffset 0) durumda doğar. */
   oynatildiRef: React.MutableRefObject<boolean>;
+  /** Çizgi rengi; yoksa gök ışığı. Kuyruk degrade (`url(#...)`) verir. */
+  renk?: string;
+  testID?: string;
 }
 
-export const AnimasyonluBag: React.FC<AnimasyonluBagProps> = ({ yol, kalinlik, opaklik, zaman, oynatildiRef }) => {
+export const AnimasyonluBag: React.FC<AnimasyonluBagProps> = ({ yol, kalinlik, opaklik, zaman, oynatildiRef, renk, testID }) => {
   const azaltilmisHareket = useReducedMotion();
   // Bu bağ İLK oynatım penceresinde mi mount oldu? Yalnız mount anında
   // (lazy initializer, render sırasında) okunur — `GokPaneli`'nin kendi mount
@@ -92,9 +95,10 @@ export const AnimasyonluBag: React.FC<AnimasyonluBagProps> = ({ yol, kalinlik, o
 
   return (
     <AnimatedPath
+      testID={testID}
       d={yol}
       fill="none"
-      stroke={GOK_TONLARI.ISIK}
+      stroke={renk ?? GOK_TONLARI.ISIK}
       strokeWidth={kalinlik}
       strokeOpacity={opaklik}
       strokeLinecap="round"
