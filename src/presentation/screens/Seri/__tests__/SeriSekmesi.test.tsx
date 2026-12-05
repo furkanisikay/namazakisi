@@ -67,22 +67,31 @@ function render(ui: React.ReactElement): renderer.ReactTestRenderer {
 
 describe('SeriSekmesi', () => {
   beforeEach(() => {
+    // Gövde bir kare sonra çizilir (SeriSekmesi > ilkKareGecti); testte kare hemen geçer.
+    jest.spyOn(global, 'requestAnimationFrame').mockImplementation((cb) => (cb(0), 0));
     jest.clearAllMocks();
     useAppSelectorMock.mockImplementation((selector: (s: unknown) => unknown) =>
       selector({ seri: { seriDurumu: { enUzunSeri: 32 } } })
     );
   });
 
-  test('YÜKLENİRKEN İSKELET: bekleme göstergesi yerine son düzen (boş gök paneli) hemen çizilir, sayılar gizli — veri gelince sayfa zıplamaz', () => {
+  test('yükleniyor durumunda yer tutucu çizilir, Tesbih/GokPaneli render EDİLMEZ', () => {
     useSeriAyiMock.mockReturnValue({ ...VARSAYILAN_HOOK_SONUCU, yukleniyor: true });
     const tree = render(<SeriSekmesi />);
+    expect(tree.root.findAllByType('Tesbih' as never)).toHaveLength(0);
+    expect(tree.root.findAllByType('GokPaneli' as never)).toHaveLength(0);
+    expect(tree.root.findByProps({ testID: 'seri-yukleniyor' }).props.accessibilityLabel).toContain('yükleniyor');
+  });
 
-    const kap = tree.root.findByProps({ testID: 'seri-yukleniyor' });
-    expect(kap.props.accessibilityState).toEqual({ busy: true });
-    expect(kap.props.accessibilityLabel).toContain('yükleniyor');
-    // Panel yer tutucu olarak çizilir (yıldızsız); başlık sayısı 0'dan 25'e sıçramasın diye gizli.
-    expect(tree.root.findByType('GokPaneli' as never).props.bos).toBe(true);
-    expect(tree.root.findByType('Tesbih' as never).parent!.props.style).toEqual({ opacity: 0 });
+  test('SEKME HIZI: veri hazır olsa da gövde ilk karede çizilmez, bir sonraki karede gelir (sekme önce açılsın)', () => {
+    const kareler: FrameRequestCallback[] = [];
+    const raf = jest.spyOn(global, 'requestAnimationFrame').mockImplementation((cb) => (kareler.push(cb), kareler.length));
+    useSeriAyiMock.mockReturnValue({ ...VARSAYILAN_HOOK_SONUCU, yukleniyor: false });
+    const tree = render(<SeriSekmesi />);
+    expect(tree.root.findAllByType('GokPaneli' as never)).toHaveLength(0);
+    act(() => kareler.forEach((cb) => cb(0)));
+    expect(tree.root.findAllByType('GokPaneli' as never)).toHaveLength(1);
+    raf.mockRestore();
   });
 
   test('NÖBETÇİ: okuma reddedilince sonsuz spinner YOK — kibar hata + "Yeniden deneyin" gösterilir, TEK mesaj (yinelenmez)', () => {

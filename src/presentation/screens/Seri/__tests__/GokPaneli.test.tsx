@@ -780,21 +780,12 @@ describe('GokPaneli', () => {
     expect(tree.root.findAll((d) => d.props.testID === 'gok-kuyruk-once')).toHaveLength(0);
   });
 
-  test('YÜKLENİRKEN İSKELET: bos iken zemin + başlık çizilir, yıldız/nabız/parıltı YOK; veri gelince açılış YİNE oynar', () => {
+  test('İLK ÇİZİM: ölçüm beklemeden zemin ve içerik çizilir (panel sıfır yükseklikten zıplamaz)', () => {
     const { izgara, zincirler } = ornekIzgaraKur();
-    const ui = (bos: boolean) => (
-      <GokPaneli izgara={izgara} zincirler={zincirler} ayAdi="Temmuz 2026" bugun="2026-07-10" tamGunEsigi={TAM_GUN_ESIGI} mevcutSeri={3} bos={bos} />
+    const tree = render(
+      <GokPaneli izgara={izgara} zincirler={zincirler} ayAdi="Temmuz 2026" bugun="2026-07-10" tamGunEsigi={TAM_GUN_ESIGI} mevcutSeri={3} />
     );
-    const tree = render(ui(true));
-    // Ölçüm beklemeden ilk çizimde zemin var (tahmini genişlik) — panel sıfır yükseklikten zıplamaz.
     expect(tree.root.findAll((d) => d.props.testID === 'gok-zemin').length).toBeGreaterThan(0);
-    expect(tree.root.findAll((d) => d.props.testID === 'gok-icerik')).toHaveLength(0);
-    expect(tree.root.findAllByType(Parilti)).toHaveLength(0);
-    expect(tree.root.findAllByType(BugununNabzi)).toHaveLength(0);
-    withTimingMock.mockClear();
-    act(() => tree.update(ui(false)));
-    // Yer tutucu açılışı tüketmedi: yıldızlar giriş animasyonunu kurar.
-    expect(withTimingMock).toHaveBeenCalled();
-    expect(tree.root.findAllByType(AnimasyonluYildiz).length).toBeGreaterThan(0);
+    expect(tree.root.findAll((d) => d.props.testID === 'gok-icerik').length).toBeGreaterThan(0);
   });
 });

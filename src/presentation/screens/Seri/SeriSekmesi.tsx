@@ -16,7 +16,7 @@
  * `useSeriAyi().hata` doluysa kibar bir mesaj + "Yeniden deneyin" gösterilir,
  * ekran sonsuza kadar dönmez.
  */
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { View, Text, ScrollView, TouchableOpacity } from 'react-native';
 import FontAwesome5 from '@expo/vector-icons/FontAwesome5';
 import { useRenkler } from '../../../core/theme';
@@ -73,6 +73,12 @@ export const SeriSekmesi: React.FC<{
     yenidenDene,
   } = useSeriAyi(gorunenAy);
 
+  const [ilkKareGecti, setIlkKareGecti] = useState(false);
+  useEffect(() => {
+    const id = requestAnimationFrame(() => setIlkKareGecti(true));
+    return () => cancelAnimationFrame(id);
+  }, []);
+
   // Gömülüyken dış ScrollView'da `flex-1` sıfır yüksekliğe iner → "Yeniden deneyin"
   // görünmezdi. İçerik yüksekliği + alt sınır kullanılır.
   const durumKabi = gomulu ? { minHeight: 240 } : { flex: 1 };
@@ -106,21 +112,18 @@ export const SeriSekmesi: React.FC<{
     );
   }
 
+  // Gövde sekmenin İLK karesinde çizilmez: sekme önce boş yer tutucuyla hemen açılır, panel bir
+  // sonraki karede gelir. Emülatör ölçümü: gövde ilk karede çizilince (iskelet denemesi) sekmeye
+  // geçiş 2 sn'den 6-10 sn'ye çıktı; dokunuşun karşılığı gecikmesin.
+  if (yukleniyor || !ilkKareGecti) {
+    return <View testID="seri-yukleniyor" accessibilityLabel={m.yukleniyor} style={durumKabi} />;
+  }
+
   const sonrakiHedef = sonrakiHedefiBul(mevcutSeri);
 
-  // Yüklenirken bekleme göstergesi YOK: sayfa son hâlinin iskeletiyle (boş gök paneli) hemen
-  // çizilir, yıldızlar veri gelince oynar. Eski küçük gösterge önce kısa bir kutu çizip veri
-  // gelince sayfayı aşağı itiyordu. Sayılar yükleme bitene kadar görünmez (önce 0 sonra 25 olmasın).
-  const sayilar = yukleniyor ? { opacity: 0 } : undefined;
-
   const govde = (
-      <View
-        testID={yukleniyor ? 'seri-yukleniyor' : undefined}
-        accessibilityLabel={yukleniyor ? m.yukleniyor : undefined}
-        accessibilityState={{ busy: yukleniyor }}
-        className={gomulu ? '' : 'p-4 pb-10'}
-      >
-        <View className="flex-row items-end mb-3" style={sayilar} importantForAccessibility={yukleniyor ? 'no-hide-descendants' : 'auto'}>
+      <View className={gomulu ? '' : 'p-4 pb-10'}>
+        <View className="flex-row items-end mb-3">
           <View>
             <Text style={{ fontSize: 40, fontWeight: '700', color: renkler.metin, letterSpacing: -1 }}>
               {mevcutSeri}
@@ -137,7 +140,7 @@ export const SeriSekmesi: React.FC<{
           </View>
         </View>
 
-        <View className="mb-5" style={sayilar} importantForAccessibility={yukleniyor ? 'no-hide-descendants' : 'auto'}>
+        <View className="mb-5">
           <Tesbih mevcutSeri={mevcutSeri} hedefGun={sonrakiHedef?.gun ?? null} hedefAdi={hedefAdiniSecCumleDurumu(sonrakiHedef)} />
         </View>
 
@@ -152,7 +155,6 @@ export const SeriSekmesi: React.FC<{
           ayAnahtari={ayAnahtari}
           oncesiBagli={oncesiBagli}
           sonrasiBagli={sonrasiBagli}
-          bos={yukleniyor}
         />
 
         {/* Serinin dayandığı söz (issue #72) — sakin bir alıntı; imza öğesi gök paneli kalır.

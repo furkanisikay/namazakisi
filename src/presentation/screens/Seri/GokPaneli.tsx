@@ -114,8 +114,6 @@ export interface GokPaneliProps {
   /** Zincir ilk hücreden önceki güne / son hücreden sonraki güne uzanıyorsa kenara kuyruk çizilir. */
   oncesiBagli?: boolean;
   sonrasiBagli?: boolean;
-  /** Veri okunurken: gök zemini ve başlık çizilir, yıldızlar gelmez (yer tutucu; sayfa zıplamaz). */
-  bos?: boolean;
 }
 
 // Yana kaydırma: bu kadar dp'den sonra ay değişir; dikey kaydırmadan ayırmak için
@@ -195,7 +193,6 @@ export const GokPaneli: React.FC<GokPaneliProps> = ({
   ayAnahtari,
   oncesiBagli = false,
   sonrasiBagli = false,
-  bos = false,
 }) => {
   const renkler = useRenkler();
   const azaltilmisHareket = useReducedMotion();
@@ -223,12 +220,11 @@ export const GokPaneli: React.FC<GokPaneliProps> = ({
   // kurulumu) SONRAYA erteler; sonraki bir commit'te (veri değişimiyle) yeni
   // doğan bir çocuk ise ref'i çoktan `true` bulup nihai durumda doğar.
   const oynatildiRef = useRef(false);
-  // Yer tutucu (`bos`) çizimi açılışı tüketmez: yıldızlar veri gelince doğup oynar.
   useEffect(() => {
-    if (panelGenislik > 0 && !bos) {
+    if (panelGenislik > 0) {
       oynatildiRef.current = true;
     }
-  }, [panelGenislik, bos]);
+  }, [panelGenislik]);
 
   const onLayout = useCallback((e: LayoutChangeEvent) => {
     const genislik = e.nativeEvent.layout.width;
@@ -402,7 +398,7 @@ export const GokPaneli: React.FC<GokPaneliProps> = ({
         {/* Bugünün nabzı — sonsuz animasyon Svg'nin DIŞINDA (zemin ile içerik
             arasında). Hücrenin gerçek (ölçeklenmemiş) boyutuna göre; `merkezY`'ye
             `HEADER_YUKSEKLIK` eklenir (`Parilti` ile aynı sözleşme). */}
-        {!bos && izgara.map((gun, i) => {
+        {izgara.map((gun, i) => {
           if (gun.tarih !== bugun) {
             return null;
           }
@@ -421,7 +417,6 @@ export const GokPaneli: React.FC<GokPaneliProps> = ({
 
         {/* İçerik — açılış animasyonu bitince hiç geçersiz kılınmaz (önbellek
             bitmap'i kaydırmada yalnız kopyalanır). Zemini YOK (şeffaf). */}
-        {!bos && (
         <Svg testID="gok-icerik" width={panelGenislik} height={govdeYukseklik} style={{ position: 'absolute', left: 0, top: 0 }}>
           <Defs>
             {/* Yıldız hâlesi — merkezde renk, kenarda şeffaf (blur DEĞİL, spec §3.2).
@@ -595,7 +590,6 @@ export const GokPaneli: React.FC<GokPaneliProps> = ({
           </G>
 
         </Svg>
-        )}
 
         {/* 5) Ay adı + gün harfleri — koyu zeminin İÇİNDE (header payında), ama SVG'nin
             DIŞINDA RN `Text` ile: react-native-svg `Text` Arap harflerini birbirine bağlamaz
@@ -650,7 +644,7 @@ export const GokPaneli: React.FC<GokPaneliProps> = ({
             koordinat verir, ızgara katmanı Svg içinde o kadar aşağı
             kaydırılmıştır (panel `overflow: hidden` olduğu için taşma
             sorunu yok). */}
-        {!bos && izgara.map((gun, i) => {
+        {izgara.map((gun, i) => {
           // 5/5 kuralı `core/seri/zincir.ts > besTeBesMi`'de PAYLAŞILAN.
           if (!besTeBesMi(gun.durum)) {
             return null;
