@@ -4,7 +4,7 @@
 
 <!-- OTOMATIK bölgeler (OTOMATIK:BASLA … OTOMATIK:BITIR) scripts/belgeleri-guncelle.js ile kaynaktan üretilir; elle düzenlemeyin. -->
 <!-- OTOMATIK:BASLA rozetler -->
-![Sürüm](https://img.shields.io/badge/s%C3%BCr%C3%BCm-0.73.0-2e7d32.svg) ![Lisans](https://img.shields.io/badge/license-GPLv3-blue.svg) ![Platform](https://img.shields.io/badge/platform-Android%20%7C%20iOS%20%7C%20Wear%20OS%20%7C%20watchOS-lightgrey.svg) ![Çevrimdışı](https://img.shields.io/badge/mode-Offline%20First-green.svg)
+![Sürüm](https://img.shields.io/badge/s%C3%BCr%C3%BCm-0.74.0-2e7d32.svg) ![Lisans](https://img.shields.io/badge/license-GPLv3-blue.svg) ![Platform](https://img.shields.io/badge/platform-Android%20%7C%20iOS%20%7C%20Wear%20OS%20%7C%20watchOS-lightgrey.svg) ![Çevrimdışı](https://img.shields.io/badge/mode-Offline%20First-green.svg)
 <!-- OTOMATIK:BITIR rozetler -->
 
 Namaz Akışı, internet bağlantısına ihtiyaç duymadan namaz vakitlerini takip etmenizi, kaza namazlarınızı kaydetmenizi ve ibadet istikrarınızı korumanızı sağlayan modern, açık kaynaklı bir mobil uygulamadır.
@@ -17,7 +17,7 @@ Namaz Akışı, internet bağlantısına ihtiyaç duymadan namaz vakitlerini tak
   <a href="https://apps.apple.com/tr/app/id6813061360"><img alt="App Store'dan indirin" height="40" src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/tr-tr"></a>
 </p>
 
-Kaynak koddaki sürüm: **0.73.0** · Mağazada: Google Play: **0.72.1** · App Store: **0.72.1**
+Kaynak koddaki sürüm: **0.74.0** · Mağazada: Google Play: **0.73.0** · App Store: **0.72.1**
 <!-- OTOMATIK:BITIR magaza -->
 
 ## 📸 Ekran Görüntüleri
@@ -441,7 +441,7 @@ Kareler mağazadaki listelerle (Google Play, App Store) ve uygulamanın ekran g�
 <!-- OTOMATIK:BASLA platformlar -->
 | Cihaz | Durum |
 |---|---|
-| 📱 Android telefon, tablet ve katlanabilir | [Google Play](https://play.google.com/store/apps/details?id=com.furkanisikay.namazakisi) · 0.72.1 |
+| 📱 Android telefon, tablet ve katlanabilir | [Google Play](https://play.google.com/store/apps/details?id=com.furkanisikay.namazakisi) · 0.73.0 |
 | 🍏 iPhone | [App Store](https://apps.apple.com/tr/app/id6813061360) · 0.72.1 |
 | ⌚ Wear OS saat | Google Play'de yayında (telefon uygulamasıyla birlikte) |
 | 📺 Android TV | Google Play |
@@ -468,6 +468,7 @@ Bu proje, ticari bir kaygı güdülmeden, **"Sadaka-i Cariye"** niyetiyle geliş
 ### 🆕 Son Eklenenler
 
 <!-- OTOMATIK:BASLA yenilikler -->
+- **Toplantı vakte denk gelirse haber verelim** — Takviminizdeki bir etkinlik bir namaz vaktinin sonunu kaplıyorsa, etkinlik başlamadan önce "toplantıdan önce kılın" diye uyaralım. Hangi takvimlerin sayılacağını siz seçersiniz. <sub>Android · iOS · 0.74.0</sub>
 - **İleriki günlerin vakitlerine bakın** — Ana ekranı sola kaydırarak ya da tarihe dokunarak önümüzdeki 30 günün namaz vakitlerini görebilirsiniz. <sub>Android · iOS · 0.73.0</sub>
 - **Hatırlatma sesini siz seçin** — "Vakit çıkmadan" hatırlatmaları ve vakit bildirimleri için uygulamanın seslerinden birini seçebilir ya da kendi ses dosyanızı ekleyebilirsiniz. <sub>iOS · 0.72.0</sub>
 - **Günün ayeti ana ekranınızda** — Her gün imsakta değişen bir ayeti ve mealini ana ekranınıza widget olarak ekleyebilir, isterseniz kilit ekranınızın duvar kâğıdı yapabilirsiniz. <sub>Android · 0.72.0</sub>
@@ -475,11 +476,11 @@ Bu proje, ticari bir kaygı güdülmeden, **"Sadaka-i Cariye"** niyetiyle geliş
 - **Uygulama 78 dilde** — Ayarlar › Dil bölümünden 78 dilden birini seçebilirsiniz. Bildirimler, sesli okuma ve widget da seçtiğiniz dilde olur. <sub>Android · iOS · 0.71.0</sub>
 - **Dünyanın her yerinde doğru vakit** — Türkiye dışındaki bir şehri de seçebilirsiniz. Vakitler o ülkenin camilerinin uyduğu takvime göre hesaplanır. <sub>Android · iOS · 0.71.0</sub>
 - **Allah kabul etsin** — Namazı işaretlediğinizde "Allah kabul etsin" yazar. Cuma, kandil, bayram ve Ramazan günlerinde başlıkta kısa bir selam görürsünüz. <sub>Android · iOS · 0.70.0</sub>
-- **Verileriniz tüm cihazlarınızda** — Kıldığınız namazları, seri ve kaza defterinizi kendi Google Drive alanınızda saklayıp diğer telefonunuz ya da tabletinizle eşitleyebilirsiniz. Veriler sizin belirlediğiniz parolayla şifrelenir. <sub>Android · 0.69.0</sub>
 
 <details>
 <summary>Diğer 37 özellik</summary>
 
+- **Verileriniz tüm cihazlarınızda** — Kıldığınız namazları, seri ve kaza defterinizi kendi Google Drive alanınızda saklayıp diğer telefonunuz ya da tabletinizle eşitleyebilirsiniz. Veriler sizin belirlediğiniz parolayla şifrelenir. <sub>Android · 0.69.0</sub>
 - **Telefon ve tablet birlikte** — Tabletinizi telefonunuza ekleyin: birinde işaretlediğiniz namaz öbürüne de geçer. Hesap yok, sunucu yok; yalnız evinizin Wi-Fi ağı. <sub>Android · iOS · 0.60.0</sub>
 - **TV kıldığınız namazları da bilir** — Cihazlarım sayfasından evdeki TV’leri yönetin. İsterseniz TV, kıldığınız namazları bilir; vakit daralırken kılmadıysanız ekranın altında sessiz bir bant gösterir. <sub>Android · iOS · 0.65.0</sub>
 - **Vakit girince kendi sesiniz çalsın** — Her vakit için bildirim sesini ayrı seçin; telefonunuzdaki bir ses dosyasını, örneğin sevdiğiniz bir ezan kaydını da ekleyebilirsiniz. <sub>Android · 0.64.0</sub>
@@ -491,7 +492,6 @@ Bu proje, ticari bir kaygı güdülmeden, **"Sadaka-i Cariye"** niyetiyle geliş
 - **Cuma namazı hatırlatması** — Her cuma, öğle vaktinden istediğiniz kadar önce hatırlatalım — camiye rahatça yetişin. <sub>Android · iOS · 0.37.0</sub>
 - **Camiye zamanında yetişin** — Camide kılmak istediğiniz vakitleri seçin; ezandan, camiye yürüme süreniz kadar önce hatırlatalım. <sub>Android · iOS · 0.37.0</sub>
 - **Yatmadan önce hatırlatma** — Her zamanki yatış saatinizi girin; yatsıyı işaretlemediyseniz uyumadan önce hatırlatalım, gün sonunda eksik vakitlerinizi tek bildirimde görün. <sub>Android · iOS · 0.37.0</sub>
-- **Toplantı vakte denk gelirse haber verelim** — Takviminizdeki bir etkinlik bir namaz vaktinin sonunu kaplıyorsa, etkinlik başlamadan önce "toplantıdan önce kılın" diye uyaralım. <sub>Android · iOS · 0.37.0</sub>
 - **Nafile namaz vakitleri** — Kuşluk, evvâbîn ve teheccüd vakitlerini ana ekranda görebilir, namaz hatırlatmasındaki gibi birden çok hatırlatma kurabilirsiniz. <sub>Android · iOS · 0.34.0</sub>
 - **Hatırlatmalarda gerçek alarm** — İstediğiniz hatırlatma adımında "Gerçek alarm"ı açın: o adımda telefonunuzun alarmı çalar, sessiz moddayken de duyulur. <sub>Android · iOS · 0.34.0</sub>
 - **Kaza Defteri her hareketi hatırlıyor** — Eklediğiniz, kıldığınız ve bildirimden gelen her kaza ayrı bir satır olarak saklanır; yeniden hesapladığınızda emeğiniz kaybolmaz. İsterseniz kılınmayan farzlar namaz günü bitince kendiliğinden eklenir. <sub>Android · iOS · 0.33.0</sub>
