@@ -114,6 +114,33 @@ describe('useSeriAyi', () => {
     await waitFor(() => expect(localTarihAraligindakiNamazlariGetir).toHaveBeenCalledTimes(1));
   });
 
+  const tam = (tarih: string) => ({ tarih, namazlar: [1, 2, 3, 4, 5].map(() => ({ tamamlandi: true })) });
+
+  it('GERİ DÖNÜŞ TAKILMASI: tazelemede kayıtlar değişmediyse ızgara AYNI nesne kalır (gök paneli yeniden çizilmez), değiştiyse yenilenir', async () => {
+    const sabitState = stateOlustur();
+    (useAppSelector as unknown as jest.Mock).mockImplementation(
+      (selector: (state: ReturnType<typeof stateOlustur>) => unknown) => selector(sabitState)
+    );
+    const ay = 2026 * 12 + 9;
+    (localTarihAraligindakiNamazlariGetir as jest.Mock).mockResolvedValue({ basarili: true, veri: [tam('2026-10-05')] });
+    const { result, rerender } = renderHook(({ t }: { t: number }) => useSeriAyi(ay, t), { initialProps: { t: 1 } });
+    await waitFor(() => expect(result.current.yukleniyor).toBe(false));
+    const ilkIzgara = result.current.izgara;
+
+    (localTarihAraligindakiNamazlariGetir as jest.Mock).mockClear();
+    rerender({ t: 2 });
+    await waitFor(() => expect(localTarihAraligindakiNamazlariGetir).toHaveBeenCalledTimes(1));
+    await act(async () => {});
+    expect(result.current.izgara).toBe(ilkIzgara);
+
+    (localTarihAraligindakiNamazlariGetir as jest.Mock).mockResolvedValue({
+      basarili: true,
+      veri: [tam('2026-10-05'), tam('2026-10-06')],
+    });
+    rerender({ t: 3 });
+    await waitFor(() => expect(result.current.izgara).not.toBe(ilkIzgara));
+  });
+
   it('AY SINIRINI AŞAN SERİ: ızgaranın ilk günü ile bir önceki gün tamsa oncesiBagli, son günü ile sonraki gün tamsa sonrasiBagli', async () => {
     // Ekim 2026 ızgarası 28 Eylül – 1 Kasım; okuma 27 Eylül – 2 Kasım.
     const tam = (tarih: string) => ({ tarih, namazlar: [1, 2, 3, 4, 5].map(() => ({ tamamlandi: true })) });
@@ -295,6 +322,16 @@ describe('useSeriAyi', () => {
     });
     jest.setSystemTime(tarih);
   };
+
+  it('GERİ DÖNÜŞ: sekme mount kaldığı için gece bırakılıp ertesi gün dönülünce (tazeleme) bugün güncellenir', async () => {
+    zamaniKur(new Date(2026, 9, 5, 12, 0, 0));
+    const { result, rerender } = renderHook(({ t }: { t: number }) => useSeriAyi(undefined, t), { initialProps: { t: 1 } });
+    await waitFor(() => expect(result.current.yukleniyor).toBe(false));
+    expect(result.current.bugun).toBe('2026-10-05');
+    jest.setSystemTime(new Date(2026, 9, 6, 12, 0, 0));
+    rerender({ t: 2 });
+    await waitFor(() => expect(result.current.bugun).toBe('2026-10-06'));
+  });
 
   it('KRİTİK (hidrasyon zıplaması): imsak kaynağı hazır DEĞİLKEN bugun 05:00 fallback\'inde SABİT kalır', async () => {
     // 04:00 — yaz imsağından (03:30) SONRA ama 05:00'ten ÖNCE. Kaynak hazır
