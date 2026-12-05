@@ -75,7 +75,7 @@ export class TakvimServisi {
         }
     }
 
-    public async cihazTakvimleriniGetir(): Promise<Array<{ id: string; title: string; color: string }>> {
+    public async cihazTakvimleriniGetir(): Promise<Array<{ id: string; title: string; color: string; birincil: boolean }>> {
         try {
             const izin = await this.izinIste();
             if (!izin) return [];
@@ -87,6 +87,8 @@ export class TakvimServisi {
                     id: t.id,
                     title: t.title,
                     color: t.color || '#007AFF',
+                    // Android: hesabın ana takvimi (iOS alanı doldurmaz).
+                    birincil: t.isPrimary === true,
                 }));
         } catch (hata) {
             Logger.error('TakvimServisi', 'Takvimler getirilemedi', hata);

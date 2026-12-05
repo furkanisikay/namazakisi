@@ -63,9 +63,11 @@ jest.mock('../../../../domain/services/TakvimCakismaServisi', () => ({
 }));
 const mockIzinDurumu = jest.fn();
 const mockIzinIste = jest.fn();
+const mockTakvimListesi = jest.fn();
 jest.mock('../../../../domain/services/TakvimEtkinlikOkuyucu', () => ({
     takvimIzinDurumunuOku: (...a: unknown[]) => mockIzinDurumu(...a),
     takvimIzniIste: (...a: unknown[]) => mockIzinIste(...a),
+    cakismaTakvimleriniListele: (...a: unknown[]) => mockTakvimListesi(...a),
 }));
 
 import { TakvimCakismaBolumu, takvimCakismaYonGerekcesi } from '../TakvimCakismaBolumu';
@@ -90,6 +92,13 @@ beforeEach(() => {
     mockDisk = takvimCakismaAyarlariniNormalize(null);
     mockIzinDurumu.mockResolvedValue('verilmedi');
     mockIzinIste.mockResolvedValue({ verildi: true, tekrarSorulabilir: true });
+    mockTakvimListesi.mockResolvedValue({
+        durum: 'tamam',
+        takvimler: [
+            { id: 'k1', ad: 'Kişisel', renk: '#4285F4', hesap: 'a@b.c', yakinEtkinlik: 0 },
+            { id: 'k2', ad: 'Ailenin takvimi', renk: '#E67C73', hesap: null, yakinEtkinlik: 5 },
+        ],
+    });
 });
 
 describe('TakvimCakismaBolumu', () => {
@@ -181,8 +190,10 @@ describe('TakvimCakismaBolumu', () => {
         const ekran = kur();
         expect(await ekran.findByTestId('yon-sabit-gerekcesi')).toBeTruthy();
         expect(ekran.getByText(takvimCakismaYonGerekcesi())).toBeTruthy();
-        expect(ekran.getByText(/Sesli okumada ve gerçek alarm ekranında ad hiçbir zaman yer almaz/)).toBeTruthy();
+        expect(ekran.getByText(/Açarsanız ad kilit ekranında da görünür/)).toBeTruthy();
         expect(ekran.getByText(/ilk uyarı etkinlikten 30 dk önce gelir/)).toBeTruthy();
+        // Sayılmayan etkinlikler paragraf değil, çip.
+        expect(ekran.getByText('Tüm gün')).toBeTruthy();
         fireEvent.press(ekran.getByLabelText('Takvim çakışması akışını önizleyin'));
         expect(ekran.getByText('Takvim çakışması akışı')).toBeTruthy();
     });
@@ -240,5 +251,34 @@ describe('TakvimCakismaBolumu — İngilizce', () => {
         } finally {
             act(() => geri());
         }
+    });
+
+    it('SAYILAN TAKVİMLER: varsayılan "Tümü"; işareti kaldırılan takvim diske dışlama olarak yazılır, özet "1 / 2" olur', async () => {
+        mockDisk = takvimCakismaAyarlariniNormalize({ aktif: true, rizaZamani: '2026-10-01T00:00:00.000Z' });
+        mockIzinDurumu.mockResolvedValue('verildi');
+        const ekran = kur();
+        expect(await ekran.findByText('Tümü')).toBeTruthy();
+        fireEvent.press(ekran.getByTestId('takvim-secim-satiri'));
+        // Hangi takvimin uyarı ürettiği satırda görünür.
+        expect(ekran.getByText('7 günde 5 etkinlik')).toBeTruthy();
+        expect(ekran.getByText('7 günde etkinlik yok')).toBeTruthy();
+        fireEvent.press(ekran.getByTestId('takvim-secim-k2'));
+        // Taslak: her dokunuşta yazılmaz.
+        expect(mockDisk.haricTakvimler).toBeUndefined();
+        fireEvent.press(ekran.getByTestId('takvim-secim-tamam'));
+        await waitFor(() => expect(mockDisk.haricTakvimler).toEqual(['k2']));
+        expect(await ekran.findByText('1 / 2')).toBeTruthy();
+        expect(mockPlanla).toHaveBeenCalled();
+    });
+
+    it('SAYILAN TAKVİMLER: hepsinin işareti kalkınca uyarı gelmeyeceği söylenir', async () => {
+        mockDisk = takvimCakismaAyarlariniNormalize({ aktif: true, rizaZamani: '2026-10-01T00:00:00.000Z' });
+        mockIzinDurumu.mockResolvedValue('verildi');
+        const ekran = kur();
+        fireEvent.press(await ekran.findByTestId('takvim-secim-satiri'));
+        await ekran.findByTestId('takvim-secim-k1');
+        fireEvent.press(ekran.getByTestId('takvim-secim-k1'));
+        fireEvent.press(ekran.getByTestId('takvim-secim-k2'));
+        expect(ekran.getByText('Hiçbiri seçili değil, uyarı gelmez')).toBeTruthy();
     });
 });

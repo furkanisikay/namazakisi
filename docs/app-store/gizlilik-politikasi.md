@@ -4,7 +4,7 @@ title: Gizlilik Politikası — Namaz Akışı
 
 # Gizlilik Politikası — Namaz Akışı
 
-**Son güncelleme:** 20 Ekim 2026
+**Son güncelleme:** 23 Kasım 2026
 
 Namaz Akışı, hiçbir kişisel verinizi toplamaz, saklamaz veya üçüncü taraflarla
 paylaşmaz. Uygulamayı kullanmak için hesap açmanız gerekmez.
@@ -24,7 +24,11 @@ paylaşmaz. Uygulamayı kullanmak için hesap açmanız gerekmez.
 Namaz vakitleri bulunduğunuz yerin enlem ve boylamından hesaplanır. Konumunuz:
 
 - yalnızca bu hesap için kullanılır,
-- telefonunuzun içinde kalır, **hiçbir sunucuya gönderilmez**,
+- telefonunuzun içinde saklanır ve **geliştiriciye ulaşmaz**; bizim bir sunucumuz yoktur,
+- "Konumumu kullan" seçeneğinde bulunduğunuz yerin adı (ilçe ve şehir), telefonunuzun
+  kendi konum hizmetinden alınır. Bu, harita ve hava durumu uygulamalarının da kullandığı,
+  telefonunuzda zaten bulunan hizmettir (Android'de Google, iPhone'da Apple) ve kendi
+  gizlilik koşullarına göre çalışır. Şehrinizi elle seçerseniz bu adım da olmaz,
 - Wear OS saat uygulamasını kullanıyorsanız, saatteki kıble pusulası için
   **yaklaşık** konumunuz (yaklaşık 11 km hassasiyetle yuvarlanmış enlem ve boylam)
   telefonunuzdan **yalnızca kendi saatinize**, Google'ın Wear OS veri eşitlemesiyle
@@ -108,13 +112,18 @@ hiçbir ağ kullanılmaz. iPhone ilk aktarımda "yerel ağ" izni sorar.
 ## İnternet kullanımı
 
 Uygulama namaz vakitleri için internete **ihtiyaç duymaz**. İnternet yalnızca şu
-iki durumda ve yalnızca bilgi **indirmek** için kullanılır:
+durumlarda ve yalnızca bilgi **indirmek** için kullanılır:
 
 1. **Şehir listesi:** Konumu elle seçerken il ve ilçe listesi `turkiyeapi.dev`
    adresinden indirilir. Bu istekte size ait hiçbir bilgi gönderilmez; liste
    ayrıca uygulamanın içinde çevrimdışı olarak da bulunur.
 2. **Güncelleme kontrolü (yalnız Android):** Yeni sürüm olup olmadığı sorulur.
    iOS'ta güncellemeler App Store üzerinden gelir; uygulama böyle bir istek yapmaz.
+3. **Cami haritası:** Camideyim'deki haritayı açtığınızda harita görselleri, açık
+   kaynaklı harita hizmeti OpenFreeMap'ten (`tiles.openfreemap.org`) indirilir. Her
+   harita uygulamasında olduğu gibi yalnızca ekranda baktığınız bölgenin görselleri
+   istenir; konumunuz, cami bilgileriniz ya da başka bir bilginiz gönderilmez.
+   Haritayı açmazsanız bu indirme de olmaz.
 
 ## Verilerinizin saklanması
 

@@ -118,7 +118,7 @@ export const hatirlatma: Sozluk['hatirlatma'] = {
     muhasebeBaslik: 'Gün sonu hesabatı',
     muhasebeAciklama: 'Qeyd olunmamış vaxtları göstərir; tək çatışmayan varsa, bildirişdən qeyd edə və ya qəzaya əlavə edə bilərsiniz.',
     sesliAltBaslik: 'Yatmaq xatırlatmasında səsli oxuma',
-    not: 'İlk xatırlatma yatmazdan {dk} dəq əvvəl gəlir; təkrarlar eyni məzmunu daşıyır. İşa vaxtı uzundur; qoruyucunun “vaxt çıxır” xəbərdarlığı səhərə qalır, bu xatırlatma isə yuxuya getməzdən əvvəl gəlir. Xüsusi gün aralığında göndərilmir.',
+    not: 'İlk xatırlatma yatmazdan {dk} dəq əvvəl gəlir; təkrarlar eyni məzmunu daşıyır. Xüsusi gün aralığında göndərilmir.',
   },
   pencere: {
     seviye: { nazik: 'Yumşaq xatırlatma', uyari: 'Xəbərdarlıq', sert: 'Sərt xəbərdarlıq', acil: 'Təcili' },

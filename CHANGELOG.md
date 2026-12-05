@@ -5,6 +5,11 @@ Bu dosyada projenin tüm önemli değişiklikleri belgelenmiştir.
 Format [Keep a Changelog](https://keepachangelog.com/tr/1.0.0/) standardına dayanmaktadır.
 [Semantik Sürümleme](https://semver.org/lang/tr/) kullanılmaktadır.
 
+## [0.74.0] - 2026-12-05
+
+### Eklendi
+- [takvim] toplantı uyarısında sayılan takvimleri seçme ve takvim ekranını sadeleştirme (#417)
+
 ## [0.73.0] - 2026-12-04
 
 ### Eklendi

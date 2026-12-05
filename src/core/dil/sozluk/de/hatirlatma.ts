@@ -114,7 +114,7 @@ export const hatirlatma: Sozluk['hatirlatma'] = {
     muhasebeBaslik: 'Tagesrückblick',
     muhasebeAciklama: 'Zeigt nicht markierte Gebetszeiten; fehlt nur eine, können Sie sie in der Benachrichtigung markieren oder als Nachholgebet eintragen.',
     sesliAltBaslik: 'Vorlesen bei der Erinnerung vor dem Schlafen',
-    not: 'Die erste Erinnerung kommt {dk} Min. vor dem Schlafengehen; Wiederholungen haben denselben Inhalt. Die Isha-Zeit ist lang; der Hinweis „Zeit endet“ des Wächters käme erst gegen Morgen, diese Erinnerung kommt vor dem Einschlafen. An besonderen Tagen wird sie nicht gesendet.',
+    not: 'Die erste Erinnerung kommt {dk} Min. vor dem Schlafengehen; Wiederholungen haben denselben Inhalt. An besonderen Tagen wird sie nicht gesendet.',
   },
   pencere: {
     seviye: { nazik: 'Sanfte Erinnerung', uyari: 'Mahnung', sert: 'Strenge Mahnung', acil: 'Dringend' },

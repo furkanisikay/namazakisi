@@ -109,21 +109,35 @@ const kopyala = (s: TakvimOkumaSonucu): TakvimOkumaSonucu =>
     s.durum === 'tamam' ? { durum: 'tamam', etkinlikler: s.etkinlikler.map((e) => ({ ...e })) } : s;
 
 /**
- * [baslangic, bitis) aralığındaki etkinlikleri tüm etkinlik takvimlerinden
- * okuyup çakışma süzgecinden geçirir. ASLA fırlatmaz. Aynı aralığın eşzamanlı
- * okumaları tek köprü turunu paylaşır.
+ * [baslangic, bitis) aralığındaki etkinlikleri kullanıcının SAYILAN takvimlerinden
+ * (`haricTakvimler` dışındakiler) okuyup çakışma süzgecinden geçirir. ASLA fırlatmaz.
+ * Aynı aralığın ve aynı dışlama listesinin eşzamanlı okumaları tek köprü turunu paylaşır.
  */
-export async function cakismaEtkinlikleriniOku(baslangic: Date, bitis: Date): Promise<TakvimOkumaSonucu> {
-    const anahtar = `${baslangic.getTime()}|${bitis.getTime()}`;
+export async function cakismaEtkinlikleriniOku(
+    baslangic: Date,
+    bitis: Date,
+    haricTakvimler: readonly string[] = []
+): Promise<TakvimOkumaSonucu> {
+    const haric = [...haricTakvimler].sort();
+    const anahtar = `${baslangic.getTime()}|${bitis.getTime()}|${haric.join(',')}`;
     let okuma = surenOkumalar.get(anahtar);
     if (!okuma) {
-        okuma = etkinlikleriOku(baslangic, bitis).finally(() => surenOkumalar.delete(anahtar));
+        okuma = etkinlikleriOku(baslangic, bitis, new Set(haric)).finally(() => surenOkumalar.delete(anahtar));
         surenOkumalar.set(anahtar, okuma);
     }
     return kopyala(await okuma);
 }
 
-async function etkinlikleriOku(baslangic: Date, bitis: Date): Promise<TakvimOkumaSonucu> {
+type HamTakvim = { id?: unknown; type?: unknown };
+
+/** Okunacak takvim kimlikleri. Doğum günü takvimi (iOS) yalnız tüm gün etkinliği taşır; okumaya gerek yok. */
+const okunacakKimlikler = (takvimler: readonly HamTakvim[], haric: ReadonlySet<string>): string[] =>
+    takvimler
+        .filter((t) => String(t.type ?? '') !== 'birthdays')
+        .map((t) => t.id)
+        .filter((id): id is string => typeof id === 'string' && id.length > 0 && !haric.has(id));
+
+async function etkinlikleriOku(baslangic: Date, bitis: Date, haric: ReadonlySet<string>): Promise<TakvimOkumaSonucu> {
     const Calendar = modulAl();
     if (!Calendar) return { durum: 'hata' };
     const izin = await takvimIzinDurumunuOku();
@@ -132,11 +146,7 @@ async function etkinlikleriOku(baslangic: Date, bitis: Date): Promise<TakvimOkum
     if (izin === 'bilinmiyor') return { durum: 'hata' };
     try {
         const takvimler = await Calendar.getCalendarsAsync(Calendar.EntityTypes.EVENT);
-        const kimlikler = takvimler
-            // Doğum günü takvimi (iOS) yalnız tüm gün etkinliği taşır; okumaya gerek yok.
-            .filter((t) => String(t.type ?? '') !== 'birthdays')
-            .map((t) => t.id)
-            .filter((id): id is string => typeof id === 'string' && id.length > 0);
+        const kimlikler = okunacakKimlikler(takvimler, haric);
         if (kimlikler.length === 0) return { durum: 'tamam', etkinlikler: [] };
         const hamlar = (await Calendar.getEventsAsync(kimlikler, baslangic, bitis)) as HamTakvimEtkinligi[];
         const etkinlikler = etkinlikleriSuz(hamlar);
@@ -144,6 +154,63 @@ async function etkinlikleriOku(baslangic: Date, bitis: Date): Promise<TakvimOkum
         return { durum: 'tamam', etkinlikler };
     } catch (e) {
         Logger.warn('TakvimEtkinlikOkuyucu', 'Etkinlikler okunamadi', e);
+        return { durum: 'hata' };
+    }
+}
+
+/** Seçim ekranındaki bir cihaz takvimi. */
+export interface CakismaTakvimi {
+    id: string;
+    ad: string;
+    renk: string;
+    /** Hesap adı (Google hesabı, iCloud…); yoksa null. */
+    hesap: string | null;
+    /** Önümüzdeki 7 günde çakışmada SAYILACAK etkinlik sayısı (süzgeçten geçen). */
+    yakinEtkinlik: number;
+}
+
+export type TakvimListeSonucu = { durum: 'tamam'; takvimler: CakismaTakvimi[] } | { durum: 'izinYok' } | { durum: 'hata' };
+
+/** Seçim ekranındaki "önümüzdeki günlerde kaç etkinlik" sayımının ufku. */
+export const TAKVIM_SECIM_UFKU_GUN = 7;
+
+/**
+ * Çakışmada sayılabilecek cihaz takvimleri + her birinin yakın etkinlik sayısı (kullanıcı
+ * hangi takvimin uyarı ürettiğini görsün). Yalnız ekrandan çağrılır, izin İSTEMEZ, ASLA fırlatmaz.
+ * Etkinlik verisi yalnız sayıya iner, saklanmaz.
+ */
+export async function cakismaTakvimleriniListele(simdi: Date = new Date()): Promise<TakvimListeSonucu> {
+    const Calendar = modulAl();
+    if (!Calendar) return { durum: 'hata' };
+    const izin = await takvimIzinDurumunuOku();
+    if (izin === 'verilmedi') return { durum: 'izinYok' };
+    if (izin === 'bilinmiyor') return { durum: 'hata' };
+    try {
+        const hamlar = await Calendar.getCalendarsAsync(Calendar.EntityTypes.EVENT);
+        const kimlikler = okunacakKimlikler(hamlar, new Set());
+        const sayilar = new Map<string, number>();
+        if (kimlikler.length > 0) {
+            const bitis = new Date(simdi.getTime() + TAKVIM_SECIM_UFKU_GUN * 24 * 60 * 60 * 1000);
+            const etkinlikler = (await Calendar.getEventsAsync(kimlikler, simdi, bitis)) as Array<
+                HamTakvimEtkinligi & { calendarId?: unknown }
+            >;
+            for (const e of etkinlikler) {
+                if (typeof e.calendarId !== 'string' || etkinlikleriSuz([e]).length === 0) continue;
+                sayilar.set(e.calendarId, (sayilar.get(e.calendarId) ?? 0) + 1);
+            }
+        }
+        const takvimler = hamlar
+            .filter((t) => kimlikler.includes(t.id))
+            .map((t) => ({
+                id: t.id,
+                ad: t.title || t.id,
+                renk: t.color || '#888888',
+                hesap: t.source?.name || null,
+                yakinEtkinlik: sayilar.get(t.id) ?? 0,
+            }));
+        return { durum: 'tamam', takvimler };
+    } catch (e) {
+        Logger.warn('TakvimEtkinlikOkuyucu', 'Takvimler listelenemedi', e);
         return { durum: 'hata' };
     }
 }

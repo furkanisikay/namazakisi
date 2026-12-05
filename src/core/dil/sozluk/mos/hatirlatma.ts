@@ -114,7 +114,7 @@ export const hatirlatma: Sozluk['hatirlatma'] = {
     muhasebeBaslik: 'Raarã baasg gesgo',
     muhasebeAciklama: 'A wilgda pʋʋs-rãmb nins b sẽn pa gʋls ye; a ye bal sã n põsa, y tõe n gʋls-a maa y paas-a rolbẽ kibarã pʋgẽ.',
     sesliAltBaslik: 'Karengo ne koɛɛg gõeem tẽegrã yĩnga',
-    not: 'Tẽegr sẽn deng pĩndã wata {dk} min gõeem wakatã taoore; leb-n-maanã tara bũmb a ye. Sãanfo wakatã yaa woglem; Gũudã "wakatã saada" kibarã wata yibeoog pẽnem, rẽ n so tɩ tẽegr-kãngã wata y sẽn na n gõe taoore. B pa tʋmd-a rasem sẽn tar sabab pʋgẽ ye.',
+    not: 'Tẽegr sẽn deng pĩndã wata {dk} min gõeem wakatã taoore; leb-n-maanã tara bũmb a ye. B pa tʋmd-a rasem sẽn tar sabab pʋgẽ ye.',
   },
   pencere: {
     seviye: { nazik: 'Tẽegr sẽn yaa bʋʋdo', uyari: 'Gũusgo', sert: 'Gũusg sẽn yaa kʋʋge', acil: 'Yãgre' },

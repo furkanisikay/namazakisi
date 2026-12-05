@@ -48,6 +48,11 @@ export interface TakvimCakismaAyarlari {
     alarmOnayi?: boolean;
     /** TÜREV (ilk adımın eşiği): eski sürüm yedeği açarsa çalışsın diye yazılır. */
     oncedenDk: number;
+    /**
+     * Çakışmada SAYILMAYAN cihaz takvimleri (kimlik). Dışlama listesi: sonradan eklenen takvim
+     * kendiliğinden sayılır (kaçan uyarı, fazladan uyarıdan pahalı). Yoksa hepsi sayılır.
+     */
+    haricTakvimler?: string[];
 }
 
 export const TAKVIM_CAKISMA_ONCE_MIN_DK = 10;
@@ -87,6 +92,14 @@ const eskiOncedenDk = (deger: unknown): number => {
 const gecerliIsoMu = (d: unknown): d is string =>
     typeof d === 'string' && d.length > 0 && d.length <= 40 && Number.isFinite(Date.parse(d));
 
+/** Takvim kimliği cihazdan gelir; bozuk/şişkin kayıt diske taşınmasın. */
+const HARIC_TAKVIM_AZAMI = 100;
+const haricTakvimleriNormalize = (d: unknown): string[] => {
+    if (!Array.isArray(d)) return [];
+    const temiz = d.filter((x): x is string => typeof x === 'string' && x.length > 0 && x.length <= 200);
+    return [...new Set(temiz)].slice(0, HARIC_TAKVIM_AZAMI);
+};
+
 const tureviYaz = (temel: Omit<TakvimCakismaAyarlari, 'oncedenDk'>): TakvimCakismaAyarlari => ({
     ...temel,
     oncedenDk: temel.adimlar[0].esikDk,
@@ -113,6 +126,7 @@ export function takvimCakismaAyarlariniNormalize(ham: unknown): TakvimCakismaAya
         : // GÖÇ: eski tek ofsetli kayıt → TEK adım, yalnız bildirim, tek atış (bugünkü plan).
           [ekAdim(yedekEsik)];
     const rizaZamani = gecerliIsoMu(ham.rizaZamani) ? ham.rizaZamani : undefined;
+    const haricTakvimler = haricTakvimleriNormalize(ham.haricTakvimler);
     return tureviYaz({
         // Rıza kaydı yoksa özellik AÇIK sayılmaz (rıza uydurulamaz).
         aktif: ham.aktif === true && rizaZamani !== undefined,
@@ -121,6 +135,7 @@ export function takvimCakismaAyarlariniNormalize(ham: unknown): TakvimCakismaAya
         adimlar,
         ...(ham.sesliOnayi === true ? { sesliOnayi: true } : {}),
         ...(ham.alarmOnayi === true ? { alarmOnayi: true } : {}),
+        ...(haricTakvimler.length > 0 ? { haricTakvimler } : {}),
     });
 }
 

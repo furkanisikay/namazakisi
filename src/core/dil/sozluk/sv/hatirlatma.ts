@@ -114,7 +114,7 @@ export const hatirlatma: Sozluk['hatirlatma'] = {
     muhasebeBaslik: 'Genomgång vid dagens slut',
     muhasebeAciklama: 'Visar omarkerade böner; saknas bara en kan du markera den eller lägga till den som qada från aviseringen.',
     sesliAltBaslik: 'Uppläsning för påminnelsen vid läggdags',
-    not: 'Den första påminnelsen kommer {dk} min före läggdags; upprepningarna har samma innehåll. Tiden för Isha är lång; Bönevaktens varning om att ”tiden tar slut” kommer nära morgonen, så den här påminnelsen kommer innan du somnar. Den skickas inte under ursäktade dagar.',
+    not: 'Den första påminnelsen kommer {dk} min före läggdags; upprepningarna har samma innehåll. Den skickas inte under ursäktade dagar.',
   },
   pencere: {
     seviye: { nazik: 'Mild påminnelse', uyari: 'Varning', sert: 'Skarp varning', acil: 'Brådskande' },

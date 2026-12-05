@@ -46,6 +46,7 @@ import { useTurkceTtsDestegi } from '../../hooks/useTurkceTtsDestegi';
 import { useBildirimButcesi } from '../../hooks/useBildirimButcesi';
 import { useButceRehberi } from '../../hooks/useButceRehberi';
 import { TakvimCakismaRizaModal } from './TakvimCakismaRizaModal';
+import { TakvimSecimModali } from './TakvimSecimModali';
 import { bicim, metin, sayili } from '../../../core/dil/aktifDil';
 import { useMetin } from '../../hooks/useMetin';
 import { VAKIT_ADLARI } from '../../../core/utils/muhafizMetinYardimcisi';
@@ -68,10 +69,15 @@ import {
 } from '../../../core/bildirim/takvimCakismaPlani';
 import { adimYukuArtiyorMu } from '../../../core/hatirlatma/adimDizisi';
 import {
+    cakismaTakvimleriniListele,
     takvimIzinDurumunuOku,
     takvimIzniIste,
+    type CakismaTakvimi,
     type TakvimIzinDurumu,
 } from '../../../domain/services/TakvimEtkinlikOkuyucu';
+
+/** "Sayılmayanlar" çipleri — süzgeç kuralıyla (`etkinlikleriSuz`) aynı üç küme. */
+const SAYILMAYAN_IKONLARI = { tumGun: 'sun', bos: 'question-circle', namaz: 'pray' } as const;
 
 /** Arka arkaya değişiklik TEK yazmaya insin (cuma/camiye gitme ile aynı gerekçe). */
 const YAZMA_GECIKMESI_MS = 1200;
@@ -140,6 +146,9 @@ export const TakvimCakismaBolumu: React.FC<TakvimCakismaBolumuProps> = ({ acilis
     const [rizaAcik, setRizaAcik] = useState(false);
     const [izinHatasi, setIzinHatasi] = useState<IzinHatasi>(null);
     const [izin, setIzin] = useState<TakvimIzinDurumu>('bilinmiyor');
+    // Sayılan takvimler: null = okunuyor, 'hata' = okunamadı.
+    const [takvimler, setTakvimler] = useState<CakismaTakvimi[] | null | 'hata'>(null);
+    const [secimAcik, setSecimAcik] = useState(false);
 
     useEffect(() => {
         dispatch(takvimCakismaAyarlariniYukle());
@@ -156,6 +165,14 @@ export const TakvimCakismaBolumu: React.FC<TakvimCakismaBolumuProps> = ({ acilis
         });
         return () => abonelik.remove();
     }, [izniTazele]);
+
+    const takvimleriOku = useCallback(() => {
+        setTakvimler(null);
+        void cakismaTakvimleriniListele().then((s) => setTakvimler(s.durum === 'tamam' ? s.takvimler : 'hata'));
+    }, []);
+    useEffect(() => {
+        if (kayitli.aktif && izin === 'verildi') takvimleriOku();
+    }, [kayitli.aktif, izin, takvimleriOku]);
 
     // ── Taslak + debounce'lu yazma ──
     const [taslak, setTaslak] = useState<TakvimCakismaAyarlari | null>(null);
@@ -373,6 +390,23 @@ export const TakvimCakismaBolumu: React.FC<TakvimCakismaBolumuProps> = ({ acilis
     );
     const enErkenDk = Math.max(...ayarlar.adimlar.map((a) => a.esikDk));
 
+    const haric = useMemo(() => ayarlar.haricTakvimler ?? [], [ayarlar.haricTakvimler]);
+    const takvimOzeti = (() => {
+        if (!Array.isArray(takvimler)) return null;
+        const sayilan = takvimler.filter((t) => !haric.includes(t.id)).length;
+        if (sayilan === 0) return mt.takvimlerHicbiri;
+        if (sayilan === takvimler.length) return sozluk.genel.loglar.tumu;
+        return bicim(mt.takvimlerKismi, { secili: sayilan, toplam: takvimler.length });
+    })();
+    const secimKapandi = useCallback(
+        (yeni: string[]) => {
+            setSecimAcik(false);
+            const once = [...haric].sort().join('|');
+            if ([...yeni].sort().join('|') !== once) yaz({ haricTakvimler: yeni }, true);
+        },
+        [haric, yaz]
+    );
+
     return (
         <View>
             <View className="rounded-xl overflow-hidden shadow-sm" style={{ backgroundColor: renkler.kartArkaplan }}>
@@ -438,13 +472,59 @@ export const TakvimCakismaBolumu: React.FC<TakvimCakismaBolumuProps> = ({ acilis
                             </View>
                         )}
 
+                        {izin === 'verildi' && (
+                            <TouchableOpacity
+                                testID="takvim-secim-satiri"
+                                onPress={() => {
+                                    void butonTiklandiFeedback();
+                                    if (takvimler === 'hata') takvimleriOku();
+                                    setSecimAcik(true);
+                                }}
+                                accessibilityRole="button"
+                                accessibilityLabel={`${mt.takvimler}: ${takvimOzeti ?? ''}`}
+                                className="flex-row items-center mt-4 p-3 rounded-xl"
+                                style={{ minHeight: 56, backgroundColor: renkler.arkaplan, borderWidth: 1, borderColor: renkler.sinir }}
+                            >
+                                <View className="flex-row mr-3" style={{ width: 34 }}>
+                                    {(Array.isArray(takvimler) ? takvimler.slice(0, 3) : []).map((t, i) => (
+                                        <View
+                                            key={t.id}
+                                            style={{
+                                                width: 14,
+                                                height: 14,
+                                                borderRadius: 7,
+                                                marginLeft: i === 0 ? 0 : -4,
+                                                backgroundColor: haric.includes(t.id) ? renkler.sinir : t.renk,
+                                                borderWidth: 2,
+                                                borderColor: renkler.arkaplan,
+                                            }}
+                                        />
+                                    ))}
+                                    {!Array.isArray(takvimler) && (
+                                        <FontAwesome5 name="layer-group" size={14} color={renkler.birincil} />
+                                    )}
+                                </View>
+                                <View className="flex-1">
+                                    <Text className="text-sm font-semibold" style={{ color: renkler.metin }}>
+                                        {mt.takvimler}
+                                    </Text>
+                                    {takvimOzeti ? (
+                                        <Text className="text-xs mt-0.5" style={{ color: renkler.birincil }}>
+                                            {takvimOzeti}
+                                        </Text>
+                                    ) : null}
+                                </View>
+                                <FontAwesome5 name="chevron-right" size={12} color={renkler.metinIkincil} />
+                            </TouchableOpacity>
+                        )}
+
                         <View className="flex-row items-center justify-between mt-4">
                             <View className="flex-1 mr-3">
                                 <Text className="text-sm font-semibold" style={{ color: renkler.metin }}>
                                     {mt.adGoster}
                                 </Text>
                                 <Text className="text-xs mt-0.5" style={{ color: renkler.metinIkincil }}>
-                                    {bicim(mt.adGosterAciklama, { etkinlik: sozluk.bildirim.takvim.etkinlikBir })}
+                                    {bicim(mt.adGosterKisa, { etkinlik: sozluk.bildirim.takvim.etkinlikBir })}
                                 </Text>
                             </View>
                             <Anahtar
@@ -480,13 +560,37 @@ export const TakvimCakismaBolumu: React.FC<TakvimCakismaBolumuProps> = ({ acilis
                         <View className="flex-row items-start mt-5 gap-2">
                             <FontAwesome5 name="info-circle" size={12} color={renkler.metinIkincil} style={{ marginTop: 2 }} />
                             <Text className="text-xs flex-1" style={{ color: renkler.metinIkincil }}>
-                                {bicim(mt.not, { pay: KILMA_PAYI_DK, dk: enErkenDk })}
+                                {bicim(mt.kural, { pay: KILMA_PAYI_DK, dk: enErkenDk })}
                             </Text>
+                        </View>
+                        <Text className="text-xs font-semibold mt-3 mb-2" style={{ color: renkler.metinIkincil }}>
+                            {mt.sayilmayanlar}
+                        </Text>
+                        <View className="flex-row flex-wrap gap-2">
+                            {(Object.keys(SAYILMAYAN_IKONLARI) as (keyof typeof SAYILMAYAN_IKONLARI)[]).map((k) => (
+                                <View
+                                    key={k}
+                                    className="flex-row items-center px-3 py-1.5 rounded-full"
+                                    style={{ backgroundColor: renkler.arkaplan, borderWidth: 1, borderColor: renkler.sinir }}
+                                >
+                                    <FontAwesome5 name={SAYILMAYAN_IKONLARI[k]} size={11} color={renkler.metinIkincil} solid style={{ marginRight: 6 }} />
+                                    <Text className="text-xs" style={{ color: renkler.metin }}>
+                                        {mt.sayilmayan[k]}
+                                    </Text>
+                                </View>
+                            ))}
                         </View>
                     </View>
                 )}
             </View>
 
+            <TakvimSecimModali
+                gorunur={secimAcik}
+                takvimler={takvimler}
+                haric={haric}
+                onKapat={secimKapandi}
+                onTekrarDene={takvimleriOku}
+            />
             <TakvimCakismaRizaModal
                 gorunur={rizaAcik}
                 onKabul={rizaKabul}
