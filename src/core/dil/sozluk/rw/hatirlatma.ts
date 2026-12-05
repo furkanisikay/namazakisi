@@ -114,7 +114,7 @@ export const hatirlatma: Sozluk['hatirlatma'] = {
     muhasebeBaslik: 'Isuzuma ry’impera y’umunsi',
     muhasebeAciklama: 'Kigaragaza iswala zitaremejwe; niba hasigaye imwe gusa, mushobora kuyemeza cyangwa kuyongera mu byo kwishyura muhereye ku imenyesha.',
     sesliAltBaslik: 'Gusoma mu ijwi icyibutsa cyo kuryama',
-    not: 'Icyibutsa cya mbere kiza {dk} min mbere yo kuryama; ibisubirwamo bifite ibikubiyemo bimwe. Igihe cya Isha ni kirekire; umuburo w’Umurinzi «igihe kirarangira» uza hafi mu gitondo, bityo iki cyibutsa kiza mbere y’uko musinzira. Ntikoherezwa mu minsi y’impamvu.',
+    not: 'Icyibutsa cya mbere kiza {dk} min mbere yo kuryama; ibisubirwamo bifite ibikubiyemo bimwe. Ntikoherezwa mu minsi y’impamvu.',
   },
   pencere: {
     seviye: { nazik: 'Icyibutsa cyoroheje', uyari: 'Umuburo', sert: 'Umuburo ukomeye', acil: 'Byihutirwa' },

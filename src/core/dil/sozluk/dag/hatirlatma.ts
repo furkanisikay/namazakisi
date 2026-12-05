@@ -119,7 +119,7 @@ export const hatirlatma: Sozluk['hatirlatma'] = {
     muhasebeBaslik: 'Dabsili bahigu lihibu',
     muhasebeAciklama: 'Di wuhiri jiŋa shɛŋa bɛ ni bi dalim; yini koŋko yi kani, yi ni tooi dalim li bee ka pahi li labi puhibu ni lahabali ni.',
     sesliAltBaslik: 'Kukoli karimbu gbihibu teebu zuɣu',
-    not: 'Teebu din daŋ kanaa minti {dk} pɔi ka gbihibu saha paai; lahi niŋbu mali yɛtɔɣa yini maa. Isha’i saha waɣiya; Gulana maa “saha naari” kpaŋsibu kanaa asiba miribu, dinzuɣu teebu ŋɔ kanaa pɔi ka yi gbihi. Bɛ bi tumdi li daliri dabsa ni.',
+    not: 'Teebu din daŋ kanaa minti {dk} pɔi ka gbihibu saha paai; lahi niŋbu mali yɛtɔɣa yini maa. Bɛ bi tumdi li daliri dabsa ni.',
   },
   pencere: {
     seviye: { nazik: 'Teebu suŋ', uyari: 'Kpaŋsibu', sert: 'Kpaŋsibu din kpɛŋ', acil: 'Din yɔɣi' },

@@ -115,7 +115,7 @@ export const hatirlatma: Sozluk['hatirlatma'] = {
     muhasebeBaslik: 'Kailay sa kalipus nu gay',
     muhasebeAciklama: 'Pedpailay sa manga sambayang a da tanda; amayka isa bu i kulang, matandaan nu atawka maisama sa qada ebpun sa notification.',
     sesliAltBaslik: 'Kabatya para sa patadem sa di pan matulug',
-    not: 'Makawma su paganay a patadem sa {dk} min sa di pan su katulug; su manga ulit na pareho su isi. Malendu su waktu nu Isha; su pakatawan nu Bantay a "malipus su waktu" na makawma sa masiken sa mapita, na ini a patadem i makawma sa di pan matulug. Di ipedsugu sa manga gay a aden udzur.',
+    not: 'Makawma su paganay a patadem sa {dk} min sa di pan su katulug; su manga ulit na pareho su isi. Di ipedsugu sa manga gay a aden udzur.',
   },
   pencere: {
     seviye: { nazik: 'Malemu a patadem', uyari: 'Pakatawan', sert: 'Mapasang a pakatawan', acil: 'Madalian' },

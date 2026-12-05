@@ -126,7 +126,7 @@ export const hatirlatma: Sozluk['hatirlatma'] = {
     muhasebeAciklama:
       "Mampiseho ny soalat tsy voamarika; raha iray ihany no tsy ampy, azonao marihina na ampidirina ho fanefana avy ao amin'ny fampandrenesana izy.",
     sesliAltBaslik: "Famakiana mafy ho an'ny fampahatsiahivana alohan'ny fatoriana",
-    not: "Tonga {dk} min alohan'ny fotoana fatoriana ny fampahatsiahivana voalohany; mitovy votoaty ny famerenana. Lava ny fotoanan'ny Isha; efa ho maraina vao tonga ny fampitandremana « efa ho tapitra ny fotoana » avy amin'ny Mpiambina, ka tonga alohan'ny hatorianao ity fampahatsiahivana ity. Tsy alefa mandritra ny andro manokana izy.",
+    not: "Tonga {dk} min alohan'ny fotoana fatoriana ny fampahatsiahivana voalohany; mitovy votoaty ny famerenana. Tsy alefa mandritra ny andro manokana izy.",
   },
   pencere: {
     seviye: { nazik: 'Fampahatsiahivana moramora', uyari: 'Fampitandremana', sert: 'Fampitandremana henjana', acil: 'Maika' },

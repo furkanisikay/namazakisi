@@ -134,7 +134,7 @@ export const hatirlatma: Sozluk['hatirlatma'] = {
     muhasebeBaslik: 'Pregled dana',
     muhasebeAciklama: 'Prikazuje neoznačene vakte; ako nedostaje samo jedan, možete ga iz obavještenja označiti ili dodati u kada-namaze.',
     sesliAltBaslik: 'Čitanje naglas u podsjetniku prije spavanja',
-    not: 'Prvi podsjetnik stiže {dk} min prije spavanja; ponavljanja nose isti sadržaj. Vrijeme jacije je dugo; upozorenje čuvara „vakat ističe” dolazi tek pred zoru, a ovaj podsjetnik stiže prije nego što zaspite. Ne šalje se tokom opravdanih dana.',
+    not: 'Prvi podsjetnik stiže {dk} min prije spavanja; ponavljanja nose isti sadržaj. Ne šalje se tokom opravdanih dana.',
   },
   pencere: {
     seviye: { nazik: 'Blagi podsjetnik', uyari: 'Upozorenje', sert: 'Strogo upozorenje', acil: 'Hitno' },

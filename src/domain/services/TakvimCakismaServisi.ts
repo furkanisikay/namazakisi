@@ -239,7 +239,7 @@ export class TakvimCakismaServisi {
 
         const gunSayisi = takvimCakismaPlanGunSayisi();
         const { baslangic, bitis } = okumaAraligi(simdi, gunSayisi);
-        const okuma = await cakismaEtkinlikleriniOku(baslangic, bitis);
+        const okuma = await cakismaEtkinlikleriniOku(baslangic, bitis, ayarlar.haricTakvimler);
         if (okuma.durum === 'izinYok') {
             // İzin geri alındı: takvimden türemiş eski uyarılar (anons + alarm dahil) da gitmeli.
             Logger.warn('TakvimCakisma', 'Takvim izni yok, plan temizlendi');

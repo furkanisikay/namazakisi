@@ -119,7 +119,7 @@ export const hatirlatma: Sozluk['hatirlatma'] = {
     muhasebeBaslik: 'Dienos pabaigos apžvalga',
     muhasebeAciklama: 'Rodo nepažymėtas maldas; jei trūksta vienos, ją galite pažymėti iš pranešimo arba įtraukti į praleistas.',
     sesliAltBaslik: 'Priminimo prieš miegą skaitymas garsiai',
-    not: 'Pirmasis priminimas ateina likus {dk} min. iki miego; pakartojimai turi tą patį turinį. Isha laikas ilgas; sargo įspėjimas „laikas baigiasi“ nusikelia iki ryto, o šis priminimas ateina prieš užmiegant. Ypatingų dienų laikotarpiu nesiunčiamas.',
+    not: 'Pirmasis priminimas ateina likus {dk} min. iki miego; pakartojimai turi tą patį turinį. Ypatingų dienų laikotarpiu nesiunčiamas.',
   },
   pencere: {
     seviye: { nazik: 'Švelnus priminimas', uyari: 'Įspėjimas', sert: 'Griežtas įspėjimas', acil: 'Skubus' },

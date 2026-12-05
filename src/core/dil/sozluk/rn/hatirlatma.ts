@@ -122,7 +122,7 @@ export const hatirlatma: Sozluk['hatirlatma'] = {
     muhasebeAciklama:
       'Yerekana amasengesho ataremezwa; nimba harimwo rimwe gusa, murashobora kuryemeza canke kuryongera muri Qadha muvuye mu imenyesha.',
     sesliAltBaslik: 'Gusoma n’ijwi ku nyibutsa yo kuryama',
-    not: 'Inyibutsa ya mbere ishika {dk} min imbere y’isaha yo kuryama; ugusubiramwo kuzana ibiri nk’ivyo. Igihe ca Isha ni kirekire; imenyesha ”igihe kirarangira” ry’Umurinzi rishika hafi mu gitondo, ni co gituma iyi nyibutsa ishika imbere y’uko musinzira. Ntirungikwa mu misi y’imvo.',
+    not: 'Inyibutsa ya mbere ishika {dk} min imbere y’isaha yo kuryama; ugusubiramwo kuzana ibiri nk’ivyo. Ntirungikwa mu misi y’imvo.',
   },
   pencere: {
     seviye: { nazik: 'Inyibutsa yoroheje', uyari: 'Kugabisha', sert: 'Kugabisha gukomeye', acil: 'Vyihutirwa' },

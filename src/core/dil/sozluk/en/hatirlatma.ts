@@ -114,7 +114,7 @@ export const hatirlatma: Sozluk['hatirlatma'] = {
     muhasebeBaslik: 'End-of-day review',
     muhasebeAciklama: 'Shows unmarked prayers; if only one is missing, you can mark it or add it to qada from the notification.',
     sesliAltBaslik: 'Read aloud for the bedtime reminder',
-    not: 'The first reminder arrives {dk} min before bedtime; repeats carry the same content. Isha time is long; the Guardian’s “time is ending” alert comes near morning, so this reminder arrives before you fall asleep. It isn’t sent during excused days.',
+    not: 'The first reminder arrives {dk} min before bedtime; repeats carry the same content. It isn’t sent during excused days.',
   },
   pencere: {
     seviye: { nazik: 'Gentle reminder', uyari: 'Warning', sert: 'Firm warning', acil: 'Urgent' },

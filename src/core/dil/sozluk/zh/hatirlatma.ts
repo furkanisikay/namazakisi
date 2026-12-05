@@ -112,7 +112,7 @@ export const hatirlatma: Sozluk['hatirlatma'] = {
     muhasebeBaslik: '一天结束回顾',
     muhasebeAciklama: '显示未标记的礼拜；如果只缺一番，可以从通知中标记或加入还补。',
     sesliAltBaslik: '睡前提醒的朗读',
-    not: '第一次提醒在睡觉时间前{dk}分钟送达；重复提醒内容相同。宵礼时间很长；守护的“时间即将结束”提醒要到接近早晨才来，因此这个提醒会在您入睡前送达。免礼日不发送。',
+    not: '第一次提醒在睡觉时间前{dk}分钟送达；重复提醒内容相同。免礼日不发送。',
   },
   pencere: {
     seviye: { nazik: '温和提醒', uyari: '警告', sert: '严厉警告', acil: '紧急' },

@@ -114,7 +114,7 @@ export const hatirlatma: Sozluk['hatirlatma'] = {
     muhasebeBaslik: 'Pagsusi sa katapusan sa adlaw',
     muhasebeAciklama: 'Ipakita ang mga Salah nga wala mamarkahi; kon usa ra ang kulang, mamarkahan ninyo kini o idugang sa qada gikan sa pahibalo.',
     sesliAltBaslik: 'Pagbasa og kusog alang sa pahinumdom una matulog',
-    not: 'Moabot ang unang pahinumdom {dk} min una sa oras sa pagkatulog; ang mga pagbalik parehas ang sulod. Taas ang oras sa Isha; ang alerto sa Bantay nga “hapit matapos ang oras” moabot duol na sa buntag, busa kining pahinumdom moabot una kamo makatulog. Dili kini ipadala sa mga adlaw nga may hinungdan.',
+    not: 'Moabot ang unang pahinumdom {dk} min una sa oras sa pagkatulog; ang mga pagbalik parehas ang sulod. Dili kini ipadala sa mga adlaw nga may hinungdan.',
   },
   pencere: {
     seviye: { nazik: 'Malumo nga pahinumdom', uyari: 'Pasidaan', sert: 'Estrikto nga pasidaan', acil: 'Dinalian' },

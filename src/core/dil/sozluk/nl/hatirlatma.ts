@@ -114,7 +114,7 @@ export const hatirlatma: Sozluk['hatirlatma'] = {
     muhasebeBaslik: 'Terugblik op de dag',
     muhasebeAciklama: 'Toont niet-gemarkeerde gebeden; als er maar één ontbreekt, kunt u het vanuit de melding markeren of aan qada toevoegen.',
     sesliAltBaslik: 'Voorlezen bij de herinnering voor het slapengaan',
-    not: 'De eerste herinnering komt {dk} min voor bedtijd; herhalingen hebben dezelfde inhoud. De tijd van Isha is lang; de waarschuwing "tijd loopt af" van de Gebedswachter komt tegen de ochtend, daarom komt deze herinnering voordat u in slaap valt. Tijdens vrijgestelde dagen wordt ze niet verstuurd.',
+    not: 'De eerste herinnering komt {dk} min voor bedtijd; herhalingen hebben dezelfde inhoud. Tijdens vrijgestelde dagen wordt ze niet verstuurd.',
   },
   pencere: {
     seviye: { nazik: 'Zachte herinnering', uyari: 'Waarschuwing', sert: 'Strenge waarschuwing', acil: 'Dringend' },

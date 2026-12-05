@@ -114,7 +114,7 @@ export const hatirlatma: Sozluk['hatirlatma'] = {
     muhasebeBaslik: 'Ilaalcha dhuma guyyaa',
     muhasebeAciklama: 'Salaata hin mallattoofne agarsiisa; yoo tokko qofti hafe, beeksisa irraa mallatteessuu ykn qadaatti dabaluu dandeessu.',
     sesliAltBaslik: 'Sagaleen dubbisuu yaadachiisa yeroo ciisichaatiif',
-    not: "Yaadachiisni jalqabaa yeroo ciisichaa dura daqiiqaa {dk} dhufa; irra deebiin qabiyyee tokko qaba. Yeroon Ishaa'ii dheeraa dha; akeekkachiisni Eegduu “yeroon xumuramaa jira” ganamatti dhiyaatee dhufa, kanaaf yaadachiisni kun osoo hin rafin dhufa. Guyyoota sababaa keessa hin ergamu.",
+    not: "Yaadachiisni jalqabaa yeroo ciisichaa dura daqiiqaa {dk} dhufa; irra deebiin qabiyyee tokko qaba. Guyyoota sababaa keessa hin ergamu.",
   },
   pencere: {
     seviye: { nazik: 'Yaadachiisa laafaa', uyari: 'Akeekkachiisa', sert: 'Akeekkachiisa cimaa', acil: 'Ariifachiisaa' },

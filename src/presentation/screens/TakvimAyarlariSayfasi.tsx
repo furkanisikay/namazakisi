@@ -9,9 +9,11 @@
  *   - BEKLEYEN DEĞİŞİKLİK: ayar değişikliği takvime kendiliğinden yazılmaz (uygulama
  *     dışına geri alınamaz yazım) → son aktarımdan beri ayar değiştiyse kalıcı bant
  *     "Takvime aktarılmayı bekleyen değişiklik · Şimdi aktarın" (`aktarimOzeti`).
- *   - Adımlar numaralı (1 Takvim · 2 Vakitler · 3 Süre · 4 Önizleme), başarıda
- *     "Takvime ekle" sahnesi (`TakvimeEkleHareketi`). Silme akışı (önizleme listesi +
- *     sayılı düğme + özet) aynen korunur.
+ *   - SADE YERLEŞİM: takvim seçilince tek satıra katlanır ("Değiştirin" listeyi açar); vakit
+ *     satırı bugünkü etkinlik saatini KENDİSİ gösterir (ayrı "Bugün böyle görünecek" kartı
+ *     her vakti ikinci kez yazıyordu); silme ikincil düğmedir. Başarıda "Takvime ekle"
+ *     sahnesi (`TakvimeEkleHareketi`). Silme akışı (önizleme listesi + sayılı düğme + özet)
+ *     aynen korunur.
  */
 
 import * as React from 'react';
@@ -26,7 +28,6 @@ import {
     Modal,
     Animated,
     Easing,
-    Dimensions,
     StyleSheet,
     Platform,
 } from 'react-native';
@@ -34,7 +35,6 @@ import { Anahtar } from '../components/common/Anahtar';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import FontAwesome5 from '@expo/vector-icons/FontAwesome5';
 import { useRenkler } from '../../core/theme';
-import { Logger } from '../../core/utils/Logger';
 import { useAppDispatch, useAppSelector } from '../store/hooks';
 import {
     takvimAyarlariniYukle,
@@ -49,7 +49,7 @@ import { NamazVaktiHesaplayiciServisi } from '../../domain/services/NamazVaktiHe
 import { useFeedback } from '../../core/feedback';
 import { useDonanimGeriTusu } from '../hooks/useDonanimGeriTusu';
 import { SayisalSecici } from '../components/common/SayisalSecici';
-import { OzetSatir, takvimUygulamasiniAc, BildirimBanneri, OzellikBilgi, BasariIcerigi } from './TakvimAyarlari/bilesenler';
+import { takvimUygulamasiniAc, BildirimBanneri, OzellikBilgi, BasariIcerigi } from './TakvimAyarlari/bilesenler';
 import { VAKIT_GORUNTU_ADLARI, VAKIT_SIRASI, saatFormatla } from './TakvimAyarlari/sabitler';
 import { bicim, metin, sayili } from '../../core/dil/aktifDil';
 import { useMetin } from '../hooks/useMetin';
@@ -63,6 +63,7 @@ import { aktarimOzeti, bekleyenDegisiklikVarMi } from '../../core/takvim/aktarim
 import { RizaModali } from '../components/ortak/RizaModali';
 import { useIzinAkisi } from '../components/ortak/useIzinAkisi';
 import { DurumSatiri } from '../components/ortak/DurumSatiri';
+import { BolumBasligi } from '../components/ortak/BolumBasligi';
 import { BOS_CIHAZ_DURUMU, durumNotu, type IzinDurumu } from '../../core/cihaz/durumNotlari';
 
 /** Takvim izni yalnız OKUNUR (diyalog açmaz); `expo-calendar/legacy` (kök giriş fırlatır). */
@@ -75,38 +76,6 @@ const takvimIzniIste = async (): Promise<void> => {
     await C.requestCalendarPermissionsAsync();
 };
 
-/** Numaralı adım başlığı — takvim akışının ilerlemesi (1 → 4). */
-const AdimBasligi: React.FC<{ no: number; metin: string; tamam?: boolean; sag?: React.ReactNode }> = ({ no, metin, tamam, sag }) => {
-    const renkler = useRenkler();
-    const ms = useMetin().takvim.sayfa;
-    return (
-        <View className="flex-row items-center mb-3">
-            <View
-                className="w-6 h-6 rounded-full items-center justify-center mr-2"
-                style={{ backgroundColor: tamam ? renkler.birincil : `${renkler.birincil}20` }}
-            >
-                {tamam ? (
-                    <FontAwesome5 name="check" size={10} color={renkler.birincilMetin} />
-                ) : (
-                    <Text style={{ fontSize: 12, fontWeight: '700', color: renkler.birincil }}>{no}</Text>
-                )}
-            </View>
-            {/* Başlık rolü ve etiket YALNIZ metinde: satırı `accessible` yapmak sağdaki
-                "Yenile" düğmesini tek düğüme düzleştirir, TalkBack odaklanamazdı. */}
-            <Text
-                className="flex-1 text-sm font-bold"
-                style={{ color: renkler.metin }}
-                accessibilityRole="header"
-                accessibilityLabel={bicim(tamam ? ms.adimTamam : ms.adimEtiketi, { no, metin })}
-            >
-                {metin}
-            </Text>
-            {sag}
-        </View>
-    );
-};
-
-const { height: EKRAN_YUKSEKLIGI } = Dimensions.get('window');
 
 
 // ─── SayisalSecici ────────────────────────────────────────────────────────────
@@ -127,18 +96,30 @@ function vakitOzetMetni(ayar: VakitTakvimAyari): string {
     return bicim(m.ozet, { baslangic, sure: ayar.sureDakika });
 }
 
+/** Bugünkü etkinliğin başlangıç/bitişi — cihaz takvimine yazılanla aynı kural (`TakvimServisi`). */
+function etkinlikAraligi(ayar: VakitTakvimAyari, giris: Date, cikis: Date): { baslangic: Date; bitis: Date } {
+    const ofsetMs = (ayar.dakika || 0) * 60 * 1000;
+    const baslangic =
+        ayar.baslangicTipi === 'vakit_sonrasi' ? new Date(giris.getTime() + ofsetMs)
+        : ayar.baslangicTipi === 'vakit_oncesi' ? new Date(cikis.getTime() - ofsetMs)
+        : new Date(giris);
+    return { baslangic, bitis: new Date(baslangic.getTime() + ayar.sureDakika * 60 * 1000) };
+}
+
 /** Etkinlik başlığı ("Öğle Namazı") — cihaz takvimine yazılanla aynı şablon. */
 const etkinlikAdi = (gorununumAdi: string): string => bicim(metin().takvim.etkinlikBasligi, { ad: gorununumAdi });
 
 interface VakitSatiriProps {
     gorununumAdi: string;
     ayar: VakitTakvimAyari;
+    /** Bugünkü etkinlik aralığı ("12:59 – 13:19"); hesaplanamazsa null → ayar özeti. */
+    aralik: string | null;
     onAc: () => void;
     onToggle: (v: boolean) => void;
     sonMu: boolean;
 }
 
-const VakitSatiri: React.FC<VakitSatiriProps> = ({ gorununumAdi, ayar, onAc, onToggle, sonMu }) => {
+const VakitSatiri: React.FC<VakitSatiriProps> = ({ gorununumAdi, ayar, aralik, onAc, onToggle, sonMu }) => {
     const renkler = useRenkler();
     const ms = useMetin().takvim.sayfa;
 
@@ -149,7 +130,10 @@ const VakitSatiri: React.FC<VakitSatiriProps> = ({ gorununumAdi, ayar, onAc, onT
             onPress={onAc}
             activeOpacity={0.6}
             accessibilityRole="button"
-            accessibilityLabel={bicim(ms.satirEtiketi, { ad: gorununumAdi, ozet: vakitOzetMetni(ayar) })}
+            accessibilityLabel={bicim(ms.satirEtiketi, {
+                ad: gorununumAdi,
+                ozet: ayar.aktif && aralik ? `${aralik}, ${vakitOzetMetni(ayar)}` : vakitOzetMetni(ayar),
+            })}
         >
             <View
                 className="w-9 h-9 rounded-xl items-center justify-center mr-3"
@@ -170,7 +154,7 @@ const VakitSatiri: React.FC<VakitSatiriProps> = ({ gorununumAdi, ayar, onAc, onT
                     style={{ color: ayar.aktif ? renkler.birincil : renkler.metinIkincil }}
                     numberOfLines={1}
                 >
-                    {vakitOzetMetni(ayar)}
+                    {ayar.aktif && aralik ? aralik : vakitOzetMetni(ayar)}
                 </Text>
             </View>
             <FontAwesome5
@@ -201,11 +185,6 @@ interface OnizlemeSatiriProps {
 }
 
 
-function tarihSaatFormatla(tarih: Date): string {
-    const gun = tarih.getDate().toString().padStart(2, '0');
-    const ay = (tarih.getMonth() + 1).toString().padStart(2, '0');
-    return `${gun}.${ay}  ${saatFormatla(tarih)}`;
-}
 
 const OnizlemeSatiri: React.FC<OnizlemeSatiriProps> = ({
     vakitAdi, gorununumAdi, ayar, bugunVakitler, bugunCikisVakitleri,
@@ -218,14 +197,7 @@ const OnizlemeSatiri: React.FC<OnizlemeSatiriProps> = ({
     const girisSaati = bugunVakitler[vakitAdi];
     const cikisSaati = bugunCikisVakitleri[vakitAdi];
 
-    let startDate: Date;
-    const ms = (ayar.dakika || 0) * 60 * 1000;
-    switch (ayar.baslangicTipi) {
-        case 'vakit_girisi':  startDate = new Date(girisSaati); break;
-        case 'vakit_sonrasi': startDate = new Date(girisSaati.getTime() + ms); break;
-        case 'vakit_oncesi':  startDate = new Date(cikisSaati.getTime() - ms); break;
-    }
-    const endDate = new Date(startDate.getTime() + ayar.sureDakika * 60 * 1000);
+    const { baslangic: startDate, bitis: endDate } = etkinlikAraligi(ayar, girisSaati, cikisSaati);
 
     const baslangicAciklamasi = (() => {
         switch (ayar.baslangicTipi) {
@@ -489,7 +461,9 @@ const TakvimAyarlariIcerik: React.FC = () => {
     const { ayarlar, olayOlusturuluyor } = useAppSelector(state => state.takvim);
     const koordinatlar = useAppSelector(state => state.konum.koordinatlar);
 
-    const [cihazTakvimleri, setCihazTakvimleri] = useState<Array<{ id: string; title: string; color: string }>>([]);
+    const [cihazTakvimleri, setCihazTakvimleri] = useState<Array<{ id: string; title: string; color: string; birincil?: boolean }>>([]);
+    // Takvim seçiliyken liste tek satıra katlanır; "Değiştirin" açar.
+    const [takvimListesiAcik, setTakvimListesiAcik] = useState(false);
     const [takvimYukleniyor, setTakvimYukleniyor] = useState(false);
     const [temizleModaliGorunur, setTemizleModaliGorunur] = useState(false);
     const [ozelGunAktif, setOzelGunAktif] = useState(false);
@@ -589,6 +563,12 @@ const TakvimAyarlariIcerik: React.FC = () => {
         const takvimler = await TakvimServisi.getInstance().cihazTakvimleriniGetir();
         setCihazTakvimleri(takvimler);
         setTakvimYukleniyor(false);
+        // Sistemin bildiğini sordurma: tek takvim ya da hesabın ana takvimi kendiliğinden seçilir.
+        const { takvimId } = ayarlar;
+        if (!takvimId || !takvimler.some((t) => t.id === takvimId)) {
+            const oneri = takvimler.length === 1 ? takvimler[0] : takvimler.filter((t) => t.birincil).length === 1 ? takvimler.find((t) => t.birincil) : undefined;
+            if (oneri) dispatch(takvimAyarlariniGuncelle({ takvimId: oneri.id, takvimAdi: oneri.title }));
+        }
     };
 
     const handleVakitAyarDegistir = (vakit: TakvimVakitAdi, yeni: Partial<VakitTakvimAyari>) => {
@@ -654,6 +634,20 @@ const TakvimAyarlariIcerik: React.FC = () => {
     // Oluşturma başarı modalında donanım geri tuşu modalı kapatsın (ekrandan çıkmasın)
     const sonucModaliniKapat = useCallback(() => setOlusturmaSonucu(null), []);
     useDonanimGeriTusu(olusturmaSonucu !== null, sonucModaliniKapat);
+
+    const seciliTakvim = cihazTakvimleri.find((t) => t.id === ayarlar.takvimId) ?? null;
+    const listeGorunur = takvimListesiAcik || !seciliTakvim;
+    const bugunAraliklari = useMemo(() => {
+        const sonuc = {} as Record<TakvimVakitAdi, string | null>;
+        for (const v of VAKIT_SIRASI) {
+            const giris = bugunVakitler?.[v];
+            const cikis = bugunCikisVakitleri?.[v];
+            if (!giris || !cikis) { sonuc[v] = null; continue; }
+            const { baslangic, bitis } = etkinlikAraligi(ayarlar.vakitAyarlari[v], giris, cikis);
+            sonuc[v] = `${saatFormatla(baslangic)} – ${saatFormatla(bitis)}`;
+        }
+        return sonuc;
+    }, [ayarlar.vakitAyarlari, bugunVakitler, bugunCikisVakitleri]);
 
     const bekleyenDegisiklik = bekleyenDegisiklikVarMi(sonAktarim, ayarlar, koordinatlar);
     const izinNotu =
@@ -759,16 +753,15 @@ const TakvimAyarlariIcerik: React.FC = () => {
                                 </View>
                             )}
 
-                            {/* Takvim Seçici */}
+                            {/* Takvim — seçiliyken tek satır */}
                             <View
                                 className="rounded-2xl p-4 mb-4"
                                 style={{ backgroundColor: renkler.kartArkaplan, borderWidth: 1, borderColor: renkler.sinir }}
                             >
-                                <AdimBasligi
-                                    no={1}
+                                <BolumBasligi
                                     metin={ms.hangiTakvim}
-                                    tamam={!!ayarlar.takvimId}
-                                    sag={izin.durum === 'verildi' ? (
+                                    ikon="calendar-alt"
+                                    sag={izin.durum === 'verildi' && listeGorunur ? (
                                     <TouchableOpacity
                                         onPress={takvimleriniYenile}
                                         className="flex-row items-center gap-1 px-3 rounded-lg"
@@ -784,7 +777,6 @@ const TakvimAyarlariIcerik: React.FC = () => {
                                     </TouchableOpacity>
                                     ) : null}
                                 />
-
                                 {izinNotu ? (
                                     // İzin yoksa "takvim bulunamadı" DENMEZ (yanlış teşhis); sebep + tek düğme.
                                     <DurumSatiri
@@ -807,7 +799,25 @@ const TakvimAyarlariIcerik: React.FC = () => {
                                             <Text className="text-sm font-bold" style={{ color: renkler.birincilMetin }}>{sozluk.ortak.tekrarDeneyin}</Text>
                                         </TouchableOpacity>
                                     </View>
-                                ) : izin.durum !== 'verildi' ? null : cihazTakvimleri.length === 0 ? (
+                                ) : izin.durum !== 'verildi' ? null : seciliTakvim && !listeGorunur ? (
+                                    <View testID="takvim-secili-satir" className="flex-row items-center" style={{ minHeight: 44 }}>
+                                        <View className="w-3 h-3 rounded-full mr-3" style={{ backgroundColor: seciliTakvim.color }} />
+                                        <Text className="flex-1 text-base font-semibold" style={{ color: renkler.metin }} numberOfLines={1}>
+                                            {seciliTakvim.title}
+                                        </Text>
+                                        <TouchableOpacity
+                                            testID="takvim-degistir"
+                                            onPress={() => setTakvimListesiAcik(true)}
+                                            accessibilityRole="button"
+                                            accessibilityLabel={`${ms.hangiTakvim} ${sozluk.gununAyeti.duvar.degistirin}`}
+                                            className="flex-row items-center px-3 rounded-xl"
+                                            style={{ minHeight: 44, backgroundColor: renkler.arkaplan, borderWidth: 1, borderColor: renkler.sinir }}
+                                        >
+                                            <FontAwesome5 name="exchange-alt" size={12} color={renkler.birincil} style={{ marginRight: 6 }} />
+                                            <Text className="text-sm font-semibold" style={{ color: renkler.birincil }}>{sozluk.gununAyeti.duvar.degistirin}</Text>
+                                        </TouchableOpacity>
+                                    </View>
+                                ) : cihazTakvimleri.length === 0 ? (
                                     <View className="items-center py-5">
                                         <FontAwesome5 name="calendar-times" size={28} color={renkler.metinIkincil} />
                                         <Text className="text-sm text-center mt-2" style={{ color: renkler.metinIkincil }}>
@@ -831,7 +841,10 @@ const TakvimAyarlariIcerik: React.FC = () => {
                                                     borderWidth: 1,
                                                     borderColor: secili ? renkler.birincil : renkler.sinir,
                                                 }}
-                                                onPress={() => dispatch(takvimAyarlariniGuncelle({ takvimId: takvim.id, takvimAdi: takvim.title }))}
+                                                onPress={() => {
+                                                    dispatch(takvimAyarlariniGuncelle({ takvimId: takvim.id, takvimAdi: takvim.title }));
+                                                    setTakvimListesiAcik(false);
+                                                }}
                                                 activeOpacity={0.7}
                                                 accessibilityRole="radio"
                                                 accessibilityState={{ selected: secili, checked: secili }}
@@ -856,12 +869,13 @@ const TakvimAyarlariIcerik: React.FC = () => {
                                 className="rounded-2xl p-4 mb-4"
                                 style={{ backgroundColor: renkler.kartArkaplan, borderWidth: 1, borderColor: renkler.sinir }}
                             >
-                                <AdimBasligi no={2} metin={ms.hangiVakitler} tamam={aktifVakitler.length > 0} />
+                                <BolumBasligi metin={ms.hangiVakitler} ikon="clock" />
                                 {VAKIT_SIRASI.map((vakit, idx) => (
                                     <VakitSatiri
                                         key={vakit}
                                         gorununumAdi={VAKIT_GORUNTU_ADLARI[vakit]}
                                         ayar={ayarlar.vakitAyarlari[vakit]}
+                                        aralik={bugunAraliklari[vakit]}
                                         onAc={() => setAktifVakitEditor(vakit)}
                                         onToggle={v => handleVakitAyarDegistir(vakit, { aktif: v })}
                                         sonMu={idx === VAKIT_SIRASI.length - 1}
@@ -874,7 +888,7 @@ const TakvimAyarlariIcerik: React.FC = () => {
                                 className="rounded-2xl p-4 mb-4"
                                 style={{ backgroundColor: renkler.kartArkaplan, borderWidth: 1, borderColor: renkler.sinir }}
                             >
-                                <AdimBasligi no={3} metin={ms.kacGun} tamam />
+                                <BolumBasligi metin={ms.kacGun} ikon="calendar-week" />
                                 <View className="flex-row gap-2 mb-2">
                                     {([7, 14, 30] as const).map(gun => {
                                         const secili = !ozelGunAktif && ayarlar.kaciGunIlerisi === gun;
@@ -939,32 +953,12 @@ const TakvimAyarlariIcerik: React.FC = () => {
                                 )}
                             </View>
 
-                            {/* Önizleme */}
-                            <View
-                                className="rounded-2xl p-4 mb-4"
-                                style={{ backgroundColor: renkler.kartArkaplan, borderWidth: 1, borderColor: renkler.sinir }}
-                            >
-                                <AdimBasligi no={4} metin={ms.bugunBoyle} tamam={aktifVakitler.length > 0} />
-                                {aktifVakitler.length === 0 ? (
-                                    <View className="items-center py-6">
-                                        <FontAwesome5 name="calendar-minus" size={28} color={renkler.metinIkincil} />
-                                        <Text className="text-sm text-center mt-3 leading-5" style={{ color: renkler.metinIkincil }}>
-                                            {ms.vakitSecmediniz}
-                                        </Text>
-                                    </View>
-                                ) : (
-                                    aktifVakitler.map(vakit => (
-                                        <OnizlemeSatiri
-                                            key={vakit}
-                                            vakitAdi={vakit}
-                                            gorununumAdi={VAKIT_GORUNTU_ADLARI[vakit]}
-                                            ayar={ayarlar.vakitAyarlari[vakit]}
-                                            bugunVakitler={bugunVakitler}
-                                            bugunCikisVakitleri={bugunCikisVakitleri}
-                                        />
-                                    ))
-                                )}
-                            </View>
+                            {aktifVakitler.length === 0 && (
+                                <View className="flex-row items-center mb-4 px-1">
+                                    <FontAwesome5 name="calendar-minus" size={13} color={renkler.metinIkincil} style={{ marginRight: 8 }} />
+                                    <Text className="flex-1 text-sm" style={{ color: renkler.metinIkincil }}>{ms.vakitSecmediniz}</Text>
+                                </View>
+                            )}
 
                             {/* Sonuç/hata bandı eylemin YANINDA (üstte kalsaydı en alttaki düğmeye basan görmezdi) */}
                             {bildirim && (
@@ -1008,32 +1002,25 @@ const TakvimAyarlariIcerik: React.FC = () => {
                                 </View>
                             )}
 
-                            {/* Temizle Butonu */}
+                            <Text className="text-xs text-center mb-4 px-4" style={{ color: renkler.metinIkincil }}>
+                                {ms.bilgi}
+                            </Text>
+
+                            {/* Silme — ikincil düğme, tehlike metni */}
                             <TouchableOpacity
-                                className="flex-row items-center justify-center p-3.5 rounded-2xl mb-3"
-                                style={{ borderWidth: 1, borderColor: renkler.hata, backgroundColor: `${renkler.hata}15` }}
+                                className="flex-row items-center justify-center p-3.5 rounded-2xl mb-3 self-center px-6"
+                                style={{ minHeight: 44, borderWidth: 1, borderColor: renkler.sinir, backgroundColor: renkler.arkaplan }}
                                 onPress={async () => { await butonTiklandiFeedback(); setTemizleModaliGorunur(true); }}
                                 disabled={olayOlusturuluyor}
                                 activeOpacity={0.8}
                                 accessibilityRole="button"
                                 accessibilityLabel={ms.silin}
                             >
-                                <FontAwesome5 name="broom" size={14} color={renkler.hata} style={{ marginRight: 8 }} />
-                                <Text className="text-sm font-semibold" style={{ color: renkler.hata }}>
+                                <FontAwesome5 name="broom" size={13} color={renkler.durum.tehlike} style={{ marginRight: 8 }} />
+                                <Text className="text-sm font-semibold" style={{ color: renkler.durum.tehlike }}>
                                     {ms.silin}
                                 </Text>
                             </TouchableOpacity>
-
-                            {/* Bilgi Notu */}
-                            <View
-                                className="flex-row items-start p-4 rounded-xl"
-                                style={{ backgroundColor: `${renkler.birincil}10` }}
-                            >
-                                <FontAwesome5 name="info-circle" size={14} color={renkler.birincil} style={{ marginTop: 1, marginRight: 8 }} />
-                                <Text className="flex-1 text-sm leading-5" style={{ color: renkler.metinIkincil }}>
-                                    {ms.bilgi}
-                                </Text>
-                            </View>
                         </>
                     )}
 

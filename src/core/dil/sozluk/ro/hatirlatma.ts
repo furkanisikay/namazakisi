@@ -132,7 +132,7 @@ export const hatirlatma: Sozluk['hatirlatma'] = {
     muhasebeAciklama:
       'Arată rugăciunile nemarcate; dacă lipsește doar una, o puteți marca sau adăuga la recuperare din notificare.',
     sesliAltBaslik: 'Citire cu voce tare pentru mementoul de culcare',
-    not: 'Primul memento sosește cu {dk} min înainte de culcare; repetările au același conținut. Timpul de Ișa este lung; alerta „timpul se încheie” a Gardianului vine aproape de dimineață, așa că acest memento sosește înainte să adormiți. Nu se trimite în zilele scutite.',
+    not: 'Primul memento sosește cu {dk} min înainte de culcare; repetările au același conținut. Nu se trimite în zilele scutite.',
   },
   pencere: {
     seviye: { nazik: 'Memento blând', uyari: 'Avertizare', sert: 'Avertizare fermă', acil: 'Urgent' },

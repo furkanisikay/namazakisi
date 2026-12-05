@@ -114,7 +114,7 @@ export const hatirlatma: Sozluk['hatirlatma'] = {
     muhasebeBaslik: 'Dib u eegista dhammaadka maalinta',
     muhasebeAciklama: 'Wuxuu muujiyaa salaadaha aan la calaamadeyn; haddii mid kaliya maqan yahay, waxaad ka calaamadeyn kartaa ama ugu dari kartaa qadaa ogeysiiska.',
     sesliAltBaslik: 'Akhrinta codka ee xusuusinta hurdada',
-    not: 'Xusuusinta koowaad waxay timaadaa {dk} daqiiqo ka hor waqtiga hurdada; ku celcelintu waxay wataan isla nuxurka. Waqtiga Cishe waa dheer yahay; digniinta "waqtigu wuu dhammaanayaa" ee Ilaaliyuhu waxay timaadaa subaxa agtiisa, sidaas darteed xusuusintani waxay timaadaa intaadan seexan. Lama diro maalmaha cudurdaarka.',
+    not: 'Xusuusinta koowaad waxay timaadaa {dk} daqiiqo ka hor waqtiga hurdada; ku celcelintu waxay wataan isla nuxurka. Lama diro maalmaha cudurdaarka.',
   },
   pencere: {
     seviye: { nazik: 'Xusuusin jilicsan', uyari: 'Digniin', sert: 'Digniin adag', acil: 'Degdeg' },
