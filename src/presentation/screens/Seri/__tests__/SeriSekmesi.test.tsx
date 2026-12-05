@@ -73,16 +73,17 @@ describe('SeriSekmesi', () => {
     );
   });
 
-  test('YÜKLENİRKEN İSKELET: bekleme göstergesi yerine son düzen (boş gök paneli) hemen çizilir, sayılar gizli — veri gelince sayfa zıplamaz', () => {
+  test('yükleniyor durumunda yükleme göstergesi gösterilir, Tesbih/GokPaneli render EDİLMEZ', () => {
     useSeriAyiMock.mockReturnValue({ ...VARSAYILAN_HOOK_SONUCU, yukleniyor: true });
     const tree = render(<SeriSekmesi />);
 
-    const kap = tree.root.findByProps({ testID: 'seri-yukleniyor' });
-    expect(kap.props.accessibilityState).toEqual({ busy: true });
-    expect(kap.props.accessibilityLabel).toContain('yükleniyor');
-    // Panel yer tutucu olarak çizilir (yıldızsız); başlık sayısı 0'dan 25'e sıçramasın diye gizli.
-    expect(tree.root.findByType('GokPaneli' as never).props.bos).toBe(true);
-    expect(tree.root.findByType('Tesbih' as never).parent!.props.style).toEqual({ opacity: 0 });
+    expect(tree.root.findAllByType('Tesbih' as never)).toHaveLength(0);
+    expect(tree.root.findAllByType('GokPaneli' as never)).toHaveLength(0);
+    expect(
+      tree.root.findAllByType(require('react-native').Text).some((d) =>
+        String(d.props.children).includes('yükleniyor')
+      )
+    ).toBe(true);
   });
 
   test('NÖBETÇİ: okuma reddedilince sonsuz spinner YOK — kibar hata + "Yeniden deneyin" gösterilir, TEK mesaj (yinelenmez)', () => {
@@ -161,11 +162,14 @@ describe('SeriSekmesi', () => {
     expect(kart.props.accessibilityLabel).toContain('Buhârî');
   });
 
-  test('gömülüyken hata görünümü sıfır yüksekliğe inmez ("Yeniden deneyin" görünür kalır)', () => {
+  test('gömülüyken hata ve yükleniyor görünümü sıfır yüksekliğe inmez ("Yeniden deneyin" görünür kalır)', () => {
     useSeriAyiMock.mockReturnValue({ ...VARSAYILAN_HOOK_SONUCU, hata: 'Seri verileriniz okunamadı.' });
     const hataAgaci = render(<SeriSekmesi gomulu />);
     const hataKabi = hataAgaci.root.findByProps({ testID: 'seri-hata' });
     expect(hataKabi.props.style).toEqual({ minHeight: 240 });
+    useSeriAyiMock.mockReturnValue({ ...VARSAYILAN_HOOK_SONUCU, yukleniyor: true });
+    const yukAgaci = render(<SeriSekmesi gomulu />);
+    expect(yukAgaci.root.findByProps({ testID: 'seri-yukleniyor' }).props.style).toEqual({ minHeight: 240 });
   });
 
   test('hata durumunda söz kartı gösterilmez (tek mesaj kuralı)', () => {

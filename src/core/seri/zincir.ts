@@ -19,12 +19,12 @@ const VAKIT_SAYISI = 5;
  * Dondurulmus gunler mazeretlidir — zinciri KOPARMAZ. Kilinmis gunler ise
  * Task 1'deki SAF esik kuraliyla (gunTamMi) degerlendirilir; kural burada
  * KOPYALANMAZ. */
-export function zincirKorur(durum: GunDurumu, tamGunEsigi: number): boolean {
-  if (durum.tip === 'dondurulmus') {
+function zincirKorur(gun: IzgaraGunu, tamGunEsigi: number): boolean {
+  if (gun.durum.tip === 'dondurulmus') {
     return true;
   }
-  if (durum.tip === 'kilindi') {
-    const kilinanSayisi = durum.vakitler.filter(Boolean).length;
+  if (gun.durum.tip === 'kilindi') {
+    const kilinanSayisi = gun.durum.vakitler.filter(Boolean).length;
     return gunTamMi(kilinanSayisi, tamGunEsigi);
   }
   return false; // 'gelecek'
@@ -57,7 +57,7 @@ export function zincirBaglari(izgara: IzgaraGunu[], tamGunEsigi: number): Zincir
     const sol = izgara[i];
     const sag = izgara[i + 1];
 
-    if (zincirKorur(sol.durum, tamGunEsigi) && zincirKorur(sag.durum, tamGunEsigi)) {
+    if (zincirKorur(sol, tamGunEsigi) && zincirKorur(sag, tamGunEsigi)) {
       baglar.push({
         indeks: i,
         ikisiTam: besTeBesMi(sol.durum) && besTeBesMi(sag.durum),
@@ -67,23 +67,4 @@ export function zincirBaglari(izgara: IzgaraGunu[], tamGunEsigi: number): Zincir
   }
 
   return baglar;
-}
-
-/**
- * Zincir izgaranin kenarindan disari tasiyor mu: ilk hucre ile bir onceki gun (ya da son
- * hucre ile bir sonraki gun) ikisi de zinciri koruyorsa seri ay sinirini asar. Panel bunu
- * kenara uzanan bir kuyrukla gosterir — yoksa onceki aydan suren seri burada basliyor gibi okunur.
- */
-export function zincirUclari(
-  izgara: readonly IzgaraGunu[],
-  oncekiGun: GunDurumu,
-  sonrakiGun: GunDurumu,
-  tamGunEsigi: number
-): { oncesiBagli: boolean; sonrasiBagli: boolean } {
-  const ilk = izgara[0];
-  const son = izgara[izgara.length - 1];
-  return {
-    oncesiBagli: !!ilk && zincirKorur(oncekiGun, tamGunEsigi) && zincirKorur(ilk.durum, tamGunEsigi),
-    sonrasiBagli: !!son && zincirKorur(sonrakiGun, tamGunEsigi) && zincirKorur(son.durum, tamGunEsigi),
-  };
 }

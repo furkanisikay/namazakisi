@@ -25,10 +25,10 @@ import Animated, {
   withDelay,
   withTiming,
 } from 'react-native-reanimated';
-import { Circle, G, Line, Use } from 'react-native-svg';
+import { Circle, G, Line } from 'react-native-svg';
 import { GunDurumu, IzgaraGunu } from '../../../core/seri/aylikIzgara';
 import { gunTamMi } from '../../../core/seri/gunTamMi';
-import { besTeBesMi, zincirKorur } from '../../../core/seri/zincir';
+import { besTeBesMi } from '../../../core/seri/zincir';
 import { GOK_TONLARI, GOK_ZAMANLAMA } from './sabitler';
 import { useGokDurdurmaSayaci } from './gokHareketi';
 
@@ -186,32 +186,13 @@ export const YildizIcerigi: React.FC<YildizIcerigiProps> = ({ durum, tamGunEsigi
   );
 };
 
-/**
- * Yıldız görselinin kimliği: aynı görünen günler aynı anahtarı alır. Panel her görünümü
- * `<Defs>` içinde BİR KEZ çizer, hücreler `<Use>` ile çağırır — ayda ~700 SVG düğümü yerine
- * ~150 (Android'de her düğüm ayrı bir yerel nesnedir; açılışı yavaşlatan oydu).
- */
-export function yildizAnahtari(durum: GunDurumu): string {
-  if (durum.tip !== 'kilindi') return durum.tip;
-  return `k${durum.vakitler.reduce((m, v, i) => (v ? m | (1 << i) : m), 0)}`;
-}
-
-/**
- * Komşu ayın günü soluk çizilir; ama zinciri koruyorsa TAM parlaklıkta kalır: önceki aydan
- * süren seri "sayılmamış" gibi görünmesin (gün numarası yine soluk, ay ayrımı oradan okunur).
- */
-export function yildizOpakligi(gun: IzgaraGunu, tamGunEsigi: number): number {
-  return gun.digerAy && !zincirKorur(gun.durum, tamGunEsigi) ? 0.42 : 1;
-}
-
 export interface AnimasyonluYildizProps {
   gun: IzgaraGunu;
   /** `translate(merkezX merkezY) scale(olcek)` — Faz 1'deki STATİK yerleşim
    * dizesi, değişmeden buraya taşındı; animasyonlanmaz. */
   transform: string;
   tamGunEsigi: number;
-  /** `<Defs>`'teki görselin kimliği (`yildizAnahtari`). */
-  href: string;
+  birincil: string;
   /** `acilisCizelgesi().yildizGecikme[i]`. */
   gecikme: number;
   /** `GokPaneli`'nin ömür boyu ref'i — bkz. `AnimasyonluBag`'daki açıklama. */
@@ -222,7 +203,7 @@ export const AnimasyonluYildiz: React.FC<AnimasyonluYildizProps> = ({
   gun,
   transform,
   tamGunEsigi,
-  href,
+  birincil,
   gecikme,
   oynatildiRef,
 }) => {
@@ -230,7 +211,7 @@ export const AnimasyonluYildiz: React.FC<AnimasyonluYildizProps> = ({
   const [ilkOynatimPenceresinde] = useState(() => !oynatildiRef.current);
   const oynatilacakMi = ilkOynatimPenceresinde && !azaltilmisHareket;
 
-  const baseOpacity = yildizOpakligi(gun, tamGunEsigi);
+  const baseOpacity = gun.digerAy ? 0.42 : 1;
   const kilinanSayisi = gun.durum.tip === 'kilindi' ? gun.durum.vakitler.filter(Boolean).length : 0;
   const tam = besTeBesMi(gun.durum);
   const hedefTuttu = !tam && gun.durum.tip === 'kilindi' && gunTamMi(kilinanSayisi, tamGunEsigi);
@@ -263,7 +244,7 @@ export const AnimasyonluYildiz: React.FC<AnimasyonluYildizProps> = ({
 
   return (
     <AnimatedG transform={transform} animatedProps={animatedProps}>
-      <Use href={href} />
+      <YildizIcerigi durum={gun.durum} tamGunEsigi={tamGunEsigi} birincil={birincil} />
     </AnimatedG>
   );
 };

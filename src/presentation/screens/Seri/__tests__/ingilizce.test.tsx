@@ -20,7 +20,6 @@ jest.mock('react-native-svg', () => ({
   Line: 'Line',
   Rect: 'Rect',
   Stop: 'Stop',
-  Use: 'Use',
   Text: 'Text',
 }));
 jest.mock('react-native-reanimated', () => {

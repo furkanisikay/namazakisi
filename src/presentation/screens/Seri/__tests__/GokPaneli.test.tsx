@@ -20,7 +20,6 @@ jest.mock('react-native-svg', () => ({
   Line: 'Line',
   Rect: 'Rect',
   Stop: 'Stop',
-  Use: 'Use',
   Text: 'Text',
 }));
 
@@ -56,7 +55,6 @@ jest.mock('@expo/vector-icons/FontAwesome5', () => 'FontAwesome5');
 import { GokPaneli } from '../GokPaneli';
 import { Parilti } from '../Parilti';
 import { BugununNabzi } from '../BugununNabzi';
-import { AnimasyonluYildiz, yildizOpakligi } from '../AnimasyonluYildiz';
 import { aylikIzgaraOlustur } from '../../../../core/seri/aylikIzgara';
 import { zincirBaglari } from '../../../../core/seri/zincir';
 import { gokErisimEtiketi } from '../../../../core/seri/gokErisimEtiketi';
@@ -121,7 +119,7 @@ describe('GokPaneli', () => {
     useReducedMotionMock.mockReturnValue(false);
   });
 
-  test('onLayout gelmeden çökmez', () => {
+  test('panelGenislik 0 iken (onLayout tetiklenmeden) çökmez ve Svg çizmez', () => {
     const { izgara, zincirler } = ornekIzgaraKur();
     expect(() =>
       render(
@@ -157,8 +155,8 @@ describe('GokPaneli', () => {
     // kaydıran TEK bir sarmalayıcı `<G>` da vardır (scale içermez) — o yüzden
     // `scale(` içeren transform'a göre süzülür, ham G sayısı izgara.length+1'dir.
     const yildizGruplari = tree.root
-      .findAll((d) => ((d.type as unknown) === G || (d.type as unknown) === 'Use') && typeof d.props.transform === 'string' && d.props.transform.includes('scale('));
-    // Gelecek günler animasyonsuz `<Use>`, diğerleri animasyonlu `<G>`; toplam hücre sayısı.
+      .findAllByType(G)
+      .filter((d) => typeof d.props.transform === 'string' && d.props.transform.includes('scale('));
     expect(yildizGruplari).toHaveLength(izgara.length);
   });
 
@@ -652,13 +650,10 @@ describe('GokPaneli', () => {
     // İçerik Svg'si: açılıştan sonra hiç geçersiz kılınmayan büyük tuval. Düğüm sayısı raporda.
     const icerik = svgler.find((d) => d.props.testID === 'gok-icerik')!;
     const icerikDugumu = icerik.findAll((d) => typeof d.type === 'string').length;
-    // AÇILIŞ HIZI TAVANI: yıldız görselleri `<Defs>`'te bir kez, hücreler `<Use>` ile çağırır.
-    // Eskiden 714 düğümdü (her yıldız ~19 parça); Android'de her düğüm ayrı yerel nesne → açılış
-    // saniyelerce sürüyordu. Yıldızı yeniden hücre başına çizmek bu tavanı deler.
-    expect(icerikDugumu).toBeLessThan(250);
-    const panelDugumu = tree.root.findByProps({ testID: 'gok-paneli' }).findAll((d) => typeof d.type === 'string').length;
+    expect(icerikDugumu).toBeGreaterThan(500);
+    // Nabzın tek karesi eskiden bu kadar düğümün yeniden çizimini tetikliyordu.
     // eslint-disable-next-line no-console
-    if (process.env.GOK_OLCUM) console.log(`gok-icerik host dugumu: ${icerikDugumu}, panel: ${panelDugumu}`);
+    if (process.env.GOK_OLCUM) console.log(`gok-icerik host dugumu: ${icerikDugumu}`);
   });
 
   test('BOŞTA SIFIR HAREKET: nabız/parıltı SONSUZ değil (bir nefes) ve kaydırma başlayınca durur', () => {
@@ -697,9 +692,8 @@ describe('GokPaneli', () => {
     genislikSimuleEt(tree, 350);
     expect(cancelAnimationMock).not.toHaveBeenCalled();
     act(() => tree.update(ui(1)));
-    // Her (gelecek olmayan) yıldız ve her bağ kendi açılışını keser (nabız/parıltı bunun üstüne).
-    const animasyonluYildiz = izgara.filter((g) => g.durum.tip !== 'gelecek').length;
-    expect(cancelAnimationMock.mock.calls.length).toBeGreaterThanOrEqual(animasyonluYildiz + zincirler.length);
+    // Her yıldız ve her bağ kendi açılışını keser (nabız/parıltı bunun üstüne).
+    expect(cancelAnimationMock.mock.calls.length).toBeGreaterThanOrEqual(izgara.length + zincirler.length);
   });
 
   test('AY GEZİNTİSİ: gezinme verilince başlıkta oklar çizilir; sınırdaki ok devre dışıdır', () => {
@@ -718,8 +712,8 @@ describe('GokPaneli', () => {
         ayAnahtari={2026 * 12 + 6}
       />
     );
-    // Oklar ölçüm beklemeden ilk çizimde gelir (panel tahmini genişlikle hemen çizilir).
-    expect(tree.root.findAllByProps({ testID: 'ay-onceki' }).length).toBeGreaterThan(0);
+    // Genişlik gelmeden ok yok (panel henüz çizilmedi).
+    expect(tree.root.findAllByProps({ testID: 'ay-onceki' })).toHaveLength(0);
     genislikSimuleEt(tree, 350);
     const oncekiOk = tree.root.findAll((n) => n.props.testID === 'ay-onceki' && typeof n.props.onPress !== 'undefined')[0];
     act(() => oncekiOk.props.onPress());
@@ -741,60 +735,5 @@ describe('GokPaneli', () => {
     );
     genislikSimuleEt(tree, 350);
     expect(tree.root.findAllByProps({ testID: 'ay-onceki' })).toHaveLength(0);
-  });
-
-  // Aralık 2026: ızgara 30 Kasım'dan başlar. Seri 9 Kasım'dan beri sürüyor (önceki ay tam).
-  function aySiniriIzgarasi() {
-    const kayitlar: Record<string, boolean[]> = {};
-    for (const t of ['2026-11-30', '2026-12-01', '2026-12-02', '2026-12-03']) kayitlar[t] = [true, true, true, true, true];
-    const izgara = aylikIzgaraOlustur({ yil: 2026, ay: 11, kayitlar, dondurulmusTarihler: new Set(), bugun: '2026-12-04' });
-    return { izgara, zincirler: zincirBaglari(izgara, TAM_GUN_ESIGI) };
-  }
-
-  test('AY SINIRINI AŞAN SERİ: önceki ayın zincirdeki günü TAM parlaklıkta (soluk değil); zincirde olmayan komşu gün soluk kalır', () => {
-    const { izgara, zincirler } = aySiniriIzgarasi();
-    const tree = render(
-      <GokPaneli izgara={izgara} zincirler={zincirler} ayAdi="Aralık 2026" bugun="2026-12-04" tamGunEsigi={TAM_GUN_ESIGI} mevcutSeri={25} oncesiBagli />
-    );
-    genislikSimuleEt(tree, 350);
-    const yildizlar = tree.root.findAllByType(AnimasyonluYildiz);
-    const kasim30 = yildizlar.find((y) => y.props.gun.tarih === '2026-11-30')!;
-    expect(kasim30.props.gun.digerAy).toBe(true);
-    expect(yildizOpakligi(kasim30.props.gun, TAM_GUN_ESIGI)).toBe(1);
-    const ocak3 = izgara.find((g) => g.tarih === '2027-01-03')!; // gelecek, komşu ay
-    expect(yildizOpakligi(ocak3, TAM_GUN_ESIGI)).toBe(0.42);
-  });
-
-  test('AY SINIRINI AŞAN SERİ: oncesiBagli iken ilk yıldızdan panel kenarına kuyruk çizilir; yoksa çizilmez', () => {
-    const { izgara, zincirler } = aySiniriIzgarasi();
-    const ui = (oncesiBagli: boolean) => (
-      <GokPaneli izgara={izgara} zincirler={zincirler} ayAdi="Aralık 2026" bugun="2026-12-04" tamGunEsigi={TAM_GUN_ESIGI} mevcutSeri={25} oncesiBagli={oncesiBagli} />
-    );
-    const tree = render(ui(true));
-    genislikSimuleEt(tree, 350);
-    const kuyruk = tree.root.findAll((d) => d.props.testID === 'gok-kuyruk-once' && typeof d.props.d === 'string')[0];
-    // Kenardan (x=0) başlar, ilk yıldızın (soldan sağa dilde) solunda biter.
-    expect(kuyruk.props.d).toMatch(/^M 0 /);
-    expect(kuyruk.props.stroke).toBe('url(#kuyrukOnce)');
-    act(() => tree.update(ui(false)));
-    expect(tree.root.findAll((d) => d.props.testID === 'gok-kuyruk-once')).toHaveLength(0);
-  });
-
-  test('YÜKLENİRKEN İSKELET: bos iken zemin + başlık çizilir, yıldız/nabız/parıltı YOK; veri gelince açılış YİNE oynar', () => {
-    const { izgara, zincirler } = ornekIzgaraKur();
-    const ui = (bos: boolean) => (
-      <GokPaneli izgara={izgara} zincirler={zincirler} ayAdi="Temmuz 2026" bugun="2026-07-10" tamGunEsigi={TAM_GUN_ESIGI} mevcutSeri={3} bos={bos} />
-    );
-    const tree = render(ui(true));
-    // Ölçüm beklemeden ilk çizimde zemin var (tahmini genişlik) — panel sıfır yükseklikten zıplamaz.
-    expect(tree.root.findAll((d) => d.props.testID === 'gok-zemin').length).toBeGreaterThan(0);
-    expect(tree.root.findAll((d) => d.props.testID === 'gok-icerik')).toHaveLength(0);
-    expect(tree.root.findAllByType(Parilti)).toHaveLength(0);
-    expect(tree.root.findAllByType(BugununNabzi)).toHaveLength(0);
-    withTimingMock.mockClear();
-    act(() => tree.update(ui(false)));
-    // Yer tutucu açılışı tüketmedi: yıldızlar giriş animasyonunu kurar.
-    expect(withTimingMock).toHaveBeenCalled();
-    expect(tree.root.findAllByType(AnimasyonluYildiz).length).toBeGreaterThan(0);
   });
 });
