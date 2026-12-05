@@ -64,6 +64,21 @@ export function izgaraAraligi(yil: number, ay: number): { baslangic: string; bit
 }
 
 /**
+ * Tek bir gunun durumu. Izgaranin DISINDAKI komsu gunler (zincirin ay sinirini asip
+ * asmadigi) de bununla cozulur — kural tek yerde kalsin.
+ */
+export function gunDurumu(
+  tarih: string,
+  g: Pick<AylikIzgaraGirdisi, 'kayitlar' | 'dondurulmusTarihler' | 'bugun'>
+): GunDurumu {
+  // Gelecek gunler once elenir — henuz yasanmamis bir gun ne kilinmis ne dondurulmus
+  // olabilir; dondurulmus kontrolu de kilinmisliktan ONCE gelir.
+  if (tarih > g.bugun) return { tip: 'gelecek' };
+  if (g.dondurulmusTarihler.has(tarih)) return { tip: 'dondurulmus' };
+  return { tip: 'kilindi', vakitler: g.kayitlar[tarih] ?? BOS_VAKITLER };
+}
+
+/**
  * Verilen yil/ay icin aylik izgarayi olusturur.
  *
  * Izgara, ayin 1'inden once gelen (veya ayni gune denk gelen) pazartesiden,
@@ -81,23 +96,11 @@ export function aylikIzgaraOlustur(g: AylikIzgaraGirdisi): IzgaraGunu[] {
     const tarihObj = ISOTarihiDateNesnesiNeCevir(mevcutTarih);
     const digerAy = tarihObj.getMonth() !== g.ay || tarihObj.getFullYear() !== g.yil;
 
-    let durum: GunDurumu;
-    if (mevcutTarih > g.bugun) {
-      // Dondurulmus kontrolu kilinmisliktan ONCE gelir; ama gelecek gunler
-      // ikisinden de once elenir — henuz yasanmamis bir gun ne kilinmis
-      // ne dondurulmus olabilir.
-      durum = { tip: 'gelecek' };
-    } else if (g.dondurulmusTarihler.has(mevcutTarih)) {
-      durum = { tip: 'dondurulmus' };
-    } else {
-      durum = { tip: 'kilindi', vakitler: g.kayitlar[mevcutTarih] ?? BOS_VAKITLER };
-    }
-
     izgara.push({
       tarih: mevcutTarih,
       gunNo: tarihObj.getDate(),
       digerAy,
-      durum,
+      durum: gunDurumu(mevcutTarih, g),
     });
 
     mevcutTarih = gunEkle(mevcutTarih, 1);
