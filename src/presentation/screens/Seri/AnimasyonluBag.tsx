@@ -18,8 +18,9 @@
  * noktasının biraz ötesine kadar dash uzanır, ama yol zaten orada bittiği
  * için görsel fark yaratmaz).
  */
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import Animated, {
+  cancelAnimation,
   useAnimatedProps,
   useReducedMotion,
   useSharedValue,
@@ -30,6 +31,7 @@ import { Path } from 'react-native-svg';
 import { yolUzunlugu } from '../../../core/seri/gokGeometrisi';
 import { BagZamani } from '../../../core/seri/acilisCizelgesi';
 import { GOK_TONLARI } from './sabitler';
+import { useGokDurdurmaSayaci } from './gokHareketi';
 
 const AnimatedPath = Animated.createAnimatedComponent(Path);
 
@@ -48,9 +50,12 @@ export interface AnimasyonluBagProps {
    * oluyorsa (veri değişimiyle sonradan beliren bir bağ) animasyon
    * OYNATILMAZ, NİHAİ (dashoffset 0) durumda doğar. */
   oynatildiRef: React.MutableRefObject<boolean>;
+  /** Çizgi rengi; yoksa gök ışığı. Kuyruk degrade (`url(#...)`) verir. */
+  renk?: string;
+  testID?: string;
 }
 
-export const AnimasyonluBag: React.FC<AnimasyonluBagProps> = ({ yol, kalinlik, opaklik, zaman, oynatildiRef }) => {
+export const AnimasyonluBag: React.FC<AnimasyonluBagProps> = ({ yol, kalinlik, opaklik, zaman, oynatildiRef, renk, testID }) => {
   const azaltilmisHareket = useReducedMotion();
   // Bu bağ İLK oynatım penceresinde mi mount oldu? Yalnız mount anında
   // (lazy initializer, render sırasında) okunur — `GokPaneli`'nin kendi mount
@@ -75,13 +80,25 @@ export const AnimasyonluBag: React.FC<AnimasyonluBagProps> = ({ yol, kalinlik, o
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  // Kaydırma başlayınca açılış hemen son karesine atlar: açılış sürerken her kare
+  // bütün Svg'yi yeniden rasterletir, kaydırmayla yarışıp sayfayı takılttırıyordu.
+  const durdurma = useGokDurdurmaSayaci();
+  const ilkDurdurma = useRef(durdurma);
+  useEffect(() => {
+    if (durdurma === ilkDurdurma.current) return;
+    cancelAnimation(dashoffset);
+    dashoffset.value = 0;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [durdurma]);
+
   const animatedProps = useAnimatedProps(() => ({ strokeDashoffset: dashoffset.value }));
 
   return (
     <AnimatedPath
+      testID={testID}
       d={yol}
       fill="none"
-      stroke={GOK_TONLARI.ISIK}
+      stroke={renk ?? GOK_TONLARI.ISIK}
       strokeWidth={kalinlik}
       strokeOpacity={opaklik}
       strokeLinecap="round"

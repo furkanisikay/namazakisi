@@ -24,6 +24,11 @@ export const ilerleme: Sozluk['ilerleme'] = {
     vakitVakit: 'Theo từng giờ Salah',
     yuzdeErisim: '{ad}: {n} phần trăm',
   },
+  ayGezinme: {
+    onceki: 'Tháng trước',
+    sonraki: 'Tháng sau',
+    buAy: 'Tháng này',
+  },
   rozetler: {
     baslik: 'Cấp độ và huy hiệu',
     seviye: 'Cấp {n}',

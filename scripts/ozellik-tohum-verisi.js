@@ -31,7 +31,7 @@
  */
 const { tohumVerisi, gun } = require('./magaza-tohum-verisi');
 
-const VARYANTLAR = ['ozellik', 'sade', 'butce', 'ses', 'esitleme', 'kildim', 'dunya', 'jakim', 'baku'];
+const VARYANTLAR = ['ozellik', 'sade', 'butce', 'ses', 'esitleme', 'kildim', 'dunya', 'jakim', 'baku', 'gecmis'];
 
 /**
  * `ses` varyantinda sabaha secilmis sesin adi. Bu UYGULAMA METNI DEGIL: kullanicinin sectigi
@@ -332,6 +332,16 @@ function ozellikTohumVerisi({ varyant = 'ozellik', tema = 'acik' } = {}) {
         // Azerbaycan: hesap ayari YOK → ana ekranda iki takvimi (MWL, QMİ) esit soran kart.
         depo['@namaz_akisi/konum_ayarlari'] = JSON.stringify(BAKU_KONUMU);
         depo.kaza_oneri_ayarlari = JSON.stringify({ farzSonrasiOner: false });
+    }
+
+    if (varyant === 'gecmis') {
+        // Ilerleme gecmis ay gezintisi: seri tohumunun (son 25 gun tam) gerisine ~4 ay
+        // DETERMINISTIK karisik kayit (0-5 vakit) — eski aylarin gok paneli bos gorunmesin.
+        const VAKITLER = ['Sabah', 'Öğle', 'İkindi', 'Akşam', 'Yatsı'];
+        for (let i = 26; i <= 130; i++) {
+            const n = [5, 4, 5, 3, 5, 0, 2, 5, 5, 1][(i * 7) % 10];
+            depo[`namaz_gun_${gun(i)}`] = JSON.stringify(Object.fromEntries(VAKITLER.map((v, k) => [v, k < n])));
+        }
     }
 
     if (varyant === 'sade') {

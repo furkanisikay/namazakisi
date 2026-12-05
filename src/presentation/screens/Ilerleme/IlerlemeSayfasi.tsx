@@ -15,7 +15,7 @@
  * BOŞTA SIFIR HAREKET: gök panelinin nabız/parıltısı sonludur (bir nefes) ve kaydırma
  * başlayınca (`onScrollBeginDrag`) hemen durur — `gokHareketi` bağlamı.
  */
-import React, { useCallback, useState } from 'react';
+import React, { useCallback, useMemo, useState } from 'react';
 import { View, Text, ScrollView, RefreshControl } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useFocusEffect, useIsFocused } from '@react-navigation/native';
@@ -27,6 +27,10 @@ import { KilmaOraniBolumu, type KilmaOraniDonemi } from './KilmaOraniBolumu';
 import { RozetlerBolumu } from './RozetlerBolumu';
 import { GokHareketiBaglami } from '../Seri/gokHareketi';
 import { useMetin } from '../../hooks/useMetin';
+import { localIlkKayitTarihi } from '../../../data/local/LocalNamazServisi';
+import { bugunuAl } from '../../../core/utils/TarihYardimcisi';
+import { anahtardanAyBasi, ayGezinmesiHesapla, tarihtenAyAnahtari } from '../../../core/seri/ayGezinmesi';
+import type { AyGezinmeIslemleri } from '../Seri/AyOklari';
 
 export const IlerlemeSayfasi: React.FC = () => {
   const dispatch = useAppDispatch();
@@ -37,12 +41,18 @@ export const IlerlemeSayfasi: React.FC = () => {
   const { haftalikIstatistik, aylikIstatistik, yukleniyor } = useAppSelector((state) => state.namaz);
   const tamGunEsigi = useAppSelector((state) => state.seri.ayarlar?.tamGunEsigi ?? 5);
 
+  // Geçmiş aylar: gök paneli ve aylık kılma oranı AYNI ayı gösterir. `null` = bu ay.
+  const [gorunenAy, setGorunenAy] = useState<number | null>(null);
+  const [enEskiAy, setEnEskiAy] = useState<number | null>(null);
+  const buAy = tarihtenAyAnahtari(bugunuAl());
+  const ayBasi = gorunenAy === null ? undefined : anahtardanAyBasi(gorunenAy);
+
   const istatistikYukle = useCallback(
     (d: KilmaOraniDonemi) => {
-      if (d === 'haftalik') dispatch(haftalikIstatistikleriYukle());
-      else dispatch(aylikIstatistikleriYukle());
+      if (d === 'haftalik') return dispatch(haftalikIstatistikleriYukle());
+      return dispatch(aylikIstatistikleriYukle(ayBasi));
     },
-    [dispatch]
+    [dispatch, ayBasi]
   );
 
   useFocusEffect(
@@ -50,6 +60,40 @@ export const IlerlemeSayfasi: React.FC = () => {
       istatistikYukle(donem);
     }, [istatistikYukle, donem])
   );
+
+  // Alt sınır (ilk kaydın ayı) her odakta tazelenir: yedekten dönen eski kayıtlar da görünsün.
+  useFocusEffect(
+    useCallback(() => {
+      let iptal = false;
+      localIlkKayitTarihi().then((t) => {
+        if (!iptal) setEnEskiAy(t ? tarihtenAyAnahtari(t) : null);
+      });
+      return () => {
+        iptal = true;
+      };
+    }, [])
+  );
+
+  const gezinmeDurumu = ayGezinmesiHesapla(gorunenAy ?? buAy, { enEski: enEskiAy ?? buAy, buAy });
+  const { onceki: oncekiAy, sonraki: sonrakiAy, buAydaMi } = gezinmeDurumu;
+  const gezinme: AyGezinmeIslemleri = useMemo(
+    () => ({
+      onceki: oncekiAy === null ? undefined : () => setGorunenAy(oncekiAy),
+      // Bu aya varınca `null`a döner: gün/ay sınırı geçince ekran kendiliğinden yeni aya geçsin.
+      sonraki: sonrakiAy === null ? undefined : () => setGorunenAy(sonrakiAy >= buAy ? null : sonrakiAy),
+      buAya: buAydaMi ? undefined : () => setGorunenAy(null),
+    }),
+    [oncekiAy, sonrakiAy, buAydaMi, buAy]
+  );
+
+  // Yenileme göstergesi yalnız kullanıcı aşağı çektiğinde döner. Slice'ın `yukleniyor`'una
+  // bağlıyken her odakta ve her yüklemede kendiliğinden açılıp kapanıyor, yükleme sırasında
+  // kaydırmayı bölüyordu.
+  const [yenileniyor, setYenileniyor] = useState(false);
+  const yenile = useCallback(() => {
+    setYenileniyor(true);
+    Promise.resolve(istatistikYukle(donem)).finally(() => setYenileniyor(false));
+  }, [istatistikYukle, donem]);
 
   const donemSec = useCallback((d: KilmaOraniDonemi) => setDonem(d), []);
   // Kaydırma başlayınca gök panelinin nabız/parıltısı durur (kaydırmayla yarışmasın).
@@ -68,10 +112,10 @@ export const IlerlemeSayfasi: React.FC = () => {
         onScrollBeginDrag={kaydirmaBasladi}
         contentContainerStyle={{ padding: 16, paddingBottom: 40 }}
         refreshControl={
-          <RefreshControl refreshing={yukleniyor} onRefresh={() => istatistikYukle(donem)} colors={[renkler.birincil]} />
+          <RefreshControl refreshing={yenileniyor} onRefresh={yenile} colors={[renkler.birincil]} />
         }
       >
-        <GokHareketiBaglami.Provider value={gokDurdurma}>{odakta ? <SeriSekmesi gomulu /> : null}</GokHareketiBaglami.Provider>
+        <GokHareketiBaglami.Provider value={gokDurdurma}>{odakta ? <SeriSekmesi gomulu gorunenAy={gorunenAy ?? undefined} gezinme={gezinme} /> : null}</GokHareketiBaglami.Provider>
         <View style={{ height: 24 }} />
         <KilmaOraniBolumu
           donem={donem}
@@ -80,6 +124,7 @@ export const IlerlemeSayfasi: React.FC = () => {
           aylik={aylikIstatistik}
           yukleniyor={yukleniyor}
           tamGunEsigi={tamGunEsigi}
+          ayGezinme={gezinme}
         />
         <View style={{ height: 12 }} />
         <RozetlerBolumu />

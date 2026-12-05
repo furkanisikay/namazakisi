@@ -263,6 +263,25 @@ export const localGunlerinNamazlariniGetir = async (
 };
 
 /**
+ * En eski gün kaydının tarihi (yalnız anahtar adlarından, değer okunmaz); kayıt yoksa `null`.
+ * İlerleme ekranı geçmiş ay gezintisinin alt sınırını buradan alır.
+ */
+export const localIlkKayitTarihi = async (): Promise<string | null> => {
+  try {
+    await migrasyonyiGarantile();
+    const anahtarlar = await Depolama.onEkiOlanAnahtarlar(DEPOLAMA_ANAHTARLARI.NAMAZ_GUN_ONEK);
+    let enEski: string | null = null;
+    for (const anahtar of anahtarlar) {
+      const tarih = anahtardanTarih(anahtar);
+      if (/^\d{4}-\d{2}-\d{2}$/.test(tarih) && (enEski === null || tarih < enEski)) enEski = tarih;
+    }
+    return enEski;
+  } catch {
+    return null;
+  }
+};
+
+/**
  * Tum local verileri senkronizasyon/turetme formatinda dondurur.
  * (Puan reconcile bunu kullanir — davranis korunur: yalniz gercek NAMAZ_ISIMLERI dahil.)
  */

@@ -28,6 +28,11 @@ export const ilerleme: Sozluk['ilerleme'] = {
     vakitVakit: 'Pe rugăciuni',
     yuzdeErisim: '{ad}: {n} la sută',
   },
+  ayGezinme: {
+    onceki: 'Luna anterioară',
+    sonraki: 'Luna următoare',
+    buAy: 'Luna aceasta',
+  },
   rozetler: {
     baslik: 'Nivel și insigne',
     seviye: 'Nivelul {n}',

@@ -25,6 +25,7 @@ import { bicim, sayili } from '../../../core/dil/aktifDil';
 import { ayAdiniAl, gunKisaAdiniAl } from '../../../core/utils/TarihYardimcisi';
 import type { Sozluk } from '../../../core/dil/sozluk/tr';
 import type { GunlukIstatistik } from '../../../core/types';
+import { AyOklari, type AyGezinmeIslemleri } from '../Seri/AyOklari';
 
 /**
  * Gün/ay adı ÇİZİM ANINDA tarihten/ay numarasından, etkin dilde (slice'taki `gunAdi`/`ayAdi`
@@ -65,6 +66,8 @@ interface KilmaOraniBolumuProps {
   aylik: AylikIstatistik | null | undefined;
   yukleniyor: boolean;
   tamGunEsigi: number;
+  /** Aylık kartın başlığındaki ay okları (gök paneliyle aynı ay). */
+  ayGezinme?: AyGezinmeIslemleri;
 }
 
 export const KilmaOraniBolumu: React.FC<KilmaOraniBolumuProps> = ({
@@ -74,6 +77,7 @@ export const KilmaOraniBolumu: React.FC<KilmaOraniBolumuProps> = ({
   aylik,
   yukleniyor,
   tamGunEsigi,
+  ayGezinme,
 }) => {
   const renkler = useRenkler();
   const m = useMetin().ilerleme.kilma;
@@ -104,7 +108,7 @@ export const KilmaOraniBolumu: React.FC<KilmaOraniBolumuProps> = ({
         ) : donem === 'haftalik' ? (
           <HaftalikIcerik istatistik={veri as HaftalikIstatistik} renkler={renkler} tamGunEsigi={tamGunEsigi} m={m} />
         ) : (
-          <AylikIcerik istatistik={veri as AylikIstatistik} renkler={renkler} m={m} />
+          <AylikIcerik istatistik={veri as AylikIstatistik} renkler={renkler} m={m} ayGezinme={ayGezinme} />
         )}
       </View>
     </View>
@@ -219,15 +223,21 @@ const HaftalikIcerik: React.FC<{ istatistik: HaftalikIstatistik; renkler: Renkle
   );
 };
 
-const AylikIcerik: React.FC<{ istatistik: AylikIstatistik; renkler: Renkler; m: Metin }> = ({ istatistik, renkler, m }) => {
+const AylikIcerik: React.FC<{ istatistik: AylikIstatistik; renkler: Renkler; m: Metin; ayGezinme?: AyGezinmeIslemleri }> = ({
+  istatistik,
+  renkler,
+  m,
+  ayGezinme,
+}) => {
   const buyume = useGirisBuyumesi();
   return (
   <View>
     <Kart renkler={renkler}>
-      <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }}>
-        <Text style={{ fontSize: 16, fontWeight: '700', color: renkler.metin }}>
+      <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: ayGezinme ? 4 : 12, marginTop: ayGezinme ? -8 : 0 }}>
+        <Text style={{ flexShrink: 1, fontSize: 16, fontWeight: '700', color: renkler.metin }} numberOfLines={1}>
           {bicim(m.ayYil, { ay: ayAdi(istatistik), yil: istatistik.yil })}
         </Text>
+        {ayGezinme ? <AyOklari gezinme={ayGezinme} renk={renkler.metin} /> : null}
       </View>
       <View style={{ flexDirection: 'row', marginHorizontal: -4 }}>
         <OzetKutusu renkler={renkler} ikon="calendar-check" renk={renkler.birincil} deger={String(istatistik.aktifGunSayisi)} etiket={m.namazKilinanGun} />
