@@ -194,6 +194,21 @@ describe('KazaDefteriSayfasi (ana sayfa)', () => {
     expect(store.getState().kaza.kazaDurumu!.toplamKalan).toBeGreaterThan(0);
   });
 
+  it('GERİ DÖNÜŞ TAKILMASI: arka planda yeniden okuma sayfayı "Yükleniyor"a çevirip baştan kurmaz', async () => {
+    const { getByText, queryByText, store } = await ciz(anaSayfa());
+    const baslik = getByText('Kaza Defteri');
+    // Okuma sürerken (ör. ana ekrandaki "Kıldım" önerisi diski tazeliyor):
+    act(() => {
+      store.dispatch({ type: kazaVerileriniYukle.pending.type });
+    });
+    expect(queryByText('Yükleniyor...')).toBeNull();
+    expect(getByText('Kaza Defteri')).toBe(baslik);
+    await act(async () => {
+      await store.dispatch(kazaVerileriniYukle());
+    });
+    expect(getByText('Kaza Defteri')).toBe(baslik);
+  });
+
   it('bozuk ay anahtarı uyarı bandı gösterir; sayfa sonsuz yüklemede kalmaz', async () => {
     mockStore.set(`${DEPOLAMA_ANAHTARLARI.KAZA_HAREKET_ONEK}2026-03`, '{bozuk');
     const { getByTestId } = await ciz(anaSayfa());

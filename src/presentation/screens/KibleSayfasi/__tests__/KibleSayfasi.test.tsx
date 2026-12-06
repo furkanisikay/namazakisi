@@ -133,11 +133,31 @@ describe('KibleSayfasi', () => {
     expect(getByTestId('kible-mod-aciklamasi').props.children).toContain('dik tutun');
   });
 
-  it('odakta değilken hiçbir görünüm çizilmez ve sensörler kapalı istenir', () => {
+  it('hiç açılmamış sekmede hiçbir görünüm çizilmez ve sensörler kapalı istenir', () => {
     (useIsFocused as jest.Mock).mockReturnValue(false);
     const { queryByTestId } = render(<KibleSayfasi />);
     expect(useKible).toHaveBeenCalledWith(false);
     expect(queryByTestId('kible-yon-cumlesi')).toBeNull();
+  });
+
+  it('GERİ DÖNÜŞ TAKILMASI: sekmeden çıkınca pusula kaldırılmaz (dönüşte baştan kurulmaz), sensörler kapanır', () => {
+    const e = render(<KibleSayfasi />);
+    const ilk = e.getByTestId('kible-yon-cumlesi');
+    (useIsFocused as jest.Mock).mockReturnValue(false);
+    e.rerender(<KibleSayfasi />);
+    expect(useKible).toHaveBeenLastCalledWith(false);
+    (useIsFocused as jest.Mock).mockReturnValue(true);
+    e.rerender(<KibleSayfasi />);
+    expect(e.getByTestId('kible-yon-cumlesi')).toBe(ilk);
+  });
+
+  it('kamera görünümü sekmeden çıkınca kaldırılır (kamera bırakılır)', () => {
+    const e = render(<KibleSayfasi />);
+    fireEvent.press(e.getByLabelText('Kamera modu'));
+    (useIsFocused as jest.Mock).mockReturnValue(false);
+    e.rerender(<KibleSayfasi />);
+    expect(e.queryByTestId('kamera-yon-cumlesi')).toBeNull();
+    expect(e.queryByTestId('kible-yon-cumlesi')).toBeNull();
   });
 
   it('pusula: yön cümlesi, mesafe ve kıble açısı', () => {
