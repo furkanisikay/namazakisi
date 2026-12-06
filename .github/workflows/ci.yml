@@ -48,7 +48,10 @@ on:
 
 concurrency:
   group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  # master'da iptal YOK: auto-release bu koşunun içinde; iptal edilirse tag/commit/EAS
+  # zinciri yarıda kalır. master koşuları sıraya girer (bekleyen en fazla bir; yeni gelen
+  # bekleyenin yerini alır ve onun commit'lerini de kapsar). PR/dal koşuları iptal edilir.
+  cancel-in-progress: ${{ github.ref != 'refs/heads/master' }}
 
 permissions:
   contents: read  # PR/test job'ları için salt okunur yeterli; yazma izni sadece auto-release job'unda
