@@ -131,7 +131,7 @@ export const hatirlatma: Sozluk['hatirlatma'] = {
     muhasebeBaslik: 'Bilan de fin de journée',
     muhasebeAciklama: 'Montre les prières non marquées ; s’il n’en manque qu’une, vous pouvez la marquer ou l’ajouter aux rattrapages depuis la notification.',
     sesliAltBaslik: 'Lecture à voix haute du rappel du coucher',
-    not: 'Le premier rappel arrive {dk} min avant le coucher ; les répétitions ont le même contenu. L’heure d’Isha est longue : l’alerte « fin de l’heure » du Gardien arriverait au matin, ce rappel arrive avant que vous vous endormiez. Il n’est pas envoyé pendant les jours d’empêchement.',
+    not: 'Le premier rappel arrive {dk} min avant le coucher ; les répétitions ont le même contenu. Il n’est pas envoyé pendant les jours d’empêchement.',
   },
   pencere: {
     seviye: { nazik: 'Rappel doux', uyari: 'Avertissement', sert: 'Avertissement ferme', acil: 'Urgent' },

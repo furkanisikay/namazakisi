@@ -124,7 +124,7 @@ export const KazaDefteriSayfasi: React.FC = () => {
   const sozluk = metinler.kaza;
   const m = sozluk.defter;
 
-  const { kazaDurumu, istatistik, yukleniyor } = useAppSelector((s) => s.kaza);
+  const { kazaDurumu, istatistik } = useAppSelector((s) => s.kaza);
   const hesapSurumu = useHesapSurumu();
   // Eski test/mock state'lerinde bu alanlar olmayabilir → güvenli varsayılan.
   const bozukAylar = useAppSelector((s) => s.kaza.bozukAylar) ?? [];
@@ -333,7 +333,10 @@ export const KazaDefteriSayfasi: React.FC = () => {
 
   // ==================== RENDER ====================
 
-  if (yukleniyor || !kazaDurumu) {
+  // Yükleniyor ekranı YALNIZ ilk okumada: arka plandaki tazelemeler (ana ekrandaki "Kıldım"
+  // önerisi, hareket ayrıntısı, seferîlik, yedek) sayfayı söküp baştan kurmasın, kaydırma
+  // en üste sıçramasın, açık modal kapanmasın.
+  if (!kazaDurumu) {
     return (
       <SafeAreaView style={[styles.container, { backgroundColor: renkler.arkaplan }]}>
         <View style={styles.yukleniyorKonteyner}>

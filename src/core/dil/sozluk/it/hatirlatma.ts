@@ -119,7 +119,7 @@ export const hatirlatma: Sozluk['hatirlatma'] = {
     muhasebeBaslik: 'Bilancio di fine giornata',
     muhasebeAciklama: 'Mostra le preghiere non segnate; se ne manca una sola, può segnarla o aggiungerla ai recuperi dalla notifica.',
     sesliAltBaslik: 'Lettura ad alta voce per il promemoria prima di dormire',
-    not: 'Il primo promemoria arriva {dk} min prima dell’ora di dormire; le ripetizioni hanno lo stesso contenuto. L’orario dell’Isha è lungo; l’avviso «l’orario sta finendo» del Custode arriva verso il mattino, quindi questo promemoria arriva prima che si addormenti. Non viene inviato durante i giorni di esenzione.',
+    not: 'Il primo promemoria arriva {dk} min prima dell’ora di dormire; le ripetizioni hanno lo stesso contenuto. Non viene inviato durante i giorni di esenzione.',
   },
   pencere: {
     seviye: { nazik: 'Promemoria gentile', uyari: 'Avviso', sert: 'Avviso deciso', acil: 'Urgente' },

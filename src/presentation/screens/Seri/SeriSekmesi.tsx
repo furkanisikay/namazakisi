@@ -6,17 +6,16 @@
  * `GokPaneli` (bugünü içeren ayın takımyıldızı). Tüm veri `useSeriAyi`'den
  * gelir; bu bileşen yalnız görüntüler ve hata/yükleniyor kapılarını yönetir.
  *
- * `IlerlemeSayfasi` bunu YALNIZ sekme odaktayken çizer (`useIsFocused`): sekmeler
- * mount kalır ve gök panelindeki parıltı/nabız döngüleri görünmezken de koşardı
- * ("boşta sıfır hareket"). Böylece sekmeye her girişte bileşen YENİDEN MOUNT olur ve
- * açılış animasyonu yeniden oynar. `gomulu` verilince kendi ScrollView'ını taşımaz
+ * `IlerlemeSayfasi` bunu sekmeden çıkınca da mount TUTAR (geri dönüşte gök paneli baştan
+ * kurulmasın) ve `tazeleme` ile her girişte kayıtları yeniden okutur. `React.memo`: sayfanın
+ * istatistik yüklemesi gibi alakasız çizimleri panele ulaşmaz. `gomulu` verilince kendi ScrollView'ını taşımaz
  * (dış sayfa tek kaydırmalıdır; iç içe ScrollView hareket çakışması yapar).
  *
  * HATA YOLU ZORUNLU (AGENTS.md'nin yaşanmış "sessiz sonsuz spinner" dersi):
  * `useSeriAyi().hata` doluysa kibar bir mesaj + "Yeniden deneyin" gösterilir,
  * ekran sonsuza kadar dönmez.
  */
-import React from 'react';
+import React, { memo, useEffect, useState } from 'react';
 import { View, Text, ScrollView, TouchableOpacity } from 'react-native';
 import FontAwesome5 from '@expo/vector-icons/FontAwesome5';
 import { useRenkler } from '../../../core/theme';
@@ -28,12 +27,9 @@ import { SERI_SOZU } from '../../../core/data/SeriSozu';
 import { hadisGosterilir } from '../../../core/icerik/nassDili';
 import { bicim } from '../../../core/dil/aktifDil';
 import { useMetin } from '../../hooks/useMetin';
-// Barrel (`../../components`) yerine doğrudan dosyadan import edilir: barrel
-// `AnimasyonluButon` üzerinden `expo-haptics`'i de sürükler, bu da testte
-// gereksiz bir native-köprü mock zinciri gerektirirdi.
-import { YuklemeGostergesi } from '../../components/YuklemeGostergesi';
 import { Tesbih } from './Tesbih';
 import { GokPaneli } from './GokPaneli';
+import type { AyGezinmeIslemleri } from './AyOklari';
 
 /**
  * `SERI_HEDEFLERI[].ad` Title Case'dir (ör. "İlk Hafta"); `Tesbih` sentence-case
@@ -51,11 +47,38 @@ function hedefAdiniSecCumleDurumu(hedef: SeriHedefi | null): string | undefined 
   return seriHedefiCumleAdi(hedef.rozetId) ?? hedef.ad;
 }
 
-export const SeriSekmesi: React.FC<{ gomulu?: boolean }> = ({ gomulu = false }) => {
+export const SeriSekmesi = memo(function SeriSekmesi({ gomulu = false, gorunenAy, gezinme, tazeleme }: {
+  gomulu?: boolean;
+  /** Çizilecek ay (ay anahtarı); yoksa bugünü içeren ay. */
+  gorunenAy?: number;
+  /** Verilirse gök panelinde ay okları ve yana kaydırma açılır. */
+  gezinme?: AyGezinmeIslemleri;
+  /** Değiştikçe ay kayıtları diskten yeniden okunur (sekmeye her giriş). */
+  tazeleme?: number;
+}) {
   const renkler = useRenkler();
   const m = useMetin().seri.sekme;
   const enUzunSeri = useAppSelector((s) => s.seri.seriDurumu?.enUzunSeri ?? 0);
-  const { yukleniyor, hata, izgara, zincirler, ayAdi, bugun, tamGunEsigi, mevcutSeri, yenidenDene } = useSeriAyi();
+  const {
+    yukleniyor,
+    hata,
+    izgara,
+    zincirler,
+    oncesiBagli,
+    sonrasiBagli,
+    ayAdi,
+    ayAnahtari,
+    bugun,
+    tamGunEsigi,
+    mevcutSeri,
+    yenidenDene,
+  } = useSeriAyi(gorunenAy, tazeleme);
+
+  const [ilkKareGecti, setIlkKareGecti] = useState(false);
+  useEffect(() => {
+    const id = requestAnimationFrame(() => setIlkKareGecti(true));
+    return () => cancelAnimationFrame(id);
+  }, []);
 
   // Gömülüyken dış ScrollView'da `flex-1` sıfır yüksekliğe iner → "Yeniden deneyin"
   // görünmezdi. İçerik yüksekliği + alt sınır kullanılır.
@@ -90,12 +113,11 @@ export const SeriSekmesi: React.FC<{ gomulu?: boolean }> = ({ gomulu = false }) 
     );
   }
 
-  if (yukleniyor) {
-    return (
-      <View testID="seri-yukleniyor" style={durumKabi}>
-        <YuklemeGostergesi mesaj={m.yukleniyor} />
-      </View>
-    );
+  // Gövde sekmenin İLK karesinde çizilmez: sekme önce boş yer tutucuyla hemen açılır, panel bir
+  // sonraki karede gelir. Emülatör ölçümü: gövde ilk karede çizilince (iskelet denemesi) sekmeye
+  // geçiş 2 sn'den 6-10 sn'ye çıktı; dokunuşun karşılığı gecikmesin.
+  if (yukleniyor || !ilkKareGecti) {
+    return <View testID="seri-yukleniyor" accessibilityLabel={m.yukleniyor} style={durumKabi} />;
   }
 
   const sonrakiHedef = sonrakiHedefiBul(mevcutSeri);
@@ -130,6 +152,10 @@ export const SeriSekmesi: React.FC<{ gomulu?: boolean }> = ({ gomulu = false }) 
           bugun={bugun}
           tamGunEsigi={tamGunEsigi}
           mevcutSeri={mevcutSeri}
+          gezinme={gezinme}
+          ayAnahtari={ayAnahtari}
+          oncesiBagli={oncesiBagli}
+          sonrasiBagli={sonrasiBagli}
         />
 
         {/* Serinin dayandığı söz (issue #72) — sakin bir alıntı; imza öğesi gök paneli kalır.
@@ -157,4 +183,4 @@ export const SeriSekmesi: React.FC<{ gomulu?: boolean }> = ({ gomulu = false }) 
   );
 
   return gomulu ? govde : <ScrollView className="flex-1">{govde}</ScrollView>;
-};
+});

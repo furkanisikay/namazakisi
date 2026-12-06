@@ -24,6 +24,11 @@ export const ilerleme: Sozluk['ilerleme'] = {
     vakitVakit: 'Uman sambayang',
     yuzdeErisim: '{ad}: {n} porsyentu',
   },
+  ayGezinme: {
+    onceki: 'Ulan a nakaliyu',
+    sonraki: 'Ulan a mauma',
+    buAy: 'Sa ulan a nya',
+  },
   rozetler: {
     baslik: 'Level endu manga badge',
     seviye: 'Level {n}',

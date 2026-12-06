@@ -85,6 +85,49 @@ export interface YeniOzellik {
 export type YeniOzellikCevirisi = Pick<YeniOzellik, 'baslik' | 'aciklama' | 'detayAciklama' | 'ctaEtiketi' | 'detaylar'>;
 
 export const YENI_OZELLIKLER: YeniOzellik[] = [
+    // Takvim çakışması uyarısı (#291) + ortak model (PR-C) + sayılan takvim seçimi — varsayılan kapalı, açık rıza ile açılır.
+    {
+        id: 'takvim-cakismasi-uyarisi',
+        platformlar: ['android', 'ios'],
+        surum: '0.74.0',
+        tarih: '2026-12-04',
+        baslik: 'Toplantı vakte denk gelirse haber verelim',
+        aciklama:
+            'Takviminizdeki bir etkinlik bir namaz vaktinin sonunu kaplıyorsa, etkinlik başlamadan önce "toplantıdan önce kılın" diye uyaralım. Hangi takvimlerin sayılacağını siz seçersiniz.',
+        detayAciklama:
+            'Ayarlar › Hatırlatmalar › "Toplantı çakışırsa"yı açtığınızda, bir etkinlik bittiğinde vaktin çıkmasına 10 dakikadan az kalıyorsa etkinlikten önce uyarılırsınız; vakti baştan sona kaplayan etkinliklerde ara verip kılmayı planlamanız için haber verilir. En fazla üç hatırlatma kurabilir, etkinlik başlayana kadar tekrarlatabilirsiniz; namazı kıldığınızda kalanlar iptal edilir. "Sayılan takvimler" satırından telefonunuzdaki takvimlerden hangilerinin uyarı üreteceğini seçersiniz; her takvimin yanında önümüzdeki 7 günde kaç etkinliğin sayılacağı yazar. Sonradan eklediğiniz takvimler kendiliğinden sayılır. Özellik varsayılan olarak kapalıdır ve açarken nelerin okunduğunu açıkça gösteririz: takviminiz yalnızca bu cihazda okunur, hiçbir yere gönderilmez ve saklanmaz.',
+        ikon: 'calendar-times',
+        hedefSayfa: 'TakvimCakismaAyarlari',
+        ctaEtiketi: 'İnceleyin',
+        kartGoster: false,
+        detaylar: [
+            'Aile, ekip ya da abone olunan takvimleri saymayabilirsiniz',
+            'Etkinlik adı varsayılan olarak bildirimde görünmez; isterseniz açabilirsiniz',
+            'Etkinlik adı sesli okumada ve alarm ekranında hiçbir zaman yer almaz',
+            'Tüm gün etkinlikleri ve "meşgul değil" işaretli etkinlikler sayılmaz',
+            'İkindide güneşin sararmasından (kerahat) önceki an esas alınır',
+        ],
+    },
+    {
+        id: 'ilerleme-gecmis-aylar',
+        platformlar: ['android', 'ios'],
+        surum: '0.74.0',
+        tarih: '2026-12-04',
+        baslik: 'Geçmiş aylarınıza dönüp bakın',
+        aciklama:
+            'İlerleme ekranında gök panelini yana kaydırarak ya da oklara dokunarak önceki ayların namazlarını görebilirsiniz.',
+        detayAciklama:
+            'Aylık kılma oranı da seçtiğiniz aya geçer. "Bu ay" ile bugüne dönersiniz.',
+        ikon: 'calendar-alt',
+        ceviri: {
+            en: {
+                baslik: 'Look back at past months',
+                aciklama:
+                    'On the Progress screen, swipe the sky panel sideways or tap the arrows to see your prayers in earlier months.',
+                detayAciklama: 'The monthly prayer rate follows the month you pick. Tap "This month" to come back.',
+            },
+        },
+    },
     {
         id: 'ileriki-gunlerin-vakitleri',
         platformlar: ['android', 'ios'],
@@ -10816,28 +10859,6 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
             'Gece yarısından sonra yatıyorsanız hatırlatma yine o günün namazlarını sayar',
             'Yatış saatiniz yatsı girmeden önceyse yatsı hatırlatması yatsı girdikten sonraya kayar',
             'Birden fazla eksik varsa bildirim uygulamayı açıp incelemenizi önerir',
-        ],
-    },
-    // Takvim çakışması uyarısı (#291) + ortak model (PR-C) — varsayılan kapalı, açık rıza ile açılır.
-    {
-        id: 'takvim-cakismasi-uyarisi',
-        platformlar: ['android', 'ios'],
-        surum: '0.37.0',
-        tarih: '2026-10-17',
-        baslik: 'Toplantı vakte denk gelirse haber verelim',
-        aciklama:
-            'Takviminizdeki bir etkinlik bir namaz vaktinin sonunu kaplıyorsa, etkinlik başlamadan önce "toplantıdan önce kılın" diye uyaralım.',
-        detayAciklama:
-            'Ayarlar › Hatırlatmalar › "Toplantı çakışırsa"yı açtığınızda, bir etkinlik bittiğinde vaktin çıkmasına 10 dakikadan az kalıyorsa etkinlikten önce uyarılırsınız; vakti baştan sona kaplayan etkinliklerde ara verip kılmayı planlamanız için haber verilir. En fazla üç hatırlatma kurabilir, etkinlik başlayana kadar tekrarlatabilirsiniz; namazı kıldığınızda kalanlar iptal edilir. Özellik varsayılan olarak kapalıdır ve açarken nelerin okunduğunu açıkça gösteririz: takviminiz yalnızca bu cihazda okunur, hiçbir yere gönderilmez ve saklanmaz.',
-        ikon: 'calendar-times',
-        hedefSayfa: 'TakvimCakismaAyarlari',
-        ctaEtiketi: 'İnceleyin',
-        kartGoster: false,
-        detaylar: [
-            'Etkinlik adı varsayılan olarak bildirimde görünmez; isterseniz açabilirsiniz',
-            'Etkinlik adı sesli okumada ve alarm ekranında hiçbir zaman yer almaz',
-            'Tüm gün etkinlikleri ve "meşgul değil" işaretli etkinlikler sayılmaz',
-            'İkindide güneşin sararmasından (kerahat) önceki an esas alınır',
         ],
     },
     // Nafile namaz vakitleri (#77) + çok adımlı hatırlatma (#273) + gerçek alarm ve gösterge (Faz 2).

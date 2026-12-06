@@ -114,7 +114,7 @@ export const hatirlatma: Sozluk['hatirlatma'] = {
     muhasebeBaslik: '하루 돌아보기',
     muhasebeAciklama: '표시하지 않은 예배를 보여 줍니다. 하나만 남았다면 알림에서 표시하거나 보충 예배에 추가할 수 있습니다.',
     sesliAltBaslik: '취침 알림의 소리 내어 읽기',
-    not: '첫 알림은 취침 {dk}분 전에 오며, 반복 알림도 같은 내용입니다. 밤 예배 시간은 길어서 예배 지킴이의 "시간 종료" 알림은 새벽 무렵에 오므로, 이 알림은 잠들기 전에 옵니다. 예배 면제 기간에는 보내지 않습니다.',
+    not: '첫 알림은 취침 {dk}분 전에 오며, 반복 알림도 같은 내용입니다. 예배 면제 기간에는 보내지 않습니다.',
   },
   pencere: {
     seviye: { nazik: '부드러운 알림', uyari: '경고', sert: '강한 경고', acil: '긴급' },

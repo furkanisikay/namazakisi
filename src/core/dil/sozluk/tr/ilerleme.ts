@@ -25,6 +25,12 @@ export const ilerleme = {
     vakitVakit: 'Vakit vakit',
     yuzdeErisim: '{ad}: yüzde {n}',
   },
+  /** İlerleme ekranında geçmiş aylar arasında gezinme (gök paneli ve aylık kılma oranı). */
+  ayGezinme: {
+    onceki: 'Önceki ay',
+    sonraki: 'Sonraki ay',
+    buAy: 'Bu ay',
+  },
   rozetler: {
     baslik: 'Seviye ve rozetler',
     seviye: 'Seviye {n}',

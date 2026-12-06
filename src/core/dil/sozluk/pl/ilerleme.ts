@@ -29,6 +29,11 @@ export const ilerleme: Sozluk['ilerleme'] = {
     vakitVakit: 'Według modlitw',
     yuzdeErisim: '{ad}: {n} procent',
   },
+  ayGezinme: {
+    onceki: 'Poprzedni miesiąc',
+    sonraki: 'Następny miesiąc',
+    buAy: 'Ten miesiąc',
+  },
   rozetler: {
     baslik: 'Poziom i odznaki',
     seviye: 'Poziom {n}',

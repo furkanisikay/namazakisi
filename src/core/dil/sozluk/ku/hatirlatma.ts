@@ -114,7 +114,7 @@ export const hatirlatma: Sozluk['hatirlatma'] = {
     muhasebeBaslik: 'Venêrîna dawiya rojê',
     muhasebeAciklama: 'Nimêjên nenîşankirî nîşan dide; heke tenê yek kêm be, hûn dikarin wê ji agahdariyê nîşan bikin an li qezayê zêde bikin.',
     sesliAltBaslik: 'Bi deng xwendin ji bo bîranîna razanê',
-    not: 'Bîranîna yekem {dk} deq berî dema razanê tê; dubarekirin heman naverokê digirin. Dema Eşayê dirêj e; hişyariya “dem diqede” ya Parêzvan nêzîkî sibehê tê, ji ber vê ev bîranîn berî ku hûn razên tê. Di rojên bi uzr de nayê şandin.',
+    not: 'Bîranîna yekem {dk} deq berî dema razanê tê; dubarekirin heman naverokê digirin. Di rojên bi uzr de nayê şandin.',
   },
   pencere: {
     seviye: { nazik: 'Bîranîna nerm', uyari: 'Hişyarî', sert: 'Hişyariya tund', acil: 'Bilez' },

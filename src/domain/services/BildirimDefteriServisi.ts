@@ -82,7 +82,7 @@ export async function defterDisGirdisiniOku(): Promise<DefterDisGirdisi> {
         const simdi = new Date();
         const gunSayisi = TAKVIM_CAKISMA_PLAN_GUN_SAYISI[Platform.OS === 'ios' ? 'ios' : 'android'];
         const { baslangic, bitis } = okumaAraligi(simdi, gunSayisi);
-        const okuma = await cakismaEtkinlikleriniOku(baslangic, bitis);
+        const okuma = await cakismaEtkinlikleriniOku(baslangic, bitis, ayarlar.haricTakvimler);
         return okuma.durum === 'tamam' ? { ayarlar, etkinlikler: okuma.etkinlikler } : null;
     });
     const kilinan: Record<string, readonly VakitAdi[]> = {

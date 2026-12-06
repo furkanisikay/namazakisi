@@ -114,7 +114,7 @@ export const hatirlatma: Sozluk['hatirlatma'] = {
     muhasebeBaslik: 'Përmbledhja e fundit të ditës',
     muhasebeAciklama: 'Tregon namazet e pashënuara; nëse mungon vetëm një, mund ta shënoni ose ta shtoni te kazatë nga njoftimi.',
     sesliAltBaslik: 'Leximi me zë për kujtesën para gjumit',
-    not: 'Kujtesa e parë vjen {dk} min para orës së gjumit; përsëritjet kanë të njëjtën përmbajtje. Koha e jacisë është e gjatë; sinjalizimi "koha po del" i Rojtarit vjen afër mëngjesit, prandaj kjo kujtesë vjen para se t’ju zërë gjumi. Nuk dërgohet gjatë ditëve të arsyetuara.',
+    not: 'Kujtesa e parë vjen {dk} min para orës së gjumit; përsëritjet kanë të njëjtën përmbajtje. Nuk dërgohet gjatë ditëve të arsyetuara.',
   },
   pencere: {
     seviye: { nazik: 'Kujtesë e butë', uyari: 'Paralajmërim', sert: 'Paralajmërim i fortë', acil: 'Urgjente' },

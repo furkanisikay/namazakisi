@@ -12,7 +12,8 @@ import { renderHook, waitFor, act } from '@testing-library/react-native';
 import { useAppDispatch, useAppSelector } from '../../store/hooks';
 import { localTarihAraligindakiNamazlariGetir } from '../../../data/local/LocalNamazServisi';
 import { Logger } from '../../../core/utils/Logger';
-import { useSeriAyi, kibarHataMetni } from '../useSeriAyi';
+import { useSeriAyi, kibarHataMetni, seriAyiOnbelleginiTemizle } from '../useSeriAyi';
+import { gunEkle } from '../../../core/utils/TarihYardimcisi';
 import { aktifDiliKur, aktifDilSifirla } from '../../../core/dil/aktifDil';
 import { NamazVaktiHesaplayiciServisi } from '../../../domain/services/NamazVaktiHesaplayiciServisi';
 
@@ -77,6 +78,7 @@ describe('useSeriAyi', () => {
   const dispatchMock = jest.fn();
 
   beforeEach(() => {
+    seriAyiOnbelleginiTemizle();
     jest.clearAllMocks();
     (useAppDispatch as unknown as jest.Mock).mockReturnValue(dispatchMock);
     selectorlaKur();
@@ -99,6 +101,87 @@ describe('useSeriAyi', () => {
     // promise sonraki testin ortasında çözülüp "not wrapped in act(...)"
     // gürültüsü üretir (AGENTS.md: asenkron hook'lu sayfa testi tuzağı).
     await waitFor(() => expect(result.current.yukleniyor).toBe(false));
+  });
+
+  it('ÖNBELLEK: sekmeye yeniden girişte okunmuş ay ANINDA çizilir (boş yer tutucuya dönmez), disk yine okunur', async () => {
+    const ay = 2026 * 12 + 9;
+    const ilk = renderHook(() => useSeriAyi(ay));
+    await waitFor(() => expect(ilk.result.current.yukleniyor).toBe(false));
+    ilk.unmount();
+    (localTarihAraligindakiNamazlariGetir as jest.Mock).mockClear();
+    const ikinci = renderHook(() => useSeriAyi(ay));
+    expect(ikinci.result.current.yukleniyor).toBe(false); // ilk çizimde
+    await waitFor(() => expect(localTarihAraligindakiNamazlariGetir).toHaveBeenCalledTimes(1));
+  });
+
+  const tam = (tarih: string) => ({ tarih, namazlar: [1, 2, 3, 4, 5].map(() => ({ tamamlandi: true })) });
+
+  it('GERİ DÖNÜŞ TAKILMASI: tazelemede kayıtlar değişmediyse ızgara AYNI nesne kalır (gök paneli yeniden çizilmez), değiştiyse yenilenir', async () => {
+    const sabitState = stateOlustur();
+    (useAppSelector as unknown as jest.Mock).mockImplementation(
+      (selector: (state: ReturnType<typeof stateOlustur>) => unknown) => selector(sabitState)
+    );
+    const ay = 2026 * 12 + 9;
+    (localTarihAraligindakiNamazlariGetir as jest.Mock).mockResolvedValue({ basarili: true, veri: [tam('2026-10-05')] });
+    const { result, rerender } = renderHook(({ t }: { t: number }) => useSeriAyi(ay, t), { initialProps: { t: 1 } });
+    await waitFor(() => expect(result.current.yukleniyor).toBe(false));
+    const ilkIzgara = result.current.izgara;
+
+    (localTarihAraligindakiNamazlariGetir as jest.Mock).mockClear();
+    rerender({ t: 2 });
+    await waitFor(() => expect(localTarihAraligindakiNamazlariGetir).toHaveBeenCalledTimes(1));
+    await act(async () => {});
+    expect(result.current.izgara).toBe(ilkIzgara);
+
+    (localTarihAraligindakiNamazlariGetir as jest.Mock).mockResolvedValue({
+      basarili: true,
+      veri: [tam('2026-10-05'), tam('2026-10-06')],
+    });
+    rerender({ t: 3 });
+    await waitFor(() => expect(result.current.izgara).not.toBe(ilkIzgara));
+  });
+
+  it('AY SINIRINI AŞAN SERİ: ızgaranın ilk günü ile bir önceki gün tamsa oncesiBagli, son günü ile sonraki gün tamsa sonrasiBagli', async () => {
+    // Ekim 2026 ızgarası 28 Eylül – 1 Kasım; okuma 27 Eylül – 2 Kasım.
+    const tam = (tarih: string) => ({ tarih, namazlar: [1, 2, 3, 4, 5].map(() => ({ tamamlandi: true })) });
+    (localTarihAraligindakiNamazlariGetir as jest.Mock).mockResolvedValue({
+      basarili: true,
+      veri: ['2026-09-27', '2026-09-28', '2026-11-01', '2026-11-02'].map(tam),
+    });
+    const { result } = renderHook(() => useSeriAyi(2026 * 12 + 9));
+    await waitFor(() => expect(result.current.yukleniyor).toBe(false));
+    expect(result.current.oncesiBagli).toBe(true);
+    // 2 Kasım bugünden (sabit tarih değil, gerçek gün) önceyse tam sayılır; geleceğe düşerse bağ kurulmaz.
+    expect(result.current.sonrasiBagli).toBe('2026-11-02' <= result.current.bugun);
+  });
+
+  it('AY SINIRINI AŞAN SERİ: önceki gün eksikse kuyruk YOK', async () => {
+    const tam = (tarih: string) => ({ tarih, namazlar: [1, 2, 3, 4, 5].map(() => ({ tamamlandi: true })) });
+    (localTarihAraligindakiNamazlariGetir as jest.Mock).mockResolvedValue({ basarili: true, veri: [tam('2026-09-28')] });
+    const { result } = renderHook(() => useSeriAyi(2026 * 12 + 9));
+    await waitFor(() => expect(result.current.yukleniyor).toBe(false));
+    expect(result.current.oncesiBagli).toBe(false);
+  });
+
+  it('GEÇMİŞ AY: verilen ay okunur; yeni ay okunurken eskisi ekranda kalır (spinnere dönmez)', async () => {
+    const { result, rerender } = renderHook(({ ay }: { ay?: number }) => useSeriAyi(ay), {
+      initialProps: { ay: 2026 * 12 + 9 }, // Ekim 2026
+    });
+    await waitFor(() => expect(result.current.yukleniyor).toBe(false));
+    expect(result.current.ayAnahtari).toBe(2026 * 12 + 9);
+    expect(localTarihAraligindakiNamazlariGetir).toHaveBeenLastCalledWith('2026-09-27', '2026-11-02'); // ızgara ±1 gün (kuyruk)
+
+    let coz!: (v: unknown) => void;
+    (localTarihAraligindakiNamazlariGetir as jest.Mock).mockImplementationOnce(
+      () => new Promise((r) => { coz = r; })
+    );
+    rerender({ ay: 2026 * 12 + 8 }); // Eylül
+    // Okuma sürerken: yükleniyor kapısı kapanmaz, Ekim çizilmeye devam eder.
+    expect(result.current.yukleniyor).toBe(false);
+    expect(result.current.ayAnahtari).toBe(2026 * 12 + 9);
+    await act(async () => coz({ basarili: true, veri: [] }));
+    expect(result.current.ayAnahtari).toBe(2026 * 12 + 8);
+    expect(result.current.izgara[0].tarih).toBe('2026-08-31');
   });
 
   it('NÖBETÇİ: ay–yıl sırası dilden gelir (Korece yıl önce)', async () => {
@@ -177,7 +260,7 @@ describe('useSeriAyi', () => {
     expect(result.current.hata).toBeNull();
   });
 
-  it('BAĞLAYICI (inceleme bulgusu — ikiz kod): localTarihAraligindakiNamazlariGetir, izgaranın ilk ve son gününün tarihiyle çağrılır', async () => {
+  it('BAĞLAYICI (inceleme bulgusu — ikiz kod): localTarihAraligindakiNamazlariGetir, izgaranın bir gün öncesi ve sonrasıyla çağrılır (zincir kuyruğu için)', async () => {
     const { result } = renderHook(() => useSeriAyi());
 
     await waitFor(() => expect(result.current.yukleniyor).toBe(false));
@@ -185,8 +268,8 @@ describe('useSeriAyi', () => {
     const izgara = result.current.izgara;
     expect(izgara.length).toBeGreaterThan(0);
     expect(localTarihAraligindakiNamazlariGetir).toHaveBeenCalledWith(
-      izgara[0].tarih,
-      izgara[izgara.length - 1].tarih
+      gunEkle(izgara[0].tarih, -1),
+      gunEkle(izgara[izgara.length - 1].tarih, 1)
     );
   });
 
@@ -239,6 +322,16 @@ describe('useSeriAyi', () => {
     });
     jest.setSystemTime(tarih);
   };
+
+  it('GERİ DÖNÜŞ: sekme mount kaldığı için gece bırakılıp ertesi gün dönülünce (tazeleme) bugün güncellenir', async () => {
+    zamaniKur(new Date(2026, 9, 5, 12, 0, 0));
+    const { result, rerender } = renderHook(({ t }: { t: number }) => useSeriAyi(undefined, t), { initialProps: { t: 1 } });
+    await waitFor(() => expect(result.current.yukleniyor).toBe(false));
+    expect(result.current.bugun).toBe('2026-10-05');
+    jest.setSystemTime(new Date(2026, 9, 6, 12, 0, 0));
+    rerender({ t: 2 });
+    await waitFor(() => expect(result.current.bugun).toBe('2026-10-06'));
+  });
 
   it('KRİTİK (hidrasyon zıplaması): imsak kaynağı hazır DEĞİLKEN bugun 05:00 fallback\'inde SABİT kalır', async () => {
     // 04:00 — yaz imsağından (03:30) SONRA ama 05:00'ten ÖNCE. Kaynak hazır

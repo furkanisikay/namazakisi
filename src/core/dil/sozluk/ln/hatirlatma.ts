@@ -120,7 +120,7 @@ export const hatirlatma: Sozluk['hatirlatma'] = {
     muhasebeBaslik: 'Botali ya suka ya mokɔlɔ',
     muhasebeAciklama: 'Elakisaka losambo oyo ezangi elembo; soki kaka mɔkɔ ezangi, bokoki kotia elembo to kobakisa yango na qada na liyebisi.',
     sesliAltBaslik: 'Kotanga na mongongo mpɔ na bokundoli ya kolala',
-    not: 'Bokundoli ya liboso eyaka miniti {dk} liboso ya ngonga ya kolala; kozongela ememaka makambo mɔkɔ. Ntango ya Isha ezali molai; liyebisi ya Mokɛngɛli "ntango ezali kosila" eyaka pene na ntɔngɔ, yango wana bokundoli oyo eyaka liboso pɔngi ekamata bino. Etindamaka te na mikɔlɔ ya ntina.',
+    not: 'Bokundoli ya liboso eyaka miniti {dk} liboso ya ngonga ya kolala; kozongela ememaka makambo mɔkɔ. Etindamaka te na mikɔlɔ ya ntina.',
   },
   pencere: {
     seviye: { nazik: 'Bokundoli ya pɛtɛɛ', uyari: 'Kokebisa', sert: 'Kokebisa makasi', acil: 'Ya noki' },

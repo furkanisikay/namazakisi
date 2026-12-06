@@ -25,6 +25,11 @@ export const ilerleme: Sozluk['ilerleme'] = {
     vakitVakit: 'Pagal maldą',
     yuzdeErisim: '{ad}: {n} %',
   },
+  ayGezinme: {
+    onceki: 'Ankstesnis mėnuo',
+    sonraki: 'Kitas mėnuo',
+    buAy: 'Šis mėnuo',
+  },
   rozetler: {
     baslik: 'Lygis ir ženkleliai',
     seviye: '{n} lygis',

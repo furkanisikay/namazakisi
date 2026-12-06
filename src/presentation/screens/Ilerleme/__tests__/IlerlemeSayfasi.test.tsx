@@ -1,11 +1,14 @@
 /**
  * İlerleme sekmesi (sade tasarım Dalga 4): Seri + Kılma oranı + Rozetler TEK sayfada.
- * - Seri bölümü yalnız odaktayken çizilir (gök paneli döngüleri arka planda koşmasın),
+ * - Seri bölümü sekmeden çıkınca mount kalır (geri dönüşte gök paneli baştan kurulmaz),
  * - dönem seçici Haftalık/Aylık (Günlük yok; "Aylık" etiketi mağaza betiklerinin anahtarı),
  * - haftalık hedef sabit "35 namaz" DEĞİL, seri tam gün eşiğinden türer.
  */
 import React from 'react';
-import { cleanup, render, fireEvent } from '@testing-library/react-native';
+import { act, cleanup, render, fireEvent, waitFor } from '@testing-library/react-native';
+import { RefreshControl } from 'react-native';
+import { bugunuAl } from '../../../../core/utils/TarihYardimcisi';
+import { anahtardanAyBasi, tarihtenAyAnahtari } from '../../../../core/seri/ayGezinmesi';
 import { useAppDispatch, useAppSelector } from '../../../store/hooks';
 import { IlerlemeSayfasi } from '../IlerlemeSayfasi';
 import { aylikIstatistikleriYukle, haftalikIstatistikleriYukle } from '../../../store/namazSlice';
@@ -18,12 +21,17 @@ jest.mock('../../../store/namazSlice', () => ({
   aylikIstatistikleriYukle: jest.fn(() => ({ type: 'namaz/aylik' })),
 }));
 
+jest.mock('../../../../data/local/LocalNamazServisi', () => ({
+  localIlkKayitTarihi: jest.fn(() => Promise.resolve('2025-01-10')),
+}));
+
 const mockOdak = { odakta: true };
 jest.mock('@react-navigation/native', () => ({
-  useIsFocused: () => mockOdak.odakta,
-  useFocusEffect: (cb: () => void) => {
+  // Odak değişimi: `mockOdak.odakta` değiştirilip yeniden çizilince temizleme (blur) / geri çağrı (focus) koşar.
+  useFocusEffect: (cb: () => void | (() => void)) => {
     const React = require('react');
-    React.useEffect(cb, [cb]);
+    const odakta = mockOdak.odakta;
+    React.useEffect(() => (odakta ? cb() : undefined), [cb, odakta]);
   },
 }));
 
@@ -53,8 +61,16 @@ jest.mock('@expo/vector-icons/FontAwesome5', () => {
 });
 
 // Ağır zincirler: seri gök paneli kendi testinde; paylaşım modalı native köprü çeker.
-jest.mock('../../Seri/SeriSekmesi', () => ({ SeriSekmesi: () => {
+const mockSeri = { mount: 0, tazeleme: [] as (number | undefined)[], durdurma: [] as number[] };
+jest.mock('../../Seri/SeriSekmesi', () => ({ SeriSekmesi: ({ tazeleme }: { tazeleme?: number }) => {
+  const React = require('react');
   const { Text } = require('react-native');
+  const { useGokDurdurmaSayaci } = require('../../Seri/gokHareketi');
+  React.useEffect(() => {
+    mockSeri.mount += 1;
+  }, []);
+  mockSeri.tazeleme.push(tazeleme);
+  mockSeri.durdurma.push(useGokDurdurmaSayaci());
   return <Text testID="seri-bolumu">seri</Text>;
 } }));
 jest.mock('../../../components/Sharing/PaylasimModal', () => ({ PaylasimModal: () => null }));
@@ -113,6 +129,9 @@ describe('IlerlemeSayfasi', () => {
   beforeEach(() => {
     jest.clearAllMocks();
     mockOdak.odakta = true;
+    mockSeri.mount = 0;
+    mockSeri.tazeleme = [];
+    mockSeri.durdurma = [];
     useAppDispatchMock.mockReturnValue(dispatchMock);
     useAppSelectorMock.mockImplementation((selector: (s: ReturnType<typeof stateOlustur>) => unknown) => selector(stateOlustur()));
   });
@@ -125,11 +144,21 @@ describe('IlerlemeSayfasi', () => {
     expect(getByTestId('rozetler-bolumu')).toBeTruthy();
   });
 
-  it('odakta değilken seri bölümü ÇİZİLMEZ (gök paneli döngüleri arka planda koşmaz)', () => {
+  it('GERİ DÖNÜŞ TAKILMASI: sekmeden çıkıp dönünce seri bölümü YENİDEN KURULMAZ; çıkışta animasyonlar durur, girişte kayıtlar tazelenir', () => {
+    const { getByTestId, rerender } = render(<IlerlemeSayfasi />);
+    const ilkTazeleme = mockSeri.tazeleme[mockSeri.tazeleme.length - 1] ?? 0;
+    expect(ilkTazeleme).toBeGreaterThan(0);
+
     mockOdak.odakta = false;
-    const { queryByTestId, getByTestId } = render(<IlerlemeSayfasi />);
-    expect(queryByTestId('seri-bolumu')).toBeNull();
-    expect(getByTestId('rozetler-bolumu')).toBeTruthy();
+    rerender(<IlerlemeSayfasi />);
+    // Görünmezken de mount kalır; süren açılış/nabız son karesine atlar.
+    expect(getByTestId('seri-bolumu')).toBeTruthy();
+    expect(mockSeri.durdurma[mockSeri.durdurma.length - 1]).toBeGreaterThan(0);
+
+    mockOdak.odakta = true;
+    rerender(<IlerlemeSayfasi />);
+    expect(mockSeri.mount).toBe(1);
+    expect(mockSeri.tazeleme[mockSeri.tazeleme.length - 1]).toBeGreaterThan(ilkTazeleme);
   });
 
   it('dönem seçici yalnız Haftalık ve Aylık; Aylık seçilince aylık veri yüklenir', () => {
@@ -139,6 +168,32 @@ describe('IlerlemeSayfasi', () => {
     fireEvent.press(getByLabelText('Aylık'));
     expect(aylikIstatistikleriYukle).toHaveBeenCalled();
     expect(getByText('Ekim 2026')).toBeTruthy();
+  });
+
+  it('GEÇMİŞ AY: aylık kartta önceki aya gidilir, "Bu ay" ile dönülür; ileri ok bu ayda kapalı', async () => {
+    const { getByLabelText, getAllByLabelText, queryByLabelText } = render(<IlerlemeSayfasi />);
+    fireEvent.press(getByLabelText('Aylık'));
+    expect(aylikIstatistikleriYukle).toHaveBeenLastCalledWith(undefined);
+    expect(queryByLabelText('Bu ay')).toBeNull();
+    expect(getAllByLabelText('Sonraki ay')[0].props.accessibilityState).toEqual({ disabled: true });
+    // İlk kayıt ayı okununca önceki ok açılır.
+    await waitFor(() => expect(getAllByLabelText('Önceki ay')[0].props.accessibilityState).toEqual({ disabled: false }));
+    fireEvent.press(getAllByLabelText('Önceki ay')[0]);
+    const gecenAy = anahtardanAyBasi(tarihtenAyAnahtari(bugunuAl()) - 1);
+    expect(aylikIstatistikleriYukle).toHaveBeenLastCalledWith(gecenAy);
+    fireEvent.press(getAllByLabelText('Bu ay')[0]);
+    expect(aylikIstatistikleriYukle).toHaveBeenLastCalledWith(undefined);
+  });
+
+  it('YÜKLENİRKEN TAKILMA: yenileme göstergesi slice yüklemesine bağlı DEĞİL (yalnız aşağı çekince döner)', async () => {
+    useAppSelectorMock.mockImplementation((selector: (s: ReturnType<typeof stateOlustur>) => unknown) => {
+      const st = stateOlustur();
+      return selector({ ...st, namaz: { ...st.namaz, yukleniyor: true } });
+    });
+    const ekran = render(<IlerlemeSayfasi />);
+    const yenileme = ekran.UNSAFE_getByType(RefreshControl);
+    expect(yenileme.props.refreshing).toBe(false);
+    await act(async () => {}); // ilk kayıt okuması boşalsın
   });
 
   it('haftalık hedef seri eşiğinden türer (eşik 3 → 21 namaz; sabit 35 / %80 YOK)', () => {
@@ -196,6 +251,9 @@ describe('IlerlemeSayfasi — İngilizce', () => {
   beforeEach(() => {
     jest.clearAllMocks();
     mockOdak.odakta = true;
+    mockSeri.mount = 0;
+    mockSeri.tazeleme = [];
+    mockSeri.durdurma = [];
     useAppDispatchMock.mockReturnValue(jest.fn());
     useAppSelectorMock.mockImplementation((selector: (s: ReturnType<typeof durum>) => unknown) => selector(durum()));
     geriAl = ingilizceyeGec();

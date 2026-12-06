@@ -74,8 +74,9 @@
  * yok eder (spec §1).
  */
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { View, Text, LayoutChangeEvent } from 'react-native';
-import Svg, { Defs, RadialGradient, LinearGradient, Stop, Rect, G, Text as SvgText } from 'react-native-svg';
+import { View, Text, LayoutChangeEvent, Animated, Easing, PanResponder, Dimensions } from 'react-native';
+import { useReducedMotion } from 'react-native-reanimated';
+import Svg, { Defs, RadialGradient, LinearGradient, Stop, Rect, G, Use, Text as SvgText } from 'react-native-svg';
 import { useRenkler } from '../../../core/theme';
 import { GOK_TONLARI, GOK_ZAMANLAMA } from './sabitler';
 import { gokYerlesimi, bagYolu, GokOlculeri, Nokta, SUTUN_SAYISI } from '../../../core/seri/gokGeometrisi';
@@ -84,12 +85,13 @@ import { ZincirBagi, besTeBesMi } from '../../../core/seri/zincir';
 import { gokErisimEtiketi } from '../../../core/seri/gokErisimEtiketi';
 import { acilisCizelgesi } from '../../../core/seri/acilisCizelgesi';
 import { AnimasyonluBag } from './AnimasyonluBag';
-import { AnimasyonluYildiz } from './AnimasyonluYildiz';
+import { AnimasyonluYildiz, YildizIcerigi, yildizAnahtari, yildizOpakligi } from './AnimasyonluYildiz';
 import { Parilti } from './Parilti';
 import { BugununNabzi } from './BugununNabzi';
 import { useMetin } from '../../hooks/useMetin';
 import { useRakamCevir } from '../../components/metin/useRakamCevir';
-import { sagdanSolaCiziliyor } from '../../components/common/yon';
+import { sagdanSolaCiziliyor, yatayIsaret } from '../../components/common/yon';
+import { AyOklari, type AyGezinmeIslemleri } from './AyOklari';
 
 export interface GokPaneliProps {
   /** `aylikIzgaraOlustur` çıktısı — 28/35/42 hücre. */
@@ -105,7 +107,32 @@ export interface GokPaneliProps {
   tamGunEsigi: number;
   /** Motorun güncel seri sayısı — yalnız erişim etiketinde kullanılır. */
   mevcutSeri: number;
+  /** Verilirse başlıkta ay okları çizilir ve panel yana kaydırılarak ay değişir. */
+  gezinme?: AyGezinmeIslemleri;
+  /** Çizilen ayın anahtarı; değişince yeni ay kayma yönünden süzülerek girer. */
+  ayAnahtari?: number;
+  /** Zincir ilk hücreden önceki güne / son hücreden sonraki güne uzanıyorsa kenara kuyruk çizilir. */
+  oncesiBagli?: boolean;
+  sonrasiBagli?: boolean;
 }
+
+// Yana kaydırma: bu kadar dp'den sonra ay değişir; dikey kaydırmadan ayırmak için
+// hareket önce yatayda `KAYDIRMA_SAHIPLIK_DP`'yi aşmalı ve dikeyin iki katı olmalı.
+const KAYDIRMA_ESIK_DP = 56;
+const KAYDIRMA_SAHIPLIK_DP = 14;
+// Başlıkta ay okları için ay adından ayrılan pay (iki 44 dp ok; "Bu ay" çipiyle daha geniş).
+const OK_PAYI = 92;
+const OK_PAYI_CIPLI = 160;
+// Ay geçişi: yeni ay bu kadar dp kayarak, saydamlıktan gelir (yalnız transform/opaklık).
+const GECIS_KAYMA_DP = 28;
+const GECIS_MS = 220;
+// İlk çizimde panel genişliği tahmini (sayfanın yatay iç payı 2×16): ölçüm gelene kadar
+// sıfır yükseklikte bekleyip sonra sayfayı aşağı itmesin. shortcut: gerçek ölçüm `onLayout`
+// ile gelir ve farklıysa düzeltir; panel başka paylı bir yere taşınırsa bu sayı güncellenmeli.
+const TAHMINI_SAYFA_PAYI = 32;
+// Ay sınırını aşan zincirin kenara uzanan kuyruğu.
+const KUYRUK_KALINLIK = 1.4;
+const KUYRUK_OPAKLIK = 0.55;
 
 // ── Geometri sabitleri ───────────────────────────────────────────────────
 // SUTUN_SAYISI artık `core/seri/gokGeometrisi.ts`'den import edilir (tek
@@ -147,6 +174,14 @@ const GUN_NUMARASI_FONT_ORANI = 0.18;
 const GUN_NUMARASI_ALT_PAY_ORANI = 0.08;
 
 
+/** Yıldız (halesinin dışı) ile panel kenarı arasında yatay kuyruk; `kenardan` iken çizim
+ * kenardan yıldıza akar (önceki aydan gelen seri), değilse yıldızdan kenara (sonraki aya). */
+function kuyrukYolu(merkez: Nokta, kenarX: number, bosluk: number, kenardan: boolean): string {
+  const yildizX = merkez.x + (kenarX < merkez.x ? -1 : 1) * bosluk;
+  const [x1, x2] = kenardan ? [kenarX, yildizX] : [yildizX, kenarX];
+  return `M ${x1} ${merkez.y} L ${x2} ${merkez.y}`;
+}
+
 export const GokPaneli: React.FC<GokPaneliProps> = ({
   izgara,
   zincirler,
@@ -154,14 +189,19 @@ export const GokPaneli: React.FC<GokPaneliProps> = ({
   bugun,
   tamGunEsigi,
   mevcutSeri,
+  gezinme,
+  ayAnahtari,
+  oncesiBagli = false,
+  sonrasiBagli = false,
 }) => {
   const renkler = useRenkler();
+  const azaltilmisHareket = useReducedMotion();
   // Haftanın günleri, pazartesiden başlar (ızgara pazartesi başlıyor); etkin dilde.
   const sozluk = useMetin();
   // SVG metni metin kapısından geçmez: Arapçada rakamlar burada çevrilir.
   const rakam = useRakamCevir();
   const gunHarfleri = sozluk.seri.gok.gunHarfleri;
-  const [panelGenislik, setPanelGenislik] = useState(0);
+  const [panelGenislik, setPanelGenislik] = useState(() => Math.max(0, Dimensions.get('window').width - TAHMINI_SAYFA_PAYI));
 
   // Açılış animasyonu bir kez oynatma sentinel'i (spec 2c). `AnimasyonluBag`/
   // `AnimasyonluYildiz` kendi mount anında bu ref'i okur (lazy state
@@ -190,6 +230,65 @@ export const GokPaneli: React.FC<GokPaneliProps> = ({
     const genislik = e.nativeEvent.layout.width;
     setPanelGenislik((onceki) => (Math.abs(onceki - genislik) < 0.5 ? onceki : genislik));
   }, []);
+
+  // ── Ay gezintisi: yana kaydırma + geçiş ─────────────────────────────────
+  // Sürükleme parmağı izler (sınırda direnç), bırakınca eşiği geçtiyse ay değişir.
+  const surukle = useRef(new Animated.Value(0)).current;
+  const giris = useRef(new Animated.Value(1)).current;
+  const gezinmeRef = useRef(gezinme);
+  gezinmeRef.current = gezinme;
+  const kaydirici = useMemo(
+    () =>
+      PanResponder.create({
+        onMoveShouldSetPanResponder: (_e, g) =>
+          !!gezinmeRef.current && Math.abs(g.dx) > KAYDIRMA_SAHIPLIK_DP && Math.abs(g.dx) > Math.abs(g.dy) * 2,
+        // Yatay hareketi aldıktan sonra dikey kaydırmaya bırakma (yarım kalan sürükleme takılır).
+        onPanResponderTerminationRequest: () => false,
+        onPanResponderMove: (_e, g) => {
+          // Mantıksal yön: + = geçmişe (soldan sağa dilde sağa sürükleme).
+          const mantiksal = g.dx * yatayIsaret();
+          const g2 = gezinmeRef.current;
+          const gidilebilir = mantiksal > 0 ? !!g2?.onceki : !!g2?.sonraki;
+          surukle.setValue(g.dx * (gidilebilir ? 0.5 : 0.15));
+        },
+        onPanResponderRelease: (_e, g) => {
+          const mantiksal = g.dx * yatayIsaret();
+          const g2 = gezinmeRef.current;
+          if (mantiksal > KAYDIRMA_ESIK_DP && g2?.onceki) g2.onceki();
+          else if (mantiksal < -KAYDIRMA_ESIK_DP && g2?.sonraki) g2.sonraki();
+          Animated.spring(surukle, { toValue: 0, useNativeDriver: true, bounciness: 0, speed: 18 }).start();
+        },
+        onPanResponderTerminate: () => {
+          Animated.spring(surukle, { toValue: 0, useNativeDriver: true, bounciness: 0, speed: 18 }).start();
+        },
+      }),
+    [surukle]
+  );
+
+  // Ay değişince yeni ay geldiği yönden süzülür (geçmiş: soldan; sağdan sola dilde sağdan).
+  const oncekiAy = useRef(ayAnahtari);
+  const gecisYonu = useRef(new Animated.Value(0)).current;
+  useEffect(() => {
+    const onceki = oncekiAy.current;
+    oncekiAy.current = ayAnahtari;
+    if (onceki === undefined || ayAnahtari === undefined || onceki === ayAnahtari) return;
+    if (azaltilmisHareket) return;
+    gecisYonu.setValue((ayAnahtari < onceki ? -1 : 1) * yatayIsaret());
+    giris.setValue(0);
+    const a = Animated.timing(giris, { toValue: 1, duration: GECIS_MS, easing: Easing.out(Easing.cubic), useNativeDriver: true });
+    a.start();
+    return () => a.stop();
+  }, [ayAnahtari, azaltilmisHareket, giris, gecisYonu]);
+  const gecisKaymasi = giris.interpolate({
+    inputRange: [0, 1],
+    outputRange: [GECIS_KAYMA_DP, 0],
+  });
+  const kaymaStili = {
+    opacity: giris,
+    transform: [
+      { translateX: Animated.add(surukle, Animated.multiply(gecisKaymasi, gecisYonu)) },
+    ],
+  };
 
   const satirSayisi = Math.max(1, Math.ceil(izgara.length / SUTUN_SAYISI));
   // Panel soldan sağa çizilir (koordinatlar fiziksel); takvim sırası burada aynalanır.
@@ -229,12 +328,26 @@ export const GokPaneli: React.FC<GokPaneliProps> = ({
     [izgara, zincirler]
   );
 
+  // Ayda görünen her yıldız görseli bir kez (`<Defs>`); hücreler `<Use>` ile çağırır.
+  const varyantlar = useMemo(() => {
+    const harita = new Map<string, IzgaraGunu['durum']>();
+    for (const gun of izgara) {
+      const anahtar = yildizAnahtari(gun.durum);
+      if (!harita.has(anahtar)) harita.set(anahtar, gun.durum);
+    }
+    return [...harita];
+  }, [izgara]);
+
   const olcek = (yerlesim.hucreGenislik * YILDIZ_OLCEK_PAYI) / 48;
   const govdeYukseklik = HEADER_YUKSEKLIK + yerlesim.toplamYukseklik;
   const bugunInset = yerlesim.hucreGenislik * BUGUN_CERCEVE_INSET_ORANI;
   const bugunKenar = yerlesim.hucreGenislik - 2 * bugunInset;
 
+  const okPayi = gezinme ? (gezinme.buAya ? OK_PAYI_CIPLI : OK_PAYI) : 0;
+
   return (
+    <View testID="gok-paneli" {...(gezinme ? kaydirici.panHandlers : null)}>
+    <Animated.View style={kaymaStili}>
     <View
       testID="gok-paneli-govde"
       onLayout={onLayout}
@@ -321,6 +434,38 @@ export const GokPaneli: React.FC<GokPaneliProps> = ({
               <Stop offset="0.55" stopColor={GOK_TONLARI.ISIK} stopOpacity={0.14} />
               <Stop offset="1" stopColor={GOK_TONLARI.ISIK} stopOpacity={0} />
             </RadialGradient>
+            {varyantlar.map(([anahtar, durum]) => (
+              <G key={anahtar} id={`y-${anahtar}`}>
+                <YildizIcerigi durum={durum} tamGunEsigi={tamGunEsigi} birincil={renkler.birincil} />
+              </G>
+            ))}
+            {/* Kuyruk degradesi: kenarda görünmez, yıldıza doğru belirir ("öncesi de var"). */}
+            {oncesiBagli && (
+              <LinearGradient
+                id="kuyrukOnce"
+                gradientUnits="userSpaceOnUse"
+                x1={sagdanSola ? panelGenislik : 0}
+                y1={0}
+                x2={yerlesim.merkez(0).x}
+                y2={0}
+              >
+                <Stop offset="0" stopColor={GOK_TONLARI.ISIK} stopOpacity={0} />
+                <Stop offset="1" stopColor={GOK_TONLARI.ISIK} stopOpacity={1} />
+              </LinearGradient>
+            )}
+            {sonrasiBagli && (
+              <LinearGradient
+                id="kuyrukSonra"
+                gradientUnits="userSpaceOnUse"
+                x1={sagdanSola ? 0 : panelGenislik}
+                y1={0}
+                x2={yerlesim.merkez(izgara.length - 1).x}
+                y2={0}
+              >
+                <Stop offset="0" stopColor={GOK_TONLARI.ISIK} stopOpacity={0} />
+                <Stop offset="1" stopColor={GOK_TONLARI.ISIK} stopOpacity={1} />
+              </LinearGradient>
+            )}
           </Defs>
 
           {/* Izgara katmanları (zincir/yıldız/gün-no) HEADER_YUKSEKLIK kadar aşağı
@@ -332,6 +477,29 @@ export const GokPaneli: React.FC<GokPaneliProps> = ({
                 bölgesinin dışında kalacak şekilde merkezden içeri çekilir
                 (inceleme bulgusu: düz bağda önceden 0 geçiliyordu, bağ 5/5
                 yıldızının içinden geçiyordu). */}
+            {/* Kuyruklar: zincir ay sınırını aşıyorsa ilk/son yıldızdan panel kenarına uzanır. */}
+            {oncesiBagli && (
+              <AnimasyonluBag
+                testID="gok-kuyruk-once"
+                yol={kuyrukYolu(yerlesim.merkez(0), sagdanSola ? panelGenislik : 0, yerlesim.hucreGenislik * BOSLUK_NORMAL_ORANI, true)}
+                kalinlik={KUYRUK_KALINLIK}
+                opaklik={KUYRUK_OPAKLIK}
+                renk="url(#kuyrukOnce)"
+                zaman={{ gecikme: 0, sure: GOK_ZAMANLAMA.SEG_NORMAL_MS, vurgulu: false }}
+                oynatildiRef={oynatildiRef}
+              />
+            )}
+            {sonrasiBagli && (
+              <AnimasyonluBag
+                testID="gok-kuyruk-sonra"
+                yol={kuyrukYolu(yerlesim.merkez(izgara.length - 1), sagdanSola ? 0 : panelGenislik, yerlesim.hucreGenislik * BOSLUK_NORMAL_ORANI, false)}
+                kalinlik={KUYRUK_KALINLIK}
+                opaklik={KUYRUK_OPAKLIK}
+                renk="url(#kuyrukSonra)"
+                zaman={{ gecikme: cizelge.toplam, sure: GOK_ZAMANLAMA.SEG_NORMAL_MS, vurgulu: false }}
+                oynatildiRef={oynatildiRef}
+              />
+            )}
             {zincirler.map((bag) => {
               const a: Nokta = yerlesim.merkez(bag.indeks);
               const b: Nokta = yerlesim.merkez(bag.indeks + 1);
@@ -375,17 +543,23 @@ export const GokPaneli: React.FC<GokPaneliProps> = ({
                 küçük kalıyordu (inceleme bulgusu). */}
             {izgara.map((gun, i) => {
               const merkez = yerlesim.merkez(i);
+              const transform = `translate(${merkez.x} ${merkez.y}) scale(${olcek})`;
+              const href = `#y-${yildizAnahtari(gun.durum)}`;
+              // Gelecek günün noktası animasyonsuz: boş gök hemen görünür, ayda ~25 animasyonlu
+              // düğüm eksilir (Reanimated düşük cihazda ~100 animasyonlu bileşenden sonra zorlanır).
+              if (gun.durum.tip === 'gelecek') {
+                return <Use key={gun.tarih} href={href} transform={transform} opacity={yildizOpakligi(gun, tamGunEsigi)} />;
+              }
               return (
-                <React.Fragment key={gun.tarih}>
-                  <AnimasyonluYildiz
-                    gun={gun}
-                    transform={`translate(${merkez.x} ${merkez.y}) scale(${olcek})`}
-                    tamGunEsigi={tamGunEsigi}
-                    birincil={renkler.birincil}
-                    gecikme={cizelge.yildizGecikme[i]}
-                    oynatildiRef={oynatildiRef}
-                  />
-                </React.Fragment>
+                <AnimasyonluYildiz
+                  key={gun.tarih}
+                  gun={gun}
+                  transform={transform}
+                  tamGunEsigi={tamGunEsigi}
+                  href={href}
+                  gecikme={cizelge.yildizGecikme[i]}
+                  oynatildiRef={oynatildiRef}
+                />
               );
             })}
 
@@ -431,8 +605,8 @@ export const GokPaneli: React.FC<GokPaneliProps> = ({
           style={{
             position: 'absolute',
             top: 4,
-            left: PANEL_YATAY_PAY,
-            right: PANEL_YATAY_PAY,
+            left: PANEL_YATAY_PAY + (sagdanSola ? okPayi : 0),
+            right: PANEL_YATAY_PAY + (sagdanSola ? 0 : okPayi),
             textAlign: sagdanSola ? 'right' : 'left',
             fontSize: 13,
             lineHeight: 20,
@@ -491,6 +665,15 @@ export const GokPaneli: React.FC<GokPaneliProps> = ({
         })}
         </>
       )}
+    </View>
+    </Animated.View>
+    {/* Ay okları panelin KARDEŞİ (paneldeki `accessible` grubun dışında kalsın, ekran okuyucu
+        ayrı düğme olarak bulsun); başlık payının sağ üstüne, sağdan sola dilde sola oturur. */}
+    {gezinme && panelGenislik > 0 ? (
+      <View style={{ position: 'absolute', top: -8, end: 0 }}>
+        <AyOklari gezinme={gezinme} renk={GOK_TONLARI.AY_ADI} />
+      </View>
+    ) : null}
     </View>
   );
 };

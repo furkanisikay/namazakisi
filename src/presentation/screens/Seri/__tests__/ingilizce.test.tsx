@@ -20,6 +20,7 @@ jest.mock('react-native-svg', () => ({
   Line: 'Line',
   Rect: 'Rect',
   Stop: 'Stop',
+  Use: 'Use',
   Text: 'Text',
 }));
 jest.mock('react-native-reanimated', () => {
@@ -86,6 +87,8 @@ function izgaraKur() {
 
 let geriAl: () => void;
 beforeEach(() => {
+  // Gövde bir kare sonra çizilir (SeriSekmesi > ilkKareGecti); testte kare hemen geçer.
+  jest.spyOn(global, 'requestAnimationFrame').mockImplementation((cb) => (cb(0), 0));
   geriAl = ingilizceyeGec();
   useAppSelectorMock.mockImplementation((selector: (s: unknown) => unknown) => selector({ seri: { seriDurumu: { enUzunSeri: 32 } } }));
 });

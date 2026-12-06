@@ -24,6 +24,11 @@ export const ilerleme: Sozluk['ilerleme'] = {
     vakitVakit: 'Per waktu salat',
     yuzdeErisim: '{ad}: {n} persen',
   },
+  ayGezinme: {
+    onceki: 'Bulan sebelumnya',
+    sonraki: 'Bulan berikutnya',
+    buAy: 'Bulan ini',
+  },
   rozetler: {
     baslik: 'Level dan lencana',
     seviye: 'Level {n}',

@@ -24,6 +24,11 @@ export const ilerleme: Sozluk['ilerleme'] = {
     vakitVakit: 'ლოცვების მიხედვით',
     yuzdeErisim: '{ad}: {n} პროცენტი',
   },
+  ayGezinme: {
+    onceki: 'წინა თვე',
+    sonraki: 'შემდეგი თვე',
+    buAy: 'ეს თვე',
+  },
   rozetler: {
     baslik: 'დონე და სამკერდე ნიშნები',
     seviye: 'დონე {n}',

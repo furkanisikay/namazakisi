@@ -145,7 +145,7 @@ export const hatirlatma: Sozluk['hatirlatma'] = {
     muhasebeBaslik: 'Podsumowanie dnia',
     muhasebeAciklama: 'Pokazuje nieoznaczone modlitwy; jeśli brakuje tylko jednej, możesz ją oznaczyć lub dodać do zaległych z powiadomienia.',
     sesliAltBaslik: 'Odczyt na głos przypomnienia przed snem',
-    not: 'Pierwsze przypomnienie przychodzi {dk} min przed porą snu; powtórzenia mają tę samą treść. Czas Isza jest długi; alert Strażnika „czas się kończy” przychodzi nad ranem, więc to przypomnienie przychodzi, zanim zaśniesz. Nie jest wysyłane w dni zwolnienia.',
+    not: 'Pierwsze przypomnienie przychodzi {dk} min przed porą snu; powtórzenia mają tę samą treść. Nie jest wysyłane w dni zwolnienia.',
   },
   pencere: {
     seviye: { nazik: 'Łagodne przypomnienie', uyari: 'Ostrzeżenie', sert: 'Stanowcze ostrzeżenie', acil: 'Pilne' },

@@ -114,7 +114,7 @@ export const hatirlatma: Sozluk['hatirlatma'] = {
     muhasebeBaslik: 'Duba ƙarshen rana',
     muhasebeAciklama: 'Yana nuna sallolin da ba a yi musu alama ba; idan ɗaya kaɗai ta rage, kuna iya yi mata alama ko ku saka ta a ramuwa daga sanarwa.',
     sesliAltBaslik: 'Karatu da murya don tunatarwar lokacin barci',
-    not: 'Tunatarwa ta farko tana zuwa minti {dk} kafin lokacin barci; maimaitawa suna ɗauke da abu ɗaya. Lokacin Isha yana da tsawo; faɗakarwar Mai Tsaro ta "lokaci yana ƙarewa" tana zuwa kusa da safiya, don haka wannan tunatarwa tana zuwa kafin barci ya ɗauke ku. Ba a aika ta a kwanakin uzuri.',
+    not: 'Tunatarwa ta farko tana zuwa minti {dk} kafin lokacin barci; maimaitawa suna ɗauke da abu ɗaya. Ba a aika ta a kwanakin uzuri.',
   },
   pencere: {
     seviye: { nazik: 'Tunatarwa mai laushi', uyari: 'Gargaɗi', sert: 'Gargaɗi mai ƙarfi', acil: 'Gaggawa' },

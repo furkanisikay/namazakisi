@@ -114,7 +114,7 @@ export const hatirlatma: Sozluk['hatirlatma'] = {
     muhasebeBaslik: 'Balanço do fim do dia',
     muhasebeAciklama: 'Mostra as orações por marcar; se faltar só uma, pode marcá-la ou adicioná-la às reposições a partir da notificação.',
     sesliAltBaslik: 'Leitura em voz alta do lembrete antes de dormir',
-    not: 'O primeiro lembrete chega {dk} min antes de se deitar; as repetições têm o mesmo conteúdo. A hora do Ishá é longa; o aviso "a hora está a terminar" do Guardião fica para de madrugada, e este lembrete chega antes de adormecer. Não é enviado nos dias de impedimento.',
+    not: 'O primeiro lembrete chega {dk} min antes de se deitar; as repetições têm o mesmo conteúdo. Não é enviado nos dias de impedimento.',
   },
   pencere: {
     seviye: { nazik: 'Lembrete suave', uyari: 'Aviso', sert: 'Aviso firme', acil: 'Urgente' },

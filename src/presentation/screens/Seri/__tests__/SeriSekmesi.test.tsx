@@ -67,23 +67,31 @@ function render(ui: React.ReactElement): renderer.ReactTestRenderer {
 
 describe('SeriSekmesi', () => {
   beforeEach(() => {
+    // Gövde bir kare sonra çizilir (SeriSekmesi > ilkKareGecti); testte kare hemen geçer.
+    jest.spyOn(global, 'requestAnimationFrame').mockImplementation((cb) => (cb(0), 0));
     jest.clearAllMocks();
     useAppSelectorMock.mockImplementation((selector: (s: unknown) => unknown) =>
       selector({ seri: { seriDurumu: { enUzunSeri: 32 } } })
     );
   });
 
-  test('yükleniyor durumunda yükleme göstergesi gösterilir, Tesbih/GokPaneli render EDİLMEZ', () => {
+  test('yükleniyor durumunda yer tutucu çizilir, Tesbih/GokPaneli render EDİLMEZ', () => {
     useSeriAyiMock.mockReturnValue({ ...VARSAYILAN_HOOK_SONUCU, yukleniyor: true });
     const tree = render(<SeriSekmesi />);
-
     expect(tree.root.findAllByType('Tesbih' as never)).toHaveLength(0);
     expect(tree.root.findAllByType('GokPaneli' as never)).toHaveLength(0);
-    expect(
-      tree.root.findAllByType(require('react-native').Text).some((d) =>
-        String(d.props.children).includes('yükleniyor')
-      )
-    ).toBe(true);
+    expect(tree.root.findByProps({ testID: 'seri-yukleniyor' }).props.accessibilityLabel).toContain('yükleniyor');
+  });
+
+  test('SEKME HIZI: veri hazır olsa da gövde ilk karede çizilmez, bir sonraki karede gelir (sekme önce açılsın)', () => {
+    const kareler: FrameRequestCallback[] = [];
+    const raf = jest.spyOn(global, 'requestAnimationFrame').mockImplementation((cb) => (kareler.push(cb), kareler.length));
+    useSeriAyiMock.mockReturnValue({ ...VARSAYILAN_HOOK_SONUCU, yukleniyor: false });
+    const tree = render(<SeriSekmesi />);
+    expect(tree.root.findAllByType('GokPaneli' as never)).toHaveLength(0);
+    act(() => kareler.forEach((cb) => cb(0)));
+    expect(tree.root.findAllByType('GokPaneli' as never)).toHaveLength(1);
+    raf.mockRestore();
   });
 
   test('NÖBETÇİ: okuma reddedilince sonsuz spinner YOK — kibar hata + "Yeniden deneyin" gösterilir, TEK mesaj (yinelenmez)', () => {
@@ -162,14 +170,11 @@ describe('SeriSekmesi', () => {
     expect(kart.props.accessibilityLabel).toContain('Buhârî');
   });
 
-  test('gömülüyken hata ve yükleniyor görünümü sıfır yüksekliğe inmez ("Yeniden deneyin" görünür kalır)', () => {
+  test('gömülüyken hata görünümü sıfır yüksekliğe inmez ("Yeniden deneyin" görünür kalır)', () => {
     useSeriAyiMock.mockReturnValue({ ...VARSAYILAN_HOOK_SONUCU, hata: 'Seri verileriniz okunamadı.' });
     const hataAgaci = render(<SeriSekmesi gomulu />);
     const hataKabi = hataAgaci.root.findByProps({ testID: 'seri-hata' });
     expect(hataKabi.props.style).toEqual({ minHeight: 240 });
-    useSeriAyiMock.mockReturnValue({ ...VARSAYILAN_HOOK_SONUCU, yukleniyor: true });
-    const yukAgaci = render(<SeriSekmesi gomulu />);
-    expect(yukAgaci.root.findByProps({ testID: 'seri-yukleniyor' }).props.style).toEqual({ minHeight: 240 });
   });
 
   test('hata durumunda söz kartı gösterilmez (tek mesaj kuralı)', () => {
