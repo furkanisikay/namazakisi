@@ -2,7 +2,7 @@
   "aciklama": "Otomatik uretilir (scripts/belge-gorselleri.js). Elle duzenlemeyin.",
   "magaza": {
     "appStore": {
-      "surum": "0.72.1"
+      "surum": "0.73.0"
     },
     "googlePlay": {
       "uretim": "0.73.0",
