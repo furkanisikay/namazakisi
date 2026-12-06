@@ -6,6 +6,7 @@ Uygulamanın veri taşıdığı ve sakladığı her yolun envanteri, bugünkü k
 - **Uydurma kripto yazma; yeni algoritma ekleme.** Mevcut ilkeller yeterli: simetrik AES-256-GCM (`@noble/ciphers`), XSalsa20-Poly1305 (`tweetnacl`), scrypt (`@noble/hashes`), rastgelelik yalnız `expo-crypto` CSPRNG. 256 bit simetrik anahtar kuantum sonrası da güvenlidir (Grover etkisi 128 bit güvenliğe iner).
 - **Anahtarı açık anahtarlı değişimle değil, bant dışı dağıt.** Cihaz ağı anahtarı QR'daki geçici sırla, eşitleme anahtarı kullanıcı parolasıyla gelir; bu yüzden "şimdi kaydet, sonra çöz" saldırısına açık bir ECDH/RSA adımı yoktur. İleride açık anahtarlı değişim gerekirse yalnız hibrit (X25519 + ML-KEM-768) kullan, tek başına X25519/ECDH ekleme.
 - **Ağdaki gizliliği TLS'e değil, uygulama katmanı şifrelemesine bağla.** Kullanıcıya ait veri (eşitleme, cihaz ağı) TLS kırılsa bile şifreli kalmalı. TLS'in yalnız koruduğu şey, isteğin kendisinden çıkan bilgidir (harita karesinden yaklaşık konum, seçilen il/ilçe).
+- **Yeni sunucu envantere girer:** servis koduna yazılan her `https://` ana bilgisayarı aşağıdaki tabloda geçmeli. Nöbetçi: `veriYollariEnvanteri.test.ts`.
 - **Yeni sunucu eklerken PQ desteğini ölç:** `curl "https://api.cloudflare.com/client/v4/radar/post_quantum/tls/support?host=<host>"` → `kexName`. Bulut oturumundaki `openssl s_client` vekil sunucunun TLS'ini gösterir, sonucu yanıltır.
 
 ## Envanter (2026-12 ölçümü)
@@ -16,11 +17,12 @@ Uygulamanın veri taşıdığı ve sakladığı her yolun envanteri, bugünkü k
 | Yerel yedek dosyası (`yedekSifreleme.ts`) | Ayarlar (konum dahil), kayıtlar | secretbox, ama anahtar kaynak kodda herkese açık: dosyayı alan herkes açar | PQ değil, bugünkü sorun (bkz. Açık işler) |
 | Cihazlar arası eşitleme (Drive `appDataFolder`, iCloud) | Kayıtlar, ayarlar | Paroladan scrypt + secretbox, uçtan uca | Yok: TLS kırılsa da şifreli metin görünür |
 | Cihaz ağı (telefon → TV, telefon ↔ tablet) | Durum, konum | AES-256-GCM, anahtar QR'la bant dışı | Yok |
-| Wear OS / Apple Watch | Vakitler, "Kıldım" | Platformun Data Layer / WatchConnectivity şifrelemesi | Platformun elinde; yakın mesafede dinleme ister |
+| Wear OS / Apple Watch | Vakitler, "Kıldım" | Wear OS Data Layer: Bluetooth yoksa Google bulutu üzerinden, Google'a göre uçtan uca şifreli; Apple Watch: WatchConnectivity | Platformun elinde, uygulama müdahale edemez |
 | Harita (`tiles.openfreemap.org`) | Bakılan bölgenin kareleri = yaklaşık konum | TLS | Sunucu X25519MLKEM768 destekliyor; Android istemcisi henüz önermiyor |
 | İl/ilçe listesi (`api.turkiyeapi.dev`) | Seçilen il/ilçe | TLS | Sunucu destekliyor; Android istemcisi önermiyor |
-| Google oturum ve Drive (`oauth2`/`www.googleapis.com`) | Belirteç, şifreli eşitleme verisi | TLS + uçtan uca | Sunucu destekliyor; içerik zaten şifreli |
+| Google oturum ve Drive (`oauth2.googleapis.com`, `www.googleapis.com`) | Belirteç, şifreli eşitleme verisi | TLS + uçtan uca | Sunucu destekliyor; içerik zaten şifreli |
 | Güncelleme denetimi (`api.github.com`) | Yalnız depo adı (herkese açık) | TLS | Sunucu yalnız X25519; taşınan veri herkese açık, risk yok |
+| Güncelleme indirme (`github.com` → `release-assets.githubusercontent.com`) | Herkese açık APK | TLS + Android imza denetimi | Yönlendirme yalnız X25519, dosya sunucusu PQ; veri herkese açık |
 | CI gizli anahtarları, APK/IPA imzası | İmza anahtarları | GitHub şifreli sırları, platform imza şemaları | İmza "sonra çöz" tehdidine girmez; Android/Apple PQ imza şeması sunmuyor |
 
 ## İstemci tarafı TLS
