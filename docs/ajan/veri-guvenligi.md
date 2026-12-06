@@ -1,0 +1,33 @@
+# Veri güvenliği ve kuantum sonrası durum
+
+Uygulamanın veri taşıdığı ve sakladığı her yolun envanteri, bugünkü korunması ve kuantum sonrası (PQ) riski. Yeni bir ağ çağrısı, saklama yeri ya da şifreleme eklerken önce bu tabloya bak, sonra satırını ekle.
+
+## Kurallar
+- **Uydurma kripto yazma; yeni algoritma ekleme.** Mevcut ilkeller yeterli: simetrik AES-256-GCM (`@noble/ciphers`), XSalsa20-Poly1305 (`tweetnacl`), scrypt (`@noble/hashes`), rastgelelik yalnız `expo-crypto` CSPRNG. 256 bit simetrik anahtar kuantum sonrası da güvenlidir (Grover etkisi 128 bit güvenliğe iner).
+- **Anahtarı açık anahtarlı değişimle değil, bant dışı dağıt.** Cihaz ağı anahtarı QR'daki geçici sırla, eşitleme anahtarı kullanıcı parolasıyla gelir; bu yüzden "şimdi kaydet, sonra çöz" saldırısına açık bir ECDH/RSA adımı yoktur. İleride açık anahtarlı değişim gerekirse yalnız hibrit (X25519 + ML-KEM-768) kullan, tek başına X25519/ECDH ekleme.
+- **Ağdaki gizliliği TLS'e değil, uygulama katmanı şifrelemesine bağla.** Kullanıcıya ait veri (eşitleme, cihaz ağı) TLS kırılsa bile şifreli kalmalı. TLS'in yalnız koruduğu şey, isteğin kendisinden çıkan bilgidir (harita karesinden yaklaşık konum, seçilen il/ilçe).
+- **Yeni sunucu envantere girer:** servis koduna yazılan her `https://` ana bilgisayarı aşağıdaki tabloda geçmeli. Nöbetçi: `veriYollariEnvanteri.test.ts`.
+- **Yeni sunucu eklerken PQ desteğini ölç:** `curl "https://api.cloudflare.com/client/v4/radar/post_quantum/tls/support?host=<host>"` → `kexName`. Bulut oturumundaki `openssl s_client` vekil sunucunun TLS'ini gösterir, sonucu yanıltır.
+
+## Envanter (2026-12 ölçümü)
+| Yol | Ne taşır | Bugünkü koruma | PQ riski |
+|---|---|---|---|
+| Cihaz içi depolama (AsyncStorage, `Depolama.ts`) | Kayıtlar, ayarlar, konum | Uygulama sanal alanı; Android `allowBackup="false"` | Yok (ağdan geçmez) |
+| Güvenli depo (`expo-secure-store`) | Eşitleme anahtarı, Drive belirteci | Keystore / Keychain | Yok |
+| Yerel yedek dosyası (`yedekSifreleme.ts`) | Ayarlar (konum dahil), kayıtlar | secretbox, ama anahtar kaynak kodda herkese açık: dosyayı alan herkes açar | PQ değil, bugünkü sorun (bkz. Açık işler) |
+| Cihazlar arası eşitleme (Drive `appDataFolder`, iCloud) | Kayıtlar, ayarlar | Paroladan scrypt + secretbox, uçtan uca | Yok: TLS kırılsa da şifreli metin görünür |
+| Cihaz ağı (telefon → TV, telefon ↔ tablet) | Durum, konum | AES-256-GCM, anahtar QR'la bant dışı | Yok |
+| Wear OS / Apple Watch | Vakitler, "Kıldım" | Wear OS Data Layer: Bluetooth yoksa Google bulutu üzerinden, Google'a göre uçtan uca şifreli; Apple Watch: WatchConnectivity | Platformun elinde, uygulama müdahale edemez |
+| Harita (`tiles.openfreemap.org`) | Bakılan bölgenin kareleri = yaklaşık konum | TLS | Sunucu X25519MLKEM768 destekliyor; Android istemcisi henüz önermiyor |
+| İl/ilçe listesi (`api.turkiyeapi.dev`) | Seçilen il/ilçe | TLS | Sunucu destekliyor; Android istemcisi önermiyor |
+| Google oturum ve Drive (`oauth2.googleapis.com`, `www.googleapis.com`) | Belirteç, şifreli eşitleme verisi | TLS + uçtan uca | Sunucu destekliyor; içerik zaten şifreli |
+| Güncelleme denetimi (`api.github.com`) | Yalnız depo adı (herkese açık) | TLS | Sunucu yalnız X25519; taşınan veri herkese açık, risk yok |
+| Güncelleme indirme (`github.com` → `release-assets.githubusercontent.com`) | Herkese açık APK | TLS + Android imza denetimi | Yönlendirme yalnız X25519, dosya sunucusu PQ; veri herkese açık |
+| CI gizli anahtarları, APK/IPA imzası | İmza anahtarları | GitHub şifreli sırları, platform imza şemaları | İmza "sonra çöz" tehdidine girmez; Android/Apple PQ imza şeması sunmuyor |
+
+## İstemci tarafı TLS
+- **iOS 26 ve sonrası:** `URLSession` X25519MLKEM768'i kendiliğinden önerir (Apple, "Prepare your network for quantum-secure encryption in TLS"); uygulamada iş yok.
+- **Android:** platform Conscrypt'te PQ varsayılanı bir aconfig bayrağının arkasında, AOSP'de açık değil (2026-12). RN `fetch` ve MapLibre OkHttp'si bu yüzden yalnız X25519 önerir. Kapatmanın tek yolu `org.conscrypt:conscrypt-android` ≥ 2.7.0'ı (Apache-2.0, PQ varsayılan) paketleyip OkHttp istemcilerine vermek; maliyeti Play'de cihaz başına ~2,8 MB, evrensel APK'da ~10 MB. Yeni bağımlılık ve native değişiklik olduğu için sahip onayı ister.
+
+## Açık işler
+- Yerel yedek dosyası paylaşıldığında (WhatsApp, e-posta) içindeki konum ve kayıtlar herkesçe açılabilir: isteğe bağlı parola (eşitlemedeki scrypt zarfının aynısı) tasarım onayı bekliyor.

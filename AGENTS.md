@@ -91,6 +91,7 @@ Geçmiyorsa iş **bitmemiştir** — düzelt, çözemiyorsan açıkça raporla. 
 - Loglar cihazda tutulur ve `DebugLogsSayfasi`/tanı raporuyla paylaşılabilir: hassas veri yazma; koordinat en fazla `toFixed(1)`; token redakte. Logu cihaz dışına veren her yer `maskeliLogMetni` (`TaniRaporuServisi`) kullanır, çıplak `Logger.exportLogs()` paylaşılmaz (maskeleme alan adına göre veri üzerinde yapılır; metin deseni yalnız yedektir). Nöbetçi: `TaniRaporuServisi.test.ts`.
 - Manifest: `allowBackup="false"`; kullanılmayan izinler (`RECORD_AUDIO`, `SYSTEM_ALERT_WINDOW`, eski depolama, `ACTIVITY_RECOGNITION` — `expo-sensors` adımsayarı ekler, `Pedometer` kullanılırsa geri alınmalı; kullanılmayan FGS türleri) `tools:node="remove"` ile engelli. Yeni kütüphane eklerken izin sızıntısını `aapt2 dump permissions <apk>` ile kontrol et. Ayrıntı: [android-native](docs/ajan/android-native.md).
 - WebView eklenirse (bugün YOK; kıble kendi kodumuz): `geolocationEnabled` açıksa `onShouldStartLoadWithRequest` ile host beyaz listesi zorunlu, dış linkler `Linking.openURL`.
+- **Şifreleme:** yeni algoritma ya da açık anahtarlı değişim ekleme; anahtar bant dışı (QR, parola) dağıtılır, kullanıcı verisi TLS'e değil uygulama katmanı şifrelemesine güvenir. Yeni ağ çağrısı ya da saklama yeri envantere girer: [veri-guvenligi](docs/ajan/veri-guvenligi.md).
 - CI: `ci.yml` üst seviye `contents: read`; yazma izni yalnız `auto-release` işinde.
 
 ## Reçete — Yeni özellik duyurusu ("Neler Yeni")
@@ -141,5 +142,6 @@ Setup: `npm ci` (Node 22.13+; `postinstall: patch-package` atlanmamalı) · Doğ
 | [yedekleme-esitleme](docs/ajan/yedekleme-esitleme.md) | Yedekleme/içe aktarma, cihazlar arası eşitleme |
 | [sistem-uyum](docs/ajan/sistem-uyum.md) | Güç/veri tasarrufu, Wi-Fi/ölçülen ağ, şarj, arka plan kısıtı algılama ve politikası (`expo-sistem-durumu`), eşitleme sıklığı/koşulları |
 | [expo-sdk-ve-bagimliliklar](docs/ajan/expo-sdk-ve-bagimliliklar.md) | Expo SDK yükseltmesi, bağımlılık/audit, patch-package |
+| [veri-guvenligi](docs/ajan/veri-guvenligi.md) | Veri yollarının envanteri, şifreleme ilkeleri, kuantum sonrası (PQ) durum, yeni sunucu/saklama yeri eklerken kontrol |
 | [ci-ve-yayin](docs/ajan/ci-ve-yayin.md) | GitHub Actions, sürümleme, EAS, dependabot, ajan ortamı |
 | [test-tuzaklari](docs/ajan/test-tuzaklari.md) | Jest tuzakları ayrıntısı (mock, zamanlayıcı, act, platform) |
