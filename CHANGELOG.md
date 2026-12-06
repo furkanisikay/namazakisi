@@ -5,6 +5,12 @@ Bu dosyada projenin tüm önemli değişiklikleri belgelenmiştir.
 Format [Keep a Changelog](https://keepachangelog.com/tr/1.0.0/) standardına dayanmaktadır.
 [Semantik Sürümleme](https://semver.org/lang/tr/) kullanılmaktadır.
 
+## [0.75.1] - 2026-12-06
+
+### Düzeltildi
+- [kible,kaza] sekmeye dönüşte pusula ve kaza defteri baştan kurulmaz (#420)
+- [ilerleme] sekmeye geri dönünce seri paneli takılmaz (#418)
+
 ## [0.75.0] - 2026-12-05
 
 ### Eklendi
