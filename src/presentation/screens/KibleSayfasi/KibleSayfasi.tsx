@@ -46,7 +46,10 @@ function gercekYerAdi(k: { konumModu: 'oto' | 'manuel'; gpsAdres: { ilce: string
  * mod değiştirmek sensörleri yeniden başlatmaz.
  *
  * ODAK KAPISI: sekmeler mount kalır (`detachInactiveScreens={false}`). Sensörler ve kamera
- * YALNIZ sekme odaktayken (ve uygulama ön plandayken — `useKible`) çalışır.
+ * YALNIZ sekme odaktayken (ve uygulama ön plandayken — `useKible`) çalışır. Pusula bir kez
+ * görüldükten sonra sekmeden çıkınca da mount KALIR (sensörsüz, hareketsiz): kaldırılsaydı
+ * her dönüşte kadran baştan kurulur, sekmeye geçiş takılırdı. Kamera görünümü ise çıkışta
+ * kaldırılır (kamerayı bırakır).
  */
 export const KibleSayfasi = () => {
   const [mod, setModHam] = useState<Mod>('pusula');
@@ -54,6 +57,11 @@ export const KibleSayfasi = () => {
   const odakta = useIsFocused();
   const hareketAzalt = useHareketAzalt();
   const kible = useKible(odakta);
+  // Sekme hiç açılmadıysa hiçbir şey çizilmez (açılışta gizli sekme iş yapmasın).
+  const [goruldu, setGoruldu] = useState(odakta);
+  useEffect(() => {
+    if (odakta) setGoruldu(true);
+  }, [odakta]);
   const m = useMetin().kible;
   const konumKaydi = useAppSelector((s) => s.konum);
   const yerAdi = konumKaydi ? gercekYerAdi(konumKaydi) : null;
@@ -99,7 +107,7 @@ export const KibleSayfasi = () => {
   const kameraya = useCallback(() => setMod('kamera'), [setMod]);
 
   let govde: React.ReactNode;
-  if (!odakta) {
+  if (!goruldu || (!odakta && mod === 'kamera')) {
     govde = null;
   } else if (kible.yukleniyor) {
     govde = (
@@ -188,7 +196,7 @@ export const KibleSayfasi = () => {
         </View>
         {/* Tek satır, yalnız işe yaradığında: yükleme/hata/izin ekranında ve pusulasız cihazda
             (statik kadran kendi bilgi satırını taşır) gizli — duruma uymayan yönerge yalan olurdu. */}
-        {odakta && !kible.yukleniyor && !kible.hata && !(pusulaYok && mod === 'pusula') && (
+        {goruldu && !kible.yukleniyor && !kible.hata && !(pusulaYok && mod === 'pusula') && (
           <Text
             testID="kible-mod-aciklamasi"
             numberOfLines={1}
