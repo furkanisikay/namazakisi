@@ -41,6 +41,8 @@ class MainApplication : Application(), ReactApplication {
       ReleaseLevel.STABLE
     }
     clearStaleNativeStateOnUpgrade()
+    // İlk istekten önce: fetch ve harita TLS'i kuantum sonrası anahtar değişimiyle kurulsun.
+    KuantumSonrasiTls.kur(this)
     loadReactNative(this)
     ApplicationLifecycleDispatcher.onApplicationCreate(this)
     // Arayüz dili değişince widget/kutu yeni dilde yeniden çizilsin (W5).

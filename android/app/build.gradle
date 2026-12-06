@@ -188,6 +188,9 @@ dependencies {
     // minAGP 1.0.0, minSdk 21, kütüphane manifesti yeni İZİN eklemez. Yalnız `app`: Android
     // Automotive OS (`app-automotive`) ve donanım API'leri (`app-projected`) kapsam dışı.
     implementation("androidx.car.app:app:1.7.0")
+    // Kuantum sonrası TLS (X25519MLKEM768) — `KuantumSonrasiTls.kt`, docs/ajan/veri-guvenligi.md.
+    // Apache-2.0. ≥ 2.7.0 paketli sürümde PQ varsayılan açık; manifest izin eklemez.
+    implementation("org.conscrypt:conscrypt-android:2.10.0")
     // JVM birim testleri (src/test): widget / hızlı ayarlar saf çekirdeği (issue #275/#276).
     // org.json: android.jar'daki taklit (stub) org.json testte "not mocked" fırlatır.
     testImplementation("junit:junit:4.13.2")

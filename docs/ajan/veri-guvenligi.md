@@ -18,8 +18,8 @@ Uygulamanın veri taşıdığı ve sakladığı her yolun envanteri, bugünkü k
 | Cihazlar arası eşitleme (Drive `appDataFolder`, iCloud) | Kayıtlar, ayarlar | Paroladan scrypt + secretbox, uçtan uca | Yok: TLS kırılsa da şifreli metin görünür |
 | Cihaz ağı (telefon → TV, telefon ↔ tablet) | Durum, konum | AES-256-GCM, anahtar QR'la bant dışı | Yok |
 | Wear OS / Apple Watch | Vakitler, "Kıldım" | Wear OS Data Layer: Bluetooth yoksa Google bulutu üzerinden, Google'a göre uçtan uca şifreli; Apple Watch: WatchConnectivity | Platformun elinde, uygulama müdahale edemez |
-| Harita (`tiles.openfreemap.org`) | Bakılan bölgenin kareleri = yaklaşık konum | TLS | Sunucu X25519MLKEM768 destekliyor; Android istemcisi henüz önermiyor |
-| İl/ilçe listesi (`api.turkiyeapi.dev`) | Seçilen il/ilçe | TLS | Sunucu destekliyor; Android istemcisi önermiyor |
+| Harita (`tiles.openfreemap.org`) | Bakılan bölgenin kareleri = yaklaşık konum | TLS | Sunucu X25519MLKEM768 destekliyor; iOS 26+ ve Android (paketli Conscrypt) PQ |
+| İl/ilçe listesi (`api.turkiyeapi.dev`) | Seçilen il/ilçe | TLS | Sunucu destekliyor; iki platformda PQ |
 | Google oturum ve Drive (`oauth2.googleapis.com`, `www.googleapis.com`) | Belirteç, şifreli eşitleme verisi | TLS + uçtan uca | Sunucu destekliyor; içerik zaten şifreli |
 | Güncelleme denetimi (`api.github.com`) | Yalnız depo adı (herkese açık) | TLS | Sunucu yalnız X25519; taşınan veri herkese açık, risk yok |
 | Güncelleme indirme (`github.com` → `release-assets.githubusercontent.com`) | Herkese açık APK | TLS + Android imza denetimi | Yönlendirme yalnız X25519, dosya sunucusu PQ; veri herkese açık |
@@ -27,7 +27,9 @@ Uygulamanın veri taşıdığı ve sakladığı her yolun envanteri, bugünkü k
 
 ## İstemci tarafı TLS
 - **iOS 26 ve sonrası:** `URLSession` X25519MLKEM768'i kendiliğinden önerir (Apple, "Prepare your network for quantum-secure encryption in TLS"); uygulamada iş yok.
-- **Android:** platform Conscrypt'te PQ varsayılanı bir aconfig bayrağının arkasında, AOSP'de açık değil (2026-12). RN `fetch` ve MapLibre OkHttp'si bu yüzden yalnız X25519 önerir. Kapatmanın tek yolu `org.conscrypt:conscrypt-android` ≥ 2.7.0'ı (Apache-2.0, PQ varsayılan) paketleyip OkHttp istemcilerine vermek; maliyeti Play'de cihaz başına ~2,8 MB, evrensel APK'da ~10 MB. Yeni bağımlılık ve native değişiklik olduğu için sahip onayı ister.
+- **Android:** platform Conscrypt'te PQ varsayılanı bir aconfig bayrağının arkasında, AOSP'de açık değil (2026-12). Bu yüzden uygulama paketli `org.conscrypt:conscrypt-android` (≥ 2.7.0, Apache-2.0; `Platform.pqcDefaultEnabled` statik olarak `true`) taşır ve `KuantumSonrasiTls.kur` onu RN `OkHttpClientProvider`'a ve MapLibre `HttpRequestUtil`'e (yansıma: kütüphane `implementation` bağımlılığı, derleme yolunda görünmez) verir. Maliyet Play'de cihaz başına ~2,8 MB.
+- **Yeni bir OkHttp istemcisi kuran kütüphane eklenirse** (ya da MapLibre `transformRequest` kullanılırsa, `MLRNTransformRequestModule` kendi istemcisini kurar) o istemci platform TLS'ine döner: aynı fabrikayı ona da ver.
+- **Sistem geneline `Security.insertProviderAt(Conscrypt…)` KOYMA:** Keystore anahtarlarıyla şifre sağlayıcı seçimini değiştirir (`expo-secure-store`); fabrika yalnız OkHttp istemcilerine verilir. Conscrypt kurulamazsa platform TLS'ine düşülür (bağlantı kopmasın).
 
 ## Açık işler
 - Yerel yedek dosyası paylaşıldığında (WhatsApp, e-posta) içindeki konum ve kayıtlar herkesçe açılabilir: isteğe bağlı parola (eşitlemedeki scrypt zarfının aynısı) tasarım onayı bekliyor.
