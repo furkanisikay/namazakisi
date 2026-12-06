@@ -98,9 +98,9 @@ const BASLANGIC_OKUMA_DURUMU: OkumaDurumu = {
 // sözlükten yeniden okur (dil sonradan değişirse bayat kalmaz).
 export const kibarHataMetni = (): string => metin().seri.sekme.hataOkunamadi;
 
-// Son okunan ayların kayıtları (oturum boyu, bellekte). Sekme her girişte yeniden mount
-// olur: önbellekteki ay ANINDA çizilir, okuma arkada tazeler — her girişte boş panel
-// ve yükleniyor göstergesi yerine. Disk her seferinde yine okunur (bayat kalmaz).
+// Son okunan ayların kayıtları (oturum boyu, bellekte). Ay gezintisinde ya da yeniden
+// mount'ta önbellekteki ay ANINDA çizilir, okuma arkada tazeler. Disk her seferinde yine
+// okunur (bayat kalmaz); içerik aynıysa durum değişmez (`kayitlarAyni`).
 const ONBELLEK_AZAMI_AY = 6;
 const ayOnbellegi = new Map<number, Record<string, boolean[]>>();
 const onbellegeYaz = (ay: number, kayitlar: Record<string, boolean[]>) => {
@@ -108,6 +108,16 @@ const onbellegeYaz = (ay: number, kayitlar: Record<string, boolean[]>) => {
   ayOnbellegi.set(ay, kayitlar);
   if (ayOnbellegi.size > ONBELLEK_AZAMI_AY) ayOnbellegi.delete(ayOnbellegi.keys().next().value!);
 };
+function kayitlarAyni(a: Record<string, boolean[]>, b: Record<string, boolean[]>): boolean {
+  const anahtarlar = Object.keys(a);
+  if (anahtarlar.length !== Object.keys(b).length) return false;
+  return anahtarlar.every((k) => {
+    const x = a[k];
+    const y = b[k];
+    return !!y && x.length === y.length && x.every((v, i) => v === y[i]);
+  });
+}
+
 /** Yalnız testler için: modül önbelleğini boşaltır. */
 export const seriAyiOnbelleginiTemizle = (): void => ayOnbellegi.clear();
 
@@ -116,7 +126,7 @@ export const seriAyiOnbelleginiTemizle = (): void => ayOnbellegi.clear();
  * içeren ay. Ay değişince eski ay, yenisi okunana kadar ekranda KALIR (yükleniyor kapısı
  * yalnız ilk okumada): gezinmede panel spinner'a dönüp sayfa boyu zıplamaz.
  */
-export function useSeriAyi(gorunenAy?: number): SeriAyiSonucu {
+export function useSeriAyi(gorunenAy?: number, tazeleme = 0): SeriAyiSonucu {
   const dispatch = useAppDispatch();
   const ayarlar = useAppSelector((s) => s.seri.ayarlar);
   const ozelGunAyarlari = useAppSelector((s) => s.seri.ozelGunAyarlari);
@@ -160,15 +170,17 @@ export function useSeriAyi(gorunenAy?: number): SeriAyiSonucu {
   // `KonumDegisikligiServisi`) — yani koordinatın değiştiği an, kaynağın
   // yeniden yapılandırıldığı andır. `setBugun` yalnız değer GERÇEKTEN
   // değiştiğinde yazılır → en fazla bir ek render, döngü yok.
+  // `tazeleme` de tetikler: sekme mount kaldığı için gece bırakılıp ertesi gün dönülen
+  // ekranda "bugün" bayat kalmasın.
   useEffect(() => {
     // `{lat:0,lng:0}` bu projede "konum henüz yok" nöbetçisidir: imsak
-    // hesaplanamaz, fallback'te SABİT kal (zıplama yok).
-    if (konumKoordinatlari.lat === 0 && konumKoordinatlari.lng === 0) {
-      return;
-    }
-    const cozulmus = namazGunuHesapla(new Date(), ayarlar.gunBitisSaati);
+    // hesaplanamaz, yedek saatle çözülür (ilk değerle aynı, zıplama yok).
+    const konumYok = konumKoordinatlari.lat === 0 && konumKoordinatlari.lng === 0;
+    const cozulmus = konumYok
+      ? namazGunuHesapla(new Date(), ayarlar.gunBitisSaati, () => null)
+      : namazGunuHesapla(new Date(), ayarlar.gunBitisSaati);
     setBugun((onceki) => (onceki === cozulmus ? onceki : cozulmus));
-  }, [ayarlar.gunBitisSaati, konumKoordinatlari, hesapSurumu]);
+  }, [ayarlar.gunBitisSaati, konumKoordinatlari, hesapSurumu, tazeleme]);
 
   const bugunTarihi = ISOTarihiDateNesnesiNeCevir(bugun);
   const hedefAy = gorunenAy ?? ayAnahtari(bugunTarihi.getFullYear(), bugunTarihi.getMonth());
@@ -182,9 +194,11 @@ export function useSeriAyi(gorunenAy?: number): SeriAyiSonucu {
   useEffect(() => {
     let iptal = false;
     const onbellek = ayOnbellegi.get(hedefAy);
-    setOkuma((onceki) =>
-      onbellek ? { yukleniyor: true, hata: null, kayitlar: onbellek, ay: hedefAy } : { ...onceki, yukleniyor: true, hata: null }
-    );
+    // Aynı ay zaten çiziliyorsa (tazeleme) durum DEĞİŞMEZ: geri dönüşte panel yeniden çizilmesin.
+    setOkuma((onceki) => {
+      if (onceki.ay === hedefAy && !onceki.hata) return onceki;
+      return onbellek ? { yukleniyor: true, hata: null, kayitlar: onbellek, ay: hedefAy } : { ...onceki, yukleniyor: true, hata: null };
+    });
 
     (async () => {
       // TEK KAYNAK: `aylikIzgaraOlustur`'un çizdiği aralıkla BİREBİR aynı
@@ -215,14 +229,19 @@ export function useSeriAyi(gorunenAy?: number): SeriAyiSonucu {
       for (const gun of yanit.veri) {
         kayitlar[gun.tarih] = gun.namazlar.map((n) => n.tamamlandi);
       }
-      onbellegeYaz(hedefAy, kayitlar);
-      setOkuma({ yukleniyor: false, hata: null, kayitlar, ay: hedefAy });
+      setOkuma((onceki) => {
+        // İçerik aynıysa eski nesne korunur: ızgara, zincir ve gök paneli yeniden hesaplanmaz.
+        const ayni = onceki.ay === hedefAy && !onceki.hata && kayitlarAyni(onceki.kayitlar, kayitlar);
+        const sonKayitlar = ayni ? onceki.kayitlar : kayitlar;
+        onbellegeYaz(hedefAy, sonKayitlar);
+        return ayni && !onceki.yukleniyor ? onceki : { yukleniyor: false, hata: null, kayitlar: sonKayitlar, ay: hedefAy };
+      });
     })();
 
     return () => {
       iptal = true;
     };
-  }, [hedefAy, yenidenDeneSayaci]);
+  }, [hedefAy, yenidenDeneSayaci, tazeleme]);
 
   // Çizilen ay = verisi okunmuş ay (yeni ay okunurken eskisi kalır).
   const { yil, ay } = anahtardanAy(okuma.ay ?? hedefAy);

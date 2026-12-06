@@ -1,0 +1,18 @@
+# Performans olcumu (PERFORMANS_OLCUMU=1): baska sekmeye gidip Ilerleme'ye geri donmek.
+# Kullanicinin "baska ekranlara gidip geri donunce takiliyor" dedigi an: her donuste
+# hemen kaydirilir. gfxinfo hatta (adb) bu akisin tamaminda toplanir.
+appId: com.furkanisikay.namazakisi
+---
+- repeat:
+    times: 6
+    commands:
+      - tapOn: "(Ayarlar|Settings)"
+      - tapOn: "(İlerleme|Progress)"
+      - swipe:
+          start: "50%, 75%"
+          end: "50%, 35%"
+          duration: 300
+      - swipe:
+          start: "50%, 35%"
+          end: "50%, 75%"
+          duration: 300
