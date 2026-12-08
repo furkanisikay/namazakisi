@@ -59,6 +59,7 @@ import { sahurSayacAyarlariniYukle } from './src/presentation/store/sahurSayacSl
 import { konumAyarlariniYukle, konumAyarlariniGuncelle } from './src/presentation/store/konumSlice';
 import { namazlariYukle } from './src/presentation/store/namazSlice';
 import { KonumTakipServisi } from './src/domain/services/KonumTakipServisi';
+import { onPlandaKonumuTazele } from './src/domain/services/KonumYenilemeServisi';
 import { guncellemeKontrolEt, indirmeTamamlandiIsaretle } from './src/presentation/store/guncellemeSlice';
 import { PlayStoreModulu } from './src/domain/services/PlayStoreGuncellemeModulu';
 import { WidgetServisi } from './src/domain/services/WidgetServisi';
@@ -173,6 +174,16 @@ const YonKapisi: React.FC<{ children: React.ReactNode }> = ({ children }) => {
  * Konum takibini yeniden baslat ve Redux state'ini senkronize et
  * Uygulama basladiginda ve on plana geldiginde cagrilir
  */
+// iPhone'da arka plan konumu yok: şehir değişimi açılışta ve öne gelişte yakalanır (#249).
+const iosKonumunuTazele = async () => {
+  if (Platform.OS !== 'ios') return;
+  try {
+    if (await onPlandaKonumuTazele()) await store.dispatch(konumAyarlariniYukle());
+  } catch (e) {
+    Logger.warn('App', 'iOS konum tazeleme hatasi', e);
+  }
+};
+
 const konumTakibiniSenkronizeEt = async () => {
   try {
     const konumState = store.getState().konum;
@@ -502,6 +513,7 @@ const AppIcerik: React.FC = () => {
     const interactionHandle = etkilesimSonrasi(() => {
       // Konum takibini senkronize et ve yeniden baslat
       konumTakibiniSenkronizeEt();
+      iosKonumunuTazele();
 
       // Guncelleme kontrolu (sessiz, arka planda)
       store.dispatch(guncellemeKontrolEt(false));
@@ -552,6 +564,7 @@ const AppIcerik: React.FC = () => {
         BildirimServisi.getInstance().sunulanEskiMuhafizBildirimleriniTemizle();
         // Konum takibini senkronize et ve yeniden baslat
         konumTakibiniSenkronizeEt();
+        iosKonumunuTazele();
         // Guncelleme kontrolu (onbellek gecerlilik surecine uyar)
         store.dispatch(guncellemeKontrolEt(false));
         // Play Store: arka planda indirilen bekleyen guncelleme varsa kullaniciya

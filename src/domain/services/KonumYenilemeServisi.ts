@@ -106,3 +106,26 @@ export async function konumuYenile(): Promise<KonumYenilemeSonucu> {
 
   return { durum: 'basarili', koordinatlar: { lat, lng } };
 }
+
+/** Ön plana gelişte konum bu mesafeden az oynadıysa yazılmaz (orta profil yarıçapı). */
+const ON_PLAN_ESIK_MESAFESI = 5000;
+
+/**
+ * iPhone'da arka plan konumu yok (bilinçli: "Her zaman" izni App Review riski, ios.md).
+ * Şehir değişimi uygulama açılınca/öne gelince sessizce yakalanır: izin İSTENMEZ,
+ * yalnız verilmişse ve otomatik moddaysa çalışır. Yalnız vakitler değiştiyse yayar.
+ * @returns konum yazılıp yayıldıysa true
+ */
+export async function onPlandaKonumuTazele(): Promise<boolean> {
+  if (!(await onPlanIzniVarMi())) return false;
+  try {
+    const konum = await Location.getCurrentPositionAsync({ accuracy: Location.Accuracy.Balanced });
+    return await yeniKonumuUygula(konum.coords.latitude, konum.coords.longitude, ON_PLAN_ESIK_MESAFESI, {}, {
+      degisimiBildir: true,
+      vakitDegismediyseYayma: true,
+    });
+  } catch (hata) {
+    Logger.warn('KonumYenileme', 'On planda konum tazelenemedi', hata);
+    return false;
+  }
+}
