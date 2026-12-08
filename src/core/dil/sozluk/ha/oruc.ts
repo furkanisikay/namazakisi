@@ -28,6 +28,8 @@ export const oruc: Sozluk['oruc'] = {
   isaretBayram: 'Ranar Sallah',
   bayramNotu: 'Ba a yin azumi a ranakun Sallah; ba a saka tunatarwa a waɗannan ranakun.',
   yalnizCuma: 'Azumin nafila a ranar Jummaʼa kaɗai makaruhi ne; azumin ramuwa da na bakance ba laifi.',
+  sayacBaslik: 'Ƙidaya',
+  sayacNot: 'Ƙidayar tana bayyana ne kawai a ranakun azuminku.',
   siradaki: 'Azumi na gaba: {gun}. Asuba {imsak}, tunatarwa ta farko {saat}.',
   siradakiSade: 'Azumi na gaba: {gun}. Asuba {imsak}.',
   siradakiYok: 'Babu ranar azumi a kwanaki masu zuwa.',

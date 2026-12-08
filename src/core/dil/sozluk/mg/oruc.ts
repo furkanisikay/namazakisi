@@ -31,6 +31,8 @@ export const oruc: Sozluk['oruc'] = {
   isaretBayram: 'Eid',
   bayramNotu: "Tsy mifady hanina amin'ny andron'ny Eid; tsy misy fampahatsiahivana apetraka amin'ireo andro ireo.",
   yalnizCuma: "Tsy tsara ny fifadian-kanina fanampiny amin'ny Zoma irery; tsy misy olana ho an'ny fanefana sy ny voady.",
+  sayacBaslik: 'Fanisana mihemotra',
+  sayacNot: 'Ny fanisana mihemotra dia miseho amin\'ny andro fifadian-kaninao ihany.',
   siradaki: 'Fifadian-kanina manaraka: {gun}. Fajr {imsak}, fampahatsiahivana voalohany {saat}.',
   siradakiSade: 'Fifadian-kanina manaraka: {gun}. Fajr {imsak}.',
   siradakiYok: "Tsy misy andro fifadian-kanina amin'ny andro ho avy.",

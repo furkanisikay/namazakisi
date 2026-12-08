@@ -32,6 +32,8 @@ export const oruc: Sozluk['oruc'] = {
   isaretBayram: 'Eid',
   bayramNotu: 'Não se jejua nos dias de Eid; não é criado nenhum lembrete para esses dias.',
   yalnizCuma: 'O jejum voluntário só à sexta-feira é desaconselhado (makruh); a reposição e o jejum de promessa não têm problema.',
+  sayacBaslik: 'Contagem',
+  sayacNot: 'A contagem só aparece nos seus dias de jejum.',
   siradaki: 'Próximo jejum: {gun}. Fajr às {imsak}, primeiro lembrete às {saat}.',
   siradakiSade: 'Próximo jejum: {gun}. Fajr às {imsak}.',
   siradakiYok: 'Não há dias de jejum nos próximos dias.',

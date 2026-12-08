@@ -28,6 +28,8 @@ export const oruc: Sozluk['oruc'] = {
   isaretBayram: 'ঈদ',
   bayramNotu: 'ঈদৰ দিনত ৰোজা ৰখা নহয়; সেই দিনবোৰৰ বাবে সোঁৱৰণী ছেট কৰা নহয়।',
   yalnizCuma: 'কেৱল শুক্ৰবাৰে নফল ৰোজা মাকৰূহ; কাজা আৰু মানতৰ ৰোজাত বাধা নাই।',
+  sayacBaslik: 'কাউণ্টডাউন',
+  sayacNot: 'কাউণ্টডাউন কেৱল আপোনাৰ ৰোজাৰ দিনত দেখা যায়।',
   siradaki: 'পৰৱৰ্তী ৰোজা {gun}। ফজৰ {imsak}, প্ৰথম সোঁৱৰণী {saat}।',
   siradakiSade: 'পৰৱৰ্তী ৰোজা {gun}। ফজৰ {imsak}।',
   siradakiYok: 'আগন্তুক দিনত ৰোজাৰ দিন নাই।',

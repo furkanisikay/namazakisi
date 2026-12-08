@@ -65,11 +65,6 @@ const mockAktifiDegistir = jest.fn();
 jest.mock('../../../hooks/useMuhafizDuzeyi', () => ({
     useMuhafizDuzeyi: () => ({ secili: 'normal', ozelVar: false, sec: jest.fn(), aktifiDegistir: mockAktifiDegistir, modal: null }),
 }));
-const mockIftar = jest.fn();
-const mockSahur = jest.fn();
-jest.mock('../../../hooks/useRamazanSayaclari', () => ({
-    useRamazanSayaclari: () => ({ iftar: false, sahur: false, iftarDegistir: mockIftar, sahurDegistir: mockSahur }),
-}));
 jest.mock('../../../hooks/useCihazDurumu', () => ({ useCihazDurumu: () => ({ durum: {}, yenile: jest.fn() }) }));
 jest.mock('../../../components/bildirim/BildirimButceKarti', () => ({ BildirimButceKarti: () => null }));
 const mockGeriAl = jest.fn();
@@ -150,7 +145,7 @@ describe('HatirlatmalarSayfasi', () => {
         expect(e.getByLabelText('Yatmadan önce. Kapalı')).toBeTruthy();
         expect(e.getByLabelText('Toplantı çakışırsa. Kapalı')).toBeTruthy();
         expect(e.getByTestId('satir-nafile')).toBeTruthy();
-        expect(e.getByTestId('satir-ramazan')).toBeTruthy();
+        expect(e.queryByTestId('satir-ramazan')).toBeNull();
         expect(e.getByLabelText(/^Günü tamamlamadıysam\. İmsaktan \d+ dk önce$/)).toBeTruthy();
         expect(e.getByLabelText('Özel gün. Kapalı')).toBeTruthy();
     });
@@ -259,13 +254,6 @@ describe('HatirlatmalarSayfasi', () => {
         const e = render(<HatirlatmalarSayfasi />);
         fireEvent(e.getByLabelText('Toplantı çakışırsa'), 'valueChange', false);
         expect(mockDispatch).toHaveBeenCalledWith({ type: 'tc/guncelle', payload: { aktif: false } });
-    });
-
-    it('Ramazan anahtarı iftar ve sahuru birlikte değiştirir', () => {
-        const e = render(<HatirlatmalarSayfasi />);
-        fireEvent(e.getByLabelText('Ramazan'), 'valueChange', true);
-        expect(mockIftar).toHaveBeenCalledWith(true);
-        expect(mockSahur).toHaveBeenCalledWith(true);
     });
 
     it('"Günü tamamlamadıysam" seri gün sonu ayarını yazar', () => {

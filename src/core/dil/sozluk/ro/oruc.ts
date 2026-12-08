@@ -32,6 +32,8 @@ export const oruc: Sozluk['oruc'] = {
   isaretBayram: 'Bayram',
   bayramNotu: 'În zilele de Bayram nu se postește; pentru ele nu se setează mementouri.',
   yalnizCuma: 'Postul voluntar doar vinerea este makruh; postul de recuperare și cel făgăduit sunt în regulă.',
+  sayacBaslik: 'Numărătoare inversă',
+  sayacNot: 'Numărătoarea apare doar în zilele dumneavoastră de post.',
   siradaki: 'Următorul post: {gun}. Fajr la {imsak}, primul memento la {saat}.',
   siradakiSade: 'Următorul post: {gun}. Fajr la {imsak}.',
   siradakiYok: 'Nu urmează nicio zi de post.',

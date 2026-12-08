@@ -28,6 +28,8 @@ export const oruc: Sozluk['oruc'] = {
   isaretBayram: 'ईद',
   bayramNotu: 'ईदच्या दिवशी रोजा ठेवला जात नाही; त्या दिवसांसाठी आठवण लावली जात नाही.',
   yalnizCuma: 'फक्त शुक्रवारी नफल रोजा मकरूह आहे; कजा आणि नवसाच्या रोजाला हरकत नाही.',
+  sayacBaslik: 'उलटगणती',
+  sayacNot: 'उलटगणती फक्त तुमच्या रोजाच्या दिवशी दिसते.',
   siradaki: 'पुढचा रोजा {gun}. फज्र {imsak}, पहिली आठवण {saat}.',
   siradakiSade: 'पुढचा रोजा {gun}. फज्र {imsak}.',
   siradakiYok: 'पुढील दिवसांत रोजाचा दिवस नाही.',

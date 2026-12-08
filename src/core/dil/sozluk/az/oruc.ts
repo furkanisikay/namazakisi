@@ -28,6 +28,8 @@ export const oruc: Sozluk['oruc'] = {
   isaretBayram: 'Bayram',
   bayramNotu: 'Bayram günlərində oruc tutulmur; bu günlərə xatırlatma qurulmur.',
   yalnizCuma: 'Yalnız cümə günü nafilə oruc tutmaq məkruhdur; qəza və nəzir orucu üçün problem yoxdur.',
+  sayacBaslik: 'Geri sayım',
+  sayacNot: 'Sayğaclar yalnız oruc günlərinizdə görünür.',
   siradaki: 'Növbəti oruc {gun}. Sübh {imsak}, ilk xatırlatma {saat}.',
   siradakiSade: 'Növbəti oruc {gun}. Sübh {imsak}.',
   siradakiYok: 'Qarşıdakı günlərdə oruc günü yoxdur.',

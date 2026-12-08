@@ -28,6 +28,8 @@ export const oruc: Sozluk['oruc'] = {
   isaretBayram: 'Eid',
   bayramNotu: 'Op de Eid-dagen wordt niet gevast; voor die dagen wordt geen herinnering ingesteld.',
   yalnizCuma: 'Alleen op vrijdag vrijwillig vasten is makruh; inhaalvasten (qada) en vasten uit een gelofte mogen wel.',
+  sayacBaslik: 'Aftelling',
+  sayacNot: 'De aftelling verschijnt alleen op uw vastendagen.',
   siradaki: 'Volgende vastendag: {gun}. Fajr {imsak}, eerste herinnering {saat}.',
   siradakiSade: 'Volgende vastendag: {gun}. Fajr {imsak}.',
   siradakiYok: 'Geen vastendagen in de komende tijd.',

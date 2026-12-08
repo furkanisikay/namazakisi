@@ -293,6 +293,9 @@ function ozellikTohumVerisi({ varyant = 'ozellik', tema = 'acik' } = {}) {
         gunler: { ramazan: true, haftaGunleri: [1, 4], tarihler: [gun(-3), gun(-9)].sort(), haric: [] },
         adimlar: [cumaAdimi(45, { herDk: 10 }), cumaAdimi(15, 'birkez')],
     });
+    // Geri sayim (#427): sahur sayaci acik, iftar kapali — iki durum yan yana gorunsun.
+    depo.sahur_sayac_ayarlari = JSON.stringify({ aktif: true });
+    depo.iftar_sayac_ayarlari = JSON.stringify({ aktif: false });
     // Kaza defteri "Her farzla bir kaza" anahtari acik gorunsun (borc magaza tohumunda).
     depo.kaza_oneri_ayarlari = JSON.stringify({ farzSonrasiOner: true });
 

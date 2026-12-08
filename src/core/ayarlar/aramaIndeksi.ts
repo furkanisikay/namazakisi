@@ -75,7 +75,7 @@ const TANIMLAR: KayitTanimi[] = [
   { id: 'sayfa-hesap-yontemi', sayfa: 'HesapYontemiAyarlari', grup: 'namazVakitleri' },
   { id: 'sayfa-seferilik', sayfa: 'SeferilikAyarlari', grup: 'namazVakitleri' },
   { id: 'sayfa-seri', sayfa: 'SeriHedefAyarlari', grup: 'namaz' },
-  { id: 'sayfa-ramazan', sayfa: 'RamazanAyarlari', grup: 'hatirlatmalar' },
+  { id: 'sayfa-ramazan', sayfa: 'OrucAyarlari', grup: 'hatirlatmalar' },
   { id: 'sayfa-nafile', sayfa: 'NafileAyarlari', grup: 'hatirlatmalar' },
   { id: 'sayfa-gorunum', sayfa: 'GorünumAyarlari', grup: 'ekranCihazlar' }, // dil-haric: kimlik (rota adı)
   // Dil sayfası yalnız seçicide birden çok dil varken (Ayarlar satırıyla aynı kapı).
@@ -109,8 +109,8 @@ const TANIMLAR: KayitTanimi[] = [
   { id: 'gunSonuBildirimi', sayfa: 'GunSonuAyarlari', grup: 'hatirlatmalar', capa: 'gunSonuBildirimi' },
   { id: 'tamGunEsigi', sayfa: 'SeriHedefAyarlari', grup: 'seriHedefi', capa: 'tamGunEsigi' },
   { id: 'ozelGunModu', sayfa: 'OzelGunAyarlari', grup: 'hatirlatmalar', capa: 'ozelGunModu' },
-  { id: 'iftarSayaci', sayfa: 'RamazanAyarlari', grup: 'ramazan', capa: 'iftarSayaci' },
-  { id: 'sahurSayaci', sayfa: 'RamazanAyarlari', grup: 'ramazan', capa: 'sahurSayaci' },
+  { id: 'iftarSayaci', sayfa: 'OrucAyarlari', grup: 'ramazan', capa: 'iftarSayaci' },
+  { id: 'sahurSayaci', sayfa: 'OrucAyarlari', grup: 'ramazan', capa: 'sahurSayaci' },
   { id: 'takvimSenkron', sayfa: 'TakvimAyarlari', grup: 'namazVakitleri', capa: 'takvimSenkron' },
   { id: 'muhafizAnaSwitch', sayfa: 'Hatirlatmalar', grup: 'hatirlatmalar', capa: 'muhafizAnaSwitch' },
   { id: 'muhafizYogunluk', sayfa: 'Hatirlatmalar', grup: 'hatirlatmalar', capa: 'muhafizYogunluk' },

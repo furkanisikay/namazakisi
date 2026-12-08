@@ -28,6 +28,8 @@ export const oruc: Sozluk['oruc'] = {
   isaretBayram: 'Iida',
   bayramNotu: "Guyyoota Iidaa soomanni hin soomamu; guyyoota kanaaf yaadachiisni hin qophaa'u.",
   yalnizCuma: 'Jimaata qofa soomana dabalataa soomuun jibbamaa dha; soomana qadaa fi nazrii rakkoo hin qabu.',
+  sayacBaslik: 'Lakkoofsa duubaa',
+  sayacNot: 'Lakkoofsi duubaa guyyoota soomana keessanii qofa irratti mul’ata.',
   siradaki: 'Soomana itti aanu: {gun}. Subhii {imsak}, yaadachiisa jalqabaa {saat}.',
   siradakiSade: 'Soomana itti aanu: {gun}. Subhii {imsak}.',
   siradakiYok: 'Guyyoota dhufan keessa guyyaan soomanaa hin jiru.',

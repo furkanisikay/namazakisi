@@ -28,6 +28,8 @@ export const oruc: Sozluk['oruc'] = {
   isaretBayram: 'Idi',
   bayramNotu: 'Hairuhusiwi kufunga siku za Idi; hakuna kikumbusho kinachowekwa siku hizo.',
   yalnizCuma: 'Kufunga funga ya nafila siku ya Ijumaa peke yake ni makruhu; funga ya Qadha na ya nadhiri ni sawa.',
+  sayacBaslik: 'Muda uliobaki',
+  sayacNot: 'Muda uliobaki huonekana katika siku zako za funga pekee.',
   siradaki: 'Funga ijayo: {gun}. Alfajiri {imsak}, kikumbusho cha kwanza {saat}.',
   siradakiSade: 'Funga ijayo: {gun}. Alfajiri {imsak}.',
   siradakiYok: 'Hakuna siku ya funga katika siku zijazo.',

@@ -44,13 +44,12 @@ import {
     vakitGirinceOzeti,
     yatisOzeti,
 } from '../../../core/hatirlatma/hatirlatmaOzetleri';
-import { nafileOzeti, ramazanOzeti } from '../../../core/ayarlar/ozetler';
+import { nafileOzeti } from '../../../core/ayarlar/ozetler';
 import { useBildirimButcesi } from '../../hooks/useBildirimButcesi';
 import { useButceRehberi } from '../../hooks/useButceRehberi';
 import { useMuhafizPlanlama } from '../../hooks/useMuhafizPlanlama';
 import { useMuhafizDuzeyi } from '../../hooks/useMuhafizDuzeyi';
 import { useGenelRiza } from '../../hooks/useGenelRiza';
-import { useRamazanSayaclari } from '../../hooks/useRamazanSayaclari';
 import { useCihazDurumu } from '../../hooks/useCihazDurumu';
 import { durumNotu } from '../../../core/cihaz/durumNotlari';
 import { muhafizMatrisiniCoz } from '../../../core/muhafiz/motorAdaptoru';
@@ -156,7 +155,6 @@ const HatirlatmalarIcerik: React.FC = () => {
     const oruc = useAppSelector((s) => s.oruc.ayarlar);
     const seriAyarlari = useAppSelector((s) => s.seri.ayarlar);
     const ozelGun = useAppSelector((s) => s.seri.ozelGunAyarlari);
-    const ramazan = useRamazanSayaclari();
 
     // `vakitBildirim` ve `takvimCakisma` açılışta YÜKLENMEZ (AGENTS.md hidrasyon kuralı):
     // initialState (hepsi kapalı) gerçek veri sanılmasın. İkisi de salt okuma.
@@ -275,13 +273,6 @@ const HatirlatmalarIcerik: React.FC = () => {
         planlamayiKuyrugaAl();
     };
 
-    const ramazanAcik = ramazan.iftar || ramazan.sahur;
-    const ramazanDegistir = (v: boolean) => {
-        void butonTiklandiFeedback();
-        void ramazan.iftarDegistir(v);
-        void ramazan.sahurDegistir(v);
-    };
-
     const gunSonuDegistir = (v: boolean) => {
         void butonTiklandiFeedback();
         dispatch(seriAyarlariniGuncelle({ ayarlar: { gunSonuBildirimAktif: v } }));
@@ -392,15 +383,6 @@ const HatirlatmalarIcerik: React.FC = () => {
                             ozet={nafileOzeti(nafileAcik)}
                             onPress={() => git('NafileAyarlari')}
                             testID="satir-nafile"
-                        />
-                        <AnahtarSatiri
-                            ikon="moon"
-                            baslik={ms.ramazan}
-                            ozet={ramazanOzeti(ramazan.iftar, ramazan.sahur)}
-                            deger={ramazanAcik}
-                            onDegistir={ramazanDegistir}
-                            onPress={() => git('RamazanAyarlari')}
-                            testID="satir-ramazan"
                         />
                         <AnahtarSatiri
                             ikon="cloud-moon"

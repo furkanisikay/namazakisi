@@ -28,6 +28,8 @@ export const oruc: Sozluk['oruc'] = {
   isaretBayram: 'Bajrami',
   bayramNotu: 'Në ditët e Bajramit nuk agjërohet; për to nuk vendoset kujtesë.',
   yalnizCuma: 'Agjërimi nafile vetëm të xhumanë është mekruh; për agjërimin kaza dhe atë të zotuar nuk ka problem.',
+  sayacBaslik: 'Numërimi mbrapsht',
+  sayacNot: 'Numërimi shfaqet vetëm në ditët tuaja të agjërimit.',
   siradaki: 'Agjërimi i radhës: {gun}. Sabahu {imsak}, kujtesa e parë {saat}.',
   siradakiSade: 'Agjërimi i radhës: {gun}. Sabahu {imsak}.',
   siradakiYok: 'Nuk ka ditë agjërimi në ditët në vijim.',

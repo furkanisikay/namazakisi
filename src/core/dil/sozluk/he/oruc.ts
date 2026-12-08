@@ -28,6 +28,8 @@ export const oruc: Sozluk['oruc'] = {
   isaretBayram: 'חג',
   bayramNotu: 'בימי החג לא צמים; לא נקבעות להם תזכורות.',
   yalnizCuma: 'צום רשות ביום שישי בלבד אינו רצוי; צום השלמה וצום נדר מותרים.',
+  sayacBaslik: 'ספירה לאחור',
+  sayacNot: 'הספירה לאחור מופיעה רק בימי הצום שלכם.',
   siradaki: "הצום הבא: {gun}. פג'ר {imsak}, תזכורת ראשונה {saat}.",
   siradakiSade: "הצום הבא: {gun}. פג'ר {imsak}.",
   siradakiYok: 'אין ימי צום בימים הקרובים.',

@@ -28,6 +28,8 @@ export const oruc: Sozluk['oruc'] = {
   isaretBayram: 'Fest',
   bayramNotu: 'An den Festtagen wird nicht gefastet; für diese Tage wird keine Erinnerung gesetzt.',
   yalnizCuma: 'Ein freiwilliges Fasten allein am Freitag ist unerwünscht; Nachhol- und Gelübdefasten sind erlaubt.',
+  sayacBaslik: 'Countdown',
+  sayacNot: 'Die Countdowns erscheinen nur an Ihren Fastentagen.',
   siradaki: 'Nächstes Fasten {gun}. Fajr {imsak}, erste Erinnerung {saat}.',
   siradakiSade: 'Nächstes Fasten {gun}. Fajr {imsak}.',
   siradakiYok: 'In nächster Zeit kein Fastentag.',

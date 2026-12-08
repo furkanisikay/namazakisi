@@ -28,6 +28,8 @@ export const oruc: Sozluk['oruc'] = {
   isaretBayram: '이드',
   bayramNotu: '이드에는 단식하지 않으므로 이날에는 알림을 설정하지 않습니다.',
   yalnizCuma: '금요일 하루만 임의 단식을 하는 것은 삼가는 것이 좋습니다(마크루흐). 보충 단식과 서원 단식은 괜찮습니다.',
+  sayacBaslik: '카운트다운',
+  sayacNot: '카운트다운은 단식하는 날에만 표시됩니다.',
   siradaki: '다음 단식: {gun}. 새벽 예배 {imsak}, 첫 알림 {saat}.',
   siradakiSade: '다음 단식: {gun}. 새벽 예배 {imsak}.',
   siradakiYok: '앞으로 단식하는 날이 없습니다.',

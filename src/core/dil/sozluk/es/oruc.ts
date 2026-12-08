@@ -32,6 +32,8 @@ export const oruc: Sozluk['oruc'] = {
   isaretBayram: 'Eid',
   bayramNotu: 'En los días de Eid no se ayuna; esos días no se programa ningún recordatorio.',
   yalnizCuma: 'Ayunar de forma voluntaria solo el viernes es desaconsejable (makruh); el ayuno de qada o de voto no tiene problema.',
+  sayacBaslik: 'Cuenta atrás',
+  sayacNot: 'La cuenta atrás solo aparece en sus días de ayuno.',
   siradaki: 'Próximo ayuno: {gun}. Fajr {imsak}, primer recordatorio {saat}.',
   siradakiSade: 'Próximo ayuno: {gun}. Fajr {imsak}.',
   siradakiYok: 'No hay días de ayuno próximos.',

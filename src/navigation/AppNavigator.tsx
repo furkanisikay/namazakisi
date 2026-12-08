@@ -47,7 +47,6 @@ import {
   HakkindaSayfasi,
   KonumAyarlariSayfasi,
   KibleSayfasi,
-  RamazanAyarlariSayfasi,
   NafileAyarlariSayfasi,
   NowBarAyarlariSayfasi,
   NamazdaSessizSayfasi,
@@ -173,7 +172,6 @@ const AYARLAR_EKRAN_TANIMLARI: Record<
   SeriHedefAyarlari: { component: SeriHedefAyarlariSayfasi, baslik: (e) => e.SeriHedefAyarlari },
   MuhafizAyarlari: { component: MuhafizAyarlariSayfasi, baslik: (e) => e.MuhafizAyarlari },
   Hakkinda: { component: HakkindaSayfasi, baslik: (e) => e.Hakkinda },
-  RamazanAyarlari: { component: RamazanAyarlariSayfasi, baslik: (e) => e.RamazanAyarlari },
   NafileAyarlari: { component: NafileAyarlariSayfasi, baslik: (e) => e.NafileAyarlari },
   // iOS (#295): ayni secim canli etkinlik (Dinamik Ada / kilit ekrani) olarak calisir.
   NowBarAyarlari: {

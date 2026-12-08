@@ -28,6 +28,8 @@ export const oruc: Sozluk['oruc'] = {
   isaretBayram: 'ኢድ',
   bayramNotu: 'በኢድ ቀናት መጾም አይፈቀድም፤ ለእነዚህ ቀናት አስታዋሽ አይዘጋጅም።',
   yalnizCuma: 'ዓርብን ብቻ ለይቶ የፈቃደኝነት ጾም መጾም የተጠላ ነው፤ ለቀዷእ እና ለነዝር ጾም ችግር የለውም።',
+  sayacBaslik: 'ቆጠራ',
+  sayacNot: 'ቆጠራው የሚታየው በጾም ቀናትዎ ብቻ ነው።',
   siradaki: 'ቀጣዩ ጾም፦ {gun}። ፈጅር {imsak}፣ የመጀመሪያው አስታዋሽ {saat}።',
   siradakiSade: 'ቀጣዩ ጾም፦ {gun}። ፈጅር {imsak}።',
   siradakiYok: 'በሚቀጥሉት ቀናት የጾም ቀን የለም።',

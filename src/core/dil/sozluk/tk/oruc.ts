@@ -28,6 +28,8 @@ export const oruc: Sozluk['oruc'] = {
   isaretBayram: 'Baýram',
   bayramNotu: 'Baýram günleri oraza tutulmaýar; bu günlere ýatlatma goýulmaýar.',
   yalnizCuma: 'Diňe anna güni nafile oraza tutmak mekruhdyr; kaza we nezir orazasy üçin kadaly.',
+  sayacBaslik: 'Yzyna sanaw',
+  sayacNot: 'Sanawlar diňe oraza günleriňizde görünýär.',
   siradaki: 'Indiki oraza: {gun}. Ertir {imsak}, ilkinji ýatlatma {saat}.',
   siradakiSade: 'Indiki oraza: {gun}. Ertir {imsak}.',
   siradakiYok: 'Golaýdaky günlerde oraza güni ýok.',

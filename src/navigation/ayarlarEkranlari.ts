@@ -39,7 +39,6 @@ export const AYARLAR_EKRANLARI = [
   'SeriHedefAyarlari',
   'MuhafizAyarlari',
   'Hakkinda',
-  'RamazanAyarlari',
   'NafileAyarlari',
   'NowBarAyarlari',
   'CamideyimAyarlari',

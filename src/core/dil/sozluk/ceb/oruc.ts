@@ -28,6 +28,8 @@ export const oruc: Sozluk['oruc'] = {
   isaretBayram: 'Eid',
   bayramNotu: 'Dili tugot ang pagpuasa sa mga adlaw sa Eid; walay pahinumdom alang niini.',
   yalnizCuma: 'Makruh ang dugang nga pagpuasa sa Biyernes lamang; walay problema sa qada ug panaad nga puasa.',
+  sayacBaslik: 'Countdown',
+  sayacNot: 'Ang countdown makita lamang sa inyong mga adlaw sa pagpuasa.',
   siradaki: 'Sunod nga puasa: {gun}. Fajr {imsak}, unang pahinumdom {saat}.',
   siradakiSade: 'Sunod nga puasa: {gun}. Fajr {imsak}.',
   siradakiYok: 'Walay adlaw sa pagpuasa sa umaabot nga mga adlaw.',

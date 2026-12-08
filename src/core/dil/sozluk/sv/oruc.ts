@@ -28,6 +28,8 @@ export const oruc: Sozluk['oruc'] = {
   isaretBayram: 'Eid',
   bayramNotu: 'Man fastar inte på eid; inga påminnelser ställs in för de dagarna.',
   yalnizCuma: 'Att fasta frivilligt enbart på fredag är makruh; qada-fasta och löftesfasta går bra.',
+  sayacBaslik: 'Nedräkning',
+  sayacNot: 'Nedräkningen visas bara på dina fastedagar.',
   siradaki: 'Nästa fasta: {gun}. Fajr {imsak}, första påminnelsen {saat}.',
   siradakiSade: 'Nästa fasta: {gun}. Fajr {imsak}.',
   siradakiYok: 'Inga fastedagar de närmaste dagarna.',

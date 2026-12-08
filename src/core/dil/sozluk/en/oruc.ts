@@ -28,6 +28,8 @@ export const oruc: Sozluk['oruc'] = {
   isaretBayram: 'Eid',
   bayramNotu: 'Fasting is not allowed on Eid days; no reminder is set for them.',
   yalnizCuma: 'A voluntary fast on Friday alone is disliked; makeup and vowed fasts are fine.',
+  sayacBaslik: 'Countdown',
+  sayacNot: 'Countdowns appear only on your fasting days.',
   siradaki: 'Next fast {gun}. Fajr {imsak}, first reminder {saat}.',
   siradakiSade: 'Next fast {gun}. Fajr {imsak}.',
   siradakiYok: 'No fasting days coming up.',

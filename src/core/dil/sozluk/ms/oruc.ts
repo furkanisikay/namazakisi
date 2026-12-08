@@ -28,6 +28,8 @@ export const oruc: Sozluk['oruc'] = {
   isaretBayram: 'Hari Raya',
   bayramNotu: 'Berpuasa tidak dibenarkan pada Hari Raya; peringatan tidak ditetapkan untuk hari itu.',
   yalnizCuma: 'Puasa sunat pada hari Jumaat sahaja adalah makruh; puasa qada dan nazar tidak mengapa.',
+  sayacBaslik: 'Kiraan detik',
+  sayacNot: 'Kiraan detik hanya dipaparkan pada hari puasa anda.',
   siradaki: 'Puasa seterusnya {gun}. Subuh {imsak}, peringatan pertama {saat}.',
   siradakiSade: 'Puasa seterusnya {gun}. Subuh {imsak}.',
   siradakiYok: 'Tiada hari puasa dalam masa terdekat.',

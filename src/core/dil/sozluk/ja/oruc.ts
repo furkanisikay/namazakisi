@@ -28,6 +28,8 @@ export const oruc: Sozluk['oruc'] = {
   isaretBayram: 'イード',
   bayramNotu: 'イードの日は断食をしません。この日にはリマインダーを設定しません。',
   yalnizCuma: '金曜日だけの任意の断食は好ましくありません。やり直しや誓願の断食は問題ありません。',
+  sayacBaslik: 'カウントダウン',
+  sayacNot: 'カウントダウンは断食の日にだけ表示されます。',
   siradaki: '次の断食：{gun}。ファジュル{imsak}、最初のリマインダー{saat}。',
   siradakiSade: '次の断食：{gun}。ファジュル{imsak}。',
   siradakiYok: 'この先、断食の日はありません。',

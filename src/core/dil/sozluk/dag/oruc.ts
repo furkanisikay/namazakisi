@@ -28,6 +28,8 @@ export const oruc: Sozluk['oruc'] = {
   isaretBayram: 'Chuɣu',
   bayramNotu: 'Bɛ bi lɔri nolɔri Chuɣu dabsa ni; teebu kani dabsa maa ni.',
   yalnizCuma: 'Naafila nolɔri Alizumma kɔŋko bi viɛla; labi lɔbu nolɔri mini alikauli nolɔri ka taɣiri.',
+  sayacBaslik: 'Saha kalibu',
+  sayacNot: 'Saha kalibu nyɛla din yɛn wuhiri yi nolɔri dabsa ni ka.',
   siradaki: 'Nolɔri din doli: {gun}. Subaahi {imsak}, teebu din daŋ {saat}.',
   siradakiSade: 'Nolɔri din doli: {gun}. Subaahi {imsak}.',
   siradakiYok: 'Nolɔri dabsili kani dabsa din doli ni.',

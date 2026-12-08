@@ -28,6 +28,8 @@ export const oruc: Sozluk['oruc'] = {
   isaretBayram: 'Eid',
   bayramNotu: 'Di mapakay i puwasa sa manga gay nu Eid; da patadem para kanu manga gay anan.',
   yalnizCuma: "Makruh i sunnat a puwasa sa Jum'at bu; da problema sa qada endu nazar a puwasa.",
+  sayacBaslik: 'Countdown',
+  sayacNot: 'Su countdown na mailay bu sa manga gay a puwasa nu.',
   siradaki: 'Sunud a puwasa: {gun}. Subuh {imsak}, paganay a patadem {saat}.',
   siradakiSade: 'Sunud a puwasa: {gun}. Subuh {imsak}.',
   siradakiYok: 'Da gay a puwasa sa makawma a manga gay.',

@@ -7,7 +7,7 @@
  */
 import * as React from 'react';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Text, TouchableOpacity, View } from 'react-native';
+import { Platform, Text, TouchableOpacity, View } from 'react-native';
 import FontAwesome5 from '@expo/vector-icons/FontAwesome5';
 import { useNavigation } from '@react-navigation/native';
 import { Coordinates } from 'adhan';
@@ -45,6 +45,9 @@ import { ISOTarihiDateNesnesiNeCevir, tarihiISOFormatinaCevir } from '../../../c
 import { bicim, metin, sayili } from '../../../core/dil/aktifDil';
 import { useMetin } from '../../hooks/useMetin';
 import { OrucTakvimi } from './OrucTakvimi';
+import { AyarCapasi } from '../ayar/AyarCapasi';
+import type { CapaId } from '../../../core/ayarlar/capalar';
+import { useRamazanSayaclari } from '../../hooks/useRamazanSayaclari';
 
 export const ORUC_YAZMA_GECIKMESI_MS = 1200;
 
@@ -73,6 +76,8 @@ export const OrucBolumu: React.FC = () => {
     const renkler = useRenkler();
     const sozluk = useMetin();
     const m = sozluk.oruc;
+    const mr = sozluk.muhafizAyar.ramazan;
+    const sayaclar = useRamazanSayaclari();
     const mh = sozluk.hatirlatma;
     const dispatch = useAppDispatch();
     const kayitli = useAppSelector((s) => s.oruc.ayarlar);
@@ -257,55 +262,8 @@ export const OrucBolumu: React.FC = () => {
 
     return (
         <View className="mb-6">
-            {/* ── Sahura kaldır ── */}
-            <View className="overflow-hidden shadow-sm" style={kartStili}>
-                <View className="flex-row items-center p-4">
-                    <View
-                        className="w-10 h-10 rounded-full items-center justify-center mr-3"
-                        style={{ backgroundColor: `${renkler.birincil}20` }}
-                    >
-                        <FontAwesome5 name="cloud-moon" size={17} color={renkler.birincil} solid />
-                    </View>
-                    <View className="flex-1">
-                        <Text className="text-base font-semibold" style={{ color: renkler.metin }}>
-                            {m.sahurAnahtari}
-                        </Text>
-                        <Text testID="oruc-siradaki" className="text-xs mt-0.5" style={{ color: renkler.metinIkincil }}>
-                            {ayarlar.aktif ? siradakiCumle : m.sahurAlt}
-                        </Text>
-                    </View>
-                    <Anahtar
-                        value={ayarlar.aktif}
-                        onValueChange={(v) => {
-                            guncelle({ ...ayarlar, aktif: v }, true);
-                        }}
-                        trackColor={{ false: renkler.sinir, true: `${renkler.birincil}60` }}
-                        thumbColor={ayarlar.aktif ? renkler.birincil : '#f4f3f4'}
-                        accessibilityLabel={m.sahurAnahtari}
-                    />
-                </View>
-
-                {ayarlar.aktif && (
-                    <View className="px-4 pb-4 pt-3 border-t" style={{ borderTopColor: `${renkler.sinir}50` }}>
-                        <HatirlatmaModulu<OrucAyarlari>
-                            tanim={tanim}
-                            deger={ayarlar}
-                            islemler={ORUC_ISLEMLERI}
-                            yaz={modulYaz}
-                            ttsDestekli={ttsDestekli}
-                            sesliOnayiVar={genelRiza.sesli}
-                            alarmOnayiVar={genelRiza.alarm}
-                            sesliOnayMetinleri={{ altBaslik: m.sesliAltBaslik, kapatmaNotu: mh.adim.sesliKapatmaNotu }}
-                            silinebilirMi={(a) => a.adimlar.length > 1}
-                            onDetayKapandi={hemenYaz}
-                            stil="gomulu"
-                        />
-                    </View>
-                )}
-            </View>
-
             {/* ── Oruç günleri ── */}
-            <Text className="text-xs font-bold tracking-wider mt-6 mb-3" style={{ color: renkler.metinIkincil }}>
+            <Text className="text-xs font-bold tracking-wider mb-3" style={{ color: renkler.metinIkincil }}>
                 {m.gunlerBaslik}
             </Text>
             <View className="overflow-hidden shadow-sm" style={kartStili}>
@@ -387,8 +345,128 @@ export const OrucBolumu: React.FC = () => {
                 </View>
             </View>
 
+            {/* ── Sahura kaldır ── */}
+            <View className="overflow-hidden shadow-sm mt-6" style={kartStili}>
+                <View className="flex-row items-center p-4">
+                    <View
+                        className="w-10 h-10 rounded-full items-center justify-center mr-3"
+                        style={{ backgroundColor: `${renkler.birincil}20` }}
+                    >
+                        <FontAwesome5 name="cloud-moon" size={17} color={renkler.birincil} solid />
+                    </View>
+                    <View className="flex-1">
+                        <Text className="text-base font-semibold" style={{ color: renkler.metin }}>
+                            {m.sahurAnahtari}
+                        </Text>
+                        <Text testID="oruc-siradaki" className="text-xs mt-0.5" style={{ color: renkler.metinIkincil }}>
+                            {ayarlar.aktif ? siradakiCumle : m.sahurAlt}
+                        </Text>
+                    </View>
+                    <Anahtar
+                        value={ayarlar.aktif}
+                        onValueChange={(v) => {
+                            guncelle({ ...ayarlar, aktif: v }, true);
+                        }}
+                        trackColor={{ false: renkler.sinir, true: `${renkler.birincil}60` }}
+                        thumbColor={ayarlar.aktif ? renkler.birincil : '#f4f3f4'}
+                        accessibilityLabel={m.sahurAnahtari}
+                    />
+                </View>
+
+                {ayarlar.aktif && (
+                    <View className="px-4 pb-4 pt-3 border-t" style={{ borderTopColor: `${renkler.sinir}50` }}>
+                        <HatirlatmaModulu<OrucAyarlari>
+                            tanim={tanim}
+                            deger={ayarlar}
+                            islemler={ORUC_ISLEMLERI}
+                            yaz={modulYaz}
+                            ttsDestekli={ttsDestekli}
+                            sesliOnayiVar={genelRiza.sesli}
+                            alarmOnayiVar={genelRiza.alarm}
+                            sesliOnayMetinleri={{ altBaslik: m.sesliAltBaslik, kapatmaNotu: mh.adim.sesliKapatmaNotu }}
+                            silinebilirMi={(a) => a.adimlar.length > 1}
+                            onDetayKapandi={hemenYaz}
+                            stil="gomulu"
+                        />
+                    </View>
+                )}
+            </View>
+
+            {/* ── Geri sayım (yalnız Android bildirimi; oruç günlerine bağlı, #427) ── */}
+            {Platform.OS === 'android' && (
+                <>
+                    <Text className="text-xs font-bold tracking-wider mt-6 mb-3" style={{ color: renkler.metinIkincil }}>
+                        {m.sayacBaslik}
+                    </Text>
+                    <View className="overflow-hidden shadow-sm" style={kartStili}>
+                        <SayacSatiri
+                            capa="iftarSayaci"
+                            ikon="hourglass-half"
+                            baslik={mr.iftarSayaci}
+                            aciklama={mr.iftarAciklama}
+                            deger={sayaclar.iftar}
+                            onDegistir={sayaclar.iftarDegistir}
+                            testID="oruc-sayac-iftar"
+                        />
+                        <View className="border-t" style={{ borderTopColor: `${renkler.sinir}50` }} />
+                        <SayacSatiri
+                            capa="sahurSayaci"
+                            ikon="hourglass-end"
+                            baslik={mr.sahurSayaci}
+                            aciklama={mr.sahurAciklama}
+                            deger={sayaclar.sahur}
+                            onDegistir={sayaclar.sahurDegistir}
+                            testID="oruc-sayac-sahur"
+                        />
+                    </View>
+                    <View className="mt-3 px-1">
+                        <BilgiSatiri metin={m.sayacNot} testID="oruc-sayac-not" />
+                    </View>
+                </>
+            )}
+
             {rehber.ogeler}
         </View>
+    );
+};
+
+const SayacSatiri: React.FC<{
+    capa: CapaId;
+    ikon: string;
+    baslik: string;
+    aciklama: string;
+    deger: boolean;
+    onDegistir: (v: boolean) => void;
+    testID: string;
+}> = ({ capa, ikon, baslik, aciklama, deger, onDegistir, testID }) => {
+    const renkler = useRenkler();
+    return (
+        <AyarCapasi id={capa}>
+            <View className="flex-row items-center p-4">
+                <View
+                    className="w-10 h-10 rounded-full items-center justify-center mr-3"
+                    style={{ backgroundColor: `${renkler.birincil}20` }}
+                >
+                    <FontAwesome5 name={ikon} size={17} color={renkler.birincil} solid />
+                </View>
+                <View className="flex-1">
+                    <Text className="text-base font-semibold" style={{ color: renkler.metin }}>
+                        {baslik}
+                    </Text>
+                    <Text className="text-xs mt-0.5" style={{ color: renkler.metinIkincil }}>
+                        {aciklama}
+                    </Text>
+                </View>
+                <Anahtar
+                    testID={testID}
+                    value={deger}
+                    onValueChange={onDegistir}
+                    trackColor={{ false: renkler.sinir, true: `${renkler.birincil}60` }}
+                    thumbColor={deger ? renkler.birincil : '#f4f3f4'}
+                    accessibilityLabel={baslik}
+                />
+            </View>
+        </AyarCapasi>
     );
 };
 

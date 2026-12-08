@@ -28,6 +28,8 @@ export const oruc: Sozluk['oruc'] = {
   isaretBayram: 'Qiid',
   bayramNotu: 'Qiid ayyaamil soom mayan; tama ayyaamah kassisiyya ma haanna.',
   yalnizCuma: 'Gumqata ayro inkittoy sunnat soom karaaha le; qadaa kee nadri soom meqe.',
+  sayacBaslik: 'Sahuur loowiyya',
+  sayacNot: 'Loowiyya soom ayyaamak teetik yubulluk.',
   siradaki: 'Yamaate soom: {gun}. Subci {imsak}, naharsi kassisiyya {saat}.',
   siradakiSade: 'Yamaate soom: {gun}. Subci {imsak}.',
   siradakiYok: 'Yamaate ayyaamil soom ayro mali.',

@@ -34,6 +34,8 @@ export const oruc = {
   isaretBayram: 'Bayram',
   bayramNotu: 'Bayram günlerinde oruç tutulmaz; bu günlere hatırlatma kurulmaz.',
   yalnizCuma: 'Yalnız cuma günü nafile oruç mekruhtur; kaza ve adak için sorun yok.',
+  sayacBaslik: 'Geri sayım',
+  sayacNot: 'Sayaçlar yalnız oruç günlerinizde görünür.',
   siradaki: 'Sıradaki oruç {gun}. İmsak {imsak}, ilk hatırlatma {saat}.',
   siradakiSade: 'Sıradaki oruç {gun}. İmsak {imsak}.',
   siradakiYok: 'Önümüzdeki günlerde oruç günü yok.',

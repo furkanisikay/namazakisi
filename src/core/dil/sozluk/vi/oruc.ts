@@ -28,6 +28,8 @@ export const oruc: Sozluk['oruc'] = {
   isaretBayram: 'Eid',
   bayramNotu: 'Không được nhịn chay vào ngày Eid; những ngày này không có lời nhắc.',
   yalnizCuma: 'Chỉ nhịn chay tự nguyện riêng vào thứ Sáu là điều không nên (makruh); nhịn bù và nhịn chay theo lời nguyện thì được.',
+  sayacBaslik: 'Đếm ngược',
+  sayacNot: 'Đồng hồ đếm ngược chỉ hiện vào ngày nhịn chay của bạn.',
   siradaki: 'Lần nhịn chay tới: {gun}. Fajr {imsak}, lời nhắc đầu tiên {saat}.',
   siradakiSade: 'Lần nhịn chay tới: {gun}. Fajr {imsak}.',
   siradakiYok: 'Những ngày tới không có ngày nhịn chay.',

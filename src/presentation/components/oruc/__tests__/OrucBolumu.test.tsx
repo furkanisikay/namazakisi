@@ -4,12 +4,14 @@
  */
 import React from 'react';
 import { fireEvent, render } from '@testing-library/react-native';
+import { Platform } from 'react-native';
 import { useAppDispatch, useAppSelector } from '../../../store/hooks';
 import { useRenkler } from '../../../../core/theme';
 import { orucAyariniGuncelle } from '../../../store/orucSlice';
 import { orucAyarlariniNormalize, type OrucAyarlari } from '../../../../core/oruc/orucAyarlari';
 import { bugunuAl, gunEkle } from '../../../../core/utils/TarihYardimcisi';
 import { OrucBolumu } from '../OrucBolumu';
+import { VurguSaglayici } from '../../ayar/VurguSaglayici';
 
 jest.mock('../../../store/hooks');
 jest.mock('../../../../core/theme', () => ({ useRenkler: jest.fn() }));
@@ -25,7 +27,7 @@ jest.mock('../../../hooks/useBildirimButcesi', () => {
     return { ...gercek, useBildirimButcesi: () => gercek.butceNesnesiOlustur('android', null, null) };
 });
 jest.mock('../../../hooks/useDonanimGeriTusu', () => ({ useDonanimGeriTusu: jest.fn() }));
-jest.mock('@react-navigation/native', () => ({ useNavigation: () => ({ navigate: jest.fn() }) }));
+jest.mock('@react-navigation/native', () => ({ useNavigation: () => ({ navigate: jest.fn() }), useFocusEffect: jest.fn() }));
 jest.mock('@expo/vector-icons/FontAwesome5', () => {
     const { Text } = require('react-native');
     return (props: { name: string }) => <Text>{props.name}</Text>;
@@ -43,6 +45,12 @@ jest.mock('../../../../../modules/expo-countdown-notification/src', () => ({
 }));
 jest.mock('../../../../domain/services/OnizlemeSesServisi', () => ({
     OnizlemeSesServisi: { bildirimSesiniCal: jest.fn(), bitisiniBekle: jest.fn(), temizle: jest.fn() },
+}));
+
+const mockIftar = jest.fn();
+const mockSahur = jest.fn();
+jest.mock('../../../hooks/useRamazanSayaclari', () => ({
+    useRamazanSayaclari: () => ({ iftar: false, sahur: true, iftarDegistir: mockIftar, sahurDegistir: mockSahur }),
 }));
 
 const RENKLER = {
@@ -64,7 +72,11 @@ const kur = (ayarlar: OrucAyarlari) => {
         sec({ oruc: { ayarlar }, konum: { koordinatlar: { lat: 41.0082, lng: 28.9784 } } })
     );
     (useRenkler as jest.Mock).mockReturnValue(RENKLER);
-    return render(<OrucBolumu />);
+    return render(
+        <VurguSaglayici>
+            <OrucBolumu />
+        </VurguSaglayici>
+    );
 };
 
 const KAPALI = orucAyarlariniNormalize({ aktif: false });
@@ -106,5 +118,19 @@ describe('OrucBolumu', () => {
         if (dun) expect(dun.props.accessibilityState.disabled).toBe(true);
         e.unmount();
         expect(guncelleMock.mock.calls[0][0].gunler.tarihler).toContain(yarin);
+    });
+
+    it('Android: iftar/sahur geri sayımı bu sayfada, oruç günlerine bağlı olduğunu söyler', () => {
+        jest.replaceProperty(Platform, 'OS', 'android');
+        const e = kur(KAPALI);
+        expect(e.getByTestId('oruc-sayac-not').props.children).toBe('Sayaçlar yalnız oruç günlerinizde görünür.');
+        fireEvent(e.getByTestId('oruc-sayac-iftar'), 'valueChange', true);
+        expect(mockIftar).toHaveBeenCalledWith(true);
+    });
+
+    it('iPhone: geri sayım bölümü yok (sayaç Android bildirimidir)', () => {
+        jest.replaceProperty(Platform, 'OS', 'ios');
+        const e = kur(KAPALI);
+        expect(e.queryByTestId('oruc-sayac-iftar')).toBeNull();
     });
 });

@@ -33,6 +33,8 @@ export const oruc: Sozluk['oruc'] = {
   isaretBayram: 'Bajram',
   bayramNotu: 'W dni Bajramu się nie pości; na te dni przypomnienie nie jest ustawiane.',
   yalnizCuma: 'Dobrowolny post wyłącznie w piątek jest niezalecany; post zaległy i ślubowany są w porządku.',
+  sayacBaslik: 'Odliczanie',
+  sayacNot: 'Odliczanie pojawia się tylko w Twoje dni postu.',
   siradaki: 'Następny post: {gun}. Fadżr {imsak}, pierwsze przypomnienie {saat}.',
   siradakiSade: 'Następny post: {gun}. Fadżr {imsak}.',
   siradakiYok: 'W najbliższych dniach nie ma dni postu.',

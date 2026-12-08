@@ -28,6 +28,8 @@ export const oruc: Sozluk['oruc'] = {
   isaretBayram: '节日',
   bayramNotu: '开斋节和宰牲节禁止斋戒，这些日子不设提醒。',
   yalnizCuma: '只在主麻日（星期五）单独封副功斋属可憎；还补斋和许愿斋不受影响。',
+  sayacBaslik: '倒计时',
+  sayacNot: '倒计时仅在您的斋戒日显示。',
   siradaki: '下一次斋戒: {gun}。晨礼{imsak}，首次提醒{saat}。',
   siradakiSade: '下一次斋戒: {gun}。晨礼{imsak}。',
   siradakiYok: '近期没有斋戒日。',

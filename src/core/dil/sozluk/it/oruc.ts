@@ -32,6 +32,8 @@ export const oruc: Sozluk['oruc'] = {
   isaretBayram: 'Eid',
   bayramNotu: 'Nei giorni di Eid non si digiuna; per questi giorni non viene impostato alcun promemoria.',
   yalnizCuma: 'Il digiuno volontario del solo venerdì è makruh; il digiuno di recupero e quello votivo vanno bene.',
+  sayacBaslik: 'Conto alla rovescia',
+  sayacNot: 'Il conto alla rovescia compare solo nei suoi giorni di digiuno.',
   siradaki: 'Prossimo digiuno: {gun}. Fajr alle {imsak}, primo promemoria alle {saat}.',
   siradakiSade: 'Prossimo digiuno: {gun}. Fajr alle {imsak}.',
   siradakiYok: 'Nessun giorno di digiuno nei prossimi giorni.',

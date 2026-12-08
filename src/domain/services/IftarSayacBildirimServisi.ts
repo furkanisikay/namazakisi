@@ -24,6 +24,8 @@ import { SayacBildirimTemeli, SayacKonfig } from './SayacBildirimTemeli';
 import { ozelGunSuzgeciniOku } from '../../data/local/LocalOzelGunOkuyucu';
 import { metin } from '../../core/dil/aktifDil';
 import { iftarCanliYukuOlustur } from '../../core/sayac/canliGuncelleme';
+import { LocalOrucServisi } from '../../data/local/LocalOrucServisi';
+import { orucGunuNedeni } from '../../core/oruc/orucGunleri';
 
 interface IftarSayacAyarlari {
   aktif: boolean;
@@ -75,6 +77,9 @@ export class IftarSayacBildirimServisi extends SayacBildirimTemeli {
     // iftar o günün akşamıdır, gece yarısından sonra da bugünün akşamı planlanır.
     const ozelGundeMi = await ozelGunSuzgeciniOku();
     if (ozelGundeMi(bugunuAl())) return this.canliKaynagiBildir('iftarSayac', []);
+    // Sayaç yalnız kullanıcının oruç günlerinde (Ramazan, her hafta, seçilen tarih) kurulur (#427).
+    const { gunler } = await LocalOrucServisi.getAyarlar();
+    if (!orucGunuNedeni(bugunuAl(), gunler)) return this.canliKaynagiBildir('iftarSayac', []);
 
     await this.kanalOlustur();
 

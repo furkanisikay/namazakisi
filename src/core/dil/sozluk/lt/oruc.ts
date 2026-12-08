@@ -33,6 +33,8 @@ export const oruc: Sozluk['oruc'] = {
   isaretBayram: 'Šventė',
   bayramNotu: 'Šventės dienomis nepasninkaujama; šioms dienoms priminimai nenustatomi.',
   yalnizCuma: 'Savanoriškas pasninkas vien penktadienį nepageidaujamas; praleistam ir įžadų pasninkui tai netaikoma.',
+  sayacBaslik: 'Atgalinis skaičiavimas',
+  sayacNot: 'Skaitikliai rodomi tik jūsų pasninko dienomis.',
   siradaki: 'Kitas pasninkas: {gun}. Fajr {imsak}, pirmas priminimas {saat}.',
   siradakiSade: 'Kitas pasninkas: {gun}. Fajr {imsak}.',
   siradakiYok: 'Artimiausiomis dienomis pasninko dienų nėra.',

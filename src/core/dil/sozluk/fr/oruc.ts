@@ -32,6 +32,8 @@ export const oruc: Sozluk['oruc'] = {
   isaretBayram: 'Aïd',
   bayramNotu: 'On ne jeûne pas les jours de l’Aïd ; aucun rappel n’est prévu ces jours-là.',
   yalnizCuma: 'Jeûner volontairement le seul vendredi est déconseillé ; le jeûne de rattrapage ou de vœu reste possible.',
+  sayacBaslik: 'Compte à rebours',
+  sayacNot: 'Le compte à rebours n’apparaît que pendant vos jours de jeûne.',
   siradaki: 'Prochain jeûne : {gun}. Fajr {imsak}, premier rappel {saat}.',
   siradakiSade: 'Prochain jeûne : {gun}. Fajr {imsak}.',
   siradakiYok: 'Aucun jour de jeûne à venir.',

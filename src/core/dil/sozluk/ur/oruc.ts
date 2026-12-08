@@ -28,6 +28,8 @@ export const oruc: Sozluk['oruc'] = {
   isaretBayram: 'عید',
   bayramNotu: 'عید کے دنوں میں روزہ نہیں رکھا جاتا؛ ان دنوں کے لیے یاد دہانی نہیں لگتی۔',
   yalnizCuma: 'صرف جمعہ کا نفل روزہ مکروہ ہے؛ قضا اور نذر کے روزے میں حرج نہیں۔',
+  sayacBaslik: 'الٹی گنتی',
+  sayacNot: 'الٹی گنتی صرف آپ کے روزے کے دنوں میں دکھائی دیتی ہے۔',
   siradaki: 'اگلا روزہ: {gun}۔ فجر {imsak}، پہلی یاد دہانی {saat}۔',
   siradakiSade: 'اگلا روزہ: {gun}۔ فجر {imsak}۔',
   siradakiYok: 'آنے والے دنوں میں کوئی روزہ نہیں۔',

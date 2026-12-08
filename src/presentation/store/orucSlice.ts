@@ -29,7 +29,16 @@ export const orucAyariniGuncelle = createAsyncThunk(
         const mevcut = state.oruc.yuklendi ? state.oruc.ayarlar : await LocalOrucServisi.getAyarlar();
         const yeni = orucAyarlariniBirlestir(mevcut, degisiklik);
         if (!(await LocalOrucServisi.saveAyarlar(yeni))) throw new Error('Oruç ayarı kaydedilemedi');
-        await OrucHatirlatmaServisi.getInstance().hatirlatmalariGuncelle(state.konum.koordinatlar ?? null);
+        const koordinatlar = state.konum.koordinatlar;
+        await OrucHatirlatmaServisi.getInstance().hatirlatmalariGuncelle(koordinatlar ?? null);
+        // İftar/sahur sayacı oruç günlerine bağlı (#427): gün değişince onlar da yeniden kurulur.
+        if (koordinatlar && degisiklik.gunler) {
+            // Tembel: sayaç servisleri notifee yükler; slice'ı içe aktaran ekran testleri köprüsüz kalsın.
+            const { IftarSayacBildirimServisi } = require('../../domain/services/IftarSayacBildirimServisi') as typeof import('../../domain/services/IftarSayacBildirimServisi');
+            const { SahurSayacBildirimServisi } = require('../../domain/services/SahurSayacBildirimServisi') as typeof import('../../domain/services/SahurSayacBildirimServisi');
+            await IftarSayacBildirimServisi.getInstance().yapilandirVePlanla({ aktif: state.iftarSayac.ayarlar.aktif, koordinatlar });
+            await SahurSayacBildirimServisi.getInstance().yapilandirVePlanla({ aktif: state.sahurSayac.ayarlar.aktif, koordinatlar });
+        }
         return LocalOrucServisi.getAyarlar();
     }
 );

@@ -28,6 +28,8 @@ export const oruc: Sozluk['oruc'] = {
   isaretBayram: 'Eid',
   bayramNotu: 'Na mikɔlɔ ya Eid bakangaka ngizi te; bokundoli etiamaka te na mikɔlɔ yango.',
   yalnizCuma: 'Kokanga ngizi ya suna kaka na mokɔlɔ ya mitano ezali makruh; mpɔ na qada mpe ndayi ezali na mokakatano te.',
+  sayacBaslik: 'Kotanga ntango',
+  sayacNot: 'Kotanga ntango emonanaka kaka na mikɔlɔ na bino ya ngizi.',
   siradaki: 'Ngizi oyo ekolanda: {gun}. Fajr {imsak}, bokundoli ya liboso {saat}.',
   siradakiSade: 'Ngizi oyo ekolanda: {gun}. Fajr {imsak}.',
   siradakiYok: 'Mokɔlɔ ya ngizi ezali te na mikɔlɔ oyo ezali koya.',

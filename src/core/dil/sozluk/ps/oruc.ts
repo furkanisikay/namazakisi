@@ -28,6 +28,8 @@ export const oruc: Sozluk['oruc'] = {
   isaretBayram: 'اختر',
   bayramNotu: 'د اختر په ورځو کې روژه نه نیول کېږي؛ دې ورځو ته یادونه نه جوړېږي.',
   yalnizCuma: 'یوازې د جمعې په ورځ نفلي روژه مکروه ده؛ قضا او نذر روژې ته ستونزه نشته.',
+  sayacBaslik: 'شمېرنه',
+  sayacNot: 'شمېرنه یوازې ستاسو د روژې په ورځو کې ښکاري.',
   siradaki: 'بله روژه {gun}. سهار {imsak}، لومړۍ یادونه {saat}.',
   siradakiSade: 'بله روژه {gun}. سهار {imsak}.',
   siradakiYok: 'په راتلونکو ورځو کې روژه نشته.',

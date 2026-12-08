@@ -32,6 +32,8 @@ export const oruc: Sozluk['oruc'] = {
   isaretBayram: 'Bajram',
   bayramNotu: 'Bajramskim danima se ne posti; za te dane podsjetnik se ne postavlja.',
   yalnizCuma: 'Dobrovoljni post samo petkom je mekruh; kada i zavjetni post su u redu.',
+  sayacBaslik: 'Odbrojavanje',
+  sayacNot: 'Odbrojavanje se prikazuje samo u vaše dane posta.',
   siradaki: 'Sljedeći post: {gun}. Zora {imsak}, prvi podsjetnik {saat}.',
   siradakiSade: 'Sljedeći post: {gun}. Zora {imsak}.',
   siradakiYok: 'Narednih dana nema dana posta.',

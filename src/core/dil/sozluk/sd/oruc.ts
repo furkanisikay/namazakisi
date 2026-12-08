@@ -28,6 +28,8 @@ export const oruc: Sozluk['oruc'] = {
   isaretBayram: 'عيد',
   bayramNotu: 'عيد جي ڏينهن ۾ روزو نه رکيو ويندو آهي؛ انهن ڏينهن لاءِ ياددهاني نه رکي ويندي.',
   yalnizCuma: 'رڳو جمعي جي ڏينهن نفلي روزو مڪروه آهي؛ قضا ۽ منت جي روزي ۾ ڪو حرج ناهي.',
+  sayacBaslik: 'ڳڻپ',
+  sayacNot: 'ڳڻپ رڳو اوهان جي روزي جي ڏينهن ۾ ڏيکاري ويندي آهي.',
   siradaki: 'ايندڙ روزو: {gun}. فجر {imsak}، پهرين ياددهاني {saat}.',
   siradakiSade: 'ايندڙ روزو: {gun}. فجر {imsak}.',
   siradakiYok: 'ايندڙ ڏينهن ۾ ڪو روزو ناهي.',

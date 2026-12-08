@@ -28,6 +28,8 @@ export const oruc: Sozluk['oruc'] = {
   isaretBayram: 'Ciid',
   bayramNotu: 'Maalmaha Ciidda lama soomo; maalmahaas xusuusin looma dejiyo.',
   yalnizCuma: 'Soon sunno ah oo Jimcaha keliya la soomo waa makruuh; soonka qadaada iyo nadarka dhib ma leh.',
+  sayacBaslik: 'Tirinta',
+  sayacNot: 'Tirintu waxay muuqataa maalmaha soonkaaga oo keliya.',
   siradaki: 'Soonka xiga: {gun}. Subax {imsak}, xusuusinta koowaad {saat}.',
   siradakiSade: 'Soonka xiga: {gun}. Subax {imsak}.',
   siradakiYok: 'Maalmaha soo socda ma jiro maalin soon ah.',

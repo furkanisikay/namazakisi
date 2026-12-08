@@ -28,6 +28,8 @@ export const oruc: Sozluk['oruc'] = {
   isaretBayram: 'Cejn',
   bayramNotu: 'Di rojên cejnê de rojî nayê girtin; ji bo van rojan bîranîn nayê danîn.',
   yalnizCuma: 'Rojiya nafile tenê roja înê mekrûh e; ji bo rojiya qeza û nezirê pirsgirêk tune.',
+  sayacBaslik: 'Jimartin',
+  sayacNot: 'Jimartin tenê di rojên we yên rojiyê de xuya dibe.',
   siradaki: 'Rojiya bê: {gun}. Sibe {imsak}, bîranîna yekem {saat}.',
   siradakiSade: 'Rojiya bê: {gun}. Sibe {imsak}.',
   siradakiYok: 'Di rojên bê de roja rojiyê tune.',

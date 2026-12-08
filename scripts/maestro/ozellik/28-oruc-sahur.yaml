@@ -1,5 +1,6 @@
 # tohum: ozellik
-# Oruc ve sahur (#426): sahura kaldirma acik, pazartesi/persembe + iki secilen gun.
+# Oruc ve sahur (#426, #427): sayfanin tamami ve dokunma once/sonra kareleri.
+# Tohum: sahura kaldirma acik, pazartesi/persembe + iki secilen gun, sahur sayaci acik.
 appId: com.furkanisikay.namazakisi
 ---
 - runFlow: _ayarlar.yaml
@@ -16,19 +17,67 @@ appId: com.furkanisikay.namazakisi
     centerElement: true
     timeout: 300000
     waitToSettleTimeoutMs: 1500
-- takeScreenshot: ozk/oruc-satiri
+- takeScreenshot: ozk/oruc-01-satir
 - tapOn:
     id: "satir-oruc"
 - waitForAnimationToEnd:
     timeout: 3000
-- takeScreenshot: ozk/oruc-sahur
+- takeScreenshot: ozk/oruc-02-ust
+# Haftalik cip: carsambaya dokun (once/sonra), sonra geri al.
+- tapOn:
+    id: "oruc-hafta-3"
+- waitForAnimationToEnd:
+    timeout: 1500
+- takeScreenshot: ozk/oruc-03-carsamba-eklendi
+- tapOn:
+    id: "oruc-hafta-3"
+# Takvim: bos bir gune ve otomatik bir gune (pazartesi) dokun.
+- evalScript: |
+    ${(function () {
+      var p = function (n) { return (n < 10 ? '0' : '') + n; };
+      var iso = function (d) { return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()); };
+      var ileri = function (gun) { var d = new Date(); do { d.setDate(d.getDate() + 1); } while (d.getDay() !== gun); return d; };
+      output.cumartesi = iso(ileri(6));
+      output.pazartesi = iso(ileri(1));
+    })()}
 - scrollUntilVisible:
     element:
       id: "oruc-takvimi"
     direction: DOWN
+    centerElement: true
     timeout: 300000
     waitToSettleTimeoutMs: 1500
-- scroll
+- takeScreenshot: ozk/oruc-04-takvim
+- tapOn:
+    id: "oruc-gun-${output.cumartesi}"
+- tapOn:
+    id: "oruc-gun-${output.pazartesi}"
+- waitForAnimationToEnd:
+    timeout: 1500
+- takeScreenshot: ozk/oruc-05-takvim-dokunuldu
+# Sahura kaldir karti ve adim ayrintisi.
+- scrollUntilVisible:
+    element:
+      id: "oruc-siradaki"
+    direction: DOWN
+    centerElement: true
+    timeout: 300000
+    waitToSettleTimeoutMs: 1500
+- takeScreenshot: ozk/oruc-06-sahura-kaldir
+- tapOn:
+    text: "45 (dk kala|min before).*"
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: ozk/oruc-07-adim-ayrintisi
+- back
 - waitForAnimationToEnd:
     timeout: 2000
-- takeScreenshot: ozk/oruc-takvim
+# Geri sayim (Android).
+- scrollUntilVisible:
+    element:
+      id: "oruc-sayac-not"
+    direction: DOWN
+    centerElement: true
+    timeout: 300000
+    waitToSettleTimeoutMs: 1500
+- takeScreenshot: ozk/oruc-08-geri-sayim

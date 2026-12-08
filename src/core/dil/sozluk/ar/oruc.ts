@@ -35,6 +35,8 @@ export const oruc: Sozluk['oruc'] = {
   isaretBayram: 'العيد',
   bayramNotu: 'لا صيام في أيام العيد؛ ولا يُضبط تذكير لها.',
   yalnizCuma: 'يُكره إفراد يوم الجمعة بصيام التطوع؛ ولا بأس بصيام القضاء والنذر.',
+  sayacBaslik: 'العدّ التنازلي',
+  sayacNot: 'يظهر العدّاد في أيام صيامك فقط.',
   siradaki: 'الصيام القادم: {gun}. الفجر {imsak}، وأول تذكير {saat}.',
   siradakiSade: 'الصيام القادم: {gun}. الفجر {imsak}.',
   siradakiYok: 'لا أيام صيام في الأيام القادمة.',
