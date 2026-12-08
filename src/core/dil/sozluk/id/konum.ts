@@ -25,6 +25,7 @@ export const konum: Sozluk['konum'] = {
     izinGerekli: 'Izin diperlukan',
     izinGerekliMesaj:
       'Izin lokasi latar belakang tidak diberikan. Di pengaturan sistem, buka bagian "Lokasi" lalu aktifkan "Izinkan sepanjang waktu".',
+    izinYokIos: "Tidak apa-apa: lokasi Anda diperbarui setiap kali aplikasi dibuka. Agar juga diperbarui saat aplikasi tertutup, ubah izin lokasi menjadi \"Selalu\" di Pengaturan.",
     ayarlaraGit: 'Buka pengaturan',
     hataBaslik: 'Terjadi kesalahan',
     takipHatasi: 'Terjadi kesalahan saat mengatur pelacakan lokasi. Coba lagi.',
@@ -120,6 +121,7 @@ export const konum: Sozluk['konum'] = {
       kabulButonMetni: 'Lanjutkan dan buka layar izin',
       reddetButonMetni: 'Nanti saja',
     },
+    kapatIos: "Anda dapat menonaktifkan fitur ini di dalam aplikasi atau mengubah izin lokasi melalui Pengaturan iPhone → Namaz Akışı → Lokasi.",
     arkaPlan: {
       baslik: 'Penggunaan lokasi latar belakang',
       altBaslik: 'Sebelum pembaruan otomatis saat bepergian diaktifkan, tinjau bagaimana data lokasi latar belakang akan digunakan.',

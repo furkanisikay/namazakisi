@@ -34,7 +34,7 @@ export const nowBar: Sozluk['nowBar'] = {
   politika: 'A Google não recomenda cartões sempre visíveis; o telemóvel pode retirar o destaque.',
   tani: {
     samsungIpucu:
-      'No One UI 8, a Samsung pode fazer depender as notificações em direto de outras aplicações na Now Bar da definição "Live notifications for all apps" (notificações em direto para todas as aplicações) nas Opções de programador. Pode ativá-la e voltar a verificar na contagem seguinte. As Opções de programador abrem-se tocando sete vezes em "Número de compilação" em Definições > Acerca do telefone > Informações do software.',
+      'Nos telemóveis Samsung, a contagem decrescente só aparece na Now Bar quando «Notificações ao vivo» está ativado para esta aplicação. Abra as definições de notificação com o botão abaixo, ative a opção e volte a esta página.',
     yedekDurdu:
       'Por isso, as contagens das orações de que o Guardião da Oração avisa não são mostradas; volta a tentar-se uma vez quando alterar a definição e regressar à aplicação.',
     desteklenmiyor: 'Este telemóvel ou esta versão da aplicação não suporta atualizações em direto.',
@@ -84,6 +84,8 @@ export const nowBar: Sozluk['nowBar'] = {
     iosKapali: 'As atividades em direto estão desativadas para esta aplicação nas definições do iPhone. Pode usar as definições para as ativar.',
     iosSinir:
       'Uma atividade em direto só pode começar com a aplicação aberta: a contagem seguinte começa quando abrir a aplicação. Depois de começar, continua no ecrã de bloqueio e na Dynamic Island, mesmo que feche a aplicação. O iPhone mostra uma atividade em direto durante {saat} horas no máximo; em períodos mais longos, a contagem começa {saat} horas antes do fim.',
+    iosZamanli:
+      'As contagens decrescentes do iftar, do suhur e da sequência começam a horas mesmo sem abrir a aplicação; ao começarem, verá um breve alerta.',
     girisIos: 'Escolha a contagem mostrada no ecrã de bloqueio e na Dynamic Island. Aparece uma de cada vez.',
     girisSamsung: 'Escolha a contagem mostrada na barra de estado e na Now Bar. Fica em destaque uma de cada vez.',
     giris: 'Escolha a contagem mostrada na barra de estado. Fica em destaque uma de cada vez.',

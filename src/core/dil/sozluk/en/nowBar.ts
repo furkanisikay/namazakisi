@@ -34,7 +34,7 @@ export const nowBar: Sozluk['nowBar'] = {
   politika: "Google doesn't recommend always-on cards; your phone may withdraw the featured countdown.",
   tani: {
     samsungIpucu:
-      'In One UI 8, Samsung may tie other apps’ live notifications in the Now Bar to the "Live notifications for all apps" setting in Developer options. You can turn it on and check again at the next countdown. To open Developer options, tap "Build number" seven times in Settings > About phone > Software information.',
+      'On Samsung phones, the countdown appears in the Now Bar only when "Live notifications" is on for this app. Open the notification settings with the button below, turn it on, then come back to this page.',
     yedekDurdu:
       'That’s why countdowns for prayers the Prayer Guardian reminds you about aren’t shown; it’s tried once more when you change the setting and return to the app.',
     desteklenmiyor: 'This phone or app version doesn’t support live updates.',
@@ -84,6 +84,8 @@ export const nowBar: Sozluk['nowBar'] = {
     iosKapali: 'Live Activities are turned off for this app in iPhone settings. You can use settings to turn them on.',
     iosSinir:
       'A Live Activity can only start while the app is open: the next countdown starts when you open the app. Once started, it continues on the lock screen and in the Dynamic Island even if you close the app. iPhone shows a Live Activity for at most {saat} hours; for longer periods, the countdown starts {saat} hours before the end.',
+    iosZamanli:
+      'Iftar, suhoor and streak countdowns start on time even if you don\'t open the app; you\'ll see a short alert when they start.',
     girisIos: 'Choose the countdown shown on the lock screen and in the Dynamic Island. One shows at a time.',
     girisSamsung: 'Choose the countdown shown in the status bar and Now Bar. One is featured at a time.',
     giris: 'Choose the countdown shown in the status bar. One is featured at a time.',

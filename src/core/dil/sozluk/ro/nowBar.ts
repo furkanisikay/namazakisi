@@ -34,7 +34,7 @@ export const nowBar: Sozluk['nowBar'] = {
   politika: 'Google nu recomandă cardurile permanente; telefonul poate retrage numărătoarea evidențiată.',
   tani: {
     samsungIpucu:
-      'În One UI 8, Samsung poate lega notificările live ale altor aplicații din Now Bar de setarea „Notificări live pentru toate aplicațiile” din Opțiuni dezvoltator. O puteți activa și verifica din nou la următoarea numărătoare. Pentru a deschide Opțiuni dezvoltator, atingeți de șapte ori „Număr versiune” în Setări > Despre telefon > Informații software.',
+      'Pe telefoanele Samsung, numărătoarea inversă apare în Now Bar doar dacă „Notificări live” este activat pentru această aplicație. Deschideți setările notificărilor cu butonul de mai jos, activați opțiunea, apoi reveniți la această pagină.',
     yedekDurdu:
       'De aceea, numărătorile pentru rugăciunile despre care vă amintește Gardianul rugăciunii nu sunt afișate; se încearcă încă o dată când schimbați setarea și reveniți în aplicație.',
     desteklenmiyor: 'Acest telefon sau această versiune a aplicației nu acceptă actualizările live.',
@@ -85,6 +85,8 @@ export const nowBar: Sozluk['nowBar'] = {
     iosKapali: 'Activitățile live sunt dezactivate pentru această aplicație în setările iPhone-ului. Le puteți activa din setări.',
     iosSinir:
       'O activitate live poate porni doar cât aplicația este deschisă: următoarea numărătoare începe când deschideți aplicația. Odată pornită, continuă pe ecranul de blocare și în Dynamic Island chiar dacă închideți aplicația. iPhone-ul afișează o activitate live cel mult {saat} ore; pentru perioade mai lungi, numărătoarea începe cu {saat} ore înainte de final.',
+    iosZamanli:
+      'Numărătorile inverse pentru iftar, suhur și serie pornesc la timp chiar dacă nu deschideți aplicația; la pornire veți vedea o scurtă alertă.',
     girisIos: 'Alegeți numărătoarea afișată pe ecranul de blocare și în Dynamic Island. Se afișează câte una.',
     girisSamsung: 'Alegeți numărătoarea afișată în bara de stare și în Now Bar. Se evidențiază câte una.',
     giris: 'Alegeți numărătoarea afișată în bara de stare. Se evidențiază câte una.',

@@ -26,6 +26,7 @@ export const konum: Sozluk['konum'] = {
     izinGerekli: 'Idni faxxima',
     izinGerekliMesaj:
       'Duma arac idni acuwime wee. Sistem massossiyya addal "Location" fan gexaay "Allow all the time" faka.',
+    izinYokIos: "Umaane mali: app fakkaanam fan sinni ayro haddaw edde haytaanam. App alifimtek tekkek, Settings addal Location idni \"Always\" abaanam.",
     ayarlaraGit: 'Massossiyya fan gexa',
     hataBaslik: 'Hoxa tekke',
     takipHatasi: 'Arac raacsiyya massossaanam waqdi hoxa tekke. Kaadu mokkora.',
@@ -121,6 +122,7 @@ export const konum: Sozluk['konum'] = {
       kabulButonMetni: 'Gexaay idni fooca faka',
       reddetButonMetni: 'Asaaku hinna',
     },
+    kapatIos: "Ama taama app addal alifaanam hinnay iPhone Settings → Namaz Akışı → Location addal Location idni beddelaanam duddan.",
     arkaPlan: {
       baslik: 'Duma arac taamitto',
       altBaslik: 'Safaral isih qusbisiyya fakimam dumak, duma arac maxco elle taamitimtam ubla.',

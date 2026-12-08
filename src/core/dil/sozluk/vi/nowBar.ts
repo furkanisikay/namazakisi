@@ -34,7 +34,7 @@ export const nowBar: Sozluk['nowBar'] = {
   politika: 'Google không khuyến khích thẻ luôn hiển thị; điện thoại có thể gỡ đếm ngược nổi bật.',
   tani: {
     samsungIpucu:
-      'Trên One UI 8, Samsung có thể gắn thông báo trực tiếp của ứng dụng khác trong Now Bar với cài đặt “Thông báo trực tiếp cho mọi ứng dụng” trong Tùy chọn nhà phát triển. Bạn có thể bật cài đặt đó và kiểm tra lại ở lần đếm ngược tiếp theo. Để mở Tùy chọn nhà phát triển, chạm bảy lần vào “Số hiệu bản tạo” trong Cài đặt > Thông tin điện thoại > Thông tin phần mềm.',
+      'Trên điện thoại Samsung, bộ đếm ngược chỉ hiện trong Now Bar khi "Thông báo trực tiếp" được bật cho ứng dụng này. Hãy mở cài đặt thông báo bằng nút bên dưới, bật tùy chọn này rồi quay lại trang này.',
     yedekDurdu:
       'Vì vậy đếm ngược cho các giờ Salah mà Bảo vệ Salah nhắc bạn không được hiển thị; sẽ thử lại một lần khi bạn đổi cài đặt và quay lại ứng dụng.',
     desteklenmiyor: 'Điện thoại hoặc phiên bản ứng dụng này không hỗ trợ cập nhật trực tiếp.',
@@ -84,6 +84,8 @@ export const nowBar: Sozluk['nowBar'] = {
     iosKapali: 'Hoạt động trực tiếp đã bị tắt cho ứng dụng này trong cài đặt iPhone. Bạn có thể bật lại trong cài đặt.',
     iosSinir:
       'Hoạt động trực tiếp chỉ có thể bắt đầu khi ứng dụng đang mở: đếm ngược tiếp theo bắt đầu khi bạn mở ứng dụng. Khi đã bắt đầu, đếm ngược tiếp tục trên màn hình khóa và trong Dynamic Island ngay cả khi bạn đóng ứng dụng. iPhone hiển thị Hoạt động trực tiếp tối đa {saat} giờ; với khoảng thời gian dài hơn, đếm ngược bắt đầu {saat} giờ trước khi kết thúc.',
+    iosZamanli:
+      'Bộ đếm ngược iftar, suhur và chuỗi vẫn bắt đầu đúng giờ dù bạn không mở ứng dụng; khi bắt đầu, bạn sẽ thấy một cảnh báo ngắn.',
     girisIos: 'Chọn đếm ngược hiển thị trên màn hình khóa và trong Dynamic Island. Mỗi lần chỉ hiện một đếm ngược.',
     girisSamsung: 'Chọn đếm ngược hiển thị trên thanh trạng thái và Now Bar. Mỗi lần chỉ làm nổi bật một đếm ngược.',
     giris: 'Chọn đếm ngược hiển thị trên thanh trạng thái. Mỗi lần chỉ làm nổi bật một đếm ngược.',

@@ -26,6 +26,7 @@ export const konum: Sozluk['konum'] = {
     izinGerekli: 'Potrebno je dopuštenje',
     izinGerekliMesaj:
       'Dopuštenje za lokaciju u pozadini nije dano. U postavkama sustava otvorite „Lokacija“ i uključite „Dopusti cijelo vrijeme“.',
+    izinYokIos: "U redu je: lokacija se osvježava svaki put kad otvorite aplikaciju. Ako želite da se ažurira i kad je aplikacija zatvorena, u Postavkama postavite dopuštenje za lokaciju na „Uvijek”.",
     ayarlaraGit: 'Idite u postavke',
     hataBaslik: 'Nešto je pošlo po zlu',
     takipHatasi: 'Došlo je do pogreške pri postavljanju praćenja lokacije. Pokušajte ponovno.',
@@ -121,6 +122,7 @@ export const konum: Sozluk['konum'] = {
       kabulButonMetni: 'Nastavite i otvorite zaslon dopuštenja',
       reddetButonMetni: 'Ne sada',
     },
+    kapatIos: "Ovu značajku možete isključiti u aplikaciji ili promijeniti dopuštenje za lokaciju u iPhone Postavke → Namaz Akışı → Lokacija.",
     arkaPlan: {
       baslik: 'Korištenje lokacije u pozadini',
       altBaslik: 'Prije uključivanja automatskih ažuriranja na putovanju pogledajte kako će se koristiti podaci o lokaciji u pozadini.',

@@ -34,7 +34,7 @@ export const nowBar: Sozluk['nowBar'] = {
   politika: "Google kaardii yeroo hunda banaa ta'e hin gorsu; bilbilli keessan lakkoofsa duubaa filatamaa deebisee fudhachuu danda'a.",
   tani: {
     samsungIpucu:
-      "One UI 8 keessatti, Samsung beeksisa kallattii appiiwwan biroo Now Bar keessaa qindaa'ina \"Live notifications for all apps\" Developer options keessa jiru wajjin walqabsiisuu danda'a. Isa banuu fi lakkoofsa duubaa itti aanu irratti irra deebi'anii ilaaluu dandeessu. Developer options banuuf, Settings > About phone > Software information keessatti \"Build number\" si'a torba tuqaa.",
+      'Bilbilaa Samsung irratti, lakkoofsi duubaa Now Bar keessatti kan mul\'atu yoo "Beeksisa kallattii" (Live notifications) appii kanaaf banamee qofa. Furtuu armaan gadiitiin qindaa\'ina beeksisaa banaa, isa banaa, achiis gara fuula kanaatti deebi\'aa.',
     yedekDurdu:
       "Kanaafis lakkoofsi duubaa salaata Eegduun Salaataa isin yaadachiisuu hin mul'atu; yeroo qindaa'ina jijjiirtanii gara appichaatti deebitan si'a tokko dabalataan yaalama.",
     desteklenmiyor: 'Bilbilli kun ykn gulaalli appichaa kun haaromsa kallattii hin deeggaru.',
@@ -84,6 +84,8 @@ export const nowBar: Sozluk['nowBar'] = {
     iosKapali: "Live Activities appii kanaaf qindaa'ina iPhone keessatti cufameera. Qindaa'ina fayyadamuun banuu dandeessu.",
     iosSinir:
       "Live Activity kan jalqabu yeroo appichi banaa ta'e qofa: lakkoofsi duubaa itti aanu yeroo appicha bantan jalqaba. Erga jalqabee booda, appicha cuftanis fuula cufaa fi Dynamic Island keessatti itti fufa. iPhone-n Live Activity yoo baay'ate sa'aatii {saat} agarsiisa; yeroo dheeraadhaaf, lakkoofsi duubaa dhumaa dura sa'aatii {saat} jalqaba.",
+    iosZamanli:
+      'Lakkoofsi duubaa iftaarii, suhuurii fi walitti aansuu appii utuu hin banin illee yeroo isaatti jalqaba; yeroo jalqabu akeekkachiisa gabaabaa ni argitu.',
     girisIos: "Lakkoofsa duubaa fuula cufaa fi Dynamic Island keessatti mul'atu filadhaa. Yeroo tokkotti tokko mul'ata.",
     girisSamsung: "Lakkoofsa duubaa sarara haalaa fi Now Bar keessatti mul'atu filadhaa. Yeroo tokkotti tokko filatama.",
     giris: "Lakkoofsa duubaa sarara haalaa keessatti mul'atu filadhaa. Yeroo tokkotti tokko filatama.",

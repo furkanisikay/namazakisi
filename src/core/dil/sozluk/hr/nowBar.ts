@@ -35,7 +35,7 @@ export const nowBar: Sozluk['nowBar'] = {
   politika: 'Google ne preporučuje stalno prikazane kartice; vaš telefon može povući istaknuto odbrojavanje.',
   tani: {
     samsungIpucu:
-      'U sučelju One UI 8 Samsung obavijesti uživo drugih aplikacija na traci Now Bar može vezati uz postavku „Obavijesti uživo za sve aplikacije“ u Mogućnostima za razvojne programere. Možete je uključiti i ponovno provjeriti pri sljedećem odbrojavanju. Da biste otvorili Mogućnosti za razvojne programere, sedam puta dodirnite „Broj međuverzije“ u Postavke > O telefonu > Informacije o softveru.',
+      'Na Samsung telefonima odbrojavanje se pojavljuje u Now Baru samo kada su za ovu aplikaciju uključene „Obavijesti uživo”. Otvorite postavke obavijesti gumbom ispod, uključite opciju i vratite se na ovu stranicu.',
     yedekDurdu:
       'Zato se odbrojavanja za namaze na koje vas podsjeća Čuvar namaza ne prikazuju; još jednom se pokušava kad promijenite postavku i vratite se u aplikaciju.',
     desteklenmiyor: 'Ovaj telefon ili verzija aplikacije ne podržava ažuriranja uživo.',
@@ -85,6 +85,8 @@ export const nowBar: Sozluk['nowBar'] = {
     iosKapali: 'Aktivnosti uživo isključene su za ovu aplikaciju u postavkama iPhonea. Možete ih uključiti u postavkama.',
     iosSinir:
       'Aktivnost uživo može započeti samo dok je aplikacija otvorena: sljedeće odbrojavanje počinje kad otvorite aplikaciju. Kad započne, nastavlja se na zaključanom zaslonu i u Dynamic Islandu i ako zatvorite aplikaciju. iPhone aktivnost uživo prikazuje najviše {saat} sati; za dulja razdoblja odbrojavanje počinje {saat} sati prije kraja.',
+    iosZamanli:
+      'Odbrojavanje za iftar, sehur i niz počinje na vrijeme čak i ako ne otvorite aplikaciju; pri početku vidjet ćete kratko upozorenje.',
     girisIos: 'Odaberite odbrojavanje koje se prikazuje na zaključanom zaslonu i u Dynamic Islandu. Prikazuje se jedno po jedno.',
     girisSamsung: 'Odaberite odbrojavanje koje se prikazuje na traci stanja i na traci Now Bar. Ističe se jedno po jedno.',
     giris: 'Odaberite odbrojavanje koje se prikazuje na traci stanja. Ističe se jedno po jedno.',

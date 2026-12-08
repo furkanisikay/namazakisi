@@ -66,11 +66,10 @@ export class SahurSayacBildirimServisi extends SayacBildirimTemeli {
     // Önce tüm sahur sayaç bildirimlerini temizle
     await this.tumBildirimleriniTemizle();
 
-    if (Platform.OS !== 'android') return;
     // Now Bar (issue #282): kapalıyken planlayıcıya "aday yok" denir.
     if (!ayarlar.aktif || !(await hatirlatmaKurulabilirMi())) return this.canliKaynagiBildir('sahurSayac', []);
 
-    await this.kanalOlustur();
+    if (Platform.OS === 'android') await this.kanalOlustur();
 
     const { lat, lng } = ayarlar.koordinatlar;
     const coordinates = new Coordinates(lat, lng);
@@ -127,6 +126,8 @@ export class SahurSayacBildirimServisi extends SayacBildirimTemeli {
           ]
         : []
     );
+    // iOS (#249): bildirim kurulmaz ama pencere canlı etkinlik için planlayıcıya bildirilir.
+    if (Platform.OS !== 'android') return;
 
     if (simdi.getTime() < imsakBugun.getTime()) {
       // Gece yarisini gecmisiz, imsak (sahur) vaktine dogru ilerliyoruz

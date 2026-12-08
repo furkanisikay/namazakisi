@@ -63,6 +63,7 @@ describe('iOS canlı etkinlik seçimi (Now Bar ikizi)', () => {
       id: 'sayac_2026-10-15_ogle',
       baslik: '⏱️ Öğle Namazı',
       ad: 'Öğle',
+      govde: 'Öğle vaktinin çıkmasına kalan süre',
       baslangicMs: an('2026-10-15', '15:10'),
       hedefMs: an('2026-10-15', '15:40'),
       tema: 'vakit',
@@ -104,26 +105,66 @@ describe('iOS canlı etkinlik seçimi (Now Bar ikizi)', () => {
     expect(sec(ayarlar, an('2026-10-15', '09:00'))?.tema).toBe('nafile');
   });
 
-  it('iftar, sahur ve seri iOS\'ta canlı etkinlik üretmez (sayaç bildirimi yok)', () => {
+  it('iftar, sahur ve seri iOS\'ta açılabilir; vakitlerde "sayaçla" yok, onlarda var (#249)', () => {
     const ayarlar = ayarla({ iftar: { acik: true }, sahur: { acik: true }, seri: { acik: true } });
     const uyarlanmis = iosAyarlariniUyarla(ayarlar);
-    expect(uyarlanmis.ogeler.iftar.acik).toBe(false);
-    expect(uyarlanmis.ogeler.sahur.acik).toBe(false);
-    expect(uyarlanmis.ogeler.seri.acik).toBe(false);
-    expect(IOS_CANLI_OGELERI).not.toContain('iftar');
-    // Kayıt DEĞİŞMEZ.
-    expect(ayarlar.ogeler.iftar.acik).toBe(true);
-  });
-
-  it('iOS seçenekleri "sayaçla"yı içermez ve etkin başlangıç ekranla tutarlı', () => {
-    for (const oge of NOW_BAR_OGELERI) expect(iosBaslangicSecenekleri(oge)).not.toContain('sayacla');
-    expect(iosEtkinBaslangic({ acik: true, baslangic: 'sayacla', sonDk: 30 })).toBe('sonDk');
-    expect(iosEtkinBaslangic({ acik: true, baslangic: 'girince', sonDk: 30 })).toBe('girince');
+    expect(uyarlanmis.ogeler.iftar).toMatchObject({ acik: true, baslangic: 'sayacla' });
+    expect(uyarlanmis.ogeler.sahur.acik).toBe(true);
+    expect(uyarlanmis.ogeler.seri.acik).toBe(true);
+    expect(IOS_CANLI_OGELERI).toEqual(expect.arrayContaining(['iftar', 'sahur', 'seri']));
+    expect(iosBaslangicSecenekleri('ogle')).not.toContain('sayacla');
+    expect(iosBaslangicSecenekleri('iftar')).toContain('sayacla');
+    expect(iosEtkinBaslangic('ogle', { acik: true, baslangic: 'sayacla', sonDk: 30 })).toBe('sonDk');
+    expect(iosEtkinBaslangic('ogle', { acik: true, baslangic: 'girince', sonDk: 30 })).toBe('girince');
+    expect(iosEtkinBaslangic('sahur', { acik: true, baslangic: 'sayacla', sonDk: 30 })).toBe('sayacla');
     // Etkin başlangıç her iOS öğesinde seçilebilir bir seçenektir (ekranda seçili çip bulunur).
     for (const oge of IOS_CANLI_OGELERI) {
       const v = VARSAYILAN_NOW_BAR_AYARLARI.ogeler[oge];
-      expect(iosBaslangicSecenekleri(oge)).toContain(iosEtkinBaslangic(v));
+      expect(iosBaslangicSecenekleri(oge)).toContain(iosEtkinBaslangic(oge, v));
     }
+  });
+
+  it('iftar penceresi sayaç servisinden gelir; 8 saat sınırıyla akşamdan 8 sa önce başlar', () => {
+    const imsak = an('2026-10-15', '05:30');
+    const aksam = an('2026-10-15', '18:20');
+    const iftar = {
+      oge: 'iftar' as const,
+      kaynak: 'sayac' as const,
+      id: 'iftar_sayac_2026-10-15',
+      baslangicMs: imsak,
+      hedefMs: aksam,
+      baslik: 'İftar',
+      govdeSablonu: 'İftara kalan süre\n⏱️ {time}',
+      kanalId: 'iftar',
+      tema: 'iftar' as const,
+      hedefteKaybol: false,
+      canli: { baslangicMs: imsak, bolumler: [] },
+    };
+    const ayarlar = ayarla({ iftar: { acik: true } });
+    const g = { ayarlar, gunler: GUNLER, kilinmisMi: () => false, ozelGundeMi: () => false, sayacAdaylari: [iftar] };
+    // 09:00: pencere henüz görünür değil (18:20 − 8 sa = 10:20) → iOS 26'da zamanlanır.
+    const sabah = iosCanliEtkinlikDurumu({ ...g, simdiMs: an('2026-10-15', '09:00') });
+    expect(sabah.istek).toBeNull();
+    expect(sabah.siradaki).toMatchObject({ id: iftar.id, tema: 'iftar', baslangicMs: aksam - IOS_CANLI_AZAMI_SURE_MS, govde: 'İftara kalan süre' });
+    // 12:00: etkinlik ŞİMDİ gösterilir, zamanlanacak bir şey kalmaz.
+    const ogle = iosCanliEtkinlikDurumu({ ...g, simdiMs: an('2026-10-15', '12:00') });
+    expect(ogle.istek).toMatchObject({ id: iftar.id, hedefMs: aksam, kildimVakit: null });
+    expect(ogle.siradaki).toBeNull();
+    // Öğe kapalıyken ne gösterilir ne zamanlanır.
+    const kapali = iosCanliEtkinlikDurumu({ ...g, ayarlar: ayarla({ iftar: { acik: false } }), simdiMs: an('2026-10-15', '12:00') });
+    expect(kapali.istek?.id).not.toBe(iftar.id);
+    expect(kapali.siradaki).toBeNull();
+  });
+
+  it('vakit adayları zamanlanmaz (iPhone\'da vakit uyarısı zaten var)', () => {
+    const d = iosCanliEtkinlikDurumu({
+      ayarlar: VARSAYILAN_NOW_BAR_AYARLARI,
+      simdiMs: an('2026-10-15', '13:00'),
+      gunler: GUNLER,
+      kilinmisMi: () => false,
+      ozelGundeMi: () => false,
+    });
+    expect(d.siradaki).toBeNull();
   });
 
   it('sıradaki başlangıç: uygulama açılınca başlayacak ilk etkinlik', () => {
@@ -187,6 +228,6 @@ describe('iOS canlı etkinlik seçimi (Now Bar ikizi)', () => {
       kilinmisMi: (t, v) => t === '2026-10-15' && v === 'ogle',
       ozelGundeMi: () => false,
     });
-    expect(k).toEqual({ istek: null, gecerliKimlikler: [] });
+    expect(k).toEqual({ istek: null, gecerliKimlikler: [], siradaki: null });
   });
 });

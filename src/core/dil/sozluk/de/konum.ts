@@ -25,6 +25,7 @@ export const konum: Sozluk['konum'] = {
     izinGerekli: 'Berechtigung nötig',
     izinGerekliMesaj:
       'Die Berechtigung für den Standort im Hintergrund wurde nicht erteilt. Gehen Sie in den Systemeinstellungen zu „Standort“ und aktivieren Sie „Immer zulassen“.',
+    izinYokIos: "Kein Problem: Ihr Standort wird bei jedem Öffnen der App aktualisiert. Damit er auch bei geschlossener App aktualisiert wird, stellen Sie die Standortberechtigung in den Einstellungen auf „Immer“.",
     ayarlaraGit: 'Zu den Einstellungen',
     hataBaslik: 'Ein Fehler ist aufgetreten',
     takipHatasi: 'Beim Einrichten der Standortverfolgung ist ein Fehler aufgetreten. Versuchen Sie es erneut.',
@@ -120,6 +121,7 @@ export const konum: Sozluk['konum'] = {
       kabulButonMetni: 'Weiter und Berechtigungsdialog öffnen',
       reddetButonMetni: 'Nicht jetzt',
     },
+    kapatIos: "Sie können diese Funktion in der App ausschalten oder die Standortberechtigung unter iPhone-Einstellungen → Namaz Akışı → Standort ändern.",
     arkaPlan: {
       baslik: 'Standort im Hintergrund',
       altBaslik: 'Bevor die automatische Aktualisierung auf Reisen eingeschaltet wird, sehen Sie sich an, wie die Standortdaten im Hintergrund verwendet werden.',

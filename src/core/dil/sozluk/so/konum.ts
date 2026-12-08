@@ -25,6 +25,7 @@ export const konum: Sozluk['konum'] = {
     izinGerekli: 'Oggolaansho ayaa loo baahan yahay',
     izinGerekliMesaj:
       'Oggolaanshaha goobta xilliga gadaasha lama bixin. Dejinta nidaamka, aad "Location" oo shid "Allow all the time".',
+    izinYokIos: "Dhib malahan: goobtaada waa la cusboonaysiiyaa mar kasta oo aad furto barnaamijka. Haddii aad rabto in la cusboonaysiiyo xitaa marka barnaamijku xiran yahay, Dejinta ka dhig oggolaanshaha goobta \"Always\".",
     ayarlaraGit: 'U gudub dejinta',
     hataBaslik: 'Wax khalad ah ayaa dhacay',
     takipHatasi: 'Wax khalad ah ayaa dhacay intii la dejinayay raadraaca goobta. Isku day mar kale.',
@@ -120,6 +121,7 @@ export const konum: Sozluk['konum'] = {
       kabulButonMetni: 'Sii wad oo fur shaashadda oggolaanshaha',
       reddetButonMetni: 'Hadda maya',
     },
+    kapatIos: "Astaantan waxaad ka damin kartaa barnaamijka ama waxaad beddeli kartaa oggolaanshaha goobta Dejinta iPhone → Namaz Akışı → Location.",
     arkaPlan: {
       baslik: 'Isticmaalka goobta xilliga gadaasha',
       altBaslik: 'Ka hor inta aan la shidin cusboonaysiinta tooska ah inta la safrayo, eeg sida xogta goobta gadaasha loo isticmaali doono.',

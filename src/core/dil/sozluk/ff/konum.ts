@@ -26,6 +26,7 @@ export const konum: Sozluk['konum'] = {
     izinGerekli: 'Jamirol hino haani',
     izinGerekliMesaj:
       'Jamirol nokkuure e caggal rokkaaka. E teelte siste, yahee e "Nokkuure", huɓɓinee "Jamir sahaa kala".',
+    izinYokIos: "Alaa caɗeele: nokku mon hesɗitintee sahaa kala nde uddittaa jaaɓngal ngal. So aɗa yiɗi nde hesɗitinee hay so jaaɓngal ngal uddaama, waɗ jamirol nokku \"Sahaa kala\" e Teelte.",
     ayarlaraGit: 'Yahee e teelte',
     hataBaslik: 'Huunde bonii',
     takipHatasi: 'Huunde bonii tuma teeltugol rewindaade nokkuure. Etee kadi.',
@@ -121,6 +122,7 @@ export const konum: Sozluk['konum'] = {
       kabulButonMetni: 'Jokkee, udditee yaynirde jamirol',
       reddetButonMetni: 'Wonaa jooni',
     },
+    kapatIos: "Hiɗon mbaawi ñifde ɗum e jaaɓngal ngal walla waylude jamirol nokku e Teelte iPhone → Namaz Akışı → Nokku.",
     arkaPlan: {
       baslik: 'Huutoragol nokkuure e caggal',
       altBaslik: 'Adii hesɗitine e hoore mum e safaru huɓɓineede, ndaaree no keɓe nokkuure e caggal huutortee.',

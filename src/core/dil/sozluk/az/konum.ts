@@ -26,6 +26,7 @@ export const konum: Sozluk['konum'] = {
     izinGerekli: 'İcazə lazımdır',
     izinGerekliMesaj:
       'Arxa fonda məkan icazəsi verilmədi. Sistem parametrlərində "Məkan" bölməsinə keçib "Həmişə icazə verin" seçimini aktivləşdirə bilərsiniz.',
+    izinYokIos: "Problem deyil: tətbiqi hər açdığınızda məkanınız yenilənir. Tətbiq bağlı olanda da yenilənsin istəyirsinizsə, Parametrlərdə məkan icazəsini \"Həmişə\" edin.",
     ayarlaraGit: 'Parametrlərə keçin',
     hataBaslik: 'Xəta baş verdi',
     takipHatasi: 'Məkan izləməsi qurularkən xəta baş verdi. Yenidən cəhd edin.',
@@ -121,6 +122,7 @@ export const konum: Sozluk['konum'] = {
       kabulButonMetni: 'Davam edin və icazə ekranını açın',
       reddetButonMetni: 'İndi yox',
     },
+    kapatIos: "Bu funksiyanı tətbiqdən söndürə və ya iPhone Parametrlər → Namaz Akışı → Məkan yolu ilə məkan icazəsini dəyişə bilərsiniz.",
     arkaPlan: {
       baslik: 'Arxa fonda məkan istifadəsi',
       altBaslik: 'Səfərdə avtomatik yeniləmə açılmazdan əvvəl arxa fonda məkan məlumatlarının necə istifadə olunacağını nəzərdən keçirin.',

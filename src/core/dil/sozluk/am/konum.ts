@@ -25,6 +25,7 @@ export const konum: Sozluk['konum'] = {
     izinGerekli: 'ፈቃድ ያስፈልጋል',
     izinGerekliMesaj:
       'የዳራ አካባቢ ፈቃድ አልተሰጠም። በሥርዓት ቅንብሮች ውስጥ ወደ “አካባቢ” ይሂዱና “ሁልጊዜ ፍቀድ”ን ያብሩ።',
+    izinYokIos: "ችግር የለም፦ መተግበሪያውን በከፈቱ ቁጥር አካባቢዎ ይታደሳል። መተግበሪያው ሲዘጋም እንዲዘመን ከፈለጉ በቅንብሮች ውስጥ የአካባቢ ፈቃዱን \"ሁልጊዜ\" ያድርጉ።",
     ayarlaraGit: 'ወደ ቅንብሮች ሂድ',
     hataBaslik: 'ችግር ተፈጥሯል',
     takipHatasi: 'የአካባቢ ክትትልን በማዘጋጀት ላይ ችግር ተፈጥሯል። እንደገና ይሞክሩ።',
@@ -120,6 +121,7 @@ export const konum: Sozluk['konum'] = {
       kabulButonMetni: 'ቀጥልና የፈቃድ ገጹን ክፈት',
       reddetButonMetni: 'አሁን አይደለም',
     },
+    kapatIos: "ይህን ባህሪ በመተግበሪያው ውስጥ ማጥፋት ወይም የአካባቢ ፈቃዱን በiPhone ቅንብሮች → Namaz Akışı → አካባቢ ውስጥ መቀየር ይችላሉ።",
     arkaPlan: {
       baslik: 'የዳራ አካባቢ አጠቃቀም',
       altBaslik: 'በጉዞ ላይ ራስ-ሰር ዝማኔዎች ከመብራታቸው በፊት የዳራ አካባቢ መረጃ እንዴት ጥቅም ላይ እንደሚውል ይገምግሙ።',

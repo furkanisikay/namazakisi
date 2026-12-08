@@ -25,6 +25,7 @@ export const konum: Sozluk['konum'] = {
     izinGerekli: 'Nevojitet leje',
     izinGerekliMesaj:
       'Leja e vendndodhjes në sfond nuk u dha. Te cilësimet e sistemit, shkoni te "Vendndodhja" dhe aktivizoni "Lejo gjithmonë".',
+    izinYokIos: "Nuk ka problem: vendndodhja rifreskohet sa herë që hapni aplikacionin. Që të përditësohet edhe kur aplikacioni është i mbyllur, te Cilësimet vendosni lejen e vendndodhjes \"Gjithmonë\".",
     ayarlaraGit: 'Shkoni te cilësimet',
     hataBaslik: 'Ndodhi një gabim',
     takipHatasi: 'Ndodhi një gabim gjatë konfigurimit të ndjekjes së vendndodhjes. Provoni sërish.',
@@ -120,6 +121,7 @@ export const konum: Sozluk['konum'] = {
       kabulButonMetni: 'Vazhdoni dhe hapni ekranin e lejes',
       reddetButonMetni: 'Jo tani',
     },
+    kapatIos: "Mund ta çaktivizoni këtë veçori në aplikacion ose ta ndryshoni lejen e vendndodhjes te Cilësimet e iPhone → Namaz Akışı → Vendndodhja.",
     arkaPlan: {
       baslik: 'Përdorimi i vendndodhjes në sfond',
       altBaslik: 'Para se të aktivizohet përditësimi automatik gjatë udhëtimit, shikoni si do të përdoren të dhënat e vendndodhjes në sfond.',

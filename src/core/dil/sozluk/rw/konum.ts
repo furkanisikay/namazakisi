@@ -25,6 +25,7 @@ export const konum: Sozluk['konum'] = {
     izinGerekli: 'Uruhushya rurakenewe',
     izinGerekliMesaj:
       'Uruhushya rw’aho muherereye inyuma ntirwatanzwe. Mu igenamiterere rya sisitemu, mujye kuri «Aho uri» maze mufungure «Kwemera buri gihe».',
+    izinYokIos: "Nta kibazo: aho muri havugururwa buri gihe mufunguye porogaramu. Niba mushaka ko havugururwa na porogaramu ifunze, mugire uruhushya rw'aho muri \"Buri gihe\" muri Igenamiterere.",
     ayarlaraGit: 'Kujya mu igenamiterere',
     hataBaslik: 'Hari ikitagenze neza',
     takipHatasi: 'Habaye ikibazo mu gushyiraho ikurikiranwa ry’aho muherereye. Mwongere mugerageze.',
@@ -120,6 +121,7 @@ export const konum: Sozluk['konum'] = {
       kabulButonMetni: 'Gukomeza no gufungura urupapuro rw’uruhushya',
       reddetButonMetni: 'Si ubu',
     },
+    kapatIos: "Mushobora gufunga ubu buryo muri porogaramu cyangwa mugahindura uruhushya rw’aho uri muri Igenamiterere rya iPhone → Namaz Akışı → Aho uri.",
     arkaPlan: {
       baslik: 'Ikoreshwa ry’aho muherereye inyuma',
       altBaslik: 'Mbere y’uko amavugurura yikora mu rugendo afungurwa, murebe uko amakuru y’aho muherereye inyuma azakoreshwa.',

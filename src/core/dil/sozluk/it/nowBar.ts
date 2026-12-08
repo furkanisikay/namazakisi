@@ -34,7 +34,7 @@ export const nowBar: Sozluk['nowBar'] = {
   politika: 'Google non consiglia schede sempre visibili; il telefono potrebbe ritirare il conto alla rovescia in evidenza.',
   tani: {
     samsungIpucu:
-      'In One UI 8 Samsung può legare le notifiche live di altre app nella Now Bar all’impostazione «Notifiche live per tutte le app» nelle Opzioni sviluppatore. Può attivarla e ricontrollare al prossimo conto alla rovescia. Per aprire le Opzioni sviluppatore, tocchi sette volte «Numero build» in Impostazioni > Info sul telefono > Informazioni software.',
+      'Sui telefoni Samsung il conto alla rovescia compare nella Now Bar solo se «Notifiche live» è attivo per questa app. Apra le impostazioni delle notifiche con il pulsante qui sotto, attivi l’opzione e torni a questa pagina.',
     yedekDurdu:
       'Per questo i conti alla rovescia delle preghiere ricordate dal Custode della preghiera non vengono mostrati; si riprova una volta quando cambia l’impostazione e torna nell’app.',
     desteklenmiyor: 'Questo telefono o questa versione dell’app non supporta gli aggiornamenti live.',
@@ -84,6 +84,8 @@ export const nowBar: Sozluk['nowBar'] = {
     iosKapali: 'Le Attività in tempo reale sono disattivate per questa app nelle impostazioni dell’iPhone. Può attivarle dalle impostazioni.',
     iosSinir:
       'Un’Attività in tempo reale può iniziare solo mentre l’app è aperta: il prossimo conto alla rovescia parte quando apre l’app. Una volta avviato, continua sulla schermata di blocco e nella Dynamic Island anche se chiude l’app. L’iPhone mostra un’Attività in tempo reale per al massimo {saat} ore; per periodi più lunghi, il conto alla rovescia parte {saat} ore prima della fine.',
+    iosZamanli:
+      'I conti alla rovescia di iftar, suhur e serie partono in orario anche se non apre l’app; all’avvio vedrà un breve avviso.',
     girisIos: 'Scelga il conto alla rovescia mostrato sulla schermata di blocco e nella Dynamic Island. Ne compare uno alla volta.',
     girisSamsung: 'Scelga il conto alla rovescia mostrato nella barra di stato e nella Now Bar. Ne viene messo in evidenza uno alla volta.',
     giris: 'Scelga il conto alla rovescia mostrato nella barra di stato. Ne viene messo in evidenza uno alla volta.',

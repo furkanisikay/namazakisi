@@ -25,6 +25,7 @@ export const konum: Sozluk['konum'] = {
     izinGerekli: 'Cần cấp quyền',
     izinGerekliMesaj:
       'Quyền vị trí nền chưa được cấp. Trong cài đặt hệ thống, hãy vào “Vị trí” và bật “Luôn cho phép”.',
+    izinYokIos: "Không sao: vị trí của bạn được làm mới mỗi lần bạn mở ứng dụng. Để cập nhật cả khi ứng dụng đã đóng, hãy đặt quyền vị trí thành \"Luôn luôn\" trong Cài đặt.",
     ayarlaraGit: 'Đi tới cài đặt',
     hataBaslik: 'Đã xảy ra lỗi',
     takipHatasi: 'Đã xảy ra lỗi khi thiết lập theo dõi vị trí. Hãy thử lại.',
@@ -120,6 +121,7 @@ export const konum: Sozluk['konum'] = {
       kabulButonMetni: 'Tiếp tục và mở màn hình cấp quyền',
       reddetButonMetni: 'Để sau',
     },
+    kapatIos: "Bạn có thể tắt tính năng này trong ứng dụng hoặc đổi quyền vị trí trong Cài đặt iPhone → Namaz Akışı → Vị trí.",
     arkaPlan: {
       baslik: 'Sử dụng vị trí nền',
       altBaslik: 'Trước khi bật tự động cập nhật khi đi xa, hãy xem cách dữ liệu vị trí nền được sử dụng.',

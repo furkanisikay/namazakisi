@@ -25,6 +25,7 @@ export const konum: Sozluk['konum'] = {
     izinGerekli: 'Rugsat gerek',
     izinGerekliMesaj:
       'Fon ýerleşiş rugsady berilmedi. Ulgam sazlamalarynda "Ýerleşiş" bölümine geçip, "Hemişe rugsat ber" saýlawyny açyň.',
+    izinYokIos: "Zyýany ýok: programmany her açanyňyzda ýerleşişiňiz täzelenýär. Programma ýapyk wagty hem täzelenmegini isleseňiz, Sazlamalarda ýerleşiş rugsadyny \"Hemişe\" ediň.",
     ayarlaraGit: 'Sazlamalara geçiň',
     hataBaslik: 'Bir näsazlyk ýüze çykdy',
     takipHatasi: 'Ýerleşiş yzarlamasy sazlananda bir näsazlyk ýüze çykdy. Gaýtadan synanyşyň.',
@@ -120,6 +121,7 @@ export const konum: Sozluk['konum'] = {
       kabulButonMetni: 'Dowam ediň we rugsat ekranyny açyň',
       reddetButonMetni: 'Häzir däl',
     },
+    kapatIos: "Bu aýratynlygy programmada öçürip ýa-da iPhone Sazlamalar → Namaz Akışı → Ýerleşiş bölüminde ýerleşiş rugsadyny üýtgedip bilersiňiz.",
     arkaPlan: {
       baslik: 'Fon ýerleşişiniň ulanylyşy',
       altBaslik: 'Syýahatda awtomatik täzelenme açylmazdan öň fon ýerleşiş maglumatynyň nähili ulanyljakdygy bilen tanyşyň.',

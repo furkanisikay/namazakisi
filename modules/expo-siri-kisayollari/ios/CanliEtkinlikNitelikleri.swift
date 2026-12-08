@@ -26,7 +26,7 @@ public struct NamazCanliNitelikleri: ActivityAttributes {
         public var baslangicMs: Int64
         /// Geri sayimin hedefi (vaktin cikisi), epoch ms.
         public var hedefMs: Int64
-        /// `vakit` | `cuma` | `nafile` (ikon/renk secimi).
+        /// `vakit` | `iftar` | `sahur` | `seri` | `cuma` | `nafile` (ikon/renk secimi).
         public var tema: String
         /// Yalniz vakit ogesinde: "Kildim" dugmesinin isaretleyecegi namaz gunu ve KAYIT kodu.
         public var kildimTarih: String?

@@ -26,6 +26,7 @@ export const konum: Sozluk['konum'] = {
     izinGerekli: 'A nílò àṣẹ',
     izinGerekliMesaj:
       'A kò fún ní àṣẹ ibùdó lẹ́yìn. Nínú ètò ẹ̀rọ, ẹ lọ sí "Location", kí ẹ sì tan "Allow all the time".',
+    izinYokIos: "Kò burú: a máa ń ṣe àtúnṣe ibi tí ẹ wà nígbàkúùgbà tí ẹ bá ṣí ìṣàfilọ́lẹ̀ náà. Tí ẹ bá fẹ́ kí ó máa ṣe àtúnṣe kódà tí ìṣàfilọ́lẹ̀ bá ti pa, ẹ ṣe àṣẹ ibùdó ní \"Always\" nínú Settings.",
     ayarlaraGit: 'Lọ sí ètò',
     hataBaslik: 'Nǹkan kan kò lọ dáadáa',
     takipHatasi: 'Nǹkan kan kò lọ dáadáa nígbà tí a ń ṣètò ìtọpa ibùdó. Ẹ gbìyànjú lẹ́ẹ̀kan sí i.',
@@ -121,6 +122,7 @@ export const konum: Sozluk['konum'] = {
       kabulButonMetni: 'Tẹ̀síwájú, kí ẹ sì ṣí ojú-ìwé àṣẹ',
       reddetButonMetni: 'Kì í ṣe báyìí',
     },
+    kapatIos: "Ẹ lè pa ẹ̀yà yìí nínú ìṣàfilọ́lẹ̀ tàbí kí ẹ yí àṣẹ ibùdó padà nínú iPhone Settings → Namaz Akışı → Location.",
     arkaPlan: {
       baslik: 'Lílo ibùdó lẹ́yìn',
       altBaslik: 'Kí a tó tan àfikún aládàáṣe nígbà ìrìn-àjò, ẹ ṣàyẹ̀wò bí a ó ṣe lo dátà ibùdó lẹ́yìn.',

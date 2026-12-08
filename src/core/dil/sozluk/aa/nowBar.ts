@@ -35,7 +35,7 @@ export const nowBar: Sozluk['nowBar'] = {
   politika: 'Google ayyu wakti tan kaarda ma faxa; sinni telefoon fayya le loowiyya kalaanam duddan.',
   tani: {
     samsungIpucu:
-      'One UI 8 addal, Samsung aka app sinni Now Bar addal tan live warsa Developer options addal tan "Live notifications for all apps" massossiyyal xagta. Tet fakaanaah lakal tan loowiyyal kaadu ublaanam duddan. Developer options fakaanamkeh, Settings > About phone > Software information addal "Build number" malcina adda xagisa.',
+      'Samsung telefoonal, gadda lakkoofsi Now Bar addal yaybulle "Live notifications" ta app hee fakkime waqdi qeli. Hoorà buttonih notification settings fakkaay, fakkaay, tokkel ta page fan gacaay.',
     yedekDurdu:
       'Toh sabbatah Salat Dacrisiyya siinih kassisa salaatah loowiyya ma ubbullan; massossiyya korisseeniih app fan gacteenik kaadu inki adda mokkorimta.',
     desteklenmiyor: 'Ama telefoon hinnay app versiyon live qusbisiyya ma luk geyta.',
@@ -85,6 +85,8 @@ export const nowBar: Sozluk['nowBar'] = {
     iosKapali: 'Live Activities iPhone massossiyyal ama apph alifime. Massossiyya addal fakaanam duddan.',
     iosSinir:
       'Live Activity app fakimuk sa qimbisam duddu: lakal tan loowiyya app faktaanam waqdi qimbisa. Qimbisek, app alifteenik kaadu alifo foocal kee Dynamic Island addal tatrusta. iPhone Live Activity {saat} saaqatak dagom ubulsa; xeer le waktih, loowiyya ellecabok {saat} saaqat dumak qimbisa.',
+    iosZamanli:
+      'Iftar, suhur kee serie gadda lakkoofsi app fakkinnaay inkih waqdih qimbisa; qimbisak waqdi uqbuc warsa tableh.',
     girisIos: 'Alifo foocal kee Dynamic Island addal ubbulta loowiyya doorita. Inki wakti inki ubbulta.',
     girisSamsung: 'Status bar kee Now Bar addal ubbulta loowiyya doorita. Inki wakti inki fayya haana.',
     giris: 'Status bar addal ubbulta loowiyya doorita. Inki wakti inki fayya haana.',

@@ -25,6 +25,7 @@ export const konum: Sozluk['konum'] = {
     izinGerekli: 'Toestemming nodig',
     izinGerekliMesaj:
       'Toestemming voor locatie op de achtergrond is niet gegeven. Ga in de systeeminstellingen naar "Locatie" en kies "Altijd toestaan".',
+    izinYokIos: "Geen probleem: uw locatie wordt bijgewerkt telkens als u de app opent. Wilt u dat dit ook gebeurt als de app gesloten is, zet dan de locatietoestemming op 'Altijd' in Instellingen.",
     ayarlaraGit: 'Naar instellingen',
     hataBaslik: 'Er is iets misgegaan',
     takipHatasi: 'Er is iets misgegaan bij het instellen van het volgen van de locatie. Probeer het opnieuw.',
@@ -120,6 +121,7 @@ export const konum: Sozluk['konum'] = {
       kabulButonMetni: 'Doorgaan en toestemmingsscherm openen',
       reddetButonMetni: 'Niet nu',
     },
+    kapatIos: "U kunt deze functie in de app uitzetten of de locatietoestemming wijzigen via iPhone-instellingen → Namaz Akışı → Locatie.",
     arkaPlan: {
       baslik: 'Gebruik van locatie op de achtergrond',
       altBaslik: 'Bekijk voordat automatisch bijwerken op reis wordt aangezet, hoe locatiegegevens op de achtergrond worden gebruikt.',

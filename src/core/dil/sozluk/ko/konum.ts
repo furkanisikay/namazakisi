@@ -25,6 +25,7 @@ export const konum: Sozluk['konum'] = {
     izinGerekli: '권한 필요',
     izinGerekliMesaj:
       '백그라운드 위치 권한이 허용되지 않았습니다. 시스템 설정의 "위치"에서 "항상 허용"을 켜세요.',
+    izinYokIos: "괜찮습니다. 앱을 열 때마다 위치가 새로 고쳐집니다. 앱이 닫혀 있을 때도 업데이트되게 하려면 설정에서 위치 권한을 '항상'으로 바꾸세요.",
     ayarlaraGit: '설정으로 이동',
     hataBaslik: '문제가 발생했습니다',
     takipHatasi: '위치 추적을 설정하는 중 문제가 발생했습니다. 다시 시도하세요.',
@@ -120,6 +121,7 @@ export const konum: Sozluk['konum'] = {
       kabulButonMetni: '계속하고 권한 화면 열기',
       reddetButonMetni: '나중에',
     },
+    kapatIos: "앱에서 이 기능을 끄거나 iPhone 설정 → Namaz Akışı → 위치에서 위치 권한을 변경할 수 있습니다.",
     arkaPlan: {
       baslik: '백그라운드 위치 사용',
       altBaslik: '여행 중 자동 업데이트를 켜기 전에 백그라운드 위치 데이터가 어떻게 사용되는지 확인하세요.',

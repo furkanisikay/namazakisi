@@ -34,7 +34,7 @@ export const nowBar: Sozluk['nowBar'] = {
   politika: 'Google empfiehlt keine dauerhaft sichtbaren Karten; Ihr Telefon kann die Hervorhebung wieder zurücknehmen.',
   tani: {
     samsungIpucu:
-      'Samsung kann in One UI 8 Live-Benachrichtigungen anderer Apps in der Now Bar an die Einstellung „Live notifications for all apps“ (Live-Benachrichtigungen für alle Apps) in den Entwickleroptionen knüpfen. Sie können diese Einstellung einschalten und beim nächsten Countdown erneut nachsehen. Die Entwickleroptionen öffnen Sie, indem Sie unter Einstellungen > Telefoninfo > Softwareinformationen siebenmal auf „Buildnummer“ tippen.',
+      'Auf Samsung-Telefonen erscheint der Countdown nur dann in der Now Bar, wenn „Live-Benachrichtigungen“ für diese App aktiviert ist. Öffnen Sie mit der Schaltfläche unten die Benachrichtigungseinstellungen, schalten Sie die Option ein und kehren Sie dann zu dieser Seite zurück.',
     yedekDurdu:
       'Deshalb werden die Countdowns für Gebete, an die der Gebetswächter erinnert, nicht angezeigt; wenn Sie die Einstellung ändern und zur App zurückkehren, wird es noch einmal versucht.',
     desteklenmiyor: 'Dieses Telefon oder diese App-Version unterstützt keine Live-Updates.',
@@ -84,6 +84,8 @@ export const nowBar: Sozluk['nowBar'] = {
     iosKapali: 'In den iPhone-Einstellungen sind Live-Aktivitäten für diese App ausgeschaltet. Sie können sie in den Einstellungen einschalten.',
     iosSinir:
       'Eine Live-Aktivität kann nur starten, während die App geöffnet ist: Der nächste Countdown beginnt, wenn Sie die App öffnen. Einmal gestartet, läuft er auf dem Sperrbildschirm und in der Dynamic Island weiter, auch wenn Sie die App schließen. Das iPhone zeigt eine Live-Aktivität höchstens {saat} Stunden lang; bei längeren Zeiträumen beginnt der Countdown {saat} Stunden vor dem Ende.',
+    iosZamanli:
+      'Iftar-, Sahur- und Serien-Countdowns starten dagegen pünktlich, auch wenn Sie die App nicht öffnen; beim Start sehen Sie einen kurzen Hinweis.',
     girisIos: 'Wählen Sie den Countdown für den Sperrbildschirm und die Dynamic Island. Es wird jeweils einer angezeigt.',
     girisSamsung: 'Wählen Sie den Countdown für die Statusleiste und die Now Bar. Es wird jeweils einer hervorgehoben.',
     giris: 'Wählen Sie den Countdown für die Statusleiste. Es wird jeweils einer hervorgehoben.',

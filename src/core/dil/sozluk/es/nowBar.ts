@@ -34,7 +34,7 @@ export const nowBar: Sozluk['nowBar'] = {
   politika: 'Google no recomienda las tarjetas siempre visibles; su teléfono puede retirar el destacado.',
   tani: {
     samsungIpucu:
-      'En One UI 8, Samsung puede vincular la entrada de las notificaciones en directo de otras aplicaciones en la Now Bar al ajuste «Live notifications for all apps» (notificaciones en directo para todas las aplicaciones) de las Opciones de desarrollador. Puede activarlo y volver a comprobarlo en la próxima cuenta atrás. Las Opciones de desarrollador se abren tocando siete veces «Número de compilación» en Ajustes > Información del teléfono > Información de software.',
+      'En los teléfonos Samsung, la cuenta atrás solo aparece en la Now Bar si «Notificaciones en directo» está activado para esta aplicación. Abra los ajustes de notificaciones con el botón de abajo, actívelo y vuelva a esta página.',
     yedekDurdu:
       'Por eso no se muestra la cuenta atrás de los rezos que el Guardián del rezo le recuerda; se vuelve a intentar cuando cambie el ajuste y vuelva a la aplicación.',
     desteklenmiyor: 'Este teléfono o esta versión de la aplicación no admite las actualizaciones en directo.',
@@ -84,6 +84,8 @@ export const nowBar: Sozluk['nowBar'] = {
     iosKapali: 'Las actividades en directo están desactivadas para esta aplicación en los ajustes del iPhone. Puede activarlas en los ajustes.',
     iosSinir:
       'Una actividad en directo solo puede iniciarse con la aplicación abierta: la siguiente cuenta atrás empieza cuando abre la aplicación. Una vez iniciada, sigue en la pantalla de bloqueo y en la Dynamic Island aunque cierre la aplicación. El iPhone muestra una actividad en directo durante {saat} horas como máximo; en intervalos más largos, la cuenta atrás empieza {saat} horas antes del final.',
+    iosZamanli:
+      'Las cuentas atrás del iftar, el suhur y la racha empiezan a tiempo aunque no abra la aplicación; al empezar verá un breve aviso.',
     girisIos: 'Elija la cuenta atrás que se verá en la pantalla de bloqueo y en la Dynamic Island. Solo se ve una a la vez.',
     girisSamsung: 'Elija la cuenta atrás que se verá en la barra de estado y en la Now Bar. Solo se destaca una a la vez.',
     giris: 'Elija la cuenta atrás que se verá en la barra de estado. Solo se destaca una a la vez.',

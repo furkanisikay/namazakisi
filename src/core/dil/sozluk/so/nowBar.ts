@@ -34,7 +34,7 @@ export const nowBar: Sozluk['nowBar'] = {
   politika: 'Google kuma taliyo kaararka had iyo jeer shidan; taleefankaagu wuu ka saari karaa tirinta la soo bandhigay.',
   tani: {
     samsungIpucu:
-      'One UI 8, Samsung waxay ku xiri kartaa ogeysiisyada tooska ah ee barnaamijyada kale ee Now Bar dejinta "Live notifications for all apps" ee "Developer options". Waad shidi kartaa oo mar kale hubin kartaa tirinta xigta. Si aad u furto "Developer options", toddoba jeer taabo "Build number" Dejinta > "About phone" > "Software information".',
+      'Taleefannada Samsung, tirinta gadaal waxay ka muuqataa Now Bar keliya marka "Ogeysiisyada tooska ah" (Live notifications) loo shido abkan. Ku fur dejinta ogeysiisyada badhanka hoose, shid, kadibna ku soo noqo boggan.',
     yedekDurdu:
       'Taas darteed tirinta salaadaha Ilaaliyaha Salaaddu kuu xusuusiyo lama muujiyo; mar kale ayaa la isku dayaa marka aad beddesho dejinta oo ku noqoto barnaamijka.',
     desteklenmiyor: 'Taleefankan ama noocan barnaamijku ma taageeraan cusboonaysiinta tooska ah.',
@@ -84,6 +84,8 @@ export const nowBar: Sozluk['nowBar'] = {
     iosKapali: 'Hawlaha tooska ah waa laga damiyay barnaamijkan dejinta iPhone-ka. Waxaad dejinta u isticmaali kartaa inaad shiddo.',
     iosSinir:
       'Hawl toos ah waxay bilaabmi kartaa oo kaliya inta barnaamijku furan yahay: tirinta xigta waxay bilaabanaysaa marka aad furto barnaamijka. Markay bilaabato, waxay ka sii socotaa shaashadda qufulka iyo Dynamic Island xitaa haddii aad xirto barnaamijka. iPhone-ku wuxuu muujiyaa hawl toos ah ugu badnaan {saat} saacadood; muddooyinka ka dheer, tirintu waxay bilaabataa {saat} saacadood ka hor dhammaadka.',
+    iosZamanli:
+      'Tirinta gadaal ee afurka, suxuurka iyo isku xigxigga waxay ku bilaabmaan waqtigooda xitaa haddii aadan furin abka; marka ay bilaabmaan waxaad arki doontaa digniin gaaban.',
     girisIos: 'Dooro tirinta ka muuqata shaashadda qufulka iyo Dynamic Island. Mid ayaa muuqda markiiba.',
     girisSamsung: 'Dooro tirinta ka muuqata xarigga xaaladda iyo Now Bar. Mid ayaa la soo bandhigaa markiiba.',
     giris: 'Dooro tirinta ka muuqata xarigga xaaladda. Mid ayaa la soo bandhigaa markiiba.',

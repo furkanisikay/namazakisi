@@ -34,7 +34,7 @@ export const nowBar: Sozluk['nowBar'] = {
   politika: 'Google nkamfo kaad a ɛda adi daa nkyerɛ; wo fon betumi ayi berɛ a aka a wɔakyerɛ no titiriw no.',
   tani: {
     samsungIpucu:
-      'Wɔ One UI 8 mu no, Samsung betumi de app afoforo amaneɛbɔ a ɛkɔ so wɔ Now Bar mu abɔ "Live notifications for all apps" nhyehyɛe a ɛwɔ Developer options mu ho. Wobɛtumi abue na woahwɛ bio wɔ berɛ a aka a ɛdi hɔ mu. Sɛ wopɛ sɛ wobue Developer options a, mia "Build number" mprɛ nson wɔ Settings > About phone > Software information mu.',
+      'Wɔ Samsung fon so no, akontaabu a ɛsan akyi no pue wɔ Now Bar mu bere a wɔabue "Live notifications" ama saa app yi nko ara. Fa button a ɛwɔ ase hɔ no bue nkra nhyehyɛe, bue no, na san bra krataafa yi so.',
     yedekDurdu:
       'Ɛno nti na wɔnkyerɛ berɛ a aka ma Nyamefrɛ a Nyamefrɛ Wɛmfoɔ no kae wo ho; wɔbɛsan abɔ mmɔden prɛko sɛ wosesa nhyehyɛe no na wosan ba app no mu a.',
     desteklenmiyor: 'Fon yi anaa app yi nni amaneɛbɔ a ɛkɔ so.',
@@ -84,6 +84,8 @@ export const nowBar: Sozluk['nowBar'] = {
     iosKapali: 'Wɔadum Live Activities ma app yi wɔ iPhone nhyehyɛe mu. Wobɛtumi de nhyehyɛe abue.',
     iosSinir:
       'Live Activity tumi hyɛ ase berɛ a app no abue nko ara: berɛ a aka a ɛdi hɔ hyɛ ase sɛ wobue app no a. Sɛ ahyɛ ase a, ɛkɔ so wɔ skrin a wato mu so ne Dynamic Island mu ɛmpo sɛ wototo app no mu a. iPhone kyerɛ Live Activity nnɔnhwere {saat} pɛ; berɛ a ɛware sen saa no, berɛ a aka no hyɛ ase nnɔnhwere {saat} ansa na awieɛ adu.',
+    iosZamanli:
+      'Iftar, suhur ne toatoaso akontaabu a ɛsan akyi no fi ase bere a ɛsɛ mpo sɛ wommue app no a; sɛ ɛfi ase a wobɛhunu kɔkɔbɔ tiawa bi.',
     girisIos: 'Paw berɛ a aka a ɛda adi wɔ skrin a wato mu so ne Dynamic Island mu. Baako pɛ na ɛda adi berɛ koro.',
     girisSamsung: 'Paw berɛ a aka a ɛda adi wɔ tebea nsensanee ne Now Bar mu. Baako pɛ na wɔkyerɛ titiriw berɛ koro.',
     giris: 'Paw berɛ a aka a ɛda adi wɔ tebea nsensanee mu. Baako pɛ na wɔkyerɛ titiriw berɛ koro.',

@@ -34,7 +34,7 @@ export const nowBar: Sozluk['nowBar'] = {
   politika: 'Google tewagira kaadi eziri ku bulijjo; essimu yo eyinza okuggyawo okubala okulondeddwa.',
   tani: {
     samsungIpucu:
-      'Mu One UI 8, Samsung eyinza okugatta obubaka obw’obutereevu obw’app endala mu Now Bar ku ntegeka “Live notifications for all apps” mu Developer options. Osobola okugiteekako n’okebera nate ku kubala okuddako. Okuggulawo Developer options, nyiga “Build number” emirundi musanvu mu Settings > About phone > Software information.',
+      'Ku masimu ga Samsung, okubala okudda emabega kulabika mu Now Bar wokka nga "Live notifications" zikoleddwa ku app eno. Ggulawo ensengeka z\'obubaka ng\'okozesa eppeesa wansi, ozikoleeze, oluvannyuma okomewo ku lupapula luno.',
     yedekDurdu:
       'Eno y’ensonga lwaki okubala kw’esswala Omukuumi w’Esswala z’akujjukiza tekulabika; kugezesebwa omulundi omulala gumu bw’okyusa entegeka n’oddayo mu app.',
     desteklenmiyor: 'Essimu eno oba enkyusa ya app eno tewagira bipya mu butereevu.',
@@ -84,6 +84,8 @@ export const nowBar: Sozluk['nowBar'] = {
     iosKapali: 'Live Activities ziggyiddwako ku app eno mu ntegeka za iPhone. Osobola okukozesa entegeka okuziteekako.',
     iosSinir:
       'Live Activity esobola okutandika app bw’eba ng’egguddwa: okubala okuddako kutandika bw’oggulawo app. Bwe kumala okutandika, kugenda mu maaso ku lupapula lw’okusiba ne mu Dynamic Island ne bw’oggalawo app. iPhone eraga Live Activity okumala essaawa {saat} ezisinga; ku biseera ebiwanvu, okubala kutandika essaawa {saat} ng’enkomerero tennatuuka.',
+    iosZamanli:
+      'Okubala okudda emabega okw\'iftar, suhoor n\'olunyiriri kutandika mu budde ne bw\'otaggula app; bwe kutandika ojja kulaba okulabula okumpi.',
     girisIos: 'Londa okubala ekiseera okulabika ku lupapula lw’okusiba ne mu Dynamic Island. Kumu kwe kulabika omulundi gumu.',
     girisSamsung: 'Londa okubala ekiseera okulabika mu bbaala y’embeera ne mu Now Bar. Kumu kwe kulagibwa omulundi gumu.',
     giris: 'Londa okubala ekiseera okulabika mu bbaala y’embeera. Kumu kwe kulagibwa omulundi gumu.',

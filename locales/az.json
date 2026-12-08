@@ -1,7 +1,7 @@
 {
   "NSLocationWhenInUseUsageDescription": "Məkanınız olduğunuz yer üçün namaz vaxtlarını dəqiq hesablamaq üçün istifadə olunur. Məkanınız cihazınızda qalır.",
-  "NSLocationAlwaysAndWhenInUseUsageDescription": "Məkanınız olduğunuz yer üçün namaz vaxtlarını dəqiq hesablamaq və “Məsciddəyəm” açıqdırsa, məscidə girəndə Namaz rejimini açmaq üçün istifadə olunur. Məkanınız cihazınızda qalır.",
-  "NSLocationAlwaysUsageDescription": "Məkanınız şəhəri dəyişdikdə namaz vaxtlarını avtomatik yeniləmək və “Məsciddəyəm” açıqdırsa, məscidə girəndə Namaz rejimini açmaq üçün istifadə olunur. Məkanınız cihazınızda qalır.",
+  "NSLocationAlwaysAndWhenInUseUsageDescription": "Şəhər dəyişdikdə, tətbiqi açmasanız belə, namaz vaxtlarını yeni şəhərinizə görə yeniləmək üçün məkanınız istifadə olunur. Məkanınız cihazınızdan çıxmır.",
+  "NSLocationAlwaysUsageDescription": "Şəhər dəyişdikdə, tətbiqi açmasanız belə, namaz vaxtlarını yeni şəhərinizə görə yeniləmək üçün məkanınız istifadə olunur. Məkanınız cihazınızdan çıxmır.",
   "NSCameraUsageDescription": "Kamera qiblə istiqamətini kamera görüntüsü üzərində göstərmək və televizorunuzdakı cütləşdirmə kodunu oxumaq üçün istifadə olunur. Görüntülər saxlanılmır və heç vaxt cihazınızdan çıxmır.",
   "NSCalendarsUsageDescription": "Təqvimə giriş namaz vaxtlarını təqviminizə əlavə etmək və açsanız, təqviminizdəki tədbirlərin namaz vaxtı ilə üst-üstə düşüb-düşmədiyini yoxlamaq üçün istifadə olunur. Təqvim məlumatlarınız cihazınızda qalır.",
   "NSCalendarsFullAccessUsageDescription": "Təqvimə giriş namaz vaxtlarını təqviminizə əlavə etmək və açsanız, təqviminizdəki tədbirlərin namaz vaxtı ilə üst-üstə düşüb-düşmədiyini yoxlamaq üçün istifadə olunur. Təqvim məlumatlarınız cihazınızda qalır.",

@@ -25,6 +25,7 @@ export const konum: Sozluk['konum'] = {
     izinGerekli: 'Behörighet behövs',
     izinGerekliMesaj:
       'Behörighet för plats i bakgrunden beviljades inte. Gå till ”Plats” i systeminställningarna och slå på ”Tillåt alltid”.',
+    izinYokIos: "Det gör inget: din plats uppdateras varje gång du öppnar appen. Om den ska uppdateras även när appen är stängd ställer du in platsbehörigheten på ”Alltid” i Inställningar.",
     ayarlaraGit: 'Gå till inställningar',
     hataBaslik: 'Något gick fel',
     takipHatasi: 'Något gick fel när platsspårningen ställdes in. Försök igen.',
@@ -120,6 +121,7 @@ export const konum: Sozluk['konum'] = {
       kabulButonMetni: 'Fortsätt och öppna behörighetsskärmen',
       reddetButonMetni: 'Inte nu',
     },
+    kapatIos: "Du kan stänga av funktionen i appen eller ändra platsbehörigheten i iPhone Inställningar → Namaz Akışı → Plats.",
     arkaPlan: {
       baslik: 'Användning av plats i bakgrunden',
       altBaslik: 'Innan automatiska uppdateringar på resa slås på, läs hur platsdata i bakgrunden används.',

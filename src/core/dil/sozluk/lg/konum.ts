@@ -25,6 +25,7 @@ export const konum: Sozluk['konum'] = {
     izinGerekli: 'Olukusa lwetaagisa',
     izinGerekliMesaj:
       'Olukusa lw’ekifo mu nnyuma teruweereddwa. Mu ntegeka za sisitemu, genda ku “Location” oteekeko “Allow all the time”.',
+    izinYokIos: "Si kizibu: ekifo kyo kizzibwa buggya buli lw'oggula app. Bw'oba oyagala kizzibwe buggya ne bwe app eba nzigale, kola olukusa lw'ekifo \"Always\" mu Settings.",
     ayarlaraGit: 'Genda mu ntegeka',
     hataBaslik: 'Waliwo ekitatambudde bulungi',
     takipHatasi: 'Waliwo ekitatambudde bulungi nga okulondoola ekifo kuteekebwateekebwa. Ddamu ogezeeko.',
@@ -120,6 +121,7 @@ export const konum: Sozluk['konum'] = {
       kabulButonMetni: 'Genda mu maaso oggulewo olupapula lw’olukusa',
       reddetButonMetni: 'Si kati',
     },
+    kapatIos: "Osobola okuggyako ekintu kino mu app oba okukyusa olukusa lw’ekifo mu iPhone Settings → Namaz Akışı → Location.",
     arkaPlan: {
       baslik: 'Enkozesa y’ekifo mu nnyuma',
       altBaslik: 'Nga okuzza obuggya kwokka ng’otambula tekunnateekebwako, kebera engeri ebikwata ku kifo mu nnyuma gye binaakozesebwamu.',

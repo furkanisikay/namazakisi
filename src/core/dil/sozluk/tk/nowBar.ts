@@ -34,7 +34,7 @@ export const nowBar: Sozluk['nowBar'] = {
   politika: 'Google hemişe açyk kartlary maslahat bermeýär; telefonyňyz öňe çykarylan sanawy aýryp biler.',
   tani: {
     samsungIpucu:
-      'One UI 8-de Samsung beýleki programmalaryň Now Bar-daky janly habarnamalaryny Dörediji opsiýalaryndaky "Live notifications for all apps" sazlamasyna bagly edip biler. Ony açyp, indiki sanawda gaýtadan barlap bilersiňiz. Dörediji opsiýalaryny açmak üçin Sazlamalar > Telefon barada > Programma üpjünçiligi maglumaty bölüminde "Gurama belgisi" ýazgysyna ýedi gezek basyň.',
+      'Samsung telefonlarynda yzyna sanaw Now Bar-da diňe şu programma üçin "Göni bildirişler" açyk bolsa görünýär. Aşakdaky düwme bilen bildiriş sazlamalaryny açyň, ony açyň, soňra şu sahypa gaýdyp geliň.',
     yedekDurdu:
       'Şonuň üçin Namaz goragçysynyň ýatladýan namazlarynyň sanawlary görkezilmeýär; sazlamany üýtgedip programma gaýdyp gelseňiz, ýene bir gezek synanyşylýar.',
     desteklenmiyor: 'Bu telefon ýa-da programmanyň wersiýasy janly täzelenmeleri goldamaýar.',
@@ -84,6 +84,8 @@ export const nowBar: Sozluk['nowBar'] = {
     iosKapali: 'iPhone sazlamalarynda bu programma üçin Janly işjeňlikler öçürilen. Olary sazlamalardan açyp bilersiňiz.',
     iosSinir:
       'Janly işjeňlik diňe programma açyk wagty başlap bilýär: indiki sanaw programmany açanyňyzda başlaýar. Başlandan soň programmany ýapsaňyz hem gulp ekranynda we Dynamic Island-da dowam edýär. iPhone Janly işjeňligi iň köp {saat} sagat görkezýär; has uzak döwürlerde sanaw gutarmagyna {saat} sagat galanda başlaýar.',
+    iosZamanli:
+      'Agyz açar, agyz bekleme we yzygiderlik yzyna sanawy programmany açmasaňyz hem wagtynda başlaýar; başlanda gysga duýduryş görersiňiz.',
     girisIos: 'Gulp ekranynda we Dynamic Island-da görkezilýän sanawy saýlaň. Bir wagtda biri görünýär.',
     girisSamsung: 'Ýagdaý setirinde we Now Bar-da görkezilýän sanawy saýlaň. Bir wagtda biri öňe çykarylýar.',
     giris: 'Ýagdaý setirinde görkezilýän sanawy saýlaň. Bir wagtda biri öňe çykarylýar.',
