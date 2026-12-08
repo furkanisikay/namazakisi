@@ -4,9 +4,10 @@
 > yaparken karakter sınırlarına dikkat edin — Apple sınırı aşan metni kaydetmez.
 >
 > **Doğruluk kuralı (App Review 2.3.1):** burada yazan her cümle iOS'ta GERÇEKTEN
-> çalışmalı. Android'e özgü özellikler (ana ekran widget'ları, geri sayım bildirimleri,
-> kendi müziğini bildirim sesi yapma, Play Store içi güncelleme) bu metinlerde
-> **GEÇMEZ** — Apple yanlış vaadi reddeder.
+> çalışmalı. iPhone'da bugün olmayanlar (iftar, sahur ve seri geri sayımı, şehir
+> değişince arka planda konum takibi, sistem ses seçicisi ve titreşim seçimi, Play
+> Store içi güncelleme) bu metinlerde **GEÇMEZ** — Apple yanlış vaadi reddeder. Güncel
+> liste: `docs/ajan/ios.md` özellik tablosu.
 
 ## Alanlar
 
@@ -99,7 +100,7 @@ https://github.com/furkanisikay/namazakisi
 | Alan | Değer | Durum |
 |---|---|---|
 | Destek adresi (Support URL) | `https://github.com/furkanisikay/namazakisi/issues` | Hazır |
-| Gizlilik politikası (Privacy Policy URL) | — | **EKSİK — yayımlanmalı** |
+| Gizlilik politikası (Privacy Policy URL) | `https://furkanisikay.github.io/namazakisi/app-store/gizlilik-politikasi` (kaynak `docs/app-store/gizlilik-politikasi.md`) | Hazır |
 | Pazarlama adresi (Marketing URL, opsiyonel) | `https://github.com/furkanisikay/namazakisi` | Hazır |
 
 ## App Privacy (veri toplama beyanı)
@@ -167,8 +168,8 @@ Apple iki boyut istiyor: **6.9"** (iPhone 17 Pro Max vb.) ve **6.5"**.
 
 # Google Play kayıt metinleri
 
-> Play **Android**'dir: App Store metninde bilinçli olarak geçmeyen widget, akıllı
-> konum takibi ve uygulama içi güncelleme burada **geçer**. `scripts/play-magaza.js`
+> Play **Android**'dir: App Store metninde bilinçli olarak geçmeyen geri sayım
+> bildirimleri, akıllı konum takibi ve uygulama içi güncelleme burada **geçer**. `scripts/play-magaza.js`
 > aşağıdaki üç bloğu birebir okur — başlıkları değiştirmeyin.
 
 #### Play — uygulama adı
