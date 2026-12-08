@@ -40,6 +40,7 @@ export const KAYNAK_BILGILERI: Record<DefterKaynagi, { ad: string; ikon: string 
     nafile: { get ad() { return metin().hatirlatma.sinir.kaynak.nafile; }, ikon: 'star-and-crescent' },
     vakitBildirimi: { get ad() { return metin().hatirlatma.sinir.kaynak.vakitBildirimi; }, ikon: 'bell' },
     cuma: { get ad() { return metin().hatirlatma.sinir.kaynak.cuma; }, ikon: 'mosque' },
+    oruc: { get ad() { return metin().oruc.baslik; }, ikon: 'moon' },
     camiyeGit: { get ad() { return metin().hatirlatma.sinir.kaynak.camiyeGit; }, ikon: 'walking' },
     takvimCakisma: { get ad() { return metin().hatirlatma.sinir.kaynak.takvimCakisma; }, ikon: 'calendar-times' },
     gunSonu: { get ad() { return metin().hatirlatma.sinir.kaynak.gunSonu; }, ikon: 'fire' },

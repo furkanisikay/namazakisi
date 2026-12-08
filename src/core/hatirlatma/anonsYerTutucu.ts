@@ -25,7 +25,7 @@ import { dakikaUyumu } from '../dil/sure';
 import { sablonlar, sablonuYerellestir, type SablonListesi } from './anonsSablonlari';
 
 /** Hatırlatma yüzeyleri (ekran ve sözlük ayrımı). */
-export type HatirlatmaYuzeyi = 'muhafiz' | 'nafile' | 'cuma' | 'camiyeGit' | 'yatis' | 'takvim';
+export type HatirlatmaYuzeyi = 'muhafiz' | 'nafile' | 'cuma' | 'camiyeGit' | 'yatis' | 'takvim' | 'oruc';
 
 /** Editörde çip olarak eklenen yer tutucu. */
 export interface YerTutucu {
@@ -120,6 +120,7 @@ const SABLON_LISTESI: Record<Exclude<HatirlatmaYuzeyi, 'muhafiz'>, SablonListesi
     camiyeGit: 'camiyeGit',
     yatis: 'yatis',
     takvim: 'takvim',
+    oruc: 'oruc',
 };
 
 /**
@@ -141,5 +142,7 @@ export const ANONS_SOZLUKLERI: Readonly<Record<HatirlatmaYuzeyi, YuzeySozlugu>> 
         yatis: { yerTutucular: [{ anahtar: '{vakit}', etiket: c.yatsi }, SURE], sablonlar: sablon('yatis') },
         // Etkinlik adı/saati için yer tutucu YOK (gizlilik).
         takvim: { yerTutucular: [VAKIT, SURE], sablonlar: sablon('takvim') },
+        // Sahurun vakti hep imsaktır; yalnız dakika yer tutucusu.
+        oruc: { yerTutucular: [SURE], sablonlar: sablon('oruc') },
     };
 });

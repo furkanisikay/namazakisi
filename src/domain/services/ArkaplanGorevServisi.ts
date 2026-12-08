@@ -14,6 +14,7 @@ import * as BackgroundFetch from 'expo-background-fetch';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { ArkaplanMuhafizServisi, ArkaplanMuhafizAyarlari } from './ArkaplanMuhafizServisi';
 import { CumaHatirlatmaServisi, CumaKoordinat } from './CumaHatirlatmaServisi';
+import { OrucHatirlatmaServisi } from './OrucHatirlatmaServisi';
 import { NafileHatirlatmaServisi } from './NafileHatirlatmaServisi';
 import { CamiyeGitHatirlatmaServisi } from './CamiyeGitHatirlatmaServisi';
 import { WearSenkronServisi } from './WearSenkronServisi';
@@ -369,6 +370,17 @@ TaskManager.defineTask(BILDIRIM_YENILEME_GOREVI, async () => {
             );
         } catch (e) {
             Logger.error('ArkaplanGorev', 'Cuma hatırlatması tazelenemedi', e);
+        }
+
+        // ADIM 1.51: SAHURA KALDIRMA (issue #426) — cuma ile aynı gerekçe: muhafızdan
+        // bağımsız, sonlu pencere (7/3 gün); erken dönüşlerden ÖNCE tazelenir.
+        try {
+            await OrucHatirlatmaServisi.getInstance().hatirlatmalariGuncelle(
+                await arkaplandaKoordinatOku(),
+                bekleyenOkuyucu
+            );
+        } catch (e) {
+            Logger.error('ArkaplanGorev', 'Sahur hatırlatması tazelenemedi', e);
         }
 
         // ADIM 1.52: "CAMİDE KILACAĞIM" HATIRLATMASI (issue #292) — cuma ile AYNI

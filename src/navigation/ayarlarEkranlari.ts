@@ -16,6 +16,7 @@ export const AYARLAR_EKRANLARI = [
   'Hatirlatmalar',
   'VakitGirinceAyarlari',
   'CumaHatirlatmaAyarlari',
+  'OrucAyarlari',
   'CamiyeGitAyarlari',
   'YatisHatirlatmaAyarlari',
   'TakvimCakismaAyarlari',

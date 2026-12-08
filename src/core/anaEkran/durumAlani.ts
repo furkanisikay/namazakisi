@@ -11,13 +11,15 @@
  * hemen ardındadır: o an kerahat/muhafız zamana bağlıdır, izin onarımı birkaç dakika bekleyebilir;
  * ama toparlanma ve yolculuk bilgisinden önemlidir (izin yoksa HİÇBİR hatırlatma gelmez). Muhafız ile
  * kerahat birlikteyse TEK kartta birleşir (`durumlariBirlestir`), muhafız önde.
+ * Ramazan hazırlığı (tek dokunuşla sahura kaldırma) yılda bir hafta görünür; toparlanma bandının
+ * arkasında kalsaydı fırsat kaçardı, izin onarımından ise önemsizdir.
  * Sade görünüme dönüş bir UYARI değil kalıcı gezinme bağlantısıdır → alana girmez
  * (başlığın altında küçük bağlantı; "+N daha" arkasında kaybolmasın).
  */
 
-export type DurumAnahtari = 'kerahat' | 'muhafiz' | 'kurulum' | 'toparlanma' | 'seferilik';
+export type DurumAnahtari = 'kerahat' | 'muhafiz' | 'kurulum' | 'ramazanHazirlik' | 'toparlanma' | 'seferilik';
 
-export const DURUM_ONCELIGI: readonly DurumAnahtari[] = ['kerahat', 'muhafiz', 'kurulum', 'toparlanma', 'seferilik'];
+export const DURUM_ONCELIGI: readonly DurumAnahtari[] = ['kerahat', 'muhafiz', 'kurulum', 'ramazanHazirlik', 'toparlanma', 'seferilik'];
 
 export interface DurumSecimi {
     /** Görünen tek uyarı (yoksa `null` → alan hiç çizilmez). */

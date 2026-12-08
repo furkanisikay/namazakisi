@@ -100,6 +100,7 @@ const TANIMLAR: KayitTanimi[] = [
   { id: 'sadeGorunum', sayfa: 'GorünumAyarlari', grup: 'gorunum', capa: 'sadeGorunum' }, // dil-haric: kimlik (rota adı)
   { id: 'vakitBildirimleri', sayfa: 'VakitGirinceAyarlari', grup: 'hatirlatmalar', capa: 'vakitBildirimleri' },
   { id: 'cumaHatirlatmasi', sayfa: 'CumaHatirlatmaAyarlari', grup: 'hatirlatmalar', capa: 'cumaHatirlatmasi' },
+  { id: 'orucSahur', sayfa: 'OrucAyarlari', grup: 'hatirlatmalar', capa: 'orucSahur' },
   { id: 'yatisHatirlatmasi', sayfa: 'YatisHatirlatmaAyarlari', grup: 'hatirlatmalar', capa: 'yatisHatirlatmasi' },
   { id: 'camiyeGitHatirlatmasi', sayfa: 'CamiyeGitAyarlari', grup: 'hatirlatmalar', capa: 'camiyeGitHatirlatmasi' },
   { id: 'takvimCakismaUyarisi', sayfa: 'TakvimCakismaAyarlari', grup: 'hatirlatmalar', capa: 'takvimCakismaUyarisi' },

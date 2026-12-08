@@ -54,6 +54,7 @@ import { tarihiISOFormatinaCevir } from '../utils/TarihYardimcisi';
 import { YATIS_PLAN_GUN_SAYISI, yatisPlaniOlustur, type YatisAyarlari } from '../yatis/yatisPlani';
 import { muhafizUyarilanVakitleriBul, sayacBaslangicEsikleriHesapla } from '../utils/vakitSayacYardimcisi';
 import { cumaPlaniOlustur, type CumaPlanAyarlari } from './cumaPlani';
+import { orucPlaniOlustur, ORUC_UFKU_GUN, type OrucPlanAyarlari } from './orucPlani';
 import { ekAlarmKurarMi, ekAnonsAlarmiKurarMi } from '../hatirlatma/ekPlan';
 import type { UyariPlani } from '../muhafiz/motorAdaptoru';
 import { camiyeGitPlaniOlustur, CAMIYE_GIT_PLAN_GUN_SAYISI, type CamiyeGitPlanAyarlari } from './camiyeGitPlani';
@@ -69,6 +70,8 @@ import {
     ANDROID_MUHAFIZ_PAYI,
     ANDROID_NAFILE_PAYI,
     ANDROID_CUMA_PAYI,
+    ANDROID_ORUC_PAYI,
+    IOS_ALARMKIT_ORUC_PAYI,
     ANDROID_CAMIYE_GIT_PAYI,
     ANDROID_YATIS_PAYI,
     ANDROID_TAKVIM_CAKISMA_PAYI,
@@ -91,6 +94,7 @@ export type DefterKaynagi =
     | 'alarm'
     | 'vakitBildirimi'
     | 'cuma'
+    | 'oruc'
     | 'camiyeGit'
     | 'nafile'
     | 'gunSonu'
@@ -107,6 +111,7 @@ export const DEFTER_KAYNAK_SIRASI: DefterKaynagi[] = [
     'nafile',
     'vakitBildirimi',
     'cuma',
+    'oruc',
     'camiyeGit',
     'gunSonu',
     'yatis',
@@ -154,6 +159,8 @@ export interface DefterGirdisi {
     muhafiz?: { aktif: boolean; matris: MuhafizMatrisi; geceSessizligi?: GeceSessizligi } | null;
     vakitBildirimi?: VakitBildirimPlanAyarlari | null;
     cuma?: CumaPlanAyarlari | null;
+    /** Sahura kaldırma (issue #426). */
+    oruc?: OrucPlanAyarlari | null;
     /** "Camide kılacağım" (issue #292). Cuma öğlesi çakışması `cuma.aktif`'ten okunur. */
     camiyeGit?: CamiyeGitPlanAyarlari | null;
     nafile?: NafileAyarlari | null;
@@ -301,6 +308,18 @@ export function bildirimDefteriOlustur(g: DefterGirdisi): DefterKaydi[] {
         guvenli(() => {
             const plan = cumaPlaniOlustur(koordinat, ayar, g.simdi, ozelGundeMi, android ? { alarmButcesi: ANDROID_CUMA_PAYI } : {});
             ekYuzeyiSay('cuma', plan, IOS_ALARMKIT_CUMA_PAYI);
+        });
+    }
+
+    // ── Sahura kaldırma ── (servisle AYNI üretici + seçenekler; issue #426)
+    if (koordinat && g.oruc?.aktif) {
+        const ayar = g.oruc;
+        guvenli(() => {
+            const plan = orucPlaniOlustur(koordinat, ayar, g.simdi, ozelGundeMi, {
+                ufukGun: ORUC_UFKU_GUN[g.platform],
+                ...(android ? { alarmButcesi: ANDROID_ORUC_PAYI } : {}),
+            });
+            ekYuzeyiSay('oruc', plan, IOS_ALARMKIT_ORUC_PAYI);
         });
     }
 

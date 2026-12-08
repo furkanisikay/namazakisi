@@ -21,6 +21,7 @@ import { TakvimCakismaBolumu } from '../../components/takvimCakisma/TakvimCakism
 import { VakitGirinceBolumu } from '../../components/hatirlatmalar/VakitGirinceBolumu';
 import { GunSonuBolumu } from '../../components/hatirlatmalar/GunSonuBolumu';
 import { OzelGunBolumu } from '../../components/hatirlatmalar/OzelGunBolumu';
+import { OrucBolumu } from '../../components/oruc/OrucBolumu';
 
 const Kabuk: React.FC<{ capa: CapaId; children: React.ReactNode }> = ({ capa, children }) => {
     const renkler = useRenkler();
@@ -55,6 +56,7 @@ export const CamiyeGitSayfasi = sayfa('camiyeGitHatirlatmasi', CamiyeGitBolumu);
 export const YatisHatirlatmaSayfasi = sayfa('yatisHatirlatmasi', () => <YatisHatirlatmaBolumu baslikGizle />);
 export const GunSonuSayfasi = sayfa('gunSonuBildirimi', GunSonuBolumu);
 export const OzelGunSayfasi = sayfa('ozelGunModu', OzelGunBolumu);
+export const OrucSayfasi = sayfa('orucSahur', OrucBolumu);
 
 /** Takvim çakışması: Hatırlatmalar'daki anahtar `ac: true` ile gelirse açma akışı başlar. */
 const TakvimCakismaIcerik: React.FC = () => {

@@ -20,6 +20,7 @@ export { HatirlatmalarSayfasi } from './Hatirlatmalar/HatirlatmalarSayfasi';
 export {
   VakitGirinceSayfasi,
   CumaHatirlatmaSayfasi,
+  OrucSayfasi,
   CamiyeGitSayfasi,
   YatisHatirlatmaSayfasi,
   TakvimCakismaSayfasi,

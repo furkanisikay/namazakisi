@@ -30,11 +30,14 @@ import { camiyeGitAyariniGuncelle } from '../../store/camiyeGitSlice';
 import { yatisHatirlatmaAyariniGuncelle } from '../../store/yatisHatirlatmaSlice';
 import { takvimCakismaAyarlariniYukle, takvimCakismaAyariniGuncelle } from '../../store/takvimCakismaSlice';
 import { seriAyarlariniGuncelle } from '../../store/seriSlice';
+import { tarihiISOFormatinaCevir } from '../../../core/utils/TarihYardimcisi';
+import { orucAyariniGuncelle } from '../../store/orucSlice';
 import { adimYukuArtiyorMu } from '../../../core/hatirlatma/adimDizisi';
 import {
     camiyeGitOzeti,
     cumaOzeti,
     gunSonuOzeti,
+    orucOzeti,
     ozelGunOzeti,
     takvimCakismaOzeti,
     vakitCikmadanOzeti,
@@ -150,6 +153,7 @@ const HatirlatmalarIcerik: React.FC = () => {
     const yatis = useAppSelector((s) => s.yatisHatirlatma.ayarlar);
     const takvimCakisma = useAppSelector((s) => s.takvimCakisma.ayarlar);
     const nafile = useAppSelector((s) => s.nafile.ayarlar);
+    const oruc = useAppSelector((s) => s.oruc.ayarlar);
     const seriAyarlari = useAppSelector((s) => s.seri.ayarlar);
     const ozelGun = useAppSelector((s) => s.seri.ozelGunAyarlari);
     const ramazan = useRamazanSayaclari();
@@ -230,6 +234,13 @@ const HatirlatmalarIcerik: React.FC = () => {
         const yeni = { ...cuma, aktif: v };
         if (adimYukuArtiyorMu(cuma, yeni) && !rehber.degisikligiDene({ cuma: yeni }, { once: { cuma } })) return;
         dispatch(cumaHatirlatmaAyariniGuncelle({ aktif: v, adimlar: yeni.adimlar }));
+    };
+
+    const orucDegistir = (v: boolean) => {
+        void butonTiklandiFeedback();
+        const yeni = { ...oruc, aktif: v };
+        if (v && !rehber.degisikligiDene({ oruc: yeni }, { once: { oruc } })) return;
+        dispatch(orucAyariniGuncelle({ aktif: v }));
     };
 
     const camiyeGitDegistir = (v: boolean) => {
@@ -390,6 +401,15 @@ const HatirlatmalarIcerik: React.FC = () => {
                             onDegistir={ramazanDegistir}
                             onPress={() => git('RamazanAyarlari')}
                             testID="satir-ramazan"
+                        />
+                        <AnahtarSatiri
+                            ikon="cloud-moon"
+                            baslik={sozluk.oruc.baslik}
+                            ozet={orucOzeti(oruc, tarihiISOFormatinaCevir(new Date()))}
+                            deger={oruc.aktif}
+                            onDegistir={orucDegistir}
+                            onPress={() => git('OrucAyarlari')}
+                            testID="satir-oruc"
                         />
                         <AnahtarSatiri
                             ikon="fire-alt"
