@@ -59,9 +59,9 @@ abstract class NamazAsistanFonksiyonlari : AppFunctionService() {
      * Returns the current and the next Islamic prayer time for the user's saved location
      * (the calculation method chosen in the app, Diyanet by default), works fully offline.
      *
-     * Use it for questions like "when is the next prayer?", "how much time is left for the
-     * afternoon prayer?". Read [SiradakiNamazSonucu.ozet] to the user as is; it is already a
-     * complete sentence in the app's interface language.
+     * Answers questions like "when is the next prayer?" or "how much time is left for the
+     * afternoon prayer?". [SiradakiNamazSonucu.ozet] is a complete sentence in the app's
+     * interface language.
      *
      * @return The current prayer window (if any), whether it is already marked as prayed,
      *   and the next prayer.
@@ -278,7 +278,7 @@ data class SiradakiNamazSonucu(
      * "konumYok" (no location saved yet).
      */
     val durum: String,
-    /** Ready-to-speak summary in the app's interface language. Read it to the user. */
+    /** Ready-to-speak summary in the app's interface language. */
     val ozet: String,
     /** The running prayer window, if any. */
     val simdikiVakit: AsistanVakti?,
@@ -293,7 +293,7 @@ data class SiradakiNamazSonucu(
 data class KildimSonucu(
     /** "onayBekleniyor", "isaretlendi", "zatenKilindi", "vakitYok", "vakitDegisti" or "veriYok". */
     val durum: String,
-    /** Ready-to-speak message in the app's interface language. Read it to the user. */
+    /** Ready-to-speak message in the app's interface language. */
     val mesaj: String,
     /** Display name of the prayer concerned (app's interface language), if any. */
     val vakit: String?,
