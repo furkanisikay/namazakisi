@@ -121,6 +121,7 @@ export const konum: Sozluk['konum'] = {
       kabulButonMetni: 'Itti fufaatii fuula eeyyamaa banaa',
       reddetButonMetni: 'Amma miti',
     },
+    kapatIos: "Amala kana appicha keessatti cufuu ykn eeyyama bakkaa iPhone Settings → Namaz Akışı → Location keessatti jijjiiruu dandeessu.",
     arkaPlan: {
       baslik: 'Itti fayyadama bakka duubaa',
       altBaslik: 'Osoo haaromsi ofumaa yeroo imalaa hin banamin dura, odeeffannoon bakka duubaa akkamitti akka itti fayyadamu ilaalaa.',

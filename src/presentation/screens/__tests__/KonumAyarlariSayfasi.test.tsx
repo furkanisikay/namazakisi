@@ -273,12 +273,11 @@ describe('KonumAyarlariSayfasi — konum değişince bildir anahtarı', () => {
     expect(anahtar.props.value).toBe(false);
   });
 
-  it('iOS: anahtar çizilmez (arka plan konum takibi yok, bildirim hiç gitmez)', async () => {
+  it('iOS: anahtar da çizilir (bölge takibi iPhone\'da da arka planda çalışır)', async () => {
     jest.replaceProperty(Platform, 'OS', 'ios');
-    const { queryByLabelText, getByTestId } = kur();
+    const { getByLabelText } = kur();
 
-    await waitFor(() => expect(getByTestId('konum-durum-karti')).toBeTruthy());
-    expect(queryByLabelText('Konum değişince bildir')).toBeNull();
+    await waitFor(() => expect(getByLabelText('Konum değişince bildir')).toBeTruthy());
   });
 });
 

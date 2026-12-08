@@ -121,6 +121,7 @@ export const konum: Sozluk['konum'] = {
       kabulButonMetni: 'Davam edin və icazə ekranını açın',
       reddetButonMetni: 'İndi yox',
     },
+    kapatIos: "Bu funksiyanı tətbiqdən söndürə və ya iPhone Parametrlər → Namaz Akışı → Məkan yolu ilə məkan icazəsini dəyişə bilərsiniz.",
     arkaPlan: {
       baslik: 'Arxa fonda məkan istifadəsi',
       altBaslik: 'Səfərdə avtomatik yeniləmə açılmazdan əvvəl arxa fonda məkan məlumatlarının necə istifadə olunacağını nəzərdən keçirin.',

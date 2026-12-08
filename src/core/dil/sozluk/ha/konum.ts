@@ -120,6 +120,7 @@ export const konum: Sozluk['konum'] = {
       kabulButonMetni: 'Ci gaba zuwa shafin izini',
       reddetButonMetni: 'Ba yanzu ba',
     },
+    kapatIos: "Kuna iya kashe wannan fasali a manhajar ko ku canza izinin wuri a iPhone Settings → Namaz Akışı → Location.",
     arkaPlan: {
       baslik: 'Amfani da wuri a bango',
       altBaslik: 'Kafin a kunna sabuntawa kai tsaye yayin tafiya, ku duba yadda za a yi amfani da bayanan wuri a bango.',

@@ -120,6 +120,7 @@ export const konum: Sozluk['konum'] = {
       kabulButonMetni: 'ߕߊ߯ ߝߍ߬ ߞߊ߬ ߘߊߢߍ ߢߍ߫ ߘߊߦߟߍ߬',
       reddetButonMetni: 'ߛߌߛߍ߲߬ ߕߍ߫',
     },
+    kapatIos: "ߊߟߎ߫ ߓߍ߫ ߛߋ߫ ߞߊ߬ ߣߌ߲߬ ߘߊߕߎߜߎ ߔߏߙߏߜߊߙߊߡߎ ߞߐ߬ߣߐ ߥߟߊ߫ ߞߊ߬ Location ߘߊߢߍ ߡߊߝߊ߬ߟߋ߲߬ iPhone Settings → Namaz Akışı → Location ߞߐ߬ߣߐ.",
     arkaPlan: {
       baslik: 'ߞߐߝߍ߬ ߦߙߐ߫ ߞߍߗߏߜߏ',
       altBaslik: 'ߛߊߣߌ߬ ߞߎߘߊ ߊ߬ ߦߍߙߍ߫ ߡߊ߬ ߕߊ߯ߡߊ ߥߊ߯ߕߌ߫ ߞߊ߬ ߘߊߦߟߍ߬߸ ߊߟߎ߫ ߦߋ߫ ߞߐߝߍ߬ ߦߙߐ߫ ߞߎ߲߬ߠߊ߬ߝߏߣߌ߲ ߞߍߗߏߜߏ ߟߊߖߍ.',

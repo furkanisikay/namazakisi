@@ -120,6 +120,7 @@ export const konum: Sozluk['konum'] = {
       kabulButonMetni: '계속하고 권한 화면 열기',
       reddetButonMetni: '나중에',
     },
+    kapatIos: "앱에서 이 기능을 끄거나 iPhone 설정 → Namaz Akışı → 위치에서 위치 권한을 변경할 수 있습니다.",
     arkaPlan: {
       baslik: '백그라운드 위치 사용',
       altBaslik: '여행 중 자동 업데이트를 켜기 전에 백그라운드 위치 데이터가 어떻게 사용되는지 확인하세요.',

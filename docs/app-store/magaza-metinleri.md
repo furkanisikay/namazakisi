@@ -140,6 +140,21 @@ iCloud hâlâ bayrak arkasında (iOS beyanı değişmez). Değerlendirme:
   Google Play hizmetlerinin onay ekranı `drive.appdata` kapsamını gösterir (kapsam
   "hassas" değildir, Google doğrulaması gerekmez; onay ekranı yayında).
 
+## İnceleme notu — "Her zaman" konum izni (5.1.5, 2.5.4)
+
+Seyahatte vakit güncellemesi iPhone'da da açıldı (bölge izleme, `UIBackgroundModes`'a
+`location` EKLENMEDİ — sürekli konum okunmaz). İnceleme notu yeni sürüme önceki
+sürümden kopyalanır; bu paragrafı bir kez ASC'de nota ekleyin:
+
+> Namaz Akışı asks for "Always" location only when the user turns on "Update prayer
+> times when traveling" in Settings → Location. It uses region monitoring (no continuous
+> location, no background location mode): when the user leaves a 2–10 km circle
+> around their last position, prayer times are recalculated for the new city so
+> that prayer reminders fire at the right time even if the app is not opened.
+> Location never leaves the device. If the user declines, the app keeps working
+> and refreshes the city when it is opened. To test: Settings → Location →
+> Automatic → "Update prayer times when traveling".
+
 ## Yaş derecelendirmesi
 
 Tüm sorulara "Yok / Hiçbiri". İbadet içeriği Apple'ın "Horror/Fear Themes" veya

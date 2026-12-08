@@ -21,7 +21,6 @@ import {
     Modal,
     TextInput,
     Linking,
-    Platform,
 } from 'react-native';
 import { Anahtar } from '../components/common/Anahtar';
 import * as Location from 'expo-location';
@@ -620,9 +619,7 @@ const KonumAyarlariIcerik: React.FC = () => {
 
                     {takipAktif && (
                         <>
-                            {/* Konum değişince bildir — yalnız Android: arka plan takibi (ve
-                                dolayısıyla otomatik algılama) iOS'ta yok. */}
-                            {Platform.OS === 'android' && (
+                            {/* Konum değişince bildir (bölge takibi iki platformda da arka planda çalışır). */}
                                 <View
                                     className="flex-row items-center justify-between mt-4 pt-4 border-t"
                                     style={{ borderTopColor: renkler.sinir }}
@@ -643,7 +640,6 @@ const KonumAyarlariIcerik: React.FC = () => {
                                         accessibilityLabel={m.degisinceBildir}
                                     />
                                 </View>
-                            )}
                         </>
                     )}
                 </View>

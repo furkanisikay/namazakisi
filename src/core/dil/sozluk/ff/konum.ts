@@ -121,6 +121,7 @@ export const konum: Sozluk['konum'] = {
       kabulButonMetni: 'Jokkee, udditee yaynirde jamirol',
       reddetButonMetni: 'Wonaa jooni',
     },
+    kapatIos: "Hiɗon mbaawi ñifde ɗum e jaaɓngal ngal walla waylude jamirol nokku e Teelte iPhone → Namaz Akışı → Nokku.",
     arkaPlan: {
       baslik: 'Huutoragol nokkuure e caggal',
       altBaslik: 'Adii hesɗitine e hoore mum e safaru huɓɓineede, ndaaree no keɓe nokkuure e caggal huutortee.',

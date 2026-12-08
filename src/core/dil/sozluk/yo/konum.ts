@@ -121,6 +121,7 @@ export const konum: Sozluk['konum'] = {
       kabulButonMetni: 'Tẹ̀síwájú, kí ẹ sì ṣí ojú-ìwé àṣẹ',
       reddetButonMetni: 'Kì í ṣe báyìí',
     },
+    kapatIos: "Ẹ lè pa ẹ̀yà yìí nínú ìṣàfilọ́lẹ̀ tàbí kí ẹ yí àṣẹ ibùdó padà nínú iPhone Settings → Namaz Akışı → Location.",
     arkaPlan: {
       baslik: 'Lílo ibùdó lẹ́yìn',
       altBaslik: 'Kí a tó tan àfikún aládàáṣe nígbà ìrìn-àjò, ẹ ṣàyẹ̀wò bí a ó ṣe lo dátà ibùdó lẹ́yìn.',

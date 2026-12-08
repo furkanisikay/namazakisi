@@ -119,6 +119,7 @@ export const konum: Sozluk['konum'] = {
       kabulButonMetni: '继续并打开权限界面',
       reddetButonMetni: '以后再说',
     },
+    kapatIos: "可以在应用中关闭此功能，或在 iPhone 设置 → Namaz Akışı → 定位 中更改定位权限。",
     arkaPlan: {
       baslik: '后台位置的使用',
       altBaslik: '开启旅行时自动更新之前，了解后台位置数据将如何使用。',

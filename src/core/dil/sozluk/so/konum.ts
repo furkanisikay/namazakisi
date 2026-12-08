@@ -120,6 +120,7 @@ export const konum: Sozluk['konum'] = {
       kabulButonMetni: 'Sii wad oo fur shaashadda oggolaanshaha',
       reddetButonMetni: 'Hadda maya',
     },
+    kapatIos: "Astaantan waxaad ka damin kartaa barnaamijka ama waxaad beddeli kartaa oggolaanshaha goobta Dejinta iPhone → Namaz Akışı → Location.",
     arkaPlan: {
       baslik: 'Isticmaalka goobta xilliga gadaasha',
       altBaslik: 'Ka hor inta aan la shidin cusboonaysiinta tooska ah inta la safrayo, eeg sida xogta goobta gadaasha loo isticmaali doono.',

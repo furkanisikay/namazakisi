@@ -121,6 +121,7 @@ export const konum: Sozluk['konum'] = {
       kabulButonMetni: 'Gexaay idni fooca faka',
       reddetButonMetni: 'Asaaku hinna',
     },
+    kapatIos: "Ama taama app addal alifaanam hinnay iPhone Settings → Namaz Akışı → Location addal Location idni beddelaanam duddan.",
     arkaPlan: {
       baslik: 'Duma arac taamitto',
       altBaslik: 'Safaral isih qusbisiyya fakimam dumak, duma arac maxco elle taamitimtam ubla.',

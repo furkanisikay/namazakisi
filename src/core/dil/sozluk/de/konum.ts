@@ -120,6 +120,7 @@ export const konum: Sozluk['konum'] = {
       kabulButonMetni: 'Weiter und Berechtigungsdialog öffnen',
       reddetButonMetni: 'Nicht jetzt',
     },
+    kapatIos: "Sie können diese Funktion in der App ausschalten oder die Standortberechtigung unter iPhone-Einstellungen → Namaz Akışı → Standort ändern.",
     arkaPlan: {
       baslik: 'Standort im Hintergrund',
       altBaslik: 'Bevor die automatische Aktualisierung auf Reisen eingeschaltet wird, sehen Sie sich an, wie die Standortdaten im Hintergrund verwendet werden.',

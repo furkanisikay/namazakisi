@@ -121,6 +121,7 @@ export const konum: Sozluk['konum'] = {
       kabulButonMetni: 'Ituluy endu bukatan su screen nu permiso',
       reddetButonMetni: 'Di pan saguna',
     },
+    kapatIos: "Ma-off nu ini sa app atawka saliyan su permiso sa lokasyon kanu iPhone Settings → Namaz Akışı → Location.",
     arkaPlan: {
       baslik: 'Kagamit sa lokasyun sa background',
       altBaslik: 'Sa di pan ma-on su otomatik a kalalin amayka pedlakaw, ilay pan i panun su kagamit sa datos nu lokasyun sa background.',

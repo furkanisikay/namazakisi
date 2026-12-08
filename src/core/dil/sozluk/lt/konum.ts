@@ -121,6 +121,7 @@ export const konum: Sozluk['konum'] = {
       kabulButonMetni: 'Tęsti ir atidaryti leidimų ekraną',
       reddetButonMetni: 'Ne dabar',
     },
+    kapatIos: "Šią funkciją galite išjungti programoje arba pakeisti vietovės leidimą iPhone Nustatymai → Namaz Akışı → Vieta.",
     arkaPlan: {
       baslik: 'Vietovės naudojimas fone',
       altBaslik: 'Prieš įjungdami automatinį atnaujinimą keliaujant, peržiūrėkite, kaip bus naudojami fono vietovės duomenys.',

@@ -120,6 +120,7 @@ export const konum: Sozluk['konum'] = {
       kabulButonMetni: 'Doorgaan en toestemmingsscherm openen',
       reddetButonMetni: 'Niet nu',
     },
+    kapatIos: "U kunt deze functie in de app uitzetten of de locatietoestemming wijzigen via iPhone-instellingen → Namaz Akışı → Locatie.",
     arkaPlan: {
       baslik: 'Gebruik van locatie op de achtergrond',
       altBaslik: 'Bekijk voordat automatisch bijwerken op reis wordt aangezet, hoe locatiegegevens op de achtergrond worden gebruikt.',

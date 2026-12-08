@@ -121,6 +121,7 @@ export const konum: Sozluk['konum'] = {
       kabulButonMetni: 'Padayon ug ablihi ang screen sa pagtugot',
       reddetButonMetni: 'Dili karon',
     },
+    kapatIos: "Ma-off ninyo kini sa app o usbon ang pagtugot sa lokasyon sa iPhone Settings → Namaz Akışı → Location.",
     arkaPlan: {
       baslik: 'Paggamit sa lokasyon sa background',
       altBaslik: 'Una ma-on ang awtomatikong pag-update samtang nagbiyahe, susiha kung giunsa paggamit ang datos sa lokasyon sa background.',

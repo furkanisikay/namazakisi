@@ -77,6 +77,18 @@ it('konum izni açıklaması: üç tür de İngilizce, maddeler eksiksiz', () =>
   expect(e.getByText('Turn it off anytime')).toBeTruthy();
 });
 
+it('konum izni açıklaması iPhone\'da Android yolunu ve Camideyim maddesini göstermez', () => {
+  const { Platform } = require('react-native');
+  const ios = render(<KonumIzniDisclosureModali gorunur tip="arkaPlan" onKabul={bos} onReddet={bos} />);
+  expect(ios.getByText(/iPhone Settings → Namaz Akışı → Location/)).toBeTruthy();
+  expect(ios.queryByText(/Android Settings/)).toBeNull();
+  expect(ios.queryByText('Prayer mode when entering a mosque')).toBeNull();
+  jest.replaceProperty(Platform, 'OS', 'android');
+  const android = render(<KonumIzniDisclosureModali gorunur tip="arkaPlan" onKabul={bos} onReddet={bos} />);
+  expect(android.getByText(/Android Settings/)).toBeTruthy();
+  expect(android.getByText('Prayer mode when entering a mosque')).toBeTruthy();
+});
+
 it('hata ekranı (ErrorBoundary) İngilizce', () => {
   const Patlayan = () => {
     throw new Error('boom');

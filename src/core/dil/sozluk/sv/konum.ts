@@ -120,6 +120,7 @@ export const konum: Sozluk['konum'] = {
       kabulButonMetni: 'Fortsätt och öppna behörighetsskärmen',
       reddetButonMetni: 'Inte nu',
     },
+    kapatIos: "Du kan stänga av funktionen i appen eller ändra platsbehörigheten i iPhone Inställningar → Namaz Akışı → Plats.",
     arkaPlan: {
       baslik: 'Användning av plats i bakgrunden',
       altBaslik: 'Innan automatiska uppdateringar på resa slås på, läs hur platsdata i bakgrunden används.',

@@ -120,6 +120,7 @@ export const konum: Sozluk['konum'] = {
       kabulButonMetni: 'Bidomînin û dîmena destûrê vekin',
       reddetButonMetni: 'Ne niha',
     },
+    kapatIos: "Hûn dikarin vê taybetiyê di sepanê de bigirin an destûra cihê di iPhone Settings → Namaz Akışı → Location de biguherînin.",
     arkaPlan: {
       baslik: 'Bikaranîna cih di paşxanê de',
       altBaslik: 'Berî ku nûkirinên otomatîk ên di rêwîtiyê de vebin, binêrin ka daneyên cihê paşxanê dê çawa bên bikaranîn.',

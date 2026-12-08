@@ -120,6 +120,7 @@ export const konum: Sozluk['konum'] = {
       kabulButonMetni: 'ቀጥልና የፈቃድ ገጹን ክፈት',
       reddetButonMetni: 'አሁን አይደለም',
     },
+    kapatIos: "ይህን ባህሪ በመተግበሪያው ውስጥ ማጥፋት ወይም የአካባቢ ፈቃዱን በiPhone ቅንብሮች → Namaz Akışı → አካባቢ ውስጥ መቀየር ይችላሉ።",
     arkaPlan: {
       baslik: 'የዳራ አካባቢ አጠቃቀም',
       altBaslik: 'በጉዞ ላይ ራስ-ሰር ዝማኔዎች ከመብራታቸው በፊት የዳራ አካባቢ መረጃ እንዴት ጥቅም ላይ እንደሚውል ይገምግሙ።',

@@ -121,6 +121,7 @@ export const konum: Sozluk['konum'] = {
       kabulButonMetni: 'Toa so na bue kwan skrin no',
       reddetButonMetni: 'Ɛnnɛ deɛ, daabi',
     },
+    kapatIos: "Wobɛtumi adum yei wɔ app no mu anaa wosesa Location kwan no wɔ iPhone Settings → Namaz Akışı → Location mu.",
     arkaPlan: {
       baslik: 'Beaeɛ a wɔde di dwuma wɔ akyi',
       altBaslik: 'Ansa na wobɛbue nsakraeɛ ankasa wɔ akwantuo mu no, hwɛ sɛdeɛ wɔde beaeɛ nsɛm a ɛyɛ adwuma wɔ akyi bedi dwuma.',

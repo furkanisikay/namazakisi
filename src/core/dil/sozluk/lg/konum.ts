@@ -120,6 +120,7 @@ export const konum: Sozluk['konum'] = {
       kabulButonMetni: 'Genda mu maaso oggulewo olupapula lw’olukusa',
       reddetButonMetni: 'Si kati',
     },
+    kapatIos: "Osobola okuggyako ekintu kino mu app oba okukyusa olukusa lw’ekifo mu iPhone Settings → Namaz Akışı → Location.",
     arkaPlan: {
       baslik: 'Enkozesa y’ekifo mu nnyuma',
       altBaslik: 'Nga okuzza obuggya kwokka ng’otambula tekunnateekebwako, kebera engeri ebikwata ku kifo mu nnyuma gye binaakozesebwamu.',

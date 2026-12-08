@@ -120,6 +120,7 @@ export const konum: Sozluk['konum'] = {
       kabulButonMetni: 'Gukomeza no gufungura urupapuro rw’uruhushya',
       reddetButonMetni: 'Si ubu',
     },
+    kapatIos: "Mushobora gufunga ubu buryo muri porogaramu cyangwa mugahindura uruhushya rw’aho uri muri Igenamiterere rya iPhone → Namaz Akışı → Aho uri.",
     arkaPlan: {
       baslik: 'Ikoreshwa ry’aho muherereye inyuma',
       altBaslik: 'Mbere y’uko amavugurura yikora mu rugendo afungurwa, murebe uko amakuru y’aho muherereye inyuma azakoreshwa.',

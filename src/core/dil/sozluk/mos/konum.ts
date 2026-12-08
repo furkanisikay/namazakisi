@@ -120,6 +120,7 @@ export const konum: Sozluk['konum'] = {
       kabulButonMetni: 'Kell-y taoore la y pak sorã ekraanã',
       reddetButonMetni: 'Pa masã ye',
     },
+    kapatIos: "Y tõe n pag tʋʋm-kãngã aplikaasõ wã pʋgẽ maa y teek zĩig sorã iPhone Seglgo → Namaz Akışı → Location pʋgẽ.",
     arkaPlan: {
       baslik: 'Zĩig tũub poorẽ',
       altBaslik: 'B sẽn na n pak teekr a meng sor zug taoore, ges-y b sẽn na n tũ zĩig kibar poorẽ to-to.',

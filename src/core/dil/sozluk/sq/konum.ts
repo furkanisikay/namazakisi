@@ -120,6 +120,7 @@ export const konum: Sozluk['konum'] = {
       kabulButonMetni: 'Vazhdoni dhe hapni ekranin e lejes',
       reddetButonMetni: 'Jo tani',
     },
+    kapatIos: "Mund ta çaktivizoni këtë veçori në aplikacion ose ta ndryshoni lejen e vendndodhjes te Cilësimet e iPhone → Namaz Akışı → Vendndodhja.",
     arkaPlan: {
       baslik: 'Përdorimi i vendndodhjes në sfond',
       altBaslik: 'Para se të aktivizohet përditësimi automatik gjatë udhëtimit, shikoni si do të përdoren të dhënat e vendndodhjes në sfond.',

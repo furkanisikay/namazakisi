@@ -120,6 +120,7 @@ export const konum: Sozluk['konum'] = {
       kabulButonMetni: 'Continue and open the permission screen',
       reddetButonMetni: 'Not now',
     },
+    kapatIos: "You can turn this feature off in the app or change the location permission in iPhone Settings → Namaz Akışı → Location.",
     arkaPlan: {
       baslik: 'Background location use',
       altBaslik: 'Before automatic updates while traveling are turned on, review how background location data will be used.',

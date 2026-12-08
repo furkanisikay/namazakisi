@@ -120,6 +120,7 @@ export const konum: Sozluk['konum'] = {
       kabulButonMetni: 'Bokoba mpe bofungola ekran ya ndingisa',
       reddetButonMetni: 'Sikoyo te',
     },
+    kapatIos: "Bokoki kokanga mosala oyo na aplikasiɔ to kobongola ndingisa ya esika na iPhone Settings → Namaz Akışı → Location.",
     arkaPlan: {
       baslik: 'Kosalela esika na nsima',
       altBaslik: 'Liboso kobongola yango mɔkɔ na mobembo efungwama, botala ndɛngɛ sango ya esika na nsima ekosalelama.',

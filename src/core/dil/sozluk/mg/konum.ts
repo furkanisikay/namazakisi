@@ -120,6 +120,7 @@ export const konum: Sozluk['konum'] = {
       kabulButonMetni: "Tohizo ary sokafy ny efijery fanomezan-dalana",
       reddetButonMetni: 'Tsy izao',
     },
+    kapatIos: "Azonao vonoina ao amin'ny fampiharana ity asa ity na ovaina ny alalana momba ny toerana ao amin'ny Fikirana iPhone → Namaz Akışı → Toerana.",
     arkaPlan: {
       baslik: 'Fampiasana ny toerana any ambadika',
       altBaslik: "Alohan'ny handefasana ny fanavaozana ho azy mandritra ny dia, jereo ny fomba hampiasana ny angon-drakitra momba ny toerana any ambadika.",

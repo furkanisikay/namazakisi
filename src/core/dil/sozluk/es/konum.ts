@@ -120,6 +120,7 @@ export const konum: Sozluk['konum'] = {
       kabulButonMetni: 'Continuar y abrir la pantalla de permisos',
       reddetButonMetni: 'Ahora no',
     },
+    kapatIos: "Puede desactivar esta función en la aplicación o cambiar el permiso de ubicación en Ajustes del iPhone → Namaz Akışı → Ubicación.",
     arkaPlan: {
       baslik: 'Ubicación en segundo plano',
       altBaslik: 'Antes de activar la actualización automática en viajes, revise cómo se usarán los datos de ubicación en segundo plano.',

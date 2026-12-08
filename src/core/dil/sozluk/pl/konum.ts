@@ -136,6 +136,7 @@ export const konum: Sozluk['konum'] = {
       kabulButonMetni: 'Dalej i otwórz ekran zgody',
       reddetButonMetni: 'Nie teraz',
     },
+    kapatIos: "Możesz wyłączyć tę funkcję w aplikacji lub zmienić uprawnienie do lokalizacji w Ustawienia iPhone’a → Namaz Akışı → Lokalizacja.",
     arkaPlan: {
       baslik: 'Użycie lokalizacji w tle',
       altBaslik: 'Zanim włączysz automatyczne aktualizacje w podróży, sprawdź, jak będą używane dane lokalizacji w tle.',

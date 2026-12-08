@@ -120,6 +120,7 @@ export const konum: Sozluk['konum'] = {
       kabulButonMetni: 'Lanjutkan dan buka layar izin',
       reddetButonMetni: 'Nanti saja',
     },
+    kapatIos: "Anda dapat menonaktifkan fitur ini di dalam aplikasi atau mengubah izin lokasi melalui Pengaturan iPhone → Namaz Akışı → Lokasi.",
     arkaPlan: {
       baslik: 'Penggunaan lokasi latar belakang',
       altBaslik: 'Sebelum pembaruan otomatis saat bepergian diaktifkan, tinjau bagaimana data lokasi latar belakang akan digunakan.',

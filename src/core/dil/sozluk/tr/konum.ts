@@ -119,6 +119,8 @@ export const konum = {
       kabulButonMetni: 'Devam Et ve İzin Ekranını Aç',
       reddetButonMetni: 'Şimdi Değil',
     },
+    /** iPhone'da arka plan izni maddesinin son satırı (Android yolu yerine). */
+    kapatIos: "Bu özelliği uygulama içinden kapatabilir ya da iPhone Ayarlar → Namaz Akışı → Konum yolundan konum iznini değiştirebilirsiniz.",
     arkaPlan: {
       baslik: 'Arka Plan Konum Kullanımı',
       altBaslik: 'Seyahatte otomatik güncelleme açılmadan önce, arka plan konum verisinin nasıl kullanılacağını lütfen gözden geçirin.',

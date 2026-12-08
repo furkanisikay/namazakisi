@@ -120,6 +120,7 @@ export const konum: Sozluk['konum'] = {
       kabulButonMetni: 'Nastavite i otvorite ekran dozvola',
       reddetButonMetni: 'Ne sada',
     },
+    kapatIos: "Ovu opciju možete isključiti u aplikaciji ili promijeniti dozvolu za lokaciju u iPhone Postavke → Namaz Akışı → Lokacija.",
     arkaPlan: {
       baslik: 'Korištenje lokacije u pozadini',
       altBaslik: 'Prije uključivanja automatskog ažuriranja na putovanju, pregledajte kako će se koristiti podaci o lokaciji u pozadini.',

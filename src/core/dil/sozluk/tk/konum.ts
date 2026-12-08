@@ -120,6 +120,7 @@ export const konum: Sozluk['konum'] = {
       kabulButonMetni: 'Dowam ediň we rugsat ekranyny açyň',
       reddetButonMetni: 'Häzir däl',
     },
+    kapatIos: "Bu aýratynlygy programmada öçürip ýa-da iPhone Sazlamalar → Namaz Akışı → Ýerleşiş bölüminde ýerleşiş rugsadyny üýtgedip bilersiňiz.",
     arkaPlan: {
       baslik: 'Fon ýerleşişiniň ulanylyşy',
       altBaslik: 'Syýahatda awtomatik täzelenme açylmazdan öň fon ýerleşiş maglumatynyň nähili ulanyljakdygy bilen tanyşyň.',

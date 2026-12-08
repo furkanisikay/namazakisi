@@ -120,6 +120,7 @@ export const konum: Sozluk['konum'] = {
       kabulButonMetni: 'Tiếp tục và mở màn hình cấp quyền',
       reddetButonMetni: 'Để sau',
     },
+    kapatIos: "Bạn có thể tắt tính năng này trong ứng dụng hoặc đổi quyền vị trí trong Cài đặt iPhone → Namaz Akışı → Vị trí.",
     arkaPlan: {
       baslik: 'Sử dụng vị trí nền',
       altBaslik: 'Trước khi bật tự động cập nhật khi đi xa, hãy xem cách dữ liệu vị trí nền được sử dụng.',

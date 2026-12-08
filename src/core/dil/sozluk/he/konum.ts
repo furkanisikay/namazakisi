@@ -121,6 +121,7 @@ export const konum: Sozluk['konum'] = {
       kabulButonMetni: 'המשך ופתיחת מסך ההרשאה',
       reddetButonMetni: 'לא עכשיו',
     },
+    kapatIos: "אפשר לכבות את התכונה מתוך האפליקציה או לשנות את הרשאת המיקום דרך הגדרות iPhone ← Namaz Akışı ← מיקום.",
     arkaPlan: {
       baslik: 'שימוש במיקום ברקע',
       altBaslik: 'לפני הפעלת העדכון האוטומטי בנסיעה, עיינו באופן שבו ייעשה שימוש בנתוני המיקום ברקע.',

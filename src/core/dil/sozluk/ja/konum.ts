@@ -120,6 +120,7 @@ export const konum: Sozluk['konum'] = {
       kabulButonMetni: '続けて許可の画面を開く',
       reddetButonMetni: '今はしない',
     },
+    kapatIos: "この機能はアプリ内でオフにするか、iPhoneの設定 → Namaz Akışı → 位置情報 で位置情報の許可を変更できます。",
     arkaPlan: {
       baslik: 'バックグラウンドでの位置情報の使い方',
       altBaslik: '旅行中の自動更新をオンにする前に、バックグラウンドの位置情報がどのように使われるかをご確認ください。',
