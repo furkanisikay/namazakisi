@@ -26,6 +26,7 @@ export const konum: Sozluk['konum'] = {
     izinGerekli: 'Kinahanglan ang pagtugot',
     izinGerekliMesaj:
       'Wala gitugoti ang lokasyon sa background. Sa mga setting sa sistema, adto sa "Location" ug i-on ang "Allow all the time".',
+    izinYokIos: "Okay ra: ma-refresh ang inyong lokasyon matag abli ninyo sa app. Kon gusto ninyo nga ma-update bisan sirado ang app, himoa nga \"Always\" ang pagtugot sa lokasyon sa Settings.",
     ayarlaraGit: 'Adto sa mga setting',
     hataBaslik: 'Adunay sayop',
     takipHatasi: 'Adunay sayop samtang gi-set up ang pagsubay sa lokasyon. Sulayi pag-usab.',

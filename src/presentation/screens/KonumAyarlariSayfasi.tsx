@@ -21,6 +21,7 @@ import {
     Modal,
     TextInput,
     Linking,
+    Platform,
 } from 'react-native';
 import { Anahtar } from '../components/common/Anahtar';
 import * as Location from 'expo-location';
@@ -132,8 +133,9 @@ const KonumAyarlariIcerik: React.FC = () => {
         setBildirim({
             gorunur: true,
             tip: 'bilgi',
-            baslik: metin().konum.ayarlar.izinGerekli,
-            mesaj: metin().konum.ayarlar.izinGerekliMesaj,
+            // iPhone'da ret hata değil: konum açılışta yenilenmeye devam eder (#249).
+            baslik: Platform.OS === 'ios' ? metin().konum.ayarlar.yolculuktaGuncelle : metin().konum.ayarlar.izinGerekli,
+            mesaj: Platform.OS === 'ios' ? metin().konum.ayarlar.izinYokIos : metin().konum.ayarlar.izinGerekliMesaj,
             birincilEtiket: metin().konum.ayarlar.ayarlaraGit,
             birincilIkon: 'cog',
             onBirincil: () => {

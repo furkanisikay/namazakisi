@@ -25,6 +25,7 @@ export const konum: Sozluk['konum'] = {
     izinGerekli: 'Ana buƙatar izini',
     izinGerekliMesaj:
       'Ba a ba da izinin wuri a bango ba. A saitunan tsarin, ku je "Location" ku kunna "Allow all the time".',
+    izinYokIos: "Babu matsala: ana sabunta wurinku duk lokacin da kuka buɗe manhajar. Idan kuna son a sabunta shi ko manhajar a rufe take, ku sa izinin wuri ya zama \"Always\" a Settings.",
     ayarlaraGit: 'Je zuwa saituna',
     hataBaslik: 'An sami matsala',
     takipHatasi: 'An sami matsala yayin saita bin diddigin wuri. Sake gwadawa.',

@@ -26,6 +26,7 @@ export const konum: Sozluk['konum'] = {
     izinGerekli: 'Idni faxxima',
     izinGerekliMesaj:
       'Duma arac idni acuwime wee. Sistem massossiyya addal "Location" fan gexaay "Allow all the time" faka.',
+    izinYokIos: "Umaane mali: app fakkaanam fan sinni ayro haddaw edde haytaanam. App alifimtek tekkek, Settings addal Location idni \"Always\" abaanam.",
     ayarlaraGit: 'Massossiyya fan gexa',
     hataBaslik: 'Hoxa tekke',
     takipHatasi: 'Arac raacsiyya massossaanam waqdi hoxa tekke. Kaadu mokkora.',

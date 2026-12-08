@@ -26,6 +26,7 @@ export const konum: Sozluk['konum'] = {
     izinGerekli: 'Serve un’autorizzazione',
     izinGerekliMesaj:
       'L’autorizzazione alla posizione in background non è stata concessa. Nelle impostazioni di sistema, vada su «Posizione» e attivi «Consenti sempre».',
+    izinYokIos: "Nessun problema: la posizione viene aggiornata ogni volta che apre l’app. Per aggiornarla anche ad app chiusa, imposti l’autorizzazione alla posizione su «Sempre» in Impostazioni.",
     ayarlaraGit: 'Andare alle impostazioni',
     hataBaslik: 'Qualcosa non ha funzionato',
     takipHatasi: 'Si è verificato un problema durante l’impostazione del monitoraggio della posizione. Riprovi.',

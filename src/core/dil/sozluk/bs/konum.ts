@@ -25,6 +25,7 @@ export const konum: Sozluk['konum'] = {
     izinGerekli: 'Potrebna je dozvola',
     izinGerekliMesaj:
       'Dozvola za lokaciju u pozadini nije data. U postavkama sistema otvorite „Lokacija” i uključite „Dozvoli sve vrijeme”.',
+    izinYokIos: "Nema problema: lokacija se osvježava svaki put kad otvorite aplikaciju. Ako želite da se ažurira i kad je aplikacija zatvorena, u Postavkama postavite dozvolu za lokaciju na „Uvijek”.",
     ayarlaraGit: 'Idite u postavke',
     hataBaslik: 'Došlo je do greške',
     takipHatasi: 'Došlo je do greške pri postavljanju praćenja lokacije. Pokušajte ponovo.',

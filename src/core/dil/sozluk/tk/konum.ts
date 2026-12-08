@@ -25,6 +25,7 @@ export const konum: Sozluk['konum'] = {
     izinGerekli: 'Rugsat gerek',
     izinGerekliMesaj:
       'Fon ýerleşiş rugsady berilmedi. Ulgam sazlamalarynda "Ýerleşiş" bölümine geçip, "Hemişe rugsat ber" saýlawyny açyň.',
+    izinYokIos: "Zyýany ýok: programmany her açanyňyzda ýerleşişiňiz täzelenýär. Programma ýapyk wagty hem täzelenmegini isleseňiz, Sazlamalarda ýerleşiş rugsadyny \"Hemişe\" ediň.",
     ayarlaraGit: 'Sazlamalara geçiň',
     hataBaslik: 'Bir näsazlyk ýüze çykdy',
     takipHatasi: 'Ýerleşiş yzarlamasy sazlananda bir näsazlyk ýüze çykdy. Gaýtadan synanyşyň.',

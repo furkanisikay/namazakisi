@@ -25,6 +25,7 @@ export const konum: Sozluk['konum'] = {
     izinGerekli: 'Cần cấp quyền',
     izinGerekliMesaj:
       'Quyền vị trí nền chưa được cấp. Trong cài đặt hệ thống, hãy vào “Vị trí” và bật “Luôn cho phép”.',
+    izinYokIos: "Không sao: vị trí của bạn được làm mới mỗi lần bạn mở ứng dụng. Để cập nhật cả khi ứng dụng đã đóng, hãy đặt quyền vị trí thành \"Luôn luôn\" trong Cài đặt.",
     ayarlaraGit: 'Đi tới cài đặt',
     hataBaslik: 'Đã xảy ra lỗi',
     takipHatasi: 'Đã xảy ra lỗi khi thiết lập theo dõi vị trí. Hãy thử lại.',

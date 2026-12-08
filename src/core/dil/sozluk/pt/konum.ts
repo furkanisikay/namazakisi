@@ -25,6 +25,7 @@ export const konum: Sozluk['konum'] = {
     izinGerekli: 'Autorização necessária',
     izinGerekliMesaj:
       'A autorização de localização em segundo plano não foi concedida. Nas definições do sistema, vá a "Localização" e ative "Permitir sempre".',
+    izinYokIos: "Não há problema: a sua localização é atualizada sempre que abre a aplicação. Para que também seja atualizada com a aplicação fechada, defina a autorização de localização como «Sempre» nas Definições.",
     ayarlaraGit: 'Ir para as definições',
     hataBaslik: 'Ocorreu um erro',
     takipHatasi: 'Ocorreu um erro ao configurar o acompanhamento da localização. Tente novamente.',

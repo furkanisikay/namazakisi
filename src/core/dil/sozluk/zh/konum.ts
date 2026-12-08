@@ -24,6 +24,7 @@ export const konum: Sozluk['konum'] = {
   ayarlar: {
     izinGerekli: '需要权限',
     izinGerekliMesaj: '未授予后台位置权限。在系统设置中进入“位置”，开启“始终允许”。',
+    izinYokIos: "没关系：每次打开应用时都会刷新您的位置。如果希望应用关闭时也能更新，请在设置中将定位权限改为“始终”。",
     ayarlaraGit: '前往设置',
     hataBaslik: '出现问题',
     takipHatasi: '设置位置跟踪时出现问题。再试一次。',

@@ -174,7 +174,7 @@ const YonKapisi: React.FC<{ children: React.ReactNode }> = ({ children }) => {
  * Konum takibini yeniden baslat ve Redux state'ini senkronize et
  * Uygulama basladiginda ve on plana geldiginde cagrilir
  */
-// iPhone'da arka plan konumu yok: şehir değişimi açılışta ve öne gelişte yakalanır (#249).
+// iPhone yedeği: "Her zaman" izni yoksa şehir değişimi açılışta ve öne gelişte yakalanır (#249).
 const iosKonumunuTazele = async () => {
   if (Platform.OS !== 'ios') return;
   try {

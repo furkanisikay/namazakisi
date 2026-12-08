@@ -26,6 +26,7 @@ export const konum: Sozluk['konum'] = {
     izinGerekli: 'Ɛhia kwan',
     izinGerekliMesaj:
       'Wɔamfa beaeɛ kwan a ɛyɛ adwuma wɔ akyi no amma. Kɔ sistem nhyehyɛe mu, "Location" na bue "Allow all the time".',
+    izinYokIos: "Ɛnyɛ hwee: bere biara a wobɛbue app no, yɛsesa wo beae. Sɛ wopɛ sɛ ɛsesa bere a app no to mu nso a, yɛ Location kwan no \"Always\" wɔ Settings mu.",
     ayarlaraGit: 'Kɔ nhyehyɛe mu',
     hataBaslik: 'Biribi ankɔ yie',
     takipHatasi: 'Biribi ankɔ yie berɛ a wɔresiesie beaeɛ akyidie no. San bɔ mmɔden.',

@@ -117,6 +117,12 @@ describe('canliTeshisi', () => {
     expect(canliTeshisi('acik', { ...taban, samsung: false, sonGosterim: gosterim, aktifBildirimler: aktif }).samsungIpucu).toBe(false);
   });
 
+  it('Samsung: yönlendirme ilk sayaç ölçülmeden de görünür (yükleme çubuğunu beklemesin)', () => {
+    expect(canliTeshisi('acik', { ...taban, samsung: true }).samsungIpucu).toBe(true);
+    expect(canliTeshisi('acik', { ...taban, samsung: true, planOlaySayisi: 0 }).samsungIpucu).toBe(true);
+    expect(canliTeshisi('acik', { ...taban, samsung: false }).samsungIpucu).toBe(false);
+  });
+
   it('şart eksik / MIN kanal / hata ayrı söylenir', () => {
     expect(canliTeshisi('acik', { ...taban, sonGosterim: { ...gosterim, oneCikarilabilir: false } }).tip).toBe('sartEksik');
     expect(canliTeshisi('acik', { ...taban, sonGosterim: { ...gosterim, kanalOnemi: 1 } }).tip).toBe('sartEksik');

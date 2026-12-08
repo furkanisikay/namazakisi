@@ -26,6 +26,7 @@ export const konum: Sozluk['konum'] = {
     izinGerekli: 'Kailangan su permiso',
     izinGerekliMesaj:
       'Da nenggay su permiso sa lokasyun sa background. Sa manga setting nu system, lumakaw sa "Location" endu i-on su "Allow all the time".',
+    izinYokIos: "Da problema: ma-refresh su lokasyon nu uman bukasan nu su app. Amay kyug nu a ma-update bun apiya nakasara su app, baloya a \"Always\" su permiso sa lokasyon kanu Settings.",
     ayarlaraGit: 'Lumakaw sa manga setting',
     hataBaslik: 'Aden sala',
     takipHatasi: 'Aden sala sa kapagbetad sa kapagsunud sa lokasyun. Ulit manem.',

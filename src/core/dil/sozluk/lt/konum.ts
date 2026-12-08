@@ -26,6 +26,7 @@ export const konum: Sozluk['konum'] = {
     izinGerekli: 'Reikia leidimo',
     izinGerekliMesaj:
       'Fono vietovės leidimas nesuteiktas. Sistemos nustatymuose eikite į skiltį „Vietovė“ ir įjunkite „Leisti visą laiką“.',
+    izinYokIos: "Nieko tokio: vieta atnaujinama kaskart atidarius programą. Kad ji būtų atnaujinama ir uždarius programą, nustatymuose vietos leidimą pakeiskite į „Visada“.",
     ayarlaraGit: 'Eiti į nustatymus',
     hataBaslik: 'Įvyko klaida',
     takipHatasi: 'Nustatant vietovės stebėjimą įvyko klaida. Bandykite dar kartą.',

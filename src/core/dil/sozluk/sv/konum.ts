@@ -25,6 +25,7 @@ export const konum: Sozluk['konum'] = {
     izinGerekli: 'Behörighet behövs',
     izinGerekliMesaj:
       'Behörighet för plats i bakgrunden beviljades inte. Gå till ”Plats” i systeminställningarna och slå på ”Tillåt alltid”.',
+    izinYokIos: "Det gör inget: din plats uppdateras varje gång du öppnar appen. Om den ska uppdateras även när appen är stängd ställer du in platsbehörigheten på ”Alltid” i Inställningar.",
     ayarlaraGit: 'Gå till inställningar',
     hataBaslik: 'Något gick fel',
     takipHatasi: 'Något gick fel när platsspårningen ställdes in. Försök igen.',

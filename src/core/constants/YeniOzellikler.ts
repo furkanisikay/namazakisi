@@ -11276,7 +11276,8 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
     },
     {
         id: 'konum-degisim-bildirimi',
-        platformlar: ['android'],
+        // iPhone'a #249 ile açıldı; surum Android'de yeniden "yeni" görünmesin diye aynı.
+        platformlar: ['android', 'ios'],
         surum: '0.30.0',
         tarih: '2026-09-29',
         baslik: 'Konumunuz değişince haber veriyoruz',

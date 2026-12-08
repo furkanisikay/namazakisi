@@ -153,7 +153,18 @@ describe('KonumAyarlariSayfasi — izin/hata bildirim modalı', () => {
     await waitFor(() => expect(getByTestId('manuel-bolge-turkiye').props.accessibilityState).toMatchObject({ selected: true }));
   });
 
+  it('iPhone: izin verilmezse hata değil, açılışta yenileme yedeği anlatılır (#249)', async () => {
+    servisMock.baslat.mockResolvedValue(false);
+    const { getByText, getByTestId, UNSAFE_getByType } = SayfaYukle();
+    await waitFor(() => expect(getByTestId('konum-durum-karti')).toBeTruthy());
+
+    fireEvent(UNSAFE_getByType(Switch), 'valueChange', true);
+
+    await waitFor(() => expect(getByText(/uygulamayı her açtığınızda konumunuz yenilenir/)).toBeTruthy());
+  });
+
   it('takip başlatılamazsa "İzin Gerekli" onay modalı (Alert DEĞİL) gösterilir', async () => {
+    jest.replaceProperty(Platform, 'OS', 'android');
     servisMock.baslat.mockResolvedValue(false);
     const { getByText, getByTestId, UNSAFE_getByType } = SayfaYukle();
     await waitFor(() => expect(getByTestId('konum-durum-karti')).toBeTruthy());

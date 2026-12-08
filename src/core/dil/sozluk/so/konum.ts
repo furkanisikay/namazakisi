@@ -25,6 +25,7 @@ export const konum: Sozluk['konum'] = {
     izinGerekli: 'Oggolaansho ayaa loo baahan yahay',
     izinGerekliMesaj:
       'Oggolaanshaha goobta xilliga gadaasha lama bixin. Dejinta nidaamka, aad "Location" oo shid "Allow all the time".',
+    izinYokIos: "Dhib malahan: goobtaada waa la cusboonaysiiyaa mar kasta oo aad furto barnaamijka. Haddii aad rabto in la cusboonaysiiyo xitaa marka barnaamijku xiran yahay, Dejinta ka dhig oggolaanshaha goobta \"Always\".",
     ayarlaraGit: 'U gudub dejinta',
     hataBaslik: 'Wax khalad ah ayaa dhacay',
     takipHatasi: 'Wax khalad ah ayaa dhacay intii la dejinayay raadraaca goobta. Isku day mar kale.',

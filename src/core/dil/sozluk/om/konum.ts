@@ -26,6 +26,7 @@ export const konum: Sozluk['konum'] = {
     izinGerekli: 'Eeyyamni barbaachisa',
     izinGerekliMesaj:
       "Eeyyamni bakka duubaa hin kennamne. Qindaa'ina sirnaa keessatti gara \"Location\" deemaatii \"Allow all the time\" banaa.",
+    izinYokIos: "Rakkoo hin qabu: yeroo appicha banattan hunda bakki keessan ni haaromfama. Yeroo appichi cufamees akka haaromfamu yoo barbaaddan, Settings keessatti eeyyama bakkaa \"Always\" godhaa.",
     ayarlaraGit: "Gara qindaa'inaa deemaa",
     hataBaslik: 'Wanti tokko dogoggoreera',
     takipHatasi: "Yeroo hordoffiin bakkaa qophaa'u wanti tokko dogoggoreera. Irra deebi'aa yaalaa.",

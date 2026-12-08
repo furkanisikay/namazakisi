@@ -25,6 +25,7 @@ export const konum: Sozluk['konum'] = {
     izinGerekli: 'B data sore',
     izinGerekliMesaj:
       'B pa kõ zĩig sor wakat fãa yĩnga ye. Masĩnã seglgã pʋgẽ, kẽng-y "Location" pʋgẽ la y pak "Allow all the time".',
+    izinYokIos: "Yell ka be ye: y sã n yek aplikaasã wakat fãa, b tedgda y zĩigã. Y sã n data t'a tedg baa aplikaasã sã n pag, maan zĩig sorã \"Always\" Seglgo pʋgẽ.",
     ayarlaraGit: 'Kẽng-y seglgã pʋgẽ',
     hataBaslik: 'Bũmb n tudge',
     takipHatasi: 'Bũmb n tudg zĩig tũubã seglgã pʋgẽ. Leb-y n maan.',

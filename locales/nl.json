@@ -1,7 +1,7 @@
 {
   "NSLocationWhenInUseUsageDescription": "Uw locatie wordt gebruikt om de gebedstijden nauwkeurig te berekenen voor de plek waar u bent. Uw locatie blijft op uw apparaat.",
-  "NSLocationAlwaysAndWhenInUseUsageDescription": "Uw locatie wordt gebruikt om de gebedstijden nauwkeurig te berekenen voor de plek waar u bent en, als In de moskee aanstaat, om de gebedsmodus aan te zetten wanneer u een moskee binnengaat. Uw locatie blijft op uw apparaat.",
-  "NSLocationAlwaysUsageDescription": "Uw locatie wordt gebruikt om de gebedstijden automatisch bij te werken als u van stad wisselt en, als In de moskee aanstaat, om de gebedsmodus aan te zetten wanneer u een moskee binnengaat. Uw locatie blijft op uw apparaat.",
+  "NSLocationAlwaysAndWhenInUseUsageDescription": "Uw locatie wordt gebruikt om de gebedstijden bij te werken voor uw nieuwe stad als u reist, ook als u de app niet opent. Uw locatie blijft op uw apparaat.",
+  "NSLocationAlwaysUsageDescription": "Uw locatie wordt gebruikt om de gebedstijden bij te werken voor uw nieuwe stad als u reist, ook als u de app niet opent. Uw locatie blijft op uw apparaat.",
   "NSCameraUsageDescription": "Uw camera wordt gebruikt om de richting van de qibla in het camerabeeld te tonen en om de koppelcode op uw tv te scannen. Beelden worden niet bewaard en verlaten uw apparaat nooit.",
   "NSCalendarsUsageDescription": "Toegang tot de agenda wordt gebruikt om gebedstijden aan uw agenda toe te voegen en, als u dat aanzet, om te controleren of afspraken in uw agenda een gebedstijd overlappen. Uw agendagegevens blijven op uw apparaat.",
   "NSCalendarsFullAccessUsageDescription": "Toegang tot de agenda wordt gebruikt om gebedstijden aan uw agenda toe te voegen en, als u dat aanzet, om te controleren of afspraken in uw agenda een gebedstijd overlappen. Uw agendagegevens blijven op uw apparaat.",

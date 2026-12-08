@@ -26,6 +26,7 @@ export const konum: Sozluk['konum'] = {
     izinGerekli: 'Potrzebna zgoda',
     izinGerekliMesaj:
       'Nie przyznano dostępu do lokalizacji w tle. W ustawieniach systemu przejdź do „Lokalizacja” i wybierz „Zawsze zezwalaj”.',
+    izinYokIos: "Nic się nie stało: lokalizacja odświeża się przy każdym otwarciu aplikacji. Aby aktualizowała się też przy zamkniętej aplikacji, ustaw w Ustawieniach uprawnienie do lokalizacji na „Zawsze”.",
     ayarlaraGit: 'Przejdź do ustawień',
     hataBaslik: 'Coś poszło nie tak',
     takipHatasi: 'Podczas konfigurowania śledzenia lokalizacji coś poszło nie tak. Spróbuj ponownie.',

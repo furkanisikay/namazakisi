@@ -26,6 +26,7 @@ export const konum: Sozluk['konum'] = {
     izinGerekli: 'Uruhusha rurakenewe',
     izinGerekliMesaj:
       'Uruhusha rw’ikibanza inyuma ntirwatanzwe. Mu mahitamwo ya sisitemu, muje kuri ”Location” mufungure ”Allow all the time”.',
+    izinYokIos: "Nta kibazo: ikibanza murimwo gisubirwamwo igihe cose mwuguruye porogarama. Nimba mushaka ko gisubirwamwo naho porogarama yugaye, mugire uruhusha rw'ikibanza \"Always\" muri Settings.",
     ayarlaraGit: 'Muje mu mahitamwo',
     hataBaslik: 'Hari ikitagenze neza',
     takipHatasi: 'Hari ikitagenze neza mu gushiraho ugukurikirana ikibanza. Mwongere mugerageze.',

@@ -25,6 +25,7 @@ export const konum: Sozluk['konum'] = {
     izinGerekli: 'Permission needed',
     izinGerekliMesaj:
       'Background location permission wasn\'t granted. In system settings, go to "Location" and turn on "Allow all the time".',
+    izinYokIos: "That's fine: your location is refreshed every time you open the app. To have it updated while the app is closed too, set the location permission to \"Always\" in Settings.",
     ayarlaraGit: 'Go to settings',
     hataBaslik: 'Something went wrong',
     takipHatasi: 'Something went wrong while setting up location tracking. Try again.',

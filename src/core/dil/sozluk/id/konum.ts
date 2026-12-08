@@ -25,6 +25,7 @@ export const konum: Sozluk['konum'] = {
     izinGerekli: 'Izin diperlukan',
     izinGerekliMesaj:
       'Izin lokasi latar belakang tidak diberikan. Di pengaturan sistem, buka bagian "Lokasi" lalu aktifkan "Izinkan sepanjang waktu".',
+    izinYokIos: "Tidak apa-apa: lokasi Anda diperbarui setiap kali aplikasi dibuka. Agar juga diperbarui saat aplikasi tertutup, ubah izin lokasi menjadi \"Selalu\" di Pengaturan.",
     ayarlaraGit: 'Buka pengaturan',
     hataBaslik: 'Terjadi kesalahan',
     takipHatasi: 'Terjadi kesalahan saat mengatur pelacakan lokasi. Coba lagi.',

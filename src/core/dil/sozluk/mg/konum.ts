@@ -25,6 +25,7 @@ export const konum: Sozluk['konum'] = {
     izinGerekli: 'Ilaina ny alalana',
     izinGerekliMesaj:
       "Tsy nomena ny alalana amin'ny toerana any ambadika. Ao amin'ny fikirana rafitra, mandehana any amin'ny « Toerana » ary alefaso ny « Avela foana ».",
+    izinYokIos: "Tsy maninona: havaozina ny toerana misy anao isaky ny manokatra ny fampiharana ianao. Raha tianao havaozina na dia mikatona aza ny fampiharana, ataovy hoe « Foana » ny alalana momba ny toerana ao amin'ny Fikirana.",
     ayarlaraGit: "Mankanesa any amin'ny fikirana",
     hataBaslik: 'Nisy zavatra tsy nety',
     takipHatasi: "Nisy zavatra tsy nety nandritra ny fametrahana ny fanarahana ny toerana. Andramo indray.",

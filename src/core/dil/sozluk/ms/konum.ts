@@ -25,6 +25,7 @@ export const konum: Sozluk['konum'] = {
     izinGerekli: 'Kebenaran diperlukan',
     izinGerekliMesaj:
       'Kebenaran lokasi latar belakang tidak diberikan. Dalam tetapan sistem, pergi ke "Lokasi" dan hidupkan "Benarkan sepanjang masa".',
+    izinYokIos: "Tidak mengapa: lokasi anda dimuat semula setiap kali anda membuka aplikasi. Untuk dikemas kini juga semasa aplikasi ditutup, tetapkan kebenaran lokasi kepada \"Sentiasa\" dalam Seting.",
     ayarlaraGit: 'Pergi ke tetapan',
     hataBaslik: 'Ralat berlaku',
     takipHatasi: 'Ralat berlaku semasa menyediakan penjejakan lokasi. Cuba lagi.',

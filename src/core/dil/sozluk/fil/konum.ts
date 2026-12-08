@@ -26,6 +26,7 @@ export const konum: Sozluk['konum'] = {
     izinGerekli: 'Kailangan ang pahintulot',
     izinGerekliMesaj:
       'Hindi naibigay ang pahintulot sa lokasyon sa background. Sa mga setting ng system, pumunta sa "Lokasyon" at piliin ang "Payagan sa lahat ng pagkakataon".',
+    izinYokIos: "Ayos lang: nare-refresh ang inyong lokasyon tuwing bubuksan ninyo ang app. Para ma-update din ito kahit sarado ang app, gawing \"Palagi\" ang pahintulot sa lokasyon sa Settings.",
     ayarlaraGit: 'Pumunta sa mga setting',
     hataBaslik: 'Nagkaproblema',
     takipHatasi: 'Nagkaproblema habang sine-set up ang pagsubaybay sa lokasyon. Subukang muli.',
