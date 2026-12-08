@@ -38,10 +38,10 @@ describe('useNowBarOzeti', () => {
     expect(kur().kullanilabilir).toBe(false);
   });
 
-  it('iOS: destek varsa iftar/sahur/seri sayılmaz', () => {
+  it('iOS: destek varsa iftar/sahur/seri de sayılır (#249)', () => {
     jest.replaceProperty(Platform, 'OS', 'ios');
     siri.canliEtkinlikDestekli.mockReturnValue(true);
     const ayarlar = nowBarAyariniBirlestir(VARSAYILAN_NOW_BAR_AYARLARI, 'seri', { acik: true });
-    expect(kur(ayarlar)).toEqual({ kullanilabilir: true, ozet: '5 öğe açık' });
+    expect(kur(ayarlar)).toEqual({ kullanilabilir: true, ozet: '8 öğe açık' });
   });
 });

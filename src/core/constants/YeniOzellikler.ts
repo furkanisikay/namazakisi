@@ -10960,11 +10960,11 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
     {
         id: 'ios-widget-canli-etkinlik',
         platformlar: ['ios'],
-        surum: '0.31.0',
-        tarih: '2026-10-13',
+        surum: '0.76.0',
+        tarih: '2026-12-08',
         baslik: 'iPhone\'da kilit ekranı ve Dinamik Ada',
         aciklama:
-            'Vakti ve çıkışına kalan süreyi kilit ekranına, StandBy\'a ve ana ekrana widget olarak ekleyebilirsiniz; vakit çıkarken geri sayım Dinamik Ada\'da görünür.',
+            'Vakti ve çıkışına kalan süreyi kilit ekranına, StandBy\'a ve ana ekrana widget olarak ekleyebilirsiniz; vakit çıkarken, iftar ve sahura doğru, seriniz bozulmadan önce geri sayım Dinamik Ada\'da görünür.',
         detayAciklama:
             'Kilit ekranını düzenleyip "Namaz Akışı"nı seçerek içinde bulunulan vakti, kalan süreyi ve çıkış saatini görebilirsiniz. Ana ekrandaki widget günün beş vaktini gösterir ve "Kıldım" düğmesiyle vakti uygulamayı açmadan işaretlemenizi sağlar. Canlı etkinlik için hangi geri sayımın ne zaman başlayacağını Ayarlar\'dan seçebilirsiniz.',
         ikon: 'mobile-alt',
@@ -10974,7 +10974,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
         yetenek: 'iosWidget',
         detaylar: [
             'Kilit ekranı ve StandBy yalnız gösterir; işaretleme ana ekranda ve canlı etkinlikte yapılır',
-            'Canlı etkinlik uygulama açıkken başlar, sonra uygulamayı kapatsanız da sürer',
+            'Vakit geri sayımı uygulama açıkken başlar, sonra uygulamayı kapatsanız da sürer',
             'Geri sayımı telefonunuz çizer; widget pil tüketmek için sürekli yenilenmez',
         ],
     },

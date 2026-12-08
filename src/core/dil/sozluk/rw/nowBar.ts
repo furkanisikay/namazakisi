@@ -84,6 +84,8 @@ export const nowBar: Sozluk['nowBar'] = {
     iosKapali: 'Ibikorwa bizima byafunzwe kuri iyi porogaramu mu igenamiterere rya iPhone. Mushobora kubifungura muri iryo genamiterere.',
     iosSinir:
       'Igikorwa kizima gishobora gutangira gusa igihe porogaramu ifunguye: kubara igihe gukurikira gutangira iyo mufunguye porogaramu. Nimara gutangira, gikomeza kuri ekarani ifunze no muri Dynamic Island n’iyo mufunze porogaramu. iPhone igaragaza Igikorwa kizima mu masaha {saat} gusa; ku bihe birebire, kubara igihe gutangira amasaha {saat} mbere y’iherezo.',
+    iosZamanli:
+      'Kubara bisubira inyuma kw\'ifutari, sahuri n\'urukurikirane bitangira ku gihe niyo utafunguye porogaramu; iyo bitangiye ubona integuza ngufi.',
     girisIos: 'Muhitemo kubara igihe kugaragara kuri ekarani ifunze no muri Dynamic Island. Kimwe kigaragara icyarimwe.',
     girisSamsung: 'Muhitemo kubara igihe kugaragara mu murongo w’imimerere no muri Now Bar. Kimwe kigaragazwa icyarimwe.',
     giris: 'Muhitemo kubara igihe kugaragara mu murongo w’imimerere. Kimwe kigaragazwa icyarimwe.',

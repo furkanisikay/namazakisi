@@ -84,6 +84,8 @@ export const nowBar: Sozluk['nowBar'] = {
     iosKapali: 'Hawlaha tooska ah waa laga damiyay barnaamijkan dejinta iPhone-ka. Waxaad dejinta u isticmaali kartaa inaad shiddo.',
     iosSinir:
       'Hawl toos ah waxay bilaabmi kartaa oo kaliya inta barnaamijku furan yahay: tirinta xigta waxay bilaabanaysaa marka aad furto barnaamijka. Markay bilaabato, waxay ka sii socotaa shaashadda qufulka iyo Dynamic Island xitaa haddii aad xirto barnaamijka. iPhone-ku wuxuu muujiyaa hawl toos ah ugu badnaan {saat} saacadood; muddooyinka ka dheer, tirintu waxay bilaabataa {saat} saacadood ka hor dhammaadka.',
+    iosZamanli:
+      'Tirinta gadaal ee afurka, suxuurka iyo isku xigxigga waxay ku bilaabmaan waqtigooda xitaa haddii aadan furin abka; marka ay bilaabmaan waxaad arki doontaa digniin gaaban.',
     girisIos: 'Dooro tirinta ka muuqata shaashadda qufulka iyo Dynamic Island. Mid ayaa muuqda markiiba.',
     girisSamsung: 'Dooro tirinta ka muuqata xarigga xaaladda iyo Now Bar. Mid ayaa la soo bandhigaa markiiba.',
     giris: 'Dooro tirinta ka muuqata xarigga xaaladda. Mid ayaa la soo bandhigaa markiiba.',

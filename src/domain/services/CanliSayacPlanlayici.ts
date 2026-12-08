@@ -140,12 +140,15 @@ export class CanliSayacPlanlayici {
    * aynı kimlikli bildirimi kaldırırken sayacın taze bildirimini silmesin.
    */
   public kaynakBildir(kaynak: CanliSayacKaynagi, adaylar: CanliAday[]): Promise<void> {
-    if (Platform.OS !== 'android') return Promise.resolve();
+    const ios = Platform.OS === 'ios';
+    if (!ios && Platform.OS !== 'android') return Promise.resolve();
+    // iOS (#249): iftar/sahur/seri penceresi canlı etkinliğe girer (servis bildirim kurmaz).
+    if (ios && !canliEtkinlikDestekli()) return Promise.resolve();
     return this.sirala(async () => {
       const kayit = await this.kaynaklariOku();
       kayit[kaynak] = adaylar;
       await AsyncStorage.setItem(DEPOLAMA_ANAHTARLARI.CANLI_SAYAC_KAYNAKLARI, JSON.stringify(kayit));
-      await this.planla();
+      await (ios ? this.iosEsitle() : this.planla());
     });
   }
 
@@ -171,10 +174,11 @@ export class CanliSayacPlanlayici {
   private async iosEsitle(): Promise<void> {
     if (!canliEtkinlikDestekli()) return;
     const simdi = Date.now();
-    const [ayarlar, koordinat, ozelGundeMi] = await Promise.all([
+    const [ayarlar, koordinat, ozelGundeMi, kaynaklar] = await Promise.all([
       LocalNowBarServisi.getAyarlar(),
       this.koordinatOku(),
       ozelGunSuzgeciniOku(),
+      this.kaynaklariOku(),
     ]);
     const bugun = bugunuAl();
     const dun = gunEkle(bugun, -1);
@@ -206,6 +210,7 @@ export class CanliSayacPlanlayici {
           gunler,
           kilinmisMi: (tarih, vakit) => kilinan[tarih]?.has(vakit) ?? false,
           ozelGundeMi,
+          sayacAdaylari: Object.values(kaynaklar).flat(),
         })
       : null;
     const istek = durum?.istek ?? null;
@@ -214,6 +219,8 @@ export class CanliSayacPlanlayici {
     const sonuc = await canliEtkinlikEsitle(istek, {
       onPlanda: AppState.currentState === 'active',
       korunacaklar: durum ? durum.gecerliKimlikler : null,
+      // iOS 26+: sıradaki iftar/sahur/seri başlangıcına zamanlanır (uygulama açılmasa da başlar).
+      siradaki: durum?.siradaki ?? null,
     });
     Logger.info('CanliSayac', `iOS canli etkinlik: ${sonuc}${istek ? ` (${istek.id})` : ''}`);
   }

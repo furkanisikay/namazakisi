@@ -85,6 +85,8 @@ export const nowBar: Sozluk['nowBar'] = {
     iosKapali: 'iPhone nustatymuose šiai programai išjungtos tiesioginės veiklos. Jas įjungti galite nustatymuose.',
     iosSinir:
       'Tiesioginė veikla gali prasidėti tik atidarius programą: kita atgalinė atskaita prasideda, kai atidarote programą. Prasidėjusi ji tęsiasi užrakinimo ekrane ir Dinaminėje saloje, net jei programą uždarote. iPhone tiesioginę veiklą rodo daugiausia {saat} val.; ilgesniais laikotarpiais atgalinė atskaita prasideda likus {saat} val. iki pabaigos.',
+    iosZamanli:
+      'Iftaro, suhūro ir serijos atgalinis skaičiavimas prasideda laiku, net jei neatidarote programėlės; prasidedant pamatysite trumpą įspėjimą.',
     girisIos: 'Pasirinkite atgalinę atskaitą, rodomą užrakinimo ekrane ir Dinaminėje saloje. Vienu metu rodoma viena.',
     girisSamsung: 'Pasirinkite atgalinę atskaitą, rodomą būsenos juostoje ir „Now Bar“. Vienu metu išskiriama viena.',
     giris: 'Pasirinkite atgalinę atskaitą, rodomą būsenos juostoje. Vienu metu išskiriama viena.',

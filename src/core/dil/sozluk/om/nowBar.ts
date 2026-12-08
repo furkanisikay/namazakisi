@@ -84,6 +84,8 @@ export const nowBar: Sozluk['nowBar'] = {
     iosKapali: "Live Activities appii kanaaf qindaa'ina iPhone keessatti cufameera. Qindaa'ina fayyadamuun banuu dandeessu.",
     iosSinir:
       "Live Activity kan jalqabu yeroo appichi banaa ta'e qofa: lakkoofsi duubaa itti aanu yeroo appicha bantan jalqaba. Erga jalqabee booda, appicha cuftanis fuula cufaa fi Dynamic Island keessatti itti fufa. iPhone-n Live Activity yoo baay'ate sa'aatii {saat} agarsiisa; yeroo dheeraadhaaf, lakkoofsi duubaa dhumaa dura sa'aatii {saat} jalqaba.",
+    iosZamanli:
+      'Lakkoofsi duubaa iftaarii, suhuurii fi walitti aansuu appii utuu hin banin illee yeroo isaatti jalqaba; yeroo jalqabu akeekkachiisa gabaabaa ni argitu.',
     girisIos: "Lakkoofsa duubaa fuula cufaa fi Dynamic Island keessatti mul'atu filadhaa. Yeroo tokkotti tokko mul'ata.",
     girisSamsung: "Lakkoofsa duubaa sarara haalaa fi Now Bar keessatti mul'atu filadhaa. Yeroo tokkotti tokko filatama.",
     giris: "Lakkoofsa duubaa sarara haalaa keessatti mul'atu filadhaa. Yeroo tokkotti tokko filatama.",

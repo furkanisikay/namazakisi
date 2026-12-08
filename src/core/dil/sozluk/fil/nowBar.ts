@@ -85,6 +85,8 @@ export const nowBar: Sozluk['nowBar'] = {
     iosKapali: 'Naka-off ang Live Activities para sa app na ito sa mga setting ng iPhone. Mao-on ninyo ang mga ito sa mga setting.',
     iosSinir:
       'Nakakapagsimula lang ang Live Activity habang bukas ang app: magsisimula ang susunod na countdown kapag binuksan ninyo ang app. Kapag nagsimula na, magpapatuloy ito sa lock screen at sa Dynamic Island kahit isara ninyo ang app. Hanggang {saat} oras lang ipinapakita ng iPhone ang isang Live Activity; para sa mas mahabang panahon, magsisimula ang countdown {saat} oras bago ang katapusan.',
+    iosZamanli:
+      'Ang mga countdown sa iftar, suhoor at sunod-sunod ay nagsisimula sa oras kahit hindi mo buksan ang app; makakakita ka ng maikling alerto pagsisimula nito.',
     girisIos: 'Piliin ang countdown na ipinapakita sa lock screen at sa Dynamic Island. Isa-isa lang ang ipinapakita.',
     girisSamsung: 'Piliin ang countdown na ipinapakita sa status bar at sa Now Bar. Isa-isa lang ang itinatampok.',
     giris: 'Piliin ang countdown na ipinapakita sa status bar. Isa-isa lang ang itinatampok.',

@@ -86,6 +86,8 @@ export const nowBar = {
     iosKapali: 'iPhone ayarlarında bu uygulama için canlı etkinlikler kapalı. Açmak için ayarları kullanabilirsiniz.',
     iosSinir:
       "Canlı etkinlik yalnız uygulama açıkken başlatılabilir: sıradaki geri sayım, uygulamayı açtığınızda başlar. Başladıktan sonra uygulamayı kapatsanız da kilit ekranında ve Dinamik Ada'da sürer. iPhone bir canlı etkinliği en fazla {saat} saat gösterir; daha uzun aralıklarda geri sayım, bitişten {saat} saat önce başlar.",
+    iosZamanli:
+      'İftar, sahur ve seri geri sayımı ise uygulamayı açmasanız da vaktinde başlar; başlarken kısa bir uyarı görürsünüz.',
     girisIos: "Kilit ekranında ve Dinamik Ada'da görünecek geri sayımı seçin. Aynı anda biri görünür.",
     girisSamsung: "Durum çubuğunda ve Now Bar'da görünecek geri sayımı seçin. Aynı anda biri öne çıkar.",
     giris: 'Durum çubuğunda görünecek geri sayımı seçin. Aynı anda biri öne çıkar.',

@@ -84,6 +84,8 @@ export const nowBar: Sozluk['nowBar'] = {
     iosKapali: 'Aktivnosti uživo za ovu aplikaciju isključene su u postavkama iPhonea. Možete ih uključiti u postavkama.',
     iosSinir:
       'Aktivnost uživo može početi samo dok je aplikacija otvorena: sljedeće odbrojavanje počinje kada otvorite aplikaciju. Kada počne, nastavlja se na zaključanom ekranu i u Dynamic Islandu i ako zatvorite aplikaciju. iPhone prikazuje aktivnost uživo najviše {saat} h; za duže periode odbrojavanje počinje {saat} h prije kraja.',
+    iosZamanli:
+      'Odbrojavanje za iftar, sehur i niz počinje na vrijeme čak i ako ne otvorite aplikaciju; pri početku ćete vidjeti kratko upozorenje.',
     girisIos: 'Odaberite odbrojavanje koje se prikazuje na zaključanom ekranu i u Dynamic Islandu. Istovremeno se prikazuje jedno.',
     girisSamsung: 'Odaberite odbrojavanje koje se prikazuje u statusnoj traci i u Now Baru. Istovremeno se ističe jedno.',
     giris: 'Odaberite odbrojavanje koje se prikazuje u statusnoj traci. Istovremeno se ističe jedno.',

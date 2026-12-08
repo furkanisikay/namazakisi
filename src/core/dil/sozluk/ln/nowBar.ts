@@ -84,6 +84,8 @@ export const nowBar: Sozluk['nowBar'] = {
     iosKapali: 'Live Activities ekangami mpɔ na aplikasiɔ oyo na mibongiseli ya iPhone. Bokoki kosalela mibongiseli mpɔ na kofungola yango.',
     iosSinir:
       'Live Activity ekoki kobanda kaka ntango aplikasiɔ efungwami: kotanga ntango oyo elandi ekobanda ntango bokofungola aplikasiɔ. Soki ebandi, ekokoba na ekran ya kokanga mpe na Dynamic Island ata soki bokangi aplikasiɔ. iPhone elakisaka Live Activity mpɔ na ngonga {saat} koleka te; mpɔ na ntango molai koleka, kotanga ntango ebandaka ngonga {saat} liboso ya suka.',
+    iosZamanli:
+      'Kotánga na nsima ya iftar, suhur mpe molɔngɔ ebandaka na ntango ata soki ofungoli application te; ntango ebandi okomona likebisi moke.',
     girisIos: 'Bopona kotanga ntango oyo ekomonana na ekran ya kokanga mpe na Dynamic Island. Kaka mɔkɔ nde emonanaka na ntango mɔkɔ.',
     girisSamsung: 'Bopona kotanga ntango oyo ekomonana na barre ya likolo mpe na Now Bar. Kaka mɔkɔ nde elakisamaka liboso na ntango mɔkɔ.',
     giris: 'Bopona kotanga ntango oyo ekomonana na barre ya likolo. Kaka mɔkɔ nde elakisamaka liboso na ntango mɔkɔ.',

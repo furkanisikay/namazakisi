@@ -84,6 +84,8 @@ export const nowBar: Sozluk['nowBar'] = {
     iosKapali: 'Di mîhengên iPhone de Çalakiyên zindî ji bo vê sepanê girtî ne. Hûn dikarin wan ji mîhengan vekin.',
     iosSinir:
       'Çalakiyeke zindî tenê dema ku sepan vekirî be dikare dest pê bike: jimartina din gava hûn sepanê vekin dest pê dike. Piştî ku dest pê kir, heke hûn sepanê bigirin jî li ser dîmena kilîtê û di Dynamic Island de didome. iPhone Çalakiyeke zindî herî zêde {saat} saetan nîşan dide; ji bo demên dirêjtir, jimartin {saat} saet berî dawiyê dest pê dike.',
+    iosZamanli:
+      'Hejmartina berevajî ya fitarê, paşîvê û rêzê bêyî ku hûn sepanê vekin jî di wextê xwe de dest pê dike; dema dest pê dike hûn ê hişyariyeke kurt bibînin.',
     girisIos: 'Jimartina ku li ser dîmena kilîtê û di Dynamic Island de xuya dibe hilbijêrin. Her carê yek xuya dibe.',
     girisSamsung: 'Jimartina ku di darika rewşê û Now Bar de xuya dibe hilbijêrin. Her carê yek berçav dibe.',
     giris: 'Jimartina ku di darika rewşê de xuya dibe hilbijêrin. Her carê yek berçav dibe.',

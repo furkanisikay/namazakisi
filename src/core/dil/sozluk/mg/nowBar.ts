@@ -85,6 +85,8 @@ export const nowBar: Sozluk['nowBar'] = {
     iosKapali: "Tsy mandeha ho an'ity fampiharana ity ny Hetsika mivantana ao amin'ny fikirana iPhone. Azonao ampiasaina ny fikirana mba handefasana azy.",
     iosSinir:
       "Tsy afaka manomboka raha tsy misokatra ny fampiharana ny Hetsika mivantana: manomboka rehefa sokafinao ny fampiharana ny fanisana manaraka. Rehefa nanomboka, mitohy eo amin'ny efijery mihidy sy ao amin'ny Dynamic Island izy na dia hidinao aza ny fampiharana. Mampiseho Hetsika mivantana {saat} ora farafahabetsany ny iPhone; ho an'ny fotoana lava kokoa, manomboka {saat} ora alohan'ny farany ny fanisana.",
+    iosZamanli:
+      'Manomboka ara-potoana ny fanisana miverina amin\'ny iftar, sahur ary filaharana na dia tsy sokafanao aza ny fampiharana; rehefa manomboka dia hahita fampitandremana fohy ianao.',
     girisIos: "Fidio ny fanisana aseho eo amin'ny efijery mihidy sy ao amin'ny Dynamic Island. Iray isaky ny mandeha no miseho.",
     girisSamsung: "Fidio ny fanisana aseho eo amin'ny tsipika fampahalalana sy ny Now Bar. Iray isaky ny mandeha no asongadina.",
     giris: "Fidio ny fanisana aseho eo amin'ny tsipika fampahalalana. Iray isaky ny mandeha no asongadina.",

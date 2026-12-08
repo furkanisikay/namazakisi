@@ -85,6 +85,8 @@ export const nowBar: Sozluk['nowBar'] = {
     iosKapali: 'Activitățile live sunt dezactivate pentru această aplicație în setările iPhone-ului. Le puteți activa din setări.',
     iosSinir:
       'O activitate live poate porni doar cât aplicația este deschisă: următoarea numărătoare începe când deschideți aplicația. Odată pornită, continuă pe ecranul de blocare și în Dynamic Island chiar dacă închideți aplicația. iPhone-ul afișează o activitate live cel mult {saat} ore; pentru perioade mai lungi, numărătoarea începe cu {saat} ore înainte de final.',
+    iosZamanli:
+      'Numărătorile inverse pentru iftar, suhur și serie pornesc la timp chiar dacă nu deschideți aplicația; la pornire veți vedea o scurtă alertă.',
     girisIos: 'Alegeți numărătoarea afișată pe ecranul de blocare și în Dynamic Island. Se afișează câte una.',
     girisSamsung: 'Alegeți numărătoarea afișată în bara de stare și în Now Bar. Se evidențiază câte una.',
     giris: 'Alegeți numărătoarea afișată în bara de stare. Se evidențiază câte una.',

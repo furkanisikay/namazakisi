@@ -54,7 +54,7 @@ import {
 import { canliEtkinlikIzniAcik } from '../../../modules/expo-siri-kisayollari/src';
 import { useCihazDurumu } from '../hooks/useCihazDurumu';
 import { canliYuzeyAdi, type CihazDurumu } from '../../core/cihaz/durumNotlari';
-import { androidApiEnAz } from '../../core/cihaz/surum';
+import { androidApiEnAz, iosEnAz, isletimSistemiSurumu } from '../../core/cihaz/surum';
 import { muhafizUyarilanVakitleriBul } from '../../core/utils/vakitSayacYardimcisi';
 import type { MuhafizMatrisi } from '../../core/muhafiz/matrisTipleri';
 import {
@@ -182,7 +182,11 @@ const IOS_DURUM_METINLERI: Partial<Record<CanliDurum, DurumMetni>> = {
 };
 
 /** iOS'ta zamanlanmış başlatma yoktur (#295) — ekran bunu açıkça söyler (sessiz sapma yok). */
-export const iosCanliSinirNotu = (): string => bicim(ns().iosSinir, { saat: IOS_CANLI_AZAMI_SURE_MS / 3_600_000 });
+/** iOS 26+ iftar/sahur/seri etkinliğini başlangıcına zamanlar (#249) → not bunu da söyler. */
+export const iosCanliSinirNotu = (): string => {
+  const sinir = bicim(ns().iosSinir, { saat: IOS_CANLI_AZAMI_SURE_MS / 3_600_000 });
+  return iosEnAz(isletimSistemiSurumu(Platform.OS, Platform.Version), 26) ? `${sinir} ${ns().iosZamanli}` : sinir;
+};
 
 const iosMu = (): boolean => Platform.OS === 'ios';
 
@@ -471,7 +475,7 @@ const OgeKarti: React.FC<{
   const bilgi = NOW_BAR_OGE_BILGILERI[oge];
   const secenekler = ios ? iosBaslangicSecenekleri(oge) : NOW_BAR_BASLANGICLARI[oge];
   const etkinBaslangic = ios
-    ? iosEtkinBaslangic(ayar)
+    ? iosEtkinBaslangic(oge, ayar)
     : etkinVakitBaslangici(ayar.baslangic, sayacKapali ? false : null);
   return (
     <View className="mb-3 overflow-hidden" style={kartStili} testID={`now-bar-oge-${oge}`}>

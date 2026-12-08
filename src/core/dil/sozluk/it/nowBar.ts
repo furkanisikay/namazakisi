@@ -84,6 +84,8 @@ export const nowBar: Sozluk['nowBar'] = {
     iosKapali: 'Le Attività in tempo reale sono disattivate per questa app nelle impostazioni dell’iPhone. Può attivarle dalle impostazioni.',
     iosSinir:
       'Un’Attività in tempo reale può iniziare solo mentre l’app è aperta: il prossimo conto alla rovescia parte quando apre l’app. Una volta avviato, continua sulla schermata di blocco e nella Dynamic Island anche se chiude l’app. L’iPhone mostra un’Attività in tempo reale per al massimo {saat} ore; per periodi più lunghi, il conto alla rovescia parte {saat} ore prima della fine.',
+    iosZamanli:
+      'I conti alla rovescia di iftar, suhur e serie partono in orario anche se non apre l’app; all’avvio vedrà un breve avviso.',
     girisIos: 'Scelga il conto alla rovescia mostrato sulla schermata di blocco e nella Dynamic Island. Ne compare uno alla volta.',
     girisSamsung: 'Scelga il conto alla rovescia mostrato nella barra di stato e nella Now Bar. Ne viene messo in evidenza uno alla volta.',
     giris: 'Scelga il conto alla rovescia mostrato nella barra di stato. Ne viene messo in evidenza uno alla volta.',

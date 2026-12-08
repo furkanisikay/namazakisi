@@ -85,6 +85,8 @@ export const nowBar: Sozluk['nowBar'] = {
     iosKapali: 'A ti pa Live Activities fún ìṣàfilọ́lẹ̀ yìí nínú ètò iPhone. Ẹ lè lo ètò láti tàn wọ́n.',
     iosSinir:
       'Live Activity lè bẹ̀rẹ̀ kìkì nígbà tí ìṣàfilọ́lẹ̀ bá ṣí: ìkàsẹ̀yìn tó kàn yóò bẹ̀rẹ̀ nígbà tí ẹ bá ṣí ìṣàfilọ́lẹ̀. Nígbà tí ó bá ti bẹ̀rẹ̀, yóò máa bá a lọ lórí ojú-ìbòjú títì àti nínú Dynamic Island kódà tí ẹ bá pa ìṣàfilọ́lẹ̀ dé. iPhone ń fi Live Activity hàn fún wákàtí {saat} ní púpọ̀ jùlọ; fún àkókò tó gùn jù bẹ́ẹ̀ lọ, ìkàsẹ̀yìn yóò bẹ̀rẹ̀ ní wákàtí {saat} ṣáájú òpin.',
+    iosZamanli:
+      'Kíkà sẹ́yìn ìsínu, sàárì àti ìtẹ̀léra máa ń bẹ̀rẹ̀ lásìkò bí ẹ ò tilẹ̀ ṣí áàpù; nígbà tó bá bẹ̀rẹ̀ ẹ ó rí ìkìlọ̀ kúkúrú.',
     girisIos: 'Ẹ yan ìkàsẹ̀yìn tí yóò hàn lórí ojú-ìbòjú títì àti nínú Dynamic Island. Ọ̀kan ló ń hàn lẹ́ẹ̀kan.',
     girisSamsung: 'Ẹ yan ìkàsẹ̀yìn tí yóò hàn nínú ọ̀pá ipò àti Now Bar. Ọ̀kan ló ń hàn ní olókìkí lẹ́ẹ̀kan.',
     giris: 'Ẹ yan ìkàsẹ̀yìn tí yóò hàn nínú ọ̀pá ipò. Ọ̀kan ló ń hàn ní olókìkí lẹ́ẹ̀kan.',

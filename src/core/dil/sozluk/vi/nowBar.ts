@@ -84,6 +84,8 @@ export const nowBar: Sozluk['nowBar'] = {
     iosKapali: 'Hoạt động trực tiếp đã bị tắt cho ứng dụng này trong cài đặt iPhone. Bạn có thể bật lại trong cài đặt.',
     iosSinir:
       'Hoạt động trực tiếp chỉ có thể bắt đầu khi ứng dụng đang mở: đếm ngược tiếp theo bắt đầu khi bạn mở ứng dụng. Khi đã bắt đầu, đếm ngược tiếp tục trên màn hình khóa và trong Dynamic Island ngay cả khi bạn đóng ứng dụng. iPhone hiển thị Hoạt động trực tiếp tối đa {saat} giờ; với khoảng thời gian dài hơn, đếm ngược bắt đầu {saat} giờ trước khi kết thúc.',
+    iosZamanli:
+      'Bộ đếm ngược iftar, suhur và chuỗi vẫn bắt đầu đúng giờ dù bạn không mở ứng dụng; khi bắt đầu, bạn sẽ thấy một cảnh báo ngắn.',
     girisIos: 'Chọn đếm ngược hiển thị trên màn hình khóa và trong Dynamic Island. Mỗi lần chỉ hiện một đếm ngược.',
     girisSamsung: 'Chọn đếm ngược hiển thị trên thanh trạng thái và Now Bar. Mỗi lần chỉ làm nổi bật một đếm ngược.',
     giris: 'Chọn đếm ngược hiển thị trên thanh trạng thái. Mỗi lần chỉ làm nổi bật một đếm ngược.',

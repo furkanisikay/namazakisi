@@ -84,6 +84,8 @@ export const nowBar: Sozluk['nowBar'] = {
     iosKapali: 'Aktiviti Langsung dimatikan untuk aplikasi ini dalam tetapan iPhone. Anda boleh menggunakan tetapan untuk menghidupkannya.',
     iosSinir:
       'Aktiviti Langsung hanya boleh dimulakan ketika aplikasi dibuka: kiraan detik seterusnya bermula apabila anda membuka aplikasi. Setelah bermula, ia berterusan pada skrin kunci dan dalam Dynamic Island walaupun anda menutup aplikasi. iPhone memaparkan Aktiviti Langsung paling lama {saat} jam; bagi tempoh yang lebih panjang, kiraan detik bermula {saat} jam sebelum tamat.',
+    iosZamanli:
+      'Kiraan detik iftar, sahur dan rentetan tetap bermula tepat pada masanya walaupun anda tidak membuka aplikasi; anda akan melihat makluman ringkas apabila ia bermula.',
     girisIos: 'Pilih kiraan detik yang dipaparkan pada skrin kunci dan dalam Dynamic Island. Satu dipaparkan pada satu masa.',
     girisSamsung: 'Pilih kiraan detik yang dipaparkan di bar status dan Now Bar. Satu ditonjolkan pada satu masa.',
     giris: 'Pilih kiraan detik yang dipaparkan di bar status. Satu ditonjolkan pada satu masa.',

@@ -263,19 +263,19 @@ describe('CanliSayacPlanlayici', () => {
         veri: [{ tarih: '2026-10-15', namazlar: [{ namazAdi: 'Öğle', tamamlandi: true }] }],
       });
       await p.yenidenPlanla();
-      expect(siri.canliEtkinlikEsitle).toHaveBeenCalledWith(null, { onPlanda: true, korunacaklar: [] });
+      expect(siri.canliEtkinlikEsitle).toHaveBeenCalledWith(null, { onPlanda: true, korunacaklar: [], siradaki: null });
     });
 
     test('muhafız diskinde kılınmış vakit de kapatır', async () => {
       mockKilinan.mockImplementation(async (t: string) => (t === '2026-10-15' ? ['ogle'] : []));
       await p.yenidenPlanla();
-      expect(siri.canliEtkinlikEsitle).toHaveBeenCalledWith(null, { onPlanda: true, korunacaklar: [] });
+      expect(siri.canliEtkinlikEsitle).toHaveBeenCalledWith(null, { onPlanda: true, korunacaklar: [], siradaki: null });
     });
 
     test('konum yoksa: istek yok, geçerlilik BİLİNMİYOR (arka planda native korur)', async () => {
       delete mockDepo[DEPOLAMA_ANAHTARLARI.KONUM_AYARLARI];
       await p.yenidenPlanla();
-      expect(siri.canliEtkinlikEsitle).toHaveBeenCalledWith(null, { onPlanda: true, korunacaklar: null });
+      expect(siri.canliEtkinlikEsitle).toHaveBeenCalledWith(null, { onPlanda: true, korunacaklar: null, siradaki: null });
     });
 
     test('ön planda: köprüye onPlanda + geçerli kimlikler gider', async () => {
@@ -283,6 +283,7 @@ describe('CanliSayacPlanlayici', () => {
       expect(siri.canliEtkinlikEsitle).toHaveBeenCalledWith(expect.objectContaining({ id: 'sayac_2026-10-15_ogle' }), {
         onPlanda: true,
         korunacaklar: ['sayac_2026-10-15_ogle'],
+        siradaki: null,
       });
     });
 
@@ -295,6 +296,7 @@ describe('CanliSayacPlanlayici', () => {
       expect(siri.canliEtkinlikEsitle).toHaveBeenCalledWith(expect.objectContaining({ id: 'sayac_2026-10-15_ogle' }), {
         onPlanda: false,
         korunacaklar: ['sayac_2026-10-15_ogle'],
+        siradaki: null,
       });
     });
 
@@ -302,7 +304,17 @@ describe('CanliSayacPlanlayici', () => {
       rn.AppState.currentState = 'background';
       mockKilinan.mockImplementation(async (t: string) => (t === '2026-10-15' ? ['ogle'] : []));
       await p.yenidenPlanla();
-      expect(siri.canliEtkinlikEsitle).toHaveBeenCalledWith(null, { onPlanda: false, korunacaklar: [] });
+      expect(siri.canliEtkinlikEsitle).toHaveBeenCalledWith(null, { onPlanda: false, korunacaklar: [], siradaki: null });
+    });
+
+    test('iftar penceresi bildirilince sıradaki zamanlanmış etkinlik olarak köprüye gider (#249)', async () => {
+      await p.kaynakBildir('iftarSayac', [
+        aday({ baslangicMs: SIMDI + 60 * DK, hedefMs: SIMDI + 5 * 60 * DK, govdeSablonu: 'İftara kalan\n{time}' }),
+      ]);
+      expect(siri.canliEtkinlikEsitle).toHaveBeenLastCalledWith(
+        expect.anything(),
+        expect.objectContaining({ siradaki: expect.objectContaining({ tema: 'iftar' }) })
+      );
     });
 
     test('destek yoksa (widget bayrağı kapalı build) köprüye hiç gidilmez, dinleyici kurulmaz', async () => {

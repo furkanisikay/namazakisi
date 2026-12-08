@@ -84,6 +84,8 @@ export const nowBar: Sozluk['nowBar'] = {
     iosKapali: 'Aktivitas Langsung untuk aplikasi ini dinonaktifkan di pengaturan iPhone. Anda dapat mengaktifkannya melalui pengaturan.',
     iosSinir:
       'Aktivitas Langsung hanya dapat dimulai saat aplikasi terbuka: hitung mundur berikutnya dimulai saat Anda membuka aplikasi. Setelah dimulai, hitung mundur tetap berjalan di layar kunci dan di Dynamic Island meskipun aplikasi ditutup. iPhone menampilkan Aktivitas Langsung paling lama {saat} jam; untuk rentang yang lebih panjang, hitung mundur dimulai {saat} jam sebelum berakhir.',
+    iosZamanli:
+      'Hitung mundur iftar, sahur, dan rangkaian tetap mulai tepat waktu meski Anda tidak membuka aplikasi; Anda akan melihat peringatan singkat saat dimulai.',
     girisIos: 'Pilih hitung mundur yang tampil di layar kunci dan di Dynamic Island. Hanya satu yang tampil dalam satu waktu.',
     girisSamsung: 'Pilih hitung mundur yang tampil di bilah status dan Now Bar. Hanya satu yang diunggulkan dalam satu waktu.',
     giris: 'Pilih hitung mundur yang tampil di bilah status. Hanya satu yang diunggulkan dalam satu waktu.',

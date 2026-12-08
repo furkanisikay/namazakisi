@@ -84,6 +84,8 @@ export const nowBar: Sozluk['nowBar'] = {
     iosKapali: 'As atividades em direto estão desativadas para esta aplicação nas definições do iPhone. Pode usar as definições para as ativar.',
     iosSinir:
       'Uma atividade em direto só pode começar com a aplicação aberta: a contagem seguinte começa quando abrir a aplicação. Depois de começar, continua no ecrã de bloqueio e na Dynamic Island, mesmo que feche a aplicação. O iPhone mostra uma atividade em direto durante {saat} horas no máximo; em períodos mais longos, a contagem começa {saat} horas antes do fim.',
+    iosZamanli:
+      'As contagens decrescentes do iftar, do suhur e da sequência começam a horas mesmo sem abrir a aplicação; ao começarem, verá um breve alerta.',
     girisIos: 'Escolha a contagem mostrada no ecrã de bloqueio e na Dynamic Island. Aparece uma de cada vez.',
     girisSamsung: 'Escolha a contagem mostrada na barra de estado e na Now Bar. Fica em destaque uma de cada vez.',
     giris: 'Escolha a contagem mostrada na barra de estado. Fica em destaque uma de cada vez.',

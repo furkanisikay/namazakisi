@@ -245,16 +245,28 @@ describe('NowBarAyarlariSayfasi — iOS canlı etkinlik (#295)', () => {
     expect(mockCanliDurumu).not.toHaveBeenCalled();
   });
 
-  it('iftar, sahur ve seri listelenmez; vakitte "Sayaçla" seçeneği yoktur', async () => {
+  it('iftar, sahur ve seri listelenir ve "Sayaçla" alır; vakitte "Sayaçla" yoktur (#249)', async () => {
     const ekran = await kur();
-    expect(ekran.queryByTestId('now-bar-oge-iftar')).toBeNull();
-    expect(ekran.queryByTestId('now-bar-oge-sahur')).toBeNull();
-    expect(ekran.queryByTestId('now-bar-oge-seri')).toBeNull();
+    expect(ekran.getByTestId('now-bar-oge-iftar')).toBeTruthy();
+    expect(ekran.getByTestId('now-bar-oge-sahur')).toBeTruthy();
+    expect(ekran.getByTestId('now-bar-oge-seri')).toBeTruthy();
     expect(ekran.getByTestId('now-bar-oge-cuma')).toBeTruthy();
+    expect(ekran.getByLabelText('İftar: İmsaktan itibaren')).toBeTruthy();
     expect(ekran.queryByLabelText('Öğle: Sayaçla')).toBeNull();
     // Kayıttaki "sayaçla" iPhone'da son dakikalar olarak SEÇİLİ görünür (sessiz sapma yok).
     expect(ekran.getByLabelText('Öğle: Son dakikalar').props.accessibilityState).toEqual({ selected: true });
     expect(ekran.getByLabelText('Öğle son dakika artır')).toBeTruthy();
+  });
+
+  it('iOS 26+: not, iftar/sahur/seri geri sayımının uygulama açılmadan başladığını söyler', async () => {
+    const surum = jest.spyOn(Platform, 'Version', 'get').mockReturnValue('26.1');
+    const yeni = await kur();
+    expect(yeni.getByTestId('now-bar-politika').props.children).toContain('uygulamayı açmasanız da vaktinde başlar');
+    yeni.unmount();
+    surum.mockReturnValue('18.5');
+    const eski = await kur();
+    expect(eski.getByTestId('now-bar-politika').props.children).not.toContain('açmasanız da');
+    surum.mockRestore();
   });
 
   it('izin kapalıyken uygulamanın iPhone ayarları açılır', async () => {

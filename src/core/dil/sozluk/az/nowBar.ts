@@ -85,6 +85,8 @@ export const nowBar: Sozluk['nowBar'] = {
     iosKapali: 'iPhone parametrlərində bu tətbiq üçün canlı fəaliyyətlər bağlıdır. Açmaq üçün parametrlərdən istifadə edə bilərsiniz.',
     iosSinir:
       'Canlı fəaliyyət yalnız tətbiq açıq olanda başladıla bilər: növbəti geri sayım tətbiqi açdığınız zaman başlayır. Başladıqdan sonra tətbiqi bağlasanız da, kilid ekranında və Dynamic Island-da davam edir. iPhone canlı fəaliyyəti ən çox {saat} saat göstərir; daha uzun aralıqlarda geri sayım bitməzdən {saat} saat əvvəl başlayır.',
+    iosZamanli:
+      'İftar, səhur və seriya geri sayımı isə tətbiqi açmasanız da vaxtında başlayır; başlayanda qısa bir xəbərdarlıq görəcəksiniz.',
     girisIos: 'Kilid ekranında və Dynamic Island-da görünəcək geri sayımı seçin. Eyni anda biri görünür.',
     girisSamsung: 'Status panelində və Now Bar-da görünəcək geri sayımı seçin. Eyni anda biri önə çıxır.',
     giris: 'Status panelində görünəcək geri sayımı seçin. Eyni anda biri önə çıxır.',

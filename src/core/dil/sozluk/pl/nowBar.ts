@@ -84,6 +84,8 @@ export const nowBar: Sozluk['nowBar'] = {
     iosKapali: 'Aktywności na żywo są wyłączone dla tej aplikacji w ustawieniach iPhone’a. Możesz je włączyć w ustawieniach.',
     iosSinir:
       'Aktywność na żywo może się zacząć tylko przy otwartej aplikacji: następne odliczanie zacznie się po otwarciu aplikacji. Raz rozpoczęta trwa na ekranie blokady i w Dynamic Island nawet po zamknięciu aplikacji. iPhone pokazuje aktywność na żywo najwyżej przez {saat} godz.; przy dłuższych okresach odliczanie zaczyna się {saat} godz. przed końcem.',
+    iosZamanli:
+      'Odliczanie do iftaru, suhuru i serii zaczyna się na czas, nawet jeśli nie otworzysz aplikacji; przy starcie zobaczysz krótki alert.',
     girisIos: 'Wybierz odliczanie widoczne na ekranie blokady i w Dynamic Island. Naraz widać jedno.',
     girisSamsung: 'Wybierz odliczanie widoczne na pasku stanu i na Now Bar. Naraz wyróżniane jest jedno.',
     giris: 'Wybierz odliczanie widoczne na pasku stanu. Naraz wyróżniane jest jedno.',

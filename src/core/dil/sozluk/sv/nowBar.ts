@@ -84,6 +84,8 @@ export const nowBar: Sozluk['nowBar'] = {
     iosKapali: 'Live-aktiviteter är avstängda för den här appen i iPhone-inställningarna. Du kan slå på dem i inställningarna.',
     iosSinir:
       'En Live-aktivitet kan bara starta medan appen är öppen: nästa nedräkning startar när du öppnar appen. När den har startat fortsätter den på låsskärmen och i Dynamic Island även om du stänger appen. iPhone visar en Live-aktivitet i högst {saat} timmar; för längre perioder startar nedräkningen {saat} timmar före slutet.',
+    iosZamanli:
+      'Nedräkningen till iftar, suhur och svit startar i tid även om du inte öppnar appen; när den startar ser du en kort avisering.',
     girisIos: 'Välj nedräkningen som visas på låsskärmen och i Dynamic Island. En visas åt gången.',
     girisSamsung: 'Välj nedräkningen som visas i statusfältet och Now Bar. En framhävs åt gången.',
     giris: 'Välj nedräkningen som visas i statusfältet. En framhävs åt gången.',

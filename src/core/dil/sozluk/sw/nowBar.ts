@@ -84,6 +84,8 @@ export const nowBar: Sozluk['nowBar'] = {
     iosKapali: 'Shughuli za moja kwa moja (Live Activities) zimezimwa kwa programu hii katika mipangilio ya iPhone. Unaweza kutumia mipangilio kuziwasha.',
     iosSinir:
       'Shughuli ya moja kwa moja inaweza kuanza tu programu ikiwa imefunguliwa: muda uliobaki unaofuata unaanza ukifungua programu. Ikishaanza, inaendelea kwenye skrini iliyofungwa na katika Dynamic Island hata ukifunga programu. iPhone huonyesha Shughuli ya moja kwa moja kwa saa {saat} zaidi; kwa vipindi virefu, muda uliobaki unaanza saa {saat} kabla ya mwisho.',
+    iosZamanli:
+      'Hesabu za kurudi nyuma za iftar, daku na mfululizo huanza kwa wakati hata usipofungua programu; zikianza utaona tahadhari fupi.',
     girisIos: 'Chagua muda uliobaki unaoonyeshwa kwenye skrini iliyofungwa na katika Dynamic Island. Mmoja unaonekana kwa wakati mmoja.',
     girisSamsung: 'Chagua muda uliobaki unaoonyeshwa kwenye upau wa hali na Now Bar. Mmoja unaangaziwa kwa wakati mmoja.',
     giris: 'Chagua muda uliobaki unaoonyeshwa kwenye upau wa hali. Mmoja unaangaziwa kwa wakati mmoja.',

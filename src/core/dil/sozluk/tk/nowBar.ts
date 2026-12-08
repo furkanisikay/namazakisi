@@ -84,6 +84,8 @@ export const nowBar: Sozluk['nowBar'] = {
     iosKapali: 'iPhone sazlamalarynda bu programma üçin Janly işjeňlikler öçürilen. Olary sazlamalardan açyp bilersiňiz.',
     iosSinir:
       'Janly işjeňlik diňe programma açyk wagty başlap bilýär: indiki sanaw programmany açanyňyzda başlaýar. Başlandan soň programmany ýapsaňyz hem gulp ekranynda we Dynamic Island-da dowam edýär. iPhone Janly işjeňligi iň köp {saat} sagat görkezýär; has uzak döwürlerde sanaw gutarmagyna {saat} sagat galanda başlaýar.',
+    iosZamanli:
+      'Agyz açar, agyz bekleme we yzygiderlik yzyna sanawy programmany açmasaňyz hem wagtynda başlaýar; başlanda gysga duýduryş görersiňiz.',
     girisIos: 'Gulp ekranynda we Dynamic Island-da görkezilýän sanawy saýlaň. Bir wagtda biri görünýär.',
     girisSamsung: 'Ýagdaý setirinde we Now Bar-da görkezilýän sanawy saýlaň. Bir wagtda biri öňe çykarylýar.',
     giris: 'Ýagdaý setirinde görkezilýän sanawy saýlaň. Bir wagtda biri öňe çykarylýar.',

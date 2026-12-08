@@ -84,6 +84,8 @@ export const nowBar: Sozluk['nowBar'] = {
     iosKapali: 'Naka-off su Live Activities para sa app ini sa manga setting nu iPhone. Ma-on nu sya sa manga setting.',
     iosSinir:
       'Makapamula bu su Live Activity amayka nakabukat su app: su kasunud a countdown na magpamula amayka bukatan nu su app. Amayka nakapamula den, ituluy sa lock screen endu sa Dynamic Island apiya takepen nu su app. Pedpailay su iPhone sa Live Activity sa {saat} oras bu i pinakamadakel; amayka malugay pan, magpamula su countdown sa {saat} oras sa di pan su kalipus.',
+    iosZamanli:
+      'Su manga countdown na iftar, sahur, endu serye na pakabpun sa oras uman di nengka ukaan su app; makaylay ka sa malipunggu a alerto amayka pakabpun.',
     girisIos: 'Pamili sa countdown a mailay sa lock screen endu sa Dynamic Island. Isa bu i mailay sa isa a timpu.',
     girisSamsung: 'Pamili sa countdown a mailay sa status bar endu sa Now Bar. Isa bu i nasa unaan sa isa a timpu.',
     giris: 'Pamili sa countdown a mailay sa status bar. Isa bu i nasa unaan sa isa a timpu.',

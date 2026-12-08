@@ -85,6 +85,8 @@ export const nowBar: Sozluk['nowBar'] = {
     iosKapali: 'Live Activities iPhone massossiyyal ama apph alifime. Massossiyya addal fakaanam duddan.',
     iosSinir:
       'Live Activity app fakimuk sa qimbisam duddu: lakal tan loowiyya app faktaanam waqdi qimbisa. Qimbisek, app alifteenik kaadu alifo foocal kee Dynamic Island addal tatrusta. iPhone Live Activity {saat} saaqatak dagom ubulsa; xeer le waktih, loowiyya ellecabok {saat} saaqat dumak qimbisa.',
+    iosZamanli:
+      'Iftar, suhur kee serie gadda lakkoofsi app fakkinnaay inkih waqdih qimbisa; qimbisak waqdi uqbuc warsa tableh.',
     girisIos: 'Alifo foocal kee Dynamic Island addal ubbulta loowiyya doorita. Inki wakti inki ubbulta.',
     girisSamsung: 'Status bar kee Now Bar addal ubbulta loowiyya doorita. Inki wakti inki fayya haana.',
     giris: 'Status bar addal ubbulta loowiyya doorita. Inki wakti inki fayya haana.',

@@ -65,7 +65,6 @@ export class IftarSayacBildirimServisi extends SayacBildirimTemeli {
     // Önce tüm iftar sayaç bildirimlerini temizle
     await this.tumBildirimleriniTemizle();
 
-    if (Platform.OS !== 'android') return;
     // Now Bar (issue #282): kapalı/özel gün yolunda da planlayıcıya "aday yok" denir,
     // yoksa önceki turun iftar penceresi planda kalırdı.
     if (!ayarlar.aktif || !(await hatirlatmaKurulabilirMi())) return this.canliKaynagiBildir('iftarSayac', []);
@@ -76,7 +75,7 @@ export class IftarSayacBildirimServisi extends SayacBildirimTemeli {
     const ozelGundeMi = await ozelGunSuzgeciniOku();
     if (ozelGundeMi(bugunuAl())) return this.canliKaynagiBildir('iftarSayac', []);
 
-    await this.kanalOlustur();
+    if (Platform.OS === 'android') await this.kanalOlustur();
 
     const { lat, lng } = ayarlar.koordinatlar;
     const coordinates = new Coordinates(lat, lng);
@@ -108,6 +107,8 @@ export class IftarSayacBildirimServisi extends SayacBildirimTemeli {
         ? [this.canliAdayi('iftar', bildirimId, sabahVakti.getTime(), aksamVakti.getTime(), iftarCanli)]
         : []
     );
+    // iOS (#249): bildirim kurulmaz ama pencere canlı etkinlik için planlayıcıya bildirilir.
+    if (Platform.OS !== 'android') return;
 
     if (simdi < sabahVakti) {
       // Sabah namazindan once: aksam vaktinde "vakit girdi" goster, aksam+10dk'da temizle

@@ -84,6 +84,8 @@ export const nowBar: Sozluk['nowBar'] = {
     iosKapali: 'Las actividades en directo están desactivadas para esta aplicación en los ajustes del iPhone. Puede activarlas en los ajustes.',
     iosSinir:
       'Una actividad en directo solo puede iniciarse con la aplicación abierta: la siguiente cuenta atrás empieza cuando abre la aplicación. Una vez iniciada, sigue en la pantalla de bloqueo y en la Dynamic Island aunque cierre la aplicación. El iPhone muestra una actividad en directo durante {saat} horas como máximo; en intervalos más largos, la cuenta atrás empieza {saat} horas antes del final.',
+    iosZamanli:
+      'Las cuentas atrás del iftar, el suhur y la racha empiezan a tiempo aunque no abra la aplicación; al empezar verá un breve aviso.',
     girisIos: 'Elija la cuenta atrás que se verá en la pantalla de bloqueo y en la Dynamic Island. Solo se ve una a la vez.',
     girisSamsung: 'Elija la cuenta atrás que se verá en la barra de estado y en la Now Bar. Solo se destaca una a la vez.',
     giris: 'Elija la cuenta atrás que se verá en la barra de estado. Solo se destaca una a la vez.',

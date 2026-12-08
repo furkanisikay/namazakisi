@@ -84,6 +84,8 @@ export const nowBar: Sozluk['nowBar'] = {
     iosKapali: 'Naka-off ang Live Activities alang niining app sa mga setting sa iPhone. Ma-on ninyo kini sa mga setting.',
     iosSinir:
       'Ang Live Activity masugdan lang samtang abli ang app: ang sunod nga countdown magsugod inig abli ninyo sa app. Kon nasugdan na, magpadayon kini sa lock screen ug sa Dynamic Island bisan isira ninyo ang app. Ang iPhone mopakita og Live Activity sulod sa labing dugay {saat} ka oras; alang sa mas taas nga panahon, magsugod ang countdown {saat} ka oras una sa katapusan.',
+    iosZamanli:
+      'Ang mga countdown sa iftar, suhoor ug sunod-sunod magsugod sa oras bisan dili nimo ablihan ang app; makakita ka og mubo nga alerto inig sugod niini.',
     girisIos: 'Pilia ang countdown nga makita sa lock screen ug sa Dynamic Island. Usa ra ang makita matag higayon.',
     girisSamsung: 'Pilia ang countdown nga makita sa status bar ug Now Bar. Usa ra ang ipasiugda matag higayon.',
     giris: 'Pilia ang countdown nga makita sa status bar. Usa ra ang ipasiugda matag higayon.',

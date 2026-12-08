@@ -84,6 +84,8 @@ export const nowBar: Sozluk['nowBar'] = {
     iosKapali: 'An kashe Live Activities ga wannan manhaja a saitunan iPhone. Kuna iya amfani da saituna don kunna su.',
     iosSinir:
       'Live Activity na iya farawa ne kawai lokacin da manhajar ke buɗe: ƙidaya ta gaba tana farawa idan kuka buɗe manhajar. Da zarar ta fara, tana ci gaba a allon kulle da Dynamic Island ko da kun rufe manhajar. iPhone yana nuna Live Activity na awa {saat} mafi yawa; ga lokaci mafi tsawo, ƙidayar tana farawa awa {saat} kafin ƙarshe.',
+    iosZamanli:
+      'Kirgin baya na buɗa baki, sahur da jeri yana farawa a kan lokaci ko da ba ku buɗe manhajar ba; idan ya fara za ku ga gajeriyar sanarwa.',
     girisIos: 'Ku zaɓi ƙidayar da ake nunawa a allon kulle da Dynamic Island. Ɗaya ake nunawa a lokaci ɗaya.',
     girisSamsung: 'Ku zaɓi ƙidayar da ake nunawa a sandar matsayi da Now Bar. Ɗaya ake fitarwa a lokaci ɗaya.',
     giris: 'Ku zaɓi ƙidayar da ake nunawa a sandar matsayi. Ɗaya ake fitarwa a lokaci ɗaya.',

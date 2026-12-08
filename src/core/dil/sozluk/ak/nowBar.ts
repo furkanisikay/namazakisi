@@ -84,6 +84,8 @@ export const nowBar: Sozluk['nowBar'] = {
     iosKapali: 'Wɔadum Live Activities ma app yi wɔ iPhone nhyehyɛe mu. Wobɛtumi de nhyehyɛe abue.',
     iosSinir:
       'Live Activity tumi hyɛ ase berɛ a app no abue nko ara: berɛ a aka a ɛdi hɔ hyɛ ase sɛ wobue app no a. Sɛ ahyɛ ase a, ɛkɔ so wɔ skrin a wato mu so ne Dynamic Island mu ɛmpo sɛ wototo app no mu a. iPhone kyerɛ Live Activity nnɔnhwere {saat} pɛ; berɛ a ɛware sen saa no, berɛ a aka no hyɛ ase nnɔnhwere {saat} ansa na awieɛ adu.',
+    iosZamanli:
+      'Iftar, suhur ne toatoaso akontaabu a ɛsan akyi no fi ase bere a ɛsɛ mpo sɛ wommue app no a; sɛ ɛfi ase a wobɛhunu kɔkɔbɔ tiawa bi.',
     girisIos: 'Paw berɛ a aka a ɛda adi wɔ skrin a wato mu so ne Dynamic Island mu. Baako pɛ na ɛda adi berɛ koro.',
     girisSamsung: 'Paw berɛ a aka a ɛda adi wɔ tebea nsensanee ne Now Bar mu. Baako pɛ na wɔkyerɛ titiriw berɛ koro.',
     giris: 'Paw berɛ a aka a ɛda adi wɔ tebea nsensanee mu. Baako pɛ na wɔkyerɛ titiriw berɛ koro.',
