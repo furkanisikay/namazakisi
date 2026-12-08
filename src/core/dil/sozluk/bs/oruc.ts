@@ -29,6 +29,7 @@ export const oruc: Sozluk['oruc'] = {
   takvimAciklama: 'Dodirnite dan da ga dodate ili uklonite.',
   isaretSecilen: 'Vaš izbor',
   isaretOtomatik: 'Ramazan, svake sedmice',
+  isaretHaric: 'Ovaj put se preskače',
   isaretBayram: 'Bajram',
   bayramNotu: 'Bajramskim danima se ne posti; za te dane podsjetnik se ne postavlja.',
   yalnizCuma: 'Dobrovoljni post samo petkom je mekruh; kada i zavjetni post su u redu.',

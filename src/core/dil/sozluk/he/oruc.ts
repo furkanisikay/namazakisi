@@ -25,6 +25,7 @@ export const oruc: Sozluk['oruc'] = {
   takvimAciklama: 'יש להקיש על יום כדי להוסיף או להסיר אותו.',
   isaretSecilen: 'בחירה אישית',
   isaretOtomatik: 'רמדאן, כל שבוע',
+  isaretHaric: 'לא צמים הפעם',
   isaretBayram: 'חג',
   bayramNotu: 'בימי החג לא צמים; לא נקבעות להם תזכורות.',
   yalnizCuma: 'צום רשות ביום שישי בלבד אינו רצוי; צום השלמה וצום נדר מותרים.',

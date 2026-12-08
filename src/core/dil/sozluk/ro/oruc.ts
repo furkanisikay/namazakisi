@@ -29,6 +29,7 @@ export const oruc: Sozluk['oruc'] = {
   takvimAciklama: 'Atingeți o zi pentru a o adăuga sau a o elimina.',
   isaretSecilen: 'Aleasă manual',
   isaretOtomatik: 'Ramadan, în fiecare săptămână',
+  isaretHaric: 'De data aceasta fără post',
   isaretBayram: 'Bayram',
   bayramNotu: 'În zilele de Bayram nu se postește; pentru ele nu se setează mementouri.',
   yalnizCuma: 'Postul voluntar doar vinerea este makruh; postul de recuperare și cel făgăduit sunt în regulă.',

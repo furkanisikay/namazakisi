@@ -25,6 +25,7 @@ export const oruc: Sozluk['oruc'] = {
   takvimAciklama: 'Taabo maalin si aad ugu darto ama uga saarto.',
   isaretSecilen: 'Adiga ayaa doortay',
   isaretOtomatik: 'Ramadaan, toddobaad kasta',
+  isaretHaric: 'Markan waa laga boodayaa',
   isaretBayram: 'Ciid',
   bayramNotu: 'Maalmaha Ciidda lama soomo; maalmahaas xusuusin looma dejiyo.',
   yalnizCuma: 'Soon sunno ah oo Jimcaha keliya la soomo waa makruuh; soonka qadaada iyo nadarka dhib ma leh.',

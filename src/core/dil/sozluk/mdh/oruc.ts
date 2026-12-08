@@ -25,6 +25,7 @@ export const oruc: Sozluk['oruc'] = {
   takvimAciklama: 'I-tap su gay para mapili atawka maibatal.',
   isaretSecilen: 'Napili nu',
   isaretOtomatik: 'Ramadhan, uman simana',
+  isaretHaric: 'Di sa saguna',
   isaretBayram: 'Eid',
   bayramNotu: 'Di mapakay i puwasa sa manga gay nu Eid; da patadem para kanu manga gay anan.',
   yalnizCuma: "Makruh i sunnat a puwasa sa Jum'at bu; da problema sa qada endu nazar a puwasa.",

@@ -25,6 +25,7 @@ export const oruc: Sozluk['oruc'] = {
   takvimAciklama: 'Dobee ñalawma ngam ɓeydude ngal walla ittude ngal.',
   isaretSecilen: 'Ko on cuuɓi',
   isaretOtomatik: 'Suumayee, yontere kala',
+  isaretHaric: 'Ñalawma ngal acciraama',
   isaretBayram: 'Juldeere',
   bayramNotu: 'Suumaagol haɗaa e ñalɗe Juldeere; siftinoore teeltetaake e ñalɗe ɗee.',
   yalnizCuma: 'Suumaagol sunna e Aljuma tan ko makruuhu; suumaagol qadaa e nazru alaa caɗeele.',

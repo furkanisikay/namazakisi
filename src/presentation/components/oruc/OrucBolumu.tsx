@@ -420,7 +420,7 @@ export const OrucBolumu: React.FC = () => {
                         />
                     </View>
                     <View className="mt-3 px-1">
-                        <BilgiSatiri metin={m.sayacNot} testID="oruc-sayac-not" />
+                        <BilgiSatiri metin={siradaki ? m.sayacNot : m.siradakiYok} testID="oruc-sayac-not" />
                     </View>
                 </>
             )}

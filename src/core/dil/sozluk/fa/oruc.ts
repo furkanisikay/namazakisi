@@ -25,6 +25,7 @@ export const oruc: Sozluk['oruc'] = {
   takvimAciklama: 'برای افزودن یا برداشتن یک روز، روی آن ضربه بزنید.',
   isaretSecilen: 'انتخاب شما',
   isaretOtomatik: 'رمضان، هر هفته',
+  isaretHaric: 'این بار روزه گرفته نمی‌شود',
   isaretBayram: 'عید',
   bayramNotu: 'در روزهای عید روزه گرفته نمی‌شود؛ برای این روزها یادآوری تنظیم نمی‌شود.',
   yalnizCuma: 'روزهٔ مستحبی تنها در روز جمعه مکروه است؛ روزهٔ قضا و نذر اشکالی ندارد.',

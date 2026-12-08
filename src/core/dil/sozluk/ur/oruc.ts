@@ -25,6 +25,7 @@ export const oruc: Sozluk['oruc'] = {
   takvimAciklama: 'دن شامل کرنے یا ہٹانے کے لیے اس پر ٹیپ کریں۔',
   isaretSecilen: 'آپ کا منتخب کردہ',
   isaretOtomatik: 'رمضان، ہر ہفتے',
+  isaretHaric: 'اس بار چھوڑا گیا',
   isaretBayram: 'عید',
   bayramNotu: 'عید کے دنوں میں روزہ نہیں رکھا جاتا؛ ان دنوں کے لیے یاد دہانی نہیں لگتی۔',
   yalnizCuma: 'صرف جمعہ کا نفل روزہ مکروہ ہے؛ قضا اور نذر کے روزے میں حرج نہیں۔',

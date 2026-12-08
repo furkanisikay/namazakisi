@@ -31,6 +31,7 @@ export const oruc = {
   takvimAciklama: 'Gün eklemek ya da çıkarmak için dokunun.',
   isaretSecilen: 'Seçtiğiniz',
   isaretOtomatik: 'Ramazan, her hafta',
+  isaretHaric: 'Bu kez yok',
   isaretBayram: 'Bayram',
   bayramNotu: 'Bayram günlerinde oruç tutulmaz; bu günlere hatırlatma kurulmaz.',
   yalnizCuma: 'Yalnız cuma günü nafile oruç mekruhtur; kaza ve adak için sorun yok.',

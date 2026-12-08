@@ -25,6 +25,7 @@ export const oruc: Sozluk['oruc'] = {
   takvimAciklama: 'Кун қўшиш ёки олиб ташлаш учун унга босинг.',
   isaretSecilen: 'Сиз танлаган',
   isaretOtomatik: 'Рамазон, ҳар ҳафта',
+  isaretHaric: 'Бу сафар тутилмайди',
   isaretBayram: 'Ҳайит',
   bayramNotu: 'Ҳайит кунлари рўза тутилмайди; бу кунларга эслатма қўйилмайди.',
   yalnizCuma: 'Фақат жума куни нафл рўза тутиш макруҳ; қазо ва назр рўзаси учун муаммо йўқ.',

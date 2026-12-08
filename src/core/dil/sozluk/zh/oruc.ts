@@ -25,6 +25,7 @@ export const oruc: Sozluk['oruc'] = {
   takvimAciklama: '点按日期即可添加或移除。',
   isaretSecilen: '自选',
   isaretOtomatik: '斋月、每周',
+  isaretHaric: '本次不封斋',
   isaretBayram: '节日',
   bayramNotu: '开斋节和宰牲节禁止斋戒，这些日子不设提醒。',
   yalnizCuma: '只在主麻日（星期五）单独封副功斋属可憎；还补斋和许愿斋不受影响。',

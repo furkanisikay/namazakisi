@@ -25,6 +25,7 @@ export const oruc: Sozluk['oruc'] = {
   takvimAciklama: 'Gusa siku ili kuiongeza au kuiondoa.',
   isaretSecilen: 'Umechagua',
   isaretOtomatik: 'Ramadhani, kila wiki',
+  isaretHaric: 'Imerukwa mara hii',
   isaretBayram: 'Idi',
   bayramNotu: 'Hairuhusiwi kufunga siku za Idi; hakuna kikumbusho kinachowekwa siku hizo.',
   yalnizCuma: 'Kufunga funga ya nafila siku ya Ijumaa peke yake ni makruhu; funga ya Qadha na ya nadhiri ni sawa.',

@@ -25,6 +25,7 @@ export const oruc: Sozluk['oruc'] = {
   takvimAciklama: 'Prekni një ditë për ta shtuar ose për ta hequr.',
   isaretSecilen: 'Zgjedhur nga ju',
   isaretOtomatik: 'Ramazani, çdo javë',
+  isaretHaric: 'Këtë herë nuk agjërohet',
   isaretBayram: 'Bajrami',
   bayramNotu: 'Në ditët e Bajramit nuk agjërohet; për to nuk vendoset kujtesë.',
   yalnizCuma: 'Agjërimi nafile vetëm të xhumanë është mekruh; për agjërimin kaza dhe atë të zotuar nuk ka problem.',

@@ -29,6 +29,7 @@ export const oruc: Sozluk['oruc'] = {
   takvimAciklama: 'Toque num dia para o adicionar ou remover.',
   isaretSecilen: 'Escolhido por si',
   isaretOtomatik: 'Ramadão, todas as semanas',
+  isaretHaric: 'Desta vez sem jejum',
   isaretBayram: 'Eid',
   bayramNotu: 'Não se jejua nos dias de Eid; não é criado nenhum lembrete para esses dias.',
   yalnizCuma: 'O jejum voluntário só à sexta-feira é desaconselhado (makruh); a reposição e o jejum de promessa não têm problema.',

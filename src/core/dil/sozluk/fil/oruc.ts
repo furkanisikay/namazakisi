@@ -25,6 +25,7 @@ export const oruc: Sozluk['oruc'] = {
   takvimAciklama: 'I-tap ang isang araw para idagdag o alisin ito.',
   isaretSecilen: 'Pinili ninyo',
   isaretOtomatik: 'Ramadan, bawat linggo',
+  isaretHaric: 'Nilaktawan ngayon',
   isaretBayram: 'Eid',
   bayramNotu: 'Hindi nag-aayuno sa mga araw ng Eid; walang paalalang itinatakda para sa mga ito.',
   yalnizCuma: 'Makruh ang kusang-loob na ayuno sa Biyernes lamang; walang problema sa qada at panata.',

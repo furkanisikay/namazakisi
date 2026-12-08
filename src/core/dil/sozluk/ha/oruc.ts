@@ -25,6 +25,7 @@ export const oruc: Sozluk['oruc'] = {
   takvimAciklama: 'Ku taɓa rana don ƙara ta ko cire ta.',
   isaretSecilen: 'Ku kuka zaɓa',
   isaretOtomatik: 'Ramadan, kowane mako',
+  isaretHaric: 'An tsallake wannan karon',
   isaretBayram: 'Ranar Sallah',
   bayramNotu: 'Ba a yin azumi a ranakun Sallah; ba a saka tunatarwa a waɗannan ranakun.',
   yalnizCuma: 'Azumin nafila a ranar Jummaʼa kaɗai makaruhi ne; azumin ramuwa da na bakance ba laifi.',

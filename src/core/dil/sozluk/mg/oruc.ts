@@ -28,6 +28,7 @@ export const oruc: Sozluk['oruc'] = {
   takvimAciklama: 'Kitiho ny andro iray hanampiana na hanesorana azy.',
   isaretSecilen: 'Nofidinao',
   isaretOtomatik: 'Ramadany, isan-kerinandro',
+  isaretHaric: "Tsy atao amin'ity indray mitoraka ity",
   isaretBayram: 'Eid',
   bayramNotu: "Tsy mifady hanina amin'ny andron'ny Eid; tsy misy fampahatsiahivana apetraka amin'ireo andro ireo.",
   yalnizCuma: "Tsy tsara ny fifadian-kanina fanampiny amin'ny Zoma irery; tsy misy olana ho an'ny fanefana sy ny voady.",

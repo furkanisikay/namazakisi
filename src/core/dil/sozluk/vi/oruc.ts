@@ -25,6 +25,7 @@ export const oruc: Sozluk['oruc'] = {
   takvimAciklama: 'Chạm vào một ngày để thêm hoặc bỏ.',
   isaretSecilen: 'Bạn đã chọn',
   isaretOtomatik: 'Ramadan, hằng tuần',
+  isaretHaric: 'Lần này không nhịn',
   isaretBayram: 'Eid',
   bayramNotu: 'Không được nhịn chay vào ngày Eid; những ngày này không có lời nhắc.',
   yalnizCuma: 'Chỉ nhịn chay tự nguyện riêng vào thứ Sáu là điều không nên (makruh); nhịn bù và nhịn chay theo lời nguyện thì được.',

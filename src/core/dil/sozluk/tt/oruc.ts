@@ -25,6 +25,7 @@ export const oruc: Sozluk['oruc'] = {
   takvimAciklama: 'Көнне өстәү яки алу өчен аңа басыгыз.',
   isaretSecilen: 'Сез сайлаган',
   isaretOtomatik: 'Рамазан, һәр атна',
+  isaretHaric: 'Бу юлы тотылмый',
   isaretBayram: 'Гает',
   bayramNotu: 'Гает көннәрендә ураза тотылмый; бу көннәргә искәртү куелмый.',
   yalnizCuma: 'Җомга көнне генә нәфел ураза тоту мәкруһ; каза һәм нәзер уразасы өчен ярый.',

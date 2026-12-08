@@ -18,7 +18,7 @@
  */
 import * as React from 'react';
 import { useCallback } from 'react';
-import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { Platform, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { YonluIkon } from '../../components/common/YonluIkon';
 import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import { useRenkler } from '../../../core/theme';
@@ -45,6 +45,7 @@ import {
     yatisOzeti,
 } from '../../../core/hatirlatma/hatirlatmaOzetleri';
 import { nafileOzeti } from '../../../core/ayarlar/ozetler';
+import { useRamazanSayaclari } from '../../hooks/useRamazanSayaclari';
 import { useBildirimButcesi } from '../../hooks/useBildirimButcesi';
 import { useButceRehberi } from '../../hooks/useButceRehberi';
 import { useMuhafizPlanlama } from '../../hooks/useMuhafizPlanlama';
@@ -234,11 +235,18 @@ const HatirlatmalarIcerik: React.FC = () => {
         dispatch(cumaHatirlatmaAyariniGuncelle({ aktif: v, adimlar: yeni.adimlar }));
     };
 
+    // Satır bütün sayfayı temsil eder: kapatmak sahura kaldırmayı ve geri sayımı birlikte kapatır.
+    const sayaclar = useRamazanSayaclari();
+    const sayacAcik = Platform.OS === 'android' && (sayaclar.iftar || sayaclar.sahur);
     const orucDegistir = (v: boolean) => {
         void butonTiklandiFeedback();
         const yeni = { ...oruc, aktif: v };
         if (v && !rehber.degisikligiDene({ oruc: yeni }, { once: { oruc } })) return;
         dispatch(orucAyariniGuncelle({ aktif: v }));
+        if (!v && sayacAcik) {
+            void sayaclar.iftarDegistir(false);
+            void sayaclar.sahurDegistir(false);
+        }
     };
 
     const camiyeGitDegistir = (v: boolean) => {
@@ -387,8 +395,8 @@ const HatirlatmalarIcerik: React.FC = () => {
                         <AnahtarSatiri
                             ikon="cloud-moon"
                             baslik={sozluk.oruc.baslik}
-                            ozet={orucOzeti(oruc, tarihiISOFormatinaCevir(new Date()))}
-                            deger={oruc.aktif}
+                            ozet={orucOzeti(oruc, tarihiISOFormatinaCevir(new Date()), sayacAcik)}
+                            deger={oruc.aktif || sayacAcik}
                             onDegistir={orucDegistir}
                             onPress={() => git('OrucAyarlari')}
                             testID="satir-oruc"

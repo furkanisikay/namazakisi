@@ -32,6 +32,7 @@ export const oruc: Sozluk['oruc'] = {
   takvimAciklama: 'انقر على يوم لإضافته أو إزالته.',
   isaretSecilen: 'من اختيارك',
   isaretOtomatik: 'رمضان، كل أسبوع',
+  isaretHaric: 'متروك هذه المرة',
   isaretBayram: 'العيد',
   bayramNotu: 'لا صيام في أيام العيد؛ ولا يُضبط تذكير لها.',
   yalnizCuma: 'يُكره إفراد يوم الجمعة بصيام التطوع؛ ولا بأس بصيام القضاء والنذر.',

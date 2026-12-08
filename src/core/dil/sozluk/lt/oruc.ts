@@ -30,6 +30,7 @@ export const oruc: Sozluk['oruc'] = {
   takvimAciklama: 'Palieskite dieną, kad ją pridėtumėte ar pašalintumėte.',
   isaretSecilen: 'Jūsų pasirinkta',
   isaretOtomatik: 'Ramadanas, kas savaitę',
+  isaretHaric: 'Šį kartą praleidžiama',
   isaretBayram: 'Šventė',
   bayramNotu: 'Šventės dienomis nepasninkaujama; šioms dienoms priminimai nenustatomi.',
   yalnizCuma: 'Savanoriškas pasninkas vien penktadienį nepageidaujamas; praleistam ir įžadų pasninkui tai netaikoma.',

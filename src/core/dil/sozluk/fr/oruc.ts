@@ -29,6 +29,7 @@ export const oruc: Sozluk['oruc'] = {
   takvimAciklama: 'Touchez un jour pour l’ajouter ou le retirer.',
   isaretSecilen: 'Choisi par vous',
   isaretOtomatik: 'Ramadan, chaque semaine',
+  isaretHaric: 'Ignoré cette fois',
   isaretBayram: 'Aïd',
   bayramNotu: 'On ne jeûne pas les jours de l’Aïd ; aucun rappel n’est prévu ces jours-là.',
   yalnizCuma: 'Jeûner volontairement le seul vendredi est déconseillé ; le jeûne de rattrapage ou de vœu reste possible.',

@@ -129,11 +129,13 @@ export function hatirlatmalarOzeti(muhafizAktif: boolean, yogunluk: string, dige
  */
 export function orucOzeti(
     ayar: { aktif: boolean; gunler: { ramazan: boolean; haftaGunleri: readonly number[]; tarihler: readonly string[] }; adimlar: ReadonlyArray<{ esikDk: number }> },
-    bugunIso: string
+    bugunIso: string,
+    /** Geri sayım açık mı (sahura kaldırma kapalıyken de günler anlamlıdır). */
+    sayacAcik = false
 ): string {
     const o = metin().hatirlatma.ozet;
     const m = metin().oruc;
-    if (!ayar.aktif) return o.kapali;
+    if (!ayar.aktif && !sayacAcik) return o.kapali;
     const gunAdlari = metin().tarih.gunler;
     const parcalar: string[] = [];
     if (ayar.gunler.ramazan) parcalar.push(m.ramazan);
@@ -141,7 +143,7 @@ export function orucOzeti(
     const ileri = ayar.gunler.tarihler.filter((t) => t >= bugunIso).length;
     if (ileri > 0) parcalar.push(sayili(m.ozetSecilen, ileri));
     if (parcalar.length === 0) return m.ozetGunYok;
-    const dk = enErkenEsik(ayar.adimlar);
+    const dk = ayar.aktif ? enErkenEsik(ayar.adimlar) : null;
     const gunler = parcalar.join(', ');
     return dk == null ? gunler : bicim(m.ozet, { gunler, dk });
 }

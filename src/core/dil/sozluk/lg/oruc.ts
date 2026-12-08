@@ -25,6 +25,7 @@ export const oruc: Sozluk['oruc'] = {
   takvimAciklama: 'Kwata ku lunaku okulwongerako oba okuluggyako.',
   isaretSecilen: 'Ze walonze',
   isaretOtomatik: 'Lamanzaane, buli wiiki',
+  isaretHaric: 'Omulundi guno tewali kusiiba',
   isaretBayram: 'Idd',
   bayramNotu: 'Ku nnaku za Idd tewali kusiiba; ebijjukizo tebiteekebwa ku nnaku ezo.',
   yalnizCuma: 'Okusiiba okw’ennyongeza ku Lwakutaano lwokka kukyayibwa; ku Qadha n’obweyamo tewali buzibu.',

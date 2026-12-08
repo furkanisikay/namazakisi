@@ -30,6 +30,7 @@ export const oruc: Sozluk['oruc'] = {
   takvimAciklama: 'Dotknij dnia, aby go dodać lub usunąć.',
   isaretSecilen: 'Wybrane przez Ciebie',
   isaretOtomatik: 'Ramadan, co tydzień',
+  isaretHaric: 'Tym razem bez postu',
   isaretBayram: 'Bajram',
   bayramNotu: 'W dni Bajramu się nie pości; na te dni przypomnienie nie jest ustawiane.',
   yalnizCuma: 'Dobrowolny post wyłącznie w piątek jest niezalecany; post zaległy i ślubowany są w porządku.',

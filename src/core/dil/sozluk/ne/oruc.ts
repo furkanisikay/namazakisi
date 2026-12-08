@@ -25,6 +25,7 @@ export const oruc: Sozluk['oruc'] = {
   takvimAciklama: 'दिन थप्न वा हटाउन त्यसमा ट्याप गर्नुहोस्।',
   isaretSecilen: 'तपाईंले छानेका',
   isaretOtomatik: 'रमजान, हरेक हप्ता',
+  isaretHaric: 'यस पटक रोजा छैन',
   isaretBayram: 'ईद',
   bayramNotu: 'ईदका दिन रोजा बसिँदैन; ती दिनका लागि रिमाइन्डर राखिँदैन।',
   yalnizCuma: 'शुक्रबार मात्र नफिल रोजा बस्नु मकरुह हो; कजा र भाकलको रोजामा समस्या छैन।',

@@ -25,6 +25,7 @@ export const oruc: Sozluk['oruc'] = {
   takvimAciklama: 'Tryck på en dag för att lägga till eller ta bort den.',
   isaretSecilen: 'Vald av dig',
   isaretOtomatik: 'Ramadan, varje vecka',
+  isaretHaric: 'Hoppas över den här gången',
   isaretBayram: 'Eid',
   bayramNotu: 'Man fastar inte på eid; inga påminnelser ställs in för de dagarna.',
   yalnizCuma: 'Att fasta frivilligt enbart på fredag är makruh; qada-fasta och löftesfasta går bra.',

@@ -25,6 +25,7 @@ export const oruc: Sozluk['oruc'] = {
   takvimAciklama: 'কোনো দিন যোগ করতে বা সরাতে সেটিতে ট্যাপ করুন।',
   isaretSecilen: 'আপনার বাছাই',
   isaretOtomatik: 'রমজান, প্রতি সপ্তাহে',
+  isaretHaric: 'এবার রোজা রাখা হবে না',
   isaretBayram: 'ঈদ',
   bayramNotu: 'ঈদের দিনে রোজা রাখা হয় না; এই দিনগুলোর জন্য রিমাইন্ডার সেট হয় না।',
   yalnizCuma: 'শুধু জুমার দিনে নফল রোজা রাখা মাকরূহ; কাযা ও মানতের রোজায় সমস্যা নেই।',

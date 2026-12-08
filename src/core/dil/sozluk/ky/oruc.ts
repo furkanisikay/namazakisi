@@ -25,6 +25,7 @@ export const oruc: Sozluk['oruc'] = {
   takvimAciklama: 'Күндү кошуу же алып салуу үчүн басыңыз.',
   isaretSecilen: 'Сиз тандаган',
   isaretOtomatik: 'Рамазан, ар апта',
+  isaretHaric: 'Бул жолу кармалбайт',
   isaretBayram: 'Айт',
   bayramNotu: 'Айт күндөрү орозо кармалбайт; бул күндөргө эскертме коюлбайт.',
   yalnizCuma: 'Жалгыз жума күнү нафил орозо кармоо макрух; каза жана назр орозосу үчүн тоскоол жок.',

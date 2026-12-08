@@ -25,6 +25,7 @@ export const oruc: Sozluk['oruc'] = {
   takvimAciklama: 'Ketik pada hari untuk menambah atau membuangnya.',
   isaretSecilen: 'Pilihan anda',
   isaretOtomatik: 'Ramadan, setiap minggu',
+  isaretHaric: 'Dilangkau kali ini',
   isaretBayram: 'Hari Raya',
   bayramNotu: 'Berpuasa tidak dibenarkan pada Hari Raya; peringatan tidak ditetapkan untuk hari itu.',
   yalnizCuma: 'Puasa sunat pada hari Jumaat sahaja adalah makruh; puasa qada dan nazar tidak mengapa.',

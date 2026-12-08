@@ -25,6 +25,7 @@ export const oruc: Sozluk['oruc'] = {
   takvimAciklama: '날짜를 눌러 추가하거나 빼세요.',
   isaretSecilen: '직접 선택',
   isaretOtomatik: '라마단, 매주',
+  isaretHaric: '이번에는 단식하지 않음',
   isaretBayram: '이드',
   bayramNotu: '이드에는 단식하지 않으므로 이날에는 알림을 설정하지 않습니다.',
   yalnizCuma: '금요일 하루만 임의 단식을 하는 것은 삼가는 것이 좋습니다(마크루흐). 보충 단식과 서원 단식은 괜찮습니다.',

@@ -25,6 +25,7 @@ export const oruc: Sozluk['oruc'] = {
   takvimAciklama: 'Gün əlavə etmək və ya çıxarmaq üçün ona toxunun.',
   isaretSecilen: 'Seçdiyiniz',
   isaretOtomatik: 'Ramazan, hər həftə',
+  isaretHaric: 'Bu dəfə tutulmayacaq',
   isaretBayram: 'Bayram',
   bayramNotu: 'Bayram günlərində oruc tutulmur; bu günlərə xatırlatma qurulmur.',
   yalnizCuma: 'Yalnız cümə günü nafilə oruc tutmaq məkruhdur; qəza və nəzir orucu üçün problem yoxdur.',

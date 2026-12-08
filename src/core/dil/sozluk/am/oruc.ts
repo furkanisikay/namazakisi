@@ -25,6 +25,7 @@ export const oruc: Sozluk['oruc'] = {
   takvimAciklama: 'ቀን ለመጨመር ወይም ለማስወገድ ይንኩት።',
   isaretSecilen: 'እርስዎ የመረጡት',
   isaretOtomatik: 'ረመዳን፣ በየሳምንቱ',
+  isaretHaric: 'በዚህ ጊዜ ይዘለላል',
   isaretBayram: 'ኢድ',
   bayramNotu: 'በኢድ ቀናት መጾም አይፈቀድም፤ ለእነዚህ ቀናት አስታዋሽ አይዘጋጅም።',
   yalnizCuma: 'ዓርብን ብቻ ለይቶ የፈቃደኝነት ጾም መጾም የተጠላ ነው፤ ለቀዷእ እና ለነዝር ጾም ችግር የለውም።',

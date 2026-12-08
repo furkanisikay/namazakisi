@@ -25,6 +25,7 @@ export const oruc: Sozluk['oruc'] = {
   takvimAciklama: '日付をタップすると追加・削除できます。',
   isaretSecilen: '選んだ日',
   isaretOtomatik: 'ラマダーン、毎週',
+  isaretHaric: '今回は断食しない',
   isaretBayram: 'イード',
   bayramNotu: 'イードの日は断食をしません。この日にはリマインダーを設定しません。',
   yalnizCuma: '金曜日だけの任意の断食は好ましくありません。やり直しや誓願の断食は問題ありません。',

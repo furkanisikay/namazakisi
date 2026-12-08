@@ -29,6 +29,7 @@ export const oruc: Sozluk['oruc'] = {
   takvimAciklama: 'Toque un día para añadirlo o quitarlo.',
   isaretSecilen: 'Elegido por usted',
   isaretOtomatik: 'Ramadán, cada semana',
+  isaretHaric: 'Omitido esta vez',
   isaretBayram: 'Eid',
   bayramNotu: 'En los días de Eid no se ayuna; esos días no se programa ningún recordatorio.',
   yalnizCuma: 'Ayunar de forma voluntaria solo el viernes es desaconsejable (makruh); el ayuno de qada o de voto no tiene problema.',

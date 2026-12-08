@@ -74,9 +74,9 @@ export const OrucTakvimi: React.FC<Props> = memo(({ hucreler, onDokun }) => {
                                         alignItems: 'center',
                                         justifyContent: 'center',
                                         backgroundColor: dolu ? renkler.birincil : tonlu ? `${renkler.birincil}20` : 'transparent',
-                                        borderWidth: h.bugunMu ? 2 : h.durum === 'haric' ? 1 : 0,
+                                        borderWidth: h.bugunMu ? 2 : h.durum === 'haric' ? 1.5 : 0,
                                         borderStyle: h.durum === 'haric' && !h.bugunMu ? 'dashed' : 'solid',
-                                        borderColor: h.bugunMu ? renkler.birincil : renkler.sinir,
+                                        borderColor: h.bugunMu ? renkler.birincil : renkler.metinIkincil,
                                         opacity: h.durum === 'gecmis' ? 0.4 : 1,
                                     }}
                                 >
@@ -109,6 +109,8 @@ export const OrucTakvimi: React.FC<Props> = memo(({ hucreler, onDokun }) => {
             <View className="flex-row flex-wrap mt-3" style={{ gap: 12 }}>
                 <Isaret renk={renkler.birincil} etiket={m.isaretSecilen} />
                 <Isaret renk={`${renkler.birincil}20`} etiket={m.isaretOtomatik} />
+                <Isaret renk="transparent" kenar={{ renk: renkler.metinIkincil, kesik: true }} etiket={m.isaretHaric} />
+                <Isaret renk="transparent" kenar={{ renk: renkler.birincil, kesik: false }} etiket={sozluk.anaEkran.baslik.bugun} />
                 <Isaret renk={renkler.durum.dikkat} etiket={m.isaretBayram} nokta />
             </View>
         </View>
@@ -116,7 +118,12 @@ export const OrucTakvimi: React.FC<Props> = memo(({ hucreler, onDokun }) => {
 });
 OrucTakvimi.displayName = 'OrucTakvimi';
 
-const Isaret: React.FC<{ renk: string; etiket: string; nokta?: boolean }> = ({ renk, etiket, nokta }) => {
+const Isaret: React.FC<{ renk: string; etiket: string; nokta?: boolean; kenar?: { renk: string; kesik: boolean } }> = ({
+    renk,
+    etiket,
+    nokta,
+    kenar,
+}) => {
     const renkler = useRenkler();
     return (
         <View className="flex-row items-center">
@@ -126,6 +133,9 @@ const Isaret: React.FC<{ renk: string; etiket: string; nokta?: boolean }> = ({ r
                     height: nokta ? 6 : 14,
                     borderRadius: nokta ? 3 : 4,
                     backgroundColor: renk,
+                    borderWidth: kenar ? 1.5 : 0,
+                    borderStyle: kenar?.kesik ? 'dashed' : 'solid',
+                    borderColor: kenar?.renk,
                     marginRight: 6,
                 }}
             />

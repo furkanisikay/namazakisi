@@ -25,6 +25,7 @@ export const oruc: Sozluk['oruc'] = {
   takvimAciklama: 'Tik op een dag om die toe te voegen of te verwijderen.',
   isaretSecilen: 'Door u gekozen',
   isaretOtomatik: 'Ramadan, elke week',
+  isaretHaric: 'Deze keer overgeslagen',
   isaretBayram: 'Eid',
   bayramNotu: 'Op de Eid-dagen wordt niet gevast; voor die dagen wordt geen herinnering ingesteld.',
   yalnizCuma: 'Alleen op vrijdag vrijwillig vasten is makruh; inhaalvasten (qada) en vasten uit een gelofte mogen wel.',

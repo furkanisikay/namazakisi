@@ -25,6 +25,7 @@ export const oruc: Sozluk['oruc'] = {
   takvimAciklama: 'Guyyaa itti dabaluuf ykn haquuf tuqaa.',
   isaretSecilen: 'Kan isin filattan',
   isaretOtomatik: 'Ramadaana, torbee hunda',
+  isaretHaric: 'Yeroo kana ni darbama',
   isaretBayram: 'Iida',
   bayramNotu: "Guyyoota Iidaa soomanni hin soomamu; guyyoota kanaaf yaadachiisni hin qophaa'u.",
   yalnizCuma: 'Jimaata qofa soomana dabalataa soomuun jibbamaa dha; soomana qadaa fi nazrii rakkoo hin qabu.',

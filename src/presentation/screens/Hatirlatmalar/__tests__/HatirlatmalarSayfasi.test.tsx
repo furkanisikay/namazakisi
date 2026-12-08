@@ -7,6 +7,7 @@
  * rızasız açılamaz → anahtar ayrıntıya `ac: true` ile gider; hidrasyon odakta.
  */
 import React from 'react';
+import { Platform } from 'react-native';
 import { act, fireEvent, render, waitFor } from '@testing-library/react-native';
 import { varsayilanCumaAyarlari } from '../../../../core/cuma/cumaAyarlari';
 import { varsayilanOrucAyarlari } from '../../../../core/oruc/orucAyarlari';
@@ -67,6 +68,11 @@ jest.mock('../../../hooks/useMuhafizDuzeyi', () => ({
 }));
 jest.mock('../../../hooks/useCihazDurumu', () => ({ useCihazDurumu: () => ({ durum: {}, yenile: jest.fn() }) }));
 jest.mock('../../../components/bildirim/BildirimButceKarti', () => ({ BildirimButceKarti: () => null }));
+const mockIftar = jest.fn();
+const mockSahur = jest.fn();
+jest.mock('../../../hooks/useRamazanSayaclari', () => ({
+    useRamazanSayaclari: () => ({ iftar: true, sahur: false, iftarDegistir: mockIftar, sahurDegistir: mockSahur }),
+}));
 const mockGeriAl = jest.fn();
 jest.mock('../../../components/ortak/GeriAlBandi', () => ({ geriAlBandiGoster: (...a: unknown[]) => mockGeriAl(...a) }));
 
@@ -254,6 +260,14 @@ describe('HatirlatmalarSayfasi', () => {
         const e = render(<HatirlatmalarSayfasi />);
         fireEvent(e.getByLabelText('Toplantı çakışırsa'), 'valueChange', false);
         expect(mockDispatch).toHaveBeenCalledWith({ type: 'tc/guncelle', payload: { aktif: false } });
+    });
+
+    it('Android: oruç satırı geri sayım açıkken açık görünür; kapatmak sayaçları da kapatır', () => {
+        jest.replaceProperty(Platform, 'OS', 'android');
+        const e = render(<HatirlatmalarSayfasi />);
+        fireEvent(e.getByLabelText('Oruç ve sahur'), 'valueChange', false);
+        expect(mockIftar).toHaveBeenCalledWith(false);
+        expect(mockSahur).toHaveBeenCalledWith(false);
     });
 
     it('"Günü tamamlamadıysam" seri gün sonu ayarını yazar', () => {

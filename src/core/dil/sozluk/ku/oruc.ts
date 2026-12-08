@@ -25,6 +25,7 @@ export const oruc: Sozluk['oruc'] = {
   takvimAciklama: 'Ji bo rojekê lê zêde bikin an jê derxin, pê bitikînin.',
   isaretSecilen: 'Bijartina we',
   isaretOtomatik: 'Remezan, her hefte',
+  isaretHaric: 'Vê carê rojî nayê girtin',
   isaretBayram: 'Cejn',
   bayramNotu: 'Di rojên cejnê de rojî nayê girtin; ji bo van rojan bîranîn nayê danîn.',
   yalnizCuma: 'Rojiya nafile tenê roja înê mekrûh e; ji bo rojiya qeza û nezirê pirsgirêk tune.',

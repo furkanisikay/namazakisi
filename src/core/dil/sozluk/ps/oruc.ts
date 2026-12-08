@@ -25,6 +25,7 @@ export const oruc: Sozluk['oruc'] = {
   takvimAciklama: 'د ورځې د زیاتولو یا لرې کولو لپاره پرې کېکاږئ.',
   isaretSecilen: 'ستاسو ټاکلې',
   isaretOtomatik: 'رمضان، هره اونۍ',
+  isaretHaric: 'دا ځل روژه نه نیول کېږي',
   isaretBayram: 'اختر',
   bayramNotu: 'د اختر په ورځو کې روژه نه نیول کېږي؛ دې ورځو ته یادونه نه جوړېږي.',
   yalnizCuma: 'یوازې د جمعې په ورځ نفلي روژه مکروه ده؛ قضا او نذر روژې ته ستونزه نشته.',

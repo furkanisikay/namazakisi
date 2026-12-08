@@ -25,6 +25,7 @@ export const oruc: Sozluk['oruc'] = {
   takvimAciklama: 'I-tap ang usa ka adlaw aron idugang o tangtangon kini.',
   isaretSecilen: 'Inyong gipili',
   isaretOtomatik: 'Ramadan, matag semana',
+  isaretHaric: 'Gilaktawan karon',
   isaretBayram: 'Eid',
   bayramNotu: 'Dili tugot ang pagpuasa sa mga adlaw sa Eid; walay pahinumdom alang niini.',
   yalnizCuma: 'Makruh ang dugang nga pagpuasa sa Biyernes lamang; walay problema sa qada ug panaad nga puasa.',

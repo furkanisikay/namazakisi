@@ -23,14 +23,12 @@ appId: com.furkanisikay.namazakisi
 - waitForAnimationToEnd:
     timeout: 3000
 - takeScreenshot: ozk/oruc-02-ust
-# Haftalik cip: carsambaya dokun (once/sonra), sonra geri al.
+# Haftalik cip: carsambaya dokun (once/sonra).
 - tapOn:
     id: "oruc-hafta-3"
 - waitForAnimationToEnd:
     timeout: 1500
 - takeScreenshot: ozk/oruc-03-carsamba-eklendi
-- tapOn:
-    id: "oruc-hafta-3"
 # Takvim: bos bir gune ve otomatik bir gune (pazartesi) dokun.
 - evalScript: |
     ${(function () {
