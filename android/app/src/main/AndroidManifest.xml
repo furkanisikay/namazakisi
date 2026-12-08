@@ -349,9 +349,22 @@
     <meta-data android:name="com.google.mlkit.vision.DEPENDENCIES" tools:node="remove"/>
     <service android:name="expo.modules.audio.service.AudioControlsService" tools:node="remove"/>
     <service android:name="expo.modules.audio.service.AudioRecordingService" tools:node="remove"/>
-    <!-- Android AppFunctions (issue #94): asistanın okuduğu uygulama açıklaması. Servisin kendisi
-         (PlatformAppFunctionService, yalnız sistem bağlanabilir: BIND_APP_FUNCTION_SERVICE)
-         androidx.appfunctions-service manifestinden birleşir; yeni izin EKLEMEZ. -->
+    <!-- Android AppFunctions (issue #94). Servis KSP'nin ürettiği sınıftır
+         (`asistan/NamazAsistanFonksiyonlari` > @AppFunctionServiceEntryPoint); yalnız sistem
+         bağlanabilir (BIND_APP_FUNCTION_SERVICE, çağıran ajan EXECUTE_APP_FUNCTIONS tutar).
+         v2 şeması KSP'nin assets'e yazdığı dosyadır, adı entry point'teki appFunctionXmlFileName.
+         Yeni izin EKLEMEZ. -->
+    <service
+        android:name=".asistan.NamazAsistanServisi"
+        android:permission="android.permission.BIND_APP_FUNCTION_SERVICE"
+        android:exported="true"
+        tools:targetApi="36">
+        <property android:name="android.app.appfunctions.schema" android:value="app_functions_schema.xsd"/>
+        <property android:name="android.app.appfunctions.v2" android:value="namaz_asistan_fonksiyonlari.xml"/>
+        <intent-filter>
+            <action android:name="android.app.appfunctions.AppFunctionService"/>
+        </intent-filter>
+    </service>
     <property android:name="android.app.appfunctions.app_metadata" android:resource="@xml/asistan_uygulama_bilgisi"/>
     <!-- Android Auto (POI): sıradaki vakit + yakındaki camiler + yol tarifi. Servis exported +
          izinsizdir (kütüphane sözleşmesi); hangi host bağlanır kararını createHostValidator
