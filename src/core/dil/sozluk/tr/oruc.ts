@@ -37,7 +37,6 @@ export const oruc = {
   siradaki: 'Sıradaki oruç {gun}. İmsak {imsak}, ilk hatırlatma {saat}.',
   siradakiSade: 'Sıradaki oruç {gun}. İmsak {imsak}.',
   siradakiYok: 'Önümüzdeki günlerde oruç günü yok.',
-  ayBaslik: '{ay} {yil}',
   gunErisim: '{tarih}: {durum}',
   durumSecilen: 'oruç günü',
   durumOtomatik: 'oruç günü (Ramazan ya da her hafta)',

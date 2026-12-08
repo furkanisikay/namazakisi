@@ -35,6 +35,11 @@ export const anons: Sozluk['anons'] = {
       'Lokacin zuwa masallaci ne, saura minti {süre} zuwa {vakit}.',
       'Ka tafi masallaci don sallar {vakit}.',
     ],
+    oruc: [
+      'Lokacin sahur, saura minti {süre} Asuba. Ka tashi.',
+      'Saura minti {süre} Asuba. Ka ci sahur, ka yi niyya.',
+      'Ka tashi, lokacin sahur ya yi.',
+    ],
     yatis: ['Ka yi sallar Isha kafin ka kwanta.', 'Lokacin Isha yana nan, ka tsayar da salla kafin ka yi barci.', 'Kada ka yi barci kafin ka yi sallar Isha.'],
     takvim: [
       'Wani taro a kalandarku ya faɗa a lokacin {vakit}.',

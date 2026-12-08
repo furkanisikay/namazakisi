@@ -31,6 +31,11 @@ export const anons: Sozluk['anons'] = {
       'Metjide gitmegiň wagty, {vakit} namazyna {süre} minut.',
       '{vakit} namazy üçin metjide ugra.',
     ],
+    oruc: [
+      'Selällik wagty, ertire {süre} minut galdy. Tur.',
+      'Ertire {süre} minut galdy. Selällik iý, niýetiňi et.',
+      'Tur, selällik wagty.',
+    ],
     yatis: [
       'Ýatmazdan öň ýassy namazyny oka.',
       'Ýassy wagty entek dowam edýär, uklamazdan öň namaza dur.',

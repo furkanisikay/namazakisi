@@ -49,6 +49,7 @@ export const ayarlar: Sozluk['ayarlar'] = {
     sadeGorunum: { baslik: 'Yaɣili biɛla', kelimeler: 'yaɣili biɛla, sabbu kpeeni, kpɛma, kukoli karimbu, simple view, large text' },
     vakitBildirimleri: { baslik: 'Jiŋli saha yi paai', kelimeler: 'jiŋli molibu, jiŋli lahabali, jiŋli saha, saha paaya, adhan' },
     cumaHatirlatmasi: { baslik: 'Alizumma jiŋli', kelimeler: 'alizumma, zumma, hutuba, jumu’ah, friday' },
+    orucSahur: { baslik: 'Nolɔri mini Saɣila', kelimeler: 'nolɔri, saɣila, saɣila teebu, naafila nolɔri, atani alaamishi, labi lɔbu, nolɔri goli, subaahi, sahur, suhoor, fasting' },
     yatisHatirlatmasi: { baslik: 'Pɔi ka yi gbihi', kelimeler: 'gbihibu, isha’i, dabsili bahigu, labi puhibu, bedtime, sleep' },
     camiyeGitHatirlatmasi: { baslik: 'Jiŋli chaŋbu saha', kelimeler: 'jiŋli, chaŋmi jiŋli ni, chaŋbu, jɛma, pɔi ka jiŋli molibu, mosque' },
     takvimCakismaUyarisi: { baslik: 'Laɣimbu yi laɣim ni jiŋli', kelimeler: 'kalɛnda, laɣimbu, yɛli, calendar, meeting, conflict' },

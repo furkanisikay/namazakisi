@@ -48,6 +48,7 @@ export const ayarlar: Sozluk['ayarlar'] = {
     sadeGorunum: { baslik: 'ߢߍ߫ ߣߐߜߐߡߊ߲', kelimeler: 'ߣߐߜߐߡߊ߲, ߢߍ߫ ߣߐߜߐߡߊ߲, ߛߓߍ߫ ߓߊ߯, ߡߐߜߐߞߐߙߐߓߊ, ߞߊ߲ ߠߊ߫ ߞߊߟߊ߲' },
     vakitBildirimleri: { baslik: 'ߛߊߟߌ ߥߊ߯ߕߌ߫ ߟߊ߫', kelimeler: 'ߛߊߟߌ ߡߊߞߟߌ߫, ߛߊߟߌ ߞߌ߬ߓߊ߬ߙߏ߬, ߛߊߟߌ ߥߊ߯ߕߌ߫, ߥߊ߯ߕߌ߫ ߓߘߊ߫ ߛߋ߫' },
     cumaHatirlatmasi: { baslik: 'ߛߌ߬ߣߌ߲߬ߟߏ߲ ߛߊߟߌ', kelimeler: 'ߛߌ߬ߣߌ߲߬ߟߏ߲, ߛߌ߬ߣߌ߲߬ߟߏ߲ ߛߊߟߌ, ߥߊߖߎߟߌ' },
+    orucSahur: { baslik: 'ߛߎ߲ ߣߌ߫ ߛߎߝߎߙߍ', kelimeler: 'ߛߎ߲, ߛߎߝߎߙߍ, ߛߎߝߎߙߍ ߟߊߥߎߟߌ, ߘߌߦߊߘߌߦߊ ߛߎ߲, ߞߊߘߊ ߛߎ߲, ߛߎ߲ߞߊߙߏ, ߖߍߡߎߙߍ߲, sahur, suhoor' },
     yatisHatirlatmasi: { baslik: 'ߛߊߣߌ߬ ߘߊ߫', kelimeler: 'ߘߊߟߌ ߥߊ߯ߕߌ߫, ߛߎߣߐߜߐ, ߛߊߝߏ߫, ߟߏ߲ ߠߊߓߊ߲ ߠߊߖߍߟߌ, ߞߊߘߊ' },
     camiyeGitHatirlatmasi: { baslik: 'ߕߌ߲ߓߌߘߌ߲ߘߊ ߕߊ߯ ߥߊ߯ߕߌ߫', kelimeler: 'ߕߌ߲ߓߌߘߌ߲ߘߊ, ߕߊ߯ ߕߌ߲ߓߌߘߌ߲ߘߊ ߟߊ߫, ߛߋ߲߭ ߣߊ߬ ߕߊ߯, ߖߊ߬ߡߊ, ߛߊߣߌ߬ ߛߊߟߌ ߡߊߞߟߌ߫' },
     takvimCakismaUyarisi: { baslik: 'ߣߌ߫ ߢߐߜߐ߲ ߛߐ߬ߘߐ߲߬ ߞߏ߫ ߘߐ߫ ߓߍ߫ ߦߋ߲߬', kelimeler: 'ߞߊߟߊ߲ߘߌߙߌߦߋ, ߢߐߜߐ߲ ߛߐ߬ߘߐ߲߬, ߞߏ߫, ߢߐߜߐ߲ ߛߐ߬ߛߐ߬' },

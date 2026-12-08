@@ -7,7 +7,7 @@
  */
 import { gunEkle } from '../utils/TarihYardimcisi';
 import { haftaGunu, orucGunuNedeni, orucYasakGunuMu, yalnizCumaMi } from './orucGunleri';
-import { ORUC_AZAMI_TARIH, type OrucGunleri } from './orucAyarlari';
+import { gecmisTarihleriAt, ORUC_AZAMI_TARIH, type OrucGunleri } from './orucAyarlari';
 
 export type OrucHucreDurumu = 'gecmis' | 'bayram' | 'secilen' | 'otomatik' | 'haric' | 'yok';
 
@@ -48,9 +48,10 @@ export function orucTakvimHucreleri(bugun: string, gunler: OrucGunleri, haftaSay
     });
 }
 
-/** Güne dokunulunca yeni gün listesi; değişmezse `null`. */
-export function orucGunuDokun(iso: string, gunler: OrucGunleri, bugun: string): OrucGunleri | null {
+/** Güne dokunulunca yeni gün listesi; değişmezse `null`. Geçmiş tarihler bu sırada temizlenir. */
+export function orucGunuDokun(iso: string, eski: OrucGunleri, bugun: string): OrucGunleri | null {
     if (iso < bugun || orucYasakGunuMu(iso)) return null;
+    const gunler = { ...eski, tarihler: gecmisTarihleriAt(eski.tarihler, bugun), haric: gecmisTarihleriAt(eski.haric, bugun) };
     if (gunler.tarihler.includes(iso)) return { ...gunler, tarihler: gunler.tarihler.filter((t) => t !== iso) };
     if (gunler.haric.includes(iso)) return { ...gunler, haric: gunler.haric.filter((t) => t !== iso) };
     if (orucGunuNedeni(iso, gunler)) return { ...gunler, haric: [...gunler.haric, iso].sort() };

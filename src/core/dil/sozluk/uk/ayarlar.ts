@@ -48,6 +48,7 @@ export const ayarlar: Sozluk['ayarlar'] = {
     sadeGorunum: { baslik: 'Простий вигляд', kelimeler: 'простий, простий вигляд, великий текст, літні люди, легкий вигляд, читання вголос' },
     vakitBildirimleri: { baslik: 'Коли настає час', kelimeler: 'азан, сповіщення про молитву, час молитви, настав час' },
     cumaHatirlatmasi: { baslik: 'Молитва Джума', kelimeler: 'джума, п’ятнична молитва, п’ятниця, хутба' },
+    orucSahur: { baslik: 'Піст і сухур', kelimeler: 'піст, ураза, сухур, сахур, будити на сухур, добровільний піст, понеділок четвер, піст каза, рамадан, фаджр, suhoor' },
     yatisHatirlatmasi: { baslik: 'Перед сном', kelimeler: 'сон, спати, іша, підсумок дня, каза' },
     camiyeGitHatirlatmasi: { baslik: 'Час іти до мечеті', kelimeler: 'мечеть, іти до мечеті, пішки, джамаат, перед азаном, молитва в мечеті' },
     takvimCakismaUyarisi: { baslik: 'Якщо збігається зустріч', kelimeler: 'календар, зустріч, подія, збіг, конфлікт, розклад' },

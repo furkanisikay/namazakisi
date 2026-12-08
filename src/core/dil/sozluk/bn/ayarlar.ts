@@ -48,6 +48,7 @@ export const ayarlar: Sozluk['ayarlar'] = {
     sadeGorunum: { baslik: 'সহজ দৃশ্য', kelimeler: 'সহজ, সহজ দৃশ্য, বড় লেখা, বয়স্ক, সহজ ভিউ, জোরে পড়া' },
     vakitBildirimleri: { baslik: 'ওয়াক্ত শুরু হলে', kelimeler: 'আযান, নামাজের নোটিফিকেশন, নামাজের সময়, ওয়াক্ত শুরু হয়েছে' },
     cumaHatirlatmasi: { baslik: 'জুমার নামাজ', kelimeler: 'জুমা, জুম্মা, শুক্রবারের নামাজ, খুতবা' },
+    orucSahur: { baslik: 'রোজা ও সাহরি', kelimeler: 'রোজা, সাহরি, সেহরি, সাহরিতে জাগানো, নফল রোজা, সোমবার বৃহস্পতিবার, কাযা রোজা, রমজান, ফজর' },
     yatisHatirlatmasi: { baslik: 'ঘুমানোর আগে', kelimeler: 'ঘুম, শোয়ার সময়, ইশা, দিন শেষের হিসাব, কাযা' },
     camiyeGitHatirlatmasi: { baslik: 'মসজিদে রওনার সময়', kelimeler: 'মসজিদ, মসজিদে যাওয়া, হাঁটা, জামাত, আযানের আগে, মসজিদে নামাজ' },
     takvimCakismaUyarisi: { baslik: 'মিটিং মিলে গেলে', kelimeler: 'ক্যালেন্ডার, মিটিং, ইভেন্ট, সংঘাত, একসাথে পড়া, কার্যসূচি' },

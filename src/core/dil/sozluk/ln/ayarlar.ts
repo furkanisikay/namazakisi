@@ -48,6 +48,7 @@ export const ayarlar: Sozluk['ayarlar'] = {
     sadeGorunum: { baslik: 'Ndɛngɛ ya pɛtɛɛ', kelimeler: 'pɛtɛɛ, ndɛngɛ ya pɛtɛɛ, makomi minene, mibange, kotanga na mongongo' },
     vakitBildirimleri: { baslik: 'Na ntango ya losambo', kelimeler: 'adhan, liyebisi ya losambo, ntango ya losambo, ntango ebandi' },
     cumaHatirlatmasi: { baslik: "Losambo ya Jumu'a", kelimeler: "jumu'a, jummah, mokɔlɔ ya mitano, khutba" },
+    orucSahur: { baslik: 'Ngizi mpe suhur', kelimeler: 'ngizi, kokanga ngizi, suhur, sahur, kolamwisa mpɔ na suhur, ngizi ya suna, mokɔlɔ mwa yambo, mokɔlɔ ya minei, qada, ramadan, fajr, fasting' },
     yatisHatirlatmasi: { baslik: 'Liboso ya kolala', kelimeler: 'kolala, pɔngi, isha, botali ya suka ya mokɔlɔ, qada' },
     camiyeGitHatirlatmasi: { baslik: 'Ntango ya kokende na moskeye', kelimeler: 'moskeye, kokende na moskeye, kotambola, lisanga, liboso ya adhan, kosambela na moskeye' },
     takvimCakismaUyarisi: { baslik: 'Soki likita ekutani', kelimeler: 'manaka, likita, likambo, kokutana, agenda' },

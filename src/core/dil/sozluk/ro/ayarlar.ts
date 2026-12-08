@@ -78,6 +78,7 @@ export const ayarlar: Sozluk['ayarlar'] = {
     },
     vakitBildirimleri: { baslik: 'La începutul timpului', kelimeler: 'adhan, notificare de rugăciune, ora rugăciunii, a început timpul' },
     cumaHatirlatmasi: { baslik: 'Rugăciunea de vineri', kelimeler: 'jumu’ah, vineri, rugăciunea de vineri, predică' },
+    orucSahur: { baslik: 'Post și suhur', kelimeler: 'post, suhur, sahur, trezire pentru suhur, post voluntar, luni joi, post de recuperare, ramadan, ramazan, fajr' },
     yatisHatirlatmasi: { baslik: 'Înainte de culcare', kelimeler: 'culcare, somn, ișa, bilanțul zilei, recuperare' },
     camiyeGitHatirlatmasi: {
       baslik: 'Plecarea la moschee',

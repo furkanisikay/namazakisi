@@ -48,6 +48,7 @@ export const ayarlar: Sozluk['ayarlar'] = {
     sadeGorunum: { baslik: 'Endrika tsotra', kelimeler: 'tsotra, endrika tsotra, soratra lehibe, zokiolona, fijerena mora, famakiana mafy' },
     vakitBildirimleri: { baslik: 'Rehefa tonga ny fotoana', kelimeler: "azan, fampandrenesana soalat, fotoanan'ny soalat, tonga ny fotoana" },
     cumaHatirlatmasi: { baslik: 'Soalat Zoma', kelimeler: 'zoma, jumu\'ah, soalat zoma, khotba' },
+    orucSahur: { baslik: 'Fifadian-kanina sy Sohor', kelimeler: 'fifadian-kanina, sohor, sahur, famohazana sohor, fifadian-kanina fanampiny, alatsinainy alakamisy, fanefana, ramadany, fajr' },
     yatisHatirlatmasi: { baslik: "Alohan'ny hatoriana", kelimeler: 'fatoriana, torimaso, isha, fandinihana ny andro, fanefana' },
     camiyeGitHatirlatmasi: { baslik: "Fotoana handehanana any amin'ny moske", kelimeler: 'moske, mankany amin\'ny moske, mandeha an-tongotra, jamaa, alohan\'ny azan, soalat ao amin\'ny moske' },
     takvimCakismaUyarisi: { baslik: 'Raha mifanindry amin\'ny fivoriana', kelimeler: 'tetiandro, fivoriana, hetsika, mifanindry, fifanoherana, fandaharam-potoana' },

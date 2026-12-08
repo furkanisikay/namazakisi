@@ -31,6 +31,11 @@ export const anons: Sozluk['anons'] = {
       "Fotoana handehanana any amin'ny moske, {süre} minitra mankany amin'ny {vakit}.",
       "Mankanesa any amin'ny moske ho an'ny {vakit}.",
     ],
+    oruc: [
+      "Fotoanan'ny Sohor, {süre} minitra sisa mankany amin'ny Fajr. Mifohaza.",
+      "{süre} minitra sisa mankany amin'ny Fajr. Misakafoa Sohor ary ataovy ny fikasana.",
+      "Mifohaza, fotoanan'ny Sohor izao.",
+    ],
     yatis: [
       "Ataovy ny soalat Isha alohan'ny hatoriana.",
       "Mbola mitohy ny fotoanan'ny Isha, mitsangàna hivavaka alohan'ny hatoriana.",

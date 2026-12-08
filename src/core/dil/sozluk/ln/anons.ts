@@ -31,6 +31,11 @@ export const anons: Sozluk['anons'] = {
       'Ntango ya kokende na moskeye, miniti {süre} tii {vakit}.',
       'Bokende na moskeye mpɔ na {vakit}.',
     ],
+    oruc: [
+      'Ntango ya suhur, miniti {süre} etikali tii Fajr. Bolamuka.',
+      'Miniti {süre} etikali tii Fajr. Bolia suhur mpe bozwa mokano.',
+      'Bolamuka, ntango ya suhur ekoki.',
+    ],
     yatis: [
       'Bosambela Isha liboso ya kolala.',
       'Ntango ya Isha ezali naino, botelema mpɔ na losambo liboso ya kolala.',

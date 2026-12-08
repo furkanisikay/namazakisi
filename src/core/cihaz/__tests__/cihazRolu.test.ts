@@ -47,6 +47,7 @@ describe('tek beyin kapısı — tüm planlayıcılar', () => {
         'GunSonuHatirlaticiServisi',
         'YatisHatirlatmaServisi',
         'CumaHatirlatmaServisi',
+        'OrucHatirlatmaServisi',
         'CamiyeGitHatirlatmaServisi',
         'TakvimCakismaServisi',
         'NafileHatirlatmaServisi',

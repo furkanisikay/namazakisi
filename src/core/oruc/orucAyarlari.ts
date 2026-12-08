@@ -75,12 +75,12 @@ const haftaGunleriNormalize = (ham: unknown): HaftaGunuNo[] =>
         ? [...new Set(ham.filter((g): g is HaftaGunuNo => Number.isInteger(g) && g >= 0 && g <= 6))].sort()
         : [];
 
-/** Tekil, sıralı, geçerli biçimli tarihler; fazlası (en uzaklar) atılır. */
+/** Tekil, sıralı, geçerli biçimli tarihler; fazlası (en eskiler, yani geçmiş günler) atılır. */
 export const tarihleriNormalize = (ham: unknown): string[] =>
     Array.isArray(ham)
         ? [...new Set(ham.filter((t): t is string => typeof t === 'string' && ISO_DESENI.test(t)))]
               .sort()
-              .slice(0, ORUC_AZAMI_TARIH)
+              .slice(-ORUC_AZAMI_TARIH)
         : [];
 
 /** Ham kaydı (disk, yedek, ekran) güvenli ayara çevirir. Asla fırlatmaz. */

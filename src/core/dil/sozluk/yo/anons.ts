@@ -31,6 +31,11 @@ export const anons: Sozluk['anons'] = {
       'Àkókò láti lọ sí mọ́sálásí, ìṣẹ́jú {süre} ló kù sí {vakit}.',
       'Lọ sí mọ́sálásí fún {vakit}.',
     ],
+    oruc: [
+      'Àkókò sààrì, ìṣẹ́jú {süre} ló kù sí Subh. Dìde.',
+      'Ìṣẹ́jú {süre} ló kù sí Subh. Jẹ sààrì rẹ, ṣe àníyàn rẹ.',
+      'Dìde, àkókò sààrì ti tó.',
+    ],
     yatis: ['Kí ìrun ‘Iṣā’ kí o tó lọ sùn.', 'Àkókò ‘Iṣā’ ṣì wà, dúró kírun kí o tó sùn.', 'Má sùn kí o tó kí ìrun ‘Iṣā’.'],
     takvim: [
       'Ìṣẹ̀lẹ̀ kan nínú kàlẹ́ńdà rẹ bọ́ sí àkókò {vakit}.',

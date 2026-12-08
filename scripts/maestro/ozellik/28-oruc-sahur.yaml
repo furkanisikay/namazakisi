@@ -1,0 +1,34 @@
+# tohum: ozellik
+# Oruc ve sahur (#426): sahura kaldirma acik, pazartesi/persembe + iki secilen gun.
+appId: com.furkanisikay.namazakisi
+---
+- runFlow: _ayarlar.yaml
+- runFlow:
+    file: _liste-kaydir.yaml
+    env:
+      HEDEF: "(Hatırlatmalar|Reminders)\\..*"
+- tapOn:
+    text: "(Hatırlatmalar|Reminders)\\..*"
+- scrollUntilVisible:
+    element:
+      id: "satir-oruc"
+    direction: DOWN
+    centerElement: true
+    timeout: 300000
+    waitToSettleTimeoutMs: 1500
+- takeScreenshot: ozk/oruc-satiri
+- tapOn:
+    id: "satir-oruc"
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: ozk/oruc-sahur
+- scrollUntilVisible:
+    element:
+      id: "oruc-takvimi"
+    direction: DOWN
+    timeout: 300000
+    waitToSettleTimeoutMs: 1500
+- scroll
+- waitForAnimationToEnd:
+    timeout: 2000
+- takeScreenshot: ozk/oruc-takvim
