@@ -143,7 +143,10 @@ describe('NowBarAyarlariSayfasi', () => {
     const ekran = await kur();
     await waitFor(() => expect(ekran.getByTestId('now-bar-tani')).toBeTruthy());
     expect(ekran.getByTestId('now-bar-tani-teshis').props.children).toContain("Now Bar'a almadı");
-    expect(ekran.getByTestId('now-bar-tani-samsung').props.children).toContain('Live notifications for all apps');
+    // One UI 8 kararlı sürümde anahtar uygulamanın bildirim ayarındadır (geliştirici seçeneği değil).
+    expect(ekran.getByTestId('now-bar-tani-samsung').props.children).toContain('"Canlı bildirimler"');
+    fireEvent.press(ekran.getByTestId('now-bar-tani-ayar'));
+    await waitFor(() => expect(mockCanliAyarlariniAc).toHaveBeenCalled());
     expect(ekran.queryByTestId('now-bar-tani-ayrinti')).toBeNull();
     expect(ekran.getByTestId('now-bar-tani-teshis').props.children).toContain('bir kez daha denenir');
     fireEvent.press(ekran.getByLabelText('Tanı ayrıntılarını gösterin'));
@@ -342,7 +345,7 @@ describe('NowBarAyarlariSayfasi — İngilizce', () => {
     );
     const ekran = await kur();
     await waitFor(() => expect(ekran.getByTestId('now-bar-tani')).toBeTruthy());
-    fireEvent.press(ekran.getByTestId('now-bar-tani').findAll((d) => d.props.accessibilityRole === 'button')[0]);
+    fireEvent.press(ekran.getByLabelText('Show diagnostic details'));
     await waitFor(() => expect(ekran.getByTestId('now-bar-tani-ayrinti')).toBeTruthy());
     expect(kalan(ekran)).toEqual([]);
   });

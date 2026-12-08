@@ -34,7 +34,7 @@ export const nowBar: Sozluk['nowBar'] = {
   politika: 'Google nie zaleca stale widocznych kart; telefon może wycofać wyróżnione odliczanie.',
   tani: {
     samsungIpucu:
-      'W One UI 8 Samsung może uzależniać powiadomienia na żywo innych aplikacji na Now Bar od ustawienia „Powiadomienia na żywo dla wszystkich aplikacji” w Opcjach programisty. Możesz je włączyć i sprawdzić ponownie przy następnym odliczaniu. Aby otworzyć Opcje programisty, dotknij siedem razy „Numer wersji” w Ustawienia > Telefon — informacje > Informacje o oprogramowaniu.',
+      'Na telefonach Samsung odliczanie pojawia się na pasku Now Bar tylko wtedy, gdy dla tej aplikacji włączone są „Powiadomienia na żywo”. Otwórz ustawienia powiadomień przyciskiem poniżej, włącz tę opcję i wróć na tę stronę.',
     yedekDurdu:
       'Dlatego odliczanie dla modlitw, o których przypomina Strażnik modlitwy, nie jest pokazywane; kolejna próba nastąpi po zmianie ustawienia i powrocie do aplikacji.',
     desteklenmiyor: 'Ten telefon lub ta wersja aplikacji nie obsługuje aktualizacji na żywo.',

@@ -34,7 +34,7 @@ export const nowBar: Sozluk['nowBar'] = {
   politika: 'Google ntisaba amakarata ahora yerekanwa; terefone yanyu ishobora gukuraho igihe gisigaye gishizwe imbere.',
   tani: {
     samsungIpucu:
-      'Muri One UI 8, Samsung irashobora guhuza amamenyesha y’ako kanya y’izindi porogarama muri Now Bar n’ingingo ”Live notifications for all apps” iri muri Developer options. Murashobora kuyifungura mukongera kuraba ku gihe gisigaye gikurikira. Kugira mwugurure Developer options, mukande ”Build number” incuro indwi muri Settings > About phone > Software information.',
+      'Kuri telefone za Samsung, guharura gusubira inyuma bigaragara muri Now Bar gusa igihe "Live notifications" zafunguwe kuri iyi porogarama. Ugurure amagenekerezo y\'amatangazo ukoresheje buto iri hasi, uzifungure, hanyuma ugaruke kuri uru rupapuro.',
     yedekDurdu:
       'Ni co gituma ibihe bisigaye vy’amasengesho Umurinzi w’isengesho abibutsa bitagaragazwa; bizosubirwamwo rimwe nimwahindura ingingo mugasubira muri porogarama.',
     desteklenmiyor: 'Iyi terefone canke iyi verisiyo ya porogarama ntishigikira amavugurura y’ako kanya.',

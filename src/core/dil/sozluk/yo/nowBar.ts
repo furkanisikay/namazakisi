@@ -35,7 +35,7 @@ export const nowBar: Sozluk['nowBar'] = {
   politika: 'Google kò dámọ̀ràn àwọn káàdì tí ń wà nígbà gbogbo; fóònù yín lè yọ ìkàsẹ̀yìn olókìkí kúrò.',
   tani: {
     samsungIpucu:
-      'Nínú One UI 8, Samsung lè so ìfitónilétí láàyè àwọn ìṣàfilọ́lẹ̀ mìíràn nínú Now Bar mọ́ ètò "Live notifications for all apps" nínú Developer options. Ẹ lè tàn án, kí ẹ sì tún ṣàyẹ̀wò ní ìkàsẹ̀yìn tó kàn. Láti ṣí Developer options, ẹ tẹ "Build number" ní ìgbà méje nínú Settings > About phone > Software information.',
+      'Lórí fóònù Samsung, kíkà sẹ́yìn máa ń hàn nínú Now Bar nìkan tí "Ìfitónilétí tààrà" (Live notifications) bá wà ní títàn fún áàpù yìí. Ṣí ètò ìfitónilétí pẹ̀lú bọ́tìnnì ìsàlẹ̀, tàn án, lẹ́yìn náà padà sí ojú-ìwé yìí.',
     yedekDurdu:
       'Ìdí nìyí tí a kò fi ń fi ìkàsẹ̀yìn hàn fún àwọn ìrun tí Olùṣọ́ Ìrun ń rán yín létí; a ó tún gbìyànjú lẹ́ẹ̀kan sí i nígbà tí ẹ bá yí ètò padà tí ẹ sì padà sí ìṣàfilọ́lẹ̀.',
     desteklenmiyor: 'Fóònù yìí tàbí ẹ̀dà ìṣàfilọ́lẹ̀ yìí kò ṣe àtìlẹ́yìn fún ìmúdójúìwọ̀n láàyè.',

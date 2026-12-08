@@ -35,7 +35,7 @@ export const nowBar: Sozluk['nowBar'] = {
   politika: 'Google wasiyaaki kaartaaji ɓanngooji sahaa kala; talifon mon hino waawi ittude saa’i heddiiɗo teeŋtuɗo.',
   tani: {
     samsungIpucu:
-      'E One UI 8, Samsung hino waawi jokkondirde tintine wuurɗe jaaɓe goɗɗe e Now Bar e teelte "Live notifications for all apps" e Developer options. Hiɗon mbaawi huɓɓinde ngol, ndaaron kadi e saa’i heddiiɗo garoowo. Ngam uddital Developer options, dobee "Build number" laabi jeeɗiɗi e Settings > About phone > Software information.',
+      'E telefonuuji Samsung, limoore caggal ngoo yiytoto e Now Bar tan si "Live notifications" huɓɓinaama e ndee jaaɓnirgal. Uddit teelte tintinal e butoŋ dow les, huɓɓin ɗum, refti ngartee e ngoo hello.',
     yedekDurdu:
       'Ɗum noon saa’iiji heddiiɗi ngam juulɗe ɗe Ndeenoowo Juulde siftinta on ɓannginaaka; etoto kadi laawol go’o so on waylii teelte ndee on ngartii e jaaɓngal ngal.',
     desteklenmiyor: 'Talifon ngon walla yamre jaaɓngal ngal jaɓaani hesɗitine wuurɗe.',

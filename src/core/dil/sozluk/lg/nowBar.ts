@@ -34,7 +34,7 @@ export const nowBar: Sozluk['nowBar'] = {
   politika: 'Google tewagira kaadi eziri ku bulijjo; essimu yo eyinza okuggyawo okubala okulondeddwa.',
   tani: {
     samsungIpucu:
-      'Mu One UI 8, Samsung eyinza okugatta obubaka obw’obutereevu obw’app endala mu Now Bar ku ntegeka “Live notifications for all apps” mu Developer options. Osobola okugiteekako n’okebera nate ku kubala okuddako. Okuggulawo Developer options, nyiga “Build number” emirundi musanvu mu Settings > About phone > Software information.',
+      'Ku masimu ga Samsung, okubala okudda emabega kulabika mu Now Bar wokka nga "Live notifications" zikoleddwa ku app eno. Ggulawo ensengeka z\'obubaka ng\'okozesa eppeesa wansi, ozikoleeze, oluvannyuma okomewo ku lupapula luno.',
     yedekDurdu:
       'Eno y’ensonga lwaki okubala kw’esswala Omukuumi w’Esswala z’akujjukiza tekulabika; kugezesebwa omulundi omulala gumu bw’okyusa entegeka n’oddayo mu app.',
     desteklenmiyor: 'Essimu eno oba enkyusa ya app eno tewagira bipya mu butereevu.',

@@ -34,7 +34,7 @@ export const nowBar: Sozluk['nowBar'] = {
   politika: 'Google هميشه ڏيکاريل ڪارڊن جي صلاح نٿو ڏئي؛ اوهان جو فون نمايان ڳڻپ هٽائي سگهي ٿو.',
   tani: {
     samsungIpucu:
-      'One UI 8 ۾ Samsung ٻين ايپن جي Now Bar ۾ لائيو اطلاعن کي Developer options ۾ “Live notifications for all apps” سيٽنگ سان ڳنڍي سگهي ٿو. ان کي چالو ڪري ايندڙ ڳڻپ تي ٻيهر جانچي سگهو ٿا. Developer options کولڻ لاءِ Settings › About phone › Software information ۾ “Build number” تي ست ڀيرا ٽيپ ڪريو.',
+      'Samsung فونن تي ڳڻپ صرف تڏهن Now Bar ۾ نظر ايندي آهي جڏهن هن ايپ لاءِ "لائيو نوٽيفڪيشن" آن هجن. هيٺ ڏنل بٽڻ سان نوٽيفڪيشن سيٽنگون کوليو، ان کي آن ڪريو، پوءِ هن صفحي تي واپس اچو.',
     yedekDurdu:
       'ان ڪري جن نمازن لاءِ نماز محافظ ياد ڏياري ٿو انهن جون ڳڻپون نٿيون ڏيکاريون وڃن؛ سيٽنگ بدلائي ايپ ڏانهن موٽڻ تي هڪ ڀيرو ٻيهر ڪوشش ڪئي ويندي.',
     desteklenmiyor: 'هي فون يا ايپ جو نسخو لائيو اپڊيٽس کي سپورٽ نٿو ڪري.',

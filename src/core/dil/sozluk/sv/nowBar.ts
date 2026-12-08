@@ -34,7 +34,7 @@ export const nowBar: Sozluk['nowBar'] = {
   politika: 'Google rekommenderar inte kort som alltid visas; din telefon kan ta bort den framhävda nedräkningen.',
   tani: {
     samsungIpucu:
-      'I One UI 8 kan Samsung koppla andra appars liveaviseringar i Now Bar till inställningen ”Liveaviseringar för alla appar” i Utvecklaralternativ. Du kan slå på den och kontrollera igen vid nästa nedräkning. Öppna Utvecklaralternativ genom att trycka sju gånger på ”Versionsnummer” i Inställningar > Om telefonen > Programvaruinformation.',
+      'På Samsung-telefoner visas nedräkningen i Now Bar bara när ”Liveaviseringar” är på för den här appen. Öppna aviseringsinställningarna med knappen nedan, slå på alternativet och gå sedan tillbaka till den här sidan.',
     yedekDurdu:
       'Därför visas inte nedräkningar för böner som Bönevakten påminner om; ett nytt försök görs när du ändrar inställningen och återvänder till appen.',
     desteklenmiyor: 'Den här telefonen eller appversionen stöder inte liveuppdateringar.',

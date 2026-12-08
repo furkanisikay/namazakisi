@@ -34,7 +34,7 @@ export const nowBar: Sozluk['nowBar'] = {
   politika: 'Google ne preporučuje stalno uključene kartice; Vaš telefon može povući isticanje.',
   tani: {
     samsungIpucu:
-      'Samsung u One UI 8 može uvjetovati prikaz obavještenja uživo drugih aplikacija u Now Baru postavkom „Live notifications for all apps” (obavještenja uživo za sve aplikacije) u Opcijama za programere. Možete je uključiti i ponovo provjeriti pri sljedećem odbrojavanju. Opcije za programere otvaraju se tako da sedam puta dodirnete „Broj verzije” u Postavke > O telefonu > Informacije o softveru.',
+      'Na Samsung telefonima odbrojavanje se pojavljuje u Now Baru samo kada su za ovu aplikaciju uključena „Obavještenja uživo“. Otvorite postavke obavještenja dugmetom ispod, uključite opciju i vratite se na ovu stranicu.',
     yedekDurdu:
       'Zbog toga se ne prikazuje odbrojavanje za vakte na koje upozorava Čuvar namaza; još jednom će se pokušati kada promijenite postavku i vratite se u aplikaciju.',
     desteklenmiyor: 'Ovaj telefon ili verzija aplikacije ne podržava ažuriranja uživo.',

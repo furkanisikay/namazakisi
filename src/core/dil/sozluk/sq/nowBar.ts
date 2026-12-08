@@ -34,7 +34,7 @@ export const nowBar: Sozluk['nowBar'] = {
   politika: 'Google nuk i rekomandon kartat gjithmonë të hapura; telefoni juaj mund ta tërheqë theksimin.',
   tani: {
     samsungIpucu:
-      'Në One UI 8, Samsung mund t’i lidhë njoftimet e drejtpërdrejta të aplikacioneve të tjera në Now Bar me cilësimin "Live notifications for all apps" (njoftime të drejtpërdrejta për të gjitha aplikacionet) te Opsionet e zhvilluesit. Mund ta aktivizoni dhe ta kontrolloni sërish në numërimin e radhës. Opsionet e zhvilluesit hapen duke prekur shtatë herë "Numri i ndërtimit" te Cilësimet > Rreth telefonit > Informacioni i softuerit.',
+      'Në telefonat Samsung, numërimi mbrapsht shfaqet në Now Bar vetëm kur për këtë aplikacion janë aktivizuar "Njoftimet live". Hapni cilësimet e njoftimeve me butonin më poshtë, aktivizojeni dhe kthehuni te kjo faqe.',
     yedekDurdu:
       'Prandaj numërimi për vaktet për të cilat ju kujton Rojtari i namazit nuk shfaqet; provohet edhe një herë kur ndryshoni cilësimin dhe ktheheni në aplikacion.',
     desteklenmiyor: 'Ky telefon ose ky version i aplikacionit nuk i mbështet përditësimet e drejtpërdrejta.',

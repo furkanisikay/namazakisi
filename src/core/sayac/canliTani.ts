@@ -187,7 +187,8 @@ export function canliTeshisi(durum: CanliDurum, tani: CanliTani | null): CanliTe
   // Görünen bir sayaç varsa onun CANLI bayrağı son kayıttan önce gelir.
   const canli = tani.aktifBildirimler.find((a) => a.oneCikarildi !== null);
   if (canli?.oneCikarildi === true) {
-    return yok('oneCikti', t.oneCikti);
+    // Samsung'da öne çıkmak Now Bar'a girmek DEĞİL: Now Bar uygulama başına ayrı anahtar ister.
+    return { tip: 'oneCikti', metin: t.oneCikti, samsungIpucu: tani.samsung };
   }
   if (son?.hata) {
     return yok('hata', bicim(t.hata, { hata: son.hata }));

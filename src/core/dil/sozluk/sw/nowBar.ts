@@ -34,7 +34,7 @@ export const nowBar: Sozluk['nowBar'] = {
   politika: 'Google haipendekezi kadi zinazoonekana kila wakati; simu yako inaweza kuondoa muda uliobaki ulioangaziwa.',
   tani: {
     samsungIpucu:
-      'Katika One UI 8, Samsung inaweza kuunganisha arifa za moja kwa moja za programu nyingine kwenye Now Bar na mpangilio wa "Live notifications for all apps" katika Developer options. Unaweza kuuwasha na kuangalia tena kwenye muda uliobaki unaofuata. Ili kufungua Developer options, gusa "Build number" mara saba katika Settings > About phone > Software information.',
+      'Kwenye simu za Samsung, hesabu ya kurudi nyuma huonekana kwenye Now Bar tu ikiwa "Arifa za moja kwa moja" zimewashwa kwa programu hii. Fungua mipangilio ya arifa kwa kitufe kilicho hapa chini, iwashe, kisha urudi kwenye ukurasa huu.',
     yedekDurdu:
       'Ndiyo maana muda uliobaki wa Swala ambazo Mlinzi wa Swala anakukumbusha hauonyeshwi; unajaribiwa tena mara moja ukibadilisha mpangilio na kurudi kwenye programu.',
     desteklenmiyor: 'Simu hii au toleo hili la programu halitumii masasisho ya moja kwa moja.',

@@ -111,6 +111,12 @@ describe('canliTeshisi', () => {
     expect(t.tip).toBe('oneCikti');
   });
 
+  it('Samsung: öne çıkmak Now Bar demek değil → öne çıktığında da Now Bar yönlendirmesi', () => {
+    const aktif = [{ id: gosterim.id, oneCikarildi: true }];
+    expect(canliTeshisi('acik', { ...taban, samsung: true, sonGosterim: gosterim, aktifBildirimler: aktif }).samsungIpucu).toBe(true);
+    expect(canliTeshisi('acik', { ...taban, samsung: false, sonGosterim: gosterim, aktifBildirimler: aktif }).samsungIpucu).toBe(false);
+  });
+
   it('şart eksik / MIN kanal / hata ayrı söylenir', () => {
     expect(canliTeshisi('acik', { ...taban, sonGosterim: { ...gosterim, oneCikarilabilir: false } }).tip).toBe('sartEksik');
     expect(canliTeshisi('acik', { ...taban, sonGosterim: { ...gosterim, kanalOnemi: 1 } }).tip).toBe('sartEksik');

@@ -107,7 +107,7 @@ object CountdownNotificationHelper {
         // veriyorsa standart şablonlu İKİZ yola geçilir. Aksi halde aşağıdaki özel
         // RemoteViews yolu BİREBİR çalışır.
         if (canli != null && CanliGuncellemeKurallari.oneCikarilabilirMi(themeType) &&
-            CanliGuncelleme.destekleniyorMu(context)
+            CanliGuncelleme.oneCikarabilirMi(context)
         ) {
             val durum = CanliGuncellemeKurallari.Durum(
                 id = id,

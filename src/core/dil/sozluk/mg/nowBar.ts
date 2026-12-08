@@ -34,7 +34,7 @@ export const nowBar: Sozluk['nowBar'] = {
   politika: 'Tsy manoro ny karatra mandeha foana i Google; mety hanala ny fanisana asongadina ny findainao.',
   tani: {
     samsungIpucu:
-      "Ao amin'ny One UI 8, mety hampifandray ny Samsung ny fampandrenesana mivantana an'ny fampiharana hafa ao amin'ny Now Bar amin'ny fikirana « Live notifications for all apps » ao amin'ny Developer options. Azonao alefa izany ary jereo indray amin'ny fanisana manaraka. Mba hanokafana ny Developer options, kitiho impito ny « Build number » ao amin'ny Fikirana > About phone > Software information.",
+      'Amin\'ny finday Samsung, ny fanisana miverina dia tsy miseho ao amin\'ny Now Bar raha tsy alefa ho an\'ity fampiharana ity ny "Fampandrenesana mivantana" (Live notifications). Sokafy amin\'ny bokotra eto ambany ny fikirana fampandrenesana, alefaso izany, avy eo miverena amin\'ity pejy ity.',
     yedekDurdu:
       "Izany no tsy anehoana ny fanisana ho an'ny soalat ampahatsiahivin'ny Mpiambina ny soalat; hoezahina indray izany rehefa ovainao ny fikirana ary miverina amin'ny fampiharana ianao.",
     desteklenmiyor: 'Tsy manohana ny fanavaozana mivantana ity finday na dikan\'ny fampiharana ity.',

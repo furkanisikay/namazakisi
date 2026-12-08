@@ -34,7 +34,7 @@ export const nowBar: Sozluk['nowBar'] = {
   politika: 'Google không khuyến khích thẻ luôn hiển thị; điện thoại có thể gỡ đếm ngược nổi bật.',
   tani: {
     samsungIpucu:
-      'Trên One UI 8, Samsung có thể gắn thông báo trực tiếp của ứng dụng khác trong Now Bar với cài đặt “Thông báo trực tiếp cho mọi ứng dụng” trong Tùy chọn nhà phát triển. Bạn có thể bật cài đặt đó và kiểm tra lại ở lần đếm ngược tiếp theo. Để mở Tùy chọn nhà phát triển, chạm bảy lần vào “Số hiệu bản tạo” trong Cài đặt > Thông tin điện thoại > Thông tin phần mềm.',
+      'Trên điện thoại Samsung, bộ đếm ngược chỉ hiện trong Now Bar khi "Thông báo trực tiếp" được bật cho ứng dụng này. Hãy mở cài đặt thông báo bằng nút bên dưới, bật tùy chọn này rồi quay lại trang này.',
     yedekDurdu:
       'Vì vậy đếm ngược cho các giờ Salah mà Bảo vệ Salah nhắc bạn không được hiển thị; sẽ thử lại một lần khi bạn đổi cài đặt và quay lại ứng dụng.',
     desteklenmiyor: 'Điện thoại hoặc phiên bản ứng dụng này không hỗ trợ cập nhật trực tiếp.',

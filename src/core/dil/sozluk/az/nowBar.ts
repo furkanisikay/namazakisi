@@ -35,7 +35,7 @@ export const nowBar: Sozluk['nowBar'] = {
   politika: 'Google daim açıq kartları tövsiyə etmir; telefonunuz önə çıxarmanı geri ala bilər.',
   tani: {
     samsungIpucu:
-      'Samsung One UI 8-də digər tətbiqlərin canlı bildirişlərinin Now Bar-a düşməsini tərtibatçı seçimlərindəki "Live notifications for all apps" (bütün tətbiqlər üçün canlı bildirişlər) parametrinə bağlaya bilir. Bu parametri açıb növbəti geri sayımda yenidən baxa bilərsiniz. Tərtibatçı seçimləri Parametrlər > Telefon haqqında > Proqram təminatı məlumatı bölməsində "Build number" sətrinə yeddi dəfə toxunmaqla açılır.',
+      'Samsung telefonlarında geri sayım Now Bar-da yalnız bu tətbiq üçün "Canlı bildirişlər" açıq olanda görünür. Aşağıdakı düymə ilə bildiriş ayarlarını açın, onu aktiv edin, sonra bu səhifəyə qayıdın.',
     yedekDurdu:
       'Namaz Qoruyucusunun xəbərdarlıq etdiyi vaxtların geri sayımı buna görə göstərilmir; parametri dəyişib tətbiqə qayıtdıqda bir daha cəhd edilir.',
     desteklenmiyor: 'Bu telefon və ya tətbiq versiyası canlı yeniləmələri dəstəkləmir.',

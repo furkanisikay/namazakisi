@@ -34,7 +34,7 @@ export const nowBar: Sozluk['nowBar'] = {
   politika: 'Google pa sakd kaart sẽn be wakat fãa ye; y telefõnã tõe n yik sõdg ning sẽn wilgd taoorã.',
   tani: {
     samsungIpucu:
-      'One UI 8 pʋgẽ, Samsung tõe n lagem aplikaasõ a taabã kibar sẽn vɩɩme Now Bar pʋgẽ ne "Live notifications for all apps" seglgã Developer options pʋgẽ. Y tõe n pak-a la y leb n ges sõdg ning sẽn pʋgdẽ. Y sẽn na n pak Developer options, dig-y "Build number" naoor a yopoe Seglgo > About phone > Software information pʋgẽ.',
+      'Samsung telefõn-dãmb zugu, sõdbo sẽn lebd poorẽ wã vẽnegdame Now Bar pʋgẽ tɩ "Live notifications" pakda aplikaasõ kãngã yĩnga bala. Pak tagsg-rãmbã ne buton sẽn be tẽngrã, pak-a, la y lebg seb-kãngã zugu.',
     yedekDurdu:
       'Rẽ n so tɩ b pa wilgd pʋʋs-rãmb nins Pʋʋsg Gũudã sẽn tẽegd-y sõdg ye; b na n leb n maan noor a ye y sã n teeg seglgã la y leb aplikaasõ wã pʋgẽ.',
     desteklenmiyor: 'Telefõn-kãngã maa aplikaasõ-kãngã pa tar kibar sẽn vɩɩme ye.',

@@ -35,7 +35,7 @@ export const nowBar: Sozluk['nowBar'] = {
   politika: 'Google ayyu wakti tan kaarda ma faxa; sinni telefoon fayya le loowiyya kalaanam duddan.',
   tani: {
     samsungIpucu:
-      'One UI 8 addal, Samsung aka app sinni Now Bar addal tan live warsa Developer options addal tan "Live notifications for all apps" massossiyyal xagta. Tet fakaanaah lakal tan loowiyyal kaadu ublaanam duddan. Developer options fakaanamkeh, Settings > About phone > Software information addal "Build number" malcina adda xagisa.',
+      'Samsung telefoonal, gadda lakkoofsi Now Bar addal yaybulle "Live notifications" ta app hee fakkime waqdi qeli. Hoorà buttonih notification settings fakkaay, fakkaay, tokkel ta page fan gacaay.',
     yedekDurdu:
       'Toh sabbatah Salat Dacrisiyya siinih kassisa salaatah loowiyya ma ubbullan; massossiyya korisseeniih app fan gacteenik kaadu inki adda mokkorimta.',
     desteklenmiyor: 'Ama telefoon hinnay app versiyon live qusbisiyya ma luk geyta.',

@@ -34,7 +34,7 @@ export const nowBar: Sozluk['nowBar'] = {
   politika: 'Google empfiehlt keine dauerhaft sichtbaren Karten; Ihr Telefon kann die Hervorhebung wieder zurücknehmen.',
   tani: {
     samsungIpucu:
-      'Samsung kann in One UI 8 Live-Benachrichtigungen anderer Apps in der Now Bar an die Einstellung „Live notifications for all apps“ (Live-Benachrichtigungen für alle Apps) in den Entwickleroptionen knüpfen. Sie können diese Einstellung einschalten und beim nächsten Countdown erneut nachsehen. Die Entwickleroptionen öffnen Sie, indem Sie unter Einstellungen > Telefoninfo > Softwareinformationen siebenmal auf „Buildnummer“ tippen.',
+      'Auf Samsung-Telefonen erscheint der Countdown nur dann in der Now Bar, wenn „Live-Benachrichtigungen“ für diese App aktiviert ist. Öffnen Sie mit der Schaltfläche unten die Benachrichtigungseinstellungen, schalten Sie die Option ein und kehren Sie dann zu dieser Seite zurück.',
     yedekDurdu:
       'Deshalb werden die Countdowns für Gebete, an die der Gebetswächter erinnert, nicht angezeigt; wenn Sie die Einstellung ändern und zur App zurückkehren, wird es noch einmal versucht.',
     desteklenmiyor: 'Dieses Telefon oder diese App-Version unterstützt keine Live-Updates.',

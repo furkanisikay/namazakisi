@@ -54,7 +54,7 @@ import {
   localTarihAraligindakiNamazlariGetir,
 } from '../../data/local/LocalNamazServisi';
 import { ozelGunSuzgeciniOku } from '../../data/local/LocalOzelGunOkuyucu';
-import { canliDurumu, canliPlaniKur, canliTaniHam, type CanliDurum } from '../../../modules/expo-countdown-notification/src';
+import { canliDurumu, canliOlcumuSifirla, canliPlaniKur, canliTaniHam, type CanliDurum } from '../../../modules/expo-countdown-notification/src';
 import {
   canliTaniCoz,
   canliTaniSatirlari,
@@ -351,6 +351,9 @@ export class CanliSayacPlanlayici {
     if (Platform.OS !== 'android') return Promise.resolve();
     return this.sirala(async () => {
       await AsyncStorage.setItem(DEPOLAMA_ANAHTARLARI.CANLI_YEDEK_YENI_DENEME, String(Date.now()));
+      // Native "öne çıkarmadı" iken sayaçları tema görünümünde tutar; ölçüm silinince
+      // sonraki geri sayım Now Bar'ı yeniden dener.
+      if (typeof canliOlcumuSifirla === 'function') await canliOlcumuSifirla();
       await this.planla();
     });
   }

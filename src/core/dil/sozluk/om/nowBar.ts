@@ -34,7 +34,7 @@ export const nowBar: Sozluk['nowBar'] = {
   politika: "Google kaardii yeroo hunda banaa ta'e hin gorsu; bilbilli keessan lakkoofsa duubaa filatamaa deebisee fudhachuu danda'a.",
   tani: {
     samsungIpucu:
-      "One UI 8 keessatti, Samsung beeksisa kallattii appiiwwan biroo Now Bar keessaa qindaa'ina \"Live notifications for all apps\" Developer options keessa jiru wajjin walqabsiisuu danda'a. Isa banuu fi lakkoofsa duubaa itti aanu irratti irra deebi'anii ilaaluu dandeessu. Developer options banuuf, Settings > About phone > Software information keessatti \"Build number\" si'a torba tuqaa.",
+      'Bilbilaa Samsung irratti, lakkoofsi duubaa Now Bar keessatti kan mul\'atu yoo "Beeksisa kallattii" (Live notifications) appii kanaaf banamee qofa. Furtuu armaan gadiitiin qindaa\'ina beeksisaa banaa, isa banaa, achiis gara fuula kanaatti deebi\'aa.',
     yedekDurdu:
       "Kanaafis lakkoofsi duubaa salaata Eegduun Salaataa isin yaadachiisuu hin mul'atu; yeroo qindaa'ina jijjiirtanii gara appichaatti deebitan si'a tokko dabalataan yaalama.",
     desteklenmiyor: 'Bilbilli kun ykn gulaalli appichaa kun haaromsa kallattii hin deeggaru.',

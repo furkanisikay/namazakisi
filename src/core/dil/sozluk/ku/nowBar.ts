@@ -34,7 +34,7 @@ export const nowBar: Sozluk['nowBar'] = {
   politika: 'Google kartên her dem vekirî pêşniyar nake; dibe ku telefona we jimartina berçav paşde bikişîne.',
   tani: {
     samsungIpucu:
-      'Di One UI 8 de, dibe ku Samsung agahdariyên zindî yên sepanên din ên di Now Bar de bi mîhenga “Live notifications for all apps” ya di Developer options de ve girê bide. Hûn dikarin wê vekin û di jimartina din de dîsa kontrol bikin. Ji bo vekirina Developer options, di Mîheng > About phone > Software information de heft caran li “Build number” bitikînin.',
+      'Li ser telefonên Samsung, hejmartina berevajî tenê dema ku "Agahdariyên zindî" ji bo vê sepanê vekirî be di Now Bar de xuya dibe. Bi bişkoka jêrîn mîhengên agahdariyê vekin, wê çalak bikin, paşê vegerin vê rûpelê.',
     yedekDurdu:
       'Ji ber vê jimartinên nimêjên ku Parêzvanê Nimêjê bîra we tîne nayên nîşandan; gava hûn mîhengê biguherînin û vegerin sepanê, carek din tê ceribandin.',
     desteklenmiyor: 'Ev telefon an guhertoya sepanê nûkirinên zindî piştgirî nake.',

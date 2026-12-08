@@ -34,7 +34,7 @@ export const nowBar: Sozluk['nowBar'] = {
   politika: 'Google non consiglia schede sempre visibili; il telefono potrebbe ritirare il conto alla rovescia in evidenza.',
   tani: {
     samsungIpucu:
-      'In One UI 8 Samsung può legare le notifiche live di altre app nella Now Bar all’impostazione «Notifiche live per tutte le app» nelle Opzioni sviluppatore. Può attivarla e ricontrollare al prossimo conto alla rovescia. Per aprire le Opzioni sviluppatore, tocchi sette volte «Numero build» in Impostazioni > Info sul telefono > Informazioni software.',
+      'Sui telefoni Samsung il conto alla rovescia compare nella Now Bar solo se «Notifiche live» è attivo per questa app. Apra le impostazioni delle notifiche con il pulsante qui sotto, attivi l’opzione e torni a questa pagina.',
     yedekDurdu:
       'Per questo i conti alla rovescia delle preghiere ricordate dal Custode della preghiera non vengono mostrati; si riprova una volta quando cambia l’impostazione e torna nell’app.',
     desteklenmiyor: 'Questo telefono o questa versione dell’app non supporta gli aggiornamenti live.',

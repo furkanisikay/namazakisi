@@ -34,7 +34,7 @@ export const nowBar: Sozluk['nowBar'] = {
   politika: 'Google ne recommande pas les cartes affichées en permanence ; votre téléphone peut retirer la mise en avant.',
   tani: {
     samsungIpucu:
-      'Dans One UI 8, Samsung peut lier l’affichage des notifications en direct des autres applications dans la Now Bar au réglage « Live notifications for all apps » (notifications en direct pour toutes les applications) des Options de développement. Vous pouvez l’activer et vérifier de nouveau au prochain compte à rebours. Pour ouvrir les Options de développement, touchez sept fois « Numéro de version » dans Paramètres > À propos du téléphone > Informations sur le logiciel.',
+      'Sur les téléphones Samsung, le compte à rebours n’apparaît dans la Now Bar que si « Notifications en direct » est activé pour cette application. Ouvrez les paramètres de notification avec le bouton ci-dessous, activez l’option, puis revenez sur cette page.',
     yedekDurdu:
       'C’est pourquoi le compte à rebours des prières que le Gardien de la prière vous rappelle n’est pas affiché ; un nouvel essai a lieu quand vous modifiez le réglage et revenez dans l’application.',
     desteklenmiyor: 'Ce téléphone ou cette version de l’application ne prend pas en charge les mises à jour en direct.',

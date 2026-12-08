@@ -19,7 +19,9 @@ jest.mock('react-native', () => ({ Platform: { OS: 'android' }, AppState: { curr
 const mockCanliDurumu = jest.fn();
 const mockCanliPlaniKur = jest.fn();
 const mockCanliTaniHam = jest.fn();
+const mockCanliOlcumuSifirla = jest.fn();
 jest.mock('../../../../modules/expo-countdown-notification/src', () => ({
+  canliOlcumuSifirla: (...a: unknown[]) => mockCanliOlcumuSifirla(...a),
   canliDurumu: (...a: unknown[]) => mockCanliDurumu(...a),
   canliPlaniKur: (...a: unknown[]) => mockCanliPlaniKur(...a),
   canliTaniHam: (...a: unknown[]) => mockCanliTaniHam(...a),
@@ -120,6 +122,9 @@ describe('CanliSayacPlanlayici', () => {
     expect(sonPlan()).toEqual([]);
     await p.yedekYenidenDene();
     expect(sonPlan()).toEqual([expect.objectContaining({ eylem: 'oneCikar', kaynak: 'nowBar' })]);
+    // Native ölçüm de silinir: "öne çıkarmadı" iken sayaçlar tema görünümünde kalır,
+    // ayarlardan dönüşte sonraki geri sayım Now Bar'ı yeniden dener (saha: Samsung).
+    expect(mockCanliOlcumuSifirla).toHaveBeenCalled();
   });
 
   test('yedek OLMAYAN adaylar (gerçek sayaç, planlayıcının "girince/son dk" adayları) ölçümden ETKİLENMEZ', async () => {

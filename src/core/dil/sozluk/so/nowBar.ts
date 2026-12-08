@@ -34,7 +34,7 @@ export const nowBar: Sozluk['nowBar'] = {
   politika: 'Google kuma taliyo kaararka had iyo jeer shidan; taleefankaagu wuu ka saari karaa tirinta la soo bandhigay.',
   tani: {
     samsungIpucu:
-      'One UI 8, Samsung waxay ku xiri kartaa ogeysiisyada tooska ah ee barnaamijyada kale ee Now Bar dejinta "Live notifications for all apps" ee "Developer options". Waad shidi kartaa oo mar kale hubin kartaa tirinta xigta. Si aad u furto "Developer options", toddoba jeer taabo "Build number" Dejinta > "About phone" > "Software information".',
+      'Taleefannada Samsung, tirinta gadaal waxay ka muuqataa Now Bar keliya marka "Ogeysiisyada tooska ah" (Live notifications) loo shido abkan. Ku fur dejinta ogeysiisyada badhanka hoose, shid, kadibna ku soo noqo boggan.',
     yedekDurdu:
       'Taas darteed tirinta salaadaha Ilaaliyaha Salaaddu kuu xusuusiyo lama muujiyo; mar kale ayaa la isku dayaa marka aad beddesho dejinta oo ku noqoto barnaamijka.',
     desteklenmiyor: 'Taleefankan ama noocan barnaamijku ma taageeraan cusboonaysiinta tooska ah.',

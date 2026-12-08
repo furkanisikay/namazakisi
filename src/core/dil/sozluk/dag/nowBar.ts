@@ -35,7 +35,7 @@ export const nowBar: Sozluk['nowBar'] = {
   politika: 'Google bi yɛliri ni kaati din be saha kam viɛla; yi tilifoŋ ni tooi yihi saha kalibu kpani maa.',
   tani: {
     samsungIpucu:
-      'One UI 8 ni, Samsung ni tooi tuɣi app shɛŋa lahabaya din tumdi Now Bar ni ni “Live notifications for all apps” malizali Developer options ni. Yi ni tooi yooi li ka lahi lihi saha kalibu din doli. Yi yi bɔri ni yi yooi Developer options, dihimi ya “Build number” buyopɔin Settings > About phone > Software information ni.',
+      'Samsung telefonnim zuɣu, kalibu din labiri nya Now Bar ni pɔi ka bɛ yooi "Live notifications" n-zaŋ ti app ŋɔ. Yooi lahabaya kpaŋmaŋa ni button din be gbinni, yooi li, ka lahi kana yaɣili ŋɔ.',
     yedekDurdu:
       'Dinzuɣu ka saha kalibu bi wuhiri jiŋa shɛŋa Jiŋli Gulana ni teeri ya zuɣu; bɛ ni lahi niŋ li sahayini yi yi taɣi malizali ka labi app maa ni.',
     desteklenmiyor: 'Tilifoŋ ŋɔ bee app ŋɔ vɛɛshin bi saɣiri lahabaya din tumdi.',

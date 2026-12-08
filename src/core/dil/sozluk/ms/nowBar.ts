@@ -34,7 +34,7 @@ export const nowBar: Sozluk['nowBar'] = {
   politika: 'Google tidak mengesyorkan kad yang sentiasa dipaparkan; telefon anda mungkin menarik balik kiraan detik utama.',
   tani: {
     samsungIpucu:
-      'Dalam One UI 8, Samsung mungkin mengaitkan pemberitahuan langsung aplikasi lain dalam Now Bar dengan tetapan "Live notifications for all apps" (pemberitahuan langsung untuk semua aplikasi) dalam Pilihan pembangun. Anda boleh menghidupkannya dan menyemak semula pada kiraan detik seterusnya. Untuk membuka Pilihan pembangun, ketik "Nombor binaan" tujuh kali di Tetapan > Perihal telefon > Maklumat perisian.',
+      'Pada telefon Samsung, kiraan detik hanya muncul dalam Now Bar apabila "Pemberitahuan langsung" dihidupkan untuk aplikasi ini. Buka tetapan pemberitahuan dengan butang di bawah, hidupkannya, kemudian kembali ke halaman ini.',
     yedekDurdu:
       'Oleh itu kiraan detik bagi waktu yang diingatkan oleh Penjaga Solat tidak dipaparkan; ia dicuba sekali lagi apabila anda menukar tetapan dan kembali ke aplikasi.',
     desteklenmiyor: 'Telefon atau versi aplikasi ini tidak menyokong kemas kini langsung.',

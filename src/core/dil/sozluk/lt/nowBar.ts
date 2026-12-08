@@ -35,7 +35,7 @@ export const nowBar: Sozluk['nowBar'] = {
   politika: 'Google nerekomenduoja nuolat rodomų kortelių; jūsų telefonas gali atšaukti išskyrimą.',
   tani: {
     samsungIpucu:
-      'Naudodama „One UI 8“, „Samsung“ gali kitų programų tiesioginius pranešimus „Now Bar“ juostoje susieti su kūrėjo parinkčių nustatymu „Live notifications for all apps“ (tiesioginiai pranešimai visoms programoms). Galite jį įjungti ir patikrinti per kitą atgalinę atskaitą. Kūrėjo parinktys atidaromos septynis kartus palietus „Versijos numeris“ skiltyje Nustatymai > Apie telefoną > Programinės įrangos informacija.',
+      'Samsung telefonuose atgalinis skaičiavimas Now Bar juostoje rodomas tik tada, kai šiai programėlei įjungti „Tiesioginiai pranešimai“. Mygtuku žemiau atidarykite pranešimų nustatymus, įjunkite šią parinktį ir grįžkite į šį puslapį.',
     yedekDurdu:
       'Todėl maldų, apie kurias primena Maldos sargas, atgalinė atskaita nerodoma; bus bandoma dar kartą, kai pakeisite nustatymą ir grįšite į programą.',
     desteklenmiyor: 'Šis telefonas arba programos versija nepalaiko tiesioginių atnaujinimų.',

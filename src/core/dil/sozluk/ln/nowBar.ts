@@ -34,7 +34,7 @@ export const nowBar: Sozluk['nowBar'] = {
   politika: 'Google etindaka te bakartɛ oyo emonanaka ntango nyɔnsɔ; telefone na bino ekoki kolongola kotanga ntango ya liboso.',
   tani: {
     samsungIpucu:
-      'Na One UI 8, Samsung ekoki kokangisa mayebisi ya mbalakaka ya ba aplikasiɔ mosusu na Now Bar na mobongiseli "Live notifications for all apps" na Developer options. Bokoki kofungola yango mpe kotala lisusu na kotanga ntango oyo elandi. Mpɔ na kofungola Developer options, bofina "Build number" mbala nsambo na Mibongiseli > About phone > Software information.',
+      'Na batelefone ya Samsung, kotánga na nsima emonanaka na Now Bar kaka soki "Live notifications" efungwami mpo na application oyo. Fungolá paramɛtrɛ ya bayebisi na bouton oyo ezali na nse, fungolá yango, sima zongá na lokasa oyo.',
     yedekDurdu:
       'Yango wana kotanga ntango mpɔ na losambo oyo Mokɛngɛli ya losambo akundwelaka bino emonani te; ekomekama lisusu mbala mɔkɔ ntango bokobongola mobongiseli mpe bokozonga na aplikasiɔ.',
     desteklenmiyor: 'Telefone oyo to version oyo ya aplikasiɔ endimaka te mayebisi ya mbalakaka.',

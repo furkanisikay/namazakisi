@@ -34,7 +34,7 @@ export const nowBar: Sozluk['nowBar'] = {
   politika: 'Google nkamfo kaad a ɛda adi daa nkyerɛ; wo fon betumi ayi berɛ a aka a wɔakyerɛ no titiriw no.',
   tani: {
     samsungIpucu:
-      'Wɔ One UI 8 mu no, Samsung betumi de app afoforo amaneɛbɔ a ɛkɔ so wɔ Now Bar mu abɔ "Live notifications for all apps" nhyehyɛe a ɛwɔ Developer options mu ho. Wobɛtumi abue na woahwɛ bio wɔ berɛ a aka a ɛdi hɔ mu. Sɛ wopɛ sɛ wobue Developer options a, mia "Build number" mprɛ nson wɔ Settings > About phone > Software information mu.',
+      'Wɔ Samsung fon so no, akontaabu a ɛsan akyi no pue wɔ Now Bar mu bere a wɔabue "Live notifications" ama saa app yi nko ara. Fa button a ɛwɔ ase hɔ no bue nkra nhyehyɛe, bue no, na san bra krataafa yi so.',
     yedekDurdu:
       'Ɛno nti na wɔnkyerɛ berɛ a aka ma Nyamefrɛ a Nyamefrɛ Wɛmfoɔ no kae wo ho; wɔbɛsan abɔ mmɔden prɛko sɛ wosesa nhyehyɛe no na wosan ba app no mu a.',
     desteklenmiyor: 'Fon yi anaa app yi nni amaneɛbɔ a ɛkɔ so.',

@@ -34,7 +34,7 @@ export const nowBar: Sozluk['nowBar'] = {
   politika: 'Wala girekomenda sa Google ang kanunay nga makita nga mga card; mahimong kuhaon sa inyong telepono ang gipasiugdang countdown.',
   tani: {
     samsungIpucu:
-      'Sa One UI 8, mahimong ihigot sa Samsung ang live nga mga pahibalo sa ubang app sa Now Bar ngadto sa setting nga "Live notifications for all apps" sa Developer options. Mahimo ninyo kining i-on ug susihon pag-usab sa sunod nga countdown. Aron maablihan ang Developer options, i-tap og pito ka beses ang "Build number" sa Settings > About phone > Software information.',
+      'Sa mga Samsung nga telepono, makita lang ang countdown sa Now Bar kon naka-on ang "Live nga mga pahibalo" alang niini nga app. Ablihi ang mga setting sa pahibalo gamit ang buton sa ubos, i-on kini, dayon balik niini nga panid.',
     yedekDurdu:
       'Mao nga dili ipakita ang mga countdown sa mga Salah nga gipahinumdom sa Bantay sa Salah; sulayan kini pag-usab kon usbon ninyo ang setting ug mobalik sa app.',
     desteklenmiyor: 'Kining telepono o bersyon sa app dili mosuporta sa live updates.',

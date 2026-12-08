@@ -35,7 +35,7 @@ export const nowBar: Sozluk['nowBar'] = {
   politika: 'Google доим кўриниб турадиган карточкаларни тавсия этмайди; телефонингиз ажратилган тескари саноқни олиб ташлаши мумкин.',
   tani: {
     samsungIpucu:
-      'One UI 8 да Samsung бошқа иловаларнинг Now Bar панелидаги жонли билдиришномаларини Дастурчи параметрларидаги «Live notifications for all apps» созламасига боғлаши мумкин. Уни ёқиб, кейинги тескари саноқда яна текширишингиз мумкин. Дастурчи параметрларини очиш учун Созламалар > Телефон ҳақида > Дастурий таъминот маълумотлари бўлимида «Йиғма рақами» бандини етти марта босинг.',
+      'Samsung telefonlarida teskari sanoq Now Bar\'da faqat shu ilova uchun "Jonli bildirishnomalar" yoqilgan bo‘lsa chiqadi. Quyidagi tugma bilan bildirishnoma sozlamalarini oching, uni yoqing, so‘ng shu sahifaga qayting.',
     yedekDurdu:
       'Шунинг учун Намоз муҳофизи эслатадиган намозлар учун тескари саноқлар кўрсатилмайди; созламани ўзгартириб иловага қайтганингизда яна бир марта уриниб кўрилади.',
     desteklenmiyor: 'Бу телефон ёки илова версияси жонли янгиланишларни қўллаб-қувватламайди.',

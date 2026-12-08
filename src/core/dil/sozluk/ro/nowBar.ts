@@ -34,7 +34,7 @@ export const nowBar: Sozluk['nowBar'] = {
   politika: 'Google nu recomandă cardurile permanente; telefonul poate retrage numărătoarea evidențiată.',
   tani: {
     samsungIpucu:
-      'În One UI 8, Samsung poate lega notificările live ale altor aplicații din Now Bar de setarea „Notificări live pentru toate aplicațiile” din Opțiuni dezvoltator. O puteți activa și verifica din nou la următoarea numărătoare. Pentru a deschide Opțiuni dezvoltator, atingeți de șapte ori „Număr versiune” în Setări > Despre telefon > Informații software.',
+      'Pe telefoanele Samsung, numărătoarea inversă apare în Now Bar doar dacă „Notificări live” este activat pentru această aplicație. Deschideți setările notificărilor cu butonul de mai jos, activați opțiunea, apoi reveniți la această pagină.',
     yedekDurdu:
       'De aceea, numărătorile pentru rugăciunile despre care vă amintește Gardianul rugăciunii nu sunt afișate; se încearcă încă o dată când schimbați setarea și reveniți în aplicație.',
     desteklenmiyor: 'Acest telefon sau această versiune a aplicației nu acceptă actualizările live.',

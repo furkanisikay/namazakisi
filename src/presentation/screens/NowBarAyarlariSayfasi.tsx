@@ -377,9 +377,24 @@ export const NowBarAyarlariSayfasi: React.FC = () => {
             </Text>
           </View>
           {teshis.samsungIpucu && (
-            <Text className="text-xs mt-3" style={{ color: renkler.metinIkincil }} testID="now-bar-tani-samsung">
-              {samsungCanliBildirimIpucu()}
-            </Text>
+            <>
+              <Text className="text-xs mt-3" style={{ color: renkler.metinIkincil }} testID="now-bar-tani-samsung">
+                {samsungCanliBildirimIpucu()}
+              </Text>
+              <TouchableOpacity
+                className="flex-row items-center justify-center mt-3 py-2.5 rounded-2xl"
+                style={{ backgroundColor: renkler.birincil, minHeight: 44 }}
+                onPress={ayarlariAc}
+                accessibilityRole="button"
+                accessibilityLabel={ms.sistemAyarlari}
+                testID="now-bar-tani-ayar"
+              >
+                <FontAwesome5 name="cog" size={13} color="#FFFFFF" style={{ marginRight: 8 }} />
+                <Text className="text-sm font-semibold" style={{ color: '#FFFFFF' }}>
+                  {ms.sistemAyarlari}
+                </Text>
+              </TouchableOpacity>
+            </>
           )}
           <TouchableOpacity
             className="flex-row items-center justify-center mt-3 py-2.5 rounded-2xl border"
