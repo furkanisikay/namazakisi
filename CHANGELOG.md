@@ -5,6 +5,11 @@ Bu dosyada projenin tüm önemli değişiklikleri belgelenmiştir.
 Format [Keep a Changelog](https://keepachangelog.com/tr/1.0.0/) standardına dayanmaktadır.
 [Semantik Sürümleme](https://semver.org/lang/tr/) kullanılmaktadır.
 
+## [0.77.1] - 2026-12-09
+
+### Düzeltildi
+- [asistan] AppFunctions'ı kararlı 1.0.0 sürümüne taşı (#94) (#429)
+
 ## [0.77.0] - 2026-12-09
 
 ### Eklendi
