@@ -103,7 +103,11 @@ export const KildimDugmesi: React.FC<KildimDugmesiProps> = React.memo(function K
     const halka = React.useRef(new Animated.Value(0)).current;
     /** Basılı tutma tonu (0 → 1, ortadan iki yana) ve kılınmamışken saf + yazı çaprazı. */
     const dolum = React.useRef(new Animated.Value(0)).current;
+    /** İşaret verilince tonun sönüşü (opaklık): parmak hâlâ bassa da beklemez, daralmaz. */
+    const sonum = React.useRef(new Animated.Value(1)).current;
     const uzunBasildi = React.useRef(false);
+    /** Ton rengi basışın başındaki duruma göre: işaret ortasında zemin değişince renk sıçramasın. */
+    const basistaKilindi = React.useRef(kilindi);
     const onceki = React.useRef({ kilindi, kimlik, cemaatle });
     // "Kılındı" ya da "Kılındı. Allah kabul etsin" — durum önce, dua sonra.
     const kilindiDuyurusu =
@@ -161,30 +165,37 @@ export const KildimDugmesi: React.FC<KildimDugmesiProps> = React.memo(function K
     const cemaatAcik = !!onCemaatle && !devreDisi;
     const basmaBasladi = React.useCallback(() => {
         uzunBasildi.current = false;
+        basistaKilindi.current = kilindi;
         if (!cemaatAcik || azalt) return;
         dolum.setValue(0);
+        sonum.setValue(1);
         Animated.timing(dolum, {
             toValue: 1,
             duration: CEMAAT_BASMA_MS,
             easing: Easing.linear,
             useNativeDriver: true,
         }).start();
-    }, [cemaatAcik, azalt, dolum]);
+    }, [cemaatAcik, azalt, kilindi, dolum, sonum]);
     const basmaBitti = React.useCallback(() => {
-        if (uzunBasildi.current) {
-            // İşaret verildi: ton yeni zeminin altında yumuşakça söner.
-            Animated.timing(dolum, { toValue: 0, duration: SURE.halka, delay: SURE.buzulme, useNativeDriver: true }).start();
-            return;
-        }
+        if (uzunBasildi.current) return;
         Animated.timing(dolum, { toValue: 0, duration: GERI_CEKILME_MS, easing: EGRI.giris, useNativeDriver: true }).start();
     }, [dolum]);
     const uzunBasis = React.useCallback(() => {
         if (!onCemaatle) return;
         uzunBasildi.current = true;
-        dolum.setValue(1);
         void HaptikServisi.ortaTitresim();
         onCemaatle();
-    }, [onCemaatle, dolum]);
+        if (azalt) return;
+        dolum.setValue(1);
+        // İşaret verildi: ton yeni zeminin altında yerinde söner (parmak kalkmasını beklemez).
+        Animated.timing(sonum, { toValue: 0, duration: SURE.halka, delay: SURE.buzulme, useNativeDriver: true }).start(
+            ({ finished }) => {
+                if (!finished) return;
+                dolum.setValue(0);
+                sonum.setValue(1);
+            },
+        );
+    }, [onCemaatle, azalt, dolum, sonum]);
     const eylem = React.useCallback(
         (e: AccessibilityActionEvent) => {
             if (e.nativeEvent.actionName === CEMAAT_EYLEMI) onCemaatle?.();
@@ -236,18 +247,18 @@ export const KildimDugmesi: React.FC<KildimDugmesiProps> = React.memo(function K
             />
             {/* Basılı tutma tonu: ortadan iki yana yayılır; hap köşelerinde kırpılır. */}
             {cemaatAcik ? (
-                <View pointerEvents="none" style={[StyleSheet.absoluteFill, styles.hap, styles.kirp]}>
+                <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, styles.hap, styles.kirp, { opacity: sonum }]}>
                     <Animated.View
                         style={[
                             StyleSheet.absoluteFill,
                             {
-                                backgroundColor: kilindi ? renkler.metin : renkler.birincilKoyu,
-                                opacity: kilindi ? 0.16 : 1,
+                                backgroundColor: basistaKilindi.current ? renkler.metin : renkler.birincilKoyu,
+                                opacity: basistaKilindi.current ? 0.16 : 1,
                                 transform: [{ scaleX: dolum }],
                             },
                         ]}
                     />
-                </View>
+                </Animated.View>
             ) : null}
 
             {/* Kılınmamış içerik: yukarı kayarak söner. */}
