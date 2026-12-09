@@ -176,18 +176,15 @@ export const KildimDugmesi: React.FC<KildimDugmesiProps> = React.memo(function K
             useNativeDriver: true,
         }).start();
     }, [cemaatAcik, azalt, kilindi, dolum, sonum]);
-    const basmaBitti = React.useCallback(() => {
-        if (uzunBasildi.current) return;
-        Animated.timing(dolum, { toValue: 0, duration: GERI_CEKILME_MS, easing: EGRI.giris, useNativeDriver: true }).start();
-    }, [dolum]);
-    const uzunBasis = React.useCallback(() => {
-        if (!onCemaatle) return;
-        uzunBasildi.current = true;
-        void HaptikServisi.ortaTitresim();
-        onCemaatle();
-        if (azalt) return;
-        dolum.setValue(1);
-        // İşaret verildi: ton yeni zeminin altında yerinde söner (parmak kalkmasını beklemez).
+    // Ton, işaret kayda geçip düğme dönüşene kadar durur (yoksa kayıt gecikince eski yazı geri
+    // görünür); dönüşüm başlayınca yerinde söner. Kayıt hiç değişmezse (kerahat onayı) yedek süre.
+    const tonBekliyor = React.useRef(false);
+    const yedekZaman = React.useRef<ReturnType<typeof setTimeout> | null>(null);
+    const tonuSondur = React.useCallback(() => {
+        if (yedekZaman.current) clearTimeout(yedekZaman.current);
+        yedekZaman.current = null;
+        if (!tonBekliyor.current) return;
+        tonBekliyor.current = false;
         Animated.timing(sonum, { toValue: 0, duration: SURE.halka, delay: SURE.buzulme, useNativeDriver: true }).start(
             ({ finished }) => {
                 if (!finished) return;
@@ -195,7 +192,27 @@ export const KildimDugmesi: React.FC<KildimDugmesiProps> = React.memo(function K
                 sonum.setValue(1);
             },
         );
-    }, [onCemaatle, azalt, dolum, sonum]);
+    }, [dolum, sonum]);
+    React.useEffect(() => {
+        tonuSondur();
+    }, [kilindi, cemaatle, tonuSondur]);
+    React.useEffect(() => () => { if (yedekZaman.current) clearTimeout(yedekZaman.current); }, []);
+    const basmaBitti = React.useCallback(() => {
+        if (uzunBasildi.current) {
+            if (tonBekliyor.current && !yedekZaman.current) yedekZaman.current = setTimeout(tonuSondur, 1500);
+            return;
+        }
+        Animated.timing(dolum, { toValue: 0, duration: GERI_CEKILME_MS, easing: EGRI.giris, useNativeDriver: true }).start();
+    }, [dolum, tonuSondur]);
+    const uzunBasis = React.useCallback(() => {
+        if (!onCemaatle) return;
+        uzunBasildi.current = true;
+        void HaptikServisi.ortaTitresim();
+        onCemaatle();
+        if (azalt) return;
+        dolum.setValue(1);
+        tonBekliyor.current = true;
+    }, [onCemaatle, azalt, dolum]);
     const eylem = React.useCallback(
         (e: AccessibilityActionEvent) => {
             if (e.nativeEvent.actionName === CEMAAT_EYLEMI) onCemaatle?.();

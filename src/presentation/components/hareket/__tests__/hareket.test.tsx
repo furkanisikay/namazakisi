@@ -138,6 +138,19 @@ describe('KildimDugmesi — cemaatle kıldım (basılı tutma)', () => {
         expect(ikonlar.map((i) => i.props.name)).not.toContain('check-circle');
     });
 
+    it('NÖBETÇİ: ton, kayıt düğmeye yansıyana kadar söndürülmez (eski yazı geri görünmesin)', () => {
+        const zaman = jest.spyOn(Animated, 'timing');
+        const { getByLabelText, rerender } = render(<KildimDugmesi kilindi={false} onKildim={jest.fn()} onCemaatle={jest.fn()} kimlik="a" />);
+        const dugme = getByLabelText('Kılındı olarak işaretle');
+        fireEvent(dugme, 'pressIn');
+        fireEvent(dugme, 'longPress');
+        fireEvent(dugme, 'pressOut');
+        const sonmeSayisi = () => zaman.mock.calls.filter(([, c]) => (c as { toValue: number }).toValue === 0).length;
+        expect(sonmeSayisi()).toBe(0);
+        rerender(<KildimDugmesi kilindi cemaatle onKildim={jest.fn()} onCemaatle={jest.fn()} kimlik="a" />);
+        expect(sonmeSayisi()).toBe(1);
+    });
+
     it('onCemaatle verilmezse basılı tutmanın anlamı ve ekran okuyucu eylemi yok', () => {
         const { getByLabelText } = render(<KildimDugmesi kilindi={false} onKildim={jest.fn()} />);
         const dugme = getByLabelText('Kılındı olarak işaretle');
