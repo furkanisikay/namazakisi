@@ -5,6 +5,11 @@ Bu dosyada projenin tüm önemli değişiklikleri belgelenmiştir.
 Format [Keep a Changelog](https://keepachangelog.com/tr/1.0.0/) standardına dayanmaktadır.
 [Semantik Sürümleme](https://semver.org/lang/tr/) kullanılmaktadır.
 
+## [0.77.0] - 2026-12-09
+
+### Eklendi
+- [namaz] cemaatle kıldım — Kıldım'a basılı tutma (#432)
+
 ## [0.76.0] - 2026-12-09
 
 ### Eklendi
