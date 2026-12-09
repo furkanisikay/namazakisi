@@ -31,6 +31,9 @@ export const vakit: Sozluk['vakit'] = {
   eylem: { kildim: 'Jag har bett', kilindi: 'Förrättad' },
   kerahatVakti: 'Makruh-tid',
   isaretle: 'Markera som förrättad',
+  cemaatleKildim: 'Bad i församling',
+  cemaatleKilindi: 'Förrättad i församling',
+  tekBasinaKildim: 'Bad ensam',
   geriAlEtiketi: '{durum}, tryck för att ångra',
   geriAlindi: 'Markering borttagen',
 };

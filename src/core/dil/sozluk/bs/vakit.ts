@@ -20,6 +20,9 @@ export const vakit: Sozluk['vakit'] = {
   eylem: { kildim: 'Klanjano', kilindi: 'Klanjano' },
   kerahatVakti: 'Mekruh vrijeme',
   isaretle: 'Označi kao klanjano',
+  cemaatleKildim: 'Klanjao/la u džematu',
+  cemaatleKilindi: 'Klanjano u džematu',
+  tekBasinaKildim: 'Klanjao/la sam sam/a',
   geriAlEtiketi: '{durum}, dodirnite za poništavanje',
   geriAlindi: 'Oznaka uklonjena',
 };

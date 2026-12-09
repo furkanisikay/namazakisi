@@ -21,6 +21,9 @@ export const vakit = {
   eylem: { kildim: 'Kıldım', kilindi: 'Kılındı' },
   kerahatVakti: 'Kerahat vakti',
   isaretle: 'Kılındı olarak işaretle',
+  cemaatleKildim: 'Cemaatle kıldım',
+  cemaatleKilindi: 'Cemaatle kılındı',
+  tekBasinaKildim: 'Tek başına kıldım',
   geriAlEtiketi: '{durum}, geri almak için dokunun',
   geriAlindi: 'İşaret kaldırıldı',
 } as const;

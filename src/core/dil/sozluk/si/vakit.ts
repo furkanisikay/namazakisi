@@ -31,6 +31,9 @@ export const vakit: Sozluk['vakit'] = {
   eylem: { kildim: 'ඉටු කළෙමි', kilindi: 'ඉටු කළා' },
   kerahatVakti: 'තහනම් වේලාව',
   isaretle: 'ඉටු කළ බව සලකුණු කරන්න',
+  cemaatleKildim: 'ජමාඅත් ලෙස ඉටු කළෙමි',
+  cemaatleKilindi: 'ජමාඅත් ලෙස ඉටු කළා',
+  tekBasinaKildim: 'තනිව ඉටු කළෙමි',
   geriAlEtiketi: '{durum}, අහෝසි කිරීමට තට්ටු කරන්න',
   geriAlindi: 'සලකුණ ඉවත් කළා',
 };

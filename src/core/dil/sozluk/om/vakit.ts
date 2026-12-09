@@ -20,6 +20,9 @@ export const vakit: Sozluk['vakit'] = {
   eylem: { kildim: 'Ani salaateera', kilindi: 'Salaatameera' },
   kerahatVakti: 'Yeroo jibbamaa',
   isaretle: 'Akka salaatameetti mallatteessaa',
+  cemaatleKildim: 'Jamaa’aan salaateera',
+  cemaatleKilindi: 'Jamaa’aan salaatameera',
+  tekBasinaKildim: 'Kophaa koo salaateera',
   geriAlEtiketi: '{durum}, deebisuuf tuqaa',
   geriAlindi: 'Mallattoon haqameera',
 };

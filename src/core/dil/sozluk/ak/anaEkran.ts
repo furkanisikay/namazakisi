@@ -25,6 +25,8 @@ export const anaEkran: Sozluk['anaEkran'] = {
     kalanSure: 'Berɛ a aka',
     puan: cogul({ one: '+{n} akontaa', other: '+{n} akontaa' }),
     seriniziKoruyun: 'Bɔ wo toatoaso ho ban',
+    cemaatIpucu: 'Mia so: asafo mu {puan}',
+    camideIpucu: 'Wowɔ mosque. Sɛ wo ne asafo no bɔɔ mpae a, mia so',
     girmesineKalan: 'Kosi sɛ Nyamefrɛ yi bɛhyɛ ase',
     cikmasinaKalan: 'Kosi sɛ Nyamefrɛ yi bɛba awieɛ',
     gpsAktif: 'GPS abue',

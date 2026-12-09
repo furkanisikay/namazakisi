@@ -74,7 +74,8 @@ export const VakitAkisi = React.memo<VakitAkisiProps>(({
     nafileSatirlari
 }) => {
     const renkler = useRenkler();
-    const m = useMetin().anaEkran.akis;
+    const metinler = useMetin();
+    const m = metinler.anaEkran.akis;
     // Yerel tarih (UTC degil) — `new Date('YYYY-MM-DD')` kullanma (AGENTS.md).
     const gunTarihi = React.useMemo(() => ISOTarihiDateNesnesiNeCevir(gunTarihiIso), [gunTarihiIso]);
 
@@ -145,8 +146,10 @@ export const VakitAkisi = React.memo<VakitAkisiProps>(({
                     // olmayan vakit (ör. öğle sürerken sabah). → "Kılınmadı".
                     const vaktiCikti = !aktifMi && gecmisMi;
                     const durum = namazDurumuSec(tamamlandi, !pasifMi, vaktiCikti);
-                    const durumMetni = NAMAZ_DURUMLARI[durum].etiket;
-                    const durumEtiketi = NAMAZ_DURUMLARI_KUCUK[durum];
+                    // Cemaatle kılınan satır durumunu öyle söyler (simge saf olur).
+                    const cemaatli = tamamlandi && namaz.cemaatle === true;
+                    const durumMetni = cemaatli ? metinler.vakit.cemaatleKilindi : NAMAZ_DURUMLARI[durum].etiket;
+                    const durumEtiketi = cemaatli ? metinler.vakit.cemaatleKilindi : NAMAZ_DURUMLARI_KUCUK[durum];
 
                     return (
                         <React.Fragment key={namaz.namazAdi}>
@@ -195,7 +198,7 @@ export const VakitAkisi = React.memo<VakitAkisiProps>(({
                                                     ? { backgroundColor: renkler.birincil }
                                                     : { backgroundColor: renkler.kartArkaplan, borderWidth: 2, borderColor: renkler.sinir }}>
                                             {tamamlandi ? (
-                                                <FontAwesome5 name="check" size={13} color="#fff" />
+                                                <FontAwesome5 name={cemaatli ? 'users' : 'check'} size={cemaatli ? 11 : 13} color="#fff" />
                                             ) : aktifVeAcik ? (
                                                 <FontAwesome5 name="hourglass-half" size={13} color="#fff" />
                                             ) : (

@@ -20,6 +20,9 @@ export const vakit: Sozluk['vakit'] = {
   eylem: { kildim: 'Tôi đã hành lễ', kilindi: 'Đã hành lễ' },
   kerahatVakti: 'Thời điểm cấm',
   isaretle: 'Đánh dấu đã hành lễ',
+  cemaatleKildim: 'Tôi đã hành lễ tập thể',
+  cemaatleKilindi: 'Đã hành lễ tập thể',
+  tekBasinaKildim: 'Tôi đã hành lễ một mình',
   geriAlEtiketi: '{durum}, chạm để hoàn tác',
   geriAlindi: 'Đã bỏ đánh dấu',
 };

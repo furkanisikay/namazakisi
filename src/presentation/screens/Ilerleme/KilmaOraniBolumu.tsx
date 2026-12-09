@@ -244,6 +244,22 @@ const AylikIcerik: React.FC<{ istatistik: AylikIstatistik; renkler: Renkler; m: 
         <OzetKutusu renkler={renkler} ikon="mosque" renk={renkler.durum.bilgi} deger={String(istatistik.tamamlananNamaz)} etiket={m.kilinan} />
         <OzetKutusu renkler={renkler} ikon="chart-line" renk={renkler.durum.uyari} deger={bicim(m.yuzde, { n: istatistik.tamamlanmaYuzdesi })} etiket={m.oran} />
       </View>
+      {/* Cemaatle kılınan vakit: yalnız varsa (kılınanların alt kümesi, ayrı kutu değil). */}
+      {istatistik.cemaatleNamaz ? (
+        <View
+          testID="aylik-cemaatle"
+          accessible
+          accessibilityLabel={`${m.cemaatle}: ${istatistik.cemaatleNamaz}`}
+          style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, marginTop: 12 }}
+        >
+          <View style={{ width: 28, height: 28, borderRadius: 14, alignItems: 'center', justifyContent: 'center', backgroundColor: renkler.birincil + '20' }}>
+            <FontAwesome5 name="users" size={12} color={renkler.birincil} solid />
+          </View>
+          <Text style={{ fontSize: 14, color: renkler.metinIkincil }}>
+            {m.cemaatle} <Text style={{ fontWeight: '700', color: renkler.metin }}>{istatistik.cemaatleNamaz}</Text>
+          </Text>
+        </View>
+      ) : null}
     </Kart>
 
     <Kart renkler={renkler}>

@@ -23,6 +23,9 @@ export const vakit: Sozluk['vakit'] = {
   eylem: { kildim: 'M-am rugat', kilindi: 'Efectuată' },
   kerahatVakti: 'Timp makruh',
   isaretle: 'Marcați ca efectuată',
+  cemaatleKildim: 'M-am rugat în congregație',
+  cemaatleKilindi: 'Efectuată în congregație',
+  tekBasinaKildim: 'M-am rugat singur',
   geriAlEtiketi: '{durum}, atingeți pentru a anula',
   geriAlindi: 'Marcaj eliminat',
 };

@@ -43,6 +43,14 @@ export const NAMAZ_ISIMLERI = [
   NamazAdi.Yatsi,
 ] as const;
 
+/**
+ * Cemaatle kılınma işareti gün kaydında vaktin yanında DÜZ anahtardır (`"Yatsı#cemaat": true`).
+ * İç içe nesne olsaydı yedek birleştirmenin `Boolean(a) || Boolean(b)` birliği onu ezerdi; düz
+ * anahtar aynı birlikten geçer, eski sürümler `NAMAZ_ISIMLERI` süzgeciyle yok sayar.
+ * Anlamı yalnız vakit kılınmışken vardır (okuyan `kayit[ad] && kayit[ek]` bakar).
+ */
+export const cemaatAnahtari = (namazAdi: string): string => `${namazAdi}#cemaat`;
+
 // Uygulama meta verileri
 export const UYGULAMA = {
   ADI: 'Namaz Akışı', // dil-haric: marka adı (her dilde aynı)
@@ -287,6 +295,8 @@ export const DEPOLAMA_ANAHTARLARI = {
   // iPhone "Namazda sessiz" kurulum rehberinde tamamlandı işaretli adımlar. Yalnız ekran
   // kolaylığıdır (Odak'ın gerçek durumu okunamaz); cihaza özgü → yedeklemeye GİRMEZ.
   IOS_SESSIZ_KURULUM: '@namaz_akisi/ios_sessiz_kurulum',
+  // "Basılı tutun: cemaatle" ipucu ilk cemaat işaretinden sonra kaybolur; ekran kolaylığı → yedeklenmez.
+  CEMAAT_IPUCU_KULLANILDI: '@namaz_akisi/cemaat_ipucu_kullanildi',
   // Tablet ev ekranı modu — cihaza özgü (o tablet mutfakta duruyor), YEDEKLENMEZ.
   EV_EKRANI_AYARI: '@namaz_akisi/ev_ekrani_ayari',
   // "Hatırlatmaları bu cihazda kur" (tek beyin): ana telefon mu, ikinci cihaz mı.

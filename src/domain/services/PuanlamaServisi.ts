@@ -19,12 +19,15 @@ export interface PuanKayitGirdisi {
   tarih: string;
   namazAdi: NamazAdi;
   tamamlandi: boolean;
+  cemaatle?: boolean;
 }
 
 /** Kayitlardan turetilen puanlama sonucu. */
 export interface TurevPuanlama {
   toplamKilinanNamaz: number;
   mukemmelGunSayisi: number;
+  /** Cemaatle kılınan vakit (kılınanların alt kümesi). */
+  cemaatleKilinanNamaz: number;
   tabanPuan: number;
 }
 
@@ -39,11 +42,13 @@ export const puanlamayiYenidenDegerlendir = (
   tamGunEsigi: number
 ): TurevPuanlama => {
   let toplamKilinanNamaz = 0;
+  let cemaatleKilinanNamaz = 0;
   const gunlukKilinan = new Map<string, number>();
 
   for (const kayit of kayitlar) {
     if (!kayit.tamamlandi) continue;
     toplamKilinanNamaz += 1;
+    if (kayit.cemaatle) cemaatleKilinanNamaz += 1;
     gunlukKilinan.set(kayit.tarih, (gunlukKilinan.get(kayit.tarih) || 0) + 1);
   }
 
@@ -55,6 +60,9 @@ export const puanlamayiYenidenDegerlendir = (
   return {
     toplamKilinanNamaz,
     mukemmelGunSayisi,
-    tabanPuan: toplamKilinanNamaz * PUAN_DEGERLERI.namaz_kilindi,
+    cemaatleKilinanNamaz,
+    tabanPuan:
+      toplamKilinanNamaz * PUAN_DEGERLERI.namaz_kilindi +
+      cemaatleKilinanNamaz * PUAN_DEGERLERI.cemaatle_kilindi,
   };
 };

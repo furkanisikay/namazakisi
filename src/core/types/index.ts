@@ -22,6 +22,8 @@ export interface Namaz {
   id?: string;
   namazAdi: NamazAdi;
   tamamlandi: boolean;
+  /** Cemaatle kılındı (yalnız kılınmışken; yoksa tek başına). */
+  cemaatle?: boolean;
   tarih: string; // ISO format: yyyy-MM-dd
 }
 
@@ -69,6 +71,8 @@ export interface AylikIstatistik extends IstatistikOzeti {
   ayAdi: string;
   aktifGunSayisi: number;
   namazBazindaYuzdeler: Record<NamazAdi, number>;
+  /** Ayda cemaatle kılınan vakit sayısı. */
+  cemaatleNamaz?: number;
 }
 
 /**

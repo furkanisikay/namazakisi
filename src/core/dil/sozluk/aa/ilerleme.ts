@@ -21,6 +21,7 @@ export const ilerleme: Sozluk['ilerleme'] = {
     hedefeUlasan: 'Hadafal yeggeeye ayro',
     ayYil: '{ay} {yil}',
     namazKilinanGun: 'Salat abime ayro',
+    cemaatle: 'Jamaatal',
     vakitVakit: 'Salat elle',
     yuzdeErisim: '{ad}: {n} boolok',
   },

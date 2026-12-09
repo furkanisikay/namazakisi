@@ -29,6 +29,9 @@ export const vakit: Sozluk['vakit'] = {
   eylem: { kildim: 'ನಮಾಝ್ ಮಾಡಿದೆ', kilindi: 'ನಿರ್ವಹಿಸಲಾಗಿದೆ' },
   kerahatVakti: 'ಮಕ್ರೂಹ್ ಸಮಯ',
   isaretle: 'ನಿರ್ವಹಿಸಲಾಗಿದೆ ಎಂದು ಗುರುತಿಸಿ',
+  cemaatleKildim: 'ಜಮಾಅತ್‌ನೊಂದಿಗೆ ನಮಾಝ್ ಮಾಡಿದೆ',
+  cemaatleKilindi: 'ಜಮಾಅತ್‌ನೊಂದಿಗೆ ನಿರ್ವಹಿಸಲಾಗಿದೆ',
+  tekBasinaKildim: 'ಒಬ್ಬನೇ ನಮಾಝ್ ಮಾಡಿದೆ',
   geriAlEtiketi: '{durum}, ರದ್ದುಗೊಳಿಸಲು ಟ್ಯಾಪ್ ಮಾಡಿ',
   geriAlindi: 'ಗುರುತು ತೆಗೆದುಹಾಕಲಾಗಿದೆ',
 };

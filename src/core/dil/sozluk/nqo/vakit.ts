@@ -17,6 +17,9 @@ export const vakit: Sozluk['vakit'] = {
   eylem: { kildim: 'ߒ ߓߘߊ߫ ߛߊߟߌ ߞߍ߫', kilindi: 'ߛߊߟߌ ߞߍߣߍ߲' },
   kerahatVakti: 'ߡߊߞߎߙߎ ߥߊ߯ߕߌ߫',
   isaretle: 'ߊ߬ ߛߓߍ߫ ߞߏ߫ ߊ߬ ߞߍߣߍ߲',
+  cemaatleKildim: 'ߒ ߓߘߊ߫ ߛߊߟߌ ߞߍ߫ ߖߡߊ ߘߐ߫',
+  cemaatleKilindi: 'ߛߊߟߌ ߞߍߣߍ߲߫ ߖߡߊ ߘߐ߫',
+  tekBasinaKildim: 'ߒ ߓߘߊ߫ ߛߊߟߌ ߞߍ߫ ߒ ߠߋ߬ ߞߐ߫',
   geriAlEtiketi: '{durum}߸ ߊߟߎ߫ ߦߋ߫ ߊ߬ ߘߌߜߌ ߞߊ߬ ߊ߬ ߟߊߛߋߜߌ߲',
   geriAlindi: 'ߕߊ߯ߡߊߛߌߦߍ߲ ߓߘߊ߫ ߛߋ߲߬ߓߐ߫',
 };

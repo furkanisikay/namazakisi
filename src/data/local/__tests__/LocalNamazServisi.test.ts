@@ -488,3 +488,41 @@ describe('LocalNamazServisi — migrasyon eşzamanlılık kilidi', () => {
     expect(sonuc).toContainEqual({ tarih: '2026-03-22', namazAdi: NamazAdi.Ikindi, tamamlandi: true });
   });
 });
+
+describe('LocalNamazServisi — cemaatle kılındı', () => {
+  beforeEach(async () => {
+    await AsyncStorage.clear();
+  });
+
+  const gunHam = async (tarih: string) =>
+    JSON.parse((await AsyncStorage.getItem(`${DEPOLAMA_ANAHTARLARI.NAMAZ_GUN_ONEK}${tarih}`)) ?? '{}');
+
+  it('cemaat aynı gün kaydında düz anahtar olur ve okunurken namaza geçer', async () => {
+    await localNamazDurumunuGuncelle('2026-06-08', NamazAdi.Yatsi, true, true);
+    expect(await gunHam('2026-06-08')).toEqual({ [NamazAdi.Yatsi]: true, [`${NamazAdi.Yatsi}#cemaat`]: true });
+    const yatsi = (await localNamazlariGetir('2026-06-08')).veri!.namazlar.find((n) => n.namazAdi === NamazAdi.Yatsi);
+    expect(yatsi).toMatchObject({ tamamlandi: true, cemaatle: true });
+    const sabah = (await localNamazlariGetir('2026-06-08')).veri!.namazlar.find((n) => n.namazAdi === NamazAdi.Sabah);
+    expect(sabah).not.toHaveProperty('cemaatle');
+  });
+
+  it('cemaatle verilmezse işaret korunur; kılınmadı yazılınca false olur (eşitlemede silinmez, ezilir)', async () => {
+    await localNamazDurumunuGuncelle('2026-06-08', NamazAdi.Ogle, true, true);
+    await localNamazDurumunuGuncelle('2026-06-08', NamazAdi.Ogle, true);
+    expect((await gunHam('2026-06-08'))[`${NamazAdi.Ogle}#cemaat`]).toBe(true);
+    await localNamazDurumunuGuncelle('2026-06-08', NamazAdi.Ogle, false);
+    expect(await gunHam('2026-06-08')).toEqual({ [NamazAdi.Ogle]: false, [`${NamazAdi.Ogle}#cemaat`]: false });
+  });
+
+  it('puan için eşitleme listesi cemaatli kılınanı işaretler', async () => {
+    await localNamazDurumunuGuncelle('2026-06-08', NamazAdi.Aksam, true, true);
+    await localNamazDurumunuGuncelle('2026-06-08', NamazAdi.Sabah, true);
+    const liste = await localVerileriSenkronizasyonIcinAl();
+    expect(liste).toEqual(
+      expect.arrayContaining([
+        { tarih: '2026-06-08', namazAdi: NamazAdi.Aksam, tamamlandi: true, cemaatle: true },
+        { tarih: '2026-06-08', namazAdi: NamazAdi.Sabah, tamamlandi: true },
+      ]),
+    );
+  });
+});

@@ -23,6 +23,7 @@ import {
   NAMAZ_ISIMLERI,
   NamazAdi,
   DEPOLAMA_ANAHTARLARI,
+  cemaatAnahtari,
 } from '../../core/constants/UygulamaSabitleri';
 import { gunEkle } from '../../core/utils/TarihYardimcisi';
 import { Logger } from '../../core/utils/Logger';
@@ -129,6 +130,8 @@ const gunlukNamazlariOlustur = (tarih: string, gun: GunVerisi): GunlukNamazlar =
   namazlar: NAMAZ_ISIMLERI.map((namazAdi) => ({
     namazAdi,
     tamamlandi: gun[namazAdi] || false,
+    // Alan yalnız cemaatliyken eklenir: tek başına kayıt eskisiyle birebir aynı nesnedir.
+    ...(gun[namazAdi] === true && gun[cemaatAnahtari(namazAdi)] === true ? { cemaatle: true } : {}),
     tarih,
   })) as Namaz[],
 });
@@ -170,19 +173,28 @@ export const localNamazlariGetir = async (
 };
 
 /**
- * Namaz durumunu gunceller (yalniz o gunun anahtarini, atomik)
+ * Namaz durumunu gunceller (yalniz o gunun anahtarini, atomik).
+ * `cemaatle` verilmezse cemaat isareti korunur; kilinmadi yazilinca her zaman duser
+ * (silinmez, `false` yazilir: esitleme birligi geri almayi da tasisin diye namazla ayni).
  */
 export const localNamazDurumunuGuncelle = async (
   tarih: string,
   namazAdi: NamazAdi,
-  tamamlandi: boolean
+  tamamlandi: boolean,
+  cemaatle?: boolean
 ): Promise<ApiYanit<void>> => {
   try {
     await migrasyonyiGarantile();
-    await Depolama.guncelle<GunVerisi>(gunAnahtari(tarih), (mevcut) => ({
-      ...(mevcut ?? {}),
-      [namazAdi]: tamamlandi,
-    }));
+    await Depolama.guncelle<GunVerisi>(gunAnahtari(tarih), (mevcut) => {
+      const yeni: GunVerisi = { ...(mevcut ?? {}), [namazAdi]: tamamlandi };
+      const ek = cemaatAnahtari(namazAdi);
+      if (!tamamlandi) {
+        if (yeni[ek]) yeni[ek] = false;
+      } else if (cemaatle !== undefined) {
+        yeni[ek] = cemaatle;
+      }
+      return yeni;
+    });
     kayitDegistiBildir();
     return { basarili: true };
   } catch (error) {
@@ -286,21 +298,25 @@ export const localIlkKayitTarihi = async (): Promise<string | null> => {
  * (Puan reconcile bunu kullanir — davranis korunur: yalniz gercek NAMAZ_ISIMLERI dahil.)
  */
 export const localVerileriSenkronizasyonIcinAl = async (): Promise<
-  { tarih: string; namazAdi: NamazAdi; tamamlandi: boolean }[]
+  { tarih: string; namazAdi: NamazAdi; tamamlandi: boolean; cemaatle?: boolean }[]
 > => {
   await migrasyonyiGarantile();
   const anahtarlar = await Depolama.onEkiOlanAnahtarlar(
     DEPOLAMA_ANAHTARLARI.NAMAZ_GUN_ONEK
   );
   const ciftler = await Depolama.cogunuOku(anahtarlar);
-  const sonuc: { tarih: string; namazAdi: NamazAdi; tamamlandi: boolean }[] = [];
+  const sonuc: { tarih: string; namazAdi: NamazAdi; tamamlandi: boolean; cemaatle?: boolean }[] = [];
 
   for (const [anahtar, ham] of ciftler) {
     const gun = hamGunVerisiniCoz(ham);
     const tarih = anahtardanTarih(anahtar);
     Object.entries(gun).forEach(([namazAdi, tamamlandi]) => {
       if ((NAMAZ_ISIMLERI as readonly string[]).includes(namazAdi)) {
-        sonuc.push({ tarih, namazAdi: namazAdi as NamazAdi, tamamlandi });
+        sonuc.push(
+          tamamlandi === true && gun[cemaatAnahtari(namazAdi)] === true
+            ? { tarih, namazAdi: namazAdi as NamazAdi, tamamlandi, cemaatle: true }
+            : { tarih, namazAdi: namazAdi as NamazAdi, tamamlandi }
+        );
       }
     });
   }

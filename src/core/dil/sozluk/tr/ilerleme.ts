@@ -22,6 +22,7 @@ export const ilerleme = {
     hedefeUlasan: 'Hedefe ulaşan gün',
     ayYil: '{ay} {yil}',
     namazKilinanGun: 'Namaz kılınan gün',
+    cemaatle: 'Cemaatle',
     vakitVakit: 'Vakit vakit',
     yuzdeErisim: '{ad}: yüzde {n}',
   },

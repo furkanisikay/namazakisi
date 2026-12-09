@@ -25,6 +25,8 @@ export const anaEkran: Sozluk['anaEkran'] = {
     kalanSure: 'დარჩენილი დრო',
     puan: cogul({ one: '+{n} ქულა', other: '+{n} ქულა' }),
     seriniziKoruyun: 'შეინარჩუნეთ სერია',
+    cemaatIpucu: 'ხანგრძლივად დააჭირეთ: ჯამაათით {puan}',
+    camideIpucu: 'მეჩეთში ხართ. თუ ჯამაათით ილოცეთ, ხანგრძლივად დააჭირეთ',
     girmesineKalan: 'ამ ლოცვის დადგომამდე',
     cikmasinaKalan: 'ამ ლოცვის დასრულებამდე',
     gpsAktif: 'GPS ჩართულია',

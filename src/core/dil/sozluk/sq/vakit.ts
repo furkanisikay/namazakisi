@@ -21,6 +21,9 @@ export const vakit: Sozluk['vakit'] = {
   eylem: { kildim: 'E fala', kilindi: 'U fal' },
   kerahatVakti: 'Koha mekruh',
   isaretle: 'Shënojeni si të falur',
+  cemaatleKildim: 'E fala me xhemat',
+  cemaatleKilindi: 'U fal me xhemat',
+  tekBasinaKildim: 'E fala vetëm',
   geriAlEtiketi: '{durum}, prekni për ta zhbërë',
   geriAlindi: 'Shënimi u hoq',
 };

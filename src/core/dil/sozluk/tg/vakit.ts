@@ -28,6 +28,9 @@ export const vakit: Sozluk['vakit'] = {
   eylem: { kildim: 'Хондам', kilindi: 'Хонда шуд' },
   kerahatVakti: 'Вақти макрӯҳ',
   isaretle: 'Ҳамчун хондашуда қайд кардан',
+  cemaatleKildim: 'Бо ҷамоат хондам',
+  cemaatleKilindi: 'Бо ҷамоат хонда шуд',
+  tekBasinaKildim: 'Танҳо хондам',
   geriAlEtiketi: '{durum}, барои бекор кардан пахш кунед',
   geriAlindi: 'Қайд бекор шуд',
 };

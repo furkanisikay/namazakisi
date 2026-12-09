@@ -169,7 +169,7 @@ describe('namazSlice', () => {
       // Diger namazlar etkilenmedi
       const sabah = s.gunlukNamazlar!.namazlar.find((n) => n.namazAdi === NamazAdi.Sabah);
       expect(sabah!.tamamlandi).toBe(false);
-      expect(mockLocalNamazDurumunuGuncelle).toHaveBeenCalledWith('2026-03-15', NamazAdi.Ogle, true);
+      expect(mockLocalNamazDurumunuGuncelle).toHaveBeenCalledWith('2026-03-15', NamazAdi.Ogle, true, undefined);
     });
 
     test('payload tarihi yuklu gunden FARKLIYSA state degismez (guard dali)', async () => {
@@ -188,6 +188,25 @@ describe('namazSlice', () => {
       // Yuklu gun (2026-03-15) hic dokunulmamali — tum namazlar hala false
       const s = store.getState().namaz;
       expect(s.gunlukNamazlar!.namazlar.every((n) => !n.tamamlandi)).toBe(true);
+    });
+
+    test('cemaatle isaretlenir, cemaatle=false ve geri alma isareti dusurur', async () => {
+      mockLocalNamazlariGetir.mockResolvedValueOnce({ basarili: true, veri: gunOlustur('2026-03-15') });
+      await store.dispatch(namazlariYukle({ tarih: '2026-03-15' }));
+      mockLocalNamazDurumunuGuncelle.mockResolvedValue({ basarili: true });
+      const ogle = () => store.getState().namaz.gunlukNamazlar!.namazlar.find((n) => n.namazAdi === NamazAdi.Ogle)!;
+
+      await store.dispatch(namazDurumunuDegistir({ tarih: '2026-03-15', namazAdi: NamazAdi.Ogle, tamamlandi: true, cemaatle: true }));
+      expect(ogle()).toMatchObject({ tamamlandi: true, cemaatle: true });
+      expect(mockLocalNamazDurumunuGuncelle).toHaveBeenLastCalledWith('2026-03-15', NamazAdi.Ogle, true, true);
+
+      await store.dispatch(namazDurumunuDegistir({ tarih: '2026-03-15', namazAdi: NamazAdi.Ogle, tamamlandi: true, cemaatle: false }));
+      expect(ogle().cemaatle).toBeUndefined();
+
+      await store.dispatch(namazDurumunuDegistir({ tarih: '2026-03-15', namazAdi: NamazAdi.Ogle, tamamlandi: true, cemaatle: true }));
+      await store.dispatch(namazDurumunuDegistir({ tarih: '2026-03-15', namazAdi: NamazAdi.Ogle, tamamlandi: false }));
+      expect(ogle()).toMatchObject({ tamamlandi: false });
+      expect(ogle().cemaatle).toBeUndefined();
     });
 
     test('gunlukNamazlar null iken fulfilled cokmeden gecer (guard dali)', async () => {

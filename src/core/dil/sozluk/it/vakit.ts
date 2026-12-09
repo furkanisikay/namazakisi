@@ -29,6 +29,9 @@ export const vakit: Sozluk['vakit'] = {
   eylem: { kildim: 'Ho pregato', kilindi: 'Compiuta' },
   kerahatVakti: 'Tempo makruh',
   isaretle: 'Segnare come compiuta',
+  cemaatleKildim: 'Ho pregato in congregazione',
+  cemaatleKilindi: 'Compiuta in congregazione',
+  tekBasinaKildim: 'Ho pregato da solo',
   geriAlEtiketi: '{durum}, tocchi per annullare',
   geriAlindi: 'Segno rimosso',
 };

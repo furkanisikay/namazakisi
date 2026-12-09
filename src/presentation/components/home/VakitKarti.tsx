@@ -70,6 +70,14 @@ interface VakitKartiProps {
     kabulMetni?: string;
     /** Kılınınca düğmenin altındaki kısa selam ("Hayırlı sabahlar"); yalnız sabah ve yatsı. */
     kabulEki?: string | null;
+    /** Kılınan kayıt cemaatle mi. */
+    cemaatle?: boolean;
+    /** Basılı tutunca (cemaatle işaretle / cemaati değiştir). Verilmezse basılı tutma yok. */
+    onCemaatle?: () => void;
+    /** "Basılı tutun: cemaatle" ipucu (ilk cemaat işaretine kadar). */
+    cemaatIpucu?: boolean;
+    /** Camideyken teşvik satırı cemaati hatırlatır (kendiliğinden işaretlemez). */
+    camide?: boolean;
 }
 
 const getVakitIkonu = (vakit: string): string => {
@@ -106,9 +114,15 @@ export const VakitKarti: React.FC<VakitKartiProps> = ({
     genis = false,
     kabulMetni,
     kabulEki,
+    cemaatle = false,
+    onCemaatle,
+    cemaatIpucu = false,
+    camide = false,
 }) => {
     const renkler = useRenkler();
-    const m = useMetin().anaEkran.kart;
+    const metinler = useMetin();
+    const m = metinler.anaEkran.kart;
+    const mv = metinler.vakit;
     // Gri "Henüz girmedi" düğmesinin metni zemine göre ölçülür (koyu temada gri açıktır).
     const { girmediMetin } = kildimDugmesiRenkleri({
         birincil: renkler.birincil,
@@ -116,6 +130,9 @@ export const VakitKarti: React.FC<VakitKartiProps> = ({
         metinIkincil: renkler.metinIkincil,
         birincilMetin: renkler.birincilMetin,
     });
+    // Kılınınca düğmenin altı: cemaatle kılındıysa önce o, sonra (varsa) sabah/yatsı selamı.
+    const cemaatEki = tamamlandi && cemaatle ? mv.cemaatleKilindi : null;
+    const ekMetni = [cemaatEki, kabulEki].filter(Boolean).join(' · ') || null;
     // Saat/TV ile aynı simge ailesi (FontAwesome "sun" küçükte dişliye benziyordu).
     const ikonKodu = vakitIkonKodu(suankiVakitAdi);
     const ikonAdi = getVakitIkonu(suankiVakitAdi);
@@ -288,15 +305,17 @@ export const VakitKarti: React.FC<VakitKartiProps> = ({
                         kimlik={kayitKimligi}
                         vakitAdi={baslikAdi}
                         kilindiMetni={kabulMetni}
+                        cemaatle={cemaatle}
+                        onCemaatle={onCemaatle}
                         testID="vakit-karti-kildim"
                     />
                 )}
 
                 {/* Kılınınca sessiz ek selam (sabah/yatsı) — teşvik satırının yerinde, kayma yok. */}
-                {!kilitli && kayitHazir && !!kabulEki && (
+                {!kilitli && kayitHazir && (!!kabulEki || !!onCemaatle) && (
                     <KabulEkSatiri
-                        metin={kabulEki}
-                        gorunur={tamamlandi}
+                        metin={ekMetni ?? ''}
+                        gorunur={tamamlandi && !!ekMetni}
                         kimlik={kayitKimligi}
                         testID="vakit-karti-kabul-eki"
                     />
@@ -304,12 +323,24 @@ export const VakitKarti: React.FC<VakitKartiProps> = ({
 
                 {/* Eski kartın teşvik satırı — tek satır, yalnız işaretlenebilirken. */}
                 {!tamamlandi && !kilitli && kayitHazir && (
-                    <View className="flex-row items-center justify-center mt-4 gap-2" testID="vakit-karti-tesvik">
-                        <FontAwesome5 name="star" size={10} color={renkler.birincil} />
-                        <Text className="text-xs" style={{ color: renkler.metinIkincil }}>
-                            <Text className="font-bold" style={{ color: renkler.metin }}>{sayili(m.puan, PUAN_DEGERLERI.namaz_kilindi)}</Text>
-                            {` · ${m.seriniziKoruyun}`}
-                        </Text>
+                    <View className="flex-row items-center justify-center mt-4 gap-2 px-2" testID="vakit-karti-tesvik">
+                        <FontAwesome5 name={camide && onCemaatle ? 'mosque' : 'star'} size={10} color={renkler.birincil} />
+                        {camide && onCemaatle ? (
+                            <Text className="text-xs text-center" style={{ color: renkler.metinIkincil, flexShrink: 1 }}>
+                                {m.camideIpucu}
+                            </Text>
+                        ) : (
+                            <Text className="text-xs text-center" style={{ color: renkler.metinIkincil, flexShrink: 1 }}>
+                                <Text className="font-bold" style={{ color: renkler.metin }}>{sayili(m.puan, PUAN_DEGERLERI.namaz_kilindi)}</Text>
+                                {` · ${
+                                    cemaatIpucu && onCemaatle
+                                        ? bicim(m.cemaatIpucu, {
+                                              puan: sayili(m.puan, PUAN_DEGERLERI.namaz_kilindi + PUAN_DEGERLERI.cemaatle_kilindi),
+                                          })
+                                        : m.seriniziKoruyun
+                                }`}
+                            </Text>
+                        )}
                     </View>
                 )}
             </View>

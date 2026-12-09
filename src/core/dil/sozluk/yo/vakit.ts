@@ -27,6 +27,9 @@ export const vakit: Sozluk['vakit'] = {
   eylem: { kildim: 'Mo ti kírun', kilindi: 'Ti kírun' },
   kerahatVakti: 'Àkókò makrūh',
   isaretle: 'Sàmì sí i pé ẹ ti kírun',
+  cemaatleKildim: 'Mo kírun ní jamaa',
+  cemaatleKilindi: 'Ti kírun ní jamaa',
+  tekBasinaKildim: 'Mo kírun ní èmi nìkan',
   geriAlEtiketi: '{durum}, ẹ tẹ̀ ẹ́ láti dá a padà',
   geriAlindi: 'A ti yọ àmì náà kúrò',
 };

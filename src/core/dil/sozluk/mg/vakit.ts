@@ -22,6 +22,9 @@ export const vakit: Sozluk['vakit'] = {
   eylem: { kildim: 'Nivavaka aho', kilindi: 'Vita' },
   kerahatVakti: 'Fotoana tsy tokony hivavahana',
   isaretle: 'Mariho ho vita',
+  cemaatleKildim: 'Nivavaka niaraka tamin’ny jamaa aho',
+  cemaatleKilindi: 'Vita niaraka tamin’ny jamaa',
+  tekBasinaKildim: 'Nivavaka irery aho',
   geriAlEtiketi: '{durum}, kitiho raha hanafoana',
   geriAlindi: 'Nesorina ny marika',
 };
