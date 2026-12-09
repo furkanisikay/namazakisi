@@ -182,6 +182,10 @@ export const DEPOLAMA_ANAHTARLARI = {
   VAKIT_BILDIRIM_SESLERI: '@namaz_akisi/vakit_bildirim_sesleri',
   // Cuma namazı hatırlatması (issue #173) — varsayılan KAPALI
   CUMA_HATIRLATMA_AYARLARI: 'cuma_hatirlatma_ayarlari',
+  // Oruç günleri + sahura kaldırma (issue #426) — varsayılan KAPALI; yedeklenir (üç yer).
+  ORUC_AYARLARI: 'oruc_ayarlari',
+  // Ramazan hazırlık kartının görüldüğü Ramazan (başlangıç tarihi). Cihaza özgü, yedeklenmez.
+  RAMAZAN_KARTI_GORULDU: '@namaz_akisi/ramazan_karti_goruldu',
   // Yatış saatine göre yatsı hatırlatması + gün sonu muhasebesi (issue #290).
   // Yedekleme beyaz listesinde (YedeklemeServisi + YedekBirlestirmeServisi).
   YATIS_HATIRLATMA_AYARLARI: 'yatis_hatirlatma_ayarlari',

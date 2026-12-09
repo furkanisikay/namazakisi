@@ -40,7 +40,7 @@ export const IOS_YEDEK_REZERVI = 8;
  * (en yakınlar alarm kalır). Muhafız ve nafile AYRI teslimci örnekleridir → tavan
  * ikiye bölünür; bildirim defteri aynı payları kullanır (parite).
  */
-export const IOS_ALARMKIT_TAVANI = 24;
+export const IOS_ALARMKIT_TAVANI = 27;
 /**
  * Örnek başına AlarmKit payları (ortak hatırlatma yüzeyleri, plan K2) — HEPSİ AÇIK sabit;
  * toplamları `IOS_ALARMKIT_TAVANI`'nı AŞMAZ (nöbetçi `butceSabitleri.test.ts`). Eskiden
@@ -54,6 +54,12 @@ export const IOS_ALARMKIT_CUMA_PAYI = 1;
 export const IOS_ALARMKIT_CAMIYE_GIT_PAYI = 1;
 export const IOS_ALARMKIT_YATIS_PAYI = 1;
 export const IOS_ALARMKIT_TAKVIM_PAYI = 1;
+/**
+ * Sahura kaldırma (issue #426): iOS ufku üç gün, her gecenin İLK tetiği alarm. Diğer payları
+ * kısmamak için tavan 24'ten 27'ye çıktı (tavan belgelenmemiş ihtiyat sınırıdır; aşımda
+ * native `false` döner, tetik bildirim olarak gelir).
+ */
+export const IOS_ALARMKIT_ORUC_PAYI = 3;
 /** Tüm payların listesi (toplam nöbetçisi). */
 export const IOS_ALARMKIT_PAYLARI: readonly number[] = [
     IOS_ALARMKIT_MUHAFIZ_PAYI,
@@ -62,6 +68,7 @@ export const IOS_ALARMKIT_PAYLARI: readonly number[] = [
     IOS_ALARMKIT_CAMIYE_GIT_PAYI,
     IOS_ALARMKIT_YATIS_PAYI,
     IOS_ALARMKIT_TAKVIM_PAYI,
+    IOS_ALARMKIT_ORUC_PAYI,
 ];
 
 /**
@@ -130,3 +137,5 @@ export const ANDROID_CUMA_PAYI = 60;
 export const ANDROID_CAMIYE_GIT_PAYI = 50;
 export const ANDROID_YATIS_PAYI = 35;
 export const ANDROID_TAKVIM_CAKISMA_PAYI = 35;
+/** Sahura kaldırma (issue #426): 7 gece × 3 adım; tekrarlı adımda en uzak geceler düşer, sonraki tur kurar. */
+export const ANDROID_ORUC_PAYI = 50;

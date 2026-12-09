@@ -48,6 +48,7 @@ export const ayarlar: Sozluk['ayarlar'] = {
     sadeGorunum: { baslik: 'Indabo yoroshe', kelimeler: 'yoroshe, indabo yoroshe, inyuguti nini, abakuru, indabo yoroheje, gusoma n’ijwi' },
     vakitBildirimleri: { baslik: 'Igihe c’isengesho kigeze', kelimeler: 'adhana, imenyesha ry’isengesho, igihe c’isengesho, igihe cageze' },
     cumaHatirlatmasi: { baslik: 'Isengesho rya Ijuma', kelimeler: 'ijuma, ku wa gatanu, isengesho ry’ijuma, khutba' },
+    orucSahur: { baslik: 'Ugupfunga na suhuri', kelimeler: 'ugupfunga, kwipfunga, suhuri, sahur, gukangura kuri suhuri, ugupfunga ku bushake, ku wa mbere ku wa kane, qadha, ramadhani, fajri' },
     yatisHatirlatmasi: { baslik: 'Imbere yo kuryama', kelimeler: 'kuryama, gusinzira, isha, isuzuma ry’impera y’umusi, qadha' },
     camiyeGitHatirlatmasi: { baslik: 'Igihe co kuja ku musigiti', kelimeler: 'umusigiti, kuja ku musigiti, kugenda n’amaguru, isengesho ry’abantu benshi, imbere ya adhana, gusengera ku musigiti' },
     takvimCakismaUyarisi: { baslik: 'Iyo inama ihuriranye', kelimeler: 'kalendari, inama, igikorwa, guhuriranya, ukudahuza, gahunda' },

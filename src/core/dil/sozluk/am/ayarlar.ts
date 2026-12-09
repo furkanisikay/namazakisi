@@ -48,6 +48,7 @@ export const ayarlar: Sozluk['ayarlar'] = {
     sadeGorunum: { baslik: 'ቀላል እይታ', kelimeler: 'ቀላል፣ ቀላል እይታ፣ ትልቅ ጽሑፍ፣ አረጋውያን፣ ጮክ ብሎ ማንበብ' },
     vakitBildirimleri: { baslik: 'በሶላት ሰዓት', kelimeler: 'አዛን፣ የሶላት ማሳወቂያ፣ የሶላት ሰዓት፣ ሰዓት ገብቷል' },
     cumaHatirlatmasi: { baslik: 'የጁሙዓ ሶላት', kelimeler: 'ጁሙዓ፣ ጁምዓ፣ የዓርብ ሶላት፣ ኹጥባ' },
+    orucSahur: { baslik: 'ጾም እና ሱሑር', kelimeler: 'ጾም፣ ሱሑር፣ ለሱሑር ቀስቅሰኝ፣ የፈቃደኝነት ጾም፣ ሰኞ ሐሙስ፣ የቀዷእ ጾም፣ ረመዳን፣ ፈጅር' },
     yatisHatirlatmasi: { baslik: 'ከመተኛት በፊት', kelimeler: 'የመኝታ ሰዓት፣ እንቅልፍ፣ ኢሻ፣ የቀን መጨረሻ ግምገማ፣ ቀዷእ' },
     camiyeGitHatirlatmasi: { baslik: 'ወደ መስጂድ የመሄጃ ሰዓት', kelimeler: 'መስጂድ፣ ወደ መስጂድ ሂድ፣ በእግር፣ ጀማዓ፣ ከአዛን በፊት፣ በመስጂድ መስገድ' },
     takvimCakismaUyarisi: { baslik: 'ስብሰባ ከተደራረበ', kelimeler: 'የቀን መቁጠሪያ፣ ስብሰባ፣ ክስተት፣ መደራረብ፣ ግጭት፣ አጀንዳ' },

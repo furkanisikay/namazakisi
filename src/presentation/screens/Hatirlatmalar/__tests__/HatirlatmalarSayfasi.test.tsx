@@ -7,8 +7,10 @@
  * rızasız açılamaz → anahtar ayrıntıya `ac: true` ile gider; hidrasyon odakta.
  */
 import React from 'react';
+import { Platform } from 'react-native';
 import { act, fireEvent, render, waitFor } from '@testing-library/react-native';
 import { varsayilanCumaAyarlari } from '../../../../core/cuma/cumaAyarlari';
+import { varsayilanOrucAyarlari } from '../../../../core/oruc/orucAyarlari';
 import { VARSAYILAN_CAMIYE_GIT_AYARLARI } from '../../../../core/camiyeGit/camiyeGitAyarlari';
 import { varsayilanYatisAyarlari } from '../../../../core/yatis/yatisAyarlari';
 import { VARSAYILAN_TAKVIM_CAKISMA_AYARLARI } from '../../../../core/takvimCakisma/takvimCakismaAyarlari';
@@ -64,13 +66,13 @@ const mockAktifiDegistir = jest.fn();
 jest.mock('../../../hooks/useMuhafizDuzeyi', () => ({
     useMuhafizDuzeyi: () => ({ secili: 'normal', ozelVar: false, sec: jest.fn(), aktifiDegistir: mockAktifiDegistir, modal: null }),
 }));
+jest.mock('../../../hooks/useCihazDurumu', () => ({ useCihazDurumu: () => ({ durum: {}, yenile: jest.fn() }) }));
+jest.mock('../../../components/bildirim/BildirimButceKarti', () => ({ BildirimButceKarti: () => null }));
 const mockIftar = jest.fn();
 const mockSahur = jest.fn();
 jest.mock('../../../hooks/useRamazanSayaclari', () => ({
-    useRamazanSayaclari: () => ({ iftar: false, sahur: false, iftarDegistir: mockIftar, sahurDegistir: mockSahur }),
+    useRamazanSayaclari: () => ({ iftar: true, sahur: false, iftarDegistir: mockIftar, sahurDegistir: mockSahur }),
 }));
-jest.mock('../../../hooks/useCihazDurumu', () => ({ useCihazDurumu: () => ({ durum: {}, yenile: jest.fn() }) }));
-jest.mock('../../../components/bildirim/BildirimButceKarti', () => ({ BildirimButceKarti: () => null }));
 const mockGeriAl = jest.fn();
 jest.mock('../../../components/ortak/GeriAlBandi', () => ({ geriAlBandiGoster: (...a: unknown[]) => mockGeriAl(...a) }));
 
@@ -81,6 +83,9 @@ jest.mock('../../../store/vakitBildirimSlice', () => ({
 }));
 jest.mock('../../../store/cumaHatirlatmaSlice', () => ({
     cumaHatirlatmaAyariniGuncelle: jest.fn((a) => ({ type: 'cuma/guncelle', payload: a })),
+}));
+jest.mock('../../../store/orucSlice', () => ({
+    orucAyariniGuncelle: jest.fn((a) => ({ type: 'oruc/guncelle', payload: a })),
 }));
 jest.mock('../../../store/camiyeGitSlice', () => ({
     camiyeGitAyariniGuncelle: jest.fn((a) => ({ type: 'camiye/guncelle', payload: a })),
@@ -113,6 +118,7 @@ const durumKur = (ust: Record<string, unknown> = {}) => {
         vakitSayac: { ayarlar: {} },
         vakitBildirim: { ayarlar: { imsak: true, ogle: false, ikindi: false, aksam: true, yatsi: false } },
         cumaHatirlatma: { ayarlar: varsayilanCumaAyarlari() },
+        oruc: { ayarlar: varsayilanOrucAyarlari(), yuklendi: true, hata: null },
         camiyeGit: { ayarlar: VARSAYILAN_CAMIYE_GIT_AYARLARI },
         yatisHatirlatma: { ayarlar: varsayilanYatisAyarlari() },
         takvimCakisma: { ayarlar: VARSAYILAN_TAKVIM_CAKISMA_AYARLARI },
@@ -145,7 +151,7 @@ describe('HatirlatmalarSayfasi', () => {
         expect(e.getByLabelText('Yatmadan önce. Kapalı')).toBeTruthy();
         expect(e.getByLabelText('Toplantı çakışırsa. Kapalı')).toBeTruthy();
         expect(e.getByTestId('satir-nafile')).toBeTruthy();
-        expect(e.getByTestId('satir-ramazan')).toBeTruthy();
+        expect(e.queryByTestId('satir-ramazan')).toBeNull();
         expect(e.getByLabelText(/^Günü tamamlamadıysam\. İmsaktan \d+ dk önce$/)).toBeTruthy();
         expect(e.getByLabelText('Özel gün. Kapalı')).toBeTruthy();
     });
@@ -162,10 +168,17 @@ describe('HatirlatmalarSayfasi', () => {
         ['Vakit çıkmadan', 'MuhafizAyarlari'],
         ['Vakit girince', 'VakitGirinceAyarlari'],
         ['Günü tamamlamadıysam', 'GunSonuAyarlari'],
+        ['Oruç ve sahur', 'OrucAyarlari'],
     ])('"%s" satırı ayrıntısına gider', (baslik, ekran) => {
         const e = render(<HatirlatmalarSayfasi />);
         fireEvent.press(e.getByLabelText(new RegExp(`^${baslik}\\.`)));
         expect(mockNavigate).toHaveBeenCalledWith(ekran, undefined);
+    });
+
+    it('"Oruç ve sahur" anahtarı sahura kaldırmayı açar', async () => {
+        const e = render(<HatirlatmalarSayfasi />);
+        fireEvent(e.getByLabelText('Oruç ve sahur'), 'valueChange', true);
+        await waitFor(() => expect(mockDispatch).toHaveBeenCalledWith({ type: 'oruc/guncelle', payload: { aktif: true } }));
     });
 
     it('"Vakit girince" kapatılınca beş vakit kapanır ve "Geri al" bandı önceki seçimi geri yazar', async () => {
@@ -249,11 +262,12 @@ describe('HatirlatmalarSayfasi', () => {
         expect(mockDispatch).toHaveBeenCalledWith({ type: 'tc/guncelle', payload: { aktif: false } });
     });
 
-    it('Ramazan anahtarı iftar ve sahuru birlikte değiştirir', () => {
+    it('Android: oruç satırı geri sayım açıkken açık görünür; kapatmak sayaçları da kapatır', () => {
+        jest.replaceProperty(Platform, 'OS', 'android');
         const e = render(<HatirlatmalarSayfasi />);
-        fireEvent(e.getByLabelText('Ramazan'), 'valueChange', true);
-        expect(mockIftar).toHaveBeenCalledWith(true);
-        expect(mockSahur).toHaveBeenCalledWith(true);
+        fireEvent(e.getByLabelText('Oruç ve sahur'), 'valueChange', false);
+        expect(mockIftar).toHaveBeenCalledWith(false);
+        expect(mockSahur).toHaveBeenCalledWith(false);
     });
 
     it('"Günü tamamlamadıysam" seri gün sonu ayarını yazar', () => {

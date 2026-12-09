@@ -124,7 +124,7 @@ Setup: `npm ci` (Node 22.13+; `postinstall: patch-package` atlanmamalı) · Doğ
 |---|---|
 | [muhafiz-motoru](docs/ajan/muhafiz-motoru.md) | Namaz Muhafızı motoru, matris/adım/ton/yön, preset'ler, göçler, muhafız ayar ekranı, vakit sayacı bastırma |
 | [muhafiz-ses-ve-kanal](docs/ajan/muhafiz-ses-ve-kanal.md) | Bildirim kanalı/ses/titreşim, ses seçici (Android sistem seçicisi, iPhone ses listesi + kendi dosyası), sesli okuma (TTS) planlama, önizleme, kanal teşhisi, emülatör reçeteleri |
-| [hatirlatma-yuzeyleri](docs/ajan/hatirlatma-yuzeyleri.md) | Ortak hatırlatma modülü (`components/hatirlatma`), cuma, camiye gitme, yatış/muhasebe, takvim çakışması, nafile, özel gün susturma, gün sonu, bildirim sınırı rehberi |
+| [hatirlatma-yuzeyleri](docs/ajan/hatirlatma-yuzeyleri.md) | Ortak hatırlatma modülü (`components/hatirlatma`), cuma, camiye gitme, yatış/muhasebe, takvim çakışması, nafile, özel gün susturma, gün sonu, oruç günleri ve sahura kaldırma, bildirim sınırı rehberi |
 | [gercek-alarm](docs/ajan/gercek-alarm.md) | Gerçek alarm kanalı (Android tam ekran alarm, iOS AlarmKit), yarının imsağı |
 | [kaza-seri-puan](docs/ajan/kaza-seri-puan.md) | Puanlama, seri/toparlanma, Kaza Defteri 2.0, depolama göçü, Seri sekmesi/SVG, seri sayacı |
 | [kible](docs/ajan/kible.md) | Kıble ekranı: gecikme/takılma kök nedenleri, sensör vektör tabanı, eksen denetimi, 3B pusula, kamera görünümü ve izni |

@@ -49,6 +49,7 @@ export const ayarlar: Sozluk['ayarlar'] = {
     sadeGorunum: { baslik: 'Simple a ilay', kelimeler: 'simple, simple a ilay, masla a sulat, lukes, malemu a ilay, kabatya' },
     vakitBildirimleri: { baslik: 'Sa waktu nu sambayang', kelimeler: 'bang, adhan, notification nu sambayang, waktu nu sambayang, nakawma su waktu' },
     cumaHatirlatmasi: { baslik: "Sambayang sa Jum'at", kelimeler: "jum'at, jumaat, jummah, friday, khutbah" },
+    orucSahur: { baslik: 'Puwasa endu sahur', kelimeler: 'puwasa, sahur, suhoor, kapabangun sa sahur, sunnat a puwasa, isnin kamis, qada a puwasa, ramadhan, subuh' },
     yatisHatirlatmasi: { baslik: 'Sa di pan matulug', kelimeler: 'katulug, matulug, isha, kailay sa kalipus nu gay, qada' },
     camiyeGitHatirlatmasi: { baslik: 'Kalakaw sa masjid', kelimeler: 'masjid, lumakaw sa masjid, jama-ah, sa di pan su bang, kadsambayang sa masjid' },
     takvimCakismaUyarisi: { baslik: 'Amayka aden miting', kelimeler: 'kalendaryo, miting, event, kapedsugat, iskedyul' },

@@ -391,6 +391,38 @@ describe('IftarSayacBildirimServisi — ozel gun kapisi (issue #272)', () => {
   });
 });
 
+describe('IftarSayacBildirimServisi — yalnız oruç günü (#427)', () => {
+  const { LocalOrucServisi } = require('../../../data/local/LocalOrucServisi') as typeof import('../../../data/local/LocalOrucServisi');
+  const { orucAyarlariniNormalize } = require('../../../core/oruc/orucAyarlari') as typeof import('../../../core/oruc/orucAyarlari');
+
+  beforeEach(() => {
+    jest.clearAllMocks();
+    (IftarSayacBildirimServisi as unknown as { instance?: unknown }).instance = undefined;
+    (notifee.getTriggerNotificationIds as jest.Mock).mockResolvedValue([]);
+    (notifee.getDisplayedNotifications as jest.Mock).mockResolvedValue([]);
+    (Platform as { OS: string }).OS = 'android';
+  });
+  afterEach(() => {
+    jest.restoreAllMocks();
+    global.Date = OriginalDate;
+  });
+
+  it('Ramazan dışında ve gün seçilmemişse sayaç KURULMAZ', async () => {
+    saatiDondur('2026-12-09T10:00:00');
+    jest.spyOn(LocalOrucServisi, 'getAyarlar').mockResolvedValue(orucAyarlariniNormalize({}));
+    await IftarSayacBildirimServisi.getInstance().yapilandirVePlanla({ aktif: true, koordinatlar: { lat: 41, lng: 29 } });
+    expect(notifee.createChannel).not.toHaveBeenCalled();
+  });
+
+  it('seçilen hafta gününde (çarşamba) sayaç kurulur', async () => {
+    saatiDondur('2026-12-09T10:00:00');
+    jest.spyOn(LocalOrucServisi, 'getAyarlar').mockResolvedValue(orucAyarlariniNormalize({ gunler: { haftaGunleri: [3] } }));
+    await IftarSayacBildirimServisi.getInstance().yapilandirVePlanla({ aktif: true, koordinatlar: { lat: 41, lng: 29 } });
+    // Kanal yalnız kapı geçilince kurulur (sahte vakitler şubat tarihli; zaman dalı burada ölçülmez).
+    expect(notifee.createChannel).toHaveBeenCalled();
+  });
+});
+
 describe('IftarSayacBildirimServisi — Now Bar planlayıcısı (issue #282 ikinci aşama)', () => {
   // Planlayıcı casuslarla yönetilir (gerçek planlama bu suite'te ölçülmez).
   const { CanliSayacPlanlayici } = require('../CanliSayacPlanlayici') as typeof import('../CanliSayacPlanlayici');

@@ -34,6 +34,11 @@ export const anons: Sozluk['anons'] = {
       'Yeroo gara masjiidaa deemuu ti, hanga {vakit}tti daqiiqaa {süre}.',
       'Salaata {vakit}f gara masjiidaa deemi.',
     ],
+    oruc: [
+      "Yeroo suhuuraa, Subhiif daqiiqaan {süre} hafe. Ka'i.",
+      'Subhiif daqiiqaan {süre} hafe. Suhuura nyaadhu, niyyaa godhi.',
+      "Ka'i, yeroo suhuuraa dha.",
+    ],
     yatis: ["Osoo hin ciisin Ishaa'ii salaati.", "Yeroon Ishaa'ii itti fufaa jira, osoo hin rafin salaataaf dhaabadhu.", "Osoo Ishaa'ii hin salaatin hin rafin."],
     takvim: [
       'Taateen kaalaandara keessanii tokko yeroo {vakit} wajjin wal qabata.',

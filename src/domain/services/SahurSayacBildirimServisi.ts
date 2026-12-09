@@ -26,6 +26,8 @@ import { tarihiISOFormatinaCevir } from '../../core/utils/TarihYardimcisi';
 import { metin } from '../../core/dil/aktifDil';
 import { sahurCanliYukuOlustur } from '../../core/sayac/canliGuncelleme';
 
+import { LocalOrucServisi } from '../../data/local/LocalOrucServisi';
+import { orucGunuNedeni } from '../../core/oruc/orucGunleri';
 interface SahurSayacAyarlari {
   aktif: boolean;
   koordinatlar: { lat: number; lng: number };
@@ -93,6 +95,9 @@ export class SahurSayacBildirimServisi extends SayacBildirimTemeli {
       simdi.getTime() < imsakBugun.getTime() + 10 * 60 * 1000 ? imsakBugun : imsakYarin;
     const ozelGundeMi = await ozelGunSuzgeciniOku();
     if (ozelGundeMi(tarihiISOFormatinaCevir(hedefImsak))) return this.canliKaynagiBildir('sahurSayac', []);
+    // Sayaç yalnız hedeflediği imsakla başlayan gün oruç günüyse kurulur (#427).
+    const { gunler } = await LocalOrucServisi.getAyarlar();
+    if (!orucGunuNedeni(tarihiISOFormatinaCevir(hedefImsak), gunler)) return this.canliKaynagiBildir('sahurSayac', []);
 
     const bugunTarihStr = bugunuAl();
     const bildirimId = `${BILDIRIM_SABITLERI.ONEKLEME.SAHUR_SAYAC}${bugunTarihStr}`;

@@ -48,6 +48,7 @@ export const ayarlar: Sozluk['ayarlar'] = {
     sadeGorunum: { baslik: 'Sauƙaƙen kallo', kelimeler: 'sauƙi, sauƙaƙen kallo, babban rubutu, tsofaffi, kallo mai sauƙi, karatu da murya' },
     vakitBildirimleri: { baslik: 'A lokacin salla', kelimeler: 'kiran salla, sanarwar salla, lokacin salla, lokaci ya yi' },
     cumaHatirlatmasi: { baslik: 'Sallar Jumuʼa', kelimeler: 'jumuʼa, jumaʼa, sallar jumuʼa, huɗuba' },
+    orucSahur: { baslik: 'Azumi da sahur', kelimeler: 'azumi, sahur, tashe ni don sahur, azumin nafila, litinin alhamis, azumin ramuwa, ramadan, asuba' },
     yatisHatirlatmasi: { baslik: 'Kafin barci', kelimeler: 'lokacin barci, barci, isha, duba ƙarshen rana, ramuwa' },
     camiyeGitHatirlatmasi: { baslik: 'Lokacin tafiya masallaci', kelimeler: 'masallaci, tafiya masallaci, tafiya da ƙafa, jamaʼa, kafin kiran salla, salla a masallaci' },
     takvimCakismaUyarisi: { baslik: 'Idan taro ya ci karo', kelimeler: 'kalanda, taro, karo, ajanda' },

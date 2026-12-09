@@ -31,6 +31,11 @@ export const anons: Sozluk['anons'] = {
       'Waa waqtigii masjidka loo socdo, {süre} daqiiqo ilaa {vakit}.',
       'U dhaqaaq masjidka salaadda {vakit}.',
     ],
+    oruc: [
+      'Waa waqtiga suxuurta, {süre} daqiiqo ayaa u harsan Subax. Kac.',
+      '{süre} daqiiqo ayaa u harsan Subax. Suxuurso, niyeyso.',
+      'Kac, waa waqtiga suxuurta.',
+    ],
     yatis: ['Tuko Cishe intaadan seexan.', 'Waqtiga Cishe weli wuu socdaa, oog salaadda intaadan seexan.', 'Ha seexan intaadan tukan Cishe.'],
     takvim: [
       'Dhacdo jadwalkaaga ku jirta ayaa ku beegan waqtiga {vakit}.',

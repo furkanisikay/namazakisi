@@ -49,6 +49,7 @@ export const ayarlar: Sozluk['ayarlar'] = {
     sadeGorunum: { baslik: 'ئاددىي كۆرۈنۈش', kelimeler: 'ئاددىي, ئاددىي كۆرۈنۈش, چوڭ خەت, ياشانغان, ئاسان كۆرۈنۈش, ئاۋازلىق ئوقۇش' },
     vakitBildirimleri: { baslik: 'ۋاقىت كىرگەندە', kelimeler: 'ئەزان, ۋاقىت ئۇقتۇرۇشى, ناماز ۋاقتى, ۋاقىت كىردى' },
     cumaHatirlatmasi: { baslik: 'جۈمە نامىزى', kelimeler: 'جۈمە, جۈمە نامىزى, خۇتبە' },
+    orucSahur: { baslik: 'روزا ۋە سەھەرلىك', kelimeler: 'روزا, سەھەرلىك, سەھەرلىككە ئويغىتىش, نەپلە روزا, دۈشەنبە پەيشەنبە, قازا روزا, رامىزان, بامدات' },
     yatisHatirlatmasi: { baslik: 'ياتماستىن بۇرۇن', kelimeler: 'يېتىش, ئۇيقۇ, خۇپتەن, كۈن ئاخىرى ھېساباتى, قازا' },
     camiyeGitHatirlatmasi: { baslik: 'مەسچىتكە بارىدىغان ۋاقىت', kelimeler: 'مەسچىت, مەسچىتكە بېرىش, پىيادە مېڭىش, جامائەت, ئەزاندىن بۇرۇن, مەسچىتتە ئوقۇيمەن' },
     takvimCakismaUyarisi: { baslik: 'يىغىن توقۇنۇشسا', kelimeler: 'كالېندار, يىغىن, پائالىيەت, توقۇنۇش, كۈنتەرتىپ' },

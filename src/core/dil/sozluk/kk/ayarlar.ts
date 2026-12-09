@@ -49,6 +49,7 @@ export const ayarlar: Sozluk['ayarlar'] = {
     sadeGorunum: { baslik: 'Қарапайым көрініс', kelimeler: 'қарапайым, қарапайым көрініс, үлкен жазу, қарт, оңай, жеңіл көрініс, дауыстап оқу' },
     vakitBildirimleri: { baslik: 'Уақыт кіргенде', kelimeler: 'азан, уақыт хабарландыруы, намаз уақыты, уақыт кірді' },
     cumaHatirlatmasi: { baslik: 'Жұма намазы', kelimeler: 'жұма, жұма намазы, уағыз' },
+    orucSahur: { baslik: 'Ораза және сәресі', kelimeler: 'ораза, сәресі, ауызбекітер, сәресіге ояту, нәпіл ораза, дүйсенбі бейсенбі, қаза ораза, рамазан, таң' },
     yatisHatirlatmasi: { baslik: 'Жатар алдында', kelimeler: 'жату, ұйқы, құптан, күн соңындағы есеп, қаза' },
     camiyeGitHatirlatmasi: { baslik: 'Мешітке баратын уақыт', kelimeler: 'мешіт, мешітке бару, жаяу, жамағат, азаннан бұрын, мешітте оқимын' },
     takvimCakismaUyarisi: { baslik: 'Жиналыс қабаттасса', kelimeler: 'күнтізбе, жиналыс, іс-шара, қабаттасу, күнделік' },

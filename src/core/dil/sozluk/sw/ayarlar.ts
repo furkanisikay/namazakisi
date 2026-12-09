@@ -48,6 +48,7 @@ export const ayarlar: Sozluk['ayarlar'] = {
     sadeGorunum: { baslik: 'Mwonekano rahisi', kelimeler: 'rahisi, mwonekano rahisi, maandishi makubwa, wazee, mwonekano mwepesi, kusoma kwa sauti' },
     vakitBildirimleri: { baslik: 'Wakati wa Swala', kelimeler: 'adhana, arifa ya swala, wakati wa swala, wakati umeingia' },
     cumaHatirlatmasi: { baslik: 'Swala ya Ijumaa', kelimeler: 'ijumaa, swala ya ijumaa, khutba' },
+    orucSahur: { baslik: 'Funga na daku', kelimeler: 'funga, swaumu, daku, suhur, niamshe kwa daku, funga ya nafila, jumatatu alhamisi, funga ya qadha, ramadhani, alfajiri' },
     yatisHatirlatmasi: { baslik: 'Kabla ya kulala', kelimeler: 'wakati wa kulala, usingizi, isha, mapitio ya mwisho wa siku, qadha' },
     camiyeGitHatirlatmasi: { baslik: 'Wakati wa kwenda msikitini', kelimeler: 'msikiti, kwenda msikitini, kutembea, jamaa, kabla ya adhana, kuswali msikitini' },
     takvimCakismaUyarisi: { baslik: 'Mkutano ukigongana', kelimeler: 'kalenda, mkutano, tukio, kugongana, mgongano, ajenda' },

@@ -35,6 +35,11 @@ export const anons: Sozluk['anons'] = {
       'Është koha të shkoni në xhami, edhe {süre} minuta deri te {vakit}.',
       '{vakit}: nisuni për në xhami.',
     ],
+    oruc: [
+      'Koha e syfyrit, edhe {süre} minuta deri te sabahu. Ngrihuni.',
+      'Edhe {süre} minuta deri te sabahu. Hani syfyrin dhe bëni nijetin.',
+      'Ngrihuni, është koha e syfyrit.',
+    ],
     yatis: ['Falni jacinë para se të flini.', 'Koha e jacisë vazhdon, ngrihuni për namaz para se të flini.', 'Mos flini pa e falur jacinë.'],
     takvim: [
       'Një ngjarje në kalendarin tuaj bie në kohën e namazit: {vakit}.',

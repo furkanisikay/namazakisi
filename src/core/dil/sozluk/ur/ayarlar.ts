@@ -49,6 +49,7 @@ export const ayarlar: Sozluk['ayarlar'] = {
     sadeGorunum: { baslik: 'سادہ منظر', kelimeler: 'سادہ, سادہ منظر, بڑا متن, بزرگ, آسان منظر, بلند خوانی' },
     vakitBildirimleri: { baslik: 'وقت شروع ہونے پر', kelimeler: 'اذان, نماز کی اطلاع, نماز کا وقت, وقت ہو گیا' },
     cumaHatirlatmasi: { baslik: 'جمعہ کی نماز', kelimeler: 'جمعہ, جمعہ کی نماز, خطبہ' },
+    orucSahur: { baslik: 'روزہ اور سحری', kelimeler: 'روزہ, سحری, سحری کے لیے جگانا, نفل روزہ, پیر جمعرات, قضا روزہ, رمضان, فجر' },
     yatisHatirlatmasi: { baslik: 'سونے سے پہلے', kelimeler: 'سونا, نیند, عشاء, دن کا محاسبہ, قضا' },
     camiyeGitHatirlatmasi: { baslik: 'مسجد جانے کا وقت', kelimeler: 'مسجد, مسجد جائیں, پیدل, جماعت, اذان سے پہلے, مسجد میں نماز' },
     takvimCakismaUyarisi: { baslik: 'اگر میٹنگ ٹکرائے', kelimeler: 'کیلنڈر, میٹنگ, مصروفیت, ٹکراؤ, ایجنڈا' },

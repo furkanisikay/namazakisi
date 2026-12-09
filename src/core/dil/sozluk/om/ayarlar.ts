@@ -48,6 +48,7 @@ export const ayarlar: Sozluk['ayarlar'] = {
     sadeGorunum: { baslik: "Mul'ata salphaa", kelimeler: "salphaa, mul'ata salphaa, barreeffama guddaa, maanguddoo, mul'ata laafaa, sagaleen dubbisuu" },
     vakitBildirimleri: { baslik: 'Yeroo salaataatti', kelimeler: 'azaana, beeksisa salaataa, yeroo salaataa, yeroon gaheera' },
     cumaHatirlatmasi: { baslik: 'Salaata Jimaataa', kelimeler: "jimaata, jumu'aa, salaata jimaataa, khutbaa" },
+    orucSahur: { baslik: 'Soomana fi suhuura', kelimeler: 'soomana, suhuura, suhuuraaf na dammaqsi, soomana dabalataa, wiixata kamisa, soomana qadaa, ramadaana, subhii' },
     yatisHatirlatmasi: { baslik: 'Osoo hin ciisin', kelimeler: "yeroo ciisichaa, hirriba, ishaa'ii, ilaalcha dhuma guyyaa, qadaa" },
     camiyeGitHatirlatmasi: { baslik: 'Yeroo gara masjiidaa deemuu', kelimeler: "masjiida, gara masjiidaa deemuu, miilaan, jamaa'aa, azaana dura, masjiida keessatti salaatuu" },
     takvimCakismaUyarisi: { baslik: 'Yoo walgahiin wal qabate', kelimeler: "kaalaandara, walgahii, taatee, wal qabachuu, walitti bu'iinsa, ajandaa" },

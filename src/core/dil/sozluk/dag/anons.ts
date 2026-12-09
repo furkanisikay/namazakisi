@@ -34,6 +34,11 @@ export const anons: Sozluk['anons'] = {
       'Saha paaya ni yi chaŋ jiŋli ni, minti {süre} pɔi ka {vakit} paai.',
       'Chaŋmi ya jiŋli ni n-ti {vakit}.',
     ],
+    oruc: [
+      'Saɣila saha paaya, minti {süre} n-kpalim pɔi ka Subaahi paai. Zanimi ya.',
+      'Minti {süre} n-kpalim pɔi ka Subaahi paai. Dimi ya Saɣila, niŋmi ya niya.',
+      'Zanimi ya, Saɣila saha paaya.',
+    ],
     yatis: ['Puhimi ya Isha’i pɔi ka yi gbihi.', 'Isha’i saha na beni, zanimi ya jiŋli pɔi ka yi gbihi.', 'Di gbihi ya pɔi ka yi puhi Isha’i.'],
     takvim: [
       'Yɛli shɛli yi kalɛnda ni niŋdi {vakit} saha puuni.',
