@@ -30,6 +30,9 @@ export const vakit: Sozluk['vakit'] = {
   eylem: { kildim: '我礼了', kilindi: '已礼拜' },
   kerahatVakti: '禁止礼拜的时间',
   isaretle: '标记为已礼拜',
+  cemaatleKildim: '我参加了集体礼拜',
+  cemaatleKilindi: '已集体礼拜',
+  tekBasinaKildim: '我独自礼拜',
   geriAlEtiketi: '{durum}，点按可撤销',
   geriAlindi: '已取消标记',
 };

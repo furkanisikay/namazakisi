@@ -8,6 +8,8 @@ jest.mock('../../../../core/theme', () => ({
 }));
 const mockAzalt = { deger: false };
 jest.mock('../../../hooks/useHareketAzalt', () => ({ useHareketAzalt: () => mockAzalt.deger }));
+const mockTitresim = jest.fn();
+jest.mock('../../../../core/feedback/HaptikServisi', () => ({ HaptikServisi: { ortaTitresim: () => mockTitresim() } }));
 
 import { KildimDugmesi } from '../KildimDugmesi';
 import { BasariIsareti, SilinebilirSatir } from '../hareketler';
@@ -93,6 +95,53 @@ describe('KildimDugmesi', () => {
         expect(getByText('Kılındı olarak işaretle').props.style).toEqual(
             expect.arrayContaining([expect.objectContaining({ color: '#212121' })]),
         );
+    });
+});
+
+describe('KildimDugmesi — cemaatle kıldım (basılı tutma)', () => {
+    it('dokunuş tek başına işaretler; basılı tutma cemaatle işaretler ve titreşir', () => {
+        const onKildim = jest.fn();
+        const onCemaatle = jest.fn();
+        mockTitresim.mockClear();
+        const { getByLabelText } = render(<KildimDugmesi kilindi={false} onKildim={onKildim} onCemaatle={onCemaatle} />);
+        const dugme = getByLabelText('Kılındı olarak işaretle');
+        expect(dugme.props.delayLongPress ?? 500).toBe(500);
+        fireEvent.press(dugme);
+        expect(onKildim).toHaveBeenCalledTimes(1);
+        expect(onCemaatle).not.toHaveBeenCalled();
+        fireEvent(dugme, 'longPress');
+        expect(onCemaatle).toHaveBeenCalledTimes(1);
+        expect(onKildim).toHaveBeenCalledTimes(1);
+        expect(mockTitresim).toHaveBeenCalledTimes(1);
+    });
+
+    it('ekran okuyucu: kılınmamışken "Cemaatle kıldım", cemaatli kılınmışken "Tek başına kıldım" eylemi', () => {
+        const onCemaatle = jest.fn();
+        const { getByLabelText, rerender } = render(<KildimDugmesi kilindi={false} onKildim={jest.fn()} onCemaatle={onCemaatle} />);
+        const dugme = getByLabelText('Kılındı olarak işaretle');
+        expect(dugme.props.accessibilityActions).toEqual([{ name: 'cemaat', label: 'Cemaatle kıldım' }]);
+        fireEvent(dugme, 'accessibilityAction', { nativeEvent: { actionName: 'cemaat' } });
+        expect(onCemaatle).toHaveBeenCalledTimes(1);
+        rerender(<KildimDugmesi kilindi cemaatle onKildim={jest.fn()} onGeriAl={jest.fn()} onCemaatle={onCemaatle} />);
+        const kilinmis = getByLabelText('Cemaatle kılındı. Kılındı, geri almak için dokunun');
+        expect(kilinmis.props.accessibilityActions).toEqual([{ name: 'cemaat', label: 'Tek başına kıldım' }]);
+    });
+
+    it('kılınmışken cemaat eklenince saf simgesi yayla oturur ve duyurulur; ana geçiş oynamaz', () => {
+        const sira = jest.spyOn(Animated, 'sequence');
+        const { rerender, UNSAFE_getAllByType } = render(<KildimDugmesi kilindi onKildim={jest.fn()} onCemaatle={jest.fn()} kimlik="a" />);
+        rerender(<KildimDugmesi kilindi cemaatle onKildim={jest.fn()} onCemaatle={jest.fn()} kimlik="a" />);
+        expect(sira).not.toHaveBeenCalled();
+        expect(AccessibilityInfo.announceForAccessibility).toHaveBeenCalledWith('Cemaatle kılındı');
+        const ikonlar = UNSAFE_getAllByType('FontAwesome5' as never) as unknown as { props: { name: string } }[];
+        expect(ikonlar.map((i) => i.props.name)).toContain('users');
+        expect(ikonlar.map((i) => i.props.name)).not.toContain('check-circle');
+    });
+
+    it('onCemaatle verilmezse basılı tutmanın anlamı ve ekran okuyucu eylemi yok', () => {
+        const { getByLabelText } = render(<KildimDugmesi kilindi={false} onKildim={jest.fn()} />);
+        const dugme = getByLabelText('Kılındı olarak işaretle');
+        expect(dugme.props.accessibilityActions).toBeUndefined();
     });
 });
 

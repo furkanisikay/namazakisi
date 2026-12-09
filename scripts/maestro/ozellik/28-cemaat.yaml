@@ -1,0 +1,58 @@
+# tohum: kildim
+# Cemaatle kildim: o anki vakit kilinmamis; tesvik satirinda "Basılı tutun: cemaatle +8 puan".
+# "Kıldım"a basili tutmak cemaatle isaretler (ton yayilir, saf olusur); dugmenin altinda
+# "Cemaatle kılındı", Gunluk Akis satirinda saf simgesi, Ilerleme aylikta cemaat sayisi.
+# Gunes vaktinde dugme kilitlidir ("Henüz girmedi") — kare yine alinir, basma atlanir.
+appId: com.furkanisikay.namazakisi
+---
+- runFlow: _acilis.yaml
+- takeScreenshot: ozk/28-cemaat-once
+- runFlow:
+    when:
+      visible:
+        id: "vakit-karti-kildim"
+    commands:
+      - startRecording: ozk/cemaat-basili-tutma
+      - longPressOn:
+          id: "vakit-karti-kildim"
+      - runFlow:
+          when:
+            visible: "(Yine de işaretleyin|Mark anyway)"
+          commands:
+            - tapOn: "(Yine de işaretleyin|Mark anyway)"
+      - waitForAnimationToEnd:
+          timeout: 2500
+      - takeScreenshot: ozk/28-cemaat-sonra
+      - stopRecording
+      # Kilinmis dugmede yeniden basili tutmak cemaati kaldirir, bir daha basili tutmak geri koyar.
+      - longPressOn:
+          id: "vakit-karti-kildim"
+      - waitForAnimationToEnd:
+          timeout: 2500
+      - takeScreenshot: ozk/28-cemaat-kaldirildi
+      - longPressOn:
+          id: "vakit-karti-kildim"
+      - waitForAnimationToEnd:
+          timeout: 2500
+- scrollUntilVisible:
+    element:
+      text: "(Günlük Akış|Prayer timeline)"
+    direction: DOWN
+    centerElement: true
+    timeout: 120000
+- takeScreenshot: ozk/28-cemaat-akis
+- tapOn: "(İlerleme|Progress)"
+- extendedWaitUntil:
+    visible:
+      id: "gok-paneli-govde"
+    timeout: 60000
+- scrollUntilVisible:
+    element:
+      text: "(Aylık|Monthly)"
+    direction: DOWN
+- tapOn: "(Aylık|Monthly)"
+- scrollUntilVisible:
+    element:
+      text: "(Vakit vakit|By prayer)"
+    direction: DOWN
+- takeScreenshot: ozk/28-cemaat-ilerleme

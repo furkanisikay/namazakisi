@@ -39,6 +39,9 @@ export const vakit: Sozluk['vakit'] = {
   eylem: { kildim: 'ฉันละหมาดแล้ว', kilindi: 'ละหมาดแล้ว' },
   kerahatVakti: 'เวลาที่ห้ามละหมาด',
   isaretle: 'ทำเครื่องหมายว่าละหมาดแล้ว',
+  cemaatleKildim: 'ละหมาดญะมาอะฮ์แล้ว',
+  cemaatleKilindi: 'ละหมาดญะมาอะฮ์แล้ว',
+  tekBasinaKildim: 'ละหมาดคนเดียวแล้ว',
   geriAlEtiketi: '{durum} แตะเพื่อยกเลิก',
   geriAlindi: 'ยกเลิกเครื่องหมายแล้ว',
 };

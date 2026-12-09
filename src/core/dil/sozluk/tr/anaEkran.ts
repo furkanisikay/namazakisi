@@ -25,6 +25,8 @@ export const anaEkran = {
     kalanSure: 'Kalan süre',
     puan: cogul({ one: '+{n} puan', other: '+{n} puan' }),
     seriniziKoruyun: 'Serinizi koruyun',
+    cemaatIpucu: 'Basılı tutun: cemaatle {puan}',
+    camideIpucu: 'Camidesiniz. Cemaatle kıldıysanız basılı tutun',
     girmesineKalan: 'Vaktin girmesine kalan',
     cikmasinaKalan: 'Vaktin çıkmasına kalan',
     gpsAktif: 'GPS aktif',

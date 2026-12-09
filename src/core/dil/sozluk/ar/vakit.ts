@@ -23,6 +23,9 @@ export const vakit: Sozluk['vakit'] = {
   eylem: { kildim: 'صلّيتُ', kilindi: 'تمّت' },
   kerahatVakti: 'وقت الكراهة',
   isaretle: 'وضع علامة «تمّت»',
+  cemaatleKildim: 'صلّيتُ جماعة',
+  cemaatleKilindi: 'صُلّيت جماعة',
+  tekBasinaKildim: 'صلّيتُ منفردًا',
   geriAlEtiketi: '{durum}، انقر للتراجع',
   geriAlindi: 'أُزيلت العلامة',
 };

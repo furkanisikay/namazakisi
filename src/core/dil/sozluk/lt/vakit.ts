@@ -27,6 +27,9 @@ export const vakit: Sozluk['vakit'] = {
   eylem: { kildim: 'Atlikau maldą', kilindi: 'Atlikta' },
   kerahatVakti: 'Nepageidautinas laikas',
   isaretle: 'Pažymėti kaip atliktą',
+  cemaatleKildim: 'Meldžiausi bendruomenėje',
+  cemaatleKilindi: 'Atlikta bendruomenėje',
+  tekBasinaKildim: 'Meldžiausi vienas',
   geriAlEtiketi: '{durum}, palieskite, kad atšauktumėte',
   geriAlindi: 'Žymėjimas atšauktas',
 };

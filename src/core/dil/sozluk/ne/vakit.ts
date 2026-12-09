@@ -23,6 +23,9 @@ export const vakit: Sozluk['vakit'] = {
   eylem: { kildim: 'नमाज पढें', kilindi: 'पढियो' },
   kerahatVakti: 'मकरुह समय',
   isaretle: '"पढियो" चिन्ह लगाउनुहोस्',
+  cemaatleKildim: 'जमातसँग नमाज पढें',
+  cemaatleKilindi: 'जमातसँग पढियो',
+  tekBasinaKildim: 'एक्लै नमाज पढें',
   geriAlEtiketi: '{durum}, अन्डू गर्न ट्याप गर्नुहोस्',
   geriAlindi: 'चिन्ह हटाइयो',
 };

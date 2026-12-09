@@ -30,6 +30,9 @@ export const vakit: Sozluk['vakit'] = {
   eylem: { kildim: 'નમાઝ પઢી લીધી', kilindi: 'પઢી લીધી' },
   kerahatVakti: 'મકરૂહ સમય',
   isaretle: 'પઢી લીધી તરીકે નોંધો',
+  cemaatleKildim: 'જમાઅતથી પઢી',
+  cemaatleKilindi: 'જમાઅતથી પઢી લીધી',
+  tekBasinaKildim: 'એકલા પઢી',
   geriAlEtiketi: '{durum}, પાછું લેવા ટૅપ કરો',
   geriAlindi: 'નિશાન હટાવ્યું',
 };

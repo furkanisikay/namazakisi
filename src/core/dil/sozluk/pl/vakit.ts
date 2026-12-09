@@ -29,6 +29,9 @@ export const vakit: Sozluk['vakit'] = {
   eylem: { kildim: 'Modlitwa odprawiona', kilindi: 'Odprawiona' },
   kerahatVakti: 'Czas niezalecany',
   isaretle: 'Oznacz jako odprawioną',
+  cemaatleKildim: 'Modlitwa w zgromadzeniu',
+  cemaatleKilindi: 'Odprawiona w zgromadzeniu',
+  tekBasinaKildim: 'Modliłem się sam',
   geriAlEtiketi: '{durum}, dotknij, aby cofnąć',
   geriAlindi: 'Oznaczenie cofnięte',
 };

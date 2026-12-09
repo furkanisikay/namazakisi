@@ -25,6 +25,8 @@ export const anaEkran: Sozluk['anaEkran'] = {
     kalanSure: 'Dema mayî',
     puan: cogul({ one: '+{n} pûan', other: '+{n} pûan' }),
     seriniziKoruyun: 'Zincîra xwe biparêzin',
+    cemaatIpucu: 'Pêl bikin û bigirin: bi cemaetê {puan}',
+    camideIpucu: 'Hûn li mizgeftê ne. Heke we bi cemaetê nimêj kir, pêl bikin û bigirin',
     girmesineKalan: 'Heta ku ev nimêj dest pê bike',
     cikmasinaKalan: 'Heta ku ev nimêj biqede',
     gpsAktif: 'GPS vekirî',

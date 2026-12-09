@@ -85,6 +85,37 @@ export interface YeniOzellik {
 export type YeniOzellikCevirisi = Pick<YeniOzellik, 'baslik' | 'aciklama' | 'detayAciklama' | 'ctaEtiketi' | 'detaylar'>;
 
 export const YENI_OZELLIKLER: YeniOzellik[] = [
+    // Cemaatle kıldım: Kıldım'a basılı tutma (tek dokunuş tek başına kalır), +3 ek puan, aylık sayı.
+    {
+        id: 'cemaatle-kildim',
+        platformlar: ['android', 'ios'],
+        surum: '0.76.0',
+        tarih: '2026-12-09',
+        baslik: 'Cemaatle kıldığınızı işaretleyin',
+        aciklama:
+            'Ana ekrandaki düğmeye dokunmak bugünkü gibi işaretler. Cemaatle kıldıysanız düğmeyi yarım saniye basılı tutun.',
+        detayAciklama:
+            'Cemaatle kılınan vakit 5 yerine 8 puan kazandırır. Yanlış işaretlediyseniz kılınmış düğmeyi yeniden basılı tutun; dokunmak işareti bugünkü gibi kaldırır. Kaç vakti cemaatle kıldığınız İlerleme ekranında aylık olarak görünür.',
+        ikon: 'users',
+        kartGoster: false,
+        detaylar: [
+            'Bildirim, saat ve widget\'tan "Kıldım" tek başına kaydeder',
+            'Uygulama camide olduğunuzu bilse de kendiliğinden işaretlemez, yalnız hatırlatır',
+        ],
+        ceviri: {
+            en: {
+                baslik: 'Mark prayers made in congregation',
+                aciklama:
+                    'Tapping the button on the home screen marks the prayer as before. If you prayed in congregation, press and hold it for half a second.',
+                detayAciklama:
+                    'A prayer made in congregation earns 8 points instead of 5. If you marked it by mistake, press and hold the button again; tapping still removes the mark. The Progress screen shows how many prayers you made in congregation each month.',
+                detaylar: [
+                    '"I\'ve prayed" from a notification, watch or widget records the prayer as made alone',
+                    'Even when the app knows you are at a mosque, it only reminds you and never marks it for you',
+                ],
+            },
+        },
+    },
     // Takvim çakışması uyarısı (#291) + ortak model (PR-C) + sayılan takvim seçimi — varsayılan kapalı, açık rıza ile açılır.
     {
         id: 'takvim-cakismasi-uyarisi',

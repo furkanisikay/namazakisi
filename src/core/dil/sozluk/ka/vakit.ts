@@ -22,6 +22,9 @@ export const vakit: Sozluk['vakit'] = {
   eylem: { kildim: 'ვილოცე', kilindi: 'შესრულებულია' },
   kerahatVakti: 'აკრძალული დრო',
   isaretle: 'შესრულებულად მონიშვნა',
+  cemaatleKildim: 'ჯამაათით ვილოცე',
+  cemaatleKilindi: 'შესრულებულია ჯამაათით',
+  tekBasinaKildim: 'მარტო ვილოცე',
   geriAlEtiketi: '{durum}, შეეხეთ გასაუქმებლად',
   geriAlindi: 'მონიშვნა მოიხსნა',
 };

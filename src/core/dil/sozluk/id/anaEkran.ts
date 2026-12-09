@@ -25,6 +25,8 @@ export const anaEkran: Sozluk['anaEkran'] = {
     kalanSure: 'Sisa waktu',
     puan: cogul({ other: '+{n} poin' }),
     seriniziKoruyun: 'Jaga runtunan Anda',
+    cemaatIpucu: 'Tekan lama: berjamaah {puan}',
+    camideIpucu: 'Anda di masjid. Jika salat berjamaah, tekan lama',
     girmesineKalan: 'Menuju masuk waktu',
     cikmasinaKalan: 'Menuju akhir waktu',
     gpsAktif: 'GPS aktif',

@@ -28,6 +28,9 @@ export const vakit: Sozluk['vakit'] = {
   eylem: { kildim: 'Молитву здійснено', kilindi: 'Здійснено' },
   kerahatVakti: 'Небажаний час',
   isaretle: 'Позначити як здійснену',
+  cemaatleKildim: 'Молитву здійснено в громаді',
+  cemaatleKilindi: 'Здійснено в громаді',
+  tekBasinaKildim: 'Молився сам',
   geriAlEtiketi: '{durum}, торкніться, щоб скасувати',
   geriAlindi: 'Позначку знято',
 };

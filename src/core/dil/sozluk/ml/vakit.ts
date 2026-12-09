@@ -32,6 +32,9 @@ export const vakit: Sozluk['vakit'] = {
   eylem: { kildim: 'ഞാൻ നമസ്കരിച്ചു', kilindi: 'നമസ്കരിച്ചു' },
   kerahatVakti: 'കറാഹത്ത് സമയം',
   isaretle: 'നമസ്കരിച്ചതായി അടയാളപ്പെടുത്തുക',
+  cemaatleKildim: 'ജമാഅത്തായി നമസ്കരിച്ചു',
+  cemaatleKilindi: 'ജമാഅത്തായി നമസ്കരിച്ചു',
+  tekBasinaKildim: 'ഒറ്റയ്ക്ക് നമസ്കരിച്ചു',
   geriAlEtiketi: '{durum}, പഴയപടിയാക്കാൻ ടാപ്പ് ചെയ്യുക',
   geriAlindi: 'അടയാളം നീക്കി',
 };

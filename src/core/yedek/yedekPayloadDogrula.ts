@@ -15,7 +15,7 @@
  * react-native / depolama import ETMEZ; ASLA fırlatmaz.
  */
 
-import { NamazAdi } from '../constants/UygulamaSabitleri';
+import { NamazAdi, cemaatAnahtari } from '../constants/UygulamaSabitleri';
 import type { VakitAdi } from '../types';
 import type { GunNamazHaritasi, NamazGunleri, YedekPayload } from '../types/YedeklemeTipleri';
 import type { KullaniciRozeti } from '../types/SeriTipleri';
@@ -49,6 +49,7 @@ const ROZET_KIMLIGI = /^[A-Za-z0-9_.-]{1,64}$/;
 
 /** Namaz kaydı anahtarları (gün haritası). Enum değerleri depolama kimliğidir. */
 const NAMAZ_ADLARI: ReadonlySet<string> = new Set<string>(Object.values(NamazAdi));
+const CEMAAT_ANAHTARLARI: ReadonlySet<string> = new Set<string>(Object.values(NamazAdi).map(cemaatAnahtari));
 
 /** Kılınmışlık kaydındaki vakit kodları; `VakitAdi`'na eklenen kod buraya yazılmadan derlenmez. */
 const VAKIT_KODLARI: Readonly<Record<VakitAdi, true>> = {
@@ -120,7 +121,7 @@ const namazGunleriniDaralt = (ham: unknown): NamazGunleri => {
     const temiz: GunNamazHaritasi = {};
     for (const ad of Object.keys(gun)) {
       const deger = gun[ad];
-      if (NAMAZ_ADLARI.has(ad) && typeof deger === 'boolean') temiz[ad] = deger;
+      if ((NAMAZ_ADLARI.has(ad) || CEMAAT_ANAHTARLARI.has(ad)) && typeof deger === 'boolean') temiz[ad] = deger;
     }
     sonuc[tarih] = temiz;
   }

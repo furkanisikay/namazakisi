@@ -30,6 +30,9 @@ export const vakit: Sozluk['vakit'] = {
   eylem: { kildim: 'Rezei', kilindi: 'Rezada' },
   kerahatVakti: 'Horário proibido',
   isaretle: 'Marcar como rezada',
+  cemaatleKildim: 'Rezei em congregação',
+  cemaatleKilindi: 'Rezada em congregação',
+  tekBasinaKildim: 'Rezei sozinho',
   geriAlEtiketi: '{durum}, toque para anular',
   geriAlindi: 'Marca removida',
 };

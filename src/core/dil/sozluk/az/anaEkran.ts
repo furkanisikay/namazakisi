@@ -25,6 +25,8 @@ export const anaEkran: Sozluk['anaEkran'] = {
     kalanSure: 'Qalan vaxt',
     puan: cogul({ one: '+{n} xal', other: '+{n} xal' }),
     seriniziKoruyun: 'Seriyanızı qoruyun',
+    cemaatIpucu: 'Basıb saxlayın: camaatla {puan}',
+    camideIpucu: 'Məsciddəsiniz. Camaatla qıldınızsa, basıb saxlayın',
     girmesineKalan: 'Vaxtın daxil olmasına qalan',
     cikmasinaKalan: 'Vaxtın çıxmasına qalan',
     gpsAktif: 'GPS aktivdir',

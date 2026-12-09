@@ -22,6 +22,9 @@ export const vakit: Sozluk['vakit'] = {
   eylem: { kildim: '예배 드렸어요', kilindi: '예배 완료' },
   kerahatVakti: '예배를 삼가는 시간',
   isaretle: '예배 완료로 표시',
+  cemaatleKildim: '회중과 함께 예배했어요',
+  cemaatleKilindi: '회중 예배 완료',
+  tekBasinaKildim: '혼자 예배했어요',
   geriAlEtiketi: '{durum}, 취소하려면 탭하세요',
   geriAlindi: '표시를 해제했습니다',
 };
