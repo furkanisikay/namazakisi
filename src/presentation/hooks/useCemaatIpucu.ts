@@ -38,7 +38,8 @@ export function useCemaatIpucu(): CemaatIpucu {
     }, []);
 
     const kullanildi = useCallback(() => {
-        setIpucu(false);
+        // Satır düğme dönüşürken zaten kalkar; hemen değişseydi bir an "Serinizi koruyun"a dönerdi.
+        setTimeout(() => setIpucu(false), 1000);
         void Depolama.yaz(DEPOLAMA_ANAHTARLARI.CEMAAT_IPUCU_KULLANILDI, true).catch(() => undefined);
     }, []);
 
