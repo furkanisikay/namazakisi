@@ -17,6 +17,7 @@ import type { VakitAdi } from '../../core/types';
 import type { DefterGirdisi } from '../../core/bildirim/bildirimDefteri';
 import { LocalVakitBildirimServisi } from '../../data/local/LocalVakitBildirimServisi';
 import { LocalCumaHatirlatmaServisi } from '../../data/local/LocalCumaHatirlatmaServisi';
+import { LocalOrucServisi } from '../../data/local/LocalOrucServisi';
 import { LocalYatisHatirlatmaServisi } from '../../data/local/LocalYatisHatirlatmaServisi';
 import { LocalCamiyeGitServisi } from '../../data/local/LocalCamiyeGitServisi';
 import { LocalSaatAyarlariServisi } from '../../data/local/LocalSaatAyarlariServisi';
@@ -34,6 +35,7 @@ export type DefterDisGirdisi = Pick<
     DefterGirdisi,
     | 'vakitBildirimi'
     | 'cuma'
+    | 'oruc'
     | 'camiyeGit'
     | 'gunSonu'
     | 'gunSonuKilinan'
@@ -57,7 +59,7 @@ const guvenli = async <T>(ad: string, is: () => Promise<T>): Promise<T | null> =
 export async function defterDisGirdisiniOku(): Promise<DefterDisGirdisi> {
     const bugun = bugunuAl();
     const dun = dunuAl();
-    const [vakitBildirimi, cuma, camiyeGit, seri, kilinanBugun, kilinanDun, ozelGundeMi, yatis, alarmKit, saat] = await Promise.all([
+    const [vakitBildirimi, cuma, camiyeGit, seri, kilinanBugun, kilinanDun, ozelGundeMi, yatis, alarmKit, saat, oruc] = await Promise.all([
         guvenli('vakit bildirimi', () => LocalVakitBildirimServisi.getAyarlar()),
         guvenli('cuma', () => LocalCumaHatirlatmaServisi.getAyarlar()),
         guvenli('camiye git', () => LocalCamiyeGitServisi.getAyarlar()),
@@ -73,6 +75,7 @@ export async function defterDisGirdisiniOku(): Promise<DefterDisGirdisi> {
         guvenli('alarmkit', () => alarmKitDurumu()),
         // Saat iş bölümü (saat W3): muhafız/nafile servisleriyle AYNI kayıt.
         guvenli('saat', () => LocalSaatAyarlariServisi.teslimBaglaminiOku()),
+        guvenli('oruc', () => LocalOrucServisi.getAyarlar()),
     ]);
     // Takvim çakışması (issue #291): yalnız AÇIKKEN takvim okunur; servisle AYNI
     // okuyucu + süzgeç. İzin yoksa servis de hiçbir şey kurmaz → null.
@@ -92,6 +95,7 @@ export async function defterDisGirdisiniOku(): Promise<DefterDisGirdisi> {
     return {
         vakitBildirimi,
         cuma,
+        oruc,
         camiyeGit,
         gunSonu: seri,
         // Servisle AYNI okuyucu (yalnız namaz kaydı) — tam güne tetik sayılmaz.

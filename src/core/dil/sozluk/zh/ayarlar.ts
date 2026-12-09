@@ -49,6 +49,7 @@ export const ayarlar: Sozluk['ayarlar'] = {
     sadeGorunum: { baslik: '简洁视图', kelimeler: '简洁,简洁视图,大字体,老年人,易用视图,朗读' },
     vakitBildirimleri: { baslik: '礼拜时间到时', kelimeler: '宣礼,礼拜通知,礼拜时间,时间已到' },
     cumaHatirlatmasi: { baslik: '主麻礼拜', kelimeler: '主麻,聚礼,周五礼拜,演讲' },
+    orucSahur: { baslik: '斋戒与封斋', kelimeler: '斋戒,封斋,封斋饭,叫醒封斋,副功斋,周一周四,还补斋,斋月,晨礼' },
     yatisHatirlatmasi: { baslik: '睡前', kelimeler: '睡觉时间,睡眠,宵礼,一天结束回顾,还补' },
     camiyeGitHatirlatmasi: { baslik: '前往清真寺的时间', kelimeler: '清真寺,去清真寺,步行,集体礼拜,宣礼前,在清真寺礼拜' },
     takvimCakismaUyarisi: { baslik: '如果会议冲突', kelimeler: '日历,会议,活动,重叠,冲突,日程' },

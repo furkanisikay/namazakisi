@@ -49,6 +49,7 @@ export const ayarlar: Sozluk['ayarlar'] = {
     sadeGorunum: { baslik: 'Chế độ đơn giản', kelimeler: 'đơn giản, chế độ đơn giản, chữ lớn, người cao tuổi, dễ nhìn, đọc to' },
     vakitBildirimleri: { baslik: 'Khi vào giờ Salah', kelimeler: 'azan, thông báo salah, giờ salah, đã vào giờ' },
     cumaHatirlatmasi: { baslik: 'Salah Jumu’ah', kelimeler: 'jumu’ah, jummah, thứ sáu, salah thứ sáu, khutbah' },
+    orucSahur: { baslik: 'Nhịn chay và Suhur', kelimeler: 'nhịn chay, suhur, sahur, đánh thức suhur, nhịn chay tự nguyện, thứ hai thứ năm, nhịn bù, ramadan, fajr' },
     yatisHatirlatmasi: { baslik: 'Trước khi ngủ', kelimeler: 'giờ ngủ, ngủ, isha, ‘isha’, xem lại cuối ngày, salah bù, qada' },
     camiyeGitHatirlatmasi: { baslik: 'Đến lúc đi Masjid', kelimeler: 'masjid, thánh đường, đi masjid, đi bộ, jama‘ah, trước azan, hành lễ tại masjid' },
     takvimCakismaUyarisi: { baslik: 'Nếu cuộc họp bị trùng', kelimeler: 'lịch, cuộc họp, sự kiện, trùng, xung đột, lịch trình' },

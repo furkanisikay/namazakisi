@@ -31,6 +31,8 @@ import { BuHaftaPaneli } from '../components/home/GenisEkranEkleri';
 import { MasaustuGeriSayim } from '../components/home/MasaustuGeriSayim';
 import { SeferilikBilgiKarti, useSeferilikKartiGorunur } from '../components/home/SeferilikBilgiKarti';
 import { useKurulumOnarimi } from '../hooks/useKurulumOnarimi';
+import { useRamazanHazirlik } from '../hooks/useRamazanHazirlik';
+import { ORUC_VARSAYILAN_ESIK_DK } from '../../core/oruc/orucAyarlari';
 import { ONARIM_METINLERI } from '../../core/anaEkran/kurulumOnarimi';
 import { DurumAlani, DurumSeridi, type DurumAlaniOgesi } from '../components/home/DurumAlani';
 import { durumlariBirlestir } from '../../core/anaEkran/durumAlani';
@@ -141,6 +143,9 @@ export const AnaSayfa: React.FC = () => {
   // Proaktif onarım (bildirim / tam zamanlı alarm izni sonradan kapatıldıysa): ayarlara hiç
   // bakmayan kullanıcı da görsün diye ana ekrandaki tek durum alanında.
   const onarim = useKurulumOnarimi();
+  // Ramazan'dan birkaç gün önce tek dokunuşla sahura kaldırma (issue #426).
+  const ramazanHazirlik = useRamazanHazirlik();
+  const orucEsikDk = useAppSelector((s) => Math.max(...(s.oruc?.ayarlar.adimlar ?? []).map((a) => a.esikDk), 0));
 
   // Stabil callbackler (gereksiz re-render önlemek için)
   const handleTarihTikla = useCallback(() => setTarihSeciciGorunur(true), []);
@@ -902,6 +907,46 @@ export const AnaSayfa: React.FC = () => {
                 <TouchableOpacity
                   testID="durum-kurulum-ertele"
                   onPress={onarim.ertele}
+                  accessibilityRole="button"
+                  style={{ minHeight: 44, paddingHorizontal: 12, justifyContent: 'center' }}
+                >
+                  <Text style={{ color: renkler.metinIkincil, fontSize: 14 }}>{ma.durumAlani.simdiDegil}</Text>
+                </TouchableOpacity>
+              </View>
+            }
+          />
+        ),
+      });
+    }
+    if (aktifGunKontrol && ramazanHazirlik.ramazan) {
+      const r = ramazanHazirlik.ramazan;
+      const basladi = r.baslangic <= tarihiISOFormatinaCevir(new Date());
+      const t = metinler.tarih;
+      const tarih = `${Number(r.baslangic.slice(8, 10))} ${t.aylar[Number(r.baslangic.slice(5, 7)) - 1]}`;
+      const mo = metinler.oruc;
+      ogeler.push({
+        anahtar: 'ramazanHazirlik',
+        ozet: mo.hazirlikOzet,
+        dugum: (
+          <DurumSeridi
+            testID="durum-ramazan-hazirlik"
+            ikon="moon"
+            renk={renkler.birincil}
+            baslik={basladi ? mo.hazirlikBaslikBasladi : bicim(mo.hazirlikBaslik, { tarih })}
+            metin={bicim(mo.hazirlikMetin, { dk: orucEsikDk || ORUC_VARSAYILAN_ESIK_DK })}
+            alt={
+              <View style={{ flexDirection: 'row', marginTop: 10 }}>
+                <TouchableOpacity
+                  testID="durum-ramazan-hazirlik-ac"
+                  onPress={ramazanHazirlik.ac}
+                  accessibilityRole="button"
+                  style={{ minHeight: 44, paddingHorizontal: 16, borderRadius: 12, backgroundColor: renkler.birincil, justifyContent: 'center', marginRight: 10 }}
+                >
+                  <Text style={{ color: '#FFFFFF', fontWeight: '700', fontSize: 14 }}>{mo.hazirlikEylem}</Text>
+                </TouchableOpacity>
+                <TouchableOpacity
+                  testID="durum-ramazan-hazirlik-kapat"
+                  onPress={ramazanHazirlik.kapat}
                   accessibilityRole="button"
                   style={{ minHeight: 44, paddingHorizontal: 12, justifyContent: 'center' }}
                 >

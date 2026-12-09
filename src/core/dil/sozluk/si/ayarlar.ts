@@ -48,6 +48,7 @@ export const ayarlar: Sozluk['ayarlar'] = {
     sadeGorunum: { baslik: 'සරල දසුන', kelimeler: 'සරල, සරල දසුන, විශාල අකුරු, වැඩිහිටි, පහසු දසුන, හඬින් කියවීම' },
     vakitBildirimleri: { baslik: 'සලාත් වේලාවේදී', kelimeler: 'අදාන්, සලාත් දැනුම්දීම, සලාත් වේලාව, වේලාව එළඹ ඇත' },
     cumaHatirlatmasi: { baslik: 'ජුමුආ සලාතය', kelimeler: 'ජුමුආ, ජුම්ආ, සිකුරාදා සලාතය, කුත්බාව' },
+    orucSahur: { baslik: 'උපවාසය සහ සහර්', kelimeler: 'උපවාසය, සහර්, සහර් සඳහා අවදි කිරීම, නෆ්ල් උපවාසය, සඳුදා බ්‍රහස්පතින්දා, අතපසු වූ උපවාස, රමළාන්, ෆජ්ර්, sahur' },
     yatisHatirlatmasi: { baslik: 'නින්දට පෙර', kelimeler: 'නින්දට යන වේලාව, නින්ද, ඉෂා, දින අවසාන සමාලෝචනය, අතපසු සලාත්' },
     camiyeGitHatirlatmasi: { baslik: 'මස්ජිදයට පිටත් වීමට වේලාව', kelimeler: 'මස්ජිදය, මස්ජිදයට යන්න, ඇවිදීම, ජමාඅත්, අදාන්ට පෙර, මස්ජිදයේ සලාතය' },
     takvimCakismaUyarisi: { baslik: 'රැස්වීමක් ගැටෙන්නේ නම්', kelimeler: 'දින දර්ශනය, රැස්වීම, සිදුවීම, ගැටුම, නොගැළපීම, න්‍යාය පත්‍රය' },

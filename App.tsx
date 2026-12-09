@@ -32,6 +32,8 @@ import { seriSayacAyarlariniHazirla } from './src/domain/services/SeriSayacHazir
 import { gunSonuDinleyicisiniBaslat, gunSonuHatirlatmalariniGuncelle } from './src/domain/services/GunSonuHatirlaticiServisi';
 import { VakitBildirimYoneticiServisi } from './src/domain/services/VakitBildirimYoneticiServisi';
 import { CumaHatirlatmaServisi } from './src/domain/services/CumaHatirlatmaServisi';
+import { OrucHatirlatmaServisi } from './src/domain/services/OrucHatirlatmaServisi';
+import { orucAyarlariniYukle } from './src/presentation/store/orucSlice';
 import { cumaHatirlatmaAyarlariniYukle } from './src/presentation/store/cumaHatirlatmaSlice';
 import { yatisHatirlatmaAyarlariniYukle } from './src/presentation/store/yatisHatirlatmaSlice';
 import { YatisHatirlatmaServisi } from './src/domain/services/YatisHatirlatmaServisi';
@@ -297,6 +299,8 @@ const arkaplanMuhafiziBildirimleriniPlanla = async () => {
       store.dispatch(iftarSayacAyarlariniYukle()),
       store.dispatch(sahurSayacAyarlariniYukle()),
       store.dispatch(cumaHatirlatmaAyarlariniYukle()),
+      // Ana ekrandaki Ramazan hazırlık kartı bu slice'ı okur → açılışta hidrate edilir.
+      store.dispatch(orucAyarlariniYukle()),
       store.dispatch(yatisHatirlatmaAyarlariniYukle()),
       store.dispatch(camiyeGitAyarlariniYukle()),
       // Ana ekran nafile şeridi bu slice'ı okur → açılışta HİDRATE edilmeli
@@ -339,6 +343,8 @@ const arkaplanMuhafiziBildirimleriniPlanla = async () => {
       // Koordinat PARAMETRE gecilir: servis bellek-ici hesaplayici konfigine bagli
       // olsaydi arka plan/headless yollarinda sessizce hicbir sey planlamazdi.
       CumaHatirlatmaServisi.getInstance().hatirlatmalariGuncelle(konumState.koordinatlar),
+      // Sahura kaldırma (issue #426) — 7/3 günlük pencere her açılışta tazelenir.
+      OrucHatirlatmaServisi.getInstance().hatirlatmalariGuncelle(konumState.koordinatlar),
       // "Camide kılacağım" (issue #292) — 7/3 günlük pencere her açılışta tazelenir.
       CamiyeGitHatirlatmaServisi.getInstance().hatirlatmalariGuncelle(konumState.koordinatlar),
       // Nafile hatırlatmaları (issue #77) — 3 gün / 7 gece pencere her açılışta tazelenir.

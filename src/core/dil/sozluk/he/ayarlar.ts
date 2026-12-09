@@ -48,6 +48,7 @@ export const ayarlar: Sozluk['ayarlar'] = {
     sadeGorunum: { baslik: 'תצוגה פשוטה', kelimeler: 'פשוט, תצוגה פשוטה, טקסט גדול, מבוגרים, קל, תצוגה נוחה, הקראה בקול' },
     vakitBildirimleri: { baslik: 'כשזמן התפילה מגיע', kelimeler: "אד'אן, התראת זמן, זמן תפילה, הזמן הגיע" },
     cumaHatirlatmasi: { baslik: "תפילת ג'ומעה", kelimeler: "ג'ומעה, תפילת ג'ומעה, חוטבה, יום שישי" },
+    orucSahur: { baslik: 'צום וסחור', kelimeler: "צום, סחור, השכמה לסחור, צום רשות, שני וחמישי, צום השלמה, רמדאן, פג'ר, sahur, suhoor" },
     yatisHatirlatmasi: { baslik: 'לפני השינה', kelimeler: 'שינה, לפני השינה, עשאא, חשבון סוף היום, השלמה' },
     camiyeGitHatirlatmasi: { baslik: 'זמן היציאה למסגד', kelimeler: "מסגד, ללכת למסגד, הליכה, תפילה בציבור, לפני האד'אן, אתפלל במסגד" },
     takvimCakismaUyarisi: { baslik: 'אם פגישה חופפת', kelimeler: 'יומן, פגישה, אירוע, חפיפה, לוח זמנים' },

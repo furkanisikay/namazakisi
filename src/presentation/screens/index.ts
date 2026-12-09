@@ -20,6 +20,7 @@ export { HatirlatmalarSayfasi } from './Hatirlatmalar/HatirlatmalarSayfasi';
 export {
   VakitGirinceSayfasi,
   CumaHatirlatmaSayfasi,
+  OrucSayfasi,
   CamiyeGitSayfasi,
   YatisHatirlatmaSayfasi,
   TakvimCakismaSayfasi,
@@ -36,7 +37,6 @@ export { CamilerimSayfasi } from './CamilerimSayfasi';
 export { SeriHedefAyarlariSayfasi } from './SeriHedefAyarlariSayfasi';
 export { MuhafizAyarlariSayfasi } from './MuhafizAyarlariSayfasi';
 export { HakkindaSayfasi } from './HakkindaSayfasi';
-export { RamazanAyarlariSayfasi } from './RamazanAyarlariSayfasi';
 export { NafileAyarlariSayfasi } from './NafileAyarlariSayfasi';
 export { NowBarAyarlariSayfasi } from './NowBarAyarlariSayfasi';
 export { NamazdaSessizSayfasi } from './NamazdaSessizSayfasi';

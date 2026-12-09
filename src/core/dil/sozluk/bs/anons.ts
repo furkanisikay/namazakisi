@@ -35,6 +35,11 @@ export const anons: Sozluk['anons'] = {
       'Vrijeme je da krenete u džamiju, {vakit} za {süre} minuta.',
       'Krenite u džamiju na namaz, {vakit}.',
     ],
+    oruc: [
+      'Vrijeme je sehura, do zore još {süre} minuta. Ustanite.',
+      'Do zore je još {süre} minuta. Ustanite na sehur i zanijetite post.',
+      'Ustanite, vrijeme je sehura.',
+    ],
     yatis: [
       'Klanjajte jaciju prije spavanja.',
       'Vrijeme jacije još traje, stanite na namaz prije spavanja.',

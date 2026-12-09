@@ -48,6 +48,7 @@ export const ayarlar: Sozluk['ayarlar'] = {
     sadeGorunum: { baslik: 'シンプル表示', kelimeler: 'シンプル、シンプル表示、大きな文字、高齢者、見やすい表示、読み上げ' },
     vakitBildirimleri: { baslik: '礼拝時間になったとき', kelimeler: 'アザーン、礼拝の通知、礼拝時間、時間になった' },
     cumaHatirlatmasi: { baslik: '金曜礼拝', kelimeler: '金曜礼拝、ジュムア、金曜日の礼拝、フトバ' },
+    orucSahur: { baslik: '断食とサフール', kelimeler: '断食、サフール、サフールに起こす、任意の断食、月曜日 木曜日、やり直しの断食、ラマダーン、ファジュル' },
     yatisHatirlatmasi: { baslik: '寝る前', kelimeler: '就寝、睡眠、イシャー、一日の振り返り、やり直し' },
     camiyeGitHatirlatmasi: { baslik: 'モスクへ出発する時間', kelimeler: 'モスク、モスクへ行く、徒歩、集団礼拝、アザーンの前、モスクで礼拝' },
     takvimCakismaUyarisi: { baslik: '予定が重なる場合', kelimeler: 'カレンダー、会議、予定、重なり、衝突、スケジュール' },

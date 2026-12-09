@@ -31,6 +31,11 @@ export const anons: Sozluk['anons'] = {
       'Kye kiseera okugenda ku muzikiti, eddakiika {süre} {vakit} etuuke.',
       'Genda ku muzikiti olwa {vakit}.',
     ],
+    oruc: [
+      'Kye kiseera kya sahur, esigadde eddakiika {süre} Subuhi etuuke. Golokoka.',
+      'Esigadde eddakiika {süre} Subuhi etuuke. Lya sahur, okole niyya.',
+      'Golokoka, kye kiseera kya sahur.',
+    ],
     yatis: ['Saala Ishai nga tonnagenda kwebaka.', 'Ekiseera kya Ishai kikyagenda, yimirira osaale nga tonnebaka.', 'Toyebaka nga tonnasaala Ishai.'],
     takvim: [
       'Omukolo mu kalenda yo gugwa mu kiseera kya {vakit}.',

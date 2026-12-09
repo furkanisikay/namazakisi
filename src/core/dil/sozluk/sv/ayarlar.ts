@@ -48,6 +48,7 @@ export const ayarlar: Sozluk['ayarlar'] = {
     sadeGorunum: { baslik: 'Enkel vy', kelimeler: 'enkel, enkel vy, stor text, äldre, lättläst vy, uppläsning' },
     vakitBildirimleri: { baslik: 'Vid bönetiden', kelimeler: 'böneutrop, adhan, böneavisering, bönetid, tiden har börjat' },
     cumaHatirlatmasi: { baslik: 'Fredagsbön', kelimeler: "fredagsbön, jumu'ah, fredag, khutba" },
+    orucSahur: { baslik: 'Fasta och suhur', kelimeler: 'fasta, suhur, sahur, väck mig till suhur, frivillig fasta, måndag torsdag, qada-fasta, ramadan, fajr' },
     yatisHatirlatmasi: { baslik: 'Innan du sover', kelimeler: 'läggdags, sömn, isha, genomgång vid dagens slut, qada' },
     camiyeGitHatirlatmasi: { baslik: 'Dags att gå till moskén', kelimeler: 'moské, gå till moskén, promenad, församling, före böneutropet, be i moskén' },
     takvimCakismaUyarisi: { baslik: 'Om ett möte krockar', kelimeler: 'kalender, möte, händelse, krock, överlappning, agenda' },

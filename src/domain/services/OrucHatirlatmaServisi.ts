@@ -1,0 +1,217 @@
+import { hatirlatmaKurulabilirMi } from '../../data/local/LocalCihazRoluServisi';
+import { bildirimleriTopluIptalEt, tazePlanliBildirimOkuyucu, type PlanliBildirimOkuyucu } from './planliBildirimOkuyucu';
+import { Platform } from 'react-native';
+import { Logger } from '../../core/utils/Logger';
+import { LocalOrucServisi } from '../../data/local/LocalOrucServisi';
+import { BILDIRIM_SABITLERI } from '../../core/constants/UygulamaSabitleri';
+import { ORUC_ID_ONEKI, ORUC_UFKU_GUN, orucPlaniOlustur, type OrucPlanKaydi } from '../../core/bildirim/orucPlani';
+import { ANDROID_ORUC_PAYI, IOS_ALARMKIT_ORUC_PAYI } from '../../core/bildirim/butceSabitleri';
+import { onekSahipligi } from '../../core/muhafiz/teslimSahipligi';
+import type { OrucAyarlari } from '../../core/oruc/orucAyarlari';
+import { metin } from '../../core/dil/aktifDil';
+import { ozelGunSuzgeciniOku } from '../../data/local/LocalOzelGunOkuyucu';
+import type { MuhafizTeslimcisi } from './MuhafizTeslimcisi';
+
+/** Bildirim id öneki — temizlik bu önekle SÜZER (tek kaynak: `core/bildirim/orucPlani.ts`). */
+const ID_ONEKI = ORUC_ID_ONEKI;
+
+export interface OrucKoordinat {
+    lat: number;
+    lng: number;
+}
+
+/** Bildirim `data` yükü — muhafız yükü DEĞİL ("Kıldım" FARZ sabahı yazmasın). */
+export const ORUC_BILDIRIM_VERISI = { tip: 'oruc_sahur' } as const;
+
+/**
+ * ORUÇ TESLİMCİSİ — cuma deseni: muhafızla AYNI teslim katmanı, AYRI örnek (tur bütçesi ve
+ * iOS slot ölçümü karışmasın). Kanalları muhafız toplar (`ekHatirlatmaKaynaklari`).
+ */
+let _teslimci: MuhafizTeslimcisi | null = null;
+
+export function orucTeslimcisiniAl(): MuhafizTeslimcisi {
+    if (_teslimci) return _teslimci;
+    if (Platform.OS === 'ios') {
+        const { IosMuhafizTeslimcisi } =
+            require('./IosMuhafizTeslimcisi') as typeof import('./IosMuhafizTeslimcisi');
+        _teslimci = new IosMuhafizTeslimcisi({
+            sahiplik: onekSahipligi(ID_ONEKI),
+            matrissizAnons: true,
+            alarmDestegi: true,
+            alarmKitPayi: IOS_ALARMKIT_ORUC_PAYI,
+        });
+    } else {
+        const { AndroidMuhafizTeslimcisi } =
+            require('./AndroidMuhafizTeslimcisi') as typeof import('./AndroidMuhafizTeslimcisi');
+        _teslimci = new AndroidMuhafizTeslimcisi({
+            alarmButcesi: ANDROID_ORUC_PAYI,
+            kanalHazirligi: async (m) => m,
+            sahiplik: onekSahipligi(ID_ONEKI),
+            alarmDestegi: true,
+            alarmKanalTemizligi: false,
+        });
+    }
+    return _teslimci;
+}
+
+/** Test / özel senaryo: teslimciyi ayarla (`null` → platformdan yeniden türet). */
+export function orucTeslimcisiniAyarla(teslimci: MuhafizTeslimcisi | null): void {
+    _teslimci = teslimci;
+}
+
+/** Native önekli anons iptali — tembel yüklenir (köprü grafiği testlere sızmasın). */
+function anonslariOnekleIptalEt(onek: string): void {
+    if (Platform.OS !== 'android') return;
+    try {
+        const { iptalEtOnekliAnonslar } =
+            require('../../../modules/expo-countdown-notification/src') as typeof import('../../../modules/expo-countdown-notification/src');
+        iptalEtOnekliAnonslar(onek);
+    } catch (e) {
+        Logger.error('OrucHatirlatma', 'Anons alarmlari iptal edilemedi', e);
+    }
+}
+
+/**
+ * Sahura kaldırma (issue #426). Oruç günlerinin imsağından önce, adım düzeniyle (bildirim,
+ * sesli okuma, titreşim, gerçek alarm). "Kıldım" YOK: bildirim kategorisizdir, gerçek alarm
+ * BİLGİ türüdür (yalnız "Kapat"); FARZ sabah asla buradan yazılmaz. Erteleme yok.
+ * Koordinat PARAMETREDİR (headless görevde bellek-içi konfig boştur).
+ */
+export class OrucHatirlatmaServisi {
+    private static instance: OrucHatirlatmaServisi;
+    /** Süren planlama — iç içe "temizle → planla" ayrışmasın (cuma deseni). */
+    private surenPlanlama: Promise<void> | null = null;
+
+    private constructor() { }
+
+    public static getInstance(): OrucHatirlatmaServisi {
+        if (!OrucHatirlatmaServisi.instance) {
+            OrucHatirlatmaServisi.instance = new OrucHatirlatmaServisi();
+        }
+        return OrucHatirlatmaServisi.instance;
+    }
+
+    /** @param okuyucu 15 dk turunun paylaşılan okuyucusu (D-15); verilmezse taze okunur. */
+    public async hatirlatmalariGuncelle(
+        koordinatlar: OrucKoordinat | null,
+        okuyucu: PlanliBildirimOkuyucu = tazePlanliBildirimOkuyucu
+    ): Promise<void> {
+        const onceki = this.surenPlanlama ?? Promise.resolve();
+        const bu = onceki
+            .catch(() => { /* onceki turun hatasi bu turu dusurmez */ })
+            .then(() => this.planlamayiCalistir(koordinatlar, okuyucu));
+        this.surenPlanlama = bu;
+        try {
+            await bu;
+        } finally {
+            if (this.surenPlanlama === bu) this.surenPlanlama = null;
+        }
+    }
+
+    private async planlamayiCalistir(koordinatlar: OrucKoordinat | null, okuyucu: PlanliBildirimOkuyucu): Promise<void> {
+        const ayarlar = await this.sesleriDogrula(await LocalOrucServisi.getAyarlar());
+
+        if (!ayarlar.aktif || !(await hatirlatmaKurulabilirMi())) {
+            await this.mevcutlariTemizle(okuyucu);
+            // Bekleyen gerçek alarmları teslimcinin hazırlığı önekle siler.
+            const teslimci = orucTeslimcisiniAl();
+            try {
+                await teslimci.hazirla();
+            } finally {
+                await teslimci.tamamla?.();
+            }
+            return;
+        }
+
+        // (0,0) = konum yüklenmemiş; bayat plan plansızlıktan iyidir.
+        if (!koordinatlar || (koordinatlar.lat === 0 && koordinatlar.lng === 0)) {
+            Logger.warn('OrucHatirlatma', 'Konum yok, mevcut plan korunuyor');
+            return;
+        }
+
+        await this.kanallariHazirla(ayarlar);
+        await this.mevcutlariTemizle(okuyucu);
+
+        // Mazeret günü (özel gün kapısı): o gün oruç tutulmaz, sahur kurulmaz.
+        const ozelGundeMi = await ozelGunSuzgeciniOku();
+        const android = Platform.OS === 'android';
+        const plan = orucPlaniOlustur(koordinatlar, ayarlar, new Date(), ozelGundeMi, {
+            ufukGun: android ? ORUC_UFKU_GUN.android : ORUC_UFKU_GUN.ios,
+            ...(android ? { alarmButcesi: ANDROID_ORUC_PAYI } : {}),
+        });
+
+        const teslimci = orucTeslimcisiniAl();
+        try {
+            await teslimci.hazirla();
+            for (const kayit of plan) {
+                await this.tekHatirlatmaPlanla(teslimci, kayit);
+            }
+        } finally {
+            await teslimci.tamamla?.();
+        }
+    }
+
+    private async tekHatirlatmaPlanla(teslimci: MuhafizTeslimcisi, kayit: OrucPlanKaydi): Promise<void> {
+        try {
+            await teslimci.uyariPlanla({
+                id: kayit.id,
+                baslik: kayit.baslik,
+                mesaj: kayit.govde,
+                zaman: kayit.zaman,
+                uyari: kayit.uyari,
+                // Pencere imsakta biter; kimlik sabah vaktidir ama yük muhafız yükü değildir.
+                vakit: 'imsak',
+                muhafizVakti: 'imsak',
+                tarih: kayit.tarih,
+                yon: 'cikisaDogru',
+                cikis: kayit.imsak,
+                ozel: {
+                    veri: { ...ORUC_BILDIRIM_VERISI, tarih: kayit.tarih },
+                    kategori: null,
+                    varsayilanKanalId: BILDIRIM_SABITLERI.KANALLAR.VAKIT_BILDIRIM,
+                    varsayilanSistemSesi: true,
+                    alarmAdi: metin().oruc.alarmAdi,
+                    alarmTuru: 'bilgi',
+                },
+            });
+        } catch (e) {
+            Logger.error('OrucHatirlatma', 'Planlama hatasi', e);
+        }
+    }
+
+    private async sesleriDogrula(ayarlar: OrucAyarlari): Promise<OrucAyarlari> {
+        if (Platform.OS !== 'android') return ayarlar;
+        try {
+            const { MuhafizKanalServisi } =
+                require('./MuhafizKanalServisi') as typeof import('./MuhafizKanalServisi');
+            return await MuhafizKanalServisi.adimSesleriniDogrula(ayarlar);
+        } catch (e) {
+            Logger.error('OrucHatirlatma', 'Sesler dogrulanamadi', e);
+            return ayarlar;
+        }
+    }
+
+    private async kanallariHazirla(ayarlar: OrucAyarlari): Promise<void> {
+        if (Platform.OS !== 'android') return;
+        try {
+            const { MuhafizKanalServisi } =
+                require('./MuhafizKanalServisi') as typeof import('./MuhafizKanalServisi');
+            await MuhafizKanalServisi.ekKanallariHazirla([{ yon: 'cikisaDogru', seviyeler: ayarlar.adimlar }]);
+        } catch (e) {
+            Logger.error('OrucHatirlatma', 'Kanallar hazirlanamadi', e);
+        }
+    }
+
+    private async mevcutlariTemizle(okuyucu: PlanliBildirimOkuyucu): Promise<void> {
+        try {
+            const tumu = await okuyucu.oku();
+            await bildirimleriTopluIptalEt(
+                tumu.filter((b) => b.identifier.startsWith(ID_ONEKI)).map((b) => b.identifier),
+                'OrucHatirlatma'
+            );
+        } catch (e) {
+            Logger.error('OrucHatirlatma', 'Temizlik hatasi', e);
+        }
+        anonslariOnekleIptalEt(ID_ONEKI);
+    }
+}

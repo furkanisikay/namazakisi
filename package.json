@@ -1,6 +1,6 @@
 {
   "name": "namazakisi",
-  "version": "0.75.3",
+  "version": "0.76.0",
   "description": "Free & Open Source Prayer App (Sadaqah Jariyah)",
   "license": "GPL-3.0",
   "main": "index.ts",

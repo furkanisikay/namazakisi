@@ -49,6 +49,7 @@ export const ayarlar: Sozluk['ayarlar'] = {
     sadeGorunum: { baslik: 'دیمەنی سادە', kelimeler: 'سادە, دیمەنی سادە, دەقی گەورە, بەتەمەن, دیمەنی ئاسان, خوێندنەوەی دەنگی' },
     vakitBildirimleri: { baslik: 'لە کاتی نوێژدا', kelimeler: 'بانگ, ئاگادارکردنەوەی نوێژ, کاتی نوێژ, کات ھات' },
     cumaHatirlatmasi: { baslik: 'نوێژی ھەینی', kelimeler: 'ھەینی, جومعە, نوێژی ھەینی, وتار' },
+    orucSahur: { baslik: 'ڕۆژوو و پارشێو', kelimeler: 'ڕۆژوو, پارشێو, سحوور, ھەستاندن بۆ پارشێو, ڕۆژووی نافیلە, دووشەممە پێنجشەممە, ڕۆژووی قەزا, ڕەمەزان, بەیانی' },
     yatisHatirlatmasi: { baslik: 'پێش خەوتن', kelimeler: 'کاتی خەوتن, خەو, خەوتنان, پێداچوونەوەی کۆتایی ڕۆژ, قەزا' },
     camiyeGitHatirlatmasi: { baslik: 'کاتی چوون بۆ مزگەوت', kelimeler: 'مزگەوت, چوون بۆ مزگەوت, پیاسە, جەماعەت, پێش بانگ, نوێژ لە مزگەوت' },
     takvimCakismaUyarisi: { baslik: 'پێکدادانی کۆبوونەوە', kelimeler: 'ڕۆژژمێر, کۆبوونەوە, چالاکی, پێکدادان, یەکگرتنەوە, بەرنامە' },

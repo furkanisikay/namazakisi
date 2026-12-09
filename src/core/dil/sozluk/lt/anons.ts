@@ -36,6 +36,11 @@ export const anons: Sozluk['anons'] = {
       'Metas eiti į mečetę, iki {vakit} maldos liko {süre} minučių.',
       'Vykite į mečetę {vakit} maldai.',
     ],
+    oruc: [
+      'Sahuro metas, iki Fajr liko {süre} minučių. Kelkitės.',
+      'Iki Fajr liko {süre} minučių. Pavalgykite sahurą ir pareikškite ketinimą.',
+      'Kelkitės, sahuro metas.',
+    ],
     yatis: ['Prieš eidami miegoti atlikite Isha maldą.', 'Isha laikas dar tęsiasi, stokite maldai prieš miegą.', 'Neikite miegoti neatlikę Isha maldos.'],
     takvim: [
       'Įvykis jūsų kalendoriuje sutampa su {vakit} maldos laiku.',

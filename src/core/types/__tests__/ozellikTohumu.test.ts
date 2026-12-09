@@ -11,6 +11,7 @@ import * as fs from 'fs';
 import * as path from 'path';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { camideyimAyarlariniNormalize } from '../../cami/camideyimAyarlari';
+import { orucAyarlariniNormalize } from '../../oruc/orucAyarlari';
 import { DEPOLAMA_ANAHTARLARI } from '../../constants/UygulamaSabitleri';
 import { LocalNafileServisi } from '../../../data/local/LocalNafileServisi';
 import { LocalYatisHatirlatmaServisi } from '../../../data/local/LocalYatisHatirlatmaServisi';
@@ -206,5 +207,13 @@ describe('ozellik turu tohumu — Camideyim (native SharedPreferences)', () => {
         expect(m).not.toBeNull();
         const cozulmus = m![1].replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
         expect(JSON.parse(cozulmus)).toEqual(camideyimNativeAyarlari());
+    });
+});
+
+describe('ozellik turu tohumu — oruç ve sahur', () => {
+    it('açık tohumlanır ve uygulamanın normalize yolundan DEĞİŞMEDEN geçer', () => {
+        const ham = JSON.parse(ozellikTohumVerisi()[DEPOLAMA_ANAHTARLARI.ORUC_AYARLARI]);
+        expect(ham.aktif).toBe(true);
+        expect(orucAyarlariniNormalize(ham)).toEqual(ham);
     });
 });

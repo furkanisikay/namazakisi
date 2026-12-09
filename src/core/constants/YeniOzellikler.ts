@@ -89,7 +89,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
     {
         id: 'cemaatle-kildim',
         platformlar: ['android', 'ios'],
-        surum: '0.76.0',
+        surum: '0.77.0',
         tarih: '2026-12-09',
         baslik: 'Cemaatle kıldığınızı işaretleyin',
         aciklama:
@@ -112,6 +112,42 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
                 detaylar: [
                     '"I\'ve prayed" from a notification, watch or widget records the prayer as made alone',
                     'Even when the app knows you are at a mosque, it only reminds you and never marks it for you',
+                ],
+            },
+        },
+    },
+    // Oruç günleri ve sahura kaldırma (#426) — varsayılan kapalı; Ramazan'dan önce ana ekranda tek dokunuşla açılır.
+    {
+        id: 'oruc-sahur',
+        platformlar: ['android', 'ios'],
+        surum: '0.76.0',
+        tarih: '2026-12-08',
+        baslik: 'Oruç günlerinizde sizi sahura kaldıralım',
+        aciklama:
+            'Ramazan, her hafta pazartesi ve perşembe ya da takvimden seçtiğiniz günler: oruç tutacağınız sabahlarda imsaktan önce uyandırırız.',
+        detayAciklama:
+            'Ayarlar › Hatırlatmalar › "Oruç ve sahur"da oruç günlerinizi seçin. Ramazan günleri kendiliğinden gelir; kaza ya da adak orucu için takvimden tek tek gün ekleyebilir, otomatik bir günü dokunarak o hafta için çıkarabilirsiniz. Uyandırma imsaktan ne kadar önce gelsin, kaç kez tekrarlansın ve sesli okunsun mu, siz seçersiniz. Bayram günlerine hatırlatma kurulmaz.',
+        ikon: 'cloud-moon',
+        hedefSayfa: 'OrucAyarlari',
+        ctaEtiketi: 'Günlerinizi seçin',
+        kartGoster: false,
+        detaylar: [
+            'Bildirimde niyetin imsaktan önce edilmesi hatırlatılır',
+            'Yalnız cuma günü tutulan nafile oruçta bilgi notu çıkar',
+            'Özel günlerinizde sahur hatırlatması susar',
+        ],
+        ceviri: {
+            en: {
+                baslik: 'Let us wake you for suhoor on your fasting days',
+                aciklama:
+                    'Ramadan, every Monday and Thursday, or days you pick on the calendar: on the mornings you fast, we wake you before Fajr.',
+                detayAciklama:
+                    'Choose your fasting days under Settings › Reminders › "Fasting and suhoor". Ramadan days are added automatically; add single days for makeup or vowed fasts, or tap an automatic day to skip it that week. You choose how long before Fajr the wake-up comes, how often it repeats and whether it is read aloud. No reminder is set on Eid days.',
+                ctaEtiketi: 'Choose your days',
+                detaylar: [
+                    'The notification reminds you to make your intention before Fajr',
+                    'A note appears for a voluntary fast on Friday alone',
+                    'Suhoor reminders stay silent on your excused days',
                 ],
             },
         },

@@ -31,6 +31,11 @@ export const anons: Sozluk['anons'] = {
       'Wakatã ta n kẽng miisrẽ, {süre} minit n tãag {vakit}.',
       'Kẽng-y miisrẽ {vakit} yĩnga.',
     ],
+    oruc: [
+      'Sahuur wakatã ta, minit {süre} n kell n tãag Fagir. Yik-y.',
+      'Minit {süre} n kell n tãag Fagir. Rɩ-y Sahuurã n maan y niyã.',
+      'Yik-y, Sahuur wakatã ta.',
+    ],
     yatis: ['Pʋʋs-y Sãanfo y sẽn na n gãand taoore.', 'Sãanfo wakatã nan be, yik-y n pʋʋs y gõeem taoore.', 'Ra gõe-y y sẽn nan ka pʋʋs Sãanfo ye.'],
     takvim: [
       'Y kalẽndiyẽ wã yell a ye bee {vakit} wakatã pʋgẽ.',

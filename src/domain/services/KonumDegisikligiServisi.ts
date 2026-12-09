@@ -45,6 +45,7 @@ import { gunSonuHatirlatmalariniGuncelle } from './GunSonuHatirlaticiServisi';
 import { WidgetServisi } from './WidgetServisi';
 import { GununAyetiServisi } from './GununAyetiServisi';
 import { CumaHatirlatmaServisi } from './CumaHatirlatmaServisi';
+import { OrucHatirlatmaServisi } from './OrucHatirlatmaServisi';
 import { YatisHatirlatmaServisi } from './YatisHatirlatmaServisi';
 import { CamiyeGitHatirlatmaServisi } from './CamiyeGitHatirlatmaServisi';
 import { TakvimCakismaServisi } from './TakvimCakismaServisi';
@@ -249,6 +250,11 @@ export async function konumDegistiUygula(koordinatlar: Koordinatlar): Promise<vo
         // yeni şehrinde bir ay boyunca eski şehrin saatiyle hatırlatılır.
         guvenliCalistir('Cuma hatirlatmasi', () =>
             CumaHatirlatmaServisi.getInstance().hatirlatmalariGuncelle(koordinatlar),
+        ),
+
+        // Sahura kaldırma (issue #426): imsak şehirle kayar; özel gün değişimi de buradan kurar.
+        guvenliCalistir('Sahur hatirlatmasi', () =>
+            OrucHatirlatmaServisi.getInstance().hatirlatmalariGuncelle(koordinatlar),
         ),
 
         // "Camide kılacağım" (issue #292): ezandan yürüme süresi kadar önce — vakit

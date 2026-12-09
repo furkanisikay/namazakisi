@@ -5,6 +5,7 @@ import {
     geceSessizligiOzeti,
     gunSonuOzeti,
     hatirlatmalarOzeti,
+    orucOzeti,
     ozelGunOzeti,
     takvimCakismaOzeti,
     vakitCikmadanOzeti,
@@ -37,6 +38,19 @@ describe('hatirlatmaOzetleri — tek cümlelik canlı özetler', () => {
         expect(enErkenEsik([{ esikDk: 15 }, { esikDk: 60 }])).toBe(60);
         expect(enErkenEsik([])).toBeNull();
         expect(enErkenEsik(undefined)).toBeNull();
+    });
+
+    it('oruç ve sahur: günler, yalnız gelecek tarihler ve en erken dakika', () => {
+        const g = { ramazan: true, haftaGunleri: [1, 4], tarihler: ['2027-01-01', '2027-04-02', '2027-04-03'] };
+        expect(orucOzeti({ aktif: false, gunler: g, adimlar: [{ esikDk: 45 }] }, '2027-04-01')).toBe('Kapalı');
+        // Sahura kaldırma kapalı ama geri sayım açık: günler görünür, dakika yok.
+        expect(orucOzeti({ aktif: false, gunler: g, adimlar: [{ esikDk: 45 }] }, '2027-04-01', true)).not.toMatch(/Kapalı|dk/);
+        expect(orucOzeti({ aktif: true, gunler: g, adimlar: [{ esikDk: 30 }, { esikDk: 60 }] }, '2027-04-01')).toBe(
+            'Ramazan, Pazartesi, Perşembe, 2 gün: 60 dk önce'
+        );
+        expect(orucOzeti({ aktif: true, gunler: { ramazan: false, haftaGunleri: [], tarihler: [] }, adimlar: [{ esikDk: 45 }] }, '2027-04-01')).toBe(
+            'Oruç günü seçilmedi'
+        );
     });
 
     it('cuma ve camiye gitme', () => {

@@ -49,6 +49,7 @@ export const ayarlar: Sozluk['ayarlar'] = {
     sadeGorunum: { baslik: 'Tampilan sederhana', kelimeler: 'sederhana, tampilan sederhana, huruf besar, lansia, mudah, pembacaan suara' },
     vakitBildirimleri: { baslik: 'Saat masuk waktu', kelimeler: 'azan, notifikasi waktu, waktu salat, masuk waktu' },
     cumaHatirlatmasi: { baslik: 'Salat Jumat', kelimeler: 'jumat, jumatan, salat jumat, khotbah' },
+    orucSahur: { baslik: 'Puasa dan sahur', kelimeler: 'puasa, sahur, bangun sahur, puasa sunah, senin kamis, qada puasa, ramadan, subuh, imsak' },
     yatisHatirlatmasi: { baslik: 'Sebelum tidur', kelimeler: 'tidur, isya, muhasabah akhir hari, qada' },
     camiyeGitHatirlatmasi: { baslik: 'Waktu berangkat ke masjid', kelimeler: 'masjid, ke masjid, jalan kaki, berjamaah, sebelum azan' },
     takvimCakismaUyarisi: { baslik: 'Jika bentrok dengan rapat', kelimeler: 'kalender, rapat, acara, bentrok, agenda' },

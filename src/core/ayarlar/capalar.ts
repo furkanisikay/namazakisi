@@ -14,6 +14,7 @@ export const CAPALAR = [
   'sadeGorunum',
   'vakitBildirimleri',
   'cumaHatirlatmasi',
+  'orucSahur',
   'yatisHatirlatmasi',
   'camiyeGitHatirlatmasi',
   'takvimCakismaUyarisi',

@@ -18,7 +18,7 @@
  */
 import * as React from 'react';
 import { useCallback } from 'react';
-import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { Platform, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { YonluIkon } from '../../components/common/YonluIkon';
 import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import { useRenkler } from '../../../core/theme';
@@ -30,24 +30,27 @@ import { camiyeGitAyariniGuncelle } from '../../store/camiyeGitSlice';
 import { yatisHatirlatmaAyariniGuncelle } from '../../store/yatisHatirlatmaSlice';
 import { takvimCakismaAyarlariniYukle, takvimCakismaAyariniGuncelle } from '../../store/takvimCakismaSlice';
 import { seriAyarlariniGuncelle } from '../../store/seriSlice';
+import { tarihiISOFormatinaCevir } from '../../../core/utils/TarihYardimcisi';
+import { orucAyariniGuncelle } from '../../store/orucSlice';
 import { adimYukuArtiyorMu } from '../../../core/hatirlatma/adimDizisi';
 import {
     camiyeGitOzeti,
     cumaOzeti,
     gunSonuOzeti,
+    orucOzeti,
     ozelGunOzeti,
     takvimCakismaOzeti,
     vakitCikmadanOzeti,
     vakitGirinceOzeti,
     yatisOzeti,
 } from '../../../core/hatirlatma/hatirlatmaOzetleri';
-import { nafileOzeti, ramazanOzeti } from '../../../core/ayarlar/ozetler';
+import { nafileOzeti } from '../../../core/ayarlar/ozetler';
+import { useRamazanSayaclari } from '../../hooks/useRamazanSayaclari';
 import { useBildirimButcesi } from '../../hooks/useBildirimButcesi';
 import { useButceRehberi } from '../../hooks/useButceRehberi';
 import { useMuhafizPlanlama } from '../../hooks/useMuhafizPlanlama';
 import { useMuhafizDuzeyi } from '../../hooks/useMuhafizDuzeyi';
 import { useGenelRiza } from '../../hooks/useGenelRiza';
-import { useRamazanSayaclari } from '../../hooks/useRamazanSayaclari';
 import { useCihazDurumu } from '../../hooks/useCihazDurumu';
 import { durumNotu } from '../../../core/cihaz/durumNotlari';
 import { muhafizMatrisiniCoz } from '../../../core/muhafiz/motorAdaptoru';
@@ -150,9 +153,9 @@ const HatirlatmalarIcerik: React.FC = () => {
     const yatis = useAppSelector((s) => s.yatisHatirlatma.ayarlar);
     const takvimCakisma = useAppSelector((s) => s.takvimCakisma.ayarlar);
     const nafile = useAppSelector((s) => s.nafile.ayarlar);
+    const oruc = useAppSelector((s) => s.oruc.ayarlar);
     const seriAyarlari = useAppSelector((s) => s.seri.ayarlar);
     const ozelGun = useAppSelector((s) => s.seri.ozelGunAyarlari);
-    const ramazan = useRamazanSayaclari();
 
     // `vakitBildirim` ve `takvimCakisma` açılışta YÜKLENMEZ (AGENTS.md hidrasyon kuralı):
     // initialState (hepsi kapalı) gerçek veri sanılmasın. İkisi de salt okuma.
@@ -232,6 +235,20 @@ const HatirlatmalarIcerik: React.FC = () => {
         dispatch(cumaHatirlatmaAyariniGuncelle({ aktif: v, adimlar: yeni.adimlar }));
     };
 
+    // Satır bütün sayfayı temsil eder: kapatmak sahura kaldırmayı ve geri sayımı birlikte kapatır.
+    const sayaclar = useRamazanSayaclari();
+    const sayacAcik = Platform.OS === 'android' && (sayaclar.iftar || sayaclar.sahur);
+    const orucDegistir = (v: boolean) => {
+        void butonTiklandiFeedback();
+        const yeni = { ...oruc, aktif: v };
+        if (v && !rehber.degisikligiDene({ oruc: yeni }, { once: { oruc } })) return;
+        dispatch(orucAyariniGuncelle({ aktif: v }));
+        if (!v && sayacAcik) {
+            void sayaclar.iftarDegistir(false);
+            void sayaclar.sahurDegistir(false);
+        }
+    };
+
     const camiyeGitDegistir = (v: boolean) => {
         void butonTiklandiFeedback();
         const yeni = { ...camiyeGit, aktif: v };
@@ -262,13 +279,6 @@ const HatirlatmalarIcerik: React.FC = () => {
         void butonTiklandiFeedback();
         dispatch(muhafizAyarlariniGuncelle({ geceSessizligi: yeni }));
         planlamayiKuyrugaAl();
-    };
-
-    const ramazanAcik = ramazan.iftar || ramazan.sahur;
-    const ramazanDegistir = (v: boolean) => {
-        void butonTiklandiFeedback();
-        void ramazan.iftarDegistir(v);
-        void ramazan.sahurDegistir(v);
     };
 
     const gunSonuDegistir = (v: boolean) => {
@@ -383,13 +393,13 @@ const HatirlatmalarIcerik: React.FC = () => {
                             testID="satir-nafile"
                         />
                         <AnahtarSatiri
-                            ikon="moon"
-                            baslik={ms.ramazan}
-                            ozet={ramazanOzeti(ramazan.iftar, ramazan.sahur)}
-                            deger={ramazanAcik}
-                            onDegistir={ramazanDegistir}
-                            onPress={() => git('RamazanAyarlari')}
-                            testID="satir-ramazan"
+                            ikon="cloud-moon"
+                            baslik={sozluk.oruc.baslik}
+                            ozet={orucOzeti(oruc, tarihiISOFormatinaCevir(new Date()), sayacAcik)}
+                            deger={oruc.aktif || sayacAcik}
+                            onDegistir={orucDegistir}
+                            onPress={() => git('OrucAyarlari')}
+                            testID="satir-oruc"
                         />
                         <AnahtarSatiri
                             ikon="fire-alt"
