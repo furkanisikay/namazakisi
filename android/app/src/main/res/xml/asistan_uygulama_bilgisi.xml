@@ -1,18 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Android AppFunctions uygulama açıklaması (issue #94). Sistem asistanı (Gemini vb.)
+  Android AppFunctions uygulama açıklaması (issue #94; 1.0.0'da `description` → `instructions`). Sistem asistanı (Gemini vb.)
   araçları seçerken bunu okur; LLM'e giden sözleşme olduğu için İngilizce yazıldı.
   Manifestte `android.app.appfunctions.app_metadata` özelliğiyle bağlanır.
   Kullanıcıya görünen `displayDescription` kaynaktan (`@string/asistan_aciklama`) gelir:
   sistem ayarlarında CİHAZ dilinde çözülür (uygulama dilini bilemez). Cihazda DOĞRULANMADI.
 -->
 <AppFunctionAppMetadata xmlns:appfn="http://schemas.android.com/apk/res-auto"
-    appfn:description="Offline Islamic prayer companion for Turkey (Diyanet calculation method). Everything runs on the device; no account and no network are needed.
+    appfn:instructions="Offline Islamic prayer companion (prayer times with the calculation method chosen in the app, Diyanet by default). Everything runs on the device; no account and no network are needed.
 Operational patterns:
   - 'siradakiNamaz' answers questions about the current and the next prayer time; read its 'ozet' field to the user.
-  - 'simdikiVaktiKildim' marks the current prayer as performed in two steps: call it once without 'onayKimligi', ask the user the returned 'onaySorusu', and call it again with the returned 'onayKimligi' only after an explicit yes.
+  - 'simdikiVaktiKildim' marks the current prayer as performed in two steps: the first call without 'onayKimligi' writes nothing and returns 'onaySorusu' and 'onayKimligi'; the prayer is marked only by a second call with that 'onayKimligi' after the user explicitly agrees.
   - 'kibleyiAc' opens the Qibla compass screen.
 Constraints:
-  - Answers are in the app's interface language (Turkish or English) and are based on the location saved in the app.
+  - Answers are in the app's interface language and are based on the location saved in the app.
   - A prayer can only be marked while its time window is running; nothing can be marked between sunrise and noon."
     appfn:displayDescription="@string/asistan_aciklama" />
