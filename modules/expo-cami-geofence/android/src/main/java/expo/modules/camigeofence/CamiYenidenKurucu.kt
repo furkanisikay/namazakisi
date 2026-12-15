@@ -8,7 +8,8 @@ import android.util.Log
 /**
  * Yeniden başlatma / güncelleme: Android geofence'leri ve alarmları siler.
  * Camileri son merkeze (bayat → `INITIAL_TRIGGER_EXIT` ile) yeniden kaydeder,
- * Namaz modu plan zincirini ve camide üst süresini geri kurar. Modülün kendi
+ * Namaz modunun sistemdeki durumunu kayıtla eşitler, plan zincirini ve
+ * camide üst süresini geri kurar. Modülün kendi
  * alıcısıdır (AnonsYenidenKurucu deseni). LOCKED_BOOT_COMPLETED DİNLENMEZ.
  */
 class CamiYenidenKurucu : BroadcastReceiver() {
@@ -17,6 +18,9 @@ class CamiYenidenKurucu : BroadcastReceiver() {
         val ctx = context.applicationContext
         val sonuc = goAsync()
         try {
+            // Önce sistemdeki mod durumunu bizim kayıtla eşitle (elle kapatılan mod
+            // yeniden başlatmada geri açılmasın); plan/cami gerekirse aşağıda yeniden açar.
+            NamazModu.acilistaEsitle(ctx)
             CamiDurumu.yenidenKur(ctx)
             NamazModuZamanlayici.yenidenKur(ctx)
             CamiIzleyici.sonMerkezeGoreKur(ctx) {

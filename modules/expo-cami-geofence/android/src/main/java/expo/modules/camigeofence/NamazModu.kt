@@ -286,13 +286,34 @@ object NamazModu {
         if (prefs(ctx).getBoolean(BIZ_ACTIK, false)) sistemeUygula(ctx, false)
     }
 
-    /** Kullanıcı modu sistemden kapattı (API 35+ yayını ya da elle). */
+    /**
+     * Kullanıcı modu sistemden kapattı (API 35+ yayını ya da elle). Kuralın
+     * durumunu sistemde de "kapalı"ya çekeriz: sistem elle kapatmayı diske
+     * yazmaz, son "açık" durumunu yazar → yoksa telefon yeniden açılınca mod
+     * kendiliğinden geri açılıyordu.
+     */
     @Synchronized
     fun kullaniciKapatti(ctx: Context) {
         kapatilanEkle(ctx, turlar(kaynaklar(ctx)))
         kaynaklariYaz(ctx, JSONObject())
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) sistemeUygula(ctx, false)
         prefs(ctx).edit().putBoolean(BIZ_ACTIK, false).apply()
         CamiGunluk.ekle(ctx, "modElleKapatildi")
+    }
+
+    /**
+     * Açılış/güncelleme eşitlemesi (`CamiYenidenKurucu`): süresi geçenler düşer;
+     * kaynak kalmadıysa kural sistemde "kapalı"ya çekilir — `BIZ_ACTIK`'e bakmadan,
+     * çünkü eski sürümlerde elle kapatılan mod sistemde "açık" kalmış olabilir.
+     * Kullanıcının modu ELLE açması bundan etkilenmez (sistem onu ancak biz "açık"
+     * dedikten sonra bırakır).
+     */
+    @Synchronized
+    fun acilistaEsitle(ctx: Context) {
+        suresiGecenleriTemizle(ctx)
+        if (ModKaynagi.acilistaKapatilmali(kaynaklar(ctx).length(), kuralId(ctx) != null, Build.VERSION.SDK_INT)) {
+            sistemeUygula(ctx, false)
+        }
     }
 
     /** Kural kullanıcı tarafından silindi: özelliği kapat (yeniden zorla kurma). */

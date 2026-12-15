@@ -30,4 +30,14 @@ object ModKaynagi {
     /** Düşürülmesi gereken kaynakların adları. */
     fun suresiGecenler(simdiMs: Long, kaynaklar: Map<String, Long?>): Set<String> =
         kaynaklar.filterValues { !gecerliMi(simdiMs, it) }.keys
+
+    /**
+     * Telefon açılınca (ya da güncellenince) kurala sistemde "kapalı" denmeli mi?
+     * Sistem kuralın son "açık" durumunu diske yazar ama kullanıcının elle
+     * kapatmasını YAZMAZ: yeniden başlatmada mod kendiliğinden geri açılır. Bizde
+     * kaynak yoksa kural kapalı olmalıdır. Yalnız kural API'sinde (29+); 24–28'de
+     * sistem filtresi kullanıcının kendi Rahatsız Etmeyin'i de olabilir, dokunulmaz.
+     */
+    fun acilistaKapatilmali(kaynakSayisi: Int, kuralVar: Boolean, sdk: Int): Boolean =
+        kaynakSayisi == 0 && kuralVar && sdk >= 29
 }
