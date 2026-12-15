@@ -133,8 +133,9 @@ const KonumAyarlariIcerik: React.FC = () => {
         setBildirim({
             gorunur: true,
             tip: 'bilgi',
-            baslik: metin().konum.ayarlar.izinGerekli,
-            mesaj: metin().konum.ayarlar.izinGerekliMesaj,
+            // iPhone'da ret hata değil: konum açılışta yenilenmeye devam eder (#249).
+            baslik: Platform.OS === 'ios' ? metin().konum.ayarlar.yolculuktaGuncelle : metin().konum.ayarlar.izinGerekli,
+            mesaj: Platform.OS === 'ios' ? metin().konum.ayarlar.izinYokIos : metin().konum.ayarlar.izinGerekliMesaj,
             birincilEtiket: metin().konum.ayarlar.ayarlaraGit,
             birincilIkon: 'cog',
             onBirincil: () => {
@@ -620,9 +621,7 @@ const KonumAyarlariIcerik: React.FC = () => {
 
                     {takipAktif && (
                         <>
-                            {/* Konum değişince bildir — yalnız Android: arka plan takibi (ve
-                                dolayısıyla otomatik algılama) iOS'ta yok. */}
-                            {Platform.OS === 'android' && (
+                            {/* Konum değişince bildir (bölge takibi iki platformda da arka planda çalışır). */}
                                 <View
                                     className="flex-row items-center justify-between mt-4 pt-4 border-t"
                                     style={{ borderTopColor: renkler.sinir }}
@@ -643,7 +642,6 @@ const KonumAyarlariIcerik: React.FC = () => {
                                         accessibilityLabel={m.degisinceBildir}
                                     />
                                 </View>
-                            )}
                         </>
                     )}
                 </View>

@@ -63,6 +63,8 @@ object CanliGuncelleme {
      * (androidx `NotificationCompat.EXTRA_REQUEST_PROMOTED_ONGOING` ile aynı dize).
      */
     private const val EKSTRA_ONE_CIKAR = "android.requestPromotedOngoing"
+    private const val SAMSUNG_OTOMASYON = "android.ongoingActivityNoti.automation"
+    private const val SAMSUNG_OTOMASYON_PAKETI = "android.ongoingActivityNoti.automationPackage"
 
     /**
      * "Kıldım" yönlendirmesi: uygulamanın `kildim/SayacKildimAlici`'si bu eylemi
@@ -94,9 +96,24 @@ object CanliGuncelleme {
         }
     }
 
+    /**
+     * Öne çıkarma izni var VE bu cihazda son ölçüm "öne çıkarmadı" demiyor. Samsung
+     * One UI 8'de izin açıkken uygulamanın "Canlı bildirimler" anahtarı kapalıysa sistem
+     * ikizi sıradan bildirim olarak çizer (saha: "üstte yükleme çubuğu gibi bildirim");
+     * o durumda tema görünümlü sayaca dönülür. Ölçüm `olcumuSifirla` ile yeniden denenir.
+     */
+    fun oneCikarabilirMi(context: Context): Boolean = destekleniyorMu(context) && !engelliMi(context)
+
+    private fun engelliMi(context: Context): Boolean = sonOlcum(context)?.deger == false
+
+    /** Kullanıcı ayarlardan döndü: bir sonraki geri sayım yeniden öne çıkarmayı denesin. */
+    fun olcumuSifirla(context: Context) {
+        context.getSharedPreferences(TANI_PREFS, Context.MODE_PRIVATE).edit().remove(TANI_OLCUM).apply()
+    }
+
     /** @return gösterildiyse true; false → çağıran eski RemoteViews yoluna düşer. */
     fun goster(context: Context, durum: Durum): Boolean {
-        if (Build.VERSION.SDK_INT < API_36) return false
+        if (Build.VERSION.SDK_INT < API_36 || engelliMi(context)) return false
         return try {
             val simdi = System.currentTimeMillis()
             if (durum.hedefMs <= simdi) return false
@@ -259,6 +276,20 @@ object CanliGuncelleme {
         // Tanı: yeniden çizmeden ÖNCE önceki gönderimin bayrağını kaydet (anında okuma
         // gönderim asenkron olduğu için çoğu zaman boş döner).
         sonGosterim(context)
+        if (engelliMi(context)) {
+            // Sistem öne çıkarmadı: ikiz yalnız "yükleme çubuğu" gibi görünür → tema
+            // görünümlü sayaca dön; Now Bar'a özel aday çekmecede istenmediği için kalkar.
+            temizle(context, id)
+            if (durum.kanalId == CanliPlan.KANAL) {
+                CountdownNotificationHelper.cancelNotification(context, id)
+            } else {
+                CountdownNotificationHelper.showCountdownNotification(
+                    context, id, durum.hedefMs, durum.baslik, durum.metin, durum.kanalId,
+                    durum.kucukIkon, durum.tema, durum.hedefteKaybol, null
+                )
+            }
+            return
+        }
         goster(context, durum)
     }
 
@@ -300,7 +331,17 @@ object CanliGuncelleme {
             .setCategory(Notification.CATEGORY_ALARM)
             // Saat kendi yüzeyini çiziyor (#281): telefondaki sayaç köprülenmesin.
             .setLocalOnly(true)
-            .addExtras(Bundle().apply { putBoolean(EKSTRA_ONE_CIKAR, true) })
+            .addExtras(
+                Bundle().apply {
+                    putBoolean(EKSTRA_ONE_CIKAR, true)
+                    // One UI 8.5+ düz Android öne çıkarmasını Now Bar'a almıyor; Samsung'un
+                    // belgelenmemiş "otomasyon" işareti gerekiyor (8.0'da hiçbir şey açmıyor).
+                    if (PilAyarlari.samsungMu()) {
+                        putBoolean(SAMSUNG_OTOMASYON, true)
+                        putString(SAMSUNG_OTOMASYON_PAKETI, context.packageName)
+                    }
+                }
+            )
 
         if (d.hedefteKaybol) builder.setTimeoutAfter(d.hedefMs - simdi)
 

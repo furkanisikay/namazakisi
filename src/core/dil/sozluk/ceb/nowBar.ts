@@ -34,7 +34,7 @@ export const nowBar: Sozluk['nowBar'] = {
   politika: 'Wala girekomenda sa Google ang kanunay nga makita nga mga card; mahimong kuhaon sa inyong telepono ang gipasiugdang countdown.',
   tani: {
     samsungIpucu:
-      'Sa One UI 8, mahimong ihigot sa Samsung ang live nga mga pahibalo sa ubang app sa Now Bar ngadto sa setting nga "Live notifications for all apps" sa Developer options. Mahimo ninyo kining i-on ug susihon pag-usab sa sunod nga countdown. Aron maablihan ang Developer options, i-tap og pito ka beses ang "Build number" sa Settings > About phone > Software information.',
+      'Sa mga Samsung nga telepono, makita lang ang countdown sa Now Bar kon naka-on ang "Live nga mga pahibalo" alang niini nga app. Ablihi ang mga setting sa pahibalo gamit ang buton sa ubos, i-on kini, dayon balik niini nga panid.',
     yedekDurdu:
       'Mao nga dili ipakita ang mga countdown sa mga Salah nga gipahinumdom sa Bantay sa Salah; sulayan kini pag-usab kon usbon ninyo ang setting ug mobalik sa app.',
     desteklenmiyor: 'Kining telepono o bersyon sa app dili mosuporta sa live updates.',
@@ -84,6 +84,8 @@ export const nowBar: Sozluk['nowBar'] = {
     iosKapali: 'Naka-off ang Live Activities alang niining app sa mga setting sa iPhone. Ma-on ninyo kini sa mga setting.',
     iosSinir:
       'Ang Live Activity masugdan lang samtang abli ang app: ang sunod nga countdown magsugod inig abli ninyo sa app. Kon nasugdan na, magpadayon kini sa lock screen ug sa Dynamic Island bisan isira ninyo ang app. Ang iPhone mopakita og Live Activity sulod sa labing dugay {saat} ka oras; alang sa mas taas nga panahon, magsugod ang countdown {saat} ka oras una sa katapusan.',
+    iosZamanli:
+      'Ang mga countdown sa iftar, suhoor ug sunod-sunod magsugod sa oras bisan dili nimo ablihan ang app; makakita ka og mubo nga alerto inig sugod niini.',
     girisIos: 'Pilia ang countdown nga makita sa lock screen ug sa Dynamic Island. Usa ra ang makita matag higayon.',
     girisSamsung: 'Pilia ang countdown nga makita sa status bar ug Now Bar. Usa ra ang ipasiugda matag higayon.',
     giris: 'Pilia ang countdown nga makita sa status bar. Usa ra ang ipasiugda matag higayon.',

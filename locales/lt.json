@@ -1,7 +1,7 @@
 {
   "NSLocationWhenInUseUsageDescription": "Jūsų vietovė naudojama tiksliai apskaičiuoti maldų laikus ten, kur esate. Jūsų vietovė lieka jūsų įrenginyje.",
-  "NSLocationAlwaysAndWhenInUseUsageDescription": "Jūsų vietovė naudojama tiksliai apskaičiuoti maldų laikus ten, kur esate, ir, jei įjungta „Esu mečetėje“, įjungti Maldos režimą įėjus į mečetę. Jūsų vietovė lieka jūsų įrenginyje.",
-  "NSLocationAlwaysUsageDescription": "Jūsų vietovė naudojama automatiškai atnaujinti maldų laikus, kai pakeičiate miestą, ir, jei įjungta „Esu mečetėje“, įjungti Maldos režimą įėjus į mečetę. Jūsų vietovė lieka jūsų įrenginyje.",
+  "NSLocationAlwaysAndWhenInUseUsageDescription": "Jūsų vieta naudojama maldos laikams atnaujinti pagal naują miestą, kai keliaujate, net jei neatidarote programos. Jūsų vieta lieka jūsų įrenginyje.",
+  "NSLocationAlwaysUsageDescription": "Jūsų vieta naudojama maldos laikams atnaujinti pagal naują miestą, kai keliaujate, net jei neatidarote programos. Jūsų vieta lieka jūsų įrenginyje.",
   "NSCameraUsageDescription": "Kamera naudojama kiblos krypčiai rodyti ant kameros vaizdo ir televizoriaus susiejimo kodui nuskaityti. Vaizdai neišsaugomi ir niekada nepalieka jūsų įrenginio.",
   "NSCalendarsUsageDescription": "Prieiga prie kalendoriaus naudojama maldų laikams įtraukti į kalendorių ir, jei tai įjungsite, patikrinti, ar kalendoriaus įvykiai nesutampa su maldos laiku. Jūsų kalendoriaus duomenys lieka jūsų įrenginyje.",
   "NSCalendarsFullAccessUsageDescription": "Prieiga prie kalendoriaus naudojama maldų laikams įtraukti į kalendorių ir, jei tai įjungsite, patikrinti, ar kalendoriaus įvykiai nesutampa su maldos laiku. Jūsų kalendoriaus duomenys lieka jūsų įrenginyje.",

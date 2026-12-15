@@ -153,7 +153,18 @@ describe('KonumAyarlariSayfasi — izin/hata bildirim modalı', () => {
     await waitFor(() => expect(getByTestId('manuel-bolge-turkiye').props.accessibilityState).toMatchObject({ selected: true }));
   });
 
+  it('iPhone: izin verilmezse hata değil, açılışta yenileme yedeği anlatılır (#249)', async () => {
+    servisMock.baslat.mockResolvedValue(false);
+    const { getByText, getByTestId, UNSAFE_getByType } = SayfaYukle();
+    await waitFor(() => expect(getByTestId('konum-durum-karti')).toBeTruthy());
+
+    fireEvent(UNSAFE_getByType(Switch), 'valueChange', true);
+
+    await waitFor(() => expect(getByText(/uygulamayı her açtığınızda konumunuz yenilenir/)).toBeTruthy());
+  });
+
   it('takip başlatılamazsa "İzin Gerekli" onay modalı (Alert DEĞİL) gösterilir', async () => {
+    jest.replaceProperty(Platform, 'OS', 'android');
     servisMock.baslat.mockResolvedValue(false);
     const { getByText, getByTestId, UNSAFE_getByType } = SayfaYukle();
     await waitFor(() => expect(getByTestId('konum-durum-karti')).toBeTruthy());
@@ -273,12 +284,11 @@ describe('KonumAyarlariSayfasi — konum değişince bildir anahtarı', () => {
     expect(anahtar.props.value).toBe(false);
   });
 
-  it('iOS: anahtar çizilmez (arka plan konum takibi yok, bildirim hiç gitmez)', async () => {
+  it('iOS: anahtar da çizilir (bölge takibi iPhone\'da da arka planda çalışır)', async () => {
     jest.replaceProperty(Platform, 'OS', 'ios');
-    const { queryByLabelText, getByTestId } = kur();
+    const { getByLabelText } = kur();
 
-    await waitFor(() => expect(getByTestId('konum-durum-karti')).toBeTruthy());
-    expect(queryByLabelText('Konum değişince bildir')).toBeNull();
+    await waitFor(() => expect(getByLabelText('Konum değişince bildir')).toBeTruthy());
   });
 });
 

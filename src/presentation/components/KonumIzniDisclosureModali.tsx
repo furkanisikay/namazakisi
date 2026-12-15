@@ -25,6 +25,7 @@ import {
   StyleSheet,
   useWindowDimensions,
   ScrollView,
+  Platform,
 } from 'react-native';
 import FontAwesome5 from '@expo/vector-icons/FontAwesome5';
 import { useRenkler } from '../../core/theme';
@@ -84,12 +85,18 @@ export const KonumIzniDisclosureModali: React.FC<Props> = ({
   const ikonOlcek = useRef(new Animated.Value(0.6)).current;
   const icerikOpacity = useRef(new Animated.Value(0)).current;
 
-  const metinler = useMetin().konum.izin[tip];
+  const izin = useMetin().konum.izin;
+  const metinler = izin[tip];
   const gorsel = GORSEL[tip];
+  const ios = Platform.OS === 'ios';
+  const sonMadde = gorsel.maddeler.length - 1;
   const icerik = {
     ...metinler,
     ikon: gorsel.ikon,
-    maddeler: gorsel.maddeler.map((g, i) => ({ ...g, ...metinler.maddeler[i] })),
+    // iPhone'da Camideyim yok ve izin Android yolundan geri alınmaz.
+    maddeler: gorsel.maddeler
+      .map((g, i) => ({ ...g, ...metinler.maddeler[i], ...(ios && i === sonMadde ? { aciklama: izin.kapatIos } : {}) }))
+      .filter((m) => !(ios && tip === 'arkaPlan' && m.ikon === 'mosque')),
   };
 
   useEffect(() => {

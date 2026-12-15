@@ -25,6 +25,7 @@ export const konum: Sozluk['konum'] = {
     izinGerekli: 'Ruhusa inahitajika',
     izinGerekliMesaj:
       'Ruhusa ya mahali chinichini haikutolewa. Katika mipangilio ya mfumo, nenda kwenye "Mahali" na uwashe "Ruhusu wakati wote".',
+    izinYokIos: "Si tatizo: mahali ulipo husasishwa kila unapofungua programu. Ukitaka isasishwe hata programu ikiwa imefungwa, weka ruhusa ya mahali kuwa \"Kila wakati\" katika Mipangilio.",
     ayarlaraGit: 'Nenda kwenye mipangilio',
     hataBaslik: 'Hitilafu imetokea',
     takipHatasi: 'Hitilafu imetokea wakati wa kuweka ufuatiliaji wa mahali. Jaribu tena.',
@@ -120,6 +121,7 @@ export const konum: Sozluk['konum'] = {
       kabulButonMetni: 'Endelea na ufungue skrini ya ruhusa',
       reddetButonMetni: 'Si sasa',
     },
+    kapatIos: "Unaweza kuzima kipengele hiki ndani ya programu au kubadilisha ruhusa ya mahali katika Mipangilio ya iPhone → Namaz Akışı → Mahali.",
     arkaPlan: {
       baslik: 'Matumizi ya mahali chinichini',
       altBaslik: 'Kabla masasisho ya kiotomatiki ukiwa safarini hayajawashwa, kagua jinsi data ya mahali chinichini itakavyotumika.',

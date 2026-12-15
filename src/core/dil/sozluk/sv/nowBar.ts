@@ -34,7 +34,7 @@ export const nowBar: Sozluk['nowBar'] = {
   politika: 'Google rekommenderar inte kort som alltid visas; din telefon kan ta bort den framhävda nedräkningen.',
   tani: {
     samsungIpucu:
-      'I One UI 8 kan Samsung koppla andra appars liveaviseringar i Now Bar till inställningen ”Liveaviseringar för alla appar” i Utvecklaralternativ. Du kan slå på den och kontrollera igen vid nästa nedräkning. Öppna Utvecklaralternativ genom att trycka sju gånger på ”Versionsnummer” i Inställningar > Om telefonen > Programvaruinformation.',
+      'På Samsung-telefoner visas nedräkningen i Now Bar bara när ”Liveaviseringar” är på för den här appen. Öppna aviseringsinställningarna med knappen nedan, slå på alternativet och gå sedan tillbaka till den här sidan.',
     yedekDurdu:
       'Därför visas inte nedräkningar för böner som Bönevakten påminner om; ett nytt försök görs när du ändrar inställningen och återvänder till appen.',
     desteklenmiyor: 'Den här telefonen eller appversionen stöder inte liveuppdateringar.',
@@ -84,6 +84,8 @@ export const nowBar: Sozluk['nowBar'] = {
     iosKapali: 'Live-aktiviteter är avstängda för den här appen i iPhone-inställningarna. Du kan slå på dem i inställningarna.',
     iosSinir:
       'En Live-aktivitet kan bara starta medan appen är öppen: nästa nedräkning startar när du öppnar appen. När den har startat fortsätter den på låsskärmen och i Dynamic Island även om du stänger appen. iPhone visar en Live-aktivitet i högst {saat} timmar; för längre perioder startar nedräkningen {saat} timmar före slutet.',
+    iosZamanli:
+      'Nedräkningen till iftar, suhur och svit startar i tid även om du inte öppnar appen; när den startar ser du en kort avisering.',
     girisIos: 'Välj nedräkningen som visas på låsskärmen och i Dynamic Island. En visas åt gången.',
     girisSamsung: 'Välj nedräkningen som visas i statusfältet och Now Bar. En framhävs åt gången.',
     giris: 'Välj nedräkningen som visas i statusfältet. En framhävs åt gången.',

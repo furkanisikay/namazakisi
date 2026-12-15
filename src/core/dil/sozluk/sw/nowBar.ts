@@ -34,7 +34,7 @@ export const nowBar: Sozluk['nowBar'] = {
   politika: 'Google haipendekezi kadi zinazoonekana kila wakati; simu yako inaweza kuondoa muda uliobaki ulioangaziwa.',
   tani: {
     samsungIpucu:
-      'Katika One UI 8, Samsung inaweza kuunganisha arifa za moja kwa moja za programu nyingine kwenye Now Bar na mpangilio wa "Live notifications for all apps" katika Developer options. Unaweza kuuwasha na kuangalia tena kwenye muda uliobaki unaofuata. Ili kufungua Developer options, gusa "Build number" mara saba katika Settings > About phone > Software information.',
+      'Kwenye simu za Samsung, hesabu ya kurudi nyuma huonekana kwenye Now Bar tu ikiwa "Arifa za moja kwa moja" zimewashwa kwa programu hii. Fungua mipangilio ya arifa kwa kitufe kilicho hapa chini, iwashe, kisha urudi kwenye ukurasa huu.',
     yedekDurdu:
       'Ndiyo maana muda uliobaki wa Swala ambazo Mlinzi wa Swala anakukumbusha hauonyeshwi; unajaribiwa tena mara moja ukibadilisha mpangilio na kurudi kwenye programu.',
     desteklenmiyor: 'Simu hii au toleo hili la programu halitumii masasisho ya moja kwa moja.',
@@ -84,6 +84,8 @@ export const nowBar: Sozluk['nowBar'] = {
     iosKapali: 'Shughuli za moja kwa moja (Live Activities) zimezimwa kwa programu hii katika mipangilio ya iPhone. Unaweza kutumia mipangilio kuziwasha.',
     iosSinir:
       'Shughuli ya moja kwa moja inaweza kuanza tu programu ikiwa imefunguliwa: muda uliobaki unaofuata unaanza ukifungua programu. Ikishaanza, inaendelea kwenye skrini iliyofungwa na katika Dynamic Island hata ukifunga programu. iPhone huonyesha Shughuli ya moja kwa moja kwa saa {saat} zaidi; kwa vipindi virefu, muda uliobaki unaanza saa {saat} kabla ya mwisho.',
+    iosZamanli:
+      'Hesabu za kurudi nyuma za iftar, daku na mfululizo huanza kwa wakati hata usipofungua programu; zikianza utaona tahadhari fupi.',
     girisIos: 'Chagua muda uliobaki unaoonyeshwa kwenye skrini iliyofungwa na katika Dynamic Island. Mmoja unaonekana kwa wakati mmoja.',
     girisSamsung: 'Chagua muda uliobaki unaoonyeshwa kwenye upau wa hali na Now Bar. Mmoja unaangaziwa kwa wakati mmoja.',
     giris: 'Chagua muda uliobaki unaoonyeshwa kwenye upau wa hali. Mmoja unaangaziwa kwa wakati mmoja.',

@@ -25,6 +25,7 @@ export const konum: Sozluk['konum'] = {
     izinGerekli: 'Ndingisa esengeli',
     izinGerekliMesaj:
       'Ndingisa ya esika na nsima epesami te. Na mibongiseli ya sistɛmi, bokende na "Location" mpe bofungola "Allow all the time".',
+    izinYokIos: "Ezali mabe te: esika na bino ebongwanaka mbala nyonso bofungoli aplikasiɔ. Soki bolingi ebongwana ata aplikasiɔ ekangami, tyá ndingisa ya esika \"Always\" na Settings.",
     ayarlaraGit: 'Bokende na mibongiseli',
     hataBaslik: 'Likambo mɔkɔ esalemi mabe',
     takipHatasi: 'Likambo mɔkɔ esalemi mabe ntango ya kobongisa kolanda esika. Bomeka lisusu.',
@@ -120,6 +121,7 @@ export const konum: Sozluk['konum'] = {
       kabulButonMetni: 'Bokoba mpe bofungola ekran ya ndingisa',
       reddetButonMetni: 'Sikoyo te',
     },
+    kapatIos: "Bokoki kokanga mosala oyo na aplikasiɔ to kobongola ndingisa ya esika na iPhone Settings → Namaz Akışı → Location.",
     arkaPlan: {
       baslik: 'Kosalela esika na nsima',
       altBaslik: 'Liboso kobongola yango mɔkɔ na mobembo efungwama, botala ndɛngɛ sango ya esika na nsima ekosalelama.',

@@ -51,7 +51,7 @@ object CanliPlan {
         val simdi = System.currentTimeMillis()
         val guncel = CanliPlanKurallari.vadesiGelenler(plan, Long.MIN_VALUE, simdi)
         val oncekiGosterilen = prefs.getStringSet(ANAHTAR_GOSTERILEN, emptySet())?.toSet() ?: emptySet()
-        val izin = CanliGuncelleme.destekleniyorMu(app)
+        val izin = CanliGuncelleme.oneCikarabilirMi(app)
         val guncelGosterilen = guncel.filter { CanliPlanKurallari.karar(it, izin) != Karar.GIZLE }.map { it.id }.toSet()
 
         // Önceki plandan kalan, artık gösterilmeyecek bildirimler kalksın (öğe kapatıldı,
@@ -77,7 +77,7 @@ object CanliPlan {
             val son = prefs.getLong(ANAHTAR_SON, Long.MIN_VALUE)
             // Saat geri alındıysa (son > şimdi) tüm güncel hâli yeniden uygula.
             val sonrasi = if (son > simdi) Long.MIN_VALUE else son
-            val izin = CanliGuncelleme.destekleniyorMu(app)
+            val izin = CanliGuncelleme.oneCikarabilirMi(app)
             try {
                 CanliPlanKurallari.vadesiGelenler(plan, sonrasi, simdi).forEach { uygula(app, it, izin) }
             } finally {

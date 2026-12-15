@@ -9,7 +9,7 @@
  */
 
 import * as Location from 'expo-location';
-import { konumuYenile } from '../KonumYenilemeServisi';
+import { konumuYenile, onPlandaKonumuTazele } from '../KonumYenilemeServisi';
 import { KonumTakipServisi, yeniKonumuUygula } from '../KonumTakipServisi';
 
 jest.mock('../KonumTakipServisi', () => ({
@@ -111,5 +111,34 @@ describe('konumuYenile', () => {
     mockIzinDurumu.mockRejectedValue(new Error('bilinmeyen'));
 
     await expect(konumuYenile()).resolves.toEqual({ durum: 'izinYok' });
+  });
+});
+
+describe('onPlandaKonumuTazele (iPhone açılış/öne geliş, #249)', () => {
+  beforeEach(() => {
+    jest.clearAllMocks();
+    mockIzinDurumu.mockResolvedValue({ status: 'granted' });
+    mockKonumAl.mockResolvedValue({ coords: { latitude: 39.93, longitude: 32.85 } });
+    mockYeniKonumuUygula.mockResolvedValue(true);
+  });
+
+  test('eşikli ve "vakit değişmediyse yayma" ile uygular', async () => {
+    expect(await onPlandaKonumuTazele()).toBe(true);
+    expect(mockYeniKonumuUygula).toHaveBeenCalledWith(39.93, 32.85, 5000, {}, {
+      degisimiBildir: true,
+      vakitDegismediyseYayma: true,
+    });
+  });
+
+  test('izin yoksa izin istemez, konum almaz', async () => {
+    mockIzinDurumu.mockResolvedValue({ status: 'denied' });
+    expect(await onPlandaKonumuTazele()).toBe(false);
+    expect(mockKonumAl).not.toHaveBeenCalled();
+    expect(Location.requestForegroundPermissionsAsync).not.toHaveBeenCalled();
+  });
+
+  test('konum alınamazsa sessizce false döner', async () => {
+    mockKonumAl.mockRejectedValue(new Error('kapali'));
+    expect(await onPlandaKonumuTazele()).toBe(false);
   });
 });

@@ -127,6 +127,7 @@ interface CountdownNativeModule {
     canliDurumu?(): Promise<string>;
     canliPlaniKur?(json: string): Promise<void>;
     canliAyarlariniAc?(): Promise<string | null>;
+    canliOlcumuSifirla?(): Promise<void>;
     /** Now Bar tanısı (JSON) — eski native ikili TAŞIMAZ (opsiyonel). */
     canliTani?(): Promise<string | null>;
     pilOptimizasyonuMuafMi(): Promise<boolean | null>;
@@ -349,6 +350,19 @@ export async function canliTaniHam(): Promise<string | null> {
         return typeof sonuc === 'string' ? sonuc : null;
     } catch {
         return null;
+    }
+}
+
+/**
+ * "One cikarmadi" olcumunu siler: sonraki geri sayim Now Bar'i yeniden dener
+ * (olcum "hayir" iken native tema gorunumlu sayaca doner). Asla firlatmaz.
+ */
+export async function canliOlcumuSifirla(): Promise<void> {
+    if (Platform.OS !== 'android' || !ExpoCountdownNotification?.canliOlcumuSifirla) return;
+    try {
+        await ExpoCountdownNotification.canliOlcumuSifirla();
+    } catch {
+        // eski ikili ya da kopru hatasi: olcum kalir, davranis eskisi gibi
     }
 }
 

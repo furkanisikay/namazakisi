@@ -322,6 +322,11 @@ export interface CanliEtkinlikSecenegi {
     onPlanda: boolean;
     /** Penceresi şu an süren adayların kimlikleri; `null` = bilinmiyor (ör. konum yok). */
     korunacaklar: string[] | null;
+    /**
+     * iOS 26+: başlangıcına ZAMANLANACAK sıradaki etkinlik (`Activity.request(…startDate:)`).
+     * Eski iOS'ta yok sayılır. `null`/yok = zamanlanmış etkinlik kalmasın.
+     */
+    siradaki?: (CanliEtkinlikIstegi & { govde?: string }) | null;
 }
 
 /**

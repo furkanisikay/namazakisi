@@ -26,6 +26,7 @@ export const konum: Sozluk['konum'] = {
     izinGerekli: 'Kailangan ang pahintulot',
     izinGerekliMesaj:
       'Hindi naibigay ang pahintulot sa lokasyon sa background. Sa mga setting ng system, pumunta sa "Lokasyon" at piliin ang "Payagan sa lahat ng pagkakataon".',
+    izinYokIos: "Ayos lang: nare-refresh ang inyong lokasyon tuwing bubuksan ninyo ang app. Para ma-update din ito kahit sarado ang app, gawing \"Palagi\" ang pahintulot sa lokasyon sa Settings.",
     ayarlaraGit: 'Pumunta sa mga setting',
     hataBaslik: 'Nagkaproblema',
     takipHatasi: 'Nagkaproblema habang sine-set up ang pagsubaybay sa lokasyon. Subukang muli.',
@@ -121,6 +122,7 @@ export const konum: Sozluk['konum'] = {
       kabulButonMetni: 'Magpatuloy at buksan ang screen ng pahintulot',
       reddetButonMetni: 'Hindi ngayon',
     },
+    kapatIos: "Mao-off ninyo ang feature na ito sa app o mapapalitan ang pahintulot sa lokasyon sa Settings ng iPhone → Namaz Akışı → Lokasyon.",
     arkaPlan: {
       baslik: 'Paggamit ng lokasyon sa background',
       altBaslik: 'Bago i-on ang awtomatikong pag-update habang naglalakbay, suriin kung paano gagamitin ang datos ng lokasyon sa background.',

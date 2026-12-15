@@ -28,6 +28,8 @@ public enum CanliEtkinlikKoprusu {
         let tema: String
         let kildimTarih: String?
         let kildimVakit: String?
+        /// Zamanlanmis baslangic uyarisinin govdesi (iOS 26 uyariyi ZORUNLU kilar).
+        let govde: String?
     }
 
     /// Bu build canli etkinlik tasiyor mu? Widget uzantisi (bayrak) kapaliysa
@@ -58,6 +60,9 @@ public enum CanliEtkinlikKoprusu {
         /// Su an penceresi suren (kendi basina gecerli) adaylarin kimlikleri; `nil` = bilinmiyor
         /// (ör. konum okunamadi).
         let korunacaklar: [String]?
+        /// iOS 26+: baslangicina ZAMANLANACAK siradaki etkinlik (iftar/sahur/seri, #249).
+        /// `nil` = zamanlanmis etkinlik kalmasin.
+        let siradaki: Istek?
     }
 
     /// Mevcut etkinlikleri istenene esitler. Sonuc: `baslatildi` | `guncellendi` | `ayni` |
@@ -73,12 +78,17 @@ public enum CanliEtkinlikKoprusu {
         if let secenekJson, let veri = secenekJson.data(using: .utf8) {
             secenek = try? JSONDecoder().decode(Secenek.self, from: veri)
         }
-        return await esitleIc(
+        let simdiMs = Int64((Date().timeIntervalSince1970 * 1000).rounded())
+        let sonuc = await esitleIc(
             istek,
             onPlanda: secenek?.onPlanda ?? true,
             korunacaklar: secenek?.korunacaklar.map(Set.init),
-            simdiMs: Int64((Date().timeIntervalSince1970 * 1000).rounded())
+            simdiMs: simdiMs
         )
+        // Eski JS secenek gondermezse zamanlanmislara DOKUNULMAZ.
+        guard let secenek, #available(iOS 26.0, *) else { return sonuc }
+        let zaman = await siradakiniZamanla(secenek.siradaki, simdiMs: simdiMs)
+        return "\(sonuc),\(zaman)"
         #else
         return "desteklenmiyor"
         #endif
@@ -99,7 +109,8 @@ public enum CanliEtkinlikKoprusu {
         simdiMs: Int64
     ) async -> String {
         let gecerli = istek.flatMap { $0.hedefMs > simdiMs ? $0 : nil }
-        let mevcutlar = Activity<NamazCanliNitelikleri>.activities
+        // Zamanlanmis (henuz baslamamis) etkinlikler esitlemeye GIRMEZ: `siradakiniZamanla` yonetir.
+        let mevcutlar = Activity<NamazCanliNitelikleri>.activities.filter { !bekliyorMu($0) }
         let eslesen = gecerli.flatMap { g in
             mevcutlar.first {
                 ($0.activityState == .active || $0.activityState == .stale) && $0.attributes.kimlik == g.id
@@ -108,19 +119,8 @@ public enum CanliEtkinlikKoprusu {
 
         var gosterildi: String? = nil
         if let g = gecerli {
-            let durum = NamazCanliNitelikleri.ContentState(
-                baslik: g.baslik,
-                ad: g.ad,
-                baslangicMs: g.baslangicMs,
-                hedefMs: g.hedefMs,
-                tema: g.tema,
-                kildimTarih: g.kildimTarih,
-                kildimVakit: g.kildimVakit
-            )
-            let icerik = ActivityContent(
-                state: durum,
-                staleDate: Date(timeIntervalSince1970: TimeInterval(g.hedefMs) / 1000)
-            )
+            let durum = durumu(g)
+            let icerik = icerigi(g)
             if let mevcut = eslesen {
                 if mevcut.content.state == durum {
                     gosterildi = "ayni"
@@ -155,6 +155,74 @@ public enum CanliEtkinlikKoprusu {
         }
         let varsayilan = gecerli == nil ? "yok" : "korundu"
         return await digerleriniBitir(mevcutlar, korunacaklar: korunacaklar, onPlanda: onPlanda, sonuc: varsayilan)
+    }
+
+    @available(iOS 16.2, *)
+    private static func durumu(_ g: Istek) -> NamazCanliNitelikleri.ContentState {
+        NamazCanliNitelikleri.ContentState(
+            baslik: g.baslik,
+            ad: g.ad,
+            baslangicMs: g.baslangicMs,
+            hedefMs: g.hedefMs,
+            tema: g.tema,
+            kildimTarih: g.kildimTarih,
+            kildimVakit: g.kildimVakit
+        )
+    }
+
+    @available(iOS 16.2, *)
+    private static func icerigi(_ g: Istek) -> ActivityContent<NamazCanliNitelikleri.ContentState> {
+        ActivityContent(
+            state: durumu(g),
+            staleDate: Date(timeIntervalSince1970: TimeInterval(g.hedefMs) / 1000)
+        )
+    }
+
+    @available(iOS 16.2, *)
+    private static func bekliyorMu(_ etkinlik: Activity<NamazCanliNitelikleri>) -> Bool {
+        if #available(iOS 26.0, *) { return etkinlik.activityState == .pending }
+        return false
+    }
+
+    /// iOS 26+: SIRADAKI etkinligi baslangicina zamanlar; uygulama acilmasa da sistem baslatir
+    /// (ornegin gece sahur sayaci). Ayni anda TEK zamanlanmis etkinlik: istenenden farkli
+    /// bekleyenler iptal edilir, ayni olan korunur. Apple zamanlamada uyari ister
+    /// (`AlertConfiguration`): baslik + sayacin govdesi. Sonuc: `zamanlandi` | `zamanAyni` |
+    /// `zamanYok` | `zamanIzinYok` | `zamanHata`.
+    @available(iOS 26.0, *)
+    private static func siradakiniZamanla(_ siradaki: Istek?, simdiMs: Int64) async -> String {
+        let hedef = siradaki.flatMap { $0.baslangicMs > simdiMs && $0.hedefMs > $0.baslangicMs ? $0 : nil }
+        var korundu = false
+        for etkinlik in Activity<NamazCanliNitelikleri>.activities where etkinlik.activityState == .pending {
+            if let h = hedef, !korundu, etkinlik.attributes.kimlik == h.id, etkinlik.content.state == durumu(h) {
+                korundu = true
+                continue
+            }
+            await etkinlik.end(nil, dismissalPolicy: .immediate)
+        }
+        guard let h = hedef else { return "zamanYok" }
+        if korundu { return "zamanAyni" }
+        guard ActivityAuthorizationInfo().areActivitiesEnabled else { return "zamanIzinYok" }
+        do {
+            let uyari = AlertConfiguration(
+                title: LocalizedStringResource(stringLiteral: h.baslik),
+                body: LocalizedStringResource(stringLiteral: h.govde ?? h.ad),
+                sound: .default
+            )
+            // `startDate:` iOS 26 SDK'sinda var; iOS 27 SDK'si `start:` adini getirdi ve bunu
+            // kullanimdan kaldirdi (calismaya devam eder). Xcode 26 ile derlenebilsin diye bu ad.
+            _ = try Activity.request(
+                attributes: NamazCanliNitelikleri(kimlik: h.id),
+                content: icerigi(h),
+                pushType: nil,
+                style: .standard,
+                alertConfiguration: uyari,
+                startDate: Date(timeIntervalSince1970: TimeInterval(h.baslangicMs) / 1000)
+            )
+            return "zamanlandi"
+        } catch {
+            return "zamanHata"
+        }
     }
 
     /// Istenen gosterilemediginde: yalniz kendi basina gecersiz olanlari bitirir.

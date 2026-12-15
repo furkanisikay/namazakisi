@@ -29,6 +29,7 @@ export const konum: Sozluk['konum'] = {
     izinGerekli: 'Bɛ bɔrila soli',
     izinGerekliMesaj:
       'Bɛ bi ti luɣili soli din tumdi nyaaŋa. Tilifoŋ malizali ni, chaŋmi ya “Luɣili” ka yooi “Allow all the time”.',
+    izinYokIos: "Di bi shɛli: saha kam yi ni yooi app maa, bɛ ni pahi yi shee. Yi yi bɔra ka di pahi hali app maa ni kpa, taɣimi Location soli \"Always\" Settings ni.",
     ayarlaraGit: 'Chaŋmi ya malizali ni',
     hataBaslik: 'Chirimbu niŋya',
     takipHatasi: 'Chirimbu niŋ luɣili dolibu zaligu ni. Lahi niŋmi ya.',
@@ -124,6 +125,7 @@ export const konum: Sozluk['konum'] = {
       kabulButonMetni: 'Chaŋmi ya tooni ka yooi soli yaɣili',
       reddetButonMetni: 'Pa pumpɔŋɔ',
     },
+    kapatIos: "Yi ni tooi kpari nahingbaŋ ŋɔ app maa ni bee ka taɣi Location soli iPhone Settings → Namaz Akışı → Location ni.",
     arkaPlan: {
       baslik: 'Luɣili zaŋ tumbu nyaaŋa',
       altBaslik: 'Pɔi ka taɣibu din niŋdi di maŋ sochɛndi ni yooi, lihimi ya shɛm bɛ ni zaŋ luɣili lahabali nyaaŋa tum.',

@@ -1,7 +1,7 @@
 {
   "NSLocationWhenInUseUsageDescription": "Locația este folosită pentru a calcula exact orele de rugăciune pentru locul în care vă aflați. Locația rămâne pe dispozitiv.",
-  "NSLocationAlwaysAndWhenInUseUsageDescription": "Locația este folosită pentru a calcula exact orele de rugăciune pentru locul în care vă aflați și, dacă La moschee este activat, pentru a activa Modul rugăciune când intrați într-o moschee. Locația rămâne pe dispozitiv.",
-  "NSLocationAlwaysUsageDescription": "Locația este folosită pentru a actualiza automat orele de rugăciune când schimbați orașul și, dacă La moschee este activat, pentru a activa Modul rugăciune când intrați într-o moschee. Locația rămâne pe dispozitiv.",
+  "NSLocationAlwaysAndWhenInUseUsageDescription": "Locația dvs. este folosită pentru a actualiza orele de rugăciune pentru noul oraș când călătoriți, chiar dacă nu deschideți aplicația. Locația dvs. rămâne pe dispozitiv.",
+  "NSLocationAlwaysUsageDescription": "Locația dvs. este folosită pentru a actualiza orele de rugăciune pentru noul oraș când călătoriți, chiar dacă nu deschideți aplicația. Locația dvs. rămâne pe dispozitiv.",
   "NSCameraUsageDescription": "Camera este folosită pentru a afișa direcția Qiblei peste imaginea camerei și pentru a scana codul de asociere de pe televizor. Imaginile nu sunt salvate și nu părăsesc dispozitivul.",
   "NSCalendarsUsageDescription": "Accesul la calendar este folosit pentru a adăuga orele de rugăciune în calendar și, dacă activați funcția, pentru a verifica dacă evenimentele din calendar se suprapun cu timpul unei rugăciuni. Datele din calendar rămân pe dispozitiv.",
   "NSCalendarsFullAccessUsageDescription": "Accesul la calendar este folosit pentru a adăuga orele de rugăciune în calendar și, dacă activați funcția, pentru a verifica dacă evenimentele din calendar se suprapun cu timpul unei rugăciuni. Datele din calendar rămân pe dispozitiv.",

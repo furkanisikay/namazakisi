@@ -75,7 +75,6 @@ export class SeriSayacBildirimServisi extends SayacBildirimTemeli {
   public async yapilandirVePlanla(ayarlar: SeriSayacAyarlari): Promise<void> {
     await this.tumBildirimleriniTemizle();
 
-    if (Platform.OS !== 'android') return;
     // Gun zaten tamsa hatirlatacak bir sey yok — kalici bir bildirimle
     // kullaniciyi bosuna mesgul etme. Now Bar planlayıcısına da "aday yok".
     if (!ayarlar.aktif || !(await hatirlatmaKurulabilirMi()) || ayarlar.seriBugunTamMi || !ayarlar.hedef) {
@@ -102,6 +101,8 @@ export class SeriSayacBildirimServisi extends SayacBildirimTemeli {
         hedefMs - NOW_BAR_SON_DK_MAX * 60 * 1000
       ),
     ]);
+    // iOS (#249): bildirim kurulmaz ama pencere canlı etkinlik için planlayıcıya bildirilir.
+    if (Platform.OS !== 'android') return;
     // Kanal planlayıcı devralsa da gerekir: planlayıcı bildirimi BU kanalda gösterir
     // (Android 8+ var olmayan kanala gideni hiç göstermez).
     if (karar.devralir) {

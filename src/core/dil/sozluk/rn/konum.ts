@@ -26,6 +26,7 @@ export const konum: Sozluk['konum'] = {
     izinGerekli: 'Uruhusha rurakenewe',
     izinGerekliMesaj:
       'Uruhusha rw’ikibanza inyuma ntirwatanzwe. Mu mahitamwo ya sisitemu, muje kuri ”Location” mufungure ”Allow all the time”.',
+    izinYokIos: "Nta kibazo: ikibanza murimwo gisubirwamwo igihe cose mwuguruye porogarama. Nimba mushaka ko gisubirwamwo naho porogarama yugaye, mugire uruhusha rw'ikibanza \"Always\" muri Settings.",
     ayarlaraGit: 'Muje mu mahitamwo',
     hataBaslik: 'Hari ikitagenze neza',
     takipHatasi: 'Hari ikitagenze neza mu gushiraho ugukurikirana ikibanza. Mwongere mugerageze.',
@@ -121,6 +122,7 @@ export const konum: Sozluk['konum'] = {
       kabulButonMetni: 'Mubandanye mwugurure urupapuro rw’uruhusha',
       reddetButonMetni: 'Si ubu',
     },
+    kapatIos: "Murashobora kuzimya iki gikorwa muri porogarama canke mugahindura uruhusha rw’ikibanza muri iPhone Settings → Namaz Akışı → Location.",
     arkaPlan: {
       baslik: 'Ikoreshwa ry’ikibanza inyuma',
       altBaslik: 'Imbere y’uko amavugurura yikora mu rugendo afungurwa, murabe uko amakuru y’ikibanza akoreshwa inyuma azokoreshwa.',

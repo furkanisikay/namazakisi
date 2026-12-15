@@ -1,7 +1,7 @@
 {
   "NSLocationWhenInUseUsageDescription": "Lokalizacja służy do dokładnego obliczania czasów modlitw dla miejsca, w którym jesteś. Lokalizacja zostaje na urządzeniu.",
-  "NSLocationAlwaysAndWhenInUseUsageDescription": "Lokalizacja służy do dokładnego obliczania czasów modlitw dla miejsca, w którym jesteś, a gdy funkcja W meczecie jest włączona, do włączania Trybu modlitwy po wejściu do meczetu. Lokalizacja zostaje na urządzeniu.",
-  "NSLocationAlwaysUsageDescription": "Lokalizacja służy do automatycznej aktualizacji czasów modlitw po zmianie miasta, a gdy funkcja W meczecie jest włączona, do włączania Trybu modlitwy po wejściu do meczetu. Lokalizacja zostaje na urządzeniu.",
+  "NSLocationAlwaysAndWhenInUseUsageDescription": "Twoja lokalizacja służy do aktualizowania godzin modlitw dla nowego miasta podczas podróży, nawet jeśli nie otworzysz aplikacji. Twoja lokalizacja pozostaje na urządzeniu.",
+  "NSLocationAlwaysUsageDescription": "Twoja lokalizacja służy do aktualizowania godzin modlitw dla nowego miasta podczas podróży, nawet jeśli nie otworzysz aplikacji. Twoja lokalizacja pozostaje na urządzeniu.",
   "NSCameraUsageDescription": "Aparat służy do pokazywania kierunku kibli na obrazie z aparatu i do skanowania kodu parowania z telewizora. Obrazy nie są zapisywane i nie opuszczają urządzenia.",
   "NSCalendarsUsageDescription": "Dostęp do kalendarza służy do dodawania czasów modlitw do kalendarza, a jeśli to włączysz, do sprawdzania, czy wydarzenia w kalendarzu kolidują z czasem modlitwy. Dane kalendarza zostają na urządzeniu.",
   "NSCalendarsFullAccessUsageDescription": "Dostęp do kalendarza służy do dodawania czasów modlitw do kalendarza, a jeśli to włączysz, do sprawdzania, czy wydarzenia w kalendarzu kolidują z czasem modlitwy. Dane kalendarza zostają na urządzeniu.",

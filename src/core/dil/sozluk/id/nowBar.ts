@@ -34,7 +34,7 @@ export const nowBar: Sozluk['nowBar'] = {
   politika: 'Google tidak menyarankan kartu yang selalu tampil; ponsel Anda dapat menarik kembali tampilan unggulan.',
   tani: {
     samsungIpucu:
-      'Di One UI 8, Samsung dapat mengaitkan notifikasi langsung aplikasi lain di Now Bar dengan setelan "Live notifications for all apps" di Opsi pengembang. Anda dapat mengaktifkannya lalu memeriksa lagi pada hitung mundur berikutnya. Opsi pengembang dibuka dengan mengetuk "Nomor versi" tujuh kali di Pengaturan > Tentang ponsel > Informasi perangkat lunak.',
+      'Di ponsel Samsung, hitung mundur hanya muncul di Now Bar jika "Notifikasi langsung" aktif untuk aplikasi ini. Buka pengaturan notifikasi dengan tombol di bawah, aktifkan, lalu kembali ke halaman ini.',
     yedekDurdu:
       'Karena itu, hitung mundur untuk waktu yang diingatkan Penjaga Salat tidak ditampilkan; akan dicoba sekali lagi saat Anda mengubah setelan dan kembali ke aplikasi.',
     desteklenmiyor: 'Ponsel atau versi aplikasi ini tidak mendukung pembaruan langsung.',
@@ -84,6 +84,8 @@ export const nowBar: Sozluk['nowBar'] = {
     iosKapali: 'Aktivitas Langsung untuk aplikasi ini dinonaktifkan di pengaturan iPhone. Anda dapat mengaktifkannya melalui pengaturan.',
     iosSinir:
       'Aktivitas Langsung hanya dapat dimulai saat aplikasi terbuka: hitung mundur berikutnya dimulai saat Anda membuka aplikasi. Setelah dimulai, hitung mundur tetap berjalan di layar kunci dan di Dynamic Island meskipun aplikasi ditutup. iPhone menampilkan Aktivitas Langsung paling lama {saat} jam; untuk rentang yang lebih panjang, hitung mundur dimulai {saat} jam sebelum berakhir.',
+    iosZamanli:
+      'Hitung mundur iftar, sahur, dan rangkaian tetap mulai tepat waktu meski Anda tidak membuka aplikasi; Anda akan melihat peringatan singkat saat dimulai.',
     girisIos: 'Pilih hitung mundur yang tampil di layar kunci dan di Dynamic Island. Hanya satu yang tampil dalam satu waktu.',
     girisSamsung: 'Pilih hitung mundur yang tampil di bilah status dan Now Bar. Hanya satu yang diunggulkan dalam satu waktu.',
     giris: 'Pilih hitung mundur yang tampil di bilah status. Hanya satu yang diunggulkan dalam satu waktu.',

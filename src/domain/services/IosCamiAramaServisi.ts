@@ -5,7 +5,7 @@
  * yoktur. Veri bir kez okunur ve süreç boyunca bellekte tutulur (çözücü tembeldir:
  * kayıtlar ızgara dizininden yalnız sorulunca okunur). Okuma başarısızsa önbellek
  * TUTULMAZ, sonraki çağrı yeniden dener. Konum İSTENMEZ: çağıran zaten bilinen
- * konumu verir (iOS arka plan konumu bilinçli kapalı).
+ * konumu verir (iOS'ta Camideyim yok; arka plan konumu yalnız seyahat güncellemesi içindir).
  */
 import { camiVerisiniCoz, type CamiVerisi } from '../../core/cami/camiVerisi';
 import { camiVeriBaytlariniOku } from '../../data/local/camiVeriDosyasi';

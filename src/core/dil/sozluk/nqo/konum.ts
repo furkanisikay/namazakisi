@@ -25,6 +25,7 @@ export const konum: Sozluk['konum'] = {
     izinGerekli: 'ߘߊߢߍ ߞߊ߬ ߞߊ߲',
     izinGerekliMesaj:
       'ߞߐߝߍ߬ ߦߙߐ߫ ߘߊߢߍ ߡߊ߬ ߘߌ߫. ߛߌߛߌߕߍߡߎ ߟߊ߬ߓߍ߲߬ߢߐ߲߰ߡߊ ߞߐ߬ߣߐ߸ ߊߟߎ߫ ߦߋ߫ ߕߊ߯ "ߦߙߐ߫" ߟߊ߫ ߞߊ߬ "Allow all the time" ߘߊߦߟߍ߬.',
+    izinYokIos: "ߝߏߦߊ߲߫ ߕߍ߫: ߌ ߓߘߊ߫ ߔߏߙߏߜߊߙߊߡߎ ߟߊߞߊ߬ ߕߎ߬ߡߊ߬ ߡߍ߲߫ ߓߍ߯߸ ߌ ߟߊ߫ ߘߌ߲߬ߞߌ߬ߙߊ ߓߍ߫ ߟߊߞߎߘߊ߫. ߣߌ߫ ߌ ߓߘߊ߫ ߊ߬ ߝߍ߬ ߞߊ߬ ߊ߬ ߟߊߞߎߘߊ߫ ߤߊ߯ ߔߏߙߏߜߊߙߊߡߎ ߘߊߕߎߣߍ߲ ߘߐ߫߸ Location ߘߊߢߍ ߞߍ߫ \"Always\" ߘߌ߫ Settings ߞߐ߫.",
     ayarlaraGit: 'ߕߊ߯ ߟߊ߬ߓߍ߲߬ߢߐ߲߰ߡߊ ߟߊ߫',
     hataBaslik: 'ߝߟߌ߬ ߘߐ߫ ߞߍߙߊ',
     takipHatasi: 'ߝߟߌ߬ ߘߐ߫ ߞߍߙߊ ߦߙߐ߫ ߕߎߜߎߟߌ ߟߊߓߍ߲ߠߌ ߣߊ߬. ߊߟߎ߫ ߦߋ߫ ߊ߬ ߞߍ߫ ߕߎߜߎ߲.',
@@ -120,6 +121,7 @@ export const konum: Sozluk['konum'] = {
       kabulButonMetni: 'ߕߊ߯ ߝߍ߬ ߞߊ߬ ߘߊߢߍ ߢߍ߫ ߘߊߦߟߍ߬',
       reddetButonMetni: 'ߛߌߛߍ߲߬ ߕߍ߫',
     },
+    kapatIos: "ߊߟߎ߫ ߓߍ߫ ߛߋ߫ ߞߊ߬ ߣߌ߲߬ ߘߊߕߎߜߎ ߔߏߙߏߜߊߙߊߡߎ ߞߐ߬ߣߐ ߥߟߊ߫ ߞߊ߬ Location ߘߊߢߍ ߡߊߝߊ߬ߟߋ߲߬ iPhone Settings → Namaz Akışı → Location ߞߐ߬ߣߐ.",
     arkaPlan: {
       baslik: 'ߞߐߝߍ߬ ߦߙߐ߫ ߞߍߗߏߜߏ',
       altBaslik: 'ߛߊߣߌ߬ ߞߎߘߊ ߊ߬ ߦߍߙߍ߫ ߡߊ߬ ߕߊ߯ߡߊ ߥߊ߯ߕߌ߫ ߞߊ߬ ߘߊߦߟߍ߬߸ ߊߟߎ߫ ߦߋ߫ ߞߐߝߍ߬ ߦߙߐ߫ ߞߎ߲߬ߠߊ߬ߝߏߣߌ߲ ߞߍߗߏߜߏ ߟߊߖߍ.',

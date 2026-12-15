@@ -1,7 +1,7 @@
 {
   "NSLocationWhenInUseUsageDescription": "Vaša lokacija se koristi za tačno izračunavanje namaskih vremena za mjesto gdje se nalazite. Lokacija ostaje na Vašem uređaju.",
-  "NSLocationAlwaysAndWhenInUseUsageDescription": "Vaša lokacija se koristi za tačno izračunavanje namaskih vremena za mjesto gdje se nalazite i, ako je opcija U džamiji uključena, za uključivanje Režima namaza kada uđete u džamiju. Lokacija ostaje na Vašem uređaju.",
-  "NSLocationAlwaysUsageDescription": "Vaša lokacija se koristi za automatsko ažuriranje namaskih vremena kada promijenite grad i, ako je opcija U džamiji uključena, za uključivanje Režima namaza kada uđete u džamiju. Lokacija ostaje na Vašem uređaju.",
+  "NSLocationAlwaysAndWhenInUseUsageDescription": "Vaša lokacija se koristi da se vremena namaza ažuriraju za novi grad kada putujete, čak i ako ne otvorite aplikaciju. Vaša lokacija ostaje na uređaju.",
+  "NSLocationAlwaysUsageDescription": "Vaša lokacija se koristi da se vremena namaza ažuriraju za novi grad kada putujete, čak i ako ne otvorite aplikaciju. Vaša lokacija ostaje na uređaju.",
   "NSCameraUsageDescription": "Kamera se koristi za prikaz smjera kible preko slike s kamere i za skeniranje koda za uparivanje na Vašem TV-u. Slike se ne snimaju i nikada ne napuštaju Vaš uređaj.",
   "NSCalendarsUsageDescription": "Pristup kalendaru koristi se za dodavanje namaskih vremena u Vaš kalendar i, ako to uključite, za provjeru preklapaju li se događaji iz kalendara s namaskim vremenom. Podaci kalendara ostaju na Vašem uređaju.",
   "NSCalendarsFullAccessUsageDescription": "Pristup kalendaru koristi se za dodavanje namaskih vremena u Vaš kalendar i, ako to uključite, za provjeru preklapaju li se događaji iz kalendara s namaskim vremenom. Podaci kalendara ostaju na Vašem uređaju.",

@@ -52,12 +52,13 @@ describe('KonumBildirimServisi.konumDegisimBildirimiGonder', () => {
         expect(Notifications.scheduleNotificationAsync).toHaveBeenCalledTimes(1);
     });
 
-    it('iOS: hiçbir şey göndermez (arka plan konum takibi yok)', async () => {
+    it('iOS: kanal kurmadan anında gönderir (bölge takibi iPhone\'da da arka planda)', async () => {
         jest.replaceProperty(Platform, 'OS', 'ios');
 
         await konumDegisimBildirimiGonder(palandoken);
 
-        expect(Notifications.scheduleNotificationAsync).not.toHaveBeenCalled();
+        expect(Notifications.setNotificationChannelAsync).not.toHaveBeenCalled();
+        expect(Notifications.scheduleNotificationAsync).toHaveBeenCalledWith(expect.objectContaining({ trigger: null }));
     });
 
     it('gönderim patlarsa FIRLATMAZ: konum güncellemesini bozmamalı', async () => {

@@ -11,8 +11,7 @@ import { useEffect } from 'react';
 import { Platform } from 'react-native';
 import { useAppDispatch, useAppSelector } from '../store/hooks';
 import { nowBarAyarlariniYukle } from '../store/nowBarSlice';
-import { acikOgeSayisi, NOW_BAR_OGELERI } from '../../core/sayac/nowBar';
-import { iosCanliOgesiMi } from '../../core/sayac/iosCanliEtkinlik';
+import { acikOgeSayisi } from '../../core/sayac/nowBar';
 import { canliEtkinlikDestekli } from '../../../modules/expo-siri-kisayollari/src';
 import { sayili } from '../../core/dil/aktifDil';
 import { useMetin } from './useMetin';
@@ -30,10 +29,6 @@ export function useNowBarOzeti(): { kullanilabilir: boolean; ozet: string | unde
   }, [dispatch, kullanilabilir, dilim, yuklendi]);
 
   if (!kullanilabilir || !dilim || !yuklendi) return { kullanilabilir, ozet: undefined };
-  // iOS'ta desteklenmeyen öğeler (iftar/sahur/seri) sayılmaz: özet ekranla aynı şeyi söylesin.
-  const sayi =
-    Platform.OS === 'ios'
-      ? NOW_BAR_OGELERI.filter((o) => iosCanliOgesiMi(o) && dilim.ayarlar.ogeler[o].acik).length
-      : acikOgeSayisi(dilim.ayarlar);
+  const sayi = acikOgeSayisi(dilim.ayarlar);
   return { kullanilabilir, ozet: sayi === 0 ? mk.nowBarKapali : sayili(mk.nowBarAcik, sayi) };
 }

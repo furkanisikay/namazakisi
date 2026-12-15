@@ -1,7 +1,7 @@
 {
   "NSLocationWhenInUseUsageDescription": "Ana amfani da wurinku don lissafa lokutan salla daidai da inda kuke. Wurinku yana zama a naʼurarku.",
-  "NSLocationAlwaysAndWhenInUseUsageDescription": "Ana amfani da wurinku don lissafa lokutan salla daidai da inda kuke kuma, idan A masallaci yana kunne, don kunna Yanayin salla idan kuka shiga masallaci. Wurinku yana zama a naʼurarku.",
-  "NSLocationAlwaysUsageDescription": "Ana amfani da wurinku don sabunta lokutan salla kai tsaye idan kuka canja birni kuma, idan A masallaci yana kunne, don kunna Yanayin salla idan kuka shiga masallaci. Wurinku yana zama a naʼurarku.",
+  "NSLocationAlwaysAndWhenInUseUsageDescription": "Ana amfani da wurinku don sabunta lokutan sallah zuwa sabon garinku idan kun yi tafiya, ko da ba ku buɗe manhajar ba. Wurinku yana zama a na'urarku.",
+  "NSLocationAlwaysUsageDescription": "Ana amfani da wurinku don sabunta lokutan sallah zuwa sabon garinku idan kun yi tafiya, ko da ba ku buɗe manhajar ba. Wurinku yana zama a na'urarku.",
   "NSCameraUsageDescription": "Ana amfani da kyamararku don nuna hanyar Alƙibla a kan kallon kyamara da kuma karanta lambar haɗawa da ke kan talabijin ɗinku. Ba a ajiye hotuna kuma ba sa barin naʼurarku.",
   "NSCalendarsUsageDescription": "Ana amfani da damar kalanda don ƙara lokutan salla a kalandarku kuma, idan kuka kunna shi, don duba ko taruka a kalandarku sun ci karo da lokacin salla. Bayanan kalandarku suna zama a naʼurarku.",
   "NSCalendarsFullAccessUsageDescription": "Ana amfani da damar kalanda don ƙara lokutan salla a kalandarku kuma, idan kuka kunna shi, don duba ko taruka a kalandarku sun ci karo da lokacin salla. Bayanan kalandarku suna zama a naʼurarku.",

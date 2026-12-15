@@ -34,7 +34,7 @@ export const nowBar: Sozluk['nowBar'] = {
   politika: 'Google tidak mengesyorkan kad yang sentiasa dipaparkan; telefon anda mungkin menarik balik kiraan detik utama.',
   tani: {
     samsungIpucu:
-      'Dalam One UI 8, Samsung mungkin mengaitkan pemberitahuan langsung aplikasi lain dalam Now Bar dengan tetapan "Live notifications for all apps" (pemberitahuan langsung untuk semua aplikasi) dalam Pilihan pembangun. Anda boleh menghidupkannya dan menyemak semula pada kiraan detik seterusnya. Untuk membuka Pilihan pembangun, ketik "Nombor binaan" tujuh kali di Tetapan > Perihal telefon > Maklumat perisian.',
+      'Pada telefon Samsung, kiraan detik hanya muncul dalam Now Bar apabila "Pemberitahuan langsung" dihidupkan untuk aplikasi ini. Buka tetapan pemberitahuan dengan butang di bawah, hidupkannya, kemudian kembali ke halaman ini.',
     yedekDurdu:
       'Oleh itu kiraan detik bagi waktu yang diingatkan oleh Penjaga Solat tidak dipaparkan; ia dicuba sekali lagi apabila anda menukar tetapan dan kembali ke aplikasi.',
     desteklenmiyor: 'Telefon atau versi aplikasi ini tidak menyokong kemas kini langsung.',
@@ -84,6 +84,8 @@ export const nowBar: Sozluk['nowBar'] = {
     iosKapali: 'Aktiviti Langsung dimatikan untuk aplikasi ini dalam tetapan iPhone. Anda boleh menggunakan tetapan untuk menghidupkannya.',
     iosSinir:
       'Aktiviti Langsung hanya boleh dimulakan ketika aplikasi dibuka: kiraan detik seterusnya bermula apabila anda membuka aplikasi. Setelah bermula, ia berterusan pada skrin kunci dan dalam Dynamic Island walaupun anda menutup aplikasi. iPhone memaparkan Aktiviti Langsung paling lama {saat} jam; bagi tempoh yang lebih panjang, kiraan detik bermula {saat} jam sebelum tamat.',
+    iosZamanli:
+      'Kiraan detik iftar, sahur dan rentetan tetap bermula tepat pada masanya walaupun anda tidak membuka aplikasi; anda akan melihat makluman ringkas apabila ia bermula.',
     girisIos: 'Pilih kiraan detik yang dipaparkan pada skrin kunci dan dalam Dynamic Island. Satu dipaparkan pada satu masa.',
     girisSamsung: 'Pilih kiraan detik yang dipaparkan di bar status dan Now Bar. Satu ditonjolkan pada satu masa.',
     giris: 'Pilih kiraan detik yang dipaparkan di bar status. Satu ditonjolkan pada satu masa.',

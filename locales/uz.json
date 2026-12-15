@@ -1,7 +1,7 @@
 {
   "NSLocationWhenInUseUsageDescription": "Joylashuvingiz turgan joyingiz uchun namoz vaqtlarini aniq hisoblashda ishlatiladi. Joylashuvingiz qurilmangizda qoladi.",
-  "NSLocationAlwaysAndWhenInUseUsageDescription": "Joylashuvingiz turgan joyingiz uchun namoz vaqtlarini aniq hisoblashda va Masjiddaman yoniq boʻlsa, masjidga kirganingizda Namoz rejimini yoqishda ishlatiladi. Joylashuvingiz qurilmangizda qoladi.",
-  "NSLocationAlwaysUsageDescription": "Joylashuvingiz shahar oʻzgarganda namoz vaqtlarini avtomatik yangilashda va Masjiddaman yoniq boʻlsa, masjidga kirganingizda Namoz rejimini yoqishda ishlatiladi. Joylashuvingiz qurilmangizda qoladi.",
+  "NSLocationAlwaysAndWhenInUseUsageDescription": "Шаҳар алмаштирганингизда, иловани очмасангиз ҳам, намоз вақтларини янги шаҳрингизга мослаб янгилаш учун жойлашувингиз ишлатилади. Жойлашувингиз қурилмангизда қолади.",
+  "NSLocationAlwaysUsageDescription": "Шаҳар алмаштирганингизда, иловани очмасангиз ҳам, намоз вақтларини янги шаҳрингизга мослаб янгилаш учун жойлашувингиз ишлатилади. Жойлашувингиз қурилмангизда қолади.",
   "NSCameraUsageDescription": "Kamerangiz qibla yoʻnalishini kamera tasviri ustida koʻrsatish va televizoringizdagi juftlash kodini skanerlash uchun ishlatiladi. Tasvirlar saqlanmaydi va qurilmangizdan chiqmaydi.",
   "NSCalendarsUsageDescription": "Taqvimga kirish namoz vaqtlarini taqvimingizga qoʻshish va, agar yoqsangiz, taqvimingizdagi tadbirlar namoz vaqtiga toʻgʻri kelishini tekshirish uchun ishlatiladi. Taqvim maʼlumotlaringiz qurilmangizda qoladi.",
   "NSCalendarsFullAccessUsageDescription": "Taqvimga kirish namoz vaqtlarini taqvimingizga qoʻshish va, agar yoqsangiz, taqvimingizdagi tadbirlar namoz vaqtiga toʻgʻri kelishini tekshirish uchun ishlatiladi. Taqvim maʼlumotlaringiz qurilmangizda qoladi.",

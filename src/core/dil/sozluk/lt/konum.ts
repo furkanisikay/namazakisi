@@ -26,6 +26,7 @@ export const konum: Sozluk['konum'] = {
     izinGerekli: 'Reikia leidimo',
     izinGerekliMesaj:
       'Fono vietovės leidimas nesuteiktas. Sistemos nustatymuose eikite į skiltį „Vietovė“ ir įjunkite „Leisti visą laiką“.',
+    izinYokIos: "Nieko tokio: vieta atnaujinama kaskart atidarius programą. Kad ji būtų atnaujinama ir uždarius programą, nustatymuose vietos leidimą pakeiskite į „Visada“.",
     ayarlaraGit: 'Eiti į nustatymus',
     hataBaslik: 'Įvyko klaida',
     takipHatasi: 'Nustatant vietovės stebėjimą įvyko klaida. Bandykite dar kartą.',
@@ -121,6 +122,7 @@ export const konum: Sozluk['konum'] = {
       kabulButonMetni: 'Tęsti ir atidaryti leidimų ekraną',
       reddetButonMetni: 'Ne dabar',
     },
+    kapatIos: "Šią funkciją galite išjungti programoje arba pakeisti vietovės leidimą iPhone Nustatymai → Namaz Akışı → Vieta.",
     arkaPlan: {
       baslik: 'Vietovės naudojimas fone',
       altBaslik: 'Prieš įjungdami automatinį atnaujinimą keliaujant, peržiūrėkite, kaip bus naudojami fono vietovės duomenys.',

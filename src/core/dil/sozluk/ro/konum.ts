@@ -25,6 +25,7 @@ export const konum: Sozluk['konum'] = {
     izinGerekli: 'Permisiune necesară',
     izinGerekliMesaj:
       'Permisiunea de locație în fundal nu a fost acordată. În setările sistemului, accesați „Locație” și activați „Permiteți tot timpul”.',
+    izinYokIos: "Nicio problemă: locația se reîmprospătează de fiecare dată când deschideți aplicația. Ca să se actualizeze și cu aplicația închisă, setați permisiunea de localizare la „Întotdeauna” în Configurări.",
     ayarlaraGit: 'Accesați setările',
     hataBaslik: 'Ceva nu a mers bine',
     takipHatasi: 'Ceva nu a mers bine la configurarea urmăririi locației. Încercați din nou.',
@@ -123,6 +124,7 @@ export const konum: Sozluk['konum'] = {
       kabulButonMetni: 'Continuați și deschideți ecranul de permisiuni',
       reddetButonMetni: 'Nu acum',
     },
+    kapatIos: "Puteți dezactiva această funcție în aplicație sau puteți schimba permisiunea de localizare din Configurări iPhone → Namaz Akışı → Localizare.",
     arkaPlan: {
       baslik: 'Folosirea locației în fundal',
       altBaslik: 'Înainte de activarea actualizărilor automate în călătorie, verificați cum vor fi folosite datele de locație în fundal.',

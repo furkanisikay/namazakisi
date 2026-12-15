@@ -152,7 +152,7 @@ export interface CanliTeshis {
   tip: CanliTeshisTipi;
   /** Kullanıcıya gösterilen tek cümle (kibar "siz"). */
   metin: string;
-  /** Samsung'da geliştirici seçeneği yönlendirmesi gösterilsin mi? */
+  /** Samsung'da "Canlı bildirimler" yönlendirmesi gösterilsin mi? */
   samsungIpucu: boolean;
 }
 
@@ -187,7 +187,8 @@ export function canliTeshisi(durum: CanliDurum, tani: CanliTani | null): CanliTe
   // Görünen bir sayaç varsa onun CANLI bayrağı son kayıttan önce gelir.
   const canli = tani.aktifBildirimler.find((a) => a.oneCikarildi !== null);
   if (canli?.oneCikarildi === true) {
-    return yok('oneCikti', t.oneCikti);
+    // Samsung'da öne çıkmak Now Bar'a girmek DEĞİL: Now Bar uygulama başına ayrı anahtar ister.
+    return { tip: 'oneCikti', metin: t.oneCikti, samsungIpucu: tani.samsung };
   }
   if (son?.hata) {
     return yok('hata', bicim(t.hata, { hata: son.hata }));
@@ -203,16 +204,18 @@ export function canliTeshisi(durum: CanliDurum, tani: CanliTani | null): CanliTe
       samsungIpucu: tani.samsung,
     };
   }
+  // Samsung'da Now Bar anahtarı ölçümden önce de söylenir: ilk sayacı beklemesin.
+  const samsungla = (tip: CanliTeshisTipi, cumle: string): CanliTeshis => ({ tip, metin: cumle, samsungIpucu: tani.samsung });
   if (tani.planOlaySayisi === 0) {
-    return yok('planBos', t.planBos);
+    return samsungla('planBos', t.planBos);
   }
   if (!son) {
-    return yok(
+    return samsungla(
       'henuzGosterilmedi',
       tani.sonrakiAlarmMs !== null ? bicim(t.planlandiSaat, { saat: saatMetni(tani.sonrakiAlarmMs) }) : t.planlandi
     );
   }
-  return yok('olculemedi', t.olculemedi);
+  return samsungla('olculemedi', t.olculemedi);
 }
 
 /**

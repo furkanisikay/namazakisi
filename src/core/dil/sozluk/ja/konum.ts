@@ -25,6 +25,7 @@ export const konum: Sozluk['konum'] = {
     izinGerekli: '許可が必要です',
     izinGerekliMesaj:
       'バックグラウンドでの位置情報が許可されていません。システム設定の「位置情報」で「常に許可」をオンにしてください。',
+    izinYokIos: "問題ありません。アプリを開くたびに位置情報が更新されます。アプリを閉じている間も更新したい場合は、設定で位置情報の許可を「常に」にしてください。",
     ayarlaraGit: '設定へ移動',
     hataBaslik: '問題が発生しました',
     takipHatasi: '現在地の追跡を設定する際に問題が発生しました。もう一度お試しください。',
@@ -120,6 +121,7 @@ export const konum: Sozluk['konum'] = {
       kabulButonMetni: '続けて許可の画面を開く',
       reddetButonMetni: '今はしない',
     },
+    kapatIos: "この機能はアプリ内でオフにするか、iPhoneの設定 → Namaz Akışı → 位置情報 で位置情報の許可を変更できます。",
     arkaPlan: {
       baslik: 'バックグラウンドでの位置情報の使い方',
       altBaslik: '旅行中の自動更新をオンにする前に、バックグラウンドの位置情報がどのように使われるかをご確認ください。',

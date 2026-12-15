@@ -34,7 +34,7 @@ export const nowBar: Sozluk['nowBar'] = {
   politika: 'Google nuk i rekomandon kartat gjithmonë të hapura; telefoni juaj mund ta tërheqë theksimin.',
   tani: {
     samsungIpucu:
-      'Në One UI 8, Samsung mund t’i lidhë njoftimet e drejtpërdrejta të aplikacioneve të tjera në Now Bar me cilësimin "Live notifications for all apps" (njoftime të drejtpërdrejta për të gjitha aplikacionet) te Opsionet e zhvilluesit. Mund ta aktivizoni dhe ta kontrolloni sërish në numërimin e radhës. Opsionet e zhvilluesit hapen duke prekur shtatë herë "Numri i ndërtimit" te Cilësimet > Rreth telefonit > Informacioni i softuerit.',
+      'Në telefonat Samsung, numërimi mbrapsht shfaqet në Now Bar vetëm kur për këtë aplikacion janë aktivizuar "Njoftimet live". Hapni cilësimet e njoftimeve me butonin më poshtë, aktivizojeni dhe kthehuni te kjo faqe.',
     yedekDurdu:
       'Prandaj numërimi për vaktet për të cilat ju kujton Rojtari i namazit nuk shfaqet; provohet edhe një herë kur ndryshoni cilësimin dhe ktheheni në aplikacion.',
     desteklenmiyor: 'Ky telefon ose ky version i aplikacionit nuk i mbështet përditësimet e drejtpërdrejta.',
@@ -84,6 +84,8 @@ export const nowBar: Sozluk['nowBar'] = {
     iosKapali: 'Aktivitetet e drejtpërdrejta për këtë aplikacion janë të çaktivizuara te cilësimet e iPhone-it. Mund t’i aktivizoni nga cilësimet.',
     iosSinir:
       'Një aktivitet i drejtpërdrejtë mund të niset vetëm kur aplikacioni është i hapur: numërimi i radhës fillon kur hapni aplikacionin. Pasi të nisë, vazhdon në ekranin e kyçjes dhe në Dynamic Island edhe nëse e mbyllni aplikacionin. iPhone-i e shfaq një aktivitet të drejtpërdrejtë më së shumti {saat} orë; për periudha më të gjata, numërimi fillon {saat} orë para fundit.',
+    iosZamanli:
+      'Numërimi mbrapsht për iftarin, syfyrin dhe serinë nis në kohë edhe pa e hapur aplikacionin; kur nis, do të shihni një njoftim të shkurtër.',
     girisIos: 'Zgjidhni numërimin që shfaqet në ekranin e kyçjes dhe në Dynamic Island. Shfaqet një në të njëjtën kohë.',
     girisSamsung: 'Zgjidhni numërimin që shfaqet në shiritin e statusit dhe në Now Bar. Theksohet një në të njëjtën kohë.',
     giris: 'Zgjidhni numërimin që shfaqet në shiritin e statusit. Theksohet një në të njëjtën kohë.',

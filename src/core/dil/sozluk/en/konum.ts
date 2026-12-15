@@ -25,6 +25,7 @@ export const konum: Sozluk['konum'] = {
     izinGerekli: 'Permission needed',
     izinGerekliMesaj:
       'Background location permission wasn\'t granted. In system settings, go to "Location" and turn on "Allow all the time".',
+    izinYokIos: "That's fine: your location is refreshed every time you open the app. To have it updated while the app is closed too, set the location permission to \"Always\" in Settings.",
     ayarlaraGit: 'Go to settings',
     hataBaslik: 'Something went wrong',
     takipHatasi: 'Something went wrong while setting up location tracking. Try again.',
@@ -120,6 +121,7 @@ export const konum: Sozluk['konum'] = {
       kabulButonMetni: 'Continue and open the permission screen',
       reddetButonMetni: 'Not now',
     },
+    kapatIos: "You can turn this feature off in the app or change the location permission in iPhone Settings → Namaz Akışı → Location.",
     arkaPlan: {
       baslik: 'Background location use',
       altBaslik: 'Before automatic updates while traveling are turned on, review how background location data will be used.',

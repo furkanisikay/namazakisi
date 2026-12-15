@@ -139,6 +139,12 @@ class ExpoCountdownNotificationModule : Module() {
             promise.resolve(json)
         }
 
+        /** Ayarlardan dönüş: "öne çıkarmadı" ölçümünü sil, sonraki geri sayım yeniden denesin. */
+        AsyncFunction("canliOlcumuSifirla") { promise: Promise ->
+            appContext.reactContext?.let { CanliGuncelleme.olcumuSifirla(it) }
+            promise.resolve(null)
+        }
+
         /** JS'in hesapladığı olay listesini saklar, şu anki hâli uygular, zinciri kurar. */
         AsyncFunction("canliPlaniKur") { json: String, promise: Promise ->
             val context = appContext.reactContext
@@ -658,8 +664,11 @@ class ExpoCountdownNotificationModule : Module() {
             adaylar += "canli" to Intent("android.settings.APP_NOTIFICATION_PROMOTION_SETTINGS")
                 .putExtra("android.provider.extra.APP_PACKAGE", paket)
         }
-        adaylar += "bildirim" to Intent("android.settings.APP_NOTIFICATION_SETTINGS")
+        val bildirim = "bildirim" to Intent("android.settings.APP_NOTIFICATION_SETTINGS")
             .putExtra("android.provider.extra.APP_PACKAGE", paket)
+        // Samsung'da Now Bar anahtarı ("Canlı bildirimler") uygulamanın bildirim sayfasındadır
+        // (samsung.com destek: Bildirimler > Uygulama bildirimleri > uygulama > Canlı bildirimler).
+        if (PilAyarlari.samsungMu()) adaylar.add(0, bildirim) else adaylar += bildirim
         adaylar += "uygulama" to Intent(
             "android.settings.APPLICATION_DETAILS_SETTINGS",
             android.net.Uri.fromParts("package", paket, null)

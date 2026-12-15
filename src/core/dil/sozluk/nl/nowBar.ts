@@ -34,7 +34,7 @@ export const nowBar: Sozluk['nowBar'] = {
   politika: 'Google raadt kaarten die altijd zichtbaar zijn af; uw telefoon kan de uitlichting intrekken.',
   tani: {
     samsungIpucu:
-      'In One UI 8 kan Samsung live meldingen van andere apps in de Now Bar koppelen aan de instelling "Live notifications for all apps" (live meldingen voor alle apps) in Ontwikkelaarsopties. U kunt die aanzetten en bij de volgende aftelling opnieuw kijken. Ontwikkelaarsopties zet u aan door in Instellingen > Telefoongegevens > Software-informatie zeven keer op "Buildnummer" te tikken.',
+      'Op Samsung-telefoons verschijnt het aftellen alleen in de Now Bar als ‘Live meldingen’ voor deze app aan staat. Open met de knop hieronder de meldingsinstellingen, zet de optie aan en kom daarna terug naar deze pagina.',
     yedekDurdu:
       'Daarom worden aftellingen voor gebeden waarvoor de Gebedswachter waarschuwt niet getoond; het wordt opnieuw geprobeerd wanneer u de instelling wijzigt en terugkeert naar de app.',
     desteklenmiyor: 'Deze telefoon of versie van de app ondersteunt geen live updates.',
@@ -84,6 +84,8 @@ export const nowBar: Sozluk['nowBar'] = {
     iosKapali: 'Live-activiteiten staan uit voor deze app in de iPhone-instellingen. U kunt ze via de instellingen aanzetten.',
     iosSinir:
       'Een live-activiteit kan alleen starten terwijl de app open is: de volgende aftelling begint wanneer u de app opent. Eenmaal gestart, loopt ze door op het toegangsscherm en in het Dynamic Island, ook als u de app sluit. De iPhone toont een live-activiteit hooguit {saat} uur; bij langere periodes begint de aftelling {saat} uur voor het einde.',
+    iosZamanli:
+      'Aftellen voor iftar, suhoor en reeks start op tijd, ook als u de app niet opent; bij de start ziet u een korte melding.',
     girisIos: 'Kies de aftelling die op het toegangsscherm en in het Dynamic Island verschijnt. Er is er één tegelijk zichtbaar.',
     girisSamsung: 'Kies de aftelling die in de statusbalk en de Now Bar verschijnt. Er wordt er één tegelijk uitgelicht.',
     giris: 'Kies de aftelling die in de statusbalk verschijnt. Er wordt er één tegelijk uitgelicht.',

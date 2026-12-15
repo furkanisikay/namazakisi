@@ -24,6 +24,7 @@ export const konum: Sozluk['konum'] = {
   ayarlar: {
     izinGerekli: '需要权限',
     izinGerekliMesaj: '未授予后台位置权限。在系统设置中进入“位置”，开启“始终允许”。',
+    izinYokIos: "没关系：每次打开应用时都会刷新您的位置。如果希望应用关闭时也能更新，请在设置中将定位权限改为“始终”。",
     ayarlaraGit: '前往设置',
     hataBaslik: '出现问题',
     takipHatasi: '设置位置跟踪时出现问题。再试一次。',
@@ -119,6 +120,7 @@ export const konum: Sozluk['konum'] = {
       kabulButonMetni: '继续并打开权限界面',
       reddetButonMetni: '以后再说',
     },
+    kapatIos: "可以在应用中关闭此功能，或在 iPhone 设置 → Namaz Akışı → 定位 中更改定位权限。",
     arkaPlan: {
       baslik: '后台位置的使用',
       altBaslik: '开启旅行时自动更新之前，了解后台位置数据将如何使用。',

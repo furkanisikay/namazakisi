@@ -25,6 +25,7 @@ export const konum: Sozluk['konum'] = {
     izinGerekli: 'Ilaina ny alalana',
     izinGerekliMesaj:
       "Tsy nomena ny alalana amin'ny toerana any ambadika. Ao amin'ny fikirana rafitra, mandehana any amin'ny « Toerana » ary alefaso ny « Avela foana ».",
+    izinYokIos: "Tsy maninona: havaozina ny toerana misy anao isaky ny manokatra ny fampiharana ianao. Raha tianao havaozina na dia mikatona aza ny fampiharana, ataovy hoe « Foana » ny alalana momba ny toerana ao amin'ny Fikirana.",
     ayarlaraGit: "Mankanesa any amin'ny fikirana",
     hataBaslik: 'Nisy zavatra tsy nety',
     takipHatasi: "Nisy zavatra tsy nety nandritra ny fametrahana ny fanarahana ny toerana. Andramo indray.",
@@ -120,6 +121,7 @@ export const konum: Sozluk['konum'] = {
       kabulButonMetni: "Tohizo ary sokafy ny efijery fanomezan-dalana",
       reddetButonMetni: 'Tsy izao',
     },
+    kapatIos: "Azonao vonoina ao amin'ny fampiharana ity asa ity na ovaina ny alalana momba ny toerana ao amin'ny Fikirana iPhone → Namaz Akışı → Toerana.",
     arkaPlan: {
       baslik: 'Fampiasana ny toerana any ambadika',
       altBaslik: "Alohan'ny handefasana ny fanavaozana ho azy mandritra ny dia, jereo ny fomba hampiasana ny angon-drakitra momba ny toerana any ambadika.",

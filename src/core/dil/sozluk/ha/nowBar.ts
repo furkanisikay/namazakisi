@@ -34,7 +34,7 @@ export const nowBar: Sozluk['nowBar'] = {
   politika: 'Google ba ya ba da shawarar katunan da ke kunne kullum; wayarku na iya janye fitacciyar ƙidaya.',
   tani: {
     samsungIpucu:
-      'A One UI 8, Samsung na iya ɗaure sanarwar kai tsaye ta wasu manhajoji a Now Bar da saitin "Live notifications for all apps" a Developer options. Kuna iya kunna shi ku sake dubawa a ƙidaya ta gaba. Don buɗe Developer options, ku taɓa "Build number" sau bakwai a Saituna > About phone > Software information.',
+      'A wayoyin Samsung, kirgin baya yana bayyana a Now Bar ne kawai idan an kunna "Sanarwar kai tsaye" (Live notifications) don wannan manhaja. Bude saitunan sanarwa da maɓallin da ke ƙasa, kunna shi, sannan ku dawo wannan shafi.',
     yedekDurdu:
       'Shi ya sa ba a nuna ƙidaya ga sallolin da Mai Tsaron Salla ke tunatar da ku ba; za a sake gwadawa sau ɗaya idan kuka canja saitin kuka koma manhajar.',
     desteklenmiyor: 'Wannan waya ko sigar manhaja ba ta goyon bayan sabuntawa kai tsaye.',
@@ -84,6 +84,8 @@ export const nowBar: Sozluk['nowBar'] = {
     iosKapali: 'An kashe Live Activities ga wannan manhaja a saitunan iPhone. Kuna iya amfani da saituna don kunna su.',
     iosSinir:
       'Live Activity na iya farawa ne kawai lokacin da manhajar ke buɗe: ƙidaya ta gaba tana farawa idan kuka buɗe manhajar. Da zarar ta fara, tana ci gaba a allon kulle da Dynamic Island ko da kun rufe manhajar. iPhone yana nuna Live Activity na awa {saat} mafi yawa; ga lokaci mafi tsawo, ƙidayar tana farawa awa {saat} kafin ƙarshe.',
+    iosZamanli:
+      'Kirgin baya na buɗa baki, sahur da jeri yana farawa a kan lokaci ko da ba ku buɗe manhajar ba; idan ya fara za ku ga gajeriyar sanarwa.',
     girisIos: 'Ku zaɓi ƙidayar da ake nunawa a allon kulle da Dynamic Island. Ɗaya ake nunawa a lokaci ɗaya.',
     girisSamsung: 'Ku zaɓi ƙidayar da ake nunawa a sandar matsayi da Now Bar. Ɗaya ake fitarwa a lokaci ɗaya.',
     giris: 'Ku zaɓi ƙidayar da ake nunawa a sandar matsayi. Ɗaya ake fitarwa a lokaci ɗaya.',

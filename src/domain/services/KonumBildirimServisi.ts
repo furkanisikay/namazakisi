@@ -5,8 +5,8 @@
  * planda, uygulama kapalıyken olur; toast yalnız uygulama açıkken görünür.
  * Elle yenilemede ise bu servis ÇAĞRILMAZ, orada ekrandaki kısa mesaj yeter.
  *
- * Yalnız Android: iOS'ta arka plan konum takibi yok (AGENTS.md iOS bölümü),
- * yani bu yol iOS'ta hiç tetiklenmez; yine de kapı açıkça burada durur.
+ * İki platformda da çalışır: iPhone'da bölge takibi "Her zaman" izniyle arka planda
+ * da tetiklenir; iOS'ta kanal olmadığı için anında gönderilir.
  */
 
 import { Platform } from 'react-native';
@@ -39,9 +39,9 @@ async function kanaliGarantile(): Promise<void> {
 }
 
 export async function konumDegisimBildirimiGonder(yeniAdres: KonumAdiGirdisi): Promise<void> {
-    if (Platform.OS !== 'android') return;
+    const android = Platform.OS === 'android';
     try {
-        await kanaliGarantile();
+        if (android) await kanaliGarantile();
         const { baslik, govde } = konumDegisimBildirimMetni(yeniAdres);
         await Notifications.scheduleNotificationAsync({
             content: {
@@ -49,7 +49,8 @@ export async function konumDegisimBildirimiGonder(yeniAdres: KonumAdiGirdisi): P
                 body: govde,
                 data: { tip: 'konum_degisti' },
             },
-            trigger: { channelId: KANAL_ID },
+            // iOS'ta kanal yok: anında gönderim (bölge takibi iPhone'da da arka planda çalışır).
+            trigger: android ? { channelId: KANAL_ID } : null,
         });
         Logger.info('KonumBildirim', 'Konum degisikligi bildirimi gonderildi');
     } catch (hata) {

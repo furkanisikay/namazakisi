@@ -35,7 +35,7 @@ export const nowBar: Sozluk['nowBar'] = {
   politika: 'Google доим кўриниб турадиган карточкаларни тавсия этмайди; телефонингиз ажратилган тескари саноқни олиб ташлаши мумкин.',
   tani: {
     samsungIpucu:
-      'One UI 8 да Samsung бошқа иловаларнинг Now Bar панелидаги жонли билдиришномаларини Дастурчи параметрларидаги «Live notifications for all apps» созламасига боғлаши мумкин. Уни ёқиб, кейинги тескари саноқда яна текширишингиз мумкин. Дастурчи параметрларини очиш учун Созламалар > Телефон ҳақида > Дастурий таъминот маълумотлари бўлимида «Йиғма рақами» бандини етти марта босинг.',
+      'Samsung telefonlarida teskari sanoq Now Bar\'da faqat shu ilova uchun "Jonli bildirishnomalar" yoqilgan bo‘lsa chiqadi. Quyidagi tugma bilan bildirishnoma sozlamalarini oching, uni yoqing, so‘ng shu sahifaga qayting.',
     yedekDurdu:
       'Шунинг учун Намоз муҳофизи эслатадиган намозлар учун тескари саноқлар кўрсатилмайди; созламани ўзгартириб иловага қайтганингизда яна бир марта уриниб кўрилади.',
     desteklenmiyor: 'Бу телефон ёки илова версияси жонли янгиланишларни қўллаб-қувватламайди.',
@@ -85,6 +85,8 @@ export const nowBar: Sozluk['nowBar'] = {
     iosKapali: 'iPhone созламаларида бу илова учун Жонли фаолликлар ўчирилган. Уларни созламалардан ёқишингиз мумкин.',
     iosSinir:
       'Жонли фаоллик фақат илова очиқ бўлганда бошланиши мумкин: кейинги тескари саноқ иловани очганингизда бошланади. Бошлангач, иловани ёпсангиз ҳам қулф экранида ва Dynamic Island қисмида давом этади. iPhone жонли фаолликни кўпи билан {saat} соат кўрсатади; узоқроқ муддатларда тескари саноқ тугашидан {saat} соат олдин бошланади.',
+    iosZamanli:
+      'Iftor, saharlik va ketma-ketlik teskari sanog‘i esa ilovani ochmasangiz ham o‘z vaqtida boshlanadi; boshlanganda qisqa ogohlantirish ko‘rasiz.',
     girisIos: 'Қулф экранида ва Dynamic Island қисмида кўринадиган тескари саноқни танланг. Бир вақтда биттаси кўринади.',
     girisSamsung: 'Ҳолат сатри ва Now Bar панелида кўринадиган тескари саноқни танланг. Бир вақтда биттаси ажратиб кўрсатилади.',
     giris: 'Ҳолат сатрида кўринадиган тескари саноқни танланг. Бир вақтда биттаси ажратиб кўрсатилади.',

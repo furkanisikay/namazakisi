@@ -34,7 +34,7 @@ export const nowBar: Sozluk['nowBar'] = {
   politika: 'Google ne recommande pas les cartes affichées en permanence ; votre téléphone peut retirer la mise en avant.',
   tani: {
     samsungIpucu:
-      'Dans One UI 8, Samsung peut lier l’affichage des notifications en direct des autres applications dans la Now Bar au réglage « Live notifications for all apps » (notifications en direct pour toutes les applications) des Options de développement. Vous pouvez l’activer et vérifier de nouveau au prochain compte à rebours. Pour ouvrir les Options de développement, touchez sept fois « Numéro de version » dans Paramètres > À propos du téléphone > Informations sur le logiciel.',
+      'Sur les téléphones Samsung, le compte à rebours n’apparaît dans la Now Bar que si « Notifications en direct » est activé pour cette application. Ouvrez les paramètres de notification avec le bouton ci-dessous, activez l’option, puis revenez sur cette page.',
     yedekDurdu:
       'C’est pourquoi le compte à rebours des prières que le Gardien de la prière vous rappelle n’est pas affiché ; un nouvel essai a lieu quand vous modifiez le réglage et revenez dans l’application.',
     desteklenmiyor: 'Ce téléphone ou cette version de l’application ne prend pas en charge les mises à jour en direct.',
@@ -84,6 +84,8 @@ export const nowBar: Sozluk['nowBar'] = {
     iosKapali: 'Les Activités en direct sont désactivées pour cette application dans les réglages de l’iPhone. Vous pouvez les activer dans les réglages.',
     iosSinir:
       'Une Activité en direct ne peut démarrer que lorsque l’application est ouverte : le prochain compte à rebours commence quand vous ouvrez l’application. Une fois lancée, elle continue sur l’écran de verrouillage et dans la Dynamic Island même si vous fermez l’application. L’iPhone affiche une Activité en direct pendant {saat} heures au plus ; pour les périodes plus longues, le compte à rebours commence {saat} heures avant la fin.',
+    iosZamanli:
+      'Les comptes à rebours de l’iftar, du suhur et de la série démarrent à l’heure même si vous n’ouvrez pas l’application ; une courte alerte s’affiche au démarrage.',
     girisIos: 'Choisissez le compte à rebours affiché sur l’écran de verrouillage et dans la Dynamic Island. Un seul s’affiche à la fois.',
     girisSamsung: 'Choisissez le compte à rebours affiché dans la barre d’état et la Now Bar. Un seul est mis en avant à la fois.',
     giris: 'Choisissez le compte à rebours affiché dans la barre d’état. Un seul est mis en avant à la fois.',

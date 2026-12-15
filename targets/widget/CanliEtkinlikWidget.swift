@@ -76,6 +76,9 @@ enum CanliMetin {
         case "kabul": return "checkmark.circle.fill"
         case "cuma": return "building.columns.fill"
         case "nafile": return "sparkles"
+        case "iftar": return "sunset.fill"
+        case "sahur": return "moon.stars.fill"
+        case "seri": return "flame.fill"
         default:
             if let v = d.kildimVakit { return WidgetMetin.ikon(v == "imsak" ? "sabah" : v) }
             return "timer"

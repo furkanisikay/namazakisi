@@ -35,7 +35,7 @@ export const nowBar: Sozluk['nowBar'] = {
   politika: 'Hindi inirerekomenda ng Google ang mga card na laging nakikita; maaaring bawiin ng inyong telepono ang itinatampok na countdown.',
   tani: {
     samsungIpucu:
-      'Sa One UI 8, maaaring iugnay ng Samsung ang mga live na notification ng ibang app sa Now Bar sa setting na "Live notifications para sa lahat ng app" sa Mga opsyon ng developer. Maaari ninyo itong i-on at suriin muli sa susunod na countdown. Para mabuksan ang Mga opsyon ng developer, i-tap nang pitong beses ang "Build number" sa Mga setting > Tungkol sa telepono > Impormasyon ng software.',
+      'Sa mga Samsung phone, lumalabas lang ang countdown sa Now Bar kapag naka-on ang "Mga live na notification" para sa app na ito. Buksan ang mga setting ng notification gamit ang button sa ibaba, i-on ito, at bumalik sa pahinang ito.',
     yedekDurdu:
       'Kaya hindi ipinapakita ang mga countdown para sa mga dasal na ipinapaalala ng Tagabantay ng Dasal; susubukan ito muli kapag binago ninyo ang setting at bumalik sa app.',
     desteklenmiyor: 'Hindi sinusuportahan ng teleponong ito o ng bersyon ng app ang mga live update.',
@@ -85,6 +85,8 @@ export const nowBar: Sozluk['nowBar'] = {
     iosKapali: 'Naka-off ang Live Activities para sa app na ito sa mga setting ng iPhone. Mao-on ninyo ang mga ito sa mga setting.',
     iosSinir:
       'Nakakapagsimula lang ang Live Activity habang bukas ang app: magsisimula ang susunod na countdown kapag binuksan ninyo ang app. Kapag nagsimula na, magpapatuloy ito sa lock screen at sa Dynamic Island kahit isara ninyo ang app. Hanggang {saat} oras lang ipinapakita ng iPhone ang isang Live Activity; para sa mas mahabang panahon, magsisimula ang countdown {saat} oras bago ang katapusan.',
+    iosZamanli:
+      'Ang mga countdown sa iftar, suhoor at sunod-sunod ay nagsisimula sa oras kahit hindi mo buksan ang app; makakakita ka ng maikling alerto pagsisimula nito.',
     girisIos: 'Piliin ang countdown na ipinapakita sa lock screen at sa Dynamic Island. Isa-isa lang ang ipinapakita.',
     girisSamsung: 'Piliin ang countdown na ipinapakita sa status bar at sa Now Bar. Isa-isa lang ang itinatampok.',
     giris: 'Piliin ang countdown na ipinapakita sa status bar. Isa-isa lang ang itinatampok.',

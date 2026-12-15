@@ -25,6 +25,7 @@ export const konum: Sozluk['konum'] = {
     izinGerekli: 'Autorisation requise',
     izinGerekliMesaj:
       'L’autorisation de localisation en arrière-plan n’a pas été accordée. Dans les réglages du système, allez dans « Localisation » et activez « Toujours autoriser ».',
+    izinYokIos: "Pas de souci : votre position est actualisée à chaque ouverture de l’application. Pour qu’elle le soit aussi application fermée, réglez l’autorisation de localisation sur « Toujours » dans Réglages.",
     ayarlaraGit: 'Aller aux réglages',
     hataBaslik: 'Une erreur est survenue',
     takipHatasi: 'Une erreur est survenue lors de la configuration du suivi de position. Réessayez.',
@@ -120,6 +121,7 @@ export const konum: Sozluk['konum'] = {
       kabulButonMetni: 'Continuer et ouvrir l’écran d’autorisation',
       reddetButonMetni: 'Pas maintenant',
     },
+    kapatIos: "Vous pouvez désactiver cette fonction dans l’application ou modifier l’autorisation de localisation dans Réglages de l’iPhone → Namaz Akışı → Position.",
     arkaPlan: {
       baslik: 'Localisation en arrière-plan',
       altBaslik: 'Avant d’activer la mise à jour automatique en voyage, voyez comment les données de localisation en arrière-plan seront utilisées.',

@@ -34,7 +34,7 @@ export const nowBar: Sozluk['nowBar'] = {
   politika: 'Google kartên her dem vekirî pêşniyar nake; dibe ku telefona we jimartina berçav paşde bikişîne.',
   tani: {
     samsungIpucu:
-      'Di One UI 8 de, dibe ku Samsung agahdariyên zindî yên sepanên din ên di Now Bar de bi mîhenga “Live notifications for all apps” ya di Developer options de ve girê bide. Hûn dikarin wê vekin û di jimartina din de dîsa kontrol bikin. Ji bo vekirina Developer options, di Mîheng > About phone > Software information de heft caran li “Build number” bitikînin.',
+      'Li ser telefonên Samsung, hejmartina berevajî tenê dema ku "Agahdariyên zindî" ji bo vê sepanê vekirî be di Now Bar de xuya dibe. Bi bişkoka jêrîn mîhengên agahdariyê vekin, wê çalak bikin, paşê vegerin vê rûpelê.',
     yedekDurdu:
       'Ji ber vê jimartinên nimêjên ku Parêzvanê Nimêjê bîra we tîne nayên nîşandan; gava hûn mîhengê biguherînin û vegerin sepanê, carek din tê ceribandin.',
     desteklenmiyor: 'Ev telefon an guhertoya sepanê nûkirinên zindî piştgirî nake.',
@@ -84,6 +84,8 @@ export const nowBar: Sozluk['nowBar'] = {
     iosKapali: 'Di mîhengên iPhone de Çalakiyên zindî ji bo vê sepanê girtî ne. Hûn dikarin wan ji mîhengan vekin.',
     iosSinir:
       'Çalakiyeke zindî tenê dema ku sepan vekirî be dikare dest pê bike: jimartina din gava hûn sepanê vekin dest pê dike. Piştî ku dest pê kir, heke hûn sepanê bigirin jî li ser dîmena kilîtê û di Dynamic Island de didome. iPhone Çalakiyeke zindî herî zêde {saat} saetan nîşan dide; ji bo demên dirêjtir, jimartin {saat} saet berî dawiyê dest pê dike.',
+    iosZamanli:
+      'Hejmartina berevajî ya fitarê, paşîvê û rêzê bêyî ku hûn sepanê vekin jî di wextê xwe de dest pê dike; dema dest pê dike hûn ê hişyariyeke kurt bibînin.',
     girisIos: 'Jimartina ku li ser dîmena kilîtê û di Dynamic Island de xuya dibe hilbijêrin. Her carê yek xuya dibe.',
     girisSamsung: 'Jimartina ku di darika rewşê û Now Bar de xuya dibe hilbijêrin. Her carê yek berçav dibe.',
     giris: 'Jimartina ku di darika rewşê de xuya dibe hilbijêrin. Her carê yek berçav dibe.',

@@ -1,7 +1,7 @@
 {
   "NSLocationWhenInUseUsageDescription": "Cihê we ji bo hesabkirina rast a demên nimêjê li cihê ku hûn lê ne tê bikaranîn. Cihê we li ser cîhaza we dimîne.",
-  "NSLocationAlwaysAndWhenInUseUsageDescription": "Cihê we ji bo hesabkirina rast a demên nimêjê li cihê ku hûn lê ne û, heke Li mizgeftê vekirî be, ji bo vekirina moda nimêjê gava hûn dikevin mizgeftê tê bikaranîn. Cihê we li ser cîhaza we dimîne.",
-  "NSLocationAlwaysUsageDescription": "Cihê we ji bo nûkirina otomatîk a demên nimêjê gava hûn bajêr diguherînin û, heke Li mizgeftê vekirî be, ji bo vekirina moda nimêjê gava hûn dikevin mizgeftê tê bikaranîn. Cihê we li ser cîhaza we dimîne.",
+  "NSLocationAlwaysAndWhenInUseUsageDescription": "Gava hûn bajar diguherînin, heta ku hûn sepanê venekin jî, cihê we tê bikaranîn da ku demên nimêjê ji bo bajarê nû were nûkirin. Cihê we li ser cîhaza we dimîne.",
+  "NSLocationAlwaysUsageDescription": "Gava hûn bajar diguherînin, heta ku hûn sepanê venekin jî, cihê we tê bikaranîn da ku demên nimêjê ji bo bajarê nû were nûkirin. Cihê we li ser cîhaza we dimîne.",
   "NSCameraUsageDescription": "Kameraya we ji bo nîşandana aliyê Qibleyê li ser dîmena kamerayê û ji bo skankirina koda cotkirinê ya li ser TV tê bikaranîn. Wêne nayên tomarkirin û qet ji cîhaza we dernakevin.",
   "NSCalendarsUsageDescription": "Gihîştina salnameyê ji bo zêdekirina demên nimêjê li salnameya we û, heke hûn vekin, ji bo kontrolkirina ka bûyerên di salnameya we de bi dema nimêjê re li hev dikevin tê bikaranîn. Daneyên salnameya we li ser cîhaza we dimînin.",
   "NSCalendarsFullAccessUsageDescription": "Gihîştina salnameyê ji bo zêdekirina demên nimêjê li salnameya we û, heke hûn vekin, ji bo kontrolkirina ka bûyerên di salnameya we de bi dema nimêjê re li hev dikevin tê bikaranîn. Daneyên salnameya we li ser cîhaza we dimînin.",

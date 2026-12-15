@@ -34,7 +34,7 @@ export const nowBar = {
   /** Canlı güncelleme teşhisi (`core/sayac/canliTani`) — kibar "siz". */
   tani: {
     samsungIpucu:
-      'Samsung, One UI 8\'de başka uygulamaların canlı bildirimlerini Now Bar\'a almayı Geliştirici seçenekleri\'ndeki "Live notifications for all apps" (tüm uygulamalar için canlı bildirimler) ayarına bağlayabiliyor. Bu ayarı açıp bir sonraki geri sayımda yeniden bakabilirsiniz. Geliştirici seçenekleri, Ayarlar > Telefon hakkında > Yazılım bilgileri\'nde "Yapım numarası"na yedi kez dokunarak açılır.',
+      'Samsung telefonlarda geri sayım Now Bar\'a ancak bu uygulama için "Canlı bildirimler" açıkken girer. Aşağıdaki düğmeyle bildirim ayarlarını açıp bu anahtarı açın, sonra bu sayfaya dönün.',
     yedekDurdu:
       'Namaz Muhafızı\'nın uyardığı vakitlerin geri sayımı bu yüzden gösterilmiyor; ayarı değiştirip uygulamaya döndüğünüzde bir kez daha denenir.',
     desteklenmiyor: 'Bu telefon ya da uygulama sürümü canlı güncellemeleri desteklemiyor.',
@@ -86,6 +86,8 @@ export const nowBar = {
     iosKapali: 'iPhone ayarlarında bu uygulama için canlı etkinlikler kapalı. Açmak için ayarları kullanabilirsiniz.',
     iosSinir:
       "Canlı etkinlik yalnız uygulama açıkken başlatılabilir: sıradaki geri sayım, uygulamayı açtığınızda başlar. Başladıktan sonra uygulamayı kapatsanız da kilit ekranında ve Dinamik Ada'da sürer. iPhone bir canlı etkinliği en fazla {saat} saat gösterir; daha uzun aralıklarda geri sayım, bitişten {saat} saat önce başlar.",
+    iosZamanli:
+      'İftar, sahur ve seri geri sayımı ise uygulamayı açmasanız da vaktinde başlar; başlarken kısa bir uyarı görürsünüz.',
     girisIos: "Kilit ekranında ve Dinamik Ada'da görünecek geri sayımı seçin. Aynı anda biri görünür.",
     girisSamsung: "Durum çubuğunda ve Now Bar'da görünecek geri sayımı seçin. Aynı anda biri öne çıkar.",
     giris: 'Durum çubuğunda görünecek geri sayımı seçin. Aynı anda biri öne çıkar.',
