@@ -25,6 +25,8 @@ export const anaEkran: Sozluk['anaEkran'] = {
     kalanSure: 'Raqte wakti',
     puan: cogul({ one: '+{n} nuqta', other: '+{n} nuqta' }),
     seriniziKoruyun: 'Sinni gexso dacrisa',
+    cemaatIpucu: 'Ginnisa: jamaatal {puan}',
+    camideIpucu: 'Masgiidil tanin. Jamaatal salat abteenik ginnisa',
     girmesineKalan: 'Ama salat culam fanah',
     cikmasinaKalan: 'Ama salat gexam fanah',
     gpsAktif: 'GPS faka',

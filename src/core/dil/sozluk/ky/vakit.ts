@@ -22,6 +22,9 @@ export const vakit: Sozluk['vakit'] = {
   eylem: { kildim: 'Окудум', kilindi: 'Окулду' },
   kerahatVakti: 'Макрух убакыт',
   isaretle: 'Окулду деп белгилөө',
+  cemaatleKildim: 'Жамаат менен окудум',
+  cemaatleKilindi: 'Жамаат менен окулду',
+  tekBasinaKildim: 'Жалгыз окудум',
   geriAlEtiketi: '{durum}, кайтаруу үчүн басыңыз',
   geriAlindi: 'Белги алынды',
 };

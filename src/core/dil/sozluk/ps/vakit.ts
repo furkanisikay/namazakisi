@@ -25,6 +25,9 @@ export const vakit: Sozluk['vakit'] = {
   eylem: { kildim: 'لمونځ مې وکړ', kilindi: 'ادا شو' },
   kerahatVakti: 'مکروه وخت',
   isaretle: 'د ادا شوي په توګه یې نښه کړئ',
+  cemaatleKildim: 'په جماعت مې لمونځ وکړ',
+  cemaatleKilindi: 'په جماعت ادا شو',
+  tekBasinaKildim: 'یوازې مې لمونځ وکړ',
   geriAlEtiketi: '{durum}، د بېرته اخیستو لپاره یې کېکاږئ',
   geriAlindi: 'نښه لرې شوه',
 };

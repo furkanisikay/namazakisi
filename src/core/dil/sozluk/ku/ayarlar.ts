@@ -48,6 +48,7 @@ export const ayarlar: Sozluk['ayarlar'] = {
     sadeGorunum: { baslik: 'Dîtina sade', kelimeler: 'sade, dîtina sade, nivîsa mezin, kal, dîtina hêsan, bi deng xwendin' },
     vakitBildirimleri: { baslik: 'Di dema nimêjê de', kelimeler: 'ezan, agahdariya nimêjê, dema nimêjê, dem dest pê kir' },
     cumaHatirlatmasi: { baslik: 'Nimêja înê', kelimeler: 'înî, nimêja înê, xutbe' },
+    orucSahur: { baslik: 'Rojî û paşîv', kelimeler: 'rojî, paşîv, sahur, şiyarkirina paşîvê, rojiya nafile, duşem pêncşem, rojiya qeza, remezan, sibe' },
     yatisHatirlatmasi: { baslik: 'Berî razanê', kelimeler: 'razan, xew, eşa, venêrîna dawiya rojê, qeza' },
     camiyeGitHatirlatmasi: { baslik: 'Dema çûna mizgeftê', kelimeler: 'mizgeft, çûna mizgeftê, meşîn, cemaet, berî ezanê, nimêja li mizgeftê' },
     takvimCakismaUyarisi: { baslik: 'Heke civînek li hev bikeve', kelimeler: 'salname, civîn, bûyer, li hev ketin, nakokî, rojev' },

@@ -48,6 +48,7 @@ export const ayarlar: Sozluk['ayarlar'] = {
     sadeGorunum: { baslik: 'సరళ వీక్షణ', kelimeler: 'సరళం, సరళ వీక్షణ, పెద్ద అక్షరాలు, పెద్దవారు, సులభ వీక్షణ, బిగ్గరగా చదవడం' },
     vakitBildirimleri: { baslik: 'నమాజ్ సమయానికి', kelimeler: 'అజాన్, నమాజ్ నోటిఫికేషన్, నమాజ్ సమయం, సమయం ప్రారంభమైంది' },
     cumaHatirlatmasi: { baslik: 'జుమా నమాజ్', kelimeler: 'జుమా, శుక్రవారం నమాజ్, ఖుత్బా' },
+    orucSahur: { baslik: 'ఉపవాసం మరియు సహరీ', kelimeler: 'ఉపవాసం, సహరీ, సెహ్రీ, సహరీకి లేపడం, నఫిల్ ఉపవాసం, సోమవారం గురువారం, ఖజా ఉపవాసం, రమదాన్, ఫజ్ర్, sahur' },
     yatisHatirlatmasi: { baslik: 'పడుకునే ముందు', kelimeler: 'నిద్ర సమయం, నిద్ర, ఇషా, రోజు ముగింపు సమీక్ష, ఖజా' },
     camiyeGitHatirlatmasi: { baslik: 'మస్జిద్‌కు బయలుదేరే సమయం', kelimeler: 'మస్జిద్, మస్జిద్‌కు వెళ్లండి, నడక, జమాఅత్, అజాన్‌కు ముందు, మస్జిద్‌లో నమాజ్' },
     takvimCakismaUyarisi: { baslik: 'మీటింగ్ ఢీకొంటే', kelimeler: 'క్యాలెండర్, మీటింగ్, ఈవెంట్, ఘర్షణ, అజెండా' },

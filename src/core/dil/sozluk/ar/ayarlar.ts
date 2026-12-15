@@ -48,6 +48,7 @@ export const ayarlar: Sozluk['ayarlar'] = {
     sadeGorunum: { baslik: 'العرض المبسّط', kelimeler: 'مبسط, عرض مبسط, خط كبير, كبار السن, بسيط, سهل, قراءة صوتية' },
     vakitBildirimleri: { baslik: 'عند دخول الوقت', kelimeler: 'أذان, إشعار الوقت, وقت الصلاة, دخل الوقت' },
     cumaHatirlatmasi: { baslik: 'صلاة الجمعة', kelimeler: 'جمعة, صلاة الجمعة, خطبة' },
+    orucSahur: { baslik: 'الصيام والسحور', kelimeler: 'صيام, صوم, سحور, الإيقاظ للسحور, صيام التطوع, الاثنين والخميس, قضاء, رمضان, فجر' },
     yatisHatirlatmasi: { baslik: 'قبل النوم', kelimeler: 'نوم, عشاء, محاسبة نهاية اليوم, قضاء' },
     camiyeGitHatirlatmasi: { baslik: 'وقت الذهاب إلى المسجد', kelimeler: 'مسجد, الذهاب إلى المسجد, مشي, جماعة, قبل الأذان, الصلاة في المسجد' },
     takvimCakismaUyarisi: { baslik: 'عند تعارض اجتماع', kelimeler: 'تقويم, اجتماع, موعد, تعارض, جدول أعمال' },

@@ -19,6 +19,9 @@ export const vakit: Sozluk['vakit'] = {
   eylem: { kildim: 'Sudah salat', kilindi: 'Ditunaikan' },
   kerahatVakti: 'Waktu makruh',
   isaretle: 'Tandai sudah ditunaikan',
+  cemaatleKildim: 'Salat berjamaah',
+  cemaatleKilindi: 'Ditunaikan berjamaah',
+  tekBasinaKildim: 'Salat sendirian',
   geriAlEtiketi: '{durum}, ketuk untuk membatalkan',
   geriAlindi: 'Tanda dihapus',
 };

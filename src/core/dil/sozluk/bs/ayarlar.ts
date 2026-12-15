@@ -49,6 +49,7 @@ export const ayarlar: Sozluk['ayarlar'] = {
     sadeGorunum: { baslik: 'Jednostavan prikaz', kelimeler: 'jednostavno, jednostavan prikaz, velika slova, stariji, lako, čitanje naglas' },
     vakitBildirimleri: { baslik: 'Kada vakat nastupi', kelimeler: 'ezan, obavještenje o vaktu, namasko vrijeme, vakat nastupio' },
     cumaHatirlatmasi: { baslik: 'Džuma-namaz', kelimeler: 'džuma, džuma-namaz, hutba, petak' },
+    orucSahur: { baslik: 'Post i sehur', kelimeler: 'post, sehur, buđenje za sehur, dobrovoljni post, ponedjeljak četvrtak, kada, ramazan, zora, imsak' },
     yatisHatirlatmasi: { baslik: 'Prije spavanja', kelimeler: 'spavanje, san, jacija, pregled dana, kada' },
     camiyeGitHatirlatmasi: { baslik: 'Vrijeme za polazak u džamiju', kelimeler: 'džamija, idi u džamiju, pješačenje, džemat, prije ezana, klanjat ću u džamiji' },
     takvimCakismaUyarisi: { baslik: 'Ako se preklopi sastanak', kelimeler: 'kalendar, sastanak, događaj, preklapanje, rokovnik' },

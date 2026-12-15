@@ -31,6 +31,11 @@ export const anons: Sozluk['anons'] = {
       'Masgid fan gexxam wakti, {vakit} fanah {süre} daqiiqa.',
       '{vakit} salaatah masgid fan gexa.',
     ],
+    oruc: [
+      'Sahuur wakti cule, Subci fanah {süre} daqiiqa raqte. Ugutta.',
+      'Subci fanah {süre} daqiiqa raqte. Sahuur akma, niya haanam ma hawwena.',
+      'Ugutta, sahuur wakti cule.',
+    ],
     yatis: ['Xiinam dumak Qisha salat aba.', 'Qisha wakti hanna tan, xiinam dumak salaatah soola.', 'Qisha salat abinnaay ma xiinina.'],
     takvim: [
       'Sinni kalendaril tan taama {vakit} waktil geytima.',

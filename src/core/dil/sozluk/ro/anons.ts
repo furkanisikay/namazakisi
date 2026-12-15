@@ -34,6 +34,11 @@ export const anons: Sozluk['anons'] = {
       'Este timpul să mergeți la moschee, mai sunt {süre} minute până la {vakit}.',
       'Mergeți la moschee pentru {vakit}.',
     ],
+    oruc: [
+      'Este ora suhurului, mai sunt {süre} minute până la Fajr. Treziți-vă.',
+      'Mai sunt {süre} minute până la Fajr. Luați suhurul și faceți-vă intenția.',
+      'Treziți-vă, este ora suhurului.',
+    ],
     yatis: [
       'Efectuați rugăciunea Ișa înainte de culcare.',
       'Timpul de Ișa continuă, ridicați-vă la rugăciune înainte să adormiți.',

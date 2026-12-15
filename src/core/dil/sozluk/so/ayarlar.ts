@@ -48,6 +48,7 @@ export const ayarlar: Sozluk['ayarlar'] = {
     sadeGorunum: { baslik: 'Muuqaalka fudud', kelimeler: 'fudud, muuqaalka fudud, qoraal weyn, waayeel, muuqaal sahlan, akhrinta codka' },
     vakitBildirimleri: { baslik: 'Waqtiga salaadda', kelimeler: 'aadaan, ogeysiiska salaadda, waqtiga salaadda, waqtigii waa galay' },
     cumaHatirlatmasi: { baslik: 'Salaadda Jimce', kelimeler: 'jimce, jimco, salaadda jimcaha, khudbad' },
+    orucSahur: { baslik: 'Soon iyo suxuur', kelimeler: 'soon, suxuur, i toosi suxuurta, soon sunno, isniin khamiis, soon qadaa, ramadaan, subax' },
     yatisHatirlatmasi: { baslik: 'Ka hor hurdada', kelimeler: 'hurdo, seexasho, cishe, dib u eegista dhammaadka maalinta, qadaa' },
     camiyeGitHatirlatmasi: { baslik: 'Waqtiga masjidka loo baxo', kelimeler: 'masjid, u dhaqaaq masjidka, socod, jamaaco, ka hor aadaanka, ku tukashada masjidka' },
     takvimCakismaUyarisi: { baslik: 'Haddii shir ku beegmo', kelimeler: 'jadwal, shir, dhacdo, isku dhac, ballan' },

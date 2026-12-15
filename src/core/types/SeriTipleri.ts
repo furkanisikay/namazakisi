@@ -271,6 +271,7 @@ export const VARSAYILAN_SERI_AYARLARI: SeriAyarlari = {
  */
 export type PuanTipi =
   | 'namaz_kilindi'      // Her kilinin namaz
+  | 'cemaatle_kilindi'   // Cemaatle kilinan namaza EK (namaz_kilindi'nin ustune)
   | 'tam_gun'            // Gunun tum namazlari kilindiginda bonus
   | 'seri_devam'         // Seri devam ettiginde (seri sayisi kadar puan)
   | 'rozet_kazanildi'    // Rozet kazanildiginda
@@ -281,6 +282,7 @@ export type PuanTipi =
  */
 export const PUAN_DEGERLERI: Record<PuanTipi, number> = {
   namaz_kilindi: 5,
+  cemaatle_kilindi: 3,
   tam_gun: 10,
   seri_devam: 1, // Seri sayisi ile carpilir
   rozet_kazanildi: 50, // Rozet seviyesine gore artar

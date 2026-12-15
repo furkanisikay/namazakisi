@@ -11,6 +11,7 @@ import { useAppDispatch, useAppSelector } from '../store/hooks';
 import { namazlariYukle, namazDurumunuDegistir, tumNamazlariTamamla, tumNamazlariSifirla, tarihiDegistir } from '../store/namazSlice';
 import { seriVerileriniYukle, seriKontrolet, puanlamayiYenidenHesapla, kutlamayiKaldir, seriOzetiSelector, ilkKutlamaSelector } from '../store/seriSlice';
 import { useKonumYenile } from '../hooks/useKonumYenile';
+import { useCemaatIpucu } from '../hooks/useCemaatIpucu';
 import { YuklemeGostergesi, KutlamaAnimasyonu, KutlamaModal, AnimasyonluButon, ToparlanmaModal } from '../components';
 import { HomeHeader } from '../components/home/HomeHeader';
 import { GunTamamMesaji } from '../components/home/GunTamamMesaji';
@@ -30,6 +31,8 @@ import { BuHaftaPaneli } from '../components/home/GenisEkranEkleri';
 import { MasaustuGeriSayim } from '../components/home/MasaustuGeriSayim';
 import { SeferilikBilgiKarti, useSeferilikKartiGorunur } from '../components/home/SeferilikBilgiKarti';
 import { useKurulumOnarimi } from '../hooks/useKurulumOnarimi';
+import { useRamazanHazirlik } from '../hooks/useRamazanHazirlik';
+import { ORUC_VARSAYILAN_ESIK_DK } from '../../core/oruc/orucAyarlari';
 import { ONARIM_METINLERI } from '../../core/anaEkran/kurulumOnarimi';
 import { DurumAlani, DurumSeridi, type DurumAlaniOgesi } from '../components/home/DurumAlani';
 import { durumlariBirlestir } from '../../core/anaEkran/durumAlani';
@@ -115,6 +118,9 @@ export const AnaSayfa: React.FC = () => {
   // Kerahat vaktinde işaretleme öncesi kibar onay modalı için bekleyen namaz (issue #82).
   // null değilse modal görünür; onaylanırsa bu namaz "kılındı" işaretlenir.
   const [kerahatOnayBekleyen, setKerahatOnayBekleyen] = useState<NamazAdi | null>(null);
+  /** Kerahat onayı bekleyen işaretleme cemaatle mi (basılı tutma). */
+  const kerahatCemaatRef = useRef<boolean | undefined>(undefined);
+  const cemaatIpucu = useCemaatIpucu();
   // "Her farzla bir kaza" önerisi (issue #294): karar saf çekirdekte, burada yalnız tetiklenir.
   const kazaOnerisi = useFarzSonrasiKazaOnerisi();
   // Samimiyet: kaza önerisi duanın ("Allah kabul etsin") ÜSTÜNE hemen açılmasın — düğmenin
@@ -137,6 +143,9 @@ export const AnaSayfa: React.FC = () => {
   // Proaktif onarım (bildirim / tam zamanlı alarm izni sonradan kapatıldıysa): ayarlara hiç
   // bakmayan kullanıcı da görsün diye ana ekrandaki tek durum alanında.
   const onarim = useKurulumOnarimi();
+  // Ramazan'dan birkaç gün önce tek dokunuşla sahura kaldırma (issue #426).
+  const ramazanHazirlik = useRamazanHazirlik();
+  const orucEsikDk = useAppSelector((s) => Math.max(...(s.oruc?.ayarlar.adimlar ?? []).map((a) => a.esikDk), 0));
 
   // Stabil callbackler (gereksiz re-render önlemek için)
   const handleTarihTikla = useCallback(() => setTarihSeciciGorunur(true), []);
@@ -644,8 +653,9 @@ export const AnaSayfa: React.FC = () => {
   }, [gunlukNamazlar, tumNamazlarTamamlandiFeedback]);
 
   // Namaz İşlemleri — gerçek işaretleme (kerahat onayından geçtikten sonra çağrılır)
-  const namazIsaretle = async (namazAdi: NamazAdi, tamamlandi: boolean) => {
-    dispatch(namazDurumunuDegistir({ tarih: mevcutTarih, namazAdi: namazAdi, tamamlandi }));
+  const namazIsaretle = async (namazAdi: NamazAdi, tamamlandi: boolean, cemaatle?: boolean) => {
+    dispatch(namazDurumunuDegistir({ tarih: mevcutTarih, namazAdi: namazAdi, tamamlandi, cemaatle }));
+    if (cemaatle) cemaatIpucu.kullanildi();
     if (tamamlandi) {
       // Samimiyet anı: kısa onay dokusu (titreşim ayarına uyar). Vakit kartı/sade görünüm
       // kendi düğmesinde duayı gösterir; listeden BAŞKA bir vakit işaretlenince kısa bildirim.
@@ -730,14 +740,15 @@ export const AnaSayfa: React.FC = () => {
   // önce kibar bir onay modalı gösterir (issue #82). Kullanıcı onaylarsa işaretlenir.
   // Sadece AKTİF günde + "kılındı" yönünde işaretlerken uyarı çıkar; geçmiş gün ve
   // "kılmadım" (geri alma) doğrudan geçer.
-  const namazToggle = async (namazAdi: NamazAdi, tamamlandi: boolean) => {
+  const namazToggle = async (namazAdi: NamazAdi, tamamlandi: boolean, cemaatle?: boolean) => {
     // İleriki günün vakti girmemiştir: işaretlenemez (satırlar da dokunulmazdır).
     if (gelecekGuneGecisMi(mevcutTarih, aktifGun)) return;
     if (tamamlandi && mekruhBilgi.mekruhMu && mevcutTarih === aktifGun) {
+      kerahatCemaatRef.current = cemaatle;
       setKerahatOnayBekleyen(namazAdi);
       return;
     }
-    await namazIsaretle(namazAdi, tamamlandi);
+    await namazIsaretle(namazAdi, tamamlandi, cemaatle);
   };
 
   // Kerahat onay modalı sonucu: onaylanırsa bekleyen namazı işaretle, her durumda kapat.
@@ -745,7 +756,7 @@ export const AnaSayfa: React.FC = () => {
     const bekleyen = kerahatOnayBekleyen;
     setKerahatOnayBekleyen(null);
     if (bekleyen) {
-      namazIsaretle(bekleyen, true);
+      namazIsaretle(bekleyen, true, kerahatCemaatRef.current);
     }
   };
   const kerahatVazgec = () => setKerahatOnayBekleyen(null);
@@ -788,6 +799,24 @@ export const AnaSayfa: React.FC = () => {
   const suankiVakitGeriAlRef = useRef(suankiVakitGeriAl);
   suankiVakitGeriAlRef.current = suankiVakitGeriAl;
   const handleSuankiGeriAl = useCallback(() => suankiVakitGeriAlRef.current(), []);
+
+  // Kıldım'a basılı tutma: kılınmamışsa cemaatle işaretler (aynı kerahat yolu); kılınmışsa
+  // yalnız cemaat işaretini değiştirir (bildirim/muhafız zaten kılındı durumunda).
+  const suankiVakitCemaat = () => {
+    const namazAdi = vakitBilgisi?.vakit ? servisToNamazAdi[vakitBilgisi.vakit] : undefined;
+    if (!namazAdi || !gunlukNamazlar) return;
+    const kayit = gunlukNamazlar.namazlar.find((n) => n.namazAdi === namazAdi);
+    if (kayit?.tamamlandi) {
+      const yeni = !kayit.cemaatle;
+      dispatch(namazDurumunuDegistir({ tarih: mevcutTarih, namazAdi, tamamlandi: true, cemaatle: yeni }));
+      if (yeni) cemaatIpucu.kullanildi();
+    } else {
+      namazToggle(namazAdi, true, true);
+    }
+  };
+  const suankiVakitCemaatRef = useRef(suankiVakitCemaat);
+  suankiVakitCemaatRef.current = suankiVakitCemaat;
+  const handleSuankiCemaat = useCallback(() => suankiVakitCemaatRef.current(), []);
 
   // Toplu islemler gunlukNamazlar'i degistirir -> useEffect (seriKontrolet -> reconcile) otomatik kosar
   const tumunuTamamla = () => dispatch(tumNamazlariTamamla({ tarih: mevcutTarih }));
@@ -889,6 +918,46 @@ export const AnaSayfa: React.FC = () => {
         ),
       });
     }
+    if (aktifGunKontrol && ramazanHazirlik.ramazan) {
+      const r = ramazanHazirlik.ramazan;
+      const basladi = r.baslangic <= tarihiISOFormatinaCevir(new Date());
+      const t = metinler.tarih;
+      const tarih = `${Number(r.baslangic.slice(8, 10))} ${t.aylar[Number(r.baslangic.slice(5, 7)) - 1]}`;
+      const mo = metinler.oruc;
+      ogeler.push({
+        anahtar: 'ramazanHazirlik',
+        ozet: mo.hazirlikOzet,
+        dugum: (
+          <DurumSeridi
+            testID="durum-ramazan-hazirlik"
+            ikon="moon"
+            renk={renkler.birincil}
+            baslik={basladi ? mo.hazirlikBaslikBasladi : bicim(mo.hazirlikBaslik, { tarih })}
+            metin={bicim(mo.hazirlikMetin, { dk: orucEsikDk || ORUC_VARSAYILAN_ESIK_DK })}
+            alt={
+              <View style={{ flexDirection: 'row', marginTop: 10 }}>
+                <TouchableOpacity
+                  testID="durum-ramazan-hazirlik-ac"
+                  onPress={ramazanHazirlik.ac}
+                  accessibilityRole="button"
+                  style={{ minHeight: 44, paddingHorizontal: 16, borderRadius: 12, backgroundColor: renkler.birincil, justifyContent: 'center', marginRight: 10 }}
+                >
+                  <Text style={{ color: '#FFFFFF', fontWeight: '700', fontSize: 14 }}>{mo.hazirlikEylem}</Text>
+                </TouchableOpacity>
+                <TouchableOpacity
+                  testID="durum-ramazan-hazirlik-kapat"
+                  onPress={ramazanHazirlik.kapat}
+                  accessibilityRole="button"
+                  style={{ minHeight: 44, paddingHorizontal: 12, justifyContent: 'center' }}
+                >
+                  <Text style={{ color: renkler.metinIkincil, fontSize: 14 }}>{ma.durumAlani.simdiDegil}</Text>
+                </TouchableOpacity>
+              </View>
+            }
+          />
+        ),
+      });
+    }
     if (toparlanma) {
       const oran = toparlanma.hedef > 0 ? Math.min(1, toparlanma.tamamlanan / toparlanma.hedef) : 0;
       ogeler.push({
@@ -935,6 +1004,7 @@ export const AnaSayfa: React.FC = () => {
     let suankiVakitAdi = ma.sayfa.vakit;
     let vakitAraligi = "00:00 - 00:00";
     let suankiVakitTamamlandi = false;
+    let suankiCemaatle = false;
     let kilitli = false;
 
     if (aktifGunKontrol && vakitBilgisi) {
@@ -954,6 +1024,7 @@ export const AnaSayfa: React.FC = () => {
       const suankiNamaz = uiNamazlar.find(n => n.namazAdi === suankiVakitAdi);
       if (suankiNamaz) {
         suankiVakitTamamlandi = suankiNamaz.tamamlandi;
+        suankiCemaatle = !!suankiNamaz.cemaatle;
         const suankiIndex = uiNamazlar.findIndex(n => n.namazAdi === suankiVakitAdi);
         const sonrakiNamaz = uiNamazlar[suankiIndex + 1];
 
@@ -1023,6 +1094,10 @@ export const AnaSayfa: React.FC = () => {
             genis={gunDuzeni === 'ikiBolme'}
             kabulMetni={kabulDuasi(sayfaTarihi, suankiVakitAdi)}
             kabulEki={kabulEkSelami(suankiVakitAdi)}
+            cemaatle={suankiCemaatle}
+            onCemaatle={handleSuankiCemaat}
+            cemaatIpucu={cemaatIpucu.ipucu}
+            camide={cemaatIpucu.camide}
           />
         ) : (
           gecmisGunKarti

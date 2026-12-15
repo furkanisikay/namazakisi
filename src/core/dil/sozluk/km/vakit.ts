@@ -35,6 +35,9 @@ export const vakit: Sozluk['vakit'] = {
   eylem: { kildim: 'បានសឡាតហើយ', kilindi: 'បានសឡាត' },
   kerahatVakti: 'ពេលហាមសឡាត',
   isaretle: 'សម្គាល់ថាបានសឡាត',
+  cemaatleKildim: 'បានសឡាតជាក្រុម',
+  cemaatleKilindi: 'បានសឡាតជាក្រុម',
+  tekBasinaKildim: 'បានសឡាតម្នាក់ឯង',
   geriAlEtiketi: '{durum} ប៉ះដើម្បីមិនធ្វើវិញ',
   geriAlindi: 'បានដកការសម្គាល់',
 };

@@ -48,6 +48,7 @@ export const ayarlar: Sozluk['ayarlar'] = {
     sadeGorunum: { baslik: 'Eenvoudige weergave', kelimeler: 'eenvoudig, eenvoudige weergave, grote letters, ouderen, simpel, makkelijke weergave, voorlezen' },
     vakitBildirimleri: { baslik: 'Bij gebedstijd', kelimeler: 'adhan, gebedsmelding, gebedstijd, tijd is begonnen' },
     cumaHatirlatmasi: { baslik: "Djoemoe'a-gebed", kelimeler: "djoemoe'a, jumu'ah, vrijdaggebed, khutba" },
+    orucSahur: { baslik: 'Vasten en suhoor', kelimeler: 'vasten, suhoor, sahur, wekken suhoor, vrijwillig vasten, maandag donderdag, inhaalvasten, qada, ramadan, fajr' },
     yatisHatirlatmasi: { baslik: 'Voor het slapengaan', kelimeler: 'slapengaan, slaap, isha, terugblik op de dag, qada, inhaalgebed' },
     camiyeGitHatirlatmasi: { baslik: 'Tijd om naar de moskee te gaan', kelimeler: 'moskee, naar de moskee, lopen, gemeenschap, voor de adhan, in de moskee bidden' },
     takvimCakismaUyarisi: { baslik: 'Als een afspraak overlapt', kelimeler: 'agenda, vergadering, afspraak, overlap, conflict, planning' },

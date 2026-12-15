@@ -19,9 +19,15 @@
  * ekran saniyede bir çizilir, vakit değişince (öğle kılındı → ikindi kılınmadı) ters geçiş
  * oynasaydı kullanıcı geri alma yaptığını sanardı. "Animasyonları azalt" açıksa son kare.
  * Bilgi hareketle sınırlı değildir: metin değişir ve ekran okuyucuya duyurulur.
+ *
+ * Cemaatle kıldım (`onCemaatle` verilirse): dokunuş yine tek başına işaretler. Yarım saniye
+ * basılı tutmak cemaatle işaretler: koyu ton ortadan iki yana yayılır, tek kişinin yanına iki
+ * kişi gelir (saf), yazı "Cemaatle kıldım" olur, sonunda kısa titreşim. Erken bırakılırsa ton
+ * hızla geri çekilir ve dokunuş sayılır. Kılınmış düğmede basılı tutmak cemaati ekler ya da
+ * kaldırır. Ekran okuyucu aynı işi düğmenin özel eylemiyle yapar.
  */
 import * as React from 'react';
-import { AccessibilityInfo, Animated, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { AccessibilityInfo, AccessibilityActionEvent, Animated, Easing, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import FontAwesome5 from '@expo/vector-icons/FontAwesome5';
 import { useRenkler } from '../../../core/theme';
 import { useHareketAzalt } from '../../hooks/useHareketAzalt';
@@ -30,9 +36,15 @@ import { NAMAZ_EYLEMI } from '../../../core/vakit/durumSozlugu';
 import { bicim, metin } from '../../../core/dil/aktifDil';
 import { useMetin } from '../../hooks/useMetin';
 import { kildimDugmesiRenkleri } from '../../../core/anaEkran/kildimDugmesiRenkleri';
+import { HaptikServisi } from '../../../core/feedback/HaptikServisi';
 
 export const KILDIM_DUGMESI_YUKSEKLIK = 56;
 const IKON = 20;
+/** Basılı tutma eşiği: ton bu sürede doğrusal dolar, dolunca cemaat işaretlenir. */
+export const CEMAAT_BASMA_MS = 500;
+const GERI_CEKILME_MS = 160;
+const SAF_IKON = 13;
+const CEMAAT_EYLEMI = 'cemaat';
 
 // Metinler sözlükte (`vakit.isaretle`, `vakit.geriAlEtiketi`, `vakit.geriAlindi`): kılınmamışken
 // düğmede yazan, kılınmışken (geri alınabilirse) ekran okuyucu etiketi ve geri almada duyurulan.
@@ -58,6 +70,13 @@ export interface KildimDugmesiProps {
     kimlik?: string;
     devreDisi?: boolean;
     testID?: string;
+    /** Kayıt cemaatle mi (kılınmışken saf simgesi). */
+    cemaatle?: boolean;
+    /**
+     * Basılı tutunca: kılınmamışsa cemaatle işaretler, kılınmışsa cemaati ekler/kaldırır.
+     * Verilmezse basılı tutmanın ayrı anlamı yoktur.
+     */
+    onCemaatle?: () => void;
 }
 
 export const KildimDugmesi: React.FC<KildimDugmesiProps> = React.memo(function KildimDugmesi({
@@ -69,6 +88,8 @@ export const KildimDugmesi: React.FC<KildimDugmesiProps> = React.memo(function K
     kimlik,
     devreDisi = false,
     testID,
+    cemaatle = false,
+    onCemaatle,
 }) {
     const renkler = useRenkler();
     const m = useMetin().vakit;
@@ -80,15 +101,33 @@ export const KildimDugmesi: React.FC<KildimDugmesiProps> = React.memo(function K
     const isaret = React.useRef(new Animated.Value(baslangic)).current;
     /** Halka: 0 → 1 bir kez; dinlenmede 0 (görünmez). */
     const halka = React.useRef(new Animated.Value(0)).current;
-    const onceki = React.useRef({ kilindi, kimlik });
+    /** Basılı tutma tonu (0 → 1, ortadan iki yana) ve kılınmamışken saf + yazı çaprazı. */
+    const dolum = React.useRef(new Animated.Value(0)).current;
+    /** İşaret verilince tonun sönüşü (opaklık): parmak hâlâ bassa da beklemez, daralmaz. */
+    const sonum = React.useRef(new Animated.Value(1)).current;
+    const uzunBasildi = React.useRef(false);
+    /** Ton rengi basışın başındaki duruma göre: işaret ortasında zemin değişince renk sıçramasın. */
+    const basistaKilindi = React.useRef(kilindi);
+    const onceki = React.useRef({ kilindi, kimlik, cemaatle });
     // "Kılındı" ya da "Kılındı. Allah kabul etsin" — durum önce, dua sonra.
     const kilindiDuyurusu =
         kilindiMetni === NAMAZ_EYLEMI.kilindi ? NAMAZ_EYLEMI.kilindi : `${NAMAZ_EYLEMI.kilindi}. ${kilindiMetni}`;
 
     React.useEffect(() => {
         const eski = onceki.current;
-        onceki.current = { kilindi, kimlik };
-        if (eski.kilindi === kilindi) return;
+        onceki.current = { kilindi, kimlik, cemaatle };
+        if (eski.kilindi === kilindi) {
+            // Kılınmış kayıtta cemaat eklendi/kaldırıldı: simge yerinde yayla yeniden oturur.
+            if (kilindi && eski.cemaatle !== cemaatle && eski.kimlik === kimlik) {
+                if (azalt) isaret.setValue(1);
+                else {
+                    isaret.setValue(0);
+                    Animated.spring(isaret, { toValue: 1, ...YAY }).start();
+                }
+                AccessibilityInfo.announceForAccessibility?.(cemaatle ? m.cemaatleKilindi : NAMAZ_EYLEMI.kilindi);
+            }
+            return;
+        }
         const hedef = kilindi ? 1 : 0;
         const gercekGecis = eski.kimlik === kimlik;
         if (!gercekGecis || azalt) {
@@ -121,7 +160,65 @@ export const KildimDugmesi: React.FC<KildimDugmesiProps> = React.memo(function K
         }
     // kilindiDuyurusu bağımlılık DEĞİL: dua metni gün/vakitle değişir, geçiş tetiklemez.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [kilindi, kimlik, azalt, gecis, isaret, halka]);
+    }, [kilindi, kimlik, cemaatle, azalt, gecis, isaret, halka]);
+
+    const cemaatAcik = !!onCemaatle && !devreDisi;
+    const basmaBasladi = React.useCallback(() => {
+        uzunBasildi.current = false;
+        basistaKilindi.current = kilindi;
+        if (!cemaatAcik || azalt) return;
+        dolum.setValue(0);
+        sonum.setValue(1);
+        Animated.timing(dolum, {
+            toValue: 1,
+            duration: CEMAAT_BASMA_MS,
+            easing: Easing.linear,
+            useNativeDriver: true,
+        }).start();
+    }, [cemaatAcik, azalt, kilindi, dolum, sonum]);
+    // Ton, işaret kayda geçip düğme dönüşene kadar durur (yoksa kayıt gecikince eski yazı geri
+    // görünür); dönüşüm başlayınca yerinde söner. Kayıt hiç değişmezse (kerahat onayı) yedek süre.
+    const tonBekliyor = React.useRef(false);
+    const yedekZaman = React.useRef<ReturnType<typeof setTimeout> | null>(null);
+    const tonuSondur = React.useCallback(() => {
+        if (yedekZaman.current) clearTimeout(yedekZaman.current);
+        yedekZaman.current = null;
+        if (!tonBekliyor.current) return;
+        tonBekliyor.current = false;
+        Animated.timing(sonum, { toValue: 0, duration: SURE.halka, delay: SURE.buzulme, useNativeDriver: true }).start(
+            ({ finished }) => {
+                if (!finished) return;
+                dolum.setValue(0);
+                sonum.setValue(1);
+            },
+        );
+    }, [dolum, sonum]);
+    React.useEffect(() => {
+        tonuSondur();
+    }, [kilindi, cemaatle, tonuSondur]);
+    React.useEffect(() => () => { if (yedekZaman.current) clearTimeout(yedekZaman.current); }, []);
+    const basmaBitti = React.useCallback(() => {
+        if (uzunBasildi.current) {
+            if (tonBekliyor.current && !yedekZaman.current) yedekZaman.current = setTimeout(tonuSondur, 1500);
+            return;
+        }
+        Animated.timing(dolum, { toValue: 0, duration: GERI_CEKILME_MS, easing: EGRI.giris, useNativeDriver: true }).start();
+    }, [dolum, tonuSondur]);
+    const uzunBasis = React.useCallback(() => {
+        if (!onCemaatle) return;
+        uzunBasildi.current = true;
+        void HaptikServisi.ortaTitresim();
+        onCemaatle();
+        if (azalt) return;
+        dolum.setValue(1);
+        tonBekliyor.current = true;
+    }, [onCemaatle, azalt, dolum]);
+    const eylem = React.useCallback(
+        (e: AccessibilityActionEvent) => {
+            if (e.nativeEvent.actionName === CEMAAT_EYLEMI) onCemaatle?.();
+        },
+        [onCemaatle],
+    );
 
     const dokunulabilir = !devreDisi && (!kilindi || !!onGeriAl);
     // Etiket DURUMU söyler; kılınmış ve geri alınabilirse ne olacağını da (ipucu kapalı olabilir).
@@ -130,7 +227,11 @@ export const KildimDugmesi: React.FC<KildimDugmesiProps> = React.memo(function K
         : onGeriAl
           ? bicim(m.geriAlEtiketi, { durum: kilindiDuyurusu })
           : kilindiDuyurusu;
-    const etiket = vakitAdi ? `${vakitAdi} — ${durumMetni}` : durumMetni;
+    const gorunenDurum = kilindi && cemaatle ? `${m.cemaatleKilindi}. ${durumMetni}` : durumMetni;
+    const etiket = vakitAdi ? `${vakitAdi} — ${gorunenDurum}` : gorunenDurum;
+    const erisimEylemleri = cemaatAcik
+        ? [{ name: CEMAAT_EYLEMI, label: kilindi && cemaatle ? m.tekBasinaKildim : m.cemaatleKildim }]
+        : undefined;
     // Metin rengi zemine göre ÖLÇÜLÜR (beyaz yeşil/turuncu zeminde AA'yı tutmaz).
     const { isaretleMetin, kilindiMetin } = kildimDugmesiRenkleri({
         birincil: renkler.birincil,
@@ -143,7 +244,13 @@ export const KildimDugmesi: React.FC<KildimDugmesiProps> = React.memo(function K
         <TouchableOpacity
             testID={testID}
             onPress={kilindi ? onGeriAl : onKildim}
-            disabled={!dokunulabilir}
+            onLongPress={cemaatAcik ? uzunBasis : undefined}
+            delayLongPress={CEMAAT_BASMA_MS}
+            onPressIn={cemaatAcik ? basmaBasladi : undefined}
+            onPressOut={cemaatAcik ? basmaBitti : undefined}
+            accessibilityActions={erisimEylemleri}
+            onAccessibilityAction={cemaatAcik ? eylem : undefined}
+            disabled={!dokunulabilir && !cemaatAcik}
             activeOpacity={0.85}
             accessibilityRole="button"
             accessibilityLabel={etiket}
@@ -155,6 +262,21 @@ export const KildimDugmesi: React.FC<KildimDugmesiProps> = React.memo(function K
             <Animated.View
                 style={[StyleSheet.absoluteFill, styles.hap, { backgroundColor: renkler.basarili, opacity: gecis }]}
             />
+            {/* Basılı tutma tonu: ortadan iki yana yayılır; hap köşelerinde kırpılır. */}
+            {cemaatAcik ? (
+                <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, styles.hap, styles.kirp, { opacity: sonum }]}>
+                    <Animated.View
+                        style={[
+                            StyleSheet.absoluteFill,
+                            {
+                                backgroundColor: basistaKilindi.current ? renkler.metin : renkler.birincilKoyu,
+                                opacity: basistaKilindi.current ? 0.16 : 1,
+                                transform: [{ scaleX: dolum }],
+                            },
+                        ]}
+                    />
+                </Animated.View>
+            ) : null}
 
             {/* Kılınmamış içerik: yukarı kayarak söner. */}
             <Animated.View
@@ -167,18 +289,58 @@ export const KildimDugmesi: React.FC<KildimDugmesiProps> = React.memo(function K
                     },
                 ]}
             >
-                <FontAwesome5 name="pray" size={IKON} color={isaretleMetin} />
+                <View style={styles.ikonKutusu}>
+                    {/* Saf: basılı tutarken iki kişi ortadakinin yanına gelir. */}
+                    {cemaatAcik ? (
+                        <>
+                            <Animated.View style={[styles.safSol, safStili(dolum, -1)]}>
+                                <FontAwesome5 name="pray" size={SAF_IKON} color={isaretleMetin} />
+                            </Animated.View>
+                            <Animated.View style={[styles.safSag, safStili(dolum, 1)]}>
+                                <FontAwesome5 name="pray" size={SAF_IKON} color={isaretleMetin} />
+                            </Animated.View>
+                        </>
+                    ) : null}
+                    <FontAwesome5 name="pray" size={IKON} color={isaretleMetin} />
+                </View>
                 {/* Düğme sabit yükseklikli (56 dp): uzun dilde en çok iki satır ve sığana kadar
                     küçülür; flexShrink genişliği sınırlar (yoksa ortalanan metin ikonu dışarı iter). */}
-                <Text
-                    testID={testID ? `${testID}-metin` : undefined}
-                    style={[styles.yazi, styles.esnekYazi, { color: isaretleMetin }]}
-                    numberOfLines={2}
-                    adjustsFontSizeToFit
-                    minimumFontScale={0.6}
-                >
-                    {m.isaretle}
-                </Text>
+                <View style={styles.esnek}>
+                    <Animated.View
+                        style={
+                            cemaatAcik
+                                ? { opacity: dolum.interpolate({ inputRange: [0, 0.5], outputRange: [1, 0], extrapolate: 'clamp' }) }
+                                : null
+                        }
+                    >
+                        <Text
+                            testID={testID ? `${testID}-metin` : undefined}
+                            style={[styles.yazi, styles.esnekYazi, { color: isaretleMetin }]}
+                            numberOfLines={2}
+                            adjustsFontSizeToFit
+                            minimumFontScale={0.6}
+                        >
+                            {m.isaretle}
+                        </Text>
+                    </Animated.View>
+                    {cemaatAcik ? (
+                        <Animated.View
+                            style={[
+                                styles.ustYazi,
+                                { opacity: dolum.interpolate({ inputRange: [0.5, 1], outputRange: [0, 1], extrapolate: 'clamp' }) },
+                            ]}
+                        >
+                            <Text
+                                style={[styles.yazi, styles.ortaYazi, { color: isaretleMetin }]}
+                                numberOfLines={2}
+                                adjustsFontSizeToFit
+                                minimumFontScale={0.6}
+                            >
+                                {m.cemaatleKildim}
+                            </Text>
+                        </Animated.View>
+                    ) : null}
+                </View>
             </Animated.View>
 
             {/* Kılınmış içerik: ✓ yayla oturur (halka bir kez), "Kılındı" aşağıdan gelir. */}
@@ -211,7 +373,7 @@ export const KildimDugmesi: React.FC<KildimDugmesiProps> = React.memo(function K
                             ],
                         }}
                     >
-                        <FontAwesome5 name="check-circle" size={IKON} color={kilindiMetin} solid />
+                        <FontAwesome5 name={cemaatle ? 'users' : 'check-circle'} size={IKON} color={kilindiMetin} solid />
                     </Animated.View>
                 </View>
                 <Text style={[styles.yazi, styles.esnekYazi, { color: kilindiMetin }]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8}>
@@ -247,7 +409,21 @@ const styles = StyleSheet.create({
     },
     yazi: { fontSize: 18, fontWeight: '700' },
     esnekYazi: { flexShrink: 1, textAlign: 'center' },
+    esnek: { flexShrink: 1, justifyContent: 'center' },
+    ortaYazi: { textAlign: 'center' },
+    ustYazi: { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, justifyContent: 'center' },
+    kirp: { overflow: 'hidden' },
+    safSol: { position: 'absolute', left: -SAF_IKON + 2 },
+    safSag: { position: 'absolute', right: -SAF_IKON + 2 },
 });
+
+/** Yandaki kişi: ortadakinin arkasından (yön −1 sol, +1 sağ) dışarı kayarak belirir. */
+function safStili(dolum: Animated.Value, yon: -1 | 1) {
+    return {
+        opacity: dolum.interpolate({ inputRange: [0.15, 0.7], outputRange: [0, 1], extrapolate: 'clamp' as const }),
+        transform: [{ translateX: dolum.interpolate({ inputRange: [0, 1], outputRange: [-yon * 10, 0] }) }],
+    };
+}
 
 /** Test/kanıt için: ileri sahne kaç ms sürer (yay hariç tahmini). */
 export const KILDIM_SAHNE_SURESI_MS = SURE.buzulme + SURE.halka;

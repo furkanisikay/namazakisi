@@ -29,6 +29,9 @@ export const vakit: Sozluk['vakit'] = {
   eylem: { kildim: 'ሰገድኩ', kilindi: 'ተሰግዷል' },
   kerahatVakti: 'ሶላት ክልክል የሆነበት ወቅት',
   isaretle: 'እንደተሰገደ ምልክት አድርግ',
+  cemaatleKildim: 'በጀማዓ ሰገድኩ',
+  cemaatleKilindi: 'በጀማዓ ተሰግዷል',
+  tekBasinaKildim: 'ብቻዬን ሰገድኩ',
   geriAlEtiketi: '{durum}፣ ለመቀልበስ ይንኩ',
   geriAlindi: 'ምልክቱ ተነስቷል',
 };

@@ -31,6 +31,11 @@ export const anons: Sozluk['anons'] = {
       'Ni igihe co kuja ku musigiti, hasigaye iminota {süre} ngo {vakit} ishike.',
       'Mwerekeze ku musigiti kuri {vakit}.',
     ],
+    oruc: [
+      'Igihe ca suhuri, hasigaye iminota {süre} ngo Fajri ishike. Muvyuke.',
+      'Hasigaye iminota {süre} ngo Fajri ishike. Murye suhuri, mugire niya.',
+      'Muvyuke, ni igihe ca suhuri.',
+    ],
     yatis: ['Musenge Isha imbere yo kuryama.', 'Igihe ca Isha kiracariho, muhagarare musenge imbere yo gusinzira.', 'Ntimusinzire imbere yo gusenga Isha.'],
     takvim: [
       'Igikorwa kiri muri kalendari yanyu gihuye n’igihe ca {vakit}.',

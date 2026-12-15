@@ -48,6 +48,7 @@ export const ayarlar: Sozluk['ayarlar'] = {
     sadeGorunum: { baslik: 'Vista simples', kelimeler: 'simples, vista simples, letra grande, idosos, fácil, leitura em voz alta' },
     vakitBildirimleri: { baslik: 'Quando começa a hora', kelimeler: 'azán, adhan, notificação da oração, hora da oração, começou a hora' },
     cumaHatirlatmasi: { baslik: 'Oração de Jumu’ah', kelimeler: 'jumu’ah, jumuah, oração de sexta-feira, sexta-feira, sermão, khutbah' },
+    orucSahur: { baslik: 'Jejum e suhur', kelimeler: 'jejum, suhur, sahur, despertar para o suhur, jejum voluntário, segunda quinta, reposição do jejum, ramadão, ramadan, fajr' },
     yatisHatirlatmasi: { baslik: 'Antes de dormir', kelimeler: 'deitar, sono, ishá, balanço do fim do dia, reposição' },
     camiyeGitHatirlatmasi: { baslik: 'Hora de ir para a mesquita', kelimeler: 'mesquita, ir para a mesquita, a pé, congregação, antes do azán, rezar na mesquita' },
     takvimCakismaUyarisi: { baslik: 'Se uma reunião coincidir', kelimeler: 'calendário, reunião, evento, sobreposição, conflito, agenda' },

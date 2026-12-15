@@ -29,6 +29,8 @@ import { YatisHatirlatmaServisi } from '../../domain/services/YatisHatirlatmaSer
 import { takvimCakismaAyarlariniYukle } from './takvimCakismaSlice';
 import { TakvimCakismaServisi } from '../../domain/services/TakvimCakismaServisi';
 import { CumaHatirlatmaServisi } from '../../domain/services/CumaHatirlatmaServisi';
+import { OrucHatirlatmaServisi } from '../../domain/services/OrucHatirlatmaServisi';
+import { orucAyarlariniYukle } from './orucSlice';
 import { camiyeGitAyarlariniYukle } from './camiyeGitSlice';
 import { CamiyeGitHatirlatmaServisi } from '../../domain/services/CamiyeGitHatirlatmaServisi';
 import { nafileAyarlariniYukle } from './nafileSlice';
@@ -95,6 +97,7 @@ export const iceAktarmayiUygula = createAsyncThunk(
       dispatch(sahurSayacAyarlariniYukle()),
       dispatch(vakitBildirimAyarlariniYukle()),
       dispatch(cumaHatirlatmaAyarlariniYukle()),
+      dispatch(orucAyarlariniYukle()),
       dispatch(yatisHatirlatmaAyarlariniYukle()),
       dispatch(takvimCakismaAyarlariniYukle()),
       dispatch(camiyeGitAyarlariniYukle()),
@@ -158,6 +161,12 @@ export const iceAktarmayiUygula = createAsyncThunk(
       const sonKonum = (getState() as { konum?: { koordinatlar?: { lat: number; lng: number } } }).konum?.koordinatlar ?? null;
       try {
         await CumaHatirlatmaServisi.getInstance().hatirlatmalariGuncelle(sonKonum);
+      } catch {
+        // İçe aktarma başarılı sayılmalı; planlama bir sonraki açılışta tazelenir.
+      }
+      // Sahura kaldırma (issue #426): aynı gerekçe — ayarı yüklemek bildirim kurmaz.
+      try {
+        await OrucHatirlatmaServisi.getInstance().hatirlatmalariGuncelle(sonKonum);
       } catch {
         // İçe aktarma başarılı sayılmalı; planlama bir sonraki açılışta tazelenir.
       }

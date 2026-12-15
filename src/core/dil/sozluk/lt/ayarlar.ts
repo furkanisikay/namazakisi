@@ -49,6 +49,7 @@ export const ayarlar: Sozluk['ayarlar'] = {
     sadeGorunum: { baslik: 'Paprastas rodinys', kelimeler: 'paprastas, paprastas rodinys, didelis šriftas, vyresnio amžiaus, lengvas rodinys, skaitymas garsiai' },
     vakitBildirimleri: { baslik: 'Prasidėjus laikui', kelimeler: 'azanas, maldos laiko pranešimas, maldos laikas, laikas prasidėjo' },
     cumaHatirlatmasi: { baslik: 'Džumua malda', kelimeler: 'džumua, penktadienio malda, pamokslas' },
+    orucSahur: { baslik: 'Pasninkas ir sahuras', kelimeler: 'pasninkas, sahuras, žadinti sahurui, savanoriškas pasninkas, pirmadienis ketvirtadienis, praleistas pasninkas, ramadanas, fajr, suhoor' },
     yatisHatirlatmasi: { baslik: 'Prieš miegą', kelimeler: 'miegas, isha, dienos apžvalga, praleistos maldos' },
     camiyeGitHatirlatmasi: { baslik: 'Laikas eiti į mečetę', kelimeler: 'mečetė, eiti į mečetę, ėjimas, bendruomenė, prieš azaną, melsiuosi mečetėje' },
     takvimCakismaUyarisi: { baslik: 'Jei sutampa susitikimas', kelimeler: 'kalendorius, susitikimas, įvykis, sutapimas, darbotvarkė' },

@@ -31,6 +31,11 @@ export const anons: Sozluk['anons'] = {
       'Berɛ adu sɛ wokɔ masjid, sima {süre} na aka ansa na {vakit} adu.',
       'Kɔ masjid ma {vakit}.',
     ],
+    oruc: [
+      'Suhur berɛ adu, sima {süre} na aka ma Fajr. Sɔre.',
+      'Sima {süre} na aka ma Fajr. Di wo Suhur na yɛ wo niyya.',
+      'Sɔre, Suhur berɛ adu.',
+    ],
     yatis: ['Yɛ Isha ansa na woada.', 'Isha berɛ da so wɔ hɔ, hyɛ Nyamefrɛ ase ansa na woada.', 'Nnda kɔsi sɛ wobɛyɛ Isha.'],
     takvim: [
       'Dwumadie bi a ɛwɔ wo kalenda mu bɛba {vakit} berɛ mu.',

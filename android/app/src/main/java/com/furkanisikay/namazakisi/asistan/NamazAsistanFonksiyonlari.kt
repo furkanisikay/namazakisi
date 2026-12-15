@@ -5,10 +5,12 @@ import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.util.Log
+import androidx.annotation.RequiresApi
 import androidx.appfunctions.AppFunctionAppUnknownException
-import androidx.appfunctions.AppFunctionContext
+import androidx.appfunctions.AppFunctionDeclaration
 import androidx.appfunctions.AppFunctionSerializable
-import androidx.appfunctions.service.AppFunction
+import androidx.appfunctions.AppFunctionService
+import androidx.appfunctions.AppFunctionServiceEntryPoint
 import com.furkanisikay.namazakisi.R
 import com.furkanisikay.namazakisi.arayuzDili
 import com.furkanisikay.namazakisi.cekirdek.AsistanKarari
@@ -32,90 +34,90 @@ import kotlinx.coroutines.withContext
  * Kısayollar'ın (issue #279) ikizidir: aynı üç eylem, aynı veri (widget yükü), aynı
  * metinler; kararlar SAF [AsistanKarari]'ndadır.
  *
- * Yapı (androidx.appfunctions **1.0.0-alpha08** — RN 0.81'in AGP 8.11 / compileSdk 36
- * hattına uyan SON sürüm; alpha09+ compileSdk 37 + AGP 9.1 ister, AGENTS.md):
- * - Bu sınıfın `@AppFunction` yöntemleri KSP ile toplanır
- *   (`ksp { arg("appfunctions:aggregateAppFunctions", "true") }`); servis
- *   (`androidx.appfunctions.service.PlatformAppFunctionService`) kütüphane manifestinden
- *   gelir, yalnız sistem bağlanabilir (`BIND_APP_FUNCTION_SERVICE`).
- * - Örnek argümansız kurucuyla oluşturulur (`AppFunctionConfiguration` gerekmez).
- * - İlk parametre `AppFunctionContext` olmak ZORUNDADIR (alpha08 sözleşmesi).
+ * Yapı (androidx.appfunctions **1.0.0**, kararlı):
+ * - Bu soyut sınıf servis giriş noktasıdır; KSP somut `NamazAsistanServisi`'ni ve v2 şemasını
+ *   (`assets/namaz_asistan_fonksiyonlari.xml`) üretir. Manifest servisi bu adla tanımlar,
+ *   yalnız sistem bağlanabilir (`BIND_APP_FUNCTION_SERVICE`). Fonksiyon kimliği
+ *   `<bu sınıfın tam adı>#<yöntem>`: sınıf adını değiştirmek asistanın kimliklerini kırar.
+ * - Bağlam servisin kendisidir (`this`); platform çağrıyı ana iş parçacığında başlatır, bu
+ *   yüzden okuma/yazma `Dispatchers.IO`'dadır.
+ * - Atlanan isteğe bağlı parametre Kotlin varsayılanını değil `null`'ı alır.
  *
  * KDoc İNGİLİZCE yazıldı: `isDescribedByKDoc = true` onu asistanın gördüğü araç
- * açıklamasına çevirir (LLM'e giden sözleşme); kullanıcıya görünen `ozet`/`mesaj`
- * metinleri UYGULAMANIN arayüz dilinde (Türkçe ya da İngilizce) ve kibar "siz" dilindedir.
+ * açıklamasına çevirir (LLM'e giden sözleşme; ajan komutu değil, fonksiyonun ne yaptığını
+ * anlatır). Kullanıcıya görünen `ozet`/`mesaj` metinleri UYGULAMANIN arayüz dilinde ve
+ * kibar "siz" dilindedir.
  */
-class NamazAsistanFonksiyonlari {
+@RequiresApi(36)
+@AppFunctionServiceEntryPoint(
+    serviceName = "NamazAsistanServisi",
+    appFunctionXmlFileName = "namaz_asistan_fonksiyonlari",
+)
+abstract class NamazAsistanFonksiyonlari : AppFunctionService() {
 
     /**
      * Returns the current and the next Islamic prayer time for the user's saved location
      * (the calculation method chosen in the app, Diyanet by default), works fully offline.
      *
-     * Use it for questions like "when is the next prayer?", "how much time is left for the
-     * afternoon prayer?". Read [SiradakiNamazSonucu.ozet] to the user as is; it is already a
-     * complete sentence in the app's interface language (Turkish or English).
+     * Answers questions like "when is the next prayer?" or "how much time is left for the
+     * afternoon prayer?". [SiradakiNamazSonucu.ozet] is a complete sentence in the app's
+     * interface language.
      *
-     * @param appFunctionContext The context of this app function call.
      * @return The current prayer window (if any), whether it is already marked as prayed,
      *   and the next prayer.
      */
-    @AppFunction(isDescribedByKDoc = true)
-    suspend fun siradakiNamaz(appFunctionContext: AppFunctionContext): SiradakiNamazSonucu =
+    @AppFunctionDeclaration(isDescribedByKDoc = true)
+    suspend fun siradakiNamaz(): SiradakiNamazSonucu =
         withContext(Dispatchers.IO) {
             try {
-                siradakiNamazHesapla(appFunctionContext.context, System.currentTimeMillis())
+                siradakiNamazHesapla(this@NamazAsistanFonksiyonlari, System.currentTimeMillis())
             } catch (e: Exception) {
                 Log.w(TAG, "siradakiNamaz basarisiz", e)
                 throw AppFunctionAppUnknownException(
-                    appFunctionContext.context.dildeBaglam().getString(R.string.asistan_vakit_okunamadi),
+                    dildeBaglam().getString(R.string.asistan_vakit_okunamadi),
                 )
             }
         }
 
     /**
-     * Marks the CURRENT prayer as performed in the user's prayer log. Two-step and
-     * confirmation-gated: this function never writes anything without a confirmation id.
+     * Marks the current prayer as performed in the user's prayer log, in two steps.
      *
-     * Step 1: call with [onayKimligi] = null. Nothing is written. If a prayer can be marked,
-     * the result has `durum = "onayBekleniyor"`, a question in [KildimSonucu.onaySorusu]
-     * and an [KildimSonucu.onayKimligi]. Ask the user that question.
-     * Step 2: only if the user explicitly confirms, call again with the returned
-     * [KildimSonucu.onayKimligi]. If the prayer time changed in between, nothing is marked and
-     * `durum = "vakitDegisti"` is returned.
+     * Without [onayKimligi] nothing is written: if a prayer can be marked, the result has
+     * `durum = "onayBekleniyor"`, a confirmation question in [KildimSonucu.onaySorusu] and an
+     * [KildimSonucu.onayKimligi]. With that [onayKimligi] the prayer is marked; if the prayer
+     * time changed in between, nothing is marked and `durum = "vakitDegisti"` is returned.
      *
      * Other `durum` values: "isaretlendi" (marked), "zatenKilindi" (already marked),
      * "vakitYok" (no prayer can be performed right now, e.g. between sunrise and noon),
-     * "veriYok" (the app has never been opened / no location). Always read
-     * [KildimSonucu.mesaj] to the user.
+     * "veriYok" (the app has never been opened / no location). [KildimSonucu.mesaj] is a
+     * ready-to-speak sentence for every result.
      *
-     * @param appFunctionContext The context of this app function call.
-     * @param onayKimligi Confirmation id from step 1. Leave empty (null) on the first call.
-     *   Never invent it.
+     * @param onayKimligi Confirmation id returned by a previous call without it; null on the
+     *   first call. Only valid as returned, it cannot be constructed.
+     * @return The outcome and a ready-to-speak message.
      */
-    @AppFunction(isDescribedByKDoc = true)
+    @AppFunctionDeclaration(isDescribedByKDoc = true)
     suspend fun simdikiVaktiKildim(
-        appFunctionContext: AppFunctionContext,
         onayKimligi: String? = null,
     ): KildimSonucu = withContext(Dispatchers.IO) {
         try {
-            kildimIsle(appFunctionContext.context, onayKimligi, System.currentTimeMillis())
+            // Atlanan parametre null gelir; boş dize de "ilk adım" sayılır.
+            kildimIsle(this@NamazAsistanFonksiyonlari, onayKimligi?.ifBlank { null }, System.currentTimeMillis())
         } catch (e: Exception) {
             Log.w(TAG, "simdikiVaktiKildim basarisiz", e)
             throw AppFunctionAppUnknownException(
-                appFunctionContext.context.dildeBaglam().getString(R.string.asistan_isaretleme_yapilamadi),
+                dildeBaglam().getString(R.string.asistan_isaretleme_yapilamadi),
             )
         }
     }
 
     /**
-     * Opens the Qibla (prayer direction) compass screen of the app. Returns an intent that
-     * the assistant should launch to show the screen to the user.
+     * Opens the Qibla (prayer direction) compass screen of the app.
      *
-     * @param appFunctionContext The context of this app function call.
+     * @return An intent that shows the Qibla compass screen when launched.
      */
-    @AppFunction(isDescribedByKDoc = true)
-    suspend fun kibleyiAc(appFunctionContext: AppFunctionContext): PendingIntent =
-        kibleNiyeti(appFunctionContext.context)
+    @AppFunctionDeclaration(isDescribedByKDoc = true)
+    suspend fun kibleyiAc(): PendingIntent = kibleNiyeti(this)
 
     companion object {
         private const val TAG = "NamazAsistan"
@@ -276,7 +278,7 @@ data class SiradakiNamazSonucu(
      * "konumYok" (no location saved yet).
      */
     val durum: String,
-    /** Ready-to-speak summary in the app's interface language. Read it to the user. */
+    /** Ready-to-speak summary in the app's interface language. */
     val ozet: String,
     /** The running prayer window, if any. */
     val simdikiVakit: AsistanVakti?,
@@ -291,7 +293,7 @@ data class SiradakiNamazSonucu(
 data class KildimSonucu(
     /** "onayBekleniyor", "isaretlendi", "zatenKilindi", "vakitYok", "vakitDegisti" or "veriYok". */
     val durum: String,
-    /** Ready-to-speak message in the app's interface language. Read it to the user. */
+    /** Ready-to-speak message in the app's interface language. */
     val mesaj: String,
     /** Display name of the prayer concerned (app's interface language), if any. */
     val vakit: String?,

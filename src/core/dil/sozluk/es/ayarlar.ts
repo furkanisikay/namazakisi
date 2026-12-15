@@ -48,6 +48,7 @@ export const ayarlar: Sozluk['ayarlar'] = {
     sadeGorunum: { baslik: 'Vista sencilla', kelimeler: 'sencilla, vista sencilla, texto grande, personas mayores, fácil, lectura en voz alta' },
     vakitBildirimleri: { baslik: 'Al comenzar la hora', kelimeler: 'adhan, notificación de rezo, hora de rezo, es la hora' },
     cumaHatirlatmasi: { baslik: 'Rezo de Yumu’a', kelimeler: 'yumu’a, yumua, jumu’ah, rezo del viernes, viernes, sermón, jutba' },
+    orucSahur: { baslik: 'Ayuno y suhur', kelimeler: 'ayuno, suhur, sahur, despertar suhur, ayuno voluntario, lunes jueves, qada, ramadán, ramadan, fajr' },
     yatisHatirlatmasi: { baslik: 'Antes de dormir', kelimeler: 'acostarse, sueño, isha, balance del día, qada' },
     camiyeGitHatirlatmasi: { baslik: 'Hora de ir a la mezquita', kelimeler: 'mezquita, ir a la mezquita, caminar, en congregación, yamaa, antes del adhan, rezar en la mezquita' },
     takvimCakismaUyarisi: { baslik: 'Si coincide una reunión', kelimeler: 'calendario, reunión, evento, coincidencia, conflicto, agenda' },

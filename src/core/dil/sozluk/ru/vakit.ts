@@ -20,6 +20,9 @@ export const vakit: Sozluk['vakit'] = {
   eylem: { kildim: 'Намаз совершён', kilindi: 'Совершён' },
   kerahatVakti: 'Время макрух',
   isaretle: 'Отметить как совершённый',
+  cemaatleKildim: 'Намаз совершён джамаатом',
+  cemaatleKilindi: 'Совершён джамаатом',
+  tekBasinaKildim: 'Совершил намаз один',
   geriAlEtiketi: '{durum}, нажмите, чтобы отменить',
   geriAlindi: 'Отметка снята',
 };

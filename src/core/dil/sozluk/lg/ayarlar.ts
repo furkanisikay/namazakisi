@@ -48,6 +48,7 @@ export const ayarlar: Sozluk['ayarlar'] = {
     sadeGorunum: { baslik: 'Endabika ennyangu', kelimeler: 'ennyangu, endabika ennyangu, ennukuta ennene, abakadde, okusoma mu ddoboozi' },
     vakitBildirimleri: { baslik: 'Ng’ekiseera kituuse', kelimeler: 'okwaziina, obubaka bw’esswala, ekiseera ky’esswala, ekiseera kituuse' },
     cumaHatirlatmasi: { baslik: 'Esswala y’Ejjuma', kelimeler: 'ejjuma, juma, lwakutaano, khutuba' },
+    orucSahur: { baslik: 'Okusiiba ne sahur', kelimeler: 'okusiiba, sahur, suhoor, okuzuukusibwa olwa sahur, okusiiba okw’ennyongeza, balaza lwakuna, qadha, lamanzaane, subuhi' },
     yatisHatirlatmasi: { baslik: 'Nga tonnebaka', kelimeler: 'okwebaka, otulo, ishai, okwekebera ku nkomerero y’olunaku, qadha' },
     camiyeGitHatirlatmasi: { baslik: 'Okugenda ku muzikiti', kelimeler: 'omuzikiti, genda ku muzikiti, okutambula, jamaa, nga tebannaziina, okusaalira ku muzikiti' },
     takvimCakismaUyarisi: { baslik: 'Olukiiko bwe lutomeragana', kelimeler: 'kalenda, olukiiko, omukolo, okutomeragana, enteekateeka' },

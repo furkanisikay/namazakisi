@@ -25,6 +25,8 @@ export const anaEkran: Sozluk['anaEkran'] = {
     kalanSure: 'Resterende tijd',
     puan: cogul({ one: '+{n} punt', other: '+{n} punten' }),
     seriniziKoruyun: 'Houd uw reeks vast',
+    cemaatIpucu: 'Ingedrukt houden: in gemeenschap {puan}',
+    camideIpucu: 'U bent in de moskee. Hebt u in gemeenschap gebeden, houd dan ingedrukt',
     girmesineKalan: 'Tot dit gebed begint',
     cikmasinaKalan: 'Tot dit gebed eindigt',
     gpsAktif: 'gps aan',

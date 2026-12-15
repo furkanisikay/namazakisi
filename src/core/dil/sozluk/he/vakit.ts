@@ -17,6 +17,9 @@ export const vakit: Sozluk['vakit'] = {
   eylem: { kildim: 'התפללתי', kilindi: 'בוצעה' },
   kerahatVakti: 'זמן מכרוה',
   isaretle: 'סימון כבוצעה',
+  cemaatleKildim: 'התפללתי בציבור',
+  cemaatleKilindi: 'בוצעה בציבור',
+  tekBasinaKildim: 'התפללתי לבד',
   geriAlEtiketi: '{durum}, הקישו לביטול',
   geriAlindi: 'הסימון הוסר',
 };

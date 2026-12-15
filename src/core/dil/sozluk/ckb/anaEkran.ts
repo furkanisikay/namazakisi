@@ -25,6 +25,8 @@ export const anaEkran: Sozluk['anaEkran'] = {
     kalanSure: 'کاتی ماوە',
     puan: cogul({ one: '+{n} خاڵ', other: '+{n} خاڵ' }),
     seriniziKoruyun: 'زنجیرەکەتان بپارێزن',
+    cemaatIpucu: 'دایگرن: بە کۆمەڵ {puan}',
+    camideIpucu: 'لە مزگەوتن. ئەگەر بە کۆمەڵ نوێژتان کرد، دایگرن',
     girmesineKalan: 'ماوە تا دەستپێکی ئەم نوێژە',
     cikmasinaKalan: 'ماوە تا دەرچوونی کاتی ئەم نوێژە',
     gpsAktif: 'GPS چالاکە',

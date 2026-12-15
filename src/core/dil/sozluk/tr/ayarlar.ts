@@ -52,6 +52,7 @@ export const ayarlar = {
     sadeGorunum: { baslik: 'Sade görünüm', kelimeler: 'sade, sade görünüm, büyük yazı, yaşlı, basit, kolay görünüm, sesli okuma' },
     vakitBildirimleri: { baslik: 'Vakit girince', kelimeler: 'ezan, vakit bildirimi, namaz vakti, vakit girdi' },
     cumaHatirlatmasi: { baslik: 'Cuma namazı', kelimeler: 'cuma, cuma namazı, hutbe' },
+    orucSahur: { baslik: 'Oruç ve sahur', kelimeler: 'oruç, sahur, sahura kaldır, nafile oruç, pazartesi perşembe, kaza orucu, ramazan, imsak' },
     yatisHatirlatmasi: { baslik: 'Yatmadan önce', kelimeler: 'yatış, uyku, yatsı, gün sonu muhasebesi, kaza' },
     camiyeGitHatirlatmasi: { baslik: 'Camiye gitme vakti', kelimeler: 'cami, camiye git, yürüme, cemaat, ezandan önce, camide kılacağım' },
     takvimCakismaUyarisi: { baslik: 'Toplantı çakışırsa', kelimeler: 'takvim, toplantı, etkinlik, çakışma, ajanda' },

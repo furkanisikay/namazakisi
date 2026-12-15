@@ -48,6 +48,7 @@ export const ayarlar: Sozluk['ayarlar'] = {
     sadeGorunum: { baslik: 'Pamja e thjeshtë', kelimeler: 'e thjeshtë, pamja e thjeshtë, tekst i madh, të moshuar, pamje e lehtë, lexim me zë' },
     vakitBildirimleri: { baslik: 'Kur hyn koha', kelimeler: 'ezan, njoftim namazi, koha e namazit, ka hyrë koha' },
     cumaHatirlatmasi: { baslik: 'Namazi i xhumasë', kelimeler: 'xhuma, xhumaja, namazi i së premtes, hutbe' },
+    orucSahur: { baslik: 'Agjërimi dhe syfyri', kelimeler: 'agjërim, syfyr, sahur, zgjim për syfyr, agjërim nafile, e hënë e enjte, agjërim kaza, ramazan, sabah' },
     yatisHatirlatmasi: { baslik: 'Para gjumit', kelimeler: 'gjumë, fjetje, jacia, përmbledhja e ditës, kaza' },
     camiyeGitHatirlatmasi: { baslik: 'Koha për t’u nisur për në xhami', kelimeler: 'xhami, shko në xhami, ecje, xhemat, para ezanit, falja në xhami' },
     takvimCakismaUyarisi: { baslik: 'Nëse përplaset një takim', kelimeler: 'kalendar, takim, ngjarje, përplasje, mbivendosje, axhendë' },

@@ -49,6 +49,7 @@ export const ayarlar: Sozluk['ayarlar'] = {
     sadeGorunum: { baslik: 'Nhwɛbea mmerɛw', kelimeler: 'mmerɛw, nhwɛbea mmerɛw, nkyerɛwde akɛseɛ, mpanimfoɔ, simple view, nne kenkan' },
     vakitBildirimleri: { baslik: 'Wɔ Nyamefrɛ berɛ mu', kelimeler: 'azaan, adhan, nyamefrɛ amaneɛbɔ, nyamefrɛ berɛ, berɛ adu' },
     cumaHatirlatmasi: { baslik: 'Efiada Nyamefrɛ', kelimeler: 'efiada, jumu’ah, jumma, friday, khutbah' },
+    orucSahur: { baslik: 'Akyiriwia ne Suhur', kelimeler: 'akyiriwia, suhur, sahur, suhoor, nyane me ma suhur, naafila akyiriwia, dwoada yawoada, qada akyiriwia, ramadan, fajr' },
     yatisHatirlatmasi: { baslik: 'Ansa na woada', kelimeler: 'nna, da, isha, da awieɛ nhwɛmu, qada' },
     camiyeGitHatirlatmasi: { baslik: 'Berɛ a wobɛkɔ masjid', kelimeler: 'masjid, kɔ masjid, nante, jama’a, ansa na azaan, nyamefrɛ wɔ masjid' },
     takvimCakismaUyarisi: { baslik: 'Sɛ nhyiamu bi hyia a', kelimeler: 'kalenda, nhyiamu, dwumadie, hyia, meeting, calendar' },

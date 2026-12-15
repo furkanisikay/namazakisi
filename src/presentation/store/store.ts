@@ -12,6 +12,7 @@ import muhafizReducer from './muhafizSlice';
 import konumReducer from './konumSlice';
 import vakitBildirimReducer from './vakitBildirimSlice';
 import cumaHatirlatmaReducer from './cumaHatirlatmaSlice';
+import orucReducer from './orucSlice';
 import yatisHatirlatmaReducer from './yatisHatirlatmaSlice';
 import camiyeGitReducer from './camiyeGitSlice';
 import takvimCakismaReducer from './takvimCakismaSlice';
@@ -41,6 +42,7 @@ export const store = configureStore({
     konum: konumReducer,
     vakitBildirim: vakitBildirimReducer,
     cumaHatirlatma: cumaHatirlatmaReducer,
+    oruc: orucReducer,
     yatisHatirlatma: yatisHatirlatmaReducer,
     camiyeGit: camiyeGitReducer,
     takvimCakisma: takvimCakismaReducer,

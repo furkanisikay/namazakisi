@@ -74,6 +74,9 @@ jest.mock('../vakitBildirimSlice', () => ({
 jest.mock('../cumaHatirlatmaSlice', () => ({
   cumaHatirlatmaAyarlariniYukle: jest.fn(() => ({ type: 'cumaHatirlatma/yukle' })),
 }));
+jest.mock('../orucSlice', () => ({
+  orucAyarlariniYukle: jest.fn(() => ({ type: 'oruc/yukle' })),
+}));
 jest.mock('../yatisHatirlatmaSlice', () => ({
   yatisHatirlatmaAyarlariniYukle: jest.fn(() => ({ type: 'yatisHatirlatma/yukle' })),
 }));

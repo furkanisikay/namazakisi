@@ -29,6 +29,9 @@ export const vakit: Sozluk['vakit'] = {
   eylem: { kildim: 'Изпълних намаза', kilindi: 'Изпълнен' },
   kerahatVakti: 'Нежелано време',
   isaretle: 'Отбележете като изпълнен',
+  cemaatleKildim: 'Изпълних намаза в джемаат',
+  cemaatleKilindi: 'Изпълнен в джемаат',
+  tekBasinaKildim: 'Изпълних намаза сам',
   geriAlEtiketi: '{durum}, докоснете за отмяна',
   geriAlindi: 'Отметката е премахната',
 };

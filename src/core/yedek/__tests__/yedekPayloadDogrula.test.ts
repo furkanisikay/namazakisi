@@ -269,6 +269,13 @@ describe('yedekPayloadDogrula — namaz günleri ve kılınan vakitler', () => {
     }
   });
 
+  it('cemaat işareti ("<vakit>#cemaat") korunur; bilinmeyen ek anahtar atılır', () => {
+    const sonuc = dogrula({
+      namazGunleri: { '2026-06-14': { 'Yatsı': true, 'Yatsı#cemaat': true, 'Sabah#cemaat': false, 'Teheccud#cemaat': true, 'Yatsı#x': true } },
+    });
+    expect(sonuc.namazGunleri).toEqual({ '2026-06-14': { 'Yatsı': true, 'Yatsı#cemaat': true, 'Sabah#cemaat': false } });
+  });
+
   it('kılınan vakitlerde yalnız gerçek vakit kodları kalır, tekrar atılır, dizi olmayan gün atılır', () => {
     const sonuc = dogrula({
       kilinanVakitler: {

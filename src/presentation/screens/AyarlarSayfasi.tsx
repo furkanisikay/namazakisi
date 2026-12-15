@@ -80,7 +80,6 @@ const HATIRLATMA_SAYFALARI: readonly AyarlarEkranAdi[] = [
   'GunSonuAyarlari',
   'OzelGunAyarlari',
   'NafileAyarlari',
-  'RamazanAyarlari',
 ];
 const SESSIZ_SAYFALARI: readonly AyarlarEkranAdi[] = ['CamideyimAyarlari', 'NamazModuAyarlari', 'Camilerim'];
 const VAKIT_SAYFALARI: readonly AyarlarEkranAdi[] = [

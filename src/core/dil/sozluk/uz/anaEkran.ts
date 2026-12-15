@@ -25,6 +25,8 @@ export const anaEkran: Sozluk['anaEkran'] = {
     kalanSure: 'Қолган вақт',
     puan: cogul({ one: '+{n} балл', other: '+{n} балл' }),
     seriniziKoruyun: 'Кетма-кетлигингизни сақланг',
+    cemaatIpucu: 'Босиб туринг: жамоат билан {puan}',
+    camideIpucu: 'Масжиддасиз. Жамоат билан ўқиган бўлсангиз, босиб туринг',
     girmesineKalan: 'Бу намоз киришигача',
     cikmasinaKalan: 'Бу намоз чиқишигача',
     gpsAktif: 'GPS ёниқ',

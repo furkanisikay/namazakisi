@@ -48,6 +48,7 @@ export const ayarlar: Sozluk['ayarlar'] = {
     sadeGorunum: { baslik: 'Ìfihàn ṣókí', kelimeler: 'ṣókí, ìfihàn ṣókí, ọ̀rọ̀ ńlá, àgbàlagbà, ìfihàn rọrùn, kíkà sókè' },
     vakitBildirimleri: { baslik: 'Ní àkókò ìrun', kelimeler: 'ìpè ìrun, ìfitónilétí ìrun, àkókò ìrun, àkókò ti wọlé' },
     cumaHatirlatmasi: { baslik: 'Ìrun Jum‘ah', kelimeler: 'jum‘ah, jímọ̀, ìrun ọjọ́ ẹtì, khuṭbah' },
+    orucSahur: { baslik: 'Ààwẹ̀ àti sààrì', kelimeler: 'ààwẹ̀, sààrì, suhoor, jí mi fún sààrì, ààwẹ̀ àṣegbọrẹ, ọjọ́ ajé ọjọ́bọ, ààwẹ̀ ƙaḍā’, rọmọdọ̄n, subh' },
     yatisHatirlatmasi: { baslik: 'Kí ẹ tó sùn', kelimeler: 'àkókò oorun, oorun, ‘iṣā’, àyẹ̀wò òpin ọjọ́, ƙaḍā’' },
     camiyeGitHatirlatmasi: { baslik: 'Àkókò láti lọ sí mọ́sálásí', kelimeler: 'mọ́sálásí, lọ sí mọ́sálásí, ìrìn ẹsẹ̀, jamā‘ah, ṣáájú ìpè ìrun, kírun ní mọ́sálásí' },
     takvimCakismaUyarisi: { baslik: 'Tí ìpàdé kan bá kọlu ìrun', kelimeler: 'kàlẹ́ńdà, ìpàdé, ìṣẹ̀lẹ̀, ìkọlù, ètò' },

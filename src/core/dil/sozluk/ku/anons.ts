@@ -31,6 +31,11 @@ export const anons: Sozluk['anons'] = {
       'Dema çûna mizgeftê ye, heta {vakit} {süre} deqîqe ma.',
       'Ji bo {vakit} here mizgeftê.',
     ],
+    oruc: [
+      'Dema paşîvê ye, heta Sibê {süre} deqîqe ma. Rabe.',
+      'Heta Sibê {süre} deqîqe ma. Paşîva xwe bixwe, niyeta xwe bike.',
+      'Rabe, dema paşîvê ye.',
+    ],
     yatis: ['Berî ku tu razêyî nimêja Eşayê bike.', 'Dema Eşayê hîn didome, berî razanê rabe nimêjê.', 'Berî ku tu nimêja Eşayê bikî, raneze.'],
     takvim: [
       'Bûyereke di salnameya te de dikeve dema {vakit}.',

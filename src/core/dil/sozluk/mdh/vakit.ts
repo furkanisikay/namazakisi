@@ -25,6 +25,9 @@ export const vakit: Sozluk['vakit'] = {
   eylem: { kildim: 'Midsambayang ako', kilindi: 'Midsambayang' },
   kerahatVakti: 'Waktu a makruh',
   isaretle: 'Tandaan a midsambayang',
+  cemaatleKildim: 'Midsambayang ako sa jamaah',
+  cemaatleKilindi: 'Midsambayang sa jamaah',
+  tekBasinaKildim: 'Midsambayang ako sa saginsan',
   geriAlEtiketi: '{durum}, i-tap para batalen',
   geriAlindi: 'Nakwa su tanda',
 };

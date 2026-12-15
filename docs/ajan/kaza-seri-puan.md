@@ -20,6 +20,7 @@ Katmanlar: depolama `src/data/local/Depolama.ts` + `LocalNamazServisi` · puan/s
 ## Puanlama (türev/defter modeli)
 
 - **`toplamKilinanNamaz`, `mukemmelGunSayisi` (eşik `tamGunEsigi` 3/4/5) ve `tabanPuan` (kılınan × 5) kayıtlardan `puanlamayiYenidenHesapla` (reconcile) ile TÜRETİLİR; olay-tetiklemeli sayaç artırma YAPMA.** "Kıldım/kılmadım" toggle'ı sayacı şişirir.
+- **Cemaat işareti gün kaydında DÜZ anahtardır: `"Yatsı#cemaat": true` (`cemaatAnahtari`), iç içe nesne DEĞİL.** Yedek birleştirme değerleri `Boolean(a) || Boolean(b)` ile birleştirir, nesne ezilirdi; eski sürümler anahtarı `NAMAZ_ISIMLERI` süzgeciyle yok sayar. Kılınmadı yazılınca anahtar silinmez, `false` olur (eşitleme birliği silmeyi taşımaz). Cemaatli kılınan vakit `namaz_kilindi` üstüne `cemaatle_kilindi` (+3) alır; puan yine reconcile'dan türer. Yedek beyaz listesi `yedekPayloadDogrula.CEMAAT_ANAHTARLARI`. Nöbetçi: `LocalNamazServisi.test > cemaatle kılındı`.
 - **Yol-bağımlı `bonusPuan` (tam gün/seri/toparlanma/rozet) kalıcıdır; `toplamPuan = tabanPuan + bonusPuan`.**
 - **TEK YAZICI: `seviyeDurumu`'nu yalnız reconcile yazar; yazım yolları `seriKontrolet → reconcile` SIRALI zincirlenir.** Paralel dispatch yarış ve veri kaybı üretir.
 - **`bonusPuan` açılışta diskten okunmalı; göç (`eski toplamPuan − eski taban`) `seriVerileriniYukle` içinde, reconcile/seriKontrolet'ten ÖNCE.** Aksi halde bayat 0 üzerine yazılır, meşru bonus kalıcı silinir. Tasarım: `docs/superpowers/specs/2026-06-14-puan-defteri-ve-veri-butunlugu-design.md`.

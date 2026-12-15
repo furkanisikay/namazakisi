@@ -49,6 +49,7 @@ export const ayarlar: Sozluk['ayarlar'] = {
     sadeGorunum: { baslik: 'Jiytol ɓeeɓngol', kelimeler: 'ɓeeɓngol, jiytol ɓeeɓngol, binndi mawɗi, mawɓe, jiytol newngol, janngugol e hito' },
     vakitBildirimleri: { baslik: 'E waqutu juulde', kelimeler: 'ewnaango, tintinal juulde, waqutu juulde, waqutu heewii' },
     cumaHatirlatmasi: { baslik: 'Juulde Juma', kelimeler: 'juma, aljuma, juulde aljuma, hutba' },
+    orucSahur: { baslik: 'Suumaagol e suhuur', kelimeler: 'suumaagol, suhuur, sahur, finndin ngam suhuur, suumaagol sunna, altine alkamisa, suumaagol qadaa, suumayee, koorka, subaka' },
     yatisHatirlatmasi: { baslik: 'Adii ɗaanaade', kelimeler: 'ɗaanaade, ɗoyngol, geeƴe, ƴeewndo gasgol ñalawma, qadaa' },
     camiyeGitHatirlatmasi: { baslik: 'Waqutu yahugol juulirde', kelimeler: 'juulirde, yahugol juulirde, yahude, jamaa, adii ewnaango, juulude e juulirde' },
     takvimCakismaUyarisi: { baslik: 'So batu hawrii', kelimeler: 'kalandar, batu, gollal, hawrondiral, luural, ajanda' },

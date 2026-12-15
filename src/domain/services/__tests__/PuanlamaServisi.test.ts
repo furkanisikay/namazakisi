@@ -7,7 +7,7 @@ import { puanlamayiYenidenDegerlendir } from '../PuanlamaServisi';
 import { NamazAdi, NAMAZ_ISIMLERI } from '../../../core/constants/UygulamaSabitleri';
 import { PUAN_DEGERLERI } from '../../../core/types/SeriTipleri';
 
-type Kayit = { tarih: string; namazAdi: NamazAdi; tamamlandi: boolean };
+type Kayit = { tarih: string; namazAdi: NamazAdi; tamamlandi: boolean; cemaatle?: boolean };
 
 /** Bir gun icin verilen sayida kilinan namaz kaydi uretir (kalanlar false). */
 const gunKayitlari = (tarih: string, kilinan: number): Kayit[] =>
@@ -23,6 +23,16 @@ describe('puanlamayiYenidenDegerlendir', () => {
     expect(sonuc.toplamKilinanNamaz).toBe(0);
     expect(sonuc.mukemmelGunSayisi).toBe(0);
     expect(sonuc.tabanPuan).toBe(0);
+  });
+
+  test('cemaatle kilinan vakit +3 ek alir; kilinmamis kayittaki cemaat sayilmaz', () => {
+    const kayitlar = gunKayitlari('2026-06-14', 3);
+    kayitlar[0].cemaatle = true;
+    kayitlar[4].cemaatle = true; // kilinmamis: sayilmaz
+    const sonuc = puanlamayiYenidenDegerlendir(kayitlar, 5);
+    expect(sonuc.cemaatleKilinanNamaz).toBe(1);
+    expect(PUAN_DEGERLERI.namaz_kilindi + PUAN_DEGERLERI.cemaatle_kilindi).toBe(8);
+    expect(sonuc.tabanPuan).toBe(3 * PUAN_DEGERLERI.namaz_kilindi + PUAN_DEGERLERI.cemaatle_kilindi);
   });
 
   test('kismi gun: kilinan sayilir, esik altinda mukemmel degil', () => {

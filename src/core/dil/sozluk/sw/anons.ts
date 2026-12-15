@@ -31,6 +31,11 @@ export const anons: Sozluk['anons'] = {
       'Ni wakati wa kwenda msikitini, dakika {süre} hadi {vakit}.',
       'Elekea msikitini kwa ajili ya {vakit}.',
     ],
+    oruc: [
+      'Wakati wa daku, zimebaki dakika {süre} hadi Alfajiri. Amka.',
+      'Alfajiri ni baada ya dakika {süre}. Kula daku na utie nia.',
+      'Amka, ni wakati wa daku.',
+    ],
     yatis: ['Simamisha Swala ya Isha kabla ya kwenda kulala.', 'Wakati wa Isha bado unaendelea, simamisha Swala kabla ya kulala.', 'Usilale kabla ya kuswali Isha.'],
     takvim: [
       'Tukio katika kalenda yako linaangukia wakati wa {vakit}.',

@@ -49,6 +49,7 @@ export const ayarlar: Sozluk['ayarlar'] = {
     sadeGorunum: { baslik: 'Гади күренеш', kelimeler: 'гади, гади күренеш, зур язу, өлкән, җиңел, җиңел күренеш, тавыш белән уку' },
     vakitBildirimleri: { baslik: 'Вакыт кергәч', kelimeler: 'азан, вакыт хәбәрнамәсе, намаз вакыты, вакыт керде' },
     cumaHatirlatmasi: { baslik: 'Җомга намазы', kelimeler: 'җомга, җомга намазы, вәгазь' },
+    orucSahur: { baslik: 'Ураза һәм сәхәр', kelimeler: 'ураза, сәхәр, сәхәргә уяту, нәфел ураза, дүшәмбе пәнҗешәмбе, каза уразасы, рамазан, иртәнге' },
     yatisHatirlatmasi: { baslik: 'Ятар алдыннан', kelimeler: 'йокы, ятар алдыннан, ястү, көн ахырындагы хисап, каза' },
     camiyeGitHatirlatmasi: { baslik: 'Мәчеткә бару вакыты', kelimeler: 'мәчет, мәчеткә бару, җәяүләп, җәмәгать, азанга кадәр, мәчеттә укыйм' },
     takvimCakismaUyarisi: { baslik: 'Җыелыш туры килсә', kelimeler: 'календарь, җыелыш, чара, туры килү, көндәлек' },

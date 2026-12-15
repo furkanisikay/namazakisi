@@ -49,6 +49,8 @@ const DISA_ACIK = [
   '.wear.WearDinleyiciServisi',
   // Car App Library: host doğrulaması createHostValidator'da.
   '.arac.NamazAracServisi',
+  // AppFunctions (KSP üretir): sistem BIND_APP_FUNCTION_SERVICE izniyle bağlanır.
+  '.asistan.NamazAsistanServisi',
 ].sort();
 
 it('her bileşen exported niteliğini açıkça bildirir', () => {
@@ -69,6 +71,10 @@ it('yalnız sistemin ve kendi PendingIntent\'imizin çağırdığı alıcılar d
 
 it('hızlı ayarlar kutusu yalnız sistem izniyle bağlanabilir', () => {
   expect(bilesenler.find((b) => b.ad === '.kildim.KildimKutusuServisi')?.izin).toBe('android.permission.BIND_QUICK_SETTINGS_TILE');
+});
+
+it('asistan servisi yalnız sistem izniyle bağlanabilir', () => {
+  expect(bilesenler.find((b) => b.ad === '.asistan.NamazAsistanServisi')?.izin).toBe('android.permission.BIND_APP_FUNCTION_SERVICE');
 });
 
 it('yedekleme kapalı kalır (adb/bulut yedeği belirteçleri taşımasın)', () => {

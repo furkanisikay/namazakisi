@@ -49,6 +49,7 @@ export const ayarlar: Sozluk['ayarlar'] = {
     sadeGorunum: { baslik: 'Qunxa ubla', kelimeler: 'qunxa, qunxa ubla, kaxxa maxco, nabaa num, sahal ubla, afak kawsiyya' },
     vakitBildirimleri: { baslik: 'Salat waktil', kelimeler: 'adan, salat warsa, salat wakti, wakti cule' },
     cumaHatirlatmasi: { baslik: 'Jumqatta salat', kelimeler: 'jumqatta, jumqa, gumqata, xutba' },
+    orucSahur: { baslik: 'Soom kee sahuur', kelimeler: 'soom, sahuur, sahur, suhoor, sahuurah ugussa, sunnat soom, etleeni kamiisi, qadaa soom, ramadaan, subci' },
     yatisHatirlatmasi: { baslik: 'Xiinam dumak', kelimeler: 'xiino, qisha, ayroh ellecabo ubla, qadaa' },
     camiyeGitHatirlatmasi: { baslik: 'Masgid fan gexxam wakti', kelimeler: 'masgid, masgid fan gexa, gexso, jamaaca, adan dumak, masgidil salat' },
     takvimCakismaUyarisi: { baslik: 'Taama geytimek', kelimeler: 'kalendar, taama, geyto, majlis' },

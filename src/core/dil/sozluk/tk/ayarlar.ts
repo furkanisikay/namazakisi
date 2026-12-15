@@ -48,6 +48,7 @@ export const ayarlar: Sozluk['ayarlar'] = {
     sadeGorunum: { baslik: 'Ýönekeý görnüş', kelimeler: 'ýönekeý, ýönekeý görnüş, uly ýazgy, ýaşuly, aňsat görnüş, sesli okamak' },
     vakitBildirimleri: { baslik: 'Namaz wagty girende', kelimeler: 'azan, namaz habarnamasy, namaz wagty, wagt girdi' },
     cumaHatirlatmasi: { baslik: 'Juma namazy', kelimeler: 'juma, juma namazy, anna namazy, hutba' },
+    orucSahur: { baslik: 'Oraza we selällik', kelimeler: 'oraza, selällik, sahur, selällige oýarmak, nafile oraza, duşenbe penşenbe, kaza orazasy, remezan, ertir' },
     yatisHatirlatmasi: { baslik: 'Ýatmazdan öň', kelimeler: 'ýatmak, uky, ýassy, gün ahyry gözden geçirmek, kaza' },
     camiyeGitHatirlatmasi: { baslik: 'Metjide gitmek wagty', kelimeler: 'metjit, metjide git, pyýada, jemagat, azandan öň, metjitde namaz' },
     takvimCakismaUyarisi: { baslik: 'Duşuşyk gabat gelse', kelimeler: 'senenama, duşuşyk, çäre, gabat gelmek, çaknyşyk, gün tertibi' },

@@ -31,6 +31,11 @@ export const anons: Sozluk['anons'] = {
       'Time to go to the mosque, {süre} minutes until {vakit}.',
       'Head to the mosque for {vakit}.',
     ],
+    oruc: [
+      'Suhoor time, {süre} minutes until Fajr. Get up.',
+      'Fajr is in {süre} minutes. Have your suhoor and make your intention.',
+      'Get up, it is suhoor time.',
+    ],
     yatis: ['Pray Isha before you go to bed.', 'Isha time is still on, stand for prayer before you sleep.', "Don't sleep before you pray Isha."],
     takvim: [
       'An event in your calendar falls during {vakit} time.',

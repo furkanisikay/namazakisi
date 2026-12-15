@@ -26,6 +26,9 @@ export const vakit: Sozluk['vakit'] = {
   eylem: { kildim: 'نوێژم کرد', kilindi: 'کرا' },
   kerahatVakti: 'کاتی مەکروھ',
   isaretle: 'وەک کراو نیشانە بکەن',
+  cemaatleKildim: 'بە کۆمەڵ نوێژم کرد',
+  cemaatleKilindi: 'بە کۆمەڵ کرا',
+  tekBasinaKildim: 'بە تەنها نوێژم کرد',
   geriAlEtiketi: '{durum}، بۆ گەڕاندنەوە دەستی لێ بدەن',
   geriAlindi: 'نیشانەکە لابرا',
 };

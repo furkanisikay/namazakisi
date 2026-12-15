@@ -48,6 +48,7 @@ export const ayarlar: Sozluk['ayarlar'] = {
     sadeGorunum: { baslik: 'Yanong hitsura', kelimeler: 'yano, yanong hitsura, dagkong teksto, tigulang, sayon nga hitsura, pagbasa og kusog' },
     vakitBildirimleri: { baslik: 'Sa oras sa Salah', kelimeler: 'adhan, pahibalo sa salah, oras sa salah, misulod na ang oras' },
     cumaHatirlatmasi: { baslik: "Salah sa Jum'ah", kelimeler: "jum'ah, jummah, salah sa biyernes, khutbah" },
+    orucSahur: { baslik: 'Pagpuasa ug suhur', kelimeler: 'pagpuasa, puasa, suhur, sahur, suhoor, pukaw sa suhur, dugang nga puasa, lunes huwebes, qada nga puasa, ramadan, fajr' },
     yatisHatirlatmasi: { baslik: 'Una matulog', kelimeler: 'oras sa pagkatulog, tulog, isha, pagsusi sa katapusan sa adlaw, qada' },
     camiyeGitHatirlatmasi: { baslik: 'Pag-adto sa masjid', kelimeler: 'masjid, adto sa masjid, paglakaw, jama\'ah, una ang adhan, pag-ampo sa masjid' },
     takvimCakismaUyarisi: { baslik: 'Kon may dungan nga kalihokan', kelimeler: 'kalendaryo, miting, kalihokan, event, dungan, pagsumpaki, agenda' },

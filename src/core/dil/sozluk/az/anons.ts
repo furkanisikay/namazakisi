@@ -31,6 +31,11 @@ export const anons: Sozluk['anons'] = {
       'Məscidə getmək vaxtıdır, {vakit} vaxtına {süre} dəqiqə var.',
       '{vakit} namazı üçün məscidə yola düş.',
     ],
+    oruc: [
+      'Sahur vaxtıdır, sübhə {süre} dəqiqə qaldı. Qalx.',
+      'Sübhə {süre} dəqiqə var. Sahurunu et, niyyətini et.',
+      'Qalx, sahur vaxtıdır.',
+    ],
     yatis: ['Yatmazdan əvvəl işa namazını qıl.', 'İşa vaxtı davam edir, yatmazdan əvvəl namaza dur.', 'İşa namazını qılmadan yatma.'],
     takvim: [
       'Təqviminizdəki bir tədbir {vakit} vaxtına düşür.',

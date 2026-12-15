@@ -23,6 +23,9 @@ export const vakit: Sozluk['vakit'] = {
   eylem: { kildim: 'Προσευχήθηκα', kilindi: 'Τελέστηκε' },
   kerahatVakti: 'Αποδοκιμαστέα ώρα',
   isaretle: 'Σήμανση ως τελεσμένη',
+  cemaatleKildim: 'Προσευχήθηκα με το εκκλησίασμα',
+  cemaatleKilindi: 'Τελέστηκε με το εκκλησίασμα',
+  tekBasinaKildim: 'Προσευχήθηκα μόνος/η',
   geriAlEtiketi: '{durum}, πατήστε για αναίρεση',
   geriAlindi: 'Η σήμανση αφαιρέθηκε',
 };

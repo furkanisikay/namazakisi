@@ -34,6 +34,11 @@ export const anons: Sozluk['anons'] = {
       'Waktu den para lumakaw sa masjid, {süre} minutu pan taman sa {vakit}.',
       'Lumakaw kanu sa masjid para sa {vakit}.',
     ],
+    oruc: [
+      'Waktu den nu sahur, {süre} minutu den sa di pan Subuh. Bangun kanu.',
+      'Makawma su Subuh sa {süre} minutu. Kakan kanu sa sahur endu niyat kanu.',
+      'Bangun kanu, waktu den nu sahur.',
+    ],
     yatis: [
       'Edsambayang kanu sa Isha sa di pan matulug.',
       'Waktu pan nu Isha, tindeg kanu sa sambayang sa di pan matulug.',

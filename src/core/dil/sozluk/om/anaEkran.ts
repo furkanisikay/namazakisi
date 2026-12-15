@@ -25,6 +25,8 @@ export const anaEkran: Sozluk['anaEkran'] = {
     kalanSure: 'Yeroo hafe',
     puan: cogul({ one: '+{n} qabxii', other: '+{n} qabxii' }),
     seriniziKoruyun: 'Walitti fufiinsa keessan eegaa',
+    cemaatIpucu: 'Dhiibaa qabadhaa: jamaa’aan {puan}',
+    camideIpucu: 'Masjiida keessa jirtu. Yoo jamaa’aan salaattan, dhiibaa qabadhaa',
     girmesineKalan: 'Hanga salaanni kun jalqabuutti',
     cikmasinaKalan: 'Hanga salaanni kun xumuramuutti',
     gpsAktif: 'GPS banaa dha',

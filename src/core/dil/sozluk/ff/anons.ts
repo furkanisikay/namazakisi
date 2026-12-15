@@ -31,6 +31,11 @@ export const anons: Sozluk['anons'] = {
       'Ko waqutu yahugol juulirde, {süre} hojomaaji haa {vakit}.',
       'Yah juulirde ngam {vakit}.',
     ],
+    oruc: [
+      'Waqutu suhuur, {süre} hojomaaji heddii haa subaka. Ummo.',
+      '{süre} hojomaaji heddii haa subaka. Ñaam suhuur maa, waɗ niyya maa.',
+      'Ummo, waqutu suhuur heewii.',
+    ],
     yatis: ['Juulu geeƴe adii lelaade.', 'Waqutu geeƴe hino jokki, ñiiɓu juulde adii ɗaanaade.', 'Wota a ɗaano adii juulude geeƴe.'],
     takvim: [
       'Golle e kalandar maa hino hawri e waqutu {vakit}.',

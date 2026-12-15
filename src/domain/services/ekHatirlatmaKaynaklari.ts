@@ -20,6 +20,7 @@ import type { SeviyeAyari } from '../../core/muhafiz/matrisTipleri';
 import type { PencereYonu } from '../../core/muhafiz/pencereTipleri';
 import { LocalNafileServisi } from '../../data/local/LocalNafileServisi';
 import { LocalCumaHatirlatmaServisi } from '../../data/local/LocalCumaHatirlatmaServisi';
+import { LocalOrucServisi } from '../../data/local/LocalOrucServisi';
 import { LocalCamiyeGitServisi } from '../../data/local/LocalCamiyeGitServisi';
 import { CAMIYE_GIT_VAKITLERI } from '../../core/camiyeGit/camiyeGitAyarlari';
 import { LocalYatisHatirlatmaServisi } from '../../data/local/LocalYatisHatirlatmaServisi';
@@ -107,6 +108,15 @@ const takvimCakismaKaynagi: EkHatirlatmaKaynagi = {
     },
 };
 
+/** Sahura kaldırma (#426): tek adım dizisi, yön sabit (imsağa kalan). KATI okuma. */
+const orucKaynagi: EkHatirlatmaKaynagi = {
+    ad: 'oruc',
+    diziler: async () => {
+        const a = await LocalOrucServisi.getAyarlarKati();
+        return a.aktif ? [{ yon: 'cikisaDogru', adimlar: a.adimlar, kanalKullanir: true }] : [];
+    },
+};
+
 /** Kayıtlı kaynaklar — yeni yüzey buraya EKLENİR. */
 const KAYNAKLAR: readonly EkHatirlatmaKaynagi[] = [
     nafileKaynagi,
@@ -114,6 +124,7 @@ const KAYNAKLAR: readonly EkHatirlatmaKaynagi[] = [
     camiyeGitKaynagi,
     yatisKaynagi,
     takvimCakismaKaynagi,
+    orucKaynagi,
 ];
 
 /** Kayıtlı kaynaklar (sıra önemsiz). */

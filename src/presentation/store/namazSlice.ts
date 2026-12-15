@@ -74,11 +74,11 @@ export const namazlariYukle = createAsyncThunk(
 export const namazDurumunuDegistir = createAsyncThunk(
   'namaz/namazDurumunuDegistir',
   async (
-    { tarih, namazAdi, tamamlandi }:
-      { tarih: string; namazAdi: NamazAdi; tamamlandi: boolean }
+    { tarih, namazAdi, tamamlandi, cemaatle }:
+      { tarih: string; namazAdi: NamazAdi; tamamlandi: boolean; cemaatle?: boolean }
   ) => {
-    await LocalNamazServisi.localNamazDurumunuGuncelle(tarih, namazAdi, tamamlandi);
-    return { tarih, namazAdi, tamamlandi };
+    await LocalNamazServisi.localNamazDurumunuGuncelle(tarih, namazAdi, tamamlandi, cemaatle);
+    return { tarih, namazAdi, tamamlandi, cemaatle };
   }
 );
 
@@ -202,6 +202,7 @@ export const aylikIstatistikleriYukle = createAsyncThunk(
 
     let toplamNamaz = 0;
     let tamamlananNamaz = 0;
+    let cemaatleNamaz = 0;
     const aktifGunler = new Set<string>();
 
     gunlukVeriler.forEach(gun => {
@@ -211,6 +212,7 @@ export const aylikIstatistikleriYukle = createAsyncThunk(
 
         if (namaz.tamamlandi) {
           tamamlananNamaz++;
+          if (namaz.cemaatle) cemaatleNamaz++;
           namazSayilari[namaz.namazAdi].tamamlanan++;
           aktifGunler.add(gun.tarih);
         }
@@ -232,6 +234,7 @@ export const aylikIstatistikleriYukle = createAsyncThunk(
       tamamlanmaYuzdesi: toplamNamaz > 0 ? Math.round((tamamlananNamaz / toplamNamaz) * 100) : 0,
       aktifGunSayisi: aktifGunler.size,
       namazBazindaYuzdeler,
+      cemaatleNamaz,
     };
 
     return aylikIstatistik;
@@ -278,7 +281,11 @@ const namazSlice = createSlice({
             n => n.namazAdi === action.payload.namazAdi
           );
           if (namaz) {
-            namaz.tamamlandi = action.payload.tamamlandi;
+            const { tamamlandi, cemaatle } = action.payload;
+            namaz.tamamlandi = tamamlandi;
+            // Servisle aynı kural: verilmezse korunur, kılınmadı olunca düşer.
+            if (!tamamlandi || cemaatle === false) delete namaz.cemaatle;
+            else if (cemaatle) namaz.cemaatle = true;
           }
         }
       })

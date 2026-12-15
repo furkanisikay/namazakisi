@@ -32,6 +32,9 @@ export const vakit: Sozluk['vakit'] = {
   eylem: { kildim: '礼拝しました', kilindi: '礼拝済み' },
   kerahatVakti: '礼拝が禁じられた時間',
   isaretle: '礼拝済みにする',
+  cemaatleKildim: '集団で礼拝しました',
+  cemaatleKilindi: '集団礼拝済み',
+  tekBasinaKildim: '一人で礼拝しました',
   geriAlEtiketi: '{durum}、タップで取り消し',
   geriAlindi: '取り消しました',
 };

@@ -36,6 +36,11 @@ export const anons = {
       'Camiye gitme zamanı, {vakit} vaktine {süre} dakika var.',
       '{vakit} namazı için camiye yola çık.',
     ],
+    oruc: [
+      'Sahur vakti, imsaka {süre} dakika kaldı. Kalk.',
+      'İmsaka {süre} dakika var. Sahurunu yap, niyetini et.',
+      'Kalk, sahur zamanı.',
+    ],
     yatis: ['Yatmadan önce yatsıyı kıl.', 'Yatsı vakti sürüyor, uyumadan önce namaza dur.', 'Yatsıyı kılmadan uyuma.'],
     takvim: [
       'Takviminizdeki bir etkinlik {vakit} vaktine denk geliyor.',

@@ -48,6 +48,7 @@ export const ayarlar: Sozluk['ayarlar'] = {
     sadeGorunum: { baslik: 'Einfache Ansicht', kelimeler: 'einfach, einfache Ansicht, große Schrift, ältere Menschen, leicht, Vorlesen' },
     vakitBildirimleri: { baslik: 'Bei Beginn der Gebetszeit', kelimeler: 'Adhan, Gebetsruf, Benachrichtigung zur Gebetszeit, Gebetszeit, Zeit hat begonnen' },
     cumaHatirlatmasi: { baslik: 'Freitagsgebet', kelimeler: 'Freitag, Freitagsgebet, Dschumua, Predigt, Chutba' },
+    orucSahur: { baslik: 'Fasten und Suhur', kelimeler: 'Fasten, Suhur, Sahur, zum Suhur wecken, freiwilliges Fasten, Montag Donnerstag, Nachholfasten, Ramadan, Fajr' },
     yatisHatirlatmasi: { baslik: 'Vor dem Schlafen', kelimeler: 'Schlafenszeit, Schlaf, Isha, Tagesrückblick, Nachholgebet' },
     camiyeGitHatirlatmasi: { baslik: 'Zeit für die Moschee', kelimeler: 'Moschee, zur Moschee gehen, Fußweg, Gemeinschaft, vor dem Adhan, in der Moschee beten' },
     takvimCakismaUyarisi: { baslik: 'Wenn sich ein Termin überschneidet', kelimeler: 'Kalender, Besprechung, Termin, Überschneidung, Konflikt, Terminplan' },

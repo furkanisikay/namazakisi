@@ -48,6 +48,7 @@ export const ayarlar: Sozluk['ayarlar'] = {
     sadeGorunum: { baslik: 'Wilgr yol-yole', kelimeler: 'yol-yole, wilgr yol-yole, gʋlsg kãsenga, kʋʋmba, karengo ne koɛɛg' },
     vakitBildirimleri: { baslik: 'Pʋʋsg wakatẽ', kelimeler: 'adaane, pʋʋsg kibare, pʋʋsg wakato, wakatã ta' },
     cumaHatirlatmasi: { baslik: 'Arzũma pʋʋsgo', kelimeler: 'arzũma, jumuʼah, arzũm pʋʋsgo, kʋʋtba' },
+    orucSahur: { baslik: 'No-loeere la Sahuur', kelimeler: 'no-loeere, sahuur, sahur, suhoor, sahuur yikri, naafɩla no-loeere, tẽne lamusa, rolbo, ramadaan, fagir' },
     yatisHatirlatmasi: { baslik: 'Gõeem taoore', kelimeler: 'gõeem, gõe, sãanfo, raarã baasg gesgo, rolbo' },
     camiyeGitHatirlatmasi: { baslik: 'Wakatã ta n kẽng miisrẽ', kelimeler: 'miisri, kẽng miisrẽ, kẽndre, tigingu, adaanã taoore, pʋʋsg miisrẽ' },
     takvimCakismaUyarisi: { baslik: 'Lagm sã n tũud ne pʋʋsgã', kelimeler: 'kalẽndiyẽ, lagmgo, yell, tũud taaba, meeting' },

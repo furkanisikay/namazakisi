@@ -48,6 +48,7 @@ export const ayarlar: Sozluk['ayarlar'] = {
     sadeGorunum: { baslik: 'ទិដ្ឋភាពសាមញ្ញ', kelimeler: 'សាមញ្ញ, ទិដ្ឋភាពសាមញ្ញ, អក្សរធំ, មនុស្សចាស់, ទិដ្ឋភាពងាយស្រួល, អានឮៗ' },
     vakitBildirimleri: { baslik: 'ពេលចូលពេលសឡាត', kelimeler: 'អាហ្សាន, ការជូនដំណឹងសឡាត, ពេលសឡាត, បានចូលពេលហើយ' },
     cumaHatirlatmasi: { baslik: 'សឡាតជុមអាត់', kelimeler: 'ជុមអាត់, សឡាតថ្ងៃសុក្រ, ថ្ងៃសុក្រ, ខុតហ្ពះ' },
+    orucSahur: { baslik: 'ការបួស និងសាហួរ', kelimeler: 'បួស, សាហួរ, ដាស់សាហួរ, បួសបន្ថែម, ចន្ទ ព្រហស្បតិ៍, បួសសង, រ៉ម៉ាហ្ទន, ស៊ូពុស, sahur, suhoor' },
     yatisHatirlatmasi: { baslik: 'មុនគេង', kelimeler: 'ពេលគេង, គេង, អ៊ីស្ហា, ពិនិត្យចុងថ្ងៃ, សឡាតសងវិញ' },
     camiyeGitHatirlatmasi: { baslik: 'ដល់ពេលចេញទៅម៉ាស្ជិត', kelimeler: 'ម៉ាស្ជិត, ទៅម៉ាស្ជិត, ដើរ, ជាក្រុម, មុនអាហ្សាន, សឡាតនៅម៉ាស្ជិត' },
     takvimCakismaUyarisi: { baslik: 'បើការប្រជុំជាន់គ្នា', kelimeler: 'ប្រតិទិន, ការប្រជុំ, ព្រឹត្តិការណ៍, ជាន់គ្នា, ជម្លោះ, កាលវិភាគ' },

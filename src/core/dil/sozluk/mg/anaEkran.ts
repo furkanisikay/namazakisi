@@ -25,6 +25,8 @@ export const anaEkran: Sozluk['anaEkran'] = {
     kalanSure: 'Fotoana sisa',
     puan: cogul({ one: '+{n} isa', other: '+{n} isa' }),
     seriniziKoruyun: 'Arovy ny tohinao',
+    cemaatIpucu: 'Tsindrio ela: miaraka amin’ny jamaa {puan}',
+    camideIpucu: 'Ao amin’ny moske ianao. Raha nivavaka niaraka tamin’ny jamaa, tsindrio ela',
     girmesineKalan: "Mandra-pahatongan'ity soalat ity",
     cikmasinaKalan: "Mandra-pifaranan'ity soalat ity",
     gpsAktif: 'Mandeha ny GPS',
