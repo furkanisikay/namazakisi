@@ -44,4 +44,16 @@ class ModKaynagiTest {
         assertEquals(setOf("cami", "eski"), ModKaynagi.suresiGecenler(t0, kaynaklar))
         assertEquals(emptySet<String>(), ModKaynagi.suresiGecenler(t0, mapOf("plan" to t0 + dk)))
     }
+
+    @Test
+    fun acilistaKaynakYoksaKuralKapatilir() {
+        // Sistem elle kapatmayı unutur, son "açık" durumu hatırlar → kaynak yoksa kapat.
+        assertTrue(ModKaynagi.acilistaKapatilmali(0, kuralVar = true, sdk = 34))
+        assertTrue(ModKaynagi.acilistaKapatilmali(0, kuralVar = true, sdk = 29))
+        // Plan/cami penceresi sürüyorsa dokunma.
+        assertFalse(ModKaynagi.acilistaKapatilmali(1, kuralVar = true, sdk = 35))
+        // Kural yoksa ya da eski filtre yolunda (kullanıcının kendi Rahatsız Etmeyin'i) dokunma.
+        assertFalse(ModKaynagi.acilistaKapatilmali(0, kuralVar = false, sdk = 35))
+        assertFalse(ModKaynagi.acilistaKapatilmali(0, kuralVar = true, sdk = 28))
+    }
 }
