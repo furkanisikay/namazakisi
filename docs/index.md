@@ -13,7 +13,7 @@ Gizlilik odaklı, tamamen çevrimdışı ibadet asistanı.
   <a href="https://apps.apple.com/tr/app/id6813061360"><img alt="App Store'dan indirin" height="40" src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/tr-tr"></a>
 </p>
 
-Kaynak koddaki sürüm: **0.77.2** · Mağazada: Google Play: **0.73.0** · App Store: **0.73.0**
+Kaynak koddaki sürüm: **0.78.0** · Mağazada: Google Play: **0.73.0** · App Store: **0.73.0**
 <!-- OTOMATIK:BITIR magaza -->
 
 ## Ekran görüntüleri
@@ -110,7 +110,7 @@ Kaynak koddaki sürüm: **0.77.2** · Mağazada: Google Play: **0.73.0** · App 
 - **Hatırlatmalarda gerçek alarm** — İstediğiniz hatırlatma adımında "Gerçek alarm"ı açın: o adımda telefonunuzun alarmı çalar, sessiz moddayken de duyulur. <sub>Android · iOS · 0.34.0</sub>
 - **Kaza Defteri her hareketi hatırlıyor** — Eklediğiniz, kıldığınız ve bildirimden gelen her kaza ayrı bir satır olarak saklanır; yeniden hesapladığınızda emeğiniz kaybolmaz. İsterseniz kılınmayan farzlar namaz günü bitince kendiliğinden eklenir. <sub>Android · iOS · 0.33.0</sub>
 - **Namaz Akışı Apple Watch'ta** — İçinde bulunulan vakti ve çıkışına kalan süreyi bileğinizden görebilir, namazınızı saatten "Kıldım" diyerek işaretleyebilirsiniz. <sub>iOS · 0.31.0</sub>
-- **iPhone'da kilit ekranı ve Dinamik Ada** — Vakti ve çıkışına kalan süreyi kilit ekranına, StandBy'a ve ana ekrana widget olarak ekleyebilirsiniz; vakit çıkarken geri sayım Dinamik Ada'da görünür. <sub>iOS · 0.31.0</sub>
+- **iPhone'da kilit ekranı ve Dinamik Ada** — Vakti ve çıkışına kalan süreyi kilit ekranına, StandBy'a ve ana ekrana widget olarak ekleyebilirsiniz; vakit çıkarken, iftar ve sahura doğru, seriniz bozulmadan önce geri sayım Dinamik Ada'da görünür. <sub>iOS · 0.76.0</sub>
 - **Yolculukta bilgi kartı** — İkamet yerinizden yaklaşık 90 km uzaklaştığınızda ana ekranda, Diyanet'in yolculuk (seferîlik) fetvalarını mezhebinize göre özetleyen kısa bir bilgi kartı görürsünüz. <sub>Android · iOS · 0.31.0</sub>
 - **Sade görünüm** — Ana ekranda yalnız şu anki vakit, kalan süre ve büyük bir "Kıldım" düğmesi: büyüklerimiz için tek bakışta anlaşılan, dokununca sesli okunan bir ekran. <sub>Android · iOS · 0.31.0</sub>
 - **Otomasyonlarla kullanın** — Vakit girince telefonunuz sessize alınsın, camiye girince bir şey kapansın: Samsung Rutinler, Tasker ve MacroDroid ile Namaz Akışı'nı birlikte kullanabilirsiniz. <sub>Android · 0.31.0</sub>
@@ -124,7 +124,7 @@ Kaynak koddaki sürüm: **0.77.2** · Mağazada: Google Play: **0.73.0** · App 
 - **iPad'de geniş düzen** — Namaz Akışı iPad'de ekranın tamamını kullanır: solda vakit kartı ve geri sayım, sağda günlük akış. <sub>iOS · 0.57.0</sub>
 - **Katlanabilir ve tablet ekranlara uygun düzen** — Tabletlerde ve katlanabilir telefonların iç ekranında ana ekran iki sütunda açılır; yarı açık katlanabilir telefonda üst yarıda büyük bir geri sayım görürsünüz. <sub>Android · 0.31.0</sub>
 - **Widget ve tek dokunuşla "Kıldım"** — Ana ekran widget'ından, hızlı ayarlar kutusundan ya da uygulama kısayolundan, uygulamayı açmadan vakti görüp "Kıldım" diyebilirsiniz. <sub>Android · 0.31.0</sub>
-- **Konumunuz değişince haber veriyoruz** — Başka bir ilçeye ya da şehre geçtiğinizde uygulama vakitleri kendiliğinden günceller ve bunu sessiz bir bildirimle size söyler. <sub>Android · 0.30.0</sub>
+- **Konumunuz değişince haber veriyoruz** — Başka bir ilçeye ya da şehre geçtiğinizde uygulama vakitleri kendiliğinden günceller ve bunu sessiz bir bildirimle size söyler. <sub>Android · iOS · 0.30.0</sub>
 - **Vakit saatleri ana ekranda** — Günlük Akış her vaktin giriş saatini gösterir ve kıldığınız namazları yeşil bir zincirle birbirine bağlar. <sub>Android · iOS · 0.29.0</sub>
 - **Serinizi kurtaracak geri sayım** — Gün bitmeden namazlarınız eksikse, kalan süreyi bildirim gölgeliğinde büyük bir geri sayımla görürsünüz. <sub>Android · 0.25.0</sub>
 - **Konumunuzu tek dokunuşla yenileyin** — Otomatik konum kullanıyorsanız ana ekrandaki konum rozetine dokunarak vakitleri anında güncel konumunuza göre hesaplatabilirsiniz. <sub>Android · iOS · 0.25.0</sub>
