@@ -34,8 +34,8 @@ import expo.modules.countdownnotification.cekirdek.rakamlariYerellestir
  * `android.requestPromotedOngoing` ekstrası · manifestte
  * `POST_PROMOTED_NOTIFICATIONS` (normal izin, kurulumda verilir).
  *
- * TAZELEME: kısa metin ve ilerleme çubuğu sistemin çizdiği şeyler değildir —
- * kısa metin ("12 dk") ve ilerleme bildirim gönderildiği anki değerle donar.
+ * TAZELEME: kısa metin sistemin çizdiği bir şey değildir — "12 dk" bildirim
+ * gönderildiği anki değerle donar.
  * Bu yüzden durum SharedPreferences'ta saklanır ve kısa metnin değişeceği her
  * dakika UYANDIRMAYAN (`RTC`) bir alarm bildirimi yeniden kurar: ekran kapalıyken
  * alarm bekler (çip zaten görünmez), cihaz uyanınca hemen teslim edilir — widget
@@ -72,16 +72,6 @@ object CanliGuncelleme {
     const val SAYAC_KILDIM_EYLEMI = "com.furkanisikay.namazakisi.SAYAC_KILDIM"
     const val EK_TARIH = "tarih"
     const val EK_VAKIT = "vakit"
-
-    /** İlerleme çubuğu bölüm renkleri: tema → (normal, vurgulu). Renklendirme (colorized) DEĞİL. */
-    private val TEMA_RENKLERI: Map<String, Pair<Int, Int>> = mapOf(
-        "vakit" to Pair(0xFF8E7C78.toInt(), 0xFFE53935.toInt()),
-        "iftar" to Pair(0xFF1E88E5.toInt(), 0xFFFFB300.toInt()),
-        "sahur" to Pair(0xFF7E57C2.toInt(), 0xFFFFB300.toInt()),
-        "seri" to Pair(0xFF8E7C78.toInt(), 0xFFFF7043.toInt()),
-        "cuma" to Pair(0xFF2E7D32.toInt(), 0xFFFFB300.toInt()),
-        "nafile" to Pair(0xFF5C6BC0.toInt(), 0xFFFFB300.toInt()),
-    )
 
     fun destekleniyorMu(context: Context): Boolean {
         if (Build.VERSION.SDK_INT < API_36) return false
@@ -336,18 +326,9 @@ object CanliGuncelleme {
 
         if (d.hedefteKaybol) builder.setTimeoutAfter(d.hedefMs - simdi)
 
-        if (d.bolumler.isNotEmpty()) {
-            val (normal, vurgu) = TEMA_RENKLERI[d.tema] ?: TEMA_RENKLERI.getValue("vakit")
-            val stil = Notification.ProgressStyle()
-                .setStyledByProgress(true)
-                .setProgressSegments(
-                    d.bolumler.map {
-                        Notification.ProgressStyle.Segment(it.uzunlukDk).setColor(if (it.vurgulu) vurgu else normal)
-                    }
-                )
-                .setProgress(CanliGuncellemeKurallari.ilerleme(simdi, d.baslangicMs, d.bolumler))
-            builder.setStyle(stil)
-        }
+        // İlerleme çubuğu (ProgressStyle) YOK: sahip kararı 2026-12-16, "anlam ifade etmiyor,
+        // yükleme çubuğu gibi". Uzun gövde (seri hadisi) kesilmesin diye BigText.
+        builder.setStyle(Notification.BigTextStyle().bigText(rakamlariYerellestir(d.metin, sifir)))
 
         if (d.kildimTarih != null && d.kildimVakit != null) {
             builder.addAction(
