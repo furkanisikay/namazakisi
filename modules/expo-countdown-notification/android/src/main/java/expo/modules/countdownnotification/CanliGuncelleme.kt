@@ -34,7 +34,7 @@ import expo.modules.countdownnotification.cekirdek.rakamlariYerellestir
  * `android.requestPromotedOngoing` ekstrası · manifestte
  * `POST_PROMOTED_NOTIFICATIONS` (normal izin, kurulumda verilir).
  *
- * TAZELEME: chronometer ve ilerleme çubuğu sistemin çizdiği şeyler değildir —
+ * TAZELEME: kısa metin ve ilerleme çubuğu sistemin çizdiği şeyler değildir —
  * kısa metin ("12 dk") ve ilerleme bildirim gönderildiği anki değerle donar.
  * Bu yüzden durum SharedPreferences'ta saklanır ve kısa metnin değişeceği her
  * dakika UYANDIRMAYAN (`RTC`) bir alarm bildirimi yeniden kurar: ekran kapalıyken
@@ -308,8 +308,9 @@ object CanliGuncelleme {
         // Native'in kendi metinleri (çip, eylemler) arayüz dilinde; başlık/gövde JS'ten gelir.
         val m = context.dildeBaglam()
         // Görünen metin seçilen rakamla (Arapçada "arab" → ٠-٩); saklı durum ve kimlik Batı
-        // rakamıyla kalır. Chronometer'ı SystemUI cihaz yerel ayarıyla çizer (zorlanamaz).
+        // rakamıyla kalır.
         val sifir = ArayuzDili.rakamSifiri(context)
+        val kisa = rakamlariYerellestir(CanliGuncellemeKurallari.kisaMetin(d.hedefMs - simdi, ArayuzDili.oku(context)), sifir)
         val builder = Notification.Builder(context, kanal)
             .setSmallIcon(CountdownNotificationHelper.smallIconRes(context, d.kucukIkon))
             .setContentTitle(rakamlariYerellestir(CanliGuncellemeKurallari.kartBasligi(d.baslik), sifir))
@@ -317,13 +318,13 @@ object CanliGuncelleme {
             .setOngoing(true)
             .setOnlyAlertOnce(true)
             .setColorized(false)
-            // Chronometer geri sayımı: canlı saniyeyi SİSTEM çizer.
-            .setWhen(d.hedefMs)
-            .setShowWhen(true)
-            .setUsesChronometer(true)
-            .setChronometerCountDown(true)
+            // Chronometer YOK: Samsung onu başlık satırında "18:10" (dk:sn) diye, öteki
+            // bildirimlerin saatiyle aynı yerde çiziyor; saat sanılıyor (saha, 2026-12-16).
+            // Kalan süre başlık satırında kısa metinle ("19 dk"), dakikalık tazelemeyle.
+            .setShowWhen(false)
+            .setSubText(kisa)
             // Durum çubuğu çipi + Now Bar kısa metni ("12 dk").
-            .setShortCriticalText(rakamlariYerellestir(CanliGuncellemeKurallari.kisaMetin(d.hedefMs - simdi, ArayuzDili.oku(context)), sifir))
+            .setShortCriticalText(kisa)
             .setContentIntent(CountdownNotificationHelper.launchPendingIntent(context))
             .setDeleteIntent(CountdownNotificationHelper.stopPendingIntent(context, d.id))
             .setCategory(Notification.CATEGORY_ALARM)
