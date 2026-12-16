@@ -63,8 +63,6 @@ object CanliGuncelleme {
      * (androidx `NotificationCompat.EXTRA_REQUEST_PROMOTED_ONGOING` ile aynı dize).
      */
     private const val EKSTRA_ONE_CIKAR = "android.requestPromotedOngoing"
-    private const val SAMSUNG_OTOMASYON = "android.ongoingActivityNoti.automation"
-    private const val SAMSUNG_OTOMASYON_PAKETI = "android.ongoingActivityNoti.automationPackage"
 
     /**
      * "Kıldım" yönlendirmesi: uygulamanın `kildim/SayacKildimAlici`'si bu eylemi
@@ -314,7 +312,7 @@ object CanliGuncelleme {
         val sifir = ArayuzDili.rakamSifiri(context)
         val builder = Notification.Builder(context, kanal)
             .setSmallIcon(CountdownNotificationHelper.smallIconRes(context, d.kucukIkon))
-            .setContentTitle(rakamlariYerellestir(d.baslik, sifir))
+            .setContentTitle(rakamlariYerellestir(CanliGuncellemeKurallari.kartBasligi(d.baslik), sifir))
             .setContentText(rakamlariYerellestir(d.metin, sifir))
             .setOngoing(true)
             .setOnlyAlertOnce(true)
@@ -331,17 +329,9 @@ object CanliGuncelleme {
             .setCategory(Notification.CATEGORY_ALARM)
             // Saat kendi yüzeyini çiziyor (#281): telefondaki sayaç köprülenmesin.
             .setLocalOnly(true)
-            .addExtras(
-                Bundle().apply {
-                    putBoolean(EKSTRA_ONE_CIKAR, true)
-                    // One UI 8.5+ düz Android öne çıkarmasını Now Bar'a almıyor; Samsung'un
-                    // belgelenmemiş "otomasyon" işareti gerekiyor (8.0'da hiçbir şey açmıyor).
-                    if (PilAyarlari.samsungMu()) {
-                        putBoolean(SAMSUNG_OTOMASYON, true)
-                        putString(SAMSUNG_OTOMASYON_PAKETI, context.packageName)
-                    }
-                }
-            )
+            // Samsung'un "ongoingActivityNoti.automation" işareti EKLENMEZ: One UI 9 kartı
+            // "Gemini Intelligence" adı ve simgesiyle çiziyor (saha, 2026-12-16).
+            .addExtras(Bundle().apply { putBoolean(EKSTRA_ONE_CIKAR, true) })
 
         if (d.hedefteKaybol) builder.setTimeoutAfter(d.hedefMs - simdi)
 

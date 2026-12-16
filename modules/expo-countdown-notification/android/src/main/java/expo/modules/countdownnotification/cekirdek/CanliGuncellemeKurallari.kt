@@ -201,6 +201,14 @@ object CanliGuncellemeKurallari {
     )
 
     /**
+     * Öne çıkarılmış kartın başlığı: klasik sayacın baştaki süs simgesi (⏱️ 🌙 🔥) atılır;
+     * Now Bar ve çip kartı uygulama simgesini zaten yanında gösterir.
+     */
+    fun kartBasligi(baslik: String): String = baslik.replace(BAS_SIMGE, "")
+
+    private val BAS_SIMGE = Regex("^[\\p{So}\\p{Sk}\\uFE0F\\u200D\\s]+")
+
+    /**
      * Durum çubuğu çipi metni (`setShortCriticalText`): "12 dk", "1 sa", "1 sa 5 dk"
      * (İngilizce: "12 min", "1 h", "1 h 5 min"). Çip dardır; saniye YOK (canlı saniye
      * sayımını chronometer zaten çizer). [dil] arayüz dilidir (`ArayuzDili`), varsayılan

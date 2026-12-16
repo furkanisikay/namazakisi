@@ -160,4 +160,13 @@ class CanliGuncellemeKurallariTest {
         assertNull(k.durumuJsondanOku("bozuk"))
         assertNull(k.durumuJsondanOku(null))
     }
+
+    @Test
+    fun `kart basligi bastaki sus simgesini atar`() {
+        assertEquals("İkindi Namazı", k.kartBasligi("⏱️ İkindi Namazı"))
+        assertEquals("İftar Sayacı", k.kartBasligi("🌙 İftar Sayacı"))
+        assertEquals("Serin Tehlikede", k.kartBasligi("🔥 Serin Tehlikede"))
+        assertEquals("نوێژی عەسر", k.kartBasligi("⏱️ نوێژی عەسر"))
+        assertEquals("İkindi Namazı", k.kartBasligi("İkindi Namazı"))
+    }
 }
