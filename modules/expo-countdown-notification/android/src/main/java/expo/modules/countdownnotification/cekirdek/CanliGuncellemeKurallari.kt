@@ -15,6 +15,9 @@ object CanliGuncellemeKurallari {
 
     const val DAKIKA_MS = 60_000L
 
+    /** Kartta saniyeli geri sayımın açıldığı kalan süre (5 dk). */
+    const val SANIYELI_ESIK_MS = 5 * DAKIKA_MS
+
     /**
      * Öne çıkarılabilecek sayaç temaları (native kapı). POLİTİKA KAPISI JS'TEDİR:
      * seri, cuma ve nafile yalnız kullanıcı Now Bar ayarında o öğeyi AÇTIYSA

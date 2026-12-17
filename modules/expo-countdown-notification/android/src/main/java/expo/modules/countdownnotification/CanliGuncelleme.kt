@@ -338,6 +338,11 @@ object CanliGuncelleme {
         if (d.hedefteKaybol) builder.setTimeoutAfter(d.hedefMs - simdi)
         // Kartta kalan süre zaten büyük başlıkta: üst satıra ikinci kez yazılmaz (C tasarımı).
         if (d.kart == null) builder.setSubText(kisa)
+        // Son dakikalarda üst satırda saniyeli geri sayım (sahip kararı 2026-12-17). Daha erken
+        // açılmaz: Samsung onu saatin yerinde "18:10" diye çiziyor, saat sanılıyordu.
+        if (d.kart != null && d.hedefMs - simdi <= CanliGuncellemeKurallari.SANIYELI_ESIK_MS) {
+            builder.setShowWhen(true).setWhen(d.hedefMs).setUsesChronometer(true).setChronometerCountDown(true)
+        }
 
         // İlerleme çubuğu (ProgressStyle) YOK: sahip kararı 2026-12-16, "anlam ifade etmiyor,
         // yükleme çubuğu gibi". Uzun gövde (seri hadisi) kesilmesin diye BigText.
