@@ -7,7 +7,8 @@
     <string name="countdown_kanal_genel_aciklama">Канал барои огоҳиномаҳои ҳисоби баръакс</string>
 
     <string name="countdown_eylem_kildim">Хондам</string>
-    <string name="countdown_eylem_durdur">Қатъ кардан</string>
+    <string name="countdown_eylem_durdur">Пинҳон кардан</string>
+    <string name="countdown_eylem_kible">Қибла</string>
 
     <string name="countdown_yedek_vakit">Шитоб кун, вақти намоз ба охир мерасад.</string>
     <string name="countdown_yedek_iftar">Вақт танг мешавад.</string>

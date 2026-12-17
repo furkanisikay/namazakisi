@@ -6,7 +6,8 @@
     <string name="countdown_kanal_genel_aciklama">Kanał powiadomień z odliczaniem</string>
 
     <string name="countdown_eylem_kildim">Odprawiono</string>
-    <string name="countdown_eylem_durdur">Zatrzymaj</string>
+    <string name="countdown_eylem_durdur">Ukryj</string>
+    <string name="countdown_eylem_kible">Kibla</string>
 
     <string name="countdown_yedek_vakit">Pospiesz się, czas modlitwy zaraz się skończy.</string>
     <string name="countdown_yedek_iftar">Czas się kończy.</string>

@@ -6,7 +6,8 @@
     <string name="countdown_kanal_genel_aciklama">ឆានែលសម្រាប់ការជូនដំណឹងរាប់ថយក្រោយ</string>
 
     <string name="countdown_eylem_kildim">បានសឡាតហើយ</string>
-    <string name="countdown_eylem_durdur">បញ្ឈប់</string>
+    <string name="countdown_eylem_durdur">លាក់</string>
+    <string name="countdown_eylem_kible">គិបឡាត់</string>
 
     <string name="countdown_yedek_vakit">ប្រញាប់ឡើង ពេលសឡាតជិតផុតហើយ។</string>
     <string name="countdown_yedek_iftar">ពេលវេលាជិតអស់ហើយ។</string>

@@ -17,7 +17,12 @@
           "vurgulu": false
         }
       ],
-      "hedefteKaybol": false
+      "hedefteKaybol": false,
+      "kart": {
+        "baslik": "{kalan} kaldı",
+        "metin": "Akşam vakti 18:20'de giriyor",
+        "simge": "iftar"
+      }
     }
   },
   {
@@ -37,7 +42,12 @@
         "tarih": "2026-10-16",
         "vakit": "ikindi"
       },
-      "hedefteKaybol": false
+      "hedefteKaybol": false,
+      "kart": {
+        "baslik": "{kalan} kaldı",
+        "metin": "İkindi vakti 18:20'de çıkıyor",
+        "simge": "ikindi"
+      }
     }
   },
   {
@@ -58,7 +68,12 @@
           "vurgulu": false
         }
       ],
-      "hedefteKaybol": false
+      "hedefteKaybol": false,
+      "kart": {
+        "baslik": "{kalan} kaldı",
+        "metin": "Akşam vakti 18:20'de giriyor",
+        "simge": "iftar"
+      }
     }
   },
   {

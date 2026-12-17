@@ -7,7 +7,8 @@
     <string name="countdown_kanal_genel_aciklama">Saluran untuk pemberitahuan kiraan detik</string>
 
     <string name="countdown_eylem_kildim">Sudah solat</string>
-    <string name="countdown_eylem_durdur">Hentikan</string>
+    <string name="countdown_eylem_durdur">Sembunyikan</string>
+    <string name="countdown_eylem_kible">Kiblat</string>
 
     <string name="countdown_yedek_vakit">Segera, waktu solat hampir tamat.</string>
     <string name="countdown_yedek_iftar">Masa semakin suntuk.</string>

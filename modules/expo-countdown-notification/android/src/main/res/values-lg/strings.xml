@@ -6,7 +6,8 @@
     <string name="countdown_kanal_genel_aciklama">Omukutu gw’obubaka bw’okubala ekiseera</string>
 
     <string name="countdown_eylem_kildim">Nsaaze</string>
-    <string name="countdown_eylem_durdur">Yimiriza</string>
+    <string name="countdown_eylem_durdur">Kweka</string>
+    <string name="countdown_eylem_kible">Kibula</string>
 
     <string name="countdown_yedek_vakit">Yanguwa, ekiseera ky’esswala kinaatera okuggwaako.</string>
     <string name="countdown_yedek_iftar">Ekiseera kiggwaawo.</string>

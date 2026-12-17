@@ -366,6 +366,7 @@ describe('VakitSayacBildirimServisi', () => {
         { uzunlukDk: 30, vurgulu: true },
       ],
       kildim: { tarih: '2026-02-19', vakit: 'ogle' },
+      kart: expect.objectContaining({ baslik: '{kalan} kaldı', simge: 'ogle' }),
     });
 
     // Hemen baslayan sayac icin trigger (placeholder) DEGIL countdown kullanilmali

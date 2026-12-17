@@ -6,7 +6,8 @@
     <string name="countdown_kanal_genel_aciklama">কাউণ্টডাউন জাননীৰ চেনেল</string>
 
     <string name="countdown_eylem_kildim">নামাজ পঢ়িছোঁ</string>
-    <string name="countdown_eylem_durdur">বন্ধ কৰক</string>
+    <string name="countdown_eylem_durdur">লুকুৱাওক</string>
+    <string name="countdown_eylem_kible">কিবলা</string>
 
     <string name="countdown_yedek_vakit">সোনকালে কৰক, নামাজৰ সময় শেষ হ’বলৈ ওলাইছে।</string>
     <string name="countdown_yedek_iftar">সময় কমি আহিছে।</string>

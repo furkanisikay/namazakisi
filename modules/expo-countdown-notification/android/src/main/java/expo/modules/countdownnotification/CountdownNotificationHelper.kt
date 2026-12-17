@@ -122,6 +122,7 @@ object CountdownNotificationHelper {
                 bolumler = canli.bolumler,
                 kildimTarih = canli.kildimTarih,
                 kildimVakit = canli.kildimVakit,
+                kart = canli.kart,
             )
             if (CanliGuncelleme.goster(context, durum)) return
             // Gösterilemediyse (beklenmeyen hata) eski yola düş: kullanıcı sayaçsız kalmasın.

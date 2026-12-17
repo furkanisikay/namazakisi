@@ -6,7 +6,8 @@
     <string name="countdown_kanal_genel_aciklama">Канал за обавештења са одбројавањем</string>
 
     <string name="countdown_eylem_kildim">Клањано</string>
-    <string name="countdown_eylem_durdur">Зауставите</string>
+    <string name="countdown_eylem_durdur">Сакриј</string>
+    <string name="countdown_eylem_kible">Кибла</string>
 
     <string name="countdown_yedek_vakit">Пожурите, време намаза ускоро истиче.</string>
     <string name="countdown_yedek_iftar">Време истиче.</string>

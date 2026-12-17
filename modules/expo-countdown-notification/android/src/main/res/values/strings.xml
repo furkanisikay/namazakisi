@@ -16,7 +16,8 @@
 
     <!-- Bildirim eylemleri -->
     <string name="countdown_eylem_kildim">Kıldım</string>
-    <string name="countdown_eylem_durdur">Durdur</string>
+    <string name="countdown_eylem_durdur">Gizle</string>
+    <string name="countdown_eylem_kible">Kıble</string>
 
     <!-- JS gövde vermediğinde temaya göre yedek gövde (ibadete çağrı: "sen" + emir) -->
     <string name="countdown_yedek_vakit">Acele et, vaktin çıkmasına az kaldı!</string>

@@ -7,7 +7,8 @@
     <string name="countdown_kanal_genel_aciklama">Geri sayım bildirişləri üçün kanal</string>
 
     <string name="countdown_eylem_kildim">Qıldım</string>
-    <string name="countdown_eylem_durdur">Dayandır</string>
+    <string name="countdown_eylem_durdur">Gizlət</string>
+    <string name="countdown_eylem_kible">Qiblə</string>
 
     <string name="countdown_yedek_vakit">Tələs, vaxtın çıxmasına az qalıb.</string>
     <string name="countdown_yedek_iftar">Vaxt daralır.</string>

@@ -13,6 +13,13 @@ export const sayac: Sozluk['sayac'] = {
     cumaGovde: 'Iki Dhuhr laiko (pamokslo)',
     nafileGovde: 'Iki {ad} laiko pabaigos',
   },
+  kart: {
+    kalan: 'Liko {kalan}',
+    cikis: '{ad} baigiasi {saat}',
+    giris: '{ad} prasideda {saat}',
+    sahur: 'Suhuras baigiasi {saat}',
+    seri: 'Serijos diena baigiasi {saat}',
+  },
   iftar: {
     kanal: 'Iftaro skaitiklis',
     kanalAciklama: 'Atgalinės atskaitos iki iftaro pranešimas',

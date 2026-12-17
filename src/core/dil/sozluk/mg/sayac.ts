@@ -13,6 +13,13 @@ export const sayac: Sozluk['sayac'] = {
     cumaGovde: "Fotoana sisa mankany amin'ny Zohr (ny khotba)",
     nafileGovde: "Fotoana sisa mandra-pifaranan'ny {ad}",
   },
+  kart: {
+    kalan: 'Sisa {kalan}',
+    cikis: "Mifarana amin'ny {saat} ny {ad}",
+    giris: "Manomboka amin'ny {saat} ny {ad}",
+    sahur: "Mifarana amin'ny {saat} ny Sohor",
+    seri: "Mifarana amin'ny {saat} ny andron'ny tohy",
+  },
   iftar: {
     kanal: "Fanisana mihemotra ho an'ny iftar",
     kanalAciklama: "Fampandrenesana fanisana mihemotra mankany amin'ny fotoanan'ny iftar",

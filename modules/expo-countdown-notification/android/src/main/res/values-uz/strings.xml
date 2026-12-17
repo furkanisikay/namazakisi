@@ -7,7 +7,8 @@
     <string name="countdown_kanal_genel_aciklama">Teskari sanoq bildirishnomalari uchun kanal</string>
 
     <string name="countdown_eylem_kildim">Oʻqidim</string>
-    <string name="countdown_eylem_durdur">Toʻxtatish</string>
+    <string name="countdown_eylem_durdur">Yashirish</string>
+    <string name="countdown_eylem_kible">Qibla</string>
 
     <string name="countdown_yedek_vakit">Shoshiling, namoz vaqti tugayapti.</string>
     <string name="countdown_yedek_iftar">Vaqt oz qoldi.</string>

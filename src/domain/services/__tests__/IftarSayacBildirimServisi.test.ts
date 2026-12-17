@@ -161,6 +161,7 @@ describe('IftarSayacBildirimServisi', () => {
         { uzunlukDk: 180, vurgulu: false },
         { uzunlukDk: 180, vurgulu: true },
       ],
+      kart: expect.objectContaining({ baslik: '{kalan} kaldı', simge: 'iftar' }),
     });
 
     // vakitGirdi ve temizleme trigger'lari Notifee ile planlanmali

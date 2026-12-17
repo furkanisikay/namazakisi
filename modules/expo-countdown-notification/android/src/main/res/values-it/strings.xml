@@ -6,7 +6,8 @@
     <string name="countdown_kanal_genel_aciklama">Canale delle notifiche di conto alla rovescia</string>
 
     <string name="countdown_eylem_kildim">Ho pregato</string>
-    <string name="countdown_eylem_durdur">Fermare</string>
+    <string name="countdown_eylem_durdur">Nascondi</string>
+    <string name="countdown_eylem_kible">Qibla</string>
 
     <string name="countdown_yedek_vakit">Si affretti, l’orario di preghiera sta per finire.</string>
     <string name="countdown_yedek_iftar">Il tempo sta per scadere.</string>

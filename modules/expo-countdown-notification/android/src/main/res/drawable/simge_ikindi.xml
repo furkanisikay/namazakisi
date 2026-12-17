@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Canlı sayaç kartının sağındaki büyük simge: ikindi, alçalan güneş. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="64dp" android:height="64dp"
+    android:viewportWidth="88" android:viewportHeight="88">
+    <group>
+        <clip-path android:pathData="M22,0H66A22,22 0 0,1 88,22V66A22,22 0 0,1 66,88H22A22,22 0 0,1 0,66V22A22,22 0 0,1 22,0Z"/>
+        <path android:fillColor="#F57C00" android:pathData="M0,0h88v88h-88z" />
+        <path android:fillColor="#E65100" android:pathData="M0,40h88v48h-88z" />
+        <path android:fillColor="#FFE0A3" android:pathData="M22,54a22,22 0 1,0 44,0a22,22 0 1,0 -44,0Z" />
+        <path android:fillColor="#BF360C" android:pathData="M0,56h88v32h-88z" />
+        <path android:strokeColor="#FFCC80" android:strokeWidth="4" android:strokeLineCap="round" android:pathData="M10,64h68M22,72h44"/>
+    </group>
+</vector>

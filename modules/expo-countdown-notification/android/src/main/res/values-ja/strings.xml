@@ -6,7 +6,8 @@
     <string name="countdown_kanal_genel_aciklama">カウントダウンの通知用チャンネル</string>
 
     <string name="countdown_eylem_kildim">礼拝しました</string>
-    <string name="countdown_eylem_durdur">停止</string>
+    <string name="countdown_eylem_durdur">非表示</string>
+    <string name="countdown_eylem_kible">キブラ</string>
 
     <string name="countdown_yedek_vakit">急いでください。礼拝時間がまもなく終わります。</string>
     <string name="countdown_yedek_iftar">時間が迫っています。</string>

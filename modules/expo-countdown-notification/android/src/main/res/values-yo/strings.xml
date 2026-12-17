@@ -6,7 +6,8 @@
     <string name="countdown_kanal_genel_aciklama">Ọ̀nà fún ìfitónilétí ìkàsẹ̀yìn</string>
 
     <string name="countdown_eylem_kildim">Mo ti kírun</string>
-    <string name="countdown_eylem_durdur">Dá a dúró</string>
+    <string name="countdown_eylem_durdur">Fi pamọ́</string>
+    <string name="countdown_eylem_kible">Ƙiblah</string>
 
     <string name="countdown_yedek_vakit">Ẹ yára, àkókò ìrun ti fẹ́rẹ̀ẹ́ parí.</string>
     <string name="countdown_yedek_iftar">Àkókò ń tán.</string>

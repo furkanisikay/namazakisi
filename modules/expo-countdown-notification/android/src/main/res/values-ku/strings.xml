@@ -6,7 +6,8 @@
     <string name="countdown_kanal_genel_aciklama">Kanala agahdariyên jimartinê</string>
 
     <string name="countdown_eylem_kildim">Min nimêj kir</string>
-    <string name="countdown_eylem_durdur">Rawestînin</string>
+    <string name="countdown_eylem_durdur">Veşêre</string>
+    <string name="countdown_eylem_kible">Qible</string>
 
     <string name="countdown_yedek_vakit">Bilezîne, dema nimêjê li ber qedandinê ye.</string>
     <string name="countdown_yedek_iftar">Dem kêm dibe.</string>

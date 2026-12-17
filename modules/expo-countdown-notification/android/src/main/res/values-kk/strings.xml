@@ -7,7 +7,8 @@
     <string name="countdown_kanal_genel_aciklama">Кері санақ хабарландыруларының арнасы</string>
 
     <string name="countdown_eylem_kildim">Оқыдым</string>
-    <string name="countdown_eylem_durdur">Тоқтату</string>
+    <string name="countdown_eylem_durdur">Жасыру</string>
+    <string name="countdown_eylem_kible">Құбыла</string>
 
     <string name="countdown_yedek_vakit">Асығыңыз, намаз уақыты шығуға жақын.</string>
     <string name="countdown_yedek_iftar">Уақыт таусылып барады.</string>

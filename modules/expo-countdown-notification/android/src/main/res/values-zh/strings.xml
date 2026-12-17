@@ -6,7 +6,8 @@
     <string name="countdown_kanal_genel_aciklama">倒计时通知的渠道</string>
 
     <string name="countdown_eylem_kildim">我礼了</string>
-    <string name="countdown_eylem_durdur">停止</string>
+    <string name="countdown_eylem_durdur">隐藏</string>
+    <string name="countdown_eylem_kible">朝向</string>
 
     <string name="countdown_yedek_vakit">抓紧，礼拜时间即将结束。</string>
     <string name="countdown_yedek_iftar">时间快到了。</string>

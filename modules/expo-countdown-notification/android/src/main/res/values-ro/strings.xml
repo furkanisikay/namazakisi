@@ -6,7 +6,8 @@
     <string name="countdown_kanal_genel_aciklama">Canal pentru notificările cu numărătoare inversă</string>
 
     <string name="countdown_eylem_kildim">M-am rugat</string>
-    <string name="countdown_eylem_durdur">Opriți</string>
+    <string name="countdown_eylem_durdur">Ascundeți</string>
+    <string name="countdown_eylem_kible">Qibla</string>
 
     <string name="countdown_yedek_vakit">Grăbiți-vă, timpul rugăciunii este pe sfârșite.</string>
     <string name="countdown_yedek_iftar">Timpul se scurge.</string>

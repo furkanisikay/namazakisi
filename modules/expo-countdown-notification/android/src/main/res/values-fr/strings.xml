@@ -7,7 +7,8 @@
     <string name="countdown_kanal_genel_aciklama">Canal des notifications de compte à rebours</string>
 
     <string name="countdown_eylem_kildim">J’ai prié</string>
-    <string name="countdown_eylem_durdur">Arrêter</string>
+    <string name="countdown_eylem_durdur">Masquer</string>
+    <string name="countdown_eylem_kible">Qibla</string>
 
     <string name="countdown_yedek_vakit">Dépêchez-vous, l’heure de prière va bientôt se terminer.</string>
     <string name="countdown_yedek_iftar">L’iftar approche.</string>

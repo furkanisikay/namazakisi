@@ -6,7 +6,8 @@
     <string name="countdown_kanal_genel_aciklama">Артка санак билдирмелери үчүн канал</string>
 
     <string name="countdown_eylem_kildim">Окудум</string>
-    <string name="countdown_eylem_durdur">Токтотуу</string>
+    <string name="countdown_eylem_durdur">Жашыруу</string>
+    <string name="countdown_eylem_kible">Кыбыла</string>
 
     <string name="countdown_yedek_vakit">Шашылыңыз, намаз убактысы бүтүп баратат.</string>
     <string name="countdown_yedek_iftar">Убакыт азайып баратат.</string>

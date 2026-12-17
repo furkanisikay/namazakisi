@@ -6,7 +6,8 @@
     <string name="countdown_kanal_genel_aciklama">ለቆጠራ ማሳወቂያዎች የሚሆን ቻናል</string>
 
     <string name="countdown_eylem_kildim">ሰገድኩ</string>
-    <string name="countdown_eylem_durdur">አቁም</string>
+    <string name="countdown_eylem_durdur">ደብቅ</string>
+    <string name="countdown_eylem_kible">ቂብላ</string>
 
     <string name="countdown_yedek_vakit">ፍጠን፣ የሶላቱ ሰዓት ሊያልቅ ነው።</string>
     <string name="countdown_yedek_iftar">ጊዜው እያለቀ ነው።</string>

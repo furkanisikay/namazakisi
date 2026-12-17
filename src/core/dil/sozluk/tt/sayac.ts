@@ -13,6 +13,13 @@ export const sayac: Sozluk['sayac'] = {
     cumaGovde: 'Өйлә вакытына (вәгазьгә) калган вакыт',
     nafileGovde: '{ad} вакыты беткәнче калган вакыт',
   },
+  kart: {
+    kalan: '{kalan} калды',
+    cikis: '{ad} вакыты {saat} чыга',
+    giris: '{ad} вакыты {saat} керә',
+    sahur: 'Сәхәр {saat} тәмамлана',
+    seri: 'Рәт көне {saat} тәмамлана',
+  },
   iftar: {
     kanal: 'Авыз ачу санагычы',
     kanalAciklama: 'Авыз ачу вакытына кире санау хәбәрнамәсе',

@@ -6,7 +6,8 @@
     <string name="countdown_kanal_genel_aciklama">ߥߊ߯ߕߌ߫ ߖߊ߬ߕߋ߬ߓߐ ߞߌ߬ߓߊ߬ߙߏ߬ ߟߎ߬ ߛߌߙߊ</string>
 
     <string name="countdown_eylem_kildim">ߒ ߓߘߊ߫ ߛߊߟߌ ߞߍ߫</string>
-    <string name="countdown_eylem_durdur">ߊ߬ ߖߐ߫</string>
+    <string name="countdown_eylem_durdur">ߊ߬ ߘߏ߲߰</string>
+    <string name="countdown_eylem_kible">ߞߌߓߌߟߊ</string>
 
     <string name="countdown_yedek_vakit">ߊߟߎ߫ ߦߋ߫ ߕߋߟߌߦߊ߸ ߛߊߟߌ ߥߊ߯ߕߌ߫ ߓߍ߫ ߓߊ߲߫ ߣߊ߬.</string>
     <string name="countdown_yedek_iftar">ߥߊ߯ߕߌ߫ ߓߍ߫ ߓߊ߲߫ ߣߊ߬.</string>

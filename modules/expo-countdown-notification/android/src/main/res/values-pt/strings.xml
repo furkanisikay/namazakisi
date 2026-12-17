@@ -6,7 +6,8 @@
     <string name="countdown_kanal_genel_aciklama">Canal das notificações de contagem decrescente</string>
 
     <string name="countdown_eylem_kildim">Rezei</string>
-    <string name="countdown_eylem_durdur">Parar</string>
+    <string name="countdown_eylem_durdur">Ocultar</string>
+    <string name="countdown_eylem_kible">Quibla</string>
 
     <string name="countdown_yedek_vakit">Apresse-se, a hora da oração está a terminar.</string>
     <string name="countdown_yedek_iftar">O tempo está a acabar.</string>

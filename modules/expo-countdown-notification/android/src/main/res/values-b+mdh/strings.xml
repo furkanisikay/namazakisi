@@ -7,7 +7,8 @@
     <string name="countdown_kanal_genel_aciklama">Channel para sa manga notification a countdown</string>
 
     <string name="countdown_eylem_kildim">Midsambayang ako</string>
-    <string name="countdown_eylem_durdur">Ipendeg</string>
+    <string name="countdown_eylem_durdur">Lembunen</string>
+    <string name="countdown_eylem_kible">Qiblat</string>
 
     <string name="countdown_yedek_vakit">Gaganat kanu, malipus den su waktu nu sambayang.</string>
     <string name="countdown_yedek_iftar">Pedpaydu su timpu.</string>

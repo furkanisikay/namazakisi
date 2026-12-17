@@ -80,3 +80,45 @@ export function turkceIyelikEki(n: number): string {
 
   return YUZ_EKI;
 }
+
+/** Birler basamağı (1-9) -> bulunma eki. */
+const BIRLER_BULUNMA: Record<number, string> = {
+  1: 'de', // bir -> birde
+  2: 'de', // iki -> ikide
+  3: 'te', // üç -> üçte
+  4: 'te', // dört -> dörtte
+  5: 'te', // beş -> beşte
+  6: 'da', // altı -> altıda
+  7: 'de', // yedi -> yedide
+  8: 'de', // sekiz -> sekizde
+  9: 'da', // dokuz -> dokuzda
+};
+
+/** Onlar basamağı (1-9, x10) -> bulunma eki. */
+const ONLAR_BULUNMA: Record<number, string> = {
+  1: 'da', // on -> onda
+  2: 'de', // yirmi -> yirmide
+  3: 'da', // otuz -> otuzda
+  4: 'ta', // kırk -> kırkta
+  5: 'de', // elli -> ellide
+  6: 'ta', // altmış -> altmışta
+  7: 'te', // yetmiş -> yetmişte
+  8: 'de', // seksen -> seksende
+  9: 'da', // doksan -> doksanda
+};
+
+/** Tamsayının Türkçe bulunma eki (okunuşa göre): 7 -> "de", 40 -> "ta", 0 -> "da" (sıfırda). */
+export function turkceBulunmaEki(n: number): string {
+  const mutlak = Number.isFinite(n) ? Math.trunc(Math.abs(n)) : 0;
+  if (mutlak % 10 !== 0) return BIRLER_BULUNMA[mutlak % 10];
+  const onlar = Math.floor(mutlak / 10) % 10;
+  return onlar !== 0 ? ONLAR_BULUNMA[onlar] : 'da';
+}
+
+/**
+ * Saat "SS:DD" için bulunma eki: dakika okunur ("17:47" -> kırk yedide -> "de"), tam
+ * saatte saatin kendisi ("17:00" -> on yedide -> "de"). Kullanım: `` `17:47'${ek}` ``.
+ */
+export function turkceSaatBulunmaEki(saat: number, dakika: number): string {
+  return turkceBulunmaEki(dakika !== 0 ? dakika : saat);
+}

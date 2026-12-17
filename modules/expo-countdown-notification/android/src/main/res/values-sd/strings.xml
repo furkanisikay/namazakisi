@@ -6,7 +6,8 @@
     <string name="countdown_kanal_genel_aciklama">ڳڻپ وارن اطلاعن جو چينل</string>
 
     <string name="countdown_eylem_kildim">نماز پڙهي ورتي</string>
-    <string name="countdown_eylem_durdur">روڪيو</string>
+    <string name="countdown_eylem_durdur">لڪايو</string>
+    <string name="countdown_eylem_kible">قبلو</string>
 
     <string name="countdown_yedek_vakit">جلدي ڪريو، نماز جو وقت ختم ٿيڻ وارو آهي.</string>
     <string name="countdown_yedek_iftar">وقت ختم ٿي رهيو آهي.</string>

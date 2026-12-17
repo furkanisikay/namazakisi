@@ -7,7 +7,8 @@
     <string name="countdown_kanal_genel_aciklama">کەناڵی ئاگادارکردنەوەکانی ژماردنی پێچەوانە</string>
 
     <string name="countdown_eylem_kildim">نوێژم کرد</string>
-    <string name="countdown_eylem_durdur">وەستاندن</string>
+    <string name="countdown_eylem_durdur">شاردنەوە</string>
+    <string name="countdown_eylem_kible">قیبلە</string>
 
     <!-- JS gövde vermediğinde temaya göre yedek gövde (ibadete çağrı: "تۆ" + emir) -->
     <string name="countdown_yedek_vakit">پەلە بکە، کاتی نوێژ خەریکە دەردەچێت.</string>

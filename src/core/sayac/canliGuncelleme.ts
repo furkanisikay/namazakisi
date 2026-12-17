@@ -14,6 +14,7 @@
 import { aktifDil } from '../dil/aktifDil';
 import type { DilKodu } from '../dil/diller';
 import { dakikaKisa } from '../dil/sure';
+import type { CanliKart } from './canliKart';
 
 export type SayacTemasi = 'vakit' | 'iftar' | 'sahur' | 'seri';
 
@@ -113,6 +114,8 @@ export interface CanliGuncellemeYuku {
   baslangicMs: number;
   bolumler: IlerlemeBolumu[];
   kildim?: { tarih: string; vakit: string };
+  /** Kart metni (`canliKart.ts`); yoksa native eski başlık/gövdeyi kullanır. */
+  kart?: CanliKart;
 }
 
 /**

@@ -6,7 +6,8 @@
     <string name="countdown_kanal_genel_aciklama">കൗണ്ട്ഡൗൺ അറിയിപ്പുകൾക്കുള്ള ചാനൽ</string>
 
     <string name="countdown_eylem_kildim">നമസ്കരിച്ചു</string>
-    <string name="countdown_eylem_durdur">നിർത്തുക</string>
+    <string name="countdown_eylem_durdur">മറയ്ക്കുക</string>
+    <string name="countdown_eylem_kible">ഖിബ്‌ല</string>
 
     <string name="countdown_yedek_vakit">വേഗമാകട്ടെ, നമസ്കാര സമയം തീരാറായി.</string>
     <string name="countdown_yedek_iftar">സമയം തീരുന്നു.</string>

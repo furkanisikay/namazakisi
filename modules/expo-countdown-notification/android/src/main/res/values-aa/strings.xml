@@ -6,7 +6,8 @@
     <string name="countdown_kanal_genel_aciklama">Loowiyya warsah kanaal</string>
 
     <string name="countdown_eylem_kildim">Salat abe</string>
-    <string name="countdown_eylem_durdur">Xiqisa</string>
+    <string name="countdown_eylem_durdur">Qadeys</string>
+    <string name="countdown_eylem_kible">Kiblat</string>
 
     <string name="countdown_yedek_vakit">Sissikka, salat wakti gexam yaybulle.</string>
     <string name="countdown_yedek_iftar">Wakti dagoowta.</string>

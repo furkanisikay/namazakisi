@@ -169,4 +169,22 @@ class CanliGuncellemeKurallariTest {
         assertEquals("نوێژی عەسر", k.kartBasligi("⏱️ نوێژی عەسر"))
         assertEquals("İkindi Namazı", k.kartBasligi("İkindi Namazı"))
     }
+
+    @Test
+    fun `kart cozulur saklanir ve kalan sure doldurulur`() {
+        val ek = k.ekYukuCoz(
+            """{"kart":{"baslik":"{kalan} kaldı","metin":"İkindi vakti 17:47'de çıkıyor","simge":"ikindi"}}"""
+        )
+        assertEquals(CanliGuncellemeKurallari.Kart("{kalan} kaldı", "İkindi vakti 17:47'de çıkıyor", "ikindi"), ek.kart)
+        assertEquals("19 dakika kaldı", k.kartBasligiDoldur(ek.kart!!.baslik, "19 dakika"))
+        // Boş başlık ya da metin → kart yok, eski başlık/gövde kullanılır.
+        assertNull(k.ekYukuCoz("""{"kart":{"baslik":"","metin":"x","simge":"ikindi"}}""").kart)
+        assertNull(k.ekYukuCoz("{}").kart)
+        val d = CanliGuncellemeKurallari.Durum(
+            id = "a", hedefMs = 1L, baslik = "b", metin = "c", kanalId = "", kucukIkon = "", tema = "vakit",
+            hedefteKaybol = true, baslangicMs = 0L, bolumler = emptyList(), kildimTarih = null, kildimVakit = null,
+            kart = ek.kart,
+        )
+        assertEquals(d, k.durumuJsondanOku(k.durumuJsonaCevir(d)))
+    }
 }

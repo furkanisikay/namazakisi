@@ -6,7 +6,8 @@
     <string name="countdown_kanal_genel_aciklama">Atgalinės atskaitos pranešimų kanalas</string>
 
     <string name="countdown_eylem_kildim">Atlikau maldą</string>
-    <string name="countdown_eylem_durdur">Sustabdyti</string>
+    <string name="countdown_eylem_durdur">Slėpti</string>
+    <string name="countdown_eylem_kible">Kibla</string>
 
     <string name="countdown_yedek_vakit">Paskubėkite, maldos laikas tuoj baigsis.</string>
     <string name="countdown_yedek_iftar">Laikas senka.</string>

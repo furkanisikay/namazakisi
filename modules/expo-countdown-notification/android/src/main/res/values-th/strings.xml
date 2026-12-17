@@ -7,7 +7,8 @@
     <string name="countdown_kanal_genel_aciklama">ช่องสำหรับการแจ้งเตือนนับถอยหลัง</string>
 
     <string name="countdown_eylem_kildim">ละหมาดแล้ว</string>
-    <string name="countdown_eylem_durdur">หยุด</string>
+    <string name="countdown_eylem_durdur">ซ่อน</string>
+    <string name="countdown_eylem_kible">กิบลัต</string>
 
     <string name="countdown_yedek_vakit">รีบเถิด เวลาละหมาดใกล้จะหมดแล้ว</string>
     <string name="countdown_yedek_iftar">เวลาใกล้จะหมดแล้ว</string>

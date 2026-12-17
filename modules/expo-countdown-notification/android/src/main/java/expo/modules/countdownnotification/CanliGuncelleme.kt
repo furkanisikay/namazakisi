@@ -6,7 +6,14 @@ import android.app.NotificationManager
 import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
+import android.graphics.Bitmap
+import android.graphics.Canvas
 import android.graphics.drawable.Icon
+import android.icu.text.MeasureFormat
+import android.icu.util.Measure
+import android.icu.util.MeasureUnit
+import android.icu.util.ULocale
+import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.util.Log
@@ -300,11 +307,16 @@ object CanliGuncelleme {
         // Görünen metin seçilen rakamla (Arapçada "arab" → ٠-٩); saklı durum ve kimlik Batı
         // rakamıyla kalır.
         val sifir = ArayuzDili.rakamSifiri(context)
-        val kisa = rakamlariYerellestir(CanliGuncellemeKurallari.kisaMetin(d.hedefMs - simdi, ArayuzDili.oku(context)), sifir)
+        val dil = ArayuzDili.oku(context)
+        val kisa = rakamlariYerellestir(CanliGuncellemeKurallari.kisaMetin(d.hedefMs - simdi, dil), sifir)
+        // Kart (sahip kararı 2026-12-17): büyük başlık "19 dakika kaldı", altında bitiş saati.
+        val baslik = d.kart?.let { CanliGuncellemeKurallari.kartBasligiDoldur(it.baslik, uzunKalan(d.hedefMs - simdi, dil)) }
+            ?: CanliGuncellemeKurallari.kartBasligi(d.baslik)
+        val metin = rakamlariYerellestir(d.kart?.metin ?: d.metin, sifir)
         val builder = Notification.Builder(context, kanal)
             .setSmallIcon(CountdownNotificationHelper.smallIconRes(context, d.kucukIkon))
-            .setContentTitle(rakamlariYerellestir(CanliGuncellemeKurallari.kartBasligi(d.baslik), sifir))
-            .setContentText(rakamlariYerellestir(d.metin, sifir))
+            .setContentTitle(rakamlariYerellestir(baslik, sifir))
+            .setContentText(metin)
             .setOngoing(true)
             .setOnlyAlertOnce(true)
             .setColorized(false)
@@ -328,7 +340,8 @@ object CanliGuncelleme {
 
         // İlerleme çubuğu (ProgressStyle) YOK: sahip kararı 2026-12-16, "anlam ifade etmiyor,
         // yükleme çubuğu gibi". Uzun gövde (seri hadisi) kesilmesin diye BigText.
-        builder.setStyle(Notification.BigTextStyle().bigText(rakamlariYerellestir(d.metin, sifir)))
+        builder.setStyle(Notification.BigTextStyle().bigText(metin))
+        d.kart?.let { k -> buyukSimge(context, k.simge)?.let { builder.setLargeIcon(it) } }
 
         if (d.kildimTarih != null && d.kildimVakit != null) {
             builder.addAction(
@@ -336,6 +349,16 @@ object CanliGuncelleme {
                     Icon.createWithResource(context, android.R.drawable.checkbox_on_background),
                     m.getString(R.string.countdown_eylem_kildim),
                     kildimPendingIntent(context, d.id, d.kildimTarih, d.kildimVakit)
+                ).build()
+            )
+        }
+        // Kıble yalnız namaz kartında (iftar, sahur ve seride anlamı yok). Android en fazla 3 eylem.
+        if (d.tema in KIBLE_TEMALARI) {
+            builder.addAction(
+                Notification.Action.Builder(
+                    Icon.createWithResource(context, android.R.drawable.ic_menu_compass),
+                    m.getString(R.string.countdown_eylem_kible),
+                    kiblePendingIntent(context)
                 ).build()
             )
         }
@@ -347,6 +370,68 @@ object CanliGuncelleme {
             ).build()
         )
         return builder.build()
+    }
+
+    private val KIBLE_TEMALARI = setOf("vakit", "cuma", "nafile")
+
+    /** Uygulamanın Kıble sekmesi (`namazakisi://kible`, ana ekran kısayoluyla aynı bağlantı). */
+    private fun kiblePendingIntent(context: Context): PendingIntent {
+        val intent = Intent(Intent.ACTION_VIEW, Uri.parse("namazakisi://kible"))
+            .setPackage(context.packageName)
+            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        return PendingIntent.getActivity(
+            context, "kible".hashCode(), intent,
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+        )
+    }
+
+    /**
+     * Uzun kalan süre ("19 dakika", "1 saat 5 dakika") arayüz dilinde, platformun ICU
+     * birim biçimiyle (çoğul kuralları dahil). ICU'da verisi olmayan dil kısa metne düşer.
+     * Rakamlar Batı rakamıyla üretilir; seçilen rakama çağıran çevirir.
+     */
+    private fun uzunKalan(kalanMs: Long, dil: String): String {
+        val dk = CanliGuncellemeKurallari.kalanDakika(kalanMs)
+        val yerel = ULocale.forLanguageTag(dil)
+        if (ULocale.getAvailableLocales().none { it.language == yerel.language }) {
+            return CanliGuncellemeKurallari.kisaMetin(kalanMs, dil)
+        }
+        return try {
+            val bicim = MeasureFormat.getInstance(
+                ULocale.forLanguageTag("$dil-u-nu-latn"), MeasureFormat.FormatWidth.WIDE
+            )
+            val olculer = buildList {
+                if (dk >= 60) add(Measure(dk / 60, MeasureUnit.HOUR))
+                if (dk % 60 != 0L || dk < 60) add(Measure(dk % 60, MeasureUnit.MINUTE))
+            }
+            bicim.formatMeasures(*olculer.toTypedArray())
+        } catch (_: Throwable) {
+            CanliGuncellemeKurallari.kisaMetin(kalanMs, dil)
+        }
+    }
+
+    /** Kartın sağındaki vakit simgesi (vektör → bit eşlem; büyük simge vektörü her cihazda çizmiyor). */
+    private fun buyukSimge(context: Context, simge: String): Icon? {
+        val res = when (simge) {
+            "imsak", "sahur" -> R.drawable.simge_imsak
+            "ogle", "kusluk" -> R.drawable.simge_ogle
+            "ikindi" -> R.drawable.simge_ikindi
+            "aksam", "iftar", "evvabin" -> R.drawable.simge_aksam
+            "yatsi", "teheccud" -> R.drawable.simge_yatsi
+            "cuma" -> R.drawable.simge_cuma
+            "seri" -> R.drawable.simge_seri
+            else -> return null
+        }
+        return try {
+            val cizim = context.getDrawable(res) ?: return null
+            val boyut = (context.resources.displayMetrics.density * 64).toInt().coerceAtLeast(64)
+            val bmp = Bitmap.createBitmap(boyut, boyut, Bitmap.Config.ARGB_8888)
+            cizim.setBounds(0, 0, boyut, boyut)
+            cizim.draw(Canvas(bmp))
+            Icon.createWithBitmap(bmp)
+        } catch (_: Throwable) {
+            null
+        }
     }
 
     private fun kildimPendingIntent(context: Context, id: String, tarih: String, vakit: String): PendingIntent {

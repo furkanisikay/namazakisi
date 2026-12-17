@@ -7,7 +7,8 @@
     <string name="countdown_kanal_genel_aciklama">Kanal za obavještenja s odbrojavanjem</string>
 
     <string name="countdown_eylem_kildim">Klanjano</string>
-    <string name="countdown_eylem_durdur">Zaustavite</string>
+    <string name="countdown_eylem_durdur">Sakrij</string>
+    <string name="countdown_eylem_kible">Kibla</string>
 
     <string name="countdown_yedek_vakit">Požurite, vakat uskoro ističe.</string>
     <string name="countdown_yedek_iftar">Iftar se bliži.</string>

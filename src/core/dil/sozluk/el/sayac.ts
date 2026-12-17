@@ -13,6 +13,13 @@ export const sayac: Sozluk['sayac'] = {
     cumaGovde: 'Χρόνος έως τη Δουχρ (το κήρυγμα)',
     nafileGovde: 'Χρόνος έως τη λήξη της {ad}',
   },
+  kart: {
+    kalan: 'Απομένουν {kalan}',
+    cikis: 'Η {ad} λήγει στις {saat}',
+    giris: 'Η {ad} αρχίζει στις {saat}',
+    sahur: 'Το σουχούρ λήγει στις {saat}',
+    seri: 'Η ημέρα του σερί λήγει στις {saat}',
+  },
   iftar: {
     kanal: 'Αντίστροφη μέτρηση ιφτάρ',
     kanalAciklama: 'Ειδοποίηση αντίστροφης μέτρησης έως την ώρα του ιφτάρ',

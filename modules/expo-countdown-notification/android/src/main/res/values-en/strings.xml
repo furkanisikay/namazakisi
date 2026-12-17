@@ -6,7 +6,8 @@
     <string name="countdown_kanal_genel_aciklama">Channel for countdown notifications</string>
 
     <string name="countdown_eylem_kildim">I\'ve prayed</string>
-    <string name="countdown_eylem_durdur">Stop</string>
+    <string name="countdown_eylem_durdur">Hide</string>
+    <string name="countdown_eylem_kible">Qibla</string>
 
     <string name="countdown_yedek_vakit">Hurry, the prayer time is about to end.</string>
     <string name="countdown_yedek_iftar">Time is running out.</string>

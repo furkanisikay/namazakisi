@@ -13,6 +13,13 @@ export const sayac: Sozluk['sayac'] = {
     cumaGovde: 'Lokacin da ya rage zuwa Azahar (huɗuba)',
     nafileGovde: 'Lokacin da ya rage kafin {ad} ta ƙare',
   },
+  kart: {
+    kalan: 'Saura {kalan}',
+    cikis: 'Lokacin {ad} zai ƙare da {saat}',
+    giris: 'Lokacin {ad} zai shiga da {saat}',
+    sahur: 'Sahur zai ƙare da {saat}',
+    seri: 'Ranar jeri za ta ƙare da {saat}',
+  },
   iftar: {
     kanal: 'Ƙidayar buɗa baki',
     kanalAciklama: 'Sanarwar ƙidaya zuwa lokacin buɗa baki',

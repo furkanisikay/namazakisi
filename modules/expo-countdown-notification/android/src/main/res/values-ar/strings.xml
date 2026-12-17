@@ -7,7 +7,8 @@
     <string name="countdown_kanal_genel_aciklama">قناة إشعارات العدّ التنازلي</string>
 
     <string name="countdown_eylem_kildim">صلّيتُ</string>
-    <string name="countdown_eylem_durdur">إيقاف</string>
+    <string name="countdown_eylem_durdur">إخفاء</string>
+    <string name="countdown_eylem_kible">القبلة</string>
 
     <string name="countdown_yedek_vakit">وقت الصلاة يوشك أن يخرج؛ حيّ على الصلاة.</string>
     <string name="countdown_yedek_iftar">اقترب وقت الإفطار.</string>

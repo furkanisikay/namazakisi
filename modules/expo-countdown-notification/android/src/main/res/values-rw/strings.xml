@@ -7,7 +7,8 @@
     <string name="countdown_kanal_genel_aciklama">Umuyoboro w’amamenyesha yo kubara igihe gisigaye</string>
 
     <string name="countdown_eylem_kildim">Nasali</string>
-    <string name="countdown_eylem_durdur">Guhagarika</string>
+    <string name="countdown_eylem_durdur">Hisha</string>
+    <string name="countdown_eylem_kible">Qibla</string>
 
     <!-- JS gövde vermediğinde temaya göre yedek gövde (ibadete çağrı: tekil emir, JS sozluk/rw muhafiz/sayac ikizi) -->
     <string name="countdown_yedek_vakit">Ihute, igihe cy’iswala kigiye kurangira.</string>

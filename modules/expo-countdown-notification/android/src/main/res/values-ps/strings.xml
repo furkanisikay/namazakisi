@@ -6,7 +6,8 @@
     <string name="countdown_kanal_genel_aciklama">د شاته شمېرنې د خبرتیاوو چینل</string>
 
     <string name="countdown_eylem_kildim">لمونځ مې وکړ</string>
-    <string name="countdown_eylem_durdur">ودروئ</string>
+    <string name="countdown_eylem_durdur">پټول</string>
+    <string name="countdown_eylem_kible">قبله</string>
 
     <string name="countdown_yedek_vakit">بیړه وکړه، د لمانځه وخت پای ته رسېږي.</string>
     <string name="countdown_yedek_iftar">وخت ختمېږي.</string>

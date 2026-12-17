@@ -15,6 +15,17 @@ export const sayac = {
     cumaGovde: 'Öğle vaktine (hutbeye) kalan süre',
     nafileGovde: '{ad} vaktinin bitişine kalan süre',
   },
+  /**
+   * Now Bar / durum çubuğu kartı. `{kalan}`'ı native her dakika doldurur ("19 dakika");
+   * `{saat}` Türkçede bulunma ekiyle gelir ("17:47'de").
+   */
+  kart: {
+    kalan: '{kalan} kaldı',
+    cikis: '{ad} vakti {saat} çıkıyor',
+    giris: '{ad} vakti {saat} giriyor',
+    sahur: 'Sahur {saat} bitiyor',
+    seri: 'Seri günü {saat} bitiyor',
+  },
   iftar: {
     kanal: 'İftar Sayacı',
     kanalAciklama: 'İftar vaktine geri sayım bildirimi',

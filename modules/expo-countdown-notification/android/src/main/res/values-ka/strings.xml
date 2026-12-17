@@ -6,7 +6,8 @@
     <string name="countdown_kanal_genel_aciklama">არხი უკუთვლის შეტყობინებებისთვის</string>
 
     <string name="countdown_eylem_kildim">ვილოცე</string>
-    <string name="countdown_eylem_durdur">შეჩერება</string>
+    <string name="countdown_eylem_durdur">დამალვა</string>
+    <string name="countdown_eylem_kible">ყიბლა</string>
 
     <string name="countdown_yedek_vakit">იჩქარეთ, ლოცვის დრო სრულდება.</string>
     <string name="countdown_yedek_iftar">დრო იწურება.</string>

@@ -6,7 +6,8 @@
     <string name="countdown_kanal_genel_aciklama">Sanaw habarnamalary üçin kanal</string>
 
     <string name="countdown_eylem_kildim">Okadym</string>
-    <string name="countdown_eylem_durdur">Sakla</string>
+    <string name="countdown_eylem_durdur">Gizle</string>
+    <string name="countdown_eylem_kible">Kybla</string>
 
     <string name="countdown_yedek_vakit">Howlukmaç bol, namaz wagty çykmakçy.</string>
     <string name="countdown_yedek_iftar">Wagt gutarýar.</string>

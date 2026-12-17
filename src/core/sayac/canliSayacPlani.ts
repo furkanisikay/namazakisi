@@ -27,6 +27,7 @@ import {
   type SayacTemasi,
 } from './canliGuncelleme';
 import { bicim, metin } from '../dil/aktifDil';
+import { canliKarti } from './canliKart';
 import {
   NOW_BAR_ONCELIK,
   NOW_BAR_VAKITLERI,
@@ -361,6 +362,7 @@ export function canliPlanJsonuOlustur(olaylar: readonly CanliOlay[]): string {
               baslangicMs: o.aday.canli.baslangicMs,
               bolumler: o.aday.canli.bolumler,
               kildim: o.aday.canli.kildim,
+              kart: canliKarti(o.aday.oge, o.aday.hedefMs),
               hedefteKaybol: o.aday.hedefteKaybol,
             },
           }

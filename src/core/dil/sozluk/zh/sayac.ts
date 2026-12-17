@@ -13,6 +13,13 @@ export const sayac: Sozluk['sayac'] = {
     cumaGovde: '距晌礼（演讲）还有',
     nafileGovde: '距{ad}结束还有',
   },
+  kart: {
+    kalan: '还剩{kalan}',
+    cikis: '{ad}于{saat}结束',
+    giris: '{ad}于{saat}开始',
+    sahur: '封斋饭于{saat}结束',
+    seri: '连续记录日于{saat}结束',
+  },
   iftar: {
     kanal: '开斋倒计时',
     kanalAciklama: '到开斋时间的倒计时通知',

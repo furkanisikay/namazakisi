@@ -6,7 +6,8 @@
     <string name="countdown_kanal_genel_aciklama">Kanaal voor aftelmeldingen</string>
 
     <string name="countdown_eylem_kildim">Gebeden</string>
-    <string name="countdown_eylem_durdur">Stoppen</string>
+    <string name="countdown_eylem_durdur">Verbergen</string>
+    <string name="countdown_eylem_kible">Qibla</string>
 
     <string name="countdown_yedek_vakit">Haast u, de gebedstijd loopt bijna af.</string>
     <string name="countdown_yedek_iftar">De tijd loopt af.</string>

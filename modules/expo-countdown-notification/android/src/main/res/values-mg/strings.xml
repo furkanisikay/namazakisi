@@ -6,7 +6,8 @@
     <string name="countdown_kanal_genel_aciklama">Fantsona ho an\'ny fampandrenesana fanisana mihemotra</string>
 
     <string name="countdown_eylem_kildim">Nivavaka aho</string>
-    <string name="countdown_eylem_durdur">Ajanony</string>
+    <string name="countdown_eylem_durdur">Afeno</string>
+    <string name="countdown_eylem_kible">Kibla</string>
 
     <string name="countdown_yedek_vakit">Faingana, efa ho tapitra ny fotoanan\'ny soalat.</string>
     <string name="countdown_yedek_iftar">Efa ho lany ny fotoana.</string>

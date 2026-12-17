@@ -7,7 +7,8 @@
     <string name="countdown_kanal_genel_aciklama">Kanal für Countdown-Benachrichtigungen</string>
 
     <string name="countdown_eylem_kildim">Gebetet</string>
-    <string name="countdown_eylem_durdur">Beenden</string>
+    <string name="countdown_eylem_durdur">Ausblenden</string>
+    <string name="countdown_eylem_kible">Qibla</string>
 
     <string name="countdown_yedek_vakit">Die Gebetszeit endet gleich; beten Sie jetzt.</string>
     <string name="countdown_yedek_iftar">Die Zeit wird knapp.</string>

@@ -6,7 +6,8 @@
     <string name="countdown_kanal_genel_aciklama">Laawol tintine saa’i heddiiɗo</string>
 
     <string name="countdown_eylem_kildim">Mi juulii</string>
-    <string name="countdown_eylem_durdur">Dartinee</string>
+    <string name="countdown_eylem_durdur">Suuɗ</string>
+    <string name="countdown_eylem_kible">Qibla</string>
 
     <string name="countdown_yedek_vakit">Yaawnu, waqutu juulde hino ɓadii gasde.</string>
     <string name="countdown_yedek_iftar">Saa’i hino raɓɓina.</string>
