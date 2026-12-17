@@ -35,7 +35,8 @@ export function canliKarti(oge: NowBarOgesi, hedefMs: number, kod: DilKodu = akt
   let govde: string;
   switch (oge) {
     case 'iftar':
-      govde = bicim(k.giris, { ad: VAKIT_ADLARI.aksam, saat });
+      // "İftar vakti …": akşam vaktinin sayacı sanılmasın (Kıldım yok).
+      govde = bicim(k.giris, { ad: NOW_BAR_OGE_BILGILERI.iftar.ad, saat });
       break;
     case 'cuma':
       govde = bicim(k.giris, { ad: VAKIT_ADLARI.ogle, saat });

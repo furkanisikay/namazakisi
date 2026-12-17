@@ -324,7 +324,6 @@ object CanliGuncelleme {
             // bildirimlerin saatiyle aynı yerde çiziyor; saat sanılıyor (saha, 2026-12-16).
             // Kalan süre başlık satırında kısa metinle ("19 dk"), dakikalık tazelemeyle.
             .setShowWhen(false)
-            .setSubText(kisa)
             // Durum çubuğu çipi + Now Bar kısa metni ("12 dk").
             .setShortCriticalText(kisa)
             .setContentIntent(CountdownNotificationHelper.launchPendingIntent(context))
@@ -337,6 +336,8 @@ object CanliGuncelleme {
             .addExtras(Bundle().apply { putBoolean(EKSTRA_ONE_CIKAR, true) })
 
         if (d.hedefteKaybol) builder.setTimeoutAfter(d.hedefMs - simdi)
+        // Kartta kalan süre zaten büyük başlıkta: üst satıra ikinci kez yazılmaz (C tasarımı).
+        if (d.kart == null) builder.setSubText(kisa)
 
         // İlerleme çubuğu (ProgressStyle) YOK: sahip kararı 2026-12-16, "anlam ifade etmiyor,
         // yükleme çubuğu gibi". Uzun gövde (seri hadisi) kesilmesin diye BigText.

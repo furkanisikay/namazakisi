@@ -12,7 +12,7 @@ describe('canliKart — Now Bar kartı (sahip kararı 2026-12-17)', () => {
   });
 
   test('iftar akşamın girişini, cuma öğlenin girişini söyler', () => {
-    expect(canliKarti('iftar', an(17, 45), 'tr').metin).toBe("Akşam vakti 17:45'te giriyor");
+    expect(canliKarti('iftar', an(17, 45), 'tr').metin).toBe("İftar vakti 17:45'te giriyor");
     expect(canliKarti('cuma', an(12, 30), 'tr').metin).toBe("Öğle vakti 12:30'da giriyor");
   });
 
