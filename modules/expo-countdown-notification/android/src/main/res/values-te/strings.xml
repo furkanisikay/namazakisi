@@ -6,7 +6,8 @@
     <string name="countdown_kanal_genel_aciklama">కౌంట్‌డౌన్ నోటిఫికేషన్‌ల కోసం ఛానెల్</string>
 
     <string name="countdown_eylem_kildim">ఆచరించాను</string>
-    <string name="countdown_eylem_durdur">ఆపండి</string>
+    <string name="countdown_eylem_durdur">దాచు</string>
+    <string name="countdown_eylem_kible">ఖిబ్లా</string>
 
     <string name="countdown_yedek_vakit">త్వరపడండి, నమాజ్ సమయం ముగియబోతోంది.</string>
     <string name="countdown_yedek_iftar">సమయం తగ్గుతోంది.</string>

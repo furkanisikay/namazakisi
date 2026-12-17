@@ -6,7 +6,8 @@
     <string name="countdown_kanal_genel_aciklama">Kanal ma berɛ a aka amaneɛbɔ</string>
 
     <string name="countdown_eylem_kildim">Mayɛ Nyamefrɛ</string>
-    <string name="countdown_eylem_durdur">Gyae</string>
+    <string name="countdown_eylem_durdur">Fa sie</string>
+    <string name="countdown_eylem_kible">Qibla</string>
 
     <string name="countdown_yedek_vakit">Yɛ ntɛm, Nyamefrɛ berɛ rebɛba awieɛ.</string>
     <string name="countdown_yedek_iftar">Berɛ resa.</string>

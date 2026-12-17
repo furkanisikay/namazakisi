@@ -13,6 +13,13 @@ export const sayac: Sozluk['sayac'] = {
     cumaGovde: 'Natitirang oras bago ang Dhuhr (ang sermon)',
     nafileGovde: 'Natitirang oras bago matapos ang {ad}',
   },
+  kart: {
+    kalan: '{kalan} na lang',
+    cikis: 'Matatapos ang {ad} sa {saat}',
+    giris: 'Magsisimula ang {ad} sa {saat}',
+    sahur: 'Matatapos ang suhoor sa {saat}',
+    seri: 'Matatapos ang araw ng streak sa {saat}',
+  },
   iftar: {
     kanal: 'Countdown sa iftar',
     kanalAciklama: 'Notification ng countdown hanggang sa oras ng iftar',

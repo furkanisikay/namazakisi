@@ -6,7 +6,8 @@
     <string name="countdown_kanal_genel_aciklama">उलटगणतीच्या सूचनांचे चॅनेल</string>
 
     <string name="countdown_eylem_kildim">नमाज पढली</string>
-    <string name="countdown_eylem_durdur">थांबवा</string>
+    <string name="countdown_eylem_durdur">लपवा</string>
+    <string name="countdown_eylem_kible">किब्ला</string>
 
     <string name="countdown_yedek_vakit">घाई करा, नमाजची वेळ संपत आली आहे.</string>
     <string name="countdown_yedek_iftar">वेळ संपत आहे.</string>

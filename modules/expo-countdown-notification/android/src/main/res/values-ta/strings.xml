@@ -6,7 +6,8 @@
     <string name="countdown_kanal_genel_aciklama">கவுண்ட்டவுன் அறிவிப்புகளுக்கான சேனல்</string>
 
     <string name="countdown_eylem_kildim">தொழுதேன்</string>
-    <string name="countdown_eylem_durdur">நிறுத்து</string>
+    <string name="countdown_eylem_durdur">மறை</string>
+    <string name="countdown_eylem_kible">கிப்லா</string>
 
     <string name="countdown_yedek_vakit">விரையுங்கள், தொழுகை நேரம் முடியப்போகிறது.</string>
     <string name="countdown_yedek_iftar">நேரம் குறைகிறது.</string>

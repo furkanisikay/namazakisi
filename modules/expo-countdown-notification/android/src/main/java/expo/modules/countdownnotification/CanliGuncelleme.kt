@@ -6,7 +6,14 @@ import android.app.NotificationManager
 import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
+import android.graphics.Bitmap
+import android.graphics.Canvas
 import android.graphics.drawable.Icon
+import android.icu.text.MeasureFormat
+import android.icu.util.Measure
+import android.icu.util.MeasureUnit
+import android.icu.util.ULocale
+import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.util.Log
@@ -34,8 +41,8 @@ import expo.modules.countdownnotification.cekirdek.rakamlariYerellestir
  * `android.requestPromotedOngoing` ekstrası · manifestte
  * `POST_PROMOTED_NOTIFICATIONS` (normal izin, kurulumda verilir).
  *
- * TAZELEME: chronometer ve ilerleme çubuğu sistemin çizdiği şeyler değildir —
- * kısa metin ("12 dk") ve ilerleme bildirim gönderildiği anki değerle donar.
+ * TAZELEME: kısa metin sistemin çizdiği bir şey değildir — "12 dk" bildirim
+ * gönderildiği anki değerle donar.
  * Bu yüzden durum SharedPreferences'ta saklanır ve kısa metnin değişeceği her
  * dakika UYANDIRMAYAN (`RTC`) bir alarm bildirimi yeniden kurar: ekran kapalıyken
  * alarm bekler (çip zaten görünmez), cihaz uyanınca hemen teslim edilir — widget
@@ -63,8 +70,6 @@ object CanliGuncelleme {
      * (androidx `NotificationCompat.EXTRA_REQUEST_PROMOTED_ONGOING` ile aynı dize).
      */
     private const val EKSTRA_ONE_CIKAR = "android.requestPromotedOngoing"
-    private const val SAMSUNG_OTOMASYON = "android.ongoingActivityNoti.automation"
-    private const val SAMSUNG_OTOMASYON_PAKETI = "android.ongoingActivityNoti.automationPackage"
 
     /**
      * "Kıldım" yönlendirmesi: uygulamanın `kildim/SayacKildimAlici`'si bu eylemi
@@ -74,16 +79,6 @@ object CanliGuncelleme {
     const val SAYAC_KILDIM_EYLEMI = "com.furkanisikay.namazakisi.SAYAC_KILDIM"
     const val EK_TARIH = "tarih"
     const val EK_VAKIT = "vakit"
-
-    /** İlerleme çubuğu bölüm renkleri: tema → (normal, vurgulu). Renklendirme (colorized) DEĞİL. */
-    private val TEMA_RENKLERI: Map<String, Pair<Int, Int>> = mapOf(
-        "vakit" to Pair(0xFF8E7C78.toInt(), 0xFFE53935.toInt()),
-        "iftar" to Pair(0xFF1E88E5.toInt(), 0xFFFFB300.toInt()),
-        "sahur" to Pair(0xFF7E57C2.toInt(), 0xFFFFB300.toInt()),
-        "seri" to Pair(0xFF8E7C78.toInt(), 0xFFFF7043.toInt()),
-        "cuma" to Pair(0xFF2E7D32.toInt(), 0xFFFFB300.toInt()),
-        "nafile" to Pair(0xFF5C6BC0.toInt(), 0xFFFFB300.toInt()),
-    )
 
     fun destekleniyorMu(context: Context): Boolean {
         if (Build.VERSION.SDK_INT < API_36) return false
@@ -310,53 +305,44 @@ object CanliGuncelleme {
         // Native'in kendi metinleri (çip, eylemler) arayüz dilinde; başlık/gövde JS'ten gelir.
         val m = context.dildeBaglam()
         // Görünen metin seçilen rakamla (Arapçada "arab" → ٠-٩); saklı durum ve kimlik Batı
-        // rakamıyla kalır. Chronometer'ı SystemUI cihaz yerel ayarıyla çizer (zorlanamaz).
+        // rakamıyla kalır.
         val sifir = ArayuzDili.rakamSifiri(context)
+        val dil = ArayuzDili.oku(context)
+        val kisa = rakamlariYerellestir(CanliGuncellemeKurallari.kisaMetin(d.hedefMs - simdi, dil), sifir)
+        // Kart (sahip kararı 2026-12-17): büyük başlık "19 dakika kaldı", altında bitiş saati.
+        val baslik = d.kart?.let { CanliGuncellemeKurallari.kartBasligiDoldur(it.baslik, uzunKalan(d.hedefMs - simdi, dil)) }
+            ?: CanliGuncellemeKurallari.kartBasligi(d.baslik)
+        val metin = rakamlariYerellestir(d.kart?.metin ?: d.metin, sifir)
         val builder = Notification.Builder(context, kanal)
             .setSmallIcon(CountdownNotificationHelper.smallIconRes(context, d.kucukIkon))
-            .setContentTitle(rakamlariYerellestir(d.baslik, sifir))
-            .setContentText(rakamlariYerellestir(d.metin, sifir))
+            .setContentTitle(rakamlariYerellestir(baslik, sifir))
+            .setContentText(metin)
             .setOngoing(true)
             .setOnlyAlertOnce(true)
             .setColorized(false)
-            // Chronometer geri sayımı: canlı saniyeyi SİSTEM çizer.
-            .setWhen(d.hedefMs)
-            .setShowWhen(true)
-            .setUsesChronometer(true)
-            .setChronometerCountDown(true)
+            // Chronometer YOK: Samsung onu başlık satırında "18:10" (dk:sn) diye, öteki
+            // bildirimlerin saatiyle aynı yerde çiziyor; saat sanılıyor (saha, 2026-12-16).
+            // Kalan süre başlık satırında kısa metinle ("19 dk"), dakikalık tazelemeyle.
+            .setShowWhen(false)
             // Durum çubuğu çipi + Now Bar kısa metni ("12 dk").
-            .setShortCriticalText(rakamlariYerellestir(CanliGuncellemeKurallari.kisaMetin(d.hedefMs - simdi, ArayuzDili.oku(context)), sifir))
+            .setShortCriticalText(kisa)
             .setContentIntent(CountdownNotificationHelper.launchPendingIntent(context))
             .setDeleteIntent(CountdownNotificationHelper.stopPendingIntent(context, d.id))
             .setCategory(Notification.CATEGORY_ALARM)
             // Saat kendi yüzeyini çiziyor (#281): telefondaki sayaç köprülenmesin.
             .setLocalOnly(true)
-            .addExtras(
-                Bundle().apply {
-                    putBoolean(EKSTRA_ONE_CIKAR, true)
-                    // One UI 8.5+ düz Android öne çıkarmasını Now Bar'a almıyor; Samsung'un
-                    // belgelenmemiş "otomasyon" işareti gerekiyor (8.0'da hiçbir şey açmıyor).
-                    if (PilAyarlari.samsungMu()) {
-                        putBoolean(SAMSUNG_OTOMASYON, true)
-                        putString(SAMSUNG_OTOMASYON_PAKETI, context.packageName)
-                    }
-                }
-            )
+            // Samsung'un "ongoingActivityNoti.automation" işareti EKLENMEZ: One UI 9 kartı
+            // "Gemini Intelligence" adı ve simgesiyle çiziyor (saha, 2026-12-16).
+            .addExtras(Bundle().apply { putBoolean(EKSTRA_ONE_CIKAR, true) })
 
         if (d.hedefteKaybol) builder.setTimeoutAfter(d.hedefMs - simdi)
+        // Kartta kalan süre zaten büyük başlıkta: üst satıra ikinci kez yazılmaz (C tasarımı).
+        if (d.kart == null) builder.setSubText(kisa)
 
-        if (d.bolumler.isNotEmpty()) {
-            val (normal, vurgu) = TEMA_RENKLERI[d.tema] ?: TEMA_RENKLERI.getValue("vakit")
-            val stil = Notification.ProgressStyle()
-                .setStyledByProgress(true)
-                .setProgressSegments(
-                    d.bolumler.map {
-                        Notification.ProgressStyle.Segment(it.uzunlukDk).setColor(if (it.vurgulu) vurgu else normal)
-                    }
-                )
-                .setProgress(CanliGuncellemeKurallari.ilerleme(simdi, d.baslangicMs, d.bolumler))
-            builder.setStyle(stil)
-        }
+        // İlerleme çubuğu (ProgressStyle) YOK: sahip kararı 2026-12-16, "anlam ifade etmiyor,
+        // yükleme çubuğu gibi". Uzun gövde (seri hadisi) kesilmesin diye BigText.
+        builder.setStyle(Notification.BigTextStyle().bigText(metin))
+        d.kart?.let { k -> buyukSimge(context, k.simge)?.let { builder.setLargeIcon(it) } }
 
         if (d.kildimTarih != null && d.kildimVakit != null) {
             builder.addAction(
@@ -364,6 +350,16 @@ object CanliGuncelleme {
                     Icon.createWithResource(context, android.R.drawable.checkbox_on_background),
                     m.getString(R.string.countdown_eylem_kildim),
                     kildimPendingIntent(context, d.id, d.kildimTarih, d.kildimVakit)
+                ).build()
+            )
+        }
+        // Kıble yalnız namaz kartında (iftar, sahur ve seride anlamı yok). Android en fazla 3 eylem.
+        if (d.tema in KIBLE_TEMALARI) {
+            builder.addAction(
+                Notification.Action.Builder(
+                    Icon.createWithResource(context, android.R.drawable.ic_menu_compass),
+                    m.getString(R.string.countdown_eylem_kible),
+                    kiblePendingIntent(context)
                 ).build()
             )
         }
@@ -375,6 +371,68 @@ object CanliGuncelleme {
             ).build()
         )
         return builder.build()
+    }
+
+    private val KIBLE_TEMALARI = setOf("vakit", "cuma", "nafile")
+
+    /** Uygulamanın Kıble sekmesi (`namazakisi://kible`, ana ekran kısayoluyla aynı bağlantı). */
+    private fun kiblePendingIntent(context: Context): PendingIntent {
+        val intent = Intent(Intent.ACTION_VIEW, Uri.parse("namazakisi://kible"))
+            .setPackage(context.packageName)
+            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        return PendingIntent.getActivity(
+            context, "kible".hashCode(), intent,
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+        )
+    }
+
+    /**
+     * Uzun kalan süre ("19 dakika", "1 saat 5 dakika") arayüz dilinde, platformun ICU
+     * birim biçimiyle (çoğul kuralları dahil). ICU'da verisi olmayan dil kısa metne düşer.
+     * Rakamlar Batı rakamıyla üretilir; seçilen rakama çağıran çevirir.
+     */
+    private fun uzunKalan(kalanMs: Long, dil: String): String {
+        val dk = CanliGuncellemeKurallari.kalanDakika(kalanMs)
+        val yerel = ULocale.forLanguageTag(dil)
+        if (ULocale.getAvailableLocales().none { it.language == yerel.language }) {
+            return CanliGuncellemeKurallari.kisaMetin(kalanMs, dil)
+        }
+        return try {
+            val bicim = MeasureFormat.getInstance(
+                ULocale.forLanguageTag("$dil-u-nu-latn"), MeasureFormat.FormatWidth.WIDE
+            )
+            val olculer = buildList {
+                if (dk >= 60) add(Measure(dk / 60, MeasureUnit.HOUR))
+                if (dk % 60 != 0L || dk < 60) add(Measure(dk % 60, MeasureUnit.MINUTE))
+            }
+            bicim.formatMeasures(*olculer.toTypedArray())
+        } catch (_: Throwable) {
+            CanliGuncellemeKurallari.kisaMetin(kalanMs, dil)
+        }
+    }
+
+    /** Kartın sağındaki vakit simgesi (vektör → bit eşlem; büyük simge vektörü her cihazda çizmiyor). */
+    private fun buyukSimge(context: Context, simge: String): Icon? {
+        val res = when (simge) {
+            "imsak", "sahur" -> R.drawable.simge_imsak
+            "ogle", "kusluk" -> R.drawable.simge_ogle
+            "ikindi" -> R.drawable.simge_ikindi
+            "aksam", "iftar", "evvabin" -> R.drawable.simge_aksam
+            "yatsi", "teheccud" -> R.drawable.simge_yatsi
+            "cuma" -> R.drawable.simge_cuma
+            "seri" -> R.drawable.simge_seri
+            else -> return null
+        }
+        return try {
+            val cizim = context.getDrawable(res) ?: return null
+            val boyut = (context.resources.displayMetrics.density * 64).toInt().coerceAtLeast(64)
+            val bmp = Bitmap.createBitmap(boyut, boyut, Bitmap.Config.ARGB_8888)
+            cizim.setBounds(0, 0, boyut, boyut)
+            cizim.draw(Canvas(bmp))
+            Icon.createWithBitmap(bmp)
+        } catch (_: Throwable) {
+            null
+        }
     }
 
     private fun kildimPendingIntent(context: Context, id: String, tarih: String, vakit: String): PendingIntent {

@@ -6,7 +6,8 @@
     <string name="countdown_kanal_genel_aciklama">Chaneli ya arifa za muda uliobaki</string>
 
     <string name="countdown_eylem_kildim">Nimeswali</string>
-    <string name="countdown_eylem_durdur">Simamisha</string>
+    <string name="countdown_eylem_durdur">Ficha</string>
+    <string name="countdown_eylem_kible">Kibla</string>
 
     <string name="countdown_yedek_vakit">Harakisha, wakati wa Swala unakaribia kuisha.</string>
     <string name="countdown_yedek_iftar">Muda unakwisha.</string>

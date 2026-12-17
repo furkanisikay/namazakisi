@@ -23,6 +23,7 @@ import { kilinanVakitleriAl } from '../../data/local/LocalNamazServisi';
 import { ozelGunSuzgeciniOku } from '../../data/local/LocalOzelGunOkuyucu';
 import { vakitCanliYukuOlustur, type CanliGuncellemeYuku } from '../../core/sayac/canliGuncelleme';
 import { CANLI_SAYAC_KANALI, type CanliAday } from '../../core/sayac/canliSayacPlani';
+import { canliKarti } from '../../core/sayac/canliKart';
 import { bicim, metin } from '../../core/dil/aktifDil';
 import { VAKIT_ADLARI } from '../../core/utils/muhafizMetinYardimcisi';
 import { CanliSayacPlanlayici, type CanliOgeKarari } from './CanliSayacPlanlayici';
@@ -191,13 +192,16 @@ export class VakitSayacBildirimServisi {
   }
 
   private canliYuku(vakit: VakitZamani): CanliGuncellemeYuku {
-    return vakitCanliYukuOlustur({
-      girisMs: vakit.giris.getTime(),
-      cikisMs: vakit.cikis.getTime(),
-      sayacBaslangicMs: this.sayacBaslangiciMs(vakit),
-      tarih: vakit.tarih,
-      vakit: vakit.vakit,
-    });
+    return {
+      ...vakitCanliYukuOlustur({
+        girisMs: vakit.giris.getTime(),
+        cikisMs: vakit.cikis.getTime(),
+        sayacBaslangicMs: this.sayacBaslangiciMs(vakit),
+        tarih: vakit.tarih,
+        vakit: vakit.vakit,
+      }),
+      kart: canliKarti(vakit.vakit as Exclude<VakitAdi, 'gunes'>, vakit.cikis.getTime()),
+    };
   }
 
   /** Planlayıcıya giden aday (kimlik/başlık/kanal sayacın kendisiyle AYNI). */

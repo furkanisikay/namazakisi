@@ -6,7 +6,8 @@
     <string name="countdown_kanal_genel_aciklama">Umugwi w’amamenyesha y’igihe gisigaye</string>
 
     <string name="countdown_eylem_kildim">Nasenze</string>
-    <string name="countdown_eylem_durdur">Muhagarike</string>
+    <string name="countdown_eylem_durdur">Hisha</string>
+    <string name="countdown_eylem_kible">Ubutumbero</string>
 
     <string name="countdown_yedek_vakit">Mwihute, igihe c’isengesho kiri hafi kurangira.</string>
     <string name="countdown_yedek_iftar">Igihe kiriko kirarangira.</string>

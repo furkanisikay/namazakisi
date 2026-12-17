@@ -6,7 +6,8 @@
     <string name="countdown_kanal_genel_aciklama">Nzela ya mayebisi ya kotanga ntango</string>
 
     <string name="countdown_eylem_kildim">Nasambeli</string>
-    <string name="countdown_eylem_durdur">Botelemisa</string>
+    <string name="countdown_eylem_durdur">Kobomba</string>
+    <string name="countdown_eylem_kible">Qibla</string>
 
     <string name="countdown_yedek_vakit">Bosala noki, ntango ya losambo ekomi pene ya kosila.</string>
     <string name="countdown_yedek_iftar">Ntango ezali kosila.</string>

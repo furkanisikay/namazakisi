@@ -6,7 +6,8 @@
     <string name="countdown_kanal_genel_aciklama">ערוץ להתראות ספירה לאחור</string>
 
     <string name="countdown_eylem_kildim">התפללתי</string>
-    <string name="countdown_eylem_durdur">עצירה</string>
+    <string name="countdown_eylem_durdur">הסתרה</string>
+    <string name="countdown_eylem_kible">קיבלה</string>
 
     <string name="countdown_yedek_vakit">מהרו, זמן התפילה עומד להסתיים.</string>
     <string name="countdown_yedek_iftar">הזמן אוזל.</string>

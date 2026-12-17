@@ -201,6 +201,14 @@ object CanliGuncellemeKurallari {
     )
 
     /**
+     * Öne çıkarılmış kartın başlığı: klasik sayacın baştaki süs simgesi (⏱️ 🌙 🔥) atılır;
+     * Now Bar ve çip kartı uygulama simgesini zaten yanında gösterir.
+     */
+    fun kartBasligi(baslik: String): String = baslik.replace(BAS_SIMGE, "")
+
+    private val BAS_SIMGE = Regex("^[\\p{So}\\p{Sk}\\uFE0F\\u200D\\s]+")
+
+    /**
      * Durum çubuğu çipi metni (`setShortCriticalText`): "12 dk", "1 sa", "1 sa 5 dk"
      * (İngilizce: "12 min", "1 h", "1 h 5 min"). Çip dardır; saniye YOK (canlı saniye
      * sayımını chronometer zaten çizer). [dil] arayüz dilidir (`ArayuzDili`), varsayılan
@@ -251,7 +259,19 @@ object CanliGuncellemeKurallari {
         val bolumler: List<Bolum>,
         val kildimTarih: String?,
         val kildimVakit: String?,
+        val kart: Kart? = null,
     )
+
+    /**
+     * Öne çıkarılmış kartın metni (sahip kararı 2026-12-17): büyük başlık kalan süre
+     * ("{kalan} kaldı", `{kalan}`'ı native her dakika doldurur), altında bitiş saati
+     * ("İkindi vakti 17:47'de çıkıyor"), sağda [simge] (öğe adı: ikindi, iftar, seri…).
+     * Yoksa eski başlık/gövde kullanılır (eski JS ile gelen plan).
+     */
+    data class Kart(val baslik: String, val metin: String, val simge: String)
+
+    /** Kart başlığındaki `{kalan}` yerine uzun kalan süreyi ("19 dakika") koyar. */
+    fun kartBasligiDoldur(sablon: String, kalan: String): String = sablon.replace("{kalan}", kalan)
 
     /** Toplam ilerleme ölçeği (dk) — bölümlerin toplamı. */
     fun toplamDk(bolumler: List<Bolum>): Int = bolumler.sumOf { it.uzunlukDk }
@@ -291,12 +311,19 @@ object CanliGuncellemeKurallari {
         val kildim = o.optJSONObject("kildim")
         val tarih = kildim?.optString("tarih")?.takeIf { TARIH_DESENI.matches(it) }
         val vakit = kildim?.optString("vakit")?.takeIf { it in KILDIM_VAKITLERI }
+        val k = o.optJSONObject("kart")
+        val kart = k?.let {
+            val baslik = it.optString("baslik")
+            val metin = it.optString("metin")
+            if (baslik.isBlank() || metin.isBlank()) null else Kart(baslik, metin, it.optString("simge"))
+        }
         return EkYuk(
             baslangicMs = o.optLong("baslangicMs", 0L),
             bolumler = gecerliBolumler,
             hedefteKaybol = o.optBoolean("hedefteKaybol", false),
             kildimTarih = if (tarih != null && vakit != null) tarih else null,
             kildimVakit = if (tarih != null && vakit != null) vakit else null,
+            kart = kart,
         )
     }
 
@@ -306,6 +333,7 @@ object CanliGuncellemeKurallari {
         val hedefteKaybol: Boolean,
         val kildimTarih: String?,
         val kildimVakit: String?,
+        val kart: Kart? = null,
     )
 
     /** "Kıldım" kuyruğunun kabul ettiği vakitler (`KildimKuyruguKurallari` ile aynı). */
@@ -328,6 +356,9 @@ object CanliGuncellemeKurallari {
         .apply {
             if (d.kildimTarih != null && d.kildimVakit != null) {
                 put("kildim", JSONObject().put("tarih", d.kildimTarih).put("vakit", d.kildimVakit))
+            }
+            if (d.kart != null) {
+                put("kart", JSONObject().put("baslik", d.kart.baslik).put("metin", d.kart.metin).put("simge", d.kart.simge))
             }
         }
         .toString()
@@ -354,6 +385,7 @@ object CanliGuncellemeKurallari {
                 bolumler = ek.bolumler,
                 kildimTarih = ek.kildimTarih,
                 kildimVakit = ek.kildimVakit,
+                kart = ek.kart,
             )
         } catch (_: Exception) {
             null

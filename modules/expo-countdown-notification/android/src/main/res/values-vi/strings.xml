@@ -6,7 +6,8 @@
     <string name="countdown_kanal_genel_aciklama">Kênh cho thông báo đếm ngược</string>
 
     <string name="countdown_eylem_kildim">Tôi đã hành lễ</string>
-    <string name="countdown_eylem_durdur">Dừng</string>
+    <string name="countdown_eylem_durdur">Ẩn</string>
+    <string name="countdown_eylem_kible">Qiblah</string>
 
     <string name="countdown_yedek_vakit">Nhanh lên, giờ Salah sắp kết thúc.</string>
     <string name="countdown_yedek_iftar">Thời gian sắp hết.</string>

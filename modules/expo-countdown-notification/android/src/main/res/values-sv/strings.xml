@@ -6,7 +6,8 @@
     <string name="countdown_kanal_genel_aciklama">Kanal för nedräkningsaviseringar</string>
 
     <string name="countdown_eylem_kildim">Jag har bett</string>
-    <string name="countdown_eylem_durdur">Stoppa</string>
+    <string name="countdown_eylem_durdur">Dölj</string>
+    <string name="countdown_eylem_kible">Qibla</string>
 
     <string name="countdown_yedek_vakit">Skynda dig, bönetiden håller på att ta slut.</string>
     <string name="countdown_yedek_iftar">Tiden börjar ta slut.</string>

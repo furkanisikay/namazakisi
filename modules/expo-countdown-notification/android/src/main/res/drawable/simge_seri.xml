@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Canlı sayaç kartının sağındaki büyük simge: seri, alev. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="64dp" android:height="64dp"
+    android:viewportWidth="88" android:viewportHeight="88">
+    <group>
+        <clip-path android:pathData="M22,0H66A22,22 0 0,1 88,22V66A22,22 0 0,1 66,88H22A22,22 0 0,1 0,66V22A22,22 0 0,1 22,0Z"/>
+        <path android:fillColor="#B71C1C" android:pathData="M0,0h88v88h-88z" />
+        <path android:fillColor="#FF9800" android:pathData="M44,14C50,28 64,36 64,54a20,20 0 0,1 -40,0C24,44 30,38 34,32C35,40 38,44 42,46C40,34 42,24 44,14Z" />
+        <path android:fillColor="#FFEB3B" android:pathData="M44,40C47,48 54,52 54,60a10,10 0 0,1 -20,0C34,54 38,50 40,46C41,50 43,52 45,52C44,48 43,44 44,40Z" />
+    </group>
+</vector>

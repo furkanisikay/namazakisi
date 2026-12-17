@@ -7,7 +7,8 @@
     <string name="countdown_kanal_genel_aciklama">Κανάλι για ειδοποιήσεις αντίστροφης μέτρησης</string>
 
     <string name="countdown_eylem_kildim">Προσευχήθηκα</string>
-    <string name="countdown_eylem_durdur">Διακοπή</string>
+    <string name="countdown_eylem_durdur">Απόκρυψη</string>
+    <string name="countdown_eylem_kible">Κίμπλα</string>
 
     <string name="countdown_yedek_vakit">Βιαστείτε, η ώρα προσευχής λήγει σε λίγο.</string>
     <string name="countdown_yedek_iftar">Ο χρόνος τελειώνει.</string>

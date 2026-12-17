@@ -6,7 +6,8 @@
     <string name="countdown_kanal_genel_aciklama">Kanali për njoftimet e numërimit mbrapsht</string>
 
     <string name="countdown_eylem_kildim">E fala</string>
-    <string name="countdown_eylem_durdur">Ndalo</string>
+    <string name="countdown_eylem_durdur">Fshih</string>
+    <string name="countdown_eylem_kible">Kibla</string>
 
     <string name="countdown_yedek_vakit">Nxitoni, koha e namazit po del.</string>
     <string name="countdown_yedek_iftar">Koha po mbaron.</string>

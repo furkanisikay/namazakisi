@@ -13,6 +13,13 @@ export const sayac: Sozluk['sayac'] = {
     cumaGovde: 'ماوە تا نیوەڕۆ (وتار)',
     nafileGovde: 'ماوە تا کۆتایی کاتی {ad}',
   },
+  kart: {
+    kalan: '{kalan} ماوە',
+    cikis: 'کاتی {ad} لە {saat} تەواو دەبێت',
+    giris: 'کاتی {ad} لە {saat} دەست پێدەکات',
+    sahur: 'پارشێو لە {saat} تەواو دەبێت',
+    seri: 'ڕۆژی زنجیرە لە {saat} تەواو دەبێت',
+  },
   iftar: {
     kanal: 'ژماردنی بەربانگ',
     kanalAciklama: 'ئاگادارکردنەوەی ژماردنی پێچەوانە بۆ کاتی بەربانگ',

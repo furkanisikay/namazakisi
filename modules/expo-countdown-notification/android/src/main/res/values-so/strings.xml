@@ -6,7 +6,8 @@
     <string name="countdown_kanal_genel_aciklama">Kanaalka ogeysiisyada tirinta</string>
 
     <string name="countdown_eylem_kildim">Waan tukaday</string>
-    <string name="countdown_eylem_durdur">Jooji</string>
+    <string name="countdown_eylem_durdur">Qari</string>
+    <string name="countdown_eylem_kible">Qibla</string>
 
     <string name="countdown_yedek_vakit">Degdeg, waqtiga salaaddu wuu dhammaanayaa.</string>
     <string name="countdown_yedek_iftar">Waqtigu wuu yaraanayaa.</string>

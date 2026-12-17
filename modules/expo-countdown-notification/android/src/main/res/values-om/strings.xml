@@ -6,7 +6,8 @@
     <string name="countdown_kanal_genel_aciklama">Chaanaalii beeksisa lakkoofsa duubaa</string>
 
     <string name="countdown_eylem_kildim">Ani salaateera</string>
-    <string name="countdown_eylem_durdur">Dhaabaa</string>
+    <string name="countdown_eylem_durdur">Dhoksi</string>
+    <string name="countdown_eylem_kible">Qiblaa</string>
 
     <string name="countdown_yedek_vakit">Ariifadhu, yeroon salaataa xumuramuuf jira.</string>
     <string name="countdown_yedek_iftar">Yeroon dhumaa jira.</string>

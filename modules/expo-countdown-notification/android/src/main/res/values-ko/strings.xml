@@ -6,7 +6,8 @@
     <string name="countdown_kanal_genel_aciklama">카운트다운 알림 채널</string>
 
     <string name="countdown_eylem_kildim">예배 드렸어요</string>
-    <string name="countdown_eylem_durdur">중지</string>
+    <string name="countdown_eylem_durdur">숨기기</string>
+    <string name="countdown_eylem_kible">예배 방향</string>
 
     <string name="countdown_yedek_vakit">서두르세요. 예배 시간이 곧 끝납니다.</string>
     <string name="countdown_yedek_iftar">시간이 얼마 남지 않았습니다.</string>

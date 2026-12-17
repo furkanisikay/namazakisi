@@ -6,7 +6,8 @@
     <string name="countdown_kanal_genel_aciklama">Канал для сповіщень з відліком</string>
 
     <string name="countdown_eylem_kildim">Молитву здійснено</string>
-    <string name="countdown_eylem_durdur">Зупинити</string>
+    <string name="countdown_eylem_durdur">Сховати</string>
+    <string name="countdown_eylem_kible">Кибла</string>
 
     <string name="countdown_yedek_vakit">Поспішайте, час молитви скоро закінчиться.</string>
     <string name="countdown_yedek_iftar">Час спливає.</string>

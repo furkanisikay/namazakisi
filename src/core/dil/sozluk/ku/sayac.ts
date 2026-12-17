@@ -13,6 +13,13 @@ export const sayac: Sozluk['sayac'] = {
     cumaGovde: 'Dema mayî heta Nîvro (xutbe)',
     nafileGovde: 'Dema mayî heta dawiya {ad}',
   },
+  kart: {
+    kalan: '{kalan} ma',
+    cikis: 'Dema {ad} di {saat} de diqede',
+    giris: 'Dema {ad} di {saat} de dikeve',
+    sahur: 'Paşîv di {saat} de diqede',
+    seri: 'Roja rêzê di {saat} de diqede',
+  },
   iftar: {
     kanal: 'Jimartina fitarê',
     kanalAciklama: 'Agahdariya jimartinê heta dema fitarê',

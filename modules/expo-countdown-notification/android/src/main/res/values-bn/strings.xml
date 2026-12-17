@@ -7,7 +7,8 @@
     <string name="countdown_kanal_genel_aciklama">কাউন্টডাউন নোটিফিকেশনের চ্যানেল</string>
 
     <string name="countdown_eylem_kildim">নামাজ পড়েছি</string>
-    <string name="countdown_eylem_durdur">থামান</string>
+    <string name="countdown_eylem_durdur">লুকান</string>
+    <string name="countdown_eylem_kible">কিবলা</string>
 
     <string name="countdown_yedek_vakit">তাড়াতাড়ি করুন, নামাজের ওয়াক্ত শেষ হতে চলেছে।</string>
     <string name="countdown_yedek_iftar">সময় ফুরিয়ে আসছে।</string>

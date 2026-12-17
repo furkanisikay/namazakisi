@@ -15,6 +15,7 @@ import { zamanTetigiOlustur } from './notifeeTetik';
 import { startCountdown, stopCountdown } from '../../../modules/expo-countdown-notification/src';
 import { Logger } from '../../core/utils/Logger';
 import { canliGuncellemeyeUygunMu, type CanliGuncellemeYuku } from '../../core/sayac/canliGuncelleme';
+import { canliKarti, type CanliKart } from '../../core/sayac/canliKart';
 import type { CanliAday } from '../../core/sayac/canliSayacPlani';
 import type { NowBarOgesi } from '../../core/sayac/nowBar';
 import {
@@ -134,6 +135,12 @@ export abstract class SayacBildirimTemeli {
     };
   }
 
+  /** Kart yalnız Now Bar öğesi olan temalarda (iftar, sahur, seri); vakit kendi kartını verir. */
+  private kart(hedefMs: number): CanliKart | undefined {
+    const t = this.konfig.themeType;
+    return t === 'iftar' || t === 'sahur' || t === 'seri' ? canliKarti(t, hedefMs) : undefined;
+  }
+
   protected nativeCountdownBaslat(bildirimId: string, hedefMs: number, canli?: CanliGuncellemeYuku): void {
     try {
       startCountdown({
@@ -144,7 +151,10 @@ export abstract class SayacBildirimTemeli {
         channelId: this.konfig.kanalId,
         themeType: this.konfig.themeType,
         autoDismissAtTarget: this.konfig.hedefteKaybol ?? false,
-        canli: canli && canliGuncellemeyeUygunMu(this.konfig.themeType) ? canli : undefined,
+        canli:
+          canli && canliGuncellemeyeUygunMu(this.konfig.themeType)
+            ? { ...canli, kart: canli.kart ?? this.kart(hedefMs) }
+            : undefined,
       });
     } catch (error) {
       Logger.error(`${this.konfig.themeType}Sayac`, 'Native countdown baslatilamadi', error);

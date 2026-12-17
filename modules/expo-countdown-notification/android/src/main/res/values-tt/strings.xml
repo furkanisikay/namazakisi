@@ -7,7 +7,8 @@
     <string name="countdown_kanal_genel_aciklama">Кире санау хәбәрнамәләре каналы</string>
 
     <string name="countdown_eylem_kildim">Укыдым</string>
-    <string name="countdown_eylem_durdur">Туктату</string>
+    <string name="countdown_eylem_durdur">Яшерү</string>
+    <string name="countdown_eylem_kible">Кыйбла</string>
 
     <string name="countdown_yedek_vakit">Ашык, намаз вакыты чыгып бара.</string>
     <string name="countdown_yedek_iftar">Вакыт бетеп килә.</string>

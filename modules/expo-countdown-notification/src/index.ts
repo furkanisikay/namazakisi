@@ -53,6 +53,8 @@ export interface CanliGuncellemeSecenekleri {
     bolumler: CanliIlerlemeBolumu[];
     /** Yalniz vakit sayacinda: "Kildim" eylemi (ortak Kildim kuyruguna gider). */
     kildim?: { tarih: string; vakit: string };
+    /** Kart: buyuk baslik `{kalan}` (native her dakika doldurur), alt metin, sagdaki simge. */
+    kart?: { baslik: string; metin: string; simge: string };
 }
 
 /**
@@ -195,6 +197,7 @@ export function startCountdown(config: CountdownConfig): void {
                 baslangicMs: config.canli.baslangicMs,
                 bolumler: config.canli.bolumler,
                 kildim: config.canli.kildim,
+                kart: config.canli.kart,
                 hedefteKaybol: config.autoDismissAtTarget ?? false,
             })
         );

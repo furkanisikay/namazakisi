@@ -7,7 +7,8 @@
     <string name="countdown_kanal_genel_aciklama">ಕೌಂಟ್‌ಡೌನ್ ಅಧಿಸೂಚನೆಗಳ ಚಾನಲ್</string>
 
     <string name="countdown_eylem_kildim">ನಮಾಝ್ ಮಾಡಿದೆ</string>
-    <string name="countdown_eylem_durdur">ನಿಲ್ಲಿಸಿ</string>
+    <string name="countdown_eylem_durdur">ಮರೆಮಾಡಿ</string>
+    <string name="countdown_eylem_kible">ಕಿಬ್ಲಾ</string>
 
     <string name="countdown_yedek_vakit">ಬೇಗ ಮಾಡಿರಿ, ನಮಾಝ್ ಸಮಯ ಮುಗಿಯಲಿದೆ.</string>
     <string name="countdown_yedek_iftar">ಸಮಯ ಕಡಿಮೆಯಾಗುತ್ತಿದೆ.</string>

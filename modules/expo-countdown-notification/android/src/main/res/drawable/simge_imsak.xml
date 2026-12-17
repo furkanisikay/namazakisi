@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Canlı sayaç kartının sağındaki büyük simge: imsak / sahur, şafak. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="64dp" android:height="64dp"
+    android:viewportWidth="88" android:viewportHeight="88">
+    <group>
+        <clip-path android:pathData="M22,0H66A22,22 0 0,1 88,22V66A22,22 0 0,1 66,88H22A22,22 0 0,1 0,66V22A22,22 0 0,1 22,0Z"/>
+        <path android:fillColor="#283593" android:pathData="M0,0h88v88h-88z" />
+        <path android:fillColor="#5C6BC0" android:pathData="M0,48h88v40h-88z" />
+        <path android:fillColor="#FFCC80" android:pathData="M28,62a16,16 0 1,0 32,0a16,16 0 1,0 -32,0Z" />
+        <path android:fillColor="#3949AB" android:pathData="M0,62h88v26h-88z" />
+        <path android:fillColor="#FFFFFF" android:pathData="M17.5,20a2.5,2.5 0 1,0 5.0,0a2.5,2.5 0 1,0 -5.0,0Z" />
+        <path android:fillColor="#FFFFFF" android:pathData="M64,16a2,2 0 1,0 4,0a2,2 0 1,0 -4,0Z" />
+        <path android:fillColor="#C5CAE9" android:pathData="M50.4,30a1.6,1.6 0 1,0 3.2,0a1.6,1.6 0 1,0 -3.2,0Z" />
+        <path android:strokeColor="#9FA8DA" android:strokeWidth="4" android:strokeLineCap="round" android:pathData="M14,72h60M26,80h36"/>
+    </group>
+</vector>

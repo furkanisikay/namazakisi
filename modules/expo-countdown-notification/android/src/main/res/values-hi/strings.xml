@@ -7,7 +7,8 @@
     <string name="countdown_kanal_genel_aciklama">उल्टी गिनती की सूचनाओं के लिए</string>
 
     <string name="countdown_eylem_kildim">नमाज़ पढ़ ली</string>
-    <string name="countdown_eylem_durdur">रोकें</string>
+    <string name="countdown_eylem_durdur">छिपाएँ</string>
+    <string name="countdown_eylem_kible">क़िबला</string>
 
     <string name="countdown_yedek_vakit">जल्दी करें, नमाज़ का वक़्त ख़त्म होने वाला है।</string>
     <string name="countdown_yedek_iftar">वक़्त कम हो रहा है।</string>

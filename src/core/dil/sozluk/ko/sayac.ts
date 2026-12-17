@@ -13,6 +13,13 @@ export const sayac: Sozluk['sayac'] = {
     cumaGovde: '정오 예배(설교)까지 남은 시간',
     nafileGovde: '{ad} 예배 시간 종료까지 남은 시간',
   },
+  kart: {
+    kalan: '{kalan} 남음',
+    cikis: '{ad} 예배 시간이 {saat}에 끝납니다',
+    giris: '{ad} 예배 시간이 {saat}에 시작됩니다',
+    sahur: '수후르가 {saat}에 끝납니다',
+    seri: '연속 기록일이 {saat}에 끝납니다',
+  },
   iftar: {
     kanal: '이프타르 카운트다운',
     kanalAciklama: '이프타르 시간까지의 카운트다운 알림',

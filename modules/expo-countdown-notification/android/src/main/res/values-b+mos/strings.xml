@@ -6,7 +6,8 @@
     <string name="countdown_kanal_genel_aciklama">Sõdg kibarã sore</string>
 
     <string name="countdown_eylem_kildim">M pʋʋsa</string>
-    <string name="countdown_eylem_durdur">Bas-y</string>
+    <string name="countdown_eylem_durdur">Solg-y</string>
+    <string name="countdown_eylem_kible">Kiblã</string>
 
     <string name="countdown_yedek_vakit">Yãg-y, pʋʋsg wakatã na n sa masã.</string>
     <string name="countdown_yedek_iftar">Wakatã saada.</string>

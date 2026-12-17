@@ -7,7 +7,8 @@
     <string name="countdown_kanal_genel_aciklama">Canal de las notificaciones de cuenta atrás</string>
 
     <string name="countdown_eylem_kildim">Ya recé</string>
-    <string name="countdown_eylem_durdur">Detener</string>
+    <string name="countdown_eylem_durdur">Ocultar</string>
+    <string name="countdown_eylem_kible">Alquibla</string>
 
     <string name="countdown_yedek_vakit">Dese prisa, la hora del rezo está a punto de terminar.</string>
     <string name="countdown_yedek_iftar">Se acerca el iftar.</string>

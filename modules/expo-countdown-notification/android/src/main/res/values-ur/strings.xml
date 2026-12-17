@@ -7,7 +7,8 @@
     <string name="countdown_kanal_genel_aciklama">الٹی گنتی کی اطلاعات کے لیے</string>
 
     <string name="countdown_eylem_kildim">نماز پڑھ لی</string>
-    <string name="countdown_eylem_durdur">روکیں</string>
+    <string name="countdown_eylem_durdur">چھپائیں</string>
+    <string name="countdown_eylem_kible">قبلہ</string>
 
     <string name="countdown_yedek_vakit">جلدی کریں، نماز کا وقت ختم ہونے والا ہے۔</string>
     <string name="countdown_yedek_iftar">وقت کم ہو رہا ہے۔</string>

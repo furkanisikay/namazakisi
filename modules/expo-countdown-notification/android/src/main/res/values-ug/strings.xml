@@ -7,7 +7,8 @@
     <string name="countdown_kanal_genel_aciklama">تەتۈر ساناش ئۇقتۇرۇشلىرى قانىلى</string>
 
     <string name="countdown_eylem_kildim">ناماز ئوقۇدۇم</string>
-    <string name="countdown_eylem_durdur">توختىتىش</string>
+    <string name="countdown_eylem_durdur">يوشۇرۇش</string>
+    <string name="countdown_eylem_kible">قىبلە</string>
 
     <string name="countdown_yedek_vakit">ئالدىرا، ۋاقىتنىڭ چىقىشىغا ئاز قالدى.</string>
     <string name="countdown_yedek_iftar">ۋاقىت تارىيىۋاتىدۇ.</string>

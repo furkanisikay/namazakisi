@@ -238,6 +238,7 @@ describe('SahurSayacBildirimServisi', () => {
         { uzunlukDk: 420, vurgulu: false },
         { uzunlukDk: 60, vurgulu: true },
       ],
+      kart: expect.objectContaining({ baslik: '{kalan} kaldı', simge: 'sahur' }),
     });
   });
 

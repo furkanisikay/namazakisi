@@ -7,7 +7,8 @@
     <string name="countdown_kanal_genel_aciklama">ගණන් කිරීමේ දැනුම්දීම් සඳහා නාලිකාව</string>
 
     <string name="countdown_eylem_kildim">ඉටු කළෙමි</string>
-    <string name="countdown_eylem_durdur">නවත්වන්න</string>
+    <string name="countdown_eylem_durdur">සඟවන්න</string>
+    <string name="countdown_eylem_kible">කිබ්ලාව</string>
 
     <string name="countdown_yedek_vakit">ඉක්මන් කරන්න, සලාත් වේලාව අවසන් වීමට ආසන්නයි.</string>
     <string name="countdown_yedek_iftar">වේලාව අඩු වෙමින් පවතී.</string>
