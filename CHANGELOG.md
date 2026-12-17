@@ -5,6 +5,11 @@ Bu dosyada projenin tüm önemli değişiklikleri belgelenmiştir.
 Format [Keep a Changelog](https://keepachangelog.com/tr/1.0.0/) standardına dayanmaktadır.
 [Semantik Sürümleme](https://semver.org/lang/tr/) kullanılmaktadır.
 
+## [0.79.0] - 2026-12-17
+
+### Eklendi
+- [android] canlı sayaç kartı yenilendi, Gemini adı ve yükleme çubuğu kalktı (#435)
+
 ## [0.78.0] - 2026-12-15
 
 ### Eklendi
