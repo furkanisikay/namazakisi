@@ -70,6 +70,8 @@ object CanliGuncelleme {
      * (androidx `NotificationCompat.EXTRA_REQUEST_PROMOTED_ONGOING` ile aynı dize).
      */
     private const val EKSTRA_ONE_CIKAR = "android.requestPromotedOngoing"
+    private const val SAMSUNG_OTOMASYON = "android.ongoingActivityNoti.automation"
+    private const val SAMSUNG_OTOMASYON_PAKETI = "android.ongoingActivityNoti.automationPackage"
 
     /**
      * "Kıldım" yönlendirmesi: uygulamanın `kildim/SayacKildimAlici`'si bu eylemi
@@ -331,9 +333,18 @@ object CanliGuncelleme {
             .setCategory(Notification.CATEGORY_ALARM)
             // Saat kendi yüzeyini çiziyor (#281): telefondaki sayaç köprülenmesin.
             .setLocalOnly(true)
-            // Samsung'un "ongoingActivityNoti.automation" işareti EKLENMEZ: One UI 9 kartı
-            // "Gemini Intelligence" adı ve simgesiyle çiziyor (saha, 2026-12-16).
-            .addExtras(Bundle().apply { putBoolean(EKSTRA_ONE_CIKAR, true) })
+            .addExtras(
+                Bundle().apply {
+                    putBoolean(EKSTRA_ONE_CIKAR, true)
+                    // One UI 8.5+ düz Android öne çıkarmasını Now Bar'a almıyor; Samsung'un
+                    // "otomasyon" işareti izin listesini atlatıyor. Bedeli: One UI 9 kartı
+                    // "Gemini Intelligence" adıyla çiziyor; sahip kararı (2026-12-22) Now Bar'da kalmak.
+                    if (PilAyarlari.samsungMu()) {
+                        putBoolean(SAMSUNG_OTOMASYON, true)
+                        putString(SAMSUNG_OTOMASYON_PAKETI, context.packageName)
+                    }
+                }
+            )
 
         if (d.hedefteKaybol) builder.setTimeoutAfter(d.hedefMs - simdi)
         // Kartta kalan süre zaten büyük başlıkta: üst satıra ikinci kez yazılmaz (C tasarımı).
