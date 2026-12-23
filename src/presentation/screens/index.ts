@@ -47,6 +47,7 @@ export { KildimUygulamalariSayfasi } from './KildimUygulamalariSayfasi';
 export { OtomasyonRehberiSayfasi } from './OtomasyonRehberiSayfasi';
 export { DebugLogsSayfasi } from './DebugLogsSayfasi';
 export { TakvimAyarlariSayfasi } from './TakvimAyarlariSayfasi';
+export { NamazRehberiSayfasi } from './NamazRehberiSayfasi';
 export { NelerYeniSayfasi } from './NelerYeniSayfasi';
 export { YedeklemeSayfasi } from './Yedekleme/YedeklemeSayfasi';
 export { IceAktarmaSihirbaziSayfasi } from './Yedekleme/IceAktarmaSihirbazi/IceAktarmaSihirbaziSayfasi';

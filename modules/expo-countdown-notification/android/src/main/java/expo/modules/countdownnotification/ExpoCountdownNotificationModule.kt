@@ -572,6 +572,20 @@ class ExpoCountdownNotificationModule : Module() {
             promise.resolve(duzey)
         }
 
+        /** Namaz rehberi: metni okur, SOZ BITINCE cozulur (bitti | sustu | ses-yok | hata). */
+        AsyncFunction("rehberAnlat") { metin: String, yavas: Boolean, promise: Promise ->
+            val context = appContext.reactContext
+            if (context == null) {
+                promise.resolve(RehberAnlatici.HATA)
+            } else {
+                RehberAnlatici.anlat(context, metin, yavas) { promise.resolve(it) }
+            }
+        }
+
+        AsyncFunction("rehberSus") {
+            RehberAnlatici.sus()
+        }
+
         /**
          * Cihazda anons dilinin TTS verisi kurulu mu? (Ekran uyari gosterebilsin diye.) Ad
          * geriye uyumluluk icin "tr" kalir; soru kayitli anons dilini sorar.

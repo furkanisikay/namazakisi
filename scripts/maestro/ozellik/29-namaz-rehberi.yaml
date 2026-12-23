@@ -1,0 +1,50 @@
+# tohum: ozellik
+# 3B namaz rehberi: ana ekrandaki "Namaz rehberi" bağlantısından açılır, figür ve duruş değişir,
+# geri tuşu ana ekrana döner; Ayarlar'daki satır da aynı sayfayı açar.
+# Emülatörde çizim yazılımla yapılır: bekleme süreleri bu yüzden uzun, hız ölçüsü sayılmaz.
+appId: com.furkanisikay.namazakisi
+---
+- runFlow: _acilis.yaml
+- scrollUntilVisible:
+    element:
+      text: "Namaz rehberi"
+    direction: DOWN
+    timeout: 30000
+    waitToSettleTimeoutMs: 1500
+- takeScreenshot: ozk/90-rehber-ana-ekran
+- tapOn: "Namaz rehberi"
+- extendedWaitUntil:
+    visible: "Oynat"
+    timeout: 60000
+- extendedWaitUntil:
+    notVisible: "Sahne hazırlanıyor"
+    timeout: 180000
+- takeScreenshot: ozk/91-rehber-acilis
+# WebView ekran dışındaki duruşu ağaca koymaz: önce şerit kaydırılır
+- swipe:
+    start: 90%, 80%
+    end: 25%, 80%
+    duration: 800
+- extendedWaitUntil:
+    visible: "Birinci secde.*"
+    timeout: 60000
+- tapOn: "Birinci secde.*"
+- waitForAnimationToEnd:
+    timeout: 20000
+- takeScreenshot: ozk/92-rehber-secde
+- tapOn: "Kadın"
+# yazılımla çizimde yeni figürün ilk karesi yarım dakikayı bulur
+- waitForAnimationToEnd:
+    timeout: 60000
+- takeScreenshot: ozk/93-rehber-kadin
+- back
+# ana ekrandan açıldı: geri dönüş ana ekrana
+- extendedWaitUntil:
+    visible: "Günlük Akış"
+    timeout: 20000
+- tapOn: "Ayarlar"
+- runFlow:
+    file: _liste-kaydir.yaml
+    env:
+      HEDEF: "Namaz rehberi.*"
+- takeScreenshot: ozk/94-rehber-ayarlar-satiri

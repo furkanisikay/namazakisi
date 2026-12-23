@@ -1,0 +1,10 @@
+{
+  "name": "namaz-rehberi-sayfasi",
+  "private": true,
+  "license": "GPL-3.0-or-later",
+  "scripts": { "paketle": "node paketle.mjs" },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "three": "0.187.0"
+  }
+}

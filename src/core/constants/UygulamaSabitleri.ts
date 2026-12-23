@@ -297,6 +297,8 @@ export const DEPOLAMA_ANAHTARLARI = {
   IOS_SESSIZ_KURULUM: '@namaz_akisi/ios_sessiz_kurulum',
   // "Basılı tutun: cemaatle" ipucu ilk cemaat işaretinden sonra kaybolur; ekran kolaylığı → yedeklenmez.
   CEMAAT_IPUCU_KULLANILDI: '@namaz_akisi/cemaat_ipucu_kullanildi',
+  // 3B namaz rehberi: seçili figür, açık yön işaretleri, ipucu görüldü mü. Ekran kolaylığı → yedeklenmez.
+  NAMAZ_REHBERI_TERCIHI: '@namaz_akisi/namaz_rehberi_tercihi',
   // Tablet ev ekranı modu — cihaza özgü (o tablet mutfakta duruyor), YEDEKLENMEZ.
   EV_EKRANI_AYARI: '@namaz_akisi/ev_ekrani_ayari',
   // "Hatırlatmaları bu cihazda kur" (tek beyin): ana telefon mu, ikinci cihaz mı.

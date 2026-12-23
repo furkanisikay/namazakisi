@@ -29,6 +29,9 @@ interface AnonsNativeModule {
     kullanilmayanlariSil(korunacak: string[], onek: string): Promise<number>;
     konus(metin: string): Promise<boolean>;
     sustur(): Promise<void>;
+    /** Namaz rehberi anlatımı (yeni köprü — eski native'de yoktur). */
+    anlat?(metin: string, yavas: boolean): Promise<string>;
+    anlatimiSustur?(): Promise<void>;
     /** Kendi ses dosyası (yeni köprü — eski native'de yoktur). */
     sesIceAktar?(kaynakUri: string, gorunenAd: string): Promise<unknown>;
     iceAktarilanSesler?(): Promise<unknown>;
@@ -253,4 +256,20 @@ export async function sesDosyasiUri(dosyaAdi: string): Promise<string | null> {
     } catch {
         return null;
     }
+}
+
+/** Namaz rehberi (iOS): metni Türkçe okur, söz BİTİNCE çözülür (bitti | sustu | ses-yok | hata). Asla fırlatmaz. */
+export async function rehberAnlat(metin: string, yavas: boolean): Promise<'bitti' | 'sustu' | 'ses-yok' | 'hata'> {
+    if (!kullanilabilirMi() || !ExpoMuhafizAnons?.anlat) return 'hata';
+    try {
+        return (await ExpoMuhafizAnons.anlat(metin, yavas)) as 'bitti' | 'sustu' | 'ses-yok' | 'hata';
+    } catch {
+        return 'hata';
+    }
+}
+
+/** Süren rehber anlatımını keser (idempotent). */
+export async function rehberSus(): Promise<void> {
+    if (!kullanilabilirMi()) return;
+    await ExpoMuhafizAnons?.anlatimiSustur?.().catch(() => undefined);
 }

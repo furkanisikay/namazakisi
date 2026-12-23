@@ -85,6 +85,26 @@ export interface YeniOzellik {
 export type YeniOzellikCevirisi = Pick<YeniOzellik, 'baslik' | 'aciklama' | 'detayAciklama' | 'ctaEtiketi' | 'detaylar'>;
 
 export const YENI_OZELLIKLER: YeniOzellik[] = [
+    // 3B namaz rehberi: `ceviri` yok → yalnız Türkçe arayüzde duyurulur (rehber de yalnız Türkçe).
+    {
+        id: 'namaz-rehberi',
+        platformlar: ['android', 'ios'],
+        surum: '0.80.0',
+        tarih: '2026-12-24',
+        baslik: 'Namazın kılınışını üç boyutlu izleyin',
+        aciklama:
+            'Namaz rehberi iki rekâtı baştan sona, her yandan bakabildiğiniz bir figürle gösterir. Erkek ve kadın için ayrıdır.',
+        detayAciklama:
+            'Bir duruşa dokunun, figürü parmağınızla döndürün, isterseniz yavaşlatın. Rehber internet olmadan da çalışır.',
+        ikon: 'pray',
+        hedefSayfa: 'NamazRehberi',
+        ctaEtiketi: 'Rehberi açın',
+        kartGoster: true,
+        detaylar: [
+            'Bakışın, ellerin ve ayakların yönünü gösteren işaretleri açıp kapatabilirsiniz',
+            'Sesli anlatım her duruşta ne yapılacağını okur ve bitince sonraki duruşa geçer',
+        ],
+    },
     // Cemaatle kıldım: Kıldım'a basılı tutma (tek dokunuş tek başına kalır), +3 ek puan, aylık sayı.
     {
         id: 'cemaatle-kildim',

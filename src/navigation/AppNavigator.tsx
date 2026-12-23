@@ -8,7 +8,7 @@ import * as React from 'react';
 import { useState, useEffect, useCallback } from 'react';
 import { createBottomTabNavigator, BottomTabBar, type BottomTabBarProps } from '@react-navigation/bottom-tabs';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
-import { NavigationContainer, useNavigationContainerRef, type NavigatorScreenParams } from '@react-navigation/native';
+import { NavigationContainer, getFocusedRouteNameFromRoute, useNavigationContainerRef, type NavigatorScreenParams } from '@react-navigation/native';
 import type { NativeStackNavigationProp, NativeStackNavigationOptions } from '@react-navigation/native-stack';
 import { Dimensions, Platform, Text, StyleSheet, View, useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -67,6 +67,7 @@ import {
   TakvimAyarlariSayfasi,
   SeferilikAyarlariSayfasi,
   HesapYontemiSayfasi,
+  NamazRehberiSayfasi,
   NelerYeniSayfasi,
   YedeklemeSayfasi,
   IceAktarmaSihirbaziSayfasi,
@@ -78,6 +79,7 @@ import { DilAyarlariSayfasi } from '../presentation/screens/DilAyarlariSayfasi';
 import { KAZA_EKRAN_BASLIKLARI, type KazaStackParamList } from './kazaEkranlari';
 import { DEPOLAMA_ANAHTARLARI } from '../core/constants/UygulamaSabitleri';
 import { useRenkler } from '../core/theme';
+import { NAMAZ_REHBERI_BASLIK } from '../core/rehber/namazRehberi';
 import { canli, metin } from '../core/dil/aktifDil';
 import type { Sozluk } from '../core/dil/sozluk/tr';
 import { useMetin } from '../presentation/hooks/useMetin';
@@ -162,6 +164,7 @@ const AYARLAR_EKRAN_TANIMLARI: Record<
   // Duvar kâğıdı düzenleyicisi kendi üst çubuğunu taşır (Vazgeçin / Uygulayın); kaydırma
   // hareketi yazıyı taşıdığı için iOS'ta kenardan geri kaydırma kapalı.
   DuvarDuzenleyici: { component: DuvarDuzenleyiciSayfasi, options: { headerShown: false, gestureEnabled: false } },
+  NamazRehberi: { component: NamazRehberiSayfasi, baslik: () => NAMAZ_REHBERI_BASLIK },
   Yardim: { component: YardimSayfasi, baslik: (e) => e.Yardim },
   Camilerim: { component: CamilerimSayfasi, baslik: (e) => e.Camilerim },
   KonumAyarlari: { component: KonumAyarlariSayfasi, baslik: (e) => e.KonumAyarlari },
@@ -484,8 +487,12 @@ const MainTabs: React.FC = () => {
       <Tab.Screen
         name="Ayarlar"
         component={AyarlarStack}
-        options={{
+        options={({ route }) => ({
           headerShown: false,
+          // Rehber dikey alanın tamamını kullanır; kısa telefonda sekme çubuğu figürü küçültüyordu.
+          ...(gezinme === 'alt' && getFocusedRouteNameFromRoute(route) === 'NamazRehberi'
+            ? { tabBarStyle: { display: 'none' as const } }
+            : {}),
           tabBarLabel: sekme.ayarlar,
           // Okunmamış yeni özellik varsa küçük nokta rozeti (anasayfa akışını bozmaz)
           tabBarBadge: okunmamisVarMi ? '' : undefined,
@@ -502,7 +509,7 @@ const MainTabs: React.FC = () => {
           tabBarIcon: ({ focused }) => (
             <FontAwesome5 name="cog" size={20} color={focused ? renkler.birincil : renkler.metinIkincil} />
           ),
-        }}
+        })}
       />
     </Tab.Navigator>
     {/* Gezinmenin ÜSTÜNDE (kardeş, sonra çizilir); Split View'da gösterilmez. */}

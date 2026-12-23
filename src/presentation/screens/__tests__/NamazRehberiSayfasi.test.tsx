@@ -1,0 +1,121 @@
+import * as React from 'react';
+import { act, fireEvent, render, waitFor } from '@testing-library/react-native';
+import { Linking } from 'react-native';
+
+const mockCagir = jest.fn();
+jest.mock('@expo/dom-webview', () => {
+  const R = jest.requireActual('react');
+  const { View } = jest.requireActual('react-native');
+  return {
+    WebView: R.forwardRef((props: object, ref: unknown) => {
+      R.useImperativeHandle(ref, () => ({ injectJavaScript: mockCagir }));
+      return R.createElement(View, props);
+    }),
+  };
+});
+const mockKeepAwake = jest.fn();
+jest.mock('expo-keep-awake', () => ({ useKeepAwake: () => mockKeepAwake() }));
+const mockVarlik = jest.fn();
+jest.mock('../../../data/local/rehberVarliklari', () => ({ rehberVarliklariniAl: () => mockVarlik() }));
+const mockAnlat = jest.fn();
+const mockSus = jest.fn();
+jest.mock('../../../domain/services/RehberAnlatimServisi', () => ({
+  rehberAnlat: (...a: unknown[]) => mockAnlat(...a),
+  rehberSus: () => mockSus(),
+}));
+
+import { NamazRehberiSayfasi } from '../NamazRehberiSayfasi';
+import { Depolama } from '../../../data/local/Depolama';
+import { DEPOLAMA_ANAHTARLARI } from '../../../core/constants/UygulamaSabitleri';
+
+const ANAHTAR = DEPOLAMA_ANAHTARLARI.NAMAZ_REHBERI_TERCIHI;
+const VERI = { oda: 'file:///o', erkek: 'file:///e', kadin: 'file:///k' };
+
+beforeEach(async () => {
+  jest.clearAllMocks();
+  mockVarlik.mockResolvedValue({ sayfa: 'file:///s.html', veri: VERI });
+  mockAnlat.mockResolvedValue('bitti');
+  mockSus.mockResolvedValue(undefined);
+  await Depolama.sil(ANAHTAR);
+});
+
+async function ac() {
+  const ekran = await render(<NamazRehberiSayfasi />);
+  const web = await waitFor(() => ekran.getByTestId('rehber-web'));
+  const mesaj = (m: object) =>
+    act(async () => {
+      ekran.getByTestId('rehber-web').props.onMessage({ nativeEvent: { data: JSON.stringify(m) } });
+    });
+  return { ekran, web, mesaj };
+}
+
+describe('NamazRehberiSayfasi', () => {
+  it('sayfayı uygulamanın içindeki dosyalarla ve saklanan tercihle açar', async () => {
+    await Depolama.yaz(ANAHTAR, { cins: 'kadin' });
+    const { web } = await ac();
+    expect(web.props.source).toEqual({ uri: 'file:///s.html' });
+    expect(web.props.injectedJavaScriptObject).toMatchObject({ veri: VERI, saklanan: { cins: 'kadin' } });
+  });
+
+  it('ana ekrandan açıldıysa geri dönüş ana ekrana gider, Ayarlar\'dan açıldıysa gitmez', async () => {
+    for (const [anaEkrandan, eylem, sayi] of [[true, 'POP', 1], [true, 'POP_TO_TOP', 0], [undefined, 'POP', 0]] as const) {
+      const git = jest.fn();
+      let kaldir: (e: { data: { action: { type: string } } }) => void = () => undefined;
+      const navigation = { addListener: (_: string, c: typeof kaldir) => ((kaldir = c), jest.fn()), getParent: () => ({ navigate: git }) };
+      const ekran = await render(<NamazRehberiSayfasi route={{ params: { anaEkrandan } }} navigation={navigation} />);
+      kaldir({ data: { action: { type: eylem } } });
+      await new Promise((r) => setTimeout(r, 5));
+      expect(git).toHaveBeenCalledTimes(sayi);
+      await ekran.unmount();
+    }
+  });
+
+  it('tercihleri birleştirerek saklar', async () => {
+    const { mesaj } = await ac();
+    await mesaj({ tur: 'sakla', anahtar: 'cins', deger: 'kadin' });
+    await mesaj({ tur: 'sakla', anahtar: 'ipucu', deger: true });
+    await waitFor(async () => expect(await Depolama.oku(ANAHTAR)).toEqual({ cins: 'kadin', ipucu: true }));
+  });
+
+  it('sözü okur, bitince aynı numarayla sayfaya bildirir; ekrandan çıkınca susar', async () => {
+    const { ekran, mesaj } = await ac();
+    await mesaj({ tur: 'soyle', no: 7, metin: 'Rükû.', yavas: true });
+    expect(mockAnlat).toHaveBeenCalledWith('Rükû.', true);
+    expect(mockCagir).toHaveBeenCalledWith(expect.stringContaining("sozBitti(7,'bitti')"));
+    mockSus.mockClear();
+    await ekran.unmount();
+    expect(mockSus).toHaveBeenCalled();
+  });
+
+  it('ekranı yalnız oynarken açık tutar', async () => {
+    const { mesaj } = await ac();
+    expect(mockKeepAwake).not.toHaveBeenCalled();
+    await mesaj({ tur: 'oyna', acik: true });
+    expect(mockKeepAwake).toHaveBeenCalled();
+  });
+
+  it('kaynak bağlantısı sabit adrese gider, sayfadan gelen adres kullanılmaz', async () => {
+    const url = jest.spyOn(Linking, 'openURL').mockResolvedValue(true as never);
+    const { mesaj } = await ac();
+    await mesaj({ tur: 'kaynak', adres: 'https://kotu.example' });
+    expect(url).toHaveBeenCalledWith('https://doi.org/10.48623/APERTA.252060');
+  });
+
+  it('dosyalar açılamazsa hata gösterir, "Tekrar deneyin" yeniden açar', async () => {
+    mockVarlik.mockRejectedValueOnce(new Error('yok'));
+    const ekran = await render(<NamazRehberiSayfasi />);
+    const dugme = await waitFor(() => ekran.getByText('Tekrar deneyin'));
+    await fireEvent.press(dugme);
+    await waitFor(() => ekran.getByTestId('rehber-web'));
+  });
+
+  it('sistem sayfayı kapatırsa yeniden kurar, üçüncüde durup hata gösterir', async () => {
+    const { ekran } = await ac();
+    for (let i = 0; i < 3; i++) {
+      const web = await waitFor(() => ekran.getByTestId('rehber-web'));
+      await act(async () => web.props.onRenderProcessGone());
+    }
+    await waitFor(() => ekran.getByText('Tekrar deneyin'));
+    expect(mockVarlik).toHaveBeenCalledTimes(3);
+  });
+});

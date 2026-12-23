@@ -31,7 +31,12 @@ const iceAktarilanSesler = jest.fn().mockResolvedValue([]);
 const iceAktarilanSesiSil = jest.fn().mockResolvedValue(false);
 const sesDosyasiUri = jest.fn().mockResolvedValue(null);
 
+const rehberAnlat = jest.fn().mockResolvedValue('hata');
+const rehberSus = jest.fn().mockResolvedValue(undefined);
+
 module.exports = {
+  rehberAnlat,
+  rehberSus,
   anonsModuluVarMi,
   trSesTanimlayici,
   klipVarMi,
