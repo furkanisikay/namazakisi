@@ -25,6 +25,7 @@ Ne zaman okunur: `NamazRehberiSayfasi`, `assets/rehber/`, `scripts/rehber/` ya d
 | sayfa → uygulama | `postMessage` | `acildi` · `hazir` (açılış süreleri, günlüğe yazılır) · `sakla` · `soyle` · `sus` · `oyna` · `bilgi` · `kaynak` (tipler `RehberMesaji`) |
 
 Kaynak bağlantısının adresi sayfadan alınmaz, ekranda sabittir. Android'de WebView deposu kapalı → tercihleri uygulama saklar (`NAMAZ_REHBERI_TERCIHI`, yedeklenmez).
+- **Geri dönüş açılan yere:** ana ekran bağlantısı `anaEkrandan` parametresiyle açar; sayfa Ayarlar yığınında yaşadığı için kapanınca sekmeyi kendisi ana ekrana çevirir.
 
 ## Sesli anlatım
 - `RehberAnlatimServisi` → Android `RehberAnlatici.kt` (`rehberAnlat`/`rehberSus`), iOS `ExpoMuhafizAnonsModule` (`anlat`/`anlatimiSustur`). Söz **bitince** çözülür: `bitti | sustu | ses-yok | hata`; baştan sona oynatmada sonraki duruşa o zaman geçilir.

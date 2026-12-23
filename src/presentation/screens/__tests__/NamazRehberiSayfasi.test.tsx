@@ -57,6 +57,19 @@ describe('NamazRehberiSayfasi', () => {
     expect(web.props.injectedJavaScriptObject).toMatchObject({ veri: VERI, saklanan: { cins: 'kadin' } });
   });
 
+  it('ana ekrandan açıldıysa geri dönüş ana ekrana gider, Ayarlar\'dan açıldıysa gitmez', async () => {
+    for (const [anaEkrandan, eylem, sayi] of [[true, 'POP', 1], [true, 'POP_TO_TOP', 0], [undefined, 'POP', 0]] as const) {
+      const git = jest.fn();
+      let kaldir: (e: { data: { action: { type: string } } }) => void = () => undefined;
+      const navigation = { addListener: (_: string, c: typeof kaldir) => ((kaldir = c), jest.fn()), getParent: () => ({ navigate: git }) };
+      const ekran = await render(<NamazRehberiSayfasi route={{ params: { anaEkrandan } }} navigation={navigation} />);
+      kaldir({ data: { action: { type: eylem } } });
+      await new Promise((r) => setTimeout(r, 5));
+      expect(git).toHaveBeenCalledTimes(sayi);
+      await ekran.unmount();
+    }
+  });
+
   it('tercihleri birleştirerek saklar', async () => {
     const { mesaj } = await ac();
     await mesaj({ tur: 'sakla', anahtar: 'cins', deger: 'kadin' });

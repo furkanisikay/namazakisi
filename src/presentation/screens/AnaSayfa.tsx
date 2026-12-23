@@ -200,9 +200,10 @@ export const AnaSayfa: React.FC = () => {
     });
   }, [navigation]);
   const rehberiAc = useCallback(() => {
-    // `initial: false`: geri tuşu Ayarlar köküne iner, yığın köksüz kalmaz.
+    // `initial: false`: Ayarlar yığını köksüz kalmaz; `anaEkrandan`: geri dönüş yine bu ekrana gelir.
     (navigation as unknown as { navigate?: (ad: string, p?: object) => void } | undefined)?.navigate?.('Ayarlar', {
       screen: 'NamazRehberi',
+      params: { anaEkrandan: true },
       initial: false,
     });
   }, [navigation]);

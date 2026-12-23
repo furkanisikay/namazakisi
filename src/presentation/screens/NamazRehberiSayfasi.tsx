@@ -32,7 +32,15 @@ const EkraniAcikTut: React.FC = () => {
   return null;
 };
 
-export const NamazRehberiSayfasi: React.FC = () => {
+type Ozellikler = {
+  route?: { params?: { anaEkrandan?: boolean } };
+  navigation?: {
+    addListener: (olay: 'beforeRemove', cagri: (e: { data: { action: { type: string } } }) => void) => () => void;
+    getParent: () => { navigate: (ad: string) => void } | undefined;
+  };
+};
+
+export const NamazRehberiSayfasi: React.FC<Ozellikler> = ({ route, navigation }) => {
   const renkler = useRenkler();
   const { koyuMu } = useTema();
   const m = useMetin();
@@ -102,6 +110,17 @@ export const NamazRehberiSayfasi: React.FC = () => {
     if (durum === 'acik') cagir(`tema(${temaMetni})`);
   }, [temaMetni, durum, cagir]);
   useEffect(() => () => void rehberSus(), []);
+
+  // Ana ekrandan açıldıysa geri dönüş de oraya: sayfa Ayarlar yığınında yaşar, sekme elle değiştirilir.
+  // POP_TO_TOP = kenar menüsünden Ayarlar'a basıldı, orada kalınır.
+  const anaEkrandan = route?.params?.anaEkrandan;
+  useEffect(
+    () =>
+      navigation?.addListener('beforeRemove', (e) => {
+        if (anaEkrandan && e.data.action.type !== 'POP_TO_TOP') setTimeout(() => navigation.getParent()?.navigate('AnaSayfa'), 0);
+      }),
+    [navigation, anaEkrandan]
+  );
 
   useDonanimGeriTusu(
     bilgiAcik && canli,

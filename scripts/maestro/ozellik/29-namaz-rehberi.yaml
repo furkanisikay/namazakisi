@@ -1,6 +1,6 @@
 # tohum: ozellik
 # 3B namaz rehberi: ana ekrandaki "Namaz rehberi" bağlantısından açılır, figür ve duruş değişir,
-# oynatılır; geri tuşu Ayarlar köküne iner, oradaki satır da aynı sayfayı açar.
+# geri tuşu ana ekrana döner; Ayarlar'daki satır da aynı sayfayı açar.
 # Emülatörde çizim yazılımla yapılır: bekleme süreleri bu yüzden uzun, hız ölçüsü sayılmaz.
 appId: com.furkanisikay.namazakisi
 ---
@@ -38,6 +38,11 @@ appId: com.furkanisikay.namazakisi
     timeout: 60000
 - takeScreenshot: ozk/93-rehber-kadin
 - back
+# ana ekrandan açıldı: geri dönüş ana ekrana
+- extendedWaitUntil:
+    visible: "Günlük Akış"
+    timeout: 20000
+- tapOn: "Ayarlar"
 - runFlow:
     file: _liste-kaydir.yaml
     env:
