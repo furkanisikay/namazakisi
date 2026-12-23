@@ -20,13 +20,22 @@ appId: com.furkanisikay.namazakisi
     notVisible: "Sahne hazırlanıyor"
     timeout: 180000
 - takeScreenshot: ozk/91-rehber-acilis
+# WebView ekran dışındaki duruşu ağaca koymaz: önce şerit kaydırılır
+- swipe:
+    start: 90%, 80%
+    end: 25%, 80%
+    duration: 800
+- extendedWaitUntil:
+    visible: "Birinci secde.*"
+    timeout: 60000
 - tapOn: "Birinci secde.*"
 - waitForAnimationToEnd:
     timeout: 20000
 - takeScreenshot: ozk/92-rehber-secde
 - tapOn: "Kadın"
+# yazılımla çizimde yeni figürün ilk karesi yarım dakikayı bulur
 - waitForAnimationToEnd:
-    timeout: 20000
+    timeout: 60000
 - takeScreenshot: ozk/93-rehber-kadin
 - back
 - runFlow:
