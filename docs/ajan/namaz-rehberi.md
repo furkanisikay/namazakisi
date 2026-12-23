@@ -22,7 +22,7 @@ Ne zaman okunur: `NamazRehberiSayfasi`, `assets/rehber/`, `scripts/rehber/` ya d
 |---|---|---|
 | uygulama → sayfa (açılış) | `injectedJavaScriptObject` | `{ veri, tema, saklanan }` |
 | uygulama → sayfa | `window.rehber` | `gorunur(bool)` · `tema({...})` · `sozBitti(no, sonuc)` · `kapat()` (bilgi penceresi) |
-| sayfa → uygulama | `postMessage` | `acildi` · `sakla` · `soyle` · `sus` · `oyna` · `bilgi` · `kaynak` (tipler `RehberMesaji`) |
+| sayfa → uygulama | `postMessage` | `acildi` · `hazir` (açılış süreleri, günlüğe yazılır) · `sakla` · `soyle` · `sus` · `oyna` · `bilgi` · `kaynak` (tipler `RehberMesaji`) |
 
 Kaynak bağlantısının adresi sayfadan alınmaz, ekranda sabittir. Android'de WebView deposu kapalı → tercihleri uygulama saklar (`NAMAZ_REHBERI_TERCIHI`, yedeklenmez).
 

@@ -43,6 +43,7 @@ export const NamazRehberiSayfasi: React.FC = () => {
   const [kaynak, setKaynak] = useState<{ uri: string; ayar: object } | null>(null);
   const [oynuyor, setOynuyor] = useState(false);
   const [bilgiAcik, setBilgiAcik] = useState(false);
+  const acilisSuresi = useRef<ReturnType<typeof setTimeout>>(undefined);
 
   const tema = {
     koyu: koyuMu,
@@ -81,7 +82,7 @@ export const NamazRehberiSayfasi: React.FC = () => {
       Logger.warn('NamazRehberi', 'Rehber açılamadı', e);
       setDurum((d) => (d === 'yukleniyor' ? 'hata' : d));
     };
-    const sure = setTimeout(() => hata('süre doldu'), ACILIS_SINIRI_MS); // dil-haric: günlük kaydı
+    acilisSuresi.current = setTimeout(() => hata('süre doldu'), ACILIS_SINIRI_MS); // dil-haric: günlük kaydı
     Promise.all([rehberVarliklariniAl(), Depolama.oku<RehberTercihi>(DEPOLAMA_ANAHTARLARI.NAMAZ_REHBERI_TERCIHI)])
       .then(([varlik, saklanan]) => {
         if (!iptal) setKaynak({ uri: varlik.sayfa, ayar: { veri: varlik.veri, tema: temaRef.current, saklanan: saklanan ?? {} } });
@@ -89,7 +90,7 @@ export const NamazRehberiSayfasi: React.FC = () => {
       .catch(hata);
     return () => {
       iptal = true;
-      clearTimeout(sure);
+      clearTimeout(acilisSuresi.current);
     };
   }, [deneme]);
 
@@ -111,7 +112,10 @@ export const NamazRehberiSayfasi: React.FC = () => {
     const mesaj = JSON.parse(olay.nativeEvent.data) as RehberMesaji;
     switch (mesaj.tur) {
       case 'acildi':
+        clearTimeout(acilisSuresi.current);
         return setDurum('acik');
+      case 'hazir': // yavaş cihaz şikâyetinde tanı raporundan okunur: oda, figür, derleme, ilk kare (ms)
+        return Logger.info('NamazRehberi', `Sahne açıldı: ${mesaj.sureler.join(', ')} ms`);
       case 'sakla':
         return void Depolama.guncelle<RehberTercihi>(DEPOLAMA_ANAHTARLARI.NAMAZ_REHBERI_TERCIHI, (t) => ({
           ...t,

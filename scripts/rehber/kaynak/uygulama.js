@@ -22,12 +22,14 @@ const ilerle = o => { $('dolu').style.transform = `scaleX(${o})`; };
 const getir = c => kisi[c] ||= oku(c, ayar.veri[c]).then(h => Insan.kur(h, c)).catch(e => { delete kisi[c]; throw e; });
 async function baslat() {
   $('perde').hidden = false; $('perde').className = ''; $('perdeyazi').textContent = 'Sahne hazırlanıyor'; ilerle(.1);
+  const sureler = [], olc = () => sureler.push(Math.round(performance.now()));
   try {
     if (!('DecompressionStream' in window)) throw Error('eski');
     isler ||= new Isaretler($('isaret')); sahne ||= new Sahne($('tuval'), {});
     if (!sahne.odaM) await sahne.oda(await oku('oda', ayar.veri.oda));
-    ilerle(.35); const i = await getir(H.cins); ilerle(1);
-    await sec(H.cins, i); H.hazir = true; boyut(); git(2, false); $('perde').className = 'kalk'; setTimeout(() => $('perde').hidden = true, 500); devam();
+    olc(); ilerle(.35); const i = await getir(H.cins); olc(); ilerle(.75);
+    await sec(H.cins, i); boyut(); await sahne.derle(); olc(); ilerle(1); H.hazir = true; git(2, false); $('perde').className = 'kalk'; setTimeout(() => $('perde').hidden = true, 500); devam();
+    requestAnimationFrame(() => setTimeout(() => { olc(); gonder({ tur: 'hazir', sureler }); }));
   } catch (e) { console.error(e); $('perde').className = 'hata'; $('perdeyazi').textContent = e.message === 'eski' ? 'Rehber bu cihazda açılamadı. Cihazınızın yazılımını güncelleyip yeniden deneyin.' : 'Rehber açılamadı. Yeniden deneyin.'; }
 }
 async function sec(c, i) { H.cins = c; sahne.sec(i); document.body.dataset.cins = c; for (const d of document.querySelectorAll('[data-c]')) d.setAttribute('aria-pressed', d.dataset.c === c); const s = i.h.isaret.map(a => a[1]); sinir = ADIMLAR.map((_, k) => [s[k], s[k + 1] - 1]); serit(); }
@@ -93,12 +95,13 @@ function boyut() { // alttaki düğmeler için sahne biraz yukarı kayar
   const r = $('sahne').getBoundingClientRect(); if (!r.width) return; sahne.c.setPixelRatio(H.oran ||= Math.min(devicePixelRatio, 2)); sahne.c.setSize(r.width, r.height, false); sahne.kam.aspect = r.width / r.height; dar.matches ? sahne.kam.setViewOffset(r.width, r.height, -5, 26, r.width, r.height) : sahne.kam.setViewOffset(r.width, r.height, 0, 44, r.width, r.height); }
 let son = 0, sure = 0, say = 0, sira = 0, oynuyor = false;
 const dur = () => { cancelAnimationFrame(sira); sira = 0; };
-const devam = () => { if (!sira && H.hazir && !H.gizli && !H.bekle) sira = requestAnimationFrame(dongu); };
+const devam = () => { if (!sira && H.hazir && !H.gizli && !H.bekle) { son = performance.now(); sure = say = 0; sira = requestAnimationFrame(dongu); } };
 // ekran görünmüyorken hiç çizilmez, ses susar
 function gorunur(g) { H.gizli = !g; if (g) return devam(); dur(); H.oyna = H.akis = false; konus = 0; sozlenen = ''; gonder({ tur: 'sus' }); dugme(); }
 function dongu(z) {
-  const dt = Math.min(.1, (z - son) / 1000 || .016); son = z; sira = requestAnimationFrame(dongu); kare(dt, z / 1000);
-  if (H.oyna) { sure += dt; if (++say === 45) { if (sure / 45 > .034 && H.oran > 1.1) { H.oran = Math.max(1, H.oran * .8); boyut(); } sure = say = 0; } }
+  const fark = Math.max(0, z - son) / 1000, dt = Math.min(.1, fark || .016); son = z; sira = requestAnimationFrame(dongu); kare(dt, z / 1000);
+  // yavaş cihazda çözünürlük, geciktiği kadar düşer (ilk kareler derleme payı taşıdığı için sayılmaz)
+  if (++say > 3) sure += Math.min(.25, fark); if (say >= 45 || sure > 1.5) { const ort = sure / (say - 3); if (ort > .034 && H.oran > 1) { H.oran = Math.max(1, H.oran * kis(Math.sqrt(.033 / ort), .5, .8)); boyut(); } sure = say = 0; }
 }
 function kare(dt, z) {
   if (H.oyna) { H.t += dt * 30 * (H.yavas ? .4 : 1); if (H.t >= H.bit && !H.akis && !sakin && ADIMLAR[H.adim].id === 'sehadet') H.t = sinir[H.adim][0]; // parmağın kalkışı durdurulana kadar yinelenir

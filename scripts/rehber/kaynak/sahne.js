@@ -12,7 +12,8 @@ const betik = (ad, adres) => new Promise((tamam, olmadi) => {
 });
 export async function oku(ad, adres) {
   const s = await betik(ad, adres);
-  const ham = Uint8Array.fromBase64 ? Uint8Array.fromBase64(s) : Uint8Array.from(atob(s), c => c.charCodeAt(0));
+  let ham; if (Uint8Array.fromBase64) ham = Uint8Array.fromBase64(s);
+  else { const q = atob(s); ham = new Uint8Array(q.length); for (let i = 0; i < q.length; i++) ham[i] = q.charCodeAt(i); } // düz döngü: Uint8Array.from eski WebView'de saniyeler sürer
   const b = await new Response(new Blob([ham]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
   const hn = new DataView(b).getUint32(0, true), h = JSON.parse(new TextDecoder().decode(new Uint8Array(b, 4, hn))), t0 = 4 + hn;
   const TIP = { u1: Uint8Array, i1: Int8Array, u2: Uint16Array, i2: Int16Array, u4: Uint32Array, f4: Float32Array };
@@ -234,6 +235,7 @@ export class Sahne {
     const q = new T.PlaneGeometry(5.9, 5.6); q.translate(0, .35, .0020); this.golge = new T.Mesh(q, new T.ShadowMaterial({ opacity: .20, color: 0x140a06, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -1 })); this.golge.receiveShadow = true; this.golge.renderOrder = 2; this.s.add(this.golge);
   }
   async oda(h) { const { oda, env } = await odaKur(h, this.c); this.odaM = oda; this.s.add(oda); this.s.environment = env; }
+  derle() { return this.c.compileAsync(this.s, this.kam); } // gölgelendiriciler arka planda derlenir, açılış perdesi donmaz
   sec(insan) { if (this.insan) this.s.remove(this.insan.kok); this.insan = insan; this.s.add(insan.kok); }
   ciz(t, sn) { if (t !== null) this.insan.kare(t, this.yerDoku); const g = sn % 4.3; U.goz.value = g < .22 ? Math.sin(g / .22 * Math.PI) : 0; this.c.render(this.s, this.kam); }
 }
