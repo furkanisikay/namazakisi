@@ -55,6 +55,9 @@ public class ExpoMuhafizAnonsModule: Module {
     /// On plan onizlemesi ("Dinle") icin ayri ornek — sentezle cakismasin.
     private var konusucu: AVSpeechSynthesizer?
 
+    /// Rehber anlatiminin takibi (`delegate` zayif tutulur; yalniz ana kuyrukta dokunulur).
+    private var anlatim: AnlatimTakibi?
+
     /// Kural 3: butun sentez isleri tek sirada.
     private let kuyruk = DispatchQueue(label: "muhafiz.anons.sentez")
 
@@ -163,6 +166,42 @@ public class ExpoMuhafizAnonsModule: Module {
         AsyncFunction("sustur") { () -> Void in
             self.konusucu?.stopSpeaking(at: .immediate)
         }
+
+        /**
+         * Namaz rehberinin anlatimi: `konus` gibi on planda okur ama SOZ BITINCE cozulur
+         * ("bitti" | "sustu" | "ses-yok"); rehber sonraki durusa o zaman gecer. Kullanici sesi
+         * kendisi actigi icin sessiz anahtari asilir (`.playback`), calan muzik kisilir.
+         */
+        AsyncFunction("anlat") { (metin: String, yavas: Bool, promise: Promise) in
+            self.anlatim?.bitir("sustu")
+            self.konusucu?.stopSpeaking(at: .immediate)
+            guard let ses = Self.turkceSesBul() else {
+                promise.resolve("ses-yok")
+                return
+            }
+            let oturum = AVAudioSession.sharedInstance()
+            try? oturum.setCategory(.playback, mode: .spokenAudio, options: .duckOthers)
+            try? oturum.setActive(true)
+
+            let utterance = AVSpeechUtterance(string: metin)
+            utterance.voice = ses
+            utterance.rate = AVSpeechUtteranceDefaultSpeechRate * (yavas ? 0.8 : 1)
+            let takip = AnlatimTakibi { promise.resolve($0) }
+            let sentez = AVSpeechSynthesizer()
+            sentez.delegate = takip
+            self.anlatim = takip
+            self.konusucu = sentez
+            sentez.speak(utterance)
+        }.runOnQueue(.main)
+
+        /** Rehber anlatimini keser, kisilan muzigi geri acar (idempotent). */
+        AsyncFunction("anlatimiSustur") { () -> Void in
+            guard let takip = self.anlatim else { return }
+            self.anlatim = nil
+            self.konusucu?.stopSpeaking(at: .immediate)
+            takip.bitir("sustu")
+            try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
+        }.runOnQueue(.main)
 
         // MARK: Kendi ses dosyaniz (bkz. `SesIceAktarici`)
 
@@ -390,5 +429,28 @@ public class ExpoMuhafizAnonsModule: Module {
             silinen += 1
         }
         return silinen
+    }
+}
+
+/** Sozun bittigini ya da kesildigini BIR KEZ bildirir; yalniz ana kuyrukta sonuclanir. */
+private final class AnlatimTakibi: NSObject, AVSpeechSynthesizerDelegate {
+    private var bitince: ((String) -> Void)?
+
+    init(_ bitince: @escaping (String) -> Void) {
+        self.bitince = bitince
+    }
+
+    func bitir(_ sonuc: String) {
+        let bildir = bitince
+        bitince = nil
+        bildir?(sonuc)
+    }
+
+    func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didFinish utterance: AVSpeechUtterance) {
+        DispatchQueue.main.async { self.bitir("bitti") }
+    }
+
+    func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didCancel utterance: AVSpeechUtterance) {
+        DispatchQueue.main.async { self.bitir("sustu") }
     }
 }

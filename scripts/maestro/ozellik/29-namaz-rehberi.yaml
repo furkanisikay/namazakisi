@@ -1,0 +1,35 @@
+# tohum: ozellik
+# 3B namaz rehberi: ana ekrandaki "Namaz rehberi" bağlantısından açılır, figür ve duruş değişir,
+# oynatılır; geri tuşu Ayarlar köküne iner, oradaki satır da aynı sayfayı açar.
+# Emülatörde çizim yazılımla yapılır: bekleme süreleri bu yüzden uzun, hız ölçüsü sayılmaz.
+appId: com.furkanisikay.namazakisi
+---
+- runFlow: _acilis.yaml
+- scrollUntilVisible:
+    element:
+      text: "Namaz rehberi"
+    direction: DOWN
+    timeout: 30000
+    waitToSettleTimeoutMs: 1500
+- takeScreenshot: ozk/90-rehber-ana-ekran
+- tapOn: "Namaz rehberi"
+- extendedWaitUntil:
+    visible: "Oynat"
+    timeout: 60000
+- waitForAnimationToEnd:
+    timeout: 15000
+- takeScreenshot: ozk/91-rehber-acilis
+- tapOn: "Birinci secde.*"
+- waitForAnimationToEnd:
+    timeout: 20000
+- takeScreenshot: ozk/92-rehber-secde
+- tapOn: "Kadın"
+- waitForAnimationToEnd:
+    timeout: 20000
+- takeScreenshot: ozk/93-rehber-kadin
+- back
+- runFlow:
+    file: _liste-kaydir.yaml
+    env:
+      HEDEF: "Namaz rehberi.*"
+- takeScreenshot: ozk/94-rehber-ayarlar-satiri

@@ -71,6 +71,7 @@ import { useBolgeTakvimiOnerisi } from '../hooks/useBolgeTakvimiOnerisi';
 import { BolgeTakvimiModali } from '../components/home/BolgeTakvimiModali';
 import { ulkeAdi } from '../../core/konum/ulkeAdlari';
 import { aktifDil, bicim, sayili } from '../../core/dil/aktifDil';
+import { namazRehberiVarMi } from '../../core/rehber/namazRehberi';
 import { useMetin } from '../hooks/useMetin';
 import { kayitliUlkeKodu } from '../../core/konum/ulkeTespiti';
 import { Logger } from '../../core/utils/Logger';
@@ -196,6 +197,13 @@ export const AnaSayfa: React.FC = () => {
   const yontemSayfasiniAc = useCallback(() => {
     (navigation as unknown as { navigate?: (ad: string, p?: object) => void } | undefined)?.navigate?.('Ayarlar', {
       screen: 'HesapYontemiAyarlari',
+    });
+  }, [navigation]);
+  const rehberiAc = useCallback(() => {
+    // `initial: false`: geri tuşu Ayarlar köküne iner, yığın köksüz kalmaz.
+    (navigation as unknown as { navigate?: (ad: string, p?: object) => void } | undefined)?.navigate?.('Ayarlar', {
+      screen: 'NamazRehberi',
+      initial: false,
     });
   }, [navigation]);
 
@@ -1126,6 +1134,7 @@ export const AnaSayfa: React.FC = () => {
           cumaEtiketi={cumaEtiketi}
           // Nafile yalnız aktif günde: geçmiş günde "şu an vakti girdi" anlamsız.
           nafileSatirlari={aktifGunKontrol ? nafileSatirlari : undefined}
+          onRehber={namazRehberiVarMi(aktifDil()) ? rehberiAc : undefined}
         />
       </>
     );

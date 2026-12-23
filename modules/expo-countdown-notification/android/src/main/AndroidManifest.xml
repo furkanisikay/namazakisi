@@ -11,6 +11,13 @@
        kullanici sistem ayarlarindan kapatabilir. API < 36'da bilinmeyen izin olarak yok sayilir. -->
   <uses-permission android:name="android.permission.POST_PROMOTED_NOTIFICATIONS"/>
 
+  <!-- Android 11 paket gorunurlugu: bu beyan olmadan sistem disi ses motoruna baglanilamaz. -->
+  <queries>
+    <intent>
+      <action android:name="android.intent.action.TTS_SERVICE" />
+    </intent>
+  </queries>
+
   <application>
     <receiver
       android:name="expo.modules.countdownnotification.CountdownReceiver"

@@ -29,6 +29,8 @@ export const AYARLAR_EKRANLARI = [
   'GununAyetiAyarlari',
   // Duvar kâğıdı görünümü düzenleyicisi (tam ekran, kendi üst çubuğu)
   'DuvarDuzenleyici',
+  // 3B namaz rehberi (yalnız Türkçe arayüzde satırı görünür)
+  'NamazRehberi',
   'Yardim',
   'Camilerim',
   'KonumAyarlari',

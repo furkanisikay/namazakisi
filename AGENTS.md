@@ -90,7 +90,7 @@ Geçmiyorsa iş **bitmemiştir** — düzelt, çözemiyorsan açıkça raporla. 
 - Harici URL açmadan önce doğrula (`guvenilirBaglantiMi`: https + tam ana bilgisayar beyaz listesi); güncelleme/indirme bağlantısı `guvenilirSurumBaglantisiMi`'den geçer (GitHub'da yalnız bu deponun `/releases` yolu — ana bilgisayar tek başına başkasının APK'sını da kabul eder). Nöbetçi: `GuncellemeServisi.test.ts`.
 - Loglar cihazda tutulur ve `DebugLogsSayfasi`/tanı raporuyla paylaşılabilir: hassas veri yazma; koordinat en fazla `toFixed(1)`; token redakte. Logu cihaz dışına veren her yer `maskeliLogMetni` (`TaniRaporuServisi`) kullanır, çıplak `Logger.exportLogs()` paylaşılmaz (maskeleme alan adına göre veri üzerinde yapılır; metin deseni yalnız yedektir). Nöbetçi: `TaniRaporuServisi.test.ts`.
 - Manifest: `allowBackup="false"`; kullanılmayan izinler (`RECORD_AUDIO`, `SYSTEM_ALERT_WINDOW`, eski depolama, `ACTIVITY_RECOGNITION` — `expo-sensors` adımsayarı ekler, `Pedometer` kullanılırsa geri alınmalı; kullanılmayan FGS türleri) `tools:node="remove"` ile engelli. Yeni kütüphane eklerken izin sızıntısını `aapt2 dump permissions <apk>` ile kontrol et. Ayrıntı: [android-native](docs/ajan/android-native.md).
-- WebView eklenirse (bugün YOK; kıble kendi kodumuz): `geolocationEnabled` açıksa `onShouldStartLoadWithRequest` ile host beyaz listesi zorunlu, dış linkler `Linking.openURL`.
+- WebView yalnız 3B namaz rehberindedir ve yalnız uygulamanın içindeki dosyayı açar (ağ yok, [namaz-rehberi](docs/ajan/namaz-rehberi.md)). Dış sayfa açan yeni bir WebView eklenirse: `geolocationEnabled` açıksa `onShouldStartLoadWithRequest` ile host beyaz listesi zorunlu, dış linkler `Linking.openURL`.
 - **Şifreleme:** yeni algoritma ya da açık anahtarlı değişim ekleme; anahtar bant dışı (QR, parola) dağıtılır, kullanıcı verisi TLS'e değil uygulama katmanı şifrelemesine güvenir. Yeni ağ çağrısı ya da saklama yeri envantere girer: [veri-guvenligi](docs/ajan/veri-guvenligi.md).
 - CI: `ci.yml` üst seviye `contents: read`; yazma izni yalnız `auto-release` işinde.
 
@@ -133,6 +133,7 @@ Setup: `npm ci` (Node 22.13+; `postinstall: patch-package` atlanmamalı) · Doğ
 | [konum-geofence](docs/ajan/konum-geofence.md) | Konum takibi (geofence), konum yenileme, konum yayma listesi, seferîlik kartı |
 | [ana-ekran-ve-ayarlar](docs/ajan/ana-ekran-ve-ayarlar.md) | AnaSayfa pager/gün navigasyonu, kerahat, stepper, Ayarlar ve slice hidrasyonu, sade görünüm, katlanabilir/tablet, güncelleme sistemi, tanı akışı |
 | [gunun-ayeti](docs/ajan/gunun-ayeti.md) | Günün ayeti havuzu (QuranEnc + Tanzil), ayet widget'ı (Android/iOS), her gün değişen duvar kâğıdı, "Günün ayeti" sayfası ve ayarı |
+| [namaz-rehberi](docs/ajan/namaz-rehberi.md) | 3B namaz rehberi: sayfanın paketlenmesi, WebView köprüsü, sesli anlatım, kaynak ve lisans |
 | [android-native](docs/ajan/android-native.md) | Widget, hızlı ayarlar, kısayollar, "Kıldım" kuyruğu ve güven listesi, otomasyon, AppFunctions, Samsung/pil, Live Update/Now Bar, erteleme YOK kararı |
 | [arac-destegi](docs/ajan/arac-destegi.md) | Android Auto (Car App Library, POI: vakit + yakındaki camiler), Play "Android Auto" form faktörü riski, CarPlay kategori analizi, CarPlay'de widget/canlı etkinlik/Siri |
 | [camideyim](docs/ajan/camideyim.md) | Camideyim, Namaz modu, cami verisi, güven puanı, harita; iPhone "Namazda sessiz" (Odak + Kısayollar rehberi) |
