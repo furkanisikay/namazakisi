@@ -25,6 +25,7 @@ Ne zaman okunur: `NamazRehberiSayfasi`, `assets/rehber/`, `scripts/rehber/` ya d
 - Kısa etiket sözlükte kısa tutulur: düğme ve çip tek sözcük, duruş adı en çok iki satır. Sığmayan yazı `kucult` ile 10 px'e kadar iner; o sınıra dayanan metin çeviride kısaltılır.
 - 340 px altı ve kısa ekranda düğme simgeleri düşer. Urduca (Nestalik) geniş satır aralığı ister. Korece ve Japonca sözcük ortasından bölünür: `keep-all`, Japonca adlarda bölünme yeri görünmez boşlukla (U+200B) verilir.
 - Çeviri ya da yerleşim değişince 320×568, 360×640, 360×740, 740×360, 800×1200 ve 1024×700 boyutlarında taşma ve çakışma ölç; Hint yazıları, Urduca, N'Ko ve Khmer'e ayrıca gözle bak.
+- Telefonda secde görünümünde figür küçülüp aşağı ve sağa kayar (`darSecde`); yoksa baş soldaki düğmelerin altında kalır. Kamera ya da düğme sütunu değişince secdeyi 360 ve 411 genişlikte, Türkçe ve Arapça denetle.
 
 ## Köprü sözleşmesi
 | Yön | Ad | İçerik |

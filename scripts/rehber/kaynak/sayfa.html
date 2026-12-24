@@ -26,7 +26,7 @@ svg{width:22px;height:22px;flex:none}
 .sol{display:flex;gap:8px;align-items:flex-start}
 .ek{min-height:52px;overflow:hidden;padding:0 14px;border-radius:14px;background:var(--zemin);font-size:15px;font-weight:500;display:flex;align-items:center;gap:8px;box-shadow:0 4px 18px #0006;transition:background .2s,color .2s,transform .15s}.ek:active,#turler button:active{transform:scale(.97)}
 .ek[aria-pressed=true],.ek[aria-expanded=true]{background:var(--cini);color:var(--ustu)}
-#turler{position:absolute;inset:auto 0 72px;display:flex;justify-content:safe center;gap:6px;padding:0 10px;pointer-events:none;transition:opacity .18s cubic-bezier(.23,1,.32,1),transform .18s cubic-bezier(.23,1,.32,1)}#turler[inert]{opacity:0;transform:translateY(8px)}#turler[inert] button{pointer-events:none}
+#turler{position:absolute;inset:auto 0 72px;display:flex;justify-content:safe center;gap:6px;padding:0 10px;pointer-events:none;transition:opacity .18s cubic-bezier(.23,1,.32,1),transform .18s cubic-bezier(.23,1,.32,1)}#turler::before,#turler::after{content:"";flex:none;width:1px}#turler[inert]{opacity:0;transform:translateY(8px)}#turler[inert] button{pointer-events:none}
 #turler button{flex:none;pointer-events:auto;min-height:44px;padding:0 13px;border-radius:12px;background:var(--zemin);color:var(--soluk);font-size:14px;font-weight:500;display:flex;align-items:center;gap:7px;box-shadow:0 3px 14px #0005;transition:color .2s,transform .15s}#turler button::before{content:"";flex:none;width:12px;height:12px;border-radius:50%;border:2px solid var(--r);transition:background .2s}
 #turler [aria-pressed=true]{color:var(--yazi)}#turler [aria-pressed=true]::before{background:var(--r)}
 button{user-select:none;-webkit-user-select:none}

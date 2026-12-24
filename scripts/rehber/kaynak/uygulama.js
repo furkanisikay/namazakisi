@@ -100,7 +100,9 @@ const K = { y: 36, e: 6, u: 4.5, hy: 36, he: 6, hu: 4.5, m: new Vector3(0, -.2, 
 // hareket sürerken bütün beden, el ve ayak yerine oturunca yakın görünüm
 const odak = () => H.odak !== 'butun' && H.oyna && !H.elle && H.t < sahne.insan.h.dingin[H.adim] ? 'butun' : H.odak;
 let od = '';
-function kamera(sifirla) { const [y, e, u] = ADIMLAR[H.adim].kam[od = odak()]; if (sifirla) H.elle = false; if (H.elle) { K.hu = u * (H.kat || 1); return; } H.kat = 1; let d = y - K.y; d = ((d + 540) % 360) - 180; K.hy = K.y + d; K.he = e; K.hu = u; K.vy = K.ve = 0; }
+// dar telefonda secdedeki baş soldaki düğmelerin altında kalmasın: figür biraz uzaklaşır ve aşağı iner
+const darSecde = () => innerWidth <= 480 && od === 'butun' && ADIMLAR[H.adim].id.startsWith('secde');
+function kamera(sifirla) { const a = ADIMLAR[H.adim]; let [y, e, u] = a.kam[od = odak()]; if (darSecde()) u *= 1.2; if (sifirla) H.elle = false; if (H.elle) { K.hu = u * (H.kat || 1); return; } H.kat = 1; let d = y - K.y; d = ((d + 540) % 360) - 180; K.hy = K.y + d; K.he = e; K.hu = u; K.vy = K.ve = 0; }
 function hedef() {
   const i = sahne.insan, b = i.h.bas, r = i.h.nok; i.nokta(b, r.bas, g1);
   if (od === 'bas') return K.hm.copy(g1);
@@ -108,7 +110,7 @@ function hedef() {
   if (od === 'el') { if (ADIMLAR[H.adim].id === 'sehadet') return K.hm.copy(e2); return K.hm.addVectors(g2, e2).multiplyScalar(.5); }
   if (ADIMLAR[H.adim].ayakAd && od === 'ayak') return K.hm.set(0, (g1.y - .1) / 2, .28);
   if (od === 'ayak') { const id = ADIMLAR[H.adim].id; return K.hm.set(0, i.nokta(r.ayb, r.ay, g2).y - .05, id === 'ruku' || id === 'kalkis' ? .38 : .12); }
-  K.hm.set(0, g1.y * .5 - .02, Math.max(g1.z * .5, .36) + .04); if (I.acik && I.goz && isler.bakis) K.hm.y = Math.min(K.hm.y, isler.bakis.y * .4); return K.hm; // baktığı yer de kadraja girsin
+  K.hm.set(0, g1.y * .5 - .02, Math.max(g1.z * .5, .36) + .04); if (I.acik && I.goz && isler.bakis) K.hm.y = Math.min(K.hm.y, isler.bakis.y * .4); if (darSecde()) K.hm.z += .2; return K.hm; // baktığı yer de kadraja girsin
 }
 function boyut() { // alttaki düğmeler için sahne biraz yukarı kayar
   sigdir();
@@ -133,7 +135,7 @@ function kare(dt, z) {
   const f = H.ani ? 1 : 1 - Math.exp(-dt * (sakin ? 60 : 4.2)), f2 = H.ani ? 1 : 1 - Math.exp(-dt * 6); K.m.lerp(K.hm, f2);
   if (H.elle) { if (!P.size) { K.y += K.vy * dt; K.e += K.ve * dt; K.vy *= Math.exp(-dt * 5); K.ve *= Math.exp(-dt * 5); } K.u += (K.hu - K.u) * f2; } else { K.y += (K.hy - K.y) * f; K.e += (K.he - K.e) * f; K.u += (K.hu - K.u) * f; }
   K.e = kis(K.e, -3, 80); const en = sahne.kam.aspect, u = K.u * (od === 'butun' ? (dar.matches ? kis(1 / en, 1.12, 1.5) : 1.1) : (dar.matches ? 1.25 : 1)), a = K.y * Math.PI / 180, e = K.e * Math.PI / 180;
-  const c = sahne.kam; c.position.set(K.m.x + Math.sin(a) * Math.cos(e) * u, K.m.y - Math.cos(a) * Math.cos(e) * u, Math.max(.04, K.m.z + Math.sin(e) * u)); c.lookAt(K.m); if (dar.matches && c.view) { K.sol += ((od === 'butun' ? -5 : 30) * RTL - K.sol) * f; c.view.offsetX = K.sol; } c.updateProjectionMatrix(); sahne.ciz(null, z);
+  const c = sahne.kam; c.position.set(K.m.x + Math.sin(a) * Math.cos(e) * u, K.m.y - Math.cos(a) * Math.cos(e) * u, Math.max(.04, K.m.z + Math.sin(e) * u)); c.lookAt(K.m); if (dar.matches && c.view) { K.sol += ((darSecde() ? -28 + RTL * 6 : (od === 'butun' ? -5 : 30) * RTL) - K.sol) * f; c.view.offsetX = K.sol; } c.updateProjectionMatrix(); sahne.ciz(null, z);
   isler.ciz(sahne.insan, c, I.acik ? I : {}, isaret(H.adim, H.cins[0]), od === 'butun' && H.t >= sahne.insan.h.dingin[H.adim] - 1, H.ani || sakin ? 9 : dt, dar.matches ? [...H.bos, $('ipucu').classList.contains('git') ? 66 : 112] : [12, 12, 126]);
   const [x, y] = sinir[H.adim], o = kis((H.t - x) / (y - x), 0, 1); if (!H.tut) $('kaydir').value = o * 1000; $('kaydir').style.setProperty('--o', o * 100 + '%');
 }
