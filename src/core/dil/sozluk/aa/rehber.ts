@@ -141,7 +141,7 @@ export const rehber: Sozluk['rehber'] = {
       okunus: 'Ikriyaanam',
       anlam: 'Maqna',
     },
-    sesliOkunan: 'Faatica kee suurat xongoloh yakriyen, duqaa kutbek ikriya.',
+    sesliOkunan: 'Faatica kee suurat qaari yakriye, duqaa maciine-xongolo takriye. Yabti edde yan innal barteynâ kaadu esseraay.',
     sesYok: 'Xongolo oobbe wayteh, kutbe xongolo sinnim luk sugta. Sinni internet wagitta.',
     yap: {
       niyet: 'Kiblat gital sinni foola haysaay, abtaanah tan salatah sinni sorkocol niya aba.',

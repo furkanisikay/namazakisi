@@ -233,9 +233,9 @@ export const ANLAM_PARCALARI: Partial<Record<OkumaId, readonly string[]>> = {
   tehlil: ['ilahYok', 'tehlil'],
 };
 
-/** Duaların ses dosyaları: aynı Arapça satır bir kere kaydedilir. Kur'an satırlarının adı âyetidir ("112:1"). */
+/** Duaların ses dosyaları: aynı Arapça satır bir kere kaydedilir. Kur'an satırlarının adı âyetidir ("112:1"); besmele ve Rabbenâ da hafız kaydından çalar. */
 export const satirSesi: (s: Satir) => string = (() => {
-  const adlar = new Map<string, string>();
+  const adlar = new Map<string, string>([[OKUMALAR.besmele[0].ar, '1:1'], [OKUMALAR.rabbenaAtina[0].ar, '2:201']]);
   for (const [id, satirlar] of Object.entries(OKUMALAR as Record<string, readonly Satir[]>)) satirlar.forEach((s, k) => s.ar && !adlar.has(s.ar) && adlar.set(s.ar, `${id}-${k + 1}`));
   return (s) => s.ayet ?? adlar.get(s.ar ?? '') ?? '';
 })();

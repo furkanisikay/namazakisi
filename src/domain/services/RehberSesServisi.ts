@@ -1,11 +1,12 @@
 /**
  * Namaz rehberinde okunanların sesi. Âyetler hafız kaydından çalar: ilk dinleyişte telefona iner,
- * sonra internetsiz çalışır. Cihazın anlatım sesi ayrı servistedir (`RehberAnlatimServisi`).
+ * sonra internetsiz çalışır. Duaların yapay sesi uygulamanın içindedir. Cihazın anlatım sesi ayrı servistedir (`RehberAnlatimServisi`).
  */
 import { createAudioPlayer, setAudioModeAsync, type AudioPlayer } from 'expo-audio';
 import { Directory, File, Paths } from 'expo-file-system';
 import { ayetKaydi } from '../../core/rehber/kayitAdresi';
 import { Logger } from '../../core/utils/Logger';
+import { DUA_SESLERI } from '../../data/local/rehberDuaSesleri';
 
 /** Çalmaya bu sürede başlamayan kayıt bozuk sayılır. */
 const BASLAMA_SINIRI_MS = 6000;
@@ -48,16 +49,17 @@ export function rehberKaydiSus(): void {
   bitir?.('sustu');
 }
 
-/** Kaydı çalar; bitince, susturulunca ya da çalınamayınca çözülür. */
-export async function rehberKaydiCal(ayet: string): Promise<'bitti' | 'sustu' | 'hata'> {
+/** Âyeti ("112:1") ya da duayı ("ruku-1") çalar; bitince, susturulunca ya da çalınamayınca çözülür. */
+export async function rehberKaydiCal(ses: string): Promise<'bitti' | 'sustu' | 'hata'> {
   rehberKaydiSus();
   const no = sira;
   try {
-    const adres = await kayitDosyasi(ayet);
+    const kaynak = DUA_SESLERI[ses] ?? { uri: await kayitDosyasi(ses) };
     if (no !== sira) return 'sustu';
     await setAudioModeAsync({ playsInSilentMode: true, shouldPlayInBackground: false }).catch(() => undefined);
     if (no !== sira) return 'sustu';
-    const c = (calar = createAudioPlayer({ uri: adres }));
+    let bas = ayetKaydi(ses)?.bas;
+    const c = (calar = createAudioPlayer(kaynak));
     return await new Promise((coz) => {
       let sure = setTimeout(() => bitir?.('hata'), BASLAMA_SINIRI_MS);
       bitir = (sonuc) => {
@@ -70,6 +72,11 @@ export async function rehberKaydiCal(ayet: string): Promise<'bitti' | 'sustu' | 
       c.addListener('playbackStatusUpdate', (d) => {
         if (calar !== c) return;
         if (d.error) return bitir?.('hata');
+        if (bas && d.isLoaded) {
+          const saniye = bas;
+          bas = 0;
+          return void c.seekTo(saniye).then(() => calar === c && c.play(), () => bitir?.('hata'));
+        }
         if (d.didJustFinish) return bitir?.('bitti');
         if (d.playing) {
           // başladı: artık yalnız kaydın kendi süresi beklenir
@@ -77,7 +84,7 @@ export async function rehberKaydiCal(ayet: string): Promise<'bitti' | 'sustu' | 
           sure = setTimeout(() => bitir?.('bitti'), (Math.max(d.duration - d.currentTime, 0) + 3) * 1000);
         }
       });
-      c.play();
+      if (!bas) c.play();
     });
   } catch (e) {
     Logger.warn('RehberSes', 'Kayıt çalınamadı', e);

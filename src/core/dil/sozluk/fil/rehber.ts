@@ -141,7 +141,7 @@ export const rehber: Sozluk['rehber'] = {
       okunus: 'Bigkas',
       anlam: 'Kahulugan',
     },
-    sesliOkunan: 'Maririnig ang al-Fatihah at mga surah, basahin ang mga dua sa teksto.',
+    sesliOkunan: 'Isang tagabigkas ang bumabasa ng al-Fatihah at mga surah, artipisyal na boses ang sa mga dua. Pakinggan din ang bigkas mula sa guro.',
     sesYok: 'Hindi na-download ang tunog, tuloy ang mga teksto nang walang tunog. Tingnan ang inyong koneksyon sa internet.',
     yap: {
       niyet: 'Humarap sa Qiblah at gawin sa puso ang niyyah para sa dasal na isasagawa.',

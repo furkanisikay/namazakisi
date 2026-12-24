@@ -141,7 +141,7 @@ export const rehber: Sozluk['rehber'] = {
       okunus: 'Pípè',
       anlam: 'Ìtumọ̀',
     },
-    sesliOkunan: 'Ẹ ó gbọ́ Fatiha àti àwọn sura ní ohùn, ẹ ka àwọn àdúà láti inú ọ̀rọ̀.',
+    sesliOkunan: 'Olùkàwé ló ń ka Fatiha àti àwọn sura, ohùn ẹ̀rọ ló ń ka àwọn àdúà. Ẹ gbọ́ bí a ṣe ń pè é lẹ́nu olùkọ́ pẹ̀lú.',
     sesYok: 'Ohùn kò wọlé, ọ̀rọ̀ ń tẹ̀síwájú láìsí ohùn. Ẹ wo ìsopọ̀ íńtánẹ́ẹ̀tì yín.',
     yap: {
       niyet: 'Ẹ kọjú sí Ƙiblah, kí ẹ sì ṣe àníyàn ìrun tí ẹ fẹ́ kí nínú ọkàn yín.',

@@ -8,7 +8,7 @@ Ne zaman okunur: `NamazRehberiSayfasi`, `assets/rehber/`, `scripts/rehber/` ya d
 - Cihazda sesi olmayan dillerde "Sesli" düğmesi gizlenir (`sesliOkumaSesiYok`).
 - **Dinî içerik kaynaklıdır:** Diyanet İlmihali, Hanefî (kılınış, sünnetler, her namazın kendi bölümü). İlmihalde yazmayan ayrıntılar sayfadaki "Kaynaklar ve notlar"da açıkça yazar; bir duruşu, okumayı ya da cümleyi değiştirmeden önce ilmihale bak. İstihâre duasının Arapçası Buhârî 1166'dandır (ilmihal yalnız anlamını verir).
 - **Rehber sıradaki namazla açılır** (`SiradakiNamazServisi` → `siradakiNamaz`): kılınmış vakti atlar, cuma günü öğle yerine cuma, bayram sabahı bayram gelir. "Gün" namaz günüdür; konum yoksa sabahla açılır. Kadında cuma öne çıkarılmaz.
-- **Arapça okunuş cihaz sesiyle OKUTULMAZ** (telaffuz yanlış çıkar); cihaz sesi yalnız ne yapılacağını söyler. Fâtiha, sûreler ve Âyetü'l-kürsî hafız kaydındandır (Husarî, `cdn.islamic.network`, Al Quran Cloud): uygulamaya konmaz, ilk dinleyişte önbelleğe iner. Sübhâneke, Tahiyyat, kunut gibi dualar için dağıtım izni olan kayıt bulunamadı → sayfada yazısı, okuma temposuyla ilerler.
+- **Arapça okunuş cihaz sesiyle OKUTULMAZ** (telaffuz yanlış çıkar); cihaz sesi yalnız ne yapılacağını söyler. Fâtiha, sûreler ve Âyetü'l-kürsî hafız kaydındandır (Husarî, `cdn.islamic.network`, Al Quran Cloud): uygulamaya konmaz, ilk dinleyişte önbelleğe iner. Sübhâneke, Tahiyyat, kunut gibi dualar için dağıtım izni olan kayıt bulunamadı → **sahip kararı: hoca kaydı gelene kadar yapay ses** (`assets/rehber/ses`, Chatterbox, MIT). Her satır tilaveti harekesiyle yazan bir modelle denetlendi, hoca dinlemedi; sayfa bunu `sesliOkunan` ile açıkça söyler. Bir duanın Arapçası değişirse sesini de yenile. Hoca kaydı gelince aynı adlı dosyayı değiştir, `sesliOkunan`'ı 78 dilde güncelle. Kur'an metni yapay sese OKUTULMAZ: besmele 1:1'den, Rabbenâ âtinâ 2:201'in içinden (`kayitAdresi.ts > BASLANGIC`) çalar.
 - Lisans ve atıf: `assets/rehber/LICENSE.md` (hareket kaydı CC BY 4.0, atıf zorunlu).
 
 ## Namazlar ve okunanlar
@@ -26,7 +26,7 @@ Ne zaman okunur: `NamazRehberiSayfasi`, `assets/rehber/`, `scripts/rehber/` ya d
 - **İşaret ve yakın bakış adımın BİTTİĞİ duruşu anlatır, adını değil** (`adimlar.js > bitis`): ek tekbir ve kunut tekbirinde eller adımın sonunda iner ya da bağlanır, "avuç içi kıbleye" etiketi orada yanlış olur. Nöbetçi: `namazlar.test.ts`.
 - **İşaretin yazısı ancak eskisi söndükten sonra değişir** (`isaretler.js`): hemen değişirse figür ayaktayken "dizleri kavrar" yazar.
 - Kısa ekranda şerit yalnız resim gösterir; resmi komşusuyla aynı olan adım (cenaze, tesbihat) resim yerine adını yazar (`.ayni`).
-- Duaların kaydı olmadıkça "Sesli" açılınca `sesliOkunan` gösterilir; dualara ses gelirse metni 78 dilde güncelle.
+- "Sesli" açılınca `sesliOkunan` gösterilir (hangi sesin insan, hangisinin yapay olduğu).
 - WebView `@expo/dom-webview`'dir (Expo ağacında zaten vardı). `useExpoModulesBridge` AÇMA: sayfaya bütün native modülleri verir.
 - **İkinci figür yüklenirken çizim durur** (`uygulama.js > dur`): kare döngüsü sürerken yavaş ekran kartında betik yüklemesi hiç sıra alamıyor, figür değişmiyordu. Aynı nedenle beklerken kare 150 ms'yi geçiyorsa kareler arasına boşluk konur (`dongu`), yoksa dokunuş işlenmez.
 - **Sayfa eski WebView'da da açılır (emülatörde 113):** `float: inline-end` gibi 114 sonrası CSS yazma; bilgisayardaki tarayıcıda düzgün görünür, telefonda kapat düğmesi başlığın üstüne çıkar. Emülatör karesine bak.
@@ -45,7 +45,7 @@ Ne zaman okunur: `NamazRehberiSayfasi`, `assets/rehber/`, `scripts/rehber/` ya d
 ## Köprü sözleşmesi
 | Yön | Ad | İçerik |
 |---|---|---|
-| uygulama → sayfa (açılış) | `injectedJavaScriptObject` | `{ veri, tema, saklanan, dil, rtl, yazi, rakamlar, metin, adlar, kucuk, simdi, mezhep, ses, kabul, hata, kapat, yeniden }` (`yazi`: `[normal, kalın]` yazı tipi dosyası; Urduca Nestalik ve iPhone'da N'Ko, diğer dilde boş) |
+| uygulama → sayfa (açılış) | `injectedJavaScriptObject` | `{ veri, tema, saklanan, dil, rtl, yazi, rakamlar, metin, adlar, kucuk, simdi, mezhep, sesler, ses, kabul, hata, kapat, yeniden }` (`yazi`: `[normal, kalın]` yazı tipi dosyası; Urduca Nestalik ve iPhone'da N'Ko, diğer dilde boş) |
 | uygulama → sayfa | `window.rehber` | `gorunur(bool)` · `tema({...})` · `sozBitti(no, sonuc)` · `kapat()` (bilgi penceresi) |
 | sayfa → uygulama | `postMessage` | `acildi` · `hazir` (açılış süreleri, günlüğe yazılır) · `sakla` · `soyle` · `cal` · `hazirla` · `titre` · `sus` · `oyna` · `bilgi` · `kaynak` (tipler `RehberMesaji`) |
 

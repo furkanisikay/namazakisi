@@ -141,7 +141,7 @@ export const rehber: Sozluk['rehber'] = {
       okunus: 'Tarimas',
       anlam: 'Reikšmė',
     },
-    sesliOkunan: 'Al-Fatiha ir suros skamba garsu, maldavimus sekite tekste.',
+    sesliOkunan: 'Al-Fatihą ir suras skaito rečituotojas, o maldavimus – dirbtinis balsas. Tarimo pasiklausykite ir iš mokytojo.',
     sesYok: 'Garso atsisiųsti nepavyko, tekstai rodomi be garso. Patikrinkite interneto ryšį.',
     yap: {
       niyet: 'Atsisukite į kiblą ir širdyje išreikškite ketinimą maldai, kurią atliksite.',

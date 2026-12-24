@@ -137,7 +137,7 @@ export const rehber = {
       okunus: 'Okunuş',
       anlam: 'Anlam',
     },
-    sesliOkunan: 'Fâtiha ve sûreler sesli okunur, duaları yazıdan okuyun.',
+    sesliOkunan: 'Fâtiha ve sûreleri hafız, duaları yapay ses okuyor. Telaffuzu bir hocadan da dinleyin.',
     sesYok: 'Ses indirilemedi, metinler sessiz ilerliyor. İnternet bağlantınızı kontrol edin.',
     /** Ne yapılır (E: erkek, K: kadın; eksiz: ikisi). */
     yap: {

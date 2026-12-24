@@ -141,7 +141,7 @@ export const rehber: Sozluk['rehber'] = {
       okunus: 'Oxunuş',
       anlam: 'Məna',
     },
-    sesliOkunan: 'Fatihə və surələr səsli oxunur, duaları yazıdan izləyin.',
+    sesliOkunan: 'Fatihə və surələri hafiz, duaları süni səs oxuyur. Tələffüzü müəllimdən də dinləyin.',
     sesYok: 'Səs endirilə bilmədi, mətnlər səssiz davam edir. İnternet bağlantınızı yoxlayın.',
     yap: {
       niyet: 'Qibləyə yönəlin və qılacağınız namaza ürəyinizdə niyyət edin.',

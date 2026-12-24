@@ -141,7 +141,7 @@ export const rehber: Sozluk['rehber'] = {
       okunus: 'Umschrift',
       anlam: 'Bedeutung',
     },
-    sesliOkunan: 'Al-Fatiha und die Suren hören Sie, die Bittgebete lesen Sie im Text mit.',
+    sesliOkunan: 'Al-Fatiha und die Suren liest ein Rezitator, die Bittgebete eine künstliche Stimme. Hören Sie die Aussprache auch bei einem Lehrer.',
     sesYok: 'Der Ton konnte nicht geladen werden, die Texte laufen ohne Ton weiter. Prüfen Sie Ihre Internetverbindung.',
     yap: {
       niyet: 'Wenden Sie sich zur Qibla und fassen Sie im Herzen die Absicht für das Gebet, das Sie verrichten.',

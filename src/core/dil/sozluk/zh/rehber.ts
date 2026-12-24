@@ -141,7 +141,7 @@ export const rehber: Sozluk['rehber'] = {
       okunus: '读音',
       anlam: '含义',
     },
-    sesliOkunan: '开端章和各章有声音诵读，都阿请看文字跟读。',
+    sesliOkunan: '开端章和各章由诵读者诵读，都阿由人工语音诵读。发音也请向老师请教。',
     sesYok: '声音未能下载，文字将无声继续。请检查您的网络连接。',
     yap: {
       niyet: '面向朝向，在心中为将要做的礼拜举意。',

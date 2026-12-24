@@ -141,7 +141,7 @@ export const rehber: Sozluk['rehber'] = {
       okunus: 'Ndenge ya kotanga',
       anlam: 'Ndimbola',
     },
-    sesliOkunan: 'Fatiha mpe ba sura eyokanaka na mongongo, botanga ba dua na makomi.',
+    sesliOkunan: 'Motangi atangaka Fatiha mpe ba sura, mongongo ya masini etangaka ba dua. Boyoka mpe lolenge ya kobimisa maloba epai ya molakisi.',
     sesYok: 'Mongongo ekiti te, makomi ezali kokoba na mongongo te. Botala internet na bino.',
     yap: {
       niyet: 'Botala na ngambo ya Qibla mpe bosala niya na motema mpo na losambo oyo bokosala.',

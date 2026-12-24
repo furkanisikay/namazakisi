@@ -69,10 +69,11 @@ appId: com.furkanisikay.namazakisi
 - tapOn: "(Cenaze|Funeral).*"
 - waitForAnimationToEnd:
     timeout: 20000
+# liste seçili namazda (cenaze) açılır, tesbihat onun üstündedir
 - scrollUntilVisible:
     element:
       text: "(Tesbihat|Tasbih).*"
-    direction: DOWN
+    direction: UP
     timeout: 60000
 - tapOn: "(Tesbihat|Tasbih).*"
 - waitForAnimationToEnd:

@@ -1,3 +1,4 @@
+import { readdirSync, readFileSync } from 'fs';
 const mockIndir = jest.fn();
 const mockVar = new Set<string>();
 jest.mock('expo-file-system', () => {
@@ -18,19 +19,20 @@ jest.mock('expo-file-system', () => {
   }
   return { File: Yol, Directory: Yol, Paths: { cache: 'file:///onbellek' } };
 });
-type Durum = { playing?: boolean; didJustFinish?: boolean; error?: string | null; duration?: number; currentTime?: number };
-const mockCalarlar: { remove: jest.Mock; play: jest.Mock; durum: (d: Durum) => void; kaynak: unknown }[] = [];
+type Durum = { isLoaded?: boolean; playing?: boolean; didJustFinish?: boolean; error?: string | null; duration?: number; currentTime?: number };
+const mockCalarlar: { remove: jest.Mock; play: jest.Mock; seekTo: jest.Mock; durum: (d: Durum) => void; kaynak: unknown }[] = [];
 jest.mock('expo-audio', () => ({
   setAudioModeAsync: jest.fn().mockResolvedValue(undefined),
   createAudioPlayer: (kaynak: unknown) => {
-    const c = { kaynak, play: jest.fn(), remove: jest.fn(), durum: (_: Durum) => undefined as void, addListener: (_: string, f: (d: Durum) => void) => ((c.durum = f), { remove: jest.fn() }) };
+    const c = { kaynak, play: jest.fn(), seekTo: jest.fn().mockResolvedValue(undefined), remove: jest.fn(), durum: (_: Durum) => undefined as void, addListener: (_: string, f: (d: Durum) => void) => ((c.durum = f), { remove: jest.fn() }) };
     mockCalarlar.push(c);
     return c;
   },
 }));
 
 import { ayetKaydi, ONCEKI_AYETLER } from '../../../core/rehber/kayitAdresi';
-import { SURE_NO, OKUMALAR, type Satir } from '../../../core/rehber/okumalar';
+import { SURE_NO, OKUMALAR, satirSesi, type Satir } from '../../../core/rehber/okumalar';
+import { DUA_SESLERI } from '../../../data/local/rehberDuaSesleri';
 import { rehberKaydiCal, rehberKaydiHazirla, rehberKaydiSus } from '../RehberSesServisi';
 
 const bekle = () => new Promise((r) => setTimeout(r, 5));
@@ -49,6 +51,39 @@ describe('rehberin hafız kaydı', () => {
     for (const a of ayetler) expect([a, (ayetKaydi(a)?.no ?? 0) >= 1 && (ayetKaydi(a)?.no ?? 0) <= 6236]).toEqual([a, true]);
     expect(ayetKaydi('114:6')?.no).toBe(6236);
     expect(ayetKaydi('subhaneke-1')).toBeNull();
+    expect(satirSesi(OKUMALAR.euzuBesmele[1])).toBe('1:1');
+    expect(satirSesi(OKUMALAR.rabbenaAtina[0])).toBe('2:201');
+  });
+
+  it('her duanın sesi uygulamadadır ve doğru dosyayı gösterir; artık dosya kalmaz', () => {
+    const adlar = new Set((Object.values(OKUMALAR) as readonly (readonly Satir[])[]).flat().map(satirSesi).filter((ad) => !ad.includes(':')));
+    expect(Object.keys(DUA_SESLERI).sort()).toEqual([...adlar].sort());
+    const kaynak = readFileSync('src/data/local/rehberDuaSesleri.ts', 'utf8');
+    const dosyalar = [...kaynak.matchAll(/'([^']+)': require\('.*\/(.+)\.mp3'\)/g)].map(([, ad, dosya]) => [ad.replace('-', '_'), dosya]);
+    for (const [ad, dosya] of dosyalar) expect(dosya).toBe(ad);
+    expect(readdirSync('assets/rehber/ses').sort()).toEqual(dosyalar.map(([, dosya]) => `${dosya}.mp3`).sort());
+  });
+
+  it('dua internetsiz çalar', async () => {
+    const is = rehberKaydiCal('ruku-1');
+    await bekle();
+    expect(mockIndir).not.toHaveBeenCalled();
+    expect(mockCalarlar[0].kaynak).toBe(DUA_SESLERI['ruku-1']);
+    mockCalarlar[0].durum({ didJustFinish: true });
+    await expect(is).resolves.toBe('bitti');
+  });
+
+  it('Rabbenâ âyetin içinden başlar: kayıt yüklenince ileri sarılır, sonra çalar', async () => {
+    const is = rehberKaydiCal('2:201');
+    await bekle();
+    const c = mockCalarlar[0];
+    expect(c.play).not.toHaveBeenCalled();
+    c.durum({ isLoaded: true });
+    await bekle();
+    expect(c.seekTo.mock.calls).toEqual([[5.5]]);
+    expect(c.play).toHaveBeenCalledTimes(1);
+    c.durum({ isLoaded: true, didJustFinish: true });
+    await expect(is).resolves.toBe('bitti');
   });
 
   it('bir kere iner, sonra telefondan çalar; bitince haber verir', async () => {

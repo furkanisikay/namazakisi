@@ -141,7 +141,7 @@ export const rehber: Sozluk['rehber'] = {
       okunus: 'Uko bisomwa',
       anlam: 'Insobanuro',
     },
-    sesliOkunan: 'Fatiha n’amasura birumvikana mu jwi, musome dua mu canditswe.',
+    sesliOkunan: 'Fatiha n’amasura bisomwa n’umusomyi, dua zisomwa n’ijwi ry’imashini. Mwumvirize n’umwigisha uko bivugwa.',
     sesYok: 'Ijwi ntiryamanutse, inyandiko zirabandanya ata jwi. Raba umurongo wanyu wa internet.',
     yap: {
       niyet: 'Murabe mu butumbero bwa Qibla, mugire niya mu mutima y’isengesho mugiye gusenga.',

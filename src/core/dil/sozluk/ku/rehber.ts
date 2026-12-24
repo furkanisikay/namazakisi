@@ -141,7 +141,7 @@ export const rehber: Sozluk['rehber'] = {
       okunus: 'Bilêvkirin',
       anlam: 'Wate',
     },
-    sesliOkunan: 'Fatîha û sûre bi deng tên xwendin, duayan ji nivîsê bişopînin.',
+    sesliOkunan: 'Fatîha û sûreyan qarî, duayan dengê çêkirî dixwîne. Bilêvkirinê ji mamosteyekî jî guhdarî bikin.',
     sesYok: 'Deng nehat daxistin, metin bê deng berdewam dikin. Girêdana xwe ya înternetê kontrol bikin.',
     yap: {
       niyet: 'Berê xwe bidin Qibleyê û di dilê xwe de niyeta nimêja ku hûn ê bikin bînin.',

@@ -141,7 +141,7 @@ export const rehber: Sozluk['rehber'] = {
       okunus: 'Wymowa',
       anlam: 'Znaczenie',
     },
-    sesliOkunan: 'Al-Fatihę i sury słychać na głos, a dua proszę śledzić w tekście.',
+    sesliOkunan: 'Al-Fatihę i sury czyta recytator, a dua sztuczny głos. Wymowy proszę posłuchać także u nauczyciela.',
     sesYok: 'Nie udało się pobrać dźwięku, teksty są wyświetlane bez dźwięku. Sprawdź połączenie z internetem.',
     yap: {
       niyet: 'Zwróć się w stronę kibli i podejmij w sercu intencję modlitwy, którą odprawisz.',

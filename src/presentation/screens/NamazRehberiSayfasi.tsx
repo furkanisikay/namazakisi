@@ -20,6 +20,7 @@ import { useRakamCevir } from '../components/metin/useRakamCevir';
 import { DEPOLAMA_ANAHTARLARI } from '../../core/constants/UygulamaSabitleri';
 import type { RehberMesaji, RehberTercihi } from '../../core/rehber/namazRehberi';
 import { Depolama } from '../../data/local/Depolama';
+import { DUA_SESLERI } from '../../data/local/rehberDuaSesleri';
 import { rehberVarliklariniAl } from '../../data/local/rehberVarliklari';
 import { useFeedback } from '../../core/feedback';
 import { kabulDuasi, tekKabulDuasi } from '../../core/samimiyet/kabulDuasi';
@@ -91,6 +92,7 @@ export const NamazRehberiSayfasi: React.FC<Ozellikler> = ({ route, navigation })
     rakamlar: rakam('0123456789'),
     adlar: { ...m.kaza.adlar, ...m.nafile.adlar },
     kucuk: m.kaza.kucuk,
+    sesler: Object.keys(DUA_SESLERI),
     ses: sesliOkumaSesiYok(dil) ? '' : m.cihaz.durum.turkceTts,
     hata: m.genel.tani.bildir.baslik,
     kapat: m.ortak.kapatin,

@@ -141,7 +141,7 @@ export const rehber: Sozluk['rehber'] = {
       okunus: 'Kabatia',
       anlam: 'Mana',
     },
-    sesliOkunan: 'Makineg su al-Fatihah endu su manga surah, batyan nu su manga du\'a sa sulat.',
+    sesliOkunan: 'Su qari i pembatya sa al-Fatihah endu su manga surah, su suwara a makina i pembatya sa manga du\'a. Pakineg kanu bun sa guru i kapembityala nin.',
     sesYok: 'Di mapakay a ma-download su suara, isabap san na pedtundug su manga sulat a da suara nin. Ilayin nu su internet nu.',
     yap: {
       niyet: 'Lumingi kanu sa Qiblat endu galebek nu sa pamusungan su niyyat nu sambayang nu.',

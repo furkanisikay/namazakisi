@@ -141,7 +141,7 @@ export const rehber: Sozluk['rehber'] = {
       okunus: 'Uttal',
       anlam: 'Betydelse',
     },
-    sesliOkunan: 'Al-Fatiha och surorna läses upp, följ åkallelserna i texten.',
+    sesliOkunan: 'En recitatör läser al-Fatiha och surorna, en konstgjord röst läser åkallelserna. Lyssna på uttalet även hos en lärare.',
     sesYok: 'Ljudet kunde inte laddas ner, texterna fortsätter utan ljud. Kontrollera din internetanslutning.',
     yap: {
       niyet: 'Vänd dig mot Qibla och gör i hjärtat avsikten för bönen som du ska be.',

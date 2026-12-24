@@ -141,7 +141,7 @@ export const rehber: Sozluk['rehber'] = {
       okunus: 'Matamshi',
       anlam: 'Maana',
     },
-    sesliOkunan: 'Al-Fatiha na sura husomwa kwa sauti, someni dua kwenye maandishi.',
+    sesliOkunan: 'Msomaji husoma al-Fatiha na sura, na sauti ya bandia husoma dua. Sikilizeni matamshi kwa mwalimu pia.',
     sesYok: 'Sauti haikupakuliwa, maandishi yanaendelea bila sauti. Angalia muunganisho wako wa intaneti.',
     yap: {
       niyet: 'Elekea Kibla na utie nia moyoni kwa Swala utakayoswali.',

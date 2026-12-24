@@ -141,7 +141,7 @@ export const rehber: Sozluk['rehber'] = {
       okunus: 'Fanononana',
       anlam: 'Dikany',
     },
-    sesliOkunan: 'Re ny feon\'ny Fatiha sy ny sorata, vakio amin\'ny soratra ny doà.',
+    sesliOkunan: 'Mpamaky no mamaky ny Fatiha sy ny sorata, feo artifisialy no mamaky ny doà. Henoy amin\'ny mpampianatra koa ny fanononana.',
     sesYok: 'Tsy azo nalaina ny feo, mitohy tsy misy feo ny soratra. Jereo ny fifandraisanao amin\'ny aterineto.',
     yap: {
       niyet: 'Mitodiha any amin\'ny Kibla ary ataovy ao am-po ny niya ho an\'ny soalat hataonao.',

@@ -141,7 +141,7 @@ export const rehber: Sozluk['rehber'] = {
       okunus: 'Paglitok',
       anlam: 'Kahulogan',
     },
-    sesliOkunan: 'Madungog ang al-Fatihah ug mga surah, basaha ang mga dua gikan sa teksto.',
+    sesliOkunan: 'Usa ka magbabasa ang nagbasa sa al-Fatihah ug mga surah, artipisyal nga tingog sa mga dua. Paminawa usab ang paglitok gikan sa magtutudlo.',
     sesYok: 'Wala ma-download ang tingog, nagpadayon ang mga teksto nga walay tingog. Susiha ang inyong koneksyon sa internet.',
     yap: {
       niyet: 'Atubanga ang Qibla ug buhata sa kasingkasing ang niyyah para sa Salah nga himoon.',

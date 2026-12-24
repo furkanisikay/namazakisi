@@ -141,7 +141,7 @@ export const rehber: Sozluk['rehber'] = {
       okunus: 'Okalyşy',
       anlam: 'Manysy',
     },
-    sesliOkunan: 'Fatiha we süreler sesli okalýar, dogalary ýazgydan okaň.',
+    sesliOkunan: 'Fatihany we süreleri kary, dogalary emeli ses okaýar. Aýdylyşyny mugallymdan hem diňläň.',
     sesYok: 'Ses ýüklenmedi, tekstler sessiz dowam edýär. Internet baglanyşygyňyzy barlaň.',
     yap: {
       niyet: 'Kybla tarap öwrüliň we okajak namazyňyza ýüregiňizde niýet ediň.',

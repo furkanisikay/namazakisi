@@ -106,7 +106,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
         kartGoster: true,
         detaylar: [
             'Tek başınıza ya da imama uyarak kılışı seçebilir, okuyacağınız sûreyi değiştirebilirsiniz',
-            'Sesliyi açınca Fâtiha ve sûreleri hafız okur, okuma bitince rehber sonraki harekete geçer',
+            'Sesliyi açınca Fâtiha ve sûreleri hafız, duaları yapay ses okur. Okuma bitince rehber sonraki harekete geçer',
             'Bakışın, ellerin ve ayakların yönünü gösteren işaretleri açıp kapatabilirsiniz',
         ],
     },

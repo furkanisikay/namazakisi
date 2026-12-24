@@ -141,7 +141,7 @@ export const rehber: Sozluk['rehber'] = {
       okunus: 'Izgovor',
       anlam: 'Značenje',
     },
-    sesliOkunan: 'Fatiha i sure se čuju, a dove pratite iz teksta.',
+    sesliOkunan: 'Fatihu i sure uči karija, a dove umjetni glas. Izgovor poslušajte i od učitelja.',
     sesYok: 'Zvuk se nije mogao preuzeti, tekst se nastavlja bez zvuka. Provjerite internetsku vezu.',
     yap: {
       niyet: 'Okrenite se prema kibli i srcem donesite nijet za namaz koji ćete klanjati.',

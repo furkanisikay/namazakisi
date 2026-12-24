@@ -141,7 +141,7 @@ export const rehber: Sozluk['rehber'] = {
       okunus: 'Phiên âm',
       anlam: 'Ý nghĩa',
     },
-    sesliOkunan: 'Al-Fatihah và các surah được đọc thành tiếng, các du’a xin đọc theo văn bản.',
+    sesliOkunan: 'Al-Fatihah và các surah do người xướng đọc, các du’a do giọng nhân tạo đọc. Hãy nghe cách phát âm từ thầy dạy nữa.',
     sesYok: 'Không tải được âm thanh, lời đọc tiếp tục không có tiếng. Hãy kiểm tra kết nối mạng.',
     yap: {
       niyet: 'Hướng về Qiblah và định tâm trong lòng cho lễ Salah sắp thực hiện.',

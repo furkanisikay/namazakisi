@@ -141,7 +141,7 @@ export const rehber: Sozluk['rehber'] = {
       okunus: 'Enjatula',
       anlam: 'Amakulu',
     },
-    sesliOkunan: 'Fatiha ne ssuula zisomebwa mu ddoboozi, dduwa muzisome mu biwandiiko.',
+    sesliOkunan: 'Omusomi y’asoma Fatiha ne ssuula, eddoboozi ly’ekyuma lye lisoma dduwa. Enjatula mugiwulire n’okuva ku musomesa.',
     sesYok: 'Eddoboozi teriwanuse, ebigambo bigenda mu maaso nga tebiriiko ddoboozi. Kebera yintaneeti yo.',
     yap: {
       niyet: 'Tunula e Kibula, okole niya mu mutima gwo ey’esswala gy’ogenda okusaala.',

@@ -141,7 +141,7 @@ export const rehber: Sozluk['rehber'] = {
       okunus: 'Sagalee',
       anlam: 'Hiika',
     },
-    sesliOkunan: 'Faatihaa fi suuraawwan sagaleen dubbifamu, du\'aa\'ii barruu irraa dubbisaa.',
+    sesliOkunan: 'Faatihaa fi suuraawwan qaariitu dubbisa, du\'aa\'ii immoo sagalee namtolcheetu dubbisa. Sagaleessuu isaa barsiisaa irraas dhaggeeffadhaa.',
     sesYok: 'Sagaleen hin buune, barruuwwan sagalee malee itti fufu. Walitti hidhamiinsa interneetii keessan ilaalaa.',
     yap: {
       niyet: 'Gara Qiblaatti garagalaatii salaata salaattaniif garaa keessatti niyyadhaa.',

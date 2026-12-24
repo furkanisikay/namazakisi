@@ -141,7 +141,7 @@ export const rehber: Sozluk['rehber'] = {
       okunus: 'Pronuncia',
       anlam: 'Significato',
     },
-    sesliOkunan: 'Al-Fatiha e le sure si ascoltano, segua le suppliche nel testo.',
+    sesliOkunan: 'Al-Fatiha e le sure sono lette da un recitatore, le suppliche da una voce artificiale. Ascolti la pronuncia anche da un insegnante.',
     sesYok: 'Non è stato possibile scaricare l’audio, i testi proseguono senza suono. Controlli la connessione a internet.',
     yap: {
       niyet: 'Si rivolga verso la qibla e formuli nel cuore l’intenzione della preghiera che sta per compiere.',

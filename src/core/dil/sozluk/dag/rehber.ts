@@ -141,7 +141,7 @@ export const rehber: Sozluk['rehber'] = {
       okunus: 'Karimbu',
       anlam: 'Gbinni',
     },
-    sesliOkunan: 'Fatiha mini suuri maa mali kukoli, karimmi ya suhigu maa sabbu ni.',
+    sesliOkunan: 'Karimba n karimdi Fatiha mini suuri maa, ka mashini kukoli karindi suhigu maa. Bɔhimi ya li yɛlibu karimba sani gba.',
     sesYok: 'Kukoli maa bi tooi siɣi na, dinzuɣu sabbu maa chani mi ka kukoli kani. Yulimi ya yi intanɛti.',
     yap: {
       niyet: 'Kpalimi ya Alichibla polo ka niŋ jiŋli shɛli yi ni yɛn puhi maa niya yi suhu ni.',

@@ -141,7 +141,7 @@ export const rehber: Sozluk['rehber'] = {
       okunus: 'Transliteration',
       anlam: 'Meaning',
     },
-    sesliOkunan: 'Al-Fatiha and the surahs are read aloud. Follow the supplications in the text.',
+    sesliOkunan: 'A reciter reads Al-Fatiha and the surahs, and an artificial voice reads the supplications. Hear the pronunciation from a teacher too.',
     sesYok: 'The audio could not be downloaded, so the texts continue silently. Check your internet connection.',
     yap: {
       niyet: 'Face the Qibla and intend in your heart the prayer you are about to perform.',

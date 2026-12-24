@@ -141,7 +141,7 @@ export const rehber: Sozluk['rehber'] = {
       okunus: 'Janngugol',
       anlam: 'Maanaa',
     },
-    sesliOkunan: 'Faatiha e cimooje ina nanee, janngee du’aaji ɗii e binndol.',
+    sesliOkunan: 'Janngoowo ina jannga Faatiha e cimooje ɗee, daande masiŋ ina jannga du’aaji ɗii. Kettinee no haaliretee to jannginoowo kadi.',
     sesYok: 'Daande nde jippaaki, binndi ɗii ina njokki tawi alaa daande. Ƴeewee ceŋogol internet mon.',
     yap: {
       niyet: 'Kuccee e qibla, anniyee e ɓernde mon juulde nde njuulton ndee.',

@@ -141,7 +141,7 @@ export const rehber: Sozluk['rehber'] = {
       okunus: 'Uitspraak',
       anlam: 'Betekenis',
     },
-    sesliOkunan: 'Al-Fatiha en de soera\'s klinken hardop, volg de smeekbeden in de tekst.',
+    sesliOkunan: 'Een recitator leest Al-Fatiha en de soera\'s, een kunstmatige stem de smeekbeden. Beluister de uitspraak ook bij een leraar.',
     sesYok: 'Het geluid kon niet worden gedownload, de teksten gaan zonder geluid verder. Controleer uw internetverbinding.',
     yap: {
       niyet: 'Richt u tot de qibla en maak in uw hart de intentie voor het gebed dat u gaat verrichten.',

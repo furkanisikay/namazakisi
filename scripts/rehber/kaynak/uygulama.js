@@ -97,7 +97,7 @@ function sigdir() {
   kumanda(); kucult($('turler'), 11, [...$('turler').children]);
   const sol = document.querySelector('.sol'); H.bos = [sol.offsetWidth + 22, $('ac').offsetWidth + 20]; if (RTL < 0) H.bos.reverse();
 }
-let bz; const bildir = (m, iyi) => { const b = $('bildir'); b.textContent = m; b.className = iyi ? 'iyi' : ''; b.hidden = false; clearTimeout(bz); bz = setTimeout(() => b.hidden = true, iyi ? 5000 : 3500); };
+let bz; const bildir = (m, iyi) => { const b = $('bildir'); b.textContent = m; b.className = iyi ? 'iyi' : ''; b.hidden = false; clearTimeout(bz); bz = setTimeout(() => b.hidden = true, iyi ? Math.max(5000, m.length * 65) : 3500); };
 
 /* duruş şeridi */
 function serit() {
@@ -186,7 +186,7 @@ function ornek() {
 
 /* ses: ne yapılacağını cihazın sesi arayüz dilinde anlatır, okunanlar kayıttan çalar. Kaydı olmayan satır kendi süresince sessiz akar.
    Sıradaki her ses { soyle } ya da satırdır; ses bitene kadar adımın zamanı o satırın sonunu geçmez */
-let sozNo = 0; const sesVar = s => !H.kayitYok && (s.includes(':') || ayar.sesler?.includes(s));
+let sozNo = 0; const ayetMi = s => s.includes(':'), sesVar = s => ayetMi(s) ? !H.kayitYok : !!ayar.sesler?.includes(s); // internet yokken dualar yine okunur
 function sirala(t = 0) {
   const a = H.a[H.no], k = a.durus + a.yap, yap = H.odak === 'butun' ? (a.durus === 'sehadet' ? M.yap.sehadetSes : yapMetni(a, H.cins)) : yakinMetni(bitis(a), H.odak, H.cins); H.kuy = [];
   if (t <= .1 && yap && !H.anlatimYok && !(H.akis && H.soylendi.has(k))) { H.soylendi.add(k); H.kuy.push({ soyle: `${adimAdi(a)}. ${yap}` }); }
@@ -206,7 +206,7 @@ function sesSiniri(a, t) {
 /** Uygulama, söz ya da kayıt bitince (ya da çalınamayınca) haber verir; yarıda kesilen eski sesin haberi sayılmaz. */
 function sozBitti(no, sonuc) {
   if (no !== sozNo || !H.ses || !H.kuy) return; const q = H.kuy.shift(), a = H.a[H.no];
-  if (sonuc === 'ses-yok') { H.anlatimYok = true; bildir(ayar.ses); } else if (sonuc === 'hata') { if (q.soyle) H.anlatimYok = true; else { H.kayitYok = true; H.kuy.unshift(q); q.basladi = 0; } return bildir(q.soyle ? ayar.hata : M.sesYok); }
+  if (sonuc === 'ses-yok') { H.anlatimYok = true; bildir(ayar.ses); } else if (sonuc === 'hata') { if (q.soyle) H.anlatimYok = true; else if (ayetMi(q.ses)) { H.kayitYok = true; H.kuy.unshift(q); q.basladi = 0; } else return; return bildir(q.soyle ? ayar.hata : M.sesYok); }
   if (!q.soyle && !a.gecis.includes(q)) H.t = Math.max(H.t, q.son);
 }
 

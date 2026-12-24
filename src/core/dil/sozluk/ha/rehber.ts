@@ -141,7 +141,7 @@ export const rehber: Sozluk['rehber'] = {
       okunus: 'Furuci',
       anlam: 'Maʼana',
     },
-    sesliOkunan: 'Ana jin karatun Fatiha da surori, ku karanta adduʼoʼi daga rubutu.',
+    sesliOkunan: 'Makaranci ne yake karanta Fatiha da surori, muryar na’ura kuma tana karanta adduʼoʼi. Ku ji yadda ake furtawa daga malami ma.',
     sesYok: 'Sautin bai sauka ba, rubutun yana ci gaba babu sauti. Ku duba haɗin intanet ɗinku.',
     yap: {
       niyet: 'Ku fuskanci Alƙibla ku yi niyyar sallar da za ku yi a zuciya.',
