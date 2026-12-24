@@ -127,12 +127,13 @@ export const rehber: Sozluk['rehber'] = {
     secim: {
       simdi: 'Indiki namaz',
       besVakit: 'Bäş wagt',
-      diger: 'Witr, juma, baýram, jynaza',
+      diger: 'Witr, juma, terawih, baýram, jynaza',
       nafile: 'Nafile namazlar',
       sonra: 'Namazdan soň',
       yalniz: 'Ýeke',
       uyan: 'Ymamyň yzynda',
       sure: 'Haýsy süräni okajak?',
+      kimin: 'Aradan çykan kim?',
       oglan: 'Oglan',
       kiz: 'Gyz',
       metinler: 'Tekstler',
@@ -140,6 +141,7 @@ export const rehber: Sozluk['rehber'] = {
       okunus: 'Okalyşy',
       anlam: 'Manysy',
     },
+    sesliOkunan: 'Fatiha we süreler sesli okalýar, dogalary ýazgydan okaň.',
     sesYok: 'Ses ýüklenmedi, tekstler sessiz dowam edýär. Internet baglanyşygyňyzy barlaň.',
     yap: {
       niyet: 'Kybla tarap öwrüliň we okajak namazyňyza ýüregiňizde niýet ediň.',

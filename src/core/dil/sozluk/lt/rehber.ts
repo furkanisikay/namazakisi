@@ -127,12 +127,13 @@ export const rehber: Sozluk['rehber'] = {
     secim: {
       simdi: 'Artimiausia malda',
       besVakit: 'Penkios maldos',
-      diger: 'Vitr, Džumua, šventė, laidotuvės',
+      diger: 'Vitr, Džumua, Taravih, šventė, laidotuvės',
       nafile: 'Savanoriškos maldos',
       sonra: 'Po maldos',
       yalniz: 'Be imamo',
       uyan: 'Su imamu',
       sure: 'Kurią surą skaitysite?',
+      kimin: 'Kas mirė?',
       oglan: 'Berniukas',
       kiz: 'Mergaitė',
       metinler: 'Tekstai',
@@ -140,6 +141,7 @@ export const rehber: Sozluk['rehber'] = {
       okunus: 'Tarimas',
       anlam: 'Reikšmė',
     },
+    sesliOkunan: 'Al-Fatiha ir suros skamba garsu, maldavimus sekite tekste.',
     sesYok: 'Garso atsisiųsti nepavyko, tekstai rodomi be garso. Patikrinkite interneto ryšį.',
     yap: {
       niyet: 'Atsisukite į kiblą ir širdyje išreikškite ketinimą maldai, kurią atliksite.',

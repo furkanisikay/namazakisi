@@ -127,12 +127,13 @@ export const rehber: Sozluk['rehber'] = {
     secim: {
       simdi: 'Susunod na dasal',
       besVakit: 'Limang dasal',
-      diger: 'Witr, Jumu\'ah, Eid, janazah',
+      diger: 'Witr, Jumu\'ah, Tarawih, Eid, janazah',
       nafile: 'Kusang-loob na dasal',
       sonra: 'Pagkatapos magdasal',
       yalniz: 'Mag-isa',
       uyan: 'Kasama ng imam',
       sure: 'Aling surah ang bibigkasin ninyo?',
+      kimin: 'Sino ang yumao?',
       oglan: 'Batang lalaki',
       kiz: 'Batang babae',
       metinler: 'Mga teksto',
@@ -140,6 +141,7 @@ export const rehber: Sozluk['rehber'] = {
       okunus: 'Bigkas',
       anlam: 'Kahulugan',
     },
+    sesliOkunan: 'Maririnig ang al-Fatihah at mga surah, basahin ang mga dua sa teksto.',
     sesYok: 'Hindi na-download ang tunog, tuloy ang mga teksto nang walang tunog. Tingnan ang inyong koneksyon sa internet.',
     yap: {
       niyet: 'Humarap sa Qiblah at gawin sa puso ang niyyah para sa dasal na isasagawa.',

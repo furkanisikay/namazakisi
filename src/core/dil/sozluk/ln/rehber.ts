@@ -127,12 +127,13 @@ export const rehber: Sozluk['rehber'] = {
     secim: {
       simdi: 'Losambo oyo elandi',
       besVakit: 'Losambo mitano',
-      diger: 'Witr, Jumu\'a, Eid, janaza',
+      diger: 'Witr, Jumu\'a, Tarawih, Eid, janaza',
       nafile: 'Losambo ya suna',
       sonra: 'Nsima ya losambo',
       yalniz: 'Yo moko',
       uyan: 'Elongo na imam',
       sure: 'Bokotanga sura nini?',
+      kimin: 'Nani akufi?',
       oglan: 'Mwana mobali',
       kiz: 'Mwana mwasi',
       metinler: 'Makomi',
@@ -140,6 +141,7 @@ export const rehber: Sozluk['rehber'] = {
       okunus: 'Ndenge ya kotanga',
       anlam: 'Ndimbola',
     },
+    sesliOkunan: 'Fatiha mpe ba sura eyokanaka na mongongo, botanga ba dua na makomi.',
     sesYok: 'Mongongo ekiti te, makomi ezali kokoba na mongongo te. Botala internet na bino.',
     yap: {
       niyet: 'Botala na ngambo ya Qibla mpe bosala niya na motema mpo na losambo oyo bokosala.',

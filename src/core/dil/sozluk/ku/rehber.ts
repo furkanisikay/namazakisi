@@ -127,12 +127,13 @@ export const rehber: Sozluk['rehber'] = {
     secim: {
       simdi: 'Nimêja pêş',
       besVakit: 'Pênc wext',
-      diger: 'Witr, înî, cejn, cenaze',
+      diger: 'Witr, înî, terawîh, cejn, cenaze',
       nafile: 'Nimêjên nafile',
       sonra: 'Piştî nimêjê',
       yalniz: 'Bi tenê',
       uyan: 'Li pey îmam',
       sure: 'Hûn ê kîjan sûreyê bixwînin?',
+      kimin: 'Kî wefat kiriye?',
       oglan: 'Kur',
       kiz: 'Keç',
       metinler: 'Metin',
@@ -140,6 +141,7 @@ export const rehber: Sozluk['rehber'] = {
       okunus: 'Bilêvkirin',
       anlam: 'Wate',
     },
+    sesliOkunan: 'Fatîha û sûre bi deng tên xwendin, duayan ji nivîsê bişopînin.',
     sesYok: 'Deng nehat daxistin, metin bê deng berdewam dikin. Girêdana xwe ya înternetê kontrol bikin.',
     yap: {
       niyet: 'Berê xwe bidin Qibleyê û di dilê xwe de niyeta nimêja ku hûn ê bikin bînin.',

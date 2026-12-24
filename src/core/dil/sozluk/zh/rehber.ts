@@ -127,12 +127,13 @@ export const rehber: Sozluk['rehber'] = {
     secim: {
       simdi: '下一番礼拜',
       besVakit: '五番礼拜',
-      diger: '威特尔拜、主麻、节日、殡礼',
+      diger: '威特尔拜、主麻、泰拉威哈拜、节日、殡礼',
       nafile: '副功拜',
       sonra: '礼拜之后',
       yalniz: '独自',
       uyan: '跟伊玛目',
       sure: '您要念哪一章？',
+      kimin: '亡者是哪位？',
       oglan: '男孩',
       kiz: '女孩',
       metinler: '文字',
@@ -140,6 +141,7 @@ export const rehber: Sozluk['rehber'] = {
       okunus: '读音',
       anlam: '含义',
     },
+    sesliOkunan: '开端章和各章有声音诵读，都阿请看文字跟读。',
     sesYok: '声音未能下载，文字将无声继续。请检查您的网络连接。',
     yap: {
       niyet: '面向朝向，在心中为将要做的礼拜举意。',

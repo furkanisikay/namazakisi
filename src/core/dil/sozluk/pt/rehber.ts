@@ -127,12 +127,13 @@ export const rehber: Sozluk['rehber'] = {
     secim: {
       simdi: 'Próxima oração',
       besVakit: 'Cinco orações diárias',
-      diger: 'Witr, Jumu’ah, Eid, fúnebre',
+      diger: 'Witr, Jumu’ah, Tarawih, Eid, fúnebre',
       nafile: 'Orações voluntárias',
       sonra: 'Depois da oração',
       yalniz: 'Sem imã',
       uyan: 'Com o imã',
       sure: 'Que sura vai recitar?',
+      kimin: 'Quem faleceu?',
       oglan: 'Menino',
       kiz: 'Menina',
       metinler: 'Textos a recitar',
@@ -140,6 +141,7 @@ export const rehber: Sozluk['rehber'] = {
       okunus: 'Pronúncia',
       anlam: 'Significado',
     },
+    sesliOkunan: 'Al-Fatiha e as suras são lidas em voz alta, siga as súplicas no texto.',
     sesYok: 'Não foi possível transferir o áudio, os textos continuam sem som. Verifique a sua ligação à internet.',
     yap: {
       niyet: 'Volte-se para a Quibla e faça no coração a intenção da oração que vai realizar.',

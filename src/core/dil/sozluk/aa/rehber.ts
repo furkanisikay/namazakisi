@@ -127,12 +127,13 @@ export const rehber: Sozluk['rehber'] = {
     secim: {
       simdi: 'Yamaate salat',
       besVakit: 'Konoy salat',
-      diger: 'Witri, Jumqatta, Qiid, qasalle',
+      diger: 'Witri, Jumqatta, Taraawic, Qiid, qasalle',
       nafile: 'Sunnat salat',
       sonra: 'Salatak lakal',
       yalniz: 'Inki numuh',
       uyan: 'Imaam luk',
       sure: 'Annii suurat ikriyetton?',
+      kimin: 'Rabe num iyyaay?',
       oglan: 'Awka',
       kiz: 'Awkâ barra',
       metinler: 'Kutbe',
@@ -140,6 +141,7 @@ export const rehber: Sozluk['rehber'] = {
       okunus: 'Ikriyaanam',
       anlam: 'Maqna',
     },
+    sesliOkunan: 'Faatica kee suurat xongoloh yakriyen, duqaa kutbek ikriya.',
     sesYok: 'Xongolo oobbe wayteh, kutbe xongolo sinnim luk sugta. Sinni internet wagitta.',
     yap: {
       niyet: 'Kiblat gital sinni foola haysaay, abtaanah tan salatah sinni sorkocol niya aba.',

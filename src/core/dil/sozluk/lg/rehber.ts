@@ -127,12 +127,13 @@ export const rehber: Sozluk['rehber'] = {
     secim: {
       simdi: 'Esswala eddako',
       besVakit: 'Esswala ettaano',
-      diger: 'Witiri, Ejjuma, Idd, janaaza',
+      diger: 'Witiri, Ejjuma, Taraawiya, Idd, janaaza',
       nafile: 'Esswala ez’ennyongeza',
       sonra: 'Oluvannyuma lw’esswala',
       yalniz: 'Wekka',
       uyan: 'Ne imaamu',
       sure: 'Onoosoma ssuula ki?',
+      kimin: 'Ani eyafudde?',
       oglan: 'Omulenzi',
       kiz: 'Omuwala',
       metinler: 'Ebigambo',
@@ -140,6 +141,7 @@ export const rehber: Sozluk['rehber'] = {
       okunus: 'Enjatula',
       anlam: 'Amakulu',
     },
+    sesliOkunan: 'Fatiha ne ssuula zisomebwa mu ddoboozi, dduwa muzisome mu biwandiiko.',
     sesYok: 'Eddoboozi teriwanuse, ebigambo bigenda mu maaso nga tebiriiko ddoboozi. Kebera yintaneeti yo.',
     yap: {
       niyet: 'Tunula e Kibula, okole niya mu mutima gwo ey’esswala gy’ogenda okusaala.',

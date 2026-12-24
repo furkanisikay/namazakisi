@@ -127,12 +127,13 @@ export const rehber: Sozluk['rehber'] = {
     secim: {
       simdi: '次の礼拝',
       besVakit: '5回の礼拝',
-      diger: 'ウィトル、金曜、イード、葬儀',
+      diger: 'ウィトル、金曜、タラーウィーフ、イード、葬儀',
       nafile: '任意の礼拝',
       sonra: '礼拝の後',
       yalniz: 'ひとりで',
       uyan: 'イマームと',
       sure: 'どの章を唱えますか？',
+      kimin: '故人はどなたですか',
       oglan: '男の子',
       kiz: '女の子',
       metinler: '文',
@@ -140,6 +141,7 @@ export const rehber: Sozluk['rehber'] = {
       okunus: '読み方',
       anlam: '意味',
     },
+    sesliOkunan: 'ファーティハと章は音声で流れます。ドゥアーは文字でお読みください。',
     sesYok: '音声をダウンロードできませんでした。文は音声なしで続きます。インターネット接続を確認してください。',
     yap: {
       niyet: 'キブラを向き、これから行う礼拝のニーヤを心の中でしてください。',

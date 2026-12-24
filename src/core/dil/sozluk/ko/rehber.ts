@@ -127,12 +127,13 @@ export const rehber: Sozluk['rehber'] = {
     secim: {
       simdi: '다음 예배',
       besVakit: '다섯 예배',
-      diger: '위트르, 금요예배, 이드, 장례',
+      diger: '위트르, 금요예배, 타라위흐, 이드, 장례',
       nafile: '임의예배',
       sonra: '예배 후',
       yalniz: '혼자',
       uyan: '이맘과 함께',
       sure: '어떤 수라를 읽으시겠어요?',
+      kimin: '고인은 누구인가요?',
       oglan: '남자아이',
       kiz: '여자아이',
       metinler: '구절',
@@ -140,6 +141,7 @@ export const rehber: Sozluk['rehber'] = {
       okunus: '발음',
       anlam: '뜻',
     },
+    sesliOkunan: '파티하와 수라는 소리로 들립니다. 두아는 글을 보며 읽으세요.',
     sesYok: '음성을 내려받지 못해 구절이 소리 없이 이어집니다. 인터넷 연결을 확인하세요.',
     yap: {
       niyet: '예배 방향을 향해 서서 드릴 예배를 마음속으로 니야하세요.',

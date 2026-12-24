@@ -127,12 +127,13 @@ export const rehber: Sozluk['rehber'] = {
     secim: {
       simdi: 'Salaata itti aanu',
       besVakit: 'Salaata shanan',
-      diger: 'Witrii, Jimaata, Iida, janaazaa',
+      diger: 'Witrii, Jimaata, Taraawiha, Iida, janaazaa',
       nafile: 'Salaata dabalataa',
       sonra: 'Salaata booda',
       yalniz: 'Kophaa',
       uyan: 'Imaama wajjin',
       sure: 'Suuraa kam qaraatu?',
+      kimin: 'Kan du\'e eenyu?',
       oglan: 'Mucaa dhiiraa',
       kiz: 'Mucaa durbaa',
       metinler: 'Barruuwwan',
@@ -140,6 +141,7 @@ export const rehber: Sozluk['rehber'] = {
       okunus: 'Sagalee',
       anlam: 'Hiika',
     },
+    sesliOkunan: 'Faatihaa fi suuraawwan sagaleen dubbifamu, du\'aa\'ii barruu irraa dubbisaa.',
     sesYok: 'Sagaleen hin buune, barruuwwan sagalee malee itti fufu. Walitti hidhamiinsa interneetii keessan ilaalaa.',
     yap: {
       niyet: 'Gara Qiblaatti garagalaatii salaata salaattaniif garaa keessatti niyyadhaa.',

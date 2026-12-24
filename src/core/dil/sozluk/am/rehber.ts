@@ -127,12 +127,13 @@ export const rehber: Sozluk['rehber'] = {
     secim: {
       simdi: 'ቀጣይ ሶላት',
       besVakit: 'አምስቱ ሶላቶች',
-      diger: 'ዊትር፣ ጁሙዓ፣ ኢድ፣ ጀናዛ',
+      diger: 'ዊትር፣ ጁሙዓ፣ ተራዊሕ፣ ኢድ፣ ጀናዛ',
       nafile: 'የፈቃደኝነት ሶላቶች',
       sonra: 'ከሶላት በኋላ',
       yalniz: 'ለብቻ',
       uyan: 'ከኢማም ጋር',
       sure: 'የትኛውን ሱራ ያነባሉ?',
+      kimin: 'ሟቹ ማን ነው?',
       oglan: 'ወንድ ልጅ',
       kiz: 'ሴት ልጅ',
       metinler: 'ጽሑፎች',
@@ -140,6 +141,7 @@ export const rehber: Sozluk['rehber'] = {
       okunus: 'አነባበብ',
       anlam: 'ትርጉም',
     },
+    sesliOkunan: 'ፋቲሐና ሱራዎች በድምፅ ይነበባሉ፣ ዱዓዎቹን ከጽሑፉ ያንብቡ።',
     sesYok: 'ድምፁን ማውረድ አልተቻለም፣ ጽሑፎቹ ያለ ድምፅ ይቀጥላሉ። የበይነመረብ ግንኙነትዎን ይፈትሹ።',
     yap: {
       niyet: 'ወደ ቂብላ ይዙሩና ለሚሰግዱት ሶላት በልብዎ ኒያ ያድርጉ።',

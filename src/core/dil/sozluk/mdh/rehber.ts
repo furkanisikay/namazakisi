@@ -127,12 +127,13 @@ export const rehber: Sozluk['rehber'] = {
     secim: {
       simdi: 'Tundug a sambayang',
       besVakit: 'Lima a sambayang',
-      diger: 'Witir, Jum\'at, Eid, janazah',
+      diger: 'Witir, Jum\'at, Tarawih, Eid, janazah',
       nafile: 'Sambayang a sunnat',
       sonra: 'Ulyan nu sambayang',
       yalniz: 'Sakaisaysa',
       uyan: 'Kaped su imam',
       sure: 'Endaw a surah i batian nu?',
+      kimin: 'Entain i minatay?',
       oglan: 'Wata a mama',
       kiz: 'Wata a babay',
       metinler: 'Sulat',
@@ -140,6 +141,7 @@ export const rehber: Sozluk['rehber'] = {
       okunus: 'Kabatia',
       anlam: 'Mana',
     },
+    sesliOkunan: 'Makineg su al-Fatihah endu su manga surah, batyan nu su manga du\'a sa sulat.',
     sesYok: 'Di mapakay a ma-download su suara, isabap san na pedtundug su manga sulat a da suara nin. Ilayin nu su internet nu.',
     yap: {
       niyet: 'Lumingi kanu sa Qiblat endu galebek nu sa pamusungan su niyyat nu sambayang nu.',

@@ -127,12 +127,13 @@ export const rehber: Sozluk['rehber'] = {
     secim: {
       simdi: 'Soalat manaraka',
       besVakit: 'Soalat dimy',
-      diger: 'Witr, Zoma, Eid, janaza',
+      diger: 'Witr, Zoma, Tarawih, Eid, janaza',
       nafile: 'Soalat fanampiny',
       sonra: 'Aorian\'ny soalat',
       yalniz: 'Irery',
       uyan: 'Miaraka amin\'ny imam',
       sure: 'Sorata iza no hovakinao?',
+      kimin: 'Iza no maty?',
       oglan: 'Zazalahy',
       kiz: 'Zazavavy',
       metinler: 'Soratra',
@@ -140,6 +141,7 @@ export const rehber: Sozluk['rehber'] = {
       okunus: 'Fanononana',
       anlam: 'Dikany',
     },
+    sesliOkunan: 'Re ny feon\'ny Fatiha sy ny sorata, vakio amin\'ny soratra ny doà.',
     sesYok: 'Tsy azo nalaina ny feo, mitohy tsy misy feo ny soratra. Jereo ny fifandraisanao amin\'ny aterineto.',
     yap: {
       niyet: 'Mitodiha any amin\'ny Kibla ary ataovy ao am-po ny niya ho an\'ny soalat hataonao.',

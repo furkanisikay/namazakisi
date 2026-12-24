@@ -127,12 +127,13 @@ export const rehber: Sozluk['rehber'] = {
     secim: {
       simdi: 'Sunod nga Salah',
       besVakit: 'Lima ka Salah',
-      diger: 'Witr, Jum\'ah, Eid, janazah',
+      diger: 'Witr, Jum\'ah, Tarawih, Eid, janazah',
       nafile: 'Dugang nga Salah',
       sonra: 'Human sa Salah',
       yalniz: 'Nag-inusara',
       uyan: 'Uban sa imam',
       sure: 'Unsang surah ang inyong litokon?',
+      kimin: 'Kinsa ang namatay?',
       oglan: 'Batang lalaki',
       kiz: 'Batang babaye',
       metinler: 'Mga teksto',
@@ -140,6 +141,7 @@ export const rehber: Sozluk['rehber'] = {
       okunus: 'Paglitok',
       anlam: 'Kahulogan',
     },
+    sesliOkunan: 'Madungog ang al-Fatihah ug mga surah, basaha ang mga dua gikan sa teksto.',
     sesYok: 'Wala ma-download ang tingog, nagpadayon ang mga teksto nga walay tingog. Susiha ang inyong koneksyon sa internet.',
     yap: {
       niyet: 'Atubanga ang Qibla ug buhata sa kasingkasing ang niyyah para sa Salah nga himoon.',

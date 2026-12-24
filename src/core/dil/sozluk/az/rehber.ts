@@ -127,12 +127,13 @@ export const rehber: Sozluk['rehber'] = {
     secim: {
       simdi: 'Növbəti namaz',
       besVakit: 'Beş vaxt',
-      diger: 'Vitr, cümə, bayram, cənazə',
+      diger: 'Vitr, cümə, təravih, bayram, cənazə',
       nafile: 'Nafilə namazlar',
       sonra: 'Namazdan sonra',
       yalniz: 'Tək başıma',
       uyan: 'İmamın arxasında',
       sure: 'Hansı surəni oxuyacaqsınız?',
+      kimin: 'Vəfat edən kimdir?',
       oglan: 'Oğlan uşağı',
       kiz: 'Qız uşağı',
       metinler: 'Oxunacaqlar',
@@ -140,6 +141,7 @@ export const rehber: Sozluk['rehber'] = {
       okunus: 'Oxunuş',
       anlam: 'Məna',
     },
+    sesliOkunan: 'Fatihə və surələr səsli oxunur, duaları yazıdan izləyin.',
     sesYok: 'Səs endirilə bilmədi, mətnlər səssiz davam edir. İnternet bağlantınızı yoxlayın.',
     yap: {
       niyet: 'Qibləyə yönəlin və qılacağınız namaza ürəyinizdə niyyət edin.',

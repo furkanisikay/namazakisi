@@ -127,12 +127,13 @@ export const rehber: Sozluk['rehber'] = {
     secim: {
       simdi: 'Next prayer',
       besVakit: 'Five daily prayers',
-      diger: 'Witr, Jumu’ah, Eid, funeral',
+      diger: 'Witr, Jumu’ah, Tarawih, Eid, funeral',
       nafile: 'Nafl prayers',
       sonra: 'After the prayer',
       yalniz: 'On my own',
       uyan: 'Behind an imam',
       sure: 'Which surah will you recite?',
+      kimin: 'Who is the funeral for?',
       oglan: 'Boy',
       kiz: 'Girl',
       metinler: 'What to recite',
@@ -140,6 +141,7 @@ export const rehber: Sozluk['rehber'] = {
       okunus: 'Transliteration',
       anlam: 'Meaning',
     },
+    sesliOkunan: 'Al-Fatiha and the surahs are read aloud. Follow the supplications in the text.',
     sesYok: 'The audio could not be downloaded, so the texts continue silently. Check your internet connection.',
     yap: {
       niyet: 'Face the Qibla and intend in your heart the prayer you are about to perform.',

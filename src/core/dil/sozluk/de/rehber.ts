@@ -127,12 +127,13 @@ export const rehber: Sozluk['rehber'] = {
     secim: {
       simdi: 'Nächstes Gebet',
       besVakit: 'Fünf Tagesgebete',
-      diger: 'Witr, Freitag, Fest, Totengebet',
+      diger: 'Witr, Freitag, Tarawih, Fest, Totengebet',
       nafile: 'Freiwillige Gebete',
       sonra: 'Nach dem Gebet',
       yalniz: 'Allein',
       uyan: 'Hinter dem Imam',
       sure: 'Welche Sure möchten Sie rezitieren?',
+      kimin: 'Wer ist verstorben?',
       oglan: 'Junge',
       kiz: 'Mädchen',
       metinler: 'Rezitationen',
@@ -140,6 +141,7 @@ export const rehber: Sozluk['rehber'] = {
       okunus: 'Umschrift',
       anlam: 'Bedeutung',
     },
+    sesliOkunan: 'Al-Fatiha und die Suren hören Sie, die Bittgebete lesen Sie im Text mit.',
     sesYok: 'Der Ton konnte nicht geladen werden, die Texte laufen ohne Ton weiter. Prüfen Sie Ihre Internetverbindung.',
     yap: {
       niyet: 'Wenden Sie sich zur Qibla und fassen Sie im Herzen die Absicht für das Gebet, das Sie verrichten.',

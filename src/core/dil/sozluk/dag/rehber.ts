@@ -127,12 +127,13 @@ export const rehber: Sozluk['rehber'] = {
     secim: {
       simdi: 'Jiŋli din kanna',
       besVakit: 'Jiŋa anu',
-      diger: 'Witr, Alizumma, Chuɣu, janaaza',
+      diger: 'Witr, Alizumma, Tarawih, Chuɣu, janaaza',
       nafile: 'Naafila jiŋa',
       sonra: 'Jiŋli nyaaŋa',
       yalniz: 'N koŋko',
       uyan: 'Limaam nyaaŋa',
       sure: 'Suura dini ka yi yɛn karim?',
+      kimin: 'Ŋuni n kpi?',
       oglan: 'Bidibiga',
       kiz: 'Bipuɣinga',
       metinler: 'Sabbu',
@@ -140,6 +141,7 @@ export const rehber: Sozluk['rehber'] = {
       okunus: 'Karimbu',
       anlam: 'Gbinni',
     },
+    sesliOkunan: 'Fatiha mini suuri maa mali kukoli, karimmi ya suhigu maa sabbu ni.',
     sesYok: 'Kukoli maa bi tooi siɣi na, dinzuɣu sabbu maa chani mi ka kukoli kani. Yulimi ya yi intanɛti.',
     yap: {
       niyet: 'Kpalimi ya Alichibla polo ka niŋ jiŋli shɛli yi ni yɛn puhi maa niya yi suhu ni.',

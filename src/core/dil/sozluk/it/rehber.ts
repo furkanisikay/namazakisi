@@ -127,12 +127,13 @@ export const rehber: Sozluk['rehber'] = {
     secim: {
       simdi: 'Prossima preghiera',
       besVakit: 'Cinque preghiere',
-      diger: 'Witr, Jumu’ah, Eid, funebre',
+      diger: 'Witr, Jumu’ah, Tarawih, Eid, funebre',
       nafile: 'Preghiere supererogatorie',
       sonra: 'Dopo la preghiera',
       yalniz: 'Senza imam',
       uyan: 'Con l’imam',
       sure: 'Quale sura vuole recitare?',
+      kimin: 'Chi è il defunto?',
       oglan: 'Bambino',
       kiz: 'Bambina',
       metinler: 'Testi da recitare',
@@ -140,6 +141,7 @@ export const rehber: Sozluk['rehber'] = {
       okunus: 'Pronuncia',
       anlam: 'Significato',
     },
+    sesliOkunan: 'Al-Fatiha e le sure si ascoltano, segua le suppliche nel testo.',
     sesYok: 'Non è stato possibile scaricare l’audio, i testi proseguono senza suono. Controlli la connessione a internet.',
     yap: {
       niyet: 'Si rivolga verso la qibla e formuli nel cuore l’intenzione della preghiera che sta per compiere.',

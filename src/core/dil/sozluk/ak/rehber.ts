@@ -127,12 +127,13 @@ export const rehber: Sozluk['rehber'] = {
     secim: {
       simdi: 'Nyamefrɛ a edi hɔ',
       besVakit: 'Nyamefrɛ anum',
-      diger: 'Witr, Efiada, Eid, janazah',
+      diger: 'Witr, Efiada, Tarawih, Eid, janazah',
       nafile: 'Naafila Nyamefrɛ',
       sonra: 'Nyamefrɛ akyi',
       yalniz: 'Wo nkutoo',
       uyan: 'Wo ne imam',
       sure: 'Sura bɛn na mobɛkenkan?',
+      kimin: 'Hena na wawu?',
       oglan: 'Abarimaa',
       kiz: 'Abeawa',
       metinler: 'Nkyerɛwee',
@@ -140,6 +141,7 @@ export const rehber: Sozluk['rehber'] = {
       okunus: 'Sɛnea wɔkenkan',
       anlam: 'Nkyerɛase',
     },
+    sesliOkunan: 'Wɔde nne kenkan Fatiha ne sura no, monkenkan dua no wɔ nkyerɛwee no mu.',
     sesYok: 'Nne no antumi ansian, nkyerɛwee no rekɔ so a nne nka ho. Monhwɛ mo intanɛt.',
     yap: {
       niyet: 'Fa w’ani kyerɛ Qibla na yɛ Nyamefrɛ a worebɛfrɛ no ho niyyah wɔ w’akoma mu.',

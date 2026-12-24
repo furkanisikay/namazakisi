@@ -127,12 +127,13 @@ export const rehber: Sozluk['rehber'] = {
     secim: {
       simdi: 'Nästa bön',
       besVakit: 'Fem dagliga böner',
-      diger: 'Witr, fredag, Eid, begravning',
+      diger: 'Witr, fredag, tarawih, Eid, begravning',
       nafile: 'Frivilliga böner',
       sonra: 'Efter bönen',
       yalniz: 'Ensam',
       uyan: 'Bakom imam',
       sure: 'Vilken sura vill du läsa?',
+      kimin: 'Vem är den avlidna?',
       oglan: 'Pojke',
       kiz: 'Flicka',
       metinler: 'Texter',
@@ -140,6 +141,7 @@ export const rehber: Sozluk['rehber'] = {
       okunus: 'Uttal',
       anlam: 'Betydelse',
     },
+    sesliOkunan: 'Al-Fatiha och surorna läses upp, följ åkallelserna i texten.',
     sesYok: 'Ljudet kunde inte laddas ner, texterna fortsätter utan ljud. Kontrollera din internetanslutning.',
     yap: {
       niyet: 'Vänd dig mot Qibla och gör i hjärtat avsikten för bönen som du ska be.',

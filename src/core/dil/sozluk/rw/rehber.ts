@@ -127,12 +127,13 @@ export const rehber: Sozluk['rehber'] = {
     secim: {
       simdi: 'Iswala ikurikiyeho',
       besVakit: 'Iswala eshanu',
-      diger: 'Witri, Ijuma, Idi, janaza',
+      diger: 'Witri, Ijuma, Tarawihi, Idi, janaza',
       nafile: 'Iswala z’inyongera',
       sonra: 'Nyuma y’iswala',
       yalniz: 'Jyenyine',
       uyan: 'Hamwe na imamu',
       sure: 'Murasoma iyihe sura?',
+      kimin: 'Uwapfuye ni nde?',
       oglan: 'Umuhungu',
       kiz: 'Umukobwa',
       metinler: 'Inyandiko',
@@ -140,6 +141,7 @@ export const rehber: Sozluk['rehber'] = {
       okunus: 'Uko bisomwa',
       anlam: 'Ubusobanuro',
     },
+    sesliOkunan: 'Fatiha n’amasura byumvikana mu ijwi, musome dua mu nyandiko.',
     sesYok: 'Ijwi ntiryamanutse, inyandiko zirakomeza nta jwi. Murebe umurongo wanyu wa interineti.',
     yap: {
       niyet: 'Murebe kuri Qibla, mugire niya mu mutima y’iswala mugiye gusari.',

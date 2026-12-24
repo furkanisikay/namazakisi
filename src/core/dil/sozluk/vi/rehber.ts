@@ -127,12 +127,13 @@ export const rehber: Sozluk['rehber'] = {
     secim: {
       simdi: 'Salah kế tiếp',
       besVakit: 'Năm lễ Salah',
-      diger: 'Witr, Jumu’ah, Eid, janazah',
+      diger: 'Witr, Jumu’ah, Tarawih, Eid, janazah',
       nafile: 'Salah tự nguyện',
       sonra: 'Sau Salah',
       yalniz: 'Một mình',
       uyan: 'Cùng imam',
       sure: 'Bạn sẽ đọc surah nào?',
+      kimin: 'Người mất là ai?',
       oglan: 'Bé trai',
       kiz: 'Bé gái',
       metinler: 'Lời đọc',
@@ -140,6 +141,7 @@ export const rehber: Sozluk['rehber'] = {
       okunus: 'Phiên âm',
       anlam: 'Ý nghĩa',
     },
+    sesliOkunan: 'Al-Fatihah và các surah được đọc thành tiếng, các du’a xin đọc theo văn bản.',
     sesYok: 'Không tải được âm thanh, lời đọc tiếp tục không có tiếng. Hãy kiểm tra kết nối mạng.',
     yap: {
       niyet: 'Hướng về Qiblah và định tâm trong lòng cho lễ Salah sắp thực hiện.',

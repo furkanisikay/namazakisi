@@ -127,12 +127,13 @@ export const rehber: Sozluk['rehber'] = {
     secim: {
       simdi: 'Naredni namaz',
       besVakit: 'Pet dnevnih namaza',
-      diger: 'Vitr, džuma, bajram, dženaza',
+      diger: 'Vitr, džuma, teravija, bajram, dženaza',
       nafile: 'Nafila-namazi',
       sonra: 'Nakon namaza',
       yalniz: 'Sam',
       uyan: 'Za imamom',
       sure: 'Koju ćete suru učiti?',
+      kimin: 'Tko je umrla osoba?',
       oglan: 'Dječak',
       kiz: 'Djevojčica',
       metinler: 'Što se uči',
@@ -140,6 +141,7 @@ export const rehber: Sozluk['rehber'] = {
       okunus: 'Izgovor',
       anlam: 'Značenje',
     },
+    sesliOkunan: 'Fatiha i sure se čuju, a dove pratite iz teksta.',
     sesYok: 'Zvuk se nije mogao preuzeti, tekst se nastavlja bez zvuka. Provjerite internetsku vezu.',
     yap: {
       niyet: 'Okrenite se prema kibli i srcem donesite nijet za namaz koji ćete klanjati.',

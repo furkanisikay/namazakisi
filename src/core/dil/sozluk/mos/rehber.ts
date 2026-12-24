@@ -127,12 +127,13 @@ export const rehber: Sozluk['rehber'] = {
     secim: {
       simdi: 'Pʋʋsgã sẽn watã',
       besVakit: 'Pʋʋs a nu wã',
-      diger: 'Witri, Arzũma, Kibsã, kũum',
+      diger: 'Witri, Arzũma, Tarawiih, Kibsã, kũum',
       nafile: 'Naafɩla pʋʋsgo',
       sonra: 'Pʋʋsgã poore',
       yalniz: 'M yembre',
       uyan: 'Imaam poore',
       sure: 'Yãmb na n karema suur bʋgo?',
+      kimin: 'Ãnd n ki?',
       oglan: 'Biribla',
       kiz: 'Bipugla',
       metinler: 'Gʋlsgo',
@@ -140,6 +141,7 @@ export const rehber: Sozluk['rehber'] = {
       okunus: 'Karengo',
       anlam: 'Võore',
     },
+    sesliOkunan: 'Fatiha la suurã tara koɛɛga, karm-y doaadã gʋlsgã pʋgẽ.',
     sesYok: 'Koɛɛgã ka tõog n sig ye, dẽnd gʋlsgã kẽngda taoor n ka koɛɛga. Ges-y y ẽntɛrnɛtã.',
     yap: {
       niyet: 'Tees-y Kiblã la y maan niya y sũurẽ ne pʋʋsgã y sẽn na n pʋʋse.',

@@ -123,12 +123,13 @@ export const rehber = {
     secim: {
       simdi: 'Sıradaki namaz',
       besVakit: 'Beş vakit',
-      diger: 'Vitir, cuma, bayram, cenaze',
+      diger: 'Vitir, cuma, teravih, bayram, cenaze',
       nafile: 'Nafile namazlar',
       sonra: 'Namazdan sonra',
       yalniz: 'Tek başıma',
       uyan: 'İmama uyarak',
       sure: 'Hangi sûreyi okuyacaksınız?',
+      kimin: 'Cenaze kimin?',
       oglan: 'Erkek çocuk',
       kiz: 'Kız çocuk',
       metinler: 'Okunacaklar',
@@ -136,6 +137,7 @@ export const rehber = {
       okunus: 'Okunuş',
       anlam: 'Anlam',
     },
+    sesliOkunan: 'Fâtiha ve sûreler sesli okunur, duaları yazıdan okuyun.',
     sesYok: 'Ses indirilemedi, metinler sessiz ilerliyor. İnternet bağlantınızı kontrol edin.',
     /** Ne yapılır (E: erkek, K: kadın; eksiz: ikisi). */
     yap: {

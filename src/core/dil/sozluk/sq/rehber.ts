@@ -127,12 +127,13 @@ export const rehber: Sozluk['rehber'] = {
     secim: {
       simdi: 'Namazi i radhës',
       besVakit: 'Pesë kohët',
-      diger: 'Vitri, xhumaja, bajrami, xhenazeja',
+      diger: 'Vitri, xhumaja, teravitë, bajrami, xhenazeja',
       nafile: 'Namazet nafile',
       sonra: 'Pas namazit',
       yalniz: 'Vetëm',
       uyan: 'Pas imamit',
       sure: 'Cilën sure do të lexoni?',
+      kimin: 'Kush ka vdekur?',
       oglan: 'Djalë',
       kiz: 'Vajzë',
       metinler: 'Tekstet',
@@ -140,6 +141,7 @@ export const rehber: Sozluk['rehber'] = {
       okunus: 'Shqiptimi',
       anlam: 'Kuptimi',
     },
+    sesliOkunan: 'Fatihaja dhe suret dëgjohen me zë, duatë ndiqini nga teksti.',
     sesYok: 'Zëri nuk u shkarkua, tekstet vazhdojnë pa zë. Kontrolloni lidhjen me internetin.',
     yap: {
       niyet: 'Kthehuni drejt kibles dhe bëni në zemër nijetin për namazin që do të falni.',

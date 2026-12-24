@@ -127,12 +127,13 @@ export const rehber: Sozluk['rehber'] = {
     secim: {
       simdi: 'Prochaine prière',
       besVakit: 'Cinq prières du jour',
-      diger: 'Witr, Joumoua, Aïd, funéraire',
+      diger: 'Witr, Joumoua, Tarawih, Aïd, funéraire',
       nafile: 'Prières surérogatoires',
       sonra: 'Après la prière',
       yalniz: 'Seul',
       uyan: 'Derrière l’imam',
       sure: 'Quelle sourate allez-vous réciter ?',
+      kimin: 'Qui est le défunt ?',
       oglan: 'Garçon',
       kiz: 'Fille',
       metinler: 'Textes à réciter',
@@ -140,6 +141,7 @@ export const rehber: Sozluk['rehber'] = {
       okunus: 'Phonétique',
       anlam: 'Sens',
     },
+    sesliOkunan: 'Al-Fatiha et les sourates sont lues à voix haute, suivez les invocations dans le texte.',
     sesYok: 'L’audio n’a pas pu être téléchargé, les textes défilent sans son. Vérifiez votre connexion internet.',
     yap: {
       niyet: 'Tournez-vous vers la Qibla et formulez dans votre cœur l’intention de la prière que vous allez accomplir.',

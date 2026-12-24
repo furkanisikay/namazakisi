@@ -127,12 +127,13 @@ export const rehber: Sozluk['rehber'] = {
     secim: {
       simdi: 'Salaadda xigta',
       besVakit: 'Shanta salaadood',
-      diger: 'Witir, Jimce, Ciid, janaaso',
+      diger: 'Witir, Jimce, Taraawiix, Ciid, janaaso',
       nafile: 'Salaadaha sunnada',
       sonra: 'Salaadda kadib',
       yalniz: 'Keli',
       uyan: 'Imaam la jir',
       sure: 'Suuraddee ayaad akhrin doontaa?',
+      kimin: 'Yaa geeriyooday?',
       oglan: 'Wiil',
       kiz: 'Gabar',
       metinler: 'Qoraallo',
@@ -140,6 +141,7 @@ export const rehber: Sozluk['rehber'] = {
       okunus: 'Dhawaaq',
       anlam: 'Macne',
     },
+    sesliOkunan: 'Faataxada iyo suuradaha cod baa lagu akhriyaa, ducooyinka ka akhriya qoraalka.',
     sesYok: 'Codka lama soo dejin, qoraalladu cod la\'aan ayay ku socdaan. Hubi xiriirkaaga internetka.',
     yap: {
       niyet: 'U jeeso Qiblada oo qalbiga ka niyeyso salaadda aad tukanayso.',

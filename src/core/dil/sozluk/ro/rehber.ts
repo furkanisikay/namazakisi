@@ -127,12 +127,13 @@ export const rehber: Sozluk['rehber'] = {
     secim: {
       simdi: 'Următoarea rugăciune',
       besVakit: 'Cinci rugăciuni',
-      diger: 'Witr, Jumu’ah, Bayram, funerară',
+      diger: 'Witr, Jumu’ah, Tarawih, Bayram, funerară',
       nafile: 'Rugăciuni voluntare',
       sonra: 'După rugăciune',
       yalniz: 'Fără imam',
       uyan: 'Cu imamul',
       sure: 'Ce sură veți recita?',
+      kimin: 'Cine a decedat?',
       oglan: 'Băiat',
       kiz: 'Fată',
       metinler: 'Texte de recitat',
@@ -140,6 +141,7 @@ export const rehber: Sozluk['rehber'] = {
       okunus: 'Pronunție',
       anlam: 'Sens',
     },
+    sesliOkunan: 'Al-Fatiha și surele se aud, urmăriți rugile în text.',
     sesYok: 'Sunetul nu a putut fi descărcat, textele continuă fără sunet. Verificați conexiunea la internet.',
     yap: {
       niyet: 'Întoarceți-vă spre Qibla și faceți în inimă intenția pentru rugăciunea pe care o veți efectua.',

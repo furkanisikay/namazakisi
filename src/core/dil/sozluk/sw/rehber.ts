@@ -127,12 +127,13 @@ export const rehber: Sozluk['rehber'] = {
     secim: {
       simdi: 'Swala inayofuata',
       besVakit: 'Swala tano',
-      diger: 'Witri, Ijumaa, Idi, jeneza',
+      diger: 'Witri, Ijumaa, Tarawehe, Idi, jeneza',
       nafile: 'Swala za Nafila',
       sonra: 'Baada ya Swala',
       yalniz: 'Peke yako',
       uyan: 'Pamoja na imamu',
       sure: 'Utasoma sura gani?',
+      kimin: 'Marehemu ni nani?',
       oglan: 'Mvulana',
       kiz: 'Msichana',
       metinler: 'Maandishi',
@@ -140,6 +141,7 @@ export const rehber: Sozluk['rehber'] = {
       okunus: 'Matamshi',
       anlam: 'Maana',
     },
+    sesliOkunan: 'Al-Fatiha na sura husomwa kwa sauti, someni dua kwenye maandishi.',
     sesYok: 'Sauti haikupakuliwa, maandishi yanaendelea bila sauti. Angalia muunganisho wako wa intaneti.',
     yap: {
       niyet: 'Elekea Kibla na utie nia moyoni kwa Swala utakayoswali.',

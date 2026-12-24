@@ -127,12 +127,13 @@ export const rehber: Sozluk['rehber'] = {
     secim: {
       simdi: 'Najbliższa modlitwa',
       besVakit: 'Pięć modlitw',
-      diger: 'Witr, Dżumu’a, Bajram, Dżanaza',
+      diger: 'Witr, Dżumu’a, Tarawih, Bajram, Dżanaza',
       nafile: 'Modlitwy dobrowolne',
       sonra: 'Po modlitwie',
       yalniz: 'Samodzielnie',
       uyan: 'Za imamem',
       sure: 'Którą surę będziesz recytować?',
+      kimin: 'Kim jest osoba zmarła?',
       oglan: 'Chłopiec',
       kiz: 'Dziewczynka',
       metinler: 'Teksty',
@@ -140,6 +141,7 @@ export const rehber: Sozluk['rehber'] = {
       okunus: 'Wymowa',
       anlam: 'Znaczenie',
     },
+    sesliOkunan: 'Al-Fatihę i sury słychać na głos, a dua proszę śledzić w tekście.',
     sesYok: 'Nie udało się pobrać dźwięku, teksty są wyświetlane bez dźwięku. Sprawdź połączenie z internetem.',
     yap: {
       niyet: 'Zwróć się w stronę kibli i podejmij w sercu intencję modlitwy, którą odprawisz.',

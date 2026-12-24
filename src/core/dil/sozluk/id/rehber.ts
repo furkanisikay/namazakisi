@@ -127,12 +127,13 @@ export const rehber: Sozluk['rehber'] = {
     secim: {
       simdi: 'Salat berikutnya',
       besVakit: 'Lima waktu',
-      diger: 'Witir, Jumat, Id, jenazah',
+      diger: 'Witir, Jumat, Tarawih, Id, jenazah',
       nafile: 'Salat sunah',
       sonra: 'Setelah salat',
       yalniz: 'Sendiri',
       uyan: 'Bersama imam',
       sure: 'Surah apa yang akan Anda baca?',
+      kimin: 'Siapa jenazahnya?',
       oglan: 'Anak laki-laki',
       kiz: 'Anak perempuan',
       metinler: 'Bacaan',
@@ -140,6 +141,7 @@ export const rehber: Sozluk['rehber'] = {
       okunus: 'Latin',
       anlam: 'Arti',
     },
+    sesliOkunan: 'Al-Fatihah dan surah diperdengarkan, bacalah doa-doa dari teks.',
     sesYok: 'Suara tidak dapat diunduh, teks berlanjut tanpa suara. Periksa koneksi internet Anda.',
     yap: {
       niyet: 'Menghadaplah ke kiblat dan niatkan dalam hati salat yang akan Anda kerjakan.',

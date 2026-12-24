@@ -127,12 +127,13 @@ export const rehber: Sozluk['rehber'] = {
     secim: {
       simdi: 'Salla ta gaba',
       besVakit: 'Salloli biyar',
-      diger: 'Wutiri, Jumuʼa, Idi, janaʼiza',
+      diger: 'Wutiri, Jumuʼa, Tarawihi, Idi, janaʼiza',
       nafile: 'Sallolin nafila',
       sonra: 'Bayan salla',
       yalniz: 'Kai kaɗai',
       uyan: 'Tare da liman',
       sure: 'Wace sura za ku karanta?',
+      kimin: 'Wane ne ya rasu?',
       oglan: 'Yaro',
       kiz: 'Yarinya',
       metinler: 'Rubutu',
@@ -140,6 +141,7 @@ export const rehber: Sozluk['rehber'] = {
       okunus: 'Furuci',
       anlam: 'Maʼana',
     },
+    sesliOkunan: 'Ana jin karatun Fatiha da surori, ku karanta adduʼoʼi daga rubutu.',
     sesYok: 'Sautin bai sauka ba, rubutun yana ci gaba babu sauti. Ku duba haɗin intanet ɗinku.',
     yap: {
       niyet: 'Ku fuskanci Alƙibla ku yi niyyar sallar da za ku yi a zuciya.',

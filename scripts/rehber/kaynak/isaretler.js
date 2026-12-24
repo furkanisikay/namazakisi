@@ -49,9 +49,9 @@ export class Isaretler {
     if (g.el) { c.globalAlpha = g.el * ark; const [tur, ek, ad] = tarif.el; let B; for (const s of ek) { const [a, b] = cift(S[s][tur]), y = yon([a, b]); B = ok(tur === 'avuc' ? a : b.addScaledVector(y, .012), y, tur === 'avuc' ? .2 : .11, RENK.el); } yazi.push(['el', ad, B, RENK.el]); }
     // yazılar: figür yerine oturunca belirir, birbirinin üstüne binmez
     c.textBaseline = 'middle'; const rtl = document.documentElement.dir === 'rtl'; c.textAlign = rtl ? 'right' : 'left'; const kon = []; yazi.sort((a, b) => a[2][1] - b[2][1]);
-    for (const [k, m, B, r] of yazi) {
+    for (const [k, yeni, B, r] of yazi) { // eski yazı sönmeden yenisi yazılmaz
       if (B[0] < 0 || B[1] < 0 || B[0] > w || B[1] > h || (ark < .6 && (k === 'goz' || k === 'el'))) continue; // işaret kadrajda yoksa yazısı da yok
-      const e = this.et[k] ||= { a: 0 }; e.a += ((durgun ? 1 : 0) - e.a) * (dt > 1 ? 1 : 1 - Math.exp(-dt * 10)); if (e.a < .02) continue;
+      const e = this.et[k] ||= { a: 0 }; if (dt > 1 || e.a < .02) e.m = yeni; const m = e.m; e.a += ((durgun && m === yeni ? 1 : 0) - e.a) * (dt > 1 ? 1 : 1 - Math.exp(-dt * 10)); if (e.a < .02) continue;
       c.font = YAZI(13); const acik = w - bos[0] - bos[1] - 32, st = bol(c, m, acik); c.font = YAZI(kis(Math.floor(13 * acik / Math.max(...st.map(s => c.measureText(s).width))), 10, 13)); const boy = 11 + st.length * 17, en = Math.max(...st.map(s => c.measureText(s).width)) + 32, x = kis(B[0] - en / 2, bos[0], Math.max(bos[0], w - bos[1] - en)); let y = kis(B[1] + 12, 8, h - bos[2] - boy); for (const [x2, y2, e2, b2] of kon) if (x < x2 + e2 + 4 && x2 < x + en + 4 && y < y2 + b2 + 5 && y2 < y + boy + 5) y = y2 + b2 + 5; if (y > h - bos[2] - boy + 8) continue; kon.push([x, y, en, boy]);
       c.globalAlpha = g[k] * e.a; c.shadowColor = '#0006'; c.shadowBlur = 8; c.shadowOffsetY = 2; c.fillStyle = '#fff'; c.beginPath(); c.roundRect(x, y, en, boy, 9); c.fill(); c.shadowColor = 'transparent';
       c.fillStyle = r; c.beginPath(); c.arc(rtl ? x + en - 13 : x + 13, y + 14, 4, 0, 7); c.fill(); c.fillStyle = '#0f2a2f'; st.forEach((s, i) => c.fillText(s, rtl ? x + en - 23 : x + 23, y + 15 + i * 17));

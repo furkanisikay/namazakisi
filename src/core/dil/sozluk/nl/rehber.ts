@@ -127,12 +127,13 @@ export const rehber: Sozluk['rehber'] = {
     secim: {
       simdi: 'Volgende gebed',
       besVakit: 'Vijf dagelijkse gebeden',
-      diger: 'Witr, Djoemoe\'a, Eid, begrafenis',
+      diger: 'Witr, Djoemoe\'a, Tarawih, Eid, begrafenis',
       nafile: 'Vrijwillige gebeden',
       sonra: 'Na het gebed',
       yalniz: 'Alleen',
       uyan: 'Achter de imam',
       sure: 'Welke soera gaat u reciteren?',
+      kimin: 'Wie is de overledene?',
       oglan: 'Jongen',
       kiz: 'Meisje',
       metinler: 'Teksten',
@@ -140,6 +141,7 @@ export const rehber: Sozluk['rehber'] = {
       okunus: 'Uitspraak',
       anlam: 'Betekenis',
     },
+    sesliOkunan: 'Al-Fatiha en de soera\'s klinken hardop, volg de smeekbeden in de tekst.',
     sesYok: 'Het geluid kon niet worden gedownload, de teksten gaan zonder geluid verder. Controleer uw internetverbinding.',
     yap: {
       niyet: 'Richt u tot de qibla en maak in uw hart de intentie voor het gebed dat u gaat verrichten.',

@@ -127,12 +127,13 @@ export const rehber: Sozluk['rehber'] = {
     secim: {
       simdi: 'Juulde aroore',
       besVakit: 'Juulɗe joyi',
-      diger: 'Witri, Juma, Juldeere, janaaja',
+      diger: 'Witri, Juma, Taraawiihi, Juldeere, janaaja',
       nafile: 'Juulɗe sunna',
       sonra: 'Caggal juulde',
       yalniz: 'Aan tan',
       uyan: 'E imaam',
       sure: 'Hol simoore njanngoton?',
+      kimin: 'Hombo maayi?',
       oglan: 'Suka gorko',
       kiz: 'Suka debbo',
       metinler: 'Binndi',
@@ -140,6 +141,7 @@ export const rehber: Sozluk['rehber'] = {
       okunus: 'Janngugol',
       anlam: 'Maanaa',
     },
+    sesliOkunan: 'Faatiha e cimooje ina nanee, janngee du’aaji ɗii e binndol.',
     sesYok: 'Daande nde jippaaki, binndi ɗii ina njokki tawi alaa daande. Ƴeewee ceŋogol internet mon.',
     yap: {
       niyet: 'Kuccee e qibla, anniyee e ɓernde mon juulde nde njuulton ndee.',

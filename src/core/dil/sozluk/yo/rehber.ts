@@ -127,12 +127,13 @@ export const rehber: Sozluk['rehber'] = {
     secim: {
       simdi: 'Ìrun tó kàn',
       besVakit: 'Ìrun márùn-ún',
-      diger: 'Witr, Jum‘ah, Ọdún, janazah',
+      diger: 'Witr, Jum‘ah, Tarawih, Ọdún, janazah',
       nafile: 'Ìrun àṣegbọrẹ',
       sonra: 'Lẹ́yìn ìrun',
       yalniz: 'Ní ẹ nìkan',
       uyan: 'Pẹ̀lú imam',
       sure: 'Sura wo lẹ máa kà?',
+      kimin: 'Ta ni olóògbé náà?',
       oglan: 'Ọmọkùnrin',
       kiz: 'Ọmọbìnrin',
       metinler: 'Ọ̀rọ̀',
@@ -140,6 +141,7 @@ export const rehber: Sozluk['rehber'] = {
       okunus: 'Pípè',
       anlam: 'Ìtumọ̀',
     },
+    sesliOkunan: 'Ẹ ó gbọ́ Fatiha àti àwọn sura ní ohùn, ẹ ka àwọn àdúà láti inú ọ̀rọ̀.',
     sesYok: 'Ohùn kò wọlé, ọ̀rọ̀ ń tẹ̀síwájú láìsí ohùn. Ẹ wo ìsopọ̀ íńtánẹ́ẹ̀tì yín.',
     yap: {
       niyet: 'Ẹ kọjú sí Ƙiblah, kí ẹ sì ṣe àníyàn ìrun tí ẹ fẹ́ kí nínú ọkàn yín.',

@@ -13,6 +13,7 @@ Ne zaman okunur: `NamazRehberiSayfasi`, `assets/rehber/`, `scripts/rehber/` ya d
 
 ## Namazlar ve okunanlar
 - `src/core/rehber/namazlar.ts`: hangi namaz kaç bölüm, bölümün adımları (duruş, hareket parçası, okunanlar, yapılacak iş). Saf veri; sayfa da aynı dosyayı paketler. Yeni namaz eklemek = `NAMAZLAR`'a satır, sözlükte `namaz` + `not` + `niyet`, `namazlar.test.ts`'e beklenen sıra.
+- **İki rekâtta bir selam verilen uzun namaz `yinele` ile döner** (teravih 10, evvâbîn 3): bölüm bitince düğme "3. rekât" der, rekât numarası sürer, sıradaki bölüm ancak son selamdan sonra gelir (`uygulama.js > siradaki`).
 - `okumalar.ts`: Arapça satırlar ve elle yazılmış Türkçe okunuş. Kur'an satırında metin durmaz, `ayet` numarası durur; metin ve mealler `assets/rehber/ayetler.bin`'dedir (Tanzil, QuranEnc; `node scripts/icerik/rehber-ayetleri-uret.js`, elle düzenleme). Nöbetçi: Türkçe okunuş ile Arapçadan üretilen okunuşun ünsüzleri aynı olmalı.
 - `okunus.ts`: öbür dillerin okunuşunu Arapçadan üretir (Latin ya da Kiril); Arap yazısı kullanan dilde okunuş gösterilmez.
 - Duaların anlamı sözlüktedir (`sayfa.anlam`), Arapça sözlüğe girmez. Dua erkek, kadın ve çocuk için değişiyorsa anlam ortak parçalardan kurulur (`ANLAM_PARCALARI`).
@@ -23,6 +24,9 @@ Ne zaman okunur: `NamazRehberiSayfasi`, `assets/rehber/`, `scripts/rehber/` ya d
 - Figür ve oda verisi `assets/rehber/*.bin`: kendini `window.V3B[ad]`'a yazan klasik betik. Neden: `file://` sayfasında `fetch` ve ES modülü çalışmaz, `<script>` çalışır. Bu dosyaları üreten araçlar depoda değildir.
 - Hareketler tek kayıtta ardışık parçalardır; adım parçanın adını söyler, `kaynak/klip.js` hangi kareden hangi kareye oynanacağını ve okurken nerede beklendiğini kurar. **Kendiliğinden geri dönen harekette (`TEPE`) duruşun bittiği ve dönüşün bittiği kareyi yaz:** yazılmazsa figür sonraki hareketin duruşuna sıçrar (cenaze selamında yaşandı).
 - **İşaret ve yakın bakış adımın BİTTİĞİ duruşu anlatır, adını değil** (`adimlar.js > bitis`): ek tekbir ve kunut tekbirinde eller adımın sonunda iner ya da bağlanır, "avuç içi kıbleye" etiketi orada yanlış olur. Nöbetçi: `namazlar.test.ts`.
+- **İşaretin yazısı ancak eskisi söndükten sonra değişir** (`isaretler.js`): hemen değişirse figür ayaktayken "dizleri kavrar" yazar.
+- Kısa ekranda şerit yalnız resim gösterir; resmi komşusuyla aynı olan adım (cenaze, tesbihat) resim yerine adını yazar (`.ayni`).
+- Duaların kaydı olmadıkça "Sesli" açılınca `sesliOkunan` gösterilir; dualara ses gelirse metni 78 dilde güncelle.
 - WebView `@expo/dom-webview`'dir (Expo ağacında zaten vardı). `useExpoModulesBridge` AÇMA: sayfaya bütün native modülleri verir.
 - **İkinci figür yüklenirken çizim durur** (`uygulama.js > dur`): kare döngüsü sürerken yavaş ekran kartında betik yüklemesi hiç sıra alamıyor, figür değişmiyordu. Aynı nedenle beklerken kare 150 ms'yi geçiyorsa kareler arasına boşluk konur (`dongu`), yoksa dokunuş işlenmez.
 - **Sayfa eski WebView'da da açılır (emülatörde 113):** `float: inline-end` gibi 114 sonrası CSS yazma; bilgisayardaki tarayıcıda düzgün görünür, telefonda kapat düğmesi başlığın üstüne çıkar. Emülatör karesine bak.
