@@ -66,7 +66,10 @@ appId: com.furkanisikay.namazakisi
 - waitForAnimationToEnd:
     timeout: 60000
 - takeScreenshot: ozk/95-rehber-cenaze
-- tapOn: "(Cenaze|Funeral).*"
+# yavaş çizimde ikinci dokunuş açılan listeyi kapatıyor
+- tapOn:
+    text: "(Cenaze|Funeral).*"
+    retryTapIfNoChange: false
 - waitForAnimationToEnd:
     timeout: 20000
 # liste seçili namazda (cenaze) açılır, tesbihat onun üstündedir
