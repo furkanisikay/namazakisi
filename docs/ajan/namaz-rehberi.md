@@ -3,7 +3,9 @@
 Ne zaman okunur: `NamazRehberiSayfasi`, `assets/rehber/`, `scripts/rehber/` ya da rehberin sesli anlatımına dokunuyorsan.
 
 ## Kararlar
-- **Yalnız Türkçe arayüzde görünür** (`core/rehber/namazRehberi.ts > namazRehberiVarMi`): dinî metinler sayfanın içinde ve Türkçedir. Ana ekran bağlantısı, Ayarlar satırı, ayar araması ve "Neler Yeni" öğesi aynı kapıdan geçer. Çevrilirse adlar sözlüğe taşınır.
+- **Bütün arayüz dillerinde görünür, metin sözlükten gelir** (`core/dil/sozluk/<dil>/rehber.ts`): sayfada yazı yoktur, açılışta `metin` ile alır. "Neler Yeni" öğesi de aynı sözlükten beslenir (`sozlukten`). Nöbetçi: `namazRehberi.test.ts` (her dil eksiksiz).
+- **Düşük güvenli çeviriler** (ana dili konuşan biri bakmadı, kaynak az): dag, mos, aa, nqo, mdh; orta: ak, ff, ln, rn, lg, rw.
+- Cihazda sesi olmayan dillerde "Sesli" düğmesi gizlenir (`sesliOkumaSesiYok`).
 - **Dinî içerik kaynaklıdır:** Diyanet İlmihali ("Namazın sünnetleri", "Namazın kılınışı"). İlmihalde yazmayan üç ayrıntı sayfadaki "Kaynaklar ve notlar"da açıkça yazar; bir duruşu ya da cümleyi değiştirmeden önce ilmihale bak.
 - **Arapça okunuş cihaz sesiyle OKUTULMAZ** (telaffuz yanlış çıkar); anlatım yalnız ne yapılacağını söyler.
 - Lisans ve atıf: `assets/rehber/LICENSE.md` (hareket kaydı CC BY 4.0, atıf zorunlu).
@@ -17,10 +19,17 @@ Ne zaman okunur: `NamazRehberiSayfasi`, `assets/rehber/`, `scripts/rehber/` ya d
 - Sistem sayfanın sürecini kapatırsa (bellek) WebView yeni `key` ile kurulur; üçüncüde hata ekranı.
 - Kısa ekran (≤620 dp) için ayrı yerleşim var; sekme çubuğu bu sayfada gizlenir.
 
+- **Tuvalin boyutu değişince aynı karede yeniden çizilir** (`uygulama.js > boyut`): boyut atamak tuvali siler, sonraki kareye bırakılırsa sahne bir an kararır (adım metni uzayıp kısaldıkça olur).
+
+## Metnin sığması
+- Kısa etiket sözlükte kısa tutulur: düğme ve çip tek sözcük, duruş adı en çok iki satır. Sığmayan yazı `kucult` ile 10 px'e kadar iner; o sınıra dayanan metin çeviride kısaltılır.
+- 340 px altı ve kısa ekranda düğme simgeleri düşer. Urduca (Nestalik) geniş satır aralığı ister. Korece ve Japonca sözcük ortasından bölünür: `keep-all`, Japonca adlarda bölünme yeri görünmez boşlukla (U+200B) verilir.
+- Çeviri ya da yerleşim değişince 320×568, 360×640, 360×740, 740×360, 800×1200 ve 1024×700 boyutlarında taşma ve çakışma ölç; Hint yazıları, Urduca, N'Ko ve Khmer'e ayrıca gözle bak.
+
 ## Köprü sözleşmesi
 | Yön | Ad | İçerik |
 |---|---|---|
-| uygulama → sayfa (açılış) | `injectedJavaScriptObject` | `{ veri, tema, saklanan }` |
+| uygulama → sayfa (açılış) | `injectedJavaScriptObject` | `{ veri, tema, saklanan, dil, rtl, yazi?, metin, rekat, mezhep, ses, hata, kapat, yeniden }` (`yazi`: iPhone'da N'Ko yazı tipi) |
 | uygulama → sayfa | `window.rehber` | `gorunur(bool)` · `tema({...})` · `sozBitti(no, sonuc)` · `kapat()` (bilgi penceresi) |
 | sayfa → uygulama | `postMessage` | `acildi` · `hazir` (açılış süreleri, günlüğe yazılır) · `sakla` · `soyle` · `sus` · `oyna` · `bilgi` · `kaynak` (tipler `RehberMesaji`) |
 

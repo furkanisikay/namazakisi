@@ -1,5 +1,5 @@
 /**
- * 3B namaz rehberi — iki rekâtı döndürülebilen figürle adım adım gösterir (yalnız Türkçe arayüz).
+ * 3B namaz rehberi — iki rekâtı döndürülebilen figürle adım adım gösterir.
  *
  * Görünen her şey `assets/rehber/sayfa.html`'dedir (kaynağı `scripts/rehber/`); burası sayfayı
  * açar ve yapamadıklarını üstlenir: tercihleri saklamak, seslendirmek, ekranı açık tutmak,
@@ -13,8 +13,12 @@ import { WebView, type DomWebViewRef } from '@expo/dom-webview';
 import { useKeepAwake } from 'expo-keep-awake';
 import { useRenkler, useTema } from '../../core/theme';
 import { Logger } from '../../core/utils/Logger';
+import { aktifDil, bicim } from '../../core/dil/aktifDil';
+import { sesliOkumaSesiYok } from '../../core/dil/sesliOkuma';
+import { sagdanSolaMi } from '../../core/dil/yon';
+import { useRakamCevir } from '../components/metin/useRakamCevir';
 import { DEPOLAMA_ANAHTARLARI } from '../../core/constants/UygulamaSabitleri';
-import { NAMAZ_REHBERI_BASLIK, type RehberMesaji, type RehberTercihi } from '../../core/rehber/namazRehberi';
+import type { RehberMesaji, RehberTercihi } from '../../core/rehber/namazRehberi';
 import { Depolama } from '../../data/local/Depolama';
 import { rehberVarliklariniAl } from '../../data/local/rehberVarliklari';
 import { rehberAnlat, rehberSus } from '../../domain/services/RehberAnlatimServisi';
@@ -64,6 +68,23 @@ export const NamazRehberiSayfasi: React.FC<Ozellikler> = ({ route, navigation })
   temaRef.current = tema;
   const temaMetni = JSON.stringify(tema);
 
+  // Sayfanın bütün yazıları buradan gider (köprü sözleşmesi: metin.js)
+  const rakam = useRakamCevir();
+  const dil = aktifDil();
+  const yazilar = {
+    dil,
+    rtl: sagdanSolaMi(dil),
+    metin: m.rehber.sayfa,
+    rekat: [1, 2].map((n) => rakam(bicim(m.rehber.sayfa.rekat, { n }))),
+    mezhep: m.seferilik.mezhepler.hanefi,
+    ses: sesliOkumaSesiYok(dil) ? '' : m.cihaz.durum.turkceTts,
+    hata: m.genel.tani.bildir.baslik,
+    kapat: m.ortak.kapatin,
+    yeniden: m.ortak.tekrarDeneyin,
+  };
+  const yazilarRef = useRef(yazilar);
+  yazilarRef.current = yazilar;
+
   const cagir = useCallback((ifade: string) => web.current?.injectJavaScript(`window.rehber?.${ifade};true;`), []);
 
   /** WebView'i baştan kurar (ilk açılış, "Tekrar deneyin", sistem sayfanın sürecini kapatınca). */
@@ -93,7 +114,10 @@ export const NamazRehberiSayfasi: React.FC<Ozellikler> = ({ route, navigation })
     acilisSuresi.current = setTimeout(() => hata('süre doldu'), ACILIS_SINIRI_MS); // dil-haric: günlük kaydı
     Promise.all([rehberVarliklariniAl(), Depolama.oku<RehberTercihi>(DEPOLAMA_ANAHTARLARI.NAMAZ_REHBERI_TERCIHI)])
       .then(([varlik, saklanan]) => {
-        if (!iptal) setKaynak({ uri: varlik.sayfa, ayar: { veri: varlik.veri, tema: temaRef.current, saklanan: saklanan ?? {} } });
+        if (!iptal) {
+          const ayar = { ...yazilarRef.current, veri: varlik.veri, yazi: varlik.yazi, tema: temaRef.current, saklanan: saklanan ?? {} };
+          setKaynak({ uri: varlik.sayfa, ayar });
+        }
       })
       .catch(hata);
     return () => {
@@ -161,7 +185,7 @@ export const NamazRehberiSayfasi: React.FC<Ozellikler> = ({ route, navigation })
           key={deneme}
           ref={web}
           testID="rehber-web"
-          accessibilityLabel={NAMAZ_REHBERI_BASLIK}
+          accessibilityLabel={m.rehber.baslik}
           source={{ uri: kaynak.uri }}
           injectedJavaScriptObject={kaynak.ayar}
           onMessage={mesajGeldi}

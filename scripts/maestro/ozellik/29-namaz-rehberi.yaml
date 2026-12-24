@@ -7,17 +7,17 @@ appId: com.furkanisikay.namazakisi
 - runFlow: _acilis.yaml
 - scrollUntilVisible:
     element:
-      text: "Namaz rehberi"
+      text: "(Namaz rehberi|Prayer guide)"
     direction: DOWN
     timeout: 30000
     waitToSettleTimeoutMs: 1500
 - takeScreenshot: ozk/90-rehber-ana-ekran
-- tapOn: "Namaz rehberi"
+- tapOn: "(Namaz rehberi|Prayer guide)"
 - extendedWaitUntil:
-    visible: "Oynat"
+    visible: "(Oynat|Play)"
     timeout: 60000
 - extendedWaitUntil:
-    notVisible: "Sahne hazırlanıyor"
+    notVisible: "(Sahne hazırlanıyor|Preparing the scene)"
     timeout: 180000
 - takeScreenshot: ozk/91-rehber-acilis
 # WebView ekran dışındaki duruşu ağaca koymaz: önce şerit kaydırılır
@@ -25,14 +25,23 @@ appId: com.furkanisikay.namazakisi
     start: 90%, 80%
     end: 25%, 80%
     duration: 800
+# sağdan sola dilde şerit ters yöne kayar
+- runFlow:
+    when:
+      notVisible: "(Birinci secde|First sujud).*"
+    commands:
+      - swipe:
+          start: 25%, 80%
+          end: 90%, 80%
+          duration: 800
 - extendedWaitUntil:
-    visible: "Birinci secde.*"
+    visible: "(Birinci secde|First sujud).*"
     timeout: 60000
-- tapOn: "Birinci secde.*"
+- tapOn: "(Birinci secde|First sujud).*"
 - waitForAnimationToEnd:
     timeout: 20000
 - takeScreenshot: ozk/92-rehber-secde
-- tapOn: "Kadın"
+- tapOn: "(Kadın|Woman)"
 # yazılımla çizimde yeni figürün ilk karesi yarım dakikayı bulur
 - waitForAnimationToEnd:
     timeout: 60000
@@ -40,11 +49,11 @@ appId: com.furkanisikay.namazakisi
 - back
 # ana ekrandan açıldı: geri dönüş ana ekrana
 - extendedWaitUntil:
-    visible: "Günlük Akış"
+    visible: "(Günlük Akış|Prayer timeline)"
     timeout: 20000
-- tapOn: "Ayarlar"
+- tapOn: "(Ayarlar|Settings)"
 - runFlow:
     file: _liste-kaydir.yaml
     env:
-      HEDEF: "Namaz rehberi.*"
+      HEDEF: "(Namaz rehberi|Prayer guide).*"
 - takeScreenshot: ozk/94-rehber-ayarlar-satiri

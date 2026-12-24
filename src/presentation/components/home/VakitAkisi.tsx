@@ -10,7 +10,6 @@ import { PUAN_DEGERLERI } from '../../../core/types/SeriTipleri';
 import { namazGorunenAdi } from '../../../core/utils/cumaYardimcisi';
 import { NAMAZ_DURUMLARI, NAMAZ_DURUMLARI_KUCUK, namazDurumuSec } from '../../../core/vakit/durumSozlugu';
 import { bicim, sayili } from '../../../core/dil/aktifDil';
-import { NAMAZ_REHBERI_BASLIK } from '../../../core/rehber/namazRehberi';
 import { useMetin } from '../../hooks/useMetin';
 import { vakitGectiMi } from '../../../core/utils/gunNavigasyonYardimcisi';
 import { ISOTarihiDateNesnesiNeCevir } from '../../../core/utils/TarihYardimcisi';
@@ -99,28 +98,28 @@ export const VakitAkisi = React.memo<VakitAkisiProps>(({
 
     return (
         <View className="flex-1">
-            {/* Başlık ve İlerleme */}
-            <View className="flex-row items-center justify-between mb-4 px-2">
-                <Text className="font-bold text-lg flex-1" style={{ color: renkler.metin }}>
+            {/* Başlık ve İlerleme: çoğu dilde üçü bir satıra sığmaz, bağlantı alt satıra iner */}
+            <View className="flex-row flex-wrap items-center gap-x-3 mb-4 px-2">
+                <Text className="font-bold text-lg grow shrink" style={{ color: renkler.metin }}>
                     {m.baslik}
                 </Text>
-                {onRehber ? (
-                    <TouchableOpacity
-                        onPress={onRehber}
-                        accessibilityRole="button"
-                        className="flex-row items-center px-3 min-h-[44px]"
-                    >
-                        <FontAwesome5 name="pray" size={14} color={renkler.birincil} />
-                        <Text className="text-sm font-semibold ml-2" style={{ color: renkler.birincil }}>
-                            {NAMAZ_REHBERI_BASLIK}
-                        </Text>
-                    </TouchableOpacity>
-                ) : null}
                 <View className="px-2 py-1 rounded" style={{ backgroundColor: renkler.arkaplan }}>
                     <Text className="text-xs font-bold" style={{ color: renkler.metinIkincil }}>
                         {bicim(m.ilerleme, { kilinan: tamamlananSayisi, toplam: toplamSayi })}
                     </Text>
                 </View>
+                {onRehber ? (
+                    <TouchableOpacity
+                        onPress={onRehber}
+                        accessibilityRole="button"
+                        className="flex-row items-center min-h-[44px] shrink"
+                    >
+                        <FontAwesome5 name="pray" size={14} color={renkler.birincil} />
+                        <Text className="text-sm font-semibold ml-2 shrink" style={{ color: renkler.birincil }}>
+                            {metinler.rehber.baslik}
+                        </Text>
+                    </TouchableOpacity>
+                ) : null}
             </View>
 
             {/* Zincir: solda giriş saati, ortada halka + bağlantı çizgisi, sağda kart.

@@ -41,7 +41,7 @@ internal object RehberAnlatici {
     private var sayac = 0
     private var odakBirak: (() -> Unit)? = null
 
-    /** [metin]'i Turkce okur; [bitince] bir kez, sonucla cagrilir. Suren soz kesilir ([SUSTU]). */
+    /** [metin]'i arayuz dilinde okur; [bitince] bir kez, sonucla cagrilir. Suren soz kesilir ([SUSTU]). */
     fun anlat(context: Context, metin: String, yavas: Boolean, bitince: (String) -> Unit) {
         isleyici.post {
             bitir(soz?.no, SUSTU)
@@ -60,7 +60,7 @@ internal object RehberAnlatici {
         yeni = TextToSpeech(uygulama) { durum ->
             isleyici.post {
                 if (yeni == null || motor !== yeni) return@post // bu arada susturuldu
-                val dil = if (durum == TextToSpeech.SUCCESS) yeni?.setLanguage(Locale.forLanguageTag("tr-TR")) else null
+                val dil = if (durum == TextToSpeech.SUCCESS) yeni?.setLanguage(Locale.forLanguageTag(AnonsKonusucu.dilOku(uygulama))) else null
                 when {
                     dil == null -> kapat(HATA)
                     dil == TextToSpeech.LANG_MISSING_DATA || dil == TextToSpeech.LANG_NOT_SUPPORTED -> kapat(SES_YOK)

@@ -29,6 +29,7 @@
  * Çözümü sunum katmanındadır (`presentation/hooks/yeniOzellikYetenegi.ts`).
  */
 import type { DilKodu } from '../dil/diller';
+import type { Sozluk } from '../dil/sozluk/tr';
 
 export type YeniOzellikYetenegi = 'iosWidget' | 'appleWatch' | 'gercekAlarm' | 'googleDrive' | 'ipad' | 'kontrolMerkezi' | 'sesDosyasi' | 'iosSesDosyasi';
 
@@ -79,13 +80,15 @@ export interface YeniOzellik {
      * (ör. yalnız Türkiye'de çalışan bir yol çeviride anlatılmaz).
      */
     ceviri?: Partial<Record<Exclude<DilKodu, 'tr'>, YeniOzellikCevirisi>>;
+    /** Metni zaten sözlükte duran özellik: `ceviri` yazılmamış dilde duyuru oradan kurulur. */
+    sozlukten?: (s: Sozluk) => YeniOzellikCevirisi;
 }
 
 /** Bir duyurunun çevrilen alanları. */
 export type YeniOzellikCevirisi = Pick<YeniOzellik, 'baslik' | 'aciklama' | 'detayAciklama' | 'ctaEtiketi' | 'detaylar'>;
 
 export const YENI_OZELLIKLER: YeniOzellik[] = [
-    // 3B namaz rehberi: `ceviri` yok → yalnız Türkçe arayüzde duyurulur (rehber de yalnız Türkçe).
+    // 3B namaz rehberi: öbür dillerde duyuru rehberin kendi sözlüğünden kurulur.
     {
         id: 'namaz-rehberi',
         platformlar: ['android', 'ios'],
@@ -99,6 +102,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
         ikon: 'pray',
         hedefSayfa: 'NamazRehberi',
         ctaEtiketi: 'Rehberi açın',
+        sozlukten: (s) => ({ baslik: s.rehber.baslik, aciklama: s.rehber.duyuru, detayAciklama: s.rehber.ozet, ctaEtiketi: s.rehber.baslik }),
         kartGoster: true,
         detaylar: [
             'Bakışın, ellerin ve ayakların yönünü gösteren işaretleri açıp kapatabilirsiniz',

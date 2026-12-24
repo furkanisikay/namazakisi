@@ -34,7 +34,7 @@ export interface AyarIndeksKaydi {
   capa?: CapaId;
 }
 
-type AramaId = keyof Sozluk['ayarlar']['arama'];
+type AramaId = keyof Sozluk['ayarlar']['arama'] | 'sayfa-namaz-rehberi';
 type GrupId = keyof Sozluk['ayarlar']['aramaGruplari'];
 
 interface KayitTanimi {
@@ -47,18 +47,21 @@ interface KayitTanimi {
 /** Sözlükte anahtar kelimeler virgülle ayrılmış tek dizedir. */
 const bol = (dize: string): string[] => dize.split(',').map((k) => k.trim()).filter(Boolean);
 
+/** 3B namaz rehberinin başlığı ve arama kelimeleri kendi sözlüğündedir. */
+const aramaMetni = (s: Sozluk, id: AramaId) => (id === 'sayfa-namaz-rehberi' ? s.rehber : s.ayarlar.arama[id]);
+
 /** Etkin dilin anahtar kelimeleri; Türkçe dışında Türkçe başlık + kelimeler de eklenir. */
 function anahtarKelimeler(id: AramaId): readonly string[] {
-  const etkin = bol(metin().ayarlar.arama[id].kelimeler);
+  const etkin = bol(aramaMetni(metin(), id).kelimeler);
   if (aktifDil() === 'tr') return etkin;
-  const tr = sozluk('tr').ayarlar.arama[id];
+  const tr = aramaMetni(sozluk('tr'), id);
   return [...etkin, tr.baslik, ...bol(tr.kelimeler)];
 }
 
 function kayit(t: KayitTanimi): AyarIndeksKaydi {
   const sabit = t.capa ? { id: t.id, sayfa: t.sayfa, capa: t.capa } : { id: t.id, sayfa: t.sayfa };
   return Object.defineProperties(sabit, {
-    baslik: { get: () => metin().ayarlar.arama[t.id].baslik, enumerable: true },
+    baslik: { get: () => aramaMetni(metin(), t.id).baslik, enumerable: true },
     grup: { get: () => metin().ayarlar.aramaGruplari[t.grup], enumerable: true },
     anahtarKelimeler: { get: () => anahtarKelimeler(t.id), enumerable: true },
   }) as AyarIndeksKaydi;
@@ -75,6 +78,7 @@ const TANIMLAR: KayitTanimi[] = [
   { id: 'sayfa-hesap-yontemi', sayfa: 'HesapYontemiAyarlari', grup: 'namazVakitleri' },
   { id: 'sayfa-seferilik', sayfa: 'SeferilikAyarlari', grup: 'namazVakitleri' },
   { id: 'sayfa-seri', sayfa: 'SeriHedefAyarlari', grup: 'namaz' },
+  { id: 'sayfa-namaz-rehberi', sayfa: 'NamazRehberi', grup: 'namaz' },
   { id: 'sayfa-ramazan', sayfa: 'OrucAyarlari', grup: 'hatirlatmalar' },
   { id: 'sayfa-nafile', sayfa: 'NafileAyarlari', grup: 'hatirlatmalar' },
   { id: 'sayfa-gorunum', sayfa: 'GorünumAyarlari', grup: 'ekranCihazlar' }, // dil-haric: kimlik (rota adı)

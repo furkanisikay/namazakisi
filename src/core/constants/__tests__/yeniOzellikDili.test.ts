@@ -13,7 +13,7 @@ it('Türkçe katalog değişmeden döner', () => {
 it('İngilizcede yalnız çevirisi olan öğeler, sıra ve kimlik korunur', () => {
   const en = yeniOzelliklerDilde('en');
   expect(en.length).toBeGreaterThanOrEqual(8);
-  expect(en.map((o) => o.id)).toEqual(YENI_OZELLIKLER.filter((o) => o.ceviri?.en).map((o) => o.id));
+  expect(en.map((o) => o.id)).toEqual(YENI_OZELLIKLER.filter((o) => o.ceviri?.en ?? o.sozlukten).map((o) => o.id));
   for (const o of en) {
     const metinler = [o.baslik, o.aciklama, o.detayAciklama ?? '', o.ctaEtiketi ?? '', ...(o.detaylar ?? [])];
     for (const m of metinler) {

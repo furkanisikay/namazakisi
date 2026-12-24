@@ -54,7 +54,14 @@ describe('NamazRehberiSayfasi', () => {
     await Depolama.yaz(ANAHTAR, { cins: 'kadin' });
     const { web } = await ac();
     expect(web.props.source).toEqual({ uri: 'file:///s.html' });
-    expect(web.props.injectedJavaScriptObject).toMatchObject({ veri: VERI, saklanan: { cins: 'kadin' } });
+    expect(web.props.injectedJavaScriptObject).toMatchObject({
+      veri: VERI,
+      saklanan: { cins: 'kadin' },
+      dil: 'tr',
+      rtl: false,
+      metin: { dugme: { erkek: 'Erkek' } },
+      rekat: ['1. rekât', '2. rekât'],
+    });
   });
 
   it('ana ekrandan açıldıysa geri dönüş ana ekrana gider, Ayarlar\'dan açıldıysa gitmez', async () => {
