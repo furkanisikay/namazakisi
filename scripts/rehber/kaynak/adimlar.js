@@ -28,6 +28,8 @@ export const SIRA = Object.keys(DURUS); // küçük resim şeridindeki yer
 const sec = (o, k, c) => o[k + (c === 'kadin' ? 'K' : 'E')] ?? o[k];
 export const yapMetni = (a, c) => a.yap === null ? '' : sec(M.yap, a.yap ?? DURUS[a.durus].yap, c);
 export const yakinMetni = (durus, odak, c) => sec({ el, ayak, bas }[odak], DURUS[durus][odak], c);
+/** Eller yalnız ilk tekbirde kalkık kalır; ek tekbirde ve kunutta adımın sonunda iner ya da bağlanır, işaret ve yakın bakış inilen duruşu anlatır. */
+export const bitis = a => (a.durus === 'tekbir' && { '-tekbir': 'niyet', kiyam: 'kiyam' }[a.klip.at(-1)]) || a.durus;
 export const secdeMi = d => d === 'secde' || d === 'secde2';
 
 // Açılıp kapanan işaretler: bakış, göğüs, [tür, taraflar, kısa ad]. Türler sahnedeki noktalar: par parmak, avuc avuç içi, isa şehadet parmağı, ara iki ayak arası, parmak ayak parmağı.

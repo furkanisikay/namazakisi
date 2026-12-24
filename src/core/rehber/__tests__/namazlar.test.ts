@@ -65,6 +65,11 @@ describe('namazların adımları', () => {
     expect([kac('ogle'), kac('ikindi'), kac('cuma')]).toEqual([[0, 1, 0, 0], [0, 0, 1], [0, 0, 1, 0, 0]]);
   });
 
+  it('tekbir adımı eller kalkık, yanda ya da bağlı biter (işaretler adimlar.js > bitis ile bunu anlatır)', () => {
+    const son = new Set(hepsi.flatMap((x) => x.a.filter((a) => a.durus === 'tekbir').map((a) => a.klip.at(-1))));
+    expect([...son].sort()).toEqual(['-tekbir', 'kiyam', 'tekbir']);
+  });
+
   it('her hareket parçası iki figürün verisinde var', () => {
     for (const c of ['erkek', 'kadin']) {
       const s = readFileSync(join(__dirname, `../../../../assets/rehber/${c}.bin`), 'latin1');
