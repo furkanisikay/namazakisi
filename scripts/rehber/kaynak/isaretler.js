@@ -1,7 +1,7 @@
 // Yön işaretleri: bakış, el, ayak ve göğüs. Noktalar iskeletten gelir, sahnenin üstündeki 2B tuvale çizilir.
 import { Vector3 } from './uc.js';
 export const RENK = { goz: '#0b7a82', el: '#c04f12', ayak: '#6547b5', gov: '#2c7a3f' };
-const v = () => new Vector3(), kis = (x, a, b) => Math.min(b, Math.max(a, x)), YAZI = p => `500 ${p}px system-ui,-apple-system,sans-serif`;
+const v = () => new Vector3(), kis = (x, a, b) => Math.min(b, Math.max(a, x)), YAZI = p => `500 ${p}px Rehber,system-ui,-apple-system,sans-serif`;
 const segman = (p, a, b, g) => { g.subVectors(b, a); const t = kis(((p.x - a.x) * g.x + (p.y - a.y) * g.y + (p.z - a.z) * g.z) / g.lengthSq(), 0, 1); return Math.hypot(p.x - a.x - g.x * t, p.y - a.y - g.y * t, p.z - a.z - g.z * t); };
 /** düğmelerin arasına sığmayan yazı, ortasına en yakın boşluktan iki satıra bölünür */
 const bol = (c, m, en) => { if (c.measureText(m).width <= en) return [m]; let k = -1; for (let i = 0; i < m.length; i++) if (m[i] === ' ' && Math.abs(i - m.length / 2) < Math.abs(k - m.length / 2)) k = i; return k < 0 ? [m] : [m.slice(0, k), m.slice(k + 1)]; };

@@ -1,5 +1,5 @@
 import { Sahne, Insan, oku } from './sahne.js';
-import { RN, ayar, M } from './metin.js';
+import { RN, ayar, M, yaziHazir } from './metin.js';
 import { ADIMLAR, isaret } from './adimlar.js';
 import { Isaretler } from './isaretler.js';
 import { Vector3 } from './uc.js';
@@ -29,7 +29,7 @@ async function baslat() {
     isler ||= new Isaretler($('isaret')); sahne ||= new Sahne($('tuval'), {});
     if (!sahne.odaM) await sahne.oda(await oku('oda', ayar.veri.oda));
     olc(); ilerle(.35); const i = await getir(H.cins); olc(); ilerle(.75);
-    await sec(H.cins, i); boyut(); await sahne.derle(); olc(); ilerle(1); H.hazir = true; git(2, false); $('perde').className = 'kalk'; setTimeout(() => $('perde').hidden = true, 500); devam();
+    await yaziHazir; await sec(H.cins, i); boyut(); await sahne.derle(); olc(); ilerle(1); H.hazir = true; git(2, false); $('perde').className = 'kalk'; setTimeout(() => $('perde').hidden = true, 500); devam();
     requestAnimationFrame(() => setTimeout(() => { olc(); gonder({ tur: 'hazir', sureler }); }));
   } catch (e) { console.error(e); $('perde').className = 'hata'; $('perdeyazi').textContent = e.message === 'eski' ? M.guncelle : ayar.hata; }
 }

@@ -33,7 +33,7 @@ const VERI = { oda: 'file:///o', erkek: 'file:///e', kadin: 'file:///k' };
 
 beforeEach(async () => {
   jest.clearAllMocks();
-  mockVarlik.mockResolvedValue({ sayfa: 'file:///s.html', veri: VERI });
+  mockVarlik.mockResolvedValue({ sayfa: 'file:///s.html', yazi: [], veri: VERI });
   mockAnlat.mockResolvedValue('bitti');
   mockSus.mockResolvedValue(undefined);
   await Depolama.sil(ANAHTAR);
