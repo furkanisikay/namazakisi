@@ -67,8 +67,12 @@ appId: com.furkanisikay.namazakisi
     timeout: 60000
 - takeScreenshot: ozk/95-rehber-cenaze
 - tapOn: "(Cenaze|Funeral).*"
-- extendedWaitUntil:
-    visible: "(Tesbihat|Tasbih).*"
+- waitForAnimationToEnd:
+    timeout: 20000
+- scrollUntilVisible:
+    element:
+      text: "(Tesbihat|Tasbih).*"
+    direction: DOWN
     timeout: 60000
 - tapOn: "(Tesbihat|Tasbih).*"
 - waitForAnimationToEnd:

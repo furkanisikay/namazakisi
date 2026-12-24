@@ -24,7 +24,8 @@ Ne zaman okunur: `NamazRehberiSayfasi`, `assets/rehber/`, `scripts/rehber/` ya d
 - Hareketler tek kayıtta ardışık parçalardır; adım parçanın adını söyler, `kaynak/klip.js` hangi kareden hangi kareye oynanacağını ve okurken nerede beklendiğini kurar. **Kendiliğinden geri dönen harekette (`TEPE`) duruşun bittiği ve dönüşün bittiği kareyi yaz:** yazılmazsa figür sonraki hareketin duruşuna sıçrar (cenaze selamında yaşandı).
 - **İşaret ve yakın bakış adımın BİTTİĞİ duruşu anlatır, adını değil** (`adimlar.js > bitis`): ek tekbir ve kunut tekbirinde eller adımın sonunda iner ya da bağlanır, "avuç içi kıbleye" etiketi orada yanlış olur. Nöbetçi: `namazlar.test.ts`.
 - WebView `@expo/dom-webview`'dir (Expo ağacında zaten vardı). `useExpoModulesBridge` AÇMA: sayfaya bütün native modülleri verir.
-- **İkinci figür yüklenirken çizim durur** (`uygulama.js > dur`): kare döngüsü sürerken yavaş ekran kartında betik yüklemesi hiç sıra alamıyor, figür değişmiyordu.
+- **İkinci figür yüklenirken çizim durur** (`uygulama.js > dur`): kare döngüsü sürerken yavaş ekran kartında betik yüklemesi hiç sıra alamıyor, figür değişmiyordu. Aynı nedenle beklerken kare 150 ms'yi geçiyorsa kareler arasına boşluk konur (`dongu`), yoksa dokunuş işlenmez.
+- **Sayfa eski WebView'da da açılır (emülatörde 113):** `float: inline-end` gibi 114 sonrası CSS yazma; bilgisayardaki tarayıcıda düzgün görünür, telefonda kapat düğmesi başlığın üstüne çıkar. Emülatör karesine bak.
 - Ekran odakta değilken ya da uygulama arkadayken `gorunur(false)`: kare çizilmez, oynatma ve ses durur. WebView yine mount kalır (sekmeye dönüş ucuz).
 - Sistem sayfanın sürecini kapatırsa (bellek) WebView yeni `key` ile kurulur; üçüncüde hata ekranı.
 - Kısa ekran (≤620 dp) için ayrı yerleşim var; sekme çubuğu bu sayfada gizlenir.

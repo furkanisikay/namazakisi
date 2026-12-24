@@ -224,13 +224,16 @@ function boyut() { // alttaki düğmeler için sahne biraz yukarı kayar
   const r = $('sahne').getBoundingClientRect(); if (!r.width) return; sahne.c.setPixelRatio(H.oran ||= Math.min(devicePixelRatio, 2)); sahne.c.setSize(r.width, r.height, false); sahne.kam.aspect = r.width / r.height; dar.matches ? sahne.kam.setViewOffset(r.width, r.height, RTL * -5, 26, r.width, r.height) : sahne.kam.setViewOffset(r.width, r.height, 0, 44, r.width, r.height);
   if (H.hazir) sahne.c.render(sahne.s, sahne.kam); // boyut değişince tuval silinir; aynı karede çizilmezse sahne bir an kararır
 }
-let son = 0, sure = 0, sayac = 0, sira = 0;
-const dur = () => { cancelAnimationFrame(sira); sira = 0; };
+let son = 0, sure = 0, sayac = 0, sira = 0, ara = 0, nefesli = 0;
+const dur = () => { cancelAnimationFrame(sira); clearTimeout(ara); sira = 0; };
 const devam = () => { if (!sira && H.hazir && !H.gizli && !H.bekle) { son = performance.now(); sure = sayac = 0; sira = requestAnimationFrame(dongu); } };
 // ekran görünmüyorken hiç çizilmez, ses susar
 function gorunur(g) { H.gizli = !g; if (g) return devam(); dur(); H.oyna = H.akis = false; H.kuy = null; sozNo++; gonder({ tur: 'sus' }); dugme(); }
 function dongu(z) {
-  const fark = Math.max(0, z - son) / 1000, dt = Math.min(.1, fark || .016); son = z; sira = requestAnimationFrame(dongu); kare(dt, z / 1000);
+  const fark = Math.max(0, z - son) / 1000, dt = Math.min(.1, fark || .016); son = z;
+  // çok yavaş ekran kartında kareler arka arkaya dizilirse dokunuşa sıra gelmez: beklerken (oynatma yokken) araya boşluk konur
+  nefesli = !H.oyna && fark - nefesli > .15 ? .2 : 0; if (nefesli) ara = setTimeout(() => { sira = requestAnimationFrame(dongu); }, 200); else sira = requestAnimationFrame(dongu);
+  kare(dt, z / 1000);
   // yavaş cihazda çözünürlük, geciktiği kadar düşer (ilk kareler derleme payı taşıdığı için sayılmaz)
   if (++sayac > 3) sure += Math.min(.25, fark); if (sayac >= 45 || sure > 1.5) { const ort = sure / (sayac - 3); if (ort > .034 && H.oran > 1) { H.oran = Math.max(1, H.oran * kis(Math.sqrt(.033 / ort), .5, .8)); boyut(); } sure = sayac = 0; }
 }
