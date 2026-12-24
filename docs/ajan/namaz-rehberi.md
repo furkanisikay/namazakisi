@@ -6,13 +6,22 @@ Ne zaman okunur: `NamazRehberiSayfasi`, `assets/rehber/`, `scripts/rehber/` ya d
 - **Bütün arayüz dillerinde görünür, metin sözlükten gelir** (`core/dil/sozluk/<dil>/rehber.ts`): sayfada yazı yoktur, açılışta `metin` ile alır. "Neler Yeni" öğesi de aynı sözlükten beslenir (`sozlukten`). Nöbetçi: `namazRehberi.test.ts` (her dil eksiksiz).
 - **Düşük güvenli çeviriler** (ana dili konuşan biri bakmadı, kaynak az): dag, mos, aa, nqo, mdh; orta: ak, ff, ln, rn, lg, rw.
 - Cihazda sesi olmayan dillerde "Sesli" düğmesi gizlenir (`sesliOkumaSesiYok`).
-- **Dinî içerik kaynaklıdır:** Diyanet İlmihali ("Namazın sünnetleri", "Namazın kılınışı"). İlmihalde yazmayan üç ayrıntı sayfadaki "Kaynaklar ve notlar"da açıkça yazar; bir duruşu ya da cümleyi değiştirmeden önce ilmihale bak.
-- **Arapça okunuş cihaz sesiyle OKUTULMAZ** (telaffuz yanlış çıkar); anlatım yalnız ne yapılacağını söyler.
+- **Dinî içerik kaynaklıdır:** Diyanet İlmihali, Hanefî (kılınış, sünnetler, her namazın kendi bölümü). İlmihalde yazmayan ayrıntılar sayfadaki "Kaynaklar ve notlar"da açıkça yazar; bir duruşu, okumayı ya da cümleyi değiştirmeden önce ilmihale bak. İstihâre duasının Arapçası Buhârî 1166'dandır (ilmihal yalnız anlamını verir).
+- **Rehber sıradaki namazla açılır** (`SiradakiNamazServisi` → `siradakiNamaz`): kılınmış vakti atlar, cuma günü öğle yerine cuma, bayram sabahı bayram gelir. "Gün" namaz günüdür; konum yoksa sabahla açılır. Kadında cuma öne çıkarılmaz.
+- **Arapça okunuş cihaz sesiyle OKUTULMAZ** (telaffuz yanlış çıkar); cihaz sesi yalnız ne yapılacağını söyler. Fâtiha, sûreler ve Âyetü'l-kürsî hafız kaydındandır (Husarî, `cdn.islamic.network`, Al Quran Cloud): uygulamaya konmaz, ilk dinleyişte önbelleğe iner. Sübhâneke, Tahiyyat, kunut gibi dualar için dağıtım izni olan kayıt bulunamadı → sayfada yazısı, okuma temposuyla ilerler.
 - Lisans ve atıf: `assets/rehber/LICENSE.md` (hareket kaydı CC BY 4.0, atıf zorunlu).
+
+## Namazlar ve okunanlar
+- `src/core/rehber/namazlar.ts`: hangi namaz kaç bölüm, bölümün adımları (duruş, hareket parçası, okunanlar, yapılacak iş). Saf veri; sayfa da aynı dosyayı paketler. Yeni namaz eklemek = `NAMAZLAR`'a satır, sözlükte `namaz` + `not` + `niyet`, `namazlar.test.ts`'e beklenen sıra.
+- `okumalar.ts`: Arapça satırlar ve elle yazılmış Türkçe okunuş. Kur'an satırında metin durmaz, `ayet` numarası durur; metin ve mealler `assets/rehber/ayetler.bin`'dedir (Tanzil, QuranEnc; `node scripts/icerik/rehber-ayetleri-uret.js`, elle düzenleme). Nöbetçi: Türkçe okunuş ile Arapçadan üretilen okunuşun ünsüzleri aynı olmalı.
+- `okunus.ts`: öbür dillerin okunuşunu Arapçadan üretir (Latin ya da Kiril); Arap yazısı kullanan dilde okunuş gösterilmez.
+- Duaların anlamı sözlüktedir (`sayfa.anlam`), Arapça sözlüğe girmez. Dua erkek, kadın ve çocuk için değişiyorsa anlam ortak parçalardan kurulur (`ANLAM_PARCALARI`).
+- Süre: kayıt ya da anlatım varsa sıradaki satıra o bitince geçilir, yoksa satırın harf sayısı kadar beklenir (`akis.js > zamanla`).
 
 ## Yapı
 - Görünen her şey tek sayfadır: kaynak `scripts/rehber/kaynak/` → `npm ci --prefix scripts/rehber && npm run paketle --prefix scripts/rehber` → `assets/rehber/sayfa.html`. **`sayfa.html`'i elle düzenleme; kaynağı değiştirince yeniden paketle.** Nöbetçi: `namazRehberi.test.ts` (kaynağın özeti sayfada yazar).
 - Figür ve oda verisi `assets/rehber/*.bin`: kendini `window.V3B[ad]`'a yazan klasik betik. Neden: `file://` sayfasında `fetch` ve ES modülü çalışmaz, `<script>` çalışır. Bu dosyaları üreten araçlar depoda değildir.
+- Hareketler tek kayıtta ardışık parçalardır; adım parçanın adını söyler, `kaynak/klip.js` hangi kareden hangi kareye oynanacağını ve okurken nerede beklendiğini kurar. **Kendiliğinden geri dönen harekette (`TEPE`) duruşun bittiği ve dönüşün bittiği kareyi yaz:** yazılmazsa figür sonraki hareketin duruşuna sıçrar (cenaze selamında yaşandı).
 - WebView `@expo/dom-webview`'dir (Expo ağacında zaten vardı). `useExpoModulesBridge` AÇMA: sayfaya bütün native modülleri verir.
 - **İkinci figür yüklenirken çizim durur** (`uygulama.js > dur`): kare döngüsü sürerken yavaş ekran kartında betik yüklemesi hiç sıra alamıyor, figür değişmiyordu.
 - Ekran odakta değilken ya da uygulama arkadayken `gorunur(false)`: kare çizilmez, oynatma ve ses durur. WebView yine mount kalır (sekmeye dönüş ucuz).
@@ -30,9 +39,9 @@ Ne zaman okunur: `NamazRehberiSayfasi`, `assets/rehber/`, `scripts/rehber/` ya d
 ## Köprü sözleşmesi
 | Yön | Ad | İçerik |
 |---|---|---|
-| uygulama → sayfa (açılış) | `injectedJavaScriptObject` | `{ veri, tema, saklanan, dil, rtl, yazi, metin, rekat, mezhep, ses, hata, kapat, yeniden }` (`yazi`: `[normal, kalın]` yazı tipi dosyası; Urduca Nestalik ve iPhone'da N'Ko, diğer dilde boş) |
+| uygulama → sayfa (açılış) | `injectedJavaScriptObject` | `{ veri, tema, saklanan, dil, rtl, yazi, rakamlar, metin, adlar, kucuk, simdi, mezhep, ses, kabul, hata, kapat, yeniden }` (`yazi`: `[normal, kalın]` yazı tipi dosyası; Urduca Nestalik ve iPhone'da N'Ko, diğer dilde boş) |
 | uygulama → sayfa | `window.rehber` | `gorunur(bool)` · `tema({...})` · `sozBitti(no, sonuc)` · `kapat()` (bilgi penceresi) |
-| sayfa → uygulama | `postMessage` | `acildi` · `hazir` (açılış süreleri, günlüğe yazılır) · `sakla` · `soyle` · `sus` · `oyna` · `bilgi` · `kaynak` (tipler `RehberMesaji`) |
+| sayfa → uygulama | `postMessage` | `acildi` · `hazir` (açılış süreleri, günlüğe yazılır) · `sakla` · `soyle` · `cal` · `hazirla` · `titre` · `sus` · `oyna` · `bilgi` · `kaynak` (tipler `RehberMesaji`) |
 
 Kaynak bağlantısının adresi sayfadan alınmaz, ekranda sabittir. Android'de WebView deposu kapalı → tercihleri uygulama saklar (`NAMAZ_REHBERI_TERCIHI`, yedeklenmez).
 - **Geri dönüş açılan yere:** ana ekran bağlantısı `anaEkrandan` parametresiyle açar; sayfa Ayarlar yığınında yaşadığı için kapanınca sekmeyi kendisi ana ekrana çevirir.

@@ -1,0 +1,42 @@
+import { bugunuAl, gunEkle } from '../../../core/utils/TarihYardimcisi';
+
+const mockSuan = jest.fn();
+const mockKilinan = jest.fn();
+jest.mock('../../../data/local/LocalNamazServisi', () => ({ kilinanVakitleriAl: (g: string) => mockKilinan(g) }));
+jest.mock('../NamazVaktiHesaplayiciServisi', () => ({
+  NamazVaktiHesaplayiciServisi: {
+    getInstance: () => ({
+      getSuankiVakitBilgisi: () => mockSuan(),
+      getGunlukVakitler: (t: Date) => {
+        const saat = (h: number, d: number) => new Date(t.getFullYear(), t.getMonth(), t.getDate(), h, d);
+        return { imsak: mockImsak(t), gunes: saat(8, 20), ogle: saat(13, 10), ikindi: saat(15, 27), aksam: saat(17, 49), yatsi: saat(19, 12) };
+      },
+    }),
+  },
+}));
+const mockImsak = jest.fn();
+
+import { siradakiNamaziBul } from '../SiradakiNamazServisi';
+
+beforeEach(() => {
+  mockKilinan.mockReset().mockResolvedValue([]);
+  mockImsak.mockReset().mockImplementation((t: Date) => new Date(t.getFullYear(), t.getMonth(), t.getDate(), 0, 0));
+});
+
+describe('siradakiNamaziBul', () => {
+  it('süren vaktin namazını giriş saatiyle verir', async () => {
+    mockSuan.mockReturnValue({ vakit: 'ikindi' });
+    await expect(siradakiNamaziBul(true)).resolves.toEqual({ id: 'ikindi', gun: bugunuAl(), saat: '15:27' });
+  });
+  it('gece yarısından sonra namaz günü dündür', async () => {
+    mockImsak.mockImplementation((t: Date) => new Date(t.getFullYear(), t.getMonth(), t.getDate(), 23, 59, 59, 999));
+    mockSuan.mockReturnValue({ vakit: 'yatsi' });
+    const dun = gunEkle(bugunuAl(), -1);
+    await expect(siradakiNamaziBul(true)).resolves.toMatchObject({ id: 'yatsi', gun: dun });
+    expect(mockKilinan).toHaveBeenCalledWith(dun);
+  });
+  it('konum yoksa null', async () => {
+    mockSuan.mockReturnValue(null);
+    await expect(siradakiNamaziBul(false)).resolves.toBeNull();
+  });
+});

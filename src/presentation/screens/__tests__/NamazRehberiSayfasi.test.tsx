@@ -24,6 +24,17 @@ jest.mock('../../../domain/services/RehberAnlatimServisi', () => ({
   rehberSus: () => mockSus(),
 }));
 
+const mockCal = jest.fn();
+const mockHazirla = jest.fn();
+const mockKayitSus = jest.fn();
+jest.mock('../../../domain/services/RehberSesServisi', () => ({
+  rehberKaydiCal: (...a: unknown[]) => mockCal(...a),
+  rehberKaydiHazirla: (...a: unknown[]) => mockHazirla(...a),
+  rehberKaydiSus: () => mockKayitSus(),
+}));
+const mockSiradaki = jest.fn();
+jest.mock('../../../domain/services/SiradakiNamazServisi', () => ({ siradakiNamaziBul: (...a: unknown[]) => mockSiradaki(...a) }));
+
 import { NamazRehberiSayfasi } from '../NamazRehberiSayfasi';
 import { Depolama } from '../../../data/local/Depolama';
 import { DEPOLAMA_ANAHTARLARI } from '../../../core/constants/UygulamaSabitleri';
@@ -36,6 +47,8 @@ beforeEach(async () => {
   mockVarlik.mockResolvedValue({ sayfa: 'file:///s.html', yazi: [], veri: VERI });
   mockAnlat.mockResolvedValue('bitti');
   mockSus.mockResolvedValue(undefined);
+  mockCal.mockResolvedValue('bitti');
+  mockSiradaki.mockResolvedValue({ id: 'ikindi', gun: '2026-12-24', saat: '15:27' });
   await Depolama.sil(ANAHTAR);
 });
 
@@ -60,8 +73,31 @@ describe('NamazRehberiSayfasi', () => {
       dil: 'tr',
       rtl: false,
       metin: { dugme: { erkek: 'Erkek' } },
-      rekat: ['1. rekât', '2. rekât'],
+      simdi: { id: 'ikindi', saat: '15:27' },
+      rakamlar: '0123456789',
+      adlar: { ikindi: 'İkindi', kusluk: 'Kuşluk' },
+      kucuk: { ikindi: 'ikindi' },
+      kabul: 'Kabul olsun',
     });
+    expect(mockSiradaki).toHaveBeenCalledWith(true);
+  });
+
+  it('sıradaki namaz bulunamazsa rehber yine açılır', async () => {
+    mockSiradaki.mockRejectedValue(new Error('yok'));
+    const { web } = await ac();
+    expect(web.props.injectedJavaScriptObject.simdi).toBeNull();
+  });
+
+  it('âyeti kayıttan çalar, sırası geleni önceden indirir, susunca ikisini de susturur', async () => {
+    const { mesaj } = await ac();
+    await mesaj({ tur: 'hazirla', ayetler: ['1:1'] });
+    await mesaj({ tur: 'cal', no: 3, ses: '1:1' });
+    expect(mockHazirla).toHaveBeenCalledWith(['1:1']);
+    expect(mockCal).toHaveBeenCalledWith('1:1');
+    expect(mockCagir).toHaveBeenCalledWith(expect.stringContaining("sozBitti(3,'bitti')"));
+    await mesaj({ tur: 'sus' });
+    expect(mockKayitSus).toHaveBeenCalled();
+    expect(mockSus).toHaveBeenCalled();
   });
 
   it('ana ekrandan açıldıysa geri dönüş ana ekrana gider, Ayarlar\'dan açıldıysa gitmez', async () => {

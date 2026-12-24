@@ -24,9 +24,9 @@ describe('3B namaz rehberi', () => {
 
   // Paket elle üretilir: kaynak değişip `npm run paketle --prefix scripts/rehber` unutulursa burada düşer.
   it('paketlenmiş sayfa bugünkü kaynaktan üretilmiş', () => {
-    const dizin = join(kok, 'scripts/rehber/kaynak');
     const ozet = createHash('sha256');
-    for (const ad of readdirSync(dizin).sort()) ozet.update(ad).update(readFileSync(join(dizin, ad)).filter((b) => b !== 13));
+    for (const dizin of ['scripts/rehber/kaynak', 'src/core/rehber'].map((d) => join(kok, d)))
+      for (const ad of readdirSync(dizin).filter((a) => a.includes('.')).sort()) ozet.update(ad).update(readFileSync(join(dizin, ad)).filter((b) => b !== 13));
     expect(oku('assets/rehber/sayfa.html')).toContain(`<!--kaynak:${ozet.digest('hex')}-->`);
   });
 

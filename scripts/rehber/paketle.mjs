@@ -30,7 +30,8 @@ const html = readFileSync(yol('kaynak/sayfa.html'), 'utf8');
 if (!html.includes('<!--BETIK-->')) throw new Error('sayfa.html içinde <!--BETIK--> yok');
 // Kaynağın özeti: paketlemeyi unutan değişikliği `namazRehberi.test.ts` yakalar (satır sonu farkı sayılmaz).
 const ozet = createHash('sha256');
-for (const ad of readdirSync(yol('kaynak')).sort()) ozet.update(ad).update(readFileSync(yol(`kaynak/${ad}`)).filter((b) => b !== 13));
+for (const dizin of ['kaynak/', '../../src/core/rehber/']) // sayfa namaz sırasını ve okunanları uygulamayla ortak kullanır
+  for (const ad of readdirSync(yol(dizin)).filter((x) => x.includes('.')).sort()) ozet.update(ad).update(readFileSync(yol(dizin + ad)).filter((b) => b !== 13));
 writeFileSync(
   yol('../../assets/rehber/sayfa.html'),
   html.replace('<!--BETIK-->', () => `<script>${betik}</script><!--kaynak:${ozet.digest('hex')}-->`)

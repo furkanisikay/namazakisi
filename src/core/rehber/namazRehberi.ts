@@ -4,7 +4,14 @@
  */
 
 /** Sayfanın saklattığı tercihler (WebView'in kendi deposu Android'de kapalı). */
-export type RehberTercihi = { cins?: string; isaretler?: Record<string, boolean>; ipucu?: boolean };
+export type RehberTercihi = {
+  cins?: string;
+  isaretler?: Record<string, boolean>;
+  ipucu?: boolean;
+  gorunum?: Record<string, boolean>;
+  imam?: boolean;
+  sureler?: Record<string, string>;
+};
 
 /** Sayfadan gelen mesajlar; sözleşme `scripts/rehber/kaynak/uygulama.js` ile ortaktır. */
 export type RehberMesaji =
@@ -12,4 +19,7 @@ export type RehberMesaji =
   | { tur: 'hazir'; sureler: number[] }
   | { tur: 'sakla'; anahtar: keyof RehberTercihi; deger: unknown }
   | { tur: 'soyle'; no: number; metin: string; yavas: boolean }
+  | { tur: 'cal'; no: number; ses: string }
+  | { tur: 'hazirla'; ayetler: string[] }
+  | { tur: 'titre'; son: boolean }
   | { tur: 'oyna' | 'bilgi'; acik: boolean };

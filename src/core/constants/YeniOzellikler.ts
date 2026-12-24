@@ -92,21 +92,22 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
     {
         id: 'namaz-rehberi',
         platformlar: ['android', 'ios'],
-        surum: '0.80.0',
+        surum: '0.81.0',
         tarih: '2026-12-24',
-        baslik: 'Namazın kılınışını üç boyutlu izleyin',
+        baslik: 'Namazınızı niyetten selama adım adım izleyin',
         aciklama:
-            'Namaz rehberi iki rekâtı baştan sona, her yandan bakabildiğiniz bir figürle gösterir. Erkek ve kadın için ayrıdır.',
+            'Namaz rehberi kılacağınız namazla açılır: kaç rekât, nerede ne okunur, nasıl okunur, anlamı ne. Her hareketi üç boyutlu figür gösterir.',
         detayAciklama:
-            'Bir duruşa dokunun, figürü parmağınızla döndürün, isterseniz yavaşlatın. Rehber internet olmadan da çalışır.',
+            'Beş vaktin yanında vitir, cuma, teravih, bayram, cenaze, nafile namazlar ve namaz sonrası tesbihat da var.',
         ikon: 'pray',
         hedefSayfa: 'NamazRehberi',
         ctaEtiketi: 'Rehberi açın',
         sozlukten: (s) => ({ baslik: s.rehber.baslik, aciklama: s.rehber.duyuru, detayAciklama: s.rehber.ozet, ctaEtiketi: s.rehber.baslik }),
         kartGoster: true,
         detaylar: [
+            'Tek başınıza ya da imama uyarak kılışı seçebilir, okuyacağınız sûreyi değiştirebilirsiniz',
+            'Sesliyi açınca Fâtiha ve sûreleri hafız okur, okuma bitince rehber sonraki harekete geçer',
             'Bakışın, ellerin ve ayakların yönünü gösteren işaretleri açıp kapatabilirsiniz',
-            'Sesli anlatım her duruşta ne yapılacağını okur ve bitince sonraki duruşa geçer',
         ],
     },
     // Cemaatle kıldım: Kıldım'a basılı tutma (tek dokunuş tek başına kalır), +3 ek puan, aylık sayı.

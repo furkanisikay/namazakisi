@@ -1,6 +1,7 @@
 # tohum: ozellik
-# 3B namaz rehberi: ana ekrandaki "Namaz rehberi" bağlantısından açılır, figür ve duruş değişir,
-# geri tuşu ana ekrana döner; Ayarlar'daki satır da aynı sayfayı açar.
+# 3B namaz rehberi: ana ekrandaki "Namaz rehberi" bağlantısından sıradaki vakitle açılır, figür ve
+# duruş değişir, namaz listesinden cenaze ve tesbihat açılır, sesli oynatılır; geri tuşu ana ekrana
+# döner, Ayarlar'daki satır da aynı sayfayı açar.
 # Emülatörde çizim yazılımla yapılır: bekleme süreleri bu yüzden uzun, hız ölçüsü sayılmaz.
 appId: com.furkanisikay.namazakisi
 ---
@@ -48,6 +49,35 @@ appId: com.furkanisikay.namazakisi
 - waitForAnimationToEnd:
     timeout: 60000
 - takeScreenshot: ozk/93-rehber-kadin
+# namaz listesi: açan düğmenin adı seçili namazdır (sıradaki vakit)
+- tapOn: "(Sabah|Öğle|İkindi|Akşam|Yatsı|Cuma|Fajr|Dhuhr|Asr|Maghrib|Isha|Jumu.*)"
+- extendedWaitUntil:
+    visible: "(Beş vakit|Five daily prayers)"
+    timeout: 60000
+- waitForAnimationToEnd:
+    timeout: 20000
+- takeScreenshot: ozk/94-rehber-namazlar
+- scrollUntilVisible:
+    element:
+      text: "(Cenaze|Funeral).*"
+    direction: DOWN
+    timeout: 60000
+- tapOn: "(Cenaze|Funeral).*"
+- waitForAnimationToEnd:
+    timeout: 60000
+- takeScreenshot: ozk/95-rehber-cenaze
+- tapOn: "(Cenaze|Funeral).*"
+- extendedWaitUntil:
+    visible: "(Tesbihat|Tasbih).*"
+    timeout: 60000
+- tapOn: "(Tesbihat|Tasbih).*"
+- waitForAnimationToEnd:
+    timeout: 60000
+- tapOn: "(Sesli|Voice)"
+- tapOn: "(Oynat|Play)"
+- waitForAnimationToEnd:
+    timeout: 20000
+- takeScreenshot: ozk/96-rehber-tesbihat-sesli
 - back
 # ana ekrandan açıldı: geri dönüş ana ekrana
 - extendedWaitUntil:
@@ -58,4 +88,4 @@ appId: com.furkanisikay.namazakisi
     file: _liste-kaydir.yaml
     env:
       HEDEF: "(Namaz rehberi|Prayer guide).*"
-- takeScreenshot: ozk/94-rehber-ayarlar-satiri
+- takeScreenshot: ozk/97-rehber-ayarlar-satiri

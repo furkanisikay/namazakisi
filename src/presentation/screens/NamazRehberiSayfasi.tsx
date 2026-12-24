@@ -1,5 +1,5 @@
 /**
- * 3B namaz rehberi — iki rekâtı döndürülebilen figürle adım adım gösterir.
+ * 3B namaz rehberi — sıradaki namazla açılır, bütün namazları niyetten selama döndürülebilen figürle gösterir.
  *
  * Görünen her şey `assets/rehber/sayfa.html`'dedir (kaynağı `scripts/rehber/`); burası sayfayı
  * açar ve yapamadıklarını üstlenir: tercihleri saklamak, seslendirmek, ekranı açık tutmak,
@@ -13,7 +13,7 @@ import { WebView, type DomWebViewRef } from '@expo/dom-webview';
 import { useKeepAwake } from 'expo-keep-awake';
 import { useRenkler, useTema } from '../../core/theme';
 import { Logger } from '../../core/utils/Logger';
-import { aktifDil, bicim } from '../../core/dil/aktifDil';
+import { aktifDil } from '../../core/dil/aktifDil';
 import { sesliOkumaSesiYok } from '../../core/dil/sesliOkuma';
 import { sagdanSolaMi } from '../../core/dil/yon';
 import { useRakamCevir } from '../components/metin/useRakamCevir';
@@ -21,7 +21,11 @@ import { DEPOLAMA_ANAHTARLARI } from '../../core/constants/UygulamaSabitleri';
 import type { RehberMesaji, RehberTercihi } from '../../core/rehber/namazRehberi';
 import { Depolama } from '../../data/local/Depolama';
 import { rehberVarliklariniAl } from '../../data/local/rehberVarliklari';
+import { useFeedback } from '../../core/feedback';
+import { kabulDuasi, tekKabulDuasi } from '../../core/samimiyet/kabulDuasi';
 import { rehberAnlat, rehberSus } from '../../domain/services/RehberAnlatimServisi';
+import { rehberKaydiCal, rehberKaydiHazirla, rehberKaydiSus } from '../../domain/services/RehberSesServisi';
+import { siradakiNamaziBul } from '../../domain/services/SiradakiNamazServisi';
 import { useEkranCanli } from '../components/hareket/dongu';
 import { useDonanimGeriTusu } from '../hooks/useDonanimGeriTusu';
 import { useMetin } from '../hooks/useMetin';
@@ -34,6 +38,11 @@ const ACILIS_SINIRI_MS = 12000;
 const EkraniAcikTut: React.FC = () => {
   useKeepAwake();
   return null;
+};
+
+const sus = () => {
+  rehberKaydiSus();
+  void rehberSus();
 };
 
 type Ozellikler = {
@@ -49,6 +58,7 @@ export const NamazRehberiSayfasi: React.FC<Ozellikler> = ({ route, navigation })
   const { koyuMu } = useTema();
   const m = useMetin();
   const canli = useEkranCanli();
+  const { titret } = useFeedback();
   const web = useRef<DomWebViewRef>(null);
   const [deneme, setDeneme] = useState(0);
   const [durum, setDurum] = useState<'yukleniyor' | 'acik' | 'hata'>('yukleniyor');
@@ -70,13 +80,17 @@ export const NamazRehberiSayfasi: React.FC<Ozellikler> = ({ route, navigation })
 
   // Sayfanın bütün yazıları buradan gider (köprü sözleşmesi: metin.js)
   const rakam = useRakamCevir();
+  const rakamRef = useRef(rakam);
+  rakamRef.current = rakam;
   const dil = aktifDil();
   const yazilar = {
     dil,
     rtl: sagdanSolaMi(dil),
+    baslik: m.rehber.baslik,
     metin: m.rehber.sayfa,
-    rekat: [1, 2].map((n) => rakam(bicim(m.rehber.sayfa.rekat, { n }))),
-    mezhep: m.seferilik.mezhepler.hanefi,
+    rakamlar: rakam('0123456789'),
+    adlar: { ...m.kaza.adlar, ...m.nafile.adlar },
+    kucuk: m.kaza.kucuk,
     ses: sesliOkumaSesiYok(dil) ? '' : m.cihaz.durum.turkceTts,
     hata: m.genel.tani.bildir.baslik,
     kapat: m.ortak.kapatin,
@@ -112,12 +126,22 @@ export const NamazRehberiSayfasi: React.FC<Ozellikler> = ({ route, navigation })
       setDurum((d) => (d === 'yukleniyor' ? 'hata' : d));
     };
     acilisSuresi.current = setTimeout(() => hata('süre doldu'), ACILIS_SINIRI_MS); // dil-haric: günlük kaydı
-    Promise.all([rehberVarliklariniAl(), Depolama.oku<RehberTercihi>(DEPOLAMA_ANAHTARLARI.NAMAZ_REHBERI_TERCIHI)])
-      .then(([varlik, saklanan]) => {
-        if (!iptal) {
-          const ayar = { ...yazilarRef.current, veri: varlik.veri, yazi: varlik.yazi, tema: temaRef.current, saklanan: saklanan ?? {} };
-          setKaynak({ uri: varlik.sayfa, ayar });
-        }
+    const tercih = Depolama.oku<RehberTercihi>(DEPOLAMA_ANAHTARLARI.NAMAZ_REHBERI_TERCIHI);
+    // sıradaki namaz bulunamazsa rehber yine açılır
+    const siradaki = tercih.then((t) => siradakiNamaziBul(t?.cins === 'kadin')).catch(() => null);
+    Promise.all([rehberVarliklariniAl(), tercih, siradaki])
+      .then(([varlik, saklanan, s]) => {
+        if (iptal) return;
+        const ayar = {
+          ...yazilarRef.current,
+          veri: varlik.veri,
+          yazi: varlik.yazi,
+          tema: temaRef.current,
+          saklanan: saklanan ?? {},
+          simdi: s && { id: s.id, saat: s.saat && rakamRef.current(s.saat) },
+          kabul: s ? kabulDuasi(s.gun, s.id) : tekKabulDuasi(),
+        };
+        setKaynak({ uri: varlik.sayfa, ayar });
       })
       .catch(hata);
     return () => {
@@ -128,12 +152,12 @@ export const NamazRehberiSayfasi: React.FC<Ozellikler> = ({ route, navigation })
 
   useEffect(() => {
     if (durum === 'acik') cagir(`gorunur(${canli})`);
-    if (!canli) void rehberSus();
+    if (!canli) sus();
   }, [canli, durum, cagir]);
   useEffect(() => {
     if (durum === 'acik') cagir(`tema(${temaMetni})`);
   }, [temaMetni, durum, cagir]);
-  useEffect(() => () => void rehberSus(), []);
+  useEffect(() => sus, []);
 
   // Ana ekrandan açıldıysa geri dönüş de oraya: sayfa Ayarlar yığınında yaşar, sekme elle değiştirilir.
   // POP_TO_TOP = kenar menüsünden Ayarlar'a basıldı, orada kalınır.
@@ -167,7 +191,13 @@ export const NamazRehberiSayfasi: React.FC<Ozellikler> = ({ route, navigation })
       case 'soyle':
         return void rehberAnlat(mesaj.metin, mesaj.yavas).then((sonuc) => cagir(`sozBitti(${mesaj.no},'${sonuc}')`));
       case 'sus':
-        return void rehberSus();
+        return sus();
+      case 'cal':
+        return void rehberKaydiCal(mesaj.ses).then((sonuc) => cagir(`sozBitti(${mesaj.no},'${sonuc}')`));
+      case 'hazirla':
+        return void rehberKaydiHazirla(mesaj.ayetler);
+      case 'titre':
+        return void titret(mesaj.son ? 'basari' : 'hafif');
       case 'oyna':
         return setOynuyor(mesaj.acik);
       case 'bilgi':
