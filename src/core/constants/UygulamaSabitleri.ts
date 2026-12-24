@@ -54,7 +54,7 @@ export const cemaatAnahtari = (namazAdi: string): string => `${namazAdi}#cemaat`
 // Uygulama meta verileri
 export const UYGULAMA = {
   ADI: 'Namaz Akışı', // dil-haric: marka adı (her dilde aynı)
-  VERSIYON: '0.79.1',
+  VERSIYON: '0.80.0',
   /** Etkin dilde (getter). */
   get ACIKLAMA(): string {
     return metin().genel.hakkinda.uygulamaAciklamasi;
