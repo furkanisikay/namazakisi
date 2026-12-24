@@ -28,6 +28,15 @@ const IK = { oynat: dolgu('<path d="M8 5.2v13.6c0 .8.9 1.3 1.6.9l10.6-6.8c.6-.4.
 const UFUK = '<path d="M2.5 18.5h19"/>', gunes = (x, y, b = 1) => `<circle cx="${x}" cy="${y}" r="3.6" fill="currentColor"/>` + (b ? `<path d="M${x} ${y - 6.3}v-1M${x - 5.6} ${y - 3}l-.8-.5M${x + 5.6} ${y - 3}l.8-.5"/>` : ''), KUBBE = '<path d="M4 20v-7c0-4 4.5-5.5 8-9 3.5 3.5 8 5 8 9v7zM12 4V1.800M10 20v-4a2 2 0 0 1 4 0v4"/>';
 const NIK = { sabah: UFUK + '<path d="M8.4 18.500a3.6 3.6 0 0 1 7.2 0M12 11.500v-1.500M6.2 14l-1-.8M17.8 14l1-.8M12 3.500v3M10.4 5l1.6-1.600L13.6 5"/>', ogle: UFUK + gunes(12, 9.5), ikindi: UFUK + gunes(16, 12.2), aksam: UFUK + '<path d="M8.4 18.500a3.6 3.6 0 0 1 7.2 0M12 11.500v-1.500M6.2 14l-1-.8M17.8 14l1-.8M12 3v3.500M10.4 5L12 6.6 13.6 5"/>', yatsi: '<path d="M19.5 14.500A8 8 0 0 1 9.5 4.500a8 8 0 1 0 10 10z" fill="currentColor"/>', tesbihat: '<circle cx="12" cy="10" r="6.5" stroke-dasharray=".1 4" stroke-width="3.6"/><path d="M12 17v4.5"/>' };
 NIK.vitir = NIK.teheccud = NIK.yatsi; NIK.kusluk = NIK.ikindi; NIK.evvabin = NIK.aksam;
+Object.assign(NIK, {
+  teravih: '<path d="M12 2.500v2M8.5 8L12 4.5 15.5 8zM8 8h8l1.5 5-2 5h-7l-2-5zM8.5 21h7M12 11.500v3"/>',
+  bayram: '<path d="M13.5 4a8.3 8.3 0 1 0 6.8 12.300A7.2 7.2 0 0 1 13.5 4z"/><path d="M18.5 5l.9 1.9 2.1.3-1.5 1.5.35 2.1-1.850-1-1.850 1 .35-2.1-1.5-1.5 2.1-.3z" fill="currentColor" stroke-width="1"/>',
+  cenaze: '<path d="M7 19.5V9.5a5 5 0 0 1 10 0v10M3.5 19.5h17M10.5 10h3M10.5 13.5h3"/>',
+  abdest: '<path d="M12 3.500c3.6 4.2 5.8 7.2 5.8 10.200a5.8 5.8 0 0 1-11.6 0c0-3 2.2-6 5.8-10.200zM9 14a3 3 0 0 0 3 3"/>',
+  yolculuk: '<path d="M4.5 8.500h15a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-15a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1zM9 8.500V6a1.5 1.5 0 0 1 1.5-1.500h3A1.5 1.5 0 0 1 15 6v2.500M8 8.500v11M16 8.500v11"/>',
+  kusuf: '<circle cx="12" cy="12" r="8"/><path d="M14.5 4.400a8 8 0 0 0 0 15.200A8 8 0 0 0 14.5 4.400z" fill="currentColor"/>',
+});
+NIK.istihare = NIK.hacet = NIK.tovbe = '<path d="M11 20.500c-4.5-.5-7-3.5-7.3-8L3.3 8c1.7-.2 2.5.8 2.9 2.500l.6 2.200L11 16zM13 20.500c4.5-.5 7-3.5 7.3-8l.4-4.500c-1.7-.2-2.5.8-2.9 2.500l-.6 2.200L13 16z"/>'; NIK.tesbih = NIK.tesbihat;
 const namazIkon = id => cizgi(NIK[id] || KUBBE);
 
 /* yükleme */
