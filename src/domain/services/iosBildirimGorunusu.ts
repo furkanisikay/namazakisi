@@ -6,17 +6,26 @@
 import type { NotificationContentInput } from 'expo-notifications';
 import { Image } from 'react-native';
 
-import { kartResmi, type BildirimKarti } from '../../core/bildirim/bildirimKarti';
+import { iosGovdesi, kartResmi, type BildirimKarti } from '../../core/bildirim/bildirimKarti';
 import { Logger } from '../../core/utils/Logger';
 import { BILDIRIM_RESIMLERI } from '../../data/bildirimResimleri';
 
 type Gorunus = Pick<NotificationContentInput, 'title' | 'subtitle' | 'body' | 'attachments'>;
 
-/** Paket içindeki resmin dosya adresi; geliştirme sunucusundan gelen (http) resim eklenemez. */
+let sira = 0;
+
+/**
+ * Paketteki resmin önbelleğe alınmış kopyası: iOS eki verilen yerden kendi deposuna TAŞIR, bu yüzden
+ * her bildirime ayrı kopya gider. Geliştirme sunucusundan gelen (http) resim eklenemez.
+ */
 function resimAdresi(kart: BildirimKarti): string | null {
   const resim = BILDIRIM_RESIMLERI[kartResmi(kart)];
   const uri = resim ? Image.resolveAssetSource(resim)?.uri : undefined;
-  return uri?.startsWith('file://') ? uri : null;
+  if (!uri?.startsWith('file://')) return null;
+  const { File, Paths } = require('expo-file-system') as typeof import('expo-file-system');
+  const kopya = new File(Paths.cache, `bildirim-${Date.now()}-${sira++}.jpg`);
+  new File(uri).copySync(kopya);
+  return kopya.uri;
 }
 
 /** Kart üretilemezse bildirim düz hâliyle gider: hatırlatma resim yüzünden kaybolmaz. */
@@ -28,7 +37,7 @@ export function iosGorunusu(baslik: string, govde: string, kartUret: () => Bildi
     gorunus = {
       title: kart.buyuk,
       ...(kart.ust !== kart.buyuk && { subtitle: kart.ust }),
-      body: kart.cumle ? [kart.cumle, kart.kunye].filter(Boolean).join('\n') : govde,
+      body: iosGovdesi(kart, govde),
     };
     const url = resimAdresi(kart);
     return url ? { ...gorunus, attachments: [{ identifier: 'resim', url, type: null }] } : gorunus;

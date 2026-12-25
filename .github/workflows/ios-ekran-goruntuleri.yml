@@ -573,6 +573,10 @@ jobs:
   bildirim-kareler:
     name: 🔔 Bildirim kareleri
     if: ${{ inputs.tur == 'bildirim' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        parca: [0, 1, 2, 3]
     runs-on: macos-26
     timeout-minutes: 60
     steps:
@@ -611,24 +615,24 @@ jobs:
           SAAT=""
           SAAT_RT=$(xcrun simctl list runtimes -j | json 'j.runtimes.filter(r=>r.platform==="watchOS"&&r.isAvailable).map(r=>r.identifier).pop()||""')
           SAAT_TIP=$(xcrun simctl list devicetypes -j | json 'j.devicetypes.map(x=>x.name).filter(n=>/^Apple Watch Series 1[0-9] \(46mm\)$/.test(n)).sort().pop()||""')
-          if [ -n "$SAAT_RT" ] && [ -n "$SAAT_TIP" ]; then
+          if [ "${{ matrix.parca }}" = 0 ] && [ -n "$SAAT_RT" ] && [ -n "$SAAT_TIP" ]; then
             SAAT=$(xcrun simctl create bildirim-saat "$SAAT_TIP" "$SAAT_RT")
             xcrun simctl pair "$SAAT" "$TELEFON" || SAAT=""
           fi
           echo "telefon: $TIP · saat: ${SAAT_TIP:-yok}"
           xcrun simctl boot "$TELEFON"; xcrun simctl bootstatus "$TELEFON" -b
-          [ -n "$SAAT" ] && { xcrun simctl boot "$SAAT"; xcrun simctl bootstatus "$SAAT" -b || true; }
+          if [ -n "$SAAT" ]; then xcrun simctl boot "$SAAT"; xcrun simctl bootstatus "$SAAT" -b || true; fi
           xcrun simctl status_bar "$TELEFON" override --time "09:41" --batteryState charged --batteryLevel 100 || true
           xcrun simctl install "$TELEFON" Onizleme.app
           idb connect "$TELEFON" || true
-          node scripts/simulator-bildirim-cek.js kareler-bildirim bildirim-ornekleri.json --udid "$TELEFON" \
+          node scripts/simulator-bildirim-cek.js kareler-bildirim bildirim-ornekleri.json --udid "$TELEFON" --parca "${{ matrix.parca }}/4" \
             --bundle com.furkanisikay.namazakisi.onizleme ${SAAT:+--saat "$SAAT"}
 
       - name: ⬆️ Bildirim karelerini yükle
         if: ${{ always() }}
         uses: actions/upload-artifact@v7
         with:
-          name: ios-bildirim-kareleri
+          name: ios-bildirim-kareleri-${{ matrix.parca }}
           path: kareler-bildirim/
           retention-days: 14
           if-no-files-found: warn
