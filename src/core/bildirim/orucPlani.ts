@@ -118,11 +118,26 @@ export interface SahurEkKaydi {
     govde: string;
 }
 
+type SahurGunu = Pick<OrucPlanKaydi, 'tarih' | 'imsak'>;
+
+/** Bugün oruç günüyse ve imsak girmediyse. Son uyarısı çalmış günü plan artık taşımaz. */
+export function bugununSahuru(
+    koordinat: { lat: number; lng: number },
+    ayarlar: OrucPlanAyarlari,
+    simdi: Date,
+    gunAtlanirMi: (iso: string) => boolean = () => false
+): SahurGunu | undefined {
+    const tarih = tarihiISOFormatinaCevir(simdi);
+    if (!ayarlar.aktif || !ayarlar.adimlar?.length || !orucGunuNedeni(tarih, ayarlar.gunler) || gunAtlanirMi(tarih)) return undefined;
+    const imsak = aktifPrayerTimes(new Coordinates(koordinat.lat, koordinat.lng), ISOTarihiDateNesnesiNeCevir(tarih)).fajr;
+    return imsak > simdi ? { tarih, imsak } : undefined;
+}
+
 /**
  * Sahur planının sessiz ekleri. `vakitGirdiAcik`: "vakit girdi" bildirimi sabah için açıksa imsakta
- * ikinci bildirim kurulmaz.
+ * ikinci bildirim kurulmaz. `bugun` (`bugununSahuru`): sahurda yeniden planlanınca sabah bildirimi düşmesin.
  */
-export function sahurEkleriOlustur(plan: readonly OrucPlanKaydi[], vakitGirdiAcik: boolean): SahurEkKaydi[] {
+export function sahurEkleriOlustur(plan: readonly OrucPlanKaydi[], vakitGirdiAcik: boolean, bugun?: SahurGunu): SahurEkKaydi[] {
     const m = metin();
     const ekler = plan
         .filter((k) => k.uyari.alarm === true && teheccudAnilirMi(k.oncedenDk, k.ilkMi))
@@ -135,7 +150,7 @@ export function sahurEkleriOlustur(plan: readonly OrucPlanKaydi[], vakitGirdiAci
             govde: m.yasayanSeri.teheccudVar,
         }));
     if (vakitGirdiAcik) return ekler;
-    const gunler = new Map(plan.map((k) => [k.tarih, k.imsak]));
+    const gunler = new Map([...(bugun ? [bugun] : []), ...plan].map((k) => [k.tarih, k.imsak]));
     for (const [tarih, imsak] of gunler) {
         ekler.push({
             id: `${orucKimlikOneki(tarih)}_sabah`,

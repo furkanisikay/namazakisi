@@ -9,7 +9,7 @@ import { teheccudAnilirMi } from '../../core/oruc/orucMetinleri';
 import { LocalVakitBildirimServisi } from '../../data/local/LocalVakitBildirimServisi';
 import { bildirimKategorileriniGarantile } from './bildirimKategorileri';
 import { sessizKanaliKur } from './sessizKanal';
-import { ORUC_ID_ONEKI, ORUC_UFKU_GUN, orucPlaniOlustur, sahurEkleriOlustur, type OrucPlanKaydi, type SahurEkKaydi } from '../../core/bildirim/orucPlani';
+import { ORUC_ID_ONEKI, ORUC_UFKU_GUN, bugununSahuru, orucPlaniOlustur, sahurEkleriOlustur, type OrucPlanKaydi, type SahurEkKaydi } from '../../core/bildirim/orucPlani';
 import { ANDROID_ORUC_PAYI, IOS_ALARMKIT_ORUC_PAYI } from '../../core/bildirim/butceSabitleri';
 import { onekSahipligi } from '../../core/muhafiz/teslimSahipligi';
 import type { OrucAyarlari } from '../../core/oruc/orucAyarlari';
@@ -141,7 +141,8 @@ export class OrucHatirlatmaServisi {
         // Mazeret günü (özel gün kapısı): o gün oruç tutulmaz, sahur kurulmaz.
         const ozelGundeMi = await ozelGunSuzgeciniOku();
         const android = Platform.OS === 'android';
-        const plan = orucPlaniOlustur(koordinatlar, ayarlar, new Date(), ozelGundeMi, {
+        const simdi = new Date();
+        const plan = orucPlaniOlustur(koordinatlar, ayarlar, simdi, ozelGundeMi, {
             ufukGun: android ? ORUC_UFKU_GUN.android : ORUC_UFKU_GUN.ios,
             ...(android ? { alarmButcesi: ANDROID_ORUC_PAYI } : {}),
         });
@@ -149,7 +150,7 @@ export class OrucHatirlatmaServisi {
         const teslimci = orucTeslimcisiniAl();
         try {
             await teslimci.hazirla();
-            if (plan.length > 0) await bildirimKategorileriniGarantile();
+            await bildirimKategorileriniGarantile();
             /** Alarm kurulamayıp bildirime düşen günler: düğmeler zaten o bildirimdedir. */
             const bildirimeDusen = new Set<string>();
             for (const kayit of plan) {
@@ -157,7 +158,7 @@ export class OrucHatirlatmaServisi {
                 if (sonuc?.bildirim && kayit.ilkMi) bildirimeDusen.add(kayit.tarih);
             }
             const vakitGirdiAcik = (await LocalVakitBildirimServisi.getAyarlar()).imsak;
-            const ekler = sahurEkleriOlustur(plan, vakitGirdiAcik).filter(
+            const ekler = sahurEkleriOlustur(plan, vakitGirdiAcik, bugununSahuru(koordinatlar, ayarlar, simdi, ozelGundeMi)).filter(
                 (e) => e.tur !== 'teheccud' || !bildirimeDusen.has(e.tarih)
             );
             if (ekler.length > 0) await sessizKanaliKur();

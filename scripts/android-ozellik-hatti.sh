@@ -396,8 +396,11 @@ hazirlik_bitir() {
       adb reverse tcp:8081 tcp:8081 || true
       adb shell am force-stop "$PAKET"
       adb shell run-as "$PAKET" sed -i s/KONUM_GEOFENCE_GOREVI/SILINEN_BOLGE/g shared_prefs/TaskManagerModule.xml || true
+      # Arka planda konum istegi saatte birkac kez cevaplanir; tur beklemesin.
+      adb shell settings put global location_background_throttle_package_whitelist "$PAKET" || true
+      adb shell settings put global location_background_throttle_interval_ms 0 || true
       adb shell "am broadcast --include-stopped-packages -n $PAKET/expo.modules.taskmanager.TaskBroadcastReceiver -a expo.modules.taskManager.TaskBroadcastReceiver -d 'app://gorev?appId=$PAKET&taskName=BILDIRIM_YENILEME_GOREVI'" || true
-      for _ in 1 2 3 4 5 6 7 8; do adb emu geo fix 41.2679 39.9043 >/dev/null || true; sleep 5; done
+      for _ in $(seq 1 24); do adb emu geo fix 41.2679 39.9043 >/dev/null || true; sleep 5; done
       bildirim_karesi "$CIKIS/${PROFIL}-$2/37-sehir-bildirimi.png"
       adb logcat -d 2>/dev/null | grep -iE "KonumTakip|KonumBildirim|ArkaplanGorev|TaskService" | tail -40 || true
       adb emu geo fix 28.9784 41.0082 || true

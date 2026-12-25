@@ -3,7 +3,7 @@ import { Coordinates } from 'adhan';
 import { aktifPrayerTimes } from '../../vakit/aktifHesap';
 import { ekAdim } from '../../hatirlatma/adimDizisi';
 import { ISOTarihiDateNesnesiNeCevir } from '../../utils/TarihYardimcisi';
-import { orucPlaniOlustur, sahurEkleriOlustur, ORUC_ID_ONEKI, type OrucPlanAyarlari } from '../orucPlani';
+import { bugununSahuru, orucPlaniOlustur, sahurEkleriOlustur, ORUC_ID_ONEKI, type OrucPlanAyarlari } from '../orucPlani';
 
 const ISTANBUL = { lat: 41.0082, lng: 28.9784 };
 const imsak = (iso: string) => aktifPrayerTimes(new Coordinates(ISTANBUL.lat, ISTANBUL.lng), ISOTarihiDateNesnesiNeCevir(iso)).fajr;
@@ -80,6 +80,18 @@ describe('sahur ve teheccüd', () => {
             expect.objectContaining({ tur: 'sabah', zaman: p[0].imsak, baslik: 'Sabah vakti girdi', govde: 'Kıl, öyle uyu.' }),
         ]);
         expect(sahurEkleriOlustur(p, true)).toEqual([]);
+    });
+
+    it('sahur uyarısı çaldıktan sonra yeniden planlanınca sabah bildirimi düşmez', () => {
+        const [ilk] = plan(ekAdim(60));
+        const kalkinca = new Date(ilk.zaman.getTime() + 5 * 60000);
+        const a = ayar({ adimlar: [ekAdim(60)] });
+        const p = orucPlaniOlustur(ISTANBUL, a, kalkinca, undefined, { ufukGun: 1 });
+        expect(p).toEqual([]);
+        const ekler = (simdi: Date, atla?: () => boolean) => sahurEkleriOlustur(p, false, bugununSahuru(ISTANBUL, a, simdi, atla));
+        expect(ekler(kalkinca)).toEqual([expect.objectContaining({ tur: 'sabah', zaman: ilk.imsak })]);
+        expect(ekler(kalkinca, () => true)).toEqual([]);
+        expect(ekler(ilk.imsak)).toEqual([]);
     });
 
     it('gerçek alarmda teheccüd düğmeleri ayrı sessiz bildirimle gelir', () => {
