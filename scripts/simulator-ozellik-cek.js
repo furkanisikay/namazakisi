@@ -205,7 +205,7 @@ async function sahurdaAc(dk) {
         const kalip = /vakitlerine geçildi|Erzurum|erken/i;
         // Bolge cikisi gelmezse uygulama yeniden acilir: bolge kurulurken disarida oldugu gorulur.
         let yer = await bildirimiBekle(kalip, 3 * 60000, 'sehir');
-        if (!yer) {
+        if (!yer && !(await merkezdeAc(kalip))) {
             await s.yenidenBaslat();
             cek('37-sehir-ici');
             s.idb('ui', 'button', 'HOME');

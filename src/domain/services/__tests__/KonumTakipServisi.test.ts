@@ -729,6 +729,23 @@ describe('Arka Plan Bolge Gorevi (defineTask callback)', () => {
         expect(AsyncStorage.setItem).not.toHaveBeenCalled();
     });
 
+    it('olaydan SONRA alinan sabitleme tazedir: damgasi gorev baslangicindan yeni diye atilmaz', async () => {
+        (AsyncStorage.getItem as jest.Mock).mockImplementation((key: string) => Promise.resolve(
+            key === KONUM_ANAHTARI
+                ? JSON.stringify({ konumModu: 'oto', takipHassasiyeti: 'dengeli', koordinatlar: { lat: 41.0369, lng: 28.9850 } })
+                : null
+        ));
+        (Location.reverseGeocodeAsync as jest.Mock).mockResolvedValue([]);
+        (Location.getCurrentPositionAsync as jest.Mock).mockImplementation(async () => {
+            await new Promise((bitti) => setTimeout(bitti, 20));
+            return konumNesnesiUret(39.9208, 32.8541);
+        });
+
+        await bolgeGorevi(cikisOlayi());
+
+        expect(Location.startGeofencingAsync).toHaveBeenCalled();
+    });
+
     it('taze konumda bolge YENI merkeze tasinmali (profil yaricapiyla)', async () => {
         (AsyncStorage.getItem as jest.Mock).mockImplementation((key: string) => {
             if (key === KONUM_ANAHTARI) {

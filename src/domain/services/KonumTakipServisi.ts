@@ -215,7 +215,7 @@ TaskManager.defineTask(KONUM_GEOFENCE_GOREVI, async ({ data, error }: TaskManage
         // kurmak, expo'nun sabit `INITIAL_TRIGGER_EXIT`'i yüzünden anında yeni bir
         // çıkış olayı doğurur ve sıkı döngüye girilir. Mevcut bölge kayıtlı kalır;
         // onarımı 15 dakikalık arka plan görevi üstlenir.
-        if (!yeniKonum || !konumTazeMi(yeniKonum.timestamp, simdi)) {
+        if (!yeniKonum || !konumTazeMi(yeniKonum.timestamp, Date.now())) {
             Logger.warn('KonumTakip', 'Taze konum yok, bolge yeniden kurulmuyor (dongu korumasi)');
             await otoKonumKaydiniYamala({ sonGeofenceOlayi: new Date(simdi).toISOString() });
             return;
