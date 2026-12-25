@@ -596,6 +596,7 @@ jobs:
         run: |
           KART_OLCUM_DOSYASI="$PWD/bildirim-ornekleri.json" npx jest kartSigma
           bash scripts/ios-bildirim-onizleme/derle.sh "$PWD/Onizleme.app"
+          if [ "${{ matrix.parca }}" = 0 ]; then bash scripts/ios-bildirim-onizleme/derle.sh "$PWD/SaatOnizleme.app" saat; fi
 
       - name: 🧰 idb kur
         run: |
@@ -611,17 +612,16 @@ jobs:
           RT=$(xcrun simctl list runtimes -j | json 'j.runtimes.filter(r=>r.platform==="iOS"&&r.isAvailable).pop().identifier')
           TIP=$(xcrun simctl list devicetypes -j | json 'j.devicetypes.map(x=>x.name).filter(n=>/^iPhone 1[6-9] Pro Max$/.test(n)).sort().pop()')
           TELEFON=$(xcrun simctl create bildirim-telefon "$TIP" "$RT")
-          # Apple Watch esi: kilitli telefonun bildirimi saate yonlenir mi, denenir (olmazsa telefon kareleri yeter).
+          # Eslenmis simulatorler bildirimi saate YONLENDIRMEZ → bilekteki gorunus kucuk saat uygulamasiyla cekilir.
           SAAT=""
           SAAT_RT=$(xcrun simctl list runtimes -j | json 'j.runtimes.filter(r=>r.platform==="watchOS"&&r.isAvailable).map(r=>r.identifier).pop()||""')
           SAAT_TIP=$(xcrun simctl list devicetypes -j | json 'j.devicetypes.map(x=>x.name).filter(n=>/^Apple Watch Series 1[0-9] \(46mm\)$/.test(n)).sort().pop()||""')
           if [ "${{ matrix.parca }}" = 0 ] && [ -n "$SAAT_RT" ] && [ -n "$SAAT_TIP" ]; then
             SAAT=$(xcrun simctl create bildirim-saat "$SAAT_TIP" "$SAAT_RT")
-            xcrun simctl pair "$SAAT" "$TELEFON" || SAAT=""
           fi
           echo "telefon: $TIP · saat: ${SAAT_TIP:-yok}"
           xcrun simctl boot "$TELEFON"; xcrun simctl bootstatus "$TELEFON" -b
-          if [ -n "$SAAT" ]; then xcrun simctl boot "$SAAT"; xcrun simctl bootstatus "$SAAT" -b || true; fi
+          if [ -n "$SAAT" ]; then xcrun simctl boot "$SAAT"; xcrun simctl bootstatus "$SAAT" -b || true; xcrun simctl install "$SAAT" SaatOnizleme.app; idb connect "$SAAT" || true; fi
           xcrun simctl status_bar "$TELEFON" override --time "09:41" --batteryState charged --batteryLevel 100 || true
           xcrun simctl install "$TELEFON" Onizleme.app
           idb connect "$TELEFON" || true

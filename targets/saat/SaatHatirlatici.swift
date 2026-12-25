@@ -124,8 +124,8 @@ final class SaatHatirlatici: NSObject, UNUserNotificationCenterDelegate, @unchec
         completionHandler([.banner, .sound])
     }
 
-    /// Saatin KENDI bildirimindeki "Kildim" (yonlendirilen iPhone bildiriminin dugmesi
-    /// iPhone uygulamasinda islenir). Vakit kimlikten degil bildirimin yukunden okunur.
+    /// Saatin kendi bildirimindeki VE yonlendirilen iPhone bildirimindeki "Kildim" (on plan eylemi
+    /// dokunulan cihazda islenir). Vakit kimlikten degil bildirimin yukunden okunur.
     func userNotificationCenter(
         _ center: UNUserNotificationCenter,
         didReceive response: UNNotificationResponse,

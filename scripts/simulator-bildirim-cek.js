@@ -50,7 +50,38 @@ isler.push(['tr', 'muhafiz-ikindi', 'light', 'large', true]);
 const [parca, parcaSayisi] = (arg('parca') ?? '0/1').split('/').map(Number);
 const KAPSAYICI = () => s.simctl('get_app_container', UDID, BUNDLE, 'data').trim();
 
+/** Bilekteki gorunus: kisa bakis, uzun bakis ve asagi kaydirilinca dugme. */
+async function saatKareleri() {
+    const paket = `${BUNDLE}.saat`;
+    const w = idbOlustur({ cikis: path.join(cikis, 'saat-agac'), udid: SAAT, bundle: paket });
+    const cek = (ad) => s.simctl('io', SAAT, 'screenshot', path.join(cikis, `saat-${ad}.png`));
+    let izin = false;
+    for (const ad of ['tr-muhafiz-ikindi', 'de-muhafiz', 'tr-sahur']) {
+        const o = yuk(enUzun(ad), true);
+        execFileSync('xcrun', ['simctl', 'launch', SAAT, paket], {
+            env: { ...process.env, SIMCTL_CHILD_BASLIK: o.baslik, SIMCTL_CHILD_ALT: o.altBaslik ?? '', SIMCTL_CHILD_GOVDE: o.govde, SIMCTL_CHILD_RESIM: o.resim, SIMCTL_CHILD_DUGME: o.dugme ?? 'Kıldım' },
+            stdio: 'inherit',
+        });
+        await s.bekle(5000);
+        if (!izin) {
+            cek('izin');
+            izin = await w.dokun(await w.agac('izin'), /^(Allow|İzin Ver)$/, 'saat izni', { bekle: 2000 });
+            cek('izin-sonra');
+        }
+        // Uygulama kapaninca bildirim tam ekran gelir (acikken yalniz bant).
+        s.simctl('terminate', SAAT, paket);
+        for (let i = 0; i < 12; i++) {
+            await s.bekle(1500);
+            cek(`${ad}-${String(i).padStart(2, '0')}`);
+        }
+        w.idb('ui', 'swipe', '104', '200', '104', '40', '--duration', '0.4');
+        await s.bekle(1200);
+        cek(`${ad}-kaydirildi`);
+    }
+}
+
 (async () => {
+    if (SAAT) await saatKareleri().catch((e) => console.error(`UYARI: saat kareleri: ${e.message}`));
     let izinVerildi = false;
     let kare = 0;
     for (const [dil, tur, tema, yazi, paketten] of isler.filter((_, i) => i % parcaSayisi === parca)) {
@@ -79,25 +110,27 @@ const KAPSAYICI = () => s.simctl('get_app_container', UDID, BUNDLE, 'data').trim
                 await s.bekle(3000);
                 izinVerildi = await s.dokun(await s.agac('izin'), /^(Allow|İzin Ver)$/, 'bildirim izni', { bekle: 0 });
             }
-            const son = Date.now() + 60000;
-            while (!fs.existsSync(geldi) && Date.now() < son) await s.bekle(150);
-            if (!fs.existsSync(geldi)) {
-                console.error(`UYARI: bildirim gelmedi: ${ad}`);
-                s.cek(`${ad}-gelmedi`);
-                continue;
+            // Uygulama on plandayken bildirimi yineler: yavas makinede bant kacarsa sonrakiyle denenir.
+            // Resim acilinca kare belirgin buyur; olcut dosya boyutu.
+            const boy = (k) => fs.statSync(path.join(cikis, `${ad}-${k}.png`)).size;
+            let acildi = false;
+            for (let deneme = 0; deneme < 4 && !acildi; deneme++) {
+                const son = Date.now() + 60000;
+                while (!fs.existsSync(geldi) && Date.now() < son) await s.bekle(100);
+                if (!fs.existsSync(geldi)) break;
+                fs.rmSync(geldi, { force: true });
+                await s.bekle(600);
+                if (deneme % 2 === 0) s.cek(`${ad}-1-bant`);
+                s.idb('ui', 'swipe', '220', '100', '220', '500', '--duration', '0.4');
+                await s.bekle(1200);
+                s.cek(`${ad}-2-acik`);
+                acildi = boy('2-acik') > 250000;
             }
-            const gelis = Date.now();
-            await s.bekle(700);
-            s.cek(`${ad}-1-bant`);
-            s.idb('ui', 'swipe', '220', '100', '220', '500', '--duration', '0.4');
-            await s.bekle(1200);
-            s.cek(`${ad}-2-acik`);
-            // Ikinci bildirim kilitli ekrana duser (ilkinden 25 sn sonra) ve esli saate yonlenir.
+            if (!acildi) console.error(`UYARI: bildirim acilamadi: ${ad}`);
+            else kare += 1;
             s.idb('ui', 'button', 'LOCK');
-            await s.bekle(Math.max(0, gelis + 28000 - Date.now()));
+            await s.bekle(17000);
             s.cek(`${ad}-3-kilit`);
-            if (SAAT) s.simctl('io', SAAT, 'screenshot', path.join(cikis, `saat-${ad}.png`));
-            kare += 1;
         } catch (e) {
             console.error(`UYARI: ${ad} dustu: ${e.message}`);
         }

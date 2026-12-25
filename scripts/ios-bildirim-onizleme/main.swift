@@ -55,8 +55,8 @@ func gonder() async {
         icerik.body = ornek.govde
         icerik.sound = .default
         if ornek.dugme != nil { icerik.categoryIdentifier = "muhafiz" }
-        // Ilki on planda bant olarak acilir, ikincisi ekran kilitlendikten sonra duser. Eki sistem tasidigi icin her istege taze kopya.
-        for saniye in [5.0, 30.0] {
+        // Betik bandi acana dek yinelenir, kilitlenince kilit ekranina duser. Eki sistem tasidigi icin her istege taze kopya.
+        for saniye in stride(from: 5.0, through: 125.0, by: 15.0) {
             let kopya = icerik.mutableCopy() as! UNMutableNotificationContent
             kopya.attachments = try ek(ornek)
             let tetik = UNTimeIntervalNotificationTrigger(timeInterval: saniye, repeats: false)
