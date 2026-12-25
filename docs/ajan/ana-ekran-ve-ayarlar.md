@@ -37,6 +37,14 @@ Katmanlar: `screens/AnaSayfa.tsx` → `components/home/*` (`GunSayfasiDuzeni`, `
 
 - **"Kıldım" TEK DOKUNUŞ kalır (sahip kuralı 2026-12-08): cemaat basılı tutmayla verilir, düğme ikiye bölünmez, önceden soru ya da ikinci adım eklenmez.** 500 ms basılı tutma (`CEMAAT_BASMA_MS`) cemaatle işaretler: `birincilKoyu` ton ortadan iki yana doğrusal dolar (yeşil temada `birincil` = `basarili`, ton başka renk olmalı), yandaki iki kişi gelir, yazı "Cemaatle kıldım"a geçer, sonda titreşim; erken bırakmak dokunuştur. Kılınmış düğmede basılı tutmak cemaati değiştirir (`handleSuankiCemaat`, bildirim/muhafız yolu yeniden koşmaz). Ekran okuyucuda özel eylem `cemaat`. **Camide olmak cemaatle kılmak değildir: uygulama kendiliğinden işaretlemez**, camideyken teşvik satırı yalnız hatırlatır (`useCemaatIpucu`). Bildirim, saat ve widget "Kıldım"ı tek başına kaydeder. Nöbetçi: `hareket.test > cemaatle kıldım`.
 
+## Güne özel kartlar: bayram namazı, teşrik tekbiri, teravih
+
+- **Hangi kart ne zaman: tek karar saf `core/ozelGun/gununKartlari.gununKartlari`; ekran yalnız çizer (`components/home/GununKartlari`).** Bayram: arefe ikindisinden bayram günü öğleye kadar. Teşrik: 23 vaktin her birinde. Teravih: yatsı vaktinde. Kart uyarı değildir, `DurumAlani`'na girmez; vakit kartının altındadır; tam yapılacağı anda (`one`: bayram güneş doğunca, tekbir ve teravih o vaktin farzı işaretlenince) ÜSTÜNE çıkar (sade görünümde de). Altta düğmesi ikincildir, "Kıldım" ile yarışmaz. Hatırlatmalara ara verilen günde gizlidir. Teşrik vaktinde "Bir kaza da kılar mısınız?" sorulmaz (`kazaOnerisiOnKosulu`): pencere tekbiri tam söyleneceği anda örtüyordu.
+- **Bayram namazının saati güneşin 5 derece yükseldiği andır (`bayramNamazi.ts`), güneş + sabit dakika YAZMA:** Diyanet'in 81 il ilanıyla 1-2 dakika içinde tutar, sabit dakika enlem ve mevsimle kayar. Rehberin gösterdiği saat de buradan gelir. Kaynak: `docs/superpowers/specs/2026-12-25-bayram-teravih-tesrik-kaynak.md`.
+- **İlk teravih ilk oruçtan ÖNCEKİ gece, arefe gecesi teravih yok** (`teravihGecesiMi`). Teravih kaydı tutulmaz: yatsının altındaki satır yalnız bilgi verir.
+- **Günler Diyanet tablosundandır.** Kullanıcı başka ülkenin takvimini kullanıyorsa kart "bir gün fark edebilir" notuyla görünür, bildirim hiç kurulmaz.
+- Nöbetçi: `core/ozelGun/__tests__/ozelGun.test.ts`, `GununKartlari.test.tsx`.
+
 ## Kurulum sihirbazı (5 adım)
 
 - **Hoş geldiniz · Konum · Bildirim · Hatırlatma düzeyi (+ sade görünüm) · Hazır.** Tema, vakit bildirimi seçimi, muhafız tanıtımı, özel gün ve pil adımları kalktı; vakit bildirimleri beş vakit açık yazılır. İzin `useIzinAkisi` (`alaniOku` ile önce okunur, `kapanisBeklemeMs: 0`); izin okunmadan istek düğmesi çizilmez; otomatik ilerleme YOK. Konum açıklaması (≤ 3 madde) düğmeden önce ekrandadır — Play "prominent disclosure"ı adım ekranı karşılar, `KonumIzniDisclosureModali` sihirbazda açılmaz (Konum/Camideyim ekranlarında duruyor).

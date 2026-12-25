@@ -38,5 +38,7 @@ import { rakam } from './rakam';
 import { oruc } from './oruc';
 import { rehber } from './rehber';
 import { yasayanSeri } from './yasayanSeri';
+import { ozelGun } from './ozelGun';
 
-export const fa: Sozluk = { ortak, vakit, tarih, sure, anaEkran, hesap, seferilik, kaza, seri, sade, muhafiz, icerik, otomasyon, bildirim, nafile, sayac, nowBar, ilerleme, muhafizAyar, takvim, ayarlar, konum, genel, cami, yedekleme, cihaz, kible, saat, anons, dilAyar, gununAyeti, yon, rakam, kurulum, hatirlatma, samimiyet, oruc, rehber, yasayanSeri };
+export const fa: Sozluk = { ortak, vakit, tarih, sure, anaEkran, hesap, seferilik, kaza, seri, sade, muhafiz, icerik, otomasyon, bildirim, nafile, sayac, nowBar, ilerleme, muhafizAyar, takvim, ayarlar, konum, genel, cami, yedekleme, cihaz, kible, saat, anons, dilAyar, gununAyeti, yon, rakam, kurulum, hatirlatma, samimiyet, oruc, rehber, yasayanSeri, ozelGun };
+import { ozelGun } from './ozelGun';

@@ -1,0 +1,21 @@
+# tohum: ozellik
+# hazirlik: tarih-051511002027
+# Kurban Bayrami arefesi (15 Mayis 2027), ogleden once: Hatirlatmalar satiri. Akis bitince hat saati
+# ogle ve yatsiya atlatip bildirim panelini ceker (102-bildirim-*).
+appId: com.furkanisikay.namazakisi
+---
+- runFlow: _ayarlar.yaml
+- runFlow:
+    file: _liste-kaydir.yaml
+    env:
+      HEDEF: "(Hatırlatmalar|Reminders)\\..*"
+- tapOn:
+    text: "(Hatırlatmalar|Reminders)\\..*"
+- scrollUntilVisible:
+    element:
+      id: "satir-bayram-tesrik"
+    direction: DOWN
+    centerElement: true
+    timeout: 300000
+    waitToSettleTimeoutMs: 1500
+- takeScreenshot: ozk/101-bayram-satiri

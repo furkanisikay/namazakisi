@@ -1,0 +1,16 @@
+# tohum: ozellik
+# hazirlik: tarih-021020002027
+# Ramazan gecesi (10 Subat 2027), yatsi: teravih karti altta; yatsi isaretlenince uste cikar.
+appId: com.furkanisikay.namazakisi
+---
+- runFlow: _acilis.yaml
+- extendedWaitUntil:
+    visible:
+      id: "vakit-karti-kildim"
+    timeout: 30000
+- takeScreenshot: ozk/99-teravih-once
+- tapOn:
+    id: "vakit-karti-kildim"
+- waitForAnimationToEnd:
+    timeout: 6000
+- takeScreenshot: ozk/99-teravih-sonra

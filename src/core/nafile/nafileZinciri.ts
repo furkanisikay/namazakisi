@@ -14,6 +14,7 @@
 import { NamazAdi } from '../constants/UygulamaSabitleri';
 import { NAFILE_ADLARI, type NafileTuru, type TeheccudPenceresi } from './nafileTipleri';
 import { NAFILE_ACIKLAMALARI } from './nafileMetinleri';
+import { NAMAZ_DURUMLARI } from '../vakit/durumSozlugu';
 import { bicim, metin } from '../dil/aktifDil';
 import { teheccudPenceresiniUygula, type NafilePencere } from './nafileVakitleri';
 
@@ -32,7 +33,7 @@ export const NAFILE_ARDINDAN: Record<NafileTuru, NamazAdi> = {
 export type NafileSatirDurumu = 'sirada' | 'aktif' | 'gecti';
 
 export interface NafileZincirSatiri {
-    tur: NafileTuru;
+    tur: NafileTuru | 'teravih';
     ad: string;
     ikon: string;
     ardindan: NamazAdi;
@@ -60,6 +61,22 @@ const bilgiMetniOlustur = (p: NafilePencere): string => {
     if (p.tur === 'teheccud') bilgi += bicim(m.sonUcteBir, { saat: saatMetni(p.faziletli) });
     return bilgi;
 };
+
+/** Ramazan gecelerinde yatsının ardındaki teravih satırı. Nafile göstergesine bağlı değildir. */
+export function teravihSatiri(yatsiGirdi: boolean): NafileZincirSatiri {
+    const m = metin().rehber.sayfa;
+    return {
+        tur: 'teravih',
+        ad: m.namaz.teravih,
+        ikon: 'mosque',
+        ardindan: NamazAdi.Yatsi,
+        saat: '',
+        durum: yatsiGirdi ? 'aktif' : 'sirada',
+        durumMetni: NAMAZ_DURUMLARI[yatsiGirdi ? 'vaktiGeldi' : 'girmedi'].etiket,
+        bilgiBaslik: m.namaz.teravih,
+        bilgiMetni: m.not.teravih,
+    };
+}
 
 /**
  * `gosterilen` (ops.): nafile BAŞINA ana ekran göstergesi (`NafileAyarlari.gosterge`).
