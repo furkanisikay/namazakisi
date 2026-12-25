@@ -58,6 +58,7 @@ Ne zaman okunur: `NamazRehberiSayfasi`, `assets/rehber/`, `scripts/rehber/` ya d
 - Sistem sayfanın sürecini kapatırsa (bellek) WebView yeni `key` ile kurulur; üçüncüde hata ekranı.
 - Kısa ekran (≤620 dp) için ayrı yerleşim var; sekme çubuğu bu sayfada gizlenir.
 
+- **Figürün hareketi değişince el, parmak ve bilek her duruşta ve her geçişte yakından denetlenir** (iki figürde; önden, iki yandan, üstten): el bedene, öbür ele ya da kumaşa gömülmez, parmaklar bitişik ama tahta gibi düz değildir, bilek 40 dereceden çok yana bükülmez. Duada iki avuç hafif çukur, göğe bakar. Neden: bütün beden karesinde el küçük kaldığı için bozuk el fark edilmiyor. Ardından `duruslar-*.webp` küçük resimleri yeni figürle yeniden çekilir.
 - **Tuvalin boyutu değişince aynı karede yeniden çizilir** (`uygulama.js > boyut`): boyut atamak tuvali siler, sonraki kareye bırakılırsa sahne bir an kararır (adım metni uzayıp kısaldıkça olur).
 
 ## Metnin sığması
