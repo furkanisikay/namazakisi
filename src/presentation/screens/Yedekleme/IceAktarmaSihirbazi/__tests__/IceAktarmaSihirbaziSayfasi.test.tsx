@@ -184,6 +184,7 @@ describe('IceAktarmaSihirbaziSayfasi', () => {
     expect(iceAktarmayiUygula).toHaveBeenCalledWith({
       payload: sahtePayload,
       secimler: { namaz: 'akilli', puan: 'akilli', kaza: 'akilli', ayarlar: 'akilli' },
+      seriyiOnar: true,
     });
     expect(mockDispatch).toHaveBeenCalled();
   });

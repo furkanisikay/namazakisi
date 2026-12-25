@@ -121,6 +121,19 @@ function api(tur, yol, govde, ekBaslik = {}) {
     );
 }
 
+/**
+ * Edit'i kaydeder. Play bazen (yonetilen yayin, reddedilmis surum) incelemeye kendiliginden gondermeyi
+ * reddeder; o zaman degisiklik gonderilmeden kaydedilir ve `true` doner.
+ */
+async function commitEt(editId) {
+    let c = await api('POST', '/edits/' + editId + ':commit');
+    const elle = c.kod === 400 && JSON.stringify(c.j).includes('changesNotSentForReview');
+    if (elle) c = await api('POST', '/edits/' + editId + ':commit?changesNotSentForReview=true');
+    if (c.kod >= 300) throw new Error('commit basarisiz: ' + c.kod + ' ' + JSON.stringify(c.j).slice(0, 300));
+    if (elle) console.log("::warning title=Play incelemesi::Kaydedildi; inceleme isteyen degisiklik Play Console > Yayin ozeti'nden gonderilmeli.");
+    return elle;
+}
+
 /** Gorsel yukleme ayri bir host (upload) ve ikili govde ister. */
 function gorselYukle(editId, tur, dosya, dil = GORSEL_DIL) {
     const veri = fs.readFileSync(dosya);
@@ -396,8 +409,7 @@ function gorselDiliniDenetle(klasor) {
             } else {
                 console.log('SAAT: wear:internal kanalinda ' + surum + ' yok; saat uretimine dokunulmadi.');
             }
-            const c = await api('POST', '/edits/' + editId + ':commit');
-            if (c.kod >= 300) throw new Error('commit basarisiz: ' + c.kod + ' ' + JSON.stringify(c.j).slice(0, 300));
+            await commitEt(editId);
             console.log('YAYINLANDI (uretim kanali commit edildi).');
             return;
         }
@@ -429,8 +441,7 @@ function gorselDiliniDenetle(klasor) {
                 }
             }
             if (!yuklenen) throw new Error('yuklenecek kare yok (--saat <klasor> / --tv <klasor>)');
-            const c = await api('POST', '/edits/' + editId + ':commit');
-            if (c.kod >= 300) throw new Error('commit basarisiz: ' + c.kod + ' ' + JSON.stringify(c.j).slice(0, 300));
+            await commitEt(editId);
             console.log('YAYINLANDI: ' + yuklenen + ' saat/TV karesi');
             return;
         }
@@ -464,8 +475,7 @@ function gorselDiliniDenetle(klasor) {
             const yeni = surumler.map((r) => (r === hedef ? { ...r, name: ad, versionCodes: [...kodlar, kod] } : r));
             const u = await api('PUT', '/edits/' + editId + '/tracks/' + kanal, { track: kanal, releases: yeni });
             if (u.kod >= 300) throw new Error(kanal + ' yazilamadi: ' + u.kod + ' ' + JSON.stringify(u.j).slice(0, 300));
-            const c = await api('POST', '/edits/' + editId + ':commit');
-            if (c.kod >= 300) throw new Error('commit basarisiz: ' + c.kod + ' ' + JSON.stringify(c.j).slice(0, 300));
+            await commitEt(editId);
             console.log('YAYINLANDI: TV ' + kod + ' -> ' + kanal + ' (' + ad + ') kodlar: ' + [...kodlar, kod].join(','));
             return;
         }
@@ -493,8 +503,7 @@ function gorselDiliniDenetle(klasor) {
                 releases: [{ ...(ad ? { name: ad.slice(0, 50) } : {}), versionCodes: [String(kod)], status: 'completed' }],
             });
             if (u.kod >= 300) throw new Error(kanal + ' kanali yazilamadi: ' + u.kod + ' ' + JSON.stringify(u.j).slice(0, 300));
-            const c = await api('POST', '/edits/' + editId + ':commit');
-            if (c.kod >= 300) throw new Error('commit basarisiz: ' + c.kod + ' ' + JSON.stringify(c.j).slice(0, 300));
+            await commitEt(editId);
             console.log('YAYINLANDI: ' + kanal + ' | kod ' + kod + (ad ? ' | ' + ad : ''));
             return;
         }
@@ -608,13 +617,7 @@ function gorselDiliniDenetle(klasor) {
         }
         }
 
-        let commit = await api('POST', '/edits/' + editId + ':commit');
-        // Play bazen (yonetilen yayin, reddedilmis surum) otomatik incelemeye gondermeyi reddeder;
-        // edit yine kaydedilir, incelemeye gonderme Play Console > Yayin ozeti'nden yapilir.
-        const elleGonderilecek = commit.kod === 400 && JSON.stringify(commit.j).includes('changesNotSentForReview');
-        if (elleGonderilecek) commit = await api('POST', '/edits/' + editId + ':commit?changesNotSentForReview=true');
-        if (commit.kod >= 300) throw new Error('commit basarisiz: ' + commit.kod + ' ' + JSON.stringify(commit.j).slice(0, 300));
-        console.log(elleGonderilecek ? 'KAYDEDILDI; incelemeye gonderme Play Console > Yayin ozeti\'nden yapilmali.' : 'YAYINLANDI (edit commit edildi).');
+        console.log((await commitEt(editId)) ? 'KAYDEDILDI.' : 'YAYINLANDI (edit commit edildi).');
         return;
     } catch (e) {
         // Commit edilmemis edit'i birak: magazada hicbir sey degismez ama
