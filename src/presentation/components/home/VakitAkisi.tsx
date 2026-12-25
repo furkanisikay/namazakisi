@@ -46,8 +46,8 @@ interface VakitAkisiProps {
      * çağıranda DAKİKA anahtarıyla `useMemo`'lanmalı (ana ekran saniyede bir çizilir).
      */
     nafileSatirlari?: NafileSatiri[];
-    /** Verilirse başlık satırında "Namaz rehberi" bağlantısı görünür (sabit referans verin). */
-    onRehber?: () => void;
+    /** Verilirse başlık satırında "Namaz rehberi" bağlantısı görünür; süren vakit kılınınca "Tesbihat" olur (sabit referans verin). */
+    onRehber?: (namaz?: 'tesbihat') => void;
 }
 
 const getVakitIkonu = (vakit: string): string => {
@@ -85,6 +85,7 @@ export const VakitAkisi = React.memo<VakitAkisiProps>(({
     // Güneş bir namaz vakti değildir, akışta gösterilmez. Zincirin ilk/son halkası ve
     // bağlantı komşuları bu GÖRÜNEN listeye göre hesaplanır.
     const gorunenNamazlar = namazlar.filter(n => (n.namazAdi as string) !== NamazAdi.Gunes);
+    const tesbihatSirasi = gorunenNamazlar.some(n => n.namazAdi === suankiVakitAdi && n.tamamlandi === true);
     const ulasildiMi = (n: Namaz) => n.tamamlandi === true || n.namazAdi === suankiVakitAdi;
     /**
      * i ile i+1 arasındaki bağlantı dolu (yeşil) mu: i kılındı VE i+1'e ulaşıldı
@@ -110,13 +111,13 @@ export const VakitAkisi = React.memo<VakitAkisiProps>(({
                 </View>
                 {onRehber ? (
                     <TouchableOpacity
-                        onPress={onRehber}
+                        onPress={() => onRehber(tesbihatSirasi ? 'tesbihat' : undefined)}
                         accessibilityRole="button"
                         className="flex-row items-center min-h-[44px] shrink"
                     >
                         <FontAwesome5 name="pray" size={14} color={renkler.birincil} />
                         <Text className="text-sm font-semibold ml-2 shrink" style={{ color: renkler.birincil }}>
-                            {metinler.rehber.baslik}
+                            {tesbihatSirasi ? metinler.rehber.sayfa.namaz.tesbihat : metinler.rehber.baslik}
                         </Text>
                     </TouchableOpacity>
                 ) : null}

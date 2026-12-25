@@ -92,8 +92,8 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
     {
         id: 'namaz-rehberi',
         platformlar: ['android', 'ios'],
-        surum: '0.81.0',
-        tarih: '2026-12-24',
+        surum: '0.82.0',
+        tarih: '2026-12-25',
         baslik: 'Namazınızı niyetten selama adım adım izleyin',
         aciklama:
             'Namaz rehberi kılacağınız namazla açılır: kaç rekât, nerede ne okunur, nasıl okunur, anlamı ne. Her hareketi üç boyutlu figür gösterir.',
@@ -105,8 +105,10 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
         sozlukten: (s) => ({ baslik: s.rehber.baslik, aciklama: s.rehber.duyuru, detayAciklama: s.rehber.ozet, ctaEtiketi: s.rehber.baslik }),
         kartGoster: true,
         detaylar: [
-            'Tek başınıza ya da imama uyarak kılışı seçebilir, okuyacağınız sûreyi değiştirebilirsiniz',
-            'Sesliyi açınca Fâtiha ve sûreleri hafız, duaları yapay ses okur. Okuma bitince rehber sonraki harekete geçer',
+            'İmama uyduğunuzda ne yapacağınızı ve neyi kendi duyacağınız kadar okuyacağınızı gösterir. Cemaate sonradan katıldıysanız kaçıncı rekâtta yetiştiğinizi seçin, kalanını anlatır',
+            'Yanılınca ne yapılır, sehiv ve tilavet secdesi nasıl yapılır, hepsi listede ve aramada',
+            'Tesbihatın küçüğü ve büyüğü var. Vakti kıldığınızı işaretleyince ana ekrandaki bağlantı tesbihatı açar',
+            'Sesliyi açınca Fâtiha ve sûreleri hafız, duaları yapay ses okur. Kulaklığınız takılıysa ses yalnız oradan gelir',
             'Bakışın, ellerin ve ayakların yönünü gösteren işaretleri açıp kapatabilirsiniz',
         ],
     },

@@ -189,6 +189,7 @@ public class ExpoMuhafizAnonsModule: Module {
             let takip = AnlatimTakibi { promise.resolve($0) }
             let sentez = AVSpeechSynthesizer()
             sentez.delegate = takip
+            takip.kulaklikCikinca { [weak self] in self?.konusucu?.stopSpeaking(at: .immediate) }
             self.anlatim = takip
             self.konusucu = sentez
             sentez.speak(utterance)
@@ -202,6 +203,12 @@ public class ExpoMuhafizAnonsModule: Module {
             takip.bitir("sustu")
             try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
         }.runOnQueue(.main)
+
+        /** Ses su an kisisel bir cihaza mi gider (kablolu, USB ya da Bluetooth kulaklik)? */
+        AsyncFunction("kulaklikVarMi") { () -> Bool in
+            let kulakliklar: Set<AVAudioSession.Port> = [.headphones, .bluetoothA2DP, .bluetoothLE, .bluetoothHFP, .usbAudio]
+            return AVAudioSession.sharedInstance().currentRoute.outputs.contains { kulakliklar.contains($0.portType) }
+        }
 
         // MARK: Kendi ses dosyaniz (bkz. `SesIceAktarici`)
 
@@ -440,7 +447,23 @@ private final class AnlatimTakibi: NSObject, AVSpeechSynthesizerDelegate {
         self.bitince = bitince
     }
 
+    private var izleme: NSObjectProtocol?
+
+    /** Kulaklik cikinca soz hoparlorden surmez; rehber "durdu" ile durur. */
+    func kulaklikCikinca(_ sustur: @escaping () -> Void) {
+        izleme = NotificationCenter.default.addObserver(
+            forName: AVAudioSession.routeChangeNotification, object: nil, queue: .main
+        ) { [weak self] bildirim in
+            let neden = bildirim.userInfo?[AVAudioSessionRouteChangeReasonKey] as? UInt
+            guard neden == AVAudioSession.RouteChangeReason.oldDeviceUnavailable.rawValue else { return }
+            self?.bitir("durdu")
+            sustur()
+        }
+    }
+
     func bitir(_ sonuc: String) {
+        if let izleme { NotificationCenter.default.removeObserver(izleme) }
+        izleme = nil
         let bildir = bitince
         bitince = nil
         bildir?(sonuc)

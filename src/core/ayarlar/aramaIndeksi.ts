@@ -23,6 +23,7 @@ import type { CapaId } from './capalar';
 import { aktifDil, metin, sozluk } from '../dil/aktifDil';
 import type { Sozluk } from '../dil/sozluk/tr';
 import { dilSeciciGorunur } from '../dil/diller';
+import type { RehberHedefi } from '../rehber/namazRehberi';
 
 export interface AyarIndeksKaydi {
   id: string;
@@ -32,9 +33,16 @@ export interface AyarIndeksKaydi {
   /** Sonuçta bağlam olarak gösterilir (ör. "Bildirimler" grubu/sayfası). */
   grup: string;
   capa?: CapaId;
+  /** Rehberin doğrudan açılacağı namaz ya da konu. */
+  hedef?: RehberHedefi;
 }
 
-type AramaId = keyof Sozluk['ayarlar']['arama'] | 'sayfa-namaz-rehberi';
+/** Rehberin içinden doğrudan aranan namaz ve konular; metinleri rehberin kendi sözlüğünden. */
+const REHBER_NAMAZLARI = ['tesbihat', 'tesrik', 'sehiv', 'tilavet', 'cuma', 'teravih', 'bayram', 'cenaze'] as const;
+const REHBER_KONULARI = ['kilinis', 'yanilma'] as const;
+type RehberId = `rehber-${(typeof REHBER_NAMAZLARI)[number] | (typeof REHBER_KONULARI)[number]}`;
+
+type AramaId = keyof Sozluk['ayarlar']['arama'] | 'sayfa-namaz-rehberi' | RehberId;
 type GrupId = keyof Sozluk['ayarlar']['aramaGruplari'];
 
 interface KayitTanimi {
@@ -42,13 +50,22 @@ interface KayitTanimi {
   sayfa: AyarlarEkranAdi;
   grup: GrupId;
   capa?: CapaId;
+  hedef?: RehberHedefi;
 }
 
 /** Sözlükte anahtar kelimeler virgülle ayrılmış tek dizedir. */
 const bol = (dize: string): string[] => dize.split(',').map((k) => k.trim()).filter(Boolean);
 
 /** 3B namaz rehberinin başlığı ve arama kelimeleri kendi sözlüğündedir. */
-const aramaMetni = (s: Sozluk, id: AramaId) => (id === 'sayfa-namaz-rehberi' ? s.rehber : s.ayarlar.arama[id]);
+function aramaMetni(s: Sozluk, id: AramaId): { baslik: string; kelimeler: string } {
+  if (id === 'sayfa-namaz-rehberi') return s.rehber;
+  if (!id.startsWith('rehber-')) return s.ayarlar.arama[id as keyof Sozluk['ayarlar']['arama']];
+  const { namaz, not, secim, yanilma } = s.rehber.sayfa;
+  if (id === 'rehber-kilinis') return { baslik: secim.sonradan, kelimeler: `${secim.nasil}, ${secim.uyan}, ${secim.kacinci}, ${secim.rukuNot}` };
+  if (id === 'rehber-yanilma') return { baslik: yanilma.baslik, kelimeler: Object.values(yanilma.soru).join() };
+  const ad = id.slice('rehber-'.length) as (typeof REHBER_NAMAZLARI)[number];
+  return { baslik: namaz[ad], kelimeler: not[ad] };
+}
 
 /** Etkin dilin anahtar kelimeleri; Türkçe dışında Türkçe başlık + kelimeler de eklenir. */
 function anahtarKelimeler(id: AramaId): readonly string[] {
@@ -59,10 +76,10 @@ function anahtarKelimeler(id: AramaId): readonly string[] {
 }
 
 function kayit(t: KayitTanimi): AyarIndeksKaydi {
-  const sabit = t.capa ? { id: t.id, sayfa: t.sayfa, capa: t.capa } : { id: t.id, sayfa: t.sayfa };
+  const sabit = { id: t.id, sayfa: t.sayfa, ...(t.capa && { capa: t.capa }), ...(t.hedef && { hedef: t.hedef }) };
   return Object.defineProperties(sabit, {
     baslik: { get: () => aramaMetni(metin(), t.id).baslik, enumerable: true },
-    grup: { get: () => metin().ayarlar.aramaGruplari[t.grup], enumerable: true },
+    grup: { get: () => (t.hedef ? metin().rehber.baslik : metin().ayarlar.aramaGruplari[t.grup]), enumerable: true },
     anahtarKelimeler: { get: () => anahtarKelimeler(t.id), enumerable: true },
   }) as AyarIndeksKaydi;
 }
@@ -79,6 +96,8 @@ const TANIMLAR: KayitTanimi[] = [
   { id: 'sayfa-seferilik', sayfa: 'SeferilikAyarlari', grup: 'namazVakitleri' },
   { id: 'sayfa-seri', sayfa: 'SeriHedefAyarlari', grup: 'namaz' },
   { id: 'sayfa-namaz-rehberi', sayfa: 'NamazRehberi', grup: 'namaz' },
+  ...REHBER_NAMAZLARI.map((namaz) => ({ id: `rehber-${namaz}`, sayfa: 'NamazRehberi', grup: 'namaz', hedef: { namaz } }) as const),
+  ...REHBER_KONULARI.map((konu) => ({ id: `rehber-${konu}`, sayfa: 'NamazRehberi', grup: 'namaz', hedef: { konu } }) as const),
   { id: 'sayfa-ramazan', sayfa: 'OrucAyarlari', grup: 'hatirlatmalar' },
   { id: 'sayfa-nafile', sayfa: 'NafileAyarlari', grup: 'hatirlatmalar' },
   { id: 'sayfa-gorunum', sayfa: 'GorünumAyarlari', grup: 'ekranCihazlar' }, // dil-haric: kimlik (rota adı)

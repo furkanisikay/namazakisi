@@ -86,6 +86,27 @@ describe('rehberin hafız kaydı', () => {
     await expect(is).resolves.toBe('bitti');
   });
 
+  it('kulaklık çıkınca "durdu" döner: hoparlörden sürmez', async () => {
+    const is = rehberKaydiCal('ruku-1');
+    await bekle();
+    const c = mockCalarlar[0];
+    c.durum({ isLoaded: true, playing: false, duration: 4, currentTime: 0 }); // daha başlamadı
+    c.durum({ isLoaded: true, playing: true, duration: 4, currentTime: 0.2 });
+    c.durum({ isLoaded: true, playing: false, duration: 4, currentTime: 1.5 });
+    await expect(is).resolves.toBe('durdu');
+    expect(c.remove).toHaveBeenCalled();
+  });
+
+  it('âyetin yalnız başı okunacaksa kayıt orada kesilir', async () => {
+    const son = ayetKaydi('47:19')?.son as number;
+    const is = rehberKaydiCal('47:19');
+    await bekle();
+    const c = mockCalarlar[0];
+    c.durum({ isLoaded: true, playing: true, duration: 20, currentTime: son - 0.05 });
+    await expect(is).resolves.toBe('bitti');
+    expect(c.remove).toHaveBeenCalled();
+  });
+
   it('bir kere iner, sonra telefondan çalar; bitince haber verir', async () => {
     await rehberKaydiHazirla(['112:1']);
     const is = rehberKaydiCal('112:1');

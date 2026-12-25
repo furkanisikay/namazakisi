@@ -6,10 +6,11 @@ import React from 'react';
 import { act, fireEvent, render } from '@testing-library/react-native';
 import { I18nManager, Linking, Share, StyleSheet } from 'react-native';
 import { GununAyetiSayfasi, ayetPaylasimMetni } from '../GununAyetiSayfasi';
-import { aktifNamazGunu, gununAyetiGorunumu, gununAyetiKaydi, isoGun } from '../../../core/icerik/gununAyeti';
+import * as gununAyeti from '../../../core/icerik/gununAyeti';
 import { ingilizceyeGec, turkceKalanlar } from '../../../__tests__/yardimci/ingilizceDenetimi';
 import { aktifDiliKur, aktifDilSifirla, sozluk } from '../../../core/dil/aktifDil';
 
+const { aktifNamazGunu, gununAyetiGorunumu, gununAyetiKaydi, isoGun } = gununAyeti;
 const mockNavigate = jest.fn();
 jest.mock('../../../core/theme', () => ({
     useRenkler: () => ({ arkaplan: '#fff', kartArkaplan: '#eee', birincil: '#4CAF50', metin: '#333', metinIkincil: '#666', sinir: '#ccc' }),
@@ -67,6 +68,21 @@ describe('GununAyetiSayfasi', () => {
             expect(stil.writingDirection).toBe('rtl');
         } finally {
             geriAl();
+        }
+    });
+
+    it('secde ayeti çıkan günde tilavet secdesinin rehberi açılır, öbür günde satır yoktur', () => {
+        const gunler = Array.from({ length: 800 }, (_, i) => new Date(2026, 0, 1 + i, 12));
+        const secdeli = gunler.find((g) => gununAyetiKaydi(isoGun(g), 'tr').ref === '32:15') as Date;
+        const casus = jest.spyOn(gununAyeti, 'aktifNamazGunu').mockReturnValue(secdeli);
+        try {
+            const e = render(<GununAyetiSayfasi />);
+            fireEvent.press(e.getByText(/^Tilavet secdesi/));
+            expect(mockNavigate).toHaveBeenCalledWith('NamazRehberi', { namaz: 'tilavet' });
+            casus.mockReturnValue(new Date(secdeli.getTime() + 86_400_000));
+            expect(render(<GununAyetiSayfasi />).queryByText(/^Tilavet secdesi/)).toBeNull();
+        } finally {
+            casus.mockRestore();
         }
     });
 

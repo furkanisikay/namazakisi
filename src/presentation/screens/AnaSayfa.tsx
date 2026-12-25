@@ -198,11 +198,11 @@ export const AnaSayfa: React.FC = () => {
       screen: 'HesapYontemiAyarlari',
     });
   }, [navigation]);
-  const rehberiAc = useCallback(() => {
+  const rehberiAc = useCallback((namaz?: 'tesbihat') => {
     // `initial: false`: Ayarlar yığını köksüz kalmaz; `anaEkrandan`: geri dönüş yine bu ekrana gelir.
     (navigation as unknown as { navigate?: (ad: string, p?: object) => void } | undefined)?.navigate?.('Ayarlar', {
       screen: 'NamazRehberi',
-      params: { anaEkrandan: true },
+      params: { anaEkrandan: true, namaz },
       initial: false,
     });
   }, [navigation]);

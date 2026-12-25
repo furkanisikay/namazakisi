@@ -15,7 +15,7 @@ export async function siradakiNamaziBul(kadin: boolean): Promise<{ id: NamazId; 
   if (!suan || !imsak) return null;
   const gun = aktifGunuHesapla(bugun, new Date(), imsak, gunEkle(bugun, -1));
   const s = siradakiNamaz({ gun, vakit: suan.vakit, kilinan: await kilinanVakitleriAl(gun), kadin });
-  const giris = s.id === 'bayram' ? undefined : vakitler(s.ertesiGun ? gunEkle(gun, 1) : gun)?.[s.vakit];
+  const giris = s.id === 'bayram' || s.id === 'teravih' ? undefined : vakitler(s.ertesiGun ? gunEkle(gun, 1) : gun)?.[s.vakit];
   const iki = (n: number) => String(n).padStart(2, '0');
   return { id: s.id, gun, saat: giris && `${iki(giris.getHours())}:${iki(giris.getMinutes())}` };
 }

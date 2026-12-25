@@ -19,10 +19,14 @@ const mockVarlik = jest.fn();
 jest.mock('../../../data/local/rehberVarliklari', () => ({ rehberVarliklariniAl: () => mockVarlik() }));
 const mockAnlat = jest.fn();
 const mockSus = jest.fn();
+const mockKulaklik = jest.fn();
 jest.mock('../../../domain/services/RehberAnlatimServisi', () => ({
   rehberAnlat: (...a: unknown[]) => mockAnlat(...a),
   rehberSus: () => mockSus(),
+  kulaklikVarMi: () => mockKulaklik(),
 }));
+const mockCami = jest.fn();
+jest.mock('../../../../modules/expo-cami-geofence/src', () => ({ durumAl: () => mockCami() }));
 
 const mockCal = jest.fn();
 const mockHazirla = jest.fn();
@@ -48,6 +52,8 @@ beforeEach(async () => {
   mockAnlat.mockResolvedValue('bitti');
   mockSus.mockResolvedValue(undefined);
   mockCal.mockResolvedValue('bitti');
+  mockKulaklik.mockResolvedValue(true);
+  mockCami.mockResolvedValue(null);
   mockSiradaki.mockResolvedValue({ id: 'ikindi', gun: '2026-12-24', saat: '15:27' });
   await Depolama.sil(ANAHTAR);
 });
@@ -98,6 +104,27 @@ describe('NamazRehberiSayfasi', () => {
     await mesaj({ tur: 'sus' });
     expect(mockKayitSus).toHaveBeenCalled();
     expect(mockSus).toHaveBeenCalled();
+  });
+
+  it('"yalnız kulaklıktan" açıkken kulaklık yoksa hiç ses vermez, sayfaya söyler; takılıysa çalar', async () => {
+    const { mesaj } = await ac();
+    mockKulaklik.mockResolvedValueOnce(false).mockRejectedValueOnce(new Error('eski sürüm'));
+    await mesaj({ tur: 'cal', no: 1, ses: '1:1', kulaklik: true });
+    await mesaj({ tur: 'soyle', no: 2, metin: 'Rükû.', yavas: false, kulaklik: true });
+    expect(mockCal).not.toHaveBeenCalled();
+    expect(mockAnlat).not.toHaveBeenCalled();
+    for (const no of [1, 2]) expect(mockCagir).toHaveBeenCalledWith(expect.stringContaining(`sozBitti(${no},'kulaklik-yok')`));
+    await mesaj({ tur: 'cal', no: 3, ses: '1:1', kulaklik: true });
+    expect(mockCagir).toHaveBeenCalledWith(expect.stringContaining("sozBitti(3,'bitti')"));
+  });
+
+  it('istenen namaz ya da konuyla açılır; açıkken başka hedef gelirse yeniden kurulur', async () => {
+    const ekran = await render(<NamazRehberiSayfasi route={{ params: { namaz: 'tesbihat' } }} />);
+    const ayar = () => ekran.getByTestId('rehber-web').props.injectedJavaScriptObject;
+    await waitFor(() => expect(ayar()).toMatchObject({ namaz: 'tesbihat', camide: false }));
+    mockCami.mockResolvedValue({ camide: { id: 'c1' } });
+    await ekran.rerender(<NamazRehberiSayfasi route={{ params: { konu: 'yanilma' } }} />);
+    await waitFor(() => expect(ayar()).toMatchObject({ konu: 'yanilma', camide: true }));
   });
 
   it('ana ekrandan açıldıysa geri dönüş ana ekrana gider, Ayarlar\'dan açıldıysa gitmez', async () => {

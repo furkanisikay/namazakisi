@@ -7,3 +7,4 @@ const kopru = () => (Platform.OS === 'ios' ? Ios : Android);
 
 export const rehberAnlat = (metin: string, yavas: boolean) => kopru().rehberAnlat(metin, yavas);
 export const rehberSus = () => kopru().rehberSus();
+export const kulaklikVarMi = () => kopru().kulaklikVarMi();

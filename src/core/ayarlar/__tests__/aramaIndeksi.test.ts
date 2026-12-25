@@ -1,4 +1,5 @@
 import { AYAR_INDEKSI } from '../aramaIndeksi';
+import { ayarAra } from '../ayarAra';
 import { CAPALAR } from '../capalar';
 import { AYARLAR_EKRANLARI } from '../../../navigation/ayarlarEkranlari';
 
@@ -33,6 +34,17 @@ describe('AYAR_INDEKSI', () => {
   });
 
   // Bilinçli dışlama: Titreşim/Ses efektleri toggle'ları indekslenmez (sayfaya götürmezler).
+  it.each([
+    ['sehiv', { namaz: 'sehiv' }],
+    ['tilavet', { namaz: 'tilavet' }],
+    ['tesbihat', { namaz: 'tesbihat' }],
+    ['imama uy', { konu: 'kilinis' }],
+    ['sonradan', { konu: 'kilinis' }],
+    ['yanıldınız', { konu: 'yanilma' }],
+  ])('"%s" araması rehberi o konuda açar', (sorgu, hedef) => {
+    expect(ayarAra(AYAR_INDEKSI, sorgu).map((k) => k.hedef)).toContainEqual(hedef);
+  });
+
   it('titreşim/ses efektleri indekslenmez', () => {
     const basliklar = AYAR_INDEKSI.map(k => k.baslik);
     expect(basliklar).not.toContain('Titreşim');
