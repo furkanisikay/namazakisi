@@ -82,7 +82,7 @@ object BildirimKarti {
         val olcu = MetinOlcusu(context)
         // Küçük satır kesilmez: önce punto iner, olmazsa ilk parçası ("İkindi") yazılır.
         val ustler = listOf(kart.ust, kart.ustDar).map { rakamlariYerellestir(it, sifir) }
-        val ustPuntolari = if (genis) listOf(15f, 13f, 12f) else listOf(12f, 10.5f, 9f)
+        val ustPuntolari = if (genis) listOf(15f, 13f, 12f, 10.5f) else listOf(12f, 10.5f, 9f)
         val (ust, ustSp) = ustler.flatMap { u -> ustPuntolari.map { u to it } }
             .firstOrNull { (u, sp) -> olcu.satir(u, sp, olcu.alanDp - if (genis) 32 else 108, kalin = true) <= 1 }
             ?: (ustler.last() to ustPuntolari.last())

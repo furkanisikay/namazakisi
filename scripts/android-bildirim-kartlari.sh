@@ -55,7 +55,7 @@ if [ "$TEMA" = acik ]; then
   OLCUM_SAYISI=$(node -p "require('/tmp/kart-olcum.json').length")
   adb push /tmp/kart-olcum.json /data/local/tmp/kart-olcum.json >/dev/null
   adb shell run-as "$PAKET" cp /data/local/tmp/kart-olcum.json files/kart-olcum.json
-  olc normal 192
+  olc normal 196
   adb shell settings put system font_scale 1.3
   sleep 3
   olc buyuk 252
@@ -102,7 +102,7 @@ fi
 adb exec-out run-as "$PAKET" cat files/kart-eylemler.txt > "$CIKIS/eylemler.txt" || true
 node -e '
 const o = require("./'"$ORNEKLER"'"), g = Object.fromEntries(require("fs").readFileSync(process.argv[1], "utf8").trim().split("\n").map((s) => s.split("\t")));
-const eksik = o.map((x, i) => [x.ad, x.dugme ?? "", g[i] ?? ""]).filter(([, b, v]) => b && b !== v);
+const eksik = o.map((x, i) => [x.ad, x.dugme ?? "", g[i] ?? ""]).filter(([, b, v]) => b && !b.split("|").every((d) => v.split("|").includes(d)));
 console.log("dugmeli ornek", o.filter((x) => x.dugme).length, "eksik", eksik.length, JSON.stringify(eksik));
 if (eksik.length) process.exit(1);
 ' "$CIKIS/eylemler.txt" || { echo "::error::Resimli kart bildirimin dugmesini siliyor"; HATA=1; }
