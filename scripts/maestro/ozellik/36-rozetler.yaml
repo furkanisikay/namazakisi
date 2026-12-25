@@ -1,0 +1,42 @@
+# tohum: ozellik
+# Seri karti, rozet listesi ve ikisinin paylasim kartlari.
+appId: com.furkanisikay.namazakisi
+---
+- runFlow: _acilis.yaml
+- tapOn: "(Seri|Streak): .*"
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: ozk/36-seri-karti
+- tapOn: "(Başarınızı paylaşın|Share your progress)"
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: ozk/36-seri-paylasim
+- launchApp:
+    stopApp: true
+- runFlow: _acilis.yaml
+- tapOn: "(İlerleme|Progress)"
+- extendedWaitUntil:
+    visible:
+      id: "gok-paneli-govde"
+    timeout: 60000
+- scrollUntilVisible:
+    element:
+      id: "rozetler-bolumu"
+    direction: DOWN
+    timeout: 40000
+    visibilityPercentage: 60
+    optional: true
+- takeScreenshot: ozk/36-rozetler-ust
+- scroll
+- scroll
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: ozk/36-rozetler-alt
+- scrollUntilVisible:
+    element: "(İlk Adım rozeti|First Step badge), .*"
+    direction: UP
+    timeout: 20000
+- tapOn: "(İlk Adım rozeti|First Step badge), .*"
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: ozk/36-rozet-dokununca
