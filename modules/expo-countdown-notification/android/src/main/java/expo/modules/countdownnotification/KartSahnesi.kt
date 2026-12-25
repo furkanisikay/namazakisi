@@ -210,7 +210,7 @@ internal object KartSahnesi {
         }
 
         private fun takvim() {
-            val en = if (genis) 150f else 88f
+            val en = if (genis) 150f else 64f
             val boy = if (genis) 16f else 11f
             val x = EN - en - 16
             val y = if (genis) h - 33f else h * .4f

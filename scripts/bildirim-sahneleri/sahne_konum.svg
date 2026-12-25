@@ -14,9 +14,9 @@
 </mask>
 </defs>
 <g mask="url(#mk)">
-<circle cx="334" cy="36" r="36" fill="#ffe9b0" opacity=".13"/>
-<circle cx="334" cy="36" r="21.6" fill="#ffe9b0" opacity=".24"/>
-<circle cx="334" cy="36" r="12" fill="#ffe9b0"/>
+<circle cx="338" cy="60" r="20.5" fill="#ffe9b0" opacity=".13"/>
+<circle cx="338" cy="60" r="16" fill="#ffe9b0" opacity=".24"/>
+<circle cx="338" cy="60" r="10" fill="#ffe9b0"/>
 <path d="M196 186 236 128l14 12 46-72 90 118z" fill="#153f55"/>
 <path d="M296 68l-16 25 9 4 7-7 8 8 11-6z" fill="#f4fbff"/>
 <path d="M0 200C120 196 190 178 262 172S338 170 360 162V200Z" fill="#0b3a4a"/>

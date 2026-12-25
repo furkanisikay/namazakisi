@@ -20,7 +20,7 @@ describe('KonumBildirimServisi.konumDegisimBildirimiGonder', () => {
         expect(Notifications.scheduleNotificationAsync).toHaveBeenCalledWith({
             content: {
                 title: 'Palandöken, Erzurum vakitlerine geçildi',
-                body: 'Namaz saatlerin bulunduğun yere göre ayarlandı.',
+                body: 'Namaz saatleri buraya göre ayarlandı.',
                 data: { tip: 'konum_degisti', kart: expect.any(Object) },
             },
             trigger: { channelId: 'konum' },

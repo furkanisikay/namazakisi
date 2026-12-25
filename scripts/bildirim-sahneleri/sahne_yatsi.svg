@@ -23,7 +23,7 @@
 <path d="M100 0H360V152H100Z" fill="#141f45"/>
 <path d="M60 152H360V200H60Z" fill="#231a2e"/>
 <path d="M100 152H360" stroke="#33406e" stroke-width="2.500"/>
-<g transform="translate(252 16) scale(.86)">
+<g transform="translate(258 43) scale(.72)">
 <rect width="74" height="94" rx="6" fill="#0a1233"/>
 <path d="M44 18a14 14 0 1 0 12 21 12 12 0 0 1-12-21z" fill="#fff3bf"/>
 <circle cx="16" cy="18" r="1.4" fill="#fff"/>

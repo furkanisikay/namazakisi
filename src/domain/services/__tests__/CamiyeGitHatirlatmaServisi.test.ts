@@ -93,7 +93,7 @@ describe('CamiyeGitHatirlatmaServisi', () => {
             channelId: BILDIRIM_SABITLERI.KANALLAR.VAKIT_BILDIRIM,
         });
         expect(p[0].content.title).toBe('Öğle · ezana 10 dk · camiye yola çık');
-        expect(p[0].content.body).toBe('Öğle namazına camide yetişmek için yola çık — ezana 10 dk.');
+        expect(p[0].content.body).toBe('Öğle namazına camide yetişmek için yola çık. Ezana 10 dk var.');
         expect(p[0].content.data).toEqual({ kart: expect.any(Object), tip: 'camiye_git', vakit: 'ogle', tarih: '2026-10-13' });
         // Kategori YOK ("Kıldım" FARZ yazmasın), ses sistem sesi.
         expect(p[0].content).not.toHaveProperty('categoryIdentifier');

@@ -66,6 +66,8 @@ object BildirimKarti {
                 if (kart.omurDk > 0 && Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) setTimeoutAfter(kart.omurDk * 60_000L)
             }
             .build()
+            // `setActions()` boş listeyi bildirime YAZMAZ: silinmezse sistem düğmeleri kartın altında yineler.
+            .apply { if (eylemler.isNotEmpty()) actions = null }
     } catch (e: Exception) {
         Log.w(TAG, "Resimli kart cizilemedi, duz bildirim", e)
         bildirim

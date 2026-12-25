@@ -78,7 +78,7 @@
   "ad": "tr-camiye",
   "dil": "tr",
   "baslik": "İkindi · ezana 15 dk · camiye yola çık",
-  "govde": "İkindi namazına camide yetişmek için yola çık — ezana 15 dk.",
+  "govde": "İkindi namazına camide yetişmek için yola çık. Ezana 15 dk var.",
   "kart": {
    "ust": "İkindi · Camiye yola çık",
    "buyuk": "Ezana 15 dk",
@@ -102,7 +102,7 @@
   "ad": "tr-sayac-vakit",
   "dil": "tr",
   "baslik": "⏱️ İkindi Namazı",
-  "govde": "İkindi namazı vakti çıkmak üzere!",
+  "govde": "İkindi vakti çıkmadan farzını kıl.",
   "sayac": {
    "id": "sayac_2026-12-25_ikindi",
    "tema": "vakit",
@@ -205,7 +205,7 @@
   "ad": "tr-konum",
   "dil": "tr",
   "baslik": "Palandöken, Erzurum vakitlerine geçildi",
-  "govde": "Namaz saatlerin bulunduğun yere göre ayarlandı.",
+  "govde": "Namaz saatleri buraya göre ayarlandı.",
   "kart": {
    "ust": "Konumunuz güncellendi",
    "buyuk": "Palandöken, Erzurum",
@@ -217,7 +217,7 @@
   "ad": "tr-sayac-iftar",
   "dil": "tr",
   "baslik": "🌙 İftar Sayacı",
-  "govde": "Ezanı duymadan orucunuzu açmayınız!",
+  "govde": "Ezanı duymadan orucunu açma.",
   "sayac": {
    "id": "iftar_sayac_x",
    "tema": "iftar",
@@ -228,7 +228,7 @@
   "ad": "tr-sayac-sahur",
   "dil": "tr",
   "baslik": "🌙 Sahur Sayacı",
-  "govde": "Yemeye içmeye devam, imsak yaklaşıyor!",
+  "govde": "Sofra hâlâ açık. Suyunu içmeyi unutma.",
   "sayac": {
    "id": "sahur_sayac_x",
    "tema": "sahur",

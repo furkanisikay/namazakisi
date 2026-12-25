@@ -33,9 +33,9 @@ export const bildirim = {
   },
   camiye: {
     hazirlanBaslik: '{ad} · ezana {dk} dk · camiye hazırlan',
-    hazirlanGovde: '{ad} namazına camide yetişmek için hazırlan, {sonra} dk sonra yola çık — ezana {dk} dk.',
+    hazirlanGovde: '{ad} namazına camide yetişmek için hazırlan, {sonra} dk sonra yola çık. Ezana {dk} dk var.',
     yolaCikBaslik: '{ad} · ezana {dk} dk · camiye yola çık',
-    yolaCikGovde: '{ad} namazına camide yetişmek için yola çık — ezana {dk} dk.',
+    yolaCikGovde: '{ad} namazına camide yetişmek için yola çık. Ezana {dk} dk var.',
   },
   takvim: {
     etkinlikTek: '“{ad}”',
