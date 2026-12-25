@@ -193,7 +193,7 @@ describe('CumaHatirlatmaServisi', () => {
 
         const ilk = planlananlar()[0];
         expect(ilk.content.title).toContain('Cuma');
-        expect(ilk.content.body).toContain('1 saat');
+        expect(ilk.content.title).toContain('1 sa kaldı');
         expect(ilk.content.data.tip).toBe('cuma_hatirlatma');
         expect(ilk.trigger.channelId).toBe('vakit_bildirim');
     });
@@ -301,7 +301,7 @@ describe('CumaHatirlatmaServisi', () => {
          * Cumaya OZGU nass (Cuma 62/9) tekrar tekrar okunmaz: ilk hatirlatmada
          * verilir, sonrakiler kisa kalir. Genel havuza da karismaz.
          */
-        it('nass yalniz ILK hatirlatmada gecer, tekrarlar kisa metin kullanir', async () => {
+        it('kalan sure basliktadir, tekrar baska bir soz soyler', async () => {
             ayarlariKur(true, 60, { herDk: 20 });
 
             await servis.hatirlatmalariGuncelle(KOORDINAT);
@@ -309,9 +309,8 @@ describe('CumaHatirlatmaServisi', () => {
             const ilkCuma = planlananlar().filter((i) =>
                 i.identifier.startsWith('cuma_hatirlatma_2026-08-07')
             );
-            expect(ilkCuma[0].content.body).toContain('Cuma, 62/9');
-            expect(ilkCuma[1].content.body).not.toContain('Cuma, 62/9');
-            expect(ilkCuma[1].content.body).toContain('40 dakika');
+            expect(ilkCuma[1].content.title).toContain('40 dk');
+            expect(ilkCuma[1].content.body).not.toBe(ilkCuma[0].content.body);
         });
 
         /**

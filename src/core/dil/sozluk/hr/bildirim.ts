@@ -3,7 +3,7 @@ import type { Sozluk } from '../tr';
 
 /** Bildirim başlıkları kısa (bileklik ~16 karakter); ibadete çağrı "vi" + kısa çoğul emir. */
 export const bildirim: Sozluk['bildirim'] = {
-  eylem: { kildim: '✅ Klanjano', kazayaEkle: 'Dodaj u kada-namaze', inceleyin: 'Pregledajte' },
+  eylem: { kildim: 'Klanjano', kazayaEkle: 'Dodaj u kada-namaze', inceleyin: 'Pregledajte' },
   kanal: {
     genel: 'Opće obavijesti',
     muhafiz: 'Čuvar namaza',
@@ -62,6 +62,8 @@ export const bildirim: Sozluk['bildirim'] = {
   },
   gunSonu: {
     baslik: 'Današnji dan nije potpun · niz',
-    govde: 'Ako prije kraja dana označite namaze koje ste klanjali, vaš se niz nastavlja.',
+    tekBaslik: '{gun} · nije označeno: {vakit}',
+    govde: 'Ako ste klanjali, označite. Krajnji rok: nastup podne-namaza.',
   },
+  geceSorusu: { baslik: 'Jeste li klanjali jaciju?' },
 };

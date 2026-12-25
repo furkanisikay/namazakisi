@@ -47,6 +47,12 @@ export const anaEkran: Sozluk['anaEkran'] = {
     tamGunEki: cogul({ one: 'сите пет намази · +{n} поен', other: 'сите пет намази · +{n} поени' }),
     nafileErisim: '{ad}, нафила, {durum}. Допрете за детали.',
   },
+  dunEksik: {
+    soru: 'Ако клањавте, означете. Краен рок: почетокот на пладне-намазот, {saat}.',
+    kilmadim: 'Не клањав',
+    gunTamam: '{gun}: сите пет намази',
+    gec: '{vakit}: означено. Рокот помина, па не се брои во низата.',
+  },
   durumAlani: {
     gizle: 'Скријте ги другите предупредувања',
     dahaFazlaErisim: cogul({ one: 'Уште {n} предупредување: {liste}', other: 'Уште {n} предупредувања: {liste}' }),

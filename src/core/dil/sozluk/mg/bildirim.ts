@@ -2,7 +2,7 @@ import { cogul } from '../../tipler';
 import type { Sozluk } from '../tr';
 
 export const bildirim: Sozluk['bildirim'] = {
-  eylem: { kildim: '✅ Nivavaka aho', kazayaEkle: 'Ampidiro ho fanefana', inceleyin: 'Jereo' },
+  eylem: { kildim: 'Nivavaka aho', kazayaEkle: 'Ampidiro ho fanefana', inceleyin: 'Jereo' },
   kanal: {
     genel: 'Fampandrenesana ankapobeny',
     muhafiz: 'Mpiambina ny soalat',
@@ -57,6 +57,8 @@ export const bildirim: Sozluk['bildirim'] = {
   },
   gunSonu: {
     baslik: 'Tsy feno ny androany · tohy',
-    govde: "Raha marihinao alohan'ny hifaranan'ny andro ny soalat vitanao, dia mitohy ny tohinao.",
+    tekBaslik: '{gun} · {vakit} tsy voamarika',
+    govde: "Raha efa nataonao, mariho. Fe-potoana farany: fidiran'ny Zohr.",
   },
+  geceSorusu: { baslik: 'Efa nanao ny Isha ve ianao?' },
 };

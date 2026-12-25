@@ -47,6 +47,12 @@ export const anaEkran: Sozluk['anaEkran'] = {
     tamGunEki: cogul({ other: 'lima waktu lengkap · +{n} poin' }),
     nafileErisim: '{ad}, salat sunah, {durum}. Ketuk untuk detail.',
   },
+  dunEksik: {
+    soru: 'Jika sudah salat, tandai. Batas waktu: masuknya Dzuhur, {saat}.',
+    kilmadim: 'Belum salat',
+    gunTamam: '{gun}: lima waktu lengkap',
+    gec: '{vakit} ditandai. Batas waktunya sudah lewat, jadi tidak dihitung dalam runtunan.',
+  },
   durumAlani: {
     gizle: 'Sembunyikan peringatan lain',
     dahaFazlaErisim: cogul({ other: '{n} peringatan lagi: {liste}' }),

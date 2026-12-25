@@ -2,7 +2,7 @@ import { cogul } from '../../tipler';
 import type { Sozluk } from '../tr';
 
 export const bildirim: Sozluk['bildirim'] = {
-  eylem: { kildim: '✅ নামাজ পড়েছি', kazayaEkle: 'কাযায় যোগ করুন', inceleyin: 'দেখুন' },
+  eylem: { kildim: 'নামাজ পড়েছি', kazayaEkle: 'কাযায় যোগ করুন', inceleyin: 'দেখুন' },
   kanal: {
     genel: 'সাধারণ নোটিফিকেশন',
     muhafiz: 'নামাজ প্রহরী',
@@ -57,6 +57,8 @@ export const bildirim: Sozluk['bildirim'] = {
   },
   gunSonu: {
     baslik: 'আজ পূর্ণ হয়নি · ধারাবাহিকতা',
-    govde: 'দিন শেষ হওয়ার আগে পড়া নামাজগুলো চিহ্নিত করলে আপনার ধারাবাহিকতা চলবে।',
+    tekBaslik: '{gun} · {vakit} চিহ্নিত হয়নি',
+    govde: 'পড়ে থাকলে চিহ্নিত করুন। শেষ সময়: যোহরের শুরু।',
   },
+  geceSorusu: { baslik: 'ইশা পড়েছেন?' },
 };

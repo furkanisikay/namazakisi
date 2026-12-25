@@ -24,6 +24,8 @@ export interface Namaz {
   tamamlandi: boolean;
   /** Cemaatle kılındı (yalnız kılınmışken; yoksa tek başına). */
   cemaatle?: boolean;
+  /** Gün kapandıktan sonra işaretlendi (`core/seri/gunKapanisi`): kayıtta durur, seriye sayılmaz. */
+  gec?: boolean;
   tarih: string; // ISO format: yyyy-MM-dd
 }
 

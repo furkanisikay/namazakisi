@@ -2,7 +2,7 @@ import { cogul } from '../../tipler';
 import type { Sozluk } from '../tr';
 
 export const bildirim: Sozluk['bildirim'] = {
-  eylem: { kildim: '✅ Nasali', kazayaEkle: 'Kongera mu kwishyura', inceleyin: 'Gusuzuma' },
+  eylem: { kildim: 'Nasali', kazayaEkle: 'Kongera mu kwishyura', inceleyin: 'Gusuzuma' },
   kanal: {
     genel: 'Amamenyesha rusange',
     muhafiz: 'Umurinzi w’iswala',
@@ -57,6 +57,8 @@ export const bildirim: Sozluk['bildirim'] = {
   },
   gunSonu: {
     baslik: 'Uyu munsi ntiwuzuye · uruhererekane',
-    govde: 'Nimwemeza iswala mwasali mbere y’uko umunsi urangira, uruhererekane rwanyu rurakomeza.',
+    tekBaslik: '{gun} · ntibyemejwe: {vakit}',
+    govde: 'Niba mwarayisali, muyemeze. Igihe ntarengwa: Adhuhuri itangiye.',
   },
+  geceSorusu: { baslik: 'Mwasali Isha?' },
 };

@@ -47,6 +47,12 @@ export const anaEkran: Sozluk['anaEkran'] = {
     tamGunEki: cogul({ other: 'ߛߊߟߌ ߘߎ߬ߙߎ߫ ߓߍ߯ · ߖߊ߬ߕߋ߬ +{n}' }),
     nafileErisim: '{ad}߸ ߘߌߦߊߘߌߦߊ߸ {durum}. ߊߟߎ߫ ߦߋ߫ ߊ߬ ߘߌߜߌ ߞߊ߬ ߞߎ߲߬ߠߊ߬ߝߏߣߌ߲ ߟߎ߬ ߛߐ߬ߘߐ߲߬.',
   },
+  dunEksik: {
+    soru: 'ߣߌ߫ ߊߟߎ߫ ߦߋ߫ ߊ߬ ߞߍ߫߸ ߊߟߎ߫ ߦߋ߫ ߊ߬ ߛߓߍ߫. ߥߊ߯ߕߌ߫ ߟߊߓߊ߲: ߖ߭ߎߤߎߙߌ ߘߊߡߌߣߊ߬، {saat}.',
+    kilmadim: 'ߒ ߡߊ߬ ߊ߬ ߞߍ߫',
+    gunTamam: '{gun}: ߛߊߟߌ ߘߎ߬ߙߎ߫ ߓߍ߯',
+    gec: '{vakit} ߛߓߍߣߍ߲߫. ߥߊ߯ߕߌ ߕߊ߬ߡߌ߲߬ߣߍ߲߫، ߊ߬ ߡߊ߬ ߖߊ߬ߕߋ߬ ߕߎߜߎ߲ߠߌ ߘߐ߫.',
+  },
   durumAlani: {
     gizle: 'ߟߊߛߐߡߌ ߕߐ߮ ߟߎ߬ ߘߏߜߏ',
     dahaFazlaErisim: cogul({ other: 'ߟߊߛߐߡߌ {n} ߥߍߙߍ: {liste}' }),

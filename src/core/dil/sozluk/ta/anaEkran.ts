@@ -47,6 +47,12 @@ export const anaEkran: Sozluk['anaEkran'] = {
     tamGunEki: cogul({ one: 'ஐந்து நேரமும் நிறைவு · +{n} புள்ளி', other: 'ஐந்து நேரமும் நிறைவு · +{n} புள்ளிகள்' }),
     nafileErisim: '{ad}, சுன்னத், {durum}. விவரங்களுக்குத் தட்டவும்.',
   },
+  dunEksik: {
+    soru: 'தொழுதிருந்தால் குறிக்கவும். கடைசி நேரம்: லுஹர் தொடங்கும் வரை, {saat}.',
+    kilmadim: 'தொழவில்லை',
+    gunTamam: '{gun}: ஐந்து நேரமும் நிறைவு',
+    gec: '{vakit} குறிக்கப்பட்டது. நேரம் கடந்துவிட்டதால் தொடரில் கணக்கிடப்படவில்லை.',
+  },
   durumAlani: {
     gizle: 'பிற எச்சரிக்கைகளை மறைக்க',
     dahaFazlaErisim: cogul({ one: 'மேலும் {n} எச்சரிக்கை: {liste}', other: 'மேலும் {n} எச்சரிக்கைகள்: {liste}' }),

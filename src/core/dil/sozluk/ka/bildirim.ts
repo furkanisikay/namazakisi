@@ -2,7 +2,7 @@ import { cogul } from '../../tipler';
 import type { Sozluk } from '../tr';
 
 export const bildirim: Sozluk['bildirim'] = {
-  eylem: { kildim: '✅ ვილოცე', kazayaEkle: 'ყადაში დამატება', inceleyin: 'გადახედვა' },
+  eylem: { kildim: 'ვილოცე', kazayaEkle: 'ყადაში დამატება', inceleyin: 'გადახედვა' },
   kanal: {
     genel: 'ზოგადი შეტყობინებები',
     muhafiz: 'ლოცვის მცველი',
@@ -57,6 +57,8 @@ export const bildirim: Sozluk['bildirim'] = {
   },
   gunSonu: {
     baslik: 'დღე არ არის სრული · სერია',
-    govde: 'თუ დღის დასრულებამდე მონიშნავთ შესრულებულ ლოცვებს, სერია გაგრძელდება.',
+    tekBaslik: '{gun} · არ არის მონიშნული: {vakit}',
+    govde: 'თუ შეასრულეთ, მონიშნეთ. ბოლო ვადა: ზუჰრის დადგომა.',
   },
+  geceSorusu: { baslik: 'შეასრულეთ იშა?' },
 };

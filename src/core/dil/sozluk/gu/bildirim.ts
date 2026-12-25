@@ -2,7 +2,7 @@ import { cogul } from '../../tipler';
 import type { Sozluk } from '../tr';
 
 export const bildirim: Sozluk['bildirim'] = {
-  eylem: { kildim: '✅ પઢી લીધી', kazayaEkle: 'કઝામાં ઉમેરો', inceleyin: 'જુઓ' },
+  eylem: { kildim: 'પઢી લીધી', kazayaEkle: 'કઝામાં ઉમેરો', inceleyin: 'જુઓ' },
   kanal: {
     genel: 'સામાન્ય નોટિફિકેશન',
     muhafiz: 'નમાઝ મુહાફિઝ',
@@ -57,6 +57,8 @@ export const bildirim: Sozluk['bildirim'] = {
   },
   gunSonu: {
     baslik: 'આજનો દિવસ અધૂરો છે · સિલસિલો',
-    govde: 'દિવસ પૂરો થાય તે પહેલાં પઢેલી નમાઝો નોંધશો, તો તમારો સિલસિલો ચાલુ રહેશે.',
+    tekBaslik: '{gun} · {vakit} નોંધાઈ નથી',
+    govde: 'જો પઢી હોય, તો નોંધો. છેલ્લો સમય: ઝોહરની શરૂઆત.',
   },
+  geceSorusu: { baslik: 'ઈશા પઢી?' },
 };

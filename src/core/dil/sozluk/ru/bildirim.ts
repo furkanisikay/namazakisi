@@ -6,7 +6,7 @@ import type { Sozluk } from '../tr';
  * fiil uyumu gerektirmesin diye tire/iki nokta kalıbıyla yerleşir.
  */
 export const bildirim: Sozluk['bildirim'] = {
-  eylem: { kildim: '✅ Намаз совершён', kazayaEkle: 'Добавить в каза', inceleyin: 'Посмотреть' },
+  eylem: { kildim: 'Намаз совершён', kazayaEkle: 'Добавить в каза', inceleyin: 'Посмотреть' },
   kanal: {
     genel: 'Общие уведомления',
     muhafiz: 'Страж намаза',
@@ -66,6 +66,8 @@ export const bildirim: Sozluk['bildirim'] = {
   },
   gunSonu: {
     baslik: 'День не завершён · серия',
-    govde: 'Если отметить совершённые намазы до конца дня, серия продолжится.',
+    tekBaslik: '{gun} · не отмечено: {vakit}',
+    govde: 'Если вы совершили намаз, отметьте его. Крайний срок: наступление Зухра.',
   },
+  geceSorusu: { baslik: 'Вы совершили Иша?' },
 };

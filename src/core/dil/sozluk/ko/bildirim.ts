@@ -2,7 +2,7 @@ import { cogul } from '../../tipler';
 import type { Sozluk } from '../tr';
 
 export const bildirim: Sozluk['bildirim'] = {
-  eylem: { kildim: '✅ 예배 드렸어요', kazayaEkle: '보충 예배에 추가', inceleyin: '확인하기' },
+  eylem: { kildim: '예배 드렸어요', kazayaEkle: '보충 예배에 추가', inceleyin: '확인하기' },
   kanal: {
     genel: '일반 알림',
     muhafiz: '예배 지킴이',
@@ -57,6 +57,8 @@ export const bildirim: Sozluk['bildirim'] = {
   },
   gunSonu: {
     baslik: '오늘 예배를 다 표시하지 않았습니다 · 연속 기록',
-    govde: '하루가 끝나기 전에 드린 예배를 표시하면 연속 기록이 이어집니다.',
+    tekBaslik: '{gun} · {vakit} 미표시',
+    govde: '예배를 드렸다면 표시하세요. 기한은 정오 예배 시작까지입니다.',
   },
+  geceSorusu: { baslik: '밤 예배를 드리셨나요?' },
 };

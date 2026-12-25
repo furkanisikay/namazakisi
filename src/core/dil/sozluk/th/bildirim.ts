@@ -2,7 +2,7 @@ import { cogul } from '../../tipler';
 import type { Sozluk } from '../tr';
 
 export const bildirim: Sozluk['bildirim'] = {
-  eylem: { kildim: '✅ ละหมาดแล้ว', kazayaEkle: 'เพิ่มในละหมาดชดใช้', inceleyin: 'ตรวจดู' },
+  eylem: { kildim: 'ละหมาดแล้ว', kazayaEkle: 'เพิ่มในละหมาดชดใช้', inceleyin: 'ตรวจดู' },
   kanal: {
     genel: 'การแจ้งเตือนทั่วไป',
     muhafiz: 'ผู้พิทักษ์ละหมาด',
@@ -57,6 +57,8 @@ export const bildirim: Sozluk['bildirim'] = {
   },
   gunSonu: {
     baslik: 'วันนี้ยังไม่ครบ · ความต่อเนื่อง',
-    govde: 'หากทำเครื่องหมายละหมาดที่คุณทำแล้วก่อนสิ้นวัน ความต่อเนื่องของคุณจะดำเนินต่อไป',
+    tekBaslik: '{gun} · {vakit} ยังไม่ได้ทำเครื่องหมาย',
+    govde: 'หากละหมาดแล้ว ให้ทำเครื่องหมาย ทำได้จนถึงเวลาเข้าดุฮ์ริ',
   },
+  geceSorusu: { baslik: 'ละหมาดอีซาแล้วหรือยัง' },
 };

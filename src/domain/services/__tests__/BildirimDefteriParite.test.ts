@@ -843,6 +843,26 @@ describe('cuma, vakit bildirimi, gün sonu: defter = servisin kurduğu', () => {
         expect(onekliSay('gun_sonu_hatirlatici_')).toBe(say(g, 'gunSonu'));
     });
 
+    it.each(['ios', 'android'] as const)('gece yatsı sorusu: gün sonu kapalıyken de defter = servis (%s)', async (platform) => {
+        jest.replaceProperty(Platform, 'OS', platform);
+        const ayar = {
+            gunSonuBildirimAktif: false,
+            geceSorusuAktif: true,
+            gunSonuBildirimModu: 'otomatik' as const,
+            bildirimImsakOncesiDk: 30,
+            bildirimSaati: 4,
+            bildirimDakikasi: 0,
+        };
+        disk.set(DEPOLAMA_ANAHTARLARI.KONUM_AYARLARI, JSON.stringify({ koordinatlar: ISTANBUL }));
+        const matris = matrisKur();
+        const geceSessizligi = { aktif: true, baslangicSaat: 23, baslangicDakika: 0 };
+        disk.set(DEPOLAMA_ANAHTARLARI.MUHAFIZ_AYARLARI, JSON.stringify({ aktif: true, matris, geceSessizligi }));
+        await gunSonuHatirlatmalariniGuncelle(ISTANBUL, ayar, new Date(SABAH));
+        const g = temelGirdi(platform, { gunSonu: ayar, muhafiz: { aktif: true, matris, geceSessizligi } });
+        expect(onekliSay('gun_sonu_hatirlatici_gece_')).toBe(1);
+        expect(say(g, 'gunSonu')).toBe(1);
+    });
+
     it.each(['ios', 'android'] as const)('gün sonu: BUGÜN TAMSA ikisi de bugünü atlar (%s)', async (platform) => {
         jest.replaceProperty(Platform, 'OS', platform);
         // Namaz kaydı (servis + defter AYNI okuyucudan; seri motoruyla aynı kaynak).

@@ -6,7 +6,7 @@ import type { Sozluk } from '../tr';
  * işaretleme/muhasebe aynı saygılı kip. Başlıkta vakit adı + süre önde. "Etkinlik" = कार्यक्रम.
  */
 export const bildirim: Sozluk['bildirim'] = {
-  eylem: { kildim: '✅ नमाज पढें', kazayaEkle: 'कजामा थप्नुहोस्', inceleyin: 'हेर्नुहोस्' },
+  eylem: { kildim: 'नमाज पढें', kazayaEkle: 'कजामा थप्नुहोस्', inceleyin: 'हेर्नुहोस्' },
   kanal: {
     genel: 'सामान्य सूचना',
     muhafiz: 'नमाज रक्षक',
@@ -61,6 +61,8 @@ export const bildirim: Sozluk['bildirim'] = {
   },
   gunSonu: {
     baslik: 'आज पूरा भएन · निरन्तरता',
-    govde: 'दिन सकिनुअघि पढिएका नमाजमा चिन्ह लगाउनुभयो भने तपाईंको निरन्तरता जारी रहन्छ।',
+    tekBaslik: '{gun} · {vakit}मा चिन्ह छैन',
+    govde: 'नमाज पढिसक्नुभएको छ भने चिन्ह लगाउनुहोस्। अन्तिम समय: जुहर सुरु हुँदासम्म।',
   },
+  geceSorusu: { baslik: 'इशा पढ्नुभयो?' },
 };

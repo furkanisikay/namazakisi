@@ -1,0 +1,20 @@
+# tohum: duneksik
+# hazirlik: sabah
+# "Kılmadım": kaza kendiliginden eklenmez, once sorulur. Ardindan Hatirlatmalar'daki gece sorusu satiri.
+appId: com.furkanisikay.namazakisi
+---
+- runFlow: _acilis.yaml
+- extendedWaitUntil:
+    visible:
+      id: "dun-eksik-kilmadim"
+    timeout: 60000
+- tapOn:
+    id: "dun-eksik-kilmadim"
+- extendedWaitUntil:
+    visible:
+      id: "dun-eksik-kazaya-ekle"
+    timeout: 15000
+- takeScreenshot: ozk/31-dun-kilmadim-kaza
+- tapOn:
+    id: "dun-eksik-kazaya-ekle"
+- takeScreenshot: ozk/31-dun-kilmadim-eklendi

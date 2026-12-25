@@ -2,7 +2,7 @@ import { cogul } from '../../tipler';
 import type { Sozluk } from '../tr';
 
 export const bildirim: Sozluk['bildirim'] = {
-  eylem: { kildim: '✅ Sudah solat', kazayaEkle: 'Tambah ke qada', inceleyin: 'Semak' },
+  eylem: { kildim: 'Sudah solat', kazayaEkle: 'Tambah ke qada', inceleyin: 'Semak' },
   kanal: {
     genel: 'Pemberitahuan umum',
     muhafiz: 'Penjaga Solat',
@@ -57,6 +57,8 @@ export const bildirim: Sozluk['bildirim'] = {
   },
   gunSonu: {
     baslik: 'Hari ini belum lengkap · rentetan',
-    govde: 'Jika anda menandakan solat yang telah ditunaikan sebelum hari tamat, rentetan anda berterusan.',
+    tekBaslik: '{gun} · {vakit} belum ditandakan',
+    govde: 'Jika sudah ditunaikan, tandakannya. Had masa: masuknya Zohor.',
   },
+  geceSorusu: { baslik: 'Sudah solat Isyak?' },
 };

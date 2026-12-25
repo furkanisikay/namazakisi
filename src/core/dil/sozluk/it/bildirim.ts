@@ -3,7 +3,7 @@ import type { Sozluk } from '../tr';
 
 /** Çağrı metinleri Lei + kısa emir ("Si prepari", "Compia"); başlıkta vakit adı + süre ilk 16 karakterde. */
 export const bildirim: Sozluk['bildirim'] = {
-  eylem: { kildim: '✅ Ho pregato', kazayaEkle: 'Aggiungere ai recuperi', inceleyin: 'Rivedere' },
+  eylem: { kildim: 'Ho pregato', kazayaEkle: 'Aggiungere ai recuperi', inceleyin: 'Rivedere' },
   kanal: {
     genel: 'Notifiche generali',
     muhafiz: 'Custode della preghiera',
@@ -58,6 +58,8 @@ export const bildirim: Sozluk['bildirim'] = {
   },
   gunSonu: {
     baslik: 'Giornata non completa · serie',
-    govde: 'Se segna le preghiere compiute prima che finisca il giorno, la sua serie continua.',
+    tekBaslik: '{gun} · da segnare: {vakit}',
+    govde: 'Se l’ha compiuta, la segni. Termine: l’inizio di Zuhr.',
   },
+  geceSorusu: { baslik: 'Ha compiuto Isha?' },
 };

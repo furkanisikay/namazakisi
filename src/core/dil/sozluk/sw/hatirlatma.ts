@@ -376,6 +376,7 @@ export const hatirlatma: Sozluk['hatirlatma'] = {
     dakika: 'Dakika',
     yatsiOnce: 'Haiwezi kuwa mapema kuliko Isha{saat}.',
     imsakSonra: 'Haiwezi kuwa baadaye kuliko Alfajiri{saat}.',
+    geceSorusuOzet: 'Huuliza mara moja, bila sauti, baada ya kikumbusho cha mwisho cha Isha',
   },
   vakitSayaci: {
     yokMetin: 'Muda uliobaki wa Swala haupatikani kwenye simu hii',

@@ -3,7 +3,7 @@ import type { Sozluk } from '../tr';
 
 /** Bildirim düğmesi kısa ve kişisiz: "✅ Odprawiono" (cinsiyetli "Modliłem/Modliłam się" yazılmaz). */
 export const bildirim: Sozluk['bildirim'] = {
-  eylem: { kildim: '✅ Odprawiono', kazayaEkle: 'Do zaległych', inceleyin: 'Przejrzyj' },
+  eylem: { kildim: 'Odprawiono', kazayaEkle: 'Do zaległych', inceleyin: 'Przejrzyj' },
   kanal: {
     genel: 'Powiadomienia ogólne',
     muhafiz: 'Strażnik modlitwy',
@@ -63,6 +63,8 @@ export const bildirim: Sozluk['bildirim'] = {
   },
   gunSonu: {
     baslik: 'Dzień niepełny · seria',
-    govde: 'Jeśli przed końcem dnia oznaczysz odprawione modlitwy, seria będzie trwać.',
+    tekBaslik: '{gun} · nieoznaczone: {vakit}',
+    govde: 'Jeśli modlitwa jest odprawiona, oznacz ją. Termin: początek Zuhr.',
   },
+  geceSorusu: { baslik: 'Czy modlitwa Isza jest odprawiona?' },
 };

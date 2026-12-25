@@ -2,7 +2,7 @@ import { cogul } from '../../tipler';
 import type { Sozluk } from '../tr';
 
 export const bildirim: Sozluk['bildirim'] = {
-  eylem: { kildim: '✅ ನಮಾಝ್ ಮಾಡಿದೆ', kazayaEkle: 'ಖಝಾಗೆ ಸೇರಿಸಿ', inceleyin: 'ಪರಿಶೀಲಿಸಿ' },
+  eylem: { kildim: 'ನಮಾಝ್ ಮಾಡಿದೆ', kazayaEkle: 'ಖಝಾಗೆ ಸೇರಿಸಿ', inceleyin: 'ಪರಿಶೀಲಿಸಿ' },
   kanal: {
     genel: 'ಸಾಮಾನ್ಯ ಅಧಿಸೂಚನೆಗಳು',
     muhafiz: 'ನಮಾಝ್ ರಕ್ಷಕ',
@@ -57,6 +57,8 @@ export const bildirim: Sozluk['bildirim'] = {
   },
   gunSonu: {
     baslik: 'ಇಂದಿನ ದಿನ ಪೂರ್ಣವಾಗಿಲ್ಲ · ಸರಣಿ',
-    govde: 'ದಿನ ಮುಗಿಯುವ ಮೊದಲು ನೀವು ನಿರ್ವಹಿಸಿದ ನಮಾಝ್‌ಗಳನ್ನು ಗುರುತಿಸಿದರೆ ನಿಮ್ಮ ಸರಣಿ ಮುಂದುವರಿಯುತ್ತದೆ.',
+    tekBaslik: '{gun} · {vakit} ಗುರುತಿಸಿಲ್ಲ',
+    govde: 'ನಿರ್ವಹಿಸಿದ್ದರೆ ಗುರುತಿಸಿರಿ. ಕೊನೆಯ ಸಮಯ: ಝುಹರ್ ಪ್ರಾರಂಭ.',
   },
+  geceSorusu: { baslik: 'ಇಶಾ ನಿರ್ವಹಿಸಿದ್ದೀರಾ?' },
 };

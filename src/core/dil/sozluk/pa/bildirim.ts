@@ -2,7 +2,7 @@ import { cogul } from '../../tipler';
 import type { Sozluk } from '../tr';
 
 export const bildirim: Sozluk['bildirim'] = {
-  eylem: { kildim: '✅ نماز پڑھ لئی', kazayaEkle: 'قضا وچ پاؤ', inceleyin: 'جائزہ لوو' },
+  eylem: { kildim: 'نماز پڑھ لئی', kazayaEkle: 'قضا وچ پاؤ', inceleyin: 'جائزہ لوو' },
   kanal: {
     genel: 'عام اطلاعاں',
     muhafiz: 'نماز محافظ',
@@ -57,6 +57,8 @@ export const bildirim: Sozluk['bildirim'] = {
   },
   gunSonu: {
     baslik: 'اج دا دن پورا نہیں ہویا · تسلسل',
-    govde: 'دن مکن توں پہلاں پڑھیاں ہوئیاں نمازاں تے نشان لاؤ تاں تہاڈا تسلسل جاری رہوے گا۔',
+    tekBaslik: '{gun} · {vakit} تے نشان نہیں',
+    govde: 'جے تسیں نماز پڑھ لئی اے تاں نشان لاؤ۔ آخری وقت: ظہر شروع ہون تائیں۔',
   },
+  geceSorusu: { baslik: 'تسیں عشاء پڑھ لئی اے؟' },
 };

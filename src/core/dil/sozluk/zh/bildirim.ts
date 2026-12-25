@@ -2,7 +2,7 @@ import { cogul } from '../../tipler';
 import type { Sozluk } from '../tr';
 
 export const bildirim: Sozluk['bildirim'] = {
-  eylem: { kildim: '✅ 我礼了', kazayaEkle: '加入还补', inceleyin: '查看' },
+  eylem: { kildim: '我礼了', kazayaEkle: '加入还补', inceleyin: '查看' },
   kanal: {
     genel: '一般通知',
     muhafiz: '礼拜守护',
@@ -56,6 +56,8 @@ export const bildirim: Sozluk['bildirim'] = {
   },
   gunSonu: {
     baslik: '今天尚未完成 · 连续记录',
-    govde: '在这一天结束前标记您已礼的拜，连续记录就会延续。',
+    tekBaslik: '{gun} · {vakit}未标记',
+    govde: '如已礼拜，进行标记。截止时间：晌礼入时。',
   },
+  geceSorusu: { baslik: '您礼过宵礼了吗？' },
 };

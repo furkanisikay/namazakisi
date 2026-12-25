@@ -1,13 +1,15 @@
 /**
  * Resimli bildirim kartının içeriği — SAF, tek kaynak (Android; `BildirimKarti.kt` çizer).
  *
- * Kart yeni metin YAZMAZ: üretilmiş başlık ve gövdeyi okunur satırlara böler. Başlıklar her
+ * Kart yeni metin YAZMAZ: üretilmiş başlık ve gövdeyi okunur satırlara böler (gövde söz havuzundan
+ * geldiyse sözün başlığı büyük satırdır). Başlıklar her
  * dilde "·" ile aynı sayıda parçaya ayrılır (nöbetçi: `bildirimKarti.test.ts`), yalnız Japonca
  * "・" kullanır. Bildirimin standart başlığı ve gövdesi DEĞİŞMEZ: bileklik, saat ve Samsung
  * Rutinler onu okur; kart yalnız ekranda çizilir.
  */
 import { aktifDil, bicim, metin } from '../dil/aktifDil';
 import { dakikaKisa, dakikaUzun } from '../dil/sure';
+import { davetSozu, sozuAyir, type DavetSozu } from '../icerik/davetSozu';
 import { NAFILE_ADLARI, type NafileTuru } from '../nafile/nafileTipleri';
 import type { VakitAdi } from '../types';
 import { VAKIT_ADLARI } from '../utils/muhafizMetinYardimcisi';
@@ -95,6 +97,7 @@ function gecenPay(u: KartUyarisi): { ilerleme?: number } {
 export function uyariKarti(u: KartUyarisi): BildirimKarti {
   const [p0 = kartSatiri(u.baslik), p1, p2] = baslikParcalari(u.baslik);
   const gok = GOK[u.vakit];
+  const soz = sozuAyir(u.mesaj);
   const iki = (a?: string, b?: string) => [a, b].filter(Boolean).join(' · ');
 
   switch (u.ozel?.veri.tip) {
@@ -103,6 +106,7 @@ export function uyariKarti(u: KartUyarisi): BildirimKarti {
       const ad = kartSatiri(VAKIT_ADLARI[u.vakit]);
       // Gece sessizliği çapası iki parçalıdır: vakit çıkmıyor, "kaldı" denmez.
       if (p2 === undefined && u.yon === 'cikisaDogru' && !/\d/.test(p1 ?? '')) return { ust: ad, buyuk: p1 ?? p0, gok };
+      if (u.yon === 'girisindenItibaren' && soz) return { ust: iki(ad, p1), buyuk: soz.baslik, cumle: soz.cumle, gok, ...gecenPay(u) };
       if (u.yon === 'girisindenItibaren') return { ust: iki(ad, p2), buyuk: p1 ?? p0, gok, ...gecenPay(u) };
       return { ust: ad, buyuk: kalanSatiri(u.uyari.olcuDk), gok, ...gecenPay(u) };
     }
@@ -133,7 +137,9 @@ export function uyariKarti(u: KartUyarisi): BildirimKarti {
       const tur = u.ozel.veri.tur as NafileTuru;
       return {
         ust: kartSatiri(NAFILE_ADLARI[tur] ?? u.baslik),
-        buyuk: kalanDk > 0 ? kalanSatiri(kalanDk) : kartSatiri(u.baslik),
+        ...(soz
+          ? { buyuk: soz.baslik, cumle: soz.cumle }
+          : { buyuk: kalanDk > 0 ? kalanSatiri(kalanDk) : kartSatiri(u.baslik) }),
        
         gok: NAFILE_GOGU[tur] ?? 'yesil',
       };
@@ -147,12 +153,13 @@ export function uyariKarti(u: KartUyarisi): BildirimKarti {
 }
 
 /** "Vakit girdi" bildirimi: durum sözcüğü giriş yönü başlığından gelir ("vakit girdi"). */
-export function vakitGirdiKarti(vakit: VakitAdi): BildirimKarti {
+export function vakitGirdiKarti(vakit: VakitAdi, giris?: Date, soz?: DavetSozu | null): BildirimKarti {
   const durum = baslikParcalari(metin().muhafiz.baslik.giris1)[2];
   return {
     // Sabahın girişi "İmsak"tır (bildirimin başlığıyla aynı ad).
-    ust: kartSatiri(vakit === 'imsak' ? metin().vakit.imsakVakti : VAKIT_ADLARI[vakit]),
-    buyuk: durum,
+    ust: `${kartSatiri(vakit === 'imsak' ? metin().vakit.imsakVakti : VAKIT_ADLARI[vakit])}${giris ? ` ${saatYaz(giris.getTime())}` : ''}`,
+    buyuk: soz?.baslik ?? durum,
+    ...(soz && { cumle: soz.cumle }),
     gok: GOK[vakit],
   };
 }
@@ -164,12 +171,14 @@ const saatYaz = (ms: number): string => {
 
 export function iftarGirdiKarti(aksamMs: number): BildirimKarti {
   const s = metin().sayac.iftar;
-  return { ust: `${VAKIT_ADLARI.aksam} ${saatYaz(aksamMs)}`, buyuk: s.girdiGovde, cumle: s.govde, gok: 'aksam', sekil: 'iftar', omurDk: 10 };
+  const soz = davetSozu('iftar', new Date(aksamMs));
+  return { ust: `${VAKIT_ADLARI.aksam} ${saatYaz(aksamMs)}`, buyuk: soz?.baslik ?? s.girdiGovde, cumle: soz?.cumle ?? s.govde, gok: 'aksam', sekil: 'iftar', omurDk: 10 };
 }
 
 export function sahurBittiKarti(imsakMs: number): BildirimKarti {
   const s = metin().sayac.sahur;
-  return { ust: `${metin().vakit.imsakVakti} ${saatYaz(imsakMs)}`, buyuk: kartSatiri(s.girdiBaslik), cumle: s.girdiGovde, gok: 'imsak', omurDk: 10 };
+  const soz = davetSozu('orucBasladi', new Date(imsakMs));
+  return { ust: `${metin().vakit.imsakVakti} ${saatYaz(imsakMs)}`, buyuk: soz?.baslik ?? kartSatiri(s.girdiBaslik), cumle: soz?.cumle ?? s.girdiGovde, gok: 'imsak', omurDk: 10 };
 }
 
 export function konumKarti(yer: string): BildirimKarti {
@@ -179,4 +188,8 @@ export function konumKarti(yer: string): BildirimKarti {
 export function gunSonuKarti(baslik: string): BildirimKarti {
   const [p0, p1] = baslikParcalari(baslik);
   return { ust: p1 ?? metin().hatirlatma.yatis.gunSonuAlarm, buyuk: p0, gok: 'seri', sekil: 'seri' };
+}
+
+export function geceSorusuKarti(): BildirimKarti {
+  return { ust: metin().vakit.adlar.yatsi, buyuk: metin().bildirim.geceSorusu.baslik, gok: 'yatsi' };
 }

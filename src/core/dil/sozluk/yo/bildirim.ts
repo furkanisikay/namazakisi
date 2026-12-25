@@ -2,7 +2,7 @@ import { cogul } from '../../tipler';
 import type { Sozluk } from '../tr';
 
 export const bildirim: Sozluk['bildirim'] = {
-  eylem: { kildim: '✅ Mo ti kírun', kazayaEkle: 'Fi kún Ƙaḍā’', inceleyin: 'Ṣàyẹ̀wò' },
+  eylem: { kildim: 'Mo ti kírun', kazayaEkle: 'Fi kún Ƙaḍā’', inceleyin: 'Ṣàyẹ̀wò' },
   kanal: {
     genel: 'Ìfitónilétí gbogbogbòò',
     muhafiz: 'Olùṣọ́ Ìrun',
@@ -57,6 +57,8 @@ export const bildirim: Sozluk['bildirim'] = {
   },
   gunSonu: {
     baslik: 'Òní kò tíì pé · ìtẹ̀léra',
-    govde: 'Tí ẹ bá sàmì sí àwọn ìrun tí ẹ ti kí kí ọjọ́ tó parí, ìtẹ̀léra yín yóò máa bá a lọ.',
+    tekBaslik: '{gun} · a kò sàmì sí {vakit}',
+    govde: 'Tí ẹ bá ti kí i, ẹ sàmì sí i. Àkókò ìparí: ìbẹ̀rẹ̀ Ṭḥuhr.',
   },
+  geceSorusu: { baslik: 'Ṣé ẹ ti kí ‘Iṣā’?' },
 };

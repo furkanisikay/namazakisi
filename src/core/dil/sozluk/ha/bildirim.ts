@@ -2,7 +2,7 @@ import { cogul } from '../../tipler';
 import type { Sozluk } from '../tr';
 
 export const bildirim: Sozluk['bildirim'] = {
-  eylem: { kildim: '✅ Na yi salla', kazayaEkle: 'Saka a ramuwa', inceleyin: 'Duba' },
+  eylem: { kildim: 'Na yi salla', kazayaEkle: 'Saka a ramuwa', inceleyin: 'Duba' },
   kanal: {
     genel: 'Sanarwa na gaba ɗaya',
     muhafiz: 'Mai Tsaron Salla',
@@ -57,6 +57,8 @@ export const bildirim: Sozluk['bildirim'] = {
   },
   gunSonu: {
     baslik: 'Yau ba ta cika ba · jeri',
-    govde: 'Idan kuka yi alamar sallolin da kuka yi kafin rana ta ƙare, jerinku zai ci gaba.',
+    tekBaslik: '{gun} · ba a yi alamar {vakit} ba',
+    govde: 'Idan kun yi ta, ku yi mata alama. Lokaci na ƙarshe: shigar Azahar.',
   },
+  geceSorusu: { baslik: 'Kun yi sallar Isha?' },
 };

@@ -3,7 +3,7 @@ import type { Sozluk } from '../tr';
 
 /** İbadete çağrı olanlar "сен" + emir (cuma, мечитке, takvim, куптан); işaretleme/muhasebe "Сиз". */
 export const bildirim: Sozluk['bildirim'] = {
-  eylem: { kildim: '✅ Окудум', kazayaEkle: 'Казага кошуу', inceleyin: 'Карап чыгуу' },
+  eylem: { kildim: 'Окудум', kazayaEkle: 'Казага кошуу', inceleyin: 'Карап чыгуу' },
   kanal: {
     genel: 'Жалпы билдирмелер',
     muhafiz: 'Намаз сакчысы',
@@ -58,6 +58,8 @@ export const bildirim: Sozluk['bildirim'] = {
   },
   gunSonu: {
     baslik: 'Бүгүнкү күн толук эмес · катар',
-    govde: 'Окуган намаздарыңызды күн бүткөнгө чейин белгилесеңиз, катарыңыз уланат.',
+    tekBaslik: '{gun} · {vakit} белгиленген жок',
+    govde: 'Окуган болсоңуз, белгилеңиз. Акыркы мөөнөт: бешимдин кириши.',
   },
+  geceSorusu: { baslik: 'Куптанды окудуңузбу?' },
 };

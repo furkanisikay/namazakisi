@@ -2,7 +2,7 @@ import { cogul } from '../../tipler';
 import type { Sozluk } from '../tr';
 
 export const bildirim: Sozluk['bildirim'] = {
-  eylem: { kildim: '✅ Nasenze', kazayaEkle: 'Mushire muri Qadha', inceleyin: 'Musuzume' },
+  eylem: { kildim: 'Nasenze', kazayaEkle: 'Mushire muri Qadha', inceleyin: 'Musuzume' },
   kanal: {
     genel: 'Amamenyesha rusangi',
     muhafiz: 'Umurinzi w’isengesho',
@@ -57,6 +57,8 @@ export const bildirim: Sozluk['bildirim'] = {
   },
   gunSonu: {
     baslik: 'Uyu musi ntiwuzuye · uruhererekane',
-    govde: 'Nimwemeza amasengesho mwasenze imbere y’uko umusi urangira, uruhererekane rwanyu ruzobandanya.',
+    tekBaslik: '{gun} · ataremezwa: {vakit}',
+    govde: 'Nimba mwarisenze, muryemeze. Igihe ntarengwa: Adhuhuri itanguye.',
   },
+  geceSorusu: { baslik: 'Mwarasenze Isha?' },
 };

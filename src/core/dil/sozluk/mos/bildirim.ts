@@ -2,7 +2,7 @@ import { cogul } from '../../tipler';
 import type { Sozluk } from '../tr';
 
 export const bildirim: Sozluk['bildirim'] = {
-  eylem: { kildim: '✅ M pʋʋsa', kazayaEkle: 'Paas-y rolbẽ', inceleyin: 'Ges-y' },
+  eylem: { kildim: 'M pʋʋsa', kazayaEkle: 'Paas-y rolbẽ', inceleyin: 'Ges-y' },
   kanal: {
     genel: 'Kibar zãng',
     muhafiz: 'Pʋʋsg Gũuda',
@@ -57,6 +57,8 @@ export const bildirim: Sozluk['bildirim'] = {
   },
   gunSonu: {
     baslik: 'Rũndã nan ka pid ye · kellgo',
-    govde: 'Y sã n gʋls pʋʋs-rãmb nins y sẽn pʋʋsa raarã sẽn na n sa taoore, y kellgã na n kell taoore.',
+    tekBaslik: '{gun} · b pa gʋls {vakit} ye',
+    govde: 'Y sã n pʋʋs-a, gʋls-y-a. Wakat baasgo: Zafar kẽeb.',
   },
+  geceSorusu: { baslik: 'Y pʋʋsa Sãanfo bɩ?' },
 };

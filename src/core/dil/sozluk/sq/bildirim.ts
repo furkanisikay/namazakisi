@@ -2,7 +2,7 @@ import { cogul } from '../../tipler';
 import type { Sozluk } from '../tr';
 
 export const bildirim: Sozluk['bildirim'] = {
-  eylem: { kildim: '✅ E fala', kazayaEkle: 'Shtoni te kazatë', inceleyin: 'Shqyrtoni' },
+  eylem: { kildim: 'E fala', kazayaEkle: 'Shtoni te kazatë', inceleyin: 'Shqyrtoni' },
   kanal: {
     genel: 'Njoftime të përgjithshme',
     muhafiz: 'Rojtari i namazit',
@@ -57,6 +57,8 @@ export const bildirim: Sozluk['bildirim'] = {
   },
   gunSonu: {
     baslik: 'Dita nuk është plotësuar · seria',
-    govde: 'Nëse i shënoni namazet e falura para se të mbarojë dita, seria juaj vazhdon.',
+    tekBaslik: '{gun} · pa shënim: {vakit}',
+    govde: 'Nëse e keni falur, shënojeni. Afati: hyrja e drekës.',
   },
+  geceSorusu: { baslik: 'A e falët jacinë?' },
 };

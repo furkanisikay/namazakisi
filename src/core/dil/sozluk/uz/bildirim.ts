@@ -3,7 +3,7 @@ import type { Sozluk } from '../tr';
 
 /** Bildirim başlıkları kısa; cuma, cami, takvim ve yatış çağrıları "сен" + emir. */
 export const bildirim: Sozluk['bildirim'] = {
-  eylem: { kildim: '✅ Ўқидим', kazayaEkle: 'Қазога қўшиш', inceleyin: 'Кўриб чиқиш' },
+  eylem: { kildim: 'Ўқидим', kazayaEkle: 'Қазога қўшиш', inceleyin: 'Кўриб чиқиш' },
   kanal: {
     genel: 'Умумий билдиришномалар',
     muhafiz: 'Намоз муҳофизи',
@@ -58,6 +58,8 @@ export const bildirim: Sozluk['bildirim'] = {
   },
   gunSonu: {
     baslik: 'Кун тўлиқ эмас · кетма-кетлик',
-    govde: 'Ўқиган намозларингизни кун тугамасдан белгиласангиз, кетма-кетлигингиз давом этади.',
+    tekBaslik: '{gun} · {vakit} белгиланмаган',
+    govde: 'Ўқиган бўлсангиз, белгиланг. Охирги муҳлат: пешиннинг кириши.',
   },
+  geceSorusu: { baslik: 'Хуфтонни ўқидингизми?' },
 };

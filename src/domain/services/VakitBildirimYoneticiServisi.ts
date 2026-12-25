@@ -7,6 +7,7 @@ import { LocalVakitBildirimServisi } from '../../data/local/LocalVakitBildirimSe
 import { ozelGunSuzgeciniOku } from '../../data/local/LocalOzelGunOkuyucu';
 import { vakitGirdiKarti } from '../../core/bildirim/bildirimKarti';
 import { vakitBildirimPlaniOlustur } from '../../core/bildirim/vakitBildirimPlani';
+import { davetSozu, ikiSatir } from '../../core/icerik/davetSozu';
 import { VAKIT_BILDIRIM_ICERIKLERI, VakitBildirimTipi } from '../../core/data/VakitBildirimIcerikleri';
 import { BILDIRIM_SABITLERI } from '../../core/constants/UygulamaSabitleri';
 import { vakitGirdiBasligi } from '../../core/otomasyon/anahtarKelimeler';
@@ -114,6 +115,8 @@ export class VakitBildirimYoneticiServisi {
 
         // İçerik seç
         // Bildirime sığmayan meal seçilmez: ayet yarıda kesilmesin.
+        // Dört günde bir ayet ya da hadis; öbür günler o günün sözü (yalnız Türkçe, yoksa hep havuz).
+        const soz = ozelGovde || zaman.getDate() % 4 === 0 ? null : davetSozu(vakit, zaman);
         const icerikHavuzu = VAKIT_BILDIRIM_ICERIKLERI[vakit].filter((i) => i.metin.length <= BILDIRIME_SIGAN_METIN);
         const icerik = icerikHavuzu[Math.floor(Math.random() * icerikHavuzu.length)];
 
@@ -121,8 +124,8 @@ export class VakitBildirimYoneticiServisi {
         // anahtar kelimesi (issue #278) — metni yalnız `vakitGirdiBasligi`'nda değiştirin.
         const baslik = vakitGirdiBasligi(vakit);
 
-        let govde = ozelGovde ?? icerik.metin;
-        if (!ozelGovde && icerik.kaynak) {
+        let govde = ozelGovde ?? (soz ? ikiSatir(soz) : icerik.metin);
+        if (!ozelGovde && !soz && icerik.kaynak) {
             govde += `\n- ${icerik.kaynak}`;
         }
 
@@ -137,7 +140,7 @@ export class VakitBildirimYoneticiServisi {
                     data: {
                         tip: 'vakit_bildirim',
                         vakit: vakit,
-                        ...(Platform.OS === 'android' ? { kart: vakitGirdiKarti(vakit) } : {}),
+                        ...(Platform.OS === 'android' ? { kart: vakitGirdiKarti(vakit, zaman, soz) } : {}),
                     },
                     categoryIdentifier: BILDIRIM_SABITLERI.KANALLAR.VAKIT_BILDIRIM,
                     // Not: Category identifier genellikle aksiyonlar içindir,

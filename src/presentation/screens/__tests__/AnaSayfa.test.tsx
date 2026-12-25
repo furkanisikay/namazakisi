@@ -28,6 +28,9 @@ import { useAppDispatch, useAppSelector } from '../../store/hooks';
 import { useRenkler, useTema } from '../../../core/theme';
 import { useFeedback } from '../../../core/feedback';
 import { bugunuAl, gunEkle } from '../../../core/utils/TarihYardimcisi';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { NamazAdi } from '../../../core/constants/UygulamaSabitleri';
+import { localNamazDurumunuGuncelle } from '../../../data/local/LocalNamazServisi';
 import { VARSAYILAN_NAFILE_AYARLARI } from '../../../core/nafile/nafileTipleri';
 import { useEkranSinifi } from '../../hooks/useEkranSinifi';
 
@@ -187,6 +190,13 @@ jest.mock('../../hooks/useEkranSinifi', () => ({ useEkranSinifi: jest.fn(() => '
 // Masaüstü postürü (issue #283): varsayılan DÜZ; düzen testleri değeri değiştirir.
 const mockPostur: { deger: { tur: string; mentese: unknown } } = { deger: { tur: 'duz', mentese: null } };
 jest.mock('../../hooks/useKatlanmaPosturu', () => ({ useKatlanmaPosturu: () => mockPostur.deger }));
+const mockHaftaAnahtarlari: string[] = [];
+jest.mock('../../components/home/GenisEkranEkleri', () => ({
+  BuHaftaPaneli: ({ okumaAnahtari }: { okumaAnahtari: string }) => {
+    mockHaftaAnahtarlari.push(okumaAnahtari);
+    return null;
+  },
+}));
 jest.mock('../../components/home/SeriKartiModal', () => {
   const { View } = require('react-native');
   return { SeriKartiModal: () => <View /> };
@@ -632,6 +642,21 @@ describe('AnaSayfa', () => {
         expect(within(sag).queryByTestId('vakit-karti')).toBeNull();
       }
     );
+
+    it('dünün vakti işaretlenince "Bu hafta" çizelgesi yeniden okunur', async () => {
+      gunduzSenaryosu();
+      mockPagerCocuklari.ciz = true;
+      (useEkranSinifi as jest.Mock).mockReturnValue('genis');
+      await kur(bugunuAl());
+      const once = mockHaftaAnahtarlari.at(-1);
+
+      await act(async () => {
+        await localNamazDurumunuGuncelle(gunEkle(bugunuAl(), -1), NamazAdi.Yatsi, true);
+      });
+      await waitFor(() => expect(mockHaftaAnahtarlari.at(-1)).not.toBe(once));
+      // Sonraki testlerde dünün sorusu çıkmasın.
+      await AsyncStorage.clear();
+    });
 
     it.each(['kompakt', 'genis'] as const)(
       'masaüstü postüründe (%s) üstte büyük geri sayım, altta akış; Kıldım kartı çizilmez',

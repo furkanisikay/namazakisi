@@ -2,7 +2,7 @@ import { cogul } from '../../tipler';
 import type { Sozluk } from '../tr';
 
 export const bildirim: Sozluk['bildirim'] = {
-  eylem: { kildim: '✅ Nsaaze', kazayaEkle: 'Gattako ku Qadha', inceleyin: 'Kebera' },
+  eylem: { kildim: 'Nsaaze', kazayaEkle: 'Gattako ku Qadha', inceleyin: 'Kebera' },
   kanal: {
     genel: 'Obubaka obwa bulijjo',
     muhafiz: 'Omukuumi w’Esswala',
@@ -57,6 +57,8 @@ export const bildirim: Sozluk['bildirim'] = {
   },
   gunSonu: {
     baslik: 'Esswala za leero teziwedde · omuddiriŋŋanwa',
-    govde: 'Bw’oteeka akabonero ku sswala z’osaaze nga olunaku terunnaggwa, omuddiriŋŋanwa gwo gugenda mu maaso.',
+    tekBaslik: '{gun} · {vakit} tebiteereddwako kabonero',
+    govde: 'Bw’oba ogisaaze, giteekeko akabonero. Ekiseera ekisembayo: Dhuhur lw’eyingira.',
   },
+  geceSorusu: { baslik: 'Osadde Ishai?' },
 };

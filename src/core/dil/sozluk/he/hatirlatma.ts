@@ -377,6 +377,7 @@ export const hatirlatma: Sozluk['hatirlatma'] = {
     dakika: 'דקה',
     yatsiOnce: 'אי אפשר לבחור לפני זמן עשאא{saat}.',
     imsakSonra: "אי אפשר לבחור אחרי זמן פג'ר{saat}.",
+    geceSorusuOzet: 'שואל פעם אחת, ללא צליל, אחרי התזכורת האחרונה לעשאא',
   },
   vakitSayaci: {
     yokMetin: 'הספירה לאחור לתפילה לא זמינה בטלפון הזה',

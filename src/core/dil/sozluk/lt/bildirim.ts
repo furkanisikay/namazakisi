@@ -3,7 +3,7 @@ import type { Sozluk } from '../tr';
 
 /** Süre ({sure}) yalın hâlde gelir → "liko {sure}" kalıbı. Dakika ({dk}) kısaltmalı ("min."), hâl taşımaz. */
 export const bildirim: Sozluk['bildirim'] = {
-  eylem: { kildim: '✅ Atlikau maldą', kazayaEkle: 'Į praleistas', inceleyin: 'Peržiūrėti' },
+  eylem: { kildim: 'Atlikau maldą', kazayaEkle: 'Į praleistas', inceleyin: 'Peržiūrėti' },
   kanal: {
     genel: 'Bendrieji pranešimai',
     muhafiz: 'Maldos sargas',
@@ -58,6 +58,8 @@ export const bildirim: Sozluk['bildirim'] = {
   },
   gunSonu: {
     baslik: 'Diena neužbaigta · serija',
-    govde: 'Jei atliktas maldas pažymėsite iki dienos pabaigos, jūsų serija tęsis.',
+    tekBaslik: '{gun} · nepažymėta: {vakit}',
+    govde: 'Jei atlikote, pažymėkite. Terminas: Dhuhr pradžia.',
   },
+  geceSorusu: { baslik: 'Ar atlikote Isha?' },
 };

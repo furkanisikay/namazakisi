@@ -2,7 +2,7 @@ import { cogul } from '../../tipler';
 import type { Sozluk } from '../tr';
 
 export const bildirim: Sozluk['bildirim'] = {
-  eylem: { kildim: '✅ ఆచరించాను', kazayaEkle: 'ఖజాకు జోడించండి', inceleyin: 'చూడండి' },
+  eylem: { kildim: 'ఆచరించాను', kazayaEkle: 'ఖజాకు జోడించండి', inceleyin: 'చూడండి' },
   kanal: {
     genel: 'సాధారణ నోటిఫికేషన్‌లు',
     muhafiz: 'నమాజ్ సంరక్షకుడు',
@@ -57,6 +57,8 @@ export const bildirim: Sozluk['bildirim'] = {
   },
   gunSonu: {
     baslik: 'ఈ రోజు పూర్తి కాలేదు · వరుస',
-    govde: 'రోజు ముగిసే ముందు ఆచరించిన నమాజ్‌లను గుర్తిస్తే, మీ వరుస కొనసాగుతుంది.',
+    tekBaslik: '{gun} · {vakit} గుర్తించబడలేదు',
+    govde: 'ఆచరించి ఉంటే, గుర్తించండి. చివరి సమయం: జుహ్ర్ ప్రారంభం.',
   },
+  geceSorusu: { baslik: 'ఇషా ఆచరించారా?' },
 };

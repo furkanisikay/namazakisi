@@ -3,7 +3,7 @@ import type { Sozluk } from '../tr';
 
 /** Bildirim düğmeleri kısa; ibadete çağrı 2. çoğul kibar emir, zamirsiz. "!" yok. */
 export const bildirim: Sozluk['bildirim'] = {
-  eylem: { kildim: '✅ Προσευχήθηκα', kazayaEkle: 'Στις αναπληρώσεις', inceleyin: 'Έλεγχος' },
+  eylem: { kildim: 'Προσευχήθηκα', kazayaEkle: 'Στις αναπληρώσεις', inceleyin: 'Έλεγχος' },
   kanal: {
     genel: 'Γενικές ειδοποιήσεις',
     muhafiz: 'Φύλακας προσευχής',
@@ -58,6 +58,8 @@ export const bildirim: Sozluk['bildirim'] = {
   },
   gunSonu: {
     baslik: 'Η σημερινή ημέρα δεν ολοκληρώθηκε · σερί',
-    govde: 'Αν σημειώσετε τις προσευχές που τελέσατε πριν τελειώσει η ημέρα, το σερί σας συνεχίζεται.',
+    tekBaslik: '{gun} · χωρίς σήμανση: {vakit}',
+    govde: 'Αν την τελέσατε, σημειώστε την. Προθεσμία: η είσοδος του Δουχρ.',
   },
+  geceSorusu: { baslik: 'Τελέσατε την ‘Ισά’;' },
 };

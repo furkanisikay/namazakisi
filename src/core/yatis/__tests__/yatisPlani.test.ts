@@ -23,6 +23,9 @@ import { muhafizPlanKimligiMi } from '../../muhafiz/planKimligi';
 import { yatisAyarlariniNormalize } from '../yatisAyarlari';
 import { tarihiISOFormatinaCevir } from '../../utils/TarihYardimcisi';
 import type { VakitAdi } from '../../types';
+import { davetHavuzu, tekSatir } from '../../icerik/davetSozu';
+
+const YATMADAN = davetHavuzu('yatmadan').map(tekSatir);
 
 const ISTANBUL = { lat: 41.0082, lng: 28.9784 };
 const AYAR: YatisAyarlari = { ...YATIS_VARSAYILAN_AYARLARI, aktif: true };
@@ -59,16 +62,16 @@ describe('yatisIcerigiOlustur', () => {
         expect(i.tur).toBe('yatsi');
         expect(i.kimlik).toBe('muhafiz_2026-10-13_vakit_yatsi_yatis');
         expect(i.baslik).toBe('Yatsı · yatmadan önce kıl 🌙');
-        expect(i.govde).toBe('Yatsı vakti hâlâ sürüyor; uykuya dalmadan namaza dur.');
+        expect(YATMADAN).toContain(i.govde);
         expect(i.kategori).toBe('muhafiz_category');
         expect(i.data).toEqual({ tip: 'yatis', tarih: GUN, vakit: 'yatsi', kazayaEklenebilir: [] });
     });
 
     it('yatsı hatırlatmasına muhasebe satırı eklenir (başka eksik varsa)', () => {
         const i = icerik(['imsak', 'aksam'])!;
-        expect(i.govde).toBe(
-            'Yatsı vakti hâlâ sürüyor; uykuya dalmadan namaza dur.\nBugün 2/5 · öğle, ikindi işaretlenmemiş.'
-        );
+        const [soz, ozet] = i.govde.split('\n');
+        expect(YATMADAN).toContain(soz);
+        expect(ozet).toBe('Bugün 2/5 · öğle, ikindi işaretlenmemiş.');
     });
 
     it('yatsı kılındı, TEK eksik (vakti çıkmış): "Bugün 4/5 · öğle işaretlenmemiş" + Kıldım/Kazaya ekle', () => {

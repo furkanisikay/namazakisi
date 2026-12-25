@@ -2,7 +2,7 @@ import { cogul } from '../../tipler';
 import type { Sozluk } from '../tr';
 
 export const bildirim: Sozluk['bildirim'] = {
-  eylem: { kildim: '✅ បានសឡាតហើយ', kazayaEkle: 'បន្ថែមទៅសឡាតសងវិញ', inceleyin: 'ពិនិត្យ' },
+  eylem: { kildim: 'បានសឡាតហើយ', kazayaEkle: 'បន្ថែមទៅសឡាតសងវិញ', inceleyin: 'ពិនិត្យ' },
   kanal: {
     genel: 'ការជូនដំណឹងទូទៅ',
     muhafiz: 'អ្នកការពារសឡាត',
@@ -57,6 +57,8 @@ export const bildirim: Sozluk['bildirim'] = {
   },
   gunSonu: {
     baslik: 'ថ្ងៃនេះមិនទាន់គ្រប់ · និរន្តរភាព',
-    govde: 'បើអ្នកសម្គាល់សឡាតដែលបានធ្វើមុនថ្ងៃចប់ និរន្តរភាពរបស់អ្នកនឹងបន្ត។',
+    tekBaslik: '{gun} · {vakit} មិនទាន់សម្គាល់',
+    govde: 'បើបានសឡាតហើយ សូមសម្គាល់។ ពេលកំណត់ចុងក្រោយ៖ ចូលពេលហ្ស៊ូហូរ។',
   },
+  geceSorusu: { baslik: 'តើអ្នកបានសឡាតអ៊ីស្ហាហើយឬនៅ?' },
 };

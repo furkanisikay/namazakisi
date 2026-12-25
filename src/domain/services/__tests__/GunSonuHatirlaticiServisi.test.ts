@@ -21,6 +21,7 @@ import {
 } from '../GunSonuHatirlaticiServisi';
 import { DEPOLAMA_ANAHTARLARI, NamazAdi } from '../../../core/constants/UygulamaSabitleri';
 import { kayitDegistiDinleyicisiEkle, localNamazDurumunuGuncelle } from '../../../data/local/LocalNamazServisi';
+import { matrisKur } from '../../../core/bildirim/__tests__/defterFikstur';
 import { gunSonuGovdesi } from '../../../core/seri/gunSonuPlani';
 import { gunEkle, tarihiISOFormatinaCevir } from '../../../core/utils/TarihYardimcisi';
 
@@ -293,5 +294,59 @@ describe('TAM GUN — hatirlatma kurulmaz (persona calismasi 2026-10-19)', () =>
     await localNamazDurumunuGuncelle(bugun, NamazAdi.Yatsi, false);
     await bekle(gunAnahtariVarMi);
     expect(sonTur().some((k) => k.endsWith(bugun))).toBe(true);
+  });
+});
+
+describe('Tek eksikli gün ve gece yatsı sorusu', () => {
+  const ISTANBUL = { lat: 41.0082, lng: 28.9784 };
+  type Icerik = { title: string; sound: unknown; categoryIdentifier?: string; data?: unknown };
+  const icerik = (kimlik: string) => kurulanlar().find((i) => i.identifier === kimlik)?.content as unknown as Icerik | undefined;
+
+  test('yalnız yatsısı eksik gün: metin yatsıyı söyler, bildirimde Kıldım düğmesi olur', async () => {
+    const bugun = tarihiISOFormatinaCevir(ogle());
+    for (const ad of TUM_NAMAZLAR.slice(0, 4)) await localNamazDurumunuGuncelle(bugun, ad, true);
+
+    await gunSonuHatirlatmalariniGuncelle(imsak, AYAR, ogle());
+
+    const c = icerik(`gun_sonu_hatirlatici_${bugun}`);
+    expect(c?.title).toMatch(/: Yatsı işaretli değil$/);
+    expect(c?.data).toMatchObject({ tip: 'gunSonu', vakit: 'yatsi', tarih: bugun });
+    // İşaretsiz (ileri) günün düğmesi yok: hangi vaktin işaretleneceği belli değil.
+    expect(icerik(`gun_sonu_hatirlatici_${gunEkle(bugun, 1)}`)?.data).not.toHaveProperty('vakit');
+  });
+
+  test('panelde kalan gece sorusu imsak girince kalkar, vakit sürerken durur', async () => {
+    const simdi = ogle();
+    const bugun = tarihiISOFormatinaCevir(simdi);
+    const kimlik = (gun: string) => `gun_sonu_hatirlatici_gece_${gun}`;
+    (Notifications.getPresentedNotificationsAsync as unknown as jest.Mock).mockResolvedValueOnce(
+      [kimlik(gunEkle(bugun, -1)), kimlik(bugun)].map((identifier) => ({ request: { identifier } }))
+    );
+    await gunSonuHatirlatmalariniGuncelle(imsak, AYAR, simdi);
+    const kaldir = Notifications.dismissNotificationAsync as unknown as jest.Mock;
+    expect(kaldir.mock.calls).toEqual([[kimlik(gunEkle(bugun, -1))]]);
+  });
+
+  test('gece sorusu sessiz kanaldan bir kez kurulur; yatsı işaretlenince kurulmaz', async () => {
+    const bugun = tarihiISOFormatinaCevir(ogle());
+    await AsyncStorage.setItem(DEPOLAMA_ANAHTARLARI.KONUM_AYARLARI, JSON.stringify({ koordinatlar: ISTANBUL }));
+    await AsyncStorage.setItem(
+      DEPOLAMA_ANAHTARLARI.MUHAFIZ_AYARLARI,
+      JSON.stringify({ aktif: true, yogunluk: 'normal', matris: matrisKur(), geceSessizligi: { aktif: true, baslangicSaat: 23, baslangicDakika: 0 } })
+    );
+    const ayar = { ...AYAR, gunSonuBildirimAktif: false, geceSorusuAktif: true };
+
+    await gunSonuHatirlatmalariniGuncelle(ISTANBUL, ayar, ogle());
+
+    expect(kurulanlar()).toHaveLength(1);
+    const [soru] = kurulanlar();
+    expect(soru.identifier).toBe(`gun_sonu_hatirlatici_gece_${bugun}`);
+    expect(soru.content).toMatchObject({ title: 'Yatsıyı kıldınız mı?', sound: false, data: { vakit: 'yatsi', tarih: bugun } });
+    expect(soru.trigger).toMatchObject({ channelId: 'sessiz_soru' });
+
+    zamanla.mockClear();
+    await localNamazDurumunuGuncelle(bugun, NamazAdi.Yatsi, true);
+    await gunSonuHatirlatmalariniGuncelle(ISTANBUL, ayar, ogle());
+    expect(zamanla).not.toHaveBeenCalled();
   });
 });

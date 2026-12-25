@@ -3,7 +3,7 @@ import type { Sozluk } from '../tr';
 
 /** İbadete çağrı isim cümlesidir (emir yok); başlıkta vakit adı ve süre önde, "د" = دقيقة. */
 export const bildirim: Sozluk['bildirim'] = {
-  eylem: { kildim: '✅ صلّيتُ', kazayaEkle: 'إضافة إلى القضاء', inceleyin: 'مراجعة' },
+  eylem: { kildim: 'صلّيتُ', kazayaEkle: 'إضافة إلى القضاء', inceleyin: 'مراجعة' },
   kanal: {
     genel: 'إشعارات عامة',
     muhafiz: 'قبل خروج الوقت',
@@ -65,6 +65,8 @@ export const bildirim: Sozluk['bildirim'] = {
   },
   gunSonu: {
     baslik: 'اليوم لم يكتمل · السلسلة',
-    govde: 'وضع علامة على الصلوات المؤدّاة قبل انتهاء اليوم يُبقي السلسلة مستمرة.',
+    tekBaslik: '{gun} · {vakit} دون علامة',
+    govde: 'عند أدائها: وضع علامة «تمّت». آخر مهلة: دخول وقت الظهر.',
   },
+  geceSorusu: { baslik: 'هل أُدّيت صلاة العشاء؟' },
 };

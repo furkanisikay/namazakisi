@@ -2,7 +2,7 @@ import { cogul } from '../../tipler';
 import type { Sozluk } from '../tr';
 
 export const bildirim: Sozluk['bildirim'] = {
-  eylem: { kildim: '✅ ඉටු කළෙමි', kazayaEkle: 'අතපසු ලේඛනයට', inceleyin: 'බලන්න' },
+  eylem: { kildim: 'ඉටු කළෙමි', kazayaEkle: 'අතපසු ලේඛනයට', inceleyin: 'බලන්න' },
   kanal: {
     genel: 'සාමාන්‍ය දැනුම්දීම්',
     muhafiz: 'සලාත් ආරක්ෂකයා',
@@ -57,6 +57,8 @@ export const bildirim: Sozluk['bildirim'] = {
   },
   gunSonu: {
     baslik: 'අද සම්පූර්ණ නැත · අඛණ්ඩතාව',
-    govde: 'දිනය අවසන් වීමට පෙර ඔබ ඉටු කළ සලාත් සලකුණු කළහොත්, ඔබගේ අඛණ්ඩතාව දිගටම පවතී.',
+    tekBaslik: '{gun} · {vakit} සලකුණු කර නැත',
+    govde: 'ඉටු කළා නම් සලකුණු කරන්න. අවසන් වේලාව: ලුහර් ආරම්භය.',
   },
+  geceSorusu: { baslik: 'ඔබ ඉෂා ඉටු කළාද?' },
 };

@@ -47,6 +47,12 @@ export const anaEkran: Sozluk['anaEkran'] = {
     tamGunEki: cogul({ one: 'bäş wagt hem · +{n} bal', other: 'bäş wagt hem · +{n} bal' }),
     nafileErisim: '{ad}, nafile, {durum}. Jikme-jiklikler üçin basyň.',
   },
+  dunEksik: {
+    soru: 'Okan bolsaňyz, belläň. Soňky möhlet: öýläniň girmegi, {saat}.',
+    kilmadim: 'Okamadym',
+    gunTamam: '{gun}: bäş wagt hem',
+    gec: '{vakit} bellendi. Möhleti geçensoň yzygiderlige sanalmady.',
+  },
   durumAlani: {
     gizle: 'Beýleki duýduryşlary gizläň',
     dahaFazlaErisim: cogul({ one: 'Ýene {n} duýduryş: {liste}', other: 'Ýene {n} duýduryş: {liste}' }),

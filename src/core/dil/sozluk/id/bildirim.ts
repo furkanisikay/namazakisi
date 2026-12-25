@@ -3,7 +3,7 @@ import type { Sozluk } from '../tr';
 
 /** Başlık önden okunur: nama waktu + durasi di 16 karakter pertama ("mnt" = menit). */
 export const bildirim: Sozluk['bildirim'] = {
-  eylem: { kildim: '✅ Sudah salat', kazayaEkle: 'Tambah ke qada', inceleyin: 'Tinjau' },
+  eylem: { kildim: 'Sudah salat', kazayaEkle: 'Tambah ke qada', inceleyin: 'Tinjau' },
   kanal: {
     genel: 'Notifikasi umum',
     muhafiz: 'Penjaga Salat',
@@ -58,6 +58,8 @@ export const bildirim: Sozluk['bildirim'] = {
   },
   gunSonu: {
     baslik: 'Hari ini belum lengkap · runtunan',
-    govde: 'Jika Anda menandai salat yang sudah ditunaikan sebelum hari berakhir, runtunan Anda berlanjut.',
+    tekBaslik: '{gun} · {vakit} belum ditandai',
+    govde: 'Jika sudah salat, tandai. Batas waktu: masuknya Dzuhur.',
   },
+  geceSorusu: { baslik: 'Sudah salat Isya?' },
 };

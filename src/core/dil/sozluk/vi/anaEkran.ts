@@ -47,6 +47,12 @@ export const anaEkran: Sozluk['anaEkran'] = {
     tamGunEki: cogul({ other: 'đủ năm lần Salah · +{n} điểm' }),
     nafileErisim: '{ad}, tự nguyện, {durum}. Chạm để xem chi tiết.',
   },
+  dunEksik: {
+    soru: 'Nếu đã hành lễ, hãy đánh dấu. Hạn cuối: khi vào giờ Zhuhr, {saat}.',
+    kilmadim: 'Tôi chưa hành lễ',
+    gunTamam: '{gun}: đủ năm lần Salah',
+    gec: 'Đã đánh dấu {vakit}. Đã quá hạn nên không tính vào chuỗi ngày.',
+  },
   durumAlani: {
     gizle: 'Ẩn các cảnh báo khác',
     dahaFazlaErisim: cogul({ other: 'Thêm {n} cảnh báo: {liste}' }),

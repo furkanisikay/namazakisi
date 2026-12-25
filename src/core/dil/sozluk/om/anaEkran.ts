@@ -47,6 +47,12 @@ export const anaEkran: Sozluk['anaEkran'] = {
     tamGunEki: cogul({ one: 'salaata shanan hunda · +{n} qabxii', other: 'salaata shanan hunda · +{n} qabxii' }),
     nafileErisim: "{ad}, dabalataa, {durum}. Bal'inaaf tuqaa.",
   },
+  dunEksik: {
+    soru: 'Yoo salaattan, mallatteessaa. Yeroon dhumaa: seensa Zuhrii, {saat}.',
+    kilmadim: 'Hin salaanne',
+    gunTamam: '{gun}: salaata shanan hunda',
+    gec: "{vakit} mallattoofameera. Yeroon waan darbeef walitti fufiinsatti hin lakkaa'amne.",
+  },
   durumAlani: {
     gizle: 'Akeekkachiisa biroo dhoksaa',
     dahaFazlaErisim: cogul({ one: 'Akeekkachiisa dabalataa {n}: {liste}', other: 'Akeekkachiisota dabalataa {n}: {liste}' }),

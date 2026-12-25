@@ -24,10 +24,13 @@ import {
   NamazAdi,
   DEPOLAMA_ANAHTARLARI,
   cemaatAnahtari,
+  gecAnahtari,
 } from '../../core/constants/UygulamaSabitleri';
-import { gunEkle } from '../../core/utils/TarihYardimcisi';
+import { gunEkle, tarihiISOFormatinaCevir } from '../../core/utils/TarihYardimcisi';
+import { gunKapanisAni } from '../../core/seri/gunKapanisi';
 import { Logger } from '../../core/utils/Logger';
 import { Depolama } from './Depolama';
+import { hamKoordinatOku } from './LocalKoordinatOkuyucu';
 
 /** Tek bir gunun verisi: namazAdi -> kilindi mi. */
 type GunVerisi = Record<string, boolean>;
@@ -132,6 +135,7 @@ const gunlukNamazlariOlustur = (tarih: string, gun: GunVerisi): GunlukNamazlar =
     tamamlandi: gun[namazAdi] || false,
     // Alan yalnız cemaatliyken eklenir: tek başına kayıt eskisiyle birebir aynı nesnedir.
     ...(gun[namazAdi] === true && gun[cemaatAnahtari(namazAdi)] === true ? { cemaatle: true } : {}),
+    ...(gun[namazAdi] === true && gun[gecAnahtari(namazAdi)] === true ? { gec: true } : {}),
     tarih,
   })) as Namaz[],
 });
@@ -172,21 +176,50 @@ export const localNamazlariGetir = async (
   }
 };
 
+/** Gun, isaretlenme aninda kapanmis mi (`gunKapanisAni`)? Konum yalniz kapanis gunu okunur. */
+const gunKapandiMi = async (tarih: string, an: Date): Promise<boolean> => {
+  const kapanisGunu = gunEkle(tarih, 1);
+  const bugun = tarihiISOFormatinaCevir(an);
+  if (kapanisGunu !== bugun) return kapanisGunu < bugun;
+  return an >= gunKapanisAni(tarih, await hamKoordinatOku());
+};
+
+/**
+ * Vaktin yeni degerini ve GEC isaretini yazar (`gecAnahtari`). Kapanmis gunde yeni isaret gectir;
+ * zamaninda konmus isaret geri alinip yeniden konunca gec olmaz (yanlis dokunus seriyi bozmasin).
+ */
+const vaktiYaz = (gun: GunVerisi, namazAdi: string, tamamlandi: boolean, kapandi: boolean): void => {
+  const ek = gecAnahtari(namazAdi);
+  if (gun[namazAdi] === true) {
+    if (kapandi && gun[ek] === undefined) gun[ek] = false;
+  } else if (tamamlandi) {
+    if (kapandi) gun[ek] = gun[ek] !== false;
+    else if (gun[ek]) gun[ek] = false;
+  }
+  gun[namazAdi] = tamamlandi;
+};
+
 /**
  * Namaz durumunu gunceller (yalniz o gunun anahtarini, atomik).
  * `cemaatle` verilmezse cemaat isareti korunur; kilinmadi yazilinca her zaman duser
  * (silinmez, `false` yazilir: esitleme birligi geri almayi da tasisin diye namazla ayni).
+ * `an`: isaretin kondugu an. Donen `veri.gec`: isaret kondu ama gun kapanmisti, seriye sayilmaz.
  */
 export const localNamazDurumunuGuncelle = async (
   tarih: string,
   namazAdi: NamazAdi,
   tamamlandi: boolean,
-  cemaatle?: boolean
-): Promise<ApiYanit<void>> => {
+  cemaatle?: boolean,
+  an: Date = new Date()
+): Promise<ApiYanit<{ gec: boolean }>> => {
   try {
     await migrasyonyiGarantile();
+    const kapandi = await gunKapandiMi(tarih, an);
+    let gec = false;
     await Depolama.guncelle<GunVerisi>(gunAnahtari(tarih), (mevcut) => {
-      const yeni: GunVerisi = { ...(mevcut ?? {}), [namazAdi]: tamamlandi };
+      const yeni: GunVerisi = { ...(mevcut ?? {}) };
+      vaktiYaz(yeni, namazAdi, tamamlandi, kapandi);
+      gec = tamamlandi && yeni[gecAnahtari(namazAdi)] === true;
       const ek = cemaatAnahtari(namazAdi);
       if (!tamamlandi) {
         if (yeni[ek]) yeni[ek] = false;
@@ -196,7 +229,7 @@ export const localNamazDurumunuGuncelle = async (
       return yeni;
     });
     kayitDegistiBildir();
-    return { basarili: true };
+    return { basarili: true, veri: { gec } };
   } catch (error) {
     return {
       basarili: false,
@@ -214,11 +247,17 @@ export const localTumNamazlariGuncelle = async (
 ): Promise<ApiYanit<void>> => {
   try {
     await migrasyonyiGarantile();
-    const gun: GunVerisi = {};
-    NAMAZ_ISIMLERI.forEach((namazAdi) => {
-      gun[namazAdi] = tamamlandi;
+    const kapandi = await gunKapandiMi(tarih, new Date());
+    await Depolama.guncelle<GunVerisi>(gunAnahtari(tarih), (mevcut) => {
+      const gun: GunVerisi = {};
+      NAMAZ_ISIMLERI.forEach((namazAdi) => {
+        const ek = gecAnahtari(namazAdi);
+        if (mevcut?.[namazAdi] !== undefined) gun[namazAdi] = mevcut[namazAdi];
+        if (mevcut?.[ek] !== undefined) gun[ek] = mevcut[ek];
+        vaktiYaz(gun, namazAdi, tamamlandi, kapandi);
+      });
+      return gun;
     });
-    await Depolama.yaz(gunAnahtari(tarih), gun);
     kayitDegistiBildir();
     return { basarili: true };
   } catch (error) {

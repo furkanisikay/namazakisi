@@ -3,7 +3,7 @@ import type { Sozluk } from '../tr';
 
 /** İbadete çağrılar "usted" + kısa emir ("Rece", "Salga hacia la mezquita"); işaretleme/muhasebe kibar açıklama. Başlık önden okunur. */
 export const bildirim: Sozluk['bildirim'] = {
-  eylem: { kildim: '✅ Ya recé', kazayaEkle: 'Añadir a qada', inceleyin: 'Revisar' },
+  eylem: { kildim: 'Ya recé', kazayaEkle: 'Añadir a qada', inceleyin: 'Revisar' },
   kanal: {
     genel: 'Notificaciones generales',
     muhafiz: 'Guardián del rezo',
@@ -62,6 +62,8 @@ export const bildirim: Sozluk['bildirim'] = {
   },
   gunSonu: {
     baslik: 'Día sin completar · racha',
-    govde: 'Si marca los rezos que hizo antes de que termine el día, su racha continúa.',
+    tekBaslik: '{gun} · {vakit} sin marcar',
+    govde: 'Si ya lo rezó, márquelo. Plazo: hasta que entre Dhuhr.',
   },
+  geceSorusu: { baslik: '¿Ha rezado Isha?' },
 };

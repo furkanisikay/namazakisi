@@ -47,6 +47,12 @@ export const anaEkran: Sozluk['anaEkran'] = {
     tamGunEki: cogul({ zero: 'الصلوات الخمس · +{n} نقطة', one: 'الصلوات الخمس · +{n} نقطة', two: 'الصلوات الخمس · +{n} نقطة', few: 'الصلوات الخمس · +{n} نقاط', many: 'الصلوات الخمس · +{n} نقطة', other: 'الصلوات الخمس · +{n} نقطة' }),
     nafileErisim: '{ad}، نافلة، {durum}. انقر لعرض التفاصيل.',
   },
+  dunEksik: {
+    soru: 'عند أدائها: وضع علامة «تمّت». آخر مهلة: دخول وقت الظهر، {saat}.',
+    kilmadim: 'لم أصلِّ',
+    gunTamam: '{gun}: الصلوات الخمس',
+    gec: 'وُضعت علامة على {vakit}. انتهت المهلة، فلم تُحتسب في السلسلة.',
+  },
   durumAlani: {
     gizle: 'إخفاء التنبيهات الأخرى',
     dahaFazlaErisim: cogul({ zero: '{n} تنبيه إضافي: {liste}', one: 'تنبيه إضافي واحد: {liste}', two: 'تنبيهان إضافيان: {liste}', few: '{n} تنبيهات إضافية: {liste}', many: '{n} تنبيهًا إضافيًا: {liste}', other: '{n} تنبيه إضافي: {liste}' }),

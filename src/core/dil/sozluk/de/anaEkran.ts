@@ -47,6 +47,12 @@ export const anaEkran: Sozluk['anaEkran'] = {
     tamGunEki: cogul({ one: 'alle fünf Gebete · +{n} Punkt', other: 'alle fünf Gebete · +{n} Punkte' }),
     nafileErisim: '{ad}, freiwilliges Gebet, {durum}. Für Details tippen.',
   },
+  dunEksik: {
+    soru: 'Wenn Sie es gebetet haben, markieren Sie es. Frist: Beginn von Dhuhr, {saat}.',
+    kilmadim: 'Nicht gebetet',
+    gunTamam: '{gun}: alle fünf Gebete',
+    gec: '{vakit} ist markiert. Die Frist war abgelaufen, daher zählt es nicht zur Serie.',
+  },
   durumAlani: {
     gizle: 'Weitere Hinweise ausblenden',
     dahaFazlaErisim: cogul({ one: '{n} weiterer Hinweis: {liste}', other: '{n} weitere Hinweise: {liste}' }),

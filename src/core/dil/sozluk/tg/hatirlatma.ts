@@ -377,6 +377,7 @@ export const hatirlatma: Sozluk['hatirlatma'] = {
     dakika: 'Дақиқа',
     yatsiOnce: 'Пеш аз вақти хуфтан{saat} интихоб кардан мумкин нест.',
     imsakSonra: 'Пас аз вақти бомдод{saat} интихоб кардан мумкин нест.',
+    geceSorusuOzet: 'Баъди ёдрасии охирини хуфтан як бор, бе садо мепурсад',
   },
   vakitSayaci: {
     yokMetin: 'Ҳисобкунаки вақт дар ин телефон нест',

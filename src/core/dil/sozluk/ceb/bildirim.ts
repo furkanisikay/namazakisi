@@ -2,7 +2,7 @@ import { cogul } from '../../tipler';
 import type { Sozluk } from '../tr';
 
 export const bildirim: Sozluk['bildirim'] = {
-  eylem: { kildim: '✅ Nag-ampo ko', kazayaEkle: 'Idugang sa qada', inceleyin: 'Susiha' },
+  eylem: { kildim: 'Nag-ampo ko', kazayaEkle: 'Idugang sa qada', inceleyin: 'Susiha' },
   kanal: {
     genel: 'Kinatibuk-ang pahibalo',
     muhafiz: 'Bantay sa Salah',
@@ -57,6 +57,8 @@ export const bildirim: Sozluk['bildirim'] = {
   },
   gunSonu: {
     baslik: 'Dili pa kompleto karong adlawa · sunod-sunod',
-    govde: 'Kon markahan ninyo ang mga Salah nga inyong nahimo una matapos ang adlaw, magpadayon ang inyong sunod-sunod.',
+    tekBaslik: '{gun} · wala mamarkahi: {vakit}',
+    govde: 'Kon nakaampo na kamo, markahi kini. Kataposang oras: pagsugod sa Dhuhr.',
   },
+  geceSorusu: { baslik: 'Nakaampo na ba kamo sa Isha?' },
 };

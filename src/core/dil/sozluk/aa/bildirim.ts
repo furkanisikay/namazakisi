@@ -2,7 +2,7 @@ import { cogul } from '../../tipler';
 import type { Sozluk } from '../tr';
 
 export const bildirim: Sozluk['bildirim'] = {
-  eylem: { kildim: '✅ Salat abe', kazayaEkle: 'Qadaal ossa', inceleyin: 'Ubla' },
+  eylem: { kildim: 'Salat abe', kazayaEkle: 'Qadaal ossa', inceleyin: 'Ubla' },
   kanal: {
     genel: 'Inkih warsa',
     muhafiz: 'Salat Dacrisiyya',
@@ -57,6 +57,8 @@ export const bildirim: Sozluk['bildirim'] = {
   },
   gunSonu: {
     baslik: 'Asaaku ma duudumin · gexso',
-    govde: 'Ayro duddumam dumak abteen salat calaamisseenik, sinni gexso tatrusta.',
+    tekBaslik: '{gun} · {vakit} calaamat mali',
+    govde: 'Abteenik calaamisa. Ellecabo: Dohori culta wakti.',
   },
+  geceSorusu: { baslik: 'Qisha salat abteenii?' },
 };

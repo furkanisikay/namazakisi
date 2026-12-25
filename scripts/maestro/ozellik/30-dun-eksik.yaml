@@ -1,0 +1,20 @@
+# tohum: duneksik
+# hazirlik: sabah
+# Sabah sorusu: dunun yatsisi isaretsiz. Seri sayisi bekler (kum saati), kart tek dokunusla sorar;
+# "Kıldım" dune yazar, dua satiri cikar ve kum saati yerini aleve birakir.
+appId: com.furkanisikay.namazakisi
+---
+- runFlow: _acilis.yaml
+- extendedWaitUntil:
+    visible:
+      id: "dun-eksik-kildim"
+    timeout: 60000
+- takeScreenshot: ozk/30-dun-eksik-soru
+- tapOn:
+    id: "dun-eksik-kildim"
+- takeScreenshot: ozk/30-dun-eksik-kildim
+- extendedWaitUntil:
+    notVisible:
+      id: "durum-dun-eksik-tamam"
+    timeout: 30000
+- takeScreenshot: ozk/30-dun-eksik-sonra

@@ -3,7 +3,7 @@ import type { Sozluk } from '../tr';
 
 /** Çağrı (cuma, camiye, takvim, yatsı) "تۆ" + emir; işaretleme/muhasebe "ئێوە". Başlıkta dakika "خ". */
 export const bildirim: Sozluk['bildirim'] = {
-  eylem: { kildim: '✅ نوێژم کرد', kazayaEkle: 'بۆ قەزا زیاد بکەن', inceleyin: 'پێداچوونەوە' },
+  eylem: { kildim: 'نوێژم کرد', kazayaEkle: 'بۆ قەزا زیاد بکەن', inceleyin: 'پێداچوونەوە' },
   kanal: {
     genel: 'ئاگادارکردنەوە گشتییەکان',
     muhafiz: 'پارێزەری نوێژ',
@@ -58,6 +58,8 @@ export const bildirim: Sozluk['bildirim'] = {
   },
   gunSonu: {
     baslik: 'ئەمڕۆ تەواو نەبووە · زنجیرە',
-    govde: 'ئەگەر پێش کۆتایی ڕۆژ ئەو نوێژانەی کردووتانە نیشانە بکەن، زنجیرەکەتان بەردەوام دەبێت.',
+    tekBaslik: '{gun} · {vakit} نیشانە نەکراوە',
+    govde: 'ئەگەر نوێژتان کردووە، نیشانەی بکەن. دوا کات: ھاتنی نیوەڕۆ.',
   },
+  geceSorusu: { baslik: 'نوێژی خەوتنانتان کردووە؟' },
 };

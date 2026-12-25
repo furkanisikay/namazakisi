@@ -38,6 +38,7 @@ const HARIC = new Set([
     'src/core/data/SeytanlaMucadeleIcerigi.ts',
     'src/core/data/VakitBildirimIcerikleri.ts',
     'src/core/data/SeriSozu.ts',
+    'src/core/data/davetSozleri.ts', // yalniz Turkce bildirim sozleri; obur diller sozlukten
     'src/core/data/gununAyetiHavuzu.ts', // QuranEnc/Tanzil birebir veri (üretilmiş)
     'src/core/data/ayetMealleri.ts', // QuranEnc birebir meal verisi (üretilmiş; Almanca ü/ö içerir)
     'src/core/data/sureAdlari.ts', // sûre adları: özel ad, çevrilmez

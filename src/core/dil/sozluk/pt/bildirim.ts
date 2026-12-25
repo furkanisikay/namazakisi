@@ -3,7 +3,7 @@ import type { Sozluk } from '../tr';
 
 /** Başlık önden okunur: vakit adı + süre ilk 16 karakterde. İbadete çağrı kısa kibar emir ("Vá para a mesquita"). */
 export const bildirim: Sozluk['bildirim'] = {
-  eylem: { kildim: '✅ Rezei', kazayaEkle: 'Marcar para repor', inceleyin: 'Rever' },
+  eylem: { kildim: 'Rezei', kazayaEkle: 'Marcar para repor', inceleyin: 'Rever' },
   kanal: {
     genel: 'Notificações gerais',
     muhafiz: 'Guardião da Oração',
@@ -58,6 +58,8 @@ export const bildirim: Sozluk['bildirim'] = {
   },
   gunSonu: {
     baslik: 'O dia não está completo · sequência',
-    govde: 'Se marcar as orações que rezou antes de o dia terminar, a sua sequência continua.',
+    tekBaslik: '{gun} · {vakit} por marcar',
+    govde: 'Se já rezou, marque-a. Prazo: até entrar Zuhr.',
   },
+  geceSorusu: { baslik: 'Já rezou Ishá?' },
 };

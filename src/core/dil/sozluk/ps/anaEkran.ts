@@ -47,6 +47,12 @@ export const anaEkran: Sozluk['anaEkran'] = {
     tamGunEki: cogul({ one: 'پنځه واړه وختونه بشپړ · +{n} نمره', other: 'پنځه واړه وختونه بشپړ · +{n} نمرې' }),
     nafileErisim: '{ad}، نفل، {durum}. د جزئیاتو لپاره یې کېکاږئ.',
   },
+  dunEksik: {
+    soru: 'که مو کړی وي، نښه یې کړئ. وروستۍ نېټه: د ماسپښین پیل، {saat}.',
+    kilmadim: 'نه مې دی کړی',
+    gunTamam: '{gun}: پنځه واړه وختونه بشپړ',
+    gec: '{vakit} نښه شو. وخت یې تېر شوی و، نو په لړۍ کې ونه شمېرل شو.',
+  },
   durumAlani: {
     gizle: 'نور خبرداري پټ کړئ',
     dahaFazlaErisim: cogul({ one: '{n} نور خبرداری: {liste}', other: '{n} نور خبرداري: {liste}' }),

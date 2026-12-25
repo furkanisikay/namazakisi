@@ -3,7 +3,7 @@ import type { Sozluk } from '../tr';
 
 /** İbadete çağrı olanlar (cuma, camiye, takvim, yatsı) "ته" + emir; işaretleme/muhasebe "تاسو". */
 export const bildirim: Sozluk['bildirim'] = {
-  eylem: { kildim: '✅ لمونځ مې وکړ', kazayaEkle: 'قضا ته اضافه', inceleyin: 'وګورئ' },
+  eylem: { kildim: 'لمونځ مې وکړ', kazayaEkle: 'قضا ته اضافه', inceleyin: 'وګورئ' },
   kanal: {
     genel: 'عمومي خبرتیاوې',
     muhafiz: 'د لمانځه ساتونکی',
@@ -58,6 +58,8 @@ export const bildirim: Sozluk['bildirim'] = {
   },
   gunSonu: {
     baslik: 'ورځ مو بشپړه نه کړه · لړۍ',
-    govde: 'که د ورځې له پای مخکې هغه لمونځونه نښه کړئ چې کړي مو دي، لړۍ مو دوام کوي.',
+    tekBaslik: '{gun} · {vakit} نښه شوي نه دي',
+    govde: 'که مو کړی وي، نښه یې کړئ. وروستۍ نېټه: د ماسپښین پیل.',
   },
+  geceSorusu: { baslik: 'د ماسخوتن لمونځ مو وکړ؟' },
 };

@@ -377,6 +377,7 @@ export const hatirlatma: Sozluk['hatirlatma'] = {
     dakika: 'Минут',
     yatsiOnce: 'Ястү{saat} вакытыннан иртәрәк сайлап булмый.',
     imsakSonra: 'Иртәнге{saat} вакытыннан соңрак сайлап булмый.',
+    geceSorusuOzet: 'Соңгы ястү искәртүеннән соң бер тапкыр, тавышсыз сорый',
   },
   vakitSayaci: {
     yokMetin: 'Намаз вакыты санагычы бу телефонда юк',

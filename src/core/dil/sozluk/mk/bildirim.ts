@@ -2,7 +2,7 @@ import { cogul } from '../../tipler';
 import type { Sozluk } from '../tr';
 
 export const bildirim: Sozluk['bildirim'] = {
-  eylem: { kildim: '✅ Клањав', kazayaEkle: 'Додајте во пропуштени', inceleyin: 'Прегледајте' },
+  eylem: { kildim: 'Клањав', kazayaEkle: 'Додајте во пропуштени', inceleyin: 'Прегледајте' },
   kanal: {
     genel: 'Општи известувања',
     muhafiz: 'Чувар на намазот',
@@ -60,6 +60,8 @@ export const bildirim: Sozluk['bildirim'] = {
   },
   gunSonu: {
     baslik: 'Денот не е целосен · низа',
-    govde: 'Ако ги означите клањаните намази пред крајот на денот, вашата низа продолжува.',
+    tekBaslik: '{gun} · не е означено: {vakit}',
+    govde: 'Ако клањавте, означете. Краен рок: почетокот на пладне-намазот.',
   },
+  geceSorusu: { baslik: 'Дали клањавте јација?' },
 };

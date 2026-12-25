@@ -47,6 +47,12 @@ export const anaEkran: Sozluk['anaEkran'] = {
     tamGunEki: cogul({ one: 'पाँचों नमाज़ें पूरी · +{n} पॉइंट', other: 'पाँचों नमाज़ें पूरी · +{n} पॉइंट' }),
     nafileErisim: '{ad}, नफ़्ल, {durum}। विवरण के लिए टैप करें।',
   },
+  dunEksik: {
+    soru: 'अगर आपने नमाज़ पढ़ ली है तो निशान लगाएं। आख़िरी समय: ज़ुहर शुरू होने तक, {saat}।',
+    kilmadim: 'नहीं पढ़ी',
+    gunTamam: '{gun}: पाँचों नमाज़ें पूरी',
+    gec: '{vakit} पर निशान लग गया। समय निकल चुका था, इसलिए सिलसिले में नहीं गिनी गई।',
+  },
   durumAlani: {
     gizle: 'बाक़ी चेतावनियां छिपाएं',
     dahaFazlaErisim: cogul({ one: '{n} और चेतावनी: {liste}', other: '{n} और चेतावनियां: {liste}' }),

@@ -4,21 +4,22 @@
  */
 import { kimliktenOran, muhafizGovdesiSec } from '../muhafizGovdesi';
 import { icerikMetniOlustur, uygunIcerikleriBul } from '../../data/SeytanlaMucadeleIcerigi';
-import { GIRIS_ICERIK_HAVUZU, bildirimGovdesiOlustur } from '../../utils/muhafizMetinYardimcisi';
+import { davetHavuzu, ikiSatir, tekSatir } from '../../icerik/davetSozu';
+import { bildirimGovdesiOlustur } from '../../utils/muhafizMetinYardimcisi';
 
 describe('muhafizGovdesiSec', () => {
-    it('çıkış yönü: mücadele havuzundan, oranla indekslenir (eski Math.floor(r·n) kuralı)', () => {
+    it('çıkış yönü: söz havuzu + mücadele havuzu tek listedir, oranla indekslenir', () => {
         const havuz = uygunIcerikleriBul('yatsi', 3);
         expect(havuz.length).toBeGreaterThan(1);
-        expect(muhafizGovdesiSec('yatsi', 3, 'cikisaDogru', () => 0)).toBe(icerikMetniOlustur(havuz[0]));
+        expect(muhafizGovdesiSec('yatsi', 3, 'cikisaDogru', () => 0)).toBe(tekSatir(davetHavuzu('cikisOrta')[0]));
         expect(muhafizGovdesiSec('yatsi', 3, 'cikisaDogru', () => 0.9999)).toBe(
             icerikMetniOlustur(havuz[havuz.length - 1])
         );
     });
 
-    it('giriş yönü: nötr havuz — mücadele havuzu KULLANILMAZ', () => {
+    it('giriş yönü: söz havuzu, iki satır — mücadele havuzu KULLANILMAZ', () => {
         for (const r of [0, 0.5, 0.99]) {
-            expect(GIRIS_ICERIK_HAVUZU[2]).toContain(muhafizGovdesiSec('ogle', 2, 'girisindenItibaren', () => r));
+            expect(davetHavuzu('girisHafif').map(ikiSatir)).toContain(muhafizGovdesiSec('ogle', 2, 'girisindenItibaren', () => r));
         }
     });
 

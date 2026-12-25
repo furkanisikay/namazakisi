@@ -47,6 +47,12 @@ export const anaEkran: Sozluk['anaEkran'] = {
     tamGunEki: cogul({ one: 'بەش ۋاخ تولۇق · +{n} نومۇر', other: 'بەش ۋاخ تولۇق · +{n} نومۇر' }),
     nafileErisim: '{ad}، نەپلە، {durum}. تەپسىلاتى ئۈچۈن چېكىڭ.',
   },
+  dunEksik: {
+    soru: 'ئوقۇغان بولسىڭىز بەلگىلەڭ. ئاخىرقى ۋاقىت: پېشىننىڭ كىرىشى، {saat}.',
+    kilmadim: 'ئوقۇمىدىم',
+    gunTamam: '{gun}: بەش ۋاخ تولۇق',
+    gec: '{vakit} بەلگىلەندى. ۋاقتى ئۆتۈپ كەتكەچكە ئۇدا كۈنلەرگە سانالمىدى.',
+  },
   durumAlani: {
     gizle: 'باشقا ئاگاھلاندۇرۇشلارنى يوشۇرۇڭ',
     dahaFazlaErisim: cogul({ one: 'يەنە {n} ئاگاھلاندۇرۇش: {liste}', other: 'يەنە {n} ئاگاھلاندۇرۇش: {liste}' }),

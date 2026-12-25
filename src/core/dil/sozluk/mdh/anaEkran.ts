@@ -47,6 +47,12 @@ export const anaEkran: Sozluk['anaEkran'] = {
     tamGunEki: cogul({ one: 'langun nu lima a sambayang · +{n} puntus', other: 'langun nu lima a sambayang · +{n} puntus' }),
     nafileErisim: '{ad}, sunnat, {durum}. I-tap para sa detalye.',
   },
+  dunEksik: {
+    soru: 'Amayka nasambayang nu, tandaan nu. Taman sa kaludep nu Dhuhur, {saat}.',
+    kilmadim: 'Da aku makasambayang',
+    gunTamam: '{gun}: langun nu lima a sambayang',
+    gec: 'Natandaan su {vakit}. Nalipus den su waktu, na da mabilang sa kasunud-sunud.',
+  },
   durumAlani: {
     gizle: 'Ilimun su salakaw a manga pakatawan',
     dahaFazlaErisim: cogul({ one: '{n} pan a pakatawan: {liste}', other: '{n} pan a pakatawan: {liste}' }),

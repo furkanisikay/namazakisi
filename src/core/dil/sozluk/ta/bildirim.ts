@@ -6,7 +6,7 @@ import type { Sozluk } from '../tr';
  * muhasebe ‑வும். Başlık önden okunur: vakit adı + süre ilk 16 karakterde ("{dk} நிமி").
  */
 export const bildirim: Sozluk['bildirim'] = {
-  eylem: { kildim: '✅ தொழுதேன்', kazayaEkle: 'களாவில் சேர்க்க', inceleyin: 'பார்க்க' },
+  eylem: { kildim: 'தொழுதேன்', kazayaEkle: 'களாவில் சேர்க்க', inceleyin: 'பார்க்க' },
   kanal: {
     genel: 'பொது அறிவிப்புகள்',
     muhafiz: 'தொழுகைக் காவலர்',
@@ -61,6 +61,8 @@ export const bildirim: Sozluk['bildirim'] = {
   },
   gunSonu: {
     baslik: 'இன்றைய நாள் நிறைவடையவில்லை · தொடர்',
-    govde: 'தொழுத தொழுகைகளை நாள் முடியும் முன் குறித்தால் உங்கள் தொடர் நீடிக்கும்.',
+    tekBaslik: '{gun} · {vakit} குறிக்கப்படவில்லை',
+    govde: 'தொழுதிருந்தால் குறிக்கவும். கடைசி நேரம்: லுஹர் தொடங்கும் வரை.',
   },
+  geceSorusu: { baslik: 'இஷா தொழுதீர்களா?' },
 };

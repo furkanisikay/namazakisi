@@ -47,6 +47,12 @@ export const anaEkran: Sozluk['anaEkran'] = {
     tamGunEki: cogul({ one: 'pʋʋs-rãmbã a nu wã fãa · +{n} sõore', other: 'pʋʋs-rãmbã a nu wã fãa · +{n} sõore' }),
     nafileErisim: '{ad}, naafɩla, {durum}. Dig-y n ges vẽnegrã.',
   },
+  dunEksik: {
+    soru: 'Y sã n pʋʋs-a, gʋls-y-a. Wakat baasgo: Zafar kẽeb, {saat}.',
+    kilmadim: 'M pa pʋʋs ye',
+    gunTamam: '{gun}: pʋʋs-rãmbã a nu wã fãa',
+    gec: 'B gʋlsa {vakit}. Wakatã ra loogame, tɩ b pa geel-a kellgã pʋgẽ ye.',
+  },
   durumAlani: {
     gizle: 'Solg-y kibar a taabã',
     dahaFazlaErisim: cogul({ one: '{n} kibar sẽn paase: {liste}', other: '{n} kibar sẽn paase: {liste}' }),

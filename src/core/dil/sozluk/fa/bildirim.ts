@@ -3,7 +3,7 @@ import type { Sozluk } from '../tr';
 
 /** İbadete çağrı (cuma, مسجد, takvim, عشا) "تو" + emir; işaretleme/muhasebe "شما". */
 export const bildirim: Sozluk['bildirim'] = {
-  eylem: { kildim: '✅ خواندم', kazayaEkle: 'افزودن به قضا', inceleyin: 'بررسی' },
+  eylem: { kildim: 'خواندم', kazayaEkle: 'افزودن به قضا', inceleyin: 'بررسی' },
   kanal: {
     genel: 'اعلان‌های عمومی',
     muhafiz: 'نگهبان نماز',
@@ -58,6 +58,8 @@ export const bildirim: Sozluk['bildirim'] = {
   },
   gunSonu: {
     baslik: 'روز کامل نشده · زنجیره',
-    govde: 'اگر نمازهایی را که خوانده‌اید پیش از پایان روز علامت بزنید، زنجیره‌تان ادامه می‌یابد.',
+    tekBaslik: '{gun} · {vakit} علامت نخورده',
+    govde: 'اگر خوانده‌اید، علامت بزنید. آخرین مهلت: آغاز وقت ظهر.',
   },
+  geceSorusu: { baslik: 'نماز عشا را خوانده‌اید؟' },
 };

@@ -2,7 +2,7 @@ import { cogul } from '../../tipler';
 import type { Sozluk } from '../tr';
 
 export const bildirim: Sozluk['bildirim'] = {
-  eylem: { kildim: '✅ Nasambeli', kazayaEkle: 'Bobakisa na qada', inceleyin: 'Botala' },
+  eylem: { kildim: 'Nasambeli', kazayaEkle: 'Bobakisa na qada', inceleyin: 'Botala' },
   kanal: {
     genel: 'Mayebisi ya ndɛngɛ nyɔnsɔ',
     muhafiz: 'Mokɛngɛli ya losambo',
@@ -60,6 +60,8 @@ export const bildirim: Sozluk['bildirim'] = {
   },
   gunSonu: {
     baslik: 'Lɛlɔ esili naino te · mokoba',
-    govde: 'Soki botii elembo na losambo oyo bosambeli liboso mokɔlɔ esila, mokoba na bino ekokoba.',
+    tekBaslik: '{gun} · {vakit} ezali na elembo te',
+    govde: 'Soki bosambeli yango, botia elembo. Ntango ya nsuka: ebandeli ya Dhuhr.',
   },
+  geceSorusu: { baslik: 'Bosambeli Isha?' },
 };

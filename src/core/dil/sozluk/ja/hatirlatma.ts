@@ -376,6 +376,7 @@ export const hatirlatma: Sozluk['hatirlatma'] = {
     dakika: '分',
     yatsiOnce: 'イシャー{saat}より前にはできません。',
     imsakSonra: 'ファジュル{saat}より後にはできません。',
+    geceSorusuOzet: '最後のイシャーの通知のあと、音なしで一度だけたずねます',
   },
   vakitSayaci: {
     yokMetin: 'このスマートフォンでは礼拝のカウントダウンを使えません',

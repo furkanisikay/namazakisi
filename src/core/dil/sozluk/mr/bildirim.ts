@@ -2,7 +2,7 @@ import { cogul } from '../../tipler';
 import type { Sozluk } from '../tr';
 
 export const bildirim: Sozluk['bildirim'] = {
-  eylem: { kildim: '✅ नमाज पढली', kazayaEkle: 'कजामध्ये जोडा', inceleyin: 'तपासा' },
+  eylem: { kildim: 'नमाज पढली', kazayaEkle: 'कजामध्ये जोडा', inceleyin: 'तपासा' },
   kanal: {
     genel: 'सामान्य सूचना',
     muhafiz: 'नमाज रक्षक',
@@ -57,6 +57,8 @@ export const bildirim: Sozluk['bildirim'] = {
   },
   gunSonu: {
     baslik: 'आजचा दिवस पूर्ण नाही · मालिका',
-    govde: 'दिवस संपण्यापूर्वी अदा केलेल्या नमाजची नोंद केल्यास तुमची मालिका सुरू राहील.',
+    tekBaslik: '{gun} · {vakit} ची नोंद नाही',
+    govde: 'नमाज अदा केली असल्यास नोंद करा. शेवटची वेळ: जोहर सुरू होईपर्यंत.',
   },
+  geceSorusu: { baslik: 'इशा अदा केली का?' },
 };

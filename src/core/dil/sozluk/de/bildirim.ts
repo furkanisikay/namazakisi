@@ -3,7 +3,7 @@ import type { Sozluk } from '../tr';
 
 /** Başlık önden okunur: vakit adı + süre ilk 16 karakterde. Çağrılar "Sie" + kısa emir. */
 export const bildirim: Sozluk['bildirim'] = {
-  eylem: { kildim: '✅ Gebetet', kazayaEkle: 'Als Nachholgebet', inceleyin: 'Ansehen' },
+  eylem: { kildim: 'Gebetet', kazayaEkle: 'Als Nachholgebet', inceleyin: 'Ansehen' },
   kanal: {
     genel: 'Allgemeine Benachrichtigungen',
     muhafiz: 'Gebetswächter',
@@ -58,6 +58,8 @@ export const bildirim: Sozluk['bildirim'] = {
   },
   gunSonu: {
     baslik: 'Tag nicht vollständig · Serie',
-    govde: 'Wenn Sie Ihre verrichteten Gebete vor Tagesende markieren, bleibt Ihre Serie erhalten.',
+    tekBaslik: '{gun} · {vakit} nicht markiert',
+    govde: 'Wenn Sie es gebetet haben, markieren Sie es. Frist: Beginn von Dhuhr.',
   },
+  geceSorusu: { baslik: 'Haben Sie Isha gebetet?' },
 };

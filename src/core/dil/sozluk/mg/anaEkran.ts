@@ -47,6 +47,12 @@ export const anaEkran: Sozluk['anaEkran'] = {
     tamGunEki: cogul({ one: 'soalat dimy rehetra · +{n} isa', other: 'soalat dimy rehetra · +{n} isa' }),
     nafileErisim: '{ad}, fanampiny, {durum}. Kitiho raha hijery ny antsipiriany.',
   },
+  dunEksik: {
+    soru: "Raha efa nataonao, mariho. Fe-potoana farany: fidiran'ny Zohr, {saat}.",
+    kilmadim: 'Tsy nataoko',
+    gunTamam: '{gun}: soalat dimy rehetra',
+    gec: "Voamarika ny {vakit}. Efa lasa ny fe-potoana ka tsy isaina amin'ny tohy.",
+  },
   durumAlani: {
     gizle: 'Afeno ireo fampitandremana hafa',
     dahaFazlaErisim: cogul({ one: 'Fampitandremana {n} hafa: {liste}', other: 'Fampitandremana {n} hafa: {liste}' }),

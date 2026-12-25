@@ -3,7 +3,7 @@ import type { Sozluk } from '../tr';
 
 /** İbadete çağrı olanlar "سەن" + emir (cuma, mescit, takvim, yatsı); işaretleme/muhasebe "سىز". */
 export const bildirim: Sozluk['bildirim'] = {
-  eylem: { kildim: '✅ ناماز ئوقۇدۇم', kazayaEkle: 'قازاغا قوشۇڭ', inceleyin: 'كۆرۈپ چىقىڭ' },
+  eylem: { kildim: 'ناماز ئوقۇدۇم', kazayaEkle: 'قازاغا قوشۇڭ', inceleyin: 'كۆرۈپ چىقىڭ' },
   kanal: {
     genel: 'ئادەتتىكى ئۇقتۇرۇشلار',
     muhafiz: 'ناماز قوغدىغۇچى',
@@ -58,6 +58,8 @@ export const bildirim: Sozluk['bildirim'] = {
   },
   gunSonu: {
     baslik: 'كۈننى تولۇقلىمىدىڭىز · ئۇدا كۈنلەر',
-    govde: 'ئوقۇغان نامازلىرىڭىزنى كۈن ئاخىرلىشىشتىن بۇرۇن بەلگىلىسىڭىز، ئۇدا كۈنلىرىڭىز داۋاملىشىدۇ.',
+    tekBaslik: '{gun} · {vakit} بەلگىلەنمىگەن',
+    govde: 'ئوقۇغان بولسىڭىز بەلگىلەڭ. ئاخىرقى ۋاقىت: پېشىننىڭ كىرىشى.',
   },
+  geceSorusu: { baslik: 'خۇپتەننى ئوقۇدىڭىزمۇ؟' },
 };

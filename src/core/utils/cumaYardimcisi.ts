@@ -11,6 +11,7 @@
  * tuzak (#13). Buraya ISO parse SOKMA.
  */
 
+import { davetSozu, tekSatir } from '../icerik/davetSozu';
 import { NamazAdi, namazAdiGoster } from '../constants/UygulamaSabitleri';
 import { aktifDil, bicim, metin } from '../dil/aktifDil';
 import { dakikaKisa, dakikaUzun } from '../dil/sure';
@@ -107,7 +108,9 @@ export function cumaNassi(): string {
  * önizle" AYNI kaynaktan okur. İbadete çağrı kaydı ("sen" + emir kipi, AGENTS.md istisnası).
  * Nass yalnız İLK tetikte: her tekrarda okunması hem gürültü hem nassın değerini aşındırır.
  */
-export const cumaBildirimMetni = (kalanDk: number, ilk: boolean): { baslik: string; govde: string } => {
+export const cumaBildirimMetni = (kalanDk: number, ilk: boolean, gun: Date = new Date()): { baslik: string; govde: string } => {
+  const soz = davetSozu('cuma', gun, ilk ? 0 : kalanDk);
+  if (soz) return { baslik: cumaBasligiOlustur(kalanDk), govde: tekSatir(soz) };
   const sure = dakikaUzun(kalanDk);
   const m = metin().bildirim.cuma;
   const nass = ilk ? cumaNassi() : '';

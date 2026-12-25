@@ -2,7 +2,7 @@ import { cogul } from '../../tipler';
 import type { Sozluk } from '../tr';
 
 export const bildirim: Sozluk['bildirim'] = {
-  eylem: { kildim: '✅ התפללתי', kazayaEkle: 'הוספה להשלמות', inceleyin: 'סקירה' },
+  eylem: { kildim: 'התפללתי', kazayaEkle: 'הוספה להשלמות', inceleyin: 'סקירה' },
   kanal: {
     genel: 'התראות כלליות',
     muhafiz: 'שומר התפילה',
@@ -57,6 +57,8 @@ export const bildirim: Sozluk['bildirim'] = {
   },
   gunSonu: {
     baslik: 'היום לא הושלם · רצף',
-    govde: 'אם תסמנו את התפילות שהתפללתם לפני שהיום מסתיים, הרצף שלכם יימשך.',
+    tekBaslik: '{gun} · לא סומן: {vakit}',
+    govde: 'אם התפללתם, סמנו זאת. המועד האחרון: כניסת זוהר.',
   },
+  geceSorusu: { baslik: 'התפללתם עשאא?' },
 };

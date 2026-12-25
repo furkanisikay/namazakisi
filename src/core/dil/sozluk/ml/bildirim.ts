@@ -2,7 +2,7 @@ import { cogul } from '../../tipler';
 import type { Sozluk } from '../tr';
 
 export const bildirim: Sozluk['bildirim'] = {
-  eylem: { kildim: '✅ നമസ്കരിച്ചു', kazayaEkle: 'ഖളാഅ് ആയി ചേർക്കുക', inceleyin: 'പരിശോധിക്കുക' },
+  eylem: { kildim: 'നമസ്കരിച്ചു', kazayaEkle: 'ഖളാഅ് ആയി ചേർക്കുക', inceleyin: 'പരിശോധിക്കുക' },
   kanal: {
     genel: 'പൊതു അറിയിപ്പുകൾ',
     muhafiz: 'നമസ്കാര കാവൽ',
@@ -57,6 +57,8 @@ export const bildirim: Sozluk['bildirim'] = {
   },
   gunSonu: {
     baslik: 'ഇന്ന് പൂർത്തിയായില്ല · തുടർച്ച',
-    govde: 'ദിവസം തീരും മുമ്പ് നമസ്കരിച്ചവ അടയാളപ്പെടുത്തിയാൽ നിങ്ങളുടെ തുടർച്ച നിലനിൽക്കും.',
+    tekBaslik: '{gun} · {vakit} അടയാളപ്പെടുത്തിയിട്ടില്ല',
+    govde: 'നമസ്കരിച്ചെങ്കിൽ അടയാളപ്പെടുത്തുക. അവസാന സമയം: ളുഹർ തുടങ്ങുന്നത് വരെ.',
   },
+  geceSorusu: { baslik: 'ഇശാ നമസ്കരിച്ചോ?' },
 };

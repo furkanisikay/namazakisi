@@ -2,7 +2,7 @@ import { cogul } from '../../tipler';
 import type { Sozluk } from '../tr';
 
 export const bildirim: Sozluk['bildirim'] = {
-  eylem: { kildim: '✅ M-am rugat', kazayaEkle: 'Adăugați la recuperare', inceleyin: 'Verificați' },
+  eylem: { kildim: 'M-am rugat', kazayaEkle: 'Adăugați la recuperare', inceleyin: 'Verificați' },
   kanal: {
     genel: 'Notificări generale',
     muhafiz: 'Gardianul rugăciunii',
@@ -61,6 +61,8 @@ export const bildirim: Sozluk['bildirim'] = {
   },
   gunSonu: {
     baslik: 'Ziua de azi nu e completă · serie',
-    govde: 'Dacă marcați rugăciunile efectuate înainte de sfârșitul zilei, seria continuă.',
+    tekBaslik: '{gun} · fără marcaj: {vakit}',
+    govde: 'Dacă ați efectuat-o, marcați-o. Termen: începutul lui Dhuhr.',
   },
+  geceSorusu: { baslik: 'Ați efectuat Ișa?' },
 };

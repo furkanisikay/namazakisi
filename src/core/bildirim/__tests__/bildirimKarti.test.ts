@@ -1,3 +1,4 @@
+import { davetSozu } from '../../icerik/davetSozu';
 import { aktifDiliKur, aktifDilSifirla, metin } from '../../dil/aktifDil';
 import { DILLER } from '../../dil/diller';
 import { basligiOlustur } from '../../utils/muhafizMetinYardimcisi';
@@ -73,8 +74,8 @@ describe('bildirimKarti', () => {
 
   it('vakit girdi, iftar, sahur ve gün sonu', () => {
     expect(vakitGirdiKarti('ogle')).toEqual({ ust: 'Öğle', buyuk: 'Vakit girdi', gok: 'ogle' });
-    expect(iftarGirdiKarti(t(17, 48).getTime())).toMatchObject({ ust: 'Akşam 17:48', buyuk: 'Hayırlı iftarlar!', omurDk: 10 });
-    expect(sahurBittiKarti(t(6, 48).getTime())).toMatchObject({ ust: 'İmsak 06:48', buyuk: 'Sahur Vakti Bitti!', omurDk: 10 });
+    expect(iftarGirdiKarti(t(17, 48).getTime())).toMatchObject({ ust: 'Akşam 17:48', buyuk: davetSozu('iftar', t(17, 48))!.baslik, omurDk: 10 });
+    expect(sahurBittiKarti(t(6, 48).getTime())).toMatchObject({ ust: 'İmsak 06:48', buyuk: davetSozu('orucBasladi', t(6, 48))!.baslik, omurDk: 10 });
     expect(gunSonuKarti(metin().bildirim.gunSonu.baslik)).toMatchObject({ ust: 'Seri', buyuk: 'Günü tamamlamadınız' });
   });
 

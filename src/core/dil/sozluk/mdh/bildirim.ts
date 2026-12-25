@@ -2,7 +2,7 @@ import { cogul } from '../../tipler';
 import type { Sozluk } from '../tr';
 
 export const bildirim: Sozluk['bildirim'] = {
-  eylem: { kildim: '✅ Midsambayang ako', kazayaEkle: 'Isulat sa qada', inceleyin: 'Ilay' },
+  eylem: { kildim: 'Midsambayang ako', kazayaEkle: 'Isulat sa qada', inceleyin: 'Ilay' },
   kanal: {
     genel: 'Manga notification',
     muhafiz: 'Bantay nu Sambayang',
@@ -57,6 +57,8 @@ export const bildirim: Sozluk['bildirim'] = {
   },
   gunSonu: {
     baslik: 'Da pan nasampay saguna a gay · kasunud-sunud',
-    govde: 'Amayka tandaan nu su manga sambayang a nasambayang nu sa di pan malipus su gay, ituluy su kasunud-sunud nu.',
+    tekBaslik: '{gun} · {vakit} a da natandaan',
+    govde: 'Amayka nasambayang nu, tandaan nu. Taman sa kaludep nu Dhuhur.',
   },
+  geceSorusu: { baslik: 'Nasambayang nu den su Isha?' },
 };

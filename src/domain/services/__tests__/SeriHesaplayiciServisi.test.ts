@@ -1061,7 +1061,7 @@ describe('SeriHesaplayiciServisi - Kirilan seri eski sayida kalmaz', () => {
     });
     const ilk = ilerlet(kirik, '2026-06-12', { '2026-06-12': 5 }).seriDurumu;
     expect(gosterilen(ilk)).toBe(1);
-    const son = ilerlet(ilk, '2026-06-13', { '2026-06-13': 5 });
+    const son = ilerlet(ilk, '2026-06-13', { '2026-06-12': 5, '2026-06-13': 5 });
     expect(gosterilen(son.seriDurumu)).toBe(24);
     expect(son.toparlanmaBasarili).toBe(true);
   });
@@ -1082,16 +1082,6 @@ describe('SeriHesaplayiciServisi - Kirilan seri eski sayida kalmaz', () => {
     expect(gosterilen(s.seriDurumu)).toBe(7);
     expect(s.seriDurumu.sonTamGun).toBe('2026-06-12');
     expect(s.kazanilanPuan).toBe(16 + 17);
-  });
-
-  test('kirildigi gorulen gun sonradan isaretlenince seri geri GELMEZ', () => {
-    const kirik = ilerlet(seri(5), '2026-06-12', { '2026-06-11': 4 }).seriDurumu;
-    const s = ilerlet(kirik, '2026-06-12', { '2026-06-11': 5 });
-    expect(gosterilen(s.seriDurumu)).toBe(0);
-    // Ertesi gun de, aradaki butun gunler doldurulsa da
-    const ertesi = ilerlet(s.seriDurumu, '2026-06-14', {}).seriDurumu;
-    const dolu = { '2026-06-11': 5, '2026-06-12': 5, '2026-06-13': 5 };
-    expect(gosterilen(ilerlet(ertesi, '2026-06-14', dolu).seriDurumu)).toBe(0);
   });
 
   test('kirik gorulen GUN o gun acilmadan tamamlanirsa yeni serinin ilk gunudur', () => {
@@ -1118,5 +1108,86 @@ describe('SeriHesaplayiciServisi - Kirilan seri eski sayida kalmaz', () => {
     const donuk = ilerlet(seri(5), '2026-06-13', {}, ozelGun('2026-06-11', '2026-06-14')).seriDurumu;
     const s = ilerlet(donuk, '2026-06-14', {});
     expect(gosterilen(s.seriDurumu)).toBe(5);
+  });
+
+  describe('gun ertesi gun ogle girince kapanir', () => {
+    /** Yatsisi GEC isaretlenmis (besinci) gun. */
+    const gecGun = (tarih: string): GunlukNamazlar => {
+      const g = gunluk(tarih, 5);
+      return { ...g, namazlar: g.namazlar.map((n, i) => (i === 4 ? { ...n, gec: true } : n)) };
+    };
+    const getir = (durum: SeriDurumu, bugun: string, gunler: GunlukNamazlar[], dunKapandi: boolean, bugunku = 0) =>
+      seriyiGunceleGetir(
+        durum,
+        islenmemisGunleriBul(durum, bugun).map((g) => gunler.find((k) => k.tarih === g) ?? gunluk(g, 0)),
+        gunluk(bugun, bugunku),
+        bugun,
+        ayarlar,
+        undefined,
+        dunKapandi
+      );
+    const dun = '2026-06-11';
+    const bugun = '2026-06-12';
+
+    test('ogleden once eksik dun seriyi kirmaz: sayi eski degerinde bekler, ogle girince 0 olur', () => {
+      const bekleyen = getir(seri(6), bugun, [gunluk(dun, 4)], false, 1);
+      expect(seriOzetiniOlustur(bekleyen.seriDurumu, ayarlar)).toMatchObject({ mevcutSeri: 6, bekleyenGun: dun });
+      expect(bekleyen.seriDegisti).toBe(true);
+      expect(getir(bekleyen.seriDurumu, bugun, [gunluk(dun, 4)], false, 1).seriDegisti).toBe(false);
+      const kapanan = getir(bekleyen.seriDurumu, bugun, [gunluk(dun, 4)], true, 2);
+      expect(seriOzetiniOlustur(kapanan.seriDurumu, ayarlar)).toMatchObject({ mevcutSeri: 0, bekleyenGun: null });
+    });
+
+    test('7. gunun yatsisi sabah isaretlenir: seri 7 olur, aksam 8', () => {
+      const bekleyen = getir(seri(6), bugun, [gunluk(dun, 4)], false).seriDurumu;
+      const sabah = getir(bekleyen, bugun, [gunluk(dun, 5)], false, 1).seriDurumu;
+      expect(seriOzetiniOlustur(sabah, ayarlar)).toMatchObject({ mevcutSeri: 7, bekleyenGun: null });
+      expect(gosterilen(getir(sabah, bugun, [gunluk(dun, 5)], true, 5).seriDurumu)).toBe(8);
+    });
+
+    test('ogleden sonra konan (gec) isaret seriyi geri getirmez, sonraki gunlerde de sayilmaz', () => {
+      const kirik = getir(seri(6), bugun, [gunluk(dun, 4)], true).seriDurumu;
+      const s = getir(kirik, bugun, [gecGun(dun)], true).seriDurumu;
+      expect(gosterilen(s)).toBe(0);
+      expect(gosterilen(getir(s, '2026-06-14', [gecGun(dun), gecGun(bugun), gecGun('2026-06-13')], true).seriDurumu)).toBe(0);
+    });
+
+    test('zamaninda konmus ama gec gorulen isaret (baska cihaz, bildirim) seriyi geri getirir', () => {
+      const kirik = getir(seri(6), bugun, [gunluk(dun, 4)], true).seriDurumu;
+      expect(gosterilen(getir(kirik, bugun, [gunluk(dun, 5)], true).seriDurumu)).toBe(7);
+    });
+
+    test('dunun isareti geri alininca seri ve bonus geri sarilir, yeniden isaretlenince geri gelir', () => {
+      const tam = getir(seri(6), bugun, [gunluk(dun, 5)], false).seriDurumu;
+      const geri = getir(tam, bugun, [gunluk(dun, 4)], false);
+      expect(seriOzetiniOlustur(geri.seriDurumu, ayarlar)).toMatchObject({ mevcutSeri: 6, bekleyenGun: dun });
+      expect(geri.kazanilanPuan).toBe(-17);
+      expect(gosterilen(getir(geri.seriDurumu, bugun, [gunluk(dun, 5)], false).seriDurumu)).toBe(7);
+    });
+
+    test('esik sonradan yukseltilirse tamamlanmis dun geri sarilmaz', () => {
+      const dusuk = { ...ayarlar, tamGunEsigi: 3 };
+      const tam = seriyiGunceleGetir(seri(6), [gunluk(dun, 3)], gunluk(bugun, 0), bugun, dusuk).seriDurumu;
+      expect(gosterilen(getir(tam, bugun, [gunluk(dun, 3)], true).seriDurumu)).toBe(7);
+    });
+
+    test('dun biten toparlanma geri alininca sayac da geri alinir', () => {
+      const toparlanan = seri(22, {
+        toparlanmaDurumu: { tamamlananGun: 1, baslangicTarihi: '2026-06-10', hedefGunSayisi: 2, oncekiSeri: 22 },
+      });
+      const tam = getir(toparlanan, bugun, [gunluk(dun, 5)], false);
+      expect(tam.toparlanmaBasarili).toBe(true);
+      expect(getir(tam.seriDurumu, bugun, [gunluk(dun, 4)], false).toparlanmaGeriAlindi).toBe(true);
+    });
+
+    test('iki gun once eksikse bekleme yok: o gun coktan kapandi', () => {
+      const s = getir(seri(6), '2026-06-13', [gunluk(dun, 4), gunluk(bugun, 4)], false).seriDurumu;
+      expect(seriOzetiniOlustur(s, ayarlar)).toMatchObject({ mevcutSeri: 0, bekleyenGun: null });
+    });
+
+    test('yeni kullanicinin ilk gunu ertesi sabah tamamlanirsa sayilir', () => {
+      const s = getir(bosSeriDurumuOlustur(), bugun, [gunluk(dun, 5)], false).seriDurumu;
+      expect(gosterilen(s)).toBe(1);
+    });
   });
 });

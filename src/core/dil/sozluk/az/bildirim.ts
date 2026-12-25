@@ -6,7 +6,7 @@ import type { Sozluk } from '../tr';
  * Başlıqda vaxt adı və müddət öndədir (ilk 16 simvol).
  */
 export const bildirim: Sozluk['bildirim'] = {
-  eylem: { kildim: '✅ Qıldım', kazayaEkle: 'Qəzaya əlavə et', inceleyin: 'Baxın' },
+  eylem: { kildim: 'Qıldım', kazayaEkle: 'Qəzaya əlavə et', inceleyin: 'Baxın' },
   kanal: {
     genel: 'Ümumi bildirişlər',
     muhafiz: 'Namaz Qoruyucusu',
@@ -61,6 +61,8 @@ export const bildirim: Sozluk['bildirim'] = {
   },
   gunSonu: {
     baslik: 'Günü tamamlamadınız · seriya',
-    govde: 'Qıldığınız namazları gün bitməmiş qeyd etsəniz, seriyanız davam edəcək.',
+    tekBaslik: '{gun} · {vakit} qeyd olunmayıb',
+    govde: 'Qılmısınızsa, qeyd edin. Son vaxt: zöhrün girişi.',
   },
+  geceSorusu: { baslik: 'İşanı qıldınız?' },
 };
