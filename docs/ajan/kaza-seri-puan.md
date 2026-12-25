@@ -41,7 +41,7 @@ Katmanlar: depolama `src/data/local/Depolama.ts` + `LocalNamazServisi` · puan/s
 - **`toparlanmaGunSayisi` kullanıcı ayarı değil uygulama kuralıdır (bugün 2): `localSeriAyarlariniGetir` diskteki değeri yok sayıp `VARSAYILAN_SERI_AYARLARI` değerini yazar (eksik alanları da tamamlar), `localSeriDurumunuGetir` süren toparlanmanın hedefini `toparlanmaHedefiniNormalize` (`core/seri/toparlanmaHedefi.ts`) ile çeker.** Kural 5 → 3 → 2 değişti, eski cihazda değer bayattır. Normalize hedefi asla YÜKSELTMEZ ve `tamamlananGun + 1`'in altına indirmez; aksi halde kart "2/2" der ama seri kurtarılmamış olur.
 - **Seri günü takvim günü DEĞİL, ERTESİ İMSAK'ta biter (`namazGunuHesapla`); takvim/harita/etiket üreten her tüketici aynı kaynağı kullanır.** Aksi halde gece 02:00'de bugün "gelecek" görünür. Ayrıntılar:
   - Kayma çift yönlüdür (yazın imsak ~03:30 → 04:00 BUGÜN; kışın ~06:40 → 05:30 DÜN); iki mevsim de test edilmeli.
-  - İmsak kaynağı `NamazVaktiHesaplayiciServisi`'dir; `KonumYoneticiServisi`'ye bağlanma — onun koordinatları üretimde hiç doldurulmaz (`koordinatlarAyarla`/`durumYukle` yalnız testlerden çağrılır), bağımlılık sessizce ölü doğar. `{lat:0,lng:0}` "yapılandırılmadı" nöbetçisidir.
+  - İmsak kaynağı `NamazVaktiHesaplayiciServisi`'dir (açılışta ve konum yaymasında hidrate edilen tek kaynak). `{lat:0,lng:0}` "yapılandırılmadı" nöbetçisidir.
   - Kaynak yoksa `SeriAyarlari.gunBitisSaati` (05:00) yedeğidir (alan deprecated değil). Sağlayıcı `namazGunuHesapla`'nın 3. parametresiyle enjekte edilir. `sonTamGun`/`bugunOncesi.tarih` düz ISO dizesi olduğu için sınır kayınca kayıt bozulmaz.
 - **Gün sınırını render'da singleton'dan okuma, state'te tut (`useSeriAyi`): ilk değer `useState`'te imsak kaynağına bakmadan (yedekle) üretilir, yeniden çözme `useEffect`'te `konum.koordinatlar` tetiğiyle yapılır, `setBugun` yalnız değer değişince.** İmsak kaynağı açılışta geç dolar, her render'da hesaplamak değeri zıplatır. Bağımlılık dizisini atlama (`exhaustive-deps` warning'i).
 - **Gün tamlığı tek kaynak: `core/seri/gunTamMi.ts` (`SeriHesaplayiciServisi` oraya delege eder).** Harita gün-bazlı gerçeği, başlık motorun sayısını (toparlanma dahil) gösterir; çelişebilmeleri bilinçli kapsam dışıdır.
@@ -51,7 +51,7 @@ Katmanlar: depolama `src/data/local/Depolama.ts` + `LocalNamazServisi` · puan/s
 
 `SeriSayacBildirimServisi` + `themeType: 'seri'`, native chronometer.
 
-- **Hedef "şu andan sonraki İLK imsak"tır (`core/seri/seriGunSonu.ts > sonrakiImsakVaktiBul`), yarınınki değil.** 02:00'de seri gününün sonu bugünün imsağıdır; kaynak `NamazVaktiHesaplayiciServisi`, `KonumYoneticiServisi`'ye bağımlılık EKLEME (bkz. yukarı).
+- **Hedef "şu andan sonraki İLK imsak"tır (`core/seri/seriGunSonu.ts > sonrakiImsakVaktiBul`), yarınınki değil.** 02:00'de seri gününün sonu bugünün imsağıdır; kaynak `NamazVaktiHesaplayiciServisi` (bkz. yukarı).
 - **Chronometer hedefte DURMAZ → `CountdownConfig.autoDismissAtTarget` native `setTimeoutAfter` kurar (varsayılan `false`, diğer sayaçlar etkilenmez).**
 - **`ArkaplanGorevServisi` tazelemesi ZORUNLU ve muhafız erken dönüşlerinden ÖNCE.** `startCountdown` yalnız JS'ten çağrılabilir; pencere (imsak−2 sa) kullanıcının uygulamayı açmadığı saattir. Girdiler ham depolamadan hazırlanır (`SeriSayacHazirlayici`, arka planda Redux yok), servis store'suzdur. Gün zaten tamsa sayaç çıkmaz; "gün" = `namazGunuHesapla` seri günü.
 

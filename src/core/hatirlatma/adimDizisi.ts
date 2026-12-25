@@ -17,7 +17,7 @@
  * Bu dosya `core/nafile/nafileAdimlari.ts`'in genellemesidir; nafile kendi
  * sabitleriyle bunun üstüne kuruludur (nafile testleri değişmeden geçer).
  */
-import type { SeviyeAyari, Siklik, UyariKanallari, VakitMuhafizAyari } from '../muhafiz/matrisTipleri';
+import type { SeviyeAyari, Siklik, UyariKanallari } from '../muhafiz/matrisTipleri';
 import { VARSAYILAN_SES } from '../muhafiz/matrisTipleri';
 import { ozelSesMi } from '../muhafiz/sesKimligi';
 import type { PencereYonu } from '../muhafiz/pencereTipleri';
@@ -268,16 +268,6 @@ export function adimAlarmSesleri(ayarlar: readonly AdimliAyar[]): string[] {
         }
     }
     return [...sesler];
-}
-
-/**
- * Bildirim KANALI ihtiyacı (ortak muhafız kanal uzayı): yalnız açık ayarlar.
- * `MuhafizKanalServisi` hem oluştururken hem çöp toplarken bunu okur.
- */
-export function adimKanalAyarlari(ayarlar: readonly (AdimliAyar & { yon?: PencereYonu })[]): VakitMuhafizAyari[] {
-    return ayarlar
-        .filter((a) => a.aktif)
-        .map((a) => ({ yon: a.yon ?? 'cikisaDogru', seviyeler: a.adimlar }));
 }
 
 /** Bir ayarın YAPISAL yükü: adım sayısı, sesli adım, tekrarlı adım, tekrar yoğunluğu, alarm. */

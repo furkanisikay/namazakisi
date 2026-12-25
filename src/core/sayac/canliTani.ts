@@ -159,9 +159,6 @@ export interface CanliTeshis {
 /** Samsung One UI 8 için ekranda gösterilen yönlendirme (ikincil kaynaklara dayanır). */
 export const samsungCanliBildirimIpucu = (): string => metin().nowBar.tani.samsungIpucu;
 
-/** `yedekGosterilsinMi` "hayır" ölçümünde yedeği durdurur — kart bunu söyler (sessiz sapma yok). */
-export const yedekDurduNotu = (): string => metin().nowBar.tani.yedekDurdu;
-
 const saatMetni = (ms: number): string => {
   const d = new Date(ms);
   return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;

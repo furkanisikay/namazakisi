@@ -364,38 +364,6 @@ export const localVerileriSenkronizasyonIcinAl = async (): Promise<
 };
 
 /**
- * Tum local namaz verilerini temizler (tum gun-anahtarlari + eski blob)
- */
-export const localVerileriTemizle = async (): Promise<void> => {
-  // Once gocu tamamla: askida kalan bir gocun, silme sonrasi bayat blob'dan veri "diriltmesini"
-  // engeller (goc bitince bayrak set olur, sonraki goc calismaz).
-  await migrasyonyiGarantile();
-  const anahtarlar = await Depolama.onEkiOlanAnahtarlar(
-    DEPOLAMA_ANAHTARLARI.NAMAZ_GUN_ONEK
-  );
-  await Depolama.cogunuSil(anahtarlar);
-  await AsyncStorage.removeItem(DEPOLAMA_ANAHTARLARI.NAMAZ_VERILERI);
-  kayitDegistiBildir();
-};
-
-/**
- * Son senkronizasyon zamanini kaydeder
- */
-export const sonSenkronizasyonuKaydet = async (): Promise<void> => {
-  await AsyncStorage.setItem(
-    DEPOLAMA_ANAHTARLARI.SON_SENKRONIZASYON,
-    new Date().toISOString()
-  );
-};
-
-/**
- * Son senkronizasyon zamanini getirir
- */
-export const sonSenkronizasyonuAl = async (): Promise<string | null> => {
-  return await AsyncStorage.getItem(DEPOLAMA_ANAHTARLARI.SON_SENKRONIZASYON);
-};
-
-/**
  * Belirli bir tarih icin "kilinan" olarak isaretlenmis vakitleri dondurur.
  * Muhafiz storage key'ini (MUHAFIZ_AYARLARI_kilinan_<tarih>) okur;
  * ArkaplanMuhafiz ve VakitSayac servisleri ayni kaydi paylasir.

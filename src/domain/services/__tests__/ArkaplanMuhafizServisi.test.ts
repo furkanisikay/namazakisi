@@ -922,6 +922,25 @@ describe('ArkaplanMuhafizServisi - Kullanici tetikli akislar (kildim/kilmadim)',
         expect(JSON.parse(kayit![1])).toContain('aksam');
     });
 
+    test('ayni anda isaretlenen iki vaktin IKISI de kaydedilir (kayip yazma yok)', async () => {
+        const bugun = bugunuAl();
+        const kilinanAnahtar = `muhafiz_ayarlari_kilinan_${bugun}`;
+        const depo: Record<string, string> = { [kilinanAnahtar]: JSON.stringify(['imsak']) };
+        (AsyncStorage.getItem as jest.Mock).mockImplementation((key: string) => Promise.resolve(depo[key] ?? null));
+        (AsyncStorage.setItem as jest.Mock).mockImplementation((key: string, deger: string) => {
+            depo[key] = deger;
+            return Promise.resolve(null);
+        });
+
+        await Promise.all([
+            servis.vakitBildirimleriniIptalEt('ogle', bugun),
+            servis.vakitBildirimleriniIptalEt('ikindi', bugun),
+            servis.vakitKilindisiniGeriAl('imsak', bugun),
+        ]);
+
+        expect(JSON.parse(depo[kilinanAnahtar]).sort()).toEqual(['ikindi', 'ogle']);
+    });
+
     test('vakitKilindisiniGeriAl: kilinan listesinden cikarir ve bildirimleri YENIDEN planlar', async () => {
         // this.ayarlar dolsun ki geri-alma sonrasi yeniden planlama tetiklensin.
         await servis.yapilandirVePlanla({

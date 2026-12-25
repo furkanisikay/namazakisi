@@ -16,15 +16,12 @@ import { VARSAYILAN_PENCERE_YONU } from './pencereTipleri';
 import { sesGorunenAdi } from './sesKimligi';
 import { adimKapaliMi, kanalAcikMi } from './kanalKumesi';
 import { gercekTekrarDk } from './planButcesi';
-import { bicim, canli, metin } from '../dil/aktifDil';
+import { bicim, metin } from '../dil/aktifDil';
 
 /** Ozette gosterilen kanallar — GOSTERIM SIRASI budur (bildirim, sesli, titresim, alarm). */
 export type OzetKanali = 'bildirim' | 'sesli' | 'titresim' | 'alarm';
 
 export const OZET_KANAL_SIRASI: readonly OzetKanali[] = ['bildirim', 'sesli', 'titresim', 'alarm'];
-
-/** Kanalin cumle icindeki adi (kucuk harf; Turkce `toLowerCase` tuzagi yok — sabit). */
-export const OZET_KANAL_ADLARI: Readonly<Record<OzetKanali, string>> = canli((s) => s.muhafizAyar.ozet.kanal);
 
 export interface AdimOzeti {
   /** Hicbir kanal acik degil — "Kapali" (motorun dili: uyari GELMEZ). */

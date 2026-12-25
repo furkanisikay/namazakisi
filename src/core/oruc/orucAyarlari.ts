@@ -35,9 +35,6 @@ export const ORUC_ADIM_KISITLARI: AdimKisitlari = {
 /** Haftanın günü, `Date.getDay()` ile aynı: 1 pazartesi, 4 perşembe. */
 export type HaftaGunuNo = 0 | 1 | 2 | 3 | 4 | 5 | 6;
 
-/** Ekranın sunduğu haftalık sünnet günleri (Diyanet: pazartesi ve perşembe). */
-export const ORUC_HAFTA_GUNLERI: readonly HaftaGunuNo[] = [1, 4];
-
 export interface OrucGunleri {
     /** Ramazan günleri (Diyanet tablosu) kendiliğinden oruç günü. */
     ramazan: boolean;

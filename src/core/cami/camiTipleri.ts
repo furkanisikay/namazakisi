@@ -29,8 +29,6 @@ export const ALAN_ADIM_M = 5;
  */
 export const OLCEK_MIN = 1;
 export const OLCEK_MAX = 3;
-/** Ekrandaki adım (%10). */
-export const OLCEK_ADIM = 0.1;
 /** "Bulunduğum yeri ekle" ile eklenen yerin başlangıç alanı (m). */
 export const KULLANICI_YERI_ALAN_M = 20;
 /** Bina poligonunun dışına taşan avlu/giriş için tolerans (m). */
@@ -81,8 +79,6 @@ export const HIZ_DURGUN_MPS = 0.5;
 /** Karar eşikleri: puan ≥ OTOMATIK → aç, ≥ SOR → sor, altı → hiçbir şey. */
 export const GUVEN_OTOMATIK_ESIK = 75;
 export const GUVEN_SOR_ESIK = 50;
-/** "Camide misiniz?" sorusunun en uzun geçerliliği (dk) — vakit penceresi daha erken biterse o. */
-export const SORU_AZAMI_DK = 30;
 
 /** Yenileme çemberinin taze konum sınırı ve patlama koruması (şehir takibiyle AYNI değerler). */
 export const KONUM_TAZELIK_MS = 2 * 60 * 1000;

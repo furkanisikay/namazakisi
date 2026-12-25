@@ -33,6 +33,7 @@ import { konumDegisimBildirimiGonder } from './KonumBildirimServisi';
 import * as Location from 'expo-location';
 import * as TaskManager from 'expo-task-manager';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { otoKonumKaydiniYamala } from '../../data/local/LocalKonumServisi';
 import { mesafeHesapla } from '../../core/utils/MesafeHesaplayici';
 import { Logger } from '../../core/utils/Logger';
 import { baglamHazir } from './baglamHazir';
@@ -216,10 +217,7 @@ TaskManager.defineTask(KONUM_GEOFENCE_GOREVI, async ({ data, error }: TaskManage
         // onarımı 15 dakikalık arka plan görevi üstlenir.
         if (!yeniKonum || !konumTazeMi(yeniKonum.timestamp, simdi)) {
             Logger.warn('KonumTakip', 'Taze konum yok, bolge yeniden kurulmuyor (dongu korumasi)');
-            await AsyncStorage.setItem(KONUM_DEPOLAMA_ANAHTARI, JSON.stringify({
-                ...konumAyarlari,
-                sonGeofenceOlayi: new Date(simdi).toISOString(),
-            }));
+            await otoKonumKaydiniYamala({ sonGeofenceOlayi: new Date(simdi).toISOString() });
             return;
         }
 
@@ -304,11 +302,7 @@ export async function yeniKonumuUygula(
 
         if (mesafe < esikMesafe) {
             Logger.info('KonumTakip', 'Mesafe esigi asilmadi, konum guncelleme atlanıyor');
-            await AsyncStorage.setItem(KONUM_DEPOLAMA_ANAHTARI, JSON.stringify({
-                ...konumAyarlari,
-                sonGpsGuncellemesi: simdi,
-                ...ekAlanlar,
-            }));
+            await otoKonumKaydiniYamala({ sonGpsGuncellemesi: simdi, ...ekAlanlar });
             return false;
         }
     }
@@ -332,8 +326,22 @@ export async function yeniKonumuUygula(
         Logger.warn('KonumTakip', 'Reverse geocoding hatasi:', geoError);
     }
 
+    // Adres sorgusu saniyeler sürebilir: yazım, kaydın O ANKİ hâline yapılır.
+    const yazildi = await otoKonumKaydiniYamala({
+        koordinatlar: { lat: yeniLat, lng: yeniLng },
+        gpsAdres: gpsAdres,
+        sonGpsGuncellemesi: simdi,
+        ulkeKodu,
+        dunyaSehri: null,
+        ...ekAlanlar,
+    });
+    if (!yazildi) {
+        Logger.info('KonumTakip', 'Kullanici arada konumu elle secti, otomatik konum yazilmadi');
+        return false;
+    }
+
     // D-14: vakitler (yuvarlanmamış, ±1 dk) ve yer adı değişmiyorsa ~17 tüketicinin
-    // sil-kur turuna gerek yok. Koordinat yine YAZILIR (sonraki turlar ve kıble yeni
+    // sil-kur turuna gerek yok. Koordinat yukarıda YAZILDI (sonraki turlar ve kıble yeni
     // noktadan okusun); yalnız yayma atlanır. Seferîlik kartı ucuzdur ve vakitten
     // bağımsızdır (30 km dönüş sıfırlaması) → doğrudan beslenir.
     if (
@@ -348,15 +356,6 @@ export async function yeniKonumuUygula(
             simdi: new Date(),
         })
     ) {
-        await AsyncStorage.setItem(KONUM_DEPOLAMA_ANAHTARI, JSON.stringify({
-            ...konumAyarlari,
-            koordinatlar: { lat: yeniLat, lng: yeniLng },
-            gpsAdres: gpsAdres,
-            sonGpsGuncellemesi: simdi,
-            ulkeKodu,
-            dunyaSehri: null,
-            ...ekAlanlar,
-        }));
         Logger.info('KonumTakip', 'Konum guncellendi; vakitler ve yer adi degismedi, yayma atlandi');
         try {
             const { SeferilikServisi } = require('./SeferilikServisi') as typeof import('./SeferilikServisi');
@@ -367,16 +366,6 @@ export async function yeniKonumuUygula(
         return true;
     }
 
-    // Konum ayarlarini guncelle (bilinmeyen alanlar korunur)
-    await AsyncStorage.setItem(KONUM_DEPOLAMA_ANAHTARI, JSON.stringify({
-        ...konumAyarlari,
-        koordinatlar: { lat: yeniLat, lng: yeniLng },
-        gpsAdres: gpsAdres,
-        sonGpsGuncellemesi: simdi,
-        ulkeKodu,
-        dunyaSehri: null,
-        ...ekAlanlar,
-    }));
     Logger.info('KonumTakip', 'Konum guncellendi');
 
     // =====================================================

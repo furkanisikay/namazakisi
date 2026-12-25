@@ -113,6 +113,19 @@ describe('LocalNafileServisi', () => {
             expect(anahtar).toBe(DEPOLAMA_ANAHTARLARI.NAFILE_KILINAN);
             expect(JSON.parse(deger)).toEqual({ '2026-10-12': ['teheccud'], '2026-10-13': ['kusluk'] });
         });
+        it('aynı anda işaretlenen iki nafilenin ikisi de kalır', async () => {
+            let depo: string | null = null;
+            getItem.mockImplementation(() => Promise.resolve(depo));
+            setItem.mockImplementation((_anahtar: string, deger: string) => {
+                depo = deger;
+                return Promise.resolve();
+            });
+            await Promise.all([
+                LocalNafileServisi.kilindiIsaretle('2026-10-13', 'kusluk', '2026-10-13'),
+                LocalNafileServisi.kilindiIsaretle('2026-10-13', 'teheccud', '2026-10-13'),
+            ]);
+            expect((await LocalNafileServisi.getKilinanlar())['2026-10-13']).toHaveLength(2);
+        });
         it('okuma asla reddetmez', async () => {
             getItem.mockResolvedValue('{bozuk');
             await expect(LocalNafileServisi.getKilinanlar()).resolves.toEqual({});

@@ -341,26 +341,6 @@ export const localToplamKilinanNamaziKaydet = async (
 };
 
 /**
- * Toplam kilinin namaz sayisini arttirir
- */
-export const localToplamKilinanNamaziArttir = async (
-  miktar: number = 1
-): Promise<ApiYanit<number>> => {
-  try {
-    const mevcutYanit = await localToplamKilinanNamaziGetir();
-    const mevcut = mevcutYanit.veri || 0;
-    const yeni = mevcut + miktar;
-    await localToplamKilinanNamaziKaydet(yeni);
-    return { basarili: true, veri: yeni };
-  } catch (error) {
-    return {
-      basarili: false,
-      hata: error instanceof Error ? error.message : 'Bilinmeyen hata',
-    };
-  }
-};
-
-/**
  * Toparlanma sayisini getirir
  */
 export const localToparlanmaSayisiniGetir = async (): Promise<
@@ -441,29 +421,6 @@ export const localMukemmelGunSayisiniGetir = async (): Promise<
       DEPOLAMA_ANAHTARLARI.MUKEMMEL_GUN_SAYISI
     );
     return { basarili: true, veri: veri ? parseInt(veri, 10) : 0 };
-  } catch (error) {
-    return {
-      basarili: false,
-      hata: error instanceof Error ? error.message : 'Bilinmeyen hata',
-    };
-  }
-};
-
-/**
- * Mukemmel gun sayisini arttirir
- */
-export const localMukemmelGunSayisiniArttir = async (): Promise<
-  ApiYanit<number>
-> => {
-  try {
-    const mevcutYanit = await localMukemmelGunSayisiniGetir();
-    const mevcut = mevcutYanit.veri || 0;
-    const yeni = mevcut + 1;
-    await AsyncStorage.setItem(
-      DEPOLAMA_ANAHTARLARI.MUKEMMEL_GUN_SAYISI,
-      yeni.toString()
-    );
-    return { basarili: true, veri: yeni };
   } catch (error) {
     return {
       basarili: false,
