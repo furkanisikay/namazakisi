@@ -5,6 +5,11 @@ Bu dosyada projenin tüm önemli değişiklikleri belgelenmiştir.
 Format [Keep a Changelog](https://keepachangelog.com/tr/1.0.0/) standardına dayanmaktadır.
 [Semantik Sürümleme](https://semver.org/lang/tr/) kullanılmaktadır.
 
+## [0.81.2] - 2026-12-25
+
+### Düzeltildi
+- [seri] en uzun seri kayıtlardan onarılır, sıfırlama kalıcı olur (#446)
+
 ## [0.81.1] - 2026-12-25
 
 ### Düzeltildi
