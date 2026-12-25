@@ -135,7 +135,7 @@ async function bolum(ad, fn) {
         await bekle(3000);
         cek('28-widget-galerisi');
         await dokun(await agac('galeri-sonuc'), /^Namaz Ak/i, 'uygulama satiri', { bekle: 4000 });
-        for (let i = 0; i < 12 && !bul(await agac(`galeri-sayfa-${i}`), new RegExp(`^${m('Seri')}(,|$)`, 'i')); i++) {
+        for (let i = 0; i < 12 && !bul(await agac(`galeri-sayfa-${i}`), /^(Günlük seri|Day streak)/i); i++) {
             s.idb('ui', 'swipe', '380', '500', '60', '500', '--duration', '0.3');
             await bekle(1500);
         }
