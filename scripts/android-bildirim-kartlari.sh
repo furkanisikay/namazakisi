@@ -23,7 +23,7 @@ cek() { # <dosya> <sira listesi> <duz>
   sleep 1
 }
 
-# Uc bildirim: en ustteki acik, digerleri kapali cizilir (alici her birini ayri gruba koyar).
+# Uc bildirim: en ustteki acik, digerleri kapali cizilir (giydir grup adi verir, sistem toplamaz).
 # Golgelikte sira yenilik/oneme gore; ucer ucer donmek her karti iki halde de gosterir.
 SAYI=$(node -p "require('./$ORNEKLER').length")
 AD() { node -p "require('./$ORNEKLER')[$1].ad"; }

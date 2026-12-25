@@ -121,6 +121,7 @@ HTTP MCP sunucusu YAZILMAZ (sürekli açık sunucu çevrimdışı vaadine aykır
 - **Sığma ölçümle** (`MetinOlcusu`, `StaticLayout`; punto ve yazı ölçeği dahil): kapalı kart 48dp'yi aşamaz, küçük satır sığmazsa ilk parçası yazılır; açık kart ~252dp'yi aşınca sistem satırı ortasından keser, bu yüzden `sigdir` puntoyu ve düzeni o tavana göre seçer; uzun söz bütün genişliği alır. Bildirime sığmayan meal "vakit girdi" havuzundan elenir (`BILDIRIME_SIGAN_METIN`), ayet yarıda kesilmez.
 - **SystemUI düzeni cihaz dilinin yönünde şişirir:** uygulama dilinin yönü `kart_ltr`/`kart_rtl` sarmalayıcısından gelir, sahne RTL'de aynalanır (onay işareti hariç).
 - Süre çubuğu bildirimin geldiği andaki payı gösterir ve ilerlemez; saniyelik sayaçlarda bu yüzden çubuk yoktur.
+- **Kart her bildirime bir grup adı verir:** grupsuz iki ve daha çok bildirimi sistem "başlık + gövde" satırlarına toplar, kartlar görünmez.
 - **notifee resimli kart çizemez:** iftar/imsak "vakit girdi" bildirimi expo ile planlanır (`omurDk` süresinde kalkar); ileri tarihli vakit sayacının notifee yer tutucusu görününce `asamaGecisiniIsle` yükündeki sayacı başlatıp kendini kaldırır.
 - **Görüntü alma:** `gh workflow run android-ekran-goruntuleri.yml --ref <dal> -f tur=ozellik -f akis_filtresi='^34-'`; örnekler `scripts/bildirim-karti-ornekleri.json`, gösteren alıcı yalnız debug derlemesinde (`src/debug/.../KartOnizlemeAlici.kt`).
 

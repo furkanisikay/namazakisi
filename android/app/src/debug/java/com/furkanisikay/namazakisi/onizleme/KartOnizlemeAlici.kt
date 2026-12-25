@@ -44,8 +44,6 @@ class KartOnizlemeAlici : BroadcastReceiver() {
                 .setSmallIcon(CountdownNotificationHelper.smallIconRes(context, ""))
                 .setContentTitle(baslik)
                 .setContentText(govde)
-                // Ayrı gruplar: sistem üç bildirimi tek satırlık listeye toplamasın.
-                .setGroup("ornek-$sira")
                 .setStyle(NotificationCompat.BigTextStyle().bigText(govde))
             o.optString("dugme").takeIf { it.isNotEmpty() }?.let { kurucu.addAction(0, it, CountdownNotificationHelper.launchPendingIntent(context)) }
             val bildirim = kurucu.build()

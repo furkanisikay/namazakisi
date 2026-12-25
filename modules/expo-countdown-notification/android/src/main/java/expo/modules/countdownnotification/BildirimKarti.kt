@@ -55,6 +55,8 @@ object BildirimKarti {
             .setCustomBigContentView(genis)
             .setCustomHeadsUpContentView(dar)
             .apply {
+                // Grupsuz bildirimleri sistem tek satırlık düz listeye toplar ve kart görünmez.
+                if (bildirim.group == null) setGroup("kart-${kart.gok}-${kart.sekil}")
                 if (kart.omurDk > 0 && Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) setTimeoutAfter(kart.omurDk * 60_000L)
             }
             .build()
