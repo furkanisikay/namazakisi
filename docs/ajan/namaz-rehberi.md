@@ -59,6 +59,8 @@ Ne zaman okunur: `NamazRehberiSayfasi`, `assets/rehber/`, `scripts/rehber/` ya d
 - Kısa ekran (≤620 dp) için ayrı yerleşim var; sekme çubuğu bu sayfada gizlenir.
 
 - **Figürün hareketi değişince el, parmak ve bilek her duruşta ve her geçişte yakından denetlenir** (iki figürde; önden, iki yandan, üstten): el bedene, öbür ele ya da kumaşa gömülmez, parmaklar bitişik ama tahta gibi düz değildir, bilek 40 dereceden çok yana bükülmez. Duada iki avuç hafif çukur, göğe bakar. Neden: bütün beden karesinde el küçük kaldığı için bozuk el fark edilmiyor. Ardından `duruslar-*.webp` küçük resimleri yeni figürle yeniden çekilir.
+- **Rükûya inerken eller önce iki yana iner, gövde eğilirken dizlere gelir.** Diyanet TV'nin namaz videosunda (`OQCaR6bS5fA`, 116-118. ve 208-210. sn) ve Fazilet Takvimi'nin tarifinde böyledir; Diyanet İlmihali bu ara hareketi ayrıca yazmaz. Yana inince ayakta beklenmez, tekbir eğilmeyle birlikte söylenir.
+- **Erkek secdede topuklarını birleştirir** (diz yere değince birleşir, kalkmadan ayrılır). Dayanağı Hz. Âişe hadisi (İbn Huzeyme, İbn Hibbân, Hâkim, Beyhakî) ve İbn Âbidîn. Diyanet İlmihali yalnız ayak parmaklarını kıbleye yöneltmeyi yazar; Şâfiî kaynaklar ayakları ayrı tutar. Kadın için kaynak bulunmadı, kadın figüründe değiştirilmez. Rükûdaki topuklar ayrı konudur, mezheplere göre değişir. İki kuralı üretim hattındaki `kural.py` denetler.
 - **Tuvalin boyutu değişince aynı karede yeniden çizilir** (`uygulama.js > boyut`): boyut atamak tuvali siler, sonraki kareye bırakılırsa sahne bir an kararır (adım metni uzayıp kısaldıkça olur).
 
 ## Metnin sığması
