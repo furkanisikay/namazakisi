@@ -23,7 +23,7 @@ cek() { # <dosya> <sira listesi> <duz>
   sleep 1
 }
 
-# Hareketli sahneler (Camideyim, Namazdayim): golgelik acikken 8 saniyelik kayit.
+# Hareketli sahneler (Camideyim, Namazdayim): golgelik acikken 14 saniyelik kayit (dongu 12 sn).
 if [ "$TEMA" = acik ]; then
   adb shell settings put global animator_duration_scale 1
   for ((i = 0; i < $(node -p "require('./$ORNEKLER').length"); i++)); do
@@ -33,7 +33,7 @@ if [ "$TEMA" = acik ]; then
     sleep 1
     adb shell cmd statusbar expand-notifications
     sleep 2
-    adb shell screenrecord --time-limit 8 --bit-rate 8000000 /sdcard/hareket.mp4 || true
+    adb shell screenrecord --time-limit 14 --bit-rate 8000000 /sdcard/hareket.mp4 || true
     adb pull /sdcard/hareket.mp4 "$CIKIS/$ad.mp4" >/dev/null || true
     adb shell cmd statusbar collapse
   done
