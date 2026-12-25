@@ -102,12 +102,12 @@ function ortala(k, d) { const r = d.getBoundingClientRect(), q = k.getBoundingCl
 const sigmaz = d => d.scrollWidth > d.clientWidth + 1 || d.scrollHeight > d.clientHeight + 1;
 function kucult(d, alt, yazilar = [d], tasar = sigmaz) { for (const y of yazilar) y.style.fontSize = ''; let p = parseFloat(getComputedStyle(yazilar[0]).fontSize); while (p > alt && tasar(d)) { p -= .5; for (const y of yazilar) y.style.fontSize = p + 'px'; } }
 // şeritteki duruş adı önce küçülür, yine sığmazsa kartı genişler
-function durusAdi(d) { const k = d.parentElement.style; k.minWidth = ''; kucult(d, 11); if (sigmaz(d)) { k.minWidth = '112px'; kucult(d, 10); } }
+function durusAdi(d) { const k = d.parentElement.style; k.minWidth = ''; kucult(d, 11); if (sigmaz(d)) { k.minWidth = '118px'; kucult(d, 10); } }
 const kumanda = () => { const k = document.querySelector('.kumanda'); kucult(k, 10, [...k.children]); };
 let olculen = '';
 // başlık ile rekât düğmesi tek satırda durur: ikinci satır alttaki düğmeleri ekrandan iter
 const genis = d => d.scrollWidth > d.clientWidth + 1;
-function baslikSigdir() { const b = document.querySelector('.bas'), h = $('ad'), r = $('rek'); b.classList.remove('iki', 'simge'); r.style.fontSize = ''; kucult(b, 15, [h], genis); if (genis(b)) kucult(b, 12, [r], genis); if (genis(b)) { h.style.fontSize = ''; b.classList.add('iki'); if (b.offsetHeight > 40) { b.classList.replace('iki', 'simge'); kucult(b, 12, [h], genis); } } }
+function baslikSigdir() { const b = document.querySelector('.bas'), h = $('ad'), r = $('rek'); b.classList.remove('iki', 'simge'); r.style.fontSize = ''; kucult(b, 15, [h], genis); if (genis(b)) kucult(b, 12, [r], genis); if (genis(b)) { h.style.fontSize = ''; b.classList.add('iki'); if (b.offsetHeight > 40 || genis(b)) { b.classList.replace('iki', 'simge'); kucult(b, 12, [h], genis); } } }
 function sigdir() {
   const k = innerWidth + 'x' + innerHeight; if (k === olculen) return; olculen = k;
   const kok = document.documentElement.style, sag = [$('ac'), document.querySelector('.odak')]; kok.setProperty('--sag', 'max-content'); kok.setProperty('--sag', kis(Math.ceil(Math.max(...sag.map(d => d.offsetWidth))), 70, 96) + 'px');
