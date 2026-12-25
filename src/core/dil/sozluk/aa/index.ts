@@ -41,4 +41,3 @@ import { yasayanSeri } from './yasayanSeri';
 import { ozelGun } from './ozelGun';
 
 export const aa: Sozluk = { ortak, vakit, tarih, sure, anaEkran, hesap, seferilik, kaza, seri, sade, muhafiz, icerik, otomasyon, bildirim, nafile, sayac, nowBar, ilerleme, muhafizAyar, takvim, ayarlar, konum, genel, cami, yedekleme, cihaz, kible, saat, anons, dilAyar, gununAyeti, yon, rakam, kurulum, hatirlatma, samimiyet, oruc, rehber, yasayanSeri, ozelGun };
-import { ozelGun } from './ozelGun';

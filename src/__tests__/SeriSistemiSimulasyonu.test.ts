@@ -307,7 +307,7 @@ describe('Seri Sistemi Entegrasyon Simulasyonu', () => {
   // En kritik ceza mantigi: toparlanma sirasinda bir gun kacirilirsa
   // (gunFarkiniHesapla(sonTam, bugun) > 1) tum seri bosSeriDurumuOlustur ile
   // SIFIRLANIR (SeriHesaplayiciServisi:336-345). Mutlu-yol disinda hic test yoktu.
-  test('Toparlanma sirasinda gun kacirilinca seri tamamen sifirlanir', () => {
+  test('Toparlanma sirasinda gun kacirilinca seri yeniden buza doner, silinmez', () => {
     let tarih = '2025-07-01';
     // 8 gunluk saglam seri
     for (let i = 0; i < 8; i++) {
@@ -324,19 +324,21 @@ describe('Seri Sistemi Entegrasyon Simulasyonu', () => {
     const toparlanmaSonTam = seriDurumu.sonTamGun; // toparlanmanin ilk gunu
 
     // Toparlanma sirasinda BIR GUN KACIR (arada bos gun olacak sekilde namaz YOK).
-    // sonTamGun ile bugun arasinda 2 gun fark -> toparlanma bozulmali.
+    // sonTamGun ile bugun arasinda 2 gun fark -> cozulme bastan baslar.
     const kacirilanGunSonrasi = gunEkle(toparlanmaSonTam!, 2);
     const sonuc = gunSimuleEt(kacirilanGunSonrasi, null);
 
     expect(sonuc.hesapSonucu.seriBozuldu).toBe(true);
-    // Ekranda sifir ve toparlanma hakki yok; kayit silinmez (yalniz kirik isaretlenir)
-    expect(seriOzetiniOlustur(seriDurumu)).toMatchObject({ mevcutSeri: 0, enUzunSeri: 8, toparlanmaDurumu: null });
+    // Sayac sifir gorunur, 8 gunluk seri buzun altinda bekler
+    expect(seriOzetiniOlustur(seriDurumu)).toMatchObject({
+      mevcutSeri: 0, enUzunSeri: 8, toparlanmaDurumu: { oncekiSeri: 8, tamamlananGun: 0 },
+    });
     expect(seriDurumu.kirikKontrolGunu).toBe(kacirilanGunSonrasi);
 
-    // Ertesi tam gun yeni serinin ilk gunudur
+    // Ertesi tam gun cozulmenin ilk gunudur
     const ertesi = gunEkle(kacirilanGunSonrasi, 1);
     gunSimuleEt(ertesi, tamNamazlar(ertesi));
-    expect(seriDurumu).toMatchObject({ mevcutSeri: 1, enUzunSeri: 8, toparlanmaDurumu: null });
+    expect(seriDurumu.toparlanmaDurumu).toMatchObject({ oncekiSeri: 8, tamamlananGun: 1 });
   });
 
   // ==================== tamGunEsigi (KISMI GUN) DAVRANISI ====================
