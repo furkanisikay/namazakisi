@@ -10,11 +10,13 @@ const betik = (ad, adres) => new Promise((tamam, olmadi) => {
   const b = document.createElement('script'), bitir = () => { b.remove(); const s = window.V3B?.[ad]; if (window.V3B) delete window.V3B[ad]; s ? tamam(s) : olmadi(Error(ad)); };
   b.src = adres; b.onload = b.onerror = bitir; document.head.append(b);
 });
-export async function oku(ad, adres) {
+/** duz: sıkıştırılmış JSON (âyet paketi), figür verisi değil */
+export async function oku(ad, adres, duz) {
   const s = await betik(ad, adres);
   let ham; if (Uint8Array.fromBase64) ham = Uint8Array.fromBase64(s);
   else { const q = atob(s); ham = new Uint8Array(q.length); for (let i = 0; i < q.length; i++) ham[i] = q.charCodeAt(i); } // düz döngü: Uint8Array.from eski WebView'de saniyeler sürer
   const b = await new Response(new Blob([ham]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+  if (duz) return JSON.parse(new TextDecoder().decode(b));
   const hn = new DataView(b).getUint32(0, true), h = JSON.parse(new TextDecoder().decode(new Uint8Array(b, 4, hn))), t0 = 4 + hn;
   const TIP = { u1: Uint8Array, i1: Int8Array, u2: Uint16Array, i2: Int16Array, u4: Uint32Array, f4: Float32Array };
   const al = k => {
@@ -85,9 +87,9 @@ class Kumas {
     this.mesh = new T.Mesh(q, mal); this.mesh.castShadow = this.mesh.receiveShadow = true; this.mesh.frustumCulled = false;
     if (g.ok) Object.assign(this, { ok: g.ok, oam: g.oam, oA: h.al(ad + '_oA'), oB: h.al(ad + '_oB'), oM: h.al(ad + '_oM'), oy: new Float32Array(n) });
   }
-  coz(i, f, bq, bt) {
+  coz(S, bq, bt) {
     const { n, nk, k, A, B, M, p, no, K, C, am, R, BI, BW } = this, m = n * 3; p.set(M);
-    const s = []; for (let j = 0; j < k; j++) { const c = (A[i * k + j] * (1 - f) + A[(i + 1) * k + j] * f) * am[j]; if (Math.abs(c) * (j < 24 ? 32767 : 90) > 2e-4) s.push(j * m, c); }
+    const s = []; for (let j = 0; j < k; j++) { let c = 0; for (const [i, w] of S) c += A[i * k + j] * w; c *= am[j]; if (Math.abs(c) * (j < 24 ? 32767 : 90) > 2e-4) s.push(j * m, c); }
     let q = 0; for (; q + 7 < s.length; q += 8) { const a = s[q], x = s[q + 1], b = s[q + 2], y = s[q + 3], c = s[q + 4], z = s[q + 5], d = s[q + 6], w = s[q + 7]; for (let v = 0; v < m; v++) p[v] += B[a + v] * x + B[b + v] * y + B[c + v] * z + B[d + v] * w; }
     for (; q < s.length; q += 2) { const a = s[q], x = s[q + 1]; for (let v = 0; v < m; v++) p[v] += B[a + v] * x; }
     for (let v = 0; v < n; v++) { // kemiklerle taşı, sapmayı yerel eksende ekle
@@ -112,7 +114,7 @@ class Kumas {
     }
     if (this.ok) {
       const { ok, oA, oB, oM, oam, oy, ao } = this; for (let v = 0; v < n; v++) oy[v] = oM[v];
-      for (let j = 0; j < ok; j++) { const c = (oA[i * ok + j] * (1 - f) + oA[(i + 1) * ok + j] * f) * oam[j] * 255; if (Math.abs(c) * 127 < 1.2) continue; const o = j * n; for (let v = 0; v < n; v++) oy[v] += oB[o + v] * c; }
+      for (let j = 0; j < ok; j++) { let c = 0; for (const [i, w] of S) c += oA[i * ok + j] * w; c *= oam[j] * 255; if (Math.abs(c) * 127 < 1.2) continue; const o = j * n; for (let v = 0; v < n; v++) oy[v] += oB[o + v] * c; }
       for (let v = 0; v < n; v++) ao[v] = kis(oy[v], 0, 255); for (let e = 0; e < nk; e++) ao[n + e] = (ao[K[e * 2]] + ao[K[e * 2 + 1]]) >> 1;
     }
     const a = this.mesh.geometry.attributes; a.position.needsUpdate = a.normal.needsUpdate = a.ao.needsUpdate = true;
@@ -174,18 +176,24 @@ export class Insan {
     s.yer = null; if (h.yer) { const y = h.yer; s.yer = { ...y, A: h.al('yer_oA'), B: h.al('yer_oB'), M: h.al('yer_oM') }; }
     return s;
   }
-  kare(t, yerDoku) {
-    t = kis(t, 0, this.N - 1.001); const i = Math.floor(t), f = t - i, nb = this.h.kemik, bm = this.isk.boneMatrices, q = this.kq, tt = this.kt, [lo, r] = this.h.kt, kao = this.kao;
+  /** ornek: [[kare, ağırlık], …] ya da tek kare. Ağırlıklar 1'e toplanır; geçişte iki ayrı hareketin kareleri karışır. */
+  kare(ornek, yerDoku) {
+    const S = []; for (const [t0, w] of typeof ornek === 'number' ? [[ornek, 1]] : ornek) { const t = kis(t0, 0, this.N - 1.001), i = Math.floor(t), f = t - i; S.push([i, w * (1 - f)], [i + 1, w * f]); }
+    const nb = this.h.kemik, bm = this.isk.boneMatrices, q = this.kq, tt = this.kt, [lo, r] = this.h.kt, kao = this.kao, Q_ = this.bq ||= new Float32Array(nb * 4), P_ = this.bt ||= new Float32Array(nb * 3), n0 = S[0][0] * nb;
     for (let b = 0; b < nb; b++) {
-      const a = (i * nb + b) * 4, c = a + nb * 4; let x = q[a] * (1 - f) + q[c] * f, y = q[a + 1] * (1 - f) + q[c + 1] * f, z = q[a + 2] * (1 - f) + q[c + 2] * f, w = q[a + 3] * (1 - f) + q[c + 3] * f; const l = 1 / Math.hypot(x, y, z, w); x *= l; y *= l; z *= l; w *= l; const Q_ = this.bq || (this.bq = new Float32Array(nb * 4)); Q_[b * 4] = x; Q_[b * 4 + 1] = y; Q_[b * 4 + 2] = z; Q_[b * 4 + 3] = w;
-      const u = (i * nb + b) * 3, v = u + nb * 3, o = b * 16;
-      bm[o] = 1 - 2 * (y * y + z * z); bm[o + 1] = 2 * (x * y + w * z); bm[o + 2] = 2 * (x * z - w * y); bm[o + 3] = kao ? (kao[i * nb + b] * (1 - f) + kao[(i + 1) * nb + b] * f) / 255 : 1;
+      let x = 0, y = 0, z = 0, w = 0, X = 0, Y = 0, Z = 0, K = 0; const a0 = (n0 + b) * 4;
+      for (const [i, g0] of S) {
+        const a = (i * nb + b) * 4, u = (i * nb + b) * 3, g = q[a] * q[a0] + q[a + 1] * q[a0 + 1] + q[a + 2] * q[a0 + 2] + q[a + 3] * q[a0 + 3] < 0 ? -g0 : g0; // uzak karelerin dörteyi ters işaretli olabilir
+        x += q[a] * g; y += q[a + 1] * g; z += q[a + 2] * g; w += q[a + 3] * g; X += tt[u] * g0; Y += tt[u + 1] * g0; Z += tt[u + 2] * g0; if (kao) K += kao[i * nb + b] * g0;
+      }
+      const l = 1 / Math.hypot(x, y, z, w), o = b * 16, c = b * 4; x *= l; y *= l; z *= l; w *= l; Q_[c] = x; Q_[c + 1] = y; Q_[c + 2] = z; Q_[c + 3] = w;
+      bm[o] = 1 - 2 * (y * y + z * z); bm[o + 1] = 2 * (x * y + w * z); bm[o + 2] = 2 * (x * z - w * y); bm[o + 3] = kao ? K / 255 : 1;
       bm[o + 4] = 2 * (x * y - w * z); bm[o + 5] = 1 - 2 * (x * x + z * z); bm[o + 6] = 2 * (y * z + w * x); bm[o + 7] = 0; bm[o + 8] = 2 * (x * z + w * y); bm[o + 9] = 2 * (y * z - w * x); bm[o + 10] = 1 - 2 * (x * x + y * y); bm[o + 11] = 0;
-      for (let j = 0; j < 3; j++) bm[o + 12 + j] = (this.bt || (this.bt = new Float32Array(nb * 3)))[b * 3 + j] = lo + (tt[u + j] * (1 - f) + tt[v + j] * f) * r; bm[o + 15] = 1;
+      bm[o + 12] = P_[b * 3] = lo + X * r; bm[o + 13] = P_[b * 3 + 1] = lo + Y * r; bm[o + 14] = P_[b * 3 + 2] = lo + Z * r; bm[o + 15] = 1;
     }
     U.otur.value = kis((1.05 - bm[this.h.bas * 16 + 2] * this.h.nok.bas[0] - bm[this.h.bas * 16 + 6] * this.h.nok.bas[1] - bm[this.h.bas * 16 + 10] * this.h.nok.bas[2] - bm[this.h.bas * 16 + 14]) / .15, 0, 1); // otururken çorap eteğin altında kalır
-    this.kumas.forEach(k => k.coz(i, f, this.bq, this.bt));
-    if (this.yer && yerDoku) { const { k, A, B, M, am } = this.yer, n = M.length, d = yerDoku.image.data, y = new Float32Array(M); for (let j = 0; j < k; j++) { const c = (A[i * k + j] * (1 - f) + A[(i + 1) * k + j] * f) * am[j] * 255, o = j * n; for (let v = 0; v < n; v++) y[v] += B[o + v] * c; } for (let v = 0; v < n; v++) d[v] = kis(y[v], 0, 255); yerDoku.needsUpdate = true; }
+    this.kumas.forEach(k => k.coz(S, this.bq, this.bt));
+    if (this.yer && yerDoku) { const { k, A, B, M, am } = this.yer, n = M.length, d = yerDoku.image.data, y = new Float32Array(M); for (let j = 0; j < k; j++) { let c = 0; for (const [i, w] of S) c += A[i * k + j] * w; c *= am[j] * 255; const o = j * n; for (let v = 0; v < n; v++) y[v] += B[o + v] * c; } for (let v = 0; v < n; v++) d[v] = kis(y[v], 0, 255); yerDoku.needsUpdate = true; }
   }
   nokta(b, p, c) { const m = this.isk.boneMatrices, o = b * 16, [x, y, z] = p; return c.set(m[o] * x + m[o + 4] * y + m[o + 8] * z + m[o + 12], m[o + 1] * x + m[o + 5] * y + m[o + 9] * z + m[o + 13], m[o + 2] * x + m[o + 6] * y + m[o + 10] * z + m[o + 14]); }
 }

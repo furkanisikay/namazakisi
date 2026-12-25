@@ -4,7 +4,7 @@ title: Gizlilik Politikası — Namaz Akışı
 
 # Gizlilik Politikası — Namaz Akışı
 
-**Son güncelleme:** 23 Kasım 2026
+**Son güncelleme:** 24 Aralık 2026
 
 Namaz Akışı, hiçbir kişisel verinizi toplamaz, saklamaz veya üçüncü taraflarla
 paylaşmaz. Uygulamayı kullanmak için hesap açmanız gerekmez.
@@ -124,6 +124,10 @@ durumlarda ve yalnızca bilgi **indirmek** için kullanılır:
    harita uygulamasında olduğu gibi yalnızca ekranda baktığınız bölgenin görselleri
    istenir; konumunuz, cami bilgileriniz ya da başka bir bilginiz gönderilmez.
    Haritayı açmazsanız bu indirme de olmaz.
+4. **Kur'an kaydı:** Namaz rehberinde "Sesli" açıkken okunan âyetlerin hafız kaydı
+   `cdn.islamic.network` adresinden bir kez indirilir, sonra telefonunuzdan çalar.
+   İstekte yalnızca kaydın numarası yer alır; size ait hiçbir bilgi gönderilmez.
+   Sesli okumayı açmazsanız bu indirme de olmaz.
 
 ## Verilerinizin saklanması
 

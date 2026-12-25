@@ -51,12 +51,6 @@ import { AramaAlani } from './Ayarlar/AramaAlani';
 import { AramaSonuclari } from './Ayarlar/AramaSonuclari';
 import { AYAR_INDEKSI } from '../../core/ayarlar/aramaIndeksi';
 import { ayarAra } from '../../core/ayarlar/ayarAra';
-import {
-  NAMAZ_REHBERI_ARAMA_KAYDI,
-  NAMAZ_REHBERI_BASLIK,
-  NAMAZ_REHBERI_OZET,
-  namazRehberiVarMi,
-} from '../../core/rehber/namazRehberi';
 import type { AyarlarEkranAdi, AyarlarStackParamList } from '../../navigation/ayarlarEkranlari';
 import type { Sorun } from '../../core/ayarlar/kurulumSagligi';
 import { useAnaAyrintiSecimi } from '../components/common/anaAyrintiSecimi';
@@ -143,7 +137,7 @@ export const AyarlarSayfasi: React.FC = () => {
   const sorguTemiz = sorgu.trim();
   // Dizin metinleri etkin dilden okunur (getter): dil değişince arama yeniden yapılsın.
   const sonuclar = useMemo(
-    () => (sorguTemiz ? ayarAra(namazRehberiVarMi(etkinDil) ? [...AYAR_INDEKSI, NAMAZ_REHBERI_ARAMA_KAYDI] : AYAR_INDEKSI, sorgu) : []),
+    () => (sorguTemiz ? ayarAra(AYAR_INDEKSI, sorgu) : []),
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [sorgu, sorguTemiz, s]
   );
@@ -358,18 +352,15 @@ export const AyarlarSayfasi: React.FC = () => {
                   secili={seciliAyrinti === 'SeriHedefAyarlari'}
                   onPress={() => menuyeGit('SeriHedefAyarlari')}
                 />
-                {namazRehberiVarMi(etkinDil) && [
-                  <AyarSatiri
-                    key="namaz-rehberi"
-                    varyant="navigasyon"
-                    ikon={<FontAwesome5 name="pray" size={20} color={ikonRengi} />}
-                    baslik={NAMAZ_REHBERI_BASLIK}
-                    ozet={NAMAZ_REHBERI_OZET}
-                    yeniRozetGoster={sayfaOkunmamisMi('NamazRehberi')}
-                    secili={seciliAyrinti === 'NamazRehberi'}
-                    onPress={() => menuyeGit('NamazRehberi')}
-                  />,
-                ]}
+                <AyarSatiri
+                  varyant="navigasyon"
+                  ikon={<FontAwesome5 name="pray" size={20} color={ikonRengi} />}
+                  baslik={s.rehber.baslik}
+                  ozet={s.rehber.ozet}
+                  yeniRozetGoster={sayfaOkunmamisMi('NamazRehberi')}
+                  secili={seciliAyrinti === 'NamazRehberi'}
+                  onPress={() => menuyeGit('NamazRehberi')}
+                />
               </AyarGrubu>
 
               <AyarGrubu baslik={s.ayarlar.aramaGruplari.ekranCihazlar}>

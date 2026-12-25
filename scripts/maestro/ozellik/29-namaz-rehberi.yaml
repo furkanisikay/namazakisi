@@ -1,23 +1,24 @@
 # tohum: ozellik
-# 3B namaz rehberi: ana ekrandaki "Namaz rehberi" bağlantısından açılır, figür ve duruş değişir,
-# geri tuşu ana ekrana döner; Ayarlar'daki satır da aynı sayfayı açar.
+# 3B namaz rehberi: ana ekrandaki "Namaz rehberi" bağlantısından sıradaki vakitle açılır, figür ve
+# duruş değişir, namaz listesinden cenaze ve tesbihat açılır, sesli oynatılır; geri tuşu ana ekrana
+# döner, Ayarlar'daki satır da aynı sayfayı açar.
 # Emülatörde çizim yazılımla yapılır: bekleme süreleri bu yüzden uzun, hız ölçüsü sayılmaz.
 appId: com.furkanisikay.namazakisi
 ---
 - runFlow: _acilis.yaml
 - scrollUntilVisible:
     element:
-      text: "Namaz rehberi"
+      text: "(Namaz rehberi|Prayer guide)"
     direction: DOWN
     timeout: 30000
     waitToSettleTimeoutMs: 1500
 - takeScreenshot: ozk/90-rehber-ana-ekran
-- tapOn: "Namaz rehberi"
+- tapOn: "(Namaz rehberi|Prayer guide)"
 - extendedWaitUntil:
-    visible: "Oynat"
+    visible: "(Oynat|Play)"
     timeout: 60000
 - extendedWaitUntil:
-    notVisible: "Sahne hazırlanıyor"
+    notVisible: "(Sahne hazırlanıyor|Preparing the scene)"
     timeout: 180000
 - takeScreenshot: ozk/91-rehber-acilis
 # WebView ekran dışındaki duruşu ağaca koymaz: önce şerit kaydırılır
@@ -25,26 +26,74 @@ appId: com.furkanisikay.namazakisi
     start: 90%, 80%
     end: 25%, 80%
     duration: 800
+# sağdan sola dilde şerit ters yöne kayar
+- runFlow:
+    when:
+      notVisible: "(Birinci secde|First sujud).*"
+    commands:
+      - swipe:
+          start: 25%, 80%
+          end: 90%, 80%
+          duration: 800
 - extendedWaitUntil:
-    visible: "Birinci secde.*"
+    visible: "(Birinci secde|First sujud).*"
     timeout: 60000
-- tapOn: "Birinci secde.*"
+- waitForAnimationToEnd:
+    timeout: 20000
+- tapOn: "(Birinci secde|First sujud).*"
 - waitForAnimationToEnd:
     timeout: 20000
 - takeScreenshot: ozk/92-rehber-secde
-- tapOn: "Kadın"
+- tapOn: "(Kadın|Woman)"
 # yazılımla çizimde yeni figürün ilk karesi yarım dakikayı bulur
 - waitForAnimationToEnd:
     timeout: 60000
 - takeScreenshot: ozk/93-rehber-kadin
+# namaz listesi: açan düğmenin adı seçili namazdır (sıradaki vakit)
+- tapOn: "(Sabah|Öğle|İkindi|Akşam|Yatsı|Cuma|Fajr|Dhuhr|Asr|Maghrib|Isha|Jumu.*)"
+- extendedWaitUntil:
+    visible: "(Beş vakit|Five daily prayers)"
+    timeout: 60000
+- waitForAnimationToEnd:
+    timeout: 20000
+- takeScreenshot: ozk/94-rehber-namazlar
+- scrollUntilVisible:
+    element:
+      text: "(Cenaze|Funeral).*"
+    direction: DOWN
+    timeout: 60000
+- tapOn: "(Cenaze|Funeral).*"
+- waitForAnimationToEnd:
+    timeout: 60000
+- takeScreenshot: ozk/95-rehber-cenaze
+# yavaş çizimde ikinci dokunuş açılan listeyi kapatıyor
+- tapOn:
+    text: "(Cenaze|Funeral).*"
+    retryTapIfNoChange: false
+- waitForAnimationToEnd:
+    timeout: 20000
+# liste seçili namazda (cenaze) açılır, tesbihat onun üstündedir
+- scrollUntilVisible:
+    element:
+      text: "(Tesbihat|Tasbih).*"
+    direction: UP
+    timeout: 60000
+- tapOn: "(Tesbihat|Tasbih).*"
+- waitForAnimationToEnd:
+    timeout: 60000
+- tapOn: "(Sesli|Voice)"
+- tapOn: "(Oynat|Play)"
+- waitForAnimationToEnd:
+    timeout: 20000
+- takeScreenshot: ozk/96-rehber-tesbihat-sesli
 - back
 # ana ekrandan açıldı: geri dönüş ana ekrana
 - extendedWaitUntil:
-    visible: "Günlük Akış"
+    visible: "(Günlük Akış|Prayer timeline)"
     timeout: 20000
-- tapOn: "Ayarlar"
+- tapOn: "(Ayarlar|Settings)"
 - runFlow:
     file: _liste-kaydir.yaml
     env:
-      HEDEF: "Namaz rehberi.*"
-- takeScreenshot: ozk/94-rehber-ayarlar-satiri
+      HEDEF: "(Namaz rehberi|Prayer guide).*"
+- takeScreenshot: ozk/97-rehber-ayarlar-satiri

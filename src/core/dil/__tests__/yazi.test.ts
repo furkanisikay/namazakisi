@@ -292,5 +292,6 @@ it('"Neler Yeni" çevirisi (sözlük dışı) da gösterilen yazıyla: Özbekçe
   const metinler = ogeler.flatMap((o) => [o.baslik, o.aciklama, o.detayAciklama ?? '', o.ctaEtiketi ?? '', ...(o.detaylar ?? [])]);
   expect(metinler.filter((m) => KIRIL.test(m))).toEqual([]);
   yaziSisteminiKur('cyrl');
-  expect(KIRIL.test(yeniOzelliklerDilde('uz')[0].baslik)).toBe(true);
+  // İlk öğe metnini sözlükten alır, sözlük burada İngilizce iskelettir: Kiril yalnız sözlük dışı çevirilerde aranır.
+  expect(yeniOzelliklerDilde('uz').some((o) => KIRIL.test(o.baslik))).toBe(true);
 });

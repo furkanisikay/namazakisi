@@ -79,7 +79,6 @@ import { DilAyarlariSayfasi } from '../presentation/screens/DilAyarlariSayfasi';
 import { KAZA_EKRAN_BASLIKLARI, type KazaStackParamList } from './kazaEkranlari';
 import { DEPOLAMA_ANAHTARLARI } from '../core/constants/UygulamaSabitleri';
 import { useRenkler } from '../core/theme';
-import { NAMAZ_REHBERI_BASLIK } from '../core/rehber/namazRehberi';
 import { canli, metin } from '../core/dil/aktifDil';
 import type { Sozluk } from '../core/dil/sozluk/tr';
 import { useMetin } from '../presentation/hooks/useMetin';
@@ -164,7 +163,7 @@ const AYARLAR_EKRAN_TANIMLARI: Record<
   // Duvar kâğıdı düzenleyicisi kendi üst çubuğunu taşır (Vazgeçin / Uygulayın); kaydırma
   // hareketi yazıyı taşıdığı için iOS'ta kenardan geri kaydırma kapalı.
   DuvarDuzenleyici: { component: DuvarDuzenleyiciSayfasi, options: { headerShown: false, gestureEnabled: false } },
-  NamazRehberi: { component: NamazRehberiSayfasi, baslik: () => NAMAZ_REHBERI_BASLIK },
+  NamazRehberi: { component: NamazRehberiSayfasi, baslik: () => metin().rehber.baslik },
   Yardim: { component: YardimSayfasi, baslik: (e) => e.Yardim },
   Camilerim: { component: CamilerimSayfasi, baslik: (e) => e.Camilerim },
   KonumAyarlari: { component: KonumAyarlariSayfasi, baslik: (e) => e.KonumAyarlari },

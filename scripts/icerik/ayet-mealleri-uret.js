@@ -241,17 +241,18 @@ async function kunye(dil, anahtar) {
   return { surum: guncel.version, baslik };
 }
 
-async function main() {
+/** Verilen ayetlerin meali (`mealler`: dil → QuranEnc anahtarı); dipnotlu, numaralı ya da boş meal alınmaz. `notSil`: "[1]" türü not numarası silinen diller. */
+async function mealleriIndir(istenen, mealler, notSil = NOT_NUMARASI_SILINEN) {
   const veri = {};
-  for (const [dil, anahtar] of Object.entries(MEALLER)) {
+  for (const [dil, anahtar] of Object.entries(mealler)) {
     const { surum, baslik } = await kunye(dil, anahtar);
     const ayetler = {};
-    for (const [sure, ayet] of AYETLER) {
+    for (const [sure, ayet] of istenen) {
       const { result } = await json(`https://quranenc.com/api/v1/translation/aya/${anahtar}/${sure}/${ayet}`);
       // Urducada ve Bengalcede yalnız "[1]" / "[১]" türü not numarası silinir (gunun-ayeti-uret.js).
       if (NFC_DILLER.has(dil)) result.translation = result.translation.normalize('NFC');
       result.translation = harfDuzelt(dil, result.translation);
-      if (NOT_NUMARASI_SILINEN.has(dil)) result.translation = result.translation.replace(NOT_NUMARASI, '').trim();
+      if (notSil.has(dil)) result.translation = result.translation.replace(NOT_NUMARASI, '').trim();
       if (YILDIZ_SILINEN.has(dil)) result.translation = result.translation.replace(YILDIZ, '');
       if (NOKTASIZ_AYET_NO_SILINEN.has(dil)) result.translation = result.translation.replace(NOKTASIZ_AYET_NO, '');
       if (AYET_NUMARASI_SILINEN.has(dil)) {
@@ -278,13 +279,18 @@ async function main() {
         (LATIN_HARF_BOZUK.has(dil) && /\p{Script=Latin}/u.test(result.translation)) ||
         (YABANCI_HARF_BOZUK.has(dil) && YABANCI_HARF.test(result.translation))
       ) {
-        console.log(`  atlandı ${dil} ${sure}:${ayet} (dipnot işareti)`);
+        console.log(`  atlandı ${dil} ${sure}:${ayet} (dipnot işareti) ${result.translation.match(/.{0,8}[\p{Nd}*].{0,6}/u)?.[0] ?? ''}`);
         continue;
       }
       ayetler[`${sure}:${ayet}`] = result.translation;
     }
     veri[dil] = { anahtar, surum, baslik, ayetler };
   }
+  return veri;
+}
+
+async function main() {
+  const veri = await mealleriIndir(AYETLER, MEALLER);
   const govde = `/**
  * ÜRETİLMİŞ DOSYA — elle düzenleme; \`node scripts/icerik/ayet-mealleri-uret.js\`.
  * Kaynak: QuranEnc (quranenc.com). Metinler değiştirilmeden ve kesilmeden alınır;
@@ -305,7 +311,9 @@ export const AYET_MEALLERI: Readonly<Record<string, MealKaynagi>> = ${JSON.strin
   console.log(`${HEDEF} yazıldı (${Object.keys(veri).join(', ')})`);
 }
 
-main().catch((e) => {
+module.exports = { mealleriIndir, MEALLER };
+
+if (require.main === module) main().catch((e) => {
   console.error(e);
   process.exit(1);
 });

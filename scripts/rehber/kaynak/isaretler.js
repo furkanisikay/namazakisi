@@ -1,8 +1,10 @@
 // Yön işaretleri: bakış, el, ayak ve göğüs. Noktalar iskeletten gelir, sahnenin üstündeki 2B tuvale çizilir.
 import { Vector3 } from './uc.js';
 export const RENK = { goz: '#0b7a82', el: '#c04f12', ayak: '#6547b5', gov: '#2c7a3f' };
-const v = () => new Vector3(), kis = (x, a, b) => Math.min(b, Math.max(a, x)), YAZI = "500 13px system-ui,-apple-system,sans-serif";
+const v = () => new Vector3(), kis = (x, a, b) => Math.min(b, Math.max(a, x)), YAZI = p => `500 ${p}px Rehber,system-ui,-apple-system,sans-serif`;
 const segman = (p, a, b, g) => { g.subVectors(b, a); const t = kis(((p.x - a.x) * g.x + (p.y - a.y) * g.y + (p.z - a.z) * g.z) / g.lengthSq(), 0, 1); return Math.hypot(p.x - a.x - g.x * t, p.y - a.y - g.y * t, p.z - a.z - g.z * t); };
+/** düğmelerin arasına sığmayan yazı, ortasına en yakın boşluktan iki satıra bölünür */
+const bol = (c, m, en) => { if (c.measureText(m).width <= en) return [m]; let k = -1; for (let i = 0; i < m.length; i++) if (m[i] === ' ' && Math.abs(i - m.length / 2) < Math.abs(k - m.length / 2)) k = i; return k < 0 ? [m] : [m.slice(0, k), m.slice(k + 1)]; };
 export class Isaretler {
   constructor(tuval) { this.t = tuval; this.c = tuval.getContext('2d'); this.g = { goz: 0, el: 0, ayak: 0, gov: 0 }; this.et = {}; }
   /** acik: {goz,el,ayak,gov}; tarif: adımın işaretleri; durgun: yazılar görünsün mü (bütün görünümde, figür yerine oturunca); bos: yazıların girmeyeceği kenar payı [sol, sağ, alt] */
@@ -20,7 +22,7 @@ export class Isaretler {
       for (const [k, s, e] of [[8, '#fff', 2.2], [4, r, 0]]) { c.strokeStyle = c.fillStyle = s; c.lineWidth = k; c.beginPath(); c.moveTo(...A); c.lineTo(B[0] - x * bs, B[1] - z * bs); c.stroke(); uc(B, e); }
       return B;
     };
-    const ark = tarif.goz === 'Burnun iki yanına' ? 1 : kis(1 - (kam.position.y - .25) * 2.5, .3, 1), yon = ([a, b]) => v().subVectors(b, a).normalize(), S = { L: Y.L, R: Y.R };
+    const ark = tarif.onde ? 1 : kis(1 - (kam.position.y - .25) * 2.5, .3, 1), yon = ([a, b]) => v().subVectors(b, a).normalize(), S = { L: Y.L, R: Y.R };
     if (g.gov) { c.globalAlpha = g.gov; const [a, b] = cift(Y.gov), y = yon([a, b]); if (Math.abs(y.z) < .6) { y.z = 0; y.normalize(); a.addScaledVector(y, .17); const B = ok(a, y, .34, RENK.gov); yazi.push(['gov', tarif.gov, B, RENK.gov]); } }
     if (g.ayak) {
       c.globalAlpha = g.ayak; const [tur, ek, ad] = tarif.ayak; let B;
@@ -46,13 +48,13 @@ export class Isaretler {
     }
     if (g.el) { c.globalAlpha = g.el * ark; const [tur, ek, ad] = tarif.el; let B; for (const s of ek) { const [a, b] = cift(S[s][tur]), y = yon([a, b]); B = ok(tur === 'avuc' ? a : b.addScaledVector(y, .012), y, tur === 'avuc' ? .2 : .11, RENK.el); } yazi.push(['el', ad, B, RENK.el]); }
     // yazılar: figür yerine oturunca belirir, birbirinin üstüne binmez
-    c.font = YAZI; c.textBaseline = 'middle'; const kon = []; yazi.sort((a, b) => a[2][1] - b[2][1]);
-    for (const [k, m, B, r] of yazi) {
+    c.textBaseline = 'middle'; const rtl = document.documentElement.dir === 'rtl'; c.textAlign = rtl ? 'right' : 'left'; const kon = []; yazi.sort((a, b) => a[2][1] - b[2][1]);
+    for (const [k, yeni, B, r] of yazi) { // eski yazı sönmeden yenisi yazılmaz
       if (B[0] < 0 || B[1] < 0 || B[0] > w || B[1] > h || (ark < .6 && (k === 'goz' || k === 'el'))) continue; // işaret kadrajda yoksa yazısı da yok
-      const e = this.et[k] ||= { a: 0 }; e.a += ((durgun ? 1 : 0) - e.a) * (dt > 1 ? 1 : 1 - Math.exp(-dt * 10)); if (e.a < .02) continue;
-      const en = c.measureText(m).width + 32, x = kis(B[0] - en / 2, bos[0], Math.max(bos[0], w - bos[1] - en)); let y = kis(B[1] + 12, 8, h - bos[2] - 28); for (const [x2, y2, e2] of kon) if (x < x2 + e2 + 4 && x2 < x + en + 4 && Math.abs(y - y2) < 33) y = y2 + 33; if (y > h - bos[2] - 20) continue; kon.push([x, y, en]);
-      c.globalAlpha = g[k] * e.a; c.shadowColor = '#0006'; c.shadowBlur = 8; c.shadowOffsetY = 2; c.fillStyle = '#fff'; c.beginPath(); c.roundRect(x, y, en, 28, 9); c.fill(); c.shadowColor = 'transparent';
-      c.fillStyle = r; c.beginPath(); c.arc(x + 13, y + 14, 4, 0, 7); c.fill(); c.fillStyle = '#0f2a2f'; c.fillText(m, x + 23, y + 15);
+      const e = this.et[k] ||= { a: 0 }; if (dt > 1 || e.a < .02) e.m = yeni; const m = e.m; e.a += ((durgun && m === yeni ? 1 : 0) - e.a) * (dt > 1 ? 1 : 1 - Math.exp(-dt * 10)); if (e.a < .02) continue;
+      c.font = YAZI(13); const acik = w - bos[0] - bos[1] - 32, st = bol(c, m, acik); c.font = YAZI(kis(Math.floor(13 * acik / Math.max(...st.map(s => c.measureText(s).width))), 10, 13)); const boy = 11 + st.length * 17, en = Math.max(...st.map(s => c.measureText(s).width)) + 32, x = kis(B[0] - en / 2, bos[0], Math.max(bos[0], w - bos[1] - en)); let y = kis(B[1] + 12, 8, h - bos[2] - boy); for (const [x2, y2, e2, b2] of kon) if (x < x2 + e2 + 4 && x2 < x + en + 4 && y < y2 + b2 + 5 && y2 < y + boy + 5) y = y2 + b2 + 5; if (y > h - bos[2] - boy + 8) continue; kon.push([x, y, en, boy]);
+      c.globalAlpha = g[k] * e.a; c.shadowColor = '#0006'; c.shadowBlur = 8; c.shadowOffsetY = 2; c.fillStyle = '#fff'; c.beginPath(); c.roundRect(x, y, en, boy, 9); c.fill(); c.shadowColor = 'transparent';
+      c.fillStyle = r; c.beginPath(); c.arc(rtl ? x + en - 13 : x + 13, y + 14, 4, 0, 7); c.fill(); c.fillStyle = '#0f2a2f'; st.forEach((s, i) => c.fillText(s, rtl ? x + en - 23 : x + 23, y + 15 + i * 17));
     }
     c.globalAlpha = 1;
   }
