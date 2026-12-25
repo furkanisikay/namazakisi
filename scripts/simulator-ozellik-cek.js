@@ -140,13 +140,20 @@ async function bolum(ad, fn) {
         s.idb('ui', 'text', 'Namaz');
         await bekle(3000);
         cek('28-widget-galerisi');
-        await dokun(await agac('galeri-sonuc'), /^Namaz Ak/i, 'uygulama satiri', { bekle: 4000 });
-        for (let i = 0; i < 12 && !bul(await agac(`galeri-sayfa-${i}`), /^(Günlük seri|Day streak)/i); i++) {
+        // Arama sonucu ve widget sayfalari erisilebilirlik agacina girmez: konumdan basilir, her sayfanin karesi alinir.
+        // Sira NamazWidgetPaketi'nden: vakit (2 boy), ayet (3 boy), seri kucuk, seri orta.
+        s.idb('ui', 'tap', '220', '270');
+        await bekle(5000);
+        for (let i = 0; i < 6; i++) {
+            cek(`28-widget-sayfasi-${i}`);
             s.idb('ui', 'swipe', '380', '500', '60', '500', '--duration', '0.3');
-            await bekle(1500);
+            await bekle(2000);
         }
         cek('28-widget-secimi');
-        await dokun(await agac('galeri-ekle'), /^\W*(Add Widget|Araç Takımı Ekle|Widget Ekle)$/i, 'ekle', { bekle: 3000 });
+        if (!(await dokun(await agac('galeri-ekle'), /^\W*(Add Widget|Araç Takımı Ekle|Widget Ekle)$/i, 'ekle', { bekle: 3000 }))) {
+            s.idb('ui', 'tap', '220', String(Math.round(yuk * 0.92)));
+            await bekle(3000);
+        }
         await dokun(await agac('duzenleme-bitti'), /^(Done|Bitti)$/i, 'bitti', { bekle: 2000 });
 
         // Simge ve widget: hâl basina yeniden tohum, uygulama bir kez onde acilir.
