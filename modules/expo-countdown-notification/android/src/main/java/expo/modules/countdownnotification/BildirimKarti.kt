@@ -5,6 +5,7 @@ import android.content.Context
 import android.graphics.Paint
 import android.graphics.Typeface
 import android.os.Build
+import android.text.Layout
 import android.text.StaticLayout
 import android.text.TextPaint
 import android.util.Log
@@ -79,9 +80,14 @@ object BildirimKarti {
         if (genis && hareket != null) v.setViewVisibility(hareket, View.VISIBLE)
         else v.setImageViewBitmap(R.id.kart_sahne, KartSahnesi.ciz(context, kart, genis, rtl))
         val olcu = MetinOlcusu(context)
-        val ust = rakamlariYerellestir(kart.ust, sifir)
-        val sigar = olcu.satir(ust, if (genis) 15f else 12f, olcu.alanDp - if (genis) 32 else 108) == 1
-        v.setTextViewText(R.id.kart_ust, if (genis || sigar) ust else rakamlariYerellestir(kart.ustDar, sifir))
+        // Küçük satır kesilmez: önce punto iner, olmazsa ilk parçası ("İkindi") yazılır.
+        val ustler = listOf(kart.ust, kart.ustDar).map { rakamlariYerellestir(it, sifir) }
+        val ustPuntolari = if (genis) listOf(15f, 13f, 12f) else listOf(12f, 10.5f)
+        val (ust, ustSp) = ustler.flatMap { u -> ustPuntolari.map { u to it } }
+            .firstOrNull { (u, sp) -> olcu.satir(u, sp, olcu.alanDp - if (genis) 32 else 108, kalin = true) <= 1 }
+            ?: (ustler.last() to ustPuntolari.last())
+        v.setTextViewText(R.id.kart_ust, ust)
+        v.setTextViewTextSize(R.id.kart_ust, TypedValue.COMPLEX_UNIT_SP, ustSp)
         if (sayacTabani != null) {
             v.setViewVisibility(R.id.kart_buyuk, View.GONE)
             v.setViewVisibility(R.id.kart_sayac, View.VISIBLE)
@@ -161,7 +167,7 @@ object BildirimKarti {
 
     private val HAREKETLI = mapOf("camide" to R.id.kart_hareket_cami, "namazda" to R.id.kart_hareket_namaz)
 
-    private val BUYUK_BOYLARI = floatArrayOf(27f, 24f, 21f, 18f, 16f)
+    private val BUYUK_BOYLARI = floatArrayOf(27f, 24f, 21f, 18f, 16f, 14f, 12f)
 
     /** Açık kartın yazı düzenleri, ferahtan sıkışığa; tavana sığan ilki seçilir. */
     private class Boy(val tamEn: Boolean, val cumleSp: Float, val kunyeSp: Float, val buyukTavanSp: Float)
@@ -189,7 +195,8 @@ object BildirimKarti {
         private val boylar = if (yaziOlcegi >= 1.25f) BOYLAR + BUYUK_YAZI_BOYU else BOYLAR
 
         /**
-         * Sırayla denenir: küçülen düzenler, sondan eksilen TAM cümleler, resim şeridinin kalkması.
+         * Sırayla denenir: küçülen düzenler, sondan eksilen TAM cümleler, resim şeridinin kalkması,
+         * şeritli kartta açıklamanın kalkması.
          * Üç nokta yalnız hiçbiri yetmezse. Boş [buyuk] = geri sayan saat (40sp).
          */
         fun sigdir(buyuk: String, cumle: String, kunye: String, serit: Boolean, alt: Int): Duzen {
@@ -201,15 +208,21 @@ object BildirimKarti {
                 }
             }
             val (c, k) = metinler.last()
+            // Vakitlerin şeridi açıklamadan çok şey anlatır; açıklama bildirimin düz gövdesinde kalır.
+            if (serit) for (boy in boylar) duzen(boy, buyuk, c, "", true, true, alt, tavanDp).let { if (it.sigar) return it }
             return duzen(boylar.last(), buyuk, c, k, serit, false, if (serit) ALT_BOSLUK else alt, KESME_SINIRI)
         }
 
         private fun duzen(boy: Boy, buyuk: String, cumle: String, kunye: String, genisMetin: Boolean, seritli: Boolean, alt: Int, tavan: Int): Duzen {
             val en = alanDp - if (boy.tamEn || genisMetin) 32 else 116
             val buyukler = BUYUK_BOYLARI.filter { it <= boy.buyukTavanSp }
-            fun sigar(n: Int) = { sp: Float -> satir(buyuk, sp, alanDp - 116, kalin = true) <= n }
-            // Tek satır için 21'e kadar inilir; olmuyorsa iki satır.
-            val buyukSp = buyukler.filter { it >= 21f }.firstOrNull(sigar(1)) ?: buyukler.firstOrNull(sigar(2)) ?: buyukler.last()
+            // Sözcük ortasından bölünen satır sığmış sayılmaz (Tay, Japon gibi boşluksuz yazılar hariç).
+            fun sigar(n: Int) = { sp: Float ->
+                satir(buyuk, sp, alanDp - 116, kalin = true) <= n &&
+                    buyuk.split(' ').all { it.length > 20 || satir(it, sp, alanDp - 116, kalin = true) <= 1 }
+            }
+            // Tek satır için 21'e kadar inilir; olmuyorsa iki satır (daha iri iki satır kartı uzatır).
+            val buyukSp = buyukler.filter { it >= 21f }.firstOrNull(sigar(1)) ?: buyukler.filter { it <= 21f }.firstOrNull(sigar(2)) ?: buyukler.last()
             val cumleY = yerlesim(cumle, boy.cumleSp, en)
             val kunyeY = yerlesim(kunye, boy.kunyeSp, en)
             val sabit = 14 + sp(18f) + 2 + (yerlesim(buyuk, buyukSp, alanDp - 116, true)?.let { dp(it.height) } ?: sp(48f)) +
@@ -231,6 +244,7 @@ object BildirimKarti {
                 typeface = if (kalin) Typeface.DEFAULT_BOLD else Typeface.DEFAULT
             }
             return StaticLayout.Builder.obtain(metin, 0, metin.length, boya, px(genislikDp))
+                .setBreakStrategy(Layout.BREAK_STRATEGY_HIGH_QUALITY)
                 // `TextView` gibi: Tamil, Tay gibi yazılar satırı kendi yüksekliğine açar.
                 .apply { if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) setUseLineSpacingFromFallbacks(true) }
                 .build()
