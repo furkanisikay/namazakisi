@@ -88,6 +88,25 @@ export interface YeniOzellik {
 export type YeniOzellikCevirisi = Pick<YeniOzellik, 'baslik' | 'aciklama' | 'detayAciklama' | 'ctaEtiketi' | 'detaylar'>;
 
 export const YENI_OZELLIKLER: YeniOzellik[] = [
+    {
+        id: 'bayram-teravih-tesrik',
+        platformlar: ['android', 'ios'],
+        surum: '0.82.0',
+        tarih: '2026-12-25',
+        baslik: 'Bayram namazı, teravih ve teşrik tekbiri vaktinde karşınızda',
+        aciklama: 'Günü gelince ana ekranda görünürler. Dokununca nasıl kılındığını ya da ne söylendiğini görürsünüz.',
+        ikon: 'moon',
+        hedefSayfa: 'Hatirlatmalar',
+        sozlukten: (s) => ({
+            baslik: [s.ozelGun.bayramNamazi, s.rehber.sayfa.namaz.teravih, s.ozelGun.tesrik].join(s.kaza.defter.listeAyirici),
+            aciklama: s.ozelGun.duyuru,
+        }),
+        detaylar: [
+            'Bayram namazının saati arefe ikindisinden itibaren, bulunduğunuz yere göre görünür',
+            'Kurban Bayramı’nda “Kıldım” dedikten sonra teşrik tekbirinin sözleri ve sesi öne gelir',
+            'Türkiye takvimini kullanıyorsanız bildirimi de gelir; Hatırlatmalar sayfasından kapatabilirsiniz',
+        ],
+    },
     // 3B namaz rehberi: öbür dillerde duyuru rehberin kendi sözlüğünden kurulur.
     {
         id: 'namaz-rehberi',

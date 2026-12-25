@@ -22,6 +22,7 @@ import type { AyarlarEkranAdi } from '../../navigation/ayarlarEkranlari';
 import type { CapaId } from './capalar';
 import { aktifDil, metin, sozluk } from '../dil/aktifDil';
 import type { Sozluk } from '../dil/sozluk/tr';
+import { bayramTesrikBasligi } from '../ozelGun/gununKartlari';
 import { dilSeciciGorunur } from '../dil/diller';
 
 export interface AyarIndeksKaydi {
@@ -34,7 +35,7 @@ export interface AyarIndeksKaydi {
   capa?: CapaId;
 }
 
-type AramaId = keyof Sozluk['ayarlar']['arama'] | 'sayfa-namaz-rehberi';
+type AramaId = keyof Sozluk['ayarlar']['arama'] | 'sayfa-namaz-rehberi' | 'bayram-tesrik';
 type GrupId = keyof Sozluk['ayarlar']['aramaGruplari'];
 
 interface KayitTanimi {
@@ -47,8 +48,12 @@ interface KayitTanimi {
 /** Sözlükte anahtar kelimeler virgülle ayrılmış tek dizedir. */
 const bol = (dize: string): string[] => dize.split(',').map((k) => k.trim()).filter(Boolean);
 
-/** 3B namaz rehberinin başlığı ve arama kelimeleri kendi sözlüğündedir. */
-const aramaMetni = (s: Sozluk, id: AramaId) => (id === 'sayfa-namaz-rehberi' ? s.rehber : s.ayarlar.arama[id]);
+/** Rehberin ve bayram/teşrik satırının başlığı kendi sözlüklerindedir. */
+const aramaMetni = (s: Sozluk, id: AramaId): { baslik: string; kelimeler: string } => {
+  if (id === 'sayfa-namaz-rehberi') return s.rehber;
+  if (id === 'bayram-tesrik') return { baslik: bayramTesrikBasligi(s), kelimeler: s.ozelGun.tesrik };
+  return s.ayarlar.arama[id];
+};
 
 /** Etkin dilin anahtar kelimeleri; Türkçe dışında Türkçe başlık + kelimeler de eklenir. */
 function anahtarKelimeler(id: AramaId): readonly string[] {
@@ -103,6 +108,7 @@ const TANIMLAR: KayitTanimi[] = [
   { id: 'palet', sayfa: 'GorünumAyarlari', grup: 'gorunum', capa: 'palet' }, // dil-haric: kimlik (rota adı)
   { id: 'sadeGorunum', sayfa: 'GorünumAyarlari', grup: 'gorunum', capa: 'sadeGorunum' }, // dil-haric: kimlik (rota adı)
   { id: 'vakitBildirimleri', sayfa: 'VakitGirinceAyarlari', grup: 'hatirlatmalar', capa: 'vakitBildirimleri' },
+  { id: 'bayram-tesrik', sayfa: 'Hatirlatmalar', grup: 'hatirlatmalar' },
   { id: 'cumaHatirlatmasi', sayfa: 'CumaHatirlatmaAyarlari', grup: 'hatirlatmalar', capa: 'cumaHatirlatmasi' },
   { id: 'orucSahur', sayfa: 'OrucAyarlari', grup: 'hatirlatmalar', capa: 'orucSahur' },
   { id: 'yatisHatirlatmasi', sayfa: 'YatisHatirlatmaAyarlari', grup: 'hatirlatmalar', capa: 'yatisHatirlatmasi' },

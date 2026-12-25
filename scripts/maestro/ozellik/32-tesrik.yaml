@@ -1,0 +1,22 @@
+# tohum: ozellik
+# hazirlik: tarih-051713302027
+# Kurban Bayrami ikinci gunu (17 Mayis 2027), ogle: "Kildim"a basinca tekbir karti uste cikar.
+appId: com.furkanisikay.namazakisi
+---
+- runFlow: _acilis.yaml
+- extendedWaitUntil:
+    visible:
+      id: "vakit-karti-kildim"
+    timeout: 30000
+- takeScreenshot: ozk/100-tesrik-once
+- startRecording: ozk/tesrik-gecisi
+- tapOn:
+    id: "vakit-karti-kildim"
+    waitToSettleTimeoutMs: 400
+- waitForAnimationToEnd:
+    timeout: 6000
+- takeScreenshot: ozk/100-tesrik-sonra
+- stopRecording
+- tapOn:
+    id: "tesrik-dinle"
+- takeScreenshot: ozk/100-tesrik-dinle

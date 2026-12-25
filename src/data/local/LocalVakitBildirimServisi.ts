@@ -13,6 +13,8 @@ export interface VakitBildirimAyarlari {
     ikindi: boolean;
     aksam: boolean;
     yatsi: boolean;
+    /** Bayram namazı ve teşrik tekbiri bildirimi: yoksa AÇIK. `true` yazılmaz, beş vaktin "en az biri açık" sayımı bozulmasın. */
+    bayramTesrik?: false;
 }
 
 const VARSAYILAN_AYARLAR: VakitBildirimAyarlari = {
