@@ -14,10 +14,12 @@ import { tesrikSirasi } from './tesrik';
 
 type Konum = { lat: number; lng: number };
 
-export type GununKarti =
+/** `one`: tam şimdi yapılacak iş — kart vakit kartının ÜSTÜNE çıkar (değilse altındadır). */
+export type GununKarti = { one: boolean } & (
   | { tur: 'bayram'; saat: string; yarin: boolean }
   | { tur: 'tesrik'; sira: number }
-  | { tur: 'teravih' };
+  | { tur: 'teravih' }
+);
 
 /** İlk teravih ilk oruçtan önceki gece kılınır, arefe gecesi kılınmaz. */
 export const teravihGecesiMi = (gunIso: string): boolean => ramazanGunuMu(gunEkle(gunIso, 1));
@@ -32,17 +34,18 @@ const bayramSaati = (konum: Konum, iso: string): string | null => {
   return t && saatYaz(t);
 };
 
-/** @param g.gun namaz günü; @param g.takvimGunu cihazın bugünü (gece yarısından sonra bir gün ileridedir) */
-export function gununKartlari(g: { gun: string; takvimGunu: string; vakit: string; konum: Konum }): GununKarti[] {
+/** @param g.gun namaz günü; @param g.takvimGunu cihazın bugünü (gece yarısından sonra bir gün ileridedir);
+ * @param g.kilindi bu vaktin farzı işaretlendi mi: tekbir ve teravih farzın ardındandır, o an öne geçer */
+export function gununKartlari(g: { gun: string; takvimGunu: string; vakit: string; kilindi: boolean; konum: Konum }): GununKarti[] {
   const kartlar: GununKarti[] = [];
   const sabah = g.vakit === 'imsak' || g.vakit === 'gunes';
   const arefe = ozelGunBul(g.gun)?.tur === 'arefe' && ['ikindi', 'aksam', 'yatsi'].includes(g.vakit);
   const bayramGunu = arefe ? gunEkle(g.gun, 1) : g.gun;
   const saat = sabah || arefe ? bayramSaati(g.konum, bayramGunu) : null;
-  if (saat) kartlar.push({ tur: 'bayram', saat, yarin: bayramGunu > g.takvimGunu });
+  if (saat) kartlar.push({ tur: 'bayram', saat, yarin: bayramGunu > g.takvimGunu, one: g.vakit === 'gunes' });
   const sira = tesrikSirasi(g.gun, g.vakit);
-  if (sira) kartlar.push({ tur: 'tesrik', sira });
-  if (g.vakit === 'yatsi' && teravihGecesiMi(g.gun)) kartlar.push({ tur: 'teravih' });
+  if (sira) kartlar.push({ tur: 'tesrik', sira, one: g.kilindi });
+  if (g.vakit === 'yatsi' && teravihGecesiMi(g.gun)) kartlar.push({ tur: 'teravih', one: g.kilindi });
   return kartlar;
 }
 
@@ -55,7 +58,8 @@ export const tesrikOkunusu = (): string[] =>
 
 /**
  * "Vakit girdi" bildiriminin o güne özel gövdesi; sıradan günde `null`.
- * `onemli`: bayram ve teşrik — vaktin bildirimi kapalı olsa da kurulur (yılda birkaç gün, unutulunca telafisi yok).
+ * `onemli`: vaktin bildirimi KAPALI olsa da kurulur — yalnız iki an: arefe öğlesi (tekbir başladı) ve
+ * bayramdan önceki yatsı (yarının saati). Öbür vakitler, özellikle imsak, kapatan kişiyi uyandırmaz.
  */
 export function gununBildirimi(gun: string, vakit: string, konum: Konum): { govde: string; onemli: boolean } | null {
   if (!diyanetTakvimiMi()) return null;
@@ -65,11 +69,12 @@ export function gununBildirimi(gun: string, vakit: string, konum: Konum): { govd
   const yarin = vakit === 'yatsi' ? bayramSaati(konum, gunEkle(gun, 1)) : null;
   if (bugun) cumleler.push(`${m.bayramNamazi}: ${bugun}`);
   if (yarin) cumleler.push(`${m.yarin}: ${m.bayramNamazi} ${yarin}`);
-  if (tesrikSirasi(gun, vakit)) {
+  const sira = tesrikSirasi(gun, vakit);
+  if (sira) {
     const okunus = tesrikOkunusu();
     cumleler.push(`${m.tesrik}: ${okunus.length ? okunus.join(', ') : OKUMALAR.tesrik.map((s) => s.ar).join(' ')}`, m.tesrikNeZaman);
   }
-  const onemli = cumleler.length > 0;
+  const onemli = !!yarin || sira === 2;
   if (vakit === 'yatsi' && teravihGecesiMi(gun)) cumleler.push(`${rehber.sayfa.namaz.teravih}: ${rehber.sayfa.not.teravih}`);
   return cumleler.length ? { govde: cumleler.join('\n'), onemli } : null;
 }

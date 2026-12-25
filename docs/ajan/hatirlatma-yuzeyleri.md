@@ -157,7 +157,8 @@ Kuşluk, evvâbîn, teheccüd: ana ekran zincirinde satır + hatırlatma; kayıt
   - Tazeleme: `seriAyarlariniGuncelle` thunk'ı (`uygulamaImsakSaglayici` + yeni ayar), `App.tsx` açılış, konum yayma listesi, `ArkaplanGorevServisi` (muhafız erken dönüşlerinden önce), geri yükleme. Konum yokken kurulu plan 04:00 yedeğiyle EZİLMEZ. Varsayılan `gunSonuBildirimAktif: true` olduğu için herkese kurulur.
 
 - **Bayram namazı, teşrik tekbiri ve teravih ayrı bildirim DEĞİL, "vakit girdi" bildiriminin o günkü gövdesidir** (`core/ozelGun/gununKartlari.gununBildirimi` → `vakitBildirimPlani` kaydının `govde` alanı): ikinci bildirim gelmez, defter ek iş istemez.
-  - Bayram ve teşrik, vakit bildirimi KAPALIYKEN de kurulur (yılda birkaç gün, varsayılan kapalı ayar yüzünden kaçmasın); teravih yalnız açık yatsı bildirimine eklenir.
+  - Vakit bildirimi KAPALI olana yalnız iki bildirim gider: arefe öğlesi (tekbir başladı) ve bayramdan önceki yatsı (yarının saati). Her vakte açma: 23 sesli bildirim olur, imsaktakiler uyandırır. Teravih yalnız açık yatsı bildirimine eklenir.
+  - Diyanet dışı takvimde bildirim kurulmaz; Hatırlatmalar satırı kapalı ve etkisizdir, nedenini özetinde söyler.
   - Kapatma `vakitBildirim.ayarlar.bayramTesrik: false`; açıkken alan HİÇ yazılmaz (`Object.values(ayarlar).some(Boolean)` sayımları bozulmasın). Beş vakti toptan yazan kod alanı korumalı (`{ ...vakitBildirim, ... }`).
 
 ## 9. Bildirim sınırı rehberi (issue #298)

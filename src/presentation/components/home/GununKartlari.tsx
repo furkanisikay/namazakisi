@@ -1,13 +1,15 @@
 /**
  * Güne özel ibadet kartları: bayram namazının saati, teşrik tekbirinin sözleri, teravih.
- * Uyarı değildir, vakit kartının altında durur (uyarılar `DurumAlani`nda). Hangi kartın ne zaman
- * görüneceği saf çekirdektedir (`core/ozelGun/gununKartlari`); burası yalnız çizer.
+ * Uyarı değildir (uyarılar `DurumAlani`nda). `one` olan kart vakit kartının üstünde, dolu düğmeyle;
+ * öbürü altında, "Kıldım" ile yarışmayan ikincil düğmeyle çizilir. Hangi kartın ne zaman görüneceği saf çekirdektedir (`core/ozelGun/gununKartlari`); burası yalnız çizer.
  */
 import * as React from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
 import FontAwesome5 from '@expo/vector-icons/FontAwesome5';
 import { useRenkler } from '../../../core/theme';
 import { bicim } from '../../../core/dil/aktifDil';
+import { KOYU_METIN_ADAYI } from '../../../core/anaEkran/kildimDugmesiRenkleri';
+import { okunurMetinRengi } from '../../../core/sade/sadeGorunum';
 import { OKUMALAR, satirSesi } from '../../../core/rehber/okumalar';
 import { diyanetTakvimiMi, tesrikOkunusu, type GununKarti } from '../../../core/ozelGun/gununKartlari';
 import { TESRIK_VAKIT_SAYISI } from '../../../core/ozelGun/tesrik';
@@ -18,18 +20,25 @@ import { BayramSahnesi, TeravihSahnesi, TesrikSahnesi } from './GunSahneleri';
 // Ses köprüsü tembel: ana ekran expo-audio'yu yalnız dinlenince yükler.
 const sesServisi = () => require('../../../domain/services/RehberSesServisi') as typeof import('../../../domain/services/RehberSesServisi');
 
-const Dugme: React.FC<{ ikon: string; metin: string; onPress: () => void; testID?: string }> = ({ ikon, metin, onPress, testID }) => {
+const Dugme: React.FC<{ ikon: string; metin: string; birincil: boolean; onPress: () => void; testID?: string }> = ({ ikon, metin, birincil, onPress, testID }) => {
     const renkler = useRenkler();
+    const yazi = birincil ? okunurMetinRengi(renkler.birincil, [renkler.birincilMetin, KOYU_METIN_ADAYI]) : renkler.metin;
     return (
         <TouchableOpacity
             testID={testID}
             onPress={onPress}
             accessibilityRole="button"
             className="flex-row items-center justify-center rounded-xl px-4 py-2.5"
-            style={{ flex: 1, minHeight: 44, backgroundColor: renkler.birincil }}
+            style={{
+                flex: 1,
+                minHeight: 44,
+                borderWidth: 1,
+                borderColor: birincil ? renkler.birincil : renkler.sinir,
+                backgroundColor: birincil ? renkler.birincil : renkler.arkaplan,
+            }}
         >
-            <FontAwesome5 name={ikon} size={14} color={renkler.birincilMetin} solid />
-            <Text className="font-bold ml-2 shrink" style={{ fontSize: 15, color: renkler.birincilMetin }}>
+            <FontAwesome5 name={ikon} size={14} color={birincil ? yazi : renkler.birincil} solid />
+            <Text className="font-bold ml-2 shrink" style={{ fontSize: 15, color: yazi }}>
                 {metin}
             </Text>
         </TouchableOpacity>
@@ -55,8 +64,9 @@ const NamazKarti: React.FC<{
     gun?: string;
     notlar: string[];
     sahne: React.ReactNode;
+    one: boolean;
     onAc: () => void;
-}> = ({ testID, baslik, saat, gun, notlar, sahne, onAc }) => {
+}> = ({ testID, baslik, saat, gun, notlar, sahne, one, onAc }) => {
     const renkler = useRenkler();
     const m = useMetin().ozelGun;
     return (
@@ -85,13 +95,13 @@ const NamazKarti: React.FC<{
                 </Text>
             ))}
             <View className="flex-row" style={{ marginTop: 12 }}>
-                <Dugme testID={`${testID}-ac`} ikon="pray" metin={m.nasilKilinir} onPress={onAc} />
+                <Dugme testID={`${testID}-ac`} ikon="pray" birincil={one} metin={m.nasilKilinir} onPress={onAc} />
             </View>
         </Kart>
     );
 };
 
-const TesrikKarti: React.FC<{ sira: number }> = ({ sira }) => {
+const TesrikKarti: React.FC<{ sira: number; one: boolean }> = ({ sira, one }) => {
     const renkler = useRenkler();
     const metinler = useMetin();
     const m = metinler.ozelGun;
@@ -154,6 +164,7 @@ const TesrikKarti: React.FC<{ sira: number }> = ({ sira }) => {
             <View className="flex-row items-center" style={{ marginTop: 12, columnGap: 8 }}>
                 <Dugme
                     testID="tesrik-dinle"
+                    birincil={one}
                     ikon={caliyor ? 'stop' : 'volume-up'}
                     metin={caliyor ? sayfa.dugme.durdur : metinler.hatirlatma.akis.dinle}
                     onPress={() => void dinle()}
@@ -190,7 +201,7 @@ const GununKartlariIc: React.FC<{ kartlar: readonly GununKarti[]; onNamaz: (nama
     return (
         <>
             {kartlar.map((k) => {
-                if (k.tur === 'tesrik') return <TesrikKarti key={k.tur} sira={k.sira} />;
+                if (k.tur === 'tesrik') return <TesrikKarti key={k.tur} sira={k.sira} one={k.one} />;
                 const bayram = k.tur === 'bayram';
                 return (
                     <NamazKarti
@@ -201,6 +212,7 @@ const GununKartlariIc: React.FC<{ kartlar: readonly GununKarti[]; onNamaz: (nama
                         gun={bayram && k.yarin ? m.yarin : undefined}
                         notlar={bayram ? [m.cemaatSaati, ...(diyanetTakvimiMi() ? [] : [m.takvimNotu])] : [rehber.sayfa.not.teravih]}
                         sahne={bayram ? <BayramSahnesi /> : <TeravihSahnesi />}
+                        one={k.one}
                         onAc={() => onNamaz(k.tur)}
                     />
                 );

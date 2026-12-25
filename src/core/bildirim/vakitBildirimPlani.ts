@@ -13,7 +13,7 @@ import { gununBildirimi } from '../ozelGun/gununKartlari';
 export type VakitBildirimVakti = 'imsak' | 'ogle' | 'ikindi' | 'aksam' | 'yatsi';
 
 export type VakitBildirimPlanAyarlari = Record<VakitBildirimVakti, boolean> & {
-    /** Bayram namazı ve teşrik tekbiri vakit kapalıyken de bildirilir; yalnız `false` kapatır. */
+    /** Bayram namazı ve teşrik tekbiri cümleleri; kapalı vakitte yalnız iki bildirim (`onemli`). Yalnız `false` kapatır. */
     bayramTesrik?: false;
 };
 

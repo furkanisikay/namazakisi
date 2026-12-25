@@ -116,6 +116,17 @@ tohumla() {
   adb shell run-as "$PAKET" cp /data/local/tmp/namazakisi_ses_ice_aktarim.xml shared_prefs/namazakisi_ses_ice_aktarim.xml
 }
 
+# Cihaz saatini kurar (AAGGssddYYYY, Istanbul). google_apis imaji `adb root` verir; adbd yeniden
+# basladigi icin Metro'nun `reverse` kapisi yeniden kurulur.
+saat_kur() {
+  adb root >/dev/null 2>&1 || true
+  adb wait-for-device
+  adb reverse tcp:8081 tcp:8081 || true
+  adb shell settings put global auto_time 0 || true
+  adb shell date "$1" >/dev/null 2>&1 || echo "UYARI: cihaz saati kurulamadi ($1)"
+  echo "cihaz saati: $(adb shell date '+%F %H:%M' | tr -d '\r')"
+}
+
 # Akis oncesi cihaz hazirligi (`# hazirlik:` satiri). Sensor degerleri
 # scripts/kible-emulator-pozu.js'ten — cekirdek fonksiyonlarimizla tutarli poz.
 hazirlik_uygula() {
@@ -156,6 +167,13 @@ hazirlik_uygula() {
           adb shell settings put global "$a" 1
         done
       fi
+      ;;
+    tarih-*)
+      # Gune bagli ekranlar (bayram, Ramazan gecesi): cihaz o gune alinir, hareket ACIK (kayit icin).
+      saat_kur "${1#tarih-}"
+      for a in window_animation_scale transition_animation_scale animator_duration_scale; do
+        adb shell settings put global "$a" 1
+      done
       ;;
     guc-tasarrufu)
       # Sistem kosullari karesi: pil tasarrufu ACIK, sarjdan cikmis, Veri Tasarrufu ACIK
@@ -255,6 +273,23 @@ hazirlik_bitir() {
       fi
       adb shell cmd alarm set-timezone Europe/Istanbul >/dev/null 2>&1 \
         || adb shell service call alarm 3 s16 Europe/Istanbul >/dev/null 2>&1 || true
+      ;;
+    tarih-*)
+      # Arefe akisi: saat once ogleye, sonra yatsiya atlatilir; kurulan bildirim gercekten duser.
+      if [ "$1" = "tarih-051511002027" ]; then
+        for an in ogle:051513202027 yatsi:051522302027; do
+          saat_kur "${an#*:}"
+          sleep 25
+          adb shell cmd statusbar expand-notifications || true
+          sleep 4
+          adb exec-out screencap -p > "$CIKIS/${PROFIL}-$2/102-bildirim-${an%%:*}.png" || true
+          adb shell cmd statusbar collapse || true
+        done
+      fi
+      for a in window_animation_scale transition_animation_scale animator_duration_scale; do
+        adb shell settings put global "$a" 0
+      done
+      saat_kur "$(TZ=Europe/Istanbul date +%m%d%H%M%Y)"
       ;;
     dunya-baku)
       adb shell cmd alarm set-timezone Europe/Istanbul >/dev/null 2>&1 \

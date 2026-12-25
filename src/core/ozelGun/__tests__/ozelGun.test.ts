@@ -65,11 +65,11 @@ describe('teravih geceleri', () => {
 });
 
 describe('ana ekran kartları', () => {
-  const kart = (gun: string, vakit: string, takvimGunu = gun) => gununKartlari({ gun, takvimGunu, vakit, konum: ISTANBUL });
+  const kart = (gun: string, vakit: string, takvimGunu = gun, kilindi = false) => gununKartlari({ gun, takvimGunu, vakit, kilindi, konum: ISTANBUL });
   it('arefe ikindisinden sonra yarının bayram namazı; gece yarısını geçince "yarın" düşer', () => {
     expect(kart('2026-03-19', 'ogle')).toEqual([]);
-    expect(kart('2026-03-19', 'ikindi')).toEqual([{ tur: 'bayram', saat: expect.any(String), yarin: true }]);
-    expect(kart('2026-03-19', 'yatsi', '2026-03-20')).toEqual([{ tur: 'bayram', saat: expect.any(String), yarin: false }]);
+    expect(kart('2026-03-19', 'ikindi')).toEqual([{ tur: 'bayram', saat: expect.any(String), yarin: true, one: false }]);
+    expect(kart('2026-03-19', 'yatsi', '2026-03-20')).toEqual([{ tur: 'bayram', saat: expect.any(String), yarin: false, one: false }]);
   });
   it('bayram sabahı öğleye kadar; ikinci gün yoktur', () => {
     expect(kart('2026-03-20', 'imsak').map((k) => k.tur)).toEqual(['bayram']);
@@ -79,14 +79,19 @@ describe('ana ekran kartları', () => {
   });
   it('Kurban Bayramı sabahında bayram namazı ve teşrik birlikte', () => {
     expect(kart('2026-05-27', 'imsak')).toEqual([
-      { tur: 'bayram', saat: expect.any(String), yarin: false },
-      { tur: 'tesrik', sira: 6 },
+      { tur: 'bayram', saat: expect.any(String), yarin: false, one: false },
+      { tur: 'tesrik', sira: 6, one: false },
     ]);
   });
   it('teravih yalnız yatsı vaktinde; sıradan günde kart yok', () => {
     expect(kart('2027-02-07', 'aksam')).toEqual([]);
-    expect(kart('2027-02-07', 'yatsi')).toEqual([{ tur: 'teravih' }]);
+    expect(kart('2027-02-07', 'yatsi')).toEqual([{ tur: 'teravih', one: false }]);
     expect(VAKITLER.flatMap((v) => kart('2026-07-01', v))).toEqual([]);
+  });
+  it('tam yapılacağı anda öne geçer: bayram güneş doğunca, tekbir ve teravih farz kılınınca', () => {
+    expect(kart('2026-05-27', 'gunes').map((k) => k.one)).toEqual([true]);
+    expect(kart('2026-05-27', 'imsak', undefined, true).map((k) => [k.tur, k.one])).toEqual([['bayram', false], ['tesrik', true]]);
+    expect(kart('2027-02-07', 'yatsi', undefined, true).map((k) => k.one)).toEqual([true]);
   });
 });
 
@@ -95,8 +100,14 @@ describe('vakit bildirimi', () => {
     const [y, a, g] = gun.split('-').map(Number);
     return vakitBildirimPlaniOlustur(ISTANBUL, ayar, new Date(y, a - 1, g, 0, 0), atla).filter((k) => k.id.endsWith(gun));
   };
-  it('vakit bildirimi kapalıyken de teşrik ve bayram bildirilir; saat ve sözler gövdededir', () => {
-    const k = plan('2026-05-26');
+  it('vakit bildirimi kapalı olana yalnız arefe öğlesi ve bayramdan önceki yatsı gider (imsakta uyandırmaz)', () => {
+    const gunler = [-1, 0, 1, 2, 3, 4].flatMap((g) => plan(gunEkle('2026-05-26', g)).map((k) => k.id));
+    expect(gunler).toEqual(['vakit_bildirim_ogle_2026-05-26', 'vakit_bildirim_yatsi_2026-05-26']);
+    expect(plan('2026-03-19').map((k) => k.vakit)).toEqual(['yatsi']);
+    expect(plan('2026-03-20')).toEqual([]);
+  });
+  it('açık vakitlerde her bildirim o günün saatini ve sözlerini taşır', () => {
+    const k = plan('2026-05-26', { imsak: true, ogle: true, ikindi: true, aksam: true, yatsi: true });
     expect(k.map((x) => x.vakit)).toEqual(VAKITLER);
     expect(k[1].govde).toMatch(/^Teşrik tekbiri: Allâhü ekber/);
     expect(k[4].govde).toMatch(/^Yarın: Bayram namazı \d\d:\d\d\nTeşrik tekbiri: /);

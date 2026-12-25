@@ -103,8 +103,8 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
         }),
         detaylar: [
             'Bayram namazının saati arefe ikindisinden itibaren, bulunduğunuz yere göre görünür',
-            'Kurban Bayramı’nda teşrik tekbirinin sözlerini okuyabilir, sesli dinleyebilirsiniz',
-            'Bayram ve teşrik tekbiri için vakit girince bildirim gelir; Hatırlatmalar sayfasından kapatabilirsiniz',
+            'Kurban Bayramı’nda “Kıldım” dedikten sonra teşrik tekbirinin sözleri ve sesi öne gelir',
+            'Türkiye takvimini kullanıyorsanız bildirimi de gelir; Hatırlatmalar sayfasından kapatabilirsiniz',
         ],
     },
     // 3B namaz rehberi: öbür dillerde duyuru rehberin kendi sözlüğünden kurulur.

@@ -9,6 +9,7 @@
 import React from 'react';
 import { Platform } from 'react-native';
 import { act, fireEvent, render, waitFor } from '@testing-library/react-native';
+import { aktifHesapAyariniKur, aktifHesapSifirla } from '../../../../core/vakit/aktifHesap';
 import { varsayilanCumaAyarlari } from '../../../../core/cuma/cumaAyarlari';
 import { varsayilanOrucAyarlari } from '../../../../core/oruc/orucAyarlari';
 import { VARSAYILAN_CAMIYE_GIT_AYARLARI } from '../../../../core/camiyeGit/camiyeGitAyarlari';
@@ -198,6 +199,19 @@ describe('HatirlatmalarSayfasi', () => {
                 payload: { imsak: false, ogle: false, ikindi: false, aksam: false, yatsi: false, bayramTesrik: false },
             })
         );
+    });
+
+    it('Türkiye takvimi dışında bayram/teşrik anahtarı kapalıdır ve nedenini söyler', () => {
+        aktifHesapAyariniKur({ profil: 'mwl' });
+        try {
+            const e = render(<HatirlatmalarSayfasi />);
+            const anahtar = e.getByLabelText('Bayram namazı, Teşrik tekbiri');
+            expect(anahtar.props.value).toBe(false);
+            expect(anahtar.props.disabled).toBe(true);
+            expect(e.getByText(/Türkiye’nin takvimine göredir/)).toBeTruthy();
+        } finally {
+            aktifHesapSifirla();
+        }
     });
 
     it('"Vakit girince" kapatılınca beş vakit kapanır ve "Geri al" bandı önceki seçimi geri yazar', async () => {

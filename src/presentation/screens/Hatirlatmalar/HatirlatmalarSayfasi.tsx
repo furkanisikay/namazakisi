@@ -44,7 +44,7 @@ import {
     vakitGirinceOzeti,
     yatisOzeti,
 } from '../../../core/hatirlatma/hatirlatmaOzetleri';
-import { bayramTesrikBasligi } from '../../../core/ozelGun/gununKartlari';
+import { bayramTesrikBasligi, diyanetTakvimiMi } from '../../../core/ozelGun/gununKartlari';
 import { nafileOzeti } from '../../../core/ayarlar/ozetler';
 import { useRamazanSayaclari } from '../../hooks/useRamazanSayaclari';
 import { useBildirimButcesi } from '../../hooks/useBildirimButcesi';
@@ -368,8 +368,10 @@ const HatirlatmalarIcerik: React.FC = () => {
                         <AnahtarSatiri
                             ikon="moon"
                             baslik={bayramTesrikBasligi(sozluk)}
-                            ozet={ms.vakitGirince}
-                            deger={vakitBildirim.bayramTesrik !== false}
+                            // Türkiye takvimi dışında gün oynayabilir: bildirim kurulmaz, satır nedenini söyler.
+                            ozet={diyanetTakvimiMi() ? ms.vakitGirince : sozluk.ozelGun.takvimNotu}
+                            deger={diyanetTakvimiMi() && vakitBildirim.bayramTesrik !== false}
+                            devreDisi={!diyanetTakvimiMi()}
                             onDegistir={bayramTesrikDegistir}
                             testID="satir-bayram-tesrik"
                         />

@@ -19,6 +19,8 @@ import { kabulDuasi, kabulEkSelami } from '../../core/samimiyet/kabulDuasi';
 import { gunSelami } from '../../core/samimiyet/selam';
 import { VakitKarti } from '../components/home/VakitKarti';
 import { kisaBildirimGoster } from '../components/common/KisaBildirim';
+import { okunurMetinRengi } from '../../core/sade/sadeGorunum';
+import { KOYU_METIN_ADAYI } from '../../core/anaEkran/kildimDugmesiRenkleri';
 import { GununKartlari } from '../components/home/GununKartlari';
 import { gununKartlari, teravihGecesiMi } from '../../core/ozelGun/gununKartlari';
 import { ozelGunAktifMi } from '../../core/seri/ozelGunKapisi';
@@ -92,6 +94,7 @@ export const AnaSayfa: React.FC = () => {
   const dispatch = useAppDispatch();
   const pagerRef = useRef<PagerView>(null);
   const renkler = useRenkler();
+  const dolguMetni = okunurMetinRengi(renkler.birincil, [renkler.birincilMetin, KOYU_METIN_ADAYI]);
   const metinler = useMetin();
   const ma = metinler.anaEkran;
   const { koyuMu } = useTema();
@@ -363,18 +366,27 @@ export const AnaSayfa: React.FC = () => {
     [nafileGostergesi, nafileGosterge, nafilePencereleri, nafileDakikasi, nafileTeheccud.pencere, metinler, teravihVar, suankiVakit]
   );
 
-  // Bayram namazı, teşrik tekbiri, teravih: günü ve vakti gelince vakit kartının altında.
+  // Bayram namazı, teşrik tekbiri, teravih: günü ve vakti gelince. Tam o an yapılacaksa (bayram
+  // sabahı güneş doğunca; farz işaretlenince tekbir ve teravih) vakit kartının üstünde, değilse altında.
   // Hatırlatmalara ara verilmiş özel günde (kullanıcı namaz kılmıyor) gösterilmez.
   const araVerildi = ozelGunAktifMi(aktifGun, ozelGunAyarlari);
   const takvimGunu = bugunuAl();
+  const suankiFarzKilindi =
+    !!suankiVakit &&
+    gunlukNamazlar?.tarih === aktifGun &&
+    !!gunlukNamazlar.namazlar.find(n => n.namazAdi === servisToNamazAdi[suankiVakit])?.tamamlandi;
   const { lat: kartLat, lng: kartLng } = konumAyarlari.koordinatlar ?? {};
-  const gununKartiDugumu = useMemo(() => {
-    if (!suankiVakit || !kartLat || !kartLng || araVerildi) return null;
-    const kartlar = gununKartlari({ gun: aktifGun, takvimGunu, vakit: suankiVakit, konum: { lat: kartLat, lng: kartLng } });
-    return kartlar.length ? <GununKartlari kartlar={kartlar} onNamaz={rehberiNamazlaAc} /> : null;
+  const [gununKartiUst, gununKartiAlt] = useMemo(() => {
+    if (!suankiVakit || !kartLat || !kartLng || araVerildi) return [null, null];
+    const kartlar = gununKartlari({ gun: aktifGun, takvimGunu, vakit: suankiVakit, kilindi: suankiFarzKilindi, konum: { lat: kartLat, lng: kartLng } });
+    const ciz = (one: boolean) => {
+      const k = kartlar.filter(x => x.one === one);
+      return k.length ? <GununKartlari kartlar={k} onNamaz={rehberiNamazlaAc} /> : null;
+    };
+    return [ciz(true), ciz(false)];
     // hesapSurumu: takvim ve vakit yöntemi değişince yeniden hesaplanır.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [aktifGun, takvimGunu, suankiVakit, kartLat, kartLng, araVerildi, rehberiNamazlaAc, hesapSurumu]);
+  }, [aktifGun, takvimGunu, suankiVakit, suankiFarzKilindi, kartLat, kartLng, araVerildi, rehberiNamazlaAc, hesapSurumu]);
 
   // Pager'ın AÇILIŞ sayfası: aktif gün (gece yarısından sonra yatsı sürerken = dün).
   // Önceden `initialPage` sabit "bugün" idi ve doğru sayfaya mount effect'indeki
@@ -931,7 +943,7 @@ export const AnaSayfa: React.FC = () => {
                   accessibilityRole="button"
                   style={{ minHeight: 44, paddingHorizontal: 16, borderRadius: 12, backgroundColor: renkler.birincil, justifyContent: 'center', marginRight: 10 }}
                 >
-                  <Text style={{ color: '#FFFFFF', fontWeight: '700', fontSize: 14 }}>{m.eylem}</Text>
+                  <Text style={{ color: dolguMetni, fontWeight: '700', fontSize: 14 }}>{m.eylem}</Text>
                 </TouchableOpacity>
                 <TouchableOpacity
                   testID="durum-kurulum-ertele"
@@ -971,7 +983,7 @@ export const AnaSayfa: React.FC = () => {
                   accessibilityRole="button"
                   style={{ minHeight: 44, paddingHorizontal: 16, borderRadius: 12, backgroundColor: renkler.birincil, justifyContent: 'center', marginRight: 10 }}
                 >
-                  <Text style={{ color: '#FFFFFF', fontWeight: '700', fontSize: 14 }}>{mo.hazirlikEylem}</Text>
+                  <Text style={{ color: dolguMetni, fontWeight: '700', fontSize: 14 }}>{mo.hazirlikEylem}</Text>
                 </TouchableOpacity>
                 <TouchableOpacity
                   testID="durum-ramazan-hazirlik-kapat"
@@ -1099,6 +1111,7 @@ export const AnaSayfa: React.FC = () => {
     const ustBolum = (
       <>
         {bantlar}
+        {aktifGunKontrol ? gununKartiUst : null}
 
         {/* Ana Vakit Kartı (Hero) - Sadece aktif gün gösterilir */}
         {aktifGunKontrol ? (
@@ -1131,7 +1144,7 @@ export const AnaSayfa: React.FC = () => {
         ) : (
           gecmisGunKarti
         )}
-        {aktifGunKontrol ? gununKartiDugumu : null}
+        {aktifGunKontrol ? gununKartiAlt : null}
       </>
     );
 
@@ -1182,7 +1195,7 @@ export const AnaSayfa: React.FC = () => {
           ustBolum={ustBolum}
           akis={akis}
           masaustuUst={masaustuUst}
-          masaustuBantlar={<>{bantlar}{aktifGunKontrol ? gununKartiDugumu : null}</>}
+          masaustuBantlar={<>{bantlar}{aktifGunKontrol ? <>{gununKartiUst}{gununKartiAlt}</> : null}</>}
           mentese={katlanmaPosturu.mentese}
         />
       );
@@ -1249,7 +1262,8 @@ export const AnaSayfa: React.FC = () => {
           kabulMetni={sadeNamazAdi ? kabulDuasi(aktifGun, sadeNamazAdi) : undefined}
           kabulEki={sadeNamazAdi ? kabulEkSelami(sadeNamazAdi) : null}
           gunSelami={gunSelamMetni}
-          gununKarti={gununKartiDugumu}
+          gununKartiUst={gununKartiUst}
+          gununKarti={gununKartiAlt}
         />
         <KutlamaModal kutlama={ilkKutlama} gorunur={!!ilkKutlama} onKapat={() => dispatch(kutlamayiKaldir())} />
         <KazaOneriModal

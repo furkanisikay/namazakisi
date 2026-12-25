@@ -20,7 +20,7 @@ describe('GununKartlari', () => {
 
     it('bayram kartı saati ve "Yarın"ı gösterir, düğme rehberi bayram namazıyla açar', () => {
         const ac = jest.fn();
-        const e = render(<GununKartlari kartlar={[{ tur: 'bayram', saat: '06:12', yarin: true }]} onNamaz={ac} />);
+        const e = render(<GununKartlari kartlar={[{ tur: 'bayram', saat: '06:12', yarin: true, one: false }]} onNamaz={ac} />);
         expect(e.getByText('06:12')).toBeTruthy();
         expect(e.getByText('Yarın')).toBeTruthy();
         fireEvent.press(e.getByTestId('gunun-karti-bayram-ac'));
@@ -29,7 +29,7 @@ describe('GununKartlari', () => {
 
     it('teşrik: bütün satırlar sırayla çalar, bitince düğme "Dinle"ye döner', async () => {
         mockCal.mockResolvedValue('bitti');
-        const e = render(<GununKartlari kartlar={[{ tur: 'tesrik', sira: 8 }]} onNamaz={jest.fn()} />);
+        const e = render(<GununKartlari kartlar={[{ tur: 'tesrik', sira: 8, one: true }]} onNamaz={jest.fn()} />);
         expect(e.getByText('8 / 23')).toBeTruthy();
         fireEvent.press(e.getByTestId('tesrik-dinle'));
         await bekle();
@@ -39,7 +39,7 @@ describe('GununKartlari', () => {
 
     it('teşrik: çalarken durdurulur; kart kapanınca ses susar', async () => {
         mockCal.mockReturnValue(new Promise(() => undefined));
-        const e = render(<GununKartlari kartlar={[{ tur: 'tesrik', sira: 1 }]} onNamaz={jest.fn()} />);
+        const e = render(<GununKartlari kartlar={[{ tur: 'tesrik', sira: 1, one: false }]} onNamaz={jest.fn()} />);
         fireEvent.press(e.getByTestId('tesrik-dinle'));
         await bekle();
         fireEvent.press(e.getByTestId('tesrik-dinle'));
