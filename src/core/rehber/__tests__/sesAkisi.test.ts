@@ -163,5 +163,6 @@ describe('rehberde sözün, okuyuşun ve hareketin sırası', () => {
 });
 
 test.each(['erkek', 'kadin'] as const)('%s: sola selamdan dönüş, kaydın kesildiği bozuk karelere girmez', (cins) => {
-  expect(P[cins].selam_sol.son).toBeLessThanOrEqual(P[cins].son.a - 5);
+  const p = P[cins] as unknown as { selam_sol: { son: number }; son: { a: number } };
+  expect(p.selam_sol.son).toBeLessThanOrEqual(p.son.a - 5);
 });
