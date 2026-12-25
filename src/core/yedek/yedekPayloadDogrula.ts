@@ -21,6 +21,7 @@ import type { GunNamazHaritasi, NamazGunleri, YedekPayload } from '../types/Yede
 import type { KullaniciRozeti } from '../types/SeriTipleri';
 import { KAZA_ADINDAN_VAKTE, hareketleriAyristir } from '../kaza/kazaHareketi';
 import { olaylariBirlestir } from '../cihazAgi/olayGunlugu';
+import { KORUMA_AZAMI, KORUMA_BIRIKIM_GUNU } from '../seri/koruma';
 
 // ==================== SINIRLAR ====================
 
@@ -179,6 +180,9 @@ const seriAlanlariniDaralt = (ham: Nesne): Nesne => {
   };
   if (sahip(ham, 'dondurulduMu')) sonuc.dondurulduMu = ham.dondurulduMu === true;
   if (sahip(ham, 'dondurulmaTarihi')) sonuc.dondurulmaTarihi = zamanYaDaNull(ham.dondurulmaTarihi);
+  if (sahip(ham, 'korumaSayisi')) sonuc.korumaSayisi = tamsayi(ham.korumaSayisi, KORUMA_AZAMI);
+  if (sahip(ham, 'korumaBirikimi')) sonuc.korumaBirikimi = tamsayi(ham.korumaBirikimi, KORUMA_BIRIKIM_GUNU);
+  if (sahip(ham, 'sonKorunanGun')) sonuc.sonKorunanGun = zamanYaDaNull(ham.sonKorunanGun);
   return sonuc;
 };
 
