@@ -14,6 +14,9 @@
  *   - `kildim` : ozellik + o anki vakit KILINMAMIS (samimiyet karesi: Kıldım → dua).
  *   - `duneksik`: ozellik + DUNUN yatsisi isaretsiz (sabah sorusu); bugun yalniz sabah kilinmis.
  *   - `yatsieksik`: ozellik + BUGUNUN yalniz yatsisi isaretsiz (gece sorusu ve gun sonu bildirimi).
+ *   - `serikorundu` / `seribuzlu` / `sericozulen`: yasayan serinin hâlleri (25 gunluk seri).
+ *   - `sahur`  : her gun oruc, imsaktan 60 dk once kaldirir; muhafiz kapali (panelde yalniz sahur).
+ *   - `sehir`  : ev Istanbul, otomatik konum takibi acik.
  *   - `butce`  : ozellik + YOGUN hatirlatmalar — bildirim siniri kartinin
  *                gorunmesi icin. Android'de kart yalniz 400+ bekleyen bildirimde
  *                cikar (iOS'ta daima). Sayi gunun saatine baglidir: muhafiz
@@ -33,7 +36,7 @@
  */
 const { tohumVerisi, gun } = require('./magaza-tohum-verisi');
 
-const VARYANTLAR = ['ozellik', 'sade', 'butce', 'ses', 'esitleme', 'kildim', 'dunya', 'jakim', 'baku', 'gecmis', 'duneksik', 'yatsieksik'];
+const VARYANTLAR = ['ozellik', 'sade', 'butce', 'ses', 'esitleme', 'kildim', 'dunya', 'jakim', 'baku', 'gecmis', 'duneksik', 'yatsieksik', 'serikorundu', 'seribuzlu', 'sericozulen', 'sahur', 'sehir'];
 
 /**
  * `ses` varyantinda sabaha secilmis sesin adi. Bu UYGULAMA METNI DEGIL: kullanicinin sectigi
@@ -326,6 +329,50 @@ function ozellikTohumVerisi({ varyant = 'ozellik', tema = 'acik' } = {}) {
         // Kare duayi gostersin: kaza onerisi (1,6 sn sonra acilir) bu tohumda KAPALI —
         // yavas emulator/simulatorde dokunus + kare 1,6 sn'yi asip modal duayi ortuyordu.
         depo.kaza_oneri_ayarlari = JSON.stringify({ farzSonrasiOner: false });
+    }
+
+    if (varyant.startsWith('seri')) {
+        const eksik = JSON.stringify({ Sabah: true, 'Öğle': true, 'Akşam': true });
+        const durum = JSON.parse(depo.seri_durumu);
+        const seri = (ek) => { depo.seri_durumu = JSON.stringify({ ...durum, seriBaslangici: gun(30), korumaBirikimi: 3, ...ek }); };
+        depo[`namaz_gun_${gun(26)}`] = depo[`namaz_gun_${gun(25)}`];
+        if (varyant === 'serikorundu') {
+            depo[`namaz_gun_${gun(1)}`] = eksik;
+            seri({ sonTamGun: gun(2), korumaSayisi: 1, sonKorunanGun: gun(1) });
+        } else if (varyant === 'seribuzlu') {
+            for (const g of [1, 2, 3]) depo[`namaz_gun_${gun(g)}`] = eksik;
+            seri({ sonTamGun: gun(4), korumaSayisi: 0, kirikKontrolGunu: gun(1) });
+        } else {
+            for (const g of [2, 3]) depo[`namaz_gun_${gun(g)}`] = eksik;
+            seri({
+                sonTamGun: gun(1),
+                korumaSayisi: 0,
+                toparlanmaDurumu: { tamamlananGun: 1, baslangicTarihi: gun(1), hedefGunSayisi: 2, oncekiSeri: 25 },
+            });
+        }
+    }
+
+    if (varyant === 'sahur' || varyant === 'sehir') {
+        const kapali = (anahtar) => { depo[anahtar] = JSON.stringify({ ...JSON.parse(depo[anahtar]), aktif: false }); };
+        ['muhafiz_ayarlari', 'yatis_hatirlatma_ayarlari', 'camiye_git_ayarlari', 'cuma_hatirlatma_ayarlari', 'sahur_sayac_ayarlari'].forEach(kapali);
+        delete depo.nafile_ayarlari;
+        depo.kaza_oneri_ayarlari = JSON.stringify({ farzSonrasiOner: false });
+        depo.oruc_ayarlari = JSON.stringify({
+            ...JSON.parse(depo.oruc_ayarlari),
+            aktif: varyant === 'sahur',
+            gunler: { ramazan: true, haftaGunleri: [0, 1, 2, 3, 4, 5, 6], tarihler: [], haric: [] },
+            adimlar: [cumaAdimi(60, 'birkez')],
+        });
+    }
+    if (varyant === 'sehir') {
+        depo['@namaz_akisi/konum_ayarlari'] = JSON.stringify({
+            ...JSON.parse(depo['@namaz_akisi/konum_ayarlari']),
+            konumModu: 'oto',
+            gpsAdres: { semt: '', ilce: 'Fatih', il: 'İstanbul' },
+            akilliTakipAktif: true,
+            ulkeKodu: 'TR',
+        });
+        depo.seferilik_ayarlari = JSON.stringify({ kartAcik: false, mezhep: 'hanefi', ikamet: { lat: 41.0082, lng: 28.9784, ad: 'Fatih, İstanbul', kaynak: 'kullanici' } });
     }
 
     if (varyant === 'duneksik') {

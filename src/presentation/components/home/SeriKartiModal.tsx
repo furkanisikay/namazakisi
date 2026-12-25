@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { View, Text, TouchableOpacity, TouchableWithoutFeedback, Modal, StyleSheet } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import FontAwesome5 from '@expo/vector-icons/FontAwesome5';
@@ -25,6 +25,10 @@ interface SeriKartiModalProps {
     toparlanma?: ToparlanmaDurumu | null;
 }
 
+/** Native köprü çeken servis tembel yüklenir. */
+const seriServisi = () =>
+    require('../../../domain/services/YasayanSeriServisi') as typeof import('../../../domain/services/YasayanSeriServisi');
+
 export const SeriKartiModal: React.FC<SeriKartiModalProps> = ({
     gorunur,
     onKapat,
@@ -41,6 +45,13 @@ export const SeriKartiModal: React.FC<SeriKartiModalProps> = ({
     const sayi = toparlanma ? toparlanma.oncekiSeri : mevcutSeri;
     const m = metinler.kart;
     const [paylasimModalGorunur, setPaylasimModalGorunur] = useState(false);
+    const [widgetEklenebilir, setWidgetEklenebilir] = useState(false);
+    useEffect(() => {
+        if (!gorunur) return;
+        let iptal = false;
+        void seriServisi().seriWidgetiEklenebilirMi().then((d) => { if (!iptal && d) setWidgetEklenebilir(true); });
+        return () => { iptal = true; };
+    }, [gorunur]);
     // Paylaşım modalı açıkken geri tuşu önce onu kapatsın, değilse ana modalı
     useDonanimGeriTusu(gorunur && !paylasimModalGorunur, onKapat);
 
@@ -170,6 +181,19 @@ export const SeriKartiModal: React.FC<SeriKartiModalProps> = ({
                             <Text className="text-xs text-center text-white mt-2">{ys.kural}</Text>
                         </View>
                         </>
+                        )}
+
+                        {widgetEklenebilir && (
+                            <TouchableOpacity
+                                testID="seri-widget-ekle"
+                                onPress={() => void seriServisi().seriWidgetiniEkle()}
+                                className="bg-white/20 py-3 mt-3 mb-3 rounded-xl flex-row items-center justify-center border border-white/30"
+                                activeOpacity={0.8}
+                                accessibilityRole="button"
+                            >
+                                <FontAwesome5 name="th-large" size={16} color="white" />
+                                <Text className="text-white font-bold text-sm ml-2">{tumMetinler.gununAyeti.ayar.widgetEkleDugme}</Text>
+                            </TouchableOpacity>
                         )}
 
                         {/* Paylas Butonu — seri 0 iken paylaşılacak başarı yok */}

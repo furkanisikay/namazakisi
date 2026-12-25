@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { render } from '@testing-library/react-native';
+import { fireEvent, render } from '@testing-library/react-native';
 
 jest.mock('@expo/vector-icons/FontAwesome5', () => () => null);
 jest.mock('@expo/vector-icons/MaterialIcons', () => () => null);
@@ -7,6 +7,13 @@ jest.mock('expo-linear-gradient', () => ({ LinearGradient: ({ children }: { chil
 jest.mock('../../../../core/theme', () => ({ useTema: () => ({ koyuMu: false }) }));
 jest.mock('../../Sharing/PaylasimModal', () => ({ PaylasimModal: () => null }));
 jest.mock('../../Sharing/PaylasilabilirSeri', () => ({ PaylasilabilirSeri: () => null }));
+
+const mockEkle = jest.fn();
+let mockEklenebilir = false;
+jest.mock('../../../../domain/services/YasayanSeriServisi', () => ({
+  seriWidgetiEklenebilirMi: () => Promise.resolve(mockEklenebilir),
+  seriWidgetiniEkle: () => mockEkle(),
+}));
 
 import { SeriKartiModal } from '../SeriKartiModal';
 
@@ -37,4 +44,12 @@ it('kalan korumayı ve kuralı gösterir; buz tutunca eski sayı durur, paylaş�
   expect(buzlu.getByText('Buzun altında')).toBeTruthy();
   expect(buzlu.getByText('25')).toBeTruthy();
   expect(buzlu.queryByText('BAŞARINIZI PAYLAŞIN')).toBeNull();
+});
+
+it('başlatıcı destekliyorsa widget tek dokunuşla eklenir', async () => {
+  mockEklenebilir = true;
+  const e = ciz(5);
+  fireEvent.press(await e.findByTestId('seri-widget-ekle'));
+  expect(mockEkle).toHaveBeenCalledTimes(1);
+  mockEklenebilir = false;
 });

@@ -115,7 +115,15 @@ class WidgetVeriModulu(reactContext: ReactApplicationContext) :
      * `false`: ekran elle ekleme tarifini gösterir.
      */
     @ReactMethod
-    fun gununAyetiWidgetiniSabitle(promise: Promise) {
+    fun gununAyetiWidgetiniSabitle(promise: Promise) =
+        widgetiSabitle(com.furkanisikay.namazakisi.widget.GununAyetiWidget::class.java, promise)
+
+    /** Seri widget'ı için aynı pencere. */
+    @ReactMethod
+    fun seriWidgetiniSabitle(promise: Promise) =
+        widgetiSabitle(com.furkanisikay.namazakisi.widget.SeriWidget::class.java, promise)
+
+    private fun widgetiSabitle(widget: Class<*>, promise: Promise) {
         try {
             if (android.os.Build.VERSION.SDK_INT < android.os.Build.VERSION_CODES.O) {
                 promise.resolve(false)
@@ -126,10 +134,10 @@ class WidgetVeriModulu(reactContext: ReactApplicationContext) :
                 promise.resolve(false)
                 return
             }
-            val saglayici = ComponentName(reactApplicationContext, com.furkanisikay.namazakisi.widget.GununAyetiWidget::class.java)
+            val saglayici = ComponentName(reactApplicationContext, widget)
             promise.resolve(yonetici.requestPinAppWidget(saglayici, null, null))
         } catch (e: Throwable) {
-            Log.w(TAG, "Ayet widget'i sabitlenemedi", e)
+            Log.w(TAG, "Widget sabitlenemedi: ${widget.simpleName}", e)
             promise.resolve(false)
         }
     }

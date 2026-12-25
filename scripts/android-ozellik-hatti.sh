@@ -134,6 +134,23 @@ bildirim_karesi() {
   adb shell cmd statusbar collapse || true
 }
 
+# Ekrandaki ilk uyan dugume dokunur. $1: dugum satirina uygulanan JS duzenli ifadesi.
+dugum_dokun() {
+  local yer
+  adb shell uiautomator dump /sdcard/panel.xml >/dev/null 2>&1 || true
+  adb pull /sdcard/panel.xml /tmp/panel.xml >/dev/null 2>&1 || true
+  yer=$(node -e 'const s=require("fs").readFileSync("/tmp/panel.xml","utf8");const d=(s.match(/<node [^>]*>/g)||[]).find(x=>eval(process.argv[1]).test(x));const b=d&&d.match(/bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/);if(b)console.log((+b[1]+ +b[3])/2|0,(+b[2]+ +b[4])/2|0)' "$1" || true)
+  [ -n "$yer" ] && adb shell input tap $yer || true
+  sleep 2
+}
+
+kare() { adb exec-out screencap -p > "$1" || echo "UYARI: kare alinamadi ($1)"; }
+
+# Yarinin imsagindan $1 dk once (AAGGssddYYYY, Istanbul; uygulamanin hesabiyla ayni yontem).
+yarinin_imsagi() {
+  TZ=Europe/Istanbul node -e 'const a=require("adhan");const t=new Date(Date.now()+864e5);const v=new a.PrayerTimes(new a.Coordinates(41.0082,28.9784),t,a.CalculationMethod.Turkey()).fajr;const d=new Date(v.getTime()-process.argv[1]*6e4);const p=n=>String(n).padStart(2,"0");console.log(p(d.getMonth()+1)+p(d.getDate())+p(d.getHours())+p(d.getMinutes())+d.getFullYear())' "$1"
+}
+
 # Cihaz saatini kurar (AAGGssddYYYY, Istanbul). google_apis imaji `adb root` verir; adbd yeniden
 # basladigi icin Metro'nun `reverse` kapisi yeniden kurulur.
 saat_kur() {
@@ -243,6 +260,11 @@ hazirlik_uygula() {
       # Sabah sorusu ogle girince kapanir: saat bugunun 09:30'una alinir. hazirlik_bitir geri alir.
       saati_kur "$(TZ=Europe/Istanbul date +%m%d)0930"
       ;;
+    yasayan-seri)
+      # Ogleden sonra, aksamdan once: her hâl ayni saatte cekilsin.
+      saat_kur "$(TZ=Europe/Istanbul date +%m%d)1430$(TZ=Europe/Istanbul date +%Y)"
+      ;;
+    sahur-ani|sehir-ani) ;;
     gunun-ayeti-cihaz)
       # Kilit ekrani karesi icin tus kilidi (kaydirma) acik olmali; emulator imajinda kapali olabilir.
       adb shell locksettings set-disabled false >/dev/null 2>&1 || true
@@ -308,13 +330,7 @@ hazirlik_bitir() {
           sleep 25
           adb shell cmd statusbar expand-notifications || true
           sleep 4
-          for _ in 1 2; do
-            adb shell uiautomator dump /sdcard/panel.xml >/dev/null 2>&1 || true
-            adb pull /sdcard/panel.xml /tmp/panel.xml >/dev/null 2>&1 || true
-            yer=$(node -e 'const s=require("fs").readFileSync("/tmp/panel.xml","utf8");const d=(s.match(/<node [^>]*>/g)||[]).find(x=>/content-desc="(Genişlet|Expand)"/.test(x));const b=d&&d.match(/bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/);if(b)console.log((+b[1]+ +b[3])/2|0,(+b[2]+ +b[4])/2|0)' || true)
-            [ -n "$yer" ] && adb shell input tap $yer || true
-            sleep 2
-          done
+          for _ in 1 2; do dugum_dokun '/content-desc="(Genişlet|Expand)"/'; done
           adb exec-out screencap -p > "$CIKIS/${PROFIL}-$2/102-bildirim-${an%%:*}.png" || true
           adb shell cmd statusbar collapse || true
         done
@@ -329,6 +345,64 @@ hazirlik_bitir() {
         || adb shell service call alarm 3 s16 Europe/Istanbul >/dev/null 2>&1 || true
       ;;
     sabah) saati_geri_al ;;
+    yasayan-seri)
+      # Widget ana ekranda; her hâl yeniden tohumlanip uygulama bir kez acilir (cizelge yazilir),
+      # sonra ekran kapatilir: simge yalniz ekran kapaliyken degisir.
+      for hal in ozellik serikorundu seribuzlu sericozulen; do
+        tohumla "$hal" "$2"
+        adb shell am start -n "$PAKET/.AnaEtkinlik" >/dev/null || true
+        sleep 25
+        adb shell input keyevent KEYCODE_HOME || true
+        sleep 2
+        adb shell input keyevent KEYCODE_SLEEP || true
+        sleep 12
+        adb shell input keyevent KEYCODE_WAKEUP || true
+        adb shell wm dismiss-keyguard >/dev/null 2>&1 || true
+        sleep 4
+        kare "$CIKIS/${PROFIL}-$2/34-ana-ekran-$hal.png"
+        # Uygulama cekmecesi: simgenin hâli.
+        adb shell input swipe 540 1900 540 500 200 || true
+        sleep 4
+        kare "$CIKIS/${PROFIL}-$2/34-simge-$hal.png"
+        adb shell input keyevent KEYCODE_HOME || true
+      done
+      # Aksam rengi: saat ilerler, uygulama ACILMAZ.
+      tohumla ozellik "$2"
+      adb shell am start -n "$PAKET/.AnaEtkinlik" >/dev/null || true
+      sleep 25
+      adb shell input keyevent KEYCODE_HOME || true
+      saat_kur "$(TZ=Europe/Istanbul date +%m%d)2045$(TZ=Europe/Istanbul date +%Y)"
+      sleep 20
+      kare "$CIKIS/${PROFIL}-$2/34-ana-ekran-aksam.png"
+      saat_kur "$(TZ=Europe/Istanbul date +%m%d%H%M%Y)"
+      ;;
+    sahur-ani)
+      saat_kur "$(yarinin_imsagi 60)"
+      sleep 25
+      adb shell cmd statusbar expand-notifications || true
+      sleep 4
+      dugum_dokun '/content-desc="(Genişlet|Expand)"/'
+      kare "$CIKIS/${PROFIL}-$2/36-sahur-bildirimi.png"
+      dugum_dokun '/text="Nasıl kılınır"/i'
+      sleep 25
+      kare "$CIKIS/${PROFIL}-$2/36-teheccud-rehberi.png"
+      adb shell input keyevent KEYCODE_HOME || true
+      adb shell service call notification 1 >/dev/null 2>&1 || true
+      saat_kur "$(yarinin_imsagi 0)"
+      bildirim_karesi "$CIKIS/${PROFIL}-$2/36-sabah-girdi.png"
+      saat_kur "$(TZ=Europe/Istanbul date +%m%d%H%M%Y)"
+      ;;
+    sehir-ani)
+      adb shell service call notification 1 >/dev/null 2>&1 || true
+      for _ in 1 2 3 4 5 6; do adb emu geo fix 41.2679 39.9043 || true; sleep 10; done
+      # Bolge olayi gelmezse 15 dk gorevi zorlanir.
+      for is in $(adb shell cmd jobscheduler get-job-ids "$PAKET" 2>/dev/null | tr -dc '0-9 \n') $(adb shell dumpsys jobscheduler 2>/dev/null | grep -oE "JOB #u0a[0-9]+/[0-9]+: [a-z0-9]+ $PAKET" | sed 's#.*/\([0-9]*\):.*#\1#' | sort -u); do
+        adb shell cmd jobscheduler run -f "$PAKET" "$is" >/dev/null 2>&1 || true
+      done
+      bildirim_karesi "$CIKIS/${PROFIL}-$2/37-sehir-bildirimi.png"
+      adb logcat -d 2>/dev/null | grep -iE "KonumTakip|KonumBildirim|Geofenc" | tail -20 || true
+      adb emu geo fix 28.9784 41.0082 || true
+      ;;
     gece-sorusu)
       # Akis uygulamayi 09:30'da acip plani kurdu; saat ileri alininca GERCEK bildirimler duser.
       # Gunun uyarilari once 23:05'te dusurulup temizlenir, geriye gece sorusu kalir.

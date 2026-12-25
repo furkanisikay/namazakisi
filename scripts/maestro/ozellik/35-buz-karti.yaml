@@ -1,0 +1,14 @@
+# tohum: seribuzlu
+# profil: telefon
+# Buz tutan serinin karti (eski sayi durur) ve ana ekrandaki durum satiri.
+appId: com.furkanisikay.namazakisi
+---
+- runFlow: _acilis.yaml
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: ozk/35-buz-ana-ekran
+- tapOn:
+    text: "(Seri|Toparlanma modu|Streak|Recovery mode): .*"
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: ozk/35-buz-karti

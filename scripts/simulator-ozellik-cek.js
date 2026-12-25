@@ -112,6 +112,53 @@ async function bolum(ad, fn) {
 }
 
 (async () => {
+    await bolum('yasayan seri', async () => {
+        await temizAcilis('ozellik');
+        if (await dokun(await agac('seri-dugmesi'), ANA_EKRAN_CAPASI, 'seri dugmesi', { bekle: 3000 })) cek('26-seri-karti');
+        await temizAcilis('seribuzlu');
+        if (await dokun(await agac('buz-dugmesi'), ANA_EKRAN_CAPASI, 'seri dugmesi (buz)', { bekle: 3000 })) cek('27-buz-karti');
+
+        // Widget'i ana ekrana ekle: bos yere uzun bas > Duzenle > Widget Ekle > uygulama > seri sayfasi.
+        await temizAcilis('ozellik');
+        s.idb('ui', 'button', 'HOME');
+        await bekle(2500);
+        s.idb('ui', 'swipe', '400', '450', '40', '450', '--duration', '0.3'); // simgesi az sayfa
+        await bekle(1500);
+        const ekran = await agac('ana-ekran');
+        const yuk = ekran.map((o) => s.cerceve(o).h).reduce((x, y) => Math.max(x, y), 0) || 900;
+        s.idb('ui', 'tap', '220', String(Math.round(yuk * 0.6)), '--duration', '2.5');
+        await bekle(2500);
+        await dokun(await agac('duzenle'), /^(Edit|Düzenle)$/i, 'duzenle', { bekle: 2000 });
+        await dokun(await agac('widget-ekle-menusu'), /^(Add Widget|Araç Takımı Ekle|Widget Ekle)$/i, 'widget ekle', { bekle: 4000 });
+        await dokun(await agac('galeri'), /^(Search Widgets|Araç Takımlarında Ara|Araç Takımı Ara|Widget.* Ara)/i, 'galeri arama', { bekle: 2000 });
+        s.idb('ui', 'text', 'Namaz');
+        await bekle(3000);
+        cek('28-widget-galerisi');
+        await dokun(await agac('galeri-sonuc'), /^Namaz Ak/i, 'uygulama satiri', { bekle: 4000 });
+        for (let i = 0; i < 12 && !bul(await agac(`galeri-sayfa-${i}`), new RegExp(`^${m('Seri')}(,|$)`, 'i')); i++) {
+            s.idb('ui', 'swipe', '380', '500', '60', '500', '--duration', '0.3');
+            await bekle(1500);
+        }
+        cek('28-widget-secimi');
+        await dokun(await agac('galeri-ekle'), /^\W*(Add Widget|Araç Takımı Ekle|Widget Ekle)$/i, 'ekle', { bekle: 3000 });
+        await dokun(await agac('duzenleme-bitti'), /^(Done|Bitti)$/i, 'bitti', { bekle: 2000 });
+
+        // Simge ve widget: hâl basina yeniden tohum, uygulama bir kez onde acilir.
+        const anaEkran = async (varyant) => {
+            await temizAcilis(varyant);
+            s.idb('ui', 'button', 'HOME');
+            await bekle(5000);
+        };
+        await anaEkran('ozellik');
+        cek('29-ana-ekran-canli');
+        await anaEkran('serikorundu');
+        cek('29-ana-ekran-korundu');
+        await anaEkran('seribuzlu');
+        cek('29-ana-ekran-buzlu');
+        await anaEkran('sericozulen');
+        cek('29-ana-ekran-cozulen');
+    });
+
     await bolum('ana ekran', async () => {
         await temizAcilis('ozellik');
         cek('01-ana-ekran');

@@ -109,6 +109,26 @@ export async function yasayanSeriyiGuncelle(
   }
 }
 
+interface SeriWidgetKoprusu {
+  widgetSabitlemeDestekleniyorMu?(): Promise<boolean>;
+  seriWidgetiniSabitle?(): Promise<boolean>;
+}
+const widgetKoprusu = (): SeriWidgetKoprusu | undefined =>
+  Platform.OS === 'android' ? (NativeModules.WidgetVeri as SeriWidgetKoprusu | undefined) : undefined;
+
+/** Seri widget'ı uygulamadan eklenebilir mi (Android, başlatıcı destekliyorsa)? ASLA reddetmez. */
+export const seriWidgetiEklenebilirMi = async (): Promise<boolean> => {
+  const k = widgetKoprusu();
+  if (!k?.seriWidgetiniSabitle || !k.widgetSabitlemeDestekleniyorMu) return false;
+  return k.widgetSabitlemeDestekleniyorMu().catch(() => false);
+};
+
+/** Başlatıcının "ana ekrana ekle" penceresini açar. */
+export const seriWidgetiniEkle = async (): Promise<void> => {
+  await yasayanSeriyiGuncelle();
+  await widgetKoprusu()?.seriWidgetiniSabitle?.().catch(() => false);
+};
+
 /** Yalnız testler için. */
 export const yasayanSeriTestSifirla = (): void => {
   sonYuk = null;

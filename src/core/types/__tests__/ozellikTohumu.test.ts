@@ -25,6 +25,8 @@ import {
     vakitUyariPlaniOlustur,
     type MatrisKaynagi,
 } from '../../muhafiz/motorAdaptoru';
+import { seriCizelgesiOlustur } from '../../../domain/services/yasayanSeriCizelgesi';
+import { seriCizelgeGirdisiniOku } from '../../../domain/services/YasayanSeriServisi';
 import { MUHAFIZ_VAKITLERI, type MuhafizMatrisi } from '../../muhafiz/matrisTipleri';
 
 const { ozellikTohumVerisi, VARYANTLAR } = require('../../../../scripts/ozellik-tohum-verisi');
@@ -61,7 +63,8 @@ describe('ozellik turu tohumu', () => {
         }
     });
 
-    it.each(VARYANTLAR as string[])('%s: her ayar okuma yolundan DEGISMEDEN ve ACIK gecer', async (varyant) => {
+    // `sahur` ve `sehir` öbür hatırlatmaları bilerek kapatır (panelde yalnız kendi bildirimi kalsın).
+    it.each((VARYANTLAR as string[]).filter((v) => v !== 'sahur' && v !== 'sehir'))('%s: her ayar okuma yolundan DEGISMEDEN ve ACIK gecer', async (varyant) => {
         const depo = ozellikTohumVerisi({ varyant });
         await yaz(depo);
         const ham = (anahtar: string) => JSON.parse(depo[anahtar]);
@@ -215,5 +218,16 @@ describe('ozellik turu tohumu — oruç ve sahur', () => {
         const ham = JSON.parse(ozellikTohumVerisi()[DEPOLAMA_ANAHTARLARI.ORUC_AYARLARI]);
         expect(ham.aktif).toBe(true);
         expect(orucAyarlariniNormalize(ham)).toEqual(ham);
+    });
+});
+
+describe('ozellik turu tohumu — yaşayan seri', () => {
+    it.each([['serikorundu', 'korundu'], ['seribuzlu', 'buzlu'], ['sericozulen', 'cozuluyor']])('%s: öğleden sonra widget hâli %s', async (varyant, hal) => {
+        await yaz(ozellikTohumVerisi({ varyant }));
+        const simdi = new Date();
+        simdi.setHours(14, 0, 0, 0);
+        const girdi = await seriCizelgeGirdisiniOku(simdi);
+        const giris = seriCizelgesiOlustur(girdi!).filter((g) => g.an <= simdi.getTime()).pop();
+        expect(giris).toMatchObject({ hal, sayi: 25 });
     });
 });
