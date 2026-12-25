@@ -34,6 +34,8 @@ interface SiriNativeModule {
     ekranIstegiAl(): Promise<string | null>;
     /** Günün ayeti yükü v1 (`docs/ajan/gunun-ayeti.md`) — eski ikilide yok (opsiyonel). */
     gununAyetiKaydet?(json: string): Promise<void>;
+    /** Yaşayan seri çizelgesi (`YasayanSeriServisi`) — eski ikilide yok (opsiyonel). */
+    seriKaydet?(json: string): Promise<void>;
     /** Duvar kâğıdı fotoğraf zemini (App Group `duvar/<dosya>`) — eski ikilide yok (opsiyonel). */
     duvarFotografiniYaz?(kaynakUri: string, dosya: string): Promise<boolean>;
     duvarFotografiniSil?(dosya: string): Promise<void>;

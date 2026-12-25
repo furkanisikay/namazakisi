@@ -209,6 +209,19 @@ public final class SiriDeposu: @unchecked Sendable {
         GununAyetiKarari.coz(gununAyetiJson())
     }
 
+    // MARK: - Yasayan seri (JS yazar; seri widget'i ve uygulama simgesi okur)
+
+    public static let seriAnahtari = "namazakisi_seri"
+
+    public func seriYaz(_ json: String) {
+        kilitli { defaults.set(json, forKey: Self.seriAnahtari) }
+    }
+
+    /// Cozulmus yuk; yoksa / bozuksa nil.
+    public func seri() -> SeriYuku? {
+        SeriKarari.coz(kilitli { defaults.string(forKey: Self.seriAnahtari) })
+    }
+
     public func cizelge() -> SiriCizelge? {
         guard let ham = kilitli({ defaults.string(forKey: Anahtar.cizelge) }),
               let veri = ham.data(using: .utf8) else { return nil }

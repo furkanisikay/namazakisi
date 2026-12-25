@@ -8,6 +8,7 @@
 import * as Notifications from 'expo-notifications';
 import { NativeModules, Platform } from 'react-native';
 import { siriVeriYazici } from '../../../modules/expo-siri-kisayollari/src';
+import { metin } from '../../core/dil/aktifDil';
 import { Logger } from '../../core/utils/Logger';
 import { hatirlatmaKurulabilirMi } from '../../data/local/LocalCihazRoluServisi';
 import { hamKoordinatOku } from '../../data/local/LocalKoordinatOkuyucu';
@@ -72,7 +73,7 @@ let sonYuk: string | null = null;
 async function cizelgeyiYaz(girdi: CizelgeGirdisi): Promise<void> {
   const hedef = yazici();
   if (!hedef?.seriKaydet) return;
-  const yuk = JSON.stringify({ surum: 1, girisler: seriCizelgesiOlustur(girdi) });
+  const yuk = JSON.stringify({ surum: 1, ad: metin().seri.sekme.gunlukSeri, girisler: seriCizelgesiOlustur(girdi) });
   if (yuk === sonYuk) return;
   await hedef.seriKaydet(yuk);
   sonYuk = yuk;

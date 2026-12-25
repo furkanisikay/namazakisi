@@ -234,6 +234,7 @@
         }
       ],
       "./plugins/withMuhafizAlarmKit",
+      "./plugins/withSeriSimgeleri",
       [
         "./plugins/withNamazWidget",
         {

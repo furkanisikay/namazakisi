@@ -1566,6 +1566,23 @@ esitMi(GununAyetiKarari.duvardaArapca(duvarKaydi, ayar: arapcaAyar), false, "duv
 arapcaAyar.arapca = true
 esitMi(GununAyetiKarari.duvardaArapca(duvarKaydi, ayar: arapcaAyar), true, "duvar: Arapca acik")
 
+// MARK: - Yasayan seri
+
+let seriHam = """
+{"surum":1,"ad":"Günlük seri","girisler":[
+{"an":1000,"hal":"canli","sayi":25,"kilinan":3,"satir":"a"},
+{"an":2000,"hal":"korundu","sayi":25,"kilinan":0,"satir":"b","altSatir":"c"},
+{"an":3000,"hal":"buzlu","sayi":25,"kilinan":0,"satir":"d"}]}
+"""
+let seriYuku = SeriKarari.coz(seriHam)
+esitMi(seriYuku?.girisler.count, 3, "seri: yuk cozulur")
+let seriGirisleri = seriYuku?.girisler ?? []
+esitMi(SeriKarari.simdiki(seriGirisleri, simdiMs: 500)?.hal, .canli, "seri: baslamadiysa ilk")
+esitMi(SeriKarari.simdiki(seriGirisleri, simdiMs: 2000)?.altSatir, "c", "seri: sinirda yeni girdi")
+esitMi(SeriKarari.simdiki(seriGirisleri, simdiMs: 9000)?.hal.simge, "SimgeBuzlu", "seri: bitince son girdi, buzlu simge")
+esitMi(SeriKarari.sonrakiler(seriGirisleri, simdiMs: 500).map(\.an), [2000, 3000], "seri: ilk girdi yinelenmez")
+esitMi(SeriKarari.coz("{\"surum\":2,\"ad\":\"\",\"girisler\":[]}") == nil, true, "seri: baska surum yok sayilir")
+
 // MARK: - Sonuc
 
 if hatalar.isEmpty {

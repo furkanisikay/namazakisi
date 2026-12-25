@@ -94,6 +94,18 @@ public class ExpoSiriKisayollariModule: Module {
             CanliEtkinlikKoprusu.gununAyetiWidgetiniTazele()
         }
 
+        /// Yasayan seri cizelgesi (Android `WidgetVeri.seriKaydet` ikizi): seri widget'i + uygulama simgesi.
+        AsyncFunction("seriKaydet") { (json: String) in
+            SiriDeposu.varsayilan.seriYaz(json)
+            CanliEtkinlikKoprusu.seriWidgetiniTazele()
+            SeriSimgesi.uygula()
+        }
+
+        // Hal uygulama kapaliyken degistiyse simge one gelince yetisir.
+        OnAppBecomesActive {
+            SeriSimgesi.uygula()
+        }
+
         /// Duvar kagidi fotograf zemini: secilen gorseli App Group'a `duvar/<dosya>` olarak yeniden
         /// kodlar (en cok 2048 px, JPEG 0,9). Ad `duvar-foto-<ozet>.(jpg|png)` degilse false.
         /// AsyncFunction: kod cozme/kodlama JS thread'ini bekletmesin (ANR).
