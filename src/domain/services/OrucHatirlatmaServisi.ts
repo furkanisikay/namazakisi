@@ -5,6 +5,7 @@ import { Logger } from '../../core/utils/Logger';
 import { LocalOrucServisi } from '../../data/local/LocalOrucServisi';
 import { BILDIRIM_SABITLERI } from '../../core/constants/UygulamaSabitleri';
 import * as Notifications from 'expo-notifications';
+import { sahurTeheccuduKarti, vakitGirdiKarti } from '../../core/bildirim/bildirimKarti';
 import { teheccudAnilirMi } from '../../core/oruc/orucMetinleri';
 import { LocalVakitBildirimServisi } from '../../data/local/LocalVakitBildirimServisi';
 import { bildirimKategorileriniGarantile } from './bildirimKategorileri';
@@ -182,9 +183,11 @@ export class OrucHatirlatmaServisi {
                         ? BILDIRIM_SABITLERI.KATEGORI.MUHAFIZ
                         : BILDIRIM_SABITLERI.KATEGORI.SAHUR_TEHECCUD,
                     // `gunSonu` yükü: "Kıldım" sabahı o güne yazar (gece sorusuyla aynı yol).
-                    data: sabah
-                        ? { tip: 'gunSonu', vakit: 'imsak', tarih: ek.tarih }
-                        : { ...ORUC_BILDIRIM_VERISI, tarih: ek.tarih },
+                    data: {
+                        ...(sabah ? { tip: 'gunSonu', vakit: 'imsak' } : ORUC_BILDIRIM_VERISI),
+                        tarih: ek.tarih,
+                        ...(Platform.OS === 'android' && { kart: sabah ? vakitGirdiKarti('imsak', ek.zaman) : sahurTeheccuduKarti() }),
+                    },
                 },
                 trigger: {
                     type: Notifications.SchedulableTriggerInputTypes.DATE,

@@ -2,7 +2,7 @@ import { cogul } from '../../tipler';
 import type { Sozluk } from '../tr';
 
 export const bildirim: Sozluk['bildirim'] = {
-  eylem: { kildim: '✅ Sudah solat', kazayaEkle: 'Tambah ke qada', inceleyin: 'Semak' },
+  eylem: { kildim: 'Sudah solat', kazayaEkle: 'Tambah ke qada', inceleyin: 'Semak' },
   kanal: {
     genel: 'Pemberitahuan umum',
     muhafiz: 'Penjaga Solat',

@@ -427,6 +427,7 @@ export class ArkaplanMuhafizServisi {
                 yon,
                 cikis: vakit.cikis,
                 ...(aday.sessiz ? { sessiz: true as const } : {}),
+                giris: vakit.giris,
                 ...(butceArtigiMi(vakit, muhafizTeslimcisiniAl().ad) ? { butceArtigi: true as const } : {}),
             });
             if (this.turKaydi) {

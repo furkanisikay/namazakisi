@@ -16,6 +16,7 @@ import com.furkanisikay.namazakisi.kildim.NafileKildimIsleyici
 import com.furkanisikay.namazakisi.otomasyon.OtomasyonOlaylari
 import com.furkanisikay.namazakisi.rakamSifiri
 import com.furkanisikay.namazakisi.rakamla
+import expo.modules.countdownnotification.BildirimKarti
 import expo.modules.notifications.notifications.model.Notification
 import expo.modules.notifications.notifications.model.NotificationBehaviorRecord
 import expo.modules.notifications.service.NotificationsService
@@ -104,7 +105,7 @@ class KopruEtiketliBildirimServisi : NotificationsService() {
             notification: Notification,
             notificationBehavior: NotificationBehaviorRecord?,
         ): android.app.Notification {
-            val bildirim = super.createNotification(notification, notificationBehavior)
+            var bildirim = super.createNotification(notification, notificationBehavior)
             // Görünen metin seçilen rakamla (TEK kapı: JS'in planladığı her bildirim buradan
             // çizilir; JS metni Batı rakamıyla yazar). Kimlik, yük ve sesli okuma aynen kalır.
             try {
@@ -112,6 +113,8 @@ class KopruEtiketliBildirimServisi : NotificationsService() {
             } catch (_: Exception) {
                 // Çevrilemezse bildirim Batı rakamıyla gösterilir.
             }
+            // Resimli kart: JS planlarken `data.kart` yazdıysa giydirilir; yoksa düz kalır.
+            bildirim = BildirimKarti.giydir(context, bildirim, notification.notificationRequest?.content?.body)
             val kimlik = notification.notificationRequest?.identifier ?: return bildirim
             // Otomasyon "vakit çıkıyor" olayı (issue #278): muhafızın ≤45 dk kala ilk
             // plan bildirimi. Ayrı alarm yok; koşul paketi yoksa hiçbir şey yapmaz.
@@ -204,7 +207,8 @@ class KopruEtiketliBildirimServisi : NotificationsService() {
 
         fun koprulemeEtiketiEkle(context: Context, bildirim: android.app.Notification) {
             val gecici = NotificationCompat.Builder(context, "kopru_etiketi")
-            NotificationCompat.WearableExtender()
+            // Bildirimin kendi paketinden başlanır: varsa yazılmış saat ayarları silinmesin.
+            NotificationCompat.WearableExtender(bildirim)
                 .setBridgeTag(MUHAFIZ_KOPRU_ETIKETI)
                 .extend(gecici)
             bildirim.extras.putAll(gecici.extras)

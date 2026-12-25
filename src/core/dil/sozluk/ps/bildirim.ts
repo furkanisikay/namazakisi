@@ -3,7 +3,7 @@ import type { Sozluk } from '../tr';
 
 /** İbadete çağrı olanlar (cuma, camiye, takvim, yatsı) "ته" + emir; işaretleme/muhasebe "تاسو". */
 export const bildirim: Sozluk['bildirim'] = {
-  eylem: { kildim: '✅ لمونځ مې وکړ', kazayaEkle: 'قضا ته اضافه', inceleyin: 'وګورئ' },
+  eylem: { kildim: 'لمونځ مې وکړ', kazayaEkle: 'قضا ته اضافه', inceleyin: 'وګورئ' },
   kanal: {
     genel: 'عمومي خبرتیاوې',
     muhafiz: 'د لمانځه ساتونکی',

@@ -1,3 +1,4 @@
+import { davetHavuzu, tekSatir } from '../../icerik/davetSozu';
 import {
   basligiOlustur,
   bildirimGovdesiOlustur,
@@ -173,7 +174,7 @@ describe('METİN = (TON, ÖLÇÜ) — issue #274', () => {
       const oran = jest.fn(() => oranDegeri);
       const govde = muhafizGovdesiSec('yatsi', 3, 'cikisaDogru', oran, 120);
       expect(oran).toHaveBeenCalledTimes(1);
-      expect(GIRIS_ICERIK_HAVUZU[3]).toContain(govde);
+      expect(davetHavuzu('cikisHafif').map(tekSatir)).toContain(govde);
       expect(nasslar.some((n) => govde.includes(n))).toBe(false);
     }
   });

@@ -93,7 +93,7 @@ export function orucPlaniOlustur(
                 ilkMi,
                 tarih: iso,
                 imsak,
-                ...orucBildirimMetni(uyari.kalanDk, ilkMi),
+                ...orucBildirimMetni(uyari.kalanDk, ilkMi, imsak),
                 uyari: {
                     ...uyari,
                     anonsMetni: adimAnonsMetni(uyari.anonsMetni, { vakit: metin().oruc.alarmAdi, sureDk: uyari.kalanDk }, () =>

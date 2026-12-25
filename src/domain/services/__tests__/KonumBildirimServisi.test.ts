@@ -24,7 +24,7 @@ describe('KonumBildirimServisi.konumDegisimBildirimiGonder', () => {
             content: {
                 title: 'Palandöken, Erzurum vakitlerine geçildi',
                 body: 'Namaz saatleri buraya göre ayarlandı.',
-                data: { tip: 'konum_degisti' },
+                data: { tip: 'konum_degisti', kart: expect.any(Object) },
             },
             trigger: { channelId: 'konum' },
         });

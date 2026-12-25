@@ -65,6 +65,8 @@ export interface UyariTeslimi {
      * buradan turer. Verilmeyebilir (eski el yapimi teslimler/testler).
      */
     cikis?: Date;
+    /** Vaktin girişi — yalnız resimli kartın çubuğu (geçen pay) için; verilmezse çubuk çizilmez. */
+    giris?: Date;
     /**
      * BÜTÇE ARTIĞI (iOS, yarının imsağı — `muhafizTeslimPlani.yarininImsagiKipi`):
      * yalnız bugünün planı sığdıktan sonra kalan slota kurulur; sığmazsa SESSİZCE

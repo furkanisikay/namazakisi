@@ -674,7 +674,7 @@ describe('Muhafız DIŞI tüketici (nafile, issue #273) — teslimci seçenekler
         await t.uyariPlanla({ ...teslimKur({}, Date.now() + 120_000), id: 'nafile_x_2', ozel: { veri } });
         const cagrilar = (Notifications.scheduleNotificationAsync as jest.Mock).mock.calls;
         expect(cagrilar).toHaveLength(1); // bütçe 1
-        expect(cagrilar[0][0].content.data).toEqual(veri);
+        expect(cagrilar[0][0].content.data).toEqual({ ...veri, kart: expect.any(Object) });
         expect(cagrilar[0][0].trigger.channelId).toBe('nafile_uyandirma');
     });
 

@@ -11,6 +11,8 @@ import com.furkanisikay.namazakisi.arayuzDili
 import com.furkanisikay.namazakisi.dildeBaglam
 import com.furkanisikay.namazakisi.cekirdek.BildirimKildimKurallari
 import com.furkanisikay.namazakisi.cekirdek.KildimOnayMetni
+import expo.modules.countdownnotification.BildirimKarti
+import expo.modules.countdownnotification.cekirdek.KartVerisi
 
 /**
  * Bildirimdeki "Kıldım"dan sonra kısa, SESSİZ teşekkür: "Öğle · Allah kabul etsin".
@@ -51,7 +53,13 @@ object KildimOnayBildirimi {
                 .setShowWhen(false)
                 .setCategory(Notification.CATEGORY_STATUS)
                 .build()
-            nm.notify("${KANAL_ID}_${v.tarih}_${v.vakit}", NUMARA, bildirim)
+            val kart = KartVerisi(
+                ust = KildimOnayMetni.gorunenAd(v.vakit, dil),
+                buyuk = KildimOnayMetni.kabulDuasi(dil),
+                cumle = KildimOnayMetni.govde(v.vakit, dil),
+                gok = "yesil",
+            )
+            nm.notify("${KANAL_ID}_${v.tarih}_${v.vakit}", NUMARA, BildirimKarti.giydir(context, bildirim, kart))
             // API < 26'da setTimeoutAfter yok: kalırsa da zararsız (otomatik kapanır dokununca).
         } catch (e: Exception) {
             Log.w(TAG, "Kildim onayi gosterilemedi", e)

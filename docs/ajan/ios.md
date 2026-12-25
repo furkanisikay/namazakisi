@@ -193,3 +193,9 @@ tvOS SwiftUI uygulaması `NamazTV` (`targets/tv/` + saf çekirdek `targets/tv/or
 - **Derleme/kare:** `ios-siri-derleme.yml > tv-derleme` (pod install YOK, `xcodebuild -project … -target NamazTV -sdk appletvsimulator`); kareler `ios-ekran-goruntuleri.yml tur=tv` → artifact `ios-tv-kareleri` (il seçimi + `-il_plaka 34` ile pano; başlatma argümanı UserDefaults okumasını ezer).
 - **SAHİBİN YAPACAKLARI (TV'yi mağazaya çıkarmak):** paket kimliği ana uygulamayla AYNI (universal purchase, Android TV'nin aynı applicationId kararının ikizi) → App Store Connect'te mevcut kayda **tvOS platformu** eklenmeli; Apple Developer'da tvOS dağıtım profili; tvOS **katmanlı uygulama simgesi + Top Shelf görseli** (asset catalog "App Icon & Top Shelf Image" — şu an YOK, simülatör derlemesi ister değil ama App Store ister); EAS bu hedefi arşivlemez → ayrı bir tvOS arşivi/yükleme yolu (macOS'ta `xcodebuild archive -target NamazTV` ya da ayrı EAS profili) kurulmalı. Bayrak açılmadan bunların hiçbiri gerekmez.
 - **Cihazda DOĞRULANMADI:** Apple TV'de D-pad odak gezinmesi, `isIdleTimerDisabled`'ın ekran koruyucuyu gerçekten engellemesi, 4K TV'de yazı boyutları.
+
+## Resimli bildirim (PLAN, kurulmadı)
+- **Düğme eklentinin içine konmaz:** "Kıldım" ve öbür eylemler `UNNotificationCategory` düğmesi olarak kalır; Apple Watch ve yönlendirilen bildirim yalnız onları gösterir. İçerik eklentisi (`UNNotificationContentExtension`) yalnız resim çizer, dokunma almaz.
+- **Başlık ve gövde resimsiz tam okunur:** eklentisi olmayan yüzeyler (saat, CarPlay, kapalı bildirim) yalnız onları gösterir.
+- **Uzun dil sınırı Android'le ortaktır:** metin aynı üreticiden gelir, uzun meal `kartaSigar` ile elenir. Eklenti kurulunca `tumBildirimler.ts` örnekleri simülatörde normal ve büyük yazıyla ölçülür (tavan: Türkçe kart boyu).
+- **Test:** her düğmeli tür için kategori kimliği ve eylemleri doğrulanır; saatte "Kıldım" telefondakiyle aynı kuyruğa düşer (`kildimKayit`).

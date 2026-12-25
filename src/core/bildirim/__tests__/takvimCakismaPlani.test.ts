@@ -235,9 +235,9 @@ describe('takvimCakismaMetniOlustur', () => {
 
     it('başlık önden okunur (vakit adı başta), etkinlik ADI varsayılan GİZLİ', () => {
         const m = takvimCakismaMetniOlustur(kayit, { baslikGoster: false });
-        expect(m.baslik).toBe('İkindi · etkinlik 17:00 · önce kıl');
+        expect(m.baslik).toBe('İkindi · etkinlik 17:00 · namazını önce kıl');
         expect(m.govde).toBe(
-            'Takvimindeki bir etkinlik 17:00–18:30 arası sürüyor; ikindi için son uygun an 18:15 (sonrası kerahat). Etkinlik başlamadan ikindi namazını kıl.'
+            'Takvimindeki bir etkinlik 17:00–18:30 arasında, ikindi için son uygun an 18:15 (sonrası kerahat). Önce ikindi namazını kıl, içeri rahat gir.'
         );
         expect(`${m.baslik} ${m.govde}`).not.toContain('Bütçe');
     });
@@ -253,8 +253,8 @@ describe('takvimCakismaMetniOlustur', () => {
         const ogle = { ...kayit, vakit: 'ogle' as const };
         expect(takvimCakismaMetniOlustur(ogle, { baslikGoster: false }).govde).toContain('öğle vaktinin çıkışı 18:15');
         const k = takvimCakismaMetniOlustur({ ...ogle, tur: 'kapliyor' }, { baslikGoster: false });
-        expect(k.baslik).toBe('Öğle · etkinlik vakti kaplıyor');
-        expect(k.govde).toContain('öğle vaktini (16:02–18:15) kaplıyor');
+        expect(k.baslik).toBe('Öğle · namaza bir ara ayır');
+        expect(k.govde).toContain('öğle vakti 16:02–18:15');
     });
 
     it('fıkıh/üslup nöbetçisi: "secde", terk/küfür dili ve saate hal eki YOK', () => {

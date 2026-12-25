@@ -1,6 +1,6 @@
 # tohum: yatsieksik
 # hazirlik: gece-sorusu
-# Hatirlatmalar'daki "Yatsıyı kıldınız mı?" satiri; akis bitince hat saati ileri alip gercek
+# Hatirlatmalar'daki "Yatsıyı kıldın mı?" satiri; akis bitince hat saati ileri alip gercek
 # bildirimleri ceker (32-bildirim-gece, 32-bildirim-gun-sonu).
 appId: com.furkanisikay.namazakisi
 ---

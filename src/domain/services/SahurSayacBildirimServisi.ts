@@ -14,13 +14,13 @@
  */
 
 import { hatirlatmaKurulabilirMi } from '../../data/local/LocalCihazRoluServisi';
-import { AndroidStyle } from '@notifee/react-native';
 import { Platform } from 'react-native';
 import { bugunuAl } from '../../core/utils/TarihYardimcisi';
 import { Coordinates } from 'adhan';
 import { aktifPrayerTimes } from '../../core/vakit/aktifHesap';
 import { BILDIRIM_SABITLERI } from '../../core/constants/UygulamaSabitleri';
-import { SayacBildirimTemeli, SayacKonfig } from './SayacBildirimTemeli';
+import { sahurBittiKarti } from '../../core/bildirim/bildirimKarti';
+import { SayacBildirimTemeli, SayacKonfig, type VakitGirdiIcerigi } from './SayacBildirimTemeli';
 import { ozelGunSuzgeciniOku } from '../../data/local/LocalOzelGunOkuyucu';
 import { tarihiISOFormatinaCevir } from '../../core/utils/TarihYardimcisi';
 import { metin } from '../../core/dil/aktifDil';
@@ -152,7 +152,7 @@ export class SahurSayacBildirimServisi extends SayacBildirimTemeli {
     } else if (simdi.getTime() < imsakBugun.getTime() + 10 * 60 * 1000) {
       // Imsak yeni girmis, 10 dk boyunca vakit girdi bildirimi kalsin
       const imsakArti10 = new Date(imsakBugun.getTime() + 10 * 60 * 1000);
-      await this.vakitGirdiBildirimiHemenGoster(vakitGirdiId, imsakBugun.getTime());
+      await this.vakitGirdiBildirimiPlanla(vakitGirdiId, imsakBugun.getTime());
       await this.temizlemePlanla(temizlemeId, imsakArti10.getTime());
     } else if (simdi.getTime() < yatsiBugun.getTime()) {
       // Gunduz vakti, sahur sayaci BUGUN YATSI VAKTINDE baslayacak
@@ -176,24 +176,13 @@ export class SahurSayacBildirimServisi extends SayacBildirimTemeli {
     }
   }
 
-  /**
-   * "Vakit girdi" bildirim icerigi - imsak girince, kullanici kapatana kadar kalir (ongoing)
-   */
-  protected vakitGirdiBildirimIcerigi(bildirimId: string, _imsakVaktiMs: number): any {
+  /** Vakit girince gelen bildirim; 10 dk sonra kendiliğinden kalkar (kartın `omurDk`'sı). */
+  protected vakitGirdiIcerigi(vakitMs: number): VakitGirdiIcerigi {
     return {
-      id: bildirimId,
-      title: metin().sayac.sahur.girdiBaslik,
-      body: metin().sayac.sahur.girdiGovde,
-      android: {
-        channelId: this.konfig.kanalId,
-        ongoing: true,
-        autoCancel: false,
-        pressAction: { id: 'default' },
-        style: {
-          type: AndroidStyle.BIGTEXT,
-          text: metin().sayac.sahur.girdiUzun,
-        },
-      },
+      baslik: metin().sayac.sahur.girdiBaslik,
+      govde: metin().sayac.sahur.girdiUzun,
+      kart: sahurBittiKarti(vakitMs),
+      kalici: true,
     };
   }
 }

@@ -49,7 +49,7 @@ describe('konum bildirimi metni', () => {
         expect(konumAdiMetni({ ilce: 'Palandöken', il: '' })).toBe('Palandöken');
     });
 
-    it('arayüz metnidir: kibar "siz" dilinde, yer adını başlıkta taşır', () => {
+    it('yer adı başlığın başında durur', () => {
         const { baslik, govde } = konumDegisimBildirimMetni(palandoken);
         expect(baslik).toBe('Palandöken, Erzurum vakitlerine geçildi');
         expect(govde).toBe('Namaz saatleri buraya göre ayarlandı.');

@@ -6,7 +6,7 @@ import type { Sozluk } from '../tr';
  * muhasebe aynı です/ます kipinde. Başlık önden okunur: vakit adı + süre ilk 16 karakterde.
  */
 export const bildirim: Sozluk['bildirim'] = {
-  eylem: { kildim: '✅ 礼拝しました', kazayaEkle: 'やり直しに追加', inceleyin: '確認' },
+  eylem: { kildim: '礼拝しました', kazayaEkle: 'やり直しに追加', inceleyin: '確認' },
   kanal: {
     genel: '一般の通知',
     muhafiz: '礼拝見守り',

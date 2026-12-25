@@ -99,7 +99,9 @@ describe('NamazRehberiSayfasi', () => {
     await mesaj({ tur: 'hazirla', ayetler: ['1:1'] });
     await mesaj({ tur: 'cal', no: 3, ses: '1:1' });
     expect(mockHazirla).toHaveBeenCalledWith(['1:1']);
-    expect(mockCal).toHaveBeenCalledWith('1:1');
+    expect(mockCal).toHaveBeenCalledWith('1:1', expect.any(Function));
+    await act(async () => mockCal.mock.calls[0][1]());
+    expect(mockCagir).toHaveBeenCalledWith(expect.stringContaining('sozBasladi(3)'));
     expect(mockCagir).toHaveBeenCalledWith(expect.stringContaining("sozBitti(3,'bitti')"));
     await mesaj({ tur: 'sus' });
     expect(mockKayitSus).toHaveBeenCalled();
@@ -138,6 +140,27 @@ describe('NamazRehberiSayfasi', () => {
       expect(git).toHaveBeenCalledTimes(sayi);
       await ekran.unmount();
     }
+  });
+
+  it('kısa sürede dönen kaldığı adımdan sürdürür; başka namaz, konu ya da geçen süre baştan açar', async () => {
+    const yer = { namaz: 'ogle', sira: 1, no: 4, tur: 1, imam: true, yetisme: 0 };
+    const { ekran, mesaj } = await ac();
+    await mesaj({ tur: 'yer', yer });
+    await ekran.unmount();
+    const acilan = async (params?: object) => {
+      const e = await render(<NamazRehberiSayfasi route={{ params: params as never }} />);
+      const web = await waitFor(() => e.getByTestId('rehber-web'));
+      const sonuc = web.props.injectedJavaScriptObject.yer;
+      await e.unmount();
+      return sonuc;
+    };
+    expect(await acilan()).toEqual(yer);
+    expect(await acilan({ namaz: 'ogle' })).toEqual(yer);
+    expect(await acilan({ namaz: 'tesbihat' })).toBeUndefined();
+    expect(await acilan({ konu: 'yanilma' })).toBeUndefined();
+    const simdi = jest.spyOn(Date, 'now').mockReturnValue(Date.now() + 16 * 60_000);
+    expect(await acilan()).toBeUndefined();
+    simdi.mockRestore();
   });
 
   it('tercihleri birleştirerek saklar', async () => {

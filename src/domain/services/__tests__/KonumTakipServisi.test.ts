@@ -741,9 +741,10 @@ describe('Arka Plan Bolge Gorevi (defineTask callback)', () => {
             return konumNesnesiUret(39.9208, 32.8541);
         });
 
-        await bolgeGorevi(cikisOlayi());
+        // Ayni anda gelen ikinci olay (iPhone patlamasi) ayni isi yinelemez.
+        await Promise.all([bolgeGorevi(cikisOlayi()), bolgeGorevi(cikisOlayi())]);
 
-        expect(Location.startGeofencingAsync).toHaveBeenCalled();
+        expect(Location.startGeofencingAsync).toHaveBeenCalledTimes(1);
     });
 
     it('taze konumda bolge YENI merkeze tasinmali (profil yaricapiyla)', async () => {

@@ -6,7 +6,7 @@ import type { Sozluk } from '../tr';
  * Başlıkta süre birimi CLDR dar biçimi "m" (bileklik 16 karakter).
  */
 export const bildirim: Sozluk['bildirim'] = {
-  eylem: { kildim: '✅ Nagdasal ako', kazayaEkle: 'Idagdag sa qada', inceleyin: 'Suriin' },
+  eylem: { kildim: 'Nagdasal ako', kazayaEkle: 'Idagdag sa qada', inceleyin: 'Suriin' },
   kanal: {
     genel: 'Mga pangkalahatang notification',
     muhafiz: 'Tagabantay ng Dasal',

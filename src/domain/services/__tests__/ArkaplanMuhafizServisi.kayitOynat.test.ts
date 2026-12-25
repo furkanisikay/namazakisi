@@ -231,6 +231,8 @@ function veriyiNormalize(data: Record<string, unknown> | undefined, cikisMs: num
     if (!data) return data;
     const cikti: Record<string, unknown> = {};
     for (const [anahtar, deger] of Object.entries(data)) {
+        // Resimli kart sonradan eklenen süstür; kayıt, geri kalanın birebir aynı kaldığını ölçer.
+        if (anahtar === 'kart') continue;
         cikti[anahtar] =
             anahtar.endsWith('Ms') && typeof deger === 'number'
                 ? `${Math.round((cikisMs - deger) / 60000)} dk kala`

@@ -93,11 +93,10 @@ describe('cumaPlaniOlustur — çok adım, metin, alarm/anons, pay', () => {
         expect(ilkCuma[0].ogle.getTime() - ilkCuma[0].zaman.getTime()).toBe(90 * 60000);
     });
 
-    it('nass yalnız İLK tetikte; anons metni nass İÇERMEZ ve öğle girişine kalan süreyi söyler', () => {
+    it('ilk tetik ve tekrarlar farklı söz söyler; anons metni nass İÇERMEZ ve öğle girişine kalan süreyi söyler', () => {
         const plan = cumaPlaniOlustur(ISTANBUL, { aktif: true, adimlar: [ekAdim(90, { herDk: 30 })] }, SIMDI);
         const ilkCuma = plan.filter((k) => k.tarih === '2026-08-07');
-        expect(ilkCuma[0].govde).toContain(CUMA_NASSI);
-        for (const k of ilkCuma.slice(1)) expect(k.govde).not.toContain('62/9');
+        expect(ilkCuma[1].govde).not.toBe(ilkCuma[0].govde);
         for (const k of plan) {
             expect(k.uyari.anonsMetni).not.toContain('62/9');
             expect(k.uyari.anonsMetni).toMatch(/^Cuma için öğle vaktine .+ kaldı\. Hazırlan, camiye yola çık\.$/);

@@ -46,6 +46,7 @@ describe('AYAR_INDEKSI', () => {
     ['imama uy', { konu: 'kilinis' }],
     ['sonradan', { konu: 'kilinis' }],
     ['yanıldınız', { konu: 'yanilma' }],
+    ['yetişemediğim', { konu: 'yanilma' }],
   ])('"%s" araması rehberi o konuda açar', (sorgu, hedef) => {
     expect(ayarAra(AYAR_INDEKSI, sorgu).map((k) => k.hedef)).toContainEqual(hedef);
   });

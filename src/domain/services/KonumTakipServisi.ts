@@ -155,6 +155,9 @@ export interface KonumTakipAyarlari {
     sonGuncellemeTarihi: string | null;
 }
 
+/** Süren bölge olayının başlangıcı (bitince null); asılı kalırsa bekleme penceresi sonunda yenisi geçer. */
+let surenOlay: string | null = null;
+
 /**
  * Arka plan bölge görevini tanımla
  *
@@ -177,6 +180,7 @@ TaskManager.defineTask(KONUM_GEOFENCE_GOREVI, async ({ data, error }: TaskManage
     // Yayma kararı ve planlar kullanıcının hesap ayarıyla hesaplansın.
     await baglamHazir();
 
+    let buOlay: string | null = null;
     try {
         // Mevcut konum ayarlarini al
         const konumAyarlariJson = await AsyncStorage.getItem(KONUM_DEPOLAMA_ANAHTARI);
@@ -196,10 +200,13 @@ TaskManager.defineTask(KONUM_GEOFENCE_GOREVI, async ({ data, error }: TaskManage
         const simdi = Date.now();
 
         // Patlama (burst) koruması: art arda gelen olaylar pahalı işi tekrarlamasın.
-        if (!olayIslenebilirMi(konumAyarlari.sonGeofenceOlayi, simdi)) {
+        // Diskteki damga iş bitince yazılır; aynı anda gelenleri `surenOlay` keser.
+        if (!olayIslenebilirMi(konumAyarlari.sonGeofenceOlayi, simdi) || !olayIslenebilirMi(surenOlay, simdi)) {
             Logger.info('KonumTakip', 'Bolge olayi bekleme penceresinde, atlanıyor');
             return;
         }
+        buOlay = new Date(simdi).toISOString();
+        surenOlay = buOlay;
 
         const profil = await aktifProfilGetir();
 
@@ -242,6 +249,8 @@ TaskManager.defineTask(KONUM_GEOFENCE_GOREVI, async ({ data, error }: TaskManage
 
     } catch (e) {
         Logger.error('KonumTakip', 'Islem hatasi:', e);
+    } finally {
+        if (buOlay && surenOlay === buOlay) surenOlay = null;
     }
 });
 

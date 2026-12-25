@@ -15,6 +15,8 @@
  */
 import type { VakitAdi } from '../types';
 import { uygunIcerikleriBul, icerikMetniOlustur } from '../data/SeytanlaMucadeleIcerigi';
+import { davetHavuzu, ikiSatir, tekSatir } from '../icerik/davetSozu';
+import { kartaSigar } from '../icerik/kartSigma';
 import {
     bildirimGovdesiOlustur,
     GIRIS_ICERIK_HAVUZU,
@@ -48,13 +50,21 @@ export function muhafizGovdesiSec(
     const notrHavuz = yon === 'girisindenItibaren' || !sonDakikaDiliMi(seviye, olcuDk);
     const girisIcerikleri = notrHavuz ? GIRIS_ICERIK_HAVUZU[seviye] : null;
     if (girisIcerikleri) {
-        return girisIcerikleri[indeksSec(girisIcerikleri.length, oran)];
+        // Türkçe söz havuzu; girişte iki satır (kart ilkini büyük yazar), çıkışta tek satır (büyük satır kalan süredir).
+        const sozler =
+            yon === 'girisindenItibaren'
+                ? davetHavuzu(seviye <= 2 ? 'girisHafif' : 'girisSert').map(ikiSatir)
+                : davetHavuzu('cikisHafif').map(tekSatir);
+        const havuz = sozler.length > 0 ? sozler : girisIcerikleri;
+        return havuz[indeksSec(havuz.length, oran)];
     }
 
-    const mucadeleIcerikleri = uygunIcerikleriBul(vakit, seviye);
-    if (mucadeleIcerikleri.length > 0) {
-        return icerikMetniOlustur(mucadeleIcerikleri[indeksSec(mucadeleIcerikleri.length, oran)]);
-    }
+    const havuz = [
+        ...davetHavuzu(seviye === 1 ? 'cikisHafif' : seviye === 4 ? 'cikisSon' : 'cikisOrta').map(tekSatir),
+        // Sığmayan ayet hiç seçilmez: kesilmesin, ekranı kaplamasın.
+        ...uygunIcerikleriBul(vakit, seviye).filter((i) => kartaSigar(i.metin, i.kaynak)).map(icerikMetniOlustur),
+    ];
+    if (havuz.length > 0) return havuz[indeksSec(havuz.length, oran)];
     return bildirimGovdesiOlustur(seviye, yon);
 }
 
