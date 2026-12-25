@@ -33,7 +33,7 @@ import {
   type SaatAlani,
   type YaziHizasi,
 } from './duvarTasarimi';
-import type { DuvarKagidiAyari, DuvarYeri } from './gununAyetiYuku';
+import type { DuvarKagidiAyari } from './gununAyetiYuku';
 
 // --- Yazı ölçüleri (Android `DuvarKagidiCizici` ile aynı) ------------------------------
 
@@ -279,9 +279,6 @@ export function fotoKaydir(
 }
 
 // --- Yazı yerleşimi ----------------------------------------------------------------------
-
-/** Ayarın ekranı: `ikisi`'nde düzenlenen ekran ayrıca seçilir. */
-export const yerEkranlari = (yer: DuvarYeri): DuvarEkrani[] => (yer === 'ikisi' ? ['kilit', 'ana'] : [yer]);
 
 /**
  * Çizimde kullanılan saat alanı: kilit ekranında ölçülen/ayarlanan alan, yoksa platform varsayılanı;

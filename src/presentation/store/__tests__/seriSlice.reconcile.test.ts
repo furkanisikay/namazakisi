@@ -47,10 +47,6 @@ jest.mock('../../../data/local/LocalNamazServisi', () => ({
 jest.mock('../../../domain/services/BildirimServisi', () => ({
   BildirimServisi: { getInstance: jest.fn(() => ({ bildirimPlanla: jest.fn(), bildirimIptalEt: jest.fn() })) },
 }));
-jest.mock('../../../domain/services/KonumYoneticiServisi', () => ({
-  KonumYoneticiServisi: { getInstance: jest.fn(() => ({ sonrakiGunImsakVaktiGetir: jest.fn(() => null) })) },
-}));
-
 // ==================== YARDIMCI ====================
 
 function storeOlustur() {

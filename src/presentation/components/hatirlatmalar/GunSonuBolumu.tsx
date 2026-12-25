@@ -36,9 +36,8 @@ const GUNLER: readonly Secenek<BildirimGunSecimi>[] = [
 ];
 
 /**
- * Bugünün yatsısı + yarının imsağı. Kaynak `NamazVaktiHesaplayiciServisi`'dir —
- * `KonumYoneticiServisi` üretimde HİÇ doldurulmaz (AGENTS.md), ona bağlı sınır daima
- * yedek saatte kalırdı. `{0,0}` "yapılandırılmadı" nöbetçisidir → null (yedek sınır).
+ * Bugünün yatsısı + yarının imsağı. Kaynak `NamazVaktiHesaplayiciServisi`'dir.
+ * `{0,0}` "yapılandırılmadı" nöbetçisidir → null (yedek sınır).
  */
 export function gunSonuSinirVakitleri(simdi: Date = new Date()): { yatsi: Date | null; imsak: Date | null } {
     const servis = NamazVaktiHesaplayiciServisi.getInstance();

@@ -22,6 +22,12 @@ describe('turkiyeHesapParametreleri', () => {
         expect(turkiyeHesapParametreleri().madhab).toBe(Madhab.Shafi);
     });
 
+    it('İstanbul imsakı bilinen dakikaya eşittir (15 Haziran 2026 → 03:24)', () => {
+        const imsak = new PrayerTimes(new Coordinates(41.0082, 28.9784), new Date(2026, 5, 15), turkiyeHesapParametreleri()).fajr;
+        const saat = imsak.toLocaleString('en-US', { timeZone: 'Europe/Istanbul', hour: '2-digit', minute: '2-digit', hour12: false });
+        expect(saat).toBe('03:24');
+    });
+
     it('ikindi Hanefî asr-ı sânî\'den belirgin ÖNCEDİR (İstanbul, Ekim)', () => {
         const konum = new Coordinates(41.0082, 28.9784);
         const gun = new Date(2026, 9, 14);

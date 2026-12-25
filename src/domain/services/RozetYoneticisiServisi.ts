@@ -15,7 +15,6 @@ import {
   PUAN_DEGERLERI,
   ROZET_SEVIYE_CARPANI,
   KutlamaBilgisi,
-  KutlamaTipi,
   SeriDurumu,
 } from '../../core/types/SeriTipleri';
 import { bicim, metin, sayili } from '../../core/dil/aktifDil';
@@ -190,15 +189,6 @@ export const ozelRozetleriKontrolEt = (
   }
 
   return kazanilacakRozetler;
-};
-
-/**
- * Kazanilan rozet sayisini dondurur
- */
-export const kazanilanRozetSayisi = (
-  kullaniciRozetleri: KullaniciRozeti[]
-): number => {
-  return kullaniciRozetleri.filter((kr) => kr.kazanildiMi).length;
 };
 
 // ==================== SEVIYE YONETIMI ====================

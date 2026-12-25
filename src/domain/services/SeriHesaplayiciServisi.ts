@@ -80,11 +80,9 @@ export type ImsakSaglayici = (tarih: Date) => Date | null;
 /**
  * Uretim saglayicisi: `NamazVaktiHesaplayiciServisi`.
  *
- * NEDEN BU SERVIS (`KonumYoneticiServisi` DEGIL): `KonumYoneticiServisi.durum.koordinatlar`
- * uretimde HIC doldurulmuyor (`koordinatlarAyarla`/`durumYukle` yalnizca testlerden
- * cagriliyor) -> ona baglansaydik gun siniri sahada DAIMA 05:00 fallback'inde kalir,
- * duzeltme sessizce olu dogardi. Gercekten hidrate edilen kaynak `NamazVaktiHesaplayiciServisi`
- * (`App.tsx` acilis zinciri, `AnaSayfa`, `KonumDegisikligiServisi.konumDegistiUygula`).
+ * Koordinati uretimde hidrate edilen kaynak budur (`App.tsx` acilis zinciri, `AnaSayfa`,
+ * `KonumDegisikligiServisi.konumDegistiUygula`); hidrate edilmeyen bir kaynak gun sinirini
+ * sessizce 05:00 fallback'inde birakirdi.
  *
  * `{lat:0,lng:0}` bu projede "henuz yapilandirilmadi" nobetcisidir (AGENTS.md) -> imsak
  * hesaplanmaz; aksi halde Gine Korfezi'ne gore ~08:00'lik bir gun siniri olusurdu.
