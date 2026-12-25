@@ -37,7 +37,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useAppDispatch, useAppSelector } from '../store/hooks';
 import { useHesapSurumu } from './useHesapSurumu';
-import { seriVerileriniYukle } from '../store/seriSlice';
+import { seriOzetiSelector, seriVerileriniYukle } from '../store/seriSlice';
 import { localTarihAraligindakiNamazlariGetir } from '../../data/local/LocalNamazServisi';
 import { Logger } from '../../core/utils/Logger';
 import { bicim, metin } from '../../core/dil/aktifDil';
@@ -69,7 +69,7 @@ export interface SeriAyiSonucu {
   bugun: string;
   /** `seriSlice.ayarlar.tamGunEsigi`. */
   tamGunEsigi: number;
-  /** `seriSlice.seriDurumu.mevcutSeri`. */
+  /** `seriOzetiSelector.mevcutSeri` (kırık seride 0). */
   mevcutSeri: number;
   /** Hata durumunda kullanıcının "Yeniden deneyin" ile tetikleyeceği fonksiyon. */
   yenidenDene: () => void;
@@ -130,7 +130,7 @@ export function useSeriAyi(gorunenAy?: number, tazeleme = 0): SeriAyiSonucu {
   const dispatch = useAppDispatch();
   const ayarlar = useAppSelector((s) => s.seri.ayarlar);
   const ozelGunAyarlari = useAppSelector((s) => s.seri.ozelGunAyarlari);
-  const mevcutSeri = useAppSelector((s) => s.seri.seriDurumu?.mevcutSeri ?? 0);
+  const mevcutSeri = useAppSelector((s) => seriOzetiSelector(s).mevcutSeri);
   // Gün sınırı imsağa bağlıdır; imsak kaynağı da konumdan yapılandırılır →
   // koordinat, sınırın yeniden çözülmesi için TEK reaktif tetikleyicidir
   // (bkz. dosya başı "GÜN SINIRI HİDRASYONU").

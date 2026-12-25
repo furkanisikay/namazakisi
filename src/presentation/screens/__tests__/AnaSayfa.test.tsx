@@ -322,7 +322,7 @@ jest.mock('../../../core/utils/Logger', () => ({
 const mockRenkler = {
   arkaplan: '#ffffff',
   kartArkaplan: '#f0f0f0',
-  birincil: '#4CAF50',
+  birincil: '#4CAF50', birincilMetin: '#FFFFFF',
   metin: '#333333',
   metinIkincil: '#666666',
   sinir: '#cccccc',

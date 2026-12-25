@@ -1,4 +1,7 @@
 import {
+  islenmemisGunleriBul,
+  seriOzetiniOlustur,
+  seriyiGunceleGetir,
   seriHesapla,
   bosSeriDurumuOlustur,
   namazGunuHesapla,
@@ -243,7 +246,7 @@ describe('SeriHesaplayiciServisi Unit Testleri', () => {
 
     // Duzeltilen bug sayesinde: Eger dun kacirildiysa (fark > 1) toparlanma bozulur
     expect(sonuc.seriDurumu.mevcutSeri).toBe(0);
-    expect(sonuc.seriDurumu.toparlanmaDurumu).toBeNull();
+    expect(seriOzetiniOlustur(sonuc.seriDurumu).toparlanmaDurumu).toBeNull();
     expect(sonuc.seriBozuldu).toBe(true);
   });
 
@@ -989,5 +992,131 @@ describe('SeriHesaplayiciServisi - Gun siniri imsaga baglidir (Faz 5a)', () => {
       expect(sonuc.seriDurumu.mevcutSeri).toBe(9);
       expect(sonuc.kazanilanPuan).toBe(0);
     });
+  });
+});
+
+describe('SeriHesaplayiciServisi - Kirilan seri eski sayida kalmaz', () => {
+  const ayarlar = { ...VARSAYILAN_SERI_AYARLARI, tamGunEsigi: 5 };
+  const ozelGun = (baslangicTarihi: string, bitisTarihi: string) => ({
+    ozelGunModuAktif: true,
+    aktifOzelGun: { id: 'o', baslangicTarihi, bitisTarihi, olusturulmaTarihi: '' },
+    gecmisKayitlar: [],
+  });
+  const gunluk = (tarih: string, kilinan: number): GunlukNamazlar => ({
+    tarih,
+    namazlar: [NamazAdi.Sabah, NamazAdi.Ogle, NamazAdi.Ikindi, NamazAdi.Aksam, NamazAdi.Yatsi].map(
+      (namazAdi, i) => ({ namazAdi, tamamlandi: i < kilinan, tarih })
+    ),
+  });
+  const seri = (mevcutSeri: number, ek: Partial<SeriDurumu> = {}): SeriDurumu => ({
+    ...bosSeriDurumuOlustur(),
+    mevcutSeri,
+    enUzunSeri: 30,
+    sonTamGun: '2026-06-10',
+    ...ek,
+  });
+  /** `kayit`: gun -> kilinan sayisi; motor `bugun`e kadar getirilir. */
+  const ilerlet = (
+    durum: SeriDurumu,
+    bugun: string,
+    kayit: Record<string, number> = {},
+    ozel?: ReturnType<typeof ozelGun>
+  ) =>
+    seriyiGunceleGetir(
+      durum,
+      islenmemisGunleriBul(durum, bugun, ozel).map((g) => gunluk(g, kayit[g] ?? 0)),
+      gunluk(bugun, kayit[bugun] ?? 0),
+      bugun,
+      ayarlar,
+      ozel
+    );
+  const gosterilen = (durum: SeriDurumu) => seriOzetiniOlustur(durum, ayarlar).mevcutSeri;
+
+  test('gun bitmeden seri durur: dun tam, bugun henuz eksik', () => {
+    const s = ilerlet(seri(5), '2026-06-11', { '2026-06-11': 2 });
+    expect(gosterilen(s.seriDurumu)).toBe(5);
+    expect(s.seriDegisti).toBe(false);
+  });
+
+  test('gun kacinca yeni gun tamamlanmadan 0 gorunur, eski deger silinmez, rekor korunur', () => {
+    const s = ilerlet(seri(5), '2026-06-12', { '2026-06-11': 4 });
+    expect(seriOzetiniOlustur(s.seriDurumu, ayarlar)).toMatchObject({
+      mevcutSeri: 0, enUzunSeri: 30, toparlanmaModu: false,
+    });
+    expect(s.seriDegisti).toBe(true); // diske yazilir
+    expect(s.seriDurumu).toMatchObject({ mevcutSeri: 5, sonTamGun: '2026-06-10' });
+    // Ayni gun yeniden bakinca degisiklik yok
+    expect(ilerlet(s.seriDurumu, '2026-06-12', { '2026-06-11': 4 }).seriDegisti).toBe(false);
+    // Bugun tamamlaninca yeni seri 1'den baslar; geri alininca yine 0
+    const tam = ilerlet(s.seriDurumu, '2026-06-12', { '2026-06-11': 4, '2026-06-12': 5 });
+    expect(gosterilen(tam.seriDurumu)).toBe(1);
+    expect(gosterilen(ilerlet(tam.seriDurumu, '2026-06-12', { '2026-06-12': 4 }).seriDurumu)).toBe(0);
+  });
+
+  test('7+ gunluk seri 0 gorunur ama kurtarma hakki hemen 0/2 olarak sunulur ve calisir', () => {
+    const kirik = ilerlet(seri(22), '2026-06-12').seriDurumu;
+    expect(seriOzetiniOlustur(kirik, ayarlar)).toMatchObject({
+      mevcutSeri: 0,
+      toparlanmaDurumu: { oncekiSeri: 22, tamamlananGun: 0, hedefGunSayisi: 2 },
+    });
+    const ilk = ilerlet(kirik, '2026-06-12', { '2026-06-12': 5 }).seriDurumu;
+    expect(gosterilen(ilk)).toBe(1);
+    const son = ilerlet(ilk, '2026-06-13', { '2026-06-13': 5 });
+    expect(gosterilen(son.seriDurumu)).toBe(24);
+    expect(son.toparlanmaBasarili).toBe(true);
+  });
+
+  test('toparlanmada gun kacinca 0 gorunur, hak biter, rekor silinmez', () => {
+    const toparlanan = seri(22, {
+      toparlanmaDurumu: { tamamlananGun: 1, baslangicTarihi: '2026-06-10', hedefGunSayisi: 2, oncekiSeri: 22 },
+    });
+    const kirik = ilerlet(toparlanan, '2026-06-12').seriDurumu;
+    expect(seriOzetiniOlustur(kirik, ayarlar)).toMatchObject({ mevcutSeri: 0, toparlanmaDurumu: null });
+    // Bugun dogrudan tam olsa da atlanan gun toparlanmayi tamamlatmaz
+    const yeni = ilerlet(toparlanan, '2026-06-12', { '2026-06-12': 5 }).seriDurumu;
+    expect(seriOzetiniOlustur(yeni, ayarlar)).toMatchObject({ mevcutSeri: 1, enUzunSeri: 30, toparlanmaDurumu: null });
+  });
+
+  test('uygulama acilmadan (bildirim/widget/saat) tamamlanan gunler sayilir, seri kirik gorunmez', () => {
+    const s = ilerlet(seri(5), '2026-06-13', { '2026-06-11': 5, '2026-06-12': 5 });
+    expect(gosterilen(s.seriDurumu)).toBe(7);
+    expect(s.seriDurumu.sonTamGun).toBe('2026-06-12');
+    expect(s.kazanilanPuan).toBe(16 + 17);
+  });
+
+  test('kirildigi gorulen gun sonradan isaretlenince seri geri GELMEZ', () => {
+    const kirik = ilerlet(seri(5), '2026-06-12', { '2026-06-11': 4 }).seriDurumu;
+    const s = ilerlet(kirik, '2026-06-12', { '2026-06-11': 5 });
+    expect(gosterilen(s.seriDurumu)).toBe(0);
+    // Ertesi gun de, aradaki butun gunler doldurulsa da
+    const ertesi = ilerlet(s.seriDurumu, '2026-06-14', {}).seriDurumu;
+    const dolu = { '2026-06-11': 5, '2026-06-12': 5, '2026-06-13': 5 };
+    expect(gosterilen(ilerlet(ertesi, '2026-06-14', dolu).seriDurumu)).toBe(0);
+  });
+
+  test('kirik gorulen GUN o gun acilmadan tamamlanirsa yeni serinin ilk gunudur', () => {
+    const kirik = ilerlet(seri(5), '2026-06-12').seriDurumu;
+    expect(gosterilen(ilerlet(kirik, '2026-06-13', { '2026-06-12': 5 }).seriDurumu)).toBe(1);
+  });
+
+  test('ozel gun araligi kacmis sayilmaz; araliktan sonra ya da ONCE kacan gun sayilir', () => {
+    const ozel = ozelGun('2026-06-11', '2026-06-14');
+    // Uygulama aralik boyunca hic acilmadi
+    expect(gosterilen(ilerlet(seri(5), '2026-06-13', {}, ozel).seriDurumu)).toBe(5);
+    expect(gosterilen(ilerlet(seri(5), '2026-06-15', {}, ozel).seriDurumu)).toBe(5);
+    expect(gosterilen(ilerlet(seri(5), '2026-06-16', {}, ozel).seriDurumu)).toBe(0);
+    // Aralik kacan gunden sonra basliyor
+    const gec = ozelGun('2026-06-12', '2026-06-14');
+    const donuk = ilerlet(seri(5), '2026-06-13', {}, gec).seriDurumu;
+    expect(gosterilen(donuk)).toBe(0);
+    expect(gosterilen(ilerlet(donuk, '2026-06-15', {}, gec).seriDurumu)).toBe(0);
+    // Kullanici araligi geriye cekerse seri geri gelir
+    expect(gosterilen(ilerlet(donuk, '2026-06-13', {}, ozel).seriDurumu)).toBe(5);
+  });
+
+  test('donmus serinin ozel gunu kapatilirsa seri kaybolmaz', () => {
+    const donuk = ilerlet(seri(5), '2026-06-13', {}, ozelGun('2026-06-11', '2026-06-14')).seriDurumu;
+    const s = ilerlet(donuk, '2026-06-14', {});
+    expect(gosterilen(s.seriDurumu)).toBe(5);
   });
 });

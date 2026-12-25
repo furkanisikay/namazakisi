@@ -22,6 +22,7 @@ import { useAppDispatch, useAppSelector } from '../../store/hooks';
 import { bicim, sayili, sayiYaz } from '../../../core/dil/aktifDil';
 import { useMetin } from '../../hooks/useMetin';
 import { kazaVerileriniYukle } from '../../store/kazaSlice';
+import { seriOzetiSelector } from '../../store/seriSlice';
 
 interface Props {
     lat: number | undefined;
@@ -72,7 +73,7 @@ export const BuHaftaPaneli: React.FC<Props> = React.memo(({ lat, lng, gunTarihiI
     const m = useMetin().anaEkran.genis;
     const dispatch = useAppDispatch();
     const navigation = useNavigation<{ navigate: (ad: string) => void }>();
-    const mevcutSeri = useAppSelector((s) => s.seri?.seriDurumu?.mevcutSeri ?? 0);
+    const mevcutSeri = useAppSelector((s) => (s.seri ? seriOzetiSelector(s).mevcutSeri : 0));
     const kaza = useAppSelector((s) => s.kaza?.kazaDurumu ?? null);
     const [kilinanlar, setKilinanlar] = React.useState<Record<string, number>>({});
 

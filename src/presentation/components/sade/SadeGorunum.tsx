@@ -68,6 +68,10 @@ export interface SadeGorunumProps {
   kabulEki?: string | null;
   /** Başlıktaki günün selamı ("Hayırlı cumalar"); verilmezse "Şimdi". */
   gunSelami?: string | null;
+  /** Bayram namazı, teşrik tekbiri ya da teravih kartı; çağıran memo'lar. */
+  gununKarti?: React.ReactNode;
+  /** Tam şimdi yapılacak iş (bayram namazı, farzın ardından tekbir): halkanın üstünde. */
+  gununKartiUst?: React.ReactNode;
 }
 
 /** Dakika sınırına hizalı saat: saniyede bir DEĞİL, dakikada bir yeniden çizer. */
@@ -129,6 +133,8 @@ const SadeGorunumBileseni: React.FC<SadeGorunumProps> = ({
   kabulMetni,
   kabulEki,
   gunSelami,
+  gununKarti,
+  gununKartiUst,
 }) => {
   const renkler = useRenkler();
   const metinler = useMetin();
@@ -236,6 +242,7 @@ const SadeGorunumBileseni: React.FC<SadeGorunumProps> = ({
               {gunSelami}
             </Text>
           )}
+          {gununKartiUst ? <View style={{ width: '100%', marginBottom: 8 }}>{gununKartiUst}</View> : null}
           {/* İmza öğesi: vaktin geçen kısmını gösteren halka. Dokununca sesli okunur. */}
           <TouchableOpacity
             testID="sade-halka"
@@ -362,6 +369,8 @@ const SadeGorunumBileseni: React.FC<SadeGorunumProps> = ({
               {metinler.sade.kerahatNotu}
             </Text>
           )}
+
+          {gununKarti ? <View style={{ width: '100%', marginTop: 24 }}>{gununKarti}</View> : null}
 
           {durum.sonrakiMetni && (
             <View className="items-center mt-8">

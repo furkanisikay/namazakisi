@@ -37,6 +37,10 @@ jest.mock('../../../data/local/LocalSeriServisi', () => ({
 
 jest.mock('../../../data/local/LocalNamazServisi', () => ({
   localVerileriSenkronizasyonIcinAl: (...a: any[]) => mockLocalVerileriSenkronizasyonIcinAl(...a),
+  localGunlerinNamazlariniGetir: jest.fn(async (gunler: string[]) => ({
+    basarili: true,
+    veri: gunler.map((tarih) => ({ tarih, namazlar: [] })),
+  })),
 }));
 
 jest.mock('../../../domain/services/BildirimServisi', () => ({

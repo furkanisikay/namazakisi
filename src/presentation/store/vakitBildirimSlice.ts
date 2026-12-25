@@ -6,6 +6,7 @@ import {
     type VakitBildirimSesleri,
     type VakitSesSecimi,
 } from '../../core/bildirim/vakitBildirimSesi';
+import type { VakitBildirimVakti } from '../../core/bildirim/vakitBildirimPlani';
 import { metin } from '../../core/dil/aktifDil';
 
 interface VakitBildirimState {
@@ -90,7 +91,7 @@ export const vakitBildirimSesleriniYukle = createAsyncThunk('vakitBildirim/sesle
  */
 export const vakitBildirimSesiniGuncelle = createAsyncThunk(
     'vakitBildirim/sesGuncelle',
-    async ({ vakit, secim }: { vakit: keyof VakitBildirimAyarlari; secim: VakitSesSecimi | null }) => {
+    async ({ vakit, secim }: { vakit: VakitBildirimVakti; secim: VakitSesSecimi | null }) => {
         const mevcut = await LocalVakitBildirimServisi.getSesler();
         const yeni = vakitSesiniAyarla(mevcut, vakit, secim);
         if (!(await LocalVakitBildirimServisi.saveSesler(yeni))) {

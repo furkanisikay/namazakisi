@@ -23,7 +23,7 @@ const BES_VAKIT = 5;
 /**
  * @param izgara - `aylikIzgaraOlustur` çıktısı
  * @param ayAdi - Görüntülenen ayın adı (ör. "Temmuz 2026")
- * @param mevcutSeri - Motorun güncel seri sayısı (`seriSlice.seriDurumu.mevcutSeri`)
+ * @param mevcutSeri - Motorun güncel seri sayısı (`seriOzetiSelector.mevcutSeri`)
  * @param tamGunEsigi - Tam gün eşiği (`seriSlice.ayarlar.tamGunEsigi`)
  * @returns "Temmuz 2026. 18 gün hedef tutuldu, 12 günde beş vakit tamamlandı,
  *          2 gün dondurulmuş. Mevcut seri 15 gün." bicimindeki ozet metin

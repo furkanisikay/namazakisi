@@ -84,7 +84,8 @@ export class VakitBildirimYoneticiServisi {
                 kayit.id,
                 vakitBildirimKanalId(sesler[kayit.vakit]?.bildirimSesi),
                 // Android'de ses kanalın özelliğidir → `sound: true` birebir korunur.
-                Platform.OS === 'ios' ? vakitIosSesi(sesler[kayit.vakit]) : null
+                Platform.OS === 'ios' ? vakitIosSesi(sesler[kayit.vakit]) : null,
+                kayit.govde
             );
         }
 
@@ -100,7 +101,9 @@ export class VakitBildirimYoneticiServisi {
         bildirimId: string,
         kanalId: string = BILDIRIM_SABITLERI.KANALLAR.VAKIT_BILDIRIM,
         /** iPhone: seçilen sesin dosya adı; `null` = telefonun sesi (Android'de daima `null`). */
-        iosSesi: string | null = null
+        iosSesi: string | null = null,
+        /** Bayram, teşrik ya da teravih gününün metni; havuzdaki çağrının yerine geçer. */
+        ozelGovde?: string
     ): Promise<void> {
         const simdi = new Date();
 
@@ -118,8 +121,8 @@ export class VakitBildirimYoneticiServisi {
         // anahtar kelimesi (issue #278) — metni yalnız `vakitGirdiBasligi`'nda değiştirin.
         const baslik = vakitGirdiBasligi(vakit);
 
-        let govde = icerik.metin;
-        if (icerik.kaynak) {
+        let govde = ozelGovde ?? icerik.metin;
+        if (!ozelGovde && icerik.kaynak) {
             govde += `\n- ${icerik.kaynak}`;
         }
 

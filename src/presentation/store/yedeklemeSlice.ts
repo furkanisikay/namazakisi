@@ -119,7 +119,7 @@ export const iceAktarmayiUygula = createAsyncThunk(
     const bugunNamazlar =
       ((getState() as { namaz?: { gunlukNamazlar: GunlukNamazlar | null } }).namaz
         ?.gunlukNamazlar) ?? null;
-    await dispatch(seriKontrolet({ bugunNamazlar, dunNamazlar: null }));
+    await dispatch(seriKontrolet({ bugunNamazlar }));
     await dispatch(puanlamayiYenidenHesapla({ sessiz: true }));
 
     await dispatch(kazaVerileriniYukle());

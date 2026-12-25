@@ -7,6 +7,7 @@ jest.mock('../NamazVaktiHesaplayiciServisi', () => ({
   NamazVaktiHesaplayiciServisi: {
     getInstance: () => ({
       getSuankiVakitBilgisi: () => mockSuan(),
+      getKonfig: () => ({ latitude: 41.0082, longitude: 28.9784 }),
       getGunlukVakitler: (t: Date) => {
         const saat = (h: number, d: number) => new Date(t.getFullYear(), t.getMonth(), t.getDate(), h, d);
         return { imsak: mockImsak(t), gunes: saat(8, 20), ogle: saat(13, 10), ikindi: saat(15, 27), aksam: saat(17, 49), yatsi: saat(19, 12) };
@@ -34,6 +35,18 @@ describe('siradakiNamaziBul', () => {
     const dun = gunEkle(bugunuAl(), -1);
     await expect(siradakiNamaziBul(true)).resolves.toMatchObject({ id: 'yatsi', gun: dun });
     expect(mockKilinan).toHaveBeenCalledWith(dun);
+  });
+  it('bayram sabahı bayram namazını kendi saatiyle verir', async () => {
+    jest.useFakeTimers({ now: new Date(2026, 4, 27, 5, 0), doNotFake: ['nextTick', 'setImmediate'] });
+    mockSuan.mockReturnValue({ vakit: 'gunes' });
+    mockKilinan.mockResolvedValue(['Sabah', 'İmsak']);
+    try {
+      const s = await siradakiNamaziBul(false);
+      expect(s).toMatchObject({ id: 'bayram', gun: '2026-05-27' });
+      expect(s?.saat).toMatch(/^\d\d:\d\d$/);
+    } finally {
+      jest.useRealTimers();
+    }
   });
   it('konum yoksa null', async () => {
     mockSuan.mockReturnValue(null);

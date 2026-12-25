@@ -120,6 +120,12 @@ describe('kazaOnerisiKarari — nöbetçiler (issue #294)', () => {
     expect(kazaOnerisiOnKosulu(girdi())).toBeNull();
     expect(kazaOnerisiOnKosulu(girdi({ kerahatMi: true }))).toBe('kerahat');
   });
+  it('teşrik günlerinde sorulmaz: tekbirin sözleri örtülmesin', () => {
+    const gun = { gosterilenGun: '2026-05-28', aktifGun: '2026-05-28' };
+    expect(kazaOnerisiOnKosulu(girdi({ ...gun, kilinanNamaz: 'Öğle', suankiVakitNamazi: 'Öğle' }))).toBe('tesrikTekbiri');
+    const son = { gosterilenGun: '2026-05-30', aktifGun: '2026-05-30' };
+    expect(kazaOnerisiOnKosulu(girdi({ ...son, kilinanNamaz: 'Akşam', suankiVakitNamazi: 'Akşam' }))).toBeNull();
+  });
 });
 
 describe('onerilecekKazayiSec', () => {

@@ -12,6 +12,7 @@ import seriReducer, {
   seriVerileriniYukle,
   seriKontrolet,
   puanlamayiYenidenHesapla,
+  seriOzetiSelector,
 } from '../seriSlice';
 import { NamazAdi } from '../../../core/constants/UygulamaSabitleri';
 import { GunlukNamazlar } from '../../../core/types';
@@ -19,6 +20,16 @@ import { namazGunuHesapla, oncekiGunuAl } from '../../../domain/services/SeriHes
 import type { ToparlanmaDurumu } from '../../../core/types/SeriTipleri';
 
 // ==================== MOCKLAR ====================
+
+const mockLocalGunlerinNamazlariniGetir = jest.fn(async (gunler: string[]): Promise<any> => ({
+  basarili: true,
+  veri: gunler.map((tarih) => ({ tarih, namazlar: [] })),
+}));
+
+jest.mock('../../../data/local/LocalNamazServisi', () => ({
+  ...jest.requireActual('../../../data/local/LocalNamazServisi'),
+  localGunlerinNamazlariniGetir: (gunler: string[]) => mockLocalGunlerinNamazlariniGetir(gunler),
+}));
 
 // LocalSeriServisi mock
 const mockLocalTumSeriVerileriniGetir = jest.fn();
@@ -150,6 +161,35 @@ describe('seriSlice - Race Condition Korumasi', () => {
     store = storeOlustur();
   });
 
+  describe('KIRILAN SERİ ESKİ SAYIDA KALMAZ', () => {
+    const yukle = async () => {
+      mockLocalTumSeriVerileriniGetir.mockResolvedValueOnce(mockSeriVerileri()); // seri 10, sonTamGun eski
+      mockLocalSeriDurumunuKaydet.mockResolvedValue({ basarili: true });
+      mockLocalRozetleriKaydet.mockResolvedValue({ basarili: true });
+      await store.dispatch(seriVerileriniYukle());
+      const bugun = namazGunuHesapla(new Date(), '05:00');
+      return { bugun, gosterilen: () => seriOzetiSelector(store.getState()).mevcutSeri };
+    };
+
+    test('gün kaçtıysa bugün eksikken de 0 görünür ve diske yazılır', async () => {
+      const { bugun, gosterilen } = await yukle();
+      await store.dispatch(seriKontrolet({ bugunNamazlar: { tarih: bugun, namazlar: [] } }));
+      expect(gosterilen()).toBe(0);
+      expect(mockLocalSeriDurumunuKaydet).toHaveBeenLastCalledWith(
+        expect.objectContaining({ kirikKontrolGunu: bugun, mevcutSeri: 10 })
+      );
+    });
+
+    test('aradaki kayıtlar okunamazsa ya da kayıt başka gününse karar verilmez', async () => {
+      const { bugun, gosterilen } = await yukle();
+      mockLocalGunlerinNamazlariniGetir.mockResolvedValueOnce({ basarili: false, hata: 'x' });
+      await store.dispatch(seriKontrolet({ bugunNamazlar: { tarih: bugun, namazlar: [] } }));
+      expect(gosterilen()).toBe(10);
+      await store.dispatch(seriKontrolet({ bugunNamazlar: tamNamazlar(oncekiGunuAl(bugun)) }));
+      expect(gosterilen()).toBe(10);
+    });
+  });
+
   describe('seriKontrolet condition guard', () => {
     test('seri verileri yuklenmeden seriKontrolet calistirilamamali', async () => {
       // sonYukleme null - veriler henuz yuklenmedi
@@ -158,7 +198,6 @@ describe('seriSlice - Race Condition Korumasi', () => {
       const sonuc = await store.dispatch(
         seriKontrolet({
           bugunNamazlar: tamNamazlar(bugun),
-          dunNamazlar: null,
         })
       );
 
@@ -195,7 +234,6 @@ describe('seriSlice - Race Condition Korumasi', () => {
       const sonuc = await store.dispatch(
         seriKontrolet({
           bugunNamazlar: tamNamazlar(bugun),
-          dunNamazlar: null,
         })
       );
 
@@ -247,7 +285,6 @@ describe('seriSlice - Race Condition Korumasi', () => {
       const sonuc = await store.dispatch(
         seriKontrolet({
           bugunNamazlar: tamNamazlar(bugun),
-          dunNamazlar: null,
         })
       );
       // Thunk gercekten calisti (condition engellemedi) ve fulfilled oldu
@@ -312,7 +349,6 @@ describe('seriSlice - Race Condition Korumasi', () => {
       const sonuc = await store.dispatch(
         seriKontrolet({
           bugunNamazlar: tamNamazlar(bugun),
-          dunNamazlar: null,
         })
       );
 
@@ -375,7 +411,6 @@ describe('seriSlice - Race Condition Korumasi', () => {
       const sonuc = await store.dispatch(
         seriKontrolet({
           bugunNamazlar: tamNamazlar(bugun),
-          dunNamazlar: null,
         })
       );
       expect((sonuc.meta as any).condition).not.toBe(true);
@@ -430,7 +465,7 @@ describe('seriSlice - Race Condition Korumasi', () => {
 
       // 1) Bugun tam -> toparlanma biter, sayac 2 -> 3
       await store.dispatch(
-        seriKontrolet({ bugunNamazlar: tamNamazlar(bugun), dunNamazlar: null })
+        seriKontrolet({ bugunNamazlar: tamNamazlar(bugun) })
       );
       expect(store.getState().seri.toparlanmaSayisi).toBe(3);
       expect(mockLocalToparlanmaSayisiniArttir).toHaveBeenCalledTimes(1);
@@ -442,7 +477,7 @@ describe('seriSlice - Race Condition Korumasi', () => {
           i === 4 ? { ...n, tamamlandi: false } : n
         ),
       };
-      await store.dispatch(seriKontrolet({ bugunNamazlar: eksik, dunNamazlar: null }));
+      await store.dispatch(seriKontrolet({ bugunNamazlar: eksik }));
 
       const s = store.getState().seri;
       expect(s.seriDurumu!.toparlanmaDurumu).not.toBeNull();
@@ -480,7 +515,7 @@ describe('seriSlice - Race Condition Korumasi', () => {
       // Yukleme pending iken eszamanli iki islem dispatch et
       const [kontrolSonuc, puanSonuc] = await Promise.all([
         store.dispatch(
-          seriKontrolet({ bugunNamazlar: tamNamazlar(bugun), dunNamazlar: null })
+          seriKontrolet({ bugunNamazlar: tamNamazlar(bugun) })
         ),
         store.dispatch(puanlamayiYenidenHesapla({ sessiz: true })),
       ]);
