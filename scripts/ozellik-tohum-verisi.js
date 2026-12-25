@@ -334,9 +334,13 @@ function ozellikTohumVerisi({ varyant = 'ozellik', tema = 'acik' } = {}) {
         delete dun['Yatsı'];
         depo[`namaz_gun_${gun(1)}`] = JSON.stringify(dun);
         depo[`namaz_gun_${gun(0)}`] = JSON.stringify({ Sabah: true });
-        // Dun tamamlanirsa seri 6'dan 7'ye gecer. 7 gunun rozeti onceden kazanilmis: kutlama
-        // penceresi kartin cevabini ortmesin.
-        depo.rozet_verileri = JSON.stringify([{ rozetId: 'ilk_adim', kazanildiMi: true, kazanilmaTarihi: new Date().toISOString() }]);
+        // Dun tamamlanirsa seri 6'dan 7'ye gecer. Rozetlerin hepsi (`ROZET_TANIMLARI`) onceden
+        // kazanilmis: kutlama penceresi kartin cevabini ortmesin.
+        depo.rozet_verileri = JSON.stringify(
+            ['ilk_adim', 'aliskanlik_ustasi', 'kararlilik', 'efsane', 'toparlanma_ustasi', 'mukemmeliyetci', 'yuz_namaz', 'bin_namaz'].map(
+                (rozetId) => ({ rozetId, kazanildiMi: true, kazanilmaTarihi: new Date().toISOString() })
+            )
+        );
         depo[`namaz_gun_${gun(8)}`] = JSON.stringify({ Sabah: true });
         depo.seri_durumu = JSON.stringify({ ...JSON.parse(depo.seri_durumu), mevcutSeri: 6, sonTamGun: gun(2), seriBaslangici: gun(7) });
         depo.kaza_oneri_ayarlari = JSON.stringify({ farzSonrasiOner: false });
