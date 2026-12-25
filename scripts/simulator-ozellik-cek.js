@@ -129,8 +129,7 @@ async function bolum(ad, fn) {
         await temizAcilis('ozellik');
         s.idb('ui', 'button', 'HOME');
         await bekle(2500);
-        s.idb('ui', 'swipe', '400', '450', '40', '450', '--duration', '0.3'); // simgesi az sayfa
-        await bekle(1500);
+        // HOME uygulamanin durdugu (alti bos) sayfaya doner; saga kaydirmak Uygulama Arsivi'ne duser.
         const ekran = await agac('ana-ekran');
         const yuk = ekran.map((o) => s.cerceve(o).h).reduce((x, y) => Math.max(x, y), 0) || 900;
         s.idb('ui', 'tap', '220', String(Math.round(yuk * 0.6)), '--duration', '2.5');
