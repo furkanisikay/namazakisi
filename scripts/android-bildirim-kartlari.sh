@@ -59,3 +59,6 @@ if [ "$TEMA" = koyu ]; then
   adb shell settings put system font_scale 1.0
 fi
 adb logcat -d 2>/dev/null | grep -iE "BildirimKarti|Bad notification|RemoteViews" | tail -20 || true
+# Kart sistemce okunamazsa uygulama coker ve kareler BOS cikar: kosuda hata olarak yazilir.
+COKME=$(adb logcat -d -b crash 2>/dev/null | grep -A 25 "Process: $PAKET" || true)
+if [ -n "$COKME" ]; then echo "$COKME" | head -60; echo "::error::Bildirim karti cizilirken uygulama coktu"; exit 1; fi

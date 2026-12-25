@@ -55,7 +55,7 @@ object BildirimKarti {
             .setStyle(Notification.DecoratedCustomViewStyle())
             .setCustomContentView(dar)
             .setCustomBigContentView(genis)
-            .setCustomHeadsUpContentView(if (eylemler.isEmpty()) dar else ustte(context, kart, dar, eylemler, kildim, rtl))
+            .setCustomHeadsUpContentView(if (eylemler.isEmpty()) dar else ustte(context, kart, gorunum(context, kart, genis = false, rtl, sifir, sayacTabani), eylemler, kildim, rtl))
             .apply {
                 if (eylemler.isNotEmpty()) {
                     setActions()
@@ -147,6 +147,7 @@ object BildirimKarti {
     private fun yonlu(context: Context, v: RemoteViews, rtl: Boolean): RemoteViews =
         RemoteViews(context.packageName, if (rtl) R.layout.kart_rtl else R.layout.kart_ltr).apply { addView(R.id.kart_yon, v) }
 
+    /** [dar] yalnız buraya ait olmalı: `addView` onu çocuğa çevirir, başka yerde de kullanılırsa sistem bildirimi okuyamaz ve uygulama ÇÖKER. */
     private fun ustte(context: Context, kart: KartVerisi, dar: RemoteViews, eylemler: List<Notification.Action>, kildim: String, rtl: Boolean): RemoteViews {
         val v = RemoteViews(context.packageName, R.layout.kart_ustte)
         v.setImageViewResource(R.id.kart_zemin, ZEMINLER[kart.gok] ?: R.drawable.kart_zemin_yesil)
