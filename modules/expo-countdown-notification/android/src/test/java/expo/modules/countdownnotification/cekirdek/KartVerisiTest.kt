@@ -37,13 +37,13 @@ class KartVerisiTest {
     }
 
     @Test
-    fun `sigmayan metin sondan TAM cumle eksilir, kisaltmadan ve ayetten bolunmez`() {
+    fun `sigmayan metinden TAM cumle eksilir, cagri kalir, kisaltma ve ayet bolunmez`() {
         assertEquals(
-            listOf("Bir. İki! Üç?" to "", "Bir. İki!" to "", "Bir." to ""),
+            listOf("Bir. İki! Üç?" to "", "İki! Üç?" to "", "Üç?" to ""),
             KartVerisi.kisaltmalar("Bir. İki! Üç?", ""),
         )
         assertEquals(listOf("Adhan in 15 Min. bis dahin" to ""), KartVerisi.kisaltmalar("Adhan in 15 Min. bis dahin", ""))
-        assertEquals(listOf("予定です。計画を。" to "", "予定です。" to ""), KartVerisi.kisaltmalar("予定です。計画を。", ""))
+        assertEquals(listOf("予定です。計画を。" to "", "計画を。" to ""), KartVerisi.kisaltmalar("予定です。計画を。", ""))
         // Künye varken cümle hiç eksilmez; künye kendi cümlelerinden eksilir.
         assertEquals(listOf("Ayet. Devamı." to "Bakara 153"), KartVerisi.kisaltmalar("Ayet. Devamı.", "Bakara 153"))
         assertEquals(listOf("Liste" to "Aç. İşaretle.", "Liste" to "Aç."), KartVerisi.kisaltmalar("Liste", "Aç. İşaretle."))

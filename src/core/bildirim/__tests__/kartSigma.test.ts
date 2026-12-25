@@ -5,8 +5,8 @@ import { DILLER } from '../../dil/diller';
 import { KARTA_SIGAN_ALAN, kartaSigar, metinAlani } from '../../icerik/kartSigma';
 import { tumBildirimler, type OrnekBildirim } from './tumBildirimler';
 
-/** `KartVerisi.kisaltmalar`'ın ulaşabildiği en kısa hâl: ilk tam cümle. */
-const ilkCumle = (s: string): string => s.split(/(?<=[.!?؟۔।။።។])\s+(?=[^\p{Ll}])|(?<=[。！？])(?=.)/u)[0];
+/** `KartVerisi.kisaltmalar`'ın ulaşabildiği en kısa hâl: cümlede sondaki çağrı, künyede ilk cümle. */
+const cumleler = (s: string): string[] => s.split(/(?<=[.!?؟۔।။።។])\s+(?=[^\p{Ll}])|(?<=[。！？])(?=.)/u);
 
 const kartMetni = ({ kart, govde }: OrnekBildirim): { cumle: string; kunye: string } => {
   if (kart.cumle) return { cumle: kart.cumle, kunye: kart.kunye ?? '' };
@@ -45,7 +45,7 @@ describe('bildirim her dilde Türkçe boyunda', () => {
   it('en kısa hâli açık karta kesilmeden sığar', () => {
     const tasan = hepsi.filter((o) => {
       const { cumle, kunye } = kartMetni(o);
-      const alan = kunye ? metinAlani(cumle) + metinAlani(ilkCumle(kunye)) * 0.85 : metinAlani(ilkCumle(cumle));
+      const alan = kunye ? metinAlani(cumle) + metinAlani(cumleler(kunye)[0]) * 0.85 : metinAlani(cumleler(cumle).at(-1) ?? '');
       // Künyesiz sözde ve altı şeritli kartta (şerit kalkabilir) üç satır daha yer vardır.
       const ekYer = !kunye || ['takvim', 'bes'].includes(o.kart.sekil ?? '') ? 60 : 0;
       return alan > KARTA_SIGAN_ALAN + ekYer || metinAlani(o.kart.buyuk) > 60;

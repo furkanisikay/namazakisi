@@ -63,17 +63,16 @@ data class KartVerisi(
         private val CUMLE_SONU = Regex("(?<=[.!?؟۔।။።។])\\s+(?=[^\\p{Ll}])|(?<=[。！？])(?=.)")
 
         /**
-         * Açık karta sığdırmak için denenecek (cümle, künye) çiftleri: önce tamamı, sonra sondan birer TAM
-         * cümle eksiği. Künyesi olan cümle (ayet, hadis) eksilmez.
+         * Açık karta sığdırmak için denenecek (cümle, künye) çiftleri: önce tamamı, sonra birer TAM cümle
+         * eksiği. Cümle BAŞTAN eksilir: sondaki çağrı ("namaza ara ver") kalır, durumu büyük satır zaten
+         * söyler. Künye sondan eksilir; künyesi olan cümleye (ayet, hadis) dokunulmaz.
          */
         fun kisaltmalar(cumle: String, kunye: String): List<Pair<String, String>> {
-            val uzun = kunye.ifEmpty { cumle }
-            val parcalar = uzun.split(CUMLE_SONU).filter { it.isNotBlank() }
-            if (parcalar.size < 2) return listOf(cumle to kunye)
-            var kalan = uzun
-            return listOf(cumle to kunye) + parcalar.drop(1).reversed().map { son ->
-                kalan = kalan.trimEnd().removeSuffix(son.trimEnd()).trimEnd()
-                if (kunye.isEmpty()) kalan to "" else cumle to kalan
+            val sinirlar = CUMLE_SONU.findAll(kunye.ifEmpty { cumle }).toList()
+            return listOf(cumle to kunye) + if (kunye.isEmpty()) {
+                sinirlar.map { cumle.substring(it.range.last + 1) to "" }
+            } else {
+                sinirlar.reversed().map { cumle to kunye.substring(0, it.range.first) }
             }
         }
 

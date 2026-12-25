@@ -75,7 +75,7 @@ object BildirimKarti {
         val v = RemoteViews(context.packageName, if (genis) R.layout.kart_genis else R.layout.kart_dar)
         v.setImageViewResource(R.id.kart_zemin, ZEMINLER[kart.gok] ?: R.drawable.kart_zemin_yesil)
         v.setImageViewResource(R.id.kart_golge, if (rtl) R.drawable.kart_golge_ters else R.drawable.kart_golge)
-        val hareket = HAREKETLI[kart.sekil]
+        val hareket = HAREKETLI[kart.sekil]?.let { (duz, ters) -> if (rtl) ters else duz }
         // Hareketli sahne yalnız açık kartta: kapalı satırda oynayan resim dikkat dağıtır.
         if (genis && hareket != null) v.setViewVisibility(hareket, View.VISIBLE)
         else v.setImageViewBitmap(R.id.kart_sahne, KartSahnesi.ciz(context, kart, genis, rtl))
@@ -165,7 +165,10 @@ object BildirimKarti {
     private val SERITLI = setOf("takvim", "bes")
     private const val SERIT_BOSLUGU = 48
 
-    private val HAREKETLI = mapOf("camide" to R.id.kart_hareket_cami, "namazda" to R.id.kart_hareket_namaz)
+    private val HAREKETLI = mapOf(
+        "camide" to (R.id.kart_hareket_cami to R.id.kart_hareket_cami_ters),
+        "namazda" to (R.id.kart_hareket_namaz to R.id.kart_hareket_namaz_ters),
+    )
 
     private val BUYUK_BOYLARI = floatArrayOf(27f, 24f, 21f, 18f, 16f, 14f, 12f)
 
@@ -195,7 +198,7 @@ object BildirimKarti {
         private val boylar = if (yaziOlcegi >= 1.25f) BOYLAR + BUYUK_YAZI_BOYU else BOYLAR
 
         /**
-         * Sırayla denenir: küçülen düzenler, sondan eksilen TAM cümleler, resim şeridinin kalkması,
+         * Sırayla denenir: küçülen düzenler, eksilen TAM cümleler, resim şeridinin kalkması,
          * şeritli kartta açıklamanın kalkması.
          * Üç nokta yalnız hiçbiri yetmezse. Boş [buyuk] = geri sayan saat (40sp).
          */

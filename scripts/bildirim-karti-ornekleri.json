@@ -527,7 +527,7 @@
       "gok": "ikindi",
       "sekil": "namazda",
       "cumle": "Mesajlar da beklesin.",
-      "kunye": "Ses 15:55 olunca kendiliğinden açılır."
+      "kunye": "15:55 olunca ses açılır."
     },
     "dugme": "Kıldım|Modu kapat"
   },
@@ -675,5 +675,34 @@
       "sekil": "bes",
       "sayi": 4
     }
+  },
+  {
+    "ad": "ar-yon-namazda",
+    "dil": "ar",
+    "baslik": "وضع الصلاة",
+    "govde": "15:35 – 15:55",
+    "kart": {
+      "ust": "وضع الصلاة",
+      "buyuk": "وضع الصلاة",
+      "gok": "ikindi",
+      "sekil": "namazda",
+      "cumle": "15:35 – 15:55"
+    },
+    "dugme": "صلّيتُ"
+  },
+  {
+    "ad": "tr-yon-namazda",
+    "dil": "tr",
+    "baslik": "Namazdasın",
+    "govde": "Dünya biraz beklesin. Mesajlar da beklesin.",
+    "kart": {
+      "ust": "Namazdasın",
+      "buyuk": "Dünya biraz beklesin",
+      "gok": "ikindi",
+      "sekil": "namazda",
+      "cumle": "Mesajlar da beklesin.",
+      "kunye": "15:55 olunca ses açılır."
+    },
+    "dugme": "Kıldım|Modu kapat"
   }
 ]

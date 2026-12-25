@@ -5,7 +5,7 @@
      Sol kenardaki genis yuzeyler saydamdan baslar: resim kartin zeminine dikissiz oturur. -->
 <animated-vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt">
     <aapt:attr name="android:drawable">
-        <vector android:width="200dp" android:height="150dp" android:viewportWidth="266.7" android:viewportHeight="200" android:autoMirrored="true">
+        <vector android:width="200dp" android:height="150dp" android:viewportWidth="266.7" android:viewportHeight="200">
             <group android:translateX="-93.3">
                 <clip-path android:pathData="M93.3 0H338.7A21.3 21.3 0 0 1 360 21.3V178.7A21.3 21.3 0 0 1 338.7 200H93.3Z"/>
                     <path android:pathData="M150 200V0H360V200Z"><aapt:attr name="android:fillColor"><gradient android:type="linear" android:startX="150" android:startY="0" android:endX="222" android:endY="0" android:startColor="#000D4A31" android:endColor="#FF0D4A31"/></aapt:attr></path>

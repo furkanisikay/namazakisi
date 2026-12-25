@@ -210,7 +210,7 @@ object CamiBildirimleri {
         val saatYaz = { ms: Long -> android.text.format.DateFormat.getTimeFormat(m).format(java.util.Date(ms)) }
         val saat = saatYaz(bitisMs)
         val aralik = "${saatYaz(System.currentTimeMillis())} – $saat"
-        val sesNotu = "Ses $saat olunca kendiliğinden açılır."
+        val sesNotu = "$saat olunca ses açılır."
         val soz = if (turkceMi(ctx)) SessizSozleri.sec(SessizSozleri.NAMAZDA, tur) else null
         val b = NotificationCompat.Builder(ctx, KANAL_DURUM)
             .setSmallIcon(R.drawable.ic_namaz_modu)
