@@ -46,6 +46,7 @@ import {
     TakipHassasiyeti,
     TakipProfilKonfigurasyonu,
 } from '../../core/constants/UygulamaSabitleri';
+import { yerAdi } from '../../core/konum/yerAdi';
 
 /**
  * ESKİ arka plan konum görevi adı.
@@ -324,11 +325,7 @@ export async function yeniKonumuUygula(
         });
         if (adresler && adresler.length > 0) {
             const adres = adresler[0];
-            gpsAdres = {
-                semt: '',
-                ilce: adres.district || adres.subregion || '',
-                il: adres.city || adres.region || '',
-            };
+            gpsAdres = { semt: '', ...yerAdi(adres) };
             if (adres.isoCountryCode && /^[A-Z]{2}$/.test(adres.isoCountryCode)) ulkeKodu = adres.isoCountryCode;
         }
     } catch (geoError) {

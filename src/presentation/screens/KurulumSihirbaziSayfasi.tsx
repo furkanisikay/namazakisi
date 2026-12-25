@@ -78,6 +78,7 @@ import { dilSeciciGorunur } from '../../core/dil/diller';
 import { useAlarmIzinleri } from '../hooks/useAlarmIzinleri';
 import { usePlatformYetenekleri } from '../hooks/usePlatformYetenekleri';
 import { yatayIsaret } from '../components/common/yon';
+import { yerAdi } from '../../core/konum/yerAdi';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'KurulumSihirbazi'>;
 
@@ -282,7 +283,7 @@ export const KurulumSihirbaziSayfasi: React.FC<Props> = ({ navigation }) => {
             let ulkeKodu: string | undefined;
             try {
                 const g = (await Location.reverseGeocodeAsync({ latitude: lat, longitude: lng }))[0];
-                if (g) gpsAdres = { il: g.city || g.region || '', ilce: g.district || g.subregion || '', semt: g.street || '' };
+                if (g) gpsAdres = { ...yerAdi(g), semt: g.street || '' };
                 ulkeKodu = g?.isoCountryCode || undefined;
             } catch (error) {
                 // Ters geocode isteğe bağlı; koordinat yine kullanılır.

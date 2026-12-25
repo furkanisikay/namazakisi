@@ -10,6 +10,7 @@ import { aktifPrayerTimes } from '../../core/vakit/aktifHesap';
 import { Logger } from '../../core/utils/Logger';
 import { metin } from '../../core/dil/aktifDil';
 import { TurkiyeKonumServisi, Il, Ilce } from './TurkiyeKonumServisi';
+import { yerAdi } from '../../core/konum/yerAdi';
 
 // =====================
 // TİP TANIMLARI
@@ -115,12 +116,7 @@ export class KonumYoneticiServisi {
                     longitude: koordinatlar.lng,
                 });
                 if (adresler && adresler.length > 0) {
-                    const a = adresler[0];
-                    adres = {
-                        semt: '',
-                        ilce: a.district || a.subregion || '',
-                        il: a.city || a.region || '',
-                    };
+                    adres = { semt: '', ...yerAdi(adresler[0]) };
                 }
             } catch (e) {
                 Logger.warn('KonumYoneticiServisi', 'Reverse geocoding hatası:', e);
