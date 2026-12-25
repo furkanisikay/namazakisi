@@ -47,6 +47,12 @@ export const anaEkran: Sozluk['anaEkran'] = {
     tamGunEki: cogul({ one: 'כל חמש התפילות · +{n} נקודה', two: 'כל חמש התפילות · +{n} נקודות', other: 'כל חמש התפילות · +{n} נקודות' }),
     nafileErisim: '{ad}, רשות, {durum}. הקישו לפרטים.',
   },
+  dunEksik: {
+    soru: 'אם התפללתם, סמנו זאת. המועד האחרון: כניסת זוהר, {saat}.',
+    kilmadim: 'לא התפללתי',
+    gunTamam: '{gun}: כל חמש התפילות',
+    gec: '{vakit}: סומן. המועד עבר ולכן זה לא נספר ברצף.',
+  },
   durumAlani: {
     gizle: 'הסתרת ההתראות האחרות',
     dahaFazlaErisim: cogul({ one: 'עוד התראה אחת: {liste}', two: 'עוד {n} התראות: {liste}', other: 'עוד {n} התראות: {liste}' }),

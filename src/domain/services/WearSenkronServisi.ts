@@ -26,6 +26,7 @@
 import { hatirlatmaKurulabilirMi } from '../../data/local/LocalCihazRoluServisi';
 import { NativeModules, Platform } from 'react-native';
 import { geceSessizliginiOku } from '../../data/local/LocalGeceSessizligiOkuyucu';
+import { muhafizDurumunuOku } from '../../data/local/LocalMuhafizOkuyucu';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Logger } from '../../core/utils/Logger';
 import { DEPOLAMA_ANAHTARLARI, NamazAdi } from '../../core/constants/UygulamaSabitleri';
@@ -45,7 +46,6 @@ import {
     kilinanVakitleriAl,
     localTarihAraligindakiNamazlariGetir,
 } from '../../data/local/LocalNamazServisi';
-import { muhafizMatrisiniCoz } from '../../core/muhafiz/motorAdaptoru';
 import { ozelGunSuzgeciniOku } from '../../data/local/LocalOzelGunOkuyucu';
 import { muhafizPlaniDinleyicisiniAyarla, type MuhafizPlaniDurumu } from './muhafizPlaniGozlemcisi';
 import { canliSaatDinleyicisiniAyarla } from './canliSaatGozlemcisi';
@@ -365,7 +365,7 @@ export class WearSenkronServisi {
         dun: string,
         kayitKilinanlari: Record<string, VakitAdi[]>
     ): Promise<WearYukGirdisi['muhafiz']> {
-        const durum = this.sonMuhafiz ?? (await this.muhafizDurumunuOku());
+        const durum = this.sonMuhafiz ?? (await muhafizDurumunuOku());
         if (!durum) return undefined;
         const kilinanlar: Record<string, VakitAdi[]> = {};
         for (const tarih of [dun, bugun]) {
@@ -410,45 +410,6 @@ export class WearSenkronServisi {
         } catch (e) {
             Logger.warn('WearSenkron', 'Uyandirma listesi hazirlanamadi', e);
             return undefined;
-        }
-    }
-
-    /**
-     * Ham AsyncStorage'dan muhafız durumu — arka planda Redux yoktur. Matris
-     * `muhafizMatrisiniCoz`'dan geçer (göçler + `yogunluk`; AGENTS.md: ham okuyan
-     * tüketici yoğunluğu geçmezse slice ile ayrışır).
-     */
-    private async muhafizDurumunuOku(): Promise<MuhafizPlaniDurumu | null> {
-        try {
-            const ham = await AsyncStorage.getItem(DEPOLAMA_ANAHTARLARI.MUHAFIZ_AYARLARI);
-            if (!ham) return null;
-            const a = JSON.parse(ham) as Record<string, unknown> | null;
-            if (!a || typeof a !== 'object') return null;
-            const esikler = (a.esikler ?? {}) as Partial<Record<'seviye1' | 'seviye2' | 'seviye3' | 'seviye4', number>>;
-            const sikliklar = (a.sikliklar ?? {}) as Partial<Record<'seviye1' | 'seviye2' | 'seviye3' | 'seviye4', number>>;
-            return {
-                aktif: a.aktif === true,
-                matris: muhafizMatrisiniCoz({
-                    matris: a.matris as Parameters<typeof muhafizMatrisiniCoz>[0]['matris'],
-                    yogunluk: a.yogunluk,
-                    // `ArkaplanGorevServisi` ile AYNI tarihsel taban.
-                    esikler: {
-                        seviye1: esikler.seviye1 || 45,
-                        seviye2: esikler.seviye2 || 25,
-                        seviye3: esikler.seviye3 || 10,
-                        seviye4: esikler.seviye4 || 3,
-                    },
-                    sikliklar: {
-                        seviye1: sikliklar.seviye1 || 15,
-                        seviye2: sikliklar.seviye2 || 10,
-                        seviye3: sikliklar.seviye3 || 5,
-                        seviye4: sikliklar.seviye4 || 1,
-                    },
-                }),
-            };
-        } catch (e) {
-            Logger.warn('WearSenkron', 'Muhafiz ayarlari okunamadi; saat plani bos gidecek', e);
-            return null;
         }
     }
 

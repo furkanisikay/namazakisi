@@ -1,0 +1,23 @@
+# tohum: yatsieksik
+# hazirlik: gece-sorusu
+# Hatirlatmalar'daki "Yatsıyı kıldınız mı?" satiri; akis bitince hat saati ileri alip gercek
+# bildirimleri ceker (32-bildirim-gece, 32-bildirim-gun-sonu).
+appId: com.furkanisikay.namazakisi
+---
+- runFlow: _ayarlar.yaml
+- runFlow:
+    file: _liste-kaydir.yaml
+    env:
+      HEDEF: "(Hatırlatmalar|Reminders)\\..*"
+- tapOn:
+    text: "(Hatırlatmalar|Reminders)\\..*"
+- waitForAnimationToEnd:
+    timeout: 3000
+- scrollUntilVisible:
+    element:
+      id: "satir-gece-sorusu"
+    direction: DOWN
+    centerElement: true
+    timeout: 300000
+    waitToSettleTimeoutMs: 1500
+- takeScreenshot: ozk/32-gece-sorusu-ayari

@@ -47,6 +47,12 @@ export const anaEkran: Sozluk['anaEkran'] = {
     tamGunEki: cogul({ one: 'አምስቱም ሶላቶች · +{n} ነጥብ', other: 'አምስቱም ሶላቶች · +{n} ነጥቦች' }),
     nafileErisim: '{ad}፣ የፈቃደኝነት ሶላት፣ {durum}። ለዝርዝር ይንኩ።',
   },
+  dunEksik: {
+    soru: 'ከሰገዱት ምልክት ያድርጉበት። የመጨረሻው ጊዜ፦ የዙህር መግቢያ፣ {saat}።',
+    kilmadim: 'አልሰገድኩም',
+    gunTamam: '{gun}: አምስቱም ሶላቶች',
+    gec: '{vakit} ምልክት ተደርጎበታል። ጊዜው ስላለፈ በተከታታይነት አልተቆጠረም።',
+  },
   durumAlani: {
     gizle: 'ሌሎች ማንቂያዎችን ደብቅ',
     dahaFazlaErisim: cogul({ one: '{n} ተጨማሪ ማንቂያ፦ {liste}', other: '{n} ተጨማሪ ማንቂያዎች፦ {liste}' }),

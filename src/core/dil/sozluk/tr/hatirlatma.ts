@@ -401,6 +401,7 @@ export const hatirlatma = {
     dakika: 'Dakika',
     yatsiOnce: 'Yatsı{saat} vaktinden önce seçilemez.',
     imsakSonra: 'İmsak{saat} vaktinden sonra seçilemez.',
+    geceSorusuOzet: 'Son yatsı hatırlatmasından sonra bir kez, sessizce sorar',
   },
   /** Vakit sayacı ayrıntısı (`hatirlatmalar/VakitSayaciBolumu`). */
   vakitSayaci: {

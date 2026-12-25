@@ -47,6 +47,12 @@ export const anaEkran: Sozluk['anaEkran'] = {
     tamGunEki: cogul({ other: '5回すべて・+{n}ポイント' }),
     nafileErisim: '{ad}、任意の礼拝、{durum}。タップで詳細を表示。',
   },
+  dunEksik: {
+    soru: '礼拝したなら記録してください。期限はズフルの開始、{saat}です。',
+    kilmadim: '礼拝していない',
+    gunTamam: '{gun}: 5回すべて',
+    gec: '{vakit}を記録しました。期限を過ぎていたため、連続記録には含まれません。',
+  },
   durumAlani: {
     gizle: '他のお知らせを隠す',
     dahaFazlaErisim: cogul({ other: 'ほかに{n}件のお知らせ：{liste}' }),

@@ -57,6 +57,8 @@ export const bildirim: Sozluk['bildirim'] = {
   },
   gunSonu: {
     baslik: 'Zuŋɔ na bi naai · dolibu',
-    govde: 'Yi yi dalim jiŋa shɛŋa yi ni puhi pɔi ka dabsili maa naai, yi dolibu ni chaŋ tooni.',
+    tekBaslik: '{gun} · {vakit} bi dalim',
+    govde: 'Yi yi puhi li, dalimmi ya li. Saha bahigu: Azafari piligu.',
   },
+  geceSorusu: { baslik: 'Yi puhi Isha’i?' },
 };

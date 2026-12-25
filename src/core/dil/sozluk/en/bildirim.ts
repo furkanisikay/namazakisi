@@ -57,6 +57,8 @@ export const bildirim: Sozluk['bildirim'] = {
   },
   gunSonu: {
     baslik: "Today isn't complete · streak",
-    govde: 'If you mark the prayers you prayed before the day ends, your streak continues.',
+    tekBaslik: '{gun} · {vakit} not marked',
+    govde: 'If you prayed it, mark it. You have until Dhuhr begins.',
   },
+  geceSorusu: { baslik: 'Did you pray Isha?' },
 };

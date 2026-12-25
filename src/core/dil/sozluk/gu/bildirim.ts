@@ -57,6 +57,8 @@ export const bildirim: Sozluk['bildirim'] = {
   },
   gunSonu: {
     baslik: 'આજનો દિવસ અધૂરો છે · સિલસિલો',
-    govde: 'દિવસ પૂરો થાય તે પહેલાં પઢેલી નમાઝો નોંધશો, તો તમારો સિલસિલો ચાલુ રહેશે.',
+    tekBaslik: '{gun} · {vakit} નોંધાઈ નથી',
+    govde: 'જો પઢી હોય, તો નોંધો. છેલ્લો સમય: ઝોહરની શરૂઆત.',
   },
+  geceSorusu: { baslik: 'ઈશા પઢી?' },
 };

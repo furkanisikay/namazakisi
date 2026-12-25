@@ -47,10 +47,14 @@ export interface SeriDurumu {
   sonGuncelleme: string;
   /**
    * Doluysa seri KIRIK: son tam gunden sonra gun kacti, yeni tam gun henuz yok. Ekranlar 0 gosterir,
-   * `mevcutSeri`/`sonTamGun` silinmez. Deger, kiriklarin en son goruldugu namaz gunudur: ondan
-   * onceki gunler kapanmistir, sonradan isaretlense de seriye sayilmaz.
+   * `mevcutSeri`/`sonTamGun` silinmez. Deger, kiriklarin en son goruldugu namaz gunudur.
    */
   kirikKontrolGunu?: string | null;
+  /**
+   * Doluysa seri BEKLIYOR: bu gun (dun) eksik ama kapanmadi (`core/seri/gunKapanisi`), hala
+   * isaretlenebilir. Sayi eski degerinde durur, bugun o gun kapanana kadar islenmez.
+   */
+  bekleyenGun?: string | null;
   /**
    * Bugun "tam" sayilmadan ONCEki streak durumu. Ayni-gun geri-alimi (5/5 -> 4/5) icin:
    * bugun tam sayildiginda doldurulur, ayni gun tam-altina dusurulurse bu duruma donulur.
@@ -80,6 +84,8 @@ export interface BugunOncesiSnapshot {
   dondurulduMu: boolean;
   dondurulmaTarihi: string | null;
   kirikKontrolGunu?: string | null;
+  /** Gunun tam sayildigi esik: esik sonradan yukseltilirse biten gun geri sarilmaz. */
+  tamGunEsigi?: number;
 }
 
 // ==================== OZEL GUN (MAZERET) TIPLERI ====================
@@ -237,6 +243,8 @@ export interface SeriAyarlari {
   toparlanmaGunSayisi: number;
   /** Gun sonu bildirimi aktif mi */
   gunSonuBildirimAktif: boolean;
+  /** Yatsı işaretsizse son hatırlatmadan sonra bir kez sessizce sorulsun mu */
+  geceSorusuAktif: boolean;
   /** Gun bitiminden ne kadar once bildirim gonderilsin (dakika) - DEPRECATED */
   gunSonuBildirimDk: number;
 
@@ -262,6 +270,7 @@ export const VARSAYILAN_SERI_AYARLARI: SeriAyarlari = {
   bildirimlerAktif: true,
   toparlanmaGunSayisi: 2,
   gunSonuBildirimAktif: true,
+  geceSorusuAktif: true,
   gunSonuBildirimDk: 60, // DEPRECATED
   // Yeni gün sonu bildirim ayarları
   gunSonuBildirimModu: 'otomatik',

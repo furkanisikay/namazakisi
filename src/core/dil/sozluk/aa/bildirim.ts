@@ -57,6 +57,8 @@ export const bildirim: Sozluk['bildirim'] = {
   },
   gunSonu: {
     baslik: 'Asaaku ma duudumin · gexso',
-    govde: 'Ayro duddumam dumak abteen salat calaamisseenik, sinni gexso tatrusta.',
+    tekBaslik: '{gun} · {vakit} calaamat mali',
+    govde: 'Abteenik calaamisa. Ellecabo: Dohori culta wakti.',
   },
+  geceSorusu: { baslik: 'Qisha salat abteenii?' },
 };

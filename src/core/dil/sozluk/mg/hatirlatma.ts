@@ -409,6 +409,7 @@ export const hatirlatma: Sozluk['hatirlatma'] = {
     dakika: 'Minitra',
     yatsiOnce: "Tsy afaka ho alohan'ny Isha{saat}.",
     imsakSonra: "Tsy afaka ho aorian'ny Fajr{saat}.",
+    geceSorusuOzet: "Manontany indray mandeha, tsy misy feo, aorian'ny fampahatsiahivana Isha farany",
   },
   vakitSayaci: {
     yokMetin: "Tsy misy fanisana mihemotra ny soalat amin'ity finday ity",

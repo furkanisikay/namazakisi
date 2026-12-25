@@ -406,6 +406,7 @@ export const hatirlatma: Sozluk['hatirlatma'] = {
     dakika: 'Minut',
     yatsiOnce: 'Nu poate fi mai devreme de Ișa{saat}.',
     imsakSonra: 'Nu poate fi mai târziu de Fajr{saat}.',
+    geceSorusuOzet: 'Întreabă o dată, fără sunet, după ultimul memento pentru Ișa',
   },
   vakitSayaci: {
     yokMetin: 'Numărătoarea inversă nu este disponibilă pe acest telefon',

@@ -61,6 +61,8 @@ export const bildirim: Sozluk['bildirim'] = {
   },
   gunSonu: {
     baslik: '今日はまだ未完了・連続記録',
-    govde: '日が終わる前に礼拝したものを記録すれば、連続記録が続きます。',
+    tekBaslik: '{gun} · {vakit}が未記録',
+    govde: '礼拝したなら記録してください。期限はズフルの開始です。',
   },
+  geceSorusu: { baslik: 'イシャーを礼拝しましたか？' },
 };

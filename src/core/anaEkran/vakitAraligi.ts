@@ -5,7 +5,7 @@
  * "listede bir sonraki namaz" sabahın çıkışını öğle girişi gösteriyordu (sabah güneş doğunca çıkar).
  * Tek istisna güneş ile öğle arası: kart o sırada girmemiş öğleyi gösterir, aralık öğle - ikindidir.
  */
-const saatMetni = (d: Date): string =>
+export const saatMetni = (d: Date): string =>
   `${d.getHours().toString().padStart(2, '0')}:${d.getMinutes().toString().padStart(2, '0')}`;
 
 export function vakitAraligiMetni(girdi: {

@@ -57,6 +57,8 @@ export const bildirim: Sozluk['bildirim'] = {
   },
   gunSonu: {
     baslik: 'Şu gün doly däl · yzygiderlik',
-    govde: 'Okan namazlaryňyzy gün gutarmazdan öň belleseňiz, yzygiderligiňiz dowam eder.',
+    tekBaslik: '{gun} · {vakit} bellenmedi',
+    govde: 'Okan bolsaňyz, belläň. Soňky möhlet: öýläniň girmegi.',
   },
+  geceSorusu: { baslik: 'Ýassyny okadyňyzmy?' },
 };

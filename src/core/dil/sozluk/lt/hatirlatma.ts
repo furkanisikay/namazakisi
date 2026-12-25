@@ -381,6 +381,7 @@ export const hatirlatma: Sozluk['hatirlatma'] = {
     dakika: 'Minutė',
     yatsiOnce: 'Negalima pasirinkti anksčiau nei Isha laikas{saat}.',
     imsakSonra: 'Negalima pasirinkti vėliau nei Fajr laikas{saat}.',
+    geceSorusuOzet: 'Po paskutinio Isha priminimo vieną kartą be garso paklausia',
   },
   vakitSayaci: {
     yokMetin: 'Šiame telefone maldos laiko skaitiklio nėra',

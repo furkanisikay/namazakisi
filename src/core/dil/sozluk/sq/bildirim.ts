@@ -57,6 +57,8 @@ export const bildirim: Sozluk['bildirim'] = {
   },
   gunSonu: {
     baslik: 'Dita nuk është plotësuar · seria',
-    govde: 'Nëse i shënoni namazet e falura para se të mbarojë dita, seria juaj vazhdon.',
+    tekBaslik: '{gun} · pa shënim: {vakit}',
+    govde: 'Nëse e keni falur, shënojeni. Afati: hyrja e drekës.',
   },
+  geceSorusu: { baslik: 'A e falët jacinë?' },
 };

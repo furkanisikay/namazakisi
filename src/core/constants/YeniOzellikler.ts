@@ -88,6 +88,27 @@ export interface YeniOzellik {
 export type YeniOzellikCevirisi = Pick<YeniOzellik, 'baslik' | 'aciklama' | 'detayAciklama' | 'ctaEtiketi' | 'detaylar'>;
 
 export const YENI_OZELLIKLER: YeniOzellik[] = [
+    // Kılınıp işaretlenmeyen vakit: ertesi gün öğleye kadar süre, sabah kartı, sessiz gece sorusu.
+    {
+        id: 'dun-eksik-sorusu',
+        platformlar: ['android', 'ios'],
+        surum: '0.83.0',
+        tarih: '2026-12-25',
+        baslik: 'İşaretlemeyi unuttuğunuz vakit serinizi bozmaz',
+        aciklama:
+            'Kıldığınız ama işaretlemediğiniz vakti ertesi gün öğle girene kadar işaretleyebilirsiniz. Seriniz o zamana kadar bekler.',
+        detayAciklama:
+            'Dünden eksik bir vakit kaldıysa sabah ana ekranda sorarız; "Kıldım" demeniz yeter. Seri sayınızın yanındaki kum saati, dünün hâlâ işaretlenebildiğini gösterir.',
+        ikon: 'hourglass-half',
+        hedefSayfa: 'Hatirlatmalar',
+        ctaEtiketi: 'Hatırlatmaları açın',
+        sozlukten: (s) => ({ baslik: s.bildirim.geceSorusu.baslik, aciklama: s.bildirim.gunSonu.govde, detayAciklama: s.hatirlatma.gunSonu.geceSorusuOzet }),
+        kartGoster: false,
+        detaylar: [
+            'Son yatsı hatırlatmasından sonra "Yatsıyı kıldınız mı?" diye bir kez, sessizce sorarız. Hatırlatmalar sayfasından kapatabilirsiniz',
+            'Öğle girdikten sonra işaretlediğiniz vakit kaydınıza ve kaza defterinize işlenir, seriye sayılmaz',
+        ],
+    },
     {
         id: 'bayram-teravih-tesrik',
         platformlar: ['android', 'ios'],

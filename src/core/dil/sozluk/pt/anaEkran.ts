@@ -47,6 +47,12 @@ export const anaEkran: Sozluk['anaEkran'] = {
     tamGunEki: cogul({ one: 'as cinco orações · +{n} ponto', many: 'as cinco orações · +{n} de pontos', other: 'as cinco orações · +{n} pontos' }),
     nafileErisim: '{ad}, voluntária, {durum}. Toque para ver os detalhes.',
   },
+  dunEksik: {
+    soru: 'Se já rezou, marque-a. Prazo: até entrar Zuhr, {saat}.',
+    kilmadim: 'Não rezei',
+    gunTamam: '{gun}: as cinco orações',
+    gec: '{vakit}: marcada. O prazo já tinha passado, por isso não conta para a sequência.',
+  },
   durumAlani: {
     gizle: 'Ocultar outros avisos',
     dahaFazlaErisim: cogul({ one: 'Mais {n} aviso: {liste}', many: 'Mais {n} de avisos: {liste}', other: 'Mais {n} avisos: {liste}' }),

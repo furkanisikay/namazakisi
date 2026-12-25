@@ -56,6 +56,8 @@ export const bildirim: Sozluk['bildirim'] = {
   },
   gunSonu: {
     baslik: '今天尚未完成 · 连续记录',
-    govde: '在这一天结束前标记您已礼的拜，连续记录就会延续。',
+    tekBaslik: '{gun} · {vakit}未标记',
+    govde: '如已礼拜，进行标记。截止时间：晌礼入时。',
   },
+  geceSorusu: { baslik: '您礼过宵礼了吗？' },
 };

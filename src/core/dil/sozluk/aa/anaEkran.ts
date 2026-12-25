@@ -47,6 +47,12 @@ export const anaEkran: Sozluk['anaEkran'] = {
     tamGunEki: cogul({ one: 'konoy salat inkih · +{n} nuqta', other: 'konoy salat inkih · +{n} nuqta' }),
     nafileErisim: '{ad}, sunnat, {durum}. Baxxaqqah xagisa.',
   },
+  dunEksik: {
+    soru: 'Abteenik calaamisa. Ellecabo: Dohori culta wakti, {saat}.',
+    kilmadim: 'Ma abtinniyo',
+    gunTamam: '{gun}: konoy salat inkih',
+    gec: '{vakit} calaamisen. Wakti tatreemih sabbatah gexsol ma loowinna.',
+  },
   durumAlani: {
     gizle: 'Aka kassisiyya qellisa',
     dahaFazlaErisim: cogul({ one: '{n} aka kassisiyya: {liste}', other: '{n} aka kassisiyya: {liste}' }),

@@ -293,6 +293,11 @@ const HatirlatmalarIcerik: React.FC = () => {
         dispatch(seriAyarlariniGuncelle({ ayarlar: { gunSonuBildirimAktif: v } }));
     };
 
+    const geceSorusuDegistir = (v: boolean) => {
+        void butonTiklandiFeedback();
+        dispatch(seriAyarlariniGuncelle({ ayarlar: { geceSorusuAktif: v } }));
+    };
+
     const nafileAcik = {
         kusluk: nafile.hatirlatmalar.kusluk.aktif,
         evvabin: nafile.hatirlatmalar.evvabin.aktif,
@@ -433,6 +438,16 @@ const HatirlatmalarIcerik: React.FC = () => {
                             onPress={() => git('GunSonuAyarlari')}
                             testID="satir-gun-sonu"
                         />
+                        {muhafiz.aktif ? (
+                            <AnahtarSatiri
+                                ikon="question-circle"
+                                baslik={sozluk.bildirim.geceSorusu.baslik}
+                                ozet={sozluk.hatirlatma.gunSonu.geceSorusuOzet}
+                                deger={seriAyarlari.geceSorusuAktif}
+                                onDegistir={geceSorusuDegistir}
+                                testID="satir-gece-sorusu"
+                            />
+                        ) : null}
                     </Kart>
                 </View>
 

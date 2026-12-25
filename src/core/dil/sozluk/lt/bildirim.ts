@@ -58,6 +58,8 @@ export const bildirim: Sozluk['bildirim'] = {
   },
   gunSonu: {
     baslik: 'Diena neužbaigta · serija',
-    govde: 'Jei atliktas maldas pažymėsite iki dienos pabaigos, jūsų serija tęsis.',
+    tekBaslik: '{gun} · nepažymėta: {vakit}',
+    govde: 'Jei atlikote, pažymėkite. Terminas: Dhuhr pradžia.',
   },
+  geceSorusu: { baslik: 'Ar atlikote Isha?' },
 };

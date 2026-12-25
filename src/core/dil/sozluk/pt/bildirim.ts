@@ -58,6 +58,8 @@ export const bildirim: Sozluk['bildirim'] = {
   },
   gunSonu: {
     baslik: 'O dia não está completo · sequência',
-    govde: 'Se marcar as orações que rezou antes de o dia terminar, a sua sequência continua.',
+    tekBaslik: '{gun} · {vakit} por marcar',
+    govde: 'Se já rezou, marque-a. Prazo: até entrar Zuhr.',
   },
+  geceSorusu: { baslik: 'Já rezou Ishá?' },
 };
