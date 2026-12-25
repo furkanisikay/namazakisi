@@ -17,6 +17,7 @@
  *   - `serikorundu` / `seribuzlu` / `sericozulen`: yasayan serinin hâlleri (25 gunluk seri).
  *   - `sahur`  : her gun oruc, imsaktan 60 dk once kaldirir; muhafiz kapali (panelde yalniz sahur).
  *   - `sehir`  : ev Istanbul, otomatik konum takibi acik.
+ *   - `guncelleme`: ozellik + onbellekte bekleyen yeni surum (guncelleme penceresi).
  *   - `butce`  : ozellik + YOGUN hatirlatmalar — bildirim siniri kartinin
  *                gorunmesi icin. Android'de kart yalniz 400+ bekleyen bildirimde
  *                cikar (iOS'ta daima). Sayi gunun saatine baglidir: muhafiz
@@ -43,7 +44,7 @@ const BUTUN_ROZETLER = JSON.stringify(
     )
 );
 
-const VARYANTLAR = ['ozellik', 'sade', 'butce', 'ses', 'esitleme', 'kildim', 'dunya', 'jakim', 'baku', 'gecmis', 'duneksik', 'yatsieksik', 'serikorundu', 'seribuzlu', 'sericozulen', 'sahur', 'sehir'];
+const VARYANTLAR = ['ozellik', 'sade', 'butce', 'ses', 'esitleme', 'kildim', 'dunya', 'jakim', 'baku', 'gecmis', 'duneksik', 'yatsieksik', 'serikorundu', 'seribuzlu', 'sericozulen', 'sahur', 'sehir', 'guncelleme'];
 
 /**
  * `ses` varyantinda sabaha secilmis sesin adi. Bu UYGULAMA METNI DEGIL: kullanicinin sectigi
@@ -405,6 +406,25 @@ function ozellikTohumVerisi({ varyant = 'ozellik', tema = 'acik' } = {}) {
             geceSessizligi: { aktif: true, baslangicSaat: 23, baslangicDakika: 0 },
         });
         depo.kaza_oneri_ayarlari = JSON.stringify({ farzSonrasiOner: false });
+    }
+
+    if (varyant === 'guncelleme') {
+        // Not metni `degisiklikNotlariniDuzenle` ciktisidir (0.82.0 surum notu).
+        depo['@namaz_akisi/guncelleme_durumu'] = JSON.stringify({
+            ...JSON.parse(depo['@namaz_akisi/guncelleme_durumu']),
+            sonSonuc: {
+                guncellemeMevcut: true,
+                bilgi: {
+                    yeniVersiyon: '99.0.0',
+                    mevcutVersiyon: '0.0.0',
+                    degisiklikNotlari: 'Yeni Özellikler:\n• kılınıp işaretlenmeyen vakit seriyi bozmaz',
+                    indirmeBaglantisi: 'https://github.com/furkanisikay/namazakisi/releases/latest',
+                    yayinTarihi: new Date().toISOString(),
+                    kaynak: 'github',
+                    zorunluMu: false,
+                },
+            },
+        });
     }
 
     if (varyant === 'dunya' || varyant === 'jakim') {

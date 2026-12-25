@@ -18,15 +18,15 @@ import { sesliOkumaSesiYok } from '../../core/dil/sesliOkuma';
 import { sagdanSolaMi } from '../../core/dil/yon';
 import { useRakamCevir } from '../components/metin/useRakamCevir';
 import { DEPOLAMA_ANAHTARLARI } from '../../core/constants/UygulamaSabitleri';
-import type { NamazId } from '../../core/rehber/namazlar';
-import type { RehberMesaji, RehberTercihi } from '../../core/rehber/namazRehberi';
+import type { RehberHedefi, RehberMesaji, RehberTercihi } from '../../core/rehber/namazRehberi';
 import { Depolama } from '../../data/local/Depolama';
 import { DUA_SESLERI } from '../../data/local/rehberDuaSesleri';
 import { rehberVarliklariniAl } from '../../data/local/rehberVarliklari';
 import { useFeedback } from '../../core/feedback';
 import { kabulDuasi, tekKabulDuasi } from '../../core/samimiyet/kabulDuasi';
-import { rehberAnlat, rehberSus } from '../../domain/services/RehberAnlatimServisi';
+import { kulaklikVarMi, rehberAnlat, rehberSus } from '../../domain/services/RehberAnlatimServisi';
 import { rehberKaydiCal, rehberKaydiHazirla, rehberKaydiSus } from '../../domain/services/RehberSesServisi';
+import { durumAl } from '../../../modules/expo-cami-geofence/src';
 import { siradakiNamaziBul } from '../../domain/services/SiradakiNamazServisi';
 import { useEkranCanli } from '../components/hareket/dongu';
 import { useDonanimGeriTusu } from '../hooks/useDonanimGeriTusu';
@@ -48,7 +48,7 @@ const sus = () => {
 };
 
 type Ozellikler = {
-  route?: { params?: { anaEkrandan?: boolean; namaz?: NamazId } };
+  route?: { params?: { anaEkrandan?: boolean } & RehberHedefi };
   navigation?: {
     addListener: (olay: 'beforeRemove', cagri: (e: { data: { action: { type: string } } }) => void) => () => void;
     getParent: () => { navigate: (ad: string) => void } | undefined;
@@ -67,7 +67,7 @@ export const NamazRehberiSayfasi: React.FC<Ozellikler> = ({ route, navigation })
   const [kaynak, setKaynak] = useState<{ uri: string; ayar: object } | null>(null);
   const [oynuyor, setOynuyor] = useState(false);
   const [bilgiAcik, setBilgiAcik] = useState(false);
-  const istenen = route?.params?.namaz;
+  const { namaz, konu } = route?.params ?? {};
   const acilisSuresi = useRef<ReturnType<typeof setTimeout>>(undefined);
 
   const tema = {
@@ -114,6 +114,13 @@ export const NamazRehberiSayfasi: React.FC<Ozellikler> = ({ route, navigation })
     setDeneme((n) => n + 1);
   }, []);
 
+  // Sayfa açıkken başka bir hedefle yeniden çağrıldı (ana ekrandan "Tesbihat" gibi)
+  const ilkHedef = useRef(true);
+  useEffect(() => {
+    if (!ilkHedef.current) yenidenKur();
+    ilkHedef.current = false;
+  }, [namaz, konu, yenidenKur]);
+
   /** Sürekli kapanan sayfa sonsuz döngüye girmesin: iki yeniden kurulumdan sonra hata gösterilir. */
   const kapanma = useRef(0);
   const surecKapandi = () => (++kapanma.current > 2 ? setDurum('hata') : yenidenKur());
@@ -132,12 +139,10 @@ export const NamazRehberiSayfasi: React.FC<Ozellikler> = ({ route, navigation })
     acilisSuresi.current = setTimeout(() => hata('süre doldu'), ACILIS_SINIRI_MS); // dil-haric: günlük kaydı
     const tercih = Depolama.oku<RehberTercihi>(DEPOLAMA_ANAHTARLARI.NAMAZ_REHBERI_TERCIHI);
     // sıradaki namaz bulunamazsa rehber yine açılır
-    const siradaki = tercih
-      .then((t) => siradakiNamaziBul(t?.cins === 'kadin'))
-      .catch(() => null)
-      .then((s) => (istenen && s?.id !== istenen ? { id: istenen, gun: '', saat: undefined } : s));
-    Promise.all([rehberVarliklariniAl(), tercih, siradaki])
-      .then(([varlik, saklanan, s]) => {
+    const siradaki = tercih.then((t) => siradakiNamaziBul(t?.cins === 'kadin')).catch(() => null);
+    const camide = Promise.resolve(durumAl()).then((d) => !!d?.camide).catch(() => false);
+    Promise.all([rehberVarliklariniAl(), tercih, siradaki, camide])
+      .then(([varlik, saklanan, s, cemaat]) => {
         if (iptal) return;
         const ayar = {
           ...yazilarRef.current,
@@ -146,7 +151,11 @@ export const NamazRehberiSayfasi: React.FC<Ozellikler> = ({ route, navigation })
           tema: temaRef.current,
           saklanan: saklanan ?? {},
           simdi: s && { id: s.id, saat: s.saat && rakamRef.current(s.saat) },
-          kabul: s?.gun ? kabulDuasi(s.gun, s.id) : tekKabulDuasi(),
+          tesrik: s?.tesrik,
+          namaz,
+          konu,
+          camide: cemaat,
+          kabul: s ? kabulDuasi(s.gun, s.id) : tekKabulDuasi(),
         };
         setKaynak({ uri: varlik.sayfa, ayar });
       })
@@ -155,7 +164,9 @@ export const NamazRehberiSayfasi: React.FC<Ozellikler> = ({ route, navigation })
       iptal = true;
       clearTimeout(acilisSuresi.current);
     };
-  }, [deneme, istenen]);
+    // hedef değişince `yenidenKur` denemeyi artırır
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [deneme]);
 
   useEffect(() => {
     if (durum === 'acik') cagir(`gorunur(${canli})`);
@@ -182,6 +193,12 @@ export const NamazRehberiSayfasi: React.FC<Ozellikler> = ({ route, navigation })
     useCallback(() => cagir('kapat()'), [cagir])
   );
 
+  /** "Sesi yalnız kulaklıktan ver" açıksa hoparlöre hiç ses verilmez; sayfa kişiye söyler. */
+  const seslendir = async (no: number, kulaklik: boolean | undefined, cal: () => Promise<string>) => {
+    const sonuc = kulaklik && !(await kulaklikVarMi().catch(() => false)) ? 'kulaklik-yok' : await cal();
+    cagir(`sozBitti(${no},'${sonuc}')`);
+  };
+
   const mesajGeldi = (olay: { nativeEvent: { data: string } }) => {
     const mesaj = JSON.parse(olay.nativeEvent.data) as RehberMesaji;
     switch (mesaj.tur) {
@@ -196,11 +213,11 @@ export const NamazRehberiSayfasi: React.FC<Ozellikler> = ({ route, navigation })
           [mesaj.anahtar]: mesaj.deger,
         })).catch((e) => Logger.warn('NamazRehberi', 'Tercih saklanamadı', e));
       case 'soyle':
-        return void rehberAnlat(mesaj.metin, mesaj.yavas).then((sonuc) => cagir(`sozBitti(${mesaj.no},'${sonuc}')`));
+        return void seslendir(mesaj.no, mesaj.kulaklik, () => rehberAnlat(mesaj.metin, mesaj.yavas));
       case 'sus':
         return sus();
       case 'cal':
-        return void rehberKaydiCal(mesaj.ses).then((sonuc) => cagir(`sozBitti(${mesaj.no},'${sonuc}')`));
+        return void seslendir(mesaj.no, mesaj.kulaklik, () => rehberKaydiCal(mesaj.ses));
       case 'hazirla':
         return void rehberKaydiHazirla(mesaj.ayetler);
       case 'titre':

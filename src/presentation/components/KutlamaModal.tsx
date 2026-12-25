@@ -111,6 +111,10 @@ export const KutlamaModal: React.FC<KutlamaModalProps> = ({
 
   useEffect(() => {
     if (gorunur) {
+      // Sırada ikinci kutlama varsa kart yeniden girer: kapanış onu 0 ölçekte bırakır, ekran karanlık kalırdı
+      scaleAnim.setValue(0);
+      konfettiAnim.setValue(0);
+      rotateAnim.setValue(0);
       // Giris animasyonu
       Animated.parallel([
         Animated.spring(scaleAnim, {
@@ -142,7 +146,7 @@ export const KutlamaModal: React.FC<KutlamaModalProps> = ({
       konfettiAnim.setValue(0);
       rotateAnim.setValue(0);
     }
-  }, [gorunur]);
+  }, [gorunur, kutlama, scaleAnim, konfettiAnim, rotateAnim]);
 
   if (!kutlama) return null;
 

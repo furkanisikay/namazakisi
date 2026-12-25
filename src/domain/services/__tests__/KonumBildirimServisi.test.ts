@@ -22,8 +22,8 @@ describe('KonumBildirimServisi.konumDegisimBildirimiGonder', () => {
 
         expect(Notifications.scheduleNotificationAsync).toHaveBeenCalledWith({
             content: {
-                title: 'Konumunuz güncellendi: Palandöken, Erzurum',
-                body: 'Namaz vakitleri yeni konumunuza göre ayarlandı.',
+                title: 'Palandöken, Erzurum vakitlerine geçildi',
+                body: 'Namaz saatleri buraya göre ayarlandı.',
                 data: { tip: 'konum_degisti' },
             },
             trigger: { channelId: 'konum' },
@@ -99,6 +99,6 @@ describe('şehir anı', () => {
     it('evin yanında ve başka ülkede olağan bildirim kalır', async () => {
         await konumDegisimBildirimiGonder(palandoken, { lat: 40.99, lng: 29.03, ulkeKodu: 'TR' });
         await konumDegisimBildirimiGonder(palandoken, { lat: 52.52, lng: 13.4, ulkeKodu: 'DE' });
-        expect(govdeler()).toEqual(Array(2).fill('Namaz vakitleri yeni konumunuza göre ayarlandı.'));
+        expect(govdeler()).toEqual(Array(2).fill('Namaz saatleri buraya göre ayarlandı.'));
     });
 });

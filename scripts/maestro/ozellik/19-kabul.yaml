@@ -30,3 +30,11 @@ appId: com.furkanisikay.namazakisi
           timeout: 2500
       - takeScreenshot: ozk/19-kabul-yerlesti
       - stopRecording
+# süren vakit kılınınca akışın başlığındaki bağlantı "Tesbihat" olur
+- scrollUntilVisible:
+    element:
+      text: "(Tesbihat|Tasbih)"
+    direction: DOWN
+    timeout: 30000
+    optional: true
+- takeScreenshot: ozk/19-kabul-tesbihat

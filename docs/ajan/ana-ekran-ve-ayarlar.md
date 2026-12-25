@@ -110,6 +110,7 @@ Katmanlar: `screens/AnaSayfa.tsx` → `components/home/*` (`GunSayfasiDuzeni`, `
 ## Uygulama içi güncelleme
 
 - **Kaynak: Play Store kurulumu → `PlayStoreGuncellemeKaynagi` (Play Core), aksi halde `GitHubGuncellemeKaynagi`.** Play Core sürüm adı/changelog vermez (yalnız `availableVersionCode`) → modal sade "Yeni sürüm" der, yenilikler güncelleme sonrası "Neler Yeni" ile duyurulur; kullanıcıya ASLA "versionCode N" gösterme. Play Store aktifken `guncellemeKontrolEt` önbelleği atlar.
+- **GitHub sürüm notu ekrana sadeleşerek çıkar: `**kapsam**:` ön eki, `(#123)` numarası, kalın işareti ve `---` çizgisi atılır.** Nöbetçi: `GuncellemeServisi.test.ts > gercek surum notunda`.
 - **Esnek güncellemede `completeUpdate` YALNIZ kullanıcı onayıyla, bir kez çağrılır.** `completeUpdate()` uygulamayı anında yeniden başlatır (#91). DOWNLOADED (`installStatus === 11`) gelince `guncellemeSlice.indirmeTamamlandiIsaretle()` → `GuncellemeBildirimi` "Yeniden Başlat" onay kartı → `PlayStoreModulu.guncellemeYuklemeyiTamamla` (ref koruması `tamamlamaBaslatildi`, hatada sıfırlanır). `PlayStoreModulu.bekleyenGuncellemeVarMi()` yalnız bool döner; `App.tsx` AppState `active`'te true görürse yine `indirmeTamamlandiIsaretle()` dispatch eder. Birden çok yerden otomatik `completeUpdate` açıl-kapan döngüsü yaratır.
 
 ## Ortak bileşenler, hareket ve cihaz durumu (sade tasarım, Dalga 1)

@@ -32,6 +32,7 @@ interface AnonsNativeModule {
     /** Namaz rehberi anlatımı (yeni köprü — eski native'de yoktur). */
     anlat?(metin: string, yavas: boolean): Promise<string>;
     anlatimiSustur?(): Promise<void>;
+    kulaklikVarMi?(): Promise<boolean>;
     /** Kendi ses dosyası (yeni köprü — eski native'de yoktur). */
     sesIceAktar?(kaynakUri: string, gorunenAd: string): Promise<unknown>;
     iceAktarilanSesler?(): Promise<unknown>;
@@ -259,10 +260,10 @@ export async function sesDosyasiUri(dosyaAdi: string): Promise<string | null> {
 }
 
 /** Namaz rehberi (iOS): metni Türkçe okur, söz BİTİNCE çözülür (bitti | sustu | ses-yok | hata). Asla fırlatmaz. */
-export async function rehberAnlat(metin: string, yavas: boolean): Promise<'bitti' | 'sustu' | 'ses-yok' | 'hata'> {
+export async function rehberAnlat(metin: string, yavas: boolean): Promise<'bitti' | 'sustu' | 'durdu' | 'ses-yok' | 'hata'> {
     if (!kullanilabilirMi() || !ExpoMuhafizAnons?.anlat) return 'hata';
     try {
-        return (await ExpoMuhafizAnons.anlat(metin, yavas)) as 'bitti' | 'sustu' | 'ses-yok' | 'hata';
+        return (await ExpoMuhafizAnons.anlat(metin, yavas)) as 'bitti' | 'sustu' | 'durdu' | 'ses-yok' | 'hata';
     } catch {
         return 'hata';
     }
@@ -272,4 +273,10 @@ export async function rehberAnlat(metin: string, yavas: boolean): Promise<'bitti
 export async function rehberSus(): Promise<void> {
     if (!kullanilabilirMi()) return;
     await ExpoMuhafizAnons?.anlatimiSustur?.().catch(() => undefined);
+}
+
+/** Ses şu an kulaklığa mı gider? Bilinemiyorsa `false`. */
+export async function kulaklikVarMi(): Promise<boolean> {
+    if (!kullanilabilirMi()) return false;
+    return (await ExpoMuhafizAnons?.kulaklikVarMi?.().catch(() => false)) ?? false;
 }

@@ -21,6 +21,7 @@ const IZINLI = new Set<string>([
     'hatirlatma.sinir.eklemeGovde', // bildirim sınırı aşımı uyarısı
     'rehber.sayfa.anlam.hacet', // okunan duanın anlamı: kısaltılırsa söylenen söz eksik kalır
     'rehber.sayfa.anlam.istihare', // aynı neden
+    'rehber.sayfa.anlam.munciye', // aynı neden
 ]);
 
 function uzunlar(dugum: unknown, yol: string, cikti: string[]): void {

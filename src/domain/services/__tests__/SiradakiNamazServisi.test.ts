@@ -27,7 +27,7 @@ beforeEach(() => {
 describe('siradakiNamaziBul', () => {
   it('süren vaktin namazını giriş saatiyle verir', async () => {
     mockSuan.mockReturnValue({ vakit: 'ikindi' });
-    await expect(siradakiNamaziBul(true)).resolves.toEqual({ id: 'ikindi', gun: bugunuAl(), saat: '15:27' });
+    await expect(siradakiNamaziBul(true)).resolves.toMatchObject({ id: 'ikindi', gun: bugunuAl(), saat: '15:27' });
   });
   it('gece yarısından sonra namaz günü dündür', async () => {
     mockImsak.mockImplementation((t: Date) => new Date(t.getFullYear(), t.getMonth(), t.getDate(), 23, 59, 59, 999));
@@ -44,6 +44,20 @@ describe('siradakiNamaziBul', () => {
       const s = await siradakiNamaziBul(false);
       expect(s).toMatchObject({ id: 'bayram', gun: '2026-05-27' });
       expect(s?.saat).toMatch(/^\d\d:\d\d$/);
+    } finally {
+      jest.useRealTimers();
+    }
+  });
+  it.each([
+    ['arefeden önceki gün, yatsı kılındı: sıradaki sabahta tekbir var', 25, ['yatsi'], ['sabah']],
+    ['bayramın dördüncü günü ikindiden sonra tekbir biter', 30, [], ['sabah', 'ogle', 'cuma', 'ikindi']],
+    ['bayramdan sonraki gün tekbir yok', 31, [], []],
+  ])('teşrik: %s', async (_, gun, kilinan, tesrik) => {
+    jest.useFakeTimers({ now: new Date(2026, 4, gun, 21, 0), doNotFake: ['nextTick', 'setImmediate'] });
+    mockSuan.mockReturnValue({ vakit: 'yatsi' });
+    mockKilinan.mockResolvedValue(kilinan);
+    try {
+      expect((await siradakiNamaziBul(false))?.tesrik).toEqual(tesrik);
     } finally {
       jest.useRealTimers();
     }

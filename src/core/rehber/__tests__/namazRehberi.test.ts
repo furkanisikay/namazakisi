@@ -30,6 +30,13 @@ describe('3B namaz rehberi', () => {
     expect(oku('assets/rehber/sayfa.html')).toContain(`<!--kaynak:${ozet.digest('hex')}-->`);
   });
 
+  // Dün camide "imama uyarak" seçen, bugün evde tek başına Fâtiha'yı atlamasın.
+  it('imama uyma seçimi saklanmaz', () => {
+    const kaynak = oku('scripts/rehber/kaynak/uygulama.js');
+    expect(kaynak).toContain('imam: !!ayar.camide,');
+    expect(kaynak).not.toMatch(/sakla\('imam'|saklanan\.imam/);
+  });
+
   it('sayfa internete çıkmaz', () => {
     const kaynak = oku('scripts/rehber/kaynak/sayfa.html');
     expect(kaynak).toContain("default-src 'none'");
