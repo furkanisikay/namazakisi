@@ -130,7 +130,7 @@ kare() { adb exec-out screencap -p > "$1" || echo "UYARI: kare alinamadi ($1)"; 
 
 # Yarinin imsagindan $1 dk once (AAGGssddYYYY, Istanbul; uygulamanin hesabiyla ayni yontem).
 yarinin_imsagi() {
-  TZ=Europe/Istanbul node -e 'const a=require("adhan");const t=new Date(Date.now()+864e5);const v=new a.PrayerTimes(new a.Coordinates(41.0082,28.9784),t,a.CalculationMethod.Turkey()).fajr;const d=new Date(v.getTime()-process.argv[1]*6e4);const p=n=>String(n).padStart(2,"0");console.log(p(d.getMonth()+1)+p(d.getDate())+p(d.getHours())+p(d.getMinutes())+d.getFullYear())' "$1"
+  TZ=Europe/Istanbul node -e 'const a=require("adhan");const t=new Date(Date.now()+864e5);const v=new a.PrayerTimes(new a.Coordinates(41.0082,28.9784),t,a.CalculationMethod.Turkey()).fajr;const d=new Date(v.getTime()-process.argv[1]*6e4);const p=n=>String(n).padStart(2,"0");console.log(p(d.getMonth()+1)+p(d.getDate())+p(d.getHours())+p(d.getMinutes())+d.getFullYear())' -- "$1"
 }
 
 # Cihaz saatini kurar (AAGGssddYYYY, Istanbul). google_apis imaji `adb root` verir; adbd yeniden
@@ -376,7 +376,9 @@ hazirlik_bitir() {
       dugum_dokun '/content-desc="(Genişlet|Expand)"/'
       kare "$CIKIS/${PROFIL}-$2/36-sahur-bildirimi.png"
       dugum_dokun '/text="Nasıl kılınır"/i'
-      sleep 25
+      sleep 45
+      dugum_dokun '/text="Sonra"/' # guncelleme onerisi sahneyi ortmesin
+      sleep 3
       kare "$CIKIS/${PROFIL}-$2/36-teheccud-rehberi.png"
       adb shell input keyevent KEYCODE_HOME || true
       adb shell service call notification 1 >/dev/null 2>&1 || true
@@ -386,13 +388,18 @@ hazirlik_bitir() {
       ;;
     sehir-ani)
       adb shell service call notification 1 >/dev/null 2>&1 || true
-      for _ in 1 2 3 4 5 6; do adb emu geo fix 41.2679 39.9043 || true; sleep 10; done
-      # Bolge olayi gelmezse 15 dk gorevi zorlanir.
-      for is in $(adb shell cmd jobscheduler get-job-ids "$PAKET" 2>/dev/null | tr -dc '0-9 \n') $(adb shell dumpsys jobscheduler 2>/dev/null | grep -oE "JOB #u0a[0-9]+/[0-9]+: [a-z0-9]+ $PAKET" | sed 's#.*/\([0-9]*\):.*#\1#' | sort -u); do
-        adb shell cmd jobscheduler run -f "$PAKET" "$is" >/dev/null 2>&1 || true
-      done
+      for _ in 1 2 3; do adb emu geo fix 41.2679 39.9043 || true; sleep 5; done
+      # Emulator bolge cikisini uretmez: bolge kaydi silinip (yeniden baslatilan telefondaki gibi) 15 dk'lik
+      # arka plan gorevi elle baslatilir; gorev bolgeyi onarirken taze konumu gorur. Kapali alici `adb root` ister.
+      adb root >/dev/null 2>&1 || true
+      adb wait-for-device
+      adb reverse tcp:8081 tcp:8081 || true
+      adb shell am force-stop "$PAKET"
+      adb shell run-as "$PAKET" sed -i s/KONUM_GEOFENCE_GOREVI/SILINEN_BOLGE/g shared_prefs/TaskManagerModule.xml || true
+      adb shell "am broadcast --include-stopped-packages -n $PAKET/expo.modules.taskmanager.TaskBroadcastReceiver -a expo.modules.taskManager.TaskBroadcastReceiver -d 'app://gorev?appId=$PAKET&taskName=BILDIRIM_YENILEME_GOREVI'" || true
+      for _ in 1 2 3 4 5 6 7 8; do adb emu geo fix 41.2679 39.9043 >/dev/null || true; sleep 5; done
       bildirim_karesi "$CIKIS/${PROFIL}-$2/37-sehir-bildirimi.png"
-      adb logcat -d 2>/dev/null | grep -iE "KonumTakip|KonumBildirim|Geofenc" | tail -20 || true
+      adb logcat -d 2>/dev/null | grep -iE "KonumTakip|KonumBildirim|ArkaplanGorev|TaskService" | tail -40 || true
       adb emu geo fix 28.9784 41.0082 || true
       ;;
     gece-sorusu)
