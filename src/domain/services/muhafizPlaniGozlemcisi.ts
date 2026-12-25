@@ -23,18 +23,23 @@ export interface MuhafizPlaniDurumu {
 
 export type MuhafizPlaniDinleyicisi = (durum: MuhafizPlaniDurumu) => void;
 
-let dinleyici: MuhafizPlaniDinleyicisi | null = null;
+/** Adlı yuvalar: aynı adla yeniden kayıt öncekinin yerine geçer. */
+const dinleyiciler = new Map<string, MuhafizPlaniDinleyicisi>();
 
-export const muhafizPlaniDinleyicisiniAyarla = (fn: MuhafizPlaniDinleyicisi | null): void => {
-    dinleyici = fn;
+export const muhafizPlaniDinleyicisiniAyarla = (fn: MuhafizPlaniDinleyicisi | null, ad = 'wear'): void => {
+    if (fn) dinleyiciler.set(ad, fn);
+    else dinleyiciler.delete(ad);
 };
 
 /** @returns dinleyici hata verdiyse hata, yoksa null (çağıran loglar). */
 export const muhafizPlaniDegistiBildir = (durum: MuhafizPlaniDurumu): unknown => {
-    try {
-        dinleyici?.(durum);
-        return null;
-    } catch (e) {
-        return e;
-    }
+    let hata: unknown = null;
+    dinleyiciler.forEach((fn) => {
+        try {
+            fn(durum);
+        } catch (e) {
+            hata = e;
+        }
+    });
+    return hata;
 };

@@ -24,7 +24,7 @@ import {
   FarkOzeti,
   YazimPlani,
 } from '../../core/types';
-import { DEPOLAMA_ANAHTARLARI } from '../../core/constants/UygulamaSabitleri';
+import { DEPOLAMA_ANAHTARLARI, NAMAZ_ISIMLERI, gecAnahtari } from '../../core/constants/UygulamaSabitleri';
 import {
   bilinmeyenleriBirlestir,
   hareketAyi,
@@ -153,6 +153,11 @@ export const birlestirNamazGunleri = (
     const birlesik: GunNamazHaritasi = { ...mevcutGun };
     for (const namaz of Object.keys(gelenGun)) {
       birlesik[namaz] = Boolean(mevcutGun[namaz]) || Boolean(gelenGun[namaz]);
+    }
+    // Geç işaretinde birlik ters çalışır: bir cihaz zamanında işaretlediyse vakit geç değildir.
+    for (const namaz of NAMAZ_ISIMLERI) {
+      const gec = gecAnahtari(namaz);
+      if (birlesik[gec] && [mevcutGun, gelenGun].some((g) => g[namaz] && !g[gec])) birlesik[gec] = false;
     }
     sonuc[tarih] = birlesik;
   }

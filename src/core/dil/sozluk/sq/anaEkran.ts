@@ -47,6 +47,12 @@ export const anaEkran: Sozluk['anaEkran'] = {
     tamGunEki: cogul({ one: 'të pesë vaktet · +{n} pikë', other: 'të pesë vaktet · +{n} pikë' }),
     nafileErisim: '{ad}, nafile, {durum}. Prekni për detaje.',
   },
+  dunEksik: {
+    soru: 'Nëse e keni falur, shënojeni. Afati: hyrja e drekës, {saat}.',
+    kilmadim: 'Nuk e fala',
+    gunTamam: '{gun}: të pesë vaktet',
+    gec: '{vakit}: u shënua. Afati kishte kaluar, prandaj nuk llogaritet te seria.',
+  },
   durumAlani: {
     gizle: 'Fshihni sinjalizimet e tjera',
     dahaFazlaErisim: cogul({ one: 'Edhe {n} sinjalizim: {liste}', other: 'Edhe {n} sinjalizime: {liste}' }),

@@ -57,6 +57,8 @@ export const bildirim: Sozluk['bildirim'] = {
   },
   gunSonu: {
     baslik: 'Dagen är inte fullständig · svit',
-    govde: 'Om du markerar bönerna du har bett innan dagen tar slut fortsätter din svit.',
+    tekBaslik: '{gun} · ej markerat: {vakit}',
+    govde: 'Har du bett den, markera den. Du har på dig tills Dhuhr börjar.',
   },
+  geceSorusu: { baslik: 'Har du bett Isha?' },
 };

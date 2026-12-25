@@ -51,6 +51,12 @@ export const anaEkran: Sozluk['anaEkran'] = {
     }),
     nafileErisim: '{ad}, voluntario, {durum}. Toque para ver los detalles.',
   },
+  dunEksik: {
+    soru: 'Si ya lo rezó, márquelo. Plazo: hasta que entre Dhuhr, {saat}.',
+    kilmadim: 'No lo recé',
+    gunTamam: '{gun}: los cinco rezos',
+    gec: '{vakit}: marcado. El plazo había terminado y no cuenta para la racha.',
+  },
   durumAlani: {
     gizle: 'Ocultar los demás avisos',
     dahaFazlaErisim: cogul({

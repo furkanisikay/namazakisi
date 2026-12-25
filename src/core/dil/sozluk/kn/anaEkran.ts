@@ -47,6 +47,12 @@ export const anaEkran: Sozluk['anaEkran'] = {
     tamGunEki: cogul({ one: 'ಐದೂ ನಮಾಝ್ ಪೂರ್ಣ · +{n} ಅಂಕ', other: 'ಐದೂ ನಮಾಝ್ ಪೂರ್ಣ · +{n} ಅಂಕಗಳು' }),
     nafileErisim: '{ad}, ಐಚ್ಛಿಕ, {durum}. ವಿವರಗಳಿಗೆ ಟ್ಯಾಪ್ ಮಾಡಿ.',
   },
+  dunEksik: {
+    soru: 'ನಿರ್ವಹಿಸಿದ್ದರೆ ಗುರುತಿಸಿರಿ. ಕೊನೆಯ ಸಮಯ: ಝುಹರ್ ಪ್ರಾರಂಭ, {saat}.',
+    kilmadim: 'ನಿರ್ವಹಿಸಿಲ್ಲ',
+    gunTamam: '{gun}: ಐದೂ ನಮಾಝ್ ಪೂರ್ಣ',
+    gec: '{vakit} ಗುರುತಿಸಲಾಗಿದೆ. ಸಮಯ ಮೀರಿದ್ದರಿಂದ ಸರಣಿಗೆ ಎಣಿಸಿಲ್ಲ.',
+  },
   durumAlani: {
     gizle: 'ಇತರ ಎಚ್ಚರಿಕೆಗಳನ್ನು ಮರೆಮಾಡಿ',
     dahaFazlaErisim: cogul({ one: 'ಇನ್ನೂ {n} ಎಚ್ಚರಿಕೆ: {liste}', other: 'ಇನ್ನೂ {n} ಎಚ್ಚರಿಕೆಗಳು: {liste}' }),

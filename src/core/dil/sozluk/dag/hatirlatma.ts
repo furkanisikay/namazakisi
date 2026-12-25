@@ -381,6 +381,7 @@ export const hatirlatma: Sozluk['hatirlatma'] = {
     dakika: 'Minti',
     yatsiOnce: 'Di ku tooi daŋ Isha’i{saat}.',
     imsakSonra: 'Di ku tooi kpalim Subaahi nyaaŋa{saat}.',
+    geceSorusuOzet: 'Isha’i teebu bahigu nyaaŋa, di bɔhiri yim ko, vuri kani',
   },
   vakitSayaci: {
     yokMetin: 'Jiŋli saha kalibu kani tilifoŋ ŋɔ zuɣu',

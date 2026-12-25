@@ -47,6 +47,12 @@ export const anaEkran: Sozluk['anaEkran'] = {
     tamGunEki: cogul({ one: 'και οι πέντε προσευχές · +{n} πόντος', other: 'και οι πέντε προσευχές · +{n} πόντοι' }),
     nafileErisim: '{ad}, προαιρετική, {durum}. Πατήστε για λεπτομέρειες.',
   },
+  dunEksik: {
+    soru: 'Αν την τελέσατε, σημειώστε την. Προθεσμία: η είσοδος του Δουχρ, {saat}.',
+    kilmadim: 'Δεν την τέλεσα',
+    gunTamam: '{gun}: και οι πέντε προσευχές',
+    gec: '{vakit}: σημειώθηκε. Η προθεσμία είχε λήξει και δεν μετρά στο σερί.',
+  },
   durumAlani: {
     gizle: 'Απόκρυψη άλλων ειδοποιήσεων',
     dahaFazlaErisim: cogul({ one: 'Ακόμη {n} ειδοποίηση: {liste}', other: 'Ακόμη {n} ειδοποιήσεις: {liste}' }),

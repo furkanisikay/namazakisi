@@ -77,8 +77,8 @@ export const namazDurumunuDegistir = createAsyncThunk(
     { tarih, namazAdi, tamamlandi, cemaatle }:
       { tarih: string; namazAdi: NamazAdi; tamamlandi: boolean; cemaatle?: boolean }
   ) => {
-    await LocalNamazServisi.localNamazDurumunuGuncelle(tarih, namazAdi, tamamlandi, cemaatle);
-    return { tarih, namazAdi, tamamlandi, cemaatle };
+    const yanit = await LocalNamazServisi.localNamazDurumunuGuncelle(tarih, namazAdi, tamamlandi, cemaatle);
+    return { tarih, namazAdi, tamamlandi, cemaatle, gec: yanit?.veri?.gec === true };
   }
 );
 
@@ -281,8 +281,10 @@ const namazSlice = createSlice({
             n => n.namazAdi === action.payload.namazAdi
           );
           if (namaz) {
-            const { tamamlandi, cemaatle } = action.payload;
+            const { tamamlandi, cemaatle, gec } = action.payload;
             namaz.tamamlandi = tamamlandi;
+            if (gec) namaz.gec = true;
+            else delete namaz.gec;
             // Servisle aynı kural: verilmezse korunur, kılınmadı olunca düşer.
             if (!tamamlandi || cemaatle === false) delete namaz.cemaatle;
             else if (cemaatle) namaz.cemaatle = true;

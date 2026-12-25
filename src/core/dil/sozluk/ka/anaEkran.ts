@@ -47,6 +47,12 @@ export const anaEkran: Sozluk['anaEkran'] = {
     tamGunEki: cogul({ one: 'ხუთივე ლოცვა · +{n} ქულა', other: 'ხუთივე ლოცვა · +{n} ქულა' }),
     nafileErisim: '{ad}, ნებაყოფლობითი, {durum}. შეეხეთ დეტალებისთვის.',
   },
+  dunEksik: {
+    soru: 'თუ შეასრულეთ, მონიშნეთ. ბოლო ვადა: ზუჰრის დადგომა, {saat}.',
+    kilmadim: 'არ შემისრულებია',
+    gunTamam: '{gun}: ხუთივე ლოცვა',
+    gec: '{vakit} მონიშნულია. ვადა გასული იყო, ამიტომ სერიაში არ ჩაითვალა.',
+  },
   durumAlani: {
     gizle: 'სხვა გაფრთხილებების დამალვა',
     dahaFazlaErisim: cogul({ one: 'კიდევ {n} გაფრთხილება: {liste}', other: 'კიდევ {n} გაფრთხილება: {liste}' }),

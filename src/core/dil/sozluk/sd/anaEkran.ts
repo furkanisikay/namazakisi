@@ -47,6 +47,12 @@ export const anaEkran: Sozluk['anaEkran'] = {
     tamGunEki: cogul({ one: 'پنجئي نمازون · +{n} پوائنٽ', other: 'پنجئي نمازون · +{n} پوائنٽ' }),
     nafileErisim: '{ad}، نفل، {durum}. تفصيل لاءِ ٽيپ ڪريو.',
   },
+  dunEksik: {
+    soru: 'جيڪڏهن پڙهي ورتي آهي ته نشان لڳايو. آخري وقت: ظهر جي شروعات، {saat}.',
+    kilmadim: 'نه پڙهي',
+    gunTamam: '{gun}: پنجئي نمازون',
+    gec: '{vakit} تي نشان لڳو. وقت گذري چڪو هو، تنهنڪري تسلسل ۾ نه ڳڻيو ويو.',
+  },
   durumAlani: {
     gizle: 'ٻيا اطلاع لڪايو',
     dahaFazlaErisim: cogul({ one: '{n} ٻيو اطلاع: {liste}', other: '{n} ٻيا اطلاع: {liste}' }),

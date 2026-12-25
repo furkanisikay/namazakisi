@@ -51,10 +51,16 @@ export const NAMAZ_ISIMLERI = [
  */
 export const cemaatAnahtari = (namazAdi: string): string => `${namazAdi}#cemaat`;
 
+/**
+ * GEÇ işaret: gün kapandıktan (ertesi gün öğle) sonra konan işaret. Kayıt ve kaza borcu yine düzelir,
+ * seri motoru onu saymaz. `false` = "zamanında işaretlenmişti": geri alınıp yeniden işaretlenirse geç olmaz.
+ */
+export const gecAnahtari = (namazAdi: string): string => `${namazAdi}#gec`;
+
 // Uygulama meta verileri
 export const UYGULAMA = {
   ADI: 'Namaz Akışı', // dil-haric: marka adı (her dilde aynı)
-  VERSIYON: '0.81.2',
+  VERSIYON: '0.82.0',
   /** Etkin dilde (getter). */
   get ACIKLAMA(): string {
     return metin().genel.hakkinda.uygulamaAciklamasi;
@@ -194,6 +200,8 @@ export const DEPOLAMA_ANAHTARLARI = {
   ORUC_AYARLARI: 'oruc_ayarlari',
   // Ramazan hazırlık kartının görüldüğü Ramazan (başlangıç tarihi). Cihaza özgü, yedeklenmez.
   RAMAZAN_KARTI_GORULDU: '@namaz_akisi/ramazan_karti_goruldu',
+  // Sabah kartında "Kılmadım" denen vakitler (`<gün>|<vakit>,…`, yalnız son gün). Cihaza özgü, yedeklenmez.
+  DUN_KILMADIM: '@namaz_akisi/dun_kilmadim',
   // Yatış saatine göre yatsı hatırlatması + gün sonu muhasebesi (issue #290).
   // Yedekleme beyaz listesinde (YedeklemeServisi + YedekBirlestirmeServisi).
   YATIS_HATIRLATMA_AYARLARI: 'yatis_hatirlatma_ayarlari',
@@ -542,6 +550,8 @@ export const BILDIRIM_SABITLERI = {
     SERI_SAYAC: 'seri_sayac',
     // Otomatik konum degisikligi bilgisi: SESSIZ (LOW). Genel kanal MAX + sesli, bilgi mesaji icin fazla.
     KONUM: 'konum',
+    // Gece yatsı sorusu: SESSIZ (LOW, titreşimsiz).
+    SESSIZ_SORU: 'sessiz_soru',
     // Teheccüd uyandırması: alarm ses kullanımı (sessiz modu deler). Servis kanalı
     // YOKSA oluşturur; mevcut kanala ses yazmaya kalkışmaz (AGENTS.md).
     NAFILE_UYANDIRMA: 'nafile_uyandirma',

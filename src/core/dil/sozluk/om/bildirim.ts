@@ -57,6 +57,8 @@ export const bildirim: Sozluk['bildirim'] = {
   },
   gunSonu: {
     baslik: "Har'a hin guutamne · walitti fufiinsa",
-    govde: 'Salaata salaattan osoo guyyaan hin xumuramin yoo mallatteessitan, walitti fufiinsi keessan itti fufa.',
+    tekBaslik: '{gun} · {vakit} hin mallattoofne',
+    govde: 'Yoo salaattan, mallatteessaa. Yeroon dhumaa: seensa Zuhrii.',
   },
+  geceSorusu: { baslik: "Ishaa'ii salaattanii?" },
 };

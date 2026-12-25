@@ -47,6 +47,12 @@ export const anaEkran: Sozluk['anaEkran'] = {
     tamGunEki: cogul({ one: 'iswala zose uko ari eshanu · +{n} amanota', other: 'iswala zose uko ari eshanu · +{n} amanota' }),
     nafileErisim: '{ad}, inyongera, {durum}. Mukande murebe ibisobanuro.',
   },
+  dunEksik: {
+    soru: 'Niba mwarayisali, muyemeze. Igihe ntarengwa: Adhuhuri itangiye, {saat}.',
+    kilmadim: 'Sinasali',
+    gunTamam: '{gun}: iswala zose uko ari eshanu',
+    gec: '{vakit} yemejwe. Igihe cyari cyararenze, ntiyabazwe mu ruhererekane.',
+  },
   durumAlani: {
     gizle: 'Guhisha indi miburo',
     dahaFazlaErisim: cogul({ one: 'Indi miburo {n}: {liste}', other: 'Indi miburo {n}: {liste}' }),

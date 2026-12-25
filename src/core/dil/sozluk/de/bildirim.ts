@@ -58,6 +58,8 @@ export const bildirim: Sozluk['bildirim'] = {
   },
   gunSonu: {
     baslik: 'Tag nicht vollständig · Serie',
-    govde: 'Wenn Sie Ihre verrichteten Gebete vor Tagesende markieren, bleibt Ihre Serie erhalten.',
+    tekBaslik: '{gun} · {vakit} nicht markiert',
+    govde: 'Wenn Sie es gebetet haben, markieren Sie es. Frist: Beginn von Dhuhr.',
   },
+  geceSorusu: { baslik: 'Haben Sie Isha gebetet?' },
 };

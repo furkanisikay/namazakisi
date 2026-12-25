@@ -47,6 +47,12 @@ export const anaEkran: Sozluk['anaEkran'] = {
     tamGunEki: cogul({ one: 'lahat ng limang dasal · +{n} puntos', other: 'lahat ng limang dasal · +{n} puntos' }),
     nafileErisim: '{ad}, kusang-loob, {durum}. I-tap para sa mga detalye.',
   },
+  dunEksik: {
+    soru: 'Kung nakapagdasal na kayo, markahan ito. Hanggang sa pagpasok ng Dhuhr, {saat}.',
+    kilmadim: 'Hindi ako nakapagdasal',
+    gunTamam: '{gun}: lahat ng limang dasal',
+    gec: 'Namarkahan ang {vakit}. Lampas na sa takdang oras kaya hindi ito binilang sa sunod-sunod.',
+  },
   durumAlani: {
     gizle: 'Itago ang ibang alerto',
     dahaFazlaErisim: cogul({ one: '{n} pang alerto: {liste}', other: '{n} pang alerto: {liste}' }),

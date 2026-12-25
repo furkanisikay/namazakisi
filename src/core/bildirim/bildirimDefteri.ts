@@ -33,6 +33,7 @@
  */
 import { Coordinates } from 'adhan';
 import { aktifPrayerTimes } from '../vakit/aktifHesap';
+import { geceSorusuPlaniOlustur } from '../seri/geceSorusuPlani';
 import type { VakitAdi } from '../types';
 import type { MuhafizMatrisi } from '../muhafiz/matrisTipleri';
 import type { GeceSessizligi } from '../muhafiz/geceSessizligi';
@@ -164,7 +165,7 @@ export interface DefterGirdisi {
     /** "Camide kılacağım" (issue #292). Cuma öğlesi çakışması `cuma.aktif`'ten okunur. */
     camiyeGit?: CamiyeGitPlanAyarlari | null;
     nafile?: NafileAyarlari | null;
-    gunSonu?: (GunSonuPlanAyarlari & { gunSonuBildirimAktif: boolean }) | null;
+    gunSonu?: (GunSonuPlanAyarlari & { gunSonuBildirimAktif: boolean; geceSorusuAktif?: boolean }) | null;
     /**
      * Gün sonu için seri günü → kılınmış vakitler: YALNIZ namaz kaydı (seri motoruyla
      * aynı kaynak; servisin `gunSonuKilinanlariOku`'su ile AYNI). Tam güne tetik sayılmaz.
@@ -380,6 +381,21 @@ export function bildirimDefteriOlustur(g: DefterGirdisi): DefterKaydi[] {
                 gunTamMi: gunTamYuklemi(g.gunSonuKilinan ?? {}, ayar.tamGunEsigi),
             });
             for (const t of plan) ekle('gunSonu', t.an.getTime());
+        });
+    }
+
+    // ── Gece yatsı sorusu ── (servisle AYNI üretici; gün sonu tetiği kapalıyken de kurulur)
+    if (koordinat && g.gunSonu?.geceSorusuAktif) {
+        guvenli(() => {
+            const plan = geceSorusuPlaniOlustur({
+                koordinat,
+                simdi: g.simdi,
+                muhafiz: g.muhafiz,
+                geceSessizligi: g.muhafiz?.geceSessizligi,
+                yatsiKilindiMi: (gun) => (g.gunSonuKilinan?.[gun] ?? []).includes('yatsi'),
+                gunAtlanirMi: ozelGundeMi,
+            });
+            for (const s of plan) ekle('gunSonu', s.an.getTime());
         });
     }
 

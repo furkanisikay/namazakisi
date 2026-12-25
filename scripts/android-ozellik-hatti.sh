@@ -126,6 +126,16 @@ saat_kur() {
   adb shell date "$1" >/dev/null 2>&1 || echo "UYARI: cihaz saati kurulamadi ($1)"
   echo "cihaz saati: $(adb shell date '+%F %H:%M' | tr -d '\r')"
 }
+saati_geri_al() { saat_kur "$(TZ=Europe/Istanbul date +%m%d%H%M%Y)"; }
+
+# Dusen bildirimi panelde ceker (heads-up kapali tutuldugu icin panel acilir).
+bildirim_karesi() {
+  sleep 25
+  adb shell cmd statusbar expand-notifications || true
+  sleep 4
+  adb exec-out screencap -p > "$1" || echo "UYARI: bildirim karesi alinamadi"
+  adb shell cmd statusbar collapse || true
+}
 
 # Akis oncesi cihaz hazirligi (`# hazirlik:` satiri). Sensor degerleri
 # scripts/kible-emulator-pozu.js'ten — cekirdek fonksiyonlarimizla tutarli poz.
@@ -221,6 +231,10 @@ hazirlik_uygula() {
       adb shell cmd alarm set-timezone Asia/Baku >/dev/null 2>&1 \
         || adb shell service call alarm 3 s16 Asia/Baku >/dev/null 2>&1 || true
       ;;
+    sabah|gece-sorusu)
+      # Sabah sorusu ogle girince kapanir: saat bugunun 09:30'una alinir. hazirlik_bitir geri alir.
+      saat_kur "$(TZ=Europe/Istanbul date +%m%d0930%Y)"
+      ;;
     gunun-ayeti-cihaz)
       # Kilit ekrani karesi icin tus kilidi (kaydirma) acik olmali; emulator imajinda kapali olabilir.
       adb shell locksettings set-disabled false >/dev/null 2>&1 || true
@@ -300,11 +314,25 @@ hazirlik_bitir() {
       for a in window_animation_scale transition_animation_scale animator_duration_scale; do
         adb shell settings put global "$a" 0
       done
-      saat_kur "$(TZ=Europe/Istanbul date +%m%d%H%M%Y)"
+      saati_geri_al
       ;;
     dunya-baku)
       adb shell cmd alarm set-timezone Europe/Istanbul >/dev/null 2>&1 \
         || adb shell service call alarm 3 s16 Europe/Istanbul >/dev/null 2>&1 || true
+      ;;
+    sabah) saati_geri_al ;;
+    gece-sorusu)
+      # Akis uygulamayi 09:30'da acip plani kurdu; saat ileri alininca GERCEK bildirimler duser.
+      # Gunun uyarilari once 23:05'te dusurulup temizlenir, geriye gece sorusu kalir.
+      adb shell input keyevent KEYCODE_HOME || true
+      saat_kur "$(TZ=Europe/Istanbul date +%m%d2305%Y)"
+      sleep 20
+      adb shell service call notification 1 >/dev/null 2>&1 || true
+      saat_kur "$(TZ=Europe/Istanbul date +%m%d2350%Y)"
+      bildirim_karesi "$CIKIS/${PROFIL}-$2/32-bildirim-gece.png"
+      saat_kur "$(TZ=Europe/Istanbul date -d tomorrow +%m%d0622%Y)"
+      bildirim_karesi "$CIKIS/${PROFIL}-$2/32-bildirim-gun-sonu.png"
+      saati_geri_al
       ;;
     latin-klavye)
       adb shell ime enable "$ESKI_KLAVYE" >/dev/null 2>&1 || true

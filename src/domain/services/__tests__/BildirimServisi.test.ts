@@ -1085,6 +1085,20 @@ describe('BildirimServisi — eski Ertele ve muhasebe eylemleri', () => {
     expect(LocalNamazServisi.localNamazDurumunuGuncelle).toHaveBeenCalledWith('2026-10-13', NamazAdi.Yatsi, true);
   });
 
+  it('gün sonu ve gece sorusundaki "Kıldım" vakti KENDİ gününe işaretler ve o günün sorularını kapatır', async () => {
+    const sorular = ['gun_sonu_hatirlatici_2026-10-13', 'gun_sonu_hatirlatici_gece_2026-10-13', 'gun_sonu_hatirlatici_2026-10-14'];
+    (Notifications.getPresentedNotificationsAsync as jest.Mock).mockResolvedValue(
+      sorular.map((identifier) => ({ request: { identifier, content: { data: {} } } }))
+    );
+    await servis.arkaplanYanitiniIsle(
+      yuk(sorular[0], BILDIRIM_SABITLERI.AKSIYONLAR.KILDIM, { tip: 'gunSonu', vakit: 'yatsi', tarih: '2026-10-13' })
+    );
+    expect(LocalNamazServisi.localNamazDurumunuGuncelle).toHaveBeenCalledWith('2026-10-13', NamazAdi.Yatsi, true);
+    const kapanan = (Notifications.dismissNotificationAsync as jest.Mock).mock.calls.map((c) => c[0]);
+    expect(kapanan).toEqual(expect.arrayContaining(sorular.slice(0, 2)));
+    expect(kapanan).not.toContain(sorular[2]);
+  });
+
   it('muhasebedeki "Kazaya ekle" eksik vakti kaza defterine ekler ve UI\'ı bilgilendirir', async () => {
     const cb = jest.fn();
     servis.setOnKazaEklendiCallback(cb);

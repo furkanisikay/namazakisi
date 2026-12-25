@@ -376,6 +376,7 @@ export const hatirlatma: Sozluk['hatirlatma'] = {
     dakika: 'مىنۇت',
     yatsiOnce: 'خۇپتەن{saat} ۋاقتىدىن بۇرۇن تاللىغىلى بولمايدۇ.',
     imsakSonra: 'بامدات{saat} ۋاقتىدىن كېيىن تاللىغىلى بولمايدۇ.',
+    geceSorusuOzet: 'ئاخىرقى خۇپتەن ئەسكەرتىشىدىن كېيىن بىر قېتىم، ئاۋازسىز سورايدۇ',
   },
   vakitSayaci: {
     yokMetin: 'ۋاقىت ساناقچىسى بۇ تېلېفوندا يوق',

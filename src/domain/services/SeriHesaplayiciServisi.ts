@@ -9,6 +9,8 @@
  * - Seri bozuldugunda toparlanma modu baslar
  * - Toparlanmada `toparlanmaGunSayisi` (varsayilan 2) gun tam kilinirsa onceki seri kurtarilir
  * - Toparlanmada bir gun bile kacirilirsa sifirlanir
+ * - Bir gun ERTESI GUN OGLE GIRINCE kapanir (`core/seri/gunKapanisi`): o ana kadar eksik dun seriyi
+ *   kirmaz, seri eski sayisinda bekler (`bekleyenGun`). Kapandiktan sonra konan isaret (`gec`) sayilmaz
  * - Gun kacar kacmaz seri `kirikKontrolGunu` ile kirik isaretlenir; ekranlar sayiyi `seriOzetiniOlustur`dan okur (0)
  */
 
@@ -213,7 +215,7 @@ export const gunFarkiniHesapla = (tarih1: string, tarih2: string): number => {
  *
  * Esik kurali `src/core/seri/gunTamMi.ts`'de SAF olarak tutulur (seri motoru
  * ve gok takimyildizi haritasi ayni kurali kullanir, kopyalanmaz); burada
- * yalnizca gunluk kayittan kilinan sayi cikarilip oraya delege edilir.
+ * yalnizca gunluk kayittan kilinan sayi cikarilip oraya delege edilir. GEC isaretler sayilmaz.
  *
  * @param gunlukNamazlar - O gune ait namaz verileri
  * @param tamGunEsigi - Tam gun icin gereken minimum namaz sayisi
@@ -228,7 +230,7 @@ export const gunTamMi = (
   }
 
   const kilinanNamazSayisi = gunlukNamazlar.namazlar.filter(
-    (n) => n.tamamlandi
+    (n) => n.tamamlandi && !n.gec
   ).length;
 
   return gunTamMiSaf(kilinanNamazSayisi, tamGunEsigi);
@@ -438,6 +440,7 @@ export const seriHesapla = (
     dondurulduMu: durum.dondurulduMu,
     dondurulmaTarihi: durum.dondurulmaTarihi,
     kirikKontrolGunu: seriKirikMi(durum, bugun) ? bugun : null,
+    tamGunEsigi: ayarlar.tamGunEsigi,
   };
 
   // Bugun zaten islenmisse:
@@ -451,8 +454,9 @@ export const seriHesapla = (
     // (ornegin toparlanmanin 1. gununden kalan) uygulanirsa toparlanma ilerlemesi
     // sifirlanir ve tekrar isaretleyince yepyeni bir toparlanma baslar (1/N).
     if (durum.bugunOncesi && durum.bugunOncesi.tarih === bugun) {
+      const { tamGunEsigi: _esik, ...onceki } = durum.bugunOncesi;
       sonuc.seriDurumu = {
-        ...durum.bugunOncesi,
+        ...onceki,
         bugunOncesi: null,
         bugunKazanilanPuan: null,
         sonGuncelleme: new Date().toISOString(),
@@ -608,7 +612,8 @@ export const seriHesapla = (
 
 /**
  * Motorun henuz islemedigi BITMIS gunler (son islenen gunden dune kadar). Uygulama acilmadan
- * (bildirim, widget, saat, esitleme) isaretlenen gun yalniz kayitta durur.
+ * (bildirim, widget, saat, esitleme) isaretlenen gun yalniz kayitta durur. Tamamlanmis dun de listededir:
+ * isareti geri alindiysa motor onu geri sarar.
  */
 export const islenmemisGunleriBul = (
   durum: SeriDurumu | null,
@@ -627,15 +632,17 @@ export const islenmemisGunleriBul = (
     }
     gun = dondurulmaTarihi;
   }
-  if (!gun) return [];
+  const dun = oncekiGunuAl(bugun);
+  if (!gun) return [dun];
 
-  const gunler: string[] = [];
+  const gunler: string[] = gun === dun && durum.bugunOncesi?.tarih === dun ? [dun] : [];
   for (gun = gunEkle(gun, 1); gun < bugun; gun = gunEkle(gun, 1)) gunler.push(gun);
   return gunler;
 };
 
 /**
  * Islenmemis gunleri (`islenmemisGunleriBul`) sirayla, ardindan bugunu motordan gecirir.
+ * `dunKapandi` false ve seriyi bozan tek eksik dun ise bugun ISLENMEZ, seri bekler (`bekleyenGun`).
  */
 export const seriyiGunceleGetir = (
   mevcutDurum: SeriDurumu | null,
@@ -643,35 +650,59 @@ export const seriyiGunceleGetir = (
   bugunNamazlar: GunlukNamazlar | null,
   bugun: string,
   ayarlar: SeriAyarlari = VARSAYILAN_SERI_AYARLARI,
-  ozelGunAyarlari?: OzelGunAyarlari
+  ozelGunAyarlari?: OzelGunAyarlari,
+  dunKapandi: boolean = true
 ): SeriHesaplamaSonucu => {
   const kontrolGunu = mevcutDurum?.kirikKontrolGunu ?? null;
-  const baslangic = mevcutDurum && kontrolGunu
-    ? { ...mevcutDurum, kirikKontrolGunu: null, dondurulduMu: false, dondurulmaTarihi: null }
-    : mevcutDurum;
-  let durum = baslangic;
+  const eskiBekleyen = mevcutDurum?.bekleyenGun ?? null;
+  let durum = mevcutDurum;
+  if (durum && eskiBekleyen) durum = { ...durum, bekleyenGun: null };
+  if (durum && kontrolGunu) {
+    durum = { ...durum, kirikKontrolGunu: null, dondurulduMu: false, dondurulmaTarihi: null };
+  }
   let seriDegisti = false;
   let toparlanmaBasarili = false;
+  let toparlanmaGeriAlindi = false;
   let kazanilanPuan = 0;
   let yeniHedefTamamlandi: SeriHedefi | null = null;
   for (const gunluk of islenmemisGunler) {
-    // Kirildigi gorulmus gunun sonradan isaretlenmesi seriyi geri getirmez; telafi suresi
-    // taninacaksa tek yeri burasidir.
-    const kapandi = !!kontrolGunu && gunluk.tarih < kontrolGunu;
-    const ara = seriHesapla(durum, kapandi ? null : gunluk, null, ayarlar, ozelGunAyarlari, gunluk.tarih);
+    const esik = durum?.sonTamGun === gunluk.tarih ? durum.bugunOncesi?.tamGunEsigi : undefined;
+    const gunAyarlari = esik ? { ...ayarlar, tamGunEsigi: esik } : ayarlar;
+    const ara = seriHesapla(durum, gunluk, null, gunAyarlari, ozelGunAyarlari, gunluk.tarih);
     durum = ara.seriDurumu;
     seriDegisti = seriDegisti || ara.seriDegisti;
     toparlanmaBasarili = toparlanmaBasarili || ara.toparlanmaBasarili;
+    toparlanmaGeriAlindi = toparlanmaGeriAlindi || ara.toparlanmaGeriAlindi;
     kazanilanPuan += ara.kazanilanPuan;
     yeniHedefTamamlandi = ara.yeniHedefTamamlandi ?? yeniHedefTamamlandi;
   }
 
-  const sonuc = seriHesapla(durum, bugunNamazlar, null, ayarlar, ozelGunAyarlari, bugun);
-  const kirikDegisti = (sonuc.seriDurumu.kirikKontrolGunu ?? null) !== kontrolGunu;
+  const dun = oncekiGunuAl(bugun);
+  const bekliyor =
+    !dunKapandi &&
+    !!durum &&
+    !durum.dondurulduMu &&
+    (durum.mevcutSeri > 0 || !!durum.toparlanmaDurumu) &&
+    durum.sonTamGun === oncekiGunuAl(dun);
+  const sonuc: SeriHesaplamaSonucu = bekliyor && durum
+    ? {
+      seriDurumu: { ...durum, bekleyenGun: dun },
+      seriDegisti: false,
+      yeniHedefTamamlandi: null,
+      toparlanmaBasarili: false,
+      toparlanmaGeriAlindi: false,
+      seriBozuldu: false,
+      kazanilanPuan: 0,
+    }
+    : seriHesapla(durum, bugunNamazlar, null, ayarlar, ozelGunAyarlari, bugun);
+  const gorunumDegisti =
+    (sonuc.seriDurumu.kirikKontrolGunu ?? null) !== kontrolGunu ||
+    (sonuc.seriDurumu.bekleyenGun ?? null) !== eskiBekleyen;
   return {
     ...sonuc,
-    seriDegisti: seriDegisti || sonuc.seriDegisti || kirikDegisti,
+    seriDegisti: seriDegisti || sonuc.seriDegisti || gorunumDegisti,
     toparlanmaBasarili: toparlanmaBasarili || sonuc.toparlanmaBasarili,
+    toparlanmaGeriAlindi: toparlanmaGeriAlindi || sonuc.toparlanmaGeriAlindi,
     kazanilanPuan: kazanilanPuan + sonuc.kazanilanPuan,
     yeniHedefTamamlandi: sonuc.yeniHedefTamamlandi ?? yeniHedefTamamlandi,
   };
@@ -693,6 +724,7 @@ export const seriOzetiniOlustur = (
   toparlanmaDurumu: ToparlanmaDurumu | null;
   toparlanmaModu: boolean;
   toparlanmaIlerleme: { tamamlanan: number; hedef: number } | null;
+  bekleyenGun: string | null;
 } => {
   const durum = seriDurumu || bosSeriDurumuOlustur();
   let { toparlanmaDurumu, mevcutSeri } = durum;
@@ -720,6 +752,7 @@ export const seriOzetiniOlustur = (
         hedef: toparlanmaDurumu.hedefGunSayisi,
       }
       : null,
+    bekleyenGun: durum.bekleyenGun ?? null,
   };
 };
 

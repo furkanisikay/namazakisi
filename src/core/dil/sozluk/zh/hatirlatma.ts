@@ -370,6 +370,7 @@ export const hatirlatma: Sozluk['hatirlatma'] = {
     dakika: '分钟',
     yatsiOnce: '不能早于宵礼{saat}。',
     imsakSonra: '不能晚于晨礼{saat}。',
+    geceSorusuOzet: '在最后一次宵礼提醒之后，静音询问一次',
   },
   vakitSayaci: {
     yokMetin: '这部手机无法使用礼拜倒计时',

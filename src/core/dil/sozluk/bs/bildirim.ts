@@ -61,6 +61,8 @@ export const bildirim: Sozluk['bildirim'] = {
   },
   gunSonu: {
     baslik: 'Dan nije potpun · niz',
-    govde: 'Ako klanjane namaze označite prije kraja dana, Vaš niz se nastavlja.',
+    tekBaslik: '{gun} · nije označeno: {vakit}',
+    govde: 'Ako ste klanjali, označite. Krajnji rok: nastup podne-namaza.',
   },
+  geceSorusu: { baslik: 'Jeste li klanjali jaciju?' },
 };

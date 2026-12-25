@@ -52,6 +52,12 @@ export const anaEkran: Sozluk['anaEkran'] = {
     }),
     nafileErisim: '{ad}, добровільна, {durum}. Торкніться, щоб побачити подробиці.',
   },
+  dunEksik: {
+    soru: 'Якщо ви її здійснили, позначте. Крайній термін: початок Зугру, {saat}.',
+    kilmadim: 'Не здійснено',
+    gunTamam: '{gun}: усі п’ять молитов',
+    gec: '{vakit}: позначено. Термін минув, тому до серії не зараховано.',
+  },
   durumAlani: {
     gizle: 'Сховати інші сповіщення',
     dahaFazlaErisim: cogul({

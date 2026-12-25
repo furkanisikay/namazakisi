@@ -41,8 +41,10 @@ const seri: SeriDurumu = {
   dondurulmaTarihi: null,
   sonGuncelleme: '2026-06-14T05:12:00.000Z',
   kirikKontrolGunu: '2026-06-14',
+  bekleyenGun: '2026-06-13',
   bugunOncesi: {
     tarih: '2026-06-14',
+    tamGunEsigi: 5,
     mevcutSeri: 11,
     enUzunSeri: 45,
     sonTamGun: '2026-06-12',

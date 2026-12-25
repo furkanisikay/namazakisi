@@ -15,7 +15,7 @@
  * react-native / depolama import ETMEZ; ASLA fırlatmaz.
  */
 
-import { NamazAdi, cemaatAnahtari } from '../constants/UygulamaSabitleri';
+import { NamazAdi, cemaatAnahtari, gecAnahtari } from '../constants/UygulamaSabitleri';
 import type { VakitAdi } from '../types';
 import type { GunNamazHaritasi, NamazGunleri, YedekPayload } from '../types/YedeklemeTipleri';
 import type { KullaniciRozeti } from '../types/SeriTipleri';
@@ -49,7 +49,10 @@ const ROZET_KIMLIGI = /^[A-Za-z0-9_.-]{1,64}$/;
 
 /** Namaz kaydı anahtarları (gün haritası). Enum değerleri depolama kimliğidir. */
 const NAMAZ_ADLARI: ReadonlySet<string> = new Set<string>(Object.values(NamazAdi));
-const CEMAAT_ANAHTARLARI: ReadonlySet<string> = new Set<string>(Object.values(NamazAdi).map(cemaatAnahtari));
+/** Vaktin yanındaki düz işaretler: cemaatle ve geç. */
+const EK_ANAHTARLAR: ReadonlySet<string> = new Set<string>(
+  Object.values(NamazAdi).flatMap((ad) => [cemaatAnahtari(ad), gecAnahtari(ad)])
+);
 
 /** Kılınmışlık kaydındaki vakit kodları; `VakitAdi`'na eklenen kod buraya yazılmadan derlenmez. */
 const VAKIT_KODLARI: Readonly<Record<VakitAdi, true>> = {
@@ -121,7 +124,7 @@ const namazGunleriniDaralt = (ham: unknown): NamazGunleri => {
     const temiz: GunNamazHaritasi = {};
     for (const ad of Object.keys(gun)) {
       const deger = gun[ad];
-      if ((NAMAZ_ADLARI.has(ad) || CEMAAT_ANAHTARLARI.has(ad)) && typeof deger === 'boolean') temiz[ad] = deger;
+      if ((NAMAZ_ADLARI.has(ad) || EK_ANAHTARLAR.has(ad)) && typeof deger === 'boolean') temiz[ad] = deger;
     }
     sonuc[tarih] = temiz;
   }
@@ -177,6 +180,7 @@ const seriAlanlariniDaralt = (ham: Nesne): Nesne => {
   if (sahip(ham, 'dondurulduMu')) sonuc.dondurulduMu = ham.dondurulduMu === true;
   if (sahip(ham, 'dondurulmaTarihi')) sonuc.dondurulmaTarihi = zamanYaDaNull(ham.dondurulmaTarihi);
   if (sahip(ham, 'kirikKontrolGunu')) sonuc.kirikKontrolGunu = zamanYaDaNull(ham.kirikKontrolGunu);
+  if (sahip(ham, 'bekleyenGun')) sonuc.bekleyenGun = zamanYaDaNull(ham.bekleyenGun);
   return sonuc;
 };
 
@@ -192,6 +196,7 @@ const seriyiDaralt = (ham: unknown): Nesne | null => {
       const anlik = seriAlanlariniDaralt(onceki);
       const tarih = zamanYaDaNull(onceki.tarih);
       if (tarih !== null) anlik.tarih = tarih;
+      if (sayiMi(onceki.tamGunEsigi)) anlik.tamGunEsigi = tamsayi(onceki.tamGunEsigi, 5);
       sonuc.bugunOncesi = anlik;
     } else {
       sonuc.bugunOncesi = null;

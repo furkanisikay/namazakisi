@@ -47,6 +47,12 @@ export const anaEkran: Sozluk['anaEkran'] = {
     tamGunEki: cogul({ one: 'биш вакыт тулы · +{n} балл', other: 'биш вакыт тулы · +{n} балл' }),
     nafileErisim: '{ad}, нәфел, {durum}. Тулырак белү өчен басыгыз.',
   },
+  dunEksik: {
+    soru: 'Укыган булсагыз, билгеләгез. Соңгы вакыт: өйлә керү, {saat}.',
+    kilmadim: 'Укымадым',
+    gunTamam: '{gun}: биш вакыт тулы',
+    gec: '{vakit} билгеләнде. Вакыты узганга күрә сериягә саналмады.',
+  },
   durumAlani: {
     gizle: 'Башка искәрмәләрне яшерү',
     dahaFazlaErisim: cogul({ one: 'Тагын {n} искәрмә: {liste}', other: 'Тагын {n} искәрмә: {liste}' }),

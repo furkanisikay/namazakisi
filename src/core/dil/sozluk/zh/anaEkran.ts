@@ -47,6 +47,12 @@ export const anaEkran: Sozluk['anaEkran'] = {
     tamGunEki: cogul({ other: '五番礼拜全部完成 · +{n}积分' }),
     nafileErisim: '{ad}，副功拜，{durum}。点按查看详情。',
   },
+  dunEksik: {
+    soru: '如已礼拜，进行标记。截止时间：晌礼入时，{saat}。',
+    kilmadim: '未礼拜',
+    gunTamam: '{gun}: 五番礼拜全部完成',
+    gec: '已标记{vakit}。因已超过截止时间，不计入连续记录。',
+  },
   durumAlani: {
     gizle: '隐藏其他提示',
     dahaFazlaErisim: cogul({ other: '还有{n}条提示: {liste}' }),

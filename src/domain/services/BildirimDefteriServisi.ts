@@ -99,7 +99,7 @@ export async function defterDisGirdisiniOku(): Promise<DefterDisGirdisi> {
         camiyeGit,
         gunSonu: seri,
         // Servisle AYNI okuyucu (yalnız namaz kaydı) — tam güne tetik sayılmaz.
-        gunSonuKilinan: seri?.gunSonuBildirimAktif
+        gunSonuKilinan: seri?.gunSonuBildirimAktif || seri?.geceSorusuAktif
             ? (await guvenli('gun sonu kilinan', () => gunSonuKilinanlariOku(gunSonuPlanGunSayisi()))) ?? undefined
             : undefined,
         yatis,

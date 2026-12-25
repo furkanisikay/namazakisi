@@ -47,6 +47,12 @@ export const anaEkran: Sozluk['anaEkran'] = {
     tamGunEki: cogul({ one: 'पाचही नमाज · +{n} गुण', other: 'पाचही नमाज · +{n} गुण' }),
     nafileErisim: '{ad}, नफल, {durum}. तपशीलासाठी टॅप करा.',
   },
+  dunEksik: {
+    soru: 'नमाज अदा केली असल्यास नोंद करा. शेवटची वेळ: जोहर सुरू होईपर्यंत, {saat}.',
+    kilmadim: 'अदा केली नाही',
+    gunTamam: '{gun}: पाचही नमाज',
+    gec: '{vakit} ची नोंद झाली. मुदत संपल्यामुळे मालिकेत मोजली नाही.',
+  },
   durumAlani: {
     gizle: 'इतर सूचना लपवा',
     dahaFazlaErisim: cogul({ one: 'आणखी {n} सूचना: {liste}', other: 'आणखी {n} सूचना: {liste}' }),
