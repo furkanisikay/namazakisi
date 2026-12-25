@@ -25,6 +25,9 @@ jest.mock('../../store/hooks', () => ({ useAppSelector: jest.fn(), useAppDispatc
 // useAyarOzetleri.test.ts'teki aynı desen).
 jest.mock('../../store/seriSlice', () => ({
   seriVerileriniYukle: jest.fn(() => ({ type: 'seri/seriVerileriniYukle' })),
+  seriOzetiSelector: (s: { seri: { seriDurumu: { mevcutSeri: number } | null } }) => ({
+    mevcutSeri: s.seri.seriDurumu?.mevcutSeri ?? 0,
+  }),
 }));
 
 jest.mock('../../../data/local/LocalNamazServisi', () => ({

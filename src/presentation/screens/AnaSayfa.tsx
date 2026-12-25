@@ -162,7 +162,6 @@ export const AnaSayfa: React.FC = () => {
   const { ozelGunAyarlari, sonYukleme: seriSonYukleme } = useAppSelector(state => state.seri);
   const seriYuklendiMi = !!seriSonYukleme;
   const seriOzeti = useAppSelector(seriOzetiSelector);
-  const seriDurumu = useAppSelector(state => state.seri.seriDurumu);
   const ilkKutlama = useAppSelector(ilkKutlamaSelector);
   const muhafizAyarlari = useAppSelector((state) => state.muhafiz);
   // Tek beyin: ikinci cihaz (tablet/iPad) ve ev ekranı modu ön plan muhafızını da
@@ -530,11 +529,12 @@ export const AnaSayfa: React.FC = () => {
       seriIlkSenkronRef.current = false;
       const bugunNamazlar = gunlukNamazlar;
       (async () => {
-        await dispatch(seriKontrolet({ bugunNamazlar, dunNamazlar: null }));
+        await dispatch(seriKontrolet({ bugunNamazlar }));
         dispatch(puanlamayiYenidenHesapla({ sessiz }));
       })();
     }
-  }, [gunlukNamazlar, mevcutTarih, aktifGun, dispatch, seriYuklendiMi, migreEdildi]);
+    // Ozel gun degisince de kos: araliga alinan gun artik kacmis sayilmaz.
+  }, [gunlukNamazlar, mevcutTarih, aktifGun, dispatch, seriYuklendiMi, migreEdildi, ozelGunAyarlari]);
 
   // Vakit Hesaplayıcı ve Sayaç
   useEffect(() => {
@@ -1413,12 +1413,12 @@ export const AnaSayfa: React.FC = () => {
       />
 
       {/* Toparlanma Modal */}
-      {seriDurumu?.toparlanmaDurumu && (
+      {seriOzeti?.toparlanmaDurumu && (
         <ToparlanmaModal
           gorunur={toparlanmaModalGorunur}
           onKapat={() => setToparlanmaModalGorunur(false)}
-          toparlanmaDurumu={seriDurumu.toparlanmaDurumu}
-          oncekiSeri={seriDurumu.toparlanmaDurumu.oncekiSeri}
+          toparlanmaDurumu={seriOzeti.toparlanmaDurumu}
+          oncekiSeri={seriOzeti.toparlanmaDurumu.oncekiSeri}
         />
       )}
 

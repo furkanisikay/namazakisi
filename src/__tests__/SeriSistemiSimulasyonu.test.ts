@@ -1,5 +1,6 @@
 import {
   seriHesapla,
+  seriOzetiniOlustur,
   bosSeriDurumuOlustur,
 } from '../domain/services/SeriHesaplayiciServisi';
 import {
@@ -328,10 +329,14 @@ describe('Seri Sistemi Entegrasyon Simulasyonu', () => {
     const sonuc = gunSimuleEt(kacirilanGunSonrasi, null);
 
     expect(sonuc.hesapSonucu.seriBozuldu).toBe(true);
-    // Tam sifirlama: bosSeriDurumuOlustur
-    expect(seriDurumu.toparlanmaDurumu).toBeNull();
-    expect(seriDurumu.mevcutSeri).toBe(0);
-    expect(seriDurumu.sonTamGun).toBeNull();
+    // Ekranda sifir ve toparlanma hakki yok; kayit silinmez (yalniz kirik isaretlenir)
+    expect(seriOzetiniOlustur(seriDurumu)).toMatchObject({ mevcutSeri: 0, enUzunSeri: 8, toparlanmaDurumu: null });
+    expect(seriDurumu.kirikKontrolGunu).toBe(kacirilanGunSonrasi);
+
+    // Ertesi tam gun yeni serinin ilk gunudur
+    const ertesi = gunEkle(kacirilanGunSonrasi, 1);
+    gunSimuleEt(ertesi, tamNamazlar(ertesi));
+    expect(seriDurumu).toMatchObject({ mevcutSeri: 1, enUzunSeri: 8, toparlanmaDurumu: null });
   });
 
   // ==================== tamGunEsigi (KISMI GUN) DAVRANISI ====================

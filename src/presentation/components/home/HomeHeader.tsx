@@ -63,7 +63,7 @@ export const HomeHeader = React.memo<HomeHeaderProps>(({
     // Kademeli ateş rengi — toparlanma moduna göre değişir, useMemo ile hesaplanır
     const { atesRenk, atesOpacity } = useMemo(() => {
         if (!toparlanmaModu || !toparlanmaIlerleme) {
-            return { atesRenk: SERI_RENKLERI.ATES, atesOpacity: 1 };
+            return { atesRenk: streakGun > 0 ? SERI_RENKLERI.ATES : '#9ca3af', atesOpacity: 1 }; // seri yoksa alev sönük
         }
         const { tamamlanan, hedef } = toparlanmaIlerleme;
         const ilerleme = hedef > 0 ? tamamlanan / hedef : 0;
@@ -71,7 +71,7 @@ export const HomeHeader = React.memo<HomeHeaderProps>(({
         if (ilerleme < 0.5) return { atesRenk: '#f59e0b', atesOpacity: 0.7 };
         if (ilerleme < 1) return { atesRenk: '#f97316', atesOpacity: 0.85 };
         return { atesRenk: SERI_RENKLERI.ATES, atesOpacity: 1 }; // tamamlandı → tam alev
-    }, [toparlanmaModu, toparlanmaIlerleme]);
+    }, [toparlanmaModu, toparlanmaIlerleme, streakGun]);
 
     return (
         <View
