@@ -34,6 +34,7 @@
  * kendi normalizasyonundan DEGISMEDEN gectigini dogrular — betik TS'yi
  * yukleyemedigi icin ayrisma ancak orada yakalanir.
  */
+const { CalculationMethod, Coordinates, PrayerTimes } = require('adhan');
 const { tohumVerisi, gun } = require('./magaza-tohum-verisi');
 
 /** Rozetlerin hepsi (`ROZET_TANIMLARI`) kazanilmis: kutlama penceresi kareyi ortmesin. */
@@ -257,7 +258,25 @@ function suankiVakitAdi(simdi = new Date()) {
     return bulunan[0] === 'Güneş' ? null : bulunan[0];
 }
 
-function ozellikTohumVerisi({ varyant = 'ozellik', tema = 'acik' } = {}) {
+/**
+ * Imsagi simdiden `dk` dakika sonra giren yer (iOS simulatorunde saat ileri alinamaz, yer kaydirilir).
+ * Doner: boylam + o yerin saatini Istanbul gibi gosteren saat dilimi.
+ */
+function imsagaKalanYer(dk) {
+    const hedef = Date.now() + dk * 6e4;
+    let en = null;
+    for (let lng = -180; lng < 180; lng += 0.1) {
+        for (const g of [-1, 0, 1]) {
+            const imsak = new PrayerTimes(new Coordinates(41.0082, lng), new Date(Date.now() + g * 864e5), CalculationMethod.Turkey()).fajr.getTime();
+            const fark = Math.abs(imsak - hedef);
+            if (!en || fark < en.fark) en = { fark, lng, imsak };
+        }
+    }
+    const saat = ((3 + Math.round((en.lng - 28.9784) / 15) + 36) % 24) - 12;
+    return { lng: en.lng, imsak: en.imsak, dilim: `Etc/GMT${saat > 0 ? '-' : '+'}${Math.abs(saat)}` };
+}
+
+function ozellikTohumVerisi({ varyant = 'ozellik', tema = 'acik', boylam } = {}) {
     if (!VARYANTLAR.includes(varyant)) throw new Error(`Bilinmeyen tohum varyanti: ${varyant}`);
     if (!TEMALAR.includes(tema)) throw new Error(`Bilinmeyen tema: ${tema}`);
     const yogun = varyant === 'butce';
@@ -348,6 +367,12 @@ function ozellikTohumVerisi({ varyant = 'ozellik', tema = 'acik' } = {}) {
             aktif: varyant === 'sahur',
             gunler: { ramazan: true, haftaGunleri: [0, 1, 2, 3, 4, 5, 6], tarihler: [], haric: [] },
             adimlar: [cumaAdimi(60, 'birkez')],
+        });
+    }
+    if (boylam !== undefined) {
+        depo['@namaz_akisi/konum_ayarlari'] = JSON.stringify({
+            ...JSON.parse(depo['@namaz_akisi/konum_ayarlari']),
+            koordinatlar: { lat: 41.0082, lng: boylam },
         });
     }
     if (varyant === 'sehir') {
@@ -528,6 +553,7 @@ function sesIceAktarimTercihXml() {
 
 module.exports = {
     ozellikTohumVerisi,
+    imsagaKalanYer,
     VARYANTLAR,
     TEMALAR,
     yogunMuhafizMatrisi,
