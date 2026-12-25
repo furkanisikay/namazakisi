@@ -21,7 +21,7 @@ describe('KonumBildirimServisi.konumDegisimBildirimiGonder', () => {
             content: {
                 title: 'Konumunuz güncellendi: Palandöken, Erzurum',
                 body: 'Namaz vakitleri yeni konumunuza göre ayarlandı.',
-                data: { tip: 'konum_degisti' },
+                data: { tip: 'konum_degisti', kart: expect.any(Object) },
             },
             trigger: { channelId: 'konum' },
         });

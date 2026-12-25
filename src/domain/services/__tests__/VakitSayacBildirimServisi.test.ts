@@ -635,6 +635,26 @@ describe('VakitSayacBildirimServisi', () => {
     expect(iptalEdilenler).toContain(`${temelId}_vakitgirdi`);
   });
 
+  it('ileri tarihli sayac: yer tutucu gorununce yukundeki resimli sayaca doner; baslatilamazsa yer tutucu kalir', async () => {
+    saatiDondur(new OriginalDate('2026-02-19T10:00:00'));
+    const servis = VakitSayacBildirimServisi.getInstance();
+    await servis.yapilandirVePlanla({ aktif: true, koordinatlar: { lat: 41, lng: 29 }, baslangicEsikleri: TUM_VAKITLER_30 });
+    const temelId = `${BILDIRIM_SABITLERI.ONEKLEME.SAYAC}2026-02-19_ogle`;
+    const [yerTutucu] = (notifee.createTriggerNotification as jest.Mock).mock.calls.map((c) => c[0]).filter((b) => b.id === temelId);
+    expect(mockStartCountdown).not.toHaveBeenCalled();
+    (notifee.cancelNotification as jest.Mock).mockClear();
+
+    mockStartCountdown.mockImplementationOnce(() => { throw new Error('native yok'); });
+    await servis.asamaGecisiniIsle(temelId, yerTutucu.data);
+    expect(notifee.cancelNotification).not.toHaveBeenCalled();
+
+    await servis.asamaGecisiniIsle(temelId, yerTutucu.data);
+    expect(mockStartCountdown).toHaveBeenLastCalledWith(
+      expect.objectContaining({ id: temelId, themeType: 'vakit', targetTimeMs: mockPrayerTimes.asr.getTime() })
+    );
+    expect(notifee.cancelNotification).toHaveBeenCalledWith(temelId);
+  });
+
   it('asamaGecisiniIsle: eslesmeyen sonekte hicbir iptal yapilmamali', async () => {
     const servis = VakitSayacBildirimServisi.getInstance();
 

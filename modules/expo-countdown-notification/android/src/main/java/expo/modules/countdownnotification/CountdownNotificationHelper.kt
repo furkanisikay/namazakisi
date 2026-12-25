@@ -8,8 +8,8 @@ import android.content.Intent
 import android.os.Build
 import android.util.Log
 import androidx.core.app.NotificationCompat
-import android.widget.RemoteViews
 import expo.modules.countdownnotification.cekirdek.CanliGuncellemeKurallari
+import expo.modules.countdownnotification.cekirdek.KartVerisi
 import expo.modules.countdownnotification.cekirdek.rakamlariYerellestir
 
 object CountdownNotificationHelper {
@@ -135,21 +135,6 @@ object CountdownNotificationHelper {
         } catch (_: Exception) {
         }
 
-        val collapsedLayoutRes = when (themeType) {
-            "iftar" -> R.layout.custom_iftar_notification_collapsed
-            "sahur" -> R.layout.custom_sahur_notification_collapsed
-            "seri" -> R.layout.custom_seri_notification_collapsed
-            else -> R.layout.custom_vakit_notification_collapsed
-        }
-        val expandedLayoutRes = when (themeType) {
-            "iftar" -> R.layout.custom_iftar_notification
-            "sahur" -> R.layout.custom_sahur_notification
-            "seri" -> R.layout.custom_seri_notification
-            else -> R.layout.custom_vakit_notification
-        }
-
-        // Önek layout'ta DEĞİL kodda: RemoteViews'i SystemUI CİHAZ dilinde şişirir,
-        // uygulamanın arayüz dili ancak buradan verilebilir.
         val m = context.dildeBaglam()
         val (onekGenis, onekDar) = when (themeType) {
             "iftar" -> R.string.countdown_onek_iftar to R.string.countdown_onek_iftar_dar
@@ -157,35 +142,15 @@ object CountdownNotificationHelper {
             "seri" -> R.string.countdown_onek_seri to R.string.countdown_onek_seri_dar
             else -> R.string.countdown_onek_vakit to R.string.countdown_onek_vakit_dar
         }
-
-        val baseTimeMs = android.os.SystemClock.elapsedRealtime() + millisRemaining
-
-        val remoteViewsCollapsed = RemoteViews(context.packageName, collapsedLayoutRes)
-        remoteViewsCollapsed.setTextViewText(R.id.tv_prefix, m.getString(onekDar))
-        remoteViewsCollapsed.setChronometer(R.id.tv_countdown, baseTimeMs, null, true)
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
-            remoteViewsCollapsed.setChronometerCountDown(R.id.tv_countdown, true)
-        }
-
-        val remoteViewsExpanded = RemoteViews(context.packageName, expandedLayoutRes)
-        remoteViewsExpanded.setTextViewText(R.id.tv_prefix, m.getString(onekGenis))
-        remoteViewsExpanded.setChronometer(R.id.tv_countdown, baseTimeMs, null, true)
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
-            remoteViewsExpanded.setChronometerCountDown(R.id.tv_countdown, true)
-        }
-
-        // Görünen metin seçilen rakamla (Arapçada "arab" → ٠-٩). Kalan süre `Chronometer`'ı
-        // SystemUI'de CİHAZ yerel ayarıyla çizilir; uygulama onu zorlayamaz.
+        val aciklama = aciklamaMetni(context, bodyTemplate, themeType)
+        // Kalan süre `Chronometer`'ı SystemUI'de CİHAZ yerel ayarıyla çizilir; uygulama onu zorlayamaz.
         val sifir = ArayuzDili.rakamSifiri(context)
-        remoteViewsExpanded.setTextViewText(R.id.tv_description, rakamlariYerellestir(aciklamaMetni(context, bodyTemplate, themeType), sifir))
 
         val activeChannelId = if (channelId.isNotEmpty()) channelId else FOREGROUND_CHANNEL_ID
         val builder = NotificationCompat.Builder(context, activeChannelId)
             .setSmallIcon(getSmallIconRes(context, smallIcon))
             .setContentTitle(rakamlariYerellestir(title, sifir))
-            .setCustomContentView(remoteViewsCollapsed)
-            .setCustomBigContentView(remoteViewsExpanded)
-            .setStyle(NotificationCompat.DecoratedCustomViewStyle())
+            .setContentText(rakamlariYerellestir(aciklama, sifir))
             .setOngoing(true)
             .setOnlyAlertOnce(true)
             // CHRONOMETER HEDEFTE DURMAZ: sifiri gecince YUKARI saymaya baslar
@@ -201,10 +166,22 @@ object CountdownNotificationHelper {
             // Wear OS'a köprülenmesin (yalnız sayaç bildirimleri).
             .setLocalOnly(true)
 
+        KartVerisi.sayacVakti(id)?.let { (tarih, vakit) ->
+            builder.addAction(android.R.drawable.checkbox_on_background, m.getString(R.string.countdown_eylem_kildim), CanliGuncelleme.kildimPendingIntent(context, id, tarih, vakit))
+        }
         builder.addAction(android.R.drawable.ic_menu_close_clear_cancel, m.getString(R.string.countdown_eylem_durdur), stopPendingIntent(context, id))
 
         val nm = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
-        nm.notify(notificationId, builder.build())
+        val kart = KartVerisi(
+            ust = m.getString(onekGenis),
+            ustDar = m.getString(onekDar),
+            buyuk = title,
+            cumle = aciklama,
+            gok = KartVerisi.sayacGogu(themeType, id),
+            sekil = themeType.takeIf { it in KartVerisi.SEKILLER } ?: KartVerisi.CAMI_UZAK,
+        )
+        val hedefTabani = android.os.SystemClock.elapsedRealtime() + millisRemaining
+        nm.notify(notificationId, BildirimKarti.giydir(context, builder.build(), kart, hedefTabani))
     }
 
 

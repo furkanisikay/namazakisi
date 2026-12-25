@@ -15,7 +15,6 @@
 
 import { hatirlatmaKurulabilirMi } from '../../data/local/LocalCihazRoluServisi';
 import { Platform } from 'react-native';
-import { AndroidStyle } from '@notifee/react-native';
 import { BILDIRIM_SABITLERI } from '../../core/constants/UygulamaSabitleri';
 import { SERI_SAYAC_VARSAYILAN_ESIK_DK, sayacBaslamaliMi } from '../../core/seri/seriGunSonu';
 import { bugunuAl } from '../../core/utils/TarihYardimcisi';
@@ -116,23 +115,8 @@ export class SeriSayacBildirimServisi extends SayacBildirimTemeli {
     this.nativeCountdownBaslat(bildirimId, hedefMs);
   }
 
-  /**
-   * Taban sinif sozlesmesi geregi var; seri sayacinda "vakit girdi" bildirimi
-   * YOKTUR (gun sonu hatirlatmasi ayri bir bildirim olarak zaten planlaniyor).
-   */
-  protected vakitGirdiBildirimIcerigi(bildirimId: string): any {
-    return {
-      id: bildirimId,
-      title: metin().sayac.seri.girdiBaslik,
-      body: metin().sayac.seri.girdiGovde,
-      android: {
-        channelId: this.konfig.kanalId,
-        ongoing: false,
-        autoCancel: true,
-        timeoutAfter: 60 * 1000,
-        pressAction: { id: 'default' },
-        style: { type: AndroidStyle.BIGTEXT, text: metin().sayac.seri.girdiGovde },
-      },
-    };
+  /** Seri sayacinda "vakit girdi" bildirimi YOK (gun sonu hatirlatmasi ayri planlaniyor). */
+  protected vakitGirdiIcerigi(): null {
+    return null;
   }
 }

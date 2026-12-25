@@ -446,7 +446,7 @@ object CanliGuncelleme {
         }
     }
 
-    private fun kildimPendingIntent(context: Context, id: String, tarih: String, vakit: String): PendingIntent {
+    fun kildimPendingIntent(context: Context, id: String, tarih: String, vakit: String): PendingIntent {
         val intent = Intent(context, CountdownReceiver::class.java).apply {
             action = CountdownReceiver.ACTION_KILDIM
             putExtra(CountdownReceiver.EXTRA_ID, id)

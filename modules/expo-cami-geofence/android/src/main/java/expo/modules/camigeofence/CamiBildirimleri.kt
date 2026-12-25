@@ -9,6 +9,8 @@ import android.os.Build
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import expo.modules.camigeofence.cekirdek.CamiSabitleri
+import expo.modules.countdownnotification.BildirimKarti
+import expo.modules.countdownnotification.cekirdek.KartVerisi
 
 /**
  * Camideyim bildirimleri (native — uygulama süreci ölüyken de gösterilir).
@@ -77,9 +79,9 @@ object CamiBildirimleri {
         return PendingIntent.getBroadcast(ctx, kod, i, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
     }
 
-    private fun gonder(ctx: Context, id: Int, b: NotificationCompat.Builder) {
+    private fun gonder(ctx: Context, id: Int, b: NotificationCompat.Builder, kart: KartVerisi) {
         try {
-            NotificationManagerCompat.from(ctx).notify(id, b.build())
+            NotificationManagerCompat.from(ctx).notify(id, BildirimKarti.giydir(ctx, b.build(), kart))
         } catch (_: SecurityException) {
             // POST_NOTIFICATIONS yoksa sessizce geç; olay günlükte görünür.
         }
@@ -107,7 +109,21 @@ object CamiBildirimleri {
             .setCategory(NotificationCompat.CATEGORY_STATUS)
         if (c.modAcildi) b.addAction(0, m.getString(R.string.camigeofence_eylem_modu_kapat), eylem(ctx, CamiEylemAlicisi.MODU_KAPAT, 7410))
         b.addAction(0, m.getString(R.string.camigeofence_eylem_cami_degil), eylem(ctx, CamiEylemAlicisi.CAMI_DEGIL, 7411, mapOf(CamiEylemAlicisi.EK_YER to c.yerId, CamiEylemAlicisi.EK_AD to c.ad)))
-        gonder(ctx, ID_CAMIDE, b)
+        // Kart önce DURUMU söyler; "Camidesiniz" başlığı (Rutinler anahtarı) standart alanda kalır.
+        val kart = KartVerisi(
+            ust = c.ad.ifBlank { m.getString(R.string.camigeofence_varsayilan_ad) },
+            buyuk = m.getString(
+                when {
+                    c.modAcildi -> R.string.camigeofence_govde_mod
+                    sessiz -> R.string.camigeofence_govde_sessiz
+                    else -> R.string.camigeofence_govde_normal
+                }
+            ).trimEnd('.', '。', '।', '۔', '።', '།', '។'),
+            cumle = if (c.modAcildi && sessiz) m.getString(R.string.camigeofence_govde_sessiz) else "",
+            gok = "yesil",
+            sekil = "cami",
+        )
+        gonder(ctx, ID_CAMIDE, b, kart)
     }
 
     /**
@@ -141,7 +157,14 @@ object CamiBildirimleri {
             )
         val kalan = soru.bitisMs - System.currentTimeMillis()
         if (kalan > 0) b.setTimeoutAfter(kalan)
-        gonder(ctx, ID_CAMI_SORU, b)
+        val kart = KartVerisi(
+            ust = ad,
+            buyuk = m.getString(R.string.camigeofence_soru_baslik),
+            cumle = m.getString(R.string.camigeofence_soru_govde, ad),
+            gok = "yesil",
+            sekil = "cami",
+        )
+        gonder(ctx, ID_CAMI_SORU, b, kart)
     }
 
     fun kildinizMi(ctx: Context, vakit: String, tarih: String, cuma: Boolean) {
@@ -155,7 +178,14 @@ object CamiBildirimleri {
             .setAutoCancel(true)
             .setContentIntent(acilis(ctx))
             .addAction(0, m.getString(R.string.camigeofence_eylem_kildim), eylem(ctx, CamiEylemAlicisi.KILDIM, 7412, mapOf(CamiEylemAlicisi.EK_VAKIT to vakit, CamiEylemAlicisi.EK_TARIH to tarih)))
-        gonder(ctx, ID_SORU, b)
+        val kart = KartVerisi(
+            ust = m.getString(R.string.camigeofence_kanal_soru_ad),
+            buyuk = m.getString(R.string.camigeofence_kildiniz_mi, m.getString(namazKaynagi)),
+            cumle = m.getString(R.string.camigeofence_kildiniz_mi_govde),
+            gok = if (cuma) "yesil" else KartVerisi.vakitGogu(vakit),
+            sekil = "cami",
+        )
+        gonder(ctx, ID_SORU, b, kart)
     }
 
     fun kapat(ctx: Context, id: Int) {

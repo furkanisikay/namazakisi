@@ -722,7 +722,7 @@ describe('cuma, vakit bildirimi, gün sonu: defter = servisin kurduğu', () => {
             expect(kimlik).toMatch(/^cuma_hatirlatma_\d{4}-\d{2}-\d{2}$/);
             // "Kıldım" FARZ yazmasın: BİLGİ türü, muhafız yükü değil, ertelenmez.
             expect(yuk.tur).toBe('bilgi');
-            expect(yuk.veri).toEqual({ tip: 'cuma_hatirlatma' });
+            expect(yuk.veri).toEqual({ kart: expect.any(Object), tip: 'cuma_hatirlatma' });
             expect(yuk.vakitAdi).toBe('Cuma');
             expect(yuk).not.toHaveProperty('erteleSinirMs');
             expect(yuk.kanalId).toBe('vakit_bildirim');
@@ -1026,7 +1026,7 @@ describe('takvim çakışması (issue #291): defter = servisin kurduğu', () => 
             expect(kimlik).toMatch(/^takvim_cakisma_\d{4}-\d{2}-\d{2}_ikindi$/);
             // "Kıldım" FARZ yazmasın: BİLGİ türü, takvim yükü, ertelenmez, vakit_bildirim düşüşü.
             expect(yuk.tur).toBe('bilgi');
-            expect(yuk.veri).toEqual({ tip: 'takvim_cakisma', vakit: 'ikindi', tarih: expect.any(String) });
+            expect(yuk.veri).toEqual({ kart: expect.any(Object), tip: 'takvim_cakisma', vakit: 'ikindi', tarih: expect.any(String) });
             expect(yuk.vakitAdi).toBe('Takvim');
             expect(yuk).not.toHaveProperty('erteleSinirMs');
             expect(yuk.kanalId).toBe('vakit_bildirim');

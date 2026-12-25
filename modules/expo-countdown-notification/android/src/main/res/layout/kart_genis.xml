@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Açık kart. Resim alta yaslı ve sabit; metin uzayınca kart yukarı büyür. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:minHeight="150dp">
+
+    <ImageView
+        android:id="@+id/kart_zemin"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:contentDescription="@null"
+        android:scaleType="fitXY" />
+
+    <ImageView
+        android:id="@+id/kart_sahne"
+        android:layout_width="200dp"
+        android:layout_height="150dp"
+        android:layout_gravity="bottom|end"
+        android:contentDescription="@null"
+        android:scaleType="fitXY" />
+
+    <ImageView
+        android:id="@+id/kart_golge"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:contentDescription="@null"
+        android:scaleType="fitXY" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingStart="16dp"
+        android:paddingTop="14dp"
+        android:paddingEnd="16dp"
+        android:paddingBottom="26dp">
+
+        <TextView
+            android:id="@+id/kart_ust"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:includeFontPadding="false"
+            android:textAlignment="viewStart"
+            android:maxLines="1"
+            android:textColor="#FFE08A"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            tools:text="İkindi" />
+
+        <TextView
+            android:id="@+id/kart_buyuk"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="56dp"
+            android:ellipsize="end"
+            android:layout_marginTop="2dp"
+            android:includeFontPadding="false"
+            android:textAlignment="viewStart"
+            android:textColor="#FFFFFF"
+            android:textStyle="bold"
+            android:maxLines="2"
+            android:textSize="27sp"
+            tools:text="19 dakika kaldı" />
+
+        <Chronometer
+            android:id="@+id/kart_sayac"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:includeFontPadding="false"
+            android:textAlignment="viewStart"
+            android:textColor="#FFFFFF"
+            android:textStyle="bold"
+            android:fontFamily="sans-serif-black"
+            android:textSize="40sp"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/kart_cumle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="5dp"
+            android:paddingEnd="84dp"
+            android:ellipsize="end"
+            android:maxLines="12"
+            android:textAlignment="viewStart"
+            android:textColor="#FFFFFF"
+            android:textSize="14sp" />
+
+        <TextView
+            android:id="@+id/kart_kunye"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="5dp"
+            android:paddingEnd="84dp"
+            android:ellipsize="end"
+            android:maxLines="4"
+            android:textAlignment="viewStart"
+            android:textColor="#F2FFFFFF"
+            android:textSize="12sp"
+            android:visibility="gone" />
+    </LinearLayout>
+
+    <ProgressBar
+        android:id="@+id/kart_cubuk"
+        style="@android:style/Widget.ProgressBar.Horizontal"
+        android:layout_width="match_parent"
+        android:layout_height="5dp"
+        android:layout_gravity="bottom"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        android:layout_marginBottom="10dp"
+        android:max="100"
+        android:mirrorForRtl="true"
+        android:progressDrawable="@drawable/kart_cubuk"
+        android:visibility="gone" />
+</FrameLayout>

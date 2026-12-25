@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Kapalı kart. Android bazı sürümlerde bu alanı 48dp'ye keser, daha yüksek yapma. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="48dp">
+
+    <ImageView
+        android:id="@+id/kart_zemin"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:contentDescription="@null"
+        android:scaleType="fitXY" />
+
+    <ImageView
+        android:id="@+id/kart_sahne"
+        android:layout_width="200dp"
+        android:layout_height="48dp"
+        android:layout_gravity="bottom|end"
+        android:contentDescription="@null"
+        android:scaleType="fitXY" />
+
+    <ImageView
+        android:id="@+id/kart_golge"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:contentDescription="@null"
+        android:scaleType="fitXY" />
+
+    <LinearLayout
+        android:id="@+id/kart_metin"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:paddingStart="12dp"
+        android:paddingTop="4dp"
+        android:paddingEnd="96dp"
+        android:paddingBottom="3dp">
+
+        <TextView
+            android:id="@+id/kart_ust"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:includeFontPadding="false"
+            android:textAlignment="viewStart"
+            android:maxLines="1"
+            android:textColor="#FFE08A"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            tools:text="İkindi" />
+
+        <TextView
+            android:id="@+id/kart_buyuk"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:ellipsize="end"
+            android:layout_weight="1"
+            android:autoSizeTextType="uniform"
+            android:autoSizeMinTextSize="11sp"
+            android:autoSizeMaxTextSize="19sp"
+            android:autoSizeStepGranularity="0.5sp"
+            android:gravity="center_vertical"
+            android:includeFontPadding="false"
+            android:textAlignment="viewStart"
+            android:maxLines="1"
+            android:textColor="#FFFFFF"
+            android:textStyle="bold"
+            tools:text="19 dakika kaldı" />
+
+        <Chronometer
+            android:id="@+id/kart_sayac"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:autoSizeTextType="uniform"
+            android:autoSizeMinTextSize="11sp"
+            android:autoSizeMaxTextSize="19sp"
+            android:autoSizeStepGranularity="0.5sp"
+            android:gravity="center_vertical"
+            android:includeFontPadding="false"
+            android:textAlignment="viewStart"
+            android:maxLines="1"
+            android:textColor="#FFFFFF"
+            android:textStyle="bold"
+            android:visibility="gone" />
+    </LinearLayout>
+</FrameLayout>

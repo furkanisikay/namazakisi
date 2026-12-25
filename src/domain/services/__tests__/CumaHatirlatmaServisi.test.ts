@@ -446,7 +446,7 @@ describe('CumaHatirlatmaServisi — ortak hatırlatma yetenekleri (plan §5.1, A
         // "Kıldım" FARZ yazmasın: kategori YOK, yük muhafız yükü değil.
         for (const p of ilkCuma) {
             expect('categoryIdentifier' in p.content).toBe(false);
-            expect(p.content.data).toEqual({ tip: 'cuma_hatirlatma' });
+            expect(p.content.data).toEqual({ kart: expect.any(Object), tip: 'cuma_hatirlatma' });
         }
     });
 

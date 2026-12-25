@@ -375,7 +375,7 @@ describe('NafileHatirlatmaServisi', () => {
             expect(planla.mock.calls.length).toBeGreaterThan(0);
             for (const [istek] of planla.mock.calls) {
                 expect(istek.identifier.startsWith(NAFILE_ID_ONEKI)).toBe(true);
-                expect(istek.content.data).toEqual({ tip: 'nafile', tur: 'kusluk', tarih: expect.any(String) });
+                expect(istek.content.data).toEqual({ kart: expect.any(Object), tip: 'nafile', tur: 'kusluk', tarih: expect.any(String) });
                 expect(istek.content.categoryIdentifier).toBe(BILDIRIM_SABITLERI.KATEGORI.MUHAFIZ);
                 // Ortak kanal uzayı: varsayılan ses, titreşimsiz → taban `muhafiz` kanalı.
                 expect(istek.trigger.channelId).toBe(BILDIRIM_SABITLERI.KANALLAR.MUHAFIZ);

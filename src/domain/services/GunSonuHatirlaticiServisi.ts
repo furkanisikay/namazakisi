@@ -31,6 +31,7 @@ import * as Notifications from 'expo-notifications';
 import { bildirimleriTopluIptalEt, tazePlanliBildirimOkuyucu, type PlanliBildirimOkuyucu } from './planliBildirimOkuyucu';
 import { Platform } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { gunSonuKarti } from '../../core/bildirim/bildirimKarti';
 import { Logger } from '../../core/utils/Logger';
 import { DEPOLAMA_ANAHTARLARI, NamazAdi } from '../../core/constants/UygulamaSabitleri';
 import { gunEkle, tarihiISOFormatinaCevir } from '../../core/utils/TarihYardimcisi';
@@ -188,6 +189,7 @@ async function tetikPlanla(tetik: GunSonuTetigi): Promise<void> {
         title: gunSonuBasligi(),
         body: gunSonuGovdesi(),
         sound: true,
+        ...(Platform.OS === 'android' ? { data: { kart: gunSonuKarti(gunSonuBasligi()) } } : {}),
       },
       trigger: {
         type: Notifications.SchedulableTriggerInputTypes.DATE,

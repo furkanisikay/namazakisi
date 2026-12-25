@@ -263,7 +263,7 @@ describe('TakvimCakismaServisi', () => {
         expect(new Set(p.map((x) => x.content.body)).size).toBe(1);
         for (const x of p) {
             expect(x.content.categoryIdentifier).toBeUndefined();
-            expect(x.content.data).toEqual({ tip: 'takvim_cakisma', vakit: 'ikindi', tarih: expect.any(String) });
+            expect(x.content.data).toEqual({ kart: expect.any(Object), tip: 'takvim_cakisma', vakit: 'ikindi', tarih: expect.any(String) });
         }
     });
 

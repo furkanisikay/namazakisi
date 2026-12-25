@@ -5,12 +5,16 @@ import { Logger } from '../../core/utils/Logger';
 import { NamazVaktiHesaplayiciServisi } from './NamazVaktiHesaplayiciServisi';
 import { LocalVakitBildirimServisi } from '../../data/local/LocalVakitBildirimServisi';
 import { ozelGunSuzgeciniOku } from '../../data/local/LocalOzelGunOkuyucu';
+import { vakitGirdiKarti } from '../../core/bildirim/bildirimKarti';
 import { vakitBildirimPlaniOlustur } from '../../core/bildirim/vakitBildirimPlani';
 import { VAKIT_BILDIRIM_ICERIKLERI, VakitBildirimTipi } from '../../core/data/VakitBildirimIcerikleri';
 import { BILDIRIM_SABITLERI } from '../../core/constants/UygulamaSabitleri';
 import { vakitGirdiBasligi } from '../../core/otomasyon/anahtarKelimeler';
 import { vakitBildirimKanalId, vakitIosSesi, type VakitBildirimSesleri } from '../../core/bildirim/vakitBildirimSesi';
 import { vakitKanallariniHazirla } from './VakitKanalServisi';
+
+/** Açık bildirimin gösterebildiği metin (karakter); aşan mealler havuzdan elenir. */
+const BILDIRIME_SIGAN_METIN = 330;
 
 export class VakitBildirimYoneticiServisi {
     private static instance: VakitBildirimYoneticiServisi;
@@ -106,7 +110,8 @@ export class VakitBildirimYoneticiServisi {
         }
 
         // İçerik seç
-        const icerikHavuzu = VAKIT_BILDIRIM_ICERIKLERI[vakit];
+        // Bildirime sığmayan meal seçilmez: ayet yarıda kesilmesin.
+        const icerikHavuzu = VAKIT_BILDIRIM_ICERIKLERI[vakit].filter((i) => i.metin.length <= BILDIRIME_SIGAN_METIN);
         const icerik = icerikHavuzu[Math.floor(Math.random() * icerikHavuzu.length)];
 
         // Başlık SABİT önekli: Samsung Rutinler "Bildirim alındığında" koşulunun
@@ -128,7 +133,8 @@ export class VakitBildirimYoneticiServisi {
                     sound: iosSesi ?? true,
                     data: {
                         tip: 'vakit_bildirim',
-                        vakit: vakit
+                        vakit: vakit,
+                        ...(Platform.OS === 'android' ? { kart: vakitGirdiKarti(vakit) } : {}),
                     },
                     categoryIdentifier: BILDIRIM_SABITLERI.KANALLAR.VAKIT_BILDIRIM,
                     // Not: Category identifier genellikle aksiyonlar içindir,

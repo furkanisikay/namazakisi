@@ -216,6 +216,7 @@ hazirlik_uygula() {
       adb shell ime disable "$ESKI_KLAVYE" >/dev/null 2>&1 || true
       echo "klavye kapatildi: $ESKI_KLAVYE"
       ;;
+    bildirim-kartlari) ;; # is hazirlik_bitir'de: uygulama bir kez acildiktan sonra
     *) echo "UYARI: bilinmeyen hazirlik $1" ;;
   esac
 }
@@ -241,6 +242,9 @@ hazirlik_bitir() {
       adb exec-out screencap -p > "$CIKIS/${PROFIL}-$2/46-katlanabilir-masaustu.png" || true
       adb emu sensor set hinge-angle0 180 || true
       adb shell settings delete global display_features || true
+      ;;
+    bildirim-kartlari)
+      bash scripts/android-bildirim-kartlari.sh "$PAKET" "$CIKIS/${PROFIL}-$2/bildirim" "$2" || echo "UYARI: bildirim kartlari cekilemedi"
       ;;
     animasyon-acik)
       for a in window_animation_scale transition_animation_scale animator_duration_scale; do

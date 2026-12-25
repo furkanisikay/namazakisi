@@ -412,6 +412,7 @@ export class ArkaplanMuhafizServisi {
                 tarih: vakit.tarih,
                 yon,
                 cikis: vakit.cikis,
+                giris: vakit.giris,
                 ...(butceArtigiMi(vakit, muhafizTeslimcisiniAl().ad) ? { butceArtigi: true as const } : {}),
             });
             if (this.turKaydi) {
