@@ -19,6 +19,11 @@ import { kabulDuasi, kabulEkSelami } from '../../core/samimiyet/kabulDuasi';
 import { gunSelami } from '../../core/samimiyet/selam';
 import { VakitKarti } from '../components/home/VakitKarti';
 import { kisaBildirimGoster } from '../components/common/KisaBildirim';
+import { okunurMetinRengi } from '../../core/sade/sadeGorunum';
+import { KOYU_METIN_ADAYI } from '../../core/anaEkran/kildimDugmesiRenkleri';
+import { GununKartlari } from '../components/home/GununKartlari';
+import { gununKartlari, teravihGecesiMi } from '../../core/ozelGun/gununKartlari';
+import { ozelGunAktifMi } from '../../core/seri/ozelGunKapisi';
 import { VakitAkisi } from '../components/home/VakitAkisi';
 import { SeriKartiModal } from '../components/home/SeriKartiModal';
 import { KerahatOnayModal } from '../components/home/KerahatOnayModal';
@@ -44,7 +49,7 @@ import { gunDuzeniSec } from '../../core/utils/katlanmaPosturu';
 import { ucSutunluMu } from '../../core/utils/ekranSinifi';
 import { useNafilePencereleri } from '../hooks/useNafilePencereleri';
 import { useHesapSurumu } from '../hooks/useHesapSurumu';
-import { nafileZincirSatirlariOlustur } from '../../core/nafile/nafileZinciri';
+import { nafileZincirSatirlariOlustur, teravihSatiri } from '../../core/nafile/nafileZinciri';
 import { NamazAdi, namazAdiGoster } from '../../core/constants/UygulamaSabitleri';
 import { bugunuAl, tarihiGorunumFormatinaCevir, bugunMu, tarihiISOFormatinaCevir, gunEkle, ISOTarihiDateNesnesiNeCevir } from '../../core/utils/TarihYardimcisi';
 import { sayacBaslangicEsikleriHesapla, muhafizUyarilanVakitleriBul } from '../../core/utils/vakitSayacYardimcisi';
@@ -89,6 +94,7 @@ export const AnaSayfa: React.FC = () => {
   const dispatch = useAppDispatch();
   const pagerRef = useRef<PagerView>(null);
   const renkler = useRenkler();
+  const dolguMetni = okunurMetinRengi(renkler.birincil, [renkler.birincilMetin, KOYU_METIN_ADAYI]);
   const metinler = useMetin();
   const ma = metinler.anaEkran;
   const { koyuMu } = useTema();
@@ -156,7 +162,6 @@ export const AnaSayfa: React.FC = () => {
   const { ozelGunAyarlari, sonYukleme: seriSonYukleme } = useAppSelector(state => state.seri);
   const seriYuklendiMi = !!seriSonYukleme;
   const seriOzeti = useAppSelector(seriOzetiSelector);
-  const seriDurumu = useAppSelector(state => state.seri.seriDurumu);
   const ilkKutlama = useAppSelector(ilkKutlamaSelector);
   const muhafizAyarlari = useAppSelector((state) => state.muhafiz);
   // Tek beyin: ikinci cihaz (tablet/iPad) ve ev ekranı modu ön plan muhafızını da
@@ -198,7 +203,7 @@ export const AnaSayfa: React.FC = () => {
       screen: 'HesapYontemiAyarlari',
     });
   }, [navigation]);
-  const rehberiAc = useCallback((namaz?: 'tesbihat') => {
+  const rehberiAc = useCallback((namaz?: 'tesbihat' | 'bayram' | 'teravih') => {
     // `initial: false`: Ayarlar yığını köksüz kalmaz; `anaEkrandan`: geri dönüş yine bu ekrana gelir.
     (navigation as unknown as { navigate?: (ad: string, p?: object) => void } | undefined)?.navigate?.('Ayarlar', {
       screen: 'NamazRehberi',
@@ -340,20 +345,46 @@ export const AnaSayfa: React.FC = () => {
   const nafileDakikasi = Math.floor(Date.now() / 60000);
   // Gösterge NAFİLE BAŞINADIR (`gosterge`); `gostergeAktif` "en az biri açık" türevidir.
   const { gostergeAktif: nafileGostergesi, gosterge: nafileGosterge, teheccud: nafileTeheccud } = nafileAyarlari;
+  const teravihVar = teravihGecesiMi(aktifGun);
+  const suankiVakit = vakitBilgisi?.vakit;
   const nafileSatirlari = useMemo(
-    () =>
-      nafileGostergesi
+    () => [
+      ...(teravihVar ? [teravihSatiri(suankiVakit === 'yatsi')] : []),
+      ...(nafileGostergesi
         ? nafileZincirSatirlariOlustur(
             nafilePencereleri,
             new Date(nafileDakikasi * 60000),
             nafileTeheccud.pencere,
             nafileGosterge
           )
-        : undefined,
+        : []),
+    ],
     // `metinler`: satır adları ve durum metni etkin dilde üretilir (dil değişince yenilenir).
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [nafileGostergesi, nafileGosterge, nafilePencereleri, nafileDakikasi, nafileTeheccud.pencere, metinler]
+    [nafileGostergesi, nafileGosterge, nafilePencereleri, nafileDakikasi, nafileTeheccud.pencere, metinler, teravihVar, suankiVakit]
   );
+
+  // Bayram namazı, teşrik tekbiri, teravih: günü ve vakti gelince. Tam o an yapılacaksa (bayram
+  // sabahı güneş doğunca; farz işaretlenince tekbir ve teravih) vakit kartının üstünde, değilse altında.
+  // Hatırlatmalara ara verilmiş özel günde (kullanıcı namaz kılmıyor) gösterilmez.
+  const araVerildi = ozelGunAktifMi(aktifGun, ozelGunAyarlari);
+  const takvimGunu = bugunuAl();
+  const suankiFarzKilindi =
+    !!suankiVakit &&
+    gunlukNamazlar?.tarih === aktifGun &&
+    !!gunlukNamazlar.namazlar.find(n => n.namazAdi === servisToNamazAdi[suankiVakit])?.tamamlandi;
+  const { lat: kartLat, lng: kartLng } = konumAyarlari.koordinatlar ?? {};
+  const [gununKartiUst, gununKartiAlt] = useMemo(() => {
+    if (!suankiVakit || !kartLat || !kartLng || araVerildi) return [null, null];
+    const kartlar = gununKartlari({ gun: aktifGun, takvimGunu, vakit: suankiVakit, kilindi: suankiFarzKilindi, konum: { lat: kartLat, lng: kartLng } });
+    const ciz = (one: boolean) => {
+      const k = kartlar.filter(x => x.one === one);
+      return k.length ? <GununKartlari kartlar={k} onNamaz={rehberiAc} /> : null;
+    };
+    return [ciz(true), ciz(false)];
+    // hesapSurumu: takvim ve vakit yöntemi değişince yeniden hesaplanır.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [aktifGun, takvimGunu, suankiVakit, suankiFarzKilindi, kartLat, kartLng, araVerildi, rehberiAc, hesapSurumu]);
 
   // Pager'ın AÇILIŞ sayfası: aktif gün (gece yarısından sonra yatsı sürerken = dün).
   // Önceden `initialPage` sabit "bugün" idi ve doğru sayfaya mount effect'indeki
@@ -497,11 +528,12 @@ export const AnaSayfa: React.FC = () => {
       seriIlkSenkronRef.current = false;
       const bugunNamazlar = gunlukNamazlar;
       (async () => {
-        await dispatch(seriKontrolet({ bugunNamazlar, dunNamazlar: null }));
+        await dispatch(seriKontrolet({ bugunNamazlar }));
         dispatch(puanlamayiYenidenHesapla({ sessiz }));
       })();
     }
-  }, [gunlukNamazlar, mevcutTarih, aktifGun, dispatch, seriYuklendiMi, migreEdildi]);
+    // Ozel gun degisince de kos: araliga alinan gun artik kacmis sayilmaz.
+  }, [gunlukNamazlar, mevcutTarih, aktifGun, dispatch, seriYuklendiMi, migreEdildi, ozelGunAyarlari]);
 
   // Vakit Hesaplayıcı ve Sayaç
   useEffect(() => {
@@ -910,7 +942,7 @@ export const AnaSayfa: React.FC = () => {
                   accessibilityRole="button"
                   style={{ minHeight: 44, paddingHorizontal: 16, borderRadius: 12, backgroundColor: renkler.birincil, justifyContent: 'center', marginRight: 10 }}
                 >
-                  <Text style={{ color: '#FFFFFF', fontWeight: '700', fontSize: 14 }}>{m.eylem}</Text>
+                  <Text style={{ color: dolguMetni, fontWeight: '700', fontSize: 14 }}>{m.eylem}</Text>
                 </TouchableOpacity>
                 <TouchableOpacity
                   testID="durum-kurulum-ertele"
@@ -950,7 +982,7 @@ export const AnaSayfa: React.FC = () => {
                   accessibilityRole="button"
                   style={{ minHeight: 44, paddingHorizontal: 16, borderRadius: 12, backgroundColor: renkler.birincil, justifyContent: 'center', marginRight: 10 }}
                 >
-                  <Text style={{ color: '#FFFFFF', fontWeight: '700', fontSize: 14 }}>{mo.hazirlikEylem}</Text>
+                  <Text style={{ color: dolguMetni, fontWeight: '700', fontSize: 14 }}>{mo.hazirlikEylem}</Text>
                 </TouchableOpacity>
                 <TouchableOpacity
                   testID="durum-ramazan-hazirlik-kapat"
@@ -1078,6 +1110,7 @@ export const AnaSayfa: React.FC = () => {
     const ustBolum = (
       <>
         {bantlar}
+        {aktifGunKontrol ? gununKartiUst : null}
 
         {/* Ana Vakit Kartı (Hero) - Sadece aktif gün gösterilir */}
         {aktifGunKontrol ? (
@@ -1110,7 +1143,7 @@ export const AnaSayfa: React.FC = () => {
         ) : (
           gecmisGunKarti
         )}
-
+        {aktifGunKontrol ? gununKartiAlt : null}
       </>
     );
 
@@ -1161,7 +1194,7 @@ export const AnaSayfa: React.FC = () => {
           ustBolum={ustBolum}
           akis={akis}
           masaustuUst={masaustuUst}
-          masaustuBantlar={bantlar}
+          masaustuBantlar={<>{bantlar}{aktifGunKontrol ? <>{gununKartiUst}{gununKartiAlt}</> : null}</>}
           mentese={katlanmaPosturu.mentese}
         />
       );
@@ -1228,6 +1261,8 @@ export const AnaSayfa: React.FC = () => {
           kabulMetni={sadeNamazAdi ? kabulDuasi(aktifGun, sadeNamazAdi) : undefined}
           kabulEki={sadeNamazAdi ? kabulEkSelami(sadeNamazAdi) : null}
           gunSelami={gunSelamMetni}
+          gununKartiUst={gununKartiUst}
+          gununKarti={gununKartiAlt}
         />
         <KutlamaModal kutlama={ilkKutlama} gorunur={!!ilkKutlama} onKapat={() => dispatch(kutlamayiKaldir())} />
         <KazaOneriModal
@@ -1377,12 +1412,12 @@ export const AnaSayfa: React.FC = () => {
       />
 
       {/* Toparlanma Modal */}
-      {seriDurumu?.toparlanmaDurumu && (
+      {seriOzeti?.toparlanmaDurumu && (
         <ToparlanmaModal
           gorunur={toparlanmaModalGorunur}
           onKapat={() => setToparlanmaModalGorunur(false)}
-          toparlanmaDurumu={seriDurumu.toparlanmaDurumu}
-          oncekiSeri={seriDurumu.toparlanmaDurumu.oncekiSeri}
+          toparlanmaDurumu={seriOzeti.toparlanmaDurumu}
+          oncekiSeri={seriOzeti.toparlanmaDurumu.oncekiSeri}
         />
       )}
 

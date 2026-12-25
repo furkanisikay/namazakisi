@@ -22,6 +22,7 @@ import type { AyarlarEkranAdi } from '../../navigation/ayarlarEkranlari';
 import type { CapaId } from './capalar';
 import { aktifDil, metin, sozluk } from '../dil/aktifDil';
 import type { Sozluk } from '../dil/sozluk/tr';
+import { bayramTesrikBasligi } from '../ozelGun/gununKartlari';
 import { dilSeciciGorunur } from '../dil/diller';
 import type { RehberHedefi } from '../rehber/namazRehberi';
 
@@ -42,7 +43,7 @@ const REHBER_NAMAZLARI = ['tesbihat', 'tesrik', 'sehiv', 'tilavet', 'cuma', 'ter
 const REHBER_KONULARI = ['kilinis', 'yanilma'] as const;
 type RehberId = `rehber-${(typeof REHBER_NAMAZLARI)[number] | (typeof REHBER_KONULARI)[number]}`;
 
-type AramaId = keyof Sozluk['ayarlar']['arama'] | 'sayfa-namaz-rehberi' | RehberId;
+type AramaId = keyof Sozluk['ayarlar']['arama'] | 'sayfa-namaz-rehberi' | 'bayram-tesrik' | RehberId;
 type GrupId = keyof Sozluk['ayarlar']['aramaGruplari'];
 
 interface KayitTanimi {
@@ -56,9 +57,10 @@ interface KayitTanimi {
 /** Sözlükte anahtar kelimeler virgülle ayrılmış tek dizedir. */
 const bol = (dize: string): string[] => dize.split(',').map((k) => k.trim()).filter(Boolean);
 
-/** 3B namaz rehberinin başlığı ve arama kelimeleri kendi sözlüğündedir. */
+/** Rehberin ve bayram/teşrik satırının başlığı kendi sözlüklerindedir. */
 function aramaMetni(s: Sozluk, id: AramaId): { baslik: string; kelimeler: string } {
   if (id === 'sayfa-namaz-rehberi') return s.rehber;
+  if (id === 'bayram-tesrik') return { baslik: bayramTesrikBasligi(s), kelimeler: s.ozelGun.tesrik };
   if (!id.startsWith('rehber-')) return s.ayarlar.arama[id as keyof Sozluk['ayarlar']['arama']];
   const { namaz, not, secim, yanilma } = s.rehber.sayfa;
   if (id === 'rehber-kilinis') return { baslik: secim.sonradan, kelimeler: `${secim.nasil}, ${secim.uyan}, ${secim.kacinci}, ${secim.rukuNot}` };
@@ -122,6 +124,7 @@ const TANIMLAR: KayitTanimi[] = [
   { id: 'palet', sayfa: 'GorünumAyarlari', grup: 'gorunum', capa: 'palet' }, // dil-haric: kimlik (rota adı)
   { id: 'sadeGorunum', sayfa: 'GorünumAyarlari', grup: 'gorunum', capa: 'sadeGorunum' }, // dil-haric: kimlik (rota adı)
   { id: 'vakitBildirimleri', sayfa: 'VakitGirinceAyarlari', grup: 'hatirlatmalar', capa: 'vakitBildirimleri' },
+  { id: 'bayram-tesrik', sayfa: 'Hatirlatmalar', grup: 'hatirlatmalar' },
   { id: 'cumaHatirlatmasi', sayfa: 'CumaHatirlatmaAyarlari', grup: 'hatirlatmalar', capa: 'cumaHatirlatmasi' },
   { id: 'orucSahur', sayfa: 'OrucAyarlari', grup: 'hatirlatmalar', capa: 'orucSahur' },
   { id: 'yatisHatirlatmasi', sayfa: 'YatisHatirlatmaAyarlari', grup: 'hatirlatmalar', capa: 'yatisHatirlatmasi' },

@@ -88,7 +88,7 @@ function kur(namaz, sira, no = 0, tur = 1) {
   H.g = []; for (const a of H.a) { const s = H.g.at(-1); if (a.rekat && !a.klip.length && s?.durus === a.durus && s.rekat === a.rekat) s.a.push(a); else H.g.push({ durus: a.durus, rekat: a.rekat, a: [a], ad: grupAdi(a) }); a.g = H.g.length - 1; }
   $('namazad').textContent = namazAdi(namaz); $('namazik').innerHTML = namazIkon(namaz);
   $('bolumler').innerHTML = NAMAZLAR[namaz].length > 1 || H.b.rekat ? NAMAZLAR[namaz].map((b, i) => `<button data-b="${i}" aria-pressed="${i === sira}" aria-label="${bolumAdi(namaz, b)}${b.rekat ? ', ' + rakam(M.rekatSayi.replace('{n}', kac(b))) : ''}">${cip(namaz, b)}</button>`).join('') : '';
-  const d = document.querySelector('#bolumler [aria-pressed=true]'); if (d) ortala($('bolumler'), d);
+  kucult($('namazad'), 11); const d = document.querySelector('#bolumler [aria-pressed=true]'); if (d) ortala($('bolumler'), d);
   serit(); if (H.ses) gonder({ tur: 'hazirla', ayetler: [...new Set(H.a.flatMap(a => a.satirlar.map(s => s.ses)).filter(s => s.includes(':')))] });
   H.kare = null; yazilan = -1; H.t = 0; H.once = H.a[no].p.once; H.oyna = false; if (sahne.insan && H.hazir) kamera(true); yaz();
 }
@@ -114,7 +114,7 @@ function sigdir() {
   for (const d of hepsi('.sec button,.ek,.odak button')) kucult(d, 10);
   hepsi('.kare .ad').forEach(durusAdi);
   baslikSigdir();
-  kumanda(); kucult($('turler'), 11, [...$('turler').children]);
+  kucult($('namazad'), 11); kumanda(); kucult($('turler'), 11, [...$('turler').children]);
   const sol = document.querySelector('.sol'); H.bos = [sol.offsetWidth + 22, $('ac').offsetWidth + 20]; if (RTL < 0) H.bos.reverse();
 }
 let bz; const bildir = (m, iyi) => { const b = $('bildir'); b.textContent = m; b.className = iyi ? 'iyi' : ''; b.hidden = false; clearTimeout(bz); bz = setTimeout(() => b.hidden = true, iyi ? Math.max(5000, m.length * 65) : 3500); };

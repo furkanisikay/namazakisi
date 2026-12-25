@@ -13,7 +13,7 @@ Gizlilik odaklı, tamamen çevrimdışı ibadet asistanı.
   <a href="https://apps.apple.com/tr/app/id6813061360"><img alt="App Store'dan indirin" height="40" src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/tr-tr"></a>
 </p>
 
-Kaynak koddaki sürüm: **0.80.0** · Mağazada: Google Play: **0.73.0** · App Store: **0.73.0**
+Kaynak koddaki sürüm: **0.81.0** · Mağazada: Google Play: **0.73.0** · App Store: **0.73.0**
 <!-- OTOMATIK:BITIR magaza -->
 
 ## Ekran görüntüleri
@@ -79,7 +79,7 @@ Kaynak koddaki sürüm: **0.80.0** · Mağazada: Google Play: **0.73.0** · App 
 ## Özellikler
 
 <!-- OTOMATIK:BASLA yenilikler -->
-- **Namazın kılınışını üç boyutlu izleyin** — Namaz rehberi iki rekâtı baştan sona, her yandan bakabildiğiniz bir figürle gösterir. Erkek ve kadın için ayrıdır. <sub>Android · iOS · 0.80.0</sub>
+- **Namazınızı niyetten selama adım adım izleyin** — Namaz rehberi kılacağınız namazla açılır: kaç rekât, nerede ne okunur, nasıl okunur, anlamı ne. Her hareketi üç boyutlu figür gösterir. <sub>Android · iOS · 0.81.0</sub>
 - **Cemaatle kıldığınızı işaretleyin** — Ana ekrandaki düğmeye dokunmak bugünkü gibi işaretler. Cemaatle kıldıysanız düğmeyi yarım saniye basılı tutun. <sub>Android · iOS · 0.77.0</sub>
 - **Oruç günlerinizde sizi sahura kaldıralım** — Ramazan, her hafta pazartesi ve perşembe ya da takvimden seçtiğiniz günler: oruç tutacağınız sabahlarda imsaktan önce uyandırırız. <sub>Android · iOS · 0.76.0</sub>
 - **Toplantı vakte denk gelirse haber verelim** — Takviminizdeki bir etkinlik bir namaz vaktinin sonunu kaplıyorsa, etkinlik başlamadan önce "toplantıdan önce kılın" diye uyaralım. Hangi takvimlerin sayılacağını siz seçersiniz. <sub>Android · iOS · 0.74.0</sub>

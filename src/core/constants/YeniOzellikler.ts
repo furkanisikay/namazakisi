@@ -88,6 +88,25 @@ export interface YeniOzellik {
 export type YeniOzellikCevirisi = Pick<YeniOzellik, 'baslik' | 'aciklama' | 'detayAciklama' | 'ctaEtiketi' | 'detaylar'>;
 
 export const YENI_OZELLIKLER: YeniOzellik[] = [
+    {
+        id: 'bayram-teravih-tesrik',
+        platformlar: ['android', 'ios'],
+        surum: '0.82.0',
+        tarih: '2026-12-25',
+        baslik: 'Bayram namazı, teravih ve teşrik tekbiri vaktinde karşınızda',
+        aciklama: 'Günü gelince ana ekranda görünürler. Dokununca nasıl kılındığını ya da ne söylendiğini görürsünüz.',
+        ikon: 'moon',
+        hedefSayfa: 'Hatirlatmalar',
+        sozlukten: (s) => ({
+            baslik: [s.ozelGun.bayramNamazi, s.rehber.sayfa.namaz.teravih, s.ozelGun.tesrik].join(s.kaza.defter.listeAyirici),
+            aciklama: s.ozelGun.duyuru,
+        }),
+        detaylar: [
+            'Bayram namazının saati arefe ikindisinden itibaren, bulunduğunuz yere göre görünür',
+            'Kurban Bayramı’nda “Kıldım” dedikten sonra teşrik tekbirinin sözleri ve sesi öne gelir',
+            'Türkiye takvimini kullanıyorsanız bildirimi de gelir; Hatırlatmalar sayfasından kapatabilirsiniz',
+        ],
+    },
     // 3B namaz rehberi: öbür dillerde duyuru rehberin kendi sözlüğünden kurulur.
     {
         id: 'namaz-rehberi',
@@ -108,7 +127,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
             'İmama uyduğunuzda ne yapacağınızı ve neyi kendi duyacağınız kadar okuyacağınızı gösterir. Cemaate sonradan katıldıysanız kaçıncı rekâtta yetiştiğinizi seçin, kalanını anlatır',
             'Yanılınca ne yapılır, sehiv ve tilavet secdesi nasıl yapılır, hepsi listede ve aramada',
             'Tesbihatın küçüğü ve büyüğü var. Vakti kıldığınızı işaretleyince ana ekrandaki bağlantı tesbihatı açar',
-            'Sesliyi açınca Fâtiha ve sûreleri hafız, duaları yapay ses okur. Kulaklığınız takılıysa ses yalnız oradan gelir',
+            'Sesliyi açınca Fâtiha ve sûreleri hafız, duaları yapay ses okur. Dilerseniz ses yalnız kulaklığınızdan gelir, çıkarınca durur',
             'Bakışın, ellerin ve ayakların yönünü gösteren işaretleri açıp kapatabilirsiniz',
         ],
     },

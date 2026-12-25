@@ -17,6 +17,7 @@
  *   bir daha hiç sorulmaz (gürültü olmasın).
  */
 
+import { TESRIK_VAKITLERI, tesrikVaktiMi } from '../ozelGun/tesrik';
 import { NamazAdi } from '../constants/UygulamaSabitleri';
 import { KAZA_NAMAZ_LISTESI, type KazaNamazAdi } from '../types/KazaTipleri';
 import { canli } from '../dil/aktifDil';
@@ -60,6 +61,7 @@ export type KazaOneriSebebi =
   | 'suankiVakitDegil'
   | 'kerahat'
   | 'kerahatBilinmiyor'
+  | 'tesrikTekbiri'
   | 'zatenSoruldu'
   | 'bugunErtelendi'
   | 'defterBos';
@@ -171,6 +173,8 @@ export const kazaOnerisiOnKosulu = (g: KazaOneriOnKosulGirdisi): KazaOneriSebebi
   if (g.suankiVakitNamazi !== g.kilinanNamaz) return 'suankiVakitDegil';
   if (g.kerahatMi === null) return 'kerahatBilinmiyor';
   if (g.kerahatMi) return 'kerahat';
+  // Tekbir farzın hemen ardından söylenir; soru penceresi sözlerini örtmesin.
+  if (tesrikVaktiMi(g.aktifGun, TESRIK_VAKITLERI[FARZLAR.indexOf(g.kilinanNamaz)])) return 'tesrikTekbiri';
 
   const kayit = g.kayit.tarih === g.aktifGun ? g.kayit : bosKazaOneriKaydi(g.aktifGun);
   if (kayit.ertelendi) return 'bugunErtelendi';

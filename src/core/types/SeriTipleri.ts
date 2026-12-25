@@ -46,6 +46,12 @@ export interface SeriDurumu {
   /** Son guncelleme zamani (ISO format) */
   sonGuncelleme: string;
   /**
+   * Doluysa seri KIRIK: son tam gunden sonra gun kacti, yeni tam gun henuz yok. Ekranlar 0 gosterir,
+   * `mevcutSeri`/`sonTamGun` silinmez. Deger, kiriklarin en son goruldugu namaz gunudur: ondan
+   * onceki gunler kapanmistir, sonradan isaretlense de seriye sayilmaz.
+   */
+  kirikKontrolGunu?: string | null;
+  /**
    * Bugun "tam" sayilmadan ONCEki streak durumu. Ayni-gun geri-alimi (5/5 -> 4/5) icin:
    * bugun tam sayildiginda doldurulur, ayni gun tam-altina dusurulurse bu duruma donulur.
    * Eski verilerde olmayabilir (opsiyonel). `tarih` alani hangi gune ait oldugunu soyler;
@@ -73,6 +79,7 @@ export interface BugunOncesiSnapshot {
   toparlanmaDurumu: ToparlanmaDurumu | null;
   dondurulduMu: boolean;
   dondurulmaTarihi: string | null;
+  kirikKontrolGunu?: string | null;
 }
 
 // ==================== OZEL GUN (MAZERET) TIPLERI ====================

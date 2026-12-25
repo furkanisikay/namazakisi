@@ -151,6 +151,7 @@ export const NamazRehberiSayfasi: React.FC<Ozellikler> = ({ route, navigation })
           tema: temaRef.current,
           saklanan: saklanan ?? {},
           simdi: s && { id: s.id, saat: s.saat && rakamRef.current(s.saat) },
+          tesrik: s?.tesrik,
           namaz,
           konu,
           camide: cemaat,

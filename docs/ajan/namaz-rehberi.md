@@ -37,7 +37,7 @@ Ne zaman okunur: `NamazRehberiSayfasi`, `assets/rehber/`, `scripts/rehber/` ya d
 - Küçük ve büyük tesbihatın sırası ilmihalde yoktur, yaygın tesbihat metinlerinden alındı; sayfadaki notlar sıranın bölgeye göre değişebileceğini söyler (`bilgi.tesbihat`). Yalnız bir topluluğa özgü ifade alınmaz.
 - Son sünneti olan vakitte (öğle, akşam, yatsı) selamdan hemen sonra okunanlar farzın sonundadır, kalanı son sünnetten sonra gelir (`selamdanSonra`).
 - Seçim saklanır. Süren vakit "Kıldım" olunca ana ekrandaki "Namaz rehberi" bağlantısı "Tesbihat" olur.
-- Teşrik günlerinde (`Secenek.tesrik`, sayfa `ayar.tesrik` vakit dizisinden okur) farzın selamından hemen sonra teşrik tekbiri gelir.
+- Teşrik günlerinde farzın selamından hemen sonra teşrik tekbiri gelir: `SiradakiNamazServisi` günün teşrik vakitlerini (`core/ozelGun/tesrik.ts`) `ayar.tesrik` ile sayfaya yollar. Yalnız Diyanet takvimi seçiliyken; başka takvimde bayram bir gün oynayabilir. Nöbetçi: `SiradakiNamazServisi.test.ts`.
 
 ## Doğrudan açılma ve arama
 - `NamazRehberi` ekranı `{ namaz?, konu?: 'kilinis' | 'yanilma', anaEkrandan? }` alır (`RehberHedefi`). Hatırlatan her yüzey rehberi bu parametreyle, kişinin o an ihtiyacı olan yerde açar.
@@ -61,7 +61,7 @@ Ne zaman okunur: `NamazRehberiSayfasi`, `assets/rehber/`, `scripts/rehber/` ya d
 - **Tuvalin boyutu değişince aynı karede yeniden çizilir** (`uygulama.js > boyut`): boyut atamak tuvali siler, sonraki kareye bırakılırsa sahne bir an kararır (adım metni uzayıp kısaldıkça olur).
 
 ## Metnin sığması
-- Kısa etiket sözlükte kısa tutulur: düğme ve çip tek sözcük, duruş adı en çok iki satır. Sığmayan yazı `kucult` ile 10 px'e kadar iner; o sınıra dayanan metin çeviride kısaltılır. Adım başlığı ile rekât düğmesi hep tek satır yüksekliğindedir (`baslikSigdir`), çünkü ikinci satır alttaki düğmeleri ekrandan iter. Şeritteki duruş adı seçilince kalınlaşır; adı değiştiren her yer `durusAdi`'ni çağırır.
+- Kısa etiket sözlükte kısa tutulur: düğme ve çip tek sözcük, duruş adı en çok iki satır. Sığmayan yazı `kucult` ile 10 px'e kadar iner; o sınıra dayanan metin çeviride kısaltılır. Adım başlığı ile rekât düğmesi hep tek satır yüksekliğindedir (`baslikSigdir`), çünkü ikinci satır alttaki düğmeleri ekrandan iter. Sayfadaki `*{min-width:0}` yüzünden başlık sessizce daralır ve ölçüm taşmayı görmez; o satırdaki `flex:none` kalkmaz. Şeritteki duruş adı seçilince kalınlaşır; adı değiştiren her yer `durusAdi`'ni çağırır.
 - 340 px altı ve kısa ekranda düğme simgeleri düşer. Urduca (Nestalik) geniş satır aralığı ister. Korece ve Japonca sözcük ortasından bölünür: `keep-all`, Japonca adlarda bölünme yeri görünmez boşlukla (U+200B) verilir.
 - Çeviri ya da yerleşim değişince 320×568, 360×640, 360×740, 740×360, 800×1200 ve 1024×700 boyutlarında taşma ve çakışma ölç; Hint yazıları, Urduca, N'Ko ve Khmer'e ayrıca gözle bak.
 - Telefonda secde görünümünde figür küçülüp aşağı ve sağa kayar (`darSecde`); yoksa baş soldaki düğmelerin altında kalır. Kamera ya da düğme sütunu değişince secdeyi 360 ve 411 genişlikte, Türkçe ve Arapça denetle.
