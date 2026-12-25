@@ -91,7 +91,8 @@ object BildirimKarti {
             val buyuk = rakamlariYerellestir(kart.buyuk, sifir)
             v.setTextViewText(R.id.kart_buyuk, buyuk)
             if (!genis && olcu.satir(buyuk, 14f, olcu.alanDp - 108, kalin = true) > 1) {
-                // Uzun satır sahnenin önüne taşar (punto 11'e inip kesilmesin).
+                // Uzun satır sahnenin önüne taşar (punto 11'e inip kesilmesin), sahne solar.
+                v.setInt(R.id.kart_sahne, "setImageAlpha", 90)
                 val (bas, son) = olcu.px(12) to olcu.px(36)
                 v.setViewPadding(R.id.kart_metin, if (rtl) son else bas, olcu.px(4), if (rtl) bas else son, olcu.px(3))
             }
