@@ -24,7 +24,7 @@ import { useFeedback } from '../../core/feedback';
 import { useAppDispatch, useAppSelector } from '../store/hooks';
 import {
   seriAyarlariniGuncelle,
-  seriStateSifirla,
+  seriyiSifirla,
 } from '../store/seriSlice';
 import { BildirimModali, BildirimTipi } from '../components/common/BildirimModali';
 import { VurguSaglayici } from '../components/ayar/VurguSaglayici';
@@ -254,7 +254,8 @@ const SeriHedefAyarlariIcerik: React.FC = () => {
   const renkler = useRenkler();
   const scrollRef = useVurguKurulumu();
   const dispatch = useAppDispatch();
-  const m = useMetin().seri.hedefAyar;
+  const { seri, genel } = useMetin();
+  const m = seri.hedefAyar;
 
   const { ayarlar: seriAyarlari } = useAppSelector((state) => state.seri);
 
@@ -304,9 +305,13 @@ const SeriHedefAyarlariIcerik: React.FC = () => {
       birincilIkon: 'trash-alt',
       tehlikeli: true,
       kapatEtiketi: m.iptal,
-      onBirincil: () => {
-        dispatch(seriStateSifirla());
-        basariBildiriminiGoster(m.basarili, m.sifirlandi);
+      onBirincil: async () => {
+        try {
+          await dispatch(seriyiSifirla()).unwrap();
+          basariBildiriminiGoster(m.basarili, m.sifirlandi);
+        } catch {
+          setBildirim({ gorunur: true, tip: 'hata', baslik: genel.loglar.hataBaslik, mesaj: genel.kildimUygulamalari.kaldirilamadi });
+        }
       },
     });
   };

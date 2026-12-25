@@ -32,6 +32,7 @@ jest.mock('../../../data/local/LocalSeriServisi', () => ({
   localToplamKilinanNamaziKaydet: (...a: any[]) => mockLocalToplamKilinanNamaziKaydet(...a),
   localMukemmelGunSayisiniKaydet: (...a: any[]) => mockLocalMukemmelGunSayisiniKaydet(...a),
   localSeviyeDurumunuKaydet: (...a: any[]) => mockLocalSeviyeDurumunuKaydet(...a),
+  localSeriDurumunuKaydet: async () => ({ basarili: true }),
   VARSAYILAN_OZEL_GUN_AYARLARI: { ozelGunModuAktif: false, aktifOzelGun: null, gecmisKayitlar: [] },
 }));
 

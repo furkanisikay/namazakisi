@@ -14,6 +14,7 @@ import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 import { metin } from '../../core/dil/aktifDil';
 import { YedekPayload, KategoriSecimleri, GunlukNamazlar } from '../../core/types';
 import { DEPOLAMA_ANAHTARLARI } from '../../core/constants/UygulamaSabitleri';
+import { Depolama } from '../../data/local/Depolama';
 import { mevcutVeriyiTopla, planiDiskeYaz } from '../../domain/services/YedeklemeServisi';
 import { birlestirmePlaniOlustur } from '../../domain/services/YedekBirlestirmeServisi';
 import { bugunuAl } from '../../core/utils/TarihYardimcisi';
@@ -73,7 +74,12 @@ const baslangicDurumu: YedeklemeState = {
 export const iceAktarmayiUygula = createAsyncThunk(
   'yedekleme/iceAktar',
   async (
-    arg: { payload: YedekPayload; secimler: KategoriSecimleri },
+    arg: {
+      payload: YedekPayload;
+      secimler: KategoriSecimleri;
+      /** Elle yüklenen yedek: gelen günlerle seri ve rekor kayıtlardan yeniden onarılsın. */
+      seriyiOnar?: boolean;
+    },
     { dispatch, getState }
   ) => {
     const mevcut = await mevcutVeriyiTopla();
@@ -83,6 +89,7 @@ export const iceAktarmayiUygula = createAsyncThunk(
     // 2) göç bayrağını set et — açılış göçü içe-aktarılan günleri EZMESİN (spec §11).
     // Ortak disk adımı: cihazlar arası eşitlemenin arka plan yolu da buradan geçer.
     await planiDiskeYaz(plan);
+    if (arg.seriyiOnar) await Depolama.sil(DEPOLAMA_ANAHTARLARI.SERI_ONARILDI);
 
     // 3) Store'u KRİTİK SIRAYLA tazele (spec §10).
     // Hesap ayarı (yöntem/ikindi) vakit hesaplayan her şeyden önce — beyaz listenin üçüncü yeri.
