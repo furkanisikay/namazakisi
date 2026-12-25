@@ -1,0 +1,9 @@
+# tohum: guncelleme
+# Yeni surum penceresi: surum notu sade metin (ham isaret, istek numarasi yok).
+appId: com.furkanisikay.namazakisi
+---
+- runFlow: _acilis.yaml
+- extendedWaitUntil:
+    visible: "(Yeni Özellikler|New features).*"
+    timeout: 60000
+- takeScreenshot: ozk/35-guncelleme-penceresi
