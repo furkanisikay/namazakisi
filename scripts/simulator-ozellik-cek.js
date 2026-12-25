@@ -121,7 +121,18 @@ function yaziBul(kalip) {
     return satir ? satir.split(' ').slice(0, 2).map((n) => String(Math.round(Number(n) / 3))) : null;
 }
 
-/** Bildirim dusene kadar bakar, dusunce kareyi alir ve basili tutup dugmelerini acar. */
+/** Bildirim Merkezi'ni acar, bildirime basili tutup dugmelerini gosterir (serit bes saniyede gider). */
+async function merkezdeAc(kalip) {
+    s.idb('ui', 'swipe', '100', '2', '100', '800', '--duration', '0.6');
+    await bekle(2500);
+    const yer = yaziBul(kalip);
+    if (!yer) return false;
+    s.idb('ui', 'tap', ...yer, '--duration', '1.5');
+    await bekle(2500);
+    return true;
+}
+
+/** Bildirim seridi dusene kadar bakar. */
 async function bildirimiBekle(kalip, sureMs, ad) {
     const son = Date.now() + sureMs;
     while (Date.now() < son) {
@@ -132,12 +143,8 @@ async function bildirimiBekle(kalip, sureMs, ad) {
         }
         await bekle(500);
     }
-    // Serit kacirildiysa Bildirim Merkezi'nden.
-    s.idb('ui', 'swipe', '100', '2', '100', '800', '--duration', '0.6');
-    await bekle(2500);
-    const yer = yaziBul(kalip);
-    if (!yer) console.error(`  UYARI: bildirim gorulmedi (${ad})`);
-    return yer;
+    console.error(`  UYARI: serit gorulmedi (${ad})`);
+    return null;
 }
 
 /** Imsaga `dk` kalan yerde, o yerin saatiyle uygulamayi acip ana ekrana doner. */
@@ -165,11 +172,9 @@ async function sahurdaAc(dk) {
     await bolum('sahur ani', async () => {
         const saatiYaz = await sahurdaAc(64);
         saatiYaz(60);
-        const yer = await bildirimiBekle(/imsa[kğ]|teheccüd/i, 7 * 60000, 'sahur');
+        await bildirimiBekle(/imsa[kğ]|teheccüd/i, 7 * 60000, 'sahur');
         cek('36-sahur-seridi');
-        if (!yer) return;
-        s.idb('ui', 'tap', ...yer, '--duration', '1.5');
-        await bekle(2000);
+        await merkezdeAc(/imsa[kğ]|teheccüd/i);
         cek('36-sahur-bildirimi');
         const dugme = yaziBul(/Nasıl kılınır/i);
         if (!dugme) return;
@@ -180,12 +185,10 @@ async function sahurdaAc(dk) {
     await bolum('sahurdan sonra', async () => {
         const saatiYaz = await sahurdaAc(4);
         saatiYaz(0);
-        const yer = await bildirimiBekle(/vakti girdi/i, 7 * 60000, 'sabah');
-        cek('36-sabah-seridi');
-        if (!yer) return;
-        s.idb('ui', 'tap', ...yer, '--duration', '1.5');
-        await bekle(2000);
+        await bildirimiBekle(/vakti girdi/i, 7 * 60000, 'sabah');
+        await merkezdeAc(/vakti girdi/i);
         cek('36-sabah-girdi');
+        s.idb('ui', 'button', 'HOME');
     });
     [process.env.TZ, process.env.SIMCTL_CHILD_TZ] = eskiDilim;
     for (const ad of ['TZ', 'SIMCTL_CHILD_TZ']) if (process.env[ad] === 'undefined') delete process.env[ad];
@@ -196,8 +199,20 @@ async function sahurdaAc(dk) {
         s.simctl('status_bar', UDID || 'booted', 'override', '--time', '09:41');
         await bekle(3000);
         s.simctl('location', UDID || 'booted', 'set', '39.9043,41.2679');
-        await bildirimiBekle(/vakitlerine geçildi|Erzurum|erken/i, 4 * 60000, 'sehir');
+        const kalip = /vakitlerine geçildi|Erzurum|erken/i;
+        // Bolge cikisi gelmezse uygulama yeniden acilir: bolge kurulurken disarida oldugu gorulur.
+        let yer = await bildirimiBekle(kalip, 3 * 60000, 'sehir');
+        if (!yer) {
+            await s.yenidenBaslat();
+            cek('37-sehir-ici');
+            s.idb('ui', 'button', 'HOME');
+            yer = await bildirimiBekle(kalip, 90000, 'sehir, yeniden acilis');
+        }
+        cek('37-sehir-seridi');
+        await merkezdeAc(kalip);
         cek('37-sehir-bildirimi');
+        const kap = s.simctl('get_app_container', UDID || 'booted', BUNDLE, 'data').trim();
+        fs.cpSync(path.join(kap, 'Library', 'Application Support', BUNDLE, 'RCTAsyncLocalStorage_V1'), path.join(cikis, 'agac', 'sehir-depo'), { recursive: true });
     });
     s.simctl('location', UDID || 'booted', 'set', '41.0082,28.9784');
 
