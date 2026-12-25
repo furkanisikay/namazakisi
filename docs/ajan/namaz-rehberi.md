@@ -21,12 +21,14 @@ Ne zaman okunur: `NamazRehberiSayfasi`, `assets/rehber/`, `scripts/rehber/` ya d
 
 ## Kılınış: tek başına, imama uyarak, sonradan katılarak
 - Seçim `Secenek`'tedir (`imam`, `yetisme`); niyet adımında ve rekât satırına dokununca açılan pencerede yapılır. Adımları sayfa değil `adimlariKur` kurar.
+- **İmama uyma seçimi SAKLANMAZ:** dün camide seçen, bugün evde tek başına Fâtiha'yı atlardı. Sayfa tek başına açılır, Camideyken imamla (`ayar.camide`). Konu olarak açılan pencere de seçim yapmaz, yalnız sorar. İmama uyarken rekât düğmesi "İmamla 1. rekât" yazar. Nöbetçi: `namazRehberi.test.ts`.
 - **Ses göstergesi** (`Adim.ses`) üç durumdur: kendi duyacağı kadar (`gizli`), sesli de okunur (`serbest`), imam sesli okur siz dinlersiniz (`dinle`). Sabah, akşam ve yatsının ilk iki rekâtı, cuma ve bayramda imam açıktan okur; imama uyan kıyamda Fâtiha ve sûre okumaz, Sübhâneke, tesbihler ve son oturuşu kendi duyacağı kadar okur.
 - **Sonradan katılan (mesbûk):** imamla oturuşta yalnız Tahiyyat okunur, imam iki yana selam verince selam vermeden kalkılır; rükûsuna yetişilen rekât kılınmış sayılır. Kaçan rekâtlar okuma bakımından baştan, oturuş bakımından sondan sayılır (akşamın son rekâtına yetişen iki rekâtın arasında da oturur). Kaynak: Diyanet İlmihali, "Mesbûk".
 - Oturuşta beden kameraya sığmazsa `uygulama.js > beden()` eşiği (+32) kamerayı kaydırır; eşiği küçültme, baş kesilir.
 
 ## Sehiv ve tilavet secdesi
 - İkisi `NAMAZLAR`'da kendi kaydıdır. "Yanıldınız mı?" penceresi (`konu: 'yanilma'`) hangi yanılmada ne yapılacağını söyler; imama uyan kendi yanılması için sehiv secdesi yapmaz.
+- İkisinin ilk adımı önce nedenini söyler (`sehivNeden`, `tilavetNeden`), sonra ne yapılacağını. Kaynak: Diyanet İlmihali, "Sehiv Secdesi" ve "Tilâvet Secdesi".
 - Tilavet secdesinin kalkışında eller bağlanmaz: `dogrul` ve `sal` parçalarını `klip.js` kalkış ve selamdan keser, figür dosyasında adları yoktur.
 - `SECDE_AYETLERI` on dört ayettir. Günün ayeti bunlardan biriyse sayfasında tilavet secdesi satırı çıkar.
 

@@ -13,7 +13,6 @@ export type RehberTercihi = {
   isaretler?: Record<string, boolean>;
   ipucu?: boolean;
   gorunum?: Record<string, boolean>;
-  imam?: boolean;
   sureler?: Record<string, string>;
   tesbihat?: string;
 };

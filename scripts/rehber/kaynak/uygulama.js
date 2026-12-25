@@ -18,8 +18,8 @@ const sakla = (anahtar, deger) => gonder({ tur: 'sakla', anahtar, deger }), sakl
 const dar = matchMedia('(max-width:859px)'), RTL = ayar.rtl ? -1 : 1; // sağdan sola dilde düğme sütunları yer değiştirir
 // no: adım, t: adımın başından saniye, akis: baştan sona oynuyor, oyna: zaman ilerliyor (akış ya da tek adım), kare: son çizilen kare
 const H = { cins: saklanan.cins === 'kadin' ? 'kadin' : 'erkek', namaz: [ayar.namaz, ayar.simdi?.id].find(n => n in NAMAZLAR) || 'sabah', sira: 0, tur: 1, no: 0, t: 0, a: [], g: [], oyna: false, akis: false, yavas: false, odak: 'butun' };
-// kişinin seçimleri; yetisme: imama kaçıncı rekâtta yetişti (0: baştan), vakit: tesbihat tek başına açılınca hangi namazınki (sıradakinden önceki)
-const S = { imam: !!(ayar.camide || saklanan.imam), yetisme: 0, sureler: { ...saklanan.sureler }, cenaze: 'erkek', tesbihat: saklanan.tesbihat || 'normal', vakit: VAKITLER[((ayar.simdi?.id === 'cuma' ? 1 : Math.max(0, VAKITLER.indexOf(ayar.simdi?.id))) + 4) % 5] };
+// kişinin seçimleri; imam saklanmaz: ertesi gün evde tek başına kılan Fâtiha'yı atlamasın. yetisme: imama kaçıncı rekâtta yetişti (0: baştan), vakit: tesbihat tek başına açılınca hangi namazınki (sıradakinden önceki)
+const S = { imam: !!ayar.camide, yetisme: 0, sureler: { ...saklanan.sureler }, cenaze: 'erkek', tesbihat: saklanan.tesbihat || 'normal', vakit: VAKITLER[((ayar.simdi?.id === 'cuma' ? 1 : Math.max(0, VAKITLER.indexOf(ayar.simdi?.id))) + 4) % 5] };
 const G = { ar: true, ok: true, an: true, kulaklik: false, ...saklanan.gorunum }; // Arapça, okunuş, anlam; ses yalnız kulaklıktan
 const I = { acik: true, goz: true, el: true, ayak: false, gov: false, ...saklanan.isaretler }; // yön işaretleri: ana düğme ve dört tür
 let sahne, kisi = {}, isler;
@@ -79,7 +79,7 @@ const kac = b => b.aralik || (b.rekat ? String(b.rekat * (b.yinele || 1)) : '');
 const cip = (n, b) => `<span>${b.rekat && bolumAdi(n, b) === namazAdi(n) ? rakam(M.rekatSayi.replace('{n}', kac(b))) : `${bolumAdi(n, b)}${kac(b) && `<b>${rakam(kac(b))}</b>`}`}</span>`, ozet = n => `<span class="cip">${NAMAZLAR[n].filter(b => b.rekat).map(b => cip(n, b)).join('')}</span>`;
 // teravih ve evvâbîn ikişer rekât kılınır: aynı bölüm `yinele` kez döner, rekât numarası turla ilerler
 const rekatAdi = r => doldur(M.rekat, { n: r + (H.tur - 1) * H.b.rekat }), turVar = () => H.tur < (H.b.yinele || 1);
-const rekatYazi = a => a.etiket ? doldur(M.etiket[a.etiket.kim], { n: a.etiket.n }) : a.rekat ? rekatAdi(a.rekat) : '';
+const rekatYazi = a => a.etiket || (a.rekat && uyanMi(H.b, S)) ? doldur(M.etiket[a.etiket?.kim || 'imam'], { n: a.etiket?.n || a.rekat }) : a.rekat ? rekatAdi(a.rekat) : '';
 // imama sonradan yetişmek yalnız ilk selamın rekâtlarını değiştirir
 const adimlar = (namaz, sira, tur) => bolumKur(namaz, sira, { ...S, yetisme: tur > 1 ? 0 : S.yetisme, tesrik: !!ayar.tesrik?.includes(namaz) });
 /** Bölümü baştan kurar. no: açılacak adım, tur: kaçıncı selamın rekâtları */
@@ -136,15 +136,22 @@ function okumaYaz(a, o, i) {
 const N33 = 33, tane = Array.from({ length: N33 }, (_, i) => { const u = (i + .5) / N33 * 6.28319 - 1.5708; return `<circle cx="${(60 + 50 * Math.cos(u)).toFixed(1)}" cy="${(60 + 50 * Math.sin(u)).toFixed(1)}" r="4.1"/>`; }).join('');
 /** Namaz nasıl kılınıyor: tek başına, imamla ya da imama sonradan yetişerek. Niyet adımında ve rekât düğmesinin penceresinde aynıdır. */
 const kilinisVar = () => H.b.imam && H.namaz !== 'cenaze', kilinisi = () => uyanMi(H.b, S) ? (S.yetisme && yetismeler(H.namaz, H.b).length ? 2 : 1) : 0;
-function kilinis() {
-  if (!kilinisVar()) return ''; const k = kilinisi(), y = H.tur < 2 ? yetismeler(H.namaz, H.b) : [];
+/** Sonradan katılanın rekâtları kılınış sırasıyla: imamla kılınanlar dolu, kendi kılacakları boş. */
+function rekatCizgisi() {
+  const l = S.yetisme ? H.a.filter((a, i) => a.etiket && a.rekat && a.rekat !== H.a[i - 1]?.rekat) : [];
+  return l.length ? `<ol class="rekatlar">${l.map(({ etiket: e }) => `<li class="${e.kim}" aria-label="${doldur(M.etiket[e.kim], { n: e.n })}">${cizgi(NIK[e.kim === 'imam' ? 'cemaat' : 'kisi'])}${rakam(e.n)}</li>`).join('')}</ol>` : '';
+}
+function kilinis(k = kilinisi()) {
+  if (!kilinisVar()) return ''; const y = H.tur < 2 ? yetismeler(H.namaz, H.b) : [];
   return ikili('imam', [...(H.b.imam === 'olur' ? [[0, M.secim.yalniz]] : []), [1, M.secim.uyan], ...(y.length ? [[2, M.secim.sonradan]] : [])], k)
-    + (k === 2 ? ikili('yetis', y.map(n => [n, n > H.b.rekat ? M.secim.sonRuku : doldur(M.rekat, { n })]), S.yetisme, M.secim.kacinci) + `<p class="an not">${M.secim.rukuNot}</p>` : '') + (k ? `<p class="an not">${M.secim.uyanNot}</p>` : '');
+    + (k === 2 ? ikili('yetis', y.map(n => [n, n > H.b.rekat ? M.secim.sonRuku : doldur(M.rekat, { n })]), S.yetisme, M.secim.kacinci) + rekatCizgisi() + `<p class="an not">${M.secim.rukuNot} ${doldur(M.secim.rukuSec, { uyan: M.secim.uyan })}</p>` : '') + (k ? `<p class="an not">${M.secim.uyanNot}</p>` : '');
 }
 const duzey = d => d ? `<button class="duzey" data-duzey="${d}">${cizgi(NIK[d])}${M.ses[d]}</button>` : '', sor = `<button class="kucuk sor" data-konu="yanilma">${cizgi(NIK.yanilma)}${M.yanilma.baslik}</button>`;
 function adimYaz(a, g) {
   const ilk = a === g.a[0], ad = adimAdi(a), degis = a.yap === 'sure' ? `<button class="kucuk" id="degistir">${M.dugme.degistir}</button>` : '', yap = ilk && H.odak !== 'butun' ? yakinMetni(bitis(a), H.odak, H.cins) : yapMetni(a, H.cins);
-  let y = ad === g.ad ? '' : `<h2>${ad}${degis}</h2>`; if (yap) y += `<p class="yap">${yap}</p>`;
+  let y = ad === g.ad ? '' : `<h2>${ad}${degis}</h2>`;
+  if (a.yap === 'sehivBas' || a.yap === 'tilavetBas') y += `<p class="neden">${M.secim[a.yap === 'sehivBas' ? 'sehivNeden' : 'tilavetNeden']}</p>`;
+  if (yap) y += `<p class="yap">${yap}</p>`;
   if (a.durus === 'niyet') y += `<p class="niyet">“${niyet(H.namaz, H.b, uyanMi(H.b, S))}”</p><p class="an">${M.niyet.kalben}</p>` + kilinis();
   if (a.yap === 'tilavetBas') y += `<p class="soru">${M.secim.secdeAyetleri}</p><p class="cip">${SECDE_AYETLERI.map(([, n, tr, ar]) => `<span>${adOku(tr, ar)}<b>${rakam(n)}</b></span>`).join('')}</p>`;
   if (a.yap === 'tesbihatBas') y += ikili('tesbihat', Object.entries(M.tesbihatTur), S.tesbihat) + `<p class="an not">${M.tesbihatNot[S.tesbihat]}</p>` + (H.namaz === 'tesbihat' && S.tesbihat === 'buyuk' ? ikili('vakit', VAKITLER.map(v => [v, namazAdi(v)]), S.vakit) : '');
@@ -327,17 +334,18 @@ const konular = { kilinis: [M.secim.sonradan, M.secim.rukuNot, 'cemaat'], yanilm
 const konuSatiri = k => { const [ad, n, ik] = konular[k]; return `<button class="nm" data-konu="${k}">${cizgi(NIK[ik])}<span><b>${ad}</b><small>${n}</small></span></button>`; };
 function konu(k) {
   if (k === 'yanilma') {
-    $('yanilmalar').innerHTML = Object.keys(M.yanilma.soru).map(d => { const y = ['sunnet', 'imam', 'suphe'].includes(d); return `<details name="y"><summary>${M.yanilma.soru[d]}</summary><p>${M.yanilma.cevap[d]}</p><p class="cip${y ? '' : ' var'}"><span>${y ? M.yanilma.gerekmez : M.namaz.sehiv}</span></p></details>`; }).join(''); ac('yanilma');
+    $('yanilmalar').innerHTML = Object.keys(M.yanilma.soru).map(d => { const y = ['sunnet', 'imam', 'suphe'].includes(d); return `<details name="y"><summary>${M.yanilma.soru[d]}</summary><p>${M.yanilma.cevap[d]}</p><p class="cip"><span>${y ? M.yanilma.gerekmez : M.namaz.sehiv}</span></p></details>`; }).join(''); ac('yanilma');
   } else if (k === 'kilinis') {
     if (!yetismeler(H.namaz, H.b).length) { const n = NAMAZLAR[H.namaz].findIndex(b => yetismeler(H.namaz, b).length); n < 0 ? kur('ogle', 1) : kur(H.namaz, n); }
-    if (!S.yetisme) yetis(2); kilinisYaz(); ac('kilinis');
+    kilinisYaz(2); ac('kilinis'); // seçim yapmadan sorar: konuyu yalnız okuyanın namazı değişmez
   }
 }
-const kilinisYaz = () => { $('kilinisic').innerHTML = kilinis(); };
+const kilinisYaz = k => { $('kilinisic').innerHTML = kilinis(k); };
 /** tur: 0 tek başına, 1 imamla, 2 imama sonradan; yer: yetiştiği rekât */
 function yetis(tur, yer) {
-  const a = H.a[H.no]; S.yetisme = tur === 2 ? yer || yetismeler(H.namaz, H.b)[0] : 0; if (H.b.imam === 'olur') { S.imam = tur > 0; sakla('imam', S.imam); }
+  const a = H.a[H.no]; S.yetisme = tur === 2 ? yer || yetismeler(H.namaz, H.b)[0] : 0; if (H.b.imam === 'olur') S.imam = tur > 0;
   const yeni = S.yetisme ? 0 : adimlar(H.namaz, H.sira, H.tur).findIndex(x => x.rekat === a.rekat && x.durus === a.durus); yenidenKur(Math.max(0, yeni));
+  const k = $('oku'), o = tur === 2 && k.querySelector('[data-yetis]'); if (o) k.scrollTop += o.parentNode.previousElementSibling.getBoundingClientRect().top - k.getBoundingClientRect().top - 18; // yeni soru görünür yerde açılsın
 }
 
 /* arama: ad, açıklama ve içinde okunanlar; büyük küçük harf ve işaret ayırmaz */
@@ -353,7 +361,7 @@ function suz() {
 }
 const satir = id => { const n = M.not[id] || ayar.aciklama?.[id]; return `<button class="nm" data-n="${id}"${id === H.namaz ? ' aria-current="true"' : ''}>${namazIkon(id)}<span><b>${namazAdi(id)}</b>${NAMAZLAR[id].some(b => b.rekat) ? ozet(id) : ''}${n ? `<small>${n}</small>` : ''}</span></button>`; };
 function namazlariYaz() {
-  const b = (m, l) => `<h3>${m}</h3>${l.map(satir).join('')}`, s = ayar.simdi;
+  const b = (m, l) => `<h3>${m}</h3>${l.map(satir).join('')}`, s = ayar.simdi && { ...ayar.simdi, id: ayar.simdi.id === 'cuma' && H.cins === 'kadin' ? 'ogle' : ayar.simdi.id }; // figür burada da değişir
   $('namazliste').innerHTML = (s ? `<button class="nm simdi" data-n="${s.id}">${namazIkon(s.id)}<span><small>${M.secim.simdi}${s.saat ? `, ${s.saat}` : ''}</small><b>${namazAdi(s.id)}</b>${ozet(s.id)}</span></button>` : '') + b(M.secim.besVakit, VAKITLER) + b(M.secim.sonra, ['tesbihat', 'tesrik']) + b(M.secim.konular, ['sehiv', 'tilavet']).replace('</h3>', '</h3>' + Object.keys(konular).map(konuSatiri).join('')) + b(M.secim.diger, ['vitir', 'cuma', 'teravih', 'bayram', 'cenaze']) + b(M.secim.nafile, NAFILELER);
 }
 function sureleriYaz() { const id = H.a.find(a => a.no === H.sureAdim).ad; $('sureliste').innerHTML = KISA_SURELER.map(s => `<button class="nm sr" data-sure="${s}" aria-pressed="${s === id}"><span><b>${okumaAdi(s)}</b><small class="ar" lang="ar" dir="rtl">${okuma(s).satirlar[0].ar}</small></span></button>`).join(''); }
