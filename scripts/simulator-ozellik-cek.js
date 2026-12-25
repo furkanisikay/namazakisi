@@ -142,7 +142,9 @@ async function bolum(ad, fn) {
     // Uygulamanin KENDI planladigi bildirim, kilit ekraninda: resim ekinin paketten geldigini kanitlar.
     await bolum('bildirim', async () => {
         await temizAcilis('bildirim');
-        await bekle(10000);
+        // Izin ilk acilista verilir; plan izinliyken yeniden kurulsun.
+        await s.yenidenBaslat();
+        await bekle(15000);
         s.idb('ui', 'button', 'LOCK');
         let bildirim = null;
         for (let i = 0; i < 12 && !bildirim; i++) {
@@ -150,6 +152,8 @@ async function bolum(ad, fn) {
             bildirim = bul(await agac(`bildirim-${i}`), /namaz ak[ıi][şs][ıi]/i);
         }
         cek('60-bildirim-kapali');
+        console.log(s.simctl('spawn', UDID || 'booted', 'log', 'show', '--last', '4m', '--style', 'compact', '--predicate',
+            'eventMessage CONTAINS "namazakisi" AND (eventMessage CONTAINS[c] "notification request" OR eventMessage CONTAINS[c] "attachment")').split('\n').slice(-30).join('\n'));
         if (!bildirim) return;
         const c = s.cerceve(bildirim);
         s.idb('ui', 'tap', String(Math.round(c.x + c.w / 2)), String(Math.round(c.y + c.h / 2)), '--duration', '1.2');
