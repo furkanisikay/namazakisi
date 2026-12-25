@@ -13,7 +13,6 @@ export const yasayanSeri: Sozluk['yasayanSeri'] = {
   kural: 'La fiecare 7 zile complete primiți o protecție, cel mult 2. Se folosește singură când o zi rămâne incompletă.',
   erken: '{vakit} este aici cu {sure} mai devreme',
   gec: '{vakit} este aici cu {sure} mai târziu',
-  sehirGovde: '{yer} {saat}, acasă {ev}',
   teheccudVar: 'Este timp și pentru Tahajjud.',
   nasilKilinir: 'Cum se face',
   teheccudKildim: 'Am făcut Tahajjud',

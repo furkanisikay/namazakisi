@@ -89,11 +89,11 @@ describe('seri bildirimleri', () => {
     expect(b.map((x) => x.kimlik)).toEqual(['seri_koruma_2026-06-11', 'seri_koruma_2026-06-12', 'seri_koruma_2026-06-13']);
     expect(b[0]).toMatchObject({
       an: new Date(ogle('2026-06-12') + 20 * DK),
-      baslik: '25 günlük seriniz duruyor',
-      govde: 'Dün boş kalan vakit oldu, bir koruma seriyi tuttu. Kalan koruma: 1',
+      baslik: '25 günlük serin yerinde duruyor',
+      govde: 'Dün boş vakit kalmıştı, koruman yetişti. Kalan koruma: 1',
     });
-    expect(b[1].govde).toContain('Bugünü tamamladığınızda');
-    expect(b[2].baslik).toBe('Seriniz buz tuttu, silinmedi');
+    expect(b[1].govde).toContain('Kalan koruma: 0');
+    expect(b[2].baslik).toBe('Seri buz tuttu, silinmedi');
   });
 
   test('dün kapanana kadar eksikse bugün için; dün tamamlanınca bildirim ileri kayar', () => {

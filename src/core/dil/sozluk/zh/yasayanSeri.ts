@@ -13,7 +13,6 @@ export const yasayanSeri: Sozluk['yasayanSeri'] = {
   kural: '每完成 7 整天获得一次保护，最多 2 次。某天未完成时会自动使用。',
   erken: '{vakit}在这里早{sure}',
   gec: '{vakit}在这里晚{sure}',
-  sehirGovde: '{yer} {saat}，家里 {ev}',
   teheccudVar: '也有时间礼夜间拜。',
   nasilKilinir: '怎么礼',
   teheccudKildim: '我礼了夜间拜',

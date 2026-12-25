@@ -13,7 +13,6 @@ export const yasayanSeri: Sozluk['yasayanSeri'] = {
   kural: 'Ҳар 7 рӯзи пурра як ҳифз медиҳад, ҳадди аксар 2. Агар рӯз нопурра монад, худаш истифода мешавад.',
   erken: '{vakit} ин ҷо {sure} барвақттар',
   gec: '{vakit} ин ҷо {sure} дертар',
-  sehirGovde: '{yer} {saat}, дар хона {ev}',
   teheccudVar: 'Барои таҳаҷҷуд ҳам вақт ҳаст.',
   nasilKilinir: 'Чӣ тавр хонда мешавад',
   teheccudKildim: 'Таҳаҷҷуд хондам',

@@ -13,7 +13,6 @@ export const yasayanSeri: Sozluk['yasayanSeri'] = {
   kural: 'Nna 7 biara a ɛwie pɛyɛ ma wo banbɔ baako, ɛnsen 2. Sɛ da bi nwie a, ɛno ara de di dwuma.',
   erken: '{vakit} di kan {sure} wɔ ha',
   gec: '{vakit} ka akyi {sure} wɔ ha',
-  sehirGovde: '{yer} {saat}, fie {ev}',
   teheccudVar: 'Tahajud nso bere wɔ hɔ.',
   nasilKilinir: 'Sɛnea wɔyɛ',
   teheccudKildim: 'Mayɛ Tahajud',

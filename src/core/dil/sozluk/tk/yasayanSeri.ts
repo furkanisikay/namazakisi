@@ -13,7 +13,6 @@ export const yasayanSeri: Sozluk['yasayanSeri'] = {
   kural: 'Her 7 doly günde bir gorag ýygnalýar, iň köpi 2. Gün doly bolmasa, özi ulanylýar.',
   erken: '{vakit} bu ýerde {sure} ir',
   gec: '{vakit} bu ýerde {sure} giç',
-  sehirGovde: '{yer} {saat}, öýde {ev}',
   teheccudVar: 'Tehejjüd üçin hem wagt bar.',
   nasilKilinir: 'Nähili okalýar',
   teheccudKildim: 'Tehejjüd okadym',

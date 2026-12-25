@@ -13,7 +13,6 @@ export const yasayanSeri: Sozluk['yasayanSeri'] = {
   kural: 'Сваких 7 потпуних дана доноси једну заштиту, највише 2. Користи се сама када дан остане непотпун.',
   erken: '{vakit} је овде {sure} раније',
   gec: '{vakit} је овде {sure} касније',
-  sehirGovde: '{yer} {saat}, код куће {ev}',
   teheccudVar: 'Има времена и за ноћни намаз.',
   nasilKilinir: 'Како се клања',
   teheccudKildim: 'Клањан ноћни намаз',

@@ -13,7 +13,6 @@ export const yasayanSeri: Sozluk['yasayanSeri'] = {
   kural: 'প্ৰতি 7 সম্পূৰ্ণ দিনত এটা সুৰক্ষা জমা হয়, সৰ্বাধিক 2টা। কোনো দিন অসম্পূৰ্ণ ৰ’লে নিজে নিজে ব্যৱহাৰ হয়।',
   erken: '{vakit} ইয়াত {sure} আগতে',
   gec: '{vakit} ইয়াত {sure} পিছত',
-  sehirGovde: '{yer} {saat}, ঘৰত {ev}',
   teheccudVar: 'তাহাজ্জুদৰ বাবেও সময় আছে।',
   nasilKilinir: 'কেনেকৈ পঢ়িব',
   teheccudKildim: 'তাহাজ্জুদ পঢ়িলোঁ',

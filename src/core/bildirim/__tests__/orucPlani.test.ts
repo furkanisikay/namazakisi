@@ -69,7 +69,7 @@ describe('sahur ve teheccüd', () => {
 
     it('imsaka 30 dk ve üstü varsa yalnız ilk bildirim teheccüdü anar', () => {
         const [ilk, ikinci] = plan(ekAdim(60), ekAdim(35));
-        expect(ilk.govde).toContain('Teheccüd için de vakit var.');
+        expect(ilk.govde).toContain('Kalkmışken iki rekât teheccüd de kıl.');
         expect(ikinci.govde).not.toContain('Teheccüd');
         expect(plan(ekAdim(29))[0].govde).not.toContain('Teheccüd');
     });
@@ -77,7 +77,7 @@ describe('sahur ve teheccüd', () => {
     it('imsakta sessiz "yatmadan kıl"; "vakit girdi" bildirimi açıksa ikincisi kurulmaz', () => {
         const p = plan(ekAdim(60), ekAdim(20));
         expect(sahurEkleriOlustur(p, false)).toEqual([
-            expect.objectContaining({ tur: 'sabah', zaman: p[0].imsak, baslik: 'Sabah vakti girdi', govde: 'Yatmadan kıl.' }),
+            expect.objectContaining({ tur: 'sabah', zaman: p[0].imsak, baslik: 'Sabah vakti girdi', govde: 'Kıl, öyle uyu.' }),
         ]);
         expect(sahurEkleriOlustur(p, true)).toEqual([]);
     });

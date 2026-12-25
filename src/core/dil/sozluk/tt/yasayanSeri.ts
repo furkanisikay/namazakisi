@@ -13,7 +13,6 @@ export const yasayanSeri: Sozluk['yasayanSeri'] = {
   kural: 'Һәр 7 тулы көндә бер саклау җыела, иң күбе 2. Көн тулы булмаса, үзе кулланыла.',
   erken: '{vakit} монда {sure} иртәрәк',
   gec: '{vakit} монда {sure} соңрак',
-  sehirGovde: '{yer} {saat}, өйдә {ev}',
   teheccudVar: 'Тәһәҗҗүдкә дә вакыт бар.',
   nasilKilinir: 'Ничек укыла',
   teheccudKildim: 'Тәһәҗҗүд укыдым',

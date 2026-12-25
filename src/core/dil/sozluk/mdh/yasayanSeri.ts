@@ -13,7 +13,6 @@ export const yasayanSeri: Sozluk['yasayanSeri'] = {
   kural: 'Uman 7 a tarutup a gay na aden isa a lidung, taman sa 2. Magamit bun amayka kulang su gay.',
   erken: '{vakit} na nauna sa {sure} siya',
   gec: '{vakit} na naulian sa {sure} siya',
-  sehirGovde: '{yer} {saat}, sa walay {ev}',
   teheccudVar: 'Aden pan oras para sa Tahajjud.',
   nasilKilinir: 'Panun i kasambayang',
   teheccudKildim: 'Midsambayang ako sa Tahajjud',

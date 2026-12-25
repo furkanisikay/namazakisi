@@ -154,8 +154,7 @@ export const seriBildirimleriOlustur = (g: CizelgeGirdisi): SeriBildirimi[] => {
     const kimlik = `${SERI_KORUMA_ID_ONEKI}${kapanan}`;
     if (sonra.korunan === kapanan) {
       const seri = sayili(metin().anaEkran.genis.seriErisim, sonra.sayi);
-      const kalan = sonra.koruma > 0 ? bicim(m.kalanKoruma, { n: sonra.koruma }) : metin().seri.toparlanma.bugun;
-      sonuc.push({ kimlik, an, baslik: bicim(m.duruyor, { seri }), govde: `${m.korunduGovde} ${kalan}` });
+      sonuc.push({ kimlik, an, baslik: bicim(m.duruyor, { seri }), govde: `${m.korunduGovde} ${bicim(m.kalanKoruma, { n: sonra.koruma })}` });
     } else if (sonra.buz === 'buzlu' && !ozetle(g, gun, false).buz) {
       sonuc.push({ kimlik, an, baslik: m.buzBaslik, govde: m.buzGovde });
       break;

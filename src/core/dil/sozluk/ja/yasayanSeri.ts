@@ -13,7 +13,6 @@ export const yasayanSeri: Sozluk['yasayanSeri'] = {
   kural: '7日すべて終えるごとに保護が一つ増え、最大2つまで。終わらない日があると自動で使われます。',
   erken: '{vakit}はここでは{sure}早い',
   gec: '{vakit}はここでは{sure}遅い',
-  sehirGovde: '{yer} {saat}、自宅 {ev}',
   teheccudVar: 'タハッジュドの時間もあります。',
   nasilKilinir: '礼拝のしかた',
   teheccudKildim: 'タハッジュドを礼拝しました',

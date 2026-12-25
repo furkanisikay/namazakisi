@@ -13,7 +13,6 @@ export const yasayanSeri: Sozluk['yasayanSeri'] = {
   kural: 'Kila siku 7 kamili hukupa kinga moja, zisizidi 2. Hutumika yenyewe siku inapobaki pungufu.',
   erken: '{vakit} hapa ni mapema kwa {sure}',
   gec: '{vakit} hapa ni baadaye kwa {sure}',
-  sehirGovde: '{yer} {saat}, nyumbani {ev}',
   teheccudVar: 'Kuna muda wa Tahajjud pia.',
   nasilKilinir: 'Jinsi ya kuswali',
   teheccudKildim: 'Nimeswali Tahajjud',

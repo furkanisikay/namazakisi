@@ -8,7 +8,7 @@ appId: com.furkanisikay.namazakisi
     timeout: 3000
 - takeScreenshot: ozk/35-buz-ana-ekran
 - tapOn:
-    text: "(Seri|Toparlanma modu|Streak|Recovery mode): .*"
+    text: "((Seri|Streak): .*|Buzun altında|Buz çözülüyor.*|Under the ice|Ice melting.*)"
 - waitForAnimationToEnd:
     timeout: 3000
 - takeScreenshot: ozk/35-buz-karti

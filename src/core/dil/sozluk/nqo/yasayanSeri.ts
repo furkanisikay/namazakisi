@@ -13,7 +13,6 @@ export const yasayanSeri: Sozluk['yasayanSeri'] = {
   kural: 'ߟߏ߲߫ ߘߝߊߣߍ߲߫ 7 ߓߍ߯ ߦߋ߫ ߟߊߞߊ߲ߘߊߟߌ߫ ߞߋߟߋ߲߫ ߘߌ߫ ߟߊ߫߸ ߝߏ߫ 2. ߟߏ߲ ߕߍ߫ ߘߝߊ߫ ߕߎߡߊ ߡߍ߲߸ ߊ߬ ߦߋ߫ ߟߊߓߊ߯ߙߊ߫ ߟߊ߫ ߊ߬ ߖߘߍ߬ ߡߊ߬.',
   erken: '{vakit} ߦߋ߫ ߢߍ߫ ߦߊ߲߬ ߠߊ߫ {sure}',
   gec: '{vakit} ߦߋ߫ ߞߐ߫ ߦߊ߲߬ ߠߊ߫ {sure}',
-  sehirGovde: '{yer} {saat}، ߟߎ ߘߐ߫ {ev}',
   teheccudVar: 'ߕߊߤߊߖߎߘߎ ߝߣߊ߫ ߥߊ߯ߕߌ ߦߋ߫ ߦߋ߲߬.',
   nasilKilinir: 'ߊ߬ ߛߊߟߌ ߢߊ',
   teheccudKildim: 'ߒ ߓߘߊ߫ ߕߊߤߊߖߎߘߎ ߞߍ߫',

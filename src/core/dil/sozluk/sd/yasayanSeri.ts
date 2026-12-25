@@ -13,7 +13,6 @@ export const yasayanSeri: Sozluk['yasayanSeri'] = {
   kural: 'هر 7 پورن ڏينهن تي هڪ بچاءُ ملي ٿو، وڌ ۾ وڌ 2. ڏينهن اڻپورو رهي ته پاڻهي استعمال ٿئي ٿو.',
   erken: '{vakit} هتي {sure} اڳ',
   gec: '{vakit} هتي {sure} پوءِ',
-  sehirGovde: '{yer} {saat}، گهر {ev}',
   teheccudVar: 'تهجد لاءِ به وقت آهي.',
   nasilKilinir: 'ڪيئن پڙهجي',
   teheccudKildim: 'تهجد پڙهي ورتي',

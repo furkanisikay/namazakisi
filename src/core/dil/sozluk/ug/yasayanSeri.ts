@@ -13,7 +13,6 @@ export const yasayanSeri: Sozluk['yasayanSeri'] = {
   kural: 'ھەر 7 تولۇق كۈندە بىر قوغداش يىغىلىدۇ، ئەڭ كۆپ 2. كۈن تولۇق بولمىسا، ئۆزى ئىشلىتىلىدۇ.',
   erken: '{vakit} بۇ يەردە {sure} بۇرۇن',
   gec: '{vakit} بۇ يەردە {sure} كېيىن',
-  sehirGovde: '{yer} {saat}، ئۆيدە {ev}',
   teheccudVar: 'تەھەججۇدقىمۇ ۋاقىت بار.',
   nasilKilinir: 'قانداق ئوقۇلىدۇ',
   teheccudKildim: 'تەھەججۇد ئوقۇدۇم',

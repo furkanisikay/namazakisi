@@ -12,8 +12,8 @@ const ogleSonrasi = (() => {
 describe('sehirAni', () => {
   it('sıradaki vaktin evdeki saatle farkını söyler', () => {
     const an = sehirAni(ERZURUM, { ilce: 'Palandöken', il: 'Erzurum' }, ISTANBUL, ogleSonrasi);
-    expect(an?.baslik).toMatch(/^İkindi burada \d+ dk erken$/);
-    expect(an?.govde).toMatch(/^Erzurum \d\d:\d\d, evde \d\d:\d\d$/);
+    expect(an?.baslik).toContain('Palandöken, Erzurum');
+    expect(an?.govde).toMatch(/^İkindi burada \d+ dk erken: \d\d:\d\d$/);
     expect(an?.farkDk).toBeLessThan(-30);
   });
 
@@ -23,6 +23,6 @@ describe('sehirAni', () => {
 
   it('yatsı girdikten sonra ertesi sabaha bakar', () => {
     const gece = new Date(2027, 1, 9, 23, 0);
-    expect(sehirAni(ERZURUM, { ilce: '', il: 'Erzurum' }, ISTANBUL, gece)?.baslik).toMatch(/^Sabah burada/);
+    expect(sehirAni(ERZURUM, { ilce: '', il: 'Erzurum' }, ISTANBUL, gece)?.govde).toMatch(/^Sabah burada/);
   });
 });

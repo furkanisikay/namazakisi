@@ -13,7 +13,6 @@ export const yasayanSeri: Sozluk['yasayanSeri'] = {
   kural: 'Kas 7 pilnas dienas gaunate vieną apsaugą, daugiausia 2. Ji panaudojama pati, kai diena lieka nepilna.',
   erken: '{vakit} čia {sure} anksčiau',
   gec: '{vakit} čia {sure} vėliau',
-  sehirGovde: '{yer} {saat}, namuose {ev}',
   teheccudVar: 'Yra laiko ir Tahadžudui.',
   nasilKilinir: 'Kaip atliekama',
   teheccudKildim: 'Atlikau Tahadžudą',

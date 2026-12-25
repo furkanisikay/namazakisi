@@ -48,10 +48,10 @@ const KAPATILACAK =
     );
 /**
  * Ana ekran capasi — Maestro akislariyla AYNI: header'daki seri dugmesi ("Seri: N gün";
- * toparlanma modunda "Toparlanma modu: …"). Kible Dalga 4'ten beri sekmedir.
+ * buzda "Buzun altında"). Kible Dalga 4'ten beri sekmedir.
  */
 const ANA_EKRAN_CAPASI = new RegExp(
-    `^(?:${sablon('Seri: {n} gün')}|${sablon('Toparlanma modu: {tamamlanan}/{hedef} gün tamamlandı')})`,
+    `^(?:${sablon('Seri: {n} gün')}|${sablon('Buzun altında')}|${sablon('Buz çözülüyor, bir tam gün daha')})`,
     'i',
 );
 

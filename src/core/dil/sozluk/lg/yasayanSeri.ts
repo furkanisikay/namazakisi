@@ -13,7 +13,6 @@ export const yasayanSeri: Sozluk['yasayanSeri'] = {
   kural: 'Buli nnaku 7 enjjuvu ziwa obukuumi bumu, obutasukka 2. Bwekozesa bwokka olunaku bwe lutajjula.',
   erken: '{vakit} wano esooka {sure}',
   gec: '{vakit} wano elwawo {sure}',
-  sehirGovde: '{yer} {saat}, awaka {ev}',
   teheccudVar: 'Obudde bwa Tahajjud nabwo weebuli.',
   nasilKilinir: 'Engeri gy’esaalibwa',
   teheccudKildim: 'Nsaaze Tahajjud',

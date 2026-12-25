@@ -13,7 +13,6 @@ export const yasayanSeri: Sozluk['yasayanSeri'] = {
   kural: 'Her 7 rojên temam parastinekê didin, herî zêde 2. Dema rojek kêm bimîne, bixwe tê bikaranîn.',
   erken: '{vakit} li vir {sure} zûtir e',
   gec: '{vakit} li vir {sure} derengtir e',
-  sehirGovde: '{yer} {saat}, li malê {ev}',
   teheccudVar: 'Ji bo teheccudê jî wext heye.',
   nasilKilinir: 'Çawa tê kirin',
   teheccudKildim: 'Min teheccud kir',

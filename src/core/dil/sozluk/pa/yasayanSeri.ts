@@ -13,7 +13,6 @@ export const yasayanSeri: Sozluk['yasayanSeri'] = {
   kural: 'ہر 7 پورے دناں تے اک بچاء ملدا اے، ودھ توں ودھ 2۔ دن ادھورا رہ جاوے تے آپے ورتیا جاندا اے۔',
   erken: '{vakit} ایتھے {sure} پہلاں',
   gec: '{vakit} ایتھے {sure} بعد وچ',
-  sehirGovde: '{yer} {saat}، گھر {ev}',
   teheccudVar: 'تہجد لئی وی ویلا ہے۔',
   nasilKilinir: 'کیویں پڑھیے',
   teheccudKildim: 'تہجد پڑھ لئی',

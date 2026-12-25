@@ -13,7 +13,6 @@ export const yasayanSeri: Sozluk['yasayanSeri'] = {
   kural: 'За кожні 7 повних днів додається один захист, щонайбільше 2. Він використовується сам, якщо день залишився неповним.',
   erken: '{vakit} тут на {sure} раніше',
   gec: '{vakit} тут на {sure} пізніше',
-  sehirGovde: '{yer} {saat}, удома {ev}',
   teheccudVar: 'Є час і для тагаджуду.',
   nasilKilinir: 'Як здійснювати',
   teheccudKildim: 'Тагаджуд здійснено',

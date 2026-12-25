@@ -91,19 +91,19 @@ describe('HomeHeader — Erişilebilirlik ve metin', () => {
     act(() => { tree = renderer.create(<HomeHeader {...temelProps} streakGun={10} />); });
     expect(etiketliDugumSayisi(tree!, 'Seri: 10 gün')).toBeGreaterThan(0);
     // Normal modda toparlanma etiketi SIZMAMALI.
-    expect(etiketliDugumSayisi(tree!, 'Toparlanma modu: 0/3 gün tamamlandı')).toBe(0);
+    expect(etiketliDugumSayisi(tree!, 'Buzun altında')).toBe(0);
   });
 
   // Toparlanma modunda etiket ilerleme metnini taşımalı; normal seri etiketi
   // (örn. 'Seri: 10 gün') artık görünmemeli — ekran okuyucu yanlış bağlam vermez.
-  it('toparlanma modunda accessibilityLabel "Toparlanma modu: 1/3 gün tamamlandı"', () => {
+  it('toparlanma modunda etiket buzun hâlini söyler', () => {
     let tree: renderer.ReactTestRenderer;
     act(() => {
       tree = renderer.create(
         <HomeHeader {...temelProps} streakGun={10} toparlanmaModu={true} toparlanmaIlerleme={{ tamamlanan: 1, hedef: 3 }} />
       );
     });
-    expect(etiketliDugumSayisi(tree!, 'Toparlanma modu: 1/3 gün tamamlandı')).toBeGreaterThan(0);
+    expect(etiketliDugumSayisi(tree!, 'Buz çözülüyor, bir tam gün daha')).toBeGreaterThan(0);
     expect(etiketliDugumSayisi(tree!, 'Seri: 10 gün')).toBe(0);
   });
 

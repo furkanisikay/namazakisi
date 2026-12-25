@@ -13,7 +13,6 @@ export const yasayanSeri: Sozluk['yasayanSeri'] = {
   kural: 'ہر 7 پورے دنوں پر ایک تحفظ ملتا ہے، زیادہ سے زیادہ 2۔ دن ادھورا رہ جائے تو خود استعمال ہو جاتا ہے۔',
   erken: '{vakit} یہاں {sure} پہلے',
   gec: '{vakit} یہاں {sure} بعد میں',
-  sehirGovde: '{yer} {saat}، گھر پر {ev}',
   teheccudVar: 'تہجد کے لیے بھی وقت ہے۔',
   nasilKilinir: 'کیسے پڑھیں',
   teheccudKildim: 'تہجد پڑھ لی',

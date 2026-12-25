@@ -13,7 +13,6 @@ export const yasayanSeri: Sozluk['yasayanSeri'] = {
   kural: '7-dii maalmood oo buuxaba waxaad helaysaa hal ilaalin, ugu badnaan 2. Iskeed bay u shaqaysaa marka maalin dhiman tahay.',
   erken: '{vakit} halkan {sure} way ka horraysaa',
   gec: '{vakit} halkan {sure} way ka dambaysaa',
-  sehirGovde: '{yer} {saat}, guriga {ev}',
   teheccudVar: 'Tahajjudkana waqti baa u hadhay.',
   nasilKilinir: 'Sida loo tukado',
   teheccudKildim: 'Tahajjud waan tukaday',

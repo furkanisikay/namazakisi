@@ -7,7 +7,7 @@ import { bicim, metin } from '../dil/aktifDil';
 import { dakikaKisa } from '../dil/sure';
 import { saatMetni } from '../anaEkran/vakitAraligi';
 import { aktifPrayerTimes } from '../vakit/aktifHesap';
-import type { KonumAdiGirdisi } from './konumDegisimBildirimi';
+import { konumDegisimBildirimMetni, type KonumAdiGirdisi } from './konumDegisimBildirimi';
 
 /** Bundan küçük fark söylenmez; yolda da fark bir önceki bildirimden bu kadar değişmedikçe yinelenmez. */
 export const SEHIR_FARKI_ESIGI_DK = 5;
@@ -42,8 +42,8 @@ export function sehirAni(yeni: Nokta, adres: KonumAdiGirdisi, ev: Nokta, simdi: 
     if (!(Math.abs(farkDk) >= SEHIR_FARKI_ESIGI_DK)) return null;
     const m = metin().yasayanSeri;
     return {
-      baslik: bicim(farkDk < 0 ? m.erken : m.gec, { vakit: metin().vakit.adlar[vakit], sure: dakikaKisa(Math.abs(farkDk)) }),
-      govde: bicim(m.sehirGovde, { yer: adres.il.trim() || adres.ilce.trim(), saat: saatMetni(burada[ad]), ev: saatMetni(evde) }),
+      baslik: konumDegisimBildirimMetni(adres).baslik,
+      govde: `${bicim(farkDk < 0 ? m.erken : m.gec, { vakit: metin().vakit.adlar[vakit], sure: dakikaKisa(Math.abs(farkDk)) })}: ${saatMetni(burada[ad])}`,
       farkDk,
     };
   }

@@ -59,9 +59,8 @@ export const HomeHeader = React.memo<HomeHeaderProps>(({
     const ay = metinler.tarih.aylarKisa[tarihNesnesi.getMonth()]; // "Oca"
     const yil = tarihNesnesi.getFullYear();
     const gunAdi = gunAdiniAl(tarih); // "Pazar"
-    const toparlanmaEtiketi = toparlanmaIlerleme
-        ? bicim(m.toparlanmaErisim, { tamamlanan: toparlanmaIlerleme.tamamlanan, hedef: toparlanmaIlerleme.hedef })
-        : '';
+    const ys = metinler.yasayanSeri;
+    const toparlanmaEtiketi = toparlanmaIlerleme?.tamamlanan ? ys.cozuluyor : ys.buzlu;
 
     // Buz tutan seri kar tanesiyle ve çözülme ilerlemesiyle ("1/2") görünür, eski sayı seri kartındadır.
     const buz = toparlanmaModu && toparlanmaIlerleme ? toparlanmaIlerleme : null;

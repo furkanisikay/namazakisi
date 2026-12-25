@@ -13,7 +13,6 @@ export const yasayanSeri: Sozluk['yasayanSeri'] = {
   kural: 'Dabsa 7 pali kam tiri la taɣibu yini, di bi gari 2. Dabsili yi bi pali, di maŋmaŋa n-tumdi.',
   erken: '{vakit} kpe yuui ti {sure}',
   gec: '{vakit} kpe wuhi ti {sure}',
-  sehirGovde: '{yer} {saat}, yiŋa {ev}',
   teheccudVar: 'Tahajud saha gba beni.',
   nasilKilinir: 'Di puhibu soli',
   teheccudKildim: 'N puhi Tahajud',

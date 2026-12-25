@@ -13,7 +13,6 @@ export const yasayanSeri: Sozluk['yasayanSeri'] = {
   kural: 'ھەر 7 ڕۆژی تەواو پاراستنێک دەدات، زۆرترین 2. کاتێک ڕۆژێک ناتەواو بێت خۆی بەکار دێت.',
   erken: '{vakit} لێرە {sure} زووترە',
   gec: '{vakit} لێرە {sure} درەنگترە',
-  sehirGovde: '{yer} {saat}، لە ماڵ {ev}',
   teheccudVar: 'کات بۆ تەھەجودیش ھەیە.',
   nasilKilinir: 'چۆن دەکرێت',
   teheccudKildim: 'تەھەجودم کرد',

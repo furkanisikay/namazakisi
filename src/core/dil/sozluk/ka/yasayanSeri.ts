@@ -13,7 +13,6 @@ export const yasayanSeri: Sozluk['yasayanSeri'] = {
   kural: 'ყოველ 7 სრულ დღეში ერთი დაცვა გროვდება, მაქსიმუმ 2. თუ დღე არასრული დარჩა, თავისით გამოიყენება.',
   erken: '{vakit} აქ {sure} ადრეა',
   gec: '{vakit} აქ {sure} გვიანაა',
-  sehirGovde: '{yer} {saat}, სახლში {ev}',
   teheccudVar: 'თაჰაჯუდისთვისაც არის დრო.',
   nasilKilinir: 'როგორ სრულდება',
   teheccudKildim: 'თაჰაჯუდი ვილოცე',

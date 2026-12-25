@@ -13,7 +13,6 @@ export const yasayanSeri: Sozluk['yasayanSeri'] = {
   kural: 'Kowane cikakkun ranaku 7 suna ba da kariya ɗaya, har zuwa 2. Tana aiki da kanta idan rana ba ta cika ba.',
   erken: '{vakit} ta fi wuri da {sure} a nan',
   gec: '{vakit} ta fi jinkiri da {sure} a nan',
-  sehirGovde: '{yer} {saat}, a gida {ev}',
   teheccudVar: 'Akwai lokacin Tahajjudi ma.',
   nasilKilinir: 'Yadda ake yi',
   teheccudKildim: 'Na yi Tahajjudi',

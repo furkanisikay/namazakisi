@@ -74,7 +74,7 @@ describe('KonumBildirimServisi.konumDegisimBildirimiGonder', () => {
 
 describe('şehir anı', () => {
     const erzurum = { lat: 39.9043, lng: 41.2679, ulkeKodu: 'TR' };
-    const basliklar = () => (Notifications.scheduleNotificationAsync as jest.Mock).mock.calls.map(([b]) => b.content.title);
+    const govdeler = () => (Notifications.scheduleNotificationAsync as jest.Mock).mock.calls.map(([b]) => b.content.body);
     const evKur = (lat: number, lng: number) =>
         jest.spyOn(LocalSeferilikServisi, 'ayarlariOku').mockResolvedValue({ ikamet: { lat, lng } } as never);
 
@@ -88,17 +88,17 @@ describe('şehir anı', () => {
     it('evden uzakta vaktin farkını söyler, yolda aynı farkı yinelemez', async () => {
         await konumDegisimBildirimiGonder(palandoken, erzurum);
         await konumDegisimBildirimiGonder({ ilce: 'Yakutiye', il: 'Erzurum' }, { ...erzurum, lng: 41.3 });
-        expect(basliklar()).toEqual([expect.stringMatching(/ burada .+ erken$/)]);
+        expect(govdeler()).toEqual([expect.stringMatching(/ burada .+ erken: \d\d:\d\d$/)]);
     });
 
     it('küçük adımlar birikip eşiği geçince yeniden söyler', async () => {
         for (const lng of [36, 36.8, 37.6]) await konumDegisimBildirimiGonder(palandoken, { ...erzurum, lng });
-        expect(basliklar()).toHaveLength(2);
+        expect(govdeler()).toHaveLength(2);
     });
 
     it('evin yanında ve başka ülkede olağan bildirim kalır', async () => {
         await konumDegisimBildirimiGonder(palandoken, { lat: 40.99, lng: 29.03, ulkeKodu: 'TR' });
         await konumDegisimBildirimiGonder(palandoken, { lat: 52.52, lng: 13.4, ulkeKodu: 'DE' });
-        expect(basliklar()).toEqual(Array(2).fill('Konumunuz güncellendi: Palandöken, Erzurum'));
+        expect(govdeler()).toEqual(Array(2).fill('Namaz vakitleri yeni konumunuza göre ayarlandı.'));
     });
 });

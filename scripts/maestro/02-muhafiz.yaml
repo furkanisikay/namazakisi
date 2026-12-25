@@ -3,10 +3,10 @@ appId: com.furkanisikay.namazakisi
 ---
 - launchApp:
     stopApp: true
-# Ana ekran capasi: header'daki seri dugmesi ("Seri: N gün"; toparlanmada "Toparlanma modu: …"). Kıble Dalga 4'ten
+# Ana ekran capasi: header'daki seri dugmesi ("Seri: N gün"; buzda "Buzun altında"). Kıble Dalga 4'ten
 # beri sekmedir; header'daki "Kıble yönünü bul" kisayolu kalkti.
 - extendedWaitUntil:
-    visible: "(Seri|Toparlanma modu|Streak|Recovery mode): .*"
+    visible: "((Seri|Streak): .*|Buzun altında|Buz çözülüyor.*|Under the ice|Ice melting.*)"
     timeout: 90000
 - repeat:
     while:

@@ -13,7 +13,6 @@ export const yasayanSeri: Sozluk['yasayanSeri'] = {
   kural: 'Cứ 7 ngày trọn vẹn được một lượt bảo vệ, tối đa 2. Lượt này tự dùng khi có ngày chưa đủ.',
   erken: '{vakit} ở đây sớm hơn {sure}',
   gec: '{vakit} ở đây muộn hơn {sure}',
-  sehirGovde: '{yer} {saat}, ở nhà {ev}',
   teheccudVar: 'Vẫn còn thời gian cho Tahajjud.',
   nasilKilinir: 'Cách hành lễ',
   teheccudKildim: 'Tôi đã hành lễ Tahajjud',

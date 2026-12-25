@@ -13,7 +13,6 @@ export const yasayanSeri: Sozluk['yasayanSeri'] = {
   kural: 'દર 7 પૂરા દિવસે એક રક્ષણ મળે છે, વધુમાં વધુ 2. દિવસ અધૂરો રહે ત્યારે આપોઆપ વપરાય છે.',
   erken: '{vakit} અહીં {sure} વહેલી',
   gec: '{vakit} અહીં {sure} મોડી',
-  sehirGovde: '{yer} {saat}, ઘરે {ev}',
   teheccudVar: 'તહજ્જુદ માટે પણ સમય છે.',
   nasilKilinir: 'કેવી રીતે પઢવી',
   teheccudKildim: 'તહજ્જુદ પઢી',

@@ -13,7 +13,6 @@ export const yasayanSeri: Sozluk['yasayanSeri'] = {
   kural: 'Bawat 7 buong araw ay may isang proteksiyon, hanggang 2. Kusa itong ginagamit kapag hindi nakumpleto ang araw.',
   erken: '{vakit}: mas maaga nang {sure} dito',
   gec: '{vakit}: mas huli nang {sure} dito',
-  sehirGovde: '{yer} {saat}, sa bahay {ev}',
   teheccudVar: 'May oras pa para sa Tahajjud.',
   nasilKilinir: 'Paano ito isagawa',
   teheccudKildim: 'Nagdasal ako ng Tahajjud',

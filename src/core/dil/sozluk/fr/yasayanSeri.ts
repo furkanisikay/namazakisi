@@ -13,7 +13,6 @@ export const yasayanSeri: Sozluk['yasayanSeri'] = {
   kural: 'Tous les 7 jours complets, vous gagnez une protection, 2 au plus. Elle s’utilise seule quand un jour reste incomplet.',
   erken: '{vakit} : {sure} plus tôt ici',
   gec: '{vakit} : {sure} plus tard ici',
-  sehirGovde: '{yer} {saat}, à la maison {ev}',
   teheccudVar: 'Il reste aussi du temps pour Tahajjud.',
   nasilKilinir: 'Comment l’accomplir',
   teheccudKildim: 'J’ai prié Tahajjud',

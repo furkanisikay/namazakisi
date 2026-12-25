@@ -13,7 +13,6 @@ export const yasayanSeri: Sozluk['yasayanSeri'] = {
   kural: "Guyyoota guutuu 7 hundatti eegumsi tokko argama, hanga 2. Guyyaan yoo hir'ate ofumaan fayyadama.",
   erken: '{vakit} asitti {sure} dursa',
   gec: '{vakit} asitti {sure} booda',
-  sehirGovde: '{yer} {saat}, mana {ev}',
   teheccudVar: 'Tahajjudiifis yeroon jira.',
   nasilKilinir: 'Akkaataa itti salaatamu',
   teheccudKildim: 'Tahajjudii salaateera',
