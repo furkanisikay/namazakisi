@@ -17,12 +17,18 @@ import {
   PUAN_DEGERLERI,
 } from '../../core/types/SeriTipleri';
 import { GunlukNamazlar } from '../../core/types';
+import { DEPOLAMA_ANAHTARLARI } from '../../core/constants/UygulamaSabitleri';
+import { ozelGunKumesi } from '../../core/seri/ozelGunKumesi';
+import { seriyiKayittanOnar } from '../../core/seri/seriOnarimi';
+import { Logger } from '../../core/utils/Logger';
+import { Depolama } from '../../data/local/Depolama';
 import * as LocalSeriServisi from '../../data/local/LocalSeriServisi';
 import { localGunlerinNamazlariniGetir, localVerileriSenkronizasyonIcinAl } from '../../data/local/LocalNamazServisi';
 import { puanlamayiYenidenDegerlendir } from '../../domain/services/PuanlamaServisi';
 import { gunSonuHatirlatmalariniGuncelle } from '../../domain/services/GunSonuHatirlaticiServisi';
 import { uygulamaImsakSaglayici } from '../../domain/services/SeriHesaplayiciServisi';
 import {
+  gunTamMi,
   islenmemisGunleriBul,
   namazGunuHesapla,
   seriyiGunceleGetir,
@@ -86,6 +92,39 @@ const baslangicDurumu: SeriState = {
   sonYukleme: null,
 };
 
+/**
+ * Eksik yazilmis seri/rekoru kayitlardan BIR KEZ onarir. Kayit yokken isaret konmaz: yeni telefona
+ * eski yedek sonradan yuklenince de onarilsin. Hata yuklemeyi durdurmaz, sonraki acilista denenir.
+ */
+const seriyiBirKezOnar = async (
+  seriDurumu: SeriDurumu,
+  ayarlar: SeriAyarlari,
+  ozelGunAyarlari: OzelGunAyarlari
+): Promise<SeriDurumu> => {
+  try {
+    if (await Depolama.oku<boolean>(DEPOLAMA_ANAHTARLARI.SERI_ONARILDI)) return seriDurumu;
+    const gunler = new Set((await localVerileriSenkronizasyonIcinAl()).filter((k) => k.tamamlandi).map((k) => k.tarih));
+    if (gunler.size === 0) return seriDurumu;
+    const kayitlar = await localGunlerinNamazlariniGetir([...gunler]);
+    if (!kayitlar.basarili || !kayitlar.veri) return seriDurumu;
+
+    const { tamGunEsigi, gunBitisSaati } = { ...VARSAYILAN_SERI_AYARLARI, ...ayarlar };
+    const tamGunler = kayitlar.veri.filter((gun) => gunTamMi(gun, tamGunEsigi)).map((gun) => gun.tarih);
+    const onarilan = seriyiKayittanOnar(
+      seriDurumu,
+      tamGunler,
+      ozelGunKumesi(ozelGunAyarlari),
+      namazGunuHesapla(new Date(), gunBitisSaati)
+    );
+    const yazim = await LocalSeriServisi.localSeriDurumunuKaydet(onarilan);
+    if (yazim.basarili) await Depolama.yaz(DEPOLAMA_ANAHTARLARI.SERI_ONARILDI, true);
+    return onarilan;
+  } catch (hata) {
+    Logger.warn('seriSlice', 'Seri kayitlardan onarilamadi', hata);
+    return seriDurumu;
+  }
+};
+
 // ==================== ASYNC THUNKS ====================
 
 /**
@@ -125,6 +164,7 @@ export const seriVerileriniYukle = createAsyncThunk(
 
     return {
       ...veriler,
+      seriDurumu: await seriyiBirKezOnar(veriler.seriDurumu, veriler.ayarlar, veriler.ozelGunAyarlari),
       rozetDetaylari,
       bonusPuan,
       migreEdildi,
