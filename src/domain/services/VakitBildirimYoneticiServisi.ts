@@ -6,6 +6,7 @@ import { NamazVaktiHesaplayiciServisi } from './NamazVaktiHesaplayiciServisi';
 import { LocalVakitBildirimServisi } from '../../data/local/LocalVakitBildirimServisi';
 import { ozelGunSuzgeciniOku } from '../../data/local/LocalOzelGunOkuyucu';
 import { vakitGirdiKarti } from '../../core/bildirim/bildirimKarti';
+import { iosGorunusu } from './iosBildirimGorunusu';
 import { vakitBildirimPlaniOlustur } from '../../core/bildirim/vakitBildirimPlani';
 import { davetSozu, ikiSatir } from '../../core/icerik/davetSozu';
 import { VAKIT_BILDIRIM_ICERIKLERI, VakitBildirimTipi } from '../../core/data/VakitBildirimIcerikleri';
@@ -131,8 +132,9 @@ export class VakitBildirimYoneticiServisi {
             await Notifications.scheduleNotificationAsync({
                 identifier: bildirimId,
                 content: {
-                    title: baslik,
-                    body: govde,
+                    ...(Platform.OS === 'ios'
+                        ? iosGorunusu(baslik, govde, () => vakitGirdiKarti(vakit, zaman, soz))
+                        : { title: baslik, body: govde }),
                     // Standart ses; iPhone'da seçilen ses dosyası (Android'de ses KANALIN özelliğidir).
                     sound: iosSesi ?? true,
                     data: {

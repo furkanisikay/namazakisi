@@ -31,6 +31,8 @@ const arg = (ad) => {
 const UDID = arg('udid');
 const BUNDLE = arg('bundle');
 const TEMA = arg('tema') || 'acik';
+/** Verilirse yalniz bu adli bolum kosar. */
+const BOLUM = arg('bolum');
 if (!cikis || !BUNDLE) {
     console.error('Kullanim: simulator-ozellik-cek.js <cikis> --udid <UDID> --bundle <bundleId> [--tema acik|koyu]');
     process.exit(1);
@@ -103,6 +105,7 @@ async function ayrintiyaGit(testId, etiket) {
 
 /** Bolumu calistirir; hata digerlerini durdurmaz. */
 async function bolum(ad, fn) {
+    if (BOLUM && BOLUM !== ad) return;
     console.log(`\n=== ${ad} ===`);
     try {
         await fn();
@@ -134,6 +137,25 @@ async function bolum(ad, fn) {
         }
         await bekle(1500);
         cek('19-kabul-yerlesti');
+    });
+
+    // Uygulamanin KENDI planladigi bildirim, kilit ekraninda: resim ekinin paketten geldigini kanitlar.
+    await bolum('bildirim', async () => {
+        await temizAcilis('bildirim');
+        await bekle(10000);
+        s.idb('ui', 'button', 'LOCK');
+        let bildirim = null;
+        for (let i = 0; i < 12 && !bildirim; i++) {
+            await bekle(10000);
+            bildirim = bul(await agac(`bildirim-${i}`), /namaz ak[ıi][şs][ıi]/i);
+        }
+        cek('60-bildirim-kapali');
+        if (!bildirim) return;
+        const c = s.cerceve(bildirim);
+        s.idb('ui', 'tap', String(Math.round(c.x + c.w / 2)), String(Math.round(c.y + c.h / 2)), '--duration', '1.2');
+        await bekle(2500);
+        await agac('bildirim-acik');
+        cek('61-bildirim-acik');
     });
 
     await bolum('sade gorunum', async () => {

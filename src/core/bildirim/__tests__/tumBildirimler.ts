@@ -20,6 +20,7 @@ import {
   geceSorusuKarti,
   gunSonuKarti,
   iftarGirdiKarti,
+  kartResmi,
   konumKarti,
   sahurBittiKarti,
   uyariKarti,
@@ -35,6 +36,9 @@ export interface OrnekBildirim {
   baslik: string;
   govde: string;
   kart: BildirimKarti;
+  /** iPhone'a eklenen resmin adı ve "Kıldım" düğmesinin o dildeki yazısı (`simulator-bildirim-cek.js`). */
+  resim: string;
+  kildim: string;
 }
 
 const t = (saat: number, dk = 0, gun = 25) => new Date(2026, 11, gun, saat, dk);
@@ -53,7 +57,7 @@ const havuz = (uret: (oran: number) => string): string[] => [...new Set(Array.fr
 export function tumBildirimler(): OrnekBildirim[] {
   const dil = aktifDil();
   const cikti: OrnekBildirim[] = [];
-  const ekle = (ad: string, baslik: string, govde: string, kart: BildirimKarti) => cikti.push({ ad: `${dil}-${ad}-${cikti.length}`, dil, baslik, govde, kart });
+  const ekle = (ad: string, baslik: string, govde: string, kart: BildirimKarti) => cikti.push({ ad: `${dil}-${ad}-${cikti.length}`, dil, baslik, govde, kart, resim: kartResmi(kart), kildim: metin().bildirim.eylem.kildim });
   const uyari = (ad: string, m: { baslik: string; govde: string }, u: Partial<KartUyarisi> & { tip?: string; tur?: string }) => {
     const vakit = u.vakit ?? 'ikindi';
     const pencere = FARZLAR[vakit as keyof typeof FARZLAR];

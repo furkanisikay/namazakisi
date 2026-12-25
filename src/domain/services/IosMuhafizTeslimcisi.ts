@@ -99,7 +99,9 @@ import {
     yedekSigarMi,
     IOS_BEKLEYEN_TAVANI,
 } from '../../core/muhafiz/ios/bildirimButcesi';
+import { uyariKarti } from '../../core/bildirim/bildirimKarti';
 import type { MuhafizTeslimcisi, UyariTeslimi } from './MuhafizTeslimcisi';
+import { iosGorunusu } from './iosBildirimGorunusu';
 import {
     ANONS_KLIP_ONEKI,
     anonsKlipAdi,
@@ -464,8 +466,7 @@ export class IosMuhafizTeslimcisi implements MuhafizTeslimcisi {
             await Notifications.scheduleNotificationAsync({
                 identifier: id,
                 content: {
-                    title: baslik,
-                    body: mesaj,
+                    ...iosGorunusu(baslik, mesaj, () => uyariKarti(teslim)),
                     // iOS'ta ses DOSYA ADIdir (kanal degil). <=30 sn olmali; uzunsa iOS
                     // onun yerine sistemin sesini calar.
                     sound: ses,
