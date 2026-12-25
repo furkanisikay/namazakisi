@@ -128,7 +128,9 @@ appId: com.furkanisikay.namazakisi
     retryTapIfNoChange: false
 - waitForAnimationToEnd:
     timeout: 20000
-- tapOn: "(Namaz ya da konu arayın|Search for a prayer or topic)"
+# WebView arama kutusunun ipucu yazısını ağaca koymuyor: yerine dokunulur
+- tapOn:
+    point: 50%, 32%
 - inputText: "sehiv"
 - waitForAnimationToEnd:
     timeout: 20000
