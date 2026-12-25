@@ -43,11 +43,11 @@ export const bildirim = {
     etkinlikBir: 'Takvimindeki bir etkinlik',
     sonAnIkindi: 'ikindi için son uygun an {saat} (sonrası kerahat)',
     sonAnVakit: '{kucuk} vaktinin çıkışı {saat}',
-    onceBaslik: '{ad} · etkinlik {saat} · önce {kucuk} namazını kıl',
-    onceGovde: '{etkinlik} {aralik} arasında, {sonAn}. Önce kıl, içeri rahat gir.',
+    onceBaslik: '{ad} · etkinlik {saat} · namazını önce kıl',
+    onceGovde: '{etkinlik} {aralik} arasında, {sonAn}. Önce {kucuk} namazını kıl, içeri rahat gir.',
     kaplarBaslik: '{ad} · namaza bir ara ayır',
     kaplarGovde:
-      '{etkinlik} {aralik} arasında, {kucuk} vakti {giris}–{son}. İkisinin arasına on dakikalık bir ara koy.',
+      '{etkinlik} {aralik} arasında, {kucuk} vakti {giris}–{son}. Araya {kucuk} namazı için on dakika koy.',
   },
   yatis: {
     yatsiBaslik: '{ad} · kıl, öyle uyu',

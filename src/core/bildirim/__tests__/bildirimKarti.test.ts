@@ -53,7 +53,7 @@ describe('bildirimKarti', () => {
   it.each([
     ['cuma_hatirlatma', 'Cuma · 45 dk kaldı · namaz yaklaşıyor', { ust: 'Cuma', buyuk: '19 dakika kaldı', sekil: 'cami', gok: 'yesil' }],
     ['camiye_git', 'İkindi · ezana 12 dk · camiye yola çık', { ust: 'İkindi · Camiye yola çık', buyuk: 'Ezana 12 dk', sekil: 'yol' }],
-    ['takvim_cakisma', 'İkindi · etkinlik 16:00 · önce ikindi namazını kıl', { ust: 'İkindi · Etkinlik 16:00', buyuk: 'Önce ikindi namazını kıl', sekil: 'takvim' }],
+    ['takvim_cakisma', 'İkindi · etkinlik 16:00 · namazını önce kıl', { ust: 'İkindi · Etkinlik 16:00', buyuk: 'Namazını önce kıl', sekil: 'takvim' }],
     ['takvim_cakisma', 'İkindi · namaza bir ara ayır', { ust: 'İkindi', buyuk: 'Namaza bir ara ayır', sekil: 'takvim' }],
     ['oruc_sahur', 'Sahur · imsaka 45 dk', { ust: 'Sahur', buyuk: 'İmsaka 45 dk', sekil: 'sahur', gok: 'yatsi' }],
     ['yatis', 'Yatsı · kıl, öyle uyu', { ust: 'Yatsı', buyuk: 'Kıl, öyle uyu' }],

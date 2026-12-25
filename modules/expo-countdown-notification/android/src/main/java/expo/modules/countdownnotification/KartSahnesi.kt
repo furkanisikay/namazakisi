@@ -2,17 +2,20 @@ package expo.modules.countdownnotification
 
 import android.content.Context
 import android.graphics.Bitmap
+import android.graphics.BitmapFactory
 import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.LinearGradient
 import android.graphics.Paint
 import android.graphics.Path
+import android.graphics.RectF
 import android.graphics.Shader
 import androidx.core.graphics.PathParser
 import expo.modules.countdownnotification.cekirdek.KartVerisi
 
 /**
- * Bildirim kartının sağındaki sahne (ufuk, cami, güneş/hilal, konu şekli): gökyüzü ŞEFFAF
+ * Bildirim kartının sağındaki sahne: vaktin ya da konunun hazır resmi (`sahne_*.webp`, kaynağı
+ * `scripts/bildirim-sahneleri/`), resmi olmayan şekil tuvalde çizilir (ufuk, cami, güneş/hilal). Gökyüzü ŞEFFAF
  * kalır, arkadaki geçiş düzende çizilir → kart uzayınca resim bozulmaz. Ölçüler dp.
  */
 internal object KartSahnesi {
@@ -23,6 +26,10 @@ internal object KartSahnesi {
     /** Bildirim paketi sınırı: resim en çok bu yoğunlukta çizilir. */
     private const val EN_COK_YOGUNLUK = 2.5f
     private const val KOSE = 16f
+    private const val DAR_RESIM_EN = 96f
+
+    /** İkindi bu paydan sonra çınar altından gün batımına geçer. */
+    private const val IKINDI_SONU = .55
 
     private const val SARI = 0xFFFFE08A.toInt()
     private const val AY = 0xFFFFF3BF.toInt()
@@ -49,8 +56,33 @@ internal object KartSahnesi {
         if (rtl) tuval.scale(-1f, 1f, EN / 2, 0f)
         // Kartın dış köşesiyle aynı yuvarlaklık (iç kenar düz kalsın diye sola taşırılır).
         tuval.clipPath(Path().apply { addRoundRect(-KOSE, -KOSE, EN, boy, KOSE, KOSE, Path.Direction.CW) })
-        Cizim(tuval, boy, genis, rtl, kart).hepsi()
+        val resim = resim(kart)?.let { BitmapFactory.decodeResource(context.resources, it) }
+        if (resim == null) {
+            Cizim(tuval, boy, genis, rtl, kart).hepsi()
+        } else {
+            // Kapalı satıra resmin alt yarısı girer: yapı ufukta durur, gökyüzü kesilir.
+            val en = if (genis) EN else DAR_RESIM_EN
+            tuval.drawBitmap(resim, null, RectF(EN - en, boy - en * resim.height / resim.width, EN, boy), Paint(Paint.FILTER_BITMAP_FLAG))
+        }
         return bmp
+    }
+
+    private fun resim(kart: KartVerisi): Int? = when (kart.sekil) {
+        "sahur" -> R.drawable.sahne_sahur
+        "iftar" -> R.drawable.sahne_iftar
+        "konum" -> R.drawable.sahne_konum
+        "cami", "camide" -> R.drawable.sahne_cami
+        "teheccud" -> R.drawable.sahne_teheccud
+        "tan" -> R.drawable.sahne_tan
+        KartVerisi.CAMI_UZAK, "namazda" -> when (kart.gok) {
+            "imsak" -> R.drawable.sahne_imsak
+            "ogle" -> R.drawable.sahne_ogle
+            "ikindi" -> if ((kart.ilerleme ?: .0) < IKINDI_SONU) R.drawable.sahne_ikindi else R.drawable.sahne_ikindi_son
+            "aksam" -> R.drawable.sahne_aksam
+            "yatsi" -> R.drawable.sahne_yatsi
+            else -> null
+        }
+        else -> null
     }
 
     private class Cizim(
@@ -80,17 +112,10 @@ internal object KartSahnesi {
             gokCismi()
             zemin()
             when (kart.sekil) {
-                "konum" -> {
-                    cami(merkez + 14, h * .86f, s * .8f, false)
-                    igne(merkez - if (genis) 26 else 30, h * .88f, if (genis) 1.6f else .85f)
-                }
                 "yol" -> {
                     cami(merkez + 14, h * .84f, s * .85f, true)
                     patika()
                 }
-                "sahur" -> ev(merkez + 4, h * .9f, if (genis) 1.5f else .8f)
-                "iftar" -> fener(merkez + 8, h * .92f, if (genis) 1.6f else .85f)
-                "cami", "camide" -> cami(merkez + 6, h * .86f, s * 1.05f, true)
                 else -> cami(merkez + 6, h * .86f, s * .9f, gece())
             }
         }
@@ -150,25 +175,6 @@ internal object KartSahnesi {
                 yol("M${a - 1.5f} -34h6v2.5h-6z", renk.second)
             }
             if (isikli) for (a in floatArrayOf(-13f, -3f, 7f)) yol("M$a 0v-8a3 3 0 0 1 6 0v8z", PENCERE)
-        }
-
-        private fun ev(x: Float, y: Float, olcek: Float) = yerinde(x, y, olcek) {
-            yol("M-24 0V-24L0 -40L24 -24V0Z", renk.second)
-            yol("M-9 -6V-22H9V-6Z", 0xFFFFD273.toInt())
-            yol("M-1 -22h2v16h-2z", renk.second)
-            yol("M-9 -15H9v2H-9z", renk.second)
-        }
-
-        private fun fener(x: Float, y: Float, olcek: Float) = yerinde(x, y, olcek) {
-            daire(0f, -16f, 20f, 0xFFFFCF6B.toInt(), .25f)
-            yol("M-9 0L-11 -20L0 -32L11 -20L9 0Z", 0xFF4A1C10.toInt())
-            yol("M-6 -3L-7.5 -18L0 -26L7.5 -18L6 -3Z", 0xFFFFCF6B.toInt())
-            yol("M-2 -37h4v6h-4z", 0xFF4A1C10.toInt())
-        }
-
-        private fun igne(x: Float, y: Float, olcek: Float) = yerinde(x, y, olcek) {
-            yol("M0 0C-4 -9 -11 -14 -11 -22A11 11 0 0 1 11 -22C11 -14 4 -9 0 0Z", 0xFFFF5A4D.toInt())
-            daire(0f, -22f, 4.2f, Color.WHITE)
         }
 
         private fun patika() {

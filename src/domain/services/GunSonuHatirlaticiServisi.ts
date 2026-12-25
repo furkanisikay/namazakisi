@@ -175,6 +175,15 @@ async function ayarlariOku(): Promise<GunSonuAyarlari | null> {
   return yanit.basarili && yanit.veri ? yanit.veri : null;
 }
 
+/** Yalnız kartın süsü: okunamazsa sayı yazılmaz, plan yine kurulur. */
+async function seriDurumunuOku() {
+  try {
+    return (await localSeriDurumunuGetir()).veri ?? null;
+  } catch {
+    return null;
+  }
+}
+
 async function bekleyenKimlikleriOku(okuyucu: PlanliBildirimOkuyucu): Promise<string[] | null> {
   try {
     const tumu = await okuyucu.oku();
@@ -350,7 +359,7 @@ async function planlamayiCalistir(
 
   await iptalEt(bekleyenler ?? []);
   if (plan.length + sorular.length > 0) await bildirimKategorileriniGarantile();
-  const seri = plan.length > 0 ? (await localSeriDurumunuGetir()).veri : undefined;
+  const seri = plan.length > 0 ? await seriDurumunuOku() : null;
   for (const tetik of plan) {
     // Sayı yalnız seri bir önceki günde duruyorsa söylenir: kırılmış ya da ileri güne ait seri yazılmaz.
     const suruyor = seri?.sonTamGun === gunEkle(tetik.seriGunu, -1);

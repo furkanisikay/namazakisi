@@ -29,7 +29,7 @@ data class KartVerisi(
         /** Varsayılan sahne: ufukta küçük cami. */
         const val CAMI_UZAK = "vakit"
         val GOKLER = setOf("imsak", "kusluk", "ogle", "ikindi", "aksam", "yatsi", "yesil", "seri")
-        val SEKILLER = setOf(CAMI_UZAK, "sahur", "iftar", "konum", "cami", "yol", "takvim", "bes", "seri", "camide", "namazda")
+        val SEKILLER = setOf(CAMI_UZAK, "sahur", "iftar", "konum", "cami", "yol", "takvim", "bes", "seri", "camide", "namazda", "teheccud", "tan")
 
         /** Kart yoksa, bozuksa ya da görünen satırlardan biri boşsa `null` → düz bildirim. */
         fun coz(json: JSONObject?): KartVerisi? {

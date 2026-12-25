@@ -235,9 +235,9 @@ describe('takvimCakismaMetniOlustur', () => {
 
     it('başlık önden okunur (vakit adı başta), etkinlik ADI varsayılan GİZLİ', () => {
         const m = takvimCakismaMetniOlustur(kayit, { baslikGoster: false });
-        expect(m.baslik).toBe('İkindi · etkinlik 17:00 · önce ikindi namazını kıl');
+        expect(m.baslik).toBe('İkindi · etkinlik 17:00 · namazını önce kıl');
         expect(m.govde).toBe(
-            'Takvimindeki bir etkinlik 17:00–18:30 arasında, ikindi için son uygun an 18:15 (sonrası kerahat). Önce kıl, içeri rahat gir.'
+            'Takvimindeki bir etkinlik 17:00–18:30 arasında, ikindi için son uygun an 18:15 (sonrası kerahat). Önce ikindi namazını kıl, içeri rahat gir.'
         );
         expect(`${m.baslik} ${m.govde}`).not.toContain('Bütçe');
     });

@@ -432,7 +432,7 @@ export function takvimCakismaMetniOlustur(
                 ? bicim(m.sonAnIkindi, { saat: saat(kayit.sonAnMs) })
                 : bicim(m.sonAnVakit, { kucuk, saat: saat(kayit.sonAnMs) });
         return {
-            baslik: bicim(m.onceBaslik, { ad, saat: saat(kayit.blokBaslangicMs), kucuk }),
+            baslik: bicim(m.onceBaslik, { ad, saat: saat(kayit.blokBaslangicMs) }),
             govde: bicim(m.onceGovde, { etkinlik, aralik, sonAn, kucuk }),
         };
     }

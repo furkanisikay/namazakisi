@@ -39,6 +39,42 @@
   }
  },
  {
+  "ad": "tr-sabah-girdi",
+  "dil": "tr",
+  "baslik": "İmsak vakti girdi",
+  "govde": "Güne Rabbinle başla. Kalk, abdestini al, iki rekât farzı kıl.",
+  "kart": {
+   "ust": "İmsak 06:48",
+   "buyuk": "Güne Rabbinle başla",
+   "cumle": "Kalk, abdestini al, iki rekât farzı kıl.",
+   "gok": "imsak"
+  }
+ },
+ {
+  "ad": "tr-ikindi-girdi",
+  "dil": "tr",
+  "baslik": "İkindi vakti girdi",
+  "govde": "Günün yorgunluğuna bir ara. İkindiyi kıl, akşama hafif gir.",
+  "kart": {
+   "ust": "İkindi 15:27",
+   "buyuk": "Günün yorgunluğuna bir ara",
+   "cumle": "İkindiyi kıl, akşama hafif gir.",
+   "gok": "ikindi"
+  }
+ },
+ {
+  "ad": "tr-yatsi-girdi",
+  "dil": "tr",
+  "baslik": "Yatsı vakti girdi",
+  "govde": "Günü namazla kapat. Yatsıyı kıl, içi rahat uyu.",
+  "kart": {
+   "ust": "Yatsı 19:12",
+   "buyuk": "Günü namazla kapat",
+   "cumle": "Yatsıyı kıl, içi rahat uyu.",
+   "gok": "yatsi"
+  }
+ },
+ {
   "ad": "tr-camiye",
   "dil": "tr",
   "baslik": "İkindi · ezana 15 dk · camiye yola çık",
@@ -53,11 +89,11 @@
  {
   "ad": "tr-takvim-kaplar",
   "dil": "tr",
-  "baslik": "Öğle · etkinlik 13:30 · önce öğle namazını kıl",
-  "govde": "“Proje toplantısı” 13:30–15:20 arasında, öğle vaktinin çıkışı 15:27. Önce kıl, içeri rahat gir.",
+  "baslik": "Öğle · etkinlik 13:30 · namazını önce kıl",
+  "govde": "“Proje toplantısı” 13:30–15:20 arasında, öğle vaktinin çıkışı 15:27. Önce öğle namazını kıl, içeri rahat gir.",
   "kart": {
    "ust": "Öğle · Etkinlik 13:30",
-   "buyuk": "Önce öğle namazını kıl",
+   "buyuk": "Namazını önce kıl",
    "gok": "ogle",
    "sekil": "takvim"
   }
@@ -121,7 +157,8 @@
    "buyuk": "Oruç başladı",
    "cumle": "Niyetini et, sabah namazını kıl. Allah kolaylık versin.",
    "gok": "imsak",
-   "omurDk": 10
+   "omurDk": 10,
+   "sekil": "tan"
   }
  },
  {
@@ -133,7 +170,8 @@
    "ust": "Teheccüd",
    "buyuk": "Gecenin en sessiz saati",
    "gok": "yatsi",
-   "cumle": "Kimse görmüyor, Rabbin görüyor. İki rekât yeter."
+   "cumle": "Kimse görmüyor, Rabbin görüyor. İki rekât yeter.",
+   "sekil": "teheccud"
   }
  },
  {
@@ -171,7 +209,7 @@
   "kart": {
    "ust": "Konumunuz güncellendi",
    "buyuk": "Palandöken, Erzurum",
-   "gok": "kusluk",
+   "gok": "ogle",
    "sekil": "konum"
   }
  },

@@ -128,6 +128,7 @@ HTTP MCP sunucusu YAZILMAZ (sürekli açık sunucu çevrimdışı vaadine aykır
 - **Bildirim simgesi `ic_namaz_modu`** (manifestteki `default_notification_icon` + `getSmallIconRes`): uygulama simgesi tek renge boyanınca boş halkaya dönüyordu. Now Bar kartı bilerek dışarıda.
 - **notifee resimli kart çizemez:** iftar/imsak "vakit girdi" bildirimi expo ile planlanır (`omurDk` süresinde kalkar); ileri tarihli vakit sayacının notifee yer tutucusu görününce `asamaGecisiniIsle` yükündeki sayacı başlatıp kendini kaldırır.
 - **Görüntü alma:** `gh workflow run android-ekran-goruntuleri.yml --ref <dal> -f tur=ozellik -f akis_filtresi='^34-'`; örnekler `scripts/bildirim-karti-ornekleri.json`, gösteren alıcı yalnız debug derlemesinde (`src/debug/.../KartOnizlemeAlici.kt`).
+- **Sahne resimleri hazırdır (`res/drawable-nodpi/sahne_*.webp`, kaynağı `scripts/bildirim-sahneleri/*.svg`, 500×375, sol kenarı saydama iner):** vaktin ya da konunun sahnesi `KartSahnesi.resim` eşlemesinden gelir; eşlemede olmayan şekil (`yol`, `takvim`, `bes`, `seri`, kuşluk) tuvalde çizilir. Resmi değiştirince önce SVG düzeltilir, webp ondan üretilir.
 
 ## Android 16 Live Update ve Now Bar (#282)
 

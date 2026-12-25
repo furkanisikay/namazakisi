@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="375" viewBox="120 20 240 180">
+<defs>
+<linearGradient id="mm" x1="120" x2="215" y1="0" y2="0" gradientUnits="userSpaceOnUse">
+<stop stop-color="#000"/>
+<stop offset="1" stop-color="#fff"/>
+</linearGradient>
+<linearGradient id="mt" x1="0" x2="0" y1="20" y2="38" gradientUnits="userSpaceOnUse">
+<stop stop-color="#000"/>
+<stop offset="1" stop-color="#000" stop-opacity="0"/>
+</linearGradient>
+<mask id="mk" maskUnits="userSpaceOnUse" x="0" y="0" width="360" height="200">
+<rect width="360" height="200" fill="url(#mm)"/>
+<rect width="360" height="200" fill="url(#mt)"/>
+</mask>
+</defs>
+<g mask="url(#mk)">
+<g transform="translate(243 20) scale(.84)">
+<rect width="134" height="116" rx="8" fill="#bfe6ea"/>
+<circle cx="100" cy="28" r="22" fill="#fff6c9" opacity=".5"/>
+<circle cx="100" cy="28" r="12" fill="#fff6c9"/>
+<path d="M0 92C34 78 90 84 134 72V108a8 8 0 0 1-8 8H8a8 8 0 0 1-8-8Z" fill="#4e9d95"/>
+<g transform="translate(58 94)scale(0.72)">
+<path d="M-50 0V-70l3-13 3 13V0z" fill="#1b5a66"/>
+<path d="M-52.5 -43.4h11v3.5h-11zM-52 -60.199999999999996h10v3h-10z" fill="#1b5a66"/>
+<path d="M44 0V-70l3-13 3 13V0z" fill="#1b5a66"/>
+<path d="M41.5 -43.4h11v3.5h-11zM42 -60.199999999999996h10v3h-10z" fill="#1b5a66"/>
+<path d="M-40 0V-20H-33C-32-30-24-34-19-36 -17-48-8-53 0-58 8-53 17-48 19-36 24-34 32-30 33-20H40V0Z" fill="#1b5a66"/>
+<path d="M-.9-68h1.8v11h-1.8z" fill="#1b5a66"/>
+<path d="M2-72a4.4 4.4 0 1 0 2.8 6.4A3.6 3.6 0 0 1 2-72z" fill="#1b5a66"/>
+</g>
+<path d="M67 0v116M0 58h134" stroke="#f3e7cf" stroke-width="4"/>
+<rect x="-3" y="-3" width="140" height="122" rx="10" fill="none" stroke="#f3e7cf" stroke-width="7"/>
+</g>
+<path d="M130 164H360V200H130Z" fill="#7a4a24"/>
+<path d="M130 164H360V169H130Z" fill="#a86a36"/>
+<path d="M212 158h66l7 7h-80z" fill="#dfe8ea"/>
+<path d="M216 153h58l4 5h-66z" fill="#93a7ad"/>
+<g transform="translate(316 166)">
+<path class="buhar" d="M-5-40c-6-7 6-10 0-18" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>
+<path class="buhar" style="animation-delay:-1.9s" d="M6-38c-6-7 6-10 0-18" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>
+<ellipse rx="22" ry="5" fill="#f7f2e8"/>
+<path d="M-11-34C-12-24-7-22-8-15S-11-4-7-1H7C11-4 9-9 8-15S12-24 11-34Z" fill="#c4421a"/>
+<path d="M-12-37C-13-25-7-22-8-15M12-37C13-25 7-22 8-15" stroke="#fff" stroke-width="1.8" fill="none" opacity=".8"/>
+<ellipse cy="-34" rx="11" ry="2.6" fill="#e8743a"/>
+</g>
+</g>
+</svg>

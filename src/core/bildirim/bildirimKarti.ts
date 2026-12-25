@@ -16,7 +16,7 @@ import { VAKIT_ADLARI } from '../utils/muhafizMetinYardimcisi';
 
 /** Kodlar native `KartVerisi.GOKLER` / `SEKILLER` ile AYNI. */
 export type KartGogu = 'imsak' | 'kusluk' | 'ogle' | 'ikindi' | 'aksam' | 'yatsi' | 'yesil' | 'seri';
-export type KartSekli = 'sahur' | 'iftar' | 'konum' | 'cami' | 'yol' | 'takvim' | 'bes' | 'seri';
+export type KartSekli = 'sahur' | 'iftar' | 'konum' | 'cami' | 'yol' | 'takvim' | 'bes' | 'seri' | 'teheccud' | 'tan';
 
 /** `type` (arayüz değil): bildirim yükü `Record<string, unknown>` ister. */
 export type BildirimKarti = {
@@ -141,6 +141,7 @@ export function uyariKarti(u: KartUyarisi): BildirimKarti {
           ? { buyuk: soz.baslik, cumle: soz.cumle }
           : { buyuk: kalanDk > 0 ? kalanSatiri(kalanDk) : kartSatiri(u.baslik) }),
         gok: NAFILE_GOGU[tur] ?? 'yesil',
+        ...(tur === 'teheccud' && { sekil: 'teheccud' as const }),
       };
     }
     default:
@@ -177,11 +178,11 @@ export function iftarGirdiKarti(aksamMs: number): BildirimKarti {
 export function sahurBittiKarti(imsakMs: number): BildirimKarti {
   const s = metin().sayac.sahur;
   const soz = davetSozu('orucBasladi', new Date(imsakMs));
-  return { ust: `${metin().vakit.imsakVakti} ${saatYaz(imsakMs)}`, buyuk: soz?.baslik ?? kartSatiri(s.girdiBaslik), cumle: soz?.cumle ?? s.girdiGovde, gok: 'imsak', omurDk: 10 };
+  return { ust: `${metin().vakit.imsakVakti} ${saatYaz(imsakMs)}`, buyuk: soz?.baslik ?? kartSatiri(s.girdiBaslik), cumle: soz?.cumle ?? s.girdiGovde, gok: 'imsak', sekil: 'tan', omurDk: 10 };
 }
 
 export function konumKarti(yer: string): BildirimKarti {
-  return { ust: metin().konum.yenile.basarili, buyuk: yer, gok: 'kusluk', sekil: 'konum' };
+  return { ust: metin().konum.yenile.basarili, buyuk: yer, gok: 'ogle', sekil: 'konum' };
 }
 
 /** [seriSayisi] yalnız seri bu günün eksiğine bağlıysa verilir. */
