@@ -576,7 +576,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        parca: [0, 2]
+        parca: [0, 1, 2, 3]
     runs-on: macos-26
     timeout-minutes: 60
     steps:
@@ -608,7 +608,7 @@ jobs:
         run: |
           set -eo pipefail
           json() { node -e 'let d="";process.stdin.on("data",c=>d+=c).on("end",()=>{const j=JSON.parse(d);console.log(eval(process.argv[1]))})' "$1"; }
-          RT=$(xcrun simctl list runtimes -j | json 'j.runtimes.filter(r=>r.platform==="iOS"&&r.isAvailable)[${{ matrix.parca }}].identifier')
+          RT=$(xcrun simctl list runtimes -j | json 'j.runtimes.filter(r=>r.platform==="iOS"&&r.isAvailable).pop().identifier')
           TIP=$(xcrun simctl list devicetypes -j | json 'j.devicetypes.map(x=>x.name).filter(n=>/^iPhone 1[6-9] Pro Max$/.test(n)).sort().pop()')
           TELEFON=$(xcrun simctl create bildirim-telefon "$TIP" "$RT")
           # Apple Watch esi: kilitli telefonun bildirimi saate yonlenir mi, denenir (olmazsa telefon kareleri yeter).
@@ -625,7 +625,8 @@ jobs:
           xcrun simctl status_bar "$TELEFON" override --time "09:41" --batteryState charged --batteryLevel 100 || true
           xcrun simctl install "$TELEFON" Onizleme.app
           idb connect "$TELEFON" || true
-          mkdir -p kareler-bildirim; node scripts/bildirim-deney.js kareler-bildirim "$TELEFON" "rt${{ matrix.parca }}"
+          node scripts/simulator-bildirim-cek.js kareler-bildirim bildirim-ornekleri.json --udid "$TELEFON" --parca "${{ matrix.parca }}/4" \
+            --bundle com.furkanisikay.namazakisi.onizleme ${SAAT:+--saat "$SAAT"}
 
       - name: ⬆️ Bildirim karelerini yükle
         if: ${{ always() }}

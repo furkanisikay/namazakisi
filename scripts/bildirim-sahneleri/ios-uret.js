@@ -36,8 +36,9 @@ const tik = (x, y, r, renk) =>
 const yildizlar = [[142, 50], [168, 78], [196, 44], [226, 62], [318, 48], [342, 84], [300, 72], [150, 104]]
   .map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="${i % 3 ? 0.8 : 1.3}" fill="#fff" opacity=".85"/>`).join('');
 
-function gokCismi(gok) {
-  const [x, y] = [ORTA + 74, 62];
+/** Kare kesimin (ortadaki 160 birim) içinde kalmalı, yoksa kapalı bildirimde yarım görünür. */
+function gokCismi(gok, dx = 30, y = 54) {
+  const x = ORTA + dx;
   if (gok === 'yesil') return '';
   if (GECE.includes(gok)) return yerinde(x, y, 1, '<path d="M4 -13A13 13 0 1 0 13 4.5A10.4 10.4 0 0 1 4 -13Z" fill="#FFF3BF"/>');
   return `<circle cx="${x}" cy="${y}" r="24" fill="${GOK[gok][2]}" opacity=".25"/><circle cx="${x}" cy="${y}" r="15" fill="${GOK[gok][2]}"/>`;
@@ -57,7 +58,7 @@ const manzara = (gok, yol) =>
 
 /** Takvim yaprağı: sarı blok etkinlik, yeşil tik ondan önce kılınan namaz. */
 const takvim = (gok) =>
-  (GECE.includes(gok) ? yildizlar : '') + gokCismi(gok) + zemin(gok) +
+  (GECE.includes(gok) ? yildizlar : '') + gokCismi(gok, 62, 50) + zemin(gok) +
   `<rect x="194" y="62" width="92" height="98" rx="12" fill="#FFFDF6"/><path d="M194 84V74a12 12 0 0 1 12 -12h68a12 12 0 0 1 12 12v10z" fill="#D9483B"/>` +
   `<path d="M216 54v16M264 54v16" stroke="#FFFDF6" stroke-width="6" stroke-linecap="round"/>` +
   `<path d="M206 98h68M206 146h68" stroke="#D8D3C4" stroke-width="4" stroke-linecap="round"/><rect x="206" y="108" width="68" height="28" rx="6" fill="#F2B632"/>` +
@@ -81,32 +82,36 @@ const alev =
 
 /**
  * Android sahnesi, kenar solması kaldırılmış (iPhone'da resim tek başına durur, yazıya karışmaz).
- * `kay`: sağdaki konu ortaya çekilir, açılan boşluğa sahnenin son sütunu (gökyüzü, zemin) uzatılır.
+ * `kay`: sağdaki konu ortaya çekilir. Sahne 360'ta biter: açık havada zemin ve tepeler aynı eğriyle
+ * sağa devam ettirilir; oda, avlu ve sokakta (`UZAT`) boşluğa verilen sütun yayılır.
  */
+const UZAT = { ogle: X + EN - 0.6, teheccud: X + EN - 0.6, yatsi: X + 0.5, cami: X + 0.5 };
 function sahne(ad, kay = 0) {
   const ic = fs.readFileSync(path.join(__dirname, `sahne_${ad}.svg`), 'utf8').replace(/<svg[^>]*>|<\/svg>/g, '').replace('mask="url(#mk)"', '');
   if (!kay) return ic;
-  // Oda (yatsı) sol sütundan uzatılır: sağ sütunda lambanın ışığı var, çizgi çizgi yayılırdı.
-  const sutun = ad === 'yatsi' ? X + 0.5 : X + EN - 0.6;
-  return `<svg x="${X + EN - kay - 0.2}" y="${Y}" width="${kay + 0.2}" height="${BOY}" viewBox="${sutun} ${Y} .3 ${BOY}" preserveAspectRatio="none">${ic}</svg>` +
+  if (!UZAT[ad]) {
+    const devam = ic.replace(/H360V/g, 'H460V').replace(/([ ,])360 (\d+)V/g, (_, bas, y) => `${bas}360 ${y}S420 ${y - 8} 460 ${+y + 4}V`);
+    return `<g transform="translate(${-kay})">${devam}</g>`;
+  }
+  return `<svg x="${X + EN - kay - 0.2}" y="${Y}" width="${kay + 0.2}" height="${BOY}" viewBox="${UZAT[ad]} ${Y} .3 ${BOY}" preserveAspectRatio="none">${ic}</svg>` +
     `<g transform="translate(${-kay})">${ic}</g>`;
 }
 
 const RESIMLER = {
   sahur: ['yatsi', sahne('sahur', 46)],
   iftar: ['aksam', sahne('iftar', 56)],
-  konum: ['ogle', sahne('konum')],
-  cami: ['yesil', sahne('cami')],
+  konum: ['ogle', sahne('konum', 40)],
+  cami: ['yesil', sahne('cami', 38)],
   teheccud: ['yatsi', sahne('teheccud', 44)],
-  tan: ['imsak', sahne('tan')],
+  tan: ['imsak', sahne('tan', 52)],
   seri: ['seri', alev],
-  ikindi_son: ['ikindi', sahne('ikindi_son')],
+  ikindi_son: ['ikindi', sahne('ikindi_son', 62)],
   kusluk: ['kusluk', manzara('kusluk')],
   yesil: ['yesil', manzara('yesil')],
   ...Object.fromEntries([0, 1, 2, 3, 4, 5].map((n) => [`bes_${n}`, ['yatsi', bes(n)]])),
 };
 for (const v of ['imsak', 'ogle', 'ikindi', 'aksam', 'yatsi']) {
-  RESIMLER[v] = [v, sahne(v, { ogle: 46, yatsi: 40 }[v])];
+  RESIMLER[v] = [v, sahne(v, { imsak: 22, ogle: 46, aksam: 40, yatsi: 52 }[v])];
   RESIMLER[`yol_${v}`] = [v, manzara(v, true)];
   RESIMLER[`takvim_${v}`] = [v, takvim(v)];
 }

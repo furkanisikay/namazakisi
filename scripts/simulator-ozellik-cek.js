@@ -144,22 +144,20 @@ async function bolum(ad, fn) {
         await temizAcilis('bildirim');
         // Izin ilk acilista verilir; plan izinliyken yeniden kurulsun.
         await s.yenidenBaslat();
-        await bekle(15000);
-        s.idb('ui', 'button', 'LOCK');
-        let bildirim = null;
-        for (let i = 0; i < 12 && !bildirim; i++) {
-            await bekle(10000);
-            bildirim = bul(await agac(`bildirim-${i}`), /namaz ak[ıi][şs][ıi]/i);
+        await bekle(10000);
+        // Bant ~5 sn durur; agactan beklemek yavas → dakikada bir gelen hatirlatma yakalanana dek asagi cekilir.
+        // Bant yokken cekmek yalniz sayfayi oynatir. Acilan bildirim ekranda kalir, dongu orada durur.
+        for (let i = 0; i < 40; i++) {
+            s.idb('ui', 'swipe', '220', '100', '220', '500', '--duration', '0.4');
+            await bekle(1200);
+            if (i % 5 === 4 && !bul(await agac(`bildirim-${i}`), /tab, 1|, 1 of|Ana Sayfa/i)) break;
         }
-        cek('60-bildirim-kapali');
-        console.log(s.simctl('spawn', UDID || 'booted', 'log', 'show', '--last', '4m', '--style', 'compact', '--predicate',
-            'eventMessage CONTAINS "namazakisi" AND (eventMessage CONTAINS[c] "notification request" OR eventMessage CONTAINS[c] "attachment")').split('\n').slice(-30).join('\n'));
-        if (!bildirim) return;
-        const c = s.cerceve(bildirim);
-        s.idb('ui', 'tap', String(Math.round(c.x + c.w / 2)), String(Math.round(c.y + c.h / 2)), '--duration', '1.2');
-        await bekle(2500);
-        await agac('bildirim-acik');
-        cek('61-bildirim-acik');
+        cek('60-bildirim-acik');
+        s.idb('ui', 'button', 'LOCK');
+        await bekle(75000);
+        cek('61-bildirim-kilit');
+        console.log(s.simctl('spawn', UDID || 'booted', 'log', 'show', '--last', '5m', '--style', 'compact', '--predicate',
+            'process = "SpringBoard" AND eventMessage CONTAINS[c] "attachment"').split('\n').slice(-20).join('\n'));
     });
 
     await bolum('sade gorunum', async () => {

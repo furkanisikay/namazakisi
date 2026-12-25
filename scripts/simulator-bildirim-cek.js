@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 /**
- * iPhone bildirimlerinin GERCEK sistem kareleri: kilit ekraninda kapali ve basili tutulmus hal.
+ * iPhone bildirimlerinin GERCEK sistem kareleri: bant, asagi cekilip acilmis hal ve kilit ekrani.
+ * Kapali bildirimin kucuk resmi simulatorde CIZILMEZ (docs/ajan/ios.md "Resimli bildirim").
  * Ornekler uygulamanin kendi ureticilerinden gelir (`KART_OLCUM_DOSYASI=… npx jest kartSigma`).
  *
  * Kullanim: simulator-bildirim-cek.js <cikis> <ornekler.json> --udid <UDID> --bundle <id> [--saat <saat UDID>]
@@ -47,29 +48,7 @@ isler.push(['tr', 'muhafiz-ikindi', 'light', 'large', true]);
 
 /** Isler paralel kosulara bolunur: `--parca 0/4`. */
 const [parca, parcaSayisi] = (arg('parca') ?? '0/1').split('/').map(Number);
-const BILDIRIM = /namaz ak[ıi][şs][ıi]/i;
-const bildirimi = (ogeler) => s.bul(ogeler, BILDIRIM, { tur: 'Button' });
-
-/** Bildirimi genisletir; iPhone'un iki yolu sirayla denenir (basili tutma, kaydirip "View"). */
-async function genislet(ad, ilk) {
-    const c = s.cerceve(ilk);
-    const y = Math.round(c.y + c.h / 2);
-    const acildi = async (yol) => {
-        await s.bekle(1500);
-        const o = await s.agac(`${ad}-${yol}`);
-        const b = bildirimi(o);
-        const oldu = !b || s.cerceve(b).h > c.h + 60;
-        console.log(`  genisletme (${yol}): ${oldu}`);
-        return oldu;
-    };
-    s.idb('ui', 'tap', String(Math.round(c.x + c.w / 2)), String(y), '--duration', '2');
-    if (await acildi('basili')) return true;
-    s.idb('ui', 'swipe', String(Math.round(c.x + c.w * 0.8)), String(y), String(Math.round(c.x + c.w * 0.35)), String(y), '--duration', '0.6');
-    await s.bekle(1000);
-    if (await s.dokun(await s.agac(`${ad}-kaydir`), /^(View|Görüntüle)$/, 'View', { bekle: 500 })) return acildi('view');
-    s.cek(`${ad}-kaydirildi`);
-    return false;
-}
+const KAPSAYICI = () => s.simctl('get_app_container', UDID, BUNDLE, 'data').trim();
 
 (async () => {
     let izinVerildi = false;
@@ -90,34 +69,35 @@ async function genislet(ad, ilk) {
             } catch {
                 /* acik degil */
             }
+            const geldi = path.join(KAPSAYICI(), 'Documents', 'geldi');
+            fs.rmSync(geldi, { force: true });
             execFileSync('xcrun', ['simctl', 'launch', UDID, BUNDLE], {
                 env: { ...process.env, SIMCTL_CHILD_ORNEK: JSON.stringify(yuk(o, DUGMELI.test(tur), paketten)) },
                 stdio: 'inherit',
             });
             if (!izinVerildi) {
                 await s.bekle(3000);
-                izinVerildi = await s.dokun(await s.agac('izin'), /^(Allow|İzin Ver)$/, 'bildirim izni', { bekle: 300 });
-                s.idb('ui', 'button', 'LOCK');
+                izinVerildi = await s.dokun(await s.agac('izin'), /^(Allow|İzin Ver)$/, 'bildirim izni', { bekle: 0 });
             }
-            // Ekran kilitli kalir; bildirim gelince kendisi uyanir.
-            let bildirim = null;
-            for (let i = 0; i < 10 && !bildirim; i++) {
-                await s.bekle(2000);
-                bildirim = s.bul(await s.agac(ad), new RegExp(o.kart.buyuk.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')), { tur: 'Button' });
-            }
-            if (!bildirim) {
+            const son = Date.now() + 60000;
+            while (!fs.existsSync(geldi) && Date.now() < son) await s.bekle(150);
+            if (!fs.existsSync(geldi)) {
                 console.error(`UYARI: bildirim gelmedi: ${ad}`);
                 s.cek(`${ad}-gelmedi`);
                 continue;
             }
-            await s.bekle(1500);
-            s.cek(`${ad}-1-kapali`);
-            if (SAAT) s.simctl('io', SAAT, 'screenshot', path.join(cikis, `saat-${ad}.png`));
-            await genislet(ad, bildirim);
+            const gelis = Date.now();
+            await s.bekle(700);
+            s.cek(`${ad}-1-bant`);
+            s.idb('ui', 'swipe', '220', '100', '220', '500', '--duration', '0.4');
+            await s.bekle(1200);
             s.cek(`${ad}-2-acik`);
-            kare += 1;
-            // Acik bildirimi kapat: ekrani uyut, sonraki bildirim yeniden uyandirir.
+            // Ikinci bildirim kilitli ekrana duser (ilkinden 25 sn sonra) ve esli saate yonlenir.
             s.idb('ui', 'button', 'LOCK');
+            await s.bekle(Math.max(0, gelis + 28000 - Date.now()));
+            s.cek(`${ad}-3-kilit`);
+            if (SAAT) s.simctl('io', SAAT, 'screenshot', path.join(cikis, `saat-${ad}.png`));
+            kare += 1;
         } catch (e) {
             console.error(`UYARI: ${ad} dustu: ${e.message}`);
         }
