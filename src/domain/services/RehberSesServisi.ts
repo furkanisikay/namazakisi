@@ -10,6 +10,8 @@ import { DUA_SESLERI } from '../../data/local/rehberDuaSesleri';
 
 /** Çalmaya bu sürede başlamayan kayıt bozuk sayılır. */
 const BASLAMA_SINIRI_MS = 6000;
+/** Takılan indirme bırakılır; yoksa o âyet uygulama kapanana dek hiç okunmazdı. */
+const INDIRME_SINIRI_MS = 15000;
 
 let calar: AudioPlayer | null = null;
 let bitir: ((sonuc: KayitSonucu) => void) | null = null;
@@ -31,7 +33,9 @@ function kayitDosyasi(ayet: string): Promise<string> {
       if (!dosya.exists) {
         // yarım inen kayıt tam sanılmasın: önce geçici ada iner
         const gecici = new File(klasor, `${kayit.no}.tmp`);
-        await File.downloadFileAsync(kayit.adres, gecici, { idempotent: true });
+        const kes = new AbortController();
+        const sure = setTimeout(() => kes.abort(), INDIRME_SINIRI_MS);
+        await File.downloadFileAsync(kayit.adres, gecici, { idempotent: true, signal: kes.signal }).finally(() => clearTimeout(sure));
         await gecici.move(dosya);
       }
       return dosya.uri;
@@ -51,8 +55,8 @@ export function rehberKaydiSus(): void {
   bitir?.('sustu');
 }
 
-/** Âyeti ("112:1") ya da duayı ("ruku-1") çalar; bitince, susturulunca ya da çalınamayınca çözülür. */
-export async function rehberKaydiCal(ses: string): Promise<KayitSonucu> {
+/** Âyeti ("112:1") ya da duayı ("ruku-1") çalar; bitince, susturulunca ya da çalınamayınca çözülür. `duyuldu`: ses gerçekten başladı (rehberde hareket o an başlar). */
+export async function rehberKaydiCal(ses: string, duyuldu?: () => void): Promise<KayitSonucu> {
   rehberKaydiSus();
   const no = sira;
   try {
@@ -84,6 +88,7 @@ export async function rehberKaydiCal(ses: string): Promise<KayitSonucu> {
         if (d.didJustFinish) return bitir?.('bitti');
         if (d.playing) {
           // başladı: artık yalnız kaydın kendi süresi (ya da kesitin sonu) beklenir
+          if (!basladi) duyuldu?.();
           basladi = true;
           clearTimeout(sure);
           const kalan = kesit?.son ? kesit.son - d.currentTime : Math.max(d.duration - d.currentTime, 0) + 3;

@@ -124,6 +124,23 @@ appId: com.furkanisikay.namazakisi
 - waitForAnimationToEnd:
     timeout: 20000
 - takeScreenshot: ozk/96-rehber-tesbihat-sesli
+# başka uygulamaya geçip dönünce okuyuş kaldığı satırdan sürer (yanan satır okunandır)
+- pressKey: home
+- waitForAnimationToEnd:
+    timeout: 5000
+- launchApp:
+    stopApp: false
+- extendedWaitUntil:
+    visible: "(Oynat|Play)"
+    timeout: 60000
+- takeScreenshot: ozk/96s1-rehber-donus
+- tapOn: "(Oynat|Play)"
+- waitForAnimationToEnd:
+    timeout: 8000
+- takeScreenshot: ozk/96s2-rehber-donus-okuyor
+- waitForAnimationToEnd:
+    timeout: 20000
+- takeScreenshot: ozk/96s3-rehber-donus-ilerledi
 - tapOn: "(Görünüm|View)"
 - waitForAnimationToEnd:
     timeout: 20000

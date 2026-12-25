@@ -17,7 +17,7 @@ Ne zaman okunur: `NamazRehberiSayfasi`, `assets/rehber/`, `scripts/rehber/` ya d
 - `okumalar.ts`: Arapça satırlar ve elle yazılmış Türkçe okunuş. Kur'an satırında metin durmaz, `ayet` numarası durur; metin ve mealler `assets/rehber/ayetler.bin`'dedir (Tanzil, QuranEnc; `node scripts/icerik/rehber-ayetleri-uret.js`, elle düzenleme). Nöbetçi: Türkçe okunuş ile Arapçadan üretilen okunuşun ünsüzleri aynı olmalı.
 - `okunus.ts`: öbür dillerin okunuşunu Arapçadan üretir (Latin ya da Kiril); Arap yazısı kullanan dilde okunuş gösterilmez.
 - Duaların anlamı sözlüktedir (`sayfa.anlam`), Arapça sözlüğe girmez. Dua erkek, kadın ve çocuk için değişiyorsa anlam ortak parçalardan kurulur (`ANLAM_PARCALARI`).
-- Süre: kayıt ya da anlatım varsa sıradaki satıra o bitince geçilir, yoksa satırın harf sayısı kadar beklenir (`akis.js > zamanla`).
+- Süre: kayıt ya da anlatım varsa sıradaki satıra o bitince geçilir, yoksa satırın harf sayısı kadar beklenir (`sesAkisi.ts > zamanla`).
 
 ## Kılınış: tek başına, imama uyarak, sonradan katılarak
 - Seçim `Secenek`'tedir (`imam`, `yetisme`); niyet adımında ve rekât satırına dokununca açılan pencerede yapılır. Adımları sayfa değil `adimlariKur` kurar.
@@ -69,12 +69,18 @@ Ne zaman okunur: `NamazRehberiSayfasi`, `assets/rehber/`, `scripts/rehber/` ya d
 ## Köprü sözleşmesi
 | Yön | Ad | İçerik |
 |---|---|---|
-| uygulama → sayfa (açılış) | `injectedJavaScriptObject` | `{ veri, tema, saklanan, dil, rtl, yazi, rakamlar, metin, adlar, kucuk, simdi, mezhep, sesler, ses, kabul, hata, kapat, yeniden }` (`yazi`: `[normal, kalın]` yazı tipi dosyası; Urduca Nestalik ve iPhone'da N'Ko, diğer dilde boş) |
-| uygulama → sayfa | `window.rehber` | `gorunur(bool)` · `tema({...})` · `sozBitti(no, sonuc)` · `kapat()` (bilgi penceresi) |
-| sayfa → uygulama | `postMessage` | `acildi` · `hazir` (açılış süreleri, günlüğe yazılır) · `sakla` · `soyle` · `cal` · `hazirla` · `titre` · `sus` · `oyna` · `bilgi` · `kaynak` (tipler `RehberMesaji`) |
+| uygulama → sayfa (açılış) | `injectedJavaScriptObject` | `{ veri, tema, saklanan, dil, rtl, yazi, rakamlar, metin, adlar, kucuk, simdi, mezhep, sesler, ses, yer, kabul, hata, kapat, yeniden }` (`yazi`: `[normal, kalın]` yazı tipi dosyası; Urduca Nestalik ve iPhone'da N'Ko, diğer dilde boş) |
+| uygulama → sayfa | `window.rehber` | `gorunur(bool)` · `tema({...})` · `sozBasladi(no)` · `sozBitti(no, sonuc)` · `kapat()` (bilgi penceresi) |
+| sayfa → uygulama | `postMessage` | `acildi` · `hazir` (açılış süreleri, günlüğe yazılır) · `sakla` · `soyle` · `cal` · `hazirla` · `titre` · `sus` · `yer` · `oyna` · `bilgi` · `kaynak` (tipler `RehberMesaji`) |
 
 Kaynak bağlantısının adresi sayfadan alınmaz, ekranda sabittir. Android'de WebView deposu kapalı → tercihleri uygulama saklar (`NAMAZ_REHBERI_TERCIHI`, yedeklenmez).
 - **Geri dönüş açılan yere:** ana ekran bağlantısı `anaEkrandan` parametresiyle açar; sayfa Ayarlar yığınında yaşadığı için kapanınca sekmeyi kendisi ana ekrana çevirir.
+
+## Sesin ve hareketin sırası
+- **Her adımda sıra aynıdır** (`core/rehber/sesAkisi.ts`): figür önceki duruşta beklerken ne yapılacağı anlatılır, geçiş sözü (tekbir, "semiallâhü") hareketle birlikte başlayıp biter, sonra duruşta okunanlar gelir. İki ses üst üste binmez. Kaynak: Merâkı'l-felâh, namazın kılınışı ("فيبدأ بالتكبير مع ابتداء الانحناء ويختمه"); Diyanet İlmihali tekbiri rükûya "varırken", secdeden "kalkarken" söyletir.
+- **Hareketin hızını ses belirler:** `cal` yollamak yetmez, hareket `sozBasladi(no)` gelince başlar (telefonda ses geç açılır) ve kaydın süresine uydurulur. Uzun harekette tekbirin uzun söylenişi (`tekbir-2`, `tekbir-3`) seçilir; ikisi `tekbir-1`'in "lâ" hecesinin uzatılmışıdır. Ses dosyası değişirse `SES_SURESI` de değişir.
+- **Yarım kalan satır baştan okunur, bir hata sesi kalıcı kapatmaz:** `kayitYok` ve `anlatimYok` her "Oynat"ta sıfırlanır. "Sesli" tercihi saklanır; Camideyken kapalı açılır. Kısa sürede dönen kişi kaldığı adımdan sürdürür (`RehberYeri`, yalnız bellekte).
+- Nöbetçi: `sesAkisi.test.ts` (bütün namazların bütün adımları, gerçek hareket süreleriyle).
 
 ## Sesli anlatım
 - `RehberAnlatimServisi` → Android `RehberAnlatici.kt` (`rehberAnlat`/`rehberSus`), iOS `ExpoMuhafizAnonsModule` (`anlat`/`anlatimiSustur`). Söz **bitince** çözülür: `bitti | sustu | ses-yok | hata`; baştan sona oynatmada sonraki duruşa o zaman geçilir.
