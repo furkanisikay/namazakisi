@@ -275,13 +275,24 @@ hazirlik_bitir() {
         || adb shell service call alarm 3 s16 Europe/Istanbul >/dev/null 2>&1 || true
       ;;
     tarih-*)
-      # Arefe akisi: saat once ogleye, sonra yatsiya atlatilir; kurulan bildirim gercekten duser.
+      # Arefe akisi: saat vaktin hemen oncesine, sonra vaktine atlatilir; kurulan bildirim gercekten duser.
+      # Arada panel bosaltilir ki yalniz vaktin bildirimi kalsin; sonra bildirim acilir.
       if [ "$1" = "tarih-051511002027" ]; then
-        for an in ogle:051513202027 yatsi:051522302027; do
-          saat_kur "${an#*:}"
+        for an in ogle:051513032027:051513072027 yatsi:051522002027:051522072027; do
+          saat_kur "$(echo "$an" | cut -d: -f2)"
+          sleep 25
+          adb shell service call notification 1 >/dev/null 2>&1 || true
+          saat_kur "$(echo "$an" | cut -d: -f3)"
           sleep 25
           adb shell cmd statusbar expand-notifications || true
           sleep 4
+          for _ in 1 2; do
+            adb shell uiautomator dump /sdcard/panel.xml >/dev/null 2>&1 || true
+            adb pull /sdcard/panel.xml /tmp/panel.xml >/dev/null 2>&1 || true
+            yer=$(node -e 'const s=require("fs").readFileSync("/tmp/panel.xml","utf8");const d=(s.match(/<node [^>]*>/g)||[]).find(x=>/content-desc="(Genişlet|Expand)"/.test(x));const b=d&&d.match(/bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/);if(b)console.log((+b[1]+ +b[3])/2|0,(+b[2]+ +b[4])/2|0)' || true)
+            [ -n "$yer" ] && adb shell input tap $yer || true
+            sleep 2
+          done
           adb exec-out screencap -p > "$CIKIS/${PROFIL}-$2/102-bildirim-${an%%:*}.png" || true
           adb shell cmd statusbar collapse || true
         done
