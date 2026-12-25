@@ -40,6 +40,7 @@ const seri: SeriDurumu = {
   dondurulduMu: false,
   dondurulmaTarihi: null,
   sonGuncelleme: '2026-06-14T05:12:00.000Z',
+  kirikKontrolGunu: '2026-06-14',
   bugunOncesi: {
     tarih: '2026-06-14',
     mevcutSeri: 11,

@@ -176,6 +176,7 @@ const seriAlanlariniDaralt = (ham: Nesne): Nesne => {
   };
   if (sahip(ham, 'dondurulduMu')) sonuc.dondurulduMu = ham.dondurulduMu === true;
   if (sahip(ham, 'dondurulmaTarihi')) sonuc.dondurulmaTarihi = zamanYaDaNull(ham.dondurulmaTarihi);
+  if (sahip(ham, 'kirikKontrolGunu')) sonuc.kirikKontrolGunu = zamanYaDaNull(ham.kirikKontrolGunu);
   return sonuc;
 };
 
