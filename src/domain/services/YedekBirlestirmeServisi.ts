@@ -240,8 +240,8 @@ const sayiAl = (deger: unknown): number =>
  * yedekteki rekor kaybolur. Kural:
  * - Yedekte seri yoksa → undefined (yazma, mevcut korunur).
  * - Mevcut seri yoksa (yeni/boş cihaz) → yedeğin serisini tümden geri yükle.
- * - İkisi de varsa → mevcut güncel durum korunur (reconcile sonradan kayıttan yeniden
- *   hesaplar), yalnız `enUzunSeri = max(mevcut, gelen)` alınır (rekor kaybolmaz).
+ * - İkisi de varsa → mevcut güncel durum korunur (elle yüklemede `SeriOnarimServisi`
+ *   kayıtlardan yükseltir), yalnız `enUzunSeri = max(mevcut, gelen)` alınır (rekor kaybolmaz).
  */
 const seriBirlestir = (mevcut: unknown, gelen: unknown): unknown | undefined => {
   if (gelen === null || gelen === undefined || typeof gelen !== 'object') return undefined;

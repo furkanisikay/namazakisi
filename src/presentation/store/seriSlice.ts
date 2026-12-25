@@ -18,17 +18,15 @@ import {
 } from '../../core/types/SeriTipleri';
 import { GunlukNamazlar } from '../../core/types';
 import { DEPOLAMA_ANAHTARLARI } from '../../core/constants/UygulamaSabitleri';
-import { ozelGunKumesi } from '../../core/seri/ozelGunKumesi';
-import { seriyiKayittanOnar } from '../../core/seri/seriOnarimi';
 import { Logger } from '../../core/utils/Logger';
 import { Depolama } from '../../data/local/Depolama';
 import * as LocalSeriServisi from '../../data/local/LocalSeriServisi';
 import { localGunlerinNamazlariniGetir, localVerileriSenkronizasyonIcinAl } from '../../data/local/LocalNamazServisi';
 import { puanlamayiYenidenDegerlendir } from '../../domain/services/PuanlamaServisi';
+import { seriyiKayittanOnar } from '../../domain/services/SeriOnarimServisi';
 import { gunSonuHatirlatmalariniGuncelle } from '../../domain/services/GunSonuHatirlaticiServisi';
 import { uygulamaImsakSaglayici } from '../../domain/services/SeriHesaplayiciServisi';
 import {
-  gunTamMi,
   islenmemisGunleriBul,
   namazGunuHesapla,
   seriyiGunceleGetir,
@@ -108,14 +106,9 @@ const seriyiBirKezOnar = async (
     const kayitlar = await localGunlerinNamazlariniGetir([...gunler]);
     if (!kayitlar.basarili || !kayitlar.veri) return seriDurumu;
 
-    const { tamGunEsigi, gunBitisSaati } = { ...VARSAYILAN_SERI_AYARLARI, ...ayarlar };
-    const tamGunler = kayitlar.veri.filter((gun) => gunTamMi(gun, tamGunEsigi)).map((gun) => gun.tarih);
-    const onarilan = seriyiKayittanOnar(
-      seriDurumu,
-      tamGunler,
-      ozelGunKumesi(ozelGunAyarlari),
-      namazGunuHesapla(new Date(), gunBitisSaati)
-    );
+    const tamAyarlar = { ...VARSAYILAN_SERI_AYARLARI, ...ayarlar };
+    const bugun = namazGunuHesapla(new Date(), tamAyarlar.gunBitisSaati);
+    const onarilan = seriyiKayittanOnar(seriDurumu, kayitlar.veri, bugun, tamAyarlar, ozelGunAyarlari);
     const yazim = await LocalSeriServisi.localSeriDurumunuKaydet(onarilan);
     if (yazim.basarili) await Depolama.yaz(DEPOLAMA_ANAHTARLARI.SERI_ONARILDI, true);
     return onarilan;
@@ -377,10 +370,14 @@ export const ozelGunBitir = createAsyncThunk(
 
     if (!aktifOzelGun) return state.seri.ozelGunAyarlari;
 
+    // Erken bitirilen aralik bugunde kapanir: kalan gunler gecmiste ozel gun gorunmemeli.
+    const bugun = namazGunuHesapla(new Date(), state.seri.ayarlar.gunBitisSaati);
+    const bitisTarihi = aktifOzelGun.bitisTarihi > bugun ? bugun : aktifOzelGun.bitisTarihi;
+
     const yeniAyarlar: OzelGunAyarlari = {
       ...state.seri.ozelGunAyarlari,
       aktifOzelGun: null,
-      gecmisKayitlar: [aktifOzelGun, ...state.seri.ozelGunAyarlari.gecmisKayitlar],
+      gecmisKayitlar: [{ ...aktifOzelGun, bitisTarihi }, ...state.seri.ozelGunAyarlari.gecmisKayitlar],
     };
 
     await LocalSeriServisi.localOzelGunAyarlariniKaydet(yeniAyarlar);
@@ -596,6 +593,19 @@ const seriSlice = createSlice({
         state.ozelGunAyarlari = action.payload;
       });
   },
+});
+
+/**
+ * Kullanicinin "Seri Sifirla" eylemi: diski ve bellegi sifirlar. Onarim isareti konur, yoksa silinen
+ * rekor sonraki acilista kayitlardan geri gelirdi. Ardindan yeniden yuklenir; yuklenmemis slice'ta
+ * seri kontrolu hic kosmaz.
+ */
+export const seriyiSifirla = createAsyncThunk('seri/seriyiSifirla', async (_, { dispatch }) => {
+  await Depolama.yaz(DEPOLAMA_ANAHTARLARI.SERI_ONARILDI, true);
+  const yanit = await LocalSeriServisi.localTumSeriVerileriniTemizle();
+  if (!yanit.basarili) throw new Error(yanit.hata || 'Seri verileri sifirlanamadi');
+  dispatch(seriSlice.actions.seriStateSifirla());
+  await dispatch(seriVerileriniYukle()).unwrap();
 });
 
 export const {

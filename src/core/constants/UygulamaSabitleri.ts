@@ -342,7 +342,7 @@ export const DEPOLAMA_ANAHTARLARI = {
   // Puan defteri (karma türev/defter modeli) — yol-bağımlı bonus puanı kalıcı tutulur.
   // null/yok = ilk çalışma (migrasyon: eski toplamPuan - eski tabanPuan).
   BONUS_PUAN: '@namaz_akisi/bonus_puan',
-  // Eksik yazılmış seri/rekorun kayıtlardan bir kez onarıldığı işareti (`core/seri/seriOnarimi`).
+  // Eksik yazılmış seri/rekorun kayıtlardan bir kez onarıldığı işareti (`SeriOnarimServisi`).
   // Cihaza özgü → YEDEĞE GİRMEZ.
   SERI_ONARILDI: '@namaz_akisi/seri_onarildi',
   // Tanı/sorun bildir sistemi

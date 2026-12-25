@@ -4,7 +4,7 @@ import { useNavigation } from '@react-navigation/native';
 import { useAppDispatch, useAppSelector } from '../../store/hooks';
 import { useRenkler } from '../../../core/theme';
 import { useFeedback } from '../../../core/feedback';
-import { seriStateSifirla } from '../../store/seriSlice';
+import { seriyiSifirla } from '../../store/seriSlice';
 import { ingilizceyeGec, turkceKalanlar } from '../../../__tests__/yardimci/ingilizceDenetimi';
 
 // Mocklar
@@ -28,7 +28,7 @@ jest.mock('../../../core/theme', () => ({ useRenkler: jest.fn() }));
 jest.mock('../../../core/feedback', () => ({ useFeedback: jest.fn() }));
 jest.mock('../../store/seriSlice', () => ({
   seriAyarlariniGuncelle: jest.fn((arg) => ({ type: 'seri/ayar', payload: arg })),
-  seriStateSifirla: jest.fn(() => ({ type: 'seri/sifirla' })),
+  seriyiSifirla: jest.fn(() => ({ type: 'seri/sifirla' })),
   ozelGunModuDurumunuGuncelle: jest.fn((arg) => ({ type: 'seri/ozelMod', payload: arg })),
   ozelGunBaslat: jest.fn((arg) => ({ type: 'seri/ozelBaslat', payload: arg })),
 }));
@@ -64,7 +64,7 @@ const mockRenkler = {
 };
 
 describe('SeriHedefAyarlariSayfasi', () => {
-  const dispatchMock = jest.fn();
+  const dispatchMock = jest.fn((_eylem?: unknown) => ({ unwrap: (): Promise<void> => Promise.resolve() }));
 
   const seriState = {
     ayarlar: { tamGunEsigi: 4 },
@@ -106,12 +106,12 @@ describe('SeriHedefAyarlariSayfasi', () => {
     expect(getByText('Sıfırla')).toBeTruthy();
   });
 
-  it('onay modalında "Sıfırla"ya basınca seriStateSifirla dispatch edilir ve başarı modalı gösterilir', async () => {
+  it('onay modalında "Sıfırla"ya basınca seriyiSifirla dispatch edilir ve başarı modalı gösterilir', async () => {
     const { getByText, getByLabelText } = SayfaYukle();
     fireEvent.press(getByText('Seri Verilerini Sıfırla'));
     fireEvent.press(getByLabelText('Sıfırla'));
 
-    expect(seriStateSifirla).toHaveBeenCalledTimes(1);
+    expect(seriyiSifirla).toHaveBeenCalledTimes(1);
     expect(dispatchMock).toHaveBeenCalledWith({ type: 'seri/sifirla' });
 
     await waitFor(() => {
@@ -119,11 +119,20 @@ describe('SeriHedefAyarlariSayfasi', () => {
     });
   });
 
+  it('sıfırlama diske yazılamazsa başarı değil hata gösterilir', async () => {
+    dispatchMock.mockReturnValueOnce({ unwrap: () => Promise.reject(new Error('disk')) });
+    const { getByText, getByLabelText, queryByText } = SayfaYukle();
+    fireEvent.press(getByText('Seri Verilerini Sıfırla'));
+    fireEvent.press(getByLabelText('Sıfırla'));
+    await waitFor(() => expect(getByText('Bir hata oluştu')).toBeTruthy());
+    expect(queryByText('Seri verileriniz sıfırlandı.')).toBeNull();
+  });
+
   it('onay modalında "İptal"e basınca sıfırlama yapılmaz', () => {
     const { getByText, getByLabelText } = SayfaYukle();
     fireEvent.press(getByText('Seri Verilerini Sıfırla'));
     fireEvent.press(getByLabelText('İptal'));
-    expect(seriStateSifirla).not.toHaveBeenCalled();
+    expect(seriyiSifirla).not.toHaveBeenCalled();
   });
 
   it('kurulum ve özel gün bu sayfada YOK (Yardım / Hatırlatmalar sayfalarına taşındı)', () => {
