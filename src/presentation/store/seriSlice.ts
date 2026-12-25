@@ -22,9 +22,12 @@ import { localGunlerinNamazlariniGetir, localVerileriSenkronizasyonIcinAl } from
 import { puanlamayiYenidenDegerlendir } from '../../domain/services/PuanlamaServisi';
 import { gunSonuHatirlatmalariniGuncelle } from '../../domain/services/GunSonuHatirlaticiServisi';
 import { uygulamaImsakSaglayici } from '../../domain/services/SeriHesaplayiciServisi';
+import { NamazVaktiHesaplayiciServisi } from '../../domain/services/NamazVaktiHesaplayiciServisi';
+import { gunKapanisAni } from '../../core/seri/gunKapanisi';
 import {
   islenmemisGunleriBul,
   namazGunuHesapla,
+  oncekiGunuAl,
   seriyiGunceleGetir,
   seriOzetiniOlustur,
 } from '../../domain/services/SeriHesaplayiciServisi';
@@ -169,7 +172,8 @@ export const seriKontrolet = createAsyncThunk(
     {
       bugunNamazlar,
     }: {
-      bugunNamazlar: GunlukNamazlar | null;
+      /** Verilmezse diskten okunur (baska bir gun goruntulenirken); `null` = kayit yok. */
+      bugunNamazlar?: GunlukNamazlar | null;
     },
     { getState }
   ) => {
@@ -182,16 +186,22 @@ export const seriKontrolet = createAsyncThunk(
     // gun motora ugramamistir; okunmadan "gun kacti" denirse saglam seri kirik gorunur.
     const bugun = namazGunuHesapla(new Date(), ayarlar.gunBitisSaati);
     const islenmemisGunler = islenmemisGunleriBul(seriDurumu, bugun, ozelGunAyarlari);
-    const aradakiler = islenmemisGunler.length > 0
-      ? await localGunlerinNamazlariniGetir(islenmemisGunler)
+    const okunacaklar = bugunNamazlar === undefined ? [...islenmemisGunler, bugun] : islenmemisGunler;
+    const okunan = okunacaklar.length > 0
+      ? await localGunlerinNamazlariniGetir(okunacaklar)
       : { basarili: true, veri: [] };
+    const aradakiler = (okunan.veri ?? []).slice(0, islenmemisGunler.length);
+    const bugunKaydi = bugunNamazlar === undefined ? okunan.veri?.[islenmemisGunler.length] : bugunNamazlar;
+    const konfig = NamazVaktiHesaplayiciServisi.getInstance().getKonfig();
+    const dunKapandi =
+      new Date() >= gunKapanisAni(oncekiGunuAl(bugun), konfig && { lat: konfig.latitude, lng: konfig.longitude });
 
     // Baska gunun kaydi (imsak kaynagi henuz hazir degil / gun yeni dondu) ya da okunamayan kayit:
     // yanlis karar verme, bir sonraki kontrol dogru veriyle tamamlar.
     const kararVerilebilir =
-      (!bugunNamazlar || bugunNamazlar.tarih === bugun) && aradakiler.basarili && !!aradakiler.veri;
+      (!bugunKaydi || bugunKaydi.tarih === bugun) && okunan.basarili && !!okunan.veri;
     const hesapSonucu = kararVerilebilir
-      ? seriyiGunceleGetir(seriDurumu, aradakiler.veri ?? [], bugunNamazlar, bugun, ayarlar, ozelGunAyarlari)
+      ? seriyiGunceleGetir(seriDurumu, aradakiler, bugunKaydi ?? null, bugun, ayarlar, ozelGunAyarlari, dunKapandi)
       : null;
 
     // Eger seri degismediyse sadece mevcut durumu dondur

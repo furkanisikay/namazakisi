@@ -9,6 +9,7 @@ import { VakitSayacBildirimServisi } from './VakitSayacBildirimServisi';
 import { gunEkle } from '../../core/utils/TarihYardimcisi';
 import { Logger } from '../../core/utils/Logger';
 import { eskiErteleEylemiMi } from '../../core/muhafiz/planKimligi';
+import { GECE_SORUSU_ID_ONEKI, GUN_SONU_ID_ONEKI } from '../../core/seri/gunSonuPlani';
 import { gosterimGrubu } from '../../core/muhafiz/teslimSahipligi';
 import { bildirimKategorileriniKaydet } from './bildirimKategorileri';
 import { VAKIT_ADINDAN_KAZAYA, isoGunMu, type KazaVakti } from '../../core/kaza/kazaHareketi';
@@ -98,8 +99,8 @@ interface MuhafizYanitVerisi {
   [anahtar: string]: unknown;
 }
 
-/** "Kıldım" düğmesi taşıyan bildirim tipleri (muhafız + yatış/muhasebe, issue #290). */
-const KILDIM_TIPLERI = new Set(['muhafiz', 'yatis', 'muhasebe']);
+/** "Kıldım" düğmesi taşıyan bildirim tipleri (muhafız + yatış/muhasebe + gün sonu ve gece sorusu). */
+const KILDIM_TIPLERI = new Set(['muhafiz', 'yatis', 'muhasebe', 'gunSonu']);
 
 
 const NAFILE_TURLERI = ['kusluk', 'evvabin', 'teheccud'] as const;
@@ -490,7 +491,13 @@ export class BildirimServisi {
 
       const kapatilacaklar = mevcutBildirimler
         .map(b => b.request.identifier)
-        .filter(id => id.startsWith(bugunOneki) || id.startsWith(dunOneki));
+        .filter(
+          id =>
+            id.startsWith(bugunOneki) ||
+            id.startsWith(dunOneki) ||
+            id === `${GUN_SONU_ID_ONEKI}${tarih}` ||
+            (vakit === 'yatsi' && id === `${GECE_SORUSU_ID_ONEKI}${tarih}`)
+        );
 
       await Promise.all(kapatilacaklar.map(id => Notifications.dismissNotificationAsync(id)));
     } catch (error) {

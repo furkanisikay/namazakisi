@@ -276,6 +276,15 @@ describe('HatirlatmalarSayfasi', () => {
         expect(mockDispatch).toHaveBeenCalledWith({ type: 'seri/ayar', payload: { ayarlar: { gunSonuBildirimAktif: false } } });
     });
 
+    it('gece yatsı sorusu yalnız namaz hatırlatmaları açıkken çıkar ve kendi ayarını yazar', () => {
+        const e = render(<HatirlatmalarSayfasi />);
+        fireEvent(e.getByLabelText('Yatsıyı kıldınız mı?'), 'valueChange', false);
+        expect(mockDispatch).toHaveBeenCalledWith({ type: 'seri/ayar', payload: { ayarlar: { geceSorusuAktif: false } } });
+        e.unmount();
+        durumKur({ muhafiz: { aktif: false, yogunluk: 'normal' } });
+        expect(render(<HatirlatmalarSayfasi />).queryByTestId('satir-gece-sorusu')).toBeNull();
+    });
+
     it('özel gün sürüyorsa satır bunu söyler', async () => {
         durumKur({
             seri: {

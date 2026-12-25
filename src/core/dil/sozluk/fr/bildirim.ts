@@ -62,6 +62,8 @@ export const bildirim: Sozluk['bildirim'] = {
   },
   gunSonu: {
     baslik: 'Journée incomplète · série',
-    govde: 'Si vous marquez les prières accomplies avant la fin de la journée, votre série continue.',
+    tekBaslik: '{gun} · sans marque : {vakit}',
+    govde: 'Si vous l’avez priée, marquez-la. Délai : l’entrée de Dhuhr.',
   },
+  geceSorusu: { baslik: 'Avez-vous prié Isha ?' },
 };

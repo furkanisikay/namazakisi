@@ -57,6 +57,8 @@ export const bildirim: Sozluk['bildirim'] = {
   },
   gunSonu: {
     baslik: 'Vandaag is niet compleet · reeks',
-    govde: 'Als u de verrichte gebeden markeert voordat de dag eindigt, loopt uw reeks door.',
+    tekBaslik: '{gun} · {vakit} niet gemarkeerd',
+    govde: 'Hebt u het gebeden, markeer het dan. U hebt tot het begin van Dhuhr.',
   },
+  geceSorusu: { baslik: 'Hebt u Isha gebeden?' },
 };

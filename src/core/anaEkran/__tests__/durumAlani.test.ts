@@ -21,6 +21,10 @@ describe('durumSec', () => {
         expect(durumSec(['kurulum', 'muhafiz'])).toEqual({ birincil: 'muhafiz', gizlenenler: ['kurulum'] });
     });
 
+    it('dünün eksiği muhafızın ardında, kurulumun önündedir', () => {
+        expect(durumSec(['kurulum', 'dunEksik', 'muhafiz'])).toEqual({ birincil: 'muhafiz', gizlenenler: ['dunEksik', 'kurulum'] });
+    });
+
     it('tekrarlanan anahtar bir kez sayılır', () => {
         expect(durumSec(['muhafiz', 'muhafiz'])).toEqual({ birincil: 'muhafiz', gizlenenler: [] });
     });

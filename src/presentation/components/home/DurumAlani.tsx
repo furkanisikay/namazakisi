@@ -123,7 +123,8 @@ export const DurumSeridi: React.FC<DurumSeridiProps> = ({ ikon, renk, baslik, me
         );
     }
     return (
-        <View testID={testID} accessible accessibilityLabel={etiket} style={stil}>
+        // Düğme taşıyan şerit tek öğe sayılmaz: ekran okuyucu içindeki düğmelere ulaşamazdı.
+        <View testID={testID} {...(alt ? {} : { accessible: true, accessibilityLabel: etiket })} style={stil}>
             {icerik}
         </View>
     );

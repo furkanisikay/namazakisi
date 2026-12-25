@@ -404,6 +404,7 @@ export const hatirlatma: Sozluk['hatirlatma'] = {
     dakika: 'Минут',
     yatsiOnce: 'Не може да се изабере пре наступања јације{saat}.',
     imsakSonra: 'Не може да се изабере после наступања зоре{saat}.',
+    geceSorusuOzet: 'Пита једном, без звука, после последњег подсетника за јацију',
   },
   vakitSayaci: {
     yokMetin: 'Одбројавање времена намаза није доступно на овом телефону',

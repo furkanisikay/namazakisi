@@ -52,6 +52,12 @@ export const anaEkran: Sozluk['anaEkran'] = {
     }),
     nafileErisim: '{ad}, нафиль-намаз, {durum}. Нажмите, чтобы узнать подробнее.',
   },
+  dunEksik: {
+    soru: 'Если вы совершили намаз, отметьте его. Крайний срок: наступление Зухра, {saat}.',
+    kilmadim: 'Не совершён',
+    gunTamam: '{gun}: все пять намазов',
+    gec: '{vakit}: отмечено. Срок прошёл, поэтому в серию не засчитано.',
+  },
   durumAlani: {
     gizle: 'Скрыть остальные предупреждения',
     dahaFazlaErisim: cogul({

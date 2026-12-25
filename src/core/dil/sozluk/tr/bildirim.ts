@@ -63,6 +63,11 @@ export const bildirim = {
   },
   gunSonu: {
     baslik: 'Günü tamamlamadınız · seri',
-    govde: 'Kıldığınız namazları gün bitmeden işaretlerseniz seriniz sürer.',
+    tekBaslik: '{gun}: {vakit} işaretli değil',
+    govde: 'Kıldıysanız işaretleyin. Öğle girince bu günün süresi dolar.',
+  },
+  /** Son yatsı hatırlatmasından sonraki sessiz soru (`core/seri/geceSorusuPlani`). */
+  geceSorusu: {
+    baslik: 'Yatsıyı kıldınız mı?',
   },
 } as const;

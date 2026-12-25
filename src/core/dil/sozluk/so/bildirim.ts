@@ -57,6 +57,8 @@ export const bildirim: Sozluk['bildirim'] = {
   },
   gunSonu: {
     baslik: 'Maanta ma dhammaystirna · taxane',
-    govde: 'Haddii aad calaamadeyso salaadaha aad tukatay ka hor inta aysan maalintu dhammaan, taxanahaagu wuu sii socdaa.',
+    tekBaslik: '{gun} · {vakit} lama calaamadeyn',
+    govde: 'Haddii aad tukatay, calaamadee. Waqtiga ugu dambeeya: gelitaanka Duhur.',
   },
+  geceSorusu: { baslik: 'Ma tukatay Cishe?' },
 };

@@ -282,7 +282,8 @@ describe('Offline Kalici Entegrasyon (stateful AsyncStorage <-> Redux)', () => {
 
         // Depodaki ham JSON da bes vakti icermeli (gun-anahtari: namaz_gun_<tarih>).
         const ham = JSON.parse(bellek[`namaz_gun_${tarih}`]);
-        expect(Object.keys(ham)).toHaveLength(NAMAZ_ISIMLERI.length);
+        // `<vakit>#gec`: süresi geçmiş günün işareti (seriye sayılmaz); vakit kaydından ayrı anahtardır.
+        expect(Object.keys(ham).filter((k) => !k.endsWith('#gec'))).toHaveLength(NAMAZ_ISIMLERI.length);
     });
 
     test('Toplu tamamla: tumNamazlariTamamla 5 vakti hem state hem depoda true yapmali', async () => {

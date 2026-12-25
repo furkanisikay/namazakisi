@@ -378,6 +378,7 @@ export const hatirlatma: Sozluk['hatirlatma'] = {
     dakika: 'دقیقه',
     yatsiOnce: 'له ماسخوتن{saat} مخکې نه شي ټاکل کېدای.',
     imsakSonra: 'له سهار{saat} وروسته نه شي ټاکل کېدای.',
+    geceSorusuOzet: 'د ماسخوتن له وروستي یادونې وروسته یو ځل، بې غږه پوښتي',
   },
   vakitSayaci: {
     yokMetin: 'د لمانځه شاته شمېرنه په دې موبایل کې نشته',

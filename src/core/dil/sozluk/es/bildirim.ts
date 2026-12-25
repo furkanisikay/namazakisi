@@ -62,6 +62,8 @@ export const bildirim: Sozluk['bildirim'] = {
   },
   gunSonu: {
     baslik: 'Día sin completar · racha',
-    govde: 'Si marca los rezos que hizo antes de que termine el día, su racha continúa.',
+    tekBaslik: '{gun} · {vakit} sin marcar',
+    govde: 'Si ya lo rezó, márquelo. Plazo: hasta que entre Dhuhr.',
   },
+  geceSorusu: { baslik: '¿Ha rezado Isha?' },
 };

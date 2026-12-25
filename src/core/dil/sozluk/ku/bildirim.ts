@@ -57,6 +57,8 @@ export const bildirim: Sozluk['bildirim'] = {
   },
   gunSonu: {
     baslik: 'Îro temam nebûye · zincîr',
-    govde: 'Heke hûn berî dawiya rojê nimêjên ku we kirine nîşan bikin, zincîra we didome.',
+    tekBaslik: '{gun} · nehatiye nîşankirin: {vakit}',
+    govde: 'Heke we kiribe, nîşan bikin. Dema dawî: destpêka nîvro.',
   },
+  geceSorusu: { baslik: 'We nimêja eşayê kir?' },
 };

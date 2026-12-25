@@ -57,6 +57,8 @@ export const bildirim: Sozluk['bildirim'] = {
   },
   gunSonu: {
     baslik: 'Leo haijakamilika · mfululizo',
-    govde: 'Ukiweka alama Swala ulizoswali kabla siku haijaisha, mfululizo wako unaendelea.',
+    tekBaslik: '{gun} · bila alama: {vakit}',
+    govde: 'Kama umeiswali, iwekee alama. Mwisho: kuingia kwa Adhuhuri.',
   },
+  geceSorusu: { baslik: 'Je, umeswali Isha?' },
 };

@@ -74,6 +74,15 @@ describe('YedekBirlestirmeServisi — birlestirNamazGunleri', () => {
     });
   });
 
+  it('akilli: geç işarette zamanında işaretleyen cihaz kazanır; ikisi de geçse geç kalır', () => {
+    const gec = { 'Yatsı': true, 'Yatsı#gec': true };
+    const zamaninda = { 'Yatsı': true };
+    expect(birlestirNamazGunleri('akilli', { g1: gec }, { g1: zamaninda }).g1['Yatsı#gec']).toBe(false);
+    expect(birlestirNamazGunleri('akilli', { g1: zamaninda }, { g1: gec }).g1['Yatsı#gec']).toBe(false);
+    expect(birlestirNamazGunleri('akilli', { g1: gec }, { g1: { 'Yatsı': false } }).g1['Yatsı#gec']).toBe(true);
+    expect(birlestirNamazGunleri('akilli', { g1: gec }, { g1: gec }).g1['Yatsı#gec']).toBe(true);
+  });
+
   it('akilli: her iki taraftaki tarihler birleşir', () => {
     const mevcut: NamazGunleri = { g1: { Sabah: true } };
     const gelen: NamazGunleri = { g2: { Yatsı: true } };

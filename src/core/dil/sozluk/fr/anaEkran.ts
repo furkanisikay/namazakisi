@@ -51,6 +51,12 @@ export const anaEkran: Sozluk['anaEkran'] = {
     }),
     nafileErisim: '{ad}, surérogatoire, {durum}. Touchez pour les détails.',
   },
+  dunEksik: {
+    soru: 'Si vous l’avez priée, marquez-la. Délai : l’entrée de Dhuhr, {saat}.',
+    kilmadim: 'Je ne l’ai pas priée',
+    gunTamam: '{gun}: les cinq prières',
+    gec: '{vakit} : marquée. Le délai était passé, elle ne compte pas dans la série.',
+  },
   durumAlani: {
     gizle: 'Masquer les autres alertes',
     dahaFazlaErisim: cogul({

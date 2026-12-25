@@ -47,6 +47,12 @@ export const anaEkran: Sozluk['anaEkran'] = {
     tamGunEki: cogul({ one: 'shanta salaadood oo dhan · +{n} dhibic', other: 'shanta salaadood oo dhan · +{n} dhibcood' }),
     nafileErisim: '{ad}, sunno, {durum}. Taabo si aad u aragto faahfaahinta.',
   },
+  dunEksik: {
+    soru: 'Haddii aad tukatay, calaamadee. Waqtiga ugu dambeeya: gelitaanka Duhur, {saat}.',
+    kilmadim: 'Ma tukan',
+    gunTamam: '{gun}: shanta salaadood oo dhan',
+    gec: '{vakit} waa la calaamadeeyay. Waqtigii wuu dhaafay, sidaas darteed taxanaha laguma tirin.',
+  },
   durumAlani: {
     gizle: 'Qari digniinaha kale',
     dahaFazlaErisim: cogul({ one: '{n} digniin oo kale: {liste}', other: '{n} digniinood oo kale: {liste}' }),

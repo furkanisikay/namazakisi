@@ -47,6 +47,12 @@ export const anaEkran: Sozluk['anaEkran'] = {
     tamGunEki: cogul({ one: 'salloli biyar duka · +{n} maki', other: 'salloli biyar duka · +{n} maki' }),
     nafileErisim: '{ad}, nafila, {durum}. Ku taɓa don cikakken bayani.',
   },
+  dunEksik: {
+    soru: 'Idan kun yi ta, ku yi mata alama. Lokaci na ƙarshe: shigar Azahar, {saat}.',
+    kilmadim: 'Ban yi ba',
+    gunTamam: '{gun}: salloli biyar duka',
+    gec: 'An yi wa {vakit} alama. Lokacin ya wuce, don haka ba a ƙidaya ta a jeri ba.',
+  },
   durumAlani: {
     gizle: 'Ɓoye sauran faɗakarwa',
     dahaFazlaErisim: cogul({ one: 'Ƙarin faɗakarwa {n}: {liste}', other: 'Ƙarin faɗakarwa {n}: {liste}' }),

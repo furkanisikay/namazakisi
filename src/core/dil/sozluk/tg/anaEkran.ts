@@ -47,6 +47,12 @@ export const anaEkran: Sozluk['anaEkran'] = {
     tamGunEki: cogul({ one: 'ҳар панҷ вақт пурра · +{n} хол', other: 'ҳар панҷ вақт пурра · +{n} хол' }),
     nafileErisim: '{ad}, нафл, {durum}. Барои тафсилот пахш кунед.',
   },
+  dunEksik: {
+    soru: 'Агар хонда бошед, қайд кунед. Мӯҳлати охирин: даромадани пешин, {saat}.',
+    kilmadim: 'Нахондам',
+    gunTamam: '{gun}: ҳар панҷ вақт пурра',
+    gec: '{vakit} қайд шуд. Мӯҳлат гузашта буд, бинобар ин ба силсила ҳисоб нашуд.',
+  },
   durumAlani: {
     gizle: 'Огоҳиҳои дигарро пинҳон кунед',
     dahaFazlaErisim: cogul({ one: 'Боз {n} огоҳӣ: {liste}', other: 'Боз {n} огоҳӣ: {liste}' }),

@@ -58,6 +58,8 @@ export const bildirim: Sozluk['bildirim'] = {
   },
   gunSonu: {
     baslik: 'Giornata non completa · serie',
-    govde: 'Se segna le preghiere compiute prima che finisca il giorno, la sua serie continua.',
+    tekBaslik: '{gun} · da segnare: {vakit}',
+    govde: 'Se l’ha compiuta, la segni. Termine: l’inizio di Zuhr.',
   },
+  geceSorusu: { baslik: 'Ha compiuto Isha?' },
 };

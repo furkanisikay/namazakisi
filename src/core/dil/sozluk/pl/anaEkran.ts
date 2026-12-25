@@ -52,6 +52,12 @@ export const anaEkran: Sozluk['anaEkran'] = {
     }),
     nafileErisim: '{ad}, dobrowolna, {durum}. Dotknij, aby zobaczyć szczegóły.',
   },
+  dunEksik: {
+    soru: 'Jeśli modlitwa jest odprawiona, oznacz ją. Termin: początek Zuhr, {saat}.',
+    kilmadim: 'Modlitwa nieodprawiona',
+    gunTamam: '{gun}: wszystkie pięć modlitw',
+    gec: '{vakit}: oznaczono. Termin minął, więc nie liczy się do serii.',
+  },
   durumAlani: {
     gizle: 'Ukryj inne alerty',
     dahaFazlaErisim: cogul({

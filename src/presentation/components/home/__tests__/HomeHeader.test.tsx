@@ -209,6 +209,16 @@ describe('HomeHeader — Erişilebilirlik ve metin', () => {
 
   // streakGun ekrana '<N> Gün' olarak yansımalı (satır 148). Sayı yanlış
   // prop'tan okunursa veya metin formatı bozulursa bu test FAIL eder.
+  it('dünün eksiği beklenirken alev yerine kum saati çizilir; sayı durur, nedeni etikette okunur', () => {
+    let tree: renderer.ReactTestRenderer;
+    act(() => {
+      tree = renderer.create(<HomeHeader {...temelProps} seriBekliyor="Son: öğlenin girişi, 13:09." />);
+    });
+    expect(tree!.root.findAll((n) => n.props?.name === 'fire')).toHaveLength(0);
+    expect(tree!.root.findAll((n) => n.props?.name === 'hourglass-half').length).toBeGreaterThan(0);
+    expect(tree!.root.findAll((n) => n.props?.accessibilityLabel === 'Seri: 10 gün. Son: öğlenin girişi, 13:09.').length).toBeGreaterThan(0);
+  });
+
   it('streakGun ekrana "<N> Gün" olarak yazılır', () => {
     let tree: renderer.ReactTestRenderer;
     act(() => { tree = renderer.create(<HomeHeader {...temelProps} streakGun={42} />); });

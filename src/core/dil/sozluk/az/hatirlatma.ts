@@ -380,6 +380,7 @@ export const hatirlatma: Sozluk['hatirlatma'] = {
     dakika: 'Dəqiqə',
     yatsiOnce: 'İşa{saat} vaxtından əvvəl seçilə bilməz.',
     imsakSonra: 'Sübh{saat} vaxtından sonra seçilə bilməz.',
+    geceSorusuOzet: 'Son işa xatırlatmasından sonra bir dəfə, səssiz soruşur',
   },
   vakitSayaci: {
     yokMetin: 'Vaxt sayğacı bu telefonda mövcud deyil',
