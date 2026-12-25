@@ -44,6 +44,7 @@ import {
     vakitGirinceOzeti,
     yatisOzeti,
 } from '../../../core/hatirlatma/hatirlatmaOzetleri';
+import { bayramTesrikBasligi } from '../../../core/ozelGun/gununKartlari';
 import { nafileOzeti } from '../../../core/ayarlar/ozetler';
 import { useRamazanSayaclari } from '../../hooks/useRamazanSayaclari';
 import { useBildirimButcesi } from '../../hooks/useBildirimButcesi';
@@ -213,10 +214,10 @@ const HatirlatmalarIcerik: React.FC = () => {
                 yatsi: vakitBildirim.yatsi === true,
             };
             await LocalKapatmaOncesiSecim.yaz('vakitGirince', once);
-            dispatch(tumVakitBildirimAyarlariniGuncelle({ imsak: false, ogle: false, ikindi: false, aksam: false, yatsi: false }));
+            dispatch(tumVakitBildirimAyarlariniGuncelle({ ...vakitBildirim, imsak: false, ogle: false, ikindi: false, aksam: false, yatsi: false }));
             geriAlBandiGoster({
                 mesaj: metin().hatirlatma.sayfa.vakitGirinceKapatildi,
-                geriAl: () => dispatch(tumVakitBildirimAyarlariniGuncelle(once)),
+                geriAl: () => dispatch(tumVakitBildirimAyarlariniGuncelle({ ...vakitBildirim, ...once })),
             });
             return;
         }
@@ -225,7 +226,13 @@ const HatirlatmalarIcerik: React.FC = () => {
             once && Object.values(once).some(Boolean)
                 ? once
                 : { imsak: true, ogle: true, ikindi: true, aksam: true, yatsi: true };
-        dispatch(tumVakitBildirimAyarlariniGuncelle(geri));
+        dispatch(tumVakitBildirimAyarlariniGuncelle({ ...vakitBildirim, ...geri }));
+    };
+
+    const bayramTesrikDegistir = (v: boolean) => {
+        void butonTiklandiFeedback();
+        const { bayramTesrik: _eski, ...vakitler } = vakitBildirim;
+        dispatch(tumVakitBildirimAyarlariniGuncelle(v ? vakitler : { ...vakitler, bayramTesrik: false }));
     };
 
     const cumaDegistir = (v: boolean) => {
@@ -357,6 +364,14 @@ const HatirlatmalarIcerik: React.FC = () => {
                             onDegistir={cumaDegistir}
                             onPress={() => git('CumaHatirlatmaAyarlari')}
                             testID="satir-cuma"
+                        />
+                        <AnahtarSatiri
+                            ikon="moon"
+                            baslik={bayramTesrikBasligi(sozluk)}
+                            ozet={ms.vakitGirince}
+                            deger={vakitBildirim.bayramTesrik !== false}
+                            onDegistir={bayramTesrikDegistir}
+                            testID="satir-bayram-tesrik"
                         />
                         <AnahtarSatiri
                             ikon="walking"

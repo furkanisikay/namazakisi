@@ -68,6 +68,8 @@ export interface SadeGorunumProps {
   kabulEki?: string | null;
   /** Başlıktaki günün selamı ("Hayırlı cumalar"); verilmezse "Şimdi". */
   gunSelami?: string | null;
+  /** Bayram namazı, teşrik tekbiri ya da teravih kartı; çağıran memo'lar. */
+  gununKarti?: React.ReactNode;
 }
 
 /** Dakika sınırına hizalı saat: saniyede bir DEĞİL, dakikada bir yeniden çizer. */
@@ -129,6 +131,7 @@ const SadeGorunumBileseni: React.FC<SadeGorunumProps> = ({
   kabulMetni,
   kabulEki,
   gunSelami,
+  gununKarti,
 }) => {
   const renkler = useRenkler();
   const metinler = useMetin();
@@ -362,6 +365,8 @@ const SadeGorunumBileseni: React.FC<SadeGorunumProps> = ({
               {metinler.sade.kerahatNotu}
             </Text>
           )}
+
+          {gununKarti ? <View style={{ width: '100%', marginTop: 24 }}>{gununKarti}</View> : null}
 
           {durum.sonrakiMetni && (
             <View className="items-center mt-8">

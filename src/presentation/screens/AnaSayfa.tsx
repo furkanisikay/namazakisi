@@ -19,6 +19,9 @@ import { kabulDuasi, kabulEkSelami } from '../../core/samimiyet/kabulDuasi';
 import { gunSelami } from '../../core/samimiyet/selam';
 import { VakitKarti } from '../components/home/VakitKarti';
 import { kisaBildirimGoster } from '../components/common/KisaBildirim';
+import { GununKartlari } from '../components/home/GununKartlari';
+import { gununKartlari, teravihGecesiMi } from '../../core/ozelGun/gununKartlari';
+import { ozelGunAktifMi } from '../../core/seri/ozelGunKapisi';
 import { VakitAkisi } from '../components/home/VakitAkisi';
 import { SeriKartiModal } from '../components/home/SeriKartiModal';
 import { KerahatOnayModal } from '../components/home/KerahatOnayModal';
@@ -44,7 +47,7 @@ import { gunDuzeniSec } from '../../core/utils/katlanmaPosturu';
 import { ucSutunluMu } from '../../core/utils/ekranSinifi';
 import { useNafilePencereleri } from '../hooks/useNafilePencereleri';
 import { useHesapSurumu } from '../hooks/useHesapSurumu';
-import { nafileZincirSatirlariOlustur } from '../../core/nafile/nafileZinciri';
+import { nafileZincirSatirlariOlustur, teravihSatiri } from '../../core/nafile/nafileZinciri';
 import { NamazAdi, namazAdiGoster } from '../../core/constants/UygulamaSabitleri';
 import { bugunuAl, tarihiGorunumFormatinaCevir, bugunMu, tarihiISOFormatinaCevir, gunEkle, ISOTarihiDateNesnesiNeCevir } from '../../core/utils/TarihYardimcisi';
 import { sayacBaslangicEsikleriHesapla, muhafizUyarilanVakitleriBul } from '../../core/utils/vakitSayacYardimcisi';
@@ -198,14 +201,15 @@ export const AnaSayfa: React.FC = () => {
       screen: 'HesapYontemiAyarlari',
     });
   }, [navigation]);
-  const rehberiAc = useCallback(() => {
+  const rehberiNamazlaAc = useCallback((namaz?: 'bayram' | 'teravih') => {
     // `initial: false`: Ayarlar yığını köksüz kalmaz; `anaEkrandan`: geri dönüş yine bu ekrana gelir.
     (navigation as unknown as { navigate?: (ad: string, p?: object) => void } | undefined)?.navigate?.('Ayarlar', {
       screen: 'NamazRehberi',
-      params: { anaEkrandan: true },
+      params: { anaEkrandan: true, namaz },
       initial: false,
     });
   }, [navigation]);
+  const rehberiAc = useCallback(() => rehberiNamazlaAc(), [rehberiNamazlaAc]);
 
   const konumMetni = (() => {
     if (konumAyarlari.konumModu === 'oto') {
@@ -340,20 +344,37 @@ export const AnaSayfa: React.FC = () => {
   const nafileDakikasi = Math.floor(Date.now() / 60000);
   // Gösterge NAFİLE BAŞINADIR (`gosterge`); `gostergeAktif` "en az biri açık" türevidir.
   const { gostergeAktif: nafileGostergesi, gosterge: nafileGosterge, teheccud: nafileTeheccud } = nafileAyarlari;
+  const teravihVar = teravihGecesiMi(aktifGun);
+  const suankiVakit = vakitBilgisi?.vakit;
   const nafileSatirlari = useMemo(
-    () =>
-      nafileGostergesi
+    () => [
+      ...(teravihVar ? [teravihSatiri(suankiVakit === 'yatsi')] : []),
+      ...(nafileGostergesi
         ? nafileZincirSatirlariOlustur(
             nafilePencereleri,
             new Date(nafileDakikasi * 60000),
             nafileTeheccud.pencere,
             nafileGosterge
           )
-        : undefined,
+        : []),
+    ],
     // `metinler`: satır adları ve durum metni etkin dilde üretilir (dil değişince yenilenir).
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [nafileGostergesi, nafileGosterge, nafilePencereleri, nafileDakikasi, nafileTeheccud.pencere, metinler]
+    [nafileGostergesi, nafileGosterge, nafilePencereleri, nafileDakikasi, nafileTeheccud.pencere, metinler, teravihVar, suankiVakit]
   );
+
+  // Bayram namazı, teşrik tekbiri, teravih: günü ve vakti gelince vakit kartının altında.
+  // Hatırlatmalara ara verilmiş özel günde (kullanıcı namaz kılmıyor) gösterilmez.
+  const araVerildi = ozelGunAktifMi(aktifGun, ozelGunAyarlari);
+  const takvimGunu = bugunuAl();
+  const { lat: kartLat, lng: kartLng } = konumAyarlari.koordinatlar ?? {};
+  const gununKartiDugumu = useMemo(() => {
+    if (!suankiVakit || !kartLat || !kartLng || araVerildi) return null;
+    const kartlar = gununKartlari({ gun: aktifGun, takvimGunu, vakit: suankiVakit, konum: { lat: kartLat, lng: kartLng } });
+    return kartlar.length ? <GununKartlari kartlar={kartlar} onNamaz={rehberiNamazlaAc} /> : null;
+    // hesapSurumu: takvim ve vakit yöntemi değişince yeniden hesaplanır.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [aktifGun, takvimGunu, suankiVakit, kartLat, kartLng, araVerildi, rehberiNamazlaAc, hesapSurumu]);
 
   // Pager'ın AÇILIŞ sayfası: aktif gün (gece yarısından sonra yatsı sürerken = dün).
   // Önceden `initialPage` sabit "bugün" idi ve doğru sayfaya mount effect'indeki
@@ -1110,7 +1131,7 @@ export const AnaSayfa: React.FC = () => {
         ) : (
           gecmisGunKarti
         )}
-
+        {aktifGunKontrol ? gununKartiDugumu : null}
       </>
     );
 
@@ -1161,7 +1182,7 @@ export const AnaSayfa: React.FC = () => {
           ustBolum={ustBolum}
           akis={akis}
           masaustuUst={masaustuUst}
-          masaustuBantlar={bantlar}
+          masaustuBantlar={<>{bantlar}{aktifGunKontrol ? gununKartiDugumu : null}</>}
           mentese={katlanmaPosturu.mentese}
         />
       );
@@ -1228,6 +1249,7 @@ export const AnaSayfa: React.FC = () => {
           kabulMetni={sadeNamazAdi ? kabulDuasi(aktifGun, sadeNamazAdi) : undefined}
           kabulEki={sadeNamazAdi ? kabulEkSelami(sadeNamazAdi) : null}
           gunSelami={gunSelamMetni}
+          gununKarti={gununKartiDugumu}
         />
         <KutlamaModal kutlama={ilkKutlama} gorunur={!!ilkKutlama} onKapat={() => dispatch(kutlamayiKaldir())} />
         <KazaOneriModal

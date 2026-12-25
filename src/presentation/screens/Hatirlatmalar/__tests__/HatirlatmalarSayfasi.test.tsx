@@ -181,6 +181,25 @@ describe('HatirlatmalarSayfasi', () => {
         await waitFor(() => expect(mockDispatch).toHaveBeenCalledWith({ type: 'oruc/guncelle', payload: { aktif: true } }));
     });
 
+    it('bayram/teşrik anahtarı kendiliğinden açıktır; kapatınca vakit seçimi korunur, "Vakit girince" onu ezmez', async () => {
+        const e = render(<HatirlatmalarSayfasi />);
+        const ad = 'Bayram namazı, Teşrik tekbiri';
+        expect(e.getByLabelText(ad).props.value).toBe(true);
+        fireEvent(e.getByLabelText(ad), 'valueChange', false);
+        const vakitler = { imsak: true, ogle: false, ikindi: false, aksam: true, yatsi: false };
+        expect(mockDispatch).toHaveBeenCalledWith({ type: 'vb/tum', payload: { ...vakitler, bayramTesrik: false } });
+
+        durumKur({ vakitBildirim: { ayarlar: { ...vakitler, bayramTesrik: false } } });
+        e.rerender(<HatirlatmalarSayfasi />);
+        fireEvent(e.getByLabelText('Vakit girince'), 'valueChange', false);
+        await waitFor(() =>
+            expect(mockDispatch).toHaveBeenCalledWith({
+                type: 'vb/tum',
+                payload: { imsak: false, ogle: false, ikindi: false, aksam: false, yatsi: false, bayramTesrik: false },
+            })
+        );
+    });
+
     it('"Vakit girince" kapatılınca beş vakit kapanır ve "Geri al" bandı önceki seçimi geri yazar', async () => {
         const e = render(<HatirlatmalarSayfasi />);
         fireEvent(e.getByLabelText('Vakit girince'), 'valueChange', false);
@@ -371,7 +390,7 @@ describe('HatirlatmalarSayfasi — İngilizce', () => {
         try {
             const e = render(<HatirlatmalarSayfasi />);
             expect(turkceKalanlar(e.toJSON() as never, YASAKLI)).toEqual([]);
-            expect(e.getByText('When a prayer time begins')).toBeTruthy();
+            expect(e.getByLabelText(/^When a prayer time begins\./)).toBeTruthy();
             expect(e.getByText('Fajr, Maghrib')).toBeTruthy();
         } finally {
             act(() => geri());

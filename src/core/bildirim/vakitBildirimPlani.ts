@@ -8,10 +8,14 @@
 import { Coordinates } from 'adhan';
 import { aktifPrayerTimes } from '../vakit/aktifHesap';
 import { tarihiISOFormatinaCevir } from '../utils/TarihYardimcisi';
+import { gununBildirimi } from '../ozelGun/gununKartlari';
 
 export type VakitBildirimVakti = 'imsak' | 'ogle' | 'ikindi' | 'aksam' | 'yatsi';
 
-export type VakitBildirimPlanAyarlari = Record<VakitBildirimVakti, boolean>;
+export type VakitBildirimPlanAyarlari = Record<VakitBildirimVakti, boolean> & {
+    /** Bayram namazı ve teşrik tekbiri vakit kapalıyken de bildirilir; yalnız `false` kapatır. */
+    bayramTesrik?: false;
+};
 
 export const VAKIT_BILDIRIM_ID_ONEKI = 'vakit_bildirim_';
 
@@ -19,6 +23,8 @@ export interface VakitBildirimPlanKaydi {
     id: string;
     vakit: VakitBildirimVakti;
     zaman: Date;
+    /** Bayram, teşrik ya da teravih varsa bildirimin gövdesi; yoksa servis kendi metnini seçer. */
+    govde?: string;
 }
 
 const yerelGun = (d: Date): string =>
@@ -38,7 +44,8 @@ export function vakitBildirimPlaniOlustur(
 
     const plan: VakitBildirimPlanKaydi[] = [];
     for (const gun of [bugun, yarin]) {
-        if (gunAtlanirMi(tarihiISOFormatinaCevir(gun))) continue;
+        const iso = tarihiISOFormatinaCevir(gun);
+        if (gunAtlanirMi(iso)) continue;
         const pt = aktifPrayerTimes(coordinates, gun);
         const zamanlar: [VakitBildirimVakti, Date][] = [
             ['imsak', pt.fajr],
@@ -48,9 +55,10 @@ export function vakitBildirimPlaniOlustur(
             ['yatsi', pt.isha],
         ];
         for (const [vakit, zaman] of zamanlar) {
-            if (!ayarlar[vakit]) continue;
             if (zaman.getTime() <= simdi.getTime()) continue;
-            plan.push({ id: `${VAKIT_BILDIRIM_ID_ONEKI}${vakit}_${yerelGun(gun)}`, vakit, zaman });
+            const ozel = ayarlar.bayramTesrik === false ? null : gununBildirimi(iso, vakit, koordinat);
+            if (!ayarlar[vakit] && !ozel?.onemli) continue;
+            plan.push({ id: `${VAKIT_BILDIRIM_ID_ONEKI}${vakit}_${yerelGun(gun)}`, vakit, zaman, ...(ozel && { govde: ozel.govde }) });
         }
     }
     return plan;
