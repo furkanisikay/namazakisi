@@ -4,23 +4,13 @@
  * Kapsanan davranışlar:
  * - Getir: veri yok → null ile başarılı; geçerli veri → parse; getItem fırlatırsa → {basarili:false}
  * - Kaydet: doğru anahtara doğru JSON yazar; setItem fırlatırsa → {basarili:false}
- * - Kısmi güncelleyiciler (koordinat/GPS/mod/il-ilçe): mevcut ayarları KORUYUP yalnız ilgili
- *   alanı değiştirir; kayıtlı veri yoksa VARSAYILAN üzerine uygular
- * - GPS: gpsAdres verilince sonGpsGuncellemesi yenilenir, null verilince ESKİsi korunur
- * - İl/ilçe: konumModu 'manuel'e çekilir + seciliSehirId = String(ilId)
  * - Temizle: removeItem çağrılır → veri kalmaz; hata yolu {basarili:false}
- * - VarMi: kayıt varken true, yokken false, hata olunca false
  */
 
 import {
   localKonumAyarlariniGetir,
   localKonumAyarlariniKaydet,
-  localKoordinatlariGuncelle,
-  localGpsAdresiniGuncelle,
-  localKonumModunuGuncelle,
-  localIlIlceSeciminiGuncelle,
   localKonumVerileriniTemizle,
-  localKonumVerisiVarMi,
   VARSAYILAN_KONUM_AYARLARI,
   type KonumAyarlari,
 } from '../LocalKonumServisi';
@@ -181,145 +171,6 @@ describe('localKonumAyarlariniKaydet', () => {
   });
 });
 
-describe('localKoordinatlariGuncelle', () => {
-  test('mevcut ayarları koruyup yalnız koordinatı değiştirir', async () => {
-    const onceki: KonumAyarlari = {
-      ...VARSAYILAN_KONUM_AYARLARI,
-      seciliIlAdi: 'Bursa',
-      seciliIlId: 16,
-      konumModu: 'oto',
-    };
-    mockStore.set(KEY, JSON.stringify(onceki));
-
-    const yeni = { lat: 40.1885, lng: 29.061 };
-    const y = await localKoordinatlariGuncelle(yeni);
-
-    expect(y.basarili).toBe(true);
-    const disk = diskOku()!;
-    expect(disk.koordinatlar).toEqual(yeni);
-    // diğer alanlar korunmalı
-    expect(disk.seciliIlAdi).toBe('Bursa');
-    expect(disk.seciliIlId).toBe(16);
-    expect(disk.konumModu).toBe('oto');
-  });
-
-  test('kayıtlı veri yokken VARSAYILAN üzerine koordinatı uygular', async () => {
-    const yeni = { lat: 1, lng: 2 };
-    const y = await localKoordinatlariGuncelle(yeni);
-
-    expect(y.basarili).toBe(true);
-    const disk = diskOku()!;
-    expect(disk.koordinatlar).toEqual(yeni);
-    expect(disk.seciliIlAdi).toBe(VARSAYILAN_KONUM_AYARLARI.seciliIlAdi);
-  });
-});
-
-describe('localGpsAdresiniGuncelle', () => {
-  test('gpsAdres verilince adresi yazar ve sonGpsGuncellemesi tarihini tazeler', async () => {
-    const onceki: KonumAyarlari = {
-      ...VARSAYILAN_KONUM_AYARLARI,
-      sonGpsGuncellemesi: null,
-    };
-    mockStore.set(KEY, JSON.stringify(onceki));
-
-    const adres = { semt: 'Kadikoy', ilce: 'Kadikoy', il: 'Istanbul' };
-    const oncesi = Date.now();
-    const y = await localGpsAdresiniGuncelle(adres);
-    const sonrasi = Date.now();
-
-    expect(y.basarili).toBe(true);
-    const disk = diskOku()!;
-    expect(disk.gpsAdres).toEqual(adres);
-    expect(disk.sonGpsGuncellemesi).not.toBeNull();
-    const zaman = new Date(disk.sonGpsGuncellemesi!).getTime();
-    expect(zaman).toBeGreaterThanOrEqual(oncesi);
-    expect(zaman).toBeLessThanOrEqual(sonrasi);
-  });
-
-  test('gpsAdres null verilince adresi temizler ama eski sonGpsGuncellemesi korunur', async () => {
-    const eskiZaman = '2026-01-15T10:00:00.000Z';
-    const onceki: KonumAyarlari = {
-      ...VARSAYILAN_KONUM_AYARLARI,
-      gpsAdres: { semt: 'X', ilce: 'Y', il: 'Z' },
-      sonGpsGuncellemesi: eskiZaman,
-    };
-    mockStore.set(KEY, JSON.stringify(onceki));
-
-    const y = await localGpsAdresiniGuncelle(null);
-
-    expect(y.basarili).toBe(true);
-    const disk = diskOku()!;
-    expect(disk.gpsAdres).toBeNull();
-    expect(disk.sonGpsGuncellemesi).toBe(eskiZaman);
-  });
-});
-
-describe('localKonumModunuGuncelle', () => {
-  test('yalnız konum modunu değiştirir, diğer alanları korur', async () => {
-    const onceki: KonumAyarlari = {
-      ...VARSAYILAN_KONUM_AYARLARI,
-      konumModu: 'manuel',
-      seciliIlAdi: 'Konya',
-    };
-    mockStore.set(KEY, JSON.stringify(onceki));
-
-    const y = await localKonumModunuGuncelle('oto');
-
-    expect(y.basarili).toBe(true);
-    const disk = diskOku()!;
-    expect(disk.konumModu).toBe('oto');
-    expect(disk.seciliIlAdi).toBe('Konya');
-  });
-});
-
-describe('localIlIlceSeciminiGuncelle', () => {
-  test('il/ilçe alanlarını yazar, modu manuele çeker, seciliSehirId = String(ilId)', async () => {
-    // başlangıçta oto moddaki bir kayıt
-    mockStore.set(
-      KEY,
-      JSON.stringify({ ...VARSAYILAN_KONUM_AYARLARI, konumModu: 'oto' })
-    );
-
-    const koord = { lat: 38.4237, lng: 27.1428 };
-    const y = await localIlIlceSeciminiGuncelle(35, 'Izmir', 5, 'Bornova', koord);
-
-    expect(y.basarili).toBe(true);
-    const disk = diskOku()!;
-    expect(disk.konumModu).toBe('manuel');
-    expect(disk.seciliIlId).toBe(35);
-    expect(disk.seciliSehirId).toBe('35');
-    expect(disk.seciliIlAdi).toBe('Izmir');
-    expect(disk.seciliIlceId).toBe(5);
-    expect(disk.seciliIlceAdi).toBe('Bornova');
-    expect(disk.koordinatlar).toEqual(koord);
-  });
-
-  test('ilçe null geçilebilir (sadece il seçimi)', async () => {
-    const y = await localIlIlceSeciminiGuncelle(
-      6,
-      'Ankara',
-      null,
-      '',
-      { lat: 39.9334, lng: 32.8597 }
-    );
-
-    expect(y.basarili).toBe(true);
-    const disk = diskOku()!;
-    expect(disk.seciliIlceId).toBeNull();
-    expect(disk.seciliIlceAdi).toBe('');
-    expect(disk.seciliIlAdi).toBe('Ankara');
-  });
-
-  test('kayıt yazılamazsa başarısız döner', async () => {
-    mockHata.setItem = true;
-    const y = await localIlIlceSeciminiGuncelle(34, 'Istanbul', null, '', {
-      lat: 41,
-      lng: 28,
-    });
-    expect(y.basarili).toBe(false);
-  });
-});
-
 describe('localKonumVerileriniTemizle', () => {
   test('kayıtlı veriyi siler ve başarılı döner', async () => {
     mockStore.set(KEY, JSON.stringify(VARSAYILAN_KONUM_AYARLARI));
@@ -340,21 +191,5 @@ describe('localKonumVerileriniTemizle', () => {
     expect(y.hata).toBe('removeItem patladi');
     // veri silinmeden durur
     expect(mockStore.has(KEY)).toBe(true);
-  });
-});
-
-describe('localKonumVerisiVarMi', () => {
-  test('kayıt varken true döner', async () => {
-    mockStore.set(KEY, JSON.stringify(VARSAYILAN_KONUM_AYARLARI));
-    expect(await localKonumVerisiVarMi()).toBe(true);
-  });
-
-  test('kayıt yokken false döner', async () => {
-    expect(await localKonumVerisiVarMi()).toBe(false);
-  });
-
-  test('okuma fırlatsa bile (sessizce) false döner', async () => {
-    mockHata.getItem = true;
-    expect(await localKonumVerisiVarMi()).toBe(false);
   });
 });

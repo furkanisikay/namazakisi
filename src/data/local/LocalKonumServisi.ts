@@ -9,6 +9,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { ApiYanit } from '../../core/types';
 import { Logger } from '../../core/utils/Logger';
+import { Depolama } from './Depolama';
 import { manuelIlceKoordinatiniDuzelt } from '../../core/konum/ilceKoordinati';
 
 // ==================== TIPLER ====================
@@ -150,7 +151,8 @@ export const localKonumAyarlariniGetir = async (): Promise<ApiYanit<KonumAyarlar
                 ilce: parsed.seciliIlceAdi,
             });
             try {
-                await AsyncStorage.setItem(KONUM_DEPOLAMA_ANAHTARI, JSON.stringify(duzeltilmis));
+                // Arada yazan olduysa dokunma: düzeltme bir sonraki okumada yeniden denenir.
+                await Depolama.hamGuncelle(KONUM_DEPOLAMA_ANAHTARI, (ham) => (ham === veri ? JSON.stringify(duzeltilmis) : null));
             } catch (yazmaHatasi) {
                 // Yazılamasa da bu oturum doğru koordinatla çalışır; bir sonraki okumada yeniden denenir.
                 Logger.warn('LocalKonumServisi', 'Ilce koordinat duzeltmesi diske yazilamadi:', yazmaHatasi);
@@ -179,7 +181,8 @@ export const localKonumAyarlariniKaydet = async (
 ): Promise<ApiYanit<void>> => {
     try {
         Logger.info('LocalKonumServisi', 'Kaydediliyor:', { mod: ayarlar.konumModu, il: ayarlar.seciliIlAdi });
-        await AsyncStorage.setItem(KONUM_DEPOLAMA_ANAHTARI, JSON.stringify(ayarlar));
+        // ŞİMDİ dizeye çevrilir: reducer buraya Immer taslağı verir, kuyruk sırası gelince taslak ölmüş olur.
+        await Depolama.hamYaz(KONUM_DEPOLAMA_ANAHTARI, JSON.stringify(ayarlar));
         Logger.info('LocalKonumServisi', 'Kayit basarili');
 
         return { basarili: true };
@@ -193,120 +196,17 @@ export const localKonumAyarlariniKaydet = async (
 };
 
 /**
- * Sadece koordinatlari gunceller
- * Mevcut ayarlari koruyarak sadece koordinat bilgisini degistirir
- * @param koordinatlar Yeni koordinat bilgisi
+ * OTOMATİK konum yazımı: `yama`yı kaydın yazım ANINDAKİ hâline uygular. Okuma ile yazma
+ * arasında GPS/adres sorgusu saniyeler sürer; kullanıcı o arada elle şehir seçtiyse (ya da
+ * kayıt silindiyse) HİÇBİR ŞEY yazılmaz, başka bir ayarı değiştirdiyse o ayar korunur.
+ * @returns yazıldıysa true
  */
-export const localKoordinatlariGuncelle = async (
-    koordinatlar: Koordinatlar
-): Promise<ApiYanit<void>> => {
-    try {
-        const mevcutYanit = await localKonumAyarlariniGetir();
-        const mevcutAyarlar = mevcutYanit.veri || VARSAYILAN_KONUM_AYARLARI;
-
-        const guncelAyarlar: KonumAyarlari = {
-            ...mevcutAyarlar,
-            koordinatlar,
-        };
-
-        return await localKonumAyarlariniKaydet(guncelAyarlar);
-    } catch (error) {
-        return {
-            basarili: false,
-            hata: error instanceof Error ? error.message : 'Bilinmeyen hata',
-        };
-    }
-};
-
-/**
- * GPS adres bilgisini gunceller
- * Mevcut ayarlari koruyarak sadece GPS adres bilgisini degistirir
- * @param gpsAdres Yeni GPS adres bilgisi (null olabilir)
- */
-export const localGpsAdresiniGuncelle = async (
-    gpsAdres: GpsAdres | null
-): Promise<ApiYanit<void>> => {
-    try {
-        const mevcutYanit = await localKonumAyarlariniGetir();
-        const mevcutAyarlar = mevcutYanit.veri || VARSAYILAN_KONUM_AYARLARI;
-
-        const guncelAyarlar: KonumAyarlari = {
-            ...mevcutAyarlar,
-            gpsAdres,
-            sonGpsGuncellemesi: gpsAdres ? new Date().toISOString() : mevcutAyarlar.sonGpsGuncellemesi,
-        };
-
-        return await localKonumAyarlariniKaydet(guncelAyarlar);
-    } catch (error) {
-        return {
-            basarili: false,
-            hata: error instanceof Error ? error.message : 'Bilinmeyen hata',
-        };
-    }
-};
-
-/**
- * Konum modunu gunceller (oto/manuel)
- * @param konumModu Yeni konum modu
- */
-export const localKonumModunuGuncelle = async (
-    konumModu: KonumModu
-): Promise<ApiYanit<void>> => {
-    try {
-        const mevcutYanit = await localKonumAyarlariniGetir();
-        const mevcutAyarlar = mevcutYanit.veri || VARSAYILAN_KONUM_AYARLARI;
-
-        const guncelAyarlar: KonumAyarlari = {
-            ...mevcutAyarlar,
-            konumModu,
-        };
-
-        return await localKonumAyarlariniKaydet(guncelAyarlar);
-    } catch (error) {
-        return {
-            basarili: false,
-            hata: error instanceof Error ? error.message : 'Bilinmeyen hata',
-        };
-    }
-};
-
-/**
- * Il ve ilce secimini gunceller (manuel mod icin)
- * @param ilId Il ID'si
- * @param ilAdi Il adi
- * @param ilceId Ilce ID'si (opsiyonel)
- * @param ilceAdi Ilce adi (opsiyonel)
- * @param koordinatlar Il/ilce koordinatlari
- */
-export const localIlIlceSeciminiGuncelle = async (
-    ilId: number,
-    ilAdi: string,
-    ilceId: number | null,
-    ilceAdi: string,
-    koordinatlar: Koordinatlar
-): Promise<ApiYanit<void>> => {
-    try {
-        const mevcutYanit = await localKonumAyarlariniGetir();
-        const mevcutAyarlar = mevcutYanit.veri || VARSAYILAN_KONUM_AYARLARI;
-
-        const guncelAyarlar: KonumAyarlari = {
-            ...mevcutAyarlar,
-            konumModu: 'manuel',
-            seciliIlId: ilId,
-            seciliSehirId: String(ilId),
-            seciliIlAdi: ilAdi,
-            seciliIlceId: ilceId,
-            seciliIlceAdi: ilceAdi,
-            koordinatlar,
-        };
-
-        return await localKonumAyarlariniKaydet(guncelAyarlar);
-    } catch (error) {
-        return {
-            basarili: false,
-            hata: error instanceof Error ? error.message : 'Bilinmeyen hata',
-        };
-    }
+export const otoKonumKaydiniYamala = async (yama: Record<string, unknown>): Promise<boolean> => {
+    const yazilan = await Depolama.hamGuncelle(KONUM_DEPOLAMA_ANAHTARI, (ham) => {
+        const kayit = ham ? JSON.parse(ham) : null;
+        return kayit?.konumModu === 'oto' ? JSON.stringify({ ...kayit, ...yama }) : null;
+    });
+    return yazilan !== null;
 };
 
 /**
@@ -315,7 +215,7 @@ export const localIlIlceSeciminiGuncelle = async (
  */
 export const localKonumVerileriniTemizle = async (): Promise<ApiYanit<void>> => {
     try {
-        await AsyncStorage.removeItem(KONUM_DEPOLAMA_ANAHTARI);
+        await Depolama.sil(KONUM_DEPOLAMA_ANAHTARI);
         Logger.info('LocalKonumServisi', 'Konum verileri temizlendi');
         return { basarili: true };
     } catch (error) {
@@ -324,18 +224,5 @@ export const localKonumVerileriniTemizle = async (): Promise<ApiYanit<void>> => 
             basarili: false,
             hata: error instanceof Error ? error.message : 'Bilinmeyen hata',
         };
-    }
-};
-
-/**
- * Konum verilerinin var olup olmadigini kontrol eder
- * @returns true: kayitli veri var, false: kayitli veri yok
- */
-export const localKonumVerisiVarMi = async (): Promise<boolean> => {
-    try {
-        const veri = await AsyncStorage.getItem(KONUM_DEPOLAMA_ANAHTARI);
-        return veri !== null;
-    } catch {
-        return false;
     }
 };
