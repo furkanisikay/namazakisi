@@ -74,6 +74,7 @@ export const rehber: Sozluk['rehber'] = {
       imam: 'ร็อกอะฮ์ที่ {n} กับอิหม่าม',
       kendi: 'ร็อกอะฮ์ที่ {n} ทำเอง',
     },
+    kisi: { siz: 'คุณ', imam: 'อิหม่าม' },
     bolum: {
       sunnet: 'สุนัต',
       ilkSunnet: 'สุนัตก่อน',

@@ -7,11 +7,19 @@ const segman = (p, a, b, g) => { g.subVectors(b, a); const t = kis(((p.x - a.x) 
 const bol = (c, m, en) => { if (c.measureText(m).width <= en) return [m]; let k = -1; for (let i = 0; i < m.length; i++) if (m[i] === ' ' && Math.abs(i - m.length / 2) < Math.abs(k - m.length / 2)) k = i; return k < 0 ? [m] : [m.slice(0, k), m.slice(k + 1)]; };
 export class Isaretler {
   constructor(tuval) { this.t = tuval; this.c = tuval.getContext('2d'); this.g = { goz: 0, el: 0, ayak: 0, gov: 0 }; this.et = {}; }
+  /** cemaatte kim kim: başın üstünde küçük ad */
+  adlar(kam, w, h, bos) {
+    const { c } = this, q = v(); c.globalAlpha = 1; c.font = `600 13px Rehber,system-ui,-apple-system,sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle';
+    this.kisiler.forEach(([ad, k], i) => {
+      const i_ = k.i || k; k.nokta(i_.h.bas, i_.h.nok.bas, q); q.z += .2; if (q.z < .8) { const g = k.nokta(i_.h.yon.gov[0], i_.h.yon.gov[1], v()); g.z += .16; q.lerp(g, kis((.8 - q.z) / .35, 0, 1)); } q.project(kam); const en = c.measureText(ad).width + 18, x = kis((q.x + 1) / 2 * w, bos[0] + en / 2, w - bos[1] - en / 2), y = (1 - q.y) / 2 * h - 12;
+      c.shadowColor = '#0006'; c.shadowBlur = 6; c.shadowOffsetY = 1; c.fillStyle = i ? '#26302e' : RENK.goz; c.beginPath(); c.roundRect(x - en / 2, y - 12, en, 24, 12); c.moveTo(x - 5, y + 11); c.lineTo(x, y + 17); c.lineTo(x + 5, y + 11); c.fill(); c.shadowColor = 'transparent'; c.fillStyle = '#fff'; c.fillText(ad, x, y + 1);
+    });
+  }
   /** acik: {goz,el,ayak,gov}; tarif: adımın işaretleri; durgun: yazılar görünsün mü (bütün görünümde, figür yerine oturunca); bos: yazıların girmeyeceği kenar payı [sol, sağ, alt] */
   ciz(insan, kam, acik, tarif, durgun, dt, bos) {
     const { t, c, g } = this, w = t.clientWidth, h = t.clientHeight, o = Math.min(devicePixelRatio, 2); if (t.width !== Math.round(w * o) || t.height !== Math.round(h * o)) { t.width = Math.round(w * o); t.height = Math.round(h * o); }
     const f = dt > 1 ? 1 : 1 - Math.exp(-dt * 14); let var_ = false; for (const k in g) { g[k] += ((acik[k] && tarif[k] ? 1 : 0) - g[k]) * f; if (g[k] < .01) g[k] = 0; else var_ = true; }
-    c.setTransform(o, 0, 0, o, 0, 0); c.clearRect(0, 0, w, h); const Y = insan.h.yon; if (!var_ || !Y) return; c.lineCap = c.lineJoin = 'round';
+    c.setTransform(o, 0, 0, o, 0, 0); c.clearRect(0, 0, w, h); const Y = insan.h.yon; if (this.kisiler) this.adlar(kam, w, h, bos); if (!var_ || !Y) return; c.lineCap = c.lineJoin = 'round';
     // ark: arkadan bakınca bedenin örttüğü bakış ve el işaretleri soluklaşır
     const q = v(), px = p => { q.copy(p).project(kam); return [(q.x + 1) / 2 * w, (1 - q.y) / 2 * h]; }, cift = n => [insan.nokta(n[0], n[1], v()), insan.nokta(n[2], n[3], v())], yazi = [];
     const olcu = (a, b, r) => { const A = px(a), B = px(b), L = Math.hypot(B[0] - A[0], B[1] - A[1]) || 1, x = (B[0] - A[0]) / L * 7, z = (B[1] - A[1]) / L * 7; for (const [k, s] of [[7, '#fff'], [3, r]]) { c.strokeStyle = s; c.lineWidth = k; c.beginPath(); c.moveTo(...A); c.lineTo(...B); for (const P of [A, B]) { c.moveTo(P[0] - z, P[1] + x); c.lineTo(P[0] + z, P[1] - x); } c.stroke(); } };
