@@ -74,6 +74,8 @@ export const rehber = {
     },
     /** Cemaate sonradan katılanın rekâtı. */
     etiket: { imam: 'İmamla {n}. rekât', kendi: 'Tek başınıza {n}. rekât' },
+    /** Cemaat sahnesinde baş üstü ad: ekrandaki kişi ve imam. Yer dar, tek sözcük. */
+    kisi: { siz: 'Siz', imam: 'İmam' },
     /** Namazın bölümleri: sekme adı, yer dar. */
     bolum: { sunnet: 'Sünnet', ilkSunnet: 'İlk sünnet', farz: 'Farz', sonSunnet: 'Son sünnet', hutbe: 'Hutbe' },
     /** Beş vakit, vitir, kuşluk, evvâbîn ve teheccüdün adı `kaza` ile `nafile` sözlüğündedir. */

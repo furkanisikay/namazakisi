@@ -26,6 +26,14 @@ Ne zaman okunur: `NamazRehberiSayfasi`, `assets/rehber/`, `scripts/rehber/` ya d
 - **Sonradan katılan (mesbûk):** imamla oturuşta yalnız Tahiyyat okunur, imam iki yana selam verince selam vermeden kalkılır; rükûsuna yetişilen rekât kılınmış sayılır. Kaçan rekâtlar okuma bakımından baştan, oturuş bakımından sondan sayılır (akşamın son rekâtına yetişen iki rekâtın arasında da oturur). Kaynak: Diyanet İlmihali, "Mesbûk".
 - Oturuşta beden kameraya sığmazsa `uygulama.js > beden()` eşiği (+32) kamerayı kaydırır; eşiği küçültme, baş kesilir.
 
+## Cemaat sahnesi
+- **İmama uyma seçilince (ve hutbede) sahneye imam ve saf gelir** (`cemaat.js` yerleşim ve zaman, `sahne.js > Es, Iz, cemaat`). Saf düzeni Diyanet İlmihali I, s. 273-274: cemaat imamın arkasında, önce erkekler, en arkada kadınlar. Kişi safın pencere tarafındaki ucundadır ki kamera onu başkasının arkasında bırakmasın. Kadının önünde başka saf olur, tek kadın bile imamın hizasına geçmez.
+- **Cemaat imamı geriden izler, kimse öne geçmez:** hareket bir kez hesaplanıp `Iz` kaydına yazılır, kişi ve yanındakiler aynı kaydı 0,5-1 sn gecikmeyle okur (`gecikme`, kişiden kişiye ve adımdan adıma küçük farkla). Yeni figür kendi başına oynatılmaz. Kaynak: Buhârî, Ezân 52; Diyanet "imamla birlikte, öne geçmeden" der, sahne kısa gecikmeyi seçer. Nöbetçi: `cemaatSahnesi.test.ts`, `sesAkisi.test.ts`.
+- **Sonradan katılan imamın iki yana selamını bekler** (`sesAkisi.ts > IMAM_SELAMI`, sn): imamın selamı uzarsa bu süre de uzar.
+- **Erkek safı imamın önünden, kadın safı arkadan görünür** (`KAMERA`). Önden bakarken kıble duvarı çizilmez; `onden` zemini ve yan duvarı onun ötesine sürdürür, yoksa ekranın köşesinde odanın dışı görünür. Açı değişince 360, 412 ve 1100 genişlikte rükû ile secdeye bak: imamın başı soldaki düğmelerin altında kalmasın.
+- **Kayıttan alınan parçanın son karesine de bak:** `selam_sol`'un ardından kayıt kesilir ve son kareleri bozuktur, namaz o karede biter. Nöbetçi: `sesAkisi.test.ts`.
+- **Kumaş yalnız kişi için ve saniyede en çok 30 kez hesaplanır**, öbür figürler seyrek üçgenle çizilir; çok yavaş cihazda saftakiler birer birer çekilir (`seyrelt`), imam ve kişi kalır.
+
 ## Sehiv ve tilavet secdesi
 - İkisi `NAMAZLAR`'da kendi kaydıdır. "Yanıldınız mı?" penceresi (`konu: 'yanilma'`) hangi yanılmada ne yapılacağını söyler; imama uyan kendi yanılması için sehiv secdesi yapmaz. Sonradan katılan, tek başına kıldığı rekâtta yanılırsa yapar; imamla yaptığı secde bunun yerine geçmez. İmama uyma seçiliyken kişinin kendi hâli ("İmama uyarken" ya da tek başına kıldığı rekâttaysa "Yetişemediğim rekâtları") en üstte açık gelir (kaynak: Merâkı'l-felâh, Sehiv Secdesi bölümü, "ولو سها المسبوق فيما يقضيه سجد له أيضا").
 - İkisinin ilk adımı önce nedenini söyler (`sehivNeden`, `tilavetNeden`), sonra ne yapılacağını. Kaynak: Diyanet İlmihali, "Sehiv Secdesi" ve "Tilâvet Secdesi".

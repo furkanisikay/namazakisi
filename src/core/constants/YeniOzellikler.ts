@@ -164,7 +164,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
     {
         id: 'namaz-rehberi',
         platformlar: ['android', 'ios'],
-        surum: '0.83.0',
+        surum: '0.85.0',
         tarih: '2026-12-25',
         baslik: 'Namazınızı niyetten selama adım adım izleyin',
         aciklama:
@@ -177,7 +177,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
         sozlukten: (s) => ({ baslik: s.rehber.baslik, aciklama: s.rehber.duyuru, detayAciklama: s.rehber.ozet, ctaEtiketi: s.rehber.baslik }),
         kartGoster: true,
         detaylar: [
-            'İmama uyduğunuzda ne yapacağınızı ve neyi kendi duyacağınız kadar okuyacağınızı gösterir. Cemaate sonradan katıldıysanız kaçıncı rekâtta yetiştiğinizi seçin, kalanını anlatır',
+            'İmama uyduğunuzda imamı ve safı da görürsünüz: ne yapacağınızı ve neyi kendi duyacağınız kadar okuyacağınızı gösterir. Cemaate sonradan katıldıysanız kaçıncı rekâtta yetiştiğinizi seçin, kalanını anlatır',
             'Yanılınca ne yapılır, sehiv ve tilavet secdesi nasıl yapılır, hepsi listede ve aramada',
             'Tesbihatın küçüğü ve büyüğü var. Vakti kıldığınızı işaretleyince ana ekrandaki bağlantı tesbihatı açar',
             'Sesliyi açınca Fâtiha ve sûreleri hafız, duaları yapay ses okur. Dilerseniz ses yalnız kulaklığınızdan gelir, çıkarınca durur',

@@ -1,10 +1,11 @@
 import { readFileSync, statSync } from 'fs';
 import { join } from 'path';
 import { gunzipSync } from 'zlib';
+import { imamPlani } from '../../../../scripts/rehber/kaynak/cemaat.js';
 import { parcalar, plan } from '../../../../scripts/rehber/kaynak/klip.js';
 import { adimlariKur, NAMAZLAR, yetismeler, type Adim, type NamazId, type Secenek } from '../namazlar';
 import { OKUMALAR, satirSesi } from '../okumalar';
-import { SES_SURESI, SesAkisi, zamanla, type SesIstegi, type Zaman } from '../sesAkisi';
+import { IMAM_SELAMI, SES_SURESI, SesAkisi, zamanla, type SesIstegi, type Zaman } from '../sesAkisi';
 
 const VARLIK = join(__dirname, '../../../../assets/rehber');
 /** Figür dosyasının hareket işaretleri: süreler ekrandakiyle aynı olsun diye gerçek kayıttan okunur. */
@@ -160,6 +161,23 @@ describe('rehberde sözün, okuyuşun ve hareketin sırası', () => {
     for (let an = 0; an < 400; an += 0.1) t = akis.ilerlet(t, 0.1, 1, an * 1000);
     expect(t).toBeGreaterThan(ruku.z.son);
   });
+});
+
+test('sonradan yetişen, imam iki yana selam vermeden kalkmaz; birlikte kılınan duruşa imamdan önce varmaz', () => {
+  let ayrilan = 0, birlikte = 0;
+  for (const cins of ['erkek', 'kadin'] as const) for (const n of Object.keys(NAMAZLAR) as NamazId[]) NAMAZLAR[n].forEach((b, i) => {
+    for (const yetisme of yetismeler(n, b)) {
+      const s = bolum(cins, n, i, { yetisme }), kendi = plan(P[cins], s.map((x) => x.a));
+      const adimlar = s.map(({ a, z }, no) => ({ ...a, ...z, p: kendi[no] })), imam = imamPlani(P.erkek, adimlar);
+      adimlar.forEach((a, no) => {
+        const varis = imam[no].bas + imam[no].sure / imam[no].hiz;
+        if (a.yap === 'imamSelam') { ayrilan++; expect(varis).toBeLessThanOrEqual(IMAM_SELAMI); expect(a.hareketBas).toBe(IMAM_SELAMI); }
+        else if (a.etiket?.kim === 'imam') { birlikte++; expect(varis).toBeLessThanOrEqual(a.hareketBas + a.p.sure + 1e-6); }
+      });
+    }
+  });
+  expect(ayrilan).toBeGreaterThan(5);
+  expect(birlikte).toBeGreaterThan(20);
 });
 
 test.each(['erkek', 'kadin'] as const)('%s: sola selamdan dönüş, kaydın kesildiği bozuk karelere girmez', (cins) => {
