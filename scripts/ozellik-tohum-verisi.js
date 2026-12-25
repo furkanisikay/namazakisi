@@ -14,6 +14,7 @@
  *   - `kildim` : ozellik + o anki vakit KILINMAMIS (samimiyet karesi: Kıldım → dua).
  *   - `duneksik`: ozellik + DUNUN yatsisi isaretsiz (sabah sorusu); bugun yalniz sabah kilinmis.
  *   - `yatsieksik`: ozellik + BUGUNUN yalniz yatsisi isaretsiz (gece sorusu ve gun sonu bildirimi).
+ *   - `guncelleme`: ozellik + onbellekte bekleyen yeni surum (guncelleme penceresi).
  *   - `butce`  : ozellik + YOGUN hatirlatmalar — bildirim siniri kartinin
  *                gorunmesi icin. Android'de kart yalniz 400+ bekleyen bildirimde
  *                cikar (iOS'ta daima). Sayi gunun saatine baglidir: muhafiz
@@ -33,7 +34,7 @@
  */
 const { tohumVerisi, gun } = require('./magaza-tohum-verisi');
 
-const VARYANTLAR = ['ozellik', 'sade', 'butce', 'ses', 'esitleme', 'kildim', 'dunya', 'jakim', 'baku', 'gecmis', 'duneksik', 'yatsieksik'];
+const VARYANTLAR = ['ozellik', 'sade', 'butce', 'ses', 'esitleme', 'kildim', 'dunya', 'jakim', 'baku', 'gecmis', 'duneksik', 'yatsieksik', 'guncelleme'];
 
 /**
  * `ses` varyantinda sabaha secilmis sesin adi. Bu UYGULAMA METNI DEGIL: kullanicinin sectigi
@@ -354,6 +355,25 @@ function ozellikTohumVerisi({ varyant = 'ozellik', tema = 'acik' } = {}) {
             geceSessizligi: { aktif: true, baslangicSaat: 23, baslangicDakika: 0 },
         });
         depo.kaza_oneri_ayarlari = JSON.stringify({ farzSonrasiOner: false });
+    }
+
+    if (varyant === 'guncelleme') {
+        // Not metni `degisiklikNotlariniDuzenle` ciktisidir (0.82.0 surum notu).
+        depo['@namaz_akisi/guncelleme_durumu'] = JSON.stringify({
+            ...JSON.parse(depo['@namaz_akisi/guncelleme_durumu']),
+            sonSonuc: {
+                guncellemeMevcut: true,
+                bilgi: {
+                    yeniVersiyon: '99.0.0',
+                    mevcutVersiyon: '0.0.0',
+                    degisiklikNotlari: 'Yeni Özellikler:\n• kılınıp işaretlenmeyen vakit seriyi bozmaz',
+                    indirmeBaglantisi: 'https://github.com/furkanisikay/namazakisi/releases/latest',
+                    yayinTarihi: new Date().toISOString(),
+                    kaynak: 'github',
+                    zorunluMu: false,
+                },
+            },
+        });
     }
 
     if (varyant === 'dunya' || varyant === 'jakim') {

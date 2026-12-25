@@ -258,9 +258,15 @@ export class GitHubGuncellemeKaynagi implements GuncellemeKaynagi {
         continue;
       }
 
-      // Liste elemanlarini isle (- ile baslayan satirlar)
-      if (temizSatir.startsWith('-') || temizSatir.startsWith('*')) {
-        const icerik = temizSatir.substring(1).trim();
+      // Liste elemanlarini isle ("- " / "* "); ayirici cizgi ("---") madde degildir
+      if (/^[-*]\s/.test(temizSatir)) {
+        // Ekip ici izler ekrana cikmaz: "**kapsam**: " on eki, "(#123)" istek numarasi, kalin isareti
+        const icerik = temizSatir
+          .substring(1)
+          .trim()
+          .replace(/^\*\*[^*]+\*\*:\s*/, '')
+          .replace(/\s*\(#\d+\)/g, '')
+          .replace(/\*\*/g, '');
         if (!icerik) continue;
 
         // Gereksiz satirlari atla (satirin basindan kontrol et)

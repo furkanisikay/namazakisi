@@ -297,9 +297,7 @@ describe('GitHubGuncellemeKaynagi', () => {
 
   it('degisiklik notlarini yapilandirilmis formatta uretir (struct yolu)', async () => {
     // "###" bolum basliklari + "- " madde listesi => uretim YAPILANDIRILMIS dali
-    // calismali (fallback degil). Bilerek inline "**" KULLANMIYORUZ; cunku
-    // yapilandirilmis dal madde icerigini HAM push eder ve inline markdown'i
-    // temizlemez (uretim satir 247) — boyle bir madde testi mevcut kodda fail ederdi.
+    // calismali (fallback degil).
     const releaseNot = `### Yeni Özellikler
 - X özelligi eklendi
 - Y özelligi eklendi
@@ -348,6 +346,18 @@ describe('GitHubGuncellemeKaynagi', () => {
     expect(sonuc.bilgi?.degisiklikNotlari).toContain('Hatalar giderildi');
     // Gereksiz merge commit mesajlari filtrelenmis olmali
     expect(sonuc.bilgi?.degisiklikNotlari).not.toContain('Merge pull request');
+  });
+
+  it('gercek surum notunda kapsam, istek numarasi, kalin isareti ve ayirici cizgi ekrana cikmaz', async () => {
+    mockFetch.mockResolvedValue(githubYanitiOlustur('99.0.0', {
+      body: '### ✨ Yeni Özellikler\n- **seri**: kılınıp işaretlenmeyen vakit seriyi bozmaz (#443)\n- **Kıble** ekranı hızlandı\n\n\n---\n\n## 📱 İndirme',
+    }));
+
+    const sonuc = await kaynak.enSonSurumuKontrolEt();
+
+    expect(sonuc.bilgi?.degisiklikNotlari).toBe(
+      'Yeni Özellikler:\n• kılınıp işaretlenmeyen vakit seriyi bozmaz\n• Kıble ekranı hızlandı'
+    );
   });
 
   it('Turkce ve emoji bolum basliklari dogru formatlar', async () => {

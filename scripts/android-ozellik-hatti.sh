@@ -231,7 +231,7 @@ hazirlik_uygula() {
       adb shell cmd alarm set-timezone Asia/Baku >/dev/null 2>&1 \
         || adb shell service call alarm 3 s16 Asia/Baku >/dev/null 2>&1 || true
       ;;
-    sabah|gece-sorusu)
+    sabah|gece-sorusu|gece-kildim)
       # Sabah sorusu ogle girince kapanir: saat bugunun 09:30'una alinir. hazirlik_bitir geri alir.
       saat_kur "$(TZ=Europe/Istanbul date +%m%d0930%Y)"
       ;;
@@ -332,6 +332,39 @@ hazirlik_bitir() {
       bildirim_karesi "$CIKIS/${PROFIL}-$2/32-bildirim-gece.png"
       saat_kur "$(TZ=Europe/Istanbul date -d tomorrow +%m%d0622%Y)"
       bildirim_karesi "$CIKIS/${PROFIL}-$2/32-bildirim-gun-sonu.png"
+      saati_geri_al
+      ;;
+    gece-kildim)
+      # Surec oldurulur (`am kill`; `force-stop` alarmlari da silerdi), sonra bildirimdeki dugmeye basilir.
+      adb shell input keyevent KEYCODE_HOME || true
+      saat_kur "$(TZ=Europe/Istanbul date +%m%d2305%Y)"
+      sleep 20
+      adb shell service call notification 1 >/dev/null 2>&1 || true
+      adb shell am kill "$PAKET" || true
+      saat_kur "$(TZ=Europe/Istanbul date +%m%d2350%Y)"
+      bildirim_karesi "$CIKIS/${PROFIL}-$2/34-once.png"
+      adb shell am kill "$PAKET" || true
+      sleep 2
+      echo "basmadan once surec: $(adb shell pidof "$PAKET" || echo yok)"
+      adb shell cmd statusbar expand-notifications || true
+      sleep 4
+      adb shell uiautomator dump /sdcard/panel.xml >/dev/null 2>&1 || true
+      adb pull /sdcard/panel.xml /tmp/panel.xml >/dev/null 2>&1 || true
+      yer=$(node -e 'const s=require("fs").readFileSync("/tmp/panel.xml","utf8");const d=(s.match(/<node [^>]*>/g)||[]).find(x=>/text="[^"]*Kıldım"/.test(x));const b=d&&d.match(/bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/);if(b)console.log((+b[1]+ +b[3])/2|0,(+b[2]+ +b[4])/2|0)' || true)
+      if [ -n "$yer" ]; then adb shell input tap $yer; else echo "UYARI: Kıldım dugmesi bulunamadi"; fi
+      sleep 20
+      adb exec-out screencap -p > "$CIKIS/${PROFIL}-$2/34-basinca.png" || true
+      adb shell cmd statusbar collapse || true
+      # Uygulama acilmadan once kayit: yalniz namaz gunleri.
+      adb exec-out run-as "$PAKET" cat databases/RKStorage > /tmp/rk.db || true
+      adb exec-out run-as "$PAKET" cat databases/RKStorage-wal > /tmp/rk.db-wal 2>/dev/null || true
+      python3 -c 'import sqlite3
+for s in sqlite3.connect("/tmp/rk.db").execute("select key,value from catalystLocalStorage where key like \"namaz_gun_%\" order by key desc limit 2"): print(*s)' > "$CIKIS/${PROFIL}-$2/34-kayit.txt" 2>&1 || true
+      cat "$CIKIS/${PROFIL}-$2/34-kayit.txt"
+      saat_kur "$(TZ=Europe/Istanbul date -d tomorrow +%m%d0930%Y)"
+      adb shell monkey -p "$PAKET" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1 || true
+      sleep 30
+      adb exec-out screencap -p > "$CIKIS/${PROFIL}-$2/34-ertesi-sabah.png" || true
       saati_geri_al
       ;;
     latin-klavye)
