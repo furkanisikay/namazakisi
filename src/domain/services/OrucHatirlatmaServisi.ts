@@ -4,13 +4,18 @@ import { Platform } from 'react-native';
 import { Logger } from '../../core/utils/Logger';
 import { LocalOrucServisi } from '../../data/local/LocalOrucServisi';
 import { BILDIRIM_SABITLERI } from '../../core/constants/UygulamaSabitleri';
-import { ORUC_ID_ONEKI, ORUC_UFKU_GUN, orucPlaniOlustur, type OrucPlanKaydi } from '../../core/bildirim/orucPlani';
+import * as Notifications from 'expo-notifications';
+import { teheccudAnilirMi } from '../../core/oruc/orucMetinleri';
+import { LocalVakitBildirimServisi } from '../../data/local/LocalVakitBildirimServisi';
+import { bildirimKategorileriniGarantile } from './bildirimKategorileri';
+import { sessizKanaliKur } from './sessizKanal';
+import { ORUC_ID_ONEKI, ORUC_UFKU_GUN, orucPlaniOlustur, sahurEkleriOlustur, type OrucPlanKaydi, type SahurEkKaydi } from '../../core/bildirim/orucPlani';
 import { ANDROID_ORUC_PAYI, IOS_ALARMKIT_ORUC_PAYI } from '../../core/bildirim/butceSabitleri';
 import { onekSahipligi } from '../../core/muhafiz/teslimSahipligi';
 import type { OrucAyarlari } from '../../core/oruc/orucAyarlari';
 import { metin } from '../../core/dil/aktifDil';
 import { ozelGunSuzgeciniOku } from '../../data/local/LocalOzelGunOkuyucu';
-import type { MuhafizTeslimcisi } from './MuhafizTeslimcisi';
+import type { MuhafizTeslimcisi, TeslimSonucu } from './MuhafizTeslimcisi';
 
 /** Bildirim id öneki — temizlik bu önekle SÜZER (tek kaynak: `core/bildirim/orucPlani.ts`). */
 const ID_ONEKI = ORUC_ID_ONEKI;
@@ -73,8 +78,9 @@ function anonslariOnekleIptalEt(onek: string): void {
 
 /**
  * Sahura kaldırma (issue #426). Oruç günlerinin imsağından önce, adım düzeniyle (bildirim,
- * sesli okuma, titreşim, gerçek alarm). "Kıldım" YOK: bildirim kategorisizdir, gerçek alarm
- * BİLGİ türüdür (yalnız "Kapat"); FARZ sabah asla buradan yazılmaz. Erteleme yok.
+ * sesli okuma, titreşim, gerçek alarm). Sahur bildiriminde farz "Kıldım" YOK: imsaka 30 dk ve
+ * üstü varsa "Nasıl kılınır" ve "Teheccüdü kıldım" (nafile) taşır, yoksa düğmesizdir; gerçek
+ * alarm BİLGİ türüdür (yalnız "Kapat"). İmsakta sessiz "Sabah vakti girdi" gelir. Erteleme yok.
  * Koordinat PARAMETREDİR (headless görevde bellek-içi konfig boştur).
  */
 export class OrucHatirlatmaServisi {
@@ -143,17 +149,56 @@ export class OrucHatirlatmaServisi {
         const teslimci = orucTeslimcisiniAl();
         try {
             await teslimci.hazirla();
+            if (plan.length > 0) await bildirimKategorileriniGarantile();
+            /** Alarm kurulamayıp bildirime düşen günler: düğmeler zaten o bildirimdedir. */
+            const bildirimeDusen = new Set<string>();
             for (const kayit of plan) {
-                await this.tekHatirlatmaPlanla(teslimci, kayit);
+                const sonuc = await this.tekHatirlatmaPlanla(teslimci, kayit);
+                if (sonuc?.bildirim && kayit.ilkMi) bildirimeDusen.add(kayit.tarih);
             }
+            const vakitGirdiAcik = (await LocalVakitBildirimServisi.getAyarlar()).imsak;
+            const ekler = sahurEkleriOlustur(plan, vakitGirdiAcik).filter(
+                (e) => e.tur !== 'teheccud' || !bildirimeDusen.has(e.tarih)
+            );
+            if (ekler.length > 0) await sessizKanaliKur();
+            for (const ek of ekler) await this.sessizEkiPlanla(ek);
         } finally {
             await teslimci.tamamla?.();
         }
     }
 
-    private async tekHatirlatmaPlanla(teslimci: MuhafizTeslimcisi, kayit: OrucPlanKaydi): Promise<void> {
+    private async sessizEkiPlanla(ek: SahurEkKaydi): Promise<void> {
+        const sabah = ek.tur === 'sabah';
         try {
-            await teslimci.uyariPlanla({
+            await Notifications.scheduleNotificationAsync({
+                identifier: ek.id,
+                content: {
+                    title: ek.baslik,
+                    body: ek.govde,
+                    sound: false,
+                    interruptionLevel: 'passive',
+                    categoryIdentifier: sabah
+                        ? BILDIRIM_SABITLERI.KATEGORI.MUHAFIZ
+                        : BILDIRIM_SABITLERI.KATEGORI.SAHUR_TEHECCUD,
+                    // `gunSonu` yükü: "Kıldım" sabahı o güne yazar (gece sorusuyla aynı yol).
+                    data: sabah
+                        ? { tip: 'gunSonu', vakit: 'imsak', tarih: ek.tarih }
+                        : { ...ORUC_BILDIRIM_VERISI, tarih: ek.tarih },
+                },
+                trigger: {
+                    type: Notifications.SchedulableTriggerInputTypes.DATE,
+                    date: ek.zaman,
+                    channelId: BILDIRIM_SABITLERI.KANALLAR.SESSIZ_SORU,
+                },
+            });
+        } catch (e) {
+            Logger.error('OrucHatirlatma', 'Sessiz ek planlanamadi', e);
+        }
+    }
+
+    private async tekHatirlatmaPlanla(teslimci: MuhafizTeslimcisi, kayit: OrucPlanKaydi): Promise<TeslimSonucu | void> {
+        try {
+            return await teslimci.uyariPlanla({
                 id: kayit.id,
                 baslik: kayit.baslik,
                 mesaj: kayit.govde,
@@ -167,7 +212,9 @@ export class OrucHatirlatmaServisi {
                 cikis: kayit.imsak,
                 ozel: {
                     veri: { ...ORUC_BILDIRIM_VERISI, tarih: kayit.tarih },
-                    kategori: null,
+                    kategori: teheccudAnilirMi(kayit.oncedenDk, kayit.ilkMi)
+                        ? BILDIRIM_SABITLERI.KATEGORI.SAHUR_TEHECCUD
+                        : null,
                     varsayilanKanalId: BILDIRIM_SABITLERI.KANALLAR.VAKIT_BILDIRIM,
                     varsayilanSistemSesi: true,
                     alarmAdi: metin().oruc.alarmAdi,

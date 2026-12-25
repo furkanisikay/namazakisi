@@ -63,6 +63,12 @@ async function ac() {
 }
 
 describe('NamazRehberiSayfasi', () => {
+  it('bildirimden gelen namazla açılır; o namazın saati ve özel duası uydurulmaz', async () => {
+    const ekran = await render(<NamazRehberiSayfasi route={{ params: { namaz: 'teheccud' } }} />);
+    const web = await waitFor(() => ekran.getByTestId('rehber-web'));
+    expect(web.props.injectedJavaScriptObject.simdi).toEqual({ id: 'teheccud' });
+  });
+
   it('sayfayı uygulamanın içindeki dosyalarla ve saklanan tercihle açar', async () => {
     await Depolama.yaz(ANAHTAR, { cins: 'kadin' });
     const { web } = await ac();

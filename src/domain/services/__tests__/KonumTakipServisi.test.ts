@@ -1020,7 +1020,10 @@ describe('Otomatik konum degisikligi bildirimi', () => {
 
         await bolgeGorevi(cikisOlayi());
 
-        expect(konumDegisimBildirimiGonder).toHaveBeenCalledWith({ semt: '', ilce: 'Cankaya', il: 'Ankara' });
+        expect(konumDegisimBildirimiGonder).toHaveBeenCalledWith(
+            { semt: '', ilce: 'Cankaya', il: 'Ankara' },
+            expect.objectContaining({ lat: expect.any(Number), lng: expect.any(Number) }),
+        );
         // Metin "vakitler ayarlandi" der: bildirim tuketiciler tazelendikten sonra gitmeli.
         const yaymaSirasi = (konumDegistiUygula as jest.Mock).mock.invocationCallOrder[0];
         const bildirimSirasi = (konumDegisimBildirimiGonder as jest.Mock).mock.invocationCallOrder[0];

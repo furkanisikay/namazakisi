@@ -397,7 +397,7 @@ export class IosMuhafizTeslimcisi implements MuhafizTeslimcisi {
         // Odak filtresi sessiz istiyorsa `passive`: ses calmaz, ekrani yakmaz, Odagi
         // delmez (zamana duyarli ozel teslim dahil). Ses cikmayacagi icin anons
         // klibi de URETILMEZ, gercek alarm da KURULMAZ (alarm Odak'i delerdi).
-        const odakSessiz = odakSessizlestirirMi(this.odak, zaman.getTime());
+        const odakSessiz = teslim.sessiz === true || odakSessizlestirirMi(this.odak, zaman.getTime());
 
         // GERCEK ALARM (AlarmKit): bildirim BUTCESINDEN ONCE — alarm 64 sinirina sayilmaz,
         // kurulursa bu tetigin bildirimi YOKTUR (slot da harcanmaz).
@@ -468,7 +468,7 @@ export class IosMuhafizTeslimcisi implements MuhafizTeslimcisi {
                     body: mesaj,
                     // iOS'ta ses DOSYA ADIdir (kanal degil). <=30 sn olmali; uzunsa iOS
                     // onun yerine sistemin sesini calar.
-                    sound: ses,
+                    sound: teslim.sessiz ? false : ses,
                     interruptionLevel: odakSessiz
                         ? 'passive'
                         : ozel?.zamanaDuyarli ? 'timeSensitive' : plan.kesintiSeviyesi,

@@ -282,6 +282,24 @@ export class BildirimServisi {
       return;
     }
 
+    // Sahur bildirimindeki "Teheccüdü kıldım": nafile kaydıdır, farz sabaha ve seriye dokunmaz.
+    // "Nasıl kılınır" gezinmedir, `useNasilKilinirIstegi` işler.
+    if (data?.tip === 'oruc_sahur') {
+      if (actionIdentifier !== BILDIRIM_SABITLERI.AKSIYONLAR.KILDIM || typeof data.tarih !== 'string') return;
+      try {
+        const { NafileHatirlatmaServisi } =
+          require('./NafileHatirlatmaServisi') as typeof import('./NafileHatirlatmaServisi');
+        // Teheccüdün günü, gecesinin yatsısının günüdür (`NafileBildirimPlani.tarih`).
+        await NafileHatirlatmaServisi.getInstance().kildimIsle(gunEkle(data.tarih, -1), 'teheccud');
+        this.islenmisYanitId = yanitId;
+        await AsyncStorage.setItem(DEPOLAMA_ANAHTARLARI.ISLENMIS_BILDIRIM_YANITI, yanitId).catch(() => undefined);
+        await Notifications.dismissNotificationAsync(bildirimId);
+      } catch (error) {
+        Logger.error('BildirimServisi', 'Teheccud Kildim isleme basarisiz:', error);
+      }
+      return;
+    }
+
     const tip = typeof data?.tip === 'string' ? data.tip : undefined;
     if (!tip || !KILDIM_TIPLERI.has(tip)) {
       return;

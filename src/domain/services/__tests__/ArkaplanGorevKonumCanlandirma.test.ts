@@ -441,6 +441,7 @@ describe('arkaplandanKonumTakibiniYenidenBaslat', () => {
             const { konumDegisimBildirimiGonder } = jest.requireMock('../KonumBildirimServisi');
             expect(konumDegisimBildirimiGonder).toHaveBeenCalledWith(
                 expect.objectContaining({ ilce: 'Cankaya', il: 'Ankara' }),
+                expect.objectContaining({ lat: expect.any(Number), lng: expect.any(Number) }),
             );
         });
 

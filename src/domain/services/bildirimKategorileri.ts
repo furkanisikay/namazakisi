@@ -74,6 +74,17 @@ export async function bildirimKategorileriniKaydet(): Promise<void> {
       options: { opensAppToForeground: true },
     },
   ]);
+
+  // Sahur bildirimi (imsaka 30 dk ve üstü): teheccüd rehberi + nafile kaydı.
+  const s = metin().yasayanSeri;
+  await Notifications.setNotificationCategoryAsync(BILDIRIM_SABITLERI.KATEGORI.SAHUR_TEHECCUD, [
+    {
+      identifier: BILDIRIM_SABITLERI.AKSIYONLAR.NASIL_KILINIR,
+      buttonTitle: s.nasilKilinir,
+      options: { opensAppToForeground: true },
+    },
+    { ...kildim, buttonTitle: s.teheccudKildim },
+  ]);
 }
 
 let kayitli = false;

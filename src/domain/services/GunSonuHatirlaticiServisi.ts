@@ -61,6 +61,7 @@ import { geceSessizliginiOku } from '../../data/local/LocalGeceSessizligiOkuyucu
 import { muhafizDurumunuOku } from '../../data/local/LocalMuhafizOkuyucu';
 import { ozelGunSuzgeciniOku } from '../../data/local/LocalOzelGunOkuyucu';
 import { bildirimKategorileriniGarantile } from './bildirimKategorileri';
+import { sessizKanaliKur } from './sessizKanal';
 import { muhafizPlaniDinleyicisiniAyarla } from './muhafizPlaniGozlemcisi';
 import { koordinattanImsakSaglayici } from './SeriSayacHazirlayici';
 import { yasayanSeriyiGuncelle } from './YasayanSeriServisi';
@@ -216,17 +217,6 @@ async function tetikPlanla(tetik: GunSonuTetigi, kilinan: readonly VakitAdi[] | 
     // Tek bir gunun planlamasi patlarsa KALANLAR yine kurulmali.
     Logger.error('GunSonuHatirlatici', 'Bildirim planlanamadi', error);
   }
-}
-
-/** Android'de sessizlik kanaldan gelir: LOW onem ses ve titresim uretmez, ekrana dusmez. */
-async function sessizKanaliKur(): Promise<void> {
-  if (Platform.OS !== 'android') return;
-  await Notifications.setNotificationChannelAsync(BILDIRIM_SABITLERI.KANALLAR.SESSIZ_SORU, {
-    name: metin().bildirim.geceSorusu.baslik,
-    importance: Notifications.AndroidImportance.LOW,
-    enableVibrate: false,
-    sound: null,
-  });
 }
 
 async function geceSorusunuPlanla(soru: GeceSorusu): Promise<void> {

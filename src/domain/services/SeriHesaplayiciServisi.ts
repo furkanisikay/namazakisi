@@ -769,6 +769,8 @@ export const seriOzetiniOlustur = (
   toparlanmaModu: boolean;
   toparlanmaIlerleme: { tamamlanan: number; hedef: number } | null;
   bekleyenGun: string | null;
+  /** Elde duran koruma (0-2). */
+  koruma: number;
 } => {
   const durum = seriDurumu || bosSeriDurumuOlustur();
   let { toparlanmaDurumu, mevcutSeri } = durum;
@@ -795,6 +797,7 @@ export const seriOzetiniOlustur = (
       }
       : null,
     bekleyenGun: durum.bekleyenGun ?? null,
+    koruma: korumaOku(durum).korumaSayisi,
   };
 };
 

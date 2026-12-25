@@ -397,7 +397,7 @@ export async function yeniKonumuUygula(
         secenekler.degisimiBildir &&
         konumDegisimBildirimiGerekliMi(konumAyarlari.gpsAdres, gpsAdres, konumAyarlari.konumDegisimBildirimi)
     ) {
-        await konumDegisimBildirimiGonder(gpsAdres!);
+        await konumDegisimBildirimiGonder(gpsAdres!, { lat: yeniLat, lng: yeniLng, ulkeKodu });
     }
 
     return true;

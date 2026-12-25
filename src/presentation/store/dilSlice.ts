@@ -66,6 +66,8 @@ export const diliKaydet = createAsyncThunk<DilKodu, DilKodu | 'cihaz'>('dil/kayd
       // Konum yokken de günün ayeti metinleri yeni dilde yazılsın (yayma listesi konum ister).
       const { GununAyetiServisi } = require('../../domain/services/GununAyetiServisi') as typeof import('../../domain/services/GununAyetiServisi');
       await GununAyetiServisi.getInstance().yaz();
+      const { yasayanSeriyiGuncelle } = require('../../domain/services/YasayanSeriServisi') as typeof import('../../domain/services/YasayanSeriServisi');
+      await yasayanSeriyiGuncelle();
     }
     // Yazı yönü EN SONDA: yeniden başlatma sorusu planlar yeni dilde kurulduktan sonra gelir
     // (yön yalnız başlangıçta okunur; "şimdi" denince yarım plan kalmasın).

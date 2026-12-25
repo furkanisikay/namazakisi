@@ -1,6 +1,6 @@
 # Günün ayeti: widget ve duvar kâğıdı (#380, #381)
 
-Ne zaman okunur: günün ayeti havuzuna/üreticisine, ayet widget'ına (Android, iOS), duvar kâğıdına, "Günün ayeti" sayfasına ya da ayarına dokunuyorsan. (#382 dinamik ikon sahip kararıyla YAPILMADI.)
+Ne zaman okunur: günün ayeti havuzuna/üreticisine, ayet widget'ına (Android, iOS), duvar kâğıdına, "Günün ayeti" sayfasına ya da ayarına dokunuyorsan. (#382 ayetle değişen ikon YAPILMADI; simge yalnız seri hâline göre değişir, bkz. [android-native](android-native.md).)
 
 ## Sahip kararları (2026-10-24)
 - **Yalnız ayet; hadis EKLENMEZ.** İçerik ayarı yok.

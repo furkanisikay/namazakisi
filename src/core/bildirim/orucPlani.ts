@@ -17,8 +17,8 @@ import { alarmPayinaSigdir } from '../hatirlatma/ekPlan';
 import { adimAnonsMetni } from '../hatirlatma/anonsYerTutucu';
 import { orucGunuNedeni } from '../oruc/orucGunleri';
 import type { OrucGunleri } from '../oruc/orucAyarlari';
-import { orucAnonsMetni, orucBildirimMetni } from '../oruc/orucMetinleri';
-import { metin } from '../dil/aktifDil';
+import { orucAnonsMetni, orucBildirimMetni, teheccudAnilirMi } from '../oruc/orucMetinleri';
+import { bicim, metin } from '../dil/aktifDil';
 
 /** Bildirim id öneki — temizlik bu önekle SÜZER. */
 export const ORUC_ID_ONEKI = 'oruc_sahur_';
@@ -105,4 +105,46 @@ export function orucPlaniOlustur(
     }
     plan.sort((a, b) => a.zaman.getTime() - b.zaman.getTime());
     return alarmPayinaSigdir(plan, secenekler.alarmButcesi);
+}
+
+/** Sahurun yanındaki SESSİZ bildirimler. */
+export interface SahurEkKaydi {
+    id: string;
+    /** `teheccud`: çalan alarm kapanınca "Nasıl kılınır" düğmesi kaybolmasın; `sabah`: imsak girdi, yatmadan kıl. */
+    tur: 'teheccud' | 'sabah';
+    zaman: Date;
+    tarih: string;
+    baslik: string;
+    govde: string;
+}
+
+/**
+ * Sahur planının sessiz ekleri. `vakitGirdiAcik`: "vakit girdi" bildirimi sabah için açıksa imsakta
+ * ikinci bildirim kurulmaz.
+ */
+export function sahurEkleriOlustur(plan: readonly OrucPlanKaydi[], vakitGirdiAcik: boolean): SahurEkKaydi[] {
+    const m = metin();
+    const ekler = plan
+        .filter((k) => k.uyari.alarm === true && teheccudAnilirMi(k.oncedenDk, k.ilkMi))
+        .map((k): SahurEkKaydi => ({
+            id: `${orucKimlikOneki(k.tarih)}_teheccud`,
+            tur: 'teheccud',
+            zaman: k.zaman,
+            tarih: k.tarih,
+            baslik: m.nafile.adlar.teheccud,
+            govde: m.yasayanSeri.teheccudVar,
+        }));
+    if (vakitGirdiAcik) return ekler;
+    const gunler = new Map(plan.map((k) => [k.tarih, k.imsak]));
+    for (const [tarih, imsak] of gunler) {
+        ekler.push({
+            id: `${orucKimlikOneki(tarih)}_sabah`,
+            tur: 'sabah',
+            zaman: imsak,
+            tarih,
+            baslik: bicim(m.otomasyon.vakitGirdiBasligi, { ad: m.vakit.adlar.imsak }),
+            govde: m.yasayanSeri.yatmadan,
+        });
+    }
+    return ekler;
 }

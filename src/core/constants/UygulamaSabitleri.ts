@@ -327,6 +327,10 @@ export const DEPOLAMA_ANAHTARLARI = {
   // Kıble ekranında son seçilen görünüm ('pusula' | 'kamera'). Ekran hafızası, cihaza
   // özgü (kamera izni cihaza bağlı) → yedeklemeye GİRMEZ.
   KIBLE_MODU: '@namaz_akisi/kible_modu',
+  /** Kıble ekranının son kapanışı (ms): ara hatırlatma 10 dk bekler. Cihaza özgü, yedeklenmez. */
+  KIBLE_KAPANISI: '@namaz_akisi/kible_kapanisi',
+  /** Şehir bildiriminde söylenen son vakit farkı (dk). Cihaza özgü, yedeklenmez. */
+  SEHIR_FARKI: '@namaz_akisi/sehir_farki',
   // Seferîlik bilgi kartı (issue #296) — ayar (kart açık, mezhep, ikamet yeri)
   // YEDEKLENİR (beyaz listenin ÜÇ yerinde); "bu yolculukta kapattım" hafızası
   // cihaza özgü → yedeklemeye GİRMEZ.
@@ -519,10 +523,13 @@ export const BILDIRIM_SABITLERI = {
     // Gün sonu muhasebesi (issue #290). Muhafızda ERTELE YOK (sahip kararı 2026-10-19).
     KAZAYA_EKLE: 'kazaya_ekle_action',
     INCELE: 'incele_action',
+    /** 3B rehberi teheccüdde açar (sahur bildirimi). */
+    NASIL_KILINIR: 'nasil_kilinir_action',
   },
   // Kategoriler
   KATEGORI: {
     MUHAFIZ: 'muhafiz_category',
+    SAHUR_TEHECCUD: 'sahur_teheccud_category',
   },
   // Bildirim ID Onekleri
   ONEKLEME: {
@@ -547,7 +554,7 @@ export const BILDIRIM_SABITLERI = {
     SERI_SAYAC: 'seri_sayac',
     // Otomatik konum degisikligi bilgisi: SESSIZ (LOW). Genel kanal MAX + sesli, bilgi mesaji icin fazla.
     KONUM: 'konum',
-    // Gece yatsı sorusu: SESSIZ (LOW, titreşimsiz).
+    // Sessiz hatırlatmalar (gece sorusu, sahur ve kıble sonrası): LOW, titreşimsiz.
     SESSIZ_SORU: 'sessiz_soru',
     // Teheccüd uyandırması: alarm ses kullanımı (sessiz modu deler). Servis kanalı
     // YOKSA oluşturur; mevcut kanala ses yazmaya kalkışmaz (AGENTS.md).

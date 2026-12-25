@@ -10,6 +10,8 @@ import { PaylasimModal } from '../Sharing/PaylasimModal';
 import { PaylasilabilirSeri } from '../Sharing/PaylasilabilirSeri';
 import { bicim, sayili } from '../../../core/dil/aktifDil';
 import { useMetin } from '../../hooks/useMetin';
+import { KORUMA_AZAMI } from '../../../core/seri/koruma';
+import type { ToparlanmaDurumu } from '../../../core/types/SeriTipleri';
 import { useDonanimGeriTusu } from '../../hooks/useDonanimGeriTusu';
 
 interface SeriKartiModalProps {
@@ -17,16 +19,26 @@ interface SeriKartiModalProps {
     onKapat: () => void;
     mevcutSeri: number;
     enUzunSeri: number;
+    /** Elde duran koruma (0-2). */
+    koruma?: number;
+    /** Doluysa seri buz tutmuş: eski sayı buzun altında durur. */
+    toparlanma?: ToparlanmaDurumu | null;
 }
 
 export const SeriKartiModal: React.FC<SeriKartiModalProps> = ({
     gorunur,
     onKapat,
     mevcutSeri,
-    enUzunSeri
+    enUzunSeri,
+    koruma = 0,
+    toparlanma,
 }) => {
     const { koyuMu } = useTema();
-    const metinler = useMetin().seri;
+    const tumMetinler = useMetin();
+    const metinler = tumMetinler.seri;
+    const ys = tumMetinler.yasayanSeri;
+    const buz = !toparlanma ? null : toparlanma.tamamlananGun > 0 ? ys.cozuluyor : ys.buzlu;
+    const sayi = toparlanma ? toparlanma.oncekiSeri : mevcutSeri;
     const m = metinler.kart;
     const [paylasimModalGorunur, setPaylasimModalGorunur] = useState(false);
     // Paylaşım modalı açıkken geri tuşu önce onu kapatsın, değilse ana modalı
@@ -85,38 +97,44 @@ export const SeriKartiModal: React.FC<SeriKartiModalProps> = ({
                 <View className="w-full">
                     {/* Main Gradient Card */}
                     <LinearGradient
-                        colors={['#fb923c', '#ea580c']} // orange-400 to orange-600
+                        colors={buz ? ['#4b7f9f', '#2c5670'] : ['#fb923c', '#ea580c']} // buz mavisi / orange-400 to orange-600
                         start={{ x: 0, y: 0 }}
                         end={{ x: 1, y: 1 }}
                         className="rounded-3xl p-6 overflow-hidden shadow-lg relative"
-                        style={{ elevation: 10, shadowColor: '#fb923c', shadowOpacity: 0.5, shadowRadius: 20 }}
+                        style={{ elevation: 10, shadowColor: buz ? '#4b7f9f' : '#fb923c', shadowOpacity: 0.5, shadowRadius: 20 }}
                     >
                         {/* Background Decor */}
                         <View className="absolute -top-10 -right-10 w-32 h-32 bg-white/10 rounded-full" style={{ transform: [{ scale: 1.5 }] }} />
 
                         {/* Header */}
                         <View className="flex-row justify-between items-start mb-2">
-                            <View>
+                            <View className="flex-1 mr-3">
                                 <Text className="font-bold text-lg leading-tight uppercase tracking-wide text-white opacity-90">
-                                    {mevcutSeri > 0 ? m.baslik : metinler.sekme.gunlukSeri}
+                                    {buz ?? (mevcutSeri > 0 ? m.baslik : metinler.sekme.gunlukSeri)}
                                 </Text>
                                 <Text className="text-sm text-orange-100 mt-1">
                                     {sayili(m.enUzun, enUzunSeri)}
                                 </Text>
                             </View>
-                            <MaterialIcons name="local-fire-department" size={40} color={mevcutSeri > 0 ? '#fde047' : 'rgba(255,255,255,0.4)'} />
+                            {buz
+                                ? <MaterialIcons name="ac-unit" size={40} color="#e6eef4" />
+                                : <MaterialIcons name="local-fire-department" size={40} color={mevcutSeri > 0 ? '#fde047' : 'rgba(255,255,255,0.4)'} />}
                         </View>
 
                         {/* Main Count */}
                         <View className="items-center py-6">
                             <Text className="text-6xl font-bold text-white drop-shadow-sm">
-                                {mevcutSeri}
+                                {sayi}
                             </Text>
                             <Text className="text-xl font-medium tracking-widest uppercase text-white opacity-90 mt-1">
-                                {sayili(m.gunBuyuk, mevcutSeri)}
+                                {sayili(m.gunBuyuk, sayi)}
                             </Text>
                         </View>
 
+                        {buz ? (
+                            <Text className="text-sm text-center text-white">{ys.buzGovde}</Text>
+                        ) : (
+                        <>
                         {/* Milestones */}
                         <View className="flex-row justify-center items-center gap-2 mb-6">
                             <HedefCircle target={7} icon="eco" color="green-300" />
@@ -138,8 +156,24 @@ export const SeriKartiModal: React.FC<SeriKartiModalProps> = ({
                             </View>
                         </View>
 
+                        <View
+                            className="items-center mb-4"
+                            accessible
+                            accessibilityLabel={`${bicim(ys.kalanKoruma, { n: koruma })}. ${ys.kural}`}
+                        >
+                            <View className="flex-row items-center" style={{ gap: 6 }}>
+                                {Array.from({ length: KORUMA_AZAMI }, (_, i) => (
+                                    <FontAwesome5 key={i} name="shield-alt" size={16} color={i < koruma ? '#ffffff' : 'rgba(255,255,255,0.35)'} />
+                                ))}
+                                <Text className="text-sm font-medium text-white">{bicim(ys.kalanKoruma, { n: koruma })}</Text>
+                            </View>
+                            <Text className="text-xs text-center text-white mt-2">{ys.kural}</Text>
+                        </View>
+                        </>
+                        )}
+
                         {/* Paylas Butonu — seri 0 iken paylaşılacak başarı yok */}
-                        {mevcutSeri > 0 && (
+                        {mevcutSeri > 0 && !buz && (
                             <TouchableOpacity
                                 onPress={() => setPaylasimModalGorunur(true)}
                                 className="bg-white/20 py-3 rounded-xl flex-row items-center justify-center space-x-2 border border-white/30"

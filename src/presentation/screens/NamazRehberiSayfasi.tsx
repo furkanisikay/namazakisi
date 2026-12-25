@@ -18,6 +18,7 @@ import { sesliOkumaSesiYok } from '../../core/dil/sesliOkuma';
 import { sagdanSolaMi } from '../../core/dil/yon';
 import { useRakamCevir } from '../components/metin/useRakamCevir';
 import { DEPOLAMA_ANAHTARLARI } from '../../core/constants/UygulamaSabitleri';
+import type { NamazId } from '../../core/rehber/namazlar';
 import type { RehberMesaji, RehberTercihi } from '../../core/rehber/namazRehberi';
 import { Depolama } from '../../data/local/Depolama';
 import { DUA_SESLERI } from '../../data/local/rehberDuaSesleri';
@@ -47,7 +48,7 @@ const sus = () => {
 };
 
 type Ozellikler = {
-  route?: { params?: { anaEkrandan?: boolean } };
+  route?: { params?: { anaEkrandan?: boolean; namaz?: NamazId } };
   navigation?: {
     addListener: (olay: 'beforeRemove', cagri: (e: { data: { action: { type: string } } }) => void) => () => void;
     getParent: () => { navigate: (ad: string) => void } | undefined;
@@ -66,6 +67,7 @@ export const NamazRehberiSayfasi: React.FC<Ozellikler> = ({ route, navigation })
   const [kaynak, setKaynak] = useState<{ uri: string; ayar: object } | null>(null);
   const [oynuyor, setOynuyor] = useState(false);
   const [bilgiAcik, setBilgiAcik] = useState(false);
+  const istenen = route?.params?.namaz;
   const acilisSuresi = useRef<ReturnType<typeof setTimeout>>(undefined);
 
   const tema = {
@@ -130,7 +132,10 @@ export const NamazRehberiSayfasi: React.FC<Ozellikler> = ({ route, navigation })
     acilisSuresi.current = setTimeout(() => hata('süre doldu'), ACILIS_SINIRI_MS); // dil-haric: günlük kaydı
     const tercih = Depolama.oku<RehberTercihi>(DEPOLAMA_ANAHTARLARI.NAMAZ_REHBERI_TERCIHI);
     // sıradaki namaz bulunamazsa rehber yine açılır
-    const siradaki = tercih.then((t) => siradakiNamaziBul(t?.cins === 'kadin')).catch(() => null);
+    const siradaki = tercih
+      .then((t) => siradakiNamaziBul(t?.cins === 'kadin'))
+      .catch(() => null)
+      .then((s) => (istenen && s?.id !== istenen ? { id: istenen, gun: '', saat: undefined } : s));
     Promise.all([rehberVarliklariniAl(), tercih, siradaki])
       .then(([varlik, saklanan, s]) => {
         if (iptal) return;
@@ -141,7 +146,7 @@ export const NamazRehberiSayfasi: React.FC<Ozellikler> = ({ route, navigation })
           tema: temaRef.current,
           saklanan: saklanan ?? {},
           simdi: s && { id: s.id, saat: s.saat && rakamRef.current(s.saat) },
-          kabul: s ? kabulDuasi(s.gun, s.id) : tekKabulDuasi(),
+          kabul: s?.gun ? kabulDuasi(s.gun, s.id) : tekKabulDuasi(),
         };
         setKaynak({ uri: varlik.sayfa, ayar });
       })
@@ -150,7 +155,7 @@ export const NamazRehberiSayfasi: React.FC<Ozellikler> = ({ route, navigation })
       iptal = true;
       clearTimeout(acilisSuresi.current);
     };
-  }, [deneme]);
+  }, [deneme, istenen]);
 
   useEffect(() => {
     if (durum === 'acik') cagir(`gorunur(${canli})`);

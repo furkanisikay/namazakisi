@@ -90,6 +90,30 @@ export type YeniOzellikCevirisi = Pick<YeniOzellik, 'baslik' | 'aciklama' | 'det
 export const YENI_OZELLIKLER: YeniOzellik[] = [
     // Kılınıp işaretlenmeyen vakit: ertesi gün öğleye kadar süre, sabah kartı, sessiz gece sorusu.
     {
+        id: 'yasayan-seri',
+        platformlar: ['android', 'ios'],
+        surum: '0.82.0',
+        tarih: '2026-12-25',
+        baslik: 'Seriniz ana ekranınızda yaşıyor',
+        aciklama:
+            'Widget ve uygulama simgesi serinizle birlikte değişir. Eksik kalan gün olursa biriken koruma seriyi tutar.',
+        detayAciklama:
+            'Her 7 tam günde bir koruma birikir, en çok 2 tane durur. Koruma kalmadıysa seri silinmez, buz tutar; art arda iki tam günle çözülür ve kaldığı sayıdan devam eder.',
+        ikon: 'fire',
+        sozlukten: (s) => ({
+            baslik: s.yasayanSeri.korundu,
+            aciklama: s.yasayanSeri.kural,
+            detayAciklama: `${s.yasayanSeri.buzBaslik}. ${s.yasayanSeri.buzGovde}`,
+        }),
+        kartGoster: true,
+        detaylar: [
+            'Ana ekranınıza ve iPhone kilit ekranınıza seri widget’ı ekleyebilirsiniz',
+            'Başka şehre gittiğinizde sıradaki vaktin evinizdeki saatten ne kadar farklı olduğunu görürsünüz',
+            'Sahur bildiriminden teheccüdün nasıl kılındığını açabilir, kıldığınızı kaydedebilirsiniz',
+            'Kıbleye baktıktan sonra gelen ara hatırlatma 10 dakika bekler ve sessiz gelir',
+        ],
+    },
+    {
         id: 'dun-eksik-sorusu',
         platformlar: ['android', 'ios'],
         surum: '0.82.0',

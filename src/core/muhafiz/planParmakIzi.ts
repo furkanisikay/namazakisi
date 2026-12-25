@@ -52,6 +52,8 @@ export interface MuhafizPlanParmakIziGirdisi {
     ozelGunler: Record<string, boolean>;
     saatAyarlari?: unknown;
     geceSessizligi?: unknown;
+    /** Kıble sonrası 10 dk sürüyorsa kapanış anı (`kibleSonrasi.ts`). */
+    kibleKapanisiMs?: number | null;
     /** Teslimcinin bildirdiği bağlam (camide bitişi, alarm izni…). */
     teslimBaglami: string;
 }
@@ -80,6 +82,7 @@ export function muhafizPlanParmakIzi(g: MuhafizPlanParmakIziGirdisi): string {
         ozelGunler: g.ozelGunler,
         saat: g.saatAyarlari ?? null,
         gece: g.geceSessizligi ?? null,
+        ...(g.kibleKapanisiMs ? { kible: g.kibleKapanisiMs } : {}),
         teslim: g.teslimBaglami,
     });
 }
