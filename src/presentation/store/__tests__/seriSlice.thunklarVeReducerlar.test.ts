@@ -63,6 +63,10 @@ jest.mock('../../../data/local/LocalSeriServisi', () => ({
 // localVerileriSenkronizasyonIcinAl (reconcile yolu) — bu dosyada reconcile'i tetiklemiyoruz
 jest.mock('../../../data/local/LocalNamazServisi', () => ({
   localVerileriSenkronizasyonIcinAl: jest.fn(async () => []),
+  localGunlerinNamazlariniGetir: jest.fn(async (gunler: string[]) => ({
+    basarili: true,
+    veri: gunler.map((tarih) => ({ tarih, namazlar: [] })),
+  })),
 }));
 
 // Gun sonu hatirlatma servisi mock — thunk artik planlamayi ona DEVREDER
@@ -335,7 +339,6 @@ describe('seriKontrolet hata yolu (rejected)', () => {
     const sonuc = await store.dispatch(
       seriKontrolet({
         bugunNamazlar: tamNamazlar(bugun),
-        dunNamazlar: null,
       })
     );
 

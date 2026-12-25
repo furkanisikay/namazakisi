@@ -38,6 +38,10 @@ jest.mock('../../../data/local/LocalSeriServisi', () => ({
 
 jest.mock('../../../data/local/LocalNamazServisi', () => ({
   localVerileriSenkronizasyonIcinAl: (...a: any[]) => mockLocalVerileriSenkronizasyonIcinAl(...a),
+  localGunlerinNamazlariniGetir: jest.fn(async (gunler: string[]) => ({
+    basarili: true,
+    veri: gunler.map((tarih) => ({ tarih, namazlar: [] })),
+  })),
 }));
 
 jest.mock('../../../domain/services/BildirimServisi', () => ({
@@ -102,7 +106,7 @@ describe('seriSlice veri butunlugu: load -> seriKontrolet -> reconcile', () => {
 
     const bugun = namazGunuHesapla(new Date(), '05:00');
     await store.dispatch(seriVerileriniYukle());
-    await store.dispatch(seriKontrolet({ bugunNamazlar: tamNamazlar(bugun), dunNamazlar: null }));
+    await store.dispatch(seriKontrolet({ bugunNamazlar: tamNamazlar(bugun) }));
     await store.dispatch(puanlamayiYenidenHesapla({ sessiz: true }));
 
     const s = store.getState().seri;
@@ -121,7 +125,7 @@ describe('seriSlice veri butunlugu: load -> seriKontrolet -> reconcile', () => {
 
     const bugun = namazGunuHesapla(new Date(), '05:00');
     await store.dispatch(seriVerileriniYukle());
-    await store.dispatch(seriKontrolet({ bugunNamazlar: tamNamazlar(bugun), dunNamazlar: null }));
+    await store.dispatch(seriKontrolet({ bugunNamazlar: tamNamazlar(bugun) }));
     await store.dispatch(puanlamayiYenidenHesapla({ sessiz: true }));
 
     const s = store.getState().seri;
@@ -137,7 +141,7 @@ describe('seriSlice veri butunlugu: load -> seriKontrolet -> reconcile', () => {
     const bugun = namazGunuHesapla(new Date(), '05:00');
     await store.dispatch(seriVerileriniYukle());
     await store.dispatch(puanlamayiYenidenHesapla({ sessiz: true }));
-    await store.dispatch(seriKontrolet({ bugunNamazlar: tamNamazlar(bugun), dunNamazlar: null }));
+    await store.dispatch(seriKontrolet({ bugunNamazlar: tamNamazlar(bugun) }));
     await store.dispatch(puanlamayiYenidenHesapla({ sessiz: true }));
 
     const s = store.getState().seri;
