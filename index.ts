@@ -2,6 +2,7 @@ import './global.css';
 import { registerRootComponent } from 'expo';
 import { configureReanimatedLogger, ReanimatedLogLevel } from 'react-native-reanimated';
 import notifee, { EventType } from '@notifee/react-native';
+import { createElement } from 'react';
 import { Platform, AppRegistry } from 'react-native';
 import * as TaskManager from 'expo-task-manager';
 import * as Notifications from 'expo-notifications';
@@ -12,7 +13,9 @@ configureReanimatedLogger({
     strict: false,
 });
 
-import App from './App';
+// Arka plan görevleri (`defineTask`) her JS bağlamında SENKRON tanımlanmalı; App artık onları getirmez.
+import './src/domain/services/ArkaplanGorevServisi';
+import './src/domain/services/KonumTakipServisi';
 import { sesPlatformunuAyarla } from './src/core/muhafiz/sesKimligi';
 
 // Ses adı üreticisi (çekirdek, `react-native` okumaz) bu bağlamın platformunu bilsin: başka
@@ -195,4 +198,11 @@ import('./src/domain/services/BildirimServisi').then(({ BildirimServisi }) => {
 // registerRootComponent calls AppRegistry.registerComponent('main', () => App);
 // It also ensures that whether you load the app in Expo Go or in a native build,
 // the environment is set up appropriately
-registerRootComponent(App);
+//
+// App yalnız ekran ÇİZİLİRKEN yüklenir: Android arka plan uyanışında (15 dk görevi, bildirimdeki
+// "Kıldım", bölge çıkışı) ekran yoktur; üstte `import App` bütün ekranları ve store'u her uyanışta
+// belleğe alırdı. Nöbetçi: `src/__tests__/arkaplanYuku.test.ts`.
+registerRootComponent(function KokBilesen() {
+    const App = (require('./App') as typeof import('./App')).default;
+    return createElement(App);
+});

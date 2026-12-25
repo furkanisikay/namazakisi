@@ -1,6 +1,6 @@
 /**
  * Lottie animasyon bileşeni
- * Basari, kutlama ve yukleme animasyonlari
+ * Basari ve kutlama animasyonlari
  */
 
 import React, { useEffect, useRef } from 'react';
@@ -8,13 +8,12 @@ import { View, StyleSheet, ViewStyle } from 'react-native';
 import LottieView from 'lottie-react-native';
 
 // Animasyon tipleri
-export type AnimasyonTipi = 'basari' | 'kutlama' | 'yukleniyor';
+export type AnimasyonTipi = 'basari' | 'kutlama';
 
 // Animasyon dosyalari
 const ANIMASYON_DOSYALARI = {
   basari: require('../../../assets/animations/basari.json'),
   kutlama: require('../../../assets/animations/kutlama.json'),
-  yukleniyor: require('../../../assets/animations/yukleniyor.json'),
 };
 
 interface LottieAnimasyonProps {
@@ -63,27 +62,6 @@ export const LottieAnimasyon: React.FC<LottieAnimasyonProps> = ({
 };
 
 /**
- * Basari animasyonu - Tik isareti ile kutlama
- */
-export const BasariAnimasyonu: React.FC<{
-  boyut?: number;
-  gorunsun?: boolean;
-  animasyonBittiCallback?: () => void;
-}> = ({ boyut = 120, gorunsun = true, animasyonBittiCallback }) => {
-  if (!gorunsun) return null;
-
-  return (
-    <LottieAnimasyon
-      tip="basari"
-      boyut={boyut}
-      otomatikOynat={true}
-      dongu={false}
-      animasyonBittiCallback={animasyonBittiCallback}
-    />
-  );
-};
-
-/**
  * Kutlama animasyonu - Confetti efekti
  */
 export const KutlamaAnimasyonu: React.FC<{
@@ -103,22 +81,6 @@ export const KutlamaAnimasyonu: React.FC<{
         animasyonBittiCallback={animasyonBittiCallback}
       />
     </View>
-  );
-};
-
-/**
- * Yukleniyor animasyonu - Spinner
- */
-export const YukleniyorAnimasyonu: React.FC<{
-  boyut?: number;
-}> = ({ boyut = 60 }) => {
-  return (
-    <LottieAnimasyon
-      tip="yukleniyor"
-      boyut={boyut}
-      otomatikOynat={true}
-      dongu={true}
-    />
   );
 };
 

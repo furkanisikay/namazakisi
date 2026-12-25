@@ -5,6 +5,11 @@ Bu dosyada projenin tüm önemli değişiklikleri belgelenmiştir.
 Format [Keep a Changelog](https://keepachangelog.com/tr/1.0.0/) standardına dayanmaktadır.
 [Semantik Sürümleme](https://semver.org/lang/tr/) kullanılmaktadır.
 
+## [0.83.2] - 2026-12-25
+
+### Değiştirildi
+- [arkaplan] arka plan uyanışı hafifledi, konum ve kılındı kaydı kaybı düzeltildi (#452)
+
 ## [0.83.1] - 2026-12-25
 
 ### Düzeltildi

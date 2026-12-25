@@ -1,5 +1,6 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { DEPOLAMA_ANAHTARLARI } from '../../core/constants/UygulamaSabitleri';
+import { Depolama } from './Depolama';
 import { Logger } from '../../core/utils/Logger';
 import { gunEkle } from '../../core/utils/TarihYardimcisi';
 import {
@@ -137,13 +138,14 @@ export const LocalNafileServisi = {
      */
     kilindiIsaretle: async (gunIso: string, tur: NafileTuru, bugunIso: string): Promise<void> => {
         try {
-            const mevcut = await LocalNafileServisi.getKilinanlar();
             const enEski = gunEkle(bugunIso, -KILINAN_TUTMA_GUNU);
-            const kayit = budanmis(mevcut, enEski);
-            const turler = new Set(kayit[gunIso] ?? []);
-            turler.add(tur);
-            kayit[gunIso] = TURLER.filter((t) => turler.has(t));
-            await AsyncStorage.setItem(DEPOLAMA_ANAHTARLARI.NAFILE_KILINAN, JSON.stringify(kayit));
+            await Depolama.guncelle<unknown>(DEPOLAMA_ANAHTARLARI.NAFILE_KILINAN, (mevcut) => {
+                const kayit = budanmis(kilinanNormalize(mevcut), enEski);
+                const turler = new Set(kayit[gunIso] ?? []);
+                turler.add(tur);
+                kayit[gunIso] = TURLER.filter((t) => turler.has(t));
+                return kayit;
+            });
         } catch (e) {
             Logger.error('LocalNafileServisi', 'Kildim kaydi yazilamadi:', e);
         }

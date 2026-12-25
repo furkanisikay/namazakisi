@@ -51,7 +51,7 @@ export const AnimasyonluButon: React.FC<AnimasyonluButonProps> = ({
   const renkler = useRenkler();
   const { butonTiklandiFeedback } = useFeedback();
   
-  // Animasyon degerleri - useNativeDriver: false ile tutarli
+  // Yalniz olcek degisir: native surucude oynar
   const scaleAnim = useRef(new Animated.Value(1)).current;
 
   // Press in
@@ -59,7 +59,7 @@ export const AnimasyonluButon: React.FC<AnimasyonluButonProps> = ({
     Animated.spring(scaleAnim, {
       toValue: 0.95,
       friction: 5,
-      useNativeDriver: false,
+      useNativeDriver: true,
     }).start();
   };
 
@@ -69,7 +69,7 @@ export const AnimasyonluButon: React.FC<AnimasyonluButonProps> = ({
       toValue: 1,
       friction: 3,
       tension: 100,
-      useNativeDriver: false,
+      useNativeDriver: true,
     }).start();
   };
 
