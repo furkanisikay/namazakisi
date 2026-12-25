@@ -10,8 +10,8 @@ export const konum = {
   bildirim: {
     kanalAdi: 'Konum Değişikliği',
     kanalAciklamasi: 'Konumunuz otomatik güncellenince bilgi verir',
-    baslik: 'Konumunuz güncellendi: {yer}',
-    govde: 'Namaz vakitleri yeni konumunuza göre ayarlandı.',
+    baslik: '{yer} vakitlerine geçildi',
+    govde: 'Namaz saatleri buraya göre ayarlandı.',
   },
   yenile: {
     basarili: 'Konumunuz güncellendi',

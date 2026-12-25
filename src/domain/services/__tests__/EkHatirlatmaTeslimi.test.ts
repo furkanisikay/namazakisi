@@ -144,7 +144,7 @@ describe('Android — ek hatırlatma teslimi', () => {
         await t.uyariPlanla(teslim());
         const { content } = son();
         expect('categoryIdentifier' in content).toBe(false);
-        expect(content.data).toEqual({ tip: 'cuma_hatirlatma' });
+        expect(content.data).toEqual({ kart: expect.any(Object), tip: 'cuma_hatirlatma' });
         expect(content.sound).toBe(true);
     });
 
@@ -208,7 +208,7 @@ describe('Android — ek hatırlatma teslimi', () => {
         expect(yuk.cikisMs).toBe(te.cikis!.getTime());
         expect(yuk).not.toHaveProperty('erteleSinirMs');
         expect(yuk.vakitAdi).toBe('Cuma');
-        expect(yuk.veri).toEqual({ tip: 'cuma_hatirlatma' });
+        expect(yuk.veri).toEqual({ kart: expect.any(Object), tip: 'cuma_hatirlatma' });
         // Alarm o tetiğin bildiriminin YERİNE geçer.
         expect(Notifications.scheduleNotificationAsync).not.toHaveBeenCalled();
         // Cuma kılınmışlığa bağlı DEĞİL (vakit girmeden çalar) → bayrak yükte YOK.

@@ -7,7 +7,7 @@ import { cogul } from '../../tipler';
  */
 export const bildirim = {
   /** Bildirim eylem düğmeleri (kategori). */
-  eylem: { kildim: '✅ Kıldım', kazayaEkle: 'Kazaya ekle', inceleyin: 'İnceleyin' },
+  eylem: { kildim: 'Kıldım', kazayaEkle: 'Kazaya ekle', inceleyin: 'İnceleyin' },
   /** Android bildirim kanalları (sistem bildirim ayarlarında görünür). */
   kanal: {
     genel: 'Genel Bildirimler',
@@ -33,9 +33,9 @@ export const bildirim = {
   },
   camiye: {
     hazirlanBaslik: '{ad} · ezana {dk} dk · camiye hazırlan',
-    hazirlanGovde: '{ad} namazına camide yetişmek için hazırlan, {sonra} dk sonra yola çık — ezana {dk} dk.',
+    hazirlanGovde: '{ad} namazına camide yetişmek için hazırlan, {sonra} dk sonra yola çık. Ezana {dk} dk var.',
     yolaCikBaslik: '{ad} · ezana {dk} dk · camiye yola çık',
-    yolaCikGovde: '{ad} namazına camide yetişmek için yola çık — ezana {dk} dk.',
+    yolaCikGovde: '{ad} namazına camide yetişmek için yola çık. Ezana {dk} dk var.',
   },
   takvim: {
     etkinlikTek: '“{ad}”',
@@ -43,31 +43,31 @@ export const bildirim = {
     etkinlikBir: 'Takvimindeki bir etkinlik',
     sonAnIkindi: 'ikindi için son uygun an {saat} (sonrası kerahat)',
     sonAnVakit: '{kucuk} vaktinin çıkışı {saat}',
-    onceBaslik: '{ad} · etkinlik {saat} · önce kıl',
-    onceGovde: '{etkinlik} {aralik} arası sürüyor; {sonAn}. Etkinlik başlamadan {kucuk} namazını kıl.',
-    kaplarBaslik: '{ad} · etkinlik vakti kaplıyor',
+    onceBaslik: '{ad} · etkinlik {saat} · namazını önce kıl',
+    onceGovde: '{etkinlik} {aralik} arasında, {sonAn}. Önce {kucuk} namazını kıl, içeri rahat gir.',
+    kaplarBaslik: '{ad} · namaza bir ara ayır',
     kaplarGovde:
-      '{etkinlik} {aralik} arası sürüyor ve {kucuk} vaktini ({giris}–{son}) kaplıyor. Kısa bir ara verip {kucuk} namazını kılmayı şimdiden planla.',
+      '{etkinlik} {aralik} arasında, {kucuk} vakti {giris}–{son}. Araya {kucuk} namazı için on dakika koy.',
   },
   yatis: {
-    yatsiBaslik: '{ad} · yatmadan önce kıl 🌙',
-    yatsiGovde: '{ad} vakti hâlâ sürüyor; uykuya dalmadan namaza dur.',
+    yatsiBaslik: '{ad} · kıl, öyle uyu',
+    yatsiGovde: '{ad} vakti hâlâ sürüyor. Uykun daha tatlı olur.',
     ozet: 'Bugün {kilinan}/5 · {liste} işaretlenmemiş',
-    tekOto: 'Kıldıysanız işaretleyin. {oto}',
-    tekKaza: 'Kıldıysanız işaretleyin; kılamadıysanız kaza defterinize ekleyin.',
-    tekSuruyor: 'Kıldıysanız işaretleyin. Vakit hâlâ sürüyor.',
-    cokluOto: 'Kıldıklarınızı işaretlemek için uygulamayı açıp inceleyin. {oto}',
-    coklu: 'Kıldıklarınızı işaretlemek için uygulamayı açıp inceleyin.',
-    otoSor: "İşaretlemezseniz bu gün Kaza Defteri'nde size sorulacak.",
-    otoEkle: 'İşaretlemezseniz namaz günü bitince kazaya eklenecek.',
+    tekOto: 'Kıldıysan işaretle. {oto}',
+    tekKaza: 'Kıldıysan işaretle, kılamadıysan kaza defterine ekle.',
+    tekSuruyor: 'Kıldıysan işaretle. Vakit hâlâ sürüyor.',
+    cokluOto: 'Kıldıklarını uygulamada işaretle. {oto}',
+    coklu: 'Kıldıklarını uygulamada işaretle.',
+    otoSor: "İşaretlemezsen bu günü Kaza Defteri'nde sana soracağız.",
+    otoEkle: 'İşaretlemezsen namaz günü bitince kazaya eklenecek.',
   },
   gunSonu: {
-    baslik: 'Günü tamamlamadınız · seri',
+    baslik: 'Günü yarım bırakma · seri',
     tekBaslik: '{gun}: {vakit} işaretli değil',
-    govde: 'Kıldıysanız işaretleyin. Öğle girince bu günün süresi dolar.',
+    govde: 'Kıldıysan işaretle. Öğle girince bu günün süresi dolar.',
   },
   /** Son yatsı hatırlatmasından sonraki sessiz soru (`core/seri/geceSorusuPlani`). */
   geceSorusu: {
-    baslik: 'Yatsıyı kıldınız mı?',
+    baslik: 'Yatsıyı kıldın mı?',
   },
 } as const;

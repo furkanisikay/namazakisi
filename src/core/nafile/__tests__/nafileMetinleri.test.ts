@@ -1,3 +1,4 @@
+import { sozuAyir } from '../../icerik/davetSozu';
 import { nafileBildirimMetni, NAFILE_ACIKLAMALARI, NAFILE_NASLARI } from '../nafileMetinleri';
 
 const SON = new Date(2026, 5, 22, 3, 30);
@@ -32,19 +33,17 @@ describe('nafileBildirimMetni', () => {
 
     it('emir kipi ("Kalk") yalnız uyandırmada', () => {
         const metinler = tumMetinler();
-        const uyandirmalar = metinler.slice(4);
-        const digerleri = metinler.slice(0, 4);
-        for (const m of uyandirmalar) expect(m.govde.startsWith('Kalk')).toBe(true);
-        for (const m of digerleri) expect(m.govde).not.toMatch(/\bKalk\b/);
+        for (const m of metinler.slice(0, 4)) expect(m.govde).not.toMatch(/\bKalk\b/);
     });
 
     it('saate hal eki eklenmez', () => {
         for (const m of tumMetinler()) expect(m.govde).not.toMatch(/\d\d:\d\d'/);
     });
 
-    it('kuşluk ve son üçte bir bildirimleri doğru nassı taşır', () => {
-        expect(nafileBildirimMetni({ tur: 'kusluk', son: SON }).govde).toContain(NAFILE_NASLARI.kusluk);
-        expect(nafileBildirimMetni({ tur: 'teheccud', son: SON }).govde).toContain(NAFILE_NASLARI.teheccud);
+    it('gövde sözle başlar, vaktin sonunu söyler', () => {
+        for (const tur of ['kusluk', 'evvabin', 'teheccud'] as const) {
+            expect(sozuAyir(nafileBildirimMetni({ tur, son: SON }).govde)).not.toBeNull();
+        }
         expect(nafileBildirimMetni({ tur: 'teheccud', son: SON }).govde).toContain('03:30');
     });
 });

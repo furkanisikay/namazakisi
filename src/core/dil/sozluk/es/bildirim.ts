@@ -3,7 +3,7 @@ import type { Sozluk } from '../tr';
 
 /** İbadete çağrılar "usted" + kısa emir ("Rece", "Salga hacia la mezquita"); işaretleme/muhasebe kibar açıklama. Başlık önden okunur. */
 export const bildirim: Sozluk['bildirim'] = {
-  eylem: { kildim: '✅ Ya recé', kazayaEkle: 'Añadir a qada', inceleyin: 'Revisar' },
+  eylem: { kildim: 'Ya recé', kazayaEkle: 'Añadir a qada', inceleyin: 'Revisar' },
   kanal: {
     genel: 'Notificaciones generales',
     muhafiz: 'Guardián del rezo',

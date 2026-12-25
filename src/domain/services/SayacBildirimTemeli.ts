@@ -4,15 +4,18 @@
  * Kanal yonetimi, prefix-bazli temizleme ve trigger/native-countdown planlama
  * mantigini paylasir. Alt siniflar yalnizca:
  *   - `konfig` (kanal/prefix/metin/tema) ve
- *   - `vakitGirdiBildirimIcerigi` (vakit girince gosterilen bildirim — Iftar ve
+ *   - `vakitGirdiIcerigi` (vakit girince gosterilen bildirim — Iftar ve
  *     Sahur'da metin/davranis farkli)
  * saglar; zamanlama mantigini (`yapilandirVePlanla`) kendileri yazar ama bu
  * taban yardimcilarini kullanir.
  */
 
+import * as Notifications from 'expo-notifications';
+import { Platform } from 'react-native';
 import notifee, { AndroidImportance } from '@notifee/react-native';
 import { zamanTetigiOlustur } from './notifeeTetik';
 import { startCountdown, stopCountdown } from '../../../modules/expo-countdown-notification/src';
+import type { BildirimKarti } from '../../core/bildirim/bildirimKarti';
 import { Logger } from '../../core/utils/Logger';
 import { canliGuncellemeyeUygunMu, type CanliGuncellemeYuku } from '../../core/sayac/canliGuncelleme';
 import { canliKarti, type CanliKart } from '../../core/sayac/canliKart';
@@ -47,17 +50,22 @@ export interface SayacKonfig {
   hedefteKaybol?: boolean;
 }
 
+export interface VakitGirdiIcerigi {
+  baslik: string;
+  govde: string;
+  kart: BildirimKarti;
+  /** Kaydırınca ve dokununca kapanmaz (süresi dolunca kalkar). */
+  kalici?: boolean;
+}
+
 export abstract class SayacBildirimTemeli {
   private kanalOlusturuldu = false;
 
   /** Alt sinifa ozel sabit konfigurasyon. */
   protected abstract get konfig(): SayacKonfig;
 
-  /**
-   * Vakit girince gosterilen bildirim icerigi. Iftar ve Sahur arasinda metin ve
-   * ongoing/autoCancel/timeoutAfter davranisi farkli oldugu icin alt sinifta.
-   */
-  protected abstract vakitGirdiBildirimIcerigi(bildirimId: string, vakitMs: number): any;
+  /** Vakit girince gosterilen bildirim; `null` = bu sayacta yok (seri). */
+  protected abstract vakitGirdiIcerigi(vakitMs: number): VakitGirdiIcerigi | null;
 
   /** notifee kanalini olustur (eskisini silip DEFAULT importance ile). */
   protected async kanalOlustur(): Promise<void> {
@@ -161,19 +169,44 @@ export abstract class SayacBildirimTemeli {
     }
   }
 
-  /** "Vakit girdi" bildirimini ilerideki bir zamanda (trigger) planla. */
+  /**
+   * "Vakit girdi" bildirimini vaktinde (geçmişse hemen) gösterir. expo-notifications ile:
+   * notifee resimli kart çizemez, expo'nun her bildirimi `KopruEtiketliBildirimServisi`nden
+   * geçip kartını orada giyer. Kalkış süresi kartın `omurDk`'sıdır.
+   */
   protected async vakitGirdiBildirimiPlanla(bildirimId: string, vakitMs: number): Promise<void> {
+    const icerik = this.vakitGirdiIcerigi(vakitMs);
+    if (!icerik) return;
     try {
-      const trigger = await zamanTetigiOlustur(vakitMs);
-      await notifee.createTriggerNotification(this.vakitGirdiBildirimIcerigi(bildirimId, vakitMs), trigger);
-    } catch (_) { /* planlanamadiysa sessizce devam */ }
+      await Notifications.scheduleNotificationAsync({
+        identifier: bildirimId,
+        content: {
+          title: icerik.baslik,
+          body: icerik.govde,
+          ...(icerik.kalici ? { sticky: true, autoDismiss: false } : {}),
+          data: { tip: 'sayac_vakit_girdi', kart: icerik.kart },
+        },
+        trigger:
+          vakitMs > new Date().getTime()
+            ? { type: Notifications.SchedulableTriggerInputTypes.DATE, date: new Date(vakitMs), channelId: this.konfig.kanalId }
+            : { channelId: this.konfig.kanalId },
+      });
+    } catch (error) {
+      Logger.error(`${this.konfig.themeType}Sayac`, 'Vakit girdi bildirimi planlanamadi', error);
+    }
   }
 
-  /** "Vakit girdi" bildirimini hemen goster. */
-  protected async vakitGirdiBildirimiHemenGoster(bildirimId: string, vakitMs: number): Promise<void> {
-    try {
-      await notifee.displayNotification(this.vakitGirdiBildirimIcerigi(bildirimId, vakitMs));
-    } catch (_) { /* gosterilemezse sessizce devam */ }
+  /** expo tarafındaki "vakit girdi" bildirimleri (planlı + gösterilen). */
+  private async vakitGirdileriTemizle(): Promise<void> {
+    const bizim = (id: string) => id.startsWith(this.konfig.idOneki);
+    const [planli, gosterilen] = await Promise.all([
+      Notifications.getAllScheduledNotificationsAsync().catch(() => []),
+      Notifications.getPresentedNotificationsAsync().catch(() => []),
+    ]);
+    await Promise.all([
+      ...planli.map((b) => b.identifier).filter(bizim).map((id) => Notifications.cancelScheduledNotificationAsync(id)),
+      ...gosterilen.map((b) => b.request.identifier).filter(bizim).map((id) => Notifications.dismissNotificationAsync(id)),
+    ]);
   }
 
   /** Belirli bir zamanda bildirimi temizle (bos icerikli, otomatik kapanan trigger). */
@@ -199,6 +232,9 @@ export abstract class SayacBildirimTemeli {
 
   /** Bu servise ait tum bildirimleri (prefix bazli) temizle + native countdown'lari durdur. */
   public async tumBildirimleriniTemizle(): Promise<void> {
+    if (Platform.OS === 'android') {
+      await this.vakitGirdileriTemizle().catch((e) => Logger.warn(`${this.konfig.themeType}Sayac`, 'Vakit girdi bildirimleri temizlenemedi', e));
+    }
     try {
       // Optimizasyon: Bildirim okuma islemlerini paralel yap
       const [gosterilenler, triggerIds] = await Promise.all([

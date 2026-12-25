@@ -605,7 +605,7 @@ const AppIcerik: React.FC = () => {
 
           // Sayac asama gecisi: onceki asama bildirimlerini iptal et
           if (type === EventType.DELIVERED) {
-            await VakitSayacBildirimServisi.getInstance().asamaGecisiniIsle(bildirimId);
+            await VakitSayacBildirimServisi.getInstance().asamaGecisiniIsle(bildirimId, detail.notification?.data);
           }
 
           // "Kildim": namaz isaretle + tam temizlik (arka plan/on plan ORTAK yol -> drift yok)

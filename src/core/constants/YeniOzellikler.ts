@@ -105,9 +105,41 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
         sozlukten: (s) => ({ baslik: s.bildirim.geceSorusu.baslik, aciklama: s.bildirim.gunSonu.govde, detayAciklama: s.hatirlatma.gunSonu.geceSorusuOzet }),
         kartGoster: false,
         detaylar: [
-            'Son yatsı hatırlatmasından sonra "Yatsıyı kıldınız mı?" diye bir kez, sessizce sorarız. Hatırlatmalar sayfasından kapatabilirsiniz',
+            'Son yatsı hatırlatmasından sonra "Yatsıyı kıldın mı?" diye bir kez, sessizce sorarız. Hatırlatmalar sayfasından kapatabilirsiniz',
             'Öğle girdikten sonra işaretlediğiniz vakit kaydınıza ve kaza defterinize işlenir, seriye sayılmaz',
         ],
+    },
+    // Resimli bildirim kartı: bütün bildirimlerin ortak görünüşü.
+    {
+        id: 'resimli-bildirim',
+        platformlar: ['android'],
+        surum: '0.84.0',
+        tarih: '2026-12-25',
+        baslik: 'Bildirimleriniz vaktin gökyüzüyle geliyor',
+        aciklama:
+            'Her bildirimde vaktin adı ve kalan süre büyük yazılır, yanında o vaktin gökyüzü durur. Ne olduğunu okumadan anlarsınız.',
+        detayAciklama:
+            'Hatırlatmalar, vakit girişi, cuma, sahur, iftar, cami ve geri sayım bildirimleri aynı düzeni kullanır.',
+        ikon: 'image',
+        kartGoster: false,
+        detaylar: [
+            'Kapalıyken yalnız iki kısa satır görünür; ayet ve hadis bildirimi açınca okunur',
+            'Vakit çıkarken güneş alçalır, alttaki çubuk vaktin ne kadarının kaldığını gösterir',
+            'Beş vakit, cuma, sahur ve iftar için bin kısa söz var; bildiriminiz her gün başka bir sözle gelir',
+        ],
+        ceviri: {
+            en: {
+                baslik: 'Notifications with the sky of each prayer',
+                aciklama:
+                    'Each notification shows the prayer and the time left in large text, next to the sky of that time of day, so you understand it at a glance.',
+                detayAciklama:
+                    'Reminders and notifications for prayer times, Friday, suhoor, iftar, mosques and countdowns all share the same layout.',
+                detaylar: [
+                    'When collapsed you see only two short lines; expand it to read the verse or hadith',
+                    'As the time runs out the sun sinks, and the bar at the bottom shows how much time is left',
+                ],
+            },
+        },
     },
     {
         id: 'bayram-teravih-tesrik',

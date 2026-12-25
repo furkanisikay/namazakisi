@@ -311,7 +311,7 @@ describe('HatirlatmalarSayfasi', () => {
 
     it('gece yatsı sorusu yalnız namaz hatırlatmaları açıkken çıkar ve kendi ayarını yazar', () => {
         const e = render(<HatirlatmalarSayfasi />);
-        fireEvent(e.getByLabelText('Yatsıyı kıldınız mı?'), 'valueChange', false);
+        fireEvent(e.getByLabelText('Yatsıyı kıldın mı?'), 'valueChange', false);
         expect(mockDispatch).toHaveBeenCalledWith({ type: 'seri/ayar', payload: { ayarlar: { geceSorusuAktif: false } } });
         e.unmount();
         durumKur({ muhafiz: { aktif: false, yogunluk: 'normal' } });

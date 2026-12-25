@@ -14,13 +14,13 @@
  */
 
 import { hatirlatmaKurulabilirMi } from '../../data/local/LocalCihazRoluServisi';
-import { AndroidStyle } from '@notifee/react-native';
 import { Platform } from 'react-native';
 import { bugunuAl } from '../../core/utils/TarihYardimcisi';
 import { Coordinates } from 'adhan';
 import { aktifPrayerTimes } from '../../core/vakit/aktifHesap';
 import { BILDIRIM_SABITLERI } from '../../core/constants/UygulamaSabitleri';
-import { SayacBildirimTemeli, SayacKonfig } from './SayacBildirimTemeli';
+import { iftarGirdiKarti } from '../../core/bildirim/bildirimKarti';
+import { SayacBildirimTemeli, SayacKonfig, type VakitGirdiIcerigi } from './SayacBildirimTemeli';
 import { ozelGunSuzgeciniOku } from '../../data/local/LocalOzelGunOkuyucu';
 import { metin } from '../../core/dil/aktifDil';
 import { iftarCanliYukuOlustur } from '../../core/sayac/canliGuncelleme';
@@ -129,30 +129,17 @@ export class IftarSayacBildirimServisi extends SayacBildirimTemeli {
       await this.temizlemePlanla(temizlemeId, aksamArti10.getTime());
     } else if (simdi < aksamArti10) {
       // Aksam ile aksam+10dk arasi: "vakit girdi" hemen goster
-      await this.vakitGirdiBildirimiHemenGoster(vakitGirdiId, aksamVakti.getTime());
+      await this.vakitGirdiBildirimiPlanla(vakitGirdiId, aksamVakti.getTime());
     }
     // Aksam + 10 dk'dan sonra: hicbir sey gosterme
   }
 
-  /**
-   * "Vakit girdi" bildirim icerigi - 10 dk sonra otomatik kapanir (autoCancel)
-   */
-  protected vakitGirdiBildirimIcerigi(bildirimId: string, _aksamVaktiMs: number): any {
+  /** Vakit girince gelen bildirim; 10 dk sonra kendiliğinden kalkar (kartın `omurDk`'sı). */
+  protected vakitGirdiIcerigi(vakitMs: number): VakitGirdiIcerigi {
     return {
-      id: bildirimId,
-      title: metin().sayac.iftar.girdiBaslik,
-      body: metin().sayac.iftar.girdiGovde,
-      android: {
-        channelId: this.konfig.kanalId,
-        ongoing: false,
-        autoCancel: true,
-        timeoutAfter: 10 * 60 * 1000, // 10 dakika sonra otomatik kapanır
-        pressAction: { id: 'default' },
-        style: {
-          type: AndroidStyle.BIGTEXT,
-          text: metin().sayac.iftar.girdiUzun,
-        },
-      },
+      baslik: metin().sayac.iftar.girdiBaslik,
+      govde: metin().sayac.iftar.girdiUzun,
+      kart: iftarGirdiKarti(vakitMs),
     };
   }
 }

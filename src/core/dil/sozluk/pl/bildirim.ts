@@ -3,7 +3,7 @@ import type { Sozluk } from '../tr';
 
 /** Bildirim düğmesi kısa ve kişisiz: "✅ Odprawiono" (cinsiyetli "Modliłem/Modliłam się" yazılmaz). */
 export const bildirim: Sozluk['bildirim'] = {
-  eylem: { kildim: '✅ Odprawiono', kazayaEkle: 'Do zaległych', inceleyin: 'Przejrzyj' },
+  eylem: { kildim: 'Odprawiono', kazayaEkle: 'Do zaległych', inceleyin: 'Przejrzyj' },
   kanal: {
     genel: 'Powiadomienia ogólne',
     muhafiz: 'Strażnik modlitwy',

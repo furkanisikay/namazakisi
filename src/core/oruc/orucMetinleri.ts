@@ -4,14 +4,16 @@
  * Türkçe dışında gösterilemez (hadis kuralı) ve her gece okunması değerini aşındırır.
  */
 import { bicim, metin } from '../dil/aktifDil';
+import { davetSozu, tekSatir } from '../icerik/davetSozu';
 import { dakikaKisa, dakikaUzun } from '../dil/sure';
 
-export const orucBildirimMetni = (kalanDk: number, ilk: boolean): { baslik: string; govde: string } => {
+export const orucBildirimMetni = (kalanDk: number, ilk: boolean, gun: Date = new Date()): { baslik: string; govde: string } => {
     const m = metin().oruc;
     const sure = dakikaUzun(kalanDk);
+    const soz = davetSozu('sahur', gun, ilk ? 0 : kalanDk);
     return {
         baslik: bicim(m.bildirimBaslik, { sure: dakikaKisa(kalanDk) }),
-        govde: bicim(ilk ? m.govdeIlk : m.govde, { sure }),
+        govde: soz ? tekSatir(soz) : bicim(ilk ? m.govdeIlk : m.govde, { sure }),
     };
 };
 

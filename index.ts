@@ -48,7 +48,7 @@ if (Platform.OS === 'android') {
         if (type === EventType.DELIVERED) {
             try {
                 const { VakitSayacBildirimServisi } = await import('./src/domain/services/VakitSayacBildirimServisi');
-                await VakitSayacBildirimServisi.getInstance().asamaGecisiniIsle(bildirimId);
+                await VakitSayacBildirimServisi.getInstance().asamaGecisiniIsle(bildirimId, detail.notification?.data);
             } catch (error) {
                 console.error('[index.ts/notifee] Aşama geçişi işleme hatası:', error);
             }

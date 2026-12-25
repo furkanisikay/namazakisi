@@ -23,7 +23,7 @@ import java.util.Locale
 object CamiDurumu {
     const val ACTION_UST_SURE = "expo.modules.camigeofence.UST_SURE"
     private const val ISTEK_KODU = 7321
-    private const val KAYNAK = "cami"
+    private const val KAYNAK = NamazModu.CAMI_KAYNAGI
 
     private fun ustSureIntent(ctx: Context) =
         PlanliAlarm.pendingIntent(ctx, CamiGeofenceAlicisi::class.java, ACTION_UST_SURE, ISTEK_KODU)

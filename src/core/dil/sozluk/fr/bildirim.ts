@@ -3,7 +3,7 @@ import type { Sozluk } from '../tr';
 
 /** İbadete çağrılar "vous" + kısa emir; işaretleme/muhasebe kibar açıklama. Başlık önden okunur. */
 export const bildirim: Sozluk['bildirim'] = {
-  eylem: { kildim: '✅ J’ai prié', kazayaEkle: 'À rattraper', inceleyin: 'Voir' },
+  eylem: { kildim: 'J’ai prié', kazayaEkle: 'À rattraper', inceleyin: 'Voir' },
   kanal: {
     genel: 'Notifications générales',
     muhafiz: 'Gardien de la prière',
