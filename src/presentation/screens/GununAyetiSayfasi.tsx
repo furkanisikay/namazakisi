@@ -20,6 +20,7 @@ import {
   type GununAyetiGorunumu,
 } from '../../core/icerik/gununAyeti';
 import { koordinatImsakKaynagi } from '../../core/icerik/gununAyetiYuku';
+import { SECDE_AYETLERI } from '../../core/rehber/namazlar';
 import { useAppSelector } from '../store/hooks';
 import { useAktifDil, useMetin } from '../hooks/useMetin';
 import { AyarSatiri } from './Ayarlar/AyarSatiri';
@@ -30,7 +31,7 @@ import { AyetGorseli, ayetGorseliniPaylas, useArapcaYaziTipi } from '../componen
 import { sagaYasliMetin } from '../components/common/yon';
 import { surumuKoru } from '../components/metin/surumuKoru';
 
-type Navigasyon = { navigate: (ekran: string) => void };
+type Navigasyon = { navigate: (ekran: string, params?: object) => void };
 
 /**
  * Sabit adres: dışarıdan gelmediği için `guvenilirBaglantiMi`'ye (güncelleme indirme listesi)
@@ -101,6 +102,9 @@ export const GununAyetiSayfasi: React.FC = () => {
     Linking.openURL(TANZIL_ADRESI).catch(() => undefined);
   };
 
+  // secde ayetini okuyana tilavet secdesi gerekir; nasıl yapıldığı bir dokunuş uzakta
+  const secdeAyeti = SECDE_AYETLERI.some(([sure, no]) => ayet.ref === `${sure}:${no}`);
+
   const kart = { backgroundColor: renkler.kartArkaplan, borderRadius: 24, padding: 20 } as const;
 
   return (
@@ -151,6 +155,18 @@ export const GununAyetiSayfasi: React.FC = () => {
         )}
         <Text style={{ fontSize: 12, lineHeight: 17, marginTop: 16, color: renkler.metinIkincil }}>{surumuKoru(ayet.tamKunye, ayet.mealSurumu)}</Text>
       </View>
+
+      {secdeAyeti ? (
+        <View style={{ borderRadius: 24, overflow: 'hidden', backgroundColor: renkler.kartArkaplan, marginTop: 12 }}>
+          <AyarSatiri
+            varyant="navigasyon"
+            ikon={<FontAwesome5 name="pray" size={20} color={renkler.birincil} />}
+            baslik={s.rehber.sayfa.namaz.tilavet}
+            ozet={s.rehber.sayfa.not.tilavet}
+            onPress={() => navigation.navigate('NamazRehberi', { namaz: 'tilavet' })}
+          />
+        </View>
+      ) : null}
 
       <View style={{ flexDirection: 'row', marginTop: 12 }}>
         <TouchableOpacity

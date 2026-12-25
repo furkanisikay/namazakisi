@@ -205,7 +205,7 @@ export const AnaSayfa: React.FC = () => {
       screen: 'HesapYontemiAyarlari',
     });
   }, [navigation]);
-  const rehberiNamazlaAc = useCallback((namaz?: 'bayram' | 'teravih') => {
+  const rehberiAc = useCallback((namaz?: 'tesbihat' | 'bayram' | 'teravih') => {
     // `initial: false`: Ayarlar yığını köksüz kalmaz; `anaEkrandan`: geri dönüş yine bu ekrana gelir.
     (navigation as unknown as { navigate?: (ad: string, p?: object) => void } | undefined)?.navigate?.('Ayarlar', {
       screen: 'NamazRehberi',
@@ -213,7 +213,6 @@ export const AnaSayfa: React.FC = () => {
       initial: false,
     });
   }, [navigation]);
-  const rehberiAc = useCallback(() => rehberiNamazlaAc(), [rehberiNamazlaAc]);
 
   const konumMetni = (() => {
     if (konumAyarlari.konumModu === 'oto') {
@@ -385,12 +384,12 @@ export const AnaSayfa: React.FC = () => {
     const kartlar = gununKartlari({ gun: aktifGun, takvimGunu, vakit: suankiVakit, kilindi: suankiFarzKilindi, konum: { lat: kartLat, lng: kartLng } });
     const ciz = (one: boolean) => {
       const k = kartlar.filter(x => x.one === one);
-      return k.length ? <GununKartlari kartlar={k} onNamaz={rehberiNamazlaAc} /> : null;
+      return k.length ? <GununKartlari kartlar={k} onNamaz={rehberiAc} /> : null;
     };
     return [ciz(true), ciz(false)];
     // hesapSurumu: takvim ve vakit yöntemi değişince yeniden hesaplanır.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [aktifGun, takvimGunu, suankiVakit, suankiFarzKilindi, kartLat, kartLng, araVerildi, rehberiNamazlaAc, hesapSurumu]);
+  }, [aktifGun, takvimGunu, suankiVakit, suankiFarzKilindi, kartLat, kartLng, araVerildi, rehberiAc, hesapSurumu]);
 
   // Pager'ın AÇILIŞ sayfası: aktif gün (gece yarısından sonra yatsı sürerken = dün).
   // Önceden `initialPage` sabit "bugün" idi ve doğru sayfaya mount effect'indeki

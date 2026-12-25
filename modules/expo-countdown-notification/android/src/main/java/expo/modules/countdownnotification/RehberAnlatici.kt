@@ -1,7 +1,11 @@
 package expo.modules.countdownnotification
 
+import android.content.BroadcastReceiver
 import android.content.Context
+import android.content.Intent
+import android.content.IntentFilter
 import android.media.AudioAttributes
+import android.media.AudioDeviceInfo
 import android.media.AudioFocusRequest
 import android.media.AudioManager
 import android.os.Build
@@ -10,6 +14,7 @@ import android.os.Looper
 import android.speech.tts.TextToSpeech
 import android.speech.tts.UtteranceProgressListener
 import android.util.Log
+import androidx.core.content.ContextCompat
 import java.util.Locale
 
 /**
@@ -25,6 +30,8 @@ import java.util.Locale
 internal object RehberAnlatici {
     const val BITTI = "bitti"
     const val SUSTU = "sustu"
+    /** Kulaklik cikti: soz hoparlorden surmez, rehber de durur. */
+    const val DURDU = "durdu"
     const val SES_YOK = "ses-yok"
     const val HATA = "hata"
 
@@ -40,6 +47,7 @@ internal object RehberAnlatici {
     private var soz: Soz? = null
     private var sayac = 0
     private var odakBirak: (() -> Unit)? = null
+    private var kulaklikBirak: (() -> Unit)? = null
 
     /** [metin]'i arayuz dilinde okur; [bitince] bir kez, sonucla cagrilir. Suren soz kesilir ([SUSTU]). */
     fun anlat(context: Context, metin: String, yavas: Boolean, bitince: (String) -> Unit) {
@@ -55,6 +63,33 @@ internal object RehberAnlatici {
         isleyici.post { kapat(SUSTU) }
     }
 
+    /** Ses su an kisisel bir cihaza mi gider: kablolu, USB ya da Bluetooth kulaklik, isitme cihazi. */
+    fun kulaklikVar(context: Context): Boolean {
+        val ses = context.getSystemService(Context.AUDIO_SERVICE) as? AudioManager ?: return false
+        return ses.getDevices(AudioManager.GET_DEVICES_OUTPUTS).any { it.type in KULAKLIKLAR }
+    }
+
+    // Sabitlerin degeri derlemede yerlesir; eski surum o turleri hic bildirmez.
+    @Suppress("InlinedApi")
+    private val KULAKLIKLAR = setOf(
+        AudioDeviceInfo.TYPE_WIRED_HEADSET,
+        AudioDeviceInfo.TYPE_WIRED_HEADPHONES,
+        AudioDeviceInfo.TYPE_USB_HEADSET,
+        AudioDeviceInfo.TYPE_BLUETOOTH_A2DP,
+        AudioDeviceInfo.TYPE_BLE_HEADSET,
+        AudioDeviceInfo.TYPE_HEARING_AID,
+    )
+
+    private fun kulakligiIzle(uygulama: Context) {
+        val alici = object : BroadcastReceiver() {
+            override fun onReceive(context: Context?, intent: Intent?) = kapat(DURDU)
+        }
+        ContextCompat.registerReceiver(
+            uygulama, alici, IntentFilter(AudioManager.ACTION_AUDIO_BECOMING_NOISY), ContextCompat.RECEIVER_NOT_EXPORTED
+        )
+        kulaklikBirak = { uygulama.unregisterReceiver(alici) }
+    }
+
     private fun kur(uygulama: Context) {
         var yeni: TextToSpeech? = null
         yeni = TextToSpeech(uygulama) { durum ->
@@ -68,6 +103,7 @@ internal object RehberAnlatici {
                         yeni?.setAudioAttributes(ozellikler)
                         yeni?.setOnUtteranceProgressListener(dinleyici)
                         odakAl(uygulama)
+                        kulakligiIzle(uygulama)
                         hazir = true
                         konus()
                     }
@@ -110,6 +146,8 @@ internal object RehberAnlatici {
         hazir = false
         odakBirak?.invoke()
         odakBirak = null
+        kulaklikBirak?.invoke()
+        kulaklikBirak = null
         bitir(soz?.no, sonuc)
     }
 

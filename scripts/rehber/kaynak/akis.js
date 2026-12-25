@@ -32,6 +32,7 @@ export function zamanla(a, p) {
     for (let tur = 0; tur < (o.kez || 1); tur++) o.satirlar.forEach((s, k) => { if (k < (o.bastan || 0)) return; const son = t + Math.max(o.kez > 9 ? .9 : 1.3, s.harf / 12); a.satirlar.push({ o: i, k, tur, bas: t, son, ses: s.ses }); t = son; });
   });
   if (!a.satirlar.length) t += a.durus === 'niyet' ? 4 : 1.2;
+  if (a.yap) t = Math.max(t, a.okuBas + 4.5); // imama uyarken okunan azdır, ne yapılacağını okuyacak kadar durur
   a.okuSon = t; // “illallâh” derken parmak iner: ilk satırın son beşte biri
   a.donBas = p.don ? (a.durus === 'sehadet' ? a.satirlar[0].son * .8 : t) : Infinity; a.son = Math.max(t, p.don ? a.donBas + (p.don[1] - p.don[0]) / 30 : 0) + .4;
 }
