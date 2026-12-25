@@ -8,7 +8,7 @@
  *   (bkz. `namazGunuHesapla`)
  * - Seri bozuldugunda toparlanma modu baslar
  * - Toparlanmada `toparlanmaGunSayisi` (varsayilan 2) gun tam kilinirsa onceki seri kurtarilir
- * - Toparlanmada bir gun bile kacirilirsa sifirlanir
+ * - Toparlanmada gun kacarsa eski seri silinmez, toparlanma bastan baslar
  * - Bir gun ERTESI GUN OGLE GIRINCE kapanir (`core/seri/gunKapanisi`): o ana kadar eksik dun seriyi
  *   kirmaz, seri eski sayisinda bekler (`bekleyenGun`). Kapandiktan sonra konan isaret (`gec`) sayilmaz
  * - Kapanan eksik gunde koruma varsa (`core/seri/koruma`) harcanir: seri kirilmaz, sayi degismez

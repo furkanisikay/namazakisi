@@ -9,7 +9,7 @@ import { gunEkle } from '../../core/utils/TarihYardimcisi';
 import { ozelGunKumesi } from '../../core/seri/ozelGunKumesi';
 import type { GunlukNamazlar } from '../../core/types';
 import type { OzelGunAyarlari, SeriAyarlari, SeriDurumu } from '../../core/types/SeriTipleri';
-import { gunTamMi, oncekiGunuAl, ozelGunAktifMi, seriHesapla } from './SeriHesaplayiciServisi';
+import { bosSeriDurumuOlustur, gunTamMi, oncekiGunuAl, ozelGunAktifMi, seriHesapla } from './SeriHesaplayiciServisi';
 
 /** Kaydi olan ilk gunden `son` gune (dahil) kadar motoru bastan kosturur. */
 const bastanHesapla = (
@@ -35,6 +35,10 @@ const bastanHesapla = (
       aktifOzelGun: dondur ? { id: '', baslangicTarihi: gun, bitisTarihi: gun, olusturulmaTarihi: '' } : null,
       gecmisKayitlar: [],
     };
+    // Buz gecmise islemez: eskiden toparlanmada kacan gun seriyi bitirirdi, aylar onceki seri geri gelmesin.
+    if (durum?.toparlanmaDurumu && !durum.dondurulduMu && durum.sonTamGun && durum.sonTamGun < oncekiGunuAl(gun)) {
+      durum = { ...bosSeriDurumuOlustur(), enUzunSeri: durum.enUzunSeri };
+    }
     durum = seriHesapla(durum, kayit, null, ayarlar, gununAyari, gun).seriDurumu;
   }
   return durum;
