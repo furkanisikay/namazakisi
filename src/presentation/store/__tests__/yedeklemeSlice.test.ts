@@ -385,7 +385,6 @@ describe('yedeklemeSlice', () => {
       expect(namazlariYukle).toHaveBeenCalledWith({ tarih: '2026-06-14' });
       expect(seriKontrolet).toHaveBeenCalledWith({
         bugunNamazlar: { tarih: '2026-06-14', namazlar: [] },
-        dunNamazlar: null,
       });
     });
 

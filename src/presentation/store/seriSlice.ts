@@ -18,12 +18,14 @@ import {
 } from '../../core/types/SeriTipleri';
 import { GunlukNamazlar } from '../../core/types';
 import * as LocalSeriServisi from '../../data/local/LocalSeriServisi';
-import { localVerileriSenkronizasyonIcinAl } from '../../data/local/LocalNamazServisi';
+import { localGunlerinNamazlariniGetir, localVerileriSenkronizasyonIcinAl } from '../../data/local/LocalNamazServisi';
 import { puanlamayiYenidenDegerlendir } from '../../domain/services/PuanlamaServisi';
 import { gunSonuHatirlatmalariniGuncelle } from '../../domain/services/GunSonuHatirlaticiServisi';
 import { uygulamaImsakSaglayici } from '../../domain/services/SeriHesaplayiciServisi';
 import {
-  seriHesapla,
+  islenmemisGunleriBul,
+  namazGunuHesapla,
+  seriyiGunceleGetir,
   seriOzetiniOlustur,
 } from '../../domain/services/SeriHesaplayiciServisi';
 import {
@@ -166,10 +168,8 @@ export const seriKontrolet = createAsyncThunk(
   async (
     {
       bugunNamazlar,
-      dunNamazlar,
     }: {
       bugunNamazlar: GunlukNamazlar | null;
-      dunNamazlar: GunlukNamazlar | null;
     },
     { getState }
   ) => {
@@ -178,19 +178,26 @@ export const seriKontrolet = createAsyncThunk(
     let toparlanmaSayisi = state.seri.toparlanmaSayisi;
     let bonusPuan = state.seri.bonusPuan;
 
-    // Seri hesapla
-    const hesapSonucu = seriHesapla(
-      seriDurumu,
-      bugunNamazlar,
-      dunNamazlar,
-      ayarlar,
-      ozelGunAyarlari
-    );
+    // Son islenen gunden dune kadarki kayitlar: bildirimden, widget'tan ya da saatten isaretlenen
+    // gun motora ugramamistir; okunmadan "gun kacti" denirse saglam seri kirik gorunur.
+    const bugun = namazGunuHesapla(new Date(), ayarlar.gunBitisSaati);
+    const islenmemisGunler = islenmemisGunleriBul(seriDurumu, bugun, ozelGunAyarlari);
+    const aradakiler = islenmemisGunler.length > 0
+      ? await localGunlerinNamazlariniGetir(islenmemisGunler)
+      : { basarili: true, veri: [] };
+
+    // Baska gunun kaydi (imsak kaynagi henuz hazir degil / gun yeni dondu) ya da okunamayan kayit:
+    // yanlis karar verme, bir sonraki kontrol dogru veriyle tamamlar.
+    const kararVerilebilir =
+      (!bugunNamazlar || bugunNamazlar.tarih === bugun) && aradakiler.basarili && !!aradakiler.veri;
+    const hesapSonucu = kararVerilebilir
+      ? seriyiGunceleGetir(seriDurumu, aradakiler.veri ?? [], bugunNamazlar, bugun, ayarlar, ozelGunAyarlari)
+      : null;
 
     // Eger seri degismediyse sadece mevcut durumu dondur
-    if (!hesapSonucu.seriDegisti) {
+    if (!hesapSonucu?.seriDegisti) {
       return {
-        seriDurumu: hesapSonucu.seriDurumu,
+        seriDurumu: hesapSonucu?.seriDurumu ?? seriDurumu,
         kullaniciRozetleri,
         kutlamalar: [] as KutlamaBilgisi[],
         toparlanmaSayisi,

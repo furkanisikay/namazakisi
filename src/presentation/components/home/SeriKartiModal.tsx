@@ -26,7 +26,8 @@ export const SeriKartiModal: React.FC<SeriKartiModalProps> = ({
     enUzunSeri
 }) => {
     const { koyuMu } = useTema();
-    const m = useMetin().seri.kart;
+    const metinler = useMetin().seri;
+    const m = metinler.kart;
     const [paylasimModalGorunur, setPaylasimModalGorunur] = useState(false);
     // Paylaşım modalı açıkken geri tuşu önce onu kapatsın, değilse ana modalı
     useDonanimGeriTusu(gorunur && !paylasimModalGorunur, onKapat);
@@ -97,13 +98,13 @@ export const SeriKartiModal: React.FC<SeriKartiModalProps> = ({
                         <View className="flex-row justify-between items-start mb-2">
                             <View>
                                 <Text className="font-bold text-lg leading-tight uppercase tracking-wide text-white opacity-90">
-                                    {m.baslik}
+                                    {mevcutSeri > 0 ? m.baslik : metinler.sekme.gunlukSeri}
                                 </Text>
                                 <Text className="text-sm text-orange-100 mt-1">
                                     {sayili(m.enUzun, enUzunSeri)}
                                 </Text>
                             </View>
-                            <MaterialIcons name="local-fire-department" size={40} color="#fde047" />
+                            <MaterialIcons name="local-fire-department" size={40} color={mevcutSeri > 0 ? '#fde047' : 'rgba(255,255,255,0.4)'} />
                         </View>
 
                         {/* Main Count */}
@@ -137,18 +138,20 @@ export const SeriKartiModal: React.FC<SeriKartiModalProps> = ({
                             </View>
                         </View>
 
-                        {/* Paylas Butonu */}
-                        <TouchableOpacity
-                            onPress={() => setPaylasimModalGorunur(true)}
-                            className="bg-white/20 py-3 rounded-xl flex-row items-center justify-center space-x-2 border border-white/30"
-                            activeOpacity={0.8}
-                            accessibilityRole="button"
-                            accessibilityLabel={m.paylasErisim}
-                        >
-                            <FontAwesome5 name="share-alt" size={16} color="white" style={{ marginRight: 8 }} />
-                            {/* Sabit büyük harf: toUpperCase() Türkçe İ/ı'yı bozar (AGENTS.md) */}
-                            <Text className="text-white font-bold text-sm">{m.paylasBuyuk}</Text>
-                        </TouchableOpacity>
+                        {/* Paylas Butonu — seri 0 iken paylaşılacak başarı yok */}
+                        {mevcutSeri > 0 && (
+                            <TouchableOpacity
+                                onPress={() => setPaylasimModalGorunur(true)}
+                                className="bg-white/20 py-3 rounded-xl flex-row items-center justify-center space-x-2 border border-white/30"
+                                activeOpacity={0.8}
+                                accessibilityRole="button"
+                                accessibilityLabel={m.paylasErisim}
+                            >
+                                <FontAwesome5 name="share-alt" size={16} color="white" style={{ marginRight: 8 }} />
+                                {/* Sabit büyük harf: toUpperCase() Türkçe İ/ı'yı bozar (AGENTS.md) */}
+                                <Text className="text-white font-bold text-sm">{m.paylasBuyuk}</Text>
+                            </TouchableOpacity>
+                        )}
 
                     </LinearGradient>
                 </View>
