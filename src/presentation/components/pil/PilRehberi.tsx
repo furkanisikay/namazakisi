@@ -10,9 +10,8 @@
  * İki yerde kullanılır: Ayarlar'daki kurulum sağlığı kartı (bottom-sheet) ve
  * kurulum sihirbazının Samsung adımı (gömülü `PilMinyatur` + `PilAdimlari`).
  */
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useRef } from 'react';
 import {
-    AccessibilityInfo,
     Animated,
     Modal,
     StyleSheet,
@@ -25,47 +24,24 @@ import FontAwesome5 from '@expo/vector-icons/FontAwesome5';
 import { useRenkler } from '../../../core/theme';
 import { useDonanimGeriTusu } from '../../hooks/useDonanimGeriTusu';
 import { useMetin } from '../../hooks/useMetin';
-import { canli } from '../../../core/dil/aktifDil';
-
-/**
- * Hedef her cihazda AYNI ayar: uygulama bilgisi → Pil → Kısıtlanmamış. Samsung'un
- * "Asla uyumayan uygulamalar" listesi bilinçli olarak hedef DEĞİL: Android'in
- * pil muafiyetinden ayrı bir durumdur ve okunamaz → kart hiç kaybolmazdı.
- * Kısıtlanmamış uygulamalar One UI'da uyutma listelerine düşmez.
- */
-export const PIL_ADIM_METINLERI: readonly string[] = canli((s) => s.ayarlar.pil.adimlar);
+import { useDonguAcik, useDonguAnimasyonu } from '../hareket/dongu';
 
 /** Telefonun ayar ekranının küçük örneği — yalnız görsel yönlendirme (erişilebilirlik ağacına girmez). */
 export const PilMinyatur: React.FC = () => {
     const renkler = useRenkler();
     const m = useMetin().ayarlar.pil;
     const nabiz = useRef(new Animated.Value(0)).current;
-    const [hareketAzalt, setHareketAzalt] = useState(true);
-
-    useEffect(() => {
-        let iptal = false;
-        AccessibilityInfo.isReduceMotionEnabled()
-            .then((azalt) => {
-                if (!iptal) setHareketAzalt(azalt);
-            })
-            .catch(() => undefined);
-        return () => {
-            iptal = true;
-        };
-    }, []);
-
-    useEffect(() => {
-        if (hareketAzalt) return;
-        const dongu = Animated.loop(
+    const donguAcik = useDonguAcik();
+    useDonguAnimasyonu(
+        donguAcik,
+        () =>
             Animated.sequence([
                 Animated.timing(nabiz, { toValue: 1, duration: 1100, useNativeDriver: true }),
                 Animated.timing(nabiz, { toValue: 0, duration: 0, useNativeDriver: true }),
                 Animated.delay(500),
-            ])
-        );
-        dongu.start();
-        return () => dongu.stop();
-    }, [hareketAzalt, nabiz]);
+            ]),
+        () => nabiz.setValue(0)
+    );
 
     const secenek = (ad: string, aciklama: string, secili: boolean) => (
         <View
@@ -78,7 +54,7 @@ export const PilMinyatur: React.FC = () => {
             }}
         >
             <View className="w-5 h-5 mr-2.5 items-center justify-center">
-                {secili && !hareketAzalt && (
+                {secili && donguAcik && (
                     <Animated.View
                         style={[
                             StyleSheet.absoluteFill,

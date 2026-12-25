@@ -399,7 +399,7 @@ describe('OzelGunBolumu', () => {
 });
 
 describe('GunSonuBolumu — saat sınırları', () => {
-    it('vakitler NamazVaktiHesaplayiciServisi\'nden gelir (KonumYoneticiServisi üretimde boş)', () => {
+    it('vakitler NamazVaktiHesaplayiciServisi\'nden gelir', () => {
         NamazVaktiHesaplayiciServisi.getInstance().yapilandir({ latitude: 41.01, longitude: 28.97 });
         const simdi = new Date(2026, 5, 15, 12, 0);
         const { yatsi, imsak } = gunSonuSinirVakitleri(simdi);

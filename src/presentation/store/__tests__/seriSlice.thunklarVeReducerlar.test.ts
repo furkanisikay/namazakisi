@@ -78,10 +78,6 @@ jest.mock('../../../domain/services/GunSonuHatirlaticiServisi', () => ({
 }));
 
 // Imsak kaynagi mock'u — test bazinda degistirilebilir.
-//
-// KAYNAK DEGISTI: uretim kodu artik `KonumYoneticiServisi` yerine
-// `NamazVaktiHesaplayiciServisi` okuyor; eskisi uretimde HIC doldurulmadigi icin
-// daima null donuyordu (bildirim hep 04:00 fallback'inde kaliyordu).
 let mockImsakVakti: Date | null = null;
 jest.mock('../../../domain/services/NamazVaktiHesaplayiciServisi', () => ({
   NamazVaktiHesaplayiciServisi: {
@@ -287,7 +283,7 @@ describe('seriAyarlariniGuncelle bildirim planlama dallari', () => {
     expect(store.getState().seri.ayarlar.gunSonuBildirimModu).toBe('sabit');
   });
 
-  test('imsak kaynagi uygulama icinde HIDRATE edilen hesaplayicidir (KonumYoneticiServisi DEGIL)', async () => {
+  test('imsak kaynagi uygulama icinde HIDRATE edilen hesaplayicidir', async () => {
     // Imsak 06:00 → saglayici o degeri dondurmeli (NamazVaktiHesaplayiciServisi mock'u).
     mockImsakVakti = new Date(2026, 5, 25, 6, 0, 0);
     const store = storeOlustur();

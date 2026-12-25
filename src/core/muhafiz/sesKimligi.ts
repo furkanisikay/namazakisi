@@ -71,9 +71,6 @@ let sesPlatformuDegeri: MuhafizPlatformu = 'android';
 export function sesPlatformunuAyarla(platform: MuhafizPlatformu): void {
   sesPlatformuDegeri = platform;
 }
-export function sesPlatformu(): MuhafizPlatformu {
-  return sesPlatformuDegeri;
-}
 
 /**
  * iPhone: diskte DURAN eklenmis dosyalar (`Library/Sounds` adlari). `null` = henuz okunmadi

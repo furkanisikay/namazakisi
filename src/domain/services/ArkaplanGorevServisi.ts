@@ -42,6 +42,7 @@ import {
     eskiTakipGoreviniTemizle,
     yeniKonumuUygula,
 } from './KonumTakipServisi';
+import { otoKonumKaydiniYamala } from '../../data/local/LocalKonumServisi';
 import { konumTazeMi } from '../../core/utils/geofenceKararYardimcisi';
 import { Logger } from '../../core/utils/Logger';
 import { metin } from '../../core/dil/aktifDil';
@@ -154,18 +155,7 @@ async function izinIptalKontrolEt(takipAyarlari: { aktif: boolean }): Promise<bo
  */
 async function nabziGuncelle(): Promise<void> {
     try {
-        const konumAyarlariJson = await AsyncStorage.getItem(KONUM_DEPOLAMA_ANAHTARI);
-        if (!konumAyarlariJson) {
-            return;
-        }
-
-        const konumAyarlari = JSON.parse(konumAyarlariJson);
-
-        // Bilinmeyen alanlar korunmali (bu blob tiplenmis alanlardan fazlasini tasiyabilir)
-        await AsyncStorage.setItem(KONUM_DEPOLAMA_ANAHTARI, JSON.stringify({
-            ...konumAyarlari,
-            sonGpsGuncellemesi: new Date().toISOString(),
-        }));
+        await otoKonumKaydiniYamala({ sonGpsGuncellemesi: new Date().toISOString() });
     } catch (e) {
         Logger.warn('ArkaplanGorev', 'Nabiz guncellenemedi:', e);
     }

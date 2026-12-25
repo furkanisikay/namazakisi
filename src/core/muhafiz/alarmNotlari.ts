@@ -49,9 +49,6 @@ export function iosAlarmsizNotu(iosSurum: number): string {
     return bicim(metin().muhafizAyar.alarmNot.iosAlarmsiz, { gerekli: ALARMKIT_IOS_SURUMU, surum: iosSurum });
 }
 
-/** AlarmKit `desteklenmiyor` ama sürüm eski DEĞİL ya da bilinmiyor: sürüm iddiasız satır. */
-export const iosAlarmNotrNotu = (): string => metin().muhafizAyar.alarmNot.iosNotr;
-
 /**
  * AlarmKit `desteklenmiyor` iken sürüme göre karar: iOS < 26 → sürüm (not yazılır);
  * iOS 26+ (geçici hata / modülsüz build) ya da bilinmeyen sürüm → `null` (sus).

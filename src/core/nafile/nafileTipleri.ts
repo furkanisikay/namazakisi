@@ -96,9 +96,6 @@ export const nafileHatirlatmaAcikMi = (a: NafileAyarlari): boolean =>
 /** Bir nafileye kurulabilecek en fazla hatırlatma. */
 export const NAFILE_MAKS_ADIM = 3;
 
-/** Eşik stepper adımı. */
-export const NAFILE_ESIK_ADIM_DK = 5;
-
 /**
  * Tekrar aralığı sınırları (Fable kararı): alt sınır 10 dk — gönüllü bir
  * ibadeti dakika dakika hatırlatmak davet değil ısrar olur.

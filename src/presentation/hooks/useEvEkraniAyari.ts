@@ -35,12 +35,6 @@ export async function evEkraniAyarla(acik: boolean): Promise<void> {
     await hatirlatmaKapisiniUygula();
 }
 
-/** Yalnız testler için. */
-export function evEkraniAyariniSifirla(): void {
-    deger = null;
-    dinleyiciler.clear();
-}
-
 export function useEvEkraniAyari(): { acik: boolean; yuklendi: boolean } {
     const [acik, setAcik] = useState<boolean>(deger ?? false);
     const [yuklendi, setYuklendi] = useState(deger !== null);
