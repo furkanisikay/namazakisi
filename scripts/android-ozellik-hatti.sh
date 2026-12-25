@@ -400,9 +400,25 @@ hazirlik_bitir() {
       adb shell settings put global location_background_throttle_package_whitelist "$PAKET" || true
       adb shell settings put global location_background_throttle_interval_ms 0 || true
       adb shell "am broadcast --include-stopped-packages -n $PAKET/expo.modules.taskmanager.TaskBroadcastReceiver -a expo.modules.taskManager.TaskBroadcastReceiver -d 'app://gorev?appId=$PAKET&taskName=BILDIRIM_YENILEME_GOREVI'" || true
-      for _ in $(seq 1 24); do adb emu geo fix 41.2679 39.9043 >/dev/null || true; sleep 5; done
+      # Uygulama dusuk dogruluk ister, emulatorde GPS bunun icin calismaz: konum deneme saglayicisindan verilir.
+      adb shell appops set com.android.shell android:mock_location allow || true
+      local saglayici
+      for saglayici in gps network; do
+        adb shell su 2000 cmd location providers add-test-provider "$saglayici" || true
+        adb shell su 2000 cmd location providers set-test-provider-enabled "$saglayici" true || true
+      done
+      for _ in $(seq 1 24); do
+        for saglayici in gps network; do
+          adb shell su 2000 cmd location providers set-test-provider-location "$saglayici" --location 39.9043,41.2679 --accuracy 20 || true
+        done
+        sleep 5
+      done 2>&1 | sort | uniq -c
+      adb shell dumpsys location | grep -iE "last location|$PAKET" | head -30 || true
       bildirim_karesi "$CIKIS/${PROFIL}-$2/37-sehir-bildirimi.png"
       adb logcat -d 2>/dev/null | grep -iE "KonumTakip|KonumBildirim|ArkaplanGorev|TaskService" | tail -40 || true
+      for saglayici in gps network; do
+        adb shell su 2000 cmd location providers remove-test-provider "$saglayici" || true
+      done
       adb emu geo fix 28.9784 41.0082 || true
       ;;
     gece-sorusu)
