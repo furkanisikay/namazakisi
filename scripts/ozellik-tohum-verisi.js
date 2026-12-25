@@ -272,7 +272,8 @@ function imsagaKalanYer(dk) {
             if (!en || fark < en.fark) en = { fark, lng, imsak };
         }
     }
-    const saat = ((3 + Math.round((en.lng - 28.9784) / 15) + 36) % 24) - 12;
+    // Sarmalanmaz (-11..+13): gun degisirse uygulama yanlis gunun imsagini hesaplar.
+    const saat = 3 + Math.round((en.lng - 28.9784) / 15);
     return { lng: en.lng, imsak: en.imsak, dilim: `Etc/GMT${saat > 0 ? '-' : '+'}${Math.abs(saat)}` };
 }
 

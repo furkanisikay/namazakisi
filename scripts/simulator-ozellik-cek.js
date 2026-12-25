@@ -160,7 +160,14 @@ async function sahurdaAc(dk) {
         const d = new Date(yer.imsak - kalan * 6e4);
         return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
     };
-    return (kalan) => s.simctl('status_bar', UDID || 'booted', 'override', '--time', saat(kalan));
+    /** Imsaga `kalan` dk kala dusen bildirimin seridine basili tutar; serit yaziyla aranamayacak kadar kisa kalir. */
+    return async (kalan) => {
+        s.simctl('status_bar', UDID || 'booted', 'override', '--time', saat(kalan));
+        await bekle(Math.max(0, yer.imsak - kalan * 6e4 + 1500 - Date.now()));
+        cek(`serit-${kalan}`);
+        s.idb('ui', 'tap', '220', '95', '--duration', '1.2');
+        await bekle(2500);
+    };
 }
 
 (async () => {
@@ -170,11 +177,8 @@ async function sahurdaAc(dk) {
 
     const eskiDilim = [process.env.TZ, process.env.SIMCTL_CHILD_TZ];
     await bolum('sahur ani', async () => {
-        const saatiYaz = await sahurdaAc(64);
-        saatiYaz(60);
-        await bildirimiBekle(/imsa[kğ]|teheccüd/i, 7 * 60000, 'sahur');
-        cek('36-sahur-seridi');
-        await merkezdeAc(/imsa[kğ]|teheccüd/i);
+        const seridiAc = await sahurdaAc(64);
+        await seridiAc(60);
         cek('36-sahur-bildirimi');
         const dugme = yaziBul(/Nasıl kılınır/i);
         if (!dugme) return;
@@ -183,10 +187,8 @@ async function sahurdaAc(dk) {
         cek('36-teheccud-rehberi');
     });
     await bolum('sahurdan sonra', async () => {
-        const saatiYaz = await sahurdaAc(4);
-        saatiYaz(0);
-        await bildirimiBekle(/vakti girdi/i, 7 * 60000, 'sabah');
-        await merkezdeAc(/vakti girdi/i);
+        const seridiAc = await sahurdaAc(4);
+        await seridiAc(0);
         cek('36-sabah-girdi');
         s.idb('ui', 'button', 'HOME');
     });
@@ -198,7 +200,8 @@ async function sahurdaAc(dk) {
         s.idb('ui', 'button', 'HOME');
         s.simctl('status_bar', UDID || 'booted', 'override', '--time', '09:41');
         await bekle(3000);
-        s.simctl('location', UDID || 'booted', 'set', '39.9043,41.2679');
+        // Duran konumun damgasi bayat sayilir; yuruyen konum gercek telefondaki gibi taze gelir.
+        s.simctl('location', UDID || 'booted', 'start', '--speed=3', '39.9043,41.2679', '39.9143,41.2779');
         const kalip = /vakitlerine geçildi|Erzurum|erken/i;
         // Bolge cikisi gelmezse uygulama yeniden acilir: bolge kurulurken disarida oldugu gorulur.
         let yer = await bildirimiBekle(kalip, 3 * 60000, 'sehir');
