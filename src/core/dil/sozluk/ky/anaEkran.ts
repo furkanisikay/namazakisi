@@ -47,6 +47,12 @@ export const anaEkran: Sozluk['anaEkran'] = {
     tamGunEki: cogul({ one: 'беш намаздын баары · +{n} упай', other: 'беш намаздын баары · +{n} упай' }),
     nafileErisim: '{ad}, нафил, {durum}. Кененирээк маалымат үчүн басыңыз.',
   },
+  dunEksik: {
+    soru: 'Окуган болсоңуз, белгилеңиз. Акыркы мөөнөт: бешимдин кириши, {saat}.',
+    kilmadim: 'Окуган жокмун',
+    gunTamam: '{gun}: беш намаздын баары',
+    gec: '{vakit} белгиленди. Мөөнөтү өтүп кеткендиктен катарга эсептелген жок.',
+  },
   durumAlani: {
     gizle: 'Башка эскертүүлөрдү жашыруу',
     dahaFazlaErisim: cogul({ one: 'Дагы {n} эскертүү: {liste}', other: 'Дагы {n} эскертүү: {liste}' }),

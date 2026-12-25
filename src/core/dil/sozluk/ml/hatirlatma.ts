@@ -388,6 +388,7 @@ export const hatirlatma: Sozluk['hatirlatma'] = {
     dakika: 'മിനിറ്റ്',
     yatsiOnce: 'ഇശാക്ക്{saat} മുമ്പാകാൻ പാടില്ല.',
     imsakSonra: 'സുബ്‌ഹിന്{saat} ശേഷമാകാൻ പാടില്ല.',
+    geceSorusuOzet: 'അവസാന ഇശാ ഓർമ്മപ്പെടുത്തലിന് ശേഷം ഒരു തവണ, ശബ്ദമില്ലാതെ ചോദിക്കും',
   },
   vakitSayaci: {
     yokMetin: 'ഈ ഫോണിൽ നമസ്കാര കൗണ്ട്ഡൗൺ ലഭ്യമല്ല',

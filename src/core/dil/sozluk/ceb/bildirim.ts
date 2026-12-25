@@ -57,6 +57,8 @@ export const bildirim: Sozluk['bildirim'] = {
   },
   gunSonu: {
     baslik: 'Dili pa kompleto karong adlawa · sunod-sunod',
-    govde: 'Kon markahan ninyo ang mga Salah nga inyong nahimo una matapos ang adlaw, magpadayon ang inyong sunod-sunod.',
+    tekBaslik: '{gun} · wala mamarkahi: {vakit}',
+    govde: 'Kon nakaampo na kamo, markahi kini. Kataposang oras: pagsugod sa Dhuhr.',
   },
+  geceSorusu: { baslik: 'Nakaampo na ba kamo sa Isha?' },
 };

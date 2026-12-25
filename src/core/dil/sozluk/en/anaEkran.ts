@@ -47,6 +47,12 @@ export const anaEkran: Sozluk['anaEkran'] = {
     tamGunEki: cogul({ one: 'all five prayers · +{n} point', other: 'all five prayers · +{n} points' }),
     nafileErisim: '{ad}, nafl, {durum}. Tap for details.',
   },
+  dunEksik: {
+    soru: 'If you prayed it, mark it. You have until Dhuhr begins, {saat}.',
+    kilmadim: 'I didn’t pray',
+    gunTamam: '{gun}: all five prayers',
+    gec: '{vakit} is marked. The deadline had passed, so it doesn’t count toward your streak.',
+  },
   durumAlani: {
     gizle: 'Hide other alerts',
     dahaFazlaErisim: cogul({ one: '{n} more alert: {liste}', other: '{n} more alerts: {liste}' }),

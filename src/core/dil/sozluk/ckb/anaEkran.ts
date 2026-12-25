@@ -47,6 +47,12 @@ export const anaEkran: Sozluk['anaEkran'] = {
     tamGunEki: cogul({ one: 'ھەر پێنج نوێژ · +{n} خاڵ', other: 'ھەر پێنج نوێژ · +{n} خاڵ' }),
     nafileErisim: '{ad}، نافیلە، {durum}. بۆ وردەکاری دەستی لێ بدەن.',
   },
+  dunEksik: {
+    soru: 'ئەگەر نوێژتان کردووە، نیشانەی بکەن. دوا کات: ھاتنی نیوەڕۆ، {saat}.',
+    kilmadim: 'نەمکردووە',
+    gunTamam: '{gun}: ھەر پێنج نوێژ',
+    gec: '{vakit} نیشانە کرا. کاتەکە تێپەڕی بوو، بۆیە بۆ زنجیرەکە نەژمێردرا.',
+  },
   durumAlani: {
     gizle: 'شاردنەوەی ئاگادارییەکانی تر',
     dahaFazlaErisim: cogul({ one: '{n} ئاگاداریی تر: {liste}', other: '{n} ئاگاداریی تر: {liste}' }),

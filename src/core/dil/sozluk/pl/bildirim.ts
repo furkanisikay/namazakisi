@@ -63,6 +63,8 @@ export const bildirim: Sozluk['bildirim'] = {
   },
   gunSonu: {
     baslik: 'Dzień niepełny · seria',
-    govde: 'Jeśli przed końcem dnia oznaczysz odprawione modlitwy, seria będzie trwać.',
+    tekBaslik: '{gun} · nieoznaczone: {vakit}',
+    govde: 'Jeśli modlitwa jest odprawiona, oznacz ją. Termin: początek Zuhr.',
   },
+  geceSorusu: { baslik: 'Czy modlitwa Isza jest odprawiona?' },
 };

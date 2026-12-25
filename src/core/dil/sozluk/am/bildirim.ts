@@ -58,6 +58,8 @@ export const bildirim: Sozluk['bildirim'] = {
   },
   gunSonu: {
     baslik: 'ዛሬ አልተጠናቀቀም · ተከታታይነት',
-    govde: 'ቀኑ ከማለቁ በፊት የሰገዷቸውን ሶላቶች ምልክት ካደረጉ ተከታታይነትዎ ይቀጥላል።',
+    tekBaslik: '{gun} · ምልክት የለም፦ {vakit}',
+    govde: 'ከሰገዱት ምልክት ያድርጉበት። የመጨረሻው ጊዜ፦ የዙህር መግቢያ።',
   },
+  geceSorusu: { baslik: 'ኢሻን ሰግደዋል?' },
 };

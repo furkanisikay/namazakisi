@@ -47,6 +47,12 @@ export const anaEkran: Sozluk['anaEkran'] = {
     tamGunEki: cogul({ one: 'পাঁচো ওৱাক্ত · +{n} পইণ্ট', other: 'পাঁচো ওৱাক্ত · +{n} পইণ্ট' }),
     nafileErisim: '{ad}, নফল, {durum}। সবিশেষৰ বাবে টিপক।',
   },
+  dunEksik: {
+    soru: 'পঢ়িছে যদি চিহ্নিত কৰক। শেষ সময়: জোহৰৰ আৰম্ভণি, {saat}।',
+    kilmadim: 'পঢ়া নাই',
+    gunTamam: '{gun}: পাঁচো ওৱাক্ত',
+    gec: '{vakit} চিহ্নিত কৰা হ’ল। সময় পাৰ হোৱাৰ বাবে ধাৰাবাহিকতাত গণনা কৰা নহ’ল।',
+  },
   durumAlani: {
     gizle: 'আন সতৰ্কবাণী লুকুৱাওক',
     dahaFazlaErisim: cogul({ one: 'আৰু {n}টা সতৰ্কবাণী: {liste}', other: 'আৰু {n}টা সতৰ্কবাণী: {liste}' }),

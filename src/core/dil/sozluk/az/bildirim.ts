@@ -61,6 +61,8 @@ export const bildirim: Sozluk['bildirim'] = {
   },
   gunSonu: {
     baslik: 'Günü tamamlamadınız · seriya',
-    govde: 'Qıldığınız namazları gün bitməmiş qeyd etsəniz, seriyanız davam edəcək.',
+    tekBaslik: '{gun} · {vakit} qeyd olunmayıb',
+    govde: 'Qılmısınızsa, qeyd edin. Son vaxt: zöhrün girişi.',
   },
+  geceSorusu: { baslik: 'İşanı qıldınız?' },
 };

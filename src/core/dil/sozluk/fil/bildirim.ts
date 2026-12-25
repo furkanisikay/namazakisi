@@ -61,6 +61,8 @@ export const bildirim: Sozluk['bildirim'] = {
   },
   gunSonu: {
     baslik: 'Hindi kumpleto ang araw · sunod-sunod',
-    govde: 'Kung mamarkahan ninyo ang mga naidasal ninyo bago matapos ang araw, magpapatuloy ang inyong sunod-sunod na araw.',
+    tekBaslik: '{gun} · hindi namarkahan ang {vakit}',
+    govde: 'Kung nakapagdasal na kayo, markahan ito. Hanggang sa pagpasok ng Dhuhr.',
   },
+  geceSorusu: { baslik: 'Nakapagdasal na ba kayo ng Isha?' },
 };

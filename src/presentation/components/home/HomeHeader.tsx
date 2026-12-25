@@ -17,6 +17,8 @@ interface HomeHeaderProps {
     aktifGunMu?: boolean;
     onTarihTikla: () => void;
     onSeriTikla?: () => void;
+    /** Dünün eksiği öğleye kadar işaretlenebilir: seri bekler (alev yerine kum saati). */
+    seriBekliyor?: string;
     toparlanmaModu?: boolean;
     toparlanmaIlerleme?: { tamamlanan: number; hedef: number } | null;
     /**
@@ -40,6 +42,7 @@ export const HomeHeader = React.memo<HomeHeaderProps>(({
     aktifGunMu,
     onTarihTikla,
     onSeriTikla,
+    seriBekliyor,
     toparlanmaModu,
     toparlanmaIlerleme,
     selam,
@@ -140,13 +143,13 @@ export const HomeHeader = React.memo<HomeHeaderProps>(({
                     accessibilityLabel={
                         toparlanmaModu && toparlanmaIlerleme
                             ? toparlanmaEtiketi
-                            : sayili(m.seriErisim, streakGun)
+                            : `${sayili(m.seriErisim, streakGun)}${seriBekliyor ? `. ${seriBekliyor}` : ''}`
                     }
                     accessibilityRole="button"
                 >
                     <View className="flex-row items-center gap-2">
                         <FontAwesome5
-                            name="fire"
+                            name={seriBekliyor ? 'hourglass-half' : 'fire'}
                             size={14}
                             color={atesRenk}
                             accessibilityRole="text"

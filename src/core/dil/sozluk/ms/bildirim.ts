@@ -57,6 +57,8 @@ export const bildirim: Sozluk['bildirim'] = {
   },
   gunSonu: {
     baslik: 'Hari ini belum lengkap · rentetan',
-    govde: 'Jika anda menandakan solat yang telah ditunaikan sebelum hari tamat, rentetan anda berterusan.',
+    tekBaslik: '{gun} · {vakit} belum ditandakan',
+    govde: 'Jika sudah ditunaikan, tandakannya. Had masa: masuknya Zohor.',
   },
+  geceSorusu: { baslik: 'Sudah solat Isyak?' },
 };

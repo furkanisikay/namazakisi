@@ -51,6 +51,12 @@ export const anaEkran: Sozluk['anaEkran'] = {
     }),
     nafileErisim: '{ad}, voluntară, {durum}. Atingeți pentru detalii.',
   },
+  dunEksik: {
+    soru: 'Dacă ați efectuat-o, marcați-o. Termen: începutul lui Dhuhr, {saat}.',
+    kilmadim: 'Nu am efectuat-o',
+    gunTamam: '{gun}: toate cele cinci rugăciuni',
+    gec: '{vakit}: marcată. Termenul trecuse, deci nu contează la serie.',
+  },
   durumAlani: {
     gizle: 'Ascundeți celelalte alerte',
     dahaFazlaErisim: cogul({

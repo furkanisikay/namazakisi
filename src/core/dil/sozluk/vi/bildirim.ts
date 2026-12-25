@@ -57,6 +57,8 @@ export const bildirim: Sozluk['bildirim'] = {
   },
   gunSonu: {
     baslik: 'Hôm nay chưa đủ · chuỗi ngày',
-    govde: 'Nếu bạn đánh dấu các lần Salah đã hành lễ trước khi ngày kết thúc, chuỗi ngày sẽ tiếp tục.',
+    tekBaslik: '{gun} · {vakit} chưa đánh dấu',
+    govde: 'Nếu đã hành lễ, hãy đánh dấu. Hạn cuối: khi vào giờ Zhuhr.',
   },
+  geceSorusu: { baslik: 'Bạn đã hành lễ ‘Isha’ chưa?' },
 };

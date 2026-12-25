@@ -376,6 +376,7 @@ export const hatirlatma: Sozluk['hatirlatma'] = {
     dakika: '분',
     yatsiOnce: '밤 예배{saat} 시간보다 이를 수 없습니다.',
     imsakSonra: '새벽 예배{saat} 시간보다 늦을 수 없습니다.',
+    geceSorusuOzet: '마지막 밤 예배 알림 뒤에 소리 없이 한 번 묻습니다',
   },
   vakitSayaci: {
     yokMetin: '이 휴대전화에서는 예배 카운트다운을 사용할 수 없습니다',

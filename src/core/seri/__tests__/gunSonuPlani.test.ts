@@ -12,6 +12,7 @@
 import {
   gunSonuBasligi,
   gunSonuGovdesi,
+  gunSonuIcerigi,
   GUN_SONU_ID_ONEKI,
   gunSonuKimligindenGun,
   gunSonuPlaniOlustur,
@@ -169,7 +170,7 @@ describe('gun sonu bildirim metni (NOBETCI)', () => {
     expect(gunSonuBasligi()).toBe('Günü tamamlamadınız · seri');
     expect(gunSonuBasligi()).not.toMatch(/🚨/u);
     expect(gunSonuGovdesi()).toBe(
-      `Kıldığınız namazları gün bitmeden işaretlerseniz seriniz sürer.
+      `Kıldıysanız işaretleyin. Öğle girince bu günün süresi dolar.
 
 «${SERI_SOZU.metin}» (${SERI_SOZU.kaynak})`
     );
@@ -215,5 +216,23 @@ describe('TAM GUN — hatirlatma kurulmaz (NOBETCI)', () => {
     expect(gunSonuKimligindenGun(`${GUN_SONU_ID_ONEKI}2026-10-13`)).toBe('2026-10-13');
     expect(gunSonuKimligindenGun('gun_sonu_hatirlatici')).toBeNull();
     expect(gunSonuKimligindenGun('cuma_hatirlatma_2026-10-16')).toBeNull();
+  });
+
+  test('tek vakit eksikse adıyla söylenir ve düğmesi olur; iki vakitte ikisi de yazılır, düğme yoktur', () => {
+    // 2026-12-24 Perşembe
+    expect(gunSonuIcerigi('2026-12-24', ['imsak', 'ogle', 'ikindi', 'aksam'])).toEqual({
+      baslik: 'Perşembe: Yatsı işaretli değil',
+      govde: 'Kıldıysanız işaretleyin. Öğle girince bu günün süresi dolar.',
+      vakit: 'yatsi',
+    });
+    const iki = gunSonuIcerigi('2026-12-24', ['imsak', 'ikindi', 'aksam']);
+    expect(iki.baslik).toBe('Perşembe: Öğle, Yatsı işaretli değil');
+    expect(iki.vakit).toBeUndefined();
+  });
+
+  test('ikiden çok vakit eksikse genel metin kalır', () => {
+    expect(gunSonuIcerigi('2026-12-24', ['imsak', 'ogle']).baslik).toBe(gunSonuBasligi());
+    expect(gunSonuIcerigi('2026-12-24', []).baslik).toBe(gunSonuBasligi());
+    expect(gunSonuIcerigi('2026-12-24', undefined).vakit).toBeUndefined();
   });
 });

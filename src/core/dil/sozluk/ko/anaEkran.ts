@@ -47,6 +47,12 @@ export const anaEkran: Sozluk['anaEkran'] = {
     tamGunEki: cogul({ other: '다섯 번의 예배 모두 · +{n}점' }),
     nafileErisim: '{ad}, 임의예배, {durum}. 탭하면 세부 정보를 봅니다.',
   },
+  dunEksik: {
+    soru: '예배를 드렸다면 표시하세요. 기한은 정오 예배 시작({saat})까지입니다.',
+    kilmadim: '드리지 않았습니다',
+    gunTamam: '{gun}: 다섯 번의 예배 모두',
+    gec: '{vakit} 예배를 표시했습니다. 기한이 지나 연속 기록에는 포함되지 않습니다.',
+  },
   durumAlani: {
     gizle: '다른 알림 숨기기',
     dahaFazlaErisim: cogul({ other: '알림 {n}개 더: {liste}' }),

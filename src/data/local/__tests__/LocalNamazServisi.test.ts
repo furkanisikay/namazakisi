@@ -8,6 +8,8 @@ import {
   localVerileriSenkronizasyonIcinAl,
   kilinanVakitleriAl,
 } from '../LocalNamazServisi';
+import { gunKapanisAni } from '../../../core/seri/gunKapanisi';
+import { bugunuAl } from '../../../core/utils/TarihYardimcisi';
 
 describe('LocalNamazServisi — eşzamanlı yazma (race condition)', () => {
   beforeEach(async () => {
@@ -490,6 +492,7 @@ describe('LocalNamazServisi — migrasyon eşzamanlılık kilidi', () => {
 });
 
 describe('LocalNamazServisi — cemaatle kılındı', () => {
+  const gun = bugunuAl();
   beforeEach(async () => {
     await AsyncStorage.clear();
   });
@@ -498,31 +501,84 @@ describe('LocalNamazServisi — cemaatle kılındı', () => {
     JSON.parse((await AsyncStorage.getItem(`${DEPOLAMA_ANAHTARLARI.NAMAZ_GUN_ONEK}${tarih}`)) ?? '{}');
 
   it('cemaat aynı gün kaydında düz anahtar olur ve okunurken namaza geçer', async () => {
-    await localNamazDurumunuGuncelle('2026-06-08', NamazAdi.Yatsi, true, true);
-    expect(await gunHam('2026-06-08')).toEqual({ [NamazAdi.Yatsi]: true, [`${NamazAdi.Yatsi}#cemaat`]: true });
-    const yatsi = (await localNamazlariGetir('2026-06-08')).veri!.namazlar.find((n) => n.namazAdi === NamazAdi.Yatsi);
+    await localNamazDurumunuGuncelle(gun, NamazAdi.Yatsi, true, true);
+    expect(await gunHam(gun)).toEqual({ [NamazAdi.Yatsi]: true, [`${NamazAdi.Yatsi}#cemaat`]: true });
+    const yatsi = (await localNamazlariGetir(gun)).veri!.namazlar.find((n) => n.namazAdi === NamazAdi.Yatsi);
     expect(yatsi).toMatchObject({ tamamlandi: true, cemaatle: true });
-    const sabah = (await localNamazlariGetir('2026-06-08')).veri!.namazlar.find((n) => n.namazAdi === NamazAdi.Sabah);
+    const sabah = (await localNamazlariGetir(gun)).veri!.namazlar.find((n) => n.namazAdi === NamazAdi.Sabah);
     expect(sabah).not.toHaveProperty('cemaatle');
   });
 
   it('cemaatle verilmezse işaret korunur; kılınmadı yazılınca false olur (eşitlemede silinmez, ezilir)', async () => {
-    await localNamazDurumunuGuncelle('2026-06-08', NamazAdi.Ogle, true, true);
-    await localNamazDurumunuGuncelle('2026-06-08', NamazAdi.Ogle, true);
-    expect((await gunHam('2026-06-08'))[`${NamazAdi.Ogle}#cemaat`]).toBe(true);
-    await localNamazDurumunuGuncelle('2026-06-08', NamazAdi.Ogle, false);
-    expect(await gunHam('2026-06-08')).toEqual({ [NamazAdi.Ogle]: false, [`${NamazAdi.Ogle}#cemaat`]: false });
+    await localNamazDurumunuGuncelle(gun, NamazAdi.Ogle, true, true);
+    await localNamazDurumunuGuncelle(gun, NamazAdi.Ogle, true);
+    expect((await gunHam(gun))[`${NamazAdi.Ogle}#cemaat`]).toBe(true);
+    await localNamazDurumunuGuncelle(gun, NamazAdi.Ogle, false);
+    expect(await gunHam(gun)).toEqual({ [NamazAdi.Ogle]: false, [`${NamazAdi.Ogle}#cemaat`]: false });
   });
 
   it('puan için eşitleme listesi cemaatli kılınanı işaretler', async () => {
-    await localNamazDurumunuGuncelle('2026-06-08', NamazAdi.Aksam, true, true);
-    await localNamazDurumunuGuncelle('2026-06-08', NamazAdi.Sabah, true);
+    await localNamazDurumunuGuncelle(gun, NamazAdi.Aksam, true, true);
+    await localNamazDurumunuGuncelle(gun, NamazAdi.Sabah, true);
     const liste = await localVerileriSenkronizasyonIcinAl();
     expect(liste).toEqual(
       expect.arrayContaining([
-        { tarih: '2026-06-08', namazAdi: NamazAdi.Aksam, tamamlandi: true, cemaatle: true },
-        { tarih: '2026-06-08', namazAdi: NamazAdi.Sabah, tamamlandi: true },
+        { tarih: gun, namazAdi: NamazAdi.Aksam, tamamlandi: true, cemaatle: true },
+        { tarih: gun, namazAdi: NamazAdi.Sabah, tamamlandi: true },
       ]),
     );
+  });
+});
+
+describe('LocalNamazServisi — geç işaret (gün, ertesi gün öğle girince kapanır)', () => {
+  const gun = '2026-06-08';
+  const oncesi = new Date(2026, 5, 9, 12, 59); // konum yok: kapanış 13:00
+  const sonrasi = new Date(2026, 5, 9, 13, 1);
+  const isaretle = (tamamlandi: boolean, an: Date) =>
+    localNamazDurumunuGuncelle(gun, NamazAdi.Yatsi, tamamlandi, undefined, an);
+  const yatsi = async () =>
+    (await localNamazlariGetir(gun)).veri!.namazlar.find((n) => n.namazAdi === NamazAdi.Yatsi);
+
+  beforeEach(async () => {
+    await AsyncStorage.clear();
+  });
+
+  it('öğleden önce konan işaret zamanındadır, sonra konan geçtir ve sonuçta bildirilir', async () => {
+    expect((await isaretle(true, oncesi)).veri).toEqual({ gec: false });
+    expect(await yatsi()).not.toHaveProperty('gec');
+    await AsyncStorage.clear();
+    expect((await isaretle(true, sonrasi)).veri).toEqual({ gec: true });
+    expect(await yatsi()).toMatchObject({ tamamlandi: true, gec: true });
+  });
+
+  it('zamanında konmuş işaret sonradan geri alınıp yeniden konunca geç olmaz', async () => {
+    await isaretle(true, oncesi);
+    await isaretle(false, sonrasi);
+    expect((await isaretle(true, sonrasi)).veri).toEqual({ gec: false });
+  });
+
+  it('geç işaret geri alınıp yeniden konunca yine geçtir', async () => {
+    await isaretle(true, sonrasi);
+    await isaretle(false, sonrasi);
+    expect((await isaretle(true, sonrasi)).veri).toEqual({ gec: true });
+  });
+
+  it('konum varken kapanış o yerin öğle vaktidir', async () => {
+    const koordinat = { lat: 41.0082, lng: 28.9784 };
+    await AsyncStorage.setItem(DEPOLAMA_ANAHTARLARI.KONUM_AYARLARI, JSON.stringify({ koordinatlar: koordinat }));
+    const ogle = gunKapanisAni(gun, koordinat);
+    expect((await isaretle(true, new Date(ogle.getTime() - 1))).veri).toEqual({ gec: false });
+    await isaretle(false, oncesi);
+    await AsyncStorage.removeItem(`${DEPOLAMA_ANAHTARLARI.NAMAZ_GUN_ONEK}${gun}`);
+    expect((await isaretle(true, ogle)).veri).toEqual({ gec: true });
+  });
+
+  it('toplu işaretleme yalnız eksik vakitleri geç yazar', async () => {
+    await localNamazDurumunuGuncelle(gun, NamazAdi.Sabah, true, undefined, oncesi);
+    await localTumNamazlariGuncelle(gun, true);
+    const namazlar = (await localNamazlariGetir(gun)).veri!.namazlar;
+    expect(namazlar.filter((n) => n.gec).map((n) => n.namazAdi)).toEqual([
+      NamazAdi.Ogle, NamazAdi.Ikindi, NamazAdi.Aksam, NamazAdi.Yatsi,
+    ]);
   });
 });

@@ -377,6 +377,7 @@ export const hatirlatma: Sozluk['hatirlatma'] = {
     dakika: 'خولەک',
     yatsiOnce: 'ناتوانێت زووتر لە خەوتنان بێت{saat}.',
     imsakSonra: 'ناتوانێت درەنگتر لە بەیانی بێت{saat}.',
+    geceSorusuOzet: 'دوای دوا بیرخستنەوەی خەوتنان، یەک جار و بە بێدەنگی دەپرسێت',
   },
   vakitSayaci: {
     yokMetin: 'ژماردنی کاتی نوێژ لەسەر ئەم مۆبایلە بەردەست نییە',

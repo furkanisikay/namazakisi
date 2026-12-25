@@ -48,6 +48,12 @@ export const anaEkran: Sozluk['anaEkran'] = {
     tamGunEki: cogul({ one: 'visos penkios maldos · +{n} taškas', few: 'visos penkios maldos · +{n} taškai', many: 'visos penkios maldos · +{n} taško', other: 'visos penkios maldos · +{n} taškų' }),
     nafileErisim: '{ad}, savanoriška malda, {durum}. Palieskite, kad pamatytumėte daugiau.',
   },
+  dunEksik: {
+    soru: 'Jei atlikote, pažymėkite. Terminas: Dhuhr pradžia, {saat}.',
+    kilmadim: 'Neatlikau',
+    gunTamam: '{gun}: visos penkios maldos',
+    gec: '{vakit}: pažymėta. Terminas buvo praėjęs, todėl į seriją neįskaičiuota.',
+  },
   durumAlani: {
     gizle: 'Slėpti kitus įspėjimus',
     dahaFazlaErisim: cogul({ one: 'Dar {n} įspėjimas: {liste}', few: 'Dar {n} įspėjimai: {liste}', many: 'Dar {n} įspėjimo: {liste}', other: 'Dar {n} įspėjimų: {liste}' }),

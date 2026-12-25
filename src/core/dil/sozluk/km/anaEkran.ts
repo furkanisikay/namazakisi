@@ -47,6 +47,12 @@ export const anaEkran: Sozluk['anaEkran'] = {
     tamGunEki: cogul({ other: 'គ្រប់ទាំងប្រាំពេល · +{n} ពិន្ទុ' }),
     nafileErisim: '{ad} សឡាតបន្ថែម {durum}។ ប៉ះដើម្បីមើលព័ត៌មានលម្អិត។',
   },
+  dunEksik: {
+    soru: 'បើបានសឡាតហើយ សូមសម្គាល់។ ពេលកំណត់ចុងក្រោយ៖ ចូលពេលហ្ស៊ូហូរ {saat}។',
+    kilmadim: 'ខ្ញុំមិនបានសឡាត',
+    gunTamam: '{gun}: គ្រប់ទាំងប្រាំពេល',
+    gec: 'បានសម្គាល់ {vakit}។ ហួសពេលកំណត់ ដូច្នេះមិនរាប់ក្នុងនិរន្តរភាពទេ។',
+  },
   durumAlani: {
     gizle: 'លាក់ការជូនដំណឹងផ្សេងទៀត',
     dahaFazlaErisim: cogul({ other: 'ការជូនដំណឹង {n} ទៀត៖ {liste}' }),

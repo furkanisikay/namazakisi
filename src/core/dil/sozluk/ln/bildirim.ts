@@ -60,6 +60,8 @@ export const bildirim: Sozluk['bildirim'] = {
   },
   gunSonu: {
     baslik: 'Lɛlɔ esili naino te · mokoba',
-    govde: 'Soki botii elembo na losambo oyo bosambeli liboso mokɔlɔ esila, mokoba na bino ekokoba.',
+    tekBaslik: '{gun} · {vakit} ezali na elembo te',
+    govde: 'Soki bosambeli yango, botia elembo. Ntango ya nsuka: ebandeli ya Dhuhr.',
   },
+  geceSorusu: { baslik: 'Bosambeli Isha?' },
 };

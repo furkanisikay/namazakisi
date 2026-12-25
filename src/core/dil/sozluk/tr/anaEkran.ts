@@ -47,6 +47,13 @@ export const anaEkran = {
     tamGunEki: cogul({ one: 'beş vakit tamam · +{n} puan', other: 'beş vakit tamam · +{n} puan' }),
     nafileErisim: '{ad}, nafile, {durum}. Ayrıntı için dokunun.',
   },
+  /** Sabah sorusu: dünden işaretsiz kalan vakit (`home/DunEksikKarti`). */
+  dunEksik: {
+    soru: 'Kıldıysanız işaretleyin. Son: öğlenin girişi, {saat}.',
+    kilmadim: 'Kılmadım',
+    gunTamam: '{gun}: beş vakit tamam',
+    gec: '{vakit} kaydınıza eklendi. O günün süresi dolduğu için seriye sayılmadı.',
+  },
   durumAlani: {
     gizle: 'Diğer uyarıları gizleyin',
     dahaFazlaErisim: cogul({ one: '{n} uyarı daha: {liste}', other: '{n} uyarı daha: {liste}' }),

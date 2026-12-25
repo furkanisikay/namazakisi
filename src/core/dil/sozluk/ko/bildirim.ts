@@ -57,6 +57,8 @@ export const bildirim: Sozluk['bildirim'] = {
   },
   gunSonu: {
     baslik: '오늘 예배를 다 표시하지 않았습니다 · 연속 기록',
-    govde: '하루가 끝나기 전에 드린 예배를 표시하면 연속 기록이 이어집니다.',
+    tekBaslik: '{gun} · {vakit} 미표시',
+    govde: '예배를 드렸다면 표시하세요. 기한은 정오 예배 시작까지입니다.',
   },
+  geceSorusu: { baslik: '밤 예배를 드리셨나요?' },
 };

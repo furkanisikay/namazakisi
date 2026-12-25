@@ -11,9 +11,10 @@
  * SAF: store'a, native'e ve `new Date()`'e bagimli DEGIL (`simdi` enjekte).
  */
 import { SERI_SOZU } from '../data/SeriSozu';
-import { metin } from '../dil/aktifDil';
+import { bicim, metin } from '../dil/aktifDil';
 import { hadisGosterilir } from '../icerik/nassDili';
-import { tarihiISOFormatinaCevir } from '../utils/TarihYardimcisi';
+import type { VakitAdi } from '../types';
+import { gunAdiniAl, tarihiISOFormatinaCevir } from '../utils/TarihYardimcisi';
 import type { ImsakSaglayici } from './seriGunSonu';
 import { gunTamMi } from './gunTamMi';
 
@@ -21,6 +22,11 @@ import { gunTamMi } from './gunTamMi';
 export const GUN_SONU_ESKI_ID = 'gun_sonu_hatirlatici';
 /** Tarihli tetik kimligi: `gun_sonu_hatirlatici_<seriGunu>`. */
 export const GUN_SONU_ID_ONEKI = `${GUN_SONU_ESKI_ID}_`;
+
+/** Gece sorusunun kimligi: `gun_sonu_hatirlatici_gece_<gun>` (ayni onek, ayni temizlik). */
+export const GECE_SORUSU_ID_ONEKI = `${GUN_SONU_ID_ONEKI}gece_`;
+
+const GUN_VAKITLERI: readonly VakitAdi[] = ['imsak', 'ogle', 'ikindi', 'aksam', 'yatsi'];
 
 /**
  * Kac seri gunu ileri planlanir.
@@ -68,6 +74,28 @@ export interface GunSonuTetigi {
  * bu bir isaretleme hatirlatmasidir, ibadete cagri degil.
  */
 export const gunSonuBasligi = (): string => metin().bildirim.gunSonu.baslik;
+
+/** Tek tetiğin metni ve (tek vakit eksikse) "Kıldım" düğmesinin işaretleyeceği vakit. */
+export interface GunSonuIcerigi {
+  baslik: string;
+  govde: string;
+  vakit?: VakitAdi;
+}
+
+/**
+ * Bir ya da iki eksik vakit adıyla söylenir. Daha çok eksikte (ileri günler dahil) genel metin
+ * kalır: vakitleri tek tek saymak suçlama gibi durur ve tek düğmeyle cevaplanamaz.
+ */
+export function gunSonuIcerigi(seriGunu: string, kilinan: readonly VakitAdi[] | undefined): GunSonuIcerigi {
+  const m = metin().bildirim.gunSonu;
+  const eksik = GUN_VAKITLERI.filter((v) => !(kilinan ?? []).includes(v));
+  if (eksik.length === 0 || eksik.length > 2) {
+    return { baslik: gunSonuBasligi(), govde: gunSonuGovdesi() };
+  }
+  const gun = gunAdiniAl(seriGunu);
+  const vakit = eksik.map((v) => metin().vakit.adlar[v]).join(', ');
+  return { baslik: bicim(m.tekBaslik, { gun, vakit }), govde: m.govde, ...(eksik.length === 1 && { vakit: eksik[0] }) };
+}
 
 /** Gövde; seri sözü (hadis) yalnız `HADIS_DILLERI`'nde eklenir. */
 export const gunSonuGovdesi = (): string => {

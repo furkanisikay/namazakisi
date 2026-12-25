@@ -47,6 +47,12 @@ export const anaEkran: Sozluk['anaEkran'] = {
     tamGunEki: cogul({ one: 'Swala zote tano · pointi +{n}', other: 'Swala zote tano · pointi +{n}' }),
     nafileErisim: '{ad}, nafila, {durum}. Gusa kwa maelezo.',
   },
+  dunEksik: {
+    soru: 'Kama umeiswali, iwekee alama. Mwisho: kuingia kwa Adhuhuri, {saat}.',
+    kilmadim: 'Sikuswali',
+    gunTamam: '{gun}: Swala zote tano',
+    gec: '{vakit} imewekwa alama. Muda ulikuwa umepita, hivyo haihesabiwi kwenye mfululizo.',
+  },
   durumAlani: {
     gizle: 'Ficha tahadhari nyingine',
     dahaFazlaErisim: cogul({ one: 'Tahadhari {n} zaidi: {liste}', other: 'Tahadhari {n} zaidi: {liste}' }),

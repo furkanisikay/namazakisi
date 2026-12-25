@@ -22,6 +22,9 @@
  * once ses cikarip kullaniciyi uyandiriyordu. Kilinmislik = YALNIZ namaz kaydi
  * (seri motoruyla ayni kaynak; bkz. `gunSonuKilinanlariOku`); defter (#298) AYNI okuyucuyu kullanir.
  *
+ * GECE SORUSU (`core/seri/geceSorusuPlani`) ayni turda, ayni onekle kurulur: yatsi isaretsizse
+ * son hatirlatmadan sonra bir kez sessizce sorulur. Muhafiz ayari degisince de tazelenir.
+ *
  * STORE'A BAGLI DEGILDIR: ayar verilmezse ham depolamadan okunur (arka planda
  * Redux yoktur). Imsak kaynagi koordinat (arka plan/headless) ya da hazir bir
  * saglayici (uygulama icinde hidrate edilmis hesaplayici) olabilir.
@@ -30,15 +33,13 @@ import { hatirlatmaKurulabilirMi } from '../../data/local/LocalCihazRoluServisi'
 import * as Notifications from 'expo-notifications';
 import { bildirimleriTopluIptalEt, tazePlanliBildirimOkuyucu, type PlanliBildirimOkuyucu } from './planliBildirimOkuyucu';
 import { Platform } from 'react-native';
-import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Logger } from '../../core/utils/Logger';
-import { DEPOLAMA_ANAHTARLARI, NamazAdi } from '../../core/constants/UygulamaSabitleri';
+import { BILDIRIM_SABITLERI, NamazAdi } from '../../core/constants/UygulamaSabitleri';
 import { gunEkle, tarihiISOFormatinaCevir } from '../../core/utils/TarihYardimcisi';
 import type { VakitAdi } from '../../core/types';
 import {
-  gunSonuBasligi,
   GUN_SONU_ESKI_ID,
-  gunSonuGovdesi,
+  gunSonuIcerigi,
   GUN_SONU_PLAN_GUN_SAYISI,
   gunSonuKimligindenGun,
   gunTamYuklemi,
@@ -46,18 +47,27 @@ import {
   type GunSonuPlanAyarlari,
   type GunSonuTetigi,
 } from '../../core/seri/gunSonuPlani';
+import { geceSorusuPlaniOlustur, type GeceSorusu } from '../../core/seri/geceSorusuPlani';
+import { metin } from '../../core/dil/aktifDil';
 import type { ImsakSaglayici } from '../../core/seri/seriGunSonu';
 import { localSeriAyarlariniGetir } from '../../data/local/LocalSeriServisi';
 import {
   kayitDegistiDinleyicisiEkle,
   localTarihAraligindakiNamazlariGetir,
 } from '../../data/local/LocalNamazServisi';
+import { hamKoordinatOku } from '../../data/local/LocalKoordinatOkuyucu';
+import { geceSessizliginiOku } from '../../data/local/LocalGeceSessizligiOkuyucu';
+import { muhafizDurumunuOku } from '../../data/local/LocalMuhafizOkuyucu';
 import { ozelGunSuzgeciniOku } from '../../data/local/LocalOzelGunOkuyucu';
+import { bildirimKategorileriniGarantile } from './bildirimKategorileri';
+import { muhafizPlaniDinleyicisiniAyarla } from './muhafizPlaniGozlemcisi';
 import { koordinattanImsakSaglayici } from './SeriSayacHazirlayici';
 
 /** Planin okudugu ayarlar (`SeriAyarlari` ile yapisal uyumlu). */
 export interface GunSonuAyarlari extends GunSonuPlanAyarlari {
   gunSonuBildirimAktif: boolean;
+  /** Gece yatsı sorusu (`core/seri/geceSorusuPlani`); gün sonundan bağımsız açılır. */
+  geceSorusuAktif?: boolean;
 }
 
 /**
@@ -180,14 +190,19 @@ async function iptalEt(kimlikler: string[]): Promise<void> {
   await bildirimleriTopluIptalEt([...new Set([GUN_SONU_ESKI_ID, ...kimlikler])], 'GunSonuHatirlatici');
 }
 
-async function tetikPlanla(tetik: GunSonuTetigi): Promise<void> {
+async function tetikPlanla(tetik: GunSonuTetigi, kilinan: readonly VakitAdi[] | undefined): Promise<void> {
   try {
+    const { baslik, govde, vakit } = gunSonuIcerigi(tetik.seriGunu, kilinan);
     await Notifications.scheduleNotificationAsync({
       identifier: tetik.kimlik,
       content: {
-        title: gunSonuBasligi(),
-        body: gunSonuGovdesi(),
+        title: baslik,
+        body: govde,
         sound: true,
+        // Tek vakit eksikse "Kildim" dugmesi: isaret `tarih`e yazilir, imsaktan sonra basilsa da.
+        ...(vakit
+          ? { categoryIdentifier: BILDIRIM_SABITLERI.KATEGORI.MUHAFIZ, data: { tip: 'gunSonu', vakit, tarih: tetik.seriGunu } }
+          : {}),
       },
       trigger: {
         type: Notifications.SchedulableTriggerInputTypes.DATE,
@@ -197,6 +212,41 @@ async function tetikPlanla(tetik: GunSonuTetigi): Promise<void> {
   } catch (error) {
     // Tek bir gunun planlamasi patlarsa KALANLAR yine kurulmali.
     Logger.error('GunSonuHatirlatici', 'Bildirim planlanamadi', error);
+  }
+}
+
+/** Android'de sessizlik kanaldan gelir: LOW onem ses ve titresim uretmez, ekrana dusmez. */
+async function sessizKanaliKur(): Promise<void> {
+  if (Platform.OS !== 'android') return;
+  await Notifications.setNotificationChannelAsync(BILDIRIM_SABITLERI.KANALLAR.SESSIZ_SORU, {
+    name: metin().bildirim.geceSorusu.baslik,
+    importance: Notifications.AndroidImportance.LOW,
+    enableVibrate: false,
+    sound: null,
+  });
+}
+
+async function geceSorusunuPlanla(soru: GeceSorusu): Promise<void> {
+  try {
+    const m = metin().bildirim;
+    await Notifications.scheduleNotificationAsync({
+      identifier: soru.kimlik,
+      content: {
+        title: m.geceSorusu.baslik,
+        body: m.yatis.tekSuruyor,
+        sound: false,
+        interruptionLevel: 'passive',
+        categoryIdentifier: BILDIRIM_SABITLERI.KATEGORI.MUHAFIZ,
+        data: { tip: 'gunSonu', vakit: 'yatsi', tarih: soru.gun },
+      },
+      trigger: {
+        type: Notifications.SchedulableTriggerInputTypes.DATE,
+        date: soru.an,
+        channelId: BILDIRIM_SABITLERI.KANALLAR.SESSIZ_SORU,
+      },
+    });
+  } catch (error) {
+    Logger.error('GunSonuHatirlatici', 'Gece sorusu planlanamadi', error);
   }
 }
 
@@ -215,22 +265,25 @@ async function planlamayiCalistir(
 
   const bekleyenler = await bekleyenKimlikleriOku(okuyucu);
 
-  if (!ayarlar.gunSonuBildirimAktif || !(await hatirlatmaKurulabilirMi())) {
+  const { gunSonuBildirimAktif: gunSonuAcik, geceSorusuAktif: geceAcik } = ayarlar;
+  if ((!gunSonuAcik && !geceAcik) || !(await hatirlatmaKurulabilirMi())) {
     await iptalEt(bekleyenler ?? []);
     return;
   }
 
   const saglayici = saglayiciyaCevir(imsakKaynagi);
   const gunSayisi = gunSonuPlanGunSayisi();
-  const tamMi = gunTamYuklemi(await gunSonuKilinanlariOku(gunSayisi, simdi), ayarlar.tamGunEsigi);
+  const kilinanlar = await gunSonuKilinanlariOku(gunSayisi, simdi);
+  const tamMi = gunTamYuklemi(kilinanlar, ayarlar.tamGunEsigi);
 
   // Otomatik modda konum yoksa ve zaten TARIHLI bir plan kuruluysa onu koru:
   // gecici bir koordinat okuma hatasi (headless yol) imsak-temelli dogru plani
   // 04:00 fallback'iyle EZMEMELI. Plan yoksa (ilk kurulum / eski DAILY) fallback'le kur.
   if (
+    gunSonuAcik &&
     !saglayici &&
     ayarlar.gunSonuBildirimModu !== 'sabit' &&
-    (bekleyenler ?? []).some((k) => k !== GUN_SONU_ESKI_ID)
+    (bekleyenler ?? []).some((k) => gunSonuKimligindenGun(k) !== null)
   ) {
     Logger.info('GunSonuHatirlatici', 'Konum yok, mevcut plan korunuyor');
     // Plan korunur ama gunu TAMAMLANMIS tetik kalmamali (konum yokken de).
@@ -249,38 +302,37 @@ async function planlamayiCalistir(
   }
 
   const ozelGundeMi = await ozelGunSuzgeciniOku();
-  const plan = gunSonuPlaniOlustur({
-    simdi,
-    ayarlar,
-    imsakSaglayici: saglayici ?? (() => null),
-    gunSayisi,
-    gunAtlanirMi: ozelGundeMi,
-    gunTamMi: tamMi,
-  });
+  const plan = gunSonuAcik
+    ? gunSonuPlaniOlustur({
+        simdi,
+        ayarlar,
+        imsakSaglayici: saglayici ?? (() => null),
+        gunSayisi,
+        gunAtlanirMi: ozelGundeMi,
+        gunTamMi: tamMi,
+      })
+    : [];
+  const koordinat = geceAcik ? await hamKoordinatOku() : null;
+  const sorular = koordinat
+    ? geceSorusuPlaniOlustur({
+        koordinat,
+        simdi,
+        muhafiz: await muhafizDurumunuOku(),
+        geceSessizligi: await geceSessizliginiOku(),
+        yatsiKilindiMi: (gun) => !!kilinanlar[gun]?.includes('yatsi'),
+        gunAtlanirMi: ozelGundeMi,
+      })
+    : [];
 
   await iptalEt(bekleyenler ?? []);
+  if (plan.length + sorular.length > 0) await bildirimKategorileriniGarantile();
   for (const tetik of plan) {
-    await tetikPlanla(tetik);
+    await tetikPlanla(tetik, kilinanlar[tetik.seriGunu]);
   }
-}
-
-/**
- * Konum anahtari birincil, eski kayitlar icin muhafiz blob'u yedek. `ArkaplanGorevServisi.
- * arkaplandaKoordinatOku`'nun IKIZI: o modulu import etmek native kopru grafigini (gorev
- * yoneticisi, muhafiz) bu servise ve onu yukleyen her teste cekerdi. Kural degisirse ikisini birlikte degistir.
- */
-async function hamKoordinatOku(): Promise<{ lat: number; lng: number } | null> {
-  for (const anahtar of [DEPOLAMA_ANAHTARLARI.KONUM_AYARLARI, DEPOLAMA_ANAHTARLARI.MUHAFIZ_AYARLARI]) {
-    try {
-      const ham = await AsyncStorage.getItem(anahtar);
-      if (!ham) continue;
-      const k = (JSON.parse(ham) as { koordinatlar?: { lat: number; lng: number } } | null)?.koordinatlar;
-      if (k && Number.isFinite(k.lat) && Number.isFinite(k.lng) && !(k.lat === 0 && k.lng === 0)) return k;
-    } catch {
-      // bozuk kayit: siradaki kaynaga gec
-    }
+  if (sorular.length > 0) await sessizKanaliKur();
+  for (const soru of sorular) {
+    await geceSorusunuPlanla(soru);
   }
-  return null;
 }
 
 /** `LocalNamazServisi` adli yuva — ayni adla yeniden kayit COGALTMAZ (idempotent). */
@@ -292,9 +344,21 @@ const DINLEYICI_ADI = 'gunSonu';
  * tetigi de kalkmali. Koordinat HAM depodan okunur (headless'ta hesaplayici bostur).
  */
 export function gunSonuDinleyicisiniBaslat(): void {
-  kayitDegistiDinleyicisiEkle(DINLEYICI_ADI, () => {
+  const tazele = () => {
     void hamKoordinatOku()
       .then((koordinat) => gunSonuHatirlatmalariniGuncelle(koordinat))
       .catch(() => undefined);
-  });
+  };
+  kayitDegistiDinleyicisiEkle(DINLEYICI_ADI, tazele);
+  // Gece sorusu yatsi hatirlatmasina baglidir. Muhafiz her turda haber verir; yalniz yatsi satiri
+  // ya da gece sessizligi degistiyse yeniden planlanir (ilk haber acilis planina aittir).
+  let sonMuhafiz: string | null = null;
+  muhafizPlaniDinleyicisiniAyarla(({ aktif, matris }) => {
+    void geceSessizliginiOku().then((gece) => {
+      const yeni = JSON.stringify([aktif, matris?.yatsi, gece]);
+      const degisti = sonMuhafiz !== null && sonMuhafiz !== yeni;
+      sonMuhafiz = yeni;
+      if (degisti) tazele();
+    });
+  }, DINLEYICI_ADI);
 }

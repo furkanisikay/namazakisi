@@ -376,6 +376,7 @@ export const hatirlatma: Sozluk['hatirlatma'] = {
     dakika: 'Daqiiqaa',
     yatsiOnce: "Ishaa'ii{saat} dura ta'uu hin danda'u.",
     imsakSonra: "Subhii{saat} booda ta'uu hin danda'u.",
+    geceSorusuOzet: "Yaadachiisa Ishaa'ii isa dhumaa booda al tokko, sagalee malee gaafata",
   },
   vakitSayaci: {
     yokMetin: 'Lakkoofsi duubaa salaataa bilbila kana irratti hin jiru',
