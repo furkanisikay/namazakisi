@@ -1,0 +1,9 @@
+# tohum: yatsieksik
+# hazirlik: gece-uzaktan
+# Baska cihazdan (saat, bilgisayar) "Kıldım": uygulama kapaliyken bildirimin KENDI dugmesi calisir
+# (34-uzaktan-once, -basinca, -ertesi-sabah; yazilan kayit 34-uzaktan-kayit.txt).
+appId: com.furkanisikay.namazakisi
+---
+- runFlow: _acilis.yaml
+- waitForAnimationToEnd:
+    timeout: 5000

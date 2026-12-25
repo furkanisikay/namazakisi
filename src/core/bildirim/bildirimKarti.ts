@@ -10,6 +10,7 @@
 import { aktifDil, bicim, metin, sayili } from '../dil/aktifDil';
 import { dakikaKisa, dakikaUzun } from '../dil/sure';
 import { davetSozu, sozuAyir, type DavetSozu } from '../icerik/davetSozu';
+import { kartaSigar } from '../icerik/kartSigma';
 import { NAFILE_ADLARI, type NafileTuru } from '../nafile/nafileTipleri';
 import type { VakitAdi } from '../types';
 import { VAKIT_ADLARI } from '../utils/muhafizMetinYardimcisi';
@@ -111,7 +112,8 @@ export function uyariKarti(u: KartUyarisi): BildirimKarti {
       return { ust: ad, buyuk: kalanSatiri(u.uyari.olcuDk), gok, ...gecenPay(u) };
     }
     case 'cuma_hatirlatma':
-      return { ust: p0, buyuk: kalanSatiri(u.uyari.kalanDk), gok: 'yesil', sekil: 'cami' };
+      // Çağrı ile ayet birlikte sığmıyorsa kart çağrıyı yazar; ayet bildirimin kendi gövdesinde kalır.
+      return { ust: p0, buyuk: kalanSatiri(u.uyari.kalanDk), ...(!kartaSigar(u.mesaj) && { cumle: u.mesaj.split('\n')[0] }), gok: 'yesil', sekil: 'cami' };
     case 'camiye_git':
       return { ust: iki(p0, p2), buyuk: p1 ?? p0, gok, sekil: 'yol' };
     case 'takvim_cakisma':

@@ -207,12 +207,15 @@ object CamiBildirimleri {
         val m = ctx.dildeBaglam()
         val (tarih, vakit) = TUR.find(tur)?.let { it.groupValues[2] to it.groupValues[3].ifEmpty { "ogle" } } ?: (null to null)
         val baslik = m.getString(R.string.camigeofence_govde_mod).trimEnd('.', '。', '।', '۔', '።', '།', '។')
-        val saat = android.text.format.DateFormat.getTimeFormat(m).format(java.util.Date(bitisMs))
+        val saatYaz = { ms: Long -> android.text.format.DateFormat.getTimeFormat(m).format(java.util.Date(ms)) }
+        val saat = saatYaz(bitisMs)
+        val aralik = "${saatYaz(System.currentTimeMillis())} – $saat"
+        val sesNotu = "Ses $saat olunca kendiliğinden açılır."
         val soz = if (turkceMi(ctx)) SessizSozleri.sec(SessizSozleri.NAMAZDA, tur) else null
         val b = NotificationCompat.Builder(ctx, KANAL_DURUM)
             .setSmallIcon(R.drawable.ic_namaz_modu)
             .setContentTitle(baslik)
-            .setContentText(if (soz != null) "${soz.first}. ${soz.second}" else saat)
+            .setContentText(if (soz != null) "${soz.first}. $sesNotu" else aralik)
             .setPriority(NotificationCompat.PRIORITY_LOW)
             .setOnlyAlertOnce(true)
             .setSilent(true)
@@ -227,7 +230,7 @@ object CamiBildirimleri {
             ust = if (soz != null) "Namazdasın" else m.getString(R.string.camigeofence_mod_kural_adi),
             buyuk = soz?.first ?: baslik,
             cumle = soz?.second.orEmpty(),
-            kunye = if (soz != null) "Ses $saat olunca kendiliğinden açılır." else saat,
+            kunye = if (soz != null) sesNotu else aralik,
             gok = if (tur.startsWith("cuma")) "yesil" else KartVerisi.vakitGogu(vakit.orEmpty()),
             sekil = "namazda",
         )

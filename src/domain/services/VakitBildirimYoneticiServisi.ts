@@ -11,11 +11,9 @@ import { davetSozu, ikiSatir } from '../../core/icerik/davetSozu';
 import { VAKIT_BILDIRIM_ICERIKLERI, VakitBildirimTipi } from '../../core/data/VakitBildirimIcerikleri';
 import { BILDIRIM_SABITLERI } from '../../core/constants/UygulamaSabitleri';
 import { vakitGirdiBasligi } from '../../core/otomasyon/anahtarKelimeler';
+import { kartaSigar } from '../../core/icerik/kartSigma';
 import { vakitBildirimKanalId, vakitIosSesi, type VakitBildirimSesleri } from '../../core/bildirim/vakitBildirimSesi';
 import { vakitKanallariniHazirla } from './VakitKanalServisi';
-
-/** Açık bildirimin gösterebildiği metin (karakter); aşan mealler havuzdan elenir. */
-const BILDIRIME_SIGAN_METIN = 330;
 
 export class VakitBildirimYoneticiServisi {
     private static instance: VakitBildirimYoneticiServisi;
@@ -117,7 +115,7 @@ export class VakitBildirimYoneticiServisi {
         // Bildirime sığmayan meal seçilmez: ayet yarıda kesilmesin.
         // Dört günde bir ayet ya da hadis; öbür günler o günün sözü (yalnız Türkçe, yoksa hep havuz).
         const soz = ozelGovde || zaman.getDate() % 4 === 0 ? null : davetSozu(vakit, zaman);
-        const icerikHavuzu = VAKIT_BILDIRIM_ICERIKLERI[vakit].filter((i) => i.metin.length <= BILDIRIME_SIGAN_METIN);
+        const icerikHavuzu = VAKIT_BILDIRIM_ICERIKLERI[vakit].filter((i) => kartaSigar(i.metin, i.kaynak));
         const icerik = icerikHavuzu[Math.floor(Math.random() * icerikHavuzu.length)];
 
         // Başlık SABİT önekli: Samsung Rutinler "Bildirim alındığında" koşulunun

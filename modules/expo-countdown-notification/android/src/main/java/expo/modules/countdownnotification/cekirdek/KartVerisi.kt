@@ -59,6 +59,24 @@ data class KartVerisi(
             return temiz.substring(0, i).trim() to temiz.substring(i).trim().replace(Regex("^[—-]\\s*"), "")
         }
 
+        /** Cümle sonu; ardından küçük harf gelirse kısaltmadır ("15 Min. bis"). Çince ve Japoncada boşluk yoktur. */
+        private val CUMLE_SONU = Regex("(?<=[.!?؟۔।။።។])\\s+(?=[^\\p{Ll}])|(?<=[。！？])(?=.)")
+
+        /**
+         * Açık karta sığdırmak için denenecek (cümle, künye) çiftleri: önce tamamı, sonra sondan birer TAM
+         * cümle eksiği. Künyesi olan cümle (ayet, hadis) eksilmez.
+         */
+        fun kisaltmalar(cumle: String, kunye: String): List<Pair<String, String>> {
+            val uzun = kunye.ifEmpty { cumle }
+            val parcalar = uzun.split(CUMLE_SONU).filter { it.isNotBlank() }
+            if (parcalar.size < 2) return listOf(cumle to kunye)
+            var kalan = uzun
+            return listOf(cumle to kunye) + parcalar.drop(1).reversed().map { son ->
+                kalan = kalan.trimEnd().removeSuffix(son.trimEnd()).trimEnd()
+                if (kunye.isEmpty()) kalan to "" else cumle to kalan
+            }
+        }
+
         /** Sayaç kimliğinin sonundaki vakit (`<önek><tarih>_<vakit>`) → gökyüzü. */
         fun sayacGogu(tema: String, id: String): String = when (tema) {
             "iftar" -> "aksam"
