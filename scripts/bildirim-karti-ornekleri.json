@@ -645,5 +645,35 @@
       "buyuk": "礼拝の時間です",
       "gok": "ikindi"
     }
+  },
+  {
+    "ad": "de-muhasebe",
+    "dil": "de",
+    "baslik": "Heute 1/5 · Fajr, Dhuhr, Asr, Maghrib nicht markiert",
+    "govde": "Öffnen Sie die App, um Ihre verrichteten Gebete zu prüfen und zu markieren. Wenn Sie nicht markieren, wird es am Ende des Gebetstages als Nachholgebet eingetragen.",
+    "kart": {
+      "ust": "Tagesende",
+      "buyuk": "Heute 1/5",
+      "cumle": "Fajr, Dhuhr, Asr, Maghrib nicht markiert",
+      "kunye": "Öffnen Sie die App, um Ihre verrichteten Gebete zu prüfen und zu markieren. Wenn Sie nicht markieren, wird es am Ende des Gebetstages als Nachholgebet eingetragen.",
+      "gok": "yatsi",
+      "sekil": "bes",
+      "sayi": 1
+    }
+  },
+  {
+    "ad": "ml-muhasebe",
+    "dil": "ml",
+    "baslik": "ഇന്ന് 4/5 · ളുഹർ അടയാളപ്പെടുത്തിയിട്ടില്ല",
+    "govde": "നമസ്കരിച്ചെങ്കിൽ അടയാളപ്പെടുത്തുക. അടയാളപ്പെടുത്തിയില്ലെങ്കിൽ നമസ്കാര ദിവസം അവസാനിക്കുമ്പോൾ അവ ഖളാഅ് ആയി ചേർക്കും.",
+    "kart": {
+      "ust": "ദിവസാവസാനം",
+      "buyuk": "ഇന്ന് 4/5",
+      "cumle": "ളുഹർ അടയാളപ്പെടുത്തിയിട്ടില്ല",
+      "kunye": "നമസ്കരിച്ചെങ്കിൽ അടയാളപ്പെടുത്തുക. അടയാളപ്പെടുത്തിയില്ലെങ്കിൽ നമസ്കാര ദിവസം അവസാനിക്കുമ്പോൾ അവ ഖളാഅ് ആയി ചേർക്കും.",
+      "gok": "yatsi",
+      "sekil": "bes",
+      "sayi": 4
+    }
   }
 ]
