@@ -82,7 +82,7 @@ internal object KartSahnesi {
             when (kart.sekil) {
                 "konum" -> {
                     cami(merkez + 14, h * .86f, s * .8f, false)
-                    igne(merkez - if (genis) 44 else 30, h * .88f, if (genis) 1.6f else .85f)
+                    igne(merkez - if (genis) 26 else 30, h * .88f, if (genis) 1.6f else .85f)
                 }
                 "yol" -> {
                     cami(merkez + 14, h * .84f, s * .85f, true)
@@ -104,7 +104,7 @@ internal object KartSahnesi {
         private fun gokCismi() {
             val p = (kart.ilerleme ?: .3).toFloat()
             if (gece()) {
-                hilal(merkez - if (genis) 46 else 34, h * .27f, if (genis) 14f else 7.5f)
+                hilal(merkez - if (genis) 28 else 34, h * .27f, if (genis) 14f else 7.5f)
                 return
             }
             if (kart.gok == "yesil") return
@@ -114,7 +114,8 @@ internal object KartSahnesi {
                 else -> .17f to .34f
             }
             val y = h * (bas + (son - bas) * p)
-            val x = merkez - if (genis) 40 else 32
+            // Açık kartta yazı alanı (kart_genis: sağdan 100dp) hâlenin solunda biter.
+            val x = merkez - if (genis) 22 else 32
             val r = if (genis) 15f else 8f
             daire(x, y, r * 1.6f, renk.first, .25f)
             daire(x, y, r, renk.first)
@@ -185,13 +186,13 @@ internal object KartSahnesi {
             }
         }
 
-        /** Beş daire: kılınan dolu ve işaretli, kalan boş halka. */
+        /** Beş daire (açık kartta en altta, yazının altındaki şeritte): kılınan dolu ve işaretli, kalan boş halka. */
         private fun besVakit() {
             val r = if (genis) 11f else 6.5f
             val ara = if (genis) 28f else 16.5f
             for (i in 0 until 5) {
                 val x = EN - (if (genis) 28f else 15f) - (4 - i) * ara
-                val y = h * if (genis) .72f else .5f
+                val y = if (genis) h - 25f else h * .5f
                 if (i < kart.sayi) {
                     daire(x, y, r, SARI)
                     tik(x, y, r, 0xFF3B2A00.toInt())
@@ -206,7 +207,7 @@ internal object KartSahnesi {
             val en = if (genis) 150f else 88f
             val boy = if (genis) 16f else 11f
             val x = EN - en - 16
-            val y = h * if (genis) .7f else .4f
+            val y = if (genis) h - 33f else h * .4f
             dolu(0x47FFFFFF)
             t.drawRoundRect(x, y, x + en, y + boy, boy / 2, boy / 2, firca)
             dolu(SARI)

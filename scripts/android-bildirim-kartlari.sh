@@ -23,7 +23,7 @@ cek() { # <dosya> <sira listesi> <duz>
   sleep 1
 }
 
-# Uc bildirim: en ustteki acik, digerleri kapali cizilir (dorduncude Android gruplar).
+# Uc bildirim: en ustteki acik, digerleri kapali cizilir (alici her birini ayri gruba koyar).
 # Golgelikte sira yenilik/oneme gore; ucer ucer donmek her karti iki halde de gosterir.
 SAYI=$(node -p "require('./$ORNEKLER').length")
 AD() { node -p "require('./$ORNEKLER')[$1].ad"; }
@@ -34,4 +34,11 @@ done
 for ((i = 0; i + 2 < SAYI; i += 3)); do
   cek "$(printf 'kapali-%02d' "$i")" "$i,$((i + 1)),$((i + 2))" false
 done
+# Buyuk yazi ayarinda da kesilme olmamali (son hatirlatma, takvim, ayet, konum).
+if [ "$TEMA" = koyu ]; then
+  adb shell settings put system font_scale 1.3
+  sleep 3
+  for i in 0 4 13 17 19 28 30 32; do cek "buyuk-$(printf %02d "$i")-$(AD "$i")" "$i" false; done
+  adb shell settings put system font_scale 1.0
+fi
 adb logcat -d 2>/dev/null | grep -iE "BildirimKarti|Bad notification|RemoteViews" | tail -20 || true

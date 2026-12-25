@@ -47,7 +47,8 @@ object BildirimKarti {
         val rtl = m.resources.configuration.layoutDirection == View.LAYOUT_DIRECTION_RTL
         val sifir = ArayuzDili.rakamSifiri(context)
         val dar = gorunum(context, kart, genis = false, rtl, sifir, sayacTabani)
-        val genis = gorunum(context, kart, genis = true, rtl, sifir, sayacTabani)
+        val tavan = if (bildirim.actions.isNullOrEmpty()) BOY_TAVANI else BOY_TAVANI_DUGMELI
+        val genis = gorunum(context, kart, genis = true, rtl, sifir, sayacTabani, tavan)
         Notification.Builder.recoverBuilder(context, bildirim)
             .setStyle(Notification.DecoratedCustomViewStyle())
             .setCustomContentView(dar)
@@ -69,6 +70,7 @@ object BildirimKarti {
         rtl: Boolean,
         sifir: Char,
         sayacTabani: Long?,
+        tavanDp: Int = 0,
     ): RemoteViews {
         val v = RemoteViews(context.packageName, if (genis) R.layout.kart_genis else R.layout.kart_dar)
         v.setImageViewResource(R.id.kart_zemin, ZEMINLER[kart.gok] ?: R.drawable.kart_zemin_yesil)
@@ -86,10 +88,7 @@ object BildirimKarti {
         } else {
             val buyuk = rakamlariYerellestir(kart.buyuk, sifir)
             v.setTextViewText(R.id.kart_buyuk, buyuk)
-            if (genis) {
-                val boyut = BUYUK_BOYLARI.firstOrNull { olcu.satir(buyuk, it, olcu.alanDp - 88, kalin = true) <= 2 } ?: BUYUK_BOYLARI.last()
-                v.setTextViewTextSize(R.id.kart_buyuk, TypedValue.COMPLEX_UNIT_SP, boyut)
-            } else if (olcu.satir(buyuk, 14f, olcu.alanDp - 108, kalin = true) > 1) {
+            if (!genis && olcu.satir(buyuk, 14f, olcu.alanDp - 108, kalin = true) > 1) {
                 // Uzun satır sahnenin önüne taşar (punto 11'e inip kesilmesin).
                 val (bas, son) = olcu.px(12) to olcu.px(36)
                 v.setViewPadding(R.id.kart_metin, if (rtl) son else bas, olcu.px(4), if (rtl) bas else son, olcu.px(3))
@@ -100,14 +99,23 @@ object BildirimKarti {
             val kunye = rakamlariYerellestir(kart.kunye, sifir)
             metin(v, R.id.kart_cumle, cumle)
             metin(v, R.id.kart_kunye, kunye)
-            // Uzun söz (ayet, hadis) sahnenin yanına sığmaz: bütün genişliği alır, sahne koyulaşır.
-            if (olcu.satir(cumle, 14f, olcu.alanDp - 116) > 5 || olcu.satir(kunye, 12f, olcu.alanDp - 116) > 3) {
+            val serit = kart.sekil in SERITLI
+            val d = olcu.sigdir(if (sayacTabani == null) rakamlariYerellestir(kart.buyuk, sifir) else "", cumle, kunye, serit, tavanDp)
+            if (sayacTabani == null) v.setTextViewTextSize(R.id.kart_buyuk, TypedValue.COMPLEX_UNIT_SP, d.buyukSp)
+            v.setTextViewTextSize(R.id.kart_cumle, TypedValue.COMPLEX_UNIT_SP, d.boy.cumleSp)
+            v.setTextViewTextSize(R.id.kart_kunye, TypedValue.COMPLEX_UNIT_SP, d.boy.kunyeSp)
+            v.setInt(R.id.kart_cumle, "setMaxLines", d.cumleSatiri)
+            if (serit || d.boy.tamEn) {
                 v.setViewPadding(R.id.kart_cumle, 0, 0, 0, 0)
                 v.setViewPadding(R.id.kart_kunye, 0, 0, 0, 0)
-                v.setInt(R.id.kart_golge, "setBackgroundColor", 0x80000000.toInt())
-                val uzun = olcu.satir(cumle, 13f, olcu.alanDp - 32) > 7
-                v.setTextViewTextSize(R.id.kart_cumle, TypedValue.COMPLEX_UNIT_SP, if (uzun) 12f else 13f)
-                if (uzun) v.setTextViewTextSize(R.id.kart_kunye, TypedValue.COMPLEX_UNIT_SP, 10.5f)
+            }
+            if (serit) {
+                val yan = olcu.px(16)
+                v.setViewPadding(R.id.kart_govde, yan, olcu.px(14), yan, olcu.px(SERIT_BOSLUGU))
+            } else if (d.boy.tamEn) {
+                // Uzun söz (ayet, hadis) sahnenin önüne yazılır: sahne solar, zemin koyulaşır.
+                v.setInt(R.id.kart_sahne, "setImageAlpha", 90)
+                v.setInt(R.id.kart_golge, "setBackgroundResource", R.drawable.kart_karartma)
             }
             kart.ilerleme?.let {
                 v.setViewVisibility(R.id.kart_cubuk, View.VISIBLE)
@@ -124,7 +132,24 @@ object BildirimKarti {
         v.setViewVisibility(id, if (deger.isEmpty()) View.GONE else View.VISIBLE)
     }
 
+    /**
+     * Sistemin açık karta bıraktığı yükseklik (dp): bunu aşan satır ortasından KESİLİR
+     * (ölçülen: düğmesiz ~288, düğmeli ~247).
+     */
+    private const val BOY_TAVANI = 280
+    private const val BOY_TAVANI_DUGMELI = 240
+
+    /** Resmi yazının yanında değil ALTINDA şerit olan şekiller ve şeride bırakılan boşluk (dp). */
+    private val SERITLI = setOf("takvim", "bes")
+    private const val SERIT_BOSLUGU = 48
+
     private val BUYUK_BOYLARI = floatArrayOf(27f, 24f, 21f, 18f, 16f)
+
+    /** Açık kartın yazı düzenleri, ferahtan sıkışığa; tavana sığan ilki seçilir. */
+    private class Boy(val tamEn: Boolean, val cumleSp: Float, val kunyeSp: Float, val buyukTavanSp: Float)
+    private val BOYLAR = listOf(Boy(false, 14f, 12f, 27f), Boy(true, 13f, 12f, 27f), Boy(true, 12f, 10.5f, 21f), Boy(true, 11f, 10f, 18f))
+
+    private class Duzen(val boy: Boy, val buyukSp: Float, val cumleSatiri: Int)
 
     /** Metin, bildirimin sistemce ayrılan alanına göre CİHAZIN yazı tipi ve punto ayarıyla ölçülür. */
     private class MetinOlcusu(context: Context) {
@@ -135,13 +160,42 @@ object BildirimKarti {
 
         fun px(dp: Int): Int = (dp * dm.density).toInt()
 
-        fun satir(metin: String, sp: Float, genislikDp: Int, kalin: Boolean = false): Int {
-            if (metin.isEmpty()) return 0
+        fun satir(metin: String, sp: Float, genislikDp: Int, kalin: Boolean = false): Int =
+            yerlesim(metin, sp, genislikDp, kalin)?.lineCount ?: 0
+
+        /** Boş [buyuk] = geri sayan saat (40sp). */
+        fun sigdir(buyuk: String, cumle: String, kunye: String, serit: Boolean, tavanDp: Int): Duzen {
+            var son: Duzen? = null
+            for (boy in BOYLAR) {
+                val en = alanDp - if (boy.tamEn || serit) 32 else 116
+                val boylar = BUYUK_BOYLARI.filter { it <= boy.buyukTavanSp }
+                fun sigar(n: Int) = { sp: Float -> satir(buyuk, sp, alanDp - 116, kalin = true) <= n }
+                // Tek satır için 21'e kadar inilir; olmuyorsa iki satır.
+                val buyukSp = boylar.filter { it >= 21f }.firstOrNull(sigar(1)) ?: boylar.firstOrNull(sigar(2)) ?: boylar.last()
+                val cumleY = yerlesim(cumle, boy.cumleSp, en)
+                val kunyeY = yerlesim(kunye, boy.kunyeSp, en)
+                val sabit = 14 + sp(18f) + 2 + (yerlesim(buyuk, buyukSp, alanDp - 116, true)?.let { dp(it.height) } ?: sp(48f)) +
+                    (if (kunyeY == null) 0 else 5 + dp(kunyeY.height)) + if (serit) SERIT_BOSLUGU else 26
+                val satirlar = cumleY?.lineCount ?: 0
+                val satirBoyu = if (cumleY == null) 1 else (dp(cumleY.height) / satirlar).coerceAtLeast(1)
+                val sigan = ((tavanDp - sabit - 5) / satirBoyu).coerceAtLeast(1)
+                son = Duzen(boy, buyukSp, sigan)
+                val yanaSigar = boy.tamEn || serit || (satirlar <= 5 && (kunyeY?.lineCount ?: 0) <= 3)
+                if (satirlar <= sigan && yanaSigar) return son
+            }
+            return son!!
+        }
+
+        private fun dp(px: Int): Int = kotlin.math.ceil(px / dm.density).toInt()
+        private fun sp(deger: Float): Int = dp(TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, deger, dm).toInt())
+
+        private fun yerlesim(metin: String, sp: Float, genislikDp: Int, kalin: Boolean = false): StaticLayout? {
+            if (metin.isEmpty()) return null
             val boya = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
                 textSize = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, sp, dm)
                 typeface = if (kalin) Typeface.DEFAULT_BOLD else Typeface.DEFAULT
             }
-            return StaticLayout.Builder.obtain(metin, 0, metin.length, boya, px(genislikDp)).build().lineCount
+            return StaticLayout.Builder.obtain(metin, 0, metin.length, boya, px(genislikDp)).build()
         }
     }
 
