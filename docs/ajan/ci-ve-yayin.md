@@ -32,6 +32,7 @@ Ne zaman okunur: `.github/workflows` düzenlerken, PR birleştirirken/release be
 - **`workflow_dispatch` araçlarını (ekran görüntüsü, Play mağaza) ayrı dalda geliştir, `gh workflow run <wf> --ref <dal>` ile koş;** dispatch dalın workflow sürümünü kullanır. Sonda tek PR, tek release.
 - **Yalnız araç/belge içeren PR'ı `[skip ci]`'lı birleştirme commit'iyle birleştir** (`gh pr merge N --merge --subject "... [skip ci]"`; PR #252'de doğrulandı). Uygulama kodu içeren PR'da KULLANMA. `.md`-only commit doğrudan master'a gidebilir (release tetiklemez), ama uçuştaki release'e gereksiz push atma.
 - **"Commit ve Tag" adımı araya kaçan push'a dayanıklıdır:** `pull --rebase --autostash` + 3 denemeli retry (PR #170); rebase çakışırsa (ör. CHANGELOG.md'ye dokunan push) bilinçli olarak abort + hata verir.
+- **Release işi tetikleyen SHA'yı değil dalın ucunu alır (`checkout` > `ref: github.ref`):** art arda iki birleştirmede sıradaki koşu, öndekinin sürüm commit'inden önceki kopyadan sürüm keser ve bütün sürüm dosyalarında çakışır; koşuyu yeniden başlatmak aynı SHA'yı aldığı için çözmez.
 - **TAG push'tan SONRA atılır — sırayı bozma.** Önce atılırsa rebase release commit'ini yeniden yazar, tag yetim commit'te kalır ve GitHub Release oraya bağlanır. Sıra: commit → rebase+push (retry) → tag → tag push.
 - **Shell'de `git push | grep` KULLANMA:** `set -o pipefail` boru hattına `git push`'un exit kodunu verir, `if` yanlış dala gider. Çıktıyı değişkene al, exit kodunu ayrı denetle.
 

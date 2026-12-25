@@ -69,6 +69,9 @@ jobs:
       - name: 📥 Checkout
         uses: actions/checkout@v7
         with:
+          # Release sirada beklerken onundeki kosu surum commit'i atar; tetikleyen SHA'dan
+          # kesilen surum onunla cakisir. Dalin ucu alinir.
+          ref: ${{ inputs.build_type == 'release' && github.ref || github.sha }}
           fetch-depth: ${{ inputs.build_type == 'release' && '0' || '1' }}
           fetch-tags: true
           token: ${{ secrets.GITHUB_TOKEN }}
