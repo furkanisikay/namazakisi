@@ -11,10 +11,4 @@ export const yasayanSeri: Sozluk['yasayanSeri'] = {
   buzBaslik: 'તમારો સિલસિલો થીજી ગયો, ભૂંસાયો નથી',
   buzGovde: 'સળંગ બે પૂરા દિવસે ઓગળે છે અને એ જ આંકડાથી આગળ વધે છે.',
   kural: 'દર 7 પૂરા દિવસે એક રક્ષણ મળે છે, વધુમાં વધુ 2. દિવસ અધૂરો રહે ત્યારે આપોઆપ વપરાય છે.',
-  erken: '{vakit} અહીં {sure} વહેલી',
-  gec: '{vakit} અહીં {sure} મોડી',
-  teheccudVar: 'તહજ્જુદ માટે પણ સમય છે.',
-  nasilKilinir: 'કેવી રીતે પઢવી',
-  teheccudKildim: 'તહજ્જુદ પઢી',
-  yatmadan: 'સૂતા પહેલાં નમાઝ પઢો.',
 };

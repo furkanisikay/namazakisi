@@ -11,10 +11,4 @@ export const yasayanSeri: Sozluk['yasayanSeri'] = {
   buzBaslik: 'הרצף קפא, הוא לא נמחק',
   buzGovde: 'יומיים מלאים ברצף ממיסים אותו, והוא ממשיך מאותו מספר.',
   kural: 'כל 7 ימים מלאים מזכים בהגנה אחת, עד 2. היא מופעלת מעצמה כשיום נשאר לא שלם.',
-  erken: '{vakit} כאן מוקדם ב־{sure}',
-  gec: '{vakit} כאן מאוחר ב־{sure}',
-  teheccudVar: "יש זמן גם לתהאג'וד.",
-  nasilKilinir: 'איך מתפללים',
-  teheccudKildim: "התפללתי תהאג'וד",
-  yatmadan: 'התפללו לפני השינה.',
 };

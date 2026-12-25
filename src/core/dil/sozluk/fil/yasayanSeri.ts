@@ -11,10 +11,4 @@ export const yasayanSeri: Sozluk['yasayanSeri'] = {
   buzBaslik: 'Nagyelo ang inyong sunod-sunod, hindi nabura',
   buzGovde: 'Natutunaw ito sa dalawang magkasunod na buong araw at nagpapatuloy sa parehong bilang.',
   kural: 'Bawat 7 buong araw ay may isang proteksiyon, hanggang 2. Kusa itong ginagamit kapag hindi nakumpleto ang araw.',
-  erken: '{vakit}: mas maaga nang {sure} dito',
-  gec: '{vakit}: mas huli nang {sure} dito',
-  teheccudVar: 'May oras pa para sa Tahajjud.',
-  nasilKilinir: 'Paano ito isagawa',
-  teheccudKildim: 'Nagdasal ako ng Tahajjud',
-  yatmadan: 'Magdasal bago matulog.',
 };

@@ -40,7 +40,7 @@ export function sehirAni(yeni: Nokta, adres: KonumAdiGirdisi, ev: Nokta, simdi: 
     const evde = aktifPrayerTimes(new Coordinates(ev.lat, ev.lng), tarih)[ad];
     const farkDk = Math.round((burada[ad].getTime() - evde.getTime()) / 60000);
     if (!(Math.abs(farkDk) >= SEHIR_FARKI_ESIGI_DK)) return null;
-    const m = metin().yasayanSeri;
+    const m = metin().anlar;
     return {
       baslik: konumDegisimBildirimMetni(adres).baslik,
       govde: `${bicim(farkDk < 0 ? m.erken : m.gec, { vakit: metin().vakit.adlar[vakit], sure: dakikaKisa(Math.abs(farkDk)) })}: ${saatMetni(burada[ad])}`,

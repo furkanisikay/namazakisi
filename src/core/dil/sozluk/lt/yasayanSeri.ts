@@ -11,10 +11,4 @@ export const yasayanSeri: Sozluk['yasayanSeri'] = {
   buzBaslik: 'Jūsų serija užšalo, ji neištrinta',
   buzGovde: 'Ištirpsta per dvi pilnas dienas iš eilės ir tęsiasi nuo to paties skaičiaus.',
   kural: 'Kas 7 pilnas dienas gaunate vieną apsaugą, daugiausia 2. Ji panaudojama pati, kai diena lieka nepilna.',
-  erken: '{vakit} čia {sure} anksčiau',
-  gec: '{vakit} čia {sure} vėliau',
-  teheccudVar: 'Yra laiko ir Tahadžudui.',
-  nasilKilinir: 'Kaip atliekama',
-  teheccudKildim: 'Atlikau Tahadžudą',
-  yatmadan: 'Pasimelskite prieš miegą.',
 };

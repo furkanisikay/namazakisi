@@ -11,10 +11,4 @@ export const yasayanSeri: Sozluk['yasayanSeri'] = {
   buzBaslik: 'Vaš se niz zaledio, nije izbrisan',
   buzGovde: 'Topi se za dva uzastopna potpuna dana i nastavlja od istog broja.',
   kural: 'Svakih 7 potpunih dana donosi jednu zaštitu, najviše 2. Koristi se sama kada dan ostane nepotpun.',
-  erken: '{vakit} je ovdje {sure} ranije',
-  gec: '{vakit} je ovdje {sure} kasnije',
-  teheccudVar: 'Ima vremena i za tehedžud.',
-  nasilKilinir: 'Kako se klanja',
-  teheccudKildim: 'Tehedžud klanjan',
-  yatmadan: 'Klanjajte prije spavanja.',
 };

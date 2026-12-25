@@ -147,7 +147,7 @@ export function sahurEkleriOlustur(plan: readonly OrucPlanKaydi[], vakitGirdiAci
             zaman: k.zaman,
             tarih: k.tarih,
             baslik: m.nafile.adlar.teheccud,
-            govde: m.yasayanSeri.teheccudVar,
+            govde: m.anlar.teheccudVar,
         }));
     if (vakitGirdiAcik) return ekler;
     const gunler = new Map([...(bugun ? [bugun] : []), ...plan].map((k) => [k.tarih, k.imsak]));
@@ -158,7 +158,7 @@ export function sahurEkleriOlustur(plan: readonly OrucPlanKaydi[], vakitGirdiAci
             zaman: imsak,
             tarih,
             baslik: bicim(m.otomasyon.vakitGirdiBasligi, { ad: m.vakit.adlar.imsak }),
-            govde: m.yasayanSeri.yatmadan,
+            govde: m.anlar.yatmadan,
         });
     }
     return ekler;

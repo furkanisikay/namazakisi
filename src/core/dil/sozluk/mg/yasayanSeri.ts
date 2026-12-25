@@ -11,10 +11,4 @@ export const yasayanSeri: Sozluk['yasayanSeri'] = {
   buzBaslik: 'Nivaingana ny tohinao, tsy voafafa',
   buzGovde: "Mitsonika amin'ny roa andro feno misesy izy ary mitohy amin'io isa io ihany.",
   kural: 'Isaky ny 7 andro feno dia mahazo fiarovana iray, 2 farafahabetsany. Miasa ho azy izy rehefa misy andro tsy feno.',
-  erken: '{vakit}: {sure} aloha kokoa eto',
-  gec: '{vakit}: {sure} aoriana kokoa eto',
-  teheccudVar: "Mbola misy fotoana ho an'ny Tahadjoud.",
-  nasilKilinir: 'Ahoana ny fanaovana azy',
-  teheccudKildim: 'Nanao Tahadjoud aho',
-  yatmadan: "Mivavaha alohan'ny hatory.",
 };

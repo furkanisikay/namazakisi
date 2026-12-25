@@ -11,10 +11,4 @@ export const yasayanSeri: Sozluk['yasayanSeri'] = {
   buzBaslik: 'Mokoba na bino ekómi galasi, elongwaki te',
   buzGovde: 'Mikɔlɔ mibale ya mobimba oyo elandani enyangwisaka yango, mpe ekobaka na motango wana.',
   kural: 'Mikɔlɔ 7 nyonso ya mobimba epesaka libateli moko, kino 2. Esalaka yango moko soki mokɔlɔ ekoki te.',
-  erken: '{vakit} awa eleki noki na {sure}',
-  gec: '{vakit} awa eumeli na {sure}',
-  teheccudVar: 'Ntango ya Tahajjud mpe ezali.',
-  nasilKilinir: 'Ndenge ya kosambela yango',
-  teheccudKildim: 'Nasambeli Tahajjud',
-  yatmadan: 'Sambela liboso ya kolala.',
 };

@@ -11,10 +11,4 @@ export const yasayanSeri: Sozluk['yasayanSeri'] = {
   buzBaslik: 'تہاڈا تسلسل جم گیا، مٹیا نہیں',
   buzGovde: 'لگاتار دو پورے دناں وچ پگھل جاندا اے تے اوسے گنتی توں اگے ودھدا اے۔',
   kural: 'ہر 7 پورے دناں تے اک بچاء ملدا اے، ودھ توں ودھ 2۔ دن ادھورا رہ جاوے تے آپے ورتیا جاندا اے۔',
-  erken: '{vakit} ایتھے {sure} پہلاں',
-  gec: '{vakit} ایتھے {sure} بعد وچ',
-  teheccudVar: 'تہجد لئی وی ویلا ہے۔',
-  nasilKilinir: 'کیویں پڑھیے',
-  teheccudKildim: 'تہجد پڑھ لئی',
-  yatmadan: 'سون توں پہلاں نماز پڑھو۔',
 };

@@ -11,10 +11,4 @@ export const yasayanSeri: Sozluk['yasayanSeri'] = {
   buzBaslik: 'Seriyanız buz bağladı, silinmədi',
   buzGovde: 'Ardıcıl iki tam günlə əriyir və qaldığı saydan davam edir.',
   kural: 'Hər 7 tam gündə bir qoruma yığılır, ən çoxu 2. Gün yarımçıq qalsa, özü istifadə olunur.',
-  erken: '{vakit} burada {sure} tezdir',
-  gec: '{vakit} burada {sure} gecdir',
-  teheccudVar: 'Təhəccüd üçün də vaxt var.',
-  nasilKilinir: 'Necə qılınır',
-  teheccudKildim: 'Təhəccüdü qıldım',
-  yatmadan: 'Yatmazdan əvvəl qıl.',
 };

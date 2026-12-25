@@ -11,10 +11,4 @@ export const yasayanSeri: Sozluk['yasayanSeri'] = {
   buzBaslik: 'Taxanahaagu wuu baraf noqday, lama tirtirin',
   buzGovde: 'Laba maalmood oo buuxa oo isku xiga ayuu ku dhalaalaa, isla tiradii buuna ka sii socdaa.',
   kural: '7-dii maalmood oo buuxaba waxaad helaysaa hal ilaalin, ugu badnaan 2. Iskeed bay u shaqaysaa marka maalin dhiman tahay.',
-  erken: '{vakit} halkan {sure} way ka horraysaa',
-  gec: '{vakit} halkan {sure} way ka dambaysaa',
-  teheccudVar: 'Tahajjudkana waqti baa u hadhay.',
-  nasilKilinir: 'Sida loo tukado',
-  teheccudKildim: 'Tahajjud waan tukaday',
-  yatmadan: 'Tuko intaanad seexan.',
 };

@@ -11,10 +11,4 @@ export const yasayanSeri: Sozluk['yasayanSeri'] = {
   buzBaslik: 'ተከታታይነትዎ በረዶ ሆነ፣ አልጠፋም',
   buzGovde: 'በተከታታይ ሁለት ሙሉ ቀናት ይቀልጣል፣ ከነበረበት ቁጥርም ይቀጥላል።',
   kural: 'በየ7 ሙሉ ቀናት አንድ ጥበቃ ይገኛል፣ ቢበዛ 2። ቀን ሳይሟላ ሲቀር በራሱ ጥቅም ላይ ይውላል።',
-  erken: '{vakit} እዚህ {sure} ይቀድማል',
-  gec: '{vakit} እዚህ {sure} ይዘገያል',
-  teheccudVar: 'ለተሀጁድም ጊዜ አለ።',
-  nasilKilinir: 'እንዴት ይሰገዳል',
-  teheccudKildim: 'ተሀጁድ ሰገድኩ',
-  yatmadan: 'ከመተኛትህ በፊት ስገድ።',
 };

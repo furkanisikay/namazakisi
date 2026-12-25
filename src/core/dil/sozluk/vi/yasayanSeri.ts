@@ -11,10 +11,4 @@ export const yasayanSeri: Sozluk['yasayanSeri'] = {
   buzBaslik: 'Chuỗi ngày của bạn đóng băng, không bị xóa',
   buzGovde: 'Hai ngày trọn vẹn liên tiếp sẽ làm tan băng, và chuỗi tiếp tục từ con số cũ.',
   kural: 'Cứ 7 ngày trọn vẹn được một lượt bảo vệ, tối đa 2. Lượt này tự dùng khi có ngày chưa đủ.',
-  erken: '{vakit} ở đây sớm hơn {sure}',
-  gec: '{vakit} ở đây muộn hơn {sure}',
-  teheccudVar: 'Vẫn còn thời gian cho Tahajjud.',
-  nasilKilinir: 'Cách hành lễ',
-  teheccudKildim: 'Tôi đã hành lễ Tahajjud',
-  yatmadan: 'Hãy hành lễ trước khi đi ngủ.',
 };

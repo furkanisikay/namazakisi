@@ -11,10 +11,4 @@ export const yasayanSeri: Sozluk['yasayanSeri'] = {
   buzBaslik: 'اوهان جو تسلسل ڄمي ويو، ڊاٺو نه ويو',
   buzGovde: 'لاڳيتن ٻن پورن ڏينهن سان پگهرجي ٿو ۽ ساڳئي انگ کان اڳتي هلي ٿو.',
   kural: 'هر 7 پورن ڏينهن تي هڪ بچاءُ ملي ٿو، وڌ ۾ وڌ 2. ڏينهن اڻپورو رهي ته پاڻهي استعمال ٿئي ٿو.',
-  erken: '{vakit} هتي {sure} اڳ',
-  gec: '{vakit} هتي {sure} پوءِ',
-  teheccudVar: 'تهجد لاءِ به وقت آهي.',
-  nasilKilinir: 'ڪيئن پڙهجي',
-  teheccudKildim: 'تهجد پڙهي ورتي',
-  yatmadan: 'سمهڻ کان اڳ نماز پڙهو.',
 };

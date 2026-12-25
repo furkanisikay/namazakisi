@@ -11,10 +11,4 @@ export const yasayanSeri: Sozluk['yasayanSeri'] = {
   buzBaslik: 'Runtunan Anda membeku, tidak terhapus',
   buzGovde: 'Mencair dengan dua hari penuh berturut-turut dan berlanjut dari angka yang sama.',
   kural: 'Setiap 7 hari penuh menambah satu perlindungan, paling banyak 2. Dipakai sendiri saat ada hari yang tidak lengkap.',
-  erken: '{vakit} di sini {sure} lebih awal',
-  gec: '{vakit} di sini {sure} lebih lambat',
-  teheccudVar: 'Masih ada waktu untuk Tahajud.',
-  nasilKilinir: 'Cara mengerjakannya',
-  teheccudKildim: 'Sudah salat Tahajud',
-  yatmadan: 'Salatlah sebelum tidur.',
 };

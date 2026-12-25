@@ -76,7 +76,7 @@ export async function bildirimKategorileriniKaydet(): Promise<void> {
   ]);
 
   // Sahur bildirimi (imsaka 30 dk ve üstü): teheccüd rehberi + nafile kaydı.
-  const s = metin().yasayanSeri;
+  const s = metin().anlar;
   await Notifications.setNotificationCategoryAsync(BILDIRIM_SABITLERI.KATEGORI.SAHUR_TEHECCUD, [
     {
       identifier: BILDIRIM_SABITLERI.AKSIYONLAR.NASIL_KILINIR,

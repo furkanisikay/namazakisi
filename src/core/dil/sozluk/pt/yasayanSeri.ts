@@ -11,10 +11,4 @@ export const yasayanSeri: Sozluk['yasayanSeri'] = {
   buzBaslik: 'A sua sequência congelou, não foi apagada',
   buzGovde: 'Derrete com dois dias completos seguidos e continua a partir do mesmo número.',
   kural: 'A cada 7 dias completos ganha uma proteção, no máximo 2. É usada sozinha quando um dia fica incompleto.',
-  erken: '{vakit} é {sure} mais cedo aqui',
-  gec: '{vakit} é {sure} mais tarde aqui',
-  teheccudVar: 'Também há tempo para o Tahajjud.',
-  nasilKilinir: 'Como se reza',
-  teheccudKildim: 'Rezei o Tahajjud',
-  yatmadan: 'Reze antes de se deitar.',
 };

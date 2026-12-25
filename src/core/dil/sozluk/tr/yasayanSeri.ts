@@ -1,4 +1,4 @@
-/** Yaşayan seri (widget, koruma ve buz bildirimleri) ile şehir ve sahur anlarının metinleri. */
+/** Yaşayan seri: widget, koruma ve buz bildirimleri. */
 export const yasayanSeri = {
   /** Widget akşam satırı; ibadete çağrı ("sen"). */
   bekliyor: '{vakit} seni bekliyor',
@@ -13,12 +13,4 @@ export const yasayanSeri = {
   buzBaslik: 'Seri buz tuttu, silinmedi',
   buzGovde: 'İki gün üst üste beş vakit tamam olunca buz çözülür, sayı kaldığı yerden sürer.',
   kural: 'Her 7 tam günde bir koruma birikir, en çok 2 tane durur. Eksik kalan gün olursa kendiliğinden kullanılır.',
-  /** Şehir değişince vakit farkı; `{sure}` = `dakikaKisa`. */
-  erken: '{vakit} burada {sure} erken',
-  gec: '{vakit} burada {sure} geç',
-  /** Sahur anı; bildirim ibadete çağrıdır ("sen"). */
-  teheccudVar: 'Kalkmışken iki rekât teheccüd de kıl.',
-  nasilKilinir: 'Nasıl kılınır',
-  teheccudKildim: 'Teheccüdü kıldım',
-  yatmadan: 'Kıl, öyle uyu.',
 };

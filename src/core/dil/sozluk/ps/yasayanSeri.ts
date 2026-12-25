@@ -11,10 +11,4 @@ export const yasayanSeri: Sozluk['yasayanSeri'] = {
   buzBaslik: 'ستاسو لړۍ یخ شوه، پاکه نه شوه',
   buzGovde: 'په دوو پرله‌پسې بشپړو ورځو ویلې کېږي او له هماغې شمېرې دوام کوي.',
   kural: 'هرې 7 بشپړې ورځې یوه ساتنه ورکوي، تر 2 پورې. که ورځ نیمګړې پاتې شي، پخپله کارول کېږي.',
-  erken: '{vakit} دلته {sure} مخکې دی',
-  gec: '{vakit} دلته {sure} وروسته دی',
-  teheccudVar: 'د تهجد لپاره هم وخت شته.',
-  nasilKilinir: 'څنګه کېږي',
-  teheccudKildim: 'تهجد مې وکړ',
-  yatmadan: 'تر ویده کېدو مخکې لمونځ وکړه.',
 };

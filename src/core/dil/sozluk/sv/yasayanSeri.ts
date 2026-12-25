@@ -11,10 +11,4 @@ export const yasayanSeri: Sozluk['yasayanSeri'] = {
   buzBaslik: 'Din svit har frusit, den är inte raderad',
   buzGovde: 'Två hela dagar i rad tinar upp den, och den fortsätter från samma antal.',
   kural: 'Var 7:e hel dag ger ett skydd, högst 2. Det används av sig självt när en dag blir ofullständig.',
-  erken: '{vakit} är {sure} tidigare här',
-  gec: '{vakit} är {sure} senare här',
-  teheccudVar: 'Det finns tid för Tahajjud också.',
-  nasilKilinir: 'Så ber man',
-  teheccudKildim: 'Jag har bett Tahajjud',
-  yatmadan: 'Be innan du lägger dig.',
 };

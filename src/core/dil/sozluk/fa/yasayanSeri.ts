@@ -11,10 +11,4 @@ export const yasayanSeri: Sozluk['yasayanSeri'] = {
   buzBaslik: 'زنجیره‌تان یخ زد، پاک نشد',
   buzGovde: 'با دو روز کامل پیاپی آب می‌شود و از همان عدد ادامه می‌یابد.',
   kural: 'هر 7 روز کامل یک محافظت می‌دهد، حداکثر 2. اگر روزی ناقص بماند، خودکار استفاده می‌شود.',
-  erken: '{vakit} اینجا {sure} زودتر است',
-  gec: '{vakit} اینجا {sure} دیرتر است',
-  teheccudVar: 'برای تهجد هم وقت هست.',
-  nasilKilinir: 'چگونه خوانده می‌شود',
-  teheccudKildim: 'تهجد خواندم',
-  yatmadan: 'پیش از خواب نماز بخوان.',
 };

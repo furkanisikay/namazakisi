@@ -18,7 +18,7 @@ export const orucBildirimMetni = (kalanDk: number, ilk: boolean): { baslik: stri
         baslik: bicim(m.bildirimBaslik, { sure: dakikaKisa(kalanDk) }),
         govde: [
             bicim(ilk ? m.govdeIlk : m.govde, { sure }),
-            ...(teheccudAnilirMi(kalanDk, ilk) ? [metin().yasayanSeri.teheccudVar] : []),
+            ...(teheccudAnilirMi(kalanDk, ilk) ? [metin().anlar.teheccudVar] : []),
         ].join(' '),
     };
 };

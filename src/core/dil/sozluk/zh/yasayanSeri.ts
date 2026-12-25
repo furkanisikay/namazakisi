@@ -11,10 +11,4 @@ export const yasayanSeri: Sozluk['yasayanSeri'] = {
   buzBaslik: '您的连续记录结冰了，没有删除',
   buzGovde: '连续完成两整天即可解冻，并从原来的天数继续。',
   kural: '每完成 7 整天获得一次保护，最多 2 次。某天未完成时会自动使用。',
-  erken: '{vakit}在这里早{sure}',
-  gec: '{vakit}在这里晚{sure}',
-  teheccudVar: '也有时间礼夜间拜。',
-  nasilKilinir: '怎么礼',
-  teheccudKildim: '我礼了夜间拜',
-  yatmadan: '睡前先礼拜。',
 };
