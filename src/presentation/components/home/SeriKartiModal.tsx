@@ -111,8 +111,8 @@ export const SeriKartiModal: React.FC<SeriKartiModalProps> = ({
                         colors={buz ? ['#4b7f9f', '#2c5670'] : ['#fb923c', '#ea580c']} // buz mavisi / orange-400 to orange-600
                         start={{ x: 0, y: 0 }}
                         end={{ x: 1, y: 1 }}
-                        className="rounded-3xl p-6 overflow-hidden shadow-lg relative"
-                        style={{ elevation: 10, shadowColor: buz ? '#4b7f9f' : '#fb923c', shadowOpacity: 0.5, shadowRadius: 20 }}
+                        // expo-linear-gradient className almaz (NativeWind sarmaz): kutu biçimi style'dan gelir.
+                        style={{ borderRadius: 24, padding: 24, overflow: 'hidden', elevation: 10, shadowColor: buz ? '#4b7f9f' : '#fb923c', shadowOpacity: 0.5, shadowRadius: 20 }}
                     >
                         {/* Background Decor */}
                         <View className="absolute -top-10 -right-10 w-32 h-32 bg-white/10 rounded-full" style={{ transform: [{ scale: 1.5 }] }} />
@@ -120,7 +120,7 @@ export const SeriKartiModal: React.FC<SeriKartiModalProps> = ({
                         {/* Header */}
                         <View className="flex-row justify-between items-start mb-2">
                             <View className="flex-1 mr-3">
-                                <Text className="font-bold text-lg leading-tight uppercase tracking-wide text-white opacity-90">
+                                <Text className="font-bold text-lg leading-tight tracking-wide text-white opacity-90">
                                     {buz ?? (mevcutSeri > 0 ? m.baslik : metinler.sekme.gunlukSeri)}
                                 </Text>
                                 <Text className="text-sm text-orange-100 mt-1">
@@ -137,7 +137,7 @@ export const SeriKartiModal: React.FC<SeriKartiModalProps> = ({
                             <Text className="text-6xl font-bold text-white drop-shadow-sm">
                                 {sayi}
                             </Text>
-                            <Text className="text-xl font-medium tracking-widest uppercase text-white opacity-90 mt-1">
+                            <Text className="text-xl font-medium tracking-widest text-white opacity-90 mt-1">
                                 {sayili(m.gunBuyuk, sayi)}
                             </Text>
                         </View>

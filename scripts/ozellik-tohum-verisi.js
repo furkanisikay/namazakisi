@@ -36,6 +36,13 @@
  */
 const { tohumVerisi, gun } = require('./magaza-tohum-verisi');
 
+/** Rozetlerin hepsi (`ROZET_TANIMLARI`) kazanilmis: kutlama penceresi kareyi ortmesin. */
+const BUTUN_ROZETLER = JSON.stringify(
+    ['ilk_adim', 'aliskanlik_ustasi', 'kararlilik', 'efsane', 'toparlanma_ustasi', 'mukemmeliyetci', 'yuz_namaz', 'bin_namaz'].map(
+        (rozetId) => ({ rozetId, kazanildiMi: true, kazanilmaTarihi: new Date().toISOString() })
+    )
+);
+
 const VARYANTLAR = ['ozellik', 'sade', 'butce', 'ses', 'esitleme', 'kildim', 'dunya', 'jakim', 'baku', 'gecmis', 'duneksik', 'yatsieksik', 'serikorundu', 'seribuzlu', 'sericozulen', 'sahur', 'sehir'];
 
 /**
@@ -332,6 +339,7 @@ function ozellikTohumVerisi({ varyant = 'ozellik', tema = 'acik' } = {}) {
     }
 
     if (varyant.startsWith('seri')) {
+        depo.rozet_verileri = BUTUN_ROZETLER;
         const eksik = JSON.stringify({ Sabah: true, 'Öğle': true, 'Akşam': true });
         const durum = JSON.parse(depo.seri_durumu);
         const seri = (ek) => { depo.seri_durumu = JSON.stringify({ ...durum, seriBaslangici: gun(30), korumaBirikimi: 3, ...ek }); };
@@ -381,13 +389,8 @@ function ozellikTohumVerisi({ varyant = 'ozellik', tema = 'acik' } = {}) {
         delete dun['Yatsı'];
         depo[`namaz_gun_${gun(1)}`] = JSON.stringify(dun);
         depo[`namaz_gun_${gun(0)}`] = JSON.stringify({ Sabah: true });
-        // Dun tamamlanirsa seri 6'dan 7'ye gecer. Rozetlerin hepsi (`ROZET_TANIMLARI`) onceden
-        // kazanilmis: kutlama penceresi kartin cevabini ortmesin.
-        depo.rozet_verileri = JSON.stringify(
-            ['ilk_adim', 'aliskanlik_ustasi', 'kararlilik', 'efsane', 'toparlanma_ustasi', 'mukemmeliyetci', 'yuz_namaz', 'bin_namaz'].map(
-                (rozetId) => ({ rozetId, kazanildiMi: true, kazanilmaTarihi: new Date().toISOString() })
-            )
-        );
+        // Dun tamamlanirsa seri 6'dan 7'ye gecer; rozet kutlamasi kartin cevabini ortmesin.
+        depo.rozet_verileri = BUTUN_ROZETLER;
         depo[`namaz_gun_${gun(8)}`] = JSON.stringify({ Sabah: true });
         depo.seri_durumu = JSON.stringify({ ...JSON.parse(depo.seri_durumu), mevcutSeri: 6, sonTamGun: gun(2), seriBaslangici: gun(7) });
         depo.kaza_oneri_ayarlari = JSON.stringify({ farzSonrasiOner: false });

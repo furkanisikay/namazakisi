@@ -74,7 +74,14 @@ async function temizAcilis(varyant) {
     s.simctl('launch', UDID || 'booted', BUNDLE);
     await bekle(8000);
     for (let tur = 0; tur < 4; tur++) {
-        const katman = await agac(`${varyant}-katman-${tur}`);
+        let katman = await agac(`${varyant}-katman-${tur}`);
+        // Simge degisince cikan sistem penceresi agaca girmez (yalniz durum cubugu gorunur): OK'a konumdan basilir.
+        if (katman.length && !katman.some((o) => o.type === 'Application' && String(o.AXLabel || '').trim())) {
+            cek(`30-simge-penceresi-${varyant}`);
+            s.idb('ui', 'tap', '220', '546');
+            await bekle(2000);
+            katman = await agac(`${varyant}-katman-${tur}-sonra`);
+        }
         if (!(await dokun(katman, KAPATILACAK, `acilis katmani ${tur + 1}`, { bekle: 2000 }))) break;
     }
     // Sade gorunumde seri dugmesi (ve sekme cubugu) yoktur → capa beklenmez.
