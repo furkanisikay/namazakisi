@@ -21,6 +21,15 @@ import { Platform } from 'react-native';
 import { yatisTeslimcisiniAl, yatisTeslimcisiniAyarla } from '../YatisHatirlatmaServisi';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
+// Söz havuzu tek sözlük: snapshot planı korur, havuza söz ekleyince bozulmaz.
+jest.mock('../../../core/data/davetSozleri', () => {
+    const asil = jest.requireActual('../../../core/data/davetSozleri');
+    return {
+        ...asil,
+        DAVET_SOZLERI: Object.fromEntries(Object.keys(asil.DAVET_SOZLERI).map((h) => [h, [`${h} başlığı | ${h} cümlesi.`]])),
+    };
+});
+
 jest.mock('../../../core/utils/Logger', () => ({
     Logger: { warn: jest.fn(), error: jest.fn(), info: jest.fn(), debug: jest.fn() },
 }));

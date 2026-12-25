@@ -125,6 +125,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
         detaylar: [
             'Kapalıyken yalnız iki kısa satır görünür; ayet ve hadis bildirimi açınca okunur',
             'Vakit çıkarken güneş alçalır, alttaki çubuk vaktin ne kadarının kaldığını gösterir',
+            'Beş vakit, cuma, sahur ve iftar için bin kısa söz var; bildiriminiz her gün başka bir sözle gelir',
         ],
         ceviri: {
             en: {

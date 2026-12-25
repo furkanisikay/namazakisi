@@ -207,7 +207,8 @@ class KopruEtiketliBildirimServisi : NotificationsService() {
 
         fun koprulemeEtiketiEkle(context: Context, bildirim: android.app.Notification) {
             val gecici = NotificationCompat.Builder(context, "kopru_etiketi")
-            NotificationCompat.WearableExtender()
+            // Bildirimin kendi paketinden başlanır: resimli kart eylemleri orada taşır.
+            NotificationCompat.WearableExtender(bildirim)
                 .setBridgeTag(MUHAFIZ_KOPRU_ETIKETI)
                 .extend(gecici)
             bildirim.extras.putAll(gecici.extras)

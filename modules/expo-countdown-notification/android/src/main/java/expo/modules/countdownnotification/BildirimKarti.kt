@@ -19,9 +19,10 @@ import org.json.JSONObject
  * Bütün bildirimlerin ORTAK resimli görünüşü: üstte küçük sarı satır, altında büyük beyaz
  * satır, açılınca tek cümle ve künye; sağda vaktin gökyüzü.
  *
- * Kurulmuş bildirimi GİYDİRİR: başlık, gövde, düğmeler, kanal, kategori ve bayraklar aynen
- * kalır (bileklik, saat ve Samsung Rutinler standart başlığı/gövdeyi okur). Kart çizilemezse
- * bildirim eski düz hâliyle döner — uyarı asla kaybolmaz.
+ * Kurulmuş bildirimi GİYDİRİR: başlık, gövde, kanal, kategori ve bayraklar aynen kalır
+ * (bileklik, saat ve Samsung Rutinler standart başlığı/gövdeyi okur). Düğmeler kartın İÇİNE
+ * taşınır (aynı `PendingIntent`), saate `WearableExtender` ile gider. Kart çizilemezse bildirim
+ * eski düz hâliyle, kendi düğmeleriyle döner — uyarı asla kaybolmaz.
  */
 object BildirimKarti {
     private const val TAG = "BildirimKarti"
@@ -47,14 +48,19 @@ object BildirimKarti {
         val rtl = m.resources.configuration.layoutDirection == View.LAYOUT_DIRECTION_RTL
         val sifir = ArayuzDili.rakamSifiri(context)
         val dar = gorunum(context, kart, genis = false, rtl, sifir, sayacTabani)
-        val tavan = if (bildirim.actions.isNullOrEmpty()) BOY_TAVANI else BOY_TAVANI_DUGMELI
-        val genis = gorunum(context, kart, genis = true, rtl, sifir, sayacTabani, tavan)
+        val eylemler = bildirim.actions.orEmpty().toList()
+        val kildim = m.getString(R.string.countdown_eylem_kildim)
+        val genis = gorunum(context, kart, genis = true, rtl, sifir, sayacTabani, eylemler, kildim)
         Notification.Builder.recoverBuilder(context, bildirim)
             .setStyle(Notification.DecoratedCustomViewStyle())
             .setCustomContentView(dar)
             .setCustomBigContentView(genis)
-            .setCustomHeadsUpContentView(dar)
+            .setCustomHeadsUpContentView(if (eylemler.isEmpty()) dar else ustte(context, kart, dar, eylemler, kildim, rtl))
             .apply {
+                if (eylemler.isNotEmpty()) {
+                    setActions()
+                    extend(Notification.WearableExtender(bildirim).clearActions().addActions(eylemler))
+                }
                 // Grupsuz bildirimleri sistem tek satırlık düz listeye toplar ve kart görünmez.
                 if (bildirim.group == null) setGroup("kart-${kart.gok}-${kart.sekil}")
                 if (kart.omurDk > 0 && Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) setTimeoutAfter(kart.omurDk * 60_000L)
@@ -72,7 +78,8 @@ object BildirimKarti {
         rtl: Boolean,
         sifir: Char,
         sayacTabani: Long?,
-        tavanDp: Int = 0,
+        eylemler: List<Notification.Action> = emptyList(),
+        kildim: String = "",
     ): RemoteViews {
         val v = RemoteViews(context.packageName, if (genis) R.layout.kart_genis else R.layout.kart_dar)
         v.setImageViewResource(R.id.kart_zemin, ZEMINLER[kart.gok] ?: R.drawable.kart_zemin_yesil)
@@ -106,7 +113,7 @@ object BildirimKarti {
             metin(v, R.id.kart_cumle, cumle)
             metin(v, R.id.kart_kunye, kunye)
             val serit = kart.sekil in SERITLI
-            val d = olcu.sigdir(if (sayacTabani == null) rakamlariYerellestir(kart.buyuk, sifir) else "", cumle, kunye, serit, tavanDp)
+            val d = olcu.sigdir(if (sayacTabani == null) rakamlariYerellestir(kart.buyuk, sifir) else "", cumle, kunye, serit, BOY_TAVANI - if (eylemler.isEmpty()) 0 else DUGME_BOYU)
             if (sayacTabani == null) v.setTextViewTextSize(R.id.kart_buyuk, TypedValue.COMPLEX_UNIT_SP, d.buyukSp)
             v.setTextViewTextSize(R.id.kart_cumle, TypedValue.COMPLEX_UNIT_SP, d.boy.cumleSp)
             v.setTextViewTextSize(R.id.kart_kunye, TypedValue.COMPLEX_UNIT_SP, d.boy.kunyeSp)
@@ -123,14 +130,40 @@ object BildirimKarti {
                 v.setInt(R.id.kart_sahne, "setImageAlpha", 90)
                 v.setInt(R.id.kart_golge, "setBackgroundResource", R.drawable.kart_karartma)
             }
+            dugmeler(v, eylemler, kildim)
+            if (eylemler.isNotEmpty() && !serit && kart.ilerleme == null) {
+                // Altta çubuk yoksa düğme satırı kenara yaklaşır.
+                v.setViewPadding(R.id.kart_govde, olcu.px(16), olcu.px(14), olcu.px(16), olcu.px(10))
+            }
             kart.ilerleme?.let {
                 v.setViewVisibility(R.id.kart_cubuk, View.VISIBLE)
                 v.setProgressBar(R.id.kart_cubuk, 100, ((1 - it) * 100).toInt(), false)
             }
         }
-        // SystemUI düzeni CİHAZ dilinin yönünde şişirir; uygulama dilinin yönü sarmalayıcıdan gelir.
-        return RemoteViews(context.packageName, if (rtl) R.layout.kart_rtl else R.layout.kart_ltr)
-            .apply { addView(R.id.kart_yon, v) }
+        return yonlu(context, v, rtl)
+    }
+
+    /** SystemUI düzeni CİHAZ dilinin yönünde şişirir; uygulama dilinin yönü sarmalayıcıdan gelir. */
+    private fun yonlu(context: Context, v: RemoteViews, rtl: Boolean): RemoteViews =
+        RemoteViews(context.packageName, if (rtl) R.layout.kart_rtl else R.layout.kart_ltr).apply { addView(R.id.kart_yon, v) }
+
+    private fun ustte(context: Context, kart: KartVerisi, dar: RemoteViews, eylemler: List<Notification.Action>, kildim: String, rtl: Boolean): RemoteViews {
+        val v = RemoteViews(context.packageName, R.layout.kart_ustte)
+        v.setImageViewResource(R.id.kart_zemin, ZEMINLER[kart.gok] ?: R.drawable.kart_zemin_yesil)
+        v.addView(R.id.kart_dar, dar)
+        dugmeler(v, eylemler, kildim)
+        return yonlu(context, v, rtl)
+    }
+
+    private fun dugmeler(v: RemoteViews, eylemler: List<Notification.Action>, kildim: String) {
+        if (eylemler.isEmpty()) return
+        v.setViewVisibility(R.id.kart_dugmeler, View.VISIBLE)
+        val (ana, obur) = eylemler.partition { it.title?.toString() == kildim }
+        (ana.take(1).map { R.id.kart_dugme_kildim to it } + DUGMELER.zip(ana.drop(1) + obur)).forEach { (id, eylem) ->
+            v.setTextViewText(id, eylem.title)
+            v.setViewVisibility(id, View.VISIBLE)
+            v.setOnClickPendingIntent(id, eylem.actionIntent)
+        }
     }
 
     private fun metin(v: RemoteViews, id: Int, deger: String) {
@@ -140,10 +173,13 @@ object BildirimKarti {
 
     /**
      * Sistemin açık karta bıraktığı yükseklik (dp): bunu aşan satır ortasından KESİLİR
-     * (ölçülen: düğmesiz ~288, düğmeli ~247).
+     * (ölçülen ~288).
      */
     private const val BOY_TAVANI = 280
-    private const val BOY_TAVANI_DUGMELI = 240
+
+    /** Kart içindeki düğme satırı (44dp + üst boşluk). Android en çok üç eylem taşır. */
+    private const val DUGME_BOYU = 50
+    private val DUGMELER = listOf(R.id.kart_dugme_1, R.id.kart_dugme_2, R.id.kart_dugme_3)
 
     /** Resmi yazının yanında değil ALTINDA şerit olan şekiller ve şeride bırakılan boşluk (dp). */
     private val SERITLI = setOf("takvim", "bes")

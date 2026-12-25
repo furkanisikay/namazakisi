@@ -224,3 +224,15 @@ describe('iOS izin metinleri (locales/<dil>.json)', () => {
     expect(Object.values(metin).filter((v) => !v.trim())).toEqual([]);
   });
 });
+
+describe('"Kıldım" düğmesi (resimli kart sarı düğmeyi metninden tanır)', () => {
+  // Özbekçe sözlük Kirildir, düğme Latin harfe çevrilmiş gelir: kaynak metniyle karşılaştırılamaz.
+  it.each(['tr', ...DILLER].filter((d) => d !== 'uz'))('%s: JS sözlüğü ile native metin aynı', (dil) => {
+    const dizin = dil === 'tr' ? 'values' : `values-${nitelik(dil)}`;
+    const xml = fs.readFileSync(path.join(KOK, 'modules/expo-countdown-notification/android/src/main/res', dizin, 'strings.xml'), 'utf8');
+    const native = /name="countdown_eylem_kildim">(.*?)</.exec(xml)![1].replace(/\\'/g, "'").replace(/^"|"$/g, '');
+    const sozluk = fs.readFileSync(path.join(KOK, 'src/core/dil/sozluk', dil, 'bildirim.ts'), 'utf8');
+    const js = /kildim: (?:'((?:[^'\\]|\\.)*)'|"(.*?)")/.exec(sozluk)!;
+    expect((js[1] ?? js[2]).replace(/\\'/g, "'")).toBe(native);
+  });
+});

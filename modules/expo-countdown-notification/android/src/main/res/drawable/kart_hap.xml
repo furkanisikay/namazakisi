@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dokunma alanı 44dp, görünen hap 36dp: kalan 4+4dp boşluktur. -->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android"
+    android:color="#33000000">
+    <item
+        android:bottom="4dp"
+        android:top="4dp">
+        <shape>
+            <corners android:radius="18dp" />
+            <solid android:color="#3DFFFFFF" />
+        </shape>
+    </item>
+</ripple>

@@ -10,7 +10,7 @@
    "gok": "ikindi",
    "ilerleme": 0.86
   },
-  "dugme": "✅ Kıldım"
+  "dugme": "Kıldım"
  },
  {
   "ad": "tr-muhafiz-giris",
@@ -23,7 +23,7 @@
    "gok": "ogle",
    "ilerleme": 0.13
   },
-  "dugme": "✅ Kıldım"
+  "dugme": "Kıldım"
  },
  {
   "ad": "tr-vakit-girdi",
@@ -216,7 +216,7 @@
    "gok": "ikindi",
    "ilerleme": 0.86
   },
-  "dugme": "✅ Gebetet"
+  "dugme": "Gebetet"
  },
  {
   "ad": "de-muhafiz-giris",
@@ -229,7 +229,7 @@
    "gok": "ogle",
    "ilerleme": 0.13
   },
-  "dugme": "✅ Gebetet"
+  "dugme": "Gebetet"
  },
  {
   "ad": "de-vakit-girdi",
@@ -277,7 +277,7 @@
    "gok": "ikindi",
    "ilerleme": 0.86
   },
-  "dugme": "✅ صلّيتُ"
+  "dugme": "صلّيتُ"
  },
  {
   "ad": "ar-muhafiz-giris",
@@ -290,7 +290,7 @@
    "gok": "ogle",
    "ilerleme": 0.13
   },
-  "dugme": "✅ صلّيتُ"
+  "dugme": "صلّيتُ"
  },
  {
   "ad": "ar-vakit-girdi",
@@ -349,7 +349,7 @@
    "gok": "ikindi",
    "ilerleme": 0.86
   },
-  "dugme": "✅ தொழுதேன்"
+  "dugme": "தொழுதேன்"
  },
  {
   "ad": "ta-muhafiz-giris",
@@ -362,7 +362,7 @@
    "gok": "ogle",
    "ilerleme": 0.13
   },
-  "dugme": "✅ தொழுதேன்"
+  "dugme": "தொழுதேன்"
  },
  {
   "ad": "ta-vakit-girdi",
@@ -410,7 +410,7 @@
    "gok": "ikindi",
    "ilerleme": 0.86
   },
-  "dugme": "✅ I've prayed"
+  "dugme": "I've prayed"
  },
  {
   "ad": "en-muhafiz-giris",
@@ -423,7 +423,7 @@
    "gok": "ogle",
    "ilerleme": 0.13
   },
-  "dugme": "✅ I've prayed"
+  "dugme": "I've prayed"
  },
  {
   "ad": "en-vakit-girdi",

@@ -6,10 +6,10 @@ const TUM = HAVUZLAR.flatMap((h) => DAVET_SOZLERI[h].map((s) => [h, s] as const)
 const gun = (i: number) => new Date(2027, 0, 1 + i, 12);
 
 describe('söz havuzu', () => {
-  it.each(TUM)('%s: %s', (_h, satir) => {
+  it.each(TUM)('%s: %s', (h, satir) => {
     const [baslik, cumle, etiket, fazla] = satir.split(' | ');
     expect(fazla).toBeUndefined();
-    expect([undefined, 'is', 'kis']).toContain(etiket);
+    expect(/^(giris|cikis)/.test(h) ? [undefined] : [undefined, 'is', 'hs', 'kis', 'yaz']).toContain(etiket);
     expect(baslik.length).toBeLessThanOrEqual(34);
     expect(cumle.length).toBeLessThanOrEqual(76);
     // Emoji, ünlem, uzun çizgi, orta nokta yok; fıkıh: secde namazın içindeki rükündür.
@@ -18,11 +18,9 @@ describe('söz havuzu', () => {
     expect(satir).not.toMatch(/(?:iniz|ınız|unuz|ünüz)(?:\s|$|[.,?])/u);
   });
 
-  it('aynı söz havuzda iki kez yok', () => {
-    for (const h of HAVUZLAR) {
-      const b = DAVET_SOZLERI[h].map((s) => s.split(' | ')[0]);
-      expect(b.filter((x, i) => b.indexOf(x) !== i)).toEqual([]);
-    }
+  it('aynı söz havuzlarda iki kez yok', () => {
+    const b = TUM.map(([, s]) => s.split(' | ')[0]);
+    expect(b.filter((x, i) => b.indexOf(x) !== i)).toEqual([]);
   });
 });
 
@@ -39,12 +37,14 @@ describe('seçim', () => {
     }
   });
 
-  it('iş günü sözü hafta sonu, kış sözü yazın çıkmaz', () => {
+  it('iş günü sözü hafta sonu, mevsim sözü başka mevsimde çıkmaz', () => {
     const etiketi = new Map(TUM.map(([, s]) => [s.split(' | ')[0], s.split(' | ')[2]]));
     for (const h of HAVUZLAR) {
       for (let i = 0; i < 365; i++) {
         const e = etiketi.get(davetSozu(h, gun(i))!.baslik);
         if (e === 'is') expect([1, 2, 3, 4, 5]).toContain(gun(i).getDay());
+        if (e === 'hs') expect([0, 6]).toContain(gun(i).getDay());
+        if (e === 'yaz') expect([5, 6, 7]).toContain(gun(i).getMonth());
         if (e === 'kis') expect([10, 11, 0, 1]).toContain(gun(i).getMonth());
       }
     }

@@ -19,7 +19,9 @@ const coz = (satir: string): DavetSozu & { etiket?: string } => {
 
 const uygunMu = (etiket: string | undefined, gun: Date): boolean => {
   if (etiket === 'is') return gun.getDay() >= 1 && gun.getDay() <= 5;
+  if (etiket === 'hs') return gun.getDay() === 0 || gun.getDay() === 6;
   if (etiket === 'kis') return gun.getMonth() >= 10 || gun.getMonth() <= 1;
+  if (etiket === 'yaz') return gun.getMonth() >= 5 && gun.getMonth() <= 7;
   return true;
 };
 

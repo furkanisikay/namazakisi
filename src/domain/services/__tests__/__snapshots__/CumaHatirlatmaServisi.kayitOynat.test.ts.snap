@@ -4,7 +4,7 @@ exports[`CumaHatirlatmaServisi — kayıt-oynat (eski ayar BİREBİR aynı plan)
 [
   {
     "content": {
-      "body": "İşe bir saat ara. Bugün cuma, bu saat senin.",
+      "body": "cuma başlığı. cuma cümlesi.",
       "data": {
         "tip": "cuma_hatirlatma",
       },
@@ -21,7 +21,7 @@ exports[`CumaHatirlatmaServisi — kayıt-oynat (eski ayar BİREBİR aynı plan)
   },
   {
     "content": {
-      "body": "Hutbe başlamadan yerini al. Yola şimdi çık.",
+      "body": "cuma başlığı. cuma cümlesi.",
       "data": {
         "tip": "cuma_hatirlatma",
       },
@@ -38,7 +38,7 @@ exports[`CumaHatirlatmaServisi — kayıt-oynat (eski ayar BİREBİR aynı plan)
   },
   {
     "content": {
-      "body": "Bugün bir dostunu da çağır. Yan yana kılmak ayrı güzel.",
+      "body": "cuma başlığı. cuma cümlesi.",
       "data": {
         "tip": "cuma_hatirlatma",
       },
@@ -55,7 +55,7 @@ exports[`CumaHatirlatmaServisi — kayıt-oynat (eski ayar BİREBİR aynı plan)
   },
   {
     "content": {
-      "body": "Haftanın en güzel buluşması. Mahallenin yarısı orada. Sen de gel.",
+      "body": "cuma başlığı. cuma cümlesi.",
       "data": {
         "tip": "cuma_hatirlatma",
       },
@@ -77,7 +77,7 @@ exports[`CumaHatirlatmaServisi — kayıt-oynat (eski ayar BİREBİR aynı plan)
 [
   {
     "content": {
-      "body": "İşe bir saat ara. Bugün cuma, bu saat senin.",
+      "body": "cuma başlığı. cuma cümlesi.",
       "data": {
         "tip": "cuma_hatirlatma",
       },
@@ -94,7 +94,7 @@ exports[`CumaHatirlatmaServisi — kayıt-oynat (eski ayar BİREBİR aynı plan)
   },
   {
     "content": {
-      "body": "Selamlaşacak çok kişi var. Erken gidersen hepsine yetişirsin.",
+      "body": "cuma başlığı. cuma cümlesi.",
       "data": {
         "tip": "cuma_hatirlatma",
       },
@@ -111,7 +111,7 @@ exports[`CumaHatirlatmaServisi — kayıt-oynat (eski ayar BİREBİR aynı plan)
   },
   {
     "content": {
-      "body": "Temiz gömlek, güzel koku. Hazırlan, cuma yaklaşıyor.",
+      "body": "cuma başlığı. cuma cümlesi.",
       "data": {
         "tip": "cuma_hatirlatma",
       },
@@ -128,7 +128,7 @@ exports[`CumaHatirlatmaServisi — kayıt-oynat (eski ayar BİREBİR aynı plan)
   },
   {
     "content": {
-      "body": "Abdestini al, erken çık. Önlerde yer bul.",
+      "body": "cuma başlığı. cuma cümlesi.",
       "data": {
         "tip": "cuma_hatirlatma",
       },
@@ -145,7 +145,7 @@ exports[`CumaHatirlatmaServisi — kayıt-oynat (eski ayar BİREBİR aynı plan)
   },
   {
     "content": {
-      "body": "Omuz omuza bir saf. Bir kişilik yer senin.",
+      "body": "cuma başlığı. cuma cümlesi.",
       "data": {
         "tip": "cuma_hatirlatma",
       },
@@ -162,7 +162,7 @@ exports[`CumaHatirlatmaServisi — kayıt-oynat (eski ayar BİREBİR aynı plan)
   },
   {
     "content": {
-      "body": "Bugün yürüyerek git. Hava almış olursun, vakit de var.",
+      "body": "cuma başlığı. cuma cümlesi.",
       "data": {
         "tip": "cuma_hatirlatma",
       },
@@ -179,7 +179,7 @@ exports[`CumaHatirlatmaServisi — kayıt-oynat (eski ayar BİREBİR aynı plan)
   },
   {
     "content": {
-      "body": "Hutbe başlamadan yerini al. Yola şimdi çık.",
+      "body": "cuma başlığı. cuma cümlesi.",
       "data": {
         "tip": "cuma_hatirlatma",
       },
@@ -196,7 +196,7 @@ exports[`CumaHatirlatmaServisi — kayıt-oynat (eski ayar BİREBİR aynı plan)
   },
   {
     "content": {
-      "body": "Telefonu cebine koy. Hutbeyi baştan dinle.",
+      "body": "cuma başlığı. cuma cümlesi.",
       "data": {
         "tip": "cuma_hatirlatma",
       },
@@ -213,7 +213,7 @@ exports[`CumaHatirlatmaServisi — kayıt-oynat (eski ayar BİREBİR aynı plan)
   },
   {
     "content": {
-      "body": "İşe bir saat ara. Bugün cuma, bu saat senin.",
+      "body": "cuma başlığı. cuma cümlesi.",
       "data": {
         "tip": "cuma_hatirlatma",
       },
@@ -230,7 +230,7 @@ exports[`CumaHatirlatmaServisi — kayıt-oynat (eski ayar BİREBİR aynı plan)
   },
   {
     "content": {
-      "body": "Bu hafta neye şükrettin? Cumaya giderken düşün.",
+      "body": "cuma başlığı. cuma cümlesi.",
       "data": {
         "tip": "cuma_hatirlatma",
       },
@@ -247,7 +247,7 @@ exports[`CumaHatirlatmaServisi — kayıt-oynat (eski ayar BİREBİR aynı plan)
   },
   {
     "content": {
-      "body": "Bugünün başlığı cuma. Gerisi alt satır.",
+      "body": "cuma başlığı. cuma cümlesi.",
       "data": {
         "tip": "cuma_hatirlatma",
       },
@@ -264,7 +264,7 @@ exports[`CumaHatirlatmaServisi — kayıt-oynat (eski ayar BİREBİR aynı plan)
   },
   {
     "content": {
-      "body": "Cuma telaşı güzeldir. Abdestini al, kalabalığa karış.",
+      "body": "cuma başlığı. cuma cümlesi.",
       "data": {
         "tip": "cuma_hatirlatma",
       },
@@ -281,7 +281,7 @@ exports[`CumaHatirlatmaServisi — kayıt-oynat (eski ayar BİREBİR aynı plan)
   },
   {
     "content": {
-      "body": "Bugün bir dostunu da çağır. Yan yana kılmak ayrı güzel.",
+      "body": "cuma başlığı. cuma cümlesi.",
       "data": {
         "tip": "cuma_hatirlatma",
       },
@@ -298,7 +298,7 @@ exports[`CumaHatirlatmaServisi — kayıt-oynat (eski ayar BİREBİR aynı plan)
   },
   {
     "content": {
-      "body": "Bugün yürüyerek git. Hava almış olursun, vakit de var.",
+      "body": "cuma başlığı. cuma cümlesi.",
       "data": {
         "tip": "cuma_hatirlatma",
       },
@@ -315,7 +315,7 @@ exports[`CumaHatirlatmaServisi — kayıt-oynat (eski ayar BİREBİR aynı plan)
   },
   {
     "content": {
-      "body": "Hutbe başlamadan yerini al. Yola şimdi çık.",
+      "body": "cuma başlığı. cuma cümlesi.",
       "data": {
         "tip": "cuma_hatirlatma",
       },
@@ -332,7 +332,7 @@ exports[`CumaHatirlatmaServisi — kayıt-oynat (eski ayar BİREBİR aynı plan)
   },
   {
     "content": {
-      "body": "Son dakikaya bırakma. Avluda kalma, içeride yer bul.",
+      "body": "cuma başlığı. cuma cümlesi.",
       "data": {
         "tip": "cuma_hatirlatma",
       },
@@ -349,7 +349,7 @@ exports[`CumaHatirlatmaServisi — kayıt-oynat (eski ayar BİREBİR aynı plan)
   },
   {
     "content": {
-      "body": "Haftanın yorgunluğunu bırak. Caminin kapısında kalsın.",
+      "body": "cuma başlığı. cuma cümlesi.",
       "data": {
         "tip": "cuma_hatirlatma",
       },
@@ -366,7 +366,7 @@ exports[`CumaHatirlatmaServisi — kayıt-oynat (eski ayar BİREBİR aynı plan)
   },
   {
     "content": {
-      "body": "Bugün yolun camiye düşsün. Haftada bir gelen davet.",
+      "body": "cuma başlığı. cuma cümlesi.",
       "data": {
         "tip": "cuma_hatirlatma",
       },
@@ -383,7 +383,7 @@ exports[`CumaHatirlatmaServisi — kayıt-oynat (eski ayar BİREBİR aynı plan)
   },
   {
     "content": {
-      "body": "Haftanın en güzel buluşması. Mahallenin yarısı orada. Sen de gel.",
+      "body": "cuma başlığı. cuma cümlesi.",
       "data": {
         "tip": "cuma_hatirlatma",
       },
@@ -400,7 +400,7 @@ exports[`CumaHatirlatmaServisi — kayıt-oynat (eski ayar BİREBİR aynı plan)
   },
   {
     "content": {
-      "body": "Cuma telaşı güzeldir. Abdestini al, kalabalığa karış.",
+      "body": "cuma başlığı. cuma cümlesi.",
       "data": {
         "tip": "cuma_hatirlatma",
       },
@@ -417,7 +417,7 @@ exports[`CumaHatirlatmaServisi — kayıt-oynat (eski ayar BİREBİR aynı plan)
   },
   {
     "content": {
-      "body": "Bugün bir dostunu da çağır. Yan yana kılmak ayrı güzel.",
+      "body": "cuma başlığı. cuma cümlesi.",
       "data": {
         "tip": "cuma_hatirlatma",
       },
@@ -434,7 +434,7 @@ exports[`CumaHatirlatmaServisi — kayıt-oynat (eski ayar BİREBİR aynı plan)
   },
   {
     "content": {
-      "body": "Komşunu gör, hâlini sor. Cuma bunun da günü.",
+      "body": "cuma başlığı. cuma cümlesi.",
       "data": {
         "tip": "cuma_hatirlatma",
       },
@@ -451,7 +451,7 @@ exports[`CumaHatirlatmaServisi — kayıt-oynat (eski ayar BİREBİR aynı plan)
   },
   {
     "content": {
-      "body": "Selamlaşacak çok kişi var. Erken gidersen hepsine yetişirsin.",
+      "body": "cuma başlığı. cuma cümlesi.",
       "data": {
         "tip": "cuma_hatirlatma",
       },
@@ -468,7 +468,7 @@ exports[`CumaHatirlatmaServisi — kayıt-oynat (eski ayar BİREBİR aynı plan)
   },
   {
     "content": {
-      "body": "Temiz gömlek, güzel koku. Hazırlan, cuma yaklaşıyor.",
+      "body": "cuma başlığı. cuma cümlesi.",
       "data": {
         "tip": "cuma_hatirlatma",
       },
@@ -490,7 +490,7 @@ exports[`CumaHatirlatmaServisi — kayıt-oynat (eski ayar BİREBİR aynı plan)
 [
   {
     "content": {
-      "body": "İşe bir saat ara. Bugün cuma, bu saat senin.",
+      "body": "cuma başlığı. cuma cümlesi.",
       "data": {
         "tip": "cuma_hatirlatma",
       },
@@ -507,7 +507,7 @@ exports[`CumaHatirlatmaServisi — kayıt-oynat (eski ayar BİREBİR aynı plan)
   },
   {
     "content": {
-      "body": "Bugün yolun camiye düşsün. Haftada bir gelen davet.",
+      "body": "cuma başlığı. cuma cümlesi.",
       "data": {
         "tip": "cuma_hatirlatma",
       },
@@ -524,7 +524,7 @@ exports[`CumaHatirlatmaServisi — kayıt-oynat (eski ayar BİREBİR aynı plan)
   },
   {
     "content": {
-      "body": "Temiz gömlek, güzel koku. Hazırlan, cuma yaklaşıyor.",
+      "body": "cuma başlığı. cuma cümlesi.",
       "data": {
         "tip": "cuma_hatirlatma",
       },
@@ -541,7 +541,7 @@ exports[`CumaHatirlatmaServisi — kayıt-oynat (eski ayar BİREBİR aynı plan)
   },
   {
     "content": {
-      "body": "Hutbe başlamadan yerini al. Yola şimdi çık.",
+      "body": "cuma başlığı. cuma cümlesi.",
       "data": {
         "tip": "cuma_hatirlatma",
       },
@@ -558,7 +558,7 @@ exports[`CumaHatirlatmaServisi — kayıt-oynat (eski ayar BİREBİR aynı plan)
   },
   {
     "content": {
-      "body": "Temiz gömlek, güzel koku. Hazırlan, cuma yaklaşıyor.",
+      "body": "cuma başlığı. cuma cümlesi.",
       "data": {
         "tip": "cuma_hatirlatma",
       },
@@ -575,7 +575,7 @@ exports[`CumaHatirlatmaServisi — kayıt-oynat (eski ayar BİREBİR aynı plan)
   },
   {
     "content": {
-      "body": "İşe bir saat ara. Bugün cuma, bu saat senin.",
+      "body": "cuma başlığı. cuma cümlesi.",
       "data": {
         "tip": "cuma_hatirlatma",
       },
@@ -592,7 +592,7 @@ exports[`CumaHatirlatmaServisi — kayıt-oynat (eski ayar BİREBİR aynı plan)
   },
   {
     "content": {
-      "body": "Bugün bir dostunu da çağır. Yan yana kılmak ayrı güzel.",
+      "body": "cuma başlığı. cuma cümlesi.",
       "data": {
         "tip": "cuma_hatirlatma",
       },
@@ -609,7 +609,7 @@ exports[`CumaHatirlatmaServisi — kayıt-oynat (eski ayar BİREBİR aynı plan)
   },
   {
     "content": {
-      "body": "İşe bir saat ara. Bugün cuma, bu saat senin.",
+      "body": "cuma başlığı. cuma cümlesi.",
       "data": {
         "tip": "cuma_hatirlatma",
       },
@@ -626,7 +626,7 @@ exports[`CumaHatirlatmaServisi — kayıt-oynat (eski ayar BİREBİR aynı plan)
   },
   {
     "content": {
-      "body": "Hutbe başlamadan yerini al. Yola şimdi çık.",
+      "body": "cuma başlığı. cuma cümlesi.",
       "data": {
         "tip": "cuma_hatirlatma",
       },
@@ -643,7 +643,7 @@ exports[`CumaHatirlatmaServisi — kayıt-oynat (eski ayar BİREBİR aynı plan)
   },
   {
     "content": {
-      "body": "Haftanın en güzel buluşması. Mahallenin yarısı orada. Sen de gel.",
+      "body": "cuma başlığı. cuma cümlesi.",
       "data": {
         "tip": "cuma_hatirlatma",
       },
@@ -660,7 +660,7 @@ exports[`CumaHatirlatmaServisi — kayıt-oynat (eski ayar BİREBİR aynı plan)
   },
   {
     "content": {
-      "body": "Hutbe başlamadan yerini al. Yola şimdi çık.",
+      "body": "cuma başlığı. cuma cümlesi.",
       "data": {
         "tip": "cuma_hatirlatma",
       },
@@ -677,7 +677,7 @@ exports[`CumaHatirlatmaServisi — kayıt-oynat (eski ayar BİREBİR aynı plan)
   },
   {
     "content": {
-      "body": "Bugün bir dostunu da çağır. Yan yana kılmak ayrı güzel.",
+      "body": "cuma başlığı. cuma cümlesi.",
       "data": {
         "tip": "cuma_hatirlatma",
       },
@@ -699,7 +699,7 @@ exports[`CumaHatirlatmaServisi — kayıt-oynat (eski ayar BİREBİR aynı plan)
 [
   {
     "content": {
-      "body": "İşe bir saat ara. Bugün cuma, bu saat senin.",
+      "body": "cuma başlığı. cuma cümlesi.",
       "data": {
         "tip": "cuma_hatirlatma",
       },
@@ -716,7 +716,7 @@ exports[`CumaHatirlatmaServisi — kayıt-oynat (eski ayar BİREBİR aynı plan)
   },
   {
     "content": {
-      "body": "Hutbe başlamadan yerini al. Yola şimdi çık.",
+      "body": "cuma başlığı. cuma cümlesi.",
       "data": {
         "tip": "cuma_hatirlatma",
       },
@@ -733,7 +733,7 @@ exports[`CumaHatirlatmaServisi — kayıt-oynat (eski ayar BİREBİR aynı plan)
   },
   {
     "content": {
-      "body": "Bugün bir dostunu da çağır. Yan yana kılmak ayrı güzel.",
+      "body": "cuma başlığı. cuma cümlesi.",
       "data": {
         "tip": "cuma_hatirlatma",
       },
@@ -750,7 +750,7 @@ exports[`CumaHatirlatmaServisi — kayıt-oynat (eski ayar BİREBİR aynı plan)
   },
   {
     "content": {
-      "body": "Haftanın en güzel buluşması. Mahallenin yarısı orada. Sen de gel.",
+      "body": "cuma başlığı. cuma cümlesi.",
       "data": {
         "tip": "cuma_hatirlatma",
       },
@@ -772,7 +772,7 @@ exports[`CumaHatirlatmaServisi — kayıt-oynat (eski ayar BİREBİR aynı plan)
 [
   {
     "content": {
-      "body": "İşe bir saat ara. Bugün cuma, bu saat senin.",
+      "body": "cuma başlığı. cuma cümlesi.",
       "data": {
         "tip": "cuma_hatirlatma",
       },
@@ -788,7 +788,7 @@ exports[`CumaHatirlatmaServisi — kayıt-oynat (eski ayar BİREBİR aynı plan)
   },
   {
     "content": {
-      "body": "Hutbe başlamadan yerini al. Yola şimdi çık.",
+      "body": "cuma başlığı. cuma cümlesi.",
       "data": {
         "tip": "cuma_hatirlatma",
       },
@@ -804,7 +804,7 @@ exports[`CumaHatirlatmaServisi — kayıt-oynat (eski ayar BİREBİR aynı plan)
   },
   {
     "content": {
-      "body": "Bugün bir dostunu da çağır. Yan yana kılmak ayrı güzel.",
+      "body": "cuma başlığı. cuma cümlesi.",
       "data": {
         "tip": "cuma_hatirlatma",
       },
@@ -820,7 +820,7 @@ exports[`CumaHatirlatmaServisi — kayıt-oynat (eski ayar BİREBİR aynı plan)
   },
   {
     "content": {
-      "body": "Haftanın en güzel buluşması. Mahallenin yarısı orada. Sen de gel.",
+      "body": "cuma başlığı. cuma cümlesi.",
       "data": {
         "tip": "cuma_hatirlatma",
       },
@@ -841,7 +841,7 @@ exports[`CumaHatirlatmaServisi — kayıt-oynat (eski ayar BİREBİR aynı plan)
 [
   {
     "content": {
-      "body": "İşe bir saat ara. Bugün cuma, bu saat senin.",
+      "body": "cuma başlığı. cuma cümlesi.",
       "data": {
         "tip": "cuma_hatirlatma",
       },
@@ -857,7 +857,7 @@ exports[`CumaHatirlatmaServisi — kayıt-oynat (eski ayar BİREBİR aynı plan)
   },
   {
     "content": {
-      "body": "Selamlaşacak çok kişi var. Erken gidersen hepsine yetişirsin.",
+      "body": "cuma başlığı. cuma cümlesi.",
       "data": {
         "tip": "cuma_hatirlatma",
       },
@@ -873,7 +873,7 @@ exports[`CumaHatirlatmaServisi — kayıt-oynat (eski ayar BİREBİR aynı plan)
   },
   {
     "content": {
-      "body": "Temiz gömlek, güzel koku. Hazırlan, cuma yaklaşıyor.",
+      "body": "cuma başlığı. cuma cümlesi.",
       "data": {
         "tip": "cuma_hatirlatma",
       },
@@ -889,7 +889,7 @@ exports[`CumaHatirlatmaServisi — kayıt-oynat (eski ayar BİREBİR aynı plan)
   },
   {
     "content": {
-      "body": "Abdestini al, erken çık. Önlerde yer bul.",
+      "body": "cuma başlığı. cuma cümlesi.",
       "data": {
         "tip": "cuma_hatirlatma",
       },
@@ -905,7 +905,7 @@ exports[`CumaHatirlatmaServisi — kayıt-oynat (eski ayar BİREBİR aynı plan)
   },
   {
     "content": {
-      "body": "Omuz omuza bir saf. Bir kişilik yer senin.",
+      "body": "cuma başlığı. cuma cümlesi.",
       "data": {
         "tip": "cuma_hatirlatma",
       },
@@ -921,7 +921,7 @@ exports[`CumaHatirlatmaServisi — kayıt-oynat (eski ayar BİREBİR aynı plan)
   },
   {
     "content": {
-      "body": "Bugün yürüyerek git. Hava almış olursun, vakit de var.",
+      "body": "cuma başlığı. cuma cümlesi.",
       "data": {
         "tip": "cuma_hatirlatma",
       },
@@ -937,7 +937,7 @@ exports[`CumaHatirlatmaServisi — kayıt-oynat (eski ayar BİREBİR aynı plan)
   },
   {
     "content": {
-      "body": "Hutbe başlamadan yerini al. Yola şimdi çık.",
+      "body": "cuma başlığı. cuma cümlesi.",
       "data": {
         "tip": "cuma_hatirlatma",
       },
@@ -953,7 +953,7 @@ exports[`CumaHatirlatmaServisi — kayıt-oynat (eski ayar BİREBİR aynı plan)
   },
   {
     "content": {
-      "body": "Telefonu cebine koy. Hutbeyi baştan dinle.",
+      "body": "cuma başlığı. cuma cümlesi.",
       "data": {
         "tip": "cuma_hatirlatma",
       },
@@ -969,7 +969,7 @@ exports[`CumaHatirlatmaServisi — kayıt-oynat (eski ayar BİREBİR aynı plan)
   },
   {
     "content": {
-      "body": "İşe bir saat ara. Bugün cuma, bu saat senin.",
+      "body": "cuma başlığı. cuma cümlesi.",
       "data": {
         "tip": "cuma_hatirlatma",
       },
@@ -985,7 +985,7 @@ exports[`CumaHatirlatmaServisi — kayıt-oynat (eski ayar BİREBİR aynı plan)
   },
   {
     "content": {
-      "body": "Bu hafta neye şükrettin? Cumaya giderken düşün.",
+      "body": "cuma başlığı. cuma cümlesi.",
       "data": {
         "tip": "cuma_hatirlatma",
       },
@@ -1001,7 +1001,7 @@ exports[`CumaHatirlatmaServisi — kayıt-oynat (eski ayar BİREBİR aynı plan)
   },
   {
     "content": {
-      "body": "Bugünün başlığı cuma. Gerisi alt satır.",
+      "body": "cuma başlığı. cuma cümlesi.",
       "data": {
         "tip": "cuma_hatirlatma",
       },
@@ -1017,7 +1017,7 @@ exports[`CumaHatirlatmaServisi — kayıt-oynat (eski ayar BİREBİR aynı plan)
   },
   {
     "content": {
-      "body": "Cuma telaşı güzeldir. Abdestini al, kalabalığa karış.",
+      "body": "cuma başlığı. cuma cümlesi.",
       "data": {
         "tip": "cuma_hatirlatma",
       },
@@ -1033,7 +1033,7 @@ exports[`CumaHatirlatmaServisi — kayıt-oynat (eski ayar BİREBİR aynı plan)
   },
   {
     "content": {
-      "body": "Bugün bir dostunu da çağır. Yan yana kılmak ayrı güzel.",
+      "body": "cuma başlığı. cuma cümlesi.",
       "data": {
         "tip": "cuma_hatirlatma",
       },
@@ -1049,7 +1049,7 @@ exports[`CumaHatirlatmaServisi — kayıt-oynat (eski ayar BİREBİR aynı plan)
   },
   {
     "content": {
-      "body": "Bugün yürüyerek git. Hava almış olursun, vakit de var.",
+      "body": "cuma başlığı. cuma cümlesi.",
       "data": {
         "tip": "cuma_hatirlatma",
       },
@@ -1065,7 +1065,7 @@ exports[`CumaHatirlatmaServisi — kayıt-oynat (eski ayar BİREBİR aynı plan)
   },
   {
     "content": {
-      "body": "Hutbe başlamadan yerini al. Yola şimdi çık.",
+      "body": "cuma başlığı. cuma cümlesi.",
       "data": {
         "tip": "cuma_hatirlatma",
       },
@@ -1081,7 +1081,7 @@ exports[`CumaHatirlatmaServisi — kayıt-oynat (eski ayar BİREBİR aynı plan)
   },
   {
     "content": {
-      "body": "Son dakikaya bırakma. Avluda kalma, içeride yer bul.",
+      "body": "cuma başlığı. cuma cümlesi.",
       "data": {
         "tip": "cuma_hatirlatma",
       },
@@ -1097,7 +1097,7 @@ exports[`CumaHatirlatmaServisi — kayıt-oynat (eski ayar BİREBİR aynı plan)
   },
   {
     "content": {
-      "body": "Haftanın yorgunluğunu bırak. Caminin kapısında kalsın.",
+      "body": "cuma başlığı. cuma cümlesi.",
       "data": {
         "tip": "cuma_hatirlatma",
       },
@@ -1113,7 +1113,7 @@ exports[`CumaHatirlatmaServisi — kayıt-oynat (eski ayar BİREBİR aynı plan)
   },
   {
     "content": {
-      "body": "Bugün yolun camiye düşsün. Haftada bir gelen davet.",
+      "body": "cuma başlığı. cuma cümlesi.",
       "data": {
         "tip": "cuma_hatirlatma",
       },
@@ -1129,7 +1129,7 @@ exports[`CumaHatirlatmaServisi — kayıt-oynat (eski ayar BİREBİR aynı plan)
   },
   {
     "content": {
-      "body": "Haftanın en güzel buluşması. Mahallenin yarısı orada. Sen de gel.",
+      "body": "cuma başlığı. cuma cümlesi.",
       "data": {
         "tip": "cuma_hatirlatma",
       },
@@ -1145,7 +1145,7 @@ exports[`CumaHatirlatmaServisi — kayıt-oynat (eski ayar BİREBİR aynı plan)
   },
   {
     "content": {
-      "body": "Cuma telaşı güzeldir. Abdestini al, kalabalığa karış.",
+      "body": "cuma başlığı. cuma cümlesi.",
       "data": {
         "tip": "cuma_hatirlatma",
       },
@@ -1161,7 +1161,7 @@ exports[`CumaHatirlatmaServisi — kayıt-oynat (eski ayar BİREBİR aynı plan)
   },
   {
     "content": {
-      "body": "Bugün bir dostunu da çağır. Yan yana kılmak ayrı güzel.",
+      "body": "cuma başlığı. cuma cümlesi.",
       "data": {
         "tip": "cuma_hatirlatma",
       },
@@ -1177,7 +1177,7 @@ exports[`CumaHatirlatmaServisi — kayıt-oynat (eski ayar BİREBİR aynı plan)
   },
   {
     "content": {
-      "body": "Komşunu gör, hâlini sor. Cuma bunun da günü.",
+      "body": "cuma başlığı. cuma cümlesi.",
       "data": {
         "tip": "cuma_hatirlatma",
       },
@@ -1193,7 +1193,7 @@ exports[`CumaHatirlatmaServisi — kayıt-oynat (eski ayar BİREBİR aynı plan)
   },
   {
     "content": {
-      "body": "Selamlaşacak çok kişi var. Erken gidersen hepsine yetişirsin.",
+      "body": "cuma başlığı. cuma cümlesi.",
       "data": {
         "tip": "cuma_hatirlatma",
       },
@@ -1209,7 +1209,7 @@ exports[`CumaHatirlatmaServisi — kayıt-oynat (eski ayar BİREBİR aynı plan)
   },
   {
     "content": {
-      "body": "Temiz gömlek, güzel koku. Hazırlan, cuma yaklaşıyor.",
+      "body": "cuma başlığı. cuma cümlesi.",
       "data": {
         "tip": "cuma_hatirlatma",
       },
@@ -1230,7 +1230,7 @@ exports[`CumaHatirlatmaServisi — kayıt-oynat (eski ayar BİREBİR aynı plan)
 [
   {
     "content": {
-      "body": "İşe bir saat ara. Bugün cuma, bu saat senin.",
+      "body": "cuma başlığı. cuma cümlesi.",
       "data": {
         "tip": "cuma_hatirlatma",
       },
@@ -1246,7 +1246,7 @@ exports[`CumaHatirlatmaServisi — kayıt-oynat (eski ayar BİREBİR aynı plan)
   },
   {
     "content": {
-      "body": "Bugün yolun camiye düşsün. Haftada bir gelen davet.",
+      "body": "cuma başlığı. cuma cümlesi.",
       "data": {
         "tip": "cuma_hatirlatma",
       },
@@ -1262,7 +1262,7 @@ exports[`CumaHatirlatmaServisi — kayıt-oynat (eski ayar BİREBİR aynı plan)
   },
   {
     "content": {
-      "body": "Temiz gömlek, güzel koku. Hazırlan, cuma yaklaşıyor.",
+      "body": "cuma başlığı. cuma cümlesi.",
       "data": {
         "tip": "cuma_hatirlatma",
       },
@@ -1278,7 +1278,7 @@ exports[`CumaHatirlatmaServisi — kayıt-oynat (eski ayar BİREBİR aynı plan)
   },
   {
     "content": {
-      "body": "Hutbe başlamadan yerini al. Yola şimdi çık.",
+      "body": "cuma başlığı. cuma cümlesi.",
       "data": {
         "tip": "cuma_hatirlatma",
       },
@@ -1294,7 +1294,7 @@ exports[`CumaHatirlatmaServisi — kayıt-oynat (eski ayar BİREBİR aynı plan)
   },
   {
     "content": {
-      "body": "Temiz gömlek, güzel koku. Hazırlan, cuma yaklaşıyor.",
+      "body": "cuma başlığı. cuma cümlesi.",
       "data": {
         "tip": "cuma_hatirlatma",
       },
@@ -1310,7 +1310,7 @@ exports[`CumaHatirlatmaServisi — kayıt-oynat (eski ayar BİREBİR aynı plan)
   },
   {
     "content": {
-      "body": "İşe bir saat ara. Bugün cuma, bu saat senin.",
+      "body": "cuma başlığı. cuma cümlesi.",
       "data": {
         "tip": "cuma_hatirlatma",
       },
@@ -1326,7 +1326,7 @@ exports[`CumaHatirlatmaServisi — kayıt-oynat (eski ayar BİREBİR aynı plan)
   },
   {
     "content": {
-      "body": "Bugün bir dostunu da çağır. Yan yana kılmak ayrı güzel.",
+      "body": "cuma başlığı. cuma cümlesi.",
       "data": {
         "tip": "cuma_hatirlatma",
       },
@@ -1342,7 +1342,7 @@ exports[`CumaHatirlatmaServisi — kayıt-oynat (eski ayar BİREBİR aynı plan)
   },
   {
     "content": {
-      "body": "İşe bir saat ara. Bugün cuma, bu saat senin.",
+      "body": "cuma başlığı. cuma cümlesi.",
       "data": {
         "tip": "cuma_hatirlatma",
       },
@@ -1358,7 +1358,7 @@ exports[`CumaHatirlatmaServisi — kayıt-oynat (eski ayar BİREBİR aynı plan)
   },
   {
     "content": {
-      "body": "Hutbe başlamadan yerini al. Yola şimdi çık.",
+      "body": "cuma başlığı. cuma cümlesi.",
       "data": {
         "tip": "cuma_hatirlatma",
       },
@@ -1374,7 +1374,7 @@ exports[`CumaHatirlatmaServisi — kayıt-oynat (eski ayar BİREBİR aynı plan)
   },
   {
     "content": {
-      "body": "Haftanın en güzel buluşması. Mahallenin yarısı orada. Sen de gel.",
+      "body": "cuma başlığı. cuma cümlesi.",
       "data": {
         "tip": "cuma_hatirlatma",
       },
@@ -1390,7 +1390,7 @@ exports[`CumaHatirlatmaServisi — kayıt-oynat (eski ayar BİREBİR aynı plan)
   },
   {
     "content": {
-      "body": "Hutbe başlamadan yerini al. Yola şimdi çık.",
+      "body": "cuma başlığı. cuma cümlesi.",
       "data": {
         "tip": "cuma_hatirlatma",
       },
@@ -1406,7 +1406,7 @@ exports[`CumaHatirlatmaServisi — kayıt-oynat (eski ayar BİREBİR aynı plan)
   },
   {
     "content": {
-      "body": "Bugün bir dostunu da çağır. Yan yana kılmak ayrı güzel.",
+      "body": "cuma başlığı. cuma cümlesi.",
       "data": {
         "tip": "cuma_hatirlatma",
       },
@@ -1427,7 +1427,7 @@ exports[`CumaHatirlatmaServisi — kayıt-oynat (eski ayar BİREBİR aynı plan)
 [
   {
     "content": {
-      "body": "İşe bir saat ara. Bugün cuma, bu saat senin.",
+      "body": "cuma başlığı. cuma cümlesi.",
       "data": {
         "tip": "cuma_hatirlatma",
       },
@@ -1443,7 +1443,7 @@ exports[`CumaHatirlatmaServisi — kayıt-oynat (eski ayar BİREBİR aynı plan)
   },
   {
     "content": {
-      "body": "Hutbe başlamadan yerini al. Yola şimdi çık.",
+      "body": "cuma başlığı. cuma cümlesi.",
       "data": {
         "tip": "cuma_hatirlatma",
       },
@@ -1459,7 +1459,7 @@ exports[`CumaHatirlatmaServisi — kayıt-oynat (eski ayar BİREBİR aynı plan)
   },
   {
     "content": {
-      "body": "Bugün bir dostunu da çağır. Yan yana kılmak ayrı güzel.",
+      "body": "cuma başlığı. cuma cümlesi.",
       "data": {
         "tip": "cuma_hatirlatma",
       },
@@ -1475,7 +1475,7 @@ exports[`CumaHatirlatmaServisi — kayıt-oynat (eski ayar BİREBİR aynı plan)
   },
   {
     "content": {
-      "body": "Haftanın en güzel buluşması. Mahallenin yarısı orada. Sen de gel.",
+      "body": "cuma başlığı. cuma cümlesi.",
       "data": {
         "tip": "cuma_hatirlatma",
       },

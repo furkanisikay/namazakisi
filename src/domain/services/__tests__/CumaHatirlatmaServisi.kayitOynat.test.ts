@@ -27,6 +27,15 @@ import { ucustakiKlipleriSifirla } from '../IosMuhafizTeslimcisi';
 import { DEPOLAMA_ANAHTARLARI } from '../../../core/constants/UygulamaSabitleri';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
+// Söz havuzu tek sözlük: snapshot planı korur, havuza söz ekleyince bozulmaz.
+jest.mock('../../../core/data/davetSozleri', () => {
+    const asil = jest.requireActual('../../../core/data/davetSozleri');
+    return {
+        ...asil,
+        DAVET_SOZLERI: Object.fromEntries(Object.keys(asil.DAVET_SOZLERI).map((h) => [h, [`${h} başlığı | ${h} cümlesi.`]])),
+    };
+});
+
 jest.mock('@react-native-async-storage/async-storage', () => {
     const disk = new Map<string, string>();
     return {

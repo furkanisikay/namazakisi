@@ -128,6 +128,12 @@
             android:textColor="#F2FFFFFF"
             android:textSize="12sp"
             android:visibility="gone" />
+
+        <include
+            layout="@layout/kart_dugmeler"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp" />
     </LinearLayout>
 
     <ProgressBar
