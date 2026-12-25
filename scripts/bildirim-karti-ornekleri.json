@@ -459,5 +459,31 @@
    "gok": "ogle",
    "sekil": "takvim"
   }
+ },
+ {
+  "ad": "tr-hareket-camide",
+  "dil": "tr",
+  "baslik": "Camidesiniz · Fatih Camii",
+  "govde": "Gönlün rahat olsun. Camiden çıkınca ses geri gelir.",
+  "kart": {
+   "ust": "Fatih Camii",
+   "buyuk": "Telefonun sessizde",
+   "gok": "yesil",
+   "sekil": "camide"
+  },
+  "dugme": "Sesi aç"
+ },
+ {
+  "ad": "tr-hareket-namazda",
+  "dil": "tr",
+  "baslik": "Namazdasın",
+  "govde": "Ses 15:55'te kendiliğinden açılır.",
+  "kart": {
+   "ust": "Namazdasın",
+   "buyuk": "Dünya biraz beklesin",
+   "gok": "ikindi",
+   "sekil": "namazda"
+  },
+  "dugme": "Kıldım"
  }
 ]

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Camideyim karti: caminin icinde sallanan kandil.
+     Bildirimde JS/zamanlayici calismaz: belirsiz ProgressBar'in cizimi oldugu icin sistem kendisi oynatir. -->
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt">
+    <aapt:attr name="android:drawable">
+        <vector android:width="200dp" android:height="150dp" android:viewportWidth="266.7" android:viewportHeight="200" android:autoMirrored="true">
+            <group android:translateX="-93.3">
+                <clip-path android:pathData="M93.3 0H338.700A21.300 21.300 0 0 1 360 21.300V178.700A21.300 21.300 0 0 1 338.700 200H93.300Z"/>
+                <path android:pathData="M196 200V92Q196 26 268 18 340 26 360 74V200Z" android:fillColor="#0B4A31"/>
+                <path android:pathData="M212 200V98Q212 42 272 34 334 42 334 98V200Z" android:fillColor="#0A3A27"/>
+                <path android:pathData="M238 200V122Q238 88 273 74 308 88 308 122V200Z" android:fillColor="#C79A4A"/>
+                <path android:pathData="M243 200V124Q243 94 273 81 303 94 303 124V200Z" android:fillColor="#0F5B3C"/>
+                <path android:pathData="M250 200V130Q250 106 273 95 296 106 296 130V200Z" android:fillColor="#0A4630"/>
+                <path android:pathData="M212 116l13 13l-13 13M334 116l-13 13l13 13M212 142l13 13l-13 13M334 142l-13 13l13 13" android:strokeColor="#80C79A4A" android:strokeWidth="1.1" android:strokeLineCap="round" android:strokeLineJoin="round"/>
+                <path android:pathData="M0 190h360v10h-360z" android:fillColor="#7B2320"/>
+                <path android:pathData="M93 190h267" android:strokeColor="#D9A84F" android:strokeWidth="2" android:strokeLineCap="round" android:strokeLineJoin="round"/>
+                <group android:name="kandil" android:pivotX="273" android:pivotY="0">
+                <path android:pathData="M273 0V54M273 54l-13 13M273 54l13 13" android:strokeColor="#E8C06A" android:strokeWidth="1.6" android:strokeLineCap="round" android:strokeLineJoin="round"/>
+                <path android:name="isik" android:pathData="M221 78a52 52 0 1 0 104 0a52 52 0 1 0 -104 0z" android:fillAlpha="0.75">
+                    <aapt:attr name="android:fillColor">
+                        <gradient android:type="radial" android:centerX="273" android:centerY="78" android:gradientRadius="52" android:startColor="#D9FFDF8F" android:endColor="#00FFDF8F"/>
+                    </aapt:attr>
+                </path>
+                <path android:pathData="M259 67h28l-3 13q-2 12 -11 14q-9 -2 -11 -14z" android:fillColor="#EBFFE9B8"/>
+                <path android:pathData="M257 65h32v4h-32z" android:fillColor="#E8C06A"/>
+                <group android:name="alev" android:pivotX="273" android:pivotY="87">
+                <path android:pathData="M273 87c-6 0 -6 -7 0 -15c6 8 6 15 0 15z" android:fillColor="#FF9D2F"/>
+                </group>
+                </group>
+            </group>
+        </vector>
+    </aapt:attr>
+    <target android:name="kandil">
+        <aapt:attr name="android:animation">
+            <set>
+                <objectAnimator android:propertyName="rotation" android:valueFrom="-3.4" android:valueTo="3.4" android:valueType="floatType" android:duration="3400" android:startOffset="0" android:repeatCount="infinite" android:repeatMode="reverse" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+            </set>
+        </aapt:attr>
+    </target>
+    <target android:name="isik">
+        <aapt:attr name="android:animation">
+            <set>
+                <objectAnimator android:propertyName="fillAlpha" android:valueFrom="0.45" android:valueTo="0.95" android:valueType="floatType" android:duration="3400" android:startOffset="0" android:repeatCount="infinite" android:repeatMode="reverse" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+            </set>
+        </aapt:attr>
+    </target>
+    <target android:name="alev">
+        <aapt:attr name="android:animation">
+            <set>
+                <objectAnimator android:propertyName="scaleY" android:valueFrom="0.94" android:valueTo="1.12" android:valueType="floatType" android:duration="850" android:startOffset="0" android:repeatCount="infinite" android:repeatMode="reverse" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+                <objectAnimator android:propertyName="scaleX" android:valueFrom="1.04" android:valueTo="0.92" android:valueType="floatType" android:duration="850" android:startOffset="0" android:repeatCount="infinite" android:repeatMode="reverse" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+            </set>
+        </aapt:attr>
+    </target>
+</animated-vector>

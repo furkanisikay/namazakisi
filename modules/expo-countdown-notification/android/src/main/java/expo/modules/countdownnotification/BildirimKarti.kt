@@ -77,7 +77,10 @@ object BildirimKarti {
         val v = RemoteViews(context.packageName, if (genis) R.layout.kart_genis else R.layout.kart_dar)
         v.setImageViewResource(R.id.kart_zemin, ZEMINLER[kart.gok] ?: R.drawable.kart_zemin_yesil)
         v.setImageViewResource(R.id.kart_golge, if (rtl) R.drawable.kart_golge_ters else R.drawable.kart_golge)
-        v.setImageViewBitmap(R.id.kart_sahne, KartSahnesi.ciz(context, kart, genis, rtl))
+        val hareket = HAREKETLI[kart.sekil]
+        // Hareketli sahne yalnız açık kartta: kapalı satırda oynayan resim dikkat dağıtır.
+        if (genis && hareket != null) v.setViewVisibility(hareket, View.VISIBLE)
+        else v.setImageViewBitmap(R.id.kart_sahne, KartSahnesi.ciz(context, kart, genis, rtl))
         val olcu = MetinOlcusu(context)
         val ust = rakamlariYerellestir(kart.ust, sifir)
         val sigar = olcu.satir(ust, if (genis) 15f else 12f, olcu.alanDp - if (genis) 32 else 108) == 1
@@ -145,6 +148,8 @@ object BildirimKarti {
     /** Resmi yazının yanında değil ALTINDA şerit olan şekiller ve şeride bırakılan boşluk (dp). */
     private val SERITLI = setOf("takvim", "bes")
     private const val SERIT_BOSLUGU = 48
+
+    private val HAREKETLI = mapOf("camide" to R.id.kart_hareket_cami, "namazda" to R.id.kart_hareket_namaz)
 
     private val BUYUK_BOYLARI = floatArrayOf(27f, 24f, 21f, 18f, 16f)
 

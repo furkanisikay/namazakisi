@@ -21,6 +21,31 @@
         android:contentDescription="@null"
         android:scaleType="fitXY" />
 
+    <!-- Hareketli sahneler: RemoteViews serbest animasyon tasimaz, belirsiz ProgressBar kendi cizimini oynatir. -->
+    <ProgressBar
+        android:id="@+id/kart_hareket_cami"
+        android:layout_width="200dp"
+        android:layout_height="150dp"
+        android:layout_gravity="bottom|end"
+        android:indeterminateDrawable="@drawable/kart_hareket_cami"
+        android:indeterminateOnly="true"
+        android:importantForAccessibility="no"
+        android:maxWidth="200dp"
+        android:maxHeight="150dp"
+        android:visibility="gone" />
+
+    <ProgressBar
+        android:id="@+id/kart_hareket_namaz"
+        android:layout_width="200dp"
+        android:layout_height="150dp"
+        android:layout_gravity="bottom|end"
+        android:indeterminateDrawable="@drawable/kart_hareket_namaz"
+        android:indeterminateOnly="true"
+        android:importantForAccessibility="no"
+        android:maxWidth="200dp"
+        android:maxHeight="150dp"
+        android:visibility="gone" />
+
     <ImageView
         android:id="@+id/kart_golge"
         android:layout_width="match_parent"

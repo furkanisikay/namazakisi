@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Namazdayim karti: pencereden seccadeye dusen isik.
+     Bildirimde JS/zamanlayici calismaz: belirsiz ProgressBar'in cizimi oldugu icin sistem kendisi oynatir. -->
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt">
+    <aapt:attr name="android:drawable">
+        <vector android:width="200dp" android:height="150dp" android:viewportWidth="266.7" android:viewportHeight="200" android:autoMirrored="true">
+            <group android:translateX="-93.3">
+                <clip-path android:pathData="M93.3 0H338.700A21.300 21.300 0 0 1 360 21.300V178.700A21.300 21.300 0 0 1 338.700 200H93.300Z"/>
+                <path android:pathData="M0 150H360V200H0Z" android:fillColor="#33251D"/>
+                <group android:translateX="300" android:translateY="16">
+                <path android:pathData="M-34 92V26Q-34 -4 0 -10Q34 -4 34 26V92Z" android:fillColor="#7FC3D8" android:strokeColor="#E7D3AC" android:strokeWidth="5" android:strokeLineCap="round" android:strokeLineJoin="round"/>
+                <path android:pathData="M-30 90V74Q-10 62 0 70Q14 74 30 66V90Z" android:fillColor="#4F8F6D"/>
+                <path android:pathData="M0 -10V92M-34 44H34" android:strokeColor="#E7D3AC" android:strokeWidth="2.6" android:strokeLineCap="round" android:strokeLineJoin="round"/>
+                </group>
+                <path android:pathData="M206 160H296L272 196H158Z" android:fillColor="#8D2430"/>
+                <path android:pathData="M212 163.500H288L268 192.500H168Z" android:strokeColor="#E9C06D" android:strokeWidth="1.7" android:strokeLineCap="round" android:strokeLineJoin="round"/>
+                <path android:pathData="M264 168H221L190 188H252Z" android:fillColor="#A83440"/>
+                <path android:pathData="M262 178L246 169L216 172L200 186L236 187Z" android:fillColor="#D9E9C06D"/>
+                <path android:pathData="M252 177.500L242 172L220 174L209 183.500L234 184Z" android:fillColor="#6D1822"/>
+                <path android:name="huzme" android:pathData="M266 108H334L268 200H122Z" android:fillAlpha="0.7">
+                    <aapt:attr name="android:fillColor">
+                        <gradient android:type="linear" android:startX="300" android:startY="108" android:endX="190" android:endY="200" android:startColor="#99FFF0BE" android:endColor="#1FFFF0BE"/>
+                    </aapt:attr>
+                </path>
+                <group android:name="toz0">
+                <path android:name="tozr0" android:pathData="M248.3 176a1.7 1.7 0 1 0 3.4 0a1.7 1.7 0 1 0 -3.4 0z" android:fillColor="#FFF2C9" android:fillAlpha="0"/>
+                </group>
+                <group android:name="toz1">
+                <path android:name="tozr1" android:pathData="M220.3 184a1.7 1.7 0 1 0 3.4 0a1.7 1.7 0 1 0 -3.4 0z" android:fillColor="#FFF2C9" android:fillAlpha="0"/>
+                </group>
+                <group android:name="toz2">
+                <path android:name="tozr2" android:pathData="M274.3 158a1.7 1.7 0 1 0 3.4 0a1.7 1.7 0 1 0 -3.4 0z" android:fillColor="#FFF2C9" android:fillAlpha="0"/>
+                </group>
+                <group android:name="toz3">
+                <path android:name="tozr3" android:pathData="M202.3 192a1.7 1.7 0 1 0 3.4 0a1.7 1.7 0 1 0 -3.4 0z" android:fillColor="#FFF2C9" android:fillAlpha="0"/>
+                </group>
+                <group android:name="toz4">
+                <path android:name="tozr4" android:pathData="M260.3 192a1.7 1.7 0 1 0 3.4 0a1.7 1.7 0 1 0 -3.4 0z" android:fillColor="#FFF2C9" android:fillAlpha="0"/>
+                </group>
+            </group>
+        </vector>
+    </aapt:attr>
+    <target android:name="huzme">
+        <aapt:attr name="android:animation">
+            <set>
+                <objectAnimator android:propertyName="fillAlpha" android:valueFrom="0.45" android:valueTo="0.95" android:valueType="floatType" android:duration="3400" android:startOffset="0" android:repeatCount="infinite" android:repeatMode="reverse" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+            </set>
+        </aapt:attr>
+    </target>
+    <target android:name="toz0">
+        <aapt:attr name="android:animation">
+            <set>
+                <objectAnimator android:propertyName="translateX" android:valueFrom="0" android:valueTo="-26" android:valueType="floatType" android:duration="9000" android:startOffset="0" android:repeatCount="infinite" android:repeatMode="restart" android:interpolator="@android:interpolator/linear"/>
+                <objectAnimator android:propertyName="translateY" android:valueFrom="0" android:valueTo="-44" android:valueType="floatType" android:duration="9000" android:startOffset="0" android:repeatCount="infinite" android:repeatMode="restart" android:interpolator="@android:interpolator/linear"/>
+            </set>
+        </aapt:attr>
+    </target>
+    <target android:name="tozr0">
+        <aapt:attr name="android:animation">
+            <set>
+                <objectAnimator android:propertyName="fillAlpha" android:valueFrom="0" android:valueTo="0.8" android:valueType="floatType" android:duration="4500" android:startOffset="0" android:repeatCount="infinite" android:repeatMode="reverse" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+            </set>
+        </aapt:attr>
+    </target>
+    <target android:name="toz1">
+        <aapt:attr name="android:animation">
+            <set>
+                <objectAnimator android:propertyName="translateX" android:valueFrom="0" android:valueTo="-26" android:valueType="floatType" android:duration="9000" android:startOffset="1800" android:repeatCount="infinite" android:repeatMode="restart" android:interpolator="@android:interpolator/linear"/>
+                <objectAnimator android:propertyName="translateY" android:valueFrom="0" android:valueTo="-44" android:valueType="floatType" android:duration="9000" android:startOffset="1800" android:repeatCount="infinite" android:repeatMode="restart" android:interpolator="@android:interpolator/linear"/>
+            </set>
+        </aapt:attr>
+    </target>
+    <target android:name="tozr1">
+        <aapt:attr name="android:animation">
+            <set>
+                <objectAnimator android:propertyName="fillAlpha" android:valueFrom="0" android:valueTo="0.8" android:valueType="floatType" android:duration="4500" android:startOffset="1800" android:repeatCount="infinite" android:repeatMode="reverse" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+            </set>
+        </aapt:attr>
+    </target>
+    <target android:name="toz2">
+        <aapt:attr name="android:animation">
+            <set>
+                <objectAnimator android:propertyName="translateX" android:valueFrom="0" android:valueTo="-26" android:valueType="floatType" android:duration="9000" android:startOffset="3600" android:repeatCount="infinite" android:repeatMode="restart" android:interpolator="@android:interpolator/linear"/>
+                <objectAnimator android:propertyName="translateY" android:valueFrom="0" android:valueTo="-44" android:valueType="floatType" android:duration="9000" android:startOffset="3600" android:repeatCount="infinite" android:repeatMode="restart" android:interpolator="@android:interpolator/linear"/>
+            </set>
+        </aapt:attr>
+    </target>
+    <target android:name="tozr2">
+        <aapt:attr name="android:animation">
+            <set>
+                <objectAnimator android:propertyName="fillAlpha" android:valueFrom="0" android:valueTo="0.8" android:valueType="floatType" android:duration="4500" android:startOffset="3600" android:repeatCount="infinite" android:repeatMode="reverse" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+            </set>
+        </aapt:attr>
+    </target>
+    <target android:name="toz3">
+        <aapt:attr name="android:animation">
+            <set>
+                <objectAnimator android:propertyName="translateX" android:valueFrom="0" android:valueTo="-26" android:valueType="floatType" android:duration="9000" android:startOffset="5400" android:repeatCount="infinite" android:repeatMode="restart" android:interpolator="@android:interpolator/linear"/>
+                <objectAnimator android:propertyName="translateY" android:valueFrom="0" android:valueTo="-44" android:valueType="floatType" android:duration="9000" android:startOffset="5400" android:repeatCount="infinite" android:repeatMode="restart" android:interpolator="@android:interpolator/linear"/>
+            </set>
+        </aapt:attr>
+    </target>
+    <target android:name="tozr3">
+        <aapt:attr name="android:animation">
+            <set>
+                <objectAnimator android:propertyName="fillAlpha" android:valueFrom="0" android:valueTo="0.8" android:valueType="floatType" android:duration="4500" android:startOffset="5400" android:repeatCount="infinite" android:repeatMode="reverse" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+            </set>
+        </aapt:attr>
+    </target>
+    <target android:name="toz4">
+        <aapt:attr name="android:animation">
+            <set>
+                <objectAnimator android:propertyName="translateX" android:valueFrom="0" android:valueTo="-26" android:valueType="floatType" android:duration="9000" android:startOffset="7200" android:repeatCount="infinite" android:repeatMode="restart" android:interpolator="@android:interpolator/linear"/>
+                <objectAnimator android:propertyName="translateY" android:valueFrom="0" android:valueTo="-44" android:valueType="floatType" android:duration="9000" android:startOffset="7200" android:repeatCount="infinite" android:repeatMode="restart" android:interpolator="@android:interpolator/linear"/>
+            </set>
+        </aapt:attr>
+    </target>
+    <target android:name="tozr4">
+        <aapt:attr name="android:animation">
+            <set>
+                <objectAnimator android:propertyName="fillAlpha" android:valueFrom="0" android:valueTo="0.8" android:valueType="floatType" android:duration="4500" android:startOffset="7200" android:repeatCount="infinite" android:repeatMode="reverse" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+            </set>
+        </aapt:attr>
+    </target>
+</animated-vector>

@@ -23,6 +23,23 @@ cek() { # <dosya> <sira listesi> <duz>
   sleep 1
 }
 
+# Hareketli sahneler (Camideyim, Namazdayim): golgelik acikken 8 saniyelik kayit.
+if [ "$TEMA" = acik ]; then
+  adb shell settings put global animator_duration_scale 1
+  for ((i = 0; i < $(node -p "require('./$ORNEKLER').length"); i++)); do
+    ad=$(node -p "require('./$ORNEKLER')[$i].ad")
+    [[ "$ad" == *-hareket-* ]] || continue
+    adb shell am broadcast --include-stopped-packages -n "$ALICI" --es sira "$i" --ez duz false >/dev/null
+    sleep 1
+    adb shell cmd statusbar expand-notifications
+    sleep 2
+    adb shell screenrecord --time-limit 8 --bit-rate 8000000 /sdcard/hareket.mp4 || true
+    adb pull /sdcard/hareket.mp4 "$CIKIS/$ad.mp4" >/dev/null || true
+    adb shell cmd statusbar collapse
+  done
+  adb shell settings put global animator_duration_scale 0
+fi
+
 # Uc bildirim: en ustteki acik, digerleri kapali cizilir (giydir grup adi verir, sistem toplamaz).
 # Golgelikte sira yenilik/oneme gore; ucer ucer donmek her karti iki halde de gosterir.
 SAYI=$(node -p "require('./$ORNEKLER').length")

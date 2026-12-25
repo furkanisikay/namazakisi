@@ -90,7 +90,7 @@ internal object KartSahnesi {
                 }
                 "sahur" -> ev(merkez + 4, h * .9f, if (genis) 1.5f else .8f)
                 "iftar" -> fener(merkez + 8, h * .92f, if (genis) 1.6f else .85f)
-                "cami" -> cami(merkez + 6, h * .86f, s * 1.05f, true)
+                "cami", "camide" -> cami(merkez + 6, h * .86f, s * 1.05f, true)
                 else -> cami(merkez + 6, h * .86f, s * .9f, gece())
             }
         }
