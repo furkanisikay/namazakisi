@@ -226,7 +226,7 @@ export const IceAktarmaSihirbaziSayfasi: React.FC = () => {
         : globalStratejiyiYay(seciliStrateji);
 
     adimaGec(ADIM.UYGULA);
-    dispatch(iceAktarmayiUygula({ payload: gelenPayload, secimler }));
+    dispatch(iceAktarmayiUygula({ payload: gelenPayload, secimler, seriyiOnar: true }));
   }, [
     gelenPayload,
     seciliStrateji,

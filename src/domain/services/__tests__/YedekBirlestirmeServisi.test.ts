@@ -218,6 +218,16 @@ describe('YedekBirlestirmeServisi — seri birleştirme kenar durumları (akilli
     expect(plan[DEPOLAMA_ANAHTARLARI.SERI_DURUMU]).toEqual({ mevcutSeri: 12, enUzunSeri: 45 });
   });
 
+  it('gelen büyük rekor aynı-gün geri alma görüntüsüne de yazılır (geri alınca kaybolmaz)', () => {
+    const mevcut = payloadKur({ seri: { mevcutSeri: 5, enUzunSeri: 5, bugunOncesi: { mevcutSeri: 4, enUzunSeri: 4 } } });
+    const birlestir = (rekor: number) =>
+      birlestirmePlaniOlustur(mevcut, payloadKur({ seri: { mevcutSeri: 1, enUzunSeri: rekor } }), secimler('akilli'))[
+        DEPOLAMA_ANAHTARLARI.SERI_DURUMU
+      ];
+    expect(birlestir(40)).toEqual({ mevcutSeri: 5, enUzunSeri: 40, bugunOncesi: { mevcutSeri: 4, enUzunSeri: 40 } });
+    expect(birlestir(5)).toEqual({ mevcutSeri: 5, enUzunSeri: 5, bugunOncesi: { mevcutSeri: 4, enUzunSeri: 4 } });
+  });
+
   it('yedekte seri yoksa SERI_DURUMU yazılmaz (mevcut korunur)', () => {
     const mevcut = payloadKur({ seri: { mevcutSeri: 3, enUzunSeri: 8 } });
     const gelen = payloadKur({ seri: null });

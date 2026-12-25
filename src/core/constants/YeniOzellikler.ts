@@ -116,7 +116,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
     {
         id: 'dun-eksik-sorusu',
         platformlar: ['android', 'ios'],
-        surum: '0.82.0',
+        surum: '0.83.0',
         tarih: '2026-12-25',
         baslik: 'İşaretlemeyi unuttuğunuz vakit serinizi bozmaz',
         aciklama:
