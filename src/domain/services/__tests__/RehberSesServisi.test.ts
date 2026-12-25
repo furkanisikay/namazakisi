@@ -15,7 +15,7 @@ jest.mock('expo-file-system', () => {
       mockVar.delete(this.uri);
       mockVar.add(hedef.uri);
     }
-    static downloadFileAsync = (adres: string, dosya: Yol) => mockIndir(adres, dosya);
+    static downloadFileAsync = (adres: string, dosya: Yol, s: unknown) => mockIndir(adres, dosya, s);
   }
   return { File: Yol, Directory: Yol, Paths: { cache: 'file:///onbellek' } };
 });
@@ -31,6 +31,7 @@ jest.mock('expo-audio', () => ({
 }));
 
 import { ayetKaydi, ONCEKI_AYETLER } from '../../../core/rehber/kayitAdresi';
+import { TEKBIRLER } from '../../../core/rehber/sesAkisi';
 import { SURE_NO, OKUMALAR, satirSesi, type Satir } from '../../../core/rehber/okumalar';
 import { DUA_SESLERI } from '../../../data/local/rehberDuaSesleri';
 import { rehberKaydiCal, rehberKaydiHazirla, rehberKaydiSus } from '../RehberSesServisi';
@@ -57,6 +58,7 @@ describe('rehberin hafız kaydı', () => {
 
   it('her duanın sesi uygulamadadır ve doğru dosyayı gösterir; artık dosya kalmaz', () => {
     const adlar = new Set((Object.values(OKUMALAR) as readonly (readonly Satir[])[]).flat().map(satirSesi).filter((ad) => !ad.includes(':')));
+    for (const ad of TEKBIRLER) adlar.add(ad); // aynı tekbirin uzun söylenişleri
     expect(Object.keys(DUA_SESLERI).sort()).toEqual([...adlar].sort());
     const kaynak = readFileSync('src/data/local/rehberDuaSesleri.ts', 'utf8');
     const dosyalar = [...kaynak.matchAll(/'([^']+)': require\('.*\/(.+)\.mp3'\)/g)].map(([, ad, dosya]) => [ad.replace('-', '_'), dosya]);
@@ -128,6 +130,31 @@ describe('rehberin hafız kaydı', () => {
     rehberKaydiSus(); // inmesi sürerken
     await expect(ikinci).resolves.toBe('sustu');
     expect(mockCalarlar).toHaveLength(1);
+  });
+
+  it('sesin duyulmaya başladığını bir kere haber verir: rehberde hareket o an başlar', async () => {
+    const duyuldu = jest.fn();
+    const is = rehberKaydiCal('tekbir-2', duyuldu);
+    await bekle();
+    mockCalarlar[0].durum({ isLoaded: true, playing: false, duration: 2, currentTime: 0 });
+    expect(duyuldu).not.toHaveBeenCalled();
+    for (const currentTime of [0, 0.5]) mockCalarlar[0].durum({ isLoaded: true, playing: true, duration: 2, currentTime });
+    expect(duyuldu).toHaveBeenCalledTimes(1);
+    mockCalarlar[0].durum({ didJustFinish: true });
+    await is;
+  });
+
+  it('takılan indirme bırakılır, âyet sonraki denemede yeniden iner', async () => {
+    jest.useFakeTimers();
+    mockIndir.mockImplementationOnce((_: string, __: unknown, s: { signal: AbortSignal }) => new Promise((_c, red) => s.signal.addEventListener('abort', () => red(new Error('kesildi')))));
+    const is = rehberKaydiCal('1:3');
+    await jest.advanceTimersByTimeAsync(15000);
+    jest.useRealTimers();
+    await expect(is).resolves.toBe('hata');
+    void rehberKaydiCal('1:3');
+    await bekle();
+    expect(mockIndir).toHaveBeenCalledTimes(2);
+    rehberKaydiSus();
   });
 
   it('internet yoksa ya da kayıt bozuksa "hata" döner, sonraki deneme yeniden indirir', async () => {
