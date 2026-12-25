@@ -55,7 +55,7 @@ done
 if [ "$TEMA" = koyu ]; then
   adb shell settings put system font_scale 1.3
   sleep 3
-  for i in 0 4 13 17 19 28 30 32; do cek "buyuk-$(printf %02d "$i")-$(AD "$i")" "$i" false; done
+  for i in 0 7 16 20 22 31 33 35; do cek "buyuk-$(printf %02d "$i")-$(AD "$i")" "$i" false; done
   adb shell settings put system font_scale 1.0
 fi
 adb logcat -d 2>/dev/null | grep -iE "BildirimKarti|Bad notification|RemoteViews" | tail -20 || true

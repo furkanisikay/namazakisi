@@ -1,14 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Camideyim karti: kapi acilir, avizenin kandilleri tek tek yanar, isik haliya iner.
      Bildirimde JS/zamanlayici calismaz: belirsiz ProgressBar'in cizimi oldugu icin sistem kendisi oynatir.
-     Dongu 12 saniyedir; ilk ve son kare aynidir. -->
+     Dongu 12 saniyedir; ilk ve son kare aynidir.
+     Sol kenardaki genis yuzeyler saydamdan baslar: resim kartin zeminine dikissiz oturur. -->
 <animated-vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt">
     <aapt:attr name="android:drawable">
         <vector android:width="200dp" android:height="150dp" android:viewportWidth="266.7" android:viewportHeight="200" android:autoMirrored="true">
             <group android:translateX="-93.3">
                 <clip-path android:pathData="M93.3 0H338.7A21.3 21.3 0 0 1 360 21.3V178.7A21.3 21.3 0 0 1 338.7 200H93.3Z"/>
-                    <path android:pathData="M150 200V0H360V200Z" android:fillColor="#0D4A31"/>
-                    <path android:pathData="M196 200V84Q196 18 285-10 374 18 374 84V200Z" android:fillColor="#0A3A27"/>
+                    <path android:pathData="M150 200V0H360V200Z"><aapt:attr name="android:fillColor"><gradient android:type="linear" android:startX="150" android:startY="0" android:endX="222" android:endY="0" android:startColor="#000D4A31" android:endColor="#FF0D4A31"/></aapt:attr></path>
+                    <path android:pathData="M196 200V84Q196 18 285-10 374 18 374 84V200Z"><aapt:attr name="android:fillColor"><gradient android:type="linear" android:startX="196" android:startY="0" android:endX="226" android:endY="0" android:startColor="#000A3A27" android:endColor="#FF0A3A27"/></aapt:attr></path>
                 <group>
                     <clip-path android:pathData="M225 190V92Q225 44 285 20 345 44 345 92V190Z"/>
                         <path android:pathData="M220 0H350V200H220Z" android:fillColor="#0C4D38"/>
@@ -165,7 +166,7 @@
                     </group>
                 </group>
                     <path android:pathData="M225 190V92Q225 44 285 20 345 44 345 92V190Z" android:strokeColor="#D9A84F" android:strokeWidth="4"/>
-                    <path android:pathData="M150 190H360V200H150Z" android:fillColor="#083021"/>
+                    <path android:pathData="M150 190H360V200H150Z"><aapt:attr name="android:fillColor"><gradient android:type="linear" android:startX="150" android:startY="0" android:endX="215" android:endY="0" android:startColor="#00083021" android:endColor="#FF083021"/></aapt:attr></path>
                     <path android:name="a40" android:pathData="M225 190H345L362 200H190Z" android:fillColor="#FFDF8F" android:fillAlpha="0.025"/>
             </group>
         </vector>

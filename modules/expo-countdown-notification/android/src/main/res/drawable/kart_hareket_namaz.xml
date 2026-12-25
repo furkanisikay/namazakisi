@@ -1,15 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Namazdayim karti: telefona gelen mesajlar seccadeye ulasmadan dagilir, perde ve isik oynar.
      Bildirimde JS/zamanlayici calismaz: belirsiz ProgressBar'in cizimi oldugu icin sistem kendisi oynatir.
-     Dongu 12 saniyedir; ilk ve son kare aynidir. -->
+     Dongu 12 saniyedir; ilk ve son kare aynidir.
+     Sol kenardaki genis yuzeyler saydamdan baslar: resim kartin zeminine dikissiz oturur. -->
 <animated-vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt">
     <aapt:attr name="android:drawable">
         <vector android:width="200dp" android:height="150dp" android:viewportWidth="266.7" android:viewportHeight="200" android:autoMirrored="true">
             <group android:translateX="-93.3">
                 <clip-path android:pathData="M93.3 0H338.7A21.3 21.3 0 0 1 360 21.3V178.7A21.3 21.3 0 0 1 338.7 200H93.3Z"/>
-                    <path android:pathData="M0 148H360V200H0Z" android:fillColor="#33251D"/>
-                    <path android:pathData="M0 148H360" android:strokeColor="#5A4030" android:strokeWidth="2"/>
-                    <path android:pathData="M150 164H360M120 181H360" android:strokeColor="#2A1D16" android:strokeWidth="1.2"/>
+                    <path android:pathData="M0 148H360V200H0Z"><aapt:attr name="android:fillColor"><gradient android:type="linear" android:startX="95" android:startY="0" android:endX="190" android:endY="0" android:startColor="#0033251D" android:endColor="#FF33251D"/></aapt:attr></path>
+                    <path android:pathData="M0 148H360" android:strokeWidth="2"><aapt:attr name="android:strokeColor"><gradient android:type="linear" android:startX="95" android:startY="0" android:endX="190" android:endY="0" android:startColor="#005A4030" android:endColor="#FF5A4030"/></aapt:attr></path>
+                    <path android:pathData="M150 164H360M120 181H360" android:strokeWidth="1.2"><aapt:attr name="android:strokeColor"><gradient android:type="linear" android:startX="120" android:startY="0" android:endX="200" android:endY="0" android:startColor="#002A1D16" android:endColor="#FF2A1D16"/></aapt:attr></path>
                 <group>
                     <clip-path android:pathData="M286 96V40Q286 14 318 6 350 14 350 40V96Z"/>
                         <path android:pathData="M280 0H356V100H280Z" android:fillColor="#8FD0E0"/>
