@@ -790,7 +790,7 @@ describe('AnaSayfa', () => {
         expect(ekran.queryByTestId('durum-toparlanma')).toBeNull();
         fireEvent.press(ekran.getByText('+1 daha'));
         expect(ekran.getByTestId('durum-toparlanma')).toBeTruthy();
-        expect(ekran.getByText('Buz çözülüyor, bir tam gün daha')).toBeTruthy();
+        expect(ekran.getByText('Toparlanma · 1/2 gün')).toBeTruthy();
       } finally {
         (mekruhVakitKontrolEt as jest.Mock).mockReturnValue({ mekruhMu: false, aciklama: null });
         (seriOzetiSelector as jest.Mock).mockReturnValue({ mevcutSeri: 0, enUzunSeri: 0, toparlanmaModu: false });

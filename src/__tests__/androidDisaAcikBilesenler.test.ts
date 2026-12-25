@@ -15,7 +15,7 @@ const manifest = fs.readFileSync(
 );
 
 /** `<activity|service|receiver|provider …>` açılış etiketleri (yorumlar ayıklanmış). */
-const bilesenler = [...manifest.replace(/<!--[\s\S]*?-->/g, '').matchAll(/<(activity-alias|activity|service|receiver|provider)\b([^>]*)>/g)].map(
+const bilesenler = [...manifest.replace(/<!--[\s\S]*?-->/g, '').matchAll(/<(activity|service|receiver|provider)\b([^>]*)>/g)].map(
   (m) => ({
     tur: m[1],
     ad: /android:name="([^"]+)"/.exec(m[2])?.[1] ?? '',
@@ -26,11 +26,7 @@ const bilesenler = [...manifest.replace(/<!--[\s\S]*?-->/g, '').matchAll(/<(acti
 );
 
 const DISA_ACIK = [
-  '.AnaEtkinlik',
-  // Başlatıcı girişleri (simge takma adları): yalnız MAIN/LAUNCHER.
   '.MainActivity',
-  '.SimgeBuzlu',
-  '.SimgeCozulen',
   // Widget sağlayıcıları: sistem (AppWidgetManager) çağırır.
   '.widget.NamazWidget',
   '.widget.NamazGenisBoyutWidget',
@@ -38,7 +34,6 @@ const DISA_ACIK = [
   '.widget.NamazKlasikWidget',
   '.widget.NamazKlasikGenisWidget',
   '.widget.GununAyetiWidget',
-  '.widget.SeriWidget',
   '.widget.WidgetYapilandirmaActivity',
   // Sistem BIND_QUICK_SETTINGS_TILE izniyle bağlanır.
   '.kildim.KildimKutusuServisi',

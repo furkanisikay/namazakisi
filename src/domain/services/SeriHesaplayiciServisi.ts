@@ -8,10 +8,9 @@
  *   (bkz. `namazGunuHesapla`)
  * - Seri bozuldugunda toparlanma modu baslar
  * - Toparlanmada `toparlanmaGunSayisi` (varsayilan 2) gun tam kilinirsa onceki seri kurtarilir
- * - Toparlanmada gun kacarsa eski seri silinmez, toparlanma bastan baslar
+ * - Toparlanmada bir gun bile kacirilirsa sifirlanir
  * - Bir gun ERTESI GUN OGLE GIRINCE kapanir (`core/seri/gunKapanisi`): o ana kadar eksik dun seriyi
  *   kirmaz, seri eski sayisinda bekler (`bekleyenGun`). Kapandiktan sonra konan isaret (`gec`) sayilmaz
- * - Kapanan eksik gunde koruma varsa (`core/seri/koruma`) harcanir: seri kirilmaz, sayi degismez
  * - Gun kacar kacmaz seri `kirikKontrolGunu` ile kirik isaretlenir; ekranlar sayiyi `seriOzetiniOlustur`dan okur (0)
  */
 
@@ -28,7 +27,6 @@ import {
 import { GunlukNamazlar } from '../../core/types';
 import { gunEkle, tarihiISOFormatinaCevir, ISOTarihiDateNesnesiNeCevir } from '../../core/utils/TarihYardimcisi';
 import { gunTamMi as gunTamMiSaf } from '../../core/seri/gunTamMi';
-import { korumaOku, korumayiBiriktir, type KorumaDurumu } from '../../core/seri/koruma';
 import { ozelGunAktifMi as ozelGunKapisindanGecerMi } from '../../core/seri/ozelGunKapisi';
 import { NamazVaktiHesaplayiciServisi } from './NamazVaktiHesaplayiciServisi';
 
@@ -330,18 +328,6 @@ const seriKirikMi = (durum: SeriDurumu, bugun: string): boolean =>
   !!durum.sonTamGun &&
   durum.sonTamGun < oncekiGunuAl(bugun);
 
-/** Tam gun islendikten sonraki koruma: suren seride birikir, yeni baslayan ya da cozulen seride sifirdan. */
-const tamGunKorumasi = (onceki: BugunOncesiSnapshot, sonuc: SeriHesaplamaSonucu): KorumaDurumu => {
-  const { toparlanmaDurumu, mevcutSeri } = sonuc.seriDurumu;
-  if (toparlanmaDurumu) return { korumaSayisi: 0, korumaBirikimi: 0 };
-  if (sonuc.toparlanmaBasarili) {
-    return { korumaSayisi: 0, korumaBirikimi: mevcutSeri - (onceki.toparlanmaDurumu?.oncekiSeri ?? 0) };
-  }
-  return korumayiBiriktir(
-    mevcutSeri === onceki.mevcutSeri + 1 ? korumaOku(onceki) : { korumaSayisi: 0, korumaBirikimi: 0 }
-  );
-};
-
 /**
  * Bugun YENI tam sayildiysa ayni-gun geri-alimi icin snapshot'i ve bugun verilen bonusu
  * sonuca yazar.
@@ -364,8 +350,6 @@ const bugunSnapshotunuYaz = (
     ...sonuc,
     seriDurumu: {
       ...sonuc.seriDurumu,
-      ...tamGunKorumasi(snapshot, sonuc),
-      sonKorunanGun: snapshot.sonKorunanGun ?? null,
       bugunOncesi: snapshot,
       bugunKazanilanPuan: sonuc.kazanilanPuan,
     },
@@ -456,8 +440,6 @@ export const seriHesapla = (
     dondurulduMu: durum.dondurulduMu,
     dondurulmaTarihi: durum.dondurulmaTarihi,
     kirikKontrolGunu: seriKirikMi(durum, bugun) ? bugun : null,
-    ...korumaOku(durum),
-    sonKorunanGun: durum.sonKorunanGun ?? null,
     tamGunEsigi: ayarlar.tamGunEsigi,
   };
 
@@ -498,9 +480,10 @@ export const seriHesapla = (
     return sonuc;
   }
 
-  // Toparlanma sirasinda gun kacti ve bugun tam: eski seri silinmez, toparlanma bugunden yeniden baslar.
+  // Toparlanma sirasinda gun kacti ve bugun tam: kurtarma hakki bitti, bugun yeni serinin ilk gunu.
   if (durum.toparlanmaDurumu && seriKirikMi(durum, bugun)) {
-    durum = { ...durum, mevcutSeri: durum.toparlanmaDurumu.oncekiSeri, toparlanmaDurumu: null };
+    durum = { ...bosSeriDurumuOlustur(), enUzunSeri: durum.enUzunSeri };
+    sonuc.seriBozuldu = true;
   }
 
   // ==================== TOPARLANMA MODUNDA MI? ====================
@@ -657,28 +640,6 @@ export const islenmemisGunleriBul = (
   return gunler;
 };
 
-/** Kapanan `gun` suren seriyi kiracaksa ve koruma varsa harcar; gun islenmis sayilir, seri artmaz. */
-const korumaylaGecir = (durum: SeriDurumu, gun: string): SeriDurumu | null => {
-  const { korumaSayisi, korumaBirikimi } = korumaOku(durum);
-  if (
-    korumaSayisi === 0 ||
-    durum.mevcutSeri === 0 ||
-    durum.dondurulduMu ||
-    durum.toparlanmaDurumu ||
-    durum.sonTamGun !== oncekiGunuAl(gun)
-  ) {
-    return null;
-  }
-  return {
-    ...durum,
-    sonTamGun: gun,
-    korumaSayisi: korumaSayisi - 1,
-    korumaBirikimi,
-    sonKorunanGun: gun,
-    sonGuncelleme: new Date().toISOString(),
-  };
-};
-
 /**
  * Islenmemis gunleri (`islenmemisGunleriBul`) sirayla, ardindan bugunu motordan gecirir.
  * `dunKapandi` false ve seriyi bozan tek eksik dun ise bugun ISLENMEZ, seri bekler (`bekleyenGun`).
@@ -704,7 +665,6 @@ export const seriyiGunceleGetir = (
   let toparlanmaGeriAlindi = false;
   let kazanilanPuan = 0;
   let yeniHedefTamamlandi: SeriHedefi | null = null;
-  const dun = oncekiGunuAl(bugun);
   for (const gunluk of islenmemisGunler) {
     const esik = durum?.sonTamGun === gunluk.tarih ? durum.bugunOncesi?.tamGunEsigi : undefined;
     const gunAyarlari = esik ? { ...ayarlar, tamGunEsigi: esik } : ayarlar;
@@ -715,13 +675,9 @@ export const seriyiGunceleGetir = (
     toparlanmaGeriAlindi = toparlanmaGeriAlindi || ara.toparlanmaGeriAlindi;
     kazanilanPuan += ara.kazanilanPuan;
     yeniHedefTamamlandi = ara.yeniHedefTamamlandi ?? yeniHedefTamamlandi;
-    const korunan = gunluk.tarih !== dun || dunKapandi ? korumaylaGecir(durum, gunluk.tarih) : null;
-    if (korunan) {
-      durum = korunan;
-      seriDegisti = true;
-    }
   }
 
+  const dun = oncekiGunuAl(bugun);
   const bekliyor =
     !dunKapandi &&
     !!durum &&
@@ -769,14 +725,14 @@ export const seriOzetiniOlustur = (
   toparlanmaModu: boolean;
   toparlanmaIlerleme: { tamamlanan: number; hedef: number } | null;
   bekleyenGun: string | null;
-  /** Elde duran koruma (0-2). */
-  koruma: number;
 } => {
   const durum = seriDurumu || bosSeriDurumuOlustur();
   let { toparlanmaDurumu, mevcutSeri } = durum;
   if (durum.kirikKontrolGunu) {
-    const eskiSeri = toparlanmaDurumu?.oncekiSeri ?? mevcutSeri;
-    toparlanmaDurumu = eskiSeri >= TOPARLANMA_ALT_SINIRI ? toparlanmaModunuBaslat(eskiSeri, ayarlar) : null;
+    toparlanmaDurumu =
+      !toparlanmaDurumu && mevcutSeri >= TOPARLANMA_ALT_SINIRI
+        ? toparlanmaModunuBaslat(mevcutSeri, ayarlar)
+        : null;
     mevcutSeri = 0;
   } else if (toparlanmaDurumu) {
     mevcutSeri = toparlanmaDurumu.tamamlananGun;
@@ -797,7 +753,6 @@ export const seriOzetiniOlustur = (
       }
       : null,
     bekleyenGun: durum.bekleyenGun ?? null,
-    koruma: korumaOku(durum).korumaSayisi,
   };
 };
 

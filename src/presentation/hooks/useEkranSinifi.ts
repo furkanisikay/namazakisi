@@ -3,7 +3,7 @@
  * düzeninin tek kapısı (issue #283).
  *
  * `useWindowDimensions` katla/aç, döndürme ve bölünmüş ekranda yeniden çizim
- * tetikler. Android'de `AnaEtkinlik` `configChanges` sayesinde bu
+ * tetikler. Android'de `MainActivity` `configChanges` sayesinde bu
  * değişimlerde YENİDEN YARATILMAZ: pager ve geri sayım durumu korunurken düzen
  * yeni genişliğe göre kurulur. Kırılım mantığı saftır: `core/utils/ekranSinifi.ts`.
  */

@@ -12,8 +12,6 @@
   <string name="widget_klasik_genis_aciklama">ക്ലാസിക് പച്ച രൂപം: കൗണ്ട്ഡൗണും ഇന്നത്തെ നമസ്കാര സമയങ്ങളും</string>
   <string name="widget_ayet_adi">ഇന്നത്തെ ആയത്ത്</string>
   <string name="widget_ayet_aciklama">ഒരു ആയത്തും അതിന്റെ പരിഭാഷയും, എല്ലാ ദിവസവും സുബ്‌ഹിന് പുതുക്കും</string>
-  <!-- Seri widget'ının seçicideki adı (sözlük: seri.sekme.gunlukSeri) -->
-  <string name="widget_seri_adi">ദിവസത്തെ തുടർച്ച</string>
   <string name="widget_ayar_zemin_palet">ആപ്പിന്റെ നിറം (ഇളം ടോൺ)</string>
   <string name="widget_ayar_ayet_icerik">ചതുര വലുപ്പത്തിൽ കാണിക്കുക</string>
   <string name="widget_ayar_ayet_icerik_meal">പരിഭാഷ</string>

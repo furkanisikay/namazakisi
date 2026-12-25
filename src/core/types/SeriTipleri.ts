@@ -56,14 +56,6 @@ export interface SeriDurumu {
    */
   bekleyenGun?: string | null;
   /**
-   * Seri korumasi (`core/seri/koruma`): elde kac koruma var, bir sonrakine kac tam gun birikti.
-   * Eski kayitta yoktur; `korumaOku` seriden turetir.
-   */
-  korumaSayisi?: number;
-  korumaBirikimi?: number;
-  /** Son korunan gun (YYYY-MM-DD): seriye eklenmedi, seriyi de kirmadi. */
-  sonKorunanGun?: string | null;
-  /**
    * Bugun "tam" sayilmadan ONCEki streak durumu. Ayni-gun geri-alimi (5/5 -> 4/5) icin:
    * bugun tam sayildiginda doldurulur, ayni gun tam-altina dusurulurse bu duruma donulur.
    * Eski verilerde olmayabilir (opsiyonel). `tarih` alani hangi gune ait oldugunu soyler;
@@ -92,9 +84,6 @@ export interface BugunOncesiSnapshot {
   dondurulduMu: boolean;
   dondurulmaTarihi: string | null;
   kirikKontrolGunu?: string | null;
-  korumaSayisi?: number;
-  korumaBirikimi?: number;
-  sonKorunanGun?: string | null;
   /** Gunun tam sayildigi esik: esik sonradan yukseltilirse biten gun geri sarilmaz. */
   tamGunEsigi?: number;
 }

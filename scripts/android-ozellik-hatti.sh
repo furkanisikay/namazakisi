@@ -252,10 +252,6 @@ hazirlik_uygula() {
       # Sabah sorusu ogle girince kapanir: saat bugunun 09:30'una alinir. hazirlik_bitir geri alir.
       saat_kur "$(TZ=Europe/Istanbul date +%m%d0930%Y)"
       ;;
-    yasayan-seri)
-      # Ogleden sonra, aksamdan once: her hâl ayni saatte cekilsin.
-      saat_kur "$(TZ=Europe/Istanbul date +%m%d)1430$(TZ=Europe/Istanbul date +%Y)"
-      ;;
     sahur-ani|sehir-ani) ;;
     gunun-ayeti-cihaz)
       # Kilit ekrani karesi icin tus kilidi (kaydirma) acik olmali; emulator imajinda kapali olabilir.
@@ -337,37 +333,6 @@ hazirlik_bitir() {
         || adb shell service call alarm 3 s16 Europe/Istanbul >/dev/null 2>&1 || true
       ;;
     sabah) saati_geri_al ;;
-    yasayan-seri)
-      # Widget ana ekranda; her hâl yeniden tohumlanip uygulama bir kez acilir (cizelge yazilir),
-      # sonra ekran kapatilir: simge yalniz ekran kapaliyken degisir.
-      for hal in ozellik serikorundu seribuzlu sericozulen; do
-        tohumla "$hal" "$2"
-        adb shell am start -n "$PAKET/.AnaEtkinlik" >/dev/null || true
-        sleep 25
-        adb shell input keyevent KEYCODE_HOME || true
-        sleep 2
-        adb shell input keyevent KEYCODE_SLEEP || true
-        sleep 12
-        adb shell input keyevent KEYCODE_WAKEUP || true
-        adb shell wm dismiss-keyguard >/dev/null 2>&1 || true
-        sleep 4
-        kare "$CIKIS/${PROFIL}-$2/34-ana-ekran-$hal.png"
-        # Uygulama cekmecesi: simgenin hâli.
-        adb shell input swipe 540 1900 540 500 200 || true
-        sleep 4
-        kare "$CIKIS/${PROFIL}-$2/34-simge-$hal.png"
-        adb shell input keyevent KEYCODE_HOME || true
-      done
-      # Aksam rengi: saat ilerler, uygulama ACILMAZ.
-      tohumla ozellik "$2"
-      adb shell am start -n "$PAKET/.AnaEtkinlik" >/dev/null || true
-      sleep 25
-      adb shell input keyevent KEYCODE_HOME || true
-      saat_kur "$(TZ=Europe/Istanbul date +%m%d)2045$(TZ=Europe/Istanbul date +%Y)"
-      sleep 20
-      kare "$CIKIS/${PROFIL}-$2/34-ana-ekran-aksam.png"
-      saat_kur "$(TZ=Europe/Istanbul date +%m%d%H%M%Y)"
-      ;;
     sahur-ani)
       saat_kur "$(yarinin_imsagi 59)"
       sleep 25

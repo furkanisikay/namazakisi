@@ -12,8 +12,6 @@
   <string name="widget_klasik_genis_aciklama">क्लासिक हरियो रूप: काउन्टडाउन र आजका नमाजका समय</string>
   <string name="widget_ayet_adi">आजको आयत</string>
   <string name="widget_ayet_aciklama">एउटा आयत र यसको अनुवाद, हरेक दिन फज्रमा नयाँ</string>
-  <!-- Seri widget'ının seçicideki adı (sözlük: seri.sekme.gunlukSeri) -->
-  <string name="widget_seri_adi">दिनको निरन्तरता</string>
   <string name="widget_ayar_zemin_palet">एपको रङ (हल्का)</string>
   <string name="widget_ayar_ayet_icerik">वर्ग साइजमा देखाउनुहोस्</string>
   <string name="widget_ayar_ayet_icerik_meal">अनुवाद</string>

@@ -12,8 +12,6 @@
   <string name="widget_klasik_genis_aciklama">Klasični zeleni izgled: odbrojavanje i današnja vremena namaza</string>
   <string name="widget_ayet_adi">Ajet dana</string>
   <string name="widget_ayet_aciklama">Ajet i njegov prijevod, novi svaki dan u vrijeme sabaha</string>
-  <!-- Seri widget'ının seçicideki adı (sözlük: seri.sekme.gunlukSeri) -->
-  <string name="widget_seri_adi">Dana niza</string>
   <string name="widget_ayar_zemin_palet">Boja aplikacije (svijetli ton)</string>
   <string name="widget_ayar_ayet_icerik">U kvadratnoj veličini prikaži</string>
   <string name="widget_ayar_ayet_icerik_meal">Prijevod</string>

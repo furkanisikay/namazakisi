@@ -13,8 +13,6 @@
   <string name="widget_klasik_genis_aciklama">ক্লাসিক সবুজ চেহারা: কাউন্টডাউন ও আজকের নামাজের সময়</string>
   <string name="widget_ayet_adi">দিনের আয়াত</string>
   <string name="widget_ayet_aciklama">একটি আয়াত ও তার অনুবাদ, প্রতিদিন ফজরে নতুন হয়</string>
-  <!-- Seri widget'ının seçicideki adı (sözlük: seri.sekme.gunlukSeri) -->
-  <string name="widget_seri_adi">দিনের ধারাবাহিকতা</string>
   <string name="widget_ayar_zemin_palet">অ্যাপের রং (হালকা আভা)</string>
   <string name="widget_ayar_ayet_icerik">বর্গাকার আকারে দেখান</string>
   <string name="widget_ayar_ayet_icerik_meal">অনুবাদ</string>

@@ -12,8 +12,6 @@
   <string name="widget_klasik_genis_aciklama">Classic green look: countdown and today\'s prayer times</string>
   <string name="widget_ayet_adi">Verse of the day</string>
   <string name="widget_ayet_aciklama">A verse and its translation, renewed every day at Fajr</string>
-  <!-- Seri widget'ının seçicideki adı (sözlük: seri.sekme.gunlukSeri) -->
-  <string name="widget_seri_adi">Day streak</string>
   <string name="widget_ayar_zemin_palet">App color (light tone)</string>
   <string name="widget_ayar_ayet_icerik">At square size, show</string>
   <string name="widget_ayar_ayet_icerik_meal">Translation</string>

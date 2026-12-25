@@ -67,9 +67,9 @@ object CountdownNotificationHelper {
     }
 
     private fun getLaunchPendingIntent(context: Context): PendingIntent {
-        // Başlatıcı takma adı değil gerçek etkinlik (simge seriye göre değişir).
-        val launchIntent = Intent().setClassName(context.packageName, "${context.packageName}.AnaEtkinlik")
-            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP)
+        val launchIntent = context.packageManager.getLaunchIntentForPackage(context.packageName)
+            ?: Intent()
+        launchIntent.addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP)
         return PendingIntent.getActivity(
             context,
             0,

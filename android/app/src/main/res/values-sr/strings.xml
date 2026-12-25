@@ -12,8 +12,6 @@
   <string name="widget_klasik_genis_aciklama">Класични зелени изглед: одбројавање и данашња времена намаза</string>
   <string name="widget_ayet_adi">Ајет дана</string>
   <string name="widget_ayet_aciklama">Ајет и превод његовог значења, сваки дан нови у зору</string>
-  <!-- Seri widget'ının seçicideki adı (sözlük: seri.sekme.gunlukSeri) -->
-  <string name="widget_seri_adi">Дана у низу</string>
   <string name="widget_ayar_zemin_palet">Боја апликације (светли тон)</string>
   <string name="widget_ayar_ayet_icerik">У квадратној величини прикажите</string>
   <string name="widget_ayar_ayet_icerik_meal">Превод значења</string>

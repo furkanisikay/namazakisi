@@ -4,7 +4,7 @@ import { act } from 'react-test-renderer';
 import renderer from 'react-test-renderer';
 import { ToparlanmaKarti } from '../ToparlanmaKarti';
 
-jest.mock('@expo/vector-icons/FontAwesome5', () => 'FontAwesome5');
+jest.mock('@expo/vector-icons', () => ({ FontAwesome5: 'FontAwesome5' }));
 jest.mock('../../../core/theme', () => ({
   useRenkler: () => ({
     kartArkaplan: '#FFFFFF',
@@ -12,7 +12,7 @@ jest.mock('../../../core/theme', () => ({
     birincil: '#4CAF50',
     metin: '#212121',
     metinIkincil: '#757575',
-    durum: { basarili: '#4CAF50', bilgi: '#2196F3' },
+    durum: { basarili: '#4CAF50' },
   }),
   useTema: () => ({ koyuMu: false }),
 }));
@@ -142,7 +142,7 @@ describe('ToparlanmaKarti', () => {
     expect(ilerlemeMetni).toBe('2/3 gün tamamlandı');
   });
 
-  it('buzun hâlini söyler, uyarı kutusu göstermez', () => {
+  it('yumuşatılmış uyarı metnini gösterir', () => {
     let tree: renderer.ReactTestRenderer;
     act(() => {
       tree = renderer.create(
@@ -150,8 +150,8 @@ describe('ToparlanmaKarti', () => {
       );
     });
     const json = JSON.stringify(tree!.toJSON());
-    expect(json).toContain('Buz çözülüyor');
-    expect(json).not.toContain('arada boş gün');
+    expect(json).toContain('arada boş gün');
+    expect(json).not.toContain('Dikkat:');
   });
 
   it('daire sayısı hedefGunSayisi ile veri-güdümlüdür (3 değil, 5 hedefte 5 daire)', () => {

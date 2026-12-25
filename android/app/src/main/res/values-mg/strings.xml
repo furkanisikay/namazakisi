@@ -12,8 +12,6 @@
   <string name="widget_klasik_genis_aciklama">Endrika maitso klasika: fanisana mihemotra sy ny fotoanan\'ny soalat anio</string>
   <string name="widget_ayet_adi">Andininy anio</string>
   <string name="widget_ayet_aciklama">Andininy iray sy ny dikan-teniny, havaozina isan\'andro amin\'ny Fajr</string>
-  <!-- Seri widget'ının seçicideki adı (sözlük: seri.sekme.gunlukSeri) -->
-  <string name="widget_seri_adi">Andro tohy</string>
   <string name="widget_ayar_zemin_palet">Loko ny fampiharana (loko mazava)</string>
   <string name="widget_ayar_ayet_icerik">Amin\'ny habe efajoro, asehoy</string>
   <string name="widget_ayar_ayet_icerik_meal">Dikan-teny</string>

@@ -17,7 +17,7 @@ jest.mock('../../../../core/theme', () => ({
     birincil: '#4CAF50',
     metin: '#212121',
     metinIkincil: '#757575',
-    durum: { uyari: '#FF6B35', hata: '#F44336', basarili: '#4CAF50', bilgi: '#2196F3' },
+    durum: { uyari: '#FF6B35', hata: '#F44336', basarili: '#4CAF50' },
   }),
   useTema: () => ({ koyuMu: false }),
 }));
@@ -50,27 +50,127 @@ function atesIkonRenginiAl(tree: renderer.ReactTestRenderer): string {
   return ikonlar[0].props.color;
 }
 
-describe('HomeHeader — Seri ikonu', () => {
+/**
+ * Seri (ateş) butonunun (TouchableOpacity) style'ından opacity değerini döndürür.
+ * Aynı accessibilityLabel hem butonda hem ikonda olduğundan, style != null
+ * filtresiyle butonu seçeriz (ikonun style prop'u yoktur).
+ */
+function seriButonOpacityAl(
+  tree: renderer.ReactTestRenderer,
+  etiket: string
+): number | undefined {
+  const dugumler = tree.root.findAll(
+    (n) => n.props?.accessibilityLabel === etiket && n.props?.style != null
+  );
+  const stiller = dugumler.map((n) => n.props.style).flat();
+  const opacityStili = stiller.find(
+    (s: { opacity?: number } | undefined) => s && typeof s.opacity === 'number'
+  );
+  return opacityStili?.opacity;
+}
+
+describe('HomeHeader — Kademeli Ateş İkonu', () => {
   it('normal modda ateş ikonu SERI_RENKLERI.ATES renginde (#FF6B35)', () => {
     let tree: renderer.ReactTestRenderer;
     act(() => { tree = renderer.create(<HomeHeader {...temelProps} />); });
     // İkonun gerçek color prop'u üretim sabitiyle (string literal değil) doğrulanır.
     expect(atesIkonRenginiAl(tree!)).toBe(SERI_RENKLERI.ATES);
     expect(SERI_RENKLERI.ATES).toBe('#FF6B35');
+    // Normal modda donukluk olmamalı: opacity tam (1).
+    expect(seriButonOpacityAl(tree!, 'Seri: 10 gün')).toBe(1);
   });
 
-  it('buz tutan seride alev yerine kar tanesi ve yalnız çözülme ilerlemesi görünür', () => {
+  it('toparlanma gün 0/3 → gri/donuk', () => {
     let tree: renderer.ReactTestRenderer;
     act(() => {
       tree = renderer.create(
-        <HomeHeader {...temelProps} streakGun={0} toparlanmaModu={true} toparlanmaIlerleme={{ tamamlanan: 0, hedef: 2 }} />
+        <HomeHeader {...temelProps} toparlanmaModu={true} toparlanmaIlerleme={{ tamamlanan: 0, hedef: 3 }} />
       );
     });
-    expect(tree!.root.findAll((n) => n.props?.name === 'fire')).toHaveLength(0);
-    expect(tree!.root.findAll((n) => n.props?.name === 'snowflake')[0].props.color).toBe('#2196F3');
+    // ilerleme === 0 → gri renk
+    expect(atesIkonRenginiAl(tree!)).toBe('#9ca3af');
+    // 'donuk' davranışı: buton opacity'si 0.5 olmalı (sönük görünüm)
+    expect(seriButonOpacityAl(tree!, 'Toparlanma modu: 0/3 gün tamamlandı')).toBe(0.5);
+  });
+
+  it('toparlanma gün 1/3 → amber', () => {
+    let tree: renderer.ReactTestRenderer;
+    act(() => {
+      tree = renderer.create(
+        <HomeHeader {...temelProps} toparlanmaModu={true} toparlanmaIlerleme={{ tamamlanan: 1, hedef: 3 }} />
+      );
+    });
+    // ilerleme 1/3 (<0.5) → amber. Etiketten (hardcoded '#f59e0b') değil,
+    // ikonun gerçek atesRenk'i doğrulanır.
+    expect(atesIkonRenginiAl(tree!)).toBe('#f59e0b');
+    expect(seriButonOpacityAl(tree!, 'Toparlanma modu: 1/3 gün tamamlandı')).toBe(0.7);
+  });
+
+  it('toparlanma gün 2/3 → turuncu', () => {
+    let tree: renderer.ReactTestRenderer;
+    act(() => {
+      tree = renderer.create(
+        <HomeHeader {...temelProps} toparlanmaModu={true} toparlanmaIlerleme={{ tamamlanan: 2, hedef: 3 }} />
+      );
+    });
+    // ilerleme 2/3 (<1) → turuncu
+    expect(atesIkonRenginiAl(tree!)).toBe('#f97316');
+    expect(seriButonOpacityAl(tree!, 'Toparlanma modu: 2/3 gün tamamlandı')).toBe(0.85);
+  });
+
+  it('toparlanma tamamlandı 3/3 → tam alev (SERI_RENKLERI.ATES, opak)', () => {
+    let tree: renderer.ReactTestRenderer;
+    act(() => {
+      tree = renderer.create(
+        <HomeHeader {...temelProps} toparlanmaModu={true} toparlanmaIlerleme={{ tamamlanan: 3, hedef: 3 }} />
+      );
+    });
+    // ilerleme === 1 → tam alev rengine geri döner, opacity 1
+    expect(atesIkonRenginiAl(tree!)).toBe(SERI_RENKLERI.ATES);
+    expect(seriButonOpacityAl(tree!, 'Toparlanma modu: 3/3 gün tamamlandı')).toBe(1);
+  });
+
+  it('recovery label X/Y gösterir', () => {
+    let tree: renderer.ReactTestRenderer;
+    act(() => {
+      tree = renderer.create(
+        <HomeHeader {...temelProps} toparlanmaModu={true} toparlanmaIlerleme={{ tamamlanan: 1, hedef: 3 }} />
+      );
+    });
     const json = JSON.stringify(tree!.toJSON());
-    expect(json).toContain('0/2');
-    expect(json).not.toContain('0 Gün');
+    expect(json).toContain('1/3');
+  });
+
+  // ilerleme === 0.5 SINIRI (1/2): kod `ilerleme < 0.5` ile amber, `< 1` ile
+  // turuncu ayırıyor. 0.5 TAM olarak `< 0.5` değildir → turuncu (#f97316) + 0.85.
+  // Eşik `<` yerine `<=` olarak kayarsa (regresyon) bu test FAIL eder; mevcut
+  // 1/3 ve 2/3 testleri 0.5 sınırına denk gelmediğinden bu kaymayı yakalayamaz.
+  it('toparlanma 1/2 (ilerleme === 0.5) → turuncu (amber DEĞİL), opacity 0.85', () => {
+    let tree: renderer.ReactTestRenderer;
+    act(() => {
+      tree = renderer.create(
+        <HomeHeader {...temelProps} toparlanmaModu={true} toparlanmaIlerleme={{ tamamlanan: 1, hedef: 2 }} />
+      );
+    });
+    expect(atesIkonRenginiAl(tree!)).toBe('#f97316');
+    expect(atesIkonRenginiAl(tree!)).not.toBe('#f59e0b'); // amber sınırın içinde DEĞİL
+    expect(seriButonOpacityAl(tree!, 'Toparlanma modu: 1/2 gün tamamlandı')).toBe(0.85);
+  });
+
+  // hedef === 0 SAVUNMA: kod `hedef > 0 ? tamamlanan/hedef : 0` ile sıfıra
+  // bölmeyi koruyor (NaN üretmemeli). ilerleme=0 → gri (#9ca3af) + 0.5.
+  // Guard kaldırılırsa 0/0 = NaN olur; NaN hiçbir karşılaştırmayı geçmez,
+  // son dala (tam alev #FF6B35) düşer ve bu test FAIL eder.
+  it('hedef === 0 (0/0) → sıfıra bölme korunur, gri + opacity 0.5', () => {
+    let tree: renderer.ReactTestRenderer;
+    act(() => {
+      tree = renderer.create(
+        <HomeHeader {...temelProps} toparlanmaModu={true} toparlanmaIlerleme={{ tamamlanan: 0, hedef: 0 }} />
+      );
+    });
+    expect(atesIkonRenginiAl(tree!)).toBe('#9ca3af');
+    expect(atesIkonRenginiAl(tree!)).not.toBe(SERI_RENKLERI.ATES); // NaN→tam alev sızıntısı yok
+    expect(seriButonOpacityAl(tree!, 'Toparlanma modu: 0/0 gün tamamlandı')).toBe(0.5);
   });
 });
 
@@ -91,19 +191,19 @@ describe('HomeHeader — Erişilebilirlik ve metin', () => {
     act(() => { tree = renderer.create(<HomeHeader {...temelProps} streakGun={10} />); });
     expect(etiketliDugumSayisi(tree!, 'Seri: 10 gün')).toBeGreaterThan(0);
     // Normal modda toparlanma etiketi SIZMAMALI.
-    expect(etiketliDugumSayisi(tree!, 'Buzun altında')).toBe(0);
+    expect(etiketliDugumSayisi(tree!, 'Toparlanma modu: 0/3 gün tamamlandı')).toBe(0);
   });
 
   // Toparlanma modunda etiket ilerleme metnini taşımalı; normal seri etiketi
   // (örn. 'Seri: 10 gün') artık görünmemeli — ekran okuyucu yanlış bağlam vermez.
-  it('toparlanma modunda etiket buzun hâlini söyler', () => {
+  it('toparlanma modunda accessibilityLabel "Toparlanma modu: 1/3 gün tamamlandı"', () => {
     let tree: renderer.ReactTestRenderer;
     act(() => {
       tree = renderer.create(
         <HomeHeader {...temelProps} streakGun={10} toparlanmaModu={true} toparlanmaIlerleme={{ tamamlanan: 1, hedef: 3 }} />
       );
     });
-    expect(etiketliDugumSayisi(tree!, 'Buz çözülüyor, bir tam gün daha')).toBeGreaterThan(0);
+    expect(etiketliDugumSayisi(tree!, 'Toparlanma modu: 1/3 gün tamamlandı')).toBeGreaterThan(0);
     expect(etiketliDugumSayisi(tree!, 'Seri: 10 gün')).toBe(0);
   });
 

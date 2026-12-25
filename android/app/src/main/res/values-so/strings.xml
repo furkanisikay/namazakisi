@@ -12,8 +12,6 @@
   <string name="widget_klasik_genis_aciklama">Muuqaal cagaar caadi ah: tirin iyo waqtiyada salaadda maanta</string>
   <string name="widget_ayet_adi">Aayadda maanta</string>
   <string name="widget_ayet_aciklama">Aayad iyo tarjumaaddeeda, oo la cusboonaysiiyo maalin kasta waqtiga Subax</string>
-  <!-- Seri widget'ının seçicideki adı (sözlük: seri.sekme.gunlukSeri) -->
-  <string name="widget_seri_adi">Maalmood taxane ah</string>
   <string name="widget_ayar_zemin_palet">Midabka barnaamijka (midab khafiif ah)</string>
   <string name="widget_ayar_ayet_icerik">Cabbirka afargeesoodka, muuji</string>
   <string name="widget_ayar_ayet_icerik_meal">Tarjumaadda</string>

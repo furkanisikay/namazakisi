@@ -13,8 +13,6 @@
   <string name="widget_klasik_genis_aciklama">Классикалық жасыл көрініс: кері санақ және бүгінгі намаз уақыттары</string>
   <string name="widget_ayet_adi">Күннің аяты</string>
   <string name="widget_ayet_aciklama">Аят және оның аудармасы, күн сайын таң уақытында жаңарады</string>
-  <!-- Seri widget'ının seçicideki adı (sözlük: seri.sekme.gunlukSeri) -->
-  <string name="widget_seri_adi">Күндік серия</string>
   <string name="widget_ayar_zemin_palet">Қолданба түсі (ашық реңк)</string>
   <string name="widget_ayar_ayet_icerik">Шаршы өлшемде көрсету</string>
   <string name="widget_ayar_ayet_icerik_meal">Аударма</string>

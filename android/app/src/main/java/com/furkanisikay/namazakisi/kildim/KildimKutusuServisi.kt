@@ -18,7 +18,7 @@ import com.furkanisikay.namazakisi.widget.WidgetVeriDeposu
  * - İçinde bulunulan vakti gösterir; dokununca KİLDİM (ortak kuyruk → JS, bildirimdeki
  *   "Kıldım" ile aynı gövde). Kılındıysa AKTİF. Yalnız işaretler; geri alma uygulamada.
  * - Güneş→öğle arası: sıradaki vakit + girişi gösterilir, kutu KULLANILAMAZ (dokunulmaz).
- * - Uzun basış: sistem `QS_TILE_PREFERENCES` filtresi olan etkinliği açar (AnaEtkinlik).
+ * - Uzun basış: sistem `QS_TILE_PREFERENCES` filtresi olan etkinliği açar (MainActivity).
  *
  * Kutu "dinleme" modundadır (ACTIVE_TILE değil): panel açılınca `onStartListening`
  * gelir; veri değişince `WidgetGuncelleyici` `requestListeningState` ile tazeler.

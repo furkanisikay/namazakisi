@@ -12,8 +12,6 @@
   <string name="widget_klasik_genis_aciklama">Vakaha nyabu kurili: saha kalibu mini zuŋɔ jiŋli saha</string>
   <string name="widget_ayet_adi">Dabsili aaya</string>
   <string name="widget_ayet_aciklama">Aaya mini di gbinni, bɛ taɣiri li dabsili kam Subaahi</string>
-  <!-- Seri widget'ının seçicideki adı (sözlük: seri.sekme.gunlukSeri) -->
-  <string name="widget_seri_adi">Dabsa dolibu</string>
   <string name="widget_ayar_zemin_palet">App nyabu (din neei)</string>
   <string name="widget_ayar_ayet_icerik">Shee din mali gbana anahi ni, wuhimi ya</string>
   <string name="widget_ayar_ayet_icerik_meal">Gbinni</string>

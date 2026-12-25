@@ -9,7 +9,6 @@ import {
   oncekiGunuAl,
 } from '../SeriHesaplayiciServisi';
 import { NamazVaktiHesaplayiciServisi } from '../NamazVaktiHesaplayiciServisi';
-import { korumaOku } from '../../../core/seri/koruma';
 import {
   SeriDurumu,
   SeriAyarlari,
@@ -22,7 +21,7 @@ import * as TarihYardimcisi from '../../../core/utils/TarihYardimcisi';
 import { NamazAdi } from '../../../core/constants/UygulamaSabitleri';
 
 // Tarih yardimcisini gercek haliyle kullanalim
-const { gunEkle, tarihiISOFormatinaCevir } = TarihYardimcisi;
+const { tarihiISOFormatinaCevir } = TarihYardimcisi;
 
 describe('SeriHesaplayiciServisi Unit Testleri', () => {
   let varsayilanAyarlar: SeriAyarlari;
@@ -225,7 +224,7 @@ describe('SeriHesaplayiciServisi Unit Testleri', () => {
     expect(sonuc.seriDurumu.mevcutSeri).toBe(0);
   });
 
-  test('Toparlanma modunda bir gun kacirilirsa toparlanma bastan sunulur, eski seri kaybolmaz', () => {
+  test('Toparlanma modunda bir gun kacirilirsa seri tamamen sifirlanmali', () => {
     const dun = '2025-12-24';
     const bugun = '2025-12-25';
     jest.setSystemTime(new Date(bugun + 'T12:00:00'));
@@ -247,7 +246,7 @@ describe('SeriHesaplayiciServisi Unit Testleri', () => {
 
     // Duzeltilen bug sayesinde: Eger dun kacirildiysa (fark > 1) toparlanma bozulur
     expect(sonuc.seriDurumu.mevcutSeri).toBe(0);
-    expect(seriOzetiniOlustur(sonuc.seriDurumu).toparlanmaDurumu).toMatchObject({ oncekiSeri: 10, tamamlananGun: 0 });
+    expect(seriOzetiniOlustur(sonuc.seriDurumu).toparlanmaDurumu).toBeNull();
     expect(sonuc.seriBozuldu).toBe(true);
   });
 
@@ -1055,7 +1054,7 @@ describe('SeriHesaplayiciServisi - Kirilan seri eski sayida kalmaz', () => {
   });
 
   test('7+ gunluk seri 0 gorunur ama kurtarma hakki hemen 0/2 olarak sunulur ve calisir', () => {
-    const kirik = ilerlet(seri(22, { korumaSayisi: 0 }), '2026-06-12').seriDurumu;
+    const kirik = ilerlet(seri(22), '2026-06-12').seriDurumu;
     expect(seriOzetiniOlustur(kirik, ayarlar)).toMatchObject({
       mevcutSeri: 0,
       toparlanmaDurumu: { oncekiSeri: 22, tamamlananGun: 0, hedefGunSayisi: 2 },
@@ -1067,96 +1066,15 @@ describe('SeriHesaplayiciServisi - Kirilan seri eski sayida kalmaz', () => {
     expect(son.toparlanmaBasarili).toBe(true);
   });
 
-  describe('Seri koruması', () => {
-    /** 2026-06-10'dan bugüne, `eksik` günler dışında beş vakit tam. */
-    const yuru = (durum: SeriDurumu, bugun: string, eksik: string[] = [], ozel?: ReturnType<typeof ozelGun>) => {
-      const kayit: Record<string, number> = {};
-      for (let g = '2026-06-11'; g <= bugun; g = gunEkle(g, 1)) kayit[g] = eksik.includes(g) ? 3 : 5;
-      return ilerlet(durum, bugun, kayit, ozel);
-    };
-
-    test('her 7 tam günde bir birikir, en çok 2 durur', () => {
-      const bos = seri(0, { sonTamGun: null, korumaSayisi: 0 });
-      let durum: SeriDurumu = bos;
-      const sayilar: number[] = [];
-      for (let i = 1; i <= 23; i++) {
-        const g = gunEkle('2026-06-10', i);
-        durum = yuru(durum, g).seriDurumu;
-        if (i % 7 === 0) sayilar.push(durum.korumaSayisi ?? -1);
-      }
-      expect(sayilar).toEqual([1, 2, 2]);
-    });
-
-    test('eksik gün kapanınca harcanır: seri aynı sayıda bekler, gün eklenmez', () => {
-      const s = yuru(seri(25, { korumaSayisi: 2, korumaBirikimi: 0 }), '2026-06-12', ['2026-06-11', '2026-06-12']);
-      expect(gosterilen(s.seriDurumu)).toBe(25);
-      expect(s.seriDurumu).toMatchObject({ korumaSayisi: 1, sonKorunanGun: '2026-06-11' });
-      expect(s.kazanilanPuan).toBe(0);
-      expect(s.seriDegisti).toBe(true);
-      // Aynı gün yeniden bakınca ikinci koruma harcanmaz; bugün tamamlanınca 26.
-      expect(ilerlet(s.seriDurumu, '2026-06-12').seriDurumu.korumaSayisi).toBe(1);
-      const tam = ilerlet(s.seriDurumu, '2026-06-12', { '2026-06-12': 5 }).seriDurumu;
-      expect(gosterilen(tam)).toBe(26);
-      // Geri alınca koruma da eski hâline döner.
-      expect(ilerlet(tam, '2026-06-12', { '2026-06-12': 4 }).seriDurumu).toMatchObject({
-        mevcutSeri: 25, korumaSayisi: 1, sonKorunanGun: '2026-06-11',
-      });
-    });
-
-    test('dün kapanmadan koruma harcanmaz', () => {
-      const d = seri(25, { korumaSayisi: 2, korumaBirikimi: 0 });
-      const s = seriyiGunceleGetir(
-        d, [gunluk('2026-06-11', 3)], gunluk('2026-06-12', 0), '2026-06-12', ayarlar, undefined, false
-      );
-      expect(s.seriDurumu.korumaSayisi ?? 2).toBe(2);
-      expect(seriOzetiniOlustur(s.seriDurumu, ayarlar)).toMatchObject({ mevcutSeri: 25, bekleyenGun: '2026-06-11' });
-    });
-
-    test('özel günde harcanmaz', () => {
-      const s = ilerlet(seri(25, { korumaSayisi: 2 }), '2026-06-13', {}, ozelGun('2026-06-11', '2026-06-13'));
-      expect(s.seriDurumu.korumaSayisi ?? 2).toBe(2);
-      expect(gosterilen(s.seriDurumu)).toBe(25);
-    });
-
-    test('iki koruma bitince buz tutar, art arda iki tam günle çözülür (25 → 27)', () => {
-      const buz = yuru(seri(25, { korumaSayisi: 2, korumaBirikimi: 0 }), '2026-06-14', [
-        '2026-06-11', '2026-06-12', '2026-06-13', '2026-06-14',
-      ]).seriDurumu;
-      expect(buz.korumaSayisi).toBe(0);
-      expect(seriOzetiniOlustur(buz, ayarlar)).toMatchObject({
-        mevcutSeri: 0, toparlanmaDurumu: { oncekiSeri: 25, tamamlananGun: 0 },
-      });
-      const ilk = ilerlet(buz, '2026-06-14', { '2026-06-14': 5 }).seriDurumu;
-      expect(ilk.korumaSayisi).toBe(0);
-      const son = ilerlet(ilk, '2026-06-15', { '2026-06-14': 5, '2026-06-15': 5 }).seriDurumu;
-      expect(gosterilen(son)).toBe(27);
-      expect(son).toMatchObject({ korumaSayisi: 0, korumaBirikimi: 2 });
-    });
-
-    test('güncelleme öncesi kayıtta süren seri hak ettiği korumayla başlar', () => {
-      expect(korumaOku({ mevcutSeri: 25 })).toEqual({ korumaSayisi: 2, korumaBirikimi: 0 });
-      expect(korumaOku({ mevcutSeri: 9 })).toEqual({ korumaSayisi: 1, korumaBirikimi: 2 });
-      expect(korumaOku({ mevcutSeri: 3 })).toEqual({ korumaSayisi: 0, korumaBirikimi: 3 });
-    });
-  });
-
-  test('toparlanmada gun kacinca eski seri silinmez, toparlanma yeniden 0/2den sunulur', () => {
+  test('toparlanmada gun kacinca 0 gorunur, hak biter, rekor silinmez', () => {
     const toparlanan = seri(22, {
       toparlanmaDurumu: { tamamlananGun: 1, baslangicTarihi: '2026-06-10', hedefGunSayisi: 2, oncekiSeri: 22 },
     });
     const kirik = ilerlet(toparlanan, '2026-06-12').seriDurumu;
-    expect(seriOzetiniOlustur(kirik, ayarlar)).toMatchObject({
-      mevcutSeri: 0,
-      toparlanmaDurumu: { oncekiSeri: 22, tamamlananGun: 0 },
-    });
+    expect(seriOzetiniOlustur(kirik, ayarlar)).toMatchObject({ mevcutSeri: 0, toparlanmaDurumu: null });
     // Bugun dogrudan tam olsa da atlanan gun toparlanmayi tamamlatmaz
     const yeni = ilerlet(toparlanan, '2026-06-12', { '2026-06-12': 5 }).seriDurumu;
-    expect(seriOzetiniOlustur(yeni, ayarlar)).toMatchObject({
-      mevcutSeri: 1,
-      enUzunSeri: 30,
-      toparlanmaDurumu: { oncekiSeri: 22, tamamlananGun: 1 },
-    });
-    expect(gosterilen(ilerlet(toparlanan, '2026-06-13', { '2026-06-12': 5, '2026-06-13': 5 }).seriDurumu)).toBe(24);
+    expect(seriOzetiniOlustur(yeni, ayarlar)).toMatchObject({ mevcutSeri: 1, enUzunSeri: 30, toparlanmaDurumu: null });
   });
 
   test('uygulama acilmadan (bildirim/widget/saat) tamamlanan gunler sayilir, seri kirik gorunmez', () => {

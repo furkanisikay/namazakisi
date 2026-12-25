@@ -12,8 +12,6 @@
   <string name="widget_klasik_genis_aciklama">Mul\'ata magariisa durii: lakkoofsa duubaafi yeroo salaataa har\'aa</string>
   <string name="widget_ayet_adi">Aayata guyyaa</string>
   <string name="widget_ayet_aciklama">Aayataafi hiikkaa isaa, guyyaa guyyaan Subhiitti haaromfamu</string>
-  <!-- Seri widget'ının seçicideki adı (sözlük: seri.sekme.gunlukSeri) -->
-  <string name="widget_seri_adi">Guyyaa walitti fufiinsaa</string>
   <string name="widget_ayar_zemin_palet">Halluu appichaa (ifaa)</string>
   <string name="widget_ayar_ayet_icerik">Hanga iskuweerii irratti agarsiisi</string>
   <string name="widget_ayar_ayet_icerik_meal">Hiikkaa</string>

@@ -64,7 +64,8 @@ export const PaylasilabilirRozet: React.FC<PaylasilabilirRozetProps> = ({ rozet 
         <LinearGradient
             colors={['#1a1a1a', '#2d3748']} // [AYAR] Kart arka plan renkleri
             // [AYAR] Kart boyutu ve köşe yuvarlaklıği
-            style={{ width: CARD_WIDTH, height: CARD_WIDTH * 1.5, borderRadius: 24, padding: 32, alignItems: 'center', justifyContent: 'center' }}
+            style={{ width: CARD_WIDTH, height: CARD_WIDTH * 1.5, borderRadius: 24, padding: 32 }}
+            className="items-center justify-center"
         >
             {/* [BOLUM] Üst Başlık */}
             <View className="absolute top-8 flex-row items-center">
@@ -79,7 +80,7 @@ export const PaylasilabilirRozet: React.FC<PaylasilabilirRozetProps> = ({ rozet 
                         color={gradientColors[0]}
                         style={{ marginRight: 6 }}
                     />
-                    <Text className="text-xs font-bold tracking-wider" style={{ color: gradientColors[0] }}>
+                    <Text className="text-xs font-bold uppercase tracking-wider" style={{ color: gradientColors[0] }}>
                         {m.rozetYeni}
                     </Text>
                 </View>

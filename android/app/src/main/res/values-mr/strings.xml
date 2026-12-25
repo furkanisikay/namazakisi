@@ -12,8 +12,6 @@
   <string name="widget_klasik_genis_aciklama">क्लासिक हिरवे स्वरूप: उलटगणती आणि आजच्या नमाजच्या वेळा</string>
   <string name="widget_ayet_adi">आजची आयत</string>
   <string name="widget_ayet_aciklama">एक आयत आणि तिचे भाषांतर, दररोज फज्रला नवीन</string>
-  <!-- Seri widget'ının seçicideki adı (sözlük: seri.sekme.gunlukSeri) -->
-  <string name="widget_seri_adi">दिवसांची मालिका</string>
   <string name="widget_ayar_zemin_palet">ॲपचा रंग (हलकी छटा)</string>
   <string name="widget_ayar_ayet_icerik">चौकोनी आकारात दाखवा</string>
   <string name="widget_ayar_ayet_icerik_meal">भाषांतर</string>

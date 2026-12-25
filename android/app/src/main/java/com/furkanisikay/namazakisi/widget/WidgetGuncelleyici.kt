@@ -1,7 +1,6 @@
 package com.furkanisikay.namazakisi.widget
 
 import android.app.AlarmManager
-import com.furkanisikay.namazakisi.AnaEtkinlik
 import android.app.PendingIntent
 import android.appwidget.AppWidgetManager
 import android.content.ComponentName
@@ -454,7 +453,7 @@ object WidgetGuncelleyici {
     // --- Niyetler (PendingIntent) ------------------------------------------------------
 
     private fun uygulamayiAcan(context: Context): PendingIntent? {
-        val baslat = Intent(context, AnaEtkinlik::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        val baslat = context.packageManager.getLaunchIntentForPackage(context.packageName) ?: return null
         return PendingIntent.getActivity(
             context, 0, baslat, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
         )

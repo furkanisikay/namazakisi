@@ -12,8 +12,6 @@
   <string name="widget_klasik_genis_aciklama">Endabika ya kiragala ey’edda: okubala ekiseera n’ebiseera by’esswala bya leero</string>
   <string name="widget_ayet_adi">Aaya y’olwaleero</string>
   <string name="widget_ayet_aciklama">Aaya n’enkyusa yaayo, empya buli lunaku ku Subuhi</string>
-  <!-- Seri widget'ının seçicideki adı (sözlük: seri.sekme.gunlukSeri) -->
-  <string name="widget_seri_adi">Ennaku ezigoberera</string>
   <string name="widget_ayar_zemin_palet">Langi ya app (ekitangaala)</string>
   <string name="widget_ayar_ayet_icerik">Ku bunene obwenkanankana, laga</string>
   <string name="widget_ayar_ayet_icerik_meal">Enkyusa</string>

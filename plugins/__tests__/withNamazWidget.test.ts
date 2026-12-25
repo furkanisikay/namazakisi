@@ -116,7 +116,7 @@ describe('withNamazWidget — uzantı kaynakları', () => {
       // Günün ayeti: widget kaynağı derlenir, font kopyalanır ama Sources listesine GİRMEZ.
       expect(adlar).toContain('GununAyetiWidget.swift');
       expect(adlar.filter((ad) => !ad.endsWith('.swift'))).toEqual([]);
-      for (const ad of [...eklenti.UZANTI_FONTLARI, ...eklenti.UZANTI_GORSELLERI] as string[]) {
+      for (const ad of eklenti.UZANTI_FONTLARI as string[]) {
         expect(fs.existsSync(path.join(dizin, 'NamazWidget', ad))).toBe(true);
       }
       // N'Ko yazı tipi ana uygulamanın dosyasının birebir kopyası; kapı uzantıda derlenir.

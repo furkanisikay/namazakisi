@@ -13,8 +13,6 @@
   <string name="widget_klasik_genis_aciklama">Классик яшел күренеш: кире санау һәм бүгенге намаз вакытлары</string>
   <string name="widget_ayet_adi">Көннең аяте</string>
   <string name="widget_ayet_aciklama">Көн саен иртәнге вакытта яңара торган аять</string>
-  <!-- Seri widget'ının seçicideki adı (sözlük: seri.sekme.gunlukSeri) -->
-  <string name="widget_seri_adi">Көнлек серия</string>
   <string name="widget_ayar_zemin_palet">Кушымта төсе (якты төс)</string>
   <string name="widget_ayar_ayet_icerik">Квадрат зурлыкта күрсәтү</string>
   <string name="widget_ayar_ayet_icerik_meal">Тәрҗемә</string>

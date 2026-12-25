@@ -12,8 +12,6 @@
   <string name="widget_klasik_genis_aciklama">Klassischer grüner Look: Countdown und die heutigen Gebetszeiten</string>
   <string name="widget_ayet_adi">Vers des Tages</string>
   <string name="widget_ayet_aciklama">Ein Vers mit Übersetzung, täglich zu Fajr erneuert</string>
-  <!-- Seri widget'ının seçicideki adı (sözlük: seri.sekme.gunlukSeri) -->
-  <string name="widget_seri_adi">Tage in Folge</string>
   <string name="widget_ayar_zemin_palet">App-Farbe (heller Ton)</string>
   <string name="widget_ayar_ayet_icerik">In quadratischer Größe anzeigen</string>
   <string name="widget_ayar_ayet_icerik_meal">Übersetzung</string>

@@ -262,17 +262,9 @@ public enum CanliEtkinlikKoprusu {
     /// Yalniz gunun ayeti widget'ini tazeler (vakit widget'i ve kontrol bu yuku okumaz;
     /// `reloadAllTimelines` onlarin WidgetKit butcesini bosuna harcardi).
     public static func gununAyetiWidgetiniTazele() {
-        tekTuruTazele(GununAyetiKarari.widgetTuru)
-    }
-
-    public static func seriWidgetiniTazele() {
-        tekTuruTazele(SeriKarari.widgetTuru)
-    }
-
-    private static func tekTuruTazele(_ tur: String) {
         #if canImport(WidgetKit)
         if #available(iOS 14.0, *) {
-            WidgetCenter.shared.reloadTimelines(ofKind: tur)
+            WidgetCenter.shared.reloadTimelines(ofKind: GununAyetiKarari.widgetTuru)
         }
         #endif
     }

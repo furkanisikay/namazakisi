@@ -12,8 +12,6 @@
   <string name="widget_klasik_genis_aciklama">Aspect vert classique : compte à rebours et heures de prière du jour</string>
   <string name="widget_ayet_adi">Verset du jour</string>
   <string name="widget_ayet_aciklama">Un verset et sa traduction, renouvelés chaque jour à l’Imsak</string>
-  <!-- Seri widget'ının seçicideki adı (sözlük: seri.sekme.gunlukSeri) -->
-  <string name="widget_seri_adi">Jours de série</string>
   <string name="widget_ayar_zemin_palet">Couleur de l’application (ton clair)</string>
   <string name="widget_ayar_ayet_icerik">En format carré, afficher</string>
   <string name="widget_ayar_ayet_icerik_meal">La traduction</string>

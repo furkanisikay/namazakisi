@@ -12,8 +12,6 @@
   <string name="widget_klasik_genis_aciklama">ಕ್ಲಾಸಿಕ್ ಹಸಿರು ನೋಟ: ಕೌಂಟ್‌ಡೌನ್ ಮತ್ತು ಇಂದಿನ ನಮಾಝ್ ಸಮಯಗಳು</string>
   <string name="widget_ayet_adi">ದಿನದ ವಚನ</string>
   <string name="widget_ayet_aciklama">ಒಂದು ವಚನ ಮತ್ತು ಅದರ ಅರ್ಥಾನುವಾದ, ಪ್ರತಿದಿನ ಫಜ್ರ್ ಸಮಯದಲ್ಲಿ ನವೀಕರಣ</string>
-  <!-- Seri widget'ının seçicideki adı (sözlük: seri.sekme.gunlukSeri) -->
-  <string name="widget_seri_adi">ದಿನಗಳ ಸರಣಿ</string>
   <string name="widget_ayar_zemin_palet">ಆ್ಯಪ್ ಬಣ್ಣ (ತಿಳಿ ಛಾಯೆ)</string>
   <string name="widget_ayar_ayet_icerik">ಚೌಕ ಗಾತ್ರದಲ್ಲಿ ತೋರಿಸಿ</string>
   <string name="widget_ayar_ayet_icerik_meal">ಅರ್ಥಾನುವಾದ</string>

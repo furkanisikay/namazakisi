@@ -12,8 +12,6 @@
   <string name="widget_klasik_genis_aciklama">Isura isanzwe y’icyatsi: kubara igihe gisigaye n’ibihe by’iswala by’uyu munsi</string>
   <string name="widget_ayet_adi">Umurongo w’umunsi</string>
   <string name="widget_ayet_aciklama">Umurongo wa Qur’an n’ibisobanuro byawo, bivugururwa buri munsi kuri Fajri</string>
-  <!-- Seri widget'ının seçicideki adı (sözlük: seri.sekme.gunlukSeri) -->
-  <string name="widget_seri_adi">Iminsi ikurikiranye</string>
   <string name="widget_ayar_zemin_palet">Ibara rya porogaramu (ibara ryoroheje)</string>
   <string name="widget_ayar_ayet_icerik">Mu ngano ya kare, kugaragaza</string>
   <string name="widget_ayar_ayet_icerik_meal">Ibisobanuro</string>

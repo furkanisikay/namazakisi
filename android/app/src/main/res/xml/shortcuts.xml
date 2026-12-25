@@ -3,9 +3,9 @@
   Statik uygulama kısayolları (issue #276). Samsung Rutinler ve otomasyon
   uygulamaları bunları "uygulama eylemi" olarak da sunar.
   targetPackage applicationId ile AYNI olmalı (build.gradle'da applicationIdSuffix yok).
-  Kıble / Kaza: derin bağlantı → AnaEtkinlik → React Navigation linking
+  Kıble / Kaza: derin bağlantı → MainActivity → React Navigation linking
   (src/navigation/derinBaglantilar.ts). Kıldım: uygulamayı açmadan işaretleyen
-  KildimKisayolActivity (açık bileşen; AnaEtkinlik'nin genel namazakisi:// filtresiyle
+  KildimKisayolActivity (açık bileşen; MainActivity'nin genel namazakisi:// filtresiyle
   çakışıp seçim penceresi açmasın diye intent-filter'ı yoktur).
 -->
 <shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
@@ -30,7 +30,7 @@
         <intent
             android:action="android.intent.action.VIEW"
             android:data="namazakisi://kible"
-            android:targetClass="com.furkanisikay.namazakisi.AnaEtkinlik"
+            android:targetClass="com.furkanisikay.namazakisi.MainActivity"
             android:targetPackage="com.furkanisikay.namazakisi" />
     </shortcut>
     <shortcut
@@ -42,7 +42,7 @@
         <intent
             android:action="android.intent.action.VIEW"
             android:data="namazakisi://kaza"
-            android:targetClass="com.furkanisikay.namazakisi.AnaEtkinlik"
+            android:targetClass="com.furkanisikay.namazakisi.MainActivity"
             android:targetPackage="com.furkanisikay.namazakisi" />
     </shortcut>
 </shortcuts>

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import { View, Text, TouchableOpacity } from 'react-native';
 import FontAwesome5 from '@expo/vector-icons/FontAwesome5';
 import { useRenkler } from '../../../core/theme';
@@ -59,12 +59,22 @@ export const HomeHeader = React.memo<HomeHeaderProps>(({
     const ay = metinler.tarih.aylarKisa[tarihNesnesi.getMonth()]; // "Oca"
     const yil = tarihNesnesi.getFullYear();
     const gunAdi = gunAdiniAl(tarih); // "Pazar"
-    const ys = metinler.yasayanSeri;
-    const toparlanmaEtiketi = toparlanmaIlerleme?.tamamlanan ? ys.cozuluyor : ys.buzlu;
+    const toparlanmaEtiketi = toparlanmaIlerleme
+        ? bicim(m.toparlanmaErisim, { tamamlanan: toparlanmaIlerleme.tamamlanan, hedef: toparlanmaIlerleme.hedef })
+        : '';
 
-    // Buz tutan seri kar tanesiyle ve çözülme ilerlemesiyle ("1/2") görünür, eski sayı seri kartındadır.
-    const buz = toparlanmaModu && toparlanmaIlerleme ? toparlanmaIlerleme : null;
-    const seriRengi = buz ? renkler.durum.bilgi : streakGun > 0 ? SERI_RENKLERI.ATES : '#9ca3af';
+    // Kademeli ateş rengi — toparlanma moduna göre değişir, useMemo ile hesaplanır
+    const { atesRenk, atesOpacity } = useMemo(() => {
+        if (!toparlanmaModu || !toparlanmaIlerleme) {
+            return { atesRenk: streakGun > 0 ? SERI_RENKLERI.ATES : '#9ca3af', atesOpacity: 1 }; // seri yoksa alev sönük
+        }
+        const { tamamlanan, hedef } = toparlanmaIlerleme;
+        const ilerleme = hedef > 0 ? tamamlanan / hedef : 0;
+        if (ilerleme === 0) return { atesRenk: '#9ca3af', atesOpacity: 0.5 };
+        if (ilerleme < 0.5) return { atesRenk: '#f59e0b', atesOpacity: 0.7 };
+        if (ilerleme < 1) return { atesRenk: '#f97316', atesOpacity: 0.85 };
+        return { atesRenk: SERI_RENKLERI.ATES, atesOpacity: 1 }; // tamamlandı → tam alev
+    }, [toparlanmaModu, toparlanmaIlerleme, streakGun]);
 
     return (
         <View
@@ -94,7 +104,7 @@ export const HomeHeader = React.memo<HomeHeaderProps>(({
                         borderColor: renkler.sinir
                     }}
                 >
-                    <Text className="text-xs font-bold" style={{ color: renkler.durum.hata }}>
+                    <Text className="text-xs font-bold uppercase" style={{ color: renkler.durum.hata }}>
                         {ay}
                     </Text>
                     <Text className="text-lg font-bold leading-none" style={{ color: renkler.metin }}>
@@ -124,13 +134,14 @@ export const HomeHeader = React.memo<HomeHeaderProps>(({
                 <TouchableOpacity
                     className="items-center px-3 py-1.5 rounded-full border"
                     style={{
-                        backgroundColor: (buz ? seriRengi : SERI_RENKLERI.ATES) + '20',
-                        borderColor: seriRengi + '80',
+                        backgroundColor: SERI_RENKLERI.ATES + '20',
+                        borderColor: atesRenk + '80',
+                        opacity: atesOpacity,
                     }}
                     onPress={onSeriTikla}
                     activeOpacity={0.7}
                     accessibilityLabel={
-                        buz
+                        toparlanmaModu && toparlanmaIlerleme
                             ? toparlanmaEtiketi
                             : `${sayili(m.seriErisim, streakGun)}${seriBekliyor ? `. ${seriBekliyor}` : ''}`
                     }
@@ -138,18 +149,28 @@ export const HomeHeader = React.memo<HomeHeaderProps>(({
                 >
                     <View className="flex-row items-center gap-2">
                         <FontAwesome5
-                            name={buz ? 'snowflake' : seriBekliyor ? 'hourglass-half' : 'fire'}
+                            name={seriBekliyor ? 'hourglass-half' : 'fire'}
                             size={14}
-                            color={seriRengi}
+                            color={atesRenk}
                             accessibilityRole="text"
                             accessibilityLabel={
-                                buz ? toparlanmaEtiketi : undefined
+                                toparlanmaModu && toparlanmaIlerleme
+                                    ? toparlanmaEtiketi
+                                    : undefined
                             }
                         />
-                        <Text className="font-bold text-sm" style={{ color: buz ? renkler.metin : seriRengi }}>
-                            {buz ? `${buz.tamamlanan}/${buz.hedef}` : sayili(m.seriGun, streakGun)}
+                        <Text className="font-bold text-sm" style={{ color: atesRenk }}>
+                            {sayili(m.seriGun, streakGun)}
                         </Text>
                     </View>
+                    {toparlanmaModu && toparlanmaIlerleme && (
+                        <Text
+                            style={{ color: '#f59e0b', fontSize: 10, fontWeight: '600', textAlign: 'center', marginTop: 1 }}
+                            accessibilityElementsHidden
+                        >
+                            🔄 {toparlanmaIlerleme.tamamlanan}/{toparlanmaIlerleme.hedef}
+                        </Text>
+                    )}
                 </TouchableOpacity>
             </View>
         </View>

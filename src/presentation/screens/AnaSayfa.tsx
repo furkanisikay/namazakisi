@@ -1030,14 +1030,14 @@ export const AnaSayfa: React.FC = () => {
         dugum: (
           <DurumSeridi
             testID="durum-toparlanma"
-            ikon="snowflake"
-            renk={renkler.durum.bilgi}
-            baslik={toparlanma.tamamlanan > 0 ? metinler.yasayanSeri.cozuluyor : metinler.yasayanSeri.buzlu}
+            ikon="bolt"
+            renk={renkler.birincil}
+            baslik={sayili(ma.durumAlani.toparlanmaBaslik, toparlanma.hedef, { tamamlanan: toparlanma.tamamlanan })}
             onPress={handleToparlanmaModalGoster}
             erisimEtiketi={sayili(ma.durumAlani.toparlanmaErisim, toparlanma.hedef, { tamamlanan: toparlanma.tamamlanan })}
             alt={
               <View style={{ height: 4, marginTop: 8, borderRadius: 2, backgroundColor: renkler.sinir, overflow: 'hidden' }}>
-                <View style={{ height: 4, width: `${oran * 100}%`, backgroundColor: renkler.durum.bilgi }} />
+                <View style={{ height: 4, width: `${oran * 100}%`, backgroundColor: renkler.birincil }} />
               </View>
             }
           />
@@ -1435,8 +1435,6 @@ export const AnaSayfa: React.FC = () => {
         onKapat={() => setSeriModalGorunur(false)}
         mevcutSeri={seriOzeti ? seriOzeti.mevcutSeri : 0}
         enUzunSeri={seriOzeti ? seriOzeti.enUzunSeri : 0}
-        koruma={seriOzeti?.koruma}
-        toparlanma={seriOzeti?.toparlanmaDurumu}
       />
 
       {/* Toparlanma Modal */}

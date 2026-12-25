@@ -14,11 +14,11 @@ appId: com.furkanisikay.namazakisi
       visible: ".*(isn't responding|yanıt vermiyor).*"
     commands:
       - tapOn: "(Wait|Bekle)"
-# Ana ekran capasi: header'daki seri dugmesi ("Seri: N gün"; buzda "Buzun altında"). Kıble Dalga 4'ten
+# Ana ekran capasi: header'daki seri dugmesi ("Seri: N gün"; toparlanmada "Toparlanma modu: …"). Kıble Dalga 4'ten
 # beri sekmedir; header'daki "Kıble yönünü bul" kisayolu kalkti.
 # Tohum bir rozet kazandirdiysa kutlama karti capayi orter: once onu bekleyip kapat (kart acikken capa agacta yok).
 - extendedWaitUntil:
-    visible: "((Seri|Streak): .*|Buzun altında|Buz çözülüyor.*|Under the ice|Ice melting.*|Devam edin|Continue)"
+    visible: "((Seri|Toparlanma modu|Streak|Recovery mode): .*|Devam edin|Continue)"
     timeout: 90000
 # Yedek: hide_error_dialogs tutmazsa sistem ANR penceresini "Wait" ile kapat
 # (pencere acikken uygulama erisilebilirlik agacinda gorunmez).

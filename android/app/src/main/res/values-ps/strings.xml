@@ -12,8 +12,6 @@
   <string name="widget_klasik_genis_aciklama">کلاسیکه شنه بڼه: شاته شمېرنه او د نن د لمانځه وختونه</string>
   <string name="widget_ayet_adi">د ورځې آیت</string>
   <string name="widget_ayet_aciklama">یو آیت او د هغه ژباړه، هره ورځ د سهار په وخت نوي کېږي</string>
-  <!-- Seri widget'ının seçicideki adı (sözlük: seri.sekme.gunlukSeri) -->
-  <string name="widget_seri_adi">ورځنۍ لړۍ</string>
   <string name="widget_ayar_zemin_palet">د اپ رنګ (روښانه رنګ)</string>
   <string name="widget_ayar_ayet_icerik">په مربع اندازه کې وښیئ</string>
   <string name="widget_ayar_ayet_icerik_meal">ژباړه</string>

@@ -5,7 +5,6 @@ import { hatirlatma } from './hatirlatma';
 import { samimiyet } from './samimiyet';
 import { oruc } from './oruc';
 import { rehber } from './rehber';
-import { yasayanSeri } from './yasayanSeri';
 import { anlar } from './anlar';
 import { ozelGun } from './ozelGun';
 import { vakit } from './vakit';
@@ -41,4 +40,4 @@ import { gununAyeti } from './gununAyeti';
 import { yon } from './yon';
 import { rakam } from './rakam';
 
-export const lt: Sozluk = { ortak, vakit, tarih, sure, anaEkran, hesap, seferilik, kaza, seri, sade, muhafiz, icerik, otomasyon, bildirim, nafile, sayac, nowBar, ilerleme, muhafizAyar, takvim, ayarlar, konum, genel, cami, yedekleme, cihaz, kible, saat, anons, dilAyar, gununAyeti, yon, rakam, kurulum, hatirlatma, samimiyet, oruc, rehber, yasayanSeri, anlar, ozelGun };
+export const lt: Sozluk = { ortak, vakit, tarih, sure, anaEkran, hesap, seferilik, kaza, seri, sade, muhafiz, icerik, otomasyon, bildirim, nafile, sayac, nowBar, ilerleme, muhafizAyar, takvim, ayarlar, konum, genel, cami, yedekleme, cihaz, kible, saat, anons, dilAyar, gununAyeti, yon, rakam, kurulum, hatirlatma, samimiyet, oruc, rehber, anlar, ozelGun };

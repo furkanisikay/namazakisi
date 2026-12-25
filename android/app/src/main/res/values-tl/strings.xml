@@ -12,8 +12,6 @@
   <string name="widget_klasik_genis_aciklama">Klasikong berdeng itsura: countdown at mga oras ng dasal ngayon</string>
   <string name="widget_ayet_adi">Talata ng araw</string>
   <string name="widget_ayet_aciklama">Isang talata at ang salin nito, binabago araw-araw sa Fajr</string>
-  <!-- Seri widget'ının seçicideki adı (sözlük: seri.sekme.gunlukSeri) -->
-  <string name="widget_seri_adi">Araw na sunod-sunod</string>
   <string name="widget_ayar_zemin_palet">Kulay ng app (maliwanag na tono)</string>
   <string name="widget_ayar_ayet_icerik">Sa parisukat na laki, ipakita ang</string>
   <string name="widget_ayar_ayet_icerik_meal">Salin</string>

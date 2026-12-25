@@ -135,9 +135,9 @@ data class KildimBaslatani(val paket: String?, val sinif: KaynakSinifi, val ad: 
 }
 
 /**
- * `namazakisi://kildim` derin bağlantısının başlatanı (issue #299). Bağlantı AnaEtkinlik'ye
+ * `namazakisi://kildim` derin bağlantısının başlatanı (issue #299). Bağlantı MainActivity'ye
  * gelir ve JS'te işlenir (iOS ile ortak yol, tema uyumlu soru penceresi); ama JS başlatanı
- * GÖREMEZ. AnaEtkinlik bağlantıyı gördüğü an (`getReferrer()` yalnız o an geçerli)
+ * GÖREMEZ. MainActivity bağlantıyı gördüğü an (`getReferrer()` yalnız o an geçerli)
  * başlatanı buraya yazar, JS `KildimGuvenModulu.derinBaglantiKarari` ile TEK KEZ alır.
  * Kayıt bellek-içidir ve kısa ömürlüdür: süreç ölürse JS de yeniden başlar ve bağlantı
  * zaten yeni bir onCreate ile yeniden yakalanır.

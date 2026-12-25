@@ -12,8 +12,6 @@
   <string name="widget_klasik_genis_aciklama">Κλασική πράσινη εμφάνιση: αντίστροφη μέτρηση και οι σημερινές ώρες προσευχής</string>
   <string name="widget_ayet_adi">Εδάφιο της ημέρας</string>
   <string name="widget_ayet_aciklama">Ένα εδάφιο με τη μετάφρασή του, που ανανεώνεται κάθε μέρα στη Φατζρ</string>
-  <!-- Seri widget'ının seçicideki adı (sözlük: seri.sekme.gunlukSeri) -->
-  <string name="widget_seri_adi">Ημέρες σερί</string>
   <string name="widget_ayar_zemin_palet">Χρώμα εφαρμογής (ανοιχτός τόνος)</string>
   <string name="widget_ayar_ayet_icerik">Σε τετράγωνο μέγεθος, εμφάνιση</string>
   <string name="widget_ayar_ayet_icerik_meal">Μετάφραση</string>

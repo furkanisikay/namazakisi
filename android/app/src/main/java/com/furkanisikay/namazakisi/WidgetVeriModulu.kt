@@ -12,7 +12,6 @@ import com.furkanisikay.namazakisi.cekirdek.CihazDurumKurallari
 import com.furkanisikay.namazakisi.duvar.DuvarKagidiUygulayici
 import com.furkanisikay.namazakisi.widget.GununAyetiDeposu
 import com.furkanisikay.namazakisi.widget.GununAyetiGuncelleyici
-import com.furkanisikay.namazakisi.widget.SeriGuncelleyici
 import com.furkanisikay.namazakisi.widget.WidgetGuncelleyici
 import com.furkanisikay.namazakisi.widget.WidgetVeriDeposu
 
@@ -88,16 +87,6 @@ class WidgetVeriModulu(reactContext: ReactApplicationContext) :
         }
     }
 
-    /** Yaşayan seri çizelgesi (`YasayanSeriServisi`): seri widget'ı ve uygulama simgesi. */
-    @ReactMethod
-    fun seriKaydet(json: String) {
-        try {
-            SeriGuncelleyici.kaydet(reactApplicationContext, json)
-        } catch (e: Throwable) {
-            Log.e(TAG, "Seri cizelgesi kaydedilemedi", e)
-        }
-    }
-
     /** Ana ekranda en az bir "Günün ayeti" widget'ı var mı? Okunamazsa `null`. */
     @ReactMethod
     fun gununAyetiWidgetEkliMi(promise: Promise) {
@@ -115,20 +104,7 @@ class WidgetVeriModulu(reactContext: ReactApplicationContext) :
      * `false`: ekran elle ekleme tarifini gösterir.
      */
     @ReactMethod
-    fun gununAyetiWidgetiniSabitle(promise: Promise) =
-        widgetiSabitle(com.furkanisikay.namazakisi.widget.GununAyetiWidget::class.java, promise)
-
-    /** Seri widget'ı için aynı pencere. */
-    @ReactMethod
-    fun seriWidgetiniSabitle(promise: Promise) =
-        widgetiSabitle(
-            com.furkanisikay.namazakisi.widget.SeriWidget::class.java, promise,
-            android.os.Bundle().apply {
-                putParcelable(AppWidgetManager.EXTRA_APPWIDGET_PREVIEW, SeriGuncelleyici.onizleme(reactApplicationContext))
-            },
-        )
-
-    private fun widgetiSabitle(widget: Class<*>, promise: Promise, ekler: android.os.Bundle? = null) {
+    fun gununAyetiWidgetiniSabitle(promise: Promise) {
         try {
             if (android.os.Build.VERSION.SDK_INT < android.os.Build.VERSION_CODES.O) {
                 promise.resolve(false)
@@ -139,10 +115,10 @@ class WidgetVeriModulu(reactContext: ReactApplicationContext) :
                 promise.resolve(false)
                 return
             }
-            val saglayici = ComponentName(reactApplicationContext, widget)
-            promise.resolve(yonetici.requestPinAppWidget(saglayici, ekler, null))
+            val saglayici = ComponentName(reactApplicationContext, com.furkanisikay.namazakisi.widget.GununAyetiWidget::class.java)
+            promise.resolve(yonetici.requestPinAppWidget(saglayici, null, null))
         } catch (e: Throwable) {
-            Log.w(TAG, "Widget sabitlenemedi: ${widget.simpleName}", e)
+            Log.w(TAG, "Ayet widget'i sabitlenemedi", e)
             promise.resolve(false)
         }
     }

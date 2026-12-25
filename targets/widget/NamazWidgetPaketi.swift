@@ -13,8 +13,6 @@ struct NamazWidgetPaketi: WidgetBundle {
         NamazVakitWidget()
         // Gunun ayeti (#380 iOS ikizi): kucuk / orta / buyuk + kilit ekrani dikdortgen.
         GununAyetiWidget()
-        // Yasayan seri: kucuk / orta + kilit ekrani dairesel / dikdortgen.
-        SeriWidget()
         NamazCanliEtkinlikWidget()
         // Kontrol Merkezi "Kildim" kontrolu (iOS 18 ControlWidget; Android hizli ayar kutusu ikizi).
         if #available(iOS 18.0, *) {

@@ -65,7 +65,7 @@ export const anaEkran: Sozluk['anaEkran'] = {
     muhafizBaslik: 'Prayer time is ending',
     muhafizSertBaslik: 'Resist the delay',
     kurulumOzet: 'permission off',
-    toparlanmaOzet: 'frozen streak',
+    toparlanmaOzet: 'recovery',
     toparlanmaBaslik: cogul({ one: 'Recovery · {tamamlanan}/{n} day', other: 'Recovery · {tamamlanan}/{n} days' }),
     toparlanmaErisim: cogul({
       one: 'Recovery, {tamamlanan} of {n} day completed. Tap for details',

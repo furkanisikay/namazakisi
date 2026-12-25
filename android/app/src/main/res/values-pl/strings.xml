@@ -12,8 +12,6 @@
   <string name="widget_klasik_genis_aciklama">Klasyczny zielony wygląd: odliczanie i dzisiejsze czasy modlitw</string>
   <string name="widget_ayet_adi">Werset dnia</string>
   <string name="widget_ayet_aciklama">Werset po arabsku, odnawiany codziennie o Fadżr</string>
-  <!-- Seri widget'ının seçicideki adı (sözlük: seri.sekme.gunlukSeri) -->
-  <string name="widget_seri_adi">Dni serii</string>
   <string name="widget_ayar_zemin_palet">Kolor aplikacji (jasny odcień)</string>
   <string name="widget_ayar_ayet_icerik">W rozmiarze kwadratowym pokazuj</string>
   <string name="widget_ayar_ayet_icerik_meal">Przekład</string>

@@ -12,8 +12,6 @@
   <string name="widget_klasik_genis_aciklama">Klassyky ýaşyl görnüş: yza sanaw we şu günki namaz wagtlary</string>
   <string name="widget_ayet_adi">Günüň aýaty</string>
   <string name="widget_ayet_aciklama">Her gün ertir wagtynda täzelenýän aýat</string>
-  <!-- Seri widget'ının seçicideki adı (sözlük: seri.sekme.gunlukSeri) -->
-  <string name="widget_seri_adi">Günlük yzygiderlik</string>
   <string name="widget_ayar_zemin_palet">Programmanyň reňki (açyk öwüşgin)</string>
   <string name="widget_ayar_ayet_icerik">Inedördül ölçegde görkez</string>
   <string name="widget_ayar_ayet_icerik_meal">Terjime</string>

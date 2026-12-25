@@ -13,8 +13,6 @@
   <!-- Günün ayeti widget'ı (#380); ayet metinleri yükle gelir (JS), burada yalnız seçici ve ayar -->
   <string name="widget_ayet_adi">Günün ayeti</string>
   <string name="widget_ayet_aciklama">Her gün imsakta yenilenen bir ayet ve meali</string>
-  <!-- Seri widget'ının seçicideki adı (sözlük: seri.sekme.gunlukSeri) -->
-  <string name="widget_seri_adi">Günlük seri</string>
   <string name="widget_ayar_zemin_palet">Uygulama rengi (açık ton)</string>
   <string name="widget_ayar_ayet_icerik">Kare boyutta gösterilsin</string>
   <string name="widget_ayar_ayet_icerik_meal">Meal</string>

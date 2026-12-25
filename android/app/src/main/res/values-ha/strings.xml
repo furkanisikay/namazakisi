@@ -12,8 +12,6 @@
   <string name="widget_klasik_genis_aciklama">Kallon kore na gargajiya: ƙidaya da lokutan sallar yau</string>
   <string name="widget_ayet_adi">Ayar yau</string>
   <string name="widget_ayet_aciklama">Aya da fassararta, ana sabunta su kowace rana a Asuba</string>
-  <!-- Seri widget'ının seçicideki adı (sözlük: seri.sekme.gunlukSeri) -->
-  <string name="widget_seri_adi">Kwanakin jeri</string>
   <string name="widget_ayar_zemin_palet">Launin manhaja (haske)</string>
   <string name="widget_ayar_ayet_icerik">A girman murabbaʼi, nuna</string>
   <string name="widget_ayar_ayet_icerik_meal">Fassara</string>

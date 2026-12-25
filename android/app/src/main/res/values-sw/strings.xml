@@ -12,8 +12,6 @@
   <string name="widget_klasik_genis_aciklama">Mwonekano wa kijani wa kawaida: muda uliobaki na nyakati za Swala za leo</string>
   <string name="widget_ayet_adi">Aya ya siku</string>
   <string name="widget_ayet_aciklama">Aya na tafsiri yake, inayobadilika kila siku wakati wa Alfajiri</string>
-  <!-- Seri widget'ının seçicideki adı (sözlük: seri.sekme.gunlukSeri) -->
-  <string name="widget_seri_adi">Siku za mfululizo</string>
   <string name="widget_ayar_zemin_palet">Rangi ya programu (toni nyepesi)</string>
   <string name="widget_ayar_ayet_icerik">Kwa ukubwa wa mraba, onyesha</string>
   <string name="widget_ayar_ayet_icerik_meal">Tafsiri</string>

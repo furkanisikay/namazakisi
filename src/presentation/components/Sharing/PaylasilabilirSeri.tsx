@@ -23,8 +23,8 @@ export const PaylasilabilirSeri: React.FC<PaylasilabilirSeriProps> = ({ mevcutSe
             colors={['#ea580c', '#c2410c']} // Turuncu tonları (Ateş teması)
             start={{ x: 0, y: 0 }}
             end={{ x: 1, y: 1 }}
-            // expo-linear-gradient className almaz (NativeWind sarmaz): kutu biçimi style'dan gelir.
-            style={{ width: CARD_WIDTH, height: CARD_WIDTH * 1.5, borderRadius: 24, padding: 32, overflow: 'hidden', alignItems: 'center', justifyContent: 'center' }}
+            className="items-center justify-center p-8 rounded-3xl relative overflow-hidden"
+            style={{ width: CARD_WIDTH, height: CARD_WIDTH * 1.5 }}
         >
             {/* Arka plan dekorları */}
             <View className="absolute -top-20 -right-20 w-64 h-64 rounded-full bg-white/10 blur-3xl" />
@@ -60,7 +60,7 @@ export const PaylasilabilirSeri: React.FC<PaylasilabilirSeriProps> = ({ mevcutSe
                     {mevcutSeri}
                 </Text>
 
-                <Text className="text-white/90 text-xl font-bold tracking-widest mb-8">
+                <Text className="text-white/90 text-xl font-bold uppercase tracking-widest mb-8">
                     {sayili(m.seriZincir, mevcutSeri)}
                 </Text>
 

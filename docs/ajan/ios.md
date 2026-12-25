@@ -121,7 +121,6 @@ App Intents: "Sıradaki namaz", "Şu anki vakti kıldım" (uygulama açılmadan)
 - **Cihazda DOĞRULANMADI:** Türkçe Siri'nin ifadeleri eşleştirmesi; Odak kapanışında parametrenin sıfırlanması; arka plan başlatmasında açılış zincirinin yeniden planlamayı bitirmesi.
 
 ## Widget uzantısı + canlı etkinlik (#295, #282 iOS ikizi)
-- **Seri widget'ı (`targets/widget/SeriWidget.swift`) ana ekranda ve kilit ekranındadır;** zaman çizelgesi JS'in yazdığı hâllerdir (`WidgetKarari.swift`). **Uygulama simgesi `setAlternateIconName` ile yalnız uygulama ÖNDEYKEN değişir (`SeriSimgesi.swift`);** iOS her değişimde kendi uyarısını gösterir, arka planda çağrı reddedilir. Simge dosyaları `plugins/withSeriSimgeleri.js` ile prebuild'de eklenir.
 
 TEK WidgetKit uzantısı `NamazWidget` (`<ana>.widget`): kilit ekranı aksesuarları (dairesel/dikdörtgen/satır içi), StandBy + ana ekran (küçük/orta), canlı etkinlik (Dinamik Ada + kilit ekranı), günün ayeti widget'ı (ayrıntı [gunun-ayeti.md](gunun-ayeti.md); uzantı paket kaynağı taşır: `targets/widget/fontlar/` → Resources + `UIAppFonts`). Katmanlar: `targets/widget/` (yalnız uzantı) + `targets/widget/ortak/` (uzantı VE ana hedef) + pod'dan kopya saf dosyalar (`VakitKarari`, `SiriDeposu`, `WidgetKarari`, `CanliEtkinlikNitelikleri`) → `plugins/withNamazWidget.js` → köprü `CanliEtkinlikKoprusu` / `canliEtkinlik*` → JS `core/widget/iosWidgetKarari.ts`, `core/sayac/iosCanliEtkinlik.ts`, `CanliSayacPlanlayici` iOS dalı. Bayrak/sahip adımları yukarıdaki ortak kalıpta.
 

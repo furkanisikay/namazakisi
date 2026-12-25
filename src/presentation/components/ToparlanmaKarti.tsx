@@ -1,4 +1,7 @@
-/** Buz tutan seri: kaldığı sayıda durur, art arda tam günlerle çözülür. */
+/**
+ * Toparlanma Modu Karti
+ * Seri bozuldugunda gosterilen kurtarma modu UI'i
+ */
 
 import React, { useRef } from 'react';
 import {
@@ -8,7 +11,6 @@ import {
   Animated,
   Easing,
 } from 'react-native';
-import FontAwesome5 from '@expo/vector-icons/FontAwesome5';
 import { useRenkler } from '../../core/theme';
 import { BOYUTLAR, SERI_RENKLERI } from '../../core/constants/UygulamaSabitleri';
 import { ToparlanmaDurumu } from '../../core/types/SeriTipleri';
@@ -21,14 +23,16 @@ interface ToparlanmaKartiProps {
   oncekiSeri: number;
 }
 
+/**
+ * Toparlanma Modu Karti Komponenti
+ * Kullanicinin bozulan seriyi kurtarmasi icin motivasyon saglar
+ */
 export const ToparlanmaKarti: React.FC<ToparlanmaKartiProps> = ({
   toparlanmaDurumu,
   oncekiSeri,
 }) => {
   const renkler = useRenkler();
-  const metinler = useMetin();
-  const m = metinler.seri.toparlanma;
-  const buz = metinler.yasayanSeri;
+  const m = useMetin().seri.toparlanma;
 
   // Sadece ikon için hafif pulse — tek kapı `hareket/dongu` (D-16): odak/ön plan/azaltılmış
   // hareket kapısı + temizlik; dinlenme pozu ölçek 1.
@@ -51,7 +55,7 @@ export const ToparlanmaKarti: React.FC<ToparlanmaKartiProps> = ({
         key={i}
         style={[
           styles.progressDaire,
-          tamamlandi ? { backgroundColor: renkler.durum.bilgi, borderColor: renkler.durum.bilgi } : styles.progressDaireBos,
+          tamamlandi ? styles.progressDaireTamamlandi : styles.progressDaireBos,
         ]}
       >
         {tamamlandi && <Text style={styles.checkIcon}>✓</Text>}
@@ -69,18 +73,16 @@ export const ToparlanmaKarti: React.FC<ToparlanmaKartiProps> = ({
         styles.container,
         {
           backgroundColor: renkler.kartArkaplan,
-          borderColor: renkler.durum.bilgi,
+          borderColor: SERI_RENKLERI.TOPARLANMA,
         },
       ]}
     >
       {/* Baslik */}
       <View style={styles.baslikContainer}>
-        <Animated.View style={[styles.ikon, { transform: [{ scale: ikonPulseAnim }] }]}>
-          <FontAwesome5 name="snowflake" size={30} color={renkler.durum.bilgi} />
-        </Animated.View>
+        <Animated.Text style={[styles.uyariIkon, { transform: [{ scale: ikonPulseAnim }] }]}>⚠️</Animated.Text>
         <View style={styles.baslikMetinler}>
-          <Text style={[styles.baslik, { color: renkler.metin }]}>
-            {toparlanmaDurumu.tamamlananGun > 0 ? buz.cozuluyor : buz.buzlu}
+          <Text style={[styles.baslik, { color: SERI_RENKLERI.TOPARLANMA }]}>
+            {m.kartBaslik}
           </Text>
           <Text style={[styles.altBaslik, { color: renkler.metinIkincil }]}>
             {m.kartAltBaslik}
@@ -110,7 +112,7 @@ export const ToparlanmaKarti: React.FC<ToparlanmaKartiProps> = ({
       {/* Alt mesaj */}
       <View style={styles.altMesajContainer}>
         {kalanGun > 0 ? (
-          <Text style={[styles.altMesaj, { color: renkler.metin }]}>
+          <Text style={[styles.altMesaj, { color: SERI_RENKLERI.TOPARLANMA }]}>
             {sayili(m.kalan, kalanGun)}
           </Text>
         ) : (
@@ -118,6 +120,14 @@ export const ToparlanmaKarti: React.FC<ToparlanmaKartiProps> = ({
             {m.bugun}
           </Text>
         )}
+      </View>
+
+      {/* Uyari notu */}
+      <View style={[styles.uyariContainer, { backgroundColor: 'rgba(255,193,7,0.2)' }]}>
+        <Text style={styles.uyariIkonKucuk}>⚡</Text>
+        <Text style={[styles.uyariMetin, { color: renkler.metinIkincil }]}>
+          {m.uyari}
+        </Text>
       </View>
     </View>
   );
@@ -141,7 +151,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     marginBottom: BOYUTLAR.MARGIN_ORTA,
   },
-  ikon: {
+  uyariIkon: {
+    fontSize: 32,
     marginRight: BOYUTLAR.MARGIN_ORTA,
   },
   baslikMetinler: {
@@ -150,6 +161,7 @@ const styles = StyleSheet.create({
   baslik: {
     fontSize: BOYUTLAR.FONT_ORTA,
     fontWeight: 'bold',
+    letterSpacing: 1,
   },
   altBaslik: {
     fontSize: BOYUTLAR.FONT_KUCUK,
@@ -185,6 +197,10 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     borderWidth: 3,
   },
+  progressDaireTamamlandi: {
+    backgroundColor: SERI_RENKLERI.TOPARLANMA,
+    borderColor: SERI_RENKLERI.TOPARLANMA,
+  },
   progressDaireBos: {
     backgroundColor: 'transparent',
     borderColor: '#E0E0E0',
@@ -200,10 +216,26 @@ const styles = StyleSheet.create({
   },
   altMesajContainer: {
     alignItems: 'center',
+    marginBottom: BOYUTLAR.MARGIN_ORTA,
   },
   altMesaj: {
     fontSize: BOYUTLAR.FONT_NORMAL,
     fontWeight: '600',
     textAlign: 'center',
+  },
+  uyariContainer: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    padding: BOYUTLAR.PADDING_ORTA,
+    borderRadius: BOYUTLAR.YUVARLATMA_ORTA,
+  },
+  uyariIkonKucuk: {
+    fontSize: 16,
+    marginRight: 8,
+  },
+  uyariMetin: {
+    flex: 1,
+    fontSize: BOYUTLAR.FONT_KUCUK,
+    lineHeight: 18,
   },
 });

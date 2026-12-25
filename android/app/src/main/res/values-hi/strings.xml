@@ -13,8 +13,6 @@
   <string name="widget_klasik_genis_aciklama">क्लासिक हरा रूप: उल्टी गिनती और आज के नमाज़ के वक़्त</string>
   <string name="widget_ayet_adi">आज की आयत</string>
   <string name="widget_ayet_aciklama">एक आयत और उसका तर्जुमा, हर दिन फ़ज्र के वक़्त नया</string>
-  <!-- Seri widget'ının seçicideki adı (sözlük: seri.sekme.gunlukSeri) -->
-  <string name="widget_seri_adi">दिन का सिलसिला</string>
   <string name="widget_ayar_zemin_palet">ऐप का रंग (हल्का शेड)</string>
   <string name="widget_ayar_ayet_icerik">चौकोर साइज़ में दिखाएं</string>
   <string name="widget_ayar_ayet_icerik_meal">तर्जुमा</string>
