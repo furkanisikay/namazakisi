@@ -1,5 +1,5 @@
 /** Rehber hangi namazla açılır: süren vaktin namazı; o kılındıysa ya da vakti yoksa sıradaki. */
-import { ozelGunBul } from '../samimiyet/ozelGunler';
+import { ozelGunBul, ramazanGunuMu } from '../samimiyet/ozelGunler';
 import { gunEkle, ISOTarihiDateNesnesiNeCevir } from '../utils/TarihYardimcisi';
 import type { NamazId } from './namazlar';
 
@@ -20,6 +20,8 @@ export function siradakiNamaz(g: {
   const sabahBitti = g.vakit === 'gunes' || (g.vakit === 'imsak' && g.kilinan.includes('imsak'));
   let sira = g.vakit === 'gunes' ? 1 : SIRA.indexOf(g.vakit);
   if (g.vakit !== 'gunes' && g.kilinan.includes(g.vakit)) sira++;
+  // Ramazan akşamla başlar: ertesi günü oruçlu olan her gece teravih vardır
+  if (sira === SIRA.length && ramazanGunuMu(gunEkle(g.gun, 1))) return { id: 'teravih', vakit: 'yatsi', ertesiGun: false };
   const vakit = SIRA[sira % SIRA.length];
   if (sabahBitti && bayramSabahiMi(g.gun)) return { id: 'bayram', vakit, ertesiGun: false };
   const cuma = vakit === 'ogle' && !g.kadin && ISOTarihiDateNesnesiNeCevir(g.gun).getDay() === 5;

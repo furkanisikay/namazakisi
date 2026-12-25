@@ -106,6 +106,7 @@ interface CountdownNativeModule {
     /** Namaz rehberi anlatımı — eski native'de yoktur, opsiyonel tiplenir. */
     rehberAnlat?(metin: string, yavas: boolean): Promise<string>;
     rehberSus?(): Promise<void>;
+    kulaklikVarMi?(): Promise<boolean>;
     sesSecAsync(
         mevcutUri: string | null,
         baslik: string
@@ -591,7 +592,7 @@ export async function trDestekleniyorMu(): Promise<boolean | null> {
 }
 
 /** Rehber anlatımının sonucu. `sustu`: yarıda kesildi (yeni söz ya da susturma). */
-export type AnlatimSonucu = 'bitti' | 'sustu' | 'ses-yok' | 'hata';
+export type AnlatimSonucu = 'bitti' | 'sustu' | 'durdu' | 'ses-yok' | 'hata';
 
 /** Namaz rehberi (Android): metni medya sesinden Türkçe okur, söz BİTİNCE çözülür. Asla fırlatmaz. */
 export async function rehberAnlat(metin: string, yavas: boolean): Promise<AnlatimSonucu> {
@@ -607,6 +608,12 @@ export async function rehberAnlat(metin: string, yavas: boolean): Promise<Anlati
 export async function rehberSus(): Promise<void> {
     if (Platform.OS !== 'android') return;
     await ExpoCountdownNotification?.rehberSus?.().catch(() => undefined);
+}
+
+/** Ses şu an kulaklığa mı gider? Bilinemiyorsa `false` (yalnız kulaklık isteyen kişide hoparlör açılmasın). */
+export async function kulaklikVarMi(): Promise<boolean> {
+    if (Platform.OS !== 'android') return false;
+    return (await ExpoCountdownNotification?.kulaklikVarMi?.().catch(() => false)) ?? false;
 }
 
 // ============================================================

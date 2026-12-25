@@ -1,4 +1,5 @@
-import { OZEL_GUNLER } from '../../samimiyet/ozelGunler';
+import { OZEL_GUNLER, RAMAZAN_ARALIKLARI } from '../../samimiyet/ozelGunler';
+import { gunEkle } from '../../utils/TarihYardimcisi';
 import { siradakiNamaz } from '../siradakiNamaz';
 
 // 2026-12-24 perşembe, 25 cuma
@@ -15,6 +16,12 @@ describe('rehberin açıldığı namaz', () => {
   it('yatsı kılındıysa ertesi günün sabahıdır', () => {
     expect(sor('yatsi')).toEqual({ id: 'yatsi', vakit: 'yatsi', ertesiGun: false });
     expect(sor('yatsi', ['yatsi'])).toEqual({ id: 'sabah', vakit: 'imsak', ertesiGun: true });
+  });
+  it('Ramazan gecelerinde yatsıdan sonra teravihtir: ilk oruçtan önceki akşam başlar, son oruç akşamı yoktur', () => {
+    const { baslangic, bitis } = RAMAZAN_ARALIKLARI[RAMAZAN_ARALIKLARI.length - 1];
+    const gece = (gun: string) => sor('yatsi', ['yatsi'], gun).id;
+    expect([gunEkle(baslangic, -2), gunEkle(baslangic, -1), gunEkle(bitis, -1), bitis].map(gece)).toEqual(['sabah', 'teravih', 'teravih', 'sabah']);
+    expect(sor('yatsi', [], baslangic).id).toBe('yatsi');
   });
   it('cuma günü öğlenin yerini cuma alır, kadın figürde öğle kalır', () => {
     expect(sor('gunes', [], '2026-12-25').id).toBe('cuma');

@@ -12,8 +12,10 @@ import { DUA_SESLERI } from '../../data/local/rehberDuaSesleri';
 const BASLAMA_SINIRI_MS = 6000;
 
 let calar: AudioPlayer | null = null;
-let bitir: ((sonuc: 'bitti' | 'sustu' | 'hata') => void) | null = null;
+let bitir: ((sonuc: KayitSonucu) => void) | null = null;
 let sira = 0;
+/** `durdu`: kişi değil sistem durdurdu (kulaklık çıktı, telefon çaldı); rehber de durur, hoparlörden sürdürmez. */
+export type KayitSonucu = 'bitti' | 'sustu' | 'durdu' | 'hata';
 const inenler = new Map<number, Promise<string>>();
 
 /** Kaydın telefondaki adresi; yoksa indirir. Aynı kayıt için tek indirme sürer. */
@@ -50,7 +52,7 @@ export function rehberKaydiSus(): void {
 }
 
 /** Âyeti ("112:1") ya da duayı ("ruku-1") çalar; bitince, susturulunca ya da çalınamayınca çözülür. */
-export async function rehberKaydiCal(ses: string): Promise<'bitti' | 'sustu' | 'hata'> {
+export async function rehberKaydiCal(ses: string): Promise<KayitSonucu> {
   rehberKaydiSus();
   const no = sira;
   try {
@@ -58,7 +60,9 @@ export async function rehberKaydiCal(ses: string): Promise<'bitti' | 'sustu' | '
     if (no !== sira) return 'sustu';
     await setAudioModeAsync({ playsInSilentMode: true, shouldPlayInBackground: false }).catch(() => undefined);
     if (no !== sira) return 'sustu';
-    let bas = ayetKaydi(ses)?.bas;
+    const kesit = ayetKaydi(ses);
+    let bas = kesit?.bas;
+    let basladi = false;
     const c = (calar = createAudioPlayer(kaynak));
     return await new Promise((coz) => {
       let sure = setTimeout(() => bitir?.('hata'), BASLAMA_SINIRI_MS);
@@ -79,10 +83,12 @@ export async function rehberKaydiCal(ses: string): Promise<'bitti' | 'sustu' | '
         }
         if (d.didJustFinish) return bitir?.('bitti');
         if (d.playing) {
-          // başladı: artık yalnız kaydın kendi süresi beklenir
+          // başladı: artık yalnız kaydın kendi süresi (ya da kesitin sonu) beklenir
+          basladi = true;
           clearTimeout(sure);
-          sure = setTimeout(() => bitir?.('bitti'), (Math.max(d.duration - d.currentTime, 0) + 3) * 1000);
-        }
+          const kalan = kesit?.son ? kesit.son - d.currentTime : Math.max(d.duration - d.currentTime, 0) + 3;
+          sure = setTimeout(() => bitir?.('bitti'), Math.max(kalan, 0) * 1000);
+        } else if (basladi && !d.isBuffering && d.currentTime < d.duration - 0.3) bitir?.('durdu');
       });
       if (!bas) c.play();
     });

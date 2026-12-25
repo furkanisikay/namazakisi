@@ -19,6 +19,30 @@ Ne zaman okunur: `NamazRehberiSayfasi`, `assets/rehber/`, `scripts/rehber/` ya d
 - Duaların anlamı sözlüktedir (`sayfa.anlam`), Arapça sözlüğe girmez. Dua erkek, kadın ve çocuk için değişiyorsa anlam ortak parçalardan kurulur (`ANLAM_PARCALARI`).
 - Süre: kayıt ya da anlatım varsa sıradaki satıra o bitince geçilir, yoksa satırın harf sayısı kadar beklenir (`akis.js > zamanla`).
 
+## Kılınış: tek başına, imama uyarak, sonradan katılarak
+- Seçim `Secenek`'tedir (`imam`, `yetisme`); niyet adımında ve rekât satırına dokununca açılan pencerede yapılır. Adımları sayfa değil `adimlariKur` kurar.
+- **İmama uyma seçimi SAKLANMAZ:** dün camide seçen, bugün evde tek başına Fâtiha'yı atlardı. Sayfa tek başına açılır, Camideyken imamla (`ayar.camide`). Konu olarak açılan pencere de seçim yapmaz, yalnız sorar. İmama uyarken rekât düğmesi "İmamla 1. rekât" yazar. Nöbetçi: `namazRehberi.test.ts`.
+- **Ses göstergesi** (`Adim.ses`) üç durumdur: kendi duyacağı kadar (`gizli`), sesli de okunur (`serbest`), imam sesli okur siz dinlersiniz (`dinle`). Sabah, akşam ve yatsının ilk iki rekâtı, cuma ve bayramda imam açıktan okur; imama uyan kıyamda Fâtiha ve sûre okumaz, Sübhâneke, tesbihler ve son oturuşu kendi duyacağı kadar okur.
+- **Sonradan katılan (mesbûk):** imamla oturuşta yalnız Tahiyyat okunur, imam iki yana selam verince selam vermeden kalkılır; rükûsuna yetişilen rekât kılınmış sayılır. Kaçan rekâtlar okuma bakımından baştan, oturuş bakımından sondan sayılır (akşamın son rekâtına yetişen iki rekâtın arasında da oturur). Kaynak: Diyanet İlmihali, "Mesbûk".
+- Oturuşta beden kameraya sığmazsa `uygulama.js > beden()` eşiği (+32) kamerayı kaydırır; eşiği küçültme, baş kesilir.
+
+## Sehiv ve tilavet secdesi
+- İkisi `NAMAZLAR`'da kendi kaydıdır. "Yanıldınız mı?" penceresi (`konu: 'yanilma'`) hangi yanılmada ne yapılacağını söyler; imama uyan kendi yanılması için sehiv secdesi yapmaz.
+- İkisinin ilk adımı önce nedenini söyler (`sehivNeden`, `tilavetNeden`), sonra ne yapılacağını. Kaynak: Diyanet İlmihali, "Sehiv Secdesi" ve "Tilâvet Secdesi".
+- Tilavet secdesinin kalkışında eller bağlanmaz: `dogrul` ve `sal` parçalarını `klip.js` kalkış ve selamdan keser, figür dosyasında adları yoktur.
+- `SECDE_AYETLERI` on dört ayettir. Günün ayeti bunlardan biriyse sayfasında tilavet secdesi satırı çıkar.
+
+## Tesbihat
+- Üç tür vardır (`Secenek.tesbihat`). **Normal:** ilmihaldeki tesbihat, varsayılan budur. **Küçük:** istiğfar ve Salât-ı Münciye ile başlar, 33 kelime-i tevhidle biter, her vakit aynıdır. **Büyük:** ayrıca vakte göre değişir (sabah ve ikindide Tercümân-ı İsm-i A‘zam, öğle, akşam ve yatsıda İsm-i A‘zam; sabah ve akşamda "ecirnâ" ve on tevhid; sonda vaktin aşrı).
+- Küçük ve büyük tesbihatın sırası ilmihalde yoktur, yaygın tesbihat metinlerinden alındı; sayfadaki notlar sıranın bölgeye göre değişebileceğini söyler (`bilgi.tesbihat`). Yalnız bir topluluğa özgü ifade alınmaz.
+- Son sünneti olan vakitte (öğle, akşam, yatsı) selamdan hemen sonra okunanlar farzın sonundadır, kalanı son sünnetten sonra gelir (`selamdanSonra`).
+- Seçim saklanır. Süren vakit "Kıldım" olunca ana ekrandaki "Namaz rehberi" bağlantısı "Tesbihat" olur.
+- Teşrik günlerinde farzın selamından hemen sonra teşrik tekbiri gelir (sonradan katılan imamla değil, kendi rekâtlarını bitirip selam verince söyler; kaynak: Dürrü'l-muhtâr, teşrik bahsi): `SiradakiNamazServisi` günün teşrik vakitlerini (`core/ozelGun/tesrik.ts`) `ayar.tesrik` ile sayfaya yollar. Yalnız Diyanet takvimi seçiliyken; başka takvimde bayram bir gün oynayabilir. Nöbetçi: `SiradakiNamazServisi.test.ts`.
+
+## Doğrudan açılma ve arama
+- `NamazRehberi` ekranı `{ namaz?, konu?: 'kilinis' | 'yanilma', anaEkrandan? }` alır (`RehberHedefi`). Hatırlatan her yüzey rehberi bu parametreyle, kişinin o an ihtiyacı olan yerde açar.
+- Ayarlar araması rehberin konularını da bulur (`aramaIndeksi.ts > REHBER_NAMAZLARI, REHBER_KONULARI`); metin rehberin kendi sözlüğündendir, ayrı arama metni yazma. Listenin içindeki arama ("Namaz ya da konu arayın") Türkçe harf farkını yok sayar.
+
 ## Yapı
 - Görünen her şey tek sayfadır: kaynak `scripts/rehber/kaynak/` → `npm ci --prefix scripts/rehber && npm run paketle --prefix scripts/rehber` → `assets/rehber/sayfa.html`. **`sayfa.html`'i elle düzenleme; kaynağı değiştirince yeniden paketle.** Nöbetçi: `namazRehberi.test.ts` (kaynağın özeti sayfada yazar).
 - Figür ve oda verisi `assets/rehber/*.bin`: kendini `window.V3B[ad]`'a yazan klasik betik. Neden: `file://` sayfasında `fetch` ve ES modülü çalışmaz, `<script>` çalışır. Bu dosyaları üreten araçlar depoda değildir.
@@ -37,7 +61,7 @@ Ne zaman okunur: `NamazRehberiSayfasi`, `assets/rehber/`, `scripts/rehber/` ya d
 - **Tuvalin boyutu değişince aynı karede yeniden çizilir** (`uygulama.js > boyut`): boyut atamak tuvali siler, sonraki kareye bırakılırsa sahne bir an kararır (adım metni uzayıp kısaldıkça olur).
 
 ## Metnin sığması
-- Kısa etiket sözlükte kısa tutulur: düğme ve çip tek sözcük, duruş adı en çok iki satır. Sığmayan yazı `kucult` ile 10 px'e kadar iner; o sınıra dayanan metin çeviride kısaltılır.
+- Kısa etiket sözlükte kısa tutulur: düğme ve çip tek sözcük, duruş adı en çok iki satır. Sığmayan yazı `kucult` ile 10 px'e kadar iner; o sınıra dayanan metin çeviride kısaltılır. Adım başlığı ile rekât düğmesi hep tek satır yüksekliğindedir (`baslikSigdir`), çünkü ikinci satır alttaki düğmeleri ekrandan iter. Sayfadaki `*{min-width:0}` yüzünden başlık sessizce daralır ve ölçüm taşmayı görmez; o satırdaki `flex:none` kalkmaz. Şeritteki duruş adı seçilince kalınlaşır; adı değiştiren her yer `durusAdi`'ni çağırır.
 - 340 px altı ve kısa ekranda düğme simgeleri düşer. Urduca (Nestalik) geniş satır aralığı ister. Korece ve Japonca sözcük ortasından bölünür: `keep-all`, Japonca adlarda bölünme yeri görünmez boşlukla (U+200B) verilir.
 - Çeviri ya da yerleşim değişince 320×568, 360×640, 360×740, 740×360, 800×1200 ve 1024×700 boyutlarında taşma ve çakışma ölç; Hint yazıları, Urduca, N'Ko ve Khmer'e ayrıca gözle bak.
 - Telefonda secde görünümünde figür küçülüp aşağı ve sağa kayar (`darSecde`); yoksa baş soldaki düğmelerin altında kalır. Kamera ya da düğme sütunu değişince secdeyi 360 ve 411 genişlikte, Türkçe ve Arapça denetle.
@@ -55,6 +79,7 @@ Kaynak bağlantısının adresi sayfadan alınmaz, ekranda sabittir. Android'de 
 ## Sesli anlatım
 - `RehberAnlatimServisi` → Android `RehberAnlatici.kt` (`rehberAnlat`/`rehberSus`), iOS `ExpoMuhafizAnonsModule` (`anlat`/`anlatimiSustur`). Söz **bitince** çözülür: `bitti | sustu | ses-yok | hata`; baştan sona oynatmada sonraki duruşa o zaman geçilir.
 - **`AnonsKonusucu` burada kullanılmaz:** alarm sesinden konuşur, 14 sn'de kesilir, durdurulamaz. Rehber medya sesinden konuşur, çalan müziği kısar.
+- **Kulaklık:** ses takılı ya da bağlı kulaklığa gider. Dinlerken kulaklık çıkarsa DURUR, hoparlöre düşmez (Android `ACTION_AUDIO_BECOMING_NOISY`, iPhone rota değişimi); `durdu` döner, oynatma duraklar. Görünüm penceresindeki "Sesi yalnız kulaklıktan ver" açıkken kulaklık yoksa ses hiç başlamaz (`kulaklik-yok`) ve sayfa takmanızı söyler. Gerçek kulaklıkla DOĞRULANMADI.
 - Android 11+ paket görünürlüğü için `TTS_SERVICE` `<queries>` beyanı modülün manifestindedir.
 
 ## Deneme

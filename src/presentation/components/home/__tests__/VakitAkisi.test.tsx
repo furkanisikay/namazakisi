@@ -97,6 +97,20 @@ describe('VakitAkisi Bileşeni', () => {
     expect(getByLabelText(`${NamazAdi.Aksam} vakti, 20:10, henüz girmedi`)).toBeTruthy();
   });
 
+  it('süren vakit kılınınca rehber bağlantısı tesbihatı açar, kılınmadan rehberin kendisini', () => {
+    const onRehber = jest.fn();
+    const namazlar = namazUret(bugunuAl(), SAATLER);
+    const ekran = (liste: typeof namazlar) => (
+      <VakitAkisi {...varsayilanProps} namazlar={liste} suankiVakitAdi={NamazAdi.Ogle} gunTarihiIso={bugunuAl()} onRehber={onRehber} />
+    );
+    const e = render(ekran(namazlar));
+    fireEvent.press(e.getByText('Namaz rehberi'));
+    expect(onRehber).toHaveBeenLastCalledWith(undefined);
+    e.rerender(ekran(namazlar.map((n) => (n.namazAdi === NamazAdi.Ogle ? { ...n, tamamlandi: true } : n))));
+    fireEvent.press(e.getByText('Tesbihat'));
+    expect(onRehber).toHaveBeenLastCalledWith('tesbihat');
+  });
+
   it('REGRESYON (gece yarısı): aktif gün DÜN iken dünün tüm vakitleri işaretlenebilir', () => {
     // Yaşanmış bug: gece yarısından sonra yatsı sürerken aktif gün dündür ve ekran
     // dünün saatlerini listeler. "Vakit geçti mi" hesabı saati BUGÜNÜN takvim gününe

@@ -13,4 +13,25 @@ appId: com.furkanisikay.namazakisi
     id: "vakit-karti-kildim"
 - waitForAnimationToEnd:
     timeout: 6000
+# Yatsidan sonra rozet ve kaza onerisi acilabilir; kart ikisinin altinda bekler.
+- repeat:
+    while:
+      visible:
+        id: "kutlama-devam"
+    commands:
+      - tapOn:
+          id: "kutlama-devam"
+- runFlow:
+    when:
+      visible: "(Şimdi değil|Not now)"
+    commands:
+      - tapOn: "(Şimdi değil|Not now)"
+- waitForAnimationToEnd:
+    timeout: 6000
 - takeScreenshot: ozk/99-teravih-sonra
+- tapOn:
+    id: "gunun-karti-teravih-ac"
+- extendedWaitUntil:
+    visible: "(Oynat|Play)"
+    timeout: 180000
+- takeScreenshot: ozk/99-teravih-rehber

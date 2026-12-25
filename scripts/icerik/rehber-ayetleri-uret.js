@@ -18,7 +18,9 @@ const { mealleriIndir, MEALLER } = require('./ayet-mealleri-uret');
 const TANZIL_URL = 'https://tanzil.net/pub/download/index.php?quranType=uthmani&outType=txt-2&agree=true';
 /** `src/core/rehber/okumalar.ts`'teki `ayet` alanları: sûre → ayet sayısı, tek ayetler ayrı. */
 const SURELER = { 1: 7, 103: 3, 105: 5, 106: 4, 107: 7, 108: 3, 109: 6, 110: 3, 111: 5, 112: 4, 113: 5, 114: 6 };
-const AYETLER = [[2, 255], [14, 41], ...Object.entries(SURELER).flatMap(([s, n]) => Array.from({ length: n }, (_, i) => [Number(s), i + 1]))];
+// büyük tesbihatın sonunda okunanlar: [sûre, ilk ayet, son ayet]
+const ASIRLAR = [[2, 285, 286], [33, 56, 56], [48, 27, 29], [59, 20, 24], [78, 31, 40]];
+const AYETLER = [[2, 255], [14, 41], ...ASIRLAR.flatMap(([s, a, b]) => Array.from({ length: b - a + 1 }, (_, i) => [s, a + i])), ...Object.entries(SURELER).flatMap(([s, n]) => Array.from({ length: n }, (_, i) => [Number(s), i + 1]))];
 
 async function main() {
   const tanzil = await (await fetch(TANZIL_URL, { headers: { 'User-Agent': 'Mozilla/5.0 (namazakisi icerik uretici)' } })).text();
