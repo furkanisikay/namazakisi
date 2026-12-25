@@ -204,6 +204,7 @@ export const rehber: Sozluk['rehber'] = {
         unuttum: 'Napesi salam mpe nabosani sujud',
         sunnet: 'Nabosani Subhanaka to tasbih',
         imam: 'Nasali libunga nsima ya imam',
+        sonradan: 'Nasali libunga ntango nazali kosilisa ba rakat oyo elekaki ngai',
         suphe: 'Nazwi ntembe nsima ya losambo',
       },
       cevap: {
@@ -218,6 +219,7 @@ export const rehber: Sozluk['rehber'] = {
         unuttum: 'Soki bolobi te mpe bobimi na mosque te, bosala yango mbala moko.',
         sunnet: 'Oyo ezali sunna, losambo na bino ezali malamu.',
         imam: 'Bosalaka sujud te mpo na libunga na bino moko. Soki imam asali sujud ya bobosani, bosala yango elongo na ye.',
+        sonradan: 'Ba rakat oyo bosalaka yango bino moko. Boluka libunga na bino na liste oyo mpe bosala oyo ekomami. Soki sujud ya bobosani esengeli, bosala yango na nsuka ata soki bosalaki yango na imam.',
         suphe: 'Ntembe nsima ya losambo oyo esili etalelamaka te.',
       },
     },

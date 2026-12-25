@@ -204,6 +204,7 @@ export const rehber: Sozluk['rehber'] = {
         unuttum: 'J’ai salué en oubliant la prosternation de l’oubli',
         sunnet: 'J’ai oublié Soubhanaka ou les tasbihs',
         imam: 'Je me suis trompé derrière l’imam',
+        sonradan: 'Je me suis trompé en complétant les rakats manqués',
         suphe: 'J’ai eu un doute après la prière',
       },
       cevap: {
@@ -218,6 +219,7 @@ export const rehber: Sozluk['rehber'] = {
         unuttum: 'Si vous n’avez ni parlé ni quitté la mosquée, faites-la aussitôt.',
         sunnet: 'Ce sont des sunnas, votre prière est valide.',
         imam: 'Vous ne vous prosternez pas pour votre propre erreur. Si l’imam fait la prosternation de l’oubli, faites-la avec lui.',
+        sonradan: 'Vous priez ces rakats sans l’imam : cherchez votre erreur dans cette liste et suivez la réponse. Si la prosternation de l’oubli est nécessaire, faites-la à la fin, même si vous l’avez déjà faite avec l’imam.',
         suphe: 'Un doute sur une prière terminée ne compte pas.',
       },
     },

@@ -204,6 +204,7 @@ export const rehber: Sozluk['rehber'] = {
         unuttum: 'Ik gaf de salam zonder de neerknieling bij vergissing',
         sunnet: 'Ik ben Subhanaka of de tasbihs vergeten',
         imam: 'Ik vergiste me achter de imam',
+        sonradan: 'Ik vergiste me bij het inhalen van de gemiste rak\'a',
         suphe: 'Ik twijfelde na het gebed',
       },
       cevap: {
@@ -218,6 +219,7 @@ export const rehber: Sozluk['rehber'] = {
         unuttum: 'Hebt u niet gepraat en de moskee niet verlaten, verricht haar dan meteen.',
         sunnet: 'Dit is soenna, uw gebed is geldig.',
         imam: 'Voor uw eigen vergissing knielt u niet extra. Doet de imam de neerknieling bij vergissing, doe dan met hem mee.',
+        sonradan: 'Deze rak\'a bidt u alleen: zoek uw vergissing in deze lijst en volg het antwoord. Is de neerknieling bij vergissing nodig, verricht die dan aan het einde, ook als u die al met de imam hebt verricht.',
         suphe: 'Twijfel over een voltooid gebed telt niet.',
       },
     },

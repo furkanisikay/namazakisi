@@ -27,7 +27,7 @@ Ne zaman okunur: `NamazRehberiSayfasi`, `assets/rehber/`, `scripts/rehber/` ya d
 - Oturuşta beden kameraya sığmazsa `uygulama.js > beden()` eşiği (+32) kamerayı kaydırır; eşiği küçültme, baş kesilir.
 
 ## Sehiv ve tilavet secdesi
-- İkisi `NAMAZLAR`'da kendi kaydıdır. "Yanıldınız mı?" penceresi (`konu: 'yanilma'`) hangi yanılmada ne yapılacağını söyler; imama uyan kendi yanılması için sehiv secdesi yapmaz.
+- İkisi `NAMAZLAR`'da kendi kaydıdır. "Yanıldınız mı?" penceresi (`konu: 'yanilma'`) hangi yanılmada ne yapılacağını söyler; imama uyan kendi yanılması için sehiv secdesi yapmaz. Sonradan katılan, tek başına kıldığı rekâtta yanılırsa yapar; imamla yaptığı secde bunun yerine geçmez. İmama uyma seçiliyken kişinin kendi hâli ("İmama uyarken" ya da tek başına kıldığı rekâttaysa "Yetişemediğim rekâtları") en üstte açık gelir (kaynak: Merâkı'l-felâh, Sehiv Secdesi bölümü, "ولو سها المسبوق فيما يقضيه سجد له أيضا").
 - İkisinin ilk adımı önce nedenini söyler (`sehivNeden`, `tilavetNeden`), sonra ne yapılacağını. Kaynak: Diyanet İlmihali, "Sehiv Secdesi" ve "Tilâvet Secdesi".
 - Tilavet secdesinin kalkışında eller bağlanmaz: `dogrul` ve `sal` parçalarını `klip.js` kalkış ve selamdan keser, figür dosyasında adları yoktur.
 - `SECDE_AYETLERI` on dört ayettir. Günün ayeti bunlardan biriyse sayfasında tilavet secdesi satırı çıkar.

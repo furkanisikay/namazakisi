@@ -204,6 +204,7 @@ export const rehber: Sozluk['rehber'] = {
         unuttum: 'Nag-salam ako at nalimutan ang sujud',
         sunnet: 'Nalimutan ko ang Subhanaka o tasbih',
         imam: 'Nagkamali ako sa likod ng imam',
+        sonradan: 'Nagkamali ako habang kinukumpleto ang mga rak\'ah na hindi ko inabutan',
         suphe: 'Nag-alinlangan ako pagkatapos ng dasal',
       },
       cevap: {
@@ -218,6 +219,7 @@ export const rehber: Sozluk['rehber'] = {
         unuttum: 'Kung hindi pa nagsalita at hindi pa lumabas ng moske, gawin ito agad.',
         sunnet: 'Mga sunnah ang mga ito, tanggap ang dasal ninyo.',
         imam: 'Hindi kayo nagsu-sujud para sa sariling pagkakamali. Kung mag-sujud ng pagkalimot ang imam, sumabay sa kanya.',
+        sonradan: 'Mag-isa ninyong dinarasal ang mga rak\'ah na ito. Hanapin sa listahan ang inyong pagkakamali at sundin ang nakasulat. Kung kailangan ang sujud ng pagkalimot, gawin sa dulo kahit nagawa na ninyo ito kasama ang imam.',
         suphe: 'Hindi binibilang ang alinlangan pagkatapos ng dasal.',
       },
     },

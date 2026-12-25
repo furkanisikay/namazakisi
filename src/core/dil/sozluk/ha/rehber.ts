@@ -204,6 +204,7 @@ export const rehber: Sozluk['rehber'] = {
         unuttum: 'Na yi sallama na manta sujadar rafkanwa',
         sunnet: 'Na manta adduʼar buɗewa ko tasbihi',
         imam: 'Na yi kuskure a bayan liman',
+        sonradan: 'Na yi kuskure yayin da nake cika rakaʼoʼin da suka wuce ni',
         suphe: 'Na yi shakka bayan gama salla',
       },
       cevap: {
@@ -218,6 +219,7 @@ export const rehber: Sozluk['rehber'] = {
         unuttum: 'Idan ba ku yi magana ba kuma ba ku fita daga masallaci ba, ku yi ta nan da nan.',
         sunnet: 'Waɗannan sunnoni ne, sallarku ta inganta.',
         imam: 'Ba kwa yin sujada saboda kuskurenku. Idan liman ya yi sujadar rafkanwa, ku yi tare da shi.',
+        sonradan: 'Ku kaɗai kuke yin waɗannan rakaʼoʼi, ku nemo kuskurenku a wannan jeri ku bi abin da aka ce. Idan ana buƙatar sujadar rafkanwa, ku yi ta a ƙarshe ko da kun yi ta tare da liman.',
         suphe: 'Ba a laʼakari da shakka bayan an gama salla.',
       },
     },

@@ -204,6 +204,7 @@ export const rehber: Sozluk['rehber'] = {
         unuttum: 'Nimetoa salamu nikasahau sijda ya kusahau',
         sunnet: 'Nimesahau dua ya kufungulia au tasbihi',
         imam: 'Nimekosea nyuma ya imamu',
+        sonradan: 'Nimekosea nikikamilisha rakaa zilizonipita',
         suphe: 'Nimepata shaka baada ya Swala',
       },
       cevap: {
@@ -218,6 +219,7 @@ export const rehber: Sozluk['rehber'] = {
         unuttum: 'Kama hujazungumza wala kutoka msikitini, ifanye papo hapo.',
         sunnet: 'Hizi ni sunna, Swala yako ni sahihi.',
         imam: 'Husujudu kwa kosa lako mwenyewe. Imamu akifanya sijda ya kusahau, ifanye pamoja naye.',
+        sonradan: 'Rakaa hizi unaziswali peke yako, kwa hiyo tafuta kosa lako katika orodha hii na ufuate jibu lake. Ikihitajika sijda ya kusahau, ifanye mwishoni hata kama uliifanya pamoja na imamu.',
         suphe: 'Shaka baada ya Swala kumalizika haizingatiwi.',
       },
     },

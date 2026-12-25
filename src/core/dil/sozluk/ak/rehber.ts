@@ -204,6 +204,7 @@ export const rehber: Sozluk['rehber'] = {
         unuttum: 'Memaa salaam na me werɛ fii sujuud',
         sunnet: 'Me werɛ fii Subhanaka anaa tasbih',
         imam: 'Meyɛɛ mfomso imam akyi',
+        sonradan: 'Merewie raka a aka no, meyɛɛ mfomso',
         suphe: 'Mannye anni bere a mawie',
       },
       cevap: {
@@ -218,6 +219,7 @@ export const rehber: Sozluk['rehber'] = {
         unuttum: 'Sɛ moankasa na mumfii mosque no mu a, monyɛ no seesei ara.',
         sunnet: 'Eyinom yɛ sunna, mo Nyamefrɛ no ye.',
         imam: 'Monnyɛ sujuud mma mo ara mo mfomso. Sɛ imam no yɛ werefiri sujuud a, mo ne no nyɛ.',
+        sonradan: 'Mo nko na moreyɛ saa raka yi. Monhwehwɛ mo mfomso wɔ saa din yi mu na monyɛ nea ɛka. Sɛ werefiri sujuud ho hia a, monyɛ no awiei, sɛ mo ne imam ayɛ bi dada mpo a.',
         suphe: 'Wɔmfa adwenem naayɛ a ɛba Nyamefrɛ awiei akyi nyɛ hwee.',
       },
     },

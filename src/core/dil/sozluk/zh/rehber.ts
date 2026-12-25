@@ -204,6 +204,7 @@ export const rehber: Sozluk['rehber'] = {
         unuttum: '没做忘错叩头就说了色兰',
         sunnet: '忘了赞主词或叩头、鞠躬的赞词',
         imam: '跟随伊玛目时出错',
+        sonradan: '补做错过的拜时出错',
         suphe: '礼拜结束后起了疑心',
       },
       cevap: {
@@ -218,6 +219,7 @@ export const rehber: Sozluk['rehber'] = {
         unuttum: '如果还没说话，也没离开清真寺，就马上做。',
         sunnet: '这些是圣行，您的礼拜有效。',
         imam: '您不为自己的错误叩头。如果伊玛目做忘错叩头，请跟他一起做。',
+        sonradan: '这些拜由您独自完成，请在列表中找到自己的错误并照做。如果需要忘错叩头，即使已跟伊玛目做过，也要在最后做。',
         suphe: '礼拜结束后的疑心不予考虑。',
       },
     },

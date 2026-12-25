@@ -204,6 +204,7 @@ export const rehber: Sozluk['rehber'] = {
         unuttum: 'Tariau salam, pamiršau nusilenkimą',
         sunnet: 'Pamiršau Subhanaka ar tasbih',
         imam: 'Suklydau už imamo',
+        sonradan: 'Suklydau atlikdamas praleistus rakatus',
         suphe: 'Suabejojau po maldos',
       },
       cevap: {
@@ -218,6 +219,7 @@ export const rehber: Sozluk['rehber'] = {
         unuttum: 'Jei nekalbėjote ir neišėjote iš mečetės, atlikite jį iškart.',
         sunnet: 'Tai sunos, jūsų malda galioja.',
         imam: 'Už savo klaidą nenusilenkiate. Jei imamas atlieka užsimiršimo nusilenkimą, atlikite jį kartu.',
+        sonradan: 'Šiuos rakatus atliekate be imamo: sąraše raskite savo klaidą ir darykite, kas parašyta. Jei reikia užsimiršimo nusilenkimo, atlikite jį pabaigoje, net jei jau atlikote su imamu.',
         suphe: 'Į abejonę po baigtos maldos neatsižvelgiama.',
       },
     },

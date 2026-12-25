@@ -204,6 +204,7 @@ export const rehber: Sozluk['rehber'] = {
         unuttum: 'Natanze salamu nibagiwe sijida',
         sunnet: 'Nibagiwe Subhanaka cyangwa tasbihi',
         imam: 'Nakosheje inyuma ya imamu',
+        sonradan: 'Nakosheje nuzuza raka zancitse',
         suphe: 'Nashidikanyije nyuma y’iswala',
       },
       cevap: {
@@ -218,6 +219,7 @@ export const rehber: Sozluk['rehber'] = {
         unuttum: 'Niba mutaravuga kandi mutarasohoka mu musigiti, muhite muyikora.',
         sunnet: 'Ibyo ni sunna, iswala yanyu iremewe.',
         imam: 'Ntimukora sijida ku bw’ikosa ryanyu. Imamu nakora sijida yo kwibagirwa, muyikorane na we.',
+        sonradan: 'Izo raka muzikora mwenyine. Mushake ikosa ryanyu kuri uru rutonde mukore ibivugwa. Niba sijida yo kwibagirwa ikenewe, muyikore mu mpera nubwo mwaba mwayikoranye na imamu.',
         suphe: 'Gushidikanya nyuma y’iswala yarangiye ntikwitabwaho.',
       },
     },

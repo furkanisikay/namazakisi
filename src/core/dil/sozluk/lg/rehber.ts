@@ -204,6 +204,7 @@ export const rehber: Sozluk['rehber'] = {
         unuttum: 'Ntodde salaamu ne neerabira sujuda',
         sunnet: 'Neerabidde Subhaanaka oba tasubiihi',
         imam: 'Nkoze ensobi emabega wa imaamu',
+        sonradan: 'Nkoze ensobi nga malayo raaka ezampitako',
         suphe: 'Mbuusizzabuusizza ng’esswala ewedde',
       },
       cevap: {
@@ -218,6 +219,7 @@ export const rehber: Sozluk['rehber'] = {
         unuttum: 'Bw’oba toyogedde era tovudde mu muzikiti, gikole amangwago.',
         sunnet: 'Bino bya sunna, esswala yo ntuufu.',
         imam: 'Tosujuda lwa nsobi yo ggwe. Imaamu bw’akola sujuda ey’okwerabira, gikole naye.',
+        sonradan: 'Raaka zino ozisaala wekka. Noonya ensobi yo mu lukalala luno okole nga bwe lugamba. Sujuda ey’okwerabira bw’eba yeetaagisa, gikole ku nkomerero ne bw’oba wagikoze ne imaamu.',
         suphe: 'Okubuusabuusa oluvannyuma lw’esswala ewedde tekufiibwako.',
       },
     },

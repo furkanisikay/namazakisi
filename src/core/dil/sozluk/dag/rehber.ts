@@ -204,6 +204,7 @@ export const rehber: Sozluk['rehber'] = {
         unuttum: 'N yɛli salaam ka tam sujuud',
         sunnet: 'N tam Subhaanaka bee tasbihi',
         imam: 'N birgi limaam nyaaŋa',
+        sonradan: 'N daa niŋdi rakaanima din garima ka birgi',
         suphe: 'N niŋ zilinsi jiŋli nyaaŋa',
       },
       cevap: {
@@ -218,6 +219,7 @@ export const rehber: Sozluk['rehber'] = {
         unuttum: 'Yi yi bi tɔɣisi, ka bi yi puhiri li ni, niŋmi ya li yomyom.',
         sunnet: 'Dimbɔŋɔ nyɛla sunna, yi jiŋli maa viɛla.',
         imam: 'Yi bi niŋdi sujuud yi maŋmaŋa birginsim zuɣu. Limaam yi niŋ tamibu sujuud, niŋmi ya li ni o.',
+        sonradan: 'Yi ko n-niŋdi rakaanima ŋɔ. Bom ya yi birginsim yuya ŋɔ ni ka niŋ din sabi. Tamibu sujuud yi niŋ talahi, niŋmi ya li bahigu ni, hali yi yi pun niŋ li ni limaam.',
         suphe: 'Zilinsi din kana jiŋli naabu nyaaŋa bi kaliri.',
       },
     },

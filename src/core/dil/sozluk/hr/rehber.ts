@@ -204,6 +204,7 @@ export const rehber: Sozluk['rehber'] = {
         unuttum: 'Predao sam selam bez sehvi-sedžde',
         sunnet: 'Zaboravio sam Subhaneke ili tespihe',
         imam: 'Pogriješio sam iza imama',
+        sonradan: 'Pogriješio sam dok sam naklanjavao propuštene rekate',
         suphe: 'Posumnjao sam nakon namaza',
       },
       cevap: {
@@ -218,6 +219,7 @@ export const rehber: Sozluk['rehber'] = {
         unuttum: 'Ako niste razgovarali ni izašli iz džamije, učinite je odmah.',
         sunnet: 'To su sunneti, namaz vam je ispravan.',
         imam: 'Za svoju pogrešku ne činite sedždu. Ako imam učini sehvi-sedždu, učinite je s njim.',
+        sonradan: 'Ove rekate klanjate sami, zato na popisu pronađite svoju pogrešku i postupite po njoj. Ako je potrebna sehvi-sedžda, učinite je na kraju i ako ste je već učinili s imamom.',
         suphe: 'Na sumnju nakon završenog namaza ne obazire se.',
       },
     },

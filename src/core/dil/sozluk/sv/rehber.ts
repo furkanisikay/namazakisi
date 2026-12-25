@@ -204,6 +204,7 @@ export const rehber: Sozluk['rehber'] = {
         unuttum: 'Jag gav salam och glömde sujud',
         sunnet: 'Jag glömde Subhanaka eller tasbih',
         imam: 'Jag gjorde fel bakom imamen',
+        sonradan: 'Jag gjorde fel när jag tog igen missade rakat',
         suphe: 'Jag blev osäker efter bönen',
       },
       cevap: {
@@ -218,6 +219,7 @@ export const rehber: Sozluk['rehber'] = {
         unuttum: 'Om du inte har talat eller lämnat moskén gör du den direkt.',
         sunnet: 'Det här är sunna, din bön gäller.',
         imam: 'För ditt eget fel gör du ingen sujud. Om imamen gör glömskans sujud gör du den med honom.',
+        sonradan: 'De här rakat ber du på egen hand, så leta upp ditt fel i listan och följ svaret. Behövs glömskans sujud gör du den i slutet, även om du redan har gjort den med imamen.',
         suphe: 'Tvivel efter en avslutad bön räknas inte.',
       },
     },

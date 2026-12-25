@@ -204,6 +204,7 @@ export const rehber: Sozluk['rehber'] = {
         unuttum: 'Min silav da û secdeya sehwê ji bîr kir',
         sunnet: 'Min Subhaneke an tesbîh ji bîr kirin',
         imam: 'Min li pişt îmam şaşî kir',
+        sonradan: 'Dema min rikatên mayî temam dikirin min şaşî kir',
         suphe: 'Piştî ku nimêj qediya ez ketim gumanê',
       },
       cevap: {
@@ -218,6 +219,7 @@ export const rehber: Sozluk['rehber'] = {
         unuttum: 'Heke hûn neaxivîbin û ji mizgeftê derneketibin, yekser bikin.',
         sunnet: 'Ev sunet in, nimêja we rast e.',
         imam: 'Ji bo şaşiya xwe hûn secdeyê nakin. Heke îmam secdeya sehwê bike, bi wî re bikin.',
+        sonradan: 'Hûn van rikatan bi tenê dikin, di lîsteyê de şaşiya xwe bibînin û li gor wê bikin. Heke secdeya sehwê pêwîst be, we bi îmam re kiribe jî, di dawiyê de bikin.',
         suphe: 'Gumana piştî qedandina nimêjê nayê hesabkirin.',
       },
     },

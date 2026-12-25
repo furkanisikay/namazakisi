@@ -204,6 +204,7 @@ export const rehber: Sozluk['rehber'] = {
         unuttum: 'Ich habe die Sahw-Niederwerfung vergessen und den Salam gegeben',
         sunnet: 'Ich habe Subhanaka oder die Tasbihs vergessen',
         imam: 'Mir ist hinter dem Imam ein Fehler passiert',
+        sonradan: 'Mir ist beim Nachholen der verpassten Rakat ein Fehler passiert',
         suphe: 'Nach dem Gebet kamen mir Zweifel',
       },
       cevap: {
@@ -218,6 +219,7 @@ export const rehber: Sozluk['rehber'] = {
         unuttum: 'Haben Sie nicht gesprochen und die Moschee nicht verlassen, holen Sie sie sofort nach.',
         sunnet: 'Das ist Sunna, Ihr Gebet ist gültig.',
         imam: 'Für Ihren eigenen Fehler werfen Sie sich nicht nieder. Verrichtet der Imam die Sahw-Niederwerfung, machen Sie mit.',
+        sonradan: 'Diese Rakat beten Sie allein: Suchen Sie Ihren Fehler in dieser Liste und folgen Sie der Antwort. Ist die Sahw-Niederwerfung nötig, verrichten Sie sie am Ende, auch wenn Sie sie schon mit dem Imam verrichtet haben.',
         suphe: 'Zweifel an einem beendeten Gebet zählen nicht.',
       },
     },

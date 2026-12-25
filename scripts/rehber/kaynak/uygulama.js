@@ -335,7 +335,9 @@ const konular = { kilinis: [M.secim.sonradan, M.secim.rukuNot, 'cemaat'], yanilm
 const konuSatiri = k => { const [ad, n, ik] = konular[k]; return `<button class="nm" data-konu="${k}">${cizgi(NIK[ik])}<span><b>${ad}</b><small>${n}</small></span></button>`; };
 function konu(k) {
   if (k === 'yanilma') {
-    $('yanilmalar').innerHTML = Object.keys(M.yanilma.soru).map(d => { const y = ['sunnet', 'imam', 'suphe'].includes(d); return `<details name="y"><summary>${M.yanilma.soru[d]}</summary><p>${M.yanilma.cevap[d]}</p><p class="cip"><span>${y ? M.yanilma.gerekmez : M.namaz.sehiv}</span></p></details>`; }).join(''); ac('yanilma');
+    // cemaatle kılanın kendi hâli en üstte ve açık gelir
+    const uyma = kilinisi(), once = !uyma ? '' : uyma === 2 && H.a[H.no].etiket?.kim !== 'imam' ? 'sonradan' : 'imam', sorular = Object.keys(M.yanilma.soru);
+    $('yanilmalar').innerHTML = (once ? [once, ...sorular.filter(d => d !== once)] : sorular).map(d => { const y = ['sunnet', 'imam', 'suphe'].includes(d); return `<details name="y"${d === once ? ' open' : ''}><summary>${M.yanilma.soru[d]}</summary><p>${M.yanilma.cevap[d]}</p><p class="cip"><span>${y ? M.yanilma.gerekmez : M.namaz.sehiv}</span></p></details>`; }).join(''); ac('yanilma');
   } else if (k === 'kilinis') {
     if (!yetismeler(H.namaz, H.b).length) { const n = NAMAZLAR[H.namaz].findIndex(b => yetismeler(H.namaz, b).length); n < 0 ? kur('ogle', 1) : kur(H.namaz, n); }
     kilinisYaz(2); ac('kilinis'); // seçim yapmadan sorar: konuyu yalnız okuyanın namazı değişmez

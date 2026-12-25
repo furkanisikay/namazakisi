@@ -204,6 +204,7 @@ export const rehber: Sozluk['rehber'] = {
         unuttum: 'Səhv səcdəsini unudub salam verdim',
         sunnet: 'Sübhanəkəni ya da təsbihləri unutdum',
         imam: 'İmamın arxasında yanıldım',
+        sonradan: 'Çatmadığım rükətləri qılarkən yanıldım',
         suphe: 'Namaz bitəndən sonra şübhələndim',
       },
       cevap: {
@@ -218,6 +219,7 @@ export const rehber: Sozluk['rehber'] = {
         unuttum: 'Danışmamısınızsa və məsciddən çıxmamısınızsa dərhal edin.',
         sunnet: 'Bunlar sünnədir, namazınız keçərlidir.',
         imam: 'Öz səhviniz üçün səcdə etmirsiniz. İmam səhv səcdəsi etsə, siz də onunla edin.',
+        sonradan: 'Bu rükətləri tək başınıza qılırsınız, siyahıda hansı yanılma sizinkidirsə, ona əməl edin. Səhv səcdəsi lazımdırsa, imamla etmiş olsanız da, sonda edin.',
         suphe: 'Bitmiş namazdakı şübhəyə baxılmır.',
       },
     },

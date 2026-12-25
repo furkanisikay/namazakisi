@@ -204,6 +204,7 @@ export const rehber: Sozluk['rehber'] = {
         unuttum: 'Am dat salam uitând prosternarea uitării',
         sunnet: 'Am uitat Subhanaka sau tasbihurile',
         imam: 'Am greșit în spatele imamului',
+        sonradan: 'Am greșit când completam rak’ah-urile pierdute',
         suphe: 'M-am îndoit după rugăciune',
       },
       cevap: {
@@ -218,6 +219,7 @@ export const rehber: Sozluk['rehber'] = {
         unuttum: 'Dacă nu ați vorbit și nu ați ieșit din moschee, faceți-o imediat.',
         sunnet: 'Acestea sunt sunna, rugăciunea este valabilă.',
         imam: 'Pentru propria greșeală nu vă prosternați. Dacă imamul face prosternarea uitării, faceți-o cu el.',
+        sonradan: 'Aceste rak’ah-uri le faceți fără imam: căutați greșeala în această listă și urmați răspunsul. Dacă e nevoie de prosternarea uitării, faceți-o la sfârșit chiar dacă ați făcut-o deja cu imamul.',
         suphe: 'Îndoiala despre o rugăciune încheiată nu contează.',
       },
     },

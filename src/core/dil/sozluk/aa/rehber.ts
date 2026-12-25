@@ -204,6 +204,7 @@ export const rehber: Sozluk['rehber'] = {
         unuttum: 'Sujuud hawweeneh salaam exceh',
         sunnet: 'Subcaanaka hinnay tasbiic hawweeneh',
         imam: 'Imaamak derretik hoxa abeh',
+        sonradan: 'Raqteh rakqat dibuk abak hoxa abeh',
         suphe: 'Salatak lakal wasawasite',
       },
       cevap: {
@@ -218,6 +219,7 @@ export const rehber: Sozluk['rehber'] = {
         unuttum: 'Ma wannisinnitonkeh kee masgidik mawqinnitonkeh, tawak aba.',
         sunnet: 'Tahim sunna kinni, sin salat massakah tan.',
         imam: 'Isi hoxah sujuud maabtan. Imaam hawweenti sujuud abek, kaa luk aba.',
+        sonradan: 'Tama rakqat dibuk abtan. A listal isi hoxa gorrisa, iyyam aba. Hawweenti sujuud faxximtek, imaam luk aben tekkek kaadu, ellecabol aba.',
         suphe: 'Salat gaba kaltek lakal takke wasawas maloowinta.',
       },
     },

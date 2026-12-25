@@ -204,6 +204,7 @@ export const rehber: Sozluk['rehber'] = {
         unuttum: 'Dei o salam e esqueci a prostração do esquecimento',
         sunnet: 'Esqueci Subhanaka ou os tasbihs',
         imam: 'Enganei-me atrás do imã',
+        sonradan: 'Enganei-me ao completar os rakats que perdi',
         suphe: 'Tive dúvidas depois da oração',
       },
       cevap: {
@@ -218,6 +219,7 @@ export const rehber: Sozluk['rehber'] = {
         unuttum: 'Se não falou nem saiu da mesquita, faça-a de imediato.',
         sunnet: 'São sunnah, a sua oração é válida.',
         imam: 'Não se prostra pelo seu próprio engano. Se o imã fizer a prostração do esquecimento, faça-a com ele.',
+        sonradan: 'Estes rakats são rezados sem o imã: procure o seu engano nesta lista e siga a resposta. Se for necessária a prostração do esquecimento, faça-a no fim, mesmo que já a tenha feito com o imã.',
         suphe: 'As dúvidas sobre uma oração terminada não contam.',
       },
     },

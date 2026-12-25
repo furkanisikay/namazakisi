@@ -204,6 +204,7 @@ export const rehber: Sozluk['rehber'] = {
         unuttum: 'Di el salam y olvidé la postración por olvido',
         sunnet: 'Olvidé Subhanaka o los tasbihs',
         imam: 'Me equivoqué detrás del imam',
+        sonradan: 'Me equivoqué al completar los rakats que me faltaban',
         suphe: 'Me entraron dudas después del rezo',
       },
       cevap: {
@@ -218,6 +219,7 @@ export const rehber: Sozluk['rehber'] = {
         unuttum: 'Si no ha hablado ni ha salido de la mezquita, hágala enseguida.',
         sunnet: 'Son sunna, su rezo es válido.',
         imam: 'No se postra por su propio error. Si el imam hace la postración por olvido, hágala con él.',
+        sonradan: 'Estos rakats los reza por su cuenta: busque su error en esta lista y haga lo que indica. Si hace falta la postración por olvido, hágala al final aunque ya la haya hecho con el imam.',
         suphe: 'Las dudas sobre un rezo terminado no cuentan.',
       },
     },

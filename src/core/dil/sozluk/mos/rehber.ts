@@ -204,6 +204,7 @@ export const rehber: Sozluk['rehber'] = {
         unuttum: 'M yeela salaam n yĩm sujuudã',
         sunnet: 'M yĩma Subhaanaka maa tasbiihã',
         imam: 'M tudgame imaamã poore',
+        sonradan: 'M tudgame n pidsd rakaa rãmb sẽn loog-ma',
         suphe: 'M tara tẽeb-yiib pʋʋsgã poore',
       },
       cevap: {
@@ -218,6 +219,7 @@ export const rehber: Sozluk['rehber'] = {
         unuttum: 'Y sã n ka gom la y ka yi misrẽ wã ye, maan-y rẽ tao-tao.',
         sunnet: 'Bãmb yaa sunna, y pʋʋsgã yaa sõma.',
         imam: 'Yãmb ka maand sujuud y meng tudgr yĩng ye. Imaamã sã n maan yĩmb sujuud, maan-y ne-a.',
+        sonradan: 'Yãmb toor n maand rakaa kãensã. Bao-y y tudgrã sõdgã pʋgẽ n maan bũmb ning b sẽn gʋlsã. Yĩmb sujuud sã n yaa tɩlae, maan-y-a saabẽ wã, baa y sã n da maan-a ne imaamã.',
         suphe: 'Tẽeb-yiib sẽn wat pʋʋsg sẽn sa poore, b ka gesd rẽ ye.',
       },
     },

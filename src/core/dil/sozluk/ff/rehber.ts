@@ -204,6 +204,7 @@ export const rehber: Sozluk['rehber'] = {
         unuttum: 'Mi salminii mi yejjitii sujuudu yejjitere',
         sunnet: 'Mi yejjitii duwaawu udditirɗo walla tasbiihi',
         imam: 'Mi juumii caggal imaam',
+        sonradan: 'Mi juumii nde mi timminta raka’aaji ɗi mi heɓaani',
         suphe: 'Mi sikkitii caggal juulde',
       },
       cevap: {
@@ -218,6 +219,7 @@ export const rehber: Sozluk['rehber'] = {
         unuttum: 'So on kaalaani, on njaltaani juulirde, waɗee ɗum ɗoon e ɗoon.',
         sunnet: 'Ɗii ko sunnaaji, juulde mon ina selli.',
         imam: 'On cujjataa sabu juumre mon. So imaam waɗii sujuudu yejjitere, waɗdee e makko.',
+        sonradan: 'Raka’aaji ɗi ko onon tan njuulata ɗi. Njiylee juumre mon e limto ngoo, mbaɗee ko winndaa koo. So sujuudu yejjitere ina haani, waɗee ɗum cakkital, hay so on waɗii ɗum e imaam.',
         suphe: 'Sikkitere caggal juulde gasnde limetaake.',
       },
     },

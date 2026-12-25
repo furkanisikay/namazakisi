@@ -204,6 +204,7 @@ export const rehber: Sozluk['rehber'] = {
         unuttum: 'Waan salaamay, sujuudda sahwigana waan ilaaway',
         sunnet: 'Ducada furitaanka ama tasbiixda ayaan ilaaway',
         imam: 'Imaamka gadaashiis ayaan ku qaldamay',
+        sonradan: 'Waan qalday markii aan dhammaystirayay rakcadihii i dhaafay',
         suphe: 'Salaadda kadib ayaan shakiyay',
       },
       cevap: {
@@ -218,6 +219,7 @@ export const rehber: Sozluk['rehber'] = {
         unuttum: 'Haddii aadan hadlin oo aadan masaajidka ka bixin, isla markiiba samee.',
         sunnet: 'Kuwani waa sunno, salaaddaadu waa sax.',
         imam: 'Qaladkaaga uma sujuuddid. Haddii imaamku sameeyo sujuudda sahwiga, la samee.',
+        sonradan: 'Rakcadahan keligaa ayaad tukanaysaa, liiska ka raadi qaladkaaga oo samee waxa ku qoran. Haddii sujuudda sahwiga loo baahdo, dhammaadka samee xataa haddii aad imaamka la samaysay.',
         suphe: 'Shakiga salaadda dhammaatay kadib lama tixgeliyo.',
       },
     },

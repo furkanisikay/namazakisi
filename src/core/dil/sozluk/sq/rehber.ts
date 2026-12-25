@@ -204,6 +204,7 @@ export const rehber: Sozluk['rehber'] = {
         unuttum: 'Dhashë selam duke harruar sexhden e harresës',
         sunnet: 'Harrova Subhanekenë ose tesbihët',
         imam: 'Gabova pas imamit',
+        sonradan: 'Gabova duke plotësuar rekatet që më kishin ikur',
         suphe: 'Dyshova pasi mbaroi namazi',
       },
       cevap: {
@@ -218,6 +219,7 @@ export const rehber: Sozluk['rehber'] = {
         unuttum: 'Nëse nuk keni folur dhe nuk keni dalë nga xhamia, bëjeni menjëherë.',
         sunnet: 'Këto janë sunet, namazi juaj vlen.',
         imam: 'Për gabimin tuaj nuk bëni sexhde. Nëse imami bën sexhden e harresës, bëjeni me të.',
+        sonradan: 'Këto rekate i falni vetëm: gjeni gabimin tuaj në këtë listë dhe veproni sipas saj. Nëse duhet sexhdeja e harresës, bëjeni në fund edhe nëse e keni bërë tashmë me imamin.',
         suphe: 'Dyshimi për një namaz të mbaruar nuk merret parasysh.',
       },
     },

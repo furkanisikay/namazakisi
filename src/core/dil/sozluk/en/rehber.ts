@@ -204,6 +204,7 @@ export const rehber: Sozluk['rehber'] = {
         unuttum: 'I gave salam and forgot Sujud al-Sahw',
         sunnet: 'I forgot Subhanaka or the tasbihs',
         imam: 'I made a mistake behind the imam',
+        sonradan: 'I made a mistake in the rakats I missed and made up',
         suphe: 'I had doubts after the prayer ended',
       },
       cevap: {
@@ -218,6 +219,7 @@ export const rehber: Sozluk['rehber'] = {
         unuttum: 'If you have not talked or left the mosque, perform it right away.',
         sunnet: 'These are sunnah, so your prayer is valid.',
         imam: 'You do not prostrate for your own mistake. If the imam performs Sujud al-Sahw, do it with him.',
+        sonradan: 'You pray these rakats on your own, so find your mistake in this list and do what it says. If Sujud al-Sahw is needed, do it at the end even if you already did it with the imam.',
         suphe: 'Doubts about a finished prayer are disregarded.',
       },
     },

@@ -204,6 +204,7 @@ export const rehber: Sozluk['rehber'] = {
         unuttum: 'Nanao salama aho ary hadinoko ny sojoda',
         sunnet: 'Hadinoko ny Subhanaka na ny tasbih',
         imam: 'Diso aho tao aorian\'ny imam',
+        sonradan: 'Diso aho tao amin\'ny famenoana ny rakat tsy azoko',
         suphe: 'Nisalasala aho taorian\'ny soalat',
       },
       cevap: {
@@ -218,6 +219,7 @@ export const rehber: Sozluk['rehber'] = {
         unuttum: 'Raha mbola tsy niteny sy tsy nivoaka ny moske ianao dia ataovy avy hatrany.',
         sunnet: 'Sonna ireo, manan-kery ny soalatao.',
         imam: 'Tsy manao sojoda noho ny hadisoanao ianao. Raha manao sojodan\'ny hadino ny imam dia miaraha manao aminy.',
+        sonradan: 'Ianao irery no manao ireo rakat ireo. Tadiavo ao amin\'ity lisitra ity ny hadisoanao ary araho izay voalaza. Raha ilaina ny sojodan\'ny hadino dia ataovy amin\'ny farany, na dia efa nataonao niaraka tamin\'ny imam aza.',
         suphe: 'Tsy raisina ny fisalasalana aorian\'ny soalat vita.',
       },
     },

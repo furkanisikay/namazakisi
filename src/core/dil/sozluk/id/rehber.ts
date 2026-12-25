@@ -204,6 +204,7 @@ export const rehber: Sozluk['rehber'] = {
         unuttum: 'Saya salam dan lupa sujud sahwi',
         sunnet: 'Saya lupa doa iftitah atau tasbih',
         imam: 'Saya keliru di belakang imam',
+        sonradan: 'Saya keliru saat menyempurnakan rakaat yang tertinggal',
         suphe: 'Saya ragu setelah salat selesai',
       },
       cevap: {
@@ -218,6 +219,7 @@ export const rehber: Sozluk['rehber'] = {
         unuttum: 'Jika belum berbicara dan belum keluar dari masjid, lakukan saat itu juga.',
         sunnet: 'Itu sunah, salat Anda sah.',
         imam: 'Kekeliruan Anda sendiri tidak memerlukan sujud. Jika imam sujud sahwi, ikutilah.',
+        sonradan: 'Rakaat ini Anda kerjakan sendiri, jadi cari kekeliruan Anda di daftar ini dan ikuti petunjuknya. Jika perlu sujud sahwi, lakukan di akhir meskipun sudah sujud sahwi bersama imam.',
         suphe: 'Keraguan setelah salat selesai tidak dihitung.',
       },
     },

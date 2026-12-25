@@ -204,6 +204,7 @@ export const rehber: Sozluk['rehber'] = {
         unuttum: 'Midsalam aku endu nalipatan ku su sujud',
         sunnet: 'Nalipatan ku su Subhanaka atawa tasbih',
         imam: 'Nasala aku sa ulyan nu imam',
+        sonradan: 'Nasala aku sa kapasad ku sa mga rakaat a da ku maabut',
         suphe: 'Midsangka aku sa ulyan nu sambayang',
       },
       cevap: {
@@ -218,6 +219,7 @@ export const rehber: Sozluk['rehber'] = {
         unuttum: 'Amayka da kanu makadtalu endu da kanu makaliyu sa masgit, na galebeka nu sa magaan.',
         sunnet: 'Sunnah i nan, matidu su sambayang nu.',
         imam: 'Da kanu bagesujud sa kasalan nu. Amayka edsujud na kalipat su imam, na unut kanu lekanin.',
+        sonradan: 'Sekanu bu i pedsambayang sa nia mga rakaat. Pangilay nu sa listan i kasalan nu endu unuti nu i nakasulat. Amayka kailangan i sujud na kalipat, enggalebek nu sa kapasad apya nanggalebek nu den sa unut na imam.',
         suphe: 'Di bagilayn su sangka sa ulyan nu napasad a sambayang.',
       },
     },

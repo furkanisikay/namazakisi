@@ -196,6 +196,7 @@ export const rehber = {
         unuttum: 'Sehiv secdesini unutup selam verdim',
         sunnet: 'Sübhâneke’yi ya da tesbihleri unuttum',
         imam: 'İmama uyarken yanıldım',
+        sonradan: 'Yetişemediğim rekâtları kılarken yanıldım',
         suphe: 'Namaz bittikten sonra şüphelendim',
       },
       cevap: {
@@ -210,6 +211,7 @@ export const rehber = {
         unuttum: 'Konuşmadıysanız ve camiden çıkmadıysanız hemen yapın.',
         sunnet: 'Bunlar sünnettir, namazınız geçerlidir.',
         imam: 'Kendi yanılmanız için secde yapmazsınız. İmam sehiv secdesi yaparsa siz de onunla yapın.',
+        sonradan: 'Bu rekâtları tek başınıza kılıyorsunuz, listede hangi yanılma sizinkiyse onu uygulayın. Sehiv secdesi gerekiyorsa imamla yapmış olsanız da sonda yapın.',
         suphe: 'Bitmiş namazdaki şüpheye bakılmaz.',
       },
     },

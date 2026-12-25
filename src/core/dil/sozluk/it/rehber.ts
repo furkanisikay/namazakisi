@@ -204,6 +204,7 @@ export const rehber: Sozluk['rehber'] = {
         unuttum: 'Ho dato il saluto senza la prosternazione della dimenticanza',
         sunnet: 'Ho dimenticato Subhanaka o i tasbih',
         imam: 'Ho sbagliato dietro l’imam',
+        sonradan: 'Ho sbagliato mentre completavo le unità perse',
         suphe: 'Ho avuto dubbi dopo la preghiera',
       },
       cevap: {
@@ -218,6 +219,7 @@ export const rehber: Sozluk['rehber'] = {
         unuttum: 'Se non ha parlato e non è uscito dalla moschea, la compia subito.',
         sunnet: 'Sono sunna, la preghiera è valida.',
         imam: 'Per un suo errore non si prosterna. Se l’imam compie la prosternazione della dimenticanza, la faccia con lui.',
+        sonradan: 'Queste unità le compie senza l’imam: cerchi il suo errore in questo elenco e segua la risposta. Se serve la prosternazione della dimenticanza, la faccia alla fine, anche se l’ha già fatta con l’imam.',
         suphe: 'I dubbi su una preghiera finita non contano.',
       },
     },

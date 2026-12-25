@@ -204,6 +204,7 @@ export const rehber: Sozluk['rehber'] = {
         unuttum: 'Sujuuda irraanfadhee salaamta kenne',
         sunnet: 'Subhaanaka yookaan tasbiiha irraanfadhe',
         imam: 'Imaama duuba dogoggore',
+        sonradan: 'Raka\'aa na darban yeroon guutu dogoggore',
         suphe: 'Salaata booda shakkiin natti dhufe',
       },
       cevap: {
@@ -218,6 +219,7 @@ export const rehber: Sozluk['rehber'] = {
         unuttum: 'Yoo hin dubbanne, masjiida keessaas hin baane ta\'e battalumatti godhaa.',
         sunnet: 'Kun sunnaadha, salaanni keessan sirriidha.',
         imam: 'Dogoggora ofii keessaniif sujuuda hin gootan. Yoo imaamni sujuuda sahwii godhe isa waliin godhaa.',
+        sonradan: 'Raka\'aawwan kana kophaa keessan salaattu; tarree kana keessaa dogoggora keessan barbaadaatii akka jedhame godhaa. Sujuudni sahwii yoo barbaachise, imaama waliin gootanii jiraattan illee dhuma irratti godhaa.',
         suphe: 'Shakkiin salaata xumurame booda dhufu ilaalcha keessa hin galu.',
       },
     },

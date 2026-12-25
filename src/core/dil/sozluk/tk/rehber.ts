@@ -204,6 +204,7 @@ export const rehber: Sozluk['rehber'] = {
         unuttum: 'Sähw sejdesini unudyp salam berdim',
         sunnet: 'Subhanakany ýa-da tesbihleri unutdym',
         imam: 'Ymamyň yzynda ýalňyşdym',
+        sonradan: 'Ýetişmedik rekagatlarymy okanymda ýalňyşdym',
         suphe: 'Namaz gutarandan soň şübhelendim',
       },
       cevap: {
@@ -218,6 +219,7 @@ export const rehber: Sozluk['rehber'] = {
         unuttum: 'Geplemedik we metjitden çykmadyk bolsaňyz derrew ediň.',
         sunnet: 'Bular sünnet, namazyňyz dogry.',
         imam: 'Öz ýalňyşyňyz üçin sejde etmeýärsiňiz. Ymam sähw sejdesini etse, siz hem onuň bilen ediň.',
+        sonradan: 'Bu rekagatlary ýeke okaýarsyňyz, sanawdan öz ýalňyşyňyzy tapyp, şoňa görä ediň. Sähw sejdesi gerek bolsa, ymam bilen eden bolsaňyz hem, soňunda ediň.',
         suphe: 'Gutaran namazdaky şübhä seredilmeýär.',
       },
     },

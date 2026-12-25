@@ -204,6 +204,7 @@ export const rehber: Sozluk['rehber'] = {
         unuttum: 'Mo ṣe sálámà, mo gbàgbé sùjúdù ìgbàgbé',
         sunnet: 'Mo gbàgbé àdúà ìbẹ̀rẹ̀ tàbí tasbih',
         imam: 'Mo ṣe àṣìṣe lẹ́yìn imam',
+        sonradan: 'Mo ṣe àṣìṣe nígbà tí mò ń parí àwọn rak‘ah tó kọjá mi',
         suphe: 'Mo ṣiyèméjì lẹ́yìn ìrun',
       },
       cevap: {
@@ -218,6 +219,7 @@ export const rehber: Sozluk['rehber'] = {
         unuttum: 'Tí ẹ kò bá tíì sọ̀rọ̀ tàbí jáde ní mọ́sálásí, ẹ ṣe é lẹ́sẹ̀kẹsẹ̀.',
         sunnet: 'Sunnah ni àwọn yìí, ìrun yín dára.',
         imam: 'Ẹ kì í ṣe sùjúdù fún àṣìṣe tiyín. Tí imam bá ṣe sùjúdù ìgbàgbé, ẹ ṣe é pẹ̀lú rẹ̀.',
+        sonradan: 'Ẹ̀yin nìkan ni ẹ ń kí àwọn rak‘ah yìí, ẹ wá àṣìṣe yín nínú àkójọ yìí kí ẹ sì ṣe ohun tó sọ. Bí sùjúdù ìgbàgbé bá pọndandan, ẹ ṣe é ní ìparí bí ẹ bá tilẹ̀ ti ṣe é pẹ̀lú imam.',
         suphe: 'A kì í ka iyèméjì lẹ́yìn ìrun tó ti parí sí.',
       },
     },

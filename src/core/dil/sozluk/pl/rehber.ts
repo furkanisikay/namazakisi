@@ -204,6 +204,7 @@ export const rehber: Sozluk['rehber'] = {
         unuttum: 'Salam bez pokłonu zapomnienia',
         sunnet: 'Pominięte Subhanaka lub tasbihy',
         imam: 'Pomyłka za imamem',
+        sonradan: 'Pomyłka przy uzupełnianiu opuszczonych rakatów',
         suphe: 'Wątpliwość po modlitwie',
       },
       cevap: {
@@ -218,6 +219,7 @@ export const rehber: Sozluk['rehber'] = {
         unuttum: 'Jeśli nie było rozmowy ani wyjścia z meczetu, wykonaj go od razu.',
         sunnet: 'To sunna, modlitwa jest ważna.',
         imam: 'Za własną pomyłkę nie wykonuje się pokłonu. Jeśli imam wykonuje pokłon zapomnienia, zrób to z nim.',
+        sonradan: 'Te rakaty odmawia się bez imama: znajdź na liście swoją pomyłkę i zrób, co tam napisano. Jeśli potrzebny jest pokłon zapomnienia, wykonaj go na końcu, nawet jeśli był już wykonany z imamem.',
         suphe: 'Wątpliwości po zakończonej modlitwie się nie liczą.',
       },
     },
