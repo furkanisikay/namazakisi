@@ -61,7 +61,7 @@ describe('yatisIcerigiOlustur', () => {
         const i = icerik(['imsak', 'ogle', 'ikindi', 'aksam'])!;
         expect(i.tur).toBe('yatsi');
         expect(i.kimlik).toBe('muhafiz_2026-10-13_vakit_yatsi_yatis');
-        expect(i.baslik).toBe('Yatsı · yatmadan önce kıl 🌙');
+        expect(i.baslik).toBe('Yatsı · kıl, öyle uyu');
         expect(YATMADAN).toContain(i.govde);
         expect(i.kategori).toBe('muhafiz_category');
         expect(i.data).toEqual({ tip: 'yatis', tarih: GUN, vakit: 'yatsi', kazayaEklenebilir: [] });
@@ -135,14 +135,14 @@ describe('Kaza Defteri 2.0 — otomatik ekleme satırı (ileriye dönük)', () =
 
     it('otomatik kapalıysa muhasebe metni DEĞİŞMEZ', () => {
         expect(icerik(['imsak', 'ikindi', 'aksam', 'yatsi'], null)!.govde).toBe(
-            'Kıldıysanız işaretleyin; kılamadıysanız kaza defterinize ekleyin.'
+            'Kıldıysan işaretle, kılamadıysan kaza defterine ekle.'
         );
     });
 
     it('açıkken "eklenecek" der, "eklendi" DEMEZ (tetik anında kayıt henüz yazılmamıştır)', () => {
         const oto = { baslangic: '2026-10-01', kayitsizSor: true };
         const tek = icerik(['imsak', 'ikindi', 'aksam', 'yatsi'], oto)!;
-        expect(tek.govde).toBe('Kıldıysanız işaretleyin. İşaretlemezseniz namaz günü bitince kazaya eklenecek.');
+        expect(tek.govde).toBe('Kıldıysan işaretle. İşaretlemezsen namaz günü bitince kazaya eklenecek.');
         const coklu = icerik(['imsak', 'yatsi'], oto)!;
         expect(coklu.govde).toMatch(/kazaya eklenecek\.$/);
         for (const i of [tek, coklu]) expect(i.govde).not.toMatch(/eklendi/);
@@ -153,9 +153,9 @@ describe('Kaza Defteri 2.0 — otomatik ekleme satırı (ileriye dönük)', () =
         expect(i.govde).not.toMatch(/eklenecek/);
     });
 
-    it('hiç işaretsiz gün "bana sorun" tercihinde YAZILMAZ → "size sorulacak" der', () => {
+    it('hiç işaretsiz gün "bana sorun" tercihinde YAZILMAZ → "sana soracağız" der', () => {
         expect(otomatikKazaSatiri(GUN, 0, { baslangic: '2026-10-01', kayitsizSor: true })).toBe(
-            "İşaretlemezseniz bu gün Kaza Defteri'nde size sorulacak."
+            "İşaretlemezsen bu günü Kaza Defteri'nde sana soracağız."
         );
         expect(otomatikKazaSatiri(GUN, 0, { baslangic: '2026-10-01', kayitsizSor: false })).toMatch(/kazaya eklenecek/);
     });

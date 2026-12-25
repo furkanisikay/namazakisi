@@ -4,7 +4,7 @@ import { DILLER } from '../../dil/diller';
 import { basligiOlustur } from '../../utils/muhafizMetinYardimcisi';
 import {
   baslikParcalari,
-  gunSonuKarti,
+  gunSonuKarti, konumKarti,
   iftarGirdiKarti,
   kartSatiri,
   sahurBittiKarti,
@@ -53,10 +53,10 @@ describe('bildirimKarti', () => {
   it.each([
     ['cuma_hatirlatma', 'Cuma · 45 dk kaldı · namaz yaklaşıyor', { ust: 'Cuma', buyuk: '19 dakika kaldı', sekil: 'cami', gok: 'yesil' }],
     ['camiye_git', 'İkindi · ezana 12 dk · camiye yola çık', { ust: 'İkindi · Camiye yola çık', buyuk: 'Ezana 12 dk', sekil: 'yol' }],
-    ['takvim_cakisma', 'İkindi · etkinlik 16:00 · önce kıl', { ust: 'İkindi · Etkinlik 16:00', buyuk: 'Önce kıl', sekil: 'takvim' }],
-    ['takvim_cakisma', 'İkindi · etkinlik vakti kaplıyor', { ust: 'İkindi', buyuk: 'Etkinlik vakti kaplıyor', sekil: 'takvim' }],
+    ['takvim_cakisma', 'İkindi · etkinlik 16:00 · önce ikindi namazını kıl', { ust: 'İkindi · Etkinlik 16:00', buyuk: 'Önce ikindi namazını kıl', sekil: 'takvim' }],
+    ['takvim_cakisma', 'İkindi · namaza bir ara ayır', { ust: 'İkindi', buyuk: 'Namaza bir ara ayır', sekil: 'takvim' }],
     ['oruc_sahur', 'Sahur · imsaka 45 dk', { ust: 'Sahur', buyuk: 'İmsaka 45 dk', sekil: 'sahur', gok: 'yatsi' }],
-    ['yatis', 'Yatsı · yatmadan önce kıl 🌙', { ust: 'Yatsı', buyuk: 'Yatmadan önce kıl' }],
+    ['yatis', 'Yatsı · kıl, öyle uyu', { ust: 'Yatsı', buyuk: 'Kıl, öyle uyu' }],
     ['muhasebe', 'Bugün 3/5 · Akşam, Yatsı işaretlenmemiş', { ust: 'Gün sonu', buyuk: 'Bugün 3/5', cumle: 'Akşam, Yatsı işaretlenmemiş', kunye: 'Kıl.', sekil: 'bes', sayi: 3 }],
   ])('%s: %s', (tip, baslik, beklenen) => {
     expect(uyariKarti(uyari({ baslik, ozel: { veri: { tip } } }))).toMatchObject(beklenen);
@@ -76,7 +76,9 @@ describe('bildirimKarti', () => {
     expect(vakitGirdiKarti('ogle')).toEqual({ ust: 'Öğle', buyuk: 'Vakit girdi', gok: 'ogle' });
     expect(iftarGirdiKarti(t(17, 48).getTime())).toMatchObject({ ust: 'Akşam 17:48', buyuk: davetSozu('iftar', t(17, 48))!.baslik, omurDk: 10 });
     expect(sahurBittiKarti(t(6, 48).getTime())).toMatchObject({ ust: 'İmsak 06:48', buyuk: davetSozu('orucBasladi', t(6, 48))!.baslik, omurDk: 10 });
-    expect(gunSonuKarti(metin().bildirim.gunSonu.baslik)).toMatchObject({ ust: 'Seri', buyuk: 'Günü tamamlamadınız' });
+    expect(gunSonuKarti(metin().bildirim.gunSonu.baslik)).toMatchObject({ ust: 'Seri', buyuk: 'Günü yarım bırakma' });
+    expect(gunSonuKarti('Perşembe: Yatsı işaretli değil', 25)).toMatchObject({ ust: '25 günlük seri', buyuk: 'Perşembe: Yatsı işaretli değil' });
+    expect(konumKarti('Palandöken, Erzurum')).toMatchObject({ ust: 'Konumunuz güncellendi', buyuk: 'Palandöken, Erzurum' });
   });
 
   it('satır temizliği: emoji gider, Türkçe i büyür, Hint yazısındaki birleştirici kalır', () => {

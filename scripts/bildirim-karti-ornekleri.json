@@ -3,7 +3,7 @@
   "ad": "tr-muhafiz-son",
   "dil": "tr",
   "baslik": "İKİNDİ · 19 dk · VAKİT ÇIKIYOR 🚨",
-  "govde": "İki serinliği — sabahı ve ikindiyi — kılan cennete girer.\n— Buhârî, Mevâkîtü's-salât 26; Müslim, Mesâcid 215",
+  "govde": "Bırak elindekini. Farzı kıl.",
   "kart": {
    "ust": "İkindi",
    "buyuk": "19 dakika kaldı",
@@ -16,12 +16,13 @@
   "ad": "tr-muhafiz-giris",
   "dil": "tr",
   "baslik": "Öğle · 20 dk oldu · vakit girdi ⏰",
-  "govde": "Namaz vakti girdi; fırsat varken kıl.",
+  "govde": "Seccaden seni özledi. On dakikan yeter.",
   "kart": {
-   "ust": "Öğle · Vakit girdi",
-   "buyuk": "20 dk oldu",
+   "ust": "Öğle · 20 dk oldu",
+   "buyuk": "Seccaden seni özledi",
    "gok": "ogle",
-   "ilerleme": 0.13
+   "ilerleme": 0.13,
+   "cumle": "On dakikan yeter."
   },
   "dugme": "Kıldım"
  },
@@ -29,11 +30,12 @@
   "ad": "tr-vakit-girdi",
   "dil": "tr",
   "baslik": "Akşam vakti girdi",
-  "govde": "Kıyamet günü kulun ilk hesaba çekileceği şey namazdır.\n- Hadis-i Şerif (Tirmizi)",
+  "govde": "Işıklar yandı, sıra sende. Üç rekât kıl, sonra akşam senin.",
   "kart": {
-   "ust": "Akşam",
-   "buyuk": "Vakit girdi",
-   "gok": "aksam"
+   "ust": "Akşam 17:48",
+   "buyuk": "Işıklar yandı, sıra sende",
+   "gok": "aksam",
+   "cumle": "Üç rekât kıl, sonra akşam senin."
   }
  },
  {
@@ -51,11 +53,11 @@
  {
   "ad": "tr-takvim-kaplar",
   "dil": "tr",
-  "baslik": "Öğle · etkinlik vakti kaplıyor",
-  "govde": "Takvimindeki bir etkinlik 12:00–17:00 arası sürüyor ve öğle vaktini (12:55–15:27) kaplıyor. Kısa bir ara verip öğle namazını kılmayı şimdiden planla.",
+  "baslik": "Öğle · etkinlik 13:30 · önce öğle namazını kıl",
+  "govde": "“Proje toplantısı” 13:30–15:20 arasında, öğle vaktinin çıkışı 15:27. Önce kıl, içeri rahat gir.",
   "kart": {
-   "ust": "Öğle",
-   "buyuk": "Etkinlik vakti kaplıyor",
+   "ust": "Öğle · Etkinlik 13:30",
+   "buyuk": "Önce öğle namazını kıl",
    "gok": "ogle",
    "sekil": "takvim"
   }
@@ -75,7 +77,7 @@
   "ad": "tr-cuma",
   "dil": "tr",
   "baslik": "Cuma · 45 dk kaldı · namaz yaklaşıyor",
-  "govde": "Öğle vaktine 45 dk kaldı. Hazırlan, camiye yola çık.",
+  "govde": "Abdestini al, erken çık. Önlerde yer bul.",
   "kart": {
    "ust": "Cuma",
    "buyuk": "45 dakika kaldı",
@@ -87,7 +89,7 @@
   "ad": "tr-sahura-kaldirma",
   "dil": "tr",
   "baslik": "Sahur · imsaka 45 dk",
-  "govde": "Sahura kalkma vakti.",
+  "govde": "Sofra seni bekliyor. Bir lokma, bir yudum su, bir niyet.",
   "kart": {
    "ust": "Sahur",
    "buyuk": "İmsaka 45 dk",
@@ -99,11 +101,11 @@
   "ad": "tr-iftar",
   "dil": "tr",
   "baslik": "🌙 İftar Vakti!",
-  "govde": "Hayırlı iftarlar!",
+  "govde": "Hayırlı iftarlar. Ezanı duyunca orucunu aç. Duanda bizi de an.",
   "kart": {
    "ust": "Akşam 17:48",
-   "buyuk": "Hayırlı iftarlar!",
-   "cumle": "Ezanı duymadan orucunuzu açmayınız!",
+   "buyuk": "Hayırlı iftarlar",
+   "cumle": "Ezanı duyunca orucunu aç. Duanda bizi de an.",
    "gok": "aksam",
    "sekil": "iftar",
    "omurDk": 10
@@ -113,11 +115,11 @@
   "ad": "tr-imsak-girdi",
   "dil": "tr",
   "baslik": "🌙 Sahur Vakti Bitti!",
-  "govde": "İmsak vakti girdi, niyet etmeyi unutmayınız!\n\n⚠️ Sabah namazınızı eda edebilirsiniz. Duanızda bize de yer vermeyi unutmayın :)",
+  "govde": "Oruç başladı. Niyetini et, sabah namazını kıl. Allah kolaylık versin.",
   "kart": {
    "ust": "İmsak 06:48",
-   "buyuk": "Sahur Vakti Bitti!",
-   "cumle": "Niyet etme vakti geldi.",
+   "buyuk": "Oruç başladı",
+   "cumle": "Niyetini et, sabah namazını kıl. Allah kolaylık versin.",
    "gok": "imsak",
    "omurDk": 10
   }
@@ -126,23 +128,24 @@
   "ad": "tr-teheccud",
   "dil": "tr",
   "baslik": "Teheccüd",
-  "govde": "Gecenin son üçte biri. İki rekât yeter.",
+  "govde": "Gecenin en sessiz saati. Kimse görmüyor, Rabbin görüyor. İki rekât yeter.",
   "kart": {
    "ust": "Teheccüd",
-   "buyuk": "2 sa 48 dk kaldı",
-   "gok": "yatsi"
+   "buyuk": "Gecenin en sessiz saati",
+   "gok": "yatsi",
+   "cumle": "Kimse görmüyor, Rabbin görüyor. İki rekât yeter."
   }
  },
  {
   "ad": "tr-muhasebe",
   "dil": "tr",
   "baslik": "Bugün 3/5 · Akşam, Yatsı işaretlenmemiş",
-  "govde": "Kıldıklarınızı işaretlemek için uygulamayı açıp inceleyin.",
+  "govde": "Kıldıklarını uygulamada işaretle.",
   "kart": {
    "ust": "Gün sonu",
    "buyuk": "Bugün 3/5",
    "cumle": "Akşam, Yatsı işaretlenmemiş",
-   "kunye": "Kıldıklarınızı işaretlemek için uygulamayı açıp inceleyin.",
+   "kunye": "Kıldıklarını uygulamada işaretle.",
    "gok": "yatsi",
    "sekil": "bes",
    "sayi": 3
@@ -151,11 +154,11 @@
  {
   "ad": "tr-gun-sonu-seri",
   "dil": "tr",
-  "baslik": "Günü tamamlamadınız · seri",
-  "govde": "Kıldığınız namazları gün bitmeden işaretlerseniz seriniz sürer.",
+  "baslik": "Günü yarım bırakma · seri",
+  "govde": "Kıldıysan işaretle. Öğle girince bu günün süresi dolar.",
   "kart": {
-   "ust": "Seri",
-   "buyuk": "Günü tamamlamadınız",
+   "ust": "25 günlük seri",
+   "buyuk": "Günü yarım bırakma",
    "gok": "seri",
    "sekil": "seri"
   }
@@ -163,11 +166,11 @@
  {
   "ad": "tr-konum",
   "dil": "tr",
-  "baslik": "Konumunuz güncellendi: Palandöken, Erzurum",
-  "govde": "Namaz vakitleri yeni konumunuza göre ayarlandı.",
+  "baslik": "Palandöken, Erzurum vakitlerine geçildi",
+  "govde": "Namaz saatlerin bulunduğun yere göre ayarlandı.",
   "kart": {
-   "ust": "Palandöken, Erzurum",
-   "buyuk": "Konumunuz güncellendi",
+   "ust": "Konumunuz güncellendi",
+   "buyuk": "Palandöken, Erzurum",
    "gok": "kusluk",
    "sekil": "konum"
   }
@@ -464,12 +467,13 @@
   "ad": "tr-hareket-camide",
   "dil": "tr",
   "baslik": "Camidesiniz · Fatih Camii",
-  "govde": "Gönlün rahat olsun. Camiden çıkınca ses geri gelir.",
+  "govde": "Camideyken sessiz.",
   "kart": {
    "ust": "Fatih Camii",
    "buyuk": "Telefonun sessizde",
    "gok": "yesil",
-   "sekil": "camide"
+   "sekil": "camide",
+   "cumle": "Gönlün rahat olsun. Camiden çıkınca ses geri gelir."
   },
   "dugme": "Sesi aç"
  },
@@ -477,12 +481,14 @@
   "ad": "tr-hareket-namazda",
   "dil": "tr",
   "baslik": "Namazdasın",
-  "govde": "Ses 15:55'te kendiliğinden açılır.",
+  "govde": "Dünya biraz beklesin. Mesajlar da beklesin.",
   "kart": {
    "ust": "Namazdasın",
    "buyuk": "Dünya biraz beklesin",
    "gok": "ikindi",
-   "sekil": "namazda"
+   "sekil": "namazda",
+   "cumle": "Mesajlar da beklesin.",
+   "kunye": "Ses 15:55 olunca kendiliğinden açılır."
   },
   "dugme": "Kıldım"
  }

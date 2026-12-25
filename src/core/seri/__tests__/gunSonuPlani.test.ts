@@ -167,10 +167,10 @@ describe('gun sonu bildirim metni (NOBETCI)', () => {
   test('telas simgesi yok, baslik ayar satiriyla eslesir, seri hadisi korunur', () => {
     // 2026-10-19 BILINCLI degisiklik: "🚨 Seri Hatırlatıcı" gece telas yaratiyordu
     // ve ayar satiri ("Günü tamamlamadıysam") ile eslesmiyordu.
-    expect(gunSonuBasligi()).toBe('Günü tamamlamadınız · seri');
+    expect(gunSonuBasligi()).toBe('Günü yarım bırakma · seri');
     expect(gunSonuBasligi()).not.toMatch(/🚨/u);
     expect(gunSonuGovdesi()).toBe(
-      `Kıldıysanız işaretleyin. Öğle girince bu günün süresi dolar.
+      `Kıldıysan işaretle. Öğle girince bu günün süresi dolar.
 
 «${SERI_SOZU.metin}» (${SERI_SOZU.kaynak})`
     );
@@ -222,7 +222,7 @@ describe('TAM GUN — hatirlatma kurulmaz (NOBETCI)', () => {
     // 2026-12-24 Perşembe
     expect(gunSonuIcerigi('2026-12-24', ['imsak', 'ogle', 'ikindi', 'aksam'])).toEqual({
       baslik: 'Perşembe: Yatsı işaretli değil',
-      govde: 'Kıldıysanız işaretleyin. Öğle girince bu günün süresi dolar.',
+      govde: 'Kıldıysan işaretle. Öğle girince bu günün süresi dolar.',
       vakit: 'yatsi',
     });
     const iki = gunSonuIcerigi('2026-12-24', ['imsak', 'ikindi', 'aksam']);

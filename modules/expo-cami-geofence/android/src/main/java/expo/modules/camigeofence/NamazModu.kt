@@ -48,6 +48,9 @@ object NamazModu {
     private const val ONCEKI_FILTRE = "onceki_filtre"
     private const val AZAMI_KAPATILAN = 30
 
+    /** Camide açılan mod kendi bildirimiyle anlatılır (`CamiBildirimleri.camidesiniz`). */
+    const val CAMI_KAYNAGI = "cami"
+
     /** Plan dışı kaynağın (saat W3: bilekten açılan mod) KAPANIŞ alarmı — `NamazModuAlicisi`. */
     const val ACTION_SURE = "expo.modules.camigeofence.MOD_SURE"
     private const val SURE_ISTEK_KODU = 7331
@@ -164,6 +167,7 @@ object NamazModu {
 
     private fun kaynaklariYaz(ctx: Context, o: JSONObject) {
         prefs(ctx).edit().putString(KAYNAKLAR, o.toString()).apply()
+        if (o.keys().asSequence().none { it != CAMI_KAYNAGI }) CamiBildirimleri.kapat(ctx, CamiBildirimleri.ID_NAMAZDA)
         // Saat W3 (fikir 1/5): bilekteki "Namaz modu" durumu tazelensin.
         SaatDurumYayini.yay(ctx)
     }
@@ -263,9 +267,13 @@ object NamazModu {
         if (!kullaniciIstegi && tur in kapatilanlar(ctx)) return "kullaniciKapatti"
         val kural = kuraliGarantile(ctx)
         if (kural != "tamam") return kural
+        val yeni = turAl(kaynaklar(ctx), kaynak) != tur
         val k = kaynaklar(ctx).put(kaynak, JSONObject().put("tur", tur).put("bitisMs", bitis))
         kaynaklariYaz(ctx, k)
-        return if (sistemeUygula(ctx, true)) "acildi" else "hata"
+        if (!sistemeUygula(ctx, true)) return "hata"
+        // Aynı tur yeniden uygulanırken (açılış, plan yazımı) kapatılan bildirim geri getirilmez.
+        if (yeni && kaynak != CAMI_KAYNAGI) CamiBildirimleri.namazdasiniz(ctx, tur, bitis)
+        return "acildi"
     }
 
     @Synchronized

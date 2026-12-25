@@ -341,7 +341,7 @@ describe('Tek eksikli gün ve gece yatsı sorusu', () => {
     expect(kurulanlar()).toHaveLength(1);
     const [soru] = kurulanlar();
     expect(soru.identifier).toBe(`gun_sonu_hatirlatici_gece_${bugun}`);
-    expect(soru.content).toMatchObject({ title: 'Yatsıyı kıldınız mı?', sound: false, data: { vakit: 'yatsi', tarih: bugun } });
+    expect(soru.content).toMatchObject({ title: 'Yatsıyı kıldın mı?', sound: false, data: { vakit: 'yatsi', tarih: bugun } });
     expect(soru.trigger).toMatchObject({ channelId: 'sessiz_soru' });
 
     zamanla.mockClear();

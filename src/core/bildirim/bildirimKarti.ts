@@ -7,7 +7,7 @@
  * "・" kullanır. Bildirimin standart başlığı ve gövdesi DEĞİŞMEZ: bileklik, saat ve Samsung
  * Rutinler onu okur; kart yalnız ekranda çizilir.
  */
-import { aktifDil, bicim, metin } from '../dil/aktifDil';
+import { aktifDil, bicim, metin, sayili } from '../dil/aktifDil';
 import { dakikaKisa, dakikaUzun } from '../dil/sure';
 import { davetSozu, sozuAyir, type DavetSozu } from '../icerik/davetSozu';
 import { NAFILE_ADLARI, type NafileTuru } from '../nafile/nafileTipleri';
@@ -140,7 +140,6 @@ export function uyariKarti(u: KartUyarisi): BildirimKarti {
         ...(soz
           ? { buyuk: soz.baslik, cumle: soz.cumle }
           : { buyuk: kalanDk > 0 ? kalanSatiri(kalanDk) : kartSatiri(u.baslik) }),
-       
         gok: NAFILE_GOGU[tur] ?? 'yesil',
       };
     }
@@ -182,12 +181,14 @@ export function sahurBittiKarti(imsakMs: number): BildirimKarti {
 }
 
 export function konumKarti(yer: string): BildirimKarti {
-  return { ust: yer, buyuk: metin().konum.yenile.basarili, gok: 'kusluk', sekil: 'konum' };
+  return { ust: metin().konum.yenile.basarili, buyuk: yer, gok: 'kusluk', sekil: 'konum' };
 }
 
-export function gunSonuKarti(baslik: string): BildirimKarti {
+/** [seriSayisi] yalnız seri bu günün eksiğine bağlıysa verilir. */
+export function gunSonuKarti(baslik: string, seriSayisi = 0): BildirimKarti {
   const [p0, p1] = baslikParcalari(baslik);
-  return { ust: p1 ?? metin().hatirlatma.yatis.gunSonuAlarm, buyuk: p0, gok: 'seri', sekil: 'seri' };
+  const seri = seriSayisi > 1 ? kartSatiri(sayili(metin().anaEkran.genis.seriErisim, seriSayisi)) : undefined;
+  return { ust: seri ?? p1 ?? metin().hatirlatma.yatis.gunSonuAlarm, buyuk: p0, gok: 'seri', sekil: 'seri' };
 }
 
 export function geceSorusuKarti(): BildirimKarti {

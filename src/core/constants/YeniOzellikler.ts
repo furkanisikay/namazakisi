@@ -105,7 +105,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
         sozlukten: (s) => ({ baslik: s.bildirim.geceSorusu.baslik, aciklama: s.bildirim.gunSonu.govde, detayAciklama: s.hatirlatma.gunSonu.geceSorusuOzet }),
         kartGoster: false,
         detaylar: [
-            'Son yatsı hatırlatmasından sonra "Yatsıyı kıldınız mı?" diye bir kez, sessizce sorarız. Hatırlatmalar sayfasından kapatabilirsiniz',
+            'Son yatsı hatırlatmasından sonra "Yatsıyı kıldın mı?" diye bir kez, sessizce sorarız. Hatırlatmalar sayfasından kapatabilirsiniz',
             'Öğle girdikten sonra işaretlediğiniz vakit kaydınıza ve kaza defterinize işlenir, seriye sayılmaz',
         ],
     },

@@ -9,6 +9,8 @@ import android.os.Build
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import expo.modules.camigeofence.cekirdek.CamiSabitleri
+import expo.modules.camigeofence.cekirdek.SessizSozleri
+import expo.modules.countdownnotification.ArayuzDili
 import expo.modules.countdownnotification.BildirimKarti
 import expo.modules.countdownnotification.cekirdek.KartVerisi
 
@@ -21,7 +23,7 @@ import expo.modules.countdownnotification.cekirdek.KartVerisi
  * var olan kanalın yalnız ADI etkin dile çekilir.
  *
  * Metin kayıtları: bunlar uygulamanın kullanıcıyla konuşmasıdır (durum + soru),
- * ibadete çağrı değil → kibar "siz" dili. Metinler `res/values/strings.xml` (Türkçe) ve `values-en`'de,
+ * ibadete çağrı değil → kibar "siz" dili (kartta görünen [SessizSozleri] hariç: "sen"). Metinler `res/values/strings.xml` (Türkçe) ve `values-en`'de,
  * uygulamanın ARAYÜZ dilinde çözülür (`dildeBaglam`). "Camidesiniz" başlık öneki
  * her dilde aynıdır (Samsung Rutinler anahtar kelimesi; JS `CAMIDESINIZ_ANAHTAR_KELIMESI`).
  */
@@ -30,6 +32,10 @@ object CamiBildirimleri {
     const val KANAL_SORU = "cami_soru"
     const val ID_CAMIDE = 7401
     const val ID_SORU = 7402
+    const val ID_NAMAZDA = 7404
+
+    /** `NamazModu` kaynağının tur kimliği (`namazModuPlani.ts > turdanNamaz` ile aynı). */
+    private val TUR = Regex("^(cuma|vakit|saat):(\\d{4}-\\d{2}-\\d{2})(?:_([a-z]+))?$")
     /** Faz 2: güven puanı sınırdayken "Camide misiniz?" (sessiz). */
     const val ID_CAMI_SORU = 7403
 
@@ -88,6 +94,7 @@ object CamiBildirimleri {
     }
 
     fun camidesiniz(ctx: Context, c: CamiDepo.Camide, sessiz: Boolean) {
+        kapat(ctx, ID_NAMAZDA)
         kanallariGarantile(ctx)
         val m = ctx.dildeBaglam()
         val govde = m.getString(
@@ -109,19 +116,21 @@ object CamiBildirimleri {
             .setCategory(NotificationCompat.CATEGORY_STATUS)
         if (c.modAcildi) b.addAction(0, m.getString(R.string.camigeofence_eylem_modu_kapat), eylem(ctx, CamiEylemAlicisi.MODU_KAPAT, 7410))
         b.addAction(0, m.getString(R.string.camigeofence_eylem_cami_degil), eylem(ctx, CamiEylemAlicisi.CAMI_DEGIL, 7411, mapOf(CamiEylemAlicisi.EK_YER to c.yerId, CamiEylemAlicisi.EK_AD to c.ad)))
-        // Kart önce DURUMU söyler; "Camidesiniz" başlığı (Rutinler anahtarı) standart alanda kalır.
+        // Mod açıksa kart sözü söyler, durumu künye taşır; "Camidesiniz" başlığı (Rutinler anahtarı) standart alanda kalır.
+        val soz = if (c.modAcildi && turkceMi(ctx)) SessizSozleri.sec(SessizSozleri.CAMIDE, "${c.yerId}${c.girisMs}") else null
         val kart = KartVerisi(
             ust = c.ad.ifBlank { m.getString(R.string.camigeofence_varsayilan_ad) },
-            buyuk = m.getString(
+            buyuk = soz?.first ?: m.getString(
                 when {
                     c.modAcildi -> R.string.camigeofence_govde_mod
                     sessiz -> R.string.camigeofence_govde_sessiz
                     else -> R.string.camigeofence_govde_normal
                 }
             ).trimEnd('.', '。', '।', '۔', '።', '།', '។'),
-            cumle = if (c.modAcildi && sessiz) m.getString(R.string.camigeofence_govde_sessiz) else "",
+            cumle = soz?.second ?: if (c.modAcildi && sessiz) m.getString(R.string.camigeofence_govde_sessiz) else "",
+            kunye = if (soz != null) govde else "",
             gok = "yesil",
-            sekil = "cami",
+            sekil = if (c.modAcildi) "camide" else "cami",
         )
         gonder(ctx, ID_CAMIDE, b, kart)
     }
@@ -187,6 +196,45 @@ object CamiBildirimleri {
         )
         gonder(ctx, ID_SORU, b, kart)
     }
+
+    /**
+     * Namaz modu camide OLMADAN açıldı (vakit, cuma ya da saatten): telefonun neden sustuğunu
+     * ve ne zaman açılacağını söyler. Camideyken [camidesiniz] bunu zaten anlatır.
+     */
+    fun namazdasiniz(ctx: Context, tur: String, bitisMs: Long) {
+        if (CamiDepo.camide(ctx) != null) return
+        kanallariGarantile(ctx)
+        val m = ctx.dildeBaglam()
+        val (tarih, vakit) = TUR.find(tur)?.let { it.groupValues[2] to it.groupValues[3].ifEmpty { "ogle" } } ?: (null to null)
+        val baslik = m.getString(R.string.camigeofence_govde_mod).trimEnd('.', '。', '।', '۔', '።', '།', '។')
+        val saat = android.text.format.DateFormat.getTimeFormat(m).format(java.util.Date(bitisMs))
+        val soz = if (turkceMi(ctx)) SessizSozleri.sec(SessizSozleri.NAMAZDA, tur) else null
+        val b = NotificationCompat.Builder(ctx, KANAL_DURUM)
+            .setSmallIcon(R.drawable.ic_namaz_modu)
+            .setContentTitle(baslik)
+            .setContentText(if (soz != null) "${soz.first}. ${soz.second}" else saat)
+            .setPriority(NotificationCompat.PRIORITY_LOW)
+            .setOnlyAlertOnce(true)
+            .setSilent(true)
+            .setContentIntent(acilis(ctx))
+            .setCategory(NotificationCompat.CATEGORY_STATUS)
+            .setTimeoutAfter((bitisMs - System.currentTimeMillis()).coerceAtLeast(1_000))
+        if (tarih != null && vakit != null && NAMAZ_ADLARI.containsKey(vakit)) {
+            b.addAction(0, m.getString(R.string.camigeofence_eylem_kildim), eylem(ctx, CamiEylemAlicisi.KILDIM, 7416, mapOf(CamiEylemAlicisi.EK_VAKIT to vakit, CamiEylemAlicisi.EK_TARIH to tarih)))
+        }
+        b.addAction(0, m.getString(R.string.camigeofence_eylem_modu_kapat), eylem(ctx, CamiEylemAlicisi.MODU_KAPAT, 7410))
+        val kart = KartVerisi(
+            ust = if (soz != null) "Namazdasın" else m.getString(R.string.camigeofence_mod_kural_adi),
+            buyuk = soz?.first ?: baslik,
+            cumle = soz?.second.orEmpty(),
+            kunye = if (soz != null) "Ses $saat olunca kendiliğinden açılır." else saat,
+            gok = if (tur.startsWith("cuma")) "yesil" else KartVerisi.vakitGogu(vakit.orEmpty()),
+            sekil = "namazda",
+        )
+        gonder(ctx, ID_NAMAZDA, b, kart)
+    }
+
+    private fun turkceMi(ctx: Context): Boolean = ArayuzDili.oku(ctx) == ArayuzDili.VARSAYILAN
 
     fun kapat(ctx: Context, id: Int) {
         try { NotificationManagerCompat.from(ctx).cancel(id) } catch (_: Exception) { /* yok */ }
