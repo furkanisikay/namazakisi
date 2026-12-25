@@ -186,7 +186,7 @@ export class OrucHatirlatmaServisi {
                     data: {
                         ...(sabah ? { tip: 'gunSonu', vakit: 'imsak' } : ORUC_BILDIRIM_VERISI),
                         tarih: ek.tarih,
-                        ...(Platform.OS === 'android' && { kart: sabah ? vakitGirdiKarti('imsak', ek.zaman) : sahurTeheccuduKarti() }),
+                        ...(Platform.OS === 'android' && { kart: sabah ? vakitGirdiKarti('imsak', ek.zaman, { baslik: ek.govde, cumle: ek.baslik }) : sahurTeheccuduKarti() }),
                     },
                 },
                 trigger: {

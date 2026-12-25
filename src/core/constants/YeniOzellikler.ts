@@ -91,7 +91,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
     {
         id: 'yaninda-anlar',
         platformlar: ['android', 'ios'],
-        surum: '0.85.0',
+        surum: '0.86.0',
         tarih: '2026-12-25',
         baslik: 'Yolda, sahurda ve kıblede yanınızda',
         aciklama:
