@@ -35,9 +35,10 @@ import { bildirimleriTopluIptalEt, tazePlanliBildirimOkuyucu, type PlanliBildiri
 import { Platform } from 'react-native';
 import { Logger } from '../../core/utils/Logger';
 import { BILDIRIM_SABITLERI, NamazAdi } from '../../core/constants/UygulamaSabitleri';
-import { gunEkle, tarihiISOFormatinaCevir } from '../../core/utils/TarihYardimcisi';
+import { gunEkle, ISOTarihiDateNesnesiNeCevir, tarihiISOFormatinaCevir } from '../../core/utils/TarihYardimcisi';
 import type { VakitAdi } from '../../core/types';
 import {
+  GECE_SORUSU_ID_ONEKI,
   GUN_SONU_ESKI_ID,
   gunSonuIcerigi,
   GUN_SONU_PLAN_GUN_SAYISI,
@@ -250,6 +251,20 @@ async function geceSorusunuPlanla(soru: GeceSorusu): Promise<void> {
   }
 }
 
+/** İmsak girince panelde kalan gece sorusu kalkar: "Vakit hâlâ sürüyor" artık doğru değildir. */
+async function gecenSorulariKaldir(imsakSaglayici: ImsakSaglayici, simdi: Date): Promise<void> {
+  try {
+    for (const { request } of await Notifications.getPresentedNotificationsAsync()) {
+      if (!request.identifier.startsWith(GECE_SORUSU_ID_ONEKI)) continue;
+      const gun = request.identifier.slice(GECE_SORUSU_ID_ONEKI.length);
+      const imsak = imsakSaglayici(ISOTarihiDateNesnesiNeCevir(gunEkle(gun, 1)));
+      if (imsak && imsak <= simdi) await Notifications.dismissNotificationAsync(request.identifier);
+    }
+  } catch (error) {
+    Logger.warn('GunSonuHatirlatici', 'Eski gece sorusu kaldirilamadi', error);
+  }
+}
+
 async function planlamayiCalistir(
   imsakKaynagi: GunSonuImsakKaynagi,
   verilenAyarlar: GunSonuAyarlari | undefined,
@@ -272,6 +287,7 @@ async function planlamayiCalistir(
   }
 
   const saglayici = saglayiciyaCevir(imsakKaynagi);
+  if (saglayici) await gecenSorulariKaldir(saglayici, simdi);
   const gunSayisi = gunSonuPlanGunSayisi();
   const kilinanlar = await gunSonuKilinanlariOku(gunSayisi, simdi);
   const tamMi = gunTamYuklemi(kilinanlar, ayarlar.tamGunEsigi);

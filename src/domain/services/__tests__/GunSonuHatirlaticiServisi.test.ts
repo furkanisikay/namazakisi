@@ -315,6 +315,18 @@ describe('Tek eksikli gün ve gece yatsı sorusu', () => {
     expect(icerik(`gun_sonu_hatirlatici_${gunEkle(bugun, 1)}`)?.data).toBeUndefined();
   });
 
+  test('panelde kalan gece sorusu imsak girince kalkar, vakit sürerken durur', async () => {
+    const simdi = ogle();
+    const bugun = tarihiISOFormatinaCevir(simdi);
+    const kimlik = (gun: string) => `gun_sonu_hatirlatici_gece_${gun}`;
+    (Notifications.getPresentedNotificationsAsync as unknown as jest.Mock).mockResolvedValueOnce(
+      [kimlik(gunEkle(bugun, -1)), kimlik(bugun)].map((identifier) => ({ request: { identifier } }))
+    );
+    await gunSonuHatirlatmalariniGuncelle(imsak, AYAR, simdi);
+    const kaldir = Notifications.dismissNotificationAsync as unknown as jest.Mock;
+    expect(kaldir.mock.calls).toEqual([[kimlik(gunEkle(bugun, -1))]]);
+  });
+
   test('gece sorusu sessiz kanaldan bir kez kurulur; yatsı işaretlenince kurulmaz', async () => {
     const bugun = tarihiISOFormatinaCevir(ogle());
     await AsyncStorage.setItem(DEPOLAMA_ANAHTARLARI.KONUM_AYARLARI, JSON.stringify({ koordinatlar: ISTANBUL }));
