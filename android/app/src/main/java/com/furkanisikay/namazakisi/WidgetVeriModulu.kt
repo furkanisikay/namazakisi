@@ -121,9 +121,14 @@ class WidgetVeriModulu(reactContext: ReactApplicationContext) :
     /** Seri widget'ı için aynı pencere. */
     @ReactMethod
     fun seriWidgetiniSabitle(promise: Promise) =
-        widgetiSabitle(com.furkanisikay.namazakisi.widget.SeriWidget::class.java, promise)
+        widgetiSabitle(
+            com.furkanisikay.namazakisi.widget.SeriWidget::class.java, promise,
+            android.os.Bundle().apply {
+                putParcelable(AppWidgetManager.EXTRA_APPWIDGET_PREVIEW, SeriGuncelleyici.onizleme(reactApplicationContext))
+            },
+        )
 
-    private fun widgetiSabitle(widget: Class<*>, promise: Promise) {
+    private fun widgetiSabitle(widget: Class<*>, promise: Promise, ekler: android.os.Bundle? = null) {
         try {
             if (android.os.Build.VERSION.SDK_INT < android.os.Build.VERSION_CODES.O) {
                 promise.resolve(false)
@@ -135,7 +140,7 @@ class WidgetVeriModulu(reactContext: ReactApplicationContext) :
                 return
             }
             val saglayici = ComponentName(reactApplicationContext, widget)
-            promise.resolve(yonetici.requestPinAppWidget(saglayici, null, null))
+            promise.resolve(yonetici.requestPinAppWidget(saglayici, ekler, null))
         } catch (e: Throwable) {
             Log.w(TAG, "Widget sabitlenemedi: ${widget.simpleName}", e)
             promise.resolve(false)

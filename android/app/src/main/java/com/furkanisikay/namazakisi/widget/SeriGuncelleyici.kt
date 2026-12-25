@@ -3,9 +3,11 @@ package com.furkanisikay.namazakisi.widget
 import android.app.AlarmManager
 import android.app.PendingIntent
 import android.appwidget.AppWidgetManager
+import android.content.BroadcastReceiver
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
+import android.content.IntentFilter
 import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
@@ -29,8 +31,8 @@ import com.furkanisikay.namazakisi.rakamla
  * (`WidgetVeri.seriKaydet`), burası o anki girişi çizer ve sıradaki girişe TEK alarm kurar.
  *
  * SİMGE yalnız ekran KAPALIYKEN değişir (başlatıcı simgeyi yeniden yerleştirirken kişi görmesin,
- * açık uygulama etkilenmesin). Ekran açıkken değişim bekler: alarm [SIMGE_DENEME_MS] sonra yine
- * dener ve yalnız bu bekleyişte cihazı uyandırır. Önce yeni takma ad açılır, sonra eskisi
+ * açık uygulama etkilenmesin). Ekran açıkken değişim bekler: süreç yaşıyorsa ekran kapanır kapanmaz
+ * uygulanır, yaşamıyorsa alarm [SIMGE_DENEME_MS] sonra yine dener ve yalnız bu bekleyişte cihazı uyandırır. Önce yeni takma ad açılır, sonra eskisi
  * kapanır; tersi, başlatıcının simgeyi ana ekrandan kaldırmasına yol açar.
  */
 object SeriGuncelleyici {
@@ -42,7 +44,7 @@ object SeriGuncelleyici {
     private const val PENCERE_MS = 5_000L
     private const val SIMGE_DENEME_MS = 30 * 60_000L
     /** Bundan dar widget'ta 2×2 düzeni. */
-    private const val GENIS_ESIK_DP = 200f
+    private const val GENIS_ESIK_DP = 240f
     private val NOKTALAR = intArrayOf(
         R.id.seri_nokta_1, R.id.seri_nokta_2, R.id.seri_nokta_3, R.id.seri_nokta_4, R.id.seri_nokta_5,
     )
@@ -60,19 +62,49 @@ object SeriGuncelleyici {
     fun guncelle(context: Context) {
         val uygulama = context.applicationContext
         try {
-            val cizelge = SeriCizelgesi.coz(depo(uygulama).getString(KEY_CIZELGE, null)) ?: return
+            val cizelge = SeriCizelgesi.coz(depo(uygulama).getString(KEY_CIZELGE, null))
             val simdi = System.currentTimeMillis()
-            val giris = SeriCizelgesi.simdiki(cizelge, simdi)
+            val giris = simdikiGiris(uygulama, cizelge, simdi)
             val yonetici = AppWidgetManager.getInstance(uygulama)
             for (id in yonetici.getAppWidgetIds(ComponentName(uygulama, SeriWidget::class.java))) {
                 yonetici.updateAppWidget(id, gorunum(uygulama, yonetici, id, giris))
             }
+            if (cizelge == null) return
             val simgeBekliyor = !simgeyiUygula(uygulama, giris.hal.simge)
+            if (simgeBekliyor) ekranKapaninca(uygulama)
             alarmKur(uygulama, SeriCizelgesi.sonrakiMs(cizelge, simdi), simdi, simgeBekliyor)
         } catch (e: Throwable) {
             // Kilitli açılışta depo okunamaz; BOOT_COMPLETED'da yeniden gelinir.
             Log.w(TAG, "Seri guncellenemedi", e)
         }
+    }
+
+    /** Çizelge yoksa (uygulama henüz açılmadı) sıfırdan canlı seri çizilir. */
+    private fun simdikiGiris(context: Context, cizelge: List<SeriGirisi>?, simdiMs: Long): SeriGirisi =
+        cizelge?.let { SeriCizelgesi.simdiki(it, simdiMs) }
+            ?: SeriGirisi(0, SeriHali.CANLI, 0, 0, context.getString(R.string.widget_seri_adi), null)
+
+    /** "Ana ekrana ekle" penceresindeki önizleme: kişinin kendi serisi. */
+    fun onizleme(context: Context): RemoteViews {
+        val cizelge = SeriCizelgesi.coz(depo(context).getString(KEY_CIZELGE, null))
+        return duzen(context, R.layout.widget_seri, simdikiGiris(context, cizelge, System.currentTimeMillis()))
+    }
+
+    private var ekranDinleyicisi: BroadcastReceiver? = null
+
+    /** ACTION_SCREEN_OFF manifestten dinlenemez; süreç ölürse yerini alarm tutar. */
+    @Synchronized
+    private fun ekranKapaninca(uygulama: Context) {
+        if (ekranDinleyicisi != null) return
+        val dinleyici = object : BroadcastReceiver() {
+            override fun onReceive(context: Context, intent: Intent) {
+                uygulama.unregisterReceiver(this)
+                ekranDinleyicisi = null
+                guncelle(uygulama)
+            }
+        }
+        uygulama.registerReceiver(dinleyici, IntentFilter(Intent.ACTION_SCREEN_OFF))
+        ekranDinleyicisi = dinleyici
     }
 
     private fun depo(context: Context) =

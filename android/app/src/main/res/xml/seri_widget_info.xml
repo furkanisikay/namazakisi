@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Seri widget'ı: 4×2 başlar, 2×2'ye küçülür (`SeriCizici` genişliğe göre düzen seçer).
+<!-- Seri widget'ı: 4×2 başlar, 2×2'ye küçülür (`SeriGuncelleyici` genişliğe göre düzen seçer).
      updatePeriodMillis=0: çizelgenin bir sonraki girişine tek alarm (`SeriGuncelleyici`). -->
 <appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
     android:initialLayout="@layout/widget_seri"

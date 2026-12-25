@@ -373,6 +373,7 @@ function ozellikTohumVerisi({ varyant = 'ozellik', tema = 'acik' } = {}) {
         });
     }
     if (varyant === 'sehir') {
+        depo['@namaz_akisi/konum_takip_ayarlari'] = JSON.stringify({ aktif: true, sonKoordinatlar: { lat: 41.0082, lng: 28.9784 }, sonGuncellemeTarihi: null });
         depo['@namaz_akisi/konum_ayarlari'] = JSON.stringify({
             ...JSON.parse(depo['@namaz_akisi/konum_ayarlari']),
             konumModu: 'oto',

@@ -369,7 +369,7 @@ hazirlik_bitir() {
       saat_kur "$(TZ=Europe/Istanbul date +%m%d%H%M%Y)"
       ;;
     sahur-ani)
-      saat_kur "$(yarinin_imsagi 60)"
+      saat_kur "$(yarinin_imsagi 59)"
       sleep 25
       adb shell cmd statusbar expand-notifications || true
       sleep 4
@@ -380,7 +380,7 @@ hazirlik_bitir() {
       kare "$CIKIS/${PROFIL}-$2/36-teheccud-rehberi.png"
       adb shell input keyevent KEYCODE_HOME || true
       adb shell service call notification 1 >/dev/null 2>&1 || true
-      saat_kur "$(yarinin_imsagi 0)"
+      saat_kur "$(yarinin_imsagi -1)"
       bildirim_karesi "$CIKIS/${PROFIL}-$2/36-sabah-girdi.png"
       saat_kur "$(TZ=Europe/Istanbul date +%m%d%H%M%Y)"
       ;;
