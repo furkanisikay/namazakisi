@@ -225,7 +225,7 @@ describe('SeriHesaplayiciServisi Unit Testleri', () => {
     expect(sonuc.seriDurumu.mevcutSeri).toBe(0);
   });
 
-  test('Toparlanma modunda bir gun kacirilirsa seri tamamen sifirlanmali', () => {
+  test('Toparlanma modunda bir gun kacirilirsa toparlanma bastan sunulur, eski seri kaybolmaz', () => {
     const dun = '2025-12-24';
     const bugun = '2025-12-25';
     jest.setSystemTime(new Date(bugun + 'T12:00:00'));
@@ -247,7 +247,7 @@ describe('SeriHesaplayiciServisi Unit Testleri', () => {
 
     // Duzeltilen bug sayesinde: Eger dun kacirildiysa (fark > 1) toparlanma bozulur
     expect(sonuc.seriDurumu.mevcutSeri).toBe(0);
-    expect(seriOzetiniOlustur(sonuc.seriDurumu).toparlanmaDurumu).toBeNull();
+    expect(seriOzetiniOlustur(sonuc.seriDurumu).toparlanmaDurumu).toMatchObject({ oncekiSeri: 10, tamamlananGun: 0 });
     expect(sonuc.seriBozuldu).toBe(true);
   });
 
@@ -1140,15 +1140,23 @@ describe('SeriHesaplayiciServisi - Kirilan seri eski sayida kalmaz', () => {
     });
   });
 
-  test('toparlanmada gun kacinca 0 gorunur, hak biter, rekor silinmez', () => {
+  test('toparlanmada gun kacinca eski seri silinmez, toparlanma yeniden 0/2den sunulur', () => {
     const toparlanan = seri(22, {
       toparlanmaDurumu: { tamamlananGun: 1, baslangicTarihi: '2026-06-10', hedefGunSayisi: 2, oncekiSeri: 22 },
     });
     const kirik = ilerlet(toparlanan, '2026-06-12').seriDurumu;
-    expect(seriOzetiniOlustur(kirik, ayarlar)).toMatchObject({ mevcutSeri: 0, toparlanmaDurumu: null });
+    expect(seriOzetiniOlustur(kirik, ayarlar)).toMatchObject({
+      mevcutSeri: 0,
+      toparlanmaDurumu: { oncekiSeri: 22, tamamlananGun: 0 },
+    });
     // Bugun dogrudan tam olsa da atlanan gun toparlanmayi tamamlatmaz
     const yeni = ilerlet(toparlanan, '2026-06-12', { '2026-06-12': 5 }).seriDurumu;
-    expect(seriOzetiniOlustur(yeni, ayarlar)).toMatchObject({ mevcutSeri: 1, enUzunSeri: 30, toparlanmaDurumu: null });
+    expect(seriOzetiniOlustur(yeni, ayarlar)).toMatchObject({
+      mevcutSeri: 1,
+      enUzunSeri: 30,
+      toparlanmaDurumu: { oncekiSeri: 22, tamamlananGun: 1 },
+    });
+    expect(gosterilen(ilerlet(toparlanan, '2026-06-13', { '2026-06-12': 5, '2026-06-13': 5 }).seriDurumu)).toBe(24);
   });
 
   test('uygulama acilmadan (bildirim/widget/saat) tamamlanan gunler sayilir, seri kirik gorunmez', () => {

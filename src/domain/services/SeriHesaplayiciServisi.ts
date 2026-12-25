@@ -498,10 +498,9 @@ export const seriHesapla = (
     return sonuc;
   }
 
-  // Toparlanma sirasinda gun kacti ve bugun tam: kurtarma hakki bitti, bugun yeni serinin ilk gunu.
+  // Toparlanma sirasinda gun kacti ve bugun tam: eski seri silinmez, toparlanma bugunden yeniden baslar.
   if (durum.toparlanmaDurumu && seriKirikMi(durum, bugun)) {
-    durum = { ...bosSeriDurumuOlustur(), enUzunSeri: durum.enUzunSeri };
-    sonuc.seriBozuldu = true;
+    durum = { ...durum, mevcutSeri: durum.toparlanmaDurumu.oncekiSeri, toparlanmaDurumu: null };
   }
 
   // ==================== TOPARLANMA MODUNDA MI? ====================
@@ -774,10 +773,8 @@ export const seriOzetiniOlustur = (
   const durum = seriDurumu || bosSeriDurumuOlustur();
   let { toparlanmaDurumu, mevcutSeri } = durum;
   if (durum.kirikKontrolGunu) {
-    toparlanmaDurumu =
-      !toparlanmaDurumu && mevcutSeri >= TOPARLANMA_ALT_SINIRI
-        ? toparlanmaModunuBaslat(mevcutSeri, ayarlar)
-        : null;
+    const eskiSeri = toparlanmaDurumu?.oncekiSeri ?? mevcutSeri;
+    toparlanmaDurumu = eskiSeri >= TOPARLANMA_ALT_SINIRI ? toparlanmaModunuBaslat(eskiSeri, ayarlar) : null;
     mevcutSeri = 0;
   } else if (toparlanmaDurumu) {
     mevcutSeri = toparlanmaDurumu.tamamlananGun;

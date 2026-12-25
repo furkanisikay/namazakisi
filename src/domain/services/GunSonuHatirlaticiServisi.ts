@@ -63,6 +63,7 @@ import { ozelGunSuzgeciniOku } from '../../data/local/LocalOzelGunOkuyucu';
 import { bildirimKategorileriniGarantile } from './bildirimKategorileri';
 import { muhafizPlaniDinleyicisiniAyarla } from './muhafizPlaniGozlemcisi';
 import { koordinattanImsakSaglayici } from './SeriSayacHazirlayici';
+import { yasayanSeriyiGuncelle } from './YasayanSeriServisi';
 
 /** Planin okudugu ayarlar (`SeriAyarlari` ile yapisal uyumlu). */
 export interface GunSonuAyarlari extends GunSonuPlanAyarlari {
@@ -157,7 +158,8 @@ export async function gunSonuHatirlatmalariniGuncelle(
   const onceki = surenPlanlama ?? Promise.resolve();
   const bu = onceki
     .catch(() => { /* onceki turun hatasi bu turu dusurmez */ })
-    .then(() => planlamayiCalistir(imsakKaynagi, ayarlar, simdi, okuyucu));
+    .then(() => planlamayiCalistir(imsakKaynagi, ayarlar, simdi, okuyucu))
+    .finally(() => yasayanSeriyiGuncelle(simdi, okuyucu));
 
   surenPlanlama = bu;
   try {
