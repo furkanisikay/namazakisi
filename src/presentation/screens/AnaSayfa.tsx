@@ -1200,7 +1200,8 @@ export const AnaSayfa: React.FC = () => {
           lat={konumAyarlari.koordinatlar?.lat}
           lng={konumAyarlari.koordinatlar?.lng}
           gunTarihiIso={sayfaTarihi}
-          okumaAnahtari={`${sayfaTarihi}_${tamamlanan}`}
+          // Dünün işareti (sabah kartı, bildirim) da çizelgeyi değiştirir.
+          okumaAnahtari={`${sayfaTarihi}_${tamamlanan}_${dunKaydi?.namazlar.filter((n) => n.tamamlandi).length ?? 0}`}
           uzat={ucSutun}
         />
       ) : undefined;
