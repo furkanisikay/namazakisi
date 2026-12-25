@@ -71,15 +71,6 @@ jest.mock('../../../domain/services/BildirimServisi', () => ({
   },
 }));
 
-// KonumYoneticiServisi mock
-jest.mock('../../../domain/services/KonumYoneticiServisi', () => ({
-  KonumYoneticiServisi: {
-    getInstance: jest.fn(() => ({
-      sonrakiGunImsakVaktiGetir: jest.fn(() => null),
-    })),
-  },
-}));
-
 // ==================== YARDIMCI ====================
 
 function storeOlustur() {

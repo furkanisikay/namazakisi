@@ -187,8 +187,7 @@ export const seriAyarlariniGuncelle = createAsyncThunk(
     // kurulur (ozel gunler atlanir); eski DAILY kimligi her turda iptal edilir.
     //
     // Imsak kaynagi: uygulama icinde hidrate edilen `NamazVaktiHesaplayiciServisi`
-    // (`uygulamaImsakSaglayici`) — eski `KonumYoneticiServisi` uretimde HIC
-    // doldurulmuyordu ve bildirim daima 04:00 fallback'ine dusuyordu.
+    // (`uygulamaImsakSaglayici`).
     await gunSonuHatirlatmalariniGuncelle(uygulamaImsakSaglayici, yeniAyarlar);
 
     return yeniAyarlar;

@@ -27,7 +27,7 @@ Geçmiyorsa iş **bitmemiştir** — düzelt, çözemiyorsan açıkça raporla. 
 ## Proje yapısı
 - `src/core/` — saf çekirdek: sabitler, tema, util, tipler, kurallar (React/native import ETMEZ; zaman `simdi: Date` ile enjekte edilir).
 - `src/domain/` — servisler, iş kuralı (**store'a BAĞIMLI OLMAMALI**; tipleri yerelleştir, yapısal uyum yeter). Arka planda (headless görev) Redux yoktur → servisler ham depolamadan okur.
-- `src/data/local/` — veri erişimi. **Tüm AsyncStorage erişimi `Depolama.ts` üzerinden** (anahtar-bazlı atomik yazma kuyruğu, `guncelle` = read-modify-write).
+- `src/data/local/` — veri erişimi. **Tüm AsyncStorage erişimi `Depolama.ts` üzerinden** (anahtar-bazlı atomik yazma kuyruğu, `guncelle` = read-modify-write). Oku-değiştir-yaz'ı `getItem` + `setItem` ile KURMA: art arda iki işlem birbirinin kaydını ezer.
 - `src/presentation/` — ekranlar, bileşenler, store (slice'lar `*Yukle` / `*Guncelle` deseni, kalıcılık thunk içinde), hooks.
 - `src/navigation/AppNavigator.tsx` — Tab + Stack (ayar sayfaları `AyarlarStack` içinde).
 - `modules/` (yerel Expo modülleri), `android/` (native, git'te), `wear/`, `tv/`, `targets/` + `plugins/` (iOS), `scripts/`. Testler her katmanda `__tests__/` içinde.

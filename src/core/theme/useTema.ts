@@ -3,8 +3,7 @@
  * Tema context'ine kolay erisim
  */
 
-import { useContext, useMemo, useCallback } from 'react';
-import { StyleSheet, type ImageStyle, type TextStyle, type ViewStyle } from 'react-native';
+import { useContext, useMemo } from 'react';
 import { TemaContext } from './TemaContext';
 
 /**
@@ -19,29 +18,6 @@ export const useTema = () => {
   }
 
   return context;
-};
-
-/** RN 0.87'nin katı tip API'si `StyleSheet.NamedStyles`'ı dışa vermez; aynı şekil burada. */
-type AdliStiller<T> = { [P in keyof T]: ViewStyle | TextStyle | ImageStyle };
-
-/**
- * Stil olusturma hook'u
- * Tema degerlerine gore dinamik stiller olusturur
- * NOT: stilOlusturucu fonksiyonu useCallback ile sarmalanmali
- */
-export const useTemaliStiller = <T extends AdliStiller<T>>(
-  stilOlusturucu: (tema: ReturnType<typeof useTema>) => T
-): T => {
-  const temaContext = useTema();
-
-  // stilOlusturucu dependency'den cikarildi cunku her renderda yeni referans olusturur
-  // Bu sekilde sadece tema degistiginde stiller yeniden hesaplanir
-  const stiller = useMemo(() => {
-    return StyleSheet.create(stilOlusturucu(temaContext));
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [temaContext]);
-
-  return stiller;
 };
 
 /**

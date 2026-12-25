@@ -41,8 +41,7 @@ const guvenliCagir = (saglayici: ImsakSaglayici, tarih: Date): Date | null => {
 /**
  * SU ANDAN SONRAKI ILK imsak.
  *
- * Eski `KonumYoneticiServisi.sonrakiGunImsakVaktiGetir` KOSULSUZ yarinin
- * fajr'ini donduruyordu; saat 02:00'de seri gununun gercek sonu BUGUNUN
+ * KOSULSUZ yarinin fajr'i YANLISTIR: saat 02:00'de seri gununun gercek sonu BUGUNUN
  * imsagidir (~3,5 saat), yarininki degil (~27,5 saat) → sayac bir gun ileriyi
  * sayar, gun sonu bildirimi de yanlis gune kurulurdu.
  *

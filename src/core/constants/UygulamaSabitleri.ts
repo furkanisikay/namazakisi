@@ -367,51 +367,7 @@ export const DEPOLAMA_ANAHTARLARI = {
   ESITLEME_TERCIHLERI: '@namaz_akisi/esitleme_tercihleri',
 } as const;
 
-// Tarih formatlari
-export const TARIH_FORMATLARI = {
-  ISO: 'yyyy-MM-dd',
-  GORUNUM: 'dd MMMM yyyy',
-  GUN_ADI: 'EEEE',
-  KISA: 'dd/MM/yyyy',
-} as const;
-
-// Istatistik periyotlari
-export const ISTATISTIK_PERIYOTLARI = {
-  HAFTALIK: 7,
-  AYLIK: 30,
-} as const;
-
-// Performans esikleri
-export const PERFORMANS_ESIKLERI = {
-  MUKEMMEL: 100,
-  COK_IYI: 80,
-  IYI: 60,
-  ORTA: 40,
-} as const;
-
-// Google OAuth ayarlari
-// NOT: Bu degerleri Google Cloud Console'dan alin
-// https://console.cloud.google.com/apis/credentials
-export const GOOGLE_OAUTH = {
-  // Expo Go ve web icin
-  WEB_CLIENT_ID: '658761433733-maut0baqrkvqbf44qlultmf56qidh0se.apps.googleusercontent.com',
-  // Android icin (package: com.furkanisikay.namazakisi)
-  ANDROID_CLIENT_ID: 'YOUR_ANDROID_CLIENT_ID',
-  // iOS icin (bundle: com.furkanisikay.namazakisi)
-  IOS_CLIENT_ID: 'YOUR_IOS_CLIENT_ID',
-} as const;
-
 // ==================== SERI SISTEMI SABITLERI ====================
-
-/**
- * Seri hedef gun sayilari
- */
-export const SERI_HEDEF_GUNLERI = {
-  ILK_HAFTA: 7,
-  ALISKANLIK: 21,
-  KARARLILIK: 60,
-  EFSANE: 90,
-} as const;
 
 /**
  * Varsayilan seri ayarlari

@@ -48,9 +48,6 @@ export const KAZA_VAKTI_ADI: Record<KazaVakti, KazaNamazAdi> = {
 const KAZA_VAKTI_GORUNEN: Readonly<Record<KazaVakti, string>> = canli((s) => s.kaza.adlar);
 export const kazaVaktiGoster = (v: KazaVakti): string => KAZA_VAKTI_GORUNEN[v];
 
-/** Cümle içinde küçük harfli ad, etkin dilde (sözlük — `toLowerCase` 'İ'yi bozar). */
-export const KAZA_VAKTI_KUCUK: Readonly<Record<KazaVakti, string>> = canli((s) => s.kaza.kucuk);
-
 /** Ad → kod (namaz kaydı anahtarları ve eski `KazaDurumu.namazlar[].namazAdi`). */
 export const KAZA_ADINDAN_VAKTE: Record<string, KazaVakti> = {
   Sabah: 'sabah',
