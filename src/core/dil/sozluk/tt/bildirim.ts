@@ -3,7 +3,7 @@ import type { Sozluk } from '../tr';
 
 /** İbadete çağrı (cuma, mescit, takvim, yatsı) "син" + emir; işaretleme/muhasebe küçük "сез". Başlıkta süre "мин". */
 export const bildirim: Sozluk['bildirim'] = {
-  eylem: { kildim: '✅ Укыдым', kazayaEkle: 'Казага өстәү', inceleyin: 'Карап чыгу' },
+  eylem: { kildim: 'Укыдым', kazayaEkle: 'Казага өстәү', inceleyin: 'Карап чыгу' },
   kanal: {
     genel: 'Гомуми хәбәрнамәләр',
     muhafiz: 'Намаз сакчысы',

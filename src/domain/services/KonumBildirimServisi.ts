@@ -14,8 +14,10 @@ import * as Notifications from 'expo-notifications';
 import { BILDIRIM_SABITLERI } from '../../core/constants/UygulamaSabitleri';
 import {
     KonumAdiGirdisi,
+    konumAdiMetni,
     konumDegisimBildirimMetni,
 } from '../../core/konum/konumDegisimBildirimi';
+import { konumKarti } from '../../core/bildirim/bildirimKarti';
 import { Logger } from '../../core/utils/Logger';
 import { metin } from '../../core/dil/aktifDil';
 
@@ -47,7 +49,7 @@ export async function konumDegisimBildirimiGonder(yeniAdres: KonumAdiGirdisi): P
             content: {
                 title: baslik,
                 body: govde,
-                data: { tip: 'konum_degisti' },
+                data: { tip: 'konum_degisti', ...(android ? { kart: konumKarti(konumAdiMetni(yeniAdres)) } : {}) },
             },
             // iOS'ta kanal yok: anında gönderim (bölge takibi iPhone'da da arka planda çalışır).
             trigger: android ? { channelId: KANAL_ID } : null,

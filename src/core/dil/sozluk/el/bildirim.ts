@@ -3,7 +3,7 @@ import type { Sozluk } from '../tr';
 
 /** Bildirim düğmeleri kısa; ibadete çağrı 2. çoğul kibar emir, zamirsiz. "!" yok. */
 export const bildirim: Sozluk['bildirim'] = {
-  eylem: { kildim: '✅ Προσευχήθηκα', kazayaEkle: 'Στις αναπληρώσεις', inceleyin: 'Έλεγχος' },
+  eylem: { kildim: 'Προσευχήθηκα', kazayaEkle: 'Στις αναπληρώσεις', inceleyin: 'Έλεγχος' },
   kanal: {
     genel: 'Γενικές ειδοποιήσεις',
     muhafiz: 'Φύλακας προσευχής',

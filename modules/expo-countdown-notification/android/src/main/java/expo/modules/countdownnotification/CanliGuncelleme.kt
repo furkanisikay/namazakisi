@@ -316,7 +316,7 @@ object CanliGuncelleme {
             ?: CanliGuncellemeKurallari.kartBasligi(d.baslik)
         val metin = rakamlariYerellestir(d.kart?.metin ?: d.metin, sifir)
         val builder = Notification.Builder(context, kanal)
-            .setSmallIcon(CountdownNotificationHelper.smallIconRes(context, d.kucukIkon))
+            .setSmallIcon(if (d.kucukIkon.isEmpty()) context.applicationInfo.icon else CountdownNotificationHelper.smallIconRes(context, d.kucukIkon))
             .setContentTitle(rakamlariYerellestir(baslik, sifir))
             .setContentText(metin)
             .setOngoing(true)
@@ -446,7 +446,7 @@ object CanliGuncelleme {
         }
     }
 
-    private fun kildimPendingIntent(context: Context, id: String, tarih: String, vakit: String): PendingIntent {
+    fun kildimPendingIntent(context: Context, id: String, tarih: String, vakit: String): PendingIntent {
         val intent = Intent(context, CountdownReceiver::class.java).apply {
             action = CountdownReceiver.ACTION_KILDIM
             putExtra(CountdownReceiver.EXTRA_ID, id)

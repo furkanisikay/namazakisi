@@ -16,6 +16,8 @@
  *
  * Saate HAL EKİ EKLENMEZ ("11:47'ye" okunuşa göre değişir) → "… saatine kadar".
  */
+import { vakitSonuCumlesi } from '../data/davetSozleri';
+import { davetSozu, ikiSatir } from '../icerik/davetSozu';
 import type { PencereYonu } from '../muhafiz/pencereTipleri';
 import { bicim, canli, metin, sayili } from '../dil/aktifDil';
 import { hadisGosterilir } from '../icerik/nassDili';
@@ -80,6 +82,12 @@ export function nafileBildirimMetni(g: NafileMetinGirdisi): { baslik: string; go
     const son = saatMetni(g.son);
     const { ilk, giris, dk, sonUcteBirGirdi } = baglamCoz(g);
     const m = metin().nafile.bildirim;
+    // `son` nafilenin gününü taşır (teheccüdde imsağın günü); sonraki tetik başka söz söyler.
+    const soz = davetSozu(g.tur, g.son, ilk ? 0 : dk);
+    if (soz) {
+        const baslik = { kusluk: m.kuslukBaslik, evvabin: m.evvabinBaslik, teheccud: sonUcteBirGirdi && !g.uyandirma ? m.sonUcteBaslik : m.teheccudBaslik };
+        return { baslik: baslik[g.tur], govde: `${ikiSatir(soz)} ${vakitSonuCumlesi(son)}` };
+    }
     switch (g.tur) {
         case 'kusluk':
             if (!ilk) {

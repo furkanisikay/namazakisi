@@ -5,6 +5,7 @@
  * (İstanbul). Sabit "bugün" yazılmaz: plan `bugunIso` ve `simdi` ile çağrılır,
  * servis testi `bugunuAl()` kullanır.
  */
+import { sozuAyir } from '../../../core/icerik/davetSozu';
 import * as Notifications from 'expo-notifications';
 import { Platform } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -24,7 +25,6 @@ import { nafileAdimi, nafileCozulemeyenSesleriDusur } from '../../../core/nafile
 import { ALARM_KANAL_TABANI, alarmKanalIdOlustur } from '../../../core/muhafiz/alarmYuku';
 import { muhafizKanalIdOlustur } from '../../../core/muhafiz/sesKimligi';
 import { gununNafilePencereleri } from '../../../core/nafile/gunVakitleri';
-import { NAFILE_NASLARI } from '../../../core/nafile/nafileMetinleri';
 import { nafileAnonsAlarmiKurarMi } from '../../../core/nafile/nafilePlani';
 import { BILDIRIM_SABITLERI, DEPOLAMA_ANAHTARLARI } from '../../../core/constants/UygulamaSabitleri';
 import { bugunuAl, gunEkle } from '../../../core/utils/TarihYardimcisi';
@@ -95,16 +95,16 @@ const ayar = (d: Partial<NafileAyarlari> = {}): NafileAyarlari => ({ ...VARSAYIL
 
 const saat = (t: Date) => `${String(t.getHours()).padStart(2, '0')}:${String(t.getMinutes()).padStart(2, '0')}`;
 
-describe('GÖÇ: eski kayıt göçten sonra BİREBİR aynı planı üretir (issue #273 nöbetçisi)', () => {
+describe('GÖÇ: eski kayıt göçten sonra aynı zaman ve günlerle planı üretir (issue #273 nöbetçisi)', () => {
     const gunBasi = new Date(gununNafilePencereleri(ISTANBUL, GUN)[0].baslangic.getTime() - 3 * 60 * DK);
 
-    it('gündüz (kuşluk 5 dk + evvâbîn 15 dk): zaman, gün ve metin eskisiyle aynı', () => {
+    it('gündüz (kuşluk 5 dk + evvâbîn 15 dk): zaman ve gün eskisiyle aynı, gövde sözle başlar', () => {
         const ayarlar = eskiKayit({
             hatirlatmalar: { kusluk: { aktif: true, ofsetDk: 5 }, evvabin: { aktif: true, ofsetDk: 15 } },
         });
         const plan = nafilePlaniOlustur(ISTANBUL, ayarlar, gunBasi, GUN);
         // Eski üretici (dondurulmuş): bugün + 2 gün, pencere başı + ofset, tek bildirim.
-        const beklenen: { tur: string; zaman: number; govde: string }[] = [];
+        const beklenen: { tur: string; zaman: number }[] = [];
         for (let i = 0; i < 3; i++) {
             const iso = gunEkle(GUN, i);
             for (const p of gununNafilePencereleri(ISTANBUL, iso)) {
@@ -112,25 +112,24 @@ describe('GÖÇ: eski kayıt göçten sonra BİREBİR aynı planı üretir (issu
                     beklenen.push({
                         tur: 'kusluk',
                         zaman: p.baslangic.getTime() + 5 * DK,
-                        govde: `Kuşluk vakti girdi. İki rekât için güzel bir an; vakit ${saat(p.bitis)} saatine kadar sürer.\n${NAFILE_NASLARI.kusluk}`,
                     });
                 }
                 if (p.tur === 'evvabin') {
                     beklenen.push({
                         tur: 'evvabin',
                         zaman: p.baslangic.getTime() + 15 * DK,
-                        govde: `Akşam namazından sonra evvâbîn için güzel bir an. Yatsı vakti ${saat(p.bitis)}.`,
                     });
                 }
             }
         }
         beklenen.sort((a, b) => a.zaman - b.zaman);
-        expect(plan.map((p) => ({ tur: p.tur, zaman: p.zaman.getTime(), govde: p.govde }))).toEqual(beklenen);
+        expect(plan.map((p) => ({ tur: p.tur, zaman: p.zaman.getTime() }))).toEqual(beklenen);
+        for (const p of plan) expect(sozuAyir(p.govde)).not.toBeNull();
         // Göçmüş adım yalnız bildirimdir: sesli anons göçle AÇILMAZ (rıza uydurulamaz).
         expect(plan.every((p) => !nafileAnonsAlarmiKurarMi(p))).toBe(true);
     });
 
-    it('teheccüd imsaktan önce 60 dk → imsak − 60 dk, metin aynı', () => {
+    it('teheccüd imsaktan önce 60 dk → imsak − 60 dk, gövde sözle başlar', () => {
         const ayarlar = eskiKayit({ teheccud: { aktif: true, hedef: 'imsaktanOnce', imsaktanOnceDk: 60, uyandirma: false } });
         const plan = nafilePlaniOlustur(ISTANBUL, ayarlar, gunBasi, GUN);
         expect(plan).toHaveLength(7);
@@ -138,11 +137,11 @@ describe('GÖÇ: eski kayıt göçten sonra BİREBİR aynı planı üretir (issu
             const pencere = gununNafilePencereleri(ISTANBUL, p.tarih)[2];
             expect(p.zaman.getTime()).toBe(pencere.bitis.getTime() - 60 * DK);
             expect(p.baslik).toBe('Teheccüd vakti');
-            expect(p.govde).toBe('İmsaka 60 dakika kaldı. Teheccüd için güzel bir vakit.');
+            expect(sozuAyir(p.govde)).not.toBeNull();
         }
     });
 
-    it('teheccüd son üçte bir + uyandırma → her gece iki hatırlatma (3 dk arayla), en fazla 1 dk kayma, metin aynı', () => {
+    it('teheccüd son üçte bir + uyandırma → her gece iki hatırlatma (3 dk arayla), en fazla 1 dk kayma', () => {
         const ayarlar = eskiKayit({ teheccud: { aktif: true, hedef: 'sonUcteBir', imsaktanOnceDk: 60, uyandirma: true } });
         const plan = nafilePlaniOlustur(ISTANBUL, ayarlar, gunBasi, GUN);
         expect(plan).toHaveLength(14);
@@ -155,9 +154,7 @@ describe('GÖÇ: eski kayıt göçten sonra BİREBİR aynı planı üretir (issu
             expect(plan[i + 1].zaman.getTime() - plan[i].zaman.getTime()).toBe(3 * DK);
             for (const p of [plan[i], plan[i + 1]]) {
                 expect(p.uyandirma).toBe(true);
-                expect(p.govde).toBe(
-                    `Kalk; gecenin son üçte biri girdi. İmsak vakti ${saat(pencere.bitis)}.\n${NAFILE_NASLARI.teheccud}`
-                );
+                expect(sozuAyir(p.govde)).not.toBeNull();
             }
         }
     });
@@ -194,7 +191,7 @@ describe('nafilePlaniOlustur (adımlı model)', () => {
         expect(new Set(plan.map((p) => p.id)).size).toBe(plan.length);
     });
 
-    it('tekrarlı adım bir sonraki adıma kadar sürer; nass yalnız her adımın İLK tetiğinde', () => {
+    it('tekrarlı adım bir sonraki adıma kadar sürer; art arda tetikler farklı söz söyler', () => {
         const kusluk = gunduz({
             adimlar: [nafileAdimi(5, { herDk: 30 }), nafileAdimi(125)],
         });
@@ -209,8 +206,7 @@ describe('nafilePlaniOlustur (adımlı model)', () => {
         const p = gununNafilePencereleri(ISTANBUL, GUN)[0];
         const dakikalar = plan.map((x) => (x.zaman.getTime() - p.baslangic.getTime()) / DK);
         expect(dakikalar).toEqual([5, 35, 65, 95, 125]);
-        const nassli = plan.filter((x) => x.govde.includes(NAFILE_NASLARI.kusluk)).map((x) => (x.zaman.getTime() - p.baslangic.getTime()) / DK);
-        expect(nassli).toEqual([5, 125]);
+        for (let i = 1; i < plan.length; i++) expect(plan[i].govde).not.toBe(plan[i - 1].govde);
     });
 
     it('çıkış yönü: eşik pencereden uzunsa (pencere öncesi) o gün planlanmaz', () => {
@@ -375,7 +371,7 @@ describe('NafileHatirlatmaServisi', () => {
             expect(planla.mock.calls.length).toBeGreaterThan(0);
             for (const [istek] of planla.mock.calls) {
                 expect(istek.identifier.startsWith(NAFILE_ID_ONEKI)).toBe(true);
-                expect(istek.content.data).toEqual({ tip: 'nafile', tur: 'kusluk', tarih: expect.any(String) });
+                expect(istek.content.data).toEqual({ kart: expect.any(Object), tip: 'nafile', tur: 'kusluk', tarih: expect.any(String) });
                 expect(istek.content.categoryIdentifier).toBe(BILDIRIM_SABITLERI.KATEGORI.MUHAFIZ);
                 // Ortak kanal uzayı: varsayılan ses, titreşimsiz → taban `muhafiz` kanalı.
                 expect(istek.trigger.channelId).toBe(BILDIRIM_SABITLERI.KANALLAR.MUHAFIZ);

@@ -231,7 +231,7 @@ hazirlik_uygula() {
       adb shell cmd alarm set-timezone Asia/Baku >/dev/null 2>&1 \
         || adb shell service call alarm 3 s16 Asia/Baku >/dev/null 2>&1 || true
       ;;
-    sabah|gece-sorusu|gece-kildim)
+    sabah|gece-sorusu|gece-kildim|gece-uzaktan)
       # Sabah sorusu ogle girince kapanir: saat bugunun 09:30'una alinir. hazirlik_bitir geri alir.
       saat_kur "$(TZ=Europe/Istanbul date +%m%d0930%Y)"
       ;;
@@ -248,6 +248,7 @@ hazirlik_uygula() {
       adb shell ime disable "$ESKI_KLAVYE" >/dev/null 2>&1 || true
       echo "klavye kapatildi: $ESKI_KLAVYE"
       ;;
+    bildirim-kartlari) ;; # is hazirlik_bitir'de: uygulama bir kez acildiktan sonra
     *) echo "UYARI: bilinmeyen hazirlik $1" ;;
   esac
 }
@@ -273,6 +274,9 @@ hazirlik_bitir() {
       adb exec-out screencap -p > "$CIKIS/${PROFIL}-$2/46-katlanabilir-masaustu.png" || true
       adb emu sensor set hinge-angle0 180 || true
       adb shell settings delete global display_features || true
+      ;;
+    bildirim-kartlari)
+      bash scripts/android-bildirim-kartlari.sh "$PAKET" "$CIKIS/${PROFIL}-$2/bildirim" "$2" || echo "UYARI: bildirim kartlari cekilemedi"
       ;;
     animasyon-acik)
       for a in window_animation_scale transition_animation_scale animator_duration_scale; do
@@ -334,7 +338,8 @@ hazirlik_bitir() {
       bildirim_karesi "$CIKIS/${PROFIL}-$2/32-bildirim-gun-sonu.png"
       saati_geri_al
       ;;
-    gece-kildim)
+    gece-kildim|gece-uzaktan)
+      EK=$([ "$1" = gece-uzaktan ] && echo 34-uzaktan || echo 34)
       # Surec oldurulur (`am kill`; `force-stop` alarmlari da silerdi), sonra bildirimdeki dugmeye basilir.
       adb shell input keyevent KEYCODE_HOME || true
       saat_kur "$(TZ=Europe/Istanbul date +%m%d2305%Y)"
@@ -342,29 +347,34 @@ hazirlik_bitir() {
       adb shell service call notification 1 >/dev/null 2>&1 || true
       adb shell am kill "$PAKET" || true
       saat_kur "$(TZ=Europe/Istanbul date +%m%d2350%Y)"
-      bildirim_karesi "$CIKIS/${PROFIL}-$2/34-once.png"
+      bildirim_karesi "$CIKIS/${PROFIL}-$2/$EK-once.png"
       adb shell am kill "$PAKET" || true
       sleep 2
       echo "basmadan once surec: $(adb shell pidof "$PAKET" || echo yok)"
-      adb shell cmd statusbar expand-notifications || true
-      sleep 4
-      adb shell uiautomator dump /sdcard/panel.xml >/dev/null 2>&1 || true
-      adb pull /sdcard/panel.xml /tmp/panel.xml >/dev/null 2>&1 || true
-      yer=$(node -e 'const s=require("fs").readFileSync("/tmp/panel.xml","utf8");const d=(s.match(/<node [^>]*>/g)||[]).find(x=>/text="[^"]*Kıldım"/.test(x));const b=d&&d.match(/bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/);if(b)console.log((+b[1]+ +b[3])/2|0,(+b[2]+ +b[4])/2|0)' || true)
-      if [ -n "$yer" ]; then adb shell input tap $yer; else echo "UYARI: Kıldım dugmesi bulunamadi"; fi
+      if [ "$1" = gece-uzaktan ]; then
+        # Saat ya da bilgisayar gibi: ekrandaki karta degil, bildirimin kendi dugmesine basilir.
+        adb shell am broadcast --include-stopped-packages -n "$PAKET/com.furkanisikay.namazakisi.onizleme.KartOnizlemeAlici" --es uzaktanBas Kıldım || true
+      else
+        adb shell cmd statusbar expand-notifications || true
+        sleep 4
+        adb shell uiautomator dump /sdcard/panel.xml >/dev/null 2>&1 || true
+        adb pull /sdcard/panel.xml /tmp/panel.xml >/dev/null 2>&1 || true
+        yer=$(node -e 'const s=require("fs").readFileSync("/tmp/panel.xml","utf8");const d=(s.match(/<node [^>]*>/g)||[]).find(x=>/text="[^"]*Kıldım"/.test(x));const b=d&&d.match(/bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/);if(b)console.log((+b[1]+ +b[3])/2|0,(+b[2]+ +b[4])/2|0)' || true)
+        if [ -n "$yer" ]; then adb shell input tap $yer; else echo "UYARI: Kıldım dugmesi bulunamadi"; fi
+      fi
       sleep 20
-      adb exec-out screencap -p > "$CIKIS/${PROFIL}-$2/34-basinca.png" || true
+      adb exec-out screencap -p > "$CIKIS/${PROFIL}-$2/$EK-basinca.png" || true
       adb shell cmd statusbar collapse || true
       # Uygulama acilmadan once kayit: yalniz namaz gunleri.
       adb exec-out run-as "$PAKET" cat databases/RKStorage > /tmp/rk.db || true
       adb exec-out run-as "$PAKET" cat databases/RKStorage-wal > /tmp/rk.db-wal 2>/dev/null || true
       python3 -c 'import sqlite3
-for s in sqlite3.connect("/tmp/rk.db").execute("select key,value from catalystLocalStorage where key like \"namaz_gun_%\" order by key desc limit 2"): print(*s)' > "$CIKIS/${PROFIL}-$2/34-kayit.txt" 2>&1 || true
-      cat "$CIKIS/${PROFIL}-$2/34-kayit.txt"
+for s in sqlite3.connect("/tmp/rk.db").execute("select key,value from catalystLocalStorage where key like \"namaz_gun_%\" order by key desc limit 2"): print(*s)' > "$CIKIS/${PROFIL}-$2/$EK-kayit.txt" 2>&1 || true
+      cat "$CIKIS/${PROFIL}-$2/$EK-kayit.txt"
       saat_kur "$(TZ=Europe/Istanbul date -d tomorrow +%m%d0930%Y)"
       adb shell monkey -p "$PAKET" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1 || true
       sleep 30
-      adb exec-out screencap -p > "$CIKIS/${PROFIL}-$2/34-ertesi-sabah.png" || true
+      adb exec-out screencap -p > "$CIKIS/${PROFIL}-$2/$EK-ertesi-sabah.png" || true
       saati_geri_al
       ;;
     latin-klavye)

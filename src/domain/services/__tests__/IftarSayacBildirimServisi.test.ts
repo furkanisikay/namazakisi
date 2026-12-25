@@ -1,4 +1,5 @@
 import notifee from '@notifee/react-native';
+import * as Notifications from 'expo-notifications';
 import { BILDIRIM_SABITLERI } from '../../../core/constants/UygulamaSabitleri';
 
 jest.mock('@notifee/react-native', () => ({
@@ -19,6 +20,15 @@ jest.mock('@notifee/react-native', () => ({
   AndroidNotificationSetting: { NOT_SUPPORTED: -1, DISABLED: 0, ENABLED: 1 },
   AndroidImportance: { LOW: 2, DEFAULT: 3, HIGH: 4 },
   AndroidStyle: { BIGTEXT: 0 },
+}));
+
+jest.mock('expo-notifications', () => ({
+  SchedulableTriggerInputTypes: { DATE: 'date' },
+  scheduleNotificationAsync: jest.fn().mockResolvedValue('id'),
+  getAllScheduledNotificationsAsync: jest.fn().mockResolvedValue([]),
+  getPresentedNotificationsAsync: jest.fn().mockResolvedValue([]),
+  cancelScheduledNotificationAsync: jest.fn().mockResolvedValue(undefined),
+  dismissNotificationAsync: jest.fn().mockResolvedValue(undefined),
 }));
 
 jest.mock('react-native', () => ({ Platform: { OS: 'android' } }));
@@ -77,6 +87,12 @@ function saatiDondur(isoYerel: string): void {
   MockDate.prototype = OriginalDate.prototype;
   global.Date = MockDate;
 }
+
+/** "Vakit girdi" bildirimi expo ile planlanır (resimli kartı native servis giydirir). */
+const vakitGirdileri = () =>
+  (Notifications.scheduleNotificationAsync as jest.Mock).mock.calls
+    .map((c) => c[0])
+    .filter((b) => (b.identifier as string).endsWith('_vakitgirdi'));
 
 describe('IftarSayacBildirimServisi', () => {
   beforeEach(() => {
@@ -168,10 +184,8 @@ describe('IftarSayacBildirimServisi', () => {
     const triggerCalls = (notifee.createTriggerNotification as jest.Mock).mock.calls;
     const triggerIds = triggerCalls.map((call: any[]) => call[0].id as string);
 
-    const vakitGirdiIds = triggerIds.filter((id: string) => id.endsWith('_vakitgirdi'));
     const bitisIds = triggerIds.filter((id: string) => id.endsWith('_bitis'));
 
-    expect(vakitGirdiIds.length).toBeGreaterThan(0);
     expect(bitisIds.length).toBeGreaterThan(0);
 
     // Tum ID'ler birbirinden farkli olmali (asama cakismasi olmamali)
@@ -180,15 +194,29 @@ describe('IftarSayacBildirimServisi', () => {
 
     // Trigger zamanlarini ID son-ekine gore esle (sira varsayma) ve fiziki kurali dogrula:
     // vakit-girdi bildirimi TAM ezan vaktinde (maghrib), temizleme ise ezandan 10 dk sonra planlanmali.
-    const vakitGirdiCall = triggerCalls.find((c: any[]) => (c[0].id as string).endsWith('_vakitgirdi'));
+    const [vakitGirdi] = vakitGirdileri();
     const bitisCall = triggerCalls.find((c: any[]) => (c[0].id as string).endsWith('_bitis'));
 
-    expect(vakitGirdiCall?.[1]).toEqual(
-      expect.objectContaining({ timestamp: mockPrayerTimes.maghrib.getTime() })
-    );
+    expect(vakitGirdi.trigger.date.getTime()).toBe(mockPrayerTimes.maghrib.getTime());
     expect(bitisCall?.[1]).toEqual(
       expect.objectContaining({ timestamp: mockPrayerTimes.maghrib.getTime() + 10 * 60 * 1000 })
     );
+  });
+
+  it('temizleme: expo tarafindaki vakit girdi bildirimleri (planli + gosterilen) yalniz bu servisinkilerse kalkar', async () => {
+    (Notifications.getAllScheduledNotificationsAsync as jest.Mock).mockResolvedValueOnce([
+      { identifier: 'iftar_sayac_2026-02-19_vakitgirdi' },
+      { identifier: 'muhafiz_ogle' },
+    ]);
+    (Notifications.getPresentedNotificationsAsync as jest.Mock).mockResolvedValueOnce([
+      { request: { identifier: 'iftar_sayac_2026-02-19_vakitgirdi' } },
+      { request: { identifier: 'muhafiz_ogle' } },
+    ]);
+
+    await IftarSayacBildirimServisi.getInstance().tumBildirimleriniTemizle();
+
+    expect((Notifications.cancelScheduledNotificationAsync as jest.Mock).mock.calls).toEqual([['iftar_sayac_2026-02-19_vakitgirdi']]);
+    expect((Notifications.dismissNotificationAsync as jest.Mock).mock.calls).toEqual([['iftar_sayac_2026-02-19_vakitgirdi']]);
   });
 
   it('temizleme: tum iftar sayac bildirimleri temizlenmeli', async () => {
@@ -238,30 +266,21 @@ describe('IftarSayacBildirimServisi', () => {
 
     // Ama vakit-girdi ve temizleme trigger'lari ileride tetiklenmek uzere planlanmali
     const triggerCalls = (notifee.createTriggerNotification as jest.Mock).mock.calls;
-    const vakitGirdiCall = triggerCalls.find((c: any[]) => (c[0].id as string).endsWith('_vakitgirdi'));
+    const [vakitGirdi] = vakitGirdileri();
     const bitisCall = triggerCalls.find((c: any[]) => (c[0].id as string).endsWith('_bitis'));
 
-    expect(vakitGirdiCall).toBeDefined();
+    expect(vakitGirdi).toBeDefined();
     expect(bitisCall).toBeDefined();
 
     // Vakit-girdi tam aksam (maghrib) aninda, temizleme aksam+10dk'da planlanmali
-    expect(vakitGirdiCall?.[1]).toEqual(
-      expect.objectContaining({ timestamp: mockPrayerTimes.maghrib.getTime() })
-    );
+    expect(vakitGirdi.trigger.date.getTime()).toBe(mockPrayerTimes.maghrib.getTime());
     expect(bitisCall?.[1]).toEqual(
       expect.objectContaining({ timestamp: mockPrayerTimes.maghrib.getTime() + 10 * 60 * 1000 })
     );
 
     // Vakit-girdi bildirim ICERIGI: 10 dk sonra otomatik kaybolmali (is kurali)
-    expect(vakitGirdiCall?.[0]).toEqual(
-      expect.objectContaining({
-        title: '🌙 İftar Vakti!',
-        android: expect.objectContaining({
-          autoCancel: true,
-          timeoutAfter: 10 * 60 * 1000, // 600000 ms
-        }),
-      })
-    );
+    expect(vakitGirdi.content.title).toBe('🌙 İftar Vakti!');
+    expect(vakitGirdi.content.data.kart).toEqual(expect.objectContaining({ sekil: 'iftar', omurDk: 10 }));
   });
 
   it('aksam ile aksam+10dk ARASI: vakit-girdi HEMEN gosterilir, countdown/trigger KULLANILMAZ', async () => {
@@ -271,17 +290,10 @@ describe('IftarSayacBildirimServisi', () => {
     const servis = IftarSayacBildirimServisi.getInstance();
     await servis.yapilandirVePlanla({ aktif: true, koordinatlar: { lat: 41, lng: 29 } });
 
-    // Bu dalda bildirim HEMEN displayNotification ile gosterilir
-    expect(notifee.displayNotification).toHaveBeenCalledTimes(1);
-    expect(notifee.displayNotification).toHaveBeenCalledWith(
-      expect.objectContaining({
-        title: '🌙 İftar Vakti!',
-        android: expect.objectContaining({
-          autoCancel: true,
-          timeoutAfter: 10 * 60 * 1000,
-        }),
-      })
-    );
+    // Bu dalda bildirim HEMEN gosterilir: tetikte tarih yok
+    expect(vakitGirdileri()).toHaveLength(1);
+    expect(vakitGirdileri()[0].content.title).toBe('🌙 İftar Vakti!');
+    expect(vakitGirdileri()[0].trigger).toEqual({ channelId: 'iftar_sayac_v2' });
 
     // Vakit gectikten sonra geri sayim veya ileri tarihli trigger anlamsiz -> kullanilMAMALI
     expect(mockStartCountdown).not.toHaveBeenCalled();

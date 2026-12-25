@@ -6,7 +6,7 @@ import type { Sozluk } from '../tr';
  * Başlıqda vaxt adı və müddət öndədir (ilk 16 simvol).
  */
 export const bildirim: Sozluk['bildirim'] = {
-  eylem: { kildim: '✅ Qıldım', kazayaEkle: 'Qəzaya əlavə et', inceleyin: 'Baxın' },
+  eylem: { kildim: 'Qıldım', kazayaEkle: 'Qəzaya əlavə et', inceleyin: 'Baxın' },
   kanal: {
     genel: 'Ümumi bildirişlər',
     muhafiz: 'Namaz Qoruyucusu',

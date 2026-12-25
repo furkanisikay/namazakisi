@@ -3,7 +3,7 @@ import type { Sozluk } from '../tr';
 
 /** Başlık önden okunur: vakit adı + süre ilk 16 karakterde. Çağrılar "Sie" + kısa emir. */
 export const bildirim: Sozluk['bildirim'] = {
-  eylem: { kildim: '✅ Gebetet', kazayaEkle: 'Als Nachholgebet', inceleyin: 'Ansehen' },
+  eylem: { kildim: 'Gebetet', kazayaEkle: 'Als Nachholgebet', inceleyin: 'Ansehen' },
   kanal: {
     genel: 'Allgemeine Benachrichtigungen',
     muhafiz: 'Gebetswächter',

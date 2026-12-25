@@ -1,0 +1,708 @@
+[
+  {
+    "ad": "tr-muhafiz-son",
+    "dil": "tr",
+    "baslik": "İKİNDİ · 19 dk · VAKİT ÇIKIYOR 🚨",
+    "govde": "Bırak elindekini. Farzı kıl.",
+    "kart": {
+      "ust": "İkindi",
+      "buyuk": "19 dakika kaldı",
+      "gok": "ikindi",
+      "ilerleme": 0.86
+    },
+    "dugme": "Kıldım"
+  },
+  {
+    "ad": "tr-muhafiz-giris",
+    "dil": "tr",
+    "baslik": "Öğle · 20 dk oldu · vakit girdi ⏰",
+    "govde": "Seccaden seni özledi. On dakikan yeter.",
+    "kart": {
+      "ust": "Öğle · 20 dk oldu",
+      "buyuk": "Seccaden seni özledi",
+      "gok": "ogle",
+      "ilerleme": 0.13,
+      "cumle": "On dakikan yeter."
+    },
+    "dugme": "Kıldım"
+  },
+  {
+    "ad": "tr-vakit-girdi",
+    "dil": "tr",
+    "baslik": "Akşam vakti girdi",
+    "govde": "Işıklar yandı, sıra sende. Üç rekât kıl, sonra akşam senin.",
+    "kart": {
+      "ust": "Akşam 17:48",
+      "buyuk": "Işıklar yandı, sıra sende",
+      "gok": "aksam",
+      "cumle": "Üç rekât kıl, sonra akşam senin."
+    }
+  },
+  {
+    "ad": "tr-sabah-girdi",
+    "dil": "tr",
+    "baslik": "İmsak vakti girdi",
+    "govde": "Güne Rabbinle başla. Kalk, abdestini al, iki rekât farzı kıl.",
+    "kart": {
+      "ust": "İmsak 06:48",
+      "buyuk": "Güne Rabbinle başla",
+      "cumle": "Kalk, abdestini al, iki rekât farzı kıl.",
+      "gok": "imsak"
+    }
+  },
+  {
+    "ad": "tr-ikindi-girdi",
+    "dil": "tr",
+    "baslik": "İkindi vakti girdi",
+    "govde": "Günün yorgunluğuna bir ara. İkindiyi kıl, akşama hafif gir.",
+    "kart": {
+      "ust": "İkindi 15:27",
+      "buyuk": "Günün yorgunluğuna bir ara",
+      "cumle": "İkindiyi kıl, akşama hafif gir.",
+      "gok": "ikindi"
+    }
+  },
+  {
+    "ad": "tr-yatsi-girdi",
+    "dil": "tr",
+    "baslik": "Yatsı vakti girdi",
+    "govde": "Günü namazla kapat. Yatsıyı kıl, içi rahat uyu.",
+    "kart": {
+      "ust": "Yatsı 19:12",
+      "buyuk": "Günü namazla kapat",
+      "cumle": "Yatsıyı kıl, içi rahat uyu.",
+      "gok": "yatsi"
+    }
+  },
+  {
+    "ad": "tr-camiye",
+    "dil": "tr",
+    "baslik": "İkindi · ezana 15 dk · camiye yola çık",
+    "govde": "İkindi namazına camide yetişmek için yola çık. Ezana 15 dk var.",
+    "kart": {
+      "ust": "İkindi · Camiye yola çık",
+      "buyuk": "Ezana 15 dk",
+      "gok": "ikindi",
+      "sekil": "yol"
+    }
+  },
+  {
+    "ad": "tr-takvim-kaplar",
+    "dil": "tr",
+    "baslik": "Öğle · etkinlik 13:30 · namazını önce kıl",
+    "govde": "“Proje toplantısı” 13:30–15:20 arasında, öğle vaktinin çıkışı 15:27. Önce öğle namazını kıl, içeri rahat gir.",
+    "kart": {
+      "ust": "Öğle · Etkinlik 13:30",
+      "buyuk": "Namazını önce kıl",
+      "gok": "ogle",
+      "sekil": "takvim"
+    }
+  },
+  {
+    "ad": "tr-sayac-vakit",
+    "dil": "tr",
+    "baslik": "⏱️ İkindi Namazı",
+    "govde": "İkindi vakti çıkmadan farzını kıl.",
+    "sayac": {
+      "id": "sayac_2026-12-25_ikindi",
+      "tema": "vakit",
+      "dk": 42
+    },
+    "dugme": "Kıldım|Gizle"
+  },
+  {
+    "ad": "tr-cuma",
+    "dil": "tr",
+    "baslik": "Cuma · 45 dk kaldı · namaz yaklaşıyor",
+    "govde": "Abdestini al, erken çık. Önlerde yer bul.",
+    "kart": {
+      "ust": "Cuma",
+      "buyuk": "45 dakika kaldı",
+      "gok": "yesil",
+      "sekil": "cami"
+    }
+  },
+  {
+    "ad": "tr-sahura-kaldirma",
+    "dil": "tr",
+    "baslik": "Sahur · imsaka 45 dk",
+    "govde": "Sofra seni bekliyor. Bir lokma, bir yudum su, bir niyet.",
+    "kart": {
+      "ust": "Sahur",
+      "buyuk": "İmsaka 45 dk",
+      "gok": "yatsi",
+      "sekil": "sahur"
+    }
+  },
+  {
+    "ad": "tr-iftar",
+    "dil": "tr",
+    "baslik": "🌙 İftar Vakti!",
+    "govde": "Hayırlı iftarlar. Ezanı duyunca orucunu aç. Duanda bizi de an.",
+    "kart": {
+      "ust": "Akşam 17:48",
+      "buyuk": "Hayırlı iftarlar",
+      "cumle": "Ezanı duyunca orucunu aç. Duanda bizi de an.",
+      "gok": "aksam",
+      "sekil": "iftar",
+      "omurDk": 10
+    }
+  },
+  {
+    "ad": "tr-imsak-girdi",
+    "dil": "tr",
+    "baslik": "🌙 Sahur Vakti Bitti!",
+    "govde": "Oruç başladı. Niyetini et, sabah namazını kıl. Allah kolaylık versin.",
+    "kart": {
+      "ust": "İmsak 06:48",
+      "buyuk": "Oruç başladı",
+      "cumle": "Niyetini et, sabah namazını kıl. Allah kolaylık versin.",
+      "gok": "imsak",
+      "omurDk": 10,
+      "sekil": "tan"
+    }
+  },
+  {
+    "ad": "tr-teheccud",
+    "dil": "tr",
+    "baslik": "Teheccüd",
+    "govde": "Gecenin en sessiz saati. Kimse görmüyor, Rabbin görüyor. İki rekât yeter.",
+    "kart": {
+      "ust": "Teheccüd",
+      "buyuk": "Gecenin en sessiz saati",
+      "gok": "yatsi",
+      "cumle": "Kimse görmüyor, Rabbin görüyor. İki rekât yeter.",
+      "sekil": "teheccud"
+    }
+  },
+  {
+    "ad": "tr-muhasebe",
+    "dil": "tr",
+    "baslik": "Bugün 3/5 · Akşam, Yatsı işaretlenmemiş",
+    "govde": "Kıldıklarını uygulamada işaretle.",
+    "kart": {
+      "ust": "Gün sonu",
+      "buyuk": "Bugün 3/5",
+      "cumle": "Akşam, Yatsı işaretlenmemiş",
+      "kunye": "Kıldıklarını uygulamada işaretle.",
+      "gok": "yatsi",
+      "sekil": "bes",
+      "sayi": 3
+    }
+  },
+  {
+    "ad": "tr-gun-sonu-seri",
+    "dil": "tr",
+    "baslik": "Günü yarım bırakma · seri",
+    "govde": "Kıldıysan işaretle. Öğle girince bu günün süresi dolar.",
+    "kart": {
+      "ust": "25 günlük seri",
+      "buyuk": "Günü yarım bırakma",
+      "gok": "seri",
+      "sekil": "seri"
+    }
+  },
+  {
+    "ad": "tr-konum",
+    "dil": "tr",
+    "baslik": "Palandöken, Erzurum vakitlerine geçildi",
+    "govde": "Namaz saatleri buraya göre ayarlandı.",
+    "kart": {
+      "ust": "Konumunuz güncellendi",
+      "buyuk": "Palandöken, Erzurum",
+      "gok": "ogle",
+      "sekil": "konum"
+    }
+  },
+  {
+    "ad": "tr-sayac-iftar",
+    "dil": "tr",
+    "baslik": "🌙 İftar Sayacı",
+    "govde": "Ezanı duymadan orucunu açma.",
+    "sayac": {
+      "id": "iftar_sayac_x",
+      "tema": "iftar",
+      "dk": 95
+    }
+  },
+  {
+    "ad": "tr-sayac-sahur",
+    "dil": "tr",
+    "baslik": "🌙 Sahur Sayacı",
+    "govde": "Sofra hâlâ açık. Suyunu içmeyi unutma.",
+    "sayac": {
+      "id": "sahur_sayac_x",
+      "tema": "sahur",
+      "dk": 38
+    }
+  },
+  {
+    "ad": "tr-sayac-seri",
+    "dil": "tr",
+    "baslik": "🔥 Serin Tehlikede",
+    "govde": "Bugünkü namazların eksik, serini kaybetme.",
+    "sayac": {
+      "id": "seri_sayac_x",
+      "tema": "seri",
+      "dk": 210
+    }
+  },
+  {
+    "ad": "de-muhafiz-son",
+    "dil": "de",
+    "baslik": "ASR · 19 min · ZEIT LÄUFT AB 🚨",
+    "govde": "Wenn Sie gebetet haben, tippen Sie auf „Gebetet“; wenn nicht, stehen Sie jetzt zum Gebet auf.",
+    "kart": {
+      "ust": "Asr",
+      "buyuk": "Noch 19 Minuten",
+      "gok": "ikindi",
+      "ilerleme": 0.86
+    },
+    "dugme": "Gebetet"
+  },
+  {
+    "ad": "de-muhafiz-giris",
+    "dil": "de",
+    "baslik": "Dhuhr · 20 min vorbei · Gebetszeit ⏰",
+    "govde": "Die Gebetszeit hat begonnen; beten Sie, solange Sie Gelegenheit haben.",
+    "kart": {
+      "ust": "Dhuhr · Gebetszeit",
+      "buyuk": "20 min vorbei",
+      "gok": "ogle",
+      "ilerleme": 0.13
+    },
+    "dugme": "Gebetet"
+  },
+  {
+    "ad": "de-vakit-girdi",
+    "dil": "de",
+    "baslik": "Dhuhr-Zeit hat begonnen",
+    "govde": "O die ihr glaubt, sucht Hilfe in der Standhaftigkeit und im Gebet! Allah ist mit den Standhaften.\n- Koran 2:153 · Frank Bubenheim, QuranEnc 1.1.4",
+    "kart": {
+      "ust": "Dhuhr 12:55",
+      "buyuk": "Gebetszeit",
+      "gok": "ogle"
+    }
+  },
+  {
+    "ad": "de-camiye",
+    "dil": "de",
+    "baslik": "Asr · 15 Min. bis Adhan · zur Moschee",
+    "govde": "Brechen Sie zur Moschee auf, um Asr dort zu erreichen — Adhan in 15 Min.",
+    "kart": {
+      "ust": "Asr · Zur Moschee",
+      "buyuk": "15 Min. bis Adhan",
+      "gok": "ikindi",
+      "sekil": "yol"
+    }
+  },
+  {
+    "ad": "de-takvim-kaplar",
+    "dil": "de",
+    "baslik": "Dhuhr · ein Termin überdeckt die Gebetszeit",
+    "govde": "Ein Termin in Ihrem Kalender findet 12:00–17:00 statt und überdeckt die Zeit von Dhuhr (12:55–15:27). Planen Sie schon jetzt eine kurze Pause ein, um Dhuhr zu beten.",
+    "kart": {
+      "ust": "Dhuhr",
+      "buyuk": "Ein Termin überdeckt die Gebetszeit",
+      "gok": "ogle",
+      "sekil": "takvim"
+    }
+  },
+  {
+    "ad": "ar-muhafiz-son",
+    "dil": "ar",
+    "baslik": "العصر · 19 د · الوقت يخرج 🚨",
+    "govde": "إن أُدّيت الصلاة فالضغط على «صلّيتُ»، وإلا فالقيام إليها الآن.",
+    "kart": {
+      "ust": "العصر",
+      "buyuk": "بقي 19 دقيقة",
+      "gok": "ikindi",
+      "ilerleme": 0.86
+    },
+    "dugme": "صلّيتُ"
+  },
+  {
+    "ad": "ar-muhafiz-giris",
+    "dil": "ar",
+    "baslik": "الظهر · 20 د مضت · دخل الوقت ⏰",
+    "govde": "دخل وقت الصلاة؛ الصلاة الآن والفرصة سانحة.",
+    "kart": {
+      "ust": "الظهر · دخل الوقت",
+      "buyuk": "20 د مضت",
+      "gok": "ogle",
+      "ilerleme": 0.13
+    },
+    "dugme": "صلّيتُ"
+  },
+  {
+    "ad": "ar-vakit-girdi",
+    "dil": "ar",
+    "baslik": "دخل وقت المغرب",
+    "govde": "استراحة قصيرة من شواغل الدنيا، ووقوف بين يدي الله.",
+    "kart": {
+      "ust": "المغرب",
+      "buyuk": "دخل الوقت",
+      "gok": "aksam"
+    }
+  },
+  {
+    "ad": "ar-camiye",
+    "dil": "ar",
+    "baslik": "العصر · 15 د للأذان · إلى المسجد",
+    "govde": "حان وقت التوجّه إلى المسجد لإدراك صلاة العصر — الأذان بعد 15 د.",
+    "kart": {
+      "ust": "العصر · إلى المسجد",
+      "buyuk": "15 د للأذان",
+      "gok": "ikindi",
+      "sekil": "yol"
+    }
+  },
+  {
+    "ad": "ar-takvim-kaplar",
+    "dil": "ar",
+    "baslik": "الظهر · موعد يغطي وقت الصلاة",
+    "govde": "موعد في تقويمك من 12:00–17:00 ويغطي وقت الظهر (12:55–15:27). استراحة قصيرة لصلاة الظهر: التخطيط لها من الآن.",
+    "kart": {
+      "ust": "الظهر",
+      "buyuk": "موعد يغطي وقت الصلاة",
+      "gok": "ogle",
+      "sekil": "takvim"
+    }
+  },
+  {
+    "ad": "ar-sayac-vakit",
+    "dil": "ar",
+    "baslik": "⏱️ صلاة العصر",
+    "govde": "وقت العصر يوشك أن يخرج!",
+    "sayac": {
+      "id": "sayac_2026-12-25_ikindi",
+      "tema": "vakit",
+      "dk": 42
+    }
+  },
+  {
+    "ad": "ta-muhafiz-son",
+    "dil": "ta",
+    "baslik": "அஸர் · 19 நிமி · நேரம் முடிகிறது 🚨",
+    "govde": "தொழுதிருந்தால் \"தொழுதேன்\" என்பதைத் தட்டுங்கள்; இல்லையெனில் உடனே தொழுகைக்கு நில்லுங்கள்.",
+    "kart": {
+      "ust": "அஸர்",
+      "buyuk": "இன்னும் 19 நிமிடங்கள்",
+      "gok": "ikindi",
+      "ilerleme": 0.86
+    },
+    "dugme": "தொழுதேன்"
+  },
+  {
+    "ad": "ta-muhafiz-giris",
+    "dil": "ta",
+    "baslik": "லுஹர் · 20 நிமி கடந்தது · தொழுகை நேரம் ⏰",
+    "govde": "தொழுகை நேரம் தொடங்கியது; வாய்ப்பு இருக்கும்போதே தொழுங்கள்.",
+    "kart": {
+      "ust": "லுஹர் · தொழுகை நேரம்",
+      "buyuk": "20 நிமி கடந்தது",
+      "gok": "ogle",
+      "ilerleme": 0.13
+    },
+    "dugme": "தொழுதேன்"
+  },
+  {
+    "ad": "ta-vakit-girdi",
+    "dil": "ta",
+    "baslik": "லுஹர் நேரம் தொடங்கியது",
+    "govde": "நம்பிக்கையாளர்களே! பொறுமை இன்னும் தொழுகையின் மூலம் உதவி கோருங்கள். நிச்சயமாக அல்லாஹ் பொறுமையாளர்களுடன் இருக்கிறான்.\n- குர்ஆன் 2:153 · Omar Sharif, QuranEnc 1.0.4",
+    "kart": {
+      "ust": "லுஹர் 12:55",
+      "buyuk": "தொழுகை நேரம்",
+      "gok": "ogle"
+    }
+  },
+  {
+    "ad": "ta-camiye",
+    "dil": "ta",
+    "baslik": "அஸர் · பாங்குக்கு 15 நிமி · பள்ளிக்குப் புறப்படுங்கள்",
+    "govde": "அஸர் தொழுகையைப் பள்ளிவாசலில் அடையப் புறப்படுங்கள் — பாங்குக்கு 15 நிமி.",
+    "kart": {
+      "ust": "அஸர் · பள்ளிக்குப் புறப்படுங்கள்",
+      "buyuk": "பாங்குக்கு 15 நிமி",
+      "gok": "ikindi",
+      "sekil": "yol"
+    }
+  },
+  {
+    "ad": "ta-takvim-kaplar",
+    "dil": "ta",
+    "baslik": "லுஹர் · நிகழ்வு தொழுகை நேரத்தை மூடுகிறது",
+    "govde": "உங்கள் நாள்காட்டியில் உள்ள ஒரு நிகழ்வு 12:00–17:00 நடைபெறுகிறது, லுஹர் நேரத்தை (12:55–15:27) மூடுகிறது. சிறு இடைவெளி எடுத்து லுஹர் தொழ இப்போதே திட்டமிடுங்கள்.",
+    "kart": {
+      "ust": "லுஹர்",
+      "buyuk": "நிகழ்வு தொழுகை நேரத்தை மூடுகிறது",
+      "gok": "ogle",
+      "sekil": "takvim"
+    }
+  },
+  {
+    "ad": "en-muhafiz-son",
+    "dil": "en",
+    "baslik": "ASR · 19m · TIME IS ENDING 🚨",
+    "govde": "If you've prayed, tap \"I've prayed\"; if not, stand for prayer now.",
+    "kart": {
+      "ust": "Asr",
+      "buyuk": "19 minutes left",
+      "gok": "ikindi",
+      "ilerleme": 0.86
+    },
+    "dugme": "I've prayed"
+  },
+  {
+    "ad": "en-muhafiz-giris",
+    "dil": "en",
+    "baslik": "Dhuhr · 20m in · it's prayer time ⏰",
+    "govde": "It's prayer time; pray while you have the chance.",
+    "kart": {
+      "ust": "Dhuhr · It's prayer time",
+      "buyuk": "20m in",
+      "gok": "ogle",
+      "ilerleme": 0.13
+    },
+    "dugme": "I've prayed"
+  },
+  {
+    "ad": "en-vakit-girdi",
+    "dil": "en",
+    "baslik": "Fajr time has begun",
+    "govde": "And establish prayer at the two ends of the day and at the approach of the night. Indeed, good deeds do away with misdeeds. That is a reminder for those who remember.\n- Quran 11:114 · Noor International Center, QuranEnc 1.1.2",
+    "kart": {
+      "ust": "Fajr 06:48",
+      "buyuk": "It's prayer time",
+      "gok": "imsak"
+    }
+  },
+  {
+    "ad": "en-camiye",
+    "dil": "en",
+    "baslik": "Asr · 15m to adhan · head to the mosque",
+    "govde": "Head to the mosque to catch Asr — adhan in 15 min.",
+    "kart": {
+      "ust": "Asr · Head to the mosque",
+      "buyuk": "15m to adhan",
+      "gok": "ikindi",
+      "sekil": "yol"
+    }
+  },
+  {
+    "ad": "en-takvim-kaplar",
+    "dil": "en",
+    "baslik": "Dhuhr · an event covers the prayer time",
+    "govde": "An event in your calendar runs 12:00–17:00 and covers Dhuhr time (12:55–15:27). Plan now to take a short break and pray Dhuhr.",
+    "kart": {
+      "ust": "Dhuhr",
+      "buyuk": "An event covers the prayer time",
+      "gok": "ogle",
+      "sekil": "takvim"
+    }
+  },
+  {
+    "ad": "tr-hareket-camide",
+    "dil": "tr",
+    "baslik": "Camidesiniz · Fatih Camii",
+    "govde": "Camideyken sessiz.",
+    "kart": {
+      "ust": "Fatih Camii",
+      "buyuk": "Telefonun sessizde",
+      "gok": "yesil",
+      "sekil": "camide",
+      "cumle": "Gönlün rahat olsun. Camiden çıkınca ses geri gelir."
+    },
+    "dugme": "Modu kapat|Burası cami değil"
+  },
+  {
+    "ad": "tr-hareket-namazda",
+    "dil": "tr",
+    "baslik": "Namazdasın",
+    "govde": "Dünya biraz beklesin. Mesajlar da beklesin.",
+    "kart": {
+      "ust": "Namazdasın",
+      "buyuk": "Dünya biraz beklesin",
+      "gok": "ikindi",
+      "sekil": "namazda",
+      "cumle": "Mesajlar da beklesin.",
+      "kunye": "15:55 olunca ses açılır."
+    },
+    "dugme": "Kıldım|Modu kapat"
+  },
+  {
+    "ad": "ml-takvim-kaplar",
+    "dil": "ml",
+    "baslik": "മഗ്‌രിബ് · പരിപാടി നമസ്കാര സമയം മൂടുന്നു",
+    "govde": "നിങ്ങളുടെ കലണ്ടറിലെ തുടർച്ചയായ 3 പരിപാടികൾ 12:00–17:00 നീളുന്നു, മഗ്‌രിബ് സമയം (17:47–19:12) മുഴുവൻ മൂടുന്നു. ഒരു ചെറിയ ഇടവേളയെടുത്ത് മഗ്‌രിബ് നമസ്കരിക്കാൻ ഇപ്പോഴേ ആസൂത്രണം ചെയ്യുക.",
+    "kart": {
+      "ust": "മഗ്‌രിബ്",
+      "buyuk": "പരിപാടി നമസ്കാര സമയം മൂടുന്നു",
+      "gok": "aksam",
+      "sekil": "takvim"
+    }
+  },
+  {
+    "ad": "ml-vakit-girdi",
+    "dil": "ml",
+    "baslik": "ഇശാ സമയമായി",
+    "govde": "അല്ലാഹുവിന്റെ പ്രീതി തേടി പകൽ അവസാനിപ്പിക്കാൻ ഇശായിലേക്ക് നിങ്ങളെ ക്ഷണിക്കുന്നു.",
+    "kart": {
+      "ust": "ഇശാ 19:12",
+      "buyuk": "നമസ്കാര സമയമായി",
+      "gok": "yatsi"
+    }
+  },
+  {
+    "ad": "th-takvim-kaplar",
+    "dil": "th",
+    "baslik": "ดุฮ์ริ · มีกิจกรรมทับเวลาละหมาด",
+    "govde": "กิจกรรมต่อเนื่องกัน 3 รายการในปฏิทินของคุณ อยู่ในช่วง 12:00–17:00 และทับเวลาดุฮ์ริ (12:55–15:27) วางแผนตอนนี้เพื่อพักสั้น ๆ และละหมาดดุฮ์ริ",
+    "kart": {
+      "ust": "ดุฮ์ริ",
+      "buyuk": "มีกิจกรรมทับเวลาละหมาด",
+      "gok": "ogle",
+      "sekil": "takvim"
+    }
+  },
+  {
+    "ad": "th-vakit-girdi",
+    "dil": "th",
+    "baslik": "ดุฮ์ริ เข้าเวลาแล้ว",
+    "govde": "โอ้บรรดาผู้ศรัทธาทั้งหลาย จงขอการช่วยเหลือด้วยความอดทนและการละหมาด แท้จริงอัลลอฮ์ทรงอยู่ร่วมกับบรรดาผู้อดทน\n- อัลกุรอาน 2:153 · Rowwad Translation Center, QuranEnc 1.0.1",
+    "kart": {
+      "ust": "ดุฮ์ริ 12:55",
+      "buyuk": "ถึงเวลาละหมาด",
+      "gok": "ogle"
+    }
+  },
+  {
+    "ad": "ka-takvim-kaplar",
+    "dil": "ka",
+    "baslik": "მაღრიბი · მოვლენა ფარავს ლოცვის დროს",
+    "govde": "თქვენს კალენდარში 3 ზედიზედ მოვლენაა გრძელდება 12:00–17:00 და ემთხვევა ლოცვის დროს: მაღრიბი (17:47–19:12). დაგეგმეთ მოკლე შესვენება და შეასრულეთ მაღრიბი.",
+    "kart": {
+      "ust": "მაღრიბი",
+      "buyuk": "მოვლენა ფარავს ლოცვის დროს",
+      "gok": "aksam",
+      "sekil": "takvim"
+    }
+  },
+  {
+    "ad": "ka-vakit-girdi",
+    "dil": "ka",
+    "baslik": "ზუჰრი: ლოცვის დრო დადგა",
+    "govde": "ცოტა ხნით შეწყვიტეთ ამქვეყნიური საქმე და წარდექით თქვენი უფლის წინაშე.",
+    "kart": {
+      "ust": "ზუჰრი 12:55",
+      "buyuk": "ლოცვის დროა",
+      "gok": "ogle"
+    }
+  },
+  {
+    "ad": "ug-takvim-kaplar",
+    "dil": "ug",
+    "baslik": "خۇپتەن · پائالىيەت ناماز ۋاقتىنى قاپلايدۇ",
+    "govde": "كالېندارىڭدىكى ئارقىمۇئارقا 3 پائالىيەت 12:00–17:00 ئارىلىقىدا داۋاملىشىدۇ ۋە خۇپتەن ۋاقتىنى (19:12–06:48) قاپلايدۇ. قىسقا ئارام ئېلىپ خۇپتەن نامىزىنى ئوقۇشنى ھازىردىن پىلانلا.",
+    "kart": {
+      "ust": "خۇپتەن",
+      "buyuk": "پائالىيەت ناماز ۋاقتىنى قاپلايدۇ",
+      "gok": "yatsi",
+      "sekil": "takvim"
+    }
+  },
+  {
+    "ad": "ug-vakit-girdi",
+    "dil": "ug",
+    "baslik": "پېشىن ۋاقتى كىردى",
+    "govde": "ئى مۆمىنلەر! سەۋر ۋە ناماز ئارقىلىق ياردەم تىلەڭلار. ئاللاھ ھەقىقەتەن سەۋر قىلغۇچىلار بىلەن بىللىدۇر.\n- قۇرئان 2:153 · Muhammad Saleh، QuranEnc 1.0.2",
+    "kart": {
+      "ust": "پېشىن 12:55",
+      "buyuk": "ۋاقىت كىردى",
+      "gok": "ogle"
+    }
+  },
+  {
+    "ad": "ja-takvim-kaplar",
+    "dil": "ja",
+    "baslik": "マグリブ・予定が礼拝時間と重なっています",
+    "govde": "カレンダーの連続した3件の予定は12:00–17:00で、マグリブの時間（17:47～19:12）と重なっています。少し手を休めてマグリブを礼拝できるよう、今のうちに計画してください。",
+    "kart": {
+      "ust": "マグリブ",
+      "buyuk": "予定が礼拝時間と重なっています",
+      "gok": "aksam",
+      "sekil": "takvim"
+    }
+  },
+  {
+    "ad": "ja-vakit-girdi",
+    "dil": "ja",
+    "baslik": "アスルの時間になりました",
+    "govde": "（ムスリムたちよ、）礼拝を遵守せよ、そして中間の礼拝を。また、アッラーに向かい、恭しく（礼拝に）立つのだ。\n- クルアーン 2:238・Saeed Sato、QuranEnc 1.0.13",
+    "kart": {
+      "ust": "アスル 15:27",
+      "buyuk": "礼拝の時間です",
+      "gok": "ikindi"
+    }
+  },
+  {
+    "ad": "de-muhasebe",
+    "dil": "de",
+    "baslik": "Heute 1/5 · Fajr, Dhuhr, Asr, Maghrib nicht markiert",
+    "govde": "Öffnen Sie die App, um Ihre verrichteten Gebete zu prüfen und zu markieren. Wenn Sie nicht markieren, wird es am Ende des Gebetstages als Nachholgebet eingetragen.",
+    "kart": {
+      "ust": "Tagesende",
+      "buyuk": "Heute 1/5",
+      "cumle": "Fajr, Dhuhr, Asr, Maghrib nicht markiert",
+      "kunye": "Öffnen Sie die App, um Ihre verrichteten Gebete zu prüfen und zu markieren. Wenn Sie nicht markieren, wird es am Ende des Gebetstages als Nachholgebet eingetragen.",
+      "gok": "yatsi",
+      "sekil": "bes",
+      "sayi": 1
+    }
+  },
+  {
+    "ad": "ml-muhasebe",
+    "dil": "ml",
+    "baslik": "ഇന്ന് 4/5 · ളുഹർ അടയാളപ്പെടുത്തിയിട്ടില്ല",
+    "govde": "നമസ്കരിച്ചെങ്കിൽ അടയാളപ്പെടുത്തുക. അടയാളപ്പെടുത്തിയില്ലെങ്കിൽ നമസ്കാര ദിവസം അവസാനിക്കുമ്പോൾ അവ ഖളാഅ് ആയി ചേർക്കും.",
+    "kart": {
+      "ust": "ദിവസാവസാനം",
+      "buyuk": "ഇന്ന് 4/5",
+      "cumle": "ളുഹർ അടയാളപ്പെടുത്തിയിട്ടില്ല",
+      "kunye": "നമസ്കരിച്ചെങ്കിൽ അടയാളപ്പെടുത്തുക. അടയാളപ്പെടുത്തിയില്ലെങ്കിൽ നമസ്കാര ദിവസം അവസാനിക്കുമ്പോൾ അവ ഖളാഅ് ആയി ചേർക്കും.",
+      "gok": "yatsi",
+      "sekil": "bes",
+      "sayi": 4
+    }
+  },
+  {
+    "ad": "ar-yon-namazda",
+    "dil": "ar",
+    "baslik": "وضع الصلاة",
+    "govde": "15:35 – 15:55",
+    "kart": {
+      "ust": "وضع الصلاة",
+      "buyuk": "وضع الصلاة",
+      "gok": "ikindi",
+      "sekil": "namazda",
+      "cumle": "15:35 – 15:55"
+    },
+    "dugme": "صلّيتُ"
+  },
+  {
+    "ad": "tr-yon-namazda",
+    "dil": "tr",
+    "baslik": "Namazdasın",
+    "govde": "Dünya biraz beklesin. Mesajlar da beklesin.",
+    "kart": {
+      "ust": "Namazdasın",
+      "buyuk": "Dünya biraz beklesin",
+      "gok": "ikindi",
+      "sekil": "namazda",
+      "cumle": "Mesajlar da beklesin.",
+      "kunye": "15:55 olunca ses açılır."
+    },
+    "dugme": "Kıldım|Modu kapat"
+  }
+]

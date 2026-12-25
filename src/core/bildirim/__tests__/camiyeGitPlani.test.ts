@@ -110,14 +110,14 @@ describe('camiyeGitMetniOlustur — ibadete çağrı kaydı', () => {
     it('hazırlık payı varsa ne zaman yola çıkılacağını söyler', () => {
         expect(camiyeGitMetniOlustur('ogle', 17, { yurumeDk: 12, hazirlikDk: 5 })).toEqual({
             baslik: 'Öğle · ezana 17 dk · camiye hazırlan',
-            govde: 'Öğle namazına camide yetişmek için hazırlan, 5 dk sonra yola çık — ezana 17 dk.',
+            govde: 'Öğle namazına camide yetişmek için hazırlan, 5 dk sonra yola çık. Ezana 17 dk var.',
         });
     });
 
     it('hazırlık payı yoksa doğrudan yola çık der', () => {
         expect(camiyeGitMetniOlustur('imsak', 12, { yurumeDk: 12, hazirlikDk: 0 })).toEqual({
             baslik: 'Sabah · ezana 12 dk · camiye yola çık',
-            govde: 'Sabah namazına camide yetişmek için yola çık — ezana 12 dk.',
+            govde: 'Sabah namazına camide yetişmek için yola çık. Ezana 12 dk var.',
         });
     });
 
@@ -166,11 +166,11 @@ function eskiCamiyeGitPlani(
                 ayarlar.hazirlikDk > 0
                     ? {
                           baslik: `${ad} · ezana ${oncedenDk} dk · camiye hazırlan`,
-                          govde: `${ad} namazına camide yetişmek için hazırlan, ${ayarlar.hazirlikDk} dk sonra yola çık — ezana ${oncedenDk} dk.`,
+                          govde: `${ad} namazına camide yetişmek için hazırlan, ${ayarlar.hazirlikDk} dk sonra yola çık. Ezana ${oncedenDk} dk var.`,
                       }
                     : {
                           baslik: `${ad} · ezana ${oncedenDk} dk · camiye yola çık`,
-                          govde: `${ad} namazına camide yetişmek için yola çık — ezana ${oncedenDk} dk.`,
+                          govde: `${ad} namazına camide yetişmek için yola çık. Ezana ${oncedenDk} dk var.`,
                       };
             plan.push({ id: `${CAMIYE_GIT_ID_ONEKI}${tarih}_${vakit}`, vakit, tarih, zaman, oncedenDk, ...metin });
         }
@@ -230,7 +230,7 @@ describe('camiyeGitPlaniOlustur — adım dizisi', () => {
     it('tekrar tetiklerinde metin kalan süreye göre: yürüme süresinden azsa doğrudan yola çık', () => {
         expect(camiyeGitMetniOlustur('ogle', 10, { yurumeDk: 12, hazirlikDk: 5 }).baslik).toBe('Öğle · ezana 10 dk · camiye yola çık');
         expect(camiyeGitMetniOlustur('ogle', 40, { yurumeDk: 12, hazirlikDk: 5 }).govde).toBe(
-            'Öğle namazına camide yetişmek için hazırlan, 28 dk sonra yola çık — ezana 40 dk.'
+            'Öğle namazına camide yetişmek için hazırlan, 28 dk sonra yola çık. Ezana 40 dk var.'
         );
     });
 });

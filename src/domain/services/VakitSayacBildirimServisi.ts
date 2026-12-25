@@ -67,6 +67,8 @@ interface SayacAyarlari {
   muhafizUyarilanVakitler?: MuhafizVakti[];
 }
 
+type SayacYuku = Parameters<typeof startCountdown>[0];
+
 export class VakitSayacBildirimServisi {
   private static instance: VakitSayacBildirimServisi;
   private ayarlar: SayacAyarlari | null = null;
@@ -295,6 +297,20 @@ export class VakitSayacBildirimServisi {
     const vakitBasligi = bicim(metin().sayac.vakit.baslik, { ad: vakitAdlari[vakit.vakit] });
     const bodyTemplate = `${bicim(metin().sayac.vakit.govde, { ad: vakitAdlari[vakit.vakit] })}\n\u23F1\uFE0F {time}`;
 
+    const sayac: SayacYuku = {
+      id: bildirimId,
+      targetTimeMs: cikisSuresi,
+      title: vakitBasligi,
+      bodyTemplate: bodyTemplate,
+      channelId: BILDIRIM_SABITLERI.KANALLAR.VAKIT_SAYAC,
+      themeType: 'vakit',
+      // Live Update (issue #282): API 36+'da durum çubuğu çipi / Now Bar,
+      // vakit penceresi ilerlemesi ve "Kıldım" eylemi. Native taraf
+      // desteklemiyorsa resimli kart çizilir. Kullanıcı Now Bar'da
+      // bu vakti kapattıysa öne çıkarma istenmez.
+      canli: karar.oneCikar ? this.canliYuku(vakit) : undefined,
+    };
+
     // Now Bar (issue #282 ikinci aşama): planlayıcı devraldıysa sayacı o gösterir
     // (tam başlangıçta, exact alarmla). Yalnız A atlanır; B (çıkışta temizleme)
     // zararsızdır ve bildirim defteri (#298) iki tetiği saymaya devam eder —
@@ -304,32 +320,21 @@ export class VakitSayacBildirimServisi {
     } else if (tetikZamani <= simdi.getTime() + 5000) {
       // Eger zaten muhafiz baslangic araligindaysak hemen native countdown baslat
       try {
-        startCountdown({
-          id: bildirimId,
-          targetTimeMs: cikisSuresi,
-          title: vakitBasligi,
-          bodyTemplate: bodyTemplate,
-          channelId: BILDIRIM_SABITLERI.KANALLAR.VAKIT_SAYAC,
-          themeType: 'vakit',
-          // Live Update (issue #282): API 36+'da durum çubuğu çipi / Now Bar,
-          // vakit penceresi ilerlemesi ve "Kıldım" eylemi. Native taraf
-          // desteklemiyorsa eski görünüm BİREBİR kalır. Kullanıcı Now Bar'da
-          // bu vakti kapattıysa öne çıkarma istenmez.
-          canli: karar.oneCikar ? this.canliYuku(vakit) : undefined,
-        });
+        startCountdown(sayac);
         Logger.info('VakitSayac', `${vakit.vakit} icin native sayac hemen baslatildi`);
       } catch (error) {
         Logger.error('VakitSayac', `Native sayac baslatilamadi (${vakit.vakit}):`, error);
       }
     } else {
-      // Gelecekte tetiklenecek - trigger ile placeholder bildirim gonder,
-      // arkaplan gorevi (muhafiz) tetiklenince native countdown baslatilacak
+      // Gelecekte tetiklenecek: düz yer tutucu; görününce `asamaGecisiniIsle` yükteki
+      // sayacı başlatır (resimli kart). Başlatılamazsa yer tutucu kalır.
       try {
         const trigger = await zamanTetigiOlustur(tetikZamani);
         const bildirimIcerigi = {
           id: bildirimId,
           title: vakitBasligi,
           body: bicim(metin().sayac.vakit.govde, { ad: vakitAdlari[vakit.vakit] }),
+          data: { sayac: JSON.stringify(sayac) },
           android: {
             channelId: BILDIRIM_SABITLERI.KANALLAR.VAKIT_SAYAC,
             ongoing: true,
@@ -382,10 +387,19 @@ export class VakitSayacBildirimServisi {
    */
   /**
    * Sayac bildiriminin asama gecisinde (notifee DELIVERED) onceki asama
-   * bildirimlerini iptal eder. Arka plan ve on plan handler'lari icin ortak.
+   * bildirimlerini iptal eder; `sayac` yüklü yer tutucuyu resimli geri sayımla
+   * değiştirir. Arka plan ve on plan handler'lari icin ortak.
    */
-  public async asamaGecisiniIsle(bildirimId: string): Promise<void> {
-    if (bildirimId.endsWith('_vakitgirdi')) {
+  public async asamaGecisiniIsle(bildirimId: string, veri?: Record<string, unknown>): Promise<void> {
+    if (typeof veri?.sayac === 'string') {
+      try {
+        startCountdown(JSON.parse(veri.sayac) as SayacYuku);
+      } catch (error) {
+        Logger.error('VakitSayac', 'Yer tutucu resimli sayaca çevrilemedi', error);
+        return;
+      }
+      await notifee.cancelNotification(bildirimId);
+    } else if (bildirimId.endsWith('_vakitgirdi')) {
       await notifee.cancelNotification(bildirimId.replace('_vakitgirdi', ''));
     } else if (bildirimId.endsWith('_bitis')) {
       const baseId = bildirimId.replace('_bitis', '');
