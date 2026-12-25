@@ -19,13 +19,16 @@ export const TEKBIRLER = ['tekbir-1', 'tekbir-2', 'tekbir-3'];
 /** Şehadette parmak "lâ ilâhe" derken kalkar, "illallâh" derken iner: kaydın bu oranlarında. */
 const LA = 0.26, ILLA = 0.68;
 const ARA_MS = 350;
+/** Sonradan yetişen kalkmadan önce imamın iki yana selamını bekler (saniye). */
+export const IMAM_SELAMI = 3.8;
 
 export function zamanla(a: Adim & { okumalar: Okunan[] }, p: Hareket): Zaman {
+  const on = a.yap === 'imamSelam' ? IMAM_SELAMI : 0;
   const sehadet = a.durus === 'sehadet', selam = /[sS]elamS/.test(a.durus), n = p.yol.map(([x, y]) => Math.abs(y - x) / 30);
   const ilk = n[0] ?? 0, sonParca = p.sure - (n[n.length - 1] ?? 0);
   // iki parçalı harekette söz, sözün ait olduğu parçayladır: el kaldırma başta, oturuş sonda
-  const [gBas, gSon] = n.length > 1 && a.durus === 'kade' ? [sonParca, p.sure] : [0, ilk || 1];
-  const gecis: Satir[] = [], satirlar: Satir[] = [], okuBas = sehadet ? 0 : selam ? sonParca : p.sure;
+  const [gBas, gSon] = n.length > 1 && a.durus === 'kade' ? [sonParca, p.sure] : [on, on + (ilk || 1)];
+  const gecis: Satir[] = [], satirlar: Satir[] = [], okuBas = sehadet ? 0 : selam ? sonParca : on + p.sure;
   let t = okuBas;
   a.okumalar.forEach((o, i) => {
     if (o.gecis) return o.satirlar.forEach((s, k) => gecis.push({ o: i, k, tur: 0, bas: gBas, son: gSon, ses: s.ses, gecis: true }));
@@ -39,10 +42,10 @@ export function zamanla(a: Adim & { okumalar: Okunan[] }, p: Hareket): Zaman {
   });
   if (!satirlar.length) t += a.durus === 'niyet' ? 4 : 1.2;
   if (a.yap) t = Math.max(t, okuBas + 4.5); // imama uyarken okunan azdır, ne yapılacağını okuyacak kadar durur
-  const cumle = satirlar[0]?.son ?? 0, hareketBas = sehadet ? cumle * LA : 0, donBas = !p.don ? Infinity : sehadet ? cumle * ILLA : t;
+  const cumle = satirlar[0]?.son ?? 0, hareketBas = sehadet ? cumle * LA : on, donBas = !p.don ? Infinity : sehadet ? cumle * ILLA : t;
   return {
     gecis, satirlar, okuBas, okuSon: t, hareketBas, donBas,
-    hareketSon: sehadet ? cumle : p.sure,
+    hareketSon: sehadet ? cumle : on + p.sure,
     son: Math.max(t, p.don ? donBas + (p.don[1] - p.don[0]) / 30 : 0) + 0.4,
   }; // prettier-ignore
 }
