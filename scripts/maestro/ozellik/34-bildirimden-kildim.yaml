@@ -1,0 +1,9 @@
+# tohum: yatsieksik
+# hazirlik: gece-kildim
+# Uygulama KAPALIYKEN gece sorusundaki "Kıldım": akis yalniz plani kurar, basisi hat yapar
+# (34-once, 34-basinca, 34-ertesi-sabah; kapaliyken yazilan kayit 34-kayit.txt).
+appId: com.furkanisikay.namazakisi
+---
+- runFlow: _acilis.yaml
+- waitForAnimationToEnd:
+    timeout: 5000

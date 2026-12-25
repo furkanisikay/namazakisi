@@ -586,6 +586,10 @@ class ExpoCountdownNotificationModule : Module() {
             RehberAnlatici.sus()
         }
 
+        AsyncFunction("kulaklikVarMi") {
+            appContext.reactContext?.let { RehberAnlatici.kulaklikVar(it) } ?: false
+        }
+
         /**
          * Cihazda anons dilinin TTS verisi kurulu mu? (Ekran uyari gosterebilsin diye.) Ad
          * geriye uyumluluk icin "tr" kalir; soru kayitli anons dilini sorar.

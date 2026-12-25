@@ -94,9 +94,9 @@ export const AramaSonuclari: React.FC<AramaSonuclariProps> = ({ sonuclar }) => {
             }
             onPress={() =>
               // Rota birleşimi büyüyünce (35 ekran) TS aşırı yük çıkarımı bölünmüyor → tek imzaya indir.
-              (navigation.navigate as (ekran: string, params?: { vurgula?: string }) => void)(
+              (navigation.navigate as (ekran: string, params?: object) => void)(
                 kayit.sayfa,
-                kayit.capa ? { vurgula: kayit.capa } : undefined
+                kayit.capa ? { vurgula: kayit.capa } : kayit.hedef
               )
             }
             activeOpacity={0.7}

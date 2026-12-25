@@ -5,6 +5,21 @@ Bu dosyada projenin tüm önemli değişiklikleri belgelenmiştir.
 Format [Keep a Changelog](https://keepachangelog.com/tr/1.0.0/) standardına dayanmaktadır.
 [Semantik Sürümleme](https://semver.org/lang/tr/) kullanılmaktadır.
 
+## [0.83.1] - 2026-12-25
+
+### Düzeltildi
+- [kutlama] rozet kutlamasında tik görünür, sürüm notu sade çıkar (#449)
+
+## [0.83.0] - 2026-12-25
+
+### Eklendi
+- [rehber] imama uyma, sehiv ve tilavet secdesi, küçük ve büyük tesbihat, kulaklık (#444)
+
+## [0.82.0] - 2026-12-25
+
+### Eklendi
+- [seri] kılınıp işaretlenmeyen vakit seriyi bozmaz (#443)
+
 ## [0.81.2] - 2026-12-25
 
 ### Düzeltildi
