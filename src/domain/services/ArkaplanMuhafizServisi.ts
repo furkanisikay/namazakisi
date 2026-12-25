@@ -12,6 +12,7 @@ import { bugunuAl, dunuAl, gunEkle } from '../../core/utils/TarihYardimcisi';
 import { Coordinates } from 'adhan';
 import { aktifPrayerTimes } from '../../core/vakit/aktifHesap';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { Depolama } from '../../data/local/Depolama';
 import { DEPOLAMA_ANAHTARLARI, BILDIRIM_SABITLERI, UYGULAMA } from '../../core/constants/UygulamaSabitleri';
 import { Logger } from '../../core/utils/Logger';
 import type { VakitAdi } from '../../core/types';
@@ -571,13 +572,8 @@ export class ArkaplanMuhafizServisi {
         try {
             const anahtar = `${DEPOLAMA_ANAHTARLARI.MUHAFIZ_AYARLARI}_kilinan_${tarih}`;
 
-            const mevcutVeri = await AsyncStorage.getItem(anahtar);
-            const kilinanlar: string[] = mevcutVeri ? JSON.parse(mevcutVeri) : [];
-
-            if (!kilinanlar.includes(vakit)) {
-                kilinanlar.push(vakit);
-                await AsyncStorage.setItem(anahtar, JSON.stringify(kilinanlar));
-            }
+            // Kuyrukta oku-yaz: art arda iki "Kildim" birbirinin kaydini ezmesin.
+            await Depolama.guncelle<string[]>(anahtar, (mevcut) => [...new Set([...(mevcut ?? []), vakit])]);
 
             Logger.info('ArkaplanMuhafiz', `Vakit kaydedildi: ${vakit} (${tarih})`);
         } catch (error) {
@@ -599,12 +595,8 @@ export class ArkaplanMuhafizServisi {
         try {
             const anahtar = `${DEPOLAMA_ANAHTARLARI.MUHAFIZ_AYARLARI}_kilinan_${tarih}`;
 
-            const mevcutVeri = await AsyncStorage.getItem(anahtar);
-            const kilinanlar: string[] = mevcutVeri ? JSON.parse(mevcutVeri) : [];
-
             // Vakti listeden kaldir
-            const yeniListe = kilinanlar.filter(v => v !== vakit);
-            await AsyncStorage.setItem(anahtar, JSON.stringify(yeniListe));
+            await Depolama.guncelle<string[]>(anahtar, (mevcut) => (mevcut ?? []).filter((v) => v !== vakit));
 
             Logger.info('ArkaplanMuhafiz', `Vakit kilindisi geri alindi: ${vakit} (${tarih})`);
 
