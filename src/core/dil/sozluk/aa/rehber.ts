@@ -209,7 +209,7 @@ export const rehber: Sozluk['rehber'] = {
       cevap: {
         rekat: 'Nummâ sinni mabla luk haytaanama beya, tet dooritaanam waytenkeh dagoh yan loowo beya, ellecabol hawweenti sujuud aba. Naharsi addah sin geytek, salat gacsa.',
         ilkOturus: 'Ugtaanamak naharal kassitenkeh daffeya, sujuud ma faxxinta. Soolenkeh gaba kaltek madaffeyina, ellecabol hawweenti sujuud aba.',
-        fazla: 'Sujuudak naharal kassitenkeh daffeya kee hawweenti sujuudul ellecabo aba. Sujuud abtenkeh, inki rakqat ossa. Ellecabo daffeyna abe waytenkeh, fardi gacsa.',
+        fazla: 'Sujuudak naharal kassitenkeh daffeya kee hawweenti sujuudul ellecabo aba. Sujuud abtenkeh, inki rakqat ossa; ellecabo daffeyna abe waytenkeh, fardi gacsa.',
         okuma: 'Sujuudak naharal kassitenkeh soolay ikriyaay rukuuq gacsa. Lakal kassitenkeh yanqixxa. Nammayil ellecabol hawweenti sujuud aba.',
         ruku: 'Naharsi sujuudul kassitenkeh ugta, rukuuq kee nammaya sujuud aba, ellecabol hawweenti sujuud aba. Lakal kassitenkeh salat gacsa.',
         secde: 'Kassiten waqdi woo sujuud aba, ellecabol hawweenti sujuud kaadu aba.',

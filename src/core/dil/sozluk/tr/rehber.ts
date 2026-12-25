@@ -201,7 +201,7 @@ export const rehber = {
       cevap: {
         rekat: 'Hangisi aklınıza yatıyorsa onu, karar veremezseniz az olanı esas alın ve sonda sehiv secdesi yapın. Bu başınıza ilk kez geldiyse namazı yeniden kılın.',
         ilkOturus: 'Ayağa kalkmadan hatırlarsanız oturun, sehiv gerekmez. Kalktıysanız geri oturmayın, sonda sehiv secdesi yapın.',
-        fazla: 'Secdeye varmadan hatırlarsanız oturun, sehiv secdesiyle bitirin. Secde ettiyseniz bir rekât daha ekleyin. Son oturuşu hiç yapmadıysanız farzı yeniden kılın.',
+        fazla: 'Secdeye varmadan hatırlarsanız oturun, sehiv secdesiyle bitirin. Secde ettiyseniz bir rekât daha ekleyin, son oturuşu hiç yapmadıysanız farzı yeniden kılın.',
         okuma: 'Secdeden önce hatırlarsanız ayakta okuyup rükûyu yeniden yapın. Sonra hatırlarsanız devam edin. İkisinde de sonda sehiv secdesi yapın.',
         ruku: 'İlk secdede hatırlarsanız kalkıp rükûyu, sonra iki secdeyi yeniden yapın, sonda sehiv secdesi yapın. Daha geç hatırlarsanız namazı yeniden kılın.',
         secde: 'Hatırladığınız an o secdeyi yapın, sonda da sehiv secdesi yapın.',

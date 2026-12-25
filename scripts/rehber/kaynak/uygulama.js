@@ -1,5 +1,6 @@
 import { NAFILELER, NAMAZLAR, SECDE_AYETLERI, VAKITLER, yetismeler } from '../../../src/core/rehber/namazlar';
 import { KISA_SURELER } from '../../../src/core/rehber/okumalar';
+import { SONRADAN_ARANANLAR, tesbihatArananlar } from '../../../src/core/rehber/namazRehberi';
 import { Sahne, Insan, oku } from './sahne.js';
 import { RN, ayar, M, yaziHazir, rakam, doldur, namazAdi, bolumAdi, adOku, okumaAdi, adimAdi } from './metin.js';
 import { DURUS, SIRA, bitis, isaret, secdeMi, yakinMetni, yapMetni } from './adimlar.js';
@@ -165,7 +166,7 @@ function grupYaz() { const g = H.g[H.a[H.no].g]; yazilan = H.a[H.no].g; $('ad').
 function yaz() {
   const a = H.a[H.no], son = H.no === H.a.length - 1, sonraki = siradaki();
   if (a.g !== yazilan) { grupYaz(); isaretle(); if (!sakin && H.hazir) $('oku').animate([{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 240, easing: 'cubic-bezier(.2,.8,.2,1)' }); }
-  const k = kilinisVar(), r = rekatYazi(a); $('rek').disabled = !k; $('rek').innerHTML = k ? `${cizgi(NIK[kilinisi() ? 'cemaat' : 'kisi'])}<span>${r || (kilinisi() ? M.secim.uyan : M.secim.yalniz)}</span>${cizgi('<path d="M6 9.5l6 6 6-6"/>')}` : r; k ? $('rek').setAttribute('aria-label', `${M.secim.nasil} ${$('rek').textContent}`) : $('rek').removeAttribute('aria-label'); baslikSigdir(); $('ilerleme').style.transform = `scaleX(${(H.no + 1) / H.a.length})`;
+  const k = kilinisVar(), r = rekatYazi(a); $('rek').disabled = !k; $('rek').innerHTML = k ? `${cizgi(NIK[kilinisi() && a.etiket?.kim !== 'kendi' ? 'cemaat' : 'kisi'])}<span>${r || (kilinisi() ? M.secim.uyan : M.secim.yalniz)}</span>${cizgi('<path d="M6 9.5l6 6 6-6"/>')}` : r; k ? $('rek').setAttribute('aria-label', `${M.secim.nasil} ${$('rek').textContent}`) : $('rek').removeAttribute('aria-label'); baslikSigdir(); $('ilerleme').style.transform = `scaleX(${(H.no + 1) / H.a.length})`;
   document.querySelector('[data-o=ayak] span').textContent = secdeMi(a.durus) ? M.dugme.beden : M.dugme.ayaklar;
   for (const d of hepsi('#oku section')) d.classList.toggle('aktif', +d.dataset.a === H.no); H.elsay = 0; vurgula(null); gorunSatir(document.querySelector('#oku .aktif'), true);
   $('onceki').disabled = !H.no && !H.sira && H.tur < 2; $('sonraki').disabled = son && !sonraki; $('sonrakiad').textContent = son && sonraki || M.dugme.sonraki; $('sonraki').classList.toggle('gec', son && !!sonraki); dugme();
@@ -351,8 +352,8 @@ function yetis(tur, yer) {
 /* arama: ad, açıklama ve içinde okunanlar; büyük küçük harf ve işaret ayırmaz */
 const sade = m => m.normalize('NFD').replace(/[\u0300-\u036f\u064b-\u0652\u0670‘’']/g, '').toLowerCase().normalize('NFD').replace(/\u0307/g, '').replace(/ı/g, 'i');
 let dizin; const dizinKur = () => dizin ||= [
-  ...Object.keys(NAMAZLAR).map(id => [sade(namazAdi(id)), sade([M.not[id] || ayar.aciklama?.[id] || '', ...new Set(NAMAZLAR[id].flatMap((b, i) => [bolumAdi(id, b), ...adimlar(id, i, 1).flatMap(a => a.oku.map(o => okumaAdi(o.id) || ''))]))].join(' ')), () => satir(id)]),
-  ...Object.keys(konular).map(k => [sade(konular[k][0]), sade([konular[k][1], ...(k === 'yanilma' ? Object.values(M.yanilma.soru) : [M.secim.nasil, M.secim.uyan, M.secim.uyanNot, M.secim.kacinci])].join(' ')), () => konuSatiri(k)]),
+  ...Object.keys(NAMAZLAR).map(id => [sade(namazAdi(id)), sade([M.not[id] || ayar.aciklama?.[id] || '', id === 'tesbihat' ? tesbihatArananlar(namazAdi(id), M.tesbihatTur) : '', ...new Set(NAMAZLAR[id].flatMap((b, i) => [bolumAdi(id, b), ...adimlar(id, i, 1).flatMap(a => a.oku.map(o => okumaAdi(o.id) || ''))]))].join(' ')), () => satir(id)]),
+  ...Object.keys(konular).map(k => [sade(konular[k][0]), sade([konular[k][1], ...(k === 'yanilma' ? Object.values(M.yanilma.soru) : [M.secim.nasil, M.secim.uyan, M.secim.uyanNot, M.secim.kacinci, SONRADAN_ARANANLAR])].join(' ')), () => konuSatiri(k)]),
 ];
 function suz() {
   const q = sade($('ara').value).split(/\s+/).filter(Boolean); if (!q.length) return namazlariYaz();

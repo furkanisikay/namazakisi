@@ -209,7 +209,7 @@ export const rehber: Sozluk['rehber'] = {
       cevap: {
         rekat: 'Uzmite ono što vam je vjerojatnije, a ako ne možete odlučiti, manji broj, i na kraju učinite sehvi-sedždu. Ako vam se to dogodilo prvi put, ponovite namaz.',
         ilkOturus: 'Ako se sjetite prije ustajanja, sjednite, sehvi-sedžda nije potrebna. Ako ste ustali, ne vraćajte se, a na kraju učinite sehvi-sedždu.',
-        fazla: 'Ako se sjetite prije sedžde, sjednite i završite sehvi-sedždom. Ako ste učinili sedždu, dodajte još jedan rekat. Ako posljednje sjedenje niste ni obavili, ponovite farz.',
+        fazla: 'Ako se sjetite prije sedžde, sjednite i završite sehvi-sedždom. Ako ste učinili sedždu, dodajte još jedan rekat; ako posljednje sjedenje niste ni obavili, ponovite farz.',
         okuma: 'Ako se sjetite prije sedžde, proučite stojeći i ponovite ruku. Ako se sjetite kasnije, nastavite. U oba slučaja na kraju učinite sehvi-sedždu.',
         ruku: 'Ako se sjetite na prvoj sedždi, ustanite, učinite ruku pa obje sedžde, a na kraju sehvi-sedždu. Ako se sjetite kasnije, ponovite namaz.',
         secde: 'Učinite tu sedždu čim se sjetite, a na kraju i sehvi-sedždu.',

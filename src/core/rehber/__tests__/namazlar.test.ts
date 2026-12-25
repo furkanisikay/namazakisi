@@ -89,13 +89,15 @@ describe('namazların adımları', () => {
     expect(adimlariKur('tesbihat', 0).some((x) => x.ses)).toBe(false);
   });
 
-  it('teşrik tekbiri farzın selamından hemen sonra, tesbihattan önce; sonradan katılan imamla söyler', () => {
+  it('teşrik tekbiri farzın selamından hemen sonra, tesbihattan önce; sonradan katılan kendi selamından sonra söyler', () => {
     const ad = (n: NamazId, i: number, s: Secenek) => adimlariKur(n, i, { tesrik: true, ...s }).map((x) => x.ad ?? x.durus);
     expect(ad('ogle', 1, {}).slice(-3)).toEqual(['selamSol', 'tesrik', 'entesselam']);
     expect(ad('sabah', 1, { tesbihat: 'buyuk' }).at(-1)).toBe('tesrik');
     expect(ad('ogle', 0, {})).not.toContain('tesrik');
-    const k = ad('ogle', 1, { yetisme: 4 });
-    expect([k.filter((x) => x === 'tesrik').length, k[k.indexOf('tesrik') + 1]]).toEqual([1, 'kalkis']);
+    for (const yetisme of [2, 4, 5]) {
+      const k = ad('ogle', 1, { yetisme });
+      expect([k.filter((x) => x === 'tesrik').length, k[k.indexOf('tesrik') - 1]]).toEqual([1, 'selamSol']);
+    }
   });
 
   it('sehiv secdesinde iki kez selam ve iki secde, tilavette tek secde; ikisinde el kalkmaz', () => {

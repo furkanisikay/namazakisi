@@ -209,7 +209,7 @@ export const rehber: Sozluk['rehber'] = {
       cevap: {
         rekat: 'Hansı daha ağlabatandırsa onu, qərar verə bilmirsinizsə az olanı əsas götürün və sonda səhv səcdəsi edin. Bu, başınıza ilk dəfə gəlibsə, namazı yenidən qılın.',
         ilkOturus: 'Ayağa qalxmadan yadınıza düşsə oturun, səhv səcdəsi lazım deyil. Qalxmısınızsa geri oturmayın, sonda səhv səcdəsi edin.',
-        fazla: 'Səcdəyə getmədən yadınıza düşsə oturun və səhv səcdəsi ilə bitirin. Səcdə etmisinizsə bir rükət də əlavə edin. Son oturuşu heç etməmisinizsə fərzi yenidən qılın.',
+        fazla: 'Səcdəyə getmədən yadınıza düşsə oturun və səhv səcdəsi ilə bitirin. Səcdə etmisinizsə bir rükət də əlavə edin; son oturuşu heç etməmisinizsə fərzi yenidən qılın.',
         okuma: 'Səcdədən əvvəl yadınıza düşsə ayaqda oxuyub rükunu təkrar edin. Sonra yadınıza düşsə davam edin. İkisində də sonda səhv səcdəsi edin.',
         ruku: 'İlk səcdədə yadınıza düşsə qalxıb rükunu, sonra iki səcdəni yenidən edin, sonda səhv səcdəsi edin. Daha gec yadınıza düşsə namazı yenidən qılın.',
         secde: 'Yadınıza düşən kimi o səcdəni edin, sonda da səhv səcdəsi edin.',

@@ -209,7 +209,7 @@ export const rehber: Sozluk['rehber'] = {
       cevap: {
         rekat: 'Raiso izay heverinao fa azo inoana kokoa, na ny isa kely kokoa raha tsy tapa-kevitra ianao, ary ataovy amin\'ny farany ny sojodan\'ny hadino. Raha sambany izany, avereno ny soalat.',
         ilkOturus: 'Raha tsaroanao alohan\'ny hitsanganana dia mipetraha, tsy ilaina ny sojoda. Raha efa nitsangana ianao dia aza mipetraka indray, ataovy amin\'ny farany ny sojodan\'ny hadino.',
-        fazla: 'Raha tsaroanao alohan\'ny sojoda dia mipetraha ary farano amin\'ny sojodan\'ny hadino. Raha efa nanao sojoda ianao dia ampio rakat iray. Raha tsy natao mihitsy ny fipetrahana farany dia avereno ny farida.',
+        fazla: 'Raha tsaroanao alohan\'ny sojoda dia mipetraha ary farano amin\'ny sojodan\'ny hadino. Raha efa nanao sojoda ianao dia ampio rakat iray; raha tsy natao mihitsy ny fipetrahana farany dia avereno ny farida.',
         okuma: 'Raha tsaroanao alohan\'ny sojoda dia vakio mijoro ary avereno ny rokoa. Raha tatỳ aoriana dia tohizo. Amin\'ireo roa ireo dia ataovy amin\'ny farany ny sojodan\'ny hadino.',
         ruku: 'Raha tsaroanao amin\'ny sojoda voalohany dia mitsangana, manaova rokoa sy sojoda roa, ary amin\'ny farany ny sojodan\'ny hadino. Raha tatỳ aoriana dia avereno ny soalat.',
         secde: 'Ataovy io sojoda io vao tsaroanao, ary amin\'ny farany ny sojodan\'ny hadino.',

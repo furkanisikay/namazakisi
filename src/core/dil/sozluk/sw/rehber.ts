@@ -209,7 +209,7 @@ export const rehber: Sozluk['rehber'] = {
       cevap: {
         rekat: 'Chukua unaloona lina uwezekano zaidi, au idadi ndogo kama huwezi kuamua, na mwishoni fanya sijda ya kusahau. Kama ni mara ya kwanza kutokea, rudia Swala.',
         ilkOturus: 'Ukikumbuka kabla ya kusimama, kaa, sijda ya kusahau haihitajiki. Ukiwa umesimama, usirudi kukaa, fanya sijda ya kusahau mwishoni.',
-        fazla: 'Ukikumbuka kabla ya kusujudu, kaa na umalizie kwa sijda ya kusahau. Ukiwa umesujudu, ongeza rakaa moja. Kama hukukaa kabisa kikao cha mwisho, rudia faradhi.',
+        fazla: 'Ukikumbuka kabla ya kusujudu, kaa na umalizie kwa sijda ya kusahau. Ukiwa umesujudu, ongeza rakaa moja; kama hukukaa kabisa kikao cha mwisho, rudia faradhi.',
         okuma: 'Ukikumbuka kabla ya kusujudu, soma ukiwa umesimama na urudie rukuu. Ukikumbuka baadaye, endelea. Katika hali zote mbili fanya sijda ya kusahau mwishoni.',
         ruku: 'Ukikumbuka katika sijda ya kwanza, simama, rukuu, kisha usujudu mara mbili, na mwishoni sijda ya kusahau. Ukikumbuka baadaye, rudia Swala.',
         secde: 'Fanya sijda hiyo mara unapokumbuka, na mwishoni sijda ya kusahau.',

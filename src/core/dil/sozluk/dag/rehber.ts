@@ -209,7 +209,7 @@ export const rehber: Sozluk['rehber'] = {
       cevap: {
         rekat: 'Zaŋmi ya din gari yi suhu ni, yi yi bi tooi zaɣisi, zaŋmi ya kalinli din pɔri, ka niŋ tamibu sujuud bahigu ni. Di yi nyɛla di tuuli, labi puhimi ya jiŋli maa.',
         ilkOturus: 'Yi yi teei pɔi ka yiɣisi, ʒinimi ya, sujuud bi simdi. Yi yi zani, di lahi ʒini ya, niŋmi ya tamibu sujuud bahigu ni.',
-        fazla: 'Yi yi teei pɔi ka niŋ sujuud, ʒinimi ya ka zaŋ tamibu sujuud naai. Yi yi niŋ sujuud, pahimi ya rakaa yini. Ʒinibu bahigu yi bi niŋ, labi puhimi ya farilla maa.',
+        fazla: 'Yi yi teei pɔi ka niŋ sujuud, ʒinimi ya ka zaŋ tamibu sujuud naai. Yi yi niŋ sujuud, pahimi ya rakaa yini; ʒinibu bahigu yi bi niŋ, labi puhimi ya farilla maa.',
         okuma: 'Yi yi teei pɔi ka niŋ sujuud, zanimi ya ka karim, ka labi niŋ ruku’u. Yi yi teei nyaaŋa, chami ya tooni. Di zaa ayi ni, niŋmi ya tamibu sujuud bahigu ni.',
         ruku: 'Yi yi teei sujuud tuuli ni, yiɣisimi ya n-niŋ ruku’u ni sujuud ayi, ka niŋ tamibu sujuud bahigu ni. Yi yi teei nyaaŋa, labi puhimi ya jiŋli maa.',
         secde: 'Niŋmi ya sujuud maa yi ni teei saha shɛli, ka niŋ tamibu sujuud bahigu ni.',

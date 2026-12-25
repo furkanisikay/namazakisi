@@ -209,7 +209,7 @@ export const rehber: Sozluk['rehber'] = {
       cevap: {
         rekat: 'Hãy theo điều bạn thấy có khả năng hơn, nếu không quyết được thì lấy số ít hơn, rồi làm sujud do quên ở cuối. Nếu xảy ra lần đầu, hãy làm lại lễ.',
         ilkOturus: 'Nếu nhớ ra trước khi đứng dậy, hãy ngồi xuống, không cần sujud. Nếu đã đứng, đừng ngồi lại, hãy làm sujud do quên ở cuối.',
-        fazla: 'Nếu nhớ ra trước sujud, hãy ngồi xuống và kết thúc bằng sujud do quên. Nếu đã sujud, hãy thêm một rak’at. Nếu chưa hề ngồi lần cuối, hãy làm lại lễ fard.',
+        fazla: 'Nếu nhớ ra trước sujud, hãy ngồi xuống và kết thúc bằng sujud do quên. Nếu đã sujud, hãy thêm một rak’at; nếu chưa hề ngồi lần cuối, hãy làm lại lễ fard.',
         okuma: 'Nếu nhớ ra trước sujud, hãy đọc khi đứng và ruku lại. Nếu nhớ ra sau đó, cứ tiếp tục. Cả hai trường hợp đều làm sujud do quên ở cuối.',
         ruku: 'Nếu nhớ ra ở sujud đầu, hãy đứng dậy, ruku rồi sujud hai lần, và làm sujud do quên ở cuối. Nếu nhớ ra sau đó, hãy làm lại lễ.',
         secde: 'Hãy làm sujud đó ngay khi nhớ ra, và sujud do quên ở cuối.',

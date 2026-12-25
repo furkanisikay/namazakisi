@@ -209,7 +209,7 @@ export const rehber: Sozluk['rehber'] = {
       cevap: {
         rekat: 'Quédese con el número más probable, o con el menor si duda, y haga la postración por olvido al final. Si es la primera vez que le pasa, repita el rezo.',
         ilkOturus: 'Si lo recuerda antes de ponerse de pie, siéntese y no hace falta más. Si ya está de pie, no vuelva a sentarse y haga la postración por olvido al final.',
-        fazla: 'Antes de la postración, siéntese y termine con la postración por olvido. Después, añada otro rakat. Si no hizo la última sentada, repita el rezo fard.',
+        fazla: 'Antes de la postración, siéntese y termine con la postración por olvido. Después, añada otro rakat; si no hizo la última sentada, repita el rezo fard.',
         okuma: 'Antes de la postración, recite de pie y repita la inclinación. Después, siga adelante. En ambos casos haga la postración por olvido al final.',
         ruku: 'En la primera postración, levántese, haga la inclinación y las dos postraciones, y al final la postración por olvido. Si lo recuerda más tarde, repita el rezo.',
         secde: 'Haga esa postración en cuanto lo recuerde y la postración por olvido al final.',

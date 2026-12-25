@@ -209,7 +209,7 @@ export const rehber: Sozluk['rehber'] = {
       cevap: {
         rekat: 'Kua nu su labi a benal sa ginawa nu, amayka di kanu makatanto na kua nu su paidu a bilangan, endu enggalebek kanu sa sujud na kalipat sa kapasad. Amayka nauna pan entu, uliti nu su sambayang.',
         ilkOturus: 'Amayka natademan nu sa di pan makatindeg, na pagayan kanu, da kailangan su sujud. Amayka nakatindeg kanu den, na da kanu pagayan, enggalebek kanu sa sujud na kalipat sa kapasad.',
-        fazla: 'Amayka natademan nu sa di pan makasujud, na pagayan kanu endu pasada nu sa sujud na kalipat. Amayka nakasujud kanu den, na umani nu sa isa a rakaat. Amayka da magalebek su mauri a kapagayan, na uliti nu su fard.',
+        fazla: 'Amayka natademan nu sa di pan makasujud, na pagayan kanu endu pasada nu sa sujud na kalipat. Amayka nakasujud kanu den, na umani nu sa isa a rakaat; amayka da magalebek su mauri a kapagayan, na uliti nu su fard.',
         okuma: 'Amayka natademan nu sa di pan makasujud, na batia kanu a patindeg endu uliti nu su ruku\'. Amayka naulyan, na taus kanu. Sa duwa entu, enggalebek kanu sa sujud na kalipat sa kapasad.',
         ruku: 'Amayka natademan nu sa nauna a sujud, na tindeg kanu, ruku\' kanu endu duwa a sujud, endu sujud na kalipat sa kapasad. Amayka naulyan, na uliti nu su sambayang.',
         secde: 'Galebeka nu su entu a sujud guna nu katademi, endu su sujud na kalipat sa kapasad.',

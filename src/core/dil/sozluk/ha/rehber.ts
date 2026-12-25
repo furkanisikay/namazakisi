@@ -209,7 +209,7 @@ export const rehber: Sozluk['rehber'] = {
       cevap: {
         rekat: 'Ku ɗauki abin da kuka fi zato, idan ba ku iya yanke shawara ba ku ɗauki mafi ƙanƙanta, a ƙarshe ku yi sujadar rafkanwa. Idan wannan ne karo na farko, ku sake sallar.',
         ilkOturus: 'Idan kun tuna kafin ku tashi, ku zauna, ba a buƙatar sujadar rafkanwa. Idan kun riga kun tashi, kada ku koma, ku yi sujadar rafkanwa a ƙarshe.',
-        fazla: 'Idan kun tuna kafin sujada, ku zauna ku kammala da sujadar rafkanwa. Idan kun yi sujada, ku ƙara rakaʼa ɗaya. Idan ba ku yi zaman ƙarshe ba sam, ku sake farillar.',
+        fazla: 'Idan kun tuna kafin sujada, ku zauna ku kammala da sujadar rafkanwa. Idan kun yi sujada, ku ƙara rakaʼa ɗaya; idan ba ku yi zaman ƙarshe ba sam, ku sake farillar.',
         okuma: 'Idan kun tuna kafin sujada, ku karanta a tsaye ku maimaita rukuʼu. Idan kun tuna daga baya, ku ci gaba. A duka biyun ku yi sujadar rafkanwa a ƙarshe.',
         ruku: 'Idan kun tuna a sujadar farko, ku tashi, ku yi rukuʼu sannan sujada biyu, a ƙarshe ku yi sujadar rafkanwa. Idan kun tuna daga baya, ku sake sallar.',
         secde: 'Ku yi wannan sujada da zarar kun tuna, a ƙarshe ku yi sujadar rafkanwa.',

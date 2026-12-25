@@ -209,7 +209,7 @@ export const rehber: Sozluk['rehber'] = {
       cevap: {
         rekat: 'Ẹ mú èyí tó dà bíi pé ó jóòótọ́ jù, tàbí iye tó kéré tí ẹ kò bá lè pinnu, kí ẹ sì ṣe sùjúdù ìgbàgbé ní ìparí. Tó bá jẹ́ ìgbà àkọ́kọ́, ẹ tún ìrun náà kí.',
         ilkOturus: 'Tí ẹ bá rántí kí ẹ tó dìde, ẹ jókòó, kò sí ìdí fún sùjúdù ìgbàgbé. Tí ẹ bá ti dìde, ẹ má padà, ẹ ṣe sùjúdù ìgbàgbé ní ìparí.',
-        fazla: 'Tí ẹ bá rántí ṣáájú sùjúdù, ẹ jókòó kí ẹ sì parí pẹ̀lú sùjúdù ìgbàgbé. Tí ẹ bá ti ṣe sùjúdù, ẹ fi rak‘ah kan kún un. Tí ẹ kò bá ṣe ìjókòó ìkẹyìn rárá, ẹ tún fard náà kí.',
+        fazla: 'Tí ẹ bá rántí ṣáájú sùjúdù, ẹ jókòó kí ẹ sì parí pẹ̀lú sùjúdù ìgbàgbé. Tí ẹ bá ti ṣe sùjúdù, ẹ fi rak‘ah kan kún un; tí ẹ kò bá ṣe ìjókòó ìkẹyìn rárá, ẹ tún fard náà kí.',
         okuma: 'Tí ẹ bá rántí ṣáájú sùjúdù, ẹ kà á ní ìdúró kí ẹ sì tún rúkúù ṣe. Tí ẹ bá rántí lẹ́yìn náà, ẹ máa bá a lọ. Ní méjèèjì, ẹ ṣe sùjúdù ìgbàgbé ní ìparí.',
         ruku: 'Tí ẹ bá rántí nínú sùjúdù kìíní, ẹ dìde, ẹ ṣe rúkúù àti sùjúdù méjì, kí ẹ sì ṣe sùjúdù ìgbàgbé ní ìparí. Tí ẹ bá rántí lẹ́yìn náà, ẹ tún ìrun kí.',
         secde: 'Ẹ ṣe sùjúdù náà bí ẹ bá ti rántí, kí ẹ sì ṣe sùjúdù ìgbàgbé ní ìparí.',

@@ -209,7 +209,7 @@ export const rehber: Sozluk['rehber'] = {
       cevap: {
         rekat: 'Przyjmij to, co wydaje się bardziej prawdopodobne, a gdy trudno rozstrzygnąć, mniejszą liczbę, i na końcu wykonaj pokłon zapomnienia. Jeśli zdarza się to pierwszy raz, powtórz modlitwę.',
         ilkOturus: 'Jeśli przypomni ci się przed wstaniem, usiądź, pokłon nie jest potrzebny. Po wstaniu nie siadaj z powrotem, a na końcu wykonaj pokłon zapomnienia.',
-        fazla: 'Jeśli przypomni ci się przed pokłonem, usiądź i zakończ pokłonem zapomnienia. Po pokłonie dodaj jeszcze jeden rakat. Jeśli ostatniego siadu w ogóle nie było, powtórz fard.',
+        fazla: 'Jeśli przypomni ci się przed pokłonem, usiądź i zakończ pokłonem zapomnienia. Po pokłonie dodaj jeszcze jeden rakat; jeśli ostatniego siadu w ogóle nie było, powtórz fard.',
         okuma: 'Jeśli przypomni ci się przed pokłonem, recytuj na stojąco i powtórz skłon. Jeśli później, kontynuuj. W obu przypadkach na końcu wykonaj pokłon zapomnienia.',
         ruku: 'Jeśli przypomni ci się w pierwszym pokłonie, wstań, wykonaj skłon i oba pokłony, a na końcu pokłon zapomnienia. Jeśli później, powtórz modlitwę.',
         secde: 'Wykonaj ten pokłon, gdy tylko sobie przypomnisz, a na końcu pokłon zapomnienia.',

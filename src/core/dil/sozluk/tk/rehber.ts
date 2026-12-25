@@ -209,7 +209,7 @@ export const rehber: Sozluk['rehber'] = {
       cevap: {
         rekat: 'Haýsysy dogry ýaly bolsa şony, karar berip bilmeseňiz azyny esas alyň we soňunda sähw sejdesini ediň. Bu ilkinji gezek bolsa, namazy täzeden okaň.',
         ilkOturus: 'Galmankaňyz ýadyňyza düşse oturyň, sähw sejdesi gerek däl. Galan bolsaňyz yzyna oturmaň, soňunda sähw sejdesini ediň.',
-        fazla: 'Sejdä barmankaňyz ýadyňyza düşse oturyň we sähw sejdesi bilen tamamlaň. Sejde eden bolsaňyz ýene bir rekagat goşuň. Soňky oturyşy asla etmedik bolsaňyz parzy täzeden okaň.',
+        fazla: 'Sejdä barmankaňyz ýadyňyza düşse oturyň we sähw sejdesi bilen tamamlaň. Sejde eden bolsaňyz ýene bir rekagat goşuň; soňky oturyşy asla etmedik bolsaňyz parzy täzeden okaň.',
         okuma: 'Sejdeden öň ýadyňyza düşse dik durup okaň we rukugy gaýtalaň. Soň ýadyňyza düşse dowam ediň. Ikisinde-de soňunda sähw sejdesini ediň.',
         ruku: 'Birinji sejdede ýadyňyza düşse galyp rukugy, soň iki sejdäni täzeden ediň, soňunda sähw sejdesini ediň. Has giç ýadyňyza düşse namazy täzeden okaň.',
         secde: 'Ýadyňyza düşen badyna şol sejdäni ediň, soňunda sähw sejdesini ediň.',

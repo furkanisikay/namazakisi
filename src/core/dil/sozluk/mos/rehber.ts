@@ -209,7 +209,7 @@ export const rehber: Sozluk['rehber'] = {
       cevap: {
         rekat: 'Yãk-y y sẽn tẽed tɩ yaa sɩdã n yɩɩdã, y sã n ka tõe n yãk ye, rɩk-y sõor ning sẽn yaa bilfã, la y maan yĩmb sujuud saabẽ wã. Sã n yaa pipi, leb-y n pʋʋse.',
         ilkOturus: 'Y sã n tẽeg n yaool n yiki, zĩnd-y, sujuud ka tɩlae ye. Y sã n yas n sa, ra leb-y n zĩnd ye, maan-y yĩmb sujuud saabẽ wã.',
-        fazla: 'Y sã n tẽeg n yaool n maan sujuud, zĩnd-y n baas ne yĩmb sujuud. Y sã n maan sujuud n sa, paas-y rakaa a yembre. Zĩndg yaoolem sã n ka maan baa bilfu, leb-y n pʋʋs farlã.',
+        fazla: 'Y sã n tẽeg n yaool n maan sujuud, zĩnd-y n baas ne yĩmb sujuud. Y sã n maan sujuud n sa, paas-y rakaa a yembre; zĩndg yaoolem sã n ka maan baa bilfu, leb-y n pʋʋs farlã.',
         okuma: 'Y sã n tẽeg n yaool n maan sujuud, yas-y n karem la y leb n maan rukuu. Y sã n tẽeg poore, kell-y taoore. B yiibã fãa pʋgẽ, maan-y yĩmb sujuud saabẽ wã.',
         ruku: 'Y sã n tẽeg sujuud pipi pʋgẽ, yik-y n maan rukuu la sujuud a yiibu, la yĩmb sujuud saabẽ wã. Y sã n tẽeg poore, leb-y n pʋʋse.',
         secde: 'Maan-y sujuud kãng y sẽn tẽeg bala, la yĩmb sujuud me saabẽ wã.',

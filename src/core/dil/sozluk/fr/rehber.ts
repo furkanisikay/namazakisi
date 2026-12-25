@@ -209,7 +209,7 @@ export const rehber: Sozluk['rehber'] = {
       cevap: {
         rekat: 'Retenez le nombre le plus probable, ou le plus petit si vous hésitez, et faites la prosternation de l’oubli à la fin. Si c’est la première fois, refaites la prière.',
         ilkOturus: 'Si vous y pensez avant d’être debout, asseyez-vous, rien d’autre n’est requis. Si vous êtes debout, ne vous rasseyez pas et faites la prosternation de l’oubli à la fin.',
-        fazla: 'Avant la prosternation, asseyez-vous et terminez par la prosternation de l’oubli. Après, ajoutez encore une rakat. Sans assise finale, refaites la prière fard.',
+        fazla: 'Avant la prosternation, asseyez-vous et terminez par la prosternation de l’oubli. Après, ajoutez encore une rakat; sans assise finale, refaites la prière fard.',
         okuma: 'Avant la prosternation, récitez debout puis refaites l’inclinaison. Après, continuez. Dans les deux cas, faites la prosternation de l’oubli à la fin.',
         ruku: 'Dans la première prosternation, relevez-vous, faites l’inclinaison puis les deux prosternations, et la prosternation de l’oubli à la fin. Plus tard, refaites la prière.',
         secde: 'Faites cette prosternation dès que vous y pensez, puis celle de l’oubli à la fin.',

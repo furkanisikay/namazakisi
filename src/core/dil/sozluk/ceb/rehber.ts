@@ -209,7 +209,7 @@ export const rehber: Sozluk['rehber'] = {
       cevap: {
         rekat: 'Kuhaa ang mas posible sa inyong hunahuna, o ang mas gamay nga ihap kon dili makadesisyon, ug buhata sa katapusan ang sujud sa pagkalimot. Kon unang higayon kini, balika ang Salah.',
         ilkOturus: 'Kon mahinumdoman sa wala pa motindog, lingkod ug dili na kinahanglan ang sujud. Kon nakatindog na, ayaw na balik og lingkod ug buhata sa katapusan ang sujud sa pagkalimot.',
-        fazla: 'Kon mahinumdoman sa wala pa ang sujud, lingkod ug tapusa sa sujud sa pagkalimot. Kon naka-sujud na, dugangi og usa pa ka rak\'ah. Kon wala gayod mahimo ang kataposang paglingkod, balika ang fard.',
+        fazla: 'Kon mahinumdoman sa wala pa ang sujud, lingkod ug tapusa sa sujud sa pagkalimot. Kon naka-sujud na, dugangi og usa pa ka rak\'ah; kon wala gayod mahimo ang kataposang paglingkod, balika ang fard.',
         okuma: 'Kon mahinumdoman sa wala pa ang sujud, litoka nga nagtindog ug balika ang ruku. Kon sa ulahi na, padayon. Sa duha ka kaso, buhata sa katapusan ang sujud sa pagkalimot.',
         ruku: 'Kon mahinumdoman sa unang sujud, tindog, buhata ang ruku ug ang duha ka sujud, ug sa katapusan ang sujud sa pagkalimot. Kon sa ulahi na, balika ang Salah.',
         secde: 'Buhata kana nga sujud dihang mahinumdoman, ug sa katapusan ang sujud sa pagkalimot.',

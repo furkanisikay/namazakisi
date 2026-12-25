@@ -209,7 +209,7 @@ export const rehber: Sozluk['rehber'] = {
       cevap: {
         rekat: 'Ya ku ji we re pirtir gengaz tê bigirin, heke hûn nikaribin biryarê bidin, hejmara kêmtir, û di dawiyê de secdeya sehwê bikin. Heke cara yekem be, nimêjê ji nû ve bikin.',
         ilkOturus: 'Heke berî rabûnê hat bîra we, rûnin, secdeya sehwê ne hewce ye. Heke hûn rabûbin, venegerin û di dawiyê de secdeya sehwê bikin.',
-        fazla: 'Heke berî secdeyê hat bîra we, rûnin û bi secdeya sehwê biqedînin. Heke we secde kiribe, riketek din lê zêde bikin. Heke we rûniştina dawî qet nekiribe, ferzê ji nû ve bikin.',
+        fazla: 'Heke berî secdeyê hat bîra we, rûnin û bi secdeya sehwê biqedînin. Heke we secde kiribe, riketek din lê zêde bikin; heke we rûniştina dawî qet nekiribe, ferzê ji nû ve bikin.',
         okuma: 'Heke berî secdeyê hat bîra we, li ser piyan bixwînin û rikûyê dubare bikin. Heke paşê hat bîra we, bidomînin. Di her du rewşan de di dawiyê de secdeya sehwê bikin.',
         ruku: 'Heke di secdeya yekem de hat bîra we, rabin, rikû û paşê du secdeyan bikin û di dawiyê de secdeya sehwê bikin. Heke paşê hat bîra we, nimêjê ji nû ve bikin.',
         secde: 'Gava hat bîra we wê secdeyê bikin û di dawiyê de secdeya sehwê bikin.',

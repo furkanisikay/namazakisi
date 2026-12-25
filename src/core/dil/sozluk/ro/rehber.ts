@@ -209,7 +209,7 @@ export const rehber: Sozluk['rehber'] = {
       cevap: {
         rekat: 'Luați numărul care vi se pare mai probabil sau, dacă nu puteți hotărî, pe cel mai mic și faceți la sfârșit prosternarea uitării. Dacă vi se întâmplă prima dată, reluați rugăciunea.',
         ilkOturus: 'Dacă vă amintiți înainte de a vă ridica, așezați-vă, nu mai trebuie nimic. Dacă v-ați ridicat, nu vă așezați la loc și faceți la sfârșit prosternarea uitării.',
-        fazla: 'Dacă vă amintiți înainte de prosternare, așezați-vă și încheiați cu prosternarea uitării. Dacă v-ați prosternat, mai adăugați o rak’ah. Dacă nu ați făcut deloc ultima ședere, reluați rugăciunea fard.',
+        fazla: 'Dacă vă amintiți înainte de prosternare, așezați-vă și încheiați cu prosternarea uitării. Dacă v-ați prosternat, mai adăugați o rak’ah; dacă nu ați făcut deloc ultima ședere, reluați rugăciunea fard.',
         okuma: 'Dacă vă amintiți înainte de prosternare, recitați în picioare și repetați înclinarea. Dacă vă amintiți mai târziu, continuați. În ambele cazuri faceți la sfârșit prosternarea uitării.',
         ruku: 'Dacă vă amintiți în prima prosternare, ridicați-vă, faceți înclinarea și cele două prosternări, iar la sfârșit prosternarea uitării. Dacă vă amintiți mai târziu, reluați rugăciunea.',
         secde: 'Faceți acea prosternare imediat ce vă amintiți, iar la sfârșit prosternarea uitării.',

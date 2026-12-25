@@ -209,7 +209,7 @@ export const rehber: Sozluk['rehber'] = {
       cevap: {
         rekat: 'Kwata ekyo ky’olaba nga kye kisinga okuba ekituufu, bw’olemwa okusalawo kwata omuwendo omutono, ku nkomerero okole sujuda ey’okwerabira. Bwe guba omulundi ogusooka, ddamu esswala.',
         ilkOturus: 'Bw’ojjukira nga tonnasituka, tuula, sujuda teyeetaagisa. Bw’oba oyimiridde, toddamu kutuula, ku nkomerero kola sujuda ey’okwerabira.',
-        fazla: 'Bw’ojjukira nga tonnasujuda, tuula omalirize ne sujuda ey’okwerabira. Bw’oba osujudde, yongerako raaka emu. Okutuula okusembayo bwe kuba tekwakolebwa, ddamu faradhi.',
+        fazla: 'Bw’ojjukira nga tonnasujuda, tuula omalirize ne sujuda ey’okwerabira. Bw’oba osujudde, yongerako raaka emu; okutuula okusembayo bwe kuba tekwakolebwa, ddamu faradhi.',
         okuma: 'Bw’ojjukira nga tonnasujuda, soma ng’oyimiridde oddemu rukuu. Bw’ojjukira luvannyuma, weeyongere. Mu byombi ku nkomerero kola sujuda ey’okwerabira.',
         ruku: 'Bw’ojjukira mu sujuda esooka, situka okole rukuu ne sujuda bbiri, ku nkomerero okole sujuda ey’okwerabira. Bw’ojjukira luvannyuma, ddamu esswala.',
         secde: 'Kola sujuda eyo amangu ddala ng’ojjukidde, ne sujuda ey’okwerabira ku nkomerero.',

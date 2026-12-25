@@ -209,7 +209,7 @@ export const rehber: Sozluk['rehber'] = {
       cevap: {
         rekat: 'Bozwa oyo bomoni ete ezali solo koleka, soki bokoki kopona te, bozwa motango ya moke, mpe bosala sujud ya bobosani na nsuka. Soki ezali mbala ya liboso, bozongela losambo.',
         ilkOturus: 'Soki bokanisi liboso ya kotelema, bofanda, sujud esengeli te. Soki botelemi, bofanda lisusu te, bosala sujud ya bobosani na nsuka.',
-        fazla: 'Soki bokanisi liboso ya sujud, bofanda mpe bosilisa na sujud ya bobosani. Soki bosali sujud, bobakisa rakat moko. Soki kofanda ya nsuka esalemaki te, bozongela fard.',
+        fazla: 'Soki bokanisi liboso ya sujud, bofanda mpe bosilisa na sujud ya bobosani. Soki bosali sujud, bobakisa rakat moko; soki kofanda ya nsuka esalemaki te, bozongela fard.',
         okuma: 'Soki bokanisi liboso ya sujud, botanga na kotelema mpe bozongela rukuu. Soki bokanisi na nsima, bokoba. Na nyonso mibale bosala sujud ya bobosani na nsuka.',
         ruku: 'Soki bokanisi na sujud ya liboso, botelema, bosala rukuu mpe sujud mibale, na nsuka sujud ya bobosani. Soki bokanisi na nsima, bozongela losambo.',
         secde: 'Bosala sujud wana ntango kaka bokanisi, mpe sujud ya bobosani na nsuka.',

@@ -209,7 +209,7 @@ export const rehber: Sozluk['rehber'] = {
       cevap: {
         rekat: 'Mufate icyo mubona ko gishoboka cyane, nimunanirwa guhitamo mufate umubare muto, maze mu mpera mukore sijida yo kwibagirwa. Niba ari ubwa mbere bibaye, musubiremo iswala.',
         ilkOturus: 'Nimwibuka mbere yo guhaguruka, mwicare, sijida ntikenewe. Niba mwamaze guhagarara, ntimwongere kwicara, mu mpera mukore sijida yo kwibagirwa.',
-        fazla: 'Nimwibuka mbere ya sijida, mwicare musoze na sijida yo kwibagirwa. Niba mwakoze sijida, mwongereho raka imwe. Niba kwicara kwa nyuma kutarabayeho, musubiremo faradhi.',
+        fazla: 'Nimwibuka mbere ya sijida, mwicare musoze na sijida yo kwibagirwa. Niba mwakoze sijida, mwongereho raka imwe; niba kwicara kwa nyuma kutarabayeho, musubiremo faradhi.',
         okuma: 'Nimwibuka mbere ya sijida, musome muhagaze musubiremo rukuu. Nimwibuka nyuma, mukomeze. Muri byombi mu mpera mukore sijida yo kwibagirwa.',
         ruku: 'Nimwibuka muri sijida ya mbere, muhaguruke mukore rukuu na sijida ebyiri, mu mpera mukore sijida yo kwibagirwa. Nimwibuka nyuma, musubiremo iswala.',
         secde: 'Mukore iyo sijida mukimara kwibuka, mu mpera mukore na sijida yo kwibagirwa.',

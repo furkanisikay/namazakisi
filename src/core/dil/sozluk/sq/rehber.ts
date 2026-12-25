@@ -209,7 +209,7 @@ export const rehber: Sozluk['rehber'] = {
       cevap: {
         rekat: 'Merrni atë që ju duket më e mundshme ose, nëse nuk vendosni dot, numrin më të vogël, dhe në fund bëni sexhden e harresës. Nëse ju ndodh për herë të parë, faleni namazin sërish.',
         ilkOturus: 'Nëse ju kujtohet para se të ngriheni, uluni, sexhdja e harresës nuk duhet. Nëse jeni ngritur, mos u ulni sërish, bëni në fund sexhden e harresës.',
-        fazla: 'Nëse ju kujtohet para sexhdes, uluni dhe mbaroni me sexhden e harresës. Nëse keni bërë sexhde, shtoni edhe një rekat. Nëse nuk e bëtë fare uljen e fundit, faleni farzin sërish.',
+        fazla: 'Nëse ju kujtohet para sexhdes, uluni dhe mbaroni me sexhden e harresës. Nëse keni bërë sexhde, shtoni edhe një rekat; nëse nuk e bëtë fare uljen e fundit, faleni farzin sërish.',
         okuma: 'Nëse ju kujtohet para sexhdes, lexoni në këmbë dhe përsëritni rukunë. Nëse ju kujtohet më vonë, vazhdoni. Në të dyja rastet bëni në fund sexhden e harresës.',
         ruku: 'Nëse ju kujtohet në sexhden e parë, ngrihuni, bëni rukunë e pastaj dy sexhdet, dhe në fund sexhden e harresës. Nëse ju kujtohet më vonë, faleni namazin sërish.',
         secde: 'Bëjeni atë sexhde sapo t’ju kujtohet dhe në fund sexhden e harresës.',

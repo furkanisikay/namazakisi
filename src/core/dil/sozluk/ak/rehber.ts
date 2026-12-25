@@ -209,7 +209,7 @@ export const rehber: Sozluk['rehber'] = {
       cevap: {
         rekat: 'Momfa nea mususuw sɛ ɛyɛ nokware sen biara, na sɛ muntumi nsi gyinae a, momfa dodow a ɛyɛ kakraa bi, na monyɛ werefiri sujuud awiei. Sɛ ɛyɛ nea edi kan a, monsan nyɛ Nyamefrɛ no.',
         ilkOturus: 'Sɛ mokae ansa na moasɔre a, montenase, sujuud ho nhia. Sɛ moagyina hɔ dedaw a, monnsan ntenase, monyɛ werefiri sujuud awiei.',
-        fazla: 'Sɛ mokae ansa na moayɛ sujuud a, montenase na momfa werefiri sujuud nwie. Sɛ moayɛ sujuud a, momfa raka baako nka ho. Sɛ moanyɛ tenase a etwa to no koraa a, monsan nyɛ fard no.',
+        fazla: 'Sɛ mokae ansa na moayɛ sujuud a, montenase na momfa werefiri sujuud nwie. Sɛ moayɛ sujuud a, momfa raka baako nka ho; sɛ moanyɛ tenase a etwa to no koraa a, monsan nyɛ fard no.',
         okuma: 'Sɛ mokae ansa na moayɛ sujuud a, munnyina hɔ nkenkan na monsan nyɛ rukuu. Sɛ mokae akyiri yi a, monkɔ so. Ne mmienu nyinaa mu monyɛ werefiri sujuud awiei.',
         ruku: 'Sɛ mokae wɔ sujuud a edi kan mu a, monsɔre, monyɛ rukuu ne sujuud mmienu, na monyɛ werefiri sujuud awiei. Sɛ mokae akyiri yi a, monsan nyɛ Nyamefrɛ no.',
         secde: 'Monyɛ saa sujuud no bere a mokae ara pɛ, na monyɛ werefiri sujuud awiei.',

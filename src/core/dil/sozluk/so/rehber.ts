@@ -209,7 +209,7 @@ export const rehber: Sozluk['rehber'] = {
       cevap: {
         rekat: 'Qaado ta kuula muuqata inay dhici karto, haddii aad go’aansan weydona tirada yar, dhammaadkana samee sujuudda sahwiga. Haddii ay markii ugu horreysay tahay, salaadda ku celi.',
         ilkOturus: 'Haddii aad xusuusato kacitaanka ka hor, fadhiiso, sujuudda sahwigu looma baahna. Haddii aad kacday, ha soo noqon, dhammaadkana samee sujuudda sahwiga.',
-        fazla: 'Haddii aad xusuusato sujuudda ka hor, fadhiiso oo ku dhammee sujuudda sahwiga. Haddii aad sujuudday, ku dar hal rakco. Haddii aadan fadhigii dambe samayn, faralka ku celi.',
+        fazla: 'Haddii aad xusuusato sujuudda ka hor, fadhiiso oo ku dhammee sujuudda sahwiga. Haddii aad sujuudday, ku dar hal rakco; haddii aadan fadhigii dambe samayn, faralka ku celi.',
         okuma: 'Haddii aad xusuusato sujuudda ka hor, adigoo taagan akhri oo rukuuca ku celi. Haddii aad kadib xusuusato, sii wad. Labadaba dhammaadka samee sujuudda sahwiga.',
         ruku: 'Haddii aad ku xusuusato sujuudda koowaad, kac, rukuuc oo laba sujuud samee, dhammaadkana sujuudda sahwiga. Haddii aad kadib xusuusato, salaadda ku celi.',
         secde: 'Sujuuddaas samee markaad xusuusato, dhammaadkana sujuudda sahwiga.',

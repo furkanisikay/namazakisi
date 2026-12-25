@@ -24,7 +24,7 @@ import { aktifDil, metin, sozluk } from '../dil/aktifDil';
 import type { Sozluk } from '../dil/sozluk/tr';
 import { bayramTesrikBasligi } from '../ozelGun/gununKartlari';
 import { dilSeciciGorunur } from '../dil/diller';
-import type { RehberHedefi } from '../rehber/namazRehberi';
+import { SONRADAN_ARANANLAR, tesbihatArananlar, type RehberHedefi } from '../rehber/namazRehberi';
 
 export interface AyarIndeksKaydi {
   id: string;
@@ -62,11 +62,11 @@ function aramaMetni(s: Sozluk, id: AramaId): { baslik: string; kelimeler: string
   if (id === 'sayfa-namaz-rehberi') return s.rehber;
   if (id === 'bayram-tesrik') return { baslik: bayramTesrikBasligi(s), kelimeler: s.ozelGun.tesrik };
   if (!id.startsWith('rehber-')) return s.ayarlar.arama[id as keyof Sozluk['ayarlar']['arama']];
-  const { namaz, not, secim, yanilma } = s.rehber.sayfa;
-  if (id === 'rehber-kilinis') return { baslik: secim.sonradan, kelimeler: `${secim.nasil}, ${secim.uyan}, ${secim.kacinci}, ${secim.rukuNot}` };
+  const { namaz, not, secim, yanilma, tesbihatTur } = s.rehber.sayfa;
+  if (id === 'rehber-kilinis') return { baslik: secim.sonradan, kelimeler: `${secim.nasil}, ${secim.uyan}, ${secim.kacinci}, ${secim.rukuNot}, ${SONRADAN_ARANANLAR}` };
   if (id === 'rehber-yanilma') return { baslik: yanilma.baslik, kelimeler: Object.values(yanilma.soru).join() };
   const ad = id.slice('rehber-'.length) as (typeof REHBER_NAMAZLARI)[number];
-  return { baslik: namaz[ad], kelimeler: not[ad] };
+  return { baslik: namaz[ad], kelimeler: ad === 'tesbihat' ? `${not[ad]}, ${tesbihatArananlar(namaz[ad], tesbihatTur)}` : not[ad] };
 }
 
 /** Etkin dilin anahtar kelimeleri; Türkçe dışında Türkçe başlık + kelimeler de eklenir. */

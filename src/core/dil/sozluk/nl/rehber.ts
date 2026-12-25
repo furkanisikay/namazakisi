@@ -209,7 +209,7 @@ export const rehber: Sozluk['rehber'] = {
       cevap: {
         rekat: 'Houd het aantal aan dat het waarschijnlijkst is, of bij twijfel het laagste, en verricht aan het einde de neerknieling bij vergissing. Overkomt dit u voor het eerst, bid dan opnieuw.',
         ilkOturus: 'Merkt u het vóór u staat, ga dan zitten, meer hoeft niet. Staat u al, ga dan niet terug en verricht aan het einde de neerknieling bij vergissing.',
-        fazla: 'Merkt u het vóór de neerknieling, ga dan zitten en sluit af met die bij vergissing. Daarna voegt u nog een rak\'a toe. Zonder laatste zit bidt u de fard opnieuw.',
+        fazla: 'Merkt u het vóór de neerknieling, ga dan zitten en sluit af met die bij vergissing. Daarna voegt u nog een rak\'a toe; zonder laatste zit bidt u de fard opnieuw.',
         okuma: 'Merkt u het vóór de neerknieling, reciteer dan staand en herhaal de buiging. Later gaat u door. In beide gevallen volgt aan het einde de neerknieling bij vergissing.',
         ruku: 'Merkt u het in de eerste neerknieling, sta dan op, doe de buiging en beide neerknielingen en aan het einde die bij vergissing. Merkt u het later, bid dan opnieuw.',
         secde: 'Verricht die neerknieling zodra u het merkt, en aan het einde die bij vergissing.',

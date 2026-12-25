@@ -209,7 +209,7 @@ export const rehber: Sozluk['rehber'] = {
       cevap: {
         rekat: 'Siga o número mais provável, ou o menor se não conseguir decidir, e faça a prostração do esquecimento no fim. Se é a primeira vez, repita a oração.',
         ilkOturus: 'Se se lembrar antes de ficar de pé, sente-se e nada mais é preciso. Se já está de pé, não volte a sentar-se e faça a prostração do esquecimento no fim.',
-        fazla: 'Antes da prostração, sente-se e termine com a prostração do esquecimento. Depois dela, acrescente mais um rakat. Se não fez a última posição sentada, repita o fard.',
+        fazla: 'Antes da prostração, sente-se e termine com a prostração do esquecimento. Depois dela, acrescente mais um rakat; se não fez a última posição sentada, repita o fard.',
         okuma: 'Antes da prostração, recite de pé e repita a inclinação. Depois dela, continue. Em ambos os casos faça a prostração do esquecimento no fim.',
         ruku: 'Na primeira prostração, levante-se, faça a inclinação e as duas prostrações, e no fim a do esquecimento. Se se lembrar mais tarde, repita a oração.',
         secde: 'Faça essa prostração assim que se lembrar e a do esquecimento no fim.',

@@ -209,7 +209,7 @@ export const rehber: Sozluk['rehber'] = {
       cevap: {
         rekat: 'Kan caalaatti dhugaa isinitti fakkaatu fudhadhaa, yoo murteessuu dadhabdan lakkoofsa xiqqaa fudhadhaatii dhuma irratti sujuuda sahwii godhaa. Yoo yeroo jalqabaaf isin mudate salaata irra deebi\'aa.',
         ilkOturus: 'Yoo ka\'uu dura yaadattan taa\'aa, sujuudni hin barbaachisu. Yoo ka\'aa jirtan deebitanii hin taa\'inaa, dhuma irratti sujuuda sahwii godhaa.',
-        fazla: 'Yoo sujuuda dura yaadattan taa\'aatii sujuuda sahwiitiin xumuraa. Yoo sujuuda gootan raka\'aa tokko dabalaa. Yoo taa\'umsi dhumaa hin godhamne farda irra deebi\'aa.',
+        fazla: 'Yoo sujuuda dura yaadattan taa\'aatii sujuuda sahwiitiin xumuraa. Yoo sujuuda gootan raka\'aa tokko dabalaa; yoo taa\'umsi dhumaa hin godhamne farda irra deebi\'aa.',
         okuma: 'Yoo sujuuda dura yaadattan dhaabbadhaatii qara\'aa, rukuu\'as irra deebi\'aa. Yoo booda yaadattan itti fufaa. Lamaan isaanii keessattuu dhuma irratti sujuuda sahwii godhaa.',
         ruku: 'Yoo sujuuda jalqabaa irratti yaadattan ka\'aa, rukuu\'aa fi sujuuda lama godhaa, dhuma irratti sujuuda sahwii godhaa. Yoo booda yaadattan salaata irra deebi\'aa.',
         secde: 'Akkuma yaadattaniin sujuuda sana godhaa, dhuma irrattis sujuuda sahwii godhaa.',

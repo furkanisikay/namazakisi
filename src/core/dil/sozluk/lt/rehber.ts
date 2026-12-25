@@ -209,7 +209,7 @@ export const rehber: Sozluk['rehber'] = {
       cevap: {
         rekat: 'Rinkitės tai, kas atrodo labiau tikėtina, o jei negalite nuspręsti, mažesnį skaičių, ir pabaigoje atlikite užsimiršimo nusilenkimą. Jei taip nutiko pirmą kartą, kartokite maldą.',
         ilkOturus: 'Jei prisiminėte prieš atsistodami, sėskite, nusilenkimo nereikia. Jei jau stovite, nebesėskite, o pabaigoje atlikite užsimiršimo nusilenkimą.',
-        fazla: 'Jei prisiminėte prieš nusilenkimą, sėskite ir baikite užsimiršimo nusilenkimu. Jei jau nusilenkėte, pridėkite dar vieną rakatą. Jei paskutinio sėdėjimo visai nebuvo, kartokite fard maldą.',
+        fazla: 'Jei prisiminėte prieš nusilenkimą, sėskite ir baikite užsimiršimo nusilenkimu. Jei jau nusilenkėte, pridėkite dar vieną rakatą; jei paskutinio sėdėjimo visai nebuvo, kartokite fard maldą.',
         okuma: 'Jei prisiminėte prieš nusilenkimą, skaitykite stovėdami ir pakartokite pasilenkimą. Jei vėliau, tęskite. Abiem atvejais pabaigoje atlikite užsimiršimo nusilenkimą.',
         ruku: 'Jei prisiminėte per pirmą nusilenkimą, atsistokite, pasilenkite, du kartus nusilenkite, o pabaigoje atlikite užsimiršimo nusilenkimą. Jei vėliau, kartokite maldą.',
         secde: 'Atlikite tą nusilenkimą vos prisiminę, o pabaigoje ir užsimiršimo nusilenkimą.',

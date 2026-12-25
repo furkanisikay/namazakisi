@@ -276,10 +276,7 @@ export function adimlariKur(namaz: NamazId, sira: number, s: Secenek = {}): Adim
   const plan = rekatlar(namaz, b, s);
   if (plan[0].etiket) for (const x of a) Object.assign(x, plan[0].etiket.kim === 'imam' ? { etiket: plan[0].etiket } : { rekat: 0 });
   /** Sonradan katılan, imamla son oturuştan sonra selam vermeden kalkar. */
-  const imamdanAyril = (r: number) => {
-    if (s.tesrik && b.id === 'farz') a.push({ ...TESRIK, rekat: r });
-    a.push({ durus: 'kalkis', rekat: r, klip: ['kalkis3'], oku: [TEKBIR], yap: 'imamSelam' });
-  };
+  const imamdanAyril = (r: number) => a.push({ durus: 'kalkis', rekat: r, klip: ['kalkis3'], oku: [TEKBIR], yap: 'imamSelam' });
   if (plan[0].etiket?.kim === 'kendi') {
     a.push(
       { durus: 'kade', rekat: 0, klip: ['kiyam', '-kalkis3'], oku: [TEKBIR, { id: 'tahiyyat' }], ad: 'imamlaOturus', yap: 'imamlaOturus' },
@@ -357,7 +354,8 @@ export function adimlariKur(namaz: NamazId, sira: number, s: Secenek = {}): Adim
     { durus: 'selamSag', rekat: b.rekat, klip: ['selam_sag'], oku: [{ id: 'selam' }] },
     { durus: 'selamSol', rekat: b.rekat, klip: ['selam_sol'], oku: [{ id: 'selam' }] }
   );
-  const sonra = [...(s.tesrik && b.id === 'farz' && !plan[0].etiket ? [TESRIK] : []), ...(b.id === 'farz' && selamFarzda ? selamdanSonra(s.tesbihat) : [])];
+  // sonradan katılan teşrik tekbirini imamla değil, kendi namazını bitirince söyler (Dürrü'l-muhtâr)
+  const sonra = [...(s.tesrik && b.id === 'farz' ? [TESRIK] : []), ...(b.id === 'farz' && selamFarzda ? selamdanSonra(s.tesbihat) : [])];
   const ilkTesbih = sonra.findIndex((x) => x !== TESRIK);
   return [...gizli(a), ...sonra.map((x, i) => (i === ilkTesbih ? { ...x, yap: 'tesbihatBas' } : x))];
 }

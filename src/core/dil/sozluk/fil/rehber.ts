@@ -209,7 +209,7 @@ export const rehber: Sozluk['rehber'] = {
       cevap: {
         rekat: 'Kunin ang mas malamang sa tingin ninyo, o ang mas maliit na bilang kung hindi makapagpasya, at gawin sa dulo ang sujud ng pagkalimot. Kung unang beses itong nangyari, ulitin ang dasal.',
         ilkOturus: 'Kung naalala bago tumayo, umupo at hindi na kailangan ang sujud. Kung nakatayo na, huwag nang umupo muli at gawin sa dulo ang sujud ng pagkalimot.',
-        fazla: 'Kung naalala bago ang sujud, umupo at tapusin sa sujud ng pagkalimot. Kung nakapag-sujud na, magdagdag ng isa pang rak\'ah. Kung hindi nagawa ang huling pag-upo, ulitin ang fard.',
+        fazla: 'Kung naalala bago ang sujud, umupo at tapusin sa sujud ng pagkalimot. Kung nakapag-sujud na, magdagdag ng isa pang rak\'ah; kung hindi nagawa ang huling pag-upo, ulitin ang fard.',
         okuma: 'Kung naalala bago ang sujud, bumigkas nang nakatayo at ulitin ang ruku. Kung mas huli na, magpatuloy. Sa dalawang kaso, gawin sa dulo ang sujud ng pagkalimot.',
         ruku: 'Kung naalala sa unang sujud, tumayo, gawin ang ruku at ang dalawang sujud, at sa dulo ang sujud ng pagkalimot. Kung mas huli na, ulitin ang dasal.',
         secde: 'Gawin ang sujud na iyon pagkaalala, at sa dulo ang sujud ng pagkalimot.',

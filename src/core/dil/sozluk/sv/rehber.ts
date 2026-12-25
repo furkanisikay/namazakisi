@@ -209,7 +209,7 @@ export const rehber: Sozluk['rehber'] = {
       cevap: {
         rekat: 'Utgå från det som verkar troligast, eller det lägre antalet om du inte kan avgöra, och gör glömskans sujud i slutet. Om det händer för första gången ber du om bönen.',
         ilkOturus: 'Om du minns det innan du reser dig sätter du dig, ingen sujud behövs. Om du redan står sätter du dig inte igen, utan gör glömskans sujud i slutet.',
-        fazla: 'Om du minns det före sujud sätter du dig och avslutar med glömskans sujud. Om du redan gjort sujud lägger du till en rakat. Om det sista sittandet aldrig gjordes ber du om fard.',
+        fazla: 'Om du minns det före sujud sätter du dig och avslutar med glömskans sujud. Om du redan gjort sujud lägger du till en rakat; om det sista sittandet aldrig gjordes ber du om fard.',
         okuma: 'Om du minns det före sujud läser du stående och gör om bugningen. Om du minns det senare fortsätter du. I båda fallen gör du glömskans sujud i slutet.',
         ruku: 'Om du minns det i första sujud reser du dig, bugar, gör de två sujud och i slutet glömskans sujud. Om du minns det senare ber du om bönen.',
         secde: 'Gör den sujuden så snart du minns det, och glömskans sujud i slutet.',

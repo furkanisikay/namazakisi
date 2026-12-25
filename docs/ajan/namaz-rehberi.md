@@ -37,7 +37,7 @@ Ne zaman okunur: `NamazRehberiSayfasi`, `assets/rehber/`, `scripts/rehber/` ya d
 - Küçük ve büyük tesbihatın sırası ilmihalde yoktur, yaygın tesbihat metinlerinden alındı; sayfadaki notlar sıranın bölgeye göre değişebileceğini söyler (`bilgi.tesbihat`). Yalnız bir topluluğa özgü ifade alınmaz.
 - Son sünneti olan vakitte (öğle, akşam, yatsı) selamdan hemen sonra okunanlar farzın sonundadır, kalanı son sünnetten sonra gelir (`selamdanSonra`).
 - Seçim saklanır. Süren vakit "Kıldım" olunca ana ekrandaki "Namaz rehberi" bağlantısı "Tesbihat" olur.
-- Teşrik günlerinde farzın selamından hemen sonra teşrik tekbiri gelir: `SiradakiNamazServisi` günün teşrik vakitlerini (`core/ozelGun/tesrik.ts`) `ayar.tesrik` ile sayfaya yollar. Yalnız Diyanet takvimi seçiliyken; başka takvimde bayram bir gün oynayabilir. Nöbetçi: `SiradakiNamazServisi.test.ts`.
+- Teşrik günlerinde farzın selamından hemen sonra teşrik tekbiri gelir (sonradan katılan imamla değil, kendi rekâtlarını bitirip selam verince söyler; kaynak: Dürrü'l-muhtâr, teşrik bahsi): `SiradakiNamazServisi` günün teşrik vakitlerini (`core/ozelGun/tesrik.ts`) `ayar.tesrik` ile sayfaya yollar. Yalnız Diyanet takvimi seçiliyken; başka takvimde bayram bir gün oynayabilir. Nöbetçi: `SiradakiNamazServisi.test.ts`.
 
 ## Doğrudan açılma ve arama
 - `NamazRehberi` ekranı `{ namaz?, konu?: 'kilinis' | 'yanilma', anaEkrandan? }` alır (`RehberHedefi`). Hatırlatan her yüzey rehberi bu parametreyle, kişinin o an ihtiyacı olan yerde açar.

@@ -209,7 +209,7 @@ export const rehber: Sozluk['rehber'] = {
       cevap: {
         rekat: 'Go with what seems most likely, or with the lower number if you cannot decide, and perform Sujud al-Sahw at the end. If this is your first time, pray again.',
         ilkOturus: 'If you remember before standing up, sit down and no sahw is needed. If you have stood up, do not sit back down and perform Sujud al-Sahw at the end.',
-        fazla: 'If you remember before sujud, sit down and finish with Sujud al-Sahw. If you have made sujud, add one more rakat. If you never did the final sitting, pray the fard again.',
+        fazla: 'If you remember before sujud, sit down and finish with Sujud al-Sahw. If you have made sujud, add one more rakat; if you never did the final sitting, pray the fard again.',
         okuma: 'If you remember before sujud, stand, recite it and repeat the ruku. If you remember later, carry on. In both cases perform Sujud al-Sahw at the end.',
         ruku: 'If you remember in the first sujud, stand up, do the ruku and then both sujuds again, and perform Sujud al-Sahw at the end. If you remember later, pray again.',
         secde: 'Perform that sujud as soon as you remember, then Sujud al-Sahw at the end.',

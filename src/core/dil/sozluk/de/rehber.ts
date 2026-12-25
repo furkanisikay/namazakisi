@@ -209,7 +209,7 @@ export const rehber: Sozluk['rehber'] = {
       cevap: {
         rekat: 'Folgen Sie der wahrscheinlicheren Zahl oder im Zweifel der kleineren und verrichten Sie am Ende die Sahw-Niederwerfung. Passiert Ihnen das zum ersten Mal, beten Sie neu.',
         ilkOturus: 'Fällt es Ihnen vor dem Aufstehen ein, setzen Sie sich, Sahw ist dann nicht nötig. Stehen Sie schon, setzen Sie sich nicht zurück und verrichten Sie am Ende die Sahw-Niederwerfung.',
-        fazla: 'Fällt es Ihnen vor der Sadschda ein, setzen Sie sich und schließen mit der Sahw-Niederwerfung ab. Danach fügen Sie noch eine Rakat hinzu. Ohne letztes Sitzen beten Sie das Fard neu.',
+        fazla: 'Fällt es Ihnen vor der Sadschda ein, setzen Sie sich und schließen mit der Sahw-Niederwerfung ab. Danach fügen Sie noch eine Rakat hinzu; ohne letztes Sitzen beten Sie das Fard neu.',
         okuma: 'Fällt es Ihnen vor der Sadschda ein, rezitieren Sie im Stehen und wiederholen den Ruku. Später beten Sie weiter. In beiden Fällen folgt am Ende die Sahw-Niederwerfung.',
         ruku: 'Fällt es Ihnen in der ersten Sadschda ein, stehen Sie auf, holen den Ruku und dann beide Sadschdas nach und verrichten am Ende die Sahw-Niederwerfung. Später beten Sie neu.',
         secde: 'Holen Sie die Sadschda sofort nach und verrichten Sie am Ende die Sahw-Niederwerfung.',

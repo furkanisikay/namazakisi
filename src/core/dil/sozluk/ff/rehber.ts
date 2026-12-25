@@ -209,7 +209,7 @@ export const rehber: Sozluk['rehber'] = {
       cevap: {
         rekat: 'Ƴettee ko ɓuri teeŋtude e miijo mon, so on mbaawaani suɓaade ƴettee limoore ɓurnde famɗude, cakkital waɗee sujuudu yejjitere. So ko laawol aranol, fuɗɗitee juulde nde.',
         ilkOturus: 'So on ciftorii ado ummaade, jooɗee, sujuudu yejjitere haajaaka. So on ummiima, hoto njooɗitee, cakkital waɗee sujuudu yejjitere.',
-        fazla: 'So on ciftorii ado sujuudu, jooɗee, gasniree sujuudu yejjitere. So on cujjii, ɓeydee raka’a gooto. So on njooɗaaki joɗnde cakkitiinde, fuɗɗitee farilla oo.',
+        fazla: 'So on ciftorii ado sujuudu, jooɗee, gasniree sujuudu yejjitere. So on cujjii, ɓeydee raka’a gooto; so on njooɗaaki joɗnde cakkitiinde, fuɗɗitee farilla oo.',
         okuma: 'So on ciftorii ado sujuudu, janngee daraade, fuɗɗitee ruku’u. So ko ɓaawo, jokkee. E ɗiɗi ɗii fof cakkital waɗee sujuudu yejjitere.',
         ruku: 'So on ciftorii e sujuudu gadano, ummee, waɗee ruku’u e sujuuduuji ɗiɗi, cakkital sujuudu yejjitere. So ko ɓaawo, fuɗɗitee juulde nde.',
         secde: 'Waɗee sujuudu oo tuma nde ciftor-ɗon, cakkital sujuudu yejjitere.',

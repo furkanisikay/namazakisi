@@ -7,6 +7,13 @@ import type { NamazId } from './namazlar';
 /** Rehberin açılacağı yer: bir namaz ya da konu ("nasıl kılıyorsunuz", "yanıldınız mı"). Tanınmayan değerde sıradaki namazla açılır. */
 export type RehberHedefi = { namaz?: NamazId; konu?: 'kilinis' | 'yanilma' };
 
+/** Ekranda geçmeyen ama aranan adlar (arama harfleri zaten katlar); sonradan katılanın adı her dilde aynı köktendir. */
+export const SONRADAN_ARANANLAR = 'mesbuk, masbuq, masbuk, مسبوق, imama uyma, gec kaldim, gec yetistim';
+
+/** Tesbihat türleri iki sırayla da aranır: "büyük tesbihat", "tesbihat büyük". */
+export const tesbihatArananlar = (ad: string, turler: Record<string, string>): string =>
+  Object.values(turler).flatMap((t) => [`${t} ${ad}`, `${ad} ${t}`]).join(', ');
+
 /** Sayfanın saklattığı tercihler (WebView'in kendi deposu Android'de kapalı). */
 export type RehberTercihi = {
   cins?: string;

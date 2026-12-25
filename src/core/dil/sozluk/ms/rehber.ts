@@ -209,7 +209,7 @@ export const rehber: Sozluk['rehber'] = {
       cevap: {
         rekat: 'Ambil yang anda rasa lebih mungkin, atau bilangan yang lebih kecil jika tidak dapat memutuskan, dan lakukan sujud sahwi di akhir. Jika ini kali pertama berlaku, ulangi solat.',
         ilkOturus: 'Jika teringat sebelum bangun, duduklah dan tidak perlu sujud sahwi. Jika sudah berdiri, jangan duduk semula dan lakukan sujud sahwi di akhir.',
-        fazla: 'Jika teringat sebelum sujud, duduk dan tamatkan dengan sujud sahwi. Jika sudah sujud, tambah satu rakaat lagi. Jika duduk terakhir langsung tidak dilakukan, ulangi solat fardu.',
+        fazla: 'Jika teringat sebelum sujud, duduk dan tamatkan dengan sujud sahwi. Jika sudah sujud, tambah satu rakaat lagi; jika duduk terakhir langsung tidak dilakukan, ulangi solat fardu.',
         okuma: 'Jika teringat sebelum sujud, baca sambil berdiri dan ulangi rukuk. Jika teringat kemudian, teruskan. Dalam kedua-dua keadaan, lakukan sujud sahwi di akhir.',
         ruku: 'Jika teringat dalam sujud pertama, bangun, rukuk, kemudian dua kali sujud, dan sujud sahwi di akhir. Jika teringat kemudian, ulangi solat.',
         secde: 'Lakukan sujud itu sebaik sahaja teringat, dan sujud sahwi di akhir.',
