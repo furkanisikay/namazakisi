@@ -179,6 +179,8 @@ const seriAlanlariniDaralt = (ham: Nesne): Nesne => {
   };
   if (sahip(ham, 'dondurulduMu')) sonuc.dondurulduMu = ham.dondurulduMu === true;
   if (sahip(ham, 'dondurulmaTarihi')) sonuc.dondurulmaTarihi = zamanYaDaNull(ham.dondurulmaTarihi);
+  if (sahip(ham, 'kirikKontrolGunu')) sonuc.kirikKontrolGunu = zamanYaDaNull(ham.kirikKontrolGunu);
+  if (sahip(ham, 'bekleyenGun')) sonuc.bekleyenGun = zamanYaDaNull(ham.bekleyenGun);
   return sonuc;
 };
 
@@ -194,6 +196,7 @@ const seriyiDaralt = (ham: unknown): Nesne | null => {
       const anlik = seriAlanlariniDaralt(onceki);
       const tarih = zamanYaDaNull(onceki.tarih);
       if (tarih !== null) anlik.tarih = tarih;
+      if (sayiMi(onceki.tamGunEsigi)) anlik.tamGunEsigi = tamsayi(onceki.tamGunEsigi, 5);
       sonuc.bugunOncesi = anlik;
     } else {
       sonuc.bugunOncesi = null;

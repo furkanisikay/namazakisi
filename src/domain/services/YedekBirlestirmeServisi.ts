@@ -245,15 +245,23 @@ const sayiAl = (deger: unknown): number =>
  * yedekteki rekor kaybolur. Kural:
  * - Yedekte seri yoksa → undefined (yazma, mevcut korunur).
  * - Mevcut seri yoksa (yeni/boş cihaz) → yedeğin serisini tümden geri yükle.
- * - İkisi de varsa → mevcut güncel durum korunur (reconcile sonradan kayıttan yeniden
- *   hesaplar), yalnız `enUzunSeri = max(mevcut, gelen)` alınır (rekor kaybolmaz).
+ * - İkisi de varsa → mevcut güncel durum korunur (elle yüklemede `SeriOnarimServisi`
+ *   kayıtlardan yükseltir), yalnız `enUzunSeri = max(mevcut, gelen)` alınır (rekor kaybolmaz).
  */
 const seriBirlestir = (mevcut: unknown, gelen: unknown): unknown | undefined => {
   if (gelen === null || gelen === undefined || typeof gelen !== 'object') return undefined;
   if (mevcut === null || mevcut === undefined || typeof mevcut !== 'object') return gelen;
   const m = mevcut as Record<string, unknown>;
   const g = gelen as Record<string, unknown>;
-  return { ...m, enUzunSeri: Math.max(sayiAl(m.enUzunSeri), sayiAl(g.enUzunSeri)) };
+  const gelenRekor = sayiAl(g.enUzunSeri);
+  if (gelenRekor <= sayiAl(m.enUzunSeri)) return { ...m, enUzunSeri: sayiAl(m.enUzunSeri) };
+  // Aynı-gün geri alma bu görüntüye döner; yükseltilmezse gelen rekor bir dokunuşla silinir.
+  const oncesi = m.bugunOncesi as Record<string, unknown> | null | undefined;
+  return {
+    ...m,
+    enUzunSeri: gelenRekor,
+    ...(oncesi && { bugunOncesi: { ...oncesi, enUzunSeri: gelenRekor } }),
+  };
 };
 
 /** Puan kategorisini plana ekler (bonus/rozet/seri; uzerineYaz'da ek olarak seviye/istatistik). */

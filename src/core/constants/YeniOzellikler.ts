@@ -92,7 +92,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
     {
         id: 'dun-eksik-sorusu',
         platformlar: ['android', 'ios'],
-        surum: '0.82.0',
+        surum: '0.83.0',
         tarih: '2026-12-25',
         baslik: 'İşaretlemeyi unuttuğunuz vakit serinizi bozmaz',
         aciklama:
@@ -107,6 +107,25 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
         detaylar: [
             'Son yatsı hatırlatmasından sonra "Yatsıyı kıldınız mı?" diye bir kez, sessizce sorarız. Hatırlatmalar sayfasından kapatabilirsiniz',
             'Öğle girdikten sonra işaretlediğiniz vakit kaydınıza ve kaza defterinize işlenir, seriye sayılmaz',
+        ],
+    },
+    {
+        id: 'bayram-teravih-tesrik',
+        platformlar: ['android', 'ios'],
+        surum: '0.82.0',
+        tarih: '2026-12-25',
+        baslik: 'Bayram namazı, teravih ve teşrik tekbiri vaktinde karşınızda',
+        aciklama: 'Günü gelince ana ekranda görünürler. Dokununca nasıl kılındığını ya da ne söylendiğini görürsünüz.',
+        ikon: 'moon',
+        hedefSayfa: 'Hatirlatmalar',
+        sozlukten: (s) => ({
+            baslik: [s.ozelGun.bayramNamazi, s.rehber.sayfa.namaz.teravih, s.ozelGun.tesrik].join(s.kaza.defter.listeAyirici),
+            aciklama: s.ozelGun.duyuru,
+        }),
+        detaylar: [
+            'Bayram namazının saati arefe ikindisinden itibaren, bulunduğunuz yere göre görünür',
+            'Kurban Bayramı’nda “Kıldım” dedikten sonra teşrik tekbirinin sözleri ve sesi öne gelir',
+            'Türkiye takvimini kullanıyorsanız bildirimi de gelir; Hatırlatmalar sayfasından kapatabilirsiniz',
         ],
     },
     // 3B namaz rehberi: öbür dillerde duyuru rehberin kendi sözlüğünden kurulur.

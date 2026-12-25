@@ -383,7 +383,7 @@ export const tamGuncellemeyiYap = (
 
   // 1. Seri rozetlerini kontrol et
   const seriRozetleri = seriRozetleriniKontrolEt(
-    seriDurumu.mevcutSeri,
+    Math.max(seriDurumu.mevcutSeri, seriDurumu.enUzunSeri),
     yeniRozetler
   );
 
@@ -393,7 +393,8 @@ export const tamGuncellemeyiYap = (
     if (sonuc.kazanilanRozet) {
       kazanilanRozetler.push(sonuc.kazanilanRozet);
       toplamPuan += rozetPuaniHesapla(rozet.seviye);
-      kutlamalar.push(rozetKutlamasiOlustur(rozet));
+      // Gecmis rekordan gelen rozet sessiz verilir; onarim sonrasi kutlamalar ust uste acilmasin.
+      if (seriDurumu.mevcutSeri >= rozet.kosul) kutlamalar.push(rozetKutlamasiOlustur(rozet));
     }
   }
 

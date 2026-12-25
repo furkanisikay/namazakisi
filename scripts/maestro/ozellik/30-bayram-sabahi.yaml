@@ -1,0 +1,13 @@
+# tohum: ozellik
+# hazirlik: tarih-030907572027
+# Ramazan Bayrami sabahi (9 Mart 2027), gunes dogduktan sonra: bayram namazi karti vakit kartinin USTUNDE.
+appId: com.furkanisikay.namazakisi
+---
+- runFlow: _acilis.yaml
+- extendedWaitUntil:
+    visible:
+      id: "gunun-karti-bayram"
+    timeout: 30000
+- waitForAnimationToEnd:
+    timeout: 5000
+- takeScreenshot: ozk/98-bayram-sabahi

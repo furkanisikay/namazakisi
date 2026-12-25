@@ -116,14 +116,17 @@ tohumla() {
   adb shell run-as "$PAKET" cp /data/local/tmp/namazakisi_ses_ice_aktarim.xml shared_prefs/namazakisi_ses_ice_aktarim.xml
 }
 
-# Cihaz saati (adb root; google_apis imaji). $1: AAGGSSdd, cihazin saat diliminde.
-saati_kur() {
+# Cihaz saatini kurar (AAGGssddYYYY, Istanbul). google_apis imaji `adb root` verir; adbd yeniden
+# basladigi icin Metro'nun `reverse` kapisi yeniden kurulur.
+saat_kur() {
+  adb root >/dev/null 2>&1 || true
+  adb wait-for-device
+  adb reverse tcp:8081 tcp:8081 || true
   adb shell settings put global auto_time 0 || true
-  adb shell "date $1$(TZ=Europe/Istanbul date +%Y).00" >/dev/null || true
-  adb shell am broadcast -a android.intent.action.TIME_SET >/dev/null 2>&1 || true
-  echo "cihaz saati: $(adb shell date | tr -d '\r')"
+  adb shell date "$1" >/dev/null 2>&1 || echo "UYARI: cihaz saati kurulamadi ($1)"
+  echo "cihaz saati: $(adb shell date '+%F %H:%M' | tr -d '\r')"
 }
-saati_geri_al() { saati_kur "$(TZ=Europe/Istanbul date +%m%d%H%M)"; }
+saati_geri_al() { saat_kur "$(TZ=Europe/Istanbul date +%m%d%H%M%Y)"; }
 
 # Dusen bildirimi panelde ceker (heads-up kapali tutuldugu icin panel acilir).
 bildirim_karesi() {
@@ -175,6 +178,13 @@ hazirlik_uygula() {
         done
       fi
       ;;
+    tarih-*)
+      # Gune bagli ekranlar (bayram, Ramazan gecesi): cihaz o gune alinir, hareket ACIK (kayit icin).
+      saat_kur "${1#tarih-}"
+      for a in window_animation_scale transition_animation_scale animator_duration_scale; do
+        adb shell settings put global "$a" 1
+      done
+      ;;
     guc-tasarrufu)
       # Sistem kosullari karesi: pil tasarrufu ACIK, sarjdan cikmis, Veri Tasarrufu ACIK
       # (Ayarlar cipi + esitleme bekleme satiri). hazirlik_bitir geri alir.
@@ -223,7 +233,7 @@ hazirlik_uygula() {
       ;;
     sabah|gece-sorusu)
       # Sabah sorusu ogle girince kapanir: saat bugunun 09:30'una alinir. hazirlik_bitir geri alir.
-      saati_kur "$(TZ=Europe/Istanbul date +%m%d)0930"
+      saat_kur "$(TZ=Europe/Istanbul date +%m%d0930%Y)"
       ;;
     gunun-ayeti-cihaz)
       # Kilit ekrani karesi icin tus kilidi (kaydirma) acik olmali; emulator imajinda kapali olabilir.
@@ -278,6 +288,34 @@ hazirlik_bitir() {
       adb shell cmd alarm set-timezone Europe/Istanbul >/dev/null 2>&1 \
         || adb shell service call alarm 3 s16 Europe/Istanbul >/dev/null 2>&1 || true
       ;;
+    tarih-*)
+      # Arefe akisi: saat vaktin hemen oncesine, sonra vaktine atlatilir; kurulan bildirim gercekten duser.
+      # Arada panel bosaltilir ki yalniz vaktin bildirimi kalsin; sonra bildirim acilir.
+      if [ "$1" = "tarih-051511002027" ]; then
+        for an in ogle:051513032027:051513072027 yatsi:051522002027:051522072027; do
+          saat_kur "$(echo "$an" | cut -d: -f2)"
+          sleep 25
+          adb shell service call notification 1 >/dev/null 2>&1 || true
+          saat_kur "$(echo "$an" | cut -d: -f3)"
+          sleep 25
+          adb shell cmd statusbar expand-notifications || true
+          sleep 4
+          for _ in 1 2; do
+            adb shell uiautomator dump /sdcard/panel.xml >/dev/null 2>&1 || true
+            adb pull /sdcard/panel.xml /tmp/panel.xml >/dev/null 2>&1 || true
+            yer=$(node -e 'const s=require("fs").readFileSync("/tmp/panel.xml","utf8");const d=(s.match(/<node [^>]*>/g)||[]).find(x=>/content-desc="(Genişlet|Expand)"/.test(x));const b=d&&d.match(/bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/);if(b)console.log((+b[1]+ +b[3])/2|0,(+b[2]+ +b[4])/2|0)' || true)
+            [ -n "$yer" ] && adb shell input tap $yer || true
+            sleep 2
+          done
+          adb exec-out screencap -p > "$CIKIS/${PROFIL}-$2/102-bildirim-${an%%:*}.png" || true
+          adb shell cmd statusbar collapse || true
+        done
+      fi
+      for a in window_animation_scale transition_animation_scale animator_duration_scale; do
+        adb shell settings put global "$a" 0
+      done
+      saati_geri_al
+      ;;
     dunya-baku)
       adb shell cmd alarm set-timezone Europe/Istanbul >/dev/null 2>&1 \
         || adb shell service call alarm 3 s16 Europe/Istanbul >/dev/null 2>&1 || true
@@ -287,15 +325,12 @@ hazirlik_bitir() {
       # Akis uygulamayi 09:30'da acip plani kurdu; saat ileri alininca GERCEK bildirimler duser.
       # Gunun uyarilari once 23:05'te dusurulup temizlenir, geriye gece sorusu kalir.
       adb shell input keyevent KEYCODE_HOME || true
-      local bugun yarin
-      bugun=$(TZ=Europe/Istanbul date +%m%d)
-      yarin=$(TZ=Europe/Istanbul date -d tomorrow +%m%d%H%M | cut -c1-4)
-      saati_kur "${bugun}2305"
+      saat_kur "$(TZ=Europe/Istanbul date +%m%d2305%Y)"
       sleep 20
       adb shell service call notification 1 >/dev/null 2>&1 || true
-      saati_kur "${bugun}2350"
+      saat_kur "$(TZ=Europe/Istanbul date +%m%d2350%Y)"
       bildirim_karesi "$CIKIS/${PROFIL}-$2/32-bildirim-gece.png"
-      saati_kur "${yarin}0622"
+      saat_kur "$(TZ=Europe/Istanbul date -d tomorrow +%m%d0622%Y)"
       bildirim_karesi "$CIKIS/${PROFIL}-$2/32-bildirim-gun-sonu.png"
       saati_geri_al
       ;;
