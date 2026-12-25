@@ -12,6 +12,8 @@
   <string name="widget_klasik_genis_aciklama">Класически зелен вид: обратно отброяване и днешните времена за намаз</string>
   <string name="widget_ayet_adi">Аят на деня</string>
   <string name="widget_ayet_aciklama">Аят и неговият превод, обновявани всеки ден при Зора</string>
+  <!-- Seri widget'ının seçicideki adı (sözlük: seri.sekme.gunlukSeri) -->
+  <string name="widget_seri_adi">Дни серия</string>
   <string name="widget_ayar_zemin_palet">Цвят на приложението (светъл тон)</string>
   <string name="widget_ayar_ayet_icerik">При квадратен размер показвайте</string>
   <string name="widget_ayar_ayet_icerik_meal">Превод</string>

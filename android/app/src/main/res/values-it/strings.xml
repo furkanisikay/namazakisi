@@ -12,6 +12,8 @@
   <string name="widget_klasik_genis_aciklama">Aspetto verde classico: conto alla rovescia e orari di oggi</string>
   <string name="widget_ayet_adi">Versetto del giorno</string>
   <string name="widget_ayet_aciklama">Un versetto e la sua traduzione, rinnovati ogni giorno al Fajr</string>
+  <!-- Seri widget'ının seçicideki adı (sözlük: seri.sekme.gunlukSeri) -->
+  <string name="widget_seri_adi">Giorni di serie</string>
   <string name="widget_ayar_zemin_palet">Colore dell’app (tono chiaro)</string>
   <string name="widget_ayar_ayet_icerik">Nel formato quadrato, mostrare</string>
   <string name="widget_ayar_ayet_icerik_meal">Traduzione</string>

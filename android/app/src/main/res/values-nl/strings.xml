@@ -12,6 +12,8 @@
   <string name="widget_klasik_genis_aciklama">Klassieke groene stijl: aftelling en de gebedstijden van vandaag</string>
   <string name="widget_ayet_adi">Vers van de dag</string>
   <string name="widget_ayet_aciklama">Een vers met vertaling, elke dag bij Fajr vernieuwd</string>
+  <!-- Seri widget'ının seçicideki adı (sözlük: seri.sekme.gunlukSeri) -->
+  <string name="widget_seri_adi">Dagen reeks</string>
   <string name="widget_ayar_zemin_palet">Kleur van de app (lichte tint)</string>
   <string name="widget_ayar_ayet_icerik">Op vierkant formaat tonen</string>
   <string name="widget_ayar_ayet_icerik_meal">Vertaling</string>

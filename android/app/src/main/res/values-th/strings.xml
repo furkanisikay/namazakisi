@@ -12,6 +12,8 @@
   <string name="widget_klasik_genis_aciklama">รูปลักษณ์สีเขียวแบบคลาสสิก: การนับถอยหลังและเวลาละหมาดของวันนี้</string>
   <string name="widget_ayet_adi">อายะฮ์ประจำวัน</string>
   <string name="widget_ayet_aciklama">อายะฮ์และคำแปลที่เปลี่ยนใหม่ทุกวันตอนซุบฮ์</string>
+  <!-- Seri widget'ının seçicideki adı (sözlük: seri.sekme.gunlukSeri) -->
+  <string name="widget_seri_adi">วันต่อเนื่อง</string>
   <string name="widget_ayar_zemin_palet">สีของแอป (โทนสว่าง)</string>
   <string name="widget_ayar_ayet_icerik">ที่ขนาดสี่เหลี่ยมจัตุรัส ให้แสดง</string>
   <string name="widget_ayar_ayet_icerik_meal">คำแปล</string>

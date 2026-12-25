@@ -13,6 +13,8 @@
   <string name="widget_klasik_genis_aciklama">සම්භාව්‍ය කොළ පෙනුම: ගණන් කිරීම සහ අද සලාත් වේලාවන්</string>
   <string name="widget_ayet_adi">දවසේ ආයතය</string>
   <string name="widget_ayet_aciklama">ආයතයක් සහ එහි පරිවර්තනය, දිනපතා ෆජ්ර් වේලාවේ අලුත් වේ</string>
+  <!-- Seri widget'ının seçicideki adı (sözlük: seri.sekme.gunlukSeri) -->
+  <string name="widget_seri_adi">දින අඛණ්ඩතාව</string>
   <string name="widget_ayar_zemin_palet">යෙදුමේ වර්ණය (ලා පැහැය)</string>
   <string name="widget_ayar_ayet_icerik">සමචතුරස්‍ර ප්‍රමාණයේදී පෙන්වන්න</string>
   <string name="widget_ayar_ayet_icerik_meal">පරිවර්තනය</string>

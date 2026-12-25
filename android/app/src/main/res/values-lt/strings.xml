@@ -12,6 +12,8 @@
   <string name="widget_klasik_genis_aciklama">Klasikinė žalia išvaizda: atgalinė atskaita ir šiandienos maldų laikai</string>
   <string name="widget_ayet_adi">Dienos ajatas</string>
   <string name="widget_ayet_aciklama">Ajatas ir jo vertimas, atnaujinami kasdien Fajr metu</string>
+  <!-- Seri widget'ının seçicideki adı (sözlük: seri.sekme.gunlukSeri) -->
+  <string name="widget_seri_adi">Dienų serija</string>
   <string name="widget_ayar_zemin_palet">Programos spalva (šviesus tonas)</string>
   <string name="widget_ayar_ayet_icerik">Kvadratiniame dydyje rodyti</string>
   <string name="widget_ayar_ayet_icerik_meal">Vertimą</string>

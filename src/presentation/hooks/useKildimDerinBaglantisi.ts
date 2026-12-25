@@ -4,7 +4,7 @@
  * alma uygulamada. Uygulama soğuk açılışta bağlantıyla geldiyse de çalışır.
  *
  * GÜVEN LİSTESİ (issue #299): bağlantıyı cihazdaki HERHANGİ bir uygulama ya da bir
- * web sayfası açabilir. Android'de MainActivity başlatan paketi yakalar ve native güven
+ * web sayfası açabilir. Android'de AnaEtkinlik başlatan paketi yakalar ve native güven
  * listesi karar verir (`KildimGuvenServisi.derinBaglantiKarari`): ana ekran ya da izinli
  * uygulama → sormadan işaretlenir; engellenmiş uygulama → yok sayılır; ilk kez gelen
  * uygulama → tek seferlik soru [Her zaman izin ver] [Yalnız bu sefer] [Engelle].

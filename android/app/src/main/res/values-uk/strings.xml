@@ -12,6 +12,8 @@
   <string name="widget_klasik_genis_aciklama">Класичний зелений вигляд: відлік і сьогоднішній час молитов</string>
   <string name="widget_ayet_adi">Аят дня</string>
   <string name="widget_ayet_aciklama">Аят і його переклад, щодня оновлюються у час Фаджр</string>
+  <!-- Seri widget'ının seçicideki adı (sözlük: seri.sekme.gunlukSeri) -->
+  <string name="widget_seri_adi">Днів серії</string>
   <string name="widget_ayar_zemin_palet">Колір застосунку (світлий тон)</string>
   <string name="widget_ayar_ayet_icerik">У квадратному розмірі показувати</string>
   <string name="widget_ayar_ayet_icerik_meal">Переклад</string>

@@ -28,7 +28,7 @@ import com.furkanisikay.namazakisi.rakamla
  *
  * Etkinlik görünür olduğu an uygulama ön plandadır → headless görev arka plan
  * kısıtına takılmadan başlar. Intent-filter'ı YOKTUR: `namazakisi://kildim`
- * MainActivity'nin genel filtresine de uyduğu için ikinci bir filtre seçim
+ * AnaEtkinlik'nin genel filtresine de uyduğu için ikinci bir filtre seçim
  * penceresi açardı; kısayol bu etkinliği açık bileşen adıyla çağırır.
  */
 class KildimKisayolActivity : Activity() {

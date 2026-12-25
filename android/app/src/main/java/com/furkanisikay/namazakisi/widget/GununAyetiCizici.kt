@@ -24,7 +24,7 @@ import android.view.Gravity
 import android.view.View
 import android.widget.RemoteViews
 import com.furkanisikay.namazakisi.ArayuzDili
-import com.furkanisikay.namazakisi.MainActivity
+import com.furkanisikay.namazakisi.AnaEtkinlik
 import com.furkanisikay.namazakisi.R
 import com.furkanisikay.namazakisi.cekirdek.AyetAdayi
 import com.furkanisikay.namazakisi.cekirdek.AyetBoyutu
@@ -460,7 +460,7 @@ object GununAyetiCizici {
     /** Dokunuş uygulamada "Günün ayeti" sayfasını açar (açık bileşen: seçim penceresi çıkmaz). */
     private fun dokunusNiyeti(context: Context): PendingIntent? = try {
         val niyet = Intent(Intent.ACTION_VIEW, Uri.parse(DERIN_BAGLANTI))
-            .setClass(context, MainActivity::class.java)
+            .setClass(context, AnaEtkinlik::class.java)
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         PendingIntent.getActivity(
             context, ISTEK_KODU, niyet, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,

@@ -13,6 +13,8 @@
   <string name="widget_klasik_genis_aciklama">مظهر أخضر كلاسيكي: عدّ تنازلي ومواقيت اليوم</string>
   <string name="widget_ayet_adi">آية اليوم</string>
   <string name="widget_ayet_aciklama">آية من القرآن الكريم تتجدّد كل يوم عند الفجر</string>
+  <!-- Seri widget'ının seçicideki adı (sözlük: seri.sekme.gunlukSeri) -->
+  <string name="widget_seri_adi">يوم متتالٍ</string>
   <string name="widget_ayar_zemin_palet">لون التطبيق (درجة فاتحة)</string>
   <string name="widget_ayar_ayet_icerik">العرض في الحجم المربع</string>
   <string name="widget_ayar_ayet_icerik_meal">نص الآية</string>

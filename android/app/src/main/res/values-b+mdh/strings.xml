@@ -13,6 +13,8 @@
   <string name="widget_klasik_genis_aciklama">Klasik a gadung: countdown endu manga waktu nu sambayang saguna a gay</string>
   <string name="widget_ayet_adi">Ayat nu gay</string>
   <string name="widget_ayet_aciklama">Isa a ayat endu su salin nin, bagu uman gay sa Subuh</string>
+  <!-- Seri widget'ının seçicideki adı (sözlük: seri.sekme.gunlukSeri) -->
+  <string name="widget_seri_adi">Gay a kasunud-sunud</string>
   <string name="widget_ayar_zemin_palet">Kulay nu app (malayag)</string>
   <string name="widget_ayar_ayet_icerik">Sa kadakel a kwadradu, ipailay</string>
   <string name="widget_ayar_ayet_icerik_meal">Salin</string>

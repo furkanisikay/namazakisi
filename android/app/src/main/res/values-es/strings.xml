@@ -12,6 +12,8 @@
   <string name="widget_klasik_genis_aciklama">Aspecto verde clásico: cuenta atrás y horas de rezo de hoy</string>
   <string name="widget_ayet_adi">Aleya del día</string>
   <string name="widget_ayet_aciklama">Una aleya y su traducción, renovadas cada día en Fajr</string>
+  <!-- Seri widget'ının seçicideki adı (sözlük: seri.sekme.gunlukSeri) -->
+  <string name="widget_seri_adi">Días de racha</string>
   <string name="widget_ayar_zemin_palet">Color de la aplicación (tono claro)</string>
   <string name="widget_ayar_ayet_icerik">En tamaño cuadrado, mostrar</string>
   <string name="widget_ayar_ayet_icerik_meal">Traducción</string>

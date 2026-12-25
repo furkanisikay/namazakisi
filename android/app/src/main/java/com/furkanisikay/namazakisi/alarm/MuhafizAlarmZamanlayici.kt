@@ -1,6 +1,7 @@
 package com.furkanisikay.namazakisi.alarm
 
 import android.app.AlarmManager
+import com.furkanisikay.namazakisi.AnaEtkinlik
 import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
@@ -64,7 +65,7 @@ object MuhafizAlarmZamanlayici {
 
     /** Durum çubuğundaki alarm simgesine dokununca açılacak ekran (uygulama). */
     private fun gosterIntenti(context: Context): PendingIntent? {
-        val acilis = context.packageManager.getLaunchIntentForPackage(context.packageName) ?: return null
+        val acilis = Intent(context, AnaEtkinlik::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         return PendingIntent.getActivity(context, 0, acilis, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
     }
 

@@ -13,6 +13,8 @@
   <string name="widget_klasik_genis_aciklama">ڕووکاری سەوزی کلاسیک: ژماردنی پێچەوانە و کاتەکانی نوێژی ئەمڕۆ</string>
   <string name="widget_ayet_adi">ئایەتی ڕۆژ</string>
   <string name="widget_ayet_aciklama">ئایەتێک و وەرگێڕانەکەی، ھەموو ڕۆژێک لە کاتی بەیانیدا نوێ دەبێتەوە</string>
+  <!-- Seri widget'ının seçicideki adı (sözlük: seri.sekme.gunlukSeri) -->
+  <string name="widget_seri_adi">ڕۆژی زنجیرە</string>
   <string name="widget_ayar_zemin_palet">ڕەنگی ئەپ (ڕەنگی کاڵ)</string>
   <string name="widget_ayar_ayet_icerik">لە قەبارەی چوارگۆشەدا پیشان بدرێت</string>
   <string name="widget_ayar_ayet_icerik_meal">وەرگێڕان</string>

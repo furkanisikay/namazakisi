@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Sağdan sola yazılan dillerde alevle birlikte sola geçer. -->
+<bitmap xmlns:android="http://schemas.android.com/apk/res/android" android:autoMirrored="true" android:gravity="fill" android:src="@drawable/seri_buz_ust" />

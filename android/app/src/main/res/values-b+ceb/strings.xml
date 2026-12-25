@@ -12,6 +12,8 @@
   <string name="widget_klasik_genis_aciklama">Klasikong berde nga hitsura: countdown ug mga oras sa Salah karon</string>
   <string name="widget_ayet_adi">Bersikulo sa adlaw</string>
   <string name="widget_ayet_aciklama">Usa ka bersikulo ug ang hubad niini, bag-o matag adlaw sa Fajr</string>
+  <!-- Seri widget'ının seçicideki adı (sözlük: seri.sekme.gunlukSeri) -->
+  <string name="widget_seri_adi">Ka adlaw nga sunod-sunod</string>
   <string name="widget_ayar_zemin_palet">Kolor sa app (hayag nga tono)</string>
   <string name="widget_ayar_ayet_icerik">Sa kwadrado nga gidak-on, ipakita</string>
   <string name="widget_ayar_ayet_icerik_meal">Hubad</string>

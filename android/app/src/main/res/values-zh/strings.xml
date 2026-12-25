@@ -12,6 +12,8 @@
   <string name="widget_klasik_genis_aciklama">经典绿色外观: 倒计时和今天的礼拜时间</string>
   <string name="widget_ayet_adi">每日经文</string>
   <string name="widget_ayet_aciklama">一节经文及其译文，每天晨礼时更新</string>
+  <!-- Seri widget'ının seçicideki adı (sözlük: seri.sekme.gunlukSeri) -->
+  <string name="widget_seri_adi">连续天数</string>
   <string name="widget_ayar_zemin_palet">应用颜色（浅色调）</string>
   <string name="widget_ayar_ayet_icerik">方形尺寸时显示</string>
   <string name="widget_ayar_ayet_icerik_meal">译文</string>

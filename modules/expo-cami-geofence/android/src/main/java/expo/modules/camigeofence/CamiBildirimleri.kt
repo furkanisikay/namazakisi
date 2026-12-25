@@ -66,8 +66,9 @@ object CamiBildirimleri {
     }
 
     private fun acilis(ctx: Context): PendingIntent {
-        val i = ctx.packageManager.getLaunchIntentForPackage(ctx.packageName) ?: Intent()
-        i.addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP)
+        // Başlatıcı takma adı değil gerçek etkinlik (simge seriye göre değişir).
+        val i = Intent().setClassName(ctx.packageName, "${ctx.packageName}.AnaEtkinlik")
+            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP)
         return PendingIntent.getActivity(ctx, 7400, i, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
     }
 

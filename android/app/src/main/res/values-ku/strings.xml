@@ -12,6 +12,8 @@
   <string name="widget_klasik_genis_aciklama">Xuyanga kesk a klasîk: jimartin û demên nimêjê yên îro</string>
   <string name="widget_ayet_adi">Ayeta rojê</string>
   <string name="widget_ayet_aciklama">Ayetek bi nivîsa Erebî, her roj di dema Sibê de nû dibe</string>
+  <!-- Seri widget'ının seçicideki adı (sözlük: seri.sekme.gunlukSeri) -->
+  <string name="widget_seri_adi">Zincîra rojan</string>
   <string name="widget_ayar_zemin_palet">Rengê sepanê (tonê ronî)</string>
   <string name="widget_ayar_ayet_icerik">Di mezinahiya çargoşe de nîşan bidin</string>
   <string name="widget_ayar_ayet_icerik_meal">Werger</string>

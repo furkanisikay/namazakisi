@@ -12,6 +12,8 @@
   <string name="widget_klasik_genis_aciklama">Klassiskt grönt utseende: nedräkning och dagens bönetider</string>
   <string name="widget_ayet_adi">Dagens vers</string>
   <string name="widget_ayet_aciklama">En vers med översättning, förnyas varje dag vid Fajr</string>
+  <!-- Seri widget'ının seçicideki adı (sözlük: seri.sekme.gunlukSeri) -->
+  <string name="widget_seri_adi">Dagars svit</string>
   <string name="widget_ayar_zemin_palet">Appens färg (ljus ton)</string>
   <string name="widget_ayar_ayet_icerik">I kvadratisk storlek, visa</string>
   <string name="widget_ayar_ayet_icerik_meal">Översättning</string>

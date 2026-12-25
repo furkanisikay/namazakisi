@@ -116,8 +116,8 @@ object NamazModu {
             // değişse de mevcut kuralın adı kurulduğu dilde kalır.
             val m = ctx.dildeBaglam()
             val ad = m.getString(R.string.camigeofence_mod_kural_adi)
-            val ayarEkrani = ctx.packageManager.getLaunchIntentForPackage(ctx.packageName)?.component
-                ?: ComponentName(ctx.packageName, "${ctx.packageName}.MainActivity")
+            // Başlatıcı bileşeni değil gerçek etkinlik: simge takma adları seriye göre açılıp kapanır.
+            val ayarEkrani = ComponentName(ctx.packageName, "${ctx.packageName}.AnaEtkinlik")
             val kural = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.VANILLA_ICE_CREAM) {
                 AutomaticZenRule.Builder(ad, kosulUri(ctx))
                     .setType(AutomaticZenRule.TYPE_OTHER)

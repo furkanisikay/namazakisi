@@ -12,6 +12,8 @@
   <string name="widget_klasik_genis_aciklama">Aspeto verde clássico: contagem decrescente e horários de hoje</string>
   <string name="widget_ayet_adi">Versículo do dia</string>
   <string name="widget_ayet_aciklama">Um versículo e a sua tradução, renovados todos os dias no Fajr</string>
+  <!-- Seri widget'ının seçicideki adı (sözlük: seri.sekme.gunlukSeri) -->
+  <string name="widget_seri_adi">Dias de sequência</string>
   <string name="widget_ayar_zemin_palet">Cor da aplicação (tom claro)</string>
   <string name="widget_ayar_ayet_icerik">No tamanho quadrado, mostrar</string>
   <string name="widget_ayar_ayet_icerik_meal">Tradução</string>

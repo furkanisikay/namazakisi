@@ -80,11 +80,11 @@
     <meta-data android:name="expo.modules.updates.ENABLED" android:value="false"/>
     <meta-data android:name="expo.modules.updates.EXPO_UPDATES_CHECK_ON_LAUNCH" android:value="ALWAYS"/>
     <meta-data android:name="expo.modules.updates.EXPO_UPDATES_LAUNCH_WAIT_MS" android:value="0"/>
-    <activity android:name=".MainActivity" android:configChanges="keyboard|keyboardHidden|orientation|screenSize|smallestScreenSize|screenLayout|density|uiMode|assetsPaths|locale|layoutDirection" android:launchMode="singleTask" android:windowSoftInputMode="adjustResize" android:theme="@style/Theme.App.SplashScreen" android:exported="true" android:screenOrientation="portrait">
-      <intent-filter>
-        <action android:name="android.intent.action.MAIN"/>
-        <category android:name="android.intent.category.LAUNCHER"/>
-      </intent-filter>
+    <!-- Gerçek etkinlik AnaEtkinlik'tir ve başlatıcıda GÖRÜNMEZ; başlatıcı girişi aşağıdaki üç
+         takma addır (simge serinin hâline göre değişir, `SeriSimgesi`). Canlı takma ad eski
+         etkinliğin adını (`.MainActivity`) taşır: güncellemede ana ekrandaki simge yerinde kalır.
+         Kod ve niyetler takma adı değil AnaEtkinlik'i hedefler (kapalı takma ad açılamaz). -->
+    <activity android:name=".AnaEtkinlik" android:configChanges="keyboard|keyboardHidden|orientation|screenSize|smallestScreenSize|screenLayout|density|uiMode|assetsPaths|locale|layoutDirection" android:launchMode="singleTask" android:windowSoftInputMode="adjustResize" android:theme="@style/Theme.App.SplashScreen" android:exported="true" android:screenOrientation="portrait">
       <intent-filter>
         <action android:name="android.intent.action.VIEW"/>
         <category android:name="android.intent.category.DEFAULT"/>
@@ -95,9 +95,46 @@
       <intent-filter>
         <action android:name="android.service.quicksettings.action.QS_TILE_PREFERENCES"/>
       </intent-filter>
-      <!-- Statik kısayollar: Kıble, Kaza defteri, Şu anki vakti kıldım (issue #276) -->
-      <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts"/>
     </activity>
+    <!-- Statik kısayollar (Kıble, Kaza defteri, Şu anki vakti kıldım; issue #276) başlatıcı
+         girişine bağlıdır, o yüzden her takma adda yinelenir. -->
+    <activity-alias
+        android:name=".MainActivity"
+        android:targetActivity=".AnaEtkinlik"
+        android:enabled="true"
+        android:exported="true">
+      <intent-filter>
+        <action android:name="android.intent.action.MAIN"/>
+        <category android:name="android.intent.category.LAUNCHER"/>
+      </intent-filter>
+      <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts"/>
+    </activity-alias>
+    <activity-alias
+        android:name=".SimgeBuzlu"
+        android:targetActivity=".AnaEtkinlik"
+        android:enabled="false"
+        android:exported="true"
+        android:icon="@mipmap/ic_launcher_buzlu"
+        android:roundIcon="@mipmap/ic_launcher_buzlu_round">
+      <intent-filter>
+        <action android:name="android.intent.action.MAIN"/>
+        <category android:name="android.intent.category.LAUNCHER"/>
+      </intent-filter>
+      <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts"/>
+    </activity-alias>
+    <activity-alias
+        android:name=".SimgeCozulen"
+        android:targetActivity=".AnaEtkinlik"
+        android:enabled="false"
+        android:exported="true"
+        android:icon="@mipmap/ic_launcher_cozulen"
+        android:roundIcon="@mipmap/ic_launcher_cozulen_round">
+      <intent-filter>
+        <action android:name="android.intent.action.MAIN"/>
+        <category android:name="android.intent.category.LAUNCHER"/>
+      </intent-filter>
+      <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts"/>
+    </activity-alias>
 
     <!-- 1x1 Namaz Widget -->
     <receiver
@@ -182,6 +219,21 @@
          ilettiği sistem olayları; duvar kâğıdı burada goAsync ile yazılır. Yalnız açık niyet. -->
     <receiver android:name=".widget.GununAyetiAlarmAlici" android:exported="false"/>
 
+    <!-- Seri widget'ı: AYRI sağlayıcı ve AYRI çizici/alarm (SeriGuncelleyici); aynı alarm
+         uygulama simgesinin hâlini de tazeler. -->
+    <receiver
+        android:name=".widget.SeriWidget"
+        android:label="@string/widget_seri_adi"
+        android:exported="true">
+      <intent-filter>
+        <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+      </intent-filter>
+      <meta-data
+          android:name="android.appwidget.provider"
+          android:resource="@xml/seri_widget_info" />
+    </receiver>
+    <receiver android:name=".widget.SeriAlarmAlici" android:exported="false"/>
+
     <!-- Widget yeniden hesaplama alıcısı (issue #275): vakit sınırı alarmı (dakikalık alarm
          YOK), açılış, güncelleme, saat / saat dilimi / tarih değişimi. Dışa KAPALI: sistem
          yayınları ve kendi PendingIntent'imiz kapalı alıcıya da ulaşır; açık olsaydı başka
@@ -229,7 +281,7 @@
       </intent-filter>
     </service>
     <!-- "Şu anki vakti kıldım" kısayolu: arayüzsüz geçiş etkinliği. Kısayol ve otomasyon
-         uygulamaları açık bileşen adıyla çağırır; intent-filter YOK (MainActivity'nin
+         uygulamaları açık bileşen adıyla çağırır; intent-filter YOK (AnaEtkinlik'in
          namazakisi:// filtresiyle seçim penceresi açılmasın). -->
     <activity
         android:name=".kildim.KildimKisayolActivity"

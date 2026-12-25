@@ -126,7 +126,7 @@ abstract class NamazAsistanFonksiyonlari : AppFunctionService() {
         const val KIBLE_BAGLANTISI = "namazakisi://kible"
         private const val KIBLE_ISTEK_KODU = 0x4B42 // "KB"
         /** Sınıf adı (applicationId DEĞİL): derleme zamanı bağı kurmadan açık bileşen. */
-        private const val ANA_ETKINLIK = "com.furkanisikay.namazakisi.MainActivity"
+        private const val ANA_ETKINLIK = "com.furkanisikay.namazakisi.AnaEtkinlik"
 
         internal fun siradakiNamazHesapla(context: Context, simdiMs: Long): SiradakiNamazSonucu {
             val a = WidgetVeriDeposu.anlik(context, simdiMs)

@@ -1,6 +1,7 @@
 package com.furkanisikay.namazakisi.alarm
 
 import android.app.Notification
+import com.furkanisikay.namazakisi.AnaEtkinlik
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
@@ -286,7 +287,8 @@ object MuhafizAlarmBildirimi {
     }
 
     private fun acilisIntenti(context: Context): PendingIntent? {
-        val acilis = context.packageManager.getLaunchIntentForPackage(context.packageName) ?: return null
+        // Başlatıcı takma adı değil gerçek etkinlik: simge değişince kapalı takma ada giden dokunuş açılmaz.
+        val acilis = Intent(context, AnaEtkinlik::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         return PendingIntent.getActivity(context, 0, acilis, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
     }
 

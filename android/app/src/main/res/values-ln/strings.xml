@@ -12,6 +12,8 @@
   <string name="widget_klasik_genis_aciklama">Ndɛngɛ ya kala ya langi ya mai ya pondu: kotanga ntango mpe bangonga ya losambo ya lɛlɔ</string>
   <string name="widget_ayet_adi">Molɔngɔ ya mokɔlɔ</string>
   <string name="widget_ayet_aciklama">Molɔngɔ mɔkɔ mpe libongoli na yango, ebongwanaka mokɔlɔ nyɔnsɔ na Fajr</string>
+  <!-- Seri widget'ının seçicideki adı (sözlük: seri.sekme.gunlukSeri) -->
+  <string name="widget_seri_adi">Mikɔlɔ ya mokoba</string>
   <string name="widget_ayar_zemin_palet">Langi ya aplikasiɔ (pole)</string>
   <string name="widget_ayar_ayet_icerik">Na monene ya kare, bolakisa</string>
   <string name="widget_ayar_ayet_icerik_meal">Libongoli</string>

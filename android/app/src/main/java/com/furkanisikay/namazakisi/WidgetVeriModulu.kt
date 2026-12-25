@@ -12,6 +12,7 @@ import com.furkanisikay.namazakisi.cekirdek.CihazDurumKurallari
 import com.furkanisikay.namazakisi.duvar.DuvarKagidiUygulayici
 import com.furkanisikay.namazakisi.widget.GununAyetiDeposu
 import com.furkanisikay.namazakisi.widget.GununAyetiGuncelleyici
+import com.furkanisikay.namazakisi.widget.SeriGuncelleyici
 import com.furkanisikay.namazakisi.widget.WidgetGuncelleyici
 import com.furkanisikay.namazakisi.widget.WidgetVeriDeposu
 
@@ -84,6 +85,16 @@ class WidgetVeriModulu(reactContext: ReactApplicationContext) :
             DuvarKagidiUygulayici.arkaPlandaGerekirseUygula(context)
         } catch (e: Throwable) {
             Log.e(TAG, "Gunun ayeti kaydedilemedi", e)
+        }
+    }
+
+    /** Yaşayan seri çizelgesi (`YasayanSeriServisi`): seri widget'ı ve uygulama simgesi. */
+    @ReactMethod
+    fun seriKaydet(json: String) {
+        try {
+            SeriGuncelleyici.kaydet(reactApplicationContext, json)
+        } catch (e: Throwable) {
+            Log.e(TAG, "Seri cizelgesi kaydedilemedi", e)
         }
     }
 

@@ -12,6 +12,8 @@
   <string name="widget_klasik_genis_aciklama">Klasik vert wilgri: sõdg la rũndã pʋʋsg wakatã</string>
   <string name="widget_ayet_adi">Raarã aaya</string>
   <string name="widget_ayet_aciklama">Aaya la a lebgre, b teegda-a raar fãa Fagir wakatẽ</string>
+  <!-- Seri widget'ının seçicideki adı (sözlük: seri.sekme.gunlukSeri) -->
+  <string name="widget_seri_adi">Rasem kellgo</string>
   <string name="widget_ayar_zemin_palet">Aplikaasõ gãndre (vẽenem)</string>
   <string name="widget_ayar_ayet_icerik">Bʋʋd sẽn yaa naas-n-naas zugu, wilg-y</string>
   <string name="widget_ayar_ayet_icerik_meal">Lebgre</string>

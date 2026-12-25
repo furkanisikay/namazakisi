@@ -168,7 +168,7 @@ Katmanlar: saf `cekirdek/GununAyeti.kt` (yük çözümü, `gecerliKayit`, `sonra
 - **`DuvarKagidi.durum()`** → `{ izinli: boolean, sonHata: "yazilamadi" | null }`. `izinli` false → ayar satırı "Kullanılamıyor" + açıklama (iş/okul yönetimi). `sonHata` → "Bugünün görseli yerleştirilemedi…" bilgi satırı; başarılı yazımda silinir.
 - **`DuvarKagidi.simdiUygula()`** → `boolean`; ayar ekranının sonuç kapısıdır, imzaya UYAR (aynı imza = yazmadan `true`). Yükü yazmak (`acik: true`) zaten aynı sıralı kuyrukta uygular; ardından gelen `simdiUygula` imzayı yok saysaydı kilit ekranı iki kez yazılırdı. İlk yazım başarısızsa imza kaydedilmez, `simdiUygula` yeniden dener ve gerçek sonucu döndürür.
 - **`DuvarKagidi.kilitEkraniProfili(uri)`** → `{ profil }` ya da `{ hata }` (aşağıda > Saat alanı ölçümü); profili `saatAlaniBul`'a verip sonucu `duvar.saatAlani` olarak yazmak JS'in işidir. `referans-yok` = kilit görseli bu sürümle henüz yazılmadı (önce uygulatın).
-- Derin bağlantı `namazakisi://gunun-ayeti` (widget dokunuşu, MainActivity açık bileşen) JS navigasyonunda karşılanmalı.
+- Derin bağlantı `namazakisi://gunun-ayeti` (widget dokunuşu, `AnaEtkinlik` açık bileşen) JS navigasyonunda karşılanmalı.
 
 ### Widget (`GununAyetiWidget`, #380)
 - **Namaz widget'larının `WidgetGuncelleyici.SAGLAYICILAR` listesine GİRMEZ:** o liste namaz çizimini, `widgetEkliMi` sayımını ve namaz sınır alarmının iptal sayımını besler. Ayrı kapı `GununAyetiGuncelleyici` (kendi `SAGLAYICILAR`, kendi alarmı: requestCode `0x41594501`, eylem `GUNUN_AYETI_SINIRI`). Sağlayıcı `NamazWidgetSaglayicisi`'nden türemez (onun `onUpdate`'i namaz çizer). Sınıf adı DEĞİŞTİRİLMEZ.

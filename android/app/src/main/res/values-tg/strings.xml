@@ -13,6 +13,8 @@
   <string name="widget_klasik_genis_aciklama">Намуди сабзи классикӣ: ҳисоби баръакс ва вақтҳои имрӯз</string>
   <string name="widget_ayet_adi">Ояти рӯз</string>
   <string name="widget_ayet_aciklama">Оят бо тарҷумааш, ки ҳар рӯз ҳангоми бомдод нав мешавад</string>
+  <!-- Seri widget'ının seçicideki adı (sözlük: seri.sekme.gunlukSeri) -->
+  <string name="widget_seri_adi">Рӯзи силсила</string>
   <string name="widget_ayar_zemin_palet">Ранги барнома (оҳанги равшан)</string>
   <string name="widget_ayar_ayet_icerik">Дар андозаи мураббаъ нишон диҳед</string>
   <string name="widget_ayar_ayet_icerik_meal">Тарҷума</string>

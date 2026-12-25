@@ -12,6 +12,8 @@
   <string name="widget_klasik_genis_aciklama">クラシックな緑のデザイン：カウントダウンと今日の礼拝時間</string>
   <string name="widget_ayet_adi">今日のアーヤ</string>
   <string name="widget_ayet_aciklama">毎日ファジュルに更新される、アーヤとその訳</string>
+  <!-- Seri widget'ının seçicideki adı (sözlük: seri.sekme.gunlukSeri) -->
+  <string name="widget_seri_adi">連続日数</string>
   <string name="widget_ayar_zemin_palet">アプリの色（明るい色調）</string>
   <string name="widget_ayar_ayet_icerik">正方形サイズで表示する内容</string>
   <string name="widget_ayar_ayet_icerik_meal">訳</string>

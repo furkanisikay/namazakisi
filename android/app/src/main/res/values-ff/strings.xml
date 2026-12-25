@@ -12,6 +12,8 @@
   <string name="widget_klasik_genis_aciklama">Jiytol haako klasik: saa’i heddiiɗo e saa’iiji juulɗe hannde</string>
   <string name="widget_ayet_adi">Aaya ñalawma</string>
   <string name="widget_ayet_aciklama">Aaya e firo mum, hesɗitinee ñalawma kala e subaka</string>
+  <!-- Seri widget'ının seçicideki adı (sözlük: seri.sekme.gunlukSeri) -->
+  <string name="widget_seri_adi">Ñalɗe jokkondiral</string>
   <string name="widget_ayar_zemin_palet">Nooro jaaɓngal (ndaygu)</string>
   <string name="widget_ayar_ayet_icerik">E ɓetol ngol, hollee</string>
   <string name="widget_ayar_ayet_icerik_meal">Firo</string>
