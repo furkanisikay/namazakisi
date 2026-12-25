@@ -63,7 +63,9 @@ object CountdownNotificationHelper {
             val mipmapId = context.resources.getIdentifier(iconName, "mipmap", context.packageName)
             if (mipmapId != 0) return mipmapId
         }
-        return context.applicationInfo.icon
+        // Uygulama simgesi tek renge boyanınca boş halkaya döner; kubbe ve minare okunur kalır.
+        return context.resources.getIdentifier("ic_namaz_modu", "drawable", context.packageName)
+            .takeIf { it != 0 } ?: context.applicationInfo.icon
     }
 
     private fun getLaunchPendingIntent(context: Context): PendingIntent {

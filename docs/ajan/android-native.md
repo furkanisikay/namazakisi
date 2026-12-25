@@ -122,6 +122,7 @@ HTTP MCP sunucusu YAZILMAZ (sürekli açık sunucu çevrimdışı vaadine aykır
 - **SystemUI düzeni cihaz dilinin yönünde şişirir:** uygulama dilinin yönü `kart_ltr`/`kart_rtl` sarmalayıcısından gelir, sahne RTL'de aynalanır (onay işareti hariç).
 - Süre çubuğu bildirimin geldiği andaki payı gösterir ve ilerlemez; saniyelik sayaçlarda bu yüzden çubuk yoktur.
 - **Kart her bildirime bir grup adı verir:** grupsuz iki ve daha çok bildirimi sistem "başlık + gövde" satırlarına toplar, kartlar görünmez.
+- **Bildirim simgesi `ic_namaz_modu`** (manifestteki `default_notification_icon` + `getSmallIconRes`): uygulama simgesi tek renge boyanınca boş halkaya dönüyordu. Now Bar kartı bilerek dışarıda.
 - **notifee resimli kart çizemez:** iftar/imsak "vakit girdi" bildirimi expo ile planlanır (`omurDk` süresinde kalkar); ileri tarihli vakit sayacının notifee yer tutucusu görününce `asamaGecisiniIsle` yükündeki sayacı başlatıp kendini kaldırır.
 - **Görüntü alma:** `gh workflow run android-ekran-goruntuleri.yml --ref <dal> -f tur=ozellik -f akis_filtresi='^34-'`; örnekler `scripts/bildirim-karti-ornekleri.json`, gösteren alıcı yalnız debug derlemesinde (`src/debug/.../KartOnizlemeAlici.kt`).
 
