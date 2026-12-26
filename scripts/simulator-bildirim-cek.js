@@ -128,9 +128,17 @@ async function saatKareleri() {
                 await s.bekle(600);
                 if (deneme % 2 === 0) s.cek(`${ad}-1-bant`);
                 s.idb('ui', 'swipe', '220', '100', '220', '500', '--duration', '0.4');
-                await s.bekle(1200);
-                s.cek(`${ad}-2-acik`);
-                acildi = boy('2-acik') > 250000;
+                // Uzanti sureci soguk baslar: kutu once BOS gelir, kart sonra cizilir.
+                for (let i = 0; i < 6 && !acildi; i++) {
+                    await s.bekle(i ? 2500 : 1500);
+                    s.cek(`${ad}-2-acik`);
+                    acildi = boy('2-acik') > 250000;
+                }
+                // Cubugun inisi ve sahnenin kaymasi (0,8 sn) bitsin.
+                if (acildi) {
+                    await s.bekle(1200);
+                    s.cek(`${ad}-2-acik`);
+                }
             }
             if (!acildi) console.error(`UYARI: bildirim acilamadi: ${ad}`);
             else kare += 1;
@@ -149,6 +157,20 @@ async function saatKareleri() {
         );
     } catch (e) {
         console.error(`gunluk alinamadi: ${e.message}`);
+    }
+    // Uzantinin kendi gunlugu ve varsa cokme raporu (simulator surecleri makinenin dizinine yazar).
+    try {
+        fs.writeFileSync(
+            path.join(cikis, 'uzanti.log'),
+            s.simctl('spawn', UDID, 'log', 'show', '--last', '20m', '--style', 'compact', '--info', '--predicate',
+                'process == "BildirimKarti" OR (process == "SpringBoard" AND eventMessage CONTAINS "onizleme.bildirim")').split('\n').slice(-3000).join('\n'),
+        );
+    } catch (e) {
+        console.error(`uzanti gunlugu alinamadi: ${e.message}`);
+    }
+    const raporlar = path.join(process.env.HOME, 'Library/Logs/DiagnosticReports');
+    for (const ad of fs.existsSync(raporlar) ? fs.readdirSync(raporlar) : []) {
+        if (/^(BildirimKarti|Onizleme)/.test(ad)) fs.copyFileSync(path.join(raporlar, ad), path.join(cikis, ad));
     }
     process.exit(kare ? 0 : 1);
 })();
