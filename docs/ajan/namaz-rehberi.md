@@ -17,7 +17,7 @@ Ne zaman okunur: `NamazRehberiSayfasi`, `assets/rehber/`, `scripts/rehber/` ya d
 - `okumalar.ts`: Arapça satırlar ve elle yazılmış Türkçe okunuş. Kur'an satırında metin durmaz, `ayet` numarası durur; metin ve mealler `assets/rehber/ayetler.bin`'dedir (Tanzil, QuranEnc; `node scripts/icerik/rehber-ayetleri-uret.js`, elle düzenleme). Nöbetçi: Türkçe okunuş ile Arapçadan üretilen okunuşun ünsüzleri aynı olmalı.
 - `okunus.ts`: öbür dillerin okunuşunu Arapçadan üretir (Latin ya da Kiril); Arap yazısı kullanan dilde okunuş gösterilmez.
 - Duaların anlamı sözlüktedir (`sayfa.anlam`), Arapça sözlüğe girmez. Dua erkek, kadın ve çocuk için değişiyorsa anlam ortak parçalardan kurulur (`ANLAM_PARCALARI`).
-- Süre: kayıt ya da anlatım varsa sıradaki satıra o bitince geçilir, yoksa satırın harf sayısı kadar beklenir (`akis.js > zamanla`).
+- Süre: kayıt ya da anlatım varsa sıradaki satıra o bitince geçilir, yoksa satırın harf sayısı kadar beklenir (`sesAkisi.ts > zamanla`).
 
 ## Kılınış: tek başına, imama uyarak, sonradan katılarak
 - Seçim `Secenek`'tedir (`imam`, `yetisme`); niyet adımında ve rekât satırına dokununca açılan pencerede yapılır. Adımları sayfa değil `adimlariKur` kurar.
@@ -26,8 +26,16 @@ Ne zaman okunur: `NamazRehberiSayfasi`, `assets/rehber/`, `scripts/rehber/` ya d
 - **Sonradan katılan (mesbûk):** imamla oturuşta yalnız Tahiyyat okunur, imam iki yana selam verince selam vermeden kalkılır; rükûsuna yetişilen rekât kılınmış sayılır. Kaçan rekâtlar okuma bakımından baştan, oturuş bakımından sondan sayılır (akşamın son rekâtına yetişen iki rekâtın arasında da oturur). Kaynak: Diyanet İlmihali, "Mesbûk".
 - Oturuşta beden kameraya sığmazsa `uygulama.js > beden()` eşiği (+32) kamerayı kaydırır; eşiği küçültme, baş kesilir.
 
+## Cemaat sahnesi
+- **İmama uyma seçilince (ve hutbede) sahneye imam ve saf gelir** (`cemaat.js` yerleşim ve zaman, `sahne.js > Es, Iz, cemaat`). Saf düzeni Diyanet İlmihali I, s. 273-274: cemaat imamın arkasında, önce erkekler, en arkada kadınlar. Kişi safın pencere tarafındaki ucundadır ki kamera onu başkasının arkasında bırakmasın. Kadının önünde başka saf olur, tek kadın bile imamın hizasına geçmez.
+- **Cemaat imamı geriden izler, kimse öne geçmez:** hareket bir kez hesaplanıp `Iz` kaydına yazılır, kişi ve yanındakiler aynı kaydı 0,5-1 sn gecikmeyle okur (`gecikme`, kişiden kişiye ve adımdan adıma küçük farkla). Yeni figür kendi başına oynatılmaz. Kaynak: Buhârî, Ezân 52; Diyanet "imamla birlikte, öne geçmeden" der, sahne kısa gecikmeyi seçer. Nöbetçi: `cemaatSahnesi.test.ts`, `sesAkisi.test.ts`.
+- **Sonradan katılan imamın iki yana selamını bekler** (`sesAkisi.ts > IMAM_SELAMI`, sn): imamın selamı uzarsa bu süre de uzar.
+- **Erkek safı imamın önünden, kadın safı arkadan görünür** (`KAMERA`). Önden bakarken kıble duvarı çizilmez; `onden` zemini ve yan duvarı onun ötesine sürdürür, yoksa ekranın köşesinde odanın dışı görünür. Açı değişince 360, 412 ve 1100 genişlikte rükû ile secdeye bak: imamın başı soldaki düğmelerin altında kalmasın.
+- **Kayıttan alınan parçanın son karesine de bak:** `selam_sol`'un ardından kayıt kesilir ve son kareleri bozuktur, namaz o karede biter. Nöbetçi: `sesAkisi.test.ts`.
+- **Kumaş yalnız kişi için ve saniyede en çok 30 kez hesaplanır**, öbür figürler seyrek üçgenle çizilir; çok yavaş cihazda saftakiler birer birer çekilir (`seyrelt`), imam ve kişi kalır.
+
 ## Sehiv ve tilavet secdesi
-- İkisi `NAMAZLAR`'da kendi kaydıdır. "Yanıldınız mı?" penceresi (`konu: 'yanilma'`) hangi yanılmada ne yapılacağını söyler; imama uyan kendi yanılması için sehiv secdesi yapmaz.
+- İkisi `NAMAZLAR`'da kendi kaydıdır. "Yanıldınız mı?" penceresi (`konu: 'yanilma'`) hangi yanılmada ne yapılacağını söyler; imama uyan kendi yanılması için sehiv secdesi yapmaz. Sonradan katılan, tek başına kıldığı rekâtta yanılırsa yapar; imamla yaptığı secde bunun yerine geçmez. İmama uyma seçiliyken kişinin kendi hâli ("İmama uyarken" ya da tek başına kıldığı rekâttaysa "Yetişemediğim rekâtları") en üstte açık gelir (kaynak: Merâkı'l-felâh, Sehiv Secdesi bölümü, "ولو سها المسبوق فيما يقضيه سجد له أيضا").
 - İkisinin ilk adımı önce nedenini söyler (`sehivNeden`, `tilavetNeden`), sonra ne yapılacağını. Kaynak: Diyanet İlmihali, "Sehiv Secdesi" ve "Tilâvet Secdesi".
 - Tilavet secdesinin kalkışında eller bağlanmaz: `dogrul` ve `sal` parçalarını `klip.js` kalkış ve selamdan keser, figür dosyasında adları yoktur.
 - `SECDE_AYETLERI` on dört ayettir. Günün ayeti bunlardan biriyse sayfasında tilavet secdesi satırı çıkar.
@@ -58,6 +66,9 @@ Ne zaman okunur: `NamazRehberiSayfasi`, `assets/rehber/`, `scripts/rehber/` ya d
 - Sistem sayfanın sürecini kapatırsa (bellek) WebView yeni `key` ile kurulur; üçüncüde hata ekranı.
 - Kısa ekran (≤620 dp) için ayrı yerleşim var; sekme çubuğu bu sayfada gizlenir.
 
+- **Figürün hareketi değişince el, parmak ve bilek her duruşta ve her geçişte yakından denetlenir** (iki figürde; önden, iki yandan, üstten): el bedene, öbür ele ya da kumaşa gömülmez, parmaklar bitişik ama tahta gibi düz değildir, bilek 40 dereceden çok yana bükülmez. Duada iki avuç hafif çukur, göğe bakar. Neden: bütün beden karesinde el küçük kaldığı için bozuk el fark edilmiyor. Ardından `duruslar-*.webp` küçük resimleri yeni figürle yeniden çekilir.
+- **Rükûya inerken eller önce iki yana iner, gövde eğilirken dizlere gelir.** Diyanet TV'nin namaz videosunda (`OQCaR6bS5fA`, 116-118. ve 208-210. sn) ve Fazilet Takvimi'nin tarifinde böyledir; Diyanet İlmihali bu ara hareketi ayrıca yazmaz. Yana inince ayakta beklenmez, tekbir eğilmeyle birlikte söylenir.
+- **Erkek secdede topuklarını birleştirir** (diz yere değince birleşir, kalkmadan ayrılır). Dayanağı Hz. Âişe hadisi (İbn Huzeyme, İbn Hibbân, Hâkim, Beyhakî) ve İbn Âbidîn. Diyanet İlmihali yalnız ayak parmaklarını kıbleye yöneltmeyi yazar; Şâfiî kaynaklar ayakları ayrı tutar. Kadın için kaynak bulunmadı, kadın figüründe değiştirilmez. Rükûdaki topuklar ayrı konudur, mezheplere göre değişir. İki kuralı üretim hattındaki `kural.py` denetler.
 - **Tuvalin boyutu değişince aynı karede yeniden çizilir** (`uygulama.js > boyut`): boyut atamak tuvali siler, sonraki kareye bırakılırsa sahne bir an kararır (adım metni uzayıp kısaldıkça olur).
 
 ## Metnin sığması
@@ -69,12 +80,18 @@ Ne zaman okunur: `NamazRehberiSayfasi`, `assets/rehber/`, `scripts/rehber/` ya d
 ## Köprü sözleşmesi
 | Yön | Ad | İçerik |
 |---|---|---|
-| uygulama → sayfa (açılış) | `injectedJavaScriptObject` | `{ veri, tema, saklanan, dil, rtl, yazi, rakamlar, metin, adlar, kucuk, simdi, mezhep, sesler, ses, kabul, hata, kapat, yeniden }` (`yazi`: `[normal, kalın]` yazı tipi dosyası; Urduca Nestalik ve iPhone'da N'Ko, diğer dilde boş) |
-| uygulama → sayfa | `window.rehber` | `gorunur(bool)` · `tema({...})` · `sozBitti(no, sonuc)` · `kapat()` (bilgi penceresi) |
-| sayfa → uygulama | `postMessage` | `acildi` · `hazir` (açılış süreleri, günlüğe yazılır) · `sakla` · `soyle` · `cal` · `hazirla` · `titre` · `sus` · `oyna` · `bilgi` · `kaynak` (tipler `RehberMesaji`) |
+| uygulama → sayfa (açılış) | `injectedJavaScriptObject` | `{ veri, tema, saklanan, dil, rtl, yazi, rakamlar, metin, adlar, kucuk, simdi, mezhep, sesler, ses, yer, kabul, hata, kapat, yeniden }` (`yazi`: `[normal, kalın]` yazı tipi dosyası; Urduca Nestalik ve iPhone'da N'Ko, diğer dilde boş) |
+| uygulama → sayfa | `window.rehber` | `gorunur(bool)` · `tema({...})` · `sozBasladi(no)` · `sozBitti(no, sonuc)` · `kapat()` (bilgi penceresi) |
+| sayfa → uygulama | `postMessage` | `acildi` · `hazir` (açılış süreleri, günlüğe yazılır) · `sakla` · `soyle` · `cal` · `hazirla` · `titre` · `sus` · `yer` · `oyna` · `bilgi` · `kaynak` (tipler `RehberMesaji`) |
 
 Kaynak bağlantısının adresi sayfadan alınmaz, ekranda sabittir. Android'de WebView deposu kapalı → tercihleri uygulama saklar (`NAMAZ_REHBERI_TERCIHI`, yedeklenmez).
 - **Geri dönüş açılan yere:** ana ekran bağlantısı `anaEkrandan` parametresiyle açar; sayfa Ayarlar yığınında yaşadığı için kapanınca sekmeyi kendisi ana ekrana çevirir.
+
+## Sesin ve hareketin sırası
+- **Her adımda sıra aynıdır** (`core/rehber/sesAkisi.ts`): figür önceki duruşta beklerken ne yapılacağı anlatılır, geçiş sözü (tekbir, "semiallâhü") hareketle birlikte başlayıp biter, sonra duruşta okunanlar gelir. İki ses üst üste binmez. Kaynak: Merâkı'l-felâh, namazın kılınışı ("فيبدأ بالتكبير مع ابتداء الانحناء ويختمه"); Diyanet İlmihali tekbiri rükûya "varırken", secdeden "kalkarken" söyletir.
+- **Hareketin hızını ses belirler:** `cal` yollamak yetmez, hareket `sozBasladi(no)` gelince başlar (telefonda ses geç açılır) ve kaydın süresine uydurulur. Uzun harekette tekbirin uzun söylenişi (`tekbir-2`, `tekbir-3`) seçilir; ikisi `tekbir-1`'in "lâ" hecesinin uzatılmışıdır. Ses dosyası değişirse `SES_SURESI` de değişir.
+- **Yarım kalan satır baştan okunur, bir hata sesi kalıcı kapatmaz:** `kayitYok` ve `anlatimYok` her "Oynat"ta sıfırlanır. "Sesli" tercihi saklanır; Camideyken kapalı açılır. Kısa sürede dönen kişi kaldığı adımdan sürdürür (`RehberYeri`, yalnız bellekte).
+- Nöbetçi: `sesAkisi.test.ts` (bütün namazların bütün adımları, gerçek hareket süreleriyle).
 
 ## Sesli anlatım
 - `RehberAnlatimServisi` → Android `RehberAnlatici.kt` (`rehberAnlat`/`rehberSus`), iOS `ExpoMuhafizAnonsModule` (`anlat`/`anlatimiSustur`). Söz **bitince** çözülür: `bitti | sustu | ses-yok | hata`; baştan sona oynatmada sonraki duruşa o zaman geçilir.

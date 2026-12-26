@@ -21,10 +21,8 @@ import { kronolojikSirala } from '../muhafiz/aktifSeviye';
 import { adimKapaliMi } from '../muhafiz/kanalKumesi';
 import { ESIK_MUTLAK_MIN } from '../muhafiz/esikSinirlari';
 import {
-    adimAlarmSesleri,
     adimCozulemeyenSesleriDusur,
     adimEkle,
-    adimEklenebilirMi,
     adimGuncelle,
     adimOzelSesleri,
     adimSil,
@@ -135,10 +133,6 @@ export function teheccudNormalize(ham: unknown, varsayilan: TeheccudAyari): Tehe
     };
 }
 
-/** Bir adım daha eklenebilir mi? */
-export const nafileAdimEklenebilirMi = (ayar: NafileHatirlatmaAyari): boolean =>
-    adimEklenebilirMi(ayar, NAFILE_ADIM_KISITLARI);
-
 /**
  * Yeni adım: muhafızla aynı yer kuralı (`yeniAdimEsigi` — en erken adımın
  * 15 dk öncesi, pencereye sığdırılır), tek atış, yalnız bildirim.
@@ -196,15 +190,6 @@ export function nafileCozulemeyenSesleriDusur(a: NafileAyarlari, cozulemeyen: Re
     const teheccud = adimCozulemeyenSesleriDusur(a.teheccud, cozulemeyen);
     if (kusluk === a.hatirlatmalar.kusluk && evvabin === a.hatirlatmalar.evvabin && teheccud === a.teheccud) return a;
     return { ...a, hatirlatmalar: { ...a.hatirlatmalar, kusluk, evvabin }, teheccud };
-}
-
-/**
- * Nafile adımlarının kullandığı GERÇEK ALARM kanalı sesleri (muhafızın alarm kanal
- * çöp toplaması bunları KORUMALI — `MuhafizKanalServisi`/`alarmKanallariniCikar` deseni).
- * Yalnız açık nafileler ve alarmı açık adımlar.
- */
-export function nafileAlarmSesleri(a: NafileAyarlari): string[] {
-    return adimAlarmSesleri([a.hatirlatmalar.kusluk, a.hatirlatmalar.evvabin, a.teheccud]);
 }
 
 /**

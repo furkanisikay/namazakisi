@@ -128,6 +128,11 @@ const yerelZaman = (z: Date) =>
 
 function normalize(c: Cagri, platform: 'android' | 'ios'): Record<string, unknown> {
     const content: Record<string, unknown> = { ...c.content };
+    // Resimli kart (Android) sonradan eklenen süstür; kayıt, geri kalanın birebir aynı kaldığını ölçer.
+    if (content.data) {
+        content.data = { ...(content.data as Record<string, unknown>) };
+        delete (content.data as Record<string, unknown>).kart;
+    }
     const kesinti = content.interruptionLevel;
     delete content.priority;
     delete content.interruptionLevel;

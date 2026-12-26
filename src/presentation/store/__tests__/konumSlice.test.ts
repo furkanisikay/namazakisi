@@ -27,6 +27,9 @@ jest.mock('@react-native-async-storage/async-storage', () => ({
     removeItem: jest.fn(() => Promise.resolve()),
 }));
 
+/** Kalıcılık `Depolama` kuyruğundan geçer; yazım aynı anda değil, hemen sonra yapılır. */
+const yazmaKuyrugunuBekle = () => Promise.resolve().then(() => undefined);
+
 describe('konumSlice', () => {
     // Varsayilan state
     const varsayilanState: KonumState = {
@@ -67,11 +70,12 @@ describe('konumSlice', () => {
     });
 
     describe('konumAyarlariniGuncelle', () => {
-        it('konum modunu guncellemeli', () => {
+        it('konum modunu guncellemeli', async () => {
             const yeniMod: KonumModu = 'oto';
             const state = konumReducer(varsayilanState, konumAyarlariniGuncelle({ konumModu: yeniMod }));
 
             expect(state.konumModu).toBe('oto');
+            await yazmaKuyrugunuBekle();
             expect(AsyncStorage.setItem).toHaveBeenCalled();
         });
 
@@ -120,9 +124,10 @@ describe('konumSlice', () => {
             expect(state.akilliTakipAktif).toBe(true);
         });
 
-        it('AsyncStorage\'a kaydetmeli', () => {
+        it('AsyncStorage\'a kaydetmeli', async () => {
             konumReducer(varsayilanState, konumAyarlariniGuncelle({ konumModu: 'oto' }));
 
+            await yazmaKuyrugunuBekle();
             expect(AsyncStorage.setItem).toHaveBeenCalledWith(
                 '@namaz_akisi/konum_ayarlari',
                 expect.any(String)
@@ -222,9 +227,10 @@ describe('konumSlice', () => {
             expect(state.akilliTakipAktif).toBe(false);
         });
 
-        it('AsyncStorage\'dan silmeli', () => {
+        it('AsyncStorage\'dan silmeli', async () => {
             konumReducer(varsayilanState, konumStateSifirla());
 
+            await yazmaKuyrugunuBekle();
             expect(AsyncStorage.removeItem).toHaveBeenCalledWith('@namaz_akisi/konum_ayarlari');
         });
     });
@@ -370,6 +376,7 @@ describe('konumSlice', () => {
             expect(state.koordinatlar.lat).toBeCloseTo(41.0082);
 
             // Storage'a, birlestirilmis ayar yazildi
+            await yazmaKuyrugunuBekle();
             expect(AsyncStorage.setItem).toHaveBeenCalledWith(
                 '@namaz_akisi/konum_ayarlari',
                 expect.any(String)
@@ -439,6 +446,7 @@ describe('konumSlice', () => {
             expect(state.koordinatlar.lat).toBeCloseTo(41.0082);
 
             // Storage'dan dogru anahtar silindi
+            await yazmaKuyrugunuBekle();
             expect(AsyncStorage.removeItem).toHaveBeenCalledWith('@namaz_akisi/konum_ayarlari');
         });
     });
@@ -487,11 +495,12 @@ describe('konumSlice', () => {
     });
 
     describe('Persistence yan etkisinin icerigi (koordinat / gps adres)', () => {
-        it('koordinatlariGuncelle storage\'a YENI koordinati yazmali, yukleniyor sizdirmamali', () => {
+        it('koordinatlariGuncelle storage\'a YENI koordinati yazmali, yukleniyor sizdirmamali', async () => {
             // Reducer icindeki localKonumAyarlariniKaydet senkron olarak (ilk await\'e kadar)
             // AsyncStorage.setItem\'i cagirir -> dispatch sonrasi mock dolu olur.
             konumReducer(varsayilanState, koordinatlariGuncelle({ lat: 38.4237, lng: 27.1428 }));
 
+            await yazmaKuyrugunuBekle();
             expect(AsyncStorage.setItem).toHaveBeenCalledTimes(1);
             const [anahtar, json] = (AsyncStorage.setItem as jest.Mock).mock.calls[0];
             expect(anahtar).toBe('@namaz_akisi/konum_ayarlari');
@@ -502,13 +511,14 @@ describe('konumSlice', () => {
             expect(kaydedilen.yukleniyor).toBeUndefined();
         });
 
-        it('gpsAdresiniGuncelle storage\'a adres + sonGpsGuncellemesi yazmali, yukleniyor sizdirmamali', () => {
+        it('gpsAdresiniGuncelle storage\'a adres + sonGpsGuncellemesi yazmali, yukleniyor sizdirmamali', async () => {
             jest.useFakeTimers();
             jest.setSystemTime(new Date('2026-01-17T12:00:00.000Z'));
 
             const adres: GpsAdres = { semt: 'Alsancak', ilce: 'Konak', il: 'İzmir' };
             konumReducer(varsayilanState, gpsAdresiniGuncelle(adres));
 
+            await yazmaKuyrugunuBekle();
             expect(AsyncStorage.setItem).toHaveBeenCalledTimes(1);
             const [, json] = (AsyncStorage.setItem as jest.Mock).mock.calls[0];
             const kaydedilen = JSON.parse(json);
@@ -520,7 +530,7 @@ describe('konumSlice', () => {
             jest.useRealTimers();
         });
 
-        it('gpsAdresiniGuncelle(null) storage\'a null adres yazmali ve onceki zaman damgasini KORUMALI', () => {
+        it('gpsAdresiniGuncelle(null) storage\'a null adres yazmali ve onceki zaman damgasini KORUMALI', async () => {
             const oncekiState: KonumState = {
                 ...varsayilanState,
                 gpsAdres: { semt: 'Test', ilce: 'Test', il: 'Test' },
@@ -529,6 +539,7 @@ describe('konumSlice', () => {
 
             konumReducer(oncekiState, gpsAdresiniGuncelle(null));
 
+            await yazmaKuyrugunuBekle();
             expect(AsyncStorage.setItem).toHaveBeenCalledTimes(1);
             const [, json] = (AsyncStorage.setItem as jest.Mock).mock.calls[0];
             const kaydedilen = JSON.parse(json);
@@ -585,6 +596,7 @@ describe('konumSlice', () => {
 
             store.dispatch(konumAyarlariniGuncelle({ seciliIlAdi: 'Bursa' }));
 
+            await yazmaKuyrugunuBekle();
             const [, json] = (AsyncStorage.setItem as jest.Mock).mock.calls[0];
             const kaydedilen = JSON.parse(json);
             expect(kaydedilen).not.toHaveProperty('yukleniyor');

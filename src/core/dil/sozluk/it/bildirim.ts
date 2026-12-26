@@ -3,7 +3,7 @@ import type { Sozluk } from '../tr';
 
 /** Çağrı metinleri Lei + kısa emir ("Si prepari", "Compia"); başlıkta vakit adı + süre ilk 16 karakterde. */
 export const bildirim: Sozluk['bildirim'] = {
-  eylem: { kildim: '✅ Ho pregato', kazayaEkle: 'Aggiungere ai recuperi', inceleyin: 'Rivedere' },
+  eylem: { kildim: 'Ho pregato', kazayaEkle: 'Aggiungere ai recuperi', inceleyin: 'Rivedere' },
   kanal: {
     genel: 'Notifiche generali',
     muhafiz: 'Custode della preghiera',

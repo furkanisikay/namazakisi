@@ -52,6 +52,7 @@ import {
     tamAlarmIzniVarMi,
     vakitAlarmlariniSustur,
 } from './MuhafizAlarmKoprusu';
+import { uyariKarti, type BildirimKarti } from '../../core/bildirim/bildirimKarti';
 import { ANDROID_MUHAFIZ_PAYI } from '../../core/bildirim/butceSabitleri';
 import type { MuhafizTeslimcisi, TeslimSonucu, UyariTeslimi } from './MuhafizTeslimcisi';
 
@@ -100,6 +101,16 @@ function ozelKanalSec(teslim: UyariTeslimi, muhafizKanali: string): string {
         return ozel.varsayilanKanalId;
     }
     return muhafizKanali;
+}
+
+/** Resimli kart (native `BildirimKarti` çizer); üretilemezse bildirim düz hâliyle gider. */
+function kartAlani(teslim: UyariTeslimi): { kart?: BildirimKarti } {
+    try {
+        return { kart: uyariKarti(teslim) };
+    } catch (error) {
+        Logger.warn('ArkaplanMuhafiz', 'Resimli kart uretilemedi', error);
+        return {};
+    }
 }
 
 export interface AndroidTeslimciSecenekleri {
@@ -356,7 +367,8 @@ export class AndroidMuhafizTeslimcisi implements MuhafizTeslimcisi {
                 kanalId: ozelKanalSec(teslim, kanalId),
                 // Normal bildirime düşüşün gövdesi — muhafız bildirimiyle AYNI `data`
                 // (Kıldım aynı alanları okur). Özel teslimde kendi yükü (nafile: `{tip:'nafile'}`).
-                veri: ozel ? { ...ozel.veri } : {
+                veri: ozel ? { ...ozel.veri, ...kartAlani(teslim) } : {
+                    ...kartAlani(teslim),
                     tip: 'muhafiz',
                     seviye: uyari.seviye,
                     vakit,
@@ -470,7 +482,8 @@ export class AndroidMuhafizTeslimcisi implements MuhafizTeslimcisi {
                         ? Notifications.AndroidNotificationPriority.MAX
                         : Notifications.AndroidNotificationPriority.HIGH,
                     ...(kategori !== null ? { categoryIdentifier: kategori } : {}),
-                    data: ozel ? ozel.veri : {
+                    data: ozel ? { ...ozel.veri, ...kartAlani(teslim) } : {
+                        ...kartAlani(teslim),
                         tip: 'muhafiz',
                         seviye: uyari.seviye,
                         vakit: vakit,

@@ -74,6 +74,8 @@ export const rehber = {
     },
     /** Cemaate sonradan katılanın rekâtı. */
     etiket: { imam: 'İmamla {n}. rekât', kendi: 'Tek başınıza {n}. rekât' },
+    /** Cemaat sahnesinde baş üstü ad: ekrandaki kişi ve imam. Yer dar, tek sözcük. */
+    kisi: { siz: 'Siz', imam: 'İmam' },
     /** Namazın bölümleri: sekme adı, yer dar. */
     bolum: { sunnet: 'Sünnet', ilkSunnet: 'İlk sünnet', farz: 'Farz', sonSunnet: 'Son sünnet', hutbe: 'Hutbe' },
     /** Beş vakit, vitir, kuşluk, evvâbîn ve teheccüdün adı `kaza` ile `nafile` sözlüğündedir. */
@@ -196,6 +198,7 @@ export const rehber = {
         unuttum: 'Sehiv secdesini unutup selam verdim',
         sunnet: 'Sübhâneke’yi ya da tesbihleri unuttum',
         imam: 'İmama uyarken yanıldım',
+        sonradan: 'Yetişemediğim rekâtları kılarken yanıldım',
         suphe: 'Namaz bittikten sonra şüphelendim',
       },
       cevap: {
@@ -210,6 +213,7 @@ export const rehber = {
         unuttum: 'Konuşmadıysanız ve camiden çıkmadıysanız hemen yapın.',
         sunnet: 'Bunlar sünnettir, namazınız geçerlidir.',
         imam: 'Kendi yanılmanız için secde yapmazsınız. İmam sehiv secdesi yaparsa siz de onunla yapın.',
+        sonradan: 'Bu rekâtları tek başınıza kılıyorsunuz, listede hangi yanılma sizinkiyse onu uygulayın. Sehiv secdesi gerekiyorsa imamla yapmış olsanız da sonda yapın.',
         suphe: 'Bitmiş namazdaki şüpheye bakılmaz.',
       },
     },
@@ -222,8 +226,8 @@ export const rehber = {
       tekbirK: 'Ellerinizi göğsünüzün hizasına kadar kaldırın.',
       kiyamE: 'Ellerinizi göbeğinizin altında bağlayıp ayakta durun.',
       kiyamK: 'Ellerinizi göğsünüzün üstünde bağlayıp ayakta durun.',
-      rukuE: 'Sırtınız düz, dizleriniz dik olacak şekilde eğilin.',
-      rukuK: 'Dizleriniz hafif bükük, sırtınız meyilli olacak şekilde eğilin.',
+      rukuE: 'Önce ellerinizi yanlarınıza bırakın. Sırtınız düz, dizleriniz dik olacak şekilde eğilin.',
+      rukuK: 'Önce ellerinizi yanlarınıza bırakın. Dizleriniz hafif bükük, sırtınız meyilli olacak şekilde eğilin.',
       kavme: 'Doğrulup dimdik durun.',
       secde: 'Yere önce dizlerinizi, sonra ellerinizi, sonra yüzünüzü koyun.',
       celse: 'İki secde arasında kısa bir süre oturun.',
@@ -279,7 +283,7 @@ export const rehber = {
       ayakta: 'Ayakların arası dört parmak kadar açık.',
       rukuE: 'Dizleriniz bükülmez.',
       rukuK: 'Dizleriniz bükük durur.',
-      secdeE: 'Karnınız uyluklarınızdan, dirsekleriniz yanlarınızdan, kollarınız yerden uzak durur.',
+      secdeE: 'Topuklar bitişik, ayak parmakları kıbleye bakar. Karnınız uyluklarınızdan, dirsekleriniz yanlarınızdan, kollarınız yerden uzak durur.',
       secdeK: 'Alçalın. Kollarınız yanlarınıza, karnınız uyluklarınıza yapışık durur.',
       kalkis: 'Dizler yerden en son kalkar.',
       oturusE: 'Sol ayak yatık, üzerine oturulur. Sağ ayak dik, parmakları kıbleye bakar.',

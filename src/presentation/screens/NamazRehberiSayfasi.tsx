@@ -18,7 +18,7 @@ import { sesliOkumaSesiYok } from '../../core/dil/sesliOkuma';
 import { sagdanSolaMi } from '../../core/dil/yon';
 import { useRakamCevir } from '../components/metin/useRakamCevir';
 import { DEPOLAMA_ANAHTARLARI } from '../../core/constants/UygulamaSabitleri';
-import type { RehberHedefi, RehberMesaji, RehberTercihi } from '../../core/rehber/namazRehberi';
+import type { RehberHedefi, RehberMesaji, RehberTercihi, RehberYeri } from '../../core/rehber/namazRehberi';
 import { Depolama } from '../../data/local/Depolama';
 import { DUA_SESLERI } from '../../data/local/rehberDuaSesleri';
 import { rehberVarliklariniAl } from '../../data/local/rehberVarliklari';
@@ -36,6 +36,9 @@ import { useMetin } from '../hooks/useMetin';
 const KAYNAK_ADRESI = 'https://doi.org/10.48623/APERTA.252060';
 /** Sayfa bu sürede "açıldı" demezse hata gösterilir. */
 const ACILIS_SINIRI_MS = 12000;
+/** Bu süre içinde geri dönen (ya da sistemin sayfasını kapattığı) kişi kaldığı adımdan sürdürür. */
+const KALINAN_SURE_MS = 15 * 60_000;
+let kalinan: { yer: RehberYeri; an: number } | null = null;
 
 const EkraniAcikTut: React.FC = () => {
   useKeepAwake();
@@ -155,6 +158,7 @@ export const NamazRehberiSayfasi: React.FC<Ozellikler> = ({ route, navigation })
           namaz,
           konu,
           camide: cemaat,
+          yer: !konu && kalinan && Date.now() - kalinan.an < KALINAN_SURE_MS && (!namaz || namaz === kalinan.yer.namaz) ? kalinan.yer : undefined,
           kabul: s ? kabulDuasi(s.gun, s.id) : tekKabulDuasi(),
         };
         setKaynak({ uri: varlik.sayfa, ayar });
@@ -217,11 +221,13 @@ export const NamazRehberiSayfasi: React.FC<Ozellikler> = ({ route, navigation })
       case 'sus':
         return sus();
       case 'cal':
-        return void seslendir(mesaj.no, mesaj.kulaklik, () => rehberKaydiCal(mesaj.ses));
+        return void seslendir(mesaj.no, mesaj.kulaklik, () => rehberKaydiCal(mesaj.ses, () => cagir(`sozBasladi(${mesaj.no})`)));
       case 'hazirla':
         return void rehberKaydiHazirla(mesaj.ayetler);
       case 'titre':
         return void titret(mesaj.son ? 'basari' : 'hafif');
+      case 'yer':
+        return void (kalinan = { yer: mesaj.yer, an: Date.now() });
       case 'oyna':
         return setOynuyor(mesaj.acik);
       case 'bilgi':

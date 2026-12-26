@@ -19,6 +19,7 @@ import com.furkanisikay.namazakisi.dildeBaglam
 import com.furkanisikay.namazakisi.rakamSifiri
 import com.furkanisikay.namazakisi.rakamla
 import com.furkanisikay.namazakisi.cekirdek.MuhafizAlarmKurallari
+import expo.modules.countdownnotification.BildirimKarti
 
 /**
  * Gerçek alarmın (issue #74) bildirimi ve KANALI.
@@ -172,6 +173,7 @@ object MuhafizAlarmBildirimi {
                 }
             }
             .build()
+            .let { BildirimKarti.giydir(context, it, yuk.veri) }
     }
 
     private fun ekranIntenti(context: Context, hamYuk: String, kimlik: String, baslangicMs: Long): PendingIntent {
@@ -226,6 +228,8 @@ object MuhafizAlarmBildirimi {
                 }
             }
             .build()
+            .let { BildirimKarti.giydir(context, it, yuk.veri) }
+        // Bayrak EN SON: giydirme bildirimi yeniden kurar.
         bildirim.flags = bildirim.flags or Notification.FLAG_INSISTENT
         goster(context, yuk.kimlik, bildirim)
     }
@@ -244,6 +248,7 @@ object MuhafizAlarmBildirimi {
             .setSilent(sessiz)
             .setContentIntent(acilisIntenti(context))
             .build()
+            .let { BildirimKarti.giydir(context, it, yuk.veri) }
         goster(context, yuk.kimlik, bildirim)
     }
 

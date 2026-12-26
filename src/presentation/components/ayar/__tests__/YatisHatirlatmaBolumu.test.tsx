@@ -203,7 +203,7 @@ describe('YatisHatirlatmaBolumu', () => {
             expect(ekran.getByText(yatisYonGerekcesi())).toBeTruthy();
             fireEvent.press(ekran.getByLabelText('Yatış hatırlatması akışını önizleyin'));
             expect(ekran.getByText('Yatış hatırlatması akışı')).toBeTruthy();
-            expect(ekran.getAllByText(/^Yatsı · yatmadan önce kıl/).length).toBeGreaterThan(0);
+            expect(ekran.getAllByText(/^Yatsı · kıl, öyle uyu/).length).toBeGreaterThan(0);
         });
 
         it('STANDART yetenekler: iki kanal anahtarı + gerçek alarm; sesli rıza ORTAK kayda (tek rıza) yazılır', async () => {

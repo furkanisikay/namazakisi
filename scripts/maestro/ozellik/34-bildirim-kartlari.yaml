@@ -1,0 +1,7 @@
+# tohum: ozellik
+# hazirlik: bildirim-kartlari
+# Resimli bildirim kartlari: uygulama bir kez acilir (izin, dil); kareleri akistan sonra
+# scripts/android-bildirim-kartlari.sh golgelikten ceker (bildirim/ alt klasoru).
+appId: com.furkanisikay.namazakisi
+---
+- runFlow: _acilis.yaml

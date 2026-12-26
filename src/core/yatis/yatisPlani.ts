@@ -30,6 +30,7 @@
  *
  * SAF: `simdi` enjekte edilir; adhan core'da zaten kullanılıyor.
  */
+import { davetSozu, tekSatir } from '../icerik/davetSozu';
 import { yatisSahipliMi } from '../muhafiz/teslimSahipligi';
 import { Coordinates } from 'adhan';
 import { aktifPrayerTimes } from '../vakit/aktifHesap';
@@ -239,13 +240,14 @@ export function yatisIcerigiOlustur(
     if (ayarlar.yatsiHatirlatmasi && eksikler.includes('yatsi') && !cikmisMi('yatsi')) {
         const digerleri = eksikler.filter((v) => v !== 'yatsi');
         const satir = ayarlar.muhasebe && digerleri.length > 0 ? `\n${ozet(digerleri)}.` : '';
+        const soz = davetSozu('yatmadan', new Date(tetikMs));
         return {
             tur: 'yatsi',
             kimlik: vakitKimligi(gun, 'yatsi', YATIS_EKI),
             kategori: BILDIRIM_SABITLERI.KATEGORI.MUHAFIZ,
             // Önden okunur (issue #287): vakit adı başta, ikon sonda.
             baslik: bicim(m.yatsiBaslik, { ad: VAKIT_ADLARI.yatsi }),
-            govde: `${bicim(m.yatsiGovde, { ad: VAKIT_ADLARI.yatsi })}${satir}`,
+            govde: `${soz ? tekSatir(soz) : bicim(m.yatsiGovde, { ad: VAKIT_ADLARI.yatsi })}${satir}`,
             data: { tip: 'yatis', tarih: gun, vakit: 'yatsi', kazayaEklenebilir: [] },
             anons: metin().anons.otomatik.yatsi,
         };

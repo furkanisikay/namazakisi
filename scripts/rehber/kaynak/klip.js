@@ -1,7 +1,7 @@
 // Hareket parçaları: figür verisindeki işaretlerden adımların oynatma planı. Kare hızı 30, süreler saniye.
 const KAR = 12, ARA = 8; // iki ayrı hareketin karıştığı ve aynı adımda iki parça arasında beklenen kare
-// Kendiliğinden geri dönen hareketler: [duruşun başladığı, bittiği kare, geri dönüşü var mı ya da kaçıncı karede bittiği]. Kalanında beden yerine oturunca parça sonuna kadar durulur.
-const TEPE = { niyet: [0, 47], sehadet: [22, 58, 1], selam_sag: [34, 80], selam_sol: [58, 106, 1], aselam_sag: [34, 80], aselam_sol: [58, 106, 160], dua: [48, 118, 1] };
+// Kendiliğinden geri dönen hareketler: [duruşun başladığı, bittiği kare, geri dönüşü var mı ya da kaçıncı karede bittiği]. Kalanında beden yerine oturunca parça sonuna kadar durulur. selam_sol'un ardından kayıt kesilir, son 4 karesi bozuktur: oynatılmaz.
+const TEPE = { niyet: [0, 47], sehadet: [22, 58, 1], selam_sag: [34, 80], selam_sol: [58, 106, 166], aselam_sag: [34, 80], aselam_sol: [58, 106, 160], dua: [48, 118, 1] };
 const TERS = { '-tekbir': 'niyet', '-kiyam': 'tekbir', '-kavme_2': 'ruku_2', '-kalkis3': 'kade' }; // tersten oynayan parçanın vardığı duruş
 
 export function parcalar(h) {

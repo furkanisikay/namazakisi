@@ -6,7 +6,7 @@ import type { Sozluk } from '../tr';
  * muhasebe "Шумо". Başlık önden okunur: vakit adı + süre ilk 16 karakterde.
  */
 export const bildirim: Sozluk['bildirim'] = {
-  eylem: { kildim: '✅ Хондам', kazayaEkle: 'Илова ба қазо', inceleyin: 'Баррасӣ' },
+  eylem: { kildim: 'Хондам', kazayaEkle: 'Илова ба қазо', inceleyin: 'Баррасӣ' },
   kanal: {
     genel: 'Огоҳиномаҳои умумӣ',
     muhafiz: 'Нигаҳбони намоз',

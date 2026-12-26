@@ -3,7 +3,7 @@ import type { Sozluk } from '../tr';
 
 /** İbadete çağrı isim cümlesidir (emir yok); başlıkta vakit adı ve süre önde, "د" = دقيقة. */
 export const bildirim: Sozluk['bildirim'] = {
-  eylem: { kildim: '✅ صلّيتُ', kazayaEkle: 'إضافة إلى القضاء', inceleyin: 'مراجعة' },
+  eylem: { kildim: 'صلّيتُ', kazayaEkle: 'إضافة إلى القضاء', inceleyin: 'مراجعة' },
   kanal: {
     genel: 'إشعارات عامة',
     muhafiz: 'قبل خروج الوقت',

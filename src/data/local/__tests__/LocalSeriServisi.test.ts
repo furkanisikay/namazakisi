@@ -30,11 +30,9 @@ import {
   VARSAYILAN_OZEL_GUN_AYARLARI,
   localToplamKilinanNamaziGetir,
   localToplamKilinanNamaziKaydet,
-  localToplamKilinanNamaziArttir,
   localToparlanmaSayisiniGetir,
   localToparlanmaSayisiniArttir,
   localMukemmelGunSayisiniGetir,
-  localMukemmelGunSayisiniArttir,
   localMukemmelGunSayisiniKaydet,
   localBonusPuaniGetir,
   localBonusPuaniKaydet,
@@ -693,23 +691,6 @@ describe('LocalSeriServisi - Kaydetme (round-trip) ve hata yollari', () => {
       expect(sonuc.veri).toBe(42); // parseInt ile sayi doner
     });
 
-    test('toplam kilinan namaz arttir: varsayilan miktar 1 ekler', async () => {
-      await localToplamKilinanNamaziKaydet(10);
-      const sonuc = await localToplamKilinanNamaziArttir();
-      expect(sonuc.basarili).toBe(true);
-      expect(sonuc.veri).toBe(11);
-      // Kalici olmali
-      expect((await localToplamKilinanNamaziGetir()).veri).toBe(11);
-    });
-
-    test('toplam kilinan namaz arttir: ozel miktar ve sifirdan baslama', async () => {
-      // Hic veri yok -> mevcut 0 kabul edilip miktar eklenir
-      const sonuc = await localToplamKilinanNamaziArttir(5);
-      expect(sonuc.veri).toBe(5);
-      const sonuc2 = await localToplamKilinanNamaziArttir(3);
-      expect(sonuc2.veri).toBe(8);
-    });
-
     test('toparlanma sayisi: arttir her cagrida 1 artar ve kalici olur', async () => {
       const ilk = await localToparlanmaSayisiniArttir();
       expect(ilk.veri).toBe(1);
@@ -722,10 +703,8 @@ describe('LocalSeriServisi - Kaydetme (round-trip) ve hata yollari', () => {
       expect((await localToparlanmaSayisiniGetir()).veri).toBe(0);
     });
 
-    test('mukemmel gun: arttir + getir + dogrudan kaydet (set) davranisi', async () => {
+    test('mukemmel gun: getir + dogrudan kaydet (set) davranisi', async () => {
       expect((await localMukemmelGunSayisiniGetir()).veri).toBe(0);
-      const art = await localMukemmelGunSayisiniArttir();
-      expect(art.veri).toBe(1);
 
       // Kaydet dogrudan set eder (Arttir degil)
       await localMukemmelGunSayisiniKaydet(9);

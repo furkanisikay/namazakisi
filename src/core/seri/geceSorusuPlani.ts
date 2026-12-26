@@ -1,6 +1,6 @@
 /**
  * Gece sorusu: yatsı işaretsizse son yatsı hatırlatmasından 20 dakika sonra bir kez, sessizce
- * "Yatsıyı kıldınız mı?" denir. Kılıp işaretlemeyi unutan kişi yatmadan tek dokunuşla cevaplar.
+ * "Yatsıyı kıldın mı?" denir. Kılıp işaretlemeyi unutan kişi yatmadan tek dokunuşla cevaplar.
  *
  * Kendi başına gece bildirimi üretmez: muhafızın yatsı hatırlatması yoksa soru da yoktur. İmsağa
  * bir saatten az kala da sorulmaz; o aralık gün sonu hatırlatmasınındır.

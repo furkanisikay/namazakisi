@@ -20,18 +20,18 @@
     <string name="countdown_eylem_kible">Kıble</string>
 
     <!-- JS gövde vermediğinde temaya göre yedek gövde (ibadete çağrı: "sen" + emir) -->
-    <string name="countdown_yedek_vakit">Acele et, vaktin çıkmasına az kaldı!</string>
-    <string name="countdown_yedek_iftar">Zaman daralıyor!</string>
-    <string name="countdown_yedek_sahur">Yemeye içmeye devam, imsak yaklaşıyor!</string>
-    <string name="countdown_yedek_seri">Bugünkü namazların eksik, serini kaybetme!</string>
+    <string name="countdown_yedek_vakit">Vakit çıkmadan farzını kıl.</string>
+    <string name="countdown_yedek_iftar">Ezanı duymadan orucunu açma.</string>
+    <string name="countdown_yedek_sahur">Sofra hâlâ açık. Suyunu içmeyi unutma.</string>
+    <string name="countdown_yedek_seri">Bugünkü namazların eksik, serini kaybetme.</string>
 
     <!-- Sayacın üstündeki önek (geniş / dar görünüm) -->
-    <string name="countdown_onek_vakit">Vaktin Çıkmasına</string>
-    <string name="countdown_onek_vakit_dar">Vakit Çıkıyor</string>
+    <string name="countdown_onek_vakit">Vaktin çıkmasına</string>
+    <string name="countdown_onek_vakit_dar">Vakit çıkıyor</string>
     <string name="countdown_onek_iftar">İftara</string>
     <string name="countdown_onek_iftar_dar">İftara</string>
-    <string name="countdown_onek_sahur">Sahurun Bitmesine</string>
-    <string name="countdown_onek_sahur_dar">Sahur Bitiyor</string>
-    <string name="countdown_onek_seri">Serini Kurtarmana</string>
-    <string name="countdown_onek_seri_dar">Seri Bitiyor</string>
+    <string name="countdown_onek_sahur">Sahurun bitmesine</string>
+    <string name="countdown_onek_sahur_dar">Sahur bitiyor</string>
+    <string name="countdown_onek_seri">Serini kurtarmana</string>
+    <string name="countdown_onek_seri_dar">Seri bitiyor</string>
 </resources>

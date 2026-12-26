@@ -41,7 +41,7 @@ jest.mock('../../../core/utils/Logger', () => ({
     Logger: { warn: jest.fn(), error: jest.fn(), info: jest.fn(), debug: jest.fn() },
 }));
 
-import { KonumTakipServisi, KONUM_GEOFENCE_GOREVI } from '../KonumTakipServisi';
+import { KonumTakipServisi, KONUM_GEOFENCE_GOREVI, yeniKonumuUygula } from '../KonumTakipServisi';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as Location from 'expo-location';
 import * as TaskManager from 'expo-task-manager';
@@ -299,5 +299,50 @@ describe('arka plan bolge gorevi — kalicilik ve hata yutma', () => {
         const yazilan = JSON.parse(mockStore.get(KONUM_ANAHTARI)!);
         expect(yazilan.bilinmeyenAlan).toBe('korunmali');
         expect(yazilan.takipHassasiyeti).toBe('dengeli');
+    });
+});
+
+describe('konum yazimi kullanicinin secimini ezmez', () => {
+    const OTO = { konumModu: 'oto', koordinatlar: { lat: 41.0, lng: 29.0 }, konumDegisimBildirimi: true };
+    const MANUEL = { konumModu: 'manuel', seciliIlAdi: 'Konya', koordinatlar: { lat: 37.87, lng: 32.48 } };
+    const { konumDegistiUygula } = require('../KonumDegisikligiServisi') as { konumDegistiUygula: jest.Mock };
+
+    beforeEach(() => mockStore.set(KONUM_ANAHTARI, JSON.stringify(OTO)));
+
+    it('adres sorgusu surerken elle sehir secilirse secim korunur ve yayma yapilmaz', async () => {
+        (Location.reverseGeocodeAsync as jest.Mock).mockImplementation(async () => {
+            mockStore.set(KONUM_ANAHTARI, JSON.stringify(MANUEL));
+            return [{ district: 'Cankaya', city: 'Ankara', isoCountryCode: 'TR' }];
+        });
+
+        await expect(yeniKonumuUygula(39.92, 32.85, 3000)).resolves.toBe(false);
+
+        expect(JSON.parse(mockStore.get(KONUM_ANAHTARI)!)).toEqual(MANUEL);
+        expect(konumDegistiUygula).not.toHaveBeenCalled();
+    });
+
+    it('adres sorgusu surerken baska bir ayar degisirse o ayar korunur', async () => {
+        (Location.reverseGeocodeAsync as jest.Mock).mockImplementation(async () => {
+            mockStore.set(KONUM_ANAHTARI, JSON.stringify({ ...OTO, konumDegisimBildirimi: false }));
+            return [];
+        });
+
+        await expect(yeniKonumuUygula(39.92, 32.85, 3000)).resolves.toBe(true);
+
+        expect(JSON.parse(mockStore.get(KONUM_ANAHTARI)!)).toMatchObject({
+            konumDegisimBildirimi: false,
+            koordinatlar: { lat: 39.92, lng: 32.85 },
+        });
+    });
+
+    it('taze konum beklenirken elle sehir secilirse bolge olayi secimi ezmez', async () => {
+        (Location.getCurrentPositionAsync as jest.Mock).mockImplementation(async () => {
+            mockStore.set(KONUM_ANAHTARI, JSON.stringify(MANUEL));
+            throw new Error('GPS yok');
+        });
+
+        await bolgeGorevi(cikisOlayi());
+
+        expect(JSON.parse(mockStore.get(KONUM_ANAHTARI)!)).toEqual(MANUEL);
     });
 });

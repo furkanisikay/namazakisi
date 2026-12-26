@@ -27,7 +27,7 @@ Geçmiyorsa iş **bitmemiştir** — düzelt, çözemiyorsan açıkça raporla. 
 ## Proje yapısı
 - `src/core/` — saf çekirdek: sabitler, tema, util, tipler, kurallar (React/native import ETMEZ; zaman `simdi: Date` ile enjekte edilir).
 - `src/domain/` — servisler, iş kuralı (**store'a BAĞIMLI OLMAMALI**; tipleri yerelleştir, yapısal uyum yeter). Arka planda (headless görev) Redux yoktur → servisler ham depolamadan okur.
-- `src/data/local/` — veri erişimi. **Tüm AsyncStorage erişimi `Depolama.ts` üzerinden** (anahtar-bazlı atomik yazma kuyruğu, `guncelle` = read-modify-write).
+- `src/data/local/` — veri erişimi. **Tüm AsyncStorage erişimi `Depolama.ts` üzerinden** (anahtar-bazlı atomik yazma kuyruğu, `guncelle` = read-modify-write). Oku-değiştir-yaz'ı `getItem` + `setItem` ile KURMA: art arda iki işlem birbirinin kaydını ezer.
 - `src/presentation/` — ekranlar, bileşenler, store (slice'lar `*Yukle` / `*Guncelle` deseni, kalıcılık thunk içinde), hooks.
 - `src/navigation/AppNavigator.tsx` — Tab + Stack (ayar sayfaları `AyarlarStack` içinde).
 - `modules/` (yerel Expo modülleri), `android/` (native, git'te), `wear/`, `tv/`, `targets/` + `plugins/` (iOS), `scripts/`. Testler her katmanda `__tests__/` içinde.
@@ -134,7 +134,7 @@ Setup: `npm ci` (Node 22.13+; `postinstall: patch-package` atlanmamalı) · Doğ
 | [ana-ekran-ve-ayarlar](docs/ajan/ana-ekran-ve-ayarlar.md) | AnaSayfa pager/gün navigasyonu, kerahat, stepper, Ayarlar ve slice hidrasyonu, sade görünüm, katlanabilir/tablet, güncelleme sistemi, tanı akışı |
 | [gunun-ayeti](docs/ajan/gunun-ayeti.md) | Günün ayeti havuzu (QuranEnc + Tanzil), ayet widget'ı (Android/iOS), her gün değişen duvar kâğıdı, "Günün ayeti" sayfası ve ayarı |
 | [namaz-rehberi](docs/ajan/namaz-rehberi.md) | 3B namaz rehberi: sayfanın paketlenmesi, WebView köprüsü, sesli anlatım, kaynak ve lisans |
-| [android-native](docs/ajan/android-native.md) | Widget, hızlı ayarlar, kısayollar, "Kıldım" kuyruğu ve güven listesi, otomasyon, AppFunctions, Samsung/pil, Live Update/Now Bar, erteleme YOK kararı |
+| [android-native](docs/ajan/android-native.md) | Widget, hızlı ayarlar, kısayollar, "Kıldım" kuyruğu ve güven listesi, otomasyon, AppFunctions, Samsung/pil, resimli bildirim kartı, Live Update/Now Bar, erteleme YOK kararı |
 | [arac-destegi](docs/ajan/arac-destegi.md) | Android Auto (Car App Library, POI: vakit + yakındaki camiler), Play "Android Auto" form faktörü riski, CarPlay kategori analizi, CarPlay'de widget/canlı etkinlik/Siri |
 | [camideyim](docs/ajan/camideyim.md) | Camideyim, Namaz modu, cami verisi, güven puanı, harita; iPhone "Namazda sessiz" (Odak + Kısayollar rehberi) |
 | [wear-tv](docs/ajan/wear-tv.md) | Wear OS saat uygulaması, Android TV panosu, cihaz ağı v2 (telefon → TV şifreli eşitleme, telefon ↔ tablet olay günlüğü, iki uçta onaylı QR eşleştirme, Cihazlarım; 7 haneli kodla konum), saat/TV dağıtımı |

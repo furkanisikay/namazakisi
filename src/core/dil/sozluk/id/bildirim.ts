@@ -3,7 +3,7 @@ import type { Sozluk } from '../tr';
 
 /** Başlık önden okunur: nama waktu + durasi di 16 karakter pertama ("mnt" = menit). */
 export const bildirim: Sozluk['bildirim'] = {
-  eylem: { kildim: '✅ Sudah salat', kazayaEkle: 'Tambah ke qada', inceleyin: 'Tinjau' },
+  eylem: { kildim: 'Sudah salat', kazayaEkle: 'Tambah ke qada', inceleyin: 'Tinjau' },
   kanal: {
     genel: 'Notifikasi umum',
     muhafiz: 'Penjaga Salat',

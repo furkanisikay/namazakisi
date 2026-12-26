@@ -21,6 +21,15 @@ import { Platform } from 'react-native';
 import { yatisTeslimcisiniAl, yatisTeslimcisiniAyarla } from '../YatisHatirlatmaServisi';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
+// Söz havuzu tek sözlük: snapshot planı korur, havuza söz ekleyince bozulmaz.
+jest.mock('../../../core/data/davetSozleri', () => {
+    const asil = jest.requireActual('../../../core/data/davetSozleri');
+    return {
+        ...asil,
+        DAVET_SOZLERI: Object.fromEntries(Object.keys(asil.DAVET_SOZLERI).map((h) => [h, [`${h} başlığı | ${h} cümlesi.`]])),
+    };
+});
+
 jest.mock('../../../core/utils/Logger', () => ({
     Logger: { warn: jest.fn(), error: jest.fn(), info: jest.fn(), debug: jest.fn() },
 }));
@@ -101,6 +110,11 @@ const yerelZaman = (t: Date) =>
 
 function normalize(c: Cagri, platform: 'android' | 'ios'): Record<string, unknown> {
     const content: Record<string, unknown> = { ...c.content };
+    // Resimli kart (Android) sonradan eklenen süstür; kayıt, geri kalanın birebir aynı kaldığını ölçer.
+    if (content.data) {
+        content.data = { ...(content.data as Record<string, unknown>) };
+        delete (content.data as Record<string, unknown>).kart;
+    }
     const kesinti = content.interruptionLevel;
     delete content.priority;
     delete content.interruptionLevel;

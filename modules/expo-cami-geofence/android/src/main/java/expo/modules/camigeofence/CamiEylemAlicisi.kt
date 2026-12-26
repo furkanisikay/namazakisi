@@ -63,6 +63,7 @@ class CamiEylemAlicisi : BroadcastReceiver() {
                     val tarih = intent.getStringExtra(EK_TARIH)
                     val vakit = intent.getStringExtra(EK_VAKIT)
                     CamiBildirimleri.kapat(ctx, CamiBildirimleri.ID_SORU)
+                    CamiBildirimleri.kapat(ctx, CamiBildirimleri.ID_NAMAZDA)
                     // Kılındı → bu turun işi bitti; aynı pencerede plan yeniden açmasın.
                     if (NamazModu.ayarlar(ctx).kildimKapat) NamazModu.tumunuKapat(ctx, kullanici = true)
                     if (tarih != null && vakit != null && CamiKildimKuyrugu.ekle(ctx, tarih, vakit)) {

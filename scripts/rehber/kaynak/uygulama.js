@@ -1,7 +1,9 @@
 import { NAFILELER, NAMAZLAR, SECDE_AYETLERI, VAKITLER, yetismeler } from '../../../src/core/rehber/namazlar';
 import { KISA_SURELER } from '../../../src/core/rehber/okumalar';
+import { SesAkisi } from '../../../src/core/rehber/sesAkisi';
 import { SONRADAN_ARANANLAR, tesbihatArananlar } from '../../../src/core/rehber/namazRehberi';
-import { Sahne, Insan, oku } from './sahne.js';
+import { Sahne, Insan, Iz, oku } from './sahne.js';
+import { duran, gecikme, imamPlani, KAMERA, yerlesim } from './cemaat.js';
 import { RN, ayar, M, yaziHazir, rakam, doldur, namazAdi, bolumAdi, adOku, okumaAdi, adimAdi } from './metin.js';
 import { DURUS, SIRA, bitis, isaret, secdeMi, yakinMetni, yapMetni } from './adimlar.js';
 import { ayetleriAc, bolumKur, mealKunye, niyet, okuma, uyanMi, zamanla } from './akis.js';
@@ -18,7 +20,7 @@ const $ = i => document.getElementById(i), hepsi = s => document.querySelectorAl
 const sakla = (anahtar, deger) => gonder({ tur: 'sakla', anahtar, deger }), saklanan = ayar.saklanan || {};
 const dar = matchMedia('(max-width:859px)'), RTL = ayar.rtl ? -1 : 1; // sağdan sola dilde düğme sütunları yer değiştirir
 // no: adım, t: adımın başından saniye, akis: baştan sona oynuyor, oyna: zaman ilerliyor (akış ya da tek adım), kare: son çizilen kare
-const H = { cins: saklanan.cins === 'kadin' ? 'kadin' : 'erkek', namaz: [ayar.namaz, ayar.simdi?.id].find(n => n in NAMAZLAR) || 'sabah', sira: 0, tur: 1, no: 0, t: 0, a: [], g: [], oyna: false, akis: false, yavas: false, odak: 'butun' };
+const H = { cins: saklanan.cins === 'kadin' ? 'kadin' : 'erkek', namaz: [ayar.namaz, ayar.simdi?.id].find(n => n in NAMAZLAR) || 'sabah', sira: 0, tur: 1, no: 0, t: 0, a: [], g: [], oyna: false, akis: false, yavas: false, odak: 'butun', ses: !!saklanan.sesli && !ayar.camide };
 // kişinin seçimleri; imam saklanmaz: ertesi gün evde tek başına kılan Fâtiha'yı atlamasın. yetisme: imama kaçıncı rekâtta yetişti (0: baştan), vakit: tesbihat tek başına açılınca hangi namazınki (sıradakinden önceki)
 const S = { imam: !!ayar.camide, yetisme: 0, sureler: { ...saklanan.sureler }, cenaze: 'erkek', tesbihat: saklanan.tesbihat || 'normal', vakit: VAKITLER[((ayar.simdi?.id === 'cuma' ? 1 : Math.max(0, VAKITLER.indexOf(ayar.simdi?.id))) + 4) % 5] };
 const G = { ar: true, ok: true, an: true, kulaklik: false, ...saklanan.gorunum }; // Arapça, okunuş, anlam; ses yalnız kulaklıktan
@@ -52,7 +54,7 @@ const namazIkon = id => cizgi(NIK[id] || KUBBE);
 
 /* yükleme */
 const ilerle = o => { $('dolu').style.transform = `scaleX(${o})`; };
-const getir = c => kisi[c] ||= oku(c, ayar.veri[c]).then(h => Insan.kur(h, c)).catch(e => { delete kisi[c]; throw e; });
+const yuklu = {}, getir = c => kisi[c] ||= oku(c, ayar.veri[c]).then(h => Insan.kur(h, c)).then(i => { i.parca = parcalar(i.h); return yuklu[c] = i; }).catch(e => { delete kisi[c]; throw e; });
 async function baslat() {
   $('perde').hidden = false; $('perde').className = ''; $('perdead').innerHTML = ayar.simdi || ayar.namaz ? `<b>${namazAdi(H.namaz)}</b>${ozet(H.namaz)}` : ''; $('perdeyazi').textContent = M.hazirlaniyor; ilerle(.1);
   const sureler = [], olc = () => sureler.push(Math.round(performance.now()));
@@ -61,18 +63,18 @@ async function baslat() {
     isler ||= new Isaretler($('isaret')); sahne ||= new Sahne($('tuval'), {});
     const ayetler = ayetleriAc(ayar.veri.ayetler); if (!sahne.odaM) await sahne.oda(await oku('oda', ayar.veri.oda));
     olc(); ilerle(.35); const i = await getir(H.cins); await ayetler; $('meal').textContent = mealKunye() || ''; olc(); ilerle(.75);
-    await yaziHazir; await figur(H.cins, i); kur(H.namaz, 0); boyut(); await sahne.derle(); olc(); ilerle(1); H.hazir = true; $('perde').className = 'kalk'; setTimeout(() => $('perde').hidden = true, 500); kamera(true); devam(); konu(ayar.konu); ayar.konu = null;
+    await yaziHazir; await figur(H.cins, i); const y = ayar.yer; if (y) { H.namaz = y.namaz; S.imam = y.imam; S.yetisme = y.yetisme; } kur(H.namaz, y?.sira || 0, y?.no, y?.tur); boyut(); await sahne.derle(); olc(); ilerle(1); H.hazir = true; $('perde').className = 'kalk'; setTimeout(() => $('perde').hidden = true, 500); kamera(true); devam(); konu(ayar.konu); ayar.konu = null;
     requestAnimationFrame(() => setTimeout(() => { olc(); gonder({ tur: 'hazir', sureler }); }));
   } catch (e) { console.error(e); $('perde').className = 'hata'; $('perdeyazi').textContent = e.message === 'eski' ? M.guncelle : ayar.hata; }
 }
-function figur(c, i) { H.cins = c; sahne.sec(i); H.P = i.parca ||= parcalar(i.h); document.body.dataset.cins = c; for (const d of hepsi('[data-c]')) d.setAttribute('aria-pressed', d.dataset.c === c); }
+function figur(c, i) { H.cins = c; sahne.sec(i); H.P = i.parca; document.body.dataset.cins = c; for (const d of hepsi('[data-c]')) d.setAttribute('aria-pressed', d.dataset.c === c); }
 async function cins(c) {
   if (c === H.cins || H.bekle) return; const d = document.querySelector(`[data-c=${c}]`); H.bekle = c; d.classList.add('bekle');
   dur(); // çizim sürerken yavaş ekran kartı veri yüklemesini aç bırakıyor; yükleme bitene kadar kare durur
-  try { const i = await getir(c), { no, t } = H; figur(c, i); sakla('cins', c); planla(); H.t = t; H.once = H.a[no].p.once; serit(); grupYaz(); $('sahne').classList.remove('degis'); void $('sahne').offsetWidth; $('sahne').classList.add('degis'); }
+  try { const i = await getir(c), { no, t } = H; figur(c, i); sakla('cins', c); planla(); H.t = t; bagla(no); H.ani_ = true; serit(); grupYaz(); $('sahne').classList.remove('degis'); void $('sahne').offsetWidth; $('sahne').classList.add('degis'); }
   catch { bildir(ayar.hata); } finally { H.bekle = null; d.classList.remove('bekle'); devam(); }
 }
-const planla = () => plan(H.P, H.a).forEach((p, i) => zamanla(H.a[i], H.a[i].p = p));
+const planla = () => { plan(H.P, H.a).forEach((p, i) => { const a = zamanla(H.a[i], H.a[i].p = p); Object.assign(p, { bas: a.hareketBas, hiz: 1, donBas: a.donBas }); }); cemaatKur(); };
 
 /* namaz ve bölüm */
 const kac = b => b.aralik || (b.rekat ? String(b.rekat * (b.yinele || 1)) : '');
@@ -91,7 +93,7 @@ function kur(namaz, sira, no = 0, tur = 1) {
   $('bolumler').innerHTML = NAMAZLAR[namaz].length > 1 || H.b.rekat ? NAMAZLAR[namaz].map((b, i) => `<button data-b="${i}" aria-pressed="${i === sira}" aria-label="${bolumAdi(namaz, b)}${b.rekat ? ', ' + rakam(M.rekatSayi.replace('{n}', kac(b))) : ''}">${cip(namaz, b)}</button>`).join('') : '';
   kucult($('namazad'), 11); const d = document.querySelector('#bolumler [aria-pressed=true]'); if (d) ortala($('bolumler'), d);
   serit(); if (H.ses) gonder({ tur: 'hazirla', ayetler: [...new Set(H.a.flatMap(a => a.satirlar.map(s => s.ses)).filter(s => s.includes(':')))] });
-  H.kare = null; yazilan = -1; H.t = 0; H.once = H.a[no].p.once; H.oyna = false; if (sahne.insan && H.hazir) kamera(true); yaz();
+  H.kare = E.kare = D.kare = null; yazilan = -1; H.t = 0; bagla(no); H.ani_ = true; H.oyna = false; if (sahne.insan && H.hazir) kamera(true); yaz();
 }
 function grupAdi(a) {
   if (!a.rekat || a.ad === 'tesrik' || a.ad === 'imamlaOturus') return adimAdi(a); if (a.durus === 'kade') return H.b.rekat === a.rekat ? M.ad.kade : M.ad.ilkOturus;
@@ -164,6 +166,7 @@ function adimYaz(a, g) {
 }
 function grupYaz() { const g = H.g[H.a[H.no].g]; yazilan = H.a[H.no].g; $('ad').textContent = g.ad; $('oku').innerHTML = g.a.map(a => adimYaz(a, g)).join(''); $('oku').scrollTop = 0; H.vurgu = null; for (const d of hepsi('#oku [data-tesbihat]')) kucult(d, 11); }
 function yaz() {
+  if (H.hazir) gonder({ tur: 'yer', yer: { namaz: H.namaz, sira: H.sira, no: H.no, tur: H.tur, imam: S.imam, yetisme: S.yetisme } });
   const a = H.a[H.no], son = H.no === H.a.length - 1, sonraki = siradaki();
   if (a.g !== yazilan) { grupYaz(); isaretle(); if (!sakin && H.hazir) $('oku').animate([{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 240, easing: 'cubic-bezier(.2,.8,.2,1)' }); }
   const k = kilinisVar(), r = rekatYazi(a); $('rek').disabled = !k; $('rek').innerHTML = k ? `${cizgi(NIK[kilinisi() && a.etiket?.kim !== 'kendi' ? 'cemaat' : 'kisi'])}<span>${r || (kilinisi() ? M.secim.uyan : M.secim.yalniz)}</span>${cizgi('<path d="M6 9.5l6 6 6-6"/>')}` : r; k ? $('rek').setAttribute('aria-label', `${M.secim.nasil} ${$('rek').textContent}`) : $('rek').removeAttribute('aria-label'); baslikSigdir(); $('ilerleme').style.transform = `scaleX(${(H.no + 1) / H.a.length})`;
@@ -190,7 +193,7 @@ function say() { if (H.elsay >= N33) return; H.akis = H.oyna = false; sus(); dug
 /* akış */
 /** Adıma gider. Akış sürüyorsa sürer, durmuşsa yalnız bu adımın hareketi oynar ve kişi okurken bekler. */
 function git(no, t = 0) {
-  sus(); const ardisik = no === H.no + 1 && H.kare !== null, yeniGrup = H.a[no].g !== H.a[H.no].g; H.once = ardisik ? H.kare : H.a[no].p.once; H.no = no; H.t = t; H.oyna = true;
+  sus(); const ardisik = no === H.no + 1 && H.kare !== null, yeniGrup = H.a[no].g !== H.a[H.no].g; bagla(no, ardisik); H.ani_ = !ardisik; H.no = no; H.t = t; H.oyna = true;
   if (yeniGrup || !ardisik) kamera(true); yaz(); if (H.ses) sirala(t);
 }
 /** Bu bölüm bitince sıradaki: aynı bölümün sonraki iki rekâtı ya da namazın sonraki bölümü. */
@@ -202,7 +205,7 @@ function ileri(y) {
 function oynat() {
   if (oynuyorMu()) { H.oyna = H.akis = false; sus(); return dugme(); }
   const a = H.a[H.no]; H.akis = true; if (H.no === H.a.length - 1 && H.t >= a.son - .05) return git(0);
-  if (H.t >= a.p.sure && H.t < a.okuBas + .1) H.t = Math.max(H.t, a.okuBas); H.oyna = true; if (H.ses) sirala(H.t); dugme();
+  if (H.t >= a.hareketSon && H.t < a.okuBas + .1) H.t = Math.max(H.t, a.okuBas); H.oyna = true; sesiTazele(); if (H.ses) sirala(H.t); dugme();
 }
 const oynuyorMu = () => H.akis || (H.oyna && H.ses);
 let bildirilen = false;
@@ -212,50 +215,80 @@ function bitti() {
   H.oyna = H.akis = false; const s = siradaki(); bildir(s ? doldur(M.sirada, { bolum: s }) : ayar.kabul, true); dugme();
 }
 function zaman(dt) {
-  if (!H.oyna) return; const a = H.a[H.no], p = a.p, hiz = H.yavas ? .4 : 1; let t = H.t + dt * hiz; if (H.ses) t = sesSiniri(a, t); H.t = t;
+  if (!H.oyna) return; const a = H.a[H.no], p = a.p, hiz = H.yavas ? .4 : 1, t = H.ses ? ses.ilerlet(H.t, dt, hiz, performance.now()) : H.t + dt * hiz; H.t = t; if (t <= a.hareketBas) H.bek += dt;
   if (H.akis) { if (t >= a.son) bitti(); }
-  else if (H.ses ? !H.kuy?.length && t >= Math.max(p.sure, a.okumalar.length ? a.okuSon : 0) - .05 : t >= Math.max(p.sure, .5)) { H.t = Math.min(t, a.donBas - .001); H.oyna = false; if (H.ses) vurgula(null); dugme(); }
+  else if (H.ses ? !ses.kuyruk?.length && t >= Math.max(a.hareketBas + p.sure, a.okumalar.length ? a.okuSon : 0) - .05 : t >= Math.max(a.hareketBas + p.sure, .5)) { H.t = Math.min(t, a.donBas - .001); H.oyna = false; if (H.ses) vurgula(null); dugme(); }
 }
-function ornek() {
-  const a = H.a[H.no], p = a.p, t = H.t, k = t * 30; let o;
-  if (t < p.sure) o = yolda(p, k, H.once);
-  else if (t >= a.donBas) { const q = (t - a.donBas) * 30; o = karis(H.donOnce ??= H.kare ?? p.don[0], Math.min(p.don[0] + q, p.don[1]), q); }
-  else { H.donOnce = null; const i = nefes(p.dur, t - p.sure); o = p.sure ? [[i, 1]] : karis(H.once, i, k); }
-  H.kare = o.at(-1)[0]; return o;
+/** Hareket başlamadan (anlatım sürerken, sesin açılması beklenirken) figür önceki duruşunda soluklanır. */
+function bekleyis(k, p) {
+  const [y, b] = k.pl(H.no - 1)?.sonra || p.dur, o = k.durak; if (o < y || o > b || b - y < 2) return o;
+  const T = Math.max(4, (b - y) * 2 / 15); return nefes([y, b], T / 6.2832 * Math.acos(kis(1 - 2 * (o - y) / (b - y), -1, 1)) + H.bek);
+}
+/** k: hareketi izlenen kişi (H: ekrandaki kişi, E: ondan ayrı oynayan imam) */
+function ornek(k = H) {
+  const p = k.pl(H.no), h = (H.t - p.bas) * p.hiz; let o;
+  if (p.sure && h <= 0) o = [[k.once = bekleyis(k, p), 1]];
+  else if (h < p.sure) o = yolda(p, h * 30, k.once);
+  else if (H.t >= p.donBas) { const q = (H.t - p.donBas) * 30; o = karis(k.donOnce ??= k.kare ?? p.don[0], Math.min(p.don[0] + q, p.don[1]), q); }
+  else { k.donOnce = null; const i = nefes(p.dur, h - p.sure); o = p.sure ? [[i, 1]] : karis(k.once, i, h * 30); }
+  k.kare = o.at(-1)[0]; return o;
+}
+const bagla = (no, ardisik) => { for (const k of [H, E, D]) if (k.pl(no)) k.once = k.durak = ardisik && k.kare !== null ? k.kare : k.pl(no).once; H.bek = 0; };
+
+/* cemaat: imam önde, kişi ve yanındakiler safta. Hepsi imamın hareketini kendi gecikmesiyle, geriden izler (`Iz`). */
+H.pl = no => H.a[no]?.p; // H: ekrandaki kişi, E: erkek safı (kişiden ayrıysa), D: hutbedeki imam
+const E = { pl: no => E.p?.[no], p: null, once: 0, durak: 0, kare: null }, D = { pl: no => D.p?.[no], p: null, once: 0, durak: 0, kare: null }, C = { saf: null, z: 0, gec: 0, az: 0 };
+const cemaatMi = () => H.b && H.a.length && (uyanMi(H.b, S) || H.b.id === 'hutbe');
+function cemaatKur() {
+  const e = yuklu.erkek; if (cemaatMi() && !e) getir('erkek').then(() => H.a.length && planla()).catch(() => bildir(ayar.hata)); // kadın figürüyle açılmışsa imam sonradan gelir
+  const d = cemaatMi() && e ? yerlesim(H, S, yuklu) : null, k = d?.ad || ''; E.p = D.p = null;
+  if (d?.ayri) { E.p = imamPlani(e.parca, H.a); if (E.kare === null) E.once = E.durak = E.p[H.no]?.once; }
+  if (d?.hutbe) { D.p = H.a.map(() => duran(e.parca.niyet)); D.once = D.durak = D.p[0].once; }
+  if (k !== C.ad) {
+    C.ad = k; C.saf = sahne.cemaat(d); C.ben = d && new Iz(yuklu[H.cins]); C.erkek = d?.ayri ? new Iz(e) : C.ben; C.imam = d?.hutbe ? new Iz(e) : C.erkek; E.kare = null; C.gec = 0;
+    if (d) d.es.forEach((o, i) => Object.assign(C.saf.es[i], { iz: { kadin: C.ben, erkek: C.erkek, imam: C.imam }[o.kim], kim: o.kim, gec: 0 })); if (d) seyrelt(); od = '';
+  }
+}
+/** Çok yavaş cihazda kişinin yanındakiler birer birer çekilir; imam ve kişi kalır. */
+const seyrelt = () => C.saf.es.filter(e => e.kim !== 'imam').reverse().forEach((e, i) => { if (i < C.az) e.kok.visible = e.yerG.visible = e.halilar[0].visible = e.halilar[1].visible = false; });
+/** Figürleri yerleştirir. dt: geçen gerçek süre; ani: herkes aynı anda yerinde (adım atlandı) */
+function cemaatKare(dt, ani) {
+  const z = C.z += dt, a = H.a[H.no], tek = a.etiket?.kim === 'kendi' || (S.yetisme && H.tur < 2 && a.no < 2), ben = sahne.insan;
+  const izler = [[C.ben, H]]; if (E.p) izler.push([C.erkek, E]); if (D.p) izler.push([C.imam, D]); if (ani) for (const [iz] of izler) iz.sifirla();
+  // her figürün hareketi saniyede en çok 30 kez hesaplanır, hepsi aynı kareye denk getirilmez; arası okunurken tamamlanır
+  let say = 0; for (const [iz, k] of izler.sort((x, y) => x[0].son - y[0].son)) { const o = ornek(k); if (!iz.h.length) { iz.ekle(z - 1.3, o); iz.ekle(z, o); } else if (!say && z - iz.son >= .03) { iz.ekle(z, o); say++; } }
+  const yaklas = (x, h) => ani ? h : x + kis(h - x, -dt * .7, dt * .7); // gecikme yavaşça değişir: kimse geri gitmez
+  C.gec = yaklas(C.gec, tek ? .034 : gecikme(0, H.no)); C.ben.oku(z - C.gec, ben.cikti); ben.yaz(sahne.yerDoku);
+  C.saf.es.forEach((e, i) => { if (!e.kok.visible) return; e.gec = yaklas(e.gec, e.kim === 'imam' ? .034 : gecikme(i + 1, H.no)); e.kare(e.iz, z - e.gec); });
 }
 
-/* ses: ne yapılacağını cihazın sesi arayüz dilinde anlatır, okunanlar kayıttan çalar. Kaydı olmayan satır kendi süresince sessiz akar.
-   Sıradaki her ses { soyle } ya da satırdır; ses bitene kadar adımın zamanı o satırın sonunu geçmez */
-let sozNo = 0; const ayetMi = s => s.includes(':'), sesVar = s => ayetMi(s) ? !H.kayitYok : !!ayar.sesler?.includes(s); // internet yokken dualar yine okunur
+/* ses: sıra ve hareketle eşleme `src/core/rehber/sesAkisi.ts`'te; burada ne söyleneceği ve gelen haberin ekrandaki karşılığı */
+const ses = new SesAkisi(m => gonder(m.tur === 'sus' ? m : { ...m, kulaklik: G.kulaklik, ...(m.tur === 'soyle' && { yavas: H.yavas }) }), ayar.sesler || []);
+/** Bağlantı ya da ses geri gelmiş olabilir: her başlatışta yeniden denenir. */
+const sesiTazele = () => { ses.kayitYok = false; ses.anlatimYok = !ayar.ses; };
+const anlatimKimligi = a => a.durus + a.yap;
 function sirala(t = 0) {
-  const a = H.a[H.no], k = a.durus + a.yap, yap = H.odak === 'butun' ? (a.durus === 'sehadet' ? M.yap.sehadetSes : yapMetni(a, H.cins)) : yakinMetni(bitis(a), H.odak, H.cins); H.kuy = [];
-  if (t <= .1 && yap && !H.anlatimYok && !(H.akis && H.soylendi.has(k))) { H.soylendi.add(k); H.kuy.push({ soyle: `${adimAdi(a)}. ${yap}` }); }
-  if (t <= .1) H.kuy.push(...a.gecis); H.kuy.push(...a.satirlar.filter(s => s.son > t + .05)); for (const q of H.kuy) q.basladi = 0;
+  const a = H.a[H.no], k = anlatimKimligi(a), yap = H.odak === 'butun' ? (a.durus === 'sehadet' ? M.yap.sehadetSes : yapMetni(a, H.cins)) : yakinMetni(bitis(a), H.odak, H.cins), soyle = t <= .1 && yap && !(H.akis && H.soylendi.has(k)); if (soyle) H.soylendi.add(k);
+  ses.baslat(a, t, soyle ? `${adimAdi(a)}. ${yap}` : null);
 }
-function sus() { if (H.kuy?.[0]?.basladi) gonder({ tur: 'sus' }); H.kuy = null; sozNo++; }
-function sesSiniri(a, t) {
-  for (let q; q = H.kuy?.[0];) {
-    const satir = !q.soyle && !a.gecis.includes(q), sinir = satir ? q.son - .02 : Math.max(a.okuBas, .01);
-    if (!q.soyle && !sesVar(q.ses)) { if (satir && t < q.son) return t; H.kuy.shift(); continue; }
-    if (!q.basladi) { if (satir && t < q.bas) return t; q.basladi = performance.now(); gonder({ no: ++sozNo, kulaklik: G.kulaklik, ...(q.soyle ? { tur: 'soyle', metin: q.soyle, yavas: H.yavas } : { tur: 'cal', ses: q.ses }) }); }
-    if (performance.now() - q.basladi > (q.soyle ? 25000 : 100000)) { H.kuy.shift(); continue; } // haber hiç gelmezse takılıp kalmaz
-    return Math.min(t, sinir);
-  }
-  return t;
-}
-/** Uygulama, söz ya da kayıt bitince (ya da çalınamayınca) haber verir; yarıda kesilen eski sesin haberi sayılmaz. */
+// yarım kalan anlatım yeniden söylenir, yarım kalan satır baştan okunur
+function sus() { if (ses.duyulan?.soyle) H.soylendi.delete(anlatimKimligi(H.a[H.no])); H.t = ses.sus(H.t); }
+/** Uygulama, söz ya da kayıt bitince (ya da çalınamayınca) haber verir. */
 function sozBitti(no, sonuc) {
-  if (no !== sozNo || !H.ses || !H.kuy) return;
-  if (sonuc === 'durdu') { H.kuy = null; H.oyna = H.akis = false; return dugme(); } // kulaklık çıktı ya da telefon çaldı: hoparlörden sürmez, "Oynat" kaldığı satırdan sürdürür
-  if (sonuc === 'kulaklik-yok') { H.kuy = null; H.ses = H.oyna = H.akis = false; $('sesli').setAttribute('aria-pressed', false); dugme(); return bildir(M.secim.kulaklikYok); }
-  const q = H.kuy.shift(), a = H.a[H.no];
-  if (sonuc === 'ses-yok') { H.anlatimYok = true; bildir(ayar.ses); } else if (sonuc === 'hata') { if (q.soyle) H.anlatimYok = true; else if (ayetMi(q.ses)) { H.kayitYok = true; H.kuy.unshift(q); q.basladi = 0; } else return; return bildir(q.soyle ? ayar.hata : M.sesYok); }
-  if (!q.soyle && !a.gecis.includes(q)) H.t = Math.max(H.t, q.son);
+  if (!H.ses) return; const x = ses.bitti(no, sonuc, H.t, performance.now()); H.t = x.t;
+  if (x.olay === 'durdu') { H.oyna = H.akis = false; dugme(); } // kulaklık çıktı ya da telefon çaldı: hoparlörden sürmez, "Oynat" kaldığı satırdan sürdürür
+  else if (x.olay === 'kulaklik-yok') { sesli(false); bildir(M.secim.kulaklikYok); }
+  else if (x.olay === 'ses-yok') bildir(ayar.ses); else if (x.olay === 'anlatim-yok') bildir(ayar.hata); else if (x.olay === 'kayit-yok') bildir(M.sesYok);
+}
+const sesliYaz = () => $('sesli').setAttribute('aria-pressed', H.ses);
+function sesli(ac) {
+  H.ses = ac; sakla('sesli', ac); sesiTazele(); sesliYaz();
+  if (!ac) { sus(); H.oyna &&= H.akis; dugme(); } else { bildir(M.sesliOkunan, true); H.akis ? sirala(H.t) : git(H.no); }
 }
 
 /* kamera: hedef hareketi yumuşak izler, kullanıcı döndürünce açı onda kalır */
 const K = { y: 36, e: 6, u: 4.5, hy: 36, he: 6, hu: 4.5, m: new Vector3(0, -.2, .9), hm: new Vector3(), vy: 0, ve: 0, sol: -5 * RTL }, g1 = new Vector3(), g2 = new Vector3();
-const yerinde = () => H.t >= H.a[H.no].p.sure - .04 && H.t < H.a[H.no].donBas + .1;
+const yerinde = () => H.t >= H.a[H.no].hareketBas + H.a[H.no].p.sure - .04 + (C.saf ? C.gec : 0) && H.t < H.a[H.no].donBas + .1;
 // hareket sürerken bütün beden, el ve ayak yerine oturunca yakın görünüm
 const odak = () => H.odak !== 'butun' && H.oyna && !H.elle && !yerinde() ? 'butun' : H.odak;
 let od = '', bd = '';
@@ -263,8 +296,10 @@ let od = '', bd = '';
 const beden = () => { const a = H.a[H.no], [x, y] = a.p.yol[0] || [0, 0]; return a.ad === 'imamlaOturus' && H.oyna && H.t * 30 < Math.abs(y - x) + 32 ? 'kiyam' : a.durus; };
 // dar telefonda secdedeki baş soldaki düğmelerin altında kalmasın: figür biraz uzaklaşır ve aşağı iner
 const darSecde = () => innerWidth <= 480 && od === 'butun' && secdeMi(H.a[H.no].durus);
-function kamera(sifirla) { let [y, e, u] = DURUS[(od = odak()) === 'butun' ? bd = beden() : bitis(H.a[H.no])].kam[od]; if (darSecde()) u *= 1.2; if (sifirla) H.elle = false; if (H.elle) { K.hu = u * (H.kat || 1); return; } H.kat = 1; const d = ((y - K.y + 540) % 360) - 180; K.hy = K.y + d; K.he = e; K.hu = u; K.vy = K.ve = 0; }
+function kamera(sifirla) { let [y, e, u] = DURUS[(od = odak()) === 'butun' ? bd = beden() : bitis(H.a[H.no])].kam[od]; if (safta()) [y, e, u] = KAMERA[H.cins][secdeMi(H.a[H.no].durus) ? 'secde' : 'kam']; else if (darSecde()) u *= 1.2; if (sifirla) H.elle = false; if (H.elle) { K.hu = u * (H.kat || 1); return; } H.kat = 1; const d = ((y - K.y + 540) % 360) - 180; K.hy = K.y + d; K.he = e; K.hu = u; K.vy = K.ve = 0; }
+const safta = () => C.saf && od === 'butun';
 function hedef() {
+  if (safta()) { const k = KAMERA[H.cins], [x, y, z] = k.hedef; return K.hm.set(x, y + (secdeMi(H.a[H.no].durus) ? k.yana : 0), z); } // secdede imamın başı soldaki düğmelerin altında kalmasın
   const i = sahne.insan, b = i.h.bas, r = i.h.nok, d = H.a[H.no].durus; i.nokta(b, r.bas, g1);
   if (od === 'bas') return K.hm.copy(g1);
   i.nokta(r.elb[0], r.el[0], g2); const e2 = i.nokta(r.elb[1], r.el[1], new Vector3());
@@ -281,26 +316,27 @@ let son = 0, sure = 0, sayac = 0, sira = 0, ara = 0, nefesli = 0;
 const dur = () => { cancelAnimationFrame(sira); clearTimeout(ara); sira = 0; };
 const devam = () => { if (!sira && H.hazir && !H.gizli && !H.bekle) { son = performance.now(); sure = sayac = 0; sira = requestAnimationFrame(dongu); } };
 // ekran görünmüyorken hiç çizilmez, ses susar
-function gorunur(g) { H.gizli = !g; if (g) return devam(); dur(); H.oyna = H.akis = false; H.kuy = null; sozNo++; gonder({ tur: 'sus' }); dugme(); }
+function gorunur(g) { H.gizli = !g; if (g) return devam(); dur(); if (H.hazir) { sus(); H.oyna = H.akis = false; dugme(); } }
 function dongu(z) {
   const fark = Math.max(0, z - son) / 1000, dt = Math.min(.1, fark || .016); son = z;
   // çok yavaş ekran kartında kareler arka arkaya dizilirse dokunuşa sıra gelmez: beklerken (oynatma yokken) araya boşluk konur
   nefesli = !H.oyna && fark - nefesli > .15 ? .2 : 0; if (nefesli) ara = setTimeout(() => { sira = requestAnimationFrame(dongu); }, 200); else sira = requestAnimationFrame(dongu);
   kare(dt, z / 1000);
   // yavaş cihazda çözünürlük, geciktiği kadar düşer (ilk kareler derleme payı taşıdığı için sayılmaz)
-  if (++sayac > 3) sure += Math.min(.25, fark); if (sayac >= 45 || sure > 1.5) { const ort = sure / (sayac - 3); if (ort > .034 && H.oran > 1) { H.oran = Math.max(1, H.oran * kis(Math.sqrt(.033 / ort), .5, .8)); boyut(); } sure = sayac = 0; }
+  if (++sayac > 3) sure += Math.min(.25, fark); if (sayac >= 45 || sure > 1.5) { const ort = sure / (sayac - 3); if (ort > .034 && H.oran > 1) { H.oran = Math.max(1, H.oran * kis(Math.sqrt(.033 / ort), .5, .8)); boyut(); } else if (ort > .045 && C.saf) { C.az = Math.min(3, C.az + 1); seyrelt(); } sure = sayac = 0; }
 }
 function kare(dt, z) {
   zaman(dt); const a = H.a[H.no], t = H.t;
-  if (H.akis || (H.oyna && H.ses)) vurgula(a.satirlar.find(s => t >= s.bas && t < s.son) || null);
-  sahne.insan.kare(ornek(), sahne.yerDoku); if ((odak() !== od || od === 'butun' && beden() !== bd) && !H.elle) kamera(); hedef();
+  if (H.akis || (H.oyna && H.ses)) { const q = H.ses && ses.duyulan; vurgula(q?.ses ? q : [...a.gecis, ...a.satirlar].find(s => t > s.bas && t < s.son) || null); }
+  $('oku').classList.toggle('anlatiyor', !!(H.oyna && H.ses && ses.duyulan?.soyle));
+  if (C.saf) cemaatKare(dt, H.ani_ || H.ani); else sahne.insan.kare(ornek(), sahne.yerDoku); H.ani_ = false; if ((odak() !== od || od === 'butun' && beden() !== bd) && !H.elle) kamera(); hedef();
   const f = H.ani ? 1 : 1 - Math.exp(-dt * (sakin ? 60 : 4.2)), f2 = H.ani ? 1 : 1 - Math.exp(-dt * 6); K.m.lerp(K.hm, f2);
   if (H.elle) { if (!P.size) { K.y += K.vy * dt; K.e += K.ve * dt; K.vy *= Math.exp(-dt * 5); K.ve *= Math.exp(-dt * 5); } K.u += (K.hu - K.u) * f2; } else { K.y += (K.hy - K.y) * f; K.e += (K.he - K.e) * f; K.u += (K.hu - K.u) * f; }
   K.e = kis(K.e, -3, 80); const en = sahne.kam.aspect, u = K.u * (od === 'butun' ? (dar.matches ? kis(1 / en, 1.12, 1.5) : 1.1) : (dar.matches ? 1.25 : 1)), y = K.y * Math.PI / 180, e = K.e * Math.PI / 180;
   const c = sahne.kam; c.position.set(K.m.x + Math.sin(y) * Math.cos(e) * u, K.m.y - Math.cos(y) * Math.cos(e) * u, Math.max(.04, K.m.z + Math.sin(e) * u)); c.lookAt(K.m); if (dar.matches && c.view) { K.sol += ((darSecde() ? -28 + RTL * 6 : (od === 'butun' ? -5 : 30) * RTL) - K.sol) * f; c.view.offsetX = K.sol; } c.updateProjectionMatrix(); sahne.ciz(null, z);
-  isler.ciz(sahne.insan, c, I.acik ? I : {}, isaret(bitis(a), H.cins), od === 'butun' && yerinde(), H.ani || sakin ? 9 : dt, dar.matches ? [...H.bos, $('ipucu').classList.contains('git') ? 66 : 112] : [12, 12, 126]);
+  isler.kisiler = safta() ? [[M.kisi.siz, sahne.insan], [M.kisi.imam, C.saf.es[0]]] : null; isler.ciz(sahne.insan, c, I.acik ? I : {}, isaret(bitis(a), H.cins), od === 'butun' && yerinde(), H.ani || sakin ? 9 : dt, dar.matches ? [...H.bos, $('ipucu').classList.contains('git') ? 66 : 112] : [12, 12, 126]);
   // çubuk hareketi sarar; hareketsiz okuyuşta okumanın ne kadarının geçtiğini gösterir
-  const o = kis(a.p.sure > .1 ? t / a.p.sure : t / a.son, 0, 1); if (!H.tut) $('kaydir').value = o * 1000; $('kaydir').style.setProperty('--o', o * 100 + '%');
+  const o = kis(a.p.sure > .1 ? (t - a.hareketBas) / a.p.sure : t / a.son, 0, 1); if (!H.tut) $('kaydir').value = o * 1000; $('kaydir').style.setProperty('--o', o * 100 + '%');
 }
 
 /* dokunma, fare, klavye */
@@ -335,7 +371,9 @@ const konular = { kilinis: [M.secim.sonradan, M.secim.rukuNot, 'cemaat'], yanilm
 const konuSatiri = k => { const [ad, n, ik] = konular[k]; return `<button class="nm" data-konu="${k}">${cizgi(NIK[ik])}<span><b>${ad}</b><small>${n}</small></span></button>`; };
 function konu(k) {
   if (k === 'yanilma') {
-    $('yanilmalar').innerHTML = Object.keys(M.yanilma.soru).map(d => { const y = ['sunnet', 'imam', 'suphe'].includes(d); return `<details name="y"><summary>${M.yanilma.soru[d]}</summary><p>${M.yanilma.cevap[d]}</p><p class="cip"><span>${y ? M.yanilma.gerekmez : M.namaz.sehiv}</span></p></details>`; }).join(''); ac('yanilma');
+    // cemaatle kılanın kendi hâli en üstte ve açık gelir
+    const uyma = kilinisi(), once = !uyma ? '' : uyma === 2 && H.a[H.no].etiket?.kim !== 'imam' ? 'sonradan' : 'imam', sorular = Object.keys(M.yanilma.soru);
+    $('yanilmalar').innerHTML = (once ? [once, ...sorular.filter(d => d !== once)] : sorular).map(d => { const y = ['sunnet', 'imam', 'suphe'].includes(d); return `<details name="y"${d === once ? ' open' : ''}><summary>${M.yanilma.soru[d]}</summary><p>${M.yanilma.cevap[d]}</p><p class="cip"><span>${y ? M.yanilma.gerekmez : M.namaz.sehiv}</span></p></details>`; }).join(''); ac('yanilma');
   } else if (k === 'kilinis') {
     if (!yetismeler(H.namaz, H.b).length) { const n = NAMAZLAR[H.namaz].findIndex(b => yetismeler(H.namaz, b).length); n < 0 ? kur('ogle', 1) : kur(H.namaz, n); }
     kilinisYaz(2); ac('kilinis'); // seçim yapmadan sorar: konuyu yalnız okuyanın namazı değişmez
@@ -390,12 +428,12 @@ document.addEventListener('click', e => {
   else if (d.id === 'buyut') { const b = document.body.classList.toggle('buyuk'); d.setAttribute('aria-label', b ? M.dugme.kucult : M.dugme.buyut); d.setAttribute('aria-expanded', b); }
   else if (d.id === 'isaretac') { I.acik = !I.acik; if (I.acik && !(I.goz || I.el || I.ayak || I.gov)) I.goz = true; isaretYaz(); } else if (v.y) { I[v.y] = !I[v.y]; if (!(I.goz || I.el || I.ayak || I.gov)) I.acik = false; isaretYaz(); }
   else if (v.v) { if (v.v === 'yavas') H.yavas = !H.yavas; else { G[v.v] = !G[v.v]; if (!(G.ar || G.ok || G.an)) G[v.v] = true; } gorunumYaz(); }
-  else if (d.id === 'sesli') { H.ses = !H.ses; H.kayitYok = H.anlatimYok = false; if (!ayar.ses) H.anlatimYok = true; d.setAttribute('aria-pressed', H.ses); if (H.ses) bildir(M.sesliOkunan, true); if (!H.ses) { sus(); H.oyna &&= H.akis; dugme(); } else if (H.akis) { sirala(H.t); } else git(H.no); }
+  else if (d.id === 'sesli') sesli(!H.ses);
 });
 $('ara').addEventListener('input', suz);
 $('kaydir').addEventListener('pointerdown', () => { H.tut = true; }); addEventListener('pointerup', () => { H.tut = false; });
-$('kaydir').addEventListener('input', e => { if (!H.hazir) return; H.oyna = H.akis = false; sus(); const a = H.a[H.no]; H.t = e.target.value / 1000 * (a.p.sure > .1 ? a.p.sure : a.son - .01); dugme(); });
+$('kaydir').addEventListener('input', e => { if (!H.hazir) return; H.oyna = H.akis = false; sus(); const a = H.a[H.no]; H.t = a.p.sure > .1 ? a.hareketBas + e.target.value / 1000 * a.p.sure : e.target.value / 1000 * (a.son - .01); dugme(); });
 new ResizeObserver(() => H.hazir && boyut()).observe($('sahne'));
-isaretYaz(true); gorunumYaz(true); if (!ayar.ses) $('sesbilgi').hidden = true; // telefonlarda bu dilin sesi yok
-window.rehber = { gorunur, sozBitti, tema, kapat, H, K, S, git, kur, kare, kamera, ileri, oynat, sahne: () => sahne }; // uygulama ilk dördünü çağırır, kalanı denemeler için
+isaretYaz(true); gorunumYaz(true); sesiTazele(); sesliYaz(); if (!ayar.ses) $('sesbilgi').hidden = true; // telefonlarda bu dilin sesi yok
+window.rehber = { gorunur, sozBitti, sozBasladi: no => ses.basladi(no), tema, kapat, ses, H, K, S, git, kur, kare, kamera, ileri, oynat, sahne: () => sahne, C, E }; // uygulama ilk beşini çağırır, kalanı denemeler için
 gonder({ tur: 'acildi' }); baslat();

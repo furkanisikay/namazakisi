@@ -6,7 +6,7 @@ import type { Sozluk } from '../tr';
  * işaretleme/muhasebe aynı saygılı kip. Başlıkta vakit adı + süre önde. "Etkinlik" = कार्यक्रम.
  */
 export const bildirim: Sozluk['bildirim'] = {
-  eylem: { kildim: '✅ नमाज पढें', kazayaEkle: 'कजामा थप्नुहोस्', inceleyin: 'हेर्नुहोस्' },
+  eylem: { kildim: 'नमाज पढें', kazayaEkle: 'कजामा थप्नुहोस्', inceleyin: 'हेर्नुहोस्' },
   kanal: {
     genel: 'सामान्य सूचना',
     muhafiz: 'नमाज रक्षक',

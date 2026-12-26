@@ -92,7 +92,7 @@ export function cumaPlaniOlustur(
             const zaman = hatirlatmaZamaniHesapla(ogle, uyari.kalanDk);
             if (zaman.getTime() <= simdi.getTime()) continue;
             const ilkMi = sira === 0;
-            const metin = cumaBildirimMetni(uyari.kalanDk, ilkMi);
+            const metin = cumaBildirimMetni(uyari.kalanDk, ilkMi, cuma);
             plan.push({
                 id: ilkMi ? cumaKimlikOneki(iso) : `${cumaKimlikOneki(iso)}_${uyari.kalanDk}`,
                 zaman,

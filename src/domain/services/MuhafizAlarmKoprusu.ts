@@ -50,12 +50,6 @@ export async function alarmPlanla(yuk: AlarmYuku): Promise<boolean> {
     }
 }
 
-export function alarmIptalEt(kimlik: string): void {
-    const m = modul();
-    if (!m) return;
-    m.iptalEt(kimlik).catch((e) => Logger.debug('MuhafizAlarm', 'Alarm iptal edilemedi', e));
-}
-
 /**
  * Öneki taşıyan TÜM BEKLEYEN alarmları iptal eder (yeniden planlama öncesi; çalanı susturmaz).
  * Yeniden planlamada BEKLENMELİ: geç kalan bir iptal aynı turda kurulan alarmları silerdi.

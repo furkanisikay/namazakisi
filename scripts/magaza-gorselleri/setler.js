@@ -130,7 +130,7 @@ const ORTAK = {
         yerlesim: 'takvim',
         takvim: { vakitAdi: 'Öğle', vakitGiris: '12:56', vakitCikis: '15:23', etkinlik: { bas: '14:00', bit: '16:30' } },
         bildirim: {
-            baslik: 'Öğle · etkinlik 14:00 · önce kıl',
+            baslik: 'Öğle · etkinlik 14:00 · namazını önce kıl',
             govde: 'Takvimindeki bir etkinlik 14:00–16:30 arası sürüyor; öğle vaktinin çıkışı 15:23. Etkinlik başlamadan öğle namazını kıl.',
             y: 0,
         },

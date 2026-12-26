@@ -3,7 +3,7 @@ import type { Sozluk } from '../tr';
 
 /** İbadete çağrı (cuma, مسجد, takvim, عشا) "تو" + emir; işaretleme/muhasebe "شما". */
 export const bildirim: Sozluk['bildirim'] = {
-  eylem: { kildim: '✅ خواندم', kazayaEkle: 'افزودن به قضا', inceleyin: 'بررسی' },
+  eylem: { kildim: 'خواندم', kazayaEkle: 'افزودن به قضا', inceleyin: 'بررسی' },
   kanal: {
     genel: 'اعلان‌های عمومی',
     muhafiz: 'نگهبان نماز',

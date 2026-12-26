@@ -22,7 +22,11 @@ export type RehberTercihi = {
   gorunum?: Record<string, boolean>;
   sureler?: Record<string, string>;
   tesbihat?: string;
+  sesli?: boolean;
 };
+
+/** Kalınan yer: ekrandan çıkıp kısa sürede dönen kişi baştan başlamaz. Yalnız bellekte durur (imama uyma seçimi saklanmaz). */
+export type RehberYeri = { namaz: NamazId; sira: number; no: number; tur: number; imam: boolean; yetisme: number };
 
 /** Sayfadan gelen mesajlar; sözleşme `scripts/rehber/kaynak/uygulama.js` ile ortaktır. */
 export type RehberMesaji =
@@ -33,5 +37,6 @@ export type RehberMesaji =
   | { tur: 'soyle'; no: number; metin: string; yavas: boolean; kulaklik?: boolean }
   | { tur: 'cal'; no: number; ses: string; kulaklik?: boolean }
   | { tur: 'hazirla'; ayetler: string[] }
+  | { tur: 'yer'; yer: RehberYeri }
   | { tur: 'titre'; son: boolean }
   | { tur: 'oyna' | 'bilgi'; acik: boolean };

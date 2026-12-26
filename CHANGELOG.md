@@ -5,6 +5,31 @@ Bu dosyada projenin tüm önemli değişiklikleri belgelenmiştir.
 Format [Keep a Changelog](https://keepachangelog.com/tr/1.0.0/) standardına dayanmaktadır.
 [Semantik Sürümleme](https://semver.org/lang/tr/) kullanılmaktadır.
 
+## [0.85.0] - 2026-12-25
+
+### Eklendi
+- [rehber] cemaatle kılınca sahnede imam ve saf görünüyor (#454)
+
+## [0.84.1] - 2026-12-25
+
+### Düzeltildi
+- [rehber] hafız susmuyor, sesler hareketle uyumlu, el, rükû ve secde düzeltildi (#451)
+
+## [0.84.0] - 2026-12-25
+
+### Eklendi
+- [bildirim] Android bildirimleri resimli karta geçti (#445)
+
+## [0.83.2] - 2026-12-25
+
+### Değiştirildi
+- [arkaplan] arka plan uyanışı hafifledi, konum ve kılındı kaydı kaybı düzeltildi (#452)
+
+## [0.83.1] - 2026-12-25
+
+### Düzeltildi
+- [kutlama] rozet kutlamasında tik görünür, sürüm notu sade çıkar (#449)
+
 ## [0.83.0] - 2026-12-25
 
 ### Eklendi

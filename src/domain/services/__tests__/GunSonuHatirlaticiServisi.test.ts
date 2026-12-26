@@ -310,9 +310,9 @@ describe('Tek eksikli gün ve gece yatsı sorusu', () => {
 
     const c = icerik(`gun_sonu_hatirlatici_${bugun}`);
     expect(c?.title).toMatch(/: Yatsı işaretli değil$/);
-    expect(c?.data).toEqual({ tip: 'gunSonu', vakit: 'yatsi', tarih: bugun });
+    expect(c?.data).toMatchObject({ tip: 'gunSonu', vakit: 'yatsi', tarih: bugun });
     // İşaretsiz (ileri) günün düğmesi yok: hangi vaktin işaretleneceği belli değil.
-    expect(icerik(`gun_sonu_hatirlatici_${gunEkle(bugun, 1)}`)?.data).toBeUndefined();
+    expect(icerik(`gun_sonu_hatirlatici_${gunEkle(bugun, 1)}`)?.data).not.toHaveProperty('vakit');
   });
 
   test('panelde kalan gece sorusu imsak girince kalkar, vakit sürerken durur', async () => {
@@ -341,7 +341,7 @@ describe('Tek eksikli gün ve gece yatsı sorusu', () => {
     expect(kurulanlar()).toHaveLength(1);
     const [soru] = kurulanlar();
     expect(soru.identifier).toBe(`gun_sonu_hatirlatici_gece_${bugun}`);
-    expect(soru.content).toMatchObject({ title: 'Yatsıyı kıldınız mı?', sound: false, data: { vakit: 'yatsi', tarih: bugun } });
+    expect(soru.content).toMatchObject({ title: 'Yatsıyı kıldın mı?', sound: false, data: { vakit: 'yatsi', tarih: bugun } });
     expect(soru.trigger).toMatchObject({ channelId: 'sessiz_soru' });
 
     zamanla.mockClear();
