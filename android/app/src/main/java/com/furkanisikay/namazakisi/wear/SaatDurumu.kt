@@ -5,6 +5,7 @@ import android.content.Context
 import android.content.Intent
 import android.util.Log
 import com.furkanisikay.namazakisi.cekirdek.SaatKomutKurallari
+import com.furkanisikay.namazakisi.widget.GununAyetiGuncelleyici
 import com.google.android.gms.common.ConnectionResult
 import com.google.android.gms.common.GoogleApiAvailability
 import com.google.android.gms.wearable.PutDataMapRequest
@@ -70,6 +71,8 @@ object SaatDurumu {
 class SaatDurumAlicisi : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         if (intent.action != EYLEM) return
+        // Duvar kâğıdı da aynı dürtmeyle geçer (namazda/camide sahnesi başlar ya da biter).
+        GununAyetiGuncelleyici.yenidenHesaplat(context)
         val sonuc = goAsync()
         SaatDurumu.gonder(context) {
             try {

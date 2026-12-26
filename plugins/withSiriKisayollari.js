@@ -34,7 +34,7 @@
  *  - AppIntents.framework hedefe ZAYIF (Weak) baglanir: dagitim hedefi 15.1,
  *    AppIntents iOS 16'dadir (bkz. `appIntentsZayifBagla`).
  *  - Duvar kagidi yazi tipleri (`FONT_KAYNAKLARI`) ana hedefin Resources fazina ve Info.plist
- *    `UIAppFonts`'a girer (bkz. `fontlariEkle`).
+ *    `UIAppFonts`'a girer (bkz. `dosyalariEkle`).
  */
 const fs = require('fs');
 const path = require('path');
@@ -55,6 +55,16 @@ const FONT_KAYNAKLARI = {
   'Amiri-Regular.ttf': path.join(__dirname, '..', 'assets', 'fonts', 'Amiri-Regular.ttf'),
 };
 const ANA_FONTLAR = Object.keys(FONT_KAYNAKLARI);
+
+/** Duvar kagidinin ozel an sahneleri (tek kaynak `assets/duvar-anlar/`); Swift `DuvarCizici.anCiz` okur. */
+const AN_RESIMLERI = Object.fromEntries(
+  ['namazda', 'camide', 'cuma', 'iftar', 'bayram'].map((ad) => [
+    `duvar-an-${ad}.webp`,
+    path.join(__dirname, '..', 'assets', 'duvar-anlar', `${ad}.webp`),
+  ]),
+);
+/** Ana hedefin Resources fazina kopyalanan her sey (ad → kaynak). */
+const KAYNAKLAR = { ...FONT_KAYNAKLARI, ...AN_RESIMLERI };
 
 /** Info.plist `UIAppFonts`'a eksik fontlari ekler (mevcut liste korunur, tekrar eklenmez). */
 function fontlariPlisteEkle(infoPlist) {
@@ -175,17 +185,17 @@ function appIntentsZayifBagla(proje, projeAdi) {
 }
 
 /**
- * `FONT_KAYNAKLARI`'ni `ios/<Proje>/`'ye kopyalar ve ANA hedefin Resources fazina ekler
+ * `KAYNAKLAR`'i `ios/<Proje>/`'ye kopyalar ve ANA hedefin Resources fazina ekler
  * (Expo `GoogleService-Info.plist` deseni). Dosya her prebuild'de yenilenir; proje kaydi
  * idempotenttir (`hasFile`).
  */
-function fontlariEkle(proje, platformProjeKoku, projeAdi) {
+function dosyalariEkle(proje, platformProjeKoku, projeAdi) {
   const { uuid } = IOSConfig.XcodeUtils.getApplicationNativeTarget({ project: proje, projectName: projeAdi });
   const hedefDizin = path.join(platformProjeKoku, projeAdi);
   fs.mkdirSync(hedefDizin, { recursive: true });
   let sonuc = proje;
-  for (const ad of ANA_FONTLAR) {
-    fs.copyFileSync(FONT_KAYNAKLARI[ad], path.join(hedefDizin, ad));
+  for (const ad of Object.keys(KAYNAKLAR)) {
+    fs.copyFileSync(KAYNAKLAR[ad], path.join(hedefDizin, ad));
     const dosyaYolu = `${projeAdi}/${ad}`;
     if (sonuc.hasFile(dosyaYolu)) continue;
     sonuc = IOSConfig.XcodeUtils.addResourceFileToGroup({
@@ -207,7 +217,7 @@ function withSiriKisayollari(config, secenekler = {}) {
   const projeli = withXcodeProject(config, (mod) => {
     const { proje: kaynakli, projeAdi } = kaynaklariEkle(mod.modResults, mod.modRequest);
     const yerelli = yerellestirmeleriEkle(kaynakli, mod.modRequest, projeAdi, diller);
-    const proje = fontlariEkle(yerelli, mod.modRequest.platformProjectRoot, projeAdi);
+    const proje = dosyalariEkle(yerelli, mod.modRequest.platformProjectRoot, projeAdi);
     gelistirmeBolgesiniAyarla(proje, diller);
     appIntentsZayifBagla(proje, projeAdi);
     mod.modResults = proje;
@@ -222,5 +232,6 @@ function withSiriKisayollari(config, secenekler = {}) {
 module.exports = withSiriKisayollari;
 module.exports.FONT_KAYNAKLARI = FONT_KAYNAKLARI;
 module.exports.ANA_FONTLAR = ANA_FONTLAR;
+module.exports.KAYNAKLAR = KAYNAKLAR;
 module.exports.fontlariPlisteEkle = fontlariPlisteEkle;
-module.exports.fontlariEkle = fontlariEkle;
+module.exports.dosyalariEkle = dosyalariEkle;

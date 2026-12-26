@@ -109,6 +109,12 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
       },
     },
   },
+  an: {
+    namazda: 'ߊߟߎ߫ ߓߍ߫ ߛߊߟߌ ߟߊ߫',
+    camide: 'ߊߟߎ߫ ߓߍ߫ ߕߌ߲ߓߌߘߌ߲ߘߊ ߟߊ߫',
+    baslik: 'ߕߎ߬ߡߊ߬ ߓߟߏߡߊߞߊ߬ߣߍ߲ ߠߎ߬',
+    durumYazisi: 'ߞߊ߬ߢߊ ߛߓߍߟߌ',
+  },
   onay: {
     baslik: 'ߊߟߎ߫ ߟߊ߫ ߞߐߜߐߖߊ ߓߍߣߊ߬ ߦߍߟߍߡߊ',
     metin:

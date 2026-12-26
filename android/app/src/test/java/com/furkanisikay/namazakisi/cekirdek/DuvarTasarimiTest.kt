@@ -168,6 +168,11 @@ class DuvarTasarimiTest {
                 .put("yakinlik", a.foto.yakinlik).put("okunurluk", a.foto.okunurluk),
         )
         .put("saatAlani", a.saatAlani?.let { JSONArray().put(it.ust).put(it.alt) } ?: JSONObject.NULL)
+        .put(
+            "an",
+            JSONObject().put("acik", a.an.acik).put("durum", a.an.durum)
+                .put("kilitY", a.an.kilitY ?: JSONObject.NULL).put("anaY", a.an.anaY ?: JSONObject.NULL),
+        )
 
     private fun ayniMi(beklenen: Any?, gercek: Any?, yol: String) {
         when (beklenen) {

@@ -114,6 +114,12 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
       },
     },
   },
+  an: {
+    namazda: 'لە نوێژدان',
+    camide: 'لە مزگەوتن',
+    baslik: 'ساتە تایبەتەکان',
+    durumYazisi: 'دەقی دۆخ',
+  },
   onay: {
     baslik: 'وێنەی پاشبنەماکەتان دەگۆڕێت',
     metin:

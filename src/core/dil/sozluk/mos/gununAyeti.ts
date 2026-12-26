@@ -109,6 +109,12 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
       },
     },
   },
+  an: {
+    namazda: 'Y bee pʋʋsgẽ',
+    camide: 'Y bee miisrẽ',
+    baslik: 'Wakat toor-toore',
+    durumYazisi: 'Status gʋlsgo',
+  },
   onay: {
     baslik: 'Y ekraan-foto wã na n teega',
     metin:

@@ -109,6 +109,12 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
       },
     },
   },
+  an: {
+    namazda: 'Ao anatin’ny soalat ianao',
+    camide: "Ao amin'ny moske ianao",
+    baslik: 'Fotoana manokana',
+    durumYazisi: 'Soratry ny toe-javatra',
+  },
   onay: {
     baslik: 'Hiova ny sary ambadikao',
     metin:

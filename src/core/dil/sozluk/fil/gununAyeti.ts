@@ -110,6 +110,12 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
       },
     },
   },
+  an: {
+    namazda: 'Nagdarasal kayo',
+    camide: 'Nasa masjid kayo',
+    baslik: 'Mga espesyal na sandali',
+    durumYazisi: 'Teksto ng katayuan',
+  },
   onay: {
     baslik: 'Magbabago ang inyong wallpaper',
     metin:

@@ -26,6 +26,22 @@ internal import ExpoSiriKisayollari
 // Kunye + meal kaynagi (atif) satiri ZORUNLU. Arapca `duvar.arapca` acikken ya da meal yokken
 // Amiri Quran ile cizilir (`GununAyetiKarari.duvardaArapca`). Metinler: kunye/atif yukte etkin
 // dilde; hata metinleri cihaz dilinde (`.lproj`).
+// Ozel anlar (`DuvarAnlari`): cuma, iftar ve bayram yukteki pencerelerden kendiliginden secilir. Namazda
+// ve camide hali saatten bilinmez, iPhone da uygulamaya soylemez: o otomasyonda kullanici `an`i secer.
+@available(iOS 16.0, *)
+enum DuvarAnSecimi: String, AppEnum {
+    case otomatik, namazda, camide
+
+    static let typeDisplayRepresentation = TypeDisplayRepresentation(name: "Özel anlar")
+    static let caseDisplayRepresentations: [DuvarAnSecimi: DisplayRepresentation] = [
+        .otomatik: "Otomatik", .namazda: "Namazdasın", .camide: "Camidesin",
+    ]
+
+    var durum: DuvarAnDurumu {
+        DuvarAnDurumu(namazda: self == .namazda ? .max : nil, camide: self == .camide ? .max : nil)
+    }
+}
+
 @available(iOS 16.0, *)
 struct GununAyetiGorseliIntent: AppIntent {
     static let title: LocalizedStringResource = "Günün ayeti görseli"
@@ -33,6 +49,9 @@ struct GununAyetiGorseliIntent: AppIntent {
         "Bugünün ayetini ekranınızın boyutunda bir görsel olarak verir. Kısayollar'da Duvar Kâğıdını Ayarla adımıyla kullanabilirsiniz."
     )
     static let openAppWhenRun: Bool = false
+
+    @Parameter(title: "Özel anlar", default: .otomatik)
+    var an: DuvarAnSecimi
 
     func perform() async throws -> some IntentResult & ReturnsValue<IntentFile> {
         let ham = SiriDeposu.varsayilan.gununAyetiJson()
@@ -43,7 +62,8 @@ struct GununAyetiGorseliIntent: AppIntent {
         }
         let metin = yuk.metin
         let ek = GununAyetiKarari.duvarEki(ham)
-        let png = await MainActor.run { GununAyetiGorseli.png(kayit: kayit, metin: metin, ek: ek, simdiMs: simdi) }
+        let icerik = DuvarAnlari.etkin(ek, simdiMs: simdi, durum: an.durum)
+        let png = await MainActor.run { GununAyetiGorseli.png(kayit: kayit, an: icerik, metin: metin, ek: ek, simdiMs: simdi) }
         guard let png else { throw GununAyetiGorseliHatasi.cizilemedi }
         return .result(value: IntentFile(data: png, filename: "gunun-ayeti-\(kayit.gun).png", type: .png))
     }
@@ -67,14 +87,22 @@ enum GununAyetiGorseliHatasi: Error, CustomLocalizedStringResourceConvertible {
 enum GununAyetiGorseli {
     /// Ekranin dikey piksel boyutunda PNG (`UIScreen` ana aktorde okunur).
     @MainActor
-    static func png(kayit: GununAyetiKaydi, metin: GununAyetiMetinleri, ek: GununAyetiDuvarEki, simdiMs: Int64) -> Data? {
+    static func png(kayit: GununAyetiKaydi, an: DuvarAnIcerigi?, metin: GununAyetiMetinleri, ek: GununAyetiDuvarEki, simdiMs: Int64) -> Data? {
         let ekran = etkinEkran()
         // `nativeBounds` yonelimden bagimsiz DIKEY piksel; nokta = piksel / nativeScale.
         let olcek = max(ekran.nativeScale, 1)
         let boyut = CGSize(width: ekran.nativeBounds.width / olcek, height: ekran.nativeBounds.height / olcek)
         guard boyut.width > 0, boyut.height > 0 else { return nil }
         DuvarYazitipleri.kaydet()
-        let gorsel = DuvarCizici(kayit: kayit, metin: metin, ek: ek, simdiMs: simdiMs, boyut: boyut, olcek: olcek).ciz()
+        let anGorseli = an.flatMap { icerik -> UIImage? in
+            // Sus yok: sahnenin kendisi yeter.
+            var duvar = ek.duvar
+            duvar.sus.tur = "yok"
+            let anEki = GununAyetiDuvarEki(duvar: duvar, sahneler: [:], vakitler: [:], anlar: ek.anlar)
+            return DuvarCizici(kayit: icerik.kayit, metin: metin, ek: anEki, simdiMs: simdiMs, boyut: boyut, olcek: olcek).anCiz(icerik)
+        }
+        // Sahne resmi okunamazsa gunun ayeti cizilir.
+        let gorsel = anGorseli ?? DuvarCizici(kayit: kayit, metin: metin, ek: ek, simdiMs: simdiMs, boyut: boyut, olcek: olcek).ciz()
         guard let png = gorsel.pngData() else { return nil }
         // Kilit gorseli (`kilit`/`ikisi`) uretildiginde kucuk kopyasi saklanir: kullanici kilit ekrani
         // goruntusunden saat alanini olcerken (`kilitEkraniProfili`) karsilastirma referansi budur.
@@ -308,14 +336,86 @@ private struct DuvarCizici {
             let ctx = baglam.cgContext
             zeminCiz(ctx, zemin, kutuKesri: kutuKesri)
             susCiz(ctx, zemin: zemin, renk: renkler, kutu: kutu)
-            if let perde {
-                // Fotografta okunurluk perdesi: yazi kutusunun her yanindan `perdePay` tasan, kesin kenarli dolgu.
-                let pay = CGFloat(DuvarCizim.perdePay) * W
-                perde.setFill()
-                UIBezierPath(roundedRect: kutu.insetBy(dx: -pay, dy: -pay), cornerRadius: CGFloat(DuvarCizim.perdeYaricap) * W).fill()
-            }
+            if let perde { perdeCiz(kutu, perde) }
             blokCiz(ctx, blok, ust: kutu.minY, renk: renkler)
         }
+    }
+
+    /// Anin gorseli: sahne resmi → yazi konuya degiyorsa perde → ayet ve durum yazisi. Kullanici yaziyi
+    /// tasidiysa ayetten ayri kendi yerinde, tasimadiysa ya da sigmiyorsa ayetin ustunde, ayni blokta.
+    /// Kotlin `DuvarKagidiCizici.anCiz` ikizi. Resim pakette yoksa nil.
+    func anCiz(_ an: DuvarAnIcerigi) -> UIImage? {
+        guard let yol = Bundle.main.path(forResource: "duvar-an-\(an.an.resim)", ofType: "webp"), let resim = UIImage(contentsOfFile: yol) else {
+            return nil
+        }
+        let kilit = ekranAdi == "kilit"
+        let bantlar = DuvarTasarimi.bantlar("ios", ekranAdi, saatAlani: ayar.saatAlani)
+        let konu = DuvarAnlari.konuUstu(Double(W), Double(H))
+        let tasindi = (kilit ? ayar.yazi.kilitY : ayar.yazi.anaY) != nil
+        let dar = tasindi ? [] : DuvarAnlari.konuUstuBantlar(bantlar, konu)
+        let renkler = Renkler(tek: .white)
+
+        let durum = ayar.an.durum && !an.durum.trimmingCharacters(in: .whitespaces).isEmpty ? an.durum : nil
+        let durumMerkezi = kilit ? ayar.an.kilitY : ayar.an.anaY
+        var (blok, ust) = yerlestir(renk: renkler, darBantlar: dar, durum: durumMerkezi == nil ? durum : nil)
+        var ayri: (NSAttributedString, CGRect)?
+        if let durum, let durumMerkezi {
+            let m = durumParcasi(durum, o: s * CGFloat(ayar.yazi.olcek))
+            if let y = DuvarAnlari.durumYeri(
+                durumMerkezi, Double(m.1 / H), bantlar, ayetUst: ust, ayetAlt: ust + Double(blok.yukseklik / H)
+            ) {
+                ayri = (m.0, CGRect(x: yanBosluk, y: CGFloat(y) * H, width: icGenislik, height: m.1))
+            } else {
+                (blok, ust) = yerlestir(renk: renkler, darBantlar: dar, durum: durum)
+            }
+        }
+        let ayetKutusu = CGRect(x: yanBosluk, y: CGFloat(ust) * H, width: icGenislik, height: blok.yukseklik)
+
+        let bicim = UIGraphicsImageRendererFormat()
+        bicim.scale = olcek
+        bicim.opaque = true
+        bicim.preferredRange = .standard
+        return UIGraphicsImageRenderer(size: boyut, format: bicim).image { baglam in
+            let yer = DuvarAnlari.resimYeri(Double(W), Double(H))
+            resim.draw(in: CGRect(x: yer.x, y: yer.y, width: yer.genislik, height: yer.yukseklik))
+            // Durum yazisinin perdesi yazi kadardir; butun satiri kaplayan serit sahneyi boler.
+            for kutu in [ayetKutusu] + (ayri.map { [yaziSiniri($0.0, $0.1)] } ?? []) where DuvarAnlari.konuyaDegiyor(Double(kutu.maxY / H), konu) {
+                perdeCiz(kutu, UIColor.black.withAlphaComponent(CGFloat(DuvarAnlari.perde)))
+            }
+            blokCiz(baglam.cgContext, blok, ust: ayetKutusu.minY, renk: renkler)
+            if let (dizgi, kutu) = ayri { metinCiz(dizgi, kutu) }
+        }
+    }
+
+    /// Yazi kutusunun her yanindan `perdePay` tasan, kesin kenarli dolgu.
+    private func perdeCiz(_ kutu: CGRect, _ renk: UIColor) {
+        let pay = CGFloat(DuvarCizim.perdePay) * W
+        renk.setFill()
+        UIBezierPath(roundedRect: kutu.insetBy(dx: -pay, dy: -pay), cornerRadius: CGFloat(DuvarCizim.perdeYaricap) * W).fill()
+    }
+
+    /// Kutunun icinde yazinin gercekten kapladigi yatay aralik (hizaya gore), kutunun yuksekligiyle.
+    private func yaziSiniri(_ dizgi: NSAttributedString, _ kutu: CGRect) -> CGRect {
+        let en = min(kutu.width, ceil(dizgi.boundingRect(
+            with: CGSize(width: kutu.width, height: .greatestFiniteMagnitude), options: [.usesLineFragmentOrigin, .usesFontLeading], context: nil
+        ).width))
+        return CGRect(x: yatayMerkez(genislik: en) - en / 2, y: kutu.minY, width: en, height: kutu.height)
+    }
+
+    private func metinCiz(_ dizgi: NSAttributedString, _ kutu: CGRect) {
+        dizgi.draw(
+            with: CGRect(x: kutu.minX, y: kutu.minY, width: kutu.width, height: kutu.height + 2),
+            options: [.usesLineFragmentOrigin, .usesFontLeading], context: nil
+        )
+    }
+
+    /// Durum yazisi; `o` = ekran olcegi × kullanici olcegi × kucultme.
+    private func durumParcasi(_ durum: String, o: CGFloat) -> (NSAttributedString, CGFloat) {
+        let boy = CGFloat(DuvarAnlari.durumBoyut) * o
+        return metinParcasi(
+            durum, yazitipi: UIFont.systemFont(ofSize: boy, weight: .medium), renk: renk(hex: DuvarAnlari.durumRenk),
+            sagdanSola: sagdanSola, satir: boy * CGFloat(DuvarAnlari.durumSatir)
+        )
     }
 
     private func zeminCoz() -> Zemin {
@@ -343,17 +443,22 @@ private struct DuvarCizici {
 
     /// (Arapca | yildiz susunde kucuk yildiz) + meal + kunye + atif; olculer 412 tasarim px × `s` ×
     /// kullanici olcegi × kucultme `carpan`.
-    private func blokKur(arapca: Bool, carpan: CGFloat, renk: Renkler) -> Blok {
+    private func blokKur(arapca: Bool, carpan: CGFloat, renk: Renkler, durum: String? = nil) -> Blok {
         let c = DuvarCizim.self
         let o = s * CGFloat(ayar.yazi.olcek) * carpan
         var parcalar: [Parca] = []
+        if let durum {
+            let d = durumParcasi(durum, o: o)
+            parcalar.append(Parca(ustBosluk: 0, yukseklik: d.1, tur: .metin(d.0)))
+        }
+        let ilkUst = durum == nil ? 0 : CGFloat(DuvarAnlari.durumAlt) * o
         let kucukYildiz = !arapca && ayar.sus.tur == "yildiz"
         if arapca {
             let boy = CGFloat(c.arapca) * o
             let ar = metinParcasi(
                 kayit.ar, yazitipi: DuvarYazitipleri.arapca(boy), renk: renk.metin, sagdanSola: true, satir: boy * CGFloat(c.arapcaSatir)
             )
-            parcalar.append(Parca(ustBosluk: 0, yukseklik: ar.1, tur: .metin(ar.0)))
+            parcalar.append(Parca(ustBosluk: ilkUst, yukseklik: ar.1, tur: .metin(ar.0)))
         } else if kucukYildiz {
             // Yildiz susunde, Arapca yokken mealin ustunde kucuk sekiz koseli yildiz (daire yok).
             parcalar.append(Parca(ustBosluk: 0, yukseklik: CGFloat(c.kucukYildiz) * o, tur: .yildiz))
@@ -365,7 +470,7 @@ private struct DuvarCizici {
                 meal, yazitipi: DuvarYazitipleri.meal(tip, boy), renk: renk.metin, sagdanSola: sagdanSola, satir: boy * CGFloat(c.mealSatir)
             )
             let ust = arapca ? c.mealUstArapcali : (kucukYildiz ? c.mealUstYildizli : 0)
-            parcalar.append(Parca(ustBosluk: CGFloat(ust) * o, yukseklik: m.1, tur: .metin(m.0)))
+            parcalar.append(Parca(ustBosluk: CGFloat(ust) * o + (arapca ? 0 : ilkUst), yukseklik: m.1, tur: .metin(m.0)))
         }
         let kunyeBoyu = CGFloat(c.kunye) * o
         let kunye = metinParcasi(
@@ -417,25 +522,25 @@ private struct DuvarCizici {
         }
     }
 
-    /// Istenen merkeze en yakin izinli banda yerlestirir; sigmazsa %6 adimla kucultur, en kucukte
+    /// `darBantlar` (anda konunun ustu) once denenir. Istenen merkeze en yakin izinli banda yerlestirir; sigmazsa %6 adimla kucultur, en kucukte
     /// Arapcayi dusurup (meal varsa) baştan dener (Android ile ayni). Hic sigmazsa en buyuk bantta,
     /// ekranda kalacak sekilde cizer (gorsel HER ZAMAN uretilir). Doner: blok + ust kenar (kesir).
-    private func yerlestir(renk: Renkler) -> (Blok, Double) {
+    private func yerlestir(renk: Renkler, darBantlar: [DuvarBandi] = [], durum: String? = nil) -> (Blok, Double) {
         // Kilitte bantlar = dis sinir eksi saat alani (olculmemisse iPhone varsayilani = eski tablo).
         let bantlar = DuvarTasarimi.bantlar("ios", ekranAdi, saatAlani: ayar.saatAlani)
         let merkez = DuvarTasarimi.yaziMerkezi(ayar.yazi, ekran: ekranAdi)
-        let arapca = GununAyetiKarari.duvardaArapca(kayit, ayar: ayar)
-        var denemeler = [arapca]
-        if arapca && kayit.meal != nil { denemeler.append(false) }
+        let asamalar = DuvarAnlari.asamalar(
+            arapca: ayar.arapca, mealVar: kayit.meal != nil, merkez: merkez, bantlar: bantlar, darBantlar: darBantlar
+        )
         var son: Blok?
-        for arapcaIle in denemeler {
-            for carpan in DuvarTasarimi.kucultmeAdimlari() {
-                let b = blokKur(arapca: arapcaIle, carpan: CGFloat(carpan), renk: renk)
+        for a in asamalar {
+            for carpan in a.adimlar {
+                let b = blokKur(arapca: a.arapca, carpan: CGFloat(carpan), renk: renk, durum: durum)
                 son = b
-                if let y = DuvarTasarimi.yaziYerlesimi(merkez, Double(b.yukseklik / H), bantlar) { return (b, y.ust) }
+                if let y = DuvarTasarimi.yaziYerlesimi(a.merkez, Double(b.yukseklik / H), a.bantlar) { return (b, y.ust) }
             }
         }
-        let b = son ?? blokKur(arapca: false, carpan: 0.58, renk: renk)
+        let b = son ?? blokKur(arapca: false, carpan: 0.58, renk: renk, durum: durum)
         let bant = bantlar.max { ($0.alt - $0.ust) < ($1.alt - $1.ust) } ?? DuvarBandi(ust: 0.07, alt: 0.86)
         return (b, max(0.02, min(bant.ust, 0.98 - Double(b.yukseklik / H))))
     }
@@ -454,10 +559,7 @@ private struct DuvarCizici {
             y += p.ustBosluk
             switch p.tur {
             case let .metin(dizgi):
-                dizgi.draw(
-                    with: CGRect(x: yanBosluk, y: y, width: icGenislik, height: p.yukseklik + 2),
-                    options: [.usesLineFragmentOrigin, .usesFontLeading], context: nil
-                )
+                metinCiz(dizgi, CGRect(x: yanBosluk, y: y, width: icGenislik, height: p.yukseklik))
             case .yildiz:
                 let birim = p.yukseklik / 24
                 yildizCiz(

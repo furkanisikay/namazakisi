@@ -108,6 +108,12 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
       },
     },
   },
+  an: {
+    namazda: '您正在礼拜',
+    camide: '您在清真寺',
+    baslik: '特别时刻',
+    durumYazisi: '状态文字',
+  },
   onay: {
     baslik: '您的壁纸将被更换',
     metin: '每天晨礼时，每日经文会出现在您的锁屏上。应用无法保留您当前的壁纸: 如果关闭此功能，需从图库中重新选择。',

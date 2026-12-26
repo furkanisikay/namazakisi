@@ -4655,6 +4655,2126 @@
    }
   ]
  },
+ "an": {
+  "resim": {
+   "genislik": 1080,
+   "yukseklik": 2400,
+   "konuUst": 0.61
+  },
+  "perde": 0.5,
+  "durum": {
+   "boyut": 17,
+   "satir": 1.3,
+   "alt": 12,
+   "renk": "#FFE3A6"
+  },
+  "darAdimlar": [
+   1,
+   0.94,
+   0.88,
+   0.82,
+   0.76,
+   0.7
+  ],
+  "saat": {
+   "orta": [
+    0.33,
+    0.65
+   ],
+   "ust": [
+    0.08,
+    0.33
+   ],
+   "ustSinir": 0.135,
+   "ortaMarkalar": [
+    "google",
+    "Android",
+    "motorola",
+    "Sony",
+    "Nokia",
+    "Fairphone"
+   ]
+  },
+  "saatBantlari": [
+   {
+    "ekran": "kilit",
+    "marka": "google",
+    "saatAlani": null,
+    "beklenen": [
+     [
+      0.135,
+      0.33
+     ],
+     [
+      0.65,
+      0.84
+     ]
+    ]
+   },
+   {
+    "ekran": "kilit",
+    "marka": "google",
+    "saatAlani": [
+     0.26,
+     0.64
+    ],
+    "beklenen": [
+     [
+      0.135,
+      0.26
+     ],
+     [
+      0.64,
+      0.84
+     ]
+    ]
+   },
+   {
+    "ekran": "kilit",
+    "marka": "google",
+    "saatAlani": [
+     0.1,
+     0.3
+    ],
+    "beklenen": [
+     [
+      0.3,
+      0.84
+     ]
+    ]
+   },
+   {
+    "ekran": "kilit",
+    "marka": "google",
+    "saatAlani": [
+     0.14,
+     0.7
+    ],
+    "beklenen": [
+     [
+      0.7,
+      0.84
+     ]
+    ]
+   },
+   {
+    "ekran": "kilit",
+    "marka": "samsung",
+    "saatAlani": null,
+    "beklenen": [
+     [
+      0.33,
+      0.84
+     ]
+    ]
+   },
+   {
+    "ekran": "kilit",
+    "marka": "samsung",
+    "saatAlani": [
+     0.26,
+     0.64
+    ],
+    "beklenen": [
+     [
+      0.135,
+      0.26
+     ],
+     [
+      0.64,
+      0.84
+     ]
+    ]
+   },
+   {
+    "ekran": "kilit",
+    "marka": "samsung",
+    "saatAlani": [
+     0.1,
+     0.3
+    ],
+    "beklenen": [
+     [
+      0.3,
+      0.84
+     ]
+    ]
+   },
+   {
+    "ekran": "kilit",
+    "marka": "samsung",
+    "saatAlani": [
+     0.14,
+     0.7
+    ],
+    "beklenen": [
+     [
+      0.7,
+      0.84
+     ]
+    ]
+   },
+   {
+    "ekran": "kilit",
+    "marka": "",
+    "saatAlani": null,
+    "beklenen": [
+     [
+      0.33,
+      0.84
+     ]
+    ]
+   },
+   {
+    "ekran": "kilit",
+    "marka": "",
+    "saatAlani": [
+     0.26,
+     0.64
+    ],
+    "beklenen": [
+     [
+      0.135,
+      0.26
+     ],
+     [
+      0.64,
+      0.84
+     ]
+    ]
+   },
+   {
+    "ekran": "kilit",
+    "marka": "",
+    "saatAlani": [
+     0.1,
+     0.3
+    ],
+    "beklenen": [
+     [
+      0.3,
+      0.84
+     ]
+    ]
+   },
+   {
+    "ekran": "kilit",
+    "marka": "",
+    "saatAlani": [
+     0.14,
+     0.7
+    ],
+    "beklenen": [
+     [
+      0.7,
+      0.84
+     ]
+    ]
+   },
+   {
+    "ekran": "ana",
+    "marka": "google",
+    "saatAlani": null,
+    "beklenen": [
+     [
+      0.07,
+      0.88
+     ]
+    ]
+   },
+   {
+    "ekran": "ana",
+    "marka": "google",
+    "saatAlani": [
+     0.26,
+     0.64
+    ],
+    "beklenen": [
+     [
+      0.07,
+      0.88
+     ]
+    ]
+   },
+   {
+    "ekran": "ana",
+    "marka": "google",
+    "saatAlani": [
+     0.1,
+     0.3
+    ],
+    "beklenen": [
+     [
+      0.07,
+      0.88
+     ]
+    ]
+   },
+   {
+    "ekran": "ana",
+    "marka": "google",
+    "saatAlani": [
+     0.14,
+     0.7
+    ],
+    "beklenen": [
+     [
+      0.07,
+      0.88
+     ]
+    ]
+   },
+   {
+    "ekran": "ana",
+    "marka": "samsung",
+    "saatAlani": null,
+    "beklenen": [
+     [
+      0.07,
+      0.88
+     ]
+    ]
+   },
+   {
+    "ekran": "ana",
+    "marka": "samsung",
+    "saatAlani": [
+     0.26,
+     0.64
+    ],
+    "beklenen": [
+     [
+      0.07,
+      0.88
+     ]
+    ]
+   },
+   {
+    "ekran": "ana",
+    "marka": "samsung",
+    "saatAlani": [
+     0.1,
+     0.3
+    ],
+    "beklenen": [
+     [
+      0.07,
+      0.88
+     ]
+    ]
+   },
+   {
+    "ekran": "ana",
+    "marka": "samsung",
+    "saatAlani": [
+     0.14,
+     0.7
+    ],
+    "beklenen": [
+     [
+      0.07,
+      0.88
+     ]
+    ]
+   },
+   {
+    "ekran": "ana",
+    "marka": "",
+    "saatAlani": null,
+    "beklenen": [
+     [
+      0.07,
+      0.88
+     ]
+    ]
+   },
+   {
+    "ekran": "ana",
+    "marka": "",
+    "saatAlani": [
+     0.26,
+     0.64
+    ],
+    "beklenen": [
+     [
+      0.07,
+      0.88
+     ]
+    ]
+   },
+   {
+    "ekran": "ana",
+    "marka": "",
+    "saatAlani": [
+     0.1,
+     0.3
+    ],
+    "beklenen": [
+     [
+      0.07,
+      0.88
+     ]
+    ]
+   },
+   {
+    "ekran": "ana",
+    "marka": "",
+    "saatAlani": [
+     0.14,
+     0.7
+    ],
+    "beklenen": [
+     [
+      0.07,
+      0.88
+     ]
+    ]
+   }
+  ],
+  "secim": [
+   {
+    "simdi": 1798171140000,
+    "durum": {
+     "namazda": null,
+     "camide": null,
+     "camideCuma": false
+    },
+    "beklenen": null,
+    "sinir": 1798171200000
+   },
+   {
+    "simdi": 1798171200000,
+    "durum": {
+     "namazda": null,
+     "camide": null,
+     "camideCuma": false
+    },
+    "beklenen": "bayram",
+    "sinir": 1798186500000
+   },
+   {
+    "simdi": 1798186500000,
+    "durum": {
+     "namazda": null,
+     "camide": null,
+     "camideCuma": false
+    },
+    "beklenen": "cuma",
+    "sinir": 1798191600000
+   },
+   {
+    "simdi": 1798189200000,
+    "durum": {
+     "namazda": null,
+     "camide": null,
+     "camideCuma": false
+    },
+    "beklenen": "cuma",
+    "sinir": 1798191600000
+   },
+   {
+    "simdi": 1798191540000,
+    "durum": {
+     "namazda": null,
+     "camide": null,
+     "camideCuma": false
+    },
+    "beklenen": "cuma",
+    "sinir": 1798191600000
+   },
+   {
+    "simdi": 1798191600000,
+    "durum": {
+     "namazda": null,
+     "camide": null,
+     "camideCuma": false
+    },
+    "beklenen": "cikis",
+    "sinir": 1798195200000
+   },
+   {
+    "simdi": 1798195200000,
+    "durum": {
+     "namazda": null,
+     "camide": null,
+     "camideCuma": false
+    },
+    "beklenen": "bayram",
+    "sinir": 1798213200000
+   },
+   {
+    "simdi": 1798213200000,
+    "durum": {
+     "namazda": null,
+     "camide": null,
+     "camideCuma": false
+    },
+    "beklenen": "iftar",
+    "sinir": 1798215900000
+   },
+   {
+    "simdi": 1798215840000,
+    "durum": {
+     "namazda": null,
+     "camide": null,
+     "camideCuma": false
+    },
+    "beklenen": "iftar",
+    "sinir": 1798215900000
+   },
+   {
+    "simdi": 1798215900000,
+    "durum": {
+     "namazda": null,
+     "camide": null,
+     "camideCuma": false
+    },
+    "beklenen": null,
+    "sinir": null
+   },
+   {
+    "simdi": 1798171140000,
+    "durum": {
+     "namazda": 1798189800000,
+     "camide": null,
+     "camideCuma": false
+    },
+    "beklenen": "namazda",
+    "sinir": 1798171200000
+   },
+   {
+    "simdi": 1798171200000,
+    "durum": {
+     "namazda": 1798189800000,
+     "camide": null,
+     "camideCuma": false
+    },
+    "beklenen": "namazda",
+    "sinir": 1798186500000
+   },
+   {
+    "simdi": 1798186500000,
+    "durum": {
+     "namazda": 1798189800000,
+     "camide": null,
+     "camideCuma": false
+    },
+    "beklenen": "cuma",
+    "sinir": 1798189800000
+   },
+   {
+    "simdi": 1798189200000,
+    "durum": {
+     "namazda": 1798189800000,
+     "camide": null,
+     "camideCuma": false
+    },
+    "beklenen": "cuma",
+    "sinir": 1798189800000
+   },
+   {
+    "simdi": 1798191540000,
+    "durum": {
+     "namazda": 1798189800000,
+     "camide": null,
+     "camideCuma": false
+    },
+    "beklenen": "cuma",
+    "sinir": 1798191600000
+   },
+   {
+    "simdi": 1798191600000,
+    "durum": {
+     "namazda": 1798189800000,
+     "camide": null,
+     "camideCuma": false
+    },
+    "beklenen": "cikis",
+    "sinir": 1798195200000
+   },
+   {
+    "simdi": 1798195200000,
+    "durum": {
+     "namazda": 1798189800000,
+     "camide": null,
+     "camideCuma": false
+    },
+    "beklenen": "bayram",
+    "sinir": 1798213200000
+   },
+   {
+    "simdi": 1798213200000,
+    "durum": {
+     "namazda": 1798189800000,
+     "camide": null,
+     "camideCuma": false
+    },
+    "beklenen": "iftar",
+    "sinir": 1798215900000
+   },
+   {
+    "simdi": 1798215840000,
+    "durum": {
+     "namazda": 1798189800000,
+     "camide": null,
+     "camideCuma": false
+    },
+    "beklenen": "iftar",
+    "sinir": 1798215900000
+   },
+   {
+    "simdi": 1798215900000,
+    "durum": {
+     "namazda": 1798189800000,
+     "camide": null,
+     "camideCuma": false
+    },
+    "beklenen": null,
+    "sinir": null
+   },
+   {
+    "simdi": 1798171140000,
+    "durum": {
+     "namazda": 1798189800000,
+     "camide": 1798191000000,
+     "camideCuma": false
+    },
+    "beklenen": "camide",
+    "sinir": 1798171200000
+   },
+   {
+    "simdi": 1798171200000,
+    "durum": {
+     "namazda": 1798189800000,
+     "camide": 1798191000000,
+     "camideCuma": false
+    },
+    "beklenen": "camide",
+    "sinir": 1798186500000
+   },
+   {
+    "simdi": 1798186500000,
+    "durum": {
+     "namazda": 1798189800000,
+     "camide": 1798191000000,
+     "camideCuma": false
+    },
+    "beklenen": "cuma",
+    "sinir": 1798189800000
+   },
+   {
+    "simdi": 1798189200000,
+    "durum": {
+     "namazda": 1798189800000,
+     "camide": 1798191000000,
+     "camideCuma": false
+    },
+    "beklenen": "cuma",
+    "sinir": 1798189800000
+   },
+   {
+    "simdi": 1798191540000,
+    "durum": {
+     "namazda": 1798189800000,
+     "camide": 1798191000000,
+     "camideCuma": false
+    },
+    "beklenen": "cuma",
+    "sinir": 1798191600000
+   },
+   {
+    "simdi": 1798191600000,
+    "durum": {
+     "namazda": 1798189800000,
+     "camide": 1798191000000,
+     "camideCuma": false
+    },
+    "beklenen": "cikis",
+    "sinir": 1798195200000
+   },
+   {
+    "simdi": 1798195200000,
+    "durum": {
+     "namazda": 1798189800000,
+     "camide": 1798191000000,
+     "camideCuma": false
+    },
+    "beklenen": "bayram",
+    "sinir": 1798213200000
+   },
+   {
+    "simdi": 1798213200000,
+    "durum": {
+     "namazda": 1798189800000,
+     "camide": 1798191000000,
+     "camideCuma": false
+    },
+    "beklenen": "iftar",
+    "sinir": 1798215900000
+   },
+   {
+    "simdi": 1798215840000,
+    "durum": {
+     "namazda": 1798189800000,
+     "camide": 1798191000000,
+     "camideCuma": false
+    },
+    "beklenen": "iftar",
+    "sinir": 1798215900000
+   },
+   {
+    "simdi": 1798215900000,
+    "durum": {
+     "namazda": 1798189800000,
+     "camide": 1798191000000,
+     "camideCuma": false
+    },
+    "beklenen": null,
+    "sinir": null
+   },
+   {
+    "simdi": 1798171140000,
+    "durum": {
+     "namazda": null,
+     "camide": 1798219200000,
+     "camideCuma": true
+    },
+    "beklenen": "cuma",
+    "sinir": 1798171200000
+   },
+   {
+    "simdi": 1798171200000,
+    "durum": {
+     "namazda": null,
+     "camide": 1798219200000,
+     "camideCuma": true
+    },
+    "beklenen": "cuma",
+    "sinir": 1798186500000
+   },
+   {
+    "simdi": 1798186500000,
+    "durum": {
+     "namazda": null,
+     "camide": 1798219200000,
+     "camideCuma": true
+    },
+    "beklenen": "cuma",
+    "sinir": 1798191600000
+   },
+   {
+    "simdi": 1798189200000,
+    "durum": {
+     "namazda": null,
+     "camide": 1798219200000,
+     "camideCuma": true
+    },
+    "beklenen": "cuma",
+    "sinir": 1798191600000
+   },
+   {
+    "simdi": 1798191540000,
+    "durum": {
+     "namazda": null,
+     "camide": 1798219200000,
+     "camideCuma": true
+    },
+    "beklenen": "cuma",
+    "sinir": 1798191600000
+   },
+   {
+    "simdi": 1798191600000,
+    "durum": {
+     "namazda": null,
+     "camide": 1798219200000,
+     "camideCuma": true
+    },
+    "beklenen": "cuma",
+    "sinir": 1798195200000
+   },
+   {
+    "simdi": 1798195200000,
+    "durum": {
+     "namazda": null,
+     "camide": 1798219200000,
+     "camideCuma": true
+    },
+    "beklenen": "cuma",
+    "sinir": 1798213200000
+   },
+   {
+    "simdi": 1798213200000,
+    "durum": {
+     "namazda": null,
+     "camide": 1798219200000,
+     "camideCuma": true
+    },
+    "beklenen": "cuma",
+    "sinir": 1798215900000
+   },
+   {
+    "simdi": 1798215840000,
+    "durum": {
+     "namazda": null,
+     "camide": 1798219200000,
+     "camideCuma": true
+    },
+    "beklenen": "cuma",
+    "sinir": 1798215900000
+   },
+   {
+    "simdi": 1798215900000,
+    "durum": {
+     "namazda": null,
+     "camide": 1798219200000,
+     "camideCuma": true
+    },
+    "beklenen": "cuma",
+    "sinir": 1798219200000
+   },
+   {
+    "simdi": 1798171140000,
+    "durum": {
+     "namazda": 1798165200000,
+     "camide": 1798165200000,
+     "camideCuma": false
+    },
+    "beklenen": null,
+    "sinir": 1798171200000
+   },
+   {
+    "simdi": 1798171200000,
+    "durum": {
+     "namazda": 1798165200000,
+     "camide": 1798165200000,
+     "camideCuma": false
+    },
+    "beklenen": "bayram",
+    "sinir": 1798186500000
+   },
+   {
+    "simdi": 1798186500000,
+    "durum": {
+     "namazda": 1798165200000,
+     "camide": 1798165200000,
+     "camideCuma": false
+    },
+    "beklenen": "cuma",
+    "sinir": 1798191600000
+   },
+   {
+    "simdi": 1798189200000,
+    "durum": {
+     "namazda": 1798165200000,
+     "camide": 1798165200000,
+     "camideCuma": false
+    },
+    "beklenen": "cuma",
+    "sinir": 1798191600000
+   },
+   {
+    "simdi": 1798191540000,
+    "durum": {
+     "namazda": 1798165200000,
+     "camide": 1798165200000,
+     "camideCuma": false
+    },
+    "beklenen": "cuma",
+    "sinir": 1798191600000
+   },
+   {
+    "simdi": 1798191600000,
+    "durum": {
+     "namazda": 1798165200000,
+     "camide": 1798165200000,
+     "camideCuma": false
+    },
+    "beklenen": "cikis",
+    "sinir": 1798195200000
+   },
+   {
+    "simdi": 1798195200000,
+    "durum": {
+     "namazda": 1798165200000,
+     "camide": 1798165200000,
+     "camideCuma": false
+    },
+    "beklenen": "bayram",
+    "sinir": 1798213200000
+   },
+   {
+    "simdi": 1798213200000,
+    "durum": {
+     "namazda": 1798165200000,
+     "camide": 1798165200000,
+     "camideCuma": false
+    },
+    "beklenen": "iftar",
+    "sinir": 1798215900000
+   },
+   {
+    "simdi": 1798215840000,
+    "durum": {
+     "namazda": 1798165200000,
+     "camide": 1798165200000,
+     "camideCuma": false
+    },
+    "beklenen": "iftar",
+    "sinir": 1798215900000
+   },
+   {
+    "simdi": 1798215900000,
+    "durum": {
+     "namazda": 1798165200000,
+     "camide": 1798165200000,
+     "camideCuma": false
+    },
+    "beklenen": null,
+    "sinir": null
+   }
+  ],
+  "pencereler": [
+   {
+    "an": "bayram",
+    "bas": 1798171200000,
+    "bit": 1798213200000
+   },
+   {
+    "an": "cuma",
+    "bas": 1798186500000,
+    "bit": 1798191600000
+   },
+   {
+    "an": "cikis",
+    "bas": 1798191600000,
+    "bit": 1798195200000
+   },
+   {
+    "an": "iftar",
+    "bas": 1798213200000,
+    "bit": 1798215900000
+   }
+  ],
+  "yer": [
+   {
+    "ekran": [
+     1080,
+     2400
+    ],
+    "resim": {
+     "sol": 0,
+     "ust": 0,
+     "genislik": 1080,
+     "yukseklik": 2400
+    },
+    "konu": 0.61,
+    "bantlar": [
+     [
+      0.08,
+      0.26
+     ],
+     [
+      0.34,
+      0.61
+     ]
+    ]
+   },
+   {
+    "ekran": [
+     1080,
+     1920
+    ],
+    "resim": {
+     "sol": 0,
+     "ust": -480,
+     "genislik": 1080,
+     "yukseklik": 2400
+    },
+    "konu": 0.5125,
+    "bantlar": [
+     [
+      0.08,
+      0.26
+     ],
+     [
+      0.34,
+      0.5125
+     ]
+    ]
+   },
+   {
+    "ekran": [
+     1440,
+     3200
+    ],
+    "resim": {
+     "sol": 0,
+     "ust": 0,
+     "genislik": 1440,
+     "yukseklik": 3200
+    },
+    "konu": 0.61,
+    "bantlar": [
+     [
+      0.08,
+      0.26
+     ],
+     [
+      0.34,
+      0.61
+     ]
+    ]
+   },
+   {
+    "ekran": [
+     1080,
+     2520
+    ],
+    "resim": {
+     "sol": -27,
+     "ust": 0,
+     "genislik": 1134,
+     "yukseklik": 2520
+    },
+    "konu": 0.61,
+    "bantlar": [
+     [
+      0.08,
+      0.26
+     ],
+     [
+      0.34,
+      0.61
+     ]
+    ]
+   },
+   {
+    "ekran": [
+     1600,
+     2560
+    ],
+    "resim": {
+     "sol": 0,
+     "ust": -995.5555555555552,
+     "genislik": 1600,
+     "yukseklik": 3555.555555555555
+    },
+    "konu": 0.45833333333333337,
+    "bantlar": [
+     [
+      0.08,
+      0.26
+     ],
+     [
+      0.34,
+      0.45833333333333337
+     ]
+    ]
+   },
+   {
+    "ekran": [
+     1179,
+     2556
+    ],
+    "resim": {
+     "sol": 0,
+     "ust": -63.999999999999545,
+     "genislik": 1179,
+     "yukseklik": 2619.9999999999995
+    },
+    "konu": 0.6002347417840376,
+    "bantlar": [
+     [
+      0.08,
+      0.26
+     ],
+     [
+      0.34,
+      0.6002347417840376
+     ]
+    ]
+   }
+  ],
+  "asama": [
+   {
+    "arapca": true,
+    "mealVar": true,
+    "merkez": 0.73,
+    "bantlar": [
+     [
+      0.08,
+      0.26
+     ],
+     [
+      0.64,
+      0.84
+     ]
+    ],
+    "adimlar": [
+     1,
+     0.94,
+     0.88,
+     0.82,
+     0.76,
+     0.7,
+     0.64,
+     0.58
+    ],
+    "darBantlar": [],
+    "beklenen": [
+     {
+      "arapca": true,
+      "merkez": 0.73,
+      "bantlar": [
+       [
+        0.08,
+        0.26
+       ],
+       [
+        0.64,
+        0.84
+       ]
+      ],
+      "dar": false
+     },
+     {
+      "arapca": false,
+      "merkez": 0.73,
+      "bantlar": [
+       [
+        0.08,
+        0.26
+       ],
+       [
+        0.64,
+        0.84
+       ]
+      ],
+      "dar": false
+     }
+    ]
+   },
+   {
+    "arapca": true,
+    "mealVar": true,
+    "merkez": 0.73,
+    "bantlar": [
+     [
+      0.08,
+      0.26
+     ],
+     [
+      0.64,
+      0.84
+     ]
+    ],
+    "adimlar": [
+     1,
+     0.94,
+     0.88,
+     0.82,
+     0.76,
+     0.7,
+     0.64,
+     0.58
+    ],
+    "darBantlar": [
+     [
+      0.08,
+      0.26
+     ]
+    ],
+    "beklenen": [
+     {
+      "arapca": true,
+      "merkez": 0.17,
+      "bantlar": [
+       [
+        0.08,
+        0.26
+       ]
+      ],
+      "dar": true
+     },
+     {
+      "arapca": false,
+      "merkez": 0.17,
+      "bantlar": [
+       [
+        0.08,
+        0.26
+       ]
+      ],
+      "dar": true
+     },
+     {
+      "arapca": true,
+      "merkez": 0.73,
+      "bantlar": [
+       [
+        0.08,
+        0.26
+       ],
+       [
+        0.64,
+        0.84
+       ]
+      ],
+      "dar": false
+     },
+     {
+      "arapca": false,
+      "merkez": 0.73,
+      "bantlar": [
+       [
+        0.08,
+        0.26
+       ],
+       [
+        0.64,
+        0.84
+       ]
+      ],
+      "dar": false
+     }
+    ]
+   },
+   {
+    "arapca": true,
+    "mealVar": true,
+    "merkez": 0.73,
+    "bantlar": [
+     [
+      0.08,
+      0.26
+     ],
+     [
+      0.64,
+      0.84
+     ]
+    ],
+    "adimlar": [
+     1,
+     0.94,
+     0.88,
+     0.82,
+     0.76,
+     0.7,
+     0.64,
+     0.58
+    ],
+    "darBantlar": [
+     [
+      0.08,
+      0.2
+     ],
+     [
+      0.3,
+      0.61
+     ]
+    ],
+    "beklenen": [
+     {
+      "arapca": true,
+      "merkez": 0.45499999999999996,
+      "bantlar": [
+       [
+        0.08,
+        0.2
+       ],
+       [
+        0.3,
+        0.61
+       ]
+      ],
+      "dar": true
+     },
+     {
+      "arapca": false,
+      "merkez": 0.45499999999999996,
+      "bantlar": [
+       [
+        0.08,
+        0.2
+       ],
+       [
+        0.3,
+        0.61
+       ]
+      ],
+      "dar": true
+     },
+     {
+      "arapca": true,
+      "merkez": 0.73,
+      "bantlar": [
+       [
+        0.08,
+        0.26
+       ],
+       [
+        0.64,
+        0.84
+       ]
+      ],
+      "dar": false
+     },
+     {
+      "arapca": false,
+      "merkez": 0.73,
+      "bantlar": [
+       [
+        0.08,
+        0.26
+       ],
+       [
+        0.64,
+        0.84
+       ]
+      ],
+      "dar": false
+     }
+    ]
+   },
+   {
+    "arapca": true,
+    "mealVar": false,
+    "merkez": 0.73,
+    "bantlar": [
+     [
+      0.08,
+      0.26
+     ],
+     [
+      0.64,
+      0.84
+     ]
+    ],
+    "adimlar": [
+     1,
+     0.94,
+     0.88,
+     0.82,
+     0.76,
+     0.7,
+     0.64,
+     0.58
+    ],
+    "darBantlar": [],
+    "beklenen": [
+     {
+      "arapca": true,
+      "merkez": 0.73,
+      "bantlar": [
+       [
+        0.08,
+        0.26
+       ],
+       [
+        0.64,
+        0.84
+       ]
+      ],
+      "dar": false
+     }
+    ]
+   },
+   {
+    "arapca": true,
+    "mealVar": false,
+    "merkez": 0.73,
+    "bantlar": [
+     [
+      0.08,
+      0.26
+     ],
+     [
+      0.64,
+      0.84
+     ]
+    ],
+    "adimlar": [
+     1,
+     0.94,
+     0.88,
+     0.82,
+     0.76,
+     0.7,
+     0.64,
+     0.58
+    ],
+    "darBantlar": [
+     [
+      0.08,
+      0.26
+     ]
+    ],
+    "beklenen": [
+     {
+      "arapca": true,
+      "merkez": 0.17,
+      "bantlar": [
+       [
+        0.08,
+        0.26
+       ]
+      ],
+      "dar": true
+     },
+     {
+      "arapca": true,
+      "merkez": 0.73,
+      "bantlar": [
+       [
+        0.08,
+        0.26
+       ],
+       [
+        0.64,
+        0.84
+       ]
+      ],
+      "dar": false
+     }
+    ]
+   },
+   {
+    "arapca": true,
+    "mealVar": false,
+    "merkez": 0.73,
+    "bantlar": [
+     [
+      0.08,
+      0.26
+     ],
+     [
+      0.64,
+      0.84
+     ]
+    ],
+    "adimlar": [
+     1,
+     0.94,
+     0.88,
+     0.82,
+     0.76,
+     0.7,
+     0.64,
+     0.58
+    ],
+    "darBantlar": [
+     [
+      0.08,
+      0.2
+     ],
+     [
+      0.3,
+      0.61
+     ]
+    ],
+    "beklenen": [
+     {
+      "arapca": true,
+      "merkez": 0.45499999999999996,
+      "bantlar": [
+       [
+        0.08,
+        0.2
+       ],
+       [
+        0.3,
+        0.61
+       ]
+      ],
+      "dar": true
+     },
+     {
+      "arapca": true,
+      "merkez": 0.73,
+      "bantlar": [
+       [
+        0.08,
+        0.26
+       ],
+       [
+        0.64,
+        0.84
+       ]
+      ],
+      "dar": false
+     }
+    ]
+   },
+   {
+    "arapca": false,
+    "mealVar": true,
+    "merkez": 0.73,
+    "bantlar": [
+     [
+      0.08,
+      0.26
+     ],
+     [
+      0.64,
+      0.84
+     ]
+    ],
+    "adimlar": [
+     1,
+     0.94,
+     0.88,
+     0.82,
+     0.76,
+     0.7,
+     0.64,
+     0.58
+    ],
+    "darBantlar": [],
+    "beklenen": [
+     {
+      "arapca": false,
+      "merkez": 0.73,
+      "bantlar": [
+       [
+        0.08,
+        0.26
+       ],
+       [
+        0.64,
+        0.84
+       ]
+      ],
+      "dar": false
+     }
+    ]
+   },
+   {
+    "arapca": false,
+    "mealVar": true,
+    "merkez": 0.73,
+    "bantlar": [
+     [
+      0.08,
+      0.26
+     ],
+     [
+      0.64,
+      0.84
+     ]
+    ],
+    "adimlar": [
+     1,
+     0.94,
+     0.88,
+     0.82,
+     0.76,
+     0.7,
+     0.64,
+     0.58
+    ],
+    "darBantlar": [
+     [
+      0.08,
+      0.26
+     ]
+    ],
+    "beklenen": [
+     {
+      "arapca": false,
+      "merkez": 0.17,
+      "bantlar": [
+       [
+        0.08,
+        0.26
+       ]
+      ],
+      "dar": true
+     },
+     {
+      "arapca": false,
+      "merkez": 0.73,
+      "bantlar": [
+       [
+        0.08,
+        0.26
+       ],
+       [
+        0.64,
+        0.84
+       ]
+      ],
+      "dar": false
+     }
+    ]
+   },
+   {
+    "arapca": false,
+    "mealVar": true,
+    "merkez": 0.73,
+    "bantlar": [
+     [
+      0.08,
+      0.26
+     ],
+     [
+      0.64,
+      0.84
+     ]
+    ],
+    "adimlar": [
+     1,
+     0.94,
+     0.88,
+     0.82,
+     0.76,
+     0.7,
+     0.64,
+     0.58
+    ],
+    "darBantlar": [
+     [
+      0.08,
+      0.2
+     ],
+     [
+      0.3,
+      0.61
+     ]
+    ],
+    "beklenen": [
+     {
+      "arapca": false,
+      "merkez": 0.45499999999999996,
+      "bantlar": [
+       [
+        0.08,
+        0.2
+       ],
+       [
+        0.3,
+        0.61
+       ]
+      ],
+      "dar": true
+     },
+     {
+      "arapca": false,
+      "merkez": 0.73,
+      "bantlar": [
+       [
+        0.08,
+        0.26
+       ],
+       [
+        0.64,
+        0.84
+       ]
+      ],
+      "dar": false
+     }
+    ]
+   },
+   {
+    "arapca": false,
+    "mealVar": false,
+    "merkez": 0.73,
+    "bantlar": [
+     [
+      0.08,
+      0.26
+     ],
+     [
+      0.64,
+      0.84
+     ]
+    ],
+    "adimlar": [
+     1,
+     0.94,
+     0.88,
+     0.82,
+     0.76,
+     0.7,
+     0.64,
+     0.58
+    ],
+    "darBantlar": [],
+    "beklenen": [
+     {
+      "arapca": true,
+      "merkez": 0.73,
+      "bantlar": [
+       [
+        0.08,
+        0.26
+       ],
+       [
+        0.64,
+        0.84
+       ]
+      ],
+      "dar": false
+     }
+    ]
+   },
+   {
+    "arapca": false,
+    "mealVar": false,
+    "merkez": 0.73,
+    "bantlar": [
+     [
+      0.08,
+      0.26
+     ],
+     [
+      0.64,
+      0.84
+     ]
+    ],
+    "adimlar": [
+     1,
+     0.94,
+     0.88,
+     0.82,
+     0.76,
+     0.7,
+     0.64,
+     0.58
+    ],
+    "darBantlar": [
+     [
+      0.08,
+      0.26
+     ]
+    ],
+    "beklenen": [
+     {
+      "arapca": true,
+      "merkez": 0.17,
+      "bantlar": [
+       [
+        0.08,
+        0.26
+       ]
+      ],
+      "dar": true
+     },
+     {
+      "arapca": true,
+      "merkez": 0.73,
+      "bantlar": [
+       [
+        0.08,
+        0.26
+       ],
+       [
+        0.64,
+        0.84
+       ]
+      ],
+      "dar": false
+     }
+    ]
+   },
+   {
+    "arapca": false,
+    "mealVar": false,
+    "merkez": 0.73,
+    "bantlar": [
+     [
+      0.08,
+      0.26
+     ],
+     [
+      0.64,
+      0.84
+     ]
+    ],
+    "adimlar": [
+     1,
+     0.94,
+     0.88,
+     0.82,
+     0.76,
+     0.7,
+     0.64,
+     0.58
+    ],
+    "darBantlar": [
+     [
+      0.08,
+      0.2
+     ],
+     [
+      0.3,
+      0.61
+     ]
+    ],
+    "beklenen": [
+     {
+      "arapca": true,
+      "merkez": 0.45499999999999996,
+      "bantlar": [
+       [
+        0.08,
+        0.2
+       ],
+       [
+        0.3,
+        0.61
+       ]
+      ],
+      "dar": true
+     },
+     {
+      "arapca": true,
+      "merkez": 0.73,
+      "bantlar": [
+       [
+        0.08,
+        0.26
+       ],
+       [
+        0.64,
+        0.84
+       ]
+      ],
+      "dar": false
+     }
+    ]
+   }
+  ],
+  "durumYeri": [
+   {
+    "merkez": 0.05,
+    "yukseklik": 0.03,
+    "bantlar": [
+     [
+      0.08,
+      0.26
+     ],
+     [
+      0.64,
+      0.84
+     ]
+    ],
+    "ust": 0.1,
+    "alt": 0.24,
+    "beklenen": 0.64
+   },
+   {
+    "merkez": 0.05,
+    "yukseklik": 0.03,
+    "bantlar": [
+     [
+      0.08,
+      0.26
+     ],
+     [
+      0.64,
+      0.84
+     ]
+    ],
+    "ust": 0.66,
+    "alt": 0.8,
+    "beklenen": 0.08
+   },
+   {
+    "merkez": 0.05,
+    "yukseklik": 0.03,
+    "bantlar": [
+     [
+      0.08,
+      0.26
+     ],
+     [
+      0.64,
+      0.84
+     ]
+    ],
+    "ust": 0.08,
+    "alt": 0.26,
+    "beklenen": 0.64
+   },
+   {
+    "merkez": 0.12,
+    "yukseklik": 0.03,
+    "bantlar": [
+     [
+      0.08,
+      0.26
+     ],
+     [
+      0.64,
+      0.84
+     ]
+    ],
+    "ust": 0.1,
+    "alt": 0.24,
+    "beklenen": 0.64
+   },
+   {
+    "merkez": 0.12,
+    "yukseklik": 0.03,
+    "bantlar": [
+     [
+      0.08,
+      0.26
+     ],
+     [
+      0.64,
+      0.84
+     ]
+    ],
+    "ust": 0.66,
+    "alt": 0.8,
+    "beklenen": 0.105
+   },
+   {
+    "merkez": 0.12,
+    "yukseklik": 0.03,
+    "bantlar": [
+     [
+      0.08,
+      0.26
+     ],
+     [
+      0.64,
+      0.84
+     ]
+    ],
+    "ust": 0.08,
+    "alt": 0.26,
+    "beklenen": 0.64
+   },
+   {
+    "merkez": 0.2,
+    "yukseklik": 0.03,
+    "bantlar": [
+     [
+      0.08,
+      0.26
+     ],
+     [
+      0.64,
+      0.84
+     ]
+    ],
+    "ust": 0.1,
+    "alt": 0.24,
+    "beklenen": 0.64
+   },
+   {
+    "merkez": 0.2,
+    "yukseklik": 0.03,
+    "bantlar": [
+     [
+      0.08,
+      0.26
+     ],
+     [
+      0.64,
+      0.84
+     ]
+    ],
+    "ust": 0.66,
+    "alt": 0.8,
+    "beklenen": 0.185
+   },
+   {
+    "merkez": 0.2,
+    "yukseklik": 0.03,
+    "bantlar": [
+     [
+      0.08,
+      0.26
+     ],
+     [
+      0.64,
+      0.84
+     ]
+    ],
+    "ust": 0.08,
+    "alt": 0.26,
+    "beklenen": 0.64
+   },
+   {
+    "merkez": 0.5,
+    "yukseklik": 0.03,
+    "bantlar": [
+     [
+      0.08,
+      0.26
+     ],
+     [
+      0.64,
+      0.84
+     ]
+    ],
+    "ust": 0.1,
+    "alt": 0.24,
+    "beklenen": 0.64
+   },
+   {
+    "merkez": 0.5,
+    "yukseklik": 0.03,
+    "bantlar": [
+     [
+      0.08,
+      0.26
+     ],
+     [
+      0.64,
+      0.84
+     ]
+    ],
+    "ust": 0.66,
+    "alt": 0.8,
+    "beklenen": 0.23
+   },
+   {
+    "merkez": 0.5,
+    "yukseklik": 0.03,
+    "bantlar": [
+     [
+      0.08,
+      0.26
+     ],
+     [
+      0.64,
+      0.84
+     ]
+    ],
+    "ust": 0.08,
+    "alt": 0.26,
+    "beklenen": 0.64
+   },
+   {
+    "merkez": 0.7,
+    "yukseklik": 0.03,
+    "bantlar": [
+     [
+      0.08,
+      0.26
+     ],
+     [
+      0.64,
+      0.84
+     ]
+    ],
+    "ust": 0.1,
+    "alt": 0.24,
+    "beklenen": 0.6849999999999999
+   },
+   {
+    "merkez": 0.7,
+    "yukseklik": 0.03,
+    "bantlar": [
+     [
+      0.08,
+      0.26
+     ],
+     [
+      0.64,
+      0.84
+     ]
+    ],
+    "ust": 0.66,
+    "alt": 0.8,
+    "beklenen": 0.23
+   },
+   {
+    "merkez": 0.7,
+    "yukseklik": 0.03,
+    "bantlar": [
+     [
+      0.08,
+      0.26
+     ],
+     [
+      0.64,
+      0.84
+     ]
+    ],
+    "ust": 0.08,
+    "alt": 0.26,
+    "beklenen": 0.6849999999999999
+   },
+   {
+    "merkez": 0.83,
+    "yukseklik": 0.03,
+    "bantlar": [
+     [
+      0.08,
+      0.26
+     ],
+     [
+      0.64,
+      0.84
+     ]
+    ],
+    "ust": 0.1,
+    "alt": 0.24,
+    "beklenen": 0.8099999999999999
+   },
+   {
+    "merkez": 0.83,
+    "yukseklik": 0.03,
+    "bantlar": [
+     [
+      0.08,
+      0.26
+     ],
+     [
+      0.64,
+      0.84
+     ]
+    ],
+    "ust": 0.66,
+    "alt": 0.8,
+    "beklenen": 0.23
+   },
+   {
+    "merkez": 0.83,
+    "yukseklik": 0.03,
+    "bantlar": [
+     [
+      0.08,
+      0.26
+     ],
+     [
+      0.64,
+      0.84
+     ]
+    ],
+    "ust": 0.08,
+    "alt": 0.26,
+    "beklenen": 0.8099999999999999
+   }
+  ],
+  "degme": [
+   {
+    "alt": 0.6,
+    "konu": 0.61,
+    "beklenen": false
+   },
+   {
+    "alt": 0.614,
+    "konu": 0.61,
+    "beklenen": false
+   },
+   {
+    "alt": 0.616,
+    "konu": 0.61,
+    "beklenen": true
+   },
+   {
+    "alt": 0.8,
+    "konu": 0.61,
+    "beklenen": true
+   }
+  ]
+ },
  "okunurluk": [
   {
    "parlaklik": 0,
@@ -4765,7 +6885,13 @@
      "yakinlik": 1,
      "okunurluk": true
     },
-    "saatAlani": null
+    "saatAlani": null,
+    "an": {
+     "acik": true,
+     "durum": true,
+     "kilitY": null,
+     "anaY": null
+    }
    }
   },
   {
@@ -4807,7 +6933,13 @@
      "yakinlik": 1,
      "okunurluk": true
     },
-    "saatAlani": null
+    "saatAlani": null,
+    "an": {
+     "acik": true,
+     "durum": true,
+     "kilitY": null,
+     "anaY": null
+    }
    }
   },
   {
@@ -4847,7 +6979,13 @@
     "saatAlani": [
      0.3,
      0.55
-    ]
+    ],
+    "an": {
+     "acik": true,
+     "durum": true,
+     "kilitY": null,
+     "anaY": null
+    }
    }
   },
   {
@@ -4887,7 +7025,13 @@
     "saatAlani": [
      0.5,
      0.54
-    ]
+    ],
+    "an": {
+     "acik": true,
+     "durum": true,
+     "kilitY": null,
+     "anaY": null
+    }
    }
   },
   {
@@ -4921,7 +7065,58 @@
      "yakinlik": 1,
      "okunurluk": true
     },
-    "saatAlani": null
+    "saatAlani": null,
+    "an": {
+     "acik": true,
+     "durum": true,
+     "kilitY": null,
+     "anaY": null
+    }
+   }
+  },
+  {
+   "ham": {
+    "an": {
+     "acik": false,
+     "durum": false,
+     "kilitY": 2,
+     "anaY": "x"
+    }
+   },
+   "beklenen": {
+    "acik": false,
+    "yer": "kilit",
+    "zemin": "imsak",
+    "arapca": false,
+    "paletRenk": "#2E7D32",
+    "vakteUysun": true,
+    "yazi": {
+     "kilitY": null,
+     "anaY": null,
+     "olcek": 1,
+     "hiza": "orta",
+     "tip": "klasik"
+    },
+    "sus": {
+     "tur": "yildiz",
+     "belirginlik": 0.5
+    },
+    "foto": {
+     "dosya": null,
+     "karartma": 0.4,
+     "bulaniklik": 0.15,
+     "x": 0.5,
+     "y": 0.5,
+     "yakinlik": 1,
+     "okunurluk": true
+    },
+    "saatAlani": null,
+    "an": {
+     "acik": false,
+     "durum": false,
+     "kilitY": 1,
+     "anaY": null
+    }
    }
   }
  ]

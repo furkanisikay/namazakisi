@@ -27,9 +27,30 @@ import {
 } from './duvarTasarimi';
 import { duvarAyariNormalize, type DuvarKagidiAyari } from './gununAyetiYuku';
 import {
+  AN_PERDESI,
+  AN_RESMI,
+  anResmiYerlesimi,
+  anSec,
+  AN_SAATI,
+  anBantlari,
+  DAR_ADIMLAR,
+  saatiUstte,
+  DURUM_OLCULERI,
+  durumYeri,
+  konuUstu,
+  konuUstuBantlar,
+  konuyaDegiyor,
+  NATIVE_DURUM_YOK,
+  sonrakiAnSiniri,
+  yerlesimAsamalari,
+  type AnPenceresi,
+  type NativeAnDurumu,
+} from './duvarAnlari';
+import {
   besKoseliYildiz,
   duvarRenkleri,
   fotoYerlesimi,
+  KUCULTME_ADIMLARI,
   PERDE_GEOMETRISI,
   SUS_GEOMETRISI,
   susCarpani,
@@ -111,6 +132,58 @@ function saatOrnegi() {
   return { varsayilan: VARSAYILAN_SAAT_ALANI, disSinir: KILIT_DIS_SINIR, bantlar, cisim, solma, degme, olcum, normalize: [[0.3, 0.55], [0.5, 0.2], [-1, 2], [0.1, 0.9], [0.4], 'x', null].map((ham) => ({ ham, beklenen: saatAlaniNormalize(ham) })) };
 }
 
+/** Anlar (`duvarAnlari.ts`): seçim, sonraki sınır, resim yeri, yerleşim aşamaları ve durum yazısının yeri. */
+function anOrnegi() {
+  const T = 1798189200000;
+  const dk = (n: number) => T + n * 60000;
+  const pencereler: AnPenceresi[] = [
+    { an: 'bayram', bas: dk(-300), bit: dk(400) },
+    { an: 'cuma', bas: dk(-45), bit: dk(40) },
+    { an: 'cikis', bas: dk(40), bit: dk(100) },
+    { an: 'iftar', bas: dk(400), bit: dk(445) },
+  ];
+  const durumlar: NativeAnDurumu[] = [
+    NATIVE_DURUM_YOK,
+    { namazda: dk(10), camide: null, camideCuma: false },
+    { namazda: dk(10), camide: dk(30), camideCuma: false },
+    { namazda: null, camide: dk(500), camideCuma: true },
+    { namazda: dk(-400), camide: dk(-400), camideCuma: false },
+  ];
+  const simdiler = [-301, -300, -45, 0, 39, 40, 100, 400, 444, 445].map(dk);
+  const ekranlar = [[1080, 2400], [1080, 1920], [1440, 3200], [1080, 2520], [1600, 2560], [1179, 2556]] as const;
+  const bantlar = [...IZINLI_BANTLAR.android.kilit, ...IZINLI_BANTLAR.ios.kilit];
+  return {
+    resim: AN_RESMI,
+    perde: AN_PERDESI,
+    durum: DURUM_OLCULERI,
+    darAdimlar: DAR_ADIMLAR,
+    saat: AN_SAATI,
+    saatBantlari: (['kilit', 'ana'] as const).flatMap((ekran) =>
+      ['google', 'samsung', ''].flatMap((marka) =>
+        [null, [0.26, 0.64], [0.1, 0.3], [0.14, 0.7]].map((ham) => {
+          const saatAlani = ham as readonly [number, number] | null;
+          return { ekran, marka, saatAlani, beklenen: anBantlari('android', ekran, saatAlani, saatiUstte(marka)) };
+        })
+      )
+    ),
+    secim: durumlar.flatMap((durum) => simdiler.map((simdi) => ({ simdi, durum, beklenen: anSec(simdi, pencereler, durum), sinir: sonrakiAnSiniri(simdi, pencereler, durum) }))),
+    pencereler,
+    yer: ekranlar.map(([g, y]) => ({ ekran: [g, y], resim: anResmiYerlesimi(g, y), konu: konuUstu(g, y), bantlar: konuUstuBantlar(bantlar, konuUstu(g, y)) })),
+    asama: [true, false].flatMap((arapca) =>
+      [true, false].flatMap((mealVar) =>
+        [[], [[0.08, 0.26]], [[0.08, 0.2], [0.3, 0.61]]].map((dar) => {
+          const girdi = { arapca, mealVar, merkez: 0.73, bantlar: IZINLI_BANTLAR.android.kilit, adimlar: KUCULTME_ADIMLARI, darBantlar: dar as unknown as readonly (readonly [number, number])[] };
+          return { ...girdi, beklenen: yerlesimAsamalari(girdi).map(({ adimlar, ...a }) => ({ ...a, dar: adimlar === DAR_ADIMLAR })) };
+        })
+      )
+    ),
+    durumYeri: [0.05, 0.12, 0.2, 0.5, 0.7, 0.83].flatMap((merkez) =>
+      [[0.1, 0.24], [0.66, 0.8], [0.08, 0.26]].map(([ust, alt]) => ({ merkez, yukseklik: 0.03, bantlar: IZINLI_BANTLAR.android.kilit, ust, alt, beklenen: durumYeri(merkez, 0.03, IZINLI_BANTLAR.android.kilit, ust, alt) }))
+    ),
+    degme: [0.6, 0.614, 0.616, 0.8].map((alt) => ({ alt, konu: 0.61, beklenen: konuyaDegiyor(alt, 0.61) })),
+  };
+}
+
 export function duvarTasarimOrnegi() {
   // 2026-11-07 İstanbul benzeri vakitler (sabit epoch ms; saat dilimi bağımsız).
   const v: GunVakitleri = [1762489200000, 1762494300000, 1762514700000, 1762524000000, 1762528800000];
@@ -148,6 +221,7 @@ export function duvarTasarimOrnegi() {
     cisim,
     cizim: cizimOrnegi(),
     saat: saatOrnegi(),
+    an: anOrnegi(),
     okunurluk: [0, 0.05, 0.12, 0.18, 0.25, 0.35, 0.5, 0.7, 1].map((L) => ({ parlaklik: L, beklenen: okunurlukKarari(L) })),
     // Eski kayıt (yalnız v1 alanları) → yeni alanlar varsayılanla dolar; native ayrıştırıcı da aynısını yapmalı.
     normalize: [
@@ -156,6 +230,7 @@ export function duvarTasarimOrnegi() {
       { ham: { saatAlani: [0.3, 0.55] }, beklenen: duvarAyariNormalize({ saatAlani: [0.3, 0.55] }) },
       { ham: { saatAlani: [0.5, 0.2] }, beklenen: duvarAyariNormalize({ saatAlani: [0.5, 0.2] }) },
       { ham: { saatAlani: 'x' }, beklenen: duvarAyariNormalize({ saatAlani: 'x' }) },
+      { ham: { an: { acik: false, durum: false, kilitY: 2, anaY: 'x' } }, beklenen: duvarAyariNormalize({ an: { acik: false, durum: false, kilitY: 2, anaY: 'x' } }) },
     ],
   };
 }

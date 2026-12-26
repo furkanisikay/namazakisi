@@ -6,12 +6,17 @@ import android.graphics.Point
 import android.hardware.display.DisplayManager
 import android.util.Log
 import android.view.Display
+import com.furkanisikay.namazakisi.cekirdek.AnIcerigi
 import com.furkanisikay.namazakisi.cekirdek.AyetKaydi
+import com.furkanisikay.namazakisi.cekirdek.DuvarAnlari
 import com.furkanisikay.namazakisi.cekirdek.DuvarEkrani
 import com.furkanisikay.namazakisi.cekirdek.DuvarZemini
 import com.furkanisikay.namazakisi.cekirdek.GununAyetiKurallari
 import com.furkanisikay.namazakisi.cekirdek.GununAyetiYuku
+import com.furkanisikay.namazakisi.cekirdek.NativeAnDurumu
 import com.furkanisikay.namazakisi.widget.GununAyetiDeposu
+import expo.modules.camigeofence.CamiDepo
+import expo.modules.camigeofence.NamazModu
 import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors
 
@@ -26,6 +31,8 @@ import java.util.concurrent.Executors
  *   konum değişiminde / arka plan turunda yeniden yazılır; her `setBitmap` kilit ekranını titretir
  *   ve Material You renklerini yeniden türetir. [arkaPlandaSimdiUygula] de imzaya uyar; yalnız
  *   sonucu bildirir. Vakte uyan gökte gök sınırı alarmı (`GununAyetiGuncelleyici`) imzayı değiştirir.
+ * - Anlar (`DuvarAnlari`): namazda, camide, cuma, iftar ve bayramda o anın sahnesi çizilir; imza an
+ *   değişince değişir → an başına en çok bir giriş, bir çıkış yazımı.
  * - Mevcut duvar kâğıdı SAKLANMAZ (Android 14+'ta okunamaz) → kapatınca geri yükleme yok; yer
  *   değişince eski ekrandaki görsel kalır.
  * - Hata `sonHata = "yazilamadi"` olarak kaydedilir (`DuvarKagidi.durum`), başarıda silinir.
@@ -111,8 +118,9 @@ object DuvarKagidiUygulayici {
         val yuk = GununAyetiDeposu.yuk(context) ?: return !zorla
         if (!zorla && !yuk.duvar.acik) return true
         val simdi = System.currentTimeMillis()
-        val kayit = GununAyetiKurallari.gecerliKayit(yuk.plan, simdi) ?: return false
-        val imza = imza(context, yuk, kayit, simdi)
+        val an = DuvarAnlari.etkin(yuk, simdi, anDurumu(context))
+        val kayit = an?.kayit ?: GununAyetiKurallari.gecerliKayit(yuk.plan, simdi) ?: return false
+        val imza = imza(context, yuk, kayit, simdi, an)
         if (!zorla && imza == GununAyetiDeposu.duvarImzasi(context)) return true
         if (!izinliMi(context)) {
             GununAyetiDeposu.duvarBasarisiz(context)
@@ -121,14 +129,14 @@ object DuvarKagidiUygulayici {
         val wm = WallpaperManager.getInstance(context)
         val (genislik, yukseklik) = ekranBoyutu(context)
         // Fotoğraf zemini iki ekran için BİR KEZ çözülür/kırpılır/bulanıklaştırılır (`yer=ikisi`).
-        val foto = if (yuk.duvar.zemin == DuvarZemini.FOTO) DuvarFotoZemini.hazirla(context, yuk.duvar, genislik, yukseklik) else null
+        val foto = if (an == null && yuk.duvar.zemin == DuvarZemini.FOTO) DuvarFotoZemini.hazirla(context, yuk.duvar, genislik, yukseklik) else null
         return try {
             // Sıra: önce ana ekran, sonra kilit (`DuvarAyari.ekranlar`): kilidin ayrı görseli yokken
             // yalnız FLAG_SYSTEM yazımında sistem eski ortak görseli kilide taşır (AOSP
             // `migrateSystemToLockWallpaperLocked`; cihazda DOĞRULANMADI) — kilit en son yazılınca
             // hangi durumda olursa olsun kendi ayet görselinde kalır.
             for (ekran in yuk.duvar.ekranlar()) {
-                val bmp = DuvarKagidiCizici.ciz(context, yuk, kayit, ekran, genislik, yukseklik, simdi, foto)
+                val bmp = DuvarKagidiCizici.ciz(context, yuk, kayit, ekran, genislik, yukseklik, simdi, foto, an)
                 try {
                     val bayrak = if (ekran == DuvarEkrani.KILIT) WallpaperManager.FLAG_LOCK else WallpaperManager.FLAG_SYSTEM
                     val kimlik = wm.setBitmap(bmp, null, true, bayrak)
@@ -150,14 +158,23 @@ object DuvarKagidiUygulayici {
         }
     }
 
+    /** Camide hâli ve namaz modu (`expo-cami-geofence` deposu); okunamazsa yok sayılır. */
+    fun anDurumu(context: Context): NativeAnDurumu = try {
+        val camide = CamiDepo.camide(context)
+        NativeAnDurumu(NamazModu.aktifBitisMs(context), camide?.bitisMs, camide?.cuma == true)
+    } catch (e: Exception) {
+        Log.w(TAG, "An durumu okunamadi", e)
+        NativeAnDurumu()
+    }
+
     /**
      * Görünen her şeyin imzası: içerik + ayar + ŞU AN çizilecek gök (vakte uyan gökte her sınırda
      * değişir) + fotoğrafın adı ve değişme zamanı (dosya yoksa gece zemini sayılır).
      */
-    private fun imza(context: Context, yuk: GununAyetiYuku, kayit: AyetKaydi, simdi: Long): String {
+    private fun imza(context: Context, yuk: GununAyetiYuku, kayit: AyetKaydi, simdi: Long, an: AnIcerigi?): String {
         val gok = GununAyetiKurallari.etkinGok(yuk.duvar, kayit, simdi)
         return GununAyetiKurallari.duvarImzasi(
-            kayit, yuk.metin, yuk.duvar, gok, gok?.let { yuk.sahneler[it] }, DuvarFotoZemini.damga(context, yuk.duvar),
+            kayit, yuk.metin, yuk.duvar, gok, gok?.let { yuk.sahneler[it] }, DuvarFotoZemini.damga(context, yuk.duvar), an,
         )
     }
 

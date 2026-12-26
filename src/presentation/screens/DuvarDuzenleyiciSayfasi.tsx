@@ -2,7 +2,8 @@
  * Duvar kâğıdı düzenleyicisi (taslak 2, sahip onaylı 2026-11-07): telefonun kilit/ana ekranı
  * üzerinde canlı önizleme. Yazı sürüklenir (dikey konum + yatay hiza), iki parmakla büyür;
  * saat ve alt simge alanı kesik çizgiyle görünür ve yazı oraya GİREMEZ (sözleşme:
- * `izinliBantlar` + `yaziYerlesimi`). Alt tepside Zemin / Yazı / Süs sekmeleri.
+ * `izinliBantlar` + `yaziYerlesimi`). Alt tepside Zemin / Yazı / Süs / Özel anlar sekmeleri.
+ * Özel anlar sekmesinde tuval seçilen anı gösterir ve sürükleme durum yazısını taşır (ayet yerinde kalır).
  *
  * Kilit ekranında saatin yeri cihaza göre değişir (genel API yok): Yazı sekmesinde kullanıcı onu
  * kilit ekranı görüntüsünden ölçer (`kilitEkraniProfili` → `saatAlaniBul`; görüntü saklanmaz) ya da
@@ -53,18 +54,21 @@ import {
   hizaSec,
   istenenMerkez,
   surukleMerkezi,
+  YAZI_TASARIM_GENISLIGI,
 } from '../../core/icerik/duvarCizimi';
+import { DUVAR_ANLARI, DURUM_OLCULERI, anDurumYazisi, anSaatAlani, type DuvarAni } from '../../core/icerik/duvarAnlari';
 import { VARSAYILAN_DUVAR_AYARI, type DuvarKagidiAyari, type DuvarZemini } from '../../core/icerik/gununAyetiYuku';
 import type { GununAyetiServisi as ServisTipi } from '../../domain/services/GununAyetiServisi';
 import type { AyarlarStackParamList } from '../../navigation/ayarlarEkranlari';
 import { Logger } from '../../core/utils/Logger';
-import { useMetin } from '../hooks/useMetin';
+import { useAktifDil, useMetin } from '../hooks/useMetin';
+import { SecenekListesi } from '../components/ortak/SecenekListesi';
 import { Anahtar } from '../components/common/Anahtar';
 import { BildirimModali } from '../components/common/BildirimModali';
 import { NotSatiri } from '../components/ortak/NotSatiri';
 import { kisaBildirimGoster } from '../components/common/KisaBildirim';
 import { sagdanSolaCiziliyor } from '../components/common/yon';
-import { DuvarOnizleme } from '../components/gununAyeti/duvar/DuvarOnizleme';
+import { DuvarOnizleme, type DuvarYerlesimi } from '../components/gununAyeti/duvar/DuvarOnizleme';
 import { DuvarSahnesi, type FotoKaynagi } from '../components/gununAyeti/duvar/DuvarSahnesi';
 import { DuvarHayaleti } from '../components/gununAyeti/duvar/DuvarHayaleti';
 import { Kaydirici } from '../components/gununAyeti/duvar/Kaydirici';
@@ -72,14 +76,15 @@ import { fizikselHiza, useDuvarYaziTipleri, yaziTipiAdi } from '../components/gu
 import { fotografSecVeKopyala, fotografiSil } from '../components/gununAyeti/duvar/duvarFotografi';
 import { kilitEkraniGoruntusuSec, kilitEkraniGoruntusunuBirak } from '../components/gununAyeti/duvar/kilitEkraniGoruntusu';
 import { useFotoKaynagiDurumu } from '../components/gununAyeti/duvar/useFotoKaynagi';
-import { useBugununAyeti } from '../components/gununAyeti/duvar/useBugununAyeti';
+import { telefonSaatiUstte } from '../components/gununAyeti/duvar/kilitSaati';
+import { useAnIcerigi, useBugununAyeti } from '../components/gununAyeti/duvar/useBugununAyeti';
 import { ZEMIN_SIRASI, zeminEtiketi } from '../components/gununAyeti/duvar/duvarEtiketleri';
 
 /** Native köprüyü (siri modülü) jest'te ve açılışta yüklememek için tembel. */
 const servis = (): ServisTipi =>
   (require('../../domain/services/GununAyetiServisi') as typeof import('../../domain/services/GununAyetiServisi')).GununAyetiServisi.getInstance();
 
-type Sekme = 'zemin' | 'yazi' | 'sus';
+type Sekme = 'zemin' | 'yazi' | 'sus' | 'an';
 /** Kilit ekranı ölçümünün kullanıcıya söylenen sonucu (`oran` okunamadıya iner). */
 type OlcumSonucu = 'tamam' | 'uyusmadi' | 'bulunamadi' | 'referans-yok' | 'okunamadi';
 /** Ekran okuyucuyla saat alanı kenarı adımı (ekran kesri). */
@@ -102,6 +107,8 @@ interface Baslangic {
   mesafe: number | null;
   /** Elle saat ayarında sürüklenen kenar (0 üst, 1 alt) ve başlangıçtaki alan. */
   saat: { kenar: 0 | 1; alan: SaatAlani } | null;
+  /** Özel anlar sekmesinde durum yazısının merkezi (ayet taşınmaz). */
+  durum: number | null;
 }
 
 /** Saat alanının bir kenarını `yeni`ye taşır; alan sözleşmeyle sınırlanır (en az/en çok yükseklik). */
@@ -117,6 +124,17 @@ const kenariTasi = (alan: SaatAlani, kenar: 0 | 1, yeni: number): SaatAlani | nu
   const alt = Math.max(alan[0] + SAAT_ALANI_EN_AZ, Math.min(0.95, alan[0] + SAAT_ALANI_EN_COK, yeni));
   return saatAlaniNormalize([alan[0], alt]);
 };
+
+const yuvarla4 = (v: number) => Math.round(sinirla(v, 0, 1) * 10000) / 10000;
+
+/** Durum yazısının tuvaldeki yeri: ayrı duruyorsa kendi kutusu, değilse ayet bloğunun ilk satırı. */
+const durumKonumu = (yer: DuvarYerlesimi | null, olcek: number, oran: number): { merkez: number; boy: number } => {
+  if (yer?.durum) return { merkez: yer.durum.ust + yer.durum.yukseklik / 2, boy: yer.durum.yukseklik };
+  const boy = (DURUM_OLCULERI.boyut * DURUM_OLCULERI.satir * olcek) / YAZI_TASARIM_GENISLIGI / oran;
+  return { merkez: (yer?.ust ?? 0) + boy / 2, boy };
+};
+/** Durum yazısı ayetin üstüne bu kadar yakın bırakılırsa yeniden onunla birlikte durur (ekran kesri). */
+const DURUM_MIKNATISI = 0.02;
 
 const mesafe = (e: GestureResponderEvent): number | null => {
   const t = e.nativeEvent.touches;
@@ -154,6 +172,8 @@ export const DuvarDuzenleyiciSayfasi: React.FC = () => {
   const [saatKaynagi, setSaatKaynagi] = useState<SaatAlaniKaynagi | null>(null);
   const olcuyorRef = useRef(false);
   const blok = useRef(0);
+  const yerlesim = useRef<DuvarYerlesimi | null>(null);
+  const [anSecimi, setAnSecimi] = useState<DuvarAni>('namazda');
   const geciciDosyalar = useRef(new Set<string>());
   const kayitliRef = useRef<DuvarKagidiAyari | null>(null);
   const uygulandi = useRef(false);
@@ -223,6 +243,8 @@ export const DuvarDuzenleyiciSayfasi: React.FC = () => {
   const { kaynak: foto, okunamadi: fotoOkunamadi } = useFotoKaynagiDurumu(taslak?.foto.dosya ?? null, yeniFoto);
   const ekran: DuvarEkrani = !taslak || taslak.yer === 'ikisi' ? ekranSecimi : taslak.yer;
   // Elle saat ayarı yalnız Yazı sekmesinde ve kilit ekranında; başka yere geçilince kapanır (alan taslakta kalır).
+  const anAcik = sekme === 'an' && taslak?.an.acik === true;
+  const anIcerik = useAnIcerigi(anAcik ? anSecimi : null);
   const saatKipiEtkin = saatKipi && sekme === 'yazi' && ekran === 'kilit';
   useEffect(() => {
     if (saatKipi && !(sekme === 'yazi' && ekran === 'kilit')) setSaatKipi(false);
@@ -237,8 +259,8 @@ export const DuvarDuzenleyiciSayfasi: React.FC = () => {
   const tuvalG = tuvalY / ekranOrani;
   const tepsiY = sinirla(Dimensions.get('window').height * 0.4, 280, 380);
 
-  const anlik = useRef({ taslak, ekran, sekme, tuvalG, tuvalY, foto, platform, saatKipi: saatKipiEtkin, b: null as Baslangic | null });
-  anlik.current = { ...anlik.current, taslak, ekran, sekme, tuvalG, tuvalY, foto, platform, saatKipi: saatKipiEtkin };
+  const anlik = useRef({ taslak, ekran, sekme, anAcik, tuvalG, tuvalY, foto, platform, saatKipi: saatKipiEtkin, b: null as Baslangic | null });
+  anlik.current = { ...anlik.current, taslak, ekran, sekme, anAcik, tuvalG, tuvalY, foto, platform, saatKipi: saatKipiEtkin };
 
   const yanit = useRef(
     PanResponder.create({
@@ -256,7 +278,7 @@ export const DuvarDuzenleyiciSayfasi: React.FC = () => {
         const alan = a.saatKipi ? etkinSaatAlani(a.taslak, 'kilit', a.platform) : null;
         const dokunus = a.tuvalY > 0 ? e.nativeEvent.locationY / a.tuvalY : 0;
         const saat = alan ? { kenar: (Math.abs(dokunus - alan[0]) <= Math.abs(dokunus - alan[1]) ? 0 : 1) as 0 | 1, alan } : null;
-        a.b = { merkez, kayma, olcek: a.taslak.yazi.olcek, foto: a.taslak.foto, mesafe: mesafe(e), saat };
+        a.b = { merkez, kayma, olcek: a.taslak.yazi.olcek, foto: a.taslak.foto, mesafe: mesafe(e), saat, durum: a.anAcik ? durumKonumu(yerlesim.current, a.taslak.yazi.olcek, a.tuvalY / Math.max(1, a.tuvalG)).merkez : null };
       },
       onPanResponderMove: (e, g) => {
         const a = anlik.current;
@@ -297,6 +319,14 @@ export const DuvarDuzenleyiciSayfasi: React.FC = () => {
           setTaslak((t) => (t ? { ...t, foto: { ...t.foto, ...konum } } : t));
           return;
         }
+        if (b.durum !== null) {
+          const alanAdi = a.ekran === 'kilit' ? 'kilitY' : 'anaY';
+          if (a.taslak.an.durum && Math.abs(g.dy) > 2) {
+            const y = yuvarla4(b.durum + g.dy / a.tuvalY);
+            setTaslak((t) => (t ? { ...t, an: { ...t.an, [alanAdi]: y } } : t));
+          }
+          return;
+        }
         const { merkez, oturdu } = surukleMerkezi(b.merkez + g.dy / a.tuvalY, blok.current, a.platform, a.ekran, a.taslak.saatAlani);
         const hiza = hizaSec(b.kayma + g.dx / Math.max(1, a.tuvalG), sagdanSolaCiziliyor());
         const alanAdi = a.ekran === 'kilit' ? 'kilitY' : 'anaY';
@@ -304,6 +334,11 @@ export const DuvarDuzenleyiciSayfasi: React.FC = () => {
         setKilavuz({ dikey: hiza === 'orta', yatay: oturdu ? VARSAYILAN_MERKEZ[a.platform][a.ekran] : null });
       },
       onPanResponderRelease: () => {
+        const a = anlik.current;
+        const yer = yerlesim.current;
+        if (a.b?.durum != null && yer?.durum && Math.abs(yer.ust - (yer.durum.ust + yer.durum.yukseklik)) < DURUM_MIKNATISI) {
+          setTaslak((t) => (t ? { ...t, an: { ...t.an, [a.ekran === 'kilit' ? 'kilitY' : 'anaY']: null } } : t));
+        }
         anlik.current.b = null;
         setKilavuz(null);
       },
@@ -314,11 +349,17 @@ export const DuvarDuzenleyiciSayfasi: React.FC = () => {
     })
   ).current;
 
-  const blokOlc = useCallback((kesir: number) => {
-    blok.current = kesir;
+  const yerlesti = useCallback((yer: DuvarYerlesimi) => {
+    yerlesim.current = yer;
+    if (!anlik.current.anAcik) blok.current = yer.yukseklik;
   }, []);
 
   const guncelle = useCallback((f: (t: DuvarKagidiAyari) => DuvarKagidiAyari) => setTaslak((t) => (t ? f(t) : t)), []);
+
+  const durumMerkeziYaz = (y: number | null) => guncelle((t) => ({ ...t, an: { ...t.an, [ekran === 'kilit' ? 'kilitY' : 'anaY']: y } }));
+  const durumuKaydir = (fark: number) => {
+    if (taslak?.an.durum) durumMerkeziYaz(yuvarla4(durumKonumu(yerlesim.current, taslak.yazi.olcek, ekranOrani).merkez + fark));
+  };
 
   const zeminSec = (zemin: DuvarZemini) => {
     if (zemin === 'foto') {
@@ -412,11 +453,14 @@ export const DuvarDuzenleyiciSayfasi: React.FC = () => {
     );
   }
 
+  // Anda ölçülmemiş saat markaya göre tahmin edilir; hayalet de yazının kaçındığı yerde durur.
+  const hayaletAyari = anAcik ? { ...taslak, saatAlani: anSaatAlani(platform, ekran, taslak.saatAlani, telefonSaatiUstte()) } : taslak;
   const renk = duvarRenkleri(taslak.zemin === 'foto' && !foto ? { ...taslak, zemin: 'gece' } : taslak);
   const sekmeler: { ad: Sekme; etiket: string }[] = [
     { ad: 'zemin', etiket: m.ayar.zemin },
     { ad: 'yazi', etiket: d.sekmeler.yazi },
     { ad: 'sus', etiket: d.sekmeler.sus },
+    { ad: 'an', etiket: m.an.baslik },
   ];
 
   return (
@@ -486,11 +530,15 @@ export const DuvarDuzenleyiciSayfasi: React.FC = () => {
             testID="duvar-tuval"
             accessible
             accessibilityRole="adjustable"
-            accessibilityLabel={`${m.ayar.onizlemeErisim}. ${d.yaziErisim}`}
+            accessibilityLabel={anAcik ? `${m.ayar.onizlemeErisim}. ${m.an.durumYazisi}` : `${m.ayar.onizlemeErisim}. ${d.yaziErisim}`}
             accessibilityActions={[{ name: 'increment' }, { name: 'decrement' }]}
             onAccessibilityAction={(e) => {
               // Ekran okuyucu: yukarı/aşağı kaydırma yazıyı %3 taşır (izinli banda kıstırılır).
               const yon = e.nativeEvent.actionName === 'increment' ? -1 : 1;
+              if (anAcik) {
+                durumuKaydir(yon * 0.03);
+                return;
+              }
               const mevcut = duvarYazisiYeri(istenenMerkez(taslak, ekran, platform), blok.current, platform, ekran, taslak.saatAlani).merkez;
               const { merkez } = surukleMerkezi(mevcut + yon * 0.03, blok.current, platform, ekran, taslak.saatAlani);
               guncelle((t) => ({ ...t, yazi: { ...t.yazi, [ekran === 'kilit' ? 'kilitY' : 'anaY']: merkez } }));
@@ -508,17 +556,18 @@ export const DuvarDuzenleyiciSayfasi: React.FC = () => {
               foto={foto}
               yaziTipleri={yaziTipleri}
               kimlik="duzenleyici"
-              onBlokYuksekligi={blokOlc}
+              onYerlesim={yerlesti}
+              an={anIcerik}
             >
               <DuvarHayaleti
                 genislik={tuvalG}
                 yukseklik={tuvalY}
                 platform={platform}
                 ekran={ekran}
-                ayarSaatAlani={taslak.saatAlani}
-                saatAlani={etkinSaatAlani(taslak, ekran, platform)}
+                ayarSaatAlani={hayaletAyari.saatAlani}
+                saatAlani={etkinSaatAlani(hayaletAyari, ekran, platform)}
                 saatKipi={saatKipiEtkin}
-                renk={renk.metin}
+                renk={anIcerik ? '#FFFFFF' : renk.metin}
                 saat={saat}
                 tarih={tarih}
                 saatEtiketi={d.saat}
@@ -554,7 +603,9 @@ export const DuvarDuzenleyiciSayfasi: React.FC = () => {
                 accessibilityState={{ selected: secili }}
                 style={{ flex: 1, minHeight: 44, borderRadius: 12, alignItems: 'center', justifyContent: 'center', backgroundColor: secili ? renkler.birincil : renkler.arkaplan }}
               >
-                <Text style={{ fontSize: 14, fontWeight: '600', color: secili ? '#FFFFFF' : renkler.metinIkincil }}>{k.etiket}</Text>
+                <Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7} style={{ fontSize: 14, fontWeight: '600', paddingHorizontal: 4, color: secili ? '#FFFFFF' : renkler.metinIkincil }}>
+                  {k.etiket}
+                </Text>
               </TouchableOpacity>
             );
           })}
@@ -597,6 +648,8 @@ export const DuvarDuzenleyiciSayfasi: React.FC = () => {
                 />
               ) : null}
             </>
+          ) : sekme === 'an' ? (
+            <AnSekmesi taslak={taslak} secili={anSecimi} onSec={setAnSecimi} konum={ekran === 'kilit' ? taslak.an.kilitY : taslak.an.anaY} onAdim={(yon) => durumuKaydir(yon * KENAR_ADIMI)} onVarsayilan={() => durumMerkeziYaz(null)} guncelle={guncelle} />
           ) : (
             <SusSekmesi taslak={taslak} foto={foto} guncelle={guncelle} />
           )}
@@ -625,16 +678,17 @@ export const DuvarDuzenleyiciSayfasi: React.FC = () => {
 
 type Guncelle = (f: (t: DuvarKagidiAyari) => DuvarKagidiAyari) => void;
 
-const AnahtarSatir: React.FC<{ baslik: string; aciklama?: string; deger: boolean; onDegistir: (d: boolean) => void; testID: string }> = ({
+const AnahtarSatir: React.FC<{ baslik: string; aciklama?: string; deger: boolean; onDegistir: (d: boolean) => void; testID: string; ilk?: boolean }> = ({
   baslik,
   aciklama,
   deger,
   onDegistir,
   testID,
+  ilk = false,
 }) => {
   const renkler = useRenkler();
   return (
-    <View style={{ flexDirection: 'row', alignItems: 'center', minHeight: 56, marginTop: 12, paddingTop: 12, borderTopWidth: 1, borderTopColor: renkler.sinir }}>
+    <View style={{ flexDirection: 'row', alignItems: 'center', minHeight: 56, marginTop: ilk ? 0 : 12, paddingTop: ilk ? 0 : 12, borderTopWidth: ilk ? 0 : 1, borderTopColor: renkler.sinir }}>
       <View style={{ flex: 1, marginEnd: 12 }}>
         <Text style={{ fontSize: 15, fontWeight: '600', color: renkler.metin }}>{baslik}</Text>
         {aciklama ? <Text style={{ fontSize: 13, lineHeight: 18, marginTop: 2, color: renkler.metinIkincil }}>{aciklama}</Text> : null}
@@ -1023,6 +1077,57 @@ const SaatAlaniBolumu: React.FC<{
           tip={sonuc === 'tamam' ? 'basari' : sonuc === 'bulunamadi' ? 'bilgi' : 'uyari'}
           style={{ marginTop: 10 }}
         />
+      ) : null}
+    </View>
+  );
+};
+
+/** Özel anlar: aç/kapat, önizlenecek an, durum yazısı ve yeri. */
+const AnSekmesi: React.FC<{
+  taslak: DuvarKagidiAyari;
+  secili: DuvarAni;
+  onSec: (an: DuvarAni) => void;
+  /** Durum yazısının kayıtlı yeri; `null` = ayetin üstünde. */
+  konum: number | null;
+  onAdim: (yon: 1 | -1) => void;
+  onVarsayilan: () => void;
+  guncelle: Guncelle;
+}> = ({ taslak, secili, onSec, konum, onAdim, onVarsayilan, guncelle }) => {
+  const renkler = useRenkler();
+  const m = useMetin().gununAyeti;
+  const dil = useAktifDil();
+  const { acik, durum } = taslak.an;
+  return (
+    <View>
+      <AnahtarSatir ilk testID="duvar-an-acik" baslik={m.an.baslik} deger={acik} onDegistir={(d) => guncelle((t) => ({ ...t, an: { ...t.an, acik: d } }))} />
+      {acik ? (
+        <>
+          <View style={{ marginTop: 12 }}>
+            <SecenekListesi
+              gorunum="cip"
+              erisimEtiketi={m.ayar.onizlemeErisim}
+              secenekler={DUVAR_ANLARI.map((an) => ({ deger: an, etiket: anDurumYazisi(an, dil) }))}
+              secili={secili}
+              onSec={onSec}
+            />
+          </View>
+          <AnahtarSatir testID="duvar-an-durum" baslik={m.an.durumYazisi} deger={durum} onDegistir={(d) => guncelle((t) => ({ ...t, an: { ...t.an, durum: d } }))} />
+          {durum && konum !== null ? (
+            <>
+              <KenarSatiri testID="duvar-an-konum" etiket={m.an.durumYazisi} deger={konum} onAdim={onAdim} />
+              <TouchableOpacity
+                testID="duvar-an-varsayilan"
+                onPress={onVarsayilan}
+                accessibilityRole="button"
+                activeOpacity={0.8}
+                style={{ minHeight: 44, borderRadius: 14, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: renkler.sinir, backgroundColor: renkler.arkaplan }}
+              >
+                <FontAwesome5 name="undo" size={12} color={renkler.metinIkincil} />
+                <Text style={{ marginStart: 8, fontSize: 14, fontWeight: '600', color: renkler.metin }}>{m.duvar.saatAlani.varsayilan}</Text>
+              </TouchableOpacity>
+            </>
+          ) : null}
+        </>
       ) : null}
     </View>
   );

@@ -46,18 +46,26 @@ describe('withSiriKisayollari — duvar kâğıdı yazı tipleri', () => {
     expect(eklenti.fontlariPlisteEkle(plist).UIAppFonts).toEqual(plist.UIAppFonts);
   });
 
-  it('yazı tipleri kopyalanır ve ana hedefin Resources fazına BİR KEZ girer (ikinci prebuild çoğaltmaz)', () => {
+  it('özel an sahneleri tek kaynaktan gelir; Swift aynı adla okur', () => {
+    const resimler = Object.keys(eklenti.KAYNAKLAR).filter((ad) => ad.startsWith('duvar-an-'));
+    expect(resimler).toHaveLength(5);
+    for (const ad of resimler) expect(fs.existsSync(eklenti.KAYNAKLAR[ad])).toBe(true);
+    const intent = fs.readFileSync(path.join(KOK, 'targets/siri-kisayollari/GununAyetiGorseliIntent.swift'), 'utf8');
+    expect(intent).toContain('forResource: "duvar-an-\\(an.an.resim)", ofType: "webp"');
+  });
+
+  it('yazı tipleri ve sahneler kopyalanır ve ana hedefin Resources fazına BİR KEZ girer (ikinci prebuild çoğaltmaz)', () => {
     const dizin = fs.mkdtempSync(path.join(os.tmpdir(), 'namaz-siri-'));
     try {
       let proje = sablonProjesi();
-      proje = eklenti.fontlariEkle(proje, dizin, 'HelloWorld');
-      proje = eklenti.fontlariEkle(proje, dizin, 'HelloWorld');
-      for (const ad of eklenti.ANA_FONTLAR as string[]) {
-        expect(fs.readFileSync(path.join(dizin, 'HelloWorld', ad))).toEqual(fs.readFileSync(eklenti.FONT_KAYNAKLARI[ad]));
+      proje = eklenti.dosyalariEkle(proje, dizin, 'HelloWorld');
+      proje = eklenti.dosyalariEkle(proje, dizin, 'HelloWorld');
+      for (const ad of Object.keys(eklenti.KAYNAKLAR)) {
+        expect(fs.readFileSync(path.join(dizin, 'HelloWorld', ad))).toEqual(fs.readFileSync(eklenti.KAYNAKLAR[ad]));
       }
       const anaHedef = proje.getFirstTarget().uuid;
       const kaynaklar = proje.pbxResourcesBuildPhaseObj(anaHedef).files.map((f: { comment: string }) => f.comment);
-      for (const ad of eklenti.ANA_FONTLAR as string[]) {
+      for (const ad of Object.keys(eklenti.KAYNAKLAR)) {
         expect(kaynaklar.filter((c: string) => c === `${ad} in Resources`)).toHaveLength(1);
       }
     } finally {
