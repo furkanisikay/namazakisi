@@ -306,7 +306,7 @@ export class Sahne {
    * d: { yer: [x, y] kişinin odadaki yeri, en: seccade eni, es: [{ insan, x, y, renk, boy, don }] } ya da null (tek başına)
    */
   cemaat(d) {
-    if (this.saf) { for (const e of this.saf.es) { for (const m of e.yeni) m.dispose(); e.yerG.doku.dispose(); e.isk.dispose(); e.k.forEach(k => k.g.dispose()); } this.s.remove(this.saf.kok); this.saf = null; }
+    if (this.saf) { for (const e of this.saf.es) { for (const m of e.yeni) m.dispose(); e.yerG.doku.dispose(); e.yerG.geometry.dispose(); e.yerG.material.dispose(); e.isk.dispose(); e.k.forEach(k => k.g.dispose()); } for (const m of this.saf.kok.children) if (m.ozel) m.geometry.dispose(); this.s.remove(this.saf.kok); this.saf = null; }
     const [x, y] = d?.yer || [0, 0], c = this.gunes.shadow.camera; this.odaM.position.set(-x, -y, 0); this.golge.position.set(-x, -y, 0); for (const m of this.odaM.seccade) m.scale.x = d?.en || 1; for (const m of this.odaM.seccade) m.position.x = x; for (const m of this.odaM.seccade) m.position.y = y;
     this.odaM.kat.set(...this.odaM.egim, d ? 2.5 : 0, 2.7); this.odaM.alt.value = d?.onden ? -2.3 : -9; this.s.background?.set(d ? 0xb9afa4 : 0x0c1a1d);
     // güneş kadrajı saf genişliğine açılır
@@ -315,12 +315,12 @@ export class Sahne {
     const es = d.es.map(o => { const e = new Es(o.insan, o), yg = e.yerG = this.yerGolgesi(); e.yerDoku = yg.doku; yg.position.set(o.x, o.y, 0); yg.rotation.z = o.don || 0; e.halilar = this.odaM.seccade.map(m => { const k = new T.Mesh(m.geometry, m.material); k.frustumCulled = false; k.scale.x = d.en; k.position.set(o.x, o.y, m.position.z); kok.add(k); return k; }); kok.add(e.kok, yg); e.yeni = e.kok.children.map(m => m.material).filter(m => !o.insan.kok.children.some(a => a.material === m)); return e; });
     { // kişinin seccadesinin çevresi ince bir ışık çizgisiyle ayrılır
       const a = .416 * d.en + .03, b = [-1.35, .27], e = .022, V = [], dik = (x0, y0, x1, y1) => V.push(x0, y0, 0, x1, y0, 0, x1, y1, 0, x0, y0, 0, x1, y1, 0, x0, y1, 0); dik(-a - e, b[0] - e, a + e, b[0]); dik(-a - e, b[1], a + e, b[1] + e); dik(-a - e, b[0], -a, b[1]); dik(a, b[0], a + e, b[1]);
-      const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(new Float32Array(V), 3)); const m = new T.Mesh(g, new T.MeshBasicMaterial({ color: 0x3fd0c4, side: T.DoubleSide, toneMapped: false })); m.position.z = .003; m.frustumCulled = false; kok.add(m);
+      const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(new Float32Array(V), 3)); const m = new T.Mesh(g, new T.MeshBasicMaterial({ color: 0x3fd0c4, side: T.DoubleSide, toneMapped: false })); m.ozel = true; m.position.z = .003; m.frustumCulled = false; kok.add(m);
     }
     const zemin = this.odaM.children.find(m => m.name === 'zemin'); zemin.geometry.computeBoundingBox(); const alt = zemin.geometry.boundingBox.min.y * 2; for (const [kx, ky] of [[1, 0], [0, 1], [1, 1], [0, -1], [1, -1]]) { const m = new T.Mesh(zemin.geometry, zemin.material); m.scale.set(kx ? -1 : 1, ky ? -1 : 1, 1); m.position.set(kx * 6 - x, (ky < 0 ? alt : ky * 6.4) - y, 0); m.frustumCulled = false; kok.add(m); } // uzaktan bakınca zemin duvarın yerinde kesilmesin
     if (d.onden) for (const ad of ['sol', 'supurge']) { // imamın önünden bakınca yan duvar kıble duvarının yerinde bitmesin: ayna eşi sürdürür
       const a = this.odaM.children.find(m => m.name === ad), P = a.geometry.attributes.position, g = a.geometry.clone(), I = [...g.index.array], J = []; for (let i = 0; i < I.length; i += 3) if (I.slice(i, i + 3).every(j => P.getX(j) < -2.9)) J.push(I[i], I[i + 1], I[i + 2]);
-      g.setIndex(J); const m = new T.Mesh(g, a.material); m.scale.y = -1; m.position.set(-x, alt - y, 0); m.frustumCulled = false; kok.add(m);
+      g.setIndex(J); const m = new T.Mesh(g, a.material); m.ozel = true; m.scale.y = -1; m.position.set(-x, alt - y, 0); m.frustumCulled = false; kok.add(m);
     }
     this.s.add(kok); return this.saf = { kok, es };
   }
