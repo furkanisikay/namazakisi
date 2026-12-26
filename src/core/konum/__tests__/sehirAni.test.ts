@@ -13,7 +13,7 @@ describe('sehirAni', () => {
   it('sıradaki vaktin evdeki saatle farkını söyler', () => {
     const an = sehirAni(ERZURUM, { ilce: 'Palandöken', il: 'Erzurum' }, ISTANBUL, ogleSonrasi);
     expect(an?.baslik).toContain('Palandöken, Erzurum');
-    expect(an?.govde).toMatch(/^İkindi burada \d+ dk erken: \d\d:\d\d$/);
+    expect(an?.govde).toMatch(/^İkindi burada \d+ dk erken · \d\d:\d\d$/);
     expect(an?.farkDk).toBeLessThan(-30);
   });
 

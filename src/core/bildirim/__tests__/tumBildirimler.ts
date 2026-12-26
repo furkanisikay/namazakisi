@@ -126,7 +126,7 @@ export function tumBildirimler(): OrnekBildirim[] {
   ekle('oruc-basladi', s.sahur.girdiBaslik, s.sahur.girdiUzun, sahurBittiKarti(t(6, 48).getTime()));
   const konum = konumDegisimBildirimMetni({ ilce: 'Palandöken', il: 'Erzurum' } as never);
   ekle('konum', konum.baslik, konum.govde, konumKarti('Palandöken, Erzurum'));
-  const fark = `${bicim(metin().anlar.erken, { vakit: metin().vakit.adlar.imsak, sure: dakikaKisa(50) })}: 05:58`;
+  const fark = `${bicim(metin().anlar.erken, { vakit: metin().vakit.adlar.imsak, sure: dakikaKisa(50) })} · 05:58`;
   ekle('konum', konum.baslik, fark, konumKarti('Palandöken, Erzurum', fark));
   ekle('sahur-teheccud', NAFILE_ADLARI.teheccud, metin().anlar.teheccudVar, sahurTeheccuduKarti());
   ekle('sahur-sabah', vakitGirdiBasligi('imsak'), metin().anlar.yatmadan, vakitGirdiKarti('imsak', t(6, 48), { baslik: metin().anlar.yatmadan, cumle: vakitGirdiBasligi('imsak') }));

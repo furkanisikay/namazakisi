@@ -89,7 +89,7 @@ describe('şehir anı', () => {
     it('evden uzakta vaktin farkını söyler, yolda aynı farkı yinelemez', async () => {
         await konumDegisimBildirimiGonder(palandoken, erzurum);
         await konumDegisimBildirimiGonder({ ilce: 'Yakutiye', il: 'Erzurum' }, { ...erzurum, lng: 41.3 });
-        expect(govdeler()).toEqual([expect.stringMatching(/ burada .+ erken: \d\d:\d\d$/)]);
+        expect(govdeler()).toEqual([expect.stringMatching(/ burada .+ erken · \d\d:\d\d$/)]);
     });
 
     it('iPhone: başlık yer adı, alt başlık vakit farkıdır', async () => {
@@ -97,7 +97,7 @@ describe('şehir anı', () => {
         await konumDegisimBildirimiGonder(palandoken, erzurum);
         expect((Notifications.scheduleNotificationAsync as jest.Mock).mock.calls[0][0].content).toMatchObject({
             title: 'Palandöken, Erzurum',
-            subtitle: expect.stringMatching(/ burada .+ erken: \d\d:\d\d$/),
+            subtitle: expect.stringMatching(/ burada .+ erken · \d\d:\d\d$/),
             body: 'Namaz saatleri buraya göre ayarlandı.',
         });
     });

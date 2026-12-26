@@ -43,7 +43,7 @@ export function sehirAni(yeni: Nokta, adres: KonumAdiGirdisi, ev: Nokta, simdi: 
     const m = metin().anlar;
     return {
       baslik: konumDegisimBildirimMetni(adres).baslik,
-      govde: `${bicim(farkDk < 0 ? m.erken : m.gec, { vakit: metin().vakit.adlar[vakit], sure: dakikaKisa(Math.abs(farkDk)) })}: ${saatMetni(burada[ad])}`,
+      govde: `${bicim(farkDk < 0 ? m.erken : m.gec, { vakit: metin().vakit.adlar[vakit], sure: dakikaKisa(Math.abs(farkDk)) })} · ${saatMetni(burada[ad])}`,
       farkDk,
     };
   }
