@@ -13,14 +13,7 @@ appId: com.furkanisikay.namazakisi
     id: "vakit-karti-kildim"
 - waitForAnimationToEnd:
     timeout: 6000
-# Yatsidan sonra rozet ve kaza onerisi acilabilir; kart ikisinin altinda bekler.
-- repeat:
-    while:
-      visible:
-        id: "kutlama-devam"
-    commands:
-      - tapOn:
-          id: "kutlama-devam"
+# Yatsidan sonra kaza onerisi acilabilir; kart altinda bekler.
 - runFlow:
     when:
       visible: "(Şimdi değil|Not now)"

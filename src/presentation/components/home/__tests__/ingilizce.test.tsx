@@ -23,7 +23,6 @@ const RENKLER = {
 jest.mock('../../../../core/theme', () => ({ useRenkler: () => RENKLER, useTema: () => ({ koyuMu: false }) }));
 jest.mock('../../../hooks/useHareketAzalt', () => ({ useHareketAzalt: () => true }));
 jest.mock('../../Sharing/PaylasimModal', () => ({ PaylasimModal: () => null }));
-jest.mock('../../Sharing/PaylasilabilirSeri', () => ({ PaylasilabilirSeri: () => null }));
 
 import { NamazAdi } from '../../../../core/constants/UygulamaSabitleri';
 import type { VakitBilgisi } from '../../../../domain/services/NamazVaktiHesaplayiciServisi';
@@ -35,7 +34,6 @@ import { DurumAlani, DurumSeridi } from '../DurumAlani';
 import { MasaustuGeriSayim } from '../MasaustuGeriSayim';
 import { KazaOneriModal } from '../KazaOneriModal';
 import { KerahatOnayModal } from '../KerahatOnayModal';
-import { SeriKartiModal } from '../SeriKartiModal';
 import { BolgeTakvimiModali } from '../BolgeTakvimiModali';
 import { ingilizceyeGec, turkceKalanlar } from '../../../../__tests__/yardimci/ingilizceDenetimi';
 
@@ -53,13 +51,12 @@ const kalan = (el: React.ReactElement) => turkceKalanlar(render(el).toJSON() as 
 const SIMDI = Date.now();
 const vakitBilgisi = { sonrakiVakitGiris: new Date(SIMDI + 90 * 60 * 1000).toISOString() } as unknown as VakitBilgisi;
 
-it('başlık: bugün, aktif gün, seçili tarih, toparlanma', () => {
-  const ortak = { tarih: bugunuAl(), streakGun: 3, onTarihTikla: bos, onSeriTikla: bos };
+it('başlık: bugün, aktif gün, seçili tarih', () => {
+  const ortak = { tarih: bugunuAl(), kapiAdi: 'Al-Fatiha', onTarihTikla: bos, onKapilar: bos };
   expect(kalan(<HomeHeader {...ortak} bugunMu />)).toEqual([]);
   expect(kalan(<HomeHeader {...ortak} bugunMu={false} aktifGunMu />)).toEqual([]);
   expect(kalan(<HomeHeader {...ortak} bugunMu={false} />)).toEqual([]);
-  expect(kalan(<HomeHeader {...ortak} bugunMu toparlanmaModu toparlanmaIlerleme={{ tamamlanan: 1, hedef: 3 }} />)).toEqual([]);
-  expect(render(<HomeHeader {...ortak} bugunMu />).getByText('3 days')).toBeTruthy();
+  expect(render(<HomeHeader {...ortak} bugunMu />).getByText('Al-Fatiha')).toBeTruthy();
 });
 
 it('vakit kartı: şu anki, sıradaki (kilitli), kılınmış; kimlik Türkçe, görünen İngilizce', () => {
@@ -75,12 +72,11 @@ it('vakit kartı: şu anki, sıradaki (kilitli), kılınmış; kimlik Türkçe, 
   expect(e.getByText('CURRENT PRAYER')).toBeTruthy();
 });
 
-it('cuma: görünen ad "Jumu\'ah", ikon kimlikten (öğle) çözülür', () => {
+it('cuma: görünen ad "Jumu\'ah"', () => {
   const e = render(
     <VakitKarti vakitBilgisi={vakitBilgisi} suankiVakitAdi={NamazAdi.Ogle} gorunenVakitAdi="Jumu'ah" vakitAraligi="13:00 - 16:30" tamamlandi={false} onTamamla={bos} />,
   );
   expect(e.getByText("Jumu'ah")).toBeTruthy();
-  expect(e.getByTestId('vakit-karti-ikon-ogle', { includeHiddenElements: true })).toBeTruthy();
 });
 
 it('vakit akışı: durumlar ve tam gün satırı', () => {
@@ -103,12 +99,11 @@ it('durum alanı ve masaüstü sayacı', () => {
   expect(kalan(<MasaustuGeriSayim {...ortak} tamamlandi={false} kilitli />)).toEqual([]);
 });
 
-it('modallar: kaza önerisi, kerahat onayı, seri kartı, bölge takvimi', () => {
+it('modallar: kaza önerisi, kerahat onayı, bölge takvimi', () => {
   expect(
     kalan(<KazaOneriModal gorunur kilinanFarz={NamazAdi.Ogle} kazaNamazi="İkindi" onKildim={bos} onSimdiDegil={bos} onBirDahaSorma={bos} />),
   ).toEqual([]);
   expect(kalan(<KerahatOnayModal gorunur aciklama={null} namazAdi={NamazAdi.Ikindi} onOnayla={bos} onVazgec={bos} />)).toEqual([]);
-  expect(kalan(<SeriKartiModal gorunur onKapat={bos} mevcutSeri={5} enUzunSeri={12} />)).toEqual([]);
   const bolge = render(
     <BolgeTakvimiModali
       gorunur

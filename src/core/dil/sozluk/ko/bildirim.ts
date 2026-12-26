@@ -56,7 +56,7 @@ export const bildirim: Sozluk['bildirim'] = {
     otoEkle: '표시하지 않으면 예배일이 끝날 때 보충 예배에 추가됩니다.',
   },
   gunSonu: {
-    baslik: '오늘 예배를 다 표시하지 않았습니다 · 연속 기록',
+    baslik: '오늘 예배를 다 표시하지 않았습니다',
     tekBaslik: '{gun} · {vakit} 미표시',
     govde: '예배를 드렸다면 표시하세요. 기한은 정오 예배 시작까지입니다.',
   },

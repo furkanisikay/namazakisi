@@ -62,7 +62,7 @@ export const bildirim: Sozluk['bildirim'] = {
     otoEkle: 'Jeśli ich nie oznaczysz, po zakończeniu dnia modlitwy trafią do zaległych.',
   },
   gunSonu: {
-    baslik: 'Dzień niepełny · seria',
+    baslik: 'Dzień niepełny',
     tekBaslik: '{gun} · nieoznaczone: {vakit}',
     govde: 'Jeśli modlitwa jest odprawiona, oznacz ją. Termin: początek Zuhr.',
   },

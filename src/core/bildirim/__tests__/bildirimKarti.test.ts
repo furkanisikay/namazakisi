@@ -76,8 +76,8 @@ describe('bildirimKarti', () => {
     expect(vakitGirdiKarti('ogle')).toEqual({ ust: 'Öğle', buyuk: 'Vakit girdi', gok: 'ogle' });
     expect(iftarGirdiKarti(t(17, 48).getTime())).toMatchObject({ ust: 'Akşam 17:48', buyuk: davetSozu('iftar', t(17, 48))!.baslik, omurDk: 10 });
     expect(sahurBittiKarti(t(6, 48).getTime())).toMatchObject({ ust: 'İmsak 06:48', buyuk: davetSozu('orucBasladi', t(6, 48))!.baslik, omurDk: 10 });
-    expect(gunSonuKarti(metin().bildirim.gunSonu.baslik)).toMatchObject({ ust: 'Seri', buyuk: 'Günü yarım bırakma' });
-    expect(gunSonuKarti('Perşembe: Yatsı işaretli değil', 25)).toMatchObject({ ust: '25 günlük seri', buyuk: 'Perşembe: Yatsı işaretli değil' });
+    expect(gunSonuKarti(metin().bildirim.gunSonu.baslik)).toMatchObject({ ust: metin().hatirlatma.yatis.gunSonuAlarm, buyuk: 'Günü yarım bırakma' });
+    expect(gunSonuKarti('Perşembe: Yatsı işaretli değil')).toMatchObject({ buyuk: 'Perşembe: Yatsı işaretli değil' });
     expect(konumKarti('Palandöken, Erzurum')).toMatchObject({ ust: 'Konumunuz güncellendi', buyuk: 'Palandöken, Erzurum' });
   });
 
@@ -106,7 +106,7 @@ describe('bildirimKarti', () => {
         s.muhafiz.geceCapasi.baslik,
       ];
     };
-    const beklenen = [3, 3, 3, 3, 3, 3, 3, 3, 2, 2, 2, 2, 2, 2];
+    const beklenen = [3, 3, 3, 3, 3, 3, 3, 3, 2, 2, 2, 1, 2, 2];
     const sapan = DILLER.filter((d) => {
       aktifDiliKur(d.kod);
       return JSON.stringify(kaliplar().map((k) => baslikParcalari(k).length)) !== JSON.stringify(beklenen);

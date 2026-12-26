@@ -108,9 +108,9 @@ export function tumBildirimler(): OrnekBildirim[] {
       }
     }
   }
-  ekle('gun-sonu', gunSonuBasligi(), gunSonuGovdesi(), gunSonuKarti(gunSonuBasligi(), 25));
+  ekle('gun-sonu', gunSonuBasligi(), gunSonuGovdesi(), gunSonuKarti(gunSonuBasligi()));
   const iki = gunSonuIcerigi('2026-12-24', ['imsak', 'ogle', 'ikindi']);
-  ekle('gun-sonu', iki.baslik, iki.govde, gunSonuKarti(iki.baslik, 25));
+  ekle('gun-sonu', iki.baslik, iki.govde, gunSonuKarti(iki.baslik));
   ekle('gece-sorusu', metin().bildirim.geceSorusu.baslik, metin().bildirim.yatis.tekSuruyor, geceSorusuKarti());
   const s = metin().sayac;
   ekle('iftar', s.iftar.girdiBaslik, s.iftar.girdiUzun, iftarGirdiKarti(t(17, 47).getTime()));

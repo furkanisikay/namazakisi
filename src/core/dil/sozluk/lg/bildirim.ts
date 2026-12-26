@@ -56,7 +56,7 @@ export const bildirim: Sozluk['bildirim'] = {
     otoEkle: 'Bw’otoziteekako kabonero, zijja kugattibwa ku Qadha ng’olunaku lw’esswala luwedde.',
   },
   gunSonu: {
-    baslik: 'Esswala za leero teziwedde · omuddiriŋŋanwa',
+    baslik: 'Esswala za leero teziwedde',
     tekBaslik: '{gun} · {vakit} tebiteereddwako kabonero',
     govde: 'Bw’oba ogisaaze, giteekeko akabonero. Ekiseera ekisembayo: Dhuhur lw’eyingira.',
   },

@@ -21,9 +21,9 @@ describe('kerahatMetniSec', () => {
 
 describe('durumlariBirlestir', () => {
     it('NÖBETÇİ: muhafız + kerahat → muhafız birincil, kerahat ayrı öğe olarak GİZLENMEZ (not olur)', () => {
-        const b = durumlariBirlestir(['kerahat', 'muhafiz', 'toparlanma']);
+        const b = durumlariBirlestir(['kerahat', 'muhafiz', 'seferilik']);
         expect(b.muhafizKerahatNotu).toBe(true);
-        expect(durumSec(b.etkinler)).toEqual({ birincil: 'muhafiz', gizlenenler: ['toparlanma'] });
+        expect(durumSec(b.etkinler)).toEqual({ birincil: 'muhafiz', gizlenenler: ['seferilik'] });
     });
     it('yalnız kerahat varsa olduğu gibi kalır', () => {
         expect(durumlariBirlestir(['kerahat', 'seferilik'])).toEqual({ etkinler: ['kerahat', 'seferilik'], muhafizKerahatNotu: false });

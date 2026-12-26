@@ -56,7 +56,7 @@ export const bildirim: Sozluk['bildirim'] = {
     otoEkle: 'Nëse nuk i shënoni, do të shtohen te kazatë kur të mbarojë dita e namazit.',
   },
   gunSonu: {
-    baslik: 'Dita nuk është plotësuar · seria',
+    baslik: 'Dita nuk është plotësuar',
     tekBaslik: '{gun} · pa shënim: {vakit}',
     govde: 'Nëse e keni falur, shënojeni. Afati: hyrja e drekës.',
   },

@@ -17,7 +17,7 @@
  * (beklenen liste bu dosyadaki `cek('…')` cagrilarindan cikarilir — kare adini
  * degisken/sablonla YAZMA, ozet onu goremez).
  */
-const { execFileSync } = require('child_process');
+const { execFileSync, spawn } = require('child_process');
 const fs = require('fs');
 const path = require('path');
 const { m, sablon } = require('./sozlukKaliplari');
@@ -46,14 +46,8 @@ const KAPATILACAK =
         `^(İzin Ver|Allow|Allow While Using App|Uygulamayı Kullanırken İzin Ver|Allow Once|Bir Kez İzin Ver|Devam Et|Continue|Close|Got it|OK|${m('Devam edin', 'Kapat', 'Tamam', 'Anladım')})$`,
         'i',
     );
-/**
- * Ana ekran capasi — Maestro akislariyla AYNI: header'daki seri dugmesi ("Seri: N gün";
- * toparlanma modunda "Toparlanma modu: …"). Kible Dalga 4'ten beri sekmedir.
- */
-const ANA_EKRAN_CAPASI = new RegExp(
-    `^(?:${sablon('Seri: {n} gün')}|${sablon('Toparlanma modu: {tamamlanan}/{hedef} gün tamamlandı')})`,
-    'i',
-);
+/** Ana ekran capasi, Maestro akislariyla ayni: basliktaki anlam kapisi dugmesi (testID). */
+const ANA_EKRAN_CAPASI = /^baslik-kapi$/;
 
 const SEKME = (ad) => new RegExp(`^${m(ad)}(,|$)`, 'i');
 
@@ -134,6 +128,38 @@ async function bolum(ad, fn) {
         }
         await bekle(1500);
         cek('19-kabul-yerlesti');
+    });
+
+    // Namazda soylenen soz: kedi kapida → Kıldım → Fatiha konusmasi → oda → kapi ayrintisi → uyuyan kedi.
+    await bolum('namaz sozu', async () => {
+        await temizAcilis('soz');
+        const ogeler = await agac('soz');
+        cek('36-soz-kapida');
+        const kayit = spawn('xcrun', ['simctl', 'io', UDID || 'booted', 'recordVideo', '--codec=h264', '--force', path.join(cikis, 'soz-kildim.mp4')], { stdio: 'ignore' });
+        const kaydiBitir = async () => { kayit.kill('SIGINT'); await bekle(3000); };
+        await bekle(2500);
+        if (!(await dokun(ogeler, /^vakit-karti-kildim$/, 'kildim dugmesi', { bekle: 900 }))) return kaydiBitir();
+        const onay = new RegExp(`^${m('Yine de işaretleyin')}$`);
+        const sonra = await agac('soz-onay');
+        if (bul(sonra, onay)) await dokun(sonra, onay, 'kerahat onayi', { bekle: 900 });
+        await bekle(13000);
+        cek('36-soz-fatiha');
+        await dokun(await agac('soz-fatiha'), /^fatiha-konusmasi-kapat$/, 'konusmayi kapat', { bekle: 3500 });
+        await kaydiBitir();
+        const oda = await agac('soz-oda');
+        cek('36-soz-kilindi');
+        if (!(await dokun(oda, /^soz-sahnesi-soz$/, 'soz', { bekle: 2500 }))) return;
+        cek('36-soz-kapi');
+        if (await dokun(await agac('soz-kapi'), /^soz-paylas-/, 'sozu paylas', { bekle: 3000 })) cek('36-soz-paylas');
+    });
+
+    await bolum('kapilar ve rozetler', async () => {
+        await temizAcilis('soz');
+        if (!(await dokun(await agac('ilerleme'), SEKME('İlerleme'), 'ilerleme sekmesi', { bekle: 5000 }))) return;
+        if (await getir(/^kapi-secde$/, 'kapilar', { ust: 0.12, alt: 0.6 })) cek('36-kapilar');
+        if (await getir(/100 Namaz/, 'rozetler', { ust: 0.12, alt: 0.6 })) cek('36-rozetler-alt');
+        await temizAcilis('gunkacti');
+        cek('37-gun-kacti');
     });
 
     await bolum('sade gorunum', async () => {

@@ -98,9 +98,10 @@ describe('Tesbih', () => {
   });
 
   test('dolu boncuk sayısı boncuk-başına-gün oranına göre hesaplanır (hedef>33)', () => {
-    // hedefGun=60 -> boncukSayisi=33, gunPerBoncuk=ceil(60/33)=2 -> dolu=min(33, floor(40/2)=20)=20.
+    // hedefGun=60 -> boncukSayisi=33, dolu=floor(40*33/60)=22; hedef günde 33'ün hepsi dolar.
     const tree = render(<Tesbih mevcutSeri={40} hedefGun={60} hedefAdi="Kararlılık" />);
-    expect(doluBoncukSayisi(tree)).toBe(20);
+    expect(doluBoncukSayisi(tree)).toBe(22);
+    expect(doluBoncukSayisi(render(<Tesbih mevcutSeri={60} hedefGun={60} hedefAdi="Kararlılık" />))).toBe(33);
   });
 
   test('hedefGun null iken (tüm rozetler kazanılmış) tesbih tam dolu görünür ve doğru metni taşır', () => {

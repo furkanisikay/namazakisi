@@ -1,6 +1,6 @@
 # tohum: sade
 # Sade gorunum: ana ekranin yerine tek ekran (sekme cubugu gizli). Ana ekran
-# capasi ("Seri: N gün" header dugmesi) burada YOK — ortak acilis akisi kullanilamaz.
+# capasi (basliktaki kapi dugmesi) burada YOK — ortak acilis akisi kullanilamaz.
 appId: com.furkanisikay.namazakisi
 ---
 - launchApp:
@@ -9,11 +9,4 @@ appId: com.furkanisikay.namazakisi
     visible:
       id: "sade-kildim"
     timeout: 90000
-- repeat:
-    while:
-      visible:
-        id: "kutlama-devam"
-    commands:
-      - tapOn:
-          id: "kutlama-devam"
 - takeScreenshot: ozk/03-sade-gorunum

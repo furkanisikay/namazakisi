@@ -3,14 +3,15 @@ import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
 import FontAwesome5 from '@expo/vector-icons/FontAwesome5';
 import { useRenkler } from '../../../core/theme';
 import { VakitBilgisi } from '../../../domain/services/NamazVaktiHesaplayiciServisi';
-import { NamazAdi, namazAdiGoster } from '../../../core/constants/UygulamaSabitleri';
-import { bicim, sayili } from '../../../core/dil/aktifDil';
+import { namazAdiGoster } from '../../../core/constants/UygulamaSabitleri';
+import { bicim } from '../../../core/dil/aktifDil';
 import { useMetin } from '../../hooks/useMetin';
-import { PUAN_DEGERLERI } from '../../../core/types/SeriTipleri';
 import { NAMAZ_DURUMLARI } from '../../../core/vakit/durumSozlugu';
 import { KildimDugmesi, KILDIM_DUGMESI_YUKSEKLIK } from '../hareket/KildimDugmesi';
 import { KabulEkSatiri } from '../hareket/KabulEkSatiri';
-import { VakitIkonu, vakitIkonKodu } from '../ortak/VakitIkonu';
+import { SozSahnesi, type SahneEylemi } from '../namazSozu/SozSahnesi';
+import { SAHNE_RENKLERI, type KediSahnesi } from '../namazSozu/kediGorselleri';
+import type { NamazSozu } from '../../../core/namazSozu/namazSozu';
 import { kildimDugmesiRenkleri } from '../../../core/anaEkran/kildimDugmesiRenkleri';
 import { GeriSayimBirimli } from './GeriSayimMetni';
 
@@ -78,20 +79,13 @@ interface VakitKartiProps {
     cemaatIpucu?: boolean;
     /** Camideyken teşvik satırı cemaati hatırlatır (kendiliğinden işaretlemez). */
     camide?: boolean;
+    /** Üstteki resim: kedi kapıda, oda ya da uyuyan kedi. */
+    sahne?: KediSahnesi;
+    /** Günün namaz sözü; kayıt okunana dek `null`. */
+    soz?: Pick<NamazSozu, 'an' | 'anlam' | 'okunus'> | null;
+    onSoz?: () => void;
+    sahneEylemi?: SahneEylemi;
 }
-
-const getVakitIkonu = (vakit: string): string => {
-    switch (vakit) {
-        case 'İmsak': return 'cloud-sun'; // dil-haric: kimlik (servis vakit adı)
-        case NamazAdi.Sabah: return 'cloud-sun';
-        case NamazAdi.Gunes: return 'sun';
-        case NamazAdi.Ogle: return 'sun';
-        case NamazAdi.Ikindi: return 'cloud-sun'; // afternoon
-        case NamazAdi.Aksam: return 'moon';
-        case NamazAdi.Yatsi: return 'star-and-crescent';
-        default: return 'mosque';
-    }
-};
 
 export const VakitKarti: React.FC<VakitKartiProps> = ({
     vakitBilgisi,
@@ -118,6 +112,10 @@ export const VakitKarti: React.FC<VakitKartiProps> = ({
     onCemaatle,
     cemaatIpucu = false,
     camide = false,
+    sahne = 'otur',
+    soz = null,
+    onSoz,
+    sahneEylemi,
 }) => {
     const renkler = useRenkler();
     const metinler = useMetin();
@@ -133,9 +131,6 @@ export const VakitKarti: React.FC<VakitKartiProps> = ({
     // Kılınınca düğmenin altı: cemaatle kılındıysa önce o, sonra (varsa) sabah/yatsı selamı.
     const cemaatEki = tamamlandi && cemaatle ? mv.cemaatleKilindi : null;
     const ekMetni = [cemaatEki, kabulEki].filter(Boolean).join(' · ') || null;
-    // Saat/TV ile aynı simge ailesi (FontAwesome "sun" küçükte dişliye benziyordu).
-    const ikonKodu = vakitIkonKodu(suankiVakitAdi);
-    const ikonAdi = getVakitIkonu(suankiVakitAdi);
     const baslikAdi = gorunenVakitAdi ?? namazAdiGoster(suankiVakitAdi);
     const konumYenilenebilir = konumModu === 'oto' && !!onKonumYenile;
 
@@ -149,26 +144,15 @@ export const VakitKarti: React.FC<VakitKartiProps> = ({
                 ...(genis ? { flexGrow: 1 } : null),
             }}>
 
-            {/* Dekoratif Arka Plan Efektleri */}
-            <View className="absolute top-0 left-0 w-full h-1"
-                style={{ backgroundColor: renkler.birincil }} />
-            <View className="absolute -top-10 -right-10 w-32 h-32 rounded-full blur-2xl opacity-10"
-                style={{ backgroundColor: renkler.birincil }} />
-            <View className="absolute -bottom-10 -left-10 w-32 h-32 rounded-full blur-2xl opacity-10"
-                style={{ backgroundColor: renkler.vurgu }} />
-
-            <View className="p-6 text-center items-center" style={genis ? stiller.genisIcerik : undefined}>
-                {/* Badge Satırı: Şu Anki Vakit + Konum */}
-                <View className="flex-row flex-wrap items-center gap-2 mb-4">
+            <SozSahnesi sahne={sahne} vakit={suankiVakitAdi} soz={soz} onSoz={onSoz} eylem={sahneEylemi}>
                     {/* Eski kartın rozeti. Nokta STATİK: boşta sıfır hareket (eski `animate-ping`
                         sonsuz döngüydü). Kılındı bilgisini düğme taşır; rozet tekrar etmez. */}
                     <View className="flex-row items-center gap-2 px-3 py-1 rounded-full"
-                        style={{ backgroundColor: kilitli ? renkler.metinIkincil + '15' : renkler.birincil + '15' }}>
+                        style={{ backgroundColor: SAHNE_RENKLERI.cip }}>
                         {!kilitli && (
-                            <View className="h-2 w-2 rounded-full" style={{ backgroundColor: renkler.birincil }} />
+                            <View className="h-2 w-2 rounded-full" style={{ backgroundColor: SAHNE_RENKLERI.altin }} />
                         )}
-                        {/* Metin daima tema metni: birincil renkli küçük metin açık zeminde AA'yı tutmaz. */}
-                        <Text className="text-xs font-bold" style={{ color: renkler.metin }}>
+                        <Text className="text-xs font-bold" style={{ color: SAHNE_RENKLERI.metin }}>
                             {kilitli ? m.siradakiVakit : m.suankiVakit}
                         </Text>
                     </View>
@@ -179,16 +163,16 @@ export const VakitKarti: React.FC<VakitKartiProps> = ({
                                 <FontAwesome5
                                     name={konumModu === 'oto' ? 'satellite-dish' : 'map-marker-alt'}
                                     size={10}
-                                    color={renkler.metinIkincil}
+                                    color={SAHNE_RENKLERI.ikincil}
                                 />
-                                <Text className="text-xs font-semibold" style={{ color: renkler.metinIkincil }}>
+                                <Text className="text-xs font-semibold" style={{ color: SAHNE_RENKLERI.metin }}>
                                     {konumYenileniyor ? m.guncelleniyor : konumMetni}
                                 </Text>
                                 {konumYenilenebilir && (
                                     <FontAwesome5
                                         name="sync-alt"
                                         size={9}
-                                        color={renkler.birincil}
+                                        color={SAHNE_RENKLERI.altin}
                                         style={{ opacity: konumYenileniyor ? 0.5 : 1 }}
                                     />
                                 )}
@@ -196,7 +180,7 @@ export const VakitKarti: React.FC<VakitKartiProps> = ({
                         );
 
                         const cipStili = 'flex-row items-center gap-1 px-3 py-1 rounded-full';
-                        const cipRengi = { backgroundColor: renkler.metinIkincil + '15' };
+                        const cipRengi = { backgroundColor: SAHNE_RENKLERI.cip };
 
                         if (!konumYenilenebilir) {
                             return <View className={cipStili} style={cipRengi}>{cipIcerigi}</View>;
@@ -225,7 +209,7 @@ export const VakitKarti: React.FC<VakitKartiProps> = ({
                     {yontemAdi ? (
                         <TouchableOpacity
                             className="flex-row items-center gap-1 px-3 py-1 rounded-full"
-                            style={{ backgroundColor: renkler.birincil + '15' }}
+                            style={{ backgroundColor: SAHNE_RENKLERI.cip }}
                             onPress={onYontem}
                             disabled={!onYontem}
                             hitSlop={{ top: 12, bottom: 12, left: 8, right: 8 }}
@@ -234,47 +218,39 @@ export const VakitKarti: React.FC<VakitKartiProps> = ({
                             accessibilityHint={m.yontemIpucu}
                             testID="yontem-cipi"
                         >
-                            <FontAwesome5 name="mosque" size={9} color={renkler.metinIkincil} />
-                            <Text className="text-xs font-semibold" style={{ color: renkler.metin }}>
+                            <FontAwesome5 name="mosque" size={9} color={SAHNE_RENKLERI.ikincil} />
+                            <Text className="text-xs font-semibold" style={{ color: SAHNE_RENKLERI.metin }}>
                                 {yontemAdi}
                             </Text>
                         </TouchableOpacity>
                     ) : null}
-                </View>
+            </SozSahnesi>
 
-                {/* İkon ve Başlık */}
-                <View className="flex-col items-center justify-center mb-2">
-                    <View className="w-20 h-20 rounded-2xl flex items-center justify-center mb-4 shadow-sm"
-                        style={[{ backgroundColor: renkler.birincil + '10' }, genis && stiller.genisIkon]}>
-                        {ikonKodu ? (
-                            <VakitIkonu kod={ikonKodu} boyut={genis ? 52 : 38} renk={renkler.birincil} testID={`vakit-karti-ikon-${ikonKodu}`} />
-                        ) : (
-                            <FontAwesome5 name={ikonAdi} size={genis ? 52 : 36} color={renkler.birincil} />
-                        )}
+            <View className="px-5 pt-4 pb-5 items-center" style={genis ? stiller.genisIcerik : undefined}>
+                <View style={stiller.bilgi}>
+                    <View style={{ flexShrink: 1 }}>
+                        <Text className="font-black tracking-tight" style={[stiller.baslik, { color: renkler.metin }, genis && stiller.genisBaslik]}>
+                            {baslikAdi}
+                        </Text>
+                        <Text className="font-medium text-sm mt-1" style={{ color: renkler.metinIkincil }}>
+                            {vakitAraligi}
+                        </Text>
                     </View>
-                    <Text className="text-4xl font-black tracking-tight" style={[{ color: renkler.metin }, genis && stiller.genisBaslik]}>
-                        {baslikAdi}
-                    </Text>
-                    <Text className="font-medium text-sm mt-1" style={{ color: renkler.metinIkincil }}>
-                        {vakitAraligi}
-                    </Text>
-                </View>
-
-                {/* Sayaç */}
-                <View className="my-6 items-center" style={genis ? stiller.genisSayacKutusu : undefined}>
-                    {/* Birimli: "01:09:09" duvar saati gibi okunuyordu (saat/TV ile aynı dil). */}
-                    <GeriSayimBirimli
-                        hedefIso={vakitBilgisi?.sonrakiVakitGiris}
-                        onBitti={onSayacBitti}
-                        rakamBoyu={genis ? 76 : 48}
-                        birimRengi={renkler.metinIkincil}
-                        style={{ color: renkler.metin, fontWeight: '800', letterSpacing: -1 }}
-                        adjustsFontSizeToFit
-                        minimumFontScale={0.6}
-                    />
-                    <Text className="text-sm font-medium mt-1" style={{ color: renkler.metinIkincil }}>
-                        {m.kalanSure}
-                    </Text>
+                    <View style={stiller.sayac}>
+                        {/* Birimli: "01:09:09" duvar saati gibi okunuyordu (saat/TV ile aynı dil). */}
+                        <GeriSayimBirimli
+                            hedefIso={vakitBilgisi?.sonrakiVakitGiris}
+                            onBitti={onSayacBitti}
+                            rakamBoyu={genis ? 52 : 30}
+                            birimRengi={renkler.metinIkincil}
+                            style={{ color: renkler.metin, fontWeight: '800', letterSpacing: -0.5 }}
+                            adjustsFontSizeToFit
+                            minimumFontScale={0.6}
+                        />
+                        <Text className="text-sm font-medium mt-1" style={{ color: renkler.metinIkincil }}>
+                            {m.kalanSure}
+                        </Text>
+                    </View>
                 </View>
 
                 {/* Eski kartın düğmesi: "Kılındı olarak işaretle" ⇄ "✓ Kılındı", dönüşerek.
@@ -321,26 +297,13 @@ export const VakitKarti: React.FC<VakitKartiProps> = ({
                     />
                 )}
 
-                {/* Eski kartın teşvik satırı — tek satır, yalnız işaretlenebilirken. */}
-                {!tamamlandi && !kilitli && kayitHazir && (
-                    <View className="flex-row items-center justify-center mt-4 gap-2 px-2" testID="vakit-karti-tesvik">
-                        <FontAwesome5 name={camide && onCemaatle ? 'mosque' : 'star'} size={10} color={renkler.birincil} />
-                        {camide && onCemaatle ? (
-                            <Text className="text-xs text-center" style={{ color: renkler.metinIkincil, flexShrink: 1 }}>
-                                {m.camideIpucu}
-                            </Text>
-                        ) : (
-                            <Text className="text-xs text-center" style={{ color: renkler.metinIkincil, flexShrink: 1 }}>
-                                <Text className="font-bold" style={{ color: renkler.metin }}>{sayili(m.puan, PUAN_DEGERLERI.namaz_kilindi)}</Text>
-                                {` · ${
-                                    cemaatIpucu && onCemaatle
-                                        ? bicim(m.cemaatIpucu, {
-                                              puan: sayili(m.puan, PUAN_DEGERLERI.namaz_kilindi + PUAN_DEGERLERI.cemaatle_kilindi),
-                                          })
-                                        : m.seriniziKoruyun
-                                }`}
-                            </Text>
-                        )}
+                {/* Tek satır ipucu: camide cemaat hatırlatması ya da ilk cemaat işaretine kadar basılı tutma. */}
+                {!tamamlandi && !kilitli && kayitHazir && !!onCemaatle && (camide || cemaatIpucu) && (
+                    <View className="flex-row items-center justify-center mt-3 gap-2 px-2" testID="vakit-karti-ipucu">
+                        <FontAwesome5 name="mosque" size={10} color={renkler.birincil} />
+                        <Text className="text-xs text-center" style={{ color: renkler.metinIkincil, flexShrink: 1 }}>
+                            {camide ? m.camideIpucu : bicim(m.cemaatIpucu, { puan: '' }).trim()}
+                        </Text>
                     </View>
                 )}
             </View>
@@ -350,8 +313,9 @@ export const VakitKarti: React.FC<VakitKartiProps> = ({
 
 // Geniş ekran ölçüleri (tablet / iPad). Telefonda hiçbiri uygulanmaz.
 const stiller = StyleSheet.create({
-    genisIcerik: { paddingHorizontal: 40, paddingVertical: 40, flexGrow: 1, justifyContent: 'center' },
-    genisIkon: { width: 112, height: 112, borderRadius: 28 },
-    genisBaslik: { fontSize: 52, lineHeight: 60 },
-    genisSayacKutusu: { marginVertical: 40 },
+    bilgi: { alignSelf: 'stretch', flexDirection: 'row', flexWrap: 'wrap', alignItems: 'flex-end', justifyContent: 'space-between', gap: 8, marginBottom: 16 },
+    baslik: { fontSize: 30, lineHeight: 36 },
+    sayac: { alignItems: 'flex-end' },
+    genisIcerik: { paddingHorizontal: 32, paddingVertical: 28, flexGrow: 1, justifyContent: 'center' },
+    genisBaslik: { fontSize: 44, lineHeight: 52 },
 });

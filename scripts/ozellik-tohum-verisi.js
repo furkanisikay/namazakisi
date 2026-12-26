@@ -12,7 +12,9 @@
  *   - `ozellik`: varsayilan zengin tohum.
  *   - `sade`   : ozellik + sade gorunum ACIK (ana ekran yerine tek ekran).
  *   - `kildim` : ozellik + o anki vakit KILINMAMIS (samimiyet karesi: Kıldım → dua).
+ *   - `soz`    : kildim + Fatiha konusmasi HENUZ gorulmemis; bir kapi acik, siradaki son sozunde.
  *   - `duneksik`: ozellik + DUNUN yatsisi isaretsiz (sabah sorusu); bugun yalniz sabah kilinmis.
+ *   - `gunkacti` : DUNUN yatsisi isaretsiz, bugun hic vakit kilinmamis (uyuyan kedi; hat saati ogleden sonraya alir).
  *   - `yatsieksik`: ozellik + BUGUNUN yalniz yatsisi isaretsiz (gece sorusu ve gun sonu bildirimi).
  *   - `guncelleme`: ozellik + onbellekte bekleyen yeni surum (guncelleme penceresi).
  *   - `butce`  : ozellik + YOGUN hatirlatmalar — bildirim siniri kartinin
@@ -34,7 +36,7 @@
  */
 const { tohumVerisi, gun } = require('./magaza-tohum-verisi');
 
-const VARYANTLAR = ['ozellik', 'sade', 'butce', 'ses', 'esitleme', 'kildim', 'dunya', 'jakim', 'baku', 'gecmis', 'duneksik', 'yatsieksik', 'guncelleme'];
+const VARYANTLAR = ['ozellik', 'sade', 'butce', 'ses', 'esitleme', 'kildim', 'dunya', 'jakim', 'baku', 'gecmis', 'duneksik', 'yatsieksik', 'guncelleme', 'soz', 'gunkacti'];
 
 /**
  * `ses` varyantinda sabaha secilmis sesin adi. Bu UYGULAMA METNI DEGIL: kullanicinin sectigi
@@ -248,6 +250,10 @@ function suankiVakitAdi(simdi = new Date()) {
     return bulunan[0] === 'Güneş' ? null : bulunan[0];
 }
 
+/** Tarihler birbirinden ayrı günlerdir; ilk yazılan en eskidir. */
+const kazanilmisRozetler = (idler) =>
+    JSON.stringify(idler.map((rozetId, i) => ({ rozetId, kazanildiMi: true, kazanilmaTarihi: new Date(Date.now() - (idler.length - 1 - i) * 7 * 86400000 - 4 * 86400000).toISOString() })));
+
 function ozellikTohumVerisi({ varyant = 'ozellik', tema = 'acik' } = {}) {
     if (!VARYANTLAR.includes(varyant)) throw new Error(`Bilinmeyen tohum varyanti: ${varyant}`);
     if (!TEMALAR.includes(tema)) throw new Error(`Bilinmeyen tema: ${tema}`);
@@ -316,12 +322,24 @@ function ozellikTohumVerisi({ varyant = 'ozellik', tema = 'acik' } = {}) {
         });
     }
 
-    if (varyant === 'kildim') {
+    // Fatiha konusmasi ilk Kıldım'dan sonra kendiliginden acilir; oteki akislarin dokunusunu yutmasin.
+    depo['@namaz_akisi/namaz_sozleri'] = JSON.stringify({
+        secde: gun(4), ruku: gun(3), semi: gun(2), ...(varyant === 'soz' ? {} : { konusma: gun(4) }),
+    });
+
+    // 25 gunluk seri ve 124 namazla ayni hikaye.
+    if (varyant === 'soz') depo.rozet_verileri = kazanilmisRozetler(['ilk_adim', 'yuz_namaz', 'aliskanlik_ustasi']);
+
+    if (varyant === 'kildim' || varyant === 'soz') {
         // Samimiyet karesi: o anki vakit KILINMAMIS olsun ki akis "Kıldım"a basip duayi
         // ("Allah kabul etsin") ve gerekiyorsa gun tamam kartini cekebilsin.
-        const anahtar = `namaz_gun_${gun(0)}`;
-        const bugun = JSON.parse(depo[anahtar] || '{}');
-        const suanki = suankiVakitAdi();
+        // Hat saati aksama alinca (`SABIT_AKSAM`) gercek saat gecersizdir.
+        const sabitAksam = varyant === 'soz' && !!process.env.SABIT_AKSAM;
+        const suanki = sabitAksam ? 'Akşam' : suankiVakitAdi();
+        // Gece yarisindan sonra suren yatsi DUNUN kaydindadir.
+        const geceYatsisi = !sabitAksam && suanki === 'Yatsı' && new Date().getHours() < 12;
+        const anahtar = `namaz_gun_${gun(geceYatsisi ? 1 : 0)}`;
+        const bugun = sabitAksam ? { Sabah: true, 'Öğle': true, 'İkindi': true } : JSON.parse(depo[anahtar] || '{}');
         if (suanki) delete bugun[suanki];
         depo[anahtar] = JSON.stringify(bugun);
         // Kare duayi gostersin: kaza onerisi (1,6 sn sonra acilir) bu tohumda KAPALI —
@@ -337,13 +355,17 @@ function ozellikTohumVerisi({ varyant = 'ozellik', tema = 'acik' } = {}) {
         depo[`namaz_gun_${gun(0)}`] = JSON.stringify({ Sabah: true });
         // Dun tamamlanirsa seri 6'dan 7'ye gecer. Rozetlerin hepsi (`ROZET_TANIMLARI`) onceden
         // kazanilmis: kutlama penceresi kartin cevabini ortmesin.
-        depo.rozet_verileri = JSON.stringify(
-            ['ilk_adim', 'aliskanlik_ustasi', 'kararlilik', 'efsane', 'toparlanma_ustasi', 'mukemmeliyetci', 'yuz_namaz', 'bin_namaz'].map(
-                (rozetId) => ({ rozetId, kazanildiMi: true, kazanilmaTarihi: new Date().toISOString() })
-            )
-        );
+        depo.rozet_verileri = kazanilmisRozetler(['ilk_adim', 'aliskanlik_ustasi', 'kararlilik', 'efsane', 'toparlanma_ustasi', 'mukemmeliyetci', 'yuz_namaz', 'bin_namaz']);
         depo[`namaz_gun_${gun(8)}`] = JSON.stringify({ Sabah: true });
         depo.seri_durumu = JSON.stringify({ ...JSON.parse(depo.seri_durumu), mevcutSeri: 6, sonTamGun: gun(2), seriBaslangici: gun(7) });
+        depo.kaza_oneri_ayarlari = JSON.stringify({ farzSonrasiOner: false });
+    }
+
+    if (varyant === 'gunkacti') {
+        const dun = JSON.parse(depo[`namaz_gun_${gun(1)}`]);
+        delete dun['Yatsı'];
+        depo[`namaz_gun_${gun(1)}`] = JSON.stringify(dun);
+        depo[`namaz_gun_${gun(0)}`] = JSON.stringify({});
         depo.kaza_oneri_ayarlari = JSON.stringify({ farzSonrasiOner: false });
     }
 

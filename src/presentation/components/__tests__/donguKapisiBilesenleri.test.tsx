@@ -27,7 +27,6 @@ jest.mock('../../../core/theme', () => ({
 
 import { RozetKarti } from '../RozetKarti';
 import { YeniRozet } from '../YeniRozet';
-import { ToparlanmaKarti } from '../ToparlanmaKarti';
 import type { RozetDetay } from '../../../core/types/SeriTipleri';
 
 const KAZANILMIS: RozetDetay = {
@@ -86,29 +85,6 @@ describe('D-16 — döngü kapısı', () => {
     mockAzalt = true;
     render(<RozetKarti rozet={KAZANILMIS} />);
     expect(donguBaslat).not.toHaveBeenCalled();
-  });
-
-  it('ToparlanmaKarti: ikon nabzı odak dışında durur', () => {
-    const { NavigationContext } = require('@react-navigation/native');
-    const dinleyiciler: Record<string, () => void> = {};
-    const gezinme = {
-      isFocused: () => true,
-      addListener: (olay: string, cb: () => void) => {
-        dinleyiciler[olay] = cb;
-        return () => undefined;
-      },
-    };
-    render(
-      <NavigationContext.Provider value={gezinme}>
-        <ToparlanmaKarti
-          toparlanmaDurumu={{ tamamlananGun: 1, hedefGunSayisi: 2, baslangicTarihi: '2026-01-01', oncekiSeri: 10 }}
-          oncekiSeri={10}
-        />
-      </NavigationContext.Provider>,
-    );
-    expect(donguBaslat).toHaveBeenCalledTimes(1);
-    act(() => dinleyiciler.blur());
-    expect(donguDurdur).toHaveBeenCalledTimes(1);
   });
 
   it('YeniRozet (ayar listesi): sonsuz döngü YOK, yalnız BİR KEZ oynar', () => {

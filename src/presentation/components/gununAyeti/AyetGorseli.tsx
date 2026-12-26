@@ -59,6 +59,8 @@ export const AyetGorseli = React.forwardRef<ViewInstance, Props>(({ ayet, yaziTi
           fontFamily: yaziTipi,
           fontSize: 24,
           lineHeight: 46,
+          // Son satırın alt harekesi kutudan taşar; pay olmazsa Android keser.
+          paddingBottom: 10,
           marginTop: 14,
           // Her arayüz dilinde sağa yaslı (sağdan solada 'right' sola çevrilir; bkz. yon.ts).
           ...sagaYasliMetin(),

@@ -96,7 +96,7 @@ describe('withNamazWidget — EAS uzantı bildirimi', () => {
   it('font vermeyen N\'Ko metni için her kök ve gauge etiketi kapıdan geçer', () => {
     const fs = require('fs');
     const oku = (ad: string): string => fs.readFileSync(path.join(__dirname, '../../targets/widget', ad), 'utf8');
-    for (const ad of ['VakitWidgetGorunumleri.swift', 'GununAyetiWidget.swift', 'CanliEtkinlikWidget.swift', 'AlarmCanliEtkinlikWidget.swift']) {
+    for (const ad of ['VakitWidgetGorunumleri.swift', 'GununAyetiWidget.swift', 'KediWidget.swift', 'CanliEtkinlikWidget.swift', 'AlarmCanliEtkinlikWidget.swift']) {
       expect(oku(ad)).toContain('.nkoVarsayilanYaziTipi()');
     }
     expect(oku('VakitWidgetGorunumleri.swift')).toContain('label: { Text(WidgetMetin.ad(aktif.vakit)).nkoYaziTipi(.caption2) }');
@@ -116,7 +116,7 @@ describe('withNamazWidget — uzantı kaynakları', () => {
       // Günün ayeti: widget kaynağı derlenir, font kopyalanır ama Sources listesine GİRMEZ.
       expect(adlar).toContain('GununAyetiWidget.swift');
       expect(adlar.filter((ad) => !ad.endsWith('.swift'))).toEqual([]);
-      for (const ad of eklenti.UZANTI_FONTLARI as string[]) {
+      for (const ad of [...eklenti.UZANTI_FONTLARI, ...eklenti.KEDI_RESIMLERI] as string[]) {
         expect(fs.existsSync(path.join(dizin, 'NamazWidget', ad))).toBe(true);
       }
       // N'Ko yazı tipi ana uygulamanın dosyasının birebir kopyası; kapı uzantıda derlenir.

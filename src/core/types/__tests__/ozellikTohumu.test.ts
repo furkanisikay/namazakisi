@@ -56,6 +56,7 @@ describe('ozellik turu tohumu', () => {
             DEPOLAMA_ANAHTARLARI.SADE_GORUNUM_AYARLARI,
             DEPOLAMA_ANAHTARLARI.MUHAFIZ_AYARLARI,
             DEPOLAMA_ANAHTARLARI.KAZA_DURUMU,
+            DEPOLAMA_ANAHTARLARI.NAMAZ_SOZLERI,
         ]) {
             expect(depo[anahtar]).toBeDefined();
         }
@@ -83,7 +84,7 @@ describe('ozellik turu tohumu', () => {
         expect(cuma.aktif).toBe(true);
 
         expect(await LocalKazaOneriServisi.ayarlariGetir()).toEqual({
-            farzSonrasiOner: !['kildim', 'dunya', 'jakim', 'baku', 'duneksik', 'yatsieksik'].includes(varyant),
+            farzSonrasiOner: !['kildim', 'dunya', 'jakim', 'baku', 'duneksik', 'yatsieksik', 'soz', 'gunkacti'].includes(varyant),
         });
         expect((await LocalSadeGorunumServisi.getAyarlar()).aktif).toBe(varyant === 'sade');
     });

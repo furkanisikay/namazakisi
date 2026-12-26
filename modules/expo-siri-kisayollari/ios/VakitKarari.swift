@@ -37,6 +37,14 @@ public struct SiriCizelge: Codable {
     public let surum: Int?
     public let tarih: String?
     public let vakitler: [SiriVakitAni]
+    /// Namaz gunu → kedili widget'in sozu (JS `kutuSozleri`).
+    public var sozler: [String: KutuSozu]? = nil
+}
+
+/// Namazda soylenen soz: namazdaki yeri ("Secdede") ve anlami.
+public struct KutuSozu: Codable, Equatable {
+    public let an: String
+    public let anlam: String
 }
 
 /// Kuyrukta bekleyen (uygulamada henuz islenmemis) "Kildim": KAYIT vakit kodu (`imsak`...).

@@ -56,7 +56,7 @@ export const bildirim: Sozluk['bildirim'] = {
     otoEkle: 'Calaamisinnaanik, salat ayro duddumek qadaal osimta.',
   },
   gunSonu: {
-    baslik: 'Asaaku ma duudumin · gexso',
+    baslik: 'Asaaku ma duudumin',
     tekBaslik: '{gun} · {vakit} calaamat mali',
     govde: 'Abteenik calaamisa. Ellecabo: Dohori culta wakti.',
   },

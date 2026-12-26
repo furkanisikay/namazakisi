@@ -1,0 +1,81 @@
+# tohum: soz
+# hazirlik: aksam
+# Namazda soylenen soz: kedi kapida, Kıldım, Fatiha konusmasi, oda, kapi ayrintisi ve Ilerleme'deki kapilar.
+appId: com.furkanisikay.namazakisi
+---
+- runFlow: _acilis.yaml
+- waitForAnimationToEnd:
+    timeout: 2500
+- takeScreenshot: ozk/36-soz-kapida
+- startRecording: ozk/soz-kildim
+- tapOn:
+    id: "vakit-karti-kildim"
+    waitToSettleTimeoutMs: 400
+# Kerahat vaktindeyse once onay sorulur.
+- runFlow:
+    when:
+      visible: "(Yine de işaretleyin|Mark anyway)"
+    commands:
+      - tapOn: "(Yine de işaretleyin|Mark anyway)"
+- extendedWaitUntil:
+    visible:
+      id: "fatiha-konusmasi"
+    timeout: 20000
+    optional: true
+# Karsiliklar tek tek belirir; aralarinda ekran durur, animasyon beklemek yetmez.
+- extendedWaitUntil:
+    visible:
+      id: "yalniz-bekleme"
+    timeout: 9000
+    optional: true
+- takeScreenshot: ozk/36-soz-fatiha
+- stopRecording
+- tapOn:
+    id: "fatiha-konusmasi-kapat"
+    optional: true
+- runFlow:
+    when:
+      visible: "(Şimdi değil|Not now)"
+    commands:
+      - tapOn: "(Şimdi değil|Not now)"
+- waitForAnimationToEnd:
+    timeout: 2500
+- takeScreenshot: ozk/36-soz-kilindi
+- tapOn:
+    id: "soz-sahnesi-soz"
+- waitForAnimationToEnd:
+    timeout: 2500
+- takeScreenshot: ozk/36-soz-kapi
+- tapOn:
+    id: "soz-paylas-rabbena"
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: ozk/36-soz-paylas
+- launchApp:
+    stopApp: true
+- runFlow: _acilis.yaml
+- tapOn: "(İlerleme|Progress)"
+- extendedWaitUntil:
+    visible:
+      id: "gok-paneli-govde"
+    timeout: 60000
+- scrollUntilVisible:
+    element:
+      id: "kapilar-bolumu"
+    direction: DOWN
+    timeout: 40000
+    visibilityPercentage: 60
+    optional: true
+- takeScreenshot: ozk/36-kapilar
+- scrollUntilVisible:
+    element:
+      id: "rozetler-bolumu"
+    direction: DOWN
+    timeout: 40000
+    visibilityPercentage: 60
+    optional: true
+- takeScreenshot: ozk/36-rozetler
+- scroll
+- waitForAnimationToEnd:
+    timeout: 2000
+- takeScreenshot: ozk/36-rozetler-alt

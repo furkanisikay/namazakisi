@@ -57,7 +57,7 @@ export const bildirim: Sozluk['bildirim'] = {
     otoEkle: 'که یې نښه نه کړئ، د لمانځه د ورځې په پای کې به قضا ته اضافه شي.',
   },
   gunSonu: {
-    baslik: 'ورځ مو بشپړه نه کړه · لړۍ',
+    baslik: 'ورځ مو بشپړه نه کړه',
     tekBaslik: '{gun} · {vakit} نښه شوي نه دي',
     govde: 'که مو کړی وي، نښه یې کړئ. وروستۍ نېټه: د ماسپښین پیل.',
   },

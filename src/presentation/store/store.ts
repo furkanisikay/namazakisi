@@ -19,6 +19,7 @@ import takvimCakismaReducer from './takvimCakismaSlice';
 import nafileReducer from './nafileSlice';
 import nowBarReducer from './nowBarSlice';
 import sadeGorunumReducer from './sadeGorunumSlice';
+import namazSozuReducer from './namazSozuSlice';
 import hatirlatmaRizaReducer from './hatirlatmaRizaSlice';
 import hesapReducer from './hesapSlice';
 import dilReducer from './dilSlice';
@@ -50,6 +51,7 @@ export const store = configureStore({
     nowBar: nowBarReducer,
     sadeGorunum: sadeGorunumReducer,
     hatirlatmaRiza: hatirlatmaRizaReducer,
+    namazSozu: namazSozuReducer,
     hesap: hesapReducer,
     dil: dilReducer,
     seferilik: seferilikReducer,

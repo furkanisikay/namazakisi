@@ -1,0 +1,14 @@
+# tohum: gunkacti
+# hazirlik: ogleden-sonra
+# Dunun eksigi kapandiktan sonra (ogle girince) kedi uyur, dugme kaza defterini acar.
+appId: com.furkanisikay.namazakisi
+---
+- runFlow: _acilis.yaml
+- waitForAnimationToEnd:
+    timeout: 2500
+- takeScreenshot: ozk/37-gun-kacti
+- tapOn:
+    id: "soz-sahnesi-eylem"
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: ozk/37-kaza-defteri

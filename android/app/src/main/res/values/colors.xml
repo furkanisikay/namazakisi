@@ -27,4 +27,9 @@
   <color name="widget_klasik_metin_soluk">#CCFFFFFF</color>
   <color name="widget_klasik_vurgu">#FFD700</color>
   <color name="widget_klasik_satir_aktif">#BB000000</color>
+  <!-- Kedili widget: ana ekrandaki sahnenin renkleri (`SAHNE_RENKLERI`). -->
+  <color name="widget_kedi_zemin">#0B1020</color>
+  <color name="widget_kedi_metin">#FFFFFF</color>
+  <color name="widget_kedi_ikincil">#D9FFFFFF</color>
+  <color name="widget_kedi_vurgu">#F4CD84</color>
 </resources>

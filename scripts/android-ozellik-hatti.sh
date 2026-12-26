@@ -100,7 +100,7 @@ tohumla() {
       adb exec-out run-as "$PAKET" cat "databases/RKStorage-$ek" > "/tmp/RKStorage-$ek"
     fi
   done
-  node scripts/android-tohumla.js /tmp/RKStorage --varyant "$varyant" --tema "$tema"
+  SABIT_AKSAM=1 node scripts/android-tohumla.js /tmp/RKStorage --varyant "$varyant" --tema "$tema"
   adb push /tmp/RKStorage /data/local/tmp/RKStorage >/dev/null
   adb shell run-as "$PAKET" cp /data/local/tmp/RKStorage databases/RKStorage
   adb shell run-as "$PAKET" rm -f databases/RKStorage-journal databases/RKStorage-wal databases/RKStorage-shm || true
@@ -248,6 +248,16 @@ hazirlik_uygula() {
       adb shell ime disable "$ESKI_KLAVYE" >/dev/null 2>&1 || true
       echo "klavye kapatildi: $ESKI_KLAVYE"
       ;;
+    ogleden-sonra)
+      # Dunun eksigi ogle girince kapanir; saat o anin sonrasina alinir. hazirlik_bitir geri alir.
+      saat_kur "$(TZ=Europe/Istanbul date +%m%d1400%Y)"
+      ;;
+    aksam|kedi-kutu)
+      # Aksam vakti: kerahat onayi araya girmez, kare her kosuda ayni isikta cikar. Kutu hazirlik_bitir'de.
+      saat_kur "$(TZ=Europe/Istanbul date +%m%d1810%Y)"
+      # `aksam` akisi Kildim gecisini kaydeder: hareket ACIK olmali.
+      if [ "$1" = aksam ]; then adb shell settings put global animator_duration_scale 1; fi
+      ;;
     bildirim-kartlari) ;; # is hazirlik_bitir'de: uygulama bir kez acildiktan sonra
     *) echo "UYARI: bilinmeyen hazirlik $1" ;;
   esac
@@ -324,7 +334,16 @@ hazirlik_bitir() {
       adb shell cmd alarm set-timezone Europe/Istanbul >/dev/null 2>&1 \
         || adb shell service call alarm 3 s16 Europe/Istanbul >/dev/null 2>&1 || true
       ;;
-    sabah) saati_geri_al ;;
+    sabah|ogleden-sonra) saati_geri_al ;;
+    aksam)
+      adb shell settings put global animator_duration_scale 0
+      saati_geri_al
+      ;;
+    kedi-kutu)
+      # Kutu temadan bagimsiz; ikinci turda ana ekran dolu oldugu icin uzun basma menuyu acmaz.
+      [ "$2" = koyu ] || bash scripts/android-kedi-kutu.sh "$CIKIS/${PROFIL}-$2" || echo "UYARI: kedi kutusu cekilemedi"
+      saati_geri_al
+      ;;
     gece-sorusu)
       # Akis uygulamayi 09:30'da acip plani kurdu; saat ileri alininca GERCEK bildirimler duser.
       # Gunun uyarilari once 23:05'te dusurulup temizlenir, geriye gece sorusu kalir.
@@ -525,6 +544,12 @@ for tema in "${TEMALAR[@]}"; do
     isaret=$(mktemp)
     # Bir akis dusse de digerleri cekilsin (her biri uygulamayi kendisi baslatir).
     maestro test "$akis" || echo "UYARI: $akis tamamlanamadi ($PROFIL/$tema)"
+    # Emulator sessizce oldurulduyse neden (bellek / cokme) yalniz makine gunlugunde gorunur.
+    if ! adb get-state >/dev/null 2>&1; then
+      echo "UYARI: emulator dustu"
+      # `saat_kur` cihazi sonsuza dek beklerdi.
+      exit 1
+    fi
     if [ -n "$hazirlik" ]; then hazirlik_bitir "$hazirlik" "$tema"; fi
     # Yalniz BU akisin kareleri: isaret dosyasindan yeni olanlar.
     find "$HOME/.maestro/tests" "$PWD/ozk" -newer "$isaret" -path '*ozk/*' \( -name '*.png' -o -name '*.mp4' \) \

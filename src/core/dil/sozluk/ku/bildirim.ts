@@ -56,7 +56,7 @@ export const bildirim: Sozluk['bildirim'] = {
     otoEkle: 'Heke hûn wan nîşan nekin, gava roja nimêjê biqede dê li qezayê bên zêdekirin.',
   },
   gunSonu: {
-    baslik: 'Îro temam nebûye · zincîr',
+    baslik: 'Îro temam nebûye',
     tekBaslik: '{gun} · nehatiye nîşankirin: {vakit}',
     govde: 'Heke we kiribe, nîşan bikin. Dema dawî: destpêka nîvro.',
   },

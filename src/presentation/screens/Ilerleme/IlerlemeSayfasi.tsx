@@ -1,9 +1,10 @@
 /**
- * İlerleme sekmesi (sade tasarım Dalga 4) — eski üç yüzey TEK kaydırmalı sayfada:
+ * İlerleme sekmesi (sade tasarım Dalga 4) — tek kaydırmalı sayfada:
  *
- *   1. Seri (gök paneli + tesbih + söz) — en motive edici öğe en üstte,
- *   2. Kılma oranı (Haftalık · Aylık, tek basit seçici; hedef seri eşiğinden türer),
- *   3. Seviye ve rozetler.
+ *   1. Anlam kapıları (namazda söylenen sözler) — sayıdan önce anlam,
+ *   2. Seri (gök paneli + tesbih + söz) — kayıt,
+ *   3. Kılma oranı (Haftalık · Aylık, tek basit seçici; hedef seri eşiğinden türer),
+ *   4. Seviye ve rozetler.
  *
  * Eskiden: İstatistik sekmesi (Günlük/Haftalık/Aylık/Seri iç sekme çubuğu) + ayrı
  * Rozetler sekmesi. Sayfa kendi başlığını taşır (sekme kökü istisnası).
@@ -25,6 +26,7 @@ import { useFocusEffect } from '@react-navigation/native';
 import { useAppDispatch, useAppSelector } from '../../store/hooks';
 import { haftalikIstatistikleriYukle, aylikIstatistikleriYukle } from '../../store/namazSlice';
 import { useRenkler } from '../../../core/theme';
+import { KapilarBolumu } from '../../components/namazSozu/KapilarBolumu';
 import { SeriSekmesi } from '../Seri/SeriSekmesi';
 import { KilmaOraniBolumu, type KilmaOraniDonemi } from './KilmaOraniBolumu';
 import { RozetlerBolumu } from './RozetlerBolumu';
@@ -125,6 +127,8 @@ export const IlerlemeSayfasi: React.FC = () => {
           <RefreshControl refreshing={yenileniyor} onRefresh={yenile} colors={[renkler.birincil]} />
         }
       >
+        <KapilarBolumu />
+        <View style={{ height: 12 }} />
         <GokHareketiBaglami.Provider value={gokDurdurma}><SeriSekmesi gomulu gorunenAy={gorunenAy ?? undefined} gezinme={gezinme} tazeleme={odakSayaci} /></GokHareketiBaglami.Provider>
         <View style={{ height: 24 }} />
         <KilmaOraniBolumu

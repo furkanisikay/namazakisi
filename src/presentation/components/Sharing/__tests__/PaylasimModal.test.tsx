@@ -62,7 +62,7 @@ describe('PaylasimModal', () => {
         <Icerik />
       </PaylasimModal>
     );
-    expect(getByText('Başarını Paylaş')).toBeTruthy();
+    expect(getByText('Paylaşın')).toBeTruthy();
     expect(getByText('Paylaşılacak içerik')).toBeTruthy();
   });
 

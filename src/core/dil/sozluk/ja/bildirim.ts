@@ -60,7 +60,7 @@ export const bildirim: Sozluk['bildirim'] = {
     otoEkle: '記録しない場合、礼拝の日が終わるとやり直しに追加されます。',
   },
   gunSonu: {
-    baslik: '今日はまだ未完了・連続記録',
+    baslik: '今日はまだ未完了',
     tekBaslik: '{gun} · {vakit}が未記録',
     govde: '礼拝したなら記録してください。期限はズフルの開始です。',
   },

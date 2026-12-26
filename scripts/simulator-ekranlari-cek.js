@@ -188,14 +188,8 @@ async function yenidenBaslat() {
  * iOS sekme dugmesinin erisilebilirlik etiketine ", tab, N of 5" ekler
  * ("Ayarlar, tab, 5 of 5") — tam-dize capasi (`/^Ayarlar$/`) TUTMAZ.
  */
-/**
- * Ana ekran capasi — Maestro akislariyla AYNI: header'daki seri dugmesi ("Seri: N gün";
- * toparlanma modunda "Toparlanma modu: …"). Kible Dalga 4'ten beri sekmedir.
- */
-const ANA_EKRAN_CAPASI = new RegExp(
-    `^(?:${sablon('Seri: {n} gün')}|${sablon('Toparlanma modu: {tamamlanan}/{hedef} gün tamamlandı')})`,
-    'i',
-);
+/** Ana ekran capasi, Maestro akislariyla ayni: basliktaki anlam kapisi dugmesi (testID). */
+const ANA_EKRAN_CAPASI = /^baslik-kapi$/;
 
 // iPad kenar gezinmesinde (KenarGezinme) sekme etiketi farklı gelebiliyor; ASCII testID
 // (`gezinme-<rota>`) ile de tanı. Türkçe harfli etiketler (İlerleme, Kıble) iPad'de bulunamıyordu.
