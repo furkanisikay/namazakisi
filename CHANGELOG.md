@@ -5,6 +5,11 @@ Bu dosyada projenin tüm önemli değişiklikleri belgelenmiştir.
 Format [Keep a Changelog](https://keepachangelog.com/tr/1.0.0/) standardına dayanmaktadır.
 [Semantik Sürümleme](https://semver.org/lang/tr/) kullanılmaktadır.
 
+## [0.87.0] - 2026-12-26
+
+### Eklendi
+- [bildirim] iPhone bildirimlerine vaktin resmi ve okunur düzen (#453)
+
 ## [0.86.0] - 2026-12-26
 
 ### Eklendi
