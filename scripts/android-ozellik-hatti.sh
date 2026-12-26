@@ -154,6 +154,16 @@ bildirim_karesi() {
   adb shell cmd statusbar collapse || true
 }
 
+# Panelde tek basina kalan bildirimin kapali ve acik hali: $1 + -kapali.png / -acik.png.
+kapali_acik() {
+  adb shell cmd statusbar expand-notifications || true
+  sleep 4
+  dugum_dokun '/content-desc="(Daralt|Collapse)"/'
+  kare "$1-kapali.png"
+  dugum_dokun '/content-desc="(Genişlet|Expand)"/'
+  kare "$1-acik.png"
+}
+
 # Akis oncesi cihaz hazirligi (`# hazirlik:` satiri). Sensor degerleri
 # scripts/kible-emulator-pozu.js'ten — cekirdek fonksiyonlarimizla tutarli poz.
 hazirlik_uygula() {
@@ -338,21 +348,26 @@ hazirlik_bitir() {
       ;;
     sabah) saati_geri_al ;;
     sahur-ani)
+      # Once hemen oncesine: atlanan gunun bildirimleri duser ve silinir, panelde yalniz sahur kalir.
+      saat_kur "$(yarinin_imsagi 62)"
+      sleep 20
+      adb shell service call notification 1 >/dev/null 2>&1 || true
       saat_kur "$(yarinin_imsagi 59)"
       sleep 25
-      adb shell cmd statusbar expand-notifications || true
-      sleep 4
-      dugum_dokun '/content-desc="(Genişlet|Expand)"/'
-      kare "$CIKIS/${PROFIL}-$2/36-sahur-bildirimi.png"
+      kapali_acik "$CIKIS/${PROFIL}-$2/36-sahur"
       dugum_dokun '/text="Nasıl kılınır"/i'
       sleep 45
       dugum_dokun '/text="Sonra"/' # guncelleme onerisi sahneyi ortmesin
       sleep 3
       kare "$CIKIS/${PROFIL}-$2/36-teheccud-rehberi.png"
       adb shell input keyevent KEYCODE_HOME || true
+      saat_kur "$(yarinin_imsagi 2)"
+      sleep 20
       adb shell service call notification 1 >/dev/null 2>&1 || true
       saat_kur "$(yarinin_imsagi -1)"
-      bildirim_karesi "$CIKIS/${PROFIL}-$2/36-sabah-girdi.png"
+      sleep 25
+      kapali_acik "$CIKIS/${PROFIL}-$2/36-sabah"
+      adb shell cmd statusbar collapse || true
       saat_kur "$(TZ=Europe/Istanbul date +%m%d%H%M%Y)"
       ;;
     sehir-ani)
@@ -383,7 +398,8 @@ hazirlik_bitir() {
         sleep 5
       done 2>&1 | sort | uniq -c
       adb shell dumpsys location | grep -iE "last location|$PAKET" | head -30 || true
-      bildirim_karesi "$CIKIS/${PROFIL}-$2/37-sehir-bildirimi.png"
+      kapali_acik "$CIKIS/${PROFIL}-$2/37-sehir"
+      adb shell cmd statusbar collapse || true
       adb logcat -d 2>/dev/null | grep -iE "KonumTakip|KonumBildirim|ArkaplanGorev|TaskService" | tail -40 || true
       for saglayici in gps network; do
         adb shell su 2000 cmd location providers remove-test-provider "$saglayici" || true

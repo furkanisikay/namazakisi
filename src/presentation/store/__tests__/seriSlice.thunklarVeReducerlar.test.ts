@@ -30,6 +30,7 @@ import seriReducer, {
 } from '../seriSlice';
 import { NamazAdi } from '../../../core/constants/UygulamaSabitleri';
 import { GunlukNamazlar } from '../../../core/types';
+import { namazGunuHesapla } from '../../../domain/services/SeriHesaplayiciServisi';
 import { VARSAYILAN_SERI_AYARLARI } from '../../../core/types/SeriTipleri';
 
 // ==================== MOCKLAR ====================
@@ -331,7 +332,7 @@ describe('seriKontrolet hata yolu (rejected)', () => {
     mockLocalSeriDurumunuKaydet.mockRejectedValueOnce(new Error('kaydetme hatasi'));
 
     // sonTamGun cok eski + bugun 5/5 -> seriDegisti=true (kaydetme yoluna girer)
-    const bugun = new Date().toISOString().split('T')[0];
+    const bugun = namazGunuHesapla(new Date(), store.getState().seri.ayarlar.gunBitisSaati);
     const sonuc = await store.dispatch(
       seriKontrolet({
         bugunNamazlar: tamNamazlar(bugun),
