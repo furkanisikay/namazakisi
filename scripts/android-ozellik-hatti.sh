@@ -501,7 +501,11 @@ adb shell monkey -p "$PAKET" -c android.intent.category.LAUNCHER 1
 sleep 30
 
 # Emulator sureci akis ortasinda kapanabiliyor: nedeni (bellek mi, cokme mi) gunlukten okunsun.
-( while sleep 20; do echo "[bellek] $(date +%T) bos: $(free -m | awk '/Mem/{print $7}') MB, emulator: $(ps -eo rss=,comm= | awk '/qemu/{t+=$1} END{print int(t/1024)}') MB"; done ) &
+command -v gdb >/dev/null || sudo apt-get install -y -qq gdb >/dev/null 2>&1 || true
+( while sleep 20; do echo "[bellek] $(date +%T) bos: $(free -m | awk '/Mem/{print $7}') MB, emulator: $(ps -eo rss=,comm= | awk '/qemu/{t+=$1} END{print int(t/1024)}') MB"
+  # cihaz 10 sn cevap vermezse donmustur: emulator kapanmadan once hangi parcaciginin takildigi yazilir
+  timeout 10 adb shell true >/dev/null 2>&1 || { Q=$(pgrep -f 'qemu-system' | head -1); [ -n "$Q" ] && echo "[donma] $(date +%T)" && sudo timeout 60 gdb -p "$Q" -batch -ex 'thread apply all bt 25' > "$CIKIS/donma-$(date +%H%M%S).txt" 2>&1; }
+done ) &
 BELLEK_IZI=$!
 adb logcat -v time '*:W' > "$CIKIS/logcat.txt" 2>/dev/null &
 LOGCAT_IZI=$!
