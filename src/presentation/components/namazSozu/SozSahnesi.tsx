@@ -75,7 +75,9 @@ export const SozSahnesi: React.FC<Props> = ({ sahne, vakit, soz, onSoz, eylem, c
         fadeDuration={0}
         style={[stil.resim, { top: resim.top, opacity: belirme, transform: [{ scale: olcek }] }]}
       />
-      <LinearGradient pointerEvents="none" style={StyleSheet.absoluteFill} colors={['#00000099', '#00000000', '#00000000', '#000000d9']} locations={[0, 0.3, 0.42, 0.86]} />
+      {/* İki ayrı ikişer duraklı geçiş: tek parça dört duraklısı yazılımla çizen ekran kartında (emülatör) çöküyor. */}
+      <LinearGradient pointerEvents="none" style={stil.golgeUst} colors={['#00000099', '#00000000']} />
+      <LinearGradient pointerEvents="none" style={stil.golgeAlt} colors={['#00000000', '#000000d9']} locations={[0, 0.76]} />
       <View style={stil.ust}>{children}</View>
       <View style={stil.alt}>
         {soz ? (
@@ -104,6 +106,8 @@ const stil = StyleSheet.create({
   kap: { width: '100%', aspectRatio: 1.05, overflow: 'hidden', backgroundColor: SAHNE_RENKLERI.zemin, justifyContent: 'space-between' },
   // 9:16 resim, kabın genişliğinde.
   resim: { position: 'absolute', left: 0, width: '100%', height: undefined, aspectRatio: 9 / 16 },
+  golgeUst: { position: 'absolute', left: 0, right: 0, top: 0, height: '30%' },
+  golgeAlt: { position: 'absolute', left: 0, right: 0, bottom: 0, height: '58%' },
   ust: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, padding: 14 },
   alt: { paddingHorizontal: 20, paddingBottom: 14 },
   an: { color: SAHNE_RENKLERI.altin, fontSize: 14, fontWeight: '600' },
