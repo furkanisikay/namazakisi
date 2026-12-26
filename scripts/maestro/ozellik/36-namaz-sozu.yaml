@@ -42,6 +42,11 @@ appId: com.furkanisikay.namazakisi
 - waitForAnimationToEnd:
     timeout: 2500
 - takeScreenshot: ozk/36-soz-kapi
+- tapOn:
+    id: "soz-paylas-rabbena"
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: ozk/36-soz-paylas
 - launchApp:
     stopApp: true
 - runFlow: _acilis.yaml
@@ -66,3 +71,7 @@ appId: com.furkanisikay.namazakisi
     visibilityPercentage: 60
     optional: true
 - takeScreenshot: ozk/36-rozetler
+- scroll
+- waitForAnimationToEnd:
+    timeout: 2000
+- takeScreenshot: ozk/36-rozetler-alt
