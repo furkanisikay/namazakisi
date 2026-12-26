@@ -111,6 +111,6 @@ Kaynak bağlantısının adresi sayfadan alınmaz, ekranda sabittir. Android'de 
 - Android 11+ paket görünürlüğü için `TTS_SERVICE` `<queries>` beyanı modülün manifestindedir.
 
 ## Deneme
-- Tarayıcıda: `sayfa.html`'i `file://` ile aç, `window.ReactNativeWebView`'i (`injectedObjectJson`, `postMessage`) sahtele. Emülatör: `scripts/maestro/ozellik/29-namaz-rehberi.yaml`.
+- Tarayıcıda: `sayfa.html`'i `file://` ile aç, `window.ReactNativeWebView`'i (`injectedObjectJson`, `postMessage`) sahtele. Emülatör: `scripts/maestro/ozellik/29-namaz-rehberi.yaml` + `29b-…-devam.yaml` (emülatör cemaat sahnesinden sonra kendisi kapanabiliyor; akış bu yüzden ikiye bölünür, `logcat.txt` kare klasöründedir).
 - Emülatör ekran kartını yazılımla taklit eder; hız yalnız gerçek telefonda ölçülür.
 - **Gerçek cihazda ve iPhone'da DOĞRULANMADI:** hız, ısınma, ses geçişleri.
