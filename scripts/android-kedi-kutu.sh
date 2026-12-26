@@ -1,6 +1,5 @@
 #!/usr/bin/env bash
-# Kedili kutuyu baslaticinin kutu secicisinden ana ekrana surukler ve kareler. Adim adim kare
-# birakir: secicinin duzeni imaja gore degisir, dusen adim karesinden okunur.
+# Kedili kutuyu baslaticinin kutu secicisinden ana ekrana surukler, kareler, kutudaki Kildim'a basip yeniden kareler.
 # Kullanim: android-kedi-kutu.sh <cikis-dizini>
 set -uo pipefail
 CIKTI="$1"
@@ -37,10 +36,9 @@ done
 if [ -z "$uygulama" ]; then kare uygulama-yok; exit 1; fi
 adb shell input tap $uygulama
 sleep 4
-for i in 1 2 3 4 5 6 7 8; do
+for _ in 1 2 3 4 5 6 7 8; do
   kedi=$(yeri 'widget_kedi_anlam')
   [ -n "$kedi" ] && break
-  kare "secici-$i"
   adb shell input swipe $ORTA $((BOY * 80 / 100)) $ORTA $((BOY * 60 / 100)) 700
   sleep 2
 done
@@ -48,4 +46,11 @@ if [ -z "$kedi" ]; then echo "UYARI: kedili kutu secicide bulunamadi"; cp /tmp/k
 kare secicide
 adb shell input draganddrop $kedi $ORTA $((BOY * 40 / 100)) 2500
 sleep 8
+adb shell input keyevent KEYCODE_HOME
+sleep 4
 kare ana-ekranda
+dugme=$(yeri 'widget_kildim_dugme')
+if [ -z "$dugme" ]; then echo "UYARI: kutuda Kildim dugmesi yok"; exit 1; fi
+adb shell input tap $dugme
+sleep 10
+kare kildim-sonrasi

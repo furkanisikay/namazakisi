@@ -3,7 +3,7 @@
  * Alıntıdır ve künyesiyle durur; "namazınız kabul oldu" anlamı verilmez. Yalnız `hadisGosterilir()` dilinde.
  */
 import * as React from 'react';
-import { Animated, Image, Modal, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Animated, Image, Modal, Pressable, ScrollView, StatusBar, StyleSheet, Text, View } from 'react-native';
 import FontAwesome5 from '@expo/vector-icons/FontAwesome5';
 import { FATIHA_KONUSMASI, FATIHA_KONUSMASI_KAYNAK, SAHNE_TR } from '../../../core/data/fatihaKonusmasi';
 import { useDonanimGeriTusu } from '../../hooks/useDonanimGeriTusu';
@@ -49,6 +49,7 @@ export const FatihaKonusmasi: React.FC<Props> = ({ gorunur, vakit, onKapat }) =>
   return (
     <Modal visible={gorunur} animationType="fade" transparent statusBarTranslucent onRequestClose={onKapat}>
       <View style={stil.zemin}>
+        <StatusBar barStyle="light-content" />
         <Image source={kediGorseli('oda', vakit)} style={stil.resim} fadeDuration={0} />
         <View style={stil.perde} />
         <ScrollView contentContainerStyle={stil.icerik} testID="fatiha-konusmasi">

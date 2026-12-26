@@ -5,7 +5,7 @@
  * "Kıldım" deyince yeni resim eskisinin üstünde belirir. Döngü yok; "Animasyonları azalt"ta son kare.
  */
 import * as React from 'react';
-import { Animated, Easing, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Animated, Easing, Pressable, StyleSheet, Text, View, type ImageSourcePropType } from 'react-native';
 import FontAwesome5 from '@expo/vector-icons/FontAwesome5';
 import { LinearGradient } from 'expo-linear-gradient';
 import type { NamazSozu } from '../../../core/namazSozu/namazSozu';
@@ -13,9 +13,22 @@ import { useHareketAzalt } from '../../hooks/useHareketAzalt';
 import { kediGorseli, SAHNE_RENKLERI, type KediSahnesi } from './kediGorselleri';
 
 /** Resmin üst kenarı, kap yüksekliğinin yüzdesi: kedinin yüzü çiplerin altına, seccade yazının üstüne gelir. */
-const UST: Record<KediSahnesi, `${number}%`> = { otur: '-62%', oda: '-80%', uyku: '-105%' };
+const UST: Record<KediSahnesi, `${number}%`> = { otur: '-62%', oda: '-80%', uyku: '-86%' };
 const OTURMA_MS = 2600;
 const BELIRME_MS = 900;
+
+interface Katman {
+  kaynak: ImageSourcePropType;
+  top: `${number}%`;
+  belirme: Animated.Value;
+  olcek: Animated.Value;
+}
+const yeniKatman = (kaynak: ImageSourcePropType, sahne: KediSahnesi, belirme: number): Katman => ({
+  kaynak,
+  top: UST[sahne],
+  belirme: new Animated.Value(belirme),
+  olcek: new Animated.Value(1.09),
+});
 
 export interface SahneEylemi {
   metin: string;
@@ -36,45 +49,39 @@ interface Props {
 
 export const SozSahnesi: React.FC<Props> = ({ sahne, vakit, soz, onSoz, eylem, children }) => {
   const azalt = useHareketAzalt();
-  const olcek = React.useRef(new Animated.Value(1.09)).current;
-  const belirme = React.useRef(new Animated.Value(1)).current;
-  const resim = { kaynak: kediGorseli(sahne, vakit), top: UST[sahne] };
-  const [eski, setEski] = React.useState<typeof resim | null>(null);
-  const sonRef = React.useRef(resim);
+  const kaynak = kediGorseli(sahne, vakit);
+  const [katmanlar, setKatmanlar] = React.useState<Katman[]>(() => [yeniKatman(kaynak, sahne, 1)]);
+  const son = katmanlar[katmanlar.length - 1];
+  // Çizim sırasında türetilir: eski resim yerinden sökülmeden yenisi üstüne gelir, arada boş kare kalmaz.
+  if (son.kaynak !== kaynak) setKatmanlar([...(azalt ? [] : [son]), yeniKatman(kaynak, sahne, 0)]);
 
   React.useLayoutEffect(() => {
-    const onceki = sonRef.current;
-    sonRef.current = resim;
     if (azalt) {
-      olcek.setValue(1);
-      belirme.setValue(1);
-      setEski(null);
+      son.olcek.setValue(1);
+      son.belirme.setValue(1);
       return;
     }
-    const sahneler = [Animated.timing(olcek, { toValue: 1, duration: OTURMA_MS, easing: Easing.out(Easing.cubic), useNativeDriver: true })];
-    olcek.setValue(1.09);
-    if (onceki.kaynak !== resim.kaynak) {
-      setEski(onceki);
-      belirme.setValue(0);
-      sahneler.push(Animated.timing(belirme, { toValue: 1, duration: BELIRME_MS, useNativeDriver: true }));
-    }
-    const hareket = Animated.parallel(sahneler);
-    hareket.start(({ finished }) => finished && setEski(null));
+    const hareket = Animated.parallel([
+      Animated.timing(son.olcek, { toValue: 1, duration: OTURMA_MS, easing: Easing.out(Easing.cubic), useNativeDriver: true }),
+      Animated.timing(son.belirme, { toValue: 1, duration: BELIRME_MS, useNativeDriver: true }),
+    ]);
+    hareket.start(({ finished }) => finished && setKatmanlar((k) => (k.length > 1 ? k.slice(-1) : k)));
     return () => hareket.stop();
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- resim yalnız sahne ve vakitle değişir
-  }, [sahne, vakit, azalt]);
+  }, [son, azalt]);
 
   const uzunluk = soz?.anlam.length ?? 0;
   const boy = uzunluk > 150 ? 15 : uzunluk > 80 ? 18 : 24;
 
   return (
     <View style={stil.kap} testID={`soz-sahnesi-${sahne}`}>
-      {eski ? <Animated.Image source={eski.kaynak} fadeDuration={0} style={[stil.resim, { top: eski.top }]} /> : null}
-      <Animated.Image
-        source={resim.kaynak}
-        fadeDuration={0}
-        style={[stil.resim, { top: resim.top, opacity: belirme, transform: [{ scale: olcek }] }]}
-      />
+      {katmanlar.map((k) => (
+        <Animated.Image
+          key={String(k.kaynak)}
+          source={k.kaynak}
+          fadeDuration={0}
+          style={[stil.resim, { top: k.top, opacity: k.belirme, transform: [{ scale: k.olcek }] }]}
+        />
+      ))}
       {/* İki ayrı ikişer duraklı geçiş: tek parça dört duraklısı yazılımla çizen ekran kartında (emülatör) çöküyor. */}
       <LinearGradient pointerEvents="none" style={stil.golgeUst} colors={['#00000099', '#00000000']} />
       <LinearGradient pointerEvents="none" style={stil.golgeAlt} colors={['#00000000', '#000000d9']} locations={[0, 0.76]} />

@@ -16,7 +16,7 @@ export const seri = {
   /** Seri hedefleri (`SERI_HEDEFLERI`, rozet kimliğiyle). `cumle`: Tesbih'teki sentence case ad. */
   hedefler: {
     ilk_adim: { ad: 'İlk Hafta', aciklama: '7 gün kesintisiz namaz kıl', cumle: 'İlk hafta' },
-    aliskanlik_ustasi: { ad: 'Alışkanlık Ustası', aciklama: '21 gun - alışkanlık oluşturma süresi', cumle: 'Alışkanlık ustası' },
+    aliskanlik_ustasi: { ad: 'Alışkanlık Ustası', aciklama: '21 gün - alışkanlık oluşturma süresi', cumle: 'Alışkanlık ustası' },
     kararlilik: { ad: 'Kararlılık', aciklama: '60 gün kesintisiz devam', cumle: 'Kararlılık' },
     efsane: { ad: 'Efsane', aciklama: '90 gün - üstün kararlılık', cumle: 'Efsane' },
   },
@@ -45,7 +45,7 @@ export const seri = {
   },
 
   /** Rozet nadirlik etiketi (büyük harf sabit). */
-  rozetSeviyeleri: { bronz: 'BRONZ', gumus: 'GUMUS', altin: 'ALTIN', elmas: 'ELMAS' },
+  rozetSeviyeleri: { bronz: 'BRONZ', gumus: 'GÜMÜŞ', altin: 'ALTIN', elmas: 'ELMAS' },
 
   /** Gün bitiş saati seçeneklerinin açıklaması (`GUN_BITIS_SAATI_SECENEKLERI`). */
   gunBitis: {

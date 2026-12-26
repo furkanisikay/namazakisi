@@ -100,7 +100,7 @@ tohumla() {
       adb exec-out run-as "$PAKET" cat "databases/RKStorage-$ek" > "/tmp/RKStorage-$ek"
     fi
   done
-  node scripts/android-tohumla.js /tmp/RKStorage --varyant "$varyant" --tema "$tema"
+  SABIT_AKSAM=1 node scripts/android-tohumla.js /tmp/RKStorage --varyant "$varyant" --tema "$tema"
   adb push /tmp/RKStorage /data/local/tmp/RKStorage >/dev/null
   adb shell run-as "$PAKET" cp /data/local/tmp/RKStorage databases/RKStorage
   adb shell run-as "$PAKET" rm -f databases/RKStorage-journal databases/RKStorage-wal databases/RKStorage-shm || true
@@ -252,7 +252,7 @@ hazirlik_uygula() {
       # Dunun eksigi ogle girince kapanir; saat o anin sonrasina alinir. hazirlik_bitir geri alir.
       saat_kur "$(TZ=Europe/Istanbul date +%m%d1400%Y)"
       ;;
-    kedi-kutu)
+    aksam|kedi-kutu)
       # Aksam vakti: kerahat onayi araya girmez, kare her kosuda ayni isikta cikar. Kutu hazirlik_bitir'de.
       saat_kur "$(TZ=Europe/Istanbul date +%m%d1810%Y)"
       ;;
@@ -332,9 +332,10 @@ hazirlik_bitir() {
       adb shell cmd alarm set-timezone Europe/Istanbul >/dev/null 2>&1 \
         || adb shell service call alarm 3 s16 Europe/Istanbul >/dev/null 2>&1 || true
       ;;
-    sabah|ogleden-sonra) saati_geri_al ;;
+    sabah|ogleden-sonra|aksam) saati_geri_al ;;
     kedi-kutu)
-      bash scripts/android-kedi-kutu.sh "$CIKIS/${PROFIL}-$2" || echo "UYARI: kedi kutusu cekilemedi"
+      # Kutu temadan bagimsiz; ikinci turda ana ekran dolu oldugu icin uzun basma menuyu acmaz.
+      [ "$2" = koyu ] || bash scripts/android-kedi-kutu.sh "$CIKIS/${PROFIL}-$2" || echo "UYARI: kedi kutusu cekilemedi"
       saati_geri_al
       ;;
     gece-sorusu)

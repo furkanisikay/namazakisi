@@ -1,6 +1,6 @@
 /** Bir anlam kapısının içi: o duruşta söylenen sözler, okunuşu ve anlamı. Kapı yeni açıldıysa bunu da söyler. */
 import * as React from 'react';
-import { Image, Modal, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Image, Modal, Pressable, ScrollView, StatusBar, StyleSheet, Text, View } from 'react-native';
 import FontAwesome5 from '@expo/vector-icons/FontAwesome5';
 import { SAHNE_TR } from '../../../core/data/fatihaKonusmasi';
 import { aktifDil } from '../../../core/dil/aktifDil';
@@ -30,6 +30,7 @@ export const KapiAyrintisi: React.FC<Props> = ({ kapi, gorulen, vakit, yeniAcild
   return (
     <Modal visible animationType="fade" transparent statusBarTranslucent onRequestClose={onKapat}>
       <View style={stil.zemin}>
+        <StatusBar barStyle="light-content" />
         <Image source={kediGorseli('oda', vakit)} style={stil.resim} fadeDuration={0} />
         <View style={stil.perde} />
         <ScrollView contentContainerStyle={stil.icerik} testID="kapi-ayrintisi">

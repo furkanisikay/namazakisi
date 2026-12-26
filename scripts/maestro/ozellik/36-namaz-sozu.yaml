@@ -1,5 +1,5 @@
 # tohum: soz
-# hazirlik: kedi-kutu
+# hazirlik: aksam
 # Namazda soylenen soz: kedi kapida, Kıldım, Fatiha konusmasi, oda, kapi ayrintisi ve Ilerleme'deki kapilar.
 appId: com.furkanisikay.namazakisi
 ---
@@ -50,7 +50,6 @@ appId: com.furkanisikay.namazakisi
     visible:
       id: "gok-paneli-govde"
     timeout: 60000
-- takeScreenshot: ozk/36-ilerleme
 - scrollUntilVisible:
     element:
       id: "kapilar-bolumu"
