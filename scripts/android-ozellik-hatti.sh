@@ -26,17 +26,6 @@ PAKET=$(node -e "console.log(require('./app.json').expo.android.package)")
 echo "paket: $PAKET  profil: $PROFIL  temalar: ${TEMALAR[*]}"
 CIKIS="kareler-ozellik"
 mkdir -p "$CIKIS"
-# GECICI: sayfa cesidi (emulatoru donduran cizimi ayirmak icin)
-case "${AKIS_FILTRESI:-}" in
-  29p1-) EK='.gok{background:#8fcde8!important}' ;;
-  29p2-) EK='*{-webkit-mask:none!important;mask:none!important}' ;;
-  29p3-) EK='#secim i,#secim .k3{background-image:none!important}' ;;
-  29p4-) EK='*{animation:none!important;transition:none!important}' ;;
-esac
-if [ -n "${EK:-}" ]; then
-  EK="$EK" python3 -c "import os;p='assets/rehber/sayfa.html';s=open(p).read();assert s.count('</style>')==1;open(p,'w').write(s.replace('</style>',os.environ['EK']+'</style>'))"
-  echo "sayfa cesidi: $EK"
-fi
 
 adb wait-for-device
 bash scripts/emulator-hazir-bekle.sh
