@@ -80,6 +80,7 @@ describe('şehir anı', () => {
 
     beforeEach(async () => {
         jest.clearAllMocks();
+        jest.replaceProperty(Platform, 'OS', 'android');
         (Notifications.scheduleNotificationAsync as jest.Mock).mockResolvedValue('id');
         await Depolama.sil(DEPOLAMA_ANAHTARLARI.SEHIR_FARKI);
         evKur(41.0082, 28.9784);
@@ -89,6 +90,16 @@ describe('şehir anı', () => {
         await konumDegisimBildirimiGonder(palandoken, erzurum);
         await konumDegisimBildirimiGonder({ ilce: 'Yakutiye', il: 'Erzurum' }, { ...erzurum, lng: 41.3 });
         expect(govdeler()).toEqual([expect.stringMatching(/ burada .+ erken: \d\d:\d\d$/)]);
+    });
+
+    it('iPhone: başlık yer adı, alt başlık vakit farkıdır', async () => {
+        jest.replaceProperty(Platform, 'OS', 'ios');
+        await konumDegisimBildirimiGonder(palandoken, erzurum);
+        expect((Notifications.scheduleNotificationAsync as jest.Mock).mock.calls[0][0].content).toMatchObject({
+            title: 'Palandöken, Erzurum',
+            subtitle: expect.stringMatching(/ burada .+ erken: \d\d:\d\d$/),
+            body: 'Namaz saatleri buraya göre ayarlandı.',
+        });
     });
 
     it('küçük adımlar birikip eşiği geçince yeniden söyler', async () => {

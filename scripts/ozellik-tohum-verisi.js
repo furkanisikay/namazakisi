@@ -17,6 +17,8 @@
  *   - `sahur`  : her gun oruc, imsaktan 60 dk once kaldirir; muhafiz kapali (panelde yalniz sahur).
  *   - `sehir`  : ev Istanbul, otomatik konum takibi acik.
  *   - `guncelleme`: ozellik + onbellekte bekleyen yeni surum (guncelleme penceresi).
+ *   - `bildirim`: kildim + vakit girdikten 5 dk sonra HER DAKIKA hatirlatma (gunun her saatinde
+ *                gercek bildirim gelsin).
  *   - `butce`  : ozellik + YOGUN hatirlatmalar — bildirim siniri kartinin
  *                gorunmesi icin. Android'de kart yalniz 400+ bekleyen bildirimde
  *                cikar (iOS'ta daima). Sayi gunun saatine baglidir: muhafiz
@@ -44,7 +46,7 @@ const BUTUN_ROZETLER = JSON.stringify(
     )
 );
 
-const VARYANTLAR = ['ozellik', 'sade', 'butce', 'ses', 'esitleme', 'kildim', 'dunya', 'jakim', 'baku', 'gecmis', 'duneksik', 'yatsieksik', 'sahur', 'sehir', 'guncelleme'];
+const VARYANTLAR = ['ozellik', 'sade', 'butce', 'ses', 'esitleme', 'kildim', 'dunya', 'jakim', 'baku', 'gecmis', 'duneksik', 'yatsieksik', 'sahur', 'sehir', 'guncelleme', 'bildirim'];
 
 /**
  * `ses` varyantinda sabaha secilmis sesin adi. Bu UYGULAMA METNI DEGIL: kullanicinin sectigi
@@ -345,7 +347,7 @@ function ozellikTohumVerisi({ varyant = 'ozellik', tema = 'acik', boylam } = {})
         });
     }
 
-    if (varyant === 'kildim') {
+    if (varyant === 'kildim' || varyant === 'bildirim') {
         // Samimiyet karesi: o anki vakit KILINMAMIS olsun ki akis "Kıldım"a basip duayi
         // ("Allah kabul etsin") ve gerekiyorsa gun tamam kartini cekebilsin.
         const anahtar = `namaz_gun_${gun(0)}`;
@@ -496,6 +498,26 @@ function ozellikTohumVerisi({ varyant = 'ozellik', tema = 'acik', boylam } = {})
             presetGocuYapildi: true,
             sesliOnayi: true,
             matris: yogunMuhafizMatrisi(),
+        });
+    }
+
+    if (varyant === 'bildirim') {
+        const adim = {
+            kademe: 'uyari',
+            kanallar: { bildirim: true },
+            esikDk: 5,
+            siklik: { herDk: 1 },
+            bildirimSesi: 'varsayilan',
+            acilKanal: false,
+            anonsMetni: '',
+        };
+        depo.muhafiz_ayarlari = JSON.stringify({
+            ...JSON.parse(depo.muhafiz_ayarlari),
+            aktif: true,
+            yogunluk: 'ozel',
+            matris: Object.fromEntries(
+                ['imsak', 'ogle', 'ikindi', 'aksam', 'yatsi'].map((v) => [v, { yon: 'girisindenItibaren', seviyeler: [adim] }])
+            ),
         });
     }
 

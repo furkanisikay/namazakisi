@@ -32,6 +32,8 @@ const arg = (ad) => {
 const UDID = arg('udid');
 const BUNDLE = arg('bundle');
 const TEMA = arg('tema') || 'acik';
+/** Verilirse yalniz bu adli bolum kosar. */
+const BOLUM = arg('bolum');
 if (!cikis || !BUNDLE) {
     console.error('Kullanim: simulator-ozellik-cek.js <cikis> --udid <UDID> --bundle <bundleId> [--tema acik|koyu]');
     process.exit(1);
@@ -104,6 +106,7 @@ async function ayrintiyaGit(testId, etiket) {
 
 /** Bolumu calistirir; hata digerlerini durdurmaz. */
 async function bolum(ad, fn) {
+    if (BOLUM && BOLUM !== ad) return;
     console.log(`\n=== ${ad} ===`);
     try {
         await fn();
@@ -241,6 +244,26 @@ async function sahurdaAc(dk) {
         }
         await bekle(1500);
         cek('19-kabul-yerlesti');
+    });
+
+    // Uygulamanin KENDI planladigi bildirim, kilit ekraninda: resim ekinin paketten geldigini kanitlar.
+    await bolum('bildirim', async () => {
+        await temizAcilis('bildirim');
+        // Izin ilk acilista verilir; plan izinliyken yeniden kurulsun.
+        await s.yenidenBaslat();
+        await bekle(10000);
+        // Bant ~5 sn durur; agactan beklemek yavas → dakikada bir gelen hatirlatma yakalanana dek asagi cekilir.
+        // Bant yokken cekmek yalniz sayfayi oynatir. Her turun karesi saklanir, bildirimli olan elle secilir.
+        for (let i = 0; i < 30; i++) {
+            s.idb('ui', 'swipe', '220', '100', '220', '500', '--duration', '0.4');
+            await bekle(1200);
+            cek(`60-bildirim-${String(i).padStart(2, '0')}`);
+        }
+        s.idb('ui', 'button', 'LOCK');
+        await bekle(75000);
+        cek('61-bildirim-kilit');
+        console.log(s.simctl('spawn', UDID || 'booted', 'log', 'show', '--last', '5m', '--style', 'compact', '--predicate',
+            'process = "SpringBoard" AND eventMessage CONTAINS[c] "attachment"').split('\n').slice(-20).join('\n'));
     });
 
     await bolum('sade gorunum', async () => {

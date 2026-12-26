@@ -9,6 +9,7 @@ import { sahurTeheccuduKarti, vakitGirdiKarti } from '../../core/bildirim/bildir
 import { teheccudAnilirMi } from '../../core/oruc/orucMetinleri';
 import { LocalVakitBildirimServisi } from '../../data/local/LocalVakitBildirimServisi';
 import { bildirimKategorileriniGarantile } from './bildirimKategorileri';
+import { iosGorunusu } from './iosBildirimGorunusu';
 import { sessizKanaliKur } from './sessizKanal';
 import { ORUC_ID_ONEKI, ORUC_UFKU_GUN, bugununSahuru, orucPlaniOlustur, sahurEkleriOlustur, type OrucPlanKaydi, type SahurEkKaydi } from '../../core/bildirim/orucPlani';
 import { ANDROID_ORUC_PAYI, IOS_ALARMKIT_ORUC_PAYI } from '../../core/bildirim/butceSabitleri';
@@ -171,12 +172,13 @@ export class OrucHatirlatmaServisi {
 
     private async sessizEkiPlanla(ek: SahurEkKaydi): Promise<void> {
         const sabah = ek.tur === 'sabah';
+        const ios = Platform.OS === 'ios';
+        const kart = () => (sabah ? vakitGirdiKarti('imsak', ek.zaman, { baslik: ek.govde, cumle: ek.baslik }) : sahurTeheccuduKarti());
         try {
             await Notifications.scheduleNotificationAsync({
                 identifier: ek.id,
                 content: {
-                    title: ek.baslik,
-                    body: ek.govde,
+                    ...(ios ? iosGorunusu(ek.baslik, ek.govde, kart) : { title: ek.baslik, body: ek.govde }),
                     sound: false,
                     interruptionLevel: 'passive',
                     categoryIdentifier: sabah
@@ -186,7 +188,7 @@ export class OrucHatirlatmaServisi {
                     data: {
                         ...(sabah ? { tip: 'gunSonu', vakit: 'imsak' } : ORUC_BILDIRIM_VERISI),
                         tarih: ek.tarih,
-                        ...(Platform.OS === 'android' && { kart: sabah ? vakitGirdiKarti('imsak', ek.zaman, { baslik: ek.govde, cumle: ek.baslik }) : sahurTeheccuduKarti() }),
+                        ...(!ios && { kart: kart() }),
                     },
                 },
                 trigger: {

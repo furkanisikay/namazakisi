@@ -34,6 +34,7 @@ import * as Notifications from 'expo-notifications';
 import { bildirimleriTopluIptalEt, tazePlanliBildirimOkuyucu, type PlanliBildirimOkuyucu } from './planliBildirimOkuyucu';
 import { Platform } from 'react-native';
 import { geceSorusuKarti, gunSonuKarti } from '../../core/bildirim/bildirimKarti';
+import { iosGorunusu } from './iosBildirimGorunusu';
 import { Logger } from '../../core/utils/Logger';
 import { BILDIRIM_SABITLERI, NamazAdi } from '../../core/constants/UygulamaSabitleri';
 import { gunEkle, ISOTarihiDateNesnesiNeCevir, tarihiISOFormatinaCevir } from '../../core/utils/TarihYardimcisi';
@@ -208,8 +209,7 @@ async function tetikPlanla(tetik: GunSonuTetigi, kilinan: readonly VakitAdi[] | 
     await Notifications.scheduleNotificationAsync({
       identifier: tetik.kimlik,
       content: {
-        title: baslik,
-        body: govde,
+        ...(Platform.OS === 'ios' ? iosGorunusu(baslik, govde, () => gunSonuKarti(baslik, seriSayisi)) : { title: baslik, body: govde }),
         sound: true,
         // Tek vakit eksikse "Kildim" dugmesi: isaret `tarih`e yazilir, imsaktan sonra basilsa da.
         ...(vakit && { categoryIdentifier: BILDIRIM_SABITLERI.KATEGORI.MUHAFIZ }),
@@ -235,8 +235,9 @@ async function geceSorusunuPlanla(soru: GeceSorusu): Promise<void> {
     await Notifications.scheduleNotificationAsync({
       identifier: soru.kimlik,
       content: {
-        title: m.geceSorusu.baslik,
-        body: m.yatis.tekSuruyor,
+        ...(Platform.OS === 'ios'
+          ? iosGorunusu(m.geceSorusu.baslik, m.yatis.tekSuruyor, geceSorusuKarti)
+          : { title: m.geceSorusu.baslik, body: m.yatis.tekSuruyor }),
         sound: false,
         interruptionLevel: 'passive',
         categoryIdentifier: BILDIRIM_SABITLERI.KATEGORI.MUHAFIZ,

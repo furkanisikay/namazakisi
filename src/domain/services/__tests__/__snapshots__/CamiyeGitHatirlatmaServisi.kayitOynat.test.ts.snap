@@ -2101,7 +2101,8 @@ exports[`CamiyeGitHatirlatmaServisi — kayıt-oynat (eski ayar BİREBİR aynı 
         "vakit": "ogle",
       },
       "sound": true,
-      "title": "Öğle · ezana 17 dk · camiye hazırlan",
+      "subtitle": "Öğle · Camiye hazırlan",
+      "title": "Ezana 17 dk",
     },
     "identifier": "camiye_git_2026-08-05_ogle",
     "trigger": {
@@ -2118,7 +2119,8 @@ exports[`CamiyeGitHatirlatmaServisi — kayıt-oynat (eski ayar BİREBİR aynı 
         "vakit": "aksam",
       },
       "sound": true,
-      "title": "Akşam · ezana 17 dk · camiye hazırlan",
+      "subtitle": "Akşam · Camiye hazırlan",
+      "title": "Ezana 17 dk",
     },
     "identifier": "camiye_git_2026-08-05_aksam",
     "trigger": {
@@ -2135,7 +2137,8 @@ exports[`CamiyeGitHatirlatmaServisi — kayıt-oynat (eski ayar BİREBİR aynı 
         "vakit": "ogle",
       },
       "sound": true,
-      "title": "Öğle · ezana 17 dk · camiye hazırlan",
+      "subtitle": "Öğle · Camiye hazırlan",
+      "title": "Ezana 17 dk",
     },
     "identifier": "camiye_git_2026-08-06_ogle",
     "trigger": {
@@ -2152,7 +2155,8 @@ exports[`CamiyeGitHatirlatmaServisi — kayıt-oynat (eski ayar BİREBİR aynı 
         "vakit": "aksam",
       },
       "sound": true,
-      "title": "Akşam · ezana 17 dk · camiye hazırlan",
+      "subtitle": "Akşam · Camiye hazırlan",
+      "title": "Ezana 17 dk",
     },
     "identifier": "camiye_git_2026-08-06_aksam",
     "trigger": {
@@ -2169,7 +2173,8 @@ exports[`CamiyeGitHatirlatmaServisi — kayıt-oynat (eski ayar BİREBİR aynı 
         "vakit": "ogle",
       },
       "sound": true,
-      "title": "Öğle · ezana 17 dk · camiye hazırlan",
+      "subtitle": "Öğle · Camiye hazırlan",
+      "title": "Ezana 17 dk",
     },
     "identifier": "camiye_git_2026-08-07_ogle",
     "trigger": {
@@ -2186,7 +2191,8 @@ exports[`CamiyeGitHatirlatmaServisi — kayıt-oynat (eski ayar BİREBİR aynı 
         "vakit": "aksam",
       },
       "sound": true,
-      "title": "Akşam · ezana 17 dk · camiye hazırlan",
+      "subtitle": "Akşam · Camiye hazırlan",
+      "title": "Ezana 17 dk",
     },
     "identifier": "camiye_git_2026-08-07_aksam",
     "trigger": {
@@ -2208,7 +2214,8 @@ exports[`CamiyeGitHatirlatmaServisi — kayıt-oynat (eski ayar BİREBİR aynı 
         "vakit": "ogle",
       },
       "sound": true,
-      "title": "Öğle · ezana 17 dk · camiye hazırlan",
+      "subtitle": "Öğle · Camiye hazırlan",
+      "title": "Ezana 17 dk",
     },
     "identifier": "camiye_git_2026-08-05_ogle",
     "trigger": {
@@ -2225,7 +2232,8 @@ exports[`CamiyeGitHatirlatmaServisi — kayıt-oynat (eski ayar BİREBİR aynı 
         "vakit": "ikindi",
       },
       "sound": true,
-      "title": "İkindi · ezana 17 dk · camiye hazırlan",
+      "subtitle": "İkindi · Camiye hazırlan",
+      "title": "Ezana 17 dk",
     },
     "identifier": "camiye_git_2026-08-05_ikindi",
     "trigger": {
@@ -2242,7 +2250,8 @@ exports[`CamiyeGitHatirlatmaServisi — kayıt-oynat (eski ayar BİREBİR aynı 
         "vakit": "aksam",
       },
       "sound": true,
-      "title": "Akşam · ezana 17 dk · camiye hazırlan",
+      "subtitle": "Akşam · Camiye hazırlan",
+      "title": "Ezana 17 dk",
     },
     "identifier": "camiye_git_2026-08-05_aksam",
     "trigger": {
@@ -2259,7 +2268,8 @@ exports[`CamiyeGitHatirlatmaServisi — kayıt-oynat (eski ayar BİREBİR aynı 
         "vakit": "yatsi",
       },
       "sound": true,
-      "title": "Yatsı · ezana 17 dk · camiye hazırlan",
+      "subtitle": "Yatsı · Camiye hazırlan",
+      "title": "Ezana 17 dk",
     },
     "identifier": "camiye_git_2026-08-05_yatsi",
     "trigger": {
@@ -2276,7 +2286,8 @@ exports[`CamiyeGitHatirlatmaServisi — kayıt-oynat (eski ayar BİREBİR aynı 
         "vakit": "imsak",
       },
       "sound": true,
-      "title": "Sabah · ezana 17 dk · camiye hazırlan",
+      "subtitle": "Sabah · Camiye hazırlan",
+      "title": "Ezana 17 dk",
     },
     "identifier": "camiye_git_2026-08-06_imsak",
     "trigger": {
@@ -2293,7 +2304,8 @@ exports[`CamiyeGitHatirlatmaServisi — kayıt-oynat (eski ayar BİREBİR aynı 
         "vakit": "ogle",
       },
       "sound": true,
-      "title": "Öğle · ezana 17 dk · camiye hazırlan",
+      "subtitle": "Öğle · Camiye hazırlan",
+      "title": "Ezana 17 dk",
     },
     "identifier": "camiye_git_2026-08-06_ogle",
     "trigger": {
@@ -2310,7 +2322,8 @@ exports[`CamiyeGitHatirlatmaServisi — kayıt-oynat (eski ayar BİREBİR aynı 
         "vakit": "ikindi",
       },
       "sound": true,
-      "title": "İkindi · ezana 17 dk · camiye hazırlan",
+      "subtitle": "İkindi · Camiye hazırlan",
+      "title": "Ezana 17 dk",
     },
     "identifier": "camiye_git_2026-08-06_ikindi",
     "trigger": {
@@ -2327,7 +2340,8 @@ exports[`CamiyeGitHatirlatmaServisi — kayıt-oynat (eski ayar BİREBİR aynı 
         "vakit": "aksam",
       },
       "sound": true,
-      "title": "Akşam · ezana 17 dk · camiye hazırlan",
+      "subtitle": "Akşam · Camiye hazırlan",
+      "title": "Ezana 17 dk",
     },
     "identifier": "camiye_git_2026-08-06_aksam",
     "trigger": {
@@ -2344,7 +2358,8 @@ exports[`CamiyeGitHatirlatmaServisi — kayıt-oynat (eski ayar BİREBİR aynı 
         "vakit": "yatsi",
       },
       "sound": true,
-      "title": "Yatsı · ezana 17 dk · camiye hazırlan",
+      "subtitle": "Yatsı · Camiye hazırlan",
+      "title": "Ezana 17 dk",
     },
     "identifier": "camiye_git_2026-08-06_yatsi",
     "trigger": {
@@ -2361,7 +2376,8 @@ exports[`CamiyeGitHatirlatmaServisi — kayıt-oynat (eski ayar BİREBİR aynı 
         "vakit": "imsak",
       },
       "sound": true,
-      "title": "Sabah · ezana 17 dk · camiye hazırlan",
+      "subtitle": "Sabah · Camiye hazırlan",
+      "title": "Ezana 17 dk",
     },
     "identifier": "camiye_git_2026-08-07_imsak",
     "trigger": {
@@ -2378,7 +2394,8 @@ exports[`CamiyeGitHatirlatmaServisi — kayıt-oynat (eski ayar BİREBİR aynı 
         "vakit": "ikindi",
       },
       "sound": true,
-      "title": "İkindi · ezana 17 dk · camiye hazırlan",
+      "subtitle": "İkindi · Camiye hazırlan",
+      "title": "Ezana 17 dk",
     },
     "identifier": "camiye_git_2026-08-07_ikindi",
     "trigger": {
@@ -2395,7 +2412,8 @@ exports[`CamiyeGitHatirlatmaServisi — kayıt-oynat (eski ayar BİREBİR aynı 
         "vakit": "aksam",
       },
       "sound": true,
-      "title": "Akşam · ezana 17 dk · camiye hazırlan",
+      "subtitle": "Akşam · Camiye hazırlan",
+      "title": "Ezana 17 dk",
     },
     "identifier": "camiye_git_2026-08-07_aksam",
     "trigger": {
@@ -2412,7 +2430,8 @@ exports[`CamiyeGitHatirlatmaServisi — kayıt-oynat (eski ayar BİREBİR aynı 
         "vakit": "yatsi",
       },
       "sound": true,
-      "title": "Yatsı · ezana 17 dk · camiye hazırlan",
+      "subtitle": "Yatsı · Camiye hazırlan",
+      "title": "Ezana 17 dk",
     },
     "identifier": "camiye_git_2026-08-07_yatsi",
     "trigger": {
@@ -2434,7 +2453,8 @@ exports[`CamiyeGitHatirlatmaServisi — kayıt-oynat (eski ayar BİREBİR aynı 
         "vakit": "ogle",
       },
       "sound": true,
-      "title": "Öğle · ezana 20 dk · camiye yola çık",
+      "subtitle": "Öğle · Camiye yola çık",
+      "title": "Ezana 20 dk",
     },
     "identifier": "camiye_git_2026-08-05_ogle",
     "trigger": {
@@ -2451,7 +2471,8 @@ exports[`CamiyeGitHatirlatmaServisi — kayıt-oynat (eski ayar BİREBİR aynı 
         "vakit": "ikindi",
       },
       "sound": true,
-      "title": "İkindi · ezana 20 dk · camiye yola çık",
+      "subtitle": "İkindi · Camiye yola çık",
+      "title": "Ezana 20 dk",
     },
     "identifier": "camiye_git_2026-08-05_ikindi",
     "trigger": {
@@ -2468,7 +2489,8 @@ exports[`CamiyeGitHatirlatmaServisi — kayıt-oynat (eski ayar BİREBİR aynı 
         "vakit": "aksam",
       },
       "sound": true,
-      "title": "Akşam · ezana 20 dk · camiye yola çık",
+      "subtitle": "Akşam · Camiye yola çık",
+      "title": "Ezana 20 dk",
     },
     "identifier": "camiye_git_2026-08-05_aksam",
     "trigger": {
@@ -2485,7 +2507,8 @@ exports[`CamiyeGitHatirlatmaServisi — kayıt-oynat (eski ayar BİREBİR aynı 
         "vakit": "yatsi",
       },
       "sound": true,
-      "title": "Yatsı · ezana 20 dk · camiye yola çık",
+      "subtitle": "Yatsı · Camiye yola çık",
+      "title": "Ezana 20 dk",
     },
     "identifier": "camiye_git_2026-08-05_yatsi",
     "trigger": {
@@ -2502,7 +2525,8 @@ exports[`CamiyeGitHatirlatmaServisi — kayıt-oynat (eski ayar BİREBİR aynı 
         "vakit": "imsak",
       },
       "sound": true,
-      "title": "Sabah · ezana 20 dk · camiye yola çık",
+      "subtitle": "Sabah · Camiye yola çık",
+      "title": "Ezana 20 dk",
     },
     "identifier": "camiye_git_2026-08-06_imsak",
     "trigger": {
@@ -2519,7 +2543,8 @@ exports[`CamiyeGitHatirlatmaServisi — kayıt-oynat (eski ayar BİREBİR aynı 
         "vakit": "ogle",
       },
       "sound": true,
-      "title": "Öğle · ezana 20 dk · camiye yola çık",
+      "subtitle": "Öğle · Camiye yola çık",
+      "title": "Ezana 20 dk",
     },
     "identifier": "camiye_git_2026-08-06_ogle",
     "trigger": {
@@ -2536,7 +2561,8 @@ exports[`CamiyeGitHatirlatmaServisi — kayıt-oynat (eski ayar BİREBİR aynı 
         "vakit": "ikindi",
       },
       "sound": true,
-      "title": "İkindi · ezana 20 dk · camiye yola çık",
+      "subtitle": "İkindi · Camiye yola çık",
+      "title": "Ezana 20 dk",
     },
     "identifier": "camiye_git_2026-08-06_ikindi",
     "trigger": {
@@ -2553,7 +2579,8 @@ exports[`CamiyeGitHatirlatmaServisi — kayıt-oynat (eski ayar BİREBİR aynı 
         "vakit": "aksam",
       },
       "sound": true,
-      "title": "Akşam · ezana 20 dk · camiye yola çık",
+      "subtitle": "Akşam · Camiye yola çık",
+      "title": "Ezana 20 dk",
     },
     "identifier": "camiye_git_2026-08-06_aksam",
     "trigger": {
@@ -2570,7 +2597,8 @@ exports[`CamiyeGitHatirlatmaServisi — kayıt-oynat (eski ayar BİREBİR aynı 
         "vakit": "yatsi",
       },
       "sound": true,
-      "title": "Yatsı · ezana 20 dk · camiye yola çık",
+      "subtitle": "Yatsı · Camiye yola çık",
+      "title": "Ezana 20 dk",
     },
     "identifier": "camiye_git_2026-08-06_yatsi",
     "trigger": {
@@ -2587,7 +2615,8 @@ exports[`CamiyeGitHatirlatmaServisi — kayıt-oynat (eski ayar BİREBİR aynı 
         "vakit": "imsak",
       },
       "sound": true,
-      "title": "Sabah · ezana 20 dk · camiye yola çık",
+      "subtitle": "Sabah · Camiye yola çık",
+      "title": "Ezana 20 dk",
     },
     "identifier": "camiye_git_2026-08-07_imsak",
     "trigger": {
@@ -2604,7 +2633,8 @@ exports[`CamiyeGitHatirlatmaServisi — kayıt-oynat (eski ayar BİREBİR aynı 
         "vakit": "ogle",
       },
       "sound": true,
-      "title": "Öğle · ezana 20 dk · camiye yola çık",
+      "subtitle": "Öğle · Camiye yola çık",
+      "title": "Ezana 20 dk",
     },
     "identifier": "camiye_git_2026-08-07_ogle",
     "trigger": {
@@ -2621,7 +2651,8 @@ exports[`CamiyeGitHatirlatmaServisi — kayıt-oynat (eski ayar BİREBİR aynı 
         "vakit": "ikindi",
       },
       "sound": true,
-      "title": "İkindi · ezana 20 dk · camiye yola çık",
+      "subtitle": "İkindi · Camiye yola çık",
+      "title": "Ezana 20 dk",
     },
     "identifier": "camiye_git_2026-08-07_ikindi",
     "trigger": {
@@ -2638,7 +2669,8 @@ exports[`CamiyeGitHatirlatmaServisi — kayıt-oynat (eski ayar BİREBİR aynı 
         "vakit": "aksam",
       },
       "sound": true,
-      "title": "Akşam · ezana 20 dk · camiye yola çık",
+      "subtitle": "Akşam · Camiye yola çık",
+      "title": "Ezana 20 dk",
     },
     "identifier": "camiye_git_2026-08-07_aksam",
     "trigger": {
@@ -2655,7 +2687,8 @@ exports[`CamiyeGitHatirlatmaServisi — kayıt-oynat (eski ayar BİREBİR aynı 
         "vakit": "yatsi",
       },
       "sound": true,
-      "title": "Yatsı · ezana 20 dk · camiye yola çık",
+      "subtitle": "Yatsı · Camiye yola çık",
+      "title": "Ezana 20 dk",
     },
     "identifier": "camiye_git_2026-08-07_yatsi",
     "trigger": {
@@ -2677,7 +2710,8 @@ exports[`CamiyeGitHatirlatmaServisi — kayıt-oynat (eski ayar BİREBİR aynı 
         "vakit": "ogle",
       },
       "sound": true,
-      "title": "Öğle · ezana 15 dk · camiye hazırlan",
+      "subtitle": "Öğle · Camiye hazırlan",
+      "title": "Ezana 15 dk",
     },
     "identifier": "camiye_git_2026-08-05_ogle",
     "trigger": {
@@ -2694,7 +2728,8 @@ exports[`CamiyeGitHatirlatmaServisi — kayıt-oynat (eski ayar BİREBİR aynı 
         "vakit": "ikindi",
       },
       "sound": true,
-      "title": "İkindi · ezana 15 dk · camiye hazırlan",
+      "subtitle": "İkindi · Camiye hazırlan",
+      "title": "Ezana 15 dk",
     },
     "identifier": "camiye_git_2026-08-05_ikindi",
     "trigger": {
@@ -2711,7 +2746,8 @@ exports[`CamiyeGitHatirlatmaServisi — kayıt-oynat (eski ayar BİREBİR aynı 
         "vakit": "aksam",
       },
       "sound": true,
-      "title": "Akşam · ezana 15 dk · camiye hazırlan",
+      "subtitle": "Akşam · Camiye hazırlan",
+      "title": "Ezana 15 dk",
     },
     "identifier": "camiye_git_2026-08-05_aksam",
     "trigger": {
@@ -2728,7 +2764,8 @@ exports[`CamiyeGitHatirlatmaServisi — kayıt-oynat (eski ayar BİREBİR aynı 
         "vakit": "yatsi",
       },
       "sound": true,
-      "title": "Yatsı · ezana 15 dk · camiye hazırlan",
+      "subtitle": "Yatsı · Camiye hazırlan",
+      "title": "Ezana 15 dk",
     },
     "identifier": "camiye_git_2026-08-05_yatsi",
     "trigger": {
@@ -2745,7 +2782,8 @@ exports[`CamiyeGitHatirlatmaServisi — kayıt-oynat (eski ayar BİREBİR aynı 
         "vakit": "imsak",
       },
       "sound": true,
-      "title": "Sabah · ezana 15 dk · camiye hazırlan",
+      "subtitle": "Sabah · Camiye hazırlan",
+      "title": "Ezana 15 dk",
     },
     "identifier": "camiye_git_2026-08-06_imsak",
     "trigger": {
@@ -2762,7 +2800,8 @@ exports[`CamiyeGitHatirlatmaServisi — kayıt-oynat (eski ayar BİREBİR aynı 
         "vakit": "ogle",
       },
       "sound": true,
-      "title": "Öğle · ezana 15 dk · camiye hazırlan",
+      "subtitle": "Öğle · Camiye hazırlan",
+      "title": "Ezana 15 dk",
     },
     "identifier": "camiye_git_2026-08-06_ogle",
     "trigger": {
@@ -2779,7 +2818,8 @@ exports[`CamiyeGitHatirlatmaServisi — kayıt-oynat (eski ayar BİREBİR aynı 
         "vakit": "ikindi",
       },
       "sound": true,
-      "title": "İkindi · ezana 15 dk · camiye hazırlan",
+      "subtitle": "İkindi · Camiye hazırlan",
+      "title": "Ezana 15 dk",
     },
     "identifier": "camiye_git_2026-08-06_ikindi",
     "trigger": {
@@ -2796,7 +2836,8 @@ exports[`CamiyeGitHatirlatmaServisi — kayıt-oynat (eski ayar BİREBİR aynı 
         "vakit": "aksam",
       },
       "sound": true,
-      "title": "Akşam · ezana 15 dk · camiye hazırlan",
+      "subtitle": "Akşam · Camiye hazırlan",
+      "title": "Ezana 15 dk",
     },
     "identifier": "camiye_git_2026-08-06_aksam",
     "trigger": {
@@ -2813,7 +2854,8 @@ exports[`CamiyeGitHatirlatmaServisi — kayıt-oynat (eski ayar BİREBİR aynı 
         "vakit": "yatsi",
       },
       "sound": true,
-      "title": "Yatsı · ezana 15 dk · camiye hazırlan",
+      "subtitle": "Yatsı · Camiye hazırlan",
+      "title": "Ezana 15 dk",
     },
     "identifier": "camiye_git_2026-08-06_yatsi",
     "trigger": {
@@ -2830,7 +2872,8 @@ exports[`CamiyeGitHatirlatmaServisi — kayıt-oynat (eski ayar BİREBİR aynı 
         "vakit": "imsak",
       },
       "sound": true,
-      "title": "Sabah · ezana 15 dk · camiye hazırlan",
+      "subtitle": "Sabah · Camiye hazırlan",
+      "title": "Ezana 15 dk",
     },
     "identifier": "camiye_git_2026-08-07_imsak",
     "trigger": {
@@ -2847,7 +2890,8 @@ exports[`CamiyeGitHatirlatmaServisi — kayıt-oynat (eski ayar BİREBİR aynı 
         "vakit": "ogle",
       },
       "sound": true,
-      "title": "Öğle · ezana 15 dk · camiye hazırlan",
+      "subtitle": "Öğle · Camiye hazırlan",
+      "title": "Ezana 15 dk",
     },
     "identifier": "camiye_git_2026-08-07_ogle",
     "trigger": {
@@ -2864,7 +2908,8 @@ exports[`CamiyeGitHatirlatmaServisi — kayıt-oynat (eski ayar BİREBİR aynı 
         "vakit": "ikindi",
       },
       "sound": true,
-      "title": "İkindi · ezana 15 dk · camiye hazırlan",
+      "subtitle": "İkindi · Camiye hazırlan",
+      "title": "Ezana 15 dk",
     },
     "identifier": "camiye_git_2026-08-07_ikindi",
     "trigger": {
@@ -2881,7 +2926,8 @@ exports[`CamiyeGitHatirlatmaServisi — kayıt-oynat (eski ayar BİREBİR aynı 
         "vakit": "aksam",
       },
       "sound": true,
-      "title": "Akşam · ezana 15 dk · camiye hazırlan",
+      "subtitle": "Akşam · Camiye hazırlan",
+      "title": "Ezana 15 dk",
     },
     "identifier": "camiye_git_2026-08-07_aksam",
     "trigger": {
@@ -2898,7 +2944,8 @@ exports[`CamiyeGitHatirlatmaServisi — kayıt-oynat (eski ayar BİREBİR aynı 
         "vakit": "yatsi",
       },
       "sound": true,
-      "title": "Yatsı · ezana 15 dk · camiye hazırlan",
+      "subtitle": "Yatsı · Camiye hazırlan",
+      "title": "Ezana 15 dk",
     },
     "identifier": "camiye_git_2026-08-07_yatsi",
     "trigger": {

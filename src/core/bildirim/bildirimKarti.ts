@@ -1,5 +1,6 @@
 /**
- * Resimli bildirim kartının içeriği — SAF, tek kaynak (Android; `BildirimKarti.kt` çizer).
+ * Resimli bildirim kartının içeriği — SAF, tek kaynak (Android'de `BildirimKarti.kt` çizer,
+ * iPhone'da `iosBildirimGorunusu.ts` başlık, alt başlık ve ekli resme çevirir).
  *
  * Kart yeni metin YAZMAZ: üretilmiş başlık ve gövdeyi okunur satırlara böler (gövde söz havuzundan
  * geldiyse sözün başlığı büyük satırdır). Başlıklar her
@@ -203,4 +204,25 @@ export function gunSonuKarti(baslik: string, seriSayisi = 0): BildirimKarti {
 
 export function geceSorusuKarti(): BildirimKarti {
   return { ust: metin().vakit.adlar.yatsi, buyuk: metin().bildirim.geceSorusu.baslik, gok: 'yatsi' };
+}
+
+/**
+ * iPhone gövdesi. iPhone kapalı ve açık bildirime AYNI yazıyı koyar: Android'de yalnız açılınca
+ * okunan ek paragraf düşer, kaynak eser adına iner ("— Buhârî"). Meal künyesi ("·") kısalmaz:
+ * çeviren ve sürüm lisans gereği yazılır.
+ */
+export function iosGovdesi({ cumle, kunye }: BildirimKarti, govde: string): string {
+  if (cumle) return [cumle, kunye].filter(Boolean).join('\n');
+  const [metin, kaynak] = govde.split('\n\n')[0].split(/\n(?=[—-]\s)/);
+  if (!kaynak) return metin;
+  return `${metin}\n${/[·・]/.test(kaynak) ? kaynak : kaynak.replace(/([^,;]+(?:,\s*\d[^,;]*)?).*$/, '$1')}`;
+}
+
+/** iPhone'da bildirime eklenen resmin adı (`assets/bildirim/<ad>.jpg`, `ios-uret.js` üretir). */
+export function kartResmi({ gok, sekil, ilerleme, sayi }: BildirimKarti): string {
+  if (sekil === 'bes') return `bes_${Math.min(5, Math.max(0, sayi ?? 0))}`;
+  if (sekil === 'yol' || sekil === 'takvim') return gok in VAKIT_ADLARI ? `${sekil}_${gok}` : gok;
+  if (sekil) return sekil;
+  // Android `KartSahnesi.IKINDI_SONU` ile aynı pay.
+  return gok === 'ikindi' && (ilerleme ?? 0) >= 0.55 ? 'ikindi_son' : gok;
 }
