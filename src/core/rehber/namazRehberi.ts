@@ -23,6 +23,8 @@ export type RehberTercihi = {
   sureler?: Record<string, string>;
   tesbihat?: string;
   sesli?: boolean;
+  /** Yazı boyu: '1' (olağan), '2', '3'. */
+  boy?: string;
 };
 
 /** Kalınan yer: ekrandan çıkıp kısa sürede dönen kişi baştan başlamaz. Yalnız bellekte durur (imama uyma seçimi saklanmaz). */
