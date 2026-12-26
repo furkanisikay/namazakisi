@@ -23,6 +23,8 @@ struct Ornek: Decodable {
     let dugme: String?
     /// Verilirse resim paketten dogrudan eklenir (varsayilan: uygulamadaki gibi onbellek kopyasi).
     let paketten: Bool?
+    /// Vaktin gecen yuzdesi (`iosBildirimGorunusu.ts` ekin adina yazar).
+    let gecen: Int?
 }
 
 func ek(_ ornek: Ornek) throws -> [UNNotificationAttachment] {
@@ -32,7 +34,7 @@ func ek(_ ornek: Ornek) throws -> [UNNotificationAttachment] {
         url = FileManager.default.temporaryDirectory.appendingPathComponent("\(UUID().uuidString).jpg")
         try FileManager.default.copyItem(at: adres, to: url)
     }
-    return [try UNNotificationAttachment(identifier: "resim", url: url)]
+    return [try UNNotificationAttachment(identifier: ornek.resim + (ornek.gecen.map { "@\($0)" } ?? ""), url: url)]
 }
 
 func gonder() async {
@@ -42,11 +44,12 @@ func gonder() async {
         let merkez = UNUserNotificationCenter.current()
         merkez.delegate = vekil
         let izin = try await merkez.requestAuthorization(options: [.alert, .sound])
+        merkez.removeAllPendingNotificationRequests()
         merkez.removeAllDeliveredNotifications()
         if let dugme = ornek.dugme {
             let eylem = UNNotificationAction(identifier: "kildim", title: dugme, options: [.foreground])
             merkez.setNotificationCategories([
-                UNNotificationCategory(identifier: "muhafiz", actions: [eylem], intentIdentifiers: []),
+                UNNotificationCategory(identifier: "muhafiz_category", actions: [eylem], intentIdentifiers: []),
             ])
         }
         let icerik = UNMutableNotificationContent()
@@ -54,7 +57,7 @@ func gonder() async {
         icerik.subtitle = ornek.altBaslik ?? ""
         icerik.body = ornek.govde
         icerik.sound = .default
-        if ornek.dugme != nil { icerik.categoryIdentifier = "muhafiz" }
+        icerik.categoryIdentifier = ornek.dugme == nil ? "resimli_category" : "muhafiz_category"
         // Betik bandi acana dek yinelenir, kilitlenince kilit ekranina duser. Eki sistem tasidigi icin her istege taze kopya.
         for saniye in stride(from: 5.0, through: 125.0, by: 15.0) {
             let kopya = icerik.mutableCopy() as! UNMutableNotificationContent

@@ -5,6 +5,9 @@
  * Resimde YAZI YOKTUR: başlık ve cümleyi sistem kendi yazı boyuyla çizer, uzun dilde kart uzamaz.
  * Kapalı bildirim resmin ORTASINDAN kare keser → konu ortada durur.
  *
+ * Açılmış bildirimin kartı (`targets/bildirim`) için ayrıca zemini SAYDAM sahne: Android kartındaki
+ * gibi sağda durur, sola doğru solar → `targets/bildirim/sahneler/*.webp`.
+ *
  * Chromium'lu Playwright ister (proje bağımlılığı değil): `node scripts/bildirim-sahneleri/ios-uret.js`
  */
 const fs = require('fs');
@@ -12,6 +15,7 @@ const path = require('path');
 const { chromium } = require('playwright');
 
 const CIKTI = path.join(__dirname, '../../assets/bildirim');
+const KART_CIKTISI = path.join(__dirname, '../../targets/bildirim/sahneler');
 const [X, Y, EN, BOY] = [120, 30, 240, 160];
 const ORTA = X + EN / 2;
 
@@ -97,6 +101,17 @@ function sahne(ad, kay = 0) {
     `<g transform="translate(${-kay})">${ic}</g>`;
 }
 
+/** Kartın sahnesi (200 x 150 birim): Android resmi aynen, elle çizilen sahne sağa alınmış ve solu soldurulmuş. */
+const kartSahnesi = (ad, ic) => {
+  const kaynak = path.join(__dirname, `sahne_${ad}.svg`);
+  if (fs.existsSync(kaynak)) return fs.readFileSync(kaynak, 'utf8').replace(/width="500" height="375"/, 'width="600" height="450"');
+  const [x, y, en] = ad.startsWith('bes') ? [116, -13, 200] : ad.startsWith('takvim') ? [96, 18, 232] : [75, 25, 230];
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="450" viewBox="${x} ${y} ${en} ${en * 0.75}"><defs>` +
+    `<linearGradient id="sol" x1="120" x2="180" y1="0" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#000"/><stop offset="1" stop-color="#fff"/></linearGradient>` +
+    `<mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="400" height="260"><rect width="400" height="260" fill="url(#sol)"/></mask></defs>` +
+    (ad.startsWith('bes') ? ic : `<g mask="url(#m)">${ic}</g>`) + '</svg>';
+};
+
 const RESIMLER = {
   sahur: ['yatsi', sahne('sahur', 46)],
   iftar: ['aksam', sahne('iftar', 56)],
@@ -125,6 +140,18 @@ for (const v of ['imsak', 'ogle', 'ikindi', 'aksam', 'yatsi']) {
       `<body style="margin:0;background:linear-gradient(${GOK[gok][0]},${GOK[gok][1]})">` +
       `<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="720" viewBox="${X} ${Y} ${EN} ${BOY}">${ic}</svg>`);
     await sayfa.screenshot({ path: path.join(CIKTI, `${ad}.jpg`), type: 'jpeg', quality: 84 });
+  }
+  fs.mkdirSync(KART_CIKTISI, { recursive: true });
+  for (const [ad, [, ic]] of Object.entries(RESIMLER)) {
+    const webp = await sayfa.evaluate(async (svg) => {
+      const resim = new Image();
+      resim.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+      await resim.decode();
+      const tuval = Object.assign(document.createElement('canvas'), { width: 600, height: 450 });
+      tuval.getContext('2d').drawImage(resim, 0, 0, 600, 450);
+      return tuval.toDataURL('image/webp', 0.86).split(',')[1];
+    }, kartSahnesi(ad, ic));
+    fs.writeFileSync(path.join(KART_CIKTISI, `${ad}.webp`), Buffer.from(webp, 'base64'));
   }
   await tarayici.close();
 })();

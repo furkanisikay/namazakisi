@@ -31,6 +31,7 @@ const yuk = (o, dugmeli, paketten) => ({
     altBaslik: o.kart.ust === o.kart.buyuk ? undefined : o.kart.ust,
     govde: o.iosGovde,
     resim: o.resim,
+    gecen: o.kart.ilerleme === undefined ? undefined : Math.round(o.kart.ilerleme * 100),
     dugme: dugmeli ? o.kildim : undefined,
     paketten,
 });

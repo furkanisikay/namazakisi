@@ -32,4 +32,17 @@ $EK
 <key>CFBundleIcons</key><dict><key>CFBundlePrimaryIcon</key><dict><key>CFBundleIconFiles</key><array><string>Simge60x60</string></array></dict></dict>
 </dict></plist>
 P
+if [ -z "${2:-}" ]; then
+  # Acilan karti cizen uzanti, uygulamadakiyle ayni kaynak ve ayni Info.plist.
+  EKLENTI="$APP/PlugIns/BildirimKarti.appex"; mkdir -p "$EKLENTI"
+  xcrun -sdk iphonesimulator swiftc -parse-as-library -O -application-extension -module-name BildirimKarti \
+    -target "$(uname -m)-apple-ios16.2-simulator" -Xlinker -e -Xlinker _NSExtensionMain \
+    "$KOK/targets/bildirim/BildirimKarti.swift" -o "$EKLENTI/BildirimKarti"
+  cp "$KOK"/targets/bildirim/sahneler/*.webp "$EKLENTI/"
+  (cd "$KOK" && node -e "process.stdout.write(require('./plugins/withBildirimKarti').infoPlistIcerigi('1.0','1'))") \
+    | sed -e 's/$(EXECUTABLE_NAME)/BildirimKarti/;s/$(PRODUCT_NAME)/BildirimKarti/;s/$(DEVELOPMENT_LANGUAGE)/tr/;s/$(PRODUCT_BUNDLE_PACKAGE_TYPE)/XPC!/' \
+          -e 's/$(PRODUCT_BUNDLE_IDENTIFIER)/com.furkanisikay.namazakisi.onizleme.bildirim/' > "$EKLENTI/Info.plist"
+  plutil -insert MinimumOSVersion -string 16.2 "$EKLENTI/Info.plist"
+  codesign --force --sign - "$EKLENTI"
+fi
 codesign --force --sign - "$APP"

@@ -151,6 +151,7 @@ jobs:
           # Bu iş `-sdk iphonesimulator` ile derler; app.json'da saat bayrağı açıkken watchOS
           # hedefi iOS SDK'sıyla derlenip düşerdi. Saat `saat-derleme` işinde (-sdk'sız) derlenir.
           NAMAZ_IOS_SAAT: '0'
+          NAMAZ_IOS_BILDIRIM: '1'
 
       - name: 🔎 Intent dosyaları ana hedefe bağlandı mı?
         run: |

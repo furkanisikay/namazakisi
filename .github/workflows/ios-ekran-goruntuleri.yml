@@ -309,6 +309,7 @@ jobs:
           # hedefi iOS SDK'siyla derlenip duserdi. Telefon/iPad karelerinde saat gerekmez
           # (saat kareleri ayri `saat-kareler` isinde).
           NAMAZ_IOS_SAAT: '0'
+          NAMAZ_IOS_BILDIRIM: '1'
 
       - name: 🧩 CocoaPods
         working-directory: ios

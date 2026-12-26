@@ -482,6 +482,8 @@ export const BILDIRIM_SABITLERI = {
   // Kategoriler
   KATEGORI: {
     MUHAFIZ: 'muhafiz_category',
+    /** Düğmesiz iPhone bildirimi: kart uzantısı (`plugins/withBildirimKarti.js`) yalnız kategorili bildirimi çizer. */
+    RESIMLI: 'resimli_category',
   },
   // Bildirim ID Onekleri
   ONEKLEME: {
