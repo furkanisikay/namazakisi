@@ -5,11 +5,21 @@ Ne zaman okunur: `NamazRehberiSayfasi`, `assets/rehber/`, `scripts/rehber/` ya d
 ## Kararlar
 - **Bütün arayüz dillerinde görünür, metin sözlükten gelir** (`core/dil/sozluk/<dil>/rehber.ts`): sayfada yazı yoktur, açılışta `metin` ile alır. "Neler Yeni" öğesi de aynı sözlükten beslenir (`sozlukten`). Nöbetçi: `namazRehberi.test.ts` (her dil eksiksiz).
 - **Düşük güvenli çeviriler** (ana dili konuşan biri bakmadı, kaynak az): dag, mos, aa, nqo, mdh; orta: ak, ff, ln, rn, lg, rw.
-- Cihazda sesi olmayan dillerde "Sesli" düğmesi gizlenir (`sesliOkumaSesiYok`).
+- Cihazda sesi olmayan dillerde ses düğmesi gizlenir (`sesliOkumaSesiYok`).
 - **Dinî içerik kaynaklıdır:** Diyanet İlmihali, Hanefî (kılınış, sünnetler, her namazın kendi bölümü). İlmihalde yazmayan ayrıntılar sayfadaki "Kaynaklar ve notlar"da açıkça yazar; bir duruşu, okumayı ya da cümleyi değiştirmeden önce ilmihale bak. İstihâre duasının Arapçası Buhârî 1166'dandır (ilmihal yalnız anlamını verir).
 - **Rehber sıradaki namazla açılır** (`SiradakiNamazServisi` → `siradakiNamaz`): kılınmış vakti atlar, cuma günü öğle yerine cuma, bayram sabahı bayram gelir. "Gün" namaz günüdür; konum yoksa sabahla açılır. Kadında cuma öne çıkarılmaz.
 - **Arapça okunuş cihaz sesiyle OKUTULMAZ** (telaffuz yanlış çıkar); cihaz sesi yalnız ne yapılacağını söyler. Fâtiha, sûreler ve Âyetü'l-kürsî hafız kaydındandır (Husarî, `cdn.islamic.network`, Al Quran Cloud): uygulamaya konmaz, ilk dinleyişte önbelleğe iner. Sübhâneke, Tahiyyat, kunut gibi dualar için dağıtım izni olan kayıt bulunamadı → **sahip kararı: hoca kaydı gelene kadar yapay ses** (`assets/rehber/ses`, Chatterbox, MIT). Her satır tilaveti harekesiyle yazan bir modelle denetlendi, hoca dinlemedi; sayfa bunu `sesliOkunan` ile açıkça söyler. Bir duanın Arapçası değişirse sesini de yenile. Hoca kaydı gelince aynı adlı dosyayı değiştir, `sesliOkunan`'ı 78 dilde güncelle. Kur'an metni yapay sese OKUTULMAZ: besmele 1:1'den, Rabbenâ âtinâ 2:201'in içinden (`kayitAdresi.ts > BASLANGIC`) çalar.
 - Lisans ve atıf: `assets/rehber/LICENSE.md` (hareket kaydı CC BY 4.0, atıf zorunlu).
+
+## Ekran düzeni
+- **Seçim yazıyla değil resimle yapılır** (sahip isteği: "her şey dümdüz yazı olsun istemiyorum"): beş vakit güneşin gökteki yolunda (`secim.js > gok`, saatler `simdi.saatler`), öbür namazlar ve konular karo, kılınış üç resimli kart. Yeni seçim eklenirse resmi de gelir.
+- **Kılınış kartları niyet adımında duruş şeridinin yerindedir** (`body.sorar`), sonra rekât düğmesinden açılır. Geç yetişene tek soru sorulur: hangi rekâtta yetişti; kendi başına kılacakları aynı satırda görünür.
+- **"Yanıldım" her adımda başlığın yanındadır** (niyet ve cenaze dışında). Önce bulunulan duruşta olabilecek yanılmalar gelir (`secim.js > SIMDIKI`), kalanı altta. Yanılma listesine madde eklenirse `YANILMA`'ya resmi, `SIMDIKI`'ye duruşu yazılır. Hükmü duruma bağlı yanılma (`SARTLI`) kırmızı "sehiv secdesi" satırı almaz: satır, altındaki "kalkmadıysanız gerekmez" cümlesiyle çelişir.
+- **Android uzun basışta `click` göndermez:** düğme yarım saniye basılı tutulunca da çalışsın diye `uygulama.js`'te `contextmenu` + `pointerup` karşılığı var, kaldırma. Sayfada metin seçimi kapalıdır (arama kutusu dışında): uzun basış yazıyı seçip sahnenin üstünde yeşil seçim tutamaçları bırakıyordu. Emülatörde "dokunuş işlenmedi" belirtisinin nedeni de buydu. Nöbetçi: `namazRehberi.test.ts`.
+- En çok basılan düğme (oynat) altta ortadadır; ses ve hız yanlarda, önceki ve sonraki onun iki yanında. Ses açık gelir, Camideyken kapalı; ilk seste kimin okuduğu (`sesliOkunan`) bildirilir.
+- Yazı boyu üç kademedir (`RehberTercihi.boy`), yalnız okunan metni büyütür. Metni büyütme düğmesi sahneyi kapatır, okuma alanı boşalan yeri doldurur: `#oku` kuralı değişince büyütülmüş hâle de bak (`#panel>#oku` özgüllüğü `.buyuk #oku`yu ezer).
+- Küçük resimler (`serit-*` duruşlar, `yakin-*` baş, el ve ayak, `kart-*` kılınış) sahnenin kendi figüründen çekilir; `kaynak/` altında kullanılmayan dosya bırakma, özeti pakete girer.
+- Sayfanın istediği her metin sözlükte olmalı, yoksa ekranda "undefined" yazar. Nöbetçi: `namazRehberi.test.ts`.
 
 ## Namazlar ve okunanlar
 - `src/core/rehber/namazlar.ts`: hangi namaz kaç bölüm, bölümün adımları (duruş, hareket parçası, okunanlar, yapılacak iş). Saf veri; sayfa da aynı dosyayı paketler. Yeni namaz eklemek = `NAMAZLAR`'a satır, sözlükte `namaz` + `not` + `niyet`, `namazlar.test.ts`'e beklenen sıra.
@@ -55,32 +65,33 @@ Ne zaman okunur: `NamazRehberiSayfasi`, `assets/rehber/`, `scripts/rehber/` ya d
 - Görünen her şey tek sayfadır: kaynak `scripts/rehber/kaynak/` → `npm ci --prefix scripts/rehber && npm run paketle --prefix scripts/rehber` → `assets/rehber/sayfa.html`. **`sayfa.html`'i elle düzenleme; kaynağı değiştirince yeniden paketle.** Nöbetçi: `namazRehberi.test.ts` (kaynağın özeti sayfada yazar).
 - Figür ve oda verisi `assets/rehber/*.bin`: kendini `window.V3B[ad]`'a yazan klasik betik. Neden: `file://` sayfasında `fetch` ve ES modülü çalışmaz, `<script>` çalışır. Bu dosyaları üreten araçlar depoda değildir.
 - Hareketler tek kayıtta ardışık parçalardır; adım parçanın adını söyler, `kaynak/klip.js` hangi kareden hangi kareye oynanacağını ve okurken nerede beklendiğini kurar. **Kendiliğinden geri dönen harekette (`TEPE`) duruşun bittiği ve dönüşün bittiği kareyi yaz:** yazılmazsa figür sonraki hareketin duruşuna sıçrar (cenaze selamında yaşandı).
-- **İşaret ve yakın bakış adımın BİTTİĞİ duruşu anlatır, adını değil** (`adimlar.js > bitis`): ek tekbir ve kunut tekbirinde eller adımın sonunda iner ya da bağlanır, "avuç içi kıbleye" etiketi orada yanlış olur. Nöbetçi: `namazlar.test.ts`.
+- **İşaret ve yakın bakış adımın BİTTİĞİ duruşu anlatır, adını değil** (`adimlar.js > bitis`): ek tekbir ve kunut tekbirinde eller adımın sonunda iner ya da bağlanır, "avuç içi kıbleye" etiketi orada yanlış olur. Duraklatılmışken yakın bakış, duruşun bitmiş hâline gider. Rükûda el kamerası eğik gövdeyi de gösterecek kadar geridedir; yakın kadraj ayakta duruyor sanılıyor. Nöbetçi: `namazlar.test.ts`.
 - **İşaretin yazısı ancak eskisi söndükten sonra değişir** (`isaretler.js`): hemen değişirse figür ayaktayken "dizleri kavrar" yazar.
-- Kısa ekranda şerit yalnız resim gösterir; resmi komşusuyla aynı olan adım (cenaze, tesbihat) resim yerine adını yazar (`.ayni`).
-- "Sesli" açılınca `sesliOkunan` gösterilir (hangi sesin insan, hangisinin yapay olduğu).
 - WebView `@expo/dom-webview`'dir (Expo ağacında zaten vardı). `useExpoModulesBridge` AÇMA: sayfaya bütün native modülleri verir.
 - **İkinci figür yüklenirken çizim durur** (`uygulama.js > dur`): kare döngüsü sürerken yavaş ekran kartında betik yüklemesi hiç sıra alamıyor, figür değişmiyordu. Aynı nedenle beklerken kare 150 ms'yi geçiyorsa kareler arasına boşluk konur (`dongu`), yoksa dokunuş işlenmez.
-- **Sayfa eski WebView'da da açılır (emülatörde 113):** `float: inline-end` gibi 114 sonrası CSS yazma; bilgisayardaki tarayıcıda düzgün görünür, telefonda kapat düğmesi başlığın üstüne çıkar. Emülatör karesine bak.
+- **Sayfa eski WebView'da da açılır (emülatörde 113):** `float: inline-end` gibi 114 sonrası CSS yazma; bilgisayardaki tarayıcıda düzgün görünür, telefonda kapat düğmesi başlığın üstüne çıkar. `mask`'ın yanına `-webkit-mask` da yaz (öneksizi 120'de geldi). Emülatör karesine bak. Namaz listesinin gökyüzü (çok duraklı `linear-gradient`) ile `#oku`'nun `mask`'ı aynı karede çizilince emülatör donup kapanıyordu; `:root:has(#secim[open]) #oku` kuralı maskeyi liste açıkken kapatır, kaldırma.
 - Ekran odakta değilken ya da uygulama arkadayken `gorunur(false)`: kare çizilmez, oynatma ve ses durur. WebView yine mount kalır (sekmeye dönüş ucuz).
 - Sistem sayfanın sürecini kapatırsa (bellek) WebView yeni `key` ile kurulur; üçüncüde hata ekranı.
 - Kısa ekran (≤620 dp) için ayrı yerleşim var; sekme çubuğu bu sayfada gizlenir.
 
-- **Figürün hareketi değişince el, parmak ve bilek her duruşta ve her geçişte yakından denetlenir** (iki figürde; önden, iki yandan, üstten): el bedene, öbür ele ya da kumaşa gömülmez, parmaklar bitişik ama tahta gibi düz değildir, bilek 40 dereceden çok yana bükülmez. Duada iki avuç hafif çukur, göğe bakar. Neden: bütün beden karesinde el küçük kaldığı için bozuk el fark edilmiyor. Ardından `duruslar-*.webp` küçük resimleri yeni figürle yeniden çekilir.
+- **Figürün hareketi değişince el, parmak ve bilek her duruşta ve her geçişte yakından denetlenir** (iki figürde; önden, iki yandan, üstten): el bedene, öbür ele ya da kumaşa gömülmez, parmaklar bitişik ama tahta gibi düz değildir, bilek 40 dereceden çok yana bükülmez. Duada iki avuç hafif çukur, göğe bakar. Neden: bütün beden karesinde el küçük kaldığı için bozuk el fark edilmiyor. Ardından `serit-*`, `yakin-*` ve `kart-*` küçük resimleri yeni figürle yeniden çekilir.
 - **Rükûya inerken eller önce iki yana iner, gövde eğilirken dizlere gelir.** Diyanet TV'nin namaz videosunda (`OQCaR6bS5fA`, 116-118. ve 208-210. sn) ve Fazilet Takvimi'nin tarifinde böyledir; Diyanet İlmihali bu ara hareketi ayrıca yazmaz. Yana inince ayakta beklenmez, tekbir eğilmeyle birlikte söylenir.
 - **Erkek secdede topuklarını birleştirir** (diz yere değince birleşir, kalkmadan ayrılır). Dayanağı Hz. Âişe hadisi (İbn Huzeyme, İbn Hibbân, Hâkim, Beyhakî) ve İbn Âbidîn. Diyanet İlmihali yalnız ayak parmaklarını kıbleye yöneltmeyi yazar; Şâfiî kaynaklar ayakları ayrı tutar. Kadın için kaynak bulunmadı, kadın figüründe değiştirilmez. Rükûdaki topuklar ayrı konudur, mezheplere göre değişir. İki kuralı üretim hattındaki `kural.py` denetler.
+- **Kıyafet derinliği (`sahne.js` `geri`/`one`):** gömlek öne, pantolon ve paçanın altında kalan bacak derisi geriye çizilir ki yakın duran kumaşlar birbirini delmiş görünmesin. Paça ucunda pantolon geriye itilmez, yoksa topuk paçanın önünde yırtık gibi görünür; deri payı pantolonunkinden büyük kalır. Denetim: secdeye iniş ve kalkışı arkadan yakın çek.
 - **Tuvalin boyutu değişince aynı karede yeniden çizilir** (`uygulama.js > boyut`): boyut atamak tuvali siler, sonraki kareye bırakılırsa sahne bir an kararır (adım metni uzayıp kısaldıkça olur).
 
 ## Metnin sığması
+- **Metin uzayınca önce okuma alanı daralır, düğmeler ekranda kalır:** gövde ve panel dikey `flex`'tir, yalnız `#oku` küçülür (en az 84 px, içi kayar), sahnenin en küçük boyu `flex-basis`'tir. Sabit yükseklik ya da ızgara satırı verme; Urducada kumanda satırı ekranın altına taşıyordu.
+- Gizli öğe ölçülemez: niyetten sonra görünen şerit ve açılan pencerenin kartları göründükten sonra sığdırılır (`durusAdi`, `kilinisSigdir`).
 - Kısa etiket sözlükte kısa tutulur: düğme ve çip tek sözcük, duruş adı en çok iki satır. Sığmayan yazı `kucult` ile 10 px'e kadar iner; o sınıra dayanan metin çeviride kısaltılır. Adım başlığı ile rekât düğmesi hep tek satır yüksekliğindedir (`baslikSigdir`), çünkü ikinci satır alttaki düğmeleri ekrandan iter. Sayfadaki `*{min-width:0}` yüzünden başlık sessizce daralır ve ölçüm taşmayı görmez; o satırdaki `flex:none` kalkmaz. Şeritteki duruş adı seçilince kalınlaşır; adı değiştiren her yer `durusAdi`'ni çağırır.
-- 340 px altı ve kısa ekranda düğme simgeleri düşer. Urduca (Nestalik) geniş satır aralığı ister. Korece ve Japonca sözcük ortasından bölünür: `keep-all`, Japonca adlarda bölünme yeri görünmez boşlukla (U+200B) verilir.
+- Başlık satırı sığmazsa sırayla yazı küçülür, başlık iki satır olur, rekât ve yanılma düğmesi simgeye iner, en son başlık bölünür (`iki`, `simge`, `sar`). Urduca (Nestalik) geniş satır aralığı ister. Korece ve Japonca sözcük ortasından bölünür: `keep-all`, Japonca adlarda bölünme yeri görünmez boşlukla (U+200B) verilir.
 - Çeviri ya da yerleşim değişince 320×568, 360×640, 360×740, 740×360, 800×1200 ve 1024×700 boyutlarında taşma ve çakışma ölç; Hint yazıları, Urduca, N'Ko ve Khmer'e ayrıca gözle bak.
 - Telefonda secde görünümünde figür küçülüp aşağı ve sağa kayar (`darSecde`); yoksa baş soldaki düğmelerin altında kalır. Kamera ya da düğme sütunu değişince secdeyi 360 ve 411 genişlikte, Türkçe ve Arapça denetle.
 
 ## Köprü sözleşmesi
 | Yön | Ad | İçerik |
 |---|---|---|
-| uygulama → sayfa (açılış) | `injectedJavaScriptObject` | `{ veri, tema, saklanan, dil, rtl, yazi, rakamlar, metin, adlar, kucuk, simdi, mezhep, sesler, ses, yer, kabul, hata, kapat, yeniden }` (`yazi`: `[normal, kalın]` yazı tipi dosyası; Urduca Nestalik ve iPhone'da N'Ko, diğer dilde boş) |
+| uygulama → sayfa (açılış) | `injectedJavaScriptObject` | `{ veri, tema, saklanan, dil, rtl, yazi, rakamlar, metin, adlar, kucuk, simdi, mezhep, sesler, ses, yer, kabul, hata, kapat, yeniden, ayarlar }` (`yazi`: `[normal, kalın]` yazı tipi dosyası; Urduca Nestalik ve iPhone'da N'Ko, diğer dilde boş) |
 | uygulama → sayfa | `window.rehber` | `gorunur(bool)` · `tema({...})` · `sozBasladi(no)` · `sozBitti(no, sonuc)` · `kapat()` (bilgi penceresi) |
 | sayfa → uygulama | `postMessage` | `acildi` · `hazir` (açılış süreleri, günlüğe yazılır) · `sakla` · `soyle` · `cal` · `hazirla` · `titre` · `sus` · `yer` · `oyna` · `bilgi` · `kaynak` (tipler `RehberMesaji`) |
 
@@ -90,16 +101,16 @@ Kaynak bağlantısının adresi sayfadan alınmaz, ekranda sabittir. Android'de 
 ## Sesin ve hareketin sırası
 - **Her adımda sıra aynıdır** (`core/rehber/sesAkisi.ts`): figür önceki duruşta beklerken ne yapılacağı anlatılır, geçiş sözü (tekbir, "semiallâhü") hareketle birlikte başlayıp biter, sonra duruşta okunanlar gelir. İki ses üst üste binmez. Kaynak: Merâkı'l-felâh, namazın kılınışı ("فيبدأ بالتكبير مع ابتداء الانحناء ويختمه"); Diyanet İlmihali tekbiri rükûya "varırken", secdeden "kalkarken" söyletir.
 - **Hareketin hızını ses belirler:** `cal` yollamak yetmez, hareket `sozBasladi(no)` gelince başlar (telefonda ses geç açılır) ve kaydın süresine uydurulur. Uzun harekette tekbirin uzun söylenişi (`tekbir-2`, `tekbir-3`) seçilir; ikisi `tekbir-1`'in "lâ" hecesinin uzatılmışıdır. Ses dosyası değişirse `SES_SURESI` de değişir.
-- **Yarım kalan satır baştan okunur, bir hata sesi kalıcı kapatmaz:** `kayitYok` ve `anlatimYok` her "Oynat"ta sıfırlanır. "Sesli" tercihi saklanır; Camideyken kapalı açılır. Kısa sürede dönen kişi kaldığı adımdan sürdürür (`RehberYeri`, yalnız bellekte).
+- **Yarım kalan satır baştan okunur, bir hata sesi kalıcı kapatmaz:** `kayitYok` ve `anlatimYok` her "Oynat"ta sıfırlanır. Ses tercihi saklanır; Camideyken kapalı açılır. Kısa sürede dönen kişi kaldığı adımdan sürdürür (`RehberYeri`, yalnız bellekte).
 - Nöbetçi: `sesAkisi.test.ts` (bütün namazların bütün adımları, gerçek hareket süreleriyle).
 
 ## Sesli anlatım
 - `RehberAnlatimServisi` → Android `RehberAnlatici.kt` (`rehberAnlat`/`rehberSus`), iOS `ExpoMuhafizAnonsModule` (`anlat`/`anlatimiSustur`). Söz **bitince** çözülür: `bitti | sustu | ses-yok | hata`; baştan sona oynatmada sonraki duruşa o zaman geçilir.
 - **`AnonsKonusucu` burada kullanılmaz:** alarm sesinden konuşur, 14 sn'de kesilir, durdurulamaz. Rehber medya sesinden konuşur, çalan müziği kısar.
-- **Kulaklık:** ses takılı ya da bağlı kulaklığa gider. Dinlerken kulaklık çıkarsa DURUR, hoparlöre düşmez (Android `ACTION_AUDIO_BECOMING_NOISY`, iPhone rota değişimi); `durdu` döner, oynatma duraklar. Görünüm penceresindeki "Sesi yalnız kulaklıktan ver" açıkken kulaklık yoksa ses hiç başlamaz (`kulaklik-yok`) ve sayfa takmanızı söyler. Gerçek kulaklıkla DOĞRULANMADI.
+- **Kulaklık:** ses takılı ya da bağlı kulaklığa gider. Dinlerken kulaklık çıkarsa DURUR, hoparlöre düşmez (Android `ACTION_AUDIO_BECOMING_NOISY`, iPhone rota değişimi); `durdu` döner, oynatma duraklar. Ayarlar penceresindeki "Sesi yalnız kulaklıktan ver" açıkken kulaklık yoksa ses hiç başlamaz (`kulaklik-yok`) ve sayfa takmanızı söyler. Gerçek kulaklıkla DOĞRULANMADI.
 - Android 11+ paket görünürlüğü için `TTS_SERVICE` `<queries>` beyanı modülün manifestindedir.
 
 ## Deneme
-- Tarayıcıda: `sayfa.html`'i `file://` ile aç, `window.ReactNativeWebView`'i (`injectedObjectJson`, `postMessage`) sahtele. Emülatör: `scripts/maestro/ozellik/29-namaz-rehberi.yaml`.
+- Tarayıcıda: `sayfa.html`'i `file://` ile aç, `window.ReactNativeWebView`'i (`injectedObjectJson`, `postMessage`) sahtele. Emülatör: `scripts/maestro/ozellik/29-namaz-rehberi.yaml` + `29b-…-devam.yaml` (pencere açıkken arkada duran sahne çizilmez, pil için; emülatör donarsa günlük kare klasöründeki `logcat.txt`'tedir).
 - Emülatör ekran kartını yazılımla taklit eder; hız yalnız gerçek telefonda ölçülür.
 - **Gerçek cihazda ve iPhone'da DOĞRULANMADI:** hız, ısınma, ses geçişleri.

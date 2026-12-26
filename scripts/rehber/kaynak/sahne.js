@@ -155,7 +155,7 @@ export class Insan {
     const TIR = { v: 'attribute float tir,onc;varying float vT;', vs: 'vT=tir;', one: '.024*onc', f: 'varying float vT;', renk: 'float tk=smoothstep(.45,.75,vT);diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(1.10,.98,.97)+vec3(.05,.03,.03),tk);', puruz: 'roughnessFactor=mix(roughnessFactor,.32,tk);' };
     const bg = geo('bas');
     koy('bas', bg, deri('bas', e ? { v: 'uniform float goz;attribute vec3 kap;attribute float sakal,sac;varying float vK;', vs: kirp + 'vK=max(sakal,sac);', f: 'varying float vK;', renk: 'float sb=smoothstep(.02,1.,vK+(gu(vRp*230.)-.5)*.30*step(.01,vK)+(gu(vRp*900.)-.5)*.25*step(.01,vK)),kl_=gu(vec3(vRp.x*2600.,vRp.y*2600.,vRp.z*620.)),kg=1.-smoothstep(.3,1.1,length(fwidth(vRp))*1300.),kt_=mix(.62,smoothstep(.28,.62,kl_),kg);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.060,.040,.030),sb*mix(.46,1.,kt_)*.80);', puruz: 'roughnessFactor=mix(roughnessFactor,.9,sb);', normal: 'normal=kabart(normal,-vViewPosition,kt_*sb*.0009*kg,1.);' } : { v: 'uniform float goz;attribute vec3 kap;', vs: kirp }));
-    koy('el', geo('el'), deri('el', TIR)); if (h.parca.ayak) koy('ayak', geo('ayak'), deri('ayak', { ...TIR, v: 'attribute float tir;varying float vT;', one: '-.017*smoothstep(.07,.13,position.z)' }));
+    koy('el', geo('el'), deri('el', TIR)); if (h.parca.ayak) koy('ayak', geo('ayak'), deri('ayak', { ...TIR, v: 'attribute float tir;varying float vT;', one: '-.017*smoothstep(.07,.13,position.z)-.060*smoothstep(.14,.36,position.z)' }));
     if (h.parca.corap) koy('corap', geo('corap'), yama(new T.MeshPhysicalMaterial({ color: 0xd9d2c6, roughness: .95, sheen: .4, sheenRoughness: .6 }), 'corap', { geri: '(.009+.085*otur)', u: { otur: U.otur }, vs0: 'uniform float otur;varying float vAo;varying vec3 vRp;', vs: 'vRp=position;' + AO, fs0: 'varying float vAo;varying vec3 vRp;' + KABART, renk: 'float rb=sin((vRp.x+vRp.y*.6)*1800.)*(1.-smoothstep(.3,1.2,fwidth(vRp.x+vRp.y*.6)*1800.));diffuseColor.rgb*=.96+.05*rb;', normal: 'normal=kabart(normal,-vViewPosition,rb*.0002,1.);' }));
     koy('goz', geo('goz'), yama(new T.MeshPhysicalMaterial({ map: tex.goz, roughness: .22, clearcoat: 1, clearcoatRoughness: .04, envMapIntensity: .9 }), 'goz', { vs0: 'varying float vAo;', vs: 'vAo=skinMatrix[0][3]*.72;', fs0: 'varying float vAo;' }), false);
     for (const ad of ['kas', 'kirpik']) koy(ad, geo(ad), yama(new T.MeshPhysicalMaterial({ map: tex[ad], color: ad === 'kas' ? 0x6a564a : 0x1a1410, roughness: .8, transparent: true, depthWrite: false, side: T.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }), ad, { u: { goz: U.goz }, vs0: 'uniform float goz;attribute vec3 kap;varying float vAo;', vs: kirp + AO, fs0: 'varying float vAo;', renk: ad === 'kas' ? 'diffuseColor.a*=.9;' : '' }), false).renderOrder = 3;
@@ -169,10 +169,10 @@ export class Insan {
         normal: 'normal=kabart(normal,-vViewPosition,og*.0003+clamp(mt+cg,0.,1.)*.0007,1.);' }));
     }
     const m = e ? {
-      pantolon: kumasMal('pan', 0x4b4a48, 'float px=abs(vRp.x);dikis=cz(vRp.z-.075,.0010)*.6;', .35, '(.015+.022*smoothstep(.40,.48,vRp.z))'),
+      pantolon: kumasMal('pan', 0x4b4a48, 'float px=abs(vRp.x);dikis=cz(vRp.z-.075,.0010)*.6;', .35, '(.015*smoothstep(.14,.34,vRp.z)+.022*smoothstep(.40,.48,vRp.z))'),
       gomlek: kumasMal('gom', 0xefece4, `float ox=vRp.x,on=step(vRp.y,-.01);float pt=smoothstep(1.13,1.135,vRp.z);dikis=on*pt*(cz(abs(ox)-.0165,.0009)+cz(abs(ox)-.0135,.0004)*.5)+on*cz(vRp.z-1.133,.0009)*step(abs(ox),.017);
         for(int i=0;i<4;i++){vec2 b=vec2(ox,vRp.z-(1.20+float(i)*.075));float r=length(b);if(on>.5){float dg=1.-smoothstep(.0052,.0058+fwidth(r),r);float dl=1.-smoothstep(.0007,.0012+fwidth(r),abs(length(abs(b)-.0011)-.0));diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.80,.76,.66),dg*.9);dikis+=cz(r-.0057,.0005)*1.6+dl*dg*1.3;}}
-        dikis+=cz(vKn-12.,.7)*.8*(1.-step(1.42,vRp.z)*step(abs(vRp.x),.12));dikis=min(dikis,1.6);`, .35, -.004)
+        dikis+=cz(vKn-12.,.7)*.8*(1.-step(1.42,vRp.z)*step(abs(vRp.x),.12));dikis=min(dikis,1.6);`, .35, '-.004+.014*smoothstep(0.,.3,dot(normalize(transformedNormal),normalize(mvPosition.xyz)))')
     } : {
       elbise: kumasMal('elb', 0x6d8790, 'dikis=cz(vKn-16.,.8)*.8;', .35, '.018*smoothstep(1.08,1.16,vRp.z)'),
       ortu: kumasMal('ort', 0xeee6da, 'dikis=cz(vKn-7.,.7)*.7*(1.-step(1.33,vRp.z));', .5, -.007)
@@ -306,7 +306,7 @@ export class Sahne {
    * d: { yer: [x, y] kişinin odadaki yeri, en: seccade eni, es: [{ insan, x, y, renk, boy, don }] } ya da null (tek başına)
    */
   cemaat(d) {
-    if (this.saf) { for (const e of this.saf.es) { for (const m of e.yeni) m.dispose(); e.yerG.doku.dispose(); e.isk.dispose(); e.k.forEach(k => k.g.dispose()); } this.s.remove(this.saf.kok); this.saf = null; }
+    if (this.saf) { for (const e of this.saf.es) { for (const m of e.yeni) m.dispose(); e.yerG.doku.dispose(); e.yerG.geometry.dispose(); e.yerG.material.dispose(); e.isk.dispose(); e.k.forEach(k => k.g.dispose()); } for (const m of this.saf.kok.children) if (m.ozel) m.geometry.dispose(); this.s.remove(this.saf.kok); this.saf = null; }
     const [x, y] = d?.yer || [0, 0], c = this.gunes.shadow.camera; this.odaM.position.set(-x, -y, 0); this.golge.position.set(-x, -y, 0); for (const m of this.odaM.seccade) m.scale.x = d?.en || 1; for (const m of this.odaM.seccade) m.position.x = x; for (const m of this.odaM.seccade) m.position.y = y;
     this.odaM.kat.set(...this.odaM.egim, d ? 2.5 : 0, 2.7); this.odaM.alt.value = d?.onden ? -2.3 : -9; this.s.background?.set(d ? 0xb9afa4 : 0x0c1a1d);
     // güneş kadrajı saf genişliğine açılır
@@ -315,12 +315,12 @@ export class Sahne {
     const es = d.es.map(o => { const e = new Es(o.insan, o), yg = e.yerG = this.yerGolgesi(); e.yerDoku = yg.doku; yg.position.set(o.x, o.y, 0); yg.rotation.z = o.don || 0; e.halilar = this.odaM.seccade.map(m => { const k = new T.Mesh(m.geometry, m.material); k.frustumCulled = false; k.scale.x = d.en; k.position.set(o.x, o.y, m.position.z); kok.add(k); return k; }); kok.add(e.kok, yg); e.yeni = e.kok.children.map(m => m.material).filter(m => !o.insan.kok.children.some(a => a.material === m)); return e; });
     { // kişinin seccadesinin çevresi ince bir ışık çizgisiyle ayrılır
       const a = .416 * d.en + .03, b = [-1.35, .27], e = .022, V = [], dik = (x0, y0, x1, y1) => V.push(x0, y0, 0, x1, y0, 0, x1, y1, 0, x0, y0, 0, x1, y1, 0, x0, y1, 0); dik(-a - e, b[0] - e, a + e, b[0]); dik(-a - e, b[1], a + e, b[1] + e); dik(-a - e, b[0], -a, b[1]); dik(a, b[0], a + e, b[1]);
-      const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(new Float32Array(V), 3)); const m = new T.Mesh(g, new T.MeshBasicMaterial({ color: 0x3fd0c4, side: T.DoubleSide, toneMapped: false })); m.position.z = .003; m.frustumCulled = false; kok.add(m);
+      const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(new Float32Array(V), 3)); const m = new T.Mesh(g, new T.MeshBasicMaterial({ color: 0x3fd0c4, side: T.DoubleSide, toneMapped: false })); m.ozel = true; m.position.z = .003; m.frustumCulled = false; kok.add(m);
     }
     const zemin = this.odaM.children.find(m => m.name === 'zemin'); zemin.geometry.computeBoundingBox(); const alt = zemin.geometry.boundingBox.min.y * 2; for (const [kx, ky] of [[1, 0], [0, 1], [1, 1], [0, -1], [1, -1]]) { const m = new T.Mesh(zemin.geometry, zemin.material); m.scale.set(kx ? -1 : 1, ky ? -1 : 1, 1); m.position.set(kx * 6 - x, (ky < 0 ? alt : ky * 6.4) - y, 0); m.frustumCulled = false; kok.add(m); } // uzaktan bakınca zemin duvarın yerinde kesilmesin
     if (d.onden) for (const ad of ['sol', 'supurge']) { // imamın önünden bakınca yan duvar kıble duvarının yerinde bitmesin: ayna eşi sürdürür
       const a = this.odaM.children.find(m => m.name === ad), P = a.geometry.attributes.position, g = a.geometry.clone(), I = [...g.index.array], J = []; for (let i = 0; i < I.length; i += 3) if (I.slice(i, i + 3).every(j => P.getX(j) < -2.9)) J.push(I[i], I[i + 1], I[i + 2]);
-      g.setIndex(J); const m = new T.Mesh(g, a.material); m.scale.y = -1; m.position.set(-x, alt - y, 0); m.frustumCulled = false; kok.add(m);
+      g.setIndex(J); const m = new T.Mesh(g, a.material); m.ozel = true; m.scale.y = -1; m.position.set(-x, alt - y, 0); m.frustumCulled = false; kok.add(m);
     }
     this.s.add(kok); return this.saf = { kok, es };
   }
