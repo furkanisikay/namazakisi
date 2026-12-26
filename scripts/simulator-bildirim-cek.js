@@ -126,13 +126,19 @@ async function saatKareleri() {
             // Resim acilinca kare belirgin buyur; olcut dosya boyutu.
             const boy = (k) => fs.statSync(path.join(cikis, `${ad}-${k}.png`)).size;
             let acildi = false;
+            let bantVar = false;
             for (let deneme = 0; deneme < 4 && !acildi; deneme++) {
                 const son = Date.now() + 60000;
                 while (!fs.existsSync(geldi) && Date.now() < son) await s.bekle(100);
                 if (!fs.existsSync(geldi)) break;
                 fs.rmSync(geldi, { force: true });
-                await s.bekle(600);
-                if (deneme % 2 === 0) s.cek(`${ad}-1-bant`);
+                // Yavas makinede bant haberden saniyeler sonra cizilir; bos ekran karesi ~89 KB.
+                if (bantVar) await s.bekle(1500);
+                for (let i = 0; i < 5 && !bantVar; i++) {
+                    await s.bekle(500);
+                    s.cek(`${ad}-1-bant`);
+                    bantVar = boy('1-bant') > 100000;
+                }
                 s.idb('ui', 'swipe', '220', '100', '220', '500', '--duration', '0.4');
                 // Uzanti sureci soguk baslar: kutu once BOS gelir, kart sonra cizilir.
                 for (let i = 0; i < 6 && !acildi; i++) {
@@ -148,11 +154,10 @@ async function saatKareleri() {
                     acildi = boy('2-acik') > 250000;
                 }
             }
-            if (!acildi) {
-                console.error(`UYARI: bildirim acilamadi: ${ad}`);
+            if (!acildi || !bantVar) {
+                console.error(`UYARI: bildirim acilamadi: ${ad} (bant=${bantVar} kart=${acildi})`);
                 if (sira < ilkTur) kuyruk.push(kuyruk[sira]);
-            }
-            else kare += 1;
+            } else kare += 1;
             s.idb('ui', 'button', 'LOCK');
             await s.bekle(22000);
             s.cek(`${ad}-3-kilit`);
