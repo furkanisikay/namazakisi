@@ -4,7 +4,7 @@
  * Kapali bildirimin kucuk resmi simulatorde CIZILMEZ (docs/ajan/ios.md "Resimli bildirim").
  * Ornekler uygulamanin kendi ureticilerinden gelir (`KART_OLCUM_DOSYASI=… npx jest kartSigma`).
  *
- * Kullanim: simulator-bildirim-cek.js <cikis> <ornekler.json> --udid <UDID> --bundle <id> [--saat <saat UDID>]
+ * Kullanim: simulator-bildirim-cek.js <cikis> <ornekler.json> --udid <UDID> --bundle <id> [--pano <ornekler.json>] [--saat <saat UDID>]
  */
 const { execFileSync } = require('child_process');
 const fs = require('fs');
@@ -35,12 +35,14 @@ const yuk = (o, dugmeli, paketten) => ({
     dugme: dugmeli ? o.kildim : undefined,
     paketten,
 });
-const TURLER = ['muhafiz-ikindi', 'muhafiz-imsak', 'vakit-girdi', 'camiye', 'cuma', 'takvim-kaplar', 'sahur', 'nafile-teheccud', 'yatis-muhasebeTek', 'gun-sonu', 'konum'];
+/** Android panosundakiyle ayni ornekler (`KART_PANO_DOSYASI`): iki telefon yan yana konur. */
+const PANO = arg('pano') ? JSON.parse(fs.readFileSync(arg('pano'), 'utf8')) : [];
+const TURLER = ['muhafiz-son', 'muhafiz-giris', 'sabah-girdi', 'ikindi-girdi', 'camiye', 'takvim-kaplar', 'cuma', 'sahura-kaldirma', 'teheccud', 'gun-sonu-seri', 'konum'];
 const DUGMELI = /muhafiz|yatis/;
 
 const isler = [];
 for (const tur of TURLER) isler.push(['tr', tur, 'light', 'large']);
-for (const tur of ['muhafiz-ikindi', 'sahur', 'yatis-muhasebeTek']) isler.push(['tr', tur, 'dark', 'large']);
+for (const tur of ['muhafiz-ikindi', 'yatis-muhasebeTek']) isler.push(['tr', tur, 'dark', 'large']);
 for (const dil of ['de', 'ta', 'ar']) {
     isler.push([dil, 'muhafiz', 'light', 'large'], [dil, 'konum', 'light', 'large']);
 }
@@ -91,7 +93,7 @@ async function saatKareleri() {
     let izinVerildi = false;
     let kare = 0;
     for (const [dil, tur, tema, yazi, paketten] of isler.filter((_, i) => i % parcaSayisi === parca)) {
-        const o = enUzun(`${dil}-${tur}`);
+        const o = PANO.find((p) => p.ad === `${dil}-${tur}`) ?? enUzun(`${dil}-${tur}`);
         const ad = [dil, tur, tema === 'dark' && 'koyu', yazi !== 'large' && 'buyukyazi', paketten && 'paketten'].filter(Boolean).join('-');
         if (!o) {
             console.error(`UYARI: ornek yok: ${ad}`);
@@ -138,6 +140,8 @@ async function saatKareleri() {
                 if (acildi) {
                     await s.bekle(1200);
                     s.cek(`${ad}-2-acik`);
+                    // Bu arada yinelenen bildirim karti kapatmis olabilir → sonrakiyle yeniden.
+                    acildi = boy('2-acik') > 250000;
                 }
             }
             if (!acildi) console.error(`UYARI: bildirim acilamadi: ${ad}`);

@@ -3,6 +3,7 @@ import { join } from 'path';
 import { aktifDiliKur, aktifDilSifirla } from '../../dil/aktifDil';
 import { DILLER } from '../../dil/diller';
 import { KARTA_SIGAN_ALAN, kartaSigar, metinAlani } from '../../icerik/kartSigma';
+import { iosGovdesi, kartResmi } from '../bildirimKarti';
 import { tumBildirimler, type OrnekBildirim } from './tumBildirimler';
 
 /** `KartVerisi.kisaltmalar`'ın ulaşabildiği en kısa hâl: cümlede sondaki çağrı, künyede ilk cümle. */
@@ -40,6 +41,11 @@ describe('bildirim her dilde Türkçe boyunda', () => {
       }
     }
     writeFileSync(dosya, JSON.stringify([...new Set(enUzun.values())]));
+    // Android karelerinin örnekleri iPhone alanlarıyla: iki telefon AYNI bildirimle yan yana konur.
+    const pano = process.env.KART_PANO_DOSYASI;
+    if (!pano) return;
+    const ornekler = (JSON.parse(readFileSync('scripts/bildirim-karti-ornekleri.json', 'utf8')) as (OrnekBildirim & { dugme?: string })[]).filter((o) => o.kart);
+    writeFileSync(pano, JSON.stringify(ornekler.map((o) => ({ ...o, resim: kartResmi(o.kart), iosGovde: iosGovdesi(o.kart, o.govde), kildim: o.dugme }))));
   });
 
   it('en kısa hâli açık karta kesilmeden sığar', () => {

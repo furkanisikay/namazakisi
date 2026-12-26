@@ -599,7 +599,7 @@ jobs:
 
       - name: 🧾 Örnek bildirimler ve deneme uygulaması
         run: |
-          KART_OLCUM_DOSYASI="$PWD/bildirim-ornekleri.json" npx jest kartSigma
+          KART_OLCUM_DOSYASI="$PWD/bildirim-ornekleri.json" KART_PANO_DOSYASI="$PWD/bildirim-pano.json" npx jest kartSigma
           bash scripts/ios-bildirim-onizleme/derle.sh "$PWD/Onizleme.app"
           if [ "${{ matrix.parca }}" = 0 ]; then bash scripts/ios-bildirim-onizleme/derle.sh "$PWD/SaatOnizleme.app" saat; fi
 
@@ -630,7 +630,7 @@ jobs:
           xcrun simctl status_bar "$TELEFON" override --time "09:41" --batteryState charged --batteryLevel 100 || true
           xcrun simctl install "$TELEFON" Onizleme.app
           idb connect "$TELEFON" || true
-          node scripts/simulator-bildirim-cek.js kareler-bildirim bildirim-ornekleri.json --udid "$TELEFON" --parca "${{ matrix.parca }}/4" \
+          node scripts/simulator-bildirim-cek.js kareler-bildirim bildirim-ornekleri.json --udid "$TELEFON" --parca "${{ matrix.parca }}/4" --pano bildirim-pano.json \
             --bundle com.furkanisikay.namazakisi.onizleme ${SAAT:+--saat "$SAAT"}
 
       - name: ⬆️ Bildirim karelerini yükle

@@ -27,9 +27,10 @@ struct KartIcerigi {
         ilerleme = ad.count > 1 ? Double(ad[1]).map { min(1, max(0, $0 / 100)) } : nil
     }
 
-    /// Yon uygulamanin dilinden gelir, telefonun dilinden degil: ilk harfe bakilir.
+    /// Yon uygulamanin dilinden gelir, telefonun dilinden degil: cumlenin ilk harfine
+    /// bakilir (buyuk satir sehir adi gibi baska alfabeyle yazilmis olabilir).
     var sagdanSola: Bool {
-        guard let harf = (buyuk + cumle).unicodeScalars.first(where: { $0.properties.isAlphabetic }) else { return false }
+        guard let harf = (cumle + ust + buyuk).unicodeScalars.first(where: { $0.properties.isAlphabetic }) else { return false }
         return (0x0590...0x08FF).contains(harf.value) || (0xFB1D...0xFEFC).contains(harf.value)
     }
 
