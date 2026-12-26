@@ -124,3 +124,13 @@ appId: com.furkanisikay.namazakisi
 - waitForAnimationToEnd:
     timeout: 20000
 - takeScreenshot: ozk/94c-rehber-imamla
+# sahne kalabalıkken liste yeniden açılır ve bir süre açık kalır
+- tapOn:
+    text: "(Sabah|Öğle|İkindi|Akşam|Yatsı|Cuma|Fajr|Dhuhr|Asr|Maghrib|Isha|Jumu.*)"
+    retryTapIfNoChange: false
+- extendedWaitUntil:
+    visible: "(Merak edilenler|Good to know)"
+    timeout: 60000
+- waitForAnimationToEnd:
+    timeout: 20000
+- takeScreenshot: ozk/94e-rehber-imamla-liste

@@ -64,7 +64,6 @@ appId: com.furkanisikay.namazakisi
 - waitForAnimationToEnd:
     timeout: 20000
 - takeScreenshot: ozk/96b-rehber-tesbihat-buyuk
-- tapOn: "(Ses kapalı|Voice off)"
 - tapOn: "(Oynat|Play)"
 - waitForAnimationToEnd:
     timeout: 20000
