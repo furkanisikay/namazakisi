@@ -252,7 +252,10 @@ hazirlik_uygula() {
       # Dunun eksigi ogle girince kapanir; saat o anin sonrasina alinir. hazirlik_bitir geri alir.
       saat_kur "$(TZ=Europe/Istanbul date +%m%d1400%Y)"
       ;;
-    kedi-kutu) ;; # is hazirlik_bitir'de: kutunun verisi akista yazilir
+    kedi-kutu)
+      # Aksam vakti: kerahat onayi araya girmez, kare her kosuda ayni isikta cikar. Kutu hazirlik_bitir'de.
+      saat_kur "$(TZ=Europe/Istanbul date +%m%d1810%Y)"
+      ;;
     bildirim-kartlari) ;; # is hazirlik_bitir'de: uygulama bir kez acildiktan sonra
     *) echo "UYARI: bilinmeyen hazirlik $1" ;;
   esac
@@ -330,7 +333,10 @@ hazirlik_bitir() {
         || adb shell service call alarm 3 s16 Europe/Istanbul >/dev/null 2>&1 || true
       ;;
     sabah|ogleden-sonra) saati_geri_al ;;
-    kedi-kutu) bash scripts/android-kedi-kutu.sh "$CIKIS/${PROFIL}-$2" || echo "UYARI: kedi kutusu cekilemedi" ;;
+    kedi-kutu)
+      bash scripts/android-kedi-kutu.sh "$CIKIS/${PROFIL}-$2" || echo "UYARI: kedi kutusu cekilemedi"
+      saati_geri_al
+      ;;
     gece-sorusu)
       # Akis uygulamayi 09:30'da acip plani kurdu; saat ileri alininca GERCEK bildirimler duser.
       # Gunun uyarilari once 23:05'te dusurulup temizlenir, geriye gece sorusu kalir.
@@ -531,6 +537,11 @@ for tema in "${TEMALAR[@]}"; do
     isaret=$(mktemp)
     # Bir akis dusse de digerleri cekilsin (her biri uygulamayi kendisi baslatir).
     maestro test "$akis" || echo "UYARI: $akis tamamlanamadi ($PROFIL/$tema)"
+    # Emulator sessizce oldurulduyse neden (bellek / cokme) yalniz makine gunlugunde gorunur.
+    if ! adb get-state >/dev/null 2>&1; then
+      echo "UYARI: emulator dustu"; free -m; ps aux --sort=-rss | head -6 | cut -c1-150
+      sudo dmesg 2>/dev/null | tail -25 || true
+    fi
     if [ -n "$hazirlik" ]; then hazirlik_bitir "$hazirlik" "$tema"; fi
     # Yalniz BU akisin kareleri: isaret dosyasindan yeni olanlar.
     find "$HOME/.maestro/tests" "$PWD/ozk" -newer "$isaret" -path '*ozk/*' \( -name '*.png' -o -name '*.mp4' \) \

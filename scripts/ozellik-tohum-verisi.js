@@ -326,9 +326,13 @@ function ozellikTohumVerisi({ varyant = 'ozellik', tema = 'acik' } = {}) {
     if (varyant === 'kildim' || varyant === 'soz') {
         // Samimiyet karesi: o anki vakit KILINMAMIS olsun ki akis "Kıldım"a basip duayi
         // ("Allah kabul etsin") ve gerekiyorsa gun tamam kartini cekebilsin.
-        const anahtar = `namaz_gun_${gun(0)}`;
-        const bugun = JSON.parse(depo[anahtar] || '{}');
         const suanki = suankiVakitAdi();
+        // Gece yarisindan sonra suren yatsi DUNUN kaydindadir.
+        const geceYatsisi = suanki === 'Yatsı' && new Date().getHours() < 12;
+        const anahtar = `namaz_gun_${gun(geceYatsisi ? 1 : 0)}`;
+        const bugun = JSON.parse(depo[anahtar] || '{}');
+        // `soz`: hat saati aksama alir (`# hazirlik: kedi-kutu`), o vakit de bos olmali.
+        if (varyant === 'soz') delete bugun['Akşam'];
         if (suanki) delete bugun[suanki];
         depo[anahtar] = JSON.stringify(bugun);
         // Kare duayi gostersin: kaza onerisi (1,6 sn sonra acilir) bu tohumda KAPALI —
