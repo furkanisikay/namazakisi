@@ -35,17 +35,26 @@ struct KartIcerigi {
 
     /// Android `kart_zemin_*` ile ayni.
     var gokyuzu: [Color] {
-        let gokler: [String: (UInt32, UInt32)] = [
-            "imsak": (0x171A4A, 0x6A4F9C), "kusluk": (0x14506F, 0xB98245), "ogle": (0x0A4870, 0x3B97C6),
-            "ikindi": (0x7C3209, 0xEE9A35), "aksam": (0x33124C, 0xCF4A58), "yatsi": (0x0A0F2E, 0x2B3A83),
-            "yesil": (0x0C3D2A, 0x3F9E6C), "seri": (0x2A0D12, 0xA5351F),
+        let gokler: [String: [UInt32]] = [
+            "imsak": [0x171A4A, 0x6A4F9C], "kusluk": [0x14506F, 0xB98245], "ogle": [0x0A4870, 0x3B97C6],
+            "ikindi": [0x7C3209, 0xEE9A35], "aksam": [0x33124C, 0xCF4A58], "yatsi": [0x0A0F2E, 0x2B3A83],
+            "yesil": [0x0C3D2A, 0x3F9E6C], "seri": [0x2A0D12, 0xA5351F],
         ]
-        let konular = ["sahur": "yatsi", "teheccud": "yatsi", "bes": "yatsi", "iftar": "aksam", "konum": "ogle", "cami": "yesil", "tan": "imsak"]
-        let parcalar = sahne.split(separator: "_").map(String.init)
-        let gok = parcalar.compactMap { gokler[$0] ?? konular[$0].flatMap { gokler[$0] } }.first ?? (0x0C3D2A, 0x3F9E6C)
-        return [gok.0, gok.1].map { r in
-            Color(red: Double(r >> 16 & 255) / 255, green: Double(r >> 8 & 255) / 255, blue: Double(r & 255) / 255)
+        let konular: [String: String] = [
+            "sahur": "yatsi", "teheccud": "yatsi", "bes": "yatsi", "iftar": "aksam", "konum": "ogle", "cami": "yesil", "tan": "imsak",
+        ]
+        // "yol_ikindi" gibi adlarda vakit ikinci parcadadir.
+        for parca in sahne.components(separatedBy: "_") {
+            if let gok = gokler[konular[parca] ?? parca] { return gok.map(Self.renk) }
         }
+        return [Self.renk(0x0C3D2A), Self.renk(0x3F9E6C)]
+    }
+
+    private static func renk(_ r: UInt32) -> Color {
+        let kirmizi = Double((r >> 16) & 255) / 255
+        let yesil = Double((r >> 8) & 255) / 255
+        let mavi = Double(r & 255) / 255
+        return Color(red: kirmizi, green: yesil, blue: mavi)
     }
 }
 
@@ -86,10 +95,16 @@ struct KartGorunumu: View {
         }
         let boylar: [CGFloat] = [28, 24, 21, 18, 16, 14, 12].filter { $0 <= duzen.buyukTavani }
         func sigar(_ p: CGFloat, _ satir: CGFloat) -> Bool {
-            olc(icerik.buyuk, p) <= alan * satir * (satir > 1 ? 0.9 : 1)
-                && icerik.buyuk.split(separator: " ").allSatisfy { $0.count > 20 || olc(String($0), p) <= alan }
+            let sinir: CGFloat = satir > 1 ? alan * satir * 0.9 : alan
+            guard olc(icerik.buyuk, p) <= sinir else { return false }
+            for sozcuk in icerik.buyuk.components(separatedBy: " ") where sozcuk.count <= 20 {
+                if olc(sozcuk, p) > alan { return false }
+            }
+            return true
         }
-        return (boylar.first { $0 >= 21 && sigar($0, 1) } ?? boylar.first { $0 <= 21 && sigar($0, 2) } ?? boylar.last!) * olcek
+        let tek: CGFloat? = boylar.first { $0 >= 21 && sigar($0, 1) }
+        let cift: CGFloat? = boylar.first { $0 <= 21 && sigar($0, 2) }
+        return (tek ?? cift ?? 12) * olcek
     }
 
     var body: some View {
