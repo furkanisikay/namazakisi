@@ -609,6 +609,12 @@ function cikisOlayi() {
 }
 
 describe('Arka Plan Bolge Gorevi (defineTask callback)', () => {
+    // Celisen olcumde yeniden deneme beklemesi testte beklenmez.
+    beforeEach(() => {
+        jest.spyOn(global, 'setTimeout').mockImplementation(((fn: () => void) => { fn(); return 0; }) as never);
+    });
+    afterEach(() => jest.mocked(setTimeout).mockRestore());
+
     beforeEach(() => {
         jest.clearAllMocks();
         // Implementasyon sizintisini onle (bkz. ustteki not)
@@ -745,6 +751,20 @@ describe('Arka Plan Bolge Gorevi (defineTask callback)', () => {
         await Promise.all([bolgeGorevi(cikisOlayi()), bolgeGorevi(cikisOlayi())]);
 
         expect(Location.startGeofencingAsync).toHaveBeenCalledTimes(1);
+    });
+
+    it('cikis aninda servis hala ESKI noktayi verirse yeniden olculur, sehir degisimi kaybolmaz', async () => {
+        (AsyncStorage.getItem as jest.Mock).mockResolvedValue(
+            JSON.stringify({ konumModu: 'oto', koordinatlar: { lat: 41.0, lng: 29.0 } })
+        );
+        (Location.getCurrentPositionAsync as jest.Mock)
+            .mockResolvedValueOnce(konumNesnesiUret(41.0, 29.0))
+            .mockResolvedValue(konumNesnesiUret(39.9043, 41.2679));
+
+        await bolgeGorevi(cikisOlayi());
+
+        const bolgeler = (Location.startGeofencingAsync as jest.Mock).mock.calls.map((c) => c[1][0]);
+        expect(bolgeler).toEqual([expect.objectContaining({ latitude: 39.9043, longitude: 41.2679 })]);
     });
 
     it('taze konumda bolge YENI merkeze tasinmali (profil yaricapiyla)', async () => {
@@ -1011,6 +1031,12 @@ describe('Arka Plan Bolge Gorevi (defineTask callback)', () => {
 });
 
 describe('Otomatik konum degisikligi bildirimi', () => {
+    // Celisen olcumde yeniden deneme beklemesi testte beklenmez.
+    beforeEach(() => {
+        jest.spyOn(global, 'setTimeout').mockImplementation(((fn: () => void) => { fn(); return 0; }) as never);
+    });
+    afterEach(() => jest.mocked(setTimeout).mockRestore());
+
     const istanbulKaydi = (ek: Record<string, unknown> = {}) => JSON.stringify({
         konumModu: 'oto',
         takipHassasiyeti: 'dengeli',

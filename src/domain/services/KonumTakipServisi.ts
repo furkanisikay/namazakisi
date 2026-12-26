@@ -155,6 +155,14 @@ export interface KonumTakipAyarlari {
     sonGuncellemeTarihi: string | null;
 }
 
+const CELISKI_DENEMESI = 2;
+const CELISKI_ARASI_MS = 4000;
+
+/** Çıkıldığı söylenen bölgenin derinindeki ölçüm; kenardaki oynama sayılmaz. */
+function cikisiYalanlar({ coords }: Location.LocationObject, bolge: Location.LocationRegion): boolean {
+    return mesafeHesapla(bolge.latitude, bolge.longitude, coords.latitude, coords.longitude) < bolge.radius / 2;
+}
+
 /** Süren bölge olayının başlangıcı (bitince null); asılı kalırsa bekleme penceresi sonunda yenisi geçer. */
 let surenOlay: string | null = null;
 
@@ -213,7 +221,13 @@ TaskManager.defineTask(KONUM_GEOFENCE_GOREVI, async ({ data, error }: TaskManage
         // Taze sabitleme al (olay yükü konum taşımaz).
         let yeniKonum: Location.LocationObject | null = null;
         try {
-            yeniKonum = await Location.getCurrentPositionAsync({ accuracy: await olcumDogrulugu(profil.dogruluk) });
+            const accuracy = await olcumDogrulugu(profil.dogruluk);
+            yeniKonum = await Location.getCurrentPositionAsync({ accuracy });
+            // Çıkış anında servis hâlâ eski noktayı (taze damgayla) verebilir; olay bir daha gelmez.
+            for (let i = 0; i < CELISKI_DENEMESI && cikisiYalanlar(yeniKonum, data.region); i++) {
+                await new Promise((r) => setTimeout(r, CELISKI_ARASI_MS));
+                yeniKonum = await Location.getCurrentPositionAsync({ accuracy });
+            }
         } catch (konumHatasi) {
             Logger.warn('KonumTakip', 'Taze konum alinamadi:', konumHatasi);
         }
