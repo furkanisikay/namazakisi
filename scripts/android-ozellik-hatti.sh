@@ -501,15 +501,21 @@ adb shell monkey -p "$PAKET" -c android.intent.category.LAUNCHER 1
 sleep 30
 
 # Emulator sureci akis ortasinda kapanabiliyor: nedeni (bellek mi, cokme mi) gunlukten okunsun.
-command -v gdb >/dev/null || { sudo apt-get update -qq; sudo apt-get install -y -qq gdb; } >/dev/null 2>&1 || true
-( while sleep 20; do echo "[bellek] $(date +%T) bos: $(free -m | awk '/Mem/{print $7}') MB, emulator: $(ps -eo rss=,comm= | awk '/qemu/{t+=$1} END{print int(t/1024)}') MB"
-  # cihaz 10 sn cevap vermezse donmustur: emulator kapanmadan once hangi parcaciginin takildigi yazilir
-  timeout 10 adb shell true >/dev/null 2>&1 || { Q=$(pgrep -f 'qemu-system' | head -1); [ -n "$Q" ] && echo "[donma] $(date +%T)" && sudo timeout 60 gdb -p "$Q" -batch -ex 'thread apply all bt 25' > "$CIKIS/donma-$(date +%H%M%S).txt" 2>&1; }
-done ) &
+( while sleep 20; do echo "[bellek] $(date +%T) bos: $(free -m | awk '/Mem/{print $7}') MB, emulator: $(ps -eo rss=,comm= | awk '/qemu/{t+=$1} END{print int(t/1024)}') MB"; done ) &
 BELLEK_IZI=$!
 adb logcat -v time '*:W' > "$CIKIS/logcat.txt" 2>/dev/null &
 LOGCAT_IZI=$!
-trap 'kill "$BELLEK_IZI" "$LOGCAT_IZI" 2>/dev/null || true; sudo dmesg 2>/dev/null | grep -iE "out of memory|oom|segfault|killed process|qemu" | tail -5 || true' EXIT
+# Dokum dosyasinda ortam degiskenleri de durur: artifact'a KONMAZ, yalniz yigin izi yazilir.
+cokme_izi() {
+  kill "$BELLEK_IZI" "$LOGCAT_IZI" 2>/dev/null || true
+  local lldb dokum
+  lldb=$(compgen -c lldb | grep -E '^lldb(-[0-9]+)?$' | sort -V | tail -1 || true)
+  find /tmp/android-* -name '*.dmp' 2>/dev/null | head -3 | while read -r dokum; do
+    echo "[cokme] $(basename "$dokum")"
+    [ -n "$lldb" ] && timeout 120 "$lldb" -b -c "$dokum" -o 'thread info' -o 'bt 40' -o 'image list -g' 2>&1 | grep -vE '^\(lldb\)' | head -90
+  done || true
+}
+trap cokme_izi EXIT
 
 export PATH="$HOME/.maestro/bin:$PATH"
 for tema in "${TEMALAR[@]}"; do
