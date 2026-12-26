@@ -333,6 +333,7 @@ function dongu(z) {
   const fark = Math.max(0, z - son) / 1000, dt = Math.min(.1, fark || .016); son = z;
   // çok yavaş ekran kartında kareler arka arkaya dizilirse dokunuşa sıra gelmez: beklerken (oynatma yokken) araya boşluk konur
   nefesli = !H.oyna && fark - nefesli > .15 ? .2 : 0; if (nefesli) ara = setTimeout(() => { sira = requestAnimationFrame(dongu); }, 200); else sira = requestAnimationFrame(dongu);
+  if (!H.oyna && !H.akis && document.querySelector('dialog[open]:not(#gorunum)')) return; // pencerenin arkasında duran sahne çizilmez (ayarlar dışında: işaretler anında görünür)
   kare(dt, z / 1000);
   // yavaş cihazda çözünürlük, geciktiği kadar düşer (ilk kareler derleme payı taşıdığı için sayılmaz)
   if (++sayac > 3) sure += Math.min(.25, fark); if (sayac >= 45 || sure > 1.5) { const ort = sure / (sayac - 3); if (ort > .034 && H.oran > 1) { H.oran = Math.max(1, H.oran * kis(Math.sqrt(.033 / ort), .5, .8)); boyut(); } else if (ort > .045 && C.saf) { C.az = Math.min(3, C.az + 1); seyrelt(); } sure = sayac = 0; }

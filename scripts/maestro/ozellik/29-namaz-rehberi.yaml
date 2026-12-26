@@ -1,7 +1,7 @@
 # tohum: ozellik
 # 3B namaz rehberi: ana ekrandaki "Namaz rehberi" bağlantısından sıradaki vakitle açılır, figür ve
-# duruş değişir, cemaate sonradan katılma seçilir. Devamı 29b'de: emülatör kalabalık sahnenin
-# ardından kapanabildiği için kalan ekranlar yeniden açılan uygulamayla çekilir.
+# duruş değişir, cemaate sonradan katılma seçilir. Devamı 29b'dedir: biri yarıda
+# kalırsa öbürünün ekranları yine çekilir.
 # Emülatörde çizim yazılımla yapılır: bekleme süreleri bu yüzden uzun, hız ölçüsü sayılmaz.
 appId: com.furkanisikay.namazakisi
 ---
