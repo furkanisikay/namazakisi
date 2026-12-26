@@ -85,6 +85,30 @@ function olcBlok(e: Awaited<ReturnType<typeof ac>>, yukseklik: number) {
     fireEvent(olcum, 'layout', { nativeEvent: { layout: { width: 200, height: yukseklik, x: 0, y: 0 } } });
 }
 
+/** Tek parmak dokunuşu; `yer` tuvaldeki dikey konum (px). */
+const parmak = (yer: number) => (onceki: number, y: number, zaman: number) => ({
+    touchHistory: {
+        numberActiveTouches: 1,
+        indexOfSingleActiveTouch: 0,
+        mostRecentTimeStamp: zaman,
+        touchBank: [
+            {
+                touchActive: true,
+                startPageX: 100,
+                startPageY: 300,
+                startTimeStamp: 0,
+                currentPageX: 100,
+                currentPageY: y,
+                currentTimeStamp: zaman,
+                previousPageX: 100,
+                previousPageY: onceki,
+                previousTimeStamp: zaman,
+            },
+        ],
+    },
+    nativeEvent: { locationY: yer, pageX: 100, pageY: y, touches: [{ pageX: 100, pageY: y }], changedTouches: [], identifier: 0, timestamp: zaman },
+});
+
 describe('DuvarDuzenleyiciSayfasi', () => {
     beforeEach(() => {
         jest.clearAllMocks();
@@ -298,28 +322,7 @@ describe('DuvarDuzenleyiciSayfasi', () => {
 
             // Tuval 484 px: varsayılan alan %26–%64. Alt kenarın yakınına (%62) dokunup 48 px (≈%10) yukarı sürükleme.
             const tuval = e.getByTestId('duvar-tuval');
-            const dokunus = (onceki: number, y: number, zaman: number) => ({
-                touchHistory: {
-                    numberActiveTouches: 1,
-                    indexOfSingleActiveTouch: 0,
-                    mostRecentTimeStamp: zaman,
-                    touchBank: [
-                        {
-                            touchActive: true,
-                            startPageX: 100,
-                            startPageY: 300,
-                            startTimeStamp: 0,
-                            currentPageX: 100,
-                            currentPageY: y,
-                            currentTimeStamp: zaman,
-                            previousPageX: 100,
-                            previousPageY: onceki,
-                            previousTimeStamp: zaman,
-                        },
-                    ],
-                },
-                nativeEvent: { locationY: 0.62 * 484, pageX: 100, pageY: y, touches: [{ pageX: 100, pageY: y }], changedTouches: [], identifier: 0, timestamp: zaman },
-            });
+            const dokunus = parmak(0.62 * 484);
             fireEvent(tuval, 'responderGrant', dokunus(300, 300, 1));
             fireEvent(tuval, 'responderMove', dokunus(300, 252, 2));
             fireEvent(tuval, 'responderRelease', dokunus(252, 252, 3));
@@ -479,11 +482,61 @@ describe('DuvarDuzenleyiciSayfasi', () => {
         });
     });
 
+    describe('özel anlar', () => {
+        it('sekme anın sahnesini, ayetini ve durum yazısını gösterir; öbür sekmede günün ayetine döner', async () => {
+            const e = await ac();
+            fireEvent.press(e.getByTestId('duvar-sekme-an'));
+            expect(await e.findByTestId('duvar-an-namazda', { includeHiddenElements: true })).toBeTruthy();
+            olcBlok(e, 100);
+            await waitFor(() => expect(e.getAllByText('Namazdasın', { includeHiddenElements: true }).length).toBeGreaterThan(1));
+            fireEvent.press(e.getByTestId('duvar-sekme-zemin'));
+            expect(e.queryByTestId('duvar-an-namazda', { includeHiddenElements: true })).toBeNull();
+        });
+
+        it('yazı kapatılır, anlar kapatılır; ikisi de kaydedilir', async () => {
+            const e = await ac();
+            fireEvent.press(e.getByTestId('duvar-sekme-an'));
+            fireEvent(e.getByTestId('duvar-an-durum'), 'valueChange', false);
+            fireEvent(e.getByTestId('duvar-an-acik'), 'valueChange', false);
+            expect(e.queryByTestId('duvar-an-durum')).toBeNull();
+            fireEvent.press(e.getByTestId('duvar-uygula'));
+            await waitFor(() => expect(kaydedilen().an).toEqual({ acik: false, durum: false, kilitY: null, anaY: null }));
+        });
+
+        it('sürükleme yalnız durum yazısını taşır, ayetin yeri değişmez; varsayılana döner', async () => {
+            const e = await ac();
+            fireEvent.press(e.getByTestId('duvar-sekme-an'));
+            await e.findByTestId('duvar-an-namazda', { includeHiddenElements: true });
+            olcBlok(e, 60);
+            expect(e.queryByTestId('duvar-an-konum')).toBeNull();
+            const tuval = e.getByTestId('duvar-tuval');
+            const dokunus = parmak(200);
+            fireEvent(tuval, 'responderGrant', dokunus(300, 300, 1));
+            fireEvent(tuval, 'responderMove', dokunus(300, 420, 2));
+            fireEvent(tuval, 'responderRelease', dokunus(420, 420, 3));
+            expect(e.getByTestId('duvar-an-konum')).toBeTruthy();
+            fireEvent.press(e.getByTestId('duvar-uygula'));
+            await waitFor(() => expect(mockServis.duvarAyariKaydet).toHaveBeenCalled());
+            expect(kaydedilen().an.kilitY).toEqual(expect.any(Number));
+            expect(kaydedilen().an.anaY).toBeNull();
+            expect(kaydedilen().yazi.kilitY).toBeNull();
+        });
+
+        it('taşınmış yazı varsayılana döner', async () => {
+            const e = await ac({ an: { acik: true, durum: true, kilitY: 0.1, anaY: null } });
+            fireEvent.press(e.getByTestId('duvar-sekme-an'));
+            fireEvent.press(e.getByTestId('duvar-an-varsayilan'));
+            expect(e.queryByTestId('duvar-an-konum')).toBeNull();
+            fireEvent.press(e.getByTestId('duvar-uygula'));
+            await waitFor(() => expect(kaydedilen().an.kilitY).toBeNull());
+        });
+    });
+
     it('İngilizcede Türkçe metin kalmaz', async () => {
         const geriAl = ingilizceyeGec();
         try {
             const e = await ac();
-            for (const sekme of ['zemin', 'yazi', 'sus'] as const) {
+            for (const sekme of ['zemin', 'yazi', 'sus', 'an'] as const) {
                 fireEvent.press(e.getByTestId(`duvar-sekme-${sekme}`));
                 expect(turkceKalanlar(e.toJSON() as never, ['Günün', 'Kur'])).toEqual([]);
             }

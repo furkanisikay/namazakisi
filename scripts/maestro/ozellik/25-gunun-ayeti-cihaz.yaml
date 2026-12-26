@@ -73,6 +73,23 @@ appId: com.furkanisikay.namazakisi
 - waitForAnimationToEnd:
     timeout: 3000
 - takeScreenshot: ozk/68-duvar-duzenleyici-mihrap
+# Özel anlar sekmesi: sahne, ayet ve durum yazısı; sonra yazı parmakla yukarı taşınır.
+- tapOn:
+    id: "duvar-sekme-an"
+- waitForAnimationToEnd:
+    timeout: 4000
+- takeScreenshot: ozk/70-duvar-ozel-anlar
+- swipe:
+    from:
+      id: "duvar-tuval"
+    direction: UP
+    duration: 800
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: ozk/70b-duvar-ozel-anlar-tasindi
+- tapOn:
+    id: "duvar-an-varsayilan"
+    optional: true
 # Yazı sekmesi > "Kilit ekranındaki saat": elle ayar kipinde saat alanının kesikli çerçevesi ve tutamakları.
 - tapOn:
     id: "duvar-sekme-yazi"

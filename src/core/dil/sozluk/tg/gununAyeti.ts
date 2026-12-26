@@ -109,6 +109,12 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
       },
     },
   },
+  an: {
+    namazda: 'Шумо дар намоз ҳастед',
+    camide: 'Шумо дар масҷид ҳастед',
+    baslik: 'Лаҳзаҳои махсус',
+    durumYazisi: 'Матни ҳолат',
+  },
   onay: {
     baslik: 'Тасвири заминаи Шумо иваз мешавад',
     metin:

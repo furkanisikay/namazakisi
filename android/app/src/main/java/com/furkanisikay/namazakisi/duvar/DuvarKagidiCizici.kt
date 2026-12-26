@@ -2,6 +2,7 @@ package com.furkanisikay.namazakisi.duvar
 
 import android.content.Context
 import android.graphics.Bitmap
+import android.graphics.BitmapFactory
 import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.LinearGradient
@@ -16,8 +17,11 @@ import android.text.Layout
 import android.text.StaticLayout
 import android.text.TextDirectionHeuristics
 import android.text.TextPaint
+import com.furkanisikay.namazakisi.cekirdek.AnIcerigi
 import com.furkanisikay.namazakisi.cekirdek.AyetKaydi
+import com.furkanisikay.namazakisi.cekirdek.Bant
 import com.furkanisikay.namazakisi.cekirdek.CisimTuru
+import com.furkanisikay.namazakisi.cekirdek.DuvarAnlari
 import com.furkanisikay.namazakisi.cekirdek.DuvarCizim
 import com.furkanisikay.namazakisi.cekirdek.DuvarEkrani
 import com.furkanisikay.namazakisi.cekirdek.DuvarKagidiKurallari
@@ -50,14 +54,12 @@ import com.furkanisikay.namazakisi.widget.AyetYazitipleri
  * künye `kisaKunye` OLDUĞU GİBİ (büyük harfe ÇEVRİLMEZ), ATIF satırı her görselde ZORUNLU.
  */
 object DuvarKagidiCizici {
-    private const val EN_KUCUK_CARPAN = 0.6f
-    private const val CARPAN_ADIMI = 0.06f
-
     /**
      * Görseli çizer. Çağıran `recycle()` eder. [simdiMs] vakte uyan göğün anı.
      * [hazirFoto]: aynı boyutta birden çok ekran çizilecekse fotoğraf zemini BİR KEZ
      * `DuvarFotoZemini.hazirla` ile hazırlanıp verilir (sahibi çağırandır, burada `recycle` edilmez);
      * verilmezse burada hazırlanıp burada bırakılır.
+     * [an] doluysa günün ayeti yerine o anın sahnesi, ayeti ve durum yazısı çizilir ([anCiz]).
      */
     fun ciz(
         context: Context,
@@ -68,7 +70,9 @@ object DuvarKagidiCizici {
         yukseklik: Int,
         simdiMs: Long = System.currentTimeMillis(),
         hazirFoto: Bitmap? = null,
+        an: AnIcerigi? = null,
     ): Bitmap {
+        if (an != null) return anCiz(context, yuk, an, ekran, genislik, yukseklik)
         val w = genislik
         val h = yukseklik
         val ayar = yuk.duvar
@@ -130,6 +134,73 @@ object DuvarKagidiCizici {
         }
     }
 
+    // --- An ------------------------------------------------------------------------------------
+
+    /**
+     * Anın görseli: sahne resmi (süs YOK) → yazı konuya değiyorsa perde → ayet ve durum yazısı. Kullanıcı
+     * yazıyı taşıdıysa ayetten ayrı kendi yerinde, taşımadıysa ya da sığmıyorsa ayetin üstünde, aynı
+     * blokta. JS `DuvarOnizleme` ile aynı kurallar (`DuvarAnlari`).
+     */
+    private fun anCiz(context: Context, hamYuk: GununAyetiYuku, an: AnIcerigi, ekran: DuvarEkrani, w: Int, h: Int): Bitmap {
+        val ayar = hamYuk.duvar
+        val yuk = hamYuk.copy(duvar = ayar.copy(sus = ayar.sus.copy(tur = SusTuru.YOK)))
+        val s = (w / DuvarCizim.TASARIM_GENISLIGI).toFloat()
+        val x = (DuvarCizim.yaziYanPayi(SusTuru.YOK) * w).toFloat()
+        val icGenislik = maxOf(1, Math.round(w - 2 * x))
+        val renk = DuvarKagidiKurallari.yaziRenkleri(DuvarTasarimi.ACIK_METIN, Color.BLACK)
+        val saatAlani = if (ekran == DuvarEkrani.KILIT) ayar.saatAlani ?: DuvarTasarimi.VARSAYILAN_SAAT_ALANI else null
+        val bantlar = DuvarTasarimi.izinliBantlar(ekran, saatAlani)
+        val konu = DuvarAnlari.konuUstu(w.toDouble(), h.toDouble())
+        val tasindi = (if (ekran == DuvarEkrani.KILIT) ayar.yazi.kilitY else ayar.yazi.anaY) != null
+        val darBantlar = if (tasindi) emptyList() else DuvarAnlari.konuUstuBantlar(bantlar, konu)
+        fun duzen(durum: String?) = duzenBul(context, yuk, an.kayit, ekran, saatAlani, h, s, icGenislik, renk, darBantlar, durum)
+
+        val durum = an.durum.takeIf { ayar.an.durum && it.isNotBlank() }
+        val durumMerkezi = if (ekran == DuvarEkrani.KILIT) ayar.an.kilitY else ayar.an.anaY
+        var ayet = duzen(durum.takeIf { durumMerkezi == null })
+        var ayri: Pair<Metin, Float>? = null
+        if (durum != null && durumMerkezi != null) {
+            val m = durumMetni(durum, s * ayar.yazi.olcek.toFloat(), icGenislik, hizalama(ayar.yazi.hiza))
+            val hd = h.toDouble()
+            val ust = DuvarAnlari.durumYeri(durumMerkezi, m.yukseklik / hd, bantlar, ayet.ustPx / hd, (ayet.ustPx + ayet.blok.yukseklik) / hd)
+            if (ust != null) ayri = m to (ust * h).toFloat() else ayet = duzen(durum)
+        }
+
+        val bmp = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
+        try {
+            val tuval = Canvas(bmp)
+            val resim = context.assets.open("duvar-anlar/${an.an.resim}.webp").use { BitmapFactory.decodeStream(it) }
+                ?: throw IllegalStateException("an resmi cozulemedi: ${an.an.resim}")
+            try {
+                val yer = DuvarAnlari.resimYeri(w.toDouble(), h.toDouble())
+                val hedef = RectF(yer.x.toFloat(), yer.y.toFloat(), (yer.x + yer.genislik).toFloat(), (yer.y + yer.yukseklik).toFloat())
+                tuval.drawBitmap(resim, null, hedef, Paint(Paint.FILTER_BITMAP_FLAG or Paint.DITHER_FLAG))
+            } finally {
+                resim.recycle()
+            }
+            fun perdeGerekirse(ust: Float, yukseklik: Float) {
+                if (DuvarAnlari.konuyaDegiyor((ust + yukseklik) / h.toDouble(), konu)) {
+                    perdeCiz(tuval, RectF(x, ust, x + icGenislik, ust + yukseklik), Color.BLACK, DuvarAnlari.PERDE, w)
+                }
+            }
+            perdeGerekirse(ayet.ustPx, ayet.blok.yukseklik)
+            ayri?.let { (m, ust) -> perdeGerekirse(ust, m.yukseklik) }
+            ayet.blok.ciz(tuval, x, ayet.ustPx, icGenislik)
+            ayri?.let { (m, ust) -> m.ciz(tuval, x, ust) }
+            return bmp
+        } catch (e: Throwable) {
+            bmp.recycle()
+            throw e
+        }
+    }
+
+    /** Durum yazısı; [o] = ekran ölçeği × kullanıcı ölçeği × küçültme. */
+    private fun durumMetni(metin: String, o: Float, genislik: Int, hiza: Layout.Alignment): Metin {
+        val boyut = DuvarAnlari.DURUM_BOYUT.toFloat() * o
+        val b = boya(Typeface.create("sans-serif-medium", Typeface.NORMAL), boyut, DuvarAnlari.DURUM_RENK)
+        return yerlesim(metin, b, genislik, hiza, satir = boyut * DuvarAnlari.DURUM_SATIR.toFloat())
+    }
+
     // --- Yerleşim ------------------------------------------------------------------------------
 
     private class Duzen(val blok: Blok, val arapca: Boolean, val carpan: Float, val ustPx: Float)
@@ -144,30 +215,28 @@ object DuvarKagidiCizici {
         s: Float,
         icGenislik: Int,
         renk: DuvarRenkleri,
+        darBantlar: List<Bant> = emptyList(),
+        durum: String? = null,
     ): Duzen {
         val yazi = yuk.duvar.yazi
         val bantlar = DuvarTasarimi.izinliBantlar(ekran, saatAlani)
         val merkez = (if (ekran == DuvarEkrani.KILIT) yazi.kilitY else yazi.anaY)
             ?: DuvarTasarimi.VARSAYILAN_MERKEZ.getValue(ekran)
 
-        // Sığana kadar küçült; Arapça ile en küçük boyutta da sığmazsa Arapçayı düşürüp
-        // küçültmeyi baştan yine dene (Arapçasız blok da dar kilit bandını aşabilir).
-        // Hiçbiri sığmazsa son denenen (en küçük) blok en geniş bandın üstüne yaslanır; taşsa da çizilir.
-        val genis = bantlar.maxByOrNull { it.alt - it.ust } ?: bantlar.first()
+        // İlk sığan aşama kazanır (`DuvarAnlari.asamalar`): seçili Arapçayla sığana kadar küçült, sonra
+        // Arapçasız baştan. Hiçbiri sığmazsa son denenen (en küçük) blok en geniş bandın üstüne yaslanır.
+        val asamalar = DuvarAnlari.asamalar(GununAyetiKurallari.duvardaArapca(kayit, yuk.duvar), kayit.meal != null, merkez, bantlar, darBantlar)
         lateinit var son: Duzen
-        fun yerlestir(arapcaIle: Boolean): Duzen? {
-            var carpan = 1f
-            while (true) {
-                val b = blokKur(context, yuk, kayit, renk, arapcaIle, s, icGenislik, carpan)
-                val yer = DuvarTasarimi.yaziYerlesimi(merkez, b.yukseklik.toDouble() / h, bantlar)
-                if (yer != null) return Duzen(b, arapcaIle, carpan, (yer.ust * h).toFloat())
-                son = Duzen(b, arapcaIle, carpan, (genis.ust * h).toFloat())
-                if (carpan <= EN_KUCUK_CARPAN) return null
-                carpan -= CARPAN_ADIMI
+        for (a in asamalar) {
+            for (adim in a.adimlar) {
+                val carpan = adim.toFloat()
+                val b = blokKur(context, yuk, kayit, renk, a.arapca, s, icGenislik, carpan, durum)
+                val yer = DuvarTasarimi.yaziYerlesimi(a.merkez, b.yukseklik.toDouble() / h, a.bantlar)
+                son = Duzen(b, a.arapca, carpan, ((yer?.ust ?: DuvarAnlari.enGenis(a.bantlar).ust) * h).toFloat())
+                if (yer != null) return son
             }
         }
-        val arapca = GununAyetiKurallari.duvardaArapca(kayit, yuk.duvar)
-        return yerlestir(arapca) ?: (if (arapca && kayit.meal != null) yerlestir(false) else null) ?: son
+        return son
     }
 
     // --- Blok ----------------------------------------------------------------------------------
@@ -217,6 +286,7 @@ object DuvarKagidiCizici {
         s: Float,
         genislik: Int,
         carpan: Float,
+        durum: String? = null,
     ): Blok {
         val yazi = yuk.duvar.yazi
         val o = s * yazi.olcek.toFloat() * carpan
@@ -244,6 +314,10 @@ object DuvarKagidiCizici {
                 Layout.Alignment.ALIGN_OPPOSITE -> Layout.Alignment.ALIGN_NORMAL
                 else -> hiza
             }
+        }
+        if (durum != null) {
+            val d = durumMetni(durum, o, genislik, satirHizasi(durum))
+            parcalar += Parca(0f, d.yukseklik + DuvarAnlari.DURUM_ALT.toFloat() * o) { t, x, y, _ -> d.ciz(t, x, y) }
         }
         val kucukYildiz = !arapca && yuk.duvar.sus.tur == SusTuru.YILDIZ
         if (arapca) {

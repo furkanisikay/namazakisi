@@ -22,6 +22,7 @@ import {
   susCarpani,
   type DuvarRenkleri,
 } from '../../../../core/icerik/duvarCizimi';
+import { AN_PERDESI, anResmi, anResmiYerlesimi, konuUstu, konuyaDegiyor, type DuvarAni } from '../../../../core/icerik/duvarAnlari';
 import type { DuvarKagidiAyari } from '../../../../core/icerik/gununAyetiYuku';
 import { SOLDAN_SAGA } from '../../common/yon';
 
@@ -48,7 +49,20 @@ interface Props {
   kimlik: string;
   /** Kilit ekranının saat alanı (`etkinSaatAlani`); `null` = saat yok (ana ekran, küçük kareler). */
   saatAlani?: SaatAlani | null;
+  /** Doluysa zemin ve süs yerine anın sahnesi çizilir (`duvarAnlari.ts`). */
+  an?: DuvarAni | null;
+  /** Anda durum yazısının ayrı kutusu (kullanıcı taşıdıysa). */
+  durumKutusu?: YaziKutusu | null;
 }
+
+/** Anların sahneleri (Android ve iPhone aynı dosyaları paketler). */
+const AN_RESIMLERI = {
+  namazda: require('../../../../../assets/duvar-anlar/namazda.webp'),
+  camide: require('../../../../../assets/duvar-anlar/camide.webp'),
+  cuma: require('../../../../../assets/duvar-anlar/cuma.webp'),
+  iftar: require('../../../../../assets/duvar-anlar/iftar.webp'),
+  bayram: require('../../../../../assets/duvar-anlar/bayram.webp'),
+};
 
 const yuzde = (v: number) => Math.min(1, Math.max(0, v));
 
@@ -217,12 +231,37 @@ function SusKatmani({
   );
 }
 
-export const DuvarSahnesi: React.FC<Props> = React.memo(({ genislik: g, yukseklik: y, ayar, kutu, foto, susGoster = true, kimlik, saatAlani = null }) => {
+export const DuvarSahnesi: React.FC<Props> = React.memo(({ genislik: g, yukseklik: y, ayar, kutu, foto, susGoster = true, kimlik, saatAlani = null, an = null, durumKutusu = null }) => {
   // Fotoğraf dosyası yoksa (silinmiş, başka cihazdan) native gibi gece zeminine düşülür.
   const etkin: DuvarKagidiAyari = ayar.zemin === 'foto' && !foto ? { ...ayar, zemin: 'gece' } : ayar;
   const renk = duvarRenkleri(etkin);
   const fotoYeri = etkin.zemin === 'foto' && foto ? fotoYerlesimi(g, y, foto.genislik, foto.yukseklik, etkin.foto) : null;
   const pay = PERDE_GEOMETRISI.pay * g;
+  const perde = (k: YaziKutusu, dolgu: string, opaklik: number, anahtar?: string) => (
+    <Rect
+      key={anahtar}
+      testID="duvar-perde"
+      x={k[0] * g - pay}
+      y={k[1] * y - pay}
+      width={(k[2] - k[0]) * g + 2 * pay}
+      height={(k[3] - k[1]) * y + 2 * pay}
+      rx={PERDE_GEOMETRISI.yaricap * g}
+      fill={dolgu}
+      opacity={opaklik}
+    />
+  );
+  if (an) {
+    const yer = anResmiYerlesimi(g, y);
+    const konu = konuUstu(g, y);
+    return (
+      <View style={[SOLDAN_SAGA, { width: g, height: y, overflow: 'hidden', backgroundColor: '#000000' }]} pointerEvents="none">
+        <Image testID={`duvar-an-${an}`} source={AN_RESIMLERI[anResmi(an)]} fadeDuration={0} style={{ position: 'absolute', left: yer.sol, top: yer.ust, width: yer.genislik, height: yer.yukseklik }} />
+        <Svg width={g} height={y} style={{ position: 'absolute', left: 0, top: 0 }}>
+          {[kutu, durumKutusu].map((k, i) => (k && konuyaDegiyor(k[3], konu) ? perde(k, '#000000', AN_PERDESI, String(i)) : null))}
+        </Svg>
+      </View>
+    );
+  }
   return (
     <View style={[SOLDAN_SAGA, { width: g, height: y, overflow: 'hidden', backgroundColor: renk.zemin ?? '#000000' }]} pointerEvents="none">
       {fotoYeri && foto ? (
@@ -238,17 +277,7 @@ export const DuvarSahnesi: React.FC<Props> = React.memo(({ genislik: g, yuksekli
       <Svg width={g} height={y} style={{ position: 'absolute', left: 0, top: 0 }}>
         {gokMu(etkin.zemin) ? <GokKatmani sahne={GOK_SAHNELERI[etkin.zemin]} g={g} y={y} kutu={kutu} kimlik={kimlik} saatAlani={saatAlani} /> : null}
         {susGoster ? <SusKatmani ayar={etkin} renk={renk} g={g} y={y} kutu={kutu} kimlik={kimlik} saatAlani={saatAlani} /> : null}
-        {renk.perde && kutu ? (
-          <Rect
-            x={kutu[0] * g - pay}
-            y={kutu[1] * y - pay}
-            width={(kutu[2] - kutu[0]) * g + 2 * pay}
-            height={(kutu[3] - kutu[1]) * y + 2 * pay}
-            rx={PERDE_GEOMETRISI.yaricap * g}
-            fill={renk.perde.renk}
-            opacity={renk.perde.opaklik}
-          />
-        ) : null}
+        {renk.perde && kutu ? perde(kutu, renk.perde.renk, renk.perde.opaklik) : null}
       </Svg>
     </View>
   );

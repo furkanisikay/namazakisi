@@ -324,7 +324,7 @@ public enum GununAyetiKarari {
             let ms = dizi.compactMap { $0.sayi }.filter { abs($0) < 9e15 }.map { Int64($0) }
             if ms.count == 5 { vakitler[gun] = ms }
         }
-        return GununAyetiDuvarEki(duvar: DuvarAyari.normalize(e.duvar), sahneler: e.sahneler ?? [:], vakitler: vakitler)
+        return GununAyetiDuvarEki(duvar: DuvarAyari.normalize(e.duvar), sahneler: e.sahneler ?? [:], vakitler: vakitler, anlar: DuvarAnlari.yukCoz(e.anlar))
     }
 }
 
@@ -441,6 +441,29 @@ public struct DuvarYaziAyari: Equatable, Sendable {
     }
 }
 
+/// Ozel anlarin ayari (`duvar.an`). `durum`: durum yazisi gorunsun mu; `kilitY`/`anaY`: yazinin dikey
+/// merkezi, nil = ayetin hemen ustunde. JS `DuvarAnAyari` ikizi.
+public struct DuvarAnAyari: Equatable, Sendable {
+    public var acik: Bool
+    public var durum: Bool
+    public var kilitY: Double?
+    public var anaY: Double?
+
+    public init(acik: Bool = true, durum: Bool = true, kilitY: Double? = nil, anaY: Double? = nil) {
+        self.acik = acik
+        self.durum = durum
+        self.kilitY = kilitY
+        self.anaY = anaY
+    }
+
+    public static func normalize(_ ham: DuvarJson?) -> DuvarAnAyari {
+        let yKes: (DuvarJson?) -> Double? = { v in v?.sayi.map { min(1, max(0, $0)) } }
+        return DuvarAnAyari(
+            acik: ham?["acik"]?.mantik != false, durum: ham?["durum"]?.mantik != false, kilitY: yKes(ham?["kilitY"]), anaY: yKes(ham?["anaY"])
+        )
+    }
+}
+
 public struct DuvarSusAyari: Equatable, Sendable {
     /// `yildiz` | `mihrap` | `girih` | `yok`.
     public var tur: String
@@ -520,10 +543,11 @@ public struct DuvarAyari: Equatable, Sendable {
     /// Kilit ekraninda saatin kapladigi dikey alan (bu cihazda olculen/ayarlanan); nil = platform
     /// varsayilani (`DuvarTasarimi.varsayilanSaatAlani`). JS `saatAlani` ikizi.
     public var saatAlani: DuvarBandi?
+    public var an: DuvarAnAyari
 
     public init(
         acik: Bool, yer: String, zemin: String, arapca: Bool, paletRenk: String, vakteUysun: Bool,
-        yazi: DuvarYaziAyari, sus: DuvarSusAyari, foto: DuvarFotoAyari, saatAlani: DuvarBandi?
+        yazi: DuvarYaziAyari, sus: DuvarSusAyari, foto: DuvarFotoAyari, saatAlani: DuvarBandi?, an: DuvarAnAyari = DuvarAnAyari()
     ) {
         self.acik = acik
         self.yer = yer
@@ -535,6 +559,7 @@ public struct DuvarAyari: Equatable, Sendable {
         self.sus = sus
         self.foto = foto
         self.saatAlani = saatAlani
+        self.an = an
     }
 
     public static let varsayilanZemin = "imsak"
@@ -554,7 +579,8 @@ public struct DuvarAyari: Equatable, Sendable {
             yazi: DuvarYaziAyari.normalize(ham?["yazi"]),
             sus: DuvarSusAyari.normalize(ham?["sus"]),
             foto: DuvarFotoAyari.normalize(ham?["foto"]),
-            saatAlani: DuvarTasarimi.saatAlaniNormalize(ham?["saatAlani"])
+            saatAlani: DuvarTasarimi.saatAlaniNormalize(ham?["saatAlani"]),
+            an: DuvarAnAyari.normalize(ham?["an"])
         )
     }
 
@@ -634,11 +660,13 @@ public struct GununAyetiDuvarEki: Equatable, Sendable {
     public let sahneler: [String: DuvarGokSahnesi]
     /// Namaz gunu (`YYYY-MM-DD`) → [imsak, gunes, ikindi, aksam, yatsi] ms (konum yoksa yok).
     public let vakitler: [String: [Int64]]
+    public let anlar: DuvarAnlariYuku
 
-    public init(duvar: DuvarAyari, sahneler: [String: DuvarGokSahnesi], vakitler: [String: [Int64]]) {
+    public init(duvar: DuvarAyari, sahneler: [String: DuvarGokSahnesi], vakitler: [String: [Int64]], anlar: DuvarAnlariYuku = DuvarAnlariYuku()) {
         self.duvar = duvar
         self.sahneler = sahneler
         self.vakitler = vakitler
+        self.anlar = anlar
     }
 }
 
@@ -647,14 +675,16 @@ struct DuvarEkiHam: Decodable {
     let duvar: DuvarJson?
     let sahneler: [String: DuvarGokSahnesi]?
     let plan: [DuvarJson]?
+    let anlar: DuvarJson?
 
-    enum Anahtar: String, CodingKey { case duvar, sahneler, plan }
+    enum Anahtar: String, CodingKey { case duvar, sahneler, plan, anlar }
 
     init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: Anahtar.self)
         duvar = try? c.decodeIfPresent(DuvarJson.self, forKey: .duvar)
         sahneler = try? c.decodeIfPresent([String: DuvarGokSahnesi].self, forKey: .sahneler)
         plan = try? c.decodeIfPresent([DuvarJson].self, forKey: .plan)
+        anlar = try? c.decodeIfPresent(DuvarJson.self, forKey: .anlar)
     }
 }
 
@@ -1344,4 +1374,163 @@ public enum DuvarCizim {
         }
         return noktalar
     }
+}
+
+// MARK: Duvar kagidi anlari — JS `src/core/icerik/duvarAnlari.ts`, Kotlin `cekirdek/DuvarAnlari.kt` ikizi
+
+public enum DuvarAni: String, CaseIterable, Sendable {
+    case namazda, camide, cuma, cikis, iftar, bayram
+
+    /// Sahne resmi (`assets/duvar-anlar/<ad>.webp`); cikis cumanin sahnesini kullanir.
+    public var resim: String { self == .cikis ? DuvarAni.cuma.rawValue : rawValue }
+}
+
+/// Saatle bilinen an, [bas, bit) epoch ms.
+public struct DuvarAnPenceresi: Equatable, Sendable {
+    public let an: DuvarAni
+    public let bas: Int64
+    public let bit: Int64
+    public init(an: DuvarAni, bas: Int64, bit: Int64) {
+        self.an = an
+        self.bas = bas
+        self.bit = bit
+    }
+}
+
+public struct DuvarAnIcerigi: Equatable, Sendable {
+    public let an: DuvarAni
+    public let kayit: GununAyetiKaydi
+    public let durum: String
+}
+
+public struct DuvarAnlariYuku: Equatable, Sendable {
+    public let icerik: [DuvarAni: DuvarAnIcerigi]
+    public let pencereler: [DuvarAnPenceresi]
+    public init(icerik: [DuvarAni: DuvarAnIcerigi] = [:], pencereler: [DuvarAnPenceresi] = []) {
+        self.icerik = icerik
+        self.pencereler = pencereler
+    }
+}
+
+/// Saatle bilinemeyen hallerin bitisi (epoch ms) ya da nil. iPhone'da kullanici Kisayollar'da secer.
+public struct DuvarAnDurumu: Equatable, Sendable {
+    public let namazda: Int64?
+    public let camide: Int64?
+    public let camideCuma: Bool
+    public init(namazda: Int64? = nil, camide: Int64? = nil, camideCuma: Bool = false) {
+        self.namazda = namazda
+        self.camide = camide
+        self.camideCuma = camideCuma
+    }
+}
+
+public struct DuvarYerlesimAsamasi: Equatable, Sendable {
+    public let adimlar: [Double]
+    public let arapca: Bool
+    public let merkez: Double
+    public let bantlar: [DuvarBandi]
+}
+
+public enum DuvarAnlari {
+    public static let resimGenislik = 1080.0
+    public static let resimYukseklik = 2400.0
+    /// Konunun (seccade, mihrap, cami) resimdeki ust siniri.
+    public static let konuUst = 0.61
+    public static let durumBoslugu = 0.012
+    /// Yazi konuya deyince arkasina konan siyah perdenin opakligi.
+    public static let perde = 0.5
+
+    // Durum yazisi (412 tasarim px; satir yuksekligi boyun kati).
+    public static let durumBoyut = 17.0
+    public static let durumSatir = 1.3
+    public static let durumAlt = 12.0
+    public static let durumRenk = "#FFE3A6"
+
+    /// Konunun ustunde kalirken izin verilen kucultme adimlari.
+    public static let darAdimlar = [1, 0.94, 0.88, 0.82]
+
+    static func yukCoz(_ ham: DuvarJson?) -> DuvarAnlariYuku {
+        var icerik: [DuvarAni: DuvarAnIcerigi] = [:]
+        for an in DuvarAni.allCases {
+            guard let k = ham?["icerik"]?[an.rawValue], let ar = k["ar"]?.metin, let kunye = k["kisaKunye"]?.metin else { continue }
+            let kayit = GununAyetiKaydi(
+                gun: k["gun"]?.metin ?? an.rawValue, baslangicMs: 0, ref: k["ref"]?.metin ?? "", ar: ar, meal: k["meal"]?.metin,
+                kisaKunye: kunye, mealKaynagi: k["mealKaynagi"]?.metin
+            )
+            icerik[an] = DuvarAnIcerigi(an: an, kayit: kayit, durum: k["durum"]?.metin ?? "")
+        }
+        return DuvarAnlariYuku(icerik: icerik, pencereler: pencerelerCoz(ham?["pencereler"]))
+    }
+
+    public static func pencerelerCoz(_ ham: DuvarJson?) -> [DuvarAnPenceresi] {
+        (ham?.dizi ?? []).compactMap { p in
+            guard let an = p["an"]?.metin.flatMap(DuvarAni.init(rawValue:)), let bas = p["bas"]?.sayi, let bit = p["bit"]?.sayi,
+                  abs(bas) < 9e15, abs(bit) < 9e15 else { return nil }
+            return DuvarAnPenceresi(an: an, bas: Int64(bas), bit: Int64(bit))
+        }
+    }
+
+    /// Camide → namazda → pencereler (en son baslayan); cuma saatinde ilk ikisi de cuma sahnesidir.
+    public static func sec(_ simdiMs: Int64, _ pencereler: [DuvarAnPenceresi], _ durum: DuvarAnDurumu) -> DuvarAni? {
+        var secilen: DuvarAnPenceresi?
+        for p in pencereler where simdiMs >= p.bas && simdiMs < p.bit {
+            if let s = secilen, p.bas <= s.bas { continue }
+            secilen = p
+        }
+        let cuma = secilen?.an == .cuma
+        if let c = durum.camide, c > simdiMs { return durum.camideCuma || cuma ? .cuma : .camide }
+        if let n = durum.namazda, n > simdiMs { return cuma ? .cuma : .namazda }
+        return secilen?.an
+    }
+
+    /// Simdi cizilecek an; ayar kapaliysa, an yoksa ya da yukte icerigi yoksa nil (gunun ayeti).
+    public static func etkin(_ ek: GununAyetiDuvarEki, simdiMs: Int64, durum: DuvarAnDurumu) -> DuvarAnIcerigi? {
+        guard ek.duvar.an.acik, let an = sec(simdiMs, ek.anlar.pencereler, durum) else { return nil }
+        return ek.anlar.icerik[an]
+    }
+
+    /// Resmin ekrandaki yeri: ekrani kaplar, ALTA yaslanir, yatayda ortalanir.
+    public static func resimYeri(_ ekranG: Double, _ ekranY: Double) -> DuvarDikdortgen {
+        let olcek = max(ekranG / resimGenislik, ekranY / resimYukseklik)
+        let g = resimGenislik * olcek
+        let y = resimYukseklik * olcek
+        return DuvarDikdortgen(x: (ekranG - g) / 2, y: ekranY - y, genislik: g, yukseklik: y)
+    }
+
+    /// Konunun ekrandaki ust siniri (kesir).
+    public static func konuUstu(_ ekranG: Double, _ ekranY: Double) -> Double {
+        let yer = resimYeri(ekranG, ekranY)
+        return (yer.y + konuUst * yer.yukseklik) / ekranY
+    }
+
+    public static func konuUstuBantlar(_ bantlar: [DuvarBandi], _ konu: Double) -> [DuvarBandi] {
+        bantlar.map { DuvarBandi(ust: $0.ust, alt: min($0.alt, konu)) }.filter { $0.alt - $0.ust >= DuvarTasarimi.enDarBant }
+    }
+
+    /// Denenecek yerlesimler, sirayla; ilk sigan kazanir. JS `yerlesimAsamalari`.
+    public static func asamalar(
+        arapca: Bool, mealVar: Bool, merkez: Double, bantlar: [DuvarBandi], darBantlar: [DuvarBandi]
+    ) -> [DuvarYerlesimAsamasi] {
+        let arapcalar = arapca && mealVar ? [true, false] : [arapca || !mealVar]
+        var dar: [DuvarYerlesimAsamasi] = []
+        if let ilk = darBantlar.first {
+            // En yuksek bant (esitlikte ustteki).
+            let genis = darBantlar.dropFirst().reduce(ilk) { $1.alt - $1.ust > $0.alt - $0.ust ? $1 : $0 }
+            dar = arapcalar.map { DuvarYerlesimAsamasi(adimlar: darAdimlar, arapca: $0, merkez: (genis.ust + genis.alt) / 2, bantlar: darBantlar) }
+        }
+        return dar + arapcalar.map {
+            DuvarYerlesimAsamasi(adimlar: DuvarTasarimi.kucultmeAdimlari(), arapca: $0, merkez: merkez, bantlar: bantlar)
+        }
+    }
+
+    /// Ayri tasinan durum yazisinin ust kenari: ayetin yeri (iki yanda `durumBoslugu` payla) cikarilmis
+    /// bantlarda istenen merkeze en yakin yer; sigmiyorsa nil (yazi ayetin bloguna doner).
+    public static func durumYeri(_ merkez: Double, _ yukseklik: Double, _ bantlar: [DuvarBandi], ayetUst: Double, ayetAlt: Double) -> Double? {
+        let kalan = bantlar.flatMap {
+            [DuvarBandi(ust: $0.ust, alt: min($0.alt, ayetUst - durumBoslugu)), DuvarBandi(ust: max($0.ust, ayetAlt + durumBoslugu), alt: $0.alt)]
+        }.filter { $0.alt - $0.ust > 0 }
+        return DuvarTasarimi.yaziYerlesimi(merkez, yukseklik, kalan)?.ust
+    }
+
+    public static func konuyaDegiyor(_ alt: Double, _ konu: Double) -> Bool { alt > konu + 0.005 }
 }

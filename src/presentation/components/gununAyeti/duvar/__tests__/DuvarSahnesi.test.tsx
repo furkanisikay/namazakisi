@@ -84,3 +84,28 @@ describe('DuvarSahnesi — kilit ekranı saat alanı', () => {
     expect(beklenen[1]).not.toBeCloseTo(cisim.konumlar[0][1], 3);
   });
 });
+
+describe('DuvarSahnesi — özel anlar', () => {
+  const anCiz = (kutu: YaziKutusu, durumKutusu: YaziKutusu | null = null) => {
+    let agac: ReactTestRenderer | undefined;
+    act(() => {
+      agac = renderer.create(<DuvarSahnesi genislik={G} yukseklik={Y} ayar={MIHRAP} kutu={kutu} durumKutusu={durumKutusu} kimlik="t" saatAlani={ALAN} foto={null} an="cikis" />);
+    });
+    if (!agac) throw new Error('çizilmedi');
+    return agac.root;
+  };
+
+  it('sahne zeminin ve süsün yerini alır; çıkış cumanın sahnesidir', () => {
+    const kok = anCiz([0.09, 0.1, 0.91, 0.24]);
+    expect(kok.findAll((d) => d.props.testID === 'duvar-an-cikis' && typeof d.type === 'string')).toHaveLength(1);
+    expect(kok.findAllByProps({ testID: 'duvar-mihrap-kemer' })).toHaveLength(0);
+    expect(kok.findAllByProps({ testID: 'duvar-perde' })).toHaveLength(0);
+  });
+
+  it('perde yalnız konuya değen yazının arkasındadır', () => {
+    const ust: YaziKutusu = [0.09, 0.1, 0.91, 0.24];
+    expect(anCiz(KUTU).findAllByProps({ testID: 'duvar-perde' })).toHaveLength(1);
+    expect(anCiz(ust, KUTU).findAllByProps({ testID: 'duvar-perde' })).toHaveLength(1);
+    expect(anCiz(KUTU, KUTU).findAllByProps({ testID: 'duvar-perde' })).toHaveLength(2);
+  });
+});

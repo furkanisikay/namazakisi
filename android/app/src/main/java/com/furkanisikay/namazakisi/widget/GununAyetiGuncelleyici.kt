@@ -11,6 +11,7 @@ import android.util.Log
 import com.furkanisikay.namazakisi.cekirdek.GununAyetiKurallari
 import com.furkanisikay.namazakisi.cekirdek.GununAyetiYuku
 import com.furkanisikay.namazakisi.cekirdek.SinirAlarmi
+import com.furkanisikay.namazakisi.duvar.DuvarKagidiUygulayici
 
 /**
  * Günün ayeti widget'ı ve duvar kâğıdının zamanlayıcısı (#380/#381) — namaz widget'larının
@@ -24,11 +25,12 @@ import com.furkanisikay.namazakisi.cekirdek.SinirAlarmi
  * (`GununAyetiKurallari.sonrakiUyanmaMs`). Widget yalnızken alarm UYANDIRMAZ (`RTC`, widget ekran
  * açıkken görünür); duvar kâğıdı açıksa `RTC_WAKEUP` + Doze'da da çalışan kurulum
  * (`…AllowWhileIdle`): kişi telefonu eline aldığında kilit ekranında bugünün ayeti hazır olsun.
- * Günde bir uyanma; vakte uyan gökte günde beş.
+ * Günde bir uyanma; vakte uyan gökte günde beş; anlar açıksa (`DuvarAnlari`) cumada üç, ramazanda
+ * bir, bayramda iki daha.
  *
  * Tetikler: sınır alarmı, saat/saat dilimi/tarih değişimi, açılış ve paket güncellemesi
  * (`NamazWidgetAlarmAlici` → `GununAyetiAlarmAlici`'ye açık yayın), JS yükü yazınca
- * (`WidgetVeri.gununAyetiKaydet`), widget eklenince/boyutlanınca, yapılandırma kaydında.
+ * (`WidgetVeri.gununAyetiKaydet`), camide hâli ya da namaz modu değişince (`SaatDurumAlicisi`), widget eklenince/boyutlanınca, yapılandırma kaydında.
  */
 object GununAyetiGuncelleyici {
     private const val TAG = "GununAyetiGuncelleyici"
@@ -101,7 +103,7 @@ object GununAyetiGuncelleyici {
      */
     private fun sinirAlarminiKur(context: Context, yuk: GununAyetiYuku, simdiMs: Long, uyandir: Boolean) {
         val alarm = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
-        val sinir = GununAyetiKurallari.sonrakiUyanmaMs(yuk, simdiMs)
+        val sinir = GununAyetiKurallari.sonrakiUyanmaMs(yuk, simdiMs, DuvarKagidiUygulayici.anDurumu(context))
         if (sinir == null) {
             // Plan bitti: son kayıtta kalınır; JS bir sonraki yazımda planı uzatır.
             alarm.cancel(sinirNiyeti(context))

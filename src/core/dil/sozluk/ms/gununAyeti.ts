@@ -109,6 +109,12 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
       },
     },
   },
+  an: {
+    namazda: 'Anda sedang solat',
+    camide: 'Anda di masjid',
+    baslik: 'Momen istimewa',
+    durumYazisi: 'Teks status',
+  },
   onay: {
     baslik: 'Kertas dinding anda akan berubah',
     metin:

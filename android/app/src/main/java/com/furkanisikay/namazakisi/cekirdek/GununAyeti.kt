@@ -79,6 +79,8 @@ data class DuvarAyari(
     val foto: DuvarFotoAyari = DuvarFotoAyari(),
     /** Kilit ekranında saatin kapladığı alan (bu cihazda ölçülen/ayarlanan); `null` = `DuvarTasarimi.VARSAYILAN_SAAT_ALANI`. */
     val saatAlani: SaatAlani? = null,
+    /** Namazda, camide, cuma, iftar, bayram sahneleri ve durum yazısı. */
+    val an: DuvarAnAyari = DuvarAnAyari(),
 ) {
     /** Bu ayarla çizilecek görseller (sıra: önce ana ekran, kilit EN SON — bkz. `DuvarKagidiUygulayici`). */
     fun ekranlar(): List<DuvarEkrani> = when (yer) {
@@ -102,6 +104,8 @@ data class GununAyetiYuku(
     val duvar: DuvarAyari,
     /** Vakit gökleri (JS `GOK_SAHNELERI`); eski yükte boş → gök zemini gece zeminine düşer. */
     val sahneler: Map<DuvarGogu, GokSahnesi> = emptyMap(),
+    /** Anların ayeti ve pencereleri; eski yükte boş → an çizilmez. */
+    val anlar: DuvarAnlariYuku = DuvarAnlariYuku(),
 )
 
 object GununAyetiKurallari {
@@ -186,7 +190,12 @@ object GununAyetiKurallari {
             } catch (_: Exception) {
                 emptyMap()
             }
-            GununAyetiYuku(surum, MetinDili.coz(o.optString("dil")), metin, plan, duvar, sahneler)
+            val anlar = try {
+                DuvarAnlari.yukCoz(o.optJSONObject("anlar"))
+            } catch (_: Exception) {
+                DuvarAnlariYuku()
+            }
+            GununAyetiYuku(surum, MetinDili.coz(o.optString("dil")), metin, plan, duvar, sahneler, anlar)
         } catch (_: Exception) {
             null
         }
@@ -213,10 +222,11 @@ object GununAyetiKurallari {
             sus = DuvarTasarimi.susAyariCoz(d.optJSONObject("sus")),
             foto = DuvarTasarimi.fotoAyariCoz(d.optJSONObject("foto")),
             saatAlani = DuvarTasarimi.saatAlaniNormalize(d.opt("saatAlani")),
+            an = DuvarAnlari.ayarCoz(d.optJSONObject("an")),
         )
     }
 
-    private fun kaydiCoz(o: JSONObject): AyetKaydi? {
+    internal fun kaydiCoz(o: JSONObject): AyetKaydi? {
         if (!o.has("baslangicMs")) return null
         val ar = metinVeyaNull(o, "ar") ?: return null
         val ref = metinVeyaNull(o, "ref") ?: return null
@@ -263,8 +273,16 @@ object GununAyetiKurallari {
      * Ayet yüzeylerinin TEK alarmının zamanı: bir sonraki gün sınırı; duvar kâğıdı açık, zemin bir
      * vakit göğü ve `vakteUysun` ise bir sonraki gök sınırı da (hangisi önceyse). Gece yarısından
      * sonra geçerli kayıt dünündür: onun gök sınırı kalmamıştır, ertesi imsak zaten gün sınırıdır.
+     * Anlar açıksa bir sonraki an sınırı da (pencere başı/sonu, camide ya da namaz modunun bitişi).
      */
-    fun sonrakiUyanmaMs(yuk: GununAyetiYuku, simdiMs: Long): Long? {
+    fun sonrakiUyanmaMs(yuk: GununAyetiYuku, simdiMs: Long, durum: NativeAnDurumu = NativeAnDurumu()): Long? {
+        val gunVeGok = gunVeGokSiniriMs(yuk, simdiMs)
+        if (!yuk.duvar.acik || !yuk.duvar.an.acik) return gunVeGok
+        val an = DuvarAnlari.sonrakiSinir(simdiMs, yuk.anlar.pencereler, durum) ?: return gunVeGok
+        return if (gunVeGok == null) an else minOf(gunVeGok, an)
+    }
+
+    private fun gunVeGokSiniriMs(yuk: GununAyetiYuku, simdiMs: Long): Long? {
         val gun = sonrakiSinirMs(yuk.plan, simdiMs)
         val d = yuk.duvar
         if (!d.acik || !d.vakteUysun || d.zemin.gok == null) return gun
@@ -331,6 +349,8 @@ object GununAyetiKurallari {
      * ([gok], sahnesi [sahne]; `vakteUysun`'un kendisi değil) ve fotoğrafın adı + değişme zamanı
      * ([fotoDamgasi], dosya yoksa `null`); zemin çizilemiyorsa (sahne/dosya yok) gece sayılır.
      * Yalnız çizilen ekranın yazı merkezi, görünen süs ayarı ve kilit çiziliyorsa saat alanı girer.
+     * An sürerken ([an]) zemin ve süs görünmez: yerlerine sahnenin adı ile durum yazısı ve yeri girer
+     * ([k] o anın kaydıdır).
      */
     fun duvarImzasi(
         k: AyetKaydi,
@@ -339,9 +359,11 @@ object GununAyetiKurallari {
         gok: DuvarGogu? = null,
         sahne: GokSahnesi? = null,
         fotoDamgasi: Long? = null,
+        an: AnIcerigi? = null,
     ): String {
         val f = ayar.foto
         val zemin = when {
+            an != null -> "an:${an.an.resim}:" + if (ayar.an.durum) an.durum else "-"
             ayar.zemin == DuvarZemini.PALET -> "palet:" + Integer.toHexString(ayar.paletRenk)
             ayar.zemin.duzMu -> ayar.zemin.kod
             ayar.zemin.gok != null && gok != null && sahne != null -> "gok:${gok.kod}:${DuvarTasarimi.sahneOzeti(sahne)}"
@@ -351,7 +373,10 @@ object GununAyetiKurallari {
         }
         val ekranlar = ayar.ekranlar()
         val y = ayar.yazi
-        val sus = if (ayar.sus.tur == SusTuru.YOK) SusTuru.YOK.kod else "${ayar.sus.tur.kod}:${ayar.sus.belirginlik}"
+        fun durumY(ekran: DuvarEkrani, v: Double?) = if (ekran in ekranlar) v.toString() else "-"
+        val sus = if (an != null) {
+            if (ayar.an.durum) durumY(DuvarEkrani.KILIT, ayar.an.kilitY) + ":" + durumY(DuvarEkrani.ANA, ayar.an.anaY) else "-"
+        } else if (ayar.sus.tur == SusTuru.YOK) SusTuru.YOK.kod else "${ayar.sus.tur.kod}:${ayar.sus.belirginlik}"
         return listOf(
             k.gun, k.ref, k.ar, k.meal.orEmpty(), k.kisaKunye, k.mealKaynagi.orEmpty(), metin.arapcaKaynagi,
             ayar.yer.kod, zemin, ayar.arapca.toString(),

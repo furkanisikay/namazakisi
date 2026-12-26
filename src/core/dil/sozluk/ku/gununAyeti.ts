@@ -110,6 +110,12 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
       },
     },
   },
+  an: {
+    namazda: 'Hûn di nimêjê de ne',
+    camide: 'Hûn li mizgeftê ne',
+    baslik: 'Demên taybet',
+    durumYazisi: 'Nivîsa rewşê',
+  },
   onay: {
     baslik: 'Wêneyê dîwêr ê we dê biguhere',
     metin:
