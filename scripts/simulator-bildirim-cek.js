@@ -65,8 +65,13 @@ async function saatKareleri() {
         });
         await s.bekle(5000);
         if (!izin) {
+            // Saatte erisilebilirlik agaci okunamiyor: pencere sonuna kaydirilinca "Allow" hep ayni yerde.
+            w.idb('ui', 'swipe', '104', '200', '104', '40', '--duration', '0.4');
+            await s.bekle(1500);
             cek('izin');
-            izin = await w.dokun(await w.agac('izin'), /^(Allow|İzin Ver)$/, 'saat izni', { bekle: 2000 });
+            w.idb('ui', 'tap', '104', '182');
+            izin = true;
+            await s.bekle(2000);
             cek('izin-sonra');
         }
         // Uygulama kapaninca bildirim tam ekran gelir (acikken yalniz bant).
