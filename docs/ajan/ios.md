@@ -35,8 +35,8 @@ Genel kurallar çekirdekte (AGENTS.md): dosya adları salt ASCII, `.gitignore`'d
 
 ### 64 bekleyen bildirim sınırı
 
-- **iOS en yakın 64'ü tutar, gerisini SESSİZCE atar → bütçe `ios/bildirimButcesi.ts`'te, üretici seyreltilmez.** Üreticiye konsaydı ön plan/önizleme ham plandan beslenip cihazdakinden ayrışırdı (`planButcesi` çift-anons dersinin aynısı).
-- **Kesme KRONOLOJİKTİR** (sistemin ölçütüyle aynı, yoksa "biz tuttuk sistem attı" doğar). `IosMuhafizTeslimcisi.hazirla` muhafız DIŞI bekleyenleri sayıp slotu belirler; ölçülemezse bütçe uygulanmaz (sistemin kesmesi yeğ). `'alarm'` türü sayılmaz.
+- **iOS en çok 64 bekleyen bildirim tutar; aşılınca İLK EKLENENİ, yani çoğu kez en yakın hatırlatmayı SESSİZCE atar (iOS 26 simülatöründe ölçüldü) → bütçe `ios/bildirimButcesi.ts`'te, üretici seyreltilmez.** Üreticiye konsaydı ön plan/önizleme ham plandan beslenip cihazdakinden ayrışırdı (`planButcesi` çift-anons dersinin aynısı).
+- **Kesme KRONOLOJİKTİR ve bizde yapılır** (sisteme bırakılırsa yakın olan düşer). Teslimci örnekleri açılışta paralel koşar → slotu ortak defterden (`ortakDefter`) sayarlar; biten turun kaydı açık tur kalmayınca düşer, yer dolunca öteki örneğin en uzak bildirimi yakına yer verir. Nöbetçi: `EkHatirlatmaTeslimi.test.ts` "NÖBETÇİ 64". `IosMuhafizTeslimcisi.hazirla` muhafız DIŞI bekleyenleri sayıp slotu belirler; ölçülemezse bütçe uygulanmaz. `'alarm'` türü sayılmaz.
 - **Bütçe basit sayaçtır ve çağrıların kronolojik gelmesine dayanır:** `muhafizVakitleriniHesapla` (`core/muhafiz/muhafizTeslimPlani.ts`) zaman sırasında üretir, gece yarısı sonrası dünün yatsısı başa eklenir. Sıra bozulursa teslimler önce toplanıp `butceyeSigdir` ile elenmeli.
 - **Plan ufku = bugün + yarının imsağı (yalnız bütçe artığı olarak)** — iki günlük tam plan yoğun kurulumu kalıcı aşıma iterdi (ayrıntı: gerçek alarm belgesindeki "yarının imsağı" maddesi). Bilinen bedel: uygulama bir gün hiç açılmazsa ertesi günün öğle–yatsı uyarıları gelmez.
 
