@@ -12,9 +12,10 @@ import { View, type LayoutChangeEvent } from 'react-native';
 import type { GununAyetiGorunumu } from '../../../../core/icerik/gununAyeti';
 import { izinliBantlar, yaziYerlesimi, type DuvarEkrani, type DuvarPlatformu } from '../../../../core/icerik/duvarTasarimi';
 import { duvarRenkleri, etkinSaatAlani, istenenMerkez, KUCULTME_ADIMLARI } from '../../../../core/icerik/duvarCizimi';
-import { durumYeri, konuUstu, konuUstuBantlar, yerlesimAsamalari, type AnIcerigi, type DuvarAni } from '../../../../core/icerik/duvarAnlari';
+import { anBantlari, anSaatAlani, durumYeri, konuyaDegiyor, konuUstu, konuUstuBantlar, yerlesimAsamalari, type AnIcerigi, type DuvarAni } from '../../../../core/icerik/duvarAnlari';
 import { VARSAYILAN_DUVAR_AYARI, type DuvarKagidiAyari } from '../../../../core/icerik/gununAyetiYuku';
 import { SOLDAN_SAGA } from '../../common/yon';
+import { telefonSaatiUstte } from './kilitSaati';
 import { DuvarSahnesi, type FotoKaynagi, type YaziKutusu } from './DuvarSahnesi';
 import { DurumYazisi, DuvarYazisi, yaziYanPayi } from './DuvarYazisi';
 
@@ -87,8 +88,8 @@ export const DuvarOnizleme: React.FC<DuvarOnizlemeProps> = ({
   const ayetTasindi = (ekran === 'kilit' ? ayar.yazi.kilitY : ayar.yazi.anaY) !== null;
   const renk = an ? AN_RENKLERI : duvarRenkleri(etkin);
   const merkez = istenenMerkez(ayar, ekran, platform);
-  const bantlar = izinliBantlar(platform, ekran, ayar.saatAlani);
-  const saatAlani = etkinSaatAlani(ayar, ekran, platform);
+  const bantlar = an ? anBantlari(platform, ekran, ayar.saatAlani, telefonSaatiUstte()) : izinliBantlar(platform, ekran, ayar.saatAlani);
+  const saatAlani = etkinSaatAlani(an ? { ...ayar, saatAlani: anSaatAlani(platform, ekran, ayar.saatAlani, telefonSaatiUstte()) } : ayar, ekran, platform);
 
   // Native sırası (`yerlesimAsamalari`).
   const adaylar: Aday[] = yerlesimAsamalari({
@@ -164,13 +165,12 @@ export const DuvarOnizleme: React.FC<DuvarOnizlemeProps> = ({
   const pay = yaziYanPayi(etkin);
   const kutuKur = (ust: number, h: number): YaziKutusu => [pay, ust, 1 - pay, ust + h / y];
   const kutu = gorunen && y > 0 ? kutuKur(gorunen.ust, gorunen.h) : null;
-  const durumKutusu = gorunen?.durum && y > 0 ? kutuKur(gorunen.durum.ust, gorunen.durum.h) : null;
   const yaziOrtak = { ayet, ayar: etkin, genislik: g, renk, yaziTipleri };
   const olculecekAd = olculecek === null ? '' : olculecek === DURUM ? DURUM : adayAdi(olculecek, olculenBlokta);
 
   return (
     <View style={[SOLDAN_SAGA, { width: g, height: y, overflow: 'hidden' }]}>
-      <DuvarSahnesi genislik={g} yukseklik={y} ayar={ayar} kutu={kutu} foto={foto} kimlik={kimlik} saatAlani={saatAlani} an={(an?.gun as DuvarAni | undefined) ?? null} durumKutusu={durumKutusu} />
+      <DuvarSahnesi genislik={g} yukseklik={y} ayar={ayar} kutu={kutu} foto={foto} kimlik={kimlik} saatAlani={saatAlani} an={(an?.gun as DuvarAni | undefined) ?? null} />
       {/* Ölçüm kopyası: görünmez; her aday için yeniden kurulur (anahtar), böylece onLayout hep gelir. */}
       {olculecek ? (
         <View
@@ -201,7 +201,7 @@ export const DuvarOnizleme: React.FC<DuvarOnizlemeProps> = ({
       ) : null}
       {gorunen?.durum && durumMetni ? (
         <View pointerEvents="none" style={{ position: 'absolute', left: pay * g, top: gorunen.durum.ust * y }}>
-          <DurumYazisi metin={durumMetni} ayar={etkin} genislik={g} testID="duvar-durum" />
+          <DurumYazisi metin={durumMetni} ayar={etkin} genislik={g} testID="duvar-durum" perdeli={konuyaDegiyor(gorunen.durum.ust + gorunen.durum.h / y, konuUstu(g, y))} />
         </View>
       ) : null}
       {children}

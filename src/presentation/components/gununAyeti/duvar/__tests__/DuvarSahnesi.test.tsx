@@ -6,10 +6,12 @@
 import React from 'react';
 import renderer, { act, type ReactTestRenderer } from 'react-test-renderer';
 import { DuvarSahnesi, type YaziKutusu } from '../DuvarSahnesi';
+import { DurumYazisi } from '../DuvarYazisi';
 import { VARSAYILAN_DUVAR_AYARI, type DuvarKagidiAyari } from '../../../../../core/icerik/gununAyetiYuku';
 import { GOK_SAHNELERI, cisimKonumuSec, saatSolmasi, type SaatAlani } from '../../../../../core/icerik/duvarTasarimi';
 import { saatSolmasiDuraklari } from '../../../../../core/icerik/duvarCizimi';
 
+jest.mock('expo-font', () => ({ useFonts: () => [true, null] }));
 // react-native-svg: her bileşen düz STRING (GokPaneli.test reçetesi).
 jest.mock('react-native-svg', () => ({
   __esModule: true,
@@ -86,10 +88,10 @@ describe('DuvarSahnesi — kilit ekranı saat alanı', () => {
 });
 
 describe('DuvarSahnesi — özel anlar', () => {
-  const anCiz = (kutu: YaziKutusu, durumKutusu: YaziKutusu | null = null) => {
+  const anCiz = (kutu: YaziKutusu) => {
     let agac: ReactTestRenderer | undefined;
     act(() => {
-      agac = renderer.create(<DuvarSahnesi genislik={G} yukseklik={Y} ayar={MIHRAP} kutu={kutu} durumKutusu={durumKutusu} kimlik="t" saatAlani={ALAN} foto={null} an="cikis" />);
+      agac = renderer.create(<DuvarSahnesi genislik={G} yukseklik={Y} ayar={MIHRAP} kutu={kutu} kimlik="t" saatAlani={ALAN} foto={null} an="cikis" />);
     });
     if (!agac) throw new Error('çizilmedi');
     return agac.root;
@@ -103,9 +105,21 @@ describe('DuvarSahnesi — özel anlar', () => {
   });
 
   it('perde yalnız konuya değen yazının arkasındadır', () => {
-    const ust: YaziKutusu = [0.09, 0.1, 0.91, 0.24];
     expect(anCiz(KUTU).findAllByProps({ testID: 'duvar-perde' })).toHaveLength(1);
-    expect(anCiz(ust, KUTU).findAllByProps({ testID: 'duvar-perde' })).toHaveLength(1);
-    expect(anCiz(KUTU, KUTU).findAllByProps({ testID: 'duvar-perde' })).toHaveLength(2);
+  });
+
+  it('durum yazısının perdesi yazıya sarılır, yalnız istenince çizilir', () => {
+    const ciz = (perdeli: boolean) => {
+      let agac: ReactTestRenderer | undefined;
+      act(() => {
+        agac = renderer.create(<DurumYazisi metin="Namazdasın" ayar={MIHRAP} genislik={G} perdeli={perdeli} />);
+      });
+      if (!agac) throw new Error('çizilmedi');
+      return agac.root.findAll((d) => d.props.testID === 'duvar-durum-perde' && typeof d.type === 'string');
+    };
+    expect(ciz(false)).toHaveLength(0);
+    // Yazıyı saran kutuya göre konur: satır genişliği verilmez.
+    expect(ciz(true)[0].props.style).toMatchObject({ position: 'absolute', left: ciz(true)[0].props.style.right });
+    expect(ciz(true)[0].props.style.width).toBeUndefined();
   });
 });

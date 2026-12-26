@@ -56,7 +56,7 @@ import {
   surukleMerkezi,
   YAZI_TASARIM_GENISLIGI,
 } from '../../core/icerik/duvarCizimi';
-import { DUVAR_ANLARI, DURUM_OLCULERI, anDurumYazisi, type DuvarAni } from '../../core/icerik/duvarAnlari';
+import { DUVAR_ANLARI, DURUM_OLCULERI, anDurumYazisi, anSaatAlani, type DuvarAni } from '../../core/icerik/duvarAnlari';
 import { VARSAYILAN_DUVAR_AYARI, type DuvarKagidiAyari, type DuvarZemini } from '../../core/icerik/gununAyetiYuku';
 import type { GununAyetiServisi as ServisTipi } from '../../domain/services/GununAyetiServisi';
 import type { AyarlarStackParamList } from '../../navigation/ayarlarEkranlari';
@@ -76,6 +76,7 @@ import { fizikselHiza, useDuvarYaziTipleri, yaziTipiAdi } from '../components/gu
 import { fotografSecVeKopyala, fotografiSil } from '../components/gununAyeti/duvar/duvarFotografi';
 import { kilitEkraniGoruntusuSec, kilitEkraniGoruntusunuBirak } from '../components/gununAyeti/duvar/kilitEkraniGoruntusu';
 import { useFotoKaynagiDurumu } from '../components/gununAyeti/duvar/useFotoKaynagi';
+import { telefonSaatiUstte } from '../components/gununAyeti/duvar/kilitSaati';
 import { useAnIcerigi, useBugununAyeti } from '../components/gununAyeti/duvar/useBugununAyeti';
 import { ZEMIN_SIRASI, zeminEtiketi } from '../components/gununAyeti/duvar/duvarEtiketleri';
 
@@ -452,6 +453,8 @@ export const DuvarDuzenleyiciSayfasi: React.FC = () => {
     );
   }
 
+  // Anda ölçülmemiş saat markaya göre tahmin edilir; hayalet de yazının kaçındığı yerde durur.
+  const hayaletAyari = anAcik ? { ...taslak, saatAlani: anSaatAlani(platform, ekran, taslak.saatAlani, telefonSaatiUstte()) } : taslak;
   const renk = duvarRenkleri(taslak.zemin === 'foto' && !foto ? { ...taslak, zemin: 'gece' } : taslak);
   const sekmeler: { ad: Sekme; etiket: string }[] = [
     { ad: 'zemin', etiket: m.ayar.zemin },
@@ -561,8 +564,8 @@ export const DuvarDuzenleyiciSayfasi: React.FC = () => {
                 yukseklik={tuvalY}
                 platform={platform}
                 ekran={ekran}
-                ayarSaatAlani={taslak.saatAlani}
-                saatAlani={etkinSaatAlani(taslak, ekran, platform)}
+                ayarSaatAlani={hayaletAyari.saatAlani}
+                saatAlani={etkinSaatAlani(hayaletAyari, ekran, platform)}
                 saatKipi={saatKipiEtkin}
                 renk={anIcerik ? '#FFFFFF' : renk.metin}
                 saat={saat}

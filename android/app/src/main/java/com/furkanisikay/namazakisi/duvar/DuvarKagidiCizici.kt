@@ -13,6 +13,7 @@ import android.graphics.Rect
 import android.graphics.RectF
 import android.graphics.Shader
 import android.graphics.Typeface
+import android.os.Build
 import android.text.Layout
 import android.text.StaticLayout
 import android.text.TextDirectionHeuristics
@@ -97,7 +98,7 @@ object DuvarKagidiCizici {
             }
             // Saat alanı yalnız kilit ekranında (ölçülmemişse varsayılan); ana ekranda yok.
             val saatAlani = if (ekran == DuvarEkrani.KILIT) ayar.saatAlani ?: DuvarTasarimi.VARSAYILAN_SAAT_ALANI else null
-            val duzen = duzenBul(context, yuk, kayit, ekran, saatAlani, h, s, icGenislik, renk)
+            val duzen = duzenBul(context, yuk, kayit, ekran, DuvarTasarimi.izinliBantlar(ekran, saatAlani), h, s, icGenislik, renk)
             val kutu = RectF(x, duzen.ustPx, x + icGenislik, duzen.ustPx + duzen.blok.yukseklik)
 
             // 2) Zemin.
@@ -148,12 +149,11 @@ object DuvarKagidiCizici {
         val x = (DuvarCizim.yaziYanPayi(SusTuru.YOK) * w).toFloat()
         val icGenislik = maxOf(1, Math.round(w - 2 * x))
         val renk = DuvarKagidiKurallari.yaziRenkleri(DuvarTasarimi.ACIK_METIN, Color.BLACK)
-        val saatAlani = if (ekran == DuvarEkrani.KILIT) ayar.saatAlani ?: DuvarTasarimi.VARSAYILAN_SAAT_ALANI else null
-        val bantlar = DuvarTasarimi.izinliBantlar(ekran, saatAlani)
+        val bantlar = DuvarAnlari.bantlar(ekran, ayar.saatAlani, Build.BRAND)
         val konu = DuvarAnlari.konuUstu(w.toDouble(), h.toDouble())
         val tasindi = (if (ekran == DuvarEkrani.KILIT) ayar.yazi.kilitY else ayar.yazi.anaY) != null
         val darBantlar = if (tasindi) emptyList() else DuvarAnlari.konuUstuBantlar(bantlar, konu)
-        fun duzen(durum: String?) = duzenBul(context, yuk, an.kayit, ekran, saatAlani, h, s, icGenislik, renk, darBantlar, durum)
+        fun duzen(durum: String?) = duzenBul(context, yuk, an.kayit, ekran, bantlar, h, s, icGenislik, renk, darBantlar, durum)
 
         val durum = an.durum.takeIf { ayar.an.durum && it.isNotBlank() }
         val durumMerkezi = if (ekran == DuvarEkrani.KILIT) ayar.an.kilitY else ayar.an.anaY
@@ -178,13 +178,14 @@ object DuvarKagidiCizici {
             } finally {
                 resim.recycle()
             }
-            fun perdeGerekirse(ust: Float, yukseklik: Float) {
+            fun perdeGerekirse(sol: Float, sag: Float, ust: Float, yukseklik: Float) {
                 if (DuvarAnlari.konuyaDegiyor((ust + yukseklik) / h.toDouble(), konu)) {
-                    perdeCiz(tuval, RectF(x, ust, x + icGenislik, ust + yukseklik), Color.BLACK, DuvarAnlari.PERDE, w)
+                    perdeCiz(tuval, RectF(sol, ust, sag, ust + yukseklik), Color.BLACK, DuvarAnlari.PERDE, w)
                 }
             }
-            perdeGerekirse(ayet.ustPx, ayet.blok.yukseklik)
-            ayri?.let { (m, ust) -> perdeGerekirse(ust, m.yukseklik) }
+            perdeGerekirse(x, x + icGenislik, ayet.ustPx, ayet.blok.yukseklik)
+            // Durum yazısının perdesi yazı kadardır; bütün satırı kaplayan şerit sahneyi böler.
+            ayri?.let { (m, ust) -> perdeGerekirse(x + m.sol, x + m.sag, ust, m.yukseklik) }
             ayet.blok.ciz(tuval, x, ayet.ustPx, icGenislik)
             ayri?.let { (m, ust) -> m.ciz(tuval, x, ust) }
             return bmp
@@ -210,7 +211,7 @@ object DuvarKagidiCizici {
         yuk: GununAyetiYuku,
         kayit: AyetKaydi,
         ekran: DuvarEkrani,
-        saatAlani: SaatAlani?,
+        bantlar: List<Bant>,
         h: Int,
         s: Float,
         icGenislik: Int,
@@ -219,7 +220,6 @@ object DuvarKagidiCizici {
         durum: String? = null,
     ): Duzen {
         val yazi = yuk.duvar.yazi
-        val bantlar = DuvarTasarimi.izinliBantlar(ekran, saatAlani)
         val merkez = (if (ekran == DuvarEkrani.KILIT) yazi.kilitY else yazi.anaY)
             ?: DuvarTasarimi.VARSAYILAN_MERKEZ.getValue(ekran)
 
@@ -245,6 +245,9 @@ object DuvarKagidiCizici {
 
     /** Ölçülmüş metin: [kayma] satırları kendi yüksekliklerinin ortasına oturtur (mutlak satır yüksekliği). */
     private class Metin(val yerlesim: StaticLayout, val yukseklik: Float, val kayma: Float) {
+        val sol: Float get() = (0 until yerlesim.lineCount).minOf { yerlesim.getLineLeft(it) }
+        val sag: Float get() = (0 until yerlesim.lineCount).maxOf { yerlesim.getLineRight(it) }
+
         fun ciz(tuval: Canvas, x: Float, ust: Float) {
             tuval.save()
             tuval.translate(x, ust + kayma)

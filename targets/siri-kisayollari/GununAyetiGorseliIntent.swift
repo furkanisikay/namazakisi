@@ -378,7 +378,8 @@ private struct DuvarCizici {
         return UIGraphicsImageRenderer(size: boyut, format: bicim).image { baglam in
             let yer = DuvarAnlari.resimYeri(Double(W), Double(H))
             resim.draw(in: CGRect(x: yer.x, y: yer.y, width: yer.genislik, height: yer.yukseklik))
-            for kutu in [ayetKutusu] + (ayri.map { [$0.1] } ?? []) where DuvarAnlari.konuyaDegiyor(Double(kutu.maxY / H), konu) {
+            // Durum yazisinin perdesi yazi kadardir; butun satiri kaplayan serit sahneyi boler.
+            for kutu in [ayetKutusu] + (ayri.map { [yaziSiniri($0.0, $0.1)] } ?? []) where DuvarAnlari.konuyaDegiyor(Double(kutu.maxY / H), konu) {
                 perdeCiz(kutu, UIColor.black.withAlphaComponent(CGFloat(DuvarAnlari.perde)))
             }
             blokCiz(baglam.cgContext, blok, ust: ayetKutusu.minY, renk: renkler)
@@ -391,6 +392,14 @@ private struct DuvarCizici {
         let pay = CGFloat(DuvarCizim.perdePay) * W
         renk.setFill()
         UIBezierPath(roundedRect: kutu.insetBy(dx: -pay, dy: -pay), cornerRadius: CGFloat(DuvarCizim.perdeYaricap) * W).fill()
+    }
+
+    /// Kutunun icinde yazinin gercekten kapladigi yatay aralik (hizaya gore), kutunun yuksekligiyle.
+    private func yaziSiniri(_ dizgi: NSAttributedString, _ kutu: CGRect) -> CGRect {
+        let en = min(kutu.width, ceil(dizgi.boundingRect(
+            with: CGSize(width: kutu.width, height: .greatestFiniteMagnitude), options: [.usesLineFragmentOrigin, .usesFontLeading], context: nil
+        ).width))
+        return CGRect(x: yatayMerkez(genislik: en) - en / 2, y: kutu.minY, width: en, height: kutu.height)
     }
 
     private func metinCiz(_ dizgi: NSAttributedString, _ kutu: CGRect) {

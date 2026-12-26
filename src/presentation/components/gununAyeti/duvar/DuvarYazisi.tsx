@@ -10,8 +10,8 @@ import { Text, View, type LayoutChangeEvent } from 'react-native';
 import { useFonts } from 'expo-font';
 import Svg, { Polygon, Rect } from 'react-native-svg';
 import type { GununAyetiGorunumu } from '../../../../core/icerik/gununAyeti';
-import { SUS_GEOMETRISI, YAZI_OLCULERI, YAZI_TASARIM_GENISLIGI, yaziYanPayiKesri, type DuvarRenkleri } from '../../../../core/icerik/duvarCizimi';
-import { DURUM_OLCULERI } from '../../../../core/icerik/duvarAnlari';
+import { PERDE_GEOMETRISI, SUS_GEOMETRISI, YAZI_OLCULERI, YAZI_TASARIM_GENISLIGI, yaziYanPayiKesri, type DuvarRenkleri } from '../../../../core/icerik/duvarCizimi';
+import { AN_PERDESI, DURUM_OLCULERI } from '../../../../core/icerik/duvarAnlari';
 import type { DuvarKagidiAyari } from '../../../../core/icerik/gununAyetiYuku';
 import type { YaziHizasi, YaziTipi } from '../../../../core/icerik/duvarTasarimi';
 import { useMetin } from '../../../hooks/useMetin';
@@ -60,31 +60,36 @@ interface Props {
   testID?: string;
 }
 
+const kutuHizasi = (hiza: 'left' | 'center' | 'right') => (hiza === 'center' ? 'center' : hiza === 'left' ? 'flex-start' : 'flex-end');
+
 /** Anın durum yazısı; ayetin bloğunda ya da kullanıcının taşıdığı yerde tek başına. */
-export const DurumYazisi: React.FC<{ metin: string; ayar: DuvarKagidiAyari; genislik: number; carpan?: number; onLayout?: (e: LayoutChangeEvent) => void; testID?: string }> = ({
+export const DurumYazisi: React.FC<{ metin: string; ayar: DuvarKagidiAyari; genislik: number; carpan?: number; onLayout?: (e: LayoutChangeEvent) => void; testID?: string; perdeli?: boolean }> = ({
   metin,
   ayar,
   genislik,
   carpan = 1,
   onLayout,
   testID,
+  perdeli = false,
 }) => {
   const boy = DURUM_OLCULERI.boyut * (genislik / YAZI_TASARIM_GENISLIGI) * ayar.yazi.olcek * carpan;
+  const hiza = fizikselHiza(ayar.yazi.hiza, sagdanSolaCiziliyor());
+  const pay = PERDE_GEOMETRISI.pay * genislik;
   return (
-    <Text
-      testID={testID}
-      onLayout={onLayout}
-      style={{
-        width: genislik * (1 - 2 * yaziYanPayi(ayar)),
-        fontSize: boy,
-        lineHeight: boy * DURUM_OLCULERI.satir,
-        fontWeight: '500',
-        textAlign: fizikselHiza(ayar.yazi.hiza, sagdanSolaCiziliyor()),
-        color: DURUM_OLCULERI.renk,
-      }}
-    >
-      {metin}
-    </Text>
+    <View onLayout={onLayout} style={{ width: genislik * (1 - 2 * yaziYanPayi(ayar)), alignItems: kutuHizasi(hiza) }}>
+      <View>
+        {perdeli ? (
+          // Perde yazı kadardır; bütün satırı kaplayan şerit sahneyi böler.
+          <View
+            testID="duvar-durum-perde"
+            style={{ position: 'absolute', left: -pay, right: -pay, top: -pay, bottom: -pay, borderRadius: PERDE_GEOMETRISI.yaricap * genislik, backgroundColor: '#000000', opacity: AN_PERDESI }}
+          />
+        ) : null}
+        <Text testID={testID} style={{ fontSize: boy, lineHeight: boy * DURUM_OLCULERI.satir, fontWeight: '500', textAlign: hiza, color: DURUM_OLCULERI.renk }}>
+          {metin}
+        </Text>
+      </View>
+    </View>
   );
 };
 
@@ -98,7 +103,7 @@ export const DuvarYazisi: React.FC<Props> = ({ ayet, ayar, genislik, renk, yaziT
   const kucukYildiz = ayar.sus.tur === 'yildiz' && !arapcaGorunur;
   const atif = [ayet.mealKaynagi, arapcaGorunur ? m.arapcaKaynagi : null].filter(Boolean).join(' · ');
   const yildizBoyu = YAZI_OLCULERI.kucukYildiz * s;
-  const yildizHizasi = hiza === 'center' ? 'center' : hiza === 'left' ? 'flex-start' : 'flex-end';
+  const yildizHizasi = kutuHizasi(hiza);
   const mealBoyu = (arapcaGorunur ? YAZI_OLCULERI.mealArapcali : YAZI_OLCULERI.meal) * s;
 
   return (

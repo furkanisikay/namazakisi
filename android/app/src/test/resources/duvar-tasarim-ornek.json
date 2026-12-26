@@ -4672,7 +4672,364 @@
    1,
    0.94,
    0.88,
-   0.82
+   0.82,
+   0.76,
+   0.7
+  ],
+  "saat": {
+   "orta": [
+    0.32,
+    0.65
+   ],
+   "ust": [
+    0.08,
+    0.33
+   ],
+   "ustSinir": 0.115,
+   "ortaMarkalar": [
+    "google",
+    "Android",
+    "motorola",
+    "Sony",
+    "Nokia",
+    "Fairphone"
+   ]
+  },
+  "saatBantlari": [
+   {
+    "ekran": "kilit",
+    "marka": "google",
+    "saatAlani": null,
+    "beklenen": [
+     [
+      0.115,
+      0.32
+     ],
+     [
+      0.65,
+      0.84
+     ]
+    ]
+   },
+   {
+    "ekran": "kilit",
+    "marka": "google",
+    "saatAlani": [
+     0.26,
+     0.64
+    ],
+    "beklenen": [
+     [
+      0.115,
+      0.26
+     ],
+     [
+      0.64,
+      0.84
+     ]
+    ]
+   },
+   {
+    "ekran": "kilit",
+    "marka": "google",
+    "saatAlani": [
+     0.1,
+     0.3
+    ],
+    "beklenen": [
+     [
+      0.3,
+      0.84
+     ]
+    ]
+   },
+   {
+    "ekran": "kilit",
+    "marka": "google",
+    "saatAlani": [
+     0.14,
+     0.7
+    ],
+    "beklenen": [
+     [
+      0.7,
+      0.84
+     ]
+    ]
+   },
+   {
+    "ekran": "kilit",
+    "marka": "samsung",
+    "saatAlani": null,
+    "beklenen": [
+     [
+      0.33,
+      0.84
+     ]
+    ]
+   },
+   {
+    "ekran": "kilit",
+    "marka": "samsung",
+    "saatAlani": [
+     0.26,
+     0.64
+    ],
+    "beklenen": [
+     [
+      0.115,
+      0.26
+     ],
+     [
+      0.64,
+      0.84
+     ]
+    ]
+   },
+   {
+    "ekran": "kilit",
+    "marka": "samsung",
+    "saatAlani": [
+     0.1,
+     0.3
+    ],
+    "beklenen": [
+     [
+      0.3,
+      0.84
+     ]
+    ]
+   },
+   {
+    "ekran": "kilit",
+    "marka": "samsung",
+    "saatAlani": [
+     0.14,
+     0.7
+    ],
+    "beklenen": [
+     [
+      0.7,
+      0.84
+     ]
+    ]
+   },
+   {
+    "ekran": "kilit",
+    "marka": "",
+    "saatAlani": null,
+    "beklenen": [
+     [
+      0.33,
+      0.84
+     ]
+    ]
+   },
+   {
+    "ekran": "kilit",
+    "marka": "",
+    "saatAlani": [
+     0.26,
+     0.64
+    ],
+    "beklenen": [
+     [
+      0.115,
+      0.26
+     ],
+     [
+      0.64,
+      0.84
+     ]
+    ]
+   },
+   {
+    "ekran": "kilit",
+    "marka": "",
+    "saatAlani": [
+     0.1,
+     0.3
+    ],
+    "beklenen": [
+     [
+      0.3,
+      0.84
+     ]
+    ]
+   },
+   {
+    "ekran": "kilit",
+    "marka": "",
+    "saatAlani": [
+     0.14,
+     0.7
+    ],
+    "beklenen": [
+     [
+      0.7,
+      0.84
+     ]
+    ]
+   },
+   {
+    "ekran": "ana",
+    "marka": "google",
+    "saatAlani": null,
+    "beklenen": [
+     [
+      0.07,
+      0.88
+     ]
+    ]
+   },
+   {
+    "ekran": "ana",
+    "marka": "google",
+    "saatAlani": [
+     0.26,
+     0.64
+    ],
+    "beklenen": [
+     [
+      0.07,
+      0.88
+     ]
+    ]
+   },
+   {
+    "ekran": "ana",
+    "marka": "google",
+    "saatAlani": [
+     0.1,
+     0.3
+    ],
+    "beklenen": [
+     [
+      0.07,
+      0.88
+     ]
+    ]
+   },
+   {
+    "ekran": "ana",
+    "marka": "google",
+    "saatAlani": [
+     0.14,
+     0.7
+    ],
+    "beklenen": [
+     [
+      0.07,
+      0.88
+     ]
+    ]
+   },
+   {
+    "ekran": "ana",
+    "marka": "samsung",
+    "saatAlani": null,
+    "beklenen": [
+     [
+      0.07,
+      0.88
+     ]
+    ]
+   },
+   {
+    "ekran": "ana",
+    "marka": "samsung",
+    "saatAlani": [
+     0.26,
+     0.64
+    ],
+    "beklenen": [
+     [
+      0.07,
+      0.88
+     ]
+    ]
+   },
+   {
+    "ekran": "ana",
+    "marka": "samsung",
+    "saatAlani": [
+     0.1,
+     0.3
+    ],
+    "beklenen": [
+     [
+      0.07,
+      0.88
+     ]
+    ]
+   },
+   {
+    "ekran": "ana",
+    "marka": "samsung",
+    "saatAlani": [
+     0.14,
+     0.7
+    ],
+    "beklenen": [
+     [
+      0.07,
+      0.88
+     ]
+    ]
+   },
+   {
+    "ekran": "ana",
+    "marka": "",
+    "saatAlani": null,
+    "beklenen": [
+     [
+      0.07,
+      0.88
+     ]
+    ]
+   },
+   {
+    "ekran": "ana",
+    "marka": "",
+    "saatAlani": [
+     0.26,
+     0.64
+    ],
+    "beklenen": [
+     [
+      0.07,
+      0.88
+     ]
+    ]
+   },
+   {
+    "ekran": "ana",
+    "marka": "",
+    "saatAlani": [
+     0.1,
+     0.3
+    ],
+    "beklenen": [
+     [
+      0.07,
+      0.88
+     ]
+    ]
+   },
+   {
+    "ekran": "ana",
+    "marka": "",
+    "saatAlani": [
+     0.14,
+     0.7
+    ],
+    "beklenen": [
+     [
+      0.07,
+      0.88
+     ]
+    ]
+   }
   ],
   "secim": [
    {

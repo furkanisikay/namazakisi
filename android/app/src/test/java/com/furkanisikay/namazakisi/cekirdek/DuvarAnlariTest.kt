@@ -43,6 +43,22 @@ class DuvarAnlariTest {
     }
 
     @Test
+    fun saatBantlariOrnekleri() {
+        val s = an.getJSONObject("saat")
+        fun alan(ad: String) = s.getJSONArray(ad).let { SaatAlani(it.getDouble(0), it.getDouble(1)) }
+        assertEquals(alan("orta"), DuvarAnlari.SAAT_ORTA)
+        assertEquals(alan("ust"), DuvarAnlari.SAAT_UST)
+        assertEquals(s.getDouble("ustSinir"), DuvarAnlari.UST_SINIR, 0.0)
+        val m = s.getJSONArray("ortaMarkalar")
+        assertEquals((0 until m.length()).map { m.getString(it) }, DuvarAnlari.ORTA_MARKALAR)
+        for (o in an.getJSONArray("saatBantlari").nesneler()) {
+            val ekran = if (o.getString("ekran") == "kilit") DuvarEkrani.KILIT else DuvarEkrani.ANA
+            val olculen = if (o.isNull("saatAlani")) null else o.getJSONArray("saatAlani").let { SaatAlani(it.getDouble(0), it.getDouble(1)) }
+            ayniBantlar("$o", bantlar(o.getJSONArray("beklenen")), DuvarAnlari.bantlar(ekran, olculen, o.getString("marka")))
+        }
+    }
+
+    @Test
     fun secimOrnekleri() {
         assertEquals(4, pencereler.size)
         for (o in an.getJSONArray("secim").nesneler()) {

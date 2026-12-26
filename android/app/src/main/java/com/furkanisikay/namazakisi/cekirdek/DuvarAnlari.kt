@@ -51,7 +51,14 @@ object DuvarAnlari {
 
     /** Bütün küçültme adımları (JS `KUCULTME_ADIMLARI`) ve konunun üstünde kalırken izin verilenler. */
     val ADIMLAR: List<Double> = listOf(1.0, 0.94, 0.88, 0.82, 0.76, 0.7, 0.64, 0.58)
-    val DAR_ADIMLAR: List<Double> = ADIMLAR.take(4)
+    val DAR_ADIMLAR: List<Double> = ADIMLAR.take(6)
+
+    // Ölçülmemiş kilit saati markaya göre (JS `AN_SAATI`): Pixel/AOSP ortada, öteki arayüzler üstte.
+    val SAAT_ORTA = SaatAlani(0.32, 0.65)
+    val SAAT_UST = SaatAlani(0.08, 0.33)
+    /** Pixel/AOSP'de tarih satırının altı. */
+    const val UST_SINIR = 0.115
+    val ORTA_MARKALAR = listOf("google", "Android", "motorola", "Sony", "Nokia", "Fairphone")
 
     // --- Ayrıştırma ---------------------------------------------------------------------------
 
@@ -97,6 +104,20 @@ object DuvarAnlari {
         if (!yuk.duvar.an.acik) null else sec(simdiMs, yuk.anlar.pencereler, durum)?.let { yuk.anlar.icerik[it] }
 
     // --- Yerleşim -----------------------------------------------------------------------------
+
+    fun saatAlani(ekran: DuvarEkrani, olculen: SaatAlani?, marka: String): SaatAlani? = when {
+        ekran != DuvarEkrani.KILIT -> null
+        olculen != null -> olculen
+        marka in ORTA_MARKALAR -> SAAT_ORTA
+        else -> SAAT_UST
+    }
+
+    /** Anın yazı bantları: kilitte tarih satırının altından başlar. JS `anBantlari`. */
+    fun bantlar(ekran: DuvarEkrani, olculen: SaatAlani?, marka: String): List<Bant> {
+        val hepsi = DuvarTasarimi.izinliBantlar(ekran, saatAlani(ekran, olculen, marka))
+        if (ekran != DuvarEkrani.KILIT) return hepsi
+        return hepsi.map { Bant(maxOf(it.ust, UST_SINIR), it.alt) }.filter { it.alt - it.ust >= DuvarTasarimi.EN_DAR_BANT }.ifEmpty { hepsi }
+    }
 
     /** Resmin ekrandaki yeri (px): ekranı kaplar, ALTA yaslanır, yatayda ortalanır. */
     fun resimYeri(ekranG: Double, ekranY: Double): Dikdortgen {

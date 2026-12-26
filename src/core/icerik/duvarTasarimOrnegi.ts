@@ -31,7 +31,10 @@ import {
   AN_RESMI,
   anResmiYerlesimi,
   anSec,
+  AN_SAATI,
+  anBantlari,
   DAR_ADIMLAR,
+  saatiUstte,
   DURUM_OLCULERI,
   durumYeri,
   konuUstu,
@@ -154,6 +157,15 @@ function anOrnegi() {
     perde: AN_PERDESI,
     durum: DURUM_OLCULERI,
     darAdimlar: DAR_ADIMLAR,
+    saat: AN_SAATI,
+    saatBantlari: (['kilit', 'ana'] as const).flatMap((ekran) =>
+      ['google', 'samsung', ''].flatMap((marka) =>
+        [null, [0.26, 0.64], [0.1, 0.3], [0.14, 0.7]].map((ham) => {
+          const saatAlani = ham as readonly [number, number] | null;
+          return { ekran, marka, saatAlani, beklenen: anBantlari('android', ekran, saatAlani, saatiUstte(marka)) };
+        })
+      )
+    ),
     secim: durumlar.flatMap((durum) => simdiler.map((simdi) => ({ simdi, durum, beklenen: anSec(simdi, pencereler, durum), sinir: sonrakiAnSiniri(simdi, pencereler, durum) }))),
     pencereler,
     yer: ekranlar.map(([g, y]) => ({ ekran: [g, y], resim: anResmiYerlesimi(g, y), konu: konuUstu(g, y), bantlar: konuUstuBantlar(bantlar, konuUstu(g, y)) })),

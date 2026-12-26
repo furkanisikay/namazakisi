@@ -2,6 +2,7 @@ import { sozluk } from '../../dil/aktifDil';
 import { OZEL_GUNLER } from '../../samimiyet/ozelGunler';
 import {
   anAyariNormalize,
+  anBantlari,
   anIcerikleri,
   anPencereleri,
   anSec,
@@ -11,6 +12,7 @@ import {
   konuUstu,
   konuUstuBantlar,
   NATIVE_DURUM_YOK,
+  saatiUstte,
   VARSAYILAN_AN,
   yerlesimAsamalari,
 } from '../duvarAnlari';
@@ -92,5 +94,19 @@ describe('duvar kâğıdı anları', () => {
     expect(ust).not.toBeNull();
     expect((ust ?? 1) + 0.03).toBeLessThanOrEqual(0.14);
     expect(durumYeri(0.15, 0.03, bantlar, 0.1, 0.24)).toBeNull();
+  });
+});
+
+describe('anların kilit saati', () => {
+  it('ölçülmemiş saat markaya göre tahmin edilir, ölçülen her markada geçerlidir', () => {
+    expect(anBantlari('android', 'kilit', null, saatiUstte('google'))).toEqual([[0.115, 0.32], [0.65, 0.84]]);
+    expect(anBantlari('android', 'kilit', null, saatiUstte('samsung'))).toEqual([[0.33, 0.84]]);
+    expect(anBantlari('android', 'kilit', [0.26, 0.64], true)).toEqual(anBantlari('android', 'kilit', [0.26, 0.64], false));
+  });
+
+  it('hiçbir an yazısı tarih satırının üstüne çıkmaz; iPhone ve ana ekran değişmez', () => {
+    for (const b of anBantlari('android', 'kilit', [0.4, 0.6], false)) expect(b[0]).toBeGreaterThanOrEqual(0.115);
+    expect(anBantlari('ios', 'kilit', null, true)).toEqual(izinliBantlar('ios', 'kilit', null));
+    expect(anBantlari('android', 'ana', null, true)).toEqual(izinliBantlar('android', 'ana', null));
   });
 });

@@ -51,8 +51,6 @@ interface Props {
   saatAlani?: SaatAlani | null;
   /** Doluysa zemin ve süs yerine anın sahnesi çizilir (`duvarAnlari.ts`). */
   an?: DuvarAni | null;
-  /** Anda durum yazısının ayrı kutusu (kullanıcı taşıdıysa). */
-  durumKutusu?: YaziKutusu | null;
 }
 
 /** Anların sahneleri (Android ve iPhone aynı dosyaları paketler). */
@@ -231,15 +229,14 @@ function SusKatmani({
   );
 }
 
-export const DuvarSahnesi: React.FC<Props> = React.memo(({ genislik: g, yukseklik: y, ayar, kutu, foto, susGoster = true, kimlik, saatAlani = null, an = null, durumKutusu = null }) => {
+export const DuvarSahnesi: React.FC<Props> = React.memo(({ genislik: g, yukseklik: y, ayar, kutu, foto, susGoster = true, kimlik, saatAlani = null, an = null }) => {
   // Fotoğraf dosyası yoksa (silinmiş, başka cihazdan) native gibi gece zeminine düşülür.
   const etkin: DuvarKagidiAyari = ayar.zemin === 'foto' && !foto ? { ...ayar, zemin: 'gece' } : ayar;
   const renk = duvarRenkleri(etkin);
   const fotoYeri = etkin.zemin === 'foto' && foto ? fotoYerlesimi(g, y, foto.genislik, foto.yukseklik, etkin.foto) : null;
   const pay = PERDE_GEOMETRISI.pay * g;
-  const perde = (k: YaziKutusu, dolgu: string, opaklik: number, anahtar?: string) => (
+  const perde = (k: YaziKutusu, dolgu: string, opaklik: number) => (
     <Rect
-      key={anahtar}
       testID="duvar-perde"
       x={k[0] * g - pay}
       y={k[1] * y - pay}
@@ -257,7 +254,7 @@ export const DuvarSahnesi: React.FC<Props> = React.memo(({ genislik: g, yuksekli
       <View style={[SOLDAN_SAGA, { width: g, height: y, overflow: 'hidden', backgroundColor: '#000000' }]} pointerEvents="none">
         <Image testID={`duvar-an-${an}`} source={AN_RESIMLERI[anResmi(an)]} fadeDuration={0} style={{ position: 'absolute', left: yer.sol, top: yer.ust, width: yer.genislik, height: yer.yukseklik }} />
         <Svg width={g} height={y} style={{ position: 'absolute', left: 0, top: 0 }}>
-          {[kutu, durumKutusu].map((k, i) => (k && konuyaDegiyor(k[3], konu) ? perde(k, '#000000', AN_PERDESI, String(i)) : null))}
+          {kutu && konuyaDegiyor(kutu[3], konu) ? perde(kutu, '#000000', AN_PERDESI) : null}
         </Svg>
       </View>
     );

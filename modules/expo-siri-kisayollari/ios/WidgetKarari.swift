@@ -1447,7 +1447,7 @@ public enum DuvarAnlari {
     public static let durumRenk = "#FFE3A6"
 
     /// Konunun ustunde kalirken izin verilen kucultme adimlari.
-    public static let darAdimlar = [1, 0.94, 0.88, 0.82]
+    public static let darAdimlar = [1, 0.94, 0.88, 0.82, 0.76, 0.7]
 
     static func yukCoz(_ ham: DuvarJson?) -> DuvarAnlariYuku {
         var icerik: [DuvarAni: DuvarAnIcerigi] = [:]

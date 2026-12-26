@@ -14,7 +14,7 @@ import { sozluk } from '../dil/aktifDil';
 import type { DilKodu } from '../dil/diller';
 import { ozelGunBul, ramazanGunuMu } from '../samimiyet/ozelGunler';
 import { aktifPrayerTimes } from '../vakit/aktifHesap';
-import { EN_DAR_BANT, yaziYerlesimi } from './duvarTasarimi';
+import { EN_DAR_BANT, izinliBantlar, yaziYerlesimi, type DuvarEkrani, type DuvarPlatformu, type SaatAlani } from './duvarTasarimi';
 import { anAyetiGorunumu, isoGun, type GununAyetiPlanKaydi } from './gununAyeti';
 
 export type DuvarAni = 'namazda' | 'camide' | 'cuma' | 'cikis' | 'iftar' | 'bayram';
@@ -166,7 +166,28 @@ export const AN_PERDESI = 0.5;
 /** Durum yazısı: boy ve ayete uzaklık 412 tasarım px (`YAZI_TASARIM_GENISLIGI`), satır yüksekliği boyun katı. */
 export const DURUM_OLCULERI = { boyut: 17, satir: 1.3, alt: 12, renk: '#FFE3A6' } as const;
 /** Konunun üstünde kalmak için yazı bu adımlarla küçülür; sığmazsa bantların tamamı denenir. */
-export const DAR_ADIMLAR: readonly number[] = [1, 0.94, 0.88, 0.82];
+export const DAR_ADIMLAR: readonly number[] = [1, 0.94, 0.88, 0.82, 0.76, 0.7];
+
+/**
+ * Anda ayet saatin üstüne ya da altına, konunun üstüne oturur; yanlış tahmin ayeti saatin altında bırakır.
+ * Ölçülmemiş Android kilidinde saatin yeri markaya göre: Pixel ve AOSP kilit ekranını kullananlar ortada büyük saat (tarih satırı en
+ * üstte, `UST_SINIR`'a kadar), öteki arayüzler (One UI, HyperOS…) saati üst üçte birde tutar.
+ */
+export const AN_SAATI = { orta: [0.32, 0.65], ust: [0.08, 0.33], ustSinir: 0.115, ortaMarkalar: ['google', 'Android', 'motorola', 'Sony', 'Nokia', 'Fairphone'] } as const;
+
+/** Bu markanın kilit saati üstte mi? Bilinmeyen marka üstte sayılır. */
+export const saatiUstte = (marka: string): boolean => !(AN_SAATI.ortaMarkalar as readonly string[]).includes(marka);
+
+export const anSaatAlani = (platform: DuvarPlatformu, ekran: DuvarEkrani, saatAlani: SaatAlani | null, ustte: boolean): SaatAlani | null =>
+  platform === 'android' && ekran === 'kilit' ? (saatAlani ?? (ustte ? AN_SAATI.ust : AN_SAATI.orta)) : saatAlani;
+
+/** Anın yazı bantları: `izinliBantlar`, Android kilidinde tarih satırının altından başlar. */
+export function anBantlari(platform: DuvarPlatformu, ekran: DuvarEkrani, saatAlani: SaatAlani | null, ustte: boolean): readonly Bant[] {
+  const bantlar = izinliBantlar(platform, ekran, anSaatAlani(platform, ekran, saatAlani, ustte));
+  if (platform !== 'android' || ekran !== 'kilit') return bantlar;
+  const dar = bantlar.map((b): Bant => [Math.max(b[0], AN_SAATI.ustSinir), b[1]]).filter((b) => b[1] - b[0] >= EN_DAR_BANT);
+  return dar.length ? dar : bantlar;
+}
 
 /** Resmin ekrandaki yeri: ekranı kaplar, ALTA yaslanır (konu hep görünür), yatayda ortalanır. */
 export function anResmiYerlesimi(ekranG: number, ekranY: number): { sol: number; ust: number; genislik: number; yukseklik: number } {
