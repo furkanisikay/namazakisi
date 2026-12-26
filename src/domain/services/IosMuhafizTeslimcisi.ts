@@ -28,7 +28,7 @@
  *    kullanilmayani sil" yanlis olurdu — kilinmis vaktin klipleri o turda
  *    planlanmaz ve ertesi gun arka planda yeniden uretilemezdi.
  *
- * 3. 64 BEKLEYEN SINIRI. Sistem en yakin 64 bildirimi tutar, gerisini SESSIZCE
+ * 3. 64 BEKLEYEN SINIRI. Asildikca sistem ILK EKLENENI (cogu kez en yakini) SESSIZCE
  *    atar. Butce `core/muhafiz/ios/bildirimButcesi.ts`'te; bu teslimci her
  *    planlamada kalan slotu olcer ve tukendiginde KESILENI LOGLAR (sessiz kayip
  *    yerine gorunur kayip).
@@ -38,7 +38,7 @@
  *    `IOS_YEDEK_REZERVI` kadar slot daima bos kalir. Sigmayan artik KESILEN
  *    SAYILMAZ (kayip degil, yedek). Slot olculemediyse (`kalanSlot === null`)
  *    artik HIC kurulmaz: bugunun planini sistemin kesmesine biraktigimiz o turda
- *    kor bir yedek, bugunun uyarilarini sistemin kronolojik kesmesine itebilirdi.
+ *    kor bir yedek, bugunun uyarilarini tavanin disina itebilirdi.
  *    Gercek alarm (AlarmKit) 64'e sayilmadigi icin artikta da daima kurulur.
  *
  * 4. GERCEK ALARM — AlarmKit (iOS 26, issue #74). Alarm kanalli adimin ILK tetigi,
@@ -165,15 +165,16 @@ let klipGcZinciri: Promise<void> = Promise.resolve();
  *
  * Muhafız, nafile, cuma… AYRI teslimci örnekleridir ve `konumDegistiUygula` onları
  * `Promise.all` ile PARALEL koşturur. Her örnek "kendisi dışındaki" bekleyenleri
- * `hazirla`'da BİR KEZ ölçer; paralel iki örnek aynı boş slotu görür ve toplam 64'ü aşar
- * → iOS en UZAK tarihlileri sessizce atar. Sıra varsayımı YAZILMAZ: her örnek bu turda
- * kurduğu kimlikleri buraya yazar (sahip anahtarıyla), slot hesabı her teslimde
- * "ölçülen diğerleri ∪ öteki örneklerin uçuştaki kimlikleri" BİRLEŞİMİNİ sayar. Kimlikle
- * birleştirmek çift saymayı önler (öteki örneğin ölçümden önce kurduğu kimlik iki kez
- * sayılmaz). Örnek turunu `tamamla` ile bitirince kaydı düşer (kurduğu bildirimler artık
- * cihaz listesindedir, sonraki ölçümler onları görür).
+ * `hazirla`'da BİR KEZ ölçer; paralel iki örnek aynı boş slotu görürse toplam 64'ü aşar
+ * → iOS İLK EKLENENLERİ, yani en YAKIN hatırlatmaları sessizce atar (iOS 26 simülatöründe
+ * ölçüldü: 135 kayıt, ilk 15 dakikanın hepsi düştü). Kimlik → sahip ve an burada durur; slot hesabı
+ * her teslimde "ölçülen diğerleri ∪ öteki örneklerin kimlikleri" BİRLEŞİMİNİ sayar.
+ *
+ * Biten turun kaydı ancak AÇIK TUR KALMAYINCA düşer: önce ölçmüş, hâlâ koşan bir örnek
+ * bitenin kurduklarını cihaz listesinden göremez.
  */
-const ucustakiBildirimler = new Map<string, Set<string>>();
+const ortakDefter = new Map<string, { sahip: string; ms: number }>();
+const acikTurlar = new Set<string>();
 
 /**
  * Testler için: süreç düzeyi uçuş kayıtlarını (klipler + 64 defteri) sıfırlar — turunu
@@ -181,7 +182,8 @@ const ucustakiBildirimler = new Map<string, Set<string>>();
  */
 export function ucustakiKlipleriSifirla(): void {
     ucustakiKlipler.clear();
-    ucustakiBildirimler.clear();
+    ortakDefter.clear();
+    acikTurlar.clear();
 }
 
 export interface IosTeslimciSecenekleri {
@@ -285,22 +287,39 @@ export class IosMuhafizTeslimcisi implements MuhafizTeslimcisi {
      * (tek başına `uyariPlanla` çağrılırsa ya da liste okunamazsa bütçe UYGULANMAZ).
      */
     private olculenDigerleri: Set<string> | null = null;
-    /** Bu turda cihazda GERÇEKTEN kurulan bildirim sayısı. */
-    private kendiKurulan = 0;
 
     /**
      * Bu planlama turunda kalan slot — HER teslimde yeniden hesaplanır: ölçülen diğerleri
-     * ∪ öteki örneklerin uçuştaki kimlikleri (`ucustakiBildirimler`), eksi bu turda
-     * kurduklarımız. `null` = ölçülmedi.
+     * ∪ öteki örneklerin defterdeki kimlikleri, eksi bu turda kurduklarımız. `null` = ölçülmedi.
      */
     private get kalanSlot(): number | null {
         if (!this.olculenDigerleri) return null;
         const digerleri = new Set(this.olculenDigerleri);
-        for (const [sahip, kume] of ucustakiBildirimler) {
-            if (sahip === this.sahipAnahtari) continue;
-            for (const id of kume) digerleri.add(id);
+        let kendi = 0;
+        for (const [id, { sahip }] of ortakDefter) {
+            if (sahip === this.sahipAnahtari) kendi++;
+            else digerleri.add(id);
         }
-        return kullanilabilirSlotHesapla(digerleri.size) - this.kendiKurulan;
+        return kullanilabilirSlotHesapla(digerleri.size) - kendi;
+    }
+
+    /**
+     * Yer dolduysa ÖTEKİ örneklerin bu turda kurduğu EN UZAK bildirim bırakılır (üç hafta
+     * sonraki cuma, bugünün akşamının yerini tutmasın). Kendi kayıtlarımıza dokunulmaz:
+     * bir örneğin teslimleri zaten kronolojiktir. Bırakılacak yoksa `false`.
+     */
+    private async dahaUzaginiBirak(ms: number): Promise<boolean> {
+        let uzak: string | null = null;
+        let uzakMs = ms;
+        for (const [id, kayit] of ortakDefter) {
+            if (kayit.sahip === this.sahipAnahtari || kayit.ms <= uzakMs) continue;
+            uzak = id;
+            uzakMs = kayit.ms;
+        }
+        if (uzak === null) return false;
+        ortakDefter.delete(uzak);
+        await Notifications.cancelScheduledNotificationAsync(uzak);
+        return true;
     }
     private kesilenSayisi = 0;
     /** Bu turda yer kalmadigi icin kurulmayan butce artigi (yarinin imsagi) — kayip DEGIL. */
@@ -328,10 +347,10 @@ export class IosMuhafizTeslimcisi implements MuhafizTeslimcisi {
     async hazirla(matris?: MuhafizMatrisi): Promise<MuhafizMatrisi | undefined> {
         this.kesilenSayisi = 0;
         this.atlananYedekSayisi = 0;
-        this.kendiKurulan = 0;
         this.olculenDigerleri = null;
         // Bu sahibin yeni turu: önceki turun uçuş kaydı biter (aynı kimlikler yeniden kurulur).
-        ucustakiBildirimler.set(this.sahipAnahtari, new Set());
+        for (const [id, { sahip }] of ortakDefter) if (sahip === this.sahipAnahtari) ortakDefter.delete(id);
+        acikTurlar.add(this.sahipAnahtari);
         this.ucustanBirak();
         this.kullanilanKlipler = new Set();
         this.klipDurumu = new Map();
@@ -419,7 +438,7 @@ export class IosMuhafizTeslimcisi implements MuhafizTeslimcisi {
             }
         } else {
             const kalan = this.kalanSlot;
-            if (kalan !== null && kalan <= 0) {
+            if (kalan !== null && kalan <= 0 && !(await this.dahaUzaginiBirak(zaman.getTime()))) {
                 this.kesilenSayisi++;
                 // Ilk kesmede bir kez uyar; her bildirimde loglamak gurultu olur.
                 if (this.kesilenSayisi === 1) {
@@ -430,8 +449,8 @@ export class IosMuhafizTeslimcisi implements MuhafizTeslimcisi {
                 }
                 return;
             }
-            // NOT: slot burada TUKETILMEZ — planlama basarili olursa asagida
-            // dusulur. Once dusulseydi `scheduleNotificationAsync` hata verdigi
+            // NOT: slot burada TUKETILMEZ — asagida, kurulumla birlikte ayrilir ve
+            // kurulum hata verirse geri birakilir. Birakilmasaydi `scheduleNotificationAsync` hata verdigi
             // her uyari icin de slot harcanir ve gercekte 64 sinirinin cok
             // altindayken sonraki mesru uyarilar "slot doldu" diye sessizce
             // planlanmazdi.
@@ -463,6 +482,8 @@ export class IosMuhafizTeslimcisi implements MuhafizTeslimcisi {
                   : await this.kullaniciSesiniDogrula(plan.ses, uyari.bildirimSesi));
 
         try {
+            // Slot BEKLEMEDEN once ayrilir: paralel ornekler ayni son slotu iki kez harcamasin.
+            ortakDefter.set(id, { sahip: this.sahipAnahtari, ms: zaman.getTime() });
             await Notifications.scheduleNotificationAsync({
                 identifier: id,
                 content: {
@@ -498,11 +519,13 @@ export class IosMuhafizTeslimcisi implements MuhafizTeslimcisi {
                 },
             });
 
-            // Slot YALNIZ cihazda gercekten kurulan bildirim icin dusulur — ve öteki
-            // örnekler (paralel turlar) bu kimliği hemen görür.
-            this.kendiKurulan++;
-            ucustakiBildirimler.get(this.sahipAnahtari)?.add(id);
+            // Kurulum surerken oteki ornek yerimizi daha yakina verdiyse kurulan geri alinir.
+            if (acikTurlar.has(this.sahipAnahtari) && !ortakDefter.has(id)) {
+                await Notifications.cancelScheduledNotificationAsync(id);
+            }
         } catch (error) {
+            // Slot YALNIZ cihazda gercekten kurulan bildirim icin harcanir.
+            ortakDefter.delete(id);
             Logger.error('IosMuhafizTeslimcisi', `Bildirim planlanamadi: ${id}`, error);
         }
     }
@@ -611,8 +634,9 @@ export class IosMuhafizTeslimcisi implements MuhafizTeslimcisi {
      * Asla firlatmaz.
      */
     async tamamla(): Promise<void> {
-        // Tur bitti: kurduklarımız artık cihaz listesinde → sonraki ölçümler onları görür.
-        ucustakiBildirimler.delete(this.sahipAnahtari);
+        // Kurduklarımız artık cihaz listesinde; defter, ondan önce ölçmüş tur kalmayınca boşalır.
+        acikTurlar.delete(this.sahipAnahtari);
+        if (acikTurlar.size === 0) ortakDefter.clear();
         const kullanilan = this.kullanilanKlipler;
         const is = klipGcZinciri.then(async () => {
             try {

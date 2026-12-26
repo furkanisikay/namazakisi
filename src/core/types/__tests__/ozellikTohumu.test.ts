@@ -26,6 +26,7 @@ import {
     type MatrisKaynagi,
 } from '../../muhafiz/motorAdaptoru';
 import { MUHAFIZ_VAKITLERI, type MuhafizMatrisi } from '../../muhafiz/matrisTipleri';
+import { muhafizTeslimPlaniOlustur, muhafizVakitleriniHesapla } from '../../muhafiz/muhafizTeslimPlani';
 
 const { ozellikTohumVerisi, VARYANTLAR } = require('../../../../scripts/ozellik-tohum-verisi');
 const { tohumVerisi } = require('../../../../scripts/magaza-tohum-verisi');
@@ -217,4 +218,26 @@ describe('ozellik turu tohumu — oruç ve sahur', () => {
         expect(ham.aktif).toBe(true);
         expect(orucAyarlariniNormalize(ham)).toEqual(ham);
     });
+});
+
+describe('ozellik turu tohumu — bildirim', () => {
+    afterEach(() => jest.useRealTimers());
+
+    // Seyrelen tekrar (adim basina 15) ya da gecmis pencere turu bildirimsiz birakir, hat yine "basarili" der.
+    it.each(['2026-02-11T04:10:00Z', '2026-05-14T09:35:00Z', '2026-11-03T13:50:00Z', '2026-12-26T19:20:00Z'])(
+        '%s: sonraki 20 dakikanın her dakikasında hatırlatma var',
+        (an) => {
+            jest.useFakeTimers({ doNotFake: ['nextTick', 'setImmediate', 'setTimeout'] }).setSystemTime(new Date(an));
+            const depo = ozellikTohumVerisi({ varyant: 'bildirim' });
+            const { lat, lng } = JSON.parse(depo[DEPOLAMA_ANAHTARLARI.KONUM_AYARLARI]).koordinatlar;
+            const simdi = new Date();
+            const plan = muhafizTeslimPlaniOlustur({
+                matris: muhafizMatrisiniCoz(JSON.parse(depo[DEPOLAMA_ANAHTARLARI.MUHAFIZ_AYARLARI]) as MatrisKaynagi),
+                vakitler: muhafizVakitleriniHesapla({ lat, lng }, simdi),
+                simdi,
+            });
+            const dakikalar = plan.map((p) => (p.zaman.getTime() - simdi.getTime()) / 60000).filter((dk) => dk <= 20);
+            expect(dakikalar.length).toBeGreaterThanOrEqual(19);
+        }
+    );
 });

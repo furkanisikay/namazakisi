@@ -143,7 +143,7 @@ on:
           - bildirim
           - asc
       asc_islem:
-        description: 'tur=asc için: durum | surum-hazirla | diller (bütün mağaza dilleri) | ekran-yukle | birincil-dil | build-bagla | incelemeye-gonder | ulkeler | ulkeler-ac | icloud-durum | icloud-ac'
+        description: 'tur=asc için: durum | surum-hazirla | diller (bütün mağaza dilleri) | ekran-yukle | birincil-dil | build-bagla | incelemeye-gonder | ulkeler | ulkeler-ac | icloud-durum | icloud-ac | uzanti-durum | uzanti-ac'
         type: choice
         required: false
         default: 'durum'
@@ -159,6 +159,8 @@ on:
           - ulkeler
           - ulkeler-ac
           - icloud-ac
+          - uzanti-durum
+          - uzanti-ac
       asc_surum:
         description: 'tur=asc için sürüm (boş = app.json)'
         required: false
@@ -309,6 +311,7 @@ jobs:
           # hedefi iOS SDK'siyla derlenip duserdi. Telefon/iPad karelerinde saat gerekmez
           # (saat kareleri ayri `saat-kareler` isinde).
           NAMAZ_IOS_SAAT: '0'
+          NAMAZ_IOS_BILDIRIM: '1'
 
       - name: 🧩 CocoaPods
         working-directory: ios
@@ -349,6 +352,8 @@ jobs:
           APP=$(find build -path '*-iphonesimulator/*' -name '*.app' -maxdepth 5 -not -path '*.dSYM*' -not -path '*/Watch/*' | head -1)
           [ -z "$APP" ] && { echo "Derleme .app uretmedi"; find build -maxdepth 4 -name '*.app*' -print; exit 1; }
           echo "uretilen: $APP"
+          # Kutuphane bagli degilse uzanti acilir acilmaz coker, derleme yesil kalir (withBildirimKarti EK_AYARLAR).
+          if [ -d "$APP/PlugIns/NamazBildirim.appex" ]; then otool -L "$APP/PlugIns/NamazBildirim.appex/NamazBildirim" | grep UserNotificationsUI; fi
 
       - name: 🧰 idb kur (erişilebilirlik tabanlı dokunma)
         run: |
@@ -594,7 +599,7 @@ jobs:
 
       - name: 🧾 Örnek bildirimler ve deneme uygulaması
         run: |
-          KART_OLCUM_DOSYASI="$PWD/bildirim-ornekleri.json" npx jest kartSigma
+          KART_OLCUM_DOSYASI="$PWD/bildirim-ornekleri.json" KART_PANO_DOSYASI="$PWD/bildirim-pano.json" npx jest kartSigma
           bash scripts/ios-bildirim-onizleme/derle.sh "$PWD/Onizleme.app"
           if [ "${{ matrix.parca }}" = 0 ]; then bash scripts/ios-bildirim-onizleme/derle.sh "$PWD/SaatOnizleme.app" saat; fi
 
@@ -625,7 +630,7 @@ jobs:
           xcrun simctl status_bar "$TELEFON" override --time "09:41" --batteryState charged --batteryLevel 100 || true
           xcrun simctl install "$TELEFON" Onizleme.app
           idb connect "$TELEFON" || true
-          node scripts/simulator-bildirim-cek.js kareler-bildirim bildirim-ornekleri.json --udid "$TELEFON" --parca "${{ matrix.parca }}/4" \
+          node scripts/simulator-bildirim-cek.js kareler-bildirim bildirim-ornekleri.json --udid "$TELEFON" --parca "${{ matrix.parca }}/4" --pano bildirim-pano.json \
             --bundle com.furkanisikay.namazakisi.onizleme ${SAAT:+--saat "$SAAT"}
 
       - name: ⬆️ Bildirim karelerini yükle
@@ -769,7 +774,30 @@ jobs:
           run-id: ${{ inputs.asc_saat_run_id }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
 
+      # Yeni uzanti kimliginin imza kaydi (scripts/eas-uzanti-imzasi.js); yayin derlemesi de ayni betigi kosar.
+      - name: 🚀 EAS CLI
+        if: ${{ startsWith(inputs.asc_islem, 'uzanti-') }}
+        uses: expo/expo-github-action@5273c2136bd09c2a341fe3340d3e767ce5a13015 # 9.0.2
+        with:
+          eas-version: 20.1.0
+          token: ${{ secrets.EXPO_TOKEN }}
+
+      - name: 🔏 Uzantı imza kaydı
+        if: ${{ startsWith(inputs.asc_islem, 'uzanti-') }}
+        env:
+          ISLEM: ${{ inputs.asc_islem }}
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+          EXPO_ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          EXPO_ASC_ISSUER_ID: ${{ secrets.ASC_KEY_ISSUER_ID }}
+          EXPO_APPLE_TEAM_ID: 5486BAC22V
+          EXPO_APPLE_TEAM_TYPE: INDIVIDUAL
+        run: |
+          printf '%s' "$ASC_API_KEY" > "$RUNNER_TEMP/asc.p8"
+          trap 'rm -f "$RUNNER_TEMP/asc.p8"' EXIT
+          EXPO_ASC_API_KEY_PATH="$RUNNER_TEMP/asc.p8" node scripts/eas-uzanti-imzasi.js "${ISLEM#uzanti-}"
+
       - name: 🏪 İşlem
+        if: ${{ !startsWith(inputs.asc_islem, 'uzanti-') }}
         env:
           ISLEM: ${{ inputs.asc_islem }}
           SURUM: ${{ inputs.asc_surum }}

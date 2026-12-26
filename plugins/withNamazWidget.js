@@ -162,14 +162,14 @@ function entitlementsIcerigi() {
 }
 
 /** EAS'in build BASLAMADAN uzantinin kimlik bilgilerini bilmesi icin (EAS belgesi). */
-function easUzantisiniBildir(config, kimlik) {
+function easUzantisiniBildir(config, kimlik, hedefAdi = HEDEF_ADI, yetkiler = { [GRUP_ANAHTARI]: [APP_GROUP] }) {
   config.extra = config.extra || {};
   config.extra.eas = config.extra.eas || {};
   config.extra.eas.build = config.extra.eas.build || {};
   config.extra.eas.build.experimental = config.extra.eas.build.experimental || {};
   const ios = (config.extra.eas.build.experimental.ios = config.extra.eas.build.experimental.ios || {});
-  const liste = Array.isArray(ios.appExtensions) ? ios.appExtensions.filter((u) => u.targetName !== HEDEF_ADI) : [];
-  liste.push({ targetName: HEDEF_ADI, bundleIdentifier: kimlik, entitlements: { [GRUP_ANAHTARI]: [APP_GROUP] } });
+  const liste = Array.isArray(ios.appExtensions) ? ios.appExtensions.filter((u) => u.targetName !== hedefAdi) : [];
+  liste.push({ targetName: hedefAdi, bundleIdentifier: kimlik, entitlements: yetkiler });
   ios.appExtensions = liste;
   return config;
 }
@@ -207,13 +207,22 @@ function anaAyar(proje, anaHedef, anahtar) {
   return undefined;
 }
 
+/** Yalniz widget hedefinin ayarlari (baska uzanti kendi `ekAyarlar`'ini verir). */
+const WIDGET_AYARLARI = {
+  CODE_SIGN_ENTITLEMENTS: tirnak(`${HEDEF_ADI}/${HEDEF_ADI}.entitlements`),
+  // AlarmKit iOS 26'dir, uzanti 16.2: `import AlarmKit` otomatik baglamada GUCLU bag
+  // uretir → eski sistemde uzanti "Library not loaded" ile yuklenmezdi. ZAYIF bag
+  // (ana hedefteki `addFramework(weak)` ile ayni etki; uzantinin cerceve fazi bos).
+  OTHER_LDFLAGS: tirnak('$(inherited) -weak_framework AlarmKit'),
+};
+
 /**
  * Uzanti hedefini kurar: dosya referanslari + grup, Sources/Frameworks/Resources fazlari,
  * derleme ayarlari, urun (.appex), ana hedefe BAGIMLILIK ve "Embed Foundation Extensions"
  * gomme fazi. Hedef zaten varsa (yeniden prebuild) hicbir sey eklenmez.
  */
-function uzantiHedefiniEkle(proje, { anaHedefUuid, kimlik, kaynaklar, paketKaynaklari = [] }) {
-  if (proje.pbxTargetByName(HEDEF_ADI) || proje.pbxTargetByName(tirnak(HEDEF_ADI))) return;
+function uzantiHedefiniEkle(proje, { anaHedefUuid, kimlik, kaynaklar, paketKaynaklari = [], hedefAdi = HEDEF_ADI, ekAyarlar = WIDGET_AYARLARI }) {
+  if (proje.pbxTargetByName(hedefAdi) || proje.pbxTargetByName(tirnak(hedefAdi))) return;
   const nesneler = proje.hash.project.objects;
   const anaHedef = nesneler.PBXNativeTarget[anaHedefUuid];
 
@@ -247,21 +256,21 @@ function uzantiHedefiniEkle(proje, { anaHedefUuid, kimlik, kaynaklar, paketKayna
     kaynakFaziDosyalari.push({ value: yapi, comment: `${ad} in Resources` });
   }
   dosyaRefEkle('Info.plist', 'text.plist.xml');
-  dosyaRefEkle(`${HEDEF_ADI}.entitlements`, 'text.plist.entitlements');
+  if (ekAyarlar.CODE_SIGN_ENTITLEMENTS) dosyaRefEkle(`${hedefAdi}.entitlements`, 'text.plist.entitlements');
 
   const grupUuid = proje.generateUuid();
   nesneEkle(
     proje,
     'PBXGroup',
     grupUuid,
-    { isa: 'PBXGroup', children: grupCocuklari, path: HEDEF_ADI, sourceTree: '"<group>"' },
-    HEDEF_ADI
+    { isa: 'PBXGroup', children: grupCocuklari, path: hedefAdi, sourceTree: '"<group>"' },
+    hedefAdi
   );
   const { firstProject } = proje.getFirstProject();
-  nesneler.PBXGroup[firstProject.mainGroup].children.push({ value: grupUuid, comment: HEDEF_ADI });
+  nesneler.PBXGroup[firstProject.mainGroup].children.push({ value: grupUuid, comment: hedefAdi });
 
   // 2) Urun.
-  const urunAdi = `${HEDEF_ADI}.appex`;
+  const urunAdi = `${hedefAdi}.appex`;
   const urunUuid = proje.generateUuid();
   nesneEkle(
     proje,
@@ -283,9 +292,8 @@ function uzantiHedefiniEkle(proje, { anaHedefUuid, kimlik, kaynaklar, paketKayna
   const ortak = {
     APPLICATION_EXTENSION_API_ONLY: 'YES',
     CLANG_ENABLE_MODULES: 'YES',
-    CODE_SIGN_ENTITLEMENTS: tirnak(`${HEDEF_ADI}/${HEDEF_ADI}.entitlements`),
     GENERATE_INFOPLIST_FILE: 'NO',
-    INFOPLIST_FILE: tirnak(`${HEDEF_ADI}/Info.plist`),
+    INFOPLIST_FILE: tirnak(`${hedefAdi}/Info.plist`),
     IPHONEOS_DEPLOYMENT_TARGET: UZANTI_DAGITIM_HEDEFI,
     LD_RUNPATH_SEARCH_PATHS: '"$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks"',
     PRODUCT_BUNDLE_IDENTIFIER: tirnak(kimlik),
@@ -294,10 +302,7 @@ function uzantiHedefiniEkle(proje, { anaHedefUuid, kimlik, kaynaklar, paketKayna
     SWIFT_EMIT_LOC_STRINGS: 'YES',
     SWIFT_VERSION: '5.0',
     TARGETED_DEVICE_FAMILY: cihazAilesi,
-    // AlarmKit iOS 26'dir, uzanti 16.2: `import AlarmKit` otomatik baglamada GUCLU bag
-    // uretir → eski sistemde uzanti "Library not loaded" ile yuklenmezdi. ZAYIF bag
-    // (ana hedefteki `addFramework(weak)` ile ayni etki; uzantinin cerceve fazi bos).
-    OTHER_LDFLAGS: tirnak('$(inherited) -weak_framework AlarmKit'),
+    ...ekAyarlar,
   };
   const yapilandirmaUuidleri = [];
   for (const ad of ['Debug', 'Release']) {
@@ -313,7 +318,7 @@ function uzantiHedefiniEkle(proje, { anaHedefUuid, kimlik, kaynaklar, paketKayna
     yapilandirmaUuidleri.push({ value: uuid, comment: ad });
   }
   const listeUuid = proje.generateUuid();
-  const listeYorumu = `Build configuration list for PBXNativeTarget "${HEDEF_ADI}"`;
+  const listeYorumu = `Build configuration list for PBXNativeTarget "${hedefAdi}"`;
   nesneEkle(
     proje,
     'XCConfigurationList',
@@ -344,15 +349,15 @@ function uzantiHedefiniEkle(proje, { anaHedefUuid, kimlik, kaynaklar, paketKayna
       ],
       buildRules: [],
       dependencies: [],
-      name: HEDEF_ADI,
-      productName: HEDEF_ADI,
+      name: hedefAdi,
+      productName: hedefAdi,
       productReference: urunUuid,
       productReference_comment: urunAdi,
       productType: '"com.apple.product-type.app-extension"',
     },
-    HEDEF_ADI
+    hedefAdi
   );
-  firstProject.targets.push({ value: hedefUuid, comment: HEDEF_ADI });
+  firstProject.targets.push({ value: hedefUuid, comment: hedefAdi });
   const nitelikler = (firstProject.attributes.TargetAttributes = firstProject.attributes.TargetAttributes || {});
   nitelikler[hedefUuid] = { CreatedOnToolsVersion: '16.0' };
 
@@ -368,7 +373,7 @@ function uzantiHedefiniEkle(proje, { anaHedefUuid, kimlik, kaynaklar, paketKayna
       containerPortal_comment: 'Project object',
       proxyType: 1,
       remoteGlobalIDString: hedefUuid,
-      remoteInfo: HEDEF_ADI,
+      remoteInfo: hedefAdi,
     },
     'PBXContainerItemProxy'
   );
@@ -377,7 +382,7 @@ function uzantiHedefiniEkle(proje, { anaHedefUuid, kimlik, kaynaklar, paketKayna
     proje,
     'PBXTargetDependency',
     bagimlilik,
-    { isa: 'PBXTargetDependency', target: hedefUuid, target_comment: HEDEF_ADI, targetProxy: vekil, targetProxy_comment: 'PBXContainerItemProxy' },
+    { isa: 'PBXTargetDependency', target: hedefUuid, target_comment: hedefAdi, targetProxy: vekil, targetProxy_comment: 'PBXContainerItemProxy' },
     'PBXTargetDependency'
   );
   anaHedef.dependencies = anaHedef.dependencies || [];

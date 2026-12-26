@@ -81,7 +81,7 @@ export function tumBildirimler(): OrnekBildirim[] {
         const dk = yon === 'cikisaDogru' ? 25 : 45;
         for (const govde of havuz((o) => muhafizGovdesiSec(vakit, seviye, yon, () => o, dk))) {
           uyari(`muhafiz-${vakit}-${seviye}-${yon === 'cikisaDogru' ? 'cikis' : 'giris'}`, { baslik: basligiOlustur(vakit, seviye, dk, yon), govde },
-            { vakit, yon, uyari: { kalanDk: 25, olcuDk: dk } });
+            { vakit, yon, uyari: { kalanDk: 25, olcuDk: dk }, zaman: new Date(yon === 'cikisaDogru' ? FARZLAR[vakit].cikis.getTime() - dk * 60000 : FARZLAR[vakit].giris.getTime() + dk * 60000) });
         }
       }
     }

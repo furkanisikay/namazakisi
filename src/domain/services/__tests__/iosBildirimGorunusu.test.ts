@@ -25,11 +25,12 @@ describe('iPhone bildirim görünüşü', () => {
   afterEach(() => adres.mockRestore());
 
   it('büyük satır başlık, vakit alt başlık olur ve resim eklenir', () => {
-    expect(iosGorunusu('eski başlık', 'eski gövde', () => KART)).toEqual({
+    expect(iosGorunusu('eski başlık', 'eski gövde', () => ({ ...KART, ilerleme: 0.4 }))).toEqual({
       title: '19 dakika kaldı',
       subtitle: 'İkindi',
       body: 'Bırak elindekini.',
-      attachments: [{ identifier: 'resim', url: expect.stringMatching(/^file:\/\/\/onbellek\/bildirim-.*\.jpg$/), type: null }],
+      categoryIdentifier: 'resimli_category',
+      attachments: [{ identifier: 'ikindi@40', url: expect.stringMatching(/^file:\/\/\/onbellek\/bildirim-.*\.jpg$/), type: null }],
     });
     expect(mockKopyala).toHaveBeenCalledWith('file:///app/ikindi.jpg', expect.stringContaining('/onbellek/'));
   });

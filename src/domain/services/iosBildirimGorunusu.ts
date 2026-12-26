@@ -1,16 +1,19 @@
 /**
  * Bildirim kartının iPhone karşılığı: büyük satır başlık, vakit/konu alt başlık, sağda (basılı
- * tutunca tam genişlikte) vaktin resmi. Yazıyı ve "Kıldım" düğmesini SİSTEM çizer: resim yazı
- * taşımaz, saat ve bağlı cihazlar aynı başlığı ve düğmeyi alır.
+ * tutunca tam genişlikte) vaktin resmi. "Kıldım" düğmesini SİSTEM çizer: saat ve bağlı cihazlar
+ * aynı başlığı ve düğmeyi alır. Açılınca Android'deki kartı uzantı çizer
+ * (`targets/bildirim/BildirimKarti.swift`): yalnız başlığı, alt başlığı, gövdeyi, ekin adını
+ * ("ikindi@62" = sahne ve vaktin geçen yüzdesi) ve kategoriyi okur.
  */
 import type { NotificationContentInput } from 'expo-notifications';
 import { Image } from 'react-native';
 
+import { BILDIRIM_SABITLERI } from '../../core/constants/UygulamaSabitleri';
 import { iosGovdesi, kartResmi, type BildirimKarti } from '../../core/bildirim/bildirimKarti';
 import { Logger } from '../../core/utils/Logger';
 import { BILDIRIM_RESIMLERI } from '../../data/bildirimResimleri';
 
-type Gorunus = Pick<NotificationContentInput, 'title' | 'subtitle' | 'body' | 'attachments'>;
+type Gorunus = Pick<NotificationContentInput, 'title' | 'subtitle' | 'body' | 'attachments' | 'categoryIdentifier'>;
 
 let sira = 0;
 
@@ -28,7 +31,7 @@ function resimAdresi(kart: BildirimKarti): string | null {
   return kopya.uri;
 }
 
-/** Kart üretilemezse bildirim düz hâliyle gider: hatırlatma resim yüzünden kaybolmaz. */
+/** Çağıran kendi kategorisini sonucu yaydıktan SONRA yazar. Kart üretilemezse bildirim düz hâliyle gider: hatırlatma resim yüzünden kaybolmaz. */
 export function iosGorunusu(baslik: string, govde: string, kartUret: () => BildirimKarti): Gorunus {
   const duz = { title: baslik, body: govde };
   let gorunus: Gorunus = duz;
@@ -40,7 +43,13 @@ export function iosGorunusu(baslik: string, govde: string, kartUret: () => Bildi
       body: iosGovdesi(kart, govde),
     };
     const url = resimAdresi(kart);
-    return url ? { ...gorunus, attachments: [{ identifier: 'resim', url, type: null }] } : gorunus;
+    if (!url) return gorunus;
+    const gecen = kart.ilerleme === undefined ? '' : `@${Math.round(kart.ilerleme * 100)}`;
+    return {
+      ...gorunus,
+      categoryIdentifier: BILDIRIM_SABITLERI.KATEGORI.RESIMLI,
+      attachments: [{ identifier: `${kartResmi(kart)}${gecen}`, url, type: null }],
+    };
   } catch (error) {
     Logger.warn('IosBildirimGorunusu', 'Resimli bildirim uretilemedi', error);
     return gorunus;

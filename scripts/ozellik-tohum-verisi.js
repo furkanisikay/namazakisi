@@ -350,9 +350,10 @@ function ozellikTohumVerisi({ varyant = 'ozellik', tema = 'acik', boylam } = {})
     if (varyant === 'kildim' || varyant === 'bildirim') {
         // Samimiyet karesi: o anki vakit KILINMAMIS olsun ki akis "Kıldım"a basip duayi
         // ("Allah kabul etsin") ve gerekiyorsa gun tamam kartini cekebilsin.
-        const anahtar = `namaz_gun_${gun(0)}`;
-        const bugun = JSON.parse(depo[anahtar] || '{}');
         const suanki = suankiVakitAdi();
+        // Imsaktan once suren yatsi DUNUN kaydindadir; orada kilinmis kalirsa dugme ve hatirlatma gelmez.
+        const anahtar = `namaz_gun_${gun(suanki === 'Yatsı' && new Date().getHours() < 12 ? 1 : 0)}`;
+        const bugun = JSON.parse(depo[anahtar] || '{}');
         if (suanki) delete bugun[suanki];
         depo[anahtar] = JSON.stringify(bugun);
         // Kare duayi gostersin: kaza onerisi (1,6 sn sonra acilir) bu tohumda KAPALI —
@@ -502,21 +503,30 @@ function ozellikTohumVerisi({ varyant = 'ozellik', tema = 'acik', boylam } = {})
     }
 
     if (varyant === 'bildirim') {
-        const adim = {
+        // Adim basina en cok 15 hatirlatma kurulur (planButcesi), uzun vakitte aralik ~15 dk'ya acilir.
+        // → konum oglenin ~25 dk once girdigi boylama tasinir, 10'ar dakikalik alti adim 5-65. dk arasini
+        // dakikada bir doldurur (zaman denklemi ±16 dk oynatir, pay birakildi).
+        const konum = JSON.parse(depo['@namaz_akisi/konum_ayarlari']);
+        const saat = new Date().getUTCHours() + new Date().getUTCMinutes() / 60;
+        const boylam = ((12 + 25 / 60 - saat) * 15 + 540) % 360 - 180;
+        depo['@namaz_akisi/konum_ayarlari'] = JSON.stringify({ ...konum, koordinatlar: { lat: 30, lng: boylam } });
+        depo[`namaz_gun_${gun(0)}`] = '{}';
+        depo['@namazakisi:debug_enabled'] = 'true';
+        const adim = (esikDk) => ({
             kademe: 'uyari',
             kanallar: { bildirim: true },
-            esikDk: 5,
+            esikDk,
             siklik: { herDk: 1 },
             bildirimSesi: 'varsayilan',
             acilKanal: false,
             anonsMetni: '',
-        };
+        });
         depo.muhafiz_ayarlari = JSON.stringify({
             ...JSON.parse(depo.muhafiz_ayarlari),
             aktif: true,
             yogunluk: 'ozel',
             matris: Object.fromEntries(
-                ['imsak', 'ogle', 'ikindi', 'aksam', 'yatsi'].map((v) => [v, { yon: 'girisindenItibaren', seviyeler: [adim] }])
+                ['imsak', 'ogle', 'ikindi', 'aksam', 'yatsi'].map((v) => [v, { yon: 'girisindenItibaren', seviyeler: [5, 15, 25, 35, 45, 55].map(adim) }])
             ),
         });
     }

@@ -241,6 +241,12 @@
         }
       ],
       [
+        "./plugins/withBildirimKarti",
+        {
+          "etkin": true
+        }
+      ],
+      [
         "./plugins/withNamazSaat",
         {
           "etkin": true
