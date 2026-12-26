@@ -7,6 +7,8 @@ import UserNotifications
 /// Uygulama on plandayken de bildirim listeye dussun (kilit ekraninda uygulama on plan sayilir).
 final class Vekil: NSObject, UNUserNotificationCenterDelegate {
     func userNotificationCenter(_ center: UNUserNotificationCenter, willPresent notification: UNNotification) async -> UNNotificationPresentationOptions {
+        // Onceki ornegin gecikmis bildirimi bu ornegin karesine girmesin.
+        guard notification.request.content.body == beklenenGovde else { return [] }
         // Betik bu dosyayi bekler: bant ekranda ~5 sn durur, erisilebilirlik agaci okumak ondan yavas.
         try? Data().write(to: URL.documentsDirectory.appendingPathComponent("geldi"))
         return [.banner, .list, .sound]
@@ -14,6 +16,7 @@ final class Vekil: NSObject, UNUserNotificationCenterDelegate {
 }
 
 let vekil = Vekil()
+nonisolated(unsafe) var beklenenGovde = ""
 
 struct Ornek: Decodable {
     let baslik: String
@@ -41,6 +44,7 @@ func gonder() async {
     guard let ham = ProcessInfo.processInfo.environment["ORNEK"]?.data(using: .utf8) else { return }
     do {
         let ornek = try JSONDecoder().decode(Ornek.self, from: ham)
+        beklenenGovde = ornek.govde
         let merkez = UNUserNotificationCenter.current()
         merkez.delegate = vekil
         let izin = try await merkez.requestAuthorization(options: [.alert, .sound])
@@ -59,7 +63,7 @@ func gonder() async {
         icerik.sound = .default
         icerik.categoryIdentifier = ornek.dugme == nil ? "resimli_category" : "muhafiz_category"
         // Betik bandi acana dek yinelenir, kilitlenince kilit ekranina duser. Eki sistem tasidigi icin her istege taze kopya.
-        for saniye in stride(from: 5.0, through: 125.0, by: 15.0) {
+        for saniye in stride(from: 5.0, through: 205.0, by: 20.0) {
             let kopya = icerik.mutableCopy() as! UNMutableNotificationContent
             kopya.attachments = try ek(ornek)
             let tetik = UNTimeIntervalNotificationTrigger(timeInterval: saniye, repeats: false)

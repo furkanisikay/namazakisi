@@ -84,13 +84,14 @@ struct KartGorunumu: View {
     private static let sari = Color(red: 1, green: 0.878, blue: 0.541)
     private var takvim: Bool { icerik.sahne.hasPrefix("takvim") }
     private var serit: Bool { icerik.sahne.hasPrefix("bes") }
-    /// Sahneye birakilan pay: takvim yapragi yazinin altina girmez.
+    /// Sahneye birakilan pay: takvim yapragi yazinin altina girmez; buyuk satir gunesin ustune binmez.
     private var sahnePayi: CGFloat { takvim ? 116 : 84 }
+    private var buyukPayi: CGFloat { serit ? 84 : 116 }
     private var solgun: Bool { duzen.tamEn && !serit }
 
     /// Tek satir icin 21'e kadar inilir, olmuyorsa iki satir; sozcuk ortasindan bolunmez.
     private var buyukPunto: CGFloat {
-        let alan = en - 32 - sahnePayi
+        let alan = en - 32 - buyukPayi
         func olc(_ s: String, _ p: CGFloat) -> CGFloat {
             (s as NSString).size(withAttributes: [.font: UIFont.systemFont(ofSize: p * olcek, weight: .bold)]).width
         }
@@ -114,7 +115,7 @@ struct KartGorunumu: View {
                 Text(icerik.ust).font(.system(size: 15 * olcek, weight: .bold)).foregroundStyle(Self.sari)
                     .lineLimit(1).minimumScaleFactor(0.6)
             }
-            Text(icerik.buyuk).font(.system(size: buyukPunto, weight: .bold)).padding(.top, 2).padding(.trailing, sahnePayi)
+            Text(icerik.buyuk).font(.system(size: buyukPunto, weight: .bold)).padding(.top, 2).padding(.trailing, buyukPayi)
             Group {
                 Text(icerik.cumle).font(.system(size: duzen.cumle * olcek)).padding(.top, 5)
                 if !icerik.kunye.isEmpty {

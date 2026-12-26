@@ -92,7 +92,11 @@ async function saatKareleri() {
     if (SAAT) await saatKareleri().catch((e) => console.error(`UYARI: saat kareleri: ${e.message}`));
     let izinVerildi = false;
     let kare = 0;
-    for (const [dil, tur, tema, yazi, paketten] of isler.filter((_, i) => i % parcaSayisi === parca)) {
+    // Acilamayan ornek sona eklenip bir kez daha denenir: uzanti ilk acilista dakikalarca isinabiliyor.
+    const kuyruk = isler.filter((_, i) => i % parcaSayisi === parca);
+    const ilkTur = kuyruk.length;
+    for (let sira = 0; sira < kuyruk.length; sira++) {
+        const [dil, tur, tema, yazi, paketten] = kuyruk[sira];
         const o = PANO.find((p) => p.ad === `${dil}-${tur}`) ?? enUzun(`${dil}-${tur}`);
         const ad = [dil, tur, tema === 'dark' && 'koyu', yazi !== 'large' && 'buyukyazi', paketten && 'paketten'].filter(Boolean).join('-');
         if (!o) {
@@ -144,10 +148,13 @@ async function saatKareleri() {
                     acildi = boy('2-acik') > 250000;
                 }
             }
-            if (!acildi) console.error(`UYARI: bildirim acilamadi: ${ad}`);
+            if (!acildi) {
+                console.error(`UYARI: bildirim acilamadi: ${ad}`);
+                if (sira < ilkTur) kuyruk.push(kuyruk[sira]);
+            }
             else kare += 1;
             s.idb('ui', 'button', 'LOCK');
-            await s.bekle(17000);
+            await s.bekle(22000);
             s.cek(`${ad}-3-kilit`);
         } catch (e) {
             console.error(`UYARI: ${ad} dustu: ${e.message}`);
