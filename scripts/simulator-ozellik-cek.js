@@ -124,26 +124,7 @@ function yaziBul(kalip) {
     return satir ? satir.split(' ').slice(0, 2).map((n) => String(Math.round(Number(n) / 3))) : null;
 }
 
-/** Bildirim Merkezi'nde kapali hali, sonra uc ayri yolla acilisi ceker; acilan kare elle secilir. */
-async function merkezKareleri(kalip, ad) {
-    s.idb('ui', 'swipe', '100', '2', '100', '800', '--duration', '0.6');
-    await bekle(4000);
-    cek(`${ad}-kapali`);
-    const yollar = [
-        (x, y) => ['tap', x, y, '--duration', '2.5'],
-        (x, y) => ['swipe', x, y, x, String(Number(y) + 250), '--duration', '1'],
-        (x, y) => ['swipe', x, y, x, y, '--duration', '3'],
-    ];
-    for (const [i, yol] of yollar.entries()) {
-        const yer = yaziBul(kalip);
-        if (!yer) return console.error(`  UYARI: merkezde yok (${ad}, ${i + 1})`);
-        s.idb('ui', ...yol(...yer));
-        await bekle(6000);
-        cek(`${ad}-acik-${i + 1}`);
-    }
-}
-
-/** Bildirim Merkezi'ni acar, bildirime basili tutup dugmelerini gosterir (serit bes saniyede gider, uzanti karti gec cizer). */
+/** Bildirim Merkezi'ni acip bildirime basar; simulatorde orada KART ACILMAZ, acik hal banttan cekilir. */
 async function merkezdeAc(kalip) {
     s.idb('ui', 'swipe', '100', '2', '100', '800', '--duration', '0.6');
     await bekle(2500);
@@ -184,7 +165,11 @@ async function sahurdaAc(dk) {
     };
     /** Imsaga `kalan` dk kala dusen bildirimin seridine basili tutar; serit yaziyla aranamayacak kadar kisa kalir. */
     return async (kalan, bant = true) => {
-        s.simctl('status_bar', UDID || 'booted', 'override', '--time', saat(kalan));
+        try {
+            s.simctl('status_bar', UDID || 'booted', 'override', '--time', saat(kalan));
+        } catch {
+            /* yalniz gorunen saat; bolum dusmesin */
+        }
         await bekle(Math.max(0, yer.imsak - kalan * 6e4 + 1500 - Date.now()));
         if (!bant) return bekle(3000);
         cek(`serit-${kalan}`);
@@ -213,7 +198,8 @@ async function sahurdaAc(dk) {
         const seridiAc = await sahurdaAc(4);
         // Sessiz (passive) bildirim bant gostermez, yalniz Bildirim Merkezi'ne duser.
         await seridiAc(0, false);
-        await merkezKareleri(/öyle uyu/i, '36-sabah');
+        await merkezdeAc(/öyle uyu/i);
+        cek('36-sabah-kapali');
         s.idb('ui', 'button', 'HOME');
     });
     [process.env.TZ, process.env.SIMCTL_CHILD_TZ] = eskiDilim;
@@ -236,7 +222,9 @@ async function sahurdaAc(dk) {
             yer = await bildirimiBekle(kalip, 90000, 'sehir, yeniden acilis');
         }
         cek('37-sehir-seridi');
-        await merkezKareleri(/Yakutiye|Erzurum/i, '37-sehir');
+        s.idb('ui', 'swipe', '220', '100', '220', '500', '--duration', '0.4');
+        await bekle(6000);
+        cek('37-sehir-bildirimi');
         const kap = s.simctl('get_app_container', UDID || 'booted', BUNDLE, 'data').trim();
         fs.cpSync(path.join(kap, 'Library', 'Application Support', BUNDLE, 'RCTAsyncLocalStorage_V1'), path.join(cikis, 'agac', 'sehir-depo'), { recursive: true });
     });

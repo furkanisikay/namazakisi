@@ -129,6 +129,7 @@ export function tumBildirimler(): OrnekBildirim[] {
   const fark = `${bicim(metin().anlar.erken, { vakit: metin().vakit.adlar.imsak, sure: dakikaKisa(50) })} · 05:58`;
   ekle('konum', konum.baslik, fark, konumKarti('Palandöken, Erzurum', fark));
   ekle('sahur-teheccud', NAFILE_ADLARI.teheccud, metin().anlar.teheccudVar, sahurTeheccuduKarti());
-  ekle('sahur-sabah', vakitGirdiBasligi('imsak'), metin().anlar.yatmadan, vakitGirdiKarti('imsak', t(6, 48), { baslik: metin().anlar.yatmadan, cumle: vakitGirdiBasligi('imsak') }));
+  const sabahGirdi = bicim(metin().otomasyon.vakitGirdiBasligi, { ad: metin().vakit.adlar.imsak });
+  ekle('sahur-sabah', sabahGirdi, metin().anlar.yatmadan, vakitGirdiKarti('imsak', t(6, 48), { baslik: metin().anlar.yatmadan, cumle: sabahGirdi }));
   return cikti;
 }
