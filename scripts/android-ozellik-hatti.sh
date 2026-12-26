@@ -518,8 +518,8 @@ for tema in "${TEMALAR[@]}"; do
   mkdir -p "$HEDEF"
   # GECICI TANI
   if [ ! -f /tmp/gdb.txt ]; then
-    command -v gdb >/dev/null || sudo apt-get install -y gdb >/dev/null 2>&1
-    pid=$(pgrep -f qemu-system | head -1); echo "gdb: $(command -v gdb) pid=$pid"
+    command -v gdb >/dev/null || { sudo apt-get update; sudo apt-get install -y gdb; } >/dev/null 2>&1 || true
+    pid=$(pgrep -f qemu-system | head -1 || true); echo "gdb: $(command -v gdb || true) pid=$pid"
     sudo sh -c "gdb -p $pid -batch -ex 'set pagination off' -ex 'handle all nostop noprint pass' -ex 'handle SIGSEGV SIGABRT SIGILL SIGBUS SIGFPE stop print pass' -ex c -ex bt -ex 'x/6i \$pc' -ex c -ex bt -ex c -ex bt" > /tmp/gdb.txt 2>&1 &
     adb logcat > /tmp/logcat.txt 2>&1 &
   fi
