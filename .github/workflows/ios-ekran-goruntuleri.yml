@@ -143,7 +143,7 @@ on:
           - bildirim
           - asc
       asc_islem:
-        description: 'tur=asc için: durum | surum-hazirla | diller (bütün mağaza dilleri) | ekran-yukle | birincil-dil | build-bagla | incelemeye-gonder | ulkeler | ulkeler-ac | icloud-durum | icloud-ac'
+        description: 'tur=asc için: durum | surum-hazirla | diller (bütün mağaza dilleri) | ekran-yukle | birincil-dil | build-bagla | incelemeye-gonder | ulkeler | ulkeler-ac | icloud-durum | icloud-ac | uzanti-durum | uzanti-ac'
         type: choice
         required: false
         default: 'durum'
@@ -159,6 +159,8 @@ on:
           - ulkeler
           - ulkeler-ac
           - icloud-ac
+          - uzanti-durum
+          - uzanti-ac
       asc_surum:
         description: 'tur=asc için sürüm (boş = app.json)'
         required: false
@@ -770,7 +772,30 @@ jobs:
           run-id: ${{ inputs.asc_saat_run_id }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
 
+      # Yeni uzanti kimliginin imza kaydi (scripts/eas-uzanti-imzasi.js); yayin derlemesi de ayni betigi kosar.
+      - name: 🚀 EAS CLI
+        if: ${{ startsWith(inputs.asc_islem, 'uzanti-') }}
+        uses: expo/expo-github-action@5273c2136bd09c2a341fe3340d3e767ce5a13015 # 9.0.2
+        with:
+          eas-version: 20.1.0
+          token: ${{ secrets.EXPO_TOKEN }}
+
+      - name: 🔏 Uzantı imza kaydı
+        if: ${{ startsWith(inputs.asc_islem, 'uzanti-') }}
+        env:
+          ISLEM: ${{ inputs.asc_islem }}
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+          EXPO_ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          EXPO_ASC_ISSUER_ID: ${{ secrets.ASC_KEY_ISSUER_ID }}
+          EXPO_APPLE_TEAM_ID: 5486BAC22V
+          EXPO_APPLE_TEAM_TYPE: INDIVIDUAL
+        run: |
+          printf '%s' "$ASC_API_KEY" > "$RUNNER_TEMP/asc.p8"
+          trap 'rm -f "$RUNNER_TEMP/asc.p8"' EXIT
+          EXPO_ASC_API_KEY_PATH="$RUNNER_TEMP/asc.p8" node scripts/eas-uzanti-imzasi.js "${ISLEM#uzanti-}"
+
       - name: 🏪 İşlem
+        if: ${{ !startsWith(inputs.asc_islem, 'uzanti-') }}
         env:
           ISLEM: ${{ inputs.asc_islem }}
           SURUM: ${{ inputs.asc_surum }}

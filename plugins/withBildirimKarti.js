@@ -5,9 +5,9 @@
  * dugmeleri SISTEM cizer; uzanti yalniz basili tutunca/asagi cekince gorunen govdeyi cizer.
  * Uzanti yoksa ya da yuklenemezse sistem ekli resmi ve yaziyi gosterir (duz dusus).
  *
- * BAYRAK: `app.json` → `etkin`. Yeni hedef yeni paket kimligi + imza profili ister; kimlik
- * EAS'e yazilmadan acilirsa iOS yayin derlemesi DUSER. `NAMAZ_IOS_BILDIRIM=1` imzasiz
- * simulator derlemesinde ezer (EAS sunucusunda yoktur).
+ * BAYRAK: `app.json` → `etkin`. Yeni hedef yeni paket kimligi + imza profili ister: yayin
+ * derlemesi once `scripts/eas-uzanti-imzasi.js ac` kosar, kurulamazsa bayragi o derleme icin
+ * kapatir. `NAMAZ_IOS_BILDIRIM=1`/`0` simulator derlemelerinde ezer (EAS sunucusunda yoktur).
  */
 const fs = require('fs');
 const path = require('path');
