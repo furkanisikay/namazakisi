@@ -505,17 +505,7 @@ sleep 30
 BELLEK_IZI=$!
 adb logcat -v time '*:W' > "$CIKIS/logcat.txt" 2>/dev/null &
 LOGCAT_IZI=$!
-# Dokum dosyasinda ortam degiskenleri de durur: artifact'a KONMAZ, yalniz yigin izi yazilir.
-cokme_izi() {
-  kill "$BELLEK_IZI" "$LOGCAT_IZI" 2>/dev/null || true
-  local lldb dokum
-  lldb=$(compgen -c lldb | grep -E '^lldb(-[0-9]+)?$' | sort -V | tail -1 || true)
-  find /tmp/android-* -name '*.dmp' 2>/dev/null | head -3 | while read -r dokum; do
-    echo "[cokme] $(basename "$dokum")"
-    [ -n "$lldb" ] && timeout 120 "$lldb" -b -c "$dokum" -o 'thread info' -o 'bt 40' -o 'image list -g' 2>&1 | grep -vE '^\(lldb\)' | head -90
-  done || true
-}
-trap cokme_izi EXIT
+trap 'kill "$BELLEK_IZI" "$LOGCAT_IZI" 2>/dev/null || true' EXIT
 
 export PATH="$HOME/.maestro/bin:$PATH"
 for tema in "${TEMALAR[@]}"; do
