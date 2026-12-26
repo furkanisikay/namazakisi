@@ -16,7 +16,7 @@ Ne zaman okunur: `NamazRehberiSayfasi`, `assets/rehber/`, `scripts/rehber/` ya d
 - **Kılınış kartları niyet adımında duruş şeridinin yerindedir** (`body.sorar`), sonra rekât düğmesinden açılır. Geç yetişene tek soru sorulur: hangi rekâtta yetişti; kendi başına kılacakları aynı satırda görünür.
 - **"Yanıldım" her adımda başlığın yanındadır** (niyet ve cenaze dışında). Önce bulunulan duruşta olabilecek yanılmalar gelir (`secim.js > SIMDIKI`), kalanı altta. Yanılma listesine madde eklenirse `YANILMA`'ya resmi, `SIMDIKI`'ye duruşu yazılır.
 - En çok basılan düğme (oynat) altta ortadadır; ses ve hız yanlarda, önceki ve sonraki onun iki yanında. Ses açık gelir, Camideyken kapalı; ilk seste kimin okuduğu (`sesliOkunan`) bildirilir.
-- Yazı boyu üç kademedir (`RehberTercihi.boy`), yalnız okunan metni büyütür.
+- Yazı boyu üç kademedir (`RehberTercihi.boy`), yalnız okunan metni büyütür. Metni büyütme düğmesi sahneyi kapatır, okuma alanı boşalan yeri doldurur: `#oku` kuralı değişince büyütülmüş hâle de bak (`#panel>#oku` özgüllüğü `.buyuk #oku`yu ezer).
 - Küçük resimler (`serit-*` duruşlar, `yakin-*` baş, el ve ayak, `kart-*` kılınış) sahnenin kendi figüründen çekilir; `kaynak/` altında kullanılmayan dosya bırakma, özeti pakete girer.
 - Sayfanın istediği her metin sözlükte olmalı, yoksa ekranda "undefined" yazar. Nöbetçi: `namazRehberi.test.ts`.
 
