@@ -8,21 +8,35 @@ appId: com.furkanisikay.namazakisi
 - runFlow: _acilis.yaml
 - scrollUntilVisible:
     element:
-      text: "(Namaz rehberi|Prayer guide)"
+      text: "(Namaz rehberi|Prayer guide|Tesbihat|Tasbih)"
     direction: DOWN
     timeout: 30000
     waitToSettleTimeoutMs: 1500
 - takeScreenshot: ozk/90-rehber-ana-ekran
-- tapOn: "(Namaz rehberi|Prayer guide)"
+# süren vakit kılındıysa bağlantı "Tesbihat"tır ve rehber tesbihatta açılır
+- tapOn: "(Namaz rehberi|Prayer guide|Tesbihat|Tasbih)"
 - extendedWaitUntil:
     visible: "(Oynat|Play)"
     timeout: 60000
 - extendedWaitUntil:
     notVisible: "(Sahne hazırlanıyor|Preparing the scene)"
     timeout: 180000
+- runFlow:
+    when:
+      notVisible: "(Farz|Fard).*"
+    commands:
+      - tapOn: "(Tesbihat|Tasbih)"
+      - waitForAnimationToEnd:
+          timeout: 20000
+      - tapOn: "(Öğle|Dhuhr).*"
+      - waitForAnimationToEnd:
+          timeout: 20000
+- tapOn: "(Farz|Fard).*"
+- waitForAnimationToEnd:
+    timeout: 20000
 - takeScreenshot: ozk/91-rehber-acilis
 # niyet adımında kılınış resimli kartlardan seçilir; geç yetişen rekâtını, kalanı da görür
-- tapOn: "(Geç yetiştim|Joined late)"
+- tapOn: ".*(Geç yetiştim|Joined late)"
 - waitForAnimationToEnd:
     timeout: 20000
 - takeScreenshot: ozk/91a-rehber-gec-yetisen
@@ -89,11 +103,11 @@ appId: com.furkanisikay.namazakisi
 # cemaate sonradan katılan: kaçıncı rekâtta yetiştiğini seçer
 - scrollUntilVisible:
     element:
-      text: "(Geç yetiştim|Joined late)"
+      text: ".*(Geç yetiştim|Joined late)"
     direction: DOWN
     timeout: 60000
 - takeScreenshot: ozk/94a-rehber-merak-edilenler
-- tapOn: "(Geç yetiştim|Joined late)"
+- tapOn: ".*(Geç yetiştim|Joined late)"
 - waitForAnimationToEnd:
     timeout: 20000
 - takeScreenshot: ozk/94b-rehber-sonradan

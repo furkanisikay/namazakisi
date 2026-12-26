@@ -147,7 +147,7 @@ const N33 = 33, tane = Array.from({ length: N33 }, (_, i) => { const u = (i + .5
 const kilinisVar = () => H.b.imam && H.namaz !== 'cenaze', kilinisi = () => uyanMi(H.b, S) ? (S.yetisme && yetismeler(H.namaz, H.b).length ? 2 : 1) : 0;
 function kilinis(k = kilinisi()) {
   if (!kilinisVar()) return ''; const y = H.tur < 2 ? yetismeler(H.namaz, H.b) : [];
-  const kart = (i, ad) => `<button class="kart" data-imam="${i}" aria-pressed="${i === k}"><span class="res3" style="background-image:url(${KART[H.cins][i]})">${i ? `<em>${M.kisi.siz}</em>` : ''}</span><span>${ad}</span></button>`;
+  const kart = (i, ad) => `<button class="kart" data-imam="${i}" aria-pressed="${i === k}"><span class="res3" style="background-image:url(${KART[H.cins][i]})">${i ? `<em aria-hidden="true">${M.kisi.siz}</em>` : ''}</span><span>${ad}</span></button>`;
   return `<div class="kartlar" role="group" aria-label="${M.secim.nasil}">${[...(H.b.imam === 'olur' ? [kart(0, M.secim.yalniz)] : []), kart(1, M.secim.uyan), ...(y.length ? [kart(2, M.secim.gec)] : [])].join('')}</div>` + (k === 2 ? yetisSec(y) : k ? `<p class="ipnot">${cizgi(NIK.cemaat)}${M.secim.uyanNot}</p>` : '');
 }
 /** İmamın rekâtları: yetiştiğiniz kareye basılır; kaçanlar sönük, imamla kılınanlar dolu, sonra tek başınıza kılacaklarınız çerçeveli. */
