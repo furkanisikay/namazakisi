@@ -117,7 +117,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
         tarih: '2026-12-26',
         baslik: 'Bildirimleriniz vaktin gökyüzüyle geliyor',
         aciklama:
-            'Asıl haber büyük yazılır, yanında o vaktin gökyüzü durur. Ne olduğunu okumadan anlarsınız.',
+            'Bildirimin yanında o vaktin gökyüzü durur. Basılı tutunca kart açılır, asıl haber büyük yazılır.',
         detayAciklama: 'Vakit girişi, hatırlatma, cuma, sahur ve gün sonu bildirimleri aynı düzeni kullanır.',
         ikon: 'image',
         kartGoster: false,
@@ -129,7 +129,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
             en: {
                 baslik: 'Notifications with the sky of each prayer',
                 aciklama:
-                    'The main message is shown in large text next to the sky of that time of day, so you understand it at a glance.',
+                    'The sky of that time of day sits next to the notification. Touch and hold to open the card with the main message in large text.',
                 detayAciklama: 'Prayer times, reminders, Friday, suhoor and end-of-day notifications share the same layout.',
                 detaylar: ['Touch and hold a notification to enlarge the picture; the "I’ve prayed" button sits right below it'],
             },
