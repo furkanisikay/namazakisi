@@ -64,6 +64,14 @@ appId: com.furkanisikay.namazakisi
 - takeScreenshot: ozk/96s3-rehber-donus-ilerledi
 - tapOn: "(Durdurun|Durdur|Pause)"
 - tapOn: "(Ses açık|Voice)"
+# niyette duruş şeridi yoktur (yerini kılınış seçimi alır): anlatım ilerlemediyse sonraki adıma geçilir
+- runFlow:
+    when:
+      visible: "(Nasıl kılıyorsunuz|How are you praying|İmamla ilk hangi|In which rak).*"
+    commands:
+      - tapOn: "(Sonraki|Next)"
+      - waitForAnimationToEnd:
+          timeout: 20000
 # WebView ekran dışındaki duruşu ağaca koymaz: önce şerit kaydırılır
 - swipe:
     start: 90%, 76%
