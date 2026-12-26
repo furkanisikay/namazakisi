@@ -99,7 +99,7 @@ const stil = StyleSheet.create({
   sozUst: { flexDirection: 'row', alignItems: 'center', gap: 8, minHeight: 44 },
   an: { color: SAHNE_RENKLERI.altin, fontSize: 14, fontWeight: '600' },
   paylas: { marginStart: 'auto', width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
-  arapca: { color: SAHNE_RENKLERI.metin, fontSize: 24, lineHeight: 48, writingDirection: 'rtl' },
+  arapca: { color: SAHNE_RENKLERI.metin, fontSize: 24, lineHeight: 60, paddingBottom: 8, writingDirection: 'rtl' },
   okunus: { color: SAHNE_RENKLERI.ikincil, fontSize: 15, lineHeight: 22, marginTop: 8 },
   anlam: { color: SAHNE_RENKLERI.metin, fontSize: 18, lineHeight: 26, fontWeight: '600', marginTop: 8 },
   kaynak: { color: SAHNE_RENKLERI.ikincil, fontSize: 12, lineHeight: 17, marginTop: 8 },

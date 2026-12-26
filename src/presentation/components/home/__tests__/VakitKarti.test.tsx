@@ -139,12 +139,12 @@ describe('VakitKarti Bileşeni', () => {
         sahne="oda"
         soz={{ an: 'Bu vakit secdede', anlam: 'Yüce Rabbimi tenzih ederim', okunus: 'Sübhâne rabbiye’l-a’lâ' }}
         onSoz={onSoz}
-        sahneEylemi={{ metin: 'Fâtiha’da siz söylerken', ikon: 'comment-dots', onPress }}
+        sahneEylemi={{ metin: 'Siz Fâtiha’yı okurken Allah ne buyuruyor', ikon: 'comment-dots', onPress }}
       />,
     );
     expect(getByTestId('soz-sahnesi-oda')).toBeTruthy();
     fireEvent.press(getByText('Yüce Rabbimi tenzih ederim'));
-    fireEvent.press(getByText('Fâtiha’da siz söylerken'));
+    fireEvent.press(getByText('Siz Fâtiha’yı okurken Allah ne buyuruyor'));
     expect(onSoz).toHaveBeenCalledTimes(1);
     expect(onPress).toHaveBeenCalledTimes(1);
     expect(queryByText(/puan|seri/i)).toBeNull();

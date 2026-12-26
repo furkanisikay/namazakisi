@@ -42,7 +42,7 @@ export const AN_TR: Readonly<Record<string, string>> = {
 /** Söz sahnelerinin Türkçe cümleleri; öbür diller sözlükteki yalın karşılığa düşer (`namazSozu.ts`). */
 export const SAHNE_TR = {
   baslik: 'Namazda söyledikleriniz',
-  konusma: 'Fâtiha’da siz söylerken',
+  konusma: 'Siz Fâtiha’yı okurken Allah ne buyuruyor',
   dunEksik: 'Dün eksik kaldı',
   kapiAcik: 'Kapı açık',
   kapiAcildi: 'Artık ne söylediğinizi biliyorsunuz',

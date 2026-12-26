@@ -52,5 +52,8 @@ kare ana-ekranda
 dugme=$(yeri 'widget_kildim_dugme')
 if [ -z "$dugme" ]; then echo "UYARI: kutuda Kildim dugmesi yok"; exit 1; fi
 adb shell input tap $dugme
-sleep 10
-kare kildim-sonrasi
+basildi=$SECONDS
+for sn in 3 10 25 45; do
+  while [ $((SECONDS - basildi)) -lt $sn ]; do sleep 1; done
+  kare kildim-$sn-sn
+done

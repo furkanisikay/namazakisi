@@ -250,8 +250,9 @@ function suankiVakitAdi(simdi = new Date()) {
     return bulunan[0] === 'Güneş' ? null : bulunan[0];
 }
 
+/** Tarihler birbirinden ayrı günlerdir; ilk yazılan en eskidir. */
 const kazanilmisRozetler = (idler) =>
-    JSON.stringify(idler.map((rozetId) => ({ rozetId, kazanildiMi: true, kazanilmaTarihi: new Date().toISOString() })));
+    JSON.stringify(idler.map((rozetId, i) => ({ rozetId, kazanildiMi: true, kazanilmaTarihi: new Date(Date.now() - (idler.length - 1 - i) * 7 * 86400000 - 4 * 86400000).toISOString() })));
 
 function ozellikTohumVerisi({ varyant = 'ozellik', tema = 'acik' } = {}) {
     if (!VARYANTLAR.includes(varyant)) throw new Error(`Bilinmeyen tohum varyanti: ${varyant}`);
@@ -327,7 +328,7 @@ function ozellikTohumVerisi({ varyant = 'ozellik', tema = 'acik' } = {}) {
     });
 
     // 25 gunluk seri ve 124 namazla ayni hikaye.
-    if (varyant === 'soz') depo.rozet_verileri = kazanilmisRozetler(['ilk_adim', 'aliskanlik_ustasi', 'yuz_namaz']);
+    if (varyant === 'soz') depo.rozet_verileri = kazanilmisRozetler(['ilk_adim', 'yuz_namaz', 'aliskanlik_ustasi']);
 
     if (varyant === 'kildim' || varyant === 'soz') {
         // Samimiyet karesi: o anki vakit KILINMAMIS olsun ki akis "Kıldım"a basip duayi

@@ -330,14 +330,14 @@ export const rehber = {
       amin: 'Allahım, kabul eyle.',
       ruku: 'Büyük Rabbimi her eksiklikten uzak tutarım.',
       semi: 'Allah, kendisine hamdedeni işitir.',
-      rabbena: 'Rabbimiz! Hamd yalnız sanadır.',
+      rabbena: 'Rabbimiz, hamd yalnız sanadır.',
       secde: 'Yüce Rabbimi her eksiklikten uzak tutarım.',
       tahiyyat:
         'Bütün övgüler, dualar ve güzel sözler Allah içindir. Ey Peygamber! Allah’ın selamı, rahmeti ve bereketi senin üzerine olsun. Selam bize ve Allah’ın iyi kullarına olsun.',
       sehadet: 'Şahitlik ederim ki Allah’tan başka ilah yoktur. Yine şahitlik ederim ki Muhammed O’nun kulu ve elçisidir.',
       salli: 'Allahım! İbrâhim’e ve ailesine rahmet ettiğin gibi Muhammed’e ve ailesine de rahmet et. Sen övülmeye layıksın, şanı yüce olansın.',
       barik: 'Allahım! İbrâhim’e ve ailesine bereket verdiğin gibi Muhammed’e ve ailesine de bereket ver. Sen övülmeye layıksın, şanı yüce olansın.',
-      rabbenaAtina: 'Rabbimiz! Bize dünyada iyilik, âhirette de iyilik ver ve bizi ateş azabından koru.',
+      rabbenaAtina: 'Rabbimiz, bize dünyada iyilik, âhirette de iyilik ver ve bizi ateş azabından koru.',
       rahmetinle: 'Ey merhametlilerin en merhametlisi, bunu rahmetinle ver.',
       selam: 'Allah’ın selamı ve rahmeti üzerinize olsun.',
       kunut1:
@@ -380,7 +380,7 @@ export const rehber = {
       tercuman: 'Allahım! Seni eksikliklerden uzak tutarız, sen yücesin, senden başka ilah yoktur. Affınla bizi ateşten koru.',
       ismiazam: 'Allah güzel isimleriyle anılır: güzel, yakın, dualara karşılık veren, esirgeyen, bağışlayan.',
       ismiazamDua: 'Ey göklerin ve yerin Rabbi! Bütün bu isimlerin hakkı için senden Muhammed’e ve ailesine rahmet etmeni isterim.',
-      gufraneke: 'Rabbimiz! Senden bağışlanma dileriz, dönüş sanadır.',
+      gufraneke: 'Rabbimiz, senden bağışlanma dileriz, dönüş sanadır.',
     },
     bilgi: {
       baslik: 'Kaynaklar ve notlar',

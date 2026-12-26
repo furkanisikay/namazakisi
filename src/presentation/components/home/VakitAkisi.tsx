@@ -253,15 +253,6 @@ export const VakitAkisi = React.memo<VakitAkisiProps>(({
                                         </Text>
                                     </View>
 
-                                    {/* Sağ Kısım: Puan Göstergesi ve İkon */}
-                                    {!tamamlandi && !pasifMi && (
-                                        <View className="px-1.5 py-0.5 rounded-full"
-                                            style={{ backgroundColor: renkler.birincil + '15' }}>
-                                            <Text className="text-[10px] font-bold" style={{ color: renkler.birincil }}>
-                                                +{PUAN_DEGERLERI.namaz_kilindi}
-                                            </Text>
-                                        </View>
-                                    )}
                                     {ikonKodu ? (
                                         <VakitIkonu
                                             kod={ikonKodu}

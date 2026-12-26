@@ -13,9 +13,11 @@ import {
   Easing,
 } from 'react-native';
 import FontAwesome5 from '@expo/vector-icons/FontAwesome5';
+import Svg, { Circle, Defs, LinearGradient as SvgGradient, Stop } from 'react-native-svg';
 import { useRenkler } from '../../core/theme';
 import { ROZET_RENKLERI } from '../../core/constants/UygulamaSabitleri';
 import { RozetDetay, RozetSeviyesi, rozetMetni } from '../../core/types/SeriTipleri';
+import { SAHNE_RENKLERI } from './namazSozu/kediGorselleri';
 import { useDonguAcik, useDonguAnimasyonu } from './hareket/dongu';
 import { bicim, metin } from '../../core/dil/aktifDil';
 import { useMetin } from '../hooks/useMetin';
@@ -67,6 +69,30 @@ const ROZET_IKONLARI: Record<string, string> = {
 const rozetIkonuAl = (emojiIkon: string): string => {
   return ROZET_IKONLARI[emojiIkon] || 'award';
 };
+
+const DILIMLER = Array.from({ length: 16 }, (_, i) => (i * Math.PI) / 8);
+
+/** Dilimli maden madalyon: seviyenin rengi kenarda, rozetin simgesi koyu minede. Kilitliyken soluk durur. */
+const RozetMadalyonu: React.FC<{ ikon: string; renk: string; kazanildi: boolean }> = ({ ikon, renk, kazanildi }) => (
+  <View className="w-16 h-16 items-center justify-center mr-3" style={{ opacity: kazanildi ? 1 : 0.35 }}>
+    <Svg width={64} height={64} viewBox="0 0 64 64" style={{ position: 'absolute' }}>
+      <Defs>
+        <SvgGradient id={`maden${renk.slice(1)}`} x1="0" y1="0" x2="1" y2="1">
+          <Stop offset="0" stopColor="#ffffff" />
+          <Stop offset="0.45" stopColor={renk} />
+          <Stop offset="1" stopColor="#5b4630" />
+        </SvgGradient>
+      </Defs>
+      {DILIMLER.map((a) => (
+        <Circle key={a} cx={32 + 25 * Math.cos(a)} cy={32 + 25 * Math.sin(a)} r={5.6} fill={renk} stroke="#5b463066" strokeWidth={0.6} />
+      ))}
+      <Circle cx={32} cy={32} r={25.5} fill={`url(#maden${renk.slice(1)})`} />
+      <Circle cx={32} cy={32} r={20} fill={SAHNE_RENKLERI.zemin} stroke="#5b4630" strokeWidth={1} />
+      <Circle cx={32} cy={32} r={17.6} fill="none" stroke={renk} strokeWidth={0.8} strokeDasharray="1.4 2.6" />
+    </Svg>
+    <FontAwesome5 name={ikon} size={18} color={renk} solid />
+  </View>
+);
 
 /**
  * Rozet Karti Komponenti
@@ -138,32 +164,7 @@ export const RozetKarti: React.FC<RozetKartiProps> = ({ rozet }) => {
         />
       )}
 
-      {/* Ikon container */}
-      <View
-        className="w-14 h-14 rounded-full items-center justify-center mr-3 border-2"
-        style={{
-          backgroundColor: rozet.kazanildiMi
-            ? `${seviyeRengi}20`
-            : renkler.sinir,
-          borderColor: rozet.kazanildiMi ? seviyeRengi : 'transparent',
-        }}
-      >
-        {rozet.kazanildiMi ? (
-          <FontAwesome5
-            name={rozetIkonuAl(rozet.ikon)}
-            size={24}
-            color={seviyeRengi}
-            solid
-          />
-        ) : (
-          <FontAwesome5
-            name="lock"
-            size={24}
-            color={renkler.metinIkincil}
-            style={{ opacity: 0.3 }}
-          />
-        )}
-      </View>
+      <RozetMadalyonu ikon={rozetIkonuAl(rozet.ikon)} renk={seviyeRengi} kazanildi={rozet.kazanildiMi} />
 
       {/* Bilgiler */}
       <View className="flex-1">

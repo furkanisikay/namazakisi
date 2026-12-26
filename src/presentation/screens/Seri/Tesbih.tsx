@@ -15,7 +15,7 @@
  * Boncuk sayısı/durak aralığı kuralı referansta YOK, tasarım spec §1'de
  * kapatıldı (60/90 günlük hedefler 21 boncuklu şeride sığmaz):
  *   boncukSayisi = hedefGun === null ? 33 : min(hedefGun, 33)
- *   gunPerBoncuk = hedefGun === null ? 1 : ceil(hedefGun / boncukSayisi)
+ *   dolu = floor(mevcutSeri * boncukSayisi / hedefGun)  (hedef günde hepsi dolar)
  *   durakAraligi = boncukSayisi > 21 ? 11 : 7
  */
 import React, { useMemo } from 'react';
@@ -100,10 +100,9 @@ export const Tesbih: React.FC<TesbihProps> = ({ mevcutSeri, hedefGun, hedefAdi }
   const m = useMetin().seri.tesbih;
 
   const boncukSayisi = hedefGun === null ? MAKS_BONCUK : Math.min(hedefGun, MAKS_BONCUK);
-  const gunPerBoncuk = hedefGun === null ? 1 : Math.ceil(hedefGun / boncukSayisi);
   const durakAraligi = boncukSayisi > DURAK_ARALIGI_ESIGI ? 11 : 7;
   const doluBoncukSayisi =
-    hedefGun === null ? boncukSayisi : Math.min(boncukSayisi, Math.floor(mevcutSeri / gunPerBoncuk));
+    hedefGun === null ? boncukSayisi : Math.min(boncukSayisi, Math.floor((mevcutSeri * boncukSayisi) / hedefGun));
 
   const { merkezler, duraklar, imameX } = useMemo(
     () => tesbihGeometrisiHesapla(boncukSayisi, durakAraligi),

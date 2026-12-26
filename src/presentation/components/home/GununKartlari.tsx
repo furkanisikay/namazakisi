@@ -154,7 +154,7 @@ const TesrikKarti: React.FC<{ sira: number; one: boolean }> = ({ sira, one }) =>
             <Text
                 testID="tesrik-arapca"
                 accessibilityLanguage="ar"
-                style={{ fontSize: 23, lineHeight: 44, marginTop: 8, textAlign: 'center', writingDirection: 'rtl', color: renkler.metin }}
+                style={{ fontSize: 23, lineHeight: 44, paddingBottom: 10, marginTop: 8, textAlign: 'center', writingDirection: 'rtl', color: renkler.metin }}
             >
                 {OKUMALAR.tesrik.map((s) => s.ar).join(' ')}
             </Text>

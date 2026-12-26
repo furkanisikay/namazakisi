@@ -1,5 +1,6 @@
 import type { ImageSourcePropType } from 'react-native';
 import { NamazAdi } from '../../../core/constants/UygulamaSabitleri';
+import type { KapiId } from '../../../core/namazSozu/namazSozu';
 
 /** otur: kedi kapıda çağırır. oda: namaz kılındı, kedi yok. uyku: dün eksik kaldı. */
 export type KediSahnesi = 'otur' | 'oda' | 'uyku';
@@ -21,6 +22,19 @@ export function kediGorseli(sahne: KediSahnesi, vakit: string): ImageSourcePropT
   if (sahne === 'uyku') return UYKU[zaman];
   return OTUR[vakit] ?? OTUR[NamazAdi.Ogle]!;
 }
+
+/** Açılan her kapının ardında ayrı bir manzara vardır. */
+export const KAPI_GORSELLERI: Readonly<Record<KapiId | 'kapali', ImageSourcePropType>> = {
+  secde: require('../../../../assets/kapi/secde.webp'),
+  ruku: require('../../../../assets/kapi/ruku.webp'),
+  fatiha: require('../../../../assets/kapi/fatiha.webp'),
+  tahiyyat: require('../../../../assets/kapi/tahiyyat.webp'),
+  salavat: require('../../../../assets/kapi/salavat.webp'),
+  dua: require('../../../../assets/kapi/dua.webp'),
+  baslangic: require('../../../../assets/kapi/baslangic.webp'),
+  selam: require('../../../../assets/kapi/selam.webp'),
+  kapali: require('../../../../assets/kapi/kapali.webp'),
+};
 
 /** Fotoğrafın üstündeki yazı renkleri; zemin temadan bağımsız koyudur. */
 export const SAHNE_RENKLERI = { zemin: '#0b1020', metin: '#ffffff', ikincil: '#ffffffd9', altin: '#f4cd84', cip: '#0b1020b3' } as const;

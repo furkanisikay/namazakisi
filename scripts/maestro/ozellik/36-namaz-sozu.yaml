@@ -22,8 +22,12 @@ appId: com.furkanisikay.namazakisi
       id: "fatiha-konusmasi"
     timeout: 20000
     optional: true
-- waitForAnimationToEnd:
-    timeout: 6000
+# Karsiliklar tek tek belirir; aralarinda ekran durur, animasyon beklemek yetmez.
+- extendedWaitUntil:
+    visible:
+      id: "yalniz-bekleme"
+    timeout: 9000
+    optional: true
 - takeScreenshot: ozk/36-soz-fatiha
 - stopRecording
 - tapOn:
