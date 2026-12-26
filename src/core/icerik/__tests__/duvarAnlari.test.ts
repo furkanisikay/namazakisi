@@ -68,6 +68,7 @@ describe('duvar kâğıdı anları', () => {
     expect(anSec(60, p, NATIVE_DURUM_YOK)).toBe('cuma');
     expect(anSec(60, p, { namazda: 70, camide: null, camideCuma: false })).toBe('cuma');
     expect(anSec(60, p, { namazda: 70, camide: 70, camideCuma: false })).toBe('cuma');
+    expect(anSec(10, p, { namazda: 70, camide: null, camideCuma: false })).toBe('namazda');
     expect(anSec(10, p, { namazda: null, camide: 70, camideCuma: false })).toBe('camide');
     expect(anSec(100, p, { namazda: 70, camide: 70, camideCuma: false })).toBeNull();
   });
