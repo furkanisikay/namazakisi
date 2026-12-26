@@ -516,13 +516,6 @@ export PATH="$HOME/.maestro/bin:$PATH"
 for tema in "${TEMALAR[@]}"; do
   HEDEF="$CIKIS/${PROFIL}-${tema}"
   mkdir -p "$HEDEF"
-  # GECICI TANI
-  if [ ! -f /tmp/gdb.txt ]; then
-    command -v gdb >/dev/null || { sudo apt-get update; sudo apt-get install -y gdb; } >/dev/null 2>&1 || true
-    pid=$(pgrep -f qemu-system | head -1 || true); echo "gdb: $(command -v gdb || true) pid=$pid"
-    sudo sh -c "gdb -p $pid -batch -ex 'set pagination off' -ex 'handle all nostop noprint pass' -ex 'handle SIGSEGV SIGABRT SIGILL SIGBUS SIGFPE stop print pass' -ex c -ex bt -ex 'x/6i \$pc' -ex c -ex bt -ex c -ex bt" > /tmp/gdb.txt 2>&1 &
-    adb logcat > /tmp/logcat.txt 2>&1 &
-  fi
   for akis in scripts/maestro/ozellik/[0-9]*.yaml; do
     # AKIS_FILTRESI (workflow girdisi `akis_filtresi`): yalniz uyan akislar — tek ekran
     # icin 3,5 saatlik turu beklememek. Bos = hepsi (varsayilan davranis birebir).
@@ -546,8 +539,7 @@ for tema in "${TEMALAR[@]}"; do
     maestro test "$akis" || echo "UYARI: $akis tamamlanamadi ($PROFIL/$tema)"
     # Emulator sessizce oldurulduyse neden (bellek / cokme) yalniz makine gunlugunde gorunur.
     if ! adb get-state >/dev/null 2>&1; then
-      echo "UYARI: emulator dustu"; free -m
-      echo "--- gdb"; tail -120 /tmp/gdb.txt; echo "--- logcat"; tail -60 /tmp/logcat.txt
+      echo "UYARI: emulator dustu"
       # `saat_kur` cihazi sonsuza dek beklerdi.
       exit 1
     fi
