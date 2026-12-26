@@ -145,16 +145,30 @@ async function bolum(ad, fn) {
         // Izin ilk acilista verilir; plan izinliyken yeniden kurulsun.
         await s.yenidenBaslat();
         await bekle(10000);
-        // Bant ~5 sn durur; agactan beklemek yavas → dakikada bir gelen hatirlatma yakalanana dek asagi cekilir.
-        // Bant yokken cekmek yalniz sayfayi oynatir. Her turun karesi saklanir, bildirimli olan elle secilir.
-        for (let i = 0; i < 30; i++) {
-            s.idb('ui', 'swipe', '220', '100', '220', '500', '--duration', '0.4');
-            await bekle(1200);
-            cek(`60-bildirim-${String(i).padStart(2, '0')}`);
-        }
         s.idb('ui', 'button', 'LOCK');
         await bekle(75000);
-        cek('61-bildirim-kilit');
+        cek('60-bildirim-kilit');
+        await s.yenidenBaslat();
+        await bekle(8000);
+        // Bant ~5 sn durur; agactan beklemek yavas → dakikada bir gelen hatirlatma yakalanana dek asagi cekilir.
+        // Bant yokken cekmek yalniz sayfayi oynatir. Acilan kart kareyi belirgin buyutur (ana ekran ~340 KB).
+        const acikMi = (ad) => fs.statSync(path.join(cikis, `${ad}.png`)).size > 430000;
+        let acildi = false;
+        for (let i = 0; i < 60 && !acildi; i++) {
+            s.idb('ui', 'swipe', '220', '100', '220', '500', '--duration', '0.4');
+            await bekle(1200);
+            cek('61-bildirim-acik');
+            if (!acikMi('61-bildirim-acik')) continue;
+            await bekle(3500);
+            cek('61-bildirim-acik');
+            acildi = acikMi('61-bildirim-acik');
+        }
+        if (acildi) {
+            // Dugmeyi sistem cizer, yeri kartin boyuyla sabittir. Basis kaydi tani/depo'daki gun kaydindan okunur.
+            s.idb('ui', 'tap', '220', '270');
+            await bekle(6000);
+            cek('62-bildirim-kildim');
+        } else console.error('UYARI: bildirim yakalanamadi');
         // Bildirim gelmediyse sebep burada: uygulamanin kendi gunlugu, sistemin bekleyen listesi ve teslim kaydi.
         const kap = s.simctl('get_app_container', UDID || 'booted', BUNDLE, 'data').trim();
         const tani = path.join(cikis, 'tani');
