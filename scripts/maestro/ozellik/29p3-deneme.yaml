@@ -1,0 +1,7 @@
+# tohum: ozellik
+# geçici deneme: emülatörü donduran ekranı ayırmak için
+appId: com.furkanisikay.namazakisi
+---
+- runFlow: _deneme.yaml
+- runFlow: _deneme.yaml
+- runFlow: _deneme.yaml
