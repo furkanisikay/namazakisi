@@ -1,6 +1,8 @@
 /** Rehberdeki duaların yapay sesi (`assets/rehber/ses`); adlar `satirSesi`'nden. Hoca kaydı gelince aynı adlı dosyayı değiştirmek yeter. */
 export const DUA_SESLERI: Record<string, number> = {
   'tekbir-1': require('../../../assets/rehber/ses/tekbir_1.mp3'),
+  'tekbir-2': require('../../../assets/rehber/ses/tekbir_2.mp3'),
+  'tekbir-3': require('../../../assets/rehber/ses/tekbir_3.mp3'),
   'subhaneke-1': require('../../../assets/rehber/ses/subhaneke_1.mp3'),
   'subhaneke-2': require('../../../assets/rehber/ses/subhaneke_2.mp3'),
   'subhaneke-3': require('../../../assets/rehber/ses/subhaneke_3.mp3'),
