@@ -26,22 +26,22 @@ export const seri = {
 
   /** Rozetler (`ROZET_TANIMLARI`, kimlikle). */
   rozetler: {
-    ilk_adim: { ad: 'İlk Adım', aciklama: 'İlk haftayı tamamladınız!', kosul: '7 günlük seri' },
+    ilk_adim: { ad: 'İlk Adım', aciklama: 'İlk haftayı tamamladınız.', kosul: '7 günlük seri' },
     aliskanlik_ustasi: {
       ad: 'Alışkanlık Ustası',
-      aciklama: '21 gün - alışkanlık oluşturma süresi tamamlandı!',
+      aciklama: '21 gün kesintisiz namaz kıldınız.',
       kosul: '21 günlük seri',
     },
-    kararlilik: { ad: 'Kararlı', aciklama: '60 gün kesintisiz namaz kıldınız!', kosul: '60 günlük seri' },
-    efsane: { ad: 'Efsane', aciklama: '90 gün - üstün kararlılık gösterdiniz!', kosul: '90 günlük seri' },
+    kararlilik: { ad: 'Kararlı', aciklama: '60 gün kesintisiz namaz kıldınız.', kosul: '60 günlük seri' },
+    efsane: { ad: 'Efsane', aciklama: '90 gün kesintisiz namaz kıldınız.', kosul: '90 günlük seri' },
     toparlanma_ustasi: {
       ad: 'Toparlanma Ustası',
-      aciklama: '3 kez toparlanma modunu başarıyla tamamladınız!',
+      aciklama: '3 kez toparlanma modunu başarıyla tamamladınız.',
       kosul: '3 kez toparlanma',
     },
-    mukemmeliyetci: { ad: 'Mükemmeliyetçi', aciklama: '30 gün boyunca 5/5 namaz kıldınız!', kosul: '30 gün 5/5 namaz' },
-    yuz_namaz: { ad: '100 Namaz', aciklama: 'Toplam 100 namaz kıldınız!', kosul: '100 namaz kılmak' },
-    bin_namaz: { ad: '1000 Namaz', aciklama: 'Toplam 1000 namaz kıldınız!', kosul: '1000 namaz kılmak' },
+    mukemmeliyetci: { ad: 'Mükemmeliyetçi', aciklama: '30 gün boyunca 5/5 namaz kıldınız.', kosul: '30 gün 5/5 namaz' },
+    yuz_namaz: { ad: '100 Namaz', aciklama: 'Toplam 100 namaz kıldınız.', kosul: '100 namaz kılmak' },
+    bin_namaz: { ad: '1000 Namaz', aciklama: 'Toplam 1000 namaz kıldınız.', kosul: '1000 namaz kılmak' },
   },
 
   /** Rozet nadirlik etiketi (büyük harf sabit). */

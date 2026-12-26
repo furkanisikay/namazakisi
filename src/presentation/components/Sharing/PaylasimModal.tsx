@@ -30,7 +30,7 @@ export const PaylasimModal: React.FC<PaylasimModalProps> = ({
   children,
 }) => {
   const renkler = useRenkler();
-  const m = useMetin().seri.paylasim;
+  const { paylasim: m, kutlama } = useMetin().seri;
   const viewRef = useRef<ViewInstance | null>(null);
   const [paylasiliyor, setPaylasiliyor] = useState(false);
   const [captureLayout, setCaptureLayout] = useState({ width: 0, height: 0 });
@@ -94,7 +94,7 @@ export const PaylasimModal: React.FC<PaylasimModalProps> = ({
     if (isAvailable) {
       await Sharing.shareAsync(uri, {
         mimeType: 'image/png',
-        dialogTitle: m.modalBaslik, // Android için
+        dialogTitle: kutlama.paylasin, // Android için
         UTI: 'public.png', // iOS için
       });
     } else {
@@ -129,7 +129,7 @@ export const PaylasimModal: React.FC<PaylasimModalProps> = ({
           <View className="w-12 h-1.5 rounded-full bg-gray-300 mb-6 opacity-50" />
 
           <Text className="text-lg font-bold mb-6 text-center" style={{ color: renkler.metin }}>
-            {m.modalBaslik}
+            {kutlama.paylasin}
           </Text>
 
           {/* Yakalanacak Alan (Kullanıcıya önizleme olarak da sunulur) */}
@@ -157,7 +157,7 @@ export const PaylasimModal: React.FC<PaylasimModalProps> = ({
           </View>
 
           {/* Butonlar */}
-          <View className="w-full flex-row space-x-4 mb-4">
+          <View className="w-full flex-row gap-3 mb-4">
             <TouchableOpacity
               className="flex-1 py-4 rounded-xl flex-row items-center justify-center space-x-2"
               style={{ backgroundColor: renkler.kartArkaplan, borderWidth: 1, borderColor: renkler.sinir }}

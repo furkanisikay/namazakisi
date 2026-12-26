@@ -57,7 +57,7 @@ const ROZET_IKONLARI: Record<string, string> = {
   '👑': 'crown',
   '🔄': 'sync-alt',
   '⭐': 'star',
-  '💯': 'percent',
+  '💯': 'mosque',
   '🏅': 'medal',
 };
 
@@ -179,11 +179,11 @@ export const RozetKarti: React.FC<RozetKartiProps> = ({ rozet }) => {
           </Text>
           <View
             className="px-2 py-0.5 rounded-lg ml-2"
-            style={{ backgroundColor: `${seviyeRengi}20` }}
+            style={{ backgroundColor: `${seviyeRengi}40` }}
           >
             <Text
               className="font-bold"
-              style={{ fontSize: 9, color: seviyeRengi }}
+              style={{ fontSize: 11, color: renkler.metin }}
             >
               {sozluk.seri.rozetSeviyeleri[rozet.seviye]}
             </Text>
@@ -202,7 +202,7 @@ export const RozetKarti: React.FC<RozetKartiProps> = ({ rozet }) => {
         {rozet.kazanildiMi && rozet.kazanilmaTarihi && (
           <Text
             className="text-xs font-semibold mt-1"
-            style={{ color: seviyeRengi }}
+            style={{ color: renkler.metinIkincil }}
           >
             {kazanilmaTarihiMetni(rozet.kazanilmaTarihi)}
           </Text>
