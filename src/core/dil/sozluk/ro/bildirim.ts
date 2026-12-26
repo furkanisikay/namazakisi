@@ -60,7 +60,7 @@ export const bildirim: Sozluk['bildirim'] = {
     otoEkle: 'Dacă nu le marcați, vor fi adăugate la recuperare când se încheie ziua de rugăciune.',
   },
   gunSonu: {
-    baslik: 'Ziua de azi nu e completă · serie',
+    baslik: 'Ziua de azi nu e completă',
     tekBaslik: '{gun} · fără marcaj: {vakit}',
     govde: 'Dacă ați efectuat-o, marcați-o. Termen: începutul lui Dhuhr.',
   },

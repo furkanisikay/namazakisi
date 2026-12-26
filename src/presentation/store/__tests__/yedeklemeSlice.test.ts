@@ -117,6 +117,9 @@ jest.mock('../nowBarSlice', () => ({
 jest.mock('../sadeGorunumSlice', () => ({
   sadeGorunumAyarlariniYukle: jest.fn(() => ({ type: 'sadeGorunum/yukle' })),
 }));
+jest.mock('../namazSozuSlice', () => ({
+  namazSozleriniYukle: jest.fn(() => ({ type: 'namazSozu/yukle' })),
+}));
 jest.mock('../seferilikSlice', () => ({
   seferilikYukle: jest.fn(() => ({ type: 'seferilik/yukle' })),
 }));

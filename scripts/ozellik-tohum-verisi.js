@@ -12,7 +12,9 @@
  *   - `ozellik`: varsayilan zengin tohum.
  *   - `sade`   : ozellik + sade gorunum ACIK (ana ekran yerine tek ekran).
  *   - `kildim` : ozellik + o anki vakit KILINMAMIS (samimiyet karesi: Kıldım → dua).
+ *   - `soz`    : kildim + Fatiha konusmasi HENUZ gorulmemis; bir kapi acik, siradaki son sozunde.
  *   - `duneksik`: ozellik + DUNUN yatsisi isaretsiz (sabah sorusu); bugun yalniz sabah kilinmis.
+ *   - `gunkacti` : DUNUN yatsisi isaretsiz, bugun hic vakit kilinmamis (uyuyan kedi; hat saati ogleden sonraya alir).
  *   - `yatsieksik`: ozellik + BUGUNUN yalniz yatsisi isaretsiz (gece sorusu ve gun sonu bildirimi).
  *   - `guncelleme`: ozellik + onbellekte bekleyen yeni surum (guncelleme penceresi).
  *   - `butce`  : ozellik + YOGUN hatirlatmalar — bildirim siniri kartinin
@@ -34,7 +36,7 @@
  */
 const { tohumVerisi, gun } = require('./magaza-tohum-verisi');
 
-const VARYANTLAR = ['ozellik', 'sade', 'butce', 'ses', 'esitleme', 'kildim', 'dunya', 'jakim', 'baku', 'gecmis', 'duneksik', 'yatsieksik', 'guncelleme'];
+const VARYANTLAR = ['ozellik', 'sade', 'butce', 'ses', 'esitleme', 'kildim', 'dunya', 'jakim', 'baku', 'gecmis', 'duneksik', 'yatsieksik', 'guncelleme', 'soz', 'gunkacti'];
 
 /**
  * `ses` varyantinda sabaha secilmis sesin adi. Bu UYGULAMA METNI DEGIL: kullanicinin sectigi
@@ -316,7 +318,12 @@ function ozellikTohumVerisi({ varyant = 'ozellik', tema = 'acik' } = {}) {
         });
     }
 
-    if (varyant === 'kildim') {
+    // Fatiha konusmasi ilk Kıldım'dan sonra kendiliginden acilir; oteki akislarin dokunusunu yutmasin.
+    depo['@namaz_akisi/namaz_sozleri'] = JSON.stringify({
+        secde: gun(4), ruku: gun(3), semi: gun(2), ...(varyant === 'soz' ? {} : { konusma: gun(4) }),
+    });
+
+    if (varyant === 'kildim' || varyant === 'soz') {
         // Samimiyet karesi: o anki vakit KILINMAMIS olsun ki akis "Kıldım"a basip duayi
         // ("Allah kabul etsin") ve gerekiyorsa gun tamam kartini cekebilsin.
         const anahtar = `namaz_gun_${gun(0)}`;
@@ -344,6 +351,14 @@ function ozellikTohumVerisi({ varyant = 'ozellik', tema = 'acik' } = {}) {
         );
         depo[`namaz_gun_${gun(8)}`] = JSON.stringify({ Sabah: true });
         depo.seri_durumu = JSON.stringify({ ...JSON.parse(depo.seri_durumu), mevcutSeri: 6, sonTamGun: gun(2), seriBaslangici: gun(7) });
+        depo.kaza_oneri_ayarlari = JSON.stringify({ farzSonrasiOner: false });
+    }
+
+    if (varyant === 'gunkacti') {
+        const dun = JSON.parse(depo[`namaz_gun_${gun(1)}`]);
+        delete dun['Yatsı'];
+        depo[`namaz_gun_${gun(1)}`] = JSON.stringify(dun);
+        depo[`namaz_gun_${gun(0)}`] = JSON.stringify({});
         depo.kaza_oneri_ayarlari = JSON.stringify({ farzSonrasiOner: false });
     }
 

@@ -9,7 +9,7 @@
  * tazelenir).
  *
  * İKİ YAZIM:
- * - `vakitleriyaz(koordinat)`: dün + 8 günlük vakit çizelgesi. Konuma bağlı
+ * - `vakitleriyaz(koordinat)`: dün + 8 günlük vakit çizelgesi ve o günlerin namaz sözü. Konuma bağlı
  *   tüketicidir → `App.tsx` açılışı + `KonumDegisikligiServisi` + 15 dk arka plan görevi.
  * - `kilinanlariYaz()`: dün + bugünün kılınmışlığı. Kılınmışlık her değiştiğinde
  *   (`LocalNamazServisi` gözlemcisi, `baslat`) çağrılır → uygulamada, bildirimde ya da
@@ -22,7 +22,10 @@ import { siriVeriYazici } from '../../../modules/expo-siri-kisayollari/src';
 import { Logger } from '../../core/utils/Logger';
 import { bugunuAl, gunEkle } from '../../core/utils/TarihYardimcisi';
 import { koordinatGecerliMi } from '../../core/nafile/gunVakitleri';
-import { widgetKilinanlariOlustur, widgetVerisiOlustur } from '../../core/widget/widgetYuku';
+import { DEPOLAMA_ANAHTARLARI } from '../../core/constants/UygulamaSabitleri';
+import { gorulenleriNormalize, kutuSozleri } from '../../core/namazSozu/namazSozu';
+import { WIDGET_GUN_SAYISI, widgetKilinanlariOlustur, widgetVerisiOlustur } from '../../core/widget/widgetYuku';
+import { Depolama } from '../../data/local/Depolama';
 import {
   kayitDegistiDinleyicisiEkle,
   localTarihAraligindakiNamazlariGetir,
@@ -86,7 +89,12 @@ export class WidgetServisi {
     const m = modul();
     if (!m || !koordinatGecerliMi(koordinatlar)) return;
     try {
-      const json = JSON.stringify(widgetVerisiOlustur(koordinatlar, bugunuAl()));
+      const bugun = bugunuAl();
+      const gorulen = gorulenleriNormalize(await Depolama.oku<unknown>(DEPOLAMA_ANAHTARLARI.NAMAZ_SOZLERI).catch(() => null));
+      const json = JSON.stringify({
+        ...widgetVerisiOlustur(koordinatlar, bugun),
+        sozler: kutuSozleri(gorulen, bugun, WIDGET_GUN_SAYISI),
+      });
       if (json === this.sonVakitYuku && !this.onarimZamaniMi()) return;
       await m.vakitlerKaydet(json);
       this.sonVakitYuku = json;

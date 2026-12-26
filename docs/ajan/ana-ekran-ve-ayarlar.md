@@ -25,6 +25,15 @@ Katmanlar: `screens/AnaSayfa.tsx` → `components/home/*` (`GunSayfasiDuzeni`, `
 - **Pager'ın gerçek sayfasını tutan ref'i (`mevcutSayfaIndeksiRef`) effect ile senkronlama; sayfanın değiştiği her yerde (açılış, `onPageSelected`, tarih seçici) elle yaz.** "Ref ikizi" effect'i dosyada sonra tanımlı effect'lerden önce koşup ref'e bayat değeri yazıyor, gereksiz komut `programatikGecisRef`'i asılı bırakıyordu. Nöbetçi: `AnaSayfa.test.tsx > açılışta pager zaten aktif gündeyse sayfa komutu HİÇ gönderilmez`.
 - **"Vakit geçti mi?" GÖSTERİLEN günün takvim gününe kurulur: `vakitGectiMi(namaz.saat, gunTarihi, new Date())`; `VakitAkisi.gunTarihiIso` (ISO dize) ZORUNLU prop.** Saati bugüne kurmak gece yarısından sonra dünün vakitlerini "gelecek" yapıp kilitliyordu (yalnız yatsı işaretlenebiliyordu). `Date` değil dize geçer ki `React.memo` saniyelik çizimde kırılmasın; dönüşüm bileşen içinde `useMemo` ile. Nöbetçi: `gunNavigasyonYardimcisi.test.ts > vakitGectiMi` + `VakitAkisi.test.tsx` (davranış testi tek başına yetmez; `jest.spyOn` ile gösterilen günün geçtiği `toEqual` ile kanıtlanır).
 
+## Namazda söylenen söz ve kapıdaki kedi
+
+- **Ana ekran, kutu ve bildirim seri SAYISI göstermez; yerinde günün namaz sözü durur (sahip kararı 2026-12-26).** Bağ namaza kurulur, sayıya değil. Sayı silinmez, İlerleme'de kayıt olarak okunur.
+- **Kedi yalnız çağırır:** büyümez, alışmaz, küsmez, seriye bağlı hâli yoktur. Sahneler (`components/namazSozu/SozSahnesi`): `otur` (vakit girdi), `oda` (kılındı, KEDİSİZ: resimdeki seccade kullanıcınındır), `uyku` (gün kaçtı). Kedi namaz kılan bir kişinin önüne ya da yerine çizilmez.
+- **`uyku` ancak dünün eksiği artık sorulmuyorsa görünür** (sabah sorusu ekrandayken iki söz çakışmasın) ve bugünün ilk "Kıldım"ında biter. Yeni kuran ve uzun süredir işaretlemeyen görmez; özel günde gösterilmez.
+- **Söz seçimi saf `core/namazSozu/namazSozu.ts`'tedir** (`gununSozu`, `kapilariHesapla`, `kutuSozleri`); görülen sözler `NAMAZ_SOZLERI` haritasındadır (`{sozId: gün}`; `konusma` = Fâtiha ekranı açıldı).
+- **Fâtiha konuşması hadisin ALINTISIDIR (Müslim, Salât 38), kabul iddiası yazılmaz** ve yalnız `hadisGosterilir()` iken görünür. İlk "Kıldım"da kendiliğinden bir kez açılır, sonra sahneden açılır.
+- **Çekim ve test akışlarında tohum `konusma`yı görülmüş yazar;** yoksa Fâtiha ekranı ilk "Kıldım"dan sonra akışın dokunuşunu yutar.
+
 ## Tek durum alanı ve "Kıldım" (sade tasarım, Dalga 2)
 
 - **Vakit kartının üstünde TEK durum alanı (`components/home/DurumAlani`): aynı anda yalnız en önemli uyarı, diğerleri "+N daha" arkasında. Öncelik saf `core/anaEkran/durumAlani.durumSec`: kerahat > muhafız > toparlanma > seferîlik.** Alan gün sayfasının `bantlar` düğümündedir (masaüstü düzeninde `masaustuBantlar` da aynı düğüm); toparlanma eskiden pager'ın DIŞINDAYDI. **Muhafız + kerahat birlikteyse TEK kart (`durumlariBirlestir`): muhafız önde, kerahat altında not** — ayrı kalsaydı kerahat önceliği gurubda "ikindi çıkıyor" uyarısını "+1 daha" arkasına gizlerdi. Sade görünüme dönüş uyarı DEĞİL, başlığın altında kalıcı küçük bağlantıdır (alana girmez). Açık liste öne çıkan uyarı değişince kapanır.

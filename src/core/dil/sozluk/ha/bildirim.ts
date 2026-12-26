@@ -56,7 +56,7 @@ export const bildirim: Sozluk['bildirim'] = {
     otoEkle: 'Idan ba ku yi musu alama ba, za a saka su a ramuwa idan ranar salla ta ƙare.',
   },
   gunSonu: {
-    baslik: 'Yau ba ta cika ba · jeri',
+    baslik: 'Yau ba ta cika ba',
     tekBaslik: '{gun} · ba a yi alamar {vakit} ba',
     govde: 'Idan kun yi ta, ku yi mata alama. Lokaci na ƙarshe: shigar Azahar.',
   },

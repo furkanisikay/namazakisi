@@ -133,9 +133,7 @@ jest.mock('../../store/seriSlice', () => ({
   seriVerileriniYukle: jest.fn(() => ({ type: 'seri/yukle' })),
   seriKontrolet: jest.fn((arg) => ({ type: 'seri/kontrol', payload: arg })),
   puanlamayiYenidenHesapla: jest.fn((arg) => ({ type: 'seri/reconcile', payload: arg })),
-  kutlamayiKaldir: jest.fn(() => ({ type: 'seri/kutlamaKaldir' })),
   seriOzetiSelector: jest.fn(() => ({ mevcutSeri: 0, enUzunSeri: 0, toparlanmaModu: false })),
-  ilkKutlamaSelector: jest.fn(() => null),
 }));
 jest.mock('../../store/store', () => ({ store: { getState: jest.fn(() => ({})) } }));
 
@@ -145,9 +143,7 @@ jest.mock('../../components', () => {
   return {
     YuklemeGostergesi: () => <Text>yukleniyor</Text>,
     KutlamaAnimasyonu: () => <View />,
-    KutlamaModal: () => <View />,
     AnimasyonluButon: () => <View />,
-    ToparlanmaModal: () => <View />,
   };
 });
 jest.mock('../../components/home/HomeHeader', () => {
@@ -197,10 +193,8 @@ jest.mock('../../components/home/GenisEkranEkleri', () => ({
     return null;
   },
 }));
-jest.mock('../../components/home/SeriKartiModal', () => {
-  const { View } = require('react-native');
-  return { SeriKartiModal: () => <View /> };
-});
+// Kapı ayrıntısı yazı tipi ve paylaşım (native) çeker; kendi testi ayrı.
+jest.mock('../../components/namazSozu/KapiAyrintisi', () => ({ KapiAyrintisi: () => null }));
 const mockKerahatModalProplari: { gorunur: boolean; onOnayla: () => void }[] = [];
 jest.mock('../../components/home/KerahatOnayModal', () => {
   const { View } = require('react-native');
@@ -396,6 +390,7 @@ describe('AnaSayfa', () => {
         },
       },
       // sonYukleme null → seri/puanlama senkron effect'i çalışmaz (bu testlerin konusu değil)
+      namazSozu: { gorulen: { konusma: '2026-01-01' }, yuklendi: true },
       seri: { ozelGunAyarlari: null, sonYukleme: null, seriDurumu: null, migreEdildi: false },
       muhafiz: {
         aktif: !!ek.muhafizAktif,
@@ -772,31 +767,6 @@ describe('AnaSayfa', () => {
 
   // ── Tek durum alanı + Kıldım (sade tasarım, Dalga 2) ──────────────────────
   describe('Tek durum alanı', () => {
-    it('kerahat + toparlanma birlikteyken YALNIZ kerahat görünür, diğeri "+1 daha" arkasında', async () => {
-      const { mekruhVakitKontrolEt } = jest.requireMock('../../../domain/services/KazaHesaplayiciServisi');
-      const { seriOzetiSelector } = jest.requireMock('../../store/seriSlice');
-      (mekruhVakitKontrolEt as jest.Mock).mockReturnValue({ mekruhMu: true, aciklama: 'gurub' });
-      (seriOzetiSelector as jest.Mock).mockReturnValue({
-        mevcutSeri: 0,
-        enUzunSeri: 0,
-        toparlanmaModu: true,
-        toparlanmaIlerleme: { tamamlanan: 1, hedef: 2 },
-      });
-      try {
-        gunduzSenaryosu();
-        mockPagerCocuklari.ciz = true;
-        const ekran = await kur(bugunuAl());
-        expect(ekran.getByTestId('durum-kerahat')).toBeTruthy();
-        expect(ekran.queryByTestId('durum-toparlanma')).toBeNull();
-        fireEvent.press(ekran.getByText('+1 daha'));
-        expect(ekran.getByTestId('durum-toparlanma')).toBeTruthy();
-        expect(ekran.getByText('Toparlanma · 1/2 gün')).toBeTruthy();
-      } finally {
-        (mekruhVakitKontrolEt as jest.Mock).mockReturnValue({ mekruhMu: false, aciklama: null });
-        (seriOzetiSelector as jest.Mock).mockReturnValue({ mevcutSeri: 0, enUzunSeri: 0, toparlanmaModu: false });
-      }
-    });
-
     const GURUB = { mekruhMu: true, tur: 'gurub', aciklama: 'Güneş batış vaktidir (gurub). Bu vakitte namaz kılınması mekruhtur. Akşam ezanını bekleyiniz.' };
 
     it('NÖBETÇİ: gurubda bugünün ikindisi kılınmadıysa "bekleyiniz" DEMEZ; kerahat onayı da aynı metni taşır', async () => {

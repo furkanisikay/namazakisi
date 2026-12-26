@@ -56,7 +56,7 @@ export const bildirim: Sozluk['bildirim'] = {
     otoEkle: 'Y sã n pa gʋls-b ye, b na n paas-b rolbẽ pʋʋsg raarã sã n sa.',
   },
   gunSonu: {
-    baslik: 'Rũndã nan ka pid ye · kellgo',
+    baslik: 'Rũndã nan ka pid ye',
     tekBaslik: '{gun} · b pa gʋls {vakit} ye',
     govde: 'Y sã n pʋʋs-a, gʋls-y-a. Wakat baasgo: Zafar kẽeb.',
   },

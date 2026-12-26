@@ -56,7 +56,7 @@ export const bildirim: Sozluk['bildirim'] = {
     otoEkle: 'Yi yi bi dalim ba, bɛ ni pahi ba labi puhibu ni jiŋli dabsili maa yi naai.',
   },
   gunSonu: {
-    baslik: 'Zuŋɔ na bi naai · dolibu',
+    baslik: 'Zuŋɔ na bi naai',
     tekBaslik: '{gun} · {vakit} bi dalim',
     govde: 'Yi yi puhi li, dalimmi ya li. Saha bahigu: Azafari piligu.',
   },

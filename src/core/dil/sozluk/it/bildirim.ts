@@ -57,7 +57,7 @@ export const bildirim: Sozluk['bildirim'] = {
     otoEkle: 'Se non le segna, verranno aggiunte ai recuperi alla fine del giorno di preghiera.',
   },
   gunSonu: {
-    baslik: 'Giornata non completa · serie',
+    baslik: 'Giornata non completa',
     tekBaslik: '{gun} · da segnare: {vakit}',
     govde: 'Se l’ha compiuta, la segni. Termine: l’inizio di Zuhr.',
   },

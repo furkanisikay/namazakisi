@@ -1,7 +1,7 @@
 # tohum: duneksik
 # hazirlik: sabah
-# Sabah sorusu: dunun yatsisi isaretsiz. Seri sayisi bekler (kum saati), kart tek dokunusla sorar;
-# "Kıldım" dune yazar, dua satiri cikar ve kum saati yerini aleve birakir.
+# Sabah sorusu: dunun yatsisi isaretsiz, kart tek dokunusla sorar;
+# "Kıldım" dune yazar, dua satiri cikar.
 appId: com.furkanisikay.namazakisi
 ---
 - runFlow: _acilis.yaml

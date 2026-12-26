@@ -55,7 +55,7 @@ export const bildirim: Sozluk['bildirim'] = {
     otoEkle: '如不标记，礼拜计算日结束时将加入还补。',
   },
   gunSonu: {
-    baslik: '今天尚未完成 · 连续记录',
+    baslik: '今天尚未完成',
     tekBaslik: '{gun} · {vakit}未标记',
     govde: '如已礼拜，进行标记。截止时间：晌礼入时。',
   },

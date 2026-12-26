@@ -64,7 +64,7 @@ export const bildirim: Sozluk['bildirim'] = {
     otoEkle: 'دون وضع علامة، ستُضاف إلى القضاء عند انتهاء يوم الصلاة.',
   },
   gunSonu: {
-    baslik: 'اليوم لم يكتمل · السلسلة',
+    baslik: 'اليوم لم يكتمل',
     tekBaslik: '{gun} · {vakit} دون علامة',
     govde: 'عند أدائها: وضع علامة «تمّت». آخر مهلة: دخول وقت الظهر.',
   },

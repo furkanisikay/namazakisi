@@ -9,19 +9,17 @@
  *     kartı sonraki seviyeyi ve kalan puanı zaten söyler.
  * Veri seri dilimindedir; YÜKLEMEZ (ana ekran ve seri bölümü `seriVerileriniYukle`yi
  * zaten çağırır — aynı thunk'ı ikinci kez paralel tetiklemek göç yazımlarını yarıştırırdı).
- * Rozete dokunmak (kazanıldıysa) paylaşım kartını açar.
+ * Kayıttır: paylaşılmaz (paylaşılan kart yalnız namaz sözüdür, `KapiAyrintisi`).
  */
-import React, { useMemo, useState } from 'react';
+import React, { useMemo } from 'react';
 import { View, Text } from 'react-native';
 import FontAwesome5 from '@expo/vector-icons/FontAwesome5';
 import { useAppSelector } from '../../store/hooks';
 import { RozetKarti } from '../../components/RozetKarti';
-import { PaylasimModal } from '../../components/Sharing/PaylasimModal';
-import { PaylasilabilirRozet } from '../../components/Sharing/PaylasilabilirRozet';
 import { BolumBasligi } from '../../components/ortak/BolumBasligi';
 import { useRenkler } from '../../../core/theme';
 import { ROZET_RENKLERI } from '../../../core/constants/UygulamaSabitleri';
-import { ROZET_TANIMLARI, SEVIYE_TANIMLARI, seviyeAdi, type RozetDetay } from '../../../core/types/SeriTipleri';
+import { ROZET_TANIMLARI, SEVIYE_TANIMLARI, seviyeAdi } from '../../../core/types/SeriTipleri';
 import { bicim, sayili } from '../../../core/dil/aktifDil';
 import { useMetin } from '../../hooks/useMetin';
 
@@ -42,7 +40,6 @@ export const RozetlerBolumu: React.FC = () => {
   const renkler = useRenkler();
   const m = useMetin().ilerleme.rozetler;
   const { rozetDetaylari, seviyeDurumu, toplamKilinanNamaz } = useAppSelector((state) => state.seri);
-  const [secilenRozet, setSecilenRozet] = useState<RozetDetay | null>(null);
 
   // Kazanılanlar önce; kendi içlerinde tanım sırası korunur (sort kararlıdır).
   const rozetler = useMemo(
@@ -137,12 +134,8 @@ export const RozetlerBolumu: React.FC = () => {
       </View>
 
       {rozetler.map((rozet) => (
-        <RozetKarti key={rozet.id} rozet={rozet} onPress={rozet.kazanildiMi ? () => setSecilenRozet(rozet) : undefined} />
+        <RozetKarti key={rozet.id} rozet={rozet} />
       ))}
-
-      <PaylasimModal gorunur={secilenRozet !== null} onKapat={() => setSecilenRozet(null)}>
-        {secilenRozet && <PaylasilabilirRozet rozet={secilenRozet} />}
-      </PaylasimModal>
     </View>
   );
 };

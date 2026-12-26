@@ -80,6 +80,7 @@ object WidgetGuncelleyici {
         NamazKapakWidget::class.java,
         NamazKlasikWidget::class.java,
         NamazKlasikGenisWidget::class.java,
+        NamazKediWidget::class.java,
     )
 
     /** Renk KAYNAK kimlikleri (API 31+'da başlatıcı çözer). Günün ayeti widget'ı da kullanır. */
@@ -174,8 +175,12 @@ object WidgetGuncelleyici {
         // Klasik (yeşil) widget'lar: sabit tek düzen, boyut haritası ve ayar YOK.
         if (saglayici == NamazKlasikWidget::class.java.name) return klasikCiz(context, genis = false, anlik, dm)
         if (saglayici == NamazKlasikGenisWidget::class.java.name) return klasikCiz(context, genis = true, anlik, dm)
-        val ayar = WidgetVeriDeposu.ayar(context, id)
         val secenek = yonetici.getAppWidgetOptions(id)
+        if (saglayici == NamazKediWidget::class.java.name) {
+            val kilit = KilitEkraniKarari.saltOkunurMu(secenek.getInt(AppWidgetManager.OPTION_APPWIDGET_HOST_CATEGORY, 0), false)
+            return kediCiz(context, anlik, kilit, dm)
+        }
+        val ayar = WidgetVeriDeposu.ayar(context, id)
         // Kilit ekranı / hub (issue #295): communal ana bilgisayarı KEYGUARD kategorisiyle
         // bağlar; orada widget salt okunur (yayın niyeti kilit açılmadan işlerdi).
         // Samsung Flex Window (issue #283) sağlayıcısı kategoriden bağımsız salt okunur.
@@ -364,6 +369,58 @@ object WidgetGuncelleyici {
             metinRengi(context, v, satirAdId, renk)
             metinRengi(context, v, saatId, renk)
         }
+        return v
+    }
+
+    // --- Kedili widget ------------------------------------------------------------------
+
+    private val KEDI_PALETI = Palet(
+        R.color.widget_kedi_zemin, R.color.widget_kedi_metin, R.color.widget_kedi_ikincil,
+        R.color.widget_kedi_vurgu, R.color.widget_kedi_zemin,
+    )
+
+    /** Vakit girdi: kedi kapıda çağırır. Kılındı ya da kılınacak vakit yok: seccadeli oda. */
+    private fun kediResmi(kod: String?, bekliyor: Boolean): Int = when {
+        !bekliyor -> if (kod == VakitKodlari.OGLE || kod == VakitKodlari.IKINDI) R.drawable.widget_kedi_oda_gunduz else R.drawable.widget_kedi_oda_gece
+        kod == VakitKodlari.SABAH -> R.drawable.widget_kedi_sabah
+        kod == VakitKodlari.IKINDI -> R.drawable.widget_kedi_ikindi
+        kod == VakitKodlari.AKSAM -> R.drawable.widget_kedi_aksam
+        kod == VakitKodlari.YATSI -> R.drawable.widget_kedi_yatsi
+        else -> R.drawable.widget_kedi_ogle
+    }
+
+    private fun kediCiz(context: Context, a: WidgetVeriDeposu.Anlik, kilitEkrani: Boolean, dm: DilMetni): RemoteViews {
+        val v = RemoteViews(context.packageName, R.layout.widget_kedi)
+        val uygulamaAc = uygulamayiAcan(context)
+        if (uygulamaAc != null) v.setOnClickPendingIntent(R.id.widget_kok, uygulamaAc)
+        val aktif = a.durum.aktif
+        val giris = aktif ?: a.durum.sonraki
+        val hedefMs = if (aktif != null) a.durum.bitisMs else a.durum.sonraki?.ms
+        // Güneş ile öğle arası `giris` öğledir: gündüz odası.
+        v.setImageViewResource(R.id.widget_kedi_resim, kediResmi(giris?.kod, a.kildim == KildimDurumu.KILINABILIR))
+
+        val soz = VakitCizelgesi.gosterilecekGun(a.durum)?.let { WidgetVeriDeposu.soz(context, it) }
+        v.setTextViewText(R.id.widget_kedi_an, soz?.first ?: "")
+        v.setTextViewText(R.id.widget_kedi_anlam, soz?.second ?: dm.s(R.string.widget_uygulamayi_acin))
+
+        val ad = giris?.let { VakitKodlari.gorunenAd(it.kod, dm.dil) } ?: dm.s(R.string.widget_namaz_vakti)
+        v.setTextViewText(
+            R.id.widget_vakit_adi,
+            if (aktif == null && giris != null) dm.r(dm.s(R.string.widget_siradaki, ad, saatMetni(giris.ms))) else ad,
+        )
+        if (hedefMs != null) {
+            v.setChronometer(R.id.widget_kalan, SystemClock.elapsedRealtime() + (hedefMs - a.simdiMs), null, true)
+            v.setChronometerCountDown(R.id.widget_kalan, true)
+        }
+        v.setViewVisibility(R.id.widget_kalan, if (hedefMs != null) View.VISIBLE else View.GONE)
+
+        // Vakit girmediyse düğme yok: yer söze ve sıradaki vakte kalır.
+        dugmeyiCiz(context, v, a.kildim, a.kildim != KildimDurumu.YOK, kilitEkrani, KEDI_PALETI, dm)
+        val niyet = if (KilitEkraniKarari.kildimNiyetiVerilsinMi(a.kildim, kilitEkrani) && aktif != null) {
+            kildimNiyeti(context, aktif.tarih, aktif.kod)
+        } else null
+        v.setOnClickPendingIntent(R.id.widget_kildim, niyet ?: uygulamaAc)
+        v.setContentDescription(R.id.widget_kildim, KilitEkraniKarari.erisimMetni(ad, a.kildim, kilitEkrani, dil = dm.dil))
         return v
     }
 

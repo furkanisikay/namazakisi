@@ -56,7 +56,7 @@ export const bildirim: Sozluk['bildirim'] = {
     otoEkle: 'Als u niet markeert, worden ze aan de inhaalgebeden toegevoegd wanneer de gebedsdag eindigt.',
   },
   gunSonu: {
-    baslik: 'Vandaag is niet compleet · reeks',
+    baslik: 'Vandaag is niet compleet',
     tekBaslik: '{gun} · {vakit} niet gemarkeerd',
     govde: 'Hebt u het gebeden, markeer het dan. U hebt tot het begin van Dhuhr.',
   },

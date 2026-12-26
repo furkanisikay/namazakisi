@@ -4,6 +4,7 @@ import { render, fireEvent } from '@testing-library/react-native';
 // @expo/vector-icons'i sade string'e indir (render sırasında native font yüklemesini engeller)
 jest.mock('@expo/vector-icons', () => ({ FontAwesome5: 'FontAwesome5' }));
 jest.mock('@expo/vector-icons/FontAwesome5', () => 'FontAwesome5');
+jest.mock('expo-linear-gradient', () => ({ LinearGradient: 'LinearGradient' }));
 jest.mock('../../../hooks/useHareketAzalt', () => ({ useHareketAzalt: () => true }));
 
 // Tema renklerini deterministik sabit bir palete sabitle (üretim renk seçimine bağımlı değiliz)
@@ -47,15 +48,14 @@ describe('VakitKarti Bileşeni', () => {
       .findAll((dugum) => (dugum.type as unknown as string) === 'FontAwesome5')
       .map((dugum) => dugum.props.name as string);
 
-  it('eski kart: "ŞU ANKİ VAKİT" rozeti, başlık, aralık, sayaç, tam genişlik işaretleme düğmesi ve tek satır teşvik', () => {
-    const { getByText, getByLabelText, getByTestId } = render(<VakitKarti {...varsayilanProps} kilitli={false} />);
+  it('eski kart: "ŞU ANKİ VAKİT" rozeti, başlık, aralık, sayaç, tam genişlik işaretleme düğmesi', () => {
+    const { getByText, getByLabelText } = render(<VakitKarti {...varsayilanProps} kilitli={false} />);
     expect(getByText('ŞU ANKİ VAKİT')).toBeTruthy();
     expect(getByText('Öğle')).toBeTruthy();
     expect(getByText('13:00 - 16:30')).toBeTruthy();
     expect(getByText('1 sa 30 dk')).toBeTruthy();
     expect(getByText('Kalan süre')).toBeTruthy();
     expect(getByLabelText('Öğle — Kılındı olarak işaretle')).toBeTruthy();
-    expect(getByTestId('vakit-karti-tesvik')).toBeTruthy();
   });
 
   it('konumMetni verilince konum rozetini gösterir, verilmeyince göstermez', () => {
@@ -73,19 +73,18 @@ describe('VakitKarti Bileşeni', () => {
   });
 
   it('kilitli (vakit girmedi) modda "SIRADAKİ VAKİT" + gri "Henüz girmedi" düğmesi, işaretleme yok', () => {
-    const { getByLabelText, queryByLabelText, getByText, queryByTestId } = render(
+    const { getByLabelText, queryByLabelText, getByText } = render(
       <VakitKarti {...varsayilanProps} kilitli={true} />,
     );
     expect(getByText('SIRADAKİ VAKİT')).toBeTruthy();
     expect(getByLabelText('Henüz girmedi').props.accessibilityState).toMatchObject({ disabled: true });
     expect(queryByLabelText('Öğle — Kılındı olarak işaretle')).toBeNull();
-    expect(queryByTestId('vakit-karti-tesvik')).toBeNull();
   });
 
   it('kılındığında düğme "Kılındı" olur ve AYNI karttan geri alınır (onGeriAl)', () => {
     const onTamamla = jest.fn();
     const onGeriAl = jest.fn();
-    const { getByLabelText, queryByTestId } = render(
+    const { getByLabelText } = render(
       <VakitKarti {...varsayilanProps} tamamlandi={true} onTamamla={onTamamla} onGeriAl={onGeriAl} kilitli={false} />,
     );
     const dugme = getByLabelText('Öğle — Kılındı, geri almak için dokunun');
@@ -93,8 +92,6 @@ describe('VakitKarti Bileşeni', () => {
     fireEvent.press(dugme);
     expect(onGeriAl).toHaveBeenCalledTimes(1);
     expect(onTamamla).not.toHaveBeenCalled();
-    // Kılınmışken teşvik satırı yok.
-    expect(queryByTestId('vakit-karti-tesvik')).toBeNull();
   });
 
   it('NÖBETÇİ: kayıt gösterilen güne ait değilse düğme DOĞMAZ (bayat veriyle animasyon/duyuru yok)', () => {
@@ -110,7 +107,7 @@ describe('VakitKarti Bileşeni', () => {
   });
 
   it('samimiyet: kılınınca düğmede dua yazar, etiket önce durumu söyler; sabah/yatsıda ek selam', () => {
-    const { getByText, getByLabelText, getByTestId, queryByTestId } = render(
+    const { getByText, getByLabelText, getByTestId } = render(
       <VakitKarti
         {...varsayilanProps}
         kilitli={false}
@@ -123,7 +120,6 @@ describe('VakitKarti Bileşeni', () => {
     expect(getByText('Allah kabul etsin')).toBeTruthy();
     expect(getByLabelText('Öğle — Kılındı. Allah kabul etsin, geri almak için dokunun')).toBeTruthy();
     expect(getByTestId('vakit-karti-kabul-eki', { includeHiddenElements: true })).toBeTruthy();
-    expect(queryByTestId('vakit-karti-tesvik')).toBeNull();
   });
 
   it('gösterilen ad (cuma) başlıkta ve düğme etiketinde kullanılır', () => {
@@ -134,35 +130,32 @@ describe('VakitKarti Bileşeni', () => {
     expect(getByLabelText('Cuma — Kılındı olarak işaretle')).toBeTruthy();
   });
 
-  // Vakit simgesi saat (Wear) ile aynı aileden: her vakit ayrı çizim (FontAwesome "sun"
-  // küçükte dişliye benziyordu). Eşleme `ortak/VakitIkonu.vakitIkonKodu`.
-  it.each([
-    ['Güneş', 'gunes'],
-    ['Öğle', 'ogle'],
-    ['Cuma', 'ogle'],
-    ['Akşam', 'aksam'],
-    ['Yatsı', 'yatsi'],
-    ['İmsak', 'imsak'],
-    ['Sabah', 'imsak'],
-    ['İkindi', 'ikindi'],
-  ])('vakit "%s" için ana simge "%s" çizilir', (vakitAdi, beklenenKod) => {
-    const { getByTestId } = render(
-      <VakitKarti {...varsayilanProps} suankiVakitAdi={vakitAdi} kilitli={false} />
+  it('sahne günün sözünü taşır; söz ve eylem dokunulabilir, seri ve puan sözü yok', () => {
+    const onSoz = jest.fn();
+    const onPress = jest.fn();
+    const { getByText, getByTestId, queryByText } = render(
+      <VakitKarti
+        {...varsayilanProps}
+        sahne="oda"
+        soz={{ an: 'Bu vakit secdede', anlam: 'Yüce Rabbimi tenzih ederim', okunus: 'Sübhâne rabbiye’l-a’lâ' }}
+        onSoz={onSoz}
+        sahneEylemi={{ metin: 'Fâtiha’da siz söylerken', ikon: 'comment-dots', onPress }}
+      />,
     );
-    expect(getByTestId(`vakit-karti-ikon-${beklenenKod}`, { includeHiddenElements: true })).toBeTruthy();
+    expect(getByTestId('soz-sahnesi-oda')).toBeTruthy();
+    fireEvent.press(getByText('Yüce Rabbimi tenzih ederim'));
+    fireEvent.press(getByText('Fâtiha’da siz söylerken'));
+    expect(onSoz).toHaveBeenCalledTimes(1);
+    expect(onPress).toHaveBeenCalledTimes(1);
+    expect(queryByText(/puan|seri/i)).toBeNull();
   });
 
-  it('bilinmeyen/beklenmedik vakit adı için ana ikon "mosque" (default) olur', () => {
-    // Üretim satır 30: switch default -> 'mosque'. Boş veya tanımsız vakit adında fallback.
-    const { root } = render(
-      <VakitKarti {...varsayilanProps} suankiVakitAdi="Teravih" kilitli={false} />
-    );
-    const ikonlar = ikonAdlariniTopla(root);
-    expect(ikonlar).toContain('mosque');
-    // Bilinen ana ikonların hiçbiri seçilmemeli
-    expect(ikonlar).not.toContain('sun');
-    expect(ikonlar).not.toContain('moon');
-    expect(ikonlar).not.toContain('star-and-crescent');
+  it('cemaat ipucu yalnız kılınmadan önce görünür', () => {
+    const ortak = { ...varsayilanProps, onCemaatle: jest.fn(), cemaatIpucu: true };
+    const { queryByText, rerender } = render(<VakitKarti {...ortak} />);
+    expect(queryByText('Basılı tutun: cemaatle')).toBeTruthy();
+    rerender(<VakitKarti {...ortak} tamamlandi onGeriAl={jest.fn()} />);
+    expect(queryByText('Basılı tutun: cemaatle')).toBeNull();
   });
 
   it('konumModu="oto" iken konum rozeti "satellite-dish" ikonu kullanır', () => {

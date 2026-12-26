@@ -167,7 +167,7 @@ describe('gun sonu bildirim metni (NOBETCI)', () => {
   test('telas simgesi yok, baslik ayar satiriyla eslesir, seri hadisi korunur', () => {
     // 2026-10-19 BILINCLI degisiklik: "🚨 Seri Hatırlatıcı" gece telas yaratiyordu
     // ve ayar satiri ("Günü tamamlamadıysam") ile eslesmiyordu.
-    expect(gunSonuBasligi()).toBe('Günü yarım bırakma · seri');
+    expect(gunSonuBasligi()).toBe('Günü yarım bırakma');
     expect(gunSonuBasligi()).not.toMatch(/🚨/u);
     expect(gunSonuGovdesi()).toBe(
       `Kıldıysan işaretle. Öğle girince bu günün süresi dolar.

@@ -35,6 +35,7 @@ import {
 import { defterDoluMu, eskiDurumdanHareketler, eskiGorunumHareketi } from '../../core/kaza/kazaDefteriHesabi';
 import { mezhepSecildiMi, seferilikMezhebi } from '../../core/mezhep/mezhepAyari';
 import { rizaEkle, rizaKaydiniNormalize } from '../../core/hatirlatma/rizalar';
+import { gorulenleriNormalize } from '../../core/namazSozu/namazSozu';
 import { rozetleriTekillestir } from '../../core/yedek/yedekPayloadDogrula';
 
 /** Kılınan-vakitler anahtar öneki: `${MUHAFIZ_AYARLARI}_kilinan_<tarih>`. */
@@ -66,6 +67,7 @@ const AYAR_ANAHTARLARI: Record<string, string> = {
   hesap: DEPOLAMA_ANAHTARLARI.HESAP_AYARI,
   dil: DEPOLAMA_ANAHTARLARI.DIL_AYARI,
   oruc: DEPOLAMA_ANAHTARLARI.ORUC_AYARLARI,
+  namazSozleri: DEPOLAMA_ANAHTARLARI.NAMAZ_SOZLERI,
 };
 
 /**
@@ -399,6 +401,13 @@ const ayarPlaniEkle = (
       rizaKaydiniNormalize(mevcut.ayarlar?.hatirlatmaRizalari),
       rizaKaydiniNormalize(ayarlar.hatirlatmaRizalari)
     );
+  }
+  // Görülen sözler BİRLEŞİR: iki cihazda görülenlerin toplamı; açılmış kapı kapanmaz.
+  if (ayarlar.namazSozleri !== null && ayarlar.namazSozleri !== undefined) {
+    plan[DEPOLAMA_ANAHTARLARI.NAMAZ_SOZLERI] = {
+      ...gorulenleriNormalize(ayarlar.namazSozleri),
+      ...gorulenleriNormalize(mevcut.ayarlar?.namazSozleri),
+    };
   }
   // ESKİ YEDEK (ortak mezhep anahtarından önce): mezhep yalnız seferîlik kaydında.
   // Ortak ayar ona taşınmazsa açılışta yazılmış ortak ayar kazanır ve Şâfiî

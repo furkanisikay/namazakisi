@@ -57,7 +57,7 @@ export const bildirim: Sozluk['bildirim'] = {
     otoEkle: 'اگر علامت نزنید، با پایان روز نماز به قضا افزوده می‌شوند.',
   },
   gunSonu: {
-    baslik: 'روز کامل نشده · زنجیره',
+    baslik: 'روز کامل نشده',
     tekBaslik: '{gun} · {vakit} علامت نخورده',
     govde: 'اگر خوانده‌اید، علامت بزنید. آخرین مهلت: آغاز وقت ظهر.',
   },

@@ -61,7 +61,7 @@ export const bildirim: Sozluk['bildirim'] = {
     otoEkle: 'Si no los marca, se añadirán a qada cuando termine el día de rezo.',
   },
   gunSonu: {
-    baslik: 'Día sin completar · racha',
+    baslik: 'Día sin completar',
     tekBaslik: '{gun} · {vakit} sin marcar',
     govde: 'Si ya lo rezó, márquelo. Plazo: hasta que entre Dhuhr.',
   },

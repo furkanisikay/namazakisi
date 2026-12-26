@@ -59,7 +59,7 @@ export const bildirim: Sozluk['bildirim'] = {
     otoEkle: 'Soki botii elembo te, ekobakisama na qada ntango mokɔlɔ ya losambo esili.',
   },
   gunSonu: {
-    baslik: 'Lɛlɔ esili naino te · mokoba',
+    baslik: 'Lɛlɔ esili naino te',
     tekBaslik: '{gun} · {vakit} ezali na elembo te',
     govde: 'Soki bosambeli yango, botia elembo. Ntango ya nsuka: ebandeli ya Dhuhr.',
   },

@@ -124,6 +124,7 @@ const ayarlariTopla = async (): Promise<Record<string, unknown>> => {
     hesap,
     dil,
     oruc,
+    namazSozleri,
   ] = await Promise.all([
     Depolama.oku<unknown>(DEPOLAMA_ANAHTARLARI.MUHAFIZ_AYARLARI),
     Depolama.oku<unknown>(DEPOLAMA_ANAHTARLARI.VAKIT_BILDIRIM_AYARLARI),
@@ -163,6 +164,8 @@ const ayarlariTopla = async (): Promise<Record<string, unknown>> => {
     Depolama.oku<unknown>(DEPOLAMA_ANAHTARLARI.DIL_AYARI),
     // Oruç günleri + sahura kaldırma (issue #426) — beyaz liste: YedekBirlestirmeServisi + yedeklemeSlice.
     Depolama.oku<unknown>(DEPOLAMA_ANAHTARLARI.ORUC_AYARLARI),
+    // Anlamı görülen namaz sözleri — beyaz liste: YedekBirlestirmeServisi + yedeklemeSlice.
+    Depolama.oku<unknown>(DEPOLAMA_ANAHTARLARI.NAMAZ_SOZLERI),
   ]);
   return {
     muhafiz,
@@ -189,6 +192,7 @@ const ayarlariTopla = async (): Promise<Record<string, unknown>> => {
     hesap,
     dil,
     oruc,
+    namazSozleri,
   };
 };
 

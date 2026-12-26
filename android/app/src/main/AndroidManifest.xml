@@ -144,6 +144,17 @@
     <!-- Klasik (yeşil) widget'lar: Widget 1.0 görünümü, AYRI sağlayıcılar (Widget 2.0
          sağlayıcıları ve kapak widget'ı aynen kalır). Çizici aynı: WidgetGuncelleyici. -->
     <receiver
+        android:name=".widget.NamazKediWidget"
+        android:label="@string/app_name"
+        android:exported="true">
+      <intent-filter>
+        <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+      </intent-filter>
+      <meta-data
+          android:name="android.appwidget.provider"
+          android:resource="@xml/widget_kedi_bilgisi" />
+    </receiver>
+    <receiver
         android:name=".widget.NamazKlasikWidget"
         android:label="@string/widget_klasik_adi"
         android:exported="true">

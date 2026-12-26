@@ -56,7 +56,7 @@ export const bildirim: Sozluk['bildirim'] = {
     otoEkle: 'Om du inte markerar dem läggs de till som qada när bönedagen tar slut.',
   },
   gunSonu: {
-    baslik: 'Dagen är inte fullständig · svit',
+    baslik: 'Dagen är inte fullständig',
     tekBaslik: '{gun} · ej markerat: {vakit}',
     govde: 'Har du bett den, markera den. Du har på dig tills Dhuhr börjar.',
   },

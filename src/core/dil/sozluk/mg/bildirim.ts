@@ -56,7 +56,7 @@ export const bildirim: Sozluk['bildirim'] = {
     otoEkle: "Raha tsy marihinao, hampidirina ho fanefana izy ireo rehefa tapitra ny andron'ny soalat.",
   },
   gunSonu: {
-    baslik: 'Tsy feno ny androany · tohy',
+    baslik: 'Tsy feno ny androany',
     tekBaslik: '{gun} · {vakit} tsy voamarika',
     govde: "Raha efa nataonao, mariho. Fe-potoana farany: fidiran'ny Zohr.",
   },

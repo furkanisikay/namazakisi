@@ -43,6 +43,7 @@ describe('vakitleriyaz', () => {
         expect(yuk.surum).toBe(2);
         expect(yuk.tarih).toBe(bugunuAl());
         expect(yuk.vakitler[0].tarih).toBe(dunuAl());
+        expect(yuk.sozler[bugunuAl()].anlam).toBeTruthy();
     });
 
     it('(0,0) konumunda yazmaz (Gine Körfezi vakitleri widget\'a gitmesin)', async () => {

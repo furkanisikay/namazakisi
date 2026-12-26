@@ -56,7 +56,7 @@ export const bildirim: Sozluk['bildirim'] = {
     otoEkle: 'Nếu bạn không đánh dấu, chúng sẽ được thêm vào Salah bù khi ngày Salah kết thúc.',
   },
   gunSonu: {
-    baslik: 'Hôm nay chưa đủ · chuỗi ngày',
+    baslik: 'Hôm nay chưa đủ',
     tekBaslik: '{gun} · {vakit} chưa đánh dấu',
     govde: 'Nếu đã hành lễ, hãy đánh dấu. Hạn cuối: khi vào giờ Zhuhr.',
   },

@@ -73,8 +73,7 @@ jest.mock('../../Seri/SeriSekmesi', () => ({ SeriSekmesi: ({ tazeleme }: { tazel
   mockSeri.durdurma.push(useGokDurdurmaSayaci());
   return <Text testID="seri-bolumu">seri</Text>;
 } }));
-jest.mock('../../../components/Sharing/PaylasimModal', () => ({ PaylasimModal: () => null }));
-jest.mock('../../../components/Sharing/PaylasilabilirRozet', () => ({ PaylasilabilirRozet: () => null }));
+jest.mock('../../../components/namazSozu/KapilarBolumu', () => ({ KapilarBolumu: () => null }));
 jest.mock('../../../components/RozetKarti', () => ({ RozetKarti: ({ rozet }: { rozet: { ad: string } }) => {
   const { Text } = require('react-native');
   return <Text>{rozet.ad}</Text>;
@@ -240,7 +239,7 @@ describe('IlerlemeSayfasi — İngilizce', () => {
       },
       seri: {
         ...temel.seri,
-        // Rozet kartı bu dosyada ad'ı düz yazan bir mock'tur (kendi İngilizce testi Sharing/__tests__/ingilizce).
+        // Rozet kartı bu dosyada ad'ı düz yazan bir mock'tur.
         rozetDetaylari: [],
         // Slice'ta Türkçe saklanmış kopyalar (yükleme anının dili): ekran kimlikten çizer.
         seviyeDurumu: { mevcutSeviye: 2, toplamPuan: 150, mevcutSeviyePuani: 50, sonrakiSeviyeKalanPuan: 150, rank: 'Tâlip', rankIkonu: '⭐' },

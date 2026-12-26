@@ -57,7 +57,7 @@ export const bildirim: Sozluk['bildirim'] = {
     otoEkle: 'Wenn Sie nicht markieren, wird es am Ende des Gebetstages als Nachholgebet eingetragen.',
   },
   gunSonu: {
-    baslik: 'Tag nicht vollständig · Serie',
+    baslik: 'Tag nicht vollständig',
     tekBaslik: '{gun} · {vakit} nicht markiert',
     govde: 'Wenn Sie es gebetet haben, markieren Sie es. Frist: Beginn von Dhuhr.',
   },

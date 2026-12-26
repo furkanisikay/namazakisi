@@ -45,6 +45,8 @@ export interface WidgetVerisi {
     /** Takvim günü — yalnız tanı içindir, karar `vakitler[].tarih`'ten verilir. */
     tarih: string;
     vakitler: WidgetVakitAni[];
+    /** Namaz günü → kedili kutunun sözü (`kutuSozleri`); eski native okuyucu yok sayar. */
+    sozler?: Record<string, { an: string; anlam: string }>;
 }
 
 /** Widget kodu ↔ kayıt katmanının `VakitAdi`'sı (widget tarihsel olarak 'sabah' der). */

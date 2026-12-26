@@ -46,14 +46,8 @@ const KAPATILACAK =
         `^(İzin Ver|Allow|Allow While Using App|Uygulamayı Kullanırken İzin Ver|Allow Once|Bir Kez İzin Ver|Devam Et|Continue|Close|Got it|OK|${m('Devam edin', 'Kapat', 'Tamam', 'Anladım')})$`,
         'i',
     );
-/**
- * Ana ekran capasi — Maestro akislariyla AYNI: header'daki seri dugmesi ("Seri: N gün";
- * toparlanma modunda "Toparlanma modu: …"). Kible Dalga 4'ten beri sekmedir.
- */
-const ANA_EKRAN_CAPASI = new RegExp(
-    `^(?:${sablon('Seri: {n} gün')}|${sablon('Toparlanma modu: {tamamlanan}/{hedef} gün tamamlandı')})`,
-    'i',
-);
+/** Ana ekran capasi, Maestro akislariyla ayni: basliktaki anlam kapisi dugmesi (testID). */
+const ANA_EKRAN_CAPASI = /^baslik-kapi$/;
 
 const SEKME = (ad) => new RegExp(`^${m(ad)}(,|$)`, 'i');
 
@@ -134,6 +128,23 @@ async function bolum(ad, fn) {
         }
         await bekle(1500);
         cek('19-kabul-yerlesti');
+    });
+
+    // Namazda soylenen soz: kedi kapida → Kıldım → Fatiha konusmasi → oda → kapi ayrintisi → uyuyan kedi.
+    await bolum('namaz sozu', async () => {
+        await temizAcilis('soz');
+        const ogeler = await agac('soz');
+        cek('36-soz-kapida');
+        if (!(await dokun(ogeler, /^vakit-karti-kildim$/, 'kildim dugmesi', { bekle: 900 }))) return;
+        const onay = new RegExp(`^${m('Yine de işaretleyin')}$`);
+        const sonra = await agac('soz-onay');
+        if (bul(sonra, onay)) await dokun(sonra, onay, 'kerahat onayi', { bekle: 900 });
+        await bekle(7000);
+        cek('36-soz-fatiha');
+        await dokun(await agac('soz-fatiha'), /^fatiha-konusmasi-kapat$/, 'konusmayi kapat', { bekle: 2500 });
+        const oda = await agac('soz-oda');
+        cek('36-soz-kilindi');
+        if (await dokun(oda, /^soz-sahnesi-soz$/, 'soz', { bekle: 2500 })) cek('36-soz-kapi');
     });
 
     await bolum('sade gorunum', async () => {

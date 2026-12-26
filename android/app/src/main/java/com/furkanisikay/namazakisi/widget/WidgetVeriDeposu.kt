@@ -62,6 +62,16 @@ object WidgetVeriDeposu {
         emptyList()
     }
 
+    /** Kedili widget'ın sözü: namazdaki yeri ve anlamı (`kutuSozleri`); yoksa `null`. */
+    fun soz(context: Context, tarih: String): Pair<String, String>? = try {
+        val ham = prefs(context).getString(KEY_DATA, null)
+        val o = ham?.let { JSONObject(it).optJSONObject("sozler")?.optJSONObject(tarih) }
+        o?.let { it.getString("an") to it.getString("anlam") }
+    } catch (e: Exception) {
+        Log.w(TAG, "Widget sozu okunamadi", e)
+        null
+    }
+
     fun kilinanlar(context: Context): Map<String, Set<String>> = try {
         val ham = prefs(context).getString(KEY_KILINAN, null)
         if (ham == null) emptyMap() else {

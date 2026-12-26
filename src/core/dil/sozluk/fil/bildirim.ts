@@ -60,7 +60,7 @@ export const bildirim: Sozluk['bildirim'] = {
     otoEkle: 'Kung hindi ninyo mamarkahan, idaragdag ang mga ito sa qada pagkatapos ng araw ng dasal.',
   },
   gunSonu: {
-    baslik: 'Hindi kumpleto ang araw · sunod-sunod',
+    baslik: 'Hindi kumpleto ang araw',
     tekBaslik: '{gun} · hindi namarkahan ang {vakit}',
     govde: 'Kung nakapagdasal na kayo, markahan ito. Hanggang sa pagpasok ng Dhuhr.',
   },

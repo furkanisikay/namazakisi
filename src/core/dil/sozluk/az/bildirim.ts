@@ -60,7 +60,7 @@ export const bildirim: Sozluk['bildirim'] = {
     otoEkle: 'Qeyd etməsəniz, namaz günü bitdikdə qəzaya əlavə olunacaq.',
   },
   gunSonu: {
-    baslik: 'Günü tamamlamadınız · seriya',
+    baslik: 'Günü tamamlamadınız',
     tekBaslik: '{gun} · {vakit} qeyd olunmayıb',
     govde: 'Qılmısınızsa, qeyd edin. Son vaxt: zöhrün girişi.',
   },

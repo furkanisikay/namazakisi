@@ -9,7 +9,6 @@ import React, { useRef } from 'react';
 import {
   View,
   Text,
-  TouchableOpacity,
   Animated,
   Easing,
 } from 'react-native';
@@ -30,8 +29,6 @@ function kazanilmaTarihiMetni(iso: string): string {
 
 interface RozetKartiProps {
   rozet: RozetDetay;
-  onPress?: () => void;
-  kompakt?: boolean;
 }
 
 /**
@@ -74,11 +71,7 @@ const rozetIkonuAl = (emojiIkon: string): string => {
 /**
  * Rozet Karti Komponenti
  */
-export const RozetKarti: React.FC<RozetKartiProps> = ({
-  rozet,
-  onPress,
-  kompakt = false,
-}) => {
+export const RozetKarti: React.FC<RozetKartiProps> = ({ rozet }) => {
   const renkler = useRenkler();
   const sozluk = useMetin();
   const m = sozluk.seri.rozetKarti;
@@ -118,57 +111,10 @@ export const RozetKarti: React.FC<RozetKartiProps> = ({
 
   const seviyeRengi = seviyeRengiAl(rozet.seviye);
 
-  if (kompakt) {
-    // Kompakt mod - sadece ikon ve isim
-    return (
-      <TouchableOpacity
-        className="items-center p-3 rounded-xl border w-20 mr-2"
-        style={{
-          backgroundColor: rozet.kazanildiMi
-            ? `${seviyeRengi}20`
-            : renkler.kartArkaplan,
-          borderColor: rozet.kazanildiMi ? seviyeRengi : renkler.sinir,
-          opacity: rozet.kazanildiMi ? 1 : 0.5,
-        }}
-        onPress={onPress}
-        activeOpacity={0.8}
-        accessibilityRole="button"
-        accessibilityLabel={erisimEtiketi}
-      >
-        <View className="mb-1">
-          {rozet.kazanildiMi ? (
-            <FontAwesome5
-              name={rozetIkonuAl(rozet.ikon)}
-              size={28}
-              color={seviyeRengi}
-              solid
-            />
-          ) : (
-            <FontAwesome5
-              name="lock"
-              size={28}
-              color={renkler.metinIkincil}
-              style={{ opacity: 0.4 }}
-            />
-          )}
-        </View>
-        <Text
-          className="text-center font-semibold"
-          style={{
-            fontSize: 10,
-            color: rozet.kazanildiMi ? seviyeRengi : renkler.metinIkincil,
-          }}
-          numberOfLines={1}
-        >
-          {ad}
-        </Text>
-      </TouchableOpacity>
-    );
-  }
-
-  // Normal mod - detayli kart
+  // Kayıttır, düğme değil: basınca bir şey olmayan kart dokunulabilir görünmez.
   return (
-    <TouchableOpacity
+    <View
+      accessible
       className="flex-row items-center p-3 rounded-2xl border mb-3 overflow-hidden"
       style={{
         backgroundColor: rozet.kazanildiMi
@@ -176,9 +122,6 @@ export const RozetKarti: React.FC<RozetKartiProps> = ({
           : renkler.kartArkaplan,
         borderColor: rozet.kazanildiMi ? seviyeRengi : renkler.sinir,
       }}
-      onPress={onPress}
-      activeOpacity={0.8}
-      accessibilityRole="button"
       accessibilityLabel={erisimEtiketi}
     >
       {/* Parlama efekti */}
@@ -250,10 +193,9 @@ export const RozetKarti: React.FC<RozetKartiProps> = ({
         <Text
           className="text-xs leading-4"
           style={{
-            color: rozet.kazanildiMi ? renkler.metinIkincil : renkler.sinir,
+            color: renkler.metinIkincil,
           }}
-          numberOfLines={2}
-        >
+                  >
           {rozet.kazanildiMi ? aciklama : kosulAciklamasi}
         </Text>
 
@@ -278,7 +220,7 @@ export const RozetKarti: React.FC<RozetKartiProps> = ({
           />
         </View>
       )}
-    </TouchableOpacity>
+    </View>
   );
 };
 

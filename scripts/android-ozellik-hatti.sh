@@ -248,6 +248,11 @@ hazirlik_uygula() {
       adb shell ime disable "$ESKI_KLAVYE" >/dev/null 2>&1 || true
       echo "klavye kapatildi: $ESKI_KLAVYE"
       ;;
+    ogleden-sonra)
+      # Dunun eksigi ogle girince kapanir; saat o anin sonrasina alinir. hazirlik_bitir geri alir.
+      saat_kur "$(TZ=Europe/Istanbul date +%m%d1400%Y)"
+      ;;
+    kedi-kutu) ;; # is hazirlik_bitir'de: kutunun verisi akista yazilir
     bildirim-kartlari) ;; # is hazirlik_bitir'de: uygulama bir kez acildiktan sonra
     *) echo "UYARI: bilinmeyen hazirlik $1" ;;
   esac
@@ -324,7 +329,8 @@ hazirlik_bitir() {
       adb shell cmd alarm set-timezone Europe/Istanbul >/dev/null 2>&1 \
         || adb shell service call alarm 3 s16 Europe/Istanbul >/dev/null 2>&1 || true
       ;;
-    sabah) saati_geri_al ;;
+    sabah|ogleden-sonra) saati_geri_al ;;
+    kedi-kutu) bash scripts/android-kedi-kutu.sh "$CIKIS/${PROFIL}-$2" || echo "UYARI: kedi kutusu cekilemedi" ;;
     gece-sorusu)
       # Akis uygulamayi 09:30'da acip plani kurdu; saat ileri alininca GERCEK bildirimler duser.
       # Gunun uyarilari once 23:05'te dusurulup temizlenir, geriye gece sorusu kalir.

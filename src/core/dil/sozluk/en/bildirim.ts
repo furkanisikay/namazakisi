@@ -56,7 +56,7 @@ export const bildirim: Sozluk['bildirim'] = {
     otoEkle: "If you don't mark them, they'll be added to qada when the prayer day ends.",
   },
   gunSonu: {
-    baslik: "Today isn't complete · streak",
+    baslik: "Today isn't complete",
     tekBaslik: '{gun} · {vakit} not marked',
     govde: 'If you prayed it, mark it. You have until Dhuhr begins.',
   },

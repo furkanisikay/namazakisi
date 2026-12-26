@@ -31,6 +31,7 @@ const DISA_ACIK = [
   '.widget.NamazWidget',
   '.widget.NamazGenisBoyutWidget',
   '.widget.NamazKapakWidget',
+  '.widget.NamazKediWidget',
   '.widget.NamazKlasikWidget',
   '.widget.NamazKlasikGenisWidget',
   '.widget.GununAyetiWidget',

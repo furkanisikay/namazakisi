@@ -9,16 +9,24 @@ import DateTimePicker, { DateTimePickerEvent } from '@react-native-community/dat
 
 import { useAppDispatch, useAppSelector } from '../store/hooks';
 import { namazlariYukle, namazDurumunuDegistir, tumNamazlariTamamla, tumNamazlariSifirla, tarihiDegistir } from '../store/namazSlice';
-import { seriVerileriniYukle, seriKontrolet, puanlamayiYenidenHesapla, kutlamayiKaldir, seriOzetiSelector, ilkKutlamaSelector } from '../store/seriSlice';
+import { seriVerileriniYukle, seriKontrolet, puanlamayiYenidenHesapla, seriOzetiSelector } from '../store/seriSlice';
 import { useKonumYenile } from '../hooks/useKonumYenile';
 import { useCemaatIpucu } from '../hooks/useCemaatIpucu';
-import { YuklemeGostergesi, KutlamaAnimasyonu, KutlamaModal, AnimasyonluButon, ToparlanmaModal } from '../components';
+import { YuklemeGostergesi, KutlamaAnimasyonu, AnimasyonluButon } from '../components';
 import { HomeHeader } from '../components/home/HomeHeader';
 import { DunEksikKarti } from '../components/home/DunEksikKarti';
 import { GunTamamMesaji } from '../components/home/GunTamamMesaji';
 import { kabulDuasi, kabulEkSelami } from '../../core/samimiyet/kabulDuasi';
 import { gunSelami } from '../../core/samimiyet/selam';
 import { VakitKarti } from '../components/home/VakitKarti';
+import { FatihaKonusmasi } from '../components/namazSozu/FatihaKonusmasi';
+import { KapiAyrintisi } from '../components/namazSozu/KapiAyrintisi';
+import type { SahneEylemi } from '../components/namazSozu/SozSahnesi';
+import type { KediSahnesi } from '../components/namazSozu/kediGorselleri';
+import { useNamazSozu } from '../hooks/useNamazSozu';
+import { gunKactiMetni } from '../../core/namazSozu/namazSozu';
+import { SAHNE_TR } from '../../core/data/fatihaKonusmasi';
+import { hadisGosterilir } from '../../core/icerik/nassDili';
 import { kisaBildirimGoster } from '../components/common/KisaBildirim';
 import { okunurMetinRengi } from '../../core/sade/sadeGorunum';
 import { KOYU_METIN_ADAYI } from '../../core/anaEkran/kildimDugmesiRenkleri';
@@ -26,7 +34,6 @@ import { GununKartlari } from '../components/home/GununKartlari';
 import { gununKartlari, teravihGecesiMi } from '../../core/ozelGun/gununKartlari';
 import { ozelGunAktifMi } from '../../core/seri/ozelGunKapisi';
 import { VakitAkisi } from '../components/home/VakitAkisi';
-import { SeriKartiModal } from '../components/home/SeriKartiModal';
 import { KerahatOnayModal } from '../components/home/KerahatOnayModal';
 import { KazaOneriModal } from '../components/home/KazaOneriModal';
 import { useFarzSonrasiKazaOnerisi } from '../hooks/useFarzSonrasiKazaOnerisi';
@@ -77,7 +84,7 @@ import { useNavigation } from '@react-navigation/native';
 import { useBolgeTakvimiOnerisi } from '../hooks/useBolgeTakvimiOnerisi';
 import { BolgeTakvimiModali } from '../components/home/BolgeTakvimiModali';
 import { ulkeAdi } from '../../core/konum/ulkeAdlari';
-import { aktifDil, bicim, sayili } from '../../core/dil/aktifDil';
+import { aktifDil, bicim } from '../../core/dil/aktifDil';
 import { useMetin } from '../hooks/useMetin';
 import { kayitliUlkeKodu } from '../../core/konum/ulkeTespiti';
 import { Logger } from '../../core/utils/Logger';
@@ -114,8 +121,6 @@ export const AnaSayfa: React.FC = () => {
 
   const [mevcutSayfaIndeksi, setMevcutSayfaIndeksi] = useState(BASLANGIC_SAYFA_INDEKSI);
   const [tarihSeciciGorunur, setTarihSeciciGorunur] = useState(false);
-  const [seriModalGorunur, setSeriModalGorunur] = useState(false);
-  const [toparlanmaModalGorunur, setToparlanmaModalGorunur] = useState(false);
   const [kutlamaGoster, setKutlamaGoster] = useState(false);
   const [muhafizDurumu, setMuhafizDurumu] = useState<{ mesaj: string, seviye: number }>({ mesaj: '', seviye: 0 });
   const [vakitBilgisi, setVakitBilgisi] = useState<VakitBilgisi | null>(null);
@@ -157,14 +162,11 @@ export const AnaSayfa: React.FC = () => {
 
   // Stabil callbackler (gereksiz re-render önlemek için)
   const handleTarihTikla = useCallback(() => setTarihSeciciGorunur(true), []);
-  const handleSeriTikla = useCallback(() => setSeriModalGorunur(true), []);
-  const handleToparlanmaModalGoster = useCallback(() => setToparlanmaModalGorunur(true), []);
 
   const { mevcutTarih, gunlukNamazlar, yukleniyor, hata } = useAppSelector(state => state.namaz);
   const { ozelGunAyarlari, sonYukleme: seriSonYukleme } = useAppSelector(state => state.seri);
   const seriYuklendiMi = !!seriSonYukleme;
   const seriOzeti = useAppSelector(seriOzetiSelector);
-  const ilkKutlama = useAppSelector(ilkKutlamaSelector);
   const muhafizAyarlari = useAppSelector((state) => state.muhafiz);
   // Tek beyin: ikinci cihaz (tablet/iPad) ve ev ekranı modu ön plan muhafızını da
   // (banner, ses, sesli anons) başlatmaz — hatırlatmayı ana telefon verir.
@@ -341,6 +343,21 @@ export const AnaSayfa: React.FC = () => {
 
   // Sabah sorusu: dünden işaretsiz kalan vakit, öğle girene kadar sorulur.
   const dunEksik = useDunEksik(aktifGun, konumAyarlari.koordinatlar);
+  // Günün namaz sözü ve kapılar: söz, aktif günde ilk "Kıldım"la görülmüş sayılır.
+  const bugunKilindi = gunlukNamazlar?.tarih === aktifGun && gunlukNamazlar.namazlar.some((n) => n.tamamlandi);
+  const namazSozu = useNamazSozu(aktifGun, bugunKilindi, sade.yuklendi && !sade.etkin);
+  // Dün eksik kaldıysa kedi uyur; bugünün ilk "Kıldım"ında ya da dün tamamlanınca biter. Uzun
+  // süredir işaretlemeyene ve yeni kurana söylenmez; sabah sorusu ekrandayken de beklenir.
+  const dunKacti =
+    !!gunlukNamazlar && gunlukNamazlar.tarih === aktifGun && !bugunKilindi &&
+    !dunEksik.durum && !!dunEksik.kayit &&
+    dunEksik.kayit.namazlar.some((n) => !n.tamamlandi) &&
+    (dunEksik.kayit.namazlar.some((n) => n.tamamlandi) || !!seriOzeti?.toparlanmaModu) &&
+    !ozelGunAktifMi(dunEksik.dun, ozelGunAyarlari) && !ozelGunAktifMi(aktifGun, ozelGunAyarlari);
+  const sekmeyeGit = useCallback((ad: 'KazaDefteri' | 'Ilerleme') => {
+    (navigation as unknown as { navigate?: (ad: string) => void } | undefined)?.navigate?.(ad);
+  }, [navigation]);
+  const kapilariAc = useCallback(() => sekmeyeGit('Ilerleme'), [sekmeyeGit]);
 
   // Nafile satırları (issue #77): "Günlük Akış" zincirinde kendi farzlarının ardına
   // girer. Pencereler AKTİF GÜN tabanlı (gece yarısı sonrası = dün). Ekran saniyede
@@ -710,6 +727,7 @@ export const AnaSayfa: React.FC = () => {
     const yazim = dispatch(namazDurumunuDegistir({ tarih: mevcutTarih, namazAdi: namazAdi, tamamlandi, cemaatle }));
     if (cemaatle) cemaatIpucu.kullanildi();
     if (tamamlandi) {
+      if (mevcutTarih === aktifGun) namazSozu.kildimdanSonra();
       // Samimiyet anı: kısa onay dokusu (titreşim ayarına uyar). Vakit kartı/sade görünüm
       // kendi düğmesinde duayı gösterir; listeden BAŞKA bir vakit işaretlenince kısa bildirim.
       // Günü tamamlayan işaretlemede kısa bildirim yok — gün tamam kartı onu karşılar.
@@ -880,9 +898,8 @@ export const AnaSayfa: React.FC = () => {
   const tumunuSifirla = () => dispatch(tumNamazlariSifirla({ tarih: mevcutTarih }));
 
   // Tek durum alanının adayları (öncelik sırasını DurumAlani verir). Kerahat, muhafız ve
-  // seferîlik yalnız aktif günde anlamlıdır; toparlanma her günde.
+  // seferîlik yalnız aktif günde anlamlıdır.
   // Renkler dekoratif token (kenar çizgisi + ikon çipi); metin daima tema metni.
-  const toparlanma = seriOzeti?.toparlanmaModu ? seriOzeti.toparlanmaIlerleme : undefined;
   // Kerahat metni duruma göre (saf karar): gurubda bugünün ikindisi kılınmadıysa
   // "bekleyin" değil "şimdi kılabilirsiniz" (core/anaEkran/kerahatNotu). Kayıt aktif güne
   // ait değilse ikindi durumu bilinmiyor sayılır (servisin metni kalır).
@@ -1022,28 +1039,6 @@ export const AnaSayfa: React.FC = () => {
         ),
       });
     }
-    if (toparlanma) {
-      const oran = toparlanma.hedef > 0 ? Math.min(1, toparlanma.tamamlanan / toparlanma.hedef) : 0;
-      ogeler.push({
-        anahtar: 'toparlanma',
-        ozet: ma.durumAlani.toparlanmaOzet,
-        dugum: (
-          <DurumSeridi
-            testID="durum-toparlanma"
-            ikon="bolt"
-            renk={renkler.birincil}
-            baslik={sayili(ma.durumAlani.toparlanmaBaslik, toparlanma.hedef, { tamamlanan: toparlanma.tamamlanan })}
-            onPress={handleToparlanmaModalGoster}
-            erisimEtiketi={sayili(ma.durumAlani.toparlanmaErisim, toparlanma.hedef, { tamamlanan: toparlanma.tamamlanan })}
-            alt={
-              <View style={{ height: 4, marginTop: 8, borderRadius: 2, backgroundColor: renkler.sinir, overflow: 'hidden' }}>
-                <View style={{ height: 4, width: `${oran * 100}%`, backgroundColor: renkler.birincil }} />
-              </View>
-            }
-          />
-        ),
-      });
-    }
     if (aktifGunKontrol && seferilikGorunur) {
       ogeler.push({ anahtar: 'seferilik', ozet: ma.durumAlani.seferilikOzet, dugum: <SeferilikBilgiKarti /> });
     }
@@ -1131,6 +1126,14 @@ export const AnaSayfa: React.FC = () => {
     );
     const gorunenVakitAdi = namazGorunenAdi(suankiVakitAdi, sayfaTarihiDate, cumaEtiketi);
 
+    const kacti = dunKacti && !suankiVakitTamamlandi;
+    const sahne: KediSahnesi = kacti ? 'uyku' : suankiVakitTamamlandi ? 'oda' : 'otur';
+    const sahneEylemi: SahneEylemi | undefined = kacti
+      ? { metin: ma.genis.kazaDefteriniAcin, ikon: 'book-open', onPress: () => sekmeyeGit('KazaDefteri') }
+      : suankiVakitTamamlandi && hadisGosterilir()
+        ? { metin: SAHNE_TR.konusma, ikon: 'comment-dots', onPress: namazSozu.konusmayiAc }
+        : undefined;
+
     const ustBolum = (
       <>
         {bantlar}
@@ -1163,6 +1166,10 @@ export const AnaSayfa: React.FC = () => {
             onCemaatle={handleSuankiCemaat}
             cemaatIpucu={cemaatIpucu.ipucu}
             camide={cemaatIpucu.camide}
+            sahne={sahne}
+            soz={kacti ? gunKactiMetni(gorunenVakitAdi) : namazSozu.soz}
+            onSoz={kacti ? undefined : namazSozu.kapiyiAc}
+            sahneEylemi={sahneEylemi}
           />
         ) : (
           gecmisGunKarti
@@ -1224,7 +1231,7 @@ export const AnaSayfa: React.FC = () => {
       );
     }
 
-    // Geniş ekran (tablet / iPad): "Bu hafta" paneli (seri, haftanın günleri, kaza, yarın).
+    // Geniş ekran (tablet / iPad): "Bu hafta" paneli (haftanın günleri, kaza, yarın).
     // Yatay ve yeterince genişse üçüncü sütun, değilse vakit kartının altı. Telefon ve
     // masaüstü düzenleri paneli hiç çizmez.
     const buHafta =
@@ -1289,9 +1296,8 @@ export const AnaSayfa: React.FC = () => {
           gununKartiUst={gununKartiUst}
           gununKarti={gununKartiAlt}
         />
-        <KutlamaModal kutlama={ilkKutlama} gorunur={!!ilkKutlama} onKapat={() => dispatch(kutlamayiKaldir())} />
         <KazaOneriModal
-          gorunur={kazaOneriVar && kazaOneriHazir && !ilkKutlama}
+          gorunur={kazaOneriVar && kazaOneriHazir && !namazSozu.mesgul}
           kilinanFarz={kazaOnerisi.oneri?.kilinanFarz ?? null}
           kazaNamazi={kazaOnerisi.oneri?.kazaNamazi ?? null}
           isleniyor={kazaOnerisi.isleniyor}
@@ -1300,7 +1306,7 @@ export const AnaSayfa: React.FC = () => {
           onBirDahaSorma={kazaOnerisi.birDahaSorma}
         />
         <BolgeTakvimiModali
-          gorunur={!!bolgeTakvimi && !ilkKutlama && !(kazaOneriVar && kazaOneriHazir)}
+          gorunur={!!bolgeTakvimi && !namazSozu.mesgul && !(kazaOneriVar && kazaOneriHazir)}
           ulkeAdi={bolgeTakvimi ? ulkeAdi(bolgeTakvimi.ulke, aktifDil()) : ''}
           yerAdi={konumMetni ?? ''}
           koordinat={konumAyarlari.koordinatlar ?? null}
@@ -1332,14 +1338,11 @@ export const AnaSayfa: React.FC = () => {
       {/* Header */}
       <HomeHeader
         tarih={mevcutTarih}
-        streakGun={seriOzeti ? seriOzeti.mevcutSeri : 0}
         bugunMu={bugunMu(mevcutTarih)}
         aktifGunMu={mevcutTarih === aktifGun}
         onTarihTikla={handleTarihTikla}
-        onSeriTikla={handleSeriTikla}
-        seriBekliyor={seriOzeti?.bekleyenGun ? bicim(metinler.anaEkran.dunEksik.soru, { saat: dunEksik.kapanisSaati }) : undefined}
-        toparlanmaModu={seriOzeti?.toparlanmaModu}
-        toparlanmaIlerleme={seriOzeti?.toparlanmaIlerleme}
+        onKapilar={kapilariAc}
+        kapiAdi={namazSozu.siradakiKapi?.ad ?? null}
         selam={mevcutTarih === aktifGun ? gunSelamMetni : null}
       />
 
@@ -1397,12 +1400,11 @@ export const AnaSayfa: React.FC = () => {
           onChange={handleTarihSecildi}
         />
       )}
-      <KutlamaModal kutlama={ilkKutlama} gorunur={!!ilkKutlama} onKapat={() => dispatch(kutlamayiKaldir())} />
 
       {/* Kerahat (mekruh) vaktinde işaretleme öncesi kibar onay (issue #82) */}
-      {/* Kutlama modalı açıkken beklesin; kapanınca görünür (iki modal üst üste binmesin). */}
+      {/* Söz ekranı açıkken beklesin; kapanınca görünür (iki modal üst üste binmesin). */}
       <KazaOneriModal
-        gorunur={kazaOneriVar && kazaOneriHazir && !ilkKutlama}
+        gorunur={kazaOneriVar && kazaOneriHazir && !namazSozu.mesgul}
         kilinanFarz={kazaOnerisi.oneri?.kilinanFarz ?? null}
         kazaNamazi={kazaOnerisi.oneri?.kazaNamazi ?? null}
         isleniyor={kazaOnerisi.isleniyor}
@@ -1412,7 +1414,7 @@ export const AnaSayfa: React.FC = () => {
       />
 
       <BolgeTakvimiModali
-        gorunur={!!bolgeTakvimi && !ilkKutlama && !(kazaOneriVar && kazaOneriHazir)}
+        gorunur={!!bolgeTakvimi && !namazSozu.mesgul && !(kazaOneriVar && kazaOneriHazir)}
         ulkeAdi={bolgeTakvimi ? ulkeAdi(bolgeTakvimi.ulke, aktifDil()) : ''}
         yerAdi={konumMetni ?? ''}
         koordinat={konumAyarlari.koordinatlar ?? null}
@@ -1430,22 +1432,18 @@ export const AnaSayfa: React.FC = () => {
         onVazgec={kerahatVazgec}
       />
 
-      <SeriKartiModal
-        gorunur={seriModalGorunur}
-        onKapat={() => setSeriModalGorunur(false)}
-        mevcutSeri={seriOzeti ? seriOzeti.mevcutSeri : 0}
-        enUzunSeri={seriOzeti ? seriOzeti.enUzunSeri : 0}
+      <FatihaKonusmasi
+        gorunur={namazSozu.konusma === 'acik'}
+        vakit={vakitBilgisi?.vakit ? servisToNamazAdi[vakitBilgisi.vakit] : NamazAdi.Ogle}
+        onKapat={namazSozu.konusmayiKapat}
       />
-
-      {/* Toparlanma Modal */}
-      {seriOzeti?.toparlanmaDurumu && (
-        <ToparlanmaModal
-          gorunur={toparlanmaModalGorunur}
-          onKapat={() => setToparlanmaModalGorunur(false)}
-          toparlanmaDurumu={seriOzeti.toparlanmaDurumu}
-          oncekiSeri={seriOzeti.toparlanmaDurumu.oncekiSeri}
-        />
-      )}
+      <KapiAyrintisi
+        kapi={namazSozu.acikKapi?.kapi ?? null}
+        gorulen={namazSozu.gorulen}
+        vakit={vakitBilgisi?.vakit ? servisToNamazAdi[vakitBilgisi.vakit] : NamazAdi.Ogle}
+        yeniAcildi={namazSozu.acikKapi?.yeni}
+        onKapat={namazSozu.kapiyiKapat}
+      />
 
       <GunTamamMesaji gorunur={gunTamamGoster} onBitti={gunTamamKapat} />
     </SafeAreaView>

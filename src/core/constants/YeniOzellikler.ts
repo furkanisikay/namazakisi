@@ -88,6 +88,26 @@ export interface YeniOzellik {
 export type YeniOzellikCevirisi = Pick<YeniOzellik, 'baslik' | 'aciklama' | 'detayAciklama' | 'ctaEtiketi' | 'detaylar'>;
 
 export const YENI_OZELLIKLER: YeniOzellik[] = [
+    // Namazda söylenen söz: ana ekran, Fâtiha konuşması, anlam kapıları ve kedili kutu.
+    {
+        id: 'namaz-sozu',
+        platformlar: ['android', 'ios'],
+        surum: '0.86.0',
+        tarih: '2026-12-26',
+        baslik: 'Namazda ne söylediğinizi bilin',
+        aciklama:
+            'Ana ekranda her gün namazda okuduğunuz bir söz ve anlamı durur. Kapıdaki kedi sizi namaza çağırır, "Kıldım" deyince kapı açılır.',
+        detayAciklama:
+            'İlk "Kıldım"dan sonra Fâtiha\'nın anlamı ayet ayet, hadisteki karşılıklarıyla açılır. Gördüğünüz sözler İlerleme sayfasındaki anlam kapılarında birikir. Bir gün eksik kalırsa kedi kapıda uyur, kapı açık durur.',
+        ikon: 'door-open',
+        kartGoster: true,
+        detaylar: [
+            'Söze dokununca okunuşunu ve anlamını görürsünüz',
+            'Bir sözü resimli kart olarak paylaşabilirsiniz',
+            'Kedili kutuyu telefonunuzun ana ekranına ekleyebilirsiniz',
+            'Seri sayınız silinmez, İlerleme sayfasında durur',
+        ],
+    },
     // Kılınıp işaretlenmeyen vakit: ertesi gün öğleye kadar süre, sabah kartı, sessiz gece sorusu.
     {
         id: 'dun-eksik-sorusu',
@@ -98,7 +118,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
         aciklama:
             'Kıldığınız ama işaretlemediğiniz vakti ertesi gün öğle girene kadar işaretleyebilirsiniz. Seriniz o zamana kadar bekler.',
         detayAciklama:
-            'Dünden eksik bir vakit kaldıysa sabah ana ekranda sorarız; "Kıldım" demeniz yeter. Seri sayınızın yanındaki kum saati, dünün hâlâ işaretlenebildiğini gösterir.',
+            'Dünden eksik bir vakit kaldıysa sabah ana ekranda sorarız; "Kıldım" demeniz yeter.',
         ikon: 'hourglass-half',
         hedefSayfa: 'Hatirlatmalar',
         ctaEtiketi: 'Hatırlatmaları açın',
@@ -11486,11 +11506,11 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
         platformlar: ['android'],
         surum: '0.25.0',
         tarih: '2026-08-28',
-        baslik: 'Serinizi kurtaracak geri sayım',
+        baslik: 'Günü tamamlamanız için geri sayım',
         aciklama:
             'Gün bitmeden namazlarınız eksikse, kalan süreyi bildirim gölgeliğinde büyük bir geri sayımla görürsünüz.',
         detayAciklama:
-            'Seri gününüz ertesi imsakta biter. O ana iki saat kala bugünkü namazlarınız hâlâ eksikse, iftar ve sahur sayaçlarındaki gibi büyük bir geri sayım bildirimi çıkar ve serinizi kurtarmak için ne kadar vaktiniz kaldığını gösterir. Gününüzü zaten tamamladıysanız bu bildirim hiç görünmez. Gün sonu hatırlatmasını kapattıysanız geri sayım da çıkmaz.',
+            'Seri gününüz ertesi imsakta biter. O ana iki saat kala bugünkü namazlarınız hâlâ eksikse, iftar ve sahur sayaçlarındaki gibi büyük bir geri sayım bildirimi çıkar ve ne kadar vaktiniz kaldığını gösterir. Gününüzü zaten tamamladıysanız bu bildirim hiç görünmez. Gün sonu hatırlatmasını kapattıysanız geri sayım da çıkmaz.',
         ikon: 'hourglass-half',
         hedefSayfa: 'SeriHedefAyarlari',
         ctaEtiketi: 'Seri ayarlarınıza bakın',

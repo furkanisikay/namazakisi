@@ -7,7 +7,7 @@
  * "・" kullanır. Bildirimin standart başlığı ve gövdesi DEĞİŞMEZ: bileklik, saat ve Samsung
  * Rutinler onu okur; kart yalnız ekranda çizilir.
  */
-import { aktifDil, bicim, metin, sayili } from '../dil/aktifDil';
+import { aktifDil, bicim, metin } from '../dil/aktifDil';
 import { dakikaKisa, dakikaUzun } from '../dil/sure';
 import { davetSozu, sozuAyir, type DavetSozu } from '../icerik/davetSozu';
 import { kartaSigar } from '../icerik/kartSigma';
@@ -187,11 +187,9 @@ export function konumKarti(yer: string): BildirimKarti {
   return { ust: metin().konum.yenile.basarili, buyuk: yer, gok: 'ogle', sekil: 'konum' };
 }
 
-/** [seriSayisi] yalnız seri bu günün eksiğine bağlıysa verilir. */
-export function gunSonuKarti(baslik: string, seriSayisi = 0): BildirimKarti {
+export function gunSonuKarti(baslik: string): BildirimKarti {
   const [p0, p1] = baslikParcalari(baslik);
-  const seri = seriSayisi > 1 ? kartSatiri(sayili(metin().anaEkran.genis.seriErisim, seriSayisi)) : undefined;
-  return { ust: seri ?? p1 ?? metin().hatirlatma.yatis.gunSonuAlarm, buyuk: p0, gok: 'seri', sekil: 'seri' };
+  return { ust: p1 ?? metin().hatirlatma.yatis.gunSonuAlarm, buyuk: p0, gok: 'seri', sekil: 'seri' };
 }
 
 export function geceSorusuKarti(): BildirimKarti {

@@ -37,6 +37,7 @@ import { CamiyeGitHatirlatmaServisi } from '../../domain/services/CamiyeGitHatir
 import { nafileAyarlariniYukle } from './nafileSlice';
 import { nowBarAyarlariniYukle } from './nowBarSlice';
 import { sadeGorunumAyarlariniYukle } from './sadeGorunumSlice';
+import { namazSozleriniYukle } from './namazSozuSlice';
 import { hatirlatmaRizalariniYukle } from './hatirlatmaRizaSlice';
 import { hesapAyariniYukle } from './hesapSlice';
 import { diliYukle } from './dilSlice';
@@ -114,6 +115,7 @@ export const iceAktarmayiUygula = createAsyncThunk(
       dispatch(sadeGorunumAyarlariniYukle({ zorla: true })),
       // Tek rıza (Dalga 3): aynı `condition` deseni → zorla tazele.
       dispatch(hatirlatmaRizalariniYukle({ zorla: true })),
+      dispatch(namazSozleriniYukle()),
       // Seferîlik bilgi kartı (issue #296): aynı `condition` deseni → zorla tazele.
       dispatch(seferilikYukle({ zorla: true })),
       dispatch(takvimAyarlariniYukle()),
