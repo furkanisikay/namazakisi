@@ -104,7 +104,8 @@ function sahne(ad, kay = 0) {
 /** Kartın sahnesi (200 x 150 birim): Android resmi aynen, elle çizilen sahne sağa alınmış ve solu soldurulmuş. */
 const kartSahnesi = (ad, ic) => {
   const kaynak = path.join(__dirname, `sahne_${ad}.svg`);
-  if (fs.existsSync(kaynak)) return fs.readFileSync(kaynak, 'utf8').replace(/width="500" height="375"/, 'width="600" height="450"');
+  // Ust solma kisaltilir: 38 birimlik gecis hilalin tepesini siliyordu.
+  if (fs.existsSync(kaynak)) return fs.readFileSync(kaynak, 'utf8').replace(/width="500" height="375"/, 'width="600" height="450"').replace('y1="20" y2="38"', 'y1="20" y2="26"');
   const [x, y, en] = ad.startsWith('bes') ? [116, -13, 200] : ad.startsWith('takvim') ? [96, 18, 232] : [75, 25, 230];
   return `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="450" viewBox="${x} ${y} ${en} ${en * 0.75}"><defs>` +
     `<linearGradient id="sol" x1="120" x2="180" y1="0" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#000"/><stop offset="1" stop-color="#fff"/></linearGradient>` +

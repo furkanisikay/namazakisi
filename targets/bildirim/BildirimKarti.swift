@@ -148,7 +148,9 @@ struct KartGorunumu: View {
             if solgun {
                 Color.black.opacity(0.42)
             } else {
-                LinearGradient(colors: [.black.opacity(0.62), .black.opacity(0.4), .clear], startPoint: .leading, endPoint: .trailing)
+                // `UnitPoint.leading` yaziyla birlikte DONMEZ: golge hep yazinin altinda kalsin.
+                LinearGradient(colors: [.black.opacity(0.62), .black.opacity(0.4), .clear],
+                               startPoint: icerik.sagdanSola ? .trailing : .leading, endPoint: icerik.sagdanSola ? .leading : .trailing)
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomTrailing)
