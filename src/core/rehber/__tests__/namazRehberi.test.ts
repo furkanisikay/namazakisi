@@ -61,4 +61,10 @@ describe('3B namaz rehberi', () => {
     expect(kaynak).toContain("default-src 'none'");
     expect(kaynak).not.toMatch(/<(script|link|img)[^>]+https?:/);
   });
+
+  // Öneksiz mask WebView 120'de geldi: eski telefonda metnin son satırı keskin kesiliyordu.
+  it('mask öneki eksik kalmaz', () => {
+    const css = oku('scripts/rehber/kaynak/sayfa.html');
+    expect(css.match(/[;{]mask:/g)?.length).toBe(css.match(/-webkit-mask:/g)?.length);
+  });
 });
