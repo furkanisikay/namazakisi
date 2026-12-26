@@ -99,13 +99,13 @@ describe('duvar kâğıdı anları', () => {
 
 describe('anların kilit saati', () => {
   it('ölçülmemiş saat markaya göre tahmin edilir, ölçülen her markada geçerlidir', () => {
-    expect(anBantlari('android', 'kilit', null, saatiUstte('google'))).toEqual([[0.115, 0.32], [0.65, 0.84]]);
+    expect(anBantlari('android', 'kilit', null, saatiUstte('google'))).toEqual([[0.135, 0.33], [0.65, 0.84]]);
     expect(anBantlari('android', 'kilit', null, saatiUstte('samsung'))).toEqual([[0.33, 0.84]]);
     expect(anBantlari('android', 'kilit', [0.26, 0.64], true)).toEqual(anBantlari('android', 'kilit', [0.26, 0.64], false));
   });
 
   it('hiçbir an yazısı tarih satırının üstüne çıkmaz; iPhone ve ana ekran değişmez', () => {
-    for (const b of anBantlari('android', 'kilit', [0.4, 0.6], false)) expect(b[0]).toBeGreaterThanOrEqual(0.115);
+    for (const b of anBantlari('android', 'kilit', [0.4, 0.6], false)) expect(b[0]).toBeGreaterThanOrEqual(0.135);
     expect(anBantlari('ios', 'kilit', null, true)).toEqual(izinliBantlar('ios', 'kilit', null));
     expect(anBantlari('android', 'ana', null, true)).toEqual(izinliBantlar('android', 'ana', null));
   });

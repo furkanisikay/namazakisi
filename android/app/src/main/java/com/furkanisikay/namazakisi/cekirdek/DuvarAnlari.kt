@@ -54,10 +54,10 @@ object DuvarAnlari {
     val DAR_ADIMLAR: List<Double> = ADIMLAR.take(6)
 
     // Ölçülmemiş kilit saati markaya göre (JS `AN_SAATI`): Pixel/AOSP ortada, öteki arayüzler üstte.
-    val SAAT_ORTA = SaatAlani(0.32, 0.65)
+    val SAAT_ORTA = SaatAlani(0.33, 0.65)
     val SAAT_UST = SaatAlani(0.08, 0.33)
-    /** Pixel/AOSP'de tarih satırının altı. */
-    const val UST_SINIR = 0.115
+    /** Pixel/AOSP tarih satırının altı; Android kilitte duvar kâğıdını ~%8 büyüttüğü için yazı kenara kayar. */
+    const val UST_SINIR = 0.135
     val ORTA_MARKALAR = listOf("google", "Android", "motorola", "Sony", "Nokia", "Fairphone")
 
     // --- Ayrıştırma ---------------------------------------------------------------------------

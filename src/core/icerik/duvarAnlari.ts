@@ -173,7 +173,7 @@ export const DAR_ADIMLAR: readonly number[] = [1, 0.94, 0.88, 0.82, 0.76, 0.7];
  * Ölçülmemiş Android kilidinde saatin yeri markaya göre: Pixel ve AOSP kilit ekranını kullananlar ortada büyük saat (tarih satırı en
  * üstte, `UST_SINIR`'a kadar), öteki arayüzler (One UI, HyperOS…) saati üst üçte birde tutar.
  */
-export const AN_SAATI = { orta: [0.32, 0.65], ust: [0.08, 0.33], ustSinir: 0.115, ortaMarkalar: ['google', 'Android', 'motorola', 'Sony', 'Nokia', 'Fairphone'] } as const;
+export const AN_SAATI = { orta: [0.33, 0.65], ust: [0.08, 0.33], ustSinir: 0.135, ortaMarkalar: ['google', 'Android', 'motorola', 'Sony', 'Nokia', 'Fairphone'] } as const;
 
 /** Bu markanın kilit saati üstte mi? Bilinmeyen marka üstte sayılır. */
 export const saatiUstte = (marka: string): boolean => !(AN_SAATI.ortaMarkalar as readonly string[]).includes(marka);
