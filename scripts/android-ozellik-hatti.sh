@@ -255,6 +255,8 @@ hazirlik_uygula() {
     aksam|kedi-kutu)
       # Aksam vakti: kerahat onayi araya girmez, kare her kosuda ayni isikta cikar. Kutu hazirlik_bitir'de.
       saat_kur "$(TZ=Europe/Istanbul date +%m%d1810%Y)"
+      # `aksam` akisi Kildim gecisini kaydeder: hareket ACIK olmali.
+      if [ "$1" = aksam ]; then adb shell settings put global animator_duration_scale 1; fi
       ;;
     bildirim-kartlari) ;; # is hazirlik_bitir'de: uygulama bir kez acildiktan sonra
     *) echo "UYARI: bilinmeyen hazirlik $1" ;;
@@ -332,7 +334,11 @@ hazirlik_bitir() {
       adb shell cmd alarm set-timezone Europe/Istanbul >/dev/null 2>&1 \
         || adb shell service call alarm 3 s16 Europe/Istanbul >/dev/null 2>&1 || true
       ;;
-    sabah|ogleden-sonra|aksam) saati_geri_al ;;
+    sabah|ogleden-sonra) saati_geri_al ;;
+    aksam)
+      adb shell settings put global animator_duration_scale 0
+      saati_geri_al
+      ;;
     kedi-kutu)
       # Kutu temadan bagimsiz; ikinci turda ana ekran dolu oldugu icin uzun basma menuyu acmaz.
       [ "$2" = koyu ] || bash scripts/android-kedi-kutu.sh "$CIKIS/${PROFIL}-$2" || echo "UYARI: kedi kutusu cekilemedi"

@@ -53,7 +53,8 @@ export const SozSahnesi: React.FC<Props> = ({ sahne, vakit, soz, onSoz, eylem, c
   const [katmanlar, setKatmanlar] = React.useState<Katman[]>(() => [yeniKatman(kaynak, sahne, 1)]);
   const son = katmanlar[katmanlar.length - 1];
   // Çizim sırasında türetilir: eski resim yerinden sökülmeden yenisi üstüne gelir, arada boş kare kalmaz.
-  if (son.kaynak !== kaynak) setKatmanlar([...(azalt ? [] : [son]), yeniKatman(kaynak, sahne, 0)]);
+  if (son.kaynak !== kaynak) setKatmanlar([son, yeniKatman(kaynak, sahne, 0)]);
+  const eskiyiBirak = () => setKatmanlar((k) => (k.length > 1 ? k.slice(-1) : k));
 
   React.useLayoutEffect(() => {
     if (azalt) {
@@ -65,7 +66,7 @@ export const SozSahnesi: React.FC<Props> = ({ sahne, vakit, soz, onSoz, eylem, c
       Animated.timing(son.olcek, { toValue: 1, duration: OTURMA_MS, easing: Easing.out(Easing.cubic), useNativeDriver: true }),
       Animated.timing(son.belirme, { toValue: 1, duration: BELIRME_MS, useNativeDriver: true }),
     ]);
-    hareket.start(({ finished }) => finished && setKatmanlar((k) => (k.length > 1 ? k.slice(-1) : k)));
+    hareket.start(({ finished }) => finished && eskiyiBirak());
     return () => hareket.stop();
   }, [son, azalt]);
 
@@ -79,6 +80,7 @@ export const SozSahnesi: React.FC<Props> = ({ sahne, vakit, soz, onSoz, eylem, c
           key={String(k.kaynak)}
           source={k.kaynak}
           fadeDuration={0}
+          onLoadEnd={azalt && k === son ? eskiyiBirak : undefined}
           style={[stil.resim, { top: k.top, opacity: k.belirme, transform: [{ scale: k.olcek }] }]}
         />
       ))}
