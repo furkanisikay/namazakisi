@@ -51,6 +51,11 @@ describe('3B namaz rehberi', () => {
     expect(yok).toEqual([]);
   });
 
+  // Android uzun basışta click göndermez: parmağını düğmede tutan kişinin dokunuşu boşa gidiyordu.
+  it('düğme uzun basınca da çalışır', () => {
+    expect(oku('scripts/rehber/kaynak/uygulama.js')).toMatch(/addEventListener\('contextmenu'[\s\S]*addEventListener\('pointerup'[^\n]*b\.click\(\)/);
+  });
+
   it('sayfa internete çıkmaz', () => {
     const kaynak = oku('scripts/rehber/kaynak/sayfa.html');
     expect(kaynak).toContain("default-src 'none'");

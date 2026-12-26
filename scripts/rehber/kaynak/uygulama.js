@@ -20,7 +20,7 @@ import k_imam_erkek from './kart-imam-erkek.webp';
 import k_imam_kadin from './kart-imam-kadin.webp';
 import k_gec_erkek from './kart-gec-erkek.webp';
 import k_gec_kadin from './kart-gec-kadin.webp';
-import { gok, karo, SIMDIKI, YANILMA } from './secim.js';
+import { gok, karo, SARTLI, SIMDIKI, YANILMA } from './secim.js';
 /* uygulama köprüsü: gelen `ayar` metin.js'te, giden { tur, ... } */
 const gonder = m => RN?.postMessage(JSON.stringify(m)), RESIM = { erkek: serit_erkek, kadin: serit_kadin }, YAKIN = { erkek: yakin_erkek, kadin: yakin_kadin }, KART = { erkek: [k_yalniz_erkek, k_imam_erkek, k_gec_erkek], kadin: [k_yalniz_kadin, k_imam_kadin, k_gec_kadin] };
 const poz = (durus, c = H.cins) => `background-image:url(${RESIM[c]});background-position:${SIRA.indexOf(durus) / (SIRA.length - 1) * 100}% 0`;
@@ -385,7 +385,7 @@ function konu(k, namazda) {
   if (k === 'yanilma') {
     // cemaatle kılanın kendi hâli en üstte ve açık gelir
     const uyma = kilinisi(), once = !uyma ? '' : uyma === 2 && H.a[H.no].etiket?.kim !== 'imam' ? 'sonradan' : 'imam', sorular = Object.keys(M.yanilma.soru);
-    const y1 = SIMDIKI(H.a[H.no], uyma, H.b), ilk = [...new Set([...(once ? [once] : []), ...y1])].slice(0, 4), kart = d => { const y = ['sunnet', 'imam', 'suphe'].includes(d), r = YANILMA[d]; return `<details name="y"${d === once ? ' open' : ''}><summary><i class="${Array.isArray(r) ? 'k3' : r ? '' : 'say'}" style="${Array.isArray(r) ? `background-image:url(${KART[H.cins][r[0]]})` : r ? poz(r) : ''}">${r ? '' : `${rakam(2)}<b>?</b>${rakam(3)}`}</i><span>${M.yanilma.soru[d]}</span></summary><p class="hukum ${y ? 'yok' : ''}">${cizgi(y ? '<path d="M5 12.5l4.500 4.500L19 7.500"/>' : NIK.sehiv)}${y ? M.yanilma.gerekmez : M.namaz.sehiv}</p><p>${M.yanilma.cevap[d]}</p></details>`; };
+    const y1 = SIMDIKI(H.a[H.no], uyma, H.b), ilk = [...new Set([...(once ? [once] : []), ...y1])].slice(0, 4), kart = d => { const y = ['sunnet', 'imam', 'suphe'].includes(d), r = YANILMA[d]; return `<details name="y"${d === once ? ' open' : ''}><summary><i class="${Array.isArray(r) ? 'k3' : r ? '' : 'say'}" style="${Array.isArray(r) ? `background-image:url(${KART[H.cins][r[0]]})` : r ? poz(r) : ''}">${r ? '' : `${rakam(2)}<b>?</b>${rakam(3)}`}</i><span>${M.yanilma.soru[d]}</span></summary>${SARTLI.includes(d) ? '' : `<p class="hukum ${y ? 'yok' : ''}">${cizgi(y ? '<path d="M5 12.5l4.500 4.500L19 7.500"/>' : NIK.sehiv)}${y ? M.yanilma.gerekmez : M.namaz.sehiv}</p>`}<p>${M.yanilma.cevap[d]}</p></details>`; };
     $('yanilmalar').innerHTML = `<h3>${M.yanilma.olasi}</h3>${ilk.map(kart).join('')}<h3>${M.yanilma.digerleri}</h3>${sorular.filter(d => !ilk.includes(d) && !(namazda && (d === 'kunut' && H.b.id !== 'vitir' && H.namaz !== 'vitir' || d === 'ilkOturus' && H.b.rekat < 3))).map(kart).join('')}`; ac('yanilma');
   } else if (k === 'kilinis') {
     if (!yetismeler(H.namaz, H.b).length) { const n = NAMAZLAR[H.namaz].findIndex(b => yetismeler(H.namaz, b).length); n < 0 ? kur('ogle', 1) : kur(H.namaz, n); }
@@ -440,7 +440,7 @@ document.addEventListener('click', e => {
   else if (v.kim) { S.cenaze = v.kim; yenidenKur(H.no); }
   else if (v.s) { const [no, o, k] = v.s.split(':').map(Number), x = H.a[no], s = x.satirlar.find(q => q.o === o && q.k === k); if (no !== H.no) git(no, s?.bas || 0); else if (s) { sus(); H.t = s.bas; H.oyna = H.akis || !!H.ses; if (H.ses) sirala(s.bas); dugme(); } }
   else if (d.id === 'halka') say(); else if (v.c) cins(v.c); else if (d.id === 'sirada') { ileri(1); H.akis = true; H.oyna = true; dugme(); } else if (v.boy) { boyYaz(v.boy); sakla('boy', v.boy); } else if (v.g) git(H.g[v.g].a[0].no);
-  else if (v.o) { H.odak = v.o === H.odak ? 'butun' : v.o; $('butun').hidden = H.odak === 'butun'; for (const x of hepsi('.odak button')) x.setAttribute('aria-pressed', x.dataset.o === H.odak); kamera(true); grupYaz(); yaz(); if (H.ses && H.oyna) { sus(); sirala(); } }
+  else if (v.o) { H.odak = v.o === H.odak ? 'butun' : v.o; if (!H.oyna && H.odak !== 'butun') { const { p, hareketBas, donBas } = H.a[H.no]; H.t = Math.max(H.t, Math.min(hareketBas + p.sure + (C.saf ? C.gec : 0), donBas - .001)); } /* duraklatılmışken yakın bakış duruşun bitmiş hâlini gösterir */ $('butun').hidden = H.odak === 'butun'; for (const x of hepsi('.odak button')) x.setAttribute('aria-pressed', x.dataset.o === H.odak); kamera(true); grupYaz(); yaz(); if (H.ses && H.oyna) { sus(); sirala(); } }
   else if (d.id === 'oynat') oynat(); else if (d.id === 'onceki') ileri(-1); else if (d.id === 'sonraki') ileri(1);
   else if (d.id === 'buyut') { const b = document.body.classList.toggle('buyuk'); d.setAttribute('aria-label', b ? M.dugme.kucult : M.dugme.buyut); d.setAttribute('aria-expanded', b); }
   else if (d.id === 'isaretac') { I.acik = !I.acik; if (I.acik && !(I.goz || I.el || I.ayak || I.gov)) I.goz = true; isaretYaz(); } else if (v.y) { I[v.y] = !I[v.y]; if (!(I.goz || I.el || I.ayak || I.gov)) I.acik = false; isaretYaz(); }
@@ -448,6 +448,10 @@ document.addEventListener('click', e => {
   else if (d.id === 'sesli') sesli(!H.ses);
 });
 $('ara').addEventListener('input', suz);
+// Android'de parmağını düğmede yarım saniye tutanın dokunuşu uzun basış sayılır, tarayıcı click göndermez: bırakınca düğme yine çalışır
+let uzun = null; addEventListener('pointerdown', () => { uzun = null; }, true); addEventListener('pointercancel', () => { uzun = null; }, true);
+addEventListener('contextmenu', e => { if (e.pointerType !== 'touch') return; e.preventDefault(); uzun = e.target.closest?.('button'); });
+addEventListener('pointerup', e => { const b = uzun; uzun = null; if (b?.contains(document.elementFromPoint(e.clientX, e.clientY))) b.click(); }, true);
 new ResizeObserver(() => H.hazir && boyut()).observe($('sahne'));
 { const o = okuma('ruku').satirlar[0], [ar, ok] = hepsi('.satirsec [data-v]>:first-child'); ar.textContent = o.ar; ok.textContent = o.ok; ok.parentNode.hidden = !o.ok; }
 isaretYaz(true); gorunumYaz(true); boyYaz(saklanan.boy || '1'); sesiTazele(); sesliYaz(); if (!ayar.ses) $('sesbilgi').hidden = true; // telefonlarda bu dilin sesi yok

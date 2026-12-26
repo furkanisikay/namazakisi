@@ -1,6 +1,8 @@
 // Resimli seçimler: namaz seçicisi ve "Yanıldınız mı?" listesi.
 /** Her yanılmanın resmi: duruş adı ya da [kılınış kartı]. */
 export const YANILMA = { rekat: '', ilkOturus: 'kade', fazla: 'kalkis', okuma: 'kiyam', ruku: 'ruku', secde: 'secde', kunut: 'tekbir', eksik: 'selamSag', unuttum: 'selamSol', sunnet: 'ruku', imam: [1], sonradan: [2], suphe: 'dua' };
+/** Hükmü duruma bağlı olanlar: tek satırlık hüküm yanıltır ("Sehiv secdesi" yazar, altı "gerekmez" der), yalnız cevap yazılır. */
+export const SARTLI = ['rekat', 'ilkOturus', 'fazla', 'ruku', 'sonradan'];
 /** Bulunulan duruşta kişinin yanılmış olabileceği şeyler. */
 export const SIMDIKI = (a, uyma, b) => uyma === 1 ? [] : ({
   kiyam: a.rekat === 3 ? ['ilkOturus', 'rekat', 'secde'] : ['rekat', 'secde', 'sunnet'], kalkis: [...(a.rekat > 1 && b.rekat > 2 ? ['ilkOturus'] : []), 'secde', 'rekat'], tekbir: ['sunnet', 'rekat'],
