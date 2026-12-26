@@ -51,6 +51,7 @@ import { useKonumYenile } from '../hooks/useKonumYenile';
 import { BolumBasligi } from '../components/ortak/BolumBasligi';
 import { useMetin } from '../hooks/useMetin';
 import { bicim, metin, sayili } from '../../core/dil/aktifDil';
+import { yerAdi } from '../../core/konum/yerAdi';
 
 /**
  * Bildirim modalı durumu — Alert.alert yerine tema-uyumlu BildirimModali ile gösterilir.
@@ -273,9 +274,7 @@ const KonumAyarlariIcerik: React.FC = () => {
 
                     if (adresler && adresler.length > 0) {
                         const adres = adresler[0];
-                        const ilce = adres.district || adres.subregion || '';
-                        const il = adres.city || adres.region || '';
-                        gpsAdres = { semt: '', ilce, il };
+                        gpsAdres = { semt: '', ...yerAdi(adres) };
                         if (adres.isoCountryCode && /^[A-Z]{2}$/.test(adres.isoCountryCode)) ulkeKodu = adres.isoCountryCode;
                     }
                 } catch (geoError) {

@@ -37,8 +37,8 @@ const yuk = (o, dugmeli, paketten) => ({
 });
 /** Android panosundakiyle ayni ornekler (`KART_PANO_DOSYASI`): iki telefon yan yana konur. */
 const PANO = arg('pano') ? JSON.parse(fs.readFileSync(arg('pano'), 'utf8')) : [];
-const TURLER = ['muhafiz-son', 'muhafiz-giris', 'sabah-girdi', 'ikindi-girdi', 'camiye', 'takvim-kaplar', 'cuma', 'sahura-kaldirma', 'teheccud', 'gun-sonu-seri', 'konum', 'muhasebe'];
-const DUGMELI = /muhafiz|yatis/;
+const TURLER = ['muhafiz-son', 'muhafiz-giris', 'sabah-girdi', 'ikindi-girdi', 'camiye', 'takvim-kaplar', 'cuma', 'sahura-kaldirma', 'teheccud', 'gun-sonu-seri', 'konum', 'muhasebe', 'sahur-sabah'];
+const DUGMELI = /muhafiz|yatis|sahur-sabah/;
 
 const isler = [];
 for (const tur of TURLER) isler.push(['tr', tur, 'light', 'large']);

@@ -14,6 +14,8 @@
  *   - `kildim` : ozellik + o anki vakit KILINMAMIS (samimiyet karesi: Kıldım → dua).
  *   - `duneksik`: ozellik + DUNUN yatsisi isaretsiz (sabah sorusu); bugun yalniz sabah kilinmis.
  *   - `yatsieksik`: ozellik + BUGUNUN yalniz yatsisi isaretsiz (gece sorusu ve gun sonu bildirimi).
+ *   - `sahur`  : her gun oruc, imsaktan 60 dk once kaldirir; muhafiz kapali (panelde yalniz sahur).
+ *   - `sehir`  : ev Istanbul, otomatik konum takibi acik.
  *   - `guncelleme`: ozellik + onbellekte bekleyen yeni surum (guncelleme penceresi).
  *   - `bildirim`: kildim + vakit girdikten 5 dk sonra HER DAKIKA hatirlatma (gunun her saatinde
  *                gercek bildirim gelsin).
@@ -34,9 +36,17 @@
  * kendi normalizasyonundan DEGISMEDEN gectigini dogrular — betik TS'yi
  * yukleyemedigi icin ayrisma ancak orada yakalanir.
  */
+const { CalculationMethod, Coordinates, PrayerTimes } = require('adhan');
 const { tohumVerisi, gun } = require('./magaza-tohum-verisi');
 
-const VARYANTLAR = ['ozellik', 'sade', 'butce', 'ses', 'esitleme', 'kildim', 'dunya', 'jakim', 'baku', 'gecmis', 'duneksik', 'yatsieksik', 'guncelleme', 'bildirim'];
+/** Rozetlerin hepsi (`ROZET_TANIMLARI`) kazanilmis: kutlama penceresi kareyi ortmesin. */
+const BUTUN_ROZETLER = JSON.stringify(
+    ['ilk_adim', 'aliskanlik_ustasi', 'kararlilik', 'efsane', 'toparlanma_ustasi', 'mukemmeliyetci', 'yuz_namaz', 'bin_namaz'].map(
+        (rozetId) => ({ rozetId, kazanildiMi: true, kazanilmaTarihi: new Date().toISOString() })
+    )
+);
+
+const VARYANTLAR = ['ozellik', 'sade', 'butce', 'ses', 'esitleme', 'kildim', 'dunya', 'jakim', 'baku', 'gecmis', 'duneksik', 'yatsieksik', 'sahur', 'sehir', 'guncelleme', 'bildirim'];
 
 /**
  * `ses` varyantinda sabaha secilmis sesin adi. Bu UYGULAMA METNI DEGIL: kullanicinin sectigi
@@ -250,7 +260,26 @@ function suankiVakitAdi(simdi = new Date()) {
     return bulunan[0] === 'Güneş' ? null : bulunan[0];
 }
 
-function ozellikTohumVerisi({ varyant = 'ozellik', tema = 'acik' } = {}) {
+/**
+ * Imsagi simdiden `dk` dakika sonra giren yer (iOS simulatorunde saat ileri alinamaz, yer kaydirilir).
+ * Doner: boylam + o yerin saatini Istanbul gibi gosteren saat dilimi.
+ */
+function imsagaKalanYer(dk) {
+    const hedef = Date.now() + dk * 6e4;
+    let en = null;
+    for (let lng = -180; lng < 180; lng += 0.1) {
+        for (const g of [-1, 0, 1]) {
+            const imsak = new PrayerTimes(new Coordinates(41.0082, lng), new Date(Date.now() + g * 864e5), CalculationMethod.Turkey()).fajr.getTime();
+            const fark = Math.abs(imsak - hedef);
+            if (!en || fark < en.fark) en = { fark, lng, imsak };
+        }
+    }
+    // Sarmalanmaz (-11..+13): gun degisirse uygulama yanlis gunun imsagini hesaplar.
+    const saat = 3 + Math.round((en.lng - 28.9784) / 15);
+    return { lng: en.lng, imsak: en.imsak, dilim: `Etc/GMT${saat > 0 ? '-' : '+'}${Math.abs(saat)}` };
+}
+
+function ozellikTohumVerisi({ varyant = 'ozellik', tema = 'acik', boylam } = {}) {
     if (!VARYANTLAR.includes(varyant)) throw new Error(`Bilinmeyen tohum varyanti: ${varyant}`);
     if (!TEMALAR.includes(tema)) throw new Error(`Bilinmeyen tema: ${tema}`);
     const yogun = varyant === 'butce';
@@ -332,19 +361,45 @@ function ozellikTohumVerisi({ varyant = 'ozellik', tema = 'acik' } = {}) {
         depo.kaza_oneri_ayarlari = JSON.stringify({ farzSonrasiOner: false });
     }
 
+    if (varyant === 'sahur' || varyant === 'sehir') {
+        const kapali = (anahtar) => { depo[anahtar] = JSON.stringify({ ...JSON.parse(depo[anahtar]), aktif: false }); };
+        ['muhafiz_ayarlari', 'yatis_hatirlatma_ayarlari', 'camiye_git_ayarlari', 'cuma_hatirlatma_ayarlari', 'sahur_sayac_ayarlari'].forEach(kapali);
+        delete depo.nafile_ayarlari;
+        depo.kaza_oneri_ayarlari = JSON.stringify({ farzSonrasiOner: false });
+        depo.oruc_ayarlari = JSON.stringify({
+            ...JSON.parse(depo.oruc_ayarlari),
+            aktif: varyant === 'sahur',
+            gunler: { ramazan: true, haftaGunleri: [0, 1, 2, 3, 4, 5, 6], tarihler: [], haric: [] },
+            adimlar: [cumaAdimi(60, 'birkez')],
+        });
+    }
+    if (boylam !== undefined) {
+        depo['@namaz_akisi/konum_ayarlari'] = JSON.stringify({
+            ...JSON.parse(depo['@namaz_akisi/konum_ayarlari']),
+            koordinatlar: { lat: 41.0082, lng: boylam },
+        });
+    }
+    if (varyant === 'sehir') {
+        depo['@namazakisi:debug_enabled'] = 'true';
+        depo['@namaz_akisi/konum_takip_ayarlari'] = JSON.stringify({ aktif: true, sonKoordinatlar: { lat: 41.0082, lng: 28.9784 }, sonGuncellemeTarihi: null });
+        depo['@namaz_akisi/konum_ayarlari'] = JSON.stringify({
+            ...JSON.parse(depo['@namaz_akisi/konum_ayarlari']),
+            konumModu: 'oto',
+            gpsAdres: { semt: '', ilce: 'Fatih', il: 'İstanbul' },
+            akilliTakipAktif: true,
+            ulkeKodu: 'TR',
+        });
+        depo.seferilik_ayarlari = JSON.stringify({ kartAcik: false, mezhep: 'hanefi', ikamet: { lat: 41.0082, lng: 28.9784, ad: 'Fatih, İstanbul', kaynak: 'kullanici' } });
+    }
+
     if (varyant === 'duneksik') {
         // Hat saati 09:30'a alir (`# hazirlik: sabah`): ogleden sonra bu soru sorulmaz.
         const dun = JSON.parse(depo[`namaz_gun_${gun(1)}`]);
         delete dun['Yatsı'];
         depo[`namaz_gun_${gun(1)}`] = JSON.stringify(dun);
         depo[`namaz_gun_${gun(0)}`] = JSON.stringify({ Sabah: true });
-        // Dun tamamlanirsa seri 6'dan 7'ye gecer. Rozetlerin hepsi (`ROZET_TANIMLARI`) onceden
-        // kazanilmis: kutlama penceresi kartin cevabini ortmesin.
-        depo.rozet_verileri = JSON.stringify(
-            ['ilk_adim', 'aliskanlik_ustasi', 'kararlilik', 'efsane', 'toparlanma_ustasi', 'mukemmeliyetci', 'yuz_namaz', 'bin_namaz'].map(
-                (rozetId) => ({ rozetId, kazanildiMi: true, kazanilmaTarihi: new Date().toISOString() })
-            )
-        );
+        // Dun tamamlanirsa seri 6'dan 7'ye gecer; rozet kutlamasi kartin cevabini ortmesin.
+        depo.rozet_verileri = BUTUN_ROZETLER;
         depo[`namaz_gun_${gun(8)}`] = JSON.stringify({ Sabah: true });
         depo.seri_durumu = JSON.stringify({ ...JSON.parse(depo.seri_durumu), mevcutSeri: 6, sonTamGun: gun(2), seriBaslangici: gun(7) });
         depo.kaza_oneri_ayarlari = JSON.stringify({ farzSonrasiOner: false });
@@ -532,6 +587,7 @@ function sesIceAktarimTercihXml() {
 
 module.exports = {
     ozellikTohumVerisi,
+    imsagaKalanYer,
     VARYANTLAR,
     TEMALAR,
     yogunMuhafizMatrisi,

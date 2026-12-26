@@ -98,6 +98,7 @@ import {
 } from '../presentation/hooks/useKildimDerinBaglantisi';
 import { KildimIzinModali } from '../presentation/components/kildim/KildimIzinModali';
 import { useSiriEkranIstegi } from '../presentation/hooks/useSiriEkranIstegi';
+import { useNasilKilinirIstegi } from '../presentation/hooks/useNasilKilinirIstegi';
 import { derinBaglantiYapilandirmasi, type AnaSekmeParamList } from './derinBaglantilar';
 import { anaAyrintiYerlesimiOlustur } from '../presentation/components/common/AnaAyrintiDuzeni';
 import { CihazRoluSorusu } from '../presentation/components/cihaz/CihazRoluSorusu';
@@ -548,6 +549,7 @@ export const AppNavigator: React.FC = () => {
   // gezinme kabı hazır olunca tüketilir (soğuk açılışta bağlantı olayı kaybolurdu).
   const navRef = useNavigationContainerRef<RootStackParamList>();
   const siriEkranIstegiIsle = useSiriEkranIstegi(ilkKurulum === false, navRef);
+  const nasilKilinirIsle = useNasilKilinirIstegi(ilkKurulum === false, navRef);
 
   if (ilkKurulum === null) {
     return <View style={{ flex: 1, backgroundColor: '#fff' }} />;
@@ -556,7 +558,10 @@ export const AppNavigator: React.FC = () => {
   return (
     <NavigationContainer
       ref={navRef}
-      onReady={siriEkranIstegiIsle}
+      onReady={() => {
+        siriEkranIstegiIsle();
+        nasilKilinirIsle();
+      }}
       linking={ilkKurulum ? undefined : derinBaglantiYapilandirmasi}
     >
       <ErrorBoundary name="NavigatorBoundary">

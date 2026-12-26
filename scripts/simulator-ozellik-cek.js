@@ -22,6 +22,7 @@ const fs = require('fs');
 const path = require('path');
 const { m, sablon } = require('./sozlukKaliplari');
 const { idbOlustur } = require('./simulator-idb');
+const { imsagaKalanYer } = require('./ozellik-tohum-verisi');
 
 const cikis = process.argv[2];
 const arg = (ad) => {
@@ -60,7 +61,7 @@ const ANA_EKRAN_CAPASI = new RegExp(
 const SEKME = (ad) => new RegExp(`^${m(ad)}(,|$)`, 'i');
 
 /** Uygulamayi kapat → tohumu yaz → ac → acilis katmanlarini kapat. */
-async function temizAcilis(varyant) {
+async function temizAcilis(varyant, ekler = []) {
     try {
         s.simctl('terminate', UDID || 'booted', BUNDLE);
     } catch {
@@ -70,7 +71,7 @@ async function temizAcilis(varyant) {
     const kap = s.simctl('get_app_container', UDID || 'booted', BUNDLE, 'data').trim();
     execFileSync(
         'node',
-        [path.join(__dirname, 'simulator-tohumla.js'), kap, BUNDLE, '--varyant', varyant, '--tema', TEMA],
+        [path.join(__dirname, 'simulator-tohumla.js'), kap, BUNDLE, '--varyant', varyant, '--tema', TEMA, ...ekler],
         { stdio: 'inherit' }
     );
     s.simctl('launch', UDID || 'booted', BUNDLE);
@@ -114,7 +115,121 @@ async function bolum(ad, fn) {
     }
 }
 
+/** Ekrandaki yazinin yeri (nokta); sistem yuzeyleri icin (`simulator-metin-bul.swift`). */
+function yaziBul(kalip) {
+    const kare = path.join(cikis, 'agac', 'yazi.png');
+    s.simctl('io', UDID || 'booted', 'screenshot', kare);
+    const satirlar = execFileSync(path.join(cikis, 'agac', 'metin-bul'), [kare], { encoding: 'utf8' }).split('\n');
+    const satir = satirlar.find((x) => kalip.test(x.replace(/^\d+ \d+ /, '')));
+    return satir ? satir.split(' ').slice(0, 2).map((n) => String(Math.round(Number(n) / 3))) : null;
+}
+
+/** Bildirim Merkezi'ni acip bildirime basar; simulatorde orada KART ACILMAZ, acik hal banttan cekilir. */
+async function merkezdeAc(kalip) {
+    s.idb('ui', 'swipe', '100', '2', '100', '800', '--duration', '0.6');
+    await bekle(2500);
+    const yer = yaziBul(kalip);
+    if (!yer) return false;
+    s.idb('ui', 'tap', ...yer, '--duration', '1.5');
+    await bekle(6000);
+    return true;
+}
+
+/** Bildirim seridi dusene kadar bakar. */
+async function bildirimiBekle(kalip, sureMs, ad) {
+    const son = Date.now() + sureMs;
+    while (Date.now() < son) {
+        const yer = yaziBul(kalip);
+        if (yer) {
+            console.log(`  bildirim dustu: ${ad} @ ${yer}`);
+            return yer;
+        }
+        await bekle(500);
+    }
+    console.error(`  UYARI: serit gorulmedi (${ad})`);
+    return null;
+}
+
+/** Imsaga `dk` kalan yerde, o yerin saatiyle uygulamayi acip ana ekrana doner. */
+async function sahurdaAc(dk) {
+    const yer = imsagaKalanYer(dk);
+    process.env.TZ = yer.dilim;
+    process.env.SIMCTL_CHILD_TZ = yer.dilim;
+    await temizAcilis('sahur', ['--boylam', String(yer.lng)]);
+    await bekle(5000);
+    s.idb('ui', 'button', 'HOME');
+    await bekle(3000);
+    const saat = (kalan) => {
+        const d = new Date(yer.imsak - kalan * 6e4);
+        return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+    };
+    /** Imsaga `kalan` dk kala dusen bildirimin seridine basili tutar; serit yaziyla aranamayacak kadar kisa kalir. */
+    return async (kalan, bant = true) => {
+        try {
+            s.simctl('status_bar', UDID || 'booted', 'override', '--time', saat(kalan));
+        } catch {
+            /* yalniz gorunen saat; bolum dusmesin */
+        }
+        await bekle(Math.max(0, yer.imsak - kalan * 6e4 + 1500 - Date.now()));
+        if (!bant) return bekle(3000);
+        cek(`serit-${kalan}`);
+        s.idb('ui', 'tap', '220', '95', '--duration', '1.2');
+        await bekle(6000);
+    };
+}
+
 (async () => {
+    await bolum('yazi bulucu', () =>
+        execFileSync('swiftc', ['-O', path.join(__dirname, 'simulator-metin-bul.swift'), '-o', path.join(cikis, 'agac', 'metin-bul')], { stdio: 'inherit' }),
+    );
+
+    const eskiDilim = [process.env.TZ, process.env.SIMCTL_CHILD_TZ];
+    await bolum('sahur ani', async () => {
+        const seridiAc = await sahurdaAc(64);
+        await seridiAc(60);
+        cek('36-sahur-bildirimi');
+        const dugme = yaziBul(/Nasıl kılınır/i);
+        if (!dugme) return;
+        s.idb('ui', 'tap', ...dugme);
+        await bekle(20000);
+        cek('36-teheccud-rehberi');
+    });
+    await bolum('sahurdan sonra', async () => {
+        const seridiAc = await sahurdaAc(4);
+        // Sessiz (passive) bildirim bant gostermez, yalniz Bildirim Merkezi'ne duser.
+        await seridiAc(0, false);
+        await merkezdeAc(/öyle uyu/i);
+        cek('36-sabah-kapali');
+        s.idb('ui', 'button', 'HOME');
+    });
+    [process.env.TZ, process.env.SIMCTL_CHILD_TZ] = eskiDilim;
+    for (const ad of ['TZ', 'SIMCTL_CHILD_TZ']) if (process.env[ad] === 'undefined') delete process.env[ad];
+    await bolum('sehir ani', async () => {
+        await temizAcilis('sehir');
+        await bekle(5000);
+        s.idb('ui', 'button', 'HOME');
+        s.simctl('status_bar', UDID || 'booted', 'override', '--time', '09:41');
+        await bekle(3000);
+        // Duran konumun damgasi bayat sayilir; yuruyen konum gercek telefondaki gibi taze gelir.
+        s.simctl('location', UDID || 'booted', 'start', '--speed=3', '39.9043,41.2679', '39.9143,41.2779');
+        const kalip = /vakitlerine geçildi|Erzurum|erken/i;
+        // Bolge cikisi gelmezse uygulama yeniden acilir: bolge kurulurken disarida oldugu gorulur.
+        let yer = await bildirimiBekle(kalip, 3 * 60000, 'sehir');
+        if (!yer && !(await merkezdeAc(kalip))) {
+            await s.yenidenBaslat();
+            cek('37-sehir-ici');
+            s.idb('ui', 'button', 'HOME');
+            yer = await bildirimiBekle(kalip, 90000, 'sehir, yeniden acilis');
+        }
+        cek('37-sehir-seridi');
+        s.idb('ui', 'swipe', '220', '100', '220', '500', '--duration', '0.4');
+        await bekle(6000);
+        cek('37-sehir-bildirimi');
+        const kap = s.simctl('get_app_container', UDID || 'booted', BUNDLE, 'data').trim();
+        fs.cpSync(path.join(kap, 'Library', 'Application Support', BUNDLE, 'RCTAsyncLocalStorage_V1'), path.join(cikis, 'agac', 'sehir-depo'), { recursive: true });
+    });
+    s.simctl('location', UDID || 'booted', 'set', '41.0082,28.9784');
+
     await bolum('ana ekran', async () => {
         await temizAcilis('ozellik');
         cek('01-ana-ekran');

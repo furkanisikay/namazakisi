@@ -55,7 +55,7 @@ import { tarihiISOFormatinaCevir } from '../utils/TarihYardimcisi';
 import { YATIS_PLAN_GUN_SAYISI, yatisPlaniOlustur, type YatisAyarlari } from '../yatis/yatisPlani';
 import { muhafizUyarilanVakitleriBul, sayacBaslangicEsikleriHesapla } from '../utils/vakitSayacYardimcisi';
 import { cumaPlaniOlustur, type CumaPlanAyarlari } from './cumaPlani';
-import { orucPlaniOlustur, ORUC_UFKU_GUN, type OrucPlanAyarlari } from './orucPlani';
+import { bugununSahuru, orucPlaniOlustur, sahurEkleriOlustur, ORUC_UFKU_GUN, type OrucPlanAyarlari } from './orucPlani';
 import { ekAlarmKurarMi, ekAnonsAlarmiKurarMi } from '../hatirlatma/ekPlan';
 import type { UyariPlani } from '../muhafiz/motorAdaptoru';
 import { camiyeGitPlaniOlustur, CAMIYE_GIT_PLAN_GUN_SAYISI, type CamiyeGitPlanAyarlari } from './camiyeGitPlani';
@@ -321,6 +321,7 @@ export function bildirimDefteriOlustur(g: DefterGirdisi): DefterKaydi[] {
                 ...(android ? { alarmButcesi: ANDROID_ORUC_PAYI } : {}),
             });
             ekYuzeyiSay('oruc', plan, IOS_ALARMKIT_ORUC_PAYI);
+            for (const ek of sahurEkleriOlustur(plan, g.vakitBildirimi?.imsak === true, bugununSahuru(koordinat, ayar, g.simdi, ozelGundeMi))) ekle('oruc', ek.zaman.getTime());
         });
     }
 

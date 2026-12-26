@@ -7,6 +7,7 @@ module.exports = {
   dismissNotificationAsync: jest.fn(),
   dismissAllNotificationsAsync: jest.fn(),
   getLastNotificationResponseAsync: jest.fn().mockResolvedValue(null),
+  getLastNotificationResponse: jest.fn(() => null),
   getPermissionsAsync: jest.fn().mockResolvedValue({ status: 'granted' }),
   requestPermissionsAsync: jest.fn().mockResolvedValue({ status: 'granted' }),
   setNotificationCategoryAsync: jest.fn(),

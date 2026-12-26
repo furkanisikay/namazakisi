@@ -88,6 +88,23 @@ export interface YeniOzellik {
 export type YeniOzellikCevirisi = Pick<YeniOzellik, 'baslik' | 'aciklama' | 'detayAciklama' | 'ctaEtiketi' | 'detaylar'>;
 
 export const YENI_OZELLIKLER: YeniOzellik[] = [
+    {
+        id: 'yaninda-anlar',
+        platformlar: ['android', 'ios'],
+        surum: '0.88.0',
+        tarih: '2026-12-26',
+        baslik: 'Yolda, sahurda ve kıblede yanınızda',
+        aciklama:
+            'Başka şehirde vaktin ne kadar değiştiğini söyler, sahurda teheccüdü hatırlatır, kıbleye baktığınızda bekler.',
+        ikon: 'moon',
+        kartGoster: true,
+        detaylar: [
+            'Başka şehre gittiğinizde sıradaki vaktin evinizdeki saatten ne kadar farklı olduğunu görürsünüz',
+            'Sahur bildiriminden teheccüdün nasıl kılındığını açabilir, kıldığınızı kaydedebilirsiniz',
+            'Sahurdan sonra sabah vakti girince sessiz bir hatırlatma gelir',
+            'Kıbleye baktıktan sonra gelen ara hatırlatma 10 dakika bekler ve sessiz gelir',
+        ],
+    },
     // Kılınıp işaretlenmeyen vakit: ertesi gün öğleye kadar süre, sabah kartı, sessiz gece sorusu.
     {
         id: 'dun-eksik-sorusu',

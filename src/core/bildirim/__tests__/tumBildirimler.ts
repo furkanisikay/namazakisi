@@ -3,10 +3,12 @@
  * `kartSigma.test.ts` ölçer; `KART_OLCUM_DOSYASI` verilirse telefonda ölçülmek üzere dosyaya yazılır.
  */
 import { VAKIT_BILDIRIM_ICERIKLERI, type VakitBildirimTipi } from '../../data/VakitBildirimIcerikleri';
-import { aktifDil, metin } from '../../dil/aktifDil';
+import { aktifDil, bicim, metin } from '../../dil/aktifDil';
+import { dakikaKisa } from '../../dil/sure';
 import { kartaSigar } from '../../icerik/kartSigma';
 import { konumDegisimBildirimMetni } from '../../konum/konumDegisimBildirimi';
 import { muhafizGovdesiSec } from '../../muhafiz/muhafizGovdesi';
+import { NAFILE_ADLARI } from '../../nafile/nafileTipleri';
 import { nafileBildirimMetni } from '../../nafile/nafileMetinleri';
 import { orucBildirimMetni } from '../../oruc/orucMetinleri';
 import { gunSonuBasligi, gunSonuGovdesi, gunSonuIcerigi } from '../../seri/gunSonuPlani';
@@ -24,6 +26,7 @@ import {
   kartResmi,
   konumKarti,
   sahurBittiKarti,
+  sahurTeheccuduKarti,
   uyariKarti,
   vakitGirdiKarti,
   type BildirimKarti,
@@ -123,5 +126,10 @@ export function tumBildirimler(): OrnekBildirim[] {
   ekle('oruc-basladi', s.sahur.girdiBaslik, s.sahur.girdiUzun, sahurBittiKarti(t(6, 48).getTime()));
   const konum = konumDegisimBildirimMetni({ ilce: 'Palandöken', il: 'Erzurum' } as never);
   ekle('konum', konum.baslik, konum.govde, konumKarti('Palandöken, Erzurum'));
+  const fark = `${bicim(metin().anlar.erken, { vakit: metin().vakit.adlar.imsak, sure: dakikaKisa(50) })} · 05:58`;
+  ekle('konum', konum.baslik, fark, konumKarti('Palandöken, Erzurum', fark));
+  ekle('sahur-teheccud', NAFILE_ADLARI.teheccud, metin().anlar.teheccudVar, sahurTeheccuduKarti());
+  const sabahGirdi = bicim(metin().otomasyon.vakitGirdiBasligi, { ad: metin().vakit.adlar.imsak });
+  ekle('sahur-sabah', sabahGirdi, metin().anlar.yatmadan, vakitGirdiKarti('imsak', t(6, 48), { baslik: metin().anlar.yatmadan, cumle: sabahGirdi }));
   return cikti;
 }

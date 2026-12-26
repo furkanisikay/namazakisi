@@ -74,6 +74,8 @@ export interface UyariTeslimi {
      * planıdır → Android teslimi ve kayıt-oynat birebir aynı kalır).
      */
     butceArtigi?: true;
+    /** Ses ve titreşim yok (Android `sessiz_soru` kanalı, iOS `passive`). Kanalı çağıran kurar (`sessizKanaliKur`). */
+    sessiz?: true;
     /**
      * Muhafız DIŞI bir tüketicinin (nafile, issue #273) teslim ayrıntıları.
      * Verilmezse muhafız davranışı BİREBİR korunur (kayıt-oynat nöbetçisi).

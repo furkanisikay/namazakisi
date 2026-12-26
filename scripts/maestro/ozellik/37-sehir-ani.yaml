@@ -1,0 +1,10 @@
+# tohum: sehir
+# hazirlik: sehir-ani
+# profil: telefon
+# Sehir ani: hat konumu Erzurum'a tasir, gelen bildirimi ceker (37-sehir-bildirimi).
+appId: com.furkanisikay.namazakisi
+---
+- runFlow: _acilis.yaml
+- waitForAnimationToEnd:
+    timeout: 5000
+- pressKey: Home

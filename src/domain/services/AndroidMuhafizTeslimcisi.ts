@@ -92,6 +92,7 @@ const ekAlarmKanallariniOku = (): Promise<string[]> => MuhafizKanalServisi.ekAla
  */
 function ozelKanalSec(teslim: UyariTeslimi, muhafizKanali: string): string {
     const { ozel, uyari } = teslim;
+    if (teslim.sessiz) return BILDIRIM_SABITLERI.KANALLAR.SESSIZ_SORU;
     if (ozel?.kanalId) return ozel.kanalId;
     if (
         ozel?.varsayilanKanalId &&
@@ -452,7 +453,7 @@ export class AndroidMuhafizTeslimcisi implements MuhafizTeslimcisi {
             }
             if (!this.alarmPayiAl()) return 'atlandi';
 
-            const titresimli = titresimGerekliMi(uyari.kanallar);
+            const titresimli = !teslim.sessiz && titresimGerekliMi(uyari.kanallar);
             const kanalId = muhafizKanaliSec(
                 uyari.seviye,
                 uyari.bildirimSesi,
@@ -472,13 +473,15 @@ export class AndroidMuhafizTeslimcisi implements MuhafizTeslimcisi {
                 content: {
                     title: baslik,
                     body: mesaj,
-                    sound: true,
+                    sound: !teslim.sessiz,
                     // Android 8+ ta TITRESIM KANAL ozelligidir ve bu alan yok sayilir
                     // (desen `MuhafizKanallari.kt` icinde, kanal id'sine baglidir).
                     // Alan yalniz Android 8 ONCESI cihazlar icin tasinir; titresim
                     // kapaliyken HIC yazilmaz → mevcut davranis birebir korunur.
                     ...(titresimli ? { vibrate: titresimDeseniAl() } : {}),
-                    priority: uyari.seviye >= 3
+                    priority: teslim.sessiz
+                        ? Notifications.AndroidNotificationPriority.LOW
+                        : uyari.seviye >= 3
                         ? Notifications.AndroidNotificationPriority.MAX
                         : Notifications.AndroidNotificationPriority.HIGH,
                     ...(kategori !== null ? { categoryIdentifier: kategori } : {}),
