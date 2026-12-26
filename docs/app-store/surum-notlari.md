@@ -162,6 +162,20 @@ Kayıt için (üretimdeki not, mağazadan okundu).
 
 Öteki dillerin notu `docs/app-store/app-store-kayitlari/<dil>.json > whatsNew` alanındadır (o sürüm için yazılır; `scripts/app-store-surum.js diller` yazar).
 
+#### 0.87.0
+
+Yayındaki önceki sürüm 0.73.0; not 0.74.0 ile 0.87.0 arasını kapsar. Android'e özgü Now Bar, Camideyim ve hareketli bildirimler girmez.
+
+```
+- Bildirimler yenilendi: yanında vaktin gökyüzü durur. Basılı tutunca kart açılır, asıl haber büyük yazılır.
+- Namaz rehberi: bütün namazları niyetten selama üç boyutlu figürle, sesli olarak izleyin.
+- Oruç günlerinizi seçin, sizi sahura kaldıralım; iftara kalan süre kilit ekranında görünsün.
+- Bayram namazı, teravih ve teşrik tekbiri günü gelince ana ekranda.
+- Cemaatle kıldıysanız düğmeyi basılı tutun, öyle işaretlensin.
+- İşaretlemeyi unuttuğunuz vakti ertesi gün öğle girene kadar işaretleyebilirsiniz; seriniz bozulmaz.
+- Çok sayıda hatırlatma açıkken en yakın olanların gelmemesi düzeltildi.
+```
+
 #### 0.72.1
 
 Yayındaki önceki sürüm 0.70.1; not 0.71.0 ile 0.72.1 arasını kapsar. Android'e özgü Google Drive girmez; iPhone'da duvar kâğıdı Kısayollar ile yapılır.

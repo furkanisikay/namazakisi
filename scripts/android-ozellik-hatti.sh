@@ -581,6 +581,13 @@ tohumla ozellik "${TEMALAR[0]}"
 adb shell monkey -p "$PAKET" -c android.intent.category.LAUNCHER 1
 sleep 30
 
+# Emulator sureci akis ortasinda kapanabiliyor: nedeni (bellek mi, cokme mi) gunlukten okunsun.
+( while sleep 20; do echo "[bellek] $(date +%T) bos: $(free -m | awk '/Mem/{print $7}') MB, emulator: $(ps -eo rss=,comm= | awk '/qemu/{t+=$1} END{print int(t/1024)}') MB"; done ) &
+BELLEK_IZI=$!
+adb logcat -v time '*:W' > "$CIKIS/logcat.txt" 2>/dev/null &
+LOGCAT_IZI=$!
+trap 'kill "$BELLEK_IZI" "$LOGCAT_IZI" 2>/dev/null || true' EXIT
+
 export PATH="$HOME/.maestro/bin:$PATH"
 for tema in "${TEMALAR[@]}"; do
   HEDEF="$CIKIS/${PROFIL}-${tema}"

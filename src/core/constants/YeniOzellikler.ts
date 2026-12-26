@@ -91,8 +91,8 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
     {
         id: 'yaninda-anlar',
         platformlar: ['android', 'ios'],
-        surum: '0.86.0',
-        tarih: '2026-12-25',
+        surum: '0.88.0',
+        tarih: '2026-12-26',
         baslik: 'Yolda, sahurda ve kıblede yanınızda',
         aciklama:
             'Başka şehirde vaktin ne kadar değiştiğini söyler, sahurda teheccüdü hatırlatır, kıbleye baktığınızda bekler.',
@@ -130,11 +130,11 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
     {
         id: 'resimli-bildirim-ios',
         platformlar: ['ios'],
-        surum: '0.86.0',
+        surum: '0.87.0',
         tarih: '2026-12-26',
         baslik: 'Bildirimleriniz vaktin gökyüzüyle geliyor',
         aciklama:
-            'Asıl haber büyük yazılır, yanında o vaktin gökyüzü durur. Ne olduğunu okumadan anlarsınız.',
+            'Bildirimin yanında o vaktin gökyüzü durur. Basılı tutunca kart açılır, asıl haber büyük yazılır.',
         detayAciklama: 'Vakit girişi, hatırlatma, cuma, sahur ve gün sonu bildirimleri aynı düzeni kullanır.',
         ikon: 'image',
         kartGoster: false,
@@ -146,7 +146,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
             en: {
                 baslik: 'Notifications with the sky of each prayer',
                 aciklama:
-                    'The main message is shown in large text next to the sky of that time of day, so you understand it at a glance.',
+                    'The sky of that time of day sits next to the notification. Touch and hold to open the card with the main message in large text.',
                 detayAciklama: 'Prayer times, reminders, Friday, suhoor and end-of-day notifications share the same layout.',
                 detaylar: ['Touch and hold a notification to enlarge the picture; the "I’ve prayed" button sits right below it'],
             },
@@ -207,8 +207,8 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
     {
         id: 'namaz-rehberi',
         platformlar: ['android', 'ios'],
-        surum: '0.85.0',
-        tarih: '2026-12-25',
+        surum: '0.86.0',
+        tarih: '2026-12-26',
         baslik: 'Namazınızı niyetten selama adım adım izleyin',
         aciklama:
             'Namaz rehberi kılacağınız namazla açılır: kaç rekât, nerede ne okunur, nasıl okunur, anlamı ne. Her hareketi üç boyutlu figür gösterir.',
@@ -220,10 +220,10 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
         sozlukten: (s) => ({ baslik: s.rehber.baslik, aciklama: s.rehber.duyuru, detayAciklama: s.rehber.ozet, ctaEtiketi: s.rehber.baslik }),
         kartGoster: true,
         detaylar: [
-            'İmama uyduğunuzda imamı ve safı da görürsünüz: ne yapacağınızı ve neyi kendi duyacağınız kadar okuyacağınızı gösterir. Cemaate sonradan katıldıysanız kaçıncı rekâtta yetiştiğinizi seçin, kalanını anlatır',
-            'Yanılınca ne yapılır, sehiv ve tilavet secdesi nasıl yapılır, hepsi listede ve aramada',
+            'Tek başına mı, imamla mı kılıyorsunuz, cemaate geç mi yetiştiniz? Resimden seçin; geç yetişen kendi başına kaç rekât kılacağını hemen görür',
+            'Namazda yanıldıysanız “Yanıldım”a dokunun: o anda olabilecek yanılmalar en üstte çıkar',
             'Tesbihatın küçüğü ve büyüğü var. Vakti kıldığınızı işaretleyince ana ekrandaki bağlantı tesbihatı açar',
-            'Sesliyi açınca Fâtiha ve sûreleri hafız, duaları yapay ses okur. Dilerseniz ses yalnız kulaklığınızdan gelir, çıkarınca durur',
+            'Oynatınca Fâtiha ve sûreleri hafız, duaları yapay ses okur; ses tek dokunuşla kapanır. Dilerseniz yalnız kulaklığınızdan gelir',
             'Bakışın, ellerin ve ayakların yönünü gösteren işaretleri açıp kapatabilirsiniz',
         ],
     },
