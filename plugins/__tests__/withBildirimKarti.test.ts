@@ -34,6 +34,10 @@ describe('withBildirimKarti', () => {
     expect(sahneler).toEqual(Object.keys(BILDIRIM_RESIMLERI).sort());
   });
 
+  it('uzantı UserNotificationsUI ile açıkça bağlanır (yoksa açılır açılmaz çöker)', () => {
+    expect(eklenti.EK_AYARLAR.OTHER_LDFLAGS).toContain('-framework UserNotificationsUI');
+  });
+
   it('EAS bildirimi widget uzantısını ezmez', () => {
     const config: any = {};
     easUzantisiniBildir(config, 'com.ornek.widget');

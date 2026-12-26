@@ -352,6 +352,8 @@ jobs:
           APP=$(find build -path '*-iphonesimulator/*' -name '*.app' -maxdepth 5 -not -path '*.dSYM*' -not -path '*/Watch/*' | head -1)
           [ -z "$APP" ] && { echo "Derleme .app uretmedi"; find build -maxdepth 4 -name '*.app*' -print; exit 1; }
           echo "uretilen: $APP"
+          # Kutuphane bagli degilse uzanti acilir acilmaz coker, derleme yesil kalir (withBildirimKarti EK_AYARLAR).
+          if [ -d "$APP/PlugIns/NamazBildirim.appex" ]; then otool -L "$APP/PlugIns/NamazBildirim.appex/NamazBildirim" | grep UserNotificationsUI; fi
 
       - name: 🧰 idb kur (erişilebilirlik tabanlı dokunma)
         run: |
