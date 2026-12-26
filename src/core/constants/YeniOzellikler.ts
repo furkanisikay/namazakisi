@@ -164,8 +164,8 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
     {
         id: 'namaz-rehberi',
         platformlar: ['android', 'ios'],
-        surum: '0.85.0',
-        tarih: '2026-12-25',
+        surum: '0.86.0',
+        tarih: '2026-12-26',
         baslik: 'Namazınızı niyetten selama adım adım izleyin',
         aciklama:
             'Namaz rehberi kılacağınız namazla açılır: kaç rekât, nerede ne okunur, nasıl okunur, anlamı ne. Her hareketi üç boyutlu figür gösterir.',
@@ -177,10 +177,10 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
         sozlukten: (s) => ({ baslik: s.rehber.baslik, aciklama: s.rehber.duyuru, detayAciklama: s.rehber.ozet, ctaEtiketi: s.rehber.baslik }),
         kartGoster: true,
         detaylar: [
-            'İmama uyduğunuzda imamı ve safı da görürsünüz: ne yapacağınızı ve neyi kendi duyacağınız kadar okuyacağınızı gösterir. Cemaate sonradan katıldıysanız kaçıncı rekâtta yetiştiğinizi seçin, kalanını anlatır',
-            'Yanılınca ne yapılır, sehiv ve tilavet secdesi nasıl yapılır, hepsi listede ve aramada',
+            'Tek başına mı, imamla mı kılıyorsunuz, cemaate geç mi yetiştiniz? Resimden seçin; geç yetişen kendi başına kaç rekât kılacağını hemen görür',
+            'Namazda yanıldıysanız “Yanıldım”a dokunun: o anda olabilecek yanılmalar en üstte çıkar',
             'Tesbihatın küçüğü ve büyüğü var. Vakti kıldığınızı işaretleyince ana ekrandaki bağlantı tesbihatı açar',
-            'Sesliyi açınca Fâtiha ve sûreleri hafız, duaları yapay ses okur. Dilerseniz ses yalnız kulaklığınızdan gelir, çıkarınca durur',
+            'Oynatınca Fâtiha ve sûreleri hafız, duaları yapay ses okur; ses tek dokunuşla kapanır. Dilerseniz yalnız kulaklığınızdan gelir',
             'Bakışın, ellerin ve ayakların yönünü gösteren işaretleri açıp kapatabilirsiniz',
         ],
     },

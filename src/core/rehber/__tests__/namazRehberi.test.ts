@@ -1,6 +1,7 @@
 import { createHash } from 'crypto';
 import { readdirSync, readFileSync } from 'fs';
 import { join } from 'path';
+import { rehber } from '../../dil/sozluk/tr/rehber';
 
 const kok = join(__dirname, '../../../..');
 const oku = (yol: string) => readFileSync(join(kok, yol), 'utf8');
@@ -35,6 +36,19 @@ describe('3B namaz rehberi', () => {
     const kaynak = oku('scripts/rehber/kaynak/uygulama.js');
     expect(kaynak).toContain('imam: !!ayar.camide,');
     expect(kaynak).not.toMatch(/sakla\('imam'|saklanan\.imam/);
+  });
+
+  // Sayfa düz JavaScript'tir, silinen anahtarı tsc görmez: ekranda "undefined" yazar.
+  it('sayfanın istediği her metin sözlükte var', () => {
+    const js = ['uygulama', 'secim'].map(ad => oku(`scripts/rehber/kaynak/${ad}.js`)).join('');
+    const html = oku('scripts/rehber/kaynak/sayfa.html');
+    const yollar = [...js.matchAll(/\bM((?:\.\w+)+)/g), ...html.matchAll(/data-m[ay]?="(\w+(?:\.\w+)+)"/g)].map(e => e[1].replace(/^\./, '').split('.'));
+    const yok = yollar.filter(([a, b]) => {
+      const dal = (rehber.sayfa as Record<string, unknown>)[a];
+      return dal === undefined || (typeof dal === 'object' && b !== undefined && !(b in (dal as object)));
+    });
+    expect(yollar.length).toBeGreaterThan(50);
+    expect(yok).toEqual([]);
   });
 
   it('sayfa internete çıkmaz', () => {

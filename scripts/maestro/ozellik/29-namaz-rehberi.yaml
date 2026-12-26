@@ -21,7 +21,13 @@ appId: com.furkanisikay.namazakisi
     notVisible: "(Sahne hazırlanıyor|Preparing the scene)"
     timeout: 180000
 - takeScreenshot: ozk/91-rehber-acilis
-- tapOn: "(Sesli|Voice)"
+# niyet adımında kılınış resimli kartlardan seçilir; geç yetişen rekâtını, kalanı da görür
+- tapOn: "(Geç yetiştim|Joined late)"
+- waitForAnimationToEnd:
+    timeout: 20000
+- takeScreenshot: ozk/91a-rehber-gec-yetisen
+- tapOn: "(Tek başıma|On my own)"
+# ses açık gelir
 - tapOn: "(Oynat|Play)"
 - waitForAnimationToEnd:
     timeout: 20000
@@ -43,11 +49,11 @@ appId: com.furkanisikay.namazakisi
     timeout: 20000
 - takeScreenshot: ozk/96s3-rehber-donus-ilerledi
 - tapOn: "(Durdurun|Durdur|Pause)"
-- tapOn: "(Sesli|Voice)"
+- tapOn: "(Ses açık|Voice)"
 # WebView ekran dışındaki duruşu ağaca koymaz: önce şerit kaydırılır
 - swipe:
-    start: 90%, 80%
-    end: 25%, 80%
+    start: 90%, 76%
+    end: 25%, 76%
     duration: 800
 # sağdan sola dilde şerit ters yöne kayar
 - runFlow:
@@ -55,8 +61,8 @@ appId: com.furkanisikay.namazakisi
       notVisible: "(Birinci secde|First sujud).*"
     commands:
       - swipe:
-          start: 25%, 80%
-          end: 90%, 80%
+          start: 25%, 76%
+          end: 90%, 76%
           duration: 800
 - extendedWaitUntil:
     visible: "(Birinci secde|First sujud).*"
@@ -75,7 +81,7 @@ appId: com.furkanisikay.namazakisi
 # namaz listesi: açan düğmenin adı seçili namazdır (sıradaki vakit)
 - tapOn: "(Sabah|Öğle|İkindi|Akşam|Yatsı|Cuma|Fajr|Dhuhr|Asr|Maghrib|Isha|Jumu.*)"
 - extendedWaitUntil:
-    visible: "(Beş vakit|Five daily prayers)"
+    visible: "(Merak edilenler|Good to know)"
     timeout: 60000
 - waitForAnimationToEnd:
     timeout: 20000
@@ -83,11 +89,11 @@ appId: com.furkanisikay.namazakisi
 # cemaate sonradan katılan: kaçıncı rekâtta yetiştiğini seçer
 - scrollUntilVisible:
     element:
-      text: "(Cemaate sonradan katıldım|I joined the congregation late).*"
+      text: "(Geç yetiştim|Joined late)"
     direction: DOWN
     timeout: 60000
 - takeScreenshot: ozk/94a-rehber-merak-edilenler
-- tapOn: "(Cemaate sonradan katıldım|I joined the congregation late).*"
+- tapOn: "(Geç yetiştim|Joined late)"
 - waitForAnimationToEnd:
     timeout: 20000
 - takeScreenshot: ozk/94b-rehber-sonradan
@@ -142,12 +148,12 @@ appId: com.furkanisikay.namazakisi
 - waitForAnimationToEnd:
     timeout: 20000
 - takeScreenshot: ozk/96b-rehber-tesbihat-buyuk
-- tapOn: "(Sesli|Voice)"
+- tapOn: "(Ses kapalı|Voice off)"
 - tapOn: "(Oynat|Play)"
 - waitForAnimationToEnd:
     timeout: 20000
 - takeScreenshot: ozk/96-rehber-tesbihat-sesli
-- tapOn: "(Görünüm|View)"
+- tapOn: "(Ayarlar|Settings)"
 - waitForAnimationToEnd:
     timeout: 20000
 - takeScreenshot: ozk/96a-rehber-kulaklik
