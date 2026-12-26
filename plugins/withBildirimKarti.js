@@ -35,6 +35,12 @@ const KATEGORILER = [
   'sahur_teheccud_category',
 ];
 
+/**
+ * Kod yalniz PROTOKOL kullandigi icin baglayici UserNotificationsUI'yi atar; sistemin aradigi
+ * baglam sinifi bulunamaz ve uzanti acilir acilmaz coker (bos beyaz kutu). Bag acikca verilir.
+ */
+const EK_AYARLAR = { OTHER_LDFLAGS: '"$(inherited) -framework UserNotificationsUI"' };
+
 function etkinMi(secenekler, ortam = process.env) {
   if (ortam.NAMAZ_IOS_BILDIRIM === '1') return true;
   if (ortam.NAMAZ_IOS_BILDIRIM === '0') return false;
@@ -99,7 +105,7 @@ function withBildirimKarti(config, secenekler) {
       projectName: IOSConfig.XcodeUtils.getProjectName(projectRoot),
     });
     uzantiHedefiniEkle(mod.modResults, {
-      anaHedefUuid, kimlik, kaynaklar: ['BildirimKarti.swift'], paketKaynaklari: resimler, hedefAdi: HEDEF_ADI, ekAyarlar: {},
+      anaHedefUuid, kimlik, kaynaklar: ['BildirimKarti.swift'], paketKaynaklari: resimler, hedefAdi: HEDEF_ADI, ekAyarlar: EK_AYARLAR,
     });
     return mod;
   });
@@ -110,3 +116,4 @@ module.exports.etkinMi = etkinMi;
 module.exports.infoPlistIcerigi = infoPlistIcerigi;
 module.exports.KATEGORILER = KATEGORILER;
 module.exports.HEDEF_ADI = HEDEF_ADI;
+module.exports.EK_AYARLAR = EK_AYARLAR;

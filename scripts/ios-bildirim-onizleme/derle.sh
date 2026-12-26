@@ -36,8 +36,9 @@ if [ -z "${2:-}" ]; then
   # Acilan karti cizen uzanti, uygulamadakiyle ayni kaynak ve ayni Info.plist.
   EKLENTI="$APP/PlugIns/BildirimKarti.appex"; mkdir -p "$EKLENTI"
   xcrun -sdk iphonesimulator swiftc -parse-as-library -O -application-extension -module-name BildirimKarti \
-    -target "$(uname -m)-apple-ios16.2-simulator" -Xlinker -e -Xlinker _NSExtensionMain \
+    -target "$(uname -m)-apple-ios16.2-simulator" -Xlinker -e -Xlinker _NSExtensionMain -framework UserNotificationsUI \
     "$KOK/targets/bildirim/BildirimKarti.swift" -o "$EKLENTI/BildirimKarti"
+  otool -L "$EKLENTI/BildirimKarti" | grep UserNotificationsUI
   cp "$KOK"/targets/bildirim/sahneler/*.webp "$EKLENTI/"
   (cd "$KOK" && node -e "process.stdout.write(require('./plugins/withBildirimKarti').infoPlistIcerigi('1.0','1'))") \
     | sed -e 's/$(EXECUTABLE_NAME)/BildirimKarti/;s/$(PRODUCT_NAME)/BildirimKarti/;s/$(DEVELOPMENT_LANGUAGE)/tr/;s/$(PRODUCT_BUNDLE_PACKAGE_TYPE)/XPC!/' \
