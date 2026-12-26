@@ -33,7 +33,7 @@ const GUN_VAKITLERI: readonly VakitAdi[] = ['imsak', 'ogle', 'ikindi', 'aksam', 
  *
  * Android: 7 — kullanici uygulamayi bir hafta acmasa bile hatirlatma surer
  * (15 dk arka plan gorevi zaten tazeler; bu bir guvenlik payidir).
- * iOS: 3 — iOS en yakin 64 bekleyen bildirimi tutar ve muhafiz butcesi muhafiz
+ * iOS: 3 — iOS en cok 64 bekleyen bildirim tutar ve muhafiz butcesi muhafiz
  * DISI bekleyenleri sayip kalan slotu kullanir (`IosMuhafizTeslimcisi.hazirla`);
  * her fazladan gun sonu bildirimi bir muhafiz adimini gece yarisindan once
  * dusurur. Uc gun, arka plan getirmesinin seyrek kostugu iOS'ta bile yeter.

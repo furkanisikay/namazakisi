@@ -20,6 +20,8 @@ import {
   geceSorusuKarti,
   gunSonuKarti,
   iftarGirdiKarti,
+  iosGovdesi,
+  kartResmi,
   konumKarti,
   sahurBittiKarti,
   uyariKarti,
@@ -35,6 +37,10 @@ export interface OrnekBildirim {
   baslik: string;
   govde: string;
   kart: BildirimKarti;
+  /** iPhone'a eklenen resmin adı ve "Kıldım" düğmesinin o dildeki yazısı (`simulator-bildirim-cek.js`). */
+  resim: string;
+  iosGovde: string;
+  kildim: string;
 }
 
 const t = (saat: number, dk = 0, gun = 25) => new Date(2026, 11, gun, saat, dk);
@@ -53,7 +59,7 @@ const havuz = (uret: (oran: number) => string): string[] => [...new Set(Array.fr
 export function tumBildirimler(): OrnekBildirim[] {
   const dil = aktifDil();
   const cikti: OrnekBildirim[] = [];
-  const ekle = (ad: string, baslik: string, govde: string, kart: BildirimKarti) => cikti.push({ ad: `${dil}-${ad}-${cikti.length}`, dil, baslik, govde, kart });
+  const ekle = (ad: string, baslik: string, govde: string, kart: BildirimKarti) => cikti.push({ ad: `${dil}-${ad}-${cikti.length}`, dil, baslik, govde, kart, resim: kartResmi(kart), iosGovde: iosGovdesi(kart, govde), kildim: metin().bildirim.eylem.kildim });
   const uyari = (ad: string, m: { baslik: string; govde: string }, u: Partial<KartUyarisi> & { tip?: string; tur?: string }) => {
     const vakit = u.vakit ?? 'ikindi';
     const pencere = FARZLAR[vakit as keyof typeof FARZLAR];
@@ -72,7 +78,7 @@ export function tumBildirimler(): OrnekBildirim[] {
         const dk = yon === 'cikisaDogru' ? 25 : 45;
         for (const govde of havuz((o) => muhafizGovdesiSec(vakit, seviye, yon, () => o, dk))) {
           uyari(`muhafiz-${vakit}-${seviye}-${yon === 'cikisaDogru' ? 'cikis' : 'giris'}`, { baslik: basligiOlustur(vakit, seviye, dk, yon), govde },
-            { vakit, yon, uyari: { kalanDk: 25, olcuDk: dk } });
+            { vakit, yon, uyari: { kalanDk: 25, olcuDk: dk }, zaman: new Date(yon === 'cikisaDogru' ? FARZLAR[vakit].cikis.getTime() - dk * 60000 : FARZLAR[vakit].giris.getTime() + dk * 60000) });
         }
       }
     }

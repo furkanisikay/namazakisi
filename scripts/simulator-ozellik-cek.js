@@ -31,6 +31,8 @@ const arg = (ad) => {
 const UDID = arg('udid');
 const BUNDLE = arg('bundle');
 const TEMA = arg('tema') || 'acik';
+/** Verilirse yalniz bu adli bolum kosar. */
+const BOLUM = arg('bolum');
 if (!cikis || !BUNDLE) {
     console.error('Kullanim: simulator-ozellik-cek.js <cikis> --udid <UDID> --bundle <bundleId> [--tema acik|koyu]');
     process.exit(1);
@@ -103,6 +105,7 @@ async function ayrintiyaGit(testId, etiket) {
 
 /** Bolumu calistirir; hata digerlerini durdurmaz. */
 async function bolum(ad, fn) {
+    if (BOLUM && BOLUM !== ad) return;
     console.log(`\n=== ${ad} ===`);
     try {
         await fn();
@@ -134,6 +137,45 @@ async function bolum(ad, fn) {
         }
         await bekle(1500);
         cek('19-kabul-yerlesti');
+    });
+
+    // Uygulamanin KENDI planladigi bildirim, kilit ekraninda: resim ekinin paketten geldigini kanitlar.
+    await bolum('bildirim', async () => {
+        await temizAcilis('bildirim');
+        // Izin ilk acilista verilir; plan izinliyken yeniden kurulsun.
+        await s.yenidenBaslat();
+        await bekle(10000);
+        s.idb('ui', 'button', 'LOCK');
+        await bekle(75000);
+        cek('60-bildirim-kilit');
+        await s.yenidenBaslat();
+        await bekle(8000);
+        // Bant ~5 sn durur; agactan beklemek yavas → dakikada bir gelen hatirlatma yakalanana dek asagi cekilir.
+        // Bant yokken cekmek yalniz sayfayi oynatir. Acilan kart kareyi belirgin buyutur (ana ekran ~340 KB).
+        const acikMi = (ad) => fs.statSync(path.join(cikis, `${ad}.png`)).size > 430000;
+        let acildi = false;
+        for (let i = 0; i < 60 && !acildi; i++) {
+            s.idb('ui', 'swipe', '220', '100', '220', '500', '--duration', '0.4');
+            await bekle(1200);
+            cek('61-bildirim-acik');
+            if (!acikMi('61-bildirim-acik')) continue;
+            await bekle(3500);
+            cek('61-bildirim-acik');
+            acildi = acikMi('61-bildirim-acik');
+        }
+        if (acildi) {
+            // Dugmeyi sistem cizer, yeri kartin boyuyla sabittir. Basis kaydi tani/depo'daki gun kaydindan okunur.
+            s.idb('ui', 'tap', '220', '270');
+            await bekle(6000);
+            cek('62-bildirim-kildim');
+        } else console.error('UYARI: bildirim yakalanamadi');
+        // Bildirim gelmediyse sebep burada: uygulamanin kendi gunlugu, sistemin bekleyen listesi ve teslim kaydi.
+        const kap = s.simctl('get_app_container', UDID || 'booted', BUNDLE, 'data').trim();
+        const tani = path.join(cikis, 'tani');
+        fs.cpSync(path.join(kap, 'Library/Application Support', BUNDLE), path.join(tani, 'depo'), { recursive: true });
+        fs.writeFileSync(path.join(tani, 'sistem.log'), execFileSync('xcrun', ['simctl', 'spawn', UDID || 'booted', 'log', 'show', '--last', '8m', '--style', 'compact', '--predicate',
+            `(subsystem BEGINSWITH "com.apple.UserNotifications" OR subsystem = "com.apple.usernotifications") AND eventMessage CONTAINS "${BUNDLE}"`], { maxBuffer: 1 << 28 }));
+        fs.cpSync(path.join(kap, '../../../../Library/UserNotifications'), path.join(tani, 'bekleyen'), { recursive: true });
     });
 
     await bolum('sade gorunum', async () => {

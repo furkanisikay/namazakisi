@@ -109,6 +109,32 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
             'Öğle girdikten sonra işaretlediğiniz vakit kaydınıza ve kaza defterinize işlenir, seriye sayılmaz',
         ],
     },
+    // Resimli bildirimin iPhone karşılığı: resim sistem bildiriminin ekidir.
+    {
+        id: 'resimli-bildirim-ios',
+        platformlar: ['ios'],
+        surum: '0.87.0',
+        tarih: '2026-12-26',
+        baslik: 'Bildirimleriniz vaktin gökyüzüyle geliyor',
+        aciklama:
+            'Bildirimin yanında o vaktin gökyüzü durur. Basılı tutunca kart açılır, asıl haber büyük yazılır.',
+        detayAciklama: 'Vakit girişi, hatırlatma, cuma, sahur ve gün sonu bildirimleri aynı düzeni kullanır.',
+        ikon: 'image',
+        kartGoster: false,
+        detaylar: [
+            'Bildirime basılı tutunca resim büyür, "Kıldım" düğmesi altında durur',
+            'Beş vakit, cuma ve sahur için yüzlerce kısa söz var; bildiriminiz her gün başka bir sözle gelir',
+        ],
+        ceviri: {
+            en: {
+                baslik: 'Notifications with the sky of each prayer',
+                aciklama:
+                    'The sky of that time of day sits next to the notification. Touch and hold to open the card with the main message in large text.',
+                detayAciklama: 'Prayer times, reminders, Friday, suhoor and end-of-day notifications share the same layout.',
+                detaylar: ['Touch and hold a notification to enlarge the picture; the "I’ve prayed" button sits right below it'],
+            },
+        },
+    },
     // Resimli bildirim kartı: bütün bildirimlerin ortak görünüşü.
     {
         id: 'resimli-bildirim',
