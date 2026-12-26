@@ -84,7 +84,7 @@ const stil = StyleSheet.create({
   perde: { ...StyleSheet.absoluteFill, backgroundColor: '#0b1020b8' },
   icerik: { flexGrow: 1 },
   govde: { flexGrow: 1, justifyContent: 'center', paddingHorizontal: 28, paddingTop: 96, paddingBottom: 40 },
-  baslik: { color: SAHNE_RENKLERI.ikincil, fontSize: 16, fontWeight: '600', marginBottom: 22 },
+  baslik: { color: SAHNE_RENKLERI.metin, fontSize: 22, lineHeight: 28, fontWeight: '800', marginBottom: 20 },
   siz: { color: SAHNE_RENKLERI.metin, fontSize: 19, lineHeight: 26, fontWeight: '600' },
   karsilik: { color: SAHNE_RENKLERI.altin, fontSize: 19, lineHeight: 26, marginTop: 4, marginBottom: 18 },
   kaynak: { color: SAHNE_RENKLERI.ikincil, fontSize: 13, marginTop: 8 },

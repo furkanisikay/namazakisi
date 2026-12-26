@@ -2,6 +2,7 @@
 import * as React from 'react';
 import { Image, Modal, Pressable, ScrollView, StatusBar, StyleSheet, Text, View } from 'react-native';
 import FontAwesome5 from '@expo/vector-icons/FontAwesome5';
+import { LinearGradient } from 'expo-linear-gradient';
 import { SAHNE_TR } from '../../../core/data/fatihaKonusmasi';
 import { aktifDil } from '../../../core/dil/aktifDil';
 import type { GorulenSozler, Kapi, NamazSozu } from '../../../core/namazSozu/namazSozu';
@@ -78,12 +79,12 @@ const PaylasilabilirSoz: React.FC<{ soz: NamazSozu; vakit: string }> = ({ soz, v
   return (
     <View style={stil.kart}>
       <Image source={kediGorseli('otur', vakit)} style={stil.resim} fadeDuration={0} />
-      <View style={stil.kartMetni}>
+      <LinearGradient colors={['#0b102000', '#0b1020f2']} style={stil.kartMetni}>
         <Text style={stil.an} allowFontScaling={false}>{soz.an}</Text>
         <Text style={[stil.kartAnlam, soz.anlam.length > 120 && stil.kartUzun]} allowFontScaling={false}>{soz.anlam}</Text>
         {soz.kaynak ? <Text style={stil.kaynak} allowFontScaling={false}>{soz.kaynak}</Text> : null}
         <Text style={stil.kartMarka} allowFontScaling={false}>{marka}</Text>
-      </View>
+      </LinearGradient>
     </View>
   );
 };
@@ -105,7 +106,7 @@ const stil = StyleSheet.create({
   kaynak: { color: SAHNE_RENKLERI.ikincil, fontSize: 12, lineHeight: 17, marginTop: 8 },
   kapat: { position: 'absolute', top: 44, right: 16, width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center', backgroundColor: SAHNE_RENKLERI.cip },
   kart: { width: 236, height: 420, borderRadius: 24, overflow: 'hidden', justifyContent: 'flex-end' },
-  kartMetni: { padding: 18, paddingTop: 14, backgroundColor: '#0b1020c7' },
+  kartMetni: { padding: 18, paddingTop: 72 },
   kartAnlam: { color: SAHNE_RENKLERI.metin, fontSize: 19, lineHeight: 25, fontWeight: '700', marginTop: 2 },
   kartUzun: { fontSize: 13, lineHeight: 18 },
   kartMarka: { color: SAHNE_RENKLERI.ikincil, fontSize: 11, marginTop: 10 },

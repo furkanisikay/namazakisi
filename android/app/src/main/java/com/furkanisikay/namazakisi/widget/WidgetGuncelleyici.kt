@@ -394,10 +394,12 @@ object WidgetGuncelleyici {
         val uygulamaAc = uygulamayiAcan(context)
         if (uygulamaAc != null) v.setOnClickPendingIntent(R.id.widget_kok, uygulamaAc)
         val aktif = a.durum.aktif
+        // Kalıcı kuyruktaki dokunuş kutuda bitmiştir: uygulama kaydı dakikalar sonra işleyebilir (iPhone da böyle).
+        val kildim = if (a.kildim == KildimDurumu.BEKLIYOR) KildimDurumu.KILINDI else a.kildim
         val giris = aktif ?: a.durum.sonraki
         val hedefMs = if (aktif != null) a.durum.bitisMs else a.durum.sonraki?.ms
         // Güneş ile öğle arası `giris` öğledir: gündüz odası.
-        v.setImageViewResource(R.id.widget_kedi_resim, kediResmi(giris?.kod, a.kildim == KildimDurumu.KILINABILIR))
+        v.setImageViewResource(R.id.widget_kedi_resim, kediResmi(giris?.kod, kildim == KildimDurumu.KILINABILIR))
 
         val soz = VakitCizelgesi.gosterilecekGun(a.durum)?.let { WidgetVeriDeposu.soz(context, it) }
         v.setTextViewText(R.id.widget_kedi_an, soz?.first ?: "")
@@ -415,12 +417,12 @@ object WidgetGuncelleyici {
         v.setViewVisibility(R.id.widget_kalan, if (hedefMs != null) View.VISIBLE else View.GONE)
 
         // Vakit girmediyse düğme yok: yer söze ve sıradaki vakte kalır.
-        dugmeyiCiz(context, v, a.kildim, a.kildim != KildimDurumu.YOK, kilitEkrani, KEDI_PALETI, dm)
-        val niyet = if (KilitEkraniKarari.kildimNiyetiVerilsinMi(a.kildim, kilitEkrani) && aktif != null) {
+        dugmeyiCiz(context, v, kildim, kildim != KildimDurumu.YOK, kilitEkrani, KEDI_PALETI, dm)
+        val niyet = if (KilitEkraniKarari.kildimNiyetiVerilsinMi(kildim, kilitEkrani) && aktif != null) {
             kildimNiyeti(context, aktif.tarih, aktif.kod)
         } else null
         v.setOnClickPendingIntent(R.id.widget_kildim, niyet ?: uygulamaAc)
-        v.setContentDescription(R.id.widget_kildim, KilitEkraniKarari.erisimMetni(ad, a.kildim, kilitEkrani, dil = dm.dil))
+        v.setContentDescription(R.id.widget_kildim, KilitEkraniKarari.erisimMetni(ad, kildim, kilitEkrani, dil = dm.dil))
         return v
     }
 
