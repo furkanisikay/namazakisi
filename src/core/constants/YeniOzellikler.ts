@@ -113,7 +113,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
     {
         id: 'resimli-bildirim-ios',
         platformlar: ['ios'],
-        surum: '0.85.0',
+        surum: '0.86.0',
         tarih: '2026-12-26',
         baslik: 'Bildirimleriniz vaktin gökyüzüyle geliyor',
         aciklama:
