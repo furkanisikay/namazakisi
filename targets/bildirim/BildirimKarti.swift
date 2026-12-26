@@ -145,6 +145,7 @@ struct KartGorunumu: View {
                     .flipsForRightToLeftLayoutDirection(!takvim && !serit)
                     .opacity(solgun ? 0.35 : 1)
                     .offset(y: geldi || !hareketli ? 0 : 18)
+                    .padding(.trailing, serit ? 10 : 0)
                     .accessibilityHidden(true)
             }
             if solgun {

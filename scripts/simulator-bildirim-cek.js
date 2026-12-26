@@ -37,7 +37,7 @@ const yuk = (o, dugmeli, paketten) => ({
 });
 /** Android panosundakiyle ayni ornekler (`KART_PANO_DOSYASI`): iki telefon yan yana konur. */
 const PANO = arg('pano') ? JSON.parse(fs.readFileSync(arg('pano'), 'utf8')) : [];
-const TURLER = ['muhafiz-son', 'muhafiz-giris', 'sabah-girdi', 'ikindi-girdi', 'camiye', 'takvim-kaplar', 'cuma', 'sahura-kaldirma', 'teheccud', 'gun-sonu-seri', 'konum'];
+const TURLER = ['muhafiz-son', 'muhafiz-giris', 'sabah-girdi', 'ikindi-girdi', 'camiye', 'takvim-kaplar', 'cuma', 'sahura-kaldirma', 'teheccud', 'gun-sonu-seri', 'konum', 'muhasebe'];
 const DUGMELI = /muhafiz|yatis/;
 
 const isler = [];
@@ -48,6 +48,8 @@ for (const dil of ['de', 'ta', 'ar']) {
 }
 for (const dil of ['tr', 'de', 'ta']) isler.push([dil, 'muhafiz', 'light', 'extra-extra-extra-large']);
 isler.push(['tr', 'muhafiz-ikindi', 'light', 'large', true]);
+// En uzun metin en buyuk yazida: ekranin ne kadarini kapladigi gorunsun.
+for (const dil of ['de', 'ta']) isler.push([dil, 'takvim-kaplar', 'light', 'extra-extra-extra-large']);
 
 /** Isler paralel kosulara bolunur: `--parca 0/4`. */
 const [parca, parcaSayisi] = (arg('parca') ?? '0/1').split('/').map(Number);
