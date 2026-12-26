@@ -155,8 +155,13 @@ async function bolum(ad, fn) {
         s.idb('ui', 'button', 'LOCK');
         await bekle(75000);
         cek('61-bildirim-kilit');
-        console.log(s.simctl('spawn', UDID || 'booted', 'log', 'show', '--last', '5m', '--style', 'compact', '--predicate',
-            'process = "SpringBoard" AND eventMessage CONTAINS[c] "attachment"').split('\n').slice(-20).join('\n'));
+        // Bildirim gelmediyse sebep burada: uygulamanin kendi gunlugu, sistemin bekleyen listesi ve teslim kaydi.
+        const kap = s.simctl('get_app_container', UDID || 'booted', BUNDLE, 'data').trim();
+        const tani = path.join(cikis, 'tani');
+        fs.cpSync(path.join(kap, 'Library/Application Support', BUNDLE), path.join(tani, 'depo'), { recursive: true });
+        fs.writeFileSync(path.join(tani, 'sistem.log'), execFileSync('xcrun', ['simctl', 'spawn', UDID || 'booted', 'log', 'show', '--last', '8m', '--style', 'compact', '--predicate',
+            `(subsystem BEGINSWITH "com.apple.UserNotifications" OR subsystem = "com.apple.usernotifications") AND eventMessage CONTAINS "${BUNDLE}"`], { maxBuffer: 1 << 28 }));
+        fs.cpSync(path.join(kap, '../../../../Library/UserNotifications'), path.join(tani, 'bekleyen'), { recursive: true });
     });
 
     await bolum('sade gorunum', async () => {

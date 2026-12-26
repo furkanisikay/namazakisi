@@ -448,6 +448,12 @@ function ozellikTohumVerisi({ varyant = 'ozellik', tema = 'acik' } = {}) {
     }
 
     if (varyant === 'bildirim') {
+        // Vakit arasi (gunes-ogle) kosuda hatirlatma olmaz → konum, ogleyi iki saat gecmis bir boylama tasinir.
+        const konum = JSON.parse(depo['@namaz_akisi/konum_ayarlari']);
+        const boylam = ((14 - new Date().getUTCHours()) * 15 + 540) % 360 - 180;
+        depo['@namaz_akisi/konum_ayarlari'] = JSON.stringify({ ...konum, koordinatlar: { lat: 30, lng: boylam } });
+        depo[`namaz_gun_${gun(0)}`] = '{}';
+        depo['@namazakisi:debug_enabled'] = 'true';
         const adim = {
             kademe: 'uyari',
             kanallar: { bildirim: true },
