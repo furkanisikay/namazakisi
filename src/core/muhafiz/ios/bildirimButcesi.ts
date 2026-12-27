@@ -93,9 +93,8 @@ export function kullanilabilirSlotHesapla(muhafizDisiBekleyen: number): number {
 /**
  * Adaylari butceye sigdir — EN YAKIN olanlar tutulur.
  *
- * Kronolojik kesme bilincli: sistem de en yakin 64'u tutar, yani bizim kesme
- * olcutumuz sistemin olcutuyle AYNI olmali. Farkli olsaydi "biz tuttuk ama
- * sistem atti" durumu dogar ve kesilen sayisi yalan soylerdi.
+ * Kronolojik kesme bilincli ve SART: sistem tavan asilinca yakini degil ILK
+ * EKLENENI atar, yani secimi ona birakmak en yakin hatirlatmayi kaybettirir.
  *
  * Girdi sirasi ONEMSIZDIR (fonksiyon kendi siralar) ve girdi dizisi
  * DEGISTIRILMEZ.

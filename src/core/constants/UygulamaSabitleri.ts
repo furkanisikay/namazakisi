@@ -60,7 +60,7 @@ export const gecAnahtari = (namazAdi: string): string => `${namazAdi}#gec`;
 // Uygulama meta verileri
 export const UYGULAMA = {
   ADI: 'Namaz Akışı', // dil-haric: marka adı (her dilde aynı)
-  VERSIYON: '0.86.0',
+  VERSIYON: '0.87.0',
   /** Etkin dilde (getter). */
   get ACIKLAMA(): string {
     return metin().genel.hakkinda.uygulamaAciklamasi;
@@ -482,6 +482,8 @@ export const BILDIRIM_SABITLERI = {
   // Kategoriler
   KATEGORI: {
     MUHAFIZ: 'muhafiz_category',
+    /** Düğmesiz iPhone bildirimi: kart uzantısı (`plugins/withBildirimKarti.js`) yalnız kategorili bildirimi çizer. */
+    RESIMLI: 'resimli_category',
   },
   // Bildirim ID Onekleri
   ONEKLEME: {
