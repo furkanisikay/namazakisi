@@ -18,6 +18,7 @@
  * konum kaydından okunur.
  */
 import { hatirlatmaKurulabilirMi } from '../../data/local/LocalCihazRoluServisi';
+import { hatirlatmaPlanKapisi, hatirlatmaPlanKaydiniSil } from './hatirlatmaPlanKapisi';
 import { bildirimleriTopluIptalEt, tazePlanliBildirimOkuyucu, type PlanliBildirimOkuyucu } from './planliBildirimOkuyucu';
 import { Platform } from 'react-native';
 import { BILDIRIM_SABITLERI, DEPOLAMA_ANAHTARLARI, NamazAdi } from '../../core/constants/UygulamaSabitleri';
@@ -38,7 +39,7 @@ import { ANDROID_YATIS_PAYI, IOS_ALARMKIT_YATIS_PAYI } from '../../core/bildirim
 import { VAKIT_ADLARI } from '../../core/utils/muhafizMetinYardimcisi';
 import { metin } from '../../core/dil/aktifDil';
 import { bildirimKategorileriniGarantile } from './bildirimKategorileri';
-import type { MuhafizTeslimcisi } from './MuhafizTeslimcisi';
+import type { MuhafizTeslimcisi, TeslimSonucu } from './MuhafizTeslimcisi';
 import { sahipliYanKanallariIptalEt } from './MuhafizAlarmKoprusu';
 import { NATIVE_SAHIP } from '../../core/muhafiz/teslimSahipligi';
 import { LocalYatisHatirlatmaServisi } from '../../data/local/LocalYatisHatirlatmaServisi';
@@ -179,6 +180,9 @@ export class YatisHatirlatmaServisi {
         const ayarlar = await this.sesleriDogrula(okunan);
         const teslimci = yatisTeslimcisiniAl();
         if (!ayarlar.aktif || !(await hatirlatmaKurulabilirMi())) {
+            // Kapalıyken plan boştur: bir kez temizlenir, sonraki 15 dk turları atlar.
+            const kapi = await hatirlatmaPlanKapisi({ yuzey: 'yatis', plan: [], kimlikBizimMi: yatisKimligiMi, okuyucu, teslimci });
+            if (!kapi) return;
             await this.mevcutlariTemizle(teslimci, okuyucu);
             // Bekleyen GERÇEK ALARMLAR expo listesinde yoktur: teslimcinin hazırlığı önceki
             // turunkileri YATIŞ sahipliğiyle siler (muhafızınkilere dokunmaz).
@@ -187,6 +191,7 @@ export class YatisHatirlatmaServisi {
             } finally {
                 await teslimci.tamamla?.();
             }
+            await kapi.yaz();
             return;
         }
         const koordinat = verilenKoordinat === undefined ? await this.koordinatOku() : verilenKoordinat;
@@ -196,10 +201,6 @@ export class YatisHatirlatmaServisi {
             Logger.warn('YatisHatirlatma', 'Konum yok, mevcut plan korunuyor');
             return;
         }
-
-        // Muhasebe "Kıldım / Kazaya ekle" düğmeleri kategoriye bağlı; muhafız kapalıyken
-        // kategori kaydını başka kimse garanti etmez (plan §4.5 — teslimciye geçince KORUNUR).
-        await bildirimKategorileriniGarantile();
 
         const gunSayisi = yatisPlanGunSayisi();
         const [kilinanlar, ozelGundeMi, otomatikKaza] = await Promise.all([
@@ -218,6 +219,18 @@ export class YatisHatirlatmaServisi {
             ...(Platform.OS === 'android' ? { alarmButcesi: ANDROID_YATIS_PAYI } : {}),
         });
 
+        const kapi = await hatirlatmaPlanKapisi({
+            yuzey: 'yatis',
+            plan,
+            kimlikBizimMi: yatisKimligiMi,
+            okuyucu,
+            teslimci,
+        });
+        if (!kapi) return;
+
+        // Muhasebe "Kıldım / Kazaya ekle" düğmeleri kategoriye bağlı; muhafız kapalıyken
+        // kategori kaydını başka kimse garanti etmez (plan §4.5 — teslimciye geçince KORUNUR).
+        await bildirimKategorileriniGarantile();
         // Kanallar planlamadan ÖNCE (Android 8+ var olmayan kanala gideni göstermez).
         await this.kanallariHazirla(ayarlar);
         await this.mevcutlariTemizle(teslimci, okuyucu);
@@ -225,11 +238,12 @@ export class YatisHatirlatmaServisi {
             await teslimci.hazirla();
             // KRONOLOJİK sıra: iOS bütçesi sayaçla keser, ters sıra yakın uyarıları atardı.
             for (const kayit of plan) {
-                await this.planla(teslimci, kayit);
+                kapi.ekle(kayit.kimlik, kayit.zaman, await this.planla(teslimci, kayit));
             }
         } finally {
             await teslimci.tamamla?.();
         }
+        await kapi.yaz();
     }
 
     /**
@@ -275,10 +289,10 @@ export class YatisHatirlatmaServisi {
     }
 
     /** Tek bildirimi teslimciye verir. Biri patlarsa KALANLAR yine kurulur. */
-    private async planla(teslimci: MuhafizTeslimcisi, kayit: YatisPlanKaydi): Promise<void> {
+    private async planla(teslimci: MuhafizTeslimcisi, kayit: YatisPlanKaydi): Promise<TeslimSonucu | void> {
         const vakit = kayit.data.vakit ?? 'yatsi';
         try {
-            await teslimci.uyariPlanla({
+            return await teslimci.uyariPlanla({
                 id: kayit.kimlik,
                 baslik: kayit.baslik,
                 mesaj: kayit.govde,
@@ -345,6 +359,7 @@ export class YatisHatirlatmaServisi {
      * (yatış SAHİPLİĞİYLE — muhafızın `muhafiz_` uzayındaki plan anonslarına dokunmaz).
      */
     private async mevcutlariTemizle(teslimci: MuhafizTeslimcisi, okuyucu: PlanliBildirimOkuyucu): Promise<void> {
+        await hatirlatmaPlanKaydiniSil('yatis');
         try {
             const tumu = await okuyucu.oku();
             await bildirimleriTopluIptalEt(
