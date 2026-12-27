@@ -5,6 +5,9 @@ import { bugunuAl, dunuAl } from '../../core/utils/TarihYardimcisi';
 import { kilinanVakitleriAl } from '../../data/local/LocalNamazServisi';
 import { ozelGunKapisiniOku } from '../../data/local/LocalOzelGunOkuyucu';
 import { geceSessizliginiOku } from '../../data/local/LocalGeceSessizligiOkuyucu';
+import { kibleKapanisiniOku } from '../../data/local/LocalKibleKapanisi';
+import { kibleSonrasiSuruyorMu } from '../../core/muhafiz/kibleSonrasi';
+import { vakitTeslimAdaylari } from '../../core/muhafiz/muhafizTeslimPlani';
 import {
     geceCapasiUyarisi,
     geceSessizligiSusturuyorMu,
@@ -104,6 +107,9 @@ export class NamazMuhafiziServisi {
      */
     private geceSessizligi: GeceSessizligi | undefined;
 
+    /** Kıble ekranının son kapanışı; gece sessizliğiyle aynı turda tazelenir. */
+    private kibleKapanisiMs: number | null = null;
+
     private constructor() {
         this.hesaplayici = NamazVaktiHesaplayiciServisi.getInstance();
     }
@@ -142,6 +148,7 @@ export class NamazMuhafiziServisi {
         this.ozelGun = null;
         this.saatAyarlari = null;
         this.geceSessizligi = undefined;
+        this.kibleKapanisiMs = null;
         this.matris = VARSAYILAN_MATRIS;
         this.onBildirim = null;
     }
@@ -231,6 +238,7 @@ export class NamazMuhafiziServisi {
     /** Gece sessizliği ayarını diskten tazeler (okuyucu asla fırlatmaz). */
     public async geceSessizliginiYukle(): Promise<void> {
         this.geceSessizligi = await geceSessizliginiOku();
+        this.kibleKapanisiMs = await kibleKapanisiniOku();
     }
 
     public async ozelGunDurumunuYukle(): Promise<void> {
@@ -340,6 +348,15 @@ export class NamazMuhafiziServisi {
         // kural, aynı tetik anı ve namaz günü) → ön plan da banner/ses/anons vermez.
         // Gerçek alarm muaf (kullanıcının bilerek kurduğu uyandırma).
         if (geceSessizligiSusturuyorMu(this.geceSessizligi, vakitGunu, tetikMs, sistemAlarmi)) return;
+
+        // KIBLE SONRASI: arka plan bu ara hatırlatmayı 10 dakikanın sonuna aldı → ekran da susar.
+        if (
+            !sistemAlarmi &&
+            giris &&
+            kibleSonrasiSuruyorMu(this.kibleKapanisiMs, simdi.getTime()) &&
+            !vakitTeslimAdaylari(this.matris, { ...etkin, giris }, new Date(this.kibleKapanisiMs), undefined, this.geceSessizligi, this.kibleKapanisiMs)
+                .some((a) => !a.sessiz && Math.abs(a.zaman.getTime() - tetikMs) < 60000)
+        ) return;
 
         if (!sistemAlarmi) {
             // Faz 5: uygulama ACIKKEN de sesli anons konussun.

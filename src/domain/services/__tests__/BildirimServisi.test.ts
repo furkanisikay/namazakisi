@@ -775,6 +775,26 @@ describe('BildirimServisi', () => {
 
   // ==================== KATEGORI TESTLERI ====================
 
+  describe('Sahur bildirimi', () => {
+    const sahurYaniti = (aksiyon: string) => ({
+      actionIdentifier: aksiyon,
+      notification: {
+        request: { identifier: 'oruc_sahur_2026-02-13_1', content: { data: { tip: 'oruc_sahur', tarih: '2026-02-13' } } },
+      },
+    });
+
+    it('"Teheccüdü kıldım" nafileyi önceki namaz gününe yazar, farz sabaha dokunmaz', async () => {
+      await servis.arkaplanYanitiniIsle(sahurYaniti(BILDIRIM_SABITLERI.AKSIYONLAR.KILDIM));
+      expect(mockNafileKildimIsle).toHaveBeenCalledWith('2026-02-12', 'teheccud');
+      expect(LocalNamazServisi.localNamazDurumunuGuncelle).not.toHaveBeenCalled();
+    });
+
+    it('"Nasıl kılınır" hiçbir kayıt yazmaz', async () => {
+      await servis.arkaplanYanitiniIsle(sahurYaniti(BILDIRIM_SABITLERI.AKSIYONLAR.NASIL_KILINIR));
+      expect(mockNafileKildimIsle).not.toHaveBeenCalled();
+    });
+  });
+
   describe('Bildirim kategorisi ayarlari', () => {
     it('opensAppToForeground true olmali (killed state icin)', async () => {
       await servis.baslatBildirimDinleyicisi();

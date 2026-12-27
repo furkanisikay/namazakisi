@@ -1,3 +1,4 @@
+import { useKibleSonrasi } from '../../hooks/useKibleSonrasi';
 import React, { useCallback, useEffect, useState } from 'react';
 import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -57,6 +58,7 @@ export const KibleSayfasi = () => {
   const odakta = useIsFocused();
   const hareketAzalt = useHareketAzalt();
   const kible = useKible(odakta);
+  useKibleSonrasi(odakta);
   // Sekme hiç açılmadıysa hiçbir şey çizilmez (açılışta gizli sekme iş yapmasın).
   const [goruldu, setGoruldu] = useState(odakta);
   useEffect(() => {

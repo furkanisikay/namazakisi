@@ -47,6 +47,10 @@ import { LocalSaatAyarlariServisi } from '../../data/local/LocalSaatAyarlariServ
 import type { SaatTeslimBaglami } from '../../core/saat/saatAyarlari';
 import type { GeceSessizligi } from '../../core/muhafiz/geceSessizligi';
 import { geceSessizliginiOku } from '../../data/local/LocalGeceSessizligiOkuyucu';
+import { kibleKapanisiniOku } from '../../data/local/LocalKibleKapanisi';
+import { kibleSonrasiSuruyorMu } from '../../core/muhafiz/kibleSonrasi';
+import { metin } from '../../core/dil/aktifDil';
+import { sessizKanaliKur } from './sessizKanal';
 import { geceCapasiBasligi, geceCapasiGovdesi } from '../../core/utils/muhafizMetinYardimcisi';
 
 /** Muhafiz turunun SAHIPLENDIGI bekleyen kimlik: plan + eski `_ertele` artiklari (goc). */
@@ -87,6 +91,8 @@ export class ArkaplanMuhafizServisi {
      * zorunda kalmasın). Defter aynı alanı store'dan geçer → parite.
      */
     private geceSessizligi: GeceSessizligi | undefined;
+    /** Kıble ekranı son 10 dk içinde kapandıysa kapanış anı (`kibleSonrasi.ts`). */
+    private kibleKapanisiMs: number | null = null;
 
     private constructor() { }
 
@@ -184,6 +190,8 @@ export class ArkaplanMuhafizServisi {
         // "yalnız saatte" ise telefon TTS planlamaz. Okuyucu asla fırlatmaz.
         this.saatAyarlari = await LocalSaatAyarlariServisi.teslimBaglaminiOku();
         this.geceSessizligi = await geceSessizliginiOku();
+        const kapanis = await kibleKapanisiniOku();
+        this.kibleKapanisiMs = kibleSonrasiSuruyorMu(kapanis, simdi.getTime()) ? kapanis : null;
 
         // PLAN PARMAK İZİ (D-02). Yalnız teslim bağlamını bildiren teslimcide (Android):
         // iOS'ta bütçe öteki tüketicilerin bekleyenlerine bağlıdır, kapı açılmaz.
@@ -285,6 +293,7 @@ export class ArkaplanMuhafizServisi {
             ozelGunler,
             saatAyarlari: this.saatAyarlari,
             geceSessizligi: this.geceSessizligi,
+            kibleKapanisiMs: this.kibleKapanisiMs,
             teslimBaglami,
         });
     }
@@ -382,8 +391,10 @@ export class ArkaplanMuhafizServisi {
             vakit,
             new Date(),
             this.saatAyarlari,
-            this.geceSessizligi
+            this.geceSessizligi,
+            this.kibleKapanisiMs
         );
+        if (adaylar.some((a) => a.sessiz)) await sessizKanaliKur();
         for (const aday of adaylar) {
             const { uyari, yon } = aday;
             const seviye = uyari.seviye as MuhafizSeviye;
@@ -394,7 +405,9 @@ export class ArkaplanMuhafizServisi {
             const baslik = vakit.geceCapasi
                 ? geceCapasiBasligi(vakit.vakit)
                 : basligiOlustur(vakit.vakit, seviye, uyari.olcuDk, yon);
-            const mesaj = vakit.geceCapasi
+            const mesaj = aday.sessiz
+                ? metin().muhafiz.govde.s4
+                : vakit.geceCapasi
                 ? geceCapasiGovdesi(uyari.kalanDk)
                 : this.bildirimMesajiOlustur(vakit.vakit, seviye, yon, uyari.olcuDk);
 
@@ -413,6 +426,7 @@ export class ArkaplanMuhafizServisi {
                 tarih: vakit.tarih,
                 yon,
                 cikis: vakit.cikis,
+                ...(aday.sessiz ? { sessiz: true as const } : {}),
                 giris: vakit.giris,
                 ...(butceArtigiMi(vakit, muhafizTeslimcisiniAl().ad) ? { butceArtigi: true as const } : {}),
             });

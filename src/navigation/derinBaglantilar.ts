@@ -18,6 +18,7 @@
  *   ile işaretler; bu yol iOS ve elle açılan bağlantı içindir.
  */
 import type { LinkingOptions, NavigatorScreenParams, PathConfig } from '@react-navigation/native';
+import type { NamazId } from '../core/rehber/namazlar';
 import type { KazaStackParamList } from './kazaEkranlari';
 
 export const DERIN_BAGLANTI_ONEKLERI = ['namazakisi://'];
@@ -40,6 +41,8 @@ type AyarlarDerinParamList = {
     CamideyimAyarlari: undefined;
     TelevizyonAyarlari: undefined;
     GununAyeti: undefined;
+    /** Bağlantısı yok; sahur bildirimindeki "Nasıl kılınır" açar (`useNasilKilinirIstegi`). */
+    NamazRehberi: { namaz?: NamazId } | undefined;
 };
 
 /** Derin bağlantının ihtiyaç duyduğu kök yığın şekli (`RootStackParamList` ile uyumlu). */
