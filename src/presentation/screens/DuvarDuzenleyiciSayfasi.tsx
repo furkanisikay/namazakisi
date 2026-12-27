@@ -1110,16 +1110,7 @@ const AnSekmesi: React.FC<{
       <AnahtarSatir ilk testID="duvar-an-acik" baslik={m.an.baslik} deger={acik} onDegistir={(d) => guncelle((t) => ({ ...t, an: { ...t.an, acik: d } }))} />
       {acik ? (
         <>
-          <View style={{ marginTop: 12 }}>
-            <Text style={{ marginBottom: 8, fontSize: 14, color: renkler.metinIkincil }}>{s.kaza.defter.onizleyin}</Text>
-            <SecenekListesi
-              gorunum="cip"
-              erisimEtiketi={m.ayar.onizlemeErisim}
-              secenekler={DUVAR_ANLARI.map((an) => ({ deger: an, etiket: anDurumYazisi(an, dil) }))}
-              secili={secili}
-              onSec={onSec}
-            />
-          </View>
+          {/* Çiplerin üstünde: altta olsaydı ekranın dışında kalırdı. */}
           {camiGerek ? <NotSatiri testID="duvar-an-cami-notu" metin={s.otomasyon.camide} style={{ marginTop: 12 }} /> : null}
           {camiGerek || modGerek ? (
             <TouchableOpacity
@@ -1133,6 +1124,16 @@ const AnSekmesi: React.FC<{
               <Text style={{ marginStart: 8, fontSize: 14, fontWeight: '600', color: renkler.metin }}>{camiGerek ? m.onay.acin : s.cami.sessiz.namazModunuAcin}</Text>
             </TouchableOpacity>
           ) : null}
+          <View style={{ marginTop: 12 }}>
+            <Text style={{ marginBottom: 8, fontSize: 14, color: renkler.metinIkincil }}>{s.kaza.defter.onizleyin}</Text>
+            <SecenekListesi
+              gorunum="cip"
+              erisimEtiketi={m.ayar.onizlemeErisim}
+              secenekler={DUVAR_ANLARI.map((an) => ({ deger: an, etiket: anDurumYazisi(an, dil) }))}
+              secili={secili}
+              onSec={onSec}
+            />
+          </View>
           <AnahtarSatir testID="duvar-an-durum" baslik={m.an.durumYazisi} deger={durum} onDegistir={(d) => guncelle((t) => ({ ...t, an: { ...t.an, durum: d } }))} />
           {durum && konum !== null ? (
             <>
