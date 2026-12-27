@@ -121,14 +121,18 @@ export class OrucHatirlatmaServisi {
         const ayarlar = await this.sesleriDogrula(await LocalOrucServisi.getAyarlar());
 
         if (!ayarlar.aktif || !(await hatirlatmaKurulabilirMi())) {
+            // Kapalıyken plan boştur: bir kez temizlenir, sonraki 15 dk turları atlar.
+            const teslimci = orucTeslimcisiniAl();
+            const kapi = await hatirlatmaPlanKapisi({ yuzey: 'oruc', plan: [], kimlikBizimMi: (id) => id.startsWith(ID_ONEKI), okuyucu, teslimci });
+            if (!kapi) return;
             await this.mevcutlariTemizle(okuyucu);
             // Bekleyen gerçek alarmları teslimcinin hazırlığı önekle siler.
-            const teslimci = orucTeslimcisiniAl();
             try {
                 await teslimci.hazirla();
             } finally {
                 await teslimci.tamamla?.();
             }
+            await kapi.yaz();
             return;
         }
 

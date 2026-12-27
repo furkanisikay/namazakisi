@@ -137,15 +137,19 @@ export class CamiyeGitHatirlatmaServisi {
         const ayarlar = await this.sesleriDogrula(await LocalCamiyeGitServisi.getAyarlar());
 
         if (!ayarlar.aktif || !(await hatirlatmaKurulabilirMi())) {
+            // Kapalıyken plan boştur: bir kez temizlenir, sonraki 15 dk turları atlar.
+            const teslimci = camiyeGitTeslimcisiniAl();
+            const kapi = await hatirlatmaPlanKapisi({ yuzey: 'camiyeGit', plan: [], kimlikBizimMi: (id) => id.startsWith(CAMIYE_GIT_ID_ONEKI), okuyucu, teslimci });
+            if (!kapi) return;
             await this.mevcutlariTemizle(okuyucu);
             // Bekleyen GERÇEK ALARMLAR expo listesinde yoktur: teslimcinin hazırlığı önceki
             // turunkileri `camiye_git_` önekiyle siler.
-            const teslimci = camiyeGitTeslimcisiniAl();
             try {
                 await teslimci.hazirla();
             } finally {
                 await teslimci.tamamla?.();
             }
+            await kapi.yaz();
             return;
         }
 

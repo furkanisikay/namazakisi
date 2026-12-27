@@ -152,15 +152,19 @@ export class CumaHatirlatmaServisi {
         const ayarlar = await this.sesleriDogrula(await LocalCumaHatirlatmaServisi.getAyarlar());
 
         if (!ayarlar.aktif || !(await hatirlatmaKurulabilirMi())) {
+            // Kapalıyken plan boştur: bir kez temizlenir, sonraki 15 dk turları atlar.
+            const teslimci = cumaTeslimcisiniAl();
+            const kapi = await hatirlatmaPlanKapisi({ yuzey: 'cuma', plan: [], kimlikBizimMi: (id) => id.startsWith(ID_ONEKI), okuyucu, teslimci });
+            if (!kapi) return;
             await this.mevcutlariTemizle(okuyucu);
             // Bekleyen GERÇEK ALARMLAR expo listesinde yoktur: teslimcinin hazırlığı önceki
             // turunkileri `cuma_hatirlatma_` önekiyle siler.
-            const teslimci = cumaTeslimcisiniAl();
             try {
                 await teslimci.hazirla();
             } finally {
                 await teslimci.tamamla?.();
             }
+            await kapi.yaz();
             return;
         }
 

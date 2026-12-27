@@ -395,10 +395,14 @@ export class TakvimCakismaServisi {
 
     /** Kapalı / izinsiz: bekleyenler + anonslar + önceki turun gerçek alarmları. */
     private async tumunuTemizle(okuyucu: PlanliBildirimOkuyucu): Promise<void> {
-        await this.bekleyenleriTemizle(okuyucu);
         const teslimci = takvimCakismaTeslimcisiniAl();
+        // Plan boş: bir kez temizlenir, sonraki 15 dk turları atlar.
+        const kapi = await hatirlatmaPlanKapisi({ yuzey: 'takvim', plan: [], kimlikBizimMi: takvimCakismaKimligiMi, okuyucu, teslimci });
+        if (!kapi) return;
+        await this.bekleyenleriTemizle(okuyucu);
         try {
             await teslimci.hazirla();
+            await kapi.yaz();
         } catch (e) {
             Logger.warn('TakvimCakisma', 'Alarmlar temizlenemedi', e);
         } finally {

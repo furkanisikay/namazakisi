@@ -5,11 +5,11 @@
  */
 import { Platform } from 'react-native';
 
-const mockPlanli = new Map<string, { identifier: string }>();
+const mockPlanli = new Map<string, { identifier: string; trigger: { date: Date } }>();
 const mockSayac = { schedule: 0, cancel: 0, getAll: 0 };
 let mockKurulumHatasi = false;
 jest.mock('expo-notifications', () => ({
-    scheduleNotificationAsync: jest.fn(async (istek: { identifier: string }) => {
+    scheduleNotificationAsync: jest.fn(async (istek: { identifier: string; trigger: { date: Date } }) => {
         if (mockKurulumHatasi) throw new Error('kurulamadi');
         mockSayac.schedule++;
         mockPlanli.set(istek.identifier, istek);
@@ -36,13 +36,15 @@ jest.mock('expo-notifications', () => ({
 }));
 
 const mockAnons = { sayi: 0 };
+const mockOnekliIptal = jest.fn();
 jest.mock('../../../../modules/expo-countdown-notification/src', () => ({
     planlaAnons: jest.fn(() => {
         mockAnons.sayi++;
     }),
     iptalEtAnons: jest.fn(),
     iptalEtTumAnonslar: jest.fn(),
-    iptalEtOnekliAnonslar: jest.fn(() => {
+    iptalEtOnekliAnonslar: jest.fn((onek: string) => {
+        mockOnekliIptal(onek);
         mockAnons.sayi = 0;
         return true;
     }),
@@ -213,6 +215,29 @@ describe.each(YUZEYLER)('%s: değişiklik yoksa yeniden kurma', (ad, tur) => {
     });
 });
 
+it.each(YUZEYLER)('%s KAPALIYKEN: ilk tur temizler, ikinci tur hiçbir şey yapmaz', async (ad, tur) => {
+    await olc(tur);
+    expect(mockPlanli.size).toBeGreaterThan(0);
+    const kapali =
+        ad === 'gunSonu'
+            ? (o: PlanliBildirimOkuyucu) =>
+                  gunSonuHatirlatmalariniGuncelle(YER, { ...gunSonuAyari, gunSonuBildirimAktif: false }, undefined, o)
+            : tur;
+    await AsyncStorage.multiRemove([
+        A.CUMA_HATIRLATMA_AYARLARI,
+        A.CAMIYE_GIT_AYARLARI,
+        A.ORUC_AYARLARI,
+        A.NAFILE_AYARLARI,
+        A.YATIS_HATIRLATMA_AYARLARI,
+        A.TAKVIM_CAKISMA_AYARLARI,
+    ]);
+    await olc(kapali);
+    expect(mockPlanli.size).toBe(0);
+    mockOnekliIptal.mockClear();
+    expect(await olc(kapali)).toEqual(HIC);
+    expect(mockOnekliIptal).not.toHaveBeenCalled();
+});
+
 it('gün sonu: tam alarm izni değişince yeniden kurar (teslimcisi yok, izni kapı okur)', async () => {
     const gunSonu = YUZEYLER[4][1];
     await olc(gunSonu);
@@ -237,7 +262,6 @@ it('plan değişince eskisi silinir, yenisi kurulur (ayar) ve kapatınca hiçbir
     await yaz(A.CUMA_HATIRLATMA_AYARLARI, { aktif: false });
     await olc(cuma);
     expect(mockPlanli.size).toBe(0);
-    expect(await AsyncStorage.getItem(`${A.HATIRLATMA_PLAN_KAYDI}_cuma`)).toBeNull();
 });
 
 it('takvime yeni toplantı gelirse yakalanır', async () => {
@@ -248,23 +272,22 @@ it('takvime yeni toplantı gelirse yakalanır', async () => {
     expect(mockPlanli.size).toBe(0);
 });
 
-it('ÖLÇÜM: yedi yüzeyin değişmeyen turu, önce ve sonra', async () => {
-    const o = turIciPlanliBildirimOkuyucu();
-    for (const [, tur] of YUZEYLER) await tur(o);
-    const kurulu = mockPlanli.size;
-    const once = { schedule: 0, cancel: 0 };
-    const sonra = { schedule: 0, cancel: 0 };
-    for (const [, tur] of YUZEYLER) {
-        const e = await olc(tur, tazePlanliBildirimOkuyucu);
-        once.schedule += e.schedule;
-        once.cancel += e.cancel;
+it('ÖLÇÜM: 24 saat (96 tur), yedi yüzey açık — cihaza yazma en az onda bire iner', async () => {
+    const sonuc = { once: 0, sonra: 0 };
+    for (const [ad, tur] of YUZEYLER) {
+        for (const yol of ['once', 'sonra'] as const) {
+            mockPlanli.clear();
+            await AsyncStorage.removeItem(`${A.HATIRLATMA_PLAN_KAYDI}_${ad}`);
+            for (let t = 0; t < 96; t++) {
+                const an = SIMDI.getTime() + t * 15 * DK;
+                jest.setSystemTime(an);
+                // Vakti gelen bildirim bekleyenlerden düşer.
+                for (const [id, b] of mockPlanli) if (b.trigger.date.getTime() <= an) mockPlanli.delete(id);
+                const y = await olc(tur, yol === 'once' ? tazePlanliBildirimOkuyucu : undefined);
+                sonuc[yol] += y.schedule + y.cancel;
+            }
+        }
     }
-    for (const [, tur] of YUZEYLER) {
-        const y = await olc(tur);
-        sonra.schedule += y.schedule;
-        sonra.cancel += y.cancel;
-    }
-    if (process.env.OLCUM) process.stdout.write(`${JSON.stringify({ kurulu, once, sonra })}\n`);
-    expect(once.schedule).toBe(kurulu);
-    expect(sonra).toEqual(HIC);
-});
+    if (process.env.OLCUM) process.stdout.write(`${JSON.stringify(sonuc)}\n`);
+    expect(sonuc.sonra).toBeLessThan(sonuc.once / 10);
+}, 30_000);

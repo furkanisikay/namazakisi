@@ -180,6 +180,9 @@ export class YatisHatirlatmaServisi {
         const ayarlar = await this.sesleriDogrula(okunan);
         const teslimci = yatisTeslimcisiniAl();
         if (!ayarlar.aktif || !(await hatirlatmaKurulabilirMi())) {
+            // Kapalıyken plan boştur: bir kez temizlenir, sonraki 15 dk turları atlar.
+            const kapi = await hatirlatmaPlanKapisi({ yuzey: 'yatis', plan: [], kimlikBizimMi: yatisKimligiMi, okuyucu, teslimci });
+            if (!kapi) return;
             await this.mevcutlariTemizle(teslimci, okuyucu);
             // Bekleyen GERÇEK ALARMLAR expo listesinde yoktur: teslimcinin hazırlığı önceki
             // turunkileri YATIŞ sahipliğiyle siler (muhafızınkilere dokunmaz).
@@ -188,6 +191,7 @@ export class YatisHatirlatmaServisi {
             } finally {
                 await teslimci.tamamla?.();
             }
+            await kapi.yaz();
             return;
         }
         const koordinat = verilenKoordinat === undefined ? await this.koordinatOku() : verilenKoordinat;

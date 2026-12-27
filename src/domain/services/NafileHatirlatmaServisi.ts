@@ -251,15 +251,19 @@ export class NafileHatirlatmaServisi {
         const ayarlar = await this.sesleriDogrula(await LocalNafileServisi.getAyarlar());
 
         if (!nafileHatirlatmaAcikMi(ayarlar) || !(await hatirlatmaKurulabilirMi())) {
+            // Kapalıyken plan boştur: bir kez temizlenir, sonraki 15 dk turları atlar.
+            const teslimci = nafileTeslimcisiniAl();
+            const kapi = await hatirlatmaPlanKapisi({ yuzey: 'nafile', plan: [], kimlikBizimMi: (id) => id.startsWith(NAFILE_ID_ONEKI), okuyucu, teslimci });
+            if (!kapi) return;
             await this.mevcutlariTemizle(okuyucu);
             // Bekleyen GERÇEK ALARMLAR (#74) expo listesinde yoktur: teslimcinin
             // hazırlığı önceki turunkileri `nafile_` önekiyle siler.
-            const teslimci = nafileTeslimcisiniAl();
             try {
                 await teslimci.hazirla();
             } finally {
                 await teslimci.tamamla?.();
             }
+            await kapi.yaz();
             return;
         }
 

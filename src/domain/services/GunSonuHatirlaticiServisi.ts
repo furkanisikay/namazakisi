@@ -299,7 +299,11 @@ async function planlamayiCalistir(
 
   const { gunSonuBildirimAktif: gunSonuAcik, geceSorusuAktif: geceAcik } = ayarlar;
   if ((!gunSonuAcik && !geceAcik) || !(await hatirlatmaKurulabilirMi())) {
+    // Kapalıyken plan boştur: bir kez temizlenir, sonraki 15 dk turları atlar.
+    const kapi = await hatirlatmaPlanKapisi({ yuzey: 'gunSonu', plan: [], kimlikBizimMi: bizimMi, okuyucu });
+    if (!kapi) return;
     await iptalEt(bekleyenler ?? []);
+    await kapi.yaz();
     return;
   }
 
