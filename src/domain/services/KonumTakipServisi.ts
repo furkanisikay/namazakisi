@@ -47,6 +47,7 @@ import {
     TakipHassasiyeti,
     TakipProfilKonfigurasyonu,
 } from '../../core/constants/UygulamaSabitleri';
+import { yerAdi } from '../../core/konum/yerAdi';
 
 /**
  * ESKİ arka plan konum görevi adı.
@@ -154,6 +155,17 @@ export interface KonumTakipAyarlari {
     sonGuncellemeTarihi: string | null;
 }
 
+const CELISKI_DENEMESI = 2;
+const CELISKI_ARASI_MS = 4000;
+
+/** Çıkıldığı söylenen bölgenin derinindeki ölçüm; kenardaki oynama sayılmaz. */
+function cikisiYalanlar({ coords }: Location.LocationObject, bolge: Location.LocationRegion): boolean {
+    return mesafeHesapla(bolge.latitude, bolge.longitude, coords.latitude, coords.longitude) < bolge.radius / 2;
+}
+
+/** Süren bölge olayının başlangıcı (bitince null); asılı kalırsa bekleme penceresi sonunda yenisi geçer. */
+let surenOlay: string | null = null;
+
 /**
  * Arka plan bölge görevini tanımla
  *
@@ -176,6 +188,7 @@ TaskManager.defineTask(KONUM_GEOFENCE_GOREVI, async ({ data, error }: TaskManage
     // Yayma kararı ve planlar kullanıcının hesap ayarıyla hesaplansın.
     await baglamHazir();
 
+    let buOlay: string | null = null;
     try {
         // Mevcut konum ayarlarini al
         const konumAyarlariJson = await AsyncStorage.getItem(KONUM_DEPOLAMA_ANAHTARI);
@@ -195,17 +208,26 @@ TaskManager.defineTask(KONUM_GEOFENCE_GOREVI, async ({ data, error }: TaskManage
         const simdi = Date.now();
 
         // Patlama (burst) koruması: art arda gelen olaylar pahalı işi tekrarlamasın.
-        if (!olayIslenebilirMi(konumAyarlari.sonGeofenceOlayi, simdi)) {
+        // Diskteki damga iş bitince yazılır; aynı anda gelenleri `surenOlay` keser.
+        if (!olayIslenebilirMi(konumAyarlari.sonGeofenceOlayi, simdi) || !olayIslenebilirMi(surenOlay, simdi)) {
             Logger.info('KonumTakip', 'Bolge olayi bekleme penceresinde, atlanıyor');
             return;
         }
+        buOlay = new Date(simdi).toISOString();
+        surenOlay = buOlay;
 
         const profil = await aktifProfilGetir();
 
         // Taze sabitleme al (olay yükü konum taşımaz).
         let yeniKonum: Location.LocationObject | null = null;
         try {
-            yeniKonum = await Location.getCurrentPositionAsync({ accuracy: await olcumDogrulugu(profil.dogruluk) });
+            const accuracy = await olcumDogrulugu(profil.dogruluk);
+            yeniKonum = await Location.getCurrentPositionAsync({ accuracy });
+            // Çıkış anında servis hâlâ eski noktayı (taze damgayla) verebilir; olay bir daha gelmez.
+            for (let i = 0; i < CELISKI_DENEMESI && cikisiYalanlar(yeniKonum, data.region); i++) {
+                await new Promise((r) => setTimeout(r, CELISKI_ARASI_MS));
+                yeniKonum = await Location.getCurrentPositionAsync({ accuracy });
+            }
         } catch (konumHatasi) {
             Logger.warn('KonumTakip', 'Taze konum alinamadi:', konumHatasi);
         }
@@ -214,7 +236,7 @@ TaskManager.defineTask(KONUM_GEOFENCE_GOREVI, async ({ data, error }: TaskManage
         // kurmak, expo'nun sabit `INITIAL_TRIGGER_EXIT`'i yüzünden anında yeni bir
         // çıkış olayı doğurur ve sıkı döngüye girilir. Mevcut bölge kayıtlı kalır;
         // onarımı 15 dakikalık arka plan görevi üstlenir.
-        if (!yeniKonum || !konumTazeMi(yeniKonum.timestamp, simdi)) {
+        if (!yeniKonum || !konumTazeMi(yeniKonum.timestamp, Date.now())) {
             Logger.warn('KonumTakip', 'Taze konum yok, bolge yeniden kurulmuyor (dongu korumasi)');
             await otoKonumKaydiniYamala({ sonGeofenceOlayi: new Date(simdi).toISOString() });
             return;
@@ -241,6 +263,8 @@ TaskManager.defineTask(KONUM_GEOFENCE_GOREVI, async ({ data, error }: TaskManage
 
     } catch (e) {
         Logger.error('KonumTakip', 'Islem hatasi:', e);
+    } finally {
+        if (buOlay && surenOlay === buOlay) surenOlay = null;
     }
 });
 
@@ -318,11 +342,7 @@ export async function yeniKonumuUygula(
         });
         if (adresler && adresler.length > 0) {
             const adres = adresler[0];
-            gpsAdres = {
-                semt: '',
-                ilce: adres.district || adres.subregion || '',
-                il: adres.city || adres.region || '',
-            };
+            gpsAdres = { semt: '', ...yerAdi(adres) };
             if (adres.isoCountryCode && /^[A-Z]{2}$/.test(adres.isoCountryCode)) ulkeKodu = adres.isoCountryCode;
         }
     } catch (geoError) {
@@ -386,7 +406,7 @@ export async function yeniKonumuUygula(
         secenekler.degisimiBildir &&
         konumDegisimBildirimiGerekliMi(konumAyarlari.gpsAdres, gpsAdres, konumAyarlari.konumDegisimBildirimi)
     ) {
-        await konumDegisimBildirimiGonder(gpsAdres!);
+        await konumDegisimBildirimiGonder(gpsAdres!, { lat: yeniLat, lng: yeniLng, ulkeKodu });
     }
 
     return true;

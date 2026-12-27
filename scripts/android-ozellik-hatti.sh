@@ -116,6 +116,23 @@ tohumla() {
   adb shell run-as "$PAKET" cp /data/local/tmp/namazakisi_ses_ice_aktarim.xml shared_prefs/namazakisi_ses_ice_aktarim.xml
 }
 
+# Ekrandaki ilk uyan dugume dokunur. $1: dugum satirina uygulanan JS duzenli ifadesi.
+dugum_dokun() {
+  local yer
+  adb shell uiautomator dump /sdcard/panel.xml >/dev/null 2>&1 || true
+  adb pull /sdcard/panel.xml /tmp/panel.xml >/dev/null 2>&1 || true
+  yer=$(node -e 'const s=require("fs").readFileSync("/tmp/panel.xml","utf8");const d=(s.match(/<node [^>]*>/g)||[]).find(x=>eval(process.argv[1]).test(x));const b=d&&d.match(/bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/);if(b)console.log((+b[1]+ +b[3])/2|0,(+b[2]+ +b[4])/2|0)' "$1" || true)
+  [ -n "$yer" ] && adb shell input tap $yer || true
+  sleep 2
+}
+
+kare() { adb exec-out screencap -p > "$1" || echo "UYARI: kare alinamadi ($1)"; }
+
+# Yarinin imsagindan $1 dk once (AAGGssddYYYY, Istanbul; uygulamanin hesabiyla ayni yontem).
+yarinin_imsagi() {
+  TZ=Europe/Istanbul node -e 'const a=require("adhan");const t=new Date(Date.now()+864e5);const v=new a.PrayerTimes(new a.Coordinates(41.0082,28.9784),t,a.CalculationMethod.Turkey()).fajr;const d=new Date(v.getTime()-process.argv[1]*6e4);const p=n=>String(n).padStart(2,"0");console.log(p(d.getMonth()+1)+p(d.getDate())+p(d.getHours())+p(d.getMinutes())+d.getFullYear())' -- "$1"
+}
+
 # Cihaz saatini kurar (AAGGssddYYYY, Istanbul). google_apis imaji `adb root` verir; adbd yeniden
 # basladigi icin Metro'nun `reverse` kapisi yeniden kurulur.
 saat_kur() {
@@ -135,6 +152,16 @@ bildirim_karesi() {
   sleep 4
   adb exec-out screencap -p > "$1" || echo "UYARI: bildirim karesi alinamadi"
   adb shell cmd statusbar collapse || true
+}
+
+# Panelde tek basina kalan bildirimin kapali ve acik hali: $1 + -kapali.png / -acik.png.
+kapali_acik() {
+  adb shell cmd statusbar expand-notifications || true
+  sleep 4
+  dugum_dokun '/content-desc="(Daralt|Collapse)"/'
+  kare "$1-kapali.png"
+  dugum_dokun '/content-desc="(Genişlet|Expand)"/'
+  kare "$1-acik.png"
 }
 
 # Akis oncesi cihaz hazirligi (`# hazirlik:` satiri). Sensor degerleri
@@ -235,6 +262,7 @@ hazirlik_uygula() {
       # Sabah sorusu ogle girince kapanir: saat bugunun 09:30'una alinir. hazirlik_bitir geri alir.
       saat_kur "$(TZ=Europe/Istanbul date +%m%d0930%Y)"
       ;;
+    sahur-ani|sehir-ani) ;;
     gunun-ayeti-cihaz)
       # Kilit ekrani karesi icin tus kilidi (kaydirma) acik olmali; emulator imajinda kapali olabilir.
       adb shell locksettings set-disabled false >/dev/null 2>&1 || true
@@ -304,13 +332,7 @@ hazirlik_bitir() {
           sleep 25
           adb shell cmd statusbar expand-notifications || true
           sleep 4
-          for _ in 1 2; do
-            adb shell uiautomator dump /sdcard/panel.xml >/dev/null 2>&1 || true
-            adb pull /sdcard/panel.xml /tmp/panel.xml >/dev/null 2>&1 || true
-            yer=$(node -e 'const s=require("fs").readFileSync("/tmp/panel.xml","utf8");const d=(s.match(/<node [^>]*>/g)||[]).find(x=>/content-desc="(Genişlet|Expand)"/.test(x));const b=d&&d.match(/bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/);if(b)console.log((+b[1]+ +b[3])/2|0,(+b[2]+ +b[4])/2|0)' || true)
-            [ -n "$yer" ] && adb shell input tap $yer || true
-            sleep 2
-          done
+          for _ in 1 2; do dugum_dokun '/content-desc="(Genişlet|Expand)"/'; done
           adb exec-out screencap -p > "$CIKIS/${PROFIL}-$2/102-bildirim-${an%%:*}.png" || true
           adb shell cmd statusbar collapse || true
         done
@@ -325,6 +347,65 @@ hazirlik_bitir() {
         || adb shell service call alarm 3 s16 Europe/Istanbul >/dev/null 2>&1 || true
       ;;
     sabah) saati_geri_al ;;
+    sahur-ani)
+      # Once hemen oncesine: atlanan gunun bildirimleri duser ve silinir, panelde yalniz sahur kalir.
+      saat_kur "$(yarinin_imsagi 62)"
+      sleep 20
+      adb shell service call notification 1 >/dev/null 2>&1 || true
+      saat_kur "$(yarinin_imsagi 59)"
+      sleep 25
+      kapali_acik "$CIKIS/${PROFIL}-$2/36-sahur"
+      dugum_dokun '/text="Nasıl kılınır"/i'
+      sleep 45
+      dugum_dokun '/text="Sonra"/' # guncelleme onerisi sahneyi ortmesin
+      sleep 3
+      kare "$CIKIS/${PROFIL}-$2/36-teheccud-rehberi.png"
+      adb shell input keyevent KEYCODE_HOME || true
+      saat_kur "$(yarinin_imsagi 2)"
+      sleep 20
+      adb shell service call notification 1 >/dev/null 2>&1 || true
+      saat_kur "$(yarinin_imsagi -1)"
+      sleep 25
+      kapali_acik "$CIKIS/${PROFIL}-$2/36-sabah"
+      adb shell cmd statusbar collapse || true
+      saat_kur "$(TZ=Europe/Istanbul date +%m%d%H%M%Y)"
+      ;;
+    sehir-ani)
+      adb shell service call notification 1 >/dev/null 2>&1 || true
+      for _ in 1 2 3; do adb emu geo fix 41.2679 39.9043 || true; sleep 5; done
+      # Emulator bolge cikisini uretmez: bolge kaydi silinip (yeniden baslatilan telefondaki gibi) 15 dk'lik
+      # arka plan gorevi elle baslatilir; gorev bolgeyi onarirken taze konumu gorur. Kapali alici `adb root` ister.
+      adb root >/dev/null 2>&1 || true
+      adb wait-for-device
+      adb reverse tcp:8081 tcp:8081 || true
+      adb shell am force-stop "$PAKET"
+      adb shell run-as "$PAKET" sed -i s/KONUM_GEOFENCE_GOREVI/SILINEN_BOLGE/g shared_prefs/TaskManagerModule.xml || true
+      # Arka planda konum istegi saatte birkac kez cevaplanir; tur beklemesin.
+      adb shell settings put global location_background_throttle_package_whitelist "$PAKET" || true
+      adb shell settings put global location_background_throttle_interval_ms 0 || true
+      adb shell "am broadcast --include-stopped-packages -n $PAKET/expo.modules.taskmanager.TaskBroadcastReceiver -a expo.modules.taskManager.TaskBroadcastReceiver -d 'app://gorev?appId=$PAKET&taskName=BILDIRIM_YENILEME_GOREVI'" || true
+      # Uygulama dusuk dogruluk ister, emulatorde GPS bunun icin calismaz: konum deneme saglayicisindan verilir.
+      adb shell appops set com.android.shell android:mock_location allow || true
+      local saglayici
+      for saglayici in gps network; do
+        adb shell su 2000 cmd location providers add-test-provider "$saglayici" || true
+        adb shell su 2000 cmd location providers set-test-provider-enabled "$saglayici" true || true
+      done
+      for _ in $(seq 1 24); do
+        for saglayici in gps network; do
+          adb shell su 2000 cmd location providers set-test-provider-location "$saglayici" --location 39.9043,41.2679 --accuracy 20 || true
+        done
+        sleep 5
+      done 2>&1 | sort | uniq -c
+      adb shell dumpsys location | grep -iE "last location|$PAKET" | head -30 || true
+      kapali_acik "$CIKIS/${PROFIL}-$2/37-sehir"
+      adb shell cmd statusbar collapse || true
+      adb logcat -d 2>/dev/null | grep -iE "KonumTakip|KonumBildirim|ArkaplanGorev|TaskService" | tail -40 || true
+      for saglayici in gps network; do
+        adb shell su 2000 cmd location providers remove-test-provider "$saglayici" || true
+      done
+      adb emu geo fix 28.9784 41.0082 || true
+      ;;
     gece-sorusu)
       # Akis uygulamayi 09:30'da acip plani kurdu; saat ileri alininca GERCEK bildirimler duser.
       # Gunun uyarilari once 23:05'te dusurulup temizlenir, geriye gece sorusu kalir.

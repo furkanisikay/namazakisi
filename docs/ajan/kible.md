@@ -1,5 +1,7 @@
 # Kıble ekranı (telefon) — pusula, 3B, kamera
 
+> **Kıble sonrası (`core/muhafiz/kibleSonrasi.ts`, `useKibleSonrasi`):** ekran ≥3 sn bakılıp kapanınca 10 dk içindeki ARA hatırlatma sürenin sonuna alınır ve sessiz gelir. Vaktin son hatırlatmasına ve gerçek alarma dokunulmaz. Kural plan üreticisindedir (`vakitTeslimAdaylari`), kapanış anı plan parmak izine girer. Saatin kendi planı bundan habersizdir. Nöbetçi: `kibleSonrasi.test.ts`.
+
 Katmanlar: saf `src/core/kible/{acilar,cihazYonelimi,kameraProjeksiyonu}.ts` (+ `__tests__/kible.test.ts`) → `hooks/useKible.ts` (sensör + konum + kare aboneliği) + `hooks/useKibleGeriBildirimi.ts` (tek titreşim + ekran okuyucu) → `screens/KibleSayfasi/{KibleSayfasi,PusulaGorunumu,KameraGorunumu,KadranCizimi,KabeSimgesi,HizaHalkasi}.tsx`. Saat kıblesi ayrı: [wear-tv](wear-tv.md). Sahip kararı (2026-10-16, yol haritası 3.4): kameralı görünüm kendi kodumuz; kamera izni yoksa kamerasız pusula.
 
 - **Gecikme kök nedeni (yaşanmış):** yön aboneliği `getCurrentPositionAsync` (GPS sabitlemesi, kapalı alanda 5–20 sn) BİTTİKTEN sonra açılıyordu, ekran o süre "başlatılıyor" diyordu. Kural: izin okunur okunmaz sensörler açılır; kıble açısı `getLastKnownPositionAsync`'ten anında, taze konumla sessizce incelir. Taze konum patlarsa ama son bilinen varsa hata GÖSTERİLMEZ.

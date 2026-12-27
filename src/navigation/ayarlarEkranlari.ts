@@ -10,6 +10,7 @@
  * tipi `import type` ile kullanır (runtime bağ kurmaz, `src/core/` saf kalır).
  */
 import type { DuvarHazirAdi } from '../core/icerik/duvarCizimi';
+import type { NamazId } from '../core/rehber/namazlar';
 export const AYARLAR_EKRANLARI = [
   'AyarlarAna',
   // Sade tasarım (Dalga 3): görev bazlı yeni sayfalar
@@ -83,6 +84,8 @@ export type TvDerinParametreleri = { v?: string; a?: string; p?: string; k?: str
 
 export type AyarlarStackParamList = Record<AyarlarEkranAdi, OrtakAyarParametreleri | undefined> & {
   TelevizyonAyarlari: (OrtakAyarParametreleri & TvDerinParametreleri) | undefined;
+  /** `namaz`: rehber sıradaki yerine bu namazla açılır. */
+  NamazRehberi: (OrtakAyarParametreleri & { anaEkrandan?: boolean; namaz?: NamazId }) | undefined;
   /** `hazir`: ayar sayfasındaki hazır görünüm (düzenleyici açılınca bir kez uygulanır). */
   DuvarDuzenleyici: (OrtakAyarParametreleri & { hazir?: DuvarHazirAdi }) | undefined;
 };

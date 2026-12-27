@@ -76,6 +76,8 @@ class KartOnizlemeAlici : BroadcastReceiver() {
         val yogunluk = context.resources.displayMetrics.density
         // Kartın telefonda aldığı en dar genişlik (`BildirimKarti.MetinOlcusu.alanDp`).
         val en = ((context.resources.configuration.screenWidthDp.coerceIn(320, 480) - 100) * yogunluk).toInt()
+        // Kapalı kartın sağında sistemin açma oku durur (`darYaziDp`).
+        val acmaOku = (40 * yogunluk).toInt()
         val cikti = StringBuilder()
         for (i in bas until minOf(son, ornekler.length())) {
             val o = ornekler.getJSONObject(i)
@@ -87,7 +89,7 @@ class KartOnizlemeAlici : BroadcastReceiver() {
             @Suppress("DEPRECATION")
             val boylar = listOf(n.contentView, n.bigContentView).map { rv ->
                 val v = rv.apply(context, FrameLayout(context))
-                v.measure(View.MeasureSpec.makeMeasureSpec(en, View.MeasureSpec.EXACTLY), View.MeasureSpec.UNSPECIFIED)
+                v.measure(View.MeasureSpec.makeMeasureSpec(if (rv === n.contentView) en - acmaOku else en, View.MeasureSpec.EXACTLY), View.MeasureSpec.UNSPECIFIED)
                 v.layout(0, 0, v.measuredWidth, v.measuredHeight)
                 kesikleriBul(v, if (rv === n.contentView) "kapali" else "acik", kesik)
                 (v.measuredHeight / yogunluk).toInt()

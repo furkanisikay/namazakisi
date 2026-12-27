@@ -20,6 +20,7 @@ import type { MuhafizMatrisi, MuhafizVakti } from './matrisTipleri';
 import { vakitUyariPlaniOlustur, type UyariPlani } from './motorAdaptoru';
 import { VARSAYILAN_PENCERE_YONU, olcuDkHesapla, type PencereYonu } from './pencereTipleri';
 import { pencereUzunluguDkHesapla } from './pencereUzunlugu';
+import { kibleSonrasiDuzenle, kibleSonrasiSuruyorMu } from './kibleSonrasi';
 import { muhafizBildirimIdOlustur } from './anonsKimligi';
 import {
     saatUyandiriyorMu,
@@ -62,6 +63,8 @@ export interface MuhafizTeslimAdayi {
     vakit: MuhafizVakitZamani;
     muhafizVakti: MuhafizVakti;
     yon: PencereYonu;
+    /** Kıble sonrası: ses ve titreşim yok, metin "kıldıysan işaretle" der (`kibleSonrasi.ts`). */
+    sessiz?: true;
 }
 
 export interface MuhafizKoordinat {
@@ -215,6 +218,27 @@ export function planlanacakMuhafizVakitleri(girdi: MuhafizPlanGirdisi): MuhafizV
 
 /** Tek bir vaktin teslim adayları (`ArkaplanMuhafizServisi.vakitIcinBildirimPlanla`'nın saf çekirdeği). */
 export function vakitTeslimAdaylari(
+    matris: MuhafizMatrisi,
+    vakit: MuhafizVakitZamani,
+    simdi: Date,
+    saat?: SaatTeslimBaglami,
+    geceSessizligi?: GeceSessizligi,
+    /** Kıble ekranının son kapanışı (ms); 10 dk boyunca `kibleSonrasiDuzenle` uygulanır. */
+    kibleKapanisiMs?: number | null
+): MuhafizTeslimAdayi[] {
+    const kibleGecerli =
+        kibleSonrasiSuruyorMu(kibleKapanisiMs, simdi.getTime()) && vakit.giris.getTime() <= kibleKapanisiMs;
+    if (!kibleGecerli) return hamAdaylar(matris, vakit, simdi, saat, geceSessizligi);
+    // Kapanış anından taranır: 10 dk içindeki yeniden kurulum ileri alınan hatırlatmayı düşürmesin.
+    const adaylar = hamAdaylar(matris, vakit, new Date(kibleKapanisiMs), saat, geceSessizligi);
+    return kibleSonrasiDuzenle(adaylar, kibleKapanisiMs, (a, zaman) => {
+        if (geceSessizligiSusturuyorMu(geceSessizligi, vakit.tarih, zaman.getTime(), false)) return null;
+        const olcuDk = yedekOlcuDk(a.yon, a.uyari.olcuDk, a.zaman.getTime(), zaman.getTime(), vakit.cikis.getTime());
+        return { ...a, zaman, uyari: { ...a.uyari, olcuDk, sesliAnons: false }, sessiz: true as const };
+    }).filter((a) => a.zaman.getTime() > simdi.getTime());
+}
+
+function hamAdaylar(
     matris: MuhafizMatrisi,
     vakit: MuhafizVakitZamani,
     simdi: Date,
