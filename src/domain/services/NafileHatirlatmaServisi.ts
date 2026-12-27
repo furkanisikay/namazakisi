@@ -1,5 +1,6 @@
 import { hatirlatmaKurulabilirMi } from '../../data/local/LocalCihazRoluServisi';
 import * as Notifications from 'expo-notifications';
+import { hatirlatmaPlanKapisi, hatirlatmaPlanKaydiniSil } from './hatirlatmaPlanKapisi';
 import { bildirimleriTopluIptalEt, tazePlanliBildirimOkuyucu, type PlanliBildirimOkuyucu } from './planliBildirimOkuyucu';
 import { Platform } from 'react-native';
 import { Logger } from '../../core/utils/Logger';
@@ -18,7 +19,7 @@ import {
     nafilePlanSecenekleri,
     type NafileBildirimPlani,
 } from '../../core/nafile/nafilePlani';
-import type { MuhafizTeslimcisi } from './MuhafizTeslimcisi';
+import type { MuhafizTeslimcisi, TeslimSonucu } from './MuhafizTeslimcisi';
 import { metin } from '../../core/dil/aktifDil';
 import { LocalSaatAyarlariServisi } from '../../data/local/LocalSaatAyarlariServisi';
 
@@ -180,6 +181,7 @@ export class NafileHatirlatmaServisi {
             } catch (e) {
                 Logger.error('NafileHatirlatma', 'Kildim: bekleyenler iptal edilemedi', e);
             }
+            await hatirlatmaPlanKaydiniSil('nafile');
             anonslariOnekleIptalEt(onek);
             // Gerçek alarmlar (#74): bekleyenler + o an ÇALAN alarm (Android ses + tam
             // ekran; iOS AlarmKit) susar. Native Kıldım yolu da aynı öneki susturur.
@@ -268,16 +270,8 @@ export class NafileHatirlatmaServisi {
             return;
         }
 
-        // Kanallar planlamadan ÖNCE (Android 8+ var olmayan kanala gideni göstermez).
-        if (ayarlar.teheccud.aktif && ayarlar.teheccud.uyandirma) {
-            await this.uyandirmaKanaliniGarantile();
-        }
-        await this.kanallariHazirla(nafileKanalAyarlari(ayarlar));
-
-        await this.mevcutlariTemizle(okuyucu);
-
         // Özel gün (issue #272): aralıktaki günlerin (ve gecelerinin) nafile
-        // hatırlatmaları kurulmaz; eski plan az önce temizlendi.
+        // hatırlatmaları kurulmaz.
         const ozelGundeMi = await ozelGunSuzgeciniOku();
         const kilinan = await LocalNafileServisi.getKilinanlar();
         // Saat iş bölümü (saat W3): uyandırma saatteyse teheccüd uyandırması telefonda yedek.
@@ -293,21 +287,39 @@ export class NafileHatirlatmaServisi {
         const planlar = nafilePlaniOlustur(koordinatlar, ayarlar, simdi, bugunuAl(), ozelGundeMi, secenekler);
 
         const teslimci = nafileTeslimcisiniAl();
+        const kapi = await hatirlatmaPlanKapisi({
+            yuzey: 'nafile',
+            plan: planlar,
+            kimlikBizimMi: (id) => id.startsWith(NAFILE_ID_ONEKI),
+            okuyucu,
+            teslimci,
+        });
+        if (!kapi) return;
+
+        // Kanallar planlamadan ÖNCE (Android 8+ var olmayan kanala gideni göstermez).
+        if (ayarlar.teheccud.aktif && ayarlar.teheccud.uyandirma) {
+            await this.uyandirmaKanaliniGarantile();
+        }
+        await this.kanallariHazirla(nafileKanalAyarlari(ayarlar));
+
+        await this.mevcutlariTemizle(okuyucu);
+
         try {
             await teslimci.hazirla();
             // KRONOLOJİK sıra: iOS bütçesi sayaçla keser, ters sıra yakın uyarıları atardı.
             for (const plan of planlar) {
-                await this.planla(teslimci, plan);
+                kapi.ekle(plan.id, plan.zaman, await this.planla(teslimci, plan));
             }
         } finally {
             await teslimci.tamamla?.();
         }
+        await kapi.yaz();
     }
 
-    private async planla(teslimci: MuhafizTeslimcisi, plan: NafileBildirimPlani): Promise<void> {
+    private async planla(teslimci: MuhafizTeslimcisi, plan: NafileBildirimPlani): Promise<TeslimSonucu | void> {
         const veri: NafileBildirimVerisi = { tip: 'nafile', tur: plan.tur, tarih: plan.tarih };
         try {
-            await teslimci.uyariPlanla({
+            return await teslimci.uyariPlanla({
                 id: plan.id,
                 baslik: plan.baslik,
                 mesaj: plan.govde,
@@ -394,6 +406,7 @@ export class NafileHatirlatmaServisi {
 
     /** Bekleyen nafile bildirimleri + Android anons alarmları (yalnız `nafile_` önekli). */
     private async mevcutlariTemizle(okuyucu: PlanliBildirimOkuyucu): Promise<void> {
+        await hatirlatmaPlanKaydiniSil('nafile');
         try {
             const tumu = await okuyucu.oku();
             await bildirimleriTopluIptalEt(

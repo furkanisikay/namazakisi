@@ -1,4 +1,5 @@
 import { hatirlatmaKurulabilirMi } from '../../data/local/LocalCihazRoluServisi';
+import { hatirlatmaPlanKapisi, hatirlatmaPlanKaydiniSil } from './hatirlatmaPlanKapisi';
 import { bildirimleriTopluIptalEt, tazePlanliBildirimOkuyucu, type PlanliBildirimOkuyucu } from './planliBildirimOkuyucu';
 import { Platform } from 'react-native';
 import { Logger } from '../../core/utils/Logger';
@@ -9,7 +10,7 @@ import { ANDROID_CUMA_PAYI, IOS_ALARMKIT_CUMA_PAYI } from '../../core/bildirim/b
 import { onekSahipligi } from '../../core/muhafiz/teslimSahipligi';
 import type { CumaHatirlatmaAyarlari } from '../../core/cuma/cumaAyarlari';
 import { ozelGunSuzgeciniOku } from '../../data/local/LocalOzelGunOkuyucu';
-import type { MuhafizTeslimcisi } from './MuhafizTeslimcisi';
+import type { MuhafizTeslimcisi, TeslimSonucu } from './MuhafizTeslimcisi';
 
 /** Bildirim id oneki — temizlik bu onekle SUZER (tek kaynak: `core/bildirim/cumaPlani.ts`). */
 const ID_ONEKI = CUMA_ID_ONEKI;
@@ -171,11 +172,6 @@ export class CumaHatirlatmaServisi {
             return;
         }
 
-        // Kanallar planlamadan ÖNCE (Android 8+ var olmayan kanala gideni göstermez).
-        await this.kanallariHazirla(ayarlar);
-
-        await this.mevcutlariTemizle(okuyucu);
-
         // Plan SAF ureticiden gelir (`core/bildirim/cumaPlani.ts`): bildirim defteri
         // (issue #298) ayni listeyi sayar. Özel gün (issue #272): aralığa düşen cumanın
         // hatırlatması kurulmaz; ufuk kaymaz.
@@ -189,21 +185,36 @@ export class CumaHatirlatmaServisi {
         );
 
         const teslimci = cumaTeslimcisiniAl();
+        const kapi = await hatirlatmaPlanKapisi({
+            yuzey: 'cuma',
+            plan,
+            kimlikBizimMi: (id) => id.startsWith(ID_ONEKI),
+            okuyucu,
+            teslimci,
+        });
+        if (!kapi) return;
+
+        // Kanallar planlamadan ÖNCE (Android 8+ var olmayan kanala gideni göstermez).
+        await this.kanallariHazirla(ayarlar);
+
+        await this.mevcutlariTemizle(okuyucu);
+
         try {
             await teslimci.hazirla();
             // KRONOLOJİK sıra: iOS bütçesi sayaçla keser, ters sıra yakın uyarıları atardı.
             for (const kayit of plan) {
-                await this.tekHatirlatmaPlanla(teslimci, kayit);
+                kapi.ekle(kayit.id, kayit.zaman, await this.tekHatirlatmaPlanla(teslimci, kayit));
             }
         } finally {
             await teslimci.tamamla?.();
         }
+        await kapi.yaz();
     }
 
     /** Tek hatirlatmayi teslimciye verir. Bir cuma patlarsa KALANLAR yine kurulur. */
-    private async tekHatirlatmaPlanla(teslimci: MuhafizTeslimcisi, kayit: CumaPlanKaydi): Promise<void> {
+    private async tekHatirlatmaPlanla(teslimci: MuhafizTeslimcisi, kayit: CumaPlanKaydi): Promise<TeslimSonucu | void> {
         try {
-            await teslimci.uyariPlanla({
+            return await teslimci.uyariPlanla({
                 id: kayit.id,
                 baslik: kayit.baslik,
                 mesaj: kayit.govde,
@@ -260,6 +271,7 @@ export class CumaHatirlatmaServisi {
 
     /** Bekleyen cuma bildirimleri + Android anons alarmları (yalnız `cuma_hatirlatma_` önekli). */
     private async mevcutlariTemizle(okuyucu: PlanliBildirimOkuyucu): Promise<void> {
+        await hatirlatmaPlanKaydiniSil('cuma');
         try {
             const tumu = await okuyucu.oku();
             await bildirimleriTopluIptalEt(

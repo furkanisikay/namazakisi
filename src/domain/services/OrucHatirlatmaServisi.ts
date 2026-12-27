@@ -1,4 +1,5 @@
 import { hatirlatmaKurulabilirMi } from '../../data/local/LocalCihazRoluServisi';
+import { hatirlatmaPlanKapisi, hatirlatmaPlanKaydiniSil } from './hatirlatmaPlanKapisi';
 import { bildirimleriTopluIptalEt, tazePlanliBildirimOkuyucu, type PlanliBildirimOkuyucu } from './planliBildirimOkuyucu';
 import { Platform } from 'react-native';
 import { Logger } from '../../core/utils/Logger';
@@ -137,9 +138,6 @@ export class OrucHatirlatmaServisi {
             return;
         }
 
-        await this.kanallariHazirla(ayarlar);
-        await this.mevcutlariTemizle(okuyucu);
-
         // Mazeret günü (özel gün kapısı): o gün oruç tutulmaz, sahur kurulmaz.
         const ozelGundeMi = await ozelGunSuzgeciniOku();
         const android = Platform.OS === 'android';
@@ -149,7 +147,21 @@ export class OrucHatirlatmaServisi {
             ...(android ? { alarmButcesi: ANDROID_ORUC_PAYI } : {}),
         });
 
+        const vakitGirdiAcik = (await LocalVakitBildirimServisi.getAyarlar()).imsak;
+        const bugun = bugununSahuru(koordinatlar, ayarlar, simdi, ozelGundeMi);
+
         const teslimci = orucTeslimcisiniAl();
+        const kapi = await hatirlatmaPlanKapisi({
+            yuzey: 'oruc',
+            plan: [plan, sahurEkleriOlustur(plan, vakitGirdiAcik, bugun)],
+            kimlikBizimMi: (id) => id.startsWith(ID_ONEKI),
+            okuyucu,
+            teslimci,
+        });
+        if (!kapi) return;
+
+        await this.kanallariHazirla(ayarlar);
+        await this.mevcutlariTemizle(okuyucu);
         try {
             await teslimci.hazirla();
             await bildirimKategorileriniGarantile();
@@ -157,20 +169,21 @@ export class OrucHatirlatmaServisi {
             const bildirimeDusen = new Set<string>();
             for (const kayit of plan) {
                 const sonuc = await this.tekHatirlatmaPlanla(teslimci, kayit);
+                kapi.ekle(kayit.id, kayit.zaman, sonuc);
                 if (sonuc?.bildirim && kayit.ilkMi) bildirimeDusen.add(kayit.tarih);
             }
-            const vakitGirdiAcik = (await LocalVakitBildirimServisi.getAyarlar()).imsak;
-            const ekler = sahurEkleriOlustur(plan, vakitGirdiAcik, bugununSahuru(koordinatlar, ayarlar, simdi, ozelGundeMi)).filter(
+            const ekler = sahurEkleriOlustur(plan, vakitGirdiAcik, bugun).filter(
                 (e) => e.tur !== 'teheccud' || !bildirimeDusen.has(e.tarih)
             );
             if (ekler.length > 0) await sessizKanaliKur();
-            for (const ek of ekler) await this.sessizEkiPlanla(ek);
+            for (const ek of ekler) kapi.ekle(ek.id, ek.zaman, await this.sessizEkiPlanla(ek));
         } finally {
             await teslimci.tamamla?.();
         }
+        await kapi.yaz();
     }
 
-    private async sessizEkiPlanla(ek: SahurEkKaydi): Promise<void> {
+    private async sessizEkiPlanla(ek: SahurEkKaydi): Promise<TeslimSonucu> {
         const sabah = ek.tur === 'sabah';
         const ios = Platform.OS === 'ios';
         const kart = () => (sabah ? vakitGirdiKarti('imsak', ek.zaman, { baslik: ek.govde, cumle: ek.baslik }) : sahurTeheccuduKarti());
@@ -197,8 +210,10 @@ export class OrucHatirlatmaServisi {
                     channelId: BILDIRIM_SABITLERI.KANALLAR.SESSIZ_SORU,
                 },
             });
+            return { bildirim: true };
         } catch (e) {
             Logger.error('OrucHatirlatma', 'Sessiz ek planlanamadi', e);
+            return { hata: true };
         }
     }
 
@@ -256,6 +271,7 @@ export class OrucHatirlatmaServisi {
     }
 
     private async mevcutlariTemizle(okuyucu: PlanliBildirimOkuyucu): Promise<void> {
+        await hatirlatmaPlanKaydiniSil('oruc');
         try {
             const tumu = await okuyucu.oku();
             await bildirimleriTopluIptalEt(
