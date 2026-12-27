@@ -17,6 +17,7 @@ import {
   yerlesimAsamalari,
 } from '../duvarAnlari';
 import { izinliBantlar } from '../duvarTasarimi';
+import { duvarAyariNormalize } from '../gununAyetiYuku';
 
 const ISTANBUL = { lat: 41.01, lng: 28.97 };
 const dk = (a: number, b: number) => (b - a) / 60000;
@@ -25,6 +26,12 @@ describe('duvar kâğıdı anları', () => {
   it('ayar: eksik ya da bozuk alan varsayılana döner', () => {
     expect(anAyariNormalize(undefined)).toEqual(VARSAYILAN_AN);
     expect(anAyariNormalize({ acik: false, durum: 0, kilitY: 3, anaY: NaN })).toEqual({ acik: false, durum: true, kilitY: 1, anaY: null });
+  });
+
+  it('eski kayıtta fotoğraf seçiliyse anlar kapalı gelir, kişinin kendi seçimi korunur', () => {
+    expect(duvarAyariNormalize({ zemin: 'foto' }).an.acik).toBe(false);
+    expect(duvarAyariNormalize({ zemin: 'gece' }).an.acik).toBe(true);
+    expect(duvarAyariNormalize({ zemin: 'foto', an: { acik: true } }).an.acik).toBe(true);
   });
 
   it('her anın ayeti ve durum yazısı var; ayet meali ve künyesi boş kalmaz', () => {

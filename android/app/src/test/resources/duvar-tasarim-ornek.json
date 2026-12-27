@@ -6935,7 +6935,7 @@
     },
     "saatAlani": null,
     "an": {
-     "acik": true,
+     "acik": false,
      "durum": true,
      "kilitY": null,
      "anaY": null

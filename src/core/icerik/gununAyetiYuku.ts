@@ -77,10 +77,11 @@ const ZEMINLER: readonly DuvarZemini[] = ['gece', 'kagit', 'palet', ...DUVAR_GOK
 /** Bozuk ya da eksik kayıt varsayılanla tamamlanır. */
 export function duvarAyariNormalize(ham: unknown): DuvarKagidiAyari {
   const k = (ham && typeof ham === 'object' ? ham : {}) as Partial<Record<keyof DuvarKagidiAyari, unknown>>;
+  const zemin = ZEMINLER.includes(k.zemin as DuvarZemini) ? (k.zemin as DuvarZemini) : VARSAYILAN_DUVAR_AYARI.zemin;
   return {
     acik: k.acik === true,
     yer: YERLER.includes(k.yer as DuvarYeri) ? (k.yer as DuvarYeri) : VARSAYILAN_DUVAR_AYARI.yer,
-    zemin: ZEMINLER.includes(k.zemin as DuvarZemini) ? (k.zemin as DuvarZemini) : VARSAYILAN_DUVAR_AYARI.zemin,
+    zemin,
     arapca: k.arapca === true,
     paletRenk:
       typeof k.paletRenk === 'string' && /^#[0-9A-Fa-f]{6}$/.test(k.paletRenk) ? k.paletRenk : VARSAYILAN_DUVAR_AYARI.paletRenk,
@@ -89,7 +90,8 @@ export function duvarAyariNormalize(ham: unknown): DuvarKagidiAyari {
     sus: susAyariNormalize(k.sus),
     foto: fotoAyariNormalize(k.foto),
     saatAlani: saatAlaniNormalize(k.saatAlani),
-    an: anAyariNormalize(k.an),
+    // Kendi fotoğrafını seçmiş eski kayıtta anlar kapalı gelir: fotoğrafın yerine sormadan sahne konmaz.
+    an: anAyariNormalize(k.an ?? { acik: zemin !== 'foto' }),
   };
 }
 

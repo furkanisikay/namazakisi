@@ -77,6 +77,7 @@ import { fotografSecVeKopyala, fotografiSil } from '../components/gununAyeti/duv
 import { kilitEkraniGoruntusuSec, kilitEkraniGoruntusunuBirak } from '../components/gununAyeti/duvar/kilitEkraniGoruntusu';
 import { useFotoKaynagiDurumu } from '../components/gununAyeti/duvar/useFotoKaynagi';
 import { telefonSaatiUstte } from '../components/gununAyeti/duvar/kilitSaati';
+import { useCamideyimOzeti } from '../hooks/useCamideyimOzeti';
 import { useAnIcerigi, useBugununAyeti } from '../components/gununAyeti/duvar/useBugununAyeti';
 import { ZEMIN_SIRASI, zeminEtiketi } from '../components/gununAyeti/duvar/duvarEtiketleri';
 
@@ -1094,15 +1095,23 @@ const AnSekmesi: React.FC<{
   guncelle: Guncelle;
 }> = ({ taslak, secili, onSec, konum, onAdim, onVarsayilan, guncelle }) => {
   const renkler = useRenkler();
-  const m = useMetin().gununAyeti;
+  const s = useMetin();
+  const m = s.gununAyeti;
   const dil = useAktifDil();
   const { acik, durum } = taslak.an;
+  // Bu iki an saatle bilinmez, başka bir özelliğe bağlıdır; kapalıysa sahne hiç gelmez, ekran bunu söyler.
+  const navigation = useNavigation<NativeStackNavigationProp<AyarlarStackParamList>>();
+  const { camiKapali, namazModuKapali, yenile } = useCamideyimOzeti();
+  useEffect(() => navigation.addListener('focus', () => void yenile().catch(() => undefined)), [navigation, yenile]);
+  const camiGerek = secili === 'camide' && camiKapali === true;
+  const modGerek = secili === 'namazda' && namazModuKapali === true;
   return (
     <View>
       <AnahtarSatir ilk testID="duvar-an-acik" baslik={m.an.baslik} deger={acik} onDegistir={(d) => guncelle((t) => ({ ...t, an: { ...t.an, acik: d } }))} />
       {acik ? (
         <>
           <View style={{ marginTop: 12 }}>
+            <Text style={{ marginBottom: 8, fontSize: 14, color: renkler.metinIkincil }}>{s.kaza.defter.onizleyin}</Text>
             <SecenekListesi
               gorunum="cip"
               erisimEtiketi={m.ayar.onizlemeErisim}
@@ -1111,6 +1120,19 @@ const AnSekmesi: React.FC<{
               onSec={onSec}
             />
           </View>
+          {camiGerek ? <NotSatiri testID="duvar-an-cami-notu" metin={s.otomasyon.camide} style={{ marginTop: 12 }} /> : null}
+          {camiGerek || modGerek ? (
+            <TouchableOpacity
+              testID="duvar-an-gerekli"
+              onPress={() => navigation.navigate(camiGerek ? 'CamideyimAyarlari' : 'NamazModuAyarlari')}
+              accessibilityRole="button"
+              activeOpacity={0.8}
+              style={{ minHeight: 44, marginTop: camiGerek ? 6 : 12, borderRadius: 14, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: renkler.sinir, backgroundColor: renkler.arkaplan }}
+            >
+              <FontAwesome5 name={camiGerek ? 'mosque' : 'moon'} size={13} color={renkler.birincil} />
+              <Text style={{ marginStart: 8, fontSize: 14, fontWeight: '600', color: renkler.metin }}>{camiGerek ? m.onay.acin : s.cami.sessiz.namazModunuAcin}</Text>
+            </TouchableOpacity>
+          ) : null}
           <AnahtarSatir testID="duvar-an-durum" baslik={m.an.durumYazisi} deger={durum} onDegistir={(d) => guncelle((t) => ({ ...t, an: { ...t.an, durum: d } }))} />
           {durum && konum !== null ? (
             <>

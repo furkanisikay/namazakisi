@@ -222,7 +222,7 @@ object GununAyetiKurallari {
             sus = DuvarTasarimi.susAyariCoz(d.optJSONObject("sus")),
             foto = DuvarTasarimi.fotoAyariCoz(d.optJSONObject("foto")),
             saatAlani = DuvarTasarimi.saatAlaniNormalize(d.opt("saatAlani")),
-            an = DuvarAnlari.ayarCoz(d.optJSONObject("an")),
+            an = d.optJSONObject("an")?.let(DuvarAnlari::ayarCoz) ?: DuvarAnAyari(acik = d.opt("zemin") != "foto"),
         )
     }
 

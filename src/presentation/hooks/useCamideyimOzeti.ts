@@ -50,7 +50,7 @@ export function camideyimOzetiOlustur(
     return { cami, namazModu, camiKapali: !a.aktif, namazModuKapali: !m?.ayarlar?.etkin };
 }
 
-export function useCamideyimOzeti(): CamideyimOzeti {
+export function useCamideyimOzeti(): CamideyimOzeti & { yenile: () => Promise<void> } {
     // iPhone'da native modül yoktur; satır Odak + Kısayollar rehberini açar (`iosOzeti`).
     const ios = Platform.OS === 'ios';
     const native = kopru.camiModuluVarMi();
@@ -75,5 +75,5 @@ export function useCamideyimOzeti(): CamideyimOzeti {
         return () => abonelik.remove();
     }, [yenile]);
 
-    return { kullanilabilir, ...ozet };
+    return { kullanilabilir, ...ozet, yenile };
 }

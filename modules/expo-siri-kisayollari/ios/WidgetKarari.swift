@@ -580,7 +580,7 @@ public struct DuvarAyari: Equatable, Sendable {
             sus: DuvarSusAyari.normalize(ham?["sus"]),
             foto: DuvarFotoAyari.normalize(ham?["foto"]),
             saatAlani: DuvarTasarimi.saatAlaniNormalize(ham?["saatAlani"]),
-            an: DuvarAnAyari.normalize(ham?["an"])
+            an: (ham?["an"]).map { DuvarAnAyari.normalize($0) } ?? DuvarAnAyari(acik: ham?["zemin"]?.metin != "foto")
         )
     }
 

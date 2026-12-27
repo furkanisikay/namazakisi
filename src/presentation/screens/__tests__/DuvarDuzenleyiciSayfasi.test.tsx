@@ -25,13 +25,17 @@ const mockServis = {
 jest.mock('../../../domain/services/GununAyetiServisi', () => ({ GununAyetiServisi: { getInstance: () => mockServis } }));
 
 const mockGoBack = jest.fn();
+const mockNavigate = jest.fn();
+let mockOzet: Record<string, unknown> = {};
+const mockOzetYenile = () => Promise.resolve();
+jest.mock('../../hooks/useCamideyimOzeti', () => ({ useCamideyimOzeti: () => ({ ...mockOzet, yenile: mockOzetYenile }) }));
 let mockParametreler: Record<string, unknown> | undefined;
 jest.mock('@react-navigation/native', () => ({
     ...jest.requireActual('@react-navigation/native'),
     // Geçiş sonu (`transitionEnd`) hemen yayılır: düzenleyici "Fotoğraf" hazırında seçiciyi ancak ondan sonra açar.
     useNavigation: () => ({
         goBack: mockGoBack,
-        navigate: jest.fn(),
+        navigate: (...a: unknown[]) => mockNavigate(...a),
         addListener: (olay: string, dinleyici: (e: { data?: { closing?: boolean } }) => void) => {
             if (olay === 'transitionEnd') setTimeout(() => dinleyici({ data: { closing: false } }), 0);
             return () => undefined;
@@ -520,6 +524,23 @@ describe('DuvarDuzenleyiciSayfasi', () => {
             expect(kaydedilen().an.kilitY).toEqual(expect.any(Number));
             expect(kaydedilen().an.anaY).toBeNull();
             expect(kaydedilen().yazi.kilitY).toBeNull();
+        });
+
+        it('camide ve namazda anı bağlı özellik kapalıyken onu açtırır, açıkken susar', async () => {
+            mockOzet = { camiKapali: true, namazModuKapali: true };
+            const e = await ac();
+            fireEvent.press(e.getByTestId('duvar-sekme-an'));
+            fireEvent.press(e.getByTestId('duvar-an-gerekli'));
+            expect(mockNavigate).toHaveBeenLastCalledWith('NamazModuAyarlari');
+            fireEvent.press(e.getByText('Camidesin'));
+            expect(e.getByTestId('duvar-an-cami-notu')).toBeTruthy();
+            fireEvent.press(e.getByTestId('duvar-an-gerekli'));
+            expect(mockNavigate).toHaveBeenLastCalledWith('CamideyimAyarlari');
+            fireEvent.press(e.getByText('Hayırlı cumalar'));
+            expect(e.queryByTestId('duvar-an-gerekli')).toBeNull();
+            mockOzet = { camiKapali: false, namazModuKapali: false };
+            fireEvent.press(e.getByText('Camidesin'));
+            expect(e.queryByTestId('duvar-an-gerekli')).toBeNull();
         });
 
         it('taşınmış yazı varsayılana döner', async () => {
