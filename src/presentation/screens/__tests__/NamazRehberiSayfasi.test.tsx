@@ -54,7 +54,7 @@ beforeEach(async () => {
   mockCal.mockResolvedValue('bitti');
   mockKulaklik.mockResolvedValue(true);
   mockCami.mockResolvedValue(null);
-  mockSiradaki.mockResolvedValue({ id: 'ikindi', gun: '2026-12-24', saat: '15:27' });
+  mockSiradaki.mockResolvedValue({ id: 'ikindi', gun: '2026-12-24', saat: '15:27', saatler: { sabah: '06:48' } });
   await Depolama.sil(ANAHTAR);
 });
 
@@ -79,7 +79,7 @@ describe('NamazRehberiSayfasi', () => {
       dil: 'tr',
       rtl: false,
       metin: { dugme: { erkek: 'Erkek' } },
-      simdi: { id: 'ikindi', saat: '15:27' },
+      simdi: { id: 'ikindi', saat: '15:27', saatler: { sabah: '06:48' } },
       rakamlar: '0123456789',
       adlar: { ikindi: 'İkindi', kusluk: 'Kuşluk' },
       kucuk: { ikindi: 'ikindi' },

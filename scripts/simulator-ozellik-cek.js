@@ -17,7 +17,7 @@
  * (beklenen liste bu dosyadaki `cek('…')` cagrilarindan cikarilir — kare adini
  * degisken/sablonla YAZMA, ozet onu goremez).
  */
-const { execFileSync, spawn } = require('child_process');
+const { execFileSync } = require('child_process');
 const fs = require('fs');
 const path = require('path');
 const { m, sablon } = require('./sozlukKaliplari');
@@ -31,6 +31,8 @@ const arg = (ad) => {
 const UDID = arg('udid');
 const BUNDLE = arg('bundle');
 const TEMA = arg('tema') || 'acik';
+/** Verilirse yalniz bu adli bolum kosar. */
+const BOLUM = arg('bolum');
 if (!cikis || !BUNDLE) {
     console.error('Kullanim: simulator-ozellik-cek.js <cikis> --udid <UDID> --bundle <bundleId> [--tema acik|koyu]');
     process.exit(1);
@@ -46,8 +48,14 @@ const KAPATILACAK =
         `^(İzin Ver|Allow|Allow While Using App|Uygulamayı Kullanırken İzin Ver|Allow Once|Bir Kez İzin Ver|Devam Et|Continue|Close|Got it|OK|${m('Devam edin', 'Kapat', 'Tamam', 'Anladım')})$`,
         'i',
     );
-/** Ana ekran capasi, Maestro akislariyla ayni: basliktaki anlam kapisi dugmesi (testID). */
-const ANA_EKRAN_CAPASI = /^baslik-kapi$/;
+/**
+ * Ana ekran capasi — Maestro akislariyla AYNI: header'daki seri dugmesi ("Seri: N gün";
+ * toparlanma modunda "Toparlanma modu: …"). Kible Dalga 4'ten beri sekmedir.
+ */
+const ANA_EKRAN_CAPASI = new RegExp(
+    `^(?:${sablon('Seri: {n} gün')}|${sablon('Toparlanma modu: {tamamlanan}/{hedef} gün tamamlandı')})`,
+    'i',
+);
 
 const SEKME = (ad) => new RegExp(`^${m(ad)}(,|$)`, 'i');
 
@@ -97,6 +105,7 @@ async function ayrintiyaGit(testId, etiket) {
 
 /** Bolumu calistirir; hata digerlerini durdurmaz. */
 async function bolum(ad, fn) {
+    if (BOLUM && BOLUM !== ad) return;
     console.log(`\n=== ${ad} ===`);
     try {
         await fn();
@@ -130,36 +139,43 @@ async function bolum(ad, fn) {
         cek('19-kabul-yerlesti');
     });
 
-    // Namazda soylenen soz: kedi kapida → Kıldım → Fatiha konusmasi → oda → kapi ayrintisi → uyuyan kedi.
-    await bolum('namaz sozu', async () => {
-        await temizAcilis('soz');
-        const ogeler = await agac('soz');
-        cek('36-soz-kapida');
-        const kayit = spawn('xcrun', ['simctl', 'io', UDID || 'booted', 'recordVideo', '--codec=h264', '--force', path.join(cikis, 'soz-kildim.mp4')], { stdio: 'ignore' });
-        const kaydiBitir = async () => { kayit.kill('SIGINT'); await bekle(3000); };
-        await bekle(2500);
-        if (!(await dokun(ogeler, /^vakit-karti-kildim$/, 'kildim dugmesi', { bekle: 900 }))) return kaydiBitir();
-        const onay = new RegExp(`^${m('Yine de işaretleyin')}$`);
-        const sonra = await agac('soz-onay');
-        if (bul(sonra, onay)) await dokun(sonra, onay, 'kerahat onayi', { bekle: 900 });
-        await bekle(13000);
-        cek('36-soz-fatiha');
-        await dokun(await agac('soz-fatiha'), /^fatiha-konusmasi-kapat$/, 'konusmayi kapat', { bekle: 3500 });
-        await kaydiBitir();
-        const oda = await agac('soz-oda');
-        cek('36-soz-kilindi');
-        if (!(await dokun(oda, /^soz-sahnesi-soz$/, 'soz', { bekle: 2500 }))) return;
-        cek('36-soz-kapi');
-        if (await dokun(await agac('soz-kapi'), /^soz-paylas-/, 'sozu paylas', { bekle: 3000 })) cek('36-soz-paylas');
-    });
-
-    await bolum('kapilar ve rozetler', async () => {
-        await temizAcilis('soz');
-        if (!(await dokun(await agac('ilerleme'), SEKME('İlerleme'), 'ilerleme sekmesi', { bekle: 5000 }))) return;
-        if (await getir(/^kapi-secde$/, 'kapilar', { ust: 0.12, alt: 0.6 })) cek('36-kapilar');
-        if (await getir(/100 Namaz/, 'rozetler', { ust: 0.12, alt: 0.6 })) cek('36-rozetler-alt');
-        await temizAcilis('gunkacti');
-        cek('37-gun-kacti');
+    // Uygulamanin KENDI planladigi bildirim, kilit ekraninda: resim ekinin paketten geldigini kanitlar.
+    await bolum('bildirim', async () => {
+        await temizAcilis('bildirim');
+        // Izin ilk acilista verilir; plan izinliyken yeniden kurulsun.
+        await s.yenidenBaslat();
+        await bekle(10000);
+        s.idb('ui', 'button', 'LOCK');
+        await bekle(75000);
+        cek('60-bildirim-kilit');
+        await s.yenidenBaslat();
+        await bekle(8000);
+        // Bant ~5 sn durur; agactan beklemek yavas → dakikada bir gelen hatirlatma yakalanana dek asagi cekilir.
+        // Bant yokken cekmek yalniz sayfayi oynatir. Acilan kart kareyi belirgin buyutur (ana ekran ~340 KB).
+        const acikMi = (ad) => fs.statSync(path.join(cikis, `${ad}.png`)).size > 430000;
+        let acildi = false;
+        for (let i = 0; i < 60 && !acildi; i++) {
+            s.idb('ui', 'swipe', '220', '100', '220', '500', '--duration', '0.4');
+            await bekle(1200);
+            cek('61-bildirim-acik');
+            if (!acikMi('61-bildirim-acik')) continue;
+            await bekle(3500);
+            cek('61-bildirim-acik');
+            acildi = acikMi('61-bildirim-acik');
+        }
+        if (acildi) {
+            // Dugmeyi sistem cizer, yeri kartin boyuyla sabittir. Basis kaydi tani/depo'daki gun kaydindan okunur.
+            s.idb('ui', 'tap', '220', '270');
+            await bekle(6000);
+            cek('62-bildirim-kildim');
+        } else console.error('UYARI: bildirim yakalanamadi');
+        // Bildirim gelmediyse sebep burada: uygulamanin kendi gunlugu, sistemin bekleyen listesi ve teslim kaydi.
+        const kap = s.simctl('get_app_container', UDID || 'booted', BUNDLE, 'data').trim();
+        const tani = path.join(cikis, 'tani');
+        fs.cpSync(path.join(kap, 'Library/Application Support', BUNDLE), path.join(tani, 'depo'), { recursive: true });
+        fs.writeFileSync(path.join(tani, 'sistem.log'), execFileSync('xcrun', ['simctl', 'spawn', UDID || 'booted', 'log', 'show', '--last', '8m', '--style', 'compact', '--predicate',
+            `(subsystem BEGINSWITH "com.apple.UserNotifications" OR subsystem = "com.apple.usernotifications") AND eventMessage CONTAINS "${BUNDLE}"`], { maxBuffer: 1 << 28 }));
+        fs.cpSync(path.join(kap, '../../../../Library/UserNotifications'), path.join(tani, 'bekleyen'), { recursive: true });
     });
 
     await bolum('sade gorunum', async () => {

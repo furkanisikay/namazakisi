@@ -1,0 +1,120 @@
+# tohum: ozellik
+# 3B namaz rehberinin devamı (29): yanılma, cenaze ve tesbihat namaz listesinden açılır, sesli
+# oynatılır; geri tuşu ana ekrana döner, Ayarlar'daki satır da aynı sayfayı açar.
+appId: com.furkanisikay.namazakisi
+---
+- runFlow: _acilis.yaml
+- scrollUntilVisible:
+    element:
+      text: "(Namaz rehberi|Prayer guide|Tesbihat|Tasbih)"
+    direction: DOWN
+    timeout: 30000
+    waitToSettleTimeoutMs: 1500
+# süren vakit kılındıysa bağlantı "Tesbihat"tır ve rehber tesbihatta açılır
+- tapOn: "(Namaz rehberi|Prayer guide|Tesbihat|Tasbih)"
+- extendedWaitUntil:
+    visible: "(Oynat|Play)"
+    timeout: 60000
+- extendedWaitUntil:
+    notVisible: "(Sahne hazırlanıyor|Preparing the scene)"
+    timeout: 180000
+- tapOn:
+    text: "(Tesbihat|Tasbih|Sabah|Öğle|İkindi|Akşam|Yatsı|Cuma|Fajr|Dhuhr|Asr|Maghrib|Isha|Jumu.*)"
+    retryTapIfNoChange: false
+- scrollUntilVisible:
+    element:
+      text: "(Yanıldınız mı|Made a mistake).*"
+    direction: DOWN
+    timeout: 60000
+- tapOn: "(Yanıldınız mı|Made a mistake).*"
+- waitForAnimationToEnd:
+    timeout: 20000
+- takeScreenshot: ozk/94d-rehber-yanilma
+- tapOn: "(Kapatın|Close)"
+- waitForAnimationToEnd:
+    timeout: 20000
+- tapOn:
+    text: "(Tesbihat|Tasbih|Sabah|Öğle|İkindi|Akşam|Yatsı|Cuma|Fajr|Dhuhr|Asr|Maghrib|Isha|Jumu.*)"
+    retryTapIfNoChange: false
+- scrollUntilVisible:
+    element:
+      text: "(Cenaze|Funeral).*"
+    direction: DOWN
+    timeout: 60000
+- tapOn: "(Cenaze|Funeral).*"
+- waitForAnimationToEnd:
+    timeout: 60000
+- takeScreenshot: ozk/95-rehber-cenaze
+# yavaş çizimde ikinci dokunuş açılan listeyi kapatıyor
+- tapOn:
+    text: "(Cenaze|Funeral).*"
+    retryTapIfNoChange: false
+- waitForAnimationToEnd:
+    timeout: 20000
+# liste seçili namazda (cenaze) açılır, tesbihat onun üstündedir
+- scrollUntilVisible:
+    element:
+      text: "(Tesbihat|Tasbih).*"
+    direction: UP
+    timeout: 60000
+- tapOn: "(Tesbihat|Tasbih).*"
+- waitForAnimationToEnd:
+    timeout: 60000
+- tapOn: "(Büyük|Large|Long)"
+- waitForAnimationToEnd:
+    timeout: 20000
+- takeScreenshot: ozk/96b-rehber-tesbihat-buyuk
+- tapOn: "(Oynat|Play)"
+- waitForAnimationToEnd:
+    timeout: 20000
+- takeScreenshot: ozk/96-rehber-tesbihat-sesli
+- tapOn: "(Ayarlar|Settings)"
+- waitForAnimationToEnd:
+    timeout: 20000
+- takeScreenshot: ozk/96a-rehber-kulaklik
+- tapOn: "(Kapatın|Close)"
+- waitForAnimationToEnd:
+    timeout: 20000
+# listedeki arama: klavye açıkken de sonuç görünür
+- tapOn:
+    text: "(Tesbihat|Tasbih)"
+    retryTapIfNoChange: false
+- waitForAnimationToEnd:
+    timeout: 20000
+# WebView arama kutusunun ipucu yazısını ağaca koymuyor: yerine dokunulur
+- tapOn:
+    point: 50%, 32%
+- inputText: "sehiv"
+- waitForAnimationToEnd:
+    timeout: 20000
+- takeScreenshot: ozk/96c-rehber-arama
+# geri: önce klavye, sonra liste, sonra sayfa
+- repeat:
+    while:
+      notVisible: "(Günlük Akış|Prayer timeline)"
+    times: 5
+    commands:
+      - back
+      - waitForAnimationToEnd:
+          timeout: 5000
+# ana ekrandan açıldı: geri dönüş ana ekrana
+- extendedWaitUntil:
+    visible: "(Günlük Akış|Prayer timeline)"
+    timeout: 20000
+- tapOn: "(Ayarlar|Settings)"
+- runFlow:
+    file: _liste-kaydir.yaml
+    env:
+      HEDEF: "(Namaz rehberi|Prayer guide).*"
+- takeScreenshot: ozk/97-rehber-ayarlar-satiri
+# konu Ayarlar aramasından da bulunur
+- scrollUntilVisible:
+    element:
+      text: "(Ayarlarda arayın|Search settings)"
+    direction: UP
+    timeout: 30000
+- tapOn: "(Ayarlarda arayın|Search settings)"
+- inputText: "sehiv"
+- waitForAnimationToEnd:
+    timeout: 5000
+- takeScreenshot: ozk/98-rehber-ayarlar-arama

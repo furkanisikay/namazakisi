@@ -61,7 +61,7 @@ export const bildirim: Sozluk['bildirim'] = {
     otoEkle: 'Si vous ne les marquez pas, elles seront ajoutées aux prières à rattraper à la fin de la journée de prière.',
   },
   gunSonu: {
-    baslik: 'Journée incomplète',
+    baslik: 'Journée incomplète · série',
     tekBaslik: '{gun} · sans marque : {vakit}',
     govde: 'Si vous l’avez priée, marquez-la. Délai : l’entrée de Dhuhr.',
   },

@@ -34,6 +34,7 @@ import * as Notifications from 'expo-notifications';
 import { bildirimleriTopluIptalEt, tazePlanliBildirimOkuyucu, type PlanliBildirimOkuyucu } from './planliBildirimOkuyucu';
 import { Platform } from 'react-native';
 import { geceSorusuKarti, gunSonuKarti } from '../../core/bildirim/bildirimKarti';
+import { iosGorunusu } from './iosBildirimGorunusu';
 import { Logger } from '../../core/utils/Logger';
 import { BILDIRIM_SABITLERI, NamazAdi } from '../../core/constants/UygulamaSabitleri';
 import { gunEkle, ISOTarihiDateNesnesiNeCevir, tarihiISOFormatinaCevir } from '../../core/utils/TarihYardimcisi';
@@ -52,7 +53,7 @@ import {
 import { geceSorusuPlaniOlustur, type GeceSorusu } from '../../core/seri/geceSorusuPlani';
 import { metin } from '../../core/dil/aktifDil';
 import type { ImsakSaglayici } from '../../core/seri/seriGunSonu';
-import { localSeriAyarlariniGetir } from '../../data/local/LocalSeriServisi';
+import { localSeriAyarlariniGetir, localSeriDurumunuGetir } from '../../data/local/LocalSeriServisi';
 import {
   kayitDegistiDinleyicisiEkle,
   localTarihAraligindakiNamazlariGetir,
@@ -175,6 +176,15 @@ async function ayarlariOku(): Promise<GunSonuAyarlari | null> {
   return yanit.basarili && yanit.veri ? yanit.veri : null;
 }
 
+/** Yalnız kartın süsü: okunamazsa sayı yazılmaz, plan yine kurulur. */
+async function seriDurumunuOku() {
+  try {
+    return (await localSeriDurumunuGetir()).veri ?? null;
+  } catch {
+    return null;
+  }
+}
+
 async function bekleyenKimlikleriOku(okuyucu: PlanliBildirimOkuyucu): Promise<string[] | null> {
   try {
     const tumu = await okuyucu.oku();
@@ -192,20 +202,19 @@ async function iptalEt(kimlikler: string[]): Promise<void> {
   await bildirimleriTopluIptalEt([...new Set([GUN_SONU_ESKI_ID, ...kimlikler])], 'GunSonuHatirlatici');
 }
 
-async function tetikPlanla(tetik: GunSonuTetigi, kilinan: readonly VakitAdi[] | undefined): Promise<void> {
+async function tetikPlanla(tetik: GunSonuTetigi, kilinan: readonly VakitAdi[] | undefined, seriSayisi: number): Promise<void> {
   try {
     const { baslik, govde, vakit } = gunSonuIcerigi(tetik.seriGunu, kilinan);
     await Notifications.scheduleNotificationAsync({
       identifier: tetik.kimlik,
       content: {
-        title: baslik,
-        body: govde,
+        ...(Platform.OS === 'ios' ? iosGorunusu(baslik, govde, () => gunSonuKarti(baslik, seriSayisi)) : { title: baslik, body: govde }),
         sound: true,
         // Tek vakit eksikse "Kildim" dugmesi: isaret `tarih`e yazilir, imsaktan sonra basilsa da.
         ...(vakit && { categoryIdentifier: BILDIRIM_SABITLERI.KATEGORI.MUHAFIZ }),
         data: {
           ...(vakit && { tip: 'gunSonu', vakit, tarih: tetik.seriGunu }),
-          ...(Platform.OS === 'android' && { kart: gunSonuKarti(baslik) }),
+          ...(Platform.OS === 'android' && { kart: gunSonuKarti(baslik, seriSayisi) }),
         },
       },
       trigger: {
@@ -236,8 +245,9 @@ async function geceSorusunuPlanla(soru: GeceSorusu): Promise<void> {
     await Notifications.scheduleNotificationAsync({
       identifier: soru.kimlik,
       content: {
-        title: m.geceSorusu.baslik,
-        body: m.yatis.tekSuruyor,
+        ...(Platform.OS === 'ios'
+          ? iosGorunusu(m.geceSorusu.baslik, m.yatis.tekSuruyor, geceSorusuKarti)
+          : { title: m.geceSorusu.baslik, body: m.yatis.tekSuruyor }),
         sound: false,
         interruptionLevel: 'passive',
         categoryIdentifier: BILDIRIM_SABITLERI.KATEGORI.MUHAFIZ,
@@ -350,7 +360,12 @@ async function planlamayiCalistir(
 
   await iptalEt(bekleyenler ?? []);
   if (plan.length + sorular.length > 0) await bildirimKategorileriniGarantile();
-  for (const tetik of plan) await tetikPlanla(tetik, kilinanlar[tetik.seriGunu]);
+  const seri = plan.length > 0 ? await seriDurumunuOku() : null;
+  for (const tetik of plan) {
+    // Sayı yalnız seri bir önceki günde duruyorsa söylenir: kırılmış ya da ileri güne ait seri yazılmaz.
+    const suruyor = seri?.sonTamGun === gunEkle(tetik.seriGunu, -1);
+    await tetikPlanla(tetik, kilinanlar[tetik.seriGunu], suruyor ? seri?.mevcutSeri ?? 0 : 0);
+  }
   if (sorular.length > 0) await sessizKanaliKur();
   for (const soru of sorular) {
     await geceSorusunuPlanla(soru);

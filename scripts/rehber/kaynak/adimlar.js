@@ -14,7 +14,7 @@ export const DURUS = {
   niyet: { ...AYAKTA, el: 'serbest', yap: 'niyet' },
   tekbir: { ...AYAKTA, el: 'tekbir', yap: 'tekbir', kam: { butun: [34, 5, 4.5], el: [26, 4, 1.7], ayak: [40, 16, 1.4], bas: [30, 3, 1.3] } },
   kiyam: { ...AYAKTA, el: 'kiyam', bas: 'kiyam', yap: 'kiyam', kam: { butun: [36, 6, 4.5], el: [22, 10, 1.1], ayak: [40, 16, 1.4], bas: [35, 3, 1.1] } },
-  ruku: { el: 'ruku', ayak: 'ruku', bas: 'ruku', yap: 'ruku', kam: { butun: [78, 8, 4.1], el: [50, 10, 1.15], ayak: [70, 8, 1.7], bas: [75, 6, 1.2] } },
+  ruku: { el: 'ruku', ayak: 'ruku', bas: 'ruku', yap: 'ruku', kam: { butun: [78, 8, 4.1], el: [62, 10, 2.1], ayak: [70, 8, 1.7], bas: [75, 6, 1.2] } },
   kavme: { ...AYAKTA, el: 'kavme', yap: 'kavme' },
   secde: SECDE, celse: otur('celse'), secde2: { ...SECDE, yap: 'secde2' },
   kalkis: { el: 'kalkis', ayak: 'kalkis', bas: 'ayakta', yap: 'kalkis', kam: { butun: [62, 8, 4.5], el: [22, 10, 1.1], ayak: [70, 10, 1.8], bas: [35, 3, 1.1] } },

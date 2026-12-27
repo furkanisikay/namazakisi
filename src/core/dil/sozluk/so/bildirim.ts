@@ -56,7 +56,7 @@ export const bildirim: Sozluk['bildirim'] = {
     otoEkle: 'Haddii aadan calaamadeyn, waxaa lagu dari doonaa qadaa marka maalinta salaaddu dhammaato.',
   },
   gunSonu: {
-    baslik: 'Maanta ma dhammaystirna',
+    baslik: 'Maanta ma dhammaystirna · taxane',
     tekBaslik: '{gun} · {vakit} lama calaamadeyn',
     govde: 'Haddii aad tukatay, calaamadee. Waqtiga ugu dambeeya: gelitaanka Duhur.',
   },

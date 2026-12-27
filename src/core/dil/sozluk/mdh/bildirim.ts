@@ -56,7 +56,7 @@ export const bildirim: Sozluk['bildirim'] = {
     otoEkle: 'Amayka di nu tandaan, isulat silan sa qada amayka malipus su gay nu sambayang.',
   },
   gunSonu: {
-    baslik: 'Da pan nasampay saguna a gay',
+    baslik: 'Da pan nasampay saguna a gay · kasunud-sunud',
     tekBaslik: '{gun} · {vakit} a da natandaan',
     govde: 'Amayka nasambayang nu, tandaan nu. Taman sa kaludep nu Dhuhur.',
   },

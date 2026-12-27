@@ -56,7 +56,7 @@ export const bildirim: Sozluk['bildirim'] = {
     otoEkle: 'Yoo hin mallatteessin, yeroo guyyaan salaataa xumuramu qadaatti dabalamu.',
   },
   gunSonu: {
-    baslik: "Har'a hin guutamne",
+    baslik: "Har'a hin guutamne · walitti fufiinsa",
     tekBaslik: '{gun} · {vakit} hin mallattoofne',
     govde: 'Yoo salaattan, mallatteessaa. Yeroon dhumaa: seensa Zuhrii.',
   },

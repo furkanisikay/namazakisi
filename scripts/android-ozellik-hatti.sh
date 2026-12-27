@@ -100,7 +100,7 @@ tohumla() {
       adb exec-out run-as "$PAKET" cat "databases/RKStorage-$ek" > "/tmp/RKStorage-$ek"
     fi
   done
-  SABIT_AKSAM=1 node scripts/android-tohumla.js /tmp/RKStorage --varyant "$varyant" --tema "$tema"
+  node scripts/android-tohumla.js /tmp/RKStorage --varyant "$varyant" --tema "$tema"
   adb push /tmp/RKStorage /data/local/tmp/RKStorage >/dev/null
   adb shell run-as "$PAKET" cp /data/local/tmp/RKStorage databases/RKStorage
   adb shell run-as "$PAKET" rm -f databases/RKStorage-journal databases/RKStorage-wal databases/RKStorage-shm || true
@@ -248,16 +248,7 @@ hazirlik_uygula() {
       adb shell ime disable "$ESKI_KLAVYE" >/dev/null 2>&1 || true
       echo "klavye kapatildi: $ESKI_KLAVYE"
       ;;
-    ogleden-sonra)
-      # Dunun eksigi ogle girince kapanir; saat o anin sonrasina alinir. hazirlik_bitir geri alir.
-      saat_kur "$(TZ=Europe/Istanbul date +%m%d1400%Y)"
-      ;;
-    aksam|kedi-kutu)
-      # Aksam vakti: kerahat onayi araya girmez, kare her kosuda ayni isikta cikar. Kutu hazirlik_bitir'de.
-      saat_kur "$(TZ=Europe/Istanbul date +%m%d1810%Y)"
-      # `aksam` akisi Kildim gecisini kaydeder: hareket ACIK olmali.
-      if [ "$1" = aksam ]; then adb shell settings put global animator_duration_scale 1; fi
-      ;;
+    kedi-kutu) ;; # is hazirlik_bitir'de: uygulama once kutunun verisini yazar
     bildirim-kartlari) ;; # is hazirlik_bitir'de: uygulama bir kez acildiktan sonra
     *) echo "UYARI: bilinmeyen hazirlik $1" ;;
   esac
@@ -334,15 +325,10 @@ hazirlik_bitir() {
       adb shell cmd alarm set-timezone Europe/Istanbul >/dev/null 2>&1 \
         || adb shell service call alarm 3 s16 Europe/Istanbul >/dev/null 2>&1 || true
       ;;
-    sabah|ogleden-sonra) saati_geri_al ;;
-    aksam)
-      adb shell settings put global animator_duration_scale 0
-      saati_geri_al
-      ;;
+    sabah) saati_geri_al ;;
     kedi-kutu)
       # Kutu temadan bagimsiz; ikinci turda ana ekran dolu oldugu icin uzun basma menuyu acmaz.
       [ "$2" = koyu ] || bash scripts/android-kedi-kutu.sh "$CIKIS/${PROFIL}-$2" || echo "UYARI: kedi kutusu cekilemedi"
-      saati_geri_al
       ;;
     gece-sorusu)
       # Akis uygulamayi 09:30'da acip plani kurdu; saat ileri alininca GERCEK bildirimler duser.
@@ -518,6 +504,13 @@ performans_olc() {
 tohumla ozellik "${TEMALAR[0]}"
 adb shell monkey -p "$PAKET" -c android.intent.category.LAUNCHER 1
 sleep 30
+
+# Emulator sureci akis ortasinda kapanabiliyor: nedeni (bellek mi, cokme mi) gunlukten okunsun.
+( while sleep 20; do echo "[bellek] $(date +%T) bos: $(free -m | awk '/Mem/{print $7}') MB, emulator: $(ps -eo rss=,comm= | awk '/qemu/{t+=$1} END{print int(t/1024)}') MB"; done ) &
+BELLEK_IZI=$!
+adb logcat -v time '*:W' > "$CIKIS/logcat.txt" 2>/dev/null &
+LOGCAT_IZI=$!
+trap 'kill "$BELLEK_IZI" "$LOGCAT_IZI" 2>/dev/null || true' EXIT
 
 export PATH="$HOME/.maestro/bin:$PATH"
 for tema in "${TEMALAR[@]}"; do

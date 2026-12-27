@@ -23,6 +23,8 @@ name: 📸 iOS Ekran Görüntüleri
 #   saat    — YALNIZ Apple Watch kareleri (ayri is `saat-kareler`; artifact
 #           `ios-saat-kareleri`). iPhone isi bu degerde HIC kosmaz; saat hedefi
 #           (`NAMAZ_IOS_SAAT=1`) yalniz bu yolda acilir. ASC'ye GONDERILMEZ.
+#   bildirim — bildirimlerin kilit ekrani kareleri: `bildirim-kareler` isi butun turleri ve uzun
+#           dilleri kucuk deneme uygulamasiyla, iPhone isi uygulamanin kendi bildirimini ceker.
 #   asc     — KARE CEKILMEZ; App Store Connect surum islemi (`asc_islem`), ubuntu
 #           uzerinde `scripts/app-store-surum.js`. ASC anahtari (issuer dahil)
 #           yalniz GitHub secret'larinda oldugu icin API isleri buradan yurur.
@@ -127,7 +129,7 @@ on:
           - ceb
           - nqo
       tur:
-        description: 'Hangi kareler: magaza (App Store kareleri) | ozellik (yeni ekranlar turu) | ikisi | ipad (iPad 13" mağaza kareleri) | tv (Apple TV) | saat (Apple Watch) | asc (kare yok, App Store Connect işlemi)'
+        description: 'Hangi kareler: magaza (App Store kareleri) | ozellik (yeni ekranlar turu) | ikisi | ipad (iPad 13" mağaza kareleri) | tv (Apple TV) | saat (Apple Watch) | bildirim (bildirimlerin kilit ekranı kareleri) | asc (kare yok, App Store Connect işlemi)'
         type: choice
         required: false
         default: 'magaza'
@@ -138,9 +140,10 @@ on:
           - ipad
           - tv
           - saat
+          - bildirim
           - asc
       asc_islem:
-        description: 'tur=asc için: durum | surum-hazirla | diller (bütün mağaza dilleri) | ekran-yukle | birincil-dil | build-bagla | incelemeye-gonder | ulkeler | ulkeler-ac | icloud-durum | icloud-ac'
+        description: 'tur=asc için: durum | surum-hazirla | diller (bütün mağaza dilleri) | ekran-yukle | birincil-dil | build-bagla | incelemeye-gonder | ulkeler | ulkeler-ac | icloud-durum | icloud-ac | uzanti-durum | uzanti-ac'
         type: choice
         required: false
         default: 'durum'
@@ -156,6 +159,8 @@ on:
           - ulkeler
           - ulkeler-ac
           - icloud-ac
+          - uzanti-durum
+          - uzanti-ac
       asc_surum:
         description: 'tur=asc için sürüm (boş = app.json)'
         required: false
@@ -306,6 +311,7 @@ jobs:
           # hedefi iOS SDK'siyla derlenip duserdi. Telefon/iPad karelerinde saat gerekmez
           # (saat kareleri ayri `saat-kareler` isinde).
           NAMAZ_IOS_SAAT: '0'
+          NAMAZ_IOS_BILDIRIM: '1'
 
       - name: 🧩 CocoaPods
         working-directory: ios
@@ -346,6 +352,8 @@ jobs:
           APP=$(find build -path '*-iphonesimulator/*' -name '*.app' -maxdepth 5 -not -path '*.dSYM*' -not -path '*/Watch/*' | head -1)
           [ -z "$APP" ] && { echo "Derleme .app uretmedi"; find build -maxdepth 4 -name '*.app*' -print; exit 1; }
           echo "uretilen: $APP"
+          # Kutuphane bagli degilse uzanti acilir acilmaz coker, derleme yesil kalir (withBildirimKarti EK_AYARLAR).
+          if [ -d "$APP/PlugIns/NamazBildirim.appex" ]; then otool -L "$APP/PlugIns/NamazBildirim.appex/NamazBildirim" | grep UserNotificationsUI; fi
 
       - name: 🧰 idb kur (erişilebilirlik tabanlı dokunma)
         run: |
@@ -385,7 +393,7 @@ jobs:
           xcrun simctl launch "$UDID" "$BUNDLE"
 
       - name: 📸 Kareleri çek
-        if: ${{ inputs.tur != 'ozellik' }}
+        if: ${{ inputs.tur != 'ozellik' && inputs.tur != 'bildirim' }}
         run: |
           set -eo pipefail
           idb connect "${{ steps.sim.outputs.udid }}" || true
@@ -406,7 +414,7 @@ jobs:
       - name: 🎨 Mockup üret
         # Mockup basliklari yalniz Turkce (magaza Turkce); diger dillerin turu kanittir,
         # mockup uretmez (Arapca turda headless Chrome iki kez dustu, kareler etkilenmedi).
-        if: ${{ inputs.tur != 'ozellik' && (inputs.dil == '' || inputs.dil == 'tr') }}
+        if: ${{ inputs.tur != 'ozellik' && inputs.tur != 'bildirim' && (inputs.dil == '' || inputs.dil == 'tr') }}
         run: |
           # Magazaya giden kare ham ekran goruntusu DEGIL, basligi ve cihaz
           # cercevesi olan mockup'tir. Adimlar Chrome'u headless kullanir.
@@ -415,7 +423,7 @@ jobs:
           node scripts/magaza-mockup.js kareler mockup --platform "$PLATFORM"
 
       - name: ⬆️ Kareleri, mockup'ları ve erişilebilirlik ağaçlarını yükle
-        if: ${{ always() && inputs.tur != 'ozellik' }}
+        if: ${{ always() && inputs.tur != 'ozellik' && inputs.tur != 'bildirim' }}
         uses: actions/upload-artifact@v7
         with:
           name: ${{ inputs.tur == 'ipad' && 'ios-ipad-ekran-goruntuleri' || 'ios-ekran-goruntuleri' }}${{ (inputs.dil && inputs.dil != 'tr') && format('-{0}', inputs.dil) || '' }}
@@ -429,7 +437,7 @@ jobs:
       # --- OZELLIK TURU (magaza turuna dokunmaz; ayri klasor + ayri artifact) ---
       # Magaza adimi dustuyse de kossun (`!cancelled()`): iki tur bagimsiz.
       - name: 🧭 Özellik turu
-        if: ${{ !cancelled() && (inputs.tur == 'ozellik' || inputs.tur == 'ikisi') }}
+        if: ${{ !cancelled() && (inputs.tur == 'ozellik' || inputs.tur == 'ikisi' || inputs.tur == 'bildirim') }}
         run: |
           set -eo pipefail
           idb connect "${{ steps.sim.outputs.udid }}" || true
@@ -438,7 +446,7 @@ jobs:
           for tema in $TEMALAR; do
             # Bir tema dusse de digeri cekilsin.
             node scripts/simulator-ozellik-cek.js "kareler-ozellik/iphone-$tema" \
-              --udid "${{ steps.sim.outputs.udid }}" --bundle "${{ steps.kurulum.outputs.bundle }}" --tema "$tema" \
+              --udid "${{ steps.sim.outputs.udid }}" --bundle "${{ steps.kurulum.outputs.bundle }}" --tema "$tema" ${{ inputs.tur == 'bildirim' && '--bolum bildirim' || '' }} \
               || echo "UYARI: özellik turu ($tema) hatayla bitti"
           done
 
@@ -447,7 +455,7 @@ jobs:
         run: node scripts/ozellik-kare-ozeti.js kareler-ozellik ios | tee -a "$GITHUB_STEP_SUMMARY"
 
       - name: ⬆️ Özellik karelerini yükle
-        if: ${{ always() && (inputs.tur == 'ozellik' || inputs.tur == 'ikisi') }}
+        if: ${{ always() && (inputs.tur == 'ozellik' || inputs.tur == 'ikisi' || inputs.tur == 'bildirim') }}
         uses: actions/upload-artifact@v7
         with:
           name: ios-ozellik-kareleri${{ (inputs.dil && inputs.dil != 'tr') && format('-{0}', inputs.dil) || '' }}
@@ -458,7 +466,7 @@ jobs:
           if-no-files-found: warn
 
       - name: 🏪 App Store Connect'e yükle
-        if: ${{ inputs.asc_yukle && inputs.tur != 'ozellik' }}
+        if: ${{ inputs.asc_yukle && inputs.tur != 'ozellik' && inputs.tur != 'bildirim' }}
         env:
           ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
           ASC_KEY_ISSUER_ID: ${{ secrets.ASC_KEY_ISSUER_ID }}
@@ -563,6 +571,74 @@ jobs:
         with:
           name: ios-saat-videolari${{ (inputs.dil && inputs.dil != 'tr') && format('-{0}', inputs.dil) || '' }}
           path: videolar-saat/
+          retention-days: 14
+          if-no-files-found: warn
+
+  # --- BILDIRIM TURU — butun turler ve uzun diller, tam uygulamayi derlemeden (~10 dk) ---
+  bildirim-kareler:
+    name: 🔔 Bildirim kareleri
+    if: ${{ inputs.tur == 'bildirim' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        parca: [0, 1, 2, 3]
+    runs-on: macos-26
+    timeout-minutes: 60
+    steps:
+      - name: 📥 Kodu çek
+        uses: actions/checkout@v7
+
+      - name: ⚙️ Node 22
+        uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: 📦 Bağımlılıkları kur
+        run: npm ci
+
+      - name: 🧾 Örnek bildirimler ve deneme uygulaması
+        run: |
+          KART_OLCUM_DOSYASI="$PWD/bildirim-ornekleri.json" KART_PANO_DOSYASI="$PWD/bildirim-pano.json" npx jest kartSigma
+          bash scripts/ios-bildirim-onizleme/derle.sh "$PWD/Onizleme.app"
+          if [ "${{ matrix.parca }}" = 0 ]; then bash scripts/ios-bildirim-onizleme/derle.sh "$PWD/SaatOnizleme.app" saat; fi
+
+      - name: 🧰 idb kur
+        run: |
+          brew tap facebook/fb
+          brew trust facebook/fb 2>/dev/null || true
+          brew install idb-companion
+          pipx install fb-idb || python3 -m pip install --break-system-packages fb-idb
+
+      - name: 📸 Kareleri çek
+        run: |
+          set -eo pipefail
+          json() { node -e 'let d="";process.stdin.on("data",c=>d+=c).on("end",()=>{const j=JSON.parse(d);console.log(eval(process.argv[1]))})' "$1"; }
+          RT=$(xcrun simctl list runtimes -j | json 'j.runtimes.filter(r=>r.platform==="iOS"&&r.isAvailable).pop().identifier')
+          TIP=$(xcrun simctl list devicetypes -j | json 'j.devicetypes.map(x=>x.name).filter(n=>/^iPhone 1[6-9] Pro Max$/.test(n)).sort().pop()')
+          TELEFON=$(xcrun simctl create bildirim-telefon "$TIP" "$RT")
+          # Eslenmis simulatorler bildirimi saate YONLENDIRMEZ → bilekteki gorunus kucuk saat uygulamasiyla cekilir.
+          SAAT=""
+          SAAT_RT=$(xcrun simctl list runtimes -j | json 'j.runtimes.filter(r=>r.platform==="watchOS"&&r.isAvailable).map(r=>r.identifier).pop()||""')
+          SAAT_TIP=$(xcrun simctl list devicetypes -j | json 'j.devicetypes.map(x=>x.name).filter(n=>/^Apple Watch Series 1[0-9] \(46mm\)$/.test(n)).sort().pop()||""')
+          if [ "${{ matrix.parca }}" = 0 ] && [ -n "$SAAT_RT" ] && [ -n "$SAAT_TIP" ]; then
+            SAAT=$(xcrun simctl create bildirim-saat "$SAAT_TIP" "$SAAT_RT")
+          fi
+          echo "telefon: $TIP · saat: ${SAAT_TIP:-yok}"
+          xcrun simctl boot "$TELEFON"; xcrun simctl bootstatus "$TELEFON" -b
+          if [ -n "$SAAT" ]; then xcrun simctl boot "$SAAT"; xcrun simctl bootstatus "$SAAT" -b || true; xcrun simctl install "$SAAT" SaatOnizleme.app; idb connect "$SAAT" || true; fi
+          xcrun simctl status_bar "$TELEFON" override --time "09:41" --batteryState charged --batteryLevel 100 || true
+          xcrun simctl install "$TELEFON" Onizleme.app
+          idb connect "$TELEFON" || true
+          node scripts/simulator-bildirim-cek.js kareler-bildirim bildirim-ornekleri.json --udid "$TELEFON" --parca "${{ matrix.parca }}/4" --pano bildirim-pano.json \
+            --bundle com.furkanisikay.namazakisi.onizleme ${SAAT:+--saat "$SAAT"}
+
+      - name: ⬆️ Bildirim karelerini yükle
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: ios-bildirim-kareleri-${{ matrix.parca }}
+          path: kareler-bildirim/
           retention-days: 14
           if-no-files-found: warn
 
@@ -698,7 +774,30 @@ jobs:
           run-id: ${{ inputs.asc_saat_run_id }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
 
+      # Yeni uzanti kimliginin imza kaydi (scripts/eas-uzanti-imzasi.js); yayin derlemesi de ayni betigi kosar.
+      - name: 🚀 EAS CLI
+        if: ${{ startsWith(inputs.asc_islem, 'uzanti-') }}
+        uses: expo/expo-github-action@5273c2136bd09c2a341fe3340d3e767ce5a13015 # 9.0.2
+        with:
+          eas-version: 20.1.0
+          token: ${{ secrets.EXPO_TOKEN }}
+
+      - name: 🔏 Uzantı imza kaydı
+        if: ${{ startsWith(inputs.asc_islem, 'uzanti-') }}
+        env:
+          ISLEM: ${{ inputs.asc_islem }}
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+          EXPO_ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          EXPO_ASC_ISSUER_ID: ${{ secrets.ASC_KEY_ISSUER_ID }}
+          EXPO_APPLE_TEAM_ID: 5486BAC22V
+          EXPO_APPLE_TEAM_TYPE: INDIVIDUAL
+        run: |
+          printf '%s' "$ASC_API_KEY" > "$RUNNER_TEMP/asc.p8"
+          trap 'rm -f "$RUNNER_TEMP/asc.p8"' EXIT
+          EXPO_ASC_API_KEY_PATH="$RUNNER_TEMP/asc.p8" node scripts/eas-uzanti-imzasi.js "${ISLEM#uzanti-}"
+
       - name: 🏪 İşlem
+        if: ${{ !startsWith(inputs.asc_islem, 'uzanti-') }}
         env:
           ISLEM: ${{ inputs.asc_islem }}
           SURUM: ${{ inputs.asc_surum }}

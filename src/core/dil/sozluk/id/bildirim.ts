@@ -57,7 +57,7 @@ export const bildirim: Sozluk['bildirim'] = {
     otoEkle: 'Jika tidak ditandai, salat tersebut akan ditambahkan ke qada saat hari salat berakhir.',
   },
   gunSonu: {
-    baslik: 'Hari ini belum lengkap',
+    baslik: 'Hari ini belum lengkap · runtunan',
     tekBaslik: '{gun} · {vakit} belum ditandai',
     govde: 'Jika sudah salat, tandai. Batas waktu: masuknya Dzuhur.',
   },

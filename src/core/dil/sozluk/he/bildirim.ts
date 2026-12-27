@@ -56,7 +56,7 @@ export const bildirim: Sozluk['bildirim'] = {
     otoEkle: 'אם לא תסמנו, הן יתווספו להשלמות כשיום התפילה יסתיים.',
   },
   gunSonu: {
-    baslik: 'היום לא הושלם',
+    baslik: 'היום לא הושלם · רצף',
     tekBaslik: '{gun} · לא סומן: {vakit}',
     govde: 'אם התפללתם, סמנו זאת. המועד האחרון: כניסת זוהר.',
   },

@@ -27,7 +27,7 @@ beforeEach(() => {
 describe('siradakiNamaziBul', () => {
   it('süren vaktin namazını giriş saatiyle verir', async () => {
     mockSuan.mockReturnValue({ vakit: 'ikindi' });
-    await expect(siradakiNamaziBul(true)).resolves.toMatchObject({ id: 'ikindi', gun: bugunuAl(), saat: '15:27' });
+    await expect(siradakiNamaziBul(true)).resolves.toMatchObject({ id: 'ikindi', gun: bugunuAl(), saat: '15:27', saatler: { ogle: '13:10', ikindi: '15:27', aksam: '17:49', yatsi: '19:12' } });
   });
   it('gece yarısından sonra namaz günü dündür', async () => {
     mockImsak.mockImplementation((t: Date) => new Date(t.getFullYear(), t.getMonth(), t.getDate(), 23, 59, 59, 999));

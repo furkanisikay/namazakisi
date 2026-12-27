@@ -141,7 +141,8 @@ describe('VakitBildirimYoneticiServisi', () => {
                 (c) => c.identifier === 'vakit_bildirim_imsak_2024-06-15'
             );
             expect(bugunImsak).toBeDefined();
-            expect(bugunImsak.content.title).toBe('İmsak vakti girdi');
+            // iPhone: vakit alt başlıkta, büyük satır söz havuzundan (`iosGorunusu`).
+            expect(bugunImsak.content.subtitle).toBe('İmsak 05:00');
             expect(bugunImsak.content.data).toEqual({ tip: 'vakit_bildirim', vakit: 'imsak' });
             expect(bugunImsak.trigger.date).toEqual(new Date('2024-06-15T05:00:00'));
             expect(bugunImsak.trigger.channelId).toBe('vakit_bildirim');
@@ -152,7 +153,7 @@ describe('VakitBildirimYoneticiServisi', () => {
                 (c) => c.identifier === 'vakit_bildirim_ikindi_2024-06-15'
             );
             expect(bugunIkindi).toBeDefined();
-            expect(bugunIkindi.content.title).toBe('İkindi vakti girdi');
+            expect(bugunIkindi.content.subtitle).toBe('İkindi 17:00');
             expect(bugunIkindi.trigger.date).toEqual(new Date('2024-06-15T17:00:00'));
 
             // Yarının imsak çağrısı yarın tarihinde (off-by-one / gün kayması regresyonunu yakalar)

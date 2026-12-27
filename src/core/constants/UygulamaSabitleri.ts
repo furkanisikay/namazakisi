@@ -60,7 +60,7 @@ export const gecAnahtari = (namazAdi: string): string => `${namazAdi}#gec`;
 // Uygulama meta verileri
 export const UYGULAMA = {
   ADI: 'Namaz Akışı', // dil-haric: marka adı (her dilde aynı)
-  VERSIYON: '0.85.0',
+  VERSIYON: '0.87.0',
   /** Etkin dilde (getter). */
   get ACIKLAMA(): string {
     return metin().genel.hakkinda.uygulamaAciklamasi;
@@ -300,8 +300,6 @@ export const DEPOLAMA_ANAHTARLARI = {
   KAZA_ONERI_KAYDI: '@namaz_akisi/kaza_oneri_kaydi',
   // Sade görünüm (issue #295) — YEDEKLENİR (beyaz listenin ÜÇ yerinde).
   SADE_GORUNUM_AYARLARI: 'sade_gorunum_ayarlari',
-  // Anlamı görülen namaz sözleri (`core/namazSozu`) — YEDEKLENİR (beyaz listenin ÜÇ yerinde).
-  NAMAZ_SOZLERI: '@namaz_akisi/namaz_sozleri',
   // iPhone "Namazda sessiz" kurulum rehberinde tamamlandı işaretli adımlar. Yalnız ekran
   // kolaylığıdır (Odak'ın gerçek durumu okunamaz); cihaza özgü → yedeklemeye GİRMEZ.
   IOS_SESSIZ_KURULUM: '@namaz_akisi/ios_sessiz_kurulum',
@@ -484,6 +482,8 @@ export const BILDIRIM_SABITLERI = {
   // Kategoriler
   KATEGORI: {
     MUHAFIZ: 'muhafiz_category',
+    /** Düğmesiz iPhone bildirimi: kart uzantısı (`plugins/withBildirimKarti.js`) yalnız kategorili bildirimi çizer. */
+    RESIMLI: 'resimli_category',
   },
   // Bildirim ID Onekleri
   ONEKLEME: {

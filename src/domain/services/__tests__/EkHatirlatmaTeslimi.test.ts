@@ -293,6 +293,42 @@ describe('iOS — ek hatırlatma teslimi', () => {
         (Notifications.getAllScheduledNotificationsAsync as jest.Mock).mockResolvedValue([]);
     });
 
+    test('NÖBETÇİ 64: erken biten örneğin kurdukları, hâlâ koşan örneğin payından DÜŞER', async () => {
+        ucustakiKlipleriSifirla();
+        (Notifications.getAllScheduledNotificationsAsync as jest.Mock).mockResolvedValue([]);
+        const muhafiz = new IosMuhafizTeslimcisi();
+        const cuma = new IosMuhafizTeslimcisi({ sahiplik: { tur: 'onek', onek: 'cuma_hatirlatma_' }, matrissizAnons: true });
+        await Promise.all([muhafiz.hazirla({} as never), cuma.hazirla()]);
+        for (let i = 0; i < 40; i++) await cuma.uyariPlanla({ ...teslim(), id: `cuma_hatirlatma_2026-10-16_${i + 1}` });
+        await cuma.tamamla();
+        for (let i = 0; i < 40; i++) {
+            await muhafiz.uyariPlanla({ ...teslim(), id: `muhafiz_2026-10-16_vakit_ogle_seviye_1_dk_${i + 1}`, ozel: undefined });
+        }
+        expect((Notifications.scheduleNotificationAsync as jest.Mock).mock.calls.length).toBe(64 - 4);
+        await muhafiz.tamamla();
+    });
+
+    test('NÖBETÇİ 64: yer dolunca yakın hatırlatma, öteki örneğin EN UZAK bildiriminin yerine geçer', async () => {
+        ucustakiKlipleriSifirla();
+        const iptal = Notifications.cancelScheduledNotificationAsync as jest.Mock;
+        iptal.mockClear();
+        (Notifications.getAllScheduledNotificationsAsync as jest.Mock).mockResolvedValue([]);
+        const muhafiz = new IosMuhafizTeslimcisi();
+        const cuma = new IosMuhafizTeslimcisi({ sahiplik: { tur: 'onek', onek: 'cuma_hatirlatma_' }, matrissizAnons: true });
+        await Promise.all([muhafiz.hazirla({} as never), cuma.hazirla()]);
+        const yakin = teslim().zaman.getTime();
+        for (let i = 0; i < 60; i++) {
+            await cuma.uyariPlanla({ ...teslim(), id: `cuma_hatirlatma_${i}`, zaman: new Date(yakin + (i + 1) * DK) });
+        }
+        await cuma.tamamla();
+        for (let i = 0; i < 2; i++) {
+            await muhafiz.uyariPlanla({ ...teslim(), id: `muhafiz_2026-10-16_vakit_ogle_seviye_1_dk_${i + 1}`, ozel: undefined });
+        }
+        expect(iptal.mock.calls.map((c) => c[0])).toEqual(['cuma_hatirlatma_59', 'cuma_hatirlatma_58']);
+        expect((Notifications.scheduleNotificationAsync as jest.Mock).mock.calls.length).toBe(62);
+        await muhafiz.tamamla();
+    });
+
     test('NÖBETÇİ: muhafız KAPALIYKEN AlarmKit temizliği yatış/muhasebe alarmlarını SİLMEZ', async () => {
         const kopru = require('../../../../modules/expo-muhafiz-alarmkit/src');
         kopru.alarmKitDurumu.mockResolvedValue('izinli');

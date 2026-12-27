@@ -62,7 +62,7 @@ export const bildirim = {
     otoEkle: 'İşaretlemezsen namaz günü bitince kazaya eklenecek.',
   },
   gunSonu: {
-    baslik: 'Günü yarım bırakma',
+    baslik: 'Günü yarım bırakma · seri',
     tekBaslik: '{gun}: {vakit} işaretli değil',
     govde: 'Kıldıysan işaretle. Öğle girince bu günün süresi dolar.',
   },

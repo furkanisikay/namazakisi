@@ -321,6 +321,10 @@ describe('seriAyarlariniGuncelle bildirim planlama dallari', () => {
 // ==================== seriKontrolet.rejected ====================
 
 describe('seriKontrolet hata yolu (rejected)', () => {
+  // İmsaktan önce koşunca namaz günü dündür ve seri değişmez: saat gündüze sabit.
+  beforeEach(() => jest.useFakeTimers({ now: new Date(2026, 5, 25, 14) }));
+  afterEach(() => jest.useRealTimers());
+
   test('seri yuklendikten sonra kaydetme cokerse guncelleniyor=false ve hata set edilir', async () => {
     const store = storeOlustur();
     // Once yukle ki condition guard gecsin (sonYukleme dolar)
@@ -332,7 +336,7 @@ describe('seriKontrolet hata yolu (rejected)', () => {
     mockLocalSeriDurumunuKaydet.mockRejectedValueOnce(new Error('kaydetme hatasi'));
 
     // sonTamGun cok eski + bugun 5/5 -> seriDegisti=true (kaydetme yoluna girer)
-    const bugun = namazGunuHesapla(new Date(), store.getState().seri.ayarlar.gunBitisSaati);
+    const bugun = namazGunuHesapla(new Date(), VARSAYILAN_SERI_AYARLARI.gunBitisSaati);
     const sonuc = await store.dispatch(
       seriKontrolet({
         bugunNamazlar: tamNamazlar(bugun),

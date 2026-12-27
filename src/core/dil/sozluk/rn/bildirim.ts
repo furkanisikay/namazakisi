@@ -56,7 +56,7 @@ export const bildirim: Sozluk['bildirim'] = {
     otoEkle: 'Nimutayemeza, azokwongerwa muri Qadha umusi w’isengesho nurangira.',
   },
   gunSonu: {
-    baslik: 'Uyu musi ntiwuzuye',
+    baslik: 'Uyu musi ntiwuzuye · uruhererekane',
     tekBaslik: '{gun} · ataremezwa: {vakit}',
     govde: 'Nimba mwarisenze, muryemeze. Igihe ntarengwa: Adhuhuri itanguye.',
   },

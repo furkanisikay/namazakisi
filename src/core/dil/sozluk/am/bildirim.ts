@@ -57,7 +57,7 @@ export const bildirim: Sozluk['bildirim'] = {
     otoEkle: 'ምልክት ካላደረጉባቸው የሶላት ቀኑ ሲያልቅ ወደ ቀዷእ ይጨመራሉ።',
   },
   gunSonu: {
-    baslik: 'ዛሬ አልተጠናቀቀም',
+    baslik: 'ዛሬ አልተጠናቀቀም · ተከታታይነት',
     tekBaslik: '{gun} · ምልክት የለም፦ {vakit}',
     govde: 'ከሰገዱት ምልክት ያድርጉበት። የመጨረሻው ጊዜ፦ የዙህር መግቢያ።',
   },

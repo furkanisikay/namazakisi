@@ -88,25 +88,19 @@ export interface YeniOzellik {
 export type YeniOzellikCevirisi = Pick<YeniOzellik, 'baslik' | 'aciklama' | 'detayAciklama' | 'ctaEtiketi' | 'detaylar'>;
 
 export const YENI_OZELLIKLER: YeniOzellik[] = [
-    // Namazda söylenen söz: ana ekran, Fâtiha konuşması, anlam kapıları ve kedili kutu.
+    // Kedili kutu: yeni, isteğe bağlı widget; ekli kutular ve ana sayfa değişmez.
     {
         id: 'namaz-sozu',
         platformlar: ['android', 'ios'],
-        surum: '0.86.0',
-        tarih: '2026-12-26',
-        baslik: 'Namazda ne söylediğinizi bilin',
+        surum: '0.88.0',
+        tarih: '2026-12-27',
+        baslik: 'Kapıda bekleyen kedili kutu',
         aciklama:
-            'Ana ekranda her gün namazda okuduğunuz bir söz ve anlamı durur. Kapıdaki kedi sizi namaza çağırır, "Kıldım" deyince kapı açılır.',
+            'Telefonunuzun ana ekranına ekleyebileceğiniz yeni kutuda kedi sizi namaza çağırır. Her gün namazda söylediğiniz bir sözün anlamı yazar.',
         detayAciklama:
-            'İlk "Kıldım"dan sonra Fâtiha\'nın anlamı ayet ayet, hadisteki karşılıklarıyla açılır. Gördüğünüz sözler İlerleme sayfasındaki anlam kapılarında birikir. Bir gün eksik kalırsa kedi kapıda uyur, kapı açık durur.',
-        ikon: 'door-open',
+            '"Kıldım" düğmesi kutunun içindedir. Telefonunuzun ana ekranına uzun basıp kutular arasından Namaz Akışı\'nı seçin.',
+        ikon: 'cat',
         kartGoster: true,
-        detaylar: [
-            'Söze dokununca okunuşunu ve anlamını görürsünüz',
-            'Bir sözü resimli kart olarak paylaşabilirsiniz',
-            'Kedili kutuyu telefonunuzun ana ekranına ekleyebilirsiniz',
-            'Seri sayınız silinmez, İlerleme sayfasında durur',
-        ],
     },
     // Kılınıp işaretlenmeyen vakit: ertesi gün öğleye kadar süre, sabah kartı, sessiz gece sorusu.
     {
@@ -118,7 +112,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
         aciklama:
             'Kıldığınız ama işaretlemediğiniz vakti ertesi gün öğle girene kadar işaretleyebilirsiniz. Seriniz o zamana kadar bekler.',
         detayAciklama:
-            'Dünden eksik bir vakit kaldıysa sabah ana ekranda sorarız; "Kıldım" demeniz yeter.',
+            'Dünden eksik bir vakit kaldıysa sabah ana ekranda sorarız; "Kıldım" demeniz yeter. Seri sayınızın yanındaki kum saati, dünün hâlâ işaretlenebildiğini gösterir.',
         ikon: 'hourglass-half',
         hedefSayfa: 'Hatirlatmalar',
         ctaEtiketi: 'Hatırlatmaları açın',
@@ -128,6 +122,32 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
             'Son yatsı hatırlatmasından sonra "Yatsıyı kıldın mı?" diye bir kez, sessizce sorarız. Hatırlatmalar sayfasından kapatabilirsiniz',
             'Öğle girdikten sonra işaretlediğiniz vakit kaydınıza ve kaza defterinize işlenir, seriye sayılmaz',
         ],
+    },
+    // Resimli bildirimin iPhone karşılığı: resim sistem bildiriminin ekidir.
+    {
+        id: 'resimli-bildirim-ios',
+        platformlar: ['ios'],
+        surum: '0.87.0',
+        tarih: '2026-12-26',
+        baslik: 'Bildirimleriniz vaktin gökyüzüyle geliyor',
+        aciklama:
+            'Bildirimin yanında o vaktin gökyüzü durur. Basılı tutunca kart açılır, asıl haber büyük yazılır.',
+        detayAciklama: 'Vakit girişi, hatırlatma, cuma, sahur ve gün sonu bildirimleri aynı düzeni kullanır.',
+        ikon: 'image',
+        kartGoster: false,
+        detaylar: [
+            'Bildirime basılı tutunca resim büyür, "Kıldım" düğmesi altında durur',
+            'Beş vakit, cuma ve sahur için yüzlerce kısa söz var; bildiriminiz her gün başka bir sözle gelir',
+        ],
+        ceviri: {
+            en: {
+                baslik: 'Notifications with the sky of each prayer',
+                aciklama:
+                    'The sky of that time of day sits next to the notification. Touch and hold to open the card with the main message in large text.',
+                detayAciklama: 'Prayer times, reminders, Friday, suhoor and end-of-day notifications share the same layout.',
+                detaylar: ['Touch and hold a notification to enlarge the picture; the "I’ve prayed" button sits right below it'],
+            },
+        },
     },
     // Resimli bildirim kartı: bütün bildirimlerin ortak görünüşü.
     {
@@ -184,8 +204,8 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
     {
         id: 'namaz-rehberi',
         platformlar: ['android', 'ios'],
-        surum: '0.85.0',
-        tarih: '2026-12-25',
+        surum: '0.86.0',
+        tarih: '2026-12-26',
         baslik: 'Namazınızı niyetten selama adım adım izleyin',
         aciklama:
             'Namaz rehberi kılacağınız namazla açılır: kaç rekât, nerede ne okunur, nasıl okunur, anlamı ne. Her hareketi üç boyutlu figür gösterir.',
@@ -197,10 +217,10 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
         sozlukten: (s) => ({ baslik: s.rehber.baslik, aciklama: s.rehber.duyuru, detayAciklama: s.rehber.ozet, ctaEtiketi: s.rehber.baslik }),
         kartGoster: true,
         detaylar: [
-            'İmama uyduğunuzda imamı ve safı da görürsünüz: ne yapacağınızı ve neyi kendi duyacağınız kadar okuyacağınızı gösterir. Cemaate sonradan katıldıysanız kaçıncı rekâtta yetiştiğinizi seçin, kalanını anlatır',
-            'Yanılınca ne yapılır, sehiv ve tilavet secdesi nasıl yapılır, hepsi listede ve aramada',
+            'Tek başına mı, imamla mı kılıyorsunuz, cemaate geç mi yetiştiniz? Resimden seçin; geç yetişen kendi başına kaç rekât kılacağını hemen görür',
+            'Namazda yanıldıysanız “Yanıldım”a dokunun: o anda olabilecek yanılmalar en üstte çıkar',
             'Tesbihatın küçüğü ve büyüğü var. Vakti kıldığınızı işaretleyince ana ekrandaki bağlantı tesbihatı açar',
-            'Sesliyi açınca Fâtiha ve sûreleri hafız, duaları yapay ses okur. Dilerseniz ses yalnız kulaklığınızdan gelir, çıkarınca durur',
+            'Oynatınca Fâtiha ve sûreleri hafız, duaları yapay ses okur; ses tek dokunuşla kapanır. Dilerseniz yalnız kulaklığınızdan gelir',
             'Bakışın, ellerin ve ayakların yönünü gösteren işaretleri açıp kapatabilirsiniz',
         ],
     },
@@ -11506,11 +11526,11 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
         platformlar: ['android'],
         surum: '0.25.0',
         tarih: '2026-08-28',
-        baslik: 'Günü tamamlamanız için geri sayım',
+        baslik: 'Serinizi kurtaracak geri sayım',
         aciklama:
             'Gün bitmeden namazlarınız eksikse, kalan süreyi bildirim gölgeliğinde büyük bir geri sayımla görürsünüz.',
         detayAciklama:
-            'Seri gününüz ertesi imsakta biter. O ana iki saat kala bugünkü namazlarınız hâlâ eksikse, iftar ve sahur sayaçlarındaki gibi büyük bir geri sayım bildirimi çıkar ve ne kadar vaktiniz kaldığını gösterir. Gününüzü zaten tamamladıysanız bu bildirim hiç görünmez. Gün sonu hatırlatmasını kapattıysanız geri sayım da çıkmaz.',
+            'Seri gününüz ertesi imsakta biter. O ana iki saat kala bugünkü namazlarınız hâlâ eksikse, iftar ve sahur sayaçlarındaki gibi büyük bir geri sayım bildirimi çıkar ve serinizi kurtarmak için ne kadar vaktiniz kaldığını gösterir. Gününüzü zaten tamamladıysanız bu bildirim hiç görünmez. Gün sonu hatırlatmasını kapattıysanız geri sayım da çıkmaz.',
         ikon: 'hourglass-half',
         hedefSayfa: 'SeriHedefAyarlari',
         ctaEtiketi: 'Seri ayarlarınıza bakın',

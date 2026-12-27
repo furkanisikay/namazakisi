@@ -56,7 +56,7 @@ export const bildirim: Sozluk['bildirim'] = {
     otoEkle: 'Usipoziwekea alama, zitaongezwa kwenye Qadha siku ya Swala ikiisha.',
   },
   gunSonu: {
-    baslik: 'Leo haijakamilika',
+    baslik: 'Leo haijakamilika · mfululizo',
     tekBaslik: '{gun} · bila alama: {vakit}',
     govde: 'Kama umeiswali, iwekee alama. Mwisho: kuingia kwa Adhuhuri.',
   },

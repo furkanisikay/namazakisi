@@ -57,7 +57,7 @@ export const bildirim: Sozluk['bildirim'] = {
     otoEkle: 'Se não as marcar, serão adicionadas às reposições quando terminar o dia de oração.',
   },
   gunSonu: {
-    baslik: 'O dia não está completo',
+    baslik: 'O dia não está completo · sequência',
     tekBaslik: '{gun} · {vakit} por marcar',
     govde: 'Se já rezou, marque-a. Prazo: até entrar Zuhr.',
   },

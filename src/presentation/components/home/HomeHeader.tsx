@@ -1,24 +1,26 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import { View, Text, TouchableOpacity } from 'react-native';
 import FontAwesome5 from '@expo/vector-icons/FontAwesome5';
 import { useRenkler } from '../../../core/theme';
 import { tarihiGorunumFormatinaCevir, gunAdiniAl, ISOTarihiDateNesnesiNeCevir } from '../../../core/utils/TarihYardimcisi';
-import { bicim } from '../../../core/dil/aktifDil';
+import { bicim, sayili } from '../../../core/dil/aktifDil';
 import { useMetin } from '../../hooks/useMetin';
-import { sozlerBasligi } from '../../../core/namazSozu/namazSozu';
+import { SERI_RENKLERI } from '../../../core/constants/UygulamaSabitleri';
 
 /**
  * Home page header component props.
  */
 interface HomeHeaderProps {
     tarih: string;
+    streakGun: number;
     bugunMu: boolean;
     aktifGunMu?: boolean;
     onTarihTikla: () => void;
-    /** Anlam kapılarını açar (İlerleme). */
-    onKapilar?: () => void;
-    /** Sıradaki anlam kapısı ("Fâtiha"); hepsi açıksa `null`, düğme yalnız ikon kalır. */
-    kapiAdi?: string | null;
+    onSeriTikla?: () => void;
+    /** Dünün eksiği öğleye kadar işaretlenebilir: seri bekler (alev yerine kum saati). */
+    seriBekliyor?: string;
+    toparlanmaModu?: boolean;
+    toparlanmaIlerleme?: { tamamlanan: number; hedef: number } | null;
     /**
      * Günün selamı ("Hayırlı cumalar", "Kandiliniz mübarek olsun" — `core/samimiyet/selam`).
      * Yalnız bugün/aktif gün gösterilirken "Bugün" etiketinin yerine geçer; geçmiş günde yok.
@@ -28,18 +30,21 @@ interface HomeHeaderProps {
 
 /**
  * Home page header component.
- * Displays current date and the next meaning door (Kıble Dalga 4'ten beri kendi sekmesinde;
+ * Displays current date and streak counter (Kıble Dalga 4'ten beri kendi sekmesinde;
  * header'daki kısayol kaldırıldı).
  * @param {HomeHeaderProps} props - Component props.
- * @returns {React.JSX.Element} Header with date info and door button.
+ * @returns {React.JSX.Element} Header with date info and streak button.
  */
 export const HomeHeader = React.memo<HomeHeaderProps>(({
     tarih,
+    streakGun,
     bugunMu,
     aktifGunMu,
     onTarihTikla,
-    onKapilar,
-    kapiAdi,
+    onSeriTikla,
+    seriBekliyor,
+    toparlanmaModu,
+    toparlanmaIlerleme,
     selam,
 }) => {
     const renkler = useRenkler();
@@ -54,6 +59,22 @@ export const HomeHeader = React.memo<HomeHeaderProps>(({
     const ay = metinler.tarih.aylarKisa[tarihNesnesi.getMonth()]; // "Oca"
     const yil = tarihNesnesi.getFullYear();
     const gunAdi = gunAdiniAl(tarih); // "Pazar"
+    const toparlanmaEtiketi = toparlanmaIlerleme
+        ? bicim(m.toparlanmaErisim, { tamamlanan: toparlanmaIlerleme.tamamlanan, hedef: toparlanmaIlerleme.hedef })
+        : '';
+
+    // Kademeli ateş rengi — toparlanma moduna göre değişir, useMemo ile hesaplanır
+    const { atesRenk, atesOpacity } = useMemo(() => {
+        if (!toparlanmaModu || !toparlanmaIlerleme) {
+            return { atesRenk: streakGun > 0 ? SERI_RENKLERI.ATES : '#9ca3af', atesOpacity: 1 }; // seri yoksa alev sönük
+        }
+        const { tamamlanan, hedef } = toparlanmaIlerleme;
+        const ilerleme = hedef > 0 ? tamamlanan / hedef : 0;
+        if (ilerleme === 0) return { atesRenk: '#9ca3af', atesOpacity: 0.5 };
+        if (ilerleme < 0.5) return { atesRenk: '#f59e0b', atesOpacity: 0.7 };
+        if (ilerleme < 1) return { atesRenk: '#f97316', atesOpacity: 0.85 };
+        return { atesRenk: SERI_RENKLERI.ATES, atesOpacity: 1 }; // tamamlandı → tam alev
+    }, [toparlanmaModu, toparlanmaIlerleme, streakGun]);
 
     return (
         <View
@@ -108,22 +129,50 @@ export const HomeHeader = React.memo<HomeHeaderProps>(({
                 </View>
             </TouchableOpacity>
 
-            <TouchableOpacity
-                className="flex-row items-center gap-2 px-3 rounded-full border"
-                style={{ minHeight: 44, flexShrink: 1, backgroundColor: renkler.birincil + '14', borderColor: renkler.birincil + '40' }}
-                onPress={onKapilar}
-                activeOpacity={0.7}
-                accessibilityRole="button"
-                accessibilityLabel={[sozlerBasligi(), kapiAdi].filter(Boolean).join(': ')}
-                testID="baslik-kapi"
-            >
-                <FontAwesome5 name="door-open" size={14} color={renkler.birincil} />
-                {kapiAdi ? (
-                    <Text className="font-bold text-sm" style={{ color: renkler.metin, flexShrink: 1 }} numberOfLines={1}>
-                        {kapiAdi}
-                    </Text>
-                ) : null}
-            </TouchableOpacity>
+            <View className="flex-row items-center gap-2">
+                {/* Seri Butonu */}
+                <TouchableOpacity
+                    className="items-center px-3 py-1.5 rounded-full border"
+                    style={{
+                        backgroundColor: SERI_RENKLERI.ATES + '20',
+                        borderColor: atesRenk + '80',
+                        opacity: atesOpacity,
+                    }}
+                    onPress={onSeriTikla}
+                    activeOpacity={0.7}
+                    accessibilityLabel={
+                        toparlanmaModu && toparlanmaIlerleme
+                            ? toparlanmaEtiketi
+                            : `${sayili(m.seriErisim, streakGun)}${seriBekliyor ? `. ${seriBekliyor}` : ''}`
+                    }
+                    accessibilityRole="button"
+                >
+                    <View className="flex-row items-center gap-2">
+                        <FontAwesome5
+                            name={seriBekliyor ? 'hourglass-half' : 'fire'}
+                            size={14}
+                            color={atesRenk}
+                            accessibilityRole="text"
+                            accessibilityLabel={
+                                toparlanmaModu && toparlanmaIlerleme
+                                    ? toparlanmaEtiketi
+                                    : undefined
+                            }
+                        />
+                        <Text className="font-bold text-sm" style={{ color: atesRenk }}>
+                            {sayili(m.seriGun, streakGun)}
+                        </Text>
+                    </View>
+                    {toparlanmaModu && toparlanmaIlerleme && (
+                        <Text
+                            style={{ color: '#f59e0b', fontSize: 10, fontWeight: '600', textAlign: 'center', marginTop: 1 }}
+                            accessibilityElementsHidden
+                        >
+                            🔄 {toparlanmaIlerleme.tamamlanan}/{toparlanmaIlerleme.hedef}
+                        </Text>
+                    )}
+                </TouchableOpacity>
+            </View>
         </View>
     );
 });

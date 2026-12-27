@@ -1,12 +1,6 @@
-/**
- * Namazda söylenen sözler ve anlam kapıları — SAF.
- *
- * Her gün tek söz: ana ekran, kutu ve gün sonu aynı sözü gösterir. Kayıt "hangi söz hangi gün görüldü"
- * kümesidir (`{ sozId: 'YYYY-MM-DD' }`), sayaç değil: cihazlar birleşince toplanır, gün kaçınca bir şey
- * silinmez. Kapı, bütün sözlerinin anlamı görülünce açılır.
- */
-import { aktifDil, bicim, metin } from '../dil/aktifDil';
-import { AN_TR, FATIHA_ANLAM_TR, SAHNE_TR } from '../data/fatihaKonusmasi';
+/** Namazda söylenen sözler (kedili kutu) — SAF: her gün tek söz, namazdaki yeri ve anlamıyla. */
+import { aktifDil, metin } from '../dil/aktifDil';
+import { AN_TR, FATIHA_ANLAM_TR } from '../data/namazSozuTurkce';
 import { ayetMeali } from '../icerik/nassDili';
 import { ANLAM_PARCALARI, OKUMALAR, type Satir } from '../rehber/okumalar';
 import { okunusSec } from '../rehber/okunus';
@@ -26,9 +20,6 @@ export interface NamazSozu {
   /** Ayet mealinin künyesi; dualarda yok. */
   kaynak?: string;
 }
-
-/** Görülen sözler: söz → ilk görüldüğü namaz günü. */
-export type GorulenSozler = Readonly<Record<string, string>>;
 
 type OkumaId = keyof typeof OKUMALAR;
 type DurusId = keyof ReturnType<typeof metin>['rehber']['sayfa']['ad'];
@@ -55,9 +46,8 @@ const FATIHA_AR = [
 
 const okunus = (ar: string, tr: string) => okunusSec(aktifDil(), metin().rehber.sayfa.secim.anlam, ar, tr);
 
-/** Kapı adı [Türkçe, Arapça]; öbür dillerde Arapçadan o dilin yazısıyla (rehberdeki okuma adlarının yolu). */
-const okumaAdi = (tr: string, ar: string) => okunus(ar, tr) || ar;
-const fatihaAdi = () => okumaAdi('Fâtiha', 'اَلْفَاتِحَةُ');
+/** Öbür dillerde Arapçadan o dilin yazısıyla (rehberdeki okuma adlarının yolu). */
+const fatihaAdi = () => okunus('اَلْفَاتِحَةُ', 'Fâtiha') || 'اَلْفَاتِحَةُ';
 
 function duaSozu(kapi: KapiId, id: OkumaId, durus: DurusId): NamazSozu {
   const sayfa = metin().rehber.sayfa;
@@ -97,89 +87,16 @@ export function namazSozleri(): NamazSozu[] {
   );
 }
 
-export function kapiAdi(kapi: KapiId): string {
-  const ad = metin().rehber.sayfa.ad;
-  switch (kapi) {
-    case 'secde': return ad.tekSecde;
-    case 'ruku': return ad.ruku;
-    case 'dua': return ad.dua;
-    case 'baslangic': return ad.tekbir;
-    case 'fatiha': return fatihaAdi();
-    case 'tahiyyat': return okumaAdi('Tahiyyat', 'اَلتَّحِيَّاتُ');
-    case 'salavat': return okumaAdi('Salavat', 'اَلصَّلَوَاتُ');
-    case 'selam': return okumaAdi('Selam', 'اَلسَّلَامُ');
-  }
-}
-
-/** Günün sözü: o gün görülen; yoksa sıradaki görülmemiş; hepsi görüldüyse güne göre döner. */
-export function gununSozu(sozler: readonly NamazSozu[], gorulen: GorulenSozler, gunIso: string): NamazSozu {
-  const gunNo = Math.floor(Date.parse(`${gunIso}T00:00:00Z`) / 86_400_000);
-  return (
-    sozler.find((s) => gorulen[s.id] === gunIso) ??
-    sozler.find((s) => !gorulen[s.id]) ??
-    sozler[gunNo % sozler.length]
-  );
-}
-
 export type KutuSozu = Pick<NamazSozu, 'an' | 'anlam'>;
 
-/**
- * Kutunun sözleri: dünden başlayarak `gunSayisi` günün sözü. Uygulama açılmasa da kutuda söz değişsin
- * diye bugünden sonraki günler, önceki günün sözü görülmüş sayılarak seçilir.
- * shortcut: uygulama günlerce açılmazsa açılışta sıradaki söze dönülür, kutuda görülen kapıyı açmaz.
- */
-export function kutuSozleri(
-  gorulen: GorulenSozler,
-  bugunIso: string,
-  gunSayisi: number,
-): Record<string, KutuSozu> {
+/** Kedili kutunun sözleri: dünden başlayarak `gunSayisi` günün sözü, güne göre sırayla döner (kayıt tutulmaz). */
+export function kutuSozleri(bugunIso: string, gunSayisi: number): Record<string, KutuSozu> {
   const sozler = namazSozleri();
-  const sonuc: Record<string, KutuSozu> = {};
-  let sayilan = gorulen;
-  for (let i = -1; i < gunSayisi - 1; i++) {
-    const gun = gunEkle(bugunIso, i);
-    const soz = gununSozu(sozler, sayilan, gun);
-    sonuc[gun] = { an: soz.an, anlam: soz.anlam };
-    if (i >= 0) sayilan = { [soz.id]: gun, ...sayilan };
-  }
-  return sonuc;
-}
-
-export interface Kapi {
-  id: KapiId;
-  ad: string;
-  sozler: NamazSozu[];
-  gorulen: number;
-  acik: boolean;
-}
-
-export function kapilariHesapla(sozler: readonly NamazSozu[], gorulen: GorulenSozler): Kapi[] {
-  return KAPI_SIRASI.flatMap((id) => {
-    const benim = sozler.filter((s) => s.kapi === id);
-    if (benim.length === 0) return [];
-    const n = benim.filter((s) => gorulen[s.id]).length;
-    return [{ id, ad: kapiAdi(id), sozler: benim, gorulen: n, acik: n === benim.length }];
-  });
-}
-
-/** Kapılar bölümünün adı (İlerleme) ve başlık düğmesinin okunan adı. */
-export const sozlerBasligi = (): string =>
-  aktifDil() === 'tr' ? SAHNE_TR.baslik : metin().rehber.sayfa.secim.anlam;
-
-/** Gün kaçınca ana ekranın sahnesi: suçlama ve sayı yok, sıradaki vakit var. */
-export function gunKactiMetni(vakitAdi: string): Pick<NamazSozu, 'an' | 'anlam' | 'okunus'> {
-  const sirada = bicim(metin().rehber.sayfa.sirada, { bolum: vakitAdi });
-  return aktifDil() === 'tr'
-    ? { an: SAHNE_TR.dunEksik, anlam: SAHNE_TR.kapiAcik, okunus: sirada }
-    : { an: metin().gununAyeti.sayfa.dun, anlam: sirada, okunus: '' };
-}
-
-/** Diskten ya da yedekten gelen kayıt: yalnız "söz: gün" çiftleri kalır. */
-export function gorulenleriNormalize(ham: unknown): Record<string, string> {
-  if (!ham || typeof ham !== 'object' || Array.isArray(ham)) return {};
   return Object.fromEntries(
-    Object.entries(ham as Record<string, unknown>).filter(
-      (c): c is [string, string] => /^[a-zA-Z0-9]{1,32}$/.test(c[0]) && typeof c[1] === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(c[1]),
-    ),
+    Array.from({ length: gunSayisi }, (_, i) => {
+      const gun = gunEkle(bugunIso, i - 1);
+      const { an, anlam } = sozler[Math.floor(Date.parse(`${gun}T00:00:00Z`) / 86_400_000) % sozler.length];
+      return [gun, { an, anlam }];
+    }),
   );
 }

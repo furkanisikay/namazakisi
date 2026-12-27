@@ -56,11 +56,10 @@ export class SeriSayacBildirimServisi extends SayacBildirimTemeli {
       kanalAdi: metin().sayac.seri.kanal,
       kanalAciklamasi: metin().sayac.seri.kanalAciklama,
       // IBADETE CAGRI kaydi: "sen" + emir kipi (AGENTS.md bilincli istisnasi).
-      // Seri kaygısı değil gün hatırlatılır: gün sonu bildirimiyle aynı başlık.
-      countdownBaslik: metin().bildirim.gunSonu.baslik,
-      // Serinin dayandığı hadis (issue #72) genişletilmiş görünümde görünür;
+      countdownBaslik: metin().sayac.seri.baslik,
+      // Serinin dayandığı hadis (issue #72) genişletilmiş görünümde ikinci satırdır;
       // native taraf {time}/⏱️'i ayıklayıp kalanı açıklama alanına yazar.
-      countdownBodyTemplate: `${hadisGosterilir() ? `«${SERI_SOZU.metin}» (Buhârî)\n` : ''}⏱️ {time}`,
+      countdownBodyTemplate: `${metin().sayac.seri.govde}\n${hadisGosterilir() ? `«${SERI_SOZU.metin}» (Buhârî)\n` : ''}⏱️ {time}`,
       themeType: 'seri',
       // Hedefte kaybolmali: chronometer sifiri gecince YUKARI sayar ve kullanici
       // "gun bitti" yerine artan bir sayac gorur.

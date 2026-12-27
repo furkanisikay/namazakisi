@@ -13,7 +13,7 @@ const FARZLAR = [['sabah', 'imsak'], ['ogle', 'ogle'], ['cuma', 'ogle'], ['ikind
 
 const bayram = (k: { latitude: number; longitude: number } | null, gun: string) => k && bayramNamaziSaati({ lat: k.latitude, lng: k.longitude }, gun);
 
-export async function siradakiNamaziBul(kadin: boolean): Promise<{ id: NamazId; gun: string; saat?: string; tesrik: NamazId[] } | null> {
+export async function siradakiNamaziBul(kadin: boolean): Promise<{ id: NamazId; gun: string; saat?: string; saatler: Partial<Record<NamazId, string>>; tesrik: NamazId[] } | null> {
   const servis = NamazVaktiHesaplayiciServisi.getInstance();
   const suan = servis.getSuankiVakitBilgisi();
   const vakitler = (iso: string) => servis.getGunlukVakitler(ISOTarihiDateNesnesiNeCevir(iso));
@@ -27,5 +27,9 @@ export async function siradakiNamaziBul(kadin: boolean): Promise<{ id: NamazId; 
   const tesrikli = ([, vakit]: readonly [NamazId, string]) => tesrikVaktiMi(s.ertesiGun && vakit === s.vakit ? gunEkle(gun, 1) : gun, vakit);
   const tesrik = diyanetTakvimiMi() ? FARZLAR.filter(tesrikli).map(([namaz]) => namaz) : [];
   const iki = (n: number) => String(n).padStart(2, '0');
-  return { id: s.id, gun, saat: giris ? `${iki(giris.getHours())}:${iki(giris.getMinutes())}` : undefined, tesrik };
+  const yaz = (z: Date) => `${iki(z.getHours())}:${iki(z.getMinutes())}`;
+  // seçicideki beş vaktin saati: sıradaki namazın günü
+  const gunun = vakitler(s.ertesiGun ? gunEkle(gun, 1) : gun);
+  const saatler = gunun ? Object.fromEntries(FARZLAR.map(([namaz, vakit]) => [namaz, yaz(gunun[vakit])])) : {};
+  return { id: s.id, gun, saat: giris ? yaz(giris) : undefined, saatler, tesrik };
 }

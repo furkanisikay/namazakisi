@@ -18,6 +18,7 @@ import {
     konumDegisimBildirimMetni,
 } from '../../core/konum/konumDegisimBildirimi';
 import { konumKarti } from '../../core/bildirim/bildirimKarti';
+import { iosGorunusu } from './iosBildirimGorunusu';
 import { Logger } from '../../core/utils/Logger';
 import { metin } from '../../core/dil/aktifDil';
 
@@ -45,11 +46,11 @@ export async function konumDegisimBildirimiGonder(yeniAdres: KonumAdiGirdisi): P
     try {
         if (android) await kanaliGarantile();
         const { baslik, govde } = konumDegisimBildirimMetni(yeniAdres);
+        const kart = () => konumKarti(konumAdiMetni(yeniAdres));
         await Notifications.scheduleNotificationAsync({
             content: {
-                title: baslik,
-                body: govde,
-                data: { tip: 'konum_degisti', ...(android ? { kart: konumKarti(konumAdiMetni(yeniAdres)) } : {}) },
+                ...(android ? { title: baslik, body: govde } : iosGorunusu(baslik, govde, kart)),
+                data: { tip: 'konum_degisti', ...(android ? { kart: kart() } : {}) },
             },
             // iOS'ta kanal yok: anında gönderim (bölge takibi iPhone'da da arka planda çalışır).
             trigger: android ? { channelId: KANAL_ID } : null,

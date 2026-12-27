@@ -5,18 +5,18 @@ describe('durumSec', () => {
         expect(durumSec([])).toEqual({ birincil: null, gizlenenler: [] });
     });
 
-    it('kerahat > muhafız > ramazanHazirlik > seferîlik; girdi sırası önemsiz', () => {
-        expect(durumSec(['seferilik', 'ramazanHazirlik', 'muhafiz', 'kerahat'])).toEqual({
+    it('kerahat > muhafız > toparlanma > seferîlik; girdi sırası önemsiz', () => {
+        expect(durumSec(['seferilik', 'toparlanma', 'muhafiz', 'kerahat'])).toEqual({
             birincil: 'kerahat',
-            gizlenenler: ['muhafiz', 'ramazanHazirlik', 'seferilik'],
+            gizlenenler: ['muhafiz', 'toparlanma', 'seferilik'],
         });
-        expect(durumSec(['seferilik', 'ramazanHazirlik'])).toEqual({ birincil: 'ramazanHazirlik', gizlenenler: ['seferilik'] });
+        expect(durumSec(['seferilik', 'toparlanma'])).toEqual({ birincil: 'toparlanma', gizlenenler: ['seferilik'] });
     });
 
-    it('kurulum onarımı muhafızın ardında, seferîliğin önündedir', () => {
-        expect(durumSec(['ramazanHazirlik', 'kurulum', 'seferilik'])).toEqual({
+    it('kurulum onarımı muhafızın ardında, toparlanmanın önündedir', () => {
+        expect(durumSec(['toparlanma', 'kurulum', 'seferilik'])).toEqual({
             birincil: 'kurulum',
-            gizlenenler: ['ramazanHazirlik', 'seferilik'],
+            gizlenenler: ['toparlanma', 'seferilik'],
         });
         expect(durumSec(['kurulum', 'muhafiz'])).toEqual({ birincil: 'muhafiz', gizlenenler: ['kurulum'] });
     });

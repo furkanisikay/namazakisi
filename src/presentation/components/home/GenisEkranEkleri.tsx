@@ -2,7 +2,7 @@
  * "Bu hafta" paneli — tablet / iPad geniş düzenin ana sayfa eki.
  *
  * Yatayda üçüncü sütundur, dikeyde vakit kartının altına iner (`GunSayfasiDuzeni`).
- * Tek kart, içinde dört bölüm (dolgu kart yığını değil): haftanın günleri,
+ * Tek kart, içinde dört bölüm (dolgu kart yığını değil): seri + haftanın günleri,
  * kılma oranı, kaza özeti, yarının vakitleri. Telefonda HİÇ çizilmez.
  *
  * PERFORMANS: ana ekran saniyede bir çizilir; panel `React.memo`'dur ve yalnız dize/sayı
@@ -22,6 +22,7 @@ import { useAppDispatch, useAppSelector } from '../../store/hooks';
 import { bicim, sayili, sayiYaz } from '../../../core/dil/aktifDil';
 import { useMetin } from '../../hooks/useMetin';
 import { kazaVerileriniYukle } from '../../store/kazaSlice';
+import { seriOzetiSelector } from '../../store/seriSlice';
 
 interface Props {
     lat: number | undefined;
@@ -72,6 +73,7 @@ export const BuHaftaPaneli: React.FC<Props> = React.memo(({ lat, lng, gunTarihiI
     const m = useMetin().anaEkran.genis;
     const dispatch = useAppDispatch();
     const navigation = useNavigation<{ navigate: (ad: string) => void }>();
+    const mevcutSeri = useAppSelector((s) => (s.seri ? seriOzetiSelector(s).mevcutSeri : 0));
     const kaza = useAppSelector((s) => s.kaza?.kazaDurumu ?? null);
     const [kilinanlar, setKilinanlar] = React.useState<Record<string, number>>({});
 
@@ -115,7 +117,13 @@ export const BuHaftaPaneli: React.FC<Props> = React.memo(({ lat, lng, gunTarihiI
                 uzat && stil.uzananKart,
             ]}
         >
-            <Bolum ikon="calendar-week" baslik={m.buHafta} ilk uzat={uzat}>
+            <Bolum ikon="fire" baslik={m.buHafta} ilk uzat={uzat}>
+                <View className="flex-row items-baseline gap-2 mb-4" accessible accessibilityLabel={sayili(m.seriErisim, mevcutSeri)}>
+                    <Text style={[stil.buyukSayi, { color: renkler.metin }]}>{mevcutSeri}</Text>
+                    <Text className="text-base" style={{ color: renkler.metinIkincil }}>
+                        {sayili(m.seriEtiketi, mevcutSeri)}
+                    </Text>
+                </View>
                 {/* Haftanın günleri: her gün beş kutucuk (beş vakit), aşağıdan yukarı dolar. */}
                 <View className="flex-row justify-between">
                     {hafta.gunler.map((g) => (
@@ -204,6 +212,7 @@ const stil = StyleSheet.create({
     bolum: { paddingHorizontal: 24, paddingVertical: 20 },
     uzanan: { flexGrow: 1, justifyContent: 'center' },
     uzananKart: { flexGrow: 1 },
+    buyukSayi: { fontSize: 44, lineHeight: 50, fontWeight: '800' },
     kutuSutunu: { gap: 3 },
     kutu: { width: 22, height: 8, borderRadius: 3 },
 });

@@ -4,11 +4,18 @@ appId: com.furkanisikay.namazakisi
 ---
 - launchApp:
     stopApp: true
-# Ana ekran capasi: basliktaki anlam kapisi dugmesi.
+# Ana ekran capasi: header'daki seri dugmesi ("Seri: N gün"; toparlanmada "Toparlanma modu: …"). Kıble Dalga 4'ten
+# beri sekmedir; header'daki "Kıble yönünü bul" kisayolu kalkti.
 - extendedWaitUntil:
-    visible:
-      id: "baslik-kapi"
+    visible: "(Seri|Toparlanma modu|Streak|Recovery mode): .*"
     timeout: 90000
+- repeat:
+    while:
+      visible:
+        id: "kutlama-devam"
+    commands:
+      - tapOn:
+          id: "kutlama-devam"
 
 - tapOn: "(Kaza|Qada)"
 - waitForAnimationToEnd:

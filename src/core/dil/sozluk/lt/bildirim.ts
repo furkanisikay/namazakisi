@@ -57,7 +57,7 @@ export const bildirim: Sozluk['bildirim'] = {
     otoEkle: 'Jei nepažymėsite, pasibaigus maldos dienai jos bus įtrauktos į praleistas.',
   },
   gunSonu: {
-    baslik: 'Diena neužbaigta',
+    baslik: 'Diena neužbaigta · serija',
     tekBaslik: '{gun} · nepažymėta: {vakit}',
     govde: 'Jei atlikote, pažymėkite. Terminas: Dhuhr pradžia.',
   },

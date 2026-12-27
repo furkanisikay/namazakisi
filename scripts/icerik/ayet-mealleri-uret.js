@@ -210,7 +210,7 @@ const BASLIKLAR = { 'User-Agent': 'Mozilla/5.0 (namazakisi icerik uretici)' };
 /** Havuzlarda geçen ayetler: [sûre, ayet]. Yeni ayet eklerken buraya ekleyip betiği koş. */
 const AYETLER = [
   [2, 153], [2, 238], [4, 103], [11, 114], [29, 45], [62, 9],
-  // Fâtiha: ana ekranda gösterilen namaz sözleri (`core/namazSozu`).
+  // Fâtiha: kedili kutudaki namaz sözleri (`core/namazSozu`).
   [1, 2], [1, 3], [1, 4], [1, 5], [1, 6], [1, 7],
 ];
 
