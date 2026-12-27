@@ -110,6 +110,12 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
       },
     },
   },
+  an: {
+    namazda: 'Meldžiatės',
+    camide: 'Esate mečetėje',
+    baslik: 'Ypatingos akimirkos',
+    durumYazisi: 'Būsenos tekstas',
+  },
   onay: {
     baslik: 'Jūsų ekrano fonas pasikeis',
     metin:

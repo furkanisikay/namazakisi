@@ -114,6 +114,12 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
       },
     },
   },
+  an: {
+    namazda: 'تاسو په لمانځه کې یاست',
+    camide: 'تاسو په جومات کې یاست',
+    baslik: 'ځانګړې شېبې',
+    durumYazisi: 'د حالت متن',
+  },
   onay: {
     baslik: 'ستاسو د سکرین شالید به بدل شي',
     metin:

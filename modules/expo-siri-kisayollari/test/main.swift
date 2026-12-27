@@ -958,6 +958,13 @@ struct DuvarOrnekAyar: Decodable {
     let sus: Sus
     let foto: Foto
     let saatAlani: [Double]?
+    struct An: Decodable {
+        let acik: Bool
+        let durum: Bool
+        let kilitY: Double?
+        let anaY: Double?
+    }
+    let an: An
 
     var ayar: DuvarAyari {
         DuvarAyari(
@@ -968,7 +975,8 @@ struct DuvarOrnekAyar: Decodable {
                 dosya: foto.dosya, karartma: foto.karartma, bulaniklik: foto.bulaniklik, x: foto.x, y: foto.y,
                 yakinlik: foto.yakinlik, okunurluk: foto.okunurluk
             ),
-            saatAlani: duvarBandi(saatAlani)
+            saatAlani: duvarBandi(saatAlani),
+            an: DuvarAnAyari(acik: an.acik, durum: an.durum, kilitY: an.kilitY, anaY: an.anaY)
         )
     }
 }
@@ -1135,6 +1143,82 @@ struct DuvarOrnek: Decodable {
     let okunurluk: [DuvarOrnekOkunurluk]
     let normalize: [DuvarOrnekNormalize]
     let saat: DuvarOrnekSaat
+    let an: DuvarOrnekAnlar
+}
+
+/// Ozel anlar (`an`): secim, sahne resminin yeri, yerlesim asamalari, durum yazisinin yeri.
+struct DuvarOrnekAnlar: Decodable {
+    struct Resim: Decodable {
+        let genislik: Double
+        let yukseklik: Double
+        let konuUst: Double
+    }
+    struct Durum: Decodable {
+        let boyut: Double
+        let satir: Double
+        let alt: Double
+        let renk: String
+    }
+    struct Secim: Decodable {
+        struct Hal: Decodable {
+            let namazda: Int64?
+            let camide: Int64?
+            let camideCuma: Bool
+        }
+        let simdi: Int64
+        let durum: Hal
+        let beklenen: String?
+    }
+    struct Yer: Decodable {
+        struct Kutu: Decodable {
+            let sol: Double
+            let ust: Double
+            let genislik: Double
+            let yukseklik: Double
+        }
+        let ekran: [Double]
+        let resim: Kutu
+        let konu: Double
+        let bantlar: [[Double]]
+    }
+    struct Asama: Decodable {
+        struct Beklenen: Decodable {
+            let arapca: Bool
+            let merkez: Double
+            let bantlar: [[Double]]
+            let dar: Bool
+        }
+        let arapca: Bool
+        let mealVar: Bool
+        let merkez: Double
+        let bantlar: [[Double]]
+        let adimlar: [Double]
+        let darBantlar: [[Double]]
+        let beklenen: [Beklenen]
+    }
+    struct DurumYeri: Decodable {
+        let merkez: Double
+        let yukseklik: Double
+        let bantlar: [[Double]]
+        let ust: Double
+        let alt: Double
+        let beklenen: Double?
+    }
+    struct Degme: Decodable {
+        let alt: Double
+        let konu: Double
+        let beklenen: Bool
+    }
+    let resim: Resim
+    let perde: Double
+    let durum: Durum
+    let darAdimlar: [Double]
+    let pencereler: DuvarJson
+    let secim: [Secim]
+    let yer: [Yer]
+    let asama: [Asama]
+    let durumYeri: [DurumYeri]
+    let degme: [Degme]
 }
 
 func yakinMi(_ a: Double, _ b: Double, _ ad: String, tolerans: Double = 1e-6) {
@@ -1199,6 +1283,72 @@ for o in duvarOrnek.cisim {
         "duvar: cisimKonumuSec \(o.gok) kutu=\(String(describing: o.kutu))"
     )
 }
+
+let anOrnek = duvarOrnek.an
+esitMi(
+    [anOrnek.resim.genislik, anOrnek.resim.yukseklik, anOrnek.resim.konuUst, anOrnek.perde],
+    [DuvarAnlari.resimGenislik, DuvarAnlari.resimYukseklik, DuvarAnlari.konuUst, DuvarAnlari.perde], "an: resim ve perde"
+)
+esitMi(
+    [anOrnek.durum.boyut, anOrnek.durum.satir, anOrnek.durum.alt], [DuvarAnlari.durumBoyut, DuvarAnlari.durumSatir, DuvarAnlari.durumAlt],
+    "an: durum yazisi olculeri"
+)
+esitMi(DuvarAnlari.durumRenk, anOrnek.durum.renk, "an: durum yazisi rengi")
+esitMi(DuvarAnlari.darAdimlar, anOrnek.darAdimlar, "an: dar adimlar")
+let anPencereleri = DuvarAnlari.pencerelerCoz(anOrnek.pencereler)
+esitMi(anPencereleri.count, 4, "an: pencereler cozulur")
+for o in anOrnek.secim {
+    let hal = DuvarAnDurumu(namazda: o.durum.namazda, camide: o.durum.camide, camideCuma: o.durum.camideCuma)
+    esitMi(DuvarAnlari.sec(o.simdi, anPencereleri, hal)?.rawValue, o.beklenen, "an: secim \(o)")
+}
+func bantlariKarsilastir(_ g: [DuvarBandi], _ b: [[Double]], _ ad: String) {
+    esitMi(g.count, b.count, "\(ad) sayi")
+    for (x, y) in zip(g, b) {
+        yakinMi(x.ust, y[0], "\(ad) ust")
+        yakinMi(x.alt, y[1], "\(ad) alt")
+    }
+}
+let anBantlari = (duvarOrnek.izinliBantlar["android"]?["kilit"] ?? []) + (duvarOrnek.izinliBantlar["ios"]?["kilit"] ?? [])
+for o in anOrnek.yer {
+    let ad = "an: yer \(o.ekran)"
+    let yer = DuvarAnlari.resimYeri(o.ekran[0], o.ekran[1])
+    yakinMi(yer.x, o.resim.sol, "\(ad) sol")
+    yakinMi(yer.y, o.resim.ust, "\(ad) ust")
+    yakinMi(yer.genislik, o.resim.genislik, "\(ad) genislik")
+    yakinMi(yer.yukseklik, o.resim.yukseklik, "\(ad) yukseklik")
+    yakinMi(DuvarAnlari.konuUstu(o.ekran[0], o.ekran[1]), o.konu, "\(ad) konu")
+    bantlariKarsilastir(DuvarAnlari.konuUstuBantlar(anBantlari.compactMap(duvarBandi), o.konu), o.bantlar, ad)
+}
+for o in anOrnek.asama {
+    let g = DuvarAnlari.asamalar(
+        arapca: o.arapca, mealVar: o.mealVar, merkez: o.merkez, bantlar: o.bantlar.compactMap(duvarBandi),
+        darBantlar: o.darBantlar.compactMap(duvarBandi)
+    )
+    esitMi(g.map { $0.arapca }, o.beklenen.map { $0.arapca }, "an: asama arapca")
+    for (x, y) in zip(g, o.beklenen) {
+        yakinMi(x.merkez, y.merkez, "an: asama merkez")
+        bantlariKarsilastir(x.bantlar, y.bantlar, "an: asama bantlari")
+        let adimlar = y.dar ? anOrnek.darAdimlar : o.adimlar
+        esitMi(x.adimlar.count, adimlar.count, "an: asama adim sayisi")
+        for (a, b) in zip(x.adimlar, adimlar) { yakinMi(a, b, "an: asama adimi") }
+    }
+}
+for o in anOrnek.durumYeri {
+    let g = DuvarAnlari.durumYeri(o.merkez, o.yukseklik, o.bantlar.compactMap(duvarBandi), ayetUst: o.ust, ayetAlt: o.alt)
+    esitMi(g == nil, o.beklenen == nil, "an: durumYeri var mi \(o)")
+    if let g, let b = o.beklenen { yakinMi(g, b, "an: durumYeri \(o)") }
+}
+for o in anOrnek.degme { esitMi(DuvarAnlari.konuyaDegiyor(o.alt, o.konu), o.beklenen, "an: konuya degme \(o.alt)") }
+
+// Yukten cozme: secilen an, ayar kapali, icerik yok.
+func anEki(_ duvar: String, _ icerik: String = #""namazda":{"ar":"a","kisaKunye":"k","durum":"d"}"#) -> GununAyetiDuvarEki {
+    GununAyetiKarari.duvarEki(#"{"duvar":\#(duvar),"anlar":{"icerik":{\#(icerik)},"pencereler":[{"an":"cuma","bas":10,"bit":20}]}}"#)
+}
+let namazdaHali = DuvarAnDurumu(namazda: .max)
+esitMi(DuvarAnlari.etkin(anEki("{}"), simdiMs: 5, durum: namazdaHali)?.durum, "d", "an: namazda icerigi")
+esitMi(DuvarAnlari.etkin(anEki("{}"), simdiMs: 5, durum: DuvarAnDurumu()), nil, "an: pencere disi")
+esitMi(DuvarAnlari.etkin(anEki("{}"), simdiMs: 15, durum: namazdaHali), nil, "an: cumanin icerigi yoksa gunun ayeti")
+esitMi(DuvarAnlari.etkin(anEki(#"{"an":{"acik":false}}"#), simdiMs: 5, durum: namazdaHali), nil, "an: ayar kapali")
 
 for o in duvarOrnek.okunurluk {
     let k = DuvarTasarimi.okunurlukKarari(o.parlaklik)

@@ -83,6 +83,15 @@ def enableMinifyInReleaseBuilds = (findProperty('android.enableMinifyInReleaseBu
  */
 def jscFlavor = 'io.github.react-native-community:jsc-android:2026004.+'
 
+// Duvar kâğıdının an sahneleri (tek kaynak: depo kökündeki assets/duvar-anlar) APK'ya
+// `duvar-anlar/<ad>.webp` olarak girer; uygulama kapalıyken native çizici oradan okur.
+def duvarAnlariHedefi = new File(buildDir, "generated/duvar-anlari")
+
+tasks.register("duvarAnlariniKopyala", Copy) {
+    from(new File(projectDir, "../../assets/duvar-anlar")) { include "*.webp" }
+    into new File(duvarAnlariHedefi, "duvar-anlar")
+}
+
 android {
     ndkVersion rootProject.ext.ndkVersion
 
@@ -129,6 +138,11 @@ android {
             useLegacyPackaging enableLegacyPackaging.toBoolean()
         }
     }
+    sourceSets {
+        main {
+            assets.srcDirs += [duvarAnlariHedefi]
+        }
+    }
     androidResources {
         ignoreAssetsPattern '!.svn:!.git:!.ds_store:!*.scc:!CVS:!thumbs.db:!picasa.ini:!*~'
     }
@@ -142,6 +156,8 @@ android {
         }
     }
 }
+
+preBuild.dependsOn("duvarAnlariniKopyala")
 
 // Apply static values from `gradle.properties` to the `android.packagingOptions`
 // Accepts values in comma delimited lists, example:

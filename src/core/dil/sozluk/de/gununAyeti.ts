@@ -111,6 +111,12 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
       },
     },
   },
+  an: {
+    namazda: 'Sie sind im Gebet',
+    camide: 'Sie sind in der Moschee',
+    baslik: 'Besondere Momente',
+    durumYazisi: 'Statustext',
+  },
   onay: {
     baslik: 'Ihr Hintergrundbild wird sich ändern',
     metin:

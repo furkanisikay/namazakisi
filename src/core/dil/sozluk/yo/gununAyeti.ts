@@ -108,6 +108,12 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
       },
     },
   },
+  an: {
+    namazda: 'Ẹ wà nínú ìrun',
+    camide: 'Ẹ wà ní mọ́sálásí',
+    baslik: 'Àwọn àkókò pàtàkì',
+    durumYazisi: 'Ọ̀rọ̀ ipò',
+  },
   onay: {
     baslik: 'Àwòrán ìbòjú yín yóò yí padà',
     metin:

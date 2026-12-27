@@ -16,6 +16,7 @@ import type { GUNUN_AYETI_KAYNAKLARI, MealDili } from '../data/gununAyetiHavuzu'
 import { AYET_MEAL_PAKETLERI, ayetTemelPaketi } from '../data/ayetPaketi';
 import { paketiAc } from '../dil/paketAc';
 import { sureAdiTr } from '../data/sureAdlari';
+import type { DuvarAni } from './duvarAnlari';
 
 /** Verilen takvim gününün imsakı; kaynak yoksa `null` (yapısal: `ImsakSaglayici`). */
 export type ImsakKaynagi = (tarih: Date) => Date | null;
@@ -58,6 +59,9 @@ type AyetKaynaklari = typeof GUNUN_AYETI_KAYNAKLARI;
 interface AyetTemeli {
   kaynaklar: AyetKaynaklari;
   kayitlar: readonly GununAyetiKaydi[];
+  /** Duvar kâğıdı anlarının ayetleri (`data/anAyetleri.ts`); günün ayeti havuzuna girmez. */
+  anlar: Readonly<Record<DuvarAni, GununAyetiKaydi>>;
+  anSurumleri: Readonly<Record<string, string>>;
 }
 let temel: AyetTemeli | null = null;
 function ayetTemeli(): AyetTemeli {
@@ -130,9 +134,18 @@ export interface GununAyetiGorunumu {
 }
 
 export function gununAyetiGorunumu(kayit: GununAyetiKaydi, dil: DilKodu = aktifDil()): GununAyetiGorunumu {
+  return gorunumKur(kayit, dil, ayetMealiOku(kayit, dil), mealDiliMi(dil) ? ayetTemeli().kaynaklar.mealler[dil] : null);
+}
+
+/** Duvar kâğıdı anının ayeti; o dilde meali yoksa yalnız Arapça. */
+export function anAyetiGorunumu(an: DuvarAni, dil: DilKodu = aktifDil()): GununAyetiGorunumu {
+  const t = ayetTemeli();
+  const meal = mealDiliMi(dil) ? (mealHaritasi(dil)[`an:${an}`] ?? null) : null;
+  return gorunumKur(t.anlar[an], dil, meal, meal !== null && mealDiliMi(dil) ? { baslik: t.kaynaklar.mealler[dil].baslik, surum: t.anSurumleri[dil] } : null);
+}
+
+function gorunumKur(kayit: GununAyetiKaydi, dil: DilKodu, meal: string | null, kunye: { baslik: string; surum: string } | null): GununAyetiGorunumu {
   const m = sozluk(dil).gununAyeti;
-  const kunye = mealDiliMi(dil) ? ayetTemeli().kaynaklar.mealler[dil] : null;
-  const meal = ayetMealiOku(kayit, dil);
   // QuranEnc mealleri ve yayımcı başlığı Kiril olabilir (uz, kk): dilin gösterilen yazısına çevrilir (`core/dil/yazi`).
   const yayimci = kunye ? { yayimci: yaziyaCevir(kunye.baslik, dil), surum: kunye.surum } : null;
   return {

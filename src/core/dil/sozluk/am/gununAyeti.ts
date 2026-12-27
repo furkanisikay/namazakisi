@@ -108,6 +108,12 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
       },
     },
   },
+  an: {
+    namazda: 'ሶላት ላይ ነዎት',
+    camide: 'መስጂድ ውስጥ ነዎት',
+    baslik: 'ልዩ ጊዜያት',
+    durumYazisi: 'የሁኔታ ጽሑፍ',
+  },
   onay: {
     baslik: 'የግድግዳ ምስልዎ ይቀየራል',
     metin:

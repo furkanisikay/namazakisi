@@ -8,6 +8,7 @@ import { Coordinates } from 'adhan';
 import { aktifDil, sozluk } from '../dil/aktifDil';
 import type { DilKodu } from '../dil/diller';
 import { aktifPrayerTimes } from '../vakit/aktifHesap';
+import { anAyariNormalize, anIcerikleri, VARSAYILAN_AN, type AnIcerigi, type AnPenceresi, type DuvarAnAyari, type DuvarAni } from './duvarAnlari';
 import { aktifNamazGunu, gununAyetiPlani, type GununAyetiPlanKaydi, type ImsakKaynagi } from './gununAyeti';
 import {
   DUVAR_GOKLERI,
@@ -52,6 +53,8 @@ export interface DuvarKagidiAyari {
   foto: DuvarFotoAyari;
   /** Kilit ekranında saatin kapladığı alan (bu cihazda ölçülen/ayarlanan); `null` = platform varsayılanı. */
   saatAlani: SaatAlani | null;
+  /** Namazda, camide, cuma, iftar, bayram sahneleri ve durum yazısı (`duvarAnlari.ts`). */
+  an: DuvarAnAyari;
 }
 
 export const VARSAYILAN_DUVAR_AYARI: DuvarKagidiAyari = {
@@ -65,6 +68,7 @@ export const VARSAYILAN_DUVAR_AYARI: DuvarKagidiAyari = {
   sus: VARSAYILAN_SUS,
   foto: VARSAYILAN_FOTO,
   saatAlani: null,
+  an: VARSAYILAN_AN,
 };
 
 const YERLER: readonly DuvarYeri[] = ['kilit', 'ana', 'ikisi'];
@@ -73,10 +77,11 @@ const ZEMINLER: readonly DuvarZemini[] = ['gece', 'kagit', 'palet', ...DUVAR_GOK
 /** Bozuk ya da eksik kayıt varsayılanla tamamlanır. */
 export function duvarAyariNormalize(ham: unknown): DuvarKagidiAyari {
   const k = (ham && typeof ham === 'object' ? ham : {}) as Partial<Record<keyof DuvarKagidiAyari, unknown>>;
+  const zemin = ZEMINLER.includes(k.zemin as DuvarZemini) ? (k.zemin as DuvarZemini) : VARSAYILAN_DUVAR_AYARI.zemin;
   return {
     acik: k.acik === true,
     yer: YERLER.includes(k.yer as DuvarYeri) ? (k.yer as DuvarYeri) : VARSAYILAN_DUVAR_AYARI.yer,
-    zemin: ZEMINLER.includes(k.zemin as DuvarZemini) ? (k.zemin as DuvarZemini) : VARSAYILAN_DUVAR_AYARI.zemin,
+    zemin,
     arapca: k.arapca === true,
     paletRenk:
       typeof k.paletRenk === 'string' && /^#[0-9A-Fa-f]{6}$/.test(k.paletRenk) ? k.paletRenk : VARSAYILAN_DUVAR_AYARI.paletRenk,
@@ -85,6 +90,8 @@ export function duvarAyariNormalize(ham: unknown): DuvarKagidiAyari {
     sus: susAyariNormalize(k.sus),
     foto: fotoAyariNormalize(k.foto),
     saatAlani: saatAlaniNormalize(k.saatAlani),
+    // Kendi fotoğrafını seçmiş eski kayıtta anlar kapalı gelir: fotoğrafın yerine sormadan sahne konmaz.
+    an: anAyariNormalize(k.an ?? { acik: zemin !== 'foto' }),
   };
 }
 
@@ -96,6 +103,8 @@ export interface GununAyetiYuku {
   duvar: DuvarKagidiAyari;
   /** Vakit gökleri (tek kaynak `duvarTasarimi.GOK_SAHNELERI`); native sanatı yeniden tanımlamaz. */
   sahneler: Readonly<Record<DuvarGogu, GokSahnesi>>;
+  /** Anların ayeti ve durum yazısı ile saatle bilinen pencereler (`duvarAnlari.ts`). */
+  anlar: { icerik: Readonly<Record<DuvarAni, AnIcerigi>>; pencereler: readonly AnPenceresi[] };
 }
 
 /** Bir namaz gününün vakitleri; konum yoksa null (vakte uyan gök o gün kullanıcının seçtiği gökte kalır). */
@@ -138,7 +147,8 @@ export function gununAyetiYukuOlustur(
   duvar: DuvarKagidiAyari,
   dil: DilKodu = aktifDil(),
   gunSayisi = 14,
-  vakitler: VakitKaynagi = () => null
+  vakitler: VakitKaynagi = () => null,
+  anPencereleri: readonly AnPenceresi[] = []
 ): GununAyetiYuku {
   const m = sozluk(dil).gununAyeti;
   return {
@@ -152,5 +162,6 @@ export function gununAyetiYukuOlustur(
     }),
     duvar,
     sahneler: GOK_SAHNELERI,
+    anlar: { icerik: anIcerikleri(dil), pencereler: anPencereleri },
   };
 }

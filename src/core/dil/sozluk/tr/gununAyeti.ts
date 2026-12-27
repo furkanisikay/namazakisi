@@ -120,6 +120,13 @@ export const gununAyeti = {
       },
     },
   },
+  /** Duvar kâğıdı anları (`core/icerik/duvarAnlari.ts`). `namazda` ve `camide` kilit ekranındaki durum yazısıdır ("sen"). */
+  an: {
+    namazda: 'Namazdasın',
+    camide: 'Camidesin',
+    baslik: 'Özel anlar',
+    durumYazisi: 'Durum yazısı',
+  },
   onay: {
     baslik: 'Duvar kâğıdınız değişecek',
     metin:

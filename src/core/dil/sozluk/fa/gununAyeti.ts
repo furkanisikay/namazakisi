@@ -110,6 +110,12 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
       },
     },
   },
+  an: {
+    namazda: 'در نماز هستید',
+    camide: 'در مسجد هستید',
+    baslik: 'لحظه‌های ویژه',
+    durumYazisi: 'متن وضعیت',
+  },
   onay: {
     baslik: 'تصویر زمینهٔ شما عوض می‌شود',
     metin:
