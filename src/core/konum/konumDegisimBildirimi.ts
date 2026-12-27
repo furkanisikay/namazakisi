@@ -32,7 +32,7 @@ const adVarMi = (adres: KonumAdiGirdisi | null | undefined): adres is KonumAdiGi
  * - Eski ad bilinmiyorsa hayır: ilk konum alımı bir "değişiklik" değildir ve
  *   karşılaştıracak bir şey yoktur.
  * - Yeni ad çözülemediyse (ters coğrafi kodlama başarısız) hayır: kullanıcıya
- *   "Konumunuz güncellendi:" deyip yer adı veremeyiz.
+ *   "… vakitlerine geçildi" deyip yer adı veremeyiz.
  * - İlçe ya da il değiştiyse evet.
  */
 export function konumDegisimBildirimiGerekliMi(

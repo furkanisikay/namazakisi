@@ -62,7 +62,8 @@ describe('ozellik turu tohumu', () => {
         }
     });
 
-    it.each(VARYANTLAR as string[])('%s: her ayar okuma yolundan DEGISMEDEN ve ACIK gecer', async (varyant) => {
+    // `sahur` ve `sehir` öbür hatırlatmaları bilerek kapatır (panelde yalnız kendi bildirimi kalsın).
+    it.each((VARYANTLAR as string[]).filter((v) => v !== 'sahur' && v !== 'sehir'))('%s: her ayar okuma yolundan DEGISMEDEN ve ACIK gecer', async (varyant) => {
         const depo = ozellikTohumVerisi({ varyant });
         await yaz(depo);
         const ham = (anahtar: string) => JSON.parse(depo[anahtar]);

@@ -184,8 +184,15 @@ export function sahurBittiKarti(imsakMs: number): BildirimKarti {
   return { ust: `${metin().vakit.imsakVakti} ${saatYaz(imsakMs)}`, buyuk: soz?.baslik ?? kartSatiri(s.girdiBaslik), cumle: soz?.cumle ?? s.girdiGovde, gok: 'imsak', sekil: 'tan', omurDk: 10 };
 }
 
-export function konumKarti(yer: string): BildirimKarti {
-  return { ust: metin().konum.yenile.basarili, buyuk: yer, gok: 'ogle', sekil: 'konum' };
+/** [fark] şehir anının cümlesidir; kart kapalıyken de okunsun diye üst satıra yazılır. */
+export function konumKarti(yer: string, fark?: string): BildirimKarti {
+  const m = metin().konum;
+  return { ust: fark ?? m.yenile.basarili, buyuk: yer, ...(fark && { cumle: m.bildirim.govde }), gok: 'ogle', sekil: 'konum' };
+}
+
+/** Sahurun yanındaki sessiz teheccüd bildirimi. */
+export function sahurTeheccuduKarti(): BildirimKarti {
+  return { ust: metin().oruc.alarmAdi, buyuk: NAFILE_ADLARI.teheccud, gok: 'yatsi', sekil: 'teheccud' };
 }
 
 /** [seriSayisi] yalnız seri bu günün eksiğine bağlıysa verilir. */

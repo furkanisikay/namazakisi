@@ -3,7 +3,7 @@
  * iOS Simulator'deki uygulama kabina AsyncStorage verisi tohumlar.
  *
  * Kullanim:
- *   node scripts/simulator-tohumla.js "<uygulama veri kabi yolu>" <bundleId> [--varyant <ad>] [--tema acik|koyu]
+ *   node scripts/simulator-tohumla.js "<uygulama veri kabi yolu>" <bundleId> [--varyant <ad>] [--tema acik|koyu] [--boylam <derece>]
  *   (`--varyant` yoksa MAGAZA tohumu; varsa ozellik turu tohumu — bkz. ozellik-tohum-verisi.js)
  *   (yol: xcrun simctl get_app_container booted <bundleId> data)
  *
@@ -42,7 +42,7 @@ function depoDizininiBul() {
     return adaylar[0];
 }
 
-const depo = varyant ? ozellikTohumVerisi({ varyant, tema: secenek('tema') || 'acik' }) : tohumVerisi();
+const depo = varyant ? ozellikTohumVerisi({ varyant, tema: secenek('tema') || 'acik', boylam: secenek('boylam') ? Number(secenek('boylam')) : undefined }) : tohumVerisi();
 const dizin = depoDizininiBul();
 fs.mkdirSync(dizin, { recursive: true });
 fs.writeFileSync(path.join(dizin, 'manifest.json'), JSON.stringify(depo), 'utf8');

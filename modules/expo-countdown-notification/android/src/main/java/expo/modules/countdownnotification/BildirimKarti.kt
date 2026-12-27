@@ -84,7 +84,7 @@ object BildirimKarti {
         val ustler = listOf(kart.ust, kart.ustDar).map { rakamlariYerellestir(it, sifir) }
         val ustPuntolari = if (genis) listOf(15f, 13f, 12f, 10.5f) else listOf(12f, 10.5f, 9f)
         val (ust, ustSp) = ustler.flatMap { u -> ustPuntolari.map { u to it } }
-            .firstOrNull { (u, sp) -> olcu.satir(u, sp, olcu.alanDp - if (genis) 32 else 108, kalin = true) <= 1 }
+            .firstOrNull { (u, sp) -> olcu.satir(u, sp, if (genis) olcu.alanDp - 32 else olcu.darYaziDp, kalin = true) <= 1 }
             ?: (ustler.last() to ustPuntolari.last())
         v.setTextViewText(R.id.kart_ust, ust)
         v.setTextViewTextSize(R.id.kart_ust, TypedValue.COMPLEX_UNIT_SP, ustSp)
@@ -96,7 +96,7 @@ object BildirimKarti {
         } else {
             val buyuk = rakamlariYerellestir(kart.buyuk, sifir)
             v.setTextViewText(R.id.kart_buyuk, buyuk)
-            if (!genis && olcu.satir(buyuk, 14f, olcu.alanDp - 108, kalin = true) > 1) {
+            if (!genis && olcu.satir(buyuk, 14f, olcu.darYaziDp, kalin = true) > 1) {
                 // Uzun satır sahnenin önüne taşar (punto 11'e inip kesilmesin), sahne solar.
                 v.setInt(R.id.kart_sahne, "setImageAlpha", 90)
                 val (bas, son) = olcu.px(12) to olcu.px(36)
@@ -187,6 +187,9 @@ object BildirimKarti {
 
         /** Kartın genişliği (dp): gölgelik kenarları ve sistemin simge girintisi düşülmüş, ihtiyatlı. */
         val alanDp = (context.resources.configuration.screenWidthDp.coerceIn(320, 480)) - 100
+
+        /** Kapalı kartta yazıya kalan: sistemin açma oku (40) ile sahne ve kenar payı (108) düşülür. */
+        val darYaziDp = alanDp - 40 - 108
 
         fun px(dp: Int): Int = (dp * dm.density).toInt()
 

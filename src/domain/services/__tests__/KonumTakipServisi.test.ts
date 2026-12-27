@@ -609,6 +609,12 @@ function cikisOlayi() {
 }
 
 describe('Arka Plan Bolge Gorevi (defineTask callback)', () => {
+    // Celisen olcumde yeniden deneme beklemesi testte beklenmez.
+    beforeEach(() => {
+        jest.spyOn(global, 'setTimeout').mockImplementation(((fn: () => void) => { fn(); return 0; }) as never);
+    });
+    afterEach(() => jest.mocked(setTimeout).mockRestore());
+
     beforeEach(() => {
         jest.clearAllMocks();
         // Implementasyon sizintisini onle (bkz. ustteki not)
@@ -727,6 +733,38 @@ describe('Arka Plan Bolge Gorevi (defineTask callback)', () => {
         expect(Location.getCurrentPositionAsync).not.toHaveBeenCalled();
         expect(Location.startGeofencingAsync).not.toHaveBeenCalled();
         expect(AsyncStorage.setItem).not.toHaveBeenCalled();
+    });
+
+    it('olaydan SONRA alinan sabitleme tazedir: damgasi gorev baslangicindan yeni diye atilmaz', async () => {
+        (AsyncStorage.getItem as jest.Mock).mockImplementation((key: string) => Promise.resolve(
+            key === KONUM_ANAHTARI
+                ? JSON.stringify({ konumModu: 'oto', takipHassasiyeti: 'dengeli', koordinatlar: { lat: 41.0369, lng: 28.9850 } })
+                : null
+        ));
+        (Location.reverseGeocodeAsync as jest.Mock).mockResolvedValue([]);
+        (Location.getCurrentPositionAsync as jest.Mock).mockImplementation(async () => {
+            await new Promise((bitti) => setTimeout(bitti, 20));
+            return konumNesnesiUret(39.9208, 32.8541);
+        });
+
+        // Ayni anda gelen ikinci olay (iPhone patlamasi) ayni isi yinelemez.
+        await Promise.all([bolgeGorevi(cikisOlayi()), bolgeGorevi(cikisOlayi())]);
+
+        expect(Location.startGeofencingAsync).toHaveBeenCalledTimes(1);
+    });
+
+    it('cikis aninda servis hala ESKI noktayi verirse yeniden olculur, sehir degisimi kaybolmaz', async () => {
+        (AsyncStorage.getItem as jest.Mock).mockResolvedValue(
+            JSON.stringify({ konumModu: 'oto', koordinatlar: { lat: 41.0, lng: 29.0 } })
+        );
+        (Location.getCurrentPositionAsync as jest.Mock)
+            .mockResolvedValueOnce(konumNesnesiUret(41.0, 29.0))
+            .mockResolvedValue(konumNesnesiUret(39.9043, 41.2679));
+
+        await bolgeGorevi(cikisOlayi());
+
+        const bolgeler = (Location.startGeofencingAsync as jest.Mock).mock.calls.map((c) => c[1][0]);
+        expect(bolgeler).toEqual([expect.objectContaining({ latitude: 39.9043, longitude: 41.2679 })]);
     });
 
     it('taze konumda bolge YENI merkeze tasinmali (profil yaricapiyla)', async () => {
@@ -993,6 +1031,12 @@ describe('Arka Plan Bolge Gorevi (defineTask callback)', () => {
 });
 
 describe('Otomatik konum degisikligi bildirimi', () => {
+    // Celisen olcumde yeniden deneme beklemesi testte beklenmez.
+    beforeEach(() => {
+        jest.spyOn(global, 'setTimeout').mockImplementation(((fn: () => void) => { fn(); return 0; }) as never);
+    });
+    afterEach(() => jest.mocked(setTimeout).mockRestore());
+
     const istanbulKaydi = (ek: Record<string, unknown> = {}) => JSON.stringify({
         konumModu: 'oto',
         takipHassasiyeti: 'dengeli',
@@ -1020,7 +1064,10 @@ describe('Otomatik konum degisikligi bildirimi', () => {
 
         await bolgeGorevi(cikisOlayi());
 
-        expect(konumDegisimBildirimiGonder).toHaveBeenCalledWith({ semt: '', ilce: 'Cankaya', il: 'Ankara' });
+        expect(konumDegisimBildirimiGonder).toHaveBeenCalledWith(
+            { semt: '', ilce: 'Cankaya', il: 'Ankara' },
+            expect.objectContaining({ lat: expect.any(Number), lng: expect.any(Number) }),
+        );
         // Metin "vakitler ayarlandi" der: bildirim tuketiciler tazelendikten sonra gitmeli.
         const yaymaSirasi = (konumDegistiUygula as jest.Mock).mock.invocationCallOrder[0];
         const bildirimSirasi = (konumDegisimBildirimiGonder as jest.Mock).mock.invocationCallOrder[0];

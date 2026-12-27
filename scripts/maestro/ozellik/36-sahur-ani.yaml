@@ -1,0 +1,11 @@
+# tohum: sahur
+# hazirlik: sahur-ani
+# profil: telefon
+# Sahur bildirimi: hat saati imsaktan 60 dk onceye, sonra imsaka alir; bildirimi, "Nasıl kılınır" ile acilan rehberi
+# ve imsaktaki sessiz bildirimi ceker (36-*).
+appId: com.furkanisikay.namazakisi
+---
+- runFlow: _acilis.yaml
+- waitForAnimationToEnd:
+    timeout: 5000
+- pressKey: Home
