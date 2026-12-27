@@ -232,7 +232,8 @@ export abstract class SayacBildirimTemeli {
 
   /** Bu servise ait tum bildirimleri (prefix bazli) temizle + native countdown'lari durdur. */
   public async tumBildirimleriniTemizle(): Promise<void> {
-    if (Platform.OS === 'android') {
+    // Seride "vakit girdi" bildirimi yoktur: 15 dk turunda boşuna tam liste okunmasın.
+    if (Platform.OS === 'android' && this.konfig.themeType !== 'seri') {
       await this.vakitGirdileriTemizle().catch((e) => Logger.warn(`${this.konfig.themeType}Sayac`, 'Vakit girdi bildirimleri temizlenemedi', e));
     }
     try {

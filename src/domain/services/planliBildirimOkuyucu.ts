@@ -10,6 +10,8 @@
  * önekiyle kimlik üretmez. Turun başındaki liste bu yüzden her önek için o planlayıcı
  * çalışana kadar doğrudur — aradaki tek fark, başka bir yolun (ör. "Kıldım") zaten
  * iptal ettiği kimliklerin listede kalmasıdır ve onları ikinci kez iptal etmek zararsızdır.
+ * `hatirlatmaPlanKapisi` da bu listeden "hepsi kurulu mu" diye bakar: aradaki bir "Kıldım"
+ * planı da değiştirir, yani bayat liste yanlış atlamaya yol açmaz.
  * Paylaşım YALNIZ açıkça geçirilen okuyucuyla olur: paralel yollar (`konumDegistiUygula`,
  * ekranlar) ve listeyi SAYAN tüketiciler (iOS bütçesi, bildirim defteri) daima taze okur.
  */
@@ -18,6 +20,8 @@ import * as Notifications from 'expo-notifications';
 import { Logger } from '../../core/utils/Logger';
 
 export interface PlanliBildirimOkuyucu {
+    /** Yalnız 15 dk turu: plan ve kurulum aynıysa yeniden kurma (`hatirlatmaPlanKapisi`). */
+    readonly degismediyseAtla?: true;
     oku(): Promise<Notifications.NotificationRequest[]>;
 }
 
@@ -33,6 +37,7 @@ export const tazePlanliBildirimOkuyucu: PlanliBildirimOkuyucu = {
 export function turIciPlanliBildirimOkuyucu(): PlanliBildirimOkuyucu {
     let liste: Promise<Notifications.NotificationRequest[]> | null = null;
     return {
+        degismediyseAtla: true,
         oku: () => {
             if (!liste) {
                 liste = Notifications.getAllScheduledNotificationsAsync().catch((e: unknown) => {
