@@ -1381,7 +1381,7 @@ public enum DuvarCizim {
 public enum DuvarAni: String, CaseIterable, Sendable {
     case namazda, camide, cuma, cikis, iftar, bayram
 
-    /// Sahne resmi (`assets/duvar-anlar/<ad>.webp`); cikis cumanin sahnesini kullanir.
+    /// Gunduz resmi (`assets/duvar-anlar/<ad>.webp`); cikis cumanin sahnesini kullanir.
     public var resim: String { self == .cikis ? DuvarAni.cuma.rawValue : rawValue }
 }
 
@@ -1401,6 +1401,8 @@ public struct DuvarAnIcerigi: Equatable, Sendable {
     public let an: DuvarAni
     public let kayit: GununAyetiKaydi
     public let durum: String
+    /// Cizilecek dosyanin adi (o anki isikla, `DuvarAnlari.resim`).
+    public let resim: String
 }
 
 public struct DuvarAnlariYuku: Equatable, Sendable {
@@ -1457,7 +1459,7 @@ public enum DuvarAnlari {
                 gun: k["gun"]?.metin ?? an.rawValue, baslangicMs: 0, ref: k["ref"]?.metin ?? "", ar: ar, meal: k["meal"]?.metin,
                 kisaKunye: kunye, mealKaynagi: k["mealKaynagi"]?.metin
             )
-            icerik[an] = DuvarAnIcerigi(an: an, kayit: kayit, durum: k["durum"]?.metin ?? "")
+            icerik[an] = DuvarAnIcerigi(an: an, kayit: kayit, durum: k["durum"]?.metin ?? "", resim: an.resim)
         }
         return DuvarAnlariYuku(icerik: icerik, pencereler: pencerelerCoz(ham?["pencereler"]))
     }
@@ -1486,7 +1488,27 @@ public enum DuvarAnlari {
     /// Simdi cizilecek an; ayar kapaliysa, an yoksa ya da yukte icerigi yoksa nil (gunun ayeti).
     public static func etkin(_ ek: GununAyetiDuvarEki, simdiMs: Int64, durum: DuvarAnDurumu) -> DuvarAnIcerigi? {
         guard ek.duvar.an.acik, let an = sec(simdiMs, ek.anlar.pencereler, durum) else { return nil }
-        return ek.anlar.icerik[an]
+        guard let i = ek.anlar.icerik[an] else { return nil }
+        // Gecerli namaz gununun vakitleri: imsagi gecmis en son gun.
+        let v = ek.vakitler.values.filter { $0.count == 5 && $0[0] <= simdiMs }.max { $0[0] < $1[0] }
+        return DuvarAnIcerigi(an: an, kayit: i.kayit, durum: i.durum, resim: resim(an, simdiMs, v))
+    }
+
+    /// Bu kadar eski vakitler (plan bitmis) gunesin yerini soyleyemez.
+    static let vakitOmruMs: Int64 = 25 * 60 * 60_000
+
+    /// Sahne resminin adi: pencereden gorunen gok o anin gogudur; vakit yoksa ya da eskiyse gunduz.
+    /// JS `anResmi`, Kotlin `DuvarAnlari.resim` ikizi.
+    public static func resim(_ an: DuvarAni, _ simdiMs: Int64, _ vakitler: [Int64]?) -> String {
+        guard let v = vakitler, v.count == 5, simdiMs - v[0] < vakitOmruMs else { return an.resim }
+        let gok = DuvarTasarimi.vaktinGogu(simdiMs, v)
+        let gece = gok == "imsak" || gok == "aksam" || gok == "yatsi"
+        switch an {
+        case .namazda where gece: return "\(an.resim)-\(gok)"
+        case .camide where gece: return "\(an.resim)-gece"
+        case .bayram where gok == "imsak": return "\(an.resim)-imsak"
+        default: return an.resim
+        }
     }
 
     /// Resmin ekrandaki yeri: ekrani kaplar, ALTA yaslanir, yatayda ortalanir.

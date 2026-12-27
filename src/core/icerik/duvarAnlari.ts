@@ -14,7 +14,17 @@ import { sozluk } from '../dil/aktifDil';
 import type { DilKodu } from '../dil/diller';
 import { ozelGunBul, ramazanGunuMu } from '../samimiyet/ozelGunler';
 import { aktifPrayerTimes } from '../vakit/aktifHesap';
-import { EN_DAR_BANT, izinliBantlar, yaziYerlesimi, type DuvarEkrani, type DuvarPlatformu, type SaatAlani } from './duvarTasarimi';
+import {
+  EN_DAR_BANT,
+  izinliBantlar,
+  vaktinGogu,
+  yaziYerlesimi,
+  type DuvarEkrani,
+  type DuvarGogu,
+  type DuvarPlatformu,
+  type GunVakitleri,
+  type SaatAlani,
+} from './duvarTasarimi';
 import { anAyetiGorunumu, isoGun, type GununAyetiPlanKaydi } from './gununAyeti';
 
 export type DuvarAni = 'namazda' | 'camide' | 'cuma' | 'cikis' | 'iftar' | 'bayram';
@@ -259,6 +269,25 @@ export const durumYeri = (merkez: number, yukseklik: number, bantlar: readonly B
 /** Yazı kutusunun altı konuya değiyor mu (arkasına perde gerekir)? */
 export const konuyaDegiyor = (alt: number, konu: number): boolean => alt > konu + 0.005;
 
-/** Sahne resminin dosya adı (`assets/duvar-anlar/<ad>.webp`); çıkış cumanın sahnesini kullanır. */
-export const anResmi = (an: DuvarAni): Exclude<DuvarAni, 'cikis'> => (an === 'cikis' ? 'cuma' : an);
+/** Işığı vakte göre değişen sahneler: gök → dosya; listede olmayan gök anın gündüz resmini kullanır. */
+const ISIKLI_RESIMLER = {
+  namazda: { imsak: 'namazda-imsak', aksam: 'namazda-aksam', yatsi: 'namazda-yatsi' },
+  camide: { imsak: 'camide-gece', aksam: 'camide-gece', yatsi: 'camide-gece' },
+  bayram: { imsak: 'bayram-imsak' },
+} as const;
+export type AnResmi = Exclude<DuvarAni, 'cikis'> | 'namazda-imsak' | 'namazda-aksam' | 'namazda-yatsi' | 'camide-gece' | 'bayram-imsak';
+
+/** Bu kadar eski vakitler (plan bitmiş) güneşin yerini söyleyemez. */
+const VAKIT_OMRU_MS = 25 * 60 * DK;
+
+/**
+ * Sahne resminin dosya adı (`assets/duvar-anlar/<ad>.webp`): pencereden görünen gök o anın göğüdür. `v` =
+ * geçerli namaz gününün vakitleri; yoksa ya da eskiyse gündüz resmi. Çıkış cumanın sahnesini kullanır.
+ */
+export function anResmi(an: DuvarAni, simdiMs: number, v: GunVakitleri | null): AnResmi {
+  const ad = an === 'cikis' ? 'cuma' : an;
+  if (!v || simdiMs - v[0] >= VAKIT_OMRU_MS) return ad;
+  const isiklar: Partial<Record<DuvarGogu, AnResmi>> = ad in ISIKLI_RESIMLER ? ISIKLI_RESIMLER[ad as keyof typeof ISIKLI_RESIMLER] : {};
+  return isiklar[vaktinGogu(simdiMs, v)] ?? ad;
+}
 

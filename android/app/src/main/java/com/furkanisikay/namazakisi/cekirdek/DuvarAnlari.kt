@@ -11,7 +11,7 @@ import org.json.JSONObject
 enum class DuvarAni(val kod: String) {
     NAMAZDA("namazda"), CAMIDE("camide"), CUMA("cuma"), CIKIS("cikis"), IFTAR("iftar"), BAYRAM("bayram");
 
-    /** Sahne resminin adı (`assets/duvar-anlar/<ad>.webp`); çıkış cumanın sahnesini kullanır. */
+    /** Gündüz resminin adı (`assets/duvar-anlar/<ad>.webp`); çıkış cumanın sahnesini kullanır. */
     val resim: String get() = if (this == CIKIS) CUMA.kod else kod
 
     companion object {
@@ -25,7 +25,8 @@ data class DuvarAnAyari(val acik: Boolean = true, val durum: Boolean = true, val
 /** Saatle bilinen an, [bas, bit) epoch ms. */
 data class AnPenceresi(val an: DuvarAni, val bas: Long, val bit: Long)
 
-data class AnIcerigi(val an: DuvarAni, val kayit: AyetKaydi, val durum: String)
+/** [resim]: çizilecek dosyanın adı (o anki ışıkla, [DuvarAnlari.resim]). */
+data class AnIcerigi(val an: DuvarAni, val kayit: AyetKaydi, val durum: String, val resim: String = an.resim)
 
 data class DuvarAnlariYuku(val icerik: Map<DuvarAni, AnIcerigi> = emptyMap(), val pencereler: List<AnPenceresi> = emptyList())
 
@@ -102,6 +103,30 @@ object DuvarAnlari {
     /** Şu an çizilecek an; ayar kapalıysa, an yoksa ya da yükte içeriği yoksa `null` (günün ayeti). */
     fun etkin(yuk: GununAyetiYuku, simdiMs: Long, durum: NativeAnDurumu): AnIcerigi? =
         if (!yuk.duvar.an.acik) null else sec(simdiMs, yuk.anlar.pencereler, durum)?.let { yuk.anlar.icerik[it] }
+            ?.let { it.copy(resim = resim(it.an, simdiMs, GununAyetiKurallari.gecerliKayit(yuk.plan, simdiMs)?.vakitler)) }
+
+    /** Bu kadar eski vakitler (plan bitmiş) güneşin yerini söyleyemez. */
+    private const val VAKIT_OMRU_MS = 25 * 60 * 60_000L
+
+    /** Sahne resminin adı: pencereden görünen gök o anın göğüdür; vakit yoksa ya da eskiyse gündüz. JS `anResmi`. */
+    fun resim(an: DuvarAni, simdiMs: Long, vakitler: List<Long>?): String {
+        if (vakitler == null || simdiMs - vakitler[0] >= VAKIT_OMRU_MS) return an.resim
+        val gok = DuvarTasarimi.vaktinGogu(simdiMs, vakitler)
+        val gece = gok == DuvarGogu.IMSAK || gok == DuvarGogu.AKSAM || gok == DuvarGogu.YATSI
+        return when {
+            an == DuvarAni.NAMAZDA && gece -> "${an.resim}-${gok.kod}"
+            an == DuvarAni.CAMIDE && gece -> "${an.resim}-gece"
+            an == DuvarAni.BAYRAM && gok == DuvarGogu.IMSAK -> "${an.resim}-${gok.kod}"
+            else -> an.resim
+        }
+    }
+
+    /** An sürerken sahnenin ışığının değişeceği ilk vakit; değişmeyecekse `null`. */
+    fun sonrakiIsikMs(yuk: GununAyetiYuku, simdiMs: Long, durum: NativeAnDurumu): Long? {
+        val an = etkin(yuk, simdiMs, durum) ?: return null
+        val v = GununAyetiKurallari.gecerliKayit(yuk.plan, simdiMs)?.vakitler ?: return null
+        return v.firstOrNull { it > simdiMs && resim(an.an, it, v) != an.resim }
+    }
 
     // --- Yerleşim -----------------------------------------------------------------------------
 

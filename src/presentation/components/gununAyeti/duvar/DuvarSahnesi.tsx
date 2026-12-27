@@ -22,7 +22,7 @@ import {
   susCarpani,
   type DuvarRenkleri,
 } from '../../../../core/icerik/duvarCizimi';
-import { AN_PERDESI, anResmi, anResmiYerlesimi, konuUstu, konuyaDegiyor, type DuvarAni } from '../../../../core/icerik/duvarAnlari';
+import { AN_PERDESI, anResmi, anResmiYerlesimi, konuUstu, konuyaDegiyor, type AnResmi, type DuvarAni } from '../../../../core/icerik/duvarAnlari';
 import type { DuvarKagidiAyari } from '../../../../core/icerik/gununAyetiYuku';
 import { SOLDAN_SAGA } from '../../common/yon';
 
@@ -51,11 +51,18 @@ interface Props {
   saatAlani?: SaatAlani | null;
   /** Doluysa zemin ve süs yerine anın sahnesi çizilir (`duvarAnlari.ts`). */
   an?: DuvarAni | null;
+  /** Sahnenin o anki ışıkla resmi; verilmezse gündüz. */
+  anResim?: AnResmi;
 }
 
 /** Anların sahneleri (Android ve iPhone aynı dosyaları paketler). */
-const AN_RESIMLERI = {
+const AN_RESIMLERI: Record<AnResmi, number> = {
   namazda: require('../../../../../assets/duvar-anlar/namazda.webp'),
+  'namazda-imsak': require('../../../../../assets/duvar-anlar/namazda-imsak.webp'),
+  'namazda-aksam': require('../../../../../assets/duvar-anlar/namazda-aksam.webp'),
+  'namazda-yatsi': require('../../../../../assets/duvar-anlar/namazda-yatsi.webp'),
+  'camide-gece': require('../../../../../assets/duvar-anlar/camide-gece.webp'),
+  'bayram-imsak': require('../../../../../assets/duvar-anlar/bayram-imsak.webp'),
   camide: require('../../../../../assets/duvar-anlar/camide.webp'),
   cuma: require('../../../../../assets/duvar-anlar/cuma.webp'),
   iftar: require('../../../../../assets/duvar-anlar/iftar.webp'),
@@ -229,7 +236,7 @@ function SusKatmani({
   );
 }
 
-export const DuvarSahnesi: React.FC<Props> = React.memo(({ genislik: g, yukseklik: y, ayar, kutu, foto, susGoster = true, kimlik, saatAlani = null, an = null }) => {
+export const DuvarSahnesi: React.FC<Props> = React.memo(({ genislik: g, yukseklik: y, ayar, kutu, foto, susGoster = true, kimlik, saatAlani = null, an = null, anResim }) => {
   // Fotoğraf dosyası yoksa (silinmiş, başka cihazdan) native gibi gece zeminine düşülür.
   const etkin: DuvarKagidiAyari = ayar.zemin === 'foto' && !foto ? { ...ayar, zemin: 'gece' } : ayar;
   const renk = duvarRenkleri(etkin);
@@ -252,7 +259,7 @@ export const DuvarSahnesi: React.FC<Props> = React.memo(({ genislik: g, yuksekli
     const konu = konuUstu(g, y);
     return (
       <View style={[SOLDAN_SAGA, { width: g, height: y, overflow: 'hidden', backgroundColor: '#000000' }]} pointerEvents="none">
-        <Image testID={`duvar-an-${an}`} source={AN_RESIMLERI[anResmi(an)]} fadeDuration={0} style={{ position: 'absolute', left: yer.sol, top: yer.ust, width: yer.genislik, height: yer.yukseklik }} />
+        <Image testID={`duvar-an-${an}`} source={AN_RESIMLERI[anResim ?? anResmi(an, 0, null)]} fadeDuration={0} style={{ position: 'absolute', left: yer.sol, top: yer.ust, width: yer.genislik, height: yer.yukseklik }} />
         <Svg width={g} height={y} style={{ position: 'absolute', left: 0, top: 0 }}>
           {kutu && konuyaDegiyor(kutu[3], konu) ? perde(kutu, '#000000', AN_PERDESI) : null}
         </Svg>

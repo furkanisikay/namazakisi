@@ -12,7 +12,7 @@ import { View, type LayoutChangeEvent } from 'react-native';
 import type { GununAyetiGorunumu } from '../../../../core/icerik/gununAyeti';
 import { izinliBantlar, yaziYerlesimi, type DuvarEkrani, type DuvarPlatformu } from '../../../../core/icerik/duvarTasarimi';
 import { duvarRenkleri, etkinSaatAlani, istenenMerkez, KUCULTME_ADIMLARI } from '../../../../core/icerik/duvarCizimi';
-import { anBantlari, anSaatAlani, durumYeri, konuyaDegiyor, konuUstu, konuUstuBantlar, yerlesimAsamalari, type AnIcerigi, type DuvarAni } from '../../../../core/icerik/duvarAnlari';
+import { anBantlari, anSaatAlani, durumYeri, konuyaDegiyor, konuUstu, konuUstuBantlar, yerlesimAsamalari, type AnIcerigi, type AnResmi, type DuvarAni } from '../../../../core/icerik/duvarAnlari';
 import { VARSAYILAN_DUVAR_AYARI, type DuvarKagidiAyari } from '../../../../core/icerik/gununAyetiYuku';
 import { SOLDAN_SAGA } from '../../common/yon';
 import { telefonSaatiUstte } from './kilitSaati';
@@ -32,7 +32,7 @@ export interface DuvarOnizlemeProps {
   /** Yerleşen blok (ekran kesri: üst, yükseklik) değişince; `durum` yalnız ayrı taşınan durum yazısında. */
   onYerlesim?: (yer: DuvarYerlesimi) => void;
   /** Doluysa anın sahnesi, ayeti ve durum yazısı çizilir (`ayet` yerine). */
-  an?: AnIcerigi | null;
+  an?: (AnIcerigi & { resim?: AnResmi }) | null;
   /** Sahnenin üstüne çizilen katman (düzenleyicinin saat hayaleti, kılavuzlar). */
   children?: React.ReactNode;
 }
@@ -170,7 +170,7 @@ export const DuvarOnizleme: React.FC<DuvarOnizlemeProps> = ({
 
   return (
     <View style={[SOLDAN_SAGA, { width: g, height: y, overflow: 'hidden' }]}>
-      <DuvarSahnesi genislik={g} yukseklik={y} ayar={ayar} kutu={kutu} foto={foto} kimlik={kimlik} saatAlani={saatAlani} an={(an?.gun as DuvarAni | undefined) ?? null} />
+      <DuvarSahnesi genislik={g} yukseklik={y} ayar={ayar} kutu={kutu} foto={foto} kimlik={kimlik} saatAlani={saatAlani} an={(an?.gun as DuvarAni | undefined) ?? null} anResim={an?.resim} />
       {/* Ölçüm kopyası: görünmez; her aday için yeniden kurulur (anahtar), böylece onLayout hep gelir. */}
       {olculecek ? (
         <View

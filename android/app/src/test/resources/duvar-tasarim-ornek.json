@@ -5555,6 +5555,1196 @@
     "bit": 1798215900000
    }
   ],
+  "isik": [
+   {
+    "an": "namazda",
+    "vakitler": null,
+    "simdi": 1798165200000,
+    "beklenen": "namazda"
+   },
+   {
+    "an": "namazda",
+    "vakitler": null,
+    "simdi": 1798167600000,
+    "beklenen": "namazda"
+   },
+   {
+    "an": "namazda",
+    "vakitler": null,
+    "simdi": 1798172940000,
+    "beklenen": "namazda"
+   },
+   {
+    "an": "namazda",
+    "vakitler": null,
+    "simdi": 1798173000000,
+    "beklenen": "namazda"
+   },
+   {
+    "an": "namazda",
+    "vakitler": null,
+    "simdi": 1798189200000,
+    "beklenen": "namazda"
+   },
+   {
+    "an": "namazda",
+    "vakitler": null,
+    "simdi": 1798207140000,
+    "beklenen": "namazda"
+   },
+   {
+    "an": "namazda",
+    "vakitler": null,
+    "simdi": 1798207200000,
+    "beklenen": "namazda"
+   },
+   {
+    "an": "namazda",
+    "vakitler": null,
+    "simdi": 1798212540000,
+    "beklenen": "namazda"
+   },
+   {
+    "an": "namazda",
+    "vakitler": null,
+    "simdi": 1798212600000,
+    "beklenen": "namazda"
+   },
+   {
+    "an": "namazda",
+    "vakitler": null,
+    "simdi": 1798249200000,
+    "beklenen": "namazda"
+   },
+   {
+    "an": "namazda",
+    "vakitler": null,
+    "simdi": 1798257600000,
+    "beklenen": "namazda"
+   },
+   {
+    "an": "namazda",
+    "vakitler": [
+     1798167600000,
+     1798173000000,
+     1798198200000,
+     1798207200000,
+     1798212600000
+    ],
+    "simdi": 1798165200000,
+    "beklenen": "namazda-yatsi"
+   },
+   {
+    "an": "namazda",
+    "vakitler": [
+     1798167600000,
+     1798173000000,
+     1798198200000,
+     1798207200000,
+     1798212600000
+    ],
+    "simdi": 1798167600000,
+    "beklenen": "namazda-imsak"
+   },
+   {
+    "an": "namazda",
+    "vakitler": [
+     1798167600000,
+     1798173000000,
+     1798198200000,
+     1798207200000,
+     1798212600000
+    ],
+    "simdi": 1798172940000,
+    "beklenen": "namazda-imsak"
+   },
+   {
+    "an": "namazda",
+    "vakitler": [
+     1798167600000,
+     1798173000000,
+     1798198200000,
+     1798207200000,
+     1798212600000
+    ],
+    "simdi": 1798173000000,
+    "beklenen": "namazda"
+   },
+   {
+    "an": "namazda",
+    "vakitler": [
+     1798167600000,
+     1798173000000,
+     1798198200000,
+     1798207200000,
+     1798212600000
+    ],
+    "simdi": 1798189200000,
+    "beklenen": "namazda"
+   },
+   {
+    "an": "namazda",
+    "vakitler": [
+     1798167600000,
+     1798173000000,
+     1798198200000,
+     1798207200000,
+     1798212600000
+    ],
+    "simdi": 1798207140000,
+    "beklenen": "namazda"
+   },
+   {
+    "an": "namazda",
+    "vakitler": [
+     1798167600000,
+     1798173000000,
+     1798198200000,
+     1798207200000,
+     1798212600000
+    ],
+    "simdi": 1798207200000,
+    "beklenen": "namazda-aksam"
+   },
+   {
+    "an": "namazda",
+    "vakitler": [
+     1798167600000,
+     1798173000000,
+     1798198200000,
+     1798207200000,
+     1798212600000
+    ],
+    "simdi": 1798212540000,
+    "beklenen": "namazda-aksam"
+   },
+   {
+    "an": "namazda",
+    "vakitler": [
+     1798167600000,
+     1798173000000,
+     1798198200000,
+     1798207200000,
+     1798212600000
+    ],
+    "simdi": 1798212600000,
+    "beklenen": "namazda-yatsi"
+   },
+   {
+    "an": "namazda",
+    "vakitler": [
+     1798167600000,
+     1798173000000,
+     1798198200000,
+     1798207200000,
+     1798212600000
+    ],
+    "simdi": 1798249200000,
+    "beklenen": "namazda-yatsi"
+   },
+   {
+    "an": "namazda",
+    "vakitler": [
+     1798167600000,
+     1798173000000,
+     1798198200000,
+     1798207200000,
+     1798212600000
+    ],
+    "simdi": 1798257600000,
+    "beklenen": "namazda"
+   },
+   {
+    "an": "camide",
+    "vakitler": null,
+    "simdi": 1798165200000,
+    "beklenen": "camide"
+   },
+   {
+    "an": "camide",
+    "vakitler": null,
+    "simdi": 1798167600000,
+    "beklenen": "camide"
+   },
+   {
+    "an": "camide",
+    "vakitler": null,
+    "simdi": 1798172940000,
+    "beklenen": "camide"
+   },
+   {
+    "an": "camide",
+    "vakitler": null,
+    "simdi": 1798173000000,
+    "beklenen": "camide"
+   },
+   {
+    "an": "camide",
+    "vakitler": null,
+    "simdi": 1798189200000,
+    "beklenen": "camide"
+   },
+   {
+    "an": "camide",
+    "vakitler": null,
+    "simdi": 1798207140000,
+    "beklenen": "camide"
+   },
+   {
+    "an": "camide",
+    "vakitler": null,
+    "simdi": 1798207200000,
+    "beklenen": "camide"
+   },
+   {
+    "an": "camide",
+    "vakitler": null,
+    "simdi": 1798212540000,
+    "beklenen": "camide"
+   },
+   {
+    "an": "camide",
+    "vakitler": null,
+    "simdi": 1798212600000,
+    "beklenen": "camide"
+   },
+   {
+    "an": "camide",
+    "vakitler": null,
+    "simdi": 1798249200000,
+    "beklenen": "camide"
+   },
+   {
+    "an": "camide",
+    "vakitler": null,
+    "simdi": 1798257600000,
+    "beklenen": "camide"
+   },
+   {
+    "an": "camide",
+    "vakitler": [
+     1798167600000,
+     1798173000000,
+     1798198200000,
+     1798207200000,
+     1798212600000
+    ],
+    "simdi": 1798165200000,
+    "beklenen": "camide-gece"
+   },
+   {
+    "an": "camide",
+    "vakitler": [
+     1798167600000,
+     1798173000000,
+     1798198200000,
+     1798207200000,
+     1798212600000
+    ],
+    "simdi": 1798167600000,
+    "beklenen": "camide-gece"
+   },
+   {
+    "an": "camide",
+    "vakitler": [
+     1798167600000,
+     1798173000000,
+     1798198200000,
+     1798207200000,
+     1798212600000
+    ],
+    "simdi": 1798172940000,
+    "beklenen": "camide-gece"
+   },
+   {
+    "an": "camide",
+    "vakitler": [
+     1798167600000,
+     1798173000000,
+     1798198200000,
+     1798207200000,
+     1798212600000
+    ],
+    "simdi": 1798173000000,
+    "beklenen": "camide"
+   },
+   {
+    "an": "camide",
+    "vakitler": [
+     1798167600000,
+     1798173000000,
+     1798198200000,
+     1798207200000,
+     1798212600000
+    ],
+    "simdi": 1798189200000,
+    "beklenen": "camide"
+   },
+   {
+    "an": "camide",
+    "vakitler": [
+     1798167600000,
+     1798173000000,
+     1798198200000,
+     1798207200000,
+     1798212600000
+    ],
+    "simdi": 1798207140000,
+    "beklenen": "camide"
+   },
+   {
+    "an": "camide",
+    "vakitler": [
+     1798167600000,
+     1798173000000,
+     1798198200000,
+     1798207200000,
+     1798212600000
+    ],
+    "simdi": 1798207200000,
+    "beklenen": "camide-gece"
+   },
+   {
+    "an": "camide",
+    "vakitler": [
+     1798167600000,
+     1798173000000,
+     1798198200000,
+     1798207200000,
+     1798212600000
+    ],
+    "simdi": 1798212540000,
+    "beklenen": "camide-gece"
+   },
+   {
+    "an": "camide",
+    "vakitler": [
+     1798167600000,
+     1798173000000,
+     1798198200000,
+     1798207200000,
+     1798212600000
+    ],
+    "simdi": 1798212600000,
+    "beklenen": "camide-gece"
+   },
+   {
+    "an": "camide",
+    "vakitler": [
+     1798167600000,
+     1798173000000,
+     1798198200000,
+     1798207200000,
+     1798212600000
+    ],
+    "simdi": 1798249200000,
+    "beklenen": "camide-gece"
+   },
+   {
+    "an": "camide",
+    "vakitler": [
+     1798167600000,
+     1798173000000,
+     1798198200000,
+     1798207200000,
+     1798212600000
+    ],
+    "simdi": 1798257600000,
+    "beklenen": "camide"
+   },
+   {
+    "an": "cuma",
+    "vakitler": null,
+    "simdi": 1798165200000,
+    "beklenen": "cuma"
+   },
+   {
+    "an": "cuma",
+    "vakitler": null,
+    "simdi": 1798167600000,
+    "beklenen": "cuma"
+   },
+   {
+    "an": "cuma",
+    "vakitler": null,
+    "simdi": 1798172940000,
+    "beklenen": "cuma"
+   },
+   {
+    "an": "cuma",
+    "vakitler": null,
+    "simdi": 1798173000000,
+    "beklenen": "cuma"
+   },
+   {
+    "an": "cuma",
+    "vakitler": null,
+    "simdi": 1798189200000,
+    "beklenen": "cuma"
+   },
+   {
+    "an": "cuma",
+    "vakitler": null,
+    "simdi": 1798207140000,
+    "beklenen": "cuma"
+   },
+   {
+    "an": "cuma",
+    "vakitler": null,
+    "simdi": 1798207200000,
+    "beklenen": "cuma"
+   },
+   {
+    "an": "cuma",
+    "vakitler": null,
+    "simdi": 1798212540000,
+    "beklenen": "cuma"
+   },
+   {
+    "an": "cuma",
+    "vakitler": null,
+    "simdi": 1798212600000,
+    "beklenen": "cuma"
+   },
+   {
+    "an": "cuma",
+    "vakitler": null,
+    "simdi": 1798249200000,
+    "beklenen": "cuma"
+   },
+   {
+    "an": "cuma",
+    "vakitler": null,
+    "simdi": 1798257600000,
+    "beklenen": "cuma"
+   },
+   {
+    "an": "cuma",
+    "vakitler": [
+     1798167600000,
+     1798173000000,
+     1798198200000,
+     1798207200000,
+     1798212600000
+    ],
+    "simdi": 1798165200000,
+    "beklenen": "cuma"
+   },
+   {
+    "an": "cuma",
+    "vakitler": [
+     1798167600000,
+     1798173000000,
+     1798198200000,
+     1798207200000,
+     1798212600000
+    ],
+    "simdi": 1798167600000,
+    "beklenen": "cuma"
+   },
+   {
+    "an": "cuma",
+    "vakitler": [
+     1798167600000,
+     1798173000000,
+     1798198200000,
+     1798207200000,
+     1798212600000
+    ],
+    "simdi": 1798172940000,
+    "beklenen": "cuma"
+   },
+   {
+    "an": "cuma",
+    "vakitler": [
+     1798167600000,
+     1798173000000,
+     1798198200000,
+     1798207200000,
+     1798212600000
+    ],
+    "simdi": 1798173000000,
+    "beklenen": "cuma"
+   },
+   {
+    "an": "cuma",
+    "vakitler": [
+     1798167600000,
+     1798173000000,
+     1798198200000,
+     1798207200000,
+     1798212600000
+    ],
+    "simdi": 1798189200000,
+    "beklenen": "cuma"
+   },
+   {
+    "an": "cuma",
+    "vakitler": [
+     1798167600000,
+     1798173000000,
+     1798198200000,
+     1798207200000,
+     1798212600000
+    ],
+    "simdi": 1798207140000,
+    "beklenen": "cuma"
+   },
+   {
+    "an": "cuma",
+    "vakitler": [
+     1798167600000,
+     1798173000000,
+     1798198200000,
+     1798207200000,
+     1798212600000
+    ],
+    "simdi": 1798207200000,
+    "beklenen": "cuma"
+   },
+   {
+    "an": "cuma",
+    "vakitler": [
+     1798167600000,
+     1798173000000,
+     1798198200000,
+     1798207200000,
+     1798212600000
+    ],
+    "simdi": 1798212540000,
+    "beklenen": "cuma"
+   },
+   {
+    "an": "cuma",
+    "vakitler": [
+     1798167600000,
+     1798173000000,
+     1798198200000,
+     1798207200000,
+     1798212600000
+    ],
+    "simdi": 1798212600000,
+    "beklenen": "cuma"
+   },
+   {
+    "an": "cuma",
+    "vakitler": [
+     1798167600000,
+     1798173000000,
+     1798198200000,
+     1798207200000,
+     1798212600000
+    ],
+    "simdi": 1798249200000,
+    "beklenen": "cuma"
+   },
+   {
+    "an": "cuma",
+    "vakitler": [
+     1798167600000,
+     1798173000000,
+     1798198200000,
+     1798207200000,
+     1798212600000
+    ],
+    "simdi": 1798257600000,
+    "beklenen": "cuma"
+   },
+   {
+    "an": "cikis",
+    "vakitler": null,
+    "simdi": 1798165200000,
+    "beklenen": "cuma"
+   },
+   {
+    "an": "cikis",
+    "vakitler": null,
+    "simdi": 1798167600000,
+    "beklenen": "cuma"
+   },
+   {
+    "an": "cikis",
+    "vakitler": null,
+    "simdi": 1798172940000,
+    "beklenen": "cuma"
+   },
+   {
+    "an": "cikis",
+    "vakitler": null,
+    "simdi": 1798173000000,
+    "beklenen": "cuma"
+   },
+   {
+    "an": "cikis",
+    "vakitler": null,
+    "simdi": 1798189200000,
+    "beklenen": "cuma"
+   },
+   {
+    "an": "cikis",
+    "vakitler": null,
+    "simdi": 1798207140000,
+    "beklenen": "cuma"
+   },
+   {
+    "an": "cikis",
+    "vakitler": null,
+    "simdi": 1798207200000,
+    "beklenen": "cuma"
+   },
+   {
+    "an": "cikis",
+    "vakitler": null,
+    "simdi": 1798212540000,
+    "beklenen": "cuma"
+   },
+   {
+    "an": "cikis",
+    "vakitler": null,
+    "simdi": 1798212600000,
+    "beklenen": "cuma"
+   },
+   {
+    "an": "cikis",
+    "vakitler": null,
+    "simdi": 1798249200000,
+    "beklenen": "cuma"
+   },
+   {
+    "an": "cikis",
+    "vakitler": null,
+    "simdi": 1798257600000,
+    "beklenen": "cuma"
+   },
+   {
+    "an": "cikis",
+    "vakitler": [
+     1798167600000,
+     1798173000000,
+     1798198200000,
+     1798207200000,
+     1798212600000
+    ],
+    "simdi": 1798165200000,
+    "beklenen": "cuma"
+   },
+   {
+    "an": "cikis",
+    "vakitler": [
+     1798167600000,
+     1798173000000,
+     1798198200000,
+     1798207200000,
+     1798212600000
+    ],
+    "simdi": 1798167600000,
+    "beklenen": "cuma"
+   },
+   {
+    "an": "cikis",
+    "vakitler": [
+     1798167600000,
+     1798173000000,
+     1798198200000,
+     1798207200000,
+     1798212600000
+    ],
+    "simdi": 1798172940000,
+    "beklenen": "cuma"
+   },
+   {
+    "an": "cikis",
+    "vakitler": [
+     1798167600000,
+     1798173000000,
+     1798198200000,
+     1798207200000,
+     1798212600000
+    ],
+    "simdi": 1798173000000,
+    "beklenen": "cuma"
+   },
+   {
+    "an": "cikis",
+    "vakitler": [
+     1798167600000,
+     1798173000000,
+     1798198200000,
+     1798207200000,
+     1798212600000
+    ],
+    "simdi": 1798189200000,
+    "beklenen": "cuma"
+   },
+   {
+    "an": "cikis",
+    "vakitler": [
+     1798167600000,
+     1798173000000,
+     1798198200000,
+     1798207200000,
+     1798212600000
+    ],
+    "simdi": 1798207140000,
+    "beklenen": "cuma"
+   },
+   {
+    "an": "cikis",
+    "vakitler": [
+     1798167600000,
+     1798173000000,
+     1798198200000,
+     1798207200000,
+     1798212600000
+    ],
+    "simdi": 1798207200000,
+    "beklenen": "cuma"
+   },
+   {
+    "an": "cikis",
+    "vakitler": [
+     1798167600000,
+     1798173000000,
+     1798198200000,
+     1798207200000,
+     1798212600000
+    ],
+    "simdi": 1798212540000,
+    "beklenen": "cuma"
+   },
+   {
+    "an": "cikis",
+    "vakitler": [
+     1798167600000,
+     1798173000000,
+     1798198200000,
+     1798207200000,
+     1798212600000
+    ],
+    "simdi": 1798212600000,
+    "beklenen": "cuma"
+   },
+   {
+    "an": "cikis",
+    "vakitler": [
+     1798167600000,
+     1798173000000,
+     1798198200000,
+     1798207200000,
+     1798212600000
+    ],
+    "simdi": 1798249200000,
+    "beklenen": "cuma"
+   },
+   {
+    "an": "cikis",
+    "vakitler": [
+     1798167600000,
+     1798173000000,
+     1798198200000,
+     1798207200000,
+     1798212600000
+    ],
+    "simdi": 1798257600000,
+    "beklenen": "cuma"
+   },
+   {
+    "an": "iftar",
+    "vakitler": null,
+    "simdi": 1798165200000,
+    "beklenen": "iftar"
+   },
+   {
+    "an": "iftar",
+    "vakitler": null,
+    "simdi": 1798167600000,
+    "beklenen": "iftar"
+   },
+   {
+    "an": "iftar",
+    "vakitler": null,
+    "simdi": 1798172940000,
+    "beklenen": "iftar"
+   },
+   {
+    "an": "iftar",
+    "vakitler": null,
+    "simdi": 1798173000000,
+    "beklenen": "iftar"
+   },
+   {
+    "an": "iftar",
+    "vakitler": null,
+    "simdi": 1798189200000,
+    "beklenen": "iftar"
+   },
+   {
+    "an": "iftar",
+    "vakitler": null,
+    "simdi": 1798207140000,
+    "beklenen": "iftar"
+   },
+   {
+    "an": "iftar",
+    "vakitler": null,
+    "simdi": 1798207200000,
+    "beklenen": "iftar"
+   },
+   {
+    "an": "iftar",
+    "vakitler": null,
+    "simdi": 1798212540000,
+    "beklenen": "iftar"
+   },
+   {
+    "an": "iftar",
+    "vakitler": null,
+    "simdi": 1798212600000,
+    "beklenen": "iftar"
+   },
+   {
+    "an": "iftar",
+    "vakitler": null,
+    "simdi": 1798249200000,
+    "beklenen": "iftar"
+   },
+   {
+    "an": "iftar",
+    "vakitler": null,
+    "simdi": 1798257600000,
+    "beklenen": "iftar"
+   },
+   {
+    "an": "iftar",
+    "vakitler": [
+     1798167600000,
+     1798173000000,
+     1798198200000,
+     1798207200000,
+     1798212600000
+    ],
+    "simdi": 1798165200000,
+    "beklenen": "iftar"
+   },
+   {
+    "an": "iftar",
+    "vakitler": [
+     1798167600000,
+     1798173000000,
+     1798198200000,
+     1798207200000,
+     1798212600000
+    ],
+    "simdi": 1798167600000,
+    "beklenen": "iftar"
+   },
+   {
+    "an": "iftar",
+    "vakitler": [
+     1798167600000,
+     1798173000000,
+     1798198200000,
+     1798207200000,
+     1798212600000
+    ],
+    "simdi": 1798172940000,
+    "beklenen": "iftar"
+   },
+   {
+    "an": "iftar",
+    "vakitler": [
+     1798167600000,
+     1798173000000,
+     1798198200000,
+     1798207200000,
+     1798212600000
+    ],
+    "simdi": 1798173000000,
+    "beklenen": "iftar"
+   },
+   {
+    "an": "iftar",
+    "vakitler": [
+     1798167600000,
+     1798173000000,
+     1798198200000,
+     1798207200000,
+     1798212600000
+    ],
+    "simdi": 1798189200000,
+    "beklenen": "iftar"
+   },
+   {
+    "an": "iftar",
+    "vakitler": [
+     1798167600000,
+     1798173000000,
+     1798198200000,
+     1798207200000,
+     1798212600000
+    ],
+    "simdi": 1798207140000,
+    "beklenen": "iftar"
+   },
+   {
+    "an": "iftar",
+    "vakitler": [
+     1798167600000,
+     1798173000000,
+     1798198200000,
+     1798207200000,
+     1798212600000
+    ],
+    "simdi": 1798207200000,
+    "beklenen": "iftar"
+   },
+   {
+    "an": "iftar",
+    "vakitler": [
+     1798167600000,
+     1798173000000,
+     1798198200000,
+     1798207200000,
+     1798212600000
+    ],
+    "simdi": 1798212540000,
+    "beklenen": "iftar"
+   },
+   {
+    "an": "iftar",
+    "vakitler": [
+     1798167600000,
+     1798173000000,
+     1798198200000,
+     1798207200000,
+     1798212600000
+    ],
+    "simdi": 1798212600000,
+    "beklenen": "iftar"
+   },
+   {
+    "an": "iftar",
+    "vakitler": [
+     1798167600000,
+     1798173000000,
+     1798198200000,
+     1798207200000,
+     1798212600000
+    ],
+    "simdi": 1798249200000,
+    "beklenen": "iftar"
+   },
+   {
+    "an": "iftar",
+    "vakitler": [
+     1798167600000,
+     1798173000000,
+     1798198200000,
+     1798207200000,
+     1798212600000
+    ],
+    "simdi": 1798257600000,
+    "beklenen": "iftar"
+   },
+   {
+    "an": "bayram",
+    "vakitler": null,
+    "simdi": 1798165200000,
+    "beklenen": "bayram"
+   },
+   {
+    "an": "bayram",
+    "vakitler": null,
+    "simdi": 1798167600000,
+    "beklenen": "bayram"
+   },
+   {
+    "an": "bayram",
+    "vakitler": null,
+    "simdi": 1798172940000,
+    "beklenen": "bayram"
+   },
+   {
+    "an": "bayram",
+    "vakitler": null,
+    "simdi": 1798173000000,
+    "beklenen": "bayram"
+   },
+   {
+    "an": "bayram",
+    "vakitler": null,
+    "simdi": 1798189200000,
+    "beklenen": "bayram"
+   },
+   {
+    "an": "bayram",
+    "vakitler": null,
+    "simdi": 1798207140000,
+    "beklenen": "bayram"
+   },
+   {
+    "an": "bayram",
+    "vakitler": null,
+    "simdi": 1798207200000,
+    "beklenen": "bayram"
+   },
+   {
+    "an": "bayram",
+    "vakitler": null,
+    "simdi": 1798212540000,
+    "beklenen": "bayram"
+   },
+   {
+    "an": "bayram",
+    "vakitler": null,
+    "simdi": 1798212600000,
+    "beklenen": "bayram"
+   },
+   {
+    "an": "bayram",
+    "vakitler": null,
+    "simdi": 1798249200000,
+    "beklenen": "bayram"
+   },
+   {
+    "an": "bayram",
+    "vakitler": null,
+    "simdi": 1798257600000,
+    "beklenen": "bayram"
+   },
+   {
+    "an": "bayram",
+    "vakitler": [
+     1798167600000,
+     1798173000000,
+     1798198200000,
+     1798207200000,
+     1798212600000
+    ],
+    "simdi": 1798165200000,
+    "beklenen": "bayram"
+   },
+   {
+    "an": "bayram",
+    "vakitler": [
+     1798167600000,
+     1798173000000,
+     1798198200000,
+     1798207200000,
+     1798212600000
+    ],
+    "simdi": 1798167600000,
+    "beklenen": "bayram-imsak"
+   },
+   {
+    "an": "bayram",
+    "vakitler": [
+     1798167600000,
+     1798173000000,
+     1798198200000,
+     1798207200000,
+     1798212600000
+    ],
+    "simdi": 1798172940000,
+    "beklenen": "bayram-imsak"
+   },
+   {
+    "an": "bayram",
+    "vakitler": [
+     1798167600000,
+     1798173000000,
+     1798198200000,
+     1798207200000,
+     1798212600000
+    ],
+    "simdi": 1798173000000,
+    "beklenen": "bayram"
+   },
+   {
+    "an": "bayram",
+    "vakitler": [
+     1798167600000,
+     1798173000000,
+     1798198200000,
+     1798207200000,
+     1798212600000
+    ],
+    "simdi": 1798189200000,
+    "beklenen": "bayram"
+   },
+   {
+    "an": "bayram",
+    "vakitler": [
+     1798167600000,
+     1798173000000,
+     1798198200000,
+     1798207200000,
+     1798212600000
+    ],
+    "simdi": 1798207140000,
+    "beklenen": "bayram"
+   },
+   {
+    "an": "bayram",
+    "vakitler": [
+     1798167600000,
+     1798173000000,
+     1798198200000,
+     1798207200000,
+     1798212600000
+    ],
+    "simdi": 1798207200000,
+    "beklenen": "bayram"
+   },
+   {
+    "an": "bayram",
+    "vakitler": [
+     1798167600000,
+     1798173000000,
+     1798198200000,
+     1798207200000,
+     1798212600000
+    ],
+    "simdi": 1798212540000,
+    "beklenen": "bayram"
+   },
+   {
+    "an": "bayram",
+    "vakitler": [
+     1798167600000,
+     1798173000000,
+     1798198200000,
+     1798207200000,
+     1798212600000
+    ],
+    "simdi": 1798212600000,
+    "beklenen": "bayram"
+   },
+   {
+    "an": "bayram",
+    "vakitler": [
+     1798167600000,
+     1798173000000,
+     1798198200000,
+     1798207200000,
+     1798212600000
+    ],
+    "simdi": 1798249200000,
+    "beklenen": "bayram"
+   },
+   {
+    "an": "bayram",
+    "vakitler": [
+     1798167600000,
+     1798173000000,
+     1798198200000,
+     1798207200000,
+     1798212600000
+    ],
+    "simdi": 1798257600000,
+    "beklenen": "bayram"
+   }
+  ],
   "yer": [
    {
     "ekran": [

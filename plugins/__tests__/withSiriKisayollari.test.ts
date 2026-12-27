@@ -48,10 +48,10 @@ describe('withSiriKisayollari — duvar kâğıdı yazı tipleri', () => {
 
   it('özel an sahneleri tek kaynaktan gelir; Swift aynı adla okur', () => {
     const resimler = Object.keys(eklenti.KAYNAKLAR).filter((ad) => ad.startsWith('duvar-an-'));
-    expect(resimler).toHaveLength(5);
+    expect(resimler).toHaveLength(10);
     for (const ad of resimler) expect(fs.existsSync(eklenti.KAYNAKLAR[ad])).toBe(true);
     const intent = fs.readFileSync(path.join(KOK, 'targets/siri-kisayollari/GununAyetiGorseliIntent.swift'), 'utf8');
-    expect(intent).toContain('forResource: "duvar-an-\\(an.an.resim)", ofType: "webp"');
+    expect(intent).toContain('forResource: "duvar-an-\\(an.resim)", ofType: "webp"');
   });
 
   it('yazı tipleri ve sahneler kopyalanır ve ana hedefin Resources fazına BİR KEZ girer (ikinci prebuild çoğaltmaz)', () => {
