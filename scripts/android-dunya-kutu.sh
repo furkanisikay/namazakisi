@@ -27,10 +27,13 @@ kaydir() { adb shell input swipe $ORTA $((BOY * 80 / 100)) $ORTA $((BOY * $1 / 1
 
 # $1 boy kalibi, $2 ad, $3 birakilacak yukseklik (yuzde)
 ekle() {
-  adb shell input keyevent KEYCODE_HOME; sleep 3
-  adb shell input swipe $ORTA $((BOY * ${4:-45} / 100)) $ORTA $((BOY * ${4:-45} / 100)) 1500; sleep 3
   local yer=""
-  yer=$(yeri 'text="(Widgets|Widget.lar|Widget)"')
+  # Yeni temizlenen baslatici ilk uzun basisi yutabilir.
+  for _ in 1 2 3; do
+    adb shell input keyevent KEYCODE_HOME; sleep 3
+    adb shell input swipe $ORTA $((BOY * ${4:-45} / 100)) $ORTA $((BOY * ${4:-45} / 100)) 1500; sleep 3
+    yer=$(yeri 'text="(Widgets|Widget.lar|Widget)"'); [ -n "$yer" ] && break
+  done
   if [ -z "$yer" ]; then kare "$2-menu-yok"; return 1; fi
   adb shell input tap $yer; sleep 4
   for _ in 1 2 3 4 5 6; do
