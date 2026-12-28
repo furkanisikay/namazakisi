@@ -13,6 +13,8 @@ struct NamazWidgetPaketi: WidgetBundle {
         NamazVakitWidget()
         // Namazda soylenen soz + kedi (orta boy).
         NamazKediWidget()
+        // Vaktin isigi uzaydan gorunen dunyada (kucuk / orta / buyuk).
+        NamazDunyaWidget()
         // Gunun ayeti (#380 iOS ikizi): kucuk / orta / buyuk + kilit ekrani dikdortgen.
         GununAyetiWidget()
         NamazCanliEtkinlikWidget()

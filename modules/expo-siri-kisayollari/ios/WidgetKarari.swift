@@ -1556,3 +1556,383 @@ public enum DuvarAnlari {
 
     public static func konuyaDegiyor(_ alt: Double, _ konu: Double) -> Bool { alt > konu + 0.005 }
 }
+
+// MARK: - Dunya kutusu ("vakit size geliyor")
+
+/**
+ * Dunya kutusunun saf cekirdegi: ne soylenir (`DunyaKarari`) ve dunya nasil gorunur
+ * (`DunyaCizimi`). Kotlin ikizi `cekirdek/DunyaKutusu.kt`; ortak ornek
+ * `android/app/src/test/resources/dunya-ornek.json` (haller, noktalar ve renkler birebir).
+ */
+public struct DunyaMetni: Decodable, Equatable {
+    public let ad: String
+    public let icin: String
+    public let kalan: String
+    public let kildim: String
+    public let kilindi: String
+
+    public init(ad: String, icin: String, kalan: String, kildim: String, kilindi: String) {
+        self.ad = ad
+        self.icin = icin
+        self.kalan = kalan
+        self.kildim = kildim
+        self.kilindi = kilindi
+    }
+}
+
+public struct DunyaSehri: Decodable, Equatable {
+    public let ad: String
+    public let enlem: Double
+    public let boylam: Double
+    /// Vaktin sehre, kullanicidan kac dakika sonra girdigi (`DunyaKarari.sira` sirasiyla; doguda eksi).
+    public let farkDk: [Int]
+
+    enum CodingKeys: String, CodingKey {
+        case ad, enlem = "e", boylam = "b", farkDk = "f"
+    }
+}
+
+public struct DunyaVerisi: Decodable, Equatable {
+    public let enlem: Double
+    public let boylam: Double
+    public let siz: String
+    public let dua: String
+    public let metin: [String: DunyaMetni]
+    public let sehirler: [DunyaSehri]
+
+    public init(enlem: Double, boylam: Double, siz: String, dua: String, metin: [String: DunyaMetni], sehirler: [DunyaSehri]) {
+        self.enlem = enlem
+        self.boylam = boylam
+        self.siz = siz
+        self.dua = dua
+        self.metin = metin
+        self.sehirler = sehirler
+    }
+}
+
+public struct DunyaHali: Equatable {
+    /// Kilinmamis aktif vakit; varsa sayac onun cikisina sayar ve "Kildim" gorunur.
+    public let kilinacak: SiriVakitAni?
+    /// Kilinmis aktif vakit; dugmenin yerinde duayi gosterir.
+    public let kilinan: SiriVakitAni?
+    /// Sayacin saydigi giris.
+    public let hedef: SiriVakitAni
+    /// Isigin izledigi vakit girisi.
+    public let isik: SiriVakitAni
+    /// Isigin en son vardigi sehir.
+    public let sehir: DunyaSehri?
+}
+
+public enum DunyaKarari {
+    public static let sira = ["sabah", "gunes", "ogle", "ikindi", "aksam", "yatsi"]
+    /// Yeni giren vaktin isigi bu kadar sure kullanicinin ustunden batiya izlenir.
+    public static let izlemeDk = 30
+    private static let batiSehriDk = 25.0
+    private static let dk: Int64 = 60_000
+
+    /// Vakit yukunun `dunya` alani. Ayri cozulur: bozuk alan diger widget'larin cizelgesini bozmaz.
+    public static func coz(_ ham: String?) -> DunyaVerisi? {
+        struct Zarf: Decodable { let dunya: DunyaVerisi? }
+        guard let veri = ham?.data(using: .utf8),
+              let d = (try? JSONDecoder().decode(Zarf.self, from: veri))?.dunya,
+              d.sehirler.allSatisfy({ $0.farkDk.count == sira.count }) else { return nil }
+        return d
+    }
+
+    public static func hal(
+        _ vakitler: [SiriVakitAni], simdiMs: Int64, veri: DunyaVerisi?, kilindiMi: (SiriVakitAni) -> Bool
+    ) -> DunyaHali? {
+        let durum = VakitKarari.aktifVakitBul(vakitler, simdiMs: simdiMs)
+        guard let sonrakiGiris = vakitler.filter({ $0.ms > simdiMs }).min(by: { $0.ms < $1.ms }) else { return nil }
+        let aktif = durum.aktif
+        let kilindi = aktif.map(kilindiMi) ?? false
+        let kilinacak = kilindi ? nil : aktif
+        guard let hedef = kilinacak != nil ? sonrakiGiris : durum.sonraki else { return nil }
+        let isik = aktif.flatMap { simdiMs - $0.ms < Int64(izlemeDk) * dk ? $0 : nil } ?? sonrakiGiris
+        return DunyaHali(
+            kilinacak: kilinacak, kilinan: kilindi ? aktif : nil, hedef: hedef, isik: isik,
+            sehir: veri.flatMap { sehir($0, isik: isik, simdiMs: simdiMs) }
+        )
+    }
+
+    public static func doguda(_ s: DunyaSehri, _ veri: DunyaVerisi) -> Bool {
+        normDerece(s.boylam - veri.boylam) > 0
+    }
+
+    private static func sehir(_ veri: DunyaVerisi, isik: SiriVakitAni, simdiMs: Int64) -> DunyaSehri? {
+        guard let k = sira.firstIndex(of: isik.vakit) else { return nil }
+        let girdi = simdiMs >= isik.ms
+        var enYakin: (sehir: DunyaSehri, gecen: Double)?
+        for s in veri.sehirler {
+            let gecen = Double(simdiMs - isik.ms) / Double(dk) - Double(s.farkDk[k])
+            let dogu = normDerece(s.boylam - veri.boylam)
+            let uygun = girdi ? dogu < 0 && gecen < batiSehriDk : dogu > 1
+            if gecen >= 0, uygun, gecen < enYakin?.gecen ?? .infinity { enYakin = (s, gecen) }
+        }
+        return enYakin?.sehir
+    }
+}
+
+/// Kamera: `e`/`b` Istanbul'a gore ayar, `u` uzaklik (dunya yaricapi), `eg` egim, `f` dikey gorus (derece).
+/// iPhone'da serit boy yoktur (ana ekranda 4x1 widget olmaz); ortak ornek icin durur.
+public enum DunyaBoyu: String {
+    case serit = "SERIT", kucuk = "KUCUK", genis = "GENIS", buyuk = "BUYUK"
+
+    var kamera: (e: Double, b: Double, u: Double, eg: Double, f: Double) {
+        switch self {
+        case .serit: return (20, 4, 1.5, 40.5, 17)
+        case .kucuk: return (20, -5, 1.5, 40.5, 33)
+        case .genis: return (15, 0, 1.5, 40.5, 33)
+        case .buyuk: return (17, -1, 1.6, 36, 46)
+        }
+    }
+}
+
+private let RD = Double.pi / 180
+
+private func normDerece(_ x: Double) -> Double {
+    let r = (x + 180).truncatingRemainder(dividingBy: 360)
+    return (r < 0 ? r + 360 : r) - 180
+}
+
+@inline(__always) private func kirp(_ x: Double, _ a: Double, _ b: Double) -> Double { min(max(x, a), b) }
+
+@inline(__always) private func yumusak(_ a: Double, _ b: Double, _ x: Double) -> Double {
+    let t = kirp((x - a) / (b - a), 0, 1)
+    return t * t * (3 - 2 * t)
+}
+
+private typealias V3 = SIMD3<Double>
+
+@inline(__always) private func nokta(_ a: V3, _ b: V3) -> Double { a.x * b.x + a.y * b.y + a.z * b.z }
+
+private func yonu(_ enlem: Double, _ boylam: Double) -> V3 {
+    V3(cos(enlem * RD) * cos(boylam * RD), cos(enlem * RD) * sin(boylam * RD), sin(enlem * RD))
+}
+
+/**
+ * Bir anin dunyasi. Gunesin yeri o andan hesaplanir, isik kullanicinin GERCEK vaktinde ustunden
+ * gececek bicimde hizalanir (`kayma`); hesap yontemi farki bu yuzden cizgiyi kaydirmaz.
+ */
+public struct DunyaCizimi {
+    public static let karoSayisi = 16
+    public static let karoEn = 258
+    public static let karoBoy = 4096
+    private static let yarim = karoBoy / 2
+    private static let karoDerece = 360.0 / Double(karoSayisi)
+    private static let ornekleme = 2
+
+    private let boy: DunyaBoyu
+    private let w: Int
+    private let h: Int
+    private let k: Int
+    private let gunes: Gunes
+    /// Gunesin, vakit kullaniciya girdigi andaki yuksekligi: cizginin bicimi hesap yonteminden bagimsiz kalir.
+    private let yukseklik: Double
+    private let kayma: Double
+    private let goz: V3
+    private let ileri: V3
+    private let ust: V3
+    private let sag: V3
+    private let fov: Double
+
+    public init(_ boy: DunyaBoyu, en w: Int, yukseklik h: Int, veri: DunyaVerisi, hal: DunyaHali, simdiMs: Int64) {
+        self.boy = boy
+        self.w = w
+        self.h = h
+        k = DunyaKarari.sira.firstIndex(of: hal.isik.vakit) ?? 0
+        gunes = Gunes(simdiMs)
+        let kam = boy.kamera
+        fov = tan(kam.f * RD / 2)
+        let vakitte = Gunes(hal.isik.ms)
+        yukseklik = asin(nokta(vakitte.yon, yonu(veri.enlem, veri.boylam)))
+        kayma = vakitte.saatAcisi(veri.boylam) - vakitte.vakitAcisi(k, veri.enlem * RD, yukseklik)
+        let kalanDk = Double(hal.isik.ms - simdiMs) / 60_000
+        let uzak = hal.sehir.map { normDerece($0.boylam - veri.boylam) } ?? 31
+        let b = kam.b + veri.boylam + 8 + (kalanDk > 0 ? kirp((uzak - 17) * 0.6, 0, 19) : -min(12, -kalanDk * 0.2))
+        let e = kirp(veri.enlem - 41 + kam.e, -55, 45)
+        let y = yonu(e, b)
+        let kuzey = V3(-sin(e * RD) * cos(b * RD), -sin(e * RD) * sin(b * RD), cos(e * RD))
+        goz = y * kam.u
+        ileri = y * -cos(kam.eg * RD) + kuzey * sin(kam.eg * RD)
+        ust = y * sin(kam.eg * RD) + kuzey * cos(kam.eg * RD)
+        sag = V3(-sin(b * RD), cos(b * RD), 0)
+    }
+
+    /// Yerin resimdeki noktasi; ufkun ardindaysa nil.
+    public func yer(_ enlem: Double, _ boylam: Double) -> (x: Double, y: Double)? {
+        let p = yonu(enlem, boylam)
+        let v = p - goz
+        if nokta(v, p) > 0 { return nil }
+        let z = nokta(v, ileri) * fov / (Double(h) / 2)
+        return (Double(w / 2) + nokta(v, sag) / z, Double(h / 2) - nokta(v, ust) / z)
+    }
+
+    /// 0xAARRGGBB noktalar. `karo`: dunya resminin i. dilimi (`karoEn`×`karoBoy`; ust yari gunduz, alt
+    /// yari gece isiklari). Bellek icin dilimler tek tek istenir.
+    public func ciz(_ karo: (Int) -> [UInt32]?) -> [UInt32] {
+        let o = Self.ornekleme
+        let sw = w * o
+        let sh = h * o
+        var dilim = [Int8](repeating: -1, count: sw * sh)
+        var top = [Float](repeating: 0, count: w * h * 3)
+        var gerekli = [Bool](repeating: false, count: Self.karoSayisi)
+        for j in 0..<sh {
+            for i in 0..<sw {
+                let y = isin(i, j, sw, sh)
+                if let p = kesisim(y) {
+                    let d = min(max(Int(floor((atan2(p.y, p.x) / RD + 180) / Self.karoDerece)), 0), Self.karoSayisi - 1)
+                    dilim[j * sw + i] = Int8(d)
+                    gerekli[d] = true
+                } else {
+                    ekle(gok(y), &top, (j / o * w + i / o) * 3)
+                }
+            }
+        }
+        for d in 0..<Self.karoSayisi where gerekli[d] {
+            guard let resim = karo(d), resim.count == Self.karoEn * Self.karoBoy else { continue }
+            resim.withUnsafeBufferPointer { r in
+                for j in 0..<sh {
+                    for i in 0..<sw where dilim[j * sw + i] == Int8(d) {
+                        let y = isin(i, j, sw, sh)
+                        guard let p = kesisim(y) else { continue }
+                        ekle(yuzey(y, p, d, r), &top, (j / o * w + i / o) * 3)
+                    }
+                }
+            }
+        }
+        return (0..<w * h).map { n in
+            let koyu = karartma((Double(n % w) + 0.5) / Double(w), (Double(n / w) + 0.5) / Double(h))
+            func kanal(_ c: Int, _ zemin: Double) -> UInt32 {
+                let renk = min(1, Double(top[n * 3 + c]) / Double(o * o))
+                return UInt32((renk * (1 - koyu) + zemin * koyu) * 255 + 0.5)
+            }
+            return 0xFF00_0000 | kanal(0, 0.004) << 16 | kanal(1, 0.012) << 8 | kanal(2, 0.039)
+        }
+    }
+
+    @inline(__always) private func ekle(_ renk: V3, _ t: inout [Float], _ n: Int) {
+        t[n] += Float(renk.x)
+        t[n + 1] += Float(renk.y)
+        t[n + 2] += Float(renk.z)
+    }
+
+    /// Yazinin alti: sayac ve saat ufka degil koyu goge basar.
+    private func karartma(_ x: Double, _ y: Double) -> Double {
+        switch boy {
+        case .serit: return x < 0.56 ? 0.85 * (1 - kirp((x - 0.22) / 0.24, 0, 1)) : 0.8 * kirp((x - 0.66) / 0.34, 0, 1)
+        case .buyuk: return 0.7 * max(0, 1 - y / 0.35)
+        case .genis: return 0.7 * max(0, 1 - y / 0.5)
+        case .kucuk: return max(0.7 * max(0, 1 - y / 0.5), 0.8 * max(0, (y - 0.7) / 0.3))
+        }
+    }
+
+    private func isin(_ i: Int, _ j: Int, _ sw: Int, _ sh: Int) -> V3 {
+        let qx = (2 * (Double(i) + 0.5) / Double(sw) - 1) * Double(sw) / Double(sh) * fov
+        let qy = (1 - 2 * (Double(j) + 0.5) / Double(sh)) * fov
+        let v = ileri + sag * qx + ust * qy
+        return v * (1 / nokta(v, v).squareRoot())
+    }
+
+    private func kesisim(_ y: V3) -> V3? {
+        let b = nokta(goz, y)
+        let d = b * b - nokta(goz, goz) + 1
+        if d < 0 || -b - d.squareRoot() < 0 { return nil }
+        return goz + y * (-b - d.squareRoot())
+    }
+
+    private func gok(_ y: V3) -> V3 {
+        let b = nokta(goz, y)
+        let en = max(0, nokta(goz, goz) - b * b).squareRoot()
+        let hale = b < 0 ? exp(-(en - 1) * 34) : 0
+        let u = goz - y * b
+        let s = yumusak(-0.35, 0.4, nokta(u, gunes.yon) / nokta(u, u).squareRoot())
+        let tohum: Double = nokta(V3(floor(y.x * 210), floor(y.y * 210), floor(y.z * 210)), V3(12.9, 78.2, 37.7))
+        let n: Double = sin(tohum) * 43758.5
+        let yildiz = yumusak(0.9985, 1, n - floor(n)) * 0.55 * (1 - hale)
+        let ufuk: V3 = (V3(0.05, 0.10, 0.26) + V3(0.25, 0.48, 0.74) * s) * hale
+        return V3(0.008, 0.014, 0.035) + ufuk + V3(0.8, 0.85, 1) * yildiz
+    }
+
+    private func yuzey(_ y: V3, _ p: V3, _ d: Int, _ resim: UnsafeBufferPointer<UInt32>) -> V3 {
+        let f = asin(kirp(p.z, -1, 1))
+        let boylam = atan2(p.y, p.x) / RD
+        let en = Self.karoEn
+        let yarim = Double(Self.yarim)
+        let px = 1 + (boylam + 180 - Double(d) * Self.karoDerece) / Self.karoDerece * Double(en - 2) - 0.5
+        let py = kirp((90 - f / RD) / 180 * yarim - 0.5, 0, yarim - 1.001)
+        let x0 = min(max(Int(px), 0), en - 2)
+        let y0 = Int(py)
+        let ax = px - Double(x0)
+        let ay = py - Double(y0)
+        func ornek(_ satir: Int, _ kaydir: UInt32) -> Double {
+            let n = (satir + y0) * en + x0
+            func v(_ q: Int) -> Double { Double(resim[q] >> kaydir & 0xFF) / 255 }
+            let ustSatir = v(n) * (1 - ax) + v(n + 1) * ax
+            let altSatir = v(n + en) * (1 - ax) + v(n + en + 1) * ax
+            return ustSatir * (1 - ay) + altSatir * ay
+        }
+        let sn = nokta(p, gunes.yon)
+        let gz = yumusak(-0.10, 0.16, sn)
+        let gunduz = 0.25 + 1.15 * max(sn, 0) + 0.18 * gz
+        let kirmizi = ornek(0, 16)
+        let yesil = ornek(0, 8)
+        let mavi = ornek(0, 0)
+        let il = max(0, ornek(Self.yarim, 0) - 0.05)
+        let sehirIsigi = pow(il, 1.15) * 2.2 * (1 - gz)
+        let alaca = exp(-pow((sn - 0.015) / 0.055, 2)) * 0.10
+        /// Gece ile gunduz arasi; parcalara bolunur cunku derleyici uzun ifadeyi cozemez.
+        func taban(_ v: Double, _ egim: Double, _ taban: Double) -> Double {
+            let gece: Double = (v * egim + taban) * (1 - gz)
+            return gece + v * gunduz * gz
+        }
+        let isiklar: V3 = V3(1, 0.72, 0.38) * sehirIsigi + V3(0.95, 0.38, 0.12) * alaca
+        let zemin: V3 = V3(taban(kirmizi, 0.035, 0.004), taban(yesil, 0.055, 0.008), taban(mavi, 0.12, 0.02)) + isiklar
+        // Vaktin isigi: cizgi degil, onu yumusak giren ve ardinda sonen bir tan.
+        let m = normDerece(gunes.saatAcisi(boylam) - gunes.vakitAcisi(k, f, yukseklik) - kayma) * 4
+        let ty = yumusak(-16, 14, m) * exp(-max(m, 0) / 34)
+        let on = exp(-pow((m - 5) / 9, 2))
+        let yer: Double = 0.35 + 1.1 * 0.33 * zemin.sum()
+        // Koyu suda turuncu isik kahverengi lekeye doner.
+        let su = 1 - (0.55 + 0.4 * gz) * yumusak(1.1, 1.7, mavi / (kirmizi + 0.02))
+        let tan: Double = ty * (0.17 + 0.36 * yer)
+        let onu: Double = on * (0.15 + 0.20 * yer)
+        let isik: Double = (tan + onu) * (1 - 0.1 * gz) * su
+        let uyanan = pow(il, 0.85) * 2.6 * ty * (1 - gz)
+        let hava = pow(kirp(1 + nokta(y, p), 0, 1), 4) * (0.10 + 0.45 * gz)
+        let ek: V3 = V3(1, 0.70, 0.32) * isik + V3(1, 0.80, 0.46) * uyanan + V3(0.25, 0.5, 1) * hava
+        let renk: V3 = zemin + ek
+        return V3(pow(renk.x, 0.92), pow(renk.y, 0.92), pow(renk.z, 0.92))
+    }
+
+    /// Gunesin yeri (dusuk duyarlikli gok almanagi; resim icin bir dakikadan iyi).
+    private struct Gunes {
+        let dek: Double
+        let altBoylam: Double
+        let yon: V3
+
+        init(_ ms: Int64) {
+            let gunSayisi = Double(ms) / 86_400_000
+            let gun = gunSayisi - 10957.5
+            let g = (357.529 + 0.98560028 * gun) * RD
+            let q = 280.459 + 0.98564736 * gun
+            let l = (q + 1.915 * sin(g) + 0.020 * sin(2 * g)) * RD
+            let egim = 23.439 * RD
+            dek = asin(sin(egim) * sin(l))
+            let zaman = normDerece(q - atan2(cos(egim) * sin(l), cos(l)) / RD)
+            altBoylam = normDerece(180 - (gunSayisi - floor(gunSayisi)) * 360 - zaman)
+            yon = yonu(dek / RD, altBoylam)
+        }
+
+        /// Gunesin ogleden bu yana aldigi yol (derece).
+        func saatAcisi(_ boylam: Double) -> Double { normDerece(boylam - altBoylam) }
+
+        /// Vaktin girdigi saat acisi; acilar yalniz cizginin bicimini verir, yerini `kayma`.
+        func vakitAcisi(_ k: Int, _ enlem: Double, _ yukseklik: Double) -> Double {
+            if k == 2 { return 0 }
+            let a = k == 3 ? atan(1 / (1 + tan(abs(enlem - dek)))) : yukseklik
+            let h = acos(kirp((sin(a) - sin(enlem) * sin(dek)) / (cos(enlem) * cos(dek)), -1, 1)) / RD
+            return k < 2 ? -h : h
+        }
+    }
+}
