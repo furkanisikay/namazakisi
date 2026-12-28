@@ -190,6 +190,12 @@ export const AyetPaylasSayfasi: React.FC = () => {
     Depolama.guncelle<Partial<Secim>>(DEPOLAMA_ANAHTARLARI.GUNUN_AYETI_PAYLASIM, (eski) => ({ ...yeni, arka: yeni.arka === 'foto' ? eski?.arka : yeni.arka })).catch(() => undefined);
   };
 
+  const arkaSec = (arka: ArkaPlan) => {
+    arkaSecildi.current = true;
+    setSelam(null);
+    sec({ arka });
+  };
+
   const fotoSec = async () => {
     setFotoHatasi(false);
     try {
@@ -197,7 +203,7 @@ export const AyetPaylasSayfasi: React.FC = () => {
       if (!f) return;
       setFoto(f);
       setFotoAyari(VARSAYILAN_FOTO);
-      sec({ arka: 'foto' });
+      arkaSec('foto');
     } catch (e) {
       Logger.warn('AyetPaylas', 'Fotoğraf seçilemedi', e);
       setFotoHatasi(true);
@@ -309,11 +315,7 @@ export const AyetPaylasSayfasi: React.FC = () => {
       <TouchableOpacity
         key={ad}
         testID={`ayet-paylas-arka-${ad}`}
-        onPress={() => {
-          arkaSecildi.current = true;
-          setSelam(null);
-          onPress();
-        }}
+        onPress={onPress}
         accessibilityRole="radio" accessibilityLabel={erisim} accessibilityState={{ selected: secili }} activeOpacity={0.8} style={{ width: KARE_G + 6, alignItems: 'center' }}>
         <View style={{ borderRadius: 14, padding: 2, borderWidth: 2, borderColor: secili ? renkler.birincil : 'transparent' }}>
           <View style={{ width: KARE_G, height: KARE_Y, borderRadius: 10, borderWidth: 1, borderColor: renkler.sinir, overflow: 'hidden', alignItems: 'center', justifyContent: 'center', backgroundColor: renkler.arkaplan }}>{ic}</View>
@@ -392,13 +394,13 @@ export const AyetPaylasSayfasi: React.FC = () => {
               m.duvar.foto,
               fotoKipi ? `${m.duvar.foto}. ${m.duvar.degistirin}` : m.duvar.foto,
               foto ? <Image source={{ uri: foto.uri }} resizeMethod="resize" style={{ width: KARE_G, height: KARE_Y }} /> : <FontAwesome5 name="image" size={20} color={renkler.birincil} />,
-              () => (foto && secim.arka !== 'foto' ? sec({ arka: 'foto' }) : void fotoSec())
+              () => (foto && secim.arka !== 'foto' ? arkaSec('foto') : void fotoSec())
             )}
             {SAHNELER.map((x) =>
-              kare(x.resim, anAdi(x.an, s), `${anAdi(x.an, s)} ${SAHNELER.filter((y) => y.an === x.an).indexOf(x) + 1}`, <Image source={x.kucuk} style={{ width: KARE_G, height: KARE_Y }} />, () => sec({ arka: x.resim }))
+              kare(x.resim, anAdi(x.an, s), `${anAdi(x.an, s)} ${SAHNELER.filter((y) => y.an === x.an).indexOf(x) + 1}`, <Image source={x.kucuk} style={{ width: KARE_G, height: KARE_Y }} />, () => arkaSec(x.resim))
             )}
             {ZEMINLER.map((z) =>
-              kare(z, zeminEtiketi(z, s), zeminEtiketi(z, s), <DuvarSahnesi genislik={KARE_G} yukseklik={KARE_Y} ayar={{ ...ayar, zemin: z }} kutu={null} susGoster={false} kimlik={`paylas-${z}`} />, () => sec({ arka: z }))
+              kare(z, zeminEtiketi(z, s), zeminEtiketi(z, s), <DuvarSahnesi genislik={KARE_G} yukseklik={KARE_Y} ayar={{ ...ayar, zemin: z }} kutu={null} susGoster={false} kimlik={`paylas-${z}`} />, () => arkaSec(z))
             )}
           </ScrollView>
           {fotoHatasi ? <NotSatiri testID="ayet-paylas-foto-hata" metin={m.duvar.fotoKaydedilemedi} tip="uyari" style={{ marginTop: 12, marginHorizontal: 16 }} /> : null}

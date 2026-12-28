@@ -97,6 +97,10 @@ describe('AyetPaylasSayfasi', () => {
         expect(e.getAllByText('Hayırlı cumalar', gizli)).toHaveLength(1);
         fireEvent.press(e.getByTestId('ayet-paylas-selam'));
         expect(e.getAllByText('Hayırlı cumalar', gizli).length).toBeGreaterThan(1);
+        // Fotoğraf seçmekten vazgeçmek hiçbir seçimi bozmaz.
+        mockSec.mockResolvedValueOnce({ canceled: true });
+        await act(async () => fireEvent.press(e.getByTestId('ayet-paylas-arka-foto')));
+        expect(e.getByTestId('ayet-paylas-selam').props.accessibilityState.checked).toBe(true);
         fireEvent.press(e.getByTestId('ayet-paylas-arka-namazda-yatsi'));
         expect(e.getAllByTestId('duvar-an-namazda', gizli)).toHaveLength(2);
         expect(e.queryAllByText('Namazdasın', gizli)).toHaveLength(0);
