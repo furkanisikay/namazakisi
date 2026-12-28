@@ -24,6 +24,13 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     mealYok: 'ยังไม่มีคำแปลในภาษานี้ จึงแสดงตัวบทภาษาอาหรับ',
     tanzilBaglanti: 'ตัวบทภาษาอาหรับ: Tanzil Project (tanzil.net)',
   },
+  siklik: {
+    baslik: 'อายะฮ์เปลี่ยนบ่อยแค่ไหน',
+    gunluk: 'วันละครั้ง',
+    oncekiler: 'อายะฮ์ก่อนหน้า',
+    iosNot:
+      'วิดเจ็ตเปลี่ยนเองโดยอัตโนมัติ หากต้องการให้วอลเปเปอร์เปลี่ยนระหว่างวันด้วย คุณสามารถเพิ่มการทำงานอัตโนมัติในคำสั่งลัดตามเวลาที่ต้องการได้',
+  },
   ayar: {
     widgetBolum: 'วิดเจ็ต',
     widgetEkleyin: 'เพิ่มวิดเจ็ตลงในหน้าจอหลัก',
@@ -31,7 +38,7 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     widgetEkleyinAciklamaIos: 'แตะค้างที่พื้นที่ว่างบนหน้าจอโฮม, แก้ไข, เพิ่มวิดเจ็ต, Namaz Akışı',
     widgetEkleDugme: 'เพิ่มลงในหน้าจอหลัก',
     duvarBolum: 'วอลเปเปอร์',
-    duvarAnahtar: 'เปลี่ยนทุกวัน',
+    duvarAnahtar: 'เปลี่ยนอัตโนมัติ',
     duvarAcikOzet: 'เปิด · รีเฟรชทุกวันตอนซุบฮ์',
     duvarKapaliOzet: 'ปิด',
     yer: 'ตำแหน่ง',

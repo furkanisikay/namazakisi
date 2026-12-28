@@ -24,6 +24,13 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     mealYok: "Afaan kanaan ammallee hiikkaan hin jiru; barreeffamni Arabaa mul'ata.",
     tanzilBaglanti: 'Barreeffama Arabaa: Tanzil Project (tanzil.net)',
   },
+  siklik: {
+    baslik: 'Aayanni yeroo hammamitti jijjiiramu',
+    gunluk: 'Guyyaatti al tokko',
+    oncekiler: 'Aayatoota darban',
+    iosNot:
+      'Widgetiin ofumaan jijjiirama. Suuraan duubaa guyyaa keessa akka jijjiiramuuf, Shortcuts keessatti sa’aatii barbaaddanitti hojii ofumaan hojjetaman biroo dabaluu dandeessu.',
+  },
   ayar: {
     widgetBolum: 'Wiijetii',
     widgetEkleyin: 'Fuula jalqabaa keessanitti wiijetii dabalaa',
@@ -31,7 +38,7 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     widgetEkleyinAciklamaIos: 'Fuula Jalqabaa irratti bakka duwwaa dheeressaa tuqaa, Gulaali, Wiijetii Dabali, Namaz Akışı',
     widgetEkleDugme: 'Fuula jalqabaatti dabalaa',
     duvarBolum: 'Suuraa duubaa',
-    duvarAnahtar: 'Guyyaa guyyaan jijjiiraa',
+    duvarAnahtar: 'Ofumaan haa jijjiiramu',
     duvarAcikOzet: 'Banaa · guyyaa guyyaan Subhiitti haaromfama',
     duvarKapaliOzet: 'Cufaa',
     yer: 'Eessatti',

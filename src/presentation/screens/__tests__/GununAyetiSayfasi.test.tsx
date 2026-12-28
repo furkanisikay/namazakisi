@@ -12,6 +12,10 @@ import { aktifDiliKur, aktifDilSifirla, sozluk } from '../../../core/dil/aktifDi
 
 const { aktifNamazGunu, gununAyetiGorunumu, gununAyetiKaydi, isoGun } = gununAyeti;
 const mockNavigate = jest.fn();
+let mockSiklik: gununAyeti.AyetSikligi = 'gun';
+jest.mock('../../../domain/services/GununAyetiServisi', () => ({
+    GununAyetiServisi: { getInstance: () => ({ siklikDinle: () => () => undefined, siklikAnlik: () => mockSiklik }) },
+}));
 jest.mock('../../../core/theme', () => ({
     useRenkler: () => ({ arkaplan: '#fff', kartArkaplan: '#eee', birincil: '#4CAF50', metin: '#333', metinIkincil: '#666', sinir: '#ccc' }),
     KOYU_TEMA: { renkler: { arkaplan: '#121212', metin: '#fff', metinIkincil: '#bbb' } },
@@ -39,6 +43,7 @@ const bugununAyeti = (dil: 'tr' | 'en') =>
 describe('GununAyetiSayfasi', () => {
     beforeEach(() => {
         jest.clearAllMocks();
+        mockSiklik = 'gun';
     });
 
     it('bugünün ayetini künyesiyle gösterir; ayar satırı ayar sayfasına gider', () => {
@@ -74,12 +79,13 @@ describe('GununAyetiSayfasi', () => {
     it('secde ayeti çıkan günde tilavet secdesinin rehberi açılır, öbür günde satır yoktur', () => {
         const gunler = Array.from({ length: 800 }, (_, i) => new Date(2026, 0, 1 + i, 12));
         const secdeli = gunler.find((g) => gununAyetiKaydi(isoGun(g), 'tr').ref === '32:15') as Date;
-        const casus = jest.spyOn(gununAyeti, 'aktifNamazGunu').mockReturnValue(secdeli);
+        const dilim = (g: Date) => [0, 1].map((i) => ({ gun: isoGun(g), baslangicMs: g.getTime() - i, kayit: gununAyetiKaydi(isoGun(g), 'tr') }));
+        const casus = jest.spyOn(gununAyeti, 'sonDilimler').mockReturnValue(dilim(secdeli));
         try {
             const e = render(<GununAyetiSayfasi />);
             fireEvent.press(e.getByText(/^Tilavet secdesi/));
             expect(mockNavigate).toHaveBeenCalledWith('NamazRehberi', { namaz: 'tilavet' });
-            casus.mockReturnValue(new Date(secdeli.getTime() + 86_400_000));
+            casus.mockReturnValue(dilim(new Date(secdeli.getTime() + 86_400_000)));
             expect(render(<GununAyetiSayfasi />).queryByText(/^Tilavet secdesi/)).toBeNull();
         } finally {
             casus.mockRestore();
@@ -91,6 +97,17 @@ describe('GununAyetiSayfasi', () => {
         const e = render(<GununAyetiSayfasi />);
         fireEvent.press(e.getByTestId('gunun-ayeti-metin-paylas'));
         expect(paylas).toHaveBeenCalledWith({ message: ayetPaylasimMetni(bugununAyeti('tr')) });
+    });
+
+    it('saatlik sıklıkta o saatin ayeti ve saatleriyle önceki ayetler görünür', () => {
+        mockSiklik = 1;
+        const [suanki, onceki] = gununAyeti.sonDilimler(new Date(), () => null, 1, () => null, 1, 'tr');
+        const e = render(<GununAyetiSayfasi />);
+        expect(e.getAllByText(gununAyetiGorunumu(suanki.kayit, 'tr').kisaKunye).length).toBeGreaterThan(0);
+        expect(e.getByLabelText('Önceki ayetler')).toBeTruthy();
+        expect(e.queryByLabelText('Önceki günler')).toBeNull();
+        const saat = new Date(onceki.baslangicMs).toTimeString().slice(0, 5);
+        expect(e.getByText(new RegExp(`${saat} · ${gununAyetiGorunumu(onceki.kayit, 'tr').kisaKunye}$`))).toBeTruthy();
     });
 
     it('Tanzil bağlantısı sabit https adresini açar', () => {

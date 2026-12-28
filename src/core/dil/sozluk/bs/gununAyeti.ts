@@ -24,6 +24,13 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     mealYok: 'Na ovom jeziku još nema prijevoda značenja; prikazuje se arapski tekst.',
     tanzilBaglanti: 'Arapski tekst: Projekat Tanzil (tanzil.net)',
   },
+  siklik: {
+    baslik: 'Koliko često se ajet mijenja',
+    gunluk: 'Jednom dnevno',
+    oncekiler: 'Prethodni ajeti',
+    iosNot:
+      'Widget se mijenja sam. Da se i pozadina mijenja tokom dana, u Prečicama možete dodati još automatizacija za željena vremena.',
+  },
   ayar: {
     widgetBolum: 'Widget',
     widgetEkleyin: 'Dodajte widget na početni ekran',
@@ -31,7 +38,7 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     widgetEkleyinAciklamaIos: 'Dugo pritisnite prazno mjesto na početnom ekranu, Uredi, Dodaj widget, Namaz Akışı',
     widgetEkleDugme: 'Dodajte na početni ekran',
     duvarBolum: 'Pozadina',
-    duvarAnahtar: 'Mijenjajte je svaki dan',
+    duvarAnahtar: 'Automatska promjena',
     duvarAcikOzet: 'Uključeno · osvježava se svaki dan u zoru',
     duvarKapaliOzet: 'Isključeno',
     yer: 'Gdje',

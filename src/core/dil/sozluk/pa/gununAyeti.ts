@@ -30,6 +30,13 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     mealYok: 'ایس بولی وچ اجے ترجمہ نہیں؛ عربی متن وکھایا جا رہیا اے۔',
     tanzilBaglanti: 'عربی متن: Tanzil منصوبہ (tanzil.net)',
   },
+  siklik: {
+    baslik: 'آیت کنی واری بدلے',
+    gunluk: 'دن وچ اک واری',
+    oncekiler: 'پچھلیاں آیتاں',
+    iosNot:
+      'وجیٹ آپے بدلدا اے۔ دن وچ وال پیپر وی بدلے، ایہدے لئی تُسی Shortcuts وچ اپنی مرضی دے ویلیاں تے ہور آٹومیشن شامل کر سکدے او۔',
+  },
   ayar: {
     widgetBolum: 'ویجیٹ',
     widgetEkleyin: 'ہوم سکرین تے ویجیٹ شامل کرو',
@@ -37,7 +44,7 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     widgetEkleyinAciklamaIos: 'ہوم سکرین تے کسے خالی تھاں نوں دبا کے رکھو، Edit، Add Widget، Namaz Akışı',
     widgetEkleDugme: 'ہوم سکرین تے شامل کرو',
     duvarBolum: 'وال پیپر',
-    duvarAnahtar: 'ہر روز بدلو',
+    duvarAnahtar: 'آپے بدلے',
     duvarAcikOzet: 'چالو · ہر روز فجر ویلے نواں',
     duvarKapaliOzet: 'بند',
     yer: 'کتھے',

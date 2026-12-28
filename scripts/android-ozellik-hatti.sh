@@ -199,6 +199,42 @@ duvar_an_kareleri() {
   saati_geri_al
 }
 
+# Saatte bir degisen ayet: kayit elle yazilir, uygulama bir kez acilip plani kurar ve KAPATILIR;
+# saat basi yalniz native alarmla gecilir. Uc kare: 14:5x, 15:0x, 16:0x (kilit ekrani farkli ayet).
+ayet_sikligi_kareleri() {
+  local gun yil saat
+  gun="$(TZ=Europe/Istanbul date +%m%d)"; yil="$(TZ=Europe/Istanbul date +%Y)"
+  adb shell am force-stop "$PAKET"
+  rm -f /tmp/siklik.db*
+  adb exec-out run-as "$PAKET" cat databases/RKStorage > /tmp/siklik.db
+  if adb shell run-as "$PAKET" ls databases/RKStorage-wal >/dev/null 2>&1; then
+    adb exec-out run-as "$PAKET" cat databases/RKStorage-wal > /tmp/siklik.db-wal
+  fi
+  adb shell run-as "$PAKET" rm -f databases/RKStorage-wal databases/RKStorage-shm databases/RKStorage-journal
+  python3 -c 'import sqlite3
+d=sqlite3.connect("/tmp/siklik.db"); d.execute("insert or replace into catalystLocalStorage values (?,?)",("@namaz_akisi/gunun_ayeti_siklik","1")); d.commit(); d.execute("pragma wal_checkpoint(truncate)"); d.close()'
+  adb push /tmp/siklik.db /data/local/tmp/siklik.db >/dev/null
+  adb shell run-as "$PAKET" cp /data/local/tmp/siklik.db databases/RKStorage
+  saat_kur "${gun}1458${yil}"
+  adb shell monkey -p "$PAKET" -c android.intent.category.LAUNCHER 1 >/dev/null
+  sleep 45
+  adb shell input keyevent KEYCODE_HOME || true
+  kilit_karesi "$1/72-ayet-siklik-1458.png"
+  adb exec-out screencap -p > "$1/73-ayet-siklik-kutu-1458.png" || true
+  # Uygulama oldurulur (force-stop DEGIL: o alarmlari da siler).
+  adb shell am kill "$PAKET" || true
+  sleep 2
+  echo "ayet sikligi: am kill sonrasi pid=[$(adb shell pidof "$PAKET" | tr -d '\r' || true)]"
+  for saat in 1459 1559; do
+    saat_kur "${gun}${saat}${yil}"
+    sleep 80
+    kilit_karesi "$1/72-ayet-siklik-${saat}-sonrasi.png"
+    adb exec-out screencap -p > "$1/73-ayet-siklik-kutu-${saat}-sonrasi.png" || true
+  done
+  adb shell dumpsys alarm | grep -A3 GUNUN_AYETI_SINIRI | head -20 || true
+  saati_geri_al
+}
+
 # Dusen bildirimi panelde ceker (heads-up kapali tutuldugu icin panel acilir).
 bildirim_karesi() {
   sleep 25
@@ -519,6 +555,7 @@ for s in sqlite3.connect("/tmp/rk.db").execute("select key,value from catalystLo
     gunun-ayeti-cihaz)
       kilit_karesi "$CIKIS/${PROFIL}-$2/66-gunun-ayeti-kilit.png"
       duvar_an_kareleri "$CIKIS/${PROFIL}-$2"
+      ayet_sikligi_kareleri "$CIKIS/${PROFIL}-$2"
       ;;
     guc-tasarrufu)
       adb shell settings put global low_power 0 || true

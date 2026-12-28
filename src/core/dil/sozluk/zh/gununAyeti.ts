@@ -24,6 +24,13 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     mealYok: '暂无该语言的译文；显示阿拉伯语原文。',
     tanzilBaglanti: '阿拉伯语原文: Tanzil Project (tanzil.net)',
   },
+  siklik: {
+    baslik: '经文更换频率',
+    gunluk: '每天一次',
+    oncekiler: '之前的经文',
+    iosNot:
+      '小组件会自动更换。如果希望壁纸在一天中也随之更换，可以在快捷指令中按您想要的时间添加更多自动化。',
+  },
   ayar: {
     widgetBolum: '小组件',
     widgetEkleyin: '在主屏幕上添加小组件',
@@ -31,7 +38,7 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     widgetEkleyinAciklamaIos: '长按主屏幕空白处，编辑，添加小组件，Namaz Akışı',
     widgetEkleDugme: '添加到主屏幕',
     duvarBolum: '壁纸',
-    duvarAnahtar: '每天更换',
+    duvarAnahtar: '自动更换',
     duvarAcikOzet: '开启 · 每天晨礼时更新',
     duvarKapaliOzet: '关闭',
     yer: '位置',

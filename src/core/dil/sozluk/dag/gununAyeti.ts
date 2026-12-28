@@ -25,6 +25,13 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     mealYok: 'Gbinni na kani balli ŋɔ ni; bɛ wuhiri Larabanchi sabbu maa.',
     tanzilBaglanti: 'Larabanchi sabbu: Tanzil Project (tanzil.net)',
   },
+  siklik: {
+    baslik: 'Saha shɛli aaya ni yɛn taɣira',
+    gunluk: 'Dabsili puuni yim',
+    oncekiler: 'Aaya shɛŋa din gari',
+    iosNot:
+      'Widget maa maŋmaŋ\' taɣira. Di yi niŋ ka yi bɔri ni wallpaper gba taɣi dabsili puuni, yi ni tooi pahi automation shɛŋa Shortcuts ni saha shɛŋa yi ni bɔra.',
+  },
   ayar: {
     widgetBolum: 'Widget',
     widgetEkleyin: 'Pahimi ya widget yi solɔɣu yaɣili zuɣu',
@@ -32,7 +39,7 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     widgetEkleyinAciklamaIos: 'Ŋmɛmi ya shee din kani binshɛɣu Home Screen zuɣu ka yuui, Edit, Add Widget, Namaz Akışı',
     widgetEkleDugme: 'Pahimi ya solɔɣu yaɣili zuɣu',
     duvarBolum: 'Yaɣili foto',
-    duvarAnahtar: 'Taɣimi ya li dabsili kam',
+    duvarAnahtar: 'Di maŋmaŋa taɣima',
     duvarAcikOzet: 'Yooya · bɛ taɣiri li dabsili kam Subaahi',
     duvarKapaliOzet: 'Kpariya',
     yer: 'Luɣili',

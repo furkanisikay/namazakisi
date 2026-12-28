@@ -24,6 +24,13 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     mealYok: 'Belum ada terjemahan dalam bahasa ini; teks Arab dipaparkan.',
     tanzilBaglanti: 'Teks Arab: Projek Tanzil (tanzil.net)',
   },
+  siklik: {
+    baslik: 'Kekerapan ayat bertukar',
+    gunluk: 'Sekali sehari',
+    oncekiler: 'Ayat-ayat sebelumnya',
+    iosNot:
+      'Widget bertukar dengan sendirinya. Supaya kertas dinding juga bertukar sepanjang hari, anda boleh menambah automasi lain dalam Pintasan pada waktu yang anda mahu.',
+  },
   ayar: {
     widgetBolum: 'Widget',
     widgetEkleyin: 'Tambah widget pada skrin utama',
@@ -31,7 +38,7 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     widgetEkleyinAciklamaIos: 'Tekan lama pada ruang kosong di Skrin Utama, Edit, Tambah Widget, Namaz Akışı',
     widgetEkleDugme: 'Tambah pada skrin utama',
     duvarBolum: 'Kertas dinding',
-    duvarAnahtar: 'Tukar setiap hari',
+    duvarAnahtar: 'Tukar secara automatik',
     duvarAcikOzet: 'Hidup · dikemas kini setiap hari pada waktu Subuh',
     duvarKapaliOzet: 'Mati',
     yer: 'Di mana',

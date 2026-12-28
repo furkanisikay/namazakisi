@@ -365,7 +365,7 @@ class GununAyetiTest {
         // Büyük kilit saati ~%28–%62, kilit simgesi ~%84'ten başlar.
         for (b in DuvarTasarimi.IZINLI_BANTLAR.getValue(DuvarEkrani.KILIT)) {
             assertTrue(b.toString(), b.alt <= 0.28 || b.ust >= 0.62)
-            assertTrue(b.toString(), b.alt <= 0.84)
+            assertTrue(b.toString(), b.alt <= 0.825)
         }
     }
 
