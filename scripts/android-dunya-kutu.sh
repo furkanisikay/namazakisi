@@ -38,8 +38,8 @@ ekle() {
   done
   if [ -z "$yer" ]; then kare "$2-uygulama-yok"; return 1; fi
   adb shell input tap $yer; sleep 4
-  for _ in $(seq 14); do
-    yer=$(yeri 'widget_dunya_resim' "$1"); [ -n "$yer" ] && break; kaydir 62
+  for _ in $(seq 25); do
+    yer=$(yeri 'widget_dunya_resim' "$1"); [ -n "$yer" ] && break; kaydir 50
   done
   if [ -z "$yer" ]; then kare "$2-secicide-yok"; cp "$AGAC" "$CIKTI/39-dunya-$2.xml"; return 1; fi
   kare "$2-secici"
