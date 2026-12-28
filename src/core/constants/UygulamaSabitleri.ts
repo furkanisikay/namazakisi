@@ -296,6 +296,9 @@ export const DEPOLAMA_ANAHTARLARI = {
   // Günün ayeti duvar kâğıdı (#381). CİHAZA ÖZGÜ, YEDEKLENMEZ: duvar kâğıdını değiştirmek o
   // cihazda verilen açık onaya bağlı (`core/icerik/gununAyetiYuku.ts`).
   GUNUN_AYETI_DUVAR: 'gunun_ayeti_duvar',
+  // Ayetin değişme sıklığı ('gun' | 'vakit' | saat sayısı; `core/icerik/gununAyeti.ts`). Widget ve duvar
+  // kâğıdının ekran davranışıdır: CİHAZA ÖZGÜ, YEDEKLENMEZ.
+  GUNUN_AYETI_SIKLIK: '@namaz_akisi/gunun_ayeti_siklik',
   // Kilit ekranı saat alanının kaynağı ('olcum' | 'elle'; yoksa alan tahminidir). Yalnız düzenleyicinin
   // durum satırı içindir, yüke/`DuvarKagidiAyari`'na girmez. CİHAZA ÖZGÜ, YEDEKLENMEZ.
   GUNUN_AYETI_SAAT_KAYNAGI: '@namaz_akisi/gunun_ayeti_saat_kaynagi',

@@ -29,6 +29,13 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     mealYok: 'Aýat arapça teksti bilen görkezilýär.',
     tanzilBaglanti: 'Arapça tekst: Tanzil taslamasy (tanzil.net)',
   },
+  siklik: {
+    baslik: 'Aýat näçe ýygy üýtgesin',
+    gunluk: 'Günde bir gezek',
+    oncekiler: 'Öňki aýatlar',
+    iosNot:
+      'Widjet öz-özünden üýtgeýär. Fon suraty hem gün dowamynda üýtgesin diýseňiz, Gysga ýollara isleýän wagtlaryňyzda goşmaça awtomatlaşdyrmalar goşup bilersiňiz.',
+  },
   ayar: {
     widgetBolum: 'Widjet',
     widgetEkleyin: 'Baş ekranyňyza widjet goşuň',
@@ -36,7 +43,7 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     widgetEkleyinAciklamaIos: 'Baş ekranyňyzdaky boş ýere uzak basyň, Üýtget, Widjet goş, Namaz Akışı',
     widgetEkleDugme: 'Baş ekrana goşuň',
     duvarBolum: 'Diwar kagyzy',
-    duvarAnahtar: 'Her gün üýtgetsin',
+    duvarAnahtar: 'Awtomatik üýtgesin',
     duvarAcikOzet: 'Açyk · her gün ertir wagtynda täzelenýär',
     duvarKapaliOzet: 'Öçük',
     yer: 'Nirede',

@@ -2,32 +2,26 @@
  * Günün ayeti sayfası (#380) — widget'a dokununca (`namazakisi://gunun-ayeti`) ve Ayarlar'dan açılır.
  *
  * Ayet widget ve duvar kâğıdıyla AYNI seçimden gelir (`core/icerik/gununAyeti.ts`): gün imsakta
- * değişir, konum yoksa yerel 05:00. Arapça Tanzil'den, meal QuranEnc'ten birebir; tam künye ve
+ * değişir (konum yoksa yerel 05:00) ya da kullanıcının seçtiği sıklıkta. Arapça Tanzil'den, meal QuranEnc'ten birebir; tam künye ve
  * Tanzil bağlantısı bu sayfada görünür (lisans/atıf şartı). Tasarım: W6 tuvali, sahip onaylı.
  */
 import * as React from 'react';
-import { useMemo, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { Linking, ScrollView, Share, Text, TouchableOpacity, View, type ViewInstance } from 'react-native';
 import FontAwesome5 from '@expo/vector-icons/FontAwesome5';
 import { useNavigation } from '@react-navigation/native';
 import { useRenkler } from '../../core/theme';
 import { bicim } from '../../core/dil/aktifDil';
-import {
-  aktifNamazGunu,
-  gununAyetiGorunumu,
-  gununAyetiKaydi,
-  isoGun,
-  type GununAyetiGorunumu,
-} from '../../core/icerik/gununAyeti';
-import { koordinatImsakKaynagi } from '../../core/icerik/gununAyetiYuku';
+import { isoGun, type GununAyetiGorunumu } from '../../core/icerik/gununAyeti';
+import { saatMetni } from '../../core/anaEkran/vakitAraligi';
 import { SECDE_AYETLERI } from '../../core/rehber/namazlar';
-import { useAppSelector } from '../store/hooks';
-import { useAktifDil, useMetin } from '../hooks/useMetin';
+import { useMetin } from '../hooks/useMetin';
 import { AyarSatiri } from './Ayarlar/AyarSatiri';
 import { BolumBasligi } from '../components/ortak/BolumBasligi';
 import { NotSatiri } from '../components/ortak/NotSatiri';
 import { kisaBildirimGoster } from '../components/common/KisaBildirim';
 import { AyetGorseli, ayetGorseliniPaylas, useArapcaYaziTipi } from '../components/gununAyeti/AyetGorseli';
+import { useAyetSikligi, useSonAyetler } from '../components/gununAyeti/duvar/useBugununAyeti';
 import { sagaYasliMetin } from '../components/common/yon';
 import { surumuKoru } from '../components/metin/surumuKoru';
 
@@ -38,8 +32,8 @@ type Navigasyon = { navigate: (ekran: string, params?: object) => void };
  * girmez; o listeyi genişletmek APK indirme güvenini de genişletirdi.
  */
 const TANZIL_ADRESI = 'https://tanzil.net/';
-/** "Önceki günler" listesindeki gün sayısı (dün dahil). */
-const ONCEKI_GUN_SAYISI = 3;
+/** "Önceki günler" (sık değişimde "Önceki ayetler") listesinin uzunluğu. */
+const ONCEKI_SAYISI = 3;
 
 /** Paylaşılan düz metin: Arapça, meal ve künye (atıf her zaman metinle gider). */
 export function ayetPaylasimMetni(a: GununAyetiGorunumu): string {
@@ -54,27 +48,24 @@ export const GununAyetiSayfasi: React.FC = () => {
   const renkler = useRenkler();
   const s = useMetin();
   const m = s.gununAyeti;
-  const dil = useAktifDil();
   const navigation = useNavigation() as unknown as Navigasyon;
-  const koordinat = useAppSelector((state) => state.konum.koordinatlar);
   const yaziTipi = useArapcaYaziTipi();
   const gorselRef = useRef<ViewInstance>(null);
   const [paylasiliyor, setPaylasiliyor] = useState(false);
-  const [simdi] = useState(() => new Date());
-
-  const lat = koordinat?.lat ?? 0;
-  const lng = koordinat?.lng ?? 0;
-  const { bugun, ayet, oncekiler } = useMemo(() => {
-    const gun = aktifNamazGunu(simdi, koordinatImsakKaynagi(lat === 0 && lng === 0 ? null : { lat, lng }));
-    const gorunum = (t: Date) => gununAyetiGorunumu(gununAyetiKaydi(isoGun(t), dil), dil);
-    const liste = Array.from({ length: ONCEKI_GUN_SAYISI }, (_, i) => {
-      const t = new Date(gun.getFullYear(), gun.getMonth(), gun.getDate() - i - 1);
-      return { tarih: t, ayet: gorunum(t) };
-    });
-    return { bugun: gun, ayet: gorunum(gun), oncekiler: liste };
-    // `s`: alfabe (Latin/Kiril) değişince meal yeniden çevrilir; dil aynı kalır, sözlük referansı değişir.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [simdi, lat, lng, dil, s]);
+  const gunluk = useAyetSikligi() === 'gun';
+  const [suanki, ...oncekiler] = useSonAyetler(ONCEKI_SAYISI);
+  const { ayet } = suanki;
+  // Öğlen: gün metninden kurulan tarih saat dilimiyle başka güne kaymasın.
+  const gunTarihi = (gun: string) => new Date(`${gun}T12:00:00`);
+  const bugun = gunTarihi(suanki.gun);
+  const dun = isoGun(new Date(bugun.getFullYear(), bugun.getMonth(), bugun.getDate() - 1));
+  /** "Dün" / "22 Eki"; sık değişimde saatiyle, bugünün ayetinde yalnız saat. */
+  const oncekiEtiketi = (gun: string, baslangic: Date): string => {
+    const t = gunTarihi(gun);
+    const gunAdi = gun === dun ? m.sayfa.dun : bicim(m.sayfa.kisaTarih, { gun: t.getDate(), ay: s.tarih.aylarKisa[t.getMonth()] });
+    if (gunluk) return gunAdi;
+    return gun === suanki.gun ? saatMetni(baslangic) : `${gunAdi} ${saatMetni(baslangic)}`;
+  };
 
   const tarihBasligi = bicim(m.sayfa.tarih, {
     gunAdi: s.tarih.gunler[bugun.getDay()],
@@ -228,18 +219,15 @@ export const GununAyetiSayfasi: React.FC = () => {
         />
       </View>
 
-      <BolumBasligi metin={m.sayfa.oncekiGunler} style={{ marginTop: 24 }} />
+      <BolumBasligi metin={gunluk ? m.sayfa.oncekiGunler : m.siklik.oncekiler} style={{ marginTop: 24 }} />
       <View style={{ borderRadius: 24, overflow: 'hidden', backgroundColor: renkler.kartArkaplan }}>
-        {oncekiler.map(({ tarih, ayet: onceki }, i) => (
+        {oncekiler.map(({ gun, baslangic, ayet: onceki }, i) => (
           <View
-            key={isoGun(tarih)}
+            key={baslangic.getTime()}
             style={{ padding: 16, borderTopWidth: i > 0 ? 1 : 0, borderTopColor: renkler.sinir }}
           >
             <Text style={{ fontSize: 13, fontWeight: '700', color: renkler.metinIkincil }}>
-              {i === 0
-                ? m.sayfa.dun
-                : bicim(m.sayfa.kisaTarih, { gun: tarih.getDate(), ay: s.tarih.aylarKisa[tarih.getMonth()] })}
-              {` · ${onceki.kisaKunye}`}
+              {`${oncekiEtiketi(gun, baslangic)} · ${onceki.kisaKunye}`}
             </Text>
             <Text style={{ fontSize: 15, lineHeight: 22, marginTop: 6, color: renkler.metin }}>{onceki.meal ?? onceki.ar}</Text>
           </View>

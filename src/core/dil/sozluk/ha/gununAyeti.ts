@@ -24,6 +24,13 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     mealYok: 'Babu fassara a wannan harshe tukuna; ana nuna rubutun Larabci.',
     tanzilBaglanti: 'Rubutun Larabci: Tanzil Project (tanzil.net)',
   },
+  siklik: {
+    baslik: 'Sau nawa ayar take canzawa',
+    gunluk: 'Sau ɗaya a rana',
+    oncekiler: 'Ayoyin baya',
+    iosNot:
+      'Widget yana canzawa da kansa. Don hoton bango ma ya canza a cikin rana, kuna iya ƙara wasu ayyukan atomatik a Shortcuts a lokutan da kuke so.',
+  },
   ayar: {
     widgetBolum: 'Widget',
     widgetEkleyin: 'Ƙara widget a allon gidanku',
@@ -31,7 +38,7 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     widgetEkleyinAciklamaIos: 'Ku danna ku riƙe wani wuri maras komai a Home Screen, Edit, Add Widget, Namaz Akışı',
     widgetEkleDugme: 'Ƙara a allon gida',
     duvarBolum: 'Fuskar bango',
-    duvarAnahtar: 'Canja ta kowace rana',
+    duvarAnahtar: 'Ta canza da kanta',
     duvarAcikOzet: 'A kunne · ana sabuntawa kowace rana a Asuba',
     duvarKapaliOzet: 'A kashe',
     yer: 'Ina',

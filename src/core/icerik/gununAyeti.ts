@@ -8,6 +8,9 @@
  * kendileri seçmez; JS bir sonraki günleri `gununAyetiPlani` ile yazar, onlar `baslangicMs`'i
  * geçmiş son kaydı çizer (rakiplerdeki "widget ile uygulama farklı ayet" şikâyetinin çaresi).
  *
+ * Sıklık (sahip kararı 2026-12-28): ayet istenirse her vakitte ya da birkaç saatte bir değişir
+ * (`AyetSikligi`); varsayılan günde birdir. Native bunu bilmez, plana gün içi kayıtlar girer.
+ *
  * Yalnız ayet (sahip kararı: hadis eklenmez). Meal QuranEnc'ten, Arapça Tanzil'den birebir.
  */
 import { aktifDil, bicim, sozluk, yaziyaCevir } from '../dil/aktifDil';
@@ -109,11 +112,16 @@ export function dilHavuzu(dil: DilKodu): readonly GununAyetiKaydi[] {
 
 /** Namaz gününün ayeti. Havuz boyu `ADIM`'ın katıysa adım bir artırılır (tam tur korunur). */
 export function gununAyetiKaydi(namazGunu: string, dil: DilKodu = aktifDil()): GununAyetiKaydi {
+  return siradakiKayit(gunNumarasi(namazGunu), dil);
+}
+
+/** Havuzda `sira`ncı değişimin ayeti: bir tur bitmeden hiçbir ayet yinelenmez. */
+function siradakiKayit(sira: number, dil: DilKodu): GununAyetiKaydi {
   const havuz = dilHavuzu(dil);
   const n = havuz.length;
   let adim = ADIM;
   while (ebob(adim, n) !== 1) adim++;
-  const i = (((gunNumarasi(namazGunu) * adim) % n) + n) % n;
+  const i = (((sira * adim) % n) + n) % n;
   return havuz[i];
 }
 
@@ -185,33 +193,114 @@ export function aktifNamazGunu(simdi: Date, imsak: ImsakKaynagi): Date {
   return new Date(bugun.getFullYear(), bugun.getMonth(), bugun.getDate() - 1);
 }
 
+/** Ayetin değişme sıklığı: günde bir (imsakta), her vakit girince ya da N saatte bir (saat başında). */
+export type AyetSikligi = 'gun' | 'vakit' | 1 | 2 | 3 | 4 | 6 | 8 | 12;
+/** Saatler 24'ün bölenidir: değişim her gün aynı saat başlarına denk gelir. */
+export const AYET_SIKLIKLARI: readonly AyetSikligi[] = ['gun', 'vakit', 1, 2, 3, 4, 6, 8, 12];
+
+export const ayetSikligiNormalize = (ham: unknown): AyetSikligi =>
+  AYET_SIKLIKLARI.includes(ham as AyetSikligi) ? (ham as AyetSikligi) : 'gun';
+
+/** Günün beş vaktinin başlangıcı (imsak, öğle, ikindi, akşam, yatsı); konum yoksa `null`. */
+export type VakitBaslangiciKaynagi = (tarih: Date) => readonly Date[] | null;
+
+export interface AyetDilimi {
+  /** Namaz günü (YYYY-MM-DD). */
+  gun: string;
+  /** Ayetin gösterilmeye başladığı an, epoch ms. */
+  baslangicMs: number;
+  kayit: GununAyetiKaydi;
+}
+
+const gunEkle = (gun: Date, n: number): Date => new Date(gun.getFullYear(), gun.getMonth(), gun.getDate() + n);
+
+/**
+ * Bir namaz gününün dilimleri; ilki her zaman o günün imsakıdır. Saat sıklığında imsak ayeti
+ * DEĞİŞTİRMEZ (saat başı değiştirir), yalnız kaydın gününü ve vakitlerini yeniler: vakte uyan gök
+ * kaydın kendi gününün vakitleriyle çizilir. Vakitler bilinmiyorsa gün tek dilimdir.
+ */
+export function gununDilimleri(
+  gun: Date,
+  imsak: ImsakKaynagi,
+  siklik: AyetSikligi,
+  vakitler: VakitBaslangiciKaynagi,
+  dil: DilKodu
+): AyetDilimi[] {
+  const gunMetni = isoGun(gun);
+  const bas = gunBaslangici(gun, imsak).getTime();
+  if (typeof siklik === 'number') {
+    const son = gunBaslangici(gunEkle(gun, 1), imsak).getTime();
+    const anlar = [bas];
+    for (let saat = 0; saat < 48; saat += siklik) {
+      const t = new Date(gun.getFullYear(), gun.getMonth(), gun.getDate(), saat).getTime();
+      // Yaz saatine geçişte olmayan saat bir sonrakiyle aynı ana düşer.
+      if (t > anlar[anlar.length - 1] && t < son) anlar.push(t);
+    }
+    return anlar.map((ms) => {
+      const t = new Date(ms);
+      const sira = gunNumarasi(isoGun(t)) * (24 / siklik) + Math.floor(t.getHours() / siklik);
+      return { gun: gunMetni, baslangicMs: ms, kayit: siradakiKayit(sira, dil) };
+    });
+  }
+  const v = siklik === 'vakit' ? vakitler(gun) : null;
+  if (!v) return [{ gun: gunMetni, baslangicMs: bas, kayit: gununAyetiKaydi(gunMetni, dil) }];
+  const dilimler: AyetDilimi[] = [];
+  v.forEach((t, i) => {
+    const ms = i === 0 ? bas : t.getTime();
+    // Uç enlemde hesaplanamayan ya da sırası bozulan vakit atlanır.
+    if (i > 0 && !(ms > dilimler[dilimler.length - 1].baslangicMs)) return;
+    dilimler.push({ gun: gunMetni, baslangicMs: ms, kayit: siradakiKayit(gunNumarasi(gunMetni) * v.length + i, dil) });
+  });
+  return dilimler;
+}
+
+/** Şu an gösterilen ayetin dilimi ve ondan önce gösterilen `onceki` ayet (yeniden eskiye). */
+export function sonDilimler(
+  simdi: Date,
+  imsak: ImsakKaynagi,
+  siklik: AyetSikligi,
+  vakitler: VakitBaslangiciKaynagi,
+  onceki: number,
+  dil: DilKodu = aktifDil()
+): AyetDilimi[] {
+  const sonuc: AyetDilimi[] = [];
+  let gun = aktifNamazGunu(simdi, imsak);
+  while (sonuc.length <= onceki) {
+    const dilimler = gununDilimleri(gun, imsak, siklik, vakitler, dil).filter((d) => d.baslangicMs <= simdi.getTime());
+    for (const d of dilimler.reverse()) {
+      const son = sonuc[sonuc.length - 1];
+      // İmsakta süren ayet tek satırdır; şu anki dilim kendi gününü korur, eskiler ilk göründüğü anı.
+      if (son && son.kayit.ref === d.kayit.ref) {
+        if (sonuc.length > 1) sonuc[sonuc.length - 1] = d;
+      } else sonuc.push(d);
+    }
+    gun = gunEkle(gun, -1);
+  }
+  return sonuc.slice(0, onceki + 1);
+}
+
 export interface GununAyetiPlanKaydi extends GununAyetiGorunumu {
   /** Namaz günü (YYYY-MM-DD). */
   gun: string;
-  /** Bu kaydın gösterilmeye başladığı an (o günün imsakı), epoch ms. */
+  /** Bu kaydın gösterilmeye başladığı an (günlük sıklıkta o günün imsakı), epoch ms. */
   baslangicMs: number;
 }
 
 /**
  * Süren namaz gününden başlayarak `gunSayisi` günlük plan. Native yüzeyler `baslangicMs <= şimdi`
- * olan SON kaydı çizer; uygulama açılmasa da plan biterken arka plan görevi yeniler.
+ * olan SON kaydı çizer; uygulama açılmasa da plan biterken arka plan görevi yeniler. Plan hep tam
+ * günlerden kurulur: gün içinde yeniden yazılan yük aynı kalır, native'e boşuna gidilmez.
  */
 export function gununAyetiPlani(
   simdi: Date,
   imsak: ImsakKaynagi,
   gunSayisi = 14,
-  dil: DilKodu = aktifDil()
+  dil: DilKodu = aktifDil(),
+  siklik: AyetSikligi = 'gun',
+  vakitler: VakitBaslangiciKaynagi = () => null
 ): GununAyetiPlanKaydi[] {
   const ilk = aktifNamazGunu(simdi, imsak);
-  const plan: GununAyetiPlanKaydi[] = [];
-  for (let i = 0; i < gunSayisi; i++) {
-    const gun = new Date(ilk.getFullYear(), ilk.getMonth(), ilk.getDate() + i);
-    const gunMetni = isoGun(gun);
-    plan.push({
-      gun: gunMetni,
-      baslangicMs: gunBaslangici(gun, imsak).getTime(),
-      ...gununAyetiGorunumu(gununAyetiKaydi(gunMetni, dil), dil),
-    });
-  }
-  return plan;
+  return Array.from({ length: gunSayisi }, (_, i) => gununDilimleri(gunEkle(ilk, i), imsak, siklik, vakitler, dil))
+    .flat()
+    .map(({ gun, baslangicMs, kayit }) => ({ gun, baslangicMs, ...gununAyetiGorunumu(kayit, dil) }));
 }

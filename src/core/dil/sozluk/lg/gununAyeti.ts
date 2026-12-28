@@ -24,6 +24,13 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     mealYok: 'Tewannabaawo nkyusa mu lulimi luno; ekiwandiiko ky’Oluwarabu kye kirabika.',
     tanzilBaglanti: 'Ekiwandiiko ky’Oluwarabu: Tanzil Project (tanzil.net)',
   },
+  siklik: {
+    baslik: 'Aaya ekyuka emirundi emeka',
+    gunluk: 'Omulundi gumu olunaku',
+    oncekiler: 'Aaya eziyise',
+    iosNot:
+      'Widget ekyuka yokka. Okukyusa n’ekifaananyi ky’emabega mu lunaku, osobola okwongera automation endala mu Shortcuts ku ssaawa z’oyagala.',
+  },
   ayar: {
     widgetBolum: 'Wijeti',
     widgetEkleyin: 'Gatta wijeti ku lupapula olukulu',
@@ -31,7 +38,7 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     widgetEkleyinAciklamaIos: 'Nyiga okumala akaseera ku kifo ekyereere ku Home Screen, Edit, Add Widget, Namaz Akışı',
     widgetEkleDugme: 'Gatta ku lupapula olukulu',
     duvarBolum: 'Ekifaananyi ky’emabega',
-    duvarAnahtar: 'Kikyuse buli lunaku',
+    duvarAnahtar: 'Ekyuke yokka',
     duvarAcikOzet: 'Kiri ku · kizzibwa obuggya buli lunaku ku Subuhi',
     duvarKapaliOzet: 'Kiggyiddwako',
     yer: 'Wa',

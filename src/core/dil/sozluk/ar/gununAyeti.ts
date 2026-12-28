@@ -29,6 +29,13 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     mealYok: 'تُعرض الآية بنصّها القرآني.',
     tanzilBaglanti: 'النص القرآني: مشروع تنزيل (tanzil.net)',
   },
+  siklik: {
+    baslik: 'معدل تغيّر الآية',
+    gunluk: 'مرة في اليوم',
+    oncekiler: 'الآيات السابقة',
+    iosNot:
+      'تتغير الأداة تلقائيًا. ولتغيير خلفية الشاشة خلال اليوم أيضًا، يمكن إضافة أتمتة أخرى في تطبيق الاختصارات في الأوقات المطلوبة.',
+  },
   ayar: {
     widgetBolum: 'الأداة',
     widgetEkleyin: 'إضافة أداة إلى الشاشة الرئيسية',
@@ -36,7 +43,7 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     widgetEkleyinAciklamaIos: 'ضغطة مطوّلة على مكان فارغ في الشاشة الرئيسية، ثم تحرير، ثم إضافة أداة، ثم Namaz Akışı',
     widgetEkleDugme: 'إضافة إلى الشاشة الرئيسية',
     duvarBolum: 'الخلفية',
-    duvarAnahtar: 'تغييرها كل يوم',
+    duvarAnahtar: 'تغيير تلقائي',
     duvarAcikOzet: 'مفعّل · تتجدد كل يوم عند الفجر',
     duvarKapaliOzet: 'معطّل',
     yer: 'المكان',

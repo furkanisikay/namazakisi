@@ -128,11 +128,11 @@ data class OkunurlukKarari(val metin: Int, val perde: Int, val perdeOpakligi: Do
 object DuvarTasarimi {
     /**
      * Android'de yazının girebileceği dikey bantlar (yukarıdan aşağı). Kilit: Android 14+ büyük
-     * saat bildirim yokken ~%28–%62, kilit simgesi ~%84'ten başlar; saatin üstündeki ince şerit de
+     * saat bildirim yokken ~%28–%62, yazının görseldeki alt sınırı %82,5; saatin üstündeki ince şerit de
      * kullanılabilir. JS `IZINLI_BANTLAR.android`.
      */
     val IZINLI_BANTLAR: Map<DuvarEkrani, List<Bant>> = mapOf(
-        DuvarEkrani.KILIT to listOf(Bant(0.08, 0.26), Bant(0.64, 0.84)),
+        DuvarEkrani.KILIT to listOf(Bant(0.08, 0.26), Bant(0.64, 0.825)),
         DuvarEkrani.ANA to listOf(Bant(0.07, 0.88)),
     )
 
@@ -144,7 +144,7 @@ object DuvarTasarimi {
     val VARSAYILAN_SAAT_ALANI: SaatAlani = SaatAlani(0.26, 0.64)
 
     /** Kilit ekranında yazının dış sınırları (üstte durum çubuğu/tarih, altta kilit simgesi). JS `KILIT_DIS_SINIR.android`. */
-    val KILIT_DIS_SINIR: Bant = Bant(0.08, 0.84)
+    val KILIT_DIS_SINIR: Bant = Bant(0.08, 0.825)
 
     /** Saatin üstünde/altında kalan şerit bundan inceyse yazıya bant sayılmaz. */
     const val EN_DAR_BANT = 0.05

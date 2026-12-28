@@ -25,6 +25,13 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     mealYok: 'Nkyerɛaseɛ nni kasa yi mu mprempren; Arabeke nsɛm no na ɛda adi.',
     tanzilBaglanti: 'Arabeke nsɛm: Tanzil Project (tanzil.net)',
   },
+  siklik: {
+    baslik: 'Mpɛn dodow a aaya no sesa',
+    gunluk: 'Da biara pɛnkoro',
+    oncekiler: 'Aaya a atwam',
+    iosNot:
+      'Widget no sesa ankasa. Sɛ mopɛ sɛ wallpaper no nso sesa da no mu a, mubetumi de automation foforo aka Shortcuts ho wɔ mmerɛ a mopɛ mu.',
+  },
   ayar: {
     widgetBolum: 'Wijet',
     widgetEkleyin: 'Fa wijet ka wo skrin titire ho',
@@ -32,7 +39,7 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     widgetEkleyinAciklamaIos: 'Mia baabi a hwee nni wɔ wo Home Screen so kyɛ, Edit, Add Widget, Namaz Akışı',
     widgetEkleDugme: 'Fa ka skrin titire ho',
     duvarBolum: 'Skrin mfoni',
-    duvarAnahtar: 'Sesa no da biara',
+    duvarAnahtar: 'Sesa ankasa',
     duvarAcikOzet: 'Abue · ɛsesa da biara wɔ Fajr',
     duvarKapaliOzet: 'Ato mu',
     yer: 'Baabi',

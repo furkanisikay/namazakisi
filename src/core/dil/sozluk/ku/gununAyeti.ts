@@ -25,6 +25,13 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     mealYok: 'Hîn wergera bi vî zimanî tune; tenê nivîsa Erebî tê nîşandan.',
     tanzilBaglanti: 'Nivîsa Erebî: Projeya Tanzil (tanzil.net)',
   },
+  siklik: {
+    baslik: 'Ayet çiqas caran biguhere',
+    gunluk: 'Rojê carekê',
+    oncekiler: 'Ayetên berê',
+    iosNot:
+      'Widget bi xwe diguhere. Ji bo ku dîwarpîşk jî di nava rojê de biguhere, hûn dikarin di Shortcuts de ji bo demên ku hûn dixwazin otomasyonên din lê zêde bikin.',
+  },
   ayar: {
     widgetBolum: 'Wîdcet',
     widgetEkleyin: 'Wîdcetekê li dîmena xwe ya sereke zêde bikin',
@@ -32,7 +39,7 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     widgetEkleyinAciklamaIos: 'Li ser cihekî vala yê Dîmena Sereke dirêj bitikînin, Biguherîne, Wîdcetê Zêde Bike, Namaz Akışı',
     widgetEkleDugme: 'Li dîmena sereke zêde bikin',
     duvarBolum: 'Wêneyê dîwêr',
-    duvarAnahtar: 'Her roj biguherînin',
+    duvarAnahtar: 'Bila bixweber biguhere',
     duvarAcikOzet: 'Vekirî · her roj di dema Sibê de tê nûkirin',
     duvarKapaliOzet: 'Girtî',
     yer: 'Li ku',

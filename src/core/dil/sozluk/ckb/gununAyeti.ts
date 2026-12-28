@@ -29,6 +29,13 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     mealYok: 'ھێشتا وەرگێڕان بەم زمانە نییە؛ دەقی عەرەبی پیشان دەدرێت.',
     tanzilBaglanti: 'دەقی عەرەبی: پرۆژەی Tanzil (tanzil.net)',
   },
+  siklik: {
+    baslik: 'ئایەت چەند جار بگۆڕێت',
+    gunluk: 'ڕۆژی یەک جار',
+    oncekiler: 'ئایەتەکانی پێشوو',
+    iosNot:
+      'ویجێتەکە خۆی دەگۆڕێت. بۆ ئەوەی وێنەی پاشبنەماش لە ماوەی ڕۆژدا بگۆڕێت، دەتوانن لە Shortcuts خۆکارکردنی زیاتر بۆ ئەو کاتانەی دەتانەوێت زیاد بکەن.',
+  },
   ayar: {
     widgetBolum: 'ویجێت',
     widgetEkleyin: 'ویجێتێک بخەنە سەر شاشەی سەرەکی',
@@ -36,7 +43,7 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     widgetEkleyinAciklamaIos: 'پەنجە لەسەر شوێنێکی بەتاڵی شاشەی سەرەکی ڕابگرن، Edit، Add Widget، Namaz Akışı',
     widgetEkleDugme: 'زیادکردن بۆ شاشەی سەرەکی',
     duvarBolum: 'وێنەی پاشبنەما',
-    duvarAnahtar: 'ھەموو ڕۆژێک بگۆڕدرێت',
+    duvarAnahtar: 'خۆکارانە بگۆڕێت',
     duvarAcikOzet: 'چالاک · ھەموو ڕۆژێک لە کاتی بەیانیدا نوێ دەبێتەوە',
     duvarKapaliOzet: 'ناچالاک',
     yer: 'شوێن',

@@ -1,5 +1,6 @@
 /**
- * Günün ayeti ayarı (#380 widget, #381 duvar kâğıdı). İçerik ayarı YOK (sahip kararı: yalnız ayet).
+ * Günün ayeti ayarı (#380 widget, #381 duvar kâğıdı). İçerik ayarı YOK (sahip kararı: yalnız ayet);
+ * ayetin ne sıklıkta değişeceği seçilir ve widget, duvar kâğıdı ile sayfa için ortaktır.
  *
  * Duvar kâğıdı (taslak 2): görünüm kartı (kilit ve ana ekranın küçük önizlemesi + düzenleyici),
  * "Nerede", hazır görünümler. Zemin, yazı, süs ve Arapça düzenleyicidedir (`DuvarDuzenleyici`).
@@ -17,12 +18,14 @@ import FontAwesome5 from '@expo/vector-icons/FontAwesome5';
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { useRenkler } from '../../core/theme';
-import { dilinMealiVar } from '../../core/icerik/gununAyeti';
+import { sayili } from '../../core/dil/aktifDil';
+import { AYET_SIKLIKLARI, dilinMealiVar, type AyetSikligi } from '../../core/icerik/gununAyeti';
 import { VARSAYILAN_DUVAR_AYARI, type DuvarKagidiAyari, type DuvarYeri } from '../../core/icerik/gununAyetiYuku';
 import type { DuvarPlatformu } from '../../core/icerik/duvarTasarimi';
 import { DUVAR_HAZIRLARI, gokMu, type DuvarHazirAdi } from '../../core/icerik/duvarCizimi';
 import type { DuvarKagidiDurumu, GununAyetiServisi as ServisTipi } from '../../domain/services/GununAyetiServisi';
 import type { AyarlarStackParamList } from '../../navigation/ayarlarEkranlari';
+import { useAppSelector } from '../store/hooks';
 import { useAktifDil, useMetin } from '../hooks/useMetin';
 import { BolumBasligi } from '../components/ortak/BolumBasligi';
 import { NotSatiri } from '../components/ortak/NotSatiri';
@@ -34,7 +37,7 @@ import { ayetGorseliniPaylas } from '../components/gununAyeti/AyetGorseli';
 import { DuvarOnizleme } from '../components/gununAyeti/duvar/DuvarOnizleme';
 import { useDuvarYaziTipleri } from '../components/gununAyeti/duvar/DuvarYazisi';
 import { useFotoKaynagi } from '../components/gununAyeti/duvar/useFotoKaynagi';
-import { useBugununAyeti } from '../components/gununAyeti/duvar/useBugununAyeti';
+import { useAyetSikligi, useBugununAyeti } from '../components/gununAyeti/duvar/useBugununAyeti';
 import { useAnlikDuvarAyari } from '../components/gununAyeti/duvar/useAnlikDuvarAyari';
 
 /** Native köprüyü (siri modülü) jest'te ve açılışta yüklememek için tembel. */
@@ -42,6 +45,12 @@ const servis = (): ServisTipi =>
   (require('../../domain/services/GununAyetiServisi') as typeof import('../../domain/services/GununAyetiServisi')).GununAyetiServisi.getInstance();
 
 const KISAYOLLAR_ADRESI = 'shortcuts://';
+
+const siklikEtiketi = (siklik: AyetSikligi, s: ReturnType<typeof useMetin>): string => {
+  if (siklik === 'gun') return s.gununAyeti.siklik.gunluk;
+  if (siklik === 'vakit') return s.cami.sessiz.herVakitBaslik;
+  return sayili(s.sure.saat, siklik);
+};
 
 export const GununAyetiAyarlariSayfasi: React.FC = () => {
   const renkler = useRenkler();
@@ -72,7 +81,8 @@ export const GununAyetiAyarlariSayfasi: React.FC = () => {
       contentContainerStyle={{ padding: 16, paddingBottom: 40 }}
       showsVerticalScrollIndicator={false}
     >
-      <BolumBasligi metin={m.ayar.widgetBolum} />
+      <SiklikKarti />
+      <BolumBasligi metin={m.ayar.widgetBolum} style={{ marginTop: 24 }} />
       <View style={[kart, { padding: 16, flexDirection: 'row', alignItems: 'center' }]}>
         <View
           style={{
@@ -122,6 +132,46 @@ export const GununAyetiAyarlariSayfasi: React.FC = () => {
   );
 };
 
+/** Ayetin değişme sıklığı: widget, duvar kâğıdı ve sayfa birlikte uyar. */
+const SiklikKarti: React.FC = () => {
+  const renkler = useRenkler();
+  const s = useMetin();
+  const siklik = useAyetSikligi();
+  const konumVar = useAppSelector((state) => !!state.konum.koordinatlar?.lat || !!state.konum.koordinatlar?.lng);
+  const konumYok = s.seferilik.sayfa.konumBilinmiyor;
+  const sec = async (yeni: AyetSikligi) => {
+    const sv = servis();
+    await sv.siklikKaydet(yeni);
+    // Duvar kâğıdı kapalıysa native bir şey yazmaz; açıksa yeni ayet hemen görünür.
+    if (Platform.OS === 'android') await sv.duvarKagidiniSimdiUygula();
+  };
+  return (
+    <>
+      <View style={{ backgroundColor: renkler.kartArkaplan, borderRadius: 24, padding: 16 }}>
+        <Text style={{ fontSize: 16, fontWeight: '600', marginBottom: 10, color: renkler.metin }}>{s.gununAyeti.siklik.baslik}</Text>
+        <SecenekListesi
+          testID="gunun-ayeti-siklik"
+          gorunum="cip"
+          erisimEtiketi={s.gununAyeti.siklik.baslik}
+          secenekler={AYET_SIKLIKLARI.map((d) => ({
+            deger: d,
+            etiket: siklikEtiketi(d, s),
+            kullanilamaz: d === 'vakit' && !konumVar,
+            kullanilamazNedeni: konumYok,
+          }))}
+          secili={siklik}
+          onSec={(d) => sec(d).catch(() => undefined)}
+        />
+      </View>
+      {/* Konum sonradan silindiyse ayet günde bir değişir: sessiz sapma bırakılmaz. */}
+      {siklik === 'vakit' && !konumVar ? <NotSatiri metin={konumYok} tip="uyari" style={{ marginTop: 12 }} /> : null}
+      {Platform.OS === 'ios' && siklik !== 'gun' ? (
+        <NotSatiri testID="gunun-ayeti-siklik-ios" metin={s.gununAyeti.siklik.iosNot} style={{ marginTop: 12 }} />
+      ) : null}
+    </>
+  );
+};
+
 /** Hazır görünüm çiplerinin etiketleri (sözlükteki mevcut adlar). */
 const hazirEtiketi = (ad: DuvarHazirAdi, s: ReturnType<typeof useMetin>): string => {
   const m = s.gununAyeti;
@@ -154,6 +204,7 @@ const DuvarKagidiBolumu: React.FC = () => {
   const [onayGorunur, setOnayGorunur] = useState(false);
   const [yazilamadi, setYazilamadi] = useState(false);
   const ayet = useBugununAyeti();
+  const siklik = useAyetSikligi();
   const yaziTipleri = useDuvarYaziTipleri();
   const foto = useFotoKaynagi(ayar?.foto.dosya ?? null);
   // Önizleme kilit ekranında ŞU AN çizileni gösterir ("vakte uysun"da o anın göğü).
@@ -211,7 +262,10 @@ const DuvarKagidiBolumu: React.FC = () => {
   })();
   const onizlemeG = Math.round(ONIZLEME_YUKSEKLIGI / ekranOrani);
   const kartStili = { backgroundColor: renkler.kartArkaplan, borderRadius: 24, padding: 16, marginTop: 12 };
-  const aciklama = ayar.vakteUysun && gokMu(ayar.zemin) ? `${d.kartAciklama} ${d.kartVakteUyar}` : d.kartAciklama;
+  const gunluk = siklik === 'gun';
+  // Ayetin sıklığı üstteki kartta seçilir; "her gün imsakta" cümlesi yalnız günlük sıklıkta doğrudur.
+  const aciklama = [gunluk ? d.kartAciklama : null, ayar.vakteUysun && gokMu(ayar.zemin) ? d.kartVakteUyar : null].filter(Boolean).join(' ');
+  const acikOzet = gunluk ? m.ayar.duvarAcikOzet : sozluk.ayarlar.ozet.acik;
 
   return (
     <View>
@@ -222,7 +276,7 @@ const DuvarKagidiBolumu: React.FC = () => {
               testID="gunun-ayeti-duvar-anahtar"
               ikon="image"
               baslik={m.ayar.duvarAnahtar}
-              ozet={engelli ? m.ayar.kullanilamiyor : ayar.acik ? m.ayar.duvarAcikOzet : m.ayar.duvarKapaliOzet}
+              ozet={engelli ? m.ayar.kullanilamiyor : ayar.acik ? acikOzet : m.ayar.duvarKapaliOzet}
               deger={ayar.acik && !engelli}
               devreDisi={engelli}
               onDegistir={(yeni) => {
@@ -241,8 +295,8 @@ const DuvarKagidiBolumu: React.FC = () => {
       {/* Görünüm kartı */}
       <View style={android ? kartStili : { ...kartStili, marginTop: 0 }}>
         {/* Başlık bölüm başlığında ("Duvar kâğıdı"); kart tekrarlamaz. */}
-        <Text style={{ fontSize: 14, lineHeight: 20, color: renkler.metinIkincil }}>{aciklama}</Text>
-        <View style={{ flexDirection: 'row', justifyContent: 'center', gap: 16, marginTop: 14 }}>
+        {aciklama ? <Text style={{ fontSize: 14, lineHeight: 20, color: renkler.metinIkincil }}>{aciklama}</Text> : null}
+        <View style={{ flexDirection: 'row', justifyContent: 'center', gap: 16, marginTop: aciklama ? 14 : 0 }}>
           {(['kilit', 'ana'] as const).map((ekran) => (
             <View key={ekran} style={{ alignItems: 'center' }}>
               <View
@@ -333,7 +387,7 @@ const DuvarKagidiBolumu: React.FC = () => {
       {android && ayar.acik && !engelli ? <NotSatiri metin={m.ayar.kapatNotu} style={{ marginTop: 16 }} /> : null}
       {android ? null : (
         <View style={{ marginTop: 24 }}>
-          <IosKisayolRehberi vakteUysun={ayar.vakteUysun && gokMu(ayar.zemin)} ayar={anlikAyar ?? ayar} foto={foto} yaziTipleri={yaziTipleri} />
+          <IosKisayolRehberi vakteUysun={gunluk && ayar.vakteUysun && gokMu(ayar.zemin)} ayar={anlikAyar ?? ayar} foto={foto} yaziTipleri={yaziTipleri} />
         </View>
       )}
 
@@ -342,7 +396,7 @@ const DuvarKagidiBolumu: React.FC = () => {
           gorunur={onayGorunur}
           tip="bilgi"
           baslik={m.onay.baslik}
-          mesaj={m.onay.metin}
+          mesaj={gunluk ? m.onay.metin : m.ayar.kapatNotu}
           icerik={<NotSatiri metin={m.ayar.arapcaNot} />}
           birincilEtiket={m.onay.acin}
           birincilIkon="image"
@@ -450,7 +504,8 @@ const IosKisayolRehberi: React.FC<{
           <Text style={{ marginLeft: 8, fontSize: 15, fontWeight: '600', color: '#FFFFFF' }}>{m.ios.kisayollariAcin}</Text>
         </TouchableOpacity>
       </View>
-      {/* Vakte uyan gök: Kısayollar görseli çalıştığı anın göğünü çizer; gün içinde ek otomasyonlar gerekir. */}
+      {/* Vakte uyan gök: Kısayollar görseli çalıştığı anın göğünü çizer; gün içinde ek otomasyonlar gerekir.
+          Ayet sık değişiyorsa aynı öneri sıklık kartının altındadır. */}
       {vakteUysun ? <NotSatiri testID="gunun-ayeti-vakte-uysun-ios" metin={m.duvar.vakteUysunIos} style={{ marginTop: 12 }} /> : null}
 
       <BolumBasligi metin={m.ios.elle} style={{ marginTop: 24 }} />

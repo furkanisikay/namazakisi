@@ -29,6 +29,13 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     mealYok: 'Бу телдә тәрҗемә әлегә юк; гарәпчә текст күрсәтелә.',
     tanzilBaglanti: 'Гарәпчә текст: Tanzil проекты (tanzil.net)',
   },
+  siklik: {
+    baslik: 'Аять ни дәрәҗәдә еш алышына',
+    gunluk: 'Көненә бер тапкыр',
+    oncekiler: 'Элекке аятьләр',
+    iosNot:
+      'Виджет үзе алышына. Обойлар да көн дәвамында алышынсын өчен, «Командалар»га теләгән вакытларда өстәмә автоматлаштыру өсти аласыз.',
+  },
   ayar: {
     widgetBolum: 'Виджет',
     widgetEkleyin: 'Баш экранга виджет өстәгез',
@@ -36,7 +43,7 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     widgetEkleyinAciklamaIos: 'Баш экрандагы буш урынга озак басыгыз, Үзгәртү, Виджет өстәү, Namaz Akışı',
     widgetEkleDugme: 'Баш экранга өстәү',
     duvarBolum: 'Тышкы рәсем',
-    duvarAnahtar: 'Көн саен алыштыру',
+    duvarAnahtar: 'Автомат рәвештә алышынсын',
     duvarAcikOzet: 'Кабызылган · көн саен иртәнге вакытта яңара',
     duvarKapaliOzet: 'Сүндерелгән',
     yer: 'Кайда',

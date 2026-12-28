@@ -24,6 +24,13 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     mealYok: 'ఈ భాషలో ఇంకా అనువాదం లేదు; అరబిక్ పాఠం చూపబడుతుంది.',
     tanzilBaglanti: 'అరబిక్ పాఠం: Tanzil Project (tanzil.net)',
   },
+  siklik: {
+    baslik: 'ఆయత్ ఎంత తరచుగా మారాలి',
+    gunluk: 'రోజుకు ఒకసారి',
+    oncekiler: 'మునుపటి ఆయతులు',
+    iosNot:
+      'విడ్జెట్ దానంతట అదే మారుతుంది. రోజులో వాల్‌పేపర్ కూడా మారడానికి, మీకు కావలసిన సమయాలకు షార్ట్‌కట్‌లలో మరిన్ని ఆటోమేషన్‌లు జోడించవచ్చు.',
+  },
   ayar: {
     widgetBolum: 'విడ్జెట్',
     widgetEkleyin: 'మీ హోమ్ స్క్రీన్‌కు విడ్జెట్‌ను జోడించండి',
@@ -31,7 +38,7 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     widgetEkleyinAciklamaIos: 'మీ హోమ్ స్క్రీన్‌లో ఖాళీ చోట నొక్కి పట్టుకోండి, ఎడిట్ చేయండి, విడ్జెట్‌ను జోడించండి, Namaz Akışı',
     widgetEkleDugme: 'హోమ్ స్క్రీన్‌కు జోడించండి',
     duvarBolum: 'వాల్‌పేపర్',
-    duvarAnahtar: 'ప్రతిరోజూ మార్చండి',
+    duvarAnahtar: 'దానంతట అదే మారాలి',
     duvarAcikOzet: 'ఆన్ · ప్రతిరోజూ ఫజ్ర్‌లో రిఫ్రెష్ అవుతుంది',
     duvarKapaliOzet: 'ఆఫ్',
     yer: 'ఎక్కడ',

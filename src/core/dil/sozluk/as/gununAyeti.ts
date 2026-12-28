@@ -25,6 +25,13 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     mealYok: 'এই ভাষাত এতিয়াও অৰ্থানুবাদ নাই; আৰবী পাঠ দেখুওৱা হৈছে।',
     tanzilBaglanti: 'আৰবী পাঠ: Tanzil প্ৰকল্প (tanzil.net)',
   },
+  siklik: {
+    baslik: 'আয়াত কিমান সঘনাই সলনি হ’ব',
+    gunluk: 'দিনত এবাৰ',
+    oncekiler: 'আগৰ আয়াতসমূহ',
+    iosNot:
+      'উইজেটটো নিজে নিজে সলনি হয়। দিনৰ ভিতৰত ৱালপেপাৰো সলনি কৰিবলৈ আপুনি বিচৰা সময়ৰ বাবে Shortcuts-ত অধিক স্বয়ংক্ৰিয়তা যোগ কৰিব পাৰে।',
+  },
   ayar: {
     widgetBolum: 'ৱিজেট',
     widgetEkleyin: 'গৃহ স্ক্ৰীনত এটা ৱিজেট যোগ কৰক',
@@ -32,7 +39,7 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     widgetEkleyinAciklamaIos: 'গৃহ স্ক্ৰীনৰ খালী ঠাইত টিপি ধৰি ৰাখক, সম্পাদনা, ৱিজেট যোগ কৰক, Namaz Akışı',
     widgetEkleDugme: 'গৃহ স্ক্ৰীনত যোগ কৰক',
     duvarBolum: 'ৱালপেপাৰ',
-    duvarAnahtar: 'প্ৰতিদিনে সলনি কৰক',
+    duvarAnahtar: 'নিজে নিজে সলনি হওক',
     duvarAcikOzet: 'অন · প্ৰতিদিনে ফজৰত সলনি হয়',
     duvarKapaliOzet: 'অফ',
     yer: 'ক’ত',

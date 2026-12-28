@@ -25,6 +25,13 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     mealYok: 'Wala pay hubad niining pinulongan; ang Arabikong teksto ang gipakita.',
     tanzilBaglanti: 'Arabikong teksto: Tanzil Project (tanzil.net)',
   },
+  siklik: {
+    baslik: 'Unsa ka subsob mausab ang bersikulo',
+    gunluk: 'Kausa sa usa ka adlaw',
+    oncekiler: 'Miaging mga bersikulo',
+    iosNot:
+      'Ang widget mausab sa iyang kaugalingon. Aron mausab usab ang wallpaper sulod sa adlaw, makadugang kamo og laing automation sa Shortcuts sa mga oras nga inyong gusto.',
+  },
   ayar: {
     widgetBolum: 'Widget',
     widgetEkleyin: 'Idugang ang widget sa inyong home screen',
@@ -32,7 +39,7 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     widgetEkleyinAciklamaIos: 'Pindota og dugay ang bakanteng dapit sa Home Screen, Edit, Add Widget, Namaz Akışı',
     widgetEkleDugme: 'Idugang sa home screen',
     duvarBolum: 'Wallpaper',
-    duvarAnahtar: 'Usba kini matag adlaw',
+    duvarAnahtar: 'Awtomatikong usbon',
     duvarAcikOzet: 'Naka-on · bag-ohon matag adlaw sa Fajr',
     duvarKapaliOzet: 'Naka-off',
     yer: 'Asa',

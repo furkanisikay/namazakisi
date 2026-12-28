@@ -7,7 +7,7 @@ import org.json.JSONObject
  * fikstür `src/test/resources/gunun-ayeti-ornek.json`).
  *
  * TEK BEYİN JS'tedir (`src/core/icerik/gununAyeti.ts`): ayeti o seçer, namaz vaktini o hesaplar,
- * metinleri etkin dilde o çözer ve 14 günlük planı yazar (yük şeması v1, `docs/ajan/gunun-ayeti.md`).
+ * metinleri etkin dilde o çözer ve planı (sıklığa göre 7-14 gün) yazar (yük şeması v1, `docs/ajan/gunun-ayeti.md`).
  * Native yalnız `baslangicMs <= şimdi` olan SON kaydı çizer; plan biterse son kayıtta kalır.
  * Burada Android yok: ölçüm (StaticLayout) Android katmanında yapılır, sonuçları buraya sayı
  * olarak verilir.

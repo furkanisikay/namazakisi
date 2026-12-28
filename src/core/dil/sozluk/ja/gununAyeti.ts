@@ -25,6 +25,13 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     mealYok: 'この言語の訳はまだありません。アラビア語の本文を表示しています。',
     tanzilBaglanti: 'アラビア語本文：Tanzil Project（tanzil.net）',
   },
+  siklik: {
+    baslik: 'アーヤが変わる頻度',
+    gunluk: '1日1回',
+    oncekiler: '前のアーヤ',
+    iosNot:
+      'ウィジェットは自動で変わります。壁紙も一日の中で変えたい場合は、ショートカットにお好みの時刻のオートメーションを追加できます。',
+  },
   ayar: {
     widgetBolum: 'ウィジェット',
     widgetEkleyin: 'ホーム画面にウィジェットを追加',
@@ -32,7 +39,7 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     widgetEkleyinAciklamaIos: 'ホーム画面の空いている所を長押し、編集、ウィジェットを追加、Namaz Akışı',
     widgetEkleDugme: 'ホーム画面に追加',
     duvarBolum: '壁紙',
-    duvarAnahtar: '毎日変える',
+    duvarAnahtar: '自動で変える',
     duvarAcikOzet: 'オン・毎日ファジュルに更新',
     duvarKapaliOzet: 'オフ',
     yer: '場所',

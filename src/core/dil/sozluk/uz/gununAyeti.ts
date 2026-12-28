@@ -25,6 +25,13 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     mealYok: 'Бу тилда ҳали таржима йўқ; арабча матн кўрсатилади.',
     tanzilBaglanti: 'Арабча матн: Tanzil лойиҳаси (tanzil.net)',
   },
+  siklik: {
+    baslik: 'Оят қанчалик тез-тез алмашсин',
+    gunluk: 'Кунига бир марта',
+    oncekiler: 'Олдинги оятлар',
+    iosNot:
+      'Виджет ўзи алмашади. Экран фони ҳам кун давомида алмашиши учун Shortcuts иловасига хоҳлаган вақтларингизда қўшимча автоматлаштиришлар қўшишингиз мумкин.',
+  },
   ayar: {
     widgetBolum: 'Виджет',
     widgetEkleyin: 'Бош экранга виджет қўшинг',
@@ -32,7 +39,7 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     widgetEkleyinAciklamaIos: 'Бош экрандаги бўш жойни босиб туринг, Edit, Add Widget, Namaz Akışı',
     widgetEkleDugme: 'Бош экранга қўшиш',
     duvarBolum: 'Фон расми',
-    duvarAnahtar: 'Ҳар куни алмаштириш',
+    duvarAnahtar: 'Автоматик алмашсин',
     duvarAcikOzet: 'Ёниқ · ҳар куни бомдодда янгиланади',
     duvarKapaliOzet: 'Ўчиқ',
     yer: 'Қаерда',

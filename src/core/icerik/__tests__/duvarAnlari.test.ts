@@ -125,8 +125,8 @@ describe('sahnenin ışığı', () => {
 
 describe('anların kilit saati', () => {
   it('ölçülmemiş saat markaya göre tahmin edilir, ölçülen her markada geçerlidir', () => {
-    expect(anBantlari('android', 'kilit', null, saatiUstte('google'))).toEqual([[0.135, 0.33], [0.65, 0.84]]);
-    expect(anBantlari('android', 'kilit', null, saatiUstte('samsung'))).toEqual([[0.33, 0.84]]);
+    expect(anBantlari('android', 'kilit', null, saatiUstte('google'))).toEqual([[0.135, 0.33], [0.65, 0.825]]);
+    expect(anBantlari('android', 'kilit', null, saatiUstte('samsung'))).toEqual([[0.33, 0.825]]);
     expect(anBantlari('android', 'kilit', [0.26, 0.64], true)).toEqual(anBantlari('android', 'kilit', [0.26, 0.64], false));
   });
 

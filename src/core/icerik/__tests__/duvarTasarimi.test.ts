@@ -41,7 +41,7 @@ describe('duvar tasarım sözleşmesi', () => {
     const bantlar = IZINLI_BANTLAR.android.kilit;
     // Saatin alt yarısı (%50) istenir, blok %10: en yakın alttaki banda (%64'ten) oturur;
     // üst yarısı (%35) istenirse saatin üstündeki ince şeride.
-    expect(yaziYerlesimi(0.5, 0.1, bantlar)).toEqual({ ust: 0.64, bant: [0.64, 0.84] });
+    expect(yaziYerlesimi(0.5, 0.1, bantlar)).toEqual({ ust: 0.64, bant: [0.64, 0.825] });
     expect(yaziYerlesimi(0.35, 0.1, bantlar)).toEqual({ ust: 0.16, bant: [0.08, 0.26] });
     // Hiçbir banda sığmayan blok → null (çizici küçültür).
     expect(yaziYerlesimi(0.7, 0.3, bantlar)).toBeNull();
@@ -86,9 +86,9 @@ describe('duvar tasarım sözleşmesi', () => {
       expect(izinliBantlar(p, 'kilit', null)).toEqual(IZINLI_BANTLAR[p].kilit);
       expect(izinliBantlar(p, 'ana', [0.3, 0.5])).toEqual(IZINLI_BANTLAR[p].ana);
     }
-    expect(izinliBantlar('android', 'kilit', [0.3, 0.5])).toEqual([[0.08, 0.3], [0.5, 0.84]]);
+    expect(izinliBantlar('android', 'kilit', [0.3, 0.5])).toEqual([[0.08, 0.3], [0.5, 0.825]]);
     // İki şerit de darsa büyüğü kalır (yazı hiç yer bulamamazlık etmez).
-    expect(izinliBantlar('android', 'kilit', [0.1, 0.81])).toEqual([[0.81, 0.84]]);
+    expect(izinliBantlar('android', 'kilit', [0.1, 0.79])).toEqual([[0.79, 0.825]]);
   });
 
   it('gök cismi saat alanından kaçar: aday yoksa saatin hemen üstüne kayar', () => {

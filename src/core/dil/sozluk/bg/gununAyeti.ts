@@ -24,6 +24,13 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     mealYok: 'На този език още няма превод; показва се арабският текст.',
     tanzilBaglanti: 'Арабски текст: Tanzil Project (tanzil.net)',
   },
+  siklik: {
+    baslik: 'Колко често се сменя аятът',
+    gunluk: 'Веднъж дневно',
+    oncekiler: 'Предишни аяти',
+    iosNot:
+      'Уиджетът се сменя сам. За да се сменя и тапетът през деня, можете да добавите още автоматизации в „Бързи команди“ за желаните от вас часове.',
+  },
   ayar: {
     widgetBolum: 'Уиджет',
     widgetEkleyin: 'Добавете уиджет на началния екран',
@@ -31,7 +38,7 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     widgetEkleyinAciklamaIos: 'Задръжте празно място на началния екран, Редакция, Добави уиджет, Namaz Akışı',
     widgetEkleDugme: 'Добавете на началния екран',
     duvarBolum: 'Тапет',
-    duvarAnahtar: 'Сменяйте го всеки ден',
+    duvarAnahtar: 'Автоматична смяна',
     duvarAcikOzet: 'Вкл. · обновява се всеки ден при Зора',
     duvarKapaliOzet: 'Изкл.',
     yer: 'Къде',

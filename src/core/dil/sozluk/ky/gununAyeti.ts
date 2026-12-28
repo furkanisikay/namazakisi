@@ -24,6 +24,13 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     mealYok: 'Бул тилде азырынча котормо жок; арабча текст көрсөтүлөт.',
     tanzilBaglanti: 'Арабча текст: Tanzil долбоору (tanzil.net)',
   },
+  siklik: {
+    baslik: 'Аят канчалык тез-тез алмашат',
+    gunluk: 'Күнүнө бир жолу',
+    oncekiler: 'Мурунку аяттар',
+    iosNot:
+      'Виджет өзү алмашат. Тушкагаз да күн ичинде алмашышы үчүн Командаларга каалаган убакыттарыңызда кошумча автоматташтыруу кошо аласыз.',
+  },
   ayar: {
     widgetBolum: 'Виджет',
     widgetEkleyin: 'Башкы экраныңызга виджет кошуңуз',
@@ -31,7 +38,7 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     widgetEkleyinAciklamaIos: 'Башкы экрандагы бош жерди басып кармап туруңуз, Түзөтүү, Виджет кошуу, Namaz Akışı',
     widgetEkleDugme: 'Башкы экранга кошуу',
     duvarBolum: 'Тушкагаз',
-    duvarAnahtar: 'Аны күн сайын алмаштыруу',
+    duvarAnahtar: 'Автоматтык алмаштыруу',
     duvarAcikOzet: 'Күйүк · күн сайын багымдатта жаңыланат',
     duvarKapaliOzet: 'Өчүк',
     yer: 'Кайда',

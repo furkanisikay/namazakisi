@@ -150,7 +150,7 @@ public enum WidgetKarari {
 
 /**
  * GUNUN AYETI YUKU (v1) — sozlesme `docs/ajan/gunun-ayeti.md`. JS (`GununAyetiServisi`)
- * 14 gunluk plani App Group'a yazar (`SiriDeposu.gununAyetiYaz`); native ayet SECMEZ ve
+ * plani (sikliga gore 7-14 gun) App Group'a yazar (`SiriDeposu.gununAyetiYaz`); native ayet SECMEZ ve
  * namaz vakti HESAPLAMAZ: `baslangicMs <= simdi` olan SON kaydi cizer, plan biterse son
  * kaydi gostermeye devam eder. Metinler JS'te etkin dilde cozulmus gelir (native ek
  * ceviri tasimaz). Bu tip `duvar`, `sahneler` ve plan `vakitler`'ini OKUMAZ (widget ve saat
@@ -174,7 +174,7 @@ public struct GununAyetiMetinleri: Codable, Equatable, Sendable {
 public struct GununAyetiKaydi: Codable, Equatable, Sendable {
     /// Namaz gunu (`YYYY-MM-DD`).
     public let gun: String
-    /// Kaydin gecerli oldugu an (o namaz gununun imsaki), epoch ms.
+    /// Kaydin gecerli oldugu an (imsak; sik degisen ayette gun ici an), epoch ms.
     public let baslangicMs: Int64
     public let ref: String
     /// Tanzil Uthmani, birebir.
@@ -216,6 +216,9 @@ public enum GununAyetiKarari {
     /// Desteklenen yuk surumu; baska surum okunmaz (bos durum cizilir).
     public static let surum = 1
 
+    /// Bir zaman cizelgesindeki en cok girdi (saatlik ayette yaklasik iki gun).
+    static let girdiSiniri = 48
+
     /// Ham JSON → yuk. Bozuk / baska surum / bos plan → nil.
     public static func coz(_ ham: String?) -> GununAyetiYuku? {
         guard let ham, let veri = ham.data(using: .utf8),
@@ -244,12 +247,13 @@ public enum GununAyetiKarari {
     }
 
     /// Zaman cizelgesi: simdiki kayit `simdiMs` aninda + baslangici gelecekte olan her kayit
-    /// kendi `baslangicMs`'inde. Plan bittiyse tek girdi (son kayit).
+    /// kendi `baslangicMs`'inde. Plan bittiyse tek girdi (son kayit). En cok `girdiSiniri` girdi:
+    /// saatlik ayette plan 170'i asar, WidgetKit her girdiyi onceden cizer; kalani `.atEnd` ister.
     public static func girdiler(_ plan: [GununAyetiKaydi], simdiMs: Int64) -> [GununAyetiGirdisi] {
         guard let simdiki = gecerliKayit(plan, simdiMs: simdiMs) else { return [] }
         let gelecek = sirali(plan).filter { $0.baslangicMs > simdiMs && $0.baslangicMs > simdiki.baslangicMs }
         return [GununAyetiGirdisi(ms: simdiMs, kayit: simdiki)]
-            + gelecek.map { GununAyetiGirdisi(ms: $0.baslangicMs, kayit: $0) }
+            + gelecek.prefix(girdiSiniri - 1).map { GununAyetiGirdisi(ms: $0.baslangicMs, kayit: $0) }
     }
 
     /// Serif tasarimda (New York; Android'de Noto Serif) OLMAYAN yazilar: Ibrani, N'Ko, Gurcu, Devanagari, Bengal, Gucarati, Tamil,
@@ -774,7 +778,7 @@ public enum DuvarTasarimi {
     /// Yazinin girebilecegi dikey bantlar (ekran kesri), yukaridan asagi. JS `IZINLI_BANTLAR`.
     public static let izinliBantlar: [String: [String: [DuvarBandi]]] = [
         "android": [
-            "kilit": [DuvarBandi(ust: 0.08, alt: 0.26), DuvarBandi(ust: 0.64, alt: 0.84)],
+            "kilit": [DuvarBandi(ust: 0.08, alt: 0.26), DuvarBandi(ust: 0.64, alt: 0.825)],
             "ana": [DuvarBandi(ust: 0.07, alt: 0.88)],
         ],
         "ios": [
@@ -883,7 +887,7 @@ public enum DuvarTasarimi {
 
     /// Kilit ekraninda yazinin dis sinirlari (ustte durum cubugu/tarih, altta kilit simgesi/fener). JS `KILIT_DIS_SINIR`.
     public static let kilitDisSinir: [String: DuvarBandi] = [
-        "android": DuvarBandi(ust: 0.08, alt: 0.84),
+        "android": DuvarBandi(ust: 0.08, alt: 0.825),
         "ios": DuvarBandi(ust: 0.08, alt: 0.85),
     ]
 

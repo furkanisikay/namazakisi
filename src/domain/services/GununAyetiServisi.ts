@@ -5,7 +5,7 @@
  *
  * Yazım noktaları: açılış (`App.tsx`), konum değişimi (`KonumDegisikligiServisi`, ikiz liste),
  * arka plan görevi, dil değişimi ve duvar kâğıdı ayarı. İçerik aynıysa native'e gidilmez (D-21);
- * plan 14 gün olduğundan günlük arka plan yazımı planı hep ileride tutar.
+ * plan 7-14 gün olduğundan günlük arka plan yazımı planı hep ileride tutar.
  *
  * Store'a BAĞIMLI DEĞİLDİR: headless görevde de çalışır.
  */
@@ -16,9 +16,11 @@ import {
   duvarAyariNormalize,
   gununAyetiYukuOlustur,
   koordinatImsakKaynagi,
+  koordinatVakitBaslangiclari,
   koordinatVakitKaynagi,
   type DuvarKagidiAyari,
 } from '../../core/icerik/gununAyetiYuku';
+import { ayetSikligiNormalize, type AyetSikligi } from '../../core/icerik/gununAyeti';
 import { anPencereleri } from '../../core/icerik/duvarAnlari';
 import type { SaatAlaniKaynagi } from '../../core/icerik/duvarTasarimi';
 import { Logger } from '../../core/utils/Logger';
@@ -73,6 +75,8 @@ export class GununAyetiServisi {
   private static instance: GununAyetiServisi;
   private sonYuk: string | null = null;
   private sonKoordinat: { lat: number; lng: number } | null = null;
+  private siklik: AyetSikligi | null = null;
+  private readonly siklikDinleyenleri = new Set<() => void>();
 
   public static getInstance(): GununAyetiServisi {
     if (!GununAyetiServisi.instance) GununAyetiServisi.instance = new GununAyetiServisi();
@@ -86,6 +90,40 @@ export class GununAyetiServisi {
   /** Ayarı kaydeder ve yükü hemen yeniden yazar (native yeni ayarla planlar). */
   public async duvarAyariKaydet(ayar: DuvarKagidiAyari): Promise<void> {
     await Depolama.yaz(DEPOLAMA_ANAHTARLARI.GUNUN_AYETI_DUVAR, ayar);
+    await this.yaz(this.sonKoordinat);
+  }
+
+  /** Bellekteki sıklık; henüz okunmadıysa `null` (açılıştaki `yaz` okur). */
+  public readonly siklikAnlik = (): AyetSikligi | null => this.siklik;
+
+  /** Sıklık değişince haber verir; dönen işlev aboneliği kapatır. */
+  public readonly siklikDinle = (dinleyen: () => void): (() => void) => {
+    this.siklikDinleyenleri.add(dinleyen);
+    return () => {
+      this.siklikDinleyenleri.delete(dinleyen);
+    };
+  };
+
+  private siklikYay(yeni: AyetSikligi): void {
+    if (this.siklik === yeni) return;
+    this.siklik = yeni;
+    this.siklikDinleyenleri.forEach((d) => d());
+  }
+
+  /** Ayetin değişme sıklığı; okunamazsa günde bir. ASLA reddetmez. */
+  public async siklikOku(): Promise<AyetSikligi> {
+    if (this.siklik === null) {
+      const ham = await Depolama.oku<unknown>(DEPOLAMA_ANAHTARLARI.GUNUN_AYETI_SIKLIK).catch(() => null);
+      // Okurken yeni bir seçim yapıldıysa o geçerlidir.
+      if (this.siklik === null) this.siklikYay(ayetSikligiNormalize(ham));
+    }
+    return this.siklik ?? 'gun';
+  }
+
+  /** Sıklığı kaydeder ve yükü hemen yeniden yazar (widget ve duvar kâğıdı yeni sıklığa geçer). */
+  public async siklikKaydet(yeni: AyetSikligi): Promise<void> {
+    this.siklikYay(yeni);
+    await Depolama.yaz(DEPOLAMA_ANAHTARLARI.GUNUN_AYETI_SIKLIK, yeni);
     await this.yaz(this.sonKoordinat);
   }
 
@@ -106,7 +144,7 @@ export class GununAyetiServisi {
   }
 
   /**
-   * 14 günlük planı native'e yazar. `koordinat` verilmezse son bilinen kullanılır; o da yoksa
+   * Planı (14 gün; saatlik sıklıkta 7) native'e yazar. `koordinat` verilmezse son bilinen kullanılır; o da yoksa
    * gün sınırı 05:00'e düşer (konum gelince yeniden yazılır). ASLA reddetmez.
    */
   public async yaz(koordinat?: { lat: number; lng: number } | null): Promise<void> {
@@ -115,6 +153,7 @@ export class GununAyetiServisi {
     if (!hedef?.gununAyetiKaydet) return;
     try {
       const duvar = await this.duvarAyariOku();
+      const siklik = await this.siklikOku();
       const simdi = new Date();
       const yuk = JSON.stringify(
         gununAyetiYukuOlustur(
@@ -122,9 +161,11 @@ export class GununAyetiServisi {
           koordinatImsakKaynagi(this.sonKoordinat),
           duvar,
           undefined,
-          undefined,
+          typeof siklik === 'number' ? 7 : 14,
           koordinatVakitKaynagi(this.sonKoordinat),
-          anPencereleri(simdi, this.sonKoordinat)
+          anPencereleri(simdi, this.sonKoordinat),
+          siklik,
+          koordinatVakitBaslangiclari(this.sonKoordinat)
         )
       );
       if (yuk === this.sonYuk) return;

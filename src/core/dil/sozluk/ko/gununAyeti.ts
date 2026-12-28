@@ -24,6 +24,13 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     mealYok: '아직 이 언어의 번역이 없어 아랍어 원문을 보여 드립니다.',
     tanzilBaglanti: '아랍어 원문: Tanzil Project(tanzil.net)',
   },
+  siklik: {
+    baslik: '구절이 바뀌는 빈도',
+    gunluk: '하루에 한 번',
+    oncekiler: '이전 구절',
+    iosNot:
+      '위젯은 저절로 바뀝니다. 배경화면도 하루 동안 바뀌게 하려면 단축어에 원하는 시간의 자동화를 더 추가할 수 있습니다.',
+  },
   ayar: {
     widgetBolum: '위젯',
     widgetEkleyin: '홈 화면에 위젯 추가',
@@ -31,7 +38,7 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     widgetEkleyinAciklamaIos: '홈 화면의 빈 곳을 길게 누르고 편집, 위젯 추가, Namaz Akışı 순으로 선택하세요',
     widgetEkleDugme: '홈 화면에 추가',
     duvarBolum: '배경화면',
-    duvarAnahtar: '매일 바꾸기',
+    duvarAnahtar: '자동으로 바꾸기',
     duvarAcikOzet: '켜짐 · 매일 새벽 예배 시간에 새로 바뀜',
     duvarKapaliOzet: '꺼짐',
     yer: '위치',

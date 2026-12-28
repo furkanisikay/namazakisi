@@ -29,6 +29,13 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     mealYok: 'यो भाषामा अझै अनुवाद छैन; अरबी पाठ देखाइँदै छ।',
     tanzilBaglanti: 'अरबी पाठ: Tanzil Project (tanzil.net)',
   },
+  siklik: {
+    baslik: 'आयत कति पटक बदलिने',
+    gunluk: 'दिनमा एक पटक',
+    oncekiler: 'अघिल्ला आयतहरू',
+    iosNot:
+      'विजेट आफैँ बदलिन्छ। दिनभरमा वालपेपर पनि बदलियोस् भन्नका लागि तपाईं Shortcuts मा चाहेको समयमा थप स्वचालन थप्न सक्नुहुन्छ।',
+  },
   ayar: {
     widgetBolum: 'विजेट',
     widgetEkleyin: 'होम स्क्रिनमा विजेट थप्नुहोस्',
@@ -36,7 +43,7 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     widgetEkleyinAciklamaIos: 'होम स्क्रिनको खाली ठाउँमा थिचिराख्नुहोस्, Edit, Add Widget, Namaz Akışı',
     widgetEkleDugme: 'होम स्क्रिनमा थप्नुहोस्',
     duvarBolum: 'वालपेपर',
-    duvarAnahtar: 'हरेक दिन बदल्नुहोस्',
+    duvarAnahtar: 'आफैँ बदलियोस्',
     duvarAcikOzet: 'सक्रिय · हरेक दिन फज्रमा नयाँ हुन्छ',
     duvarKapaliOzet: 'निष्क्रिय',
     yer: 'कहाँ',

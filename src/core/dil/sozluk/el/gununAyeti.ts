@@ -25,6 +25,13 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     mealYok: 'Δεν υπάρχει ακόμη μετάφραση σε αυτή τη γλώσσα· εμφανίζεται το αραβικό κείμενο.',
     tanzilBaglanti: 'Αραβικό κείμενο: Tanzil Project (tanzil.net)',
   },
+  siklik: {
+    baslik: 'Πόσο συχνά αλλάζει το εδάφιο',
+    gunluk: 'Μία φορά την ημέρα',
+    oncekiler: 'Προηγούμενα εδάφια',
+    iosNot:
+      'Το widget αλλάζει μόνο του. Για να αλλάζει και η ταπετσαρία μέσα στη μέρα, μπορείτε να προσθέσετε κι άλλους αυτοματισμούς στις Συντομεύσεις για τις ώρες που θέλετε.',
+  },
   ayar: {
     widgetBolum: 'Widget',
     widgetEkleyin: 'Προσθήκη widget στην αρχική οθόνη',
@@ -32,7 +39,7 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     widgetEkleyinAciklamaIos: 'Πατήστε παρατεταμένα ένα κενό σημείο της Οθόνης Αφετηρίας, Επεξεργασία, Προσθήκη widget, Namaz Akışı',
     widgetEkleDugme: 'Προσθήκη στην αρχική οθόνη',
     duvarBolum: 'Ταπετσαρία',
-    duvarAnahtar: 'Αλλαγή κάθε μέρα',
+    duvarAnahtar: 'Αυτόματη αλλαγή',
     duvarAcikOzet: 'Ενεργό · ανανεώνεται κάθε μέρα στη Φατζρ',
     duvarKapaliOzet: 'Ανενεργό',
     yer: 'Πού',

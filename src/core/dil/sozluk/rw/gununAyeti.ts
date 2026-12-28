@@ -24,6 +24,13 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     mealYok: 'Nta bisobanuro biraboneka muri uru rurimi; hagaragazwa inyandiko y’Icyarabu.',
     tanzilBaglanti: 'Inyandiko y’Icyarabu: Tanzil Project (tanzil.net)',
   },
+  siklik: {
+    baslik: 'Inshuro umurongo uhinduka',
+    gunluk: 'Rimwe ku munsi',
+    oncekiler: 'Imirongo ibanza',
+    iosNot:
+      'Widget irihindura ubwayo. Kugira ngo n’ishusho y’inyuma ihinduke ku munsi, mushobora kongera izindi automation muri Shortcuts ku masaha mushaka.',
+  },
   ayar: {
     widgetBolum: 'Widijeti',
     widgetEkleyin: 'Kongera widijeti ku rupapuro rw’ibanze',
@@ -31,7 +38,7 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     widgetEkleyinAciklamaIos: 'Mukande mutarekura ahantu harimo ubusa kuri Home Screen, Edit, Add Widget, Namaz Akışı',
     widgetEkleDugme: 'Kongera ku rupapuro rw’ibanze',
     duvarBolum: 'Ifoto y’inyuma',
-    duvarAnahtar: 'Kuyihindura buri munsi',
+    duvarAnahtar: 'Bihinduke ubwabyo',
     duvarAcikOzet: 'Bifunguye · ivugururwa buri munsi kuri Fajri',
     duvarKapaliOzet: 'Bifunze',
     yer: 'Aho',
