@@ -118,11 +118,14 @@ fun AnaEkran(
     }
 
     // Sayım başlayınca satır listenin başına taşınır; görünüm onu izlemezse dokunan kişi düğmeyi kaybeder.
+    // Bitince sayaca dönülür: "Kılındı" orada yazar.
     val sayimSatirda = rekatMetni != null && rekatSuruyor
+    var sayimIzlendi by remember { mutableStateOf(false) }
     LaunchedEffect(sayimSatirda) {
-        if (!sayimSatirda) return@LaunchedEffect
+        if (!sayimSatirda && !sayimIzlendi) return@LaunchedEffect
+        sayimIzlendi = sayimSatirda
         withFrameNanos { }
-        liste.animateScrollToItem(1 + listOfNotNull(cami?.soru, cami?.camide).size)
+        liste.animateScrollToItem(if (sayimSatirda) 1 + listOfNotNull(cami?.soru, cami?.camide).size else 0)
     }
 
     SaatTemasi {

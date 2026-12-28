@@ -124,7 +124,7 @@ hazir_bekle() {
 # Desene uyan dugumu bulana kadar listeyi kaydirir ve ona dokunur.
 bul_ve_dokun() {
   local desen="$1" xy yy
-  for _ in 1 2 3 4 5 6 7 8; do
+  for _ in $(seq 1 14); do
     dump_al
     if xy=$(node scripts/saat/ui-merkez.js /tmp/saat-ui.xml "$desen"); then
       yy=${xy#* }
