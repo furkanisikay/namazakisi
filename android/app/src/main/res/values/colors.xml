@@ -32,4 +32,11 @@
   <color name="widget_kedi_metin">#FFFFFF</color>
   <color name="widget_kedi_ikincil">#D9FFFFFF</color>
   <color name="widget_kedi_vurgu">#F4CD84</color>
+  <color name="widget_dunya_zemin">#060A16</color>
+  <color name="widget_dunya_metin">#FFFFFF</color>
+  <color name="widget_dunya_vurgu">#FFD98A</color>
+  <color name="widget_dunya_vurgu_ustu">#1A1405</color>
+  <color name="widget_dunya_dugme">#4CAF50</color>
+  <color name="widget_dunya_dugme_ustu">#071407</color>
+  <color name="widget_dunya_kilindi">#7EE787</color>
 </resources>
