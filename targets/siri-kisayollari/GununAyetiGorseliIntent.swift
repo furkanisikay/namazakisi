@@ -345,7 +345,7 @@ private struct DuvarCizici {
     /// tasidiysa ayetten ayri kendi yerinde, tasimadiysa ya da sigmiyorsa ayetin ustunde, ayni blokta.
     /// Kotlin `DuvarKagidiCizici.anCiz` ikizi. Resim pakette yoksa nil.
     func anCiz(_ an: DuvarAnIcerigi) -> UIImage? {
-        guard let yol = Bundle.main.path(forResource: "duvar-an-\(an.an.resim)", ofType: "webp"), let resim = UIImage(contentsOfFile: yol) else {
+        guard let yol = Bundle.main.path(forResource: "duvar-an-\(an.resim)", ofType: "webp"), let resim = UIImage(contentsOfFile: yol) else {
             return nil
         }
         let kilit = ekranAdi == "kilit"

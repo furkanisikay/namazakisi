@@ -1214,7 +1214,14 @@ struct DuvarOrnekAnlar: Decodable {
     let durum: Durum
     let darAdimlar: [Double]
     let pencereler: DuvarJson
+    struct Isik: Decodable {
+        let an: String
+        let vakitler: [Int64]?
+        let simdi: Int64
+        let beklenen: String
+    }
     let secim: [Secim]
+    let isik: [Isik]
     let yer: [Yer]
     let asama: [Asama]
     let durumYeri: [DurumYeri]
@@ -1301,6 +1308,9 @@ for o in anOrnek.secim {
     let hal = DuvarAnDurumu(namazda: o.durum.namazda, camide: o.durum.camide, camideCuma: o.durum.camideCuma)
     esitMi(DuvarAnlari.sec(o.simdi, anPencereleri, hal)?.rawValue, o.beklenen, "an: secim \(o)")
 }
+for o in anOrnek.isik {
+    esitMi(DuvarAni(rawValue: o.an).map { DuvarAnlari.resim($0, o.simdi, o.vakitler) }, o.beklenen, "an: isik \(o)")
+}
 func bantlariKarsilastir(_ g: [DuvarBandi], _ b: [[Double]], _ ad: String) {
     esitMi(g.count, b.count, "\(ad) sayi")
     for (x, y) in zip(g, b) {
@@ -1346,6 +1356,11 @@ func anEki(_ duvar: String, _ icerik: String = #""namazda":{"ar":"a","kisaKunye"
 }
 let namazdaHali = DuvarAnDurumu(namazda: .max)
 esitMi(DuvarAnlari.etkin(anEki("{}"), simdiMs: 5, durum: namazdaHali)?.durum, "d", "an: namazda icerigi")
+esitMi(DuvarAnlari.etkin(anEki("{}"), simdiMs: 5, durum: namazdaHali)?.resim, "namazda", "an: vakit yoksa gunduz resmi")
+let isikEki = GununAyetiDuvarEki(
+    duvar: anEki("{}").duvar, sahneler: [:], vakitler: ["dun": [100, 110, 120, 130, 140], "yarin": [900, 910, 920, 930, 940]], anlar: anEki("{}").anlar
+)
+esitMi(DuvarAnlari.etkin(isikEki, simdiMs: 150, durum: namazdaHali)?.resim, "namazda-yatsi", "an: gecerli gunun vakitleri")
 esitMi(DuvarAnlari.etkin(anEki("{}"), simdiMs: 5, durum: DuvarAnDurumu()), nil, "an: pencere disi")
 esitMi(DuvarAnlari.etkin(anEki("{}"), simdiMs: 15, durum: namazdaHali), nil, "an: cumanin icerigi yoksa gunun ayeti")
 esitMi(DuvarAnlari.etkin(anEki(#"{"an":{"acik":false}}"#), simdiMs: 5, durum: namazdaHali), nil, "an: ayar kapali")

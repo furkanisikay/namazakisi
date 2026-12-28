@@ -4,6 +4,7 @@ import {
   anAyariNormalize,
   anBantlari,
   anIcerikleri,
+  anResmi,
   anPencereleri,
   anSec,
   durumYeri,
@@ -15,6 +16,7 @@ import {
   saatiUstte,
   VARSAYILAN_AN,
   yerlesimAsamalari,
+  type DuvarAni,
 } from '../duvarAnlari';
 import { izinliBantlar } from '../duvarTasarimi';
 import { duvarAyariNormalize } from '../gununAyetiYuku';
@@ -101,6 +103,23 @@ describe('duvar kâğıdı anları', () => {
     expect(ust).not.toBeNull();
     expect((ust ?? 1) + 0.03).toBeLessThanOrEqual(0.14);
     expect(durumYeri(0.15, 0.03, bantlar, 0.1, 0.24)).toBeNull();
+  });
+});
+
+describe('sahnenin ışığı', () => {
+  const v = [100, 110, 120, 130, 140] as const;
+  it('pencereden görünen gök vakte uyar; öğle sahnesi ve iftar değişmez', () => {
+    const adlar = (an: DuvarAni) => [100, 110, 120, 130, 140].map((t) => anResmi(an, t, v));
+    expect(adlar('namazda')).toEqual(['namazda-imsak', 'namazda', 'namazda', 'namazda-aksam', 'namazda-yatsi']);
+    expect(adlar('camide')).toEqual(['camide-gece', 'camide', 'camide', 'camide-gece', 'camide-gece']);
+    expect(adlar('bayram')).toEqual(['bayram-imsak', 'bayram', 'bayram', 'bayram', 'bayram']);
+    expect(new Set([...adlar('cuma'), ...adlar('cikis')])).toEqual(new Set(['cuma']));
+    expect(new Set(adlar('iftar'))).toEqual(new Set(['iftar']));
+  });
+
+  it('vakit yoksa ya da plan eskiyse gündüz', () => {
+    expect(anResmi('namazda', 150, null)).toBe('namazda');
+    expect(anResmi('namazda', 100 + 25 * 3_600_000, v)).toBe('namazda');
   });
 });
 

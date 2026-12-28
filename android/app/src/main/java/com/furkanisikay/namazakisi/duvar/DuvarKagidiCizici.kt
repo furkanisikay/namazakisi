@@ -169,8 +169,8 @@ object DuvarKagidiCizici {
         val bmp = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
         try {
             val tuval = Canvas(bmp)
-            val resim = context.assets.open("duvar-anlar/${an.an.resim}.webp").use { BitmapFactory.decodeStream(it) }
-                ?: throw IllegalStateException("an resmi cozulemedi: ${an.an.resim}")
+            val resim = context.assets.open("duvar-anlar/${an.resim}.webp").use { BitmapFactory.decodeStream(it) }
+                ?: throw IllegalStateException("an resmi cozulemedi: ${an.resim}")
             try {
                 val yer = DuvarAnlari.resimYeri(w.toDouble(), h.toDouble())
                 val hedef = RectF(yer.x.toFloat(), yer.y.toFloat(), (yer.x + yer.genislik).toFloat(), (yer.y + yer.yukseklik).toFloat())

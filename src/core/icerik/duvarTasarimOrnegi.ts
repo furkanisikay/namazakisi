@@ -29,6 +29,7 @@ import { duvarAyariNormalize, type DuvarKagidiAyari } from './gununAyetiYuku';
 import {
   AN_PERDESI,
   AN_RESMI,
+  anResmi,
   anResmiYerlesimi,
   anSec,
   AN_SAATI,
@@ -36,6 +37,7 @@ import {
   DAR_ADIMLAR,
   saatiUstte,
   DURUM_OLCULERI,
+  DUVAR_ANLARI,
   durumYeri,
   konuUstu,
   konuUstuBantlar,
@@ -168,6 +170,11 @@ function anOrnegi() {
     ),
     secim: durumlar.flatMap((durum) => simdiler.map((simdi) => ({ simdi, durum, beklenen: anSec(simdi, pencereler, durum), sinir: sonrakiAnSiniri(simdi, pencereler, durum) }))),
     pencereler,
+    isik: DUVAR_ANLARI.flatMap((an) =>
+      [null, [dk(-360), dk(-270), dk(150), dk(300), dk(390)] as const].flatMap((v) =>
+        [-400, -360, -271, -270, 0, 299, 300, 389, 390, 1000, 1140].map(dk).map((simdi) => ({ an, vakitler: v, simdi, beklenen: anResmi(an, simdi, v) }))
+      )
+    ),
     yer: ekranlar.map(([g, y]) => ({ ekran: [g, y], resim: anResmiYerlesimi(g, y), konu: konuUstu(g, y), bantlar: konuUstuBantlar(bantlar, konuUstu(g, y)) })),
     asama: [true, false].flatMap((arapca) =>
       [true, false].flatMap((mealVar) =>

@@ -71,6 +71,14 @@ class DuvarAnlariTest {
     }
 
     @Test
+    fun isikOrnekleri() {
+        for (o in an.getJSONArray("isik").nesneler()) {
+            val v = if (o.isNull("vakitler")) null else o.getJSONArray("vakitler").let { d -> (0 until d.length()).map { d.getLong(it) } }
+            assertEquals("$o", o.getString("beklenen"), DuvarAnlari.resim(requireNotNull(DuvarAni.coz(o.getString("an"))), o.getLong("simdi"), v))
+        }
+    }
+
+    @Test
     fun yerOrnekleri() {
         val hepsi = DuvarTasarimi.IZINLI_BANTLAR.getValue(DuvarEkrani.KILIT) +
             bantlar(kaynak("duvar-tasarim-ornek.json").getJSONObject("izinliBantlar").getJSONObject("ios").getJSONArray("kilit"))
@@ -143,6 +151,21 @@ class DuvarAnlariTest {
         assertNull(DuvarAnlari.etkin(yuk(JSONObject().put("acik", true).put("an", JSONObject().put("acik", false))), cuma.bas, NativeAnDurumu()))
         assertNull(DuvarAnlari.etkin(yuk(anlar = null), cuma.bas, NativeAnDurumu(namazda = Long.MAX_VALUE)))
         assertNull(DuvarAnlari.etkin(yuk(anlar = "x"), cuma.bas, NativeAnDurumu()))
+    }
+
+    @Test
+    fun suregidenSahneninIsigiVakitGirinceDegisir() {
+        val dk = 60_000L
+        val t = 1_798_000_000_000L
+        val v = listOf(t, t + 90 * dk, t + 500 * dk, t + 650 * dk, t + 740 * dk)
+        val y = yuk().let { it.copy(plan = listOf(it.plan.first().copy(baslangicMs = t, vakitler = v)), anlar = it.anlar.copy(pencereler = emptyList())) }
+        val namazda = NativeAnDurumu(namazda = t + 800 * dk)
+        assertEquals("namazda", DuvarAnlari.etkin(y, v[1], namazda)?.resim)
+        assertEquals("namazda-aksam", DuvarAnlari.etkin(y, v[3], namazda)?.resim)
+        // İkindi gündüzü değiştirmez: uyanma akşama kurulur; yatsıdan sonra an biter.
+        assertEquals(v[3], GununAyetiKurallari.sonrakiUyanmaMs(y, v[1], namazda))
+        assertEquals(v[4], GununAyetiKurallari.sonrakiUyanmaMs(y, v[3], namazda))
+        assertEquals(t + 800 * dk, GununAyetiKurallari.sonrakiUyanmaMs(y, v[4], namazda))
     }
 
     @Test

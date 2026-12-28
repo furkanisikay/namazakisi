@@ -161,11 +161,14 @@ kilit_karesi() {
 # yazilip uygulamanin kendi "durum degisti" alicisi cagrilir; cuma, iftar ve bayram icin cihaz o
 # gune alinir ve uygulama acilir (pencereleri JS yazar).
 duvar_an_kareleri() {
-  local bitis an yazi
+  local bitis an ad saat yazi
   adb root >/dev/null 2>&1 || true
   adb wait-for-device
   adb reverse tcp:8081 tcp:8081 || true
-  for an in namazda camide; do
+  # ad:saat (Istanbul, aralik sonu): sahnenin isigi vakte gore degisir.
+  for ad in namazda:1330 namazda-imsak:0730 namazda-aksam:1800 namazda-yatsi:2030 camide:1330 camide-gece:2030; do
+    saat="${ad#*:}"; ad="${ad%%:*}"; an="${ad%%-*}"
+    saat_kur "$(TZ=Europe/Istanbul date +%m%d)$saat$(TZ=Europe/Istanbul date +%Y)"
     bitis=$(( ($(adb shell date +%s | tr -d '\r') + 1800) * 1000 ))
     adb shell am force-stop "$PAKET"
     if [ "$an" = "namazda" ]; then
@@ -181,11 +184,11 @@ duvar_an_kareleri() {
     fi
     adb shell am broadcast --include-stopped-packages -a "$PAKET.SAAT_DURUMU" -n "$PAKET/.wear.SaatDurumAlicisi" || true
     sleep 12
-    kilit_karesi "$1/71-duvar-an-$an.png"
+    kilit_karesi "$1/71-duvar-an-$ad.png"
+    adb shell am force-stop "$PAKET"
+    adb shell run-as "$PAKET" rm -f shared_prefs/namazakisi_cami.xml shared_prefs/namazakisi_namaz_modu.xml
   done
-  adb shell am force-stop "$PAKET"
-  adb shell run-as "$PAKET" rm -f shared_prefs/namazakisi_cami.xml shared_prefs/namazakisi_namaz_modu.xml
-  for an in cuma:010813102027 cikis:010814102027 iftar:021519002027 bayram:030909302027; do
+  for an in cuma:010813102027 cikis:010814102027 iftar:021519002027 bayram-imsak:030906302027 bayram:030909302027; do
     saat_kur "${an#*:}"
     adb shell am force-stop "$PAKET"
     adb shell monkey -p "$PAKET" -c android.intent.category.LAUNCHER 1 >/dev/null

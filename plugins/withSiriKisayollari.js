@@ -57,11 +57,9 @@ const FONT_KAYNAKLARI = {
 const ANA_FONTLAR = Object.keys(FONT_KAYNAKLARI);
 
 /** Duvar kagidinin ozel an sahneleri (tek kaynak `assets/duvar-anlar/`); Swift `DuvarCizici.anCiz` okur. */
+const AN_DIZINI = path.join(__dirname, '..', 'assets', 'duvar-anlar');
 const AN_RESIMLERI = Object.fromEntries(
-  ['namazda', 'camide', 'cuma', 'iftar', 'bayram'].map((ad) => [
-    `duvar-an-${ad}.webp`,
-    path.join(__dirname, '..', 'assets', 'duvar-anlar', `${ad}.webp`),
-  ]),
+  fs.readdirSync(AN_DIZINI).filter((ad) => ad.endsWith('.webp')).map((ad) => [`duvar-an-${ad}`, path.join(AN_DIZINI, ad)]),
 );
 /** Ana hedefin Resources fazina kopyalanan her sey (ad → kaynak). */
 const KAYNAKLAR = { ...FONT_KAYNAKLARI, ...AN_RESIMLERI };

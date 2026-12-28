@@ -273,13 +273,17 @@ object GununAyetiKurallari {
      * Ayet yüzeylerinin TEK alarmının zamanı: bir sonraki gün sınırı; duvar kâğıdı açık, zemin bir
      * vakit göğü ve `vakteUysun` ise bir sonraki gök sınırı da (hangisi önceyse). Gece yarısından
      * sonra geçerli kayıt dünündür: onun gök sınırı kalmamıştır, ertesi imsak zaten gün sınırıdır.
-     * Anlar açıksa bir sonraki an sınırı da (pencere başı/sonu, camide ya da namaz modunun bitişi).
+     * Anlar açıksa bir sonraki an sınırı da (pencere başı/sonu, camide ya da namaz modunun bitişi)
+     * ve sürmekte olan sahnenin ışığının değişeceği vakit.
      */
     fun sonrakiUyanmaMs(yuk: GununAyetiYuku, simdiMs: Long, durum: NativeAnDurumu = NativeAnDurumu()): Long? {
         val gunVeGok = gunVeGokSiniriMs(yuk, simdiMs)
         if (!yuk.duvar.acik || !yuk.duvar.an.acik) return gunVeGok
-        val an = DuvarAnlari.sonrakiSinir(simdiMs, yuk.anlar.pencereler, durum) ?: return gunVeGok
-        return if (gunVeGok == null) an else minOf(gunVeGok, an)
+        return listOfNotNull(
+            gunVeGok,
+            DuvarAnlari.sonrakiSinir(simdiMs, yuk.anlar.pencereler, durum),
+            DuvarAnlari.sonrakiIsikMs(yuk, simdiMs, durum),
+        ).minOrNull()
     }
 
     private fun gunVeGokSiniriMs(yuk: GununAyetiYuku, simdiMs: Long): Long? {
@@ -363,7 +367,7 @@ object GununAyetiKurallari {
     ): String {
         val f = ayar.foto
         val zemin = when {
-            an != null -> "an:${an.an.resim}:" + if (ayar.an.durum) an.durum else "-"
+            an != null -> "an:${an.resim}:" + if (ayar.an.durum) an.durum else "-"
             ayar.zemin == DuvarZemini.PALET -> "palet:" + Integer.toHexString(ayar.paletRenk)
             ayar.zemin.duzMu -> ayar.zemin.kod
             ayar.zemin.gok != null && gok != null && sahne != null -> "gok:${gok.kod}:${DuvarTasarimi.sahneOzeti(sahne)}"
