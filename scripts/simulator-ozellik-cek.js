@@ -437,6 +437,11 @@ async function sahurdaAc(dk) {
     await bolum('dunya kutulari', async () => {
         // Kutunun saat yazisi cihazin saat dilimindedir; simulator onu makineden alir.
         execFileSync('sudo', ['systemsetup', '-settimezone', 'Europe/Istanbul'], { stdio: 'inherit' });
+        // Kare her kosuda ayni sahneyi gostersin: ikindi vakti.
+        const saat = (...a) => execFileSync('sudo', a, { stdio: 'inherit' });
+        saat('systemsetup', '-setusingnetworktime', 'off');
+        const gun = execFileSync('date', ['+%m%d'], { encoding: 'utf8' }).trim();
+        saat('date', `${gun}1630`);
         await temizAcilis('kildim');
         await bekle(20000);
         const uygulama = s.simctl('get_app_container', UDID, BUNDLE, 'app').trim();
@@ -448,7 +453,10 @@ async function sahurdaAc(dk) {
         execFileSync('python3', [path.join(__dirname, 'simulator-kutu-yerlestir.py'), kayit, BUNDLE, kimlik, 'NamazDunyaWidget'], { stdio: 'inherit' });
         s.simctl('boot', UDID);
         s.simctl('bootstatus', UDID, '-b');
-        s.simctl('status_bar', UDID, 'override', '--time', '09:41', '--batteryState', 'charged', '--batteryLevel', '100');
+        s.simctl('status_bar', UDID, 'override', '--time', '09:41', '--batteryState', 'charged', '--batteryLevel', '100', '--cellularBars', '4', '--wifiBars', '3');
+        // Yeniden acilan simulatore eski baglanti gecmez.
+        execFileSync('idb', ['kill'], { stdio: 'inherit' });
+        execFileSync('idb', ['connect', UDID], { stdio: 'inherit' });
         // Acilistan sonra kutu ilk kez cizilir; yuk dusene kadar bos durabilir.
         for (let i = 0; i < 12 && !yaziBul(/kıldım/i); i++) await bekle(15000);
         cek('71-dunya-buyuk-orta');
@@ -462,6 +470,12 @@ async function sahurdaAc(dk) {
         s.idb('ui', 'tap', ...dugme);
         await bekle(20000);
         cek('74-dunya-kildim');
+    });
+
+    // Ayri bolum: ustteki yarida dusse de makinenin saati duzelir (kareler yuklenebilsin).
+    await bolum('dunya kutulari', async () => {
+        execFileSync('sudo', ['sntp', '-sS', 'time.apple.com'], { stdio: 'inherit' });
+        execFileSync('sudo', ['systemsetup', '-setusingnetworktime', 'on'], { stdio: 'inherit' });
     });
 
     const kareler = fs.readdirSync(cikis).filter((f) => /\.png$/i.test(f)).sort();

@@ -310,13 +310,13 @@ private struct DunyaGorunumu: View {
                 } else if let v = girdi.hal?.kilinan {
                     Text(girdi.metin(v.vakit).kilindi)
                         .foregroundStyle(DunyaRenk.kilindi)
-                    Text(girdi.veri?.dua ?? "")
+                        .golgeli()
+                    Text(girdi.veri?.dua ?? "").golgeli()
                 }
             }
             .font(YaziTipi.boy(14, agirlik: .bold))
             .lineLimit(1)
             .minimumScaleFactor(0.6)
-            .golgeli()
         }
         .padding(EdgeInsets(top: 14, leading: 16, bottom: 0, trailing: 14))
     }

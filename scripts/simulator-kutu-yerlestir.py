@@ -31,8 +31,8 @@ def kutu(ornek, boy, uygulama, eklenti, tur):
         oge["uniqueIdentifier"] = str(uuid.uuid4()).upper()
     kayit["elements"] = [oge]
     kayit["gridSize"] = boy
-    if "uniqueIdentifier" in kayit:
-        kayit["uniqueIdentifier"] = str(uuid.uuid4()).upper()
+    # Ayni kimlikli ikinci kutuyu SpringBoard atar.
+    kayit["displayIdentifier"] = str(uuid.uuid4()).upper()
     return kayit
 
 
