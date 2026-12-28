@@ -5,6 +5,11 @@ Bu dosyada projenin tüm önemli değişiklikleri belgelenmiştir.
 Format [Keep a Changelog](https://keepachangelog.com/tr/1.0.0/) standardına dayanmaktadır.
 [Semantik Sürümleme](https://semver.org/lang/tr/) kullanılmaktadır.
 
+## [0.89.1] - 2026-12-28
+
+### Düzeltildi
+- [duvar] kilit ekranı sahnelerinin ışığı vakte uyuyor (#459)
+
 ## [0.89.0] - 2026-12-27
 
 ### Eklendi
