@@ -18,6 +18,8 @@ data class KuyrukOgesi(
     val vakit: String,
     val kaynak: String,
     val deneme: Int,
+    /** Basış anı (epoch ms); 0 = bilinmiyor (güncelleme öncesi öğe). */
+    val ms: Long = 0,
 )
 
 object KildimKuyruguKurallari {
@@ -52,11 +54,13 @@ object KildimKuyruguKurallari {
      * (üye anahtarı) çözüldükten SONRA JS yazar (`WearSenkronModulu.cihazdanKildimEkle`).
      */
     const val KAYNAK_CIHAZ = "cihaz"
+    /** Gerçek alarm ekranındaki "Kıldım" (`alarm/MuhafizAlarmEylemleri`); iPhone aynı adı yazar. */
+    const val KAYNAK_ALARM = "alarm"
     /** Liste üç dilde ikizdir: JS `core/kildim/kildimKaynaklari.ts`, Swift `SiriDeposu.kaynaklar`;
      *  ortak fikstür `src/test/resources/kildim-kaynaklari.json`. */
     val KAYNAKLAR = setOf(
         KAYNAK_WEAR, KAYNAK_WIDGET, KAYNAK_KUTU, KAYNAK_KISAYOL, KAYNAK_SAYAC, KAYNAK_BILDIRIM,
-        KAYNAK_OTOMASYON, KAYNAK_ASISTAN, KAYNAK_CIHAZ,
+        KAYNAK_OTOMASYON, KAYNAK_ASISTAN, KAYNAK_CIHAZ, KAYNAK_ALARM,
     )
 
     private val GECERLI_VAKITLER = setOf("imsak", "ogle", "ikindi", "aksam", "yatsi")
@@ -70,11 +74,11 @@ object KildimKuyruguKurallari {
      * (ilk kaynak korunur, deneme sayacı sıfırlanmaz). Bilinmeyen kaynak
      * `wear`'a düşmez, reddedilir: kaynağı uydurmak tanıyı yanıltırdı.
      */
-    fun ekle(liste: List<KuyrukOgesi>, tarih: String?, vakit: String?, kaynak: String): List<KuyrukOgesi>? {
+    fun ekle(liste: List<KuyrukOgesi>, tarih: String?, vakit: String?, kaynak: String, simdiMs: Long = 0): List<KuyrukOgesi>? {
         if (!gecerliMi(tarih, vakit) || kaynak !in KAYNAKLAR) return null
         val id = kildimKimligi(tarih!!, vakit!!)
         if (liste.any { it.id == id }) return liste
-        return liste + KuyrukOgesi(id, tarih, vakit, kaynak, 0)
+        return liste + KuyrukOgesi(id, tarih, vakit, kaynak, 0, simdiMs)
     }
 
     fun tamamlandi(liste: List<KuyrukOgesi>, id: String): List<KuyrukOgesi> = liste.filter { it.id != id }

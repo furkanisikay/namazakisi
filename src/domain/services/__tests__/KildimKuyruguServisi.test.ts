@@ -67,15 +67,15 @@ describe('bekleyenleriIsle', () => {
     it('her kaynaktan öğeyi bildirim "Kıldım" gövdesinden işler, sonra widget ve saati tazeler', async () => {
         modul.bekleyenleriAl.mockResolvedValue(
             JSON.stringify([
-                { id: 'a', tarih: bugunuAl(), vakit: 'ogle', kaynak: 'widget' },
+                { id: 'a', tarih: bugunuAl(), vakit: 'ogle', kaynak: 'widget', ms: 1000 },
                 { id: 'b', tarih: bugunuAl(), vakit: 'ikindi', kaynak: 'qs' },
                 { id: 'c', tarih: bugunuAl(), vakit: 'aksam' }, // eski saat öğesi: kaynaksız
             ])
         );
         await servis.bekleyenleriIsle();
-        expect(mockKuyruktanKildim).toHaveBeenNthCalledWith(1, 'ogle', bugunuAl());
-        expect(mockKuyruktanKildim).toHaveBeenNthCalledWith(2, 'ikindi', bugunuAl());
-        expect(mockKuyruktanKildim).toHaveBeenNthCalledWith(3, 'aksam', bugunuAl());
+        expect(mockKuyruktanKildim).toHaveBeenNthCalledWith(1, 'ogle', bugunuAl(), 'widget', new Date(1000));
+        expect(mockKuyruktanKildim).toHaveBeenNthCalledWith(2, 'ikindi', bugunuAl(), 'qs', undefined);
+        expect(mockKuyruktanKildim).toHaveBeenNthCalledWith(3, 'aksam', bugunuAl(), 'wear', undefined);
         expect(modul.tamamlandi).toHaveBeenCalledTimes(3);
         // Headless bağlamda dinleyici kurulmamış olabilir → AÇIKÇA tazelenir.
         expect(mockKilinanlariYaz).toHaveBeenCalledTimes(1);
@@ -134,7 +134,7 @@ describe('bekleyenleriIsle', () => {
             kopru.siriKildimKuyrugu.mockReturnValue(null);
         }
         expect(modul.bekleyenleriAl).not.toHaveBeenCalled();
-        expect(mockKuyruktanKildim).toHaveBeenCalledWith('imsak', bugunuAl());
+        expect(mockKuyruktanKildim).toHaveBeenCalledWith('imsak', bugunuAl(), 'siri', undefined);
         expect(siri.tamamlandi).toHaveBeenCalledWith('s1');
         expect(mockKilinanlariYaz).toHaveBeenCalledTimes(1);
     });
@@ -172,7 +172,7 @@ describe('nafile kuyruğu (issue #273, native NafileKildimIsleyici)', () => {
             JSON.stringify([{ id: '2026-10-12_teheccud', tarih: '2026-10-12', tur: 'teheccud' }])
         );
         await servis.bekleyenleriIsle();
-        expect(mockKuyruktanKildim).toHaveBeenCalledWith('ogle', bugunuAl());
+        expect(mockKuyruktanKildim).toHaveBeenCalledWith('ogle', bugunuAl(), 'wear', undefined);
         expect(mockNafileKildim).toHaveBeenCalledWith('2026-10-12', 'teheccud');
     });
 
@@ -213,13 +213,13 @@ describe('simdikiVaktiKildim (namazakisi://kildim)', () => {
         konumKur();
         const sonuc = await servis.simdikiVaktiKildim(an('ogle', bugunuAl()) + 60_000);
         expect(sonuc).toEqual({ tur: 'isaretlendi', vakitAdi: NamazAdi.Ogle });
-        expect(mockKuyruktanKildim).toHaveBeenCalledWith('ogle', bugunuAl());
+        expect(mockKuyruktanKildim).toHaveBeenCalledWith('ogle', bugunuAl(), 'kisayol');
     });
 
     it("sabah vakti kayda 'imsak' olarak gider", async () => {
         konumKur();
         await servis.simdikiVaktiKildim(an('sabah', bugunuAl()) + 60_000);
-        expect(mockKuyruktanKildim).toHaveBeenCalledWith('imsak', bugunuAl());
+        expect(mockKuyruktanKildim).toHaveBeenCalledWith('imsak', bugunuAl(), 'kisayol');
     });
 
     it('zaten kılınmışsa yeniden yazmaz (yalnız işaretler, geri almaz)', async () => {
@@ -248,7 +248,7 @@ describe('simdikiVaktiKildim (namazakisi://kildim)', () => {
         expect(mockKuyruktanKildim).not.toHaveBeenCalled();
         if (d.tur !== 'aday') throw new Error('aday bekleniyordu');
         expect(await servis.adayiIsaretle(d, simdi)).toEqual({ tur: 'isaretlendi', vakitAdi: NamazAdi.Ogle });
-        expect(mockKuyruktanKildim).toHaveBeenCalledWith('ogle', bugunuAl());
+        expect(mockKuyruktanKildim).toHaveBeenCalledWith('ogle', bugunuAl(), 'kisayol');
     });
 
     it('onay beklerken vakit değiştiyse işaretlemez', async () => {

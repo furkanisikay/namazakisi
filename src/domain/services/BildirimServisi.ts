@@ -15,6 +15,7 @@ import { bildirimKategorileriniKaydet } from './bildirimKategorileri';
 import { VAKIT_ADINDAN_KAZAYA, isoGunMu, type KazaVakti } from '../../core/kaza/kazaHareketi';
 import { metin } from '../../core/dil/aktifDil';
 import { localKazayaBorcEkle } from '../../data/local/LocalKazaServisi';
+import { hatirlatmaIziniYaz } from './HatirlatmaIziServisi';
 
 /**
  * Vakit adi donusturme - ArkaplanMuhafizServisi'nin kullandigi format ile NamazAdi enum arasinda
@@ -337,7 +338,7 @@ export class BildirimServisi {
     // "Kildim" aksiyonuna mi tiklandi?
     if (actionIdentifier === BILDIRIM_SABITLERI.AKSIYONLAR.KILDIM) {
       try {
-        await this.kildimAksiyonunuIsle(data.vakit, data.tarih);
+        await this.kildimAksiyonunuIsle(data.vakit, data.tarih, 'bildirim');
         // Basariyla islendikten sonra tekrar islemeyi engelle
         await islendi();
       } catch (error) {
@@ -406,7 +407,7 @@ export class BildirimServisi {
     }
     const tarih = kalan.slice(0, ayrac);
     const vakit = kalan.slice(ayrac + 1);
-    await this.kildimAksiyonunuIsle(vakit, tarih);
+    await this.kildimAksiyonunuIsle(vakit, tarih, 'sayac');
   }
 
   /**
@@ -418,17 +419,18 @@ export class BildirimServisi {
    * YUKARI iletilir; kuyruk ogeyi birakip deneme sayacini artirir.
    */
   public async saattenKildimIsle(vakit: string, tarih: string): Promise<void> {
-    await this.kildimAksiyonunuIsle(vakit, tarih);
+    await this.kildimAksiyonunuIsle(vakit, tarih, 'camideyim');
   }
 
   /**
    * Ortak "Kıldım" kuyruğundan gelen istek (issue #275/#276): Wear saati, ana ekran
    * widget'ı, hızlı ayarlar kutusu, kısayol, `namazakisi://kildim` derin bağlantısı.
    * Bildirimdeki "Kıldım" ile BİREBİR aynı gövde; hata YUKARI iletilir (kuyruk
-   * öğeyi bırakıp deneme sayacını artırır).
+   * öğeyi bırakıp deneme sayacını artırır). `an`: basış anı; kuyruk dakikalar sonra
+   * boşalabilir, geç işaret ve iz kararı ona göre verilir.
    */
-  public async kuyruktanKildimIsle(vakit: string, tarih: string): Promise<void> {
-    await this.kildimAksiyonunuIsle(vakit, tarih);
+  public async kuyruktanKildimIsle(vakit: string, tarih: string, kaynak: string, an?: Date): Promise<void> {
+    await this.kildimAksiyonunuIsle(vakit, tarih, kaynak, an);
   }
 
   /**
@@ -437,7 +439,9 @@ export class BildirimServisi {
    */
   private async kildimAksiyonunuIsle(
     vakit: string | undefined,
-    tarih: string | undefined
+    tarih: string | undefined,
+    kaynak: string,
+    an?: Date
   ): Promise<void> {
     if (!vakit || !tarih) {
       Logger.error('BildirimServisi', 'Vakit veya tarih eksik');
@@ -453,7 +457,7 @@ export class BildirimServisi {
       }
 
       // Namaz durumunu guncelle
-      await LocalNamazServisi.localNamazDurumunuGuncelle(tarih, namazAdi, true);
+      await LocalNamazServisi.localNamazDurumunuGuncelle(tarih, namazAdi, true, undefined, an, kaynak);
       Logger.info('BildirimServisi', `Namaz kilindi: ${namazAdi} (${tarih})`);
 
       // Presentation katmanini bilgilendir (UI guncellemesi icin)
@@ -500,6 +504,7 @@ export class BildirimServisi {
   private async vakitBildirimleriniKapat(vakit: string, tarih: string): Promise<void> {
     try {
       const mevcutBildirimler = await Notifications.getPresentedNotificationsAsync();
+      await hatirlatmaIziniYaz(mevcutBildirimler);
       // Timezone-safe: gunEkle YYYY-MM-DD string uzerinde calisir, new Date() UTC sorununa yol acmaz
       const dunStr = gunEkle(tarih, -1);
 
@@ -531,6 +536,7 @@ export class BildirimServisi {
   public async sunulanEskiMuhafizBildirimleriniTemizle(): Promise<void> {
     try {
       const mevcutBildirimler = await Notifications.getPresentedNotificationsAsync();
+      await hatirlatmaIziniYaz(mevcutBildirimler);
 
       // Muhafiz bildirimlerini gosterim grubuna gore grupla (yatis/muhasebe KENDI grubunda)
       const vakitGruplari = new Map<string, Array<{ id: string; date: number }>>();

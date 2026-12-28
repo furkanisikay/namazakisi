@@ -582,3 +582,30 @@ describe('LocalNamazServisi — geç işaret (gün, ertesi gün öğle girince k
     ]);
   });
 });
+
+describe('LocalNamazServisi — işaretleme izi', () => {
+  beforeEach(async () => {
+    await AsyncStorage.clear();
+  });
+  const defter = async () => JSON.parse((await AsyncStorage.getItem(DEPOLAMA_ANAHTARLARI.KILDIM_IZI)) ?? 'null');
+  const gun = '2026-12-28';
+  const an = (saat: number) => new Date(2026, 11, 28, saat);
+
+  it('an ve kaynak yazılır, cemaat değişimi ilk anı ezmez, geri alınca silinir', async () => {
+    await localNamazDurumunuGuncelle(gun, NamazAdi.Ogle, true, undefined, an(13), 'bildirim');
+    await localNamazDurumunuGuncelle(gun, NamazAdi.Ogle, true, true, an(17));
+    expect(await defter()).toEqual({ [gun]: { [NamazAdi.Ogle]: { an: an(13).getTime(), kaynak: 'bildirim' } } });
+    await localNamazDurumunuGuncelle(gun, NamazAdi.Ogle, false);
+    expect(await defter()).toEqual({});
+  });
+
+  it('toplu işaret önceden kılınanın izini korur; iz gün kaydına karışmaz', async () => {
+    await localNamazDurumunuGuncelle(gun, NamazAdi.Ogle, true, undefined, an(13), 'widget');
+    await localTumNamazlariGuncelle(gun, true);
+    const d = await defter();
+    expect(d[gun][NamazAdi.Ogle].kaynak).toBe('widget');
+    expect(d[gun][NamazAdi.Yatsi].kaynak).toBe('toplu');
+    const kayit = JSON.parse((await AsyncStorage.getItem(`${DEPOLAMA_ANAHTARLARI.NAMAZ_GUN_ONEK}${gun}`))!);
+    expect(Object.values(kayit).every((v) => typeof v === 'boolean')).toBe(true);
+  });
+});

@@ -74,10 +74,10 @@ export const namazlariYukle = createAsyncThunk(
 export const namazDurumunuDegistir = createAsyncThunk(
   'namaz/namazDurumunuDegistir',
   async (
-    { tarih, namazAdi, tamamlandi, cemaatle }:
-      { tarih: string; namazAdi: NamazAdi; tamamlandi: boolean; cemaatle?: boolean }
+    { tarih, namazAdi, tamamlandi, cemaatle, kaynak }:
+      { tarih: string; namazAdi: NamazAdi; tamamlandi: boolean; cemaatle?: boolean; kaynak?: string }
   ) => {
-    const yanit = await LocalNamazServisi.localNamazDurumunuGuncelle(tarih, namazAdi, tamamlandi, cemaatle);
+    const yanit = await LocalNamazServisi.localNamazDurumunuGuncelle(tarih, namazAdi, tamamlandi, cemaatle, undefined, kaynak);
     return { tarih, namazAdi, tamamlandi, cemaatle, gec: yanit?.veri?.gec === true };
   }
 );
