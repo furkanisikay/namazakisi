@@ -203,9 +203,15 @@ async function sahurdaAc(dk) {
         s.idb('ui', 'button', 'HOME');
     });
     await bolum('koc onerileri', async () => {
+        // Uygulama Istanbul diliminde kalir (`Etc/GMT` dilimi cihazda etkisiz kaldi); oneri gunu tutsun diye
+        // bu bolum Istanbul'da 06:00'dan SONRA kosmali, yoksa kaydirilan yerin gunu takvimin gerisinde kalir.
+        process.env.TZ = process.env.SIMCTL_CHILD_TZ = 'Europe/Istanbul';
+        try {
+            s.simctl('status_bar', UDID || 'booted', 'clear');
+        } catch {
+            /* yalniz gorunen saat */
+        }
         const yer = imsagaKalanYer(-1, 'asr');
-        process.env.TZ = yer.dilim;
-        process.env.SIMCTL_CHILD_TZ = yer.dilim;
         // Ikindi bir dakika once girdi; oneri vakit girdikten bes dakika sonra duser.
         await temizAcilis('kocsesli', ['--boylam', String(yer.lng)]);
         await bekle(5000);
@@ -224,7 +230,7 @@ async function sahurdaAc(dk) {
             cek('38-koc-sesli-kuruldu');
         }
         // Simulatorun saati ileri alinamaz: aksam bildirimi elle dusurulur, pencere gercektir.
-        await temizAcilis('kocsabah', ['--boylam', String(yer.lng)]);
+        await temizAcilis('kocsabah', ['--boylam', '28.9784']);
         s.idb('ui', 'button', 'HOME');
         await bekle(2000);
         const yuk = path.join(cikis, 'agac', 'koc-sabah.json');
@@ -237,7 +243,7 @@ async function sahurdaAc(dk) {
         s.idb('ui', 'tap', '220', '95');
         await bekle(9000);
         cek('38-koc-sabah-pencere');
-        await temizAcilis('kockutu', ['--boylam', String(yer.lng)]);
+        await temizAcilis('kockutu', ['--boylam', '28.9784']);
         await ayarlaraGit();
         cek('38-koc-kutu');
     });
