@@ -1,0 +1,235 @@
+/**
+ * Koçun önerisinin penceresi: bildirime dokununca açılır. Önerilen özellik buradan tek dokunuşla
+ * açılır, açıldıktan sonra aynı pencereden kapanır.
+ *
+ * Alarmın ve sesli okumanın ne yaptığını (sessizde çalar, yüksek sesle söyler) pencere kendisi
+ * yazdığı için birincil düğme ortak rızadır (`useGenelRiza`); ayrı onay penceresi açılmaz.
+ */
+import * as React from 'react';
+import { Animated, Easing, Image, Modal, Platform, Pressable, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import FontAwesome5 from '@expo/vector-icons/FontAwesome5';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { bicim } from '../../../core/dil/aktifDil';
+import { dakikaKisa } from '../../../core/dil/sure';
+import type { KocOneriId } from '../../../core/koc/oneriHafizasi';
+import { girisYonluMu, ilkSesliOkuma, sesliAcikMi, sesliOkumayiAc, sesliOkumayiKapat } from '../../../core/koc/oneriler';
+import { ilkSabahAlarmi } from '../../../core/koc/sabahAlarmiOnerisi';
+import { sabahAlarminiAc, sabahAlarminiKapat, vaktinYonunuDegistir } from '../../../core/muhafiz/matrisIslemleri';
+import type { MuhafizMatrisi, MuhafizVakti } from '../../../core/muhafiz/matrisTipleri';
+import { muhafizMatrisiniCoz } from '../../../core/muhafiz/motorAdaptoru';
+import { NAFILE_ADLARI } from '../../../core/nafile/nafileTipleri';
+import { useRenkler } from '../../../core/theme';
+import { bugunuAl } from '../../../core/utils/TarihYardimcisi';
+import { kocOnerisiKabulEdildi } from '../../../domain/services/KocOneriServisi';
+import { useAlarmIzinleri } from '../../hooks/useAlarmIzinleri';
+import { useDonanimGeriTusu } from '../../hooks/useDonanimGeriTusu';
+import { useGenelRiza } from '../../hooks/useGenelRiza';
+import { useHareketAzalt } from '../../hooks/useHareketAzalt';
+import { useMetin } from '../../hooks/useMetin';
+import { useMuhafizPlanlama } from '../../hooks/useMuhafizPlanlama';
+import { useAppDispatch, useAppSelector } from '../../store/hooks';
+import { HATIRLATMA_PRESETLERI, matrisiGuncelle } from '../../store/muhafizSlice';
+import { nafileAyariniGuncelle } from '../../store/nafileSlice';
+
+export interface KocPenceresiOnerisi {
+    id: Exclude<KocOneriId, 'kildimDugmesi' | 'kutu'>;
+    vakit: MuhafizVakti;
+}
+
+const saatYaz = (t: Date) => `${String(t.getHours()).padStart(2, '0')}:${String(t.getMinutes()).padStart(2, '0')}`;
+
+const RESIMLER = {
+    imsak: require('../../../../assets/bildirim/imsak.jpg'),
+    kusluk: require('../../../../assets/bildirim/kusluk.jpg'),
+    ogle: require('../../../../assets/bildirim/ogle.jpg'),
+    ikindi: require('../../../../assets/bildirim/ikindi.jpg'),
+    aksam: require('../../../../assets/bildirim/aksam.jpg'),
+    yatsi: require('../../../../assets/bildirim/yatsi.jpg'),
+} as const;
+const IKONLAR = { sabahAlarmi: 'bell', sesliOkuma: 'volume-up', erkenHatirlatma: 'clock', kusluk: 'sun' } as const;
+
+/** Bildirimin resmi; simge bir kez çalar gibi sallanır. */
+const Sahne: React.FC<{ kuruldu: boolean; resim: number; ikon: string }> = ({ kuruldu, resim, ikon }) => {
+    const renkler = useRenkler();
+    const azalt = useHareketAzalt();
+    const t = React.useRef(new Animated.Value(0)).current;
+    React.useEffect(() => {
+        if (azalt) return;
+        t.setValue(0);
+        const a = Animated.timing(t, { toValue: 1, duration: 900, delay: 250, easing: Easing.linear, useNativeDriver: true });
+        a.start();
+        return () => a.stop();
+    }, [azalt, kuruldu, t]);
+    return (
+        <View style={s.sahne} importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
+            <Image source={resim} style={StyleSheet.absoluteFill as object} resizeMode="cover" />
+            <Animated.View
+                style={[
+                    s.saat,
+                    { backgroundColor: renkler.kartArkaplan },
+                    { transform: [{ rotate: t.interpolate({ inputRange: [0, 0.15, 0.35, 0.55, 0.75, 1], outputRange: ['0deg', '-14deg', '12deg', '-9deg', '5deg', '0deg'] }) }] },
+                ]}
+            >
+                <FontAwesome5 name={kuruldu ? 'check' : ikon} size={26} color={renkler.birincil} solid />
+            </Animated.View>
+        </View>
+    );
+};
+
+const matrisAcik = (o: KocPenceresiOnerisi, m: MuhafizMatrisi): boolean =>
+    o.id === 'sabahAlarmi'
+        ? m.imsak.seviyeler.some((x) => x.kanallar.alarm === true)
+        : o.id === 'sesliOkuma'
+          ? sesliAcikMi(m, o.vakit)
+          : girisYonluMu(m, o.vakit);
+
+function matrisiCevir({ id, vakit }: KocPenceresiOnerisi, m: MuhafizMatrisi, ac: boolean, yogunluk: string): MuhafizMatrisi {
+    if (id === 'sabahAlarmi') return ac ? sabahAlarminiAc(m) : sabahAlarminiKapat(m);
+    if (id === 'sesliOkuma') return ac ? sesliOkumayiAc(m, vakit) : sesliOkumayiKapat(m, vakit);
+    const cikis = HATIRLATMA_PRESETLERI[yogunluk as keyof typeof HATIRLATMA_PRESETLERI] ?? HATIRLATMA_PRESETLERI.normal;
+    return { ...m, [vakit]: vaktinYonunuDegistir(m[vakit], vakit, ac ? 'girisindenItibaren' : 'cikisaDogru', cikis.seviyeler, yogunluk) };
+}
+
+export const KocPenceresi: React.FC<{ oneri: KocPenceresiOnerisi; onKapat: () => void; onTakvim: () => void }> = ({ oneri, onKapat, onTakvim }) => {
+    const renkler = useRenkler();
+    const metinler = useMetin();
+    const alt = useSafeAreaInsets().bottom;
+    const dispatch = useAppDispatch();
+    const muhafiz = useAppSelector((d) => d.muhafiz);
+    const nafile = useAppSelector((d) => d.nafile);
+    const koordinatlar = useAppSelector((d) => d.konum.koordinatlar);
+    const sayacAyarlari = useAppSelector((d) => d.vakitSayac.ayarlar);
+    const matris = React.useMemo(() => muhafizMatrisiniCoz(muhafiz), [muhafiz]);
+    const { planlamayiKuyrugaAl } = useMuhafizPlanlama({ aktif: muhafiz.aktif, matris, koordinatlar, sayacAyarlari });
+    const izinler = useAlarmIzinleri(oneri.id === 'sabahAlarmi', Platform.OS === 'ios' ? 'ios' : 'android');
+    const riza = useGenelRiza();
+    const [izinYok, setIzinYok] = React.useState(false);
+
+    // Bildirimden soğuk açılışta ayarlar henüz okunmamıştır (`aktif: false` başlangıç hâli): varsayılan
+    // matris üzerine yazılırsa kişinin ayarı silinir. Öneri zaten yalnız muhafız açıkken gelir.
+    const kusluk = oneri.id === 'kusluk';
+    const hazir = kusluk ? nafile.yuklendi : muhafiz.aktif;
+    useDonanimGeriTusu(hazir, onKapat);
+
+    const kuruldu = kusluk ? nafile.ayarlar.hatirlatmalar.kusluk.aktif : matrisAcik(oneri, matris);
+
+    /** İlk çalacağı ya da söyleyeceği an; kapalı hâli açılmış gibi hesaplanır. */
+    const ilk = React.useMemo(() => {
+        const simdi = new Date();
+        if (oneri.id === 'sabahAlarmi') {
+            const a = ilkSabahAlarmi(sabahAlarminiKapat(matris), koordinatlar, simdi);
+            return a && { gun: a.gun, an: a.alarm, son: a.gunes };
+        }
+        if (oneri.id !== 'sesliOkuma') return null;
+        const o = ilkSesliOkuma(sesliAcikMi(matris, oneri.vakit) ? matris : sesliOkumayiAc(matris, oneri.vakit), oneri.vakit, koordinatlar, simdi);
+        return o && { gun: o.gun, an: o.an, son: o.cikis };
+    }, [oneri, matris, koordinatlar]);
+
+    if (!hazir) return null;
+
+    const cevir = (ac: boolean) => {
+        if (kusluk) {
+            void dispatch(nafileAyariniGuncelle({ gosterge: { kusluk: ac }, hatirlatmalar: { kusluk: { aktif: ac } } }));
+            return;
+        }
+        dispatch(matrisiGuncelle(matrisiCevir(oneri, matris, ac, muhafiz.yogunluk)));
+        // Kapatınca pencere açık kalır: aynı anda sökülse planlayıcı yeni matrisi görmez, eski plan çalardı.
+        planlamayiKuyrugaAl();
+    };
+    const kur = async () => {
+        if (oneri.id === 'sabahAlarmi') {
+            if (Platform.OS === 'ios' ? (await izinler.izinIste(false)) !== 'izinli' : izinler.tamAlarm === false) {
+                setIzinYok(true);
+                return;
+            }
+            riza.ver({ alarmOnayi: true });
+        }
+        if (oneri.id === 'sesliOkuma') riza.ver({ sesliOnayi: true });
+        cevir(true);
+        void kocOnerisiKabulEdildi(oneri.id, bugunuAl());
+    };
+
+    const k = metinler.koc;
+    const m = k[oneri.id];
+    const izinAc = () => void (Platform.OS === 'ios' ? izinler.ayariAc() : izinler.tamAlarmAyariAc()).then(() => setIzinYok(false));
+    const kurEtiketi = 'kur' in m ? m.kur : metinler.muhafizAyar.sesliOnay.acin;
+    const [etiket, eylem] = kuruldu
+        ? [metinler.seri.paylasim.tamam, onKapat]
+        : izinYok
+          ? [metinler.cihaz.eylemEtiketleri.alarmIzni, izinAc]
+          : [kurEtiketi, () => void kur()];
+
+    const satir = ilk
+        ? bicim(m.satir, {
+              gun: ilk.gun === bugunuAl() ? metinler.genel.sekmeler.bugun : metinler.ozelGun.yarin,
+              saat: saatYaz(ilk.an),
+              sure: dakikaKisa(Math.round((ilk.son.getTime() - ilk.an.getTime()) / 60_000)),
+          })
+        : oneri.id === 'erkenHatirlatma' || kusluk
+          ? m.satir
+          : null;
+    const sesli = metinler.muhafizAyar.sesliOnay;
+    const ek =
+        oneri.id === 'sabahAlarmi'
+            ? izinYok && !kuruldu
+                ? metinler.cihaz.durum.tamAlarm
+                : k.sabahAlarmi.ek
+            : oneri.id === 'sesliOkuma'
+              ? Platform.OS === 'ios'
+                  ? sesli.iosSessiz
+                  : sesli.alarmGibi
+              : null;
+    const ikincil = (testID: string, metin: string, onPress: () => void) => (
+        <TouchableOpacity
+            testID={testID}
+            onPress={onPress}
+            activeOpacity={0.7}
+            accessibilityRole="button"
+            className="items-center justify-center mt-1 px-4"
+            style={{ minHeight: 48 }}
+        >
+            <Text className="text-base font-semibold text-center" style={{ color: renkler.metinIkincil }}>{metin}</Text>
+        </TouchableOpacity>
+    );
+
+    return (
+        <Modal visible animationType="fade" transparent statusBarTranslucent onRequestClose={onKapat}>
+            <View style={{ flex: 1, justifyContent: 'flex-end' }}>
+                <Pressable style={[StyleSheet.absoluteFill, { backgroundColor: 'rgba(0,0,0,0.5)' }]} onPress={onKapat} accessible={false} />
+                <View testID="koc-penceresi" style={[s.sayfa, { backgroundColor: renkler.kartArkaplan, paddingBottom: 16 + alt }]}>
+                    <Sahne kuruldu={kuruldu} resim={RESIMLER[kusluk ? 'kusluk' : oneri.vakit]} ikon={IKONLAR[oneri.id]} />
+                    <Text className="text-xl font-bold mt-4" style={{ color: renkler.metin }} accessibilityRole="header">
+                        {kuruldu ? k.kuruldu : bicim(m.baslik, { vakit: metinler.vakit.adlar[oneri.vakit], ad: NAFILE_ADLARI.kusluk })}
+                    </Text>
+                    {satir ? <Text className="text-base mt-1.5" style={{ color: renkler.metin }}>{satir}</Text> : null}
+                    {ek ? (
+                        <Text className="text-sm mt-1" style={{ color: renkler.metinIkincil }} accessibilityLiveRegion="polite">{ek}</Text>
+                    ) : null}
+                    <TouchableOpacity
+                        testID="koc-birincil"
+                        onPress={eylem}
+                        activeOpacity={0.85}
+                        accessibilityRole="button"
+                        className="items-center justify-center rounded-2xl mt-5 px-4 py-3.5"
+                        style={{ backgroundColor: renkler.birincil }}
+                    >
+                        <Text className="text-base font-bold text-center" style={{ color: renkler.birincilMetin }}>{etiket}</Text>
+                    </TouchableOpacity>
+                    {oneri.id === 'erkenHatirlatma'
+                        ? ikincil('koc-takvim', k.erkenHatirlatma.takvim, () => {
+                              onKapat();
+                              onTakvim();
+                          })
+                        : null}
+                    {kuruldu ? ikincil('koc-ikincil', metinler.kaza.temizlik.geriAlin, () => cevir(false)) : ikincil('koc-ikincil', k.gerekYok, onKapat)}
+                </View>
+            </View>
+        </Modal>
+    );
+};
+
+const s = StyleSheet.create({
+    sayfa: { borderTopLeftRadius: 24, borderTopRightRadius: 24, paddingHorizontal: 16, paddingTop: 16, width: '100%', maxWidth: 560, alignSelf: 'center' },
+    sahne: { height: 170, borderRadius: 18, overflow: 'hidden' },
+    saat: { position: 'absolute', right: 18, bottom: 18, width: 60, height: 60, borderRadius: 30, alignItems: 'center', justifyContent: 'center' },
+});

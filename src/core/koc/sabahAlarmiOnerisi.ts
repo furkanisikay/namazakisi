@@ -4,46 +4,23 @@
  * İşaretsiz sabah "kılınmamış" demek değildir. Bu yüzden yalnız öbür vakitleri işaretleyen
  * kişinin sabahları sayılır; hiç işaretlemeyen kişide iz yetmez ve koç susar.
  */
-import type { VakitAdi } from '../types';
 import type { GeceSessizligi } from '../muhafiz/geceSessizligi';
 import { geceBaslangicMs } from '../muhafiz/geceSessizligi';
 import { sabahAlarminiAc } from '../muhafiz/matrisIslemleri';
 import type { MuhafizMatrisi } from '../muhafiz/matrisTipleri';
 import { muhafizVakitleriniHesapla, vakitTeslimAdaylari, type MuhafizKoordinat } from '../muhafiz/muhafizTeslimPlani';
 import { gunEkle } from '../utils/TarihYardimcisi';
+import { isaretsizGunler, type KilinanGunler } from './gecmis';
 import { onerilebilirMi, type KocOneriHafizasi } from './oneriHafizasi';
 
-/** Kaç güne bakılır; yeni kullanıcı da bu süre dolana kadar öneri almaz. */
-export const SABAH_PENCERE_GUN = 14;
 /** Bu kadar sabah işaretsizse önerilir. */
 export const SABAH_ESIGI = 5;
-/** Günün sayılması için işaretli olması gereken öbür vakit sayısı. */
-const OBUR_VAKIT_ESIGI = 2;
 
 const DK = 60_000;
 /** Yatsı girdikten sonra kılacak kadar beklenir. */
 const YATSIDAN_SONRA_MS = 60 * DK;
 const EN_ERKEN_SAAT = 21;
 const SINIRDAN_ONCE_MS = 15 * DK;
-
-export type KilinanGunler = Record<string, readonly VakitAdi[]>;
-
-/** Son iki haftanın işaretsiz sabah sayısı; geçmiş yetmiyorsa 0. */
-export function isaretsizSabahSayisi(g: {
-    /** Sabahı geçmiş son gün. */
-    sonGun: string;
-    kilinanlar: KilinanGunler;
-    ozelGundeMi: (gun: string) => boolean;
-}): number {
-    const ilkGun = gunEkle(g.sonGun, 1 - SABAH_PENCERE_GUN);
-    if (!Object.entries(g.kilinanlar).some(([gun, v]) => gun <= ilkGun && v.length > 0)) return 0;
-    let sayi = 0;
-    for (let gun = ilkGun; gun <= g.sonGun; gun = gunEkle(gun, 1)) {
-        const v = g.kilinanlar[gun] ?? [];
-        if (!v.includes('imsak') && v.length >= OBUR_VAKIT_ESIGI && !g.ozelGundeMi(gun)) sayi++;
-    }
-    return sayi;
-}
 
 export interface SabahAlarmi {
     /** Alarmın ilk çalacağı sabah. */
@@ -98,8 +75,7 @@ export function sabahAlarmiOnerisi(g: {
     const anMs = Math.min(yatsidanSonra, sinirMs - SINIRDAN_ONCE_MS);
     if (anMs <= simdi.getTime()) return null;
 
-    const sabah = isaretsizSabahSayisi({ sonGun: aksam, kilinanlar: g.kilinanlar, ozelGundeMi: g.ozelGundeMi });
-    if (sabah < SABAH_ESIGI) return null;
+    if (isaretsizGunler({ vakit: 'imsak', sonGun: aksam, ...g }).length < SABAH_ESIGI) return null;
     // Alarmın saati bildirimin gittiği andan bakılarak bulunur: bu sabahın alarmı artık geçmiştir.
     const alarm = ilkSabahAlarmi(muhafiz.matris, koordinat, new Date(anMs));
     return alarm && alarm.gun === yarin.tarih ? { ...alarm, an: new Date(anMs), aksam, imsak: yarin.giris } : null;

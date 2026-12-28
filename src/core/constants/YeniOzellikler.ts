@@ -89,6 +89,23 @@ export type YeniOzellikCevirisi = Pick<YeniOzellik, 'baslik' | 'aciklama' | 'det
 
 export const YENI_OZELLIKLER: YeniOzellik[] = [
     {
+        id: 'koc-onerileri',
+        platformlar: ['android', 'ios'],
+        surum: '0.91.0',
+        tarih: '2026-12-28',
+        baslik: 'Vakit kaçınca size göre bir yol önerir',
+        aciklama:
+            'Hangi vaktin neden kaçtığına bakar, işinize yarayacak bir özellik varsa haftada en çok bir kez önerir.',
+        ikon: 'lightbulb',
+        kartGoster: true,
+        detaylar: [
+            'Sabah namazı sık kaçıyorsa alarm, hatırlatma duyulmuyorsa sesli okuma önerir',
+            'Önerilen özelliği tek dokunuşla açar, aynı yerden geri alırsınız',
+            '"Gerek yok" derseniz bir ay sormaz, ikinci kez derseniz o öneri bir daha gelmez',
+            'Öneriler için kullanılan kayıtlar telefonunuzdan çıkmaz',
+        ],
+    },
+    {
         id: 'yaninda-anlar',
         platformlar: ['android', 'ios'],
         surum: '0.88.0',

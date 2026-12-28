@@ -1,0 +1,42 @@
+export const koc = {
+  gerekYok: 'Ɛho nhia',
+  kuruldu: 'Wɔasiesie',
+  sabahAlarmi: {
+    bildirimBaslik: 'Mennyane wo ɔkyena?',
+    bildirimGovde: 'Mia, na wo dɔn no bɛsiesie.',
+    baslik: 'Fa dɔn sɔre Subhi',
+    satir: '{gun} {saat}, {sure} ansa na owia apue.',
+    ek: 'Ɛbɔ sɛ fon no ayɛ komm mpo, na ɛdi mpaebɔ bere akyi.',
+    kur: 'Hyɛ dɔn no',
+  },
+  sesliOkuma: {
+    bildirimBaslik: 'Menka {vakit} dennen nkyerɛ wo?',
+    bildirimGovde: 'Wobɛte sɛ ɛwɔ wo kotokum mpo.',
+    baslik: 'Tie {vakit} dennen',
+    satir: '{gun} {saat}, {sure} ansa na bere no asa.',
+  },
+  erkenHatirlatma: {
+    bildirimBaslik: 'Menka {vakit} ntɛm nkyerɛ wo?',
+    bildirimGovde: 'Ɛyɛ mmerɛw sɛ wode bɛhyɛ adwuma ntam.',
+    baslik: 'Ma {vakit} nkaebɔ mmra ntɛm',
+    satir: 'Ɛba bere a bere no aso, ɛntwɛn awiei.',
+    kur: 'Fa bra anim',
+    takvim: 'Sɛdeɛ me kalenda te',
+  },
+  kildimDugmesi: {
+    bildirimBaslik: 'Ɛho nhia sɛ wubue app no',
+    bildirimGovde: 'Wobɔ mpae wie a, mia me so kyɛ.',
+  },
+  kusluk: {
+    bildirimBaslik: 'Yɛmfa {ad} nka ho?',
+    bildirimGovde: 'Rakaa mmienu, da mfitiase pa.',
+    baslik: 'Ma {ad} nso nya baabi',
+    satir: 'Ɛda adi wo da mu, na wɔkae wo wɔ bere pa mu.',
+    kur: 'Fa ka ho',
+  },
+  kutu: {
+    rozet: 'WO DEƐ',
+    baslik: '“{kildim}” wɔ wo fie skrin so',
+    aciklama: 'Fa widget no ka ho, na fa mia baako hyɛ no nso.',
+  },
+};

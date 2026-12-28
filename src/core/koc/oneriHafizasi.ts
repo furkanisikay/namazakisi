@@ -8,7 +8,8 @@
  */
 import { gunEkle } from '../utils/TarihYardimcisi';
 
-export type KocOneriId = 'sabahAlarmi';
+/** `kutu` bildirim değil, Ayarlar'daki karttır. */
+export type KocOneriId = 'sabahAlarmi' | 'sesliOkuma' | 'erkenHatirlatma' | 'kildimDugmesi' | 'kusluk' | 'kutu';
 
 export interface KocOneriHafizasi {
     /** Önerinin gösterildiği günler (YYYY-MM-DD, eskiden yeniye). */
@@ -41,11 +42,15 @@ export function gosterimEkle(h: KocOneriHafizasi, id: KocOneriId, gun: string): 
     return { ...h, gosterimler: { ...h.gosterimler, [id]: [...eski, gun] } };
 }
 
-/** `gun` günü bu öneri yapılabilir mi? */
-export function onerilebilirMi(h: KocOneriHafizasi, id: KocOneriId, gun: string): boolean {
+/** Önerinin kendi geçmişi izin veriyor mu? (haftalık sınır hariç) */
+export function kendiSirasiMi(h: KocOneriHafizasi, id: KocOneriId, gun: string): boolean {
     if (h.kabuller[id]) return false;
     const kendi = h.gosterimler[id] ?? [];
-    if (kendi.length >= AZAMI_GOSTERIM) return false;
-    if (kendi.some((g) => g > gunEkle(gun, -RET_SUSMA_GUN))) return false;
+    return kendi.length < AZAMI_GOSTERIM && !kendi.some((g) => g > gunEkle(gun, -RET_SUSMA_GUN));
+}
+
+/** `gun` günü bu öneri bildirimi yapılabilir mi? */
+export function onerilebilirMi(h: KocOneriHafizasi, id: KocOneriId, gun: string): boolean {
+    if (!kendiSirasiMi(h, id, gun)) return false;
     return !Object.values(h.gosterimler).flat().some((g) => g > gunEkle(gun, -HAFTALIK_ARA_GUN));
 }

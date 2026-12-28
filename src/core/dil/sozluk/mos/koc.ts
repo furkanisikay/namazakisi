@@ -1,0 +1,42 @@
+export const koc = {
+  gerekYok: 'Pa tɩlae ye',
+  kuruldu: 'Segla',
+  sabahAlarmi: {
+    bildirimBaslik: 'M nek foo beoogo?',
+    bildirimGovde: 'Sɩɩs-y, tɩ f alarmã segle.',
+    baslik: 'Nek-y fagr yĩnga ne alarme',
+    satir: '{gun} {saat}, {sure} sẽn deng wĩntoog puki.',
+    ek: 'A sõwda baa telefõnnã sĩnd n be, n tũud pʋʋsg wakato.',
+    kur: 'Rɩgl-y alarmã',
+  },
+  sesliOkuma: {
+    bildirimBaslik: 'M togs-f {vakit} ne koɛɛga?',
+    bildirimGovde: 'F na n wʋmame baa a be f zɩɩfẽ.',
+    baslik: 'Kelg-y {vakit} ne koɛɛga',
+    satir: '{gun} {saat}, {sure} sẽn deng wakatã saab.',
+  },
+  erkenHatirlatma: {
+    bildirimBaslik: 'M togs-f {vakit} tao-tao?',
+    bildirimGovde: 'Yaa nana ne f kẽes-a tʋʋmdã sʋka.',
+    baslik: '{vakit} tẽegr wa tao-tao',
+    satir: 'A wata wakatã sẽn kẽ, a pa gũud saab ye.',
+    kur: 'Tall-y n deng',
+    takvim: 'M kalãndriyã sẽn yete',
+  },
+  kildimDugmesi: {
+    bildirimBaslik: 'Pa tɩlae tɩ f pak app wã ye',
+    bildirimGovde: 'F sã n pʋʋs n sa, dik-m n zãad.',
+  },
+  kusluk: {
+    bildirimBaslik: 'D paas {ad} me?',
+    bildirimGovde: 'Rakat a yiibu, daarã sɩngr sẽn yaa neere.',
+    baslik: '{ad} me paam a zĩiga',
+    satir: 'A vẽnegda yãmb daarã pʋgẽ, la b tẽegd-y a wakatẽ.',
+    kur: 'Paas-y',
+  },
+  kutu: {
+    rozet: 'YÃMB YĨNGA',
+    baslik: '“{kildim}” yãmb ekrã wã zugu',
+    aciklama: 'Paas-y widget wã, n bãng ne sɩɩsg a yembre.',
+  },
+};

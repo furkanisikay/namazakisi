@@ -28,6 +28,7 @@ import FontAwesome5 from '@expo/vector-icons/FontAwesome5';
 import MaterialIcons from '@expo/vector-icons/MaterialIcons';
 import { useRenkler } from '../../core/theme';
 import { useFeedback } from '../../core/feedback';
+import { useKutuOnerisi } from '../hooks/useKutuOnerisi';
 import { useYeniOzellikler } from '../hooks/useYeniOzellikler';
 import { useAyarOzetleri } from '../hooks/useAyarOzetleri';
 import { useSistemDurumu } from '../hooks/useSistemDurumu';
@@ -107,6 +108,8 @@ export const AyarlarSayfasi: React.FC = () => {
   const navigation = useNavigation<NativeStackNavigationProp<AyarlarStackParamList>>();
   const { ayarlar, titresimDurumunuDegistir, sesDurumunuDegistir } = useFeedback();
   const { kart, okunmamisVarMi, sayfaOkunmamisMi, sayfayiGorulduIsaretle, kartiKapat } = useYeniOzellikler();
+  // Koçun kutu önerisi duyuru kartının YERİNE geçer; ikisi birden durmaz.
+  const kutuOnerisi = useKutuOnerisi();
   // Pil muafiyeti + tam alarm: uygulamaya dönüşte de tazelenir (ayar ekranından geri gelince).
   const sistem = useSistemDurumu();
   // Camideyim + Namaz modu (#297/#277): Android'de köprü varken; iPhone'da daima (Odak rehberi).
@@ -284,7 +287,14 @@ export const AyarlarSayfasi: React.FC = () => {
           ) : (
             <>
               {/* Yeni Özellik Tanıtım Kartı (yalnızca Ayarlar'da; anasayfaya dokunmaz) — KORUNUR */}
-              {kart && (
+              {kutuOnerisi.goster ? (
+                <YeniOzellikKarti
+                  rozet={s.koc.kutu.rozet}
+                  ozellik={{ ikon: 'th-large', baslik: bicim(s.koc.kutu.baslik, { kildim: s.bildirim.eylem.kildim }), aciklama: s.koc.kutu.aciklama, ctaEtiketi: s.gununAyeti.ayar.widgetEkleDugme }}
+                  onAc={kutuOnerisi.ekle}
+                  onKapat={kutuOnerisi.kapat}
+                />
+              ) : kart && (
                 <YeniOzellikKarti
                   ozellik={kart}
                   onAc={() => {

@@ -206,10 +206,11 @@ export function geceSorusuKarti(): BildirimKarti {
   return { ust: metin().vakit.adlar.yatsi, buyuk: metin().bildirim.geceSorusu.baslik, gok: 'yatsi' };
 }
 
-/** Koçun sabah alarmı önerisi; üst satırda yarının sabahı yazar. */
-export function kocSabahKarti(imsakMs: number): BildirimKarti {
-  const m = metin().koc.sabah;
-  return { ust: `${metin().vakit.adlar.imsak} · ${saatYaz(imsakMs)}`, buyuk: m.bildirimBaslik, cumle: m.bildirimGovde, gok: 'imsak' };
+/** Koçun önerisi; üst satırda ilgili vakit ve saati yazar. */
+export function kocKarti(o: { baslik: string; govde: string; vakit: VakitAdi | 'kusluk'; an: number }): BildirimKarti {
+  const kuslukMu = o.vakit === 'kusluk';
+  const ad = kuslukMu ? NAFILE_ADLARI.kusluk : VAKIT_ADLARI[o.vakit as VakitAdi];
+  return { ust: `${kartSatiri(ad)} · ${saatYaz(o.an)}`, buyuk: o.baslik, cumle: o.govde, gok: kuslukMu ? 'kusluk' : GOK[o.vakit as VakitAdi] };
 }
 
 /**

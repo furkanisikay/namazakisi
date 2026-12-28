@@ -29,6 +29,7 @@ import { cami } from './cami';
 import { yedekleme } from './yedekleme';
 import { cihaz } from './cihaz';
 import { kible } from './kible';
+import { koc } from './koc';
 import { saat } from './saat';
 import { anons } from './anons';
 import { dilAyar } from './dilAyar';
@@ -40,4 +41,4 @@ import { rehber } from './rehber';
 import { anlar } from './anlar';
 import { ozelGun } from './ozelGun';
 
-export const nl: Sozluk = { ortak, vakit, tarih, sure, anaEkran, hesap, seferilik, kaza, seri, sade, muhafiz, icerik, otomasyon, bildirim, nafile, sayac, nowBar, ilerleme, muhafizAyar, takvim, ayarlar, konum, genel, cami, yedekleme, cihaz, kible, saat, anons, dilAyar, gununAyeti, yon, rakam, kurulum, hatirlatma, samimiyet, oruc, rehber, anlar, ozelGun };
+export const nl: Sozluk = { ortak, vakit, tarih, sure, anaEkran, hesap, seferilik, kaza, seri, sade, muhafiz, icerik, otomasyon, bildirim, nafile, sayac, nowBar, ilerleme, muhafizAyar, takvim, ayarlar, konum, genel, cami, yedekleme, cihaz, kible, saat, anons, dilAyar, gununAyeti, yon, rakam, kurulum, hatirlatma, samimiyet, oruc, rehber, anlar, koc, ozelGun };

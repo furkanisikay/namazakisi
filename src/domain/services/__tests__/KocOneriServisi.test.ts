@@ -2,10 +2,10 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as Notifications from 'expo-notifications';
 import { Platform } from 'react-native';
 import { DEPOLAMA_ANAHTARLARI } from '../../../core/constants/UygulamaSabitleri';
-import { sabahAlarmiOnerisi } from '../../../core/koc/sabahAlarmiOnerisi';
+import { kocOnerisiSec } from '../../../core/koc/oneriler';
 import { KOC_ONERI_ID, kocOnerisiKabulEdildi, kocOnerisiniTazele } from '../KocOneriServisi';
 
-jest.mock('../../../core/koc/sabahAlarmiOnerisi', () => ({ SABAH_PENCERE_GUN: 14, sabahAlarmiOnerisi: jest.fn() }));
+jest.mock('../../../core/koc/oneriler', () => ({ KOC_KAYIT_GUNU: 30, kocOnerisiSec: jest.fn() }));
 jest.mock('../../../data/local/LocalKoordinatOkuyucu', () => ({ hamKoordinatOku: async () => ({ lat: 41, lng: 29 }) }));
 jest.mock('../../../data/local/LocalCihazRoluServisi', () => ({ hatirlatmaKurulabilirMi: async () => true }));
 jest.mock('../../../data/local/LocalMuhafizOkuyucu', () => ({ muhafizDurumunuOku: async () => null }));
@@ -14,11 +14,11 @@ jest.mock('../../../data/local/LocalOzelGunOkuyucu', () => ({ ozelGunSuzgeciniOk
 jest.mock('../../../data/local/LocalNamazServisi', () => ({ kayitDegistiDinleyicisiEkle: jest.fn() }));
 jest.mock('../GunSonuHatirlaticiServisi', () => ({ kilinanVakitleriOku: async () => ({}) }));
 
-const karar = sabahAlarmiOnerisi as jest.Mock;
+const karar = kocOnerisiSec as jest.Mock;
 const kur = Notifications.scheduleNotificationAsync as jest.Mock;
 const iptal = Notifications.cancelScheduledNotificationAsync as jest.Mock;
 const an = new Date(Date.now() + 3 * 3600_000);
-const oneri = { an, aksam: '2026-12-28', gun: '2026-12-29', alarm: an, gunes: an, imsak: an };
+const oneri = { id: 'sabahAlarmi', an, gun: '2026-12-28', vakit: 'imsak', vakitAni: an };
 const hafiza = async () => JSON.parse((await AsyncStorage.getItem(DEPOLAMA_ANAHTARLARI.KOC_ONERILERI)) ?? 'null');
 
 beforeEach(async () => {
@@ -34,6 +34,12 @@ it('tek bildirim kurar, aynı kararda yeniden kurmaz', async () => {
   expect(kur).toHaveBeenCalledTimes(1);
   expect(kur.mock.calls[0][0]).toMatchObject({ identifier: KOC_ONERI_ID, content: { data: { tip: 'koc_oneri', oneri: 'sabahAlarmi' } } });
   expect((await hafiza()).planli.anMs).toBe(an.getTime());
+});
+
+it('Kıldım düğmesini öğreten bildirimin düğmesi o vakti işaretler', async () => {
+  karar.mockReturnValue({ ...oneri, id: 'kildimDugmesi', vakit: 'ogle' });
+  await kocOnerisiniTazele();
+  expect(kur.mock.calls[0][0].content).toMatchObject({ categoryIdentifier: 'muhafiz_category', data: { tip: 'gunSonu', vakit: 'ogle', tarih: '2026-12-28' } });
 });
 
 it('gerek kalmayınca bekleyeni kaldırır ve gösterilmiş saymaz', async () => {

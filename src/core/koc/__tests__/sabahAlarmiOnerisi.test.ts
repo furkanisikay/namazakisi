@@ -3,7 +3,8 @@ import { HATIRLATMA_PRESETLERI } from '../../../presentation/store/muhafizSlice'
 import type { VakitAdi } from '../../types';
 import { gunEkle } from '../../utils/TarihYardimcisi';
 import { gosterimEkle, hafizayiCoz, onerilebilirMi, type KocOneriHafizasi } from '../oneriHafizasi';
-import { isaretsizSabahSayisi, sabahAlarmiOnerisi, type KilinanGunler } from '../sabahAlarmiOnerisi';
+import { isaretsizGunler, type KilinanGunler } from '../gecmis';
+import { sabahAlarmiOnerisi } from '../sabahAlarmiOnerisi';
 
 const KOORDINAT = { lat: 41.0082, lng: 28.9784 };
 const BUGUN = '2026-12-28';
@@ -50,8 +51,8 @@ describe('sabah alarmı önerisi', () => {
     });
 
     it('özel gündeki sabah sayılmaz', () => {
-        expect(isaretsizSabahSayisi({ sonGun: BUGUN, kilinanlar: KACIRAN, ozelGundeMi: () => false })).toBe(6);
-        expect(isaretsizSabahSayisi({ sonGun: BUGUN, kilinanlar: KACIRAN, ozelGundeMi: (g) => g >= '2026-12-27' })).toBe(4);
+        expect(isaretsizGunler({ vakit: 'imsak', sonGun: BUGUN, kilinanlar: KACIRAN, ozelGundeMi: () => false })).toHaveLength(6);
+        expect(isaretsizGunler({ vakit: 'imsak', sonGun: BUGUN, kilinanlar: KACIRAN, ozelGundeMi: (g) => g >= '2026-12-27' })).toHaveLength(4);
     });
 });
 

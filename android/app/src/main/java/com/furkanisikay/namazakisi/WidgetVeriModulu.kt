@@ -104,7 +104,15 @@ class WidgetVeriModulu(reactContext: ReactApplicationContext) :
      * `false`: ekran elle ekleme tarifini gösterir.
      */
     @ReactMethod
-    fun gununAyetiWidgetiniSabitle(promise: Promise) {
+    fun gununAyetiWidgetiniSabitle(promise: Promise) =
+        sabitle(com.furkanisikay.namazakisi.widget.GununAyetiWidget::class.java, promise)
+
+    /** Aynı pencere, vakitleri ve "Kıldım" düğmesini taşıyan geniş kutu için. */
+    @ReactMethod
+    fun namazWidgetiniSabitle(promise: Promise) =
+        sabitle(com.furkanisikay.namazakisi.widget.NamazGenisBoyutWidget::class.java, promise)
+
+    private fun sabitle(widget: Class<*>, promise: Promise) {
         try {
             if (android.os.Build.VERSION.SDK_INT < android.os.Build.VERSION_CODES.O) {
                 promise.resolve(false)
@@ -115,10 +123,10 @@ class WidgetVeriModulu(reactContext: ReactApplicationContext) :
                 promise.resolve(false)
                 return
             }
-            val saglayici = ComponentName(reactApplicationContext, com.furkanisikay.namazakisi.widget.GununAyetiWidget::class.java)
+            val saglayici = ComponentName(reactApplicationContext, widget)
             promise.resolve(yonetici.requestPinAppWidget(saglayici, null, null))
         } catch (e: Throwable) {
-            Log.w(TAG, "Ayet widget'i sabitlenemedi", e)
+            Log.w(TAG, "Widget sabitlenemedi", e)
             promise.resolve(false)
         }
     }

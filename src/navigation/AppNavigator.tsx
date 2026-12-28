@@ -100,7 +100,7 @@ import { KildimIzinModali } from '../presentation/components/kildim/KildimIzinMo
 import { useSiriEkranIstegi } from '../presentation/hooks/useSiriEkranIstegi';
 import { useNasilKilinirIstegi } from '../presentation/hooks/useNasilKilinirIstegi';
 import { useKocOnerisiIstegi } from '../presentation/hooks/useKocOnerisiIstegi';
-import { SabahAlarmiPenceresi } from '../presentation/components/koc/SabahAlarmiPenceresi';
+import { KocPenceresi } from '../presentation/components/koc/KocPenceresi';
 import { derinBaglantiYapilandirmasi, type AnaSekmeParamList } from './derinBaglantilar';
 import { anaAyrintiYerlesimiOlustur } from '../presentation/components/common/AnaAyrintiDuzeni';
 import { CihazRoluSorusu } from '../presentation/components/cihaz/CihazRoluSorusu';
@@ -589,7 +589,13 @@ export const AppNavigator: React.FC = () => {
         onEngelle={kildimOnayi.engelle}
         onVazgec={kildimOnayi.vazgec}
       />
-      {kocOnerisi.acik ? <SabahAlarmiPenceresi onKapat={kocOnerisi.kapat} /> : null}
+      {kocOnerisi.oneri ? (
+        <KocPenceresi
+          oneri={kocOnerisi.oneri}
+          onKapat={kocOnerisi.kapat}
+          onTakvim={() => navRef.navigate('MainTabs', { screen: 'Ayarlar', params: { screen: 'TakvimCakismaAyarlari', initial: false } })}
+        />
+      ) : null}
     </NavigationContainer>
   );
 };
