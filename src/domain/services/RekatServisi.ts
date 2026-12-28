@@ -50,6 +50,8 @@ export interface RekatSorusu {
 export interface RekatYuku {
     durum: RekatDurumu | null;
     soru: RekatSorusu | null;
+    /** Az önce sayılıp işaretlenen vakit (iPhone; Android onayı bildirimle gösterir). */
+    kabul?: { tarih: string; vakit: RekatVakti };
 }
 
 interface AndroidKoprusu {
@@ -68,7 +70,7 @@ interface RekatKoprusu extends Omit<AndroidKoprusu, 'durum'> {
 
 const yukle = (y: unknown): RekatYuku => {
     const o = (y ?? {}) as Partial<RekatYuku>;
-    return { durum: o.durum ?? null, soru: o.soru ?? null };
+    return { durum: o.durum ?? null, soru: o.soru ?? null, ...(o.kabul && { kabul: o.kabul }) };
 };
 
 const kopru = (): RekatKoprusu | null => (Platform.OS === 'android' ? androidKoprusu() : iosKoprusu());

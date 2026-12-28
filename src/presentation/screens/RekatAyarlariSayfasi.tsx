@@ -8,6 +8,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import FontAwesome5 from '@expo/vector-icons/FontAwesome5';
 import { useRenkler } from '../../core/theme';
 import { bicim } from '../../core/dil/aktifDil';
+import { kabulCumlesi, kabulDuasi } from '../../core/samimiyet/kabulDuasi';
 import { useMetin } from '../hooks/useMetin';
 import { useRekatSayma } from '../hooks/useRekatSayma';
 import { AnahtarSatiri } from '../components/ortak/AnahtarSatiri';
@@ -26,7 +27,7 @@ export const RekatAyarlariSayfasi: React.FC<Ozellikler> = ({ route, navigation }
     const m = s.rekat;
     const { sayfa } = s.rehber;
     const kildim = s.vakit.eylem.kildim;
-    const { ortam, konumVar, durum, soru, guncelle, basla, durdur, soruKildim, soruyuKapat } = useRekatSayma();
+    const { ortam, konumVar, durum, soru, kabul, guncelle, basla, durdur, soruKildim, soruyuKapat } = useRekatSayma();
 
     const baslat = React.useCallback(async () => {
         if (!(await basla().catch(() => false))) kisaBildirimGoster(konumVar ? s.genel.kildim.sonuc.vakitYok : s.genel.kildim.sonuc.konumYok, true);
@@ -77,7 +78,7 @@ export const RekatAyarlariSayfasi: React.FC<Ozellikler> = ({ route, navigation }
                             {`${s.vakit.adlar[soru.vakit]}: ${bicim(sayfa.rekatSayi, { n: soru.rekat })}`}
                         </Text>
                         <Text style={[styles.aciklama, { color: renkler.metinIkincil, marginBottom: 14 }]}>{bicim(m.sor, { kildim })}</Text>
-                        {dugme(kildim, 'check', () => void soruKildim(), true)}
+                        {dugme(kildim, 'check', () => void soruKildim().then(() => kisaBildirimGoster(kabulCumlesi(soru.tarih, soru.vakit))), true)}
                         <View style={{ height: 8 }} />
                         {dugme(s.genel.ortak.kapat, 'times', () => void soruyuKapat(), false)}
                     </View>
@@ -90,6 +91,13 @@ export const RekatAyarlariSayfasi: React.FC<Ozellikler> = ({ route, navigation }
                             <View accessibilityLiveRegion="polite" style={{ marginTop: 16, marginBottom: 14 }}>
                                 {durum?.sayiyor ? (
                                     <Text style={[styles.rekat, { color: renkler.metin }]}>{bicim(sayfa.rekat, { n: durum.rekat })}</Text>
+                                ) : !durum && kabul ? (
+                                    <>
+                                        <Text style={[styles.dua, { color: renkler.metin }]}>{kabulDuasi(kabul.tarih, kabul.vakit)}</Text>
+                                        <Text style={[styles.aciklama, { color: renkler.metinIkincil, textAlign: 'center' }]}>
+                                            {`${s.vakit.adlar[kabul.vakit]}: ${s.vakit.durumKucuk.kilindi}`}
+                                        </Text>
+                                    </>
                                 ) : (
                                     <Text style={[styles.aciklama, { color: renkler.metin, textAlign: 'center' }]}>{durum ? m.cebe : m.ozet}</Text>
                                 )}
@@ -180,6 +188,7 @@ const styles = StyleSheet.create({
     dugme: { minHeight: 52, borderRadius: 16, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', paddingHorizontal: 16 },
     baslik: { fontSize: 18, fontWeight: '700', marginBottom: 4 },
     rekat: { fontSize: 34, fontWeight: '800', textAlign: 'center' },
+    dua: { fontSize: 24, fontWeight: '800', textAlign: 'center', marginBottom: 2 },
     aciklama: { fontSize: 14, lineHeight: 20 },
     not: { fontSize: 12, lineHeight: 17, textAlign: 'center', marginTop: 10 },
 });

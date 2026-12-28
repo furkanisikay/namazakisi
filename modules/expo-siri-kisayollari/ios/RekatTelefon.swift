@@ -32,6 +32,8 @@ final class RekatTelefon: NSObject {
     private var vakit = ""
     private var sonAn = 0.0
     private var soru: [String: Any]?
+    /// Sayilip isaretlenen son vakit: telefon cepten cikinca sayfa sonucu gosterir (Android bildirimle soyler).
+    private var kabul: (an: Date, tarih: String, vakit: String)?
     private var gozlemciler: [NSObjectProtocol] = []
     private var motor: CHHapticEngine?
 
@@ -67,6 +69,8 @@ final class RekatTelefon: NSObject {
         tarih = aktif.tarih
         vakit = kayit
         soru = nil
+        kabul = nil
+        durduBildiriminiKaldir()
         sonAn = 0
         let yakinlik = yakinlikVar
         oturum = RekatOturumu(bolumler: bolumler, yer: .cep, yalnizYanilinca: plan.yanilinca, yakinlikVar: yakinlik)
@@ -137,6 +141,7 @@ final class RekatTelefon: NSObject {
         if c.titresim != 0 { titret(c.titresim) }
         let simdi = SiriDeposu.simdiMs()
         if c.farzTamam {
+            kabul = (Date(), tarih, vakit)
             SiriDeposu.varsayilan.kildimEkle(
                 tarih: tarih, vakit: vakit, kaynak: SiriDeposu.rekatTelefonKaynagi, simdiMs: simdi,
                 baslangic: simdi - Int64((o.sure - o.farzBaslangic) * 1000))
@@ -208,10 +213,15 @@ final class RekatTelefon: NSObject {
             ] as [String: Any]
         }
         if let soru { y["soru"] = soru }
+        if let kabul, Date().timeIntervalSince(kabul.an) < 1800 { y["kabul"] = ["tarih": kabul.tarih, "vakit": kabul.vakit] }
         return y
     }
 
-    func soruyuKapat() { soru = nil; haberVer() }
+    func soruyuKapat() { soru = nil; durduBildiriminiKaldir(); haberVer() }
+
+    private func durduBildiriminiKaldir() {
+        UNUserNotificationCenter.current().removeDeliveredNotifications(withIdentifiers: ["rekat_durdu"])
+    }
 
     private func haberVer() { degisti?(yuk()) }
 

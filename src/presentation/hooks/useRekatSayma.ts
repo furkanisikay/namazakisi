@@ -79,5 +79,5 @@ export function useRekatSayma() {
         await soruyuKapat();
     }, [soru, soruyuKapat]);
 
-    return { ortam, konumVar: koordinatGecerliMi(koordinatlar), durum: yuk.durum, soru, guncelle, basla, durdur, soruKildim, soruyuKapat };
+    return { ortam, konumVar: koordinatGecerliMi(koordinatlar), durum: yuk.durum, soru, kabul: yuk.kabul, guncelle, basla, durdur, soruKildim, soruyuKapat };
 }

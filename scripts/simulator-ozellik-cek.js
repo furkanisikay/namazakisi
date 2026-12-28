@@ -227,7 +227,7 @@ async function sahurdaAc(dk) {
         cek('39-rekat-durdu');
         await bekle(3000);
         s.simctl('launch', UDID || 'booted', BUNDLE);
-        await bekle(4000);
+        await bekle(9000); // durdu seridi kapansin
         cek('39-rekat-soru');
         await dokun(await agac('rekat-kapat'), new RegExp(`^${m('Kapat')}$`, 'i'), 'soruyu kapat', { bekle: 1500 });
         await say();

@@ -62,12 +62,22 @@ describe('RekatAyarlariSayfasi', () => {
     });
 
     it('eksik/fazla namaz kendiliğinden işaretlenmez, sorulur', () => {
-        const soruKildim = jest.fn();
+        const soruKildim = jest.fn().mockResolvedValue(undefined);
         kur({}, { soru: { rekat: 3, tarih: '2026-12-28', vakit: 'ogle' }, soruKildim });
         const e = render(<RekatAyarlariSayfasi />);
         expect(e.getByText('Öğle: 3 rekât')).toBeTruthy();
         fireEvent.press(e.getByLabelText('Kıldım'));
         expect(soruKildim).toHaveBeenCalled();
+    });
+
+    it('sayım bitince sonuç sayfada durur; yeni sayım başlayınca kalkar', () => {
+        const kabul = { tarih: '2026-12-28', vakit: 'aksam' };
+        kur({}, { kabul });
+        const e = render(<RekatAyarlariSayfasi />);
+        expect(e.getByText('Akşam: kılındı')).toBeTruthy();
+        e.unmount();
+        kur({}, { kabul, durum: { sayiyor: false, rekat: 0, beklenen: 3 } });
+        expect(render(<RekatAyarlariSayfasi />).queryByText('Akşam: kılındı')).toBeNull();
     });
 
     it("telefon mu saat mi seçimi yalnız Android'de; kilit notu yalnız iPhone'da", () => {
