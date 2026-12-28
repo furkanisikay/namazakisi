@@ -474,7 +474,6 @@ async function sahurdaAc(dk) {
 
     // Ayri bolum: ustteki yarida dusse de makinenin saati duzelir (kareler yuklenebilsin).
     await bolum('dunya kutulari', async () => {
-        execFileSync('sudo', ['sntp', '-sS', 'time.apple.com'], { stdio: 'inherit' });
         execFileSync('sudo', ['systemsetup', '-setusingnetworktime', 'on'], { stdio: 'inherit' });
     });
 
