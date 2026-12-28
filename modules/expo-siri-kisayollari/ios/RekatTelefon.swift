@@ -292,7 +292,9 @@ final class KilitliDeneme: NSObject, HKWorkoutSessionDelegate {
         suruyor = false
     }
 
+    @available(iOS 17.0, *)
     func workoutSession(_ s: HKWorkoutSession, didChangeTo yeni: HKWorkoutSessionState, from eski: HKWorkoutSessionState, date: Date) {}
+    @available(iOS 17.0, *)
     func workoutSession(_ s: HKWorkoutSession, didFailWithError hata: Error) { DispatchQueue.main.async { self.suruyor = false } }
 }
 #endif
