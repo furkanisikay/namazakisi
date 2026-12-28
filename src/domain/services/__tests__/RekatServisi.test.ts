@@ -29,7 +29,7 @@ const kopruKur = () => ({
     planYaz: jest.fn().mockResolvedValue(undefined),
     basla: jest.fn().mockResolvedValue(true),
     durdur: jest.fn().mockResolvedValue(undefined),
-    durum: jest.fn().mockResolvedValue(DURUM),
+    durum: jest.fn().mockResolvedValue({ durum: DURUM }),
 });
 const iosKur = () => ({
     rekatYetenek: jest.fn().mockResolvedValue({ sayar: true, yakinlik: true }),
@@ -119,12 +119,13 @@ describe('Android', () => {
         expect(await RekatSayaci.yetenek()).toEqual({ sayar: true, yakinlik: true });
         expect(await RekatSayaci.durum()).toEqual({ durum: DURUM, soru: null });
         const fn = jest.fn();
+        const kabul = { tarih: '2026-01-01', vakit: 'aksam' };
         const birak = RekatSayaci.dinle(fn);
-        DeviceEventEmitter.emit('RekatDurumu', DURUM);
-        DeviceEventEmitter.emit('RekatDurumu', null);
+        DeviceEventEmitter.emit('RekatDurumu', { durum: DURUM });
+        DeviceEventEmitter.emit('RekatDurumu', { durum: null, kabul });
         birak();
-        DeviceEventEmitter.emit('RekatDurumu', DURUM);
-        expect(fn.mock.calls).toEqual([[{ durum: DURUM, soru: null }], [{ durum: null, soru: null }]]);
+        DeviceEventEmitter.emit('RekatDurumu', { durum: DURUM });
+        expect(fn.mock.calls).toEqual([[{ durum: DURUM, soru: null }], [{ durum: null, soru: null, kabul }]]);
         await RekatSayaci.durdur();
         await RekatSayaci.soruyuKapat();
         expect(m.durdur).toHaveBeenCalledTimes(1);

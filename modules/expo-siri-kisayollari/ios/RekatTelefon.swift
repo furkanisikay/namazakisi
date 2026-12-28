@@ -32,7 +32,7 @@ final class RekatTelefon: NSObject {
     private var vakit = ""
     private var sonAn = 0.0
     private var soru: [String: Any]?
-    /// Sayilip isaretlenen son vakit: telefon cepten cikinca sayfa sonucu gosterir (Android bildirimle soyler).
+    /// Sayilip isaretlenen son vakit: telefon cepten cikinca sayfa sonucu gosterir.
     private var kabul: (an: Date, tarih: String, vakit: String)?
     private var gozlemciler: [NSObjectProtocol] = []
     private var motor: CHHapticEngine?
@@ -69,7 +69,6 @@ final class RekatTelefon: NSObject {
         tarih = aktif.tarih
         vakit = kayit
         soru = nil
-        kabul = nil
         durduBildiriminiKaldir()
         sonAn = 0
         let yakinlik = yakinlikVar

@@ -119,7 +119,8 @@ export const RekatSahnesi: React.FC<RekatSahnesiProps> = ({ rekat, beklenen = 4 
                                 backgroundColor: yanik ? birincil + '20' : arkaplan,
                                 borderWidth: 1,
                                 borderColor: yanik ? birincil : sinir,
-                                opacity: rekat === null ? kutu[i] : 1,
+                                // Hep bağlı kalır: sabit 1'e geçince native sürücünün son solukluğu ekranda kalıyordu.
+                                opacity: kutu[i],
                             }}
                         >
                             <Text style={{ fontSize: 16, fontWeight: '700', color: yanik ? renkler.metin : metinIkincil }}>{n}</Text>

@@ -45,6 +45,9 @@ object RekatTelefon : RekatUygulamasi {
     override val alici = RekatTelefonAlicisi::class.java
     override val simge = R.drawable.ic_rekat
 
+    /** Sayılıp işaretlenen son vakit ve anı: telefon cepten çıkınca sayfa sonucu gösterir. */
+    @Volatile private var kabul: Triple<Long, String, String>? = null
+
     override fun aktifVakit(c: Context): Pair<String, String>? {
         val d = WidgetVeriDeposu.anlik(c).durum
         val aktif = d.aktif?.takeIf { d.bitisMs != null } ?: return null
@@ -57,6 +60,7 @@ object RekatTelefon : RekatUygulamasi {
 
     override fun kildim(c: Context, tarih: String, vakit: String, baslangicMs: Long) {
         if (!KildimKuyrugu.ekle(c, tarih, vakit, KildimKuyruguKurallari.KAYNAK_REKAT_TELEFON, baslangicMs)) return
+        kabul = Triple(System.currentTimeMillis(), tarih, vakit)
         WidgetGuncelleyici.tumunuGuncelle(c)
         KildimOnayBildirimi.goster(c, BildirimKildimKurallari.Vakit(tarih, vakit))
         KildimKuyrugu.jsUyandir(c)
@@ -72,13 +76,21 @@ object RekatTelefon : RekatUygulamasi {
             // Kutu eklenmemiş.
         }
         try {
-            (c.applicationContext as? ReactApplication)?.reactHost?.currentReactContext?.emitDeviceEvent(OLAY_ADI, haritala(RekatServisi.durum))
+            (c.applicationContext as? ReactApplication)?.reactHost?.currentReactContext?.emitDeviceEvent(OLAY_ADI, yuk())
         } catch (_: Throwable) {
             // Ekran kapalı; açılınca `durum` ile okur.
         }
     }
 
-    fun haritala(d: RekatDurumu?): WritableMap? = d?.let {
+    /** Sayfaya giden yük: süren sayım ya da son yarım saatte sayılan vakit. */
+    fun yuk(): WritableMap = Arguments.createMap().apply {
+        putMap("durum", haritala(RekatServisi.durum))
+        kabul?.takeIf { System.currentTimeMillis() - it.first < 1_800_000 }?.let { (_, tarih, vakit) ->
+            putMap("kabul", Arguments.createMap().apply { putString("tarih", tarih); putString("vakit", vakit) })
+        }
+    }
+
+    private fun haritala(d: RekatDurumu?): WritableMap? = d?.let {
         Arguments.createMap().apply {
             putBoolean("otomatik", it.otomatik)
             putString("tarih", it.tarih)
@@ -157,7 +169,7 @@ class RekatModulu(private val rc: ReactApplicationContext) : ReactContextBaseJav
     }
 
     @ReactMethod
-    fun durum(p: Promise) = p.resolve(RekatTelefon.haritala(RekatServisi.durum))
+    fun durum(p: Promise) = p.resolve(RekatTelefon.yuk())
 
     @ReactMethod fun addListener(ad: String) = Unit
     @ReactMethod fun removeListeners(n: Double) = Unit

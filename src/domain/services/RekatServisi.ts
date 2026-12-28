@@ -50,7 +50,7 @@ export interface RekatSorusu {
 export interface RekatYuku {
     durum: RekatDurumu | null;
     soru: RekatSorusu | null;
-    /** Az önce sayılıp işaretlenen vakit (iPhone; Android onayı bildirimle gösterir). */
+    /** Az önce sayılıp işaretlenen vakit: sayfa sonucu gösterir. */
     kabul?: { tarih: string; vakit: RekatVakti };
 }
 
@@ -59,7 +59,7 @@ interface AndroidKoprusu {
     planYaz(json: string): Promise<void>;
     basla(): Promise<boolean>;
     durdur(): Promise<void>;
-    durum(): Promise<RekatDurumu | null>;
+    durum(): Promise<unknown>;
 }
 
 interface RekatKoprusu extends Omit<AndroidKoprusu, 'durum'> {
@@ -83,8 +83,8 @@ function androidKoprusu(): RekatKoprusu | null {
         planYaz: (json) => m.planYaz(json),
         basla: () => m.basla(),
         durdur: () => m.durdur(),
-        durum: async () => ({ durum: await m.durum(), soru: null }),
-        dinle: (fn) => DeviceEventEmitter.addListener('RekatDurumu', (d?: RekatDurumu | null) => fn({ durum: d ?? null, soru: null })),
+        durum: async () => yukle(await m.durum()),
+        dinle: (fn) => DeviceEventEmitter.addListener('RekatDurumu', (y: unknown) => fn(yukle(y))),
         soruyuKapat: async () => undefined,
     };
 }
