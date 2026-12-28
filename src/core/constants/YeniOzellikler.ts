@@ -92,8 +92,8 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
     {
         id: 'dunya-kutusu',
         platformlar: ['android', 'ios'],
-        surum: '0.90.0',
-        tarih: '2026-12-28',
+        surum: '0.91.0',
+        tarih: '2026-12-29',
         baslik: 'Vakit dünyayı dolaşıp size geliyor',
         aciklama:
             'Telefonunuzun ana ekranına ekleyebileceğiniz yeni kutuda, vaktin şu an hangi şehirlere girdiğini ve size ne kadar kaldığını dünyanın üzerinde görürsünüz.',
@@ -106,8 +106,8 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
     {
         id: 'namaz-sozu',
         platformlar: ['android', 'ios'],
-        surum: '0.89.0',
-        tarih: '2026-12-27',
+        surum: '0.91.0',
+        tarih: '2026-12-29',
         baslik: 'Kapıda bekleyen kedili kutu',
         aciklama:
             'Telefonunuzun ana ekranına ekleyebileceğiniz yeni kutuda kedi sizi namaza çağırır. Her gün namazda söylediğiniz bir sözün anlamı yazar.',
