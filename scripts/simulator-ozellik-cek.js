@@ -439,7 +439,6 @@ async function sahurdaAc(dk) {
         execFileSync('sudo', ['systemsetup', '-settimezone', 'Europe/Istanbul'], { stdio: 'inherit' });
         await temizAcilis('kildim');
         await bekle(8000);
-        const basTut = (x, y) => s.idb('ui', 'tap', String(x), String(y), '--duration', '2');
         const ekle = async (sayfa) => {
             // Son acik sayfada kalir: uygulamanin durdugu, altinda bos yer olan ikinci sayfa.
             s.idb('ui', 'button', 'HOME');
@@ -449,9 +448,11 @@ async function sahurdaAc(dk) {
             const menu = /Add Widget|Araç Takımı Ekle|Widget Ekle/i;
             for (let i = 0; i < 8 && !yaziBul(menu); i++) {
                 const duzenle = yaziBul(/^(Edit|Düzenle)$/i);
+                fs.copyFileSync(path.join(cikis, 'agac', 'yazi.png'), path.join(cikis, 'agac', `galeri-${sayfa}-${i}.png`));
+                console.log(`  galeri ${sayfa}, deneme ${i}: ${duzenle ? `düzenle @ ${duzenle}` : 'uzun basış'}`);
                 if (duzenle) s.idb('ui', 'tap', ...duzenle);
-                else basTut(220, 700);
-                await bekle(2500);
+                else s.idb('ui', 'tap', '220', String(700 - 60 * (i % 4)), '--duration', String(1.5 + (i % 3)));
+                await bekle(1500);
             }
             const adim = async (kalip, ad) => {
                 let yer = null;
