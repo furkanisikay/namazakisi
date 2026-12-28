@@ -206,6 +206,12 @@ export function geceSorusuKarti(): BildirimKarti {
   return { ust: metin().vakit.adlar.yatsi, buyuk: metin().bildirim.geceSorusu.baslik, gok: 'yatsi' };
 }
 
+/** Koçun sabah alarmı önerisi; üst satırda yarının sabahı yazar. */
+export function kocSabahKarti(imsakMs: number): BildirimKarti {
+  const m = metin().koc.sabah;
+  return { ust: `${metin().vakit.adlar.imsak} · ${saatYaz(imsakMs)}`, buyuk: m.bildirimBaslik, cumle: m.bildirimGovde, gok: 'imsak' };
+}
+
 /**
  * iPhone gövdesi. iPhone kapalı ve açık bildirime AYNI yazıyı koyar: Android'de yalnız açılınca
  * okunan ek paragraf düşer, kaynak eser adına iner ("— Buhârî"). Meal künyesi ("·") kısalmaz:

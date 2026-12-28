@@ -99,6 +99,8 @@ import {
 import { KildimIzinModali } from '../presentation/components/kildim/KildimIzinModali';
 import { useSiriEkranIstegi } from '../presentation/hooks/useSiriEkranIstegi';
 import { useNasilKilinirIstegi } from '../presentation/hooks/useNasilKilinirIstegi';
+import { useKocOnerisiIstegi } from '../presentation/hooks/useKocOnerisiIstegi';
+import { SabahAlarmiPenceresi } from '../presentation/components/koc/SabahAlarmiPenceresi';
 import { derinBaglantiYapilandirmasi, type AnaSekmeParamList } from './derinBaglantilar';
 import { anaAyrintiYerlesimiOlustur } from '../presentation/components/common/AnaAyrintiDuzeni';
 import { CihazRoluSorusu } from '../presentation/components/cihaz/CihazRoluSorusu';
@@ -550,6 +552,7 @@ export const AppNavigator: React.FC = () => {
   const navRef = useNavigationContainerRef<RootStackParamList>();
   const siriEkranIstegiIsle = useSiriEkranIstegi(ilkKurulum === false, navRef);
   const nasilKilinirIsle = useNasilKilinirIstegi(ilkKurulum === false, navRef);
+  const kocOnerisi = useKocOnerisiIstegi(ilkKurulum === false);
 
   if (ilkKurulum === null) {
     return <View style={{ flex: 1, backgroundColor: '#fff' }} />;
@@ -586,6 +589,7 @@ export const AppNavigator: React.FC = () => {
         onEngelle={kildimOnayi.engelle}
         onVazgec={kildimOnayi.vazgec}
       />
+      {kocOnerisi.acik ? <SabahAlarmiPenceresi onKapat={kocOnerisi.kapat} /> : null}
     </NavigationContainer>
   );
 };

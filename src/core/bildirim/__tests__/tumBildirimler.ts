@@ -24,6 +24,7 @@ import {
   iftarGirdiKarti,
   iosGovdesi,
   kartResmi,
+  kocSabahKarti,
   konumKarti,
   sahurBittiKarti,
   sahurTeheccuduKarti,
@@ -121,6 +122,7 @@ export function tumBildirimler(): OrnekBildirim[] {
   const iki = gunSonuIcerigi('2026-12-24', ['imsak', 'ogle', 'ikindi']);
   ekle('gun-sonu', iki.baslik, iki.govde, gunSonuKarti(iki.baslik, 25));
   ekle('gece-sorusu', metin().bildirim.geceSorusu.baslik, metin().bildirim.yatis.tekSuruyor, geceSorusuKarti());
+  ekle('koc-sabah', metin().koc.sabah.bildirimBaslik, metin().koc.sabah.bildirimGovde, kocSabahKarti(t(6, 48).getTime()));
   const s = metin().sayac;
   ekle('iftar', s.iftar.girdiBaslik, s.iftar.girdiUzun, iftarGirdiKarti(t(17, 47).getTime()));
   ekle('oruc-basladi', s.sahur.girdiBaslik, s.sahur.girdiUzun, sahurBittiKarti(t(6, 48).getTime()));
