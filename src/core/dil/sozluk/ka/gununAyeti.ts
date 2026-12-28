@@ -25,6 +25,13 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     mealYok: 'ამ ენაზე თარგმანი ჯერ არ არის; ნაჩვენებია არაბული ტექსტი.',
     tanzilBaglanti: 'არაბული ტექსტი: Tanzil Project (tanzil.net)',
   },
+  siklik: {
+    baslik: 'რამდენად ხშირად იცვლება აიათი',
+    gunluk: 'დღეში ერთხელ',
+    oncekiler: 'წინა აიათები',
+    iosNot:
+      'ვიჯეტი თავისით იცვლება. რომ ფონის სურათიც შეიცვალოს დღის განმავლობაში, Shortcuts-ში შეგიძლიათ დაამატოთ სხვა ავტომატიზაციებიც სასურველ დროს.',
+  },
   ayar: {
     widgetBolum: 'ვიჯეტი',
     widgetEkleyin: 'დაამატეთ ვიჯეტი მთავარ ეკრანზე',
@@ -32,7 +39,7 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     widgetEkleyinAciklamaIos: 'ხანგრძლივად შეეხეთ ცარიელ ადგილს მთავარ ეკრანზე, რედაქტირება, ვიჯეტის დამატება, Namaz Akışı',
     widgetEkleDugme: 'მთავარ ეკრანზე დამატება',
     duvarBolum: 'ფონი',
-    duvarAnahtar: 'ყოველდღე შეცვლა',
+    duvarAnahtar: 'ავტომატური შეცვლა',
     duvarAcikOzet: 'ჩართულია · ახლდება ყოველდღე ფაჯრზე',
     duvarKapaliOzet: 'გამორთულია',
     yer: 'სად',

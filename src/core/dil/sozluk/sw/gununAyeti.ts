@@ -24,6 +24,13 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     mealYok: 'Bado hakuna tafsiri katika lugha hii; maandishi ya Kiarabu yanaonyeshwa.',
     tanzilBaglanti: 'Maandishi ya Kiarabu: Mradi wa Tanzil (tanzil.net)',
   },
+  siklik: {
+    baslik: 'Aya ibadilike mara ngapi',
+    gunluk: 'Mara moja kwa siku',
+    oncekiler: 'Aya zilizopita',
+    iosNot:
+      'Wijeti hubadilika yenyewe. Ili mandhari ya skrini nayo ibadilike mchana, unaweza kuongeza otomatiki nyingine kwenye Shortcuts kwa nyakati unazotaka.',
+  },
   ayar: {
     widgetBolum: 'Wijeti',
     widgetEkleyin: 'Ongeza wijeti kwenye skrini yako kuu',
@@ -31,7 +38,7 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     widgetEkleyinAciklamaIos: 'Bonyeza kwa muda mahali patupu kwenye Skrini Kuu, Hariri, Ongeza Wijeti, Namaz Akışı',
     widgetEkleDugme: 'Ongeza kwenye skrini kuu',
     duvarBolum: 'Mandhari',
-    duvarAnahtar: 'Ibadilishe kila siku',
+    duvarAnahtar: 'Ibadilike yenyewe',
     duvarAcikOzet: 'Imewashwa · husasishwa kila siku wakati wa Alfajiri',
     duvarKapaliOzet: 'Imezimwa',
     yer: 'Wapi',

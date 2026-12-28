@@ -1,7 +1,7 @@
 /**
  * Günün ayeti seçimi: namaz günü sınırı (imsak), dilden bağımsız seçim, tam tur, künye.
  */
-import { aktifNamazGunu, ayetMealiOku, dilHavuzu, gununAyetiGorunumu, gununAyetiKaydi, gununAyetiPlani, gunNumarasi, tumHavuz } from '../gununAyeti';
+import { aktifNamazGunu, ayetMealiOku, dilHavuzu, gununAyetiGorunumu, gununAyetiKaydi, gununAyetiPlani, gunNumarasi, isoGun, sonDilimler, tumHavuz, AYET_SIKLIKLARI, ayetSikligiNormalize } from '../gununAyeti';
 import { GUNUN_AYETI_HAVUZU } from '../../data/gununAyetiHavuzu';
 
 /** Her gün 06:00'da imsak. */
@@ -130,4 +130,71 @@ it('plan süren günden başlar, başlangıçlar imsak ve artan sırada', () => 
   expect(new Date(plan[1].baslangicMs).getHours()).toBe(6);
   expect(plan[0].baslangicMs).toBeLessThan(plan[1].baslangicMs);
   expect(plan[1].ref).toBe(gununAyetiKaydi('2026-10-24').ref);
+});
+
+describe('sıklık', () => {
+  /** imsak 06:00, öğle 13:00, ikindi 15:30, akşam 18:00, yatsı 19:30. */
+  const vakitler = (t: Date) => [[6, 0], [13, 0], [15, 30], [18, 0], [19, 30]].map(([s, d]) => new Date(t.getFullYear(), t.getMonth(), t.getDate(), s, d));
+  const simdi = new Date(2026, 11, 28, 14, 20);
+  const saatler = (p: readonly { baslangicMs: number }[]) => p.map((k) => new Date(k.baslangicMs).toTimeString().slice(0, 5));
+
+  it('bozuk kayıt günde bire düşer; saatler 24ü böler', () => {
+    for (const s of AYET_SIKLIKLARI) {
+      expect(ayetSikligiNormalize(s)).toBe(s);
+      if (typeof s === 'number') expect(24 % s).toBe(0);
+    }
+    for (const bozuk of [null, undefined, 5, '1', {}]) expect(ayetSikligiNormalize(bozuk)).toBe('gun');
+  });
+
+  it('saatlik: ayet her saat başı değişir, imsak ayeti değiştirmeden günü yeniler', () => {
+    const imsak0537 = (t: Date) => new Date(t.getFullYear(), t.getMonth(), t.getDate(), 5, 37);
+    const plan = gununAyetiPlani(simdi, imsak0537, 2, 'tr', 1, vakitler);
+    expect(saatler(plan).slice(0, 3)).toEqual(['05:37', '06:00', '07:00']);
+    const ertesi = plan.findIndex((p) => p.gun === '2026-12-29');
+    expect(saatler(plan).slice(ertesi - 1, ertesi + 1)).toEqual(['05:00', '05:37']);
+    expect(plan[ertesi].ref).toBe(plan[ertesi - 1].ref);
+    // İmsak dışında art arda iki kayıt hep farklı ayet; başlangıçlar artan.
+    for (let i = 1; i < plan.length; i++) {
+      expect(plan[i].baslangicMs).toBeGreaterThan(plan[i - 1].baslangicMs);
+      if (i !== ertesi) expect(plan[i].ref).not.toBe(plan[i - 1].ref);
+    }
+  });
+
+  it('12 saatte bir: gece yarısı ve öğlen', () => {
+    expect(saatler(gununAyetiPlani(simdi, imsak6, 1, 'tr', 12, vakitler))).toEqual(['06:00', '12:00', '00:00']);
+  });
+
+  it('her vakitte: beş değişim; konum yoksa günde bire düşer', () => {
+    const plan = gununAyetiPlani(simdi, imsak6, 1, 'tr', 'vakit', vakitler);
+    expect(saatler(plan)).toEqual(['06:00', '13:00', '15:30', '18:00', '19:30']);
+    expect(new Set(plan.map((p) => p.ref)).size).toBe(5);
+    expect(gununAyetiPlani(simdi, imsak6, 3, 'tr', 'vakit', () => null)).toEqual(gununAyetiPlani(simdi, imsak6, 3, 'tr'));
+  });
+
+  it('bir tur bitmeden ayet yinelenmez (saatlik ve vakitlik)', () => {
+    const n = dilHavuzu('tr').length;
+    for (const [siklik, gun] of [[1, Math.floor(n / 24) - 1], ['vakit', Math.floor(n / 5) - 1]] as const) {
+      const refler = gununAyetiPlani(simdi, imsak6, gun, 'tr', siklik, vakitler).map((p) => p.ref);
+      const degisen = refler.filter((r, i) => r !== refler[i - 1]);
+      expect(new Set(degisen).size).toBe(degisen.length);
+    }
+  });
+
+  it('gün içinde yeniden kurulan plan aynıdır (native yük boşuna yazılmaz)', () => {
+    const plan = (s: number) => gununAyetiPlani(new Date(2026, 11, 28, s), imsak6, 7, 'tr', 1, vakitler);
+    expect(plan(20)).toEqual(plan(9));
+  });
+
+  it('ekranın gösterdiği ayet planın o anki kaydıyla aynı; öncekiler ondan önce gösterilenler', () => {
+    for (const siklik of AYET_SIKLIKLARI) {
+      const plan = gununAyetiPlani(new Date(2026, 11, 24, 12), imsak6, 6, 'tr', siklik, vakitler);
+      for (const t of [simdi, new Date(2026, 11, 28, 6, 0), new Date(2026, 11, 28, 3, 10)]) {
+        const refler = plan.filter((p) => p.baslangicMs <= t.getTime()).map((p) => p.ref);
+        const gosterilen = refler.filter((r, i) => r !== refler[i - 1]).reverse();
+        const son = sonDilimler(t, imsak6, siklik, vakitler, 3, 'tr');
+        expect([siklik, son.map((d) => d.kayit.ref)]).toEqual([siklik, gosterilen.slice(0, 4)]);
+        expect(son[0].gun).toBe(isoGun(aktifNamazGunu(t, imsak6)));
+      }
+    }
+  });
 });

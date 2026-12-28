@@ -25,6 +25,13 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     mealYok: 'עדיין אין תרגום בשפה הזאת; מוצג הטקסט הערבי.',
     tanzilBaglanti: 'הטקסט הערבי: מיזם Tanzil (tanzil.net)',
   },
+  siklik: {
+    baslik: 'תדירות החלפת הפסוק',
+    gunluk: 'פעם ביום',
+    oncekiler: 'פסוקים קודמים',
+    iosNot:
+      'הווידג׳ט מתחלף מעצמו. כדי שגם הטפט יתחלף במהלך היום, אפשר להוסיף ב„קיצורים” אוטומציות נוספות בשעות הרצויות.',
+  },
   ayar: {
     widgetBolum: "ווידג'ט",
     widgetEkleyin: "הוספת ווידג'ט למסך הבית",
@@ -32,7 +39,7 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     widgetEkleyinAciklamaIos: "לחיצה ארוכה על מקום ריק במסך הבית, עריכה, הוספת ווידג'ט, Namaz Akışı",
     widgetEkleDugme: 'הוספה למסך הבית',
     duvarBolum: 'תמונת רקע',
-    duvarAnahtar: 'החלפה בכל יום',
+    duvarAnahtar: 'החלפה אוטומטית',
     duvarAcikOzet: "פעיל · מתחדש בכל יום בפג'ר",
     duvarKapaliOzet: 'כבוי',
     yer: 'איפה',

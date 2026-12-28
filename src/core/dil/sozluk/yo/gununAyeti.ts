@@ -24,6 +24,13 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     mealYok: 'Kò sí ìtumọ̀ ní èdè yìí síbẹ̀; ọ̀rọ̀ Lárúbáwá ni a ń fi hàn.',
     tanzilBaglanti: 'Ọ̀rọ̀ Lárúbáwá: Tanzil Project (tanzil.net)',
   },
+  siklik: {
+    baslik: 'Ìgbà tí āyah ń yí padà',
+    gunluk: 'Ẹ̀ẹ̀kan lójúmọ́',
+    oncekiler: 'Àwọn āyah tó kọjá',
+    iosNot:
+      'Widget ń yí padà fúnra rẹ̀. Kí àwòrán ẹ̀yìn náà lè yí padà láàárín ọjọ́, ẹ lè fi àwọn iṣẹ́ aládàáṣe míì kún Shortcuts ní àwọn àkókò tí ẹ bá fẹ́.',
+  },
   ayar: {
     widgetBolum: 'Wíjẹ́ẹ̀tì',
     widgetEkleyin: 'Ẹ fi wíjẹ́ẹ̀tì kún ojú-ìbòjú ilé yín',
@@ -31,7 +38,7 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     widgetEkleyinAciklamaIos: 'Ẹ tẹ ibi òfo kan lórí Home Screen pẹ́, Edit, Add Widget, Namaz Akışı',
     widgetEkleDugme: 'Fi kún ojú-ìbòjú ilé',
     duvarBolum: 'Àwòrán ìbòjú',
-    duvarAnahtar: 'Yí i padà lójoojúmọ́',
+    duvarAnahtar: 'Kí ó máa yí padà fúnra rẹ̀',
     duvarAcikOzet: 'Ó wà ní títàn · à ń tún un ṣe lójoojúmọ́ ní Subh',
     duvarKapaliOzet: 'Ó wà ní pípa',
     yer: 'Ibo',

@@ -24,6 +24,13 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     mealYok: 'Дар ин забон ҳанӯз тарҷума нест; матни арабӣ нишон дода мешавад.',
     tanzilBaglanti: 'Матни арабӣ: Лоиҳаи Tanzil (tanzil.net)',
   },
+  siklik: {
+    baslik: 'Оят чанд вақт пас иваз шавад',
+    gunluk: 'Рӯзе як бор',
+    oncekiler: 'Оятҳои пешина',
+    iosNot:
+      'Виҷет худаш иваз мешавад. Барои он ки тасвири замина низ дар тӯли рӯз иваз шавад, дар «Фармонҳои зуд» метавонед барои вақтҳои дилхоҳатон боз автоматикунониҳо илова кунед.',
+  },
   ayar: {
     widgetBolum: 'Виҷет',
     widgetEkleyin: 'Ба экрани асосӣ виҷет илова кунед',
@@ -31,7 +38,7 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     widgetEkleyinAciklamaIos: 'Ҷои холии экрани асосиро пахш карда нигоҳ доред, Таҳрир, Илова кардани виҷет, Namaz Akışı',
     widgetEkleDugme: 'Ба экрани асосӣ илова кунед',
     duvarBolum: 'Тасвири замина',
-    duvarAnahtar: 'Ҳар рӯз иваз кунед',
+    duvarAnahtar: 'Худкор иваз шавад',
     duvarAcikOzet: 'Фаъол · ҳар рӯз ҳангоми бомдод нав мешавад',
     duvarKapaliOzet: 'Хомӯш',
     yer: 'Дар куҷо',

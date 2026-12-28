@@ -24,6 +24,13 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     mealYok: "Mbola tsy misy dikan-teny amin'ity fiteny ity; ny soratra arabo no aseho.",
     tanzilBaglanti: 'Soratra arabo: Tetikasa Tanzil (tanzil.net)',
   },
+  siklik: {
+    baslik: 'Impiry no miova ny andininy',
+    gunluk: 'Indray mandeha isan\'andro',
+    oncekiler: 'Andininy teo aloha',
+    iosNot:
+      'Miova ho azy ny widget. Raha tianao hiova mandritra ny andro koa ny sary ambadika, afaka manampy fanao mandeha ho azy hafa ao amin\'ny Shortcuts ianao amin\'ny ora tianao.',
+  },
   ayar: {
     widgetBolum: 'Widget',
     widgetEkleyin: "Ampio widget eo amin'ny efijery fandraisana",
@@ -31,7 +38,7 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     widgetEkleyinAciklamaIos: "Tsindrio ela ny toerana malalaka eo amin'ny efijery fandraisana, Ovay, Ampio widget, Namaz Akışı",
     widgetEkleDugme: "Ampio eo amin'ny efijery fandraisana",
     duvarBolum: 'Sary ambadika',
-    duvarAnahtar: "Ovay isan'andro",
+    duvarAnahtar: 'Miova ho azy',
     duvarAcikOzet: "Mandeha · havaozina isan'andro amin'ny Fajr",
     duvarKapaliOzet: 'Tsy mandeha',
     yer: 'Aiza',

@@ -3,9 +3,9 @@ import WidgetKit
 
 // iOS GUNUN AYETI WIDGET'I (#380 iOS ikizi). Sozlesme: `docs/ajan/gunun-ayeti.md`.
 //
-// Native ayet SECMEZ: JS 14 gunluk plani App Group'a yazar (`gununAyetiKaydet`), burada
+// Native ayet SECMEZ: JS plani (sikliga gore 7-14 gun) App Group'a yazar (`gununAyetiKaydet`), burada
 // `GununAyetiKarari` (saf, `WidgetKarari.swift`) "su anki kaydi" ve zaman cizelgesini verir.
-// Her plan kaydi kendi `baslangicMs`'inde (o gunun imsaki) girdi olur; WidgetKit gunu
+// Her plan kaydi kendi `baslangicMs`'inde (imsak; sik degisen ayette gun ici an) girdi olur; WidgetKit ayeti
 // uygulama acilmadan cevirir. Plan biterse son kayit kalir.
 //
 // SIGMA KURALI: meal ASLA "…" ile kesilmez. Her boyut `ViewThatFits` ile adim adim iner
@@ -1208,7 +1208,7 @@ struct GununAyetiSaglayici: TimelineProvider {
         completion(gercek ?? .bos(Date()))
     }
 
-    /// `.atEnd`: son girdiden (planin son gunu) sonra sistem yeniden ister. Plan bittiyse
+    /// `.atEnd`: son girdiden (cizelgenin sonu) sonra sistem yeniden ister. Plan bittiyse
     /// (gelecek girdi yok) `.never` — tek girdili `.atEnd` bos yere yeniden yukleme dongusu
     /// kurardi; JS her yazimda bu turu zaten tazeler.
     func getTimeline(in context: Context, completion: @escaping (Timeline<AyetWidgetGirdisi>) -> Void) {

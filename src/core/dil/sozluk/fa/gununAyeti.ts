@@ -25,6 +25,13 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     mealYok: 'هنوز ترجمه‌ای به این زبان نیست؛ متن عربی نشان داده می‌شود.',
     tanzilBaglanti: 'متن عربی: پروژهٔ Tanzil (tanzil.net)',
   },
+  siklik: {
+    baslik: 'آیه هر چند وقت عوض شود',
+    gunluk: 'روزی یک بار',
+    oncekiler: 'آیه‌های پیشین',
+    iosNot:
+      'ابزارک خودش عوض می‌شود. برای اینکه تصویر زمینه هم در طول روز عوض شود، می‌توانید در میانبرها برای ساعت‌های دلخواه خودکارسازی‌های بیشتری بیفزایید.',
+  },
   ayar: {
     widgetBolum: 'ابزارک',
     widgetEkleyin: 'افزودن ابزارک به صفحهٔ اصلی',
@@ -32,7 +39,7 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     widgetEkleyinAciklamaIos: 'روی جای خالی صفحهٔ اصلی انگشت را نگه دارید، ویرایش، افزودن ابزارک، Namaz Akışı',
     widgetEkleDugme: 'افزودن به صفحهٔ اصلی',
     duvarBolum: 'تصویر زمینه',
-    duvarAnahtar: 'هر روز عوض شود',
+    duvarAnahtar: 'خودکار عوض شود',
     duvarAcikOzet: 'روشن · هر روز هنگام صبح تازه می‌شود',
     duvarKapaliOzet: 'خاموش',
     yer: 'کجا',

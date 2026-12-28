@@ -25,6 +25,13 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     mealYok: 'Non c’è ancora una traduzione in questa lingua; si mostra il testo arabo.',
     tanzilBaglanti: 'Testo arabo: Tanzil Project (tanzil.net)',
   },
+  siklik: {
+    baslik: 'Ogni quanto cambia il versetto',
+    gunluk: 'Una volta al giorno',
+    oncekiler: 'Versetti precedenti',
+    iosNot:
+      'Il widget cambia da solo. Per cambiare anche lo sfondo durante la giornata, potete aggiungere altre automazioni in Comandi agli orari che preferite.',
+  },
   ayar: {
     widgetBolum: 'Widget',
     widgetEkleyin: 'Aggiunga un widget alla schermata Home',
@@ -32,7 +39,7 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     widgetEkleyinAciklamaIos: 'Tenga premuto su uno spazio vuoto della schermata Home, Modifica, Aggiungi widget, Namaz Akışı',
     widgetEkleDugme: 'Aggiungere alla schermata Home',
     duvarBolum: 'Sfondo',
-    duvarAnahtar: 'Cambiarlo ogni giorno',
+    duvarAnahtar: 'Cambio automatico',
     duvarAcikOzet: 'Attivo · aggiornato ogni giorno al Fajr',
     duvarKapaliOzet: 'Disattivato',
     yer: 'Dove',

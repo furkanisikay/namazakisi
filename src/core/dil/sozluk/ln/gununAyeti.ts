@@ -24,6 +24,13 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     mealYok: 'Libongoli na lokota oyo ezali naino te; maloba ya Arabe nde emonisami.',
     tanzilBaglanti: 'Maloba ya Arabe: Tanzil Project (tanzil.net)',
   },
+  siklik: {
+    baslik: 'Mbala boni molɔngɔ ebongwanaka',
+    gunluk: 'Mbala moko na mokɔlɔ',
+    oncekiler: 'Milɔngɔ eleki',
+    iosNot:
+      'Widget ebongwanaka yango moko. Mpo wallpaper mpe ebongwana na kati ya mokɔlɔ, bokoki kobakisa automation mosusu na Shortcuts na bangonga oyo bolingi.',
+  },
   ayar: {
     widgetBolum: 'Widget',
     widgetEkleyin: 'Bobakisa widget na ekran ya liboso',
@@ -31,7 +38,7 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     widgetEkleyinAciklamaIos: 'Bofina ntango molai na esika ezangi elɔkɔ na ekran ya liboso, Edit, Add Widget, Namaz Akışı',
     widgetEkleDugme: 'Bobakisa na ekran ya liboso',
     duvarBolum: 'Elilingi ya ekran',
-    duvarAnahtar: 'Bobongola yango mokɔlɔ na mokɔlɔ',
+    duvarAnahtar: 'Kobongwana yango moko',
     duvarAcikOzet: 'Efungwami · ebongwanaka mokɔlɔ na mokɔlɔ na Fajr',
     duvarKapaliOzet: 'Ekangami',
     yer: 'Esika',

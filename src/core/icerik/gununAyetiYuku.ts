@@ -9,7 +9,7 @@ import { aktifDil, sozluk } from '../dil/aktifDil';
 import type { DilKodu } from '../dil/diller';
 import { aktifPrayerTimes } from '../vakit/aktifHesap';
 import { anAyariNormalize, anIcerikleri, VARSAYILAN_AN, type AnIcerigi, type AnPenceresi, type DuvarAnAyari, type DuvarAni } from './duvarAnlari';
-import { aktifNamazGunu, gununAyetiPlani, type GununAyetiPlanKaydi, type ImsakKaynagi } from './gununAyeti';
+import { aktifNamazGunu, gununAyetiPlani, type AyetSikligi, type GununAyetiPlanKaydi, type ImsakKaynagi, type VakitBaslangiciKaynagi } from './gununAyeti';
 import {
   DUVAR_GOKLERI,
   fotoAyariNormalize,
@@ -127,6 +127,16 @@ export function koordinatVakitKaynagi(koordinat: { lat: number; lng: number } | 
   };
 }
 
+/** Koordinattan ayetin "her vakit girince" değiştiği anlar; konum yoksa null. */
+export function koordinatVakitBaslangiclari(koordinat: { lat: number; lng: number } | null): VakitBaslangiciKaynagi {
+  if (!koordinat || (koordinat.lat === 0 && koordinat.lng === 0)) return () => null;
+  const c = new Coordinates(koordinat.lat, koordinat.lng);
+  return (tarih) => {
+    const p = aktifPrayerTimes(c, tarih);
+    return [p.fajr, p.dhuhr, p.asr, p.maghrib, p.isha];
+  };
+}
+
 /**
  * O an çizilen ayar: "vakte uysun" açık ve zemin bir gökse, gök o anın vaktine göre seçilir
  * (native `etkinGok` ile aynı: aktif namaz gününün vakitleri; konum yoksa seçilen gök kalır).
@@ -148,16 +158,22 @@ export function gununAyetiYukuOlustur(
   dil: DilKodu = aktifDil(),
   gunSayisi = 14,
   vakitler: VakitKaynagi = () => null,
-  anPencereleri: readonly AnPenceresi[] = []
+  anPencereleri: readonly AnPenceresi[] = [],
+  siklik: AyetSikligi = 'gun',
+  vakitBaslangiclari: VakitBaslangiciKaynagi = () => null
 ): GununAyetiYuku {
+  const gunVakitleri = new Map<string, GunVakitleri | null>();
   const m = sozluk(dil).gununAyeti;
   return {
     v: 1,
     dil,
     metin: { etiket: m.etiket, sigmiyor: m.sigmiyor, acin: m.acin, arapcaKaynagi: m.arapcaKaynagi },
-    plan: gununAyetiPlani(simdi, imsak, gunSayisi, dil).map(({ tamKunye: _tam, ...kayit }) => {
-      const [yil, ay, gun] = kayit.gun.split('-').map(Number);
-      const v = vakitler(new Date(yil, ay - 1, gun, 12));
+    plan: gununAyetiPlani(simdi, imsak, gunSayisi, dil, siklik, vakitBaslangiclari).map(({ tamKunye: _tam, ...kayit }) => {
+      if (!gunVakitleri.has(kayit.gun)) {
+        const [yil, ay, gun] = kayit.gun.split('-').map(Number);
+        gunVakitleri.set(kayit.gun, vakitler(new Date(yil, ay - 1, gun, 12)));
+      }
+      const v = gunVakitleri.get(kayit.gun);
       return v ? { ...kayit, vakitler: v } : kayit;
     }),
     duvar,

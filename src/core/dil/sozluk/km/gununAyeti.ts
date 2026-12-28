@@ -25,6 +25,13 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     mealYok: 'មិនទាន់មានការបកប្រែជាភាសានេះនៅឡើយ កំពុងបង្ហាញអត្ថបទអារ៉ាប់។',
     tanzilBaglanti: 'អត្ថបទអារ៉ាប់៖ Tanzil Project (tanzil.net)',
   },
+  siklik: {
+    baslik: 'អាយ៉ាត់ប្ដូរញឹកញាប់ប៉ុនណា',
+    gunluk: 'ម្ដងក្នុងមួយថ្ងៃ',
+    oncekiler: 'អាយ៉ាត់មុនៗ',
+    iosNot:
+      'វិដជិតប្ដូរដោយខ្លួនឯង។ ដើម្បីឲ្យផ្ទាំងរូបភាពប្ដូរក្នុងពេលថ្ងៃដែរ អ្នកអាចបន្ថែមស្វ័យប្រវត្តិកម្មផ្សេងទៀតក្នុង Shortcuts តាមម៉ោងដែលអ្នកចង់បាន។',
+  },
   ayar: {
     widgetBolum: 'ធាតុក្រាហ្វិក',
     widgetEkleyin: 'បន្ថែមធាតុក្រាហ្វិកទៅអេក្រង់ដើម',
@@ -32,7 +39,7 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     widgetEkleyinAciklamaIos: 'ចុចឲ្យយូរលើកន្លែងទំនេរនៃអេក្រង់ដើម, កែ, បន្ថែមធាតុក្រាហ្វិក, Namaz Akışı',
     widgetEkleDugme: 'បន្ថែមទៅអេក្រង់ដើម',
     duvarBolum: 'ផ្ទាំងរូបភាព',
-    duvarAnahtar: 'ប្ដូររាល់ថ្ងៃ',
+    duvarAnahtar: 'ប្ដូរដោយស្វ័យប្រវត្តិ',
     duvarAcikOzet: 'បើក · ធ្វើឲ្យថ្មីរាល់ថ្ងៃនៅពេលស៊ូពុស',
     duvarKapaliOzet: 'បិទ',
     yer: 'ទីកន្លែង',

@@ -25,6 +25,13 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     mealYok: 'Aún no hay traducción en este idioma; se muestra el texto árabe.',
     tanzilBaglanti: 'Texto árabe: Tanzil Project (tanzil.net)',
   },
+  siklik: {
+    baslik: 'Con qué frecuencia cambia la aleya',
+    gunluk: 'Una vez al día',
+    oncekiler: 'Aleyas anteriores',
+    iosNot:
+      'El widget cambia solo. Para que el fondo de pantalla también cambie durante el día, puede añadir más automatizaciones en Atajos a las horas que desee.',
+  },
   ayar: {
     widgetBolum: 'Widget',
     widgetEkleyin: 'Añadir un widget a la pantalla de inicio',
@@ -32,7 +39,7 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     widgetEkleyinAciklamaIos: 'Mantenga pulsado un espacio vacío de la pantalla de inicio, Editar, Añadir widget, Namaz Akışı',
     widgetEkleDugme: 'Añadir a la pantalla de inicio',
     duvarBolum: 'Fondo de pantalla',
-    duvarAnahtar: 'Cambiar cada día',
+    duvarAnahtar: 'Cambiar automáticamente',
     duvarAcikOzet: 'Activado · se renueva cada día en Fajr',
     duvarKapaliOzet: 'Desactivado',
     yer: 'Dónde',

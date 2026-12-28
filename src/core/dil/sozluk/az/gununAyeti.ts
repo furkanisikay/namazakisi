@@ -25,6 +25,13 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     mealYok: 'Bu dildə hələ tərcümə yoxdur; ərəbcə mətn göstərilir.',
     tanzilBaglanti: 'Ərəbcə mətn: Tanzil layihəsi (tanzil.net)',
   },
+  siklik: {
+    baslik: 'Ayə nə qədər tez-tez dəyişsin',
+    gunluk: 'Gündə bir dəfə',
+    oncekiler: 'Əvvəlki ayələr',
+    iosNot:
+      'Vidcet öz-özünə dəyişir. Divar kağızının da gün ərzində dəyişməsi üçün Shortcuts tətbiqinə istədiyiniz saatlarda əlavə avtomatlaşdırmalar əlavə edə bilərsiniz.',
+  },
   ayar: {
     widgetBolum: 'Vidcet',
     widgetEkleyin: 'Ana ekrana vidcet əlavə edin',
@@ -32,7 +39,7 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     widgetEkleyinAciklamaIos: 'Ana ekranda boş yerə uzun basın, Edit, Add Widget, Namaz Akışı',
     widgetEkleDugme: 'Ana ekrana əlavə edin',
     duvarBolum: 'Divar kağızı',
-    duvarAnahtar: 'Hər gün dəyişin',
+    duvarAnahtar: 'Avtomatik dəyişsin',
     duvarAcikOzet: 'Açıq · hər gün sübhdə yenilənir',
     duvarKapaliOzet: 'Bağlı',
     yer: 'Harada',

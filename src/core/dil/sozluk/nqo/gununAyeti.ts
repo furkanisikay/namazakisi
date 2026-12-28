@@ -25,6 +25,13 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     mealYok: 'ߓߊߦߍߟߍߡߊ߲ߠߌ ߛߌ߫ ߕߍ߫ ߣߌ߲߬ ߞߊ߲ ߣߊ߬ ߝߟߐ; ߊߙߊߓߎߞߊ߲ ߛߓߍ߫ ߓߍ߫ ߦߌ߬ߘߊ߬.',
     tanzilBaglanti: 'ߊߙߊߓߎߞߊ߲ ߛߓߍ߫: Tanzil Project (ߕߊ߲ߖ߭ߌߟ.ߣߋߕ)',
   },
+  siklik: {
+    baslik: 'ߊߦߊ ߦߋ߫ ߡߊߦߟߍ߬ߡߊ߬ ߛߌ߬ߢߊ߬ ߖߋ߬ߟߌ߬',
+    gunluk: 'ߛߌ߬ߢߊ߬ ߞߋߟߋ߲߫ ߟߏ߲ ߞߏߣߐ߫',
+    oncekiler: 'ߊߦߊ ߕߊ߬ߡߌ߲߬ߣߍ߲ ߠߎ߬',
+    iosNot:
+      'Widget ߦߋ߫ ߡߊߦߟߍ߬ߡߊ߬ ߊ߬ ߖߘߍ߬ߡߊ߬. ߛߴߊ߬ ߞߍ߫ ߞߐߜߐ ߝߣߊ߫ ߦߋ߫ ߡߊߦߟߍ߬ߡߊ߬ ߟߏ߲ ߞߏߣߐ߫߸ ߊߟߎ߫ ߓߍ߫ ߛߋ߫ ߞߊ߬ ߓߊ߯ߙߊ߫ ߖߘߍ߬ߞߊ߬ߞߍ ߜߘߏ߫ ߟߎ߬ ߝߙߊ߬ Shortcuts ߞߊ߲߬.',
+  },
   ayar: {
     widgetBolum: 'Widget',
     widgetEkleyin: 'ߊߟߎ߫ ߦߋ߫ Widget ߟߊ߫ ߊߟߎ߫ ߟߊ߫ ߢߍ߫ ߝߟߐ ߞߊ߲',
@@ -32,7 +39,7 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     widgetEkleyinAciklamaIos: 'ߊߟߎ߫ ߦߋ߫ ߦߙߐ߫ ߟߊ߲ߞߏߟߏ߲ ߘߌߜߌ ߞߊ߬ ߡߍ߲ Home Screen ߞߊ߲߸ Edit߸ Add Widget߸ Namaz Akışı',
     widgetEkleDugme: 'ߊ߬ ߟߊ߫ ߢߍ߫ ߝߟߐ ߞߊ߲',
     duvarBolum: 'ߞߐߜߐߖߊ',
-    duvarAnahtar: 'ߊ߬ ߦߍߟߍߡߊ ߟߏ߲ ߏ߬ ߟߏ߲',
+    duvarAnahtar: 'ߊ߬ ߦߍ߬ߘߍ ߦߋ߫ ߡߊߦߟߍ߬ߡߊ߬',
     duvarAcikOzet: 'ߊ߬ ߘߊߦߍߟߍߣߍ߲ · ߊ߬ ߓߍ߫ ߞߎߘߊ ߟߏ߲ ߏ߬ ߟߏ߲ ߖߍߡߎߙߍ߲ ߣߊ߬',
     duvarKapaliOzet: 'ߊ߬ ߘߊߕߎߜߎ߲ߠߍ߲',
     yer: 'ߦߙߐ߫',

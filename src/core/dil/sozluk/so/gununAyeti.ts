@@ -24,6 +24,13 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     mealYok: 'Weli tarjumaad kuma jirto luqaddan; qoraalka Carabiga ayaa la tusayaa.',
     tanzilBaglanti: 'Qoraalka Carabiga: Mashruuca Tanzil (tanzil.net)',
   },
+  siklik: {
+    baslik: 'Inta jeer ee aayaddu isbeddesho',
+    gunluk: 'Hal mar maalintii',
+    oncekiler: 'Aayadihii hore',
+    iosNot:
+      'Widget-ku iskiis ayuu isu beddelaa. Si uu gidaarka shaashadduna maalintii isu beddelo, waxaad "Shortcuts" ku dari kartaa otomaatig kale waqtiyada aad rabto.',
+  },
   ayar: {
     widgetBolum: 'Wijitka',
     widgetEkleyin: 'Ku dar wijit shaashaddaada hore',
@@ -31,7 +38,7 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     widgetEkleyinAciklamaIos: 'Si dheer u taabo meel bannaan oo shaashadda hore ah, "Edit", "Add Widget", Namaz Akışı',
     widgetEkleDugme: 'Ku dar shaashadda hore',
     duvarBolum: 'Sawirka asalka',
-    duvarAnahtar: 'Beddel maalin kasta',
+    duvarAnahtar: 'Si otomaatig ah u beddel',
     duvarAcikOzet: 'Shidan · waxaa la cusboonaysiiyaa maalin kasta waqtiga Subax',
     duvarKapaliOzet: 'Dansan',
     yer: 'Meesha',

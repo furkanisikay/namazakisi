@@ -20,12 +20,13 @@ import com.furkanisikay.namazakisi.duvar.DuvarKagidiUygulayici
  *   sayımını ve namaz sınır alarmının iptal sayımını besler; ayet widget'ı oraya girmez.
  * - Namaz sınır alarmı requestCode 0 + `VAKIT_SINIRI` niyetidir; aynı niyet ezilirdi.
  *
- * Dakikalık/periyodik iş YOK: planın bir sonraki `baslangicMs`'ine (imsak) TEK alarm; duvar
+ * Dakikalık/periyodik iş YOK: planın bir sonraki `baslangicMs`'ine (imsak; sık değişen ayette gün içi an) TEK alarm; duvar
  * kâğıdı vakte uyan bir gökteyse aynı alarm bir sonraki gök sınırına kurulur
  * (`GununAyetiKurallari.sonrakiUyanmaMs`). Widget yalnızken alarm UYANDIRMAZ (`RTC`, widget ekran
  * açıkken görünür); duvar kâğıdı açıksa `RTC_WAKEUP` + Doze'da da çalışan kurulum
  * (`…AllowWhileIdle`): kişi telefonu eline aldığında kilit ekranında bugünün ayeti hazır olsun.
- * Günde bir uyanma; vakte uyan gökte günde beş; anlar açıksa (`DuvarAnlari`) cumada üç, ramazanda
+ * Günde bir uyanma (kullanıcı ayeti sıklaştırdıysa vakitte beş, saatte bir seçiliyse yirmi beş);
+ * vakte uyan gökte günde beş; anlar açıksa (`DuvarAnlari`) cumada üç, ramazanda
  * bir, bayramda iki daha.
  *
  * Tetikler: sınır alarmı, saat/saat dilimi/tarih değişimi, açılış ve paket güncellemesi

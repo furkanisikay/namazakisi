@@ -25,6 +25,13 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     mealYok: 'මෙම භාෂාවෙන් තවම පරිවර්තනයක් නැත; අරාබි පාඨය පෙන්වයි.',
     tanzilBaglanti: 'අරාබි පාඨය: Tanzil Project (tanzil.net)',
   },
+  siklik: {
+    baslik: 'ආයතය වෙනස් වන වාර ගණන',
+    gunluk: 'දිනකට වරක්',
+    oncekiler: 'පෙර ආයත',
+    iosNot:
+      'විජට්ටුව ඉබේම වෙනස් වේ. දවස තුළ බිතුපතද වෙනස් වීමට, ඔබ කැමති වේලාවන්ට Shortcuts හි තවත් ස්වයංක්‍රීයකරණ එක් කළ හැකිය.',
+  },
   ayar: {
     widgetBolum: 'විජට්',
     widgetEkleyin: 'ඔබගේ මුල් තිරයට විජට් එකක් එක් කරන්න',
@@ -32,7 +39,7 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     widgetEkleyinAciklamaIos: 'ඔබගේ මුල් තිරයේ හිස් තැනක් දිගු ඔබන්න, සංස්කරණය, විජට් එක් කරන්න, Namaz Akışı',
     widgetEkleDugme: 'මුල් තිරයට එක් කරන්න',
     duvarBolum: 'බිතුපත',
-    duvarAnahtar: 'දිනපතා වෙනස් කරන්න',
+    duvarAnahtar: 'ස්වයංක්‍රීයව වෙනස් වන්න',
     duvarAcikOzet: 'ක්‍රියාත්මකයි · දිනපතා ෆජ්ර් වේලාවේ යාවත්කාලීන වේ',
     duvarKapaliOzet: 'අක්‍රියයි',
     yer: 'කොතැනද',

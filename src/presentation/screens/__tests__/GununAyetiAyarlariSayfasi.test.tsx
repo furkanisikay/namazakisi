@@ -9,10 +9,16 @@ import { act, fireEvent, render, waitFor } from '@testing-library/react-native';
 import { Linking, Platform } from 'react-native';
 import { GununAyetiAyarlariSayfasi } from '../GununAyetiAyarlariSayfasi';
 import { VARSAYILAN_DUVAR_AYARI } from '../../../core/icerik/gununAyetiYuku';
+import type { AyetSikligi } from '../../../core/icerik/gununAyeti';
 import { ingilizceyeGec, turkceKalanlar } from '../../../__tests__/yardimci/ingilizceDenetimi';
 import { aktifDiliKur, aktifDilSifirla } from '../../../core/dil/aktifDil';
 
+let mockSiklik: AyetSikligi = 'gun';
+let mockKoordinat = { lat: 0, lng: 0 };
 const mockServis = {
+    siklikDinle: () => () => undefined,
+    siklikAnlik: () => mockSiklik,
+    siklikKaydet: jest.fn(),
     duvarAyariOku: jest.fn(),
     duvarAyariKaydet: jest.fn(),
     duvarKagidiDurumu: jest.fn(),
@@ -33,7 +39,7 @@ jest.mock('../../../core/theme', () => ({
 jest.mock('@expo/vector-icons/FontAwesome5', () => () => null);
 jest.mock('expo-font', () => ({ useFonts: () => [true] }));
 jest.mock('../../store/hooks', () => ({
-    useAppSelector: (sec: (s: unknown) => unknown) => sec({ konum: { koordinatlar: { lat: 0, lng: 0 } } }),
+    useAppSelector: (sec: (s: unknown) => unknown) => sec({ konum: { koordinatlar: mockKoordinat } }),
 }));
 jest.mock('../../components/common/KisaBildirim', () => ({ kisaBildirimGoster: jest.fn() }));
 jest.mock('../../components/ortak/AnahtarSatiri', () => {
@@ -46,7 +52,12 @@ jest.mock('../../components/ortak/AnahtarSatiri', () => {
 });
 jest.mock('../../components/ortak/SecenekListesi', () => {
     const { Text: T } = require('react-native');
-    return { SecenekListesi: ({ secenekler }: { secenekler: { etiket: string }[] }) => <T>{secenekler.map((s) => s.etiket).join(', ')}</T> };
+    // Dokunuş üçüncü seçeneği seçer (sıklıkta "1 saat").
+    return {
+        SecenekListesi: ({ testID, secenekler, onSec }: { testID?: string; secenekler: { deger: unknown; etiket: string; kullanilamaz?: boolean }[]; onSec: (d: unknown) => void }) => (
+            <T testID={testID} onPress={() => onSec(secenekler[2].deger)}>{secenekler.map((s) => (s.kullanilamaz ? `(${s.etiket})` : s.etiket)).join(', ')}</T>
+        ),
+    };
 });
 jest.mock('../../components/common/BildirimModali', () => {
     const { Text: T, View: V } = require('react-native');
@@ -73,6 +84,9 @@ const durum = (d: Partial<{ destekli: boolean; engelli: boolean; sonHataVar: boo
 describe('GununAyetiAyarlariSayfasi', () => {
     beforeEach(() => {
         jest.clearAllMocks();
+        mockSiklik = 'gun';
+        mockKoordinat = { lat: 0, lng: 0 };
+        mockServis.siklikKaydet.mockResolvedValue(undefined);
         mockServis.duvarAyariOku.mockResolvedValue(VARSAYILAN_DUVAR_AYARI);
         mockServis.duvarAyariKaydet.mockResolvedValue(undefined);
         mockServis.duvarKagidiDurumu.mockResolvedValue(durum());
@@ -157,6 +171,49 @@ describe('GununAyetiAyarlariSayfasi', () => {
             await d.findByText(/Günün Saati/);
             await d.findByTestId('duvar-duzenle');
             expect(d.queryByTestId('gunun-ayeti-vakte-uysun-ios')).toBeNull();
+        });
+    });
+
+    describe('ayetin sıklığı', () => {
+        afterEach(() => jest.restoreAllMocks());
+
+        it('seçim kaydedilir ve Android duvar kâğıdına hemen uygulanır', async () => {
+            jest.replaceProperty(Platform, 'OS', 'android');
+            mockKoordinat = { lat: 41, lng: 29 };
+            const e = render(<GununAyetiAyarlariSayfasi />);
+            const liste = await e.findByTestId('gunun-ayeti-siklik');
+            expect(e.getByText('Günde bir, Her vakit girince, 1 saat, 2 saat, 3 saat, 4 saat, 6 saat, 8 saat, 12 saat')).toBeTruthy();
+            fireEvent.press(liste);
+            expect(mockServis.siklikKaydet).toHaveBeenCalledWith(1);
+            await waitFor(() => expect(mockServis.duvarKagidiniSimdiUygula).toHaveBeenCalled());
+        });
+
+        it('sık değişimde "her gün imsakta" yazmaz, seçilen sıklığı yazar', async () => {
+            jest.replaceProperty(Platform, 'OS', 'android');
+            mockSiklik = 1;
+            mockServis.duvarAyariOku.mockResolvedValue({ ...VARSAYILAN_DUVAR_AYARI, acik: true });
+            const e = render(<GununAyetiAyarlariSayfasi />);
+            await e.findByTestId('gunun-ayeti-duvar-anahtar');
+            expect(e.getByText('Kendiliğinden değişsin | Açık · 1 saat')).toBeTruthy();
+            expect(e.queryByText(/her gün imsakta/i)).toBeNull();
+        });
+
+        it('konum yoksa vakit seçeneği kapalıdır; seçili kaldıysa nedeni yazılır', async () => {
+            jest.replaceProperty(Platform, 'OS', 'android');
+            mockSiklik = 'vakit';
+            const e = render(<GununAyetiAyarlariSayfasi />);
+            await e.findByTestId('gunun-ayeti-duvar-anahtar');
+            expect(e.getByText(/\(Her vakit girince\)/)).toBeTruthy();
+            expect(e.getByText(/önce konum seçin/)).toBeTruthy();
+        });
+
+        it('iPhone: sık değişimde duvar kâğıdı için ek otomasyon tek yerde anlatılır', async () => {
+            jest.replaceProperty(Platform, 'OS', 'ios');
+            mockSiklik = 3;
+            const e = render(<GununAyetiAyarlariSayfasi />);
+            expect(await e.findByTestId('gunun-ayeti-siklik-ios')).toBeTruthy();
+            await e.findByTestId('duvar-duzenle');
+            expect(e.queryByTestId('gunun-ayeti-vakte-uysun-ios')).toBeNull();
         });
     });
 

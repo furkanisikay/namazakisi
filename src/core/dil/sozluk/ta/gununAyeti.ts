@@ -25,6 +25,13 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     mealYok: 'இந்த மொழியில் இன்னும் மொழிபெயர்ப்பு இல்லை; அரபு உரை காட்டப்படுகிறது.',
     tanzilBaglanti: 'அரபு உரை: Tanzil திட்டம் (tanzil.net)',
   },
+  siklik: {
+    baslik: 'வசனம் எவ்வளவு அடிக்கடி மாறும்',
+    gunluk: 'ஒரு நாளுக்கு ஒரு முறை',
+    oncekiler: 'முந்தைய வசனங்கள்',
+    iosNot:
+      'விட்ஜெட் தானாகவே மாறும். பகலில் வால்பேப்பரும் மாற, நீங்கள் விரும்பும் நேரங்களுக்கு Shortcuts-இல் கூடுதல் தானியக்கங்களைச் சேர்க்கலாம்.',
+  },
   ayar: {
     widgetBolum: 'விட்ஜெட்',
     widgetEkleyin: 'முகப்புத் திரையில் விட்ஜெட்டைச் சேர்க்கவும்',
@@ -32,7 +39,7 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     widgetEkleyinAciklamaIos: 'முகப்புத் திரையில் காலியான இடத்தை நீண்ட நேரம் அழுத்தவும், திருத்து, விட்ஜெட்டைச் சேர், Namaz Akışı',
     widgetEkleDugme: 'முகப்புத் திரையில் சேர்க்க',
     duvarBolum: 'வால்பேப்பர்',
-    duvarAnahtar: 'தினமும் மாற்றுக',
+    duvarAnahtar: 'தானாக மாறட்டும்',
     duvarAcikOzet: 'இயக்கத்தில் · தினமும் ஃபஜ்ர் நேரத்தில் புதுப்பிக்கப்படும்',
     duvarKapaliOzet: 'முடக்கத்தில்',
     yer: 'எங்கே',
