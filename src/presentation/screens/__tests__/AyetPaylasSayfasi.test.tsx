@@ -40,15 +40,22 @@ jest.mock('react-native-view-shot', () => ({ captureRef: (...a: unknown[]) => mo
 const mockPaylas = jest.fn();
 jest.mock('expo-sharing', () => ({ isAvailableAsync: () => Promise.resolve(true), shareAsync: (...a: unknown[]) => mockPaylas(...a) }));
 
-async function ac() {
-    const e = render(<AyetPaylasSayfasi />);
-    await act(async () => undefined);
+/** En uzun Türkçe ayetin boyuna yakın yükseklik (önizlemenin yaklaşık üçte biri). */
+const YAZI_BOYU = 100;
+
+async function tamamla(e: ReturnType<typeof render>) {
     // Yazının ölçüm kopyaları jest'te düzen olayı üretmez: önizleme ve tam boy için elle verilir.
     for (let i = 0; i < 6; i++) {
         const olcumler = e.queryAllByTestId('duvar-yazi-olcum', { includeHiddenElements: true });
         if (!olcumler.length) break;
-        olcumler.forEach((o) => fireEvent(o, 'layout', { nativeEvent: { layout: { height: 60 } } }));
+        olcumler.forEach((o) => fireEvent(o, 'layout', { nativeEvent: { layout: { height: YAZI_BOYU } } }));
     }
+}
+
+async function ac() {
+    const e = render(<AyetPaylasSayfasi />);
+    await act(async () => undefined);
+    await tamamla(e);
     return e;
 }
 
@@ -65,7 +72,7 @@ describe('AyetPaylasSayfasi', () => {
         const e = await ac();
         const logolar = () => e.queryAllByTestId('ayet-paylas-logo', { includeHiddenElements: true }).length;
         expect(logolar()).toBe(2);
-        fireEvent(e.getByTestId('ayet-paylas-logo-anahtar'), 'valueChange', false);
+        fireEvent.press(e.getByTestId('ayet-paylas-logo-anahtar'));
         expect(logolar()).toBe(0);
         expect(mockKayit).toMatchObject({ logo: false });
     });
@@ -80,23 +87,47 @@ describe('AyetPaylasSayfasi', () => {
         await waitFor(() => expect(mockPaylas).toHaveBeenCalledWith('file:///x.png', expect.objectContaining({ mimeType: 'image/png' })));
     });
 
-    it('sahne seçilince o sahne çizilir; cumada selam yazar, namazda durum yazısı görsele girmez', async () => {
+    it('sahne seçilince o sahne çizilir; selam günü değilse kapalı gelir ve açılabilir, namazda durum yazısı görsele girmez', async () => {
+        const gun = jest.spyOn(Date.prototype, 'getDay').mockReturnValue(2);
         const e = await ac();
         const gizli = { includeHiddenElements: true };
         fireEvent.press(e.getByTestId('ayet-paylas-arka-cuma'));
         expect(e.getAllByTestId('duvar-an-cuma', gizli)).toHaveLength(2);
-        expect(e.getAllByText('Hayırlı cumalar', gizli).length).toBeGreaterThan(0);
+        // Yalnız düğmenin adı görünür; açılınca önizleme ve görsel de yazar.
+        expect(e.getAllByText('Hayırlı cumalar', gizli)).toHaveLength(1);
+        fireEvent.press(e.getByTestId('ayet-paylas-selam'));
+        expect(e.getAllByText('Hayırlı cumalar', gizli).length).toBeGreaterThan(1);
         fireEvent.press(e.getByTestId('ayet-paylas-arka-namazda-yatsi'));
         expect(e.getAllByTestId('duvar-an-namazda', gizli)).toHaveLength(2);
         expect(e.queryAllByText('Namazdasın', gizli)).toHaveLength(0);
+        gun.mockReturnValue(5);
+        fireEvent.press(e.getByTestId('ayet-paylas-arka-cuma'));
+        expect(e.getByTestId('ayet-paylas-selam').props.accessibilityState.checked).toBe(true);
+        gun.mockRestore();
     });
 
     it('sahne ayeti seçilince sahnesi de gelir; açılış ayeti rotadan', async () => {
         mockParametreler = { ayetRef: anAyetiGorunumu('camide', 'tr').ref };
         const e = await ac();
         expect(e.getByTestId('ayet-paylas-onizleme').props.accessibilityLabel).toContain(anAyetiGorunumu('camide', 'tr').kisaKunye);
+        fireEvent.press(e.getByText(anAyetiGorunumu('iftar', 'tr').kisaKunye));
+        expect(mockKayit).toMatchObject({ arka: 'iftar' });
+    });
+
+    it('elle seçilen arka plan sahne ayeti seçilince korunur', async () => {
+        const e = await ac();
+        fireEvent.press(e.getByTestId('ayet-paylas-arka-gece'));
         fireEvent.press(e.getByText(anAyetiGorunumu('cuma', 'tr').kisaKunye));
-        expect(mockKayit).toMatchObject({ arka: 'cuma' });
+        expect(e.getByTestId('ayet-paylas-onizleme').props.accessibilityLabel).toContain(anAyetiGorunumu('cuma', 'tr').kisaKunye);
+        expect(mockKayit).toMatchObject({ arka: 'gece' });
+    });
+
+    it.each(['imsak', 'kusluk', 'ikindi', 'aksam', 'yatsi'])('%s: küçük karedeki güneş ya da hilal görselde de durur', async (gok) => {
+        const e = await ac();
+        fireEvent.press(e.getByTestId(`ayet-paylas-arka-${gok}`));
+        await tamamla(e);
+        // Beş küçük kare + önizleme + tam boy görsel.
+        expect(e.getAllByTestId('duvar-cisim', { includeHiddenElements: true })).toHaveLength(7);
     });
 
     it('fotoğraf arka plan olur ama saklanmaz; vazgeçilirse arka plan değişmez', async () => {

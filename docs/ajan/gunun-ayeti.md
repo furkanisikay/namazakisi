@@ -153,7 +153,9 @@ Seçim `src/core/icerik/gununAyeti.ts` (`gununAyetiPlani`). Native yüzeyler aye
 - **Sayfa ayeti widget'la aynı seçimden kurar** (`aktifNamazGunu` + `gununAyetiKaydi`, koordinat `{0,0}` = konum yok → 05:00). Tarih başlığı sözlükteki gün/ay adlarıyla kurulur, `toLocaleDateString` YOK (Hermes ICU).
 - **Paylaşım:** metin `Share.share` (Arapça + meal + `kisaKunye` + `mealKaynagi`, atıf hep sonda; pano bağımlılığı bilinçli olarak yok, paylaşım menüsünde "Kopyala" zaten var). Görsel: `AyetPaylasSayfasi` (rota `AyetPaylas`, isteğe bağlı `ayetRef`); 9:16 hikâye boyu (1080 × 1920), çizim duvar kâğıdıyla aynı bileşen (`DuvarOnizleme`), ekran dışında `1080 / PixelRatio` dp genişlikte çizilip `captureRef` → `expo-sharing`.
   - Üst %14 ve alt %20 boş kalır (hikâye uygulamalarının profil satırı ve yanıt kutusu). Logo açık gelir, kapatılabilir; künye ve meal kaynağı KAPATILAMAZ. Logo sahnede üstte durur, altta camiyi ve mihrabı kapatır.
-  - Selam yalnız cuma, iftar ve bayram sahnesinde yazılır; "Namazdasın" ve "Camidesin" paylaşana ait değildir.
+  - Selam yalnız cuma, iftar ve bayram sahnesinde sunulur ve yalnız o gün cuma, ramazan ya da bayramsa açık gelir (başka gün "Hayırlı cumalar" paylaşan kişi mahcup olur); düğmesiyle açılıp kapanır, saklanmaz. "Namazdasın" ve "Camidesin" paylaşana ait değildir.
+  - Güneş ve hilal küçük karede görünüyorsa görselde de görünür: sahnenin kendi konumları yazıya değerse `cisimYeri` (yazının üstü) kullanılır. Bu yer yalnız paylaşım içindir, duvar kâğıdının `konumlar` listesine ekleme (orada saat durur).
+  - Sahne ayeti seçilince sahnesi de gelir; kişi arka planı kendisi seçtiyse ayet değişince korunur.
   - Seçim `GUNUN_AYETI_PAYLASIM` anahtarında hatırlanır, fotoğraf saklanmaz. Şeritteki küçük kareler `assets/duvar-anlar-kucuk/` altındadır; sahne resmi değişirse küçüğünü de yenile.
   - "Instagram hikâyesine ekle" düğmesi yok: Meta bunun için Facebook uygulama kimliği ister, sistem paylaşım menüsü aynı yere götürür.
   - Nöbetçi: `AyetPaylasSayfasi.test.tsx`.

@@ -10,6 +10,7 @@ import * as React from 'react';
 import { type ComponentRef, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   ActivityIndicator,
+  FlatList,
   Image,
   PanResponder,
   PixelRatio,
@@ -29,16 +30,15 @@ import { useRenkler } from '../../core/theme';
 import { Logger } from '../../core/utils/Logger';
 import { anDurumYazisi, type AnIcerigi, type AnResmi, type DuvarAni } from '../../core/icerik/duvarAnlari';
 import { duvarRenkleri, fotoKaydir } from '../../core/icerik/duvarCizimi';
-import { anAyetiGorunumu, type GununAyetiGorunumu } from '../../core/icerik/gununAyeti';
+import { anAyetiGorunumu, isoGun, type GununAyetiGorunumu } from '../../core/icerik/gununAyeti';
 import { VARSAYILAN_DUVAR_AYARI, type DuvarKagidiAyari, type DuvarZemini } from '../../core/icerik/gununAyetiYuku';
 import { VARSAYILAN_FOTO, type DuvarFotoAyari } from '../../core/icerik/duvarTasarimi';
+import { ozelGunBul, ramazanGunuMu } from '../../core/samimiyet/ozelGunler';
 import type { Sozluk } from '../../core/dil/sozluk/tr';
 import { Depolama } from '../../data/local/Depolama';
 import type { AyarlarStackParamList } from '../../navigation/ayarlarEkranlari';
-import { Anahtar } from '../components/common/Anahtar';
 import { kisaBildirimGoster } from '../components/common/KisaBildirim';
 import { NotSatiri } from '../components/ortak/NotSatiri';
-import { SecenekListesi } from '../components/ortak/SecenekListesi';
 import { ayetGorseliniPaylas } from '../components/gununAyeti/AyetGorseli';
 import { DuvarOnizleme } from '../components/gununAyeti/duvar/DuvarOnizleme';
 import { DuvarSahnesi, type FotoKaynagi } from '../components/gununAyeti/duvar/DuvarSahnesi';
@@ -62,7 +62,10 @@ const LOGO_MERKEZI = 0.775;
 const SAHNE_LOGO_MERKEZI = 0.16;
 /** Gök, düz zemin ve fotoğrafta yazının istenen merkezi; sahnede yazı konunun üstüne kendisi oturur. */
 const YAZI_MERKEZI = 0.44;
-const ONCEKI_SAYISI = 3;
+/** Güneşin ve hilalin kendi konumları yazıya değerse buraya, yazının üstüne çizilir (küçük karede görünen görselde de olsun). */
+const CISIM_YERI = [0.76, 0.17] as const;
+const ONCEKI_SAYISI = 30;
+const AYET_G = 220;
 const KARE_G = 54;
 const KARE_Y = KARE_G * ORAN;
 const SERIT_ARALIK = 8;
@@ -85,6 +88,19 @@ const SAHNELER: readonly { resim: AnResmi; an: DuvarAni; kucuk: ImageSourcePropT
 const SELAMLI: readonly DuvarAni[] = ['cuma', 'iftar', 'bayram'];
 /** Ayet listesindeki sahne ayetleri; seçilince sahnesi de gelir. */
 const SAHNE_AYETLERI: readonly Exclude<DuvarAni, 'cikis'>[] = ['cuma', 'camide', 'namazda', 'iftar', 'bayram'];
+
+/** Selam başta yalnız günündeyse açıktır: salı günü "Hayırlı cumalar" paylaşılmasın. */
+const selamGunuMu = (an: DuvarAni, gun: Date): boolean => {
+  if (an === 'cuma') return gun.getDay() === 5;
+  if (an === 'iftar') return ramazanGunuMu(isoGun(gun));
+  const tur = ozelGunBul(isoGun(gun))?.tur;
+  return tur === 'ramazanBayrami' || tur === 'kurbanBayrami';
+};
+
+interface AyetSecenegi {
+  ayet: GununAyetiGorunumu;
+  an: DuvarAni | null;
+}
 
 type ArkaPlan = DuvarZemini | AnResmi;
 const ZEMINLER = ZEMIN_SIRASI.filter((z) => z !== 'foto');
@@ -138,11 +154,9 @@ export const AyetPaylasSayfasi: React.FC = () => {
   const sonAyetler = useSonAyetler(ONCEKI_SAYISI);
 
   const ayetler = useMemo(() => {
-    const liste: { ayet: GununAyetiGorunumu; an: DuvarAni | null }[] = sonAyetler.map((x) => ({ ayet: x.ayet, an: null }));
-    SAHNE_AYETLERI.forEach((an) => {
-      const ayet = anAyetiGorunumu(an, dil);
-      if (!liste.some((x) => x.ayet.ref === ayet.ref)) liste.push({ ayet, an });
-    });
+    const [suanki, ...onceki] = sonAyetler.map((x): AyetSecenegi => ({ ayet: x.ayet, an: null }));
+    const sahneler = SAHNE_AYETLERI.map((an): AyetSecenegi => ({ ayet: anAyetiGorunumu(an, dil), an }));
+    const liste = [suanki, ...sahneler, ...onceki].filter((x, i, hepsi) => hepsi.findIndex((y) => y.ayet.ref === x.ayet.ref) === i);
     return liste;
   }, [sonAyetler, dil]);
   const [ayetRef, setAyetRef] = useState(() => route.params?.ayetRef ?? ayetler[0].ayet.ref);
@@ -156,6 +170,9 @@ export const AyetPaylasSayfasi: React.FC = () => {
   const gorselRef = useRef<ViewInstance>(null);
   const seritRef = useRef<ComponentRef<typeof ScrollView>>(null);
   const dokunuldu = useRef(false);
+  /** Kişinin bu açılışta seçtiği arka plan ayet değişince korunur. */
+  const arkaSecildi = useRef(false);
+  const [selam, setSelam] = useState<boolean | null>(null);
 
   useEffect(() => {
     Depolama.oku<unknown>(DEPOLAMA_ANAHTARLARI.GUNUN_AYETI_PAYLASIM)
@@ -190,7 +207,7 @@ export const AyetPaylasSayfasi: React.FC = () => {
   const ayetSec = (ref: string) => {
     setAyetRef(ref);
     const an = ayetler.find((x) => x.ayet.ref === ref)?.an;
-    if (an && an !== 'cikis') sec({ arka: an });
+    if (an && an !== 'cikis' && !arkaSecildi.current) sec({ arka: an });
   };
 
   // Seçili kare şeridin ortasına gelir; hatırlanan ya da ayetle gelen seçim ekran dışında kalmasın.
@@ -200,6 +217,7 @@ export const AyetPaylasSayfasi: React.FC = () => {
   }, [secim.arka, ekranG]);
 
   const sahne = sahneBul(secim.arka);
+  const selamAcik = !!sahne && SELAMLI.includes(sahne.an) && (selam ?? selamGunuMu(sahne.an, new Date()));
   const fotoKipi = secim.arka === 'foto' && foto !== null;
   const ayar = useMemo<DuvarKagidiAyari>(
     () => ({
@@ -210,9 +228,9 @@ export const AyetPaylasSayfasi: React.FC = () => {
       foto: fotoAyari,
       yazi: { ...VARSAYILAN_DUVAR_AYARI.yazi, anaY: sahne ? null : YAZI_MERKEZI },
       sus: { ...VARSAYILAN_DUVAR_AYARI.sus, tur: sahne || secim.arka === 'foto' ? 'yok' : 'girih' },
-      an: { ...VARSAYILAN_DUVAR_AYARI.an, durum: !!sahne && SELAMLI.includes(sahne.an) },
+      an: { ...VARSAYILAN_DUVAR_AYARI.an, durum: selamAcik },
     }),
-    [sahne, secim, renkler.birincil, fotoAyari]
+    [sahne, secim, selamAcik, renkler.birincil, fotoAyari]
   );
   const an = useMemo<(AnIcerigi & { resim: AnResmi }) | null>(
     () => (sahne ? { ...ayet, gun: sahne.an, baslangicMs: 0, durum: anDurumYazisi(sahne.an, dil), resim: sahne.resim } : null),
@@ -232,12 +250,13 @@ export const AyetPaylasSayfasi: React.FC = () => {
       kimlik={kimlik}
       an={an}
       bantlar={sahne && secim.logo ? SAHNE_BANDI : HIKAYE_BANDI}
+      cisimYeri={CISIM_YERI}
     >
       {secim.logo ? <Logo genislik={genislik} merkez={sahne ? SAHNE_LOGO_MERKEZI : LOGO_MERKEZI} renk={sahne || fotoKipi ? '#FFFFFF' : duvarRenkleri(ayar).metin} zeminli={fotoKipi} marka={s.ortak.marka} /> : null}
     </DuvarOnizleme>
   );
 
-  const onizlemeG = Math.round(Math.min((ekranY * 0.36) / ORAN, ekranG - 64));
+  const onizlemeG = Math.round(Math.min((ekranY * 0.35) / ORAN, ekranG - 64));
 
   // Fotoğraf: tek parmakla kayar, iki parmakla yaklaşır (duvar kâğıdı düzenleyicisiyle aynı).
   const anlik = useRef({ foto, fotoAyari, fotoKipi, onizlemeG, b: null as { foto: DuvarFotoAyari; mesafe: number | null } | null });
@@ -287,9 +306,17 @@ export const AyetPaylasSayfasi: React.FC = () => {
   const kare = (ad: ArkaPlan, etiket: string, erisim: string, ic: React.ReactNode, onPress: () => void) => {
     const secili = secim.arka === ad;
     return (
-      <TouchableOpacity key={ad} testID={`ayet-paylas-arka-${ad}`} onPress={onPress} accessibilityRole="radio" accessibilityLabel={erisim} accessibilityState={{ selected: secili }} activeOpacity={0.8} style={{ width: KARE_G + 6, alignItems: 'center' }}>
+      <TouchableOpacity
+        key={ad}
+        testID={`ayet-paylas-arka-${ad}`}
+        onPress={() => {
+          arkaSecildi.current = true;
+          setSelam(null);
+          onPress();
+        }}
+        accessibilityRole="radio" accessibilityLabel={erisim} accessibilityState={{ selected: secili }} activeOpacity={0.8} style={{ width: KARE_G + 6, alignItems: 'center' }}>
         <View style={{ borderRadius: 14, padding: 2, borderWidth: 2, borderColor: secili ? renkler.birincil : 'transparent' }}>
-          <View style={{ width: KARE_G, height: KARE_Y, borderRadius: 10, overflow: 'hidden', alignItems: 'center', justifyContent: 'center', backgroundColor: renkler.arkaplan }}>{ic}</View>
+          <View style={{ width: KARE_G, height: KARE_Y, borderRadius: 10, borderWidth: 1, borderColor: renkler.sinir, overflow: 'hidden', alignItems: 'center', justifyContent: 'center', backgroundColor: renkler.arkaplan }}>{ic}</View>
         </View>
         <Text numberOfLines={1} style={{ fontSize: 11, marginTop: 4, fontWeight: secili ? '700' : '400', color: secili ? renkler.birincil : renkler.metinIkincil }}>
           {etiket}
@@ -298,21 +325,38 @@ export const AyetPaylasSayfasi: React.FC = () => {
     );
   };
 
-  const anahtar = (baslik: string, deger: boolean, onDegistir: (d: boolean) => void, testID: string) => (
-    <View style={{ flexDirection: 'row', alignItems: 'center', minHeight: 52 }}>
-      <Text style={{ flex: 1, marginEnd: 12, fontSize: 15, fontWeight: '600', color: renkler.metin }}>{baslik}</Text>
-      <Anahtar
-        testID={testID}
-        value={deger}
-        onValueChange={onDegistir}
-        trackColor={{ false: renkler.sinir, true: `${renkler.birincil}60` }}
-        thumbColor={deger ? renkler.birincil : undefined}
-        accessibilityRole="switch"
-        accessibilityLabel={baslik}
-        accessibilityState={{ checked: deger }}
-      />
-    </View>
+  const cip = (baslik: string, acik: boolean, onDegistir: (d: boolean) => void, testID: string) => (
+    <TouchableOpacity
+      testID={testID}
+      onPress={() => onDegistir(!acik)}
+      accessibilityRole="switch"
+      accessibilityLabel={baslik}
+      accessibilityState={{ checked: acik }}
+      activeOpacity={0.8}
+      style={{ minHeight: 44, paddingHorizontal: 14, borderRadius: 22, borderWidth: 1.5, flexDirection: 'row', alignItems: 'center', borderColor: acik ? renkler.birincil : renkler.sinir, backgroundColor: acik ? `${renkler.birincil}14` : renkler.kartArkaplan }}
+    >
+      <FontAwesome5 name={acik ? 'check' : 'plus'} size={12} color={acik ? renkler.birincil : renkler.metinIkincil} />
+      <Text style={{ marginStart: 8, fontSize: 14, fontWeight: '600', color: acik ? renkler.metin : renkler.metinIkincil }}>{baslik}</Text>
+    </TouchableOpacity>
   );
+
+  const ayetKarti = ({ item: { ayet: a } }: { item: AyetSecenegi }) => {
+    const secili = a.ref === ayet.ref;
+    return (
+      <TouchableOpacity
+        testID={`ayet-paylas-ayet-${a.ref}`}
+        onPress={() => ayetSec(a.ref)}
+        accessibilityRole="radio"
+        accessibilityLabel={`${a.kisaKunye}. ${a.meal ?? a.ar}`}
+        accessibilityState={{ selected: secili }}
+        activeOpacity={0.8}
+        style={{ width: AYET_G, height: 92, marginEnd: SERIT_ARALIK, padding: 12, borderRadius: 16, borderWidth: 1.5, borderColor: secili ? renkler.birincil : renkler.sinir, backgroundColor: renkler.kartArkaplan }}
+      >
+        <Text numberOfLines={1} style={{ fontSize: 12, fontWeight: '700', color: secili ? renkler.birincil : renkler.metinIkincil }}>{a.kisaKunye}</Text>
+        <Text numberOfLines={2} style={{ marginTop: 4, fontSize: 14, lineHeight: 20, color: renkler.metin }}>{a.meal ?? a.ar}</Text>
+      </TouchableOpacity>
+    );
+  };
 
   const kart = { backgroundColor: renkler.kartArkaplan, borderRadius: 24, padding: 16, marginTop: 12 } as const;
 
@@ -365,14 +409,27 @@ export const AyetPaylasSayfasi: React.FC = () => {
           ) : null}
         </View>
 
-        <View style={{ ...kart, paddingVertical: 6 }}>
-          {anahtar(m.sayfa.logoGoster, secim.logo, (logo) => sec({ logo }), 'ayet-paylas-logo-anahtar')}
-          {ayet.meal ? anahtar(m.ayar.arapca, secim.arapca, (arapca) => sec({ arapca }), 'ayet-paylas-arapca') : null}
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 12 }}>
+          {cip(m.sayfa.logoGoster, secim.logo, (logo) => sec({ logo }), 'ayet-paylas-logo-anahtar')}
+          {ayet.meal ? cip(s.rehber.sayfa.secim.arapca, secim.arapca, (arapca) => sec({ arapca }), 'ayet-paylas-arapca') : null}
+          {sahne && SELAMLI.includes(sahne.an) ? cip(anDurumYazisi(sahne.an, dil), selamAcik, setSelam, 'ayet-paylas-selam') : null}
         </View>
 
-        <View style={kart}>
-          <SecenekListesi gorunum="cip" erisimEtiketi={m.baslik} secenekler={ayetler.map((x) => ({ deger: x.ayet.ref, etiket: x.ayet.kisaKunye }))} secili={ayet.ref} onSec={ayetSec} />
-        </View>
+        <FlatList
+          horizontal
+          data={ayetler}
+          extraData={ayet.ref}
+          keyExtractor={(x) => x.ayet.ref}
+          renderItem={ayetKarti}
+          getItemLayout={(_, index) => ({ length: AYET_G + SERIT_ARALIK, offset: (AYET_G + SERIT_ARALIK) * index, index })}
+          initialScrollIndex={Math.max(0, ayetler.findIndex((x) => x.ayet.ref === ayet.ref))}
+          initialNumToRender={4}
+          showsHorizontalScrollIndicator={false}
+          accessibilityRole="radiogroup"
+          accessibilityLabel={m.baslik}
+          style={{ marginTop: 12, marginHorizontal: -16 }}
+          contentContainerStyle={{ paddingHorizontal: 16 }}
+        />
       </ScrollView>
 
       <View style={{ paddingHorizontal: 16, paddingTop: 10, paddingBottom: 12, borderTopWidth: 1, borderTopColor: renkler.sinir, backgroundColor: renkler.kartArkaplan }}>

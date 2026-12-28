@@ -39,6 +39,8 @@ interface Props {
   genislik: number;
   yukseklik: number;
   ayar: DuvarKagidiAyari;
+  /** Gök cisminin son çare konumu (ekran kesri): sahnenin kendi konumlarının hepsi yazıya değerse. */
+  cisimYeri?: readonly [number, number];
   /** Yazının kutusu; `null` = yazı yok (küçük tema karesi). */
   kutu: YaziKutusu | null;
   /** Fotoğraf zemini için çözülmüş dosya; yoksa gece zeminine düşer (native ile aynı). */
@@ -78,15 +80,17 @@ function GokKatmani({
   kutu,
   kimlik,
   saatAlani,
+  cisimYeri,
 }: {
   sahne: GokSahnesi;
+  cisimYeri?: readonly [number, number];
   g: number;
   y: number;
   kutu: YaziKutusu | null;
   kimlik: string;
   saatAlani: SaatAlani | null;
 }) {
-  const konum = sahne.cisim ? cisimKonumuSec(sahne.cisim, kutu, y / Math.max(1, g), saatAlani) : null;
+  const konum = sahne.cisim ? cisimKonumuSec(cisimYeri ? { ...sahne.cisim, konumlar: [...sahne.cisim.konumlar, cisimYeri] } : sahne.cisim, kutu, y / Math.max(1, g), saatAlani) : null;
   const c = sahne.cisim;
   const cx = konum ? konum[0] * g : 0;
   const cy = konum ? konum[1] * y : 0;
@@ -123,9 +127,9 @@ function GokKatmani({
             <Line key={i} x1={cx} y1={cy} x2={h.x * g} y2={h.y * y} stroke={h.renk} strokeOpacity={h.opaklik} strokeWidth={h.kalinlik * g} />
           ))}
           {c.tur === 'gunes' ? (
-            <Circle cx={cx} cy={cy} r={c.r * g} fill={c.renk} opacity={c.opaklik} />
+            <Circle testID="duvar-cisim" cx={cx} cy={cy} r={c.r * g} fill={c.renk} opacity={c.opaklik} />
           ) : (
-            <Circle cx={cx} cy={cy} r={c.r * g} fill={c.renk} opacity={c.opaklik} mask={`url(#${kimlik}-hilal)`} />
+            <Circle testID="duvar-cisim" cx={cx} cy={cy} r={c.r * g} fill={c.renk} opacity={c.opaklik} mask={`url(#${kimlik}-hilal)`} />
           )}
         </>
       ) : null}
@@ -236,7 +240,7 @@ function SusKatmani({
   );
 }
 
-export const DuvarSahnesi: React.FC<Props> = React.memo(({ genislik: g, yukseklik: y, ayar, kutu, foto, susGoster = true, kimlik, saatAlani = null, an = null, anResim }) => {
+export const DuvarSahnesi: React.FC<Props> = React.memo(({ genislik: g, yukseklik: y, ayar, kutu, foto, susGoster = true, kimlik, saatAlani = null, an = null, anResim, cisimYeri }) => {
   // Fotoğraf dosyası yoksa (silinmiş, başka cihazdan) native gibi gece zeminine düşülür.
   const etkin: DuvarKagidiAyari = ayar.zemin === 'foto' && !foto ? { ...ayar, zemin: 'gece' } : ayar;
   const renk = duvarRenkleri(etkin);
@@ -279,7 +283,7 @@ export const DuvarSahnesi: React.FC<Props> = React.memo(({ genislik: g, yuksekli
         </>
       ) : null}
       <Svg width={g} height={y} style={{ position: 'absolute', left: 0, top: 0 }}>
-        {gokMu(etkin.zemin) ? <GokKatmani sahne={GOK_SAHNELERI[etkin.zemin]} g={g} y={y} kutu={kutu} kimlik={kimlik} saatAlani={saatAlani} /> : null}
+        {gokMu(etkin.zemin) ? <GokKatmani sahne={GOK_SAHNELERI[etkin.zemin]} g={g} y={y} kutu={kutu} kimlik={kimlik} saatAlani={saatAlani} cisimYeri={cisimYeri} /> : null}
         {susGoster ? <SusKatmani ayar={etkin} renk={renk} g={g} y={y} kutu={kutu} kimlik={kimlik} saatAlani={saatAlani} /> : null}
         {renk.perde && kutu ? perde(kutu, renk.perde.renk, renk.perde.opaklik) : null}
       </Svg>

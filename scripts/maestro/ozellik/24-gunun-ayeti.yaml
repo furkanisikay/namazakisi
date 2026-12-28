@@ -18,7 +18,7 @@ appId: com.furkanisikay.namazakisi
       id: "gunun-ayeti-kart"
     timeout: 10000
 - takeScreenshot: ozk/59-gunun-ayeti
-# Hikâye görseli: varsayılan arka plan, logosuz, cuma sahnesi ve paylaşım menüsü.
+# Hikâye görseli: varsayılan arka plan, logosuz, cuma sahnesi, kendi fotoğrafı ve paylaşım menüsü.
 - runFlow:
     when:
       platform: Android
@@ -49,17 +49,38 @@ appId: com.furkanisikay.namazakisi
           start: "50%, 74%"
           end: "50%, 57%"
           duration: 600
-      - swipe:
-          start: "50%, 74%"
-          end: "50%, 57%"
-          duration: 600
       - waitForAnimationToEnd:
           timeout: 3000
       - tapOn:
           text: ".*62:9.*"
       - waitForAnimationToEnd:
           timeout: 3000
+      - tapOn:
+          id: "ayet-paylas-selam"
+      - waitForAnimationToEnd:
+          timeout: 3000
       - takeScreenshot: ozk/59c-ayet-paylas-cuma
+      # Kişinin kendi fotoğrafı: sistem seçicisi sürüme göre değişir, açılıp seçilemezse akış sürer.
+      - addMedia:
+          - "../../../assets/bildirim/cami.jpg"
+      - tapOn:
+          id: "ayet-paylas-arka-foto"
+      - waitForAnimationToEnd:
+          timeout: 8000
+      - takeScreenshot: ozk/59e-foto-secici
+      - tapOn:
+          text: "(Photo|Fotoğraf).*(taken|on |tarih|çekil).*"
+          index: 0
+          optional: true
+      - waitForAnimationToEnd:
+          timeout: 5000
+      - runFlow:
+          when:
+            notVisible:
+              id: "ayet-paylas-dugme"
+          commands:
+            - pressKey: Back
+      - takeScreenshot: ozk/59f-ayet-paylas-foto
       - tapOn:
           id: "ayet-paylas-dugme"
       - waitForAnimationToEnd:

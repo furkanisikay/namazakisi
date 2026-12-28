@@ -35,6 +35,8 @@ export interface DuvarOnizlemeProps {
   an?: (AnIcerigi & { resim?: AnResmi }) | null;
   /** Yazının oturabileceği dikey aralıklar (ekran kesri); verilmezse platformun ve ekranın kuralı. */
   bantlar?: readonly (readonly [number, number])[];
+  /** Gök cisminin son çare konumu (`DuvarSahnesi`). */
+  cisimYeri?: readonly [number, number];
   /** Sahnenin üstüne çizilen katman (düzenleyicinin saat hayaleti, kılavuzlar). */
   children?: React.ReactNode;
 }
@@ -79,6 +81,7 @@ export const DuvarOnizleme: React.FC<DuvarOnizlemeProps> = ({
   onYerlesim,
   an = null,
   bantlar: verilenBantlar,
+  cisimYeri,
   children,
 }) => {
   const etkin = React.useMemo<DuvarKagidiAyari>(
@@ -173,7 +176,7 @@ export const DuvarOnizleme: React.FC<DuvarOnizlemeProps> = ({
 
   return (
     <View style={[SOLDAN_SAGA, { width: g, height: y, overflow: 'hidden' }]}>
-      <DuvarSahnesi genislik={g} yukseklik={y} ayar={ayar} kutu={kutu} foto={foto} kimlik={kimlik} saatAlani={saatAlani} an={(an?.gun as DuvarAni | undefined) ?? null} anResim={an?.resim} />
+      <DuvarSahnesi genislik={g} yukseklik={y} ayar={ayar} kutu={kutu} foto={foto} kimlik={kimlik} saatAlani={saatAlani} an={(an?.gun as DuvarAni | undefined) ?? null} anResim={an?.resim} cisimYeri={cisimYeri} />
       {/* Ölçüm kopyası: görünmez; her aday için yeniden kurulur (anahtar), böylece onLayout hep gelir. */}
       {olculecek ? (
         <View
