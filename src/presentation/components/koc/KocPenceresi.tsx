@@ -62,7 +62,7 @@ const Sahne: React.FC<{ kuruldu: boolean; resim: number; ikon: string }> = ({ ku
     }, [azalt, kuruldu, t]);
     return (
         <View style={s.sahne} importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
-            <Image source={resim} style={StyleSheet.absoluteFill as object} resizeMode="cover" />
+            <Image source={resim} style={s.resim} resizeMode="cover" />
             <Animated.View
                 style={[
                     s.saat,
@@ -215,7 +215,7 @@ export const KocPenceresi: React.FC<{ oneri: KocPenceresiOnerisi; onKapat: () =>
                     >
                         <Text className="text-base font-bold text-center" style={{ color: renkler.birincilMetin }}>{etiket}</Text>
                     </TouchableOpacity>
-                    {oneri.id === 'erkenHatirlatma'
+                    {oneri.id === 'erkenHatirlatma' && !kuruldu
                         ? ikincil('koc-takvim', k.erkenHatirlatma.takvim, () => {
                               onKapat();
                               onTakvim();
@@ -231,5 +231,7 @@ export const KocPenceresi: React.FC<{ oneri: KocPenceresiOnerisi; onKapat: () =>
 const s = StyleSheet.create({
     sayfa: { borderTopLeftRadius: 24, borderTopRightRadius: 24, paddingHorizontal: 16, paddingTop: 16, width: '100%', maxWidth: 560, alignSelf: 'center' },
     sahne: { height: 170, borderRadius: 18, overflow: 'hidden' },
+    // Yerel resim kendi ölçüsünü taşır; ölçü verilmezse çerçeveye sığdırılmaz, sol üst köşesi görünür.
+    resim: { width: '100%', height: '100%' },
     saat: { position: 'absolute', right: 18, bottom: 18, width: 60, height: 60, borderRadius: 30, alignItems: 'center', justifyContent: 'center' },
 });

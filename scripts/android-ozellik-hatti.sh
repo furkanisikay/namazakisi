@@ -455,7 +455,7 @@ hazirlik_bitir() {
       sleep 25
       kapali_acik "$CIKIS/${PROFIL}-$2/38-$varyant"
       if [ "$varyant" = kockildim ]; then
-        dugum_dokun '/text="(Kıldım|I.ve prayed)"/i'
+        dugum_dokun '/text="[^"]*(Kıldım|I.ve prayed)"/i'
         sleep 5
         kare "$CIKIS/${PROFIL}-$2/38-$varyant-kildim.png"
         adb shell cmd statusbar collapse || true
