@@ -442,8 +442,12 @@ async function sahurdaAc(dk) {
         // Kurulumdan sonra sistem kutu onizlemelerini cizer; yuk dusmeden dokunuslar yutulur.
         await bekle(20000);
         s.simctl('terminate', UDID || 'booted', BUNDLE);
+        const islemler = () =>
+            console.log(`  işlemci:\n${execFileSync('ps', ['-Aro', '%cpu,time,rss,comm'], { encoding: 'utf8' }).split('\n').slice(0, 14).map((x) => `  işlem ${x.slice(0, 28)} ${x.split('/').pop()}`).join('\n')}`);
+        islemler();
         for (let i = 0; i < 18 && os.loadavg()[0] > os.cpus().length; i++) await bekle(10000);
         console.log(`  yük: ${os.loadavg()[0].toFixed(1)} / ${os.cpus().length} çekirdek`);
+        islemler();
         const ekle = async (sayfa) => {
             // Son acik sayfada kalir: uygulamanin durdugu, altinda bos yer olan ikinci sayfa.
             s.idb('ui', 'button', 'HOME');
@@ -455,7 +459,7 @@ async function sahurdaAc(dk) {
                 const duzenle = yaziBul(/^(Edit|Düzenle)$/i);
                 fs.copyFileSync(path.join(cikis, 'agac', 'yazi.png'), path.join(cikis, 'agac', `galeri-${sayfa}-${i}.png`));
                 console.log(`  galeri ${sayfa}, deneme ${i}: ${duzenle ? `düzenle @ ${duzenle}` : 'uzun basış'}`);
-                if (duzenle) s.idb('ui', 'tap', ...duzenle, '--duration', '0.2');
+                if (duzenle) s.idb('ui', 'tap', duzenle[0], '40', '--duration', ['0.05', '0.5', '0.1'][i % 3]);
                 else s.idb('ui', 'tap', '220', String(700 - 60 * (i % 4)), '--duration', String(1.5 + (i % 3)));
                 await bekle(1500);
             }
