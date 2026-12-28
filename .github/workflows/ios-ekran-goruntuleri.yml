@@ -186,6 +186,10 @@ on:
         type: boolean
         required: false
         default: false
+      ozellik_bolum:
+        description: 'Özellik turunun yalnız bu bölümü (simulator-ozellik-cek.js > bolum; boş = hepsi)'
+        required: false
+        default: ''
       saat_hedef:
         description: 'Apple Watch kareleri hangi vakitte: ogle (dilim hilesi) | simdi (gerçek İstanbul vakti, telefon kareleriyle aynı)'
         type: choice
@@ -438,6 +442,8 @@ jobs:
       # Magaza adimi dustuyse de kossun (`!cancelled()`): iki tur bagimsiz.
       - name: 🧭 Özellik turu
         if: ${{ !cancelled() && (inputs.tur == 'ozellik' || inputs.tur == 'ikisi' || inputs.tur == 'bildirim') }}
+        env:
+          OZELLIK_BOLUM: ${{ inputs.ozellik_bolum }}
         run: |
           set -eo pipefail
           idb connect "${{ steps.sim.outputs.udid }}" || true
@@ -446,7 +452,7 @@ jobs:
           for tema in $TEMALAR; do
             # Bir tema dusse de digeri cekilsin.
             node scripts/simulator-ozellik-cek.js "kareler-ozellik/iphone-$tema" \
-              --udid "${{ steps.sim.outputs.udid }}" --bundle "${{ steps.kurulum.outputs.bundle }}" --tema "$tema" ${{ inputs.tur == 'bildirim' && '--bolum bildirim' || '' }} \
+              --udid "${{ steps.sim.outputs.udid }}" --bundle "${{ steps.kurulum.outputs.bundle }}" --tema "$tema" ${{ inputs.tur == 'bildirim' && '--bolum bildirim' || '' }} ${OZELLIK_BOLUM:+--bolum "$OZELLIK_BOLUM"} \
               || echo "UYARI: özellik turu ($tema) hatayla bitti"
           done
 

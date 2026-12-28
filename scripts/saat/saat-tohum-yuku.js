@@ -16,7 +16,8 @@
  * Nobetci: src/core/wear/__tests__/saatTohumYuku.test.ts — `wearYukuGecerliMi`
  * ve `gunVakitleriniHesapla` ile birebir.
  *
- * Kullanim: node scripts/saat/saat-tohum-yuku.js <cikis-xml>
+ * Kullanim: node scripts/saat/saat-tohum-yuku.js <cikis-xml> [aksam]
+ * `aksam`: bugunun aksami 5 dk once girmis gibi tohumlar ve o ani son satira (epoch sn) yazar.
  */
 'use strict';
 
@@ -89,6 +90,7 @@ function tohumYuku(simdiMs = Date.now()) {
         kerahatDk: { suruk: 20, istiva: 5, gurub: 20 },
         gunler,
         muhafiz: [],
+        rekat: REKAT_PLANI,
         // Sessiz uyandirma ekrani (`UyandirmaAktivite`) karesi icin TEK kayit. Ani ve son
         // ani DUNDE: zincir onu hic calmaz (pencere gecmis); ekran kaydi kimlikle bulup
         // cizer. Metin uygulamanin gercek muhafiz bicimi (basligiOlustur +
@@ -106,6 +108,32 @@ function tohumYuku(simdiMs = Date.now()) {
         ],
     };
 }
+
+/** Rekat sayma plani (`rekatPlaniOlustur`, Turkce; kendiliginden baslama kapali). */
+const REKAT_PLANI = {
+    cihaz: 'saat',
+    oto: false,
+    sunnet: true,
+    yanilinca: false,
+    seferi: false,
+    cuma: true,
+    pencereler: [],
+    m: {
+        baslik: 'Rekât sayma',
+        say: 'Rekât say',
+        cebe: 'Telefonu cebinize koyup namaza durun',
+        bekliyor: 'Namaza durmanız bekleniyor',
+        tekbir: 'Namaza durmanız bekleniyor',
+        kilitlendi: 'Ekranı kilitlemeyin, cebinizde kendiliğinden kararır. Uygulamadan çıkınca sayma durur',
+        sor: 'Eksik ya da fazla sayılmış olabilir. Namazınız tamamsa “Kıldım”a dokunun',
+        rekat: '{n}. rekât',
+        fazla: '{n} rekât',
+        yarim: '{n} rekât',
+        durdur: 'Durdur',
+        kildim: 'Kıldım',
+    },
+    vakit: { imsak: 'Sabah', ogle: 'Öğle', ikindi: 'İkindi', aksam: 'Akşam', yatsi: 'Yatsı' },
+};
 
 /** Kare hattinin `UyandirmaAktivite`'yi actigi kimlik (scripts/saat-kare-hatti.sh). */
 const UYANDIRMA_KARE_KIMLIGI = 'magaza_karesi_uyandirma';
@@ -131,7 +159,7 @@ function tercihXml(yuk) {
     ].join('\n');
 }
 
-module.exports = { tohumYuku, tercihXml, istanbulGunu, KOORDINAT, UYANDIRMA_KARE_KIMLIGI };
+module.exports = { tohumYuku, tercihXml, istanbulGunu, KOORDINAT, UYANDIRMA_KARE_KIMLIGI, REKAT_PLANI };
 
 if (require.main === module) {
     const cikis = process.argv[2];
@@ -139,11 +167,13 @@ if (require.main === module) {
         console.error('Kullanim: saat-tohum-yuku.js <cikis-xml>');
         process.exit(1);
     }
-    const yuk = tohumYuku();
+    const aksam = process.argv[3] === 'aksam' ? gunVakitleri(istanbulGunu(Date.now())).aksam + 5 * 60_000 : undefined;
+    const yuk = tohumYuku(aksam);
     fs.writeFileSync(cikis, tercihXml(yuk), 'utf8');
     const [dun, bugun] = yuk.gunler;
     console.log(
         `tohum yuku: ${yuk.gunler.length} gun, dun=${dun.tarih} [${dun.kilinan.join(',')}], ` +
             `bugun=${bugun.tarih} [${bugun.kilinan.join(',')}]`
     );
+    if (aksam) console.log(Math.floor(aksam / 1000));
 }

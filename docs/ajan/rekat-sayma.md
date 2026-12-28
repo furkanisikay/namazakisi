@@ -38,5 +38,10 @@ Son başlayan sayar, öbürü sessizce bırakır ve "Kıldım" yazmaz. Yalnız *
 - Apple Watch sayfası (`workout-processing` + HealthKit). Mindfulness oturumu kullanılamaz: watchOS uygulama başına tek uzatılmış oturum türü verir, bizimki `alarm`.
 - Sağlık'a kayıt yazılmaz, okunmaz.
 
+## Ekran kareleri ve uçtan uca deneme
+Kayıtlı namaz hareketi algılayıcının yerine oynatılır; kareyle birlikte sayma, titreşim ve "Kıldım" da denenir.
+- Android telefon: `akis_filtresi='^39-rekat'` (yarım namaz sorusu, tam akşam, uygulama kapalıyken alışılan saatte kendiliğinden). Wear OS: `tur=saat`, `11-rekat*`. İkisi de `scripts/rekat-emulator-besle.js` ile beslenir.
+- iPhone: `tur=ozellik`, `ozellik_bolum=rekat`; simülatörde algılayıcı olmadığı için kaydı `RekatTelefon.swift` (yalnız simülatör derlemesinde) okur.
+
 ## Ölçüm
 Bilgisayarda, iki kişinin hareket kaydından türetilen benzetimle: dar cep 900/900, bol 884/900, çok bol 837/900; bitiş ve sünnete geçiş 359, 337, 284 (360 namazda); bilek 1440/1440 (aynı veride ayarlandı, iyimserdir). **Gerçek telefon, saat ve pil ölçülmedi.**

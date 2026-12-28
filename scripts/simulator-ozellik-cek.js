@@ -202,6 +202,43 @@ async function sahurdaAc(dk) {
         cek('36-sabah-kapali');
         s.idb('ui', 'button', 'HOME');
     });
+    await bolum('rekat', async () => {
+        // Simulatorde algilayici yok: uygulama kayitli aksam namazini oynatir (`RekatTelefon.swift`, 148 sn).
+        const yer = imsagaKalanYer(-5, 'maghrib');
+        process.env.TZ = yer.dilim;
+        process.env.SIMCTL_CHILD_TZ = yer.dilim;
+        process.env.SIMCTL_CHILD_NAMAZ_REKAT_ORNEKLER = path.join(__dirname, '../android/ortak-test/resources/rekat-ornekleri.json');
+        const sayfa = async () => {
+            await ayarlaraGit();
+            await kaydirarakDokun(new RegExp(`^${m('Rekât sayma')}\\.`, 'i'), 'rekat satiri', 'rekat', { bekle: 3000 });
+        };
+        const say = async () => dokun(await agac('rekat-say'), new RegExp(`^${m('Rekât say')}$`, 'i'), 'rekat say', { bekle: 1500 });
+        await temizAcilis('rekat', ['--boylam', String(yer.lng)]);
+        await sayfa();
+        cek('39-rekat-sayfa');
+        await say();
+        cek('39-rekat-cebe');
+        await bekle(32000);
+        cek('39-rekat-2');
+        await bekle(10000);
+        // Yarida uygulamadan cikilir: durur, bildirir, donunce sorar.
+        s.idb('ui', 'button', 'HOME');
+        await bekle(1500);
+        cek('39-rekat-durdu');
+        await bekle(3000);
+        s.simctl('launch', UDID || 'booted', BUNDLE);
+        await bekle(4000);
+        cek('39-rekat-soru');
+        await dokun(await agac('rekat-kapat'), new RegExp(`^${m('Kapat')}$`, 'i'), 'soruyu kapat', { bekle: 1500 });
+        await say();
+        await bekle(62000);
+        cek('39-rekat-3');
+        await bekle(100000);
+        cek('39-rekat-tamam');
+        await dokun(await agac('rekat-ana'), SEKME('Bugün'), 'bugun sekmesi', { bekle: 3000 });
+        cek('39-rekat-ana');
+        delete process.env.SIMCTL_CHILD_NAMAZ_REKAT_ORNEKLER;
+    });
     [process.env.TZ, process.env.SIMCTL_CHILD_TZ] = eskiDilim;
     for (const ad of ['TZ', 'SIMCTL_CHILD_TZ']) if (process.env[ad] === 'undefined') delete process.env[ad];
     await bolum('sehir ani', async () => {

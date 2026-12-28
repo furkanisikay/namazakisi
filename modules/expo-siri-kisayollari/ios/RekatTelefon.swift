@@ -35,7 +35,14 @@ final class RekatTelefon: NSObject {
     private var gozlemciler: [NSObjectProtocol] = []
     private var motor: CHHapticEngine?
 
+    #if targetEnvironment(simulator)
+    /// Simulatorde algilayici yoktur: ekran turu kayitli namaz hareketini oynatir (`simulator-ozellik-cek.js`).
+    private let ornekYolu = ProcessInfo.processInfo.environment["NAMAZ_REKAT_ORNEKLER"]
+    private var besleme: Timer?
+    var sayar: Bool { ornekYolu != nil }
+    #else
     var sayar: Bool { hareket.isDeviceMotionAvailable }
+    #endif
 
     func planYaz(_ json: String) { SiriDeposu.varsayilan.rekatPlaniYaz(json) }
 
@@ -72,8 +79,12 @@ final class RekatTelefon: NSObject {
         #if NAMAZ_KILITLI_SAYIM
         KilitliDeneme.paylasilan.basla()
         #endif
+        #if targetEnvironment(simulator)
+        ornekleriOynat()
+        #else
         hareket.deviceMotionUpdateInterval = 1.0 / 50
         hareket.startDeviceMotionUpdates(to: .main) { [weak self] m, _ in if let m { self?.olcum(m) } }
+        #endif
         SaatKoprusu.paylasilan.rekatBildir(sayiyor: true)
         haberVer()
         return true
@@ -82,6 +93,32 @@ final class RekatTelefon: NSObject {
     private func dinle(_ ad: Notification.Name, _ yap: @escaping () -> Void) {
         gozlemciler.append(NotificationCenter.default.addObserver(forName: ad, object: nil, queue: .main) { _ in yap() })
     }
+
+    #if targetEnvironment(simulator)
+    private func ornekleriOynat() {
+        guard let yol = ornekYolu, let ham = FileManager.default.contents(atPath: yol),
+              let kok = try? JSONSerialization.jsonObject(with: ham) as? [String: Any],
+              let kayit = (kok["ornekler"] as? [[String: Any]])?.first(where: { $0["ad"] as? String == "cep-3-2" }),
+              let veri = (kayit["veri"] as? String).flatMap({ Data(base64Encoded: $0) }) else { return }
+        let b = [UInt8](veri)
+        let deger = { (i: Int, k: Int) -> Double in
+            let j = i * 12 + k * 2
+            return Double(Int16(bitPattern: UInt16(b[j]) | UInt16(b[j + 1]) << 8)) / (k < 3 ? 1000 : 2000)
+        }
+        let bas = Date()
+        var i = -1
+        besleme = Timer.scheduledTimer(withTimeInterval: 0.02, repeats: true) { [weak self] _ in
+            // Ilk 5 sn bekler: cebe koyma ani.
+            let hedef = min(b.count / 12 - 1, Int((Date().timeIntervalSince(bas) - 5) * 50))
+            repeat {
+                guard let self, let o = self.oturum else { return }
+                if hedef > i { i += 1 }
+                let n = max(0, i)
+                if let c = o.ornek(0.02, deger(n, 0), deger(n, 1), deger(n, 2), deger(n, 3), deger(n, 4), deger(n, 5)) { self.isle(c, o) }
+            } while i < hedef
+        }
+    }
+    #endif
 
     /// iOS ivmesi yercekimi yonundedir ve g birimindedir; cekirdek Android isaretini (yukari, m/s²) bekler.
     private func olcum(_ m: CMDeviceMotion) {
@@ -123,7 +160,11 @@ final class RekatTelefon: NSObject {
     }
 
     private func kapat(gecikme: Double, saateBildir: Bool = true) {
+        #if targetEnvironment(simulator)
+        besleme?.invalidate()
+        #else
         hareket.stopDeviceMotionUpdates()
+        #endif
         oturum = nil
         gozlemciler.forEach(NotificationCenter.default.removeObserver)
         gozlemciler = []
