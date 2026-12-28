@@ -443,10 +443,14 @@ async function sahurdaAc(dk) {
         const ekle = async (sayfa) => {
             // Son acik sayfada kalir: uygulamanin durdugu, altinda bos yer olan ikinci sayfa.
             s.idb('ui', 'button', 'HOME');
-            await bekle(3000);
-            // Acilistan sonraki ilk uzun basis bazen yutulur.
-            for (let i = 0; i < 4 && !yaziBul(/^(Edit|Düzenle)$/i); i++) {
-                basTut(220, 700);
+            await bekle(8000);
+            // Uzun basis yutulabilir, yavas simulatorde duzenleme kipi basilmadan kapanabilir:
+            // menu gorunene kadar bas, bul, dokun.
+            const menu = /Add Widget|Araç Takımı Ekle|Widget Ekle/i;
+            for (let i = 0; i < 8 && !yaziBul(menu); i++) {
+                const duzenle = yaziBul(/^(Edit|Düzenle)$/i);
+                if (duzenle) s.idb('ui', 'tap', ...duzenle);
+                else basTut(220, 700);
                 await bekle(2500);
             }
             const adim = async (kalip, ad) => {
@@ -456,14 +460,13 @@ async function sahurdaAc(dk) {
                     if (!yer) await bekle(2500);
                 }
                 if (!yer) {
-                    cek('70-dunya-adim-yok');
+                    cek(`70-dunya-adim-yok-${ad.replace(' ', '-')}`);
                     throw new Error(`galeri adimi yok: ${ad}`);
                 }
                 s.idb('ui', 'tap', ...yer);
                 await bekle(3000);
             };
-            await adim(/^(Edit|Düzenle)$/i, 'duzenle');
-            await adim(/Add Widget|Araç Takımı Ekle|Widget Ekle/i, 'widget ekle');
+            await adim(menu, 'widget ekle');
             await adim(/Search|Ara/i, 'arama');
             s.idb('ui', 'text', 'Namaz');
             await bekle(3000);
