@@ -19,6 +19,7 @@ import {
   koordinatVakitKaynagi,
   type DuvarKagidiAyari,
 } from '../../core/icerik/gununAyetiYuku';
+import { anPencereleri } from '../../core/icerik/duvarAnlari';
 import type { SaatAlaniKaynagi } from '../../core/icerik/duvarTasarimi';
 import { Logger } from '../../core/utils/Logger';
 import { Depolama } from '../../data/local/Depolama';
@@ -114,8 +115,17 @@ export class GununAyetiServisi {
     if (!hedef?.gununAyetiKaydet) return;
     try {
       const duvar = await this.duvarAyariOku();
+      const simdi = new Date();
       const yuk = JSON.stringify(
-        gununAyetiYukuOlustur(new Date(), koordinatImsakKaynagi(this.sonKoordinat), duvar, undefined, undefined, koordinatVakitKaynagi(this.sonKoordinat))
+        gununAyetiYukuOlustur(
+          simdi,
+          koordinatImsakKaynagi(this.sonKoordinat),
+          duvar,
+          undefined,
+          undefined,
+          koordinatVakitKaynagi(this.sonKoordinat),
+          anPencereleri(simdi, this.sonKoordinat)
+        )
       );
       if (yuk === this.sonYuk) return;
       await hedef.gununAyetiKaydet(yuk);

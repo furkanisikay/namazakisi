@@ -31,6 +31,8 @@
  */
 import { hatirlatmaKurulabilirMi } from '../../data/local/LocalCihazRoluServisi';
 import * as Notifications from 'expo-notifications';
+import { hatirlatmaPlanKapisi } from './hatirlatmaPlanKapisi';
+import type { TeslimSonucu } from './MuhafizTeslimcisi';
 import { bildirimleriTopluIptalEt, tazePlanliBildirimOkuyucu, type PlanliBildirimOkuyucu } from './planliBildirimOkuyucu';
 import { Platform } from 'react-native';
 import { geceSorusuKarti, gunSonuKarti } from '../../core/bildirim/bildirimKarti';
@@ -203,9 +205,12 @@ async function iptalEt(kimlikler: string[]): Promise<void> {
   await bildirimleriTopluIptalEt([...new Set([GUN_SONU_ESKI_ID, ...kimlikler])], 'GunSonuHatirlatici');
 }
 
-async function tetikPlanla(tetik: GunSonuTetigi, kilinan: readonly VakitAdi[] | undefined, seriSayisi: number): Promise<void> {
+async function tetikPlanla(
+  tetik: GunSonuTetigi,
+  { baslik, govde, vakit }: ReturnType<typeof gunSonuIcerigi>,
+  seriSayisi: number
+): Promise<TeslimSonucu> {
   try {
-    const { baslik, govde, vakit } = gunSonuIcerigi(tetik.seriGunu, kilinan);
     await Notifications.scheduleNotificationAsync({
       identifier: tetik.kimlik,
       content: {
@@ -223,13 +228,15 @@ async function tetikPlanla(tetik: GunSonuTetigi, kilinan: readonly VakitAdi[] | 
         date: tetik.an,
       },
     });
+    return { bildirim: true };
   } catch (error) {
     // Tek bir gunun planlamasi patlarsa KALANLAR yine kurulmali.
     Logger.error('GunSonuHatirlatici', 'Bildirim planlanamadi', error);
+    return { hata: true };
   }
 }
 
-async function geceSorusunuPlanla(soru: GeceSorusu): Promise<void> {
+async function geceSorusunuPlanla(soru: GeceSorusu): Promise<TeslimSonucu> {
   try {
     const m = metin().bildirim;
     await Notifications.scheduleNotificationAsync({
@@ -254,8 +261,10 @@ async function geceSorusunuPlanla(soru: GeceSorusu): Promise<void> {
         channelId: BILDIRIM_SABITLERI.KANALLAR.SESSIZ_SORU,
       },
     });
+    return { bildirim: true };
   } catch (error) {
     Logger.error('GunSonuHatirlatici', 'Gece sorusu planlanamadi', error);
+    return { hata: true };
   }
 }
 
@@ -290,7 +299,11 @@ async function planlamayiCalistir(
 
   const { gunSonuBildirimAktif: gunSonuAcik, geceSorusuAktif: geceAcik } = ayarlar;
   if ((!gunSonuAcik && !geceAcik) || !(await hatirlatmaKurulabilirMi())) {
+    // Kapalıyken plan boştur: bir kez temizlenir, sonraki 15 dk turları atlar.
+    const kapi = await hatirlatmaPlanKapisi({ yuzey: 'gunSonu', plan: [], kimlikBizimMi: bizimMi, okuyucu });
+    if (!kapi) return;
     await iptalEt(bekleyenler ?? []);
+    await kapi.yaz();
     return;
   }
 
@@ -348,18 +361,32 @@ async function planlamayiCalistir(
       })
     : [];
 
+  const seri = plan.length > 0 ? await seriDurumunuOku() : null;
+  const tetikler = plan.map((tetik) => ({
+    tetik,
+    icerik: gunSonuIcerigi(tetik.seriGunu, kilinanlar[tetik.seriGunu]),
+    // Sayı yalnız seri bir önceki günde duruyorsa söylenir: kırılmış ya da ileri güne ait seri yazılmaz.
+    seriSayisi: seri?.sonTamGun === gunEkle(tetik.seriGunu, -1) ? seri.mevcutSeri : 0,
+  }));
+  const m = metin().bildirim;
+  const kapi = await hatirlatmaPlanKapisi({
+    yuzey: 'gunSonu',
+    plan: [tetikler, sorular, m.geceSorusu.baslik, m.yatis.tekSuruyor],
+    kimlikBizimMi: bizimMi,
+    okuyucu,
+  });
+  if (!kapi) return;
+
   await iptalEt(bekleyenler ?? []);
   if (plan.length + sorular.length > 0) await bildirimKategorileriniGarantile();
-  const seri = plan.length > 0 ? await seriDurumunuOku() : null;
-  for (const tetik of plan) {
-    // Sayı yalnız seri bir önceki günde duruyorsa söylenir: kırılmış ya da ileri güne ait seri yazılmaz.
-    const suruyor = seri?.sonTamGun === gunEkle(tetik.seriGunu, -1);
-    await tetikPlanla(tetik, kilinanlar[tetik.seriGunu], suruyor ? seri?.mevcutSeri ?? 0 : 0);
+  for (const { tetik, icerik, seriSayisi } of tetikler) {
+    kapi.ekle(tetik.kimlik, tetik.an, await tetikPlanla(tetik, icerik, seriSayisi));
   }
   if (sorular.length > 0) await sessizKanaliKur();
   for (const soru of sorular) {
-    await geceSorusunuPlanla(soru);
+    kapi.ekle(soru.kimlik, soru.an, await geceSorusunuPlanla(soru));
   }
+  await kapi.yaz();
 }
 
 /** `LocalNamazServisi` adli yuva — ayni adla yeniden kayit COGALTMAZ (idempotent). */

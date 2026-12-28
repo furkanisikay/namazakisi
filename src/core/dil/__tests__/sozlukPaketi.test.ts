@@ -46,10 +46,13 @@ describe('sözlük paketleri', () => {
 describe('günün ayeti paketleri', () => {
   // Kaynak üretilmiş tam havuz (`gununAyetiHavuzu.ts`); uygulama yalnız paketi okur.
   const { GUNUN_AYETI_HAVUZU, GUNUN_AYETI_KAYNAKLARI } = require('../../data/gununAyetiHavuzu') as typeof import('../../data/gununAyetiHavuzu');
+  const { AN_AYETLERI, AN_AYETI_SURUMLERI } = require('../../data/anAyetleri') as typeof import('../../data/anAyetleri');
   const { AYET_MEAL_PAKETLERI, ayetTemelPaketi } = require('../../data/ayetPaketi') as typeof import('../../data/ayetPaketi');
 
   it('çekirdek (referans, Arapça, künyeler) havuzla aynı', () => {
-    const beklenen = { kaynaklar: GUNUN_AYETI_KAYNAKLARI, kayitlar: GUNUN_AYETI_HAVUZU.map(({ ref, sure, ayet, ar }) => ({ ref, sure, ayet, ar })) };
+    const beklenen = { kaynaklar: GUNUN_AYETI_KAYNAKLARI, kayitlar: GUNUN_AYETI_HAVUZU.map(({ ref, sure, ayet, ar }) => ({ ref, sure, ayet, ar })),
+      anlar: Object.fromEntries(Object.entries(AN_AYETLERI).map(([an, { ref, sure, ayet, ar }]) => [an, { ref, sure, ayet, ar }])),
+      anSurumleri: AN_AYETI_SURUMLERI };
     if (JSON.stringify(ac(ayetTemelPaketi())) !== JSON.stringify(beklenen)) throw new Error(`ayet çekirdeği: ${YENILE}`);
   });
 
@@ -59,6 +62,7 @@ describe('günün ayeti paketleri', () => {
       const beklenen = Object.fromEntries(
         GUNUN_AYETI_HAVUZU.filter((k) => (k.mealler as Record<string, string | undefined>)[dil] != null).map((k) => [k.ref, (k.mealler as Record<string, string>)[dil]])
       );
+      for (const [an, k] of Object.entries(AN_AYETLERI)) if (k.mealler[dil]) beklenen[`an:${an}`] = k.mealler[dil];
       if (JSON.stringify(ac(AYET_MEAL_PAKETLERI[dil]())) !== JSON.stringify(beklenen)) throw new Error(`${dil} meali: ${YENILE}`);
     }
   });

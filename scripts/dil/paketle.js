@@ -4,7 +4,7 @@
  * İçerik paketleyici: sözlükler ve günün ayeti havuzu dil başına sıkıştırılmış pakete çevrilir.
  * - `src/core/dil/sozluk/<kod>/` → `src/core/dil/paket/<kod>.ts`; diller arası dizin
  *   (`dillerArasi.ts`) ve tembel yükleyici haritası (`index.ts`). Türkçe paketlenmez (doğrudan yüklenir).
- * - `src/core/data/gununAyetiHavuzu.ts` → `src/core/data/ayetPaketi/` (çekirdek + dil başına meal).
+ * - `src/core/data/gununAyetiHavuzu.ts` ve `anAyetleri.ts` → `src/core/data/ayetPaketi/` (çekirdek + dil başına meal).
  *
  * Neden: 78 sözlük ve 71 meal düz JS olarak Hermes paketinde ~30 MB yer kaplıyor ve açılışta
  * hepsi kuruluyordu. Paketlenince ~7,5 MB kalır, açılışta yalnız etkin dil açılır.
@@ -90,16 +90,21 @@ degisen += artiklariSil(CIKTI, new Set([...kodlar.map((k) => `${k}.ts`), 'diller
 const AYET = path.join(KOK, 'src', 'core', 'data', 'ayetPaketi');
 fs.mkdirSync(AYET, { recursive: true });
 const { GUNUN_AYETI_HAVUZU, GUNUN_AYETI_KAYNAKLARI } = require(path.join(KOK, 'src', 'core', 'data', 'gununAyetiHavuzu'));
-const AYET_UST = UST('src/core/data/gununAyetiHavuzu.ts');
+const { AN_AYETLERI, AN_AYETI_SURUMLERI } = require(path.join(KOK, 'src', 'core', 'data', 'anAyetleri'));
+const AYET_UST = UST('src/core/data/gununAyetiHavuzu.ts, anAyetleri.ts');
 const temel = paketle({
   kaynaklar: GUNUN_AYETI_KAYNAKLARI,
   kayitlar: GUNUN_AYETI_HAVUZU.map(({ ref, sure, ayet, ar }) => ({ ref, sure, ayet, ar })),
+  // Duvar kâğıdı anları (`anAyetleri.ts`); mealleri aynı haritada `an:<ad>` anahtarıyla, havuza girmez.
+  anlar: Object.fromEntries(Object.entries(AN_AYETLERI).map(([an, { ref, sure, ayet, ar }]) => [an, { ref, sure, ayet, ar }])),
+  anSurumleri: AN_AYETI_SURUMLERI,
 });
 toplam += temel.length;
 if (yaz('temel.ts', `${AYET_UST}export const veri = '${temel}';\n`, AYET)) degisen++;
 const mealDilleri = Object.keys(GUNUN_AYETI_KAYNAKLARI.mealler);
 for (const dil of mealDilleri) {
   const harita = Object.fromEntries(GUNUN_AYETI_HAVUZU.filter((k) => k.mealler[dil] != null).map((k) => [k.ref, k.mealler[dil]]));
+  for (const [an, k] of Object.entries(AN_AYETLERI)) if (k.mealler[dil]) harita[`an:${an}`] = k.mealler[dil];
   const veri = paketle(harita);
   toplam += veri.length;
   if (yaz(`${dil}.ts`, `${AYET_UST}export const veri = '${veri}';\n`, AYET)) degisen++;

@@ -1,4 +1,5 @@
 import { hatirlatmaKurulabilirMi } from '../../data/local/LocalCihazRoluServisi';
+import { hatirlatmaPlanKapisi, hatirlatmaPlanKaydiniSil } from './hatirlatmaPlanKapisi';
 import { bildirimleriTopluIptalEt, tazePlanliBildirimOkuyucu, type PlanliBildirimOkuyucu } from './planliBildirimOkuyucu';
 import { Platform } from 'react-native';
 import { Logger } from '../../core/utils/Logger';
@@ -16,7 +17,7 @@ import { VAKIT_ADLARI } from '../../core/utils/muhafizMetinYardimcisi';
 import { LocalCamiyeGitServisi } from '../../data/local/LocalCamiyeGitServisi';
 import { LocalCumaHatirlatmaServisi } from '../../data/local/LocalCumaHatirlatmaServisi';
 import { ozelGunSuzgeciniOku } from '../../data/local/LocalOzelGunOkuyucu';
-import type { MuhafizTeslimcisi } from './MuhafizTeslimcisi';
+import type { MuhafizTeslimcisi, TeslimSonucu } from './MuhafizTeslimcisi';
 
 export interface CamiyeGitKoordinat {
     lat: number;
@@ -136,15 +137,19 @@ export class CamiyeGitHatirlatmaServisi {
         const ayarlar = await this.sesleriDogrula(await LocalCamiyeGitServisi.getAyarlar());
 
         if (!ayarlar.aktif || !(await hatirlatmaKurulabilirMi())) {
+            // Kapalıyken plan boştur: bir kez temizlenir, sonraki 15 dk turları atlar.
+            const teslimci = camiyeGitTeslimcisiniAl();
+            const kapi = await hatirlatmaPlanKapisi({ yuzey: 'camiyeGit', plan: [], kimlikBizimMi: (id) => id.startsWith(CAMIYE_GIT_ID_ONEKI), okuyucu, teslimci });
+            if (!kapi) return;
             await this.mevcutlariTemizle(okuyucu);
             // Bekleyen GERÇEK ALARMLAR expo listesinde yoktur: teslimcinin hazırlığı önceki
             // turunkileri `camiye_git_` önekiyle siler.
-            const teslimci = camiyeGitTeslimcisiniAl();
             try {
                 await teslimci.hazirla();
             } finally {
                 await teslimci.tamamla?.();
             }
+            await kapi.yaz();
             return;
         }
 
@@ -153,11 +158,6 @@ export class CamiyeGitHatirlatmaServisi {
             Logger.warn('CamiyeGit', 'Konum yok, mevcut plan korunuyor');
             return;
         }
-
-        // Kanallar planlamadan ÖNCE (Android 8+ var olmayan kanala gideni göstermez).
-        await this.kanallariHazirla(ayarlar);
-
-        await this.mevcutlariTemizle(okuyucu);
 
         const [ozelGundeMi, cuma] = await Promise.all([
             ozelGunSuzgeciniOku(),
@@ -172,21 +172,36 @@ export class CamiyeGitHatirlatmaServisi {
         });
 
         const teslimci = camiyeGitTeslimcisiniAl();
+        const kapi = await hatirlatmaPlanKapisi({
+            yuzey: 'camiyeGit',
+            plan,
+            kimlikBizimMi: (id) => id.startsWith(CAMIYE_GIT_ID_ONEKI),
+            okuyucu,
+            teslimci,
+        });
+        if (!kapi) return;
+
+        // Kanallar planlamadan ÖNCE (Android 8+ var olmayan kanala gideni göstermez).
+        await this.kanallariHazirla(ayarlar);
+
+        await this.mevcutlariTemizle(okuyucu);
+
         try {
             await teslimci.hazirla();
             // KRONOLOJİK sıra: iOS bütçesi sayaçla keser, ters sıra yakın uyarıları atardı.
             for (const kayit of plan) {
-                await this.tekHatirlatmaPlanla(teslimci, kayit);
+                kapi.ekle(kayit.id, kayit.zaman, await this.tekHatirlatmaPlanla(teslimci, kayit));
             }
         } finally {
             await teslimci.tamamla?.();
         }
+        await kapi.yaz();
     }
 
     /** Tek hatırlatmayı teslimciye verir. Biri patlarsa KALANLAR yine kurulur. */
-    private async tekHatirlatmaPlanla(teslimci: MuhafizTeslimcisi, kayit: CamiyeGitPlanKaydi): Promise<void> {
+    private async tekHatirlatmaPlanla(teslimci: MuhafizTeslimcisi, kayit: CamiyeGitPlanKaydi): Promise<TeslimSonucu | void> {
         try {
-            await teslimci.uyariPlanla({
+            return await teslimci.uyariPlanla({
                 id: kayit.id,
                 baslik: kayit.baslik,
                 mesaj: kayit.govde,
@@ -242,6 +257,7 @@ export class CamiyeGitHatirlatmaServisi {
 
     /** Bekleyen bildirimler + Android anons alarmları (yalnız `camiye_git_` önekli). */
     private async mevcutlariTemizle(okuyucu: PlanliBildirimOkuyucu): Promise<void> {
+        await hatirlatmaPlanKaydiniSil('camiyeGit');
         try {
             const tumu = await okuyucu.oku();
             await bildirimleriTopluIptalEt(

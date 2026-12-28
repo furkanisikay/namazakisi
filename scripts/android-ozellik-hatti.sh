@@ -145,6 +145,60 @@ saat_kur() {
 }
 saati_geri_al() { saat_kur "$(TZ=Europe/Istanbul date +%m%d%H%M%Y)"; }
 
+# Kilit ekranini ceker: ekran kapanip acilir, bildirimler bosaltilir (sahneyi ortmesinler).
+kilit_karesi() {
+  adb shell service call notification 1 >/dev/null 2>&1 || true
+  adb shell input keyevent KEYCODE_SLEEP || true
+  sleep 3
+  adb shell input keyevent KEYCODE_WAKEUP || true
+  sleep 4
+  adb exec-out screencap -p > "$1" || echo "UYARI: kilit ekrani karesi alinamadi ($1)"
+  adb shell wm dismiss-keyguard >/dev/null 2>&1 || adb shell input keyevent KEYCODE_MENU || true
+  sleep 2
+}
+
+# Duvar kagidi anlari (docs/ajan/gunun-ayeti.md > Anlar): namazda ve camide hali native depoya
+# yazilip uygulamanin kendi "durum degisti" alicisi cagrilir; cuma, iftar ve bayram icin cihaz o
+# gune alinir ve uygulama acilir (pencereleri JS yazar).
+duvar_an_kareleri() {
+  local bitis an ad saat yazi
+  adb root >/dev/null 2>&1 || true
+  adb wait-for-device
+  adb reverse tcp:8081 tcp:8081 || true
+  # ad:saat (Istanbul, aralik sonu): sahnenin isigi vakte gore degisir.
+  for ad in namazda:1330 namazda-imsak:0730 namazda-aksam:1800 namazda-yatsi:2030 camide:1330 camide-gece:2030; do
+    saat="${ad#*:}"; ad="${ad%%:*}"; an="${ad%%-*}"
+    saat_kur "$(TZ=Europe/Istanbul date +%m%d)$saat$(TZ=Europe/Istanbul date +%Y)"
+    bitis=$(( ($(adb shell date +%s | tr -d '\r') + 1800) * 1000 ))
+    adb shell am force-stop "$PAKET"
+    if [ "$an" = "namazda" ]; then
+      yazi="{&quot;plan&quot;:{&quot;tur&quot;:&quot;ogle&quot;,&quot;bitisMs&quot;:$bitis}}"
+      printf '<map><string name="kaynaklar">%s</string></map>' "$yazi" > /tmp/an.xml
+      adb push /tmp/an.xml /data/local/tmp/an.xml >/dev/null
+      adb shell run-as "$PAKET" cp /data/local/tmp/an.xml shared_prefs/namazakisi_namaz_modu.xml
+    else
+      yazi="{&quot;yerId&quot;:&quot;kare&quot;,&quot;ad&quot;:&quot;Cami&quot;,&quot;girisMs&quot;:1,&quot;bitisMs&quot;:$bitis}"
+      printf '<map><string name="camide">%s</string></map>' "$yazi" > /tmp/an.xml
+      adb push /tmp/an.xml /data/local/tmp/an.xml >/dev/null
+      adb shell run-as "$PAKET" cp /data/local/tmp/an.xml shared_prefs/namazakisi_cami.xml
+    fi
+    adb shell am broadcast --include-stopped-packages -a "$PAKET.SAAT_DURUMU" -n "$PAKET/.wear.SaatDurumAlicisi" || true
+    sleep 12
+    kilit_karesi "$1/71-duvar-an-$ad.png"
+    adb shell am force-stop "$PAKET"
+    adb shell run-as "$PAKET" rm -f shared_prefs/namazakisi_cami.xml shared_prefs/namazakisi_namaz_modu.xml
+  done
+  for an in cuma:010813102027 cikis:010814102027 iftar:021519002027 bayram-imsak:030906302027 bayram:030909302027; do
+    saat_kur "${an#*:}"
+    adb shell am force-stop "$PAKET"
+    adb shell monkey -p "$PAKET" -c android.intent.category.LAUNCHER 1 >/dev/null
+    sleep 45
+    adb shell input keyevent KEYCODE_HOME || true
+    kilit_karesi "$1/71-duvar-an-${an%%:*}.png"
+  done
+  saati_geri_al
+}
+
 # Dusen bildirimi panelde ceker (heads-up kapali tutuldugu icin panel acilir).
 bildirim_karesi() {
   sleep 25
@@ -468,14 +522,8 @@ for s in sqlite3.connect("/tmp/rk.db").execute("select key,value from catalystLo
       adb shell ime set "$ESKI_KLAVYE" >/dev/null 2>&1 || true
       ;;
     gunun-ayeti-cihaz)
-      # Kilit ekrani: ekrani kapatip ac, tus kilidi gorunurken cek, sonra kilidi kaldir.
-      adb shell input keyevent KEYCODE_SLEEP || true
-      sleep 3
-      adb shell input keyevent KEYCODE_WAKEUP || true
-      sleep 4
-      adb exec-out screencap -p > "$CIKIS/${PROFIL}-$2/66-gunun-ayeti-kilit.png" || echo "UYARI: kilit ekrani karesi alinamadi"
-      adb shell wm dismiss-keyguard >/dev/null 2>&1 || adb shell input keyevent KEYCODE_MENU || true
-      sleep 2
+      kilit_karesi "$CIKIS/${PROFIL}-$2/66-gunun-ayeti-kilit.png"
+      duvar_an_kareleri "$CIKIS/${PROFIL}-$2"
       ;;
     guc-tasarrufu)
       adb shell settings put global low_power 0 || true

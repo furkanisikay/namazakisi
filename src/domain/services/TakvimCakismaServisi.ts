@@ -28,6 +28,7 @@
  */
 import { hatirlatmaKurulabilirMi } from '../../data/local/LocalCihazRoluServisi';
 import * as Notifications from 'expo-notifications';
+import { hatirlatmaPlanKapisi, hatirlatmaPlanKaydiniSil } from './hatirlatmaPlanKapisi';
 import { bildirimleriTopluIptalEt, tazePlanliBildirimOkuyucu, type PlanliBildirimOkuyucu } from './planliBildirimOkuyucu';
 import { Platform } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -56,7 +57,7 @@ import {
 } from '../../data/local/LocalNamazServisi';
 import { ozelGunSuzgeciniOku } from '../../data/local/LocalOzelGunOkuyucu';
 import { cakismaEtkinlikleriniOku, okumaAraligi } from './TakvimEtkinlikOkuyucu';
-import type { MuhafizTeslimcisi } from './MuhafizTeslimcisi';
+import type { MuhafizTeslimcisi, TeslimSonucu } from './MuhafizTeslimcisi';
 
 export interface TakvimCakismaKoordinat {
     lat: number;
@@ -251,9 +252,6 @@ export class TakvimCakismaServisi {
             return;
         }
 
-        // Kanallar planlamadan ÖNCE (Android 8+ var olmayan kanala gideni göstermez).
-        await this.kanallariHazirla(ayarlar);
-
         const [kilinanlar, ozelGundeMi] = await Promise.all([yakinKilinanlariOku(), ozelGunSuzgeciniOku()]);
         const plan = takvimCakismaPlaniOlustur({
             koordinat,
@@ -266,24 +264,37 @@ export class TakvimCakismaServisi {
             ...(Platform.OS === 'ios' ? {} : { alarmButcesi: ANDROID_TAKVIM_CAKISMA_PAYI }),
         });
 
-        await this.bekleyenleriTemizle(okuyucu);
         const teslimci = takvimCakismaTeslimcisiniAl();
+        const kapi = await hatirlatmaPlanKapisi({
+            yuzey: 'takvim',
+            plan,
+            kimlikBizimMi: takvimCakismaKimligiMi,
+            okuyucu,
+            teslimci,
+        });
+        if (!kapi) return;
+
+        // Kanallar planlamadan ÖNCE (Android 8+ var olmayan kanala gideni göstermez).
+        await this.kanallariHazirla(ayarlar);
+
+        await this.bekleyenleriTemizle(okuyucu);
         try {
             // Önceki turun gerçek alarmları (expo listesinde YOK) `takvim_cakisma_` önekiyle silinir.
             await teslimci.hazirla();
             // KRONOLOJİK sıra: iOS bütçesi sayaçla keser, ters sıra yakın uyarıları atardı.
             for (const kayit of plan) {
-                await this.tekUyariPlanla(teslimci, kayit);
+                kapi.ekle(kayit.id, kayit.zaman, await this.tekUyariPlanla(teslimci, kayit));
             }
         } finally {
             await teslimci.tamamla?.();
         }
+        await kapi.yaz();
     }
 
     /** Tek uyarıyı teslimciye verir. Biri patlarsa KALANLAR yine kurulur. */
-    private async tekUyariPlanla(teslimci: MuhafizTeslimcisi, kayit: TakvimCakismaPlanKaydi): Promise<void> {
+    private async tekUyariPlanla(teslimci: MuhafizTeslimcisi, kayit: TakvimCakismaPlanKaydi): Promise<TeslimSonucu | void> {
         try {
-            await teslimci.uyariPlanla({
+            return await teslimci.uyariPlanla({
                 id: kayit.id,
                 baslik: kayit.baslik,
                 mesaj: kayit.govde,
@@ -335,6 +346,7 @@ export class TakvimCakismaServisi {
             }
         }
         if (kokler.length === 0) return;
+        await hatirlatmaPlanKaydiniSil('takvim');
         const kokeAit = (kimlik: string) => kokler.some((k) => takvimCakismaKokuneAitMi(kimlik, k));
         try {
             const tumu = await Notifications.getAllScheduledNotificationsAsync();
@@ -368,6 +380,7 @@ export class TakvimCakismaServisi {
 
     /** Bekleyen bildirimler + Android anons alarmları (yalnız `takvim_cakisma_` önekli). */
     private async bekleyenleriTemizle(okuyucu: PlanliBildirimOkuyucu): Promise<void> {
+        await hatirlatmaPlanKaydiniSil('takvim');
         try {
             const tumu = await okuyucu.oku();
             await bildirimleriTopluIptalEt(
@@ -382,10 +395,14 @@ export class TakvimCakismaServisi {
 
     /** Kapalı / izinsiz: bekleyenler + anonslar + önceki turun gerçek alarmları. */
     private async tumunuTemizle(okuyucu: PlanliBildirimOkuyucu): Promise<void> {
-        await this.bekleyenleriTemizle(okuyucu);
         const teslimci = takvimCakismaTeslimcisiniAl();
+        // Plan boş: bir kez temizlenir, sonraki 15 dk turları atlar.
+        const kapi = await hatirlatmaPlanKapisi({ yuzey: 'takvim', plan: [], kimlikBizimMi: takvimCakismaKimligiMi, okuyucu, teslimci });
+        if (!kapi) return;
+        await this.bekleyenleriTemizle(okuyucu);
         try {
             await teslimci.hazirla();
+            await kapi.yaz();
         } catch (e) {
             Logger.warn('TakvimCakisma', 'Alarmlar temizlenemedi', e);
         } finally {

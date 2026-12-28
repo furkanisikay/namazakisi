@@ -5,6 +5,21 @@ Bu dosyada projenin tüm önemli değişiklikleri belgelenmiştir.
 Format [Keep a Changelog](https://keepachangelog.com/tr/1.0.0/) standardına dayanmaktadır.
 [Semantik Sürümleme](https://semver.org/lang/tr/) kullanılmaktadır.
 
+## [0.89.0] - 2026-12-27
+
+### Eklendi
+- [gunun-ayeti] duvar kâğıdı namazda, camide, cumada, iftarda ve bayramda o anın sahnesine geçiyor (#456)
+
+## [0.88.1] - 2026-12-27
+
+### Değiştirildi
+- [bildirim] planı değişmeyen hatırlatmalar 15 dakikada bir yeniden kurulmuyor (#458)
+
+## [0.88.0] - 2026-12-27
+
+### Eklendi
+- [hatirlatma] şehir, sahur ve kıble anları (#447)
+
 ## [0.87.0] - 2026-12-26
 
 ### Eklendi
