@@ -1,7 +1,7 @@
 /**
  * Koçun önerileri: kararı saf katman verir (`core/koc`), bu servis bildirimi kurar ve hafızayı yazar.
  *
- * Aynı anda en çok BİR öneri bildirimi beklemede durur (`KOC_ONERI_ID`). Muhafız planı her
+ * Aynı anda en çok BİR öneri bildirimi beklemede durur (`kocKimligi`). Muhafız planı her
  * tazelendiğinde (açılış, 15 dk görevi, konum ve ayar değişimi) yeniden bakılır: alarmı kendi
  * açan, sabahını işaretleyen ya da özel güne giren kişinin bekleyen önerisi kalkar.
  */
@@ -28,7 +28,12 @@ import { iosGorunusu } from './iosBildirimGorunusu';
 import { namazKutusuEklenebilirMi } from './namazKutusu';
 import { muhafizPlaniDinleyicisiniAyarla } from './muhafizPlaniGozlemcisi';
 
-export const KOC_ONERI_ID = 'koc_oneri';
+/**
+ * Kimlik günlüdür: aynı kimlikle haftalar sonra gelen yanıt "işlendi" sanılıp atlanırdı. Kıldım'ı öğreten
+ * bildirim öğle vaktinin kimliğini taşır; native Kıldım vakti kimlikten okur ve bildirimi o önekle kaldırır.
+ */
+export const kocKimligi = ({ id, gun }: { id: KocOneriId; gun: string }): string =>
+  id === 'kildimDugmesi' ? `muhafiz_${gun}_vakit_ogle_koc` : `koc_oneri_${gun}`;
 export const KOC_ONERI_TIPI = 'koc_oneri';
 
 /** iPhone'da gerçek alarm yalnız AlarmKit'le var; izni reddeden kişiye önerilmez. */
@@ -73,17 +78,18 @@ async function planla(simdi: Date): Promise<void> {
   const eski = hafiza.planli;
   if (!oneri) {
     if (!eski) return;
-    await Notifications.cancelScheduledNotificationAsync(KOC_ONERI_ID);
+    await Notifications.cancelScheduledNotificationAsync(kocKimligi(eski));
     await guncelle((h) => ({ ...h, planli: undefined }));
     return;
   }
   if (eski?.id === oneri.id && eski.anMs === oneri.an.getTime()) return;
+  if (eski && kocKimligi(eski) !== kocKimligi(oneri)) await Notifications.cancelScheduledNotificationAsync(kocKimligi(eski));
   const { baslik, govde } = kocMetni(oneri.id, oneri.vakit);
   const kart = () => kocKarti({ baslik, govde, vakit: oneri.vakit ?? 'kusluk', an: oneri.vakitAni.getTime() });
   // Kıldım düğmesini öğreten bildirimin düğmesi gerçektir: vaktin sorusuyla aynı yoldan işaretler.
   const kildim = oneri.id === 'kildimDugmesi';
   await Notifications.scheduleNotificationAsync({
-    identifier: KOC_ONERI_ID,
+    identifier: kocKimligi(oneri),
     content: {
       ...(Platform.OS === 'ios' ? iosGorunusu(baslik, govde, kart) : { title: baslik, body: govde }),
       sound: true,

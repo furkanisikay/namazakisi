@@ -17,7 +17,7 @@ Koç, kaçan vaktin olası sebebine göre açılmamış bir özelliği önerir. 
 - **Yüzey ikidir:** doğru anda tek bildirim ya da Ayarlar'daki duyuru kartının yerinde "Size göre" kartı. Ana ekrana hiçbir şey eklenmez.
 - **Sıklık:** haftada en çok bir öneri bildirimi; ilk 14 gün sessiz; "Gerek yok" 30 gün, ikincisi kalıcı. Özel günde, gece sessizliğinde ve namazda gelmez. Açık ya da telefonda olmayan özellik önerilmez.
 - **Metin sebebi kesinmiş gibi söylemez:** işaretsiz vakit "kılmadın" demek değildir; öneri cümlesi yalnız sunulan kolaylığı anlatır.
-- **`kildimDugmesi` bildirimi pencere açmaz:** kendisi gerçek bir Kıldım bildirimidir (`tip: 'gunSonu'`, muhafız kategorisi), öğretilen hareket orada denenir.
+- **`kildimDugmesi` bildirimi pencere açmaz:** kendisi gerçek bir Kıldım bildirimidir (`tip: 'gunSonu'`, muhafız kategorisi), öğretilen hareket orada denenir. Kimliği vaktin kimliğidir (`muhafiz_<gün>_vakit_ogle_koc`): native Kıldım vakti `data`'dan değil kimlikten okur, başka kimlikte düğme işaretler ama bildirim ekranda kalır.
 - **Kapatınca pencere açık kalır:** aynı anda sökülürse planlayıcı yeni matrisi görmez ve eski plan çalar. Pencere ayarlar okunmadan çizilmez, yoksa varsayılan matris kişinin ayarını ezer. Nöbetçi: `KocPenceresi.test.tsx`.
 - **Sesli okuma yalnız kaçan vaktin ikinci açık adımında açılır**, kapatınca iz bırakmaz. Öne alma bütün günlerde geçerlidir; yalnız hafta içi ayarı yoktur.
 - **Ana ekran kutusu:** Android'de `namazWidgetiniSabitle` sistemin ekleme penceresini açar; iPhone uygulamadan kutu eklemeye izin vermediği için yolu kısa bildirim anlatır.
