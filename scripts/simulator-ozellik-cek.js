@@ -465,9 +465,11 @@ async function sahurdaAc(dk) {
             s.idb('ui', 'text', 'Namaz');
             await bekle(3000);
             await adim(/^Namaz Ak/i, 'uygulama');
-            for (let i = 0; i < sayfa; i++) {
-                s.idb('ui', 'swipe', '380', '450', '60', '450', '--duration', '0.2');
-                await bekle(1200);
+            // Kaydirma bazen yutulur ya da geri doner: acik sayfa her seferinde beneklerden okunur.
+            const acik = new RegExp(`^SAYFA ${sayfa}$`);
+            for (let i = 0; i < 24 && !yaziBul(acik); i++) {
+                s.idb('ui', 'swipe', '340', '640', '100', '640', '--duration', '0.4');
+                await bekle(2500);
             }
             await bekle(6000);
         };

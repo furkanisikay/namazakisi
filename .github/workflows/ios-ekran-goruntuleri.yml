@@ -359,7 +359,8 @@ jobs:
           fi
           echo "workspace=$WS scheme=$SCHEME"
           # Release: JS paketi uygulamanin icine gomulur (Metro sunucusu gerekmez).
-          # CODE_SIGNING_ALLOWED=NO: simulator build'i imza istemez.
+          # Yerel imza ("-"): hesap istemez, ama App Group yetkisi pakete girer. Hic imzasiz
+          # derlemede kutular ortak veriyi okuyamaz, "uygulamayi acin" yazar.
           # `-sdk iphonesimulator` VERILMEZ: Apple Watch hedefi (withNamazSaat etkin) varken
           # tum hedeflerin SDKROOT'unu ezer, watchOS kodu iPhone SDK'siyla derlenip duser.
           xcodebuild \
@@ -368,7 +369,7 @@ jobs:
             -configuration Release \
             -derivedDataPath build \
             -destination "platform=iOS Simulator,id=${{ steps.sim.outputs.udid }}" \
-            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGN_IDENTITY=- CODE_SIGNING_REQUIRED=NO DEVELOPMENT_TEAM= \
             -quiet
           # .app'i BURADA dogrula: eksikligini bir sonraki adimda fark etmek,
           # hatayi urettigi adimdan koparir.
