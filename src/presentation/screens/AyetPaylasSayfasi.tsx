@@ -239,7 +239,7 @@ export const AyetPaylasSayfasi: React.FC = () => {
     </DuvarOnizleme>
   );
 
-  const onizlemeG = Math.round(Math.min((ekranY * 0.5) / ORAN, ekranG - 64));
+  const onizlemeG = Math.round(Math.min((ekranY * 0.4) / ORAN, ekranG - 64));
 
   // Fotoğraf: tek parmakla kayar, iki parmakla yaklaşır (duvar kâğıdı düzenleyicisiyle aynı).
   const anlik = useRef({ foto, fotoAyari, fotoKipi, onizlemeG, b: null as { foto: DuvarFotoAyari; mesafe: number | null } | null });
@@ -327,7 +327,8 @@ export const AyetPaylasSayfasi: React.FC = () => {
         </View>
       </View>
 
-      <ScrollView contentContainerStyle={{ padding: 16, paddingBottom: 24 }} showsVerticalScrollIndicator={false}>
+      {/* Önizleme kaymaz: ayet, logo ya da arka plan değişince sonuç hep görünür. */}
+      <View style={{ paddingTop: 12, paddingBottom: 4 }}>
         <View
           testID="ayet-paylas-onizleme"
           accessible
@@ -339,7 +340,9 @@ export const AyetPaylasSayfasi: React.FC = () => {
           {gorsel(onizlemeG, 'paylas-onizleme')}
         </View>
         {fotoKipi ? <Text style={{ marginTop: 8, textAlign: 'center', fontSize: 12, color: renkler.metinIkincil }}>{m.duvar.fotoIpucu}</Text> : null}
+      </View>
 
+      <ScrollView style={{ flex: 1 }} contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: 24 }} showsVerticalScrollIndicator={false}>
         <View style={{ ...kart, paddingHorizontal: 0 }}>
           <ScrollView ref={seritRef} horizontal showsHorizontalScrollIndicator={false} accessibilityRole="radiogroup" accessibilityLabel={m.ayar.zemin} contentContainerStyle={{ gap: SERIT_ARALIK, paddingHorizontal: SERIT_KENAR }}>
             {kare(
