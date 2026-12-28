@@ -35,7 +35,9 @@ import com.furkanisikay.namazakisi.cekirdek.KilitEkraniKarari
 import com.furkanisikay.namazakisi.cekirdek.VakitCizelgesi
 import com.furkanisikay.namazakisi.cekirdek.VakitKodlari
 import com.furkanisikay.namazakisi.cekirdek.saatMetni
+import com.furkanisikay.namazakisi.cekirdek.kildimKimligi
 import com.furkanisikay.namazakisi.dildeBaglam
+import com.furkanisikay.namazakisi.kildim.KildimKuyrugu
 import com.furkanisikay.namazakisi.rakamSifiri
 import java.nio.ByteBuffer
 import java.util.concurrent.ConcurrentHashMap
@@ -226,6 +228,7 @@ object DunyaKutusuGuncelleyici {
         val gun = VakitCizelgesi.gosterilecekGun(a.durum)
         val vakitler = if (gun == null) emptyList() else VakitCizelgesi.gunVakitleri(a.vakitler, gun)
         val kilinan = a.kilinanlar[gun].orEmpty()
+        val bekleyen = KildimKuyrugu.bekleyenKimlikler(context)
         val secili = hal?.kilinacak ?: hal?.hedef
         for ((kod, idler) in WidgetGuncelleyici.SATIRLAR) {
             val (satir, adId, saatId, isaretId) = idler.toList()
@@ -237,7 +240,9 @@ object DunyaKutusuGuncelleyici {
             v.setTextColor(adId, renk)
             v.setTextColor(saatId, renk)
             v.setInt(satir, "setBackgroundResource", if (buSecili) R.drawable.widget_dunya_aktif else 0)
-            val kilindi = kod in kilinan || (hal?.kilinan != null && hal.kilinan == giris)
+            // Dokunuş kuyrukta beklerken vakit çıkmış olabilir: satır yine de kılındı der.
+            val adi = VakitKodlari.kuyrukVakti(kod)
+            val kilindi = kod in kilinan || (gun != null && adi != null && kildimKimligi(gun, adi) in bekleyen)
             v.setTextViewText(isaretId, dm.s(R.string.widget_dugme_kilindi))
             v.setViewVisibility(isaretId, if (kilindi) View.VISIBLE else View.GONE)
         }

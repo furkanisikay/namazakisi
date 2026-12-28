@@ -441,14 +441,17 @@ async function sahurdaAc(dk) {
         await bekle(8000);
         const basTut = (x, y) => s.idb('ui', 'tap', String(x), String(y), '--duration', '2');
         const ekle = async (sayfa) => {
+            // Son acik sayfada kalir: uygulamanin durdugu, altinda bos yer olan ikinci sayfa.
             s.idb('ui', 'button', 'HOME');
-            await bekle(2500);
-            s.idb('ui', 'swipe', '380', '500', '40', '500', '--duration', '0.3');
-            await bekle(2000);
+            await bekle(3000);
             basTut(220, 700);
             await bekle(2500);
             const adim = async (kalip, ad) => {
-                const yer = yaziBul(kalip);
+                let yer = null;
+                for (let i = 0; i < 4 && !yer; i++) {
+                    yer = yaziBul(kalip);
+                    if (!yer) await bekle(2500);
+                }
                 if (!yer) {
                     cek('70-dunya-adim-yok');
                     throw new Error(`galeri adimi yok: ${ad}`);

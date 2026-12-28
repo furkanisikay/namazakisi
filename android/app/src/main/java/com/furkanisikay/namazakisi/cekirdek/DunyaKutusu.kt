@@ -256,8 +256,12 @@ class DunyaCizimi(
         val hale = if (b < 0) exp(-(en - 1) * 34) else 0.0
         val u = goz - y * b
         val s = yumusak(-.35, .4, u.nokta(gunes.yon) / sqrt(u.nokta(u)))
-        val n = sin(floor(y.x * 210) * 12.9 + floor(y.y * 210) * 78.2 + floor(y.z * 210) * 37.7) * 43758.5
-        val yildiz = yumusak(.9985, 1.0, n - floor(n)) * .55 * (1 - hale)
+        val q = y * 210.0
+        val h = V3(floor(q.x), floor(q.y), floor(q.z))
+        val n = sin(h.x * 12.9 + h.y * 78.2 + h.z * 37.7) * 43758.5
+        // Yıldız gözün ortasındaki yuvarlak benektir; göz bütünüyle boyanırsa üçgen görünür.
+        val m = q - h - V3(.5, .5, .5)
+        val yildiz = yumusak(.997, 1.0, n - floor(n)) * (1 - yumusak(.1, .5, sqrt(m.nokta(m)))) * .9 * (1 - hale)
         t[o] += (.008 + (.05 + .25 * s) * hale + .8 * yildiz).toFloat()
         t[o + 1] += (.014 + (.10 + .48 * s) * hale + .85 * yildiz).toFloat()
         t[o + 2] += (.035 + (.26 + .74 * s) * hale + yildiz).toFloat()

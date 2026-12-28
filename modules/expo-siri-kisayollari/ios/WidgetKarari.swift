@@ -1847,9 +1847,14 @@ public struct DunyaCizimi {
         let hale = b < 0 ? exp(-(en - 1) * 34) : 0
         let u = goz - y * b
         let s = yumusak(-0.35, 0.4, nokta(u, gunes.yon) / nokta(u, u).squareRoot())
-        let tohum: Double = nokta(V3(floor(y.x * 210), floor(y.y * 210), floor(y.z * 210)), V3(12.9, 78.2, 37.7))
+        let q: V3 = y * 210
+        let h = V3(floor(q.x), floor(q.y), floor(q.z))
+        let tohum: Double = nokta(h, V3(12.9, 78.2, 37.7))
         let n: Double = sin(tohum) * 43758.5
-        let yildiz = yumusak(0.9985, 1, n - floor(n)) * 0.55 * (1 - hale)
+        // Yildiz gozun ortasindaki yuvarlak benektir; goz butunuyle boyanirsa ucgen gorunur.
+        let m: V3 = q - h - V3(0.5, 0.5, 0.5)
+        let benek: Double = 1 - yumusak(0.1, 0.5, nokta(m, m).squareRoot())
+        let yildiz: Double = yumusak(0.997, 1, n - floor(n)) * benek * 0.9 * (1 - hale)
         let ufuk: V3 = (V3(0.05, 0.10, 0.26) + V3(0.25, 0.48, 0.74) * s) * hale
         return V3(0.008, 0.014, 0.035) + ufuk + V3(0.8, 0.85, 1) * yildiz
     }
