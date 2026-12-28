@@ -24,7 +24,6 @@ import {
 } from 'react-native';
 import FontAwesome5 from '@expo/vector-icons/FontAwesome5';
 import { useRoute, type RouteProp } from '@react-navigation/native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { DEPOLAMA_ANAHTARLARI } from '../../core/constants/UygulamaSabitleri';
 import { useRenkler } from '../../core/theme';
 import { Logger } from '../../core/utils/Logger';
@@ -133,7 +132,6 @@ export const AyetPaylasSayfasi: React.FC = () => {
   const s = useMetin();
   const m = s.gununAyeti;
   const dil = useAktifDil();
-  const insets = useSafeAreaInsets();
   const { width: ekranG, height: ekranY } = useWindowDimensions();
   const yaziTipleri = useDuvarYaziTipleri();
   const route = useRoute<RouteProp<AyarlarStackParamList, 'AyetPaylas'>>();
@@ -239,7 +237,7 @@ export const AyetPaylasSayfasi: React.FC = () => {
     </DuvarOnizleme>
   );
 
-  const onizlemeG = Math.round(Math.min((ekranY * 0.4) / ORAN, ekranG - 64));
+  const onizlemeG = Math.round(Math.min((ekranY * 0.36) / ORAN, ekranG - 64));
 
   // Fotoğraf: tek parmakla kayar, iki parmakla yaklaşır (duvar kâğıdı düzenleyicisiyle aynı).
   const anlik = useRef({ foto, fotoAyari, fotoKipi, onizlemeG, b: null as { foto: DuvarFotoAyari; mesafe: number | null } | null });
@@ -377,7 +375,7 @@ export const AyetPaylasSayfasi: React.FC = () => {
         </View>
       </ScrollView>
 
-      <View style={{ paddingHorizontal: 16, paddingTop: 10, paddingBottom: insets.bottom + 12, borderTopWidth: 1, borderTopColor: renkler.sinir, backgroundColor: renkler.kartArkaplan }}>
+      <View style={{ paddingHorizontal: 16, paddingTop: 10, paddingBottom: 12, borderTopWidth: 1, borderTopColor: renkler.sinir, backgroundColor: renkler.kartArkaplan }}>
         <TouchableOpacity
           testID="ayet-paylas-dugme"
           onPress={paylas}

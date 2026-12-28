@@ -23,7 +23,6 @@ jest.mock('../../../domain/services/GununAyetiServisi', () => ({
 }));
 let mockParametreler: Record<string, unknown> | undefined;
 jest.mock('@react-navigation/native', () => ({ useRoute: () => ({ params: mockParametreler }) }));
-jest.mock('react-native-safe-area-context', () => ({ useSafeAreaInsets: () => ({ top: 0, bottom: 0, left: 0, right: 0 }) }));
 jest.mock('../../../core/theme', () => ({
     useRenkler: () => ({ arkaplan: '#ffffff', kartArkaplan: '#eeeeee', birincil: '#2E7D32', metin: '#333333', metinIkincil: '#666666', sinir: '#cccccc' }),
 }));
