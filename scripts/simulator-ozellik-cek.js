@@ -433,86 +433,34 @@ async function sahurdaAc(dk) {
         if (await getir(/kisayollari-ac|Kısayollar'ı açın/i, 'kisayollar', { ust: 0.4, alt: 0.85 })) cek('25-namazda-sessiz-vakit');
     });
 
-    // Dunya kutulari: galeriden ana ekrana eklenir. Galeri sayfalari paketteki sirayladir:
-    // vakit (kucuk, orta), kedi, dunya (kucuk, orta, buyuk).
+    // Dunya kutulari: ana ekran kaydina yazilir (galeri dokunuslari yavas makinede yutuluyor).
     await bolum('dunya kutulari', async () => {
         // Kutunun saat yazisi cihazin saat dilimindedir; simulator onu makineden alir.
         execFileSync('sudo', ['systemsetup', '-settimezone', 'Europe/Istanbul'], { stdio: 'inherit' });
         await temizAcilis('kildim');
-        // Kurulumdan sonra sistem kutu onizlemelerini cizer; yuk dusmeden dokunuslar yutulur.
         await bekle(20000);
-        s.simctl('terminate', UDID || 'booted', BUNDLE);
-        const islemler = () =>
-            console.log(`  işlemci:\n${execFileSync('ps', ['-Aro', '%cpu,time,rss,comm'], { encoding: 'utf8' }).split('\n').slice(0, 14).map((x) => `  işlem ${x.slice(0, 28)} ${x.split('/').pop()}`).join('\n')}`);
-        islemler();
-        for (let i = 0; i < 18 && os.loadavg()[0] > os.cpus().length; i++) await bekle(10000);
-        console.log(`  yük: ${os.loadavg()[0].toFixed(1)} / ${os.cpus().length} çekirdek`);
-        islemler();
-        const ekle = async (sayfa) => {
-            // Son acik sayfada kalir: uygulamanin durdugu, altinda bos yer olan ikinci sayfa.
-            s.idb('ui', 'button', 'HOME');
-            await bekle(8000);
-            // Uzun basis yutulabilir, yavas simulatorde duzenleme kipi basilmadan kapanabilir:
-            // menu gorunene kadar bas, bul, dokun.
-            const menu = /Add Widget|Araç Takımı Ekle|Widget Ekle/i;
-            for (let i = 0; i < 8 && !yaziBul(menu); i++) {
-                const duzenle = yaziBul(/^(Edit|Düzenle)$/i);
-                fs.copyFileSync(path.join(cikis, 'agac', 'yazi.png'), path.join(cikis, 'agac', `galeri-${sayfa}-${i}.png`));
-                console.log(`  galeri ${sayfa}, deneme ${i}: ${duzenle ? `düzenle @ ${duzenle}` : 'uzun basış'}`);
-                if (duzenle) s.idb('ui', 'tap', duzenle[0], '40', '--duration', ['0.05', '0.5', '0.1'][i % 3]);
-                else s.idb('ui', 'tap', '220', String(700 - 60 * (i % 4)), '--duration', String(1.5 + (i % 3)));
-                await bekle(1500);
-            }
-            const adim = async (kalip, ad) => {
-                let yer = null;
-                for (let i = 0; i < 4 && !yer; i++) {
-                    yer = yaziBul(kalip);
-                    if (!yer) await bekle(2500);
-                }
-                if (!yer) {
-                    cek(`70-dunya-adim-yok-${ad.replace(' ', '-')}`);
-                    throw new Error(`galeri adimi yok: ${ad}`);
-                }
-                s.idb('ui', 'tap', ...yer, '--duration', '0.2');
-                await bekle(3000);
-            };
-            await adim(menu, 'widget ekle');
-            await adim(/Search|Ara/i, 'arama');
-            s.idb('ui', 'text', 'Namaz');
-            await bekle(3000);
-            await adim(/^Namaz Ak/i, 'uygulama');
-            // Kaydirma bazen yutulur ya da geri doner: acik sayfa her seferinde beneklerden okunur.
-            const acik = new RegExp(`^SAYFA ${sayfa}$`);
-            for (let i = 0; i < 24 && !yaziBul(acik); i++) {
-                s.idb('ui', 'swipe', '340', '640', '100', '640', '--duration', '0.4');
-                await bekle(2500);
-            }
-            await bekle(6000);
-        };
-        const birak = async () => {
-            const yer = yaziBul(/Add Widget|Araç Takımı Ekle|Widget Ekle/i);
-            if (yer) s.idb('ui', 'tap', ...yer, '--duration', '0.2');
-            await bekle(3000);
-            s.idb('ui', 'button', 'HOME');
-            await bekle(12000);
-        };
-        await ekle(5);
-        cek('70-dunya-galeri-buyuk');
-        await birak();
-        cek('71-dunya-buyuk');
-        await ekle(4);
-        cek('70-dunya-galeri-orta');
-        await birak();
-        cek('72-dunya-orta');
-        await ekle(3);
-        await birak();
-        cek('73-dunya-kucuk');
+        const uygulama = s.simctl('get_app_container', UDID, BUNDLE, 'app').trim();
+        const eklentiler = path.join(uygulama, 'PlugIns');
+        const eklenti = fs.readdirSync(eklentiler).find((x) => /^NamazWidget.*\.appex$/.test(x));
+        const kimlik = execFileSync('plutil', ['-extract', 'CFBundleIdentifier', 'raw', path.join(eklentiler, eklenti, 'Info.plist')], { encoding: 'utf8' }).trim();
+        s.simctl('shutdown', UDID);
+        const kayit = path.join(os.homedir(), 'Library/Developer/CoreSimulator/Devices', UDID, 'data/Library/SpringBoard/IconState.plist');
+        execFileSync('python3', [path.join(__dirname, 'simulator-kutu-yerlestir.py'), kayit, BUNDLE, kimlik, 'NamazDunyaWidget'], { stdio: 'inherit' });
+        s.simctl('boot', UDID);
+        s.simctl('bootstatus', UDID, '-b');
+        s.simctl('status_bar', UDID, 'override', '--time', '09:41', '--batteryState', 'charged', '--batteryLevel', '100');
+        // Acilistan sonra kutu ilk kez cizilir; yuk dusene kadar bos durabilir.
+        for (let i = 0; i < 12 && !yaziBul(/kıldım/i); i++) await bekle(15000);
+        cek('71-dunya-buyuk-orta');
+        s.idb('ui', 'swipe', '340', '640', '60', '640', '--duration', '0.4');
+        await bekle(6000);
+        cek('72-dunya-kucuk');
+        s.idb('ui', 'swipe', '60', '640', '340', '640', '--duration', '0.4');
+        await bekle(6000);
         const dugme = yaziBul(/kıldım/i);
         if (!dugme) return;
         s.idb('ui', 'tap', ...dugme);
-        await bekle(4000);
-        cek('74-dunya-kildim-4sn');
-        await bekle(12000);
+        await bekle(20000);
         cek('74-dunya-kildim');
     });
 
