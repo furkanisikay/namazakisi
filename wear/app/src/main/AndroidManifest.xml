@@ -18,6 +18,11 @@
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <uses-permission android:name="android.permission.VIBRATE" />
+    <!-- Rekât sayma: bilekteki hareket yalnız sayım sürerken, kendini kapatan bir ön plan servisiyle ölçülür. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_HEALTH" />
+    <uses-permission android:name="android.permission.HIGH_SAMPLING_RATE_SENSORS" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
     <!-- Live Update (issue #282): Wear OS 6+ (API 36) canlı sayacı öne çıkarma isteği. NORMAL izin;
          eski sistem bilinmeyen izni yok sayar. -->
     <uses-permission android:name="android.permission.POST_PROMOTED_NOTIFICATIONS" />
@@ -108,9 +113,13 @@
             <intent-filter>
                 <action android:name="com.google.android.gms.wearable.MESSAGE_RECEIVED" />
                 <data android:scheme="wear" android:host="*" android:pathPrefix="/namazakisi/uyandirma/telefondaKapandi" />
+                <!-- Telefon rekât saymaya başladı ya da bitirdi: ikisi birden saymaz. -->
+                <data android:scheme="wear" android:host="*" android:pathPrefix="/namazakisi/rekat" />
             </intent-filter>
         </service>
 
+        <service android:name=".rekat.SaatRekatServisi" android:exported="false" android:foregroundServiceType="health" />
+        <receiver android:name=".rekat.SaatRekatAlicisi" android:exported="false" />
         <receiver android:name=".hatirlatma.MuhafizAlarmAlicisi" android:exported="false" />
         <receiver android:name=".hatirlatma.KildimAlicisi" android:exported="false" />
         <!-- Saat W3 (fikir 2): sessiz uyandırma düğmeleri (Kapat / Kıldım; ertele YOK). -->

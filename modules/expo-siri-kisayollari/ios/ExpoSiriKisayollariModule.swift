@@ -30,7 +30,26 @@ public class ExpoSiriKisayollariModule: Module {
     public func definition() -> ModuleDefinition {
         Name("ExpoSiriKisayollari")
 
-        Events("onSiriDegisikligi", "onCihazIstegi")
+        Events("onSiriDegisikligi", "onCihazIstegi", "onRekat")
+
+        OnStartObserving("onRekat") {
+            DispatchQueue.main.async {
+                RekatTelefon.paylasilan.degisti = { [weak self] y in self?.sendEvent("onRekat", y) }
+            }
+        }
+        OnStopObserving("onRekat") {
+            DispatchQueue.main.async { RekatTelefon.paylasilan.degisti = nil }
+        }
+
+        // Rekat sayma (`RekatTelefon`): JS tarafi `rekatKoprusu()`. Ana is parcacigi sart.
+        AsyncFunction("rekatYetenek") { () -> [String: Bool] in
+            return ["sayar": RekatTelefon.paylasilan.sayar, "yakinlik": RekatTelefon.paylasilan.yakinlikVar]
+        }.runOnQueue(.main)
+        AsyncFunction("rekatPlanYaz") { (json: String) in RekatTelefon.paylasilan.planYaz(json) }.runOnQueue(.main)
+        AsyncFunction("rekatBasla") { () -> Bool in return RekatTelefon.paylasilan.basla() }.runOnQueue(.main)
+        AsyncFunction("rekatDurdur") { RekatTelefon.paylasilan.durdur() }.runOnQueue(.main)
+        AsyncFunction("rekatDurum") { () -> [String: Any] in return RekatTelefon.paylasilan.yuk() }.runOnQueue(.main)
+        AsyncFunction("rekatSoruyuKapat") { RekatTelefon.paylasilan.soruyuKapat() }.runOnQueue(.main)
 
         // Intent uygulama ACIKKEN calisirsa (ayni surec) JS hemen haberdar olur;
         // kapaliyken JS acilista/one gelince okur.

@@ -17,6 +17,7 @@
   <string name="widget_ayar_ayet_icerik_meal">Tradução</string>
   <string name="widget_ayar_ayet_icerik_hat">Texto árabe (caligrafia)</string>
   <string name="kutu_kildim_etiket">Rezei</string>
+  <string name="kutu_rekat_etiket">Contar rakats</string>
   <string name="kisayol_kildim_kisa">Rezei</string>
   <string name="kisayol_kildim_uzun">Rezei a oração atual</string>
   <string name="kisayol_kible_kisa">Quibla</string>

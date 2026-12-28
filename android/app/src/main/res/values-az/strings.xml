@@ -17,6 +17,7 @@
   <string name="widget_ayar_ayet_icerik_meal">Tərcümə</string>
   <string name="widget_ayar_ayet_icerik_hat">Ərəbcə mətn (xəttatlıq)</string>
   <string name="kutu_kildim_etiket">Qıldım</string>
+  <string name="kutu_rekat_etiket">Rükət say</string>
   <string name="kisayol_kildim_kisa">Qıldım</string>
   <string name="kisayol_kildim_uzun">Hazırkı vaxtı qıldım</string>
   <string name="kisayol_kible_kisa">Qiblə</string>

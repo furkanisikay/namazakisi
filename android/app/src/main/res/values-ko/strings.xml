@@ -17,6 +17,7 @@
   <string name="widget_ayar_ayet_icerik_meal">번역</string>
   <string name="widget_ayar_ayet_icerik_hat">아랍어 원문(서예)</string>
   <string name="kutu_kildim_etiket">예배 드렸어요</string>
+  <string name="kutu_rekat_etiket">라크아 세기</string>
   <string name="kisayol_kildim_kisa">예배 드렸어요</string>
   <string name="kisayol_kildim_uzun">현재 예배를 드렸어요</string>
   <string name="kisayol_kible_kisa">예배 방향</string>

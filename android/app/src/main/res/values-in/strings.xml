@@ -17,6 +17,7 @@
   <string name="widget_ayar_ayet_icerik_meal">Terjemahan</string>
   <string name="widget_ayar_ayet_icerik_hat">Teks Arab (kaligrafi)</string>
   <string name="kutu_kildim_etiket">Sudah salat</string>
+  <string name="kutu_rekat_etiket">Hitung rakaat</string>
   <string name="kisayol_kildim_kisa">Sudah salat</string>
   <string name="kisayol_kildim_uzun">Sudah salat untuk waktu saat ini</string>
   <string name="kisayol_kible_kisa">Kiblat</string>

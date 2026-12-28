@@ -17,6 +17,9 @@ on:
   pull_request:
     paths:
       - 'wear/**'
+      # Rekât sayma çekirdeği telefonla ortaktır.
+      - 'android/ortak/**'
+      - 'android/ortak-test/**'
       - 'src/core/wear/**'
       - '.github/workflows/wear-build.yml'
   workflow_dispatch:

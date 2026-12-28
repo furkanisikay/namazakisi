@@ -130,7 +130,7 @@ object Senkron {
      * Saatten "Kıldım": DataItem (MessageClient DEĞİL — bağlantı yokken kuyrukta
      * bekler). Telefon işleyince öğeyi siler ve güncel durumu geri gönderir.
      */
-    suspend fun kildimGonder(context: Context, tarih: String, vakit: String) {
+    suspend fun kildimGonder(context: Context, tarih: String, vakit: String, kaynak: String? = null, baslangicMs: Long = 0) {
         YukDeposu(context).bekleyenEkle(VakitHesabi.kimlik(tarih, vakit))
         // Telefon uzakta olsa da o vaktin kalan uyarıları HEMEN susar: bekleyen
         // kimlik zinciri o vakti atlatır, ekrandaki bildirim kaldırılır.
@@ -141,6 +141,9 @@ object Senkron {
                 dataMap.putString("tarih", tarih)
                 dataMap.putString("vakit", vakit)
                 dataMap.putLong("zamanMs", System.currentTimeMillis())
+                // Rekât sayma: telefon Kıldım'ın kaynağını ve namazın başladığı anı bilsin.
+                if (kaynak != null) dataMap.putString("kaynak", kaynak)
+                if (baslangicMs > 0) dataMap.putLong("baslangic", baslangicMs)
             }.asPutDataRequest().setUrgent()
             Wearable.getDataClient(context).putDataItem(istek).await()
         } catch (e: Exception) {

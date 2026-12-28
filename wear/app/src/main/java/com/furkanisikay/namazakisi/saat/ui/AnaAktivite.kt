@@ -13,6 +13,7 @@ import androidx.core.content.ContextCompat
 import androidx.wear.ambient.AmbientLifecycleObserver
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableLongStateOf
@@ -31,6 +32,11 @@ import com.furkanisikay.namazakisi.saat.telefon.CamiDurumDeposu
 import com.furkanisikay.namazakisi.saat.telefon.TelefonIstemcisi
 import com.furkanisikay.namazakisi.saat.cekirdek.TelefonKomutu
 import com.furkanisikay.namazakisi.saat.cekirdek.AnonsKarari
+import com.furkanisikay.namazakisi.saat.cekirdek.KalanSure
+import com.furkanisikay.namazakisi.saat.rekat.SaatRekat
+import com.furkanisikay.namazakisi.ortak.rekat.RekatOlcer
+import com.furkanisikay.namazakisi.ortak.rekat.RekatPlani
+import com.furkanisikay.namazakisi.ortak.rekat.RekatServisi
 import com.furkanisikay.namazakisi.saat.hatirlatma.SaatAnonsu
 import com.furkanisikay.namazakisi.saat.cekirdek.VakitHesabi
 import com.furkanisikay.namazakisi.saat.hatirlatma.Hatirlatici
@@ -169,6 +175,17 @@ class AnaAktivite : ComponentActivity() {
             // `surum` değişince depo yeniden okunur (her saniye değil — yalnız veri değişince).
             val yuk = remember(surum) { depo.yuk() }
             val bekleyen = remember(surum) { depo.bekleyenler() }
+            val rekatDurumu by SaatRekat.durum.collectAsState()
+            // Metinler telefonun dilinde ve planın içindedir; vakit yokken düğme de yoktur.
+            val rekatPlani = remember(surum, yuk) { yuk?.rekat?.takeIf { RekatOlcer.destekleniyorMu(this@AnaAktivite) }?.let { RekatPlani.coz(it) } }
+            val rekatMetni = rekatPlani?.let { p ->
+                val d = rekatDurumu
+                when {
+                    d == null -> p.metin("say").takeIf { yuk?.let { y -> VakitHesabi.sayilanAn(y, simdi) }?.mod == KalanSure.Mod.CIKIS }
+                    d.sayiyor -> p.metin("rekat", d.vakit, d.rekat)
+                    else -> p.metin(if (d.otomatik) "bekliyor" else "tekbir", d.vakit)
+                }
+            }?.ifEmpty { null }
             val guncellemeGerekli = remember(surum) { depo.guncellemeGerekli }
             val bugun = LocalDate.now().toString()
             // Çekirdek metinlerinin dili: kaynak sisteminin seçtiği values-xx (cihaz dili).
@@ -221,6 +238,13 @@ class AnaAktivite : ComponentActivity() {
                         null
                     },
                     istekSuruyor = istekSuruyor,
+                    rekatMetni = rekatMetni,
+                    rekatSuruyor = rekatDurumu != null,
+                    onRekat = {
+                        val d = RekatServisi.durum
+                        // Kendiliğinden bekleyen izleme varken dokunuş "şimdi başla" demektir.
+                        if (d != null && (!d.otomatik || d.sayiyor)) RekatServisi.etkin?.durdur() else RekatServisi.elleBaslat(this@AnaAktivite, SaatRekat)
+                    },
                     onNamazModu = {
                         if (!istekSuruyor) {
                             istekSuruyor = true

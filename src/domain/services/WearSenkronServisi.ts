@@ -54,6 +54,7 @@ import { LocalSaatAyarlariServisi } from '../../data/local/LocalSaatAyarlariServ
 import { LocalNafileServisi } from '../../data/local/LocalNafileServisi';
 import { saatUyandiriyorMu, type SaatTeslimBaglami } from '../../core/saat/saatAyarlari';
 import { wearUyandirmaListesiOlustur, type WearUyandirmaKaydi } from '../../core/wear/wearUyandirma';
+import { appleWatchSayarMi, rekatPlaniniHazirla } from './RekatServisi';
 import { metinOzeti } from '../../core/utils/kararliOzet';
 
 interface WearSenkronModulu {
@@ -310,6 +311,7 @@ export class WearSenkronServisi {
                     kibleKonumu: true,
                     uyandirma,
                     anonsYeri: wear ? saat.anonsYeri : undefined,
+                    rekat: wear || appleWatchSayarMi() ? ((await rekatPlaniniHazirla(konum.koordinat)) ?? undefined) : undefined,
                     // Apple Watch: dar bağlam sınırı + konuşmadığı için anons metni gitmez.
                     ...(wear ? {} : { baytSiniri: APPLE_WATCH_YUK_BAYT_SINIRI, anonsMetinleri: false }),
                 })

@@ -18,6 +18,7 @@ import { OrucHatirlatmaServisi } from './OrucHatirlatmaServisi';
 import { NafileHatirlatmaServisi } from './NafileHatirlatmaServisi';
 import { CamiyeGitHatirlatmaServisi } from './CamiyeGitHatirlatmaServisi';
 import { WearSenkronServisi } from './WearSenkronServisi';
+import { rekatPlaniniTazele } from './RekatServisi';
 import { TvSenkronServisi } from './TvSenkronServisi';
 import { CamideyimServisi } from './CamideyimServisi';
 import { KildimKuyruguServisi } from './KildimKuyruguServisi';
@@ -405,7 +406,7 @@ TaskManager.defineTask(BILDIRIM_YENILEME_GOREVI, async () => {
         }
 
         // =====================================================
-        // ADIM 1.57: WEAR OS SAATİ (issue #269)
+        // ADIM 1.56 + 1.57: REKÂT PLANI (7 günlük izleme aralıkları) ve WEAR OS SAATİ (issue #269)
         //
         // (a) Saatten gelip işlenememiş "Kıldım"ları boşalt — headless görev
         //     OEM kısıtıyla başlatılamadıysa güvenlik ağı budur (JobScheduler
@@ -416,6 +417,7 @@ TaskManager.defineTask(BILDIRIM_YENILEME_GOREVI, async () => {
         try {
             // Ortak "Kıldım" kuyruğu: saat + widget + hızlı ayarlar + kısayol (#275/#276).
             await KildimKuyruguServisi.getInstance().bekleyenleriIsle();
+            await rekatPlaniniTazele(await arkaplandaKoordinatOku());
             // Periyodik tur kullanıcı eylemi değil: Data Layer acil senkronu gerekmez (D-08).
             await WearSenkronServisi.getInstance().gonder({ acil: false });
         } catch (e) {

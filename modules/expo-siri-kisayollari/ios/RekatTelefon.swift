@@ -1,0 +1,249 @@
+#if os(iOS)
+import AudioToolbox
+import CoreHaptics
+import CoreMotion
+import UIKit
+import UserNotifications
+
+/**
+ * iPhone'da rekat sayma — algilayici, titresim ve "Kildim" baglantisi (Android `RekatTelefon.kt`
+ * + `RekatOlcer.kt` karsiligi). Karar `RekatOturumu`'ndadir.
+ *
+ * SINIR: iOS kilitli/arka plandaki uygulamaya hareket olcumu vermez. Uygulama ONDE kalir, yakinlik
+ * algilayicisi cepte ekrani karartir (dokunma da kapanir). Ekran kilitlenir ya da uygulamadan
+ * cikilirsa sayim DURUR ve bildirimle soylenir; sessizce eksik sayilmaz.
+ *
+ * KILITLI DENEME (`NAMAZ_KILITLI_SAYIM`, yalniz deneme derlemesi): iOS 26 antrenman oturumu kilitliyken
+ * de olcum verebiliyor mu olculur. Magaza derlemesinde bu kod HIC derlenmez.
+ *
+ * Her sey ana is parcaciginda kosar (50 Hz hafif aritmetik; kilit gerekmez).
+ */
+final class RekatTelefon: NSObject {
+    static let paylasilan = RekatTelefon()
+    private static let g = 9.81
+
+    /// JS'e giden durum: `{durum, soru}`.
+    var degisti: (([String: Any]) -> Void)?
+
+    private let hareket = CMMotionManager()
+    private var oturum: RekatOturumu?
+    private var plan: RekatPlani?
+    private var tarih = ""
+    private var vakit = ""
+    private var sonAn = 0.0
+    private var soru: [String: Any]?
+    private var gozlemciler: [NSObjectProtocol] = []
+    private var motor: CHHapticEngine?
+
+    var sayar: Bool { hareket.isDeviceMotionAvailable }
+
+    func planYaz(_ json: String) { SiriDeposu.varsayilan.rekatPlaniYaz(json) }
+
+    /// iPad'de yakinlik algilayicisi yoktur: acilamiyorsa `false` kalir.
+    var yakinlikVar: Bool {
+        let d = UIDevice.current
+        if d.isProximityMonitoringEnabled { return true }
+        d.isProximityMonitoringEnabled = true
+        defer { d.isProximityMonitoringEnabled = false }
+        return d.isProximityMonitoringEnabled
+    }
+
+    func basla() -> Bool {
+        if oturum != nil { return true }
+        let depo = SiriDeposu.varsayilan
+        guard sayar, let plan = RekatPlani.coz(depo.rekatPlani()),
+              let aktif = VakitKarari.aktifVakitBul(depo.cizelge()?.vakitler ?? [], simdiMs: SiriDeposu.simdiMs()).aktif,
+              let kayit = VakitKarari.kayitVakti(aktif.vakit) else { return false }
+        let bolumler = plan.bolumler(tarih: aktif.tarih, vakit: kayit)
+        if bolumler.isEmpty { return false }
+        self.plan = plan
+        tarih = aktif.tarih
+        vakit = kayit
+        soru = nil
+        sonAn = 0
+        let yakinlik = yakinlikVar
+        oturum = RekatOturumu(bolumler: bolumler, yer: .cep, yalnizYanilinca: plan.yanilinca, yakinlikVar: yakinlik)
+
+        UIApplication.shared.isIdleTimerDisabled = true
+        UIDevice.current.isProximityMonitoringEnabled = yakinlik
+        dinle(UIDevice.proximityStateDidChangeNotification) { [weak self] in self?.oturum?.yakinlik(UIDevice.current.proximityState) }
+        dinle(UIApplication.didEnterBackgroundNotification) { [weak self] in self?.arkaPlanaGecti() }
+        motoruKur()
+        #if NAMAZ_KILITLI_SAYIM
+        KilitliDeneme.paylasilan.basla()
+        #endif
+        hareket.deviceMotionUpdateInterval = 1.0 / 50
+        hareket.startDeviceMotionUpdates(to: .main) { [weak self] m, _ in if let m { self?.olcum(m) } }
+        SaatKoprusu.paylasilan.rekatBildir(sayiyor: true)
+        haberVer()
+        return true
+    }
+
+    private func dinle(_ ad: Notification.Name, _ yap: @escaping () -> Void) {
+        gozlemciler.append(NotificationCenter.default.addObserver(forName: ad, object: nil, queue: .main) { _ in yap() })
+    }
+
+    /// iOS ivmesi yercekimi yonundedir ve g birimindedir; cekirdek Android isaretini (yukari, m/s²) bekler.
+    private func olcum(_ m: CMDeviceMotion) {
+        guard let o = oturum else { return }
+        let fark = m.timestamp - sonAn
+        let dt = sonAn == 0 || fark > 1 ? 0.02 : fark
+        sonAn = m.timestamp
+        let k = -Self.g
+        let c = o.ornek(
+            dt, k * (m.gravity.x + m.userAcceleration.x), k * (m.gravity.y + m.userAcceleration.y),
+            k * (m.gravity.z + m.userAcceleration.z), m.rotationRate.x, m.rotationRate.y, m.rotationRate.z)
+        if let c { isle(c, o) }
+    }
+
+    private func isle(_ c: OturumCiktisi, _ o: RekatOturumu, sorma: Bool = false) {
+        if c.titresim != 0 { titret(c.titresim) }
+        let simdi = SiriDeposu.simdiMs()
+        if c.farzTamam {
+            SiriDeposu.varsayilan.kildimEkle(
+                tarih: tarih, vakit: vakit, kaynak: SiriDeposu.rekatTelefonKaynagi, simdiMs: simdi,
+                baslangic: simdi - Int64((o.sure - o.farzBaslangic) * 1000))
+        }
+        guard let son = c.son else { haberVer(); return }
+        if !sorma, son == .yarim || son == .fazla {
+            soru = ["tur": son.rawValue, "rekat": o.rekat, "tarih": tarih, "vakit": vakit]
+        }
+        // Son titresim bitmeden motor kapanmasin.
+        kapat(gecikme: c.titresim == 0 ? 0 : 2.5)
+    }
+
+    func durdur() {
+        guard let o = oturum else { return }
+        isle(o.bitir(), o, sorma: true)
+    }
+
+    /// Saat saymaya basladi: bu taraf sessizce birakir (ikisi birden saymaz).
+    func esBasladi() {
+        if oturum != nil { kapat(gecikme: 0, saateBildir: false) }
+    }
+
+    private func kapat(gecikme: Double, saateBildir: Bool = true) {
+        hareket.stopDeviceMotionUpdates()
+        oturum = nil
+        gozlemciler.forEach(NotificationCenter.default.removeObserver)
+        gozlemciler = []
+        UIDevice.current.isProximityMonitoringEnabled = false
+        UIApplication.shared.isIdleTimerDisabled = false
+        #if NAMAZ_KILITLI_SAYIM
+        KilitliDeneme.paylasilan.bitir()
+        #endif
+        if saateBildir { SaatKoprusu.paylasilan.rekatBildir(sayiyor: false) }
+        let eski = motor
+        motor = nil
+        DispatchQueue.main.asyncAfter(deadline: .now() + gecikme) { eski?.stop() }
+        haberVer()
+    }
+
+    private func arkaPlanaGecti() {
+        guard let o = oturum else { return }
+        #if NAMAZ_KILITLI_SAYIM
+        if KilitliDeneme.paylasilan.suruyor { return }
+        #endif
+        let metin = plan?.metin("kilitlendi") ?? ""
+        let baslik = plan?.metin("baslik") ?? ""
+        let c = o.bitir()
+        isle(c, o)
+        if c.farzTamam || c.son == .tamam { return }
+        let icerik = UNMutableNotificationContent()
+        icerik.title = baslik
+        icerik.body = metin
+        icerik.sound = .default
+        UNUserNotificationCenter.current().add(UNNotificationRequest(identifier: "rekat_durdu", content: icerik, trigger: nil))
+    }
+
+    // MARK: - Durum
+
+    func yuk() -> [String: Any] {
+        var y: [String: Any] = [:]
+        if let o = oturum {
+            y["durum"] = [
+                "otomatik": false, "tarih": tarih, "vakit": vakit, "sayiyor": o.sayiyor,
+                "rekat": o.rekat, "beklenen": o.beklenen, "farz": o.farzda,
+            ] as [String: Any]
+        }
+        if let soru { y["soru"] = soru }
+        return y
+    }
+
+    func soruyuKapat() { soru = nil; haberVer() }
+
+    private func haberVer() { degisti?(yuk()) }
+
+    // MARK: - Titresim (sessizde de hissedilir, ses cikarmaz)
+
+    private func motoruKur() {
+        guard CHHapticEngine.capabilitiesForHardware().supportsHaptics, let m = try? CHHapticEngine() else { return }
+        m.playsHapticsOnly = true
+        m.isAutoShutdownEnabled = false
+        m.resetHandler = { [weak m] in try? m?.start() }
+        try? m.start()
+        motor = m
+    }
+
+    private func titret(_ n: Int) {
+        let desen = RekatOturumu.desen(n)
+        if UIApplication.shared.applicationState != .background, let motor {
+            let olaylar = desen.map {
+                CHHapticEvent(eventType: .hapticContinuous, parameters: [
+                    CHHapticEventParameter(parameterID: .hapticIntensity, value: 1),
+                    CHHapticEventParameter(parameterID: .hapticSharpness, value: 0.5),
+                ], relativeTime: $0.an, duration: $0.sure)
+            }
+            do {
+                try motor.start()
+                try motor.makePlayer(with: CHHapticPattern(events: olaylar, parameters: [])).start(atTime: CHHapticTimeImmediate)
+                return
+            } catch {
+                // Motor alinmissa sistem titresimine dusulur.
+            }
+        }
+        for i in desen.indices {
+            DispatchQueue.main.asyncAfter(deadline: .now() + Double(i) * 0.75) { AudioServicesPlaySystemSound(kSystemSoundID_Vibrate) }
+        }
+    }
+}
+
+#if NAMAZ_KILITLI_SAYIM
+import HealthKit
+
+/// Deneme: antrenman oturumu acikken kilitli iPhone olcum veriyor mu. Saglik'a hicbir sey YAZILMAZ
+/// (kayit kurucusu yok). Magazaya sormadan konmaz.
+final class KilitliDeneme: NSObject, HKWorkoutSessionDelegate {
+    static let paylasilan = KilitliDeneme()
+    private let depo = HKHealthStore()
+    private var oturum: Any?
+    private(set) var suruyor = false
+
+    func basla() {
+        guard #available(iOS 26.0, *), HKHealthStore.isHealthDataAvailable() else { return }
+        depo.requestAuthorization(toShare: [HKObjectType.workoutType()], read: []) { [weak self] tamam, _ in
+            DispatchQueue.main.async {
+                guard let self, tamam, RekatTelefon.paylasilan.yuk()["durum"] != nil else { return }
+                let y = HKWorkoutConfiguration()
+                y.activityType = .mindAndBody
+                y.locationType = .indoor
+                guard let o = try? HKWorkoutSession(healthStore: self.depo, configuration: y) else { return }
+                o.delegate = self
+                o.startActivity(with: Date())
+                self.oturum = o
+                self.suruyor = true
+            }
+        }
+    }
+
+    func bitir() {
+        if #available(iOS 26.0, *) { (oturum as? HKWorkoutSession)?.end() }
+        oturum = nil
+        suruyor = false
+    }
+
+    func workoutSession(_ s: HKWorkoutSession, didChangeTo yeni: HKWorkoutSessionState, from eski: HKWorkoutSessionState, date: Date) {}
+    func workoutSession(_ s: HKWorkoutSession, didFailWithError hata: Error) { DispatchQueue.main.async { self.suruyor = false } }
+}
+#endif
+#endif

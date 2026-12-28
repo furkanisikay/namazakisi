@@ -3,12 +3,14 @@ package com.furkanisikay.namazakisi.wear
 import android.util.Log
 import com.furkanisikay.namazakisi.cekirdek.KildimKuyruguKurallari
 import com.furkanisikay.namazakisi.kildim.KildimKuyrugu
+import com.furkanisikay.namazakisi.ortak.rekat.RekatEsi
 import com.furkanisikay.namazakisi.widget.WidgetGuncelleyici
 import com.google.android.gms.tasks.Task
 import com.google.android.gms.tasks.Tasks
 import com.google.android.gms.wearable.DataEvent
 import com.google.android.gms.wearable.DataEventBuffer
 import com.google.android.gms.wearable.DataMapItem
+import com.google.android.gms.wearable.MessageEvent
 import com.google.android.gms.wearable.Wearable
 import com.google.android.gms.wearable.WearableListenerService
 
@@ -45,6 +47,11 @@ class WearDinleyiciServisi : WearableListenerService() {
         return Tasks.forResult(cevap.toByteArray(Charsets.UTF_8))
     }
 
+    /** Saat rekât saymaya başladı ya da bitirdi (`RekatEsi`): ikisi birden saymaz. */
+    override fun onMessageReceived(olay: MessageEvent) {
+        RekatEsi.geldi(this, olay.path)
+    }
+
     override fun onDataChanged(dataEvents: DataEventBuffer) {
         var yeniOge = false
         for (olay in dataEvents) {
@@ -58,7 +65,10 @@ class WearDinleyiciServisi : WearableListenerService() {
                         this,
                         harita.getString("tarih"),
                         harita.getString("vakit"),
-                        KildimKuyruguKurallari.KAYNAK_WEAR,
+                        // Saatte rekât sayımı farzı tamamladıysa kaynak ve başlangıç da gelir.
+                        if (harita.getString("kaynak") == KildimKuyruguKurallari.KAYNAK_REKAT_SAAT) KildimKuyruguKurallari.KAYNAK_REKAT_SAAT
+                        else KildimKuyruguKurallari.KAYNAK_WEAR,
+                        harita.getLong("baslangic", 0),
                     )
                 ) {
                     yeniOge = true

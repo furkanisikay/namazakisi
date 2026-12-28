@@ -17,6 +17,7 @@ struct NamazWidgetPaketi: WidgetBundle {
         // Kontrol Merkezi "Kildim" kontrolu (iOS 18 ControlWidget; Android hizli ayar kutusu ikizi).
         if #available(iOS 18.0, *) {
             NamazKildimKontrolu()
+            NamazRekatKontrolu()
         }
         // Muhafiz gercek alarminin canli etkinlik sunumu (AlarmKit, iOS 26, issue #74).
         #if canImport(AlarmKit)

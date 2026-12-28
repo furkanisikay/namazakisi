@@ -1,0 +1,42 @@
+# Rekât sayma
+
+Telefon cepte ya da saat bilekte: her rekâtta sayı kadar titreşim, namaz bitince kapanır, farz tamamsa vakit "Kıldım" olur.
+
+## Harita
+- Karar çekirdeği üç dilde aynıdır: `android/ortak/rekat/{RekatSayaci,RekatOturumu,RekatPlani}.kt` (telefon + Wear, iki Gradle kökü de derler) ↔ `modules/expo-siri-kisayollari/ios/RekatSayaci.swift` (iPhone + Apple Watch). İkisi de `android/ortak-test/resources/rekat-ornekleri.json` hareket kayıtlarında **aynı** sonucu vermeli. Nöbetçiler: `RekatSayaciTest.kt`, `test-rekat/main.swift` (CI `swift-cekirdek`).
+- Uçlar: telefon `rekat/RekatTelefon.kt`, saat `saat/rekat/SaatRekat.kt`, iPhone `RekatTelefon.swift`, Apple Watch `targets/saat/RekatEkrani.swift`.
+- Plan JS'te üretilir (`core/rekat/rekatPlani.ts`: seçimler, hazır metinler, izleme pencereleri), native'e yazılır; sayma JS uyurken de sürer. Saat aynı planı kendi yüküyle alır (`wearYuku.rekat`, gevşek alan: bozuksa yalnız sayma kapanır). Yeni metin plan `m` haritasına girer, native'e dize yazılmaz.
+- Konum/vakit değişince `rekatPlaniniTazele` (`KonumDegisikligiServisi`, `App.tsx`, `ArkaplanGorevServisi` erken dönüşlerden önce).
+
+## Sayma kuralları
+- Ölçülen, iki durgun an arasındaki **yükseklik farkıdır** (dikey ivmenin çift integrali), telefonun açısı değil: cepte açı her pantolonda farklıdır. Açı yalnız iki secdeyi ve son oturuşu ayırmaya yarar.
+- Bitiş: son oturuşun ilk oturuşa göre uzunluğu + kalkış, ya da telefonun cepten çıkması. **Sabit süreli "fazla rekât" eşiği KOYMA:** hızlı kılanda yanlış uyarı verdi.
+- Eksik ya da fazla sayılan namaz ASLA kendiliğinden işaretlenmez, sorulur (Android bildirimi, iPhone'da sayfadaki kart).
+- Varsayılan yalnız farzdır; bu seçimde sünnetini de kılan kişinin ilk namazı farz sanılır → "Sünnetleri de kılıyorum" anahtarı.
+- Seferî (farz 2 rekât) yalnız kişi yolculuktayken okunur ve görünür.
+- **Ham hareket yazılmaz, gönderilmez, loglanmaz.** Kalıcı tek iz, Kıldım izindeki başlangıç anıdır (`kildimIzi`, kaynak `rekat-telefon` / `rekat-saat`).
+
+## Kendiliğinden başlama
+- `core/rekat/aliskanlik.ts`: vakit başına son 14 günde ≥5 kayıt ve orta %60'ın yayılımı ≤20 dk ise pencere açılır; yoksa hiç açılmaz (tahmin yok). Pencere 24-40 dk'dır, cuma öğlesinde ve özel günde kurulmaz.
+- Android'de her an yalnız sıradaki pencerenin TAM alarmı kuruludur (arka planda ön plan servisi başlatma hakkı yalnız ondadır). Telefonda pencere yakınlık algılayıcısıyla (cepte mi) beklenir; namaza durulmadan 50 Hz ölçüm açılmaz.
+- iPhone arka planda kendiliğinden başlatamaz: aynı pencereye bildirim kurulur (en çok 3; `rekat_hatirlat_…`), dokununca sayfa açılıp sayma başlar. Sayfanın `basla` parametresi yalnız boolean `true` ile çalışır (dış bağlantı dizedir, sayma başlatamaz).
+
+## Telefon ve saat aynı anda saymaz
+Son başlayan sayar, öbürü sessizce bırakır ve "Kıldım" yazmaz. Yalnız **anlık** ileti kullanılır (Android `MessageClient` `/namazakisi/rekat/basladi|bitti`, Apple `sendMessage`): kuyruklu teslim bayat gelip sonraki sayımı durdururdu.
+
+## Android
+- Uygulamanın TEK ön plan servisi (`health` türü + `HIGH_SAMPLING_RATE_SENSORS`). Kilitliyken kesintisiz ölçümün başka izinli yolu yok. Play Console'da ön plan servisi beyanı ve kısa ekran videosu ister; beyan verilmeden production'a çıkmaz.
+- Başlatma: sayfa, hızlı ayar kutusu (`RekatKutusuServisi`), alışkanlık penceresi. Bildirimde yalnız "Durdur" ve soruda "Kıldım".
+
+## iPhone
+- iOS kilitli/arka plandaki uygulamaya hareket ölçümü vermez → uygulama önde kalır, yakınlık algılayıcısı cepte ekranı karartır. Kilitlenirse sayma DURUR ve bildirimle söylenir (sessiz eksik sayım yok).
+- Başlatma: sayfa, Kontrol Merkezi/Eylem düğmesi (`RekatKontrolu.swift` → `RekatSayIntent`, ekran isteği `rekat`), hatırlatma.
+
+### iOS denemesi (`NAMAZ_IOS_REKAT_DENEME=1`, varsayılan KAPALI)
+`plugins/withRekatDenemesi.js`. Yalnız TestFlight; mağazaya sahip onayı olmadan konmaz (antrenman oturumunu ibadet için kullanmak 2.5.1 reddi riski taşır).
+- iPhone kilitliyken sayma (`KilitliDeneme`, iOS 26 `HKWorkoutSession`). Kilitliyken ölçümün kesintisiz geldiği cihazda DOĞRULANMADI. `workout-processing` iPhone hedefine EKLENMEZ (yükleme reddi).
+- Apple Watch sayfası (`workout-processing` + HealthKit). Mindfulness oturumu kullanılamaz: watchOS uygulama başına tek uzatılmış oturum türü verir, bizimki `alarm`.
+- Sağlık'a kayıt yazılmaz, okunmaz.
+
+## Ölçüm
+Bilgisayarda, iki kişinin hareket kaydından türetilen benzetimle: dar cep 900/900, bol 884/900, çok bol 837/900; bitiş ve sünnete geçiş 359, 337, 284 (360 namazda); bilek 1440/1440 (aynı veride ayarlandı, iyimserdir). **Gerçek telefon, saat ve pil ölçülmedi.**

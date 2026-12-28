@@ -70,6 +70,9 @@ enum SaatGorunum {
 
 enum SaatSayfa: Hashable {
     case simdi, bugun, kible, tesbihat
+    #if NAMAZ_SAAT_REKAT
+    case rekat
+    #endif
 }
 
 struct AnaEkran: View {
@@ -135,6 +138,10 @@ struct AnaEkran: View {
                     .tag(SaatSayfa.bugun)
                 KibleEkrani(konum: yuk.konum)
                     .tag(SaatSayfa.kible)
+                #if NAMAZ_SAAT_REKAT
+                RekatEkrani()
+                    .tag(SaatSayfa.rekat)
+                #endif
                 TesbihatEkrani()
                     .tag(SaatSayfa.tesbihat)
             }

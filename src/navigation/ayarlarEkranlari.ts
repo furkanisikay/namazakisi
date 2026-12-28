@@ -32,6 +32,8 @@ export const AYARLAR_EKRANLARI = [
   'DuvarDuzenleyici',
   // 3B namaz rehberi (yalnız Türkçe arayüzde satırı görünür)
   'NamazRehberi',
+  // Cepteki telefonun (ya da saatin) rekât sayması
+  'RekatAyarlari',
   'Yardim',
   'Camilerim',
   'KonumAyarlari',
@@ -86,6 +88,8 @@ export type AyarlarStackParamList = Record<AyarlarEkranAdi, OrtakAyarParametrele
   TelevizyonAyarlari: (OrtakAyarParametreleri & TvDerinParametreleri) | undefined;
   /** `namaz`: rehber sıradaki yerine bu namazla açılır. */
   NamazRehberi: (OrtakAyarParametreleri & { anaEkrandan?: boolean; namaz?: NamazId }) | undefined;
+  /** `basla`: hatırlatmadan ya da Kontrol Merkezi'nden gelindi, sayma hemen başlar. */
+  RekatAyarlari: (OrtakAyarParametreleri & { basla?: boolean }) | undefined;
   /** `hazir`: ayar sayfasındaki hazır görünüm (düzenleyici açılınca bir kez uygulanır). */
   DuvarDuzenleyici: (OrtakAyarParametreleri & { hazir?: DuvarHazirAdi }) | undefined;
 };

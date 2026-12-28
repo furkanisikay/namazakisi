@@ -17,6 +17,7 @@
   <string name="widget_ayar_ayet_icerik_meal">Переклад</string>
   <string name="widget_ayar_ayet_icerik_hat">Арабський текст (каліграфія)</string>
   <string name="kutu_kildim_etiket">Молитву здійснено</string>
+  <string name="kutu_rekat_etiket">Рахувати ракаати</string>
   <string name="kisayol_kildim_kisa">Здійснено</string>
   <string name="kisayol_kildim_uzun">Поточну молитву здійснено</string>
   <string name="kisayol_kible_kisa">Кибла</string>

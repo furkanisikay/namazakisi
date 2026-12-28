@@ -48,6 +48,7 @@ export { OtomasyonRehberiSayfasi } from './OtomasyonRehberiSayfasi';
 export { DebugLogsSayfasi } from './DebugLogsSayfasi';
 export { TakvimAyarlariSayfasi } from './TakvimAyarlariSayfasi';
 export { NamazRehberiSayfasi } from './NamazRehberiSayfasi';
+export { RekatAyarlariSayfasi } from './RekatAyarlariSayfasi';
 export { NelerYeniSayfasi } from './NelerYeniSayfasi';
 export { YedeklemeSayfasi } from './Yedekleme/YedeklemeSayfasi';
 export { IceAktarmaSihirbaziSayfasi } from './Yedekleme/IceAktarmaSihirbazi/IceAktarmaSihirbaziSayfasi';

@@ -64,9 +64,10 @@ public final class SaatDeposu: @unchecked Sendable {
         }
     }
 
+    public func yukHam() -> String? { kilitli { defaults.string(forKey: Anahtar.yuk) } }
+
     public func yuk() -> SaatYuku? {
-        let ham: String? = kilitli { defaults.string(forKey: Anahtar.yuk) }
-        if case .basarili(let y) = SaatYukCozucu.coz(ham) { return y }
+        if case .basarili(let y) = SaatYukCozucu.coz(yukHam()) { return y }
         return nil
     }
 

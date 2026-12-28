@@ -17,6 +17,7 @@
   <string name="widget_ayar_ayet_icerik_meal">Przekład</string>
   <string name="widget_ayar_ayet_icerik_hat">Tekst arabski (kaligrafia)</string>
   <string name="kutu_kildim_etiket">Odprawiono</string>
+  <string name="kutu_rekat_etiket">Licz rakaty</string>
   <string name="kisayol_kildim_kisa">Odprawiono</string>
   <string name="kisayol_kildim_uzun">Bieżąca modlitwa odprawiona</string>
   <string name="kisayol_kible_kisa">Kibla</string>

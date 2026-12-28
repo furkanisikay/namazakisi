@@ -27,6 +27,7 @@ import com.furkanisikay.namazakisi.saat.cekirdek.AlarmZinciri
 import com.furkanisikay.namazakisi.saat.cekirdek.CanliGosterim
 import com.furkanisikay.namazakisi.saat.cekirdek.KopruKarari
 import com.furkanisikay.namazakisi.saat.cekirdek.ZincirYoneticisi
+import com.furkanisikay.namazakisi.saat.rekat.SaatRekat
 import com.furkanisikay.namazakisi.saat.veri.Senkron
 import com.furkanisikay.namazakisi.saat.veri.YukDeposu
 
@@ -54,6 +55,7 @@ object Hatirlatici {
             // Kapatılan / kılınan uyandırmanın titreşen bildirimi de kalksın.
             val gecerli = UyandirmaZinciri.adaylar(yuk, bekleyen, uyandirma.durum(yuk)).mapTo(HashSet()) { it.kayit.id }
             yuk?.uyandirma?.filter { it.id !in gecerli }?.forEach { UyandirmaBildirimi.kaldir(app, it.id) }
+            SaatRekat.tazele(app, yuk)
             // Son dakikalar sayacı (issue #281): kılındıysa/pencere dışındaysa kalkar.
             SonDakikalarBildirimi.guncelle(app, yuk, bekleyen, simdi)
             if (yuk != null) {

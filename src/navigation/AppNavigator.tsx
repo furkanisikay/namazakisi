@@ -68,6 +68,7 @@ import {
   SeferilikAyarlariSayfasi,
   HesapYontemiSayfasi,
   NamazRehberiSayfasi,
+  RekatAyarlariSayfasi,
   NelerYeniSayfasi,
   YedeklemeSayfasi,
   IceAktarmaSihirbaziSayfasi,
@@ -165,6 +166,7 @@ const AYARLAR_EKRAN_TANIMLARI: Record<
   // hareketi yazıyı taşıdığı için iOS'ta kenardan geri kaydırma kapalı.
   DuvarDuzenleyici: { component: DuvarDuzenleyiciSayfasi, options: { headerShown: false, gestureEnabled: false } },
   NamazRehberi: { component: NamazRehberiSayfasi, baslik: () => metin().rehber.baslik },
+  RekatAyarlari: { component: RekatAyarlariSayfasi, baslik: () => metin().rekat.baslik },
   Yardim: { component: YardimSayfasi, baslik: (e) => e.Yardim },
   Camilerim: { component: CamilerimSayfasi, baslik: (e) => e.Camilerim },
   KonumAyarlari: { component: KonumAyarlariSayfasi, baslik: (e) => e.KonumAyarlari },

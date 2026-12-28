@@ -17,6 +17,7 @@
   <string name="widget_ayar_ayet_icerik_meal">Översättning</string>
   <string name="widget_ayar_ayet_icerik_hat">Arabisk text (kalligrafi)</string>
   <string name="kutu_kildim_etiket">Jag har bett</string>
+  <string name="kutu_rekat_etiket">Räkna rakat</string>
   <string name="kisayol_kildim_kisa">Jag har bett</string>
   <string name="kisayol_kildim_uzun">Jag har bett den aktuella bönen</string>
   <string name="kisayol_kible_kisa">Qibla</string>

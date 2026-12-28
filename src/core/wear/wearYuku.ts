@@ -32,6 +32,7 @@ import {
 } from './wearMuhafizPlani';
 import { wearUyandirmaGecerliMi, type WearUyandirmaKaydi } from './wearUyandirma';
 import type { AnonsYeri } from '../saat/saatAyarlari';
+import type { RekatPlani } from '../rekat/rekatPlani';
 import { aktifDil } from '../dil/aktifDil';
 import { DILLER } from '../dil/diller';
 
@@ -130,6 +131,11 @@ export interface WearYuku {
      * (yoksa `tr-TR`). EKLEMELİ OPSİYONEL; Türkçe yük bayt bayt aynı kalır.
      */
     ttsDili?: string;
+    /**
+     * Rekât sayma planı (`core/rekat/rekatPlani.ts`). GEVŞEK: bozuksa saat yalnız saymayı
+     * kapatır, yük geçerli kalır. EKLEMELİ OPSİYONEL.
+     */
+    rekat?: RekatPlani;
 }
 
 /**
@@ -210,6 +216,8 @@ export interface WearYukGirdisi {
     uyandirma?: WearUyandirmaKaydi[];
     /** Anons yeri (yalnız Wear OS). */
     anonsYeri?: AnonsYeri;
+    /** Rekât sayma planı. */
+    rekat?: RekatPlani;
 }
 
 export function wearYukuOlustur(g: WearYukGirdisi): WearYuku {
@@ -242,6 +250,7 @@ export function wearYukuOlustur(g: WearYukGirdisi): WearYuku {
         ...(g.canli ? { canli: g.canli } : {}),
         ...(g.uyandirma ? { uyandirma: g.uyandirma } : {}),
         ...(g.anonsYeri ? { anonsYeri: g.anonsYeri } : {}),
+        ...(g.rekat ? { rekat: g.rekat } : {}),
         ...(anonsTtsDili() !== 'tr-TR' ? { ttsDili: anonsTtsDili() } : {}),
     };
     const konum = g.kibleKonumu ? wearKonumuOlustur(g.koordinat) : undefined;

@@ -45,8 +45,8 @@ object KildimKuyrugu {
      * sürebilir; bu arada saatten "Kıldım" diyen kişiye DND delen alarm çalmamalı (Fable M1).
      * Kaynaktan bağımsızdır: yeni bir kuyruk kaynağı eklendiğinde de kendiliğinden geçerli.
      */
-    fun ekle(context: Context, tarih: String?, vakit: String?, kaynak: String): Boolean {
-        if (!kayitEkle(context, tarih, vakit, kaynak)) return false
+    fun ekle(context: Context, tarih: String?, vakit: String?, kaynak: String, baslangic: Long = 0): Boolean {
+        if (!kayitEkle(context, tarih, vakit, kaynak, baslangic)) return false
         try {
             MuhafizAlarmTemizligi.vaktiSustur(context, BildirimKildimKurallari.Vakit(tarih!!, vakit!!))
         } catch (e: Exception) {
@@ -56,9 +56,9 @@ object KildimKuyrugu {
     }
 
     @Synchronized
-    private fun kayitEkle(context: Context, tarih: String?, vakit: String?, kaynak: String): Boolean {
+    private fun kayitEkle(context: Context, tarih: String?, vakit: String?, kaynak: String, baslangic: Long): Boolean {
         val mevcut = oku(context)
-        val yeni = KildimKuyruguKurallari.ekle(mevcut, tarih, vakit, kaynak, System.currentTimeMillis()) ?: return false
+        val yeni = KildimKuyruguKurallari.ekle(mevcut, tarih, vakit, kaynak, System.currentTimeMillis(), baslangic) ?: return false
         if (yeni !== mevcut) yaz(context, yeni)
         return true
     }
@@ -124,6 +124,7 @@ object KildimKuyrugu {
                 kaynak = o.optString("kaynak", KildimKuyruguKurallari.KAYNAK_WEAR),
                 deneme = o.optInt("deneme", 0),
                 ms = o.optLong("ms", 0),
+                baslangic = o.optLong("baslangic", 0),
             )
         }
     } catch (_: Exception) {
@@ -140,6 +141,7 @@ object KildimKuyrugu {
                     .put("kaynak", it.kaynak)
                     .put("deneme", it.deneme)
                     .put("ms", it.ms)
+                    .apply { if (it.baslangic > 0) put("baslangic", it.baslangic) }
             )
         }
     }

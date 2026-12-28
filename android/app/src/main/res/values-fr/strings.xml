@@ -17,6 +17,7 @@
   <string name="widget_ayar_ayet_icerik_meal">La traduction</string>
   <string name="widget_ayar_ayet_icerik_hat">Le texte arabe (calligraphie)</string>
   <string name="kutu_kildim_etiket">J’ai prié</string>
+  <string name="kutu_rekat_etiket">Compter les rakats</string>
   <string name="kisayol_kildim_kisa">J’ai prié</string>
   <string name="kisayol_kildim_uzun">J’ai prié la prière en cours</string>
   <string name="kisayol_kible_kisa">Qibla</string>

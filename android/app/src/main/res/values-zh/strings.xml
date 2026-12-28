@@ -17,6 +17,7 @@
   <string name="widget_ayar_ayet_icerik_meal">译文</string>
   <string name="widget_ayar_ayet_icerik_hat">阿拉伯语原文（书法）</string>
   <string name="kutu_kildim_etiket">我礼了</string>
+  <string name="kutu_rekat_etiket">数拜数</string>
   <string name="kisayol_kildim_kisa">我礼了</string>
   <string name="kisayol_kildim_uzun">我礼了当前的礼拜</string>
   <string name="kisayol_kible_kisa">朝向</string>

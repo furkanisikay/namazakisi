@@ -17,6 +17,7 @@
   <string name="widget_ayar_ayet_icerik_meal">Превод</string>
   <string name="widget_ayar_ayet_icerik_hat">Арабски текст (калиграфия)</string>
   <string name="kutu_kildim_etiket">Изпълних</string>
+  <string name="kutu_rekat_etiket">Брой рекятите</string>
   <string name="kisayol_kildim_kisa">Изпълних</string>
   <string name="kisayol_kildim_uzun">Изпълних текущия намаз</string>
   <string name="kisayol_kible_kisa">Кибля</string>

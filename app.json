@@ -246,6 +246,7 @@
           "etkin": true
         }
       ],
+      "./plugins/withRekatDenemesi",
       [
         "./plugins/withNamazSaat",
         {

@@ -23,6 +23,15 @@ Pod::Spec.new do |s|
     'DEFINES_MODULE' => 'YES',
     'SWIFT_COMPILATION_MODE' => 'wholemodule'
   }
+  # Kilitli iPhone'da rekat sayma DENEMESI (`plugins/withRekatDenemesi.js`): yalniz deneme derlemesi.
+  if ENV['NAMAZ_IOS_REKAT_DENEME'] == '1'
+    s.pod_target_xcconfig = {
+      'DEFINES_MODULE' => 'YES',
+      'SWIFT_COMPILATION_MODE' => 'wholemodule',
+      'SWIFT_ACTIVE_COMPILATION_CONDITIONS' => '$(inherited) NAMAZ_KILITLI_SAYIM'
+    }
+    s.weak_frameworks = 'ActivityKit', 'WidgetKit', 'HealthKit'
+  end
 
   # Yalniz bu dizin: `../test/main.swift` (swiftc test kosucusu) pod'a GIRMEZ.
   s.source_files = "**/*.{h,m,mm,swift,hpp,cpp}"

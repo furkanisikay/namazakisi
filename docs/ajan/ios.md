@@ -166,6 +166,7 @@ Yeni bir Android özelliği eklerken bu tabloya bak; iOS karşılığı yoksa "n
 | TV panosu | ✅ Android TV | 🟡 tvOS hedefi bayrak arkasında (`withNamazTV`) | Evet, SwiftUI tvOS uygulaması | Büyük (derlenir, kare alınır; mağaza adımları sahipte) |
 | Canlı sayaç (Now Bar / Canlı Etkinlik) | ✅ vakit, iftar, sahur, cuma, nafile, seri | ✅ hepsi; iftar/sahur/seri iOS 26+'da uygulama açılmadan başlar | Kısmen: vakitler arka planda İSTENEMEZ (push-to-start sunucu ister); iOS 26 öncesinde iftar/sahur/seri yalnız uygulama açıkken başlar | Düşük |
 | Geri sayım bildirimi (vakit/iftar/sahur/seri sayacı) | ✅ chronometer'lı bildirim | ❌ | Hayır: iOS bildiriminde canlı sayaç yok (Canlı Etkinlik tek yol) | — |
+| Rekât sayma ([rekat-sayma](rekat-sayma.md)) | ✅ kilitliyken de sayar | ⚠️ uygulama öndeyken; Kontrol Merkezi `NamazRekatKontrolu` | Hayır (kilitli sayma deneme derlemesinde) | Yapıldı |
 | Hızlı ayar kutusu ↔ Kontrol Merkezi | ✅ `KildimKutusuServisi` | ✅ `NamazKildimKontrolu` (iOS 18 ControlWidget, widget uzantısında) | Evet (iOS 18+) | Küçük (yapıldı) |
 | Ana ekran widget'ları | ✅ küçük/geniş + kilit ekranı | ✅ küçük/orta + kilit aksesuarları + StandBy | Evet | — |
 | Uygulama simgesi kısayolları (`shortcuts.xml`) | ✅ | ✅ hızlı eylemler "Vakti kıldım", "Kıble" | Evet | Yapıldı |

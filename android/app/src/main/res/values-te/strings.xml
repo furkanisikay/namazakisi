@@ -17,6 +17,7 @@
   <string name="widget_ayar_ayet_icerik_meal">అనువాదం</string>
   <string name="widget_ayar_ayet_icerik_hat">అరబిక్ పాఠం (కాలిగ్రఫీ)</string>
   <string name="kutu_kildim_etiket">ఆచరించాను</string>
+  <string name="kutu_rekat_etiket">రకాతులు లెక్కించండి</string>
   <string name="kisayol_kildim_kisa">ఆచరించాను</string>
   <string name="kisayol_kildim_uzun">ప్రస్తుత నమాజ్ ఆచరించాను</string>
   <string name="kisayol_kible_kisa">ఖిబ్లా</string>

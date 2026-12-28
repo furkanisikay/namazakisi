@@ -20,6 +20,8 @@ data class KuyrukOgesi(
     val deneme: Int,
     /** Basış anı (epoch ms); 0 = bilinmiyor (güncelleme öncesi öğe). */
     val ms: Long = 0,
+    /** Namazın gerçek başlangıcı (epoch ms); yalnız rekât sayan kaynak bilir, 0 = bilinmiyor. */
+    val baslangic: Long = 0,
 )
 
 object KildimKuyruguKurallari {
@@ -56,11 +58,15 @@ object KildimKuyruguKurallari {
     const val KAYNAK_CIHAZ = "cihaz"
     /** Gerçek alarm ekranındaki "Kıldım" (`alarm/MuhafizAlarmEylemleri`); iPhone aynı adı yazar. */
     const val KAYNAK_ALARM = "alarm"
+    /** Rekât sayımı farzı tamamladı (cepteki telefon / bilekteki saat). */
+    const val KAYNAK_REKAT_TELEFON = "rekat-telefon"
+    const val KAYNAK_REKAT_SAAT = "rekat-saat"
     /** Liste üç dilde ikizdir: JS `core/kildim/kildimKaynaklari.ts`, Swift `SiriDeposu.kaynaklar`;
      *  ortak fikstür `src/test/resources/kildim-kaynaklari.json`. */
     val KAYNAKLAR = setOf(
         KAYNAK_WEAR, KAYNAK_WIDGET, KAYNAK_KUTU, KAYNAK_KISAYOL, KAYNAK_SAYAC, KAYNAK_BILDIRIM,
         KAYNAK_OTOMASYON, KAYNAK_ASISTAN, KAYNAK_CIHAZ, KAYNAK_ALARM,
+        KAYNAK_REKAT_TELEFON, KAYNAK_REKAT_SAAT,
     )
 
     private val GECERLI_VAKITLER = setOf("imsak", "ogle", "ikindi", "aksam", "yatsi")
@@ -74,11 +80,11 @@ object KildimKuyruguKurallari {
      * (ilk kaynak korunur, deneme sayacı sıfırlanmaz). Bilinmeyen kaynak
      * `wear`'a düşmez, reddedilir: kaynağı uydurmak tanıyı yanıltırdı.
      */
-    fun ekle(liste: List<KuyrukOgesi>, tarih: String?, vakit: String?, kaynak: String, simdiMs: Long = 0): List<KuyrukOgesi>? {
+    fun ekle(liste: List<KuyrukOgesi>, tarih: String?, vakit: String?, kaynak: String, simdiMs: Long = 0, baslangic: Long = 0): List<KuyrukOgesi>? {
         if (!gecerliMi(tarih, vakit) || kaynak !in KAYNAKLAR) return null
         val id = kildimKimligi(tarih!!, vakit!!)
         if (liste.any { it.id == id }) return liste
-        return liste + KuyrukOgesi(id, tarih, vakit, kaynak, 0, simdiMs)
+        return liste + KuyrukOgesi(id, tarih, vakit, kaynak, 0, simdiMs, baslangic)
     }
 
     fun tamamlandi(liste: List<KuyrukOgesi>, id: String): List<KuyrukOgesi> = liste.filter { it.id != id }

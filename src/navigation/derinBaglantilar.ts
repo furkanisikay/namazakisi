@@ -43,6 +43,8 @@ type AyarlarDerinParamList = {
     GununAyeti: undefined;
     /** Bağlantısı yok; sahur bildirimindeki "Nasıl kılınır" açar (`useNasilKilinirIstegi`). */
     NamazRehberi: { namaz?: NamazId } | undefined;
+    /** `basla` bağlantıdan alınmaz (dışarıdan açılan adres sayma başlatmasın); yalnız içeriden verilir. */
+    RekatAyarlari: { basla?: boolean } | undefined;
 };
 
 /** Derin bağlantının ihtiyaç duyduğu kök yığın şekli (`RootStackParamList` ile uyumlu). */
@@ -61,6 +63,7 @@ const AYARLAR_YOLLARI: PathConfig<AyarlarDerinParamList> = {
         TelevizyonAyarlari: 'tv',
         // Günün ayeti widget'ına dokunma (Android ve iOS widget'ı aynı adresi açar).
         GununAyeti: 'gunun-ayeti',
+        RekatAyarlari: 'rekat',
     },
 };
 

@@ -349,6 +349,8 @@ export const DEPOLAMA_ANAHTARLARI = {
   // Saat (Wear OS) iş bölümü (saat W3): uyandırma ve sesli anons NEREDE — saat
   // eşleşmesine bağlı, cihaza özgü → yedeklemeye GİRMEZ (Camideyim gibi).
   SAAT_AYARLARI: '@namaz_akisi/saat_ayarlari',
+  /** Rekât sayma seçimleri; algılayıcıya ve eşli saate bağlı, cihaza özgü → yedeklenmez. */
+  REKAT_AYARLARI: '@namaz_akisi/rekat_ayarlari',
   // Kurulum sihirbazi
   ILK_KURULUM_TAMAMLANDI: '@namaz_akisi/ilk_kurulum_tamamlandi',
   // Takvim entegrasyonu

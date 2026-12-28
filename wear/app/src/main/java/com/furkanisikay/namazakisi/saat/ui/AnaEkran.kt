@@ -86,6 +86,10 @@ fun AnaEkran(
     sesAciklamasi: String? = null,
     /** Saat bu ayarla konuşabiliyorsa deneme (null = düğme yok). */
     onSesDene: (() -> Unit)? = null,
+    /** Rekât sayma düğmesinin metni (telefondan gelir); null = düğme yok (eski telefon, algılayıcı yok). */
+    rekatMetni: String? = null,
+    rekatSuruyor: Boolean = false,
+    onRekat: () -> Unit = {},
 ) {
     val liste = rememberTransformingLazyColumnState()
     val donusum = rememberTransformationSpec()
@@ -189,6 +193,7 @@ fun AnaEkran(
                             )
                         }
                     }
+                    if (rekatMetni != null && rekatSuruyor) item(key = "rekat") { RekatSatiri(rekatMetni, true, onRekat) }
                     if (namazModuAcik) item(key = "namaz_modu") { namazModu() }
                     if (yuk != null && guncellemeGerekli) {
                         item(key = "guncelleme") { BilgiMetni(stringResource(R.string.guncelleme_gerekli)) }
@@ -220,6 +225,7 @@ fun AnaEkran(
                     // listesinin ALTINDA: kaydırınca ilk görülen şey günün vakitleri olsun.
                     // Açıkken (kapatma eylemi) listenin üstünde durur — açık modun izi görünür kalsın.
                     if (!namazModuAcik) item(key = "namaz_modu") { namazModu() }
+                    if (rekatMetni != null && !rekatSuruyor) item(key = "rekat") { RekatSatiri(rekatMetni, false, onRekat) }
                     if (yuk != null) {
                         item(key = "konum") { BilgiMetni(yuk.konumAdi, Modifier.padding(top = 6.dp)) }
                     }
@@ -300,6 +306,17 @@ fun AnaEkran(
             }
         }
     }
+}
+
+/** Rekât sayma: dokununca başlar, sürerken aynı düğme durdurur. */
+@Composable
+private fun RekatSatiri(metin: String, suruyor: Boolean, onDokun: () -> Unit) {
+    CompactButton(
+        onClick = onDokun,
+        colors = if (suruyor) ButtonDefaults.buttonColors() else ButtonDefaults.filledTonalButtonColors(),
+        icon = { DugmeIkonu(R.drawable.ic_rekat) },
+        label = { Text(yerelRakam(metin)) },
+    )
 }
 
 /**

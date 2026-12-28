@@ -63,6 +63,12 @@ public final class SaatKoprusu: NSObject, WCSessionDelegate, @unchecked Sendable
         return gonderilebilirseGonder()
     }
 
+    /// Rekat sayimi basladi/bitti: saat acik degilse sayiyor da olamaz, iletiye gerek yoktur.
+    func rekatBildir(sayiyor: Bool) {
+        guard Self.destekleniyor, WCSession.default.activationState == .activated, WCSession.default.isReachable else { return }
+        WCSession.default.sendMessage(SaatIletisi.rekatIletisi(sayiyor: sayiyor), replyHandler: nil, errorHandler: nil)
+    }
+
     // MARK: - Ic
 
     private func gonderilebilirseGonder() -> String {
@@ -87,12 +93,17 @@ public final class SaatKoprusu: NSObject, WCSessionDelegate, @unchecked Sendable
             uyandirmaIsle(u)
             return
         }
+        if let sayiyor = SaatIletisi.rekatCoz(ileti) {
+            if sayiyor { DispatchQueue.main.async { RekatTelefon.paylasilan.esBasladi() } }
+            return
+        }
         guard let kildim = SaatIletisi.kildimCoz(ileti) else { return }
         SiriDeposu.varsayilan.kildimEkle(
             tarih: kildim.tarih,
             vakit: kildim.vakit,
-            kaynak: SaatIletisi.kaynak,
-            simdiMs: SiriDeposu.simdiMs()
+            kaynak: kildim.baslangic == nil ? SaatIletisi.kaynak : SiriDeposu.rekatSaatKaynagi,
+            simdiMs: SiriDeposu.simdiMs(),
+            baslangic: kildim.baslangic
         )
     }
 

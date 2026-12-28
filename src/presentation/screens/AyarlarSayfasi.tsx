@@ -361,6 +361,15 @@ export const AyarlarSayfasi: React.FC = () => {
                   secili={seciliAyrinti === 'NamazRehberi'}
                   onPress={() => menuyeGit('NamazRehberi')}
                 />
+                <AyarSatiri
+                  varyant="navigasyon"
+                  ikon={<FontAwesome5 name="mobile-alt" size={20} color={ikonRengi} solid />}
+                  baslik={s.rekat.baslik}
+                  ozet={s.rekat.ozet}
+                  yeniRozetGoster={sayfaOkunmamisMi('RekatAyarlari')}
+                  secili={seciliAyrinti === 'RekatAyarlari'}
+                  onPress={() => menuyeGit('RekatAyarlari')}
+                />
               </AyarGrubu>
 
               <AyarGrubu baslik={s.ayarlar.aramaGruplari.ekranCihazlar}>

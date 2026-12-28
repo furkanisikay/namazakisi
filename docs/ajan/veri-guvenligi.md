@@ -14,6 +14,7 @@ Uygulamanın veri taşıdığı ve sakladığı her yolun envanteri, bugünkü k
 |---|---|---|---|
 | Cihaz içi depolama (AsyncStorage, `Depolama.ts`) | Kayıtlar, ayarlar, konum | Uygulama sanal alanı; Android `allowBackup="false"` | Yok (ağdan geçmez) |
 | İşaretleme ve hatırlatma izi (`kildimIzi.ts`, `KILDIM_IZI`, `HATIRLATMA_IZI`) | Kıldım'ın anı ve nereden basıldığı, hatırlatmanın bildirim merkezinde durduğu süre; son 90 gün | Uygulama sanal alanı; yedeğe, eşitlemeye ve tanı raporuna GİRMEZ | Yok (ağdan geçmez) |
+| Rekât sayma (hareket algılayıcısı) | Ham ölçüm yalnız bellekte, sayıldığı an atılır; kalıcı tek iz namazın başlangıç anı (`KILDIM_IZI`) | Yazılmaz, gönderilmez | Yok |
 | Güvenli depo (`expo-secure-store`) | Eşitleme anahtarı, Drive belirteci | Keystore / Keychain | Yok |
 | Yerel yedek dosyası (`yedekSifreleme.ts`) | Ayarlar (konum dahil), kayıtlar | secretbox, ama anahtar kaynak kodda herkese açık: dosyayı alan herkes açar | PQ değil, bugünkü sorun (bkz. Açık işler) |
 | Cihazlar arası eşitleme (Drive `appDataFolder`, iCloud) | Kayıtlar, ayarlar | Paroladan scrypt + secretbox, uçtan uca | Yok: TLS kırılsa da şifreli metin görünür |
