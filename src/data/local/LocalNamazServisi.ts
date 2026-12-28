@@ -212,7 +212,8 @@ export const localNamazDurumunuGuncelle = async (
   tamamlandi: boolean,
   cemaatle?: boolean,
   an: Date = new Date(),
-  kaynak: string = 'uygulama'
+  kaynak: string = 'uygulama',
+  baslangic?: number
 ): Promise<ApiYanit<{ gec: boolean }>> => {
   try {
     await migrasyonyiGarantile();
@@ -233,7 +234,7 @@ export const localNamazDurumunuGuncelle = async (
       return yeni;
     });
     if (oncekiKilindi !== tamamlandi) {
-      await kildimIziYaz(tarih, [namazAdi], tamamlandi ? { an: an.getTime(), kaynak } : null);
+      await kildimIziYaz(tarih, [namazAdi], tamamlandi ? { an: an.getTime(), kaynak, ...(baslangic ? { baslangic } : {}) } : null);
     }
     kayitDegistiBildir();
     return { basarili: true, veri: { gec } };

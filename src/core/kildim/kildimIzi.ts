@@ -15,6 +15,8 @@ import type { VakitAdi } from '../types';
 export interface KildimIzi {
     /** İşaretin konduğu an (epoch ms). */
     an: number;
+    /** Namazın gerçek başlangıcı (epoch ms); yalnız namazı ölçen kaynak bilir, varsa `an`dan önce gelir. */
+    baslangic?: number;
     /**
      * Kuyruk kaynağı (`KILDIM_KAYNAKLARI`; iPhone'da ayrıca `saat`, `siri`) ya da uygulama içi yol:
      * `uygulama`, `dun` (sabah kartı), `kaza`, `camideyim`, `toplu`. Son üçü ve `dun` öğrenmeye
