@@ -778,7 +778,7 @@ public enum DuvarTasarimi {
     /// Yazinin girebilecegi dikey bantlar (ekran kesri), yukaridan asagi. JS `IZINLI_BANTLAR`.
     public static let izinliBantlar: [String: [String: [DuvarBandi]]] = [
         "android": [
-            "kilit": [DuvarBandi(ust: 0.08, alt: 0.26), DuvarBandi(ust: 0.64, alt: 0.84)],
+            "kilit": [DuvarBandi(ust: 0.08, alt: 0.26), DuvarBandi(ust: 0.64, alt: 0.825)],
             "ana": [DuvarBandi(ust: 0.07, alt: 0.88)],
         ],
         "ios": [
@@ -887,7 +887,7 @@ public enum DuvarTasarimi {
 
     /// Kilit ekraninda yazinin dis sinirlari (ustte durum cubugu/tarih, altta kilit simgesi/fener). JS `KILIT_DIS_SINIR`.
     public static let kilitDisSinir: [String: DuvarBandi] = [
-        "android": DuvarBandi(ust: 0.08, alt: 0.84),
+        "android": DuvarBandi(ust: 0.08, alt: 0.825),
         "ios": DuvarBandi(ust: 0.08, alt: 0.85),
     ]
 

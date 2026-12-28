@@ -265,7 +265,7 @@ const DuvarKagidiBolumu: React.FC = () => {
   const gunluk = siklik === 'gun';
   // Ayetin sıklığı üstteki kartta seçilir; "her gün imsakta" cümlesi yalnız günlük sıklıkta doğrudur.
   const aciklama = [gunluk ? d.kartAciklama : null, ayar.vakteUysun && gokMu(ayar.zemin) ? d.kartVakteUyar : null].filter(Boolean).join(' ');
-  const acikOzet = gunluk ? m.ayar.duvarAcikOzet : `${sozluk.ayarlar.ozet.acik} · ${siklikEtiketi(siklik, sozluk)}`;
+  const acikOzet = gunluk ? m.ayar.duvarAcikOzet : sozluk.ayarlar.ozet.acik;
 
   return (
     <View>
@@ -396,7 +396,7 @@ const DuvarKagidiBolumu: React.FC = () => {
           gorunur={onayGorunur}
           tip="bilgi"
           baslik={m.onay.baslik}
-          mesaj={m.onay.metin}
+          mesaj={gunluk ? m.onay.metin : m.ayar.kapatNotu}
           icerik={<NotSatiri metin={m.ayar.arapcaNot} />}
           birincilEtiket={m.onay.acin}
           birincilIkon="image"

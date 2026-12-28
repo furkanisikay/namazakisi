@@ -188,13 +188,17 @@ describe('GununAyetiAyarlariSayfasi', () => {
             await waitFor(() => expect(mockServis.duvarKagidiniSimdiUygula).toHaveBeenCalled());
         });
 
-        it('sık değişimde "her gün imsakta" yazmaz, seçilen sıklığı yazar', async () => {
+        it('sık değişimde "her gün imsakta" yazmaz, onay penceresinde de', async () => {
             jest.replaceProperty(Platform, 'OS', 'android');
             mockSiklik = 1;
             mockServis.duvarAyariOku.mockResolvedValue({ ...VARSAYILAN_DUVAR_AYARI, acik: true });
             const e = render(<GununAyetiAyarlariSayfasi />);
             await e.findByTestId('gunun-ayeti-duvar-anahtar');
-            expect(e.getByText('Kendiliğinden değişsin | Açık · 1 saat')).toBeTruthy();
+            expect(e.getByText('Kendiliğinden değişsin | Açık')).toBeTruthy();
+            expect(e.queryByText(/her gün imsakta/i)).toBeNull();
+            fireEvent.press(e.getByTestId('gunun-ayeti-duvar-anahtar'));
+            fireEvent.press(e.getByTestId('gunun-ayeti-duvar-anahtar'));
+            expect(await e.findByText(/önceki duvar kâğıdınızı galeriden/i)).toBeTruthy();
             expect(e.queryByText(/her gün imsakta/i)).toBeNull();
         });
 

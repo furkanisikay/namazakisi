@@ -220,12 +220,16 @@ d=sqlite3.connect("/tmp/siklik.db"); d.execute("insert or replace into catalystL
   sleep 45
   adb shell input keyevent KEYCODE_HOME || true
   kilit_karesi "$1/72-ayet-siklik-1458.png"
+  adb exec-out screencap -p > "$1/73-ayet-siklik-kutu-1458.png" || true
   # Uygulama oldurulur (force-stop DEGIL: o alarmlari da siler).
   adb shell am kill "$PAKET" || true
+  sleep 2
+  echo "ayet sikligi: am kill sonrasi pid=[$(adb shell pidof "$PAKET" | tr -d '\r' || true)]"
   for saat in 1459 1559; do
     saat_kur "${gun}${saat}${yil}"
     sleep 80
     kilit_karesi "$1/72-ayet-siklik-${saat}-sonrasi.png"
+    adb exec-out screencap -p > "$1/73-ayet-siklik-kutu-${saat}-sonrasi.png" || true
   done
   adb shell dumpsys alarm | grep -A3 GUNUN_AYETI_SINIRI | head -20 || true
   saati_geri_al
