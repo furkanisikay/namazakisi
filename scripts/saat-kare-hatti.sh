@@ -346,14 +346,22 @@ adb shell am force-stop "$PAKET"
 AKSAM=$(node scripts/saat/saat-tohum-yuku.js /tmp/saat_veri.xml aksam | tail -1)
 adb push /tmp/saat_veri.xml /data/local/tmp/saat_veri.xml >/dev/null
 adb shell run-as "$PAKET" cp /data/local/tmp/saat_veri.xml shared_prefs/saat_veri.xml
-adb shell date "$(TZ=Europe/Istanbul date -d "@$AKSAM" +%m%d%H%M%Y.%S)" >/dev/null 2>&1 || echo "UYARI: saat aksama alinamadi"
+# Emulator saati ana makineyle yeniden esitleyebiliyor: tutana kadar kur.
+for _ in 1 2 3 4 5; do
+  adb shell date "$(TZ=Europe/Istanbul date -d "@$AKSAM" +%m%d%H%M%Y.%S)" >/dev/null 2>&1 || true
+  sleep 3
+  [ "$(adb shell date +%H | tr -d '\r')" = "$(TZ=Europe/Istanbul date -d "@$AKSAM" +%H)" ] && break
+done
+echo "rekat saati: $(adb shell date +%H:%M | tr -d '\r')"
 ana_ac
 if bul_ve_dokun 'Rekât say'; then
   kare 11-rekat-bekliyor 3 || true
   node scripts/rekat-emulator-besle.js bilek-3-2 "$CIKIS/11-rekat" || echo "UYARI: rekat kaydi oynatilamadi"
   kare 11-rekat-bitti 1 || true
-  adb shell dumpsys vibrator_manager 2>/dev/null | grep -i namazakisi | tail -20 || true
-  adb exec-out run-as "$PAKET" cat shared_prefs/saat_veri.xml 2>/dev/null | grep -o '<[^>]*bekle[^>]*>[^<]*' || true
+  adb shell dumpsys vibrator_manager 2>/dev/null | grep namazakisi | grep -v 'usage: TOUCH' | tail -20 || true
+  adb exec-out run-as "$PAKET" cat shared_prefs/saat_veri.xml 2>/dev/null | grep -A3 bekleyen || echo "UYARI: aksam isaretlenmedi"
+  ana_ac
+  kare 11-rekat-ana 2 || true
 fi
 adb shell am force-stop "$PAKET"
 adb shell settings put global auto_time 1 || true

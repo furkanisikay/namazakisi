@@ -14,6 +14,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
@@ -116,6 +117,14 @@ fun AnaEkran(
         liste.animateScrollToItem(BilekJesti.hedef(liste.anchorItemIndex, liste.layoutInfo.totalItemsCount, jest.yon))
     }
 
+    // Sayım başlayınca satır listenin başına taşınır; görünüm onu izlemezse dokunan kişi düğmeyi kaybeder.
+    val sayimSatirda = rekatMetni != null && rekatSuruyor
+    LaunchedEffect(sayimSatirda) {
+        if (!sayimSatirda) return@LaunchedEffect
+        withFrameNanos { }
+        liste.animateScrollToItem(1 + listOfNotNull(cami?.soru, cami?.camide).size)
+    }
+
     SaatTemasi {
         AppScaffold(timeText = { TimeText() }) {
             // Onay katmanı açıkken alttaki ekran erişilebilirlik ağacından çıkar: katman
@@ -193,7 +202,7 @@ fun AnaEkran(
                             )
                         }
                     }
-                    if (rekatMetni != null && rekatSuruyor) item(key = "rekat") { RekatSatiri(rekatMetni, true, onRekat) }
+                    if (sayimSatirda) item(key = "rekat") { RekatSatiri(rekatMetni.orEmpty(), true, onRekat) }
                     if (namazModuAcik) item(key = "namaz_modu") { namazModu() }
                     if (yuk != null && guncellemeGerekli) {
                         item(key = "guncelleme") { BilgiMetni(stringResource(R.string.guncelleme_gerekli)) }
