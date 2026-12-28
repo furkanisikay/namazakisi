@@ -19,6 +19,7 @@
  */
 const { execFileSync } = require('child_process');
 const fs = require('fs');
+const os = require('os');
 const path = require('path');
 const { m, sablon } = require('./sozlukKaliplari');
 const { idbOlustur } = require('./simulator-idb');
@@ -438,7 +439,11 @@ async function sahurdaAc(dk) {
         // Kutunun saat yazisi cihazin saat dilimindedir; simulator onu makineden alir.
         execFileSync('sudo', ['systemsetup', '-settimezone', 'Europe/Istanbul'], { stdio: 'inherit' });
         await temizAcilis('kildim');
-        await bekle(8000);
+        // Kurulumdan sonra sistem kutu onizlemelerini cizer; yuk dusmeden dokunuslar yutulur.
+        await bekle(20000);
+        s.simctl('terminate', UDID || 'booted', BUNDLE);
+        for (let i = 0; i < 18 && os.loadavg()[0] > os.cpus().length; i++) await bekle(10000);
+        console.log(`  yük: ${os.loadavg()[0].toFixed(1)} / ${os.cpus().length} çekirdek`);
         const ekle = async (sayfa) => {
             // Son acik sayfada kalir: uygulamanin durdugu, altinda bos yer olan ikinci sayfa.
             s.idb('ui', 'button', 'HOME');
@@ -450,7 +455,7 @@ async function sahurdaAc(dk) {
                 const duzenle = yaziBul(/^(Edit|Düzenle)$/i);
                 fs.copyFileSync(path.join(cikis, 'agac', 'yazi.png'), path.join(cikis, 'agac', `galeri-${sayfa}-${i}.png`));
                 console.log(`  galeri ${sayfa}, deneme ${i}: ${duzenle ? `düzenle @ ${duzenle}` : 'uzun basış'}`);
-                if (duzenle) s.idb('ui', 'tap', ...duzenle);
+                if (duzenle) s.idb('ui', 'tap', ...duzenle, '--duration', '0.2');
                 else s.idb('ui', 'tap', '220', String(700 - 60 * (i % 4)), '--duration', String(1.5 + (i % 3)));
                 await bekle(1500);
             }
@@ -464,7 +469,7 @@ async function sahurdaAc(dk) {
                     cek(`70-dunya-adim-yok-${ad.replace(' ', '-')}`);
                     throw new Error(`galeri adimi yok: ${ad}`);
                 }
-                s.idb('ui', 'tap', ...yer);
+                s.idb('ui', 'tap', ...yer, '--duration', '0.2');
                 await bekle(3000);
             };
             await adim(menu, 'widget ekle');
@@ -482,7 +487,7 @@ async function sahurdaAc(dk) {
         };
         const birak = async () => {
             const yer = yaziBul(/Add Widget|Araç Takımı Ekle|Widget Ekle/i);
-            if (yer) s.idb('ui', 'tap', ...yer);
+            if (yer) s.idb('ui', 'tap', ...yer, '--duration', '0.2');
             await bekle(3000);
             s.idb('ui', 'button', 'HOME');
             await bekle(12000);
