@@ -106,7 +106,7 @@ async function ayrintiyaGit(testId, etiket) {
 
 /** Bolumu calistirir; hata digerlerini durdurmaz. */
 async function bolum(ad, fn) {
-    if (BOLUM && BOLUM !== ad) return;
+    if (BOLUM && BOLUM !== ad && ad !== 'yazi bulucu') return;
     console.log(`\n=== ${ad} ===`);
     try {
         await fn();
@@ -430,6 +430,69 @@ async function sahurdaAc(dk) {
         }
         if (await getir(/cami-osm:|Haritalar’da görün/i, 'camiler', { ust: 0.15, alt: 0.6 })) cek('24-namazda-sessiz-camiler');
         if (await getir(/kisayollari-ac|Kısayollar'ı açın/i, 'kisayollar', { ust: 0.4, alt: 0.85 })) cek('25-namazda-sessiz-vakit');
+    });
+
+    // Dunya kutulari: galeriden ana ekrana eklenir. Galeri sayfalari paketteki sirayladir:
+    // vakit (kucuk, orta), kedi, dunya (kucuk, orta, buyuk).
+    await bolum('dunya kutulari', async () => {
+        // Kutunun saat yazisi cihazin saat dilimindedir; simulator onu makineden alir.
+        execFileSync('sudo', ['systemsetup', '-settimezone', 'Europe/Istanbul'], { stdio: 'inherit' });
+        await temizAcilis('kildim');
+        await bekle(8000);
+        const basTut = (x, y) => s.idb('ui', 'tap', String(x), String(y), '--duration', '2');
+        const ekle = async (sayfa) => {
+            s.idb('ui', 'button', 'HOME');
+            await bekle(2500);
+            s.idb('ui', 'swipe', '380', '500', '40', '500', '--duration', '0.3');
+            await bekle(2000);
+            basTut(220, 700);
+            await bekle(2500);
+            const adim = async (kalip, ad) => {
+                const yer = yaziBul(kalip);
+                if (!yer) {
+                    cek('70-dunya-adim-yok');
+                    throw new Error(`galeri adimi yok: ${ad}`);
+                }
+                s.idb('ui', 'tap', ...yer);
+                await bekle(3000);
+            };
+            await adim(/^(Edit|Düzenle)$/i, 'duzenle');
+            await adim(/Add Widget|Araç Takımı Ekle|Widget Ekle/i, 'widget ekle');
+            await adim(/Search|Ara/i, 'arama');
+            s.idb('ui', 'text', 'Namaz');
+            await bekle(3000);
+            await adim(/^Namaz Ak/i, 'uygulama');
+            for (let i = 0; i < sayfa; i++) {
+                s.idb('ui', 'swipe', '380', '450', '60', '450', '--duration', '0.2');
+                await bekle(1200);
+            }
+            await bekle(6000);
+        };
+        const birak = async () => {
+            const yer = yaziBul(/Add Widget|Araç Takımı Ekle|Widget Ekle/i);
+            if (yer) s.idb('ui', 'tap', ...yer);
+            await bekle(3000);
+            s.idb('ui', 'button', 'HOME');
+            await bekle(12000);
+        };
+        await ekle(5);
+        cek('70-dunya-galeri-buyuk');
+        await birak();
+        cek('71-dunya-buyuk');
+        await ekle(4);
+        cek('70-dunya-galeri-orta');
+        await birak();
+        cek('72-dunya-orta');
+        await ekle(3);
+        await birak();
+        cek('73-dunya-kucuk');
+        const dugme = yaziBul(/kıldım/i);
+        if (!dugme) return;
+        s.idb('ui', 'tap', ...dugme);
+        await bekle(4000);
+        cek('74-dunya-kildim-4sn');
+        await bekle(12000);
+        cek('74-dunya-kildim');
     });
 
     const kareler = fs.readdirSync(cikis).filter((f) => /\.png$/i.test(f)).sort();

@@ -331,6 +331,8 @@ hazirlik_uygula() {
       echo "klavye kapatildi: $ESKI_KLAVYE"
       ;;
     kedi-kutu) ;; # is hazirlik_bitir'de: uygulama once kutunun verisini yazar
+    # Ikindi suruyor, aksam doguda: kutunun asil ani. Is hazirlik_bitir'de.
+    dunya-kutu) saat_kur "$(TZ=Europe/Istanbul date +%m%d)1640$(TZ=Europe/Istanbul date +%Y)" ;;
     bildirim-kartlari) ;; # is hazirlik_bitir'de: uygulama bir kez acildiktan sonra
     *) echo "UYARI: bilinmeyen hazirlik $1" ;;
   esac
@@ -405,6 +407,10 @@ hazirlik_bitir() {
     kedi-kutu)
       # Kutu temadan bagimsiz; ikinci turda ana ekran dolu oldugu icin uzun basma menuyu acmaz.
       [ "$2" = koyu ] || bash scripts/android-kedi-kutu.sh "$CIKIS/${PROFIL}-$2" || echo "UYARI: kedi kutusu cekilemedi"
+      ;;
+    dunya-kutu)
+      [ "$2" = koyu ] || bash scripts/android-dunya-kutu.sh "$CIKIS/${PROFIL}-$2" || echo "UYARI: dunya kutulari cekilemedi"
+      saati_geri_al
       ;;
     sahur-ani)
       # Once hemen oncesine: atlanan gunun bildirimleri duser ve silinir, panelde yalniz sahur kalir.

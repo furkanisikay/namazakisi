@@ -88,6 +88,20 @@ export interface YeniOzellik {
 export type YeniOzellikCevirisi = Pick<YeniOzellik, 'baslik' | 'aciklama' | 'detayAciklama' | 'ctaEtiketi' | 'detaylar'>;
 
 export const YENI_OZELLIKLER: YeniOzellik[] = [
+    // Dünya kutuları: ayrı widget'lardır; ekli kutular ve ana sayfa değişmez.
+    {
+        id: 'dunya-kutusu',
+        platformlar: ['android', 'ios'],
+        surum: '0.90.0',
+        tarih: '2026-12-28',
+        baslik: 'Vakit dünyayı dolaşıp size geliyor',
+        aciklama:
+            'Telefonunuzun ana ekranına ekleyebileceğiniz yeni kutuda, vaktin şu an hangi şehirlere girdiğini ve size ne kadar kaldığını dünyanın üzerinde görürsünüz.',
+        detayAciklama:
+            '"Kıldım" düğmesi kutunun içindedir. Telefonunuzun ana ekranına uzun basıp kutular arasından Namaz Akışı\'nı seçin, size uyan boyu ekleyin.',
+        ikon: 'globe-asia',
+        kartGoster: true,
+    },
     // Kedili kutu: yeni, isteğe bağlı widget; ekli kutular ve ana sayfa değişmez.
     {
         id: 'namaz-sozu',
