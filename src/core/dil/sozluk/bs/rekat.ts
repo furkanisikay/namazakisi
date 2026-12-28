@@ -4,6 +4,7 @@ export const rekat: Sozluk['rekat'] = {
   baslik: 'Brojač rekata',
   ozet: 'Dok je telefon u džepu, na svakom rekatu zavibrira onoliko puta koji je to rekat',
   say: 'Broji rekate',
+  durdur: 'Zaustavi',
   cebe: 'Stavite telefon u džep i stupite u namaz',
   bekliyor: 'Čeka se da stupite u namaz',
   sor: 'Možda je izbrojan rekat manje ili više. Ako je Vaš namaz potpun, dodirnite „{kildim}“',

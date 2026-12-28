@@ -4,6 +4,7 @@ export const rekat: Sozluk['rekat'] = {
   baslik: 'Kihesabu rakaa',
   ozet: 'Simu ikiwa mfukoni, hutetema katika kila rakaa mara kulingana na namba ya rakaa hiyo',
   say: 'Hesabu rakaa',
+  durdur: 'Simamisha',
   cebe: 'Weka simu mfukoni uanze swala',
   bekliyor: 'Inasubiri uanze swala',
   sor: 'Huenda imehesabu rakaa moja pungufu au zaidi. Kama swala yako imekamilika, gusa “{kildim}”',

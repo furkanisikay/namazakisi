@@ -4,6 +4,7 @@ export const rekat: Sozluk['rekat'] = {
   baslik: 'Rakatų skaitiklis',
   ozet: 'Kai telefonas kišenėje, kiekvieno rakato metu jis suvibruoja tiek kartų, kelintas tai rakatas',
   say: 'Skaičiuoti rakatus',
+  durdur: 'Stabdyti',
   cebe: 'Įsidėkite telefoną į kišenę ir pradėkite maldą',
   bekliyor: 'Laukiama, kol pradėsite maldą',
   sor: 'Galėjo būti suskaičiuotas vienu mažiau arba daugiau. Jei jūsų malda baigta, palieskite „{kildim}“',

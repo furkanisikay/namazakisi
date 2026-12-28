@@ -4,6 +4,7 @@ export const rekat: Sozluk['rekat'] = {
   baslik: 'Mai ƙirga rakaʼa',
   ozet: 'Idan wayar tana aljihu, tana girgiza a kowace rakaʼa gwargwadon lambar rakaʼar',
   say: 'Ƙirga rakaʼa',
+  durdur: 'Tsaya',
   cebe: 'Ku saka wayar a aljihu ku fara salla',
   bekliyor: 'Ana jiran ku fara salla',
   sor: 'Mai yiwuwa an ƙirga ɗaya ƙasa ko sama. Idan sallarku ta cika, ku taɓa “{kildim}”',

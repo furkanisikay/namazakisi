@@ -117,7 +117,7 @@ export function rekatPlaniOlustur(g: RekatPlanGirdisi): RekatPlani {
             rekat: sayfa.rekat,
             fazla: sayfa.rekatSayi,
             yarim: sayfa.rekatSayi,
-            durdur: sayfa.dugme.durdur,
+            durdur: r.durdur,
             kildim,
         },
         vakit: {

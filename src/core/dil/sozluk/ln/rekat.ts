@@ -4,6 +4,7 @@ export const rekat: Sozluk['rekat'] = {
   baslik: 'Motángi ya rakat',
   ozet: 'Soki telefone ezali na libenga, ekoningana na rakat mokomoko mbala lokola motango na yango',
   say: 'Kotánga rakat',
+  durdur: 'Kotɛlɛmisa',
   cebe: 'Botya telefone na libenga mpe bobanda losambo',
   bekliyor: 'Ezali kozela bobanda losambo',
   sor: 'Ekoki kozala ete etangi rakat moko moke to mingi. Soki losambo na bino esili malamu, bofina “{kildim}”',

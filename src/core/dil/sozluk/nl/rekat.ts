@@ -4,6 +4,7 @@ export const rekat: Sozluk['rekat'] = {
   baslik: 'Rak\'a-teller',
   ozet: 'Met de telefoon in uw zak trilt hij bij elke rak\'a zo vaak als het nummer ervan',
   say: 'Rak\'a tellen',
+  durdur: 'Stoppen',
   cebe: 'Stop de telefoon in uw zak en begin met het gebed',
   bekliyor: 'Wacht tot u met het gebed begint',
   sor: 'Er kan er één te weinig of te veel geteld zijn. Is uw gebed compleet, tik dan op ‘{kildim}’',

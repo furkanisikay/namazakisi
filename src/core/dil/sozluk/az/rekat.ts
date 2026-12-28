@@ -4,6 +4,7 @@ export const rekat: Sozluk['rekat'] = {
   baslik: 'Rükət sayğacı',
   ozet: 'Telefon cibinizdə olanda hər rükətdə həmin rükətin sayı qədər titrəyir',
   say: 'Rükət say',
+  durdur: 'Dayandır',
   cebe: 'Telefonu cibinizə qoyub namaza başlayın',
   bekliyor: 'Namaza başlamağınız gözlənilir',
   sor: 'Bir rükət az və ya çox sayılmış ola bilər. Namazınız tamdırsa, “{kildim}” düyməsinə toxunun',

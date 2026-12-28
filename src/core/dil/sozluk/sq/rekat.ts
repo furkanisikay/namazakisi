@@ -4,6 +4,7 @@ export const rekat: Sozluk['rekat'] = {
   baslik: 'Numëruesi i rekateve',
   ozet: 'Me telefonin në xhep, në çdo rekat dridhet aq herë sa numri i tij',
   say: 'Numëro rekatet',
+  durdur: 'Ndalo',
   cebe: 'Vendoseni telefonin në xhep dhe filloni namazin',
   bekliyor: 'Në pritje që të filloni namazin',
   sor: 'Mund të jetë numëruar një më pak ose më shumë. Nëse namazi juaj është i plotë, prekni „{kildim}“',

@@ -4,6 +4,7 @@ export const rekat: Sozluk['rekat'] = {
   baslik: 'Rekagat sanaýjy',
   ozet: 'Telefon jübiňizde duranda her rekagatda şol rekagatyň sany ýaly titreýär',
   say: 'Rekagat sana',
+  durdur: 'Duruz',
   cebe: 'Telefony jübiňize salyp, namaza başlaň',
   bekliyor: 'Namaza başlamagyňyza garaşylýar',
   sor: 'Bir rekagat kem ýa-da artyk sanalan bolmagy mümkin. Namazyňyz doly bolsa, “{kildim}” düwmesine basyň',

@@ -4,6 +4,7 @@ export const rekat: Sozluk['rekat'] = {
   baslik: 'Tagabilang ng rak\'ah',
   ozet: 'Kapag nasa bulsa ang telepono, nagva-vibrate ito sa bawat rak\'ah ayon sa bilang nito',
   say: 'Bilangin ang rak\'ah',
+  durdur: 'Ihinto',
   cebe: 'Ilagay po ang telepono sa bulsa at simulan ang dasal',
   bekliyor: 'Hinihintay po kayong magsimula ng dasal',
   sor: 'Maaaring kulang o sobra ng isa ang bilang. Kung kumpleto ang inyong dasal, i-tap ang “{kildim}”',

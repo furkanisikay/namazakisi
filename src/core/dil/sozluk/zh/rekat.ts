@@ -4,6 +4,7 @@ export const rekat: Sozluk['rekat'] = {
   baslik: '拜数计数',
   ozet: '手机放在口袋里，每一拜按当前拜数振动相应次数',
   say: '数拜数',
+  durdur: '停止',
   cebe: '请把手机放进口袋，开始礼拜',
   bekliyor: '等待您开始礼拜',
   sor: '可能少数或多数了一拜。如果您的礼拜已完成，请点按“{kildim}”',

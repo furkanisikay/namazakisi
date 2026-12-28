@@ -95,7 +95,7 @@ export const RekatAyarlariSayfasi: React.FC<Ozellikler> = ({ route, navigation }
                                 )}
                             </View>
                             {durum
-                                ? dugme(sayfa.dugme.durdur, 'stop', () => void durdur(), false)
+                                ? dugme(s.rekat.durdur, 'stop', () => void durdur(), false)
                                 : dugme(m.say, 'play', () => void baslat(), true)}
                             {ios ? <Text style={[styles.not, { color: renkler.metinIkincil }]}>{m.kilit}</Text> : null}
                         </>

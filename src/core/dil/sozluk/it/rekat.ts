@@ -4,6 +4,7 @@ export const rekat: Sozluk['rekat'] = {
   baslik: 'Contatore delle unità',
   ozet: 'Con il telefono in tasca, vibra a ogni unità tante volte quanto il suo numero',
   say: 'Conta le unità',
+  durdur: 'Ferma',
   cebe: 'Metta il telefono in tasca e inizi la preghiera',
   bekliyor: 'In attesa che inizi la preghiera',
   sor: 'Potrebbe averne contata una in meno o in più. Se la Sua preghiera è completa, tocchi “{kildim}”',

@@ -4,6 +4,7 @@ export const rekat: Sozluk['rekat'] = {
   baslik: 'Lakkooftuu raka\'aa',
   ozet: 'Bilbilli kiisha keessan keessa yoo jiraate, raka\'aa hunda keessatti hanga lakkoofsa raka\'aa sanaa raafama',
   say: 'Raka\'aa lakkaa\'i',
+  durdur: 'Dhaabi',
   cebe: 'Bilbila kiisha keessan keessa kaa\'aatii salaata jalqabaa',
   bekliyor: 'Akka salaata jalqabdan eegaa jira',
   sor: 'Raka\'aan tokko hir\'atee yookaan dabalee lakkaa\'ame ta\'uu danda\'a. Salaanni keessan guutuu yoo ta\'e, “{kildim}” tuqaa',

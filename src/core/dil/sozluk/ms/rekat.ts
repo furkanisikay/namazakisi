@@ -4,6 +4,7 @@ export const rekat: Sozluk['rekat'] = {
   baslik: 'Pengira rakaat',
   ozet: 'Dengan telefon di dalam poket, getarannya pada setiap rakaat sebanyak nombor rakaat itu',
   say: 'Kira rakaat',
+  durdur: 'Henti',
   cebe: 'Masukkan telefon ke dalam poket dan mulakan solat',
   bekliyor: 'Menunggu anda memulakan solat',
   sor: 'Kiraan mungkin kurang atau lebih. Jika solat anda sudah lengkap, ketik “{kildim}”',

@@ -4,6 +4,7 @@ export const rekat: Sozluk['rekat'] = {
   baslik: 'Jimêra riketan',
   ozet: 'Dema telefon di bêrîka we de be, di her riketê de bi qasî hejmara wê dilerize',
   say: 'Riketan bijmêre',
+  durdur: 'Rawestîne',
   cebe: 'Telefonê bixin bêrîka xwe û dest bi nimêjê bikin',
   bekliyor: 'Li benda destpêkirina nimêja we ye',
   sor: 'Dibe ku riketek kêm an zêde hatibe jimartin. Heke nimêja we temam be, li “{kildim}” bixin',

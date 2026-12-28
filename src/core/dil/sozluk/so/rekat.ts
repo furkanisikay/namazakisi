@@ -4,6 +4,7 @@ export const rekat: Sozluk['rekat'] = {
   baslik: 'Tiriyaha rakcada',
   ozet: 'Marka taleefanku jeebka kuugu jiro, rakco kasta wuxuu u gariiraa inta lambarkeedu yahay',
   say: 'Tiri rakcooyinka',
+  durdur: 'Jooji',
   cebe: 'Taleefanka jeebka geliya oo salaadda bilaaba',
   bekliyor: 'Waxaa la sugayaa inaad salaadda bilawdaan',
   sor: 'Waxaa laga yaabaa in hal rakco laga dhimay ama lagu daray. Haddii salaaddiinnu dhammaystiran tahay, taabta “{kildim}”',

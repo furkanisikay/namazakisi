@@ -4,6 +4,7 @@ export const rekat: Sozluk['rekat'] = {
   baslik: 'Rakaträknare',
   ozet: 'Med telefonen i fickan vibrerar den i varje rakat lika många gånger som dess nummer',
   say: 'Räkna rakat',
+  durdur: 'Stoppa',
   cebe: 'Lägg telefonen i fickan och börja bönen',
   bekliyor: 'Väntar på att du börjar bönen',
   sor: 'Den kan ha räknat en för lite eller en för mycket. Tryck på ”{kildim}” om din bön är fullständig',

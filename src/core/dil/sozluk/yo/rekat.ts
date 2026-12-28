@@ -4,6 +4,7 @@ export const rekat: Sozluk['rekat'] = {
   baslik: 'Aǹka rak‘ah',
   ozet: 'Bí fóònù bá wà nínú àpò yín, ó ń gbọ̀n ní rak‘ah kọ̀ọ̀kan ní iye ìgbà nọ́ńbà rẹ̀',
   say: 'Ka rak‘ah',
+  durdur: 'Dúró',
   cebe: 'Ẹ fi fóònù sínú àpò kí ẹ sì bẹ̀rẹ̀ ìrun',
   bekliyor: 'Ó ń dúró kí ẹ bẹ̀rẹ̀ ìrun',
   sor: 'Ó lè jẹ́ pé ó ka ọ̀kan dín tàbí ọ̀kan lé. Bí ìrun yín bá pé, ẹ tẹ “{kildim}”',

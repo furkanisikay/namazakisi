@@ -4,6 +4,7 @@ export const rekat: Sozluk['rekat'] = {
   baslik: 'Mpanisa rakat',
   ozet: 'Rehefa ao am-paosy ny finday, mihetsiketsika isaky ny rakat araka ny laharany',
   say: 'Isao ny rakat',
+  durdur: 'Atsaharo',
   cebe: 'Ataovy am-paosy ny finday dia atombohy ny soalat',
   bekliyor: 'Miandry anao hanomboka ny soalat',
   sor: 'Mety ho nisy rakat iray latsaka na mihoatra ny voaisa. Raha vita tanteraka ny soalatanao, tsindrio ny “{kildim}”',

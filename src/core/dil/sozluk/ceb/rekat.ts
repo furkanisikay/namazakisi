@@ -4,6 +4,7 @@ export const rekat: Sozluk['rekat'] = {
   baslik: 'Tig-ihap sa rak\'ah',
   ozet: 'Kon naa sa bulsa ang telepono, mokurog kini sa matag rak\'ah sumala sa numero niini',
   say: 'Ihapa ang rak\'ah',
+  durdur: 'Hunonga',
   cebe: 'Ibutang ang telepono sa bulsa ug sugdi ang Salah',
   bekliyor: 'Naghulat nga mosugod mo sa Salah',
   sor: 'Mahimong nakulangan o nasobrahan og usa ang ihap. Kon kompleto ang inyong Salah, i-tap ang “{kildim}”',
