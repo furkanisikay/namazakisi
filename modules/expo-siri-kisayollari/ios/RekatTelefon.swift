@@ -263,11 +263,13 @@ import HealthKit
 
 /// Deneme: antrenman oturumu acikken kilitli iPhone olcum veriyor mu. Saglik'a hicbir sey YAZILMAZ
 /// (kayit kurucusu yok). Magazaya sormadan konmaz.
-final class KilitliDeneme: NSObject, HKWorkoutSessionDelegate {
+final class KilitliDeneme {
     static let paylasilan = KilitliDeneme()
     private let depo = HKHealthStore()
     private var oturum: Any?
-    private(set) var suruyor = false
+    /// Oturum temsilciyi zayif tutar.
+    private var temsilci: Any?
+    fileprivate(set) var suruyor = false
 
     func basla() {
         guard #available(iOS 26.0, *), HKHealthStore.isHealthDataAvailable() else { return }
@@ -278,7 +280,9 @@ final class KilitliDeneme: NSObject, HKWorkoutSessionDelegate {
                 y.activityType = .mindAndBody
                 y.locationType = .indoor
                 guard let o = try? HKWorkoutSession(healthStore: self.depo, configuration: y) else { return }
-                o.delegate = self
+                let t = KilitliTemsilci()
+                o.delegate = t
+                self.temsilci = t
                 o.startActivity(with: Date())
                 self.oturum = o
                 self.suruyor = true
@@ -289,13 +293,16 @@ final class KilitliDeneme: NSObject, HKWorkoutSessionDelegate {
     func bitir() {
         if #available(iOS 26.0, *) { (oturum as? HKWorkoutSession)?.end() }
         oturum = nil
+        temsilci = nil
         suruyor = false
     }
+}
 
-    @available(iOS 17.0, *)
+/// Ayri sinif: protokol iOS 17 ister, uygulama 16.4'e kadar iner.
+@available(iOS 17.0, *)
+private final class KilitliTemsilci: NSObject, HKWorkoutSessionDelegate {
     func workoutSession(_ s: HKWorkoutSession, didChangeTo yeni: HKWorkoutSessionState, from eski: HKWorkoutSessionState, date: Date) {}
-    @available(iOS 17.0, *)
-    func workoutSession(_ s: HKWorkoutSession, didFailWithError hata: Error) { DispatchQueue.main.async { self.suruyor = false } }
+    func workoutSession(_ s: HKWorkoutSession, didFailWithError hata: Error) { DispatchQueue.main.async { KilitliDeneme.paylasilan.suruyor = false } }
 }
 #endif
 #endif
