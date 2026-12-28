@@ -22,3 +22,4 @@ Koç, kaçan vaktin olası sebebine göre açılmamış bir özelliği önerir. 
 - **Sesli okuma yalnız kaçan vaktin ikinci açık adımında açılır**, kapatınca iz bırakmaz. Öne alma bütün günlerde geçerlidir; yalnız hafta içi ayarı yoktur.
 - **Ana ekran kutusu:** Android'de `namazWidgetiniSabitle` sistemin ekleme penceresini açar; iPhone uygulamadan kutu eklemeye izin vermediği için yolu kısa bildirim anlatır.
 - **Pil kısıtı ayrı öneri değildir:** Ayarlar'daki kurulum sağlığı kartı düzeltme düğmesiyle gösterir.
+- **Kareler:** Android `akis_filtresi='^38-koc'` (tohumlar `koc*`, hazırlık `koc-ani`: saat önümüzdeki pazar 08.30'a, sonra bildirimin kendi anına alınır); iPhone turunda `koc onerileri` bölümü. Tohumun öneriyi gerçekten ürettiğinin nöbetçisi: `ozellikTohumu.test.ts > koçun önerileri`.

@@ -202,6 +202,45 @@ async function sahurdaAc(dk) {
         cek('36-sabah-kapali');
         s.idb('ui', 'button', 'HOME');
     });
+    await bolum('koc onerileri', async () => {
+        const yer = imsagaKalanYer(-1, 'asr');
+        process.env.TZ = yer.dilim;
+        process.env.SIMCTL_CHILD_TZ = yer.dilim;
+        // Ikindi bir dakika once girdi; oneri vakit girdikten bes dakika sonra duser.
+        await temizAcilis('kocsesli', ['--boylam', String(yer.lng)]);
+        await bekle(5000);
+        s.idb('ui', 'button', 'HOME');
+        const serit = await bildirimiBekle(/sesli söyleyeyim/i, 6 * 60000, 'koc sesli');
+        cek('38-koc-sesli-serit');
+        if (serit) {
+            s.idb('ui', 'swipe', '220', '100', '220', '500', '--duration', '0.4');
+            await bekle(6000);
+            cek('38-koc-sesli-acik');
+            const baslik = yaziBul(/sesli söyleyeyim/i);
+            if (baslik) s.idb('ui', 'tap', ...baslik);
+            await bekle(8000);
+            cek('38-koc-sesli-pencere');
+            await dokun(await agac('koc-sesli'), /koc-birincil/, 'koc birincil', { bekle: 2500 });
+            cek('38-koc-sesli-kuruldu');
+        }
+        // Simulatorun saati ileri alinamaz: aksam bildirimi elle dusurulur, pencere gercektir.
+        await temizAcilis('kocsabah', ['--boylam', String(yer.lng)]);
+        s.idb('ui', 'button', 'HOME');
+        await bekle(2000);
+        const yuk = path.join(cikis, 'agac', 'koc-sabah.json');
+        fs.writeFileSync(yuk, JSON.stringify({
+            aps: { alert: { title: 'Yarın seni ben kaldırayım mı?', body: 'Dokun, alarmın kurulsun.' }, sound: 'default' },
+            body: { tip: 'koc_oneri', oneri: 'sabahAlarmi', vakit: 'imsak' },
+        }));
+        s.simctl('push', UDID || 'booted', BUNDLE, yuk);
+        await bekle(2000);
+        s.idb('ui', 'tap', '220', '95');
+        await bekle(9000);
+        cek('38-koc-sabah-pencere');
+        await temizAcilis('kockutu', ['--boylam', String(yer.lng)]);
+        await ayarlaraGit();
+        cek('38-koc-kutu');
+    });
     [process.env.TZ, process.env.SIMCTL_CHILD_TZ] = eskiDilim;
     for (const ad of ['TZ', 'SIMCTL_CHILD_TZ']) if (process.env[ad] === 'undefined') delete process.env[ad];
     await bolum('sehir ani', async () => {
