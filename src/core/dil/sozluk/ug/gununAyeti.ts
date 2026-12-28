@@ -17,6 +17,8 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     metniPaylasin: 'تېكىستنى ھەمبەھىرلەڭ',
     paylasilamadi: 'بۇ ئۈسكۈنىدە ھەمبەھىرلەشنى ئاچقىلى بولمىدى.',
     gorselPaylasin: 'رەسىم قىلىپ ھەمبەھىرلەڭ',
+    logoGoster: 'بەلگە',
+    hikayeNotu: 'Instagram، WhatsApp ۋە باشقىلاردا ھەمبەھىرلىگىلى بولىدۇ.',
     widgetVeDuvar: 'كىچىك قورال ۋە تام قەغىزى',
     widgetVeDuvarAciklama: 'باش ئېكرانغا قوشۇڭ، قۇلۇپ ئېكرانىدا كۆرۈڭ',
     oncekiGunler: 'ئالدىنقى كۈنلەر',

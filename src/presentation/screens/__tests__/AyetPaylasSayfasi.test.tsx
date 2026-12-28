@@ -1,0 +1,137 @@
+/**
+ * Ayeti hikâye görseli olarak paylaşma: her arka plan seçilebilir, logo açık gelir ve kapatılabilir,
+ * künye ve meal kaynağı hep durur, fotoğraf saklanmaz, seçim hatırlanır.
+ */
+import React from 'react';
+import { act, fireEvent, render, waitFor } from '@testing-library/react-native';
+import { AyetPaylasSayfasi, secimNormalize } from '../AyetPaylasSayfasi';
+import { anAyetiGorunumu, aktifNamazGunu, gununAyetiGorunumu, gununAyetiKaydi, isoGun } from '../../../core/icerik/gununAyeti';
+import { ingilizceyeGec, turkceKalanlar } from '../../../__tests__/yardimci/ingilizceDenetimi';
+
+let mockKayit: unknown = null;
+jest.mock('../../../data/local/Depolama', () => ({
+    Depolama: {
+        oku: () => Promise.resolve(mockKayit),
+        guncelle: (_: string, f: (m: unknown) => unknown) => {
+            mockKayit = f(mockKayit);
+            return Promise.resolve(mockKayit);
+        },
+    },
+}));
+jest.mock('../../../domain/services/GununAyetiServisi', () => ({
+    GununAyetiServisi: { getInstance: () => ({ siklikDinle: () => () => undefined, siklikAnlik: () => 'gun' }) },
+}));
+let mockParametreler: Record<string, unknown> | undefined;
+jest.mock('@react-navigation/native', () => ({ useRoute: () => ({ params: mockParametreler }) }));
+jest.mock('react-native-safe-area-context', () => ({ useSafeAreaInsets: () => ({ top: 0, bottom: 0, left: 0, right: 0 }) }));
+jest.mock('../../../core/theme', () => ({
+    useRenkler: () => ({ arkaplan: '#ffffff', kartArkaplan: '#eeeeee', birincil: '#2E7D32', metin: '#333333', metinIkincil: '#666666', sinir: '#cccccc' }),
+}));
+jest.mock('@expo/vector-icons/FontAwesome5', () => () => null);
+jest.mock('expo-font', () => ({ useFonts: () => [true] }));
+jest.mock('../../store/hooks', () => ({
+    useAppSelector: (sec: (s: unknown) => unknown) => sec({ konum: { koordinatlar: { lat: 0, lng: 0 } } }),
+}));
+const mockBildirim = jest.fn();
+jest.mock('../../components/common/KisaBildirim', () => ({ kisaBildirimGoster: (...a: unknown[]) => mockBildirim(...a) }));
+const mockSec = jest.fn();
+jest.mock('expo-image-picker', () => ({ launchImageLibraryAsync: (...a: unknown[]) => mockSec(...a) }));
+const mockYakala = jest.fn();
+jest.mock('react-native-view-shot', () => ({ captureRef: (...a: unknown[]) => mockYakala(...a) }));
+const mockPaylas = jest.fn();
+jest.mock('expo-sharing', () => ({ isAvailableAsync: () => Promise.resolve(true), shareAsync: (...a: unknown[]) => mockPaylas(...a) }));
+
+async function ac() {
+    const e = render(<AyetPaylasSayfasi />);
+    await act(async () => undefined);
+    // Yazının ölçüm kopyaları jest'te düzen olayı üretmez: önizleme ve tam boy için elle verilir.
+    for (let i = 0; i < 6; i++) {
+        const olcumler = e.queryAllByTestId('duvar-yazi-olcum', { includeHiddenElements: true });
+        if (!olcumler.length) break;
+        olcumler.forEach((o) => fireEvent(o, 'layout', { nativeEvent: { layout: { height: 60 } } }));
+    }
+    return e;
+}
+
+describe('AyetPaylasSayfasi', () => {
+    beforeEach(() => {
+        jest.clearAllMocks();
+        mockKayit = null;
+        mockParametreler = undefined;
+        mockYakala.mockResolvedValue('file:///x.png');
+        mockPaylas.mockResolvedValue(undefined);
+    });
+
+    it('logo açık gelir (önizleme ve görsel), kapatılınca ikisinden de kalkar ve hatırlanır', async () => {
+        const e = await ac();
+        const logolar = () => e.queryAllByTestId('ayet-paylas-logo', { includeHiddenElements: true }).length;
+        expect(logolar()).toBe(2);
+        fireEvent(e.getByTestId('ayet-paylas-logo-anahtar'), 'valueChange', false);
+        expect(logolar()).toBe(0);
+        expect(mockKayit).toMatchObject({ logo: false });
+    });
+
+    it('görselde ayet, künye ve meal kaynağı durur; paylaş düğmesi tam boy görseli menüye verir', async () => {
+        const a = gununAyetiGorunumu(gununAyetiKaydi(isoGun(aktifNamazGunu(new Date(), () => null)), 'tr'), 'tr');
+        const e = await ac();
+        const gizli = { includeHiddenElements: true };
+        expect(e.getAllByText(a.meal as string, gizli).length).toBeGreaterThanOrEqual(2);
+        expect(e.getAllByText(a.kisaKunye, gizli).length).toBeGreaterThanOrEqual(2);
+        fireEvent.press(e.getByTestId('ayet-paylas-dugme'));
+        await waitFor(() => expect(mockPaylas).toHaveBeenCalledWith('file:///x.png', expect.objectContaining({ mimeType: 'image/png' })));
+    });
+
+    it('sahne seçilince o sahne çizilir; cumada selam yazar, namazda durum yazısı görsele girmez', async () => {
+        const e = await ac();
+        const gizli = { includeHiddenElements: true };
+        fireEvent.press(e.getByTestId('ayet-paylas-arka-cuma'));
+        expect(e.getAllByTestId('duvar-an-cuma', gizli)).toHaveLength(2);
+        expect(e.getAllByText('Hayırlı cumalar', gizli).length).toBeGreaterThan(0);
+        fireEvent.press(e.getByTestId('ayet-paylas-arka-namazda-yatsi'));
+        expect(e.getAllByTestId('duvar-an-namazda', gizli)).toHaveLength(2);
+        expect(e.queryAllByText('Namazdasın', gizli)).toHaveLength(0);
+    });
+
+    it('sahne ayeti seçilince sahnesi de gelir; açılış ayeti rotadan', async () => {
+        mockParametreler = { ayetRef: anAyetiGorunumu('camide', 'tr').ref };
+        const e = await ac();
+        expect(e.getByTestId('ayet-paylas-onizleme').props.accessibilityLabel).toContain(anAyetiGorunumu('camide', 'tr').kisaKunye);
+        fireEvent.press(e.getByText(anAyetiGorunumu('cuma', 'tr').kisaKunye));
+        expect(mockKayit).toMatchObject({ arka: 'cuma' });
+    });
+
+    it('fotoğraf arka plan olur ama saklanmaz; vazgeçilirse arka plan değişmez', async () => {
+        mockKayit = { arka: 'gece' };
+        const e = await ac();
+        mockSec.mockResolvedValueOnce({ canceled: true });
+        await act(async () => fireEvent.press(e.getByTestId('ayet-paylas-arka-foto')));
+        expect(e.getByTestId('ayet-paylas-arka-gece').props.accessibilityState.selected).toBe(true);
+        mockSec.mockResolvedValueOnce({ canceled: false, assets: [{ uri: 'file:///f.jpg', width: 3000, height: 2000 }] });
+        await act(async () => fireEvent.press(e.getByTestId('ayet-paylas-arka-foto')));
+        expect(e.getByTestId('ayet-paylas-arka-foto').props.accessibilityState.selected).toBe(true);
+        expect(e.getByTestId('ayet-paylas-karartma')).toBeTruthy();
+        expect(mockKayit).toMatchObject({ arka: 'gece' });
+    });
+
+    it('paylaşılamazsa kısa bildirim gösterir', async () => {
+        mockYakala.mockRejectedValue(new Error('boom'));
+        const e = await ac();
+        fireEvent.press(e.getByTestId('ayet-paylas-dugme'));
+        await waitFor(() => expect(mockBildirim).toHaveBeenCalled());
+    });
+
+    it('secimNormalize: bozuk kayıt varsayılana, logo yalnız açıkça kapatılmışsa kapalı', () => {
+        expect(secimNormalize(null)).toEqual({ arka: 'aksam', arapca: false, logo: true });
+        expect(secimNormalize({ arka: 'foto', logo: false, arapca: true })).toEqual({ arka: 'aksam', arapca: true, logo: false });
+    });
+
+    it('İngilizcede Türkçe metin kalmaz', async () => {
+        const geriAl = ingilizceyeGec();
+        try {
+            const e = await ac();
+            expect(turkceKalanlar(e.toJSON() as never, ['Namaz Akışı', 'Kur'])).toEqual([]);
+        } finally {
+            act(() => geriAl());
+        }
+    });
+});

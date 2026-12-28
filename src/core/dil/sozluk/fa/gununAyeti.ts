@@ -17,6 +17,8 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     metniPaylasin: 'اشتراک‌گذاری متن',
     paylasilamadi: 'اشتراک‌گذاری روی این دستگاه در دسترس نیست.',
     gorselPaylasin: 'اشتراک‌گذاری تصویر',
+    logoGoster: 'نشان برنامه',
+    hikayeNotu: 'مناسب استوری‌های Instagram، WhatsApp و Facebook.',
     widgetVeDuvar: 'ابزارک و تصویر زمینه',
     widgetVeDuvarAciklama: 'به صفحهٔ اصلی اضافه کنید، روی صفحهٔ قفل ببینید',
     oncekiGunler: 'روزهای پیشین',

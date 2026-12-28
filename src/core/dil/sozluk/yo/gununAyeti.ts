@@ -16,6 +16,8 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     metniPaylasin: 'Pín ọ̀rọ̀ náà',
     paylasilamadi: 'Pínpín kò sí lórí ẹ̀rọ yìí.',
     gorselPaylasin: 'Pín in gẹ́gẹ́ bí àwòrán',
+    logoGoster: 'Àmì ìdánimọ̀',
+    hikayeNotu: 'A lè pín in lórí Instagram, WhatsApp àti àwọn mìíràn.',
     widgetVeDuvar: 'Wíjẹ́ẹ̀tì àti àwòrán ìbòjú',
     widgetVeDuvarAciklama: 'Ẹ fi kún ojú-ìbòjú ilé yín, kí ẹ sì rí i lórí ojú-ìbòjú títì',
     oncekiGunler: 'Àwọn ọjọ́ tó kọjá',

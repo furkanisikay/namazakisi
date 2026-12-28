@@ -16,6 +16,8 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     metniPaylasin: 'Share text',
     paylasilamadi: "Sharing isn't available on this device.",
     gorselPaylasin: 'Share as image',
+    logoGoster: 'Namaz Akışı logo',
+    hikayeNotu: 'Fits Instagram, WhatsApp and Facebook stories exactly.',
     widgetVeDuvar: 'Widget and wallpaper',
     widgetVeDuvarAciklama: 'Add it to your home screen, see it on your lock screen',
     oncekiGunler: 'Previous days',

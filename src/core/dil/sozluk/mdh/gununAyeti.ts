@@ -17,6 +17,8 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     metniPaylasin: 'I-share su sulat',
     paylasilamadi: 'Di makapag-share sa device ini.',
     gorselPaylasin: 'I-share sa ladawan',
+    logoGoster: 'Logo',
+    hikayeNotu: 'Ma-share sa Instagram, WhatsApp endu salakaw pan.',
     widgetVeDuvar: 'Widget endu wallpaper',
     widgetVeDuvarAciklama: 'Isama sa home screen nu, ilay sa lock screen nu',
     oncekiGunler: 'Manga gay a nalipus',

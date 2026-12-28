@@ -17,6 +17,8 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     metniPaylasin: 'Ibahagi ang teksto',
     paylasilamadi: 'Hindi available ang pagbabahagi sa device na ito.',
     gorselPaylasin: 'Ibahagi bilang larawan',
+    logoGoster: 'Logo',
+    hikayeNotu: 'Sakto para sa mga story sa Instagram, WhatsApp at Facebook.',
     widgetVeDuvar: 'Widget at wallpaper',
     widgetVeDuvarAciklama: 'Idagdag ito sa home screen, makita ito sa lock screen',
     oncekiGunler: 'Mga nakaraang araw',

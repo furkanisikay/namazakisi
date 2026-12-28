@@ -18,6 +18,70 @@ appId: com.furkanisikay.namazakisi
       id: "gunun-ayeti-kart"
     timeout: 10000
 - takeScreenshot: ozk/59-gunun-ayeti
+# Hikâye görseli: varsayılan arka plan, logosuz, cuma sahnesi ve paylaşım menüsü.
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - scrollUntilVisible:
+          element:
+            id: "gunun-ayeti-gorsel-paylas"
+          direction: DOWN
+          timeout: 30000
+      - tapOn:
+          id: "gunun-ayeti-gorsel-paylas"
+      - extendedWaitUntil:
+          visible:
+            id: "ayet-paylas-onizleme"
+          timeout: 10000
+      - waitForAnimationToEnd:
+          timeout: 3000
+      - takeScreenshot: ozk/59a-ayet-paylas
+      - scrollUntilVisible:
+          element:
+            id: "ayet-paylas-logo-anahtar"
+          direction: DOWN
+          timeout: 30000
+          waitToSettleTimeoutMs: 1500
+      - tapOn:
+          id: "ayet-paylas-logo-anahtar"
+      - scrollUntilVisible:
+          element:
+            id: "ayet-paylas-onizleme"
+          direction: UP
+          timeout: 30000
+          waitToSettleTimeoutMs: 1500
+      - takeScreenshot: ozk/59b-ayet-paylas-logosuz
+      - scrollUntilVisible:
+          element:
+            id: "ayet-paylas-logo-anahtar"
+          direction: DOWN
+          timeout: 30000
+          waitToSettleTimeoutMs: 1500
+      - tapOn:
+          id: "ayet-paylas-logo-anahtar"
+      - scrollUntilVisible:
+          element:
+            text: ".*62:9.*"
+          direction: DOWN
+          timeout: 30000
+          waitToSettleTimeoutMs: 1500
+      - tapOn:
+          text: ".*62:9.*"
+      - scrollUntilVisible:
+          element:
+            id: "ayet-paylas-onizleme"
+          direction: UP
+          timeout: 30000
+          waitToSettleTimeoutMs: 1500
+      - takeScreenshot: ozk/59c-ayet-paylas-cuma
+      - tapOn:
+          id: "ayet-paylas-dugme"
+      - waitForAnimationToEnd:
+          timeout: 8000
+      - takeScreenshot: ozk/59d-ayet-paylas-menu
+      - pressKey: Back
+      - pressKey: Back
 - scrollUntilVisible:
     element:
       id: "gunun-ayeti-tanzil"

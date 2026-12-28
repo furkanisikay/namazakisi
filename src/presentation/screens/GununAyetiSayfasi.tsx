@@ -6,8 +6,7 @@
  * Tanzil bağlantısı bu sayfada görünür (lisans/atıf şartı). Tasarım: W6 tuvali, sahip onaylı.
  */
 import * as React from 'react';
-import { useRef, useState } from 'react';
-import { Linking, ScrollView, Share, Text, TouchableOpacity, View, type ViewInstance } from 'react-native';
+import { Linking, ScrollView, Share, Text, TouchableOpacity, View } from 'react-native';
 import FontAwesome5 from '@expo/vector-icons/FontAwesome5';
 import { useNavigation } from '@react-navigation/native';
 import { useRenkler } from '../../core/theme';
@@ -20,7 +19,7 @@ import { AyarSatiri } from './Ayarlar/AyarSatiri';
 import { BolumBasligi } from '../components/ortak/BolumBasligi';
 import { NotSatiri } from '../components/ortak/NotSatiri';
 import { kisaBildirimGoster } from '../components/common/KisaBildirim';
-import { AyetGorseli, ayetGorseliniPaylas, useArapcaYaziTipi } from '../components/gununAyeti/AyetGorseli';
+import { useArapcaYaziTipi } from '../components/gununAyeti/AyetGorseli';
 import { useAyetSikligi, useSonAyetler } from '../components/gununAyeti/duvar/useBugununAyeti';
 import { sagaYasliMetin } from '../components/common/yon';
 import { surumuKoru } from '../components/metin/surumuKoru';
@@ -50,8 +49,6 @@ export const GununAyetiSayfasi: React.FC = () => {
   const m = s.gununAyeti;
   const navigation = useNavigation() as unknown as Navigasyon;
   const yaziTipi = useArapcaYaziTipi();
-  const gorselRef = useRef<ViewInstance>(null);
-  const [paylasiliyor, setPaylasiliyor] = useState(false);
   const gunluk = useAyetSikligi() === 'gun';
   const [suanki, ...oncekiler] = useSonAyetler(ONCEKI_SAYISI);
   const { ayet } = suanki;
@@ -77,18 +74,6 @@ export const GununAyetiSayfasi: React.FC = () => {
     Share.share({ message: ayetPaylasimMetni(ayet) }).catch(() => kisaBildirimGoster(m.sayfa.paylasilamadi));
   };
 
-  const gorseliPaylas = async () => {
-    if (paylasiliyor) return;
-    setPaylasiliyor(true);
-    try {
-      if (!(await ayetGorseliniPaylas(gorselRef.current, m.baslik))) kisaBildirimGoster(m.sayfa.paylasilamadi);
-    } catch {
-      kisaBildirimGoster(m.sayfa.paylasilamadi);
-    } finally {
-      setPaylasiliyor(false);
-    }
-  };
-
   const tanzilAc = () => {
     Linking.openURL(TANZIL_ADRESI).catch(() => undefined);
   };
@@ -104,11 +89,6 @@ export const GununAyetiSayfasi: React.FC = () => {
       contentContainerStyle={{ padding: 16, paddingBottom: 40 }}
       showsVerticalScrollIndicator={false}
     >
-      {/* Paylaşım görseli: ekran dışında çizilir, yalnız yakalanır. */}
-      <View style={{ position: 'absolute', left: -10000, top: 0 }} pointerEvents="none" accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
-        <AyetGorseli ref={gorselRef} ayet={ayet} tur="kart" yaziTipi={yaziTipi} />
-      </View>
-
       <View style={kart} testID="gunun-ayeti-kart">
         <Text style={{ fontSize: 14, color: renkler.metinIkincil }}>{tarihBasligi}</Text>
         <View
@@ -185,10 +165,8 @@ export const GununAyetiSayfasi: React.FC = () => {
         </TouchableOpacity>
         <TouchableOpacity
           testID="gunun-ayeti-gorsel-paylas"
-          onPress={gorseliPaylas}
-          disabled={paylasiliyor}
+          onPress={() => navigation.navigate('AyetPaylas', { ayetRef: ayet.ref })}
           accessibilityRole="button"
-          accessibilityState={{ disabled: paylasiliyor, busy: paylasiliyor }}
           activeOpacity={0.8}
           style={{
             flex: 1,
@@ -198,7 +176,6 @@ export const GununAyetiSayfasi: React.FC = () => {
             paddingVertical: 6,
             borderRadius: 16,
             backgroundColor: renkler.birincil,
-            opacity: paylasiliyor ? 0.6 : 1,
             flexDirection: 'row',
             alignItems: 'center',
             justifyContent: 'center',
@@ -226,9 +203,20 @@ export const GununAyetiSayfasi: React.FC = () => {
             key={baslangic.getTime()}
             style={{ padding: 16, borderTopWidth: i > 0 ? 1 : 0, borderTopColor: renkler.sinir }}
           >
-            <Text style={{ fontSize: 13, fontWeight: '700', color: renkler.metinIkincil }}>
-              {`${oncekiEtiketi(gun, baslangic)} · ${onceki.kisaKunye}`}
-            </Text>
+            <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+              <Text style={{ flex: 1, fontSize: 13, fontWeight: '700', color: renkler.metinIkincil }}>
+                {`${oncekiEtiketi(gun, baslangic)} · ${onceki.kisaKunye}`}
+              </Text>
+              <TouchableOpacity
+                testID={`gunun-ayeti-onceki-paylas-${i}`}
+                onPress={() => navigation.navigate('AyetPaylas', { ayetRef: onceki.ref })}
+                accessibilityRole="button"
+                accessibilityLabel={`${m.sayfa.gorselPaylasin}: ${onceki.kisaKunye}`}
+                style={{ width: 44, height: 44, marginVertical: -12, marginEnd: -12, alignItems: 'center', justifyContent: 'center' }}
+              >
+                <FontAwesome5 name="share-alt" size={15} color={renkler.birincil} />
+              </TouchableOpacity>
+            </View>
             <Text style={{ fontSize: 15, lineHeight: 22, marginTop: 6, color: renkler.metin }}>{onceki.meal ?? onceki.ar}</Text>
           </View>
         ))}

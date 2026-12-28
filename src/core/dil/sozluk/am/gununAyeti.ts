@@ -16,6 +16,8 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     metniPaylasin: 'ጽሑፉን አጋራ',
     paylasilamadi: 'በዚህ መሣሪያ ላይ ማጋራት አይገኝም።',
     gorselPaylasin: 'እንደ ምስል አጋራ',
+    logoGoster: 'አርማ',
+    hikayeNotu: 'በInstagram፣ WhatsApp እና በሌሎችም ሊጋራ ይችላል።',
     widgetVeDuvar: 'ዊጀት እና የግድግዳ ምስል',
     widgetVeDuvarAciklama: 'ወደ መነሻ ገጽዎ ያክሉት፣ በመቆለፊያ ገጽዎ ላይ ይመልከቱት',
     oncekiGunler: 'ያለፉ ቀናት',

@@ -17,6 +17,8 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     metniPaylasin: 'Lollinee binndi',
     paylasilamadi: 'Lollingol heɓotaake e kaɓirgal ngal.',
     gorselPaylasin: 'Lollinee wa natal',
+    logoGoster: 'Logo',
+    hikayeNotu: 'Hino waawi lolleede e Instagram, WhatsApp e goɗɗe.',
     widgetVeDuvar: 'Widget e natal yaynirde',
     widgetVeDuvarAciklama: 'Ɓeydee ɗum e yaynirde arannde mon, ndaaree ɗum e yaynirde uddaande',
     oncekiGunler: 'Ñalɗe ɓennuɗe',
