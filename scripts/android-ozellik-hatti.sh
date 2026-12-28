@@ -122,7 +122,7 @@ dugum_dokun() {
   adb shell uiautomator dump /sdcard/panel.xml >/dev/null 2>&1 || true
   adb pull /sdcard/panel.xml /tmp/panel.xml >/dev/null 2>&1 || true
   yer=$(node -e 'const s=require("fs").readFileSync("/tmp/panel.xml","utf8");const d=(s.match(/<node [^>]*>/g)||[]).find(x=>eval(process.argv[1]).test(x));const b=d&&d.match(/bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/);if(b)console.log((+b[1]+ +b[3])/2|0,(+b[2]+ +b[4])/2|0)' "$1" || true)
-  [ -n "$yer" ] && adb shell input tap $yer || true
+  if [ -n "$yer" ]; then adb shell input tap $yer || true; else echo "UYARI: dugum bulunamadi ($1)"; fi
   sleep 2
 }
 
@@ -456,7 +456,7 @@ hazirlik_bitir() {
       kapali_acik "$CIKIS/${PROFIL}-$2/38-$varyant"
       if [ "$varyant" = kockildim ]; then
         dugum_dokun '/text="[^"]*(Kıldım|I.ve prayed)"/i'
-        sleep 5
+        sleep 20
         kare "$CIKIS/${PROFIL}-$2/38-$varyant-kildim.png"
         adb shell cmd statusbar collapse || true
       else
