@@ -84,6 +84,10 @@ esitMi([sira("imsak"), sira("ogle"), sira("ogle", true, false, true), sira("aksa
        ["2s 2f", "4s 4f 2s", "4s 2f 4s", "3f 2s", "4s 4f 2s 3s", "2f", "3f", ""], "kilinis sirasi")
 let plan = RekatPlani.coz(#"{"cihaz":"telefon","oto":true,"sunnet":false,"yanilinca":false,"seferi":false,"cuma":true,"pencereler":[],"sifir":"٠","m":{"rekat":"{vakit} {n}"},"vakit":{"ogle":"Öğle"}}"#)!
 esitMi(plan.metin("rekat", vakit: "ogle", n: 12), "Öğle ١٢", "yerel rakam")
+esitMi(plan.sayimMetni(vakit: "ogle", rekat: 2, beklenen: 4, farz: true), "Öğle ٢", "yalniz farzda bolum adi yok")
+let tam = RekatPlani.coz(#"{"sunnet":true,"yanilinca":false,"seferi":false,"cuma":true,"m":{"rekat":"{n}. rekât","farz":"Farz","sunnet":"Sünnet","vitir":"Vitir"},"vakit":{}}"#)!
+esitMi([(4, true), (2, false), (3, false)].map { tam.sayimMetni(vakit: "yatsi", rekat: 1, beklenen: $0.0, farz: $0.1) },
+       ["Farz: 1. rekât", "Sünnet: 1. rekât", "Vitir: 1. rekât"], "bolum adi")
 esitMi(plan.bolumler(tarih: "2027-01-01", vakit: "ogle"), [NamazBolumu(2, true)], "cuma iki rekat")
 esitMi(plan.bolumler(tarih: "2027-01-02", vakit: "ogle"), [NamazBolumu(4, true)], "cumartesi dort rekat")
 print(hata == 0 ? "TAMAM (\(f.ornekler.count) kayit)" : "\(hata) HATA")

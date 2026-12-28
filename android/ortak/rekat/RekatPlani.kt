@@ -43,6 +43,13 @@ class RekatPlani private constructor(private val o: JSONObject) {
             .replace("{vakit}", o.optJSONObject("vakit")?.optString(vakit) ?: "")
             .replace("{n}", yerelRakam(n))
 
+    /** Gelinen rekât; sünnetler de sayılıyorsa başında hangi namaz olduğu yazar ("Farz: 2. rekât"). */
+    fun sayimMetni(vakit: String, rekat: Int, beklenen: Int, farz: Boolean): String {
+        // Farz dışında üç rekâtlı tek namaz vitirdir.
+        val ad = if (sunnet) metin(if (farz) "farz" else if (beklenen == 3) "vitir" else "sunnet") else ""
+        return (if (ad.isEmpty()) "" else "$ad: ") + metin("rekat", vakit, rekat)
+    }
+
     private fun yerelRakam(n: Int): String {
         val sifir = o.optString("sifir").singleOrNull() ?: return n.toString()
         return n.toString().map { sifir + (it - '0') }.joinToString("")

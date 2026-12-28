@@ -131,7 +131,8 @@ fun AnaEkran(
     }
 
     SaatTemasi {
-        AppScaffold(timeText = { TimeText() }) {
+        // Sayarken liste yarım kaydırılmış durur; saat yazısı sayacın üstüne binmesin.
+        AppScaffold(timeText = { if (!sayimSatirda) TimeText() }) {
             // Onay katmanı açıkken alttaki ekran erişilebilirlik ağacından çıkar: katman
             // görsel olarak modal, TalkBack için de modal olmalı.
             val katmanAcik = onay != null && yuk != null
@@ -207,7 +208,7 @@ fun AnaEkran(
                             )
                         }
                     }
-                    if (sayimSatirda) item(key = "rekat") { RekatSatiri(rekatMetni.orEmpty(), true, onRekat) }
+                    if (sayimSatirda) item(key = "rekat") { RekatSatiri(rekatMetni.orEmpty(), true, onRekat, Modifier.padding(horizontal = yanBosluk)) }
                     if (namazModuAcik) item(key = "namaz_modu") { namazModu() }
                     if (yuk != null && guncellemeGerekli) {
                         item(key = "guncelleme") { BilgiMetni(stringResource(R.string.guncelleme_gerekli)) }
@@ -239,7 +240,7 @@ fun AnaEkran(
                     // listesinin ALTINDA: kaydırınca ilk görülen şey günün vakitleri olsun.
                     // Açıkken (kapatma eylemi) listenin üstünde durur — açık modun izi görünür kalsın.
                     if (!namazModuAcik) item(key = "namaz_modu") { namazModu() }
-                    if (rekatMetni != null && !rekatSuruyor) item(key = "rekat") { RekatSatiri(rekatMetni, false, onRekat) }
+                    if (rekatMetni != null && !rekatSuruyor) item(key = "rekat") { RekatSatiri(rekatMetni, false, onRekat, Modifier.padding(horizontal = yanBosluk)) }
                     if (yuk != null) {
                         item(key = "konum") { BilgiMetni(yuk.konumAdi, Modifier.padding(top = 6.dp)) }
                     }
@@ -324,12 +325,12 @@ fun AnaEkran(
 
 /** Rekât sayma: dokununca başlar, sürerken aynı düğme durdurur. */
 @Composable
-private fun RekatSatiri(metin: String, suruyor: Boolean, onDokun: () -> Unit) {
+private fun RekatSatiri(metin: String, suruyor: Boolean, onDokun: () -> Unit, modifier: Modifier) {
     val renkler = if (suruyor) ButtonDefaults.buttonColors() else ButtonDefaults.filledTonalButtonColors()
     val ikon: @Composable BoxScope.() -> Unit = { DugmeIkonu(R.drawable.ic_rekat) }
     // Küçük düğme tek satırdır; "Namaza durmanız bekleniyor" gibi uzun metin orada kesilir.
-    if (metin.length > 14) {
-        Button(onClick = onDokun, colors = renkler, icon = ikon, label = { Text(yerelRakam(metin), maxLines = 2) })
+    if (suruyor || metin.length > 14) {
+        Button(modifier = modifier, onClick = onDokun, colors = renkler, icon = ikon, label = { Text(yerelRakam(metin), maxLines = 2) })
     } else {
         CompactButton(onClick = onDokun, colors = renkler, icon = ikon, label = { Text(yerelRakam(metin)) })
     }

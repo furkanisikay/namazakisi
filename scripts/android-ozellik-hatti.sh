@@ -458,6 +458,8 @@ hazirlik_bitir() {
       adb shell cmd statusbar collapse || true
       adb shell service call notification 1 >/dev/null 2>&1 || true
       sleep 2
+      dugum_dokun '/(text|content-desc)="(Kapat|Close)"/'
+      sleep 2
       # 2) Aksamin farzi ve sunneti bastan sona, ekran kaydiyla.
       dugum_dokun '/(text|content-desc)="(Rekât say|Count rakats)"/'
       adb shell screenrecord --time-limit 170 --bit-rate 3000000 /sdcard/rekat.mp4 &

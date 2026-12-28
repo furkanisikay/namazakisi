@@ -80,6 +80,17 @@ describe('RekatAyarlariSayfasi', () => {
         expect(render(<RekatAyarlariSayfasi />).queryByText('Akşam: kılındı')).toBeNull();
     });
 
+    it('sünnetler de sayılıyorsa hangi namazda olduğu yazar; vitire sünnet denmez', () => {
+        const yaz = (sunnet: boolean, farz: boolean, beklenen: number) => {
+            kur({ ayarlar: { ...VARSAYILAN_REKAT_AYARLARI, sunnet } }, { durum: { sayiyor: true, rekat: 2, beklenen, farz } });
+            const e = render(<RekatAyarlariSayfasi />);
+            const v = ['Farz', 'Sünnet', 'Vitir'].filter((a) => e.queryByText(a));
+            e.unmount();
+            return v;
+        };
+        expect([yaz(true, true, 4), yaz(true, false, 2), yaz(true, false, 3), yaz(false, true, 4)]).toEqual([['Farz'], ['Sünnet'], ['Vitir'], []]);
+    });
+
     it("telefon mu saat mi seçimi yalnız Android'de; kilit notu yalnız iPhone'da", () => {
         kur({ saatVar: true, ayarlar: { ...VARSAYILAN_REKAT_AYARLARI, oto: true } });
         const a = render(<RekatAyarlariSayfasi />);

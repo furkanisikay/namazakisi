@@ -92,7 +92,7 @@ describe('rekât planı', () => {
     });
     test('native metinlerin hepsi planda (Kotlin ve Swift bu adları okur)', () => {
         const { m, vakit } = rekatPlaniOlustur(girdi());
-        for (const a of ['baslik', 'rekat', 'bekliyor', 'cebe', 'tekbir', 'say', 'durdur', 'fazla', 'yarim', 'sor', 'kildim', 'kilitlendi']) {
+        for (const a of ['baslik', 'rekat', 'farz', 'sunnet', 'vitir', 'bekliyor', 'cebe', 'tekbir', 'say', 'durdur', 'fazla', 'yarim', 'sor', 'kildim', 'kilitlendi']) {
             expect(m[a]).toBeTruthy();
         }
         expect(m.sor).not.toContain('{kildim}');

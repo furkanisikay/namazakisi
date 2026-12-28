@@ -91,7 +91,7 @@ export function rekatPencereleri(g: RekatPlanGirdisi): RekatPenceresi[] {
 }
 
 export function rekatPlaniOlustur(g: RekatPlanGirdisi): RekatPlani {
-    const { rekat: r, vakit, rehber } = metin();
+    const { rekat: r, vakit, rehber, kaza } = metin();
     const { sayfa } = rehber;
     const kildim = vakit.eylem.kildim;
     const sifir = rakamlariCevir('0', aktifRakamSistemi());
@@ -115,6 +115,9 @@ export function rekatPlaniOlustur(g: RekatPlanGirdisi): RekatPlani {
             kilitlendi: r.kilit,
             sor: bicim(r.sor, { kildim }),
             rekat: sayfa.rekat,
+            farz: sayfa.bolum.farz,
+            sunnet: sayfa.bolum.sunnet,
+            vitir: kaza.adlar.vitir,
             fazla: `{vakit}: ${sayfa.rekatSayi}`,
             yarim: `{vakit}: ${sayfa.rekatSayi}`,
             durdur: r.durdur,

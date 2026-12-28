@@ -30,6 +30,7 @@ const kopruKur = () => ({
     basla: jest.fn().mockResolvedValue(true),
     durdur: jest.fn().mockResolvedValue(undefined),
     durum: jest.fn().mockResolvedValue({ durum: DURUM }),
+    soruyuKapat: jest.fn().mockResolvedValue(undefined),
 });
 const iosKur = () => ({
     rekatYetenek: jest.fn().mockResolvedValue({ sayar: true, yakinlik: true }),
@@ -119,7 +120,7 @@ describe('Android', () => {
         expect(await RekatSayaci.yetenek()).toEqual({ sayar: true, yakinlik: true });
         expect(await RekatSayaci.durum()).toEqual({ durum: DURUM, soru: null });
         const fn = jest.fn();
-        const kabul = { tarih: '2026-01-01', vakit: 'aksam' };
+        const kabul = { tarih: '2026-01-01', vakit: 'aksam', rekat: 3 };
         const birak = RekatSayaci.dinle(fn);
         DeviceEventEmitter.emit('RekatDurumu', { durum: DURUM });
         DeviceEventEmitter.emit('RekatDurumu', { durum: null, kabul });
@@ -128,6 +129,7 @@ describe('Android', () => {
         expect(fn.mock.calls).toEqual([[{ durum: DURUM, soru: null }], [{ durum: null, soru: null, kabul }]]);
         await RekatSayaci.durdur();
         await RekatSayaci.soruyuKapat();
+        expect(m.soruyuKapat).toHaveBeenCalledTimes(1);
         expect(m.durdur).toHaveBeenCalledTimes(1);
     });
     test('sayaç bulunmayan derlemede her çağrı sessizce boş döner', async () => {

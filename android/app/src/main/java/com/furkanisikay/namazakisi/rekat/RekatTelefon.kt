@@ -76,17 +76,24 @@ object RekatTelefon : RekatUygulamasi {
             // Kutu eklenmemiş.
         }
         try {
-            (c.applicationContext as? ReactApplication)?.reactHost?.currentReactContext?.emitDeviceEvent(OLAY_ADI, yuk())
+            (c.applicationContext as? ReactApplication)?.reactHost?.currentReactContext?.emitDeviceEvent(OLAY_ADI, yuk(c))
         } catch (_: Throwable) {
             // Ekran kapalı; açılınca `durum` ile okur.
         }
     }
 
-    /** Sayfaya giden yük: süren sayım ya da son yarım saatte sayılan vakit. */
-    fun yuk(): WritableMap = Arguments.createMap().apply {
+    /** Sayfaya giden yük: süren sayım, cevap bekleyen soru ya da son yarım saatte sayılan vakit. */
+    fun yuk(c: Context): WritableMap = Arguments.createMap().apply {
         putMap("durum", haritala(RekatServisi.durum))
+        RekatServisi.soru?.takeIf { !kilindiMi(c, it.tarih, it.vakit) }?.let {
+            putMap("soru", Arguments.createMap().apply { putInt("rekat", it.rekat); putString("tarih", it.tarih); putString("vakit", it.vakit) })
+        }
         kabul?.takeIf { System.currentTimeMillis() - it.first < 1_800_000 }?.let { (_, tarih, vakit) ->
-            putMap("kabul", Arguments.createMap().apply { putString("tarih", tarih); putString("vakit", vakit) })
+            putMap("kabul", Arguments.createMap().apply {
+                putString("tarih", tarih)
+                putString("vakit", vakit)
+                putInt("rekat", RekatDeposu.plan(c)?.bolumler(tarih, vakit)?.firstOrNull { it.farz }?.rekat ?: 0)
+            })
         }
     }
 
@@ -125,7 +132,7 @@ class RekatKutusuServisi : TileService() {
         if (Build.VERSION.SDK_INT >= 29) {
             k.subtitle = when {
                 d == null || plan == null -> null
-                d.sayiyor -> plan.metin("rekat", d.vakit, d.rekat)
+                d.sayiyor -> plan.sayimMetni(d.vakit, d.rekat, d.beklenen, d.farz)
                 else -> plan.metin("bekliyor", d.vakit)
             }
         }
@@ -169,7 +176,14 @@ class RekatModulu(private val rc: ReactApplicationContext) : ReactContextBaseJav
     }
 
     @ReactMethod
-    fun durum(p: Promise) = p.resolve(RekatTelefon.yuk())
+    fun durum(p: Promise) = p.resolve(RekatTelefon.yuk(rc))
+
+    @ReactMethod
+    fun soruyuKapat(p: Promise) {
+        RekatServisi.soruyuKapat(rc)
+        RekatTelefon.durumDegisti(rc)
+        p.resolve(null)
+    }
 
     @ReactMethod fun addListener(ad: String) = Unit
     @ReactMethod fun removeListeners(n: Double) = Unit

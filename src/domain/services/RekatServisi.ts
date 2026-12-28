@@ -40,7 +40,7 @@ export interface RekatDurumu {
     farz: boolean;
 }
 
-/** Eksik ya da fazla sayılan namazın sorusu (iPhone; Android bildirimle sorar). */
+/** Eksik ya da fazla sayılan namazın sorusu. */
 export interface RekatSorusu {
     rekat: number;
     tarih: string;
@@ -51,7 +51,7 @@ export interface RekatYuku {
     durum: RekatDurumu | null;
     soru: RekatSorusu | null;
     /** Az önce sayılıp işaretlenen vakit: sayfa sonucu gösterir. */
-    kabul?: { tarih: string; vakit: RekatVakti };
+    kabul?: { tarih: string; vakit: RekatVakti; /** Farzın rekât sayısı. */ rekat: number };
 }
 
 interface AndroidKoprusu {
@@ -60,12 +60,12 @@ interface AndroidKoprusu {
     basla(): Promise<boolean>;
     durdur(): Promise<void>;
     durum(): Promise<unknown>;
+    soruyuKapat(): Promise<void>;
 }
 
 interface RekatKoprusu extends Omit<AndroidKoprusu, 'durum'> {
     durum(): Promise<RekatYuku>;
     dinle(fn: (y: RekatYuku) => void): { remove(): void };
-    soruyuKapat(): Promise<void>;
 }
 
 const yukle = (y: unknown): RekatYuku => {
@@ -85,7 +85,7 @@ function androidKoprusu(): RekatKoprusu | null {
         durdur: () => m.durdur(),
         durum: async () => yukle(await m.durum()),
         dinle: (fn) => DeviceEventEmitter.addListener('RekatDurumu', (y: unknown) => fn(yukle(y))),
-        soruyuKapat: async () => undefined,
+        soruyuKapat: () => m.soruyuKapat(),
     };
 }
 

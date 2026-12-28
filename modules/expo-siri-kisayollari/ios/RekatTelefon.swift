@@ -211,8 +211,12 @@ final class RekatTelefon: NSObject {
                 "rekat": o.rekat, "beklenen": o.beklenen, "farz": o.farzda,
             ] as [String: Any]
         }
-        if let soru { y["soru"] = soru }
-        if let kabul, Date().timeIntervalSince(kabul.an) < 1800 { y["kabul"] = ["tarih": kabul.tarih, "vakit": kabul.vakit] }
+        if let soru, let t = soru["tarih"] as? String, let v = soru["vakit"] as? String,
+           SiriDeposu.varsayilan.kilinanlar()[t]?.contains(v == "imsak" ? "sabah" : v) != true { y["soru"] = soru }
+        if let kabul, Date().timeIntervalSince(kabul.an) < 1800 {
+            let farz = plan?.bolumler(tarih: kabul.tarih, vakit: kabul.vakit).first { $0.farz }?.rekat ?? 0
+            y["kabul"] = ["tarih": kabul.tarih, "vakit": kabul.vakit, "rekat": farz] as [String: Any]
+        }
         return y
     }
 

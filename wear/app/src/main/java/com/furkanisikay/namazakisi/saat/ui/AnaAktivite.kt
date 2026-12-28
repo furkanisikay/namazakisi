@@ -182,7 +182,7 @@ class AnaAktivite : ComponentActivity() {
                 val d = rekatDurumu
                 when {
                     d == null -> p.metin("say").takeIf { yuk?.let { y -> VakitHesabi.sayilanAn(y, simdi) }?.mod == KalanSure.Mod.CIKIS }
-                    d.sayiyor -> p.metin("rekat", d.vakit, d.rekat)
+                    d.sayiyor -> p.sayimMetni(d.vakit, d.rekat, d.beklenen, d.farz)
                     else -> p.metin(if (d.otomatik) "bekliyor" else "tekbir", d.vakit)
                 }
             }?.ifEmpty { null }

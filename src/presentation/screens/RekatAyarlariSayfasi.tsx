@@ -85,12 +85,20 @@ export const RekatAyarlariSayfasi: React.FC<Ozellikler> = ({ route, navigation }
                 ) : null}
 
                 <View style={kart}>
-                    <RekatSahnesi rekat={durum ? durum.rekat : null} beklenen={durum?.beklenen} />
+                    <RekatSahnesi rekat={durum ? durum.rekat : null} beklenen={durum?.beklenen} sonuc={durum ? undefined : kabul?.rekat} />
                     {ortam.sayar ? (
                         <>
                             <View accessibilityLiveRegion="polite" style={{ marginTop: 16, marginBottom: 14 }}>
                                 {durum?.sayiyor ? (
-                                    <Text style={[styles.rekat, { color: renkler.metin }]}>{bicim(sayfa.rekat, { n: durum.rekat })}</Text>
+                                    <>
+                                        {/* Sünnetler de sayılıyorsa hangisinde olduğu yazar; farz dışında üç rekâtlı tek namaz vitirdir. */}
+                                        {ayarlar.sunnet ? (
+                                            <Text style={[styles.bolum, { color: renkler.birincil }]}>
+                                                {durum.farz ? sayfa.bolum.farz : durum.beklenen === 3 ? s.kaza.adlar.vitir : sayfa.bolum.sunnet}
+                                            </Text>
+                                        ) : null}
+                                        <Text style={[styles.rekat, { color: renkler.metin }]}>{bicim(sayfa.rekat, { n: durum.rekat })}</Text>
+                                    </>
                                 ) : !durum && kabul ? (
                                     <>
                                         <Text style={[styles.dua, { color: renkler.metin }]}>{kabulDuasi(kabul.tarih, kabul.vakit)}</Text>
@@ -188,6 +196,7 @@ const styles = StyleSheet.create({
     dugme: { minHeight: 52, borderRadius: 16, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', paddingHorizontal: 16 },
     baslik: { fontSize: 18, fontWeight: '700', marginBottom: 4 },
     rekat: { fontSize: 34, fontWeight: '800', textAlign: 'center' },
+    bolum: { fontSize: 18, fontWeight: '700', textAlign: 'center' },
     dua: { fontSize: 24, fontWeight: '800', textAlign: 'center', marginBottom: 2 },
     aciklama: { fontSize: 14, lineHeight: 20 },
     not: { fontSize: 12, lineHeight: 17, textAlign: 'center', marginTop: 10 },

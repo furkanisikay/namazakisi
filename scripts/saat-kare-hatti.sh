@@ -131,6 +131,7 @@ bul_ve_dokun() {
       # Yuvarlak ekranda alt kenardaki satir kirpiktir; ortaya gelsin.
       if [ "$yy" -gt $((Y * 3 / 4)) ]; then yukari_kaydir; continue; fi
       echo "dokunma ($desen): $xy"
+      [ -z "${2:-}" ] || kare "$2" 0 || true
       adb shell input tap $xy
       return 0
     fi
@@ -354,7 +355,7 @@ for _ in 1 2 3 4 5; do
 done
 echo "rekat saati: $(adb shell date +%H:%M | tr -d '\r')"
 ana_ac
-if bul_ve_dokun 'Rekât say'; then
+if bul_ve_dokun 'Rekât say' 11-rekat-say; then
   kare 11-rekat-bekliyor 3 || true
   node scripts/rekat-emulator-besle.js bilek-3-2 "$CIKIS/11-rekat" || echo "UYARI: rekat kaydi oynatilamadi"
   kare 11-rekat-bitti 1 || true

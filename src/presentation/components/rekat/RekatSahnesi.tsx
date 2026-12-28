@@ -2,7 +2,8 @@
  * Rekât sayma sahnesi: seccadesinde duran kişi, cebindeki telefon ve titreşim halkaları.
  * Altındaki dört kutu kuralı sözsüz anlatır: birinci rekâtta bir, ikincide iki… titreşim.
  *
- * Sayım yokken sahne sırayla dört rekâtı oynatır; sayım sürerken yalnız gelinen rekât yanar.
+ * Sayım yokken sahne sırayla dört rekâtı oynatır; sürerken geçilenler dolar, gelinen çerçevelenir;
+ * bitince kılınan farzın kutuları yanık durur.
  * Döngü kapısı `hareket/dongu.ts`; yalnız ölçek/opaklık, native sürücü. Dinlenme pozu eksiksiz.
  */
 import * as React from 'react';
@@ -23,11 +24,13 @@ export interface RekatSahnesiProps {
     rekat: number | null;
     /** Namazın rekât sayısı (sayım sürerken). */
     beklenen?: number;
+    /** Az önce kılınan farzın rekât sayısı: kutuları yanık durur, sahne oynamaz. */
+    sonuc?: number;
 }
 
-export const RekatSahnesi: React.FC<RekatSahnesiProps> = ({ rekat, beklenen = 4 }) => {
+export const RekatSahnesi: React.FC<RekatSahnesiProps> = ({ rekat, beklenen = 4, sonuc }) => {
     const renkler = useRenkler();
-    const acik = useDonguAcik() && rekat === null;
+    const acik = useDonguAcik() && rekat === null && !sonuc;
     const halka = React.useRef(new Animated.Value(0.5)).current;
     const kutu = React.useRef(KUTULAR.map(() => new Animated.Value(1))).current;
 
@@ -56,7 +59,7 @@ export const RekatSahnesi: React.FC<RekatSahnesiProps> = ({ rekat, beklenen = 4 
     );
 
     const { birincil, metinIkincil, arkaplan, sinir } = renkler;
-    const kutular = rekat === null ? KUTULAR : KUTULAR.slice(0, Math.max(1, Math.min(4, Math.max(beklenen, rekat))));
+    const kutular = rekat === null ? KUTULAR.slice(0, sonuc || 4) : KUTULAR.slice(0, Math.max(1, Math.min(4, Math.max(beklenen, rekat))));
 
     return (
         <View importantForAccessibility="no-hide-descendants" accessibilityElementsHidden style={{ alignItems: 'center' }}>
@@ -105,7 +108,9 @@ export const RekatSahnesi: React.FC<RekatSahnesiProps> = ({ rekat, beklenen = 4 
             </View>
             <View style={{ flexDirection: 'row', marginTop: 10 }}>
                 {kutular.map((n, i) => {
-                    const yanik = rekat === null || n === Math.min(rekat, 4);
+                    const simdiki = rekat === null || n === Math.min(rekat, 4);
+                    // Geçilen rekâtlar dolu kalır, yalnız gelinenin çerçevesi yanar.
+                    const yanik = simdiki || n < (rekat ?? 0);
                     return (
                         <Animated.View
                             key={n}
@@ -118,7 +123,7 @@ export const RekatSahnesi: React.FC<RekatSahnesiProps> = ({ rekat, beklenen = 4 
                                 alignItems: 'center',
                                 backgroundColor: yanik ? birincil + '20' : arkaplan,
                                 borderWidth: 1,
-                                borderColor: yanik ? birincil : sinir,
+                                borderColor: simdiki ? birincil : sinir,
                                 // Hep bağlı kalır: sabit 1'e geçince native sürücünün son solukluğu ekranda kalıyordu.
                                 opacity: kutu[i],
                             }}

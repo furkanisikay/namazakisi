@@ -39,6 +39,18 @@ class RekatPlaniTest {
     fun `metin plandan gelir`() = assertEquals("Öğle: 3. rekât", plan().metin("rekat", "ogle", 3))
 
     @Test
+    fun `sunnetler de sayiliyorsa hangi namaz oldugu yazar`() {
+        assertEquals("Öğle: 2. rekât", plan().sayimMetni("ogle", 2, 4, true))
+        val tam = RekatPlani.coz("""{"sunnet":true,"m":{"rekat":"{n}. rekât","farz":"Farz","sunnet":"Sünnet","vitir":"Vitir"}}""")!!
+        assertEquals(
+            listOf("Farz: 1. rekât", "Sünnet: 1. rekât", "Vitir: 1. rekât"),
+            listOf(4 to true, 2 to false, 3 to false).map { (n, farz) -> tam.sayimMetni("yatsi", 1, n, farz) },
+        )
+        // Eski telefonun planında bölüm adı yoktur.
+        assertEquals("1. rekât", RekatPlani.coz("""{"sunnet":true,"m":{"rekat":"{n}. rekât"}}""")!!.sayimMetni("yatsi", 1, 4, true))
+    }
+
+    @Test
     fun `ayri obeklerle gelen iki akis zaman sirasiyla eslesir ve seyreltilir`() {
         val gelen = ArrayList<List<Double>>()
         val e = OrnekEslestirici { dt, ax, _, _, wx, _, _ -> gelen.add(listOf(dt, ax, wx)) }

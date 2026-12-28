@@ -386,6 +386,13 @@ public struct RekatPlani: Decodable {
             .replacingOccurrences(of: "{n}", with: yerelRakam(n))
     }
 
+    /// Gelinen rekat; sunnetler de sayiliyorsa basinda hangi namaz oldugu yazar (Kotlin `sayimMetni`).
+    public func sayimMetni(vakit kod: String, rekat: Int, beklenen: Int, farz: Bool) -> String {
+        // Farz disinda uc rekatli tek namaz vitirdir.
+        let ad = sunnet ? metin(farz ? "farz" : beklenen == 3 ? "vitir" : "sunnet") : ""
+        return (ad.isEmpty ? "" : "\(ad): ") + metin("rekat", vakit: kod, n: rekat)
+    }
+
     private func yerelRakam(_ n: Int) -> String {
         guard let taban = sifir?.unicodeScalars.first?.value else { return String(n) }
         return String(String.UnicodeScalarView(String(n).unicodeScalars.compactMap { Unicode.Scalar(taban + $0.value - 48) }))
