@@ -1,6 +1,7 @@
 package com.furkanisikay.namazakisi.saat.ui
 
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -27,6 +28,7 @@ import androidx.wear.compose.foundation.lazy.TransformingLazyColumn
 import androidx.wear.compose.foundation.lazy.items
 import androidx.wear.compose.foundation.lazy.rememberTransformingLazyColumnState
 import androidx.wear.compose.material3.AppScaffold
+import androidx.wear.compose.material3.Button
 import androidx.wear.compose.material3.ButtonDefaults
 import androidx.wear.compose.material3.CompactButton
 import androidx.wear.compose.material3.Icon
@@ -323,12 +325,14 @@ fun AnaEkran(
 /** Rekât sayma: dokununca başlar, sürerken aynı düğme durdurur. */
 @Composable
 private fun RekatSatiri(metin: String, suruyor: Boolean, onDokun: () -> Unit) {
-    CompactButton(
-        onClick = onDokun,
-        colors = if (suruyor) ButtonDefaults.buttonColors() else ButtonDefaults.filledTonalButtonColors(),
-        icon = { DugmeIkonu(R.drawable.ic_rekat) },
-        label = { Text(yerelRakam(metin)) },
-    )
+    val renkler = if (suruyor) ButtonDefaults.buttonColors() else ButtonDefaults.filledTonalButtonColors()
+    val ikon: @Composable BoxScope.() -> Unit = { DugmeIkonu(R.drawable.ic_rekat) }
+    // Küçük düğme tek satırdır; "Namaza durmanız bekleniyor" gibi uzun metin orada kesilir.
+    if (metin.length > 14) {
+        Button(onClick = onDokun, colors = renkler, icon = ikon, label = { Text(yerelRakam(metin), maxLines = 2) })
+    } else {
+        CompactButton(onClick = onDokun, colors = renkler, icon = ikon, label = { Text(yerelRakam(metin)) })
+    }
 }
 
 /**
