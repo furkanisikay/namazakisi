@@ -444,8 +444,11 @@ async function sahurdaAc(dk) {
             // Son acik sayfada kalir: uygulamanin durdugu, altinda bos yer olan ikinci sayfa.
             s.idb('ui', 'button', 'HOME');
             await bekle(3000);
-            basTut(220, 700);
-            await bekle(2500);
+            // Acilistan sonraki ilk uzun basis bazen yutulur.
+            for (let i = 0; i < 4 && !yaziBul(/^(Edit|Düzenle)$/i); i++) {
+                basTut(220, 700);
+                await bekle(2500);
+            }
             const adim = async (kalip, ad) => {
                 let yer = null;
                 for (let i = 0; i < 4 && !yer; i++) {
