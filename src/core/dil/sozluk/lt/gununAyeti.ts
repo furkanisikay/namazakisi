@@ -25,6 +25,13 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     mealYok: 'Šia kalba vertimo dar nėra; rodomas arabiškas tekstas.',
     tanzilBaglanti: 'Arabiškas tekstas: Tanzil Project (tanzil.net)',
   },
+  siklik: {
+    baslik: 'Kaip dažnai keičiasi ajatas',
+    gunluk: 'Kartą per dieną',
+    oncekiler: 'Ankstesni ajatai',
+    iosNot:
+      'Valdiklis keičiasi pats. Kad per dieną keistųsi ir ekrano fonas, „Sparčiuosiuose klavišuose“ galite pridėti daugiau automatizacijų norimu laiku.',
+  },
   ayar: {
     widgetBolum: 'Valdiklis',
     widgetEkleyin: 'Pridėkite valdiklį prie pagrindinio ekrano',
@@ -32,7 +39,7 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     widgetEkleyinAciklamaIos: 'Ilgai paspauskite tuščią vietą pagrindiniame ekrane, Redaguoti, Pridėti valdiklį, Namaz Akışı',
     widgetEkleDugme: 'Pridėti prie pagrindinio ekrano',
     duvarBolum: 'Ekrano fonas',
-    duvarAnahtar: 'Keisti kiekvieną dieną',
+    duvarAnahtar: 'Keisti automatiškai',
     duvarAcikOzet: 'Įjungta · atnaujinama kasdien Fajr metu',
     duvarKapaliOzet: 'Išjungta',
     yer: 'Kur',

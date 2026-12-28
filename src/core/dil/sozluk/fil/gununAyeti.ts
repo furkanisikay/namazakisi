@@ -25,6 +25,13 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     mealYok: 'Wala pang salin sa wikang ito; ang tekstong Arabe ang ipinapakita.',
     tanzilBaglanti: 'Tekstong Arabe: Tanzil Project (tanzil.net)',
   },
+  siklik: {
+    baslik: 'Gaano kadalas magpalit ang talata',
+    gunluk: 'Isang beses sa isang araw',
+    oncekiler: 'Mga nakaraang talata',
+    iosNot:
+      'Kusang nagbabago ang widget. Para magbago rin ang wallpaper sa buong araw, maaari kayong magdagdag ng iba pang automation sa Shortcuts sa mga oras na gusto ninyo.',
+  },
   ayar: {
     widgetBolum: 'Widget',
     widgetEkleyin: 'Magdagdag ng widget sa home screen',
@@ -32,7 +39,7 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     widgetEkleyinAciklamaIos: 'Pindutin nang matagal ang bakanteng puwesto sa Home Screen, Edit, Add Widget, Namaz Akışı',
     widgetEkleDugme: 'Idagdag sa home screen',
     duvarBolum: 'Wallpaper',
-    duvarAnahtar: 'Palitan ito araw-araw',
+    duvarAnahtar: 'Awtomatikong magpalit',
     duvarAcikOzet: 'Naka-on · nire-refresh araw-araw sa Fajr',
     duvarKapaliOzet: 'Naka-off',
     yer: 'Saan',

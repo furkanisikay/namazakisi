@@ -343,9 +343,9 @@ export type DuvarPlatformu = 'android' | 'ios';
 
 /** Yazının girebileceği dikey bantlar [üst, alt] (ekran kesri), yukarıdan aşağı. */
 export const IZINLI_BANTLAR: Readonly<Record<DuvarPlatformu, Readonly<Record<DuvarEkrani, readonly (readonly [number, number])[]>>>> = {
-  // Android 14+ büyük kilit saati bildirim yokken ~%28–%62; kilit simgesi ~%84'ten başlar
-  // (emülatör karesi 66). Saatin üstündeki ince şerit de kullanılabilir.
-  android: { kilit: [[0.08, 0.26], [0.64, 0.84]], ana: [[0.07, 0.88]] },
+  // Android 14+ büyük kilit saati bildirim yokken ~%28–%62; kilit simgesi ekranda ~%86'dan başlar,
+  // telefon duvar kâğıdını ~%8 büyüttüğü için görselde alt sınır 0,825'tir (emülatör karesi 72); alt bant üsttekinden geniş kalmalı.
+  android: { kilit: [[0.08, 0.26], [0.64, 0.825]], ana: [[0.07, 0.88]] },
   // iPhone saati üstte (~%8–%32), fener/kamera ~%86'dan başlar.
   ios: { kilit: [[0.34, 0.85]], ana: [[0.07, 0.86]] },
 };
@@ -372,7 +372,7 @@ export const VARSAYILAN_SAAT_ALANI: Readonly<Record<DuvarPlatformu, SaatAlani>> 
 
 /** Kilit ekranında yazının dış sınırları (üstte durum çubuğu/tarih, altta kilit simgesi/fener). */
 export const KILIT_DIS_SINIR: Readonly<Record<DuvarPlatformu, SaatAlani>> = {
-  android: [0.08, 0.84],
+  android: [0.08, 0.825],
   ios: [0.08, 0.85],
 };
 

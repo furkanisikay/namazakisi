@@ -596,6 +596,12 @@ if let ayet = GununAyetiKarari.coz(ayetHam) {
     esitMi(GununAyetiKarari.gecerliKayit(ayet.plan, simdiMs: 500)?.ref, "94:6", "ayet: hicbiri baslamadiysa ilk kayit")
     esitMi(GununAyetiKarari.gecerliKayit([], simdiMs: 500)?.ref, nil, "ayet: bos plan → nil")
     esitMi(refler(GununAyetiKarari.girdiler(ayet.plan, simdiMs: 1500)), ["1500=94:6", "2000=13:28", "3000=2:286"], "ayet: simdiki + gelecek girdiler")
+    let saatlik = (0..<170).map { i in
+        GununAyetiKaydi(gun: "2026-12-28", baslangicMs: Int64(i) * 3_600_000, ref: "2:\(i)", ar: "x", meal: nil, kisaKunye: "x", mealKaynagi: nil)
+    }
+    let saatlikGirdiler = GununAyetiKarari.girdiler(saatlik, simdiMs: 10 * 3_600_000 + 5)
+    esitMi(saatlikGirdiler.count, 48, "ayet: saatlik planda girdi sayisi sinirli")
+    esitMi(saatlikGirdiler.last?.kayit.ref, "2:57", "ayet: saatlik girdiler ardisik, en yakindan")
     esitMi(refler(GununAyetiKarari.girdiler(ayet.plan, simdiMs: 99_999)), ["99999=2:286"], "ayet: plan bitti → tek girdi")
     esitMi(refler(GununAyetiKarari.girdiler(ayet.plan, simdiMs: 500)), ["500=94:6", "2000=13:28", "3000=2:286"], "ayet: erken → ilk kayit tekrarlanmaz")
     esitMi(

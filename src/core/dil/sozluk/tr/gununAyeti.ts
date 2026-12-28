@@ -33,6 +33,14 @@ export const gununAyeti = {
     mealYok: 'Bu dilde meal henüz yok; Arapça metin gösteriliyor.',
     tanzilBaglanti: 'Arapça metin: Tanzil Projesi (tanzil.net)',
   },
+  /** Ayetin değişme sıklığı (`core/icerik/gununAyeti.ts`); saatler `sure.saat`, vakitler `cami.herVakitBaslik`. */
+  siklik: {
+    baslik: 'Ayet ne sıklıkta değişsin',
+    gunluk: 'Günde bir',
+    oncekiler: 'Önceki ayetler',
+    iosNot:
+      'Widget kendiliğinden değişir. Duvar kâğıdı da gün içinde değişsin isterseniz Kısayollar\'a istediğiniz saatlerde ek otomasyonlar ekleyebilirsiniz.',
+  },
   ayar: {
     widgetBolum: 'Widget',
     widgetEkleyin: 'Ana ekrana widget ekleyin',
@@ -40,7 +48,7 @@ export const gununAyeti = {
     widgetEkleyinAciklamaIos: 'Ana ekranda boş bir yere uzun basın, Düzenle, Widget ekle, Namaz Akışı',
     widgetEkleDugme: 'Ana ekrana ekleyin',
     duvarBolum: 'Duvar kâğıdı',
-    duvarAnahtar: 'Her gün değiştirin',
+    duvarAnahtar: 'Kendiliğinden değişsin',
     duvarAcikOzet: 'Açık · her gün imsakta yenilenir',
     duvarKapaliOzet: 'Kapalı',
     yer: 'Nerede',

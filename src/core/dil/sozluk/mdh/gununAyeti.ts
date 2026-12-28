@@ -25,6 +25,13 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     mealYok: 'Da pan salin sa basa ini; su sulat a Arab i ipailay.',
     tanzilBaglanti: 'Sulat a Arab: Tanzil Project (tanzil.net)',
   },
+  siklik: {
+    baslik: 'Kapila mailay su ayat',
+    gunluk: 'Makaisa sa uman gay',
+    oncekiler: 'Manga ayat a nalipus',
+    iosNot:
+      'Su widget na pembalu-balui sa kandin. Amay ka kiugan nu a mailay bun su wallpaper sa ngaludan na gay, makadtalu kanu a manga automation sa Shortcuts kanu manga uras a kiugan nu.',
+  },
   ayar: {
     widgetBolum: 'Widget',
     widgetEkleyin: 'Isama su widget sa home screen nu',
@@ -32,7 +39,7 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     widgetEkleyinAciklamaIos: 'I-long press su da isi a lugar sa Home Screen nu, Edit, Add Widget, Namaz Akışı',
     widgetEkleDugme: 'Isama sa home screen',
     duvarBolum: 'Wallpaper',
-    duvarAnahtar: 'Ilisan uman gay',
+    duvarAnahtar: 'Mailay sa kandin',
     duvarAcikOzet: 'Naka-on · pedilisan uman gay sa Subuh',
     duvarKapaliOzet: 'Naka-off',
     yer: 'Endaw',

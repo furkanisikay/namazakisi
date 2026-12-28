@@ -25,6 +25,13 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     mealYok: 'Chưa có bản dịch bằng ngôn ngữ này; văn bản Ả Rập được hiển thị.',
     tanzilBaglanti: 'Văn bản Ả Rập: Tanzil Project (tanzil.net)',
   },
+  siklik: {
+    baslik: 'Câu Kinh đổi bao lâu một lần',
+    gunluk: 'Mỗi ngày một lần',
+    oncekiler: 'Các câu Kinh trước',
+    iosNot:
+      'Widget tự thay đổi. Để hình nền cũng đổi trong ngày, bạn có thể thêm tự động hóa trong Phím tắt vào những giờ bạn muốn.',
+  },
   ayar: {
     widgetBolum: 'Tiện ích',
     widgetEkleyin: 'Thêm tiện ích vào màn hình chính',
@@ -32,7 +39,7 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     widgetEkleyinAciklamaIos: 'Nhấn giữ một chỗ trống trên Màn hình chính, Sửa, Thêm tiện ích, Namaz Akışı',
     widgetEkleDugme: 'Thêm vào màn hình chính',
     duvarBolum: 'Hình nền',
-    duvarAnahtar: 'Đổi mỗi ngày',
+    duvarAnahtar: 'Tự động đổi',
     duvarAcikOzet: 'Bật · làm mới mỗi ngày vào giờ Fajr',
     duvarKapaliOzet: 'Tắt',
     yer: 'Vị trí',

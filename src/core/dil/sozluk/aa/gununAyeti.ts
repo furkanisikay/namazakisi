@@ -25,6 +25,13 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     mealYok: 'Ama afal hanna korissa mali; Qarab maxco ubbulta.',
     tanzilBaglanti: 'Qarab maxco: Tanzil Project (tanzil.net)',
   },
+  siklik: {
+    baslik: 'Aayat makina adda korisa',
+    gunluk: 'Ayrol inkitto',
+    oncekiler: 'Duma aayooya',
+    iosNot:
+      'Widget isih isi korisa. Ayro addal wallpaper korisittuh, Shortcutsil faxxa wakti gide automation osissam dudda.',
+  },
   ayar: {
     widgetBolum: 'Widget',
     widgetEkleyin: 'Qimbiso foocal widget ossa',
@@ -32,7 +39,7 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     widgetEkleyinAciklamaIos: 'Qimbiso foocal maaqo le arac waaqa xagisa, Edit, Add Widget, Namaz Akışı',
     widgetEkleDugme: 'Qimbiso foocal ossa',
     duvarBolum: 'Fooca suura',
-    duvarAnahtar: 'Ayro ayro korisa',
+    duvarAnahtar: 'Isih isi korisa',
     duvarAcikOzet: 'Faka · ayro ayro Subcil qusbisimta',
     duvarKapaliOzet: 'Alifime',
     yer: 'Arac',

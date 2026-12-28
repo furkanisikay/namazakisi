@@ -59,13 +59,13 @@ describe('duvarYazisiYeri / surukleMerkezi', () => {
     const ust = surukleMerkezi(0.4, 0.1, 'android', 'kilit', null).merkez;
     expect(ust).toBeCloseTo(0.21, 5); // üst bant [0.08, 0.26]: blok 0.16–0.26
     const alt = surukleMerkezi(0.5, 0.1, 'android', 'kilit', null).merkez;
-    expect(alt).toBeCloseTo(0.69, 5); // alt bant [0.64, 0.84]: blok 0.64–0.74
+    expect(alt).toBeCloseTo(0.69, 5); // alt bant [0.64, 0.825]: blok 0.64–0.74
   });
 
   it('hiçbir banda sığmayan blok en geniş banda oturur ve küçülür', () => {
     const yer = duvarYazisiYeri(0.5, 0.4, 'android', 'kilit', null);
     expect(yer.ust).toBeCloseTo(0.64, 5);
-    expect(yer.kucultme).toBeCloseTo(0.5, 5);
+    expect(yer.kucultme).toBeCloseTo(0.4625, 5);
     expect(bantIcinde(yer.ust, yer.ust + 0.4 * yer.kucultme, 'android', 'kilit')).toBe(true);
   });
 
@@ -79,7 +79,7 @@ describe('duvarYazisiYeri / surukleMerkezi', () => {
     expect(yasakBolgeler('android', 'kilit', null)).toEqual([
       [0, 0.08],
       [0.26, 0.64],
-      [0.84, 1],
+      [0.825, 1],
     ]);
     expect(yasakBolgeler('ios', 'kilit', null)).toEqual([
       [0, 0.34],
@@ -108,7 +108,7 @@ describe('kilit ekranı saat alanı (ölçülen/elle ayarlanan)', () => {
     expect(yasakBolgeler('android', 'kilit', ALAN)).toEqual([
       [0, 0.08],
       [0.3, 0.5],
-      [0.84, 1],
+      [0.825, 1],
     ]);
     expect(yasakBolgeler('ios', 'kilit', [0.1, 0.42])).toEqual([
       [0, 0.42],

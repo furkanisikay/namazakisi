@@ -28,6 +28,13 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     mealYok: 'Nie ma jeszcze przekładu na język polski, dlatego pokazywany jest tekst arabski.',
     tanzilBaglanti: 'Tekst arabski: Tanzil Project (tanzil.net)',
   },
+  siklik: {
+    baslik: 'Jak często zmienia się werset',
+    gunluk: 'Raz dziennie',
+    oncekiler: 'Poprzednie wersety',
+    iosNot:
+      'Widżet zmienia się sam. Aby w ciągu dnia zmieniała się także tapeta, możesz dodać w Skrótach kolejne automatyzacje o wybranych porach.',
+  },
   ayar: {
     widgetBolum: 'Widżet',
     widgetEkleyin: 'Dodaj widżet do ekranu głównego',
@@ -35,7 +42,7 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     widgetEkleyinAciklamaIos: 'Przytrzymaj puste miejsce na ekranie początkowym, Edycja, Dodaj widżet, Namaz Akışı',
     widgetEkleDugme: 'Dodaj do ekranu głównego',
     duvarBolum: 'Tapeta',
-    duvarAnahtar: 'Zmieniaj codziennie',
+    duvarAnahtar: 'Zmieniaj automatycznie',
     duvarAcikOzet: 'Wł. · odświeżana codziennie o Fadżr',
     duvarKapaliOzet: 'Wył.',
     yer: 'Gdzie',

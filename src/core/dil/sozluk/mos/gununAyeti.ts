@@ -24,6 +24,13 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     mealYok: 'Lebgr nan ka be goam-kãngã pʋgẽ ye; b wilgda Arab gʋlsgã.',
     tanzilBaglanti: 'Arab gʋlsgo: Tanzil Project (tanzil.net)',
   },
+  siklik: {
+    baslik: 'Aayã toeengr naoor a wãna',
+    gunluk: 'Vugr a yembre',
+    oncekiler: 'Aay-rãmb sẽn looge',
+    iosNot:
+      'Wijeetã toeemda a mens. Sã n yaa tɩ yãmb rat tɩ wallpaper wã me toeem raarã pʋgẽ, y tõe n paasa automation a taab Shortcuts pʋgẽ, wakat ning yãmb sẽn date.',
+  },
   ayar: {
     widgetBolum: 'Widget',
     widgetEkleyin: 'Paas-y widget y sɩngr ekraanã zugu',
@@ -31,7 +38,7 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     widgetEkleyinAciklamaIos: 'Dig-y n kell zĩig sẽn yaa vaalg y sɩngr ekraanã zugu, Edit, Add Widget, Namaz Akışı',
     widgetEkleDugme: 'Paas-y sɩngr ekraanẽ',
     duvarBolum: 'Ekraan-foto',
-    duvarAnahtar: 'Teeg-y-a raar fãa',
+    duvarAnahtar: 'A toeem a mens',
     duvarAcikOzet: 'Pakame · b teegda-a raar fãa Fagir wakatẽ',
     duvarKapaliOzet: 'Pagame',
     yer: 'Zĩiga',

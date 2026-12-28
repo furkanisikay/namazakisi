@@ -25,6 +25,13 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     mealYok: 'Nta busobanuro buraboneka muri uru rurimi; herekanwa inyandiko y’Icarabu.',
     tanzilBaglanti: 'Inyandiko y’Icarabu: Tanzil Project (tanzil.net)',
   },
+  siklik: {
+    baslik: 'Incuro umurongo uhinduka',
+    gunluk: 'Rimwe ku musi',
+    oncekiler: 'Imirongo iheze',
+    iosNot:
+      'Widget irihindura ubwayo. Kugira n’ishusho y’inyuma ihinduke ku musi, murashobora kwongera ibindi bikorwa vyikora muri Shortcuts ku masaha mushaka.',
+  },
   ayar: {
     widgetBolum: 'Widget',
     widgetEkleyin: 'Mushire widget ku rupapuro nyamukuru',
@@ -32,7 +39,7 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     widgetEkleyinAciklamaIos: 'Mukande igihe kirekire ahantu hatarimwo ikintu ku Rupapuro nyamukuru, Edit, Add Widget, Namaz Akışı',
     widgetEkleDugme: 'Mushire ku rupapuro nyamukuru',
     duvarBolum: 'Ishusho y’inyuma',
-    duvarAnahtar: 'Muyihindure buri musi',
+    duvarAnahtar: 'Bihinduke ubwavyo',
     duvarAcikOzet: 'Irakora · ihindurwa buri musi kuri Fajri',
     duvarKapaliOzet: 'Yazimijwe',
     yer: 'Aho',

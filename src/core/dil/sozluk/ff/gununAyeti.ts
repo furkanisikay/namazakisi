@@ -25,6 +25,13 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     mealYok: 'Alaa firo e ɗemngal ngal haa jooni; binndi Aarabeere ɓannginaama.',
     tanzilBaglanti: 'Binndi Aarabeere: Eɓɓoore Tanzil (tanzil.net)',
   },
+  siklik: {
+    baslik: 'Hono aaya foti waylaade',
+    gunluk: 'Laawol gootol e ñalawma',
+    oncekiler: 'Aayeeje ɓennuɗe',
+    iosNot:
+      'Widget oo waylotoo hoore mum. So on njiɗii nde wallpaper oo kadi waylotoo e nder ñalawma, mbaawon ɓeydude golle ummotooɗe e Shortcuts e waqtuuji ɗi njiɗ-ɗon.',
+  },
   ayar: {
     widgetBolum: 'Widget',
     widgetEkleyin: 'Ɓeydee widget e yaynirde arannde mon',
@@ -32,7 +39,7 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     widgetEkleyinAciklamaIos: 'Dobee ɓooyde e nokku mehiɗo e Yaynirde arannde mon, Edit, Add Widget, Namaz Akışı',
     widgetEkleDugme: 'Ɓeydee e yaynirde arannde',
     duvarBolum: 'Natal yaynirde',
-    duvarAnahtar: 'Waylee ɗum ñalawma kala',
+    duvarAnahtar: 'Waylo hoore mum',
     duvarAcikOzet: 'Huɓɓinaa · hesɗitinee ñalawma kala e subaka',
     duvarKapaliOzet: 'Ñifaa',
     yer: 'Honto',

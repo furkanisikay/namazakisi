@@ -25,6 +25,13 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     mealYok: 'بۇ تىلدا تېخى تەرجىمە يوق؛ ئەرەبچە تېكىست كۆرسىتىلىۋاتىدۇ.',
     tanzilBaglanti: 'ئەرەبچە تېكىست: Tanzil تۈرى (tanzil.net)',
   },
+  siklik: {
+    baslik: 'ئايەت قانچە ۋاقىتتا ئالماشسۇن',
+    gunluk: 'كۈندە بىر قېتىم',
+    oncekiler: 'ئالدىنقى ئايەتلەر',
+    iosNot:
+      'كىچىك قورال ئۆزى ئالمىشىدۇ. تام قەغىزىمۇ كۈن بويى ئالماشسۇن دېسىڭىز، تېزلەتمىلەرگە خالىغان ۋاقىتلاردا قوشۇمچە ئاپتوماتلاشتۇرۇش قوشالايسىز.',
+  },
   ayar: {
     widgetBolum: 'كىچىك قورال',
     widgetEkleyin: 'باش ئېكرانغا كىچىك قورال قوشۇڭ',
@@ -32,7 +39,7 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     widgetEkleyinAciklamaIos: 'باش ئېكراندىكى بوش يەرنى ئۇزۇن بېسىڭ، تەھرىرلەش، كىچىك قورال قوشۇش، Namaz Akışı',
     widgetEkleDugme: 'باش ئېكرانغا قوشۇڭ',
     duvarBolum: 'تام قەغىزى',
-    duvarAnahtar: 'ھەر كۈنى ئالماشتۇرۇڭ',
+    duvarAnahtar: 'ئاپتوماتىك ئالماشسۇن',
     duvarAcikOzet: 'ئوچۇق · ھەر كۈنى بامداتتا يېڭىلىنىدۇ',
     duvarKapaliOzet: 'تاقاق',
     yer: 'قەيەردە',

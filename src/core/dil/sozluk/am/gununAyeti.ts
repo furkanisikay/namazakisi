@@ -24,6 +24,13 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     mealYok: 'በዚህ ቋንቋ ገና ትርጉም የለም፤ የዓረብኛ ጽሑፉ ይታያል።',
     tanzilBaglanti: 'የዓረብኛ ጽሑፍ፦ Tanzil Project (tanzil.net)',
   },
+  siklik: {
+    baslik: 'አንቀጹ በየስንት ጊዜው ይቀየር',
+    gunluk: 'በቀን አንድ ጊዜ',
+    oncekiler: 'ያለፉ አንቀጾች',
+    iosNot:
+      'ዊጄቱ በራሱ ይቀየራል። የግድግዳ ወረቀቱም በቀኑ ውስጥ እንዲቀየር በአቋራጮች ውስጥ በሚፈልጓቸው ሰዓታት ተጨማሪ ራስ-ሰር ተግባሮችን ማከል ይችላሉ።',
+  },
   ayar: {
     widgetBolum: 'ዊጀት',
     widgetEkleyin: 'ወደ መነሻ ገጽዎ ዊጀት ያክሉ',
@@ -31,7 +38,7 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     widgetEkleyinAciklamaIos: 'በመነሻ ገጽዎ ባዶ ቦታ ላይ ረጅም ይጫኑ፣ አርትዕ፣ ዊጀት አክል፣ Namaz Akışı',
     widgetEkleDugme: 'ወደ መነሻ ገጽ አክል',
     duvarBolum: 'የግድግዳ ምስል',
-    duvarAnahtar: 'በየቀኑ ቀይረው',
+    duvarAnahtar: 'በራሱ ይቀየር',
     duvarAcikOzet: 'በርቷል · በየቀኑ በፈጅር ይታደሳል',
     duvarKapaliOzet: 'ጠፍቷል',
     yer: 'የት',
