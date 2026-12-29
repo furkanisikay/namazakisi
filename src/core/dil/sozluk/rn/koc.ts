@@ -23,6 +23,27 @@ export const koc = {
     kur: 'Mucimurire imbere',
     takvim: 'Hisunzwe kalindari yanje',
   },
+  gunKisaliyor: {
+    bildirimBaslik: '{vakit} ubu irangira hakiri kare',
+    bildirimGovde: '{gun}: igihe kirangira {saat}.',
+  },
+  erkenYatsi: {
+    bildirimBaslik: 'Isha kare, Fajri yoroshe',
+    bildirimGovde: 'Inyuma y’amajoro usenga kare, Fajri urayishikako kenshi.',
+    satir: 'Inyuma y’amajoro {gece} ya Isha ya kare, mwavyutse kuri Fajri incuro {sabah}.',
+    ek: 'Buri mugoroba {saat}. Ntiyiza iyo mwamaze gusenga.',
+  },
+  bayramSonrasi: {
+    bildirimBaslik: 'Igitondo kigume ari icawe',
+    bildirimGovde: 'Suhuri yaheze, ejo ndakubyutsa.',
+  },
+  yoklama: {
+    bildirimBaslik: '{vakit} irakurindiriye',
+    kalan: 'Hasigaye {sure}.',
+    alisilan: 'Ukunda gusenga nko kuri {saat}.',
+    ayar: 'Igihe namenyereye kirenze',
+    ayarOzet: 'Icibutsa ca mbere c’iryo sengesho kiza kare',
+  },
   kildimDugmesi: {
     bildirimBaslik: 'Ntukeneye kwugurura app',
     bildirimGovde: 'Umaze gusenga, unfyonde umwanya.',

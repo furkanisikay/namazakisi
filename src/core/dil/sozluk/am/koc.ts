@@ -23,6 +23,27 @@ export const koc = {
     kur: 'ወደፊት ያምጡ',
     takvim: 'በቀን መቁጠሪያዬ መሠረት',
   },
+  gunKisaliyor: {
+    bildirimBaslik: '{vakit} አሁን ቀደም ብሎ ያበቃል',
+    bildirimGovde: '{gun}፦ ሰዓቱ {saat} ያበቃል።',
+  },
+  erkenYatsi: {
+    bildirimBaslik: 'ኢሻ ቀደም፣ ፈጅር ቀላል',
+    bildirimGovde: 'ቀደም ብለህ ከሰገድክባቸው ሌሊቶች በኋላ ፈጅርን ይበልጥ ታገኛለህ።',
+    satir: 'ኢሻን ቀደም ብለው ከሰገዱባቸው {gece} ሌሊቶች በኋላ {sabah} ጊዜ ለፈጅር ተነስተዋል።',
+    ek: 'በየምሽቱ {saat}። ከሰገዱ አይመጣም።',
+  },
+  bayramSonrasi: {
+    bildirimBaslik: 'ንጋቶችህ ይቆዩልህ',
+    bildirimGovde: 'ሱሑር አልቋል፣ ነገ እኔ ላንቃህ።',
+  },
+  yoklama: {
+    bildirimBaslik: '{vakit} እየጠበቀህ ነው',
+    kalan: '{sure} ቀርቷል።',
+    alisilan: 'ብዙ ጊዜ {saat} አካባቢ ትሰግዳለህ።',
+    ayar: 'የለመድኩት ሰዓት ካለፈ',
+    ayarOzet: 'የዚያ ሶላት የመጀመሪያ ማስታወሻ ቀድሞ ይመጣል',
+  },
   kildimDugmesi: {
     bildirimBaslik: 'መተግበሪያውን መክፈት አያስፈልግህም',
     bildirimGovde: 'ከሰገድክ በኋላ ተጭነህ ያዘኝ።',

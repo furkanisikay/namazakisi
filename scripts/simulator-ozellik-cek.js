@@ -22,7 +22,7 @@ const fs = require('fs');
 const path = require('path');
 const { m, sablon } = require('./sozlukKaliplari');
 const { idbOlustur } = require('./simulator-idb');
-const { imsagaKalanYer } = require('./ozellik-tohum-verisi');
+const { imsagaKalanYer, kocCikisi } = require('./ozellik-tohum-verisi');
 
 const cikis = process.argv[2];
 const arg = (ad) => {
@@ -231,19 +231,33 @@ async function sahurdaAc(dk) {
             cek('38-koc-sesli-kuruldu');
         }
         // Simulatorun saati ileri alinamaz: aksam bildirimi elle dusurulur, pencere gercektir.
-        await temizAcilis('kocsabah', ['--boylam', '28.9784']);
+        const cikisAni = kocCikisi();
+        const cikisYazisi = cikisAni.toLocaleString('tr-TR', { weekday: 'long', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Istanbul' });
+        const [cikisGunu, cikisSaati] = cikisYazisi.split(' ');
+        for (const [ad, title, body, veri] of [
+            ['sabah', 'Yarın seni ben kaldırayım mı?', 'Dokun, alarmın kurulsun.', { oneri: 'sabahAlarmi', vakit: 'imsak' }],
+            ['bayram', 'Sabahlar sende kalsın', 'Sahur bitti, yarın seni ben kaldırayım.', { oneri: 'bayramSonrasi', vakit: 'imsak' }],
+            ['gun', 'İkindi artık daha erken bitiyor', `${cikisGunu} vaktin sonu ${cikisSaati}.`, { oneri: 'gunKisaliyor', vakit: 'ikindi', ek: { cikis: cikisAni.getTime() } }],
+            ['yatsi', 'Yatsı erken, sabah kolay', 'Erken kıldığın gecelerin sabahı daha dolu.', { oneri: 'erkenYatsi', vakit: 'yatsi', ek: { esikDk: 1380, gece: 18, sabah: 18 } }],
+        ]) {
+            await temizAcilis('kocsabah', ['--boylam', '28.9784']);
+            s.idb('ui', 'button', 'HOME');
+            await bekle(2000);
+            const yuk = path.join(cikis, 'agac', `koc-${ad}.json`);
+            fs.writeFileSync(yuk, JSON.stringify({ aps: { alert: { title, body }, sound: 'default' }, body: { tip: 'koc_oneri', ...veri } }));
+            s.simctl('push', UDID || 'booted', BUNDLE, yuk);
+            const yer = await bildirimiBekle(new RegExp(title.replace('?', '\\?'), 'i'), 30000, `koc ${ad}`);
+            cek(`38-koc-${ad}-serit`);
+            if (yer) s.idb('ui', 'tap', ...yer);
+            await bekle(9000);
+            cek(`38-koc-${ad}-pencere`);
+        }
+        // Yoklama gercektir: ogle 39 dk once giren yerde bildirim 42. dakikada duser.
+        await temizAcilis('kocyoklama', ['--boylam', String(imsagaKalanYer(-39, 'dhuhr').lng)]);
+        await bekle(5000);
         s.idb('ui', 'button', 'HOME');
-        await bekle(2000);
-        const yuk = path.join(cikis, 'agac', 'koc-sabah.json');
-        fs.writeFileSync(yuk, JSON.stringify({
-            aps: { alert: { title: 'Yarın seni ben kaldırayım mı?', body: 'Dokun, alarmın kurulsun.' }, sound: 'default' },
-            body: { tip: 'koc_oneri', oneri: 'sabahAlarmi', vakit: 'imsak' },
-        }));
-        s.simctl('push', UDID || 'booted', BUNDLE, yuk);
-        const sabah = await bildirimiBekle(/seni ben/i, 30000, 'koc sabah');
-        if (sabah) s.idb('ui', 'tap', ...sabah);
-        await bekle(9000);
-        cek('38-koc-sabah-pencere');
+        await bildirimiBekle(/seni bekliyor/i, 6 * 60000, 'koc yoklama');
+        cek('38-koc-yoklama-serit');
         await temizAcilis('kockutu', ['--boylam', '28.9784']);
         await ayarlaraGit();
         cek('38-koc-kutu');

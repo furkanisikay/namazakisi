@@ -23,6 +23,27 @@ export const koc = {
     kur: 'Paankstinti',
     takvim: 'Pagal mano kalendorių',
   },
+  gunKisaliyor: {
+    bildirimBaslik: '{vakit} dabar baigiasi anksčiau',
+    bildirimGovde: '{gun}: laikas baigiasi {saat}.',
+  },
+  erkenYatsi: {
+    bildirimBaslik: 'Ankstyva Isha, lengvas Fajr',
+    bildirimGovde: 'Po ankstyvų naktų dažniau spėji Fajr.',
+    satir: 'Fajr po ankstyvos Isha: {sabah} iš {gece} naktų.',
+    ek: 'Kas vakarą {saat}. Neateis, jei jau pasimeldėte.',
+  },
+  bayramSonrasi: {
+    bildirimBaslik: 'Išsaugok savo rytus',
+    bildirimGovde: 'Suhūras baigėsi. Rytoj pažadinsiu tave.',
+  },
+  yoklama: {
+    bildirimBaslik: '{vakit} laukia tavęs',
+    kalan: 'Liko {sure}.',
+    alisilan: 'Dažniausiai meldiesi apie {saat}.',
+    ayar: 'Jei praeina mano įprastas laikas',
+    ayarOzet: 'Pirmas tos maldos priminimas ateina anksčiau',
+  },
   kildimDugmesi: {
     bildirimBaslik: 'Programėlės atidaryti nereikia',
     bildirimGovde: 'Pasimeldęs palaikyk mane paspaudęs.',

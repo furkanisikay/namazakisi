@@ -23,6 +23,27 @@ export const koc = {
     kur: 'مخکې یې کړئ',
     takvim: 'زما له کلیز سره سم',
   },
+  gunKisaliyor: {
+    bildirimBaslik: 'د {vakit} وخت اوس ژر ختمېږي',
+    bildirimGovde: '{gun}: وخت په {saat} ختمېږي.',
+  },
+  erkenYatsi: {
+    bildirimBaslik: 'ماسخوتن ژر، سهار اسانه',
+    bildirimGovde: 'له ژرو شپو وروسته سهار ته ډېر راپاڅېږې.',
+    satir: 'د ژر ماسخوتن له {gece} شپو وروسته تاسو {sabah} ځله سهار ته راپاڅېدئ.',
+    ek: 'هر ماښام {saat}. که مو کړی وي، نه راځي.',
+  },
+  bayramSonrasi: {
+    bildirimBaslik: 'سهارونه دې ستا پاتې شي',
+    bildirimGovde: 'پېشلمی ختم شو، سبا به دې زه راویښوم.',
+  },
+  yoklama: {
+    bildirimBaslik: '{vakit} ستا په تمه دی',
+    kalan: '{sure} پاتې دي.',
+    alisilan: 'ته عموماً د {saat} شاوخوا لمونځ کوې.',
+    ayar: 'که زما معمول وخت تېر شي',
+    ayarOzet: 'د هغه لمانځه لومړی یادونه مخکې راځي',
+  },
   kildimDugmesi: {
     bildirimBaslik: 'د اپلیکېشن خلاصولو ته اړتیا نشته',
     bildirimGovde: 'چې لمونځ دې وکړ، ما ټینګ ونیسه.',

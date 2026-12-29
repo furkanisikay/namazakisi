@@ -288,6 +288,12 @@ const HatirlatmalarIcerik: React.FC = () => {
         planlamayiKuyrugaAl();
     };
 
+    const yoklamaDegistir = (yoklama: boolean) => {
+        void butonTiklandiFeedback();
+        dispatch(muhafizAyarlariniGuncelle({ yoklama }));
+        planlamayiKuyrugaAl();
+    };
+
     const gunSonuDegistir = (v: boolean) => {
         void butonTiklandiFeedback();
         dispatch(seriAyarlariniGuncelle({ ayarlar: { gunSonuBildirimAktif: v } }));
@@ -361,6 +367,16 @@ const HatirlatmalarIcerik: React.FC = () => {
                             />
                         </AyarCapasi>
                         <GeceSessizligiSatiri ayar={geceSessizligi} onDegistir={geceDegistir} />
+                        {muhafiz.aktif ? (
+                            <AnahtarSatiri
+                                ikon="user-clock"
+                                baslik={sozluk.koc.yoklama.ayar}
+                                ozet={sozluk.koc.yoklama.ayarOzet}
+                                deger={muhafiz.yoklama !== false}
+                                onDegistir={yoklamaDegistir}
+                                testID="satir-yoklama"
+                            />
+                        ) : null}
                         <AnahtarSatiri
                             ikon="mosque"
                             baslik={ms.cuma}

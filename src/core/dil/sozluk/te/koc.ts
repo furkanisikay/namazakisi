@@ -23,6 +23,27 @@ export const koc = {
     kur: 'ముందుకు జరపండి',
     takvim: 'నా క్యాలెండర్ ప్రకారం',
   },
+  gunKisaliyor: {
+    bildirimBaslik: '{vakit} ఇప్పుడు త్వరగా ముగుస్తుంది',
+    bildirimGovde: '{gun}: సమయం {saat}కి ముగుస్తుంది.',
+  },
+  erkenYatsi: {
+    bildirimBaslik: 'ఇషా త్వరగా, ఫజ్ర్ సులభం',
+    bildirimGovde: 'త్వరగా చదివిన రాత్రుల తర్వాత నీకు ఫజ్ర్ ఎక్కువగా దొరుకుతుంది.',
+    satir: 'త్వరగా ఇషా చదివిన {gece} రాత్రుల తర్వాత మీరు {sabah} సార్లు ఫజ్ర్‌కు లేచారు.',
+    ek: 'ప్రతి సాయంత్రం {saat}. చదివి ఉంటే రాదు.',
+  },
+  bayramSonrasi: {
+    bildirimBaslik: 'ఉదయాలు నీవే కావాలి',
+    bildirimGovde: 'సహరీ ముగిసింది, రేపు నేను నిన్ను లేపుతాను.',
+  },
+  yoklama: {
+    bildirimBaslik: '{vakit} నీ కోసం ఎదురుచూస్తోంది',
+    kalan: '{sure} మిగిలి ఉంది.',
+    alisilan: 'నువ్వు సాధారణంగా {saat} ప్రాంతంలో చదువుతావు.',
+    ayar: 'నా అలవాటు సమయం దాటితే',
+    ayarOzet: 'ఆ నమాజు మొదటి రిమైండర్ త్వరగా వస్తుంది',
+  },
   kildimDugmesi: {
     bildirimBaslik: 'యాప్ తెరవాల్సిన అవసరం లేదు',
     bildirimGovde: 'నమాజు చేశాక నన్ను నొక్కి పట్టుకో.',

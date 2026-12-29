@@ -23,6 +23,27 @@ export const koc = {
     kur: 'Mú un ṣáájú',
     takvim: 'Gẹ́gẹ́ bí kàlẹ́ńdà mi',
   },
+  gunKisaliyor: {
+    bildirimBaslik: '{vakit} ti ń parí ní kùtùkùtù báyìí',
+    bildirimGovde: '{gun}: àkókò parí ní {saat}.',
+  },
+  erkenYatsi: {
+    bildirimBaslik: '‘Iṣā’ kíákíá, Subh rọrùn',
+    bildirimGovde: 'Lẹ́yìn òru tí o kírun kíákíá, o máa ń bá Subh jù.',
+    satir: 'Lẹ́yìn òru {gece} ti ‘Iṣā’ kíákíá, ẹ jí fún Subh ní ìgbà {sabah}.',
+    ek: 'Ní gbogbo ìrọ̀lẹ́ {saat}. Kò ní wá bí ẹ bá ti kírun.',
+  },
+  bayramSonrasi: {
+    bildirimBaslik: 'Kí òwúrọ̀ máa jẹ́ tìrẹ',
+    bildirimGovde: 'Sààrì ti parí, èmi ni màá jí ọ lọ́la.',
+  },
+  yoklama: {
+    bildirimBaslik: '{vakit} ń dúró dè ọ́',
+    kalan: 'Ó ku {sure}.',
+    alisilan: 'O sábà máa ń kírun ní nǹkan bíi {saat}.',
+    ayar: 'Bí àkókò tí mo mọ̀ bá kọjá',
+    ayarOzet: 'Ìránnilétí àkọ́kọ́ ìrun náà yóò tètè dé',
+  },
   kildimDugmesi: {
     bildirimBaslik: 'Kò pọn dandan kí o ṣí áàpù',
     bildirimGovde: 'Lẹ́yìn tí o bá kírun, tẹ̀ mí mọ́lẹ̀.',

@@ -86,6 +86,9 @@ jest.mock('adhan', () => {
     };
 });
 
+const mockYoklamalariOku = jest.fn(async (..._a: unknown[]): Promise<Record<string, { an: number; alisilan: number }>> => ({}));
+jest.mock('../../../data/local/LocalYoklamaOkuyucu', () => ({ yoklamalariOku: (...a: unknown[]) => mockYoklamalariOku(...a) }));
+
 import { ArkaplanMuhafizServisi } from '../ArkaplanMuhafizServisi';
 import { PrayerTimes } from 'adhan';
 import { bugunuAl, dunuAl, gunEkle } from '../../../core/utils/TarihYardimcisi';
@@ -1564,5 +1567,40 @@ describe('ArkaplanMuhafizServisi — eski Ertele artıkları (göç)', () => {
                 expect(p.content.data).not.toHaveProperty(alan);
             }
         }
+    });
+});
+
+describe('ArkaplanMuhafizServisi — alışılan saat boş geçince (yoklama)', () => {
+    afterEach(() => {
+        jest.useRealTimers();
+        mockYoklamalariOku.mockResolvedValue({});
+    });
+
+    it('vaktin ilk hatırlatması yoklamanın anına ve metnine geçer, sayı artmaz', async () => {
+        jest.useFakeTimers({ doNotFake: ['nextTick', 'setImmediate', 'setTimeout'] }).setSystemTime(new Date(2027, 0, 5, 18, 0));
+        varsayilanVakitleriKur();
+        varsayilanMocklariSifirla();
+        const planla = async () => {
+            jest.clearAllMocks();
+            (ArkaplanMuhafizServisi as unknown as { instance?: unknown }).instance = undefined;
+            await ArkaplanMuhafizServisi.getInstance().yapilandirVePlanla({
+                aktif: true,
+                koordinatlar: { lat: 41, lng: 29 },
+                matris: tekDuzeMatris([{ esikDk: 15, siklikDk: 60 }, { esikDk: 5, siklikDk: 60 }]),
+            });
+            return (Notifications.scheduleNotificationAsync as jest.Mock).mock.calls
+                .map(([b]) => b)
+                .filter((b) => b.identifier.includes('vakit_aksam'));
+        };
+        const once = await planla();
+        const an = new Date(2027, 0, 5, 18, 8).getTime();
+        mockYoklamalariOku.mockResolvedValue({ '2027-01-05_aksam': { an, alisilan: new Date(2027, 0, 5, 17, 45).getTime() } });
+        const sonra = await planla();
+
+        expect(sonra).toHaveLength(once.length);
+        expect(sonra[0].content).toMatchObject({ title: 'Akşam seni bekliyor' });
+        expect(sonra[0].content.body).toBe('Çıkmasına 22 dk var. Genelde 17:45 gibi kılıyorsun.');
+        expect(new Date(sonra[0].trigger.date).getTime()).toBe(an);
+        expect(sonra.slice(1).map((b) => b.identifier)).toEqual(once.slice(1).map((b) => b.identifier));
     });
 });

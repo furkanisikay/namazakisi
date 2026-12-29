@@ -21,6 +21,7 @@ import { hamKoordinatOku } from '../../data/local/LocalKoordinatOkuyucu';
 import { hatirlatmaIzleriniOku, kildimIzleriniOku } from '../../data/local/LocalKildimIziServisi';
 import { LocalNafileServisi } from '../../data/local/LocalNafileServisi';
 import { kayitDegistiDinleyicisiEkle } from '../../data/local/LocalNamazServisi';
+import { LocalYatisHatirlatmaServisi } from '../../data/local/LocalYatisHatirlatmaServisi';
 import { ozelGunSuzgeciniOku } from '../../data/local/LocalOzelGunOkuyucu';
 import { muhafizDurumunuOku } from '../../data/local/LocalMuhafizOkuyucu';
 import { kilinanVakitleriOku } from './GunSonuHatirlaticiServisi';
@@ -61,6 +62,7 @@ async function girdi(simdi: Date, hafiza: KocOneriHafizasi): Promise<KocOneriGir
     muhafiz: await muhafizDurumunuOku(),
     alarmVar: await gercekAlarmVarMi(),
     kuslukAcik: nafile.gosterge.kusluk || nafile.hatirlatmalar.kusluk.aktif,
+    yatisAcik: (await LocalYatisHatirlatmaServisi.getAyarlar()).aktif,
     geceSessizligi: await geceSessizliginiOku(),
     kilinanlar: await kilinanVakitleriOku(tarihiISOFormatinaCevir(simdi), KOC_KAYIT_GUNU),
     kildimIzleri: await kildimIzleriniOku(),
@@ -84,7 +86,7 @@ async function planla(simdi: Date): Promise<void> {
   }
   if (eski?.id === oneri.id && eski.anMs === oneri.an.getTime()) return;
   if (eski && kocKimligi(eski) !== kocKimligi(oneri)) await Notifications.cancelScheduledNotificationAsync(kocKimligi(eski));
-  const { baslik, govde } = kocMetni(oneri.id, oneri.vakit);
+  const { baslik, govde } = kocMetni(oneri.id, oneri.vakit, oneri.ek);
   const kart = () => kocKarti({ baslik, govde, vakit: oneri.vakit ?? 'kusluk', an: oneri.vakitAni.getTime() });
   // Kıldım düğmesini öğreten bildirimin düğmesi gerçektir: vaktin sorusuyla aynı yoldan işaretler.
   const kildim = oneri.id === 'kildimDugmesi';
@@ -97,6 +99,7 @@ async function planla(simdi: Date): Promise<void> {
       data: {
         ...(kildim ? { tip: 'gunSonu', tarih: oneri.gun } : { tip: KOC_ONERI_TIPI, oneri: oneri.id }),
         ...(oneri.vakit && { vakit: oneri.vakit }),
+        ...(oneri.ek && { ek: oneri.ek }),
         ...(Platform.OS === 'android' && { kart: kart() }),
       },
     },

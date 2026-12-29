@@ -23,6 +23,27 @@ export const koc = {
     kur: 'Fuulduratti fidaa',
     takvim: 'Akka kaalaandara kootti',
   },
+  gunKisaliyor: {
+    bildirimBaslik: '{vakit} amma dafee xumurama',
+    bildirimGovde: '{gun}: yeroon {saat} dhuma.',
+  },
+  erkenYatsi: {
+    bildirimBaslik: 'Ishaa’ii dafee, Subhii salphaa',
+    bildirimGovde: 'Halkan dafte booda Subhii irra caalaa argatta.',
+    satir: 'Halkan Ishaa’ii dafte {gece} booda, Subhiif yeroo {sabah} kaatan.',
+    ek: 'Galgala hunda {saat}. Yoo salaattan hin dhufu.',
+  },
+  bayramSonrasi: {
+    bildirimBaslik: 'Ganamni siif haa hafu',
+    bildirimGovde: 'Suhuurri dhumeera, boru anatu si dammaqsa.',
+  },
+  yoklama: {
+    bildirimBaslik: '{vakit} si eegaa jira',
+    kalan: '{sure} hafe.',
+    alisilan: 'Yeroo baay’ee naannoo {saat} salaatta.',
+    ayar: 'Yoo yeroon ani barame darbe',
+    ayarOzet: 'Yaadachiisni jalqabaa salaata sanaa dafee dhufa',
+  },
   kildimDugmesi: {
     bildirimBaslik: 'Appii banuun si hin barbaachisu',
     bildirimGovde: 'Erga salaattee booda na tuqii qabi.',

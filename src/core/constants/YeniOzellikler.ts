@@ -91,7 +91,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
     {
         id: 'koc-onerileri',
         platformlar: ['android', 'ios'],
-        surum: '0.92.0',
+        surum: '0.93.0',
         tarih: '2026-12-29',
         baslik: 'Vakit kaçınca size göre bir yol önerir',
         aciklama:
@@ -100,6 +100,9 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
         kartGoster: true,
         detaylar: [
             'Sabah namazı sık kaçıyorsa alarm, hatırlatma duyulmuyorsa sesli okuma önerir',
+            'Alıştığınız saat işaretsiz geçerse o vaktin ilk hatırlatması öne gelir',
+            'Günler kısalınca hatırlatmayı öne almayı, Ramazan bitince sabah alarmını önerir',
+            'Kaza Defteri’nde bu tempoyla biteceği günü görürsünüz',
             'Önerilen özelliği tek dokunuşla açar, aynı yerden geri alırsınız',
             '"Gerek yok" derseniz bir ay sormaz, ikinci kez derseniz o öneri bir daha gelmez',
             'Öneriler için kullanılan kayıtlar telefonunuzdan çıkmaz',

@@ -23,6 +23,27 @@ export const koc = {
     kur: 'Kireete mu maaso',
     takvim: 'Okusinziira ku kalenda yange',
   },
+  gunKisaliyor: {
+    bildirimBaslik: '{vakit} kati eggwaako mangu',
+    bildirimGovde: '{gun}: ekiseera kiggwaako {saat}.',
+  },
+  erkenYatsi: {
+    bildirimBaslik: 'Ishai mangu, Subuhi nnyangu',
+    bildirimGovde: 'Oluvannyuma lw’ebiro by’osaala amangu, otera okutuuka ku Subuhi.',
+    satir: 'Oluvannyuma lw’ebiro {gece} ebya Ishai mangu, mwazuukuka Subuhi emirundi {sabah}.',
+    ek: 'Buli kawungeezi {saat}. Tekijja bwe muba musadde.',
+  },
+  bayramSonrasi: {
+    bildirimBaslik: 'Enkya zisigale zizo',
+    bildirimGovde: 'Daaku eweddewo, enkya nze nja kukuzuukusa.',
+  },
+  yoklama: {
+    bildirimBaslik: '{vakit} ekulindiridde',
+    kalan: 'Wasigaddeyo {sure}.',
+    alisilan: 'Otera okusaala nga {saat}.',
+    ayar: 'Ekiseera kyange ekya bulijjo bwe kiyita',
+    ayarOzet: 'Okujjukizibwa okusooka okw’essaala eyo kujja mangu',
+  },
   kildimDugmesi: {
     bildirimBaslik: 'Teweetaaga kuggula app',
     bildirimGovde: 'Bw’omala okusaala, nnyigako okumala akaseera.',

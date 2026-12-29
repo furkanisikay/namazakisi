@@ -23,6 +23,27 @@ export const koc = {
     kur: 'លើកមកមុន',
     takvim: 'តាមប្រតិទិនរបស់ខ្ញុំ',
   },
+  gunKisaliyor: {
+    bildirimBaslik: '{vakit} ឥឡូវអស់ម៉ោងលឿនជាងមុន',
+    bildirimGovde: '{gun} អស់ម៉ោងនៅ {saat}។',
+  },
+  erkenYatsi: {
+    bildirimBaslik: 'អ៊ីស្ហាឆាប់ ស៊ូពុសងាយ',
+    bildirimGovde: 'ក្រោយយប់ដែលថ្វាយបង្គំឆាប់ អ្នកទាន់ស៊ូពុសញឹកញាប់ជាង។',
+    satir: 'ក្រោយអ៊ីស្ហាឆាប់ {gece} យប់ អ្នកបានក្រោកស៊ូពុស {sabah} ដង។',
+    ek: 'រាល់ល្ងាច {saat}។ មិនមកទេបើបានថ្វាយបង្គំរួច។',
+  },
+  bayramSonrasi: {
+    bildirimBaslik: 'រក្សាពេលព្រឹករបស់អ្នក',
+    bildirimGovde: 'សាហ៊ូរចប់ហើយ ស្អែកខ្ញុំដាស់អ្នក។',
+  },
+  yoklama: {
+    bildirimBaslik: '{vakit} កំពុងរង់ចាំអ្នក',
+    kalan: 'នៅសល់ {sure}។',
+    alisilan: 'ជាធម្មតាអ្នកថ្វាយបង្គំប្រហែល {saat}។',
+    ayar: 'បើហួសម៉ោងធម្មតារបស់ខ្ញុំ',
+    ayarOzet: 'ការរំលឹកដំបូងនៃពេលនោះមកមុន',
+  },
   kildimDugmesi: {
     bildirimBaslik: 'មិនចាំបាច់បើកកម្មវិធីទេ',
     bildirimGovde: 'សឡាតរួច សូមចុចខ្ញុំឱ្យជាប់។',

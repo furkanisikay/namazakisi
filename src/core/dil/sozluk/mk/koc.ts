@@ -23,6 +23,27 @@ export const koc = {
     kur: 'Поместете порано',
     takvim: 'Според мојот календар',
   },
+  gunKisaliyor: {
+    bildirimBaslik: '{vakit} сега завршува порано',
+    bildirimGovde: '{gun}: времето завршува во {saat}.',
+  },
+  erkenYatsi: {
+    bildirimBaslik: 'Рана јација, лесен сабах',
+    bildirimGovde: 'По раните ноќи почесто стануваш за сабах.',
+    satir: 'Сабах по рана јација: {sabah} од {gece} ноќи.',
+    ek: 'Секоја вечер во {saat}. Не доаѓа ако сте клањале.',
+  },
+  bayramSonrasi: {
+    bildirimBaslik: 'Зачувај ги утрата',
+    bildirimGovde: 'Сехурот заврши. Утре јас ќе те разбудам.',
+  },
+  yoklama: {
+    bildirimBaslik: '{vakit} те чека',
+    kalan: 'Уште {sure}.',
+    alisilan: 'Обично клањаш околу {saat}.',
+    ayar: 'Ако помине моето вообичаено време',
+    ayarOzet: 'Првиот потсетник за тој намаз доаѓа порано',
+  },
   kildimDugmesi: {
     bildirimBaslik: 'Не мора да ја отвораш апликацијата',
     bildirimGovde: 'Кога ќе клањаш, притисни и држи ме.',

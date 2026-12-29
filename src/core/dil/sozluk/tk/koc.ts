@@ -23,6 +23,27 @@ export const koc = {
     kur: 'Öňe çekiň',
     takvim: 'Senenamama görä sazlaň',
   },
+  gunKisaliyor: {
+    bildirimBaslik: '{vakit} indi has ir çykýar',
+    bildirimGovde: '{gun} wagtyň soňy {saat}.',
+  },
+  erkenYatsi: {
+    bildirimBaslik: 'Ýassy ir, ertir ýeňil',
+    bildirimGovde: 'Ir okan gijeleriňden soň ertire köp turýarsyň.',
+    satir: 'Ýassyny ir okan {gece} gijäňizden soň ertire {sabah} gezek turduňyz.',
+    ek: 'Her agşam {saat}. Okan bolsaňyz, gelmeýär.',
+  },
+  bayramSonrasi: {
+    bildirimBaslik: 'Ertirler sende galsyn',
+    bildirimGovde: 'Selälik gutardy, ertir seni men oýaraýyn.',
+  },
+  yoklama: {
+    bildirimBaslik: '{vakit} saňa garaşýar',
+    kalan: 'Çykmagyna {sure} bar.',
+    alisilan: 'Adatça {saat} töwereginde okaýarsyň.',
+    ayar: 'Öwrenişen wagtym geçse',
+    ayarOzet: 'Şol namazyň ilkinji ýatlatmasy ir gelýär',
+  },
   kildimDugmesi: {
     bildirimBaslik: 'Programmany açmagyň gerek däl',
     bildirimGovde: 'Namazy okaňsoň meni basyp sakla.',

@@ -89,7 +89,11 @@ interface DefterYuku {
 
 const yukeCevir = (s: KazaDefteri.DefterSonucu): DefterYuku => ({
   kazaDurumu: s.gorunum,
-  istatistik: kazaIstatistikHesapla(s.gorunum.toplamKalan, s.gorunum.tempoGecmis),
+  istatistik: kazaIstatistikHesapla(
+    s.gorunum.toplamKalan,
+    s.gorunum.tempoGecmis,
+    s.gorunum.otomatikKayitlar.map((o) => o.gun)
+  ),
   tempoGecmis: s.gorunum.tempoGecmis,
   hareketler: [...s.girdi.hareketler],
   bozukAylar: s.bozukAylar,

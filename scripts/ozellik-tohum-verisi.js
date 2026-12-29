@@ -49,7 +49,7 @@ const BUTUN_ROZETLER = JSON.stringify(
 );
 
 /** Kocun onerileri (`koc<oneri>`): her biri kendi sebebinin gecmisini tasir. */
-const KOC_VARYANTLARI = ['kocsabah', 'kocsesli', 'kocerken', 'kockildim', 'kockusluk', 'kockutu'];
+const KOC_VARYANTLARI = ['kocsabah', 'kocsesli', 'kocerken', 'kockildim', 'kockusluk', 'kockutu', 'kocgun', 'kocyatsi', 'kocbayram', 'kocyoklama'];
 
 const VARYANTLAR = [...KOC_VARYANTLARI, 'ozellik', 'sade', 'butce', 'ses', 'esitleme', 'kildim', 'dunya', 'jakim', 'baku', 'gecmis', 'duneksik', 'yatsieksik', 'sahur', 'sehir', 'guncelleme', 'bildirim'];
 
@@ -284,12 +284,30 @@ function imsagaKalanYer(dk, vakit = 'fajr') {
     return { lng: en.lng, imsak: en.imsak, dilim: `Etc/GMT${saat > 0 ? '-' : '+'}${Math.abs(saat)}` };
 }
 
-/** Onumuzdeki pazar kac gun sonra (bugun pazarsa 0). */
-const pazaraKalanGun = () => (7 - new Date().getDay()) % 7;
+/** Tohumun oneri gunu: onumuzdeki pazar (bugunse bugun); ikisinin mevsimi bellidir. */
+function kocGunu(varyant) {
+    const g = new Date();
+    if (varyant === 'kocbayram') return new Date(2027, 2, 11, 12); // Ramazan Bayrami'nin son gunu (`ozelGunler.ts`)
+    if (varyant === 'kocgun') g.setFullYear(g.getFullYear() + (g.getMonth() >= 9 ? 1 : 0), 9, 20);
+    g.setDate(g.getDate() + ((7 - g.getDay()) % 7));
+    return g;
+}
+const gunFarki = (a, b) => Math.round((new Date(a).setHours(12, 0, 0, 0) - new Date(b).setHours(12, 0, 0, 0)) / 864e5);
+
+const vakitleri = (g, boylam = 28.9784) => new PrayerTimes(new Coordinates(41.0082, boylam), g, CalculationMethod.Turkey());
+/** `kocyoklama`: hep ogle girisinden 20 dk sonra basilir (namaz 10 dk once) → soru 42. dakikada. */
+const kocYoklamaAni = () => vakitleri(kocGunu('kocyoklama')).dhuhr.getTime() + 42 * 6e4;
+
+/** `kocgun`: vaktin ciktigi saat her gun one gelir; alisilan saat persembenin cikisindan hemen sonradir. */
+function kocCikisi() {
+    const persembe = kocGunu('kocgun');
+    persembe.setDate(persembe.getDate() + 4);
+    return vakitleri(persembe).maghrib;
+}
 
 function kocTohumu(depo, varyant, boylam) {
     const bugundeMi = boylam !== undefined;
-    const kayma = bugundeMi ? 0 : pazaraKalanGun();
+    const kayma = bugundeMi ? 0 : gunFarki(kocGunu(varyant), new Date());
     const tarih = (i) => gun(i - kayma);
     const EKSIK = {
         kocsabah: ['Sabah', [1, 3, 4, 6, 8, 11, 13]],
@@ -300,21 +318,34 @@ function kocTohumu(depo, varyant, boylam) {
     }[varyant] ?? [null, []];
     const izler = {};
     const hatirlatmalar = {};
-    for (let i = 1; i <= 30; i++) {
+    const aksamDk = (t) => t.getUTCHours() * 60 + t.getUTCMinutes();
+    // Yatsi bes gecenin ucunde 23.00'te, ikisinde gece yarisini gecince isaretlenir.
+    const gecMi = (i) => i % 5 > 2;
+    const alisilanDk = aksamDk(kocCikisi()) + 1;
+    for (let i = 1; i <= (varyant === 'kocbayram' ? 55 : 34); i++) {
         const kayit = { Sabah: true, 'Öğle': true, 'İkindi': true, 'Akşam': true, 'Yatsı': true };
         if (EKSIK[1].includes(i)) delete kayit[EKSIK[0]];
+        // Ramazan oncesi sabahlar bos; gec yatilan gecelerin sabahi bos.
+        if (varyant === 'kocbayram' && tarih(i) < '2027-02-08') delete kayit.Sabah;
+        if (varyant === 'kocyatsi' && gecMi(i + 1)) delete kayit.Sabah;
         depo[`namaz_gun_${tarih(i)}`] = JSON.stringify(kayit);
         const g = new Date();
         g.setDate(g.getDate() - i + kayma);
-        const v = new PrayerTimes(new Coordinates(41.0082, boylam ?? 28.9784), g, CalculationMethod.Turkey());
+        const v = vakitleri(g, boylam);
         const topluMu = varyant === 'kockildim' || varyant === 'kockutu';
         const anlar = topluMu ? Array(5).fill(v.isha.getTime() + 90 * 6e4) : [v.fajr, v.dhuhr, v.asr, v.maghrib, v.isha].map((t) => t.getTime() + 20 * 6e4);
-        izler[tarih(i)] = Object.fromEntries(Object.keys(kayit).map((ad, n) => [ad, { an: anlar[n] + n * 2000, kaynak: 'uygulama' }]));
+        if (varyant === 'kocgun') anlar[2] += (alisilanDk - aksamDk(new Date(anlar[2])) + 10) * 6e4;
+        if (varyant === 'kocyatsi') anlar[4] = Date.UTC(g.getFullYear(), g.getMonth(), g.getDate(), 20, gecMi(i) ? 80 : 0);
+        izler[tarih(i)] = Object.fromEntries(
+            ['Sabah', 'Öğle', 'İkindi', 'Akşam', 'Yatsı'].map((ad, n) => [ad, { an: anlar[n] + n * 2000, kaynak: 'uygulama' }]).filter(([ad]) => kayit[ad])
+        );
         if (varyant === 'kocsesli' && EKSIK[1].includes(i)) hatirlatmalar[tarih(i)] = { ikindi: { ilk: v.maghrib.getTime() - 60 * 6e4, son: v.maghrib.getTime() - 5 * 6e4 } };
     }
     depo[`namaz_gun_${tarih(0)}`] = JSON.stringify({ Sabah: true });
     depo['@namaz_akisi/kildim_izi'] = JSON.stringify(izler);
     depo['@namaz_akisi/hatirlatma_izi'] = JSON.stringify(hatirlatmalar);
+    // Alarm iki kez istenmemis: sirasi yatsi hatirlatmasinindir.
+    if (varyant === 'kocyatsi') depo['@namaz_akisi/koc_onerileri'] = JSON.stringify({ gosterimler: { sabahAlarmi: [tarih(50), tarih(12)] }, kabuller: {} });
     if (varyant === 'kockutu') depo['@namaz_akisi/koc_onerileri'] = JSON.stringify({ gosterimler: { kildimDugmesi: [tarih(10)] }, kabuller: {} });
     depo.rozet_verileri = BUTUN_ROZETLER;
     depo.seri_durumu = JSON.stringify({ ...JSON.parse(depo.seri_durumu), sonTamGun: tarih(1), seriBaslangici: tarih(GECMIS_GUN) });
@@ -377,6 +408,9 @@ function ozellikTohumVerisi({ varyant = 'ozellik', tema = 'acik', boylam } = {})
     depo.iftar_sayac_ayarlari = JSON.stringify({ aktif: false });
     // Kaza defteri "Her farzla bir kaza" anahtari acik gorunsun (borc magaza tohumunda).
     depo.kaza_oneri_ayarlari = JSON.stringify({ farzSonrasiOner: true });
+    // Bitis gunu: bir aydir gunde iki ya da uc kaza, hedef belirlenmemis.
+    depo['@namaz_akisi/kaza_durumu'] = JSON.stringify({ ...JSON.parse(depo['@namaz_akisi/kaza_durumu']), gunlukHedef: 0 });
+    depo['@namaz_akisi/kaza_tempo_gecmis'] = JSON.stringify(Object.fromEntries(Array.from({ length: 30 }, (_, i) => [gun(i), 2 + (i % 2)])));
 
     if (varyant === 'ses') {
         // "Vakit girince" sesi: bes vakit acik, sabaha ozel ses. URI emulatorde HER ZAMAN
@@ -633,6 +667,9 @@ function sesIceAktarimTercihXml() {
 }
 
 module.exports = {
+    kocGunu,
+    kocYoklamaAni,
+    kocCikisi,
     ozellikTohumVerisi,
     imsagaKalanYer,
     VARYANTLAR,

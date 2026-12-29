@@ -40,7 +40,7 @@ export function sadeGorunumAyarlariniNormalize(ham: unknown): SadeGorunumAyarlar
   return { aktif: k.aktif === true };
 }
 
-const KOD_NAMAZ: Record<SadeVakitKodu, NamazAdi> = {
+export const KOD_NAMAZ: Record<SadeVakitKodu, NamazAdi> = {
   imsak: NamazAdi.Sabah,
   gunes: NamazAdi.Gunes,
   ogle: NamazAdi.Ogle,

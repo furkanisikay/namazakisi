@@ -23,6 +23,27 @@ export const koc = {
     kur: 'Memisa liboso',
     takvim: 'Na kolanda manaka na ngai',
   },
+  gunKisaliyor: {
+    bildirimBaslik: '{vakit} esilaka sikoyo noki',
+    bildirimGovde: '{gun}: ngonga esili na {saat}.',
+  },
+  erkenYatsi: {
+    bildirimBaslik: 'Isha noki, Fajr pete',
+    bildirimGovde: 'Nsima ya butu oyo osambeli noki, okokaka Fajr mingi.',
+    satir: 'Nsima ya butu {gece} ya Isha noki, bolamukaki mpo na Fajr mbala {sabah}.',
+    ek: 'Mpokwa nyonso {saat}. Ekoya te soki bosambeli.',
+  },
+  bayramSonrasi: {
+    bildirimBaslik: 'Bomba bantongo na yo',
+    bildirimGovde: 'Suhoor esili, lobi ngai nakolamusa yo.',
+  },
+  yoklama: {
+    bildirimBaslik: '{vakit} ezali kozela yo',
+    kalan: 'Etikali {sure}.',
+    alisilan: 'Mbala mingi osambelaka pene ya {saat}.',
+    ayar: 'Soki ngonga na ngai ya momesano eleki',
+    ayarOzet: 'Bokundoli ya liboso ya losambo wana eyaka noki',
+  },
   kildimDugmesi: {
     bildirimBaslik: 'Osengeli te kofungola app',
     bildirimGovde: 'Soki osambeli, finá ngai mpe simbá.',

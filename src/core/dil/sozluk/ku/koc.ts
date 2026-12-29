@@ -23,6 +23,27 @@ export const koc = {
     kur: 'Bînin pêş',
     takvim: 'Li gorî salnameya min',
   },
+  gunKisaliyor: {
+    bildirimBaslik: '{vakit} êdî zûtir derdikeve',
+    bildirimGovde: '{gun}: dawiya demê {saat}.',
+  },
+  erkenYatsi: {
+    bildirimBaslik: 'Eşa zû, sibe hêsan',
+    bildirimGovde: 'Piştî şevên zû tu zêdetir digihîjî sibê.',
+    satir: 'Piştî {gece} şevên eşaya zû hûn {sabah} caran ji bo sibê rabûn.',
+    ek: 'Her êvar {saat}. Heke we kiribe nayê.',
+  },
+  bayramSonrasi: {
+    bildirimBaslik: 'Bila sibe ji te re bimînin',
+    bildirimGovde: 'Paşîv qediya, sibê ez te hişyar dikim.',
+  },
+  yoklama: {
+    bildirimBaslik: '{vakit} li benda te ye',
+    kalan: '{sure} maye.',
+    alisilan: 'Tu bi gelemperî li dora {saat} dikî.',
+    ayar: 'Heke dema min a asayî derbas bibe',
+    ayarOzet: 'Bîranîna yekem a wê nimêjê zûtir tê',
+  },
   kildimDugmesi: {
     bildirimBaslik: 'Ne hewce ye ku sepanê vekî',
     bildirimGovde: 'Piştî nimêjê min bigire û bihêle.',

@@ -23,6 +23,27 @@ export const koc = {
     kur: 'Алгарак күчерегез',
     takvim: 'Календарыма карап көйләгез',
   },
+  gunKisaliyor: {
+    bildirimBaslik: '{vakit} хәзер иртәрәк чыга',
+    bildirimGovde: '{gun}: вакыт ахыры {saat}.',
+  },
+  erkenYatsi: {
+    bildirimBaslik: 'Ястү иртә, иртәнге җиңел',
+    bildirimGovde: 'Иртә укыган төннәреңнән соң иртәнгегә ешрак торасың.',
+    satir: 'Ястүне иртә укыган {gece} төннән соң иртәнгегә {sabah} тапкыр тордыгыз.',
+    ek: 'Һәр кич {saat}. Укыган булсагыз, килми.',
+  },
+  bayramSonrasi: {
+    bildirimBaslik: 'Иртәләр синдә калсын',
+    bildirimGovde: 'Сәхәр бетте, иртәгә сине мин уятыйм.',
+  },
+  yoklama: {
+    bildirimBaslik: '{vakit} сине көтә',
+    kalan: 'Чыгуына {sure} бар.',
+    alisilan: 'Гадәттә {saat} тирәсендә укыйсың.',
+    ayar: 'Гадәти вакытым узса',
+    ayarOzet: 'Шул намазның беренче искәртүе иртәрәк килә',
+  },
   kildimDugmesi: {
     bildirimBaslik: 'Кушымтаны ачарга кирәкми',
     bildirimGovde: 'Намаз укыгач, мине басып тот.',

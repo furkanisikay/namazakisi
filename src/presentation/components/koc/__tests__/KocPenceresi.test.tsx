@@ -7,6 +7,8 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/react-nativ
 import { Provider } from 'react-redux';
 import { presetMatrisiOlustur } from '../../../../core/muhafiz/matrisIslemleri';
 import nafileReducer from '../../../store/nafileSlice';
+import yatisReducer from '../../../store/yatisHatirlatmaSlice';
+import { varsayilanYatisAyarlari, type YatisAyarlari } from '../../../../core/yatis/yatisAyarlari';
 import muhafizReducer, { HATIRLATMA_PRESETLERI, type MuhafizAyarlari } from '../../../store/muhafizSlice';
 import { KocPenceresi, type KocPenceresiOnerisi } from '../KocPenceresi';
 
@@ -30,7 +32,14 @@ jest.mock('../../../../data/local/LocalNafileServisi', () => ({
 jest.mock('../../../../domain/services/NafileHatirlatmaServisi', () => ({
     NafileHatirlatmaServisi: { getInstance: () => ({ hatirlatmalariGuncelle: jest.fn() }) },
 }));
+jest.mock('../../../../data/local/LocalYatisHatirlatmaServisi', () => ({
+    LocalYatisHatirlatmaServisi: { saveAyarlar: async (a: unknown) => { mockYatis = a; return true; }, getAyarlar: async () => mockYatis },
+}));
+jest.mock('../../../../domain/services/YatisHatirlatmaServisi', () => ({
+    YatisHatirlatmaServisi: { getInstance: () => ({ hatirlatmalariGuncelle: jest.fn() }) },
+}));
 let mockNafile: unknown = null;
+let mockYatis: unknown = null;
 
 const ac = async (oneri: KocPenceresiOnerisi = { id: 'sabahAlarmi', vakit: 'imsak' }, aktif = true) => {
     const store = configureStore({
@@ -39,6 +48,7 @@ const ac = async (oneri: KocPenceresiOnerisi = { id: 'sabahAlarmi', vakit: 'imsa
             nafile: nafileReducer,
             konum: () => ({ koordinatlar: { lat: 41.0082, lng: 28.9784 } }),
             vakitSayac: () => ({ ayarlar: {} }),
+            yatisHatirlatma: yatisReducer,
         },
         preloadedState: {
             muhafiz: { ...muhafizReducer(undefined, { type: '@@x' }), aktif, matris: presetMatrisiOlustur(HATIRLATMA_PRESETLERI.normal.seviyeler, false) },
@@ -122,4 +132,32 @@ it('kuşluğu günlük akışa ve hatırlatmaya ekler', async () => {
     await waitFor(() => expect(screen.getByText('Ayarlandı')).toBeTruthy());
     const a = store.getState().nafile.ayarlar;
     expect([a.gosterge.kusluk, a.hatirlatmalar.kusluk.aktif]).toEqual([true, true]);
+});
+
+it('yatsıyı alışılan saatten önce hatırlatır, geri alınca eski ayar döner', async () => {
+    const eski = { ...varsayilanYatisAyarlari(), saat: 0, dakika: 30 };
+    mockYatis = eski;
+    await ac({ id: 'erkenYatsi', vakit: 'yatsi', ek: { esikDk: 22 * 60, gece: 9, sabah: 8 } });
+    await waitFor(() => expect(screen.getByText('Erken kıldığınız 9 gecenin sabahında 8 kez kalktınız.')).toBeTruthy());
+    expect(screen.getByText('Her akşam 21:45. Kıldıysanız gelmez.')).toBeTruthy();
+    await fireEvent.press(screen.getByTestId('koc-birincil'));
+    await waitFor(() => expect(screen.getByText('Ayarlandı')).toBeTruthy());
+    expect(mockYatis).toMatchObject({ aktif: true, saat: 22, dakika: 0, muhasebe: false, yatsiHatirlatmasi: true, onceDk: 15 });
+    await fireEvent.press(screen.getByTestId('koc-ikincil'));
+    await waitFor(() => expect((mockYatis as YatisAyarlari).aktif).toBe(false));
+    expect(mockYatis).toEqual(eski);
+});
+
+it('vaktin erken bittiği günü yazar, hatırlatmayı öne alır', async () => {
+    const { store } = await ac({ id: 'gunKisaliyor', vakit: 'ikindi', ek: { cikis: new Date(2026, 9, 29, 18, 4).getTime() } });
+    expect(screen.getByText('Perşembe vaktin sonu 18:04.')).toBeTruthy();
+    await fireEvent.press(screen.getByTestId('koc-birincil'));
+    await waitFor(() => expect(screen.getByText('Ayarlandı')).toBeTruthy());
+    expect(store.getState().muhafiz.matris!.ikindi.yon).toBe('girisindenItibaren');
+});
+
+it('bayramdan sonra sabah alarmını kurar', async () => {
+    const { alarmVar } = await ac({ id: 'bayramSonrasi', vakit: 'imsak' });
+    await fireEvent.press(screen.getByTestId('koc-birincil'));
+    await waitFor(() => expect(alarmVar()).toBe(true));
 });

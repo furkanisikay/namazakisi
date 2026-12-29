@@ -23,6 +23,27 @@ export const koc = {
     kur: 'Majukan',
     takvim: 'Sesuaikan dengan kalender saya',
   },
+  gunKisaliyor: {
+    bildirimBaslik: '{vakit} kini berakhir lebih awal',
+    bildirimGovde: '{gun}: waktu habis pukul {saat}.',
+  },
+  erkenYatsi: {
+    bildirimBaslik: 'Isya awal, Subuh mudah',
+    bildirimGovde: 'Setelah malam yang awal, kamu lebih sering dapat Subuh.',
+    satir: 'Setelah {gece} malam Isya awal, Anda bangun Subuh {sabah} kali.',
+    ek: 'Setiap malam pukul {saat}. Tidak datang jika sudah salat.',
+  },
+  bayramSonrasi: {
+    bildirimBaslik: 'Jaga pagimu',
+    bildirimGovde: 'Sahur selesai, besok biar aku bangunkan.',
+  },
+  yoklama: {
+    bildirimBaslik: '{vakit} menunggumu',
+    kalan: 'Sisa {sure}.',
+    alisilan: 'Biasanya kamu salat sekitar {saat}.',
+    ayar: 'Jika jam biasa saya lewat',
+    ayarOzet: 'Pengingat pertama salat itu datang lebih awal',
+  },
   kildimDugmesi: {
     bildirimBaslik: 'Tidak perlu buka aplikasi',
     bildirimGovde: 'Selesai salat, tekan lama aku.',

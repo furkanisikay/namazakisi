@@ -23,6 +23,27 @@ export const koc = {
     kur: 'Fa bra anim',
     takvim: 'Sɛdeɛ me kalenda te',
   },
+  gunKisaliyor: {
+    bildirimBaslik: '{vakit} bere sa ntɛm seesei',
+    bildirimGovde: '{gun}: bere no sa {saat}.',
+  },
+  erkenYatsi: {
+    bildirimBaslik: 'Isha ntɛm, Fajr yɛ mmerɛw',
+    bildirimGovde: 'Anadwo a wobɔ mpae ntɛm akyi no, wotaa nya Fajr.',
+    satir: 'Isha ntɛm anadwo {gece} akyi no, mosɔree Fajr mpɛn {sabah}.',
+    ek: 'Anwummere biara {saat}. Sɛ moabɔ mpae a, ɛmma.',
+  },
+  bayramSonrasi: {
+    bildirimBaslik: 'Ma w’anɔpa nkɔ so',
+    bildirimGovde: 'Suhoor aba awiei, ɔkyena me na mɛnyan wo.',
+  },
+  yoklama: {
+    bildirimBaslik: '{vakit} retwɛn wo',
+    kalan: 'Aka {sure}.',
+    alisilan: 'Wotaa bɔ mpae bɛyɛ {saat}.',
+    ayar: 'Sɛ me bere a metaa de twam a',
+    ayarOzet: 'Saa mpaebɔ no nkaebɔ a edi kan no ba ntɛm',
+  },
   kildimDugmesi: {
     bildirimBaslik: 'Ɛho nhia sɛ wubue app no',
     bildirimGovde: 'Wobɔ mpae wie a, mia me so kyɛ.',

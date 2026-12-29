@@ -60,6 +60,7 @@ import { KAZA_ADLARI } from '../../core/kaza/farzSonrasiKazaOnerisi';
 import { bicim, metin, sayili, sayiYaz } from '../../core/dil/aktifDil';
 import { rakamlariNormallestir } from '../../core/dil/rakam';
 import { useMetin } from '../hooks/useMetin';
+import { KAZA_SABITLERI } from '../../core/constants/UygulamaSabitleri';
 import { useFeedback } from '../../core/feedback';
 import type { KazaStackParamList } from '../../navigation/kazaEkranlari';
 import { EN_KUCUK_OLCEK } from '../components/gezinme/SigdirilanEtiketler';
@@ -524,11 +525,48 @@ export const KazaDefteriSayfasi: React.FC = () => {
             </TouchableOpacity>
           )}
 
-          {/* Günlük hedef (yalnız belirlenmişse; düzenleme "Diğer"de) */}
+          {/* Biteceği gün ve günde bir kaza fazlasının kazandırdığı */}
+          {istatistik?.tahminiTamamlanmaTarihi ? (
+            <View testID="kaza-bitis" style={[styles.bitisSatiri, { borderTopColor: renkler.sinir }]}>
+              <FontAwesome5 name="flag-checkered" size={14} color={renkler.birincil} />
+              <Text style={[styles.bitisEtiket, { color: renkler.metin }]}>{m.tempoBitis}</Text>
+              <Text style={[styles.bitisTarih, { color: renkler.metin }]}>
+                {tahminiTarihiFormatla(istatistik.tahminiTamamlanmaTarihi)}
+              </Text>
+            </View>
+          ) : null}
+          {/* Kendi seçtiği başka bir hedef varsa araya girmez. */}
+          {istatistik?.birFazla && [0, KAZA_SABITLERI.VARSAYILAN_GUNLUK_HEDEF, istatistik.birFazla.hedef].includes(kazaDurumu.gunlukHedef) ? (
+            <View testID="kaza-bir-fazla" style={[styles.bitisSatiri, { borderTopColor: renkler.sinir }]}>
+              <FontAwesome5 name="bullseye" size={14} color={renkler.birincil} />
+              <View style={styles.bitisEtiket}>
+                <Text style={{ fontSize: 14, color: renkler.metin }}>{sayili(m.gundeKaza, istatistik.birFazla.hedef)}</Text>
+                <Text style={[styles.bitisTarih, { color: renkler.birincil }]}>{tahminiTarihiFormatla(istatistik.birFazla.tarih)}</Text>
+              </View>
+              {kazaDurumu.gunlukHedef !== istatistik.birFazla.hedef && (
+                <TouchableOpacity
+                  testID="kaza-hedef-ekle"
+                  onPress={() => dispatch(gunlukHedefiGuncelle({ hedef: istatistik.birFazla?.hedef ?? 1 }))}
+                  accessibilityRole="button"
+                  accessibilityLabel={`${m.gunlukHedef}: ${sayili(m.gundeKaza, istatistik.birFazla.hedef)}`}
+                  style={[styles.inceleButon, { borderColor: renkler.sinir, backgroundColor: renkler.arkaplan }]}
+                >
+                  <Text style={[styles.inceleMetin, { color: renkler.metin }]}>{metinler.gununAyeti.duvar.uygulayin}</Text>
+                </TouchableOpacity>
+              )}
+            </View>
+          ) : null}
+
+          {/* Günlük hedef (yalnız belirlenmişse; dokununca düzenlenir) */}
           {kazaDurumu.gunlukHedef > 0 && (
-            <View
+            <TouchableOpacity
               testID="kaza-gunluk-hedef"
-              accessible
+              onPress={() => {
+                setModalGirdi(String(kazaDurumu.gunlukHedef));
+                setAktifModal({ tip: 'gunlukHedef' });
+              }}
+              activeOpacity={0.7}
+              accessibilityRole="button"
               accessibilityLabel={bicim(m.bugunHedef, { yapilan: kazaDurumu.gunlukTamamlanan, hedef: kazaDurumu.gunlukHedef })}
               style={styles.gunlukHedefOzet}
             >
@@ -551,7 +589,7 @@ export const KazaDefteriSayfasi: React.FC = () => {
                   ]}
                 />
               </View>
-            </View>
+            </TouchableOpacity>
           )}
         </Animated.View>
 
@@ -1118,6 +1156,16 @@ const styles = StyleSheet.create({
     fontSize: 12,
     marginTop: 2,
   },
+  bitisSatiri: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
+    marginTop: 12,
+    paddingTop: 12,
+    borderTopWidth: StyleSheet.hairlineWidth,
+  },
+  bitisEtiket: { flex: 1, fontSize: 14 },
+  bitisTarih: { fontSize: 15, fontWeight: '700' },
   tahminiSatir: {
     flexDirection: 'row',
     alignItems: 'center',

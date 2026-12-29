@@ -23,6 +23,27 @@ export const koc = {
     kur: 'Пештар гузаронед',
     takvim: 'Мувофиқи тақвими ман',
   },
+  gunKisaliyor: {
+    bildirimBaslik: '{vakit} акнун барвақттар тамом мешавад',
+    bildirimGovde: '{gun}: охири вақт {saat}.',
+  },
+  erkenYatsi: {
+    bildirimBaslik: 'Хуфтан барвақт, бомдод осон',
+    bildirimGovde: 'Пас аз шабҳои барвақт ба бомдод бештар мехезӣ.',
+    satir: 'Пас аз {gece} шаби хуфтани барвақт {sabah} бор ба бомдод хестед.',
+    ek: 'Ҳар бегоҳ {saat}. Агар хонда бошед, намеояд.',
+  },
+  bayramSonrasi: {
+    bildirimBaslik: 'Субҳҳо аз они ту бимонад',
+    bildirimGovde: 'Саҳарӣ тамом шуд, пагоҳ туро ман бедор мекунам.',
+  },
+  yoklama: {
+    bildirimBaslik: '{vakit} туро интизор аст',
+    kalan: '{sure} мондааст.',
+    alisilan: 'Одатан тақрибан {saat} мехонӣ.',
+    ayar: 'Агар вақти муқаррариам гузарад',
+    ayarOzet: 'Ёдоварии аввали он намоз барвақттар меояд',
+  },
   kildimDugmesi: {
     bildirimBaslik: 'Барномаро кушодан лозим нест',
     bildirimGovde: 'Пас аз намоз маро пахш карда нигоҳ дор.',

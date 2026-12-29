@@ -23,6 +23,27 @@ export const koc = {
     kur: 'اڳتي ڪريو',
     takvim: 'منهنجي ڪئلينڊر موجب',
   },
+  gunKisaliyor: {
+    bildirimBaslik: '{vakit} جو وقت هاڻي جلدي ختم ٿئي ٿو',
+    bildirimGovde: '{gun}: وقت {saat} تي ختم ٿئي ٿو.',
+  },
+  erkenYatsi: {
+    bildirimBaslik: 'عشاء جلدي، فجر آسان',
+    bildirimGovde: 'جلدي وارين راتين کان پوءِ توکي فجر وڌيڪ ملي ٿي.',
+    satir: 'جلدي عشاء وارين {gece} راتين کان پوءِ توهان {sabah} ڀيرا فجر لاءِ اٿيا.',
+    ek: 'هر شام {saat}. پڙهي هجي ته نه ايندي.',
+  },
+  bayramSonrasi: {
+    bildirimBaslik: 'صبح تنهنجا رهن',
+    bildirimGovde: 'سحري ختم ٿي، سڀاڻي مان توکي جاڳائيندس.',
+  },
+  yoklama: {
+    bildirimBaslik: '{vakit} تنهنجو انتظار ڪري ٿي',
+    kalan: '{sure} باقي آهن.',
+    alisilan: 'تون عام طور {saat} جي ويجهو پڙهندو آهين.',
+    ayar: 'جيڪڏهن منهنجو معمول جو وقت گذري وڃي',
+    ayarOzet: 'ان نماز جي پهرين ياد ڏياري جلدي اچي ٿي',
+  },
   kildimDugmesi: {
     bildirimBaslik: 'ايپ کولڻ جي ضرورت ناهي',
     bildirimGovde: 'نماز پڙهي مون کي دٻائي رک.',

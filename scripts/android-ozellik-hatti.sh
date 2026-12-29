@@ -353,8 +353,8 @@ hazirlik_uygula() {
       saat_kur "$(TZ=Europe/Istanbul date +%m%d0930%Y)"
       ;;
     koc-ani)
-      # Koc tohumlari (`koc*`) onumuzdeki pazara gore yazilir; uygulama plani o sabah kurar.
-      saat_kur "$(TZ=Europe/Istanbul date -d "+$(( (7 - $(TZ=Europe/Istanbul date +%w)) % 7 )) days" +%m%d0830%Y)"
+      # Koc tohumlari (`koc*`) kendi oneri gunune gore yazilir (`kocGunu`); uygulama plani o sabah kurar.
+      saat_kur "$(TZ=Europe/Istanbul node -e 'const g=require("./scripts/ozellik-tohum-verisi").kocGunu(process.argv[1]),i=(n)=>String(n).padStart(2,"0");console.log(i(g.getMonth()+1)+i(g.getDate())+"0830"+g.getFullYear())' "$varyant")"
       ;;
     sahur-ani|sehir-ani) ;;
     gunun-ayeti-cihaz)
@@ -446,6 +446,8 @@ hazirlik_bitir() {
       local ek an
       for ek in "" -wal -shm; do adb exec-out run-as "$PAKET" cat "databases/RKStorage$ek" > "/tmp/koc.db$ek" 2>/dev/null || true; done
       an=$(node -e 'const{DatabaseSync:D}=require("node:sqlite");const r=new D("/tmp/koc.db").prepare("SELECT value FROM catalystLocalStorage WHERE key=?").get("@namaz_akisi/koc_onerileri");const p=r&&JSON.parse(r.value).planli;if(p)console.log(p.anMs/1000|0)' 2>/dev/null || true)
+      # Yoklama oneri degildir, vaktin ilk hatirlatmasidir: ani tohumdan bellidir.
+      if [ "$varyant" = kocyoklama ]; then an=$(TZ=Europe/Istanbul node -p 'require("./scripts/ozellik-tohum-verisi").kocYoklamaAni()/1000|0'); fi
       if [ -z "$an" ]; then echo "koc: planli bildirim yok ($varyant)"; saati_geri_al; return; fi
       echo "koc: $varyant bildirimi $(TZ=Europe/Istanbul date -d "@$an")"
       saat_kur "$(TZ=Europe/Istanbul date -d "@$((an - 60))" +%m%d%H%M%Y)"
@@ -454,13 +456,13 @@ hazirlik_bitir() {
       saat_kur "$(TZ=Europe/Istanbul date -d "@$((an + 60))" +%m%d%H%M%Y)"
       sleep 25
       kapali_acik "$CIKIS/${PROFIL}-$2/38-$varyant"
-      if [ "$varyant" = kockildim ]; then
+      if [ "$varyant" = kockildim ] || [ "$varyant" = kocyoklama ]; then
         dugum_dokun '/text="[^"]*(Kıldım|I.ve prayed)"/i'
         sleep 20
         kare "$CIKIS/${PROFIL}-$2/38-$varyant-kildim.png"
         adb shell cmd statusbar collapse || true
       else
-        dugum_dokun '/text="[^"]*(kaldırayım|söyleyeyim|ekleyelim|wake you|Shall)[^"]*"/i'
+        dugum_dokun '/text="[^"]*(kaldırayım|söyleyeyim|ekleyelim|bitiyor|sabah kolay|sende kalsın|wake you|Shall|ends earlier|easier Fajr|your mornings)[^"]*"/i'
         sleep 25
         dugum_dokun '/text="Sonra"/' # guncelleme onerisi sahneyi ortmesin
         kare "$CIKIS/${PROFIL}-$2/38-$varyant-pencere.png"

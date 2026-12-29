@@ -23,6 +23,27 @@ export const koc = {
     kur: 'Avancer',
     takvim: 'Régler selon mon agenda',
   },
+  gunKisaliyor: {
+    bildirimBaslik: '{vakit} se termine plus tôt',
+    bildirimGovde: '{gun} : l’heure finit à {saat}.',
+  },
+  erkenYatsi: {
+    bildirimBaslik: 'Isha tôt, Fajr facile',
+    bildirimGovde: 'Après une nuit commencée tôt, tu fais plus souvent Fajr.',
+    satir: 'Après un Isha tôt, vous avez fait Fajr {sabah} fois sur {gece}.',
+    ek: 'Chaque soir à {saat}. Rien si vous avez prié.',
+  },
+  bayramSonrasi: {
+    bildirimBaslik: 'Garde tes matins',
+    bildirimGovde: 'Le souhour est fini. Demain, je te réveille.',
+  },
+  yoklama: {
+    bildirimBaslik: '{vakit} t’attend',
+    kalan: 'Il reste {sure}.',
+    alisilan: 'Tu pries souvent vers {saat}.',
+    ayar: 'Si mon heure habituelle passe',
+    ayarOzet: 'Le premier rappel de cette prière vient plus tôt',
+  },
   kildimDugmesi: {
     bildirimBaslik: 'Pas besoin d’ouvrir l’application',
     bildirimGovde: 'Après ta prière, appuie longuement sur moi.',

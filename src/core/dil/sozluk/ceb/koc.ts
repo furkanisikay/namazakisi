@@ -23,6 +23,27 @@ export const koc = {
     kur: 'Isayo',
     takvim: 'Sumala sa akong kalendaryo',
   },
+  gunKisaliyor: {
+    bildirimBaslik: '{vakit}: mas sayo na nga mahuman',
+    bildirimGovde: '{gun}: mahuman ang oras sa {saat}.',
+  },
+  erkenYatsi: {
+    bildirimBaslik: 'Sayo nga Isha, sayon nga Fajr',
+    bildirimGovde: 'Human sa sayo nga gabii, mas kanunay nimong maabtan ang Fajr.',
+    satir: 'Human sa sayo nga Isha, naabtan ninyo ang Fajr og {sabah} sa {gece} ka gabii.',
+    ek: 'Kada gabii sa {saat}. Dili moabot kon nakaampo na.',
+  },
+  bayramSonrasi: {
+    bildirimBaslik: 'Imoha ang mga buntag',
+    bildirimGovde: 'Human na ang suhoor. Ako ang mopukaw nimo ugma.',
+  },
+  yoklama: {
+    bildirimBaslik: 'Naghulat nimo ang {vakit}',
+    kalan: '{sure} na lang.',
+    alisilan: 'Kasagaran mag-ampo ka mga {saat}.',
+    ayar: 'Kon molabay ang naandan nakong oras',
+    ayarOzet: 'Mas sayo moabot ang unang pahinumdom sa maong pag-ampo',
+  },
   kildimDugmesi: {
     bildirimBaslik: 'Dili kinahanglang ablihan ang app',
     bildirimGovde: 'Human ka makaampo, pinduta ko og dugay.',

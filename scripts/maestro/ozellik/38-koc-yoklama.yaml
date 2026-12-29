@@ -1,0 +1,11 @@
+# tohum: kocyoklama
+# hazirlik: koc-ani
+# profil: telefon
+# Koç: alışılan saat boş geçince ilk hatırlatmanın sorusu. Uygulama açılıp bildirimi kurar; hat saati bildirimin anına alır, bildirimi ve
+# açılan pencereyi çeker (38-kocyoklama-*).
+appId: com.furkanisikay.namazakisi
+---
+- runFlow: _acilis.yaml
+- waitForAnimationToEnd:
+    timeout: 5000
+- pressKey: Home

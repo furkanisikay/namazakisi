@@ -11,9 +11,14 @@ import type { MuhafizMatrisi, MuhafizVakti } from '../muhafiz/matrisTipleri';
 import { muhafizVakitleriniHesapla, vakitTeslimAdaylari, type MuhafizKoordinat, type MuhafizVakitZamani } from '../muhafiz/muhafizTeslimPlani';
 import { VARSAYILAN_PENCERE_YONU } from '../muhafiz/pencereTipleri';
 import { gunEkle, ISOTarihiDateNesnesiNeCevir } from '../utils/TarihYardimcisi';
-import { isaretsizGunler, kaynakKullanildiMi, penceredekiGunler, topluIsaretlenenGunler, type Gecmis, type KilinanGunler } from './gecmis';
+import { bitenRamazan } from '../samimiyet/ozelGunler';
+import { KOD_NAMAZ } from '../sade/sadeGorunum';
+import { YATIS_SAATLERI } from '../yatis/yatisAyarlari';
+import { alisilanAn, aliskanligiBul, gunBasi, namazAni } from './aliskanlik';
+import { isaretsizGunler, kaynakKullanildiMi, PENCERE_GUN, penceredekiGunler, topluIsaretlenenGunler, type Gecmis, type KilinanGunler } from './gecmis';
 import { onerilebilirMi, type KocOneriHafizasi, type KocOneriId } from './oneriHafizasi';
 import { sabahAlarmiOnerisi } from './sabahAlarmiOnerisi';
+import { vakitAraligi } from './vakitAraligi';
 
 const DK = 60_000;
 const GUN_MS = 24 * 60 * DK;
@@ -30,6 +35,13 @@ export const HAFTA_ICI_ESIGI = 4;
 const HAFTA_SONU_TAVANI = 1;
 export const TOPLU_GUN_ESIGI = 5;
 export const TAM_GUN_ESIGI = 21;
+/** Yatsının erken ve geç kılındığı geceler ancak ikisinden de bu kadar varsa karşılaştırılır. */
+export const GECE_ESIGI = 5;
+const GECE_PENCERESI = 30;
+const SABAH_FARKI = 0.4;
+const YARIM_SAAT = 30;
+/** Yatsı hatırlatması eşikten bu kadar önce gelir. */
+export const ERKEN_YATSI_ONCE_DK = 15;
 
 export interface KocOneriGirdisi {
     platform: 'android' | 'ios';
@@ -39,6 +51,8 @@ export interface KocOneriGirdisi {
     /** iPhone'da izin reddedildiyse alarm önerilmez. */
     alarmVar: boolean;
     kuslukAcik: boolean;
+    /** Yatmadan önceki yatsı hatırlatması açık mı? */
+    yatisAcik: boolean;
     geceSessizligi?: GeceSessizligi;
     kilinanlar: KilinanGunler;
     kildimIzleri: KildimIzDefteri;
@@ -56,6 +70,17 @@ export interface KocOnerisi {
     /** Kartın üst satırındaki vakit ve saati. */
     vakit?: MuhafizVakti;
     vakitAni: Date;
+    /** Pencerenin yazacağı bilgi; bildirimin verisiyle taşınır. */
+    ek?: KocOneriEki;
+}
+
+export interface KocOneriEki {
+    /** `gunKisaliyor`: vaktin alışılan saatten önce çıktığı ilk günün çıkışı (ms). */
+    cikis?: number;
+    /** `erkenYatsi`: erken sayılan saat (günün başından dk), o geceler ve sabahı işaretli olanlar. */
+    esikDk?: number;
+    gece?: number;
+    sabah?: number;
 }
 
 interface Baglam extends KocOneriGirdisi {
@@ -97,6 +122,82 @@ const sabah = (b: Baglam): KocOnerisi | null => {
     return o && { id: 'sabahAlarmi', an: o.an, gun: o.aksam, vakit: 'imsak', vakitAni: o.imsak };
 };
 
+/** Bayramın son akşamı: Ramazan'da sabahı oturan, öncesinde oturmamış kişiye. */
+function bayramSonrasi(b: Baglam): KocOnerisi | null {
+    if (!b.alarmVar || !onerilebilirMi(b.hafiza, 'bayramSonrasi', gunEkle(b.gecmis.sonGun, 1))) return null;
+    const oran = (sonGun: string, gunSayisi: number): number | null => {
+        const gunler = penceredekiGunler({ ...b.gecmis, sonGun }, gunSayisi);
+        return gunler.length < 10 ? null : gunler.filter((g) => b.kilinanlar[g]?.includes('imsak')).length / gunler.length;
+    };
+    const o = sabahAlarmiOnerisi(b, (aksam) => {
+        const r = bitenRamazan(aksam);
+        if (!r) return false;
+        const ramazanda = oran(r.bitis, Math.round((gunBasi(r.bitis) - gunBasi(r.baslangic)) / GUN_MS) + 1);
+        const once = oran(gunEkle(r.baslangic, -1), PENCERE_GUN);
+        return ramazanda !== null && once !== null && ramazanda >= 0.8 && once <= 0.5;
+    });
+    return o && { id: 'bayramSonrasi', an: o.an, gun: o.aksam, vakit: 'imsak', vakitAni: o.imsak };
+}
+
+/** Pazar akşamı 20.30, hafta başlamadan. */
+function pazarAksami(simdi: Date): Date | null {
+    const an = new Date(simdi.getFullYear(), simdi.getMonth(), simdi.getDate(), 20, 30);
+    return an.getDay() === 0 && an > simdi ? an : null;
+}
+
+/** Vakit, kişinin alıştığı saatten önce çıkmaya bu hafta başlıyor. */
+function gunKisaliyor(b: Baglam): KocOnerisi | null {
+    const an = pazarAksami(b.simdi);
+    if (!b.muhafiz?.aktif || !an) return null;
+    const bugun = gunEkle(b.gecmis.sonGun, 1);
+    for (const vakit of ['ikindi', 'ogle'] as const) {
+        const aralik = (gun: string) => vakitAraligi(b.koordinat, gun, vakit);
+        const bugunku = aralik(bugun);
+        const dunku = aralik(b.gecmis.sonGun);
+        const a = !girisYonluMu(b.muhafiz.matris, vakit) && aliskanligiBul(b.kildimIzleri, KOD_NAMAZ[vakit], bugun, aralik);
+        if (!a || a.tur !== 'saat' || !bugunku || !dunku || alisilanAn(a, b.gecmis.sonGun, 0) >= dunku.cikis) continue;
+        // Altı gün: haftanın adı tek bir günü gösterir. Bugün başladıysa yarın da öyledir.
+        for (let i = 1; i <= 6; i++) {
+            const gun = gunEkle(bugun, i);
+            const cikis = aralik(gun)?.cikis;
+            if (cikis && cikis <= alisilanAn(a, gun, 0)) {
+                return { id: 'gunKisaliyor', an, gun: bugun, vakit, vakitAni: new Date(bugunku.giris), ek: { cikis } };
+            }
+        }
+    }
+    return null;
+}
+
+/** Yatsıyı erken kıldığı gecelerin sabahı belirgin biçimde daha doluysa. */
+function erkenYatsi(b: Baglam): KocOnerisi | null {
+    if (b.yatisAcik) return null;
+    const giris = siradakiGiris(b, 'yatsi');
+    if (!giris) return null;
+    const olculen = penceredekiGunler(b.gecmis, GECE_PENCERESI).flatMap((gun) => {
+        const ertesi = gunEkle(gun, 1);
+        const iz = b.kildimIzleri[gun]?.[KOD_NAMAZ.yatsi];
+        const sabahlar = b.kilinanlar[ertesi] ?? [];
+        const sabah = sabahlar.includes('imsak');
+        // Hiç işaretlenmemiş gün "kalkmadı" demek değildir.
+        if (!iz || ertesi > b.gecmis.sonGun || b.ozelGundeMi(ertesi) || (!sabah && sabahlar.length < 2)) return [];
+        const an = namazAni(iz, vakitAraligi(b.koordinat, gun, 'yatsi'));
+        return an === null ? [] : [{ dk: (an - gunBasi(gun)) / DK, sabah }];
+    });
+    if (olculen.length < 2 * GECE_ESIGI) return null;
+    const ortanca = olculen.map((x) => x.dk).sort((x, y) => x - y)[Math.floor(olculen.length / 2)];
+    // Ortancanın hemen üstündeki buçuk ya da tam saat: ortancaya yığılan geceler erken sayılır.
+    const esikDk = (Math.floor(ortanca / YARIM_SAAT) + 1) * YARIM_SAAT;
+    const erken = olculen.filter((x) => x.dk < esikDk);
+    const gec = olculen.filter((x) => x.dk >= esikDk);
+    const dolu = (d: typeof olculen) => d.filter((x) => x.sabah).length;
+    if (erken.length < GECE_ESIGI || gec.length < GECE_ESIGI) return null;
+    if (dolu(erken) / erken.length - dolu(gec) / gec.length < SABAH_FARKI) return null;
+    // Hatırlatma saati ayarın sunduğu saatlerden olmalı ve o akşam vakit çoktan girmiş olmalı.
+    if (!YATIS_SAATLERI.includes(Math.floor(esikDk / 60) % 24)) return null;
+    if (gunBasi(giris.tarih) + (esikDk - ERKEN_YATSI_ONCE_DK) * DK <= giris.giris.getTime() + GIRISTEN_SONRA_MS) return null;
+    return { ...vaktinde('erkenYatsi', giris), ek: { esikDk, gece: erken.length, sabah: dolu(erken) } };
+}
+
 export const sesliAcikMi = (matris: MuhafizMatrisi, vakit: MuhafizVakti): boolean =>
     matris[vakit].seviyeler.some((s) => s.kanallar.sesli === true);
 
@@ -125,10 +226,8 @@ export const girisYonluMu = (matris: MuhafizMatrisi, vakit: MuhafizVakti): boole
 function erkenHatirlatma(b: Baglam): KocOnerisi | null {
     const m = b.muhafiz;
     if (!m?.aktif) return null;
-    const { simdi } = b;
-    // Pazar akşamı, hafta başlamadan.
-    const an = new Date(simdi.getFullYear(), simdi.getMonth(), simdi.getDate(), 20, 30);
-    if (an.getDay() !== 0 || an <= simdi) return null;
+    const an = pazarAksami(b.simdi);
+    if (!an) return null;
     const vakit = kacanlar(b, ['ogle', 'ikindi'], (gunler, v) => {
         if (girisYonluMu(m.matris, v)) return 0;
         const haftaSonu = gunler.filter(haftaSonuMu).length;
@@ -161,10 +260,10 @@ function kusluk(b: Baglam): KocOnerisi | null {
     return null;
 }
 
-const SIRA = [sabah, sesliOkuma, erkenHatirlatma, kildimDugmesi, kusluk];
+const SIRA = [bayramSonrasi, sabah, gunKisaliyor, sesliOkuma, erkenHatirlatma, erkenYatsi, kildimDugmesi, kusluk];
 
-/** Kaç günlük kayıt okunmalı. */
-export const KOC_KAYIT_GUNU = 30;
+/** Kaç günlük kayıt okunmalı: biten Ramazan, bayram ve öncesindeki iki hafta sığar. */
+export const KOC_KAYIT_GUNU = 50;
 
 export function kocOnerisiSec(g: KocOneriGirdisi): KocOnerisi | null {
     const vakitler = [g.simdi, new Date(g.simdi.getTime() + GUN_MS)]

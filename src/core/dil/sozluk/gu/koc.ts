@@ -23,6 +23,27 @@ export const koc = {
     kur: 'વહેલું કરો',
     takvim: 'મારા કૅલેન્ડર મુજબ',
   },
+  gunKisaliyor: {
+    bildirimBaslik: '{vakit} હવે વહેલી પૂરી થાય છે',
+    bildirimGovde: '{gun}: સમય {saat} વાગ્યે પૂરો.',
+  },
+  erkenYatsi: {
+    bildirimBaslik: 'ઈશા વહેલી, ફજર સહેલી',
+    bildirimGovde: 'વહેલી રાતો પછી તને ફજર વધુ મળે છે.',
+    satir: 'વહેલી ઈશાની {gece} રાત પછી તમે {sabah} વાર ફજર માટે ઊઠ્યા.',
+    ek: 'દરરોજ સાંજે {saat}. પઢી લીધી હોય તો નહીં આવે.',
+  },
+  bayramSonrasi: {
+    bildirimBaslik: 'સવાર તારી જ રહે',
+    bildirimGovde: 'સહેરી પૂરી થઈ, કાલે હું તને જગાડીશ.',
+  },
+  yoklama: {
+    bildirimBaslik: '{vakit} તારી રાહ જુએ છે',
+    kalan: '{sure} બાકી છે.',
+    alisilan: 'તું સામાન્ય રીતે {saat} આસપાસ પઢે છે.',
+    ayar: 'મારો રોજનો સમય વીતી જાય તો',
+    ayarOzet: 'તે નમાજની પહેલી યાદ વહેલી આવે છે',
+  },
   kildimDugmesi: {
     bildirimBaslik: 'ઍપ ખોલવાની જરૂર નથી',
     bildirimGovde: 'નમાઝ પઢીને મને દબાવી રાખ.',
