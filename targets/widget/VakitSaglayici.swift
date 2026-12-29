@@ -27,8 +27,6 @@ struct VakitGirdisi: TimelineEntry {
     let gunVakitleri: [GunSatiri]
     /// Veri var ama tukenmis (uygulama uzun suredir acilmadi).
     let veriEski: Bool
-    /// Gosterilen namaz gununun sozu (kedili widget).
-    var soz: KutuSozu? = nil
 
     static func bos(_ tarih: Date) -> VakitGirdisi {
         VakitGirdisi(date: tarih, gorunum: nil, gunVakitleri: [], veriEski: false)
@@ -80,8 +78,7 @@ struct VakitSaglayici: TimelineProvider {
                 gunVakitleri: gun.map {
                     GunSatiri(vakit: $0, kilindi: WidgetKarari.kilindiMi($0, kilinanlar: kilinanlar, bekleyenler: bekleyenler))
                 },
-                veriEski: g.aktif == nil && g.sonraki == nil,
-                soz: g.gunTarihi.flatMap { cizelge.sozler?[$0] }
+                veriEski: g.aktif == nil && g.sonraki == nil
             )
         }
 
@@ -107,8 +104,7 @@ struct VakitSaglayici: TimelineProvider {
             date: simdi,
             gorunum: WidgetGorunumu(aktif: ogle, bitisMs: ikindi.ms, kilindi: false, sonraki: ikindi, gunTarihi: ogle.tarih),
             gunVakitleri: gun.map { GunSatiri(vakit: $0, kilindi: $0.vakit == "sabah") },
-            veriEski: false,
-            soz: SiriDeposu.varsayilan.cizelge()?.sozler?[ogle.tarih]
+            veriEski: false
         )
     }
 }

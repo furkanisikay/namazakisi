@@ -2341,14 +2341,13 @@ private struct SiradakiPaneli: View {
 
 /// "Kildim" — yalniz iOS 17+ ana ekran (etkilesimli widget). Uzanti dagitim hedefi 16.2
 /// oldugu icin kapi burada.
-struct KildimDugmesi: View {
+private struct KildimDugmesi: View {
     let tarih: String
     let kayitVakti: String
     let ad: String
-    var renk: Color = WidgetSabitleri.yesil
     var body: some View {
         if #available(iOS 17.0, *) {
-            KildimDugmesi17(tarih: tarih, kayitVakti: kayitVakti, ad: ad, renk: renk)
+            KildimDugmesi17(tarih: tarih, kayitVakti: kayitVakti, ad: ad)
         }
     }
 }
@@ -2360,7 +2359,6 @@ private struct KildimDugmesi17: View {
     let tarih: String
     let kayitVakti: String
     let ad: String
-    let renk: Color
     @Environment(\.showsWidgetContainerBackground) private var konteynerGorunur
 
     var body: some View {
@@ -2370,7 +2368,7 @@ private struct KildimDugmesi17: View {
                     .font(YaziTipi.stil(.caption).weight(.semibold))
                     .frame(maxWidth: .infinity)
             }
-            .tint(renk)
+            .tint(WidgetSabitleri.yesil)
             .accessibilityLabel(WidgetMetin.m.bicim(WidgetMetin.m.kildimErisim, ["ad": ad]))
         }
     }

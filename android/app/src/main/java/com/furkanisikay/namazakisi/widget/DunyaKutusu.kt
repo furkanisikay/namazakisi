@@ -139,7 +139,7 @@ object DunyaKutusuGuncelleyici {
     private fun boy(yonetici: AppWidgetManager, id: Int): Boy? = BOYLAR[yonetici.getAppWidgetInfo(id)?.provider?.className]
 
     private fun hal(a: WidgetVeriDeposu.Anlik, veri: DunyaVerisi?): DunyaHali? =
-        // Kuyruktaki dokunuş kutuda bitmiştir (kedili kutu ve iPhone gibi).
+        // Kuyruktaki dokunuş kutuda bitmiştir (iPhone gibi).
         DunyaKarari.hal(a.vakitler, a.simdiMs, veri) { a.kildim == KildimDurumu.KILINDI || a.kildim == KildimDurumu.BEKLIYOR }
 
     /** Resmin göründüğü alan (dp). */

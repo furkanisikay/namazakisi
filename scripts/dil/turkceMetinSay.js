@@ -45,7 +45,6 @@ const HARIC = new Set([
     'src/core/data/sureAdlari.ts', // sûre adları: özel ad, çevrilmez
     'src/core/rehber/okumalar.ts', // Arapça duaların Türkçe okunuşu; öbür dillerin okunuşu Arapçadan üretilir
     'src/core/data/dunyaSehirleriKutu.ts', // şehir adları ve yalnız Türkçede gösterilen ekli cümleler
-    'src/core/data/namazSozuTurkce.ts', // Türkçe Fâtiha anlamı ve yalnız Türkçede gösterilen kısa etiketler
     'src/core/dil/yazi.ts', // Kiril → Latin harf tabloları (Kazak Latin ş, ğ, ü, ö, ı): veri, metin değil
 ]);
 const DIZE = /(['"`])((?:\\.|(?!\1)[^\\\n])*)\1/g;

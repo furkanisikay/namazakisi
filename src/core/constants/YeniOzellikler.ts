@@ -98,22 +98,8 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
         aciklama:
             'Telefonunuzun ana ekranına ekleyebileceğiniz yeni kutuda, vaktin şu an hangi şehirlere girdiğini ve size ne kadar kaldığını dünyanın üzerinde görürsünüz.',
         detayAciklama:
-            '"Kıldım" düğmesi kutunun içindedir. Telefonunuzun ana ekranına uzun basıp kutular arasından Namaz Akışı\'nı seçin, size uyan boyu ekleyin.',
+            'Geniş ve büyük boyda "Kıldım" düğmesi de vardır. Telefonunuzun ana ekranına uzun basıp kutular arasından Namaz Akışı\'nı seçin, size uyan boyu ekleyin.',
         ikon: 'globe-asia',
-        kartGoster: true,
-    },
-    // Kedili kutu: yeni, isteğe bağlı widget; ekli kutular ve ana sayfa değişmez.
-    {
-        id: 'namaz-sozu',
-        platformlar: ['android', 'ios'],
-        surum: '0.91.0',
-        tarih: '2026-12-29',
-        baslik: 'Kapıda bekleyen kedili kutu',
-        aciklama:
-            'Telefonunuzun ana ekranına ekleyebileceğiniz yeni kutuda kedi sizi namaza çağırır. Her gün namazda söylediğiniz bir sözün anlamı yazar.',
-        detayAciklama:
-            '"Kıldım" düğmesi kutunun içindedir. Telefonunuzun ana ekranına uzun basıp kutular arasından Namaz Akışı\'nı seçin.',
-        ikon: 'cat',
         kartGoster: true,
     },
     {

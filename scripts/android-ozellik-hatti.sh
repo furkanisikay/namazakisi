@@ -366,7 +366,6 @@ hazirlik_uygula() {
       adb shell ime disable "$ESKI_KLAVYE" >/dev/null 2>&1 || true
       echo "klavye kapatildi: $ESKI_KLAVYE"
       ;;
-    kedi-kutu) ;; # is hazirlik_bitir'de: uygulama once kutunun verisini yazar
     # Ikindi suruyor, aksam doguda: kutunun asil ani. Is hazirlik_bitir'de.
     dunya-kutu) saat_kur "$(TZ=Europe/Istanbul date +%m%d)1640$(TZ=Europe/Istanbul date +%Y)" ;;
     bildirim-kartlari) ;; # is hazirlik_bitir'de: uygulama bir kez acildiktan sonra
@@ -440,10 +439,6 @@ hazirlik_bitir() {
         || adb shell service call alarm 3 s16 Europe/Istanbul >/dev/null 2>&1 || true
       ;;
     sabah) saati_geri_al ;;
-    kedi-kutu)
-      # Kutu temadan bagimsiz; ikinci turda ana ekran dolu oldugu icin uzun basma menuyu acmaz.
-      [ "$2" = koyu ] || bash scripts/android-kedi-kutu.sh "$CIKIS/${PROFIL}-$2" || echo "UYARI: kedi kutusu cekilemedi"
-      ;;
     dunya-kutu)
       [ "$2" = koyu ] || bash scripts/android-dunya-kutu.sh "$CIKIS/${PROFIL}-$2" || echo "UYARI: dunya kutulari cekilemedi"
       saati_geri_al

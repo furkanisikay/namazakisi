@@ -13,7 +13,7 @@ const kutular = [...manifest.matchAll(/<receiver[^>]*android:name="\.widget\.(\w
 it('manifestteki her namaz kutusu çizim listesinde ve düzeni diskte', () => {
   const liste = oku('java/com/furkanisikay/namazakisi/widget/WidgetGuncelleyici.kt').match(/SAGLAYICILAR = listOf\(([\s\S]*?)\n {4}\)/)![1];
   const adlar = kutular.map((k) => k[1]).filter((a) => a !== 'GununAyetiWidget');
-  expect(adlar).toEqual(expect.arrayContaining(['NamazWidget', 'NamazKediWidget', 'DunyaSeritWidget', 'DunyaKucukWidget', 'DunyaGenisWidget', 'DunyaBuyukWidget']));
+  expect(adlar).toEqual(expect.arrayContaining(['NamazWidget', 'DunyaSeritWidget', 'DunyaKucukWidget', 'DunyaGenisWidget', 'DunyaBuyukWidget']));
   expect(adlar.filter((a) => !liste.includes(`${a}::class.java`))).toEqual([]);
   for (const [, , bilgi] of kutular) {
     const duzen = oku(`res/xml/${bilgi}.xml`).match(/initialLayout="@layout\/(\w+)"/)![1];

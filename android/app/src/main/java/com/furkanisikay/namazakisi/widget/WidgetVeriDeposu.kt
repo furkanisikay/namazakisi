@@ -63,16 +63,6 @@ object WidgetVeriDeposu {
         emptyList()
     }
 
-    /** Kedili widget'ın sözü: namazdaki yeri ve anlamı (`kutuSozleri`); yoksa `null`. */
-    fun soz(context: Context, tarih: String): Pair<String, String>? = try {
-        val ham = prefs(context).getString(KEY_DATA, null)
-        val o = ham?.let { JSONObject(it).optJSONObject("sozler")?.optJSONObject(tarih) }
-        o?.let { it.getString("an") to it.getString("anlam") }
-    } catch (e: Exception) {
-        Log.w(TAG, "Widget sozu okunamadi", e)
-        null
-    }
-
     /** Dünya kutularının yükü (`dunyaYuku.ts`); yoksa ya da bozuksa `null`, kutu yalın adlarla çizilir. */
     fun dunya(context: Context): DunyaVerisi? = try {
         prefs(context).getString(KEY_DATA, null)?.let { JSONObject(it).optJSONObject("dunya") }?.let(DunyaVerisi::coz)
