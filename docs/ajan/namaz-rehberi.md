@@ -59,7 +59,8 @@ Ne zaman okunur: `NamazRehberiSayfasi`, `assets/rehber/`, `scripts/rehber/` ya d
 - **Parmak saate değil sayıya bağlıdır:** figür verisinde `say` işaretinden sonra her `TS` karede bir boğum vardır (`klip.js > sayKare`), sayfa söylenen tekrarı ya da halka dokunuşunu kareye çevirir. Üretimde nefes bu bölümde kapalıdır, sayfa oturuşun nefesini üstüne ekler.
 - **Birbirinden uzak iki kare karışırken kemiğin yeri mafsalında karışır** (`sahne.js > poz`, veride `mafsal`): dönüş ve yer ayrı ayrı karışınca zikir değişirken başparmak yarım metre uzuyordu. Kareleri karıştıran yeni bir geçiş yazılırsa el yakından ve geçişin ORTASINDA denetlenir; durağan karede görünmez.
 - **Avucu ya da parmağı anlatan yazı elin altında durur** (`isaretler.js`; dua, şehadet, sayma), yoksa anlattığı eli kapatır. Sayarken bakış çizgisi ve ok da konmaz (`YON.tesbih`). İkisine birden yer yoksa el yazısı kalır.
-- **Halka okuma alanında yapışkandır, metin yanında kayar** (`sayfa.html > section:has(#halka)`): ses okununca alan okunan satıra kayar, halka üstte kalırsa sayı tam sayılırken kaybolur.
+- **Sayarken değen boğum halkayla gösterilir** (`isaretler.js`, başparmak ucu `yon.R.basp`): ten tene değdiği için temas renkten seçilmez. "Eller" bakışı avucun içine bakar (`DURUS.tesbih.kam.el`); yandan bakış hangi boğuma değdiğini göstermez.
+- **Halka okuma alanında yapışkandır, metin yanında kayar** (`sayfa.html > #oku section:has(#halka)`): ses okununca alan okunan satıra kayar, halka üstte kalırsa sayı tam sayılırken kaybolur.
 - **Dua bitince eller yüze sürülür.** Dayanak: Tirmizî, Daavât 11; Diyanet sünnet sayar, rivayeti zayıf bulan âlimler vardır.
 - **Kişi okurken dudakları kıpırdar** (`Insan.agiz`), dinlerken ve anlatım sürerken kapalıdır: metin "dilinizi kıpırdatarak okuyun" der.
 - Seçim saklanır. Süren vakit "Kıldım" olunca ana ekrandaki "Namaz rehberi" bağlantısı "Tesbihat" olur.

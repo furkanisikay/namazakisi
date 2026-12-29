@@ -23,7 +23,7 @@ export const DURUS = {
   selamSag: selam('selamSag', -24), selamSol: selam('selamSol', 24),
   ayaktaSelamSag: ayaktaSelam('ayaktaSelam', -26), ayaktaSelamSol: ayaktaSelam('selamSol', 26),
   dua: otur('dua', { el: 'dua', kam: { butun: [30, 12, 2.8], el: [20, 26, 1.2] } }),
-  tesbih: otur('say', { el: 'tesbih', kam: { butun: [-30, 22, 1.95], el: [-24, 40, .8] } })
+  tesbih: otur('say', { el: 'tesbih', kam: { butun: [-30, 22, 1.95], el: [2, 60, .48] } }) /* avucun içine bakar: hangi boğuma değdiği yandan seçilmez */
 };
 export const SIRA = Object.keys(DURUS); // küçük resim şeridindeki yer
 const sec = (o, k, c) => o[k + (c === 'kadin' ? 'K' : 'E')] ?? o[k];

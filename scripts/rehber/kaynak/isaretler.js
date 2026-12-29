@@ -16,7 +16,7 @@ export class Isaretler {
     });
   }
   /** acik: {goz,el,ayak,gov}; tarif: adımın işaretleri; durgun: yazılar görünsün mü (bütün görünümde, figür yerine oturunca); bos: yazıların girmeyeceği kenar payı [sol, sağ, alt] */
-  ciz(insan, kam, acik, tarif, durgun, dt, bos) {
+  ciz(insan, kam, acik, tarif, durgun, dt, bos, tane) {
     const { t, c, g } = this, w = t.clientWidth, h = t.clientHeight, o = Math.min(devicePixelRatio, 2); if (t.width !== Math.round(w * o) || t.height !== Math.round(h * o)) { t.width = Math.round(w * o); t.height = Math.round(h * o); }
     const f = dt > 1 ? 1 : 1 - Math.exp(-dt * 14); let var_ = false; for (const k in g) { g[k] += ((acik[k] && tarif[k] ? 1 : 0) - g[k]) * f; if (g[k] < .01) g[k] = 0; else var_ = true; }
     const onde = tarif.onde; for (const k in g) if (tarif[k]) this.et[k + '_'] = tarif[k]; tarif = { goz: this.et.goz_, el: this.et.el_, ayak: this.et.ayak_, gov: this.et.gov_ }; // kalkan işaret son hâliyle söner
@@ -54,6 +54,11 @@ export class Isaretler {
       }
       c.beginPath(); hal.forEach((P, k) => k ? c.lineTo(...P) : c.moveTo(...P)); c.closePath(); c.fillStyle = RENK.goz + '40'; c.fill(); for (const [k, s] of [[6, '#fff'], [3, RENK.goz]]) { c.strokeStyle = s; c.lineWidth = k; c.stroke(); }
       yazi.push(['goz', tarif.goz, [T[0], Math.max(...hal.map(P => P[1]))], RENK.goz]); this.bakis = p.clone();
+    }
+    if (tarif.el?.[0] !== 'say' || !tane) this.say = null; else if (this.say?.n !== tane) this.say = { n: tane, t: this.say ? 0 : 1 };
+    if (g.el && this.say) { // başparmağın değdiği boğum: her sayıda bir halka yayılır
+      const P = px(cift(S.R.basp)[1]), k = kis(((this.say.t += dt) - .25) / .5, 0, 1), r = kis(7.2 / kam.position.distanceTo(insan.nokta(...S.R.avuc.slice(0, 2), q)), 4, 15), e_ = Math.min(2.5, r * .4);
+      for (const [y, e, s, a] of [[r, e_ * 2, '#fff', 1], [r, e_, RENK.el, 1], [r + 16 * k, 2.5, RENK.el, k && 1 - k]]) { c.globalAlpha = g.el * ark * a; c.strokeStyle = s; c.lineWidth = e; c.beginPath(); c.arc(...P, y, 0, 7); c.stroke(); }
     }
     if (g.el) { c.globalAlpha = g.el * ark; const [tur, ek, ad] = tarif.el; let B; for (const s of ek) { const [a, b] = cift(S[s][tur === 'say' ? 'avuc' : tur]), y = yon([a, b]); B = tur === 'say' ? px(a) : ok(tur === 'avuc' ? a : b.addScaledVector(y, .012), y, tur === 'avuc' ? .2 : .11, RENK.el); } if (tur !== 'par') B = [B[0], Math.max(B[1], ...[...ek].flatMap(s => [cift(S[s].avuc)[0], ...cift(S[s].par)]).map(P => px(P)[1] + 6))]; yazi.push(['el', ad, B, RENK.el]); } // avuç ya da parmak gösterilirken yazı elin altında durur, eli kapatmaz
     // yazılar: figür yerine oturunca belirir, birbirinin üstüne binmez
