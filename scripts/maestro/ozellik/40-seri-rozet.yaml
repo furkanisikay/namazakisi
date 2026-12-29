@@ -1,5 +1,5 @@
-# tohum: kildim
-# Rozet kutlamalari (acilista ya da "Kıldım"dan sonra siraya girer), kazanilmis rozet listesi, ates dugmesinin ekrani.
+# tohum: yatsieksik
+# Rozet kutlamalari (yatsi vaktinde "Kıldım" gunu tamamlayinca siraya girer), kazanilmis rozet listesi, ates dugmesinin ekrani.
 appId: com.furkanisikay.namazakisi
 ---
 - launchApp:
