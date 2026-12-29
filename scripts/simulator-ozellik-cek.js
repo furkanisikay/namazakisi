@@ -19,6 +19,7 @@
  */
 const { execFileSync } = require('child_process');
 const fs = require('fs');
+const os = require('os');
 const path = require('path');
 const { m, sablon } = require('./sozlukKaliplari');
 const { idbOlustur } = require('./simulator-idb');
@@ -106,7 +107,7 @@ async function ayrintiyaGit(testId, etiket) {
 
 /** Bolumu calistirir; hata digerlerini durdurmaz. */
 async function bolum(ad, fn) {
-    if (BOLUM && BOLUM !== ad) return;
+    if (BOLUM && BOLUM !== ad && ad !== 'yazi bulucu') return;
     console.log(`\n=== ${ad} ===`);
     try {
         await fn();
@@ -513,6 +514,50 @@ async function sahurdaAc(dk) {
         }
         if (await getir(/cami-osm:|Haritalar’da görün/i, 'camiler', { ust: 0.15, alt: 0.6 })) cek('24-namazda-sessiz-camiler');
         if (await getir(/kisayollari-ac|Kısayollar'ı açın/i, 'kisayollar', { ust: 0.4, alt: 0.85 })) cek('25-namazda-sessiz-vakit');
+    });
+
+    // Dunya kutulari: ana ekran kaydina yazilir (galeri dokunuslari yavas makinede yutuluyor).
+    await bolum('dunya kutulari', async () => {
+        // Kutunun saat yazisi cihazin saat dilimindedir; simulator onu makineden alir.
+        execFileSync('sudo', ['systemsetup', '-settimezone', 'Europe/Istanbul'], { stdio: 'inherit' });
+        // Kare her kosuda ayni sahneyi gostersin: ikindi vakti.
+        const saat = (...a) => execFileSync('sudo', a, { stdio: 'inherit' });
+        saat('systemsetup', '-setusingnetworktime', 'off');
+        const gun = execFileSync('date', ['+%m%d'], { encoding: 'utf8' }).trim();
+        saat('date', `${gun}1630`);
+        await temizAcilis('kildim');
+        await bekle(20000);
+        const uygulama = s.simctl('get_app_container', UDID, BUNDLE, 'app').trim();
+        const eklentiler = path.join(uygulama, 'PlugIns');
+        const eklenti = fs.readdirSync(eklentiler).find((x) => /^NamazWidget.*\.appex$/.test(x));
+        const kimlik = execFileSync('plutil', ['-extract', 'CFBundleIdentifier', 'raw', path.join(eklentiler, eklenti, 'Info.plist')], { encoding: 'utf8' }).trim();
+        s.simctl('shutdown', UDID);
+        const kayit = path.join(os.homedir(), 'Library/Developer/CoreSimulator/Devices', UDID, 'data/Library/SpringBoard/IconState.plist');
+        execFileSync('python3', [path.join(__dirname, 'simulator-kutu-yerlestir.py'), kayit, BUNDLE, kimlik, 'NamazDunyaWidget'], { stdio: 'inherit' });
+        s.simctl('boot', UDID);
+        s.simctl('bootstatus', UDID, '-b');
+        s.simctl('status_bar', UDID, 'override', '--time', '09:41', '--batteryState', 'charged', '--batteryLevel', '100', '--cellularBars', '4', '--wifiBars', '3');
+        // Yeniden acilan simulatore eski baglanti gecmez.
+        execFileSync('idb', ['kill'], { stdio: 'inherit' });
+        execFileSync('idb', ['connect', UDID], { stdio: 'inherit' });
+        // Acilistan sonra kutu ilk kez cizilir; yuk dusene kadar bos durabilir.
+        for (let i = 0; i < 12 && !yaziBul(/kıldım/i); i++) await bekle(15000);
+        cek('71-dunya-buyuk-orta');
+        s.idb('ui', 'swipe', '340', '640', '60', '640', '--duration', '0.4');
+        await bekle(6000);
+        cek('72-dunya-kucuk');
+        s.idb('ui', 'swipe', '60', '640', '340', '640', '--duration', '0.4');
+        await bekle(6000);
+        const dugme = yaziBul(/kıldım/i);
+        if (!dugme) return;
+        s.idb('ui', 'tap', ...dugme);
+        await bekle(20000);
+        cek('74-dunya-kildim');
+    });
+
+    // Ayri bolum: ustteki yarida dusse de makinenin saati duzelir (kareler yuklenebilsin).
+    await bolum('dunya kutulari', async () => {
+        execFileSync('sudo', ['systemsetup', '-setusingnetworktime', 'on'], { stdio: 'inherit' });
     });
 
     const kareler = fs.readdirSync(cikis).filter((f) => /\.png$/i.test(f)).sort();

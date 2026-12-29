@@ -51,6 +51,8 @@ on:
       # Duvar kâğıdı sözleşmesi + eşlik örneği (Swift §14 okur); yalnız sözleşmeyi değiştiren PR de koşsun.
       - 'src/core/icerik/duvarTasarimi.ts'
       - 'android/app/src/test/resources/duvar-tasarim-ornek.json'
+      - 'android/app/src/test/resources/dunya-ornek.json'
+      - 'android/app/src/main/res/raw/dunya_karolari.bin'
       - 'assets/fonts/Amiri*.ttf'
       - '.github/workflows/ios-siri-derleme.yml'
   workflow_dispatch:

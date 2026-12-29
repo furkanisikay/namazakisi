@@ -219,6 +219,11 @@ public final class SiriDeposu: @unchecked Sendable {
         return try? JSONDecoder().decode(SiriCizelge.self, from: veri)
     }
 
+    /// Dunya kutusunun verisi (ayni yukun `dunya` alani).
+    public func dunya() -> DunyaVerisi? {
+        DunyaKarari.coz(kilitli({ defaults.string(forKey: Anahtar.cizelge) }))
+    }
+
     public func kilinanlar() -> [String: [String]] {
         guard let ham = kilitli({ defaults.string(forKey: Anahtar.kilinanlar) }),
               let veri = ham.data(using: .utf8),

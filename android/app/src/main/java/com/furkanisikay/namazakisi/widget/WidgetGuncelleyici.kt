@@ -80,6 +80,10 @@ object WidgetGuncelleyici {
         NamazKapakWidget::class.java,
         NamazKlasikWidget::class.java,
         NamazKlasikGenisWidget::class.java,
+        DunyaSeritWidget::class.java,
+        DunyaKucukWidget::class.java,
+        DunyaGenisWidget::class.java,
+        DunyaBuyukWidget::class.java,
     )
 
     /** Renk KAYNAK kimlikleri (API 31+'da başlatıcı çözer). Günün ayeti widget'ı da kullanır. */
@@ -111,7 +115,7 @@ object WidgetGuncelleyici {
         ),
     )
 
-    private val SATIRLAR = mapOf(
+    internal val SATIRLAR = mapOf(
         VakitKodlari.SABAH to intArrayOf(R.id.widget_satir_sabah, R.id.widget_satir_sabah_ad, R.id.widget_satir_sabah_saat, R.id.widget_satir_sabah_isaret),
         VakitKodlari.OGLE to intArrayOf(R.id.widget_satir_ogle, R.id.widget_satir_ogle_ad, R.id.widget_satir_ogle_saat, R.id.widget_satir_ogle_isaret),
         VakitKodlari.IKINDI to intArrayOf(R.id.widget_satir_ikindi, R.id.widget_satir_ikindi_ad, R.id.widget_satir_ikindi_saat, R.id.widget_satir_ikindi_isaret),
@@ -152,6 +156,7 @@ object WidgetGuncelleyici {
         anlik: WidgetVeriDeposu.Anlik = WidgetVeriDeposu.anlik(context),
     ) {
         try {
+            if (DunyaKutusuGuncelleyici.guncelle(context, yonetici, appWidgetId, anlik)) return
             yonetici.updateAppWidget(appWidgetId, gorunum(context, yonetici, appWidgetId, anlik))
         } catch (e: Throwable) {
             Log.e(TAG, "Widget cizilemedi: id=$appWidgetId", e)
@@ -212,7 +217,7 @@ object WidgetGuncelleyici {
      * renk/niyet asıl bağlamla), [dil] saf kararlara verilen kod, [sifir] görünen metnin
      * rakam dizisi (`rakamSifiri`; Batıda '0' → [r] metni aynen döndürür).
      */
-    private class DilMetni(val m: Context, val dil: String, val sifir: Char) {
+    internal class DilMetni(val m: Context, val dil: String, val sifir: Char) {
         fun s(id: Int, vararg args: Any): String = m.getString(id, *args)
 
         /** Görünen metin (çizim kenarı); erişilebilirlik açıklamasına UYGULANMAZ. */
@@ -452,7 +457,7 @@ object WidgetGuncelleyici {
 
     // --- Niyetler (PendingIntent) ------------------------------------------------------
 
-    private fun uygulamayiAcan(context: Context): PendingIntent? {
+    internal fun uygulamayiAcan(context: Context): PendingIntent? {
         val baslat = context.packageManager.getLaunchIntentForPackage(context.packageName) ?: return null
         return PendingIntent.getActivity(
             context, 0, baslat, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
@@ -460,7 +465,7 @@ object WidgetGuncelleyici {
     }
 
     /** Fable kararı: requestCode = `"<tarih>_<vakit>".hashCode()` — vakit değişince eski dokunuş geçersizleşir. */
-    private fun kildimNiyeti(context: Context, tarih: String, widgetKodu: String): PendingIntent? {
+    internal fun kildimNiyeti(context: Context, tarih: String, widgetKodu: String): PendingIntent? {
         val vakitAdi = VakitKodlari.kuyrukVakti(widgetKodu) ?: return null
         val niyet = Intent(context, WidgetKildimAlici::class.java)
             .setAction(WidgetKildimAlici.EYLEM)

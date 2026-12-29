@@ -95,7 +95,7 @@ describe('ozellik turu tohumu', () => {
         expect(cuma.aktif).toBe(true);
 
         expect(await LocalKazaOneriServisi.ayarlariGetir()).toEqual({
-            farzSonrasiOner: !['kildim', 'bildirim', 'dunya', 'jakim', 'baku', 'duneksik', 'yatsieksik', 'rekat'].includes(varyant),
+            farzSonrasiOner: !['kildim', 'ikindi', 'bildirim', 'dunya', 'jakim', 'baku', 'duneksik', 'yatsieksik', 'rekat'].includes(varyant),
         });
         expect((await LocalSadeGorunumServisi.getAyarlar()).aktif).toBe(varyant === 'sade');
     });

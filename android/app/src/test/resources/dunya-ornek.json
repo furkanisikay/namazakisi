@@ -1,0 +1,572 @@
+{
+ "haller": [
+  {
+   "kilinacak": "ikindi",
+   "hedef": "aksam",
+   "ad": "ikindi kılınmadı, akşam doğudan geliyor",
+   "simdiMs": 1798291920000,
+   "kilinan": [],
+   "sehir": "Tahran\u2019da",
+   "isik": "aksam"
+  },
+  {
+   "kilinacak": null,
+   "hedef": "aksam",
+   "ad": "ikindi kılındı, akşama sayar",
+   "simdiMs": 1798291920000,
+   "kilinan": ["ikindi"],
+   "sehir": "Tahran\u2019da",
+   "isik": "aksam"
+  },
+  {
+   "kilinacak": "aksam",
+   "hedef": "yatsi",
+   "ad": "akşam yeni girdi, ışık henüz batıdaki şehre varmadı",
+   "simdiMs": 1798296540000,
+   "kilinan": [],
+   "sehir": null,
+   "isik": "aksam"
+  },
+  {
+   "kilinacak": "aksam",
+   "hedef": "yatsi",
+   "ad": "akşam girdi, ışık batıda",
+   "simdiMs": 1798297740000,
+   "kilinan": [],
+   "sehir": "Edirne\u2019de",
+   "isik": "aksam"
+  },
+  {
+   "kilinacak": "sabah",
+   "hedef": "gunes",
+   "ad": "sabah kılınmadı, çıkışı güneş",
+   "simdiMs": 1798259280000,
+   "kilinan": [],
+   "sehir": "Kars\u2019ta",
+   "isik": "gunes"
+  },
+  {
+   "kilinacak": null,
+   "hedef": "ogle",
+   "ad": "güneşten sonra kılınacak vakit yok",
+   "simdiMs": 1798263060000,
+   "kilinan": [],
+   "sehir": "Kuala Lumpur\u2019da",
+   "isik": "ogle"
+  },
+  {
+   "kilinacak": "yatsi",
+   "hedef": "sabah",
+   "ad": "gece yarısından sonra yatsı",
+   "simdiMs": 1798331340000,
+   "kilinan": [],
+   "sehir": "Delhi\u2019de",
+   "isik": "sabah"
+  },
+  {
+   "kilinacak": null,
+   "hedef": null,
+   "ad": "çizelge bitti",
+   "simdiMs": 1798388220000,
+   "kilinan": [],
+   "sehir": null,
+   "isik": null
+  }
+ ],
+ "cizimler": [
+  {
+   "siz": [
+    24.82,
+    21.82
+   ],
+   "en": 72,
+   "renkler": [
+    7623259,
+    6636103,
+    4664368,
+    16777215,
+    7623784,
+    6241605,
+    10250826,
+    16777137,
+    2839185,
+    6110540,
+    8412734,
+    1252148
+   ],
+   "simdiMs": 1798291920000,
+   "boy": "GENIS",
+   "yukseklik": 34
+  },
+  {
+   "siz": [
+    31.94,
+    21.47
+   ],
+   "en": 72,
+   "renkler": [
+    5848903,
+    3612704,
+    16777124,
+    16773267,
+    6112343,
+    11500625,
+    14461035,
+    14723438,
+    2509444,
+    16777215,
+    1249562,
+    462373
+   ],
+   "simdiMs": 1798297740000,
+   "boy": "GENIS",
+   "yukseklik": 34
+  },
+  {
+   "siz": [
+    16.55,
+    23.35
+   ],
+   "en": 48,
+   "renkler": [
+    8213592,
+    6965067,
+    5716797,
+    11040333,
+    7425623,
+    6504262,
+    8607814,
+    3943973,
+    7295084,
+    5912386,
+    11895379,
+    15906937
+   ],
+   "simdiMs": 1798291920000,
+   "boy": "BUYUK",
+   "yukseklik": 38
+  },
+  {
+   "siz": [
+    21.78,
+    23.21
+   ],
+   "en": 48,
+   "renkler": [
+    5849155,
+    7359546,
+    5258283,
+    12817760,
+    5782596,
+    3546911,
+    2760991,
+    986647,
+    6046815,
+    16777213,
+    16777121,
+    5588026
+   ],
+   "simdiMs": 1798297740000,
+   "boy": "BUYUK",
+   "yukseklik": 38
+  },
+  {
+   "siz": [
+    9.36,
+    23.84
+   ],
+   "en": 32,
+   "renkler": [
+    1708570,
+    1577240,
+    1380118,
+    2169113,
+    4861497,
+    4335922,
+    4533550,
+    7885883,
+    5782869,
+    5979201,
+    3942183,
+    16301948
+   ],
+   "simdiMs": 1798291920000,
+   "boy": "KUCUK",
+   "yukseklik": 32
+  },
+  {
+   "siz": [
+    17.07,
+    23.77
+   ],
+   "en": 32,
+   "renkler": [
+    1511958,
+    3483423,
+    2103830,
+    723471,
+    5388336,
+    10318922,
+    9991501,
+    9728588,
+    6176826,
+    4075304,
+    1643804,
+    855578
+   ],
+   "simdiMs": 1798297740000,
+   "boy": "KUCUK",
+   "yukseklik": 32
+  },
+  {
+   "siz": [
+    20.57,
+    16.14
+   ],
+   "en": 72,
+   "renkler": [
+    1183773,
+    3284777,
+    16777121,
+    4799024,
+    330520,
+    3022119,
+    2235167,
+    198419,
+    132365,
+    2759720,
+    16038522,
+    132107
+   ],
+   "simdiMs": 1798291920000,
+   "boy": "SERIT",
+   "yukseklik": 16
+  },
+  {
+   "siz": [
+    27.61,
+    15.82
+   ],
+   "en": 72,
+   "renkler": [
+    986907,
+    2892318,
+    16772241,
+    461334,
+    330262,
+    2300956,
+    789528,
+    198419,
+    132108,
+    1644060,
+    5259064,
+    132107
+   ],
+   "simdiMs": 1798297740000,
+   "boy": "SERIT",
+   "yukseklik": 16
+  }
+ ],
+ "yuk": {
+  "vakitler": [
+   {
+    "tarih": "2026-12-25",
+    "ms": 1798170480000,
+    "vakit": "sabah"
+   },
+   {
+    "tarih": "2026-12-25",
+    "ms": 1798176000000,
+    "vakit": "gunes"
+   },
+   {
+    "tarih": "2026-12-25",
+    "ms": 1798193340000,
+    "vakit": "ogle"
+   },
+   {
+    "tarih": "2026-12-25",
+    "ms": 1798201620000,
+    "vakit": "ikindi"
+   },
+   {
+    "tarih": "2026-12-25",
+    "ms": 1798210080000,
+    "vakit": "aksam"
+   },
+   {
+    "tarih": "2026-12-25",
+    "ms": 1798215300000,
+    "vakit": "yatsi"
+   },
+   {
+    "tarih": "2026-12-26",
+    "ms": 1798256880000,
+    "vakit": "sabah"
+   },
+   {
+    "tarih": "2026-12-26",
+    "ms": 1798262460000,
+    "vakit": "gunes"
+   },
+   {
+    "tarih": "2026-12-26",
+    "ms": 1798279800000,
+    "vakit": "ogle"
+   },
+   {
+    "tarih": "2026-12-26",
+    "ms": 1798288080000,
+    "vakit": "ikindi"
+   },
+   {
+    "tarih": "2026-12-26",
+    "ms": 1798296540000,
+    "vakit": "aksam"
+   },
+   {
+    "tarih": "2026-12-26",
+    "ms": 1798301700000,
+    "vakit": "yatsi"
+   },
+   {
+    "tarih": "2026-12-27",
+    "ms": 1798343340000,
+    "vakit": "sabah"
+   },
+   {
+    "tarih": "2026-12-27",
+    "ms": 1798348860000,
+    "vakit": "gunes"
+   },
+   {
+    "tarih": "2026-12-27",
+    "ms": 1798366200000,
+    "vakit": "ogle"
+   },
+   {
+    "tarih": "2026-12-27",
+    "ms": 1798374540000,
+    "vakit": "ikindi"
+   },
+   {
+    "tarih": "2026-12-27",
+    "ms": 1798382940000,
+    "vakit": "aksam"
+   },
+   {
+    "tarih": "2026-12-27",
+    "ms": 1798388160000,
+    "vakit": "yatsi"
+   }
+  ],
+  "dunya": {
+   "dua": "Allah kabul etsin",
+   "boylam": 29,
+   "siz": "Siz",
+   "enlem": 41,
+   "sehirler": [
+    {
+     "b": 43.1,
+     "ad": "Kars\u2019ta",
+     "e": 40.6,
+     "f": [
+      -57,
+      -58,
+      -57,
+      -55,
+      -56,
+      -55
+     ]
+    },
+    {
+     "b": 32.9,
+     "ad": "Ankara\u2019da",
+     "e": 39.9,
+     "f": [
+      -17,
+      -20,
+      -16,
+      -12,
+      -13,
+      -14
+     ]
+    },
+    {
+     "b": 26.6,
+     "ad": "Edirne\u2019de",
+     "e": 41.7,
+     "f": [
+      11,
+      11,
+      9,
+      7,
+      7,
+      9
+     ]
+    },
+    {
+     "b": 39.8,
+     "ad": "Mekke\u2019de",
+     "e": 21.4,
+     "f": [
+      -73,
+      -85,
+      -49,
+      -2,
+      -3,
+      1
+     ]
+    },
+    {
+     "b": 44.4,
+     "ad": "Bağdat\u2019ta",
+     "e": 33.3,
+     "f": [
+      -73,
+      -77,
+      -66,
+      -44,
+      -47,
+      -50
+     ]
+    },
+    {
+     "b": 51.4,
+     "ad": "Tahran\u2019da",
+     "e": 35.7,
+     "f": [
+      -97,
+      -99,
+      -94,
+      -78,
+      -82,
+      -81
+     ]
+    },
+    {
+     "b": 46.3,
+     "ad": "Tebriz\u2019de",
+     "e": 38.1,
+     "f": [
+      -73,
+      -71,
+      -74,
+      -65,
+      -68,
+      -64
+     ]
+    },
+    {
+     "b": 64.4,
+     "ad": "Buhara\u2019da",
+     "e": 39.8,
+     "f": [
+      -143,
+      -139,
+      -146,
+      -105,
+      -145,
+      -139
+     ]
+    },
+    {
+     "b": 77.2,
+     "ad": "Delhi\u2019de",
+     "e": 28.7,
+     "f": [
+      -210,
+      -219,
+      -197,
+      -123,
+      -168,
+      -169
+     ]
+    },
+    {
+     "b": 101.7,
+     "ad": "Kuala Lumpur\u2019da",
+     "e": 3.1,
+     "f": [
+      -346,
+      -368,
+      -294,
+      -229,
+      -215,
+      -226
+     ]
+    },
+    {
+     "b": -6.8,
+     "ad": "Rabat\u2019ta",
+     "e": 34,
+     "f": [
+      128,
+      130,
+      138,
+      159,
+      156,
+      154
+     ]
+    },
+    {
+     "b": 21.4,
+     "ad": "Üsküp\u2019te",
+     "e": 42,
+     "f": [
+      32,
+      34,
+      26,
+      23,
+      26,
+      24
+     ]
+    }
+   ],
+   "metin": {
+    "yatsi": {
+     "kalan": "Yatsıya kalan",
+     "kilindi": "Yatsı kılındı",
+     "ad": "Yatsı",
+     "kildim": "Yatsıyı kıldım",
+     "icin": "Yatsı için kalan"
+    },
+    "ogle": {
+     "kalan": "Öğleye kalan",
+     "kilindi": "Öğle kılındı",
+     "ad": "Öğle",
+     "kildim": "Öğleyi kıldım",
+     "icin": "Öğle için kalan"
+    },
+    "sabah": {
+     "kalan": "Sabaha kalan",
+     "kilindi": "Sabah kılındı",
+     "ad": "Sabah",
+     "kildim": "Sabahı kıldım",
+     "icin": "Sabah için kalan"
+    },
+    "gunes": {
+     "kalan": "Güneşe kalan",
+     "kilindi": "Güneş kılındı",
+     "ad": "Güneş",
+     "kildim": "",
+     "icin": "Güneş için kalan"
+    },
+    "aksam": {
+     "kalan": "Akşama kalan",
+     "kilindi": "Akşam kılındı",
+     "ad": "Akşam",
+     "kildim": "Akşamı kıldım",
+     "icin": "Akşam için kalan"
+    },
+    "ikindi": {
+     "kalan": "İkindiye kalan",
+     "kilindi": "İkindi kılındı",
+     "ad": "İkindi",
+     "kildim": "İkindiyi kıldım",
+     "icin": "İkindi için kalan"
+    }
+   }
+  }
+ }
+}

@@ -27,4 +27,11 @@
   <color name="widget_klasik_metin_soluk">#CCFFFFFF</color>
   <color name="widget_klasik_vurgu">#FFD700</color>
   <color name="widget_klasik_satir_aktif">#BB000000</color>
+  <color name="widget_dunya_zemin">#060A16</color>
+  <color name="widget_dunya_metin">#FFFFFF</color>
+  <color name="widget_dunya_vurgu">#FFD98A</color>
+  <color name="widget_dunya_vurgu_ustu">#1A1405</color>
+  <color name="widget_dunya_dugme">#4CAF50</color>
+  <color name="widget_dunya_dugme_ustu">#071407</color>
+  <color name="widget_dunya_kilindi">#7EE787</color>
 </resources>

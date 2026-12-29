@@ -5,6 +5,16 @@ Bu dosyada projenin tüm önemli değişiklikleri belgelenmiştir.
 Format [Keep a Changelog](https://keepachangelog.com/tr/1.0.0/) standardına dayanmaktadır.
 [Semantik Sürümleme](https://semver.org/lang/tr/) kullanılmaktadır.
 
+## [0.93.0] - 2026-12-29
+
+### Eklendi
+- [widget] vaktin dünyadan gelişini gösteren kutular (#450)
+
+## [0.92.0] - 2026-12-29
+
+### Eklendi
+- [koc] kaçan vakte göre özellik önerileri (#462)
+
 ## [0.91.0] - 2026-12-29
 
 ### Eklendi

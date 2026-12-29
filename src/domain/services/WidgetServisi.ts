@@ -20,8 +20,9 @@
 import { NativeModules, Platform } from 'react-native';
 import { siriVeriYazici } from '../../../modules/expo-siri-kisayollari/src';
 import { Logger } from '../../core/utils/Logger';
-import { bugunuAl, gunEkle } from '../../core/utils/TarihYardimcisi';
+import { bugunuAl, gunEkle, ISOTarihiDateNesnesiNeCevir } from '../../core/utils/TarihYardimcisi';
 import { koordinatGecerliMi } from '../../core/nafile/gunVakitleri';
+import { dunyaYukuOlustur, type DunyaYuku } from '../../core/dunyaKutusu/dunyaYuku';
 import { widgetKilinanlariOlustur, widgetVerisiOlustur } from '../../core/widget/widgetYuku';
 import {
   kayitDegistiDinleyicisiEkle,
@@ -86,13 +87,27 @@ export class WidgetServisi {
     const m = modul();
     if (!m || !koordinatGecerliMi(koordinatlar)) return;
     try {
-      const json = JSON.stringify(widgetVerisiOlustur(koordinatlar, bugunuAl()));
+      const bugun = bugunuAl();
+      const json = JSON.stringify({
+        ...widgetVerisiOlustur(koordinatlar, bugun),
+        dunya: this.dunya(koordinatlar, bugun),
+      });
       if (json === this.sonVakitYuku && !this.onarimZamaniMi()) return;
       await m.vakitlerKaydet(json);
       this.sonVakitYuku = json;
       this.sonVakitYazimMs = Date.now();
     } catch (e) {
       Logger.error('WidgetServisi', 'Widget verisi kaydedilemedi', e);
+    }
+  }
+
+  /** Dünya kutusunun hatası öbür kutuların vaktini düşürmemeli: alan boş kalır, vakitler yine yazılır. */
+  private dunya(koordinatlar: { lat: number; lng: number }, bugun: string): DunyaYuku | undefined {
+    try {
+      return dunyaYukuOlustur(koordinatlar, ISOTarihiDateNesnesiNeCevir(bugun));
+    } catch (e) {
+      Logger.warn('WidgetServisi', 'Dunya kutusu yuku kurulamadi', e);
+      return undefined;
     }
   }
 
