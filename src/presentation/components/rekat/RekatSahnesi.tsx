@@ -7,7 +7,7 @@
  * bellek) yalnız örnek oynarken bağlıdır. Kareler: `docs/ajan/rekat-sayma.md > Sahne`.
  */
 import * as React from 'react';
-import { Animated, Easing, Image, PixelRatio, StyleSheet, Text, View } from 'react-native';
+import { Animated, Easing, I18nManager, Image, PixelRatio, StyleSheet, Text, View } from 'react-native';
 import FontAwesome5 from '@expo/vector-icons/FontAwesome5';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useRenkler } from '../../../core/theme';
@@ -145,7 +145,7 @@ export const RekatSahnesi: React.FC<RekatSahnesiProps> = ({ sayim, yanilinca, ya
 
     return (
         <LinearGradient colors={[renkler.birincil + '12', renkler.birincil + '33']} style={styles.pano}>
-            <View importantForAccessibility="no-hide-descendants" accessibilityElementsHidden style={styles.kisi}>
+            <View importantForAccessibility="no-hide-descendants" accessibilityElementsHidden style={[styles.kisi, I18nManager.isRTL && styles.kisiSagda]}>
                 <Image
                     source={require('../../../../assets/rekat/durus.webp')}
                     style={{ width: G, height: Y, opacity: oynuyor ? 0 : 1 }}
@@ -251,6 +251,8 @@ const styles = StyleSheet.create({
     pano: { height: 206, borderRadius: 16, overflow: 'hidden', flexDirection: 'row' },
     // Resim aynalanmaz: cebin yeri sağdan sola dillerde de sol kenardan ölçülür.
     kisi: { direction: 'ltr', width: G, height: Y, marginStart: -8, marginEnd: -36 },
+    // Kutunun boş yeri solundadır; sağda dururken gölge kenarda kesilmesin.
+    kisiSagda: { marginStart: 10, marginEnd: -42 },
     cep: { position: 'absolute', left: 0, top: 0, width: 0, height: 0 },
     telefon: { position: 'absolute', left: -5, top: -9.5, width: 10, height: 19, borderRadius: 2, borderWidth: 1, borderColor: '#FFFFFF' },
     yan: { flex: 1, alignItems: 'center', justifyContent: 'center', paddingEnd: 12 },
