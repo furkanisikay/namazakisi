@@ -101,7 +101,7 @@ object DunyaKutusuGuncelleyici {
         } catch (e: Throwable) {
             Log.e(TAG, "Dunya cizilemedi: id=$id", e)
             // Hiç çizilmemiş kutuda seçicinin örnek saati kalmasın: yazı resimsiz de tam gider.
-            if (id !in cizilen) yalnizYazi(context, yonetici, id)
+            if (!cizilen.containsKey(id)) yalnizYazi(context, yonetici, id)
         }
         // Işık yürüsün diye tek, yaklaşık ve UYANDIRMAYAN alarm; vakit sınırı kendi alarmıyla gelir.
         // Kutu kaldırılınca son alarm yukarıda döner, zincir kendiliğinden biter.
