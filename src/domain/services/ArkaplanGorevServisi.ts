@@ -47,6 +47,7 @@ import { konumTazeMi } from '../../core/utils/geofenceKararYardimcisi';
 import { Logger } from '../../core/utils/Logger';
 import { metin } from '../../core/dil/aktifDil';
 import { baglamHazir } from './baglamHazir';
+import { hatirlatmaIziniOrnekle } from './HatirlatmaIziServisi';
 
 // Görev adı sabiti
 export const BILDIRIM_YENILEME_GOREVI = 'BILDIRIM_YENILEME_GOREVI';
@@ -315,6 +316,8 @@ TaskManager.defineTask(BILDIRIM_YENILEME_GOREVI, async () => {
     const bekleyenOkuyucu = turIciPlanliBildirimOkuyucu();
     // Vakitler kullanıcının hesap ayarıyla hesaplansın (bu bağlamda App.tsx çalışmaz).
     await baglamHazir();
+    // Muhafız erken dönüşlerinden önce: görülme izi geçmişe doldurulamaz.
+    await hatirlatmaIziniOrnekle().catch((e) => Logger.warn('ArkaplanGorev', 'Hatırlatma izi alınamadı', e));
 
     try {
         // =====================================================

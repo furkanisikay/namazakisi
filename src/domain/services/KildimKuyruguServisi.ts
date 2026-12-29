@@ -67,6 +67,8 @@ interface KuyrukOgesi {
     tarih: string;
     vakit: string;
     kaynak?: string;
+    /** Basış anı (epoch ms); eski öğelerde yoktur. */
+    ms?: number;
 }
 
 interface NafileKuyrukOgesi {
@@ -198,7 +200,12 @@ export class KildimKuyruguServisi {
         const { BildirimServisi } = require('./BildirimServisi') as typeof import('./BildirimServisi');
         for (const oge of ogeler) {
             try {
-                await BildirimServisi.getInstance().kuyruktanKildimIsle(oge.vakit, oge.tarih);
+                await BildirimServisi.getInstance().kuyruktanKildimIsle(
+                    oge.vakit,
+                    oge.tarih,
+                    oge.kaynak ?? 'wear',
+                    oge.ms && oge.ms <= Date.now() ? new Date(oge.ms) : undefined
+                );
                 await m.tamamlandi(oge.id);
                 Logger.info('KildimKuyrugu', `Isaretlendi: ${oge.id} (${oge.kaynak ?? 'wear'})`);
             } catch (e) {
@@ -237,7 +244,7 @@ export class KildimKuyruguServisi {
         if (simdi.tur !== 'aday') return simdi;
         if (simdi.tarih !== aday.tarih || simdi.kayitVakti !== aday.kayitVakti) return { tur: 'vakitDegisti' };
         const { BildirimServisi } = require('./BildirimServisi') as typeof import('./BildirimServisi');
-        await BildirimServisi.getInstance().kuyruktanKildimIsle(simdi.kayitVakti, simdi.tarih);
+        await BildirimServisi.getInstance().kuyruktanKildimIsle(simdi.kayitVakti, simdi.tarih, 'kisayol');
         return { tur: 'isaretlendi', vakitAdi: simdi.vakitAdi };
     }
 

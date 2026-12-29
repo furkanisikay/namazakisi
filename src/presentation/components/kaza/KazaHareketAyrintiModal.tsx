@@ -94,7 +94,7 @@ export const KazaHareketAyrintiModal: React.FC<Props> = ({ satir, cihaz, onKapat
     calistir(async () => {
       if (!satir.gun || !satir.vakit) throw new Error('Gün yok');
       await dispatch(
-        namazDurumunuDegistir({ tarih: satir.gun, namazAdi: NAMAZ_KAYDI[satir.vakit], tamamlandi: true })
+        namazDurumunuDegistir({ tarih: satir.gun, namazAdi: NAMAZ_KAYDI[satir.vakit], tamamlandi: true, kaynak: 'kaza' })
       ).unwrap();
       // Puan kayıttan TÜRER. Seri geçmiş gün için yeniden kurulmaz (AnaSayfa'nın
       // geçmiş gün yoluyla aynı); metin bu yüzden yalnız puanı vaat eder.

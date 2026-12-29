@@ -223,6 +223,13 @@ export function sabahAlarminiAc(matris: MuhafizMatrisi): MuhafizMatrisi {
   return { ...matris, imsak: { ...imsak, seviyeler } };
 }
 
+/** Sabahın bütün adımlarındaki gerçek alarmı kapatır; hatırlatmanın kendisi kalır. */
+export function sabahAlarminiKapat(matris: MuhafizMatrisi): MuhafizMatrisi {
+  const imsak = matris.imsak;
+  if (!imsak) return matris;
+  return { ...matris, imsak: { ...imsak, seviyeler: imsak.seviyeler.map((s) => ({ ...s, kanallar: kanalKapat(s.kanallar, 'alarm') })) } };
+}
+
 /**
  * Bu vaktin ZAMANLAMASI (esik + siklik, adim sayisi dahil) verilen preset'in bu vakte
  * uygulanmis hâliyle ayni mi? Yon hesaba katilir (giris yonlu vakit giris tablosuyla

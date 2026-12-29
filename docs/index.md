@@ -13,7 +13,7 @@ Gizlilik odaklı, tamamen çevrimdışı ibadet asistanı.
   <a href="https://apps.apple.com/tr/app/id6813061360"><img alt="App Store'dan indirin" height="40" src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/tr-tr"></a>
 </p>
 
-Kaynak koddaki sürüm: **0.91.0** · Mağazada: Google Play: **0.73.0** · App Store: **0.73.0**
+Kaynak koddaki sürüm: **0.92.0** · Mağazada: Google Play: **0.73.0** · App Store: **0.73.0**
 <!-- OTOMATIK:BITIR magaza -->
 
 ## Ekran görüntüleri
@@ -79,6 +79,7 @@ Kaynak koddaki sürüm: **0.91.0** · Mağazada: Google Play: **0.73.0** · App 
 ## Özellikler
 
 <!-- OTOMATIK:BASLA yenilikler -->
+- **Vakit kaçınca size göre bir yol önerir** — Hangi vaktin neden kaçtığına bakar, işinize yarayacak bir özellik varsa haftada en çok bir kez önerir. <sub>Android · iOS · 0.92.0</sub>
 - **Yolda, sahurda ve kıblede yanınızda** — Başka şehirde vaktin ne kadar değiştiğini söyler, sahurda teheccüdü hatırlatır, kıbleye baktığınızda bekler. <sub>Android · iOS · 0.88.0</sub>
 - **İşaretlemeyi unuttuğunuz vakit serinizi bozmaz** — Kıldığınız ama işaretlemediğiniz vakti ertesi gün öğle girene kadar işaretleyebilirsiniz. Seriniz o zamana kadar bekler. <sub>Android · iOS · 0.82.0</sub>
 - **Bildirimleriniz vaktin gökyüzüyle geliyor** — Bildirimin yanında o vaktin gökyüzü durur. Basılı tutunca kart açılır, asıl haber büyük yazılır. <sub>iOS · 0.87.0</sub>
@@ -86,11 +87,11 @@ Kaynak koddaki sürüm: **0.91.0** · Mağazada: Google Play: **0.73.0** · App 
 - **Bayram namazı, teravih ve teşrik tekbiri vaktinde karşınızda** — Günü gelince ana ekranda görünürler. Dokununca nasıl kılındığını ya da ne söylendiğini görürsünüz. <sub>Android · iOS · 0.82.0</sub>
 - **Namazınızı niyetten selama adım adım izleyin** — Namaz rehberi kılacağınız namazla açılır: kaç rekât, nerede ne okunur, nasıl okunur, anlamı ne. Her hareketi üç boyutlu figür gösterir. <sub>Android · iOS · 0.86.0</sub>
 - **Cemaatle kıldığınızı işaretleyin** — Ana ekrandaki düğmeye dokunmak bugünkü gibi işaretler. Cemaatle kıldıysanız düğmeyi yarım saniye basılı tutun. <sub>Android · iOS · 0.77.0</sub>
-- **Oruç günlerinizde sizi sahura kaldıralım** — Ramazan, her hafta pazartesi ve perşembe ya da takvimden seçtiğiniz günler: oruç tutacağınız sabahlarda imsaktan önce uyandırırız. <sub>Android · iOS · 0.76.0</sub>
 
 <details>
-<summary>Diğer 46 özellik</summary>
+<summary>Diğer 47 özellik</summary>
 
+- **Oruç günlerinizde sizi sahura kaldıralım** — Ramazan, her hafta pazartesi ve perşembe ya da takvimden seçtiğiniz günler: oruç tutacağınız sabahlarda imsaktan önce uyandırırız. <sub>Android · iOS · 0.76.0</sub>
 - **Toplantı vakte denk gelirse haber verelim** — Takviminizdeki bir etkinlik bir namaz vaktinin sonunu kaplıyorsa, etkinlik başlamadan önce "toplantıdan önce kılın" diye uyaralım. Hangi takvimlerin sayılacağını siz seçersiniz. <sub>Android · iOS · 0.74.0</sub>
 - **Geçmiş aylarınıza dönüp bakın** — İlerleme ekranında gök panelini yana kaydırarak ya da oklara dokunarak önceki ayların namazlarını görebilirsiniz. <sub>Android · iOS · 0.74.0</sub>
 - **İleriki günlerin vakitlerine bakın** — Ana ekranı sola kaydırarak ya da tarihe dokunarak önümüzdeki 30 günün namaz vakitlerini görebilirsiniz. <sub>Android · iOS · 0.73.0</sub>

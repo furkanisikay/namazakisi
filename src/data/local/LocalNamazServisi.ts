@@ -31,6 +31,7 @@ import { gunKapanisAni } from '../../core/seri/gunKapanisi';
 import { Logger } from '../../core/utils/Logger';
 import { Depolama } from './Depolama';
 import { hamKoordinatOku } from './LocalKoordinatOkuyucu';
+import { kildimIziYaz } from './LocalKildimIziServisi';
 
 /** Tek bir gunun verisi: namazAdi -> kilindi mi. */
 type GunVerisi = Record<string, boolean>;
@@ -203,21 +204,25 @@ const vaktiYaz = (gun: GunVerisi, namazAdi: string, tamamlandi: boolean, kapandi
  * Namaz durumunu gunceller (yalniz o gunun anahtarini, atomik).
  * `cemaatle` verilmezse cemaat isareti korunur; kilinmadi yazilinca her zaman duser
  * (silinmez, `false` yazilir: esitleme birligi geri almayi da tasisin diye namazla ayni).
- * `an`: isaretin kondugu an. Donen `veri.gec`: isaret kondu ama gun kapanmisti, seriye sayilmaz.
+ * `an`: isaretin kondugu an; `kaynak`: nereden kondugu (ikisi iz defterine yazilir). Donen `veri.gec`: isaret kondu ama gun kapanmisti, seriye sayilmaz.
  */
 export const localNamazDurumunuGuncelle = async (
   tarih: string,
   namazAdi: NamazAdi,
   tamamlandi: boolean,
   cemaatle?: boolean,
-  an: Date = new Date()
+  an: Date = new Date(),
+  kaynak: string = 'uygulama',
+  baslangic?: number
 ): Promise<ApiYanit<{ gec: boolean }>> => {
   try {
     await migrasyonyiGarantile();
     const kapandi = await gunKapandiMi(tarih, an);
     let gec = false;
+    let oncekiKilindi = false;
     await Depolama.guncelle<GunVerisi>(gunAnahtari(tarih), (mevcut) => {
       const yeni: GunVerisi = { ...(mevcut ?? {}) };
+      oncekiKilindi = yeni[namazAdi] === true;
       vaktiYaz(yeni, namazAdi, tamamlandi, kapandi);
       gec = tamamlandi && yeni[gecAnahtari(namazAdi)] === true;
       const ek = cemaatAnahtari(namazAdi);
@@ -228,6 +233,9 @@ export const localNamazDurumunuGuncelle = async (
       }
       return yeni;
     });
+    if (oncekiKilindi !== tamamlandi) {
+      await kildimIziYaz(tarih, [namazAdi], tamamlandi ? { an: an.getTime(), kaynak, ...(baslangic ? { baslangic } : {}) } : null);
+    }
     kayitDegistiBildir();
     return { basarili: true, veri: { gec } };
   } catch (error) {
@@ -247,9 +255,12 @@ export const localTumNamazlariGuncelle = async (
 ): Promise<ApiYanit<void>> => {
   try {
     await migrasyonyiGarantile();
-    const kapandi = await gunKapandiMi(tarih, new Date());
+    const an = new Date();
+    const kapandi = await gunKapandiMi(tarih, an);
+    let degisenler: NamazAdi[] = [];
     await Depolama.guncelle<GunVerisi>(gunAnahtari(tarih), (mevcut) => {
       const gun: GunVerisi = {};
+      degisenler = NAMAZ_ISIMLERI.filter((v) => (mevcut?.[v] === true) !== tamamlandi);
       NAMAZ_ISIMLERI.forEach((namazAdi) => {
         const ek = gecAnahtari(namazAdi);
         if (mevcut?.[namazAdi] !== undefined) gun[namazAdi] = mevcut[namazAdi];
@@ -258,6 +269,7 @@ export const localTumNamazlariGuncelle = async (
       });
       return gun;
     });
+    await kildimIziYaz(tarih, degisenler, tamamlandi ? { an: an.getTime(), kaynak: 'toplu' } : null);
     kayitDegistiBildir();
     return { basarili: true };
   } catch (error) {

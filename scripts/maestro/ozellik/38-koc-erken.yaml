@@ -1,0 +1,11 @@
+# tohum: kocerken
+# hazirlik: koc-ani
+# profil: telefon
+# Koç önerisi: hafta içi kaçana erken hatırlatma. Uygulama açılıp bildirimi kurar; hat saati bildirimin anına alır, bildirimi ve
+# açılan pencereyi çeker (38-kocerken-*).
+appId: com.furkanisikay.namazakisi
+---
+- runFlow: _acilis.yaml
+- waitForAnimationToEnd:
+    timeout: 5000
+- pressKey: Home
