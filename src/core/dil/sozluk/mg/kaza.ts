@@ -261,6 +261,8 @@ export const kaza: Sozluk['kaza'] = {
     gecersizHedef: 'Ampidiro isa manan-kery (0 = tsy misy tanjona).',
     gecersizYil: "Ampidiro taona nahaterahana manan-kery.",
     gunlukHedef: "Tanjona isan'andro",
+    erkenBiter: '{sure} aloha kokoa',
+    hedefYapin: 'Ataovy tanjona',
     gundeKaza: cogul({ one: "Fanefana {n} isan'andro", other: "Fanefana {n} isan'andro" }),
     belirlenmedi: 'Tsy voafaritra',
     yenidenHesaplayin: 'Kajio indray',

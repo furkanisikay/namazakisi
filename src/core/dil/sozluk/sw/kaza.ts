@@ -255,6 +255,8 @@ export const kaza: Sozluk['kaza'] = {
     gecersizHedef: 'Weka namba halali (0 = hakuna lengo).',
     gecersizYil: 'Weka mwaka halali wa kuzaliwa.',
     gunlukHedef: 'Lengo la kila siku',
+    erkenBiter: '{sure} mapema',
+    hedefYapin: 'Ifanyeni lengo',
     gundeKaza: cogul({ one: 'Qadha {n} kwa siku', other: 'Qadha {n} kwa siku' }),
     belirlenmedi: 'Halijawekwa',
     yenidenHesaplayin: 'Kokotoa upya',

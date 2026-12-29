@@ -271,6 +271,8 @@ export const kaza = {
     gecersizHedef: 'Geçerli bir sayı giriniz (0 = hedefsiz).',
     gecersizYil: 'Geçerli bir doğum yılı giriniz.',
     gunlukHedef: 'Günlük hedef',
+    erkenBiter: '{sure} erken',
+    hedefYapin: 'Hedef yapın',
     gundeKaza: cogul({ one: 'Günde {n} kaza', other: 'Günde {n} kaza' }),
     belirlenmedi: 'Belirlenmedi',
     yenidenHesaplayin: 'Yeniden hesaplayın',

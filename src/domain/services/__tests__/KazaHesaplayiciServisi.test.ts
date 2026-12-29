@@ -243,63 +243,45 @@ describe('kazaIstatistikHesapla', () => {
     return liste;
   };
 
-  it('toplam kalan <= 0 ise sifir ortalama ve null tahmin dondurur', () => {
-    const sonuc = kazaIstatistikHesapla(0, { [sonGunler(1)[0]]: 5 });
-    expect(sonuc.haftaOrtalamasi).toBe(0);
-    expect(sonuc.tahminiTamamlanmaTarihi).toBeNull();
-    expect(sonuc.tahminiTamamlanmaGunSayisi).toBeNull();
-    // toplamKalan 0 olsa bile motivasyon onerileri (bos) dahil edilir
-    expect(sonuc.motivasyonOnerileri).toEqual([]);
+  const dolu = (gunSayisi: number, adet: number) => Object.fromEntries(sonGunler(gunSayisi).map((g) => [g, adet]));
+  const gunSonra = (n: number): string => {
+    const t = new Date();
+    t.setDate(t.getDate() + n);
+    return tarihiISOFormatinaCevir(t);
+  };
+  const BOS = { gunlukOrtalama: 0, tahminiTamamlanmaTarihi: null, birFazla: null };
+
+  it.each([
+    ['borc yok', 0, () => dolu(1, 5)],
+    ['kayit yok', 100, () => ({})],
+    ['yalniz bir aydan eski kayit', 100, () => ({ '2000-01-01': 10 })],
+    ['hep sifir', 100, () => dolu(7, 0)],
+  ])('tahmin yok: %s', (_, kalan, gecmis) => {
+    expect(kazaIstatistikHesapla(kalan as number, gecmis())).toMatchObject(BOS);
   });
 
-  it('tempo gecmisi bos ise (son 7 gunde kayit yok) tahmin null doner', () => {
-    // Anahtarlar var ama 7 gun penceresi disinda -> gunSayisi 0
-    const eskiTarih = '2000-01-01';
-    const sonuc = kazaIstatistikHesapla(100, { [eskiTarih]: 10 });
-    expect(sonuc.haftaOrtalamasi).toBe(0);
-    expect(sonuc.tahminiTamamlanmaTarihi).toBeNull();
-    expect(sonuc.tahminiTamamlanmaGunSayisi).toBeNull();
-    // toplamKalan > 0 oldugu icin motivasyon onerileri dolu gelir
-    expect(sonuc.motivasyonOnerileri.length).toBeGreaterThan(0);
-  });
-
-  it('son 7 gun ortalamasi 0 ise (hep 0 kaza) tahmin null doner', () => {
-    const gecmis: Record<string, number> = {};
-    sonGunler(KAZA_SABITLERI.TEMPO_HESAP_GUNLERI).forEach((t) => {
-      gecmis[t] = 0;
+  it('hizdan bitis gununu ve gunde bir fazlasini hesaplar', () => {
+    expect(kazaIstatistikHesapla(120, dolu(30, 2))).toMatchObject({
+      gunlukOrtalama: 2,
+      tahminiTamamlanmaTarihi: gunSonra(60),
+      birFazla: { hedef: 3, tarih: gunSonra(40) },
     });
-    const sonuc = kazaIstatistikHesapla(100, gecmis);
-    expect(sonuc.haftaOrtalamasi).toBe(0);
-    expect(sonuc.tahminiTamamlanmaTarihi).toBeNull();
-    expect(sonuc.tahminiTamamlanmaGunSayisi).toBeNull();
   });
 
-  it('pozitif tempo ile haftalik ortalama ve tahmini tarih hesaplar', () => {
-    // Son 7 gunun hepsinde 10 kaza -> ortalama 10. Kalan 100 -> ceil(100/10)=10 gun.
-    const gecmis: Record<string, number> = {};
-    sonGunler(KAZA_SABITLERI.TEMPO_HESAP_GUNLERI).forEach((t) => {
-      gecmis[t] = 10;
-    });
-    const sonuc = kazaIstatistikHesapla(100, gecmis);
-    expect(sonuc.haftaOrtalamasi).toBe(10);
-    expect(sonuc.tahminiTamamlanmaGunSayisi).toBe(10);
-
-    // Tahmini tarih = bugun + 10 gun
-    const beklenen = new Date(2030, 5, 15);
-    beklenen.setDate(beklenen.getDate() + 10);
-    expect(sonuc.tahminiTamamlanmaTarihi).toBe(tarihiISOFormatinaCevir(beklenen));
+  it('kaza kilinmayan gunler de sayilir', () => {
+    // Bir ayda yalniz iki gun, 15'er kaza: gunde 15 degil 1.
+    const g = sonGunler(30);
+    expect(kazaIstatistikHesapla(50, { [g[0]]: 15, [g[29]]: 15 }).tahminiTamamlanmaTarihi).toBe(gunSonra(50));
   });
 
-  it('kismi gunlu tempoda yalniz mevcut gunlerin ortalamasini alir', () => {
-    // Sadece 2 gunde kayit (bugun 6, dun 4) -> ortalama 5. Kalan 50 -> ceil(50/5)=10 gun.
-    const gunler = sonGunler(KAZA_SABITLERI.TEMPO_HESAP_GUNLERI);
-    const gecmis: Record<string, number> = {
-      [gunler[0]]: 6,
-      [gunler[1]]: 4,
-    };
-    const sonuc = kazaIstatistikHesapla(50, gecmis);
-    expect(sonuc.haftaOrtalamasi).toBe(5);
-    expect(sonuc.tahminiTamamlanmaGunSayisi).toBe(10);
+  it('defter yeniyse bir hafta esas alinir', () => {
+    expect(kazaIstatistikHesapla(50, dolu(1, 7)).gunlukOrtalama).toBe(1);
+  });
+
+  it('kendiliginden eklenen kazalar hizdan duser; borca yetisilmiyorsa tarih yazilmaz', () => {
+    const eklenen = sonGunler(30);
+    expect(kazaIstatistikHesapla(100, dolu(30, 2), eklenen).tahminiTamamlanmaTarihi).toBe(gunSonra(100));
+    expect(kazaIstatistikHesapla(100, dolu(30, 1), eklenen)).toMatchObject({ tahminiTamamlanmaTarihi: null, birFazla: { hedef: 2, tarih: gunSonra(100) } });
   });
 });
 

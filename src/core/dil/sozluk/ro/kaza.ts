@@ -295,6 +295,8 @@ export const kaza: Sozluk['kaza'] = {
     gecersizHedef: 'Introduceți un număr valid (0 = fără obiectiv).',
     gecersizYil: 'Introduceți un an al nașterii valid.',
     gunlukHedef: 'Obiectiv zilnic',
+    erkenBiter: '{sure} mai devreme',
+    hedefYapin: 'Setați ca obiectiv',
     gundeKaza: cogul({ one: '{n} recuperare pe zi', few: '{n} recuperări pe zi', other: '{n} de recuperări pe zi' }),
     belirlenmedi: 'Nesetat',
     yenidenHesaplayin: 'Recalculați',

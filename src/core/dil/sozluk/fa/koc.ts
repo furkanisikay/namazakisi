@@ -23,6 +23,29 @@ export const koc = {
     kur: 'جلو انداختن',
     takvim: 'تنظیم بر پایهٔ تقویم من',
   },
+  gunKisaliyor: {
+    bildirimBaslik: 'وقت {vakit} حالا زودتر تمام می‌شود',
+    bildirimGovde: '{gun}: پایان وقت {saat}.',
+    alisilan: 'معمولاً حدود {saat} می‌خوانید.',
+  },
+  erkenYatsi: {
+    bildirimBaslik: 'عشا زود، صبح آسان',
+    bildirimGovde: 'بعد از شب‌های زود، بیشتر به نماز صبح می‌رسی.',
+    satir: 'بعد از {gece} شبی که عشا را زود خواندید، {sabah} بار به نماز صبح رسیدید.',
+    gec: 'بعد از عشای دیرهنگام: {gecSabah} از {gecGece}.',
+    ek: 'هر شب {saat}. اگر خوانده باشید نمی‌آید.',
+  },
+  bayramSonrasi: {
+    bildirimBaslik: 'صبح‌ها برایت بماند',
+    bildirimGovde: 'سحری تمام شد، فردا من بیدارت می‌کنم.',
+  },
+  yoklama: {
+    bildirimBaslik: '{vakit} منتظر توست',
+    kalan: '{sure} مانده است.',
+    alisilan: 'معمولاً حدود {saat} می‌خوانی.',
+    ayar: 'اگر ساعت همیشگی‌ام بگذرد',
+    ayarOzet: 'اولین یادآوری آن نماز زودتر می‌آید',
+  },
   kildimDugmesi: {
     bildirimBaslik: 'لازم نیست برنامه را باز کنی',
     bildirimGovde: 'پس از نماز، انگشتت را روی من نگه دار.',

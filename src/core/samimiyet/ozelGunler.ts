@@ -22,6 +22,8 @@
  * boyunca gösterilir. Eşleme NAMAZ GÜNÜNÜN ISO dizesiyle yapılır.
  */
 
+import { gunEkle } from '../utils/TarihYardimcisi';
+
 export type OzelGunTuru =
     | 'ramazanBayrami'
     | 'kurbanBayrami'
@@ -95,6 +97,12 @@ export const TABLO_SON_GUNU = '2027-12-31';
 export function ozelGunBul(tarihIso: string): OzelGun | null {
     return OZEL_GUNLER.find((g) => g.tarih === tarihIso) ?? null;
 }
+
+/** Bu gün Ramazan Bayramı'nın son günüyse biten Ramazan'ın aralığı. */
+export const bitenRamazan = (tarihIso: string): RamazanAraligi | null =>
+    ozelGunBul(tarihIso)?.tur === 'ramazanBayrami' && ozelGunBul(gunEkle(tarihIso, 1))?.tur !== 'ramazanBayrami'
+        ? (RAMAZAN_ARALIKLARI.filter((r) => r.bitis < tarihIso).pop() ?? null)
+        : null;
 
 /** Bu namaz günü Ramazan'da mı (ilk oruç → arefe, kapsayıcı; dize karşılaştırması). */
 export function ramazanGunuMu(tarihIso: string): boolean {

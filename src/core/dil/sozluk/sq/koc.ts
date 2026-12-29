@@ -23,6 +23,29 @@ export const koc = {
     kur: 'Zhvendoseni më herët',
     takvim: 'Sipas kalendarit tim',
   },
+  gunKisaliyor: {
+    bildirimBaslik: '{vakit} tani mbaron më herët',
+    bildirimGovde: '{gun}: koha del në {saat}.',
+    alisilan: 'Zakonisht faleni rreth {saat}.',
+  },
+  erkenYatsi: {
+    bildirimBaslik: 'Jacia herët, sabahu lehtë',
+    bildirimGovde: 'Pas netëve të hershme e arrin më shpesh sabahun.',
+    satir: 'Sabahu pas jacisë së hershme: {sabah} nga {gece} net.',
+    gec: 'Pas jacisë së vonë: {gecSabah} nga {gecGece}.',
+    ek: 'Çdo mbrëmje në {saat}. Nuk vjen nëse jeni falur.',
+  },
+  bayramSonrasi: {
+    bildirimBaslik: 'Mbaji mëngjeset e tua',
+    bildirimGovde: 'Syfyri mbaroi. Nesër të zgjoj unë.',
+  },
+  yoklama: {
+    bildirimBaslik: '{vakit} të pret',
+    kalan: 'Kanë mbetur {sure}.',
+    alisilan: 'Zakonisht falesh rreth {saat}.',
+    ayar: 'Nëse kalon ora ime e zakonshme',
+    ayarOzet: 'Kujtesa e parë e atij namazi vjen më herët',
+  },
   kildimDugmesi: {
     bildirimBaslik: 'S’ke nevojë ta hapësh aplikacionin',
     bildirimGovde: 'Pasi të falesh, më mbaj shtypur.',

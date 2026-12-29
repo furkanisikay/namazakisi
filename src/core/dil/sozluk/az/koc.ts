@@ -23,6 +23,29 @@ export const koc = {
     kur: 'Önə çəkin',
     takvim: 'Təqvimimə görə qurun',
   },
+  gunKisaliyor: {
+    bildirimBaslik: '{vakit} artıq daha tez çıxır',
+    bildirimGovde: '{gun} vaxtın sonu {saat}.',
+    alisilan: 'Adətən {saat} radələrində qılırsınız.',
+  },
+  erkenYatsi: {
+    bildirimBaslik: 'İşa tez, sübh asan',
+    bildirimGovde: 'Tez qıldığın gecələrin sübhü daha doludur.',
+    satir: 'İşanı tez qıldığınız {gece} gecədən sonra {sabah} dəfə sübhə qalxdınız.',
+    gec: 'Gec qıldığınız {gecGece} gecədə {gecSabah} dəfə.',
+    ek: 'Hər axşam {saat}. Qılmısınızsa, gəlmir.',
+  },
+  bayramSonrasi: {
+    bildirimBaslik: 'Sübhlər səndə qalsın',
+    bildirimGovde: 'Sahur bitdi, sabah səni mən oyadım.',
+  },
+  yoklama: {
+    bildirimBaslik: '{vakit} səni gözləyir',
+    kalan: 'Çıxmasına {sure} var.',
+    alisilan: 'Adətən {saat} radələrində qılırsan.',
+    ayar: 'Adət etdiyim saat keçsə',
+    ayarOzet: 'Həmin namazın ilk xatırlatması tez gəlir',
+  },
   kildimDugmesi: {
     bildirimBaslik: 'Tətbiqi açmağa ehtiyac yoxdur',
     bildirimGovde: 'Namazı qılanda məni basıb saxla.',

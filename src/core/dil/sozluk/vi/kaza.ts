@@ -257,6 +257,8 @@ export const kaza: Sozluk['kaza'] = {
     gecersizHedef: 'Hãy nhập một số hợp lệ (0 = không có mục tiêu).',
     gecersizYil: 'Hãy nhập năm sinh hợp lệ.',
     gunlukHedef: 'Mục tiêu hằng ngày',
+    erkenBiter: 'sớm hơn {sure}',
+    hedefYapin: 'Đặt làm mục tiêu',
     gundeKaza: cogul({ other: '{n} lần Salah bù mỗi ngày' }),
     belirlenmedi: 'Chưa đặt',
     yenidenHesaplayin: 'Tính lại',

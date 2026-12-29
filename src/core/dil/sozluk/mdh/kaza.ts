@@ -256,6 +256,8 @@ export const kaza: Sozluk['kaza'] = {
     gecersizHedef: 'Isulat su benal a numeru (0 = da target).',
     gecersizYil: 'Isulat su benal a lagun a kinapakaawa nu.',
     gunlukHedef: 'Target uman gay',
+    erkenBiter: '{sure} a magaan',
+    hedefYapin: 'Baluyn a target',
     gundeKaza: cogul({ one: '{n} a qada uman gay', other: '{n} a qada uman gay' }),
     belirlenmedi: 'Da pan nabetad',
     yenidenHesaplayin: 'Kwentan manem',

@@ -260,6 +260,8 @@ export const kaza: Sozluk['kaza'] = {
     gecersizHedef: 'Maglagay ng wastong numero (0 = walang layunin).',
     gecersizYil: 'Maglagay ng wastong taon ng kapanganakan.',
     gunlukHedef: 'Pang-araw-araw na layunin',
+    erkenBiter: '{sure} na mas maaga',
+    hedefYapin: 'Gawing layunin',
     gundeKaza: cogul({ one: '{n} qada bawat araw', other: '{n} qada bawat araw' }),
     belirlenmedi: 'Hindi nakatakda',
     yenidenHesaplayin: 'Kalkulahin muli',

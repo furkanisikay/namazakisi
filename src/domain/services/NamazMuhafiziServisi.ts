@@ -7,7 +7,11 @@ import { ozelGunKapisiniOku } from '../../data/local/LocalOzelGunOkuyucu';
 import { geceSessizliginiOku } from '../../data/local/LocalGeceSessizligiOkuyucu';
 import { kibleKapanisiniOku } from '../../data/local/LocalKibleKapanisi';
 import { kibleSonrasiSuruyorMu } from '../../core/muhafiz/kibleSonrasi';
-import { vakitTeslimAdaylari } from '../../core/muhafiz/muhafizTeslimPlani';
+import { muhafizVakitleriniHesapla, vakitTeslimAdaylari } from '../../core/muhafiz/muhafizTeslimPlani';
+import type { Yoklama } from '../../core/muhafiz/yoklama';
+import { yoklamaAnahtari } from '../../core/koc/yoklama';
+import { hamKoordinatOku } from '../../data/local/LocalKoordinatOkuyucu';
+import { yoklamalariOku } from '../../data/local/LocalYoklamaOkuyucu';
 import {
     geceCapasiUyarisi,
     geceSessizligiSusturuyorMu,
@@ -110,6 +114,9 @@ export class NamazMuhafiziServisi {
     /** Kıble ekranının son kapanışı; gece sessizliğiyle aynı turda tazelenir. */
     private kibleKapanisiMs: number | null = null;
 
+    /** Süren vaktin yoklaması; aynı turda tazelenir. */
+    private yoklamalar: Record<string, Yoklama> = {};
+
     private constructor() {
         this.hesaplayici = NamazVaktiHesaplayiciServisi.getInstance();
     }
@@ -149,6 +156,7 @@ export class NamazMuhafiziServisi {
         this.saatAyarlari = null;
         this.geceSessizligi = undefined;
         this.kibleKapanisiMs = null;
+        this.yoklamalar = {};
         this.matris = VARSAYILAN_MATRIS;
         this.onBildirim = null;
     }
@@ -239,6 +247,10 @@ export class NamazMuhafiziServisi {
     public async geceSessizliginiYukle(): Promise<void> {
         this.geceSessizligi = await geceSessizliginiOku();
         this.kibleKapanisiMs = await kibleKapanisiniOku();
+        const koordinat = await hamKoordinatOku();
+        const simdi = new Date();
+        const suren = koordinat && muhafizVakitleriniHesapla(koordinat, simdi).find((v) => v.giris <= simdi && simdi < v.cikis);
+        this.yoklamalar = koordinat && suren ? await yoklamalariOku(koordinat, [suren]) : {};
     }
 
     public async ozelGunDurumunuYukle(): Promise<void> {
@@ -349,12 +361,14 @@ export class NamazMuhafiziServisi {
         // Gerçek alarm muaf (kullanıcının bilerek kurduğu uyandırma).
         if (geceSessizligiSusturuyorMu(this.geceSessizligi, vakitGunu, tetikMs, sistemAlarmi)) return;
 
-        // KIBLE SONRASI: arka plan bu ara hatırlatmayı 10 dakikanın sonuna aldı → ekran da susar.
+        // KIBLE SONRASI ve YOKLAMA: arka plan bu hatırlatmanın anını değiştirdi → ekran da susar.
+        const kibleMs = kibleSonrasiSuruyorMu(this.kibleKapanisiMs, simdi.getTime()) ? this.kibleKapanisiMs : null;
+        const yoklama = this.yoklamalar[yoklamaAnahtari({ tarih: vakitGunu, vakit: vakit as MuhafizVakti })];
         if (
             !sistemAlarmi &&
             giris &&
-            kibleSonrasiSuruyorMu(this.kibleKapanisiMs, simdi.getTime()) &&
-            !vakitTeslimAdaylari(this.matris, { ...etkin, giris }, new Date(this.kibleKapanisiMs), undefined, this.geceSessizligi, this.kibleKapanisiMs)
+            (kibleMs || yoklama) &&
+            !vakitTeslimAdaylari(this.matris, { ...etkin, giris }, new Date(kibleMs ?? giris), undefined, this.geceSessizligi, kibleMs, yoklama)
                 .some((a) => !a.sessiz && Math.abs(a.zaman.getTime() - tetikMs) < 60000)
         ) return;
 

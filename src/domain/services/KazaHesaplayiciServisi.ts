@@ -12,7 +12,7 @@ import {
   KAZA_NAMAZ_LISTESI,
 } from '../../core/types/KazaTipleri';
 import { KAZA_SABITLERI } from '../../core/constants/UygulamaSabitleri';
-import { tarihiISOFormatinaCevir } from '../../core/utils/TarihYardimcisi';
+import { gunEkle, ISOTarihiDateNesnesiNeCevir, tarihiISOFormatinaCevir } from '../../core/utils/TarihYardimcisi';
 import { gurubKerahatiBaslangiciMs } from '../../core/vakit/kerahat';
 import { bicim, metin, sayili } from '../../core/dil/aktifDil';
 import { KAZA_ADINDAN_VAKTE, type KazaVakti } from '../../core/kaza/kazaHareketi';
@@ -121,68 +121,41 @@ export const motivasyonOnerileriHesapla = (toplamKalan: number): MotivasyonOneri
 
 // ==================== TEMPO & TAHMİN ====================
 
+/** Bundan uzun süren tahmin gösterilmez. */
+const TAHMIN_UST_GUN = 36_500;
+
 /**
- * Son N günün tempo geçmişinden haftalık ortalama hesaplar ve tahmini bitiş tarihini döner
+ * Son bir ayın hızından bitiş günü. Toplam, GEÇEN güne bölünür (kılınmayan gün de sayılır; defter bir
+ * aydan yeniyse ilk kazadan bu yana, en az bir hafta) ve deftere kendiliğinden eklenen kazalar hızdan düşer.
  */
 export const kazaIstatistikHesapla = (
   toplamKalan: number,
-  tempoGecmis: Record<string, number>
+  tempoGecmis: Record<string, number>,
+  eklenenGunler: readonly string[] = []
 ): KazaIstatistik => {
-  const motivasyonOnerileri = motivasyonOnerileriHesapla(toplamKalan);
+  const bugun = tarihiISOFormatinaCevir(new Date());
+  const pencereBasi = gunEkle(bugun, 1 - KAZA_SABITLERI.TEMPO_HESAP_GUNLERI);
+  const pencerede = (gun: string) => gun >= pencereBasi && gun <= bugun;
 
-  if (toplamKalan <= 0) {
-    return {
-      haftaOrtalamasi: 0,
-      tahminiTamamlanmaTarihi: null,
-      tahminiTamamlanmaGunSayisi: null,
-      motivasyonOnerileri,
-    };
+  let gunSayisi = 7;
+  while (gunSayisi < KAZA_SABITLERI.TEMPO_HESAP_GUNLERI && Object.keys(tempoGecmis).some((g) => tempoGecmis[g] > 0 && g <= gunEkle(bugun, -gunSayisi))) {
+    gunSayisi++;
   }
+  const kilinan = Object.entries(tempoGecmis).reduce((t, [gun, adet]) => (pencerede(gun) ? t + adet : t), 0) / gunSayisi;
+  const eklenen = eklenenGunler.filter(pencerede).length / gunSayisi;
 
-  // Son 7 günün ortalamasını hesapla
-  const bugun = new Date();
-  let toplamSon7Gun = 0;
-  let gunSayisi = 0;
-
-  for (let i = 0; i < KAZA_SABITLERI.TEMPO_HESAP_GUNLERI; i++) {
-    const tarih = new Date(bugun);
-    tarih.setDate(bugun.getDate() - i);
-    const tarihStr = tarihiISOFormatinaCevir(tarih);
-    if (tempoGecmis[tarihStr] !== undefined) {
-      toplamSon7Gun += tempoGecmis[tarihStr];
-      gunSayisi++;
-    }
-  }
-
-  if (gunSayisi === 0) {
-    return {
-      haftaOrtalamasi: 0,
-      tahminiTamamlanmaTarihi: null,
-      tahminiTamamlanmaGunSayisi: null,
-      motivasyonOnerileri,
-    };
-  }
-
-  const haftaOrtalamasi = parseFloat((toplamSon7Gun / gunSayisi).toFixed(1));
-
-  if (haftaOrtalamasi <= 0) {
-    return {
-      haftaOrtalamasi: 0,
-      tahminiTamamlanmaTarihi: null,
-      tahminiTamamlanmaGunSayisi: null,
-      motivasyonOnerileri,
-    };
-  }
-
-  const tahminiTamamlanmaGunSayisi = Math.ceil(toplamKalan / haftaOrtalamasi);
-  const tahminiTarih = new Date(bugun);
-  tahminiTarih.setDate(bugun.getDate() + tahminiTamamlanmaGunSayisi);
-
+  const bitis = (gunluk: number): string | null => {
+    const gun = Math.ceil(toplamKalan / (gunluk - eklenen));
+    return gunluk > eklenen && gun <= TAHMIN_UST_GUN ? gunEkle(bugun, gun) : null;
+  };
+  const olculdu = toplamKalan > 0 && kilinan > 0;
+  const hedef = Math.floor(kilinan) + 1;
+  const hedefTarihi = olculdu ? bitis(hedef) : null;
   return {
-    haftaOrtalamasi,
-    tahminiTamamlanmaTarihi: tarihiISOFormatinaCevir(tahminiTarih),
-    tahminiTamamlanmaGunSayisi,
-    motivasyonOnerileri,
+    gunlukOrtalama: olculdu ? kilinan : 0,
+    tahminiTamamlanmaTarihi: olculdu ? bitis(kilinan) : null,
+    birFazla: hedefTarihi ? { hedef, tarih: hedefTarihi } : null,
+    motivasyonOnerileri: motivasyonOnerileriHesapla(toplamKalan),
   };
 };
 
@@ -191,7 +164,7 @@ export const kazaIstatistikHesapla = (
  * Örn: "14 Temmuz 2026" veya "~3 ay sonra"
  */
 export const tahminiTarihiFormatla = (tarihStr: string): string => {
-  const tarih = new Date(tarihStr);
+  const tarih = ISOTarihiDateNesnesiNeCevir(tarihStr);
   const t = metin().tarih;
   return bicim(t.uzun, { gun: tarih.getDate(), ay: t.aylar[tarih.getMonth()], yil: tarih.getFullYear() });
 };

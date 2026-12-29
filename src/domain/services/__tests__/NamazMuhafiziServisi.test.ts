@@ -103,6 +103,9 @@ jest.mock('../../../../modules/expo-countdown-notification/src', () => ({
     trDestekleniyorMu: jest.fn().mockResolvedValue(true),
 }));
 
+const mockYoklamalariOku = jest.fn(async (..._a: unknown[]): Promise<Record<string, { an: number; alisilan: number }>> => ({}));
+jest.mock('../../../data/local/LocalYoklamaOkuyucu', () => ({ yoklamalariOku: (...a: unknown[]) => mockYoklamalariOku(...a) }));
+
 const mockKilinanVakitleriAl = kilinanVakitleriAl as jest.Mock;
 
 describe('NamazMuhafiziServisi Unit Testleri', () => {
@@ -1232,6 +1235,34 @@ describe('NamazMuhafiziServisi Unit Testleri', () => {
             muhafiz.baslat(bildirimSpx);
 
             expect(bildirimSpx).toHaveBeenCalledWith(expect.stringContaining('45 dakika'), 1, expect.any(String));
+        });
+    });
+
+    describe('alışılan saat boş geçince (yoklama)', () => {
+        const giris = new Date(2027, 0, 5, 13, 0);
+        const cikis = new Date(2027, 0, 5, 15, 30);
+        const kala = async (dk: number, yoklama: boolean) => {
+            jest.setSystemTime(new Date(cikis.getTime() - dk * 60000));
+            await AsyncStorage.setItem(DEPOLAMA_ANAHTARLARI.KONUM_AYARLARI, JSON.stringify({ koordinatlar: { lat: 41.0082, lng: 28.9784 } }));
+            mockYoklamalariOku.mockResolvedValue(
+                yoklama ? { '2027-01-05_ogle': { an: new Date(2027, 0, 5, 14, 10).getTime(), alisilan: new Date(2027, 0, 5, 13, 40).getTime() } } : {}
+            );
+            mockHesaplayici.getSuankiVakitBilgisi.mockReturnValue({ vakit: 'ogle', giris, kalanSureMs: dk * 60000, saat: cikis });
+            await muhafiz.acilistaKilinanlariYukle();
+            muhafiz.baslat(bildirimSpx);
+            return bildirimSpx.mock.calls.filter(([metin]) => metin).length;
+        };
+        afterEach(async () => {
+            mockYoklamalariOku.mockResolvedValue({});
+            await AsyncStorage.removeItem(DEPOLAMA_ANAHTARLARI.KONUM_AYARLARI);
+        });
+
+        it.each([
+            ['yoklama yokken ilk hatırlatma ekranda çıkar', 45, false, 1],
+            ['yeri değişen ilk hatırlatma ekranda çıkmaz', 45, true, 0],
+            ['sonraki hatırlatma yoklama varken de çıkar', 30, true, 1],
+        ])('%s', async (_, dk, yoklama, beklenen) => {
+            expect(await kala(dk as number, yoklama as boolean)).toBe(beklenen);
         });
     });
 

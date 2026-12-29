@@ -47,6 +47,10 @@ import { LocalSaatAyarlariServisi } from '../../data/local/LocalSaatAyarlariServ
 import type { SaatTeslimBaglami } from '../../core/saat/saatAyarlari';
 import type { GeceSessizligi } from '../../core/muhafiz/geceSessizligi';
 import { geceSessizliginiOku } from '../../data/local/LocalGeceSessizligiOkuyucu';
+import type { Yoklama } from '../../core/muhafiz/yoklama';
+import { yoklamaAnahtari } from '../../core/koc/yoklama';
+import { yoklamaMetni } from '../../core/koc/oneriMetni';
+import { yoklamalariOku } from '../../data/local/LocalYoklamaOkuyucu';
 import { kibleKapanisiniOku } from '../../data/local/LocalKibleKapanisi';
 import { kibleSonrasiSuruyorMu } from '../../core/muhafiz/kibleSonrasi';
 import { metin } from '../../core/dil/aktifDil';
@@ -93,6 +97,8 @@ export class ArkaplanMuhafizServisi {
     private geceSessizligi: GeceSessizligi | undefined;
     /** Kıble ekranı son 10 dk içinde kapandıysa kapanış anı (`kibleSonrasi.ts`). */
     private kibleKapanisiMs: number | null = null;
+    /** Bu turun yoklama anları (`yoklama.ts`). */
+    private yoklamalar: Record<string, Yoklama> = {};
 
     private constructor() { }
 
@@ -192,6 +198,7 @@ export class ArkaplanMuhafizServisi {
         this.geceSessizligi = await geceSessizliginiOku();
         const kapanis = await kibleKapanisiniOku();
         this.kibleKapanisiMs = kibleSonrasiSuruyorMu(kapanis, simdi.getTime()) ? kapanis : null;
+        this.yoklamalar = await yoklamalariOku(ayarlar.koordinatlar, vakitler);
 
         // PLAN PARMAK İZİ (D-02). Yalnız teslim bağlamını bildiren teslimcide (Android):
         // iOS'ta bütçe öteki tüketicilerin bekleyenlerine bağlıdır, kapı açılmaz.
@@ -294,6 +301,7 @@ export class ArkaplanMuhafizServisi {
             saatAyarlari: this.saatAyarlari,
             geceSessizligi: this.geceSessizligi,
             kibleKapanisiMs: this.kibleKapanisiMs,
+            yoklamalar: this.yoklamalar,
             teslimBaglami,
         });
     }
@@ -392,7 +400,8 @@ export class ArkaplanMuhafizServisi {
             new Date(),
             this.saatAyarlari,
             this.geceSessizligi,
-            this.kibleKapanisiMs
+            this.kibleKapanisiMs,
+            this.yoklamalar[yoklamaAnahtari(vakit)]
         );
         if (adaylar.some((a) => a.sessiz)) await sessizKanaliKur();
         for (const aday of adaylar) {
@@ -402,10 +411,15 @@ export class ArkaplanMuhafizServisi {
             // yonunde ikisi farklidir ve kalanDk verilirse basligi "YATSI ·
             // 655 dk · VAKİT ÇIKIYOR" gibi ters bir cumle olur.
             // Gece sessizliği çapası: vakit çıkmıyor, sessizlik başlıyor → çapa dili (tek kaynak).
-            const baslik = vakit.geceCapasi
+            const yoklama = aday.alisilan && yoklamaMetni(vakit, aday.zaman, aday.alisilan);
+            const baslik = yoklama
+                ? yoklama.baslik
+                : vakit.geceCapasi
                 ? geceCapasiBasligi(vakit.vakit)
                 : basligiOlustur(vakit.vakit, seviye, uyari.olcuDk, yon);
-            const mesaj = aday.sessiz
+            const mesaj = yoklama
+                ? yoklama.govde
+                : aday.sessiz
                 ? metin().muhafiz.govde.s4
                 : vakit.geceCapasi
                 ? geceCapasiGovdesi(uyari.kalanDk)

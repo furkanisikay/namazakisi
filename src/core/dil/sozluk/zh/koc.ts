@@ -23,6 +23,29 @@ export const koc = {
     kur: '提前',
     takvim: '按我的日历设置',
   },
+  gunKisaliyor: {
+    bildirimBaslik: '{vakit}现在结束得更早',
+    bildirimGovde: '{gun}的时间到{saat}结束。',
+    alisilan: '您通常在{saat}左右礼拜。',
+  },
+  erkenYatsi: {
+    bildirimBaslik: '宵礼早，晨礼易',
+    bildirimGovde: '早早礼拜的夜晚之后，你更常赶上晨礼。',
+    satir: '早礼宵礼的{gece}晚之后，您有{sabah}次起来礼晨礼。',
+    gec: '晚礼宵礼的{gecGece}晚之后有{gecSabah}次。',
+    ek: '每晚{saat}。已礼拜则不提醒。',
+  },
+  bayramSonrasi: {
+    bildirimBaslik: '留住你的清晨',
+    bildirimGovde: '封斋饭结束了，明天我来叫醒你。',
+  },
+  yoklama: {
+    bildirimBaslik: '{vakit}在等你',
+    kalan: '还剩{sure}。',
+    alisilan: '你通常在{saat}左右礼拜。',
+    ayar: '过了我习惯的时间',
+    ayarOzet: '该次礼拜的首个提醒会提前',
+  },
   kildimDugmesi: {
     bildirimBaslik: '不用打开应用',
     bildirimGovde: '礼完后长按我。',

@@ -312,6 +312,8 @@ export const kaza: Sozluk['kaza'] = {
     gecersizHedef: 'Введите корректное число (0 — без цели).',
     gecersizYil: 'Введите корректный год рождения.',
     gunlukHedef: 'Цель на день',
+    erkenBiter: '{sure} раньше',
+    hedefYapin: 'Сделать целью',
     gundeKaza: cogul({ one: 'В день: {n} каза', few: 'В день: {n} каза', many: 'В день: {n} каза', other: 'В день: {n} каза' }),
     belirlenmedi: 'Не задано',
     yenidenHesaplayin: 'Пересчитать',

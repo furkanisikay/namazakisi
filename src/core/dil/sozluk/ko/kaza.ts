@@ -257,6 +257,8 @@ export const kaza: Sozluk['kaza'] = {
     gecersizHedef: '올바른 숫자를 입력하세요(0 = 목표 없음).',
     gecersizYil: '올바른 출생 연도를 입력하세요.',
     gunlukHedef: '하루 목표',
+    erkenBiter: '{sure} 더 빨리',
+    hedefYapin: '목표로 정하기',
     gundeKaza: cogul({ other: '하루에 보충 예배 {n}번' }),
     belirlenmedi: '정하지 않음',
     yenidenHesaplayin: '다시 계산',

@@ -253,6 +253,8 @@ export const kaza: Sozluk['kaza'] = {
     gecersizHedef: 'โปรดป้อนตัวเลขที่ถูกต้อง (0 = ไม่มีเป้าหมาย)',
     gecersizYil: 'โปรดป้อนปีเกิดที่ถูกต้อง',
     gunlukHedef: 'เป้าหมายรายวัน',
+    erkenBiter: 'เร็วขึ้น {sure}',
+    hedefYapin: 'ตั้งเป็นเป้าหมาย',
     gundeKaza: cogul({ other: 'ละหมาดชดใช้วันละ {n} ครั้ง' }),
     belirlenmedi: 'ยังไม่ได้กำหนด',
     yenidenHesaplayin: 'คำนวณใหม่',

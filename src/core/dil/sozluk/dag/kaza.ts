@@ -254,6 +254,8 @@ export const kaza: Sozluk['kaza'] = {
     gecersizHedef: 'Kpɛhimi ya kalinli din tabili (0 = yɛltɔɣa kani).',
     gecersizYil: 'Kpɛhimi ya dɔɣim yuuni din tabili.',
     gunlukHedef: 'Dabsili kam yɛltɔɣa',
+    erkenBiter: '{sure} pɔi',
+    hedefYapin: 'Zaŋmi li leei yɛltɔɣa',
     gundeKaza: cogul({ one: 'Labi puhibu {n} dabsili kam', other: 'Labi puhibu {n} dabsili kam' }),
     belirlenmedi: 'Bɛ bi zali li',
     yenidenHesaplayin: 'Lahi kalimi ya',

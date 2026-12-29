@@ -23,6 +23,29 @@ export const koc = {
     kur: 'पहले करें',
     takvim: 'मेरे कैलेंडर के हिसाब से',
   },
+  gunKisaliyor: {
+    bildirimBaslik: '{vakit} का वक़्त अब पहले ख़त्म होता है',
+    bildirimGovde: '{gun}: वक़्त {saat} पर ख़त्म।',
+    alisilan: 'आप आम तौर पर {saat} के आसपास पढ़ते हैं।',
+  },
+  erkenYatsi: {
+    bildirimBaslik: 'इशा जल्दी, फ़ज्र आसान',
+    bildirimGovde: 'जल्दी वाली रातों के बाद तुम्हें फ़ज्र ज़्यादा मिलती है।',
+    satir: 'जल्दी इशा वाली {gece} रातों के बाद आप {sabah} बार फ़ज्र के लिए उठे।',
+    gec: 'देर से इशा वाली {gecGece} रातों के बाद {gecSabah} बार।',
+    ek: 'हर शाम {saat}। पढ़ चुके हों तो नहीं आता।',
+  },
+  bayramSonrasi: {
+    bildirimBaslik: 'सुबहें तुम्हारी रहें',
+    bildirimGovde: 'सहरी ख़त्म हुई, कल मैं तुम्हें जगाऊँगा।',
+  },
+  yoklama: {
+    bildirimBaslik: '{vakit} तुम्हारा इंतज़ार कर रही है',
+    kalan: '{sure} बाक़ी हैं।',
+    alisilan: 'तुम आम तौर पर {saat} के आसपास पढ़ते हो।',
+    ayar: 'अगर मेरा आम वक़्त निकल जाए',
+    ayarOzet: 'उस नमाज़ की पहली याद जल्दी आती है',
+  },
   kildimDugmesi: {
     bildirimBaslik: 'ऐप खोलने की ज़रूरत नहीं',
     bildirimGovde: 'नमाज़ पढ़कर मुझे दबाए रखो।',

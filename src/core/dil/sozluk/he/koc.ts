@@ -23,6 +23,29 @@ export const koc = {
     kur: 'להקדים',
     takvim: 'התאמה ליומן שלי',
   },
+  gunKisaliyor: {
+    bildirimBaslik: '{vakit}: הזמן נגמר עכשיו מוקדם יותר',
+    bildirimGovde: '{gun}: הזמן נגמר ב-{saat}.',
+    alisilan: 'בדרך כלל התפילה שלכם בסביבות {saat}.',
+  },
+  erkenYatsi: {
+    bildirimBaslik: "עשאא מוקדם, פג'ר קל",
+    bildirimGovde: "אחרי לילות מוקדמים מספיקים יותר את הפג'ר.",
+    satir: "פג'ר אחרי עשאא מוקדם: {sabah} מתוך {gece} לילות.",
+    gec: 'אחרי עשאא מאוחר: {gecSabah} מתוך {gecGece}.',
+    ek: 'בכל ערב ב-{saat}. לא מגיע אם כבר התפללתם.',
+  },
+  bayramSonrasi: {
+    bildirimBaslik: 'שהבקרים יישארו שלך',
+    bildirimGovde: 'הסוחור נגמר. מחר אעיר אותך.',
+  },
+  yoklama: {
+    bildirimBaslik: '{vakit} מחכה לך',
+    kalan: 'נותרו {sure}.',
+    alisilan: 'בדרך כלל התפילה שלך בסביבות {saat}.',
+    ayar: 'אם עברה השעה הרגילה שלי',
+    ayarOzet: 'התזכורת הראשונה לתפילה הזאת מגיעה מוקדם יותר',
+  },
   kildimDugmesi: {
     bildirimBaslik: 'אין צורך לפתוח את האפליקציה',
     bildirimGovde: 'אחרי התפילה, לחיצה ארוכה עליי.',

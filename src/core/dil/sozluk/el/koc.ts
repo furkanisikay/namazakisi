@@ -23,6 +23,29 @@ export const koc = {
     kur: 'Μετακίνηση νωρίτερα',
     takvim: 'Με βάση το ημερολόγιό μου',
   },
+  gunKisaliyor: {
+    bildirimBaslik: '{vakit}: τελειώνει πλέον νωρίτερα',
+    bildirimGovde: '{gun}: η ώρα λήγει στις {saat}.',
+    alisilan: 'Συνήθως προσεύχεστε γύρω στις {saat}.',
+  },
+  erkenYatsi: {
+    bildirimBaslik: 'Νωρίς η ‘Ισά’, εύκολο το Φατζρ',
+    bildirimGovde: 'Μετά από νωρίς βράδια προλαβαίνεις πιο συχνά το Φατζρ.',
+    satir: 'Φατζρ μετά από νωρίς ‘Ισά’: {sabah} στις {gece} νύχτες.',
+    gec: 'Μετά από αργή ‘Ισά’: {gecSabah} στις {gecGece}.',
+    ek: 'Κάθε βράδυ στις {saat}. Δεν έρχεται αν προσευχηθήκατε.',
+  },
+  bayramSonrasi: {
+    bildirimBaslik: 'Κράτα τα πρωινά σου',
+    bildirimGovde: 'Το σουχούρ τελείωσε. Αύριο σε ξυπνάω εγώ.',
+  },
+  yoklama: {
+    bildirimBaslik: '{vakit}: σε περιμένει',
+    kalan: 'Απομένουν {sure}.',
+    alisilan: 'Συνήθως προσεύχεσαι γύρω στις {saat}.',
+    ayar: 'Αν περάσει η συνηθισμένη μου ώρα',
+    ayarOzet: 'Η πρώτη υπενθύμιση της προσευχής έρχεται νωρίτερα',
+  },
   kildimDugmesi: {
     bildirimBaslik: 'Δεν χρειάζεται να ανοίξεις την εφαρμογή',
     bildirimGovde: 'Αφού προσευχηθείς, πάτα με παρατεταμένα.',

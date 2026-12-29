@@ -23,6 +23,29 @@ export const koc = {
     kur: 'Naharal baaha',
     takvim: 'Yi kalandar bagul',
   },
+  gunKisaliyor: {
+    bildirimBaslik: '{vakit} awayih naharal gabah tewqe',
+    bildirimGovde: '{gun}: wakti {saat} gabah tewqe.',
+    alisilan: 'Inkih {saat} xayih salattan.',
+  },
+  erkenYatsi: {
+    bildirimBaslik: 'Qisha naharal, Subci sahlin',
+    bildirimGovde: 'Naharal salatte barittek lakal Subci maggom geyta.',
+    satir: 'Naharal Qisha {gece} barak lakal, Subcih {sabah} adda ugutten.',
+    gec: 'Naharal hinna {gecGece} bar: {gecSabah}.',
+    ek: 'Kulli carra {saat}. Salatteenik mayamaata.',
+  },
+  bayramSonrasi: {
+    bildirimBaslik: 'Saaku koh raaqay',
+    bildirimGovde: 'Suhuur gaba kaleh, beera anu koo ugusa.',
+  },
+  yoklama: {
+    bildirimBaslik: '{vakit} koo qambaala',
+    kalan: '{sure} raqta.',
+    alisilan: 'Inkih {saat} xayih salatta.',
+    ayar: 'Yi qaada wakti tatrek',
+    ayarOzet: 'Woo salatih naharsi kassis naharal yamaate',
+  },
   kildimDugmesi: {
     bildirimBaslik: 'App fakam koo ma faxxinta',
     bildirimGovde: 'Salattek lakal yoo xagay ibbix.',

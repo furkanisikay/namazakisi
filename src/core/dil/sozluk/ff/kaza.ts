@@ -256,6 +256,8 @@ export const kaza: Sozluk['kaza'] = {
     gecersizHedef: 'Naatnee limoore moƴƴere (0 = alaa faandaare).',
     gecersizYil: 'Naatnee hitaande jibinannde moƴƴere.',
     gunlukHedef: 'Faandaare ñalawma',
+    erkenBiter: '{sure} ko adii',
+    hedefYapin: 'Waɗee faandaare',
     gundeKaza: cogul({ one: '{n} qadaa ñalawma kala', other: '{n} qadaa ñalawma kala' }),
     belirlenmedi: 'Teeltaaka',
     yenidenHesaplayin: 'Hiisitee',

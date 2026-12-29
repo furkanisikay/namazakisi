@@ -256,6 +256,8 @@ export const kaza: Sozluk['kaza'] = {
     gecersizHedef: 'Shkruani një numër të vlefshëm (0 = pa synim).',
     gecersizYil: 'Shkruani një vit lindjeje të vlefshëm.',
     gunlukHedef: 'Synimi ditor',
+    erkenBiter: '{sure} më herët',
+    hedefYapin: 'Vendoseni si synim',
     gundeKaza: cogul({ one: '{n} kaza në ditë', other: '{n} kaza në ditë' }),
     belirlenmedi: 'I pacaktuar',
     yenidenHesaplayin: 'Rillogaritni',
