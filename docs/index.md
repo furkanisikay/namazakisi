@@ -13,7 +13,7 @@ Gizlilik odaklı, tamamen çevrimdışı ibadet asistanı.
   <a href="https://apps.apple.com/tr/app/id6813061360"><img alt="App Store'dan indirin" height="40" src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/tr-tr"></a>
 </p>
 
-Kaynak koddaki sürüm: **0.93.0** · Mağazada: Google Play: **0.73.0** · App Store: **0.73.0**
+Kaynak koddaki sürüm: **0.94.0** · Mağazada: Google Play: **0.73.0** · App Store: **0.73.0**
 <!-- OTOMATIK:BITIR magaza -->
 
 ## Ekran görüntüleri
@@ -79,8 +79,8 @@ Kaynak koddaki sürüm: **0.93.0** · Mağazada: Google Play: **0.73.0** · App 
 ## Özellikler
 
 <!-- OTOMATIK:BASLA yenilikler -->
+- **Vakit kaçınca size göre bir yol önerir** — İşaretlerinize bakar, işinize yarayacak bir özellik varsa haftada en çok bir kez önerir. <sub>Android · iOS · 0.94.0</sub>
 - **Vakit dünyayı dolaşıp size geliyor** — Telefonunuzun ana ekranına ekleyebileceğiniz yeni kutuda, vaktin dünyada nereye ulaştığını ve size ne kadar kaldığını görürsünüz. <sub>Android · iOS · 0.93.0</sub>
-- **Vakit kaçınca size göre bir yol önerir** — Hangi vaktin neden kaçtığına bakar, işinize yarayacak bir özellik varsa haftada en çok bir kez önerir. <sub>Android · iOS · 0.92.0</sub>
 - **Yolda, sahurda ve kıblede yanınızda** — Başka şehirde vaktin ne kadar değiştiğini söyler, sahurda teheccüdü hatırlatır, kıbleye baktığınızda bekler. <sub>Android · iOS · 0.88.0</sub>
 - **İşaretlemeyi unuttuğunuz vakit serinizi bozmaz** — Kıldığınız ama işaretlemediğiniz vakti ertesi gün öğle girene kadar işaretleyebilirsiniz. Seriniz o zamana kadar bekler. <sub>Android · iOS · 0.82.0</sub>
 - **Bildirimleriniz vaktin gökyüzüyle geliyor** — Bildirimin yanında o vaktin gökyüzü durur. Basılı tutunca kart açılır, asıl haber büyük yazılır. <sub>iOS · 0.87.0</sub>
