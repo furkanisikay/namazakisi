@@ -168,4 +168,5 @@
     <string name="rehber_yap_secde">النزول إلى الأرض بالركبتين أولًا، ثم اليدين، ثم الوجه.</string>
     <string name="rehber_yap_celse">جلسة قصيرة بين السجدتين.</string>
     <string name="rehber_yap_kade">قراءة التحيات جلوسًا.</string>
+    <string name="vakit_olusmuyor">يتعذّر حساب مواقيت الصلاة لهذا الموقع اليوم</string>
 </resources>

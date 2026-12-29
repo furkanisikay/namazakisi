@@ -152,4 +152,5 @@
     <string name="rehber_yap_secde">วางเข่าลงบนพื้นก่อน ตามด้วยมือ แล้วจึงวางใบหน้า</string>
     <string name="rehber_yap_celse">นั่งครู่หนึ่งระหว่างสองสุญูด</string>
     <string name="rehber_yap_kade">นั่งแล้วอ่านอัตตะฮียาต</string>
+    <string name="vakit_olusmuyor">วันนี้ไม่สามารถคำนวณเวลาละหมาดสำหรับตำแหน่งนี้ได้</string>
 </resources>

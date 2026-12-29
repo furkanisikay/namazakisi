@@ -152,4 +152,5 @@
     <string name="rehber_yap_secde">Đặt đầu gối xuống đất trước, rồi đến tay, sau đó là mặt.</string>
     <string name="rehber_yap_celse">Ngồi một lát giữa hai lần sujud.</string>
     <string name="rehber_yap_kade">Ngồi và đọc at-tahiyyat.</string>
+    <string name="vakit_olusmuyor">Hôm nay không thể tính giờ Salah cho vị trí này</string>
 </resources>

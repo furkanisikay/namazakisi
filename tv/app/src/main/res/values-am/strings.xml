@@ -155,4 +155,5 @@
     <string name="rehber_yap_secde">መጀመሪያ ጉልበት፣ ቀጥሎ እጅ፣ ከዚያም ፊትዎን መሬት ላይ ያድርጉ።</string>
     <string name="rehber_yap_celse">በሁለቱ ሱጁዶች መካከል ትንሽ ይቀመጡ።</string>
     <string name="rehber_yap_kade">ተቀምጠው አተሒያቱን ያንብቡ።</string>
+    <string name="vakit_olusmuyor">ዛሬ ለዚህ አካባቢ የሶላት ሰዓቶችን ማስላት አይቻልም</string>
 </resources>

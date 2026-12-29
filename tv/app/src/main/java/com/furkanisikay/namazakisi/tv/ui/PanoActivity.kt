@@ -21,6 +21,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -52,6 +53,7 @@ class PanoActivity : ComponentActivity() {
     private var kosede by mutableStateOf(false)
     private var izinVar by mutableStateOf(false)
     private var kendiliginden by mutableStateOf(false)
+    private var donus by mutableIntStateOf(0)
     private var sonTusMs by mutableLongStateOf(0L)
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -82,7 +84,8 @@ class PanoActivity : ComponentActivity() {
     override fun onStart() {
         super.onStart()
         gorunur = true
-        if (sunucu.depo.uyeVarMi()) sunucu.ac()
+        donus++
+        if (sunucu.depo.uyeVarMi() || sunucu.mantik.eslesmeAcik) sunucu.ac()
     }
 
     override fun onResume() {
@@ -163,19 +166,31 @@ class PanoActivity : ComponentActivity() {
         // Rakam sistemi konumun ülkesine göre (telefonla aynı karar, `cekirdek/Rakam.kt`).
         RakamSaglayici(il) {
             val g = remember(il, uyeler) { il?.let { PanoGirdisi(it, uyeler, ozel, ayar) } }
-            if (g != null && !kosede) EkraniAcikTut(g, ekran == Ekran.BIRLIKTE)
+            val vakitVar = il == null || vakitOlusuyor(il)
+            if (g != null && vakitVar && !kosede) EkraniAcikTut(g, ekran == Ekran.BIRLIKTE)
             when {
-                g != null && kosede -> KoseEkrani(g)
+                g != null && vakitVar && kosede -> KoseEkrani(g)
                 ekran == Ekran.KOD -> KoyuSahne { KodGirisEkrani(depo = depo, onTamam = { it?.let(elleSecildi) }, onGeri = geri) }
                 ekran == Ekran.SEHIR -> SehirEkrani(depo.iller, depo.seciliPlaka(), onSec = { depo.kaydet(it.plaka); elleSecildi(it) }, onGeri = geri)
                 // İlk kurulumda geri tuşu uygulamadan çıkar.
                 ekran == Ekran.ESLEME || g == null -> EslemeEkrani(
                     sunucu = sunucu,
                     konum = depo,
+                    donus = donus,
                     onTamam = tamam,
                     onKodla = { ekran = Ekran.KOD },
                     onIlSec = { ekran = Ekran.SEHIR },
                     onGeri = if (g != null) geri else null,
+                )
+                !vakitVar && ekran != Ekran.TELEFONLAR -> VakitYokEkrani(
+                    g.il,
+                    listOf(
+                        Dugme(stringResource(R.string.sehir_secin), R.drawable.ic_konum) { ekran = Ekran.SEHIR },
+                        Dugme(stringResource(R.string.kodla_girin), null) { ekran = Ekran.KOD },
+                        Dugme(stringResource(R.string.ayar_telefonunuz), R.drawable.ic_telefon) {
+                            ekran = if (uyeOzetleri.isEmpty()) Ekran.ESLEME else Ekran.TELEFONLAR
+                        },
+                    ),
                 )
                 ekran == Ekran.IZIN -> IzinEkrani(ayar) { ekran = Ekran.ANA }
                 ekran == Ekran.BIRLIKTE -> BirlikteEkrani(birlikteVakti, g.il.ad) { ekran = Ekran.ANA }

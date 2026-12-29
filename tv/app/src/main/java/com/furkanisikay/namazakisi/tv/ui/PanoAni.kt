@@ -38,7 +38,7 @@ class PanoAni(val simdi: Long, val bolge: ZoneId, val durum: PanoDurumu, val an:
 @Composable
 fun panoAni(g: PanoGirdisi): PanoAni {
     val simdi by simdiyiIzle()
-    val bolge = remember { ZoneId.systemDefault() }
+    val bolge = ZoneId.systemDefault()
     val onbellek = remember(g.il) { VakitOnbellegi(g.il) }
     val durum = PanoHesabi.hesapla(simdi, bolge, onbellek::al)
     val an = AnlikSahne.karar(

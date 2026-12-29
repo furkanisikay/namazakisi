@@ -155,4 +155,5 @@
     <string name="rehber_yap_secde">Ακουμπήστε στο έδαφος πρώτα τα γόνατα, μετά τα χέρια και μετά το πρόσωπο.</string>
     <string name="rehber_yap_celse">Καθίστε για λίγο ανάμεσα στις δύο γονυκλισίες.</string>
     <string name="rehber_yap_kade">Διαβάστε το Ταχιγιάτ καθιστοί.</string>
+    <string name="vakit_olusmuyor">Οι ώρες προσευχής δεν μπορούν να υπολογιστούν σήμερα για αυτήν την τοποθεσία</string>
 </resources>

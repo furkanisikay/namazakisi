@@ -44,6 +44,7 @@ class AliciMantigi(
         var istek: String? = null
         var cihazAdi: String? = null
         var istekMs: Long = 0
+        var sonYoklamaMs: Long = 0
         var durum: OnayDurumu = OnayDurumu.BEKLIYOR
         var uye: String? = null
         var anahtar: ByteArray? = null
@@ -76,13 +77,17 @@ class AliciMantigi(
 
     val eslesmeAcik: Boolean get() = oturum != null
 
-    /** Kumanda kararı. Onayda üyeye özel anahtar ÜRETİLİR ve depoya yazılır. */
+    /**
+     * Kumanda kararı. Onayda üyeye özel anahtar ÜRETİLİR ve depoya yazılır. Telefon vazgeçtiyse
+     * (yoklamıyorsa) üye EKLENMEZ: anahtarını hiçbir telefonun bilmediği kayıt kalmasın.
+     */
     @Synchronized
     fun karar(evet: Boolean): String? {
         val o = oturum ?: return null
         if (o.istek == null || o.durum != OnayDurumu.BEKLIYOR) return null
         onayBekleyen = null
-        if (!evet) {
+        anahtarSaklanamadi = false
+        if (!evet || saat() - o.sonYoklamaMs > YOKLAMA_SINIRI_MS) {
             o.durum = OnayDurumu.RED
             return null
         }
@@ -132,6 +137,7 @@ class AliciMantigi(
             o.istekMs = saat()
             onayBekleyen = o.cihazAdi
         }
+        o.sonYoklamaMs = saat()
         return Yanit(202, "{\"durum\":\"bekliyor\"}")
     }
 
@@ -139,6 +145,7 @@ class AliciMantigi(
         val o = oturum ?: return Yanit.SESSIZ_RED
         val ist = json(govde)?.optString("ist") ?: return Yanit.SESSIZ_RED
         if (ist != o.istek) return Yanit.SESSIZ_RED
+        o.sonYoklamaMs = saat()
         val ic = JSONObject()
         when (o.durum) {
             OnayDurumu.BEKLIYOR -> ic.put("durum", "bekliyor")
@@ -183,6 +190,11 @@ class AliciMantigi(
         JSONObject(s)
     } catch (e: Exception) {
         null
+    }
+
+    private companion object {
+        /** Telefon onayı 1,5 sn'de bir sorar; bu kadar susan telefon ekrandan çıkmıştır. */
+        const val YOKLAMA_SINIRI_MS = 10_000L
     }
 }
 

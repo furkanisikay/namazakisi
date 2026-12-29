@@ -174,6 +174,32 @@ class CihazAgiTest {
         assertEquals("red", durumOku(m, sir).getString("durum"))
     }
 
+    /** Telefon ekrandan çıktıysa onay, anahtarını kimsenin bilmediği bir üye eklemez. */
+    @Test
+    fun susanTelefonEklenmez() {
+        val depo = BellekDepo()
+        var saat = 0L
+        val m = AliciMantigi("0123456789abcdef", { "TV" }, depo, { saat }, ::rastgele)
+        fun istek(): ByteArray {
+            val sir = Base64.getUrlDecoder().decode(m.eslesmeyiAc())
+            val iv = ByteArray(12)
+            val ct = CihazKanali.sifrele(sir, iv, CihazKanali.esleIstekAad("0123456789abcdef"), "{\"cihaz\":\"X\",\"ist\":\"a1b2c3d4e5f60718\"}")
+            assertEquals(202, m.isle("/esle", JSONObject().put("v", 2).put("iv", CihazKanali.b64(iv)).put("ct", ct).toString()).kod)
+            return sir
+        }
+        istek()
+        saat += 11_000
+        assertNull(m.karar(true))
+        assertTrue(depo.anahtarlar.isEmpty() && !m.anahtarSaklanamadi)
+
+        // Kişi geç karar verse de telefon hâlâ soruyorsa eklenir.
+        val sir = istek()
+        saat += 60_000
+        durumOku(m, sir)
+        saat += 2_000
+        assertTrue(m.karar(true) != null)
+    }
+
     private fun durumOku(m: AliciMantigi, sir: ByteArray): JSONObject {
         val y = m.isle("/esle-durum", "{\"ist\":\"a1b2c3d4e5f60718\"}")
         assertEquals(200, y.kod)

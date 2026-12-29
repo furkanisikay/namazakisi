@@ -155,4 +155,5 @@
     <string name="rehber_yap_secde">Setzen Sie zuerst die Knie, dann die Hände und dann das Gesicht auf den Boden.</string>
     <string name="rehber_yap_celse">Sitzen Sie kurz zwischen den beiden Niederwerfungen.</string>
     <string name="rehber_yap_kade">Sprechen Sie das Tahiyyat im Sitzen.</string>
+    <string name="vakit_olusmuyor">Für diesen Standort lassen sich heute keine Gebetszeiten berechnen</string>
 </resources>

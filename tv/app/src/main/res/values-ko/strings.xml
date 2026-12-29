@@ -152,4 +152,5 @@
     <string name="rehber_yap_secde">바닥에 무릎을 먼저, 그다음 손을, 이어서 얼굴을 대세요.</string>
     <string name="rehber_yap_celse">두 수주드 사이에 잠시 앉으세요.</string>
     <string name="rehber_yap_kade">앉아서 앗타히야트를 읽으세요.</string>
+    <string name="vakit_olusmuyor">오늘은 이 위치의 예배 시간을 계산할 수 없습니다</string>
 </resources>

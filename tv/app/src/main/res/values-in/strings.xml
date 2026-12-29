@@ -152,4 +152,5 @@
     <string name="rehber_yap_secde">Letakkan lutut di lantai lebih dulu, lalu tangan, kemudian wajah.</string>
     <string name="rehber_yap_celse">Duduklah sejenak di antara dua sujud.</string>
     <string name="rehber_yap_kade">Duduklah dan baca tahiyat.</string>
+    <string name="vakit_olusmuyor">Waktu salat untuk lokasi ini tidak dapat dihitung hari ini</string>
 </resources>

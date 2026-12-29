@@ -139,7 +139,7 @@ fun PanoEkrani(
     uyeler: List<UyeHali> = emptyList(),
 ) {
     val simdi by simdiyiIzle()
-    val bolge = remember { ZoneId.systemDefault() }
+    val bolge = ZoneId.systemDefault()
     val onbellek = remember(il) { VakitOnbellegi(il) }
     val durum = PanoHesabi.hesapla(simdi, bolge, onbellek::al)
     val (dx, dy) = Kaydirma.ofset(simdi)

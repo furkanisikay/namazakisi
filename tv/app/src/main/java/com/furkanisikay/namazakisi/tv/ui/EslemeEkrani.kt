@@ -65,6 +65,9 @@ private enum class Asama { QR, ONAY_SORULUYOR, EKLENIYOR, EKLENDI, SAKLANAMADI }
 /** Bu sürede telefondan ses çıkmazsa "Telefonunuz bulunamadı" denir; kod bu sırada da geçerlidir. */
 private const val BULUNAMADI_MS = 3 * 60_000L
 
+/** Onay bu sürede telefona ulaşmazsa üye silinir, yeni kod gösterilir. */
+private const val TESLIM_MS = 15_000L
+
 /**
  * "Telefonunuzla bağlayın" (eşleştirme v2, tasarım §4.1): TV'nin ilk ve önerilen kurulum yolu.
  *
@@ -75,12 +78,14 @@ private const val BULUNAMADI_MS = 3 * 60_000L
  * QR kareleri dıştan içe katlanıp yeşile döner ve konum iğnesine dönüşür; halka bir kez.
  * Her başarılı eşleşmede sır yenilenir (yeni QR).
  *
+ * [donus] ekrana her dönüşte artar: arka planda kapanan sunucunun adresi değişmiş olabilir, kod yenilenir.
  * `onTamam(null)`: telefon konum göndermediyse şehir seçimine gidilir.
  */
 @Composable
 fun EslemeEkrani(
     sunucu: TvSunucusu,
     konum: KonumDeposu,
+    donus: Int,
     onTamam: (Il?) -> Unit,
     onKodla: () -> Unit,
     onIlSec: () -> Unit,
@@ -98,6 +103,27 @@ fun EslemeEkrani(
     var olaySayaci by remember { mutableIntStateOf(0) }
     var gelen by remember { mutableStateOf<Il?>(null) }
     var bulunamadi by remember { mutableStateOf(false) }
+    var uye by remember { mutableStateOf<String?>(null) }
+
+    /** Eski telefonun konumu değil, yalnız yeni telefon haber verdikten sonraki konum. */
+    fun yeniKonum(): Il? =
+        if (sunucu.depo.ozetler().any { it.uye == uye && it.sonHaberMs > 0 }) konum.telefondanGelen() else null
+
+    fun telefonGitti() {
+        asama = Asama.QR
+        bulunamadi = true
+        deneme++
+    }
+
+    val ilkDonus = remember { donus }
+    LaunchedEffect(donus) { if (donus != ilkDonus && asama == Asama.QR) deneme++ }
+
+    LaunchedEffect(asama) {
+        if (asama != Asama.EKLENIYOR) return@LaunchedEffect
+        delay(TESLIM_MS)
+        uye?.let(sunucu.depo::uyeSil)
+        telefonGitti()
+    }
 
     LaunchedEffect(asama, bulunamadi) {
         if (asama == Asama.QR && !bulunamadi) {
@@ -126,7 +152,7 @@ fun EslemeEkrani(
             asama = Asama.ONAY_SORULUYOR
         }
         if (asama == Asama.EKLENIYOR && mantik.onayTeslimEdildi) asama = Asama.EKLENDI
-        if (asama == Asama.EKLENDI && gelen == null) konum.telefondanGelen()?.let { gelen = it }
+        if (asama == Asama.EKLENDI && gelen == null) gelen = yeniKonum()
     }
 
     // Eklendi: ilk eşitleme (konum) en çok 8 sn beklenir, sonra sahne + pano.
@@ -135,7 +161,7 @@ fun EslemeEkrani(
         repeat(16) {
             if (gelen != null) return@repeat
             delay(500)
-            konum.telefondanGelen()?.let { gelen = it }
+            gelen = yeniKonum()
         }
         if (gelen == null) {
             mantik.oturumuYenile()
@@ -161,7 +187,7 @@ fun EslemeEkrani(
             delay(1500)
         }
         mantik.oturumuYenile()
-        onTamam(il)
+        onTamam(konum.seciliIl() ?: il)
     }
 
     val telefon = cihazAdi ?: stringResource(R.string.telefon_varsayilan)
@@ -181,7 +207,12 @@ fun EslemeEkrani(
                 vakitSahnesi(Vakit.OGLE), stringResource(R.string.esleme_onay_soru), "$telefon\n${stringResource(R.string.esleme_onay_aciklama)}",
                 listOf(
                     Dugme(stringResource(R.string.ekleyin), R.drawable.ic_tamam) {
-                        asama = if (mantik.karar(true) != null) Asama.EKLENIYOR else Asama.SAKLANAMADI
+                        uye = mantik.karar(true)
+                        when {
+                            uye != null -> asama = Asama.EKLENIYOR
+                            mantik.anahtarSaklanamadi -> asama = Asama.SAKLANAMADI
+                            else -> telefonGitti()
+                        }
                         olaySayaci++
                     },
                     Dugme(stringResource(R.string.hayir), null, hayir),

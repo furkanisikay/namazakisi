@@ -158,4 +158,5 @@
     <string name="rehber_yap_secde">Puneți pe sol mai întâi genunchii, apoi mâinile, apoi fața.</string>
     <string name="rehber_yap_celse">Stați jos pentru scurt timp între cele două prosternări.</string>
     <string name="rehber_yap_kade">Recitați Tahiyyat în poziția șezând.</string>
+    <string name="vakit_olusmuyor">Orele de rugăciune nu pot fi calculate astăzi pentru această locație</string>
 </resources>

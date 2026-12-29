@@ -82,6 +82,18 @@ object VakitHesabi {
 
     private const val DK_MS = 60_000L
 
+    /**
+     * Kutup dairesinin ötesinde güneşin doğmadığı ya da batmadığı günlerde vakit oluşmaz ve
+     * adhan2 istisna atar. Ekranlar vakit çizmeden önce bunu sorar; vakit uydurulmaz.
+     * Aralık, panonun ve sıradaki alarmın baktığı günleri (dün … öbür gün) kapsar.
+     */
+    fun olusuyor(il: Il, bugun: LocalDate): Boolean = try {
+        for (g in -1L..2L) hesapla(il.lat, il.lng, bugun.plusDays(g), il.hesap)
+        true
+    } catch (_: IllegalStateException) {
+        false
+    }
+
     fun hesapla(lat: Double, lng: Double, tarih: LocalDate, hesap: TvHesap? = null): GunlukVakitler {
         val koordinat = Coordinates(lat, lng)
         val gun = DateComponents(tarih.year, tarih.monthValue, tarih.dayOfMonth)

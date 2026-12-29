@@ -155,4 +155,5 @@
     <string name="rehber_yap_secde">ज़मीन पर पहले घुटने, फिर हाथ, फिर चेहरा रखें।</string>
     <string name="rehber_yap_celse">दोनों सजदों के बीच थोड़ी देर बैठें।</string>
     <string name="rehber_yap_kade">बैठकर अत्तहिय्यात पढ़ें।</string>
+    <string name="vakit_olusmuyor">आज इस लोकेशन के लिए नमाज़ के वक़्त की गणना नहीं हो सकती</string>
 </resources>

@@ -11,6 +11,7 @@ import com.furkanisikay.namazakisi.tv.cekirdek.PanoHesabi
 import com.furkanisikay.namazakisi.tv.cekirdek.Vakit
 import com.furkanisikay.namazakisi.tv.cekirdek.VakitHesabi
 import com.furkanisikay.namazakisi.tv.ui.PanoActivity
+import java.time.LocalDate
 import java.time.ZoneId
 
 /**
@@ -45,11 +46,11 @@ class VakitAlarmi : BroadcastReceiver() {
                 PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
             )
             val il = KonumDeposu(context).seciliIl()
-            if (il == null || !acikMi(context)) {
+            val bolge = ZoneId.systemDefault()
+            if (il == null || !acikMi(context) || !VakitHesabi.olusuyor(il, LocalDate.now(bolge))) {
                 alarm.cancel(niyet)
                 return
             }
-            val bolge = ZoneId.systemDefault()
             fun durum(ms: Long) = PanoHesabi.hesapla(ms, bolge) { VakitHesabi.hesapla(il.lat, il.lng, it, il.hesap) }
             var sonraki = durum(System.currentTimeMillis())
             // Güneşin doğuşu namaz vakti değildir, atlanır.

@@ -155,4 +155,5 @@
     <string name="rehber_yap_secde">भुइँमा पहिले घुँडा, अनि हात, अनि अनुहार राख्नुहोस्।</string>
     <string name="rehber_yap_celse">दुई सजदाको बीचमा केही बेर बस्नुहोस्।</string>
     <string name="rehber_yap_kade">बसेर अत्तहिय्यात पढ्नुहोस्।</string>
+    <string name="vakit_olusmuyor">आज यो लोकेसनका लागि नमाजका समय गणना गर्न सकिँदैन</string>
 </resources>

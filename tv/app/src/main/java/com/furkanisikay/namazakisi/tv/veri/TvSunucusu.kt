@@ -17,8 +17,10 @@ import java.net.InetSocketAddress
 import java.net.ServerSocket
 import java.net.Socket
 import java.security.SecureRandom
-import java.util.concurrent.Executors
+import java.util.concurrent.LinkedBlockingQueue
 import java.util.concurrent.Semaphore
+import java.util.concurrent.ThreadPoolExecutor
+import java.util.concurrent.TimeUnit
 
 /**
  * Cihaz ağı alıcı sunucusu (TV). Yalnız İHTİYAÇ VARKEN açıktır (pil + saldırı yüzeyi):
@@ -37,7 +39,8 @@ class TvSunucusu(context: Context, val depo: UyeDeposu) {
         ByteArray(n).also { rastgele.nextBytes(it) }
     }
     private val hiz = HizSiniri { System.currentTimeMillis() }
-    private val islem = Executors.newFixedThreadPool(3)
+    // Boşta kalan iş parçacığı ölür: etkinlik her kurulduğunda yeni havuz açılıyor.
+    private val islem = ThreadPoolExecutor(3, 3, 30, TimeUnit.SECONDS, LinkedBlockingQueue()).apply { allowCoreThreadTimeOut(true) }
     private val kapasite = Semaphore(3)
     @Volatile private var soket: ServerSocket? = null
     @Volatile private var nsdKaydi: NsdManager.RegistrationListener? = null

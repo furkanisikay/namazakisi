@@ -158,4 +158,5 @@
     <string name="rehber_yap_secde">Appoggi a terra prima le ginocchia, poi le mani, poi il viso.</string>
     <string name="rehber_yap_celse">Resti a sedere per un breve momento tra le due prosternazioni.</string>
     <string name="rehber_yap_kade">Reciti il Tahiyyat stando a sedere.</string>
+    <string name="vakit_olusmuyor">Oggi non è possibile calcolare gli orari di preghiera per questa posizione</string>
 </resources>

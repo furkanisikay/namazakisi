@@ -152,4 +152,5 @@
     <string name="rehber_yap_secde">床にまずひざ、次に手、それから顔をつけてください。</string>
     <string name="rehber_yap_celse">2回のサジダの間に少し座ってください。</string>
     <string name="rehber_yap_kade">座ってアッタヒーヤートを唱えてください。</string>
+    <string name="vakit_olusmuyor">この場所の礼拝時間は、今日は計算できません</string>
 </resources>

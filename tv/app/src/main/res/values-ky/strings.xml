@@ -155,4 +155,5 @@
     <string name="rehber_yap_secde">Жерге адегенде тизеңизди, анан колуңузду, андан кийин бетиңизди коюңуз.</string>
     <string name="rehber_yap_celse">Эки сажданын ортосунда бир аз отуруңуз.</string>
     <string name="rehber_yap_kade">Отуруп «Аттахиятты» окуңуз.</string>
+    <string name="vakit_olusmuyor">Бул жайгашкан жер үчүн бүгүн намаз убактыларын эсептөө мүмкүн эмес</string>
 </resources>

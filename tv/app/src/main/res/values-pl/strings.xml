@@ -161,4 +161,5 @@
     <string name="rehber_yap_secde">Połóż na ziemi najpierw kolana, potem ręce, a potem twarz.</string>
     <string name="rehber_yap_celse">Usiądź na chwilę między dwoma pokłonami.</string>
     <string name="rehber_yap_kade">Recytuj Tahijjat w siadzie.</string>
+    <string name="vakit_olusmuyor">Dziś nie można obliczyć czasów modlitw dla tej lokalizacji</string>
 </resources>

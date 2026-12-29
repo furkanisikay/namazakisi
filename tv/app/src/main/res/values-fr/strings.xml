@@ -158,4 +158,5 @@
     <string name="rehber_yap_secde">Posez au sol d’abord les genoux, puis les mains, puis le visage.</string>
     <string name="rehber_yap_celse">Asseyez-vous un court instant entre les deux prosternations.</string>
     <string name="rehber_yap_kade">Récitez le Tahiyyat en position assise.</string>
+    <string name="vakit_olusmuyor">Impossible de calculer les heures de prière pour ce lieu aujourd’hui</string>
 </resources>

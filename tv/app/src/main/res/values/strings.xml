@@ -161,4 +161,5 @@
     <string name="rehber_yap_secde">Yere önce dizlerinizi, sonra ellerinizi, sonra yüzünüzü koyun.</string>
     <string name="rehber_yap_celse">İki secde arasında kısa bir süre oturun.</string>
     <string name="rehber_yap_kade">Tahiyyât’ı oturarak okuyun.</string>
+    <string name="vakit_olusmuyor">Bu konumda bugün vakit hesaplanamıyor</string>
 </resources>

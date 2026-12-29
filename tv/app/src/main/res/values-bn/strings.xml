@@ -156,4 +156,5 @@
     <string name="rehber_yap_secde">মাটিতে আগে হাঁটু, তারপর হাত, তারপর মুখ রাখুন।</string>
     <string name="rehber_yap_celse">দুই সিজদার মাঝে অল্প সময় বসুন।</string>
     <string name="rehber_yap_kade">বসে আত্তাহিয়্যাতু পড়ুন।</string>
+    <string name="vakit_olusmuyor">আজ এই অবস্থানের জন্য নামাজের সময় গণনা করা যাচ্ছে না</string>
 </resources>

@@ -12,11 +12,13 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
@@ -24,6 +26,12 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.furkanisikay.namazakisi.tv.R
+import com.furkanisikay.namazakisi.tv.cekirdek.Bicim
+import com.furkanisikay.namazakisi.tv.cekirdek.Il
+import com.furkanisikay.namazakisi.tv.cekirdek.VakitHesabi
+import java.time.Instant
+import java.time.ZoneId
 
 class Dugme(val metin: String, val ikon: Int?, val onClick: () -> Unit)
 
@@ -57,4 +65,24 @@ fun SoruSahnesi(sahne: SahneTarifi, baslik: String, alt: String?, dugmeler: List
             }
         }
     }
+}
+
+/** Bu konumda bugünlerde vakit oluşuyor mu (`VakitHesabi.olusuyor`); gün değişince yeniden bakılır. */
+@Composable
+fun vakitOlusuyor(il: Il): Boolean {
+    val simdi by simdiyiIzle()
+    val bugun = Instant.ofEpochMilli(simdi).atZone(ZoneId.systemDefault()).toLocalDate()
+    return remember(il, bugun) { VakitHesabi.olusuyor(il, bugun) }
+}
+
+/** Güneşin doğmadığı ya da batmadığı günlerde panonun yerine: şehir, saat, tarih ve başka konum yolları. */
+@Composable
+fun VakitYokEkrani(il: Il, dugmeler: List<Dugme>) {
+    val simdi by simdiyiIzle()
+    val bolge = ZoneId.systemDefault()
+    val tarih = Bicim.tarih(Instant.ofEpochMilli(simdi).atZone(bolge).toLocalDate(), stringResource(R.string.dil_kodu))
+    SoruSahnesi(
+        SahneTarifi(R.drawable.sahne_yatsi), stringResource(R.string.vakit_olusmuyor),
+        "${il.ad}\n${Bicim.saat(simdi, bolge).yerelRakam()}\n$tarih", dugmeler, onGeri = null,
+    )
 }

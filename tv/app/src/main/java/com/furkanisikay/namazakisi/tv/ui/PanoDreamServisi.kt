@@ -66,7 +66,9 @@ class PanoDreamServisi : DreamService(), LifecycleOwner, SavedStateRegistryOwner
             setContent {
                 PanoTemasi {
                     RakamSaglayici(il) {
-                        if (il != null) {
+                        if (il != null && !vakitOlusuyor(il)) {
+                            VakitYokEkrani(il, emptyList())
+                        } else if (il != null) {
                             AnaEkran(remember { PanoGirdisi(il, uyeler, ozelGunler(this@PanoDreamServisi), PanoAyarlari(this@PanoDreamServisi)) }, yollar = null)
                         } else {
                             Box(

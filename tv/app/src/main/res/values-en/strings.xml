@@ -155,4 +155,5 @@
     <string name="rehber_yap_secde">Place your knees on the ground first, then your hands, then your face.</string>
     <string name="rehber_yap_celse">Sit briefly between the two sujuds.</string>
     <string name="rehber_yap_kade">Recite the Tahiyyat while sitting.</string>
+    <string name="vakit_olusmuyor">Prayer times can’t be calculated for this location today</string>
 </resources>

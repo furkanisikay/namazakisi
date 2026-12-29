@@ -155,4 +155,5 @@
     <string name="rehber_yap_secde">Yerə əvvəlcə dizlərinizi, sonra əllərinizi, sonra üzünüzü qoyun.</string>
     <string name="rehber_yap_celse">İki səcdə arasında qısa müddət oturun.</string>
     <string name="rehber_yap_kade">Oturaraq Təhiyyatı oxuyun.</string>
+    <string name="vakit_olusmuyor">Bu məkan üçün bu gün namaz vaxtları hesablana bilmir</string>
 </resources>

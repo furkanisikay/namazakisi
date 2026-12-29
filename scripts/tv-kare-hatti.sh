@@ -98,6 +98,15 @@ ac 2027-03-09T07:15:00 && { kare 20-bayram 0 || true; }
 ac 2026-12-29T23:40:00 && tus KEYCODE_BACK && { kare 21-gece 3 || true; }
 ac 2026-12-29T07:10:00 && tus KEYCODE_BACK && { kare 22-sabah 1 || true; }
 
+# Kutup gecesi: gunesin dogmadigi yerde vakit olusmaz, uygulama cokmeden bunu soyler (Tromso).
+ac "$IKINDI"
+adb shell am force-stop "$PAKET"
+printf '%s' "<?xml version='1.0' encoding='utf-8' standalone='yes' ?><map><string name=\"il_plaka\">tel</string><string name=\"tel_ad\">Tromsø</string><string name=\"tel_lat\">69.6492</string><string name=\"tel_lng\">18.9553</string></map>" > /tmp/namazakisi_tv.xml
+adb push /tmp/namazakisi_tv.xml /data/local/tmp/namazakisi_tv.xml >/dev/null
+adb shell run-as "$PAKET" cp /data/local/tmp/namazakisi_tv.xml shared_prefs/namazakisi_tv.xml
+adb shell am start -W -n "$PAKET/$SINIF.ui.PanoActivity" --es an "$IKINDI" >/dev/null
+kare 23-vakit-olusmuyor 4 || true
+
 # --- Menuden acilan ekranlar. Kose dugmesi yalniz kucuk pencere destegi olan cihazda var. ---
 KOSE=$(adb shell pm list features | grep -c picture_in_picture || true)
 menu() { # menu <kacinci dugme, 0 = Birlikte kilalim>
