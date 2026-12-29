@@ -1,0 +1,86 @@
+# tohum: ozellik
+# hazirlik: ilk-acilis
+# Yeni kuran kisinin yolu: kurulum sihirbazi hicbir ayara dokunmadan bastan sona.
+# Hazirlik uygulama verisini siler (izinler dahil); bitiste yayimdaki APK ile acilis kaydi alinir.
+appId: com.furkanisikay.namazakisi
+---
+- launchApp:
+    stopApp: false
+    permissions:
+      all: unset
+- extendedWaitUntil:
+    visible:
+      id: "basla"
+    timeout: 120000
+- takeScreenshot: ozk/99-kurulum-1-hosgeldiniz
+- tapOn:
+    id: "basla"
+- extendedWaitUntil:
+    visible:
+      id: "konum-bul"
+    timeout: 15000
+- takeScreenshot: ozk/99-kurulum-2-konum
+- tapOn:
+    id: "konum-manuel"
+- extendedWaitUntil:
+    visible:
+      id: "manuel-devam"
+    timeout: 15000
+- takeScreenshot: ozk/99-kurulum-2b-sehir
+- tapOn:
+    text: "Ankara"
+- tapOn:
+    id: "manuel-devam"
+- extendedWaitUntil:
+    visible:
+      id: "bildirim-izin"
+    timeout: 15000
+- takeScreenshot: ozk/99-kurulum-3-bildirim
+- tapOn:
+    id: "bildirim-izin"
+- waitForAnimationToEnd:
+    timeout: 4000
+- takeScreenshot: ozk/99-kurulum-3b-izin
+- tapOn: "(Allow|İzin ver)"
+- extendedWaitUntil:
+    visible:
+      id: "devam"
+    timeout: 15000
+- tapOn:
+    id: "devam"
+- extendedWaitUntil:
+    visible:
+      id: "kart-isaretler"
+    timeout: 15000
+- takeScreenshot: ozk/99-kurulum-4a-duzey
+- swipe:
+    start: 50%, 78%
+    end: 50%, 25%
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: ozk/99-kurulum-4b-duzey
+- swipe:
+    start: 50%, 78%
+    end: 50%, 25%
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: ozk/99-kurulum-4c-duzey
+- swipe:
+    start: 50%, 78%
+    end: 50%, 25%
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: ozk/99-kurulum-4d-duzey
+- tapOn:
+    id: "devam"
+- extendedWaitUntil:
+    visible:
+      id: "tamamla"
+    timeout: 15000
+- takeScreenshot: ozk/99-kurulum-5-hazir
+- tapOn:
+    id: "tamamla"
+- extendedWaitUntil:
+    visible: "((Seri|Toparlanma modu): .*|Devam edin)"
+    timeout: 90000
+- takeScreenshot: ozk/99-kurulum-6-ilk-ana-ekran
