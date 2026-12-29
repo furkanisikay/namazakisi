@@ -26,11 +26,13 @@ export const koc = {
   gunKisaliyor: {
     bildirimBaslik: '{vakit} hadda hore ayay u dhammaataa',
     bildirimGovde: '{gun}: waqtigu wuxuu dhammaadaa {saat}.',
+    alisilan: 'Badanaa waxaad tukataan ku dhawaad {saat}.',
   },
   erkenYatsi: {
     bildirimBaslik: 'Cishe hore, subax fudud',
     bildirimGovde: 'Habeennada aad hore u tukato ka dib subaxda waad ka gaartaa badanaa.',
     satir: 'Cishe hore ka dib, subaxda waxaad gaarteen {sabah} ka mid ah {gece} habeen.',
+    gec: 'Cishe daahay ka dib: {gecSabah} ka mid ah {gecGece}.',
     ek: 'Fiid kasta {saat}. Ma yimaaddo haddii aad tukateen.',
   },
   bayramSonrasi: {

@@ -26,11 +26,13 @@ export const koc = {
   gunKisaliyor: {
     bildirimBaslik: '{vakit}现在结束得更早',
     bildirimGovde: '{gun}的时间到{saat}结束。',
+    alisilan: '您通常在{saat}左右礼拜。',
   },
   erkenYatsi: {
     bildirimBaslik: '宵礼早，晨礼易',
     bildirimGovde: '早早礼拜的夜晚之后，你更常赶上晨礼。',
     satir: '早礼宵礼的{gece}晚之后，您有{sabah}次起来礼晨礼。',
+    gec: '晚礼宵礼的{gecGece}晚之后有{gecSabah}次。',
     ek: '每晚{saat}。已礼拜则不提醒。',
   },
   bayramSonrasi: {

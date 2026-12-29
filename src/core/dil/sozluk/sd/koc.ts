@@ -26,11 +26,13 @@ export const koc = {
   gunKisaliyor: {
     bildirimBaslik: '{vakit} جو وقت هاڻي جلدي ختم ٿئي ٿو',
     bildirimGovde: '{gun}: وقت {saat} تي ختم ٿئي ٿو.',
+    alisilan: 'توهان عام طور {saat} جي ويجهو پڙهندا آهيو.',
   },
   erkenYatsi: {
     bildirimBaslik: 'عشاء جلدي، فجر آسان',
     bildirimGovde: 'جلدي وارين راتين کان پوءِ توکي فجر وڌيڪ ملي ٿي.',
     satir: 'جلدي عشاء وارين {gece} راتين کان پوءِ توهان {sabah} ڀيرا فجر لاءِ اٿيا.',
+    gec: 'دير واري عشاء جي {gecGece} راتين کان پوءِ {gecSabah} ڀيرا.',
     ek: 'هر شام {saat}. پڙهي هجي ته نه ايندي.',
   },
   bayramSonrasi: {

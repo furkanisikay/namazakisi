@@ -26,11 +26,13 @@ export const koc = {
   gunKisaliyor: {
     bildirimBaslik: '{vakit} kini berakhir lebih awal',
     bildirimGovde: '{gun}: waktu habis pukul {saat}.',
+    alisilan: 'Biasanya Anda salat sekitar {saat}.',
   },
   erkenYatsi: {
     bildirimBaslik: 'Isya awal, Subuh mudah',
     bildirimGovde: 'Setelah malam yang awal, kamu lebih sering dapat Subuh.',
     satir: 'Setelah {gece} malam Isya awal, Anda bangun Subuh {sabah} kali.',
+    gec: 'Setelah Isya larut: {gecSabah} dari {gecGece}.',
     ek: 'Setiap malam pukul {saat}. Tidak datang jika sudah salat.',
   },
   bayramSonrasi: {

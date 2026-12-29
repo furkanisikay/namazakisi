@@ -259,6 +259,8 @@ export const kaza: Sozluk['kaza'] = {
     gecersizHedef: 'Geben Sie eine gültige Zahl ein (0 = kein Ziel).',
     gecersizYil: 'Geben Sie ein gültiges Geburtsjahr ein.',
     gunlukHedef: 'Tagesziel',
+    erkenBiter: '{sure} früher',
+    hedefYapin: 'Als Ziel setzen',
     gundeKaza: cogul({ one: '{n} Nachholgebet pro Tag', other: '{n} Nachholgebete pro Tag' }),
     belirlenmedi: 'Nicht festgelegt',
     yenidenHesaplayin: 'Neu berechnen',

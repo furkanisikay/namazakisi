@@ -58,6 +58,7 @@ import { kisaBildirimGoster } from '../components/common/KisaBildirim';
 import { tekKabulDuasi } from '../../core/samimiyet/kabulDuasi';
 import { KAZA_ADLARI } from '../../core/kaza/farzSonrasiKazaOnerisi';
 import { bicim, metin, sayili, sayiYaz } from '../../core/dil/aktifDil';
+import { gunBasi } from '../../core/koc/aliskanlik';
 import { rakamlariNormallestir } from '../../core/dil/rakam';
 import { useMetin } from '../hooks/useMetin';
 import { KAZA_SABITLERI } from '../../core/constants/UygulamaSabitleri';
@@ -126,6 +127,8 @@ export const KazaDefteriSayfasi: React.FC = () => {
   const m = sozluk.defter;
 
   const { kazaDurumu, istatistik } = useAppSelector((s) => s.kaza);
+  const bitisGunleri = [istatistik?.tahminiTamamlanmaTarihi, istatistik?.birFazla?.tarih].map((t) => (t ? gunBasi(t) : NaN));
+  const erkenGun = Math.round((bitisGunleri[0] - bitisGunleri[1]) / 86_400_000);
   const hesapSurumu = useHesapSurumu();
   // Eski test/mock state'lerinde bu alanlar olmayabilir → güvenli varsayılan.
   const bozukAylar = useAppSelector((s) => s.kaza.bozukAylar) ?? [];
@@ -542,6 +545,9 @@ export const KazaDefteriSayfasi: React.FC = () => {
               <View style={styles.bitisEtiket}>
                 <Text style={{ fontSize: 14, color: renkler.metin }}>{sayili(m.gundeKaza, istatistik.birFazla.hedef)}</Text>
                 <Text style={[styles.bitisTarih, { color: renkler.birincil }]}>{tahminiTarihiFormatla(istatistik.birFazla.tarih)}</Text>
+                {erkenGun > 0 && (
+                  <Text style={{ fontSize: 13, color: renkler.metinIkincil }}>{bicim(m.erkenBiter, { sure: sayili(metinler.takvim.temizle.gunDeger, erkenGun) })}</Text>
+                )}
               </View>
               {kazaDurumu.gunlukHedef !== istatistik.birFazla.hedef && (
                 <TouchableOpacity
@@ -551,7 +557,7 @@ export const KazaDefteriSayfasi: React.FC = () => {
                   accessibilityLabel={`${m.gunlukHedef}: ${sayili(m.gundeKaza, istatistik.birFazla.hedef)}`}
                   style={[styles.inceleButon, { borderColor: renkler.sinir, backgroundColor: renkler.arkaplan }]}
                 >
-                  <Text style={[styles.inceleMetin, { color: renkler.metin }]}>{metinler.gununAyeti.duvar.uygulayin}</Text>
+                  <Text style={[styles.inceleMetin, { color: renkler.metin }]}>{m.hedefYapin}</Text>
                 </TouchableOpacity>
               )}
             </View>

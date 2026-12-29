@@ -26,11 +26,13 @@ export const koc = {
   gunKisaliyor: {
     bildirimBaslik: '{vakit} amma dafee xumurama',
     bildirimGovde: '{gun}: yeroon {saat} dhuma.',
+    alisilan: 'Yeroo baay’ee naannoo {saat} salaattan.',
   },
   erkenYatsi: {
     bildirimBaslik: 'Ishaa’ii dafee, Subhii salphaa',
     bildirimGovde: 'Halkan dafte booda Subhii irra caalaa argatta.',
     satir: 'Halkan Ishaa’ii dafte {gece} booda, Subhiif yeroo {sabah} kaatan.',
+    gec: 'Halkan Ishaa’ii tursiiftan {gecGece} booda yeroo {gecSabah}.',
     ek: 'Galgala hunda {saat}. Yoo salaattan hin dhufu.',
   },
   bayramSonrasi: {

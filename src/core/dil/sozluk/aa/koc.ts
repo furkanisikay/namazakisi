@@ -26,11 +26,13 @@ export const koc = {
   gunKisaliyor: {
     bildirimBaslik: '{vakit} awayih naharal gabah tewqe',
     bildirimGovde: '{gun}: wakti {saat} gabah tewqe.',
+    alisilan: 'Inkih {saat} xayih salattan.',
   },
   erkenYatsi: {
     bildirimBaslik: 'Qisha naharal, Subci sahlin',
     bildirimGovde: 'Naharal salatte barittek lakal Subci maggom geyta.',
     satir: 'Naharal Qisha {gece} barak lakal, Subcih {sabah} adda ugutten.',
+    gec: 'Naharal hinna {gecGece} bar: {gecSabah}.',
     ek: 'Kulli carra {saat}. Salatteenik mayamaata.',
   },
   bayramSonrasi: {

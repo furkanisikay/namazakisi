@@ -26,11 +26,13 @@ export const koc = {
   gunKisaliyor: {
     bildirimBaslik: '{vakit} आता लवकर संपते',
     bildirimGovde: '{gun}: वेळ {saat} ला संपते.',
+    alisilan: 'तुम्ही साधारण {saat} च्या सुमारास पढता.',
   },
   erkenYatsi: {
     bildirimBaslik: 'इशा लवकर, फज्र सोपी',
     bildirimGovde: 'लवकरच्या रात्रींनंतर तुला फज्र जास्त मिळते.',
     satir: 'लवकर इशाच्या {gece} रात्रींनंतर तुम्ही {sabah} वेळा फज्रसाठी उठलात.',
+    gec: 'उशिरा इशाच्या {gecGece} रात्रींनंतर {gecSabah} वेळा.',
     ek: 'रोज संध्याकाळी {saat}. पढली असेल तर येत नाही.',
   },
   bayramSonrasi: {

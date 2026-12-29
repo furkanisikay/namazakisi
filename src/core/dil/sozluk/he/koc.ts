@@ -26,11 +26,13 @@ export const koc = {
   gunKisaliyor: {
     bildirimBaslik: '{vakit}: הזמן נגמר עכשיו מוקדם יותר',
     bildirimGovde: '{gun}: הזמן נגמר ב-{saat}.',
+    alisilan: 'בדרך כלל התפילה שלכם בסביבות {saat}.',
   },
   erkenYatsi: {
     bildirimBaslik: "עשאא מוקדם, פג'ר קל",
     bildirimGovde: "אחרי לילות מוקדמים מספיקים יותר את הפג'ר.",
     satir: "פג'ר אחרי עשאא מוקדם: {sabah} מתוך {gece} לילות.",
+    gec: 'אחרי עשאא מאוחר: {gecSabah} מתוך {gecGece}.',
     ek: 'בכל ערב ב-{saat}. לא מגיע אם כבר התפללתם.',
   },
   bayramSonrasi: {

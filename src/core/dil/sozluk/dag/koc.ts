@@ -26,11 +26,13 @@ export const koc = {
   gunKisaliyor: {
     bildirimBaslik: '{vakit} saha pumpɔŋɔ naarimi yom',
     bildirimGovde: '{gun}: saha naarila {saat}.',
+    alisilan: 'Yi pubu nyɛla {saat} pɔi bee nyaaŋa.',
   },
   erkenYatsi: {
     bildirimBaslik: 'Isha’i yom, Subaahi soochi',
     bildirimGovde: 'A yi puhi yom yuŋ, a nyɛri Subaahi pam.',
     satir: 'Isha’i yom yuma {gece} nyaaŋa, yi neegi Subaahi buyi’ {sabah}.',
+    gec: 'Isha yuui yuma {gecGece} nyaaŋa: buyi’ {gecSabah}.',
     ek: 'Zaawuni kam {saat}. Yi yi puhi, di bi kanna.',
   },
   bayramSonrasi: {

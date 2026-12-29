@@ -26,11 +26,13 @@ export const koc = {
   gunKisaliyor: {
     bildirimBaslik: '{vakit} இப்போது சீக்கிரம் முடிகிறது',
     bildirimGovde: '{gun}: நேரம் {saat} மணிக்கு முடிகிறது.',
+    alisilan: 'நீங்கள் வழக்கமாக {saat} அளவில் தொழுகிறீர்கள்.',
   },
   erkenYatsi: {
     bildirimBaslik: 'இஷா சீக்கிரம், ஃபஜ்ர் எளிது',
     bildirimGovde: 'சீக்கிரம் தொழுத இரவுகளுக்குப் பின் உனக்கு ஃபஜ்ர் அதிகம் கிடைக்கிறது.',
     satir: 'சீக்கிரம் இஷா தொழுத {gece} இரவுகளுக்குப் பின் {sabah} முறை ஃபஜ்ருக்கு எழுந்தீர்கள்.',
+    gec: 'தாமதமாக இஷா தொழுத {gecGece} இரவுகளுக்குப் பின் {gecSabah} முறை.',
     ek: 'தினமும் மாலை {saat}. தொழுதிருந்தால் வராது.',
   },
   bayramSonrasi: {

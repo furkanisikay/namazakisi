@@ -26,11 +26,13 @@ export const koc = {
   gunKisaliyor: {
     bildirimBaslik: '{vakit} ߦߋ߫ ߓߊ߲߫ ߠߊ߫ ߖߏߣߊ߫ ߕߊ߲߬',
     bildirimGovde: '{gun}߸ ߕߎߡߊ ߓߊ߲ ߦߋ߫ {saat}߹',
+    alisilan: 'ߊߟߎ߫ ߘߍ߬ߟߌ߬ ߛߊ߬ߟߌ߬ ߟߊ߫ {saat} ߢߐ߲߮ ߠߊ߫߹',
   },
   erkenYatsi: {
     bildirimBaslik: 'ߛߊߝߏ߫ ߖߏߣߊ߫߸ ߖߍߡߎߙߍ߲ ߣߐ߰ߡߊ߲߫',
     bildirimGovde: 'ߛߎ ߡߍ߲ ߠߎ߬ ߌ ߞߊ߬ ߛߊ߬ߟߌ ߞߍ߫ ߖߏߣߊ߫߸ ߌ ߦߋ߫ ߖߍߡߎߙߍ߲ ߛߐ߬ߘߐ߲ ߠߊ߫ ߛߌߦߊߡߊ߲߫߹',
     satir: 'ߛߊߝߏ߫ ߖߏߣߊ߫ ߛߎ {gece} ߞߐ߫߸ ߊߟߎ߫ ߥߎߟߌ߬ ߘߊ߫ ߖߍߡߎߙߍ߲ ߠߊ߫ ߛߌ߰ߢߊ߬ {sabah}߹',
+    gec: 'ߛߊߝߏ߫ ߟߊߓߊ߲ ߛߎ {gecGece} ߞߐ߫߸ ߛߌ߰ߢߊ߬ {gecSabah}߹',
     ek: 'ߥߎ߬ߙߊ ߓߍ߯ {saat}߹ ߣߴߊߟߎ߫ ߓߘߊ߫ ߛߊ߬ߟߌ߫߸ ߊ߬ ߕߍ߫ ߣߊ߫߹',
   },
   bayramSonrasi: {

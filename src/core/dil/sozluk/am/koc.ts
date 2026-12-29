@@ -26,11 +26,13 @@ export const koc = {
   gunKisaliyor: {
     bildirimBaslik: '{vakit} አሁን ቀደም ብሎ ያበቃል',
     bildirimGovde: '{gun}፦ ሰዓቱ {saat} ያበቃል።',
+    alisilan: 'ብዙ ጊዜ {saat} አካባቢ ይሰግዳሉ።',
   },
   erkenYatsi: {
     bildirimBaslik: 'ኢሻ ቀደም፣ ፈጅር ቀላል',
     bildirimGovde: 'ቀደም ብለህ ከሰገድክባቸው ሌሊቶች በኋላ ፈጅርን ይበልጥ ታገኛለህ።',
     satir: 'ኢሻን ቀደም ብለው ከሰገዱባቸው {gece} ሌሊቶች በኋላ {sabah} ጊዜ ለፈጅር ተነስተዋል።',
+    gec: 'ዘግይተው በሰገዱባቸው {gecGece} ሌሊቶች፦ {gecSabah}።',
     ek: 'በየምሽቱ {saat}። ከሰገዱ አይመጣም።',
   },
   bayramSonrasi: {

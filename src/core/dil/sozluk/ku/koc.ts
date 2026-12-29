@@ -26,11 +26,13 @@ export const koc = {
   gunKisaliyor: {
     bildirimBaslik: '{vakit} êdî zûtir derdikeve',
     bildirimGovde: '{gun}: dawiya demê {saat}.',
+    alisilan: 'Hûn bi gelemperî li dora {saat} dikin.',
   },
   erkenYatsi: {
     bildirimBaslik: 'Eşa zû, sibe hêsan',
     bildirimGovde: 'Piştî şevên zû tu zêdetir digihîjî sibê.',
     satir: 'Piştî {gece} şevên eşaya zû hûn {sabah} caran ji bo sibê rabûn.',
+    gec: 'Piştî eşaya dereng: {gecSabah} ji {gecGece}.',
     ek: 'Her êvar {saat}. Heke we kiribe nayê.',
   },
   bayramSonrasi: {

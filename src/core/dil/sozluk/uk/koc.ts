@@ -26,11 +26,13 @@ export const koc = {
   gunKisaliyor: {
     bildirimBaslik: '{vakit} тепер закінчується раніше',
     bildirimGovde: '{gun}: час виходить о {saat}.',
+    alisilan: 'Зазвичай ви молитеся близько {saat}.',
   },
   erkenYatsi: {
     bildirimBaslik: 'Рання Іша, легкий Фаджр',
     bildirimGovde: 'Після ранніх ночей ти частіше встаєш на Фаджр.',
     satir: 'Фаджр після ранньої Іша: {sabah} із {gece} ночей.',
+    gec: 'Після пізньої Іша: {gecSabah} із {gecGece}.',
     ek: 'Щовечора о {saat}. Не прийде, якщо ви помолилися.',
   },
   bayramSonrasi: {

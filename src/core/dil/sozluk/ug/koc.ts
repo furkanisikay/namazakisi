@@ -26,11 +26,13 @@ export const koc = {
   gunKisaliyor: {
     bildirimBaslik: '{vakit} ئەمدى بالدۇرراق چىقىدۇ',
     bildirimGovde: '{gun}: ۋاقىت ئاخىرى {saat}.',
+    alisilan: 'ئادەتتە {saat} ئەتراپىدا ئوقۇيسىز.',
   },
   erkenYatsi: {
     bildirimBaslik: 'خۇپتەن بالدۇر، بامدات ئاسان',
     bildirimGovde: 'بالدۇر ئوقۇغان كېچىلىرىڭدىن كېيىن بامداتقا كۆپرەك تۇرىسەن.',
     satir: 'خۇپتەننى بالدۇر ئوقۇغان {gece} كېچىدىن كېيىن بامداتقا {sabah} قېتىم تۇردىڭىز.',
+    gec: 'كېچىكىپ ئوقۇغان {gecGece} كېچىدىن كېيىن {gecSabah} قېتىم.',
     ek: 'ھەر كەچ {saat}. ئوقۇغان بولسىڭىز كەلمەيدۇ.',
   },
   bayramSonrasi: {

@@ -26,11 +26,13 @@ export const koc = {
   gunKisaliyor: {
     bildirimBaslik: '{vakit} 시간이 이제 더 일찍 끝나',
     bildirimGovde: '{gun} 끝나는 시각은 {saat}.',
+    alisilan: '보통 {saat}쯤 예배하세요.',
   },
   erkenYatsi: {
     bildirimBaslik: '밤은 일찍, 새벽은 쉽게',
     bildirimGovde: '일찍 예배한 밤 뒤에는 새벽 예배를 더 자주 했어.',
     satir: '밤 예배를 일찍 드린 {gece}일 가운데 {sabah}일 새벽에 일어나셨어요.',
+    gec: '늦게 드린 {gecGece}일 가운데 {gecSabah}일이에요.',
     ek: '매일 저녁 {saat}. 이미 예배했으면 오지 않아요.',
   },
   bayramSonrasi: {

@@ -26,11 +26,13 @@ export const koc = {
   gunKisaliyor: {
     bildirimBaslik: '{vakit} ឥឡូវអស់ម៉ោងលឿនជាងមុន',
     bildirimGovde: '{gun} អស់ម៉ោងនៅ {saat}។',
+    alisilan: 'ជាធម្មតាអ្នកថ្វាយបង្គំប្រហែល {saat}។',
   },
   erkenYatsi: {
     bildirimBaslik: 'អ៊ីស្ហាឆាប់ ស៊ូពុសងាយ',
     bildirimGovde: 'ក្រោយយប់ដែលថ្វាយបង្គំឆាប់ អ្នកទាន់ស៊ូពុសញឹកញាប់ជាង។',
     satir: 'ក្រោយអ៊ីស្ហាឆាប់ {gece} យប់ អ្នកបានក្រោកស៊ូពុស {sabah} ដង។',
+    gec: 'ក្រោយអ៊ីស្ហាយឺត {gecGece} យប់៖ {gecSabah} ដង។',
     ek: 'រាល់ល្ងាច {saat}។ មិនមកទេបើបានថ្វាយបង្គំរួច។',
   },
   bayramSonrasi: {

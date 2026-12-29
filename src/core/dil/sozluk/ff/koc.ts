@@ -26,11 +26,13 @@ export const koc = {
   gunKisaliyor: {
     bildirimBaslik: '{vakit} jooni ɗon gasa law',
     bildirimGovde: '{gun}: waktu gasata {saat}.',
+    alisilan: 'Ko ɓuri heewde oɗon juula e {saat}.',
   },
   erkenYatsi: {
     bildirimBaslik: 'Geeƴe law, Subaka newii',
     bildirimGovde: 'Caggal jemmaaji law, aɗa heɓa Subaka ko ɓuri.',
     satir: 'Caggal jemmaaji {gece} Geeƴe law, on pinii Subaka laabi {sabah}.',
+    gec: 'Caggal Geeƴe leeltuɗe: {gecSabah} e {gecGece}.',
     ek: 'Kala kikiiɗe {saat}. So on juulii, waraani.',
   },
   bayramSonrasi: {

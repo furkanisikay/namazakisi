@@ -26,11 +26,13 @@ export const koc = {
   gunKisaliyor: {
     bildirimBaslik: '{vakit} энди эртароқ чиқади',
     bildirimGovde: '{gun}: вақт охири {saat}.',
+    alisilan: 'Одатда {saat} атрофида ўқийсиз.',
   },
   erkenYatsi: {
     bildirimBaslik: 'Хуфтон эрта, бомдод осон',
     bildirimGovde: 'Эрта ўқиган кечаларингдан кейин бомдодга кўпроқ турасан.',
     satir: 'Хуфтонни эрта ўқиган {gece} кечадан кейин бомдодга {sabah} марта турдингиз.',
+    gec: 'Кеч ўқиган {gecGece} кечадан кейин {gecSabah} марта.',
     ek: 'Ҳар оқшом {saat}. Ўқиган бўлсангиз, келмайди.',
   },
   bayramSonrasi: {

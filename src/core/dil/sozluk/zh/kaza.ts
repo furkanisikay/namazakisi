@@ -251,6 +251,8 @@ export const kaza: Sozluk['kaza'] = {
     gecersizHedef: '输入有效的数字（0 = 无目标）。',
     gecersizYil: '输入有效的出生年份。',
     gunlukHedef: '每日目标',
+    erkenBiter: '提前{sure}',
+    hedefYapin: '设为目标',
     gundeKaza: cogul({ other: '每天还补{n}番' }),
     belirlenmedi: '未设置',
     yenidenHesaplayin: '重新计算',

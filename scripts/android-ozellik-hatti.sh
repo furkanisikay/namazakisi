@@ -141,9 +141,14 @@ saat_kur() {
   adb reverse tcp:8081 tcp:8081 || true
   adb shell settings put global auto_time 0 || true
   adb shell date "$1" >/dev/null 2>&1 || echo "UYARI: cihaz saati kurulamadi ($1)"
+  # Durum cubugu bildirimle ayni saati gostersin.
+  $DEMO clock -e hhmm "${1:4:4}" >/dev/null 2>&1 || true
   echo "cihaz saati: $(adb shell date '+%F %H:%M' | tr -d '\r')"
 }
-saati_geri_al() { saat_kur "$(TZ=Europe/Istanbul date +%m%d%H%M%Y)"; }
+saati_geri_al() {
+  saat_kur "$(TZ=Europe/Istanbul date +%m%d%H%M%Y)"
+  $DEMO clock -e hhmm 0941 >/dev/null 2>&1 || true
+}
 
 # Kilit ekranini ceker: ekran kapanip acilir, bildirimler bosaltilir (sahneyi ortmesinler).
 kilit_karesi() {
@@ -464,8 +469,9 @@ hazirlik_bitir() {
       kapali_acik "$CIKIS/${PROFIL}-$2/38-$varyant"
       if [ "$varyant" = kockildim ] || [ "$varyant" = kocyoklama ]; then
         dugum_dokun '/text="[^"]*(Kıldım|I.ve prayed)"/i'
-        sleep 20
-        kare "$CIKIS/${PROFIL}-$2/38-$varyant-kildim.png"
+        kare "$CIKIS/${PROFIL}-$2/38-$varyant-kildim.png" # tesekkur bes saniye durur
+        sleep 15
+        kare "$CIKIS/${PROFIL}-$2/38-$varyant-kildim-sonra.png"
         adb shell cmd statusbar collapse || true
       else
         dugum_dokun '/text="[^"]*(kaldırayım|söyleyeyim|ekleyelim|bitiyor|sabah kolay|sende kalsın|wake you|Shall|ends earlier|easier Fajr|your mornings)[^"]*"/i'

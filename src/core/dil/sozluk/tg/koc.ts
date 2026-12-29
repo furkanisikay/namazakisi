@@ -26,11 +26,13 @@ export const koc = {
   gunKisaliyor: {
     bildirimBaslik: '{vakit} акнун барвақттар тамом мешавад',
     bildirimGovde: '{gun}: охири вақт {saat}.',
+    alisilan: 'Одатан тақрибан {saat} мехонед.',
   },
   erkenYatsi: {
     bildirimBaslik: 'Хуфтан барвақт, бомдод осон',
     bildirimGovde: 'Пас аз шабҳои барвақт ба бомдод бештар мехезӣ.',
     satir: 'Пас аз {gece} шаби хуфтани барвақт {sabah} бор ба бомдод хестед.',
+    gec: 'Пас аз {gecGece} шаби хуфтани дер {gecSabah} бор.',
     ek: 'Ҳар бегоҳ {saat}. Агар хонда бошед, намеояд.',
   },
   bayramSonrasi: {

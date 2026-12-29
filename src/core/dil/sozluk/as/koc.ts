@@ -26,11 +26,13 @@ export const koc = {
   gunKisaliyor: {
     bildirimBaslik: '{vakit} এতিয়া আগতে শেষ হয়',
     bildirimGovde: '{gun}: সময় শেষ {saat}।',
+    alisilan: 'আপুনি সাধাৰণতে {saat} মানত পঢ়ে।',
   },
   erkenYatsi: {
     bildirimBaslik: 'ঈশ্বা সোনকালে, ফজৰ সহজ',
     bildirimGovde: 'সোনকালে পঢ়া ৰাতিবোৰৰ পিছত তুমি ফজৰ বেছি পোৱা।',
     satir: 'সোনকালে ঈশ্বা পঢ়া {gece} ৰাতিৰ পিছত আপুনি {sabah} বাৰ ফজৰলৈ উঠিছে।',
+    gec: 'দেৰিকৈ পঢ়া {gecGece} ৰাতিৰ পিছত {gecSabah} বাৰ।',
     ek: 'প্ৰতি সন্ধিয়া {saat}। পঢ়িলে নাহে।',
   },
   bayramSonrasi: {

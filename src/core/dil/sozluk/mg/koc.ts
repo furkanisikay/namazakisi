@@ -26,11 +26,13 @@ export const koc = {
   gunKisaliyor: {
     bildirimBaslik: 'Efa vita aloha kokoa ny {vakit}',
     bildirimGovde: '{gun}: tapitra ny fotoana {saat}.',
+    alisilan: 'Matetika ianareo mivavaka manodidina ny {saat}.',
   },
   erkenYatsi: {
     bildirimBaslik: 'Isha aloha, Fajr mora',
     bildirimGovde: 'Aorian’ny alina aloha dia tratranao matetika kokoa ny Fajr.',
     satir: 'Taorian’ny Isha aloha {gece} alina, nifoha Fajr in-{sabah} ianareo.',
+    gec: 'Taorian’ny Isha tara: {gecSabah} amin’ny {gecGece}.',
     ek: 'Isan-kariva {saat}. Tsy tonga raha efa nivavaka.',
   },
   bayramSonrasi: {

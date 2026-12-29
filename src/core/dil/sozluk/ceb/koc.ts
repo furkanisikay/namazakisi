@@ -26,11 +26,13 @@ export const koc = {
   gunKisaliyor: {
     bildirimBaslik: '{vakit}: mas sayo na nga mahuman',
     bildirimGovde: '{gun}: mahuman ang oras sa {saat}.',
+    alisilan: 'Kasagaran mag-ampo kamo mga {saat}.',
   },
   erkenYatsi: {
     bildirimBaslik: 'Sayo nga Isha, sayon nga Fajr',
     bildirimGovde: 'Human sa sayo nga gabii, mas kanunay nimong maabtan ang Fajr.',
     satir: 'Human sa sayo nga Isha, naabtan ninyo ang Fajr og {sabah} sa {gece} ka gabii.',
+    gec: 'Human sa ulahing Isha: {gecSabah} sa {gecGece}.',
     ek: 'Kada gabii sa {saat}. Dili moabot kon nakaampo na.',
   },
   bayramSonrasi: {

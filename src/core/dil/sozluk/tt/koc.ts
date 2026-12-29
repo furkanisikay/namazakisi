@@ -26,11 +26,13 @@ export const koc = {
   gunKisaliyor: {
     bildirimBaslik: '{vakit} хәзер иртәрәк чыга',
     bildirimGovde: '{gun}: вакыт ахыры {saat}.',
+    alisilan: 'Гадәттә {saat} тирәсендә укыйсыз.',
   },
   erkenYatsi: {
     bildirimBaslik: 'Ястү иртә, иртәнге җиңел',
     bildirimGovde: 'Иртә укыган төннәреңнән соң иртәнгегә ешрак торасың.',
     satir: 'Ястүне иртә укыган {gece} төннән соң иртәнгегә {sabah} тапкыр тордыгыз.',
+    gec: 'Соң укыган {gecGece} төннән соң {gecSabah} тапкыр.',
     ek: 'Һәр кич {saat}. Укыган булсагыз, килми.',
   },
   bayramSonrasi: {

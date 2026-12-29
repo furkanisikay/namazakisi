@@ -26,11 +26,13 @@ export const koc = {
   gunKisaliyor: {
     bildirimBaslik: '{vakit} دا ویلا ہن چھیتی مکدا اے',
     bildirimGovde: '{gun}: ویلا {saat} تے مکدا اے۔',
+    alisilan: 'تسیں عام طور تے {saat} دے نیڑے پڑھدے او۔',
   },
   erkenYatsi: {
     bildirimBaslik: 'عشاء چھیتی، فجر سوکھی',
     bildirimGovde: 'چھیتی والیاں راتاں مگروں تینوں فجر بوہتی لبھدی اے۔',
     satir: 'چھیتی عشاء والیاں {gece} راتاں مگروں تسیں {sabah} وار فجر لئی اٹھے۔',
+    gec: 'دیر والی عشاء دیاں {gecGece} راتاں مگروں {gecSabah} وار۔',
     ek: 'ہر شام {saat}۔ پڑھ لئی ہووے تاں نہیں آؤندی۔',
   },
   bayramSonrasi: {

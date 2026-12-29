@@ -9,11 +9,11 @@ import * as React from 'react';
 import { Animated, Easing, Image, Modal, Platform, Pressable, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import FontAwesome5 from '@expo/vector-icons/FontAwesome5';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { bicim } from '../../../core/dil/aktifDil';
+import { bicim, sayili } from '../../../core/dil/aktifDil';
 import { dakikaKisa } from '../../../core/dil/sure';
 import type { KocOneriId } from '../../../core/koc/oneriHafizasi';
 import { cikisParcalari, saatYaz } from '../../../core/koc/oneriMetni';
-import { ERKEN_YATSI_ONCE_DK, girisYonluMu, ilkSesliOkuma, type KocOneriEki, sesliAcikMi, sesliOkumayiAc, sesliOkumayiKapat } from '../../../core/koc/oneriler';
+import { ERKEN_YATSI_ONCE_DK, girisYonluMu, hatirlatmayiOneAl, ilkSesliOkuma, type KocOneriEki, sesliAcikMi, sesliOkumayiAc, sesliOkumayiKapat, siradakiPlan } from '../../../core/koc/oneriler';
 import { ekAdim } from '../../../core/hatirlatma/adimDizisi';
 import type { YatisAyarlari } from '../../../core/yatis/yatisAyarlari';
 import { ilkSabahAlarmi } from '../../../core/koc/sabahAlarmiOnerisi';
@@ -92,8 +92,9 @@ function matrisiCevir(o: KocPenceresiOnerisi, m: MuhafizMatrisi, ac: boolean, yo
     const { id, vakit } = o;
     if (alarmMi(o)) return ac ? sabahAlarminiAc(m) : sabahAlarminiKapat(m);
     if (id === 'sesliOkuma') return ac ? sesliOkumayiAc(m, vakit) : sesliOkumayiKapat(m, vakit);
+    if (ac) return hatirlatmayiOneAl(m, vakit, yogunluk);
     const cikis = HATIRLATMA_PRESETLERI[yogunluk as keyof typeof HATIRLATMA_PRESETLERI] ?? HATIRLATMA_PRESETLERI.normal;
-    return { ...m, [vakit]: vaktinYonunuDegistir(m[vakit], vakit, ac ? 'girisindenItibaren' : 'cikisaDogru', cikis.seviyeler, yogunluk) };
+    return { ...m, [vakit]: vaktinYonunuDegistir(m[vakit], vakit, 'cikisaDogru', cikis.seviyeler, yogunluk) };
 }
 
 export const KocPenceresi: React.FC<{ oneri: KocPenceresiOnerisi; onKapat: () => void; onTakvim: () => void }> = ({ oneri, onKapat, onTakvim }) => {
@@ -139,6 +140,13 @@ export const KocPenceresi: React.FC<{ oneri: KocPenceresiOnerisi; onKapat: () =>
         return o && { gun: o.gun, an: o.an, son: o.cikis };
     }, [oneri, matris, koordinatlar]);
 
+    /** Öne alınan hatırlatmalar hangi saatlerde gelecek? */
+    const oneAlma = oneri.id === 'gunKisaliyor' || oneri.id === 'erkenHatirlatma';
+    const plan = React.useMemo(
+        () => (oneAlma ? siradakiPlan(hatirlatmayiOneAl(matris, oneri.vakit, muhafiz.yogunluk), oneri.vakit, koordinatlar, new Date()) : null),
+        [oneAlma, matris, oneri.vakit, muhafiz.yogunluk, koordinatlar]
+    );
+
     if (!hazir) return null;
 
     const cevir = (ac: boolean) => {
@@ -182,12 +190,13 @@ export const KocPenceresi: React.FC<{ oneri: KocPenceresiOnerisi; onKapat: () =>
     };
 
     const k = metinler.koc;
+    const { esikDk = 0, gece = 0, sabah = 0, gecGece = 0, gecSabah = 0, alisilan = 0 } = oneri.ek ?? {};
     const m: { baslik: string; satir: string; kur?: string } = alarmMi(oneri)
         ? k.sabahAlarmi
         : oneri.id === 'gunKisaliyor'
-          ? { ...k.erkenHatirlatma, satir: k.gunKisaliyor.bildirimGovde }
+          ? { ...k.erkenHatirlatma, satir: `${bicim(k.gunKisaliyor.alisilan, { saat: saatYaz(new Date(alisilan)) })} ${k.gunKisaliyor.bildirimGovde}` }
           : oneri.id === 'erkenYatsi'
-            ? { baslik: k.erkenHatirlatma.baslik, satir: k.erkenYatsi.satir, kur: metinler.gununAyeti.acin }
+            ? { baslik: k.erkenYatsi.bildirimBaslik, satir: `${k.erkenYatsi.satir} ${k.erkenYatsi.gec}`, kur: metinler.gununAyeti.acin }
             : k[oneri.id as 'sesliOkuma' | 'erkenHatirlatma' | 'kusluk'];
     const izinAc = () => void (Platform.OS === 'ios' ? izinler.ayariAc() : izinler.tamAlarmAyariAc()).then(() => setIzinYok(false));
     const kurEtiketi = m.kur ?? metinler.muhafizAyar.sesliOnay.acin;
@@ -197,7 +206,8 @@ export const KocPenceresi: React.FC<{ oneri: KocPenceresiOnerisi; onKapat: () =>
           ? [metinler.cihaz.eylemEtiketleri.alarmIzni, izinAc]
           : [kurEtiketi, () => void kur()];
 
-    const { esikDk = 0, gece = 0, sabah = 0 } = oneri.ek ?? {};
+    const serit = metinler.muhafizAyar.serit;
+    const planCumlesi = plan && bicim(serit.girisSon, { ilk: saatYaz(plan.ilk), son: saatYaz(plan.son), sayi: sayili(serit.toplam, plan.sayi) });
     const satir = ilk
         ? bicim(m.satir, {
               gun: ilk.gun === bugunuAl() ? metinler.genel.sekmeler.bugun : metinler.ozelGun.yarin,
@@ -206,7 +216,9 @@ export const KocPenceresi: React.FC<{ oneri: KocPenceresiOnerisi; onKapat: () =>
           })
         : alarmMi(oneri) || oneri.id === 'sesliOkuma'
           ? null
-          : bicim(m.satir, { ...cikisParcalari(oneri.ek), gece, sabah });
+          : oneri.id === 'erkenHatirlatma' && planCumlesi
+            ? planCumlesi
+            : bicim(m.satir, { ...cikisParcalari(oneri.ek), gece, sabah, gecGece, gecSabah });
     const sesli = metinler.muhafizAyar.sesliOnay;
     const ek =
         alarmMi(oneri)
@@ -220,7 +232,7 @@ export const KocPenceresi: React.FC<{ oneri: KocPenceresiOnerisi; onKapat: () =>
               : yatsi
                 ? bicim(k.erkenYatsi.ek, { saat: saatYaz(new Date(2000, 0, 1, 0, esikDk - ERKEN_YATSI_ONCE_DK)) })
                 : oneri.id === 'gunKisaliyor'
-                  ? k.erkenHatirlatma.satir
+                  ? (planCumlesi ?? k.erkenHatirlatma.satir)
                   : null;
     const ikincil = (testID: string, metin: string, onPress: () => void) => (
         <TouchableOpacity

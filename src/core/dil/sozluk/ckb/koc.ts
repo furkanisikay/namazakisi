@@ -26,11 +26,13 @@ export const koc = {
   gunKisaliyor: {
     bildirimBaslik: '{vakit} ئێستا زووتر تەواو دەبێت',
     bildirimGovde: '{gun}: کۆتایی کات {saat}.',
+    alisilan: 'بەزۆری لە دەوروبەری {saat} دەیکەن.',
   },
   erkenYatsi: {
     bildirimBaslik: 'خەوتنان زوو، بەیانی ئاسان',
     bildirimGovde: 'دوای شەوە زووەکان زیاتر بە بەیانی دەگەیت.',
     satir: 'دوای {gece} شەوی خەوتنانی زوو، {sabah} جار بۆ بەیانی هەستان.',
+    gec: 'دوای خەوتنانی درەنگ: {gecSabah} لە {gecGece}.',
     ek: 'هەموو ئێوارەیەک {saat}. ئەگەر کردبێتتان نایەت.',
   },
   bayramSonrasi: {

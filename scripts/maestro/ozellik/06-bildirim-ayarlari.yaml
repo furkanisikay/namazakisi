@@ -18,6 +18,14 @@ appId: com.furkanisikay.namazakisi
 # gitme, yatis) — yalniz asagi kaydirildigi icin ustte kalan satir bulunamazdi.
 - scrollUntilVisible:
     element:
+      id: "satir-yoklama"
+    direction: DOWN
+    centerElement: true
+    timeout: 300000
+    waitToSettleTimeoutMs: 1500
+- takeScreenshot: ozk/13-yoklama
+- scrollUntilVisible:
+    element:
       id: "satir-cuma"
     direction: DOWN
     centerElement: true

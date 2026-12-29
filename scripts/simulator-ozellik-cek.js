@@ -236,11 +236,15 @@ async function sahurdaAc(dk) {
         const cikisAni = kocCikisi();
         const cikisYazisi = cikisAni.toLocaleString('tr-TR', { weekday: 'long', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Istanbul' });
         const [cikisGunu, cikisSaati] = cikisYazisi.split(' ');
+        const alisilan = Math.ceil((cikisAni.getTime() + 60000) / 300000) * 300000;
+        const alisilanSaati = new Date(alisilan).toLocaleString('tr-TR', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Istanbul' });
+        // Dort oneri de aksam gelir; durum cubugu o saati gosterir.
+        s.simctl('status_bar', UDID || 'booted', 'override', '--time', '20:30');
         for (const [ad, title, body, veri] of [
             ['sabah', 'Yarın seni ben kaldırayım mı?', 'Dokun, alarmın kurulsun.', { oneri: 'sabahAlarmi', vakit: 'imsak' }],
             ['bayram', 'Sabahlar sende kalsın', 'Sahur bitti, yarın seni ben kaldırayım.', { oneri: 'bayramSonrasi', vakit: 'imsak' }],
-            ['gun', 'İkindi artık daha erken bitiyor', `${cikisGunu} vaktin sonu ${cikisSaati}.`, { oneri: 'gunKisaliyor', vakit: 'ikindi', ek: { cikis: cikisAni.getTime() } }],
-            ['yatsi', 'Yatsı erken, sabah kolay', 'Erken kıldığın gecelerin sabahı daha dolu.', { oneri: 'erkenYatsi', vakit: 'yatsi', ek: { esikDk: 1380, gece: 18, sabah: 18 } }],
+            ['gun', 'İkindi artık daha erken bitiyor', `${cikisGunu} vaktin sonu ${cikisSaati}. Genelde ${alisilanSaati} gibi kılıyorsun.`, { oneri: 'gunKisaliyor', vakit: 'ikindi', ek: { cikis: cikisAni.getTime(), alisilan } }],
+            ['yatsi', 'Yatsı erken, sabah kolay', 'Erken kıldığın gecelerin sabahı daha dolu.', { oneri: 'erkenYatsi', vakit: 'yatsi', ek: { esikDk: 1380, gece: 17, sabah: 16, gecGece: 12, gecSabah: 0 } }],
         ]) {
             await temizAcilis('kocsabah', ['--boylam', '28.9784']);
             s.idb('ui', 'button', 'HOME');
@@ -256,6 +260,7 @@ async function sahurdaAc(dk) {
             if (!bul(await agac(`koc-${ad}-pencere`), /koc-birincil/) && (await merkezdeAc(kalip))) await bekle(4000);
             cek(`38-koc-${ad}-pencere`);
         }
+        s.simctl('status_bar', UDID || 'booted', 'clear');
         // Yoklama gercektir: ogle 39 dk once giren yerde bildirim 42. dakikada duser.
         await temizAcilis('kocyoklama', ['--boylam', String(imsagaKalanYer(-39, 'dhuhr').lng)]);
         await bekle(5000);
@@ -459,6 +464,7 @@ async function sahurdaAc(dk) {
         const a = await agac('kaza-oncesi');
         if (!(await dokun(a, SEKME('Kaza'), 'kaza sekmesi', { bekle: 3000 }))) return;
         cek('19-kaza');
+        if (await dokun(await agac('kaza-hedef'), /kaza-hedef-ekle/, 'kaza hedef', { bekle: 2500 })) cek('19-kaza-hedef');
         // "Her farzla bir kaza" Dalga 4'ten beri kokte degil: Diger > Kaza ayarlari.
         if (!(await dokun(await agac('kaza-diger'), new RegExp(`^${sablon('Diğer: hedef, geçmiş, ayarlar')}`, 'i'), 'kaza diger menusu', { bekle: 2000 }))) return;
         if (!(await dokun(await agac('kaza-diger-acik'), new RegExp(`^${m('Kaza ayarları')}`, 'i'), 'kaza ayarlari', { bekle: 3000 }))) return;

@@ -256,6 +256,8 @@ export const kaza: Sozluk['kaza'] = {
     gecersizHedef: 'یوه سمه شمېره ولیکئ (0 = بې هدفه).',
     gecersizYil: 'د زېږېدو سم کال ولیکئ.',
     gunlukHedef: 'ورځنی هدف',
+    erkenBiter: '{sure} مخکې',
+    hedefYapin: 'هدف یې کړئ',
     gundeKaza: cogul({ one: 'په ورځ کې {n} قضا', other: 'په ورځ کې {n} قضا' }),
     belirlenmedi: 'ټاکل شوی نه دی',
     yenidenHesaplayin: 'بیا حساب کړئ',

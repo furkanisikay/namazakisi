@@ -258,6 +258,8 @@ export const kaza: Sozluk['kaza'] = {
     gecersizHedef: 'Bokoma motango oyo ebongi (0 = mokano te).',
     gecersizYil: 'Bokoma mbula ya kobotama oyo ebongi.',
     gunlukHedef: 'Mokano ya mokɔlɔ',
+    erkenBiter: '{sure} liboso',
+    hedefYapin: 'Kómisá yango mokano',
     gundeKaza: cogul({ one: 'Qada {n} na mokɔlɔ', other: 'Qada {n} na mokɔlɔ' }),
     belirlenmedi: 'Etiami te',
     yenidenHesaplayin: 'Botanga lisusu',

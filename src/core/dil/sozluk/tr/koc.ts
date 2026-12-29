@@ -2,7 +2,7 @@
  * Koçun önerileri. `bildirimBaslik` ve `bildirimGovde` "sen", gerisi "siz" dilindedir.
  * `{vakit}` = vakit adı (yalın), `{ad}` = kuşluğun adı, `{kildim}` = "Kıldım" düğmesi,
  * `{gun}` = Bugün / Yarın (`gunKisaliyor`: gün adı), `{saat}` = 07:35, `{sure}` = "50 dk".
- * `erkenYatsi`: `{gece}` ve `{sabah}` sayıdır (9 ve 8).
+ * `erkenYatsi`: `{gece}` ve `{sabah}` sayıdır (9 ve 8); `{gecGece}` / `{gecSabah}` geç kılınan geceler.
  */
 export const koc = {
   gerekYok: 'Gerek yok',
@@ -32,11 +32,13 @@ export const koc = {
   gunKisaliyor: {
     bildirimBaslik: '{vakit} artık daha erken bitiyor',
     bildirimGovde: '{gun} vaktin sonu {saat}.',
+    alisilan: 'Genelde {saat} gibi kılıyorsunuz.',
   },
   erkenYatsi: {
     bildirimBaslik: 'Yatsı erken, sabah kolay',
     bildirimGovde: 'Erken kıldığın gecelerin sabahı daha dolu.',
     satir: 'Erken kıldığınız {gece} gecenin sabahında {sabah} kez kalktınız.',
+    gec: 'Geç kıldığınız {gecGece} gecede {gecSabah} kez.',
     ek: 'Her akşam {saat}. Kıldıysanız gelmez.',
   },
   bayramSonrasi: {

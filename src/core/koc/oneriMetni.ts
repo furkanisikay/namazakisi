@@ -20,7 +20,10 @@ export function kocMetni(id: KocOneriId, vakit?: VakitAdi, ek?: KocOneriEki): { 
   const o = m.koc[id === 'kutu' ? 'kildimDugmesi' : id];
   return {
     baslik: bicim(o.bildirimBaslik, { vakit: vakit ? m.vakit.adlar[vakit] : '', ad: NAFILE_ADLARI.kusluk }),
-    govde: bicim(o.bildirimGovde, cikisParcalari(ek)),
+    govde: [
+      bicim(o.bildirimGovde, cikisParcalari(ek)),
+      ...(ek?.alisilan ? [bicim(m.koc.yoklama.alisilan, { saat: saatYaz(new Date(ek.alisilan)) })] : []),
+    ].join(' '),
   };
 }
 

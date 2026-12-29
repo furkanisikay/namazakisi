@@ -256,6 +256,8 @@ export const kaza: Sozluk['kaza'] = {
     gecersizHedef: 'Mwandike igiharuro kibereye (0 = nta ntumbero).',
     gecersizYil: 'Mwandike umwaka w’amavuka ubereye.',
     gunlukHedef: 'Intumbero y’umusi',
+    erkenBiter: '{sure} mbere',
+    hedefYapin: 'Mubigire intumbero',
     gundeKaza: cogul({ one: 'Qadha {n} ku musi', other: 'Qadha {n} ku musi' }),
     belirlenmedi: 'Ntiyashizweho',
     yenidenHesaplayin: 'Musubire guharura',

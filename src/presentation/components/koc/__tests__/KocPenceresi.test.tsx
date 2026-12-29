@@ -137,8 +137,8 @@ it('kuşluğu günlük akışa ve hatırlatmaya ekler', async () => {
 it('yatsıyı alışılan saatten önce hatırlatır, geri alınca eski ayar döner', async () => {
     const eski = { ...varsayilanYatisAyarlari(), saat: 0, dakika: 30 };
     mockYatis = eski;
-    await ac({ id: 'erkenYatsi', vakit: 'yatsi', ek: { esikDk: 22 * 60, gece: 9, sabah: 8 } });
-    await waitFor(() => expect(screen.getByText('Erken kıldığınız 9 gecenin sabahında 8 kez kalktınız.')).toBeTruthy());
+    await ac({ id: 'erkenYatsi', vakit: 'yatsi', ek: { esikDk: 22 * 60, gece: 9, sabah: 8, gecGece: 7, gecSabah: 2 } });
+    await waitFor(() => expect(screen.getByText('Erken kıldığınız 9 gecenin sabahında 8 kez kalktınız. Geç kıldığınız 7 gecede 2 kez.')).toBeTruthy());
     expect(screen.getByText('Her akşam 21:45. Kıldıysanız gelmez.')).toBeTruthy();
     // Düğme kurulan şeyi söyler; varsayılan etiket sesli okumanındır.
     expect(screen.getByText('Açın')).toBeTruthy();
@@ -152,8 +152,9 @@ it('yatsıyı alışılan saatten önce hatırlatır, geri alınca eski ayar dö
 });
 
 it('vaktin erken bittiği günü yazar, hatırlatmayı öne alır', async () => {
-    const { store } = await ac({ id: 'gunKisaliyor', vakit: 'ikindi', ek: { cikis: new Date(2026, 9, 29, 18, 4).getTime() } });
-    expect(screen.getByText('Perşembe vaktin sonu 18:04.')).toBeTruthy();
+    const { store } = await ac({ id: 'gunKisaliyor', vakit: 'ikindi', ek: { cikis: new Date(2026, 9, 29, 18, 4).getTime(), alisilan: new Date(2026, 9, 29, 18, 5).getTime() } });
+    expect(screen.getByText('Genelde 18:05 gibi kılıyorsunuz. Perşembe vaktin sonu 18:04.')).toBeTruthy();
+    expect(screen.getByText(/^Vakit girince başlar: ilk hatırlatma \d\d:\d\d, sonuncusu \d\d:\d\d/)).toBeTruthy();
     await fireEvent.press(screen.getByTestId('koc-birincil'));
     await waitFor(() => expect(screen.getByText('Ayarlandı')).toBeTruthy());
     expect(store.getState().muhafiz.matris!.ikindi.yon).toBe('girisindenItibaren');

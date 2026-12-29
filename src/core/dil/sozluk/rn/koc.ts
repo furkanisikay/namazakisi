@@ -26,11 +26,13 @@ export const koc = {
   gunKisaliyor: {
     bildirimBaslik: '{vakit} ubu irangira hakiri kare',
     bildirimGovde: '{gun}: igihe kirangira {saat}.',
+    alisilan: 'Mukunda gusenga nko kuri {saat}.',
   },
   erkenYatsi: {
     bildirimBaslik: 'Isha kare, Fajri yoroshe',
     bildirimGovde: 'Inyuma y’amajoro usenga kare, Fajri urayishikako kenshi.',
     satir: 'Inyuma y’amajoro {gece} ya Isha ya kare, mwavyutse kuri Fajri incuro {sabah}.',
+    gec: 'Inyuma ya Isha yatevye: {gecSabah} kuri {gecGece}.',
     ek: 'Buri mugoroba {saat}. Ntiyiza iyo mwamaze gusenga.',
   },
   bayramSonrasi: {

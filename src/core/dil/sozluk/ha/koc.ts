@@ -26,11 +26,13 @@ export const koc = {
   gunKisaliyor: {
     bildirimBaslik: '{vakit} yanzu tana ƙarewa da wuri',
     bildirimGovde: '{gun}: lokaci yana ƙarewa {saat}.',
+    alisilan: 'Yawanci kuna sallah wajen {saat}.',
   },
   erkenYatsi: {
     bildirimBaslik: 'Isha da wuri, Asuba da sauƙi',
     bildirimGovde: 'Bayan dararen da ka yi da wuri, ka fi samun Asuba.',
     satir: 'Bayan darare {gece} na Isha da wuri, kun tashi Asuba sau {sabah}.',
+    gec: 'Bayan Isha a makare: sau {gecSabah} cikin {gecGece}.',
     ek: 'Kowane maraice {saat}. Ba ya zuwa idan kun yi sallah.',
   },
   bayramSonrasi: {

@@ -5,6 +5,8 @@
  * yoklamayı bilmez), son hatırlatmaya, gerçek alarma ve sesli okumaya dokunulmaz. Alışkanlık
  * yoksa ya da ilk hatırlatma zaten daha erkense plan olduğu gibi kalır.
  */
+import { adimKapaliMi } from './kanalKumesi';
+import type { MuhafizMatrisi } from './matrisTipleri';
 import type { MuhafizTeslimAdayi } from './muhafizTeslimPlani';
 
 const DK = 60_000;
@@ -15,6 +17,13 @@ export interface Yoklama {
     /** Genelde kıldığı an, beş dakikaya yuvarlı (ms). */
     alisilan: number;
 }
+
+/** Son hatırlatmaya dokunulmadığı için yoklama, vaktin sonuna doğru en az iki hatırlatması olan vakitte işler. */
+export const yoklamaIslerMi = (matris: MuhafizMatrisi): boolean =>
+    Object.entries(matris).some(([vakit, v]) => {
+        const acik = v.seviyeler.filter((s) => !adimKapaliMi(s.kanallar));
+        return vakit !== 'imsak' && v.yon !== 'girisindenItibaren' && (acik.length > 1 || (acik.length === 1 && acik[0].siklik !== 'birkez'));
+    });
 
 /** `adaylar` vaktin GİRİŞTEN itibaren bütün listesidir (yoklama geçince ilk hatırlatma geri gelmesin). */
 export function yoklamayiUygula(adaylar: MuhafizTeslimAdayi[], y: Yoklama): MuhafizTeslimAdayi[] {

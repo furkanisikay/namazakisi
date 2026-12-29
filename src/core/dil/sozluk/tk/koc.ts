@@ -26,11 +26,13 @@ export const koc = {
   gunKisaliyor: {
     bildirimBaslik: '{vakit} indi has ir çykýar',
     bildirimGovde: '{gun} wagtyň soňy {saat}.',
+    alisilan: 'Adatça {saat} töwereginde okaýarsyňyz.',
   },
   erkenYatsi: {
     bildirimBaslik: 'Ýassy ir, ertir ýeňil',
     bildirimGovde: 'Ir okan gijeleriňden soň ertire köp turýarsyň.',
     satir: 'Ýassyny ir okan {gece} gijäňizden soň ertire {sabah} gezek turduňyz.',
+    gec: 'Giç okan {gecGece} gijäňizden soň {gecSabah} gezek.',
     ek: 'Her agşam {saat}. Okan bolsaňyz, gelmeýär.',
   },
   bayramSonrasi: {

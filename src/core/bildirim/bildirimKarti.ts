@@ -207,11 +207,11 @@ export function geceSorusuKarti(): BildirimKarti {
   return { ust: metin().vakit.adlar.yatsi, buyuk: metin().bildirim.geceSorusu.baslik, gok: 'yatsi' };
 }
 
-/** Koçun önerisi; üst satırda ilgili vakit ve saati yazar. */
-export function kocKarti(o: { baslik: string; govde: string; vakit: VakitAdi | 'kusluk'; an: number }): BildirimKarti {
+/** Koçun önerisi; üst satırda ilgili vakit ve (vakit sürüyorsa) saati yazar. */
+export function kocKarti(o: { baslik: string; govde: string; vakit: VakitAdi | 'kusluk'; an?: number }): BildirimKarti {
   const kuslukMu = o.vakit === 'kusluk';
   const ad = kuslukMu ? NAFILE_ADLARI.kusluk : VAKIT_ADLARI[o.vakit as VakitAdi];
-  return { ust: `${kartSatiri(ad)} · ${saatYaz(o.an)}`, buyuk: o.baslik, cumle: o.govde, gok: kuslukMu ? 'kusluk' : GOK[o.vakit as VakitAdi] };
+  return { ust: o.an === undefined ? kartSatiri(ad) : `${kartSatiri(ad)} · ${saatYaz(o.an)}`, buyuk: o.baslik, cumle: o.govde, gok: kuslukMu ? 'kusluk' : GOK[o.vakit as VakitAdi] };
 }
 
 /**

@@ -304,6 +304,8 @@ export const kaza: Sozluk['kaza'] = {
     gecersizHedef: 'Wpisz prawidłową liczbę (0 = bez celu).',
     gecersizYil: 'Wpisz prawidłowy rok urodzenia.',
     gunlukHedef: 'Cel dzienny',
+    erkenBiter: '{sure} wcześniej',
+    hedefYapin: 'Ustaw jako cel',
     gundeKaza: cogul({
       one: '{n} zaległa modlitwa dziennie',
       few: '{n} zaległe modlitwy dziennie',

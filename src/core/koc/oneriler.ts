@@ -7,6 +7,8 @@ import { gununNafilePencereleri } from '../nafile/gunVakitleri';
 import type { HatirlatmaIzDefteri, KildimIzDefteri } from '../kildim/kildimIzi';
 import { geceSessizligiSusturuyorMu, type GeceSessizligi } from '../muhafiz/geceSessizligi';
 import { adimKapaliMi, kanalAc, kanalKapat } from '../muhafiz/kanalKumesi';
+import { girisZamanlamasiniSec } from '../muhafiz/girisZamanlamasi';
+import { vaktinYonunuDegistir } from '../muhafiz/matrisIslemleri';
 import type { MuhafizMatrisi, MuhafizVakti } from '../muhafiz/matrisTipleri';
 import { muhafizVakitleriniHesapla, vakitTeslimAdaylari, type MuhafizKoordinat, type MuhafizVakitZamani } from '../muhafiz/muhafizTeslimPlani';
 import { VARSAYILAN_PENCERE_YONU } from '../muhafiz/pencereTipleri';
@@ -22,6 +24,7 @@ import { vakitAraligi } from './vakitAraligi';
 
 const DK = 60_000;
 const GUN_MS = 24 * 60 * DK;
+const BES_DK = 5 * DK;
 /** Vakit girdi bildiriminin üstüne binmesin. */
 const GIRISTEN_SONRA_MS = 5 * DK;
 
@@ -69,18 +72,22 @@ export interface KocOnerisi {
     gun: string;
     /** Kartın üst satırındaki vakit ve saati. */
     vakit?: MuhafizVakti;
-    vakitAni: Date;
+    /** Pazar akşamı gelen önerilerde yoktur: vakit çoktan çıkmıştır. */
+    vakitAni?: Date;
     /** Pencerenin yazacağı bilgi; bildirimin verisiyle taşınır. */
     ek?: KocOneriEki;
 }
 
 export interface KocOneriEki {
-    /** `gunKisaliyor`: vaktin alışılan saatten önce çıktığı ilk günün çıkışı (ms). */
+    /** `gunKisaliyor`: vaktin alışılan saatten önce çıktığı ilk günün çıkışı ve o alışılan saat (ms). */
     cikis?: number;
-    /** `erkenYatsi`: erken sayılan saat (günün başından dk), o geceler ve sabahı işaretli olanlar. */
+    alisilan?: number;
+    /** `erkenYatsi`: erken sayılan saat (günün başından dk), o geceler ve sabahı işaretli olanlar; geç geceler. */
     esikDk?: number;
     gece?: number;
     sabah?: number;
+    gecGece?: number;
+    gecSabah?: number;
 }
 
 interface Baglam extends KocOneriGirdisi {
@@ -160,8 +167,9 @@ function gunKisaliyor(b: Baglam): KocOnerisi | null {
         for (let i = 1; i <= 6; i++) {
             const gun = gunEkle(bugun, i);
             const cikis = aralik(gun)?.cikis;
-            if (cikis && cikis <= alisilanAn(a, gun, 0)) {
-                return { id: 'gunKisaliyor', an, gun: bugun, vakit, vakitAni: new Date(bugunku.giris), ek: { cikis } };
+            const alisilan = alisilanAn(a, gun, 0);
+            if (cikis && cikis <= alisilan) {
+                return { id: 'gunKisaliyor', an, gun: bugun, vakit, ek: { cikis, alisilan: Math.ceil(alisilan / BES_DK) * BES_DK } };
             }
         }
     }
@@ -195,7 +203,7 @@ function erkenYatsi(b: Baglam): KocOnerisi | null {
     // Hatırlatma saati ayarın sunduğu saatlerden olmalı ve o akşam vakit çoktan girmiş olmalı.
     if (!YATIS_SAATLERI.includes(Math.floor(esikDk / 60) % 24)) return null;
     if (gunBasi(giris.tarih) + (esikDk - ERKEN_YATSI_ONCE_DK) * DK <= giris.giris.getTime() + GIRISTEN_SONRA_MS) return null;
-    return { ...vaktinde('erkenYatsi', giris), ek: { esikDk, gece: erken.length, sabah: dolu(erken) } };
+    return { ...vaktinde('erkenYatsi', giris), ek: { esikDk, gece: erken.length, sabah: dolu(erken), gecGece: gec.length, gecSabah: dolu(gec) } };
 }
 
 export const sesliAcikMi = (matris: MuhafizMatrisi, vakit: MuhafizVakti): boolean =>
@@ -234,8 +242,7 @@ function erkenHatirlatma(b: Baglam): KocOnerisi | null {
         const haftaIci = gunler.length - haftaSonu;
         return haftaIci >= HAFTA_ICI_ESIGI && haftaSonu <= HAFTA_SONU_TAVANI ? haftaIci : 0;
     });
-    const giris = vakit && b.vakitler.filter((v) => v.vakit === vakit).pop();
-    return giris ? { id: 'erkenHatirlatma', an, gun: gunEkle(b.gecmis.sonGun, 1), vakit, vakitAni: giris.giris } : null;
+    return vakit ? { id: 'erkenHatirlatma', an, gun: gunEkle(b.gecmis.sonGun, 1), vakit } : null;
 }
 
 /** iPhone'da bildirimin düğmesi uygulamayı açar; orada yalnız Ayarlar'daki kutu önerilir. */
@@ -293,6 +300,33 @@ export const sesliOkumayiKapat = (matris: MuhafizMatrisi, vakit: MuhafizVakti): 
     ...matris,
     [vakit]: { ...matris[vakit], seviyeler: matris[vakit].seviyeler.map((s) => ({ ...s, kanallar: kanalKapat(s.kanallar, 'sesli') })) },
 });
+
+/** Tek adımlı vakitte öne gelen hatırlatma bu arayla yinelenir: vaktin sonuna doğru sessizlik kalmaz. */
+const TEK_ADIM_TEKRAR_DK = 90;
+
+/**
+ * Hatırlatmayı vaktin girişine alır. Taban tablo az adımlı vakitte SON adımlarını verir (`zamanlamayiUyarla`):
+ * öneri "vakit girince" dediği için ilk adım tablonun ilk eşiğine çekilir. Kişinin kendi giriş ayarı varsa o döner.
+ */
+export function hatirlatmayiOneAl(matris: MuhafizMatrisi, vakit: MuhafizVakti, yogunluk: string): MuhafizMatrisi {
+    if (girisYonluMu(matris, vakit)) return matris;
+    const yeni = vaktinYonunuDegistir(matris[vakit], vakit, 'girisindenItibaren', [], yogunluk);
+    if (matris[vakit].yonYedegi?.girisindenItibaren) return { ...matris, [vakit]: yeni };
+    const tek = yeni.seviyeler.length === 1;
+    const { esikDk } = girisZamanlamasiniSec(vakit, yogunluk).nazik;
+    const seviyeler = yeni.seviyeler.map((s, i) => (i === 0 ? { ...s, esikDk, ...(tek && { siklik: { herDk: TEK_ADIM_TEKRAR_DK } }) } : s));
+    return { ...matris, [vakit]: { ...yeni, seviyeler } };
+}
+
+/** Vaktin sıradaki girişinde hatırlatmalar ne zaman gelir? */
+export function siradakiPlan(matris: MuhafizMatrisi, vakit: MuhafizVakti, koordinat: MuhafizKoordinat, simdi: Date): { ilk: Date; son: Date; sayi: number } | null {
+    for (const t of [simdi, new Date(simdi.getTime() + GUN_MS)]) {
+        const v = muhafizVakitleriniHesapla(koordinat, t).find((x) => x.vakit === vakit && x.giris > simdi);
+        const adaylar = v ? vakitTeslimAdaylari(matris, v, simdi) : [];
+        if (adaylar.length > 0) return { ilk: adaylar[0].zaman, son: adaylar[adaylar.length - 1].zaman, sayi: adaylar.length };
+    }
+    return null;
+}
 
 /** Sesli okuma ilk ne zaman konuşur? */
 export function ilkSesliOkuma(matris: MuhafizMatrisi, vakit: MuhafizVakti, koordinat: MuhafizKoordinat, simdi: Date): { gun: string; an: Date; cikis: Date } | null {

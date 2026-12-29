@@ -87,7 +87,7 @@ async function planla(simdi: Date): Promise<void> {
   if (eski?.id === oneri.id && eski.anMs === oneri.an.getTime()) return;
   if (eski && kocKimligi(eski) !== kocKimligi(oneri)) await Notifications.cancelScheduledNotificationAsync(kocKimligi(eski));
   const { baslik, govde } = kocMetni(oneri.id, oneri.vakit, oneri.ek);
-  const kart = () => kocKarti({ baslik, govde, vakit: oneri.vakit ?? 'kusluk', an: oneri.vakitAni.getTime() });
+  const kart = () => kocKarti({ baslik, govde, vakit: oneri.vakit ?? 'kusluk', an: oneri.vakitAni?.getTime() });
   // Kıldım düğmesini öğreten bildirimin düğmesi gerçektir: vaktin sorusuyla aynı yoldan işaretler.
   const kildim = oneri.id === 'kildimDugmesi';
   await Notifications.scheduleNotificationAsync({

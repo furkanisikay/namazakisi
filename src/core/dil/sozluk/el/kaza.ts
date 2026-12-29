@@ -260,6 +260,8 @@ export const kaza: Sozluk['kaza'] = {
     gecersizHedef: 'Εισαγάγετε έγκυρο αριθμό (0 = χωρίς στόχο).',
     gecersizYil: 'Εισαγάγετε έγκυρο έτος γέννησης.',
     gunlukHedef: 'Ημερήσιος στόχος',
+    erkenBiter: '{sure} νωρίτερα',
+    hedefYapin: 'Ορίστε ως στόχο',
     gundeKaza: cogul({ one: '{n} αναπλήρωση την ημέρα', other: '{n} αναπληρώσεις την ημέρα' }),
     belirlenmedi: 'Δεν ορίστηκε',
     yenidenHesaplayin: 'Επανυπολογισμός',

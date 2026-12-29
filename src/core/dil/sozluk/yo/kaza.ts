@@ -254,6 +254,8 @@ export const kaza: Sozluk['kaza'] = {
     gecersizHedef: 'Ẹ tẹ nọ́ńbà tó tọ́ (0 = kò sí àfojúsùn).',
     gecersizYil: 'Ẹ tẹ ọdún ìbí tó tọ́.',
     gunlukHedef: 'Àfojúsùn ojoojúmọ́',
+    erkenBiter: '{sure} ṣáájú',
+    hedefYapin: 'Ẹ fi ṣe àfojúsùn',
     gundeKaza: cogul({ other: 'Ƙaḍā’ {n} lójúmọ́' }),
     belirlenmedi: 'A kò ṣètò rẹ̀',
     yenidenHesaplayin: 'Tún ṣírò',

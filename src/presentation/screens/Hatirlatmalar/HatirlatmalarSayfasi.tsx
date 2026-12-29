@@ -55,6 +55,7 @@ import { useGenelRiza } from '../../hooks/useGenelRiza';
 import { useCihazDurumu } from '../../hooks/useCihazDurumu';
 import { durumNotu } from '../../../core/cihaz/durumNotlari';
 import { muhafizMatrisiniCoz } from '../../../core/muhafiz/motorAdaptoru';
+import { yoklamaIslerMi } from '../../../core/muhafiz/yoklama';
 import { DuzeySecici } from '../../components/hatirlatma/DuzeySecici';
 import { GeceSessizligiSatiri } from '../../components/hatirlatma/GeceSessizligiSatiri';
 import { VarsayilanOneriKarti } from '../../components/hatirlatma/VarsayilanOneriKarti';
@@ -367,7 +368,7 @@ const HatirlatmalarIcerik: React.FC = () => {
                             />
                         </AyarCapasi>
                         <GeceSessizligiSatiri ayar={geceSessizligi} onDegistir={geceDegistir} />
-                        {muhafiz.aktif ? (
+                        {muhafiz.aktif && yoklamaIslerMi(muhafizMatrisiniCoz(muhafiz)) ? (
                             <AnahtarSatiri
                                 ikon="user-clock"
                                 baslik={sozluk.koc.yoklama.ayar}

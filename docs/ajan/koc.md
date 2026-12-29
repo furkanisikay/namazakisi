@@ -25,6 +25,7 @@ Koç, kaçan vaktin olası sebebine göre açılmamış bir özelliği önerir. 
 - **Sesli okuma yalnız kaçan vaktin ikinci açık adımında açılır**, kapatınca iz bırakmaz. Öne alma bütün günlerde geçerlidir; yalnız hafta içi ayarı yoktur.
 - **Ana ekran kutusu:** Android'de `namazWidgetiniSabitle` sistemin ekleme penceresini açar; iPhone uygulamadan kutu eklemeye izin vermediği için yolu kısa bildirim anlatır.
 - **Pil kısıtı ayrı öneri değildir:** Ayarlar'daki kurulum sağlığı kartı düzeltme düğmesiyle gösterir.
+- **"Öne alın" `hatirlatmayiOneAl`dan geçer**, çıplak `vaktinYonunuDegistir` değil: o, az adımlı vakitte tablonun son adımlarını verir ve ilk hatırlatma girişten 40-120 dk sonra kalır. Pencere saatleri `siradakiPlan`la planlayıcıdan okur.
 - **Kare tohumunun öneri günü `kocGunu(varyant)`dan gelir**; cihaz saati de oradan kurulur, hatta tarih yazma. Yoklamanın anı `kocYoklamaAni()`dır (`koc_onerileri.planli`'da yoktur).
 - **Kareler:** Android `akis_filtresi='^38-koc'` (tohumlar `koc*`, hazırlık `koc-ani`: saat öneri gününün 08.30'una, sonra bildirimin kendi anına alınır); iPhone turunda `koc onerileri` bölümü (İstanbul'da 06.00'dan sonraya denk gelmeli; iş başladıktan ~70 dk sonra koşar). Tohumun öneriyi gerçekten ürettiğinin nöbetçisi: `ozellikTohumu.test.ts > koçun önerileri`.
 
@@ -37,4 +38,4 @@ Alışılan saat işaretsiz geçerse o vaktin İLK hatırlatması öne gelir ve 
 - **Ön plan servisi de aynı anı bilir:** uygulama açıkken ekran, yeri değişen hatırlatmanın eski anında susar.
 - **Yatsıda kalan süre yazılmaz:** vakit imsaka kadar sürdüğü için sayı gevşetir.
 - **Saat (Wear) yoklamayı bilmez:** kendi planını kurar, ilk hatırlatma orada eski anında gelir.
-- Anahtar Hatırlatmalar sayfasında "Alıştığım saat geçerse" (`muhafiz.yoklama`, yazılmamış = açık).
+- Anahtar Hatırlatmalar sayfasında "Alıştığım saat geçerse" (`muhafiz.yoklama`, yazılmamış = açık). Her vakitte tek hatırlatma varsa (Hafif) satır görünmez: son hatırlatmanın yeri değişmediği için yoklama orada işlemez (`yoklamaIslerMi`).

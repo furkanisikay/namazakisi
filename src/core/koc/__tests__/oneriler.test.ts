@@ -10,7 +10,7 @@ import { bitenRamazan, RAMAZAN_ARALIKLARI } from '../../samimiyet/ozelGunler';
 import { kocMetni, yoklamaMetni } from '../oneriMetni';
 import { yoklamaBul } from '../yoklama';
 import { gosterimEkle, type KocOneriHafizasi } from '../oneriHafizasi';
-import { ilkSesliOkuma, kocOnerisiSec, kutuOnerilirMi, sesliOkumayiAc, type KocOneriGirdisi } from '../oneriler';
+import { hatirlatmayiOneAl, ilkSesliOkuma, kocOnerisiSec, kutuOnerilirMi, sesliOkumayiAc, siradakiPlan, type KocOneriGirdisi } from '../oneriler';
 
 const KOORDINAT = { lat: 41.0082, lng: 28.9784 };
 const BUGUN = '2026-12-28'; // Pazartesi
@@ -87,6 +87,22 @@ describe('erken hatırlatma', () => {
     });
 });
 
+describe('hatırlatmayı öne almak', () => {
+    const simdi = new Date(2026, 11, 28, 10, 0);
+    const ikindi = vakit(BUGUN, 'ikindi');
+    it.each(['hafif', 'normal', 'yogun'] as const)('%s: ilki girişin hemen ardından, sonuncusu eskisi gibi son saatte', (yogunluk) => {
+        const m = presetMatrisiOlustur(HATIRLATMA_PRESETLERI[yogunluk].seviyeler, false);
+        const p = siradakiPlan(hatirlatmayiOneAl(m, 'ikindi', yogunluk), 'ikindi', KOORDINAT, simdi)!;
+        expect(p.ilk.getTime() - ikindi.giris.getTime()).toBeLessThanOrEqual(15 * 60_000);
+        expect(ikindi.cikis.getTime() - p.son.getTime()).toBeLessThanOrEqual(60 * 60_000);
+    });
+    it('kişinin eskiden kurduğu giriş saatleri ezilmez', () => {
+        const eski = [30, 60, 90].map((esikDk) => ({ esikDk, siklik: 'birkez' as const }));
+        const m = { ...matris, ikindi: { ...matris.ikindi, yonYedegi: { girisindenItibaren: eski } } };
+        expect(hatirlatmayiOneAl(m, 'ikindi', 'normal').ikindi.seviyeler.map((s) => s.esikDk)).toEqual([30, 60, 90]);
+    });
+});
+
 describe('toplu işaretleyen', () => {
     const iz = (kaynak: string, aralikDk = 1): KildimIzDefteri =>
         Object.fromEntries([1, 2, 3, 4, 5, 6].map((i) => {
@@ -152,8 +168,9 @@ describe('günler kısalınca', () => {
     it('alışılan saat vaktin dışına düşmeden önceki pazar söyler, günü ve saati taşır', () => {
         const o = sec(g)!;
         expect(o).toMatchObject({ id: 'gunKisaliyor', vakit: 'ikindi', gun: PAZAR, ek: { cikis: cikis(4) } });
+        expect(o.vakitAni).toBeUndefined();
         expect([o.an.getDay(), o.an.getHours(), o.an.getMinutes()]).toEqual([0, 20, 30]);
-        expect(kocMetni(o.id, 'ikindi', o.ek).govde).toMatch(/^Perşembe vaktin sonu 1\d:\d\d\.$/);
+        expect(kocMetni(o.id, 'ikindi', o.ek).govde).toMatch(/^Perşembe vaktin sonu 1\d:\d\d\. Genelde 1\d:\d[05] gibi kılıyorsun\.$/);
     });
     it.each([
         ['başka gün', { simdi: new Date(2026, 9, 24, 14, 0) }],
@@ -177,6 +194,8 @@ describe('erken yatsı', () => {
         expect(o.ek!.esikDk! % 30).toBe(0);
         expect(o.ek!.sabah).toBe(o.ek!.gece);
         expect(o.ek!.gece).toBeGreaterThanOrEqual(5);
+        expect(o.ek!.gecSabah).toBe(0);
+        expect(o.ek!.gecGece).toBeGreaterThanOrEqual(5);
     });
     it.each([
         ['hatırlatma zaten açık', { yatisAcik: true }],

@@ -256,6 +256,8 @@ export const kaza: Sozluk['kaza'] = {
     gecersizHedef: 'சரியான எண்ணை உள்ளிடவும் (0 = இலக்கு இல்லை).',
     gecersizYil: 'சரியான பிறந்த ஆண்டை உள்ளிடவும்.',
     gunlukHedef: 'தினசரி இலக்கு',
+    erkenBiter: '{sure} முன்னதாக',
+    hedefYapin: 'இலக்காக்குங்கள்',
     gundeKaza: cogul({ one: 'நாளுக்கு {n} களா', other: 'நாளுக்கு {n} களாக்கள்' }),
     belirlenmedi: 'அமைக்கப்படவில்லை',
     yenidenHesaplayin: 'மீண்டும் கணக்கிடுக',

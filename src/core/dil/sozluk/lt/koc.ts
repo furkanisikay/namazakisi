@@ -26,11 +26,13 @@ export const koc = {
   gunKisaliyor: {
     bildirimBaslik: '{vakit} dabar baigiasi anksčiau',
     bildirimGovde: '{gun}: laikas baigiasi {saat}.',
+    alisilan: 'Dažniausiai meldžiatės apie {saat}.',
   },
   erkenYatsi: {
     bildirimBaslik: 'Ankstyva Isha, lengvas Fajr',
     bildirimGovde: 'Po ankstyvų naktų dažniau spėji Fajr.',
     satir: 'Fajr po ankstyvos Isha: {sabah} iš {gece} naktų.',
+    gec: 'Po vėlyvos Isha: {gecSabah} iš {gecGece}.',
     ek: 'Kas vakarą {saat}. Neateis, jei jau pasimeldėte.',
   },
   bayramSonrasi: {

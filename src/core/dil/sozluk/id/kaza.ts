@@ -255,6 +255,8 @@ export const kaza: Sozluk['kaza'] = {
     gecersizHedef: 'Masukkan angka yang valid (0 = tanpa target).',
     gecersizYil: 'Masukkan tahun lahir yang valid.',
     gunlukHedef: 'Target harian',
+    erkenBiter: '{sure} lebih cepat',
+    hedefYapin: 'Jadikan target',
     gundeKaza: cogul({ other: '{n} qada per hari' }),
     belirlenmedi: 'Belum ditentukan',
     yenidenHesaplayin: 'Hitung ulang',

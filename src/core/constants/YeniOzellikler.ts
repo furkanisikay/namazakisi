@@ -95,14 +95,15 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
         tarih: '2026-12-29',
         baslik: 'Vakit kaçınca size göre bir yol önerir',
         aciklama:
-            'Hangi vaktin neden kaçtığına bakar, işinize yarayacak bir özellik varsa haftada en çok bir kez önerir.',
+            'İşaretlerinize bakar, işinize yarayacak bir özellik varsa haftada en çok bir kez önerir.',
         ikon: 'lightbulb',
         kartGoster: true,
         detaylar: [
             'Sabah namazı sık kaçıyorsa alarm, hatırlatma duyulmuyorsa sesli okuma önerir',
             'Alıştığınız saat işaretsiz geçerse o vaktin ilk hatırlatması öne gelir',
             'Günler kısalınca hatırlatmayı öne almayı, Ramazan bitince sabah alarmını önerir',
-            'Kaza Defteri’nde bu tempoyla biteceği günü görürsünüz',
+            'Yatsıyı erken kıldığınız gecelerin sabahı daha doluysa yatmadan hatırlatmayı önerir',
+            'Kaza Defteri’nde biteceği günü ve günde biraz fazla kılmanın ne kazandırdığını görürsünüz',
             'Önerilen özelliği tek dokunuşla açar, aynı yerden geri alırsınız',
             '"Gerek yok" derseniz bir ay sormaz, ikinci kez derseniz o öneri bir daha gelmez',
             'Öneriler için kullanılan kayıtlar telefonunuzdan çıkmaz',
