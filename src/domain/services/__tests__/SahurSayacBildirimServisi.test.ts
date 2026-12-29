@@ -30,6 +30,7 @@ jest.mock('expo-notifications', () => ({
   dismissNotificationAsync: jest.fn().mockResolvedValue(undefined),
 }));
 
+jest.mock('../iosBildirimGorunusu', () => ({ iosGorunusu: jest.fn(() => ({ title: 'kart', categoryIdentifier: 'resimli' })) }));
 jest.mock('react-native', () => ({ Platform: { OS: 'android' } }));
 jest.mock('adhan');
 jest.mock('@react-native-async-storage/async-storage');
@@ -345,6 +346,24 @@ describe('SahurSayacBildirimServisi', () => {
       expect(notifee.createChannel).not.toHaveBeenCalled();
       expect(notifee.createTriggerNotification).not.toHaveBeenCalled();
       expect(notifee.displayNotification).not.toHaveBeenCalled();
+      // iPhone'da yalnız "imsak girdi" bildirimi, resimli iPhone görünüşüyle.
+      const [girdi] = vakitGirdileri();
+      expect(vakitGirdileri()).toHaveLength(1);
+      expect(girdi.trigger.date.getTime()).toBe(mockPrayerTimes.fajr.getTime());
+      expect(girdi.content).toEqual(expect.objectContaining({ title: 'kart', categoryIdentifier: 'resimli' }));
+    } finally {
+      reactNative.Platform.OS = eskiOS;
+    }
+  });
+
+  it('iPhone: imsak geçtiyse aynı imsağın bildirimi yeniden çalınmaz', async () => {
+    const reactNative = require('react-native');
+    const eskiOS = reactNative.Platform.OS;
+    reactNative.Platform.OS = 'ios';
+    try {
+      tarihiSabitle('2026-02-19T04:05:00');
+      await SahurSayacBildirimServisi.getInstance().yapilandirVePlanla({ aktif: true, koordinatlar: { lat: 41, lng: 29 } });
+      expect(vakitGirdileri()).toHaveLength(0);
     } finally {
       reactNative.Platform.OS = eskiOS;
     }
