@@ -256,6 +256,8 @@ export const kaza: Sozluk['kaza'] = {
     gecersizHedef: 'ژمارەیەکی دروست بنووسن (0 = بێ ئامانج).',
     gecersizYil: 'ساڵی لەدایکبوونێکی دروست بنووسن.',
     gunlukHedef: 'ئامانجی ڕۆژانە',
+    erkenBiter: '{sure} زووتر',
+    hedefYapin: 'بیکەن بە ئامانج',
     gundeKaza: cogul({ one: 'ڕۆژانە {n} قەزا', other: 'ڕۆژانە {n} قەزا' }),
     belirlenmedi: 'دیاری نەکراوە',
     yenidenHesaplayin: 'دووبارە ھەژمارکردنەوە',

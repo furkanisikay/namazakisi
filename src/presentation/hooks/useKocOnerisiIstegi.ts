@@ -6,7 +6,15 @@ import { KOC_ONERI_TIPI } from '../../domain/services/KocOneriServisi';
 
 /** Son yanıt işletim sisteminde kalıcıdır: aynı dokunuş süreçte bir kez, eskisi hiç açılmaz. */
 let sonIslenen: string | null = null;
-const PENCERELI: ReadonlySet<string> = new Set<KocPenceresiOnerisi['id']>(['sabahAlarmi', 'sesliOkuma', 'erkenHatirlatma', 'kusluk']);
+const PENCERELI: ReadonlySet<string> = new Set<KocPenceresiOnerisi['id']>([
+  'bayramSonrasi',
+  'sabahAlarmi',
+  'gunKisaliyor',
+  'sesliOkuma',
+  'erkenHatirlatma',
+  'erkenYatsi',
+  'kusluk',
+]);
 const GECERLILIK_MS = 12 * 60 * 60 * 1000;
 
 export function useKocOnerisiIstegi(etkin: boolean): { oneri: KocPenceresiOnerisi | null; kapat: () => void } {
@@ -21,7 +29,7 @@ export function useKocOnerisiIstegi(etkin: boolean): { oneri: KocPenceresiOneris
       const kimlik = String(an);
       if (kimlik === sonIslenen || Date.now() - an > GECERLILIK_MS) return;
       sonIslenen = kimlik;
-      setOneri({ id: veri.oneri, vakit: veri.vakit ?? 'imsak' } as KocPenceresiOnerisi);
+      setOneri({ id: veri.oneri, vakit: veri.vakit ?? 'imsak', ek: veri.ek } as KocPenceresiOnerisi);
     };
     ac(Notifications.getLastNotificationResponse());
     const abonelik = Notifications.addNotificationResponseReceivedListener(ac);

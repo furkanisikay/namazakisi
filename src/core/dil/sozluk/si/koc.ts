@@ -23,6 +23,29 @@ export const koc = {
     kur: 'කලින් කරන්න',
     takvim: 'මගේ දින දර්ශනයට අනුව',
   },
+  gunKisaliyor: {
+    bildirimBaslik: '{vakit} දැන් කලින් අවසන් වේ',
+    bildirimGovde: '{gun}: වේලාව {saat} ට අවසන්.',
+    alisilan: 'ඔබ සාමාන්‍යයෙන් {saat} පමණ සලාත් කරනවා.',
+  },
+  erkenYatsi: {
+    bildirimBaslik: 'ඉෂා කලින්, ෆජ්ර් පහසුයි',
+    bildirimGovde: 'කලින් සලාත් කළ රාත්‍රිවලට පසු ඔයාට ෆජ්ර් වැඩියෙන් ලැබෙනවා.',
+    satir: 'ඉෂා කලින් කළ රාත්‍රි {gece} කට පසු ඔබ {sabah} වතාවක් ෆජ්ර් සඳහා අවදි වුණා.',
+    gec: 'ඉෂා පමා වූ රාත්‍රි {gecGece} කට පසු {gecSabah} වතාවක්.',
+    ek: 'සෑම සවසකම {saat}. සලාත් කර ඇත්නම් නොඑයි.',
+  },
+  bayramSonrasi: {
+    bildirimBaslik: 'උදෑසන ඔයාගෙම වේවා',
+    bildirimGovde: 'සහර් අවසන්, හෙට මම ඔයාව අවදි කරන්නම්.',
+  },
+  yoklama: {
+    bildirimBaslik: '{vakit} ඔයා එනකම් බලා ඉන්නවා',
+    kalan: 'තව {sure} තියෙනවා.',
+    alisilan: 'ඔයා සාමාන්‍යයෙන් {saat} විතර සලාත් කරනවා.',
+    ayar: 'මගේ පුරුදු වේලාව පසු වුණොත්',
+    ayarOzet: 'ඒ සලාතයේ පළමු සිහිකැඳවීම කලින් එයි',
+  },
   kildimDugmesi: {
     bildirimBaslik: 'යෙදුම විවෘත කරන්න ඕනේ නැහැ',
     bildirimGovde: 'සලාත් ඉටු කළාම මාව ඔබාගෙන ඉන්න.',

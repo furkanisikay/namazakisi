@@ -23,6 +23,29 @@ export const koc = {
     kur: 'Bahimi li na tooni',
     takvim: 'N kalinda soli zuɣu',
   },
+  gunKisaliyor: {
+    bildirimBaslik: '{vakit} saha pumpɔŋɔ naarimi yom',
+    bildirimGovde: '{gun}: saha naarila {saat}.',
+    alisilan: 'Yi pubu nyɛla {saat} pɔi bee nyaaŋa.',
+  },
+  erkenYatsi: {
+    bildirimBaslik: 'Isha’i yom, Subaahi soochi',
+    bildirimGovde: 'A yi puhi yom yuŋ, a nyɛri Subaahi pam.',
+    satir: 'Isha’i yom yuma {gece} nyaaŋa, yi neegi Subaahi buyi’ {sabah}.',
+    gec: 'Isha yuui yuma {gecGece} nyaaŋa: buyi’ {gecSabah}.',
+    ek: 'Zaawuni kam {saat}. Yi yi puhi, di bi kanna.',
+  },
+  bayramSonrasi: {
+    bildirimBaslik: 'A asiba be a sani',
+    bildirimGovde: 'Suhuur naaya, biɛɣu mani n ni neegi a.',
+  },
+  yoklama: {
+    bildirimBaslik: '{vakit} guhiri a',
+    kalan: 'Di kpalimi {sure}.',
+    alisilan: 'A pubu nyɛla {saat} pɔi bee nyaaŋa.',
+    ayar: 'N saha din milsi n-ma yi gari',
+    ayarOzet: 'Jiŋli maa teebu tuuli ni kana yom',
+  },
   kildimDugmesi: {
     bildirimBaslik: 'Di bi tu ni a yoogi app',
     bildirimGovde: 'A yi puhi jiŋli naai, dihimi ma gbibi.',

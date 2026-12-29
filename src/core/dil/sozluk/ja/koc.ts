@@ -23,6 +23,29 @@ export const koc = {
     kur: '早める',
     takvim: 'カレンダーに合わせる',
   },
+  gunKisaliyor: {
+    bildirimBaslik: '{vakit}の終わりが早くなってきたよ',
+    bildirimGovde: '{gun}の終わりは{saat}。',
+    alisilan: 'いつもは{saat}ごろに礼拝されています。',
+  },
+  erkenYatsi: {
+    bildirimBaslik: '早めのイシャー、楽なファジュル',
+    bildirimGovde: '早く礼拝した夜は、ファジュルに起きられる日が多いよ。',
+    satir: '早めのイシャーの{gece}夜のうち、{sabah}回ファジュルに起きられました。',
+    gec: '遅めのイシャーの{gecGece}夜では{gecSabah}回です。',
+    ek: '毎晩{saat}。礼拝済みなら届きません。',
+  },
+  bayramSonrasi: {
+    bildirimBaslik: '朝をそのまま続けよう',
+    bildirimGovde: 'サフールは終わり。明日は私が起こすね。',
+  },
+  yoklama: {
+    bildirimBaslik: '{vakit}が待っているよ',
+    kalan: '残り{sure}。',
+    alisilan: 'いつもは{saat}ごろだね。',
+    ayar: 'いつもの時刻を過ぎたら',
+    ayarOzet: 'その礼拝の最初のお知らせが早まります',
+  },
   kildimDugmesi: {
     bildirimBaslik: 'アプリを開かなくていいよ',
     bildirimGovde: '礼拝したら、ここを長押しして。',

@@ -64,12 +64,13 @@ export interface MotivasyonOnerisi {
   aciklama: string;                // "Her vakitten sonra 3 kaza kılarsanız 47 günde biter"
 }
 
-/**
- * Kaza istatistikleri — haftalık tempo ve tahmini tamamlanma
- */
+/** Defterin hızı ve bitiş günü (`kazaIstatistikHesapla`). */
 export interface KazaIstatistik {
-  haftaOrtalamasi: number;                  // Son 7 günde günlük ortalama kaza sayısı
-  tahminiTamamlanmaTarihi: string | null;   // ISO tarih — mevcut tempoya göre
-  tahminiTamamlanmaGunSayisi: number | null;
+  /** Son bir ayda günde kılınan kaza. */
+  gunlukOrtalama: number;
+  /** ISO tarih; hız borca yetişmiyorsa null. */
+  tahminiTamamlanmaTarihi: string | null;
+  /** Hızın bir üstündeki tam sayı ve onunla bitiş günü. */
+  birFazla: { hedef: number; tarih: string } | null;
   motivasyonOnerileri: MotivasyonOnerisi[];
 }

@@ -274,6 +274,8 @@ export const kaza: Sozluk['kaza'] = {
     gecersizHedef: 'Unesite valjan broj (0 = bez cilja).',
     gecersizYil: 'Unesite valjanu godinu rođenja.',
     gunlukHedef: 'Dnevni cilj',
+    erkenBiter: '{sure} ranije',
+    hedefYapin: 'Postavite kao cilj',
     gundeKaza: cogul({ one: '{n} kada-namaz dnevno', few: '{n} kada-namaza dnevno', other: '{n} kada-namaza dnevno' }),
     belirlenmedi: 'Nije postavljeno',
     yenidenHesaplayin: 'Ponovno izračunajte',

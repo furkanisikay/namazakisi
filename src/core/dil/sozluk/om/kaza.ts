@@ -256,6 +256,8 @@ export const kaza: Sozluk['kaza'] = {
     gecersizHedef: 'Lakkoofsa sirrii galchaa (0 = galmi hin jiru).',
     gecersizYil: 'Waggaa dhalootaa sirrii galchaa.',
     gunlukHedef: 'Galma guyyaa',
+    erkenBiter: '{sure} dursee',
+    hedefYapin: 'Galma godhadhaa',
     gundeKaza: cogul({ one: 'Guyyaatti qadaa {n}', other: 'Guyyaatti qadaa {n}' }),
     belirlenmedi: 'Hin murteeffamne',
     yenidenHesaplayin: "Irra deebi'aa herregaa",

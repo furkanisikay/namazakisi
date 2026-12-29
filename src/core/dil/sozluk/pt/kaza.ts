@@ -259,6 +259,8 @@ export const kaza: Sozluk['kaza'] = {
     gecersizHedef: 'Introduza um número válido (0 = sem objetivo).',
     gecersizYil: 'Introduza um ano de nascimento válido.',
     gunlukHedef: 'Objetivo diário',
+    erkenBiter: '{sure} antes',
+    hedefYapin: 'Definir como objetivo',
     gundeKaza: cogul({ one: '{n} reposição por dia', many: '{n} de reposições por dia', other: '{n} reposições por dia' }),
     belirlenmedi: 'Não definido',
     yenidenHesaplayin: 'Recalcular',

@@ -1,0 +1,11 @@
+# tohum: kocgun
+# hazirlik: koc-ani
+# profil: telefon
+# Koç: günler kısalınca ikindiyi öne alma (ekim). Uygulama açılıp bildirimi kurar; hat saati bildirimin anına alır, bildirimi ve
+# açılan pencereyi çeker (38-kocgun-*).
+appId: com.furkanisikay.namazakisi
+---
+- runFlow: _acilis.yaml
+- waitForAnimationToEnd:
+    timeout: 5000
+- pressKey: Home

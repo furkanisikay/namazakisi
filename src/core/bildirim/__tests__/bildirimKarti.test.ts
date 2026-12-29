@@ -44,6 +44,10 @@ describe('bildirimKarti', () => {
     expect(k).toMatchObject({ ust: 'Öğle · Vakit girdi', buyuk: '20 dk oldu', gok: 'ogle' });
   });
 
+  it('yoklamada üst satır vaktin girişini de yazar, kalan süre gövdededir', () => {
+    expect(uyariKarti(uyari({ baslik: 'İkindi seni bekliyor' }))).toMatchObject({ ust: 'İkindi · 15:27', buyuk: 'İkindi seni bekliyor' });
+  });
+
   it('gece sessizliği çapasında vakit çıkmıyor: süre yazılmaz', () => {
     const k = uyariKarti(uyari({ vakit: 'yatsi', baslik: 'Yatsı · uyumadan önce kıl ⏰' }));
     expect(k).toMatchObject({ ust: 'Yatsı', buyuk: 'Uyumadan önce kıl' });

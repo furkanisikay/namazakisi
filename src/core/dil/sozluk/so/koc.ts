@@ -23,6 +23,29 @@ export const koc = {
     kur: 'Hore u soo dhig',
     takvim: 'Kalandarkayga ku saleyso',
   },
+  gunKisaliyor: {
+    bildirimBaslik: '{vakit} hadda hore ayay u dhammaataa',
+    bildirimGovde: '{gun}: waqtigu wuxuu dhammaadaa {saat}.',
+    alisilan: 'Badanaa waxaad tukataan ku dhawaad {saat}.',
+  },
+  erkenYatsi: {
+    bildirimBaslik: 'Cishe hore, subax fudud',
+    bildirimGovde: 'Habeennada aad hore u tukato ka dib subaxda waad ka gaartaa badanaa.',
+    satir: 'Cishe hore ka dib, subaxda waxaad gaarteen {sabah} ka mid ah {gece} habeen.',
+    gec: 'Cishe daahay ka dib: {gecSabah} ka mid ah {gecGece}.',
+    ek: 'Fiid kasta {saat}. Ma yimaaddo haddii aad tukateen.',
+  },
+  bayramSonrasi: {
+    bildirimBaslik: 'Subaxyadu ha kuu haraan',
+    bildirimGovde: 'Suxuurtii way dhammaatay, berri anigaa ku kicinaya.',
+  },
+  yoklama: {
+    bildirimBaslik: '{vakit} ayaa ku sugaysa',
+    kalan: '{sure} ayaa haray.',
+    alisilan: 'Badanaa waxaad tukataa ku dhawaad {saat}.',
+    ayar: 'Haddii waqtigaygii caadiga ahaa dhaafo',
+    ayarOzet: 'Xusuusinta koowaad ee salaaddaas hore ayay u timaaddaa',
+  },
   kildimDugmesi: {
     bildirimBaslik: 'Uma baahnid inaad furto barnaamijka',
     bildirimGovde: 'Marka aad tukato, i hay.',

@@ -155,7 +155,7 @@ export const KAZA_SABITLERI = {
    */
   ISTIVA_TOLERANS_DK: 5,
   /** Tempo hesabı için kullanılan gün sayısı */
-  TEMPO_HESAP_GUNLERI: 7,
+  TEMPO_HESAP_GUNLERI: 30,
 } as const;
 
 // AsyncStorage anahtarlari

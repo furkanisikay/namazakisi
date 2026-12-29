@@ -23,6 +23,29 @@ export const koc = {
     kur: 'Dời sớm hơn',
     takvim: 'Đặt theo lịch của tôi',
   },
+  gunKisaliyor: {
+    bildirimBaslik: '{vakit} giờ kết thúc sớm hơn',
+    bildirimGovde: '{gun}: hết giờ lúc {saat}.',
+    alisilan: 'Bạn thường lễ khoảng {saat}.',
+  },
+  erkenYatsi: {
+    bildirimBaslik: '‘Isha’ sớm, Fajr dễ',
+    bildirimGovde: 'Sau những đêm lễ sớm, bạn kịp Fajr nhiều hơn.',
+    satir: 'Sau {gece} đêm ‘Isha’ sớm, bạn dậy lễ Fajr {sabah} lần.',
+    gec: 'Sau {gecGece} đêm ‘Isha’ muộn: {gecSabah} lần.',
+    ek: 'Mỗi tối lúc {saat}. Không đến nếu bạn đã lễ.',
+  },
+  bayramSonrasi: {
+    bildirimBaslik: 'Giữ lấy những buổi sáng',
+    bildirimGovde: 'Suhoor đã hết, mai để tôi gọi bạn dậy.',
+  },
+  yoklama: {
+    bildirimBaslik: '{vakit} đang chờ bạn',
+    kalan: 'Còn {sure}.',
+    alisilan: 'Bạn thường lễ khoảng {saat}.',
+    ayar: 'Nếu qua giờ quen của tôi',
+    ayarOzet: 'Lời nhắc đầu tiên của lễ đó đến sớm hơn',
+  },
   kildimDugmesi: {
     bildirimBaslik: 'Không cần mở ứng dụng',
     bildirimGovde: 'Hành lễ xong, hãy nhấn giữ tôi.',

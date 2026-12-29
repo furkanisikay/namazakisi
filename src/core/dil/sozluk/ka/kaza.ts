@@ -260,6 +260,8 @@ export const kaza: Sozluk['kaza'] = {
     gecersizHedef: 'შეიყვანეთ სწორი რიცხვი (0 = მიზნის გარეშე).',
     gecersizYil: 'შეიყვანეთ სწორი დაბადების წელი.',
     gunlukHedef: 'დღიური მიზანი',
+    erkenBiter: '{sure} ადრე',
+    hedefYapin: 'მიზნად დაყენება',
     gundeKaza: cogul({ one: 'დღეში {n} ყადა', other: 'დღეში {n} ყადა' }),
     belirlenmedi: 'არ არის მითითებული',
     yenidenHesaplayin: 'ხელახლა გამოთვლა',

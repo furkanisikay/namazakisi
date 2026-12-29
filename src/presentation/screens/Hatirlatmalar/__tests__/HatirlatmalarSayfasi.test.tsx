@@ -110,6 +110,9 @@ jest.mock('../../../store/hooks', () => ({
 }));
 
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { koc } from '../../../../core/dil/sozluk/tr/koc';
+import { presetMatrisiOlustur } from '../../../../core/muhafiz/matrisIslemleri';
+import { HATIRLATMA_PRESETLERI } from '../../../store/muhafizSlice';
 import { HatirlatmalarSayfasi } from '../HatirlatmalarSayfasi';
 
 const durumKur = (ust: Record<string, unknown> = {}) => {
@@ -199,6 +202,21 @@ describe('HatirlatmalarSayfasi', () => {
                 payload: { imsak: false, ogle: false, ikindi: false, aksam: false, yatsi: false, bayramTesrik: false },
             })
         );
+    });
+
+    it('vakit başına tek hatırlatma varsa yoklama satırı görünmez', () => {
+        mockMatrisCoz.mockReturnValue(presetMatrisiOlustur(HATIRLATMA_PRESETLERI.hafif.seviyeler, false));
+        expect(render(<HatirlatmalarSayfasi />).queryByTestId('satir-yoklama')).toBeNull();
+    });
+
+    it('yoklama kendiliğinden açıktır, anahtarı kapatınca kaydedilir', () => {
+        mockMatrisCoz.mockReturnValue(presetMatrisiOlustur(HATIRLATMA_PRESETLERI.normal.seviyeler, false));
+        const e = render(<HatirlatmalarSayfasi />);
+        expect(e.getByTestId('satir-yoklama')).toBeTruthy();
+        const anahtar = e.getByLabelText(koc.yoklama.ayar);
+        expect(anahtar.props.value).toBe(true);
+        fireEvent(anahtar, 'valueChange', false);
+        expect(mockDispatch).toHaveBeenCalledWith(expect.objectContaining({ payload: { yoklama: false } }));
     });
 
     it('Türkiye takvimi dışında bayram/teşrik anahtarı kapalıdır ve nedenini söyler', () => {

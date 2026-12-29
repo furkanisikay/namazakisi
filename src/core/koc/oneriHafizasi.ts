@@ -9,7 +9,12 @@
 import { gunEkle } from '../utils/TarihYardimcisi';
 
 /** `kutu` bildirim değil, Ayarlar'daki karttır. */
-export type KocOneriId = 'sabahAlarmi' | 'sesliOkuma' | 'erkenHatirlatma' | 'kildimDugmesi' | 'kusluk' | 'kutu';
+export type KocOneriId =
+    | 'bayramSonrasi'
+    | 'gunKisaliyor'
+    | 'erkenYatsi'
+    | 'sabahAlarmi'
+    | 'sesliOkuma' | 'erkenHatirlatma' | 'kildimDugmesi' | 'kusluk' | 'kutu';
 
 export interface KocOneriHafizasi {
     /** Önerinin gösterildiği günler (YYYY-MM-DD, eskiden yeniye). */

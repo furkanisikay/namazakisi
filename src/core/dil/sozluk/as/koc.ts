@@ -23,6 +23,29 @@ export const koc = {
     kur: 'আগুৱাই আনক',
     takvim: 'মোৰ কেলেণ্ডাৰ অনুসৰি',
   },
+  gunKisaliyor: {
+    bildirimBaslik: '{vakit} এতিয়া আগতে শেষ হয়',
+    bildirimGovde: '{gun}: সময় শেষ {saat}।',
+    alisilan: 'আপুনি সাধাৰণতে {saat} মানত পঢ়ে।',
+  },
+  erkenYatsi: {
+    bildirimBaslik: 'ঈশ্বা সোনকালে, ফজৰ সহজ',
+    bildirimGovde: 'সোনকালে পঢ়া ৰাতিবোৰৰ পিছত তুমি ফজৰ বেছি পোৱা।',
+    satir: 'সোনকালে ঈশ্বা পঢ়া {gece} ৰাতিৰ পিছত আপুনি {sabah} বাৰ ফজৰলৈ উঠিছে।',
+    gec: 'দেৰিকৈ পঢ়া {gecGece} ৰাতিৰ পিছত {gecSabah} বাৰ।',
+    ek: 'প্ৰতি সন্ধিয়া {saat}। পঢ়িলে নাহে।',
+  },
+  bayramSonrasi: {
+    bildirimBaslik: 'ৰাতিপুৱাবোৰ তোমাৰেই থাকক',
+    bildirimGovde: 'চাহৰী শেষ, কাইলৈ মই তোমাক জগাম।',
+  },
+  yoklama: {
+    bildirimBaslik: '{vakit} তোমাৰ অপেক্ষাত',
+    kalan: 'আৰু {sure} বাকী।',
+    alisilan: 'তুমি সাধাৰণতে {saat} মানত পঢ়া।',
+    ayar: 'মোৰ অভ্যস্ত সময় পাৰ হ’লে',
+    ayarOzet: 'সেই নামাজৰ প্ৰথম সোঁৱৰণী আগতে আহে',
+  },
   kildimDugmesi: {
     bildirimBaslik: 'এপ খোলাৰ প্ৰয়োজন নাই',
     bildirimGovde: 'নামাজ পঢ়ি মোক হেঁচি ধৰি থাকা।',

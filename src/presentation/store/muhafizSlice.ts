@@ -228,6 +228,8 @@ export interface MuhafizAyarlari {
      * servisleri aynı alanı diskten okur (`LocalGeceSessizligiOkuyucu`).
      */
     geceSessizligi?: GeceSessizligi;
+    /** Alıştığı saat işaretsiz geçince sorulsun mu (`core/muhafiz/yoklama.ts`); yazılmamış = açık. */
+    yoklama?: boolean;
     /**
      * "Daha az bildirim: önerilen ayarlar" kartı kapatıldı/uygulandı mı? Cihaza özgü bir
      * görüldü işaretidir; kart bir kez gösterilir.
@@ -466,6 +468,7 @@ export const muhafizAyarlariniYukle = createAsyncThunk(
                     // Gece sessizliği: AÇIKÇA taşınır (opsiyonel alan tuzağı) ve doğrulanır;
                     // alan yoksa undefined = kapalı (mevcut kullanıcı göçle susturulmaz).
                     geceSessizligi: geceSessizliginiNormalize(parsed.geceSessizligi),
+                    yoklama: parsed.yoklama === false ? false : undefined,
                     varsayilanOnerisiGoruldu: parsed.varsayilanOnerisiGoruldu === true ? true : undefined,
                     presetGocuYapildi: true,
                     kapaliAdimTemizligiYapildi: true,

@@ -23,6 +23,29 @@ export const koc = {
     kur: 'Tall-y n deng',
     takvim: 'M kalãndriyã sẽn yete',
   },
+  gunKisaliyor: {
+    bildirimBaslik: '{vakit} wakatã saada tao-tao masã',
+    bildirimGovde: '{gun}: wakatã saada {saat}.',
+    alisilan: 'Naoor wʋsgo y pʋʋsda {saat} sẽn sek.',
+  },
+  erkenYatsi: {
+    bildirimBaslik: 'Sãanfo tao-tao, Fagir nana',
+    bildirimGovde: 'Yʋnsã f sẽn pʋʋs tao-tao poore, f paamda Fagir n yɩɩda.',
+    satir: 'Sãanfo tao-tao yʋns {gece} poore, y yika Fagir yĩng naoor {sabah}.',
+    gec: 'Sãanfo sẽn kaoos yʋns {gecGece} poore: naoor {gecSabah}.',
+    ek: 'Zaabr fãa {saat}. Y sã n pʋʋse, a pa wat ye.',
+  },
+  bayramSonrasi: {
+    bildirimBaslik: 'Bɩ yibeoogo kell n yɩ f rẽnda',
+    bildirimGovde: 'Suhuur saame, beoogo mam n na n neeg foo.',
+  },
+  yoklama: {
+    bildirimBaslik: '{vakit} gũuda foo',
+    kalan: 'Ketame {sure}.',
+    alisilan: 'Naoor wʋsgo f pʋʋsda {saat} sẽn sek.',
+    ayar: 'M wakat sẽn yaa minimdã sã n looge',
+    ayarOzet: 'Pʋʋsg kãng tẽegr pipi wata tao-tao',
+  },
   kildimDugmesi: {
     bildirimBaslik: 'Pa tɩlae tɩ f pak app wã ye',
     bildirimGovde: 'F sã n pʋʋs n sa, dik-m n zãad.',

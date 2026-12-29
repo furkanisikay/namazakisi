@@ -1,0 +1,11 @@
+# tohum: kocyatsi
+# hazirlik: koc-ani
+# profil: telefon
+# Koç: yatsıyı erken kılınca dolan sabah. Uygulama açılıp bildirimi kurar; hat saati bildirimin anına alır, bildirimi ve
+# açılan pencereyi çeker (38-kocyatsi-*).
+appId: com.furkanisikay.namazakisi
+---
+- runFlow: _acilis.yaml
+- waitForAnimationToEnd:
+    timeout: 5000
+- pressKey: Home

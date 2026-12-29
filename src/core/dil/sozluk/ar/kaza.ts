@@ -263,6 +263,8 @@ export const kaza: Sozluk['kaza'] = {
     gecersizHedef: 'يُرجى إدخال رقم صحيح (0 = بلا هدف).',
     gecersizYil: 'يُرجى إدخال سنة ميلاد صحيحة.',
     gunlukHedef: 'الهدف اليومي',
+    erkenBiter: 'أبكر بـ {sure}',
+    hedefYapin: 'اجعلوه هدفًا',
     gundeKaza: yap('', ' في اليوم', KAZA),
     belirlenmedi: 'غير محدد',
     yenidenHesaplayin: 'إعادة الحساب',

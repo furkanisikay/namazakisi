@@ -254,6 +254,8 @@ export const kaza: Sozluk['kaza'] = {
     gecersizHedef: 'បញ្ចូលលេខដែលត្រឹមត្រូវ (0 = គ្មានគោលដៅ)។',
     gecersizYil: 'បញ្ចូលឆ្នាំកំណើតដែលត្រឹមត្រូវ។',
     gunlukHedef: 'គោលដៅប្រចាំថ្ងៃ',
+    erkenBiter: 'លឿនជាង {sure}',
+    hedefYapin: 'កំណត់ជាគោលដៅ',
     gundeKaza: cogul({ other: 'សឡាតសងវិញ {n} ក្នុងមួយថ្ងៃ' }),
     belirlenmedi: 'មិនបានកំណត់',
     yenidenHesaplayin: 'គណនាឡើងវិញ',

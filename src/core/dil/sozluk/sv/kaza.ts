@@ -256,6 +256,8 @@ export const kaza: Sozluk['kaza'] = {
     gecersizHedef: 'Ange ett giltigt tal (0 = inget mål).',
     gecersizYil: 'Ange ett giltigt födelseår.',
     gunlukHedef: 'Dagligt mål',
+    erkenBiter: '{sure} tidigare',
+    hedefYapin: 'Sätt som mål',
     gundeKaza: cogul({ one: '{n} qada-bön om dagen', other: '{n} qada-böner om dagen' }),
     belirlenmedi: 'Inte angivet',
     yenidenHesaplayin: 'Beräkna om',
