@@ -441,12 +441,14 @@ TaskManager.defineTask(BILDIRIM_YENILEME_GOREVI, async () => {
         // =====================================================
         try {
             const koordinat = await arkaplandaKoordinatOku();
+            await WidgetServisi.getInstance().arkaplanHafizasiniOku();
             if (koordinat) await WidgetServisi.getInstance().vakitleriyaz(koordinat);
             await WidgetServisi.getInstance().kilinanlariYaz();
         } catch (e) {
             Logger.error('ArkaplanGorev', 'Widget tazelenemedi', e);
         }
         // Günün ayeti planı (14 gün) uygulama açılmasa da ileride kalsın (ASLA reddetmez).
+        await GununAyetiServisi.getInstance().arkaplanHafizasiniOku();
         await GununAyetiServisi.getInstance().yaz(await arkaplandaKoordinatOku().catch(() => null));
 
         // =====================================================
