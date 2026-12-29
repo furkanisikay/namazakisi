@@ -61,8 +61,13 @@ object BildirimKildimIsleyici {
      *
      * @return kuyruğa yazılamadıysa false (çağıran kendi yedeğine düşer).
      */
-    fun vakitIsle(context: Context, vakit: BildirimKildimKurallari.Vakit, zamanlama: SchedulingDelegate): Boolean {
-        if (!KildimKuyrugu.ekle(context, vakit.tarih, vakit.vakit, KildimKuyruguKurallari.KAYNAK_BILDIRIM)) {
+    fun vakitIsle(
+        context: Context,
+        vakit: BildirimKildimKurallari.Vakit,
+        zamanlama: SchedulingDelegate,
+        kaynak: String = KildimKuyruguKurallari.KAYNAK_BILDIRIM,
+    ): Boolean {
+        if (!KildimKuyrugu.ekle(context, vakit.tarih, vakit.vakit, kaynak)) {
             return false
         }
         // Gerçek alarmlar (issue #74, bekleyen + çalan) `KildimKuyrugu.ekle` içinde

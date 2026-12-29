@@ -204,6 +204,11 @@ export const DEPOLAMA_ANAHTARLARI = {
   RAMAZAN_KARTI_GORULDU: '@namaz_akisi/ramazan_karti_goruldu',
   // Sabah kartında "Kılmadım" denen vakitler (`<gün>|<vakit>,…`, yalnız son gün). Cihaza özgü, yedeklenmez.
   DUN_KILMADIM: '@namaz_akisi/dun_kilmadim',
+  // Kıldım'ın anı ve kaynağı, hatırlatmanın bildirim merkezinde durduğu süre (son 90 gün). Yedeklenmez.
+  KILDIM_IZI: '@namaz_akisi/kildim_izi',
+  HATIRLATMA_IZI: '@namaz_akisi/hatirlatma_izi',
+  /** Koçun öneri hafızası (`core/koc/oneriHafizasi`). */
+  KOC_ONERILERI: '@namaz_akisi/koc_onerileri',
   // Yatış saatine göre yatsı hatırlatması + gün sonu muhasebesi (issue #290).
   // Yedekleme beyaz listesinde (YedeklemeServisi + YedekBirlestirmeServisi).
   YATIS_HATIRLATMA_AYARLARI: 'yatis_hatirlatma_ayarlari',

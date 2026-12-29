@@ -19,6 +19,8 @@
  *   - `guncelleme`: ozellik + onbellekte bekleyen yeni surum (guncelleme penceresi).
  *   - `bildirim`: kildim + vakit girdikten 5 dk sonra HER DAKIKA hatirlatma (gunun her saatinde
  *                gercek bildirim gelsin).
+ *   - `koc*`   : son 30 gunun kaydi ve izleri bir onerinin sebebini tasir; cihaz saati onumuzdeki
+ *                pazar 08.30'a alinir (`# hazirlik: koc-ani`), `boylam` verilirse bugundur.
  *   - `butce`  : ozellik + YOGUN hatirlatmalar — bildirim siniri kartinin
  *                gorunmesi icin. Android'de kart yalniz 400+ bekleyen bildirimde
  *                cikar (iOS'ta daima). Sayi gunun saatine baglidir: muhafiz
@@ -37,7 +39,7 @@
  * yukleyemedigi icin ayrisma ancak orada yakalanir.
  */
 const { CalculationMethod, Coordinates, PrayerTimes } = require('adhan');
-const { tohumVerisi, gun } = require('./magaza-tohum-verisi');
+const { tohumVerisi, gun, GECMIS_GUN } = require('./magaza-tohum-verisi');
 
 /** Rozetlerin hepsi (`ROZET_TANIMLARI`) kazanilmis: kutlama penceresi kareyi ortmesin. */
 const BUTUN_ROZETLER = JSON.stringify(
@@ -46,7 +48,10 @@ const BUTUN_ROZETLER = JSON.stringify(
     )
 );
 
-const VARYANTLAR = ['ozellik', 'sade', 'butce', 'ses', 'esitleme', 'kildim', 'dunya', 'jakim', 'baku', 'gecmis', 'duneksik', 'yatsieksik', 'sahur', 'sehir', 'guncelleme', 'bildirim'];
+/** Kocun onerileri (`koc<oneri>`): her biri kendi sebebinin gecmisini tasir. */
+const KOC_VARYANTLARI = ['kocsabah', 'kocsesli', 'kocerken', 'kockildim', 'kockusluk', 'kockutu'];
+
+const VARYANTLAR = [...KOC_VARYANTLARI, 'ozellik', 'sade', 'butce', 'ses', 'esitleme', 'kildim', 'dunya', 'jakim', 'baku', 'gecmis', 'duneksik', 'yatsieksik', 'sahur', 'sehir', 'guncelleme', 'bildirim'];
 
 /**
  * `ses` varyantinda sabaha secilmis sesin adi. Bu UYGULAMA METNI DEGIL: kullanicinin sectigi
@@ -261,15 +266,15 @@ function suankiVakitAdi(simdi = new Date()) {
 }
 
 /**
- * Imsagi simdiden `dk` dakika sonra giren yer (iOS simulatorunde saat ileri alinamaz, yer kaydirilir).
+ * Imsagi (ya da `vakit`: adhan alan adi) simdiden `dk` dakika sonra giren yer (iOS simulatorunde saat ileri alinamaz, yer kaydirilir).
  * Doner: boylam + o yerin saatini Istanbul gibi gosteren saat dilimi.
  */
-function imsagaKalanYer(dk) {
+function imsagaKalanYer(dk, vakit = 'fajr') {
     const hedef = Date.now() + dk * 6e4;
     let en = null;
     for (let lng = -180; lng < 180; lng += 0.1) {
         for (const g of [-1, 0, 1]) {
-            const imsak = new PrayerTimes(new Coordinates(41.0082, lng), new Date(Date.now() + g * 864e5), CalculationMethod.Turkey()).fajr.getTime();
+            const imsak = new PrayerTimes(new Coordinates(41.0082, lng), new Date(Date.now() + g * 864e5), CalculationMethod.Turkey())[vakit].getTime();
             const fark = Math.abs(imsak - hedef);
             if (!en || fark < en.fark) en = { fark, lng, imsak };
         }
@@ -277,6 +282,46 @@ function imsagaKalanYer(dk) {
     // Sarmalanmaz (-11..+13): gun degisirse uygulama yanlis gunun imsagini hesaplar.
     const saat = 3 + Math.round((en.lng - 28.9784) / 15);
     return { lng: en.lng, imsak: en.imsak, dilim: `Etc/GMT${saat > 0 ? '-' : '+'}${Math.abs(saat)}` };
+}
+
+/** Onumuzdeki pazar kac gun sonra (bugun pazarsa 0). */
+const pazaraKalanGun = () => (7 - new Date().getDay()) % 7;
+
+function kocTohumu(depo, varyant, boylam) {
+    const bugundeMi = boylam !== undefined;
+    const kayma = bugundeMi ? 0 : pazaraKalanGun();
+    const tarih = (i) => gun(i - kayma);
+    const EKSIK = {
+        kocsabah: ['Sabah', [1, 3, 4, 6, 8, 11, 13]],
+        kocsesli: ['İkindi', [1, 3, 5, 8, 10]],
+        kocerken: ['Öğle', [2, 3, 5, 9, 10, 12]],
+        // Uc hafta tam olmasin, yoksa kusluk onerilir.
+        kockutu: ['Yatsı', [6]],
+    }[varyant] ?? [null, []];
+    const izler = {};
+    const hatirlatmalar = {};
+    for (let i = 1; i <= 30; i++) {
+        const kayit = { Sabah: true, 'Öğle': true, 'İkindi': true, 'Akşam': true, 'Yatsı': true };
+        if (EKSIK[1].includes(i)) delete kayit[EKSIK[0]];
+        depo[`namaz_gun_${tarih(i)}`] = JSON.stringify(kayit);
+        const g = new Date();
+        g.setDate(g.getDate() - i + kayma);
+        const v = new PrayerTimes(new Coordinates(41.0082, boylam ?? 28.9784), g, CalculationMethod.Turkey());
+        const topluMu = varyant === 'kockildim' || varyant === 'kockutu';
+        const anlar = topluMu ? Array(5).fill(v.isha.getTime() + 90 * 6e4) : [v.fajr, v.dhuhr, v.asr, v.maghrib, v.isha].map((t) => t.getTime() + 20 * 6e4);
+        izler[tarih(i)] = Object.fromEntries(Object.keys(kayit).map((ad, n) => [ad, { an: anlar[n] + n * 2000, kaynak: 'uygulama' }]));
+        if (varyant === 'kocsesli' && EKSIK[1].includes(i)) hatirlatmalar[tarih(i)] = { ikindi: { ilk: v.maghrib.getTime() - 60 * 6e4, son: v.maghrib.getTime() - 5 * 6e4 } };
+    }
+    depo[`namaz_gun_${tarih(0)}`] = JSON.stringify({ Sabah: true });
+    depo['@namaz_akisi/kildim_izi'] = JSON.stringify(izler);
+    depo['@namaz_akisi/hatirlatma_izi'] = JSON.stringify(hatirlatmalar);
+    if (varyant === 'kockutu') depo['@namaz_akisi/koc_onerileri'] = JSON.stringify({ gosterimler: { kildimDugmesi: [tarih(10)] }, kabuller: {} });
+    depo.rozet_verileri = BUTUN_ROZETLER;
+    depo.seri_durumu = JSON.stringify({ ...JSON.parse(depo.seri_durumu), sonTamGun: tarih(1), seriBaslangici: tarih(GECMIS_GUN) });
+    // Cihaz saati ileri gidince onbellek bayatlar, guncelleme penceresi kareyi orter.
+    const kontrol = new Date();
+    kontrol.setDate(kontrol.getDate() + kayma);
+    depo['@namaz_akisi/guncelleme_durumu'] = JSON.stringify({ ...JSON.parse(depo['@namaz_akisi/guncelleme_durumu']), sonKontrolZamani: kontrol.setHours(22, 0) });
 }
 
 function ozellikTohumVerisi({ varyant = 'ozellik', tema = 'acik', boylam } = {}) {
@@ -361,9 +406,10 @@ function ozellikTohumVerisi({ varyant = 'ozellik', tema = 'acik', boylam } = {})
         depo.kaza_oneri_ayarlari = JSON.stringify({ farzSonrasiOner: false });
     }
 
-    if (varyant === 'sahur' || varyant === 'sehir') {
+    const kocMu = KOC_VARYANTLARI.includes(varyant);
+    if (varyant === 'sahur' || varyant === 'sehir' || kocMu) {
         const kapali = (anahtar) => { depo[anahtar] = JSON.stringify({ ...JSON.parse(depo[anahtar]), aktif: false }); };
-        ['muhafiz_ayarlari', 'yatis_hatirlatma_ayarlari', 'camiye_git_ayarlari', 'cuma_hatirlatma_ayarlari', 'sahur_sayac_ayarlari'].forEach(kapali);
+        [...(kocMu ? [] : ['muhafiz_ayarlari']), 'yatis_hatirlatma_ayarlari', 'camiye_git_ayarlari', 'cuma_hatirlatma_ayarlari', 'sahur_sayac_ayarlari'].forEach(kapali);
         delete depo.nafile_ayarlari;
         depo.kaza_oneri_ayarlari = JSON.stringify({ farzSonrasiOner: false });
         depo.oruc_ayarlari = JSON.stringify({
@@ -373,6 +419,7 @@ function ozellikTohumVerisi({ varyant = 'ozellik', tema = 'acik', boylam } = {})
             adimlar: [cumaAdimi(60, 'birkez')],
         });
     }
+    if (kocMu) kocTohumu(depo, varyant, boylam);
     if (boylam !== undefined) {
         depo['@namaz_akisi/konum_ayarlari'] = JSON.stringify({
             ...JSON.parse(depo['@namaz_akisi/konum_ayarlari']),
@@ -589,6 +636,7 @@ module.exports = {
     ozellikTohumVerisi,
     imsagaKalanYer,
     VARYANTLAR,
+    KOC_VARYANTLARI,
     TEMALAR,
     yogunMuhafizMatrisi,
     camideyimNativeAyarlari,

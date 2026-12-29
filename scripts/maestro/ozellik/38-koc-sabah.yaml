@@ -1,0 +1,11 @@
+# tohum: kocsabah
+# hazirlik: koc-ani
+# profil: telefon
+# Koç önerisi: sabahı kaçırana alarm. Uygulama açılıp bildirimi kurar; hat saati bildirimin anına alır, bildirimi ve
+# açılan pencereyi çeker (38-kocsabah-*).
+appId: com.furkanisikay.namazakisi
+---
+- runFlow: _acilis.yaml
+- waitForAnimationToEnd:
+    timeout: 5000
+- pressKey: Home

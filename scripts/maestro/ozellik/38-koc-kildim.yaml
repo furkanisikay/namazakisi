@@ -1,0 +1,11 @@
+# tohum: kockildim
+# hazirlik: koc-ani
+# profil: telefon
+# Koç önerisi: toplu işaretleyene bildirimden Kıldım. Uygulama açılıp bildirimi kurar; hat saati bildirimin anına alır, bildirimi ve
+# açılan pencereyi çeker (38-kockildim-*).
+appId: com.furkanisikay.namazakisi
+---
+- runFlow: _acilis.yaml
+- waitForAnimationToEnd:
+    timeout: 5000
+- pressKey: Home

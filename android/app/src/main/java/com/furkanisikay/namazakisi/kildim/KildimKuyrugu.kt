@@ -58,7 +58,7 @@ object KildimKuyrugu {
     @Synchronized
     private fun kayitEkle(context: Context, tarih: String?, vakit: String?, kaynak: String): Boolean {
         val mevcut = oku(context)
-        val yeni = KildimKuyruguKurallari.ekle(mevcut, tarih, vakit, kaynak) ?: return false
+        val yeni = KildimKuyruguKurallari.ekle(mevcut, tarih, vakit, kaynak, System.currentTimeMillis()) ?: return false
         if (yeni !== mevcut) yaz(context, yeni)
         return true
     }
@@ -123,6 +123,7 @@ object KildimKuyrugu {
                 vakit = o.optString("vakit"),
                 kaynak = o.optString("kaynak", KildimKuyruguKurallari.KAYNAK_WEAR),
                 deneme = o.optInt("deneme", 0),
+                ms = o.optLong("ms", 0),
             )
         }
     } catch (_: Exception) {
@@ -138,6 +139,7 @@ object KildimKuyrugu {
                     .put("vakit", it.vakit)
                     .put("kaynak", it.kaynak)
                     .put("deneme", it.deneme)
+                    .put("ms", it.ms)
             )
         }
     }

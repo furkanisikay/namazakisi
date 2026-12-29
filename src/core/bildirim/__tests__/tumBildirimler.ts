@@ -7,6 +7,7 @@ import { aktifDil, bicim, metin } from '../../dil/aktifDil';
 import { dakikaKisa } from '../../dil/sure';
 import { kartaSigar } from '../../icerik/kartSigma';
 import { konumDegisimBildirimMetni } from '../../konum/konumDegisimBildirimi';
+import { kocMetni } from '../../koc/oneriMetni';
 import { muhafizGovdesiSec } from '../../muhafiz/muhafizGovdesi';
 import { NAFILE_ADLARI } from '../../nafile/nafileTipleri';
 import { nafileBildirimMetni } from '../../nafile/nafileMetinleri';
@@ -24,6 +25,7 @@ import {
   iftarGirdiKarti,
   iosGovdesi,
   kartResmi,
+  kocKarti,
   konumKarti,
   sahurBittiKarti,
   sahurTeheccuduKarti,
@@ -121,6 +123,10 @@ export function tumBildirimler(): OrnekBildirim[] {
   const iki = gunSonuIcerigi('2026-12-24', ['imsak', 'ogle', 'ikindi']);
   ekle('gun-sonu', iki.baslik, iki.govde, gunSonuKarti(iki.baslik, 25));
   ekle('gece-sorusu', metin().bildirim.geceSorusu.baslik, metin().bildirim.yatis.tekSuruyor, geceSorusuKarti());
+  for (const [id, vakit] of [['sabahAlarmi', 'imsak'], ['sesliOkuma', 'yatsi'], ['erkenHatirlatma', 'ikindi'], ['kildimDugmesi', 'ogle'], ['kusluk', 'kusluk']] as const) {
+    const m = kocMetni(id, vakit === 'kusluk' ? undefined : vakit);
+    ekle(`koc-${id}`, m.baslik, m.govde, kocKarti({ ...m, vakit, an: t(18, 48).getTime() }));
+  }
   const s = metin().sayac;
   ekle('iftar', s.iftar.girdiBaslik, s.iftar.girdiUzun, iftarGirdiKarti(t(17, 47).getTime()));
   ekle('oruc-basladi', s.sahur.girdiBaslik, s.sahur.girdiUzun, sahurBittiKarti(t(6, 48).getTime()));

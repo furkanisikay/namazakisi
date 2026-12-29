@@ -68,7 +68,7 @@ describe('Sabah sorusu', () => {
         await act(async () => {
             fireEvent.press(e.getByTestId('dun-eksik-kildim'));
         });
-        expect(mockKayitYaz).toHaveBeenCalledWith({ tarih: DUN, namazAdi: NamazAdi.Yatsi, tamamlandi: true });
+        expect(mockKayitYaz).toHaveBeenCalledWith({ tarih: DUN, namazAdi: NamazAdi.Yatsi, tamamlandi: true, kaynak: 'dun' });
         await waitFor(() => expect(e.getByText('Dün: beş vakit tamam')).toBeTruthy());
         await waitFor(() => expect(mockTemizle).toHaveBeenCalledWith('yatsi', DUN));
         e.unmount();

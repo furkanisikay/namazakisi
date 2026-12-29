@@ -18,6 +18,13 @@ class KildimKuyruguKurallariTest {
     }
 
     @Test
+    fun ilkBasisAniKorunur() {
+        val l1 = k.ekle(emptyList(), "2026-10-13", "ogle", k.KAYNAK_WIDGET, 1000)!!
+        val l2 = k.ekle(l1, "2026-10-13", "ogle", k.KAYNAK_WEAR, 5000)!!
+        assertEquals(1000L, k.basarisiz(l2, "2026-10-13_ogle").single().ms)
+    }
+
+    @Test
     fun sayacKaynagiKabulEdilir() {
         // Öne çıkarılmış vakit sayacındaki "Kıldım" (issue #282) — kaynak tanıda ayrı görünür.
         val l = k.ekle(emptyList(), "2026-10-13", "ikindi", k.KAYNAK_SAYAC)!!

@@ -62,14 +62,16 @@ object MuhafizAlarmEylemleri {
         }
         val vakit = BildirimKildimKurallari.vakitCoz(yuk.kimlik) ?: return
         val islendi = try {
-            BildirimKildimIsleyici.vakitIsle(context, vakit, ExpoSchedulingDelegate(context))
+            BildirimKildimIsleyici.vakitIsle(
+                context, vakit, ExpoSchedulingDelegate(context), KildimKuyruguKurallari.KAYNAK_ALARM,
+            )
         } catch (e: Exception) {
             Log.w(TAG, "Kildim native islenemedi", e)
             false
         }
         if (!islendi) {
             // Yedek: en azından kayıt kuyruğa düşsün; plan JS'in sonraki turunda temizlenir.
-            if (KildimKuyrugu.ekle(context, vakit.tarih, vakit.vakit, KildimKuyruguKurallari.KAYNAK_BILDIRIM)) {
+            if (KildimKuyrugu.ekle(context, vakit.tarih, vakit.vakit, KildimKuyruguKurallari.KAYNAK_ALARM)) {
                 KildimKuyrugu.jsUyandir(context)
             }
         }

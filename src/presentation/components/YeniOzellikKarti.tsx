@@ -7,7 +7,9 @@ import type { YeniOzellik } from '../../core/constants/YeniOzellikler';
 import { useMetin } from '../hooks/useMetin';
 
 interface YeniOzellikKartiProps {
-    ozellik: YeniOzellik;
+    ozellik: Pick<YeniOzellik, 'baslik' | 'aciklama' | 'ikon' | 'ctaEtiketi'>;
+    /** Verilirse "yeni eklendi" yerine bu etiket yazar (koçun "Size göre" kartı). */
+    rozet?: string;
     /** CTA / karta dokunma → özelliği aç (görüldü işaretlenir) */
     onAc: () => void;
     /** X → kartı kapat (rozet kalır) */
@@ -18,7 +20,7 @@ interface YeniOzellikKartiProps {
  * Ayarlar ekranının üstünde görünen, kapatılabilir tanıtım kartı.
  * Çekirdek akışa (anasayfa/vakit) dokunmaz; yalnızca Ayarlar'a girince görünür.
  */
-export const YeniOzellikKarti: React.FC<YeniOzellikKartiProps> = ({ ozellik, onAc, onKapat }) => {
+export const YeniOzellikKarti: React.FC<YeniOzellikKartiProps> = ({ ozellik, rozet, onAc, onKapat }) => {
     const renkler = useRenkler();
     const metinler = useMetin();
     const m = metinler.genel.yeniOzellik;
@@ -55,11 +57,11 @@ export const YeniOzellikKarti: React.FC<YeniOzellikKartiProps> = ({ ozellik, onA
                         style={{ backgroundColor: renkler.birincil }}
                     >
                         <Text style={{ color: renkler.birincilMetin, fontSize: 10, fontWeight: '700', letterSpacing: 0.3 }}>
-                            {m.rozet}
+                            {rozet ?? m.rozet}
                         </Text>
                     </View>
                     <Text className="text-xs font-semibold" style={{ color: renkler.birincil }}>
-                        {m.eklendi}
+                        {rozet ? null : m.eklendi}
                     </Text>
                     <TouchableOpacity
                         onPress={onKapat}
@@ -96,7 +98,7 @@ export const YeniOzellikKarti: React.FC<YeniOzellikKartiProps> = ({ ozellik, onA
                     activeOpacity={0.85}
                     accessibilityRole="button"
                 >
-                    <YonluIkon name="arrow-right" size={13} color={renkler.birincilMetin} style={{ marginRight: 8 }} />
+                    {rozet ? null : <YonluIkon name="arrow-right" size={13} color={renkler.birincilMetin} style={{ marginRight: 8 }} />}
                     <Text className="text-sm font-semibold" style={{ color: renkler.birincilMetin }}>
                         {ozellik.ctaEtiketi ?? m.incele}
                     </Text>
