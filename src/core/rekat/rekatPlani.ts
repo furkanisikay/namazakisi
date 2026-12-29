@@ -8,7 +8,8 @@ import { bicim, metin, aktifRakamSistemi } from '../dil/aktifDil';
 import { rakamlariCevir } from '../dil/rakam';
 import type { KildimIzDefteri } from '../kildim/kildimIzi';
 import { gunEkle } from '../utils/TarihYardimcisi';
-import { aliskanligiBul, aliskanlikDakikasi, aliskanlikPenceresi, type Aliskanlik, type VakitAraligi } from './aliskanlik';
+import { aliskanligiBul, type Aliskanlik, type VakitAraligi } from '../koc/aliskanlik';
+import { aliskanlikDakikasi, aliskanlikPenceresi } from './aliskanlik';
 import { etkinVakitAyari, VAKIT_NAMAZLARI, type RekatAyarlari, type RekatVakti } from './rekatAyarlari';
 
 export type { RekatVakti } from './rekatAyarlari';

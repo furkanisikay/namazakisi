@@ -256,6 +256,8 @@ export const kaza: Sozluk['kaza'] = {
     gecersizHedef: 'Wandiika ennamba entuufu (0 = tewali kigendererwa).',
     gecersizYil: 'Wandiika omwaka gw’okuzaalibwa omutuufu.',
     gunlukHedef: 'Ekigendererwa kya buli lunaku',
+    erkenBiter: '{sure} nga bukyali',
+    hedefYapin: 'Mukifuule ekigendererwa',
     gundeKaza: cogul({ one: 'Qadha {n} buli lunaku', other: 'Qadha {n} buli lunaku' }),
     belirlenmedi: 'Tekiteereddwawo',
     yenidenHesaplayin: 'Ddamu obale',

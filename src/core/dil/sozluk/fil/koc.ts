@@ -23,6 +23,29 @@ export const koc = {
     kur: 'Agahan',
     takvim: 'Ayon sa kalendaryo ko',
   },
+  gunKisaliyor: {
+    bildirimBaslik: '{vakit}: mas maaga nang natatapos',
+    bildirimGovde: '{gun}: matatapos ang oras nang {saat}.',
+    alisilan: 'Karaniwan kayong nagdarasal bandang {saat}.',
+  },
+  erkenYatsi: {
+    bildirimBaslik: 'Maagang Isha, madaling Fajr',
+    bildirimGovde: 'Pagkatapos ng maagang gabi, mas madalas mong naaabutan ang Fajr.',
+    satir: 'Pagkatapos ng maagang Isha, naabutan ninyo ang Fajr nang {sabah} sa {gece} gabi.',
+    gec: 'Pagkatapos ng huling Isha: {gecSabah} sa {gecGece}.',
+    ek: 'Gabi-gabi nang {saat}. Hindi darating kung nakapagdasal na.',
+  },
+  bayramSonrasi: {
+    bildirimBaslik: 'Panatilihin ang iyong mga umaga',
+    bildirimGovde: 'Tapos na ang suhoor. Ako ang gigising sa iyo bukas.',
+  },
+  yoklama: {
+    bildirimBaslik: 'Hinihintay ka ng {vakit}',
+    kalan: '{sure} na lang.',
+    alisilan: 'Karaniwan kang nagdarasal bandang {saat}.',
+    ayar: 'Kung lumipas ang nakasanayan kong oras',
+    ayarOzet: 'Mas maagang darating ang unang paalala ng dasal na iyon',
+  },
   kildimDugmesi: {
     bildirimBaslik: 'Hindi kailangang buksan ang app',
     bildirimGovde: 'Pagkadasal mo, pindutin mo ako nang matagal.',

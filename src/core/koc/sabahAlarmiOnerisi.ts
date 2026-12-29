@@ -57,7 +57,7 @@ export function sabahAlarmiOnerisi(g: {
     kilinanlar: KilinanGunler;
     ozelGundeMi: (gun: string) => boolean;
     hafiza: KocOneriHafizasi;
-}): SabahAlarmiOnerisi | null {
+}, sebepVarMi: (aksam: string) => boolean = (aksam) => isaretsizGunler({ vakit: 'imsak', sonGun: aksam, ...g }).length >= SABAH_ESIGI): SabahAlarmiOnerisi | null {
     const { koordinat, simdi, muhafiz } = g;
     if (!muhafiz?.aktif) return null;
     const vakitler = muhafizVakitleriniHesapla(koordinat, simdi, { yarininImsagi: true });
@@ -75,7 +75,7 @@ export function sabahAlarmiOnerisi(g: {
     const anMs = Math.min(yatsidanSonra, sinirMs - SINIRDAN_ONCE_MS);
     if (anMs <= simdi.getTime()) return null;
 
-    if (isaretsizGunler({ vakit: 'imsak', sonGun: aksam, ...g }).length < SABAH_ESIGI) return null;
+    if (!sebepVarMi(aksam)) return null;
     // Alarmın saati bildirimin gittiği andan bakılarak bulunur: bu sabahın alarmı artık geçmiştir.
     const alarm = ilkSabahAlarmi(muhafiz.matris, koordinat, new Date(anMs));
     return alarm && alarm.gun === yarin.tarih ? { ...alarm, an: new Date(anMs), aksam, imsak: yarin.giris } : null;

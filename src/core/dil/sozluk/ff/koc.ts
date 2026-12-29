@@ -23,6 +23,29 @@ export const koc = {
     kur: 'Ardinee',
     takvim: 'E fawaade e kalandiriyee am',
   },
+  gunKisaliyor: {
+    bildirimBaslik: '{vakit} jooni ɗon gasa law',
+    bildirimGovde: '{gun}: waktu gasata {saat}.',
+    alisilan: 'Ko ɓuri heewde oɗon juula e {saat}.',
+  },
+  erkenYatsi: {
+    bildirimBaslik: 'Geeƴe law, Subaka newii',
+    bildirimGovde: 'Caggal jemmaaji law, aɗa heɓa Subaka ko ɓuri.',
+    satir: 'Caggal jemmaaji {gece} Geeƴe law, on pinii Subaka laabi {sabah}.',
+    gec: 'Caggal Geeƴe leeltuɗe: {gecSabah} e {gecGece}.',
+    ek: 'Kala kikiiɗe {saat}. So on juulii, waraani.',
+  },
+  bayramSonrasi: {
+    bildirimBaslik: 'Yo subakaaji keddo e maa',
+    bildirimGovde: 'Suhuur gasii, jaango mi finnete.',
+  },
+  yoklama: {
+    bildirimBaslik: '{vakit} ina fade',
+    kalan: 'Heddii {sure}.',
+    alisilan: 'Ko ɓuri heewde aɗa juula e {saat}.',
+    ayar: 'So waktu am goowaaɗo yawtii',
+    ayarOzet: 'Siftinorde adannde juulde nde ara law',
+  },
   kildimDugmesi: {
     bildirimBaslik: 'Haajaaka udditde app o',
     bildirimGovde: 'So a juulii, ñoƴƴam juuta.',

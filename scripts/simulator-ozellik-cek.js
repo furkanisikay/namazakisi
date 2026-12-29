@@ -23,7 +23,7 @@ const os = require('os');
 const path = require('path');
 const { m, sablon } = require('./sozlukKaliplari');
 const { idbOlustur } = require('./simulator-idb');
-const { imsagaKalanYer } = require('./ozellik-tohum-verisi');
+const { imsagaKalanYer, kocCikisi } = require('./ozellik-tohum-verisi');
 
 const cikis = process.argv[2];
 const arg = (ad) => {
@@ -136,13 +136,14 @@ async function merkezdeAc(kalip) {
     return true;
 }
 
-/** Bildirim seridi dusene kadar bakar. */
-async function bildirimiBekle(kalip, sureMs, ad) {
+/** Bildirim seridi dusene kadar bakar; `kareAdi` verilirse seridin goruldugu kare saklanir (serit 5 sn durur, yeniden cekilemez). */
+async function bildirimiBekle(kalip, sureMs, ad, kareAdi) {
     const son = Date.now() + sureMs;
     while (Date.now() < son) {
         const yer = yaziBul(kalip);
         if (yer) {
             console.log(`  bildirim dustu: ${ad} @ ${yer}`);
+            if (kareAdi) fs.copyFileSync(path.join(cikis, 'agac', 'yazi.png'), path.join(cikis, `${kareAdi}.png`));
             return yer;
         }
         await bekle(500);
@@ -275,19 +276,43 @@ async function sahurdaAc(dk) {
             cek('38-koc-sesli-kuruldu');
         }
         // Simulatorun saati ileri alinamaz: aksam bildirimi elle dusurulur, pencere gercektir.
-        await temizAcilis('kocsabah', ['--boylam', '28.9784']);
+        const cikisAni = kocCikisi();
+        const cikisYazisi = cikisAni.toLocaleString('tr-TR', { weekday: 'long', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Istanbul' });
+        const [cikisGunu, cikisSaati] = cikisYazisi.split(' ');
+        const alisilan = Math.ceil((cikisAni.getTime() + 60000) / 300000) * 300000;
+        const alisilanSaati = new Date(alisilan).toLocaleString('tr-TR', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Istanbul' });
+        // Dort oneri de aksam gelir; durum cubugu o saati gosterir.
+        s.simctl('status_bar', UDID || 'booted', 'override', '--time', '20:30');
+        for (const [ad, title, body, veri] of [
+            ['sabah', 'Yarın seni ben kaldırayım mı?', 'Dokun, alarmın kurulsun.', { oneri: 'sabahAlarmi', vakit: 'imsak' }],
+            ['bayram', 'Sabahlar sende kalsın', 'Sahur bitti, yarın seni ben kaldırayım.', { oneri: 'bayramSonrasi', vakit: 'imsak' }],
+            ['gun', 'İkindi artık daha erken bitiyor', `${cikisGunu} vaktin sonu ${cikisSaati}. Genelde ${alisilanSaati} gibi kılıyorsun.`, { oneri: 'gunKisaliyor', vakit: 'ikindi', ek: { cikis: cikisAni.getTime(), alisilan } }],
+            ['yatsi', 'Yatsı erken, sabah kolay', 'Erken kıldığın gecelerin sabahı daha dolu.', { oneri: 'erkenYatsi', vakit: 'yatsi', ek: { esikDk: 1380, gece: 17, sabah: 16, gecGece: 12, gecSabah: 0 } }],
+        ]) {
+            await temizAcilis('kocsabah', ['--boylam', '28.9784']);
+            s.idb('ui', 'button', 'HOME');
+            await bekle(2000);
+            const yuk = path.join(cikis, 'agac', `koc-${ad}.json`);
+            fs.writeFileSync(yuk, JSON.stringify({ aps: { alert: { title, body }, sound: 'default' }, body: { tip: 'koc_oneri', ...veri } }));
+            const kalip = new RegExp(title.replace('?', '\\?'), 'i');
+            // Serit dokunustan once kalkabilir; pencere acilana kadar bildirim yeniden dusurulur.
+            for (let deneme = 0; deneme < 3; deneme++) {
+                s.simctl('push', UDID || 'booted', BUNDLE, yuk);
+                const yer = await bildirimiBekle(kalip, 30000, `koc ${ad}`, `38-koc-${ad}-serit`);
+                if (yer) s.idb('ui', 'tap', ...yer);
+                await bekle(9000);
+                if (bul(await agac(`koc-${ad}-pencere`), /koc-birincil/)) break;
+                s.idb('ui', 'button', 'HOME');
+                await bekle(2000);
+            }
+            cek(`38-koc-${ad}-pencere`);
+        }
+        s.simctl('status_bar', UDID || 'booted', 'clear');
+        // Yoklama gercektir: ogle 39 dk once giren yerde bildirim 42. dakikada duser.
+        await temizAcilis('kocyoklama', ['--boylam', String(imsagaKalanYer(-39, 'dhuhr').lng)]);
+        await bekle(5000);
         s.idb('ui', 'button', 'HOME');
-        await bekle(2000);
-        const yuk = path.join(cikis, 'agac', 'koc-sabah.json');
-        fs.writeFileSync(yuk, JSON.stringify({
-            aps: { alert: { title: 'Yarın seni ben kaldırayım mı?', body: 'Dokun, alarmın kurulsun.' }, sound: 'default' },
-            body: { tip: 'koc_oneri', oneri: 'sabahAlarmi', vakit: 'imsak' },
-        }));
-        s.simctl('push', UDID || 'booted', BUNDLE, yuk);
-        const sabah = await bildirimiBekle(/seni ben/i, 30000, 'koc sabah');
-        if (sabah) s.idb('ui', 'tap', ...sabah);
-        await bekle(9000);
-        cek('38-koc-sabah-pencere');
+        await bildirimiBekle(/seni bekliyor/i, 6 * 60000, 'koc yoklama', '38-koc-yoklama-serit');
         await temizAcilis('kockutu', ['--boylam', '28.9784']);
         await ayarlaraGit();
         cek('38-koc-kutu');
@@ -486,6 +511,7 @@ async function sahurdaAc(dk) {
         const a = await agac('kaza-oncesi');
         if (!(await dokun(a, SEKME('Kaza'), 'kaza sekmesi', { bekle: 3000 }))) return;
         cek('19-kaza');
+        if (await dokun(await agac('kaza-hedef'), /kaza-hedef-ekle/, 'kaza hedef', { bekle: 2500 })) cek('19-kaza-hedef');
         // "Her farzla bir kaza" Dalga 4'ten beri kokte degil: Diger > Kaza ayarlari.
         if (!(await dokun(await agac('kaza-diger'), new RegExp(`^${sablon('Diğer: hedef, geçmiş, ayarlar')}`, 'i'), 'kaza diger menusu', { bekle: 2000 }))) return;
         if (!(await dokun(await agac('kaza-diger-acik'), new RegExp(`^${m('Kaza ayarları')}`, 'i'), 'kaza ayarlari', { bekle: 3000 }))) return;

@@ -23,6 +23,29 @@ export const koc = {
     kur: 'Ертерек қойыңыз',
     takvim: 'Күнтізбеме қарай реттеңіз',
   },
+  gunKisaliyor: {
+    bildirimBaslik: '{vakit} енді ертерек шығады',
+    bildirimGovde: '{gun}: уақыт соңы {saat}.',
+    alisilan: 'Әдетте {saat} шамасында оқисыз.',
+  },
+  erkenYatsi: {
+    bildirimBaslik: 'Құптан ерте, таң оңай',
+    bildirimGovde: 'Ерте оқыған түндеріңнен кейін таңға жиі тұрасың.',
+    satir: 'Құптанды ерте оқыған {gece} түннен кейін таңға {sabah} рет тұрдыңыз.',
+    gec: 'Кеш оқыған {gecGece} түннен кейін {gecSabah} рет.',
+    ek: 'Әр кеш {saat}. Оқыған болсаңыз, келмейді.',
+  },
+  bayramSonrasi: {
+    bildirimBaslik: 'Таңдарың өзіңде қалсын',
+    bildirimGovde: 'Сәресі бітті, ертең сені мен оятайын.',
+  },
+  yoklama: {
+    bildirimBaslik: '{vakit} сені күтіп тұр',
+    kalan: 'Шығуына {sure} бар.',
+    alisilan: 'Әдетте {saat} шамасында оқисың.',
+    ayar: 'Үйренген уақытым өтсе',
+    ayarOzet: 'Сол намаздың алғашқы ескертуі ерте келеді',
+  },
   kildimDugmesi: {
     bildirimBaslik: 'Қолданбаны ашудың қажеті жоқ',
     bildirimGovde: 'Намазды оқыған соң мені басып тұр.',

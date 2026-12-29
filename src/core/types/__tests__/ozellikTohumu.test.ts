@@ -13,7 +13,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { camideyimAyarlariniNormalize } from '../../cami/camideyimAyarlari';
 import { orucAyarlariniNormalize } from '../../oruc/orucAyarlari';
 import { DEPOLAMA_ANAHTARLARI, NamazAdi } from '../../constants/UygulamaSabitleri';
-import { aliskanligiBul } from '../../rekat/aliskanlik';
+import { aliskanligiBul } from '../../koc/aliskanlik';
 import { rekatAyarlariniNormalize } from '../../rekat/rekatAyarlari';
 import { gunVakitleriniHesapla } from '../../nafile/gunVakitleri';
 import { bugunuAl } from '../../utils/TarihYardimcisi';
@@ -30,7 +30,8 @@ import {
     type MatrisKaynagi,
 } from '../../muhafiz/motorAdaptoru';
 import { MUHAFIZ_VAKITLERI, type MuhafizMatrisi } from '../../muhafiz/matrisTipleri';
-import { muhafizTeslimPlaniOlustur, muhafizVakitleriniHesapla } from '../../muhafiz/muhafizTeslimPlani';
+import { muhafizTeslimPlaniOlustur, muhafizVakitleriniHesapla, vakitTeslimAdaylari } from '../../muhafiz/muhafizTeslimPlani';
+import { yoklamaBul } from '../../koc/yoklama';
 
 import { muhafizDurumunuOku } from '../../../data/local/LocalMuhafizOkuyucu';
 import { hafizayiCoz } from '../../koc/oneriHafizasi';
@@ -38,7 +39,7 @@ import { kocOnerisiSec, kutuOnerilirMi, type KocOneriGirdisi } from '../../koc/o
 import type { VakitAdi } from '..';
 import { tarihiISOFormatinaCevir } from '../../utils/TarihYardimcisi';
 
-const { ozellikTohumVerisi, VARYANTLAR, KOC_VARYANTLARI } = require('../../../../scripts/ozellik-tohum-verisi');
+const { ozellikTohumVerisi, VARYANTLAR, KOC_VARYANTLARI, kocGunu, kocYoklamaAni } = require('../../../../scripts/ozellik-tohum-verisi');
 const { tohumVerisi } = require('../../../../scripts/magaza-tohum-verisi');
 
 const yaz = async (depo: Record<string, string>) => {
@@ -285,6 +286,7 @@ describe('ozellik turu tohumu — koçun önerileri', () => {
             platform: 'android', koordinat, simdi, kilinanlar, muhafiz,
             alarmVar: true,
             kuslukAcik: false,
+            yatisAcik: false,
             kildimIzleri: oku(DEPOLAMA_ANAHTARLARI.KILDIM_IZI),
             hatirlatmaIzleri: oku(DEPOLAMA_ANAHTARLARI.HATIRLATMA_IZI),
             ozelGundeMi: () => false,
@@ -294,14 +296,24 @@ describe('ozellik turu tohumu — koçun önerileri', () => {
 
     it.each(['2026-12-28T09:00:00Z', '2027-01-02T20:00:00Z', '2027-01-03T06:00:00Z'])('%s: pazar sabahı her tohum kendi önerisini üretir', async (an) => {
         jest.useFakeTimers({ doNotFake: ['nextTick', 'setImmediate', 'setTimeout'] }).setSystemTime(new Date(an));
-        const pazar = new Date();
-        pazar.setDate(pazar.getDate() + ((7 - pazar.getDay()) % 7));
-        pazar.setUTCHours(5, 30, 0, 0);
+        const sabahi = (v: string) => {
+            const g: Date = kocGunu(v);
+            g.setUTCHours(5, 30, 0, 0);
+            return g;
+        };
+        const pazar = sabahi('kocsabah');
         const bulunan: Record<string, string | null> = {};
-        for (const v of KOC_VARYANTLARI) bulunan[v] = kocOnerisiSec((await sec(v))(pazar))?.id ?? null;
+        for (const v of KOC_VARYANTLARI) bulunan[v] = kocOnerisiSec((await sec(v))(sabahi(v)))?.id ?? null;
         expect(bulunan).toEqual({
             kocsabah: 'sabahAlarmi', kocsesli: 'sesliOkuma', kocerken: 'erkenHatirlatma', kockildim: 'kildimDugmesi', kockusluk: 'kusluk', kockutu: null,
+            kocgun: 'gunKisaliyor', kocyatsi: 'erkenYatsi', kocbayram: 'bayramSonrasi', kocyoklama: 'kusluk',
         });
+        // Yoklama: bildirimin anı tohumun söylediği andır ve ilk hatırlatmanın yerine geçer.
+        const y = (await sec('kocyoklama'))(pazar);
+        const ogle = muhafizVakitleriniHesapla(y.koordinat, pazar).find((v) => v.vakit === 'ogle')!;
+        const yoklama = yoklamaBul(y.kildimIzleri, ogle, y.koordinat)!;
+        expect(Math.abs(yoklama.an - kocYoklamaAni())).toBeLessThan(2 * 60_000);
+        expect(vakitTeslimAdaylari(y.muhafiz!.matris, ogle, ogle.giris, undefined, undefined, null, yoklama)[0].alisilan).toBeDefined();
         const bugun = tarihiISOFormatinaCevir(pazar);
         expect(kutuOnerilirMi({ ...(await sec('kockutu'))(pazar), bugun })).toBe(true);
     });

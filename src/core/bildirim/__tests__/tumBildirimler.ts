@@ -123,8 +123,8 @@ export function tumBildirimler(): OrnekBildirim[] {
   const iki = gunSonuIcerigi('2026-12-24', ['imsak', 'ogle', 'ikindi']);
   ekle('gun-sonu', iki.baslik, iki.govde, gunSonuKarti(iki.baslik, 25));
   ekle('gece-sorusu', metin().bildirim.geceSorusu.baslik, metin().bildirim.yatis.tekSuruyor, geceSorusuKarti());
-  for (const [id, vakit] of [['sabahAlarmi', 'imsak'], ['sesliOkuma', 'yatsi'], ['erkenHatirlatma', 'ikindi'], ['kildimDugmesi', 'ogle'], ['kusluk', 'kusluk']] as const) {
-    const m = kocMetni(id, vakit === 'kusluk' ? undefined : vakit);
+  for (const [id, vakit] of [['sabahAlarmi', 'imsak'], ['sesliOkuma', 'yatsi'], ['erkenHatirlatma', 'ikindi'], ['gunKisaliyor', 'ikindi'], ['erkenYatsi', 'yatsi'], ['bayramSonrasi', 'imsak'], ['kildimDugmesi', 'ogle'], ['kusluk', 'kusluk']] as const) {
+    const m = kocMetni(id, vakit === 'kusluk' ? undefined : vakit, { cikis: t(18, 10).getTime() });
     ekle(`koc-${id}`, m.baslik, m.govde, kocKarti({ ...m, vakit, an: t(18, 48).getTime() }));
   }
   const s = metin().sayac;

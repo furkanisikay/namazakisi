@@ -92,7 +92,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
     {
         id: 'rekat-sayma',
         platformlar: ['android', 'ios'],
-        surum: '0.94.0',
+        surum: '0.95.0',
         tarih: '2026-12-29',
         baslik: 'Kaçıncı rekâttasınız, telefonunuz titreşimle söylesin',
         aciklama: 'Telefon cebinizdeyken her rekâtta o rekâtın sayısı kadar titrer. Namaz bitince kapanır, vaktiniz kılındı olarak işaretlenir.',
@@ -109,6 +109,27 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
             'Bildirim panelindeki kısayollardan tek dokunuşla başlatabilirsiniz',
         ],
     },
+    {
+        id: 'koc-onerileri',
+        platformlar: ['android', 'ios'],
+        surum: '0.94.0',
+        tarih: '2026-12-29',
+        baslik: 'Vakit kaçınca size göre bir yol önerir',
+        aciklama:
+            'İşaretlerinize bakar, işinize yarayacak bir özellik varsa haftada en çok bir kez önerir.',
+        ikon: 'lightbulb',
+        kartGoster: true,
+        detaylar: [
+            'Sabah namazı sık kaçıyorsa alarm, hatırlatma duyulmuyorsa sesli okuma önerir',
+            'Alıştığınız saat işaretsiz geçerse o vaktin ilk hatırlatması öne gelir',
+            'Günler kısalınca hatırlatmayı öne almayı, Ramazan bitince sabah alarmını önerir',
+            'Yatsıyı erken kıldığınız gecelerin sabahı daha doluysa yatmadan hatırlatmayı önerir',
+            'Kaza Defteri’nde biteceği günü ve günde biraz fazla kılmanın ne kazandırdığını görürsünüz',
+            'Önerilen özelliği tek dokunuşla açar, aynı yerden geri alırsınız',
+            '"Gerek yok" derseniz bir ay sormaz, ikinci kez derseniz o öneri bir daha gelmez',
+            'Öneriler için kullanılan kayıtlar telefonunuzdan çıkmaz',
+        ],
+    },
     // Dünya kutuları: ayrı widget'lardır; ekli kutular ve ana sayfa değişmez.
     {
         id: 'dunya-kutusu',
@@ -122,23 +143,6 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
             'Geniş ve büyük boyda "Kıldım" düğmesi de vardır. Telefonunuzun ana ekranına uzun basın, kutu ekleme bölümünde Namaz Akışı\'nı seçip size uyan boyu ekleyin.',
         ikon: 'globe-asia',
         kartGoster: true,
-    },
-    {
-        id: 'koc-onerileri',
-        platformlar: ['android', 'ios'],
-        surum: '0.92.0',
-        tarih: '2026-12-29',
-        baslik: 'Vakit kaçınca size göre bir yol önerir',
-        aciklama:
-            'Hangi vaktin neden kaçtığına bakar, işinize yarayacak bir özellik varsa haftada en çok bir kez önerir.',
-        ikon: 'lightbulb',
-        kartGoster: true,
-        detaylar: [
-            'Sabah namazı sık kaçıyorsa alarm, hatırlatma duyulmuyorsa sesli okuma önerir',
-            'Önerilen özelliği tek dokunuşla açar, aynı yerden geri alırsınız',
-            '"Gerek yok" derseniz bir ay sormaz, ikinci kez derseniz o öneri bir daha gelmez',
-            'Öneriler için kullanılan kayıtlar telefonunuzdan çıkmaz',
-        ],
     },
     {
         id: 'yaninda-anlar',

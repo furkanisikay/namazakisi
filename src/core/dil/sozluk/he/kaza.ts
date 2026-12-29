@@ -250,6 +250,8 @@ export const kaza: Sozluk['kaza'] = {
     gecersizHedef: 'הזינו מספר תקין (0 = בלי יעד).',
     gecersizYil: 'הזינו שנת לידה תקינה.',
     gunlukHedef: 'יעד יומי',
+    erkenBiter: '{sure} מוקדם יותר',
+    hedefYapin: 'הגדירו כיעד',
     gundeKaza: cogul({ one: 'השלמה אחת ביום', two: '{n} השלמות ביום', other: '{n} השלמות ביום' }),
     belirlenmedi: 'לא נקבע',
     yenidenHesaplayin: 'חישוב מחדש',

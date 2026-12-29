@@ -1,0 +1,11 @@
+# tohum: kocbayram
+# hazirlik: koc-ani
+# profil: telefon
+# Koç: Ramazan Bayramı'nın son akşamı sabah alarmı. Uygulama açılıp bildirimi kurar; hat saati bildirimin anına alır, bildirimi ve
+# açılan pencereyi çeker (38-kocbayram-*).
+appId: com.furkanisikay.namazakisi
+---
+- runFlow: _acilis.yaml
+- waitForAnimationToEnd:
+    timeout: 5000
+- pressKey: Home

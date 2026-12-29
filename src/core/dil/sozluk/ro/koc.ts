@@ -23,6 +23,29 @@ export const koc = {
     kur: 'Devansați',
     takvim: 'Potriviți după calendarul meu',
   },
+  gunKisaliyor: {
+    bildirimBaslik: '{vakit} se încheie acum mai devreme',
+    bildirimGovde: '{gun}: timpul se încheie la {saat}.',
+    alisilan: 'De obicei vă rugați pe la {saat}.',
+  },
+  erkenYatsi: {
+    bildirimBaslik: 'Ișa devreme, Fajr ușor',
+    bildirimGovde: 'După nopțile începute devreme prinzi mai des Fajr.',
+    satir: 'Fajr după Ișa devreme: {sabah} din {gece} nopți.',
+    gec: 'După Ișa târzie: {gecSabah} din {gecGece}.',
+    ek: 'În fiecare seară la {saat}. Nu vine dacă v-ați rugat.',
+  },
+  bayramSonrasi: {
+    bildirimBaslik: 'Păstrează-ți diminețile',
+    bildirimGovde: 'Suhurul s-a terminat. Mâine te trezesc eu.',
+  },
+  yoklama: {
+    bildirimBaslik: '{vakit} te așteaptă',
+    kalan: 'Mai sunt {sure}.',
+    alisilan: 'De obicei te rogi pe la {saat}.',
+    ayar: 'Dacă trece ora mea obișnuită',
+    ayarOzet: 'Primul memento al acelei rugăciuni vine mai devreme',
+  },
   kildimDugmesi: {
     bildirimBaslik: 'Nu trebuie să deschizi aplicația',
     bildirimGovde: 'După rugăciune, ține apăsat pe mine.',

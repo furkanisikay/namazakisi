@@ -1,7 +1,8 @@
 /**
  * Koçun önerileri. `bildirimBaslik` ve `bildirimGovde` "sen", gerisi "siz" dilindedir.
  * `{vakit}` = vakit adı (yalın), `{ad}` = kuşluğun adı, `{kildim}` = "Kıldım" düğmesi,
- * `{gun}` = Bugün / Yarın, `{saat}` = 07:35, `{sure}` = "50 dk".
+ * `{gun}` = Bugün / Yarın (`gunKisaliyor`: gün adı), `{saat}` = 07:35, `{sure}` = "50 dk".
+ * `erkenYatsi`: `{gece}` ve `{sabah}` sayıdır (9 ve 8); `{gecGece}` / `{gecSabah}` geç kılınan geceler.
  */
 export const koc = {
   gerekYok: 'Gerek yok',
@@ -27,6 +28,30 @@ export const koc = {
     satir: 'Vaktin sonunu beklemez, vakit girince gelir.',
     kur: 'Öne alın',
     takvim: 'Takvimime göre ayarlayın',
+  },
+  gunKisaliyor: {
+    bildirimBaslik: '{vakit} artık daha erken bitiyor',
+    bildirimGovde: '{gun} vaktin sonu {saat}.',
+    alisilan: 'Genelde {saat} gibi kılıyorsunuz.',
+  },
+  erkenYatsi: {
+    bildirimBaslik: 'Yatsı erken, sabah kolay',
+    bildirimGovde: 'Erken kıldığın gecelerin sabahı daha dolu.',
+    satir: 'Erken kıldığınız {gece} gecenin sabahında {sabah} kez kalktınız.',
+    gec: 'Geç kıldığınız {gecGece} gecede {gecSabah} kez.',
+    ek: 'Her akşam {saat}. Kıldıysanız gelmez.',
+  },
+  bayramSonrasi: {
+    bildirimBaslik: 'Sabahlar sende kalsın',
+    bildirimGovde: 'Sahur bitti, yarın seni ben kaldırayım.',
+  },
+  /** Alışılan saat işaretsiz geçince o günün hatırlatması. */
+  yoklama: {
+    bildirimBaslik: '{vakit} seni bekliyor',
+    kalan: 'Çıkmasına {sure} var.',
+    alisilan: 'Genelde {saat} gibi kılıyorsun.',
+    ayar: 'Alıştığım saat geçerse',
+    ayarOzet: 'O vaktin ilk hatırlatması öne gelir',
   },
   kildimDugmesi: {
     bildirimBaslik: 'Uygulamayı açmana gerek yok',

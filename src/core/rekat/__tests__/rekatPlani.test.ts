@@ -2,7 +2,7 @@ import { NamazAdi } from '../../constants/UygulamaSabitleri';
 import type { KildimIzDefteri } from '../../kildim/kildimIzi';
 import { ISOTarihiDateNesnesiNeCevir, bugunuAl, gunEkle } from '../../utils/TarihYardimcisi';
 import { cumaMi } from '../../cami/vakitGirisleri';
-import { aliskanligiBul, type VakitAraligi } from '../aliskanlik';
+import { aliskanligiBul, type VakitAraligi } from '../../koc/aliskanlik';
 import { rekatAyarlariniNormalize, vakitAyariniDegistir, vakitFarki, VARSAYILAN_REKAT_AYARLARI } from '../rekatAyarlari';
 import { rekatPencereleri, rekatPlaniOlustur, type RekatPlanGirdisi, type RekatVakti } from '../rekatPlani';
 

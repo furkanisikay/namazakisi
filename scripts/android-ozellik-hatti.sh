@@ -146,9 +146,14 @@ saat_kur() {
   adb reverse tcp:8081 tcp:8081 || true
   adb shell settings put global auto_time 0 || true
   adb shell date "$1" >/dev/null 2>&1 || echo "UYARI: cihaz saati kurulamadi ($1)"
+  # Durum cubugu bildirimle ayni saati gostersin.
+  $DEMO clock -e hhmm "${1:4:4}" >/dev/null 2>&1 || true
   echo "cihaz saati: $(adb shell date '+%F %H:%M' | tr -d '\r')"
 }
-saati_geri_al() { saat_kur "$(TZ=Europe/Istanbul date +%m%d%H%M%Y)"; }
+saati_geri_al() {
+  saat_kur "$(TZ=Europe/Istanbul date +%m%d%H%M%Y)"
+  $DEMO clock -e hhmm 0941 >/dev/null 2>&1 || true
+}
 
 # Kilit ekranini ceker: ekran kapanip acilir, bildirimler bosaltilir (sahneyi ortmesinler).
 kilit_karesi() {
@@ -358,8 +363,8 @@ hazirlik_uygula() {
       saat_kur "$(TZ=Europe/Istanbul date +%m%d0930%Y)"
       ;;
     koc-ani)
-      # Koc tohumlari (`koc*`) onumuzdeki pazara gore yazilir; uygulama plani o sabah kurar.
-      saat_kur "$(TZ=Europe/Istanbul date -d "+$(( (7 - $(TZ=Europe/Istanbul date +%w)) % 7 )) days" +%m%d0830%Y)"
+      # Koc tohumlari (`koc*`) kendi oneri gunune gore yazilir (`kocGunu`); uygulama plani o sabah kurar.
+      saat_kur "$(TZ=Europe/Istanbul node -e 'const g=require("./scripts/ozellik-tohum-verisi").kocGunu(process.argv[1]),i=(n)=>String(n).padStart(2,"0");console.log(i(g.getMonth()+1)+i(g.getDate())+"0830"+g.getFullYear())' "$varyant")"
       ;;
     sahur-ani|sehir-ani) ;;
     rekat-ani)
@@ -530,6 +535,8 @@ for s in sqlite3.connect("/tmp/rekat.db").execute("select key,substr(value,-700)
       local ek an
       for ek in "" -wal -shm; do adb exec-out run-as "$PAKET" cat "databases/RKStorage$ek" > "/tmp/koc.db$ek" 2>/dev/null || true; done
       an=$(node -e 'const{DatabaseSync:D}=require("node:sqlite");const r=new D("/tmp/koc.db").prepare("SELECT value FROM catalystLocalStorage WHERE key=?").get("@namaz_akisi/koc_onerileri");const p=r&&JSON.parse(r.value).planli;if(p)console.log(p.anMs/1000|0)' 2>/dev/null || true)
+      # Yoklama oneri degildir, vaktin ilk hatirlatmasidir: ani tohumdan bellidir.
+      if [ "$varyant" = kocyoklama ]; then an=$(TZ=Europe/Istanbul node -p 'require("./scripts/ozellik-tohum-verisi").kocYoklamaAni()/1000|0'); fi
       if [ -z "$an" ]; then echo "koc: planli bildirim yok ($varyant)"; saati_geri_al; return; fi
       echo "koc: $varyant bildirimi $(TZ=Europe/Istanbul date -d "@$an")"
       saat_kur "$(TZ=Europe/Istanbul date -d "@$((an - 60))" +%m%d%H%M%Y)"
@@ -538,13 +545,14 @@ for s in sqlite3.connect("/tmp/rekat.db").execute("select key,substr(value,-700)
       saat_kur "$(TZ=Europe/Istanbul date -d "@$((an + 60))" +%m%d%H%M%Y)"
       sleep 25
       kapali_acik "$CIKIS/${PROFIL}-$2/38-$varyant"
-      if [ "$varyant" = kockildim ]; then
+      if [ "$varyant" = kockildim ] || [ "$varyant" = kocyoklama ]; then
         dugum_dokun '/text="[^"]*(Kıldım|I.ve prayed)"/i'
-        sleep 20
-        kare "$CIKIS/${PROFIL}-$2/38-$varyant-kildim.png"
+        kare "$CIKIS/${PROFIL}-$2/38-$varyant-kildim.png" # tesekkur bes saniye durur
+        sleep 15
+        kare "$CIKIS/${PROFIL}-$2/38-$varyant-kildim-sonra.png"
         adb shell cmd statusbar collapse || true
       else
-        dugum_dokun '/text="[^"]*(kaldırayım|söyleyeyim|ekleyelim|wake you|Shall)[^"]*"/i'
+        dugum_dokun '/text="[^"]*(kaldırayım|söyleyeyim|ekleyelim|bitiyor|sabah kolay|sende kalsın|wake you|Shall|ends earlier|easier Fajr|your mornings)[^"]*"/i'
         sleep 25
         dugum_dokun '/text="Sonra"/' # guncelleme onerisi sahneyi ortmesin
         kare "$CIKIS/${PROFIL}-$2/38-$varyant-pencere.png"

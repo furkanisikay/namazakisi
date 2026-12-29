@@ -23,6 +23,29 @@ export const koc = {
     kur: '앞당기기',
     takvim: '내 캘린더에 맞추기',
   },
+  gunKisaliyor: {
+    bildirimBaslik: '{vakit} 시간이 이제 더 일찍 끝나',
+    bildirimGovde: '{gun} 끝나는 시각은 {saat}.',
+    alisilan: '보통 {saat}쯤 예배하세요.',
+  },
+  erkenYatsi: {
+    bildirimBaslik: '밤은 일찍, 새벽은 쉽게',
+    bildirimGovde: '일찍 예배한 밤 뒤에는 새벽 예배를 더 자주 했어.',
+    satir: '밤 예배를 일찍 드린 {gece}일 가운데 {sabah}일 새벽에 일어나셨어요.',
+    gec: '늦게 드린 {gecGece}일 가운데 {gecSabah}일이에요.',
+    ek: '매일 저녁 {saat}. 이미 예배했으면 오지 않아요.',
+  },
+  bayramSonrasi: {
+    bildirimBaslik: '아침을 계속 지켜 가자',
+    bildirimGovde: '수후르는 끝났어. 내일은 내가 깨워 줄게.',
+  },
+  yoklama: {
+    bildirimBaslik: '{vakit} 예배가 기다리고 있어',
+    kalan: '{sure} 남았어.',
+    alisilan: '보통 {saat}쯤 예배해.',
+    ayar: '평소 시간이 지나면',
+    ayarOzet: '그 예배의 첫 알림이 앞당겨져요',
+  },
   kildimDugmesi: {
     bildirimBaslik: '앱을 열 필요 없어',
     bildirimGovde: '예배를 드린 뒤 나를 길게 눌러.',

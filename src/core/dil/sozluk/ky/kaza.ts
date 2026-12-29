@@ -256,6 +256,8 @@ export const kaza: Sozluk['kaza'] = {
     gecersizHedef: 'Туура сан киргизиңиз (0 = максатсыз).',
     gecersizYil: 'Туура туулган жылды киргизиңиз.',
     gunlukHedef: 'Күнүмдүк максат',
+    erkenBiter: '{sure} эрте',
+    hedefYapin: 'Максат кылыңыз',
     gundeKaza: cogul({ one: 'Күнүнө {n} каза', other: 'Күнүнө {n} каза' }),
     belirlenmedi: 'Коюлган жок',
     yenidenHesaplayin: 'Кайра эсептөө',

@@ -266,6 +266,8 @@ export const kaza: Sozluk['kaza'] = {
     gecersizHedef: 'Įveskite tinkamą skaičių (0 = be tikslo).',
     gecersizYil: 'Įveskite tinkamus gimimo metus.',
     gunlukHedef: 'Dienos tikslas',
+    erkenBiter: '{sure} anksčiau',
+    hedefYapin: 'Nustatyti tikslu',
     gundeKaza: cogul({ one: 'Per dieną {n} praleista malda', few: 'Per dieną {n} praleistos maldos', many: 'Per dieną {n} praleistos maldos', other: 'Per dieną {n} praleistų maldų' }),
     belirlenmedi: 'Nenustatyta',
     yenidenHesaplayin: 'Perskaičiuoti',

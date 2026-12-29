@@ -23,6 +23,29 @@ export const koc = {
     kur: 'تقديم التذكير',
     takvim: 'الضبط حسب تقويمي',
   },
+  gunKisaliyor: {
+    bildirimBaslik: '{vakit}: صار الوقت ينتهي أبكر',
+    bildirimGovde: '{gun}: ينتهي الوقت {saat}.',
+    alisilan: 'تصلون عادةً قرابة {saat}.',
+  },
+  erkenYatsi: {
+    bildirimBaslik: 'عشاء مبكر، فجر أيسر',
+    bildirimGovde: 'بعد الليالي المبكرة تدرك الفجر أكثر.',
+    satir: 'بعد العشاء المبكر أدركتم الفجر {sabah} من {gece} ليالٍ.',
+    gec: 'بعد العشاء المتأخر: {gecSabah} من {gecGece}.',
+    ek: 'كل مساء {saat}. لا يأتي إن كنتم قد صليتم.',
+  },
+  bayramSonrasi: {
+    bildirimBaslik: 'لتبقَ لك صباحاتك',
+    bildirimGovde: 'انتهى السحور، دعني أوقظك غدًا.',
+  },
+  yoklama: {
+    bildirimBaslik: '{vakit} في انتظارك',
+    kalan: 'بقي {sure}.',
+    alisilan: 'تصلي عادةً قرابة {saat}.',
+    ayar: 'إذا فات وقتي المعتاد',
+    ayarOzet: 'يأتي أول تذكير لتلك الصلاة أبكر',
+  },
   kildimDugmesi: {
     bildirimBaslik: 'لا حاجة لفتح التطبيق',
     bildirimGovde: 'بعد صلاتك اضغط عليّ مطوّلًا.',

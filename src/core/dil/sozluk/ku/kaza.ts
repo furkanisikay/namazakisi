@@ -256,6 +256,8 @@ export const kaza: Sozluk['kaza'] = {
     gecersizHedef: 'Hejmareke derbasdar binivîsin (0 = bê armanc).',
     gecersizYil: 'Saleke jidayikbûnê ya derbasdar binivîsin.',
     gunlukHedef: 'Armanca rojane',
+    erkenBiter: '{sure} zûtir',
+    hedefYapin: 'Bikin armanc',
     gundeKaza: cogul({ one: 'Rojê {n} qeza', other: 'Rojê {n} qeza' }),
     belirlenmedi: 'Nehatiye diyarkirin',
     yenidenHesaplayin: 'Ji nû ve hesab bikin',

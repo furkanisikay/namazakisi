@@ -256,6 +256,8 @@ export const kaza: Sozluk['kaza'] = {
     gecersizHedef: 'Isulod ang balido nga numero (0 = walay tumong).',
     gecersizYil: 'Isulod ang balido nga tuig sa pagkatawo.',
     gunlukHedef: 'Adlaw-adlaw nga tumong',
+    erkenBiter: '{sure} nga mas sayo',
+    hedefYapin: 'Himoang tumong',
     gundeKaza: cogul({ one: '{n} ka qada kada adlaw', other: '{n} ka qada kada adlaw' }),
     belirlenmedi: 'Wala ma-set',
     yenidenHesaplayin: 'Kuwentaha pag-usab',

@@ -24,7 +24,8 @@ import {
     type RekatVakti,
 } from '../../core/rekat/rekatPlani';
 import type { RekatAyarlari, TitresimGucu } from '../../core/rekat/rekatAyarlari';
-import { aliskanlikDakikasi, type VakitAraligi } from '../../core/rekat/aliskanlik';
+import type { VakitAraligi } from '../../core/koc/aliskanlik';
+import { aliskanlikDakikasi } from '../../core/rekat/aliskanlik';
 import { seferilikDurumunuHesapla } from '../../core/seferilik/seferilikKarari';
 import { bugunuAl, gunEkle } from '../../core/utils/TarihYardimcisi';
 import { Logger } from '../../core/utils/Logger';

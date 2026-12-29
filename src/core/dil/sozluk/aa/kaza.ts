@@ -256,6 +256,8 @@ export const kaza: Sozluk['kaza'] = {
     gecersizHedef: 'Meqe loowo uktuba (0 = hadaf mali).',
     gecersizYil: 'Meqe dalwo liggida uktuba.',
     gunlukHedef: 'Ayroh hadaf',
+    erkenBiter: '{sure} naharal',
+    hedefYapin: 'Hadaf abis',
     gundeKaza: cogul({ one: 'Ayrol {n} qadaa', other: 'Ayrol {n} qadaa' }),
     belirlenmedi: 'Hayisime wee',
     yenidenHesaplayin: 'Kaadu cisaabisa',

@@ -121,6 +121,21 @@ describe('KazaDefteriSayfasi (ana sayfa)', () => {
     expect(store.getState().kaza.kazaDurumu!.gunlukHedef).not.toBe(Number.NaN);
   });
 
+  it('tempo varken biteceği gün kökte yazar; önerilen hedef kazandırdığı günle durur, dokununca kurulur, düğme kalkar', async () => {
+    const gecmis = Object.fromEntries(Array.from({ length: 30 }, (_, i) => [gunEkle(bugun(), -i), 1]));
+    mockStore.set(DEPOLAMA_ANAHTARLARI.KAZA_TEMPO_GECMIS, JSON.stringify(gecmis));
+    const store = storeKur();
+    await store.dispatch(borcEkle({ namazAdi: 'Sabah', sayi: 100 }));
+    const { getByTestId, getByText, queryByTestId } = await ciz(anaSayfa(), store);
+    await waitFor(() => expect(getByTestId('kaza-bitis')).toBeTruthy());
+    // 100 kaza: günde 1 ile 100, günde 2 ile 50 gün.
+    expect(getByText('50 gün erken')).toBeTruthy();
+    fireEvent.press(getByTestId('kaza-hedef-ekle'));
+    await waitFor(() => expect(store.getState().kaza.kazaDurumu!.gunlukHedef).toBe(2));
+    expect(queryByTestId('kaza-hedef-ekle')).toBeNull();
+    expect(getByTestId('kaza-bir-fazla')).toBeTruthy();
+  });
+
   it('sade kök: hedef, tempo, sihirbaz, ayar ve bağlantı satırları kökte DEĞİL, "Diğer"de', async () => {
     const store = storeKur();
     await store.dispatch(borcEkle({ namazAdi: 'Sabah', sayi: 10 }));

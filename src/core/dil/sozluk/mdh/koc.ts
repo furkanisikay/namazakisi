@@ -23,6 +23,29 @@ export const koc = {
     kur: 'Pakasauwan',
     takvim: 'Sa kalendaryo ko',
   },
+  gunKisaliyor: {
+    bildirimBaslik: '{vakit}: magaan den mapasad',
+    bildirimGovde: '{gun}: mapasad su wagtu sa {saat}.',
+    alisilan: 'Kalayaman na pedsambayang kanu sa {saat}.',
+  },
+  erkenYatsi: {
+    bildirimBaslik: 'Magaan a Isha, malmu a Subuh',
+    bildirimGovde: 'Pulus sa magaan a magabi, labi ka a makatebu sa Subuh.',
+    satir: 'Subuh pulus sa magaan a Isha: {sabah} / {gece} gabi.',
+    gec: 'Pulus sa mauli a Isha: {gecSabah} / {gecGece}.',
+    ek: 'Uman magabi sa {saat}. Di makauma amayka nakasambayang den.',
+  },
+  bayramSonrasi: {
+    bildirimBaslik: 'Leka su mga mapita',
+    bildirimGovde: 'Napasad den su sahur, amag na pukawen ko seka.',
+  },
+  yoklama: {
+    bildirimBaslik: 'Pedtatayan ka nu {vakit}',
+    kalan: '{sure} pan.',
+    alisilan: 'Kalayaman na pedsambayang ka sa {saat}.',
+    ayar: 'Amayka makasagad su wagtu ku',
+    ayarOzet: 'Magaan makauma su nauna a pakatadem nu sambayang antu',
+  },
   kildimDugmesi: {
     bildirimBaslik: 'Di nengka den kailangan i-open su app',
     bildirimGovde: 'Amengka makasambayang ka, pinduta aku sa malugay.',

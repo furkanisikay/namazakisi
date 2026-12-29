@@ -106,8 +106,9 @@ export function uyariKarti(u: KartUyarisi): BildirimKarti {
     case undefined:
     case 'muhafiz': {
       const ad = kartSatiri(VAKIT_ADLARI[u.vakit]);
+      // Yoklamanın başlığı vaktin adını zaten söyler; üst satır girişini de yazar.
       // Gece sessizliği çapası iki parçalıdır: vakit çıkmıyor, "kaldı" denmez.
-      if (p2 === undefined && u.yon === 'cikisaDogru' && !/\d/.test(p1 ?? '')) return { ust: ad, buyuk: p1 ?? p0, gok };
+      if (p2 === undefined && u.yon === 'cikisaDogru' && !/\d/.test(p1 ?? '')) return { ust: u.giris && p1 === undefined ? `${ad} · ${saatYaz(u.giris.getTime())}` : ad, buyuk: p1 ?? p0, gok };
       if (u.yon === 'girisindenItibaren' && soz) return { ust: iki(ad, p1), buyuk: soz.baslik, cumle: soz.cumle, gok, ...gecenPay(u) };
       if (u.yon === 'girisindenItibaren') return { ust: iki(ad, p2), buyuk: p1 ?? p0, gok, ...gecenPay(u) };
       return { ust: ad, buyuk: kalanSatiri(u.uyari.olcuDk), gok, ...gecenPay(u) };
@@ -206,11 +207,11 @@ export function geceSorusuKarti(): BildirimKarti {
   return { ust: metin().vakit.adlar.yatsi, buyuk: metin().bildirim.geceSorusu.baslik, gok: 'yatsi' };
 }
 
-/** Koçun önerisi; üst satırda ilgili vakit ve saati yazar. */
-export function kocKarti(o: { baslik: string; govde: string; vakit: VakitAdi | 'kusluk'; an: number }): BildirimKarti {
+/** Koçun önerisi; üst satırda ilgili vakit ve (vakit sürüyorsa) saati yazar. */
+export function kocKarti(o: { baslik: string; govde: string; vakit: VakitAdi | 'kusluk'; an?: number }): BildirimKarti {
   const kuslukMu = o.vakit === 'kusluk';
   const ad = kuslukMu ? NAFILE_ADLARI.kusluk : VAKIT_ADLARI[o.vakit as VakitAdi];
-  return { ust: `${kartSatiri(ad)} · ${saatYaz(o.an)}`, buyuk: o.baslik, cumle: o.govde, gok: kuslukMu ? 'kusluk' : GOK[o.vakit as VakitAdi] };
+  return { ust: o.an === undefined ? kartSatiri(ad) : `${kartSatiri(ad)} · ${saatYaz(o.an)}`, buyuk: o.baslik, cumle: o.govde, gok: kuslukMu ? 'kusluk' : GOK[o.vakit as VakitAdi] };
 }
 
 /**

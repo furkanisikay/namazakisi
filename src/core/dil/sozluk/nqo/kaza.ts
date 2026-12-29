@@ -254,6 +254,8 @@ export const kaza: Sozluk['kaza'] = {
     gecersizHedef: 'ߖߊ߬ߕߋ߬ ߢߎ߬ߡߊ߲߬ ߛߓߍ߫ (0 = ߟߊߢߌߣߌ ߕߍ߫).',
     gecersizYil: 'ߓߊ߲ߜߋ ߛߊ߲߭ ߢߎ߬ߡߊ߲߬ ߛߓߍ߫.',
     gunlukHedef: 'ߟߏ߲ ߠߊߢߌߣߌ',
+    erkenBiter: '{sure} ߖߏߣߊ߫',
+    hedefYapin: 'ߊ߬ ߞߍ߫ ߟߊߢߌߣߌ ߘߌ߫',
     gundeKaza: cogul({ other: 'ߞߊߘߊ {n} ߟߏ߲ ߏ߬ ߟߏ߲' }),
     belirlenmedi: 'ߊ߬ ߡߊ߬ ߟߊߓߍ߲߬',
     yenidenHesaplayin: 'ߊ߬ ߖߊ߬ߕߋ߬ ߞߏߞߎߙߊ',
