@@ -60,7 +60,7 @@ export const gecAnahtari = (namazAdi: string): string => `${namazAdi}#gec`;
 // Uygulama meta verileri
 export const UYGULAMA = {
   ADI: 'Namaz Akışı', // dil-haric: marka adı (her dilde aynı)
-  VERSIYON: '0.90.0',
+  VERSIYON: '0.91.0',
   /** Etkin dilde (getter). */
   get ACIKLAMA(): string {
     return metin().genel.hakkinda.uygulamaAciklamasi;
@@ -301,6 +301,8 @@ export const DEPOLAMA_ANAHTARLARI = {
   // Ayetin değişme sıklığı ('gun' | 'vakit' | saat sayısı; `core/icerik/gununAyeti.ts`). Widget ve duvar
   // kâğıdının ekran davranışıdır: CİHAZA ÖZGÜ, YEDEKLENMEZ.
   GUNUN_AYETI_SIKLIK: '@namaz_akisi/gunun_ayeti_siklik',
+  // Ayet görseli paylaşırken yapılan son seçim (arka plan, Arapça, logo; `AyetPaylasSayfasi`). YEDEKLENMEZ.
+  GUNUN_AYETI_PAYLASIM: '@namaz_akisi/gunun_ayeti_paylasim',
   // Kilit ekranı saat alanının kaynağı ('olcum' | 'elle'; yoksa alan tahminidir). Yalnız düzenleyicinin
   // durum satırı içindir, yüke/`DuvarKagidiAyari`'na girmez. CİHAZA ÖZGÜ, YEDEKLENMEZ.
   GUNUN_AYETI_SAAT_KAYNAGI: '@namaz_akisi/gunun_ayeti_saat_kaynagi',

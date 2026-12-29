@@ -17,6 +17,8 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     metniPaylasin: 'Ipaambit ang teksto',
     paylasilamadi: 'Dili magamit ang pagpaambit niining device.',
     gorselPaylasin: 'Ipaambit isip hulagway',
+    logoGoster: 'Logo',
+    hikayeNotu: 'Haom kaayo sa mga story sa Instagram, WhatsApp ug Facebook.',
     widgetVeDuvar: 'Widget ug wallpaper',
     widgetVeDuvarAciklama: 'Idugang kini sa inyong home screen, tan-awa sa lock screen',
     oncekiGunler: 'Miaging mga adlaw',

@@ -99,6 +99,16 @@ describe('GununAyetiSayfasi', () => {
         expect(paylas).toHaveBeenCalledWith({ message: ayetPaylasimMetni(bugununAyeti('tr')) });
     });
 
+    it('görsel paylaşımı o ayetle hikâye ekranını açar (günün ayeti ve önceki ayet)', () => {
+        const e = render(<GununAyetiSayfasi />);
+        fireEvent.press(e.getByTestId('gunun-ayeti-gorsel-paylas'));
+        expect(mockNavigate).toHaveBeenLastCalledWith('AyetPaylas', { ayetRef: bugununAyeti('tr').ref });
+        fireEvent.press(e.getByTestId('gunun-ayeti-onceki-paylas-0'));
+        const [rota, p] = mockNavigate.mock.calls.at(-1);
+        expect(rota).toBe('AyetPaylas');
+        expect(p.ayetRef).not.toBe(bugununAyeti('tr').ref);
+    });
+
     it('saatlik sıklıkta o saatin ayeti ve saatleriyle önceki ayetler görünür', () => {
         mockSiklik = 1;
         const [suanki, onceki] = gununAyeti.sonDilimler(new Date(), () => null, 1, () => null, 1, 'tr');

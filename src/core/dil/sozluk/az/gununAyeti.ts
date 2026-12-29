@@ -17,6 +17,8 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     metniPaylasin: 'Mətni paylaşın',
     paylasilamadi: 'Bu cihazda paylaşmaq mümkün olmadı.',
     gorselPaylasin: 'Şəkil kimi paylaşın',
+    logoGoster: 'Loqotip',
+    hikayeNotu: 'Instagram, WhatsApp və Facebook hekayələrinə tam uyğundur.',
     widgetVeDuvar: 'Vidcet və divar kağızı',
     widgetVeDuvarAciklama: 'Ana ekrana əlavə edin, kilid ekranında görün',
     oncekiGunler: 'Əvvəlki günlər',

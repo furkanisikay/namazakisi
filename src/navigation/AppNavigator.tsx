@@ -40,6 +40,7 @@ import {
   SaatVeWidgetSayfasi,
   GununAyetiSayfasi,
   GununAyetiAyarlariSayfasi,
+  AyetPaylasSayfasi,
   DuvarDuzenleyiciSayfasi,
   YardimSayfasi,
   CamilerimSayfasi,
@@ -163,6 +164,7 @@ const AYARLAR_EKRAN_TANIMLARI: Record<
   SaatVeWidgetAyarlari: { component: SaatVeWidgetSayfasi, baslik: (e) => e.SaatVeWidgetAyarlari },
   GununAyeti: { component: GununAyetiSayfasi, baslik: (e) => e.GununAyeti },
   GununAyetiAyarlari: { component: GununAyetiAyarlariSayfasi, baslik: (e) => e.GununAyetiAyarlari },
+  AyetPaylas: { component: AyetPaylasSayfasi, baslik: () => metin().gununAyeti.sayfa.gorselPaylasin },
   // Duvar kâğıdı düzenleyicisi kendi üst çubuğunu taşır (Vazgeçin / Uygulayın); kaydırma
   // hareketi yazıyı taşıdığı için iOS'ta kenardan geri kaydırma kapalı.
   DuvarDuzenleyici: { component: DuvarDuzenleyiciSayfasi, options: { headerShown: false, gestureEnabled: false } },

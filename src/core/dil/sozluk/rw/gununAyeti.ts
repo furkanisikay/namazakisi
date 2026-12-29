@@ -16,6 +16,8 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     metniPaylasin: 'Gusangiza inyandiko',
     paylasilamadi: 'Gusangiza ntibiboneka kuri iki gikoresho.',
     gorselPaylasin: 'Gusangiza nk’ishusho',
+    logoGoster: 'Ikirango',
+    hikayeNotu: 'Bishobora gusangizwa kuri Instagram, WhatsApp n’ahandi.',
     widgetVeDuvar: 'Widijeti n’ifoto y’inyuma',
     widgetVeDuvarAciklama: 'Kuwongera ku rupapuro rw’ibanze, kuwubona kuri ekarani ifunze',
     oncekiGunler: 'Iminsi ibanza',

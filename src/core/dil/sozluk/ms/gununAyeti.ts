@@ -16,6 +16,8 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     metniPaylasin: 'Kongsi teks',
     paylasilamadi: 'Perkongsian tidak tersedia pada peranti ini.',
     gorselPaylasin: 'Kongsi sebagai imej',
+    logoGoster: 'Logo',
+    hikayeNotu: 'Sesuai tepat untuk story Instagram, WhatsApp dan Facebook.',
     widgetVeDuvar: 'Widget dan kertas dinding',
     widgetVeDuvarAciklama: 'Tambahkan pada skrin utama, lihat pada skrin kunci',
     oncekiGunler: 'Hari-hari sebelumnya',
