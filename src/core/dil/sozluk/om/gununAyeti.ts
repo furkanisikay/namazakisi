@@ -16,6 +16,8 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     metniPaylasin: 'Barreeffama qooddadhaa',
     paylasilamadi: "Qooddachuun meeshaa kana irratti hin danda'amu.",
     gorselPaylasin: 'Akka suuraatti qooddadhaa',
+    logoGoster: 'Asxaa',
+    hikayeNotu: "Seenaa Instagram, WhatsApp fi Facebook'iif sirriitti ta'a.",
     widgetVeDuvar: 'Wiijetiifi suuraa duubaa',
     widgetVeDuvarAciklama: 'Fuula jalqabaa keessanitti dabalaa, fuula cufaa irratti ilaalaa',
     oncekiGunler: 'Guyyoota darban',

@@ -16,6 +16,8 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     metniPaylasin: 'Shiriki maandishi',
     paylasilamadi: 'Kushiriki hakupatikani kwenye kifaa hiki.',
     gorselPaylasin: 'Shiriki kama picha',
+    logoGoster: 'Nembo',
+    hikayeNotu: 'Inafaa kabisa kwa stori za Instagram, WhatsApp na Facebook.',
     widgetVeDuvar: 'Wijeti na mandhari',
     widgetVeDuvarAciklama: 'Iongeze kwenye skrini yako kuu, ione kwenye skrini yako iliyofungwa',
     oncekiGunler: 'Siku zilizopita',

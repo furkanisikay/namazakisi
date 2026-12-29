@@ -16,6 +16,8 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     metniPaylasin: 'Zarao ny soratra',
     paylasilamadi: "Tsy azo atao amin'ity fitaovana ity ny fizarana.",
     gorselPaylasin: 'Zarao ho sary',
+    logoGoster: 'Sary famantarana',
+    hikayeNotu: "Mifanaraka tsara amin'ny tantara ao amin'ny Instagram, WhatsApp ary Facebook.",
     widgetVeDuvar: 'Widget sy sary ambadika',
     widgetVeDuvarAciklama: "Ampio eo amin'ny efijery fandraisana, jereo eo amin'ny efijery mihidy",
     oncekiGunler: 'Andro teo aloha',

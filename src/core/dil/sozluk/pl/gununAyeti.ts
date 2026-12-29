@@ -20,6 +20,8 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     metniPaylasin: 'Udostępnij tekst',
     paylasilamadi: 'Udostępnianie jest niedostępne na tym urządzeniu.',
     gorselPaylasin: 'Udostępnij jako obraz',
+    logoGoster: 'Logo',
+    hikayeNotu: 'Idealne do relacji na Instagramie, WhatsAppie i Facebooku.',
     widgetVeDuvar: 'Widżet i tapeta',
     widgetVeDuvarAciklama: 'Dodaj go do ekranu głównego, oglądaj na ekranie blokady',
     oncekiGunler: 'Poprzednie dni',

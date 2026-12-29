@@ -16,6 +16,8 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     metniPaylasin: 'Поделите текст',
     paylasilamadi: 'Дељење није доступно на овом уређају.',
     gorselPaylasin: 'Поделите као слику',
+    logoGoster: 'Лого',
+    hikayeNotu: 'Савршено за приче на Instagram-у, WhatsApp-у и Facebook-у.',
     widgetVeDuvar: 'Виџет и позадина',
     widgetVeDuvarAciklama: 'Додајте га на почетни екран, гледајте га на закључаном екрану',
     oncekiGunler: 'Претходни дани',
