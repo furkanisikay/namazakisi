@@ -238,7 +238,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
     {
         id: 'namaz-rehberi',
         platformlar: ['android', 'ios'],
-        surum: '0.93.0',
+        surum: '0.94.0',
         tarih: '2026-12-29',
         baslik: 'Namazınızı niyetten selama adım adım izleyin',
         aciklama:
