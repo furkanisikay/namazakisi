@@ -242,7 +242,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
     {
         id: 'namaz-rehberi',
         platformlar: ['android', 'ios'],
-        surum: '0.95.0',
+        surum: '0.96.0',
         tarih: '2026-12-30',
         baslik: 'Namazınızı niyetten selama adım adım izleyin',
         aciklama:
@@ -255,7 +255,8 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
         sozlukten: (s) => ({ baslik: s.rehber.baslik, aciklama: s.rehber.duyuru, detayAciklama: s.rehber.ozet, ctaEtiketi: s.rehber.baslik }),
         kartGoster: true,
         detaylar: [
-            'Tek başına mı, imamla mı kılıyorsunuz, cemaate geç mi yetiştiniz? Resimden seçin; geç yetişen kendi başına kaç rekât kılacağını hemen görür',
+            'Tek başına mı, imamla mı kılıyorsunuz, cemaate geç mi yetiştiniz? Resimden seçip “Başla”ya dokunun; geç yetişen kendi başına kaç rekât kılacağını hemen görür',
+            'Alttaki duruş resimlerini kaydırın: figür parmağınızın hızında namaz kılar, bıraktığınız harekette durur. Durunca başa, ellere ve ayaklara yakından bakabilirsiniz',
             'Namazda yanıldıysanız “Yanıldım”a dokunun: o anda olabilecek yanılmalar en üstte çıkar',
             'Tesbihatta figür 33’lük zikirleri tesbihle sayar; dilerseniz parmakla sayana geçin. Vakti kıldığınızı işaretleyince ana ekrandaki bağlantı tesbihatı açar',
             'Oynatınca Fâtiha ve sûreleri hafız, duaları yapay ses okur; ses tek dokunuşla kapanır. Dilerseniz yalnız kulaklığınızdan gelir',

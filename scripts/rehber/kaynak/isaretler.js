@@ -9,9 +9,10 @@ export class Isaretler {
   constructor(tuval) { this.t = tuval; this.c = tuval.getContext('2d'); this.g = { goz: 0, el: 0, ayak: 0, gov: 0 }; this.et = {}; }
   /** cemaatte kim kim: başın üstünde küçük ad */
   adlar(kam, w, h, bos) {
-    const { c } = this, q = v(); c.globalAlpha = 1; c.font = `600 13px Rehber,system-ui,-apple-system,sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle';
+    const { c } = this, q = v(), d = document.getElementById('namazsec').getBoundingClientRect(), t = this.t.getBoundingClientRect(), sol = d.left - t.left - 6, sag = d.right - t.left + 6, alt = d.bottom - t.top; c.globalAlpha = 1; c.font = `600 13px Rehber,system-ui,-apple-system,sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle';
     this.kisiler.forEach(([ad, k], i) => {
-      const i_ = k.i || k; k.nokta(i_.h.bas, i_.h.nok.bas, q); q.z += .2; if (q.z < .8) { const g = k.nokta(i_.h.yon.gov[0], i_.h.yon.gov[1], v()); g.z += .16; q.lerp(g, kis((.8 - q.z) / .35, 0, 1)); } q.project(kam); const en = c.measureText(ad).width + 18, x = kis((q.x + 1) / 2 * w, bos[0] + en / 2, w - bos[1] - en / 2), y = (1 - q.y) / 2 * h - 12;
+      const i_ = k.i || k; k.nokta(i_.h.bas, i_.h.nok.bas, q); q.z += .2; if (q.z < .8) { const g = k.nokta(i_.h.yon.gov[0], i_.h.yon.gov[1], v()); g.z += .16; q.lerp(g, kis((.8 - q.z) / .35, 0, 1)); } q.project(kam); const en = c.measureText(ad).width + 18; let x = kis((q.x + 1) / 2 * w, bos[0] + en / 2, w - bos[1] - en / 2); const y = (1 - q.y) / 2 * h - 12;
+      if (y - 12 < alt && x + en / 2 > sol && x - en / 2 < sag) x = sol > w - sag ? sol - en / 2 : sag + en / 2; // ad, namaz düğmesinin altında kalmaz
       c.shadowColor = '#0006'; c.shadowBlur = 6; c.shadowOffsetY = 1; c.fillStyle = i ? '#26302e' : RENK.goz; c.beginPath(); c.roundRect(x - en / 2, y - 12, en, 24, 12); c.moveTo(x - 5, y + 11); c.lineTo(x, y + 17); c.lineTo(x + 5, y + 11); c.fill(); c.shadowColor = 'transparent'; c.fillStyle = '#fff'; c.fillText(ad, x, y + 1);
     });
   }

@@ -21,12 +21,10 @@ export const rehber = {
       ayaklar: 'Ayaklar',
       beden: 'Beden',
       bas: 'Baş',
+      basla: 'Başla',
       oynat: 'Oynat',
       durdur: 'Durdur',
-      normal: 'Normal hız',
       yavas: 'Yavaş hız',
-      onceki: 'Önceki',
-      sonraki: 'Sonraki',
       yanildim: 'Yanıldım',
       degistir: 'Değiştir',
       buyut: 'Metni büyüt',
@@ -39,6 +37,8 @@ export const rehber = {
     kere: '{n} kere',
     sirada: 'Sırada: {bolum}',
     surukle: 'Sürükleyip döndürün',
+    /** İlk oynatmada bir kez: duruş resimleri çekilince kişi o hızda namaz kılar. */
+    kaydir: 'Resimleri kaydırın, hareket parmağınızı izlesin',
     hazirlaniyor: 'Sahne hazırlanıyor',
     guncelle: 'Rehber bu cihazda açılamadı. Cihazınızın yazılımını güncelleyip yeniden deneyin.',
     /** Ekran okuyucu metinleri. */

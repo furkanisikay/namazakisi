@@ -13,7 +13,7 @@ appId: com.furkanisikay.namazakisi
 # süren vakit kılındıysa bağlantı "Tesbihat"tır ve rehber tesbihatta açılır
 - tapOn: "(Namaz rehberi|Prayer guide|Tesbihat|Tasbih)"
 - extendedWaitUntil:
-    visible: "(Oynat|Play)"
+    visible: "(Başla|Start|Oynat|Play)"
     timeout: 60000
 - extendedWaitUntil:
     notVisible: "(Sahne hazırlanıyor|Preparing the scene)"
@@ -83,7 +83,7 @@ appId: com.furkanisikay.namazakisi
     timeout: 20000
 # WebView arama kutusunun ipucu yazısını ağaca koymuyor: yerine dokunulur
 - tapOn:
-    point: 50%, 32%
+    point: 50%, 24%
 - inputText: "sehiv"
 - waitForAnimationToEnd:
     timeout: 20000
