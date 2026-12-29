@@ -491,6 +491,29 @@ async function sahurdaAc(dk) {
         cek('22-seferilik');
     });
 
+    await bolum('gunun ayeti', async () => {
+        await temizAcilis('ozellik');
+        if (!(await ayarlaraGit())) return;
+        cek('58-ayarlar-ayet-karti');
+        const bas = async (kimlik, sure = 2500) => dokun(await agac(kimlik), new RegExp(kimlik), kimlik, { bekle: sure });
+        if (!(await bas('ayarlar-gunun-ayeti', 4000))) return;
+        cek('59-gunun-ayeti');
+        await bas('gunun-ayeti-siklik-ac');
+        cek('61-gunun-ayeti-siklik');
+        await bas('gunun-ayeti-geri');
+        await bas('gunun-ayeti-paylas-ac');
+        cek('59g-gunun-ayeti-paylas');
+        await bas('gunun-ayeti-geri');
+        await bas('gunun-ayeti-kalem');
+        cek('61d-gunun-ayeti-kalem');
+        await bas('gunun-ayeti-tamam');
+        await bas('gunun-ayeti-kur');
+        cek('62a-gunun-ayeti-kurulum');
+        // Onizleme 2,6 sn sonra kapanir.
+        await bas('gunun-ayeti-nasil-duracak', 900);
+        cek('62b-gunun-ayeti-nasil-duracak');
+    });
+
     await bolum('namazda sessiz', async () => {
         // iPhone: Odak + Kisayollar kurulum rehberi (Android'deki Camideyim'in karsiligi).
         await temizAcilis('ozellik');
