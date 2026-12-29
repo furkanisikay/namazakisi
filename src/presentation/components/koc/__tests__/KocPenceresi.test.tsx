@@ -174,5 +174,6 @@ it.each([[360, 328 / 1.5], [440, 260], [800, 260]])('%i genişlikte resim düğm
     const stil = StyleSheet.flatten(screen.getByTestId('koc-sahne', { includeHiddenElements: true }).props.style);
     expect(stil).toMatchObject({ width: '100%', height });
     expect(stil.aspectRatio).toBeUndefined();
+    await screen.unmount();
     Dimensions.set({ window: eski });
 });
