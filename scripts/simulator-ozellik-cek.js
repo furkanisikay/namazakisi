@@ -222,7 +222,8 @@ async function sahurdaAc(dk) {
             s.idb('ui', 'swipe', '220', '100', '220', '500', '--duration', '0.4');
             await bekle(6000);
             cek('38-koc-sesli-acik');
-            const baslik = yaziBul(/sesli söyleyeyim/i);
+            // Genis kartta baslik iki satira bolunur.
+            const baslik = yaziBul(/söyleyeyim mi/i);
             if (baslik) s.idb('ui', 'tap', ...baslik);
             await bekle(8000);
             cek('38-koc-sesli-pencere');
@@ -239,8 +240,8 @@ async function sahurdaAc(dk) {
             body: { tip: 'koc_oneri', oneri: 'sabahAlarmi', vakit: 'imsak' },
         }));
         s.simctl('push', UDID || 'booted', BUNDLE, yuk);
-        await bekle(2000);
-        s.idb('ui', 'tap', '220', '95');
+        const sabah = await bildirimiBekle(/seni ben/i, 30000, 'koc sabah');
+        if (sabah) s.idb('ui', 'tap', ...sabah);
         await bekle(9000);
         cek('38-koc-sabah-pencere');
         await temizAcilis('kockutu', ['--boylam', '28.9784']);
