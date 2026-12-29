@@ -833,6 +833,9 @@ public enum DuvarTasarimi {
 
     /// Yazi kutusunun cisimle kesisme denetiminde kenar payi (genislik kesri).
     public static let cisimPayi = 0.04
+    /// Saatten kacan cismin (pay dahil) dikey sinirlari: durum cubugu, fener ve kamera dugmesi. JS `CISIM_SINIRI`.
+    static let cisimUstSinir = 0.06
+    static let cisimAltSinir = 0.9
 
     /// Cisim diski (+ pay, `r`) yazi kutusuna degiyor mu? (y kesri `oran` ile genislik birimine.) JS `kutuyaDeger`.
     private static func kutuyaDeger(_ k: [Double], r: Double, kutu: [Double]?, oran: Double) -> Bool {
@@ -847,8 +850,8 @@ public enum DuvarTasarimi {
     /// Gok cisminin yeri. JS `cisimKonumuSec` ikizi: (1) yazi kutusuna (x1,y1,x2,y2 kesir; nil = yazi
     /// yok) ve saat alanina (nil = yok, or. ana ekran) degmeyen ilk aday; (2) yoksa kutuya degmeyen ilk
     /// adayin x'inde saat alaninin hemen USTUNE (sigmazsa hemen altina) kaydirilmis konum (4 haneye
-    /// yuvarlanir; kutuya degmemeli, ekrandan tasmamali); (3) hicbiri olmazsa nil (cisim, isimasi ve
-    /// huzmeleri cizilmez). `oran` = yukseklik/genislik.
+    /// yuvarlanir); (3) yoksa en soldaki adayin x'inde yazinin hemen alti. (2) ve (3) kutuya ve saate
+    /// degmez, sinirlarda kalir; hicbiri olmazsa nil (cisim, isimasi ve huzmeleri cizilmez). `oran` = yukseklik/genislik.
     public static func cisimKonumuSec(_ cisim: DuvarGokCismi, kutu: [Double]?, oran: Double, saatAlani: DuvarBandi? = nil) -> [Double]? {
         let r = cisim.r + cisimPayi
         let ry = r / oran
@@ -860,12 +863,18 @@ public enum DuvarTasarimi {
         for k in adaylar where !kutuyaDeger(k, r: r, kutu: kutu, oran: oran) && !saateDeger(k[1]) {
             return k
         }
-        guard let s = saatAlani, let temel = adaylar.first(where: { !kutuyaDeger($0, r: r, kutu: kutu, oran: oran) }) else {
-            return nil
+        guard let s = saatAlani else { return nil }
+        var yerler: [(x: Double, y: Double)] = []
+        if let temel = adaylar.first(where: { !kutuyaDeger($0, r: r, kutu: kutu, oran: oran) }) {
+            yerler = [(temel[0], s.ust - ry), (temel[0], s.alt + ry)]
         }
-        for y in [s.ust - ry, s.alt + ry] {
-            let aday = [temel[0], dortHane(y)]
-            if y - ry >= 0 && y + ry <= 1 && !kutuyaDeger(aday, r: r, kutu: kutu, oran: oran) { return aday }
+        if let kutu = kutu, let sol = adaylar.map({ $0[0] }).min() {
+            yerler.append((sol, kutu[3] + ry + 0.005))
+        }
+        for (x, y) in yerler {
+            let aday = [x, dortHane(y)]
+            let saatte = y + ry > s.ust + 1e-9 && y - ry < s.alt - 1e-9
+            if !saatte && y - ry >= cisimUstSinir && y + ry <= cisimAltSinir && !kutuyaDeger(aday, r: r, kutu: kutu, oran: oran) { return aday }
         }
         return nil
     }
