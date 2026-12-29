@@ -15,6 +15,7 @@ import { AN_PERDESI, DURUM_OLCULERI } from '../../../../core/icerik/duvarAnlari'
 import type { DuvarKagidiAyari } from '../../../../core/icerik/gununAyetiYuku';
 import type { YaziHizasi, YaziTipi } from '../../../../core/icerik/duvarTasarimi';
 import { useMetin } from '../../../hooks/useMetin';
+import { harekePayi } from '../../metin/harekePayi';
 import { surumuKoru } from '../../metin/surumuKoru';
 import { sagdanSolaCiziliyor } from '../../common/yon';
 import { ARAPCA_YAZI_TIPI } from '../AyetGorseli';
@@ -129,6 +130,7 @@ export const DuvarYazisi: React.FC<Props> = ({ ayet, ayar, genislik, renk, yaziT
             fontFamily: yaziTipleri.arapca,
             fontSize: YAZI_OLCULERI.arapca * s,
             lineHeight: YAZI_OLCULERI.arapca * s * YAZI_OLCULERI.arapcaSatir,
+            ...harekePayi(YAZI_OLCULERI.arapca * s),
             textAlign: arapcaHiza,
             writingDirection: 'rtl',
             color: renk.metin,

@@ -47,7 +47,7 @@ export const AyetKarti: React.FC<{ onPress: () => void; yeni?: boolean; secili?:
       accessibilityState={{ selected: secili }}
       activeOpacity={0.88}
       onLayout={(e) => setG(e.nativeEvent.layout.width)}
-      style={{ height: YUKSEKLIK, marginBottom: 20, borderRadius: 24, overflow: 'hidden', borderWidth: secili ? 2 : 0, borderColor: renkler.birincil, backgroundColor: `${renkler.birincil}20` }}
+      style={{ height: YUKSEKLIK, marginHorizontal: 16, marginBottom: 20, borderRadius: 24, overflow: 'hidden', borderWidth: secili ? 2 : 0, borderColor: renkler.birincil, backgroundColor: `${renkler.birincil}20` }}
     >
       {g > 0 && ayar ? (
         <>

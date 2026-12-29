@@ -5,7 +5,7 @@
  */
 import React from 'react';
 import { act, fireEvent, render, waitFor, type RenderAPI } from '@testing-library/react-native';
-import { Linking, Platform, Share } from 'react-native';
+import { Linking, Platform, Share, StatusBar, StyleSheet } from 'react-native';
 import { GununAyetiSayfasi } from '../GununAyetiSayfasi';
 import { ayetPaylasimMetni } from '../../components/gununAyeti/ekran/PaylasPaneli';
 import * as gununAyeti from '../../../core/icerik/gununAyeti';
@@ -38,7 +38,7 @@ jest.mock('@react-navigation/native', () => ({
 jest.mock('react-native-safe-area-context', () => ({ useSafeAreaInsets: () => ({ top: 24, bottom: 0, left: 0, right: 0 }) }));
 jest.mock('../../../core/theme', () => {
     const renkler = { arkaplan: '#ffffff', kartArkaplan: '#eeeeee', birincil: '#4CAF50', metin: '#333333', metinIkincil: '#666666', sinir: '#cccccc' };
-    return { useRenkler: () => renkler, KOYU_TEMA: { renkler } };
+    return { useRenkler: () => renkler, useTema: () => ({ koyuMu: false }), KOYU_TEMA: { renkler } };
 });
 jest.mock('@expo/vector-icons/FontAwesome5', () => () => null);
 jest.mock('expo-font', () => ({ useFonts: () => [true] }));
@@ -109,7 +109,8 @@ describe('GununAyetiSayfasi', () => {
             const baglanti = jest.spyOn(Linking, 'openURL').mockResolvedValue(undefined);
             const a = bugununAyeti('tr');
             const e = await ac();
-            expect(e.getAllByText(a.ar).length).toBeGreaterThan(0);
+            // Android kutuda keser: son satırın kesrası için pay şart (harekePayi).
+            expect(Number(StyleSheet.flatten(e.getAllByText(a.ar)[0].props.style).paddingBottom)).toBeGreaterThan(8);
             expect(e.getAllByText(a.meal as string).length).toBeGreaterThan(0);
             expect(e.getByText(okumaKunyesi(a.ref, 'tr'))).toBeTruthy();
             expect(e.getByTestId('gunun-ayeti-zaman').props.children).toBe('Bugün');
@@ -269,6 +270,8 @@ describe('GununAyetiSayfasi', () => {
             ayarla({ acik: true });
             const e = await ac();
             fireEvent.press(e.getByTestId('gunun-ayeti-kalem'));
+            // Kalem kipinde zemin temanınkidir: açık temada saat ve pil koyu yazılır.
+            expect(e.UNSAFE_getByType(StatusBar).props.barStyle).toBe('dark-content');
             fireEvent.press(e.getByTestId('gunun-ayeti-tip-sade'));
             act(() => e.getByTestId('gunun-ayeti-yazi-tasi').props.onAccessibilityAction({ nativeEvent: { actionName: 'decrement' } }));
             await waitFor(() => expect(mockServis.duvarAyariKaydet).toHaveBeenCalledTimes(2));

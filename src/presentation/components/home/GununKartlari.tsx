@@ -15,6 +15,7 @@ import { diyanetTakvimiMi, tesrikOkunusu, type GununKarti } from '../../../core/
 import { TESRIK_VAKIT_SAYISI } from '../../../core/ozelGun/tesrik';
 import { useMetin } from '../../hooks/useMetin';
 import { BildirimModali } from '../common/BildirimModali';
+import { harekePayi } from '../metin/harekePayi';
 import { BayramSahnesi, TeravihSahnesi, TesrikSahnesi } from './GunSahneleri';
 
 // Ses köprüsü tembel: ana ekran expo-audio'yu yalnız dinlenince yükler.
@@ -154,7 +155,7 @@ const TesrikKarti: React.FC<{ sira: number; one: boolean }> = ({ sira, one }) =>
             <Text
                 testID="tesrik-arapca"
                 accessibilityLanguage="ar"
-                style={{ fontSize: 23, lineHeight: 44, marginTop: 8, textAlign: 'center', writingDirection: 'rtl', color: renkler.metin }}
+                style={{ fontSize: 23, lineHeight: 44, ...harekePayi(23), marginTop: 8, textAlign: 'center', writingDirection: 'rtl', color: renkler.metin }}
             >
                 {OKUMALAR.tesrik.map((s) => s.ar).join(' ')}
             </Text>

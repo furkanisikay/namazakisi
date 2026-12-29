@@ -12,7 +12,7 @@ import { Animated, Linking, Platform, StatusBar, Text, TouchableOpacity, View } 
 import FontAwesome5 from '@expo/vector-icons/FontAwesome5';
 import { useIsFocused, useNavigation } from '@react-navigation/native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { useRenkler } from '../../core/theme';
+import { useRenkler, useTema } from '../../core/theme';
 import { Logger } from '../../core/utils/Logger';
 import { kontrastOrani } from '../../core/utils/kontrastOrani';
 import { duvarRenkleri, gokMu } from '../../core/icerik/duvarCizimi';
@@ -66,6 +66,7 @@ const CISIM_YERI = [0.745, 0.083] as const;
 
 export const GununAyetiSayfasi: React.FC = () => {
   const renkler = useRenkler();
+  const { koyuMu } = useTema();
   const s = useMetin();
   const m = s.gununAyeti;
   const navigation = useNavigation() as unknown as Navigasyon;
@@ -305,9 +306,9 @@ export const GununAyetiSayfasi: React.FC = () => {
               sagIkon="plus"
               onPress={sabitlenebilir ? () => void ayetServisi().widgetiSabitle().catch(() => false) : undefined}
             />
-            <Text style={{ marginTop: 8, fontSize: 12, lineHeight: 17, color: renkler.metinIkincil }}>{surumuKoru(ayet.tamKunye, ayet.mealSurumu)}</Text>
-            <TouchableOpacity testID="gunun-ayeti-tanzil" onPress={() => void Linking.openURL(TANZIL_ADRESI).catch(() => undefined)} accessibilityRole="link" style={{ minHeight: 44, justifyContent: 'center' }}>
-              <Text style={{ fontSize: 13, fontWeight: '600', color: renkler.birincil }}>{m.sayfa.tanzilBaglanti}</Text>
+            <TouchableOpacity testID="gunun-ayeti-tanzil" onPress={() => void Linking.openURL(TANZIL_ADRESI).catch(() => undefined)} accessibilityRole="link" accessibilityHint={m.sayfa.tanzilBaglanti} style={{ minHeight: 44, marginTop: 4, flexDirection: 'row', alignItems: 'center' }}>
+              <Text style={{ flex: 1, marginEnd: 12, fontSize: 12, lineHeight: 17, color: renkler.metinIkincil }}>{surumuKoru(ayet.tamKunye, ayet.mealSurumu)}</Text>
+              <FontAwesome5 name="external-link-alt" size={13} color={renkler.birincil} />
             </TouchableOpacity>
           </View>
         ) : null}
@@ -326,7 +327,7 @@ export const GununAyetiSayfasi: React.FC = () => {
 
   return (
     <View style={{ flex: 1, overflow: 'hidden', backgroundColor: renkler.arkaplan }} onLayout={(e) => setKap({ g: e.nativeEvent.layout.width, y: e.nativeEvent.layout.height })}>
-      {odakta ? <StatusBar barStyle={koyuYazi ? 'dark-content' : 'light-content'} /> : null}
+      {odakta ? <StatusBar barStyle={(panel === 'duzen' ? !koyuMu : koyuYazi) ? 'dark-content' : 'light-content'} /> : null}
       {kap.g > 0 && kayitli ? <GokGecisi genislik={kap.g} yukseklik={kap.y} ayar={cizilen} kutu={[0.08, ust / kap.y, 0.92, 1]} foto={foto} kimlik="ayet-ekrani" cisimYeri={CISIM_YERI} yildizsiz={yildizsiz} /> : null}
 
       <View style={{ flex: 1 }} accessibilityElementsHidden={sahneGizli} importantForAccessibility={sahneGizli ? 'no-hide-descendants' : 'auto'}>
