@@ -55,9 +55,10 @@ export class Isaretler {
       c.beginPath(); hal.forEach((P, k) => k ? c.lineTo(...P) : c.moveTo(...P)); c.closePath(); c.fillStyle = RENK.goz + '40'; c.fill(); for (const [k, s] of [[6, '#fff'], [3, RENK.goz]]) { c.strokeStyle = s; c.lineWidth = k; c.stroke(); }
       yazi.push(['goz', tarif.goz, [T[0], Math.max(...hal.map(P => P[1]))], RENK.goz]); this.bakis = p.clone();
     }
-    if (g.el) { c.globalAlpha = g.el * ark; const [tur, ek, ad] = tarif.el; let B; for (const s of ek) { const [a, b] = cift(S[s][tur === 'say' ? 'avuc' : tur]), y = yon([a, b]); if (tur === 'say') { a.y -= .1; B = px(a); } else B = ok(tur === 'avuc' ? a : b.addScaledVector(y, .012), y, tur === 'avuc' ? .2 : .11, RENK.el); } yazi.push(['el', ad, B, RENK.el]); }
+    if (g.el) { c.globalAlpha = g.el * ark; const [tur, ek, ad] = tarif.el; let B; for (const s of ek) { const [a, b] = cift(S[s][tur === 'say' ? 'avuc' : tur]), y = yon([a, b]); B = tur === 'say' ? px(a) : ok(tur === 'avuc' ? a : b.addScaledVector(y, .012), y, tur === 'avuc' ? .2 : .11, RENK.el); } if (tur !== 'par') B = [B[0], Math.max(B[1], ...[...ek].flatMap(s => [cift(S[s].avuc)[0], ...cift(S[s].par)]).map(P => px(P)[1] + 6))]; yazi.push(['el', ad, B, RENK.el]); } // avuç ya da parmak gösterilirken yazı elin altında durur, eli kapatmaz
     // yazılar: figür yerine oturunca belirir, birbirinin üstüne binmez
-    c.textBaseline = 'middle'; const rtl = document.documentElement.dir === 'rtl'; c.textAlign = rtl ? 'right' : 'left'; const kon = []; yazi.sort((a, b) => a[2][1] - b[2][1]);
+    c.textBaseline = 'middle'; const rtl = document.documentElement.dir === 'rtl'; c.textAlign = rtl ? 'right' : 'left'; const kon = []; const once = x => x[0] === 'el' && tarif.el[0] === 'isa' ? 0 : x[2][1]; yazi.sort((a, b) => once(a) - once(b)); // ikisine yer yoksa kalkan parmağın yazısı kalır
+   
     for (const [k, yeni, B, r] of yazi) { // eski yazı sönmeden yenisi yazılmaz
       if (B[0] < 0 || B[1] < 0 || B[0] > w || B[1] > h || (ark < .6 && (k === 'goz' || k === 'el'))) continue; // işaret kadrajda yoksa yazısı da yok
       const e = this.et[k] ||= { a: 0 }; if (dt > 1 || e.a < .02) e.m = yeni; const m = e.m; e.a += ((durgun && m === yeni ? 1 : 0) - e.a) * (dt > 1 ? 1 : 1 - Math.exp(-dt * 10)); if (e.a < .02) continue;
