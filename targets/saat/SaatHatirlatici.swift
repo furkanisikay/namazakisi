@@ -83,10 +83,12 @@ final class SaatHatirlatici: NSObject, UNUserNotificationCenterDelegate, @unchec
         let bitti = DispatchSemaphore(value: 0)
         merkez.getPendingNotificationRequests { bekleyen in
             let bizim = bekleyen.filter { $0.identifier.hasPrefix(SaatHatirlatmaPlani.kimlikOneki) }
-            let mevcut = Set(bizim.map { $0.identifier })
+            let mevcut = Dictionary(bizim.map { ($0.identifier, $0.content) }, uniquingKeysWith: { ilk, _ in ilk })
             let silinecek = bizim.map { $0.identifier }.filter { istenen[$0] == nil }
             if !silinecek.isEmpty { self.merkez.removePendingNotificationRequests(withIdentifiers: silinecek) }
-            for kayit in secilen where !mevcut.contains(kayit.id) {
+            // Kimlik saati tasimaz (tarih + vakit + seviye + dakika): konum, hesap yontemi ya da dil
+            // degisince ayni kimlik yeni saat/metinle gelir. `add` ayni kimligi yerinde degistirir.
+            for kayit in secilen where !Self.ayniMi(mevcut[kayit.id], kayit) {
                 self.merkez.add(Self.istek(kayit)) { hata in
                     if let hata { NSLog("[NamazSaat] Hatirlatma kurulamadi: %@", hata.localizedDescription) }
                 }
@@ -96,6 +98,12 @@ final class SaatHatirlatici: NSObject, UNUserNotificationCenterDelegate, @unchec
         _ = bitti.wait(timeout: .now() + 10)
     }
 
+    private static func ayniMi(_ kurulu: UNNotificationContent?, _ k: SaatPlanKaydi) -> Bool {
+        guard let kurulu else { return false }
+        return kurulu.title == k.baslik && kurulu.body == k.govde
+            && (kurulu.userInfo["ms"] as? NSNumber)?.int64Value == k.ms
+    }
+
     private static func istek(_ k: SaatPlanKaydi) -> UNNotificationRequest {
         let icerik = UNMutableNotificationContent()
         icerik.title = k.baslik
@@ -103,7 +111,7 @@ final class SaatHatirlatici: NSObject, UNUserNotificationCenterDelegate, @unchec
         icerik.sound = .default
         icerik.categoryIdentifier = kategori
         icerik.threadIdentifier = SaatHatirlatmaPlani.vakitOneki(tarih: k.tarih, vakit: k.vakit)
-        icerik.userInfo = ["tip": "muhafiz", "tarih": k.tarih, "vakit": k.vakit]
+        icerik.userInfo = ["tip": "muhafiz", "tarih": k.tarih, "vakit": k.vakit, "ms": NSNumber(value: k.ms)]
         // Zamana duyarli seviye saat hedefinde ayri yetki (entitlement) ister; sert/acil ton
         // yine de bilekte normal bildirim olarak gelir (telefondaki ayni kayit Odak'i deler).
         icerik.interruptionLevel = .active
