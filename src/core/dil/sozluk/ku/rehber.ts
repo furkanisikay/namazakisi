@@ -259,8 +259,8 @@ export const rehber: Sozluk['rehber'] = {
       cenazeDua: 'Ji bo yê mirî û hemû bawermendan dua bikin.',
       ayaktaSelam: 'Destên xwe berdin rex xwe û serê xwe pêşî bizivirînin rastê.',
       tesbihatBas: 'Piştî silavê, berî rabûnê bixwînin.',
-      say: 'Her destdana li xelekê yek tê jimartin.',
-      dua: 'Destên xwe li asta singê vekin û dua bikin.',
+      say: 'Bi tiliyên destê xwe yê rastê an bi tizbiyê bijmêrin. Her destdana li xelekê yek tê jimartin.',
+      dua: 'Destên xwe li asta singê vekin û dua bikin. Dema qediya, destên xwe li rûyê xwe bidin.',
       tesrik: 'Yekser piştî silava ferzê, berî axaftinê carekê bibêjin.',
       sehivBas: 'Di rûniştina dawî de Tehiyat û şehadetê bixwînin û derbasî selawatan nebin.',
       sehivSelam: 'Li her du aliyan silavê bidin û li cihê xwe bimînin. Îmam tenê li rastê silavê dide.',
@@ -286,6 +286,7 @@ export const rehber: Sozluk['rehber'] = {
       oturus: 'Dest li ser hêtan in.',
       sehadet: 'Tenê tiliya şehadetê ya destê rastê bilind dibe.',
       dua: 'Dest vekirî ne, kef li jor in.',
+      tesbih: 'Tiliya beranî ya destê rastê di her jimartinê de diçe movika din.',
     },
     ayak: {
       ayakta: 'Navbera lingan bi qasî çar tiliyan e.',
@@ -326,6 +327,7 @@ export const rehber: Sozluk['rehber'] = {
       ayakParmak: 'Tilî li Qibleyê',
       sagYanda: 'Du ling li rastê',
       avucYukari: 'Kef li jor',
+      tesbih: 'Bi tiliya beranî',
     },
     anlam: {
       tekbir: 'Xwedê herî mezin e.',

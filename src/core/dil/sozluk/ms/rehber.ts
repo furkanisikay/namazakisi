@@ -259,8 +259,8 @@ export const rehber: Sozluk['rehber'] = {
       cenazeDua: 'Berdoa untuk si mati dan semua orang beriman.',
       ayaktaSelam: 'Turunkan tangan ke sisi dan palingkan kepala ke kanan dahulu.',
       tesbihatBas: 'Baca selepas salam, sebelum bangun.',
-      say: 'Setiap sentuhan pada gelang dikira satu.',
-      dua: 'Buka tangan setinggi dada dan berdoa.',
+      say: 'Kira dengan jari tangan kanan atau tasbih. Setiap sentuhan pada gelang dikira satu.',
+      dua: 'Buka tangan setinggi dada dan berdoa. Setelah selesai, sapukan kedua-dua tangan ke muka.',
       tesrik: 'Sebut sekali sejurus selepas salam solat fardu, sebelum bercakap.',
       sehivBas: 'Pada duduk terakhir baca tahiyat dan syahadah, jangan terus ke selawat.',
       sehivSelam: 'Beri salam ke kedua-dua belah dan kekal di tempat. Imam memberi salam ke kanan sahaja.',
@@ -286,6 +286,7 @@ export const rehber: Sozluk['rehber'] = {
       oturus: 'Kedua-dua tangan berada di atas paha.',
       sehadet: 'Hanya jari telunjuk tangan kanan diangkat.',
       dua: 'Tangan terbuka, tapak menghadap ke atas.',
+      tesbih: 'Ibu jari tangan kanan beralih ke ruas jari seterusnya pada setiap kiraan.',
     },
     ayak: {
       ayakta: 'Jarak antara kedua-dua kaki kira-kira empat jari.',
@@ -326,6 +327,7 @@ export const rehber: Sozluk['rehber'] = {
       ayakParmak: 'Jari ke arah kiblat',
       sagYanda: 'Kedua-dua kaki ke kanan',
       avucYukari: 'Tapak ke atas',
+      tesbih: 'Kira dengan ibu jari',
     },
     anlam: {
       tekbir: 'Allah Maha Besar.',

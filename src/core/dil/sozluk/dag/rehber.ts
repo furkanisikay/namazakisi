@@ -259,8 +259,8 @@ export const rehber: Sozluk['rehber'] = {
       cenazeDua: 'Suhimi ya n-ti ŋun kpi maa mini Muslinnim’ zaa.',
       ayaktaSelam: 'Siɣisimi ya yi nuhi yi luɣa ni ka daŋ kpalim yi zuɣu nudirigu polo.',
       tesbihatBas: 'Karimi ya li salaam nyaaŋa, pɔi ka yi yiɣisi.',
-      say: 'Yi yi shihi gilima maa buyim, di kalila yini.',
-      dua: 'Yooimi ya yi nuhi nyɔɣu sani ka suhi.',
+      say: 'Kalimi ya ni yi nudirigu nubihi bee ni tasabiya. Yi yi shihi gilima maa buyim, di kalila yini.',
+      dua: 'Yooimi ya yi nuhi nyɔɣu sani ka suhi. Yi yi ti naai, yin zaŋmi ya yi nuhi shihi yi nina.',
       tesrik: 'Yɛlimi ya li yim farilla salaam nyaaŋa yomyom, pɔi ka yi tɔɣisi.',
       sehivBas: 'Ʒinibu bahigu ni, karimi ya Tahiyyaati ni shahaada, ka di chaŋ ya salaati ni.',
       sehivSelam: 'Yɛlimi ya salaam lua ayi zaa ka be yi zaani. Limaam yɛri salaam la nudirigu polo ko.',
@@ -286,6 +286,7 @@ export const rehber: Sozluk['rehber'] = {
       oturus: 'Nuhi maa be la gbala zuɣu.',
       sehadet: 'Nudirigu nubilwuhira koŋko n-yiɣisira.',
       dua: 'Nuhi yooya, ka nuhi puuni kpa zuɣusaa.',
+      tesbih: 'Nudirigu nubilkpɛŋ shihiri nubihi zilima yini kalibu kam puuni.',
     },
     ayak: {
       ayakta: 'Napɔna maa sunsuuni niŋdi kaman nubihi anahi.',
@@ -326,6 +327,7 @@ export const rehber: Sozluk['rehber'] = {
       ayakParmak: 'Nubihi kpa Alichibla',
       sagYanda: 'Napɔna ayi nudirigu',
       avucYukari: 'Nuhi puuni zuɣusaa',
+      tesbih: 'Kalimi ni nubilkpɛŋ',
     },
     anlam: {
       tekbir: 'Naawuni n-gari shɛlikam.',

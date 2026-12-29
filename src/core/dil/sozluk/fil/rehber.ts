@@ -259,8 +259,8 @@ export const rehber: Sozluk['rehber'] = {
       cenazeDua: 'Mag-dua para sa yumao at sa lahat ng mananampalataya.',
       ayaktaSelam: 'Ibaba ang mga kamay sa tagiliran at ibaling muna ang ulo sa kanan.',
       tesbihatBas: 'Bigkasin pagkatapos ng salam, bago tumayo.',
-      say: 'Isa ang bilang sa bawat pindot sa bilog.',
-      dua: 'Ibuka ang mga kamay sa taas ng dibdib at mag-dua.',
+      say: 'Magbilang sa mga daliri ng kanang kamay o gamit ang tasbih. Isa ang bilang sa bawat pindot sa bilog.',
+      dua: 'Ibuka ang mga kamay sa taas ng dibdib at mag-dua. Pagkatapos, ihaplos ang mga kamay sa inyong mukha.',
       tesrik: 'Bigkasin nang isang beses agad pagkatapos ng salam ng fard, bago magsalita.',
       sehivBas: 'Sa huling pag-upo, bigkasin ang Tahiyyat at shahadah, huwag tumuloy sa salawat.',
       sehivSelam: 'Mag-salam sa magkabilang panig at manatili sa puwesto. Sa kanan lang nagsa-salam ang imam.',
@@ -286,6 +286,7 @@ export const rehber: Sozluk['rehber'] = {
       oturus: 'Nasa mga hita ang mga kamay.',
       sehadet: 'Hintuturo lang ng kanang kamay ang tumataas.',
       dua: 'Nakabuka ang mga kamay, nakaharap pataas ang mga palad.',
+      tesbih: 'Sa bawat bilang, lumilipat ang kanang hinlalaki sa susunod na dugtungan ng daliri.',
     },
     ayak: {
       ayakta: 'Mga apat na daliri ang pagitan ng mga paa.',
@@ -326,6 +327,7 @@ export const rehber: Sozluk['rehber'] = {
       ayakParmak: 'Mga daliri sa Qiblah',
       sagYanda: 'Mga paa sa kanan',
       avucYukari: 'Palad pataas',
+      tesbih: 'Bilang sa hinlalaki',
     },
     anlam: {
       tekbir: 'Si Allah ang Pinakadakila.',

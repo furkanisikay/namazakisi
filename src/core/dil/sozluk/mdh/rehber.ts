@@ -259,8 +259,8 @@ export const rehber: Sozluk['rehber'] = {
       cenazeDua: 'Edu\'an nu su minatay endu su langun na manga mu\'min.',
       ayaktaSelam: 'Itagak nu su manga lima sa kilid endu ilingi nu muna su ulu sa kawanan.',
       tesbihatBas: 'Batia nu sa ulyan nu salam, sa di pan makatindeg.',
-      say: 'Uman kanu makatudu sa lidu na makabilang sa isa.',
-      dua: 'Bukai nu su manga lima sa sangul nu lalag endu edu\'a kanu.',
+      say: 'Bilang kanu sa manga tudlo na kawanan a lima atawa sa tasbi. Uman kanu makatudu sa lidu na makabilang sa isa.',
+      dua: 'Bukai nu su manga lima sa sangul nu lalag endu edu\'a kanu. Amayka nakapasad kanu, idampi nu su manga lima sa biyas nu.',
       tesrik: 'Edtalu nu sa makaisa guna mapasad su salam nu fard, sa di pan makadtalu.',
       sehivBas: 'Sa mauri a kapagayan, batia nu su Tahiyyat endu shahadah, da kanu taus sa salawat.',
       sehivSelam: 'Edsalam kanu sa duwa a kilid endu tatap kanu sa darpa nu. Su imam na edsalam sa kawanan bu.',
@@ -286,6 +286,7 @@ export const rehber: Sozluk['rehber'] = {
       oturus: 'Su manga lima lu sa pulu nu bubun.',
       sehadet: 'Su tudlo bu sa kawanan a lima i pedpulu.',
       dua: 'Nabukaan su manga lima, su palad na nakasangul sa pulu.',
+      tesbih: 'Su lakungan na kawanan a lima na pedtundug sa buku na tudlo sa uman bilang.',
     },
     ayak: {
       ayakta: 'Mana pat a tudlo i pageletan nu manga ay.',
@@ -326,6 +327,7 @@ export const rehber: Sozluk['rehber'] = {
       ayakParmak: 'Tudlo sa Qiblat',
       sagYanda: 'Duwa a ay sa kawanan',
       avucYukari: 'Palad sa pulu',
+      tesbih: 'Bilang sa lakungan',
     },
     anlam: {
       tekbir: 'Su Allah i labi a masla.',

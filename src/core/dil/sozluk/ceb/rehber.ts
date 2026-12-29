@@ -259,8 +259,8 @@ export const rehber: Sozluk['rehber'] = {
       cenazeDua: 'Mag-dua alang sa namatay ug sa tanang magtotoo.',
       ayaktaSelam: 'Ibutang ang mga kamot sa kilid ug ilingi una ang ulo sa tuo.',
       tesbihatBas: 'Litoka human sa salam, sa dili pa motindog.',
-      say: 'Matag hikap sa lingin maihap nga usa.',
-      dua: 'Buksi ang mga kamot sa gihabogon sa dughan ug mag-dua.',
+      say: 'Pag-ihap sa mga tudlo sa inyong tuo nga kamot o gamit ang tasbih. Matag hikap sa lingin maihap nga usa.',
+      dua: 'Buksi ang mga kamot sa gihabogon sa dughan ug mag-dua. Pagkahuman, ihaplas ang mga kamot sa inyong nawong.',
       tesrik: 'Litoka kausa dayon human sa salam sa fard, sa dili pa mosulti.',
       sehivBas: 'Sa kataposang paglingkod, litoka ang Tahiyyat ug shahadah, ayaw padayon sa salawat.',
       sehivSelam: 'Mag-salam sa duha ka kilid ug pabilin sa puwesto. Sa tuo ra mo-salam ang imam.',
@@ -286,6 +286,7 @@ export const rehber: Sozluk['rehber'] = {
       oturus: 'Naa sa mga paa ang mga kamot.',
       sehadet: 'Ang tudlo lang sa tuong kamot ang mopataas.',
       dua: 'Bukas ang mga kamot, nag-atubang pataas ang mga palad.',
+      tesbih: 'Sa matag ihap, ang kumagko sa tuo nga kamot mobalhin sa sunod nga lutahan sa tudlo.',
     },
     ayak: {
       ayakta: 'Mga upat ka tudlo ang gilay-on sa mga tiil.',
@@ -326,6 +327,7 @@ export const rehber: Sozluk['rehber'] = {
       ayakParmak: 'Mga tudlo sa Qibla',
       sagYanda: 'Mga tiil sa tuo',
       avucYukari: 'Palad pataas',
+      tesbih: 'Ihap sa kumagko',
     },
     anlam: {
       tekbir: 'Si Allah ang Labing Bantogan.',

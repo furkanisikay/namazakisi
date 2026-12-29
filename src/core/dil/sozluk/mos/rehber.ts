@@ -259,8 +259,8 @@ export const rehber: Sozluk['rehber'] = {
       cenazeDua: 'Maan-y doaag n kõ kũ wã la muminã fãa.',
       ayaktaSelam: 'Sik-y y nusã y sɛɛsẽ, n reng n wẽneg y zugã rɩtgo.',
       tesbihatBas: 'Karem-y salaamã poore, n yaool n yiki.',
-      say: 'Y sã n sɩɩs gilgã naoor fãa, a sõdga a yembre.',
-      dua: 'Pak-y y nusã yãoogã taoor n maan doaaga.',
+      say: 'Sõdg-y ne y rɩtgã nug-bi wall ne tasbiya. Y sã n sɩɩs gilgã naoor fãa, a sõdga a yembre.',
+      dua: 'Pak-y y nusã yãoogã taoor n maan doaaga. Y sã n sa, bɩ y maan y nusã n yẽes y nengã.',
       tesrik: 'Yeel-y rẽ naoor a yembr farlã salaam poore tao-tao, n yaool n gome.',
       sehivBas: 'Zĩndg yaoolem pʋgẽ, karem-y Tahiyaat la shahaada, la ra tal-y n tãag salaat ye.',
       sehivSelam: 'Yeel-y salaam sɛɛs a yiibã fãa la y pa y zĩigẽ. Imaamã yeta salaam rɩtg bala.',
@@ -286,6 +286,7 @@ export const rehber: Sozluk['rehber'] = {
       oturus: 'Nusã bee gɛrsã zugu.',
       sehadet: 'Rɩtgã nug-bi-wilgdã bal n zẽkda.',
       dua: 'Nusã yaa pakre, nus-pʋsã tees yĩngri.',
+      tesbih: 'Rɩtgã nug-bi-kãsengã kẽngda nug-bi-yĩngã zẽng ning sẽn pʋgdã sõdgr fãa.',
     },
     ayak: {
       ayakta: 'Naoã sʋka ta wala nug-bi a naase.',
@@ -326,6 +327,7 @@ export const rehber: Sozluk['rehber'] = {
       ayakParmak: 'Nao-bi tees Kiblã',
       sagYanda: 'Nao a yiibã rɩtgo',
       avucYukari: 'Nus-pʋs yĩngri',
+      tesbih: 'Sõdg ne nug-bi-kãsenga',
     },
     anlam: {
       tekbir: 'Wẽnd n yɩɩd fãa.',

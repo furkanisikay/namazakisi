@@ -259,8 +259,8 @@ export const rehber: Sozluk['rehber'] = {
       cenazeDua: 'Manaova doà ho an\'ny maty sy ny mpino rehetra.',
       ayaktaSelam: 'Alatsaho eo anilany ny tanana ary atodiho miankavanana aloha ny loha.',
       tesbihatBas: 'Vakio aorian\'ny salama, alohan\'ny hitsanganana.',
-      say: 'Isa iray isaky ny mikasika ny boribory.',
-      dua: 'Velaro eo amin\'ny haavon\'ny tratra ny tanana ary manaova doà.',
+      say: 'Isao amin\'ny rantsantanana havanana na amin\'ny tasbih. Isa iray isaky ny mikasika ny boribory.',
+      dua: 'Velaro eo amin\'ny haavon\'ny tratra ny tanana ary manaova doà. Rehefa vita, asoso amin\'ny tava ny tanana.',
       tesrik: 'Lazao indray mandeha avy hatrany aorian\'ny salaman\'ny farida, alohan\'ny hitenenana.',
       sehivBas: 'Amin\'ny fipetrahana farany dia vakio ny Tahiyyat sy ny shahada, aza mandroso amin\'ny salawat.',
       sehivSelam: 'Manaova salama amin\'ny lafiny roa ary mijanòna eo amin\'ny toeranao. Ny imam dia miankavanana ihany.',
@@ -286,6 +286,7 @@ export const rehber: Sozluk['rehber'] = {
       oturus: 'Eo ambonin\'ny fe ny tanana.',
       sehadet: 'Ny fanondro amin\'ny tanana havanana ihany no miakatra.',
       dua: 'Mivelatra ny tanana, miatrika ny ambony ny felatanana.',
+      tesbih: 'Mifindra amin\'ny tonon-drantsana manaraka ny ankihibe havanana isaky ny manisa.',
     },
     ayak: {
       ayakta: 'Efa-drantsana eo ho eo ny elanelan\'ny tongotra.',
@@ -326,6 +327,7 @@ export const rehber: Sozluk['rehber'] = {
       ayakParmak: 'Rantsana mankany Kibla',
       sagYanda: 'Tongotra roa havanana',
       avucYukari: 'Felatanana miakatra',
+      tesbih: 'Isaina amin\'ny ankihibe',
     },
     anlam: {
       tekbir: 'Allah no lehibe indrindra.',

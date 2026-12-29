@@ -259,8 +259,8 @@ export const rehber: Sozluk['rehber'] = {
       cenazeDua: 'Rabteh kee moominiinih inkih duqaa aba.',
       ayaktaSelam: 'Gabooba maqarracal oobisaay naharal amo midgal korisa.',
       tesbihatBas: 'Salaamak lakal, ugtaanamak naharal ikriya.',
-      say: 'Qangabul ayyi xagna inki adda lowsimta.',
-      dua: 'Gabooba alil afal fakaay duqaa aba.',
+      say: 'Midgi gabah feeraarih hinnay tasbiicih loowisa. Qangabul ayyi xagna inki adda lowsimta.',
+      dua: 'Gabooba alil afal fakaay duqaa aba. Gaba kalteenik, gabooba foola edde masaha.',
       tesrik: 'Fardi salaamak lakal garciik, wannisak naharal inkitto inna.',
       sehivBas: 'Ellecabo daffeynal Tachiyyaat kee shahaada ikriya, salawaatal matatrina.',
       sehivSelam: 'Nammay gubul salaam inna kee sin arcal raaqa. Imaam midgal dibuk salaam iyya.',
@@ -286,6 +286,7 @@ export const rehber: Sozluk['rehber'] = {
       oturus: 'Gabooba sarbat amol tan.',
       sehadet: 'Midgi gabah astaybulli fera dibuk ugutta.',
       dua: 'Gabooba fakteh, ginnabatti qaran fan.',
+      tesbih: 'Midgi gabah abbixxa inki adda loowoh fera xalabuh xagta.',
     },
     ayak: {
       ayakta: 'Ibitteh fan ferooda affarah gide.',
@@ -326,6 +327,7 @@ export const rehber: Sozluk['rehber'] = {
       ayakParmak: 'Ferooda kiblat gital',
       sagYanda: 'Namma iba midgal',
       avucYukari: 'Ginnabatti qaran fan',
+      tesbih: 'Abbixxat loowisan',
     },
     anlam: {
       tekbir: 'Yalla inkih kaxxa.',

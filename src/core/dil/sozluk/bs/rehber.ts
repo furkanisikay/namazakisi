@@ -259,8 +259,8 @@ export const rehber: Sozluk['rehber'] = {
       cenazeDua: 'Učite dovu za umrlog i sve vjernike.',
       ayaktaSelam: 'Spustite ruke niz tijelo i okrenite glavu prvo udesno.',
       tesbihatBas: 'Učite nakon selama, prije ustajanja.',
-      say: 'Svaki dodir kruga broji se kao jedan.',
-      dua: 'Raširite dlanove u visini prsa i učite dovu.',
+      say: 'Brojite na prste desne ruke ili na tespih. Svaki dodir kruga broji se kao jedan.',
+      dua: 'Raširite dlanove u visini prsa i učite dovu. Kada završite, potarite lice rukama.',
       tesrik: 'Izgovorite ga jednom odmah nakon selama farza, prije ikakvog razgovora.',
       sehivBas: 'Na posljednjem sjedenju proučite Et-tehijjatu i šehadet, a ne prelazite na salavate.',
       sehivSelam: 'Predajte selam na obje strane i ostanite na mjestu. Imam predaje selam samo udesno.',
@@ -286,6 +286,7 @@ export const rehber: Sozluk['rehber'] = {
       oturus: 'Ruke su na bedrima.',
       sehadet: 'Podiže se samo kažiprst desne ruke.',
       dua: 'Ruke su otvorene, dlanovi okrenuti prema gore.',
+      tesbih: 'Palac desne ruke pri svakom brojanju prelazi na sljedeći zglob prsta.',
     },
     ayak: {
       ayakta: 'Stopala su razmaknuta oko četiri prsta.',
@@ -326,6 +327,7 @@ export const rehber: Sozluk['rehber'] = {
       ayakParmak: 'Prsti prema kibli',
       sagYanda: 'Oba stopala desno',
       avucYukari: 'Dlanovi prema gore',
+      tesbih: 'Broji se palcem',
     },
     anlam: {
       tekbir: 'Allah je najveći.',

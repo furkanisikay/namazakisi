@@ -22,7 +22,8 @@ export const DURUS = {
   sehadet: otur('sehadet', { el: 'sehadet', kam: { butun: [-32, 16, 2.4], el: [-60, 24, .9] } }),
   selamSag: selam('selamSag', -24), selamSol: selam('selamSol', 24),
   ayaktaSelamSag: ayaktaSelam('ayaktaSelam', -26), ayaktaSelamSol: ayaktaSelam('selamSol', 26),
-  dua: otur('dua', { el: 'dua', kam: { butun: [30, 12, 2.8], el: [20, 26, 1.2] } })
+  dua: otur('dua', { el: 'dua', kam: { butun: [30, 12, 2.8], el: [20, 26, 1.2] } }),
+  tesbih: otur('say', { el: 'tesbih', kam: { butun: [-30, 22, 1.95], el: [-24, 40, .8] } })
 };
 export const SIRA = Object.keys(DURUS); // küçük resim şeridindeki yer
 const sec = (o, k, c) => o[k + (c === 'kadin' ? 'K' : 'E')] ?? o[k];
@@ -32,14 +33,14 @@ export const yakinMetni = (durus, odak, c) => sec({ el, ayak, bas }[odak], DURUS
 export const bitis = a => (a.durus === 'tekbir' && { '-tekbir': 'niyet', kiyam: 'kiyam' }[a.klip.at(-1)]) || a.durus;
 export const secdeMi = d => d === 'secde' || d === 'secde2';
 
-// Açılıp kapanan işaretler: bakış, göğüs, [tür, taraflar, kısa ad]. Türler sahnedeki noktalar: par parmak, avuc avuç içi, isa şehadet parmağı, ara iki ayak arası, parmak ayak parmağı.
+// Açılıp kapanan işaretler: bakış, göğüs, [tür, taraflar, kısa ad]. Türler sahnedeki noktalar: par parmak, avuc avuç içi, isa şehadet parmağı, ara iki ayak arası, say sayan el (yalnız yazı, elin üstü kapanmaz), parmak ayak parmağı.
 const DIK = { goz: I.secdeYeri, gov: I.gogus, ayak: ['ara', 'LR', I.dortParmak] };
 const OTURMA = { goz: I.kucak, gov: I.gogus, el: ['par', 'LR', I.uyluk], e: { ayak: ['parmak', 'R', I.ayakParmak] }, k: { ayak: ['ayak', 'LR', I.sagYanda] } };
 const YON = {
   niyet: { ...DIK, el: ['par', 'LR', I.yanda] }, tekbir: { ...DIK, el: ['avuc', 'LR', I.avuc] }, kiyam: { ...DIK, el: ['par', 'R', I.sagUstte] },
   ruku: { goz: I.ayakUstu, ayak: DIK.ayak, e: { el: ['par', 'LR', I.dizKavrar] }, k: { el: ['par', 'LR', I.dizUstte] } },
   secde: { goz: I.burun, onde: true, el: ['par', 'LR', I.bitisik] }, // onde: işaret bedenin altında kalsa da soluklaşmaz
-  kade: OTURMA, sehadet: { ...OTURMA, el: ['isa', 'R', I.sehadet] }, selamSag: { ...OTURMA, goz: I.omuz, gov: I.gogusKalir }, dua: { ...OTURMA, el: ['avuc', 'LR', I.avucYukari] }
+  kade: OTURMA, sehadet: { ...OTURMA, el: ['isa', 'R', I.sehadet] }, selamSag: { ...OTURMA, goz: I.omuz, gov: I.gogusKalir }, dua: { ...OTURMA, el: ['avuc', 'LR', I.avucYukari] }, tesbih: { gov: I.gogus, el: ['say', 'R', I.tesbih] }
 };
 YON.kavme = YON.niyet; YON.kalkis = YON.kiyam; YON.secde2 = YON.secde; YON.celse = YON.kade; YON.selamSol = YON.selamSag; YON.ayaktaSelamSag = YON.ayaktaSelamSol = { ...YON.niyet, goz: I.omuz, gov: I.gogusKalir };
 export const isaret = (d, c) => ({ ...YON[d], ...YON[d][c[0]] });

@@ -19,6 +19,7 @@ export class Isaretler {
   ciz(insan, kam, acik, tarif, durgun, dt, bos) {
     const { t, c, g } = this, w = t.clientWidth, h = t.clientHeight, o = Math.min(devicePixelRatio, 2); if (t.width !== Math.round(w * o) || t.height !== Math.round(h * o)) { t.width = Math.round(w * o); t.height = Math.round(h * o); }
     const f = dt > 1 ? 1 : 1 - Math.exp(-dt * 14); let var_ = false; for (const k in g) { g[k] += ((acik[k] && tarif[k] ? 1 : 0) - g[k]) * f; if (g[k] < .01) g[k] = 0; else var_ = true; }
+    const onde = tarif.onde; for (const k in g) if (tarif[k]) this.et[k + '_'] = tarif[k]; tarif = { goz: this.et.goz_, el: this.et.el_, ayak: this.et.ayak_, gov: this.et.gov_ }; // kalkan işaret son hâliyle söner
     c.setTransform(o, 0, 0, o, 0, 0); c.clearRect(0, 0, w, h); const Y = insan.h.yon; if (this.kisiler) this.adlar(kam, w, h, bos); if (!var_ || !Y) return; c.lineCap = c.lineJoin = 'round';
     // ark: arkadan bakınca bedenin örttüğü bakış ve el işaretleri soluklaşır
     const q = v(), px = p => { q.copy(p).project(kam); return [(q.x + 1) / 2 * w, (1 - q.y) / 2 * h]; }, cift = n => [insan.nokta(n[0], n[1], v()), insan.nokta(n[2], n[3], v())], yazi = [];
@@ -30,7 +31,7 @@ export class Isaretler {
       for (const [k, s, e] of [[8, '#fff', 2.2], [4, r, 0]]) { c.strokeStyle = c.fillStyle = s; c.lineWidth = k; c.beginPath(); c.moveTo(...A); c.lineTo(B[0] - x * bs, B[1] - z * bs); c.stroke(); uc(B, e); }
       return B;
     };
-    const ark = tarif.onde ? 1 : kis(1 - (kam.position.y - .25) * 2.5, .3, 1), yon = ([a, b]) => v().subVectors(b, a).normalize(), S = { L: Y.L, R: Y.R };
+    const ark = onde ? 1 : kis(1 - (kam.position.y - .25) * 2.5, .3, 1), yon = ([a, b]) => v().subVectors(b, a).normalize(), S = { L: Y.L, R: Y.R };
     if (g.gov) { c.globalAlpha = g.gov; const [a, b] = cift(Y.gov), y = yon([a, b]); if (Math.abs(y.z) < .6) { y.z = 0; y.normalize(); a.addScaledVector(y, .17); const B = ok(a, y, .34, RENK.gov); yazi.push(['gov', tarif.gov, B, RENK.gov]); } }
     if (g.ayak) {
       c.globalAlpha = g.ayak; const [tur, ek, ad] = tarif.ayak; let B;
@@ -54,7 +55,7 @@ export class Isaretler {
       c.beginPath(); hal.forEach((P, k) => k ? c.lineTo(...P) : c.moveTo(...P)); c.closePath(); c.fillStyle = RENK.goz + '40'; c.fill(); for (const [k, s] of [[6, '#fff'], [3, RENK.goz]]) { c.strokeStyle = s; c.lineWidth = k; c.stroke(); }
       yazi.push(['goz', tarif.goz, [T[0], Math.max(...hal.map(P => P[1]))], RENK.goz]); this.bakis = p.clone();
     }
-    if (g.el) { c.globalAlpha = g.el * ark; const [tur, ek, ad] = tarif.el; let B; for (const s of ek) { const [a, b] = cift(S[s][tur]), y = yon([a, b]); B = ok(tur === 'avuc' ? a : b.addScaledVector(y, .012), y, tur === 'avuc' ? .2 : .11, RENK.el); } yazi.push(['el', ad, B, RENK.el]); }
+    if (g.el) { c.globalAlpha = g.el * ark; const [tur, ek, ad] = tarif.el; let B; for (const s of ek) { const [a, b] = cift(S[s][tur === 'say' ? 'avuc' : tur]), y = yon([a, b]); if (tur === 'say') { a.y -= .1; B = px(a); } else B = ok(tur === 'avuc' ? a : b.addScaledVector(y, .012), y, tur === 'avuc' ? .2 : .11, RENK.el); } yazi.push(['el', ad, B, RENK.el]); }
     // yazılar: figür yerine oturunca belirir, birbirinin üstüne binmez
     c.textBaseline = 'middle'; const rtl = document.documentElement.dir === 'rtl'; c.textAlign = rtl ? 'right' : 'left'; const kon = []; yazi.sort((a, b) => a[2][1] - b[2][1]);
     for (const [k, yeni, B, r] of yazi) { // eski yazı sönmeden yenisi yazılmaz

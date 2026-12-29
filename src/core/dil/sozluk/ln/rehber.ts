@@ -259,8 +259,8 @@ export const rehber: Sozluk['rehber'] = {
       cenazeDua: 'Bosala dua mpo na mowei mpe bandimi nyonso.',
       ayaktaSelam: 'Botika maboko na mipanzi mpe bobalola liboso moto na mobali.',
       tesbihatBas: 'Botanga nsima ya salam, liboso ya kotelema.',
-      say: 'Mbala nyonso oyo bosimbi zongazonga etangami moko.',
-      dua: 'Bofungola maboko na molai ya ntolo mpe bosala dua.',
+      say: 'Botanga na misapi ya loboko ya mobali to na tasbih. Mbala nyonso oyo bosimbi zongazonga etangami moko.',
+      dua: 'Bofungola maboko na molai ya ntolo mpe bosala dua. Soki bosilisi, boleka maboko na elongi na bino.',
       tesrik: 'Boloba yango mbala moko nsima ya salam ya fard, liboso ya koloba.',
       sehivBas: 'Na kofanda ya nsuka, botanga Tahiyyat mpe shahada, kasi bokende na salawat te.',
       sehivSelam: 'Bopesa salam na mipanzi mibale mpe botikala esika bozali. Imam apesaka salam kaka na mobali.',
@@ -286,6 +286,7 @@ export const rehber: Sozluk['rehber'] = {
       oturus: 'Maboko ezali likolo ya bibelo.',
       sehadet: 'Kaka mosapi ya kolakisa ya loboko ya mobali etombwamaka.',
       dua: 'Maboko efungwami, matandu etali likolo.',
+      tesbih: 'Mosapi monene ya loboko ya mobali ekendaka na lisangani ya mosapi elandi na motango nyonso.',
     },
     ayak: {
       ayakta: 'Na kati ya makolo ezali na ntaka ya misapi minei.',
@@ -326,6 +327,7 @@ export const rehber: Sozluk['rehber'] = {
       ayakParmak: 'Misapi na Qibla',
       sagYanda: 'Makolo mibale na mobali',
       avucYukari: 'Matandu likolo',
+      tesbih: 'Kotanga na mosapi monene',
     },
     anlam: {
       tekbir: 'Allah azali Monene koleka.',

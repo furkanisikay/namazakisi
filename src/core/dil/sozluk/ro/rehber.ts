@@ -259,8 +259,8 @@ export const rehber: Sozluk['rehber'] = {
       cenazeDua: 'Rugați-vă pentru persoana decedată și pentru toți credincioșii.',
       ayaktaSelam: 'Lăsați mâinile pe lângă corp și întoarceți capul mai întâi spre dreapta.',
       tesbihatBas: 'Recitați după salam, înainte de a vă ridica.',
-      say: 'Fiecare atingere a inelului numără unu.',
-      dua: 'Deschideți mâinile la nivelul pieptului și rugați-vă.',
+      say: 'Numărați pe degetele mâinii drepte sau cu mătănii. Fiecare atingere a inelului numără unu.',
+      dua: 'Deschideți mâinile la nivelul pieptului și rugați-vă. La sfârșit, treceți mâinile peste față.',
       tesrik: 'Spuneți-l o dată imediat după salamul rugăciunii fard, fără să vorbiți înainte.',
       sehivBas: 'La ultima ședere recitați Tahiyyat și mărturisirea de credință, fără să treceți la salawat.',
       sehivSelam: 'Dați salam în ambele părți și rămâneți pe loc. Imamul dă salam doar spre dreapta.',
@@ -286,6 +286,7 @@ export const rehber: Sozluk['rehber'] = {
       oturus: 'Mâinile stau pe coapse.',
       sehadet: 'Se ridică numai arătătorul mâinii drepte.',
       dua: 'Mâinile deschise, palmele în sus.',
+      tesbih: 'La fiecare numărare, degetul mare drept trece la următoarea falangă.',
     },
     ayak: {
       ayakta: 'Picioarele sunt depărtate cam la patru degete.',
@@ -326,6 +327,7 @@ export const rehber: Sozluk['rehber'] = {
       ayakParmak: 'Degetele spre Qibla',
       sagYanda: 'Ambele picioare la dreapta',
       avucYukari: 'Palmele în sus',
+      tesbih: 'Se numără cu degetul mare',
     },
     anlam: {
       tekbir: 'Allah este cel mai Mare.',

@@ -259,8 +259,8 @@ export const rehber: Sozluk['rehber'] = {
       cenazeDua: 'Bitten Sie für den Verstorbenen und alle Gläubigen.',
       ayaktaSelam: 'Lassen Sie die Hände sinken und drehen Sie den Kopf zuerst nach rechts.',
       tesbihatBas: 'Sprechen Sie dies nach dem Salam, bevor Sie aufstehen.',
-      say: 'Jedes Tippen auf den Ring zählt eins.',
-      dua: 'Öffnen Sie die Hände auf Brusthöhe und sprechen Sie ein Bittgebet.',
+      say: 'Zählen Sie an den Fingern der rechten Hand oder mit einer Gebetskette. Jedes Tippen auf den Ring zählt eins.',
+      dua: 'Öffnen Sie die Hände auf Brusthöhe und sprechen Sie ein Bittgebet. Streichen Sie danach mit den Händen über das Gesicht.',
       tesrik: 'Sprechen Sie es einmal gleich nach dem Salam des Fard, ohne vorher zu reden.',
       sehivBas: 'Sprechen Sie im letzten Sitzen das Tahiyyat und das Glaubensbekenntnis, aber noch nicht die Salawat.',
       sehivSelam: 'Geben Sie den Salam nach beiden Seiten und bleiben Sie sitzen. Der Imam gibt ihn nur nach rechts.',
@@ -286,6 +286,7 @@ export const rehber: Sozluk['rehber'] = {
       oturus: 'Die Hände liegen auf den Oberschenkeln.',
       sehadet: 'Nur der rechte Zeigefinger wird gehoben.',
       dua: 'Die Hände sind offen, die Handflächen zeigen nach oben.',
+      tesbih: 'Der rechte Daumen rückt bei jedem Zählen zum nächsten Fingerglied.',
     },
     ayak: {
       ayakta: 'Die Füße stehen etwa vier Finger breit auseinander.',
@@ -326,6 +327,7 @@ export const rehber: Sozluk['rehber'] = {
       ayakParmak: 'Zehen zur Qibla',
       sagYanda: 'Beide Füße rechts',
       avucYukari: 'Handflächen nach oben',
+      tesbih: 'Mit dem Daumen zählen',
     },
     anlam: {
       tekbir: 'Allah ist der Größte.',

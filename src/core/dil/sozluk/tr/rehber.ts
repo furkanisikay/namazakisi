@@ -254,8 +254,8 @@ export const rehber = {
       cenazeDua: 'Ölen kişi ve bütün müminler için dua edin.',
       ayaktaSelam: 'Ellerinizi yanlarınıza bırakıp başınızı önce sağa çevirin.',
       tesbihatBas: 'Selamdan sonra yerinizden kalkmadan okuyun.',
-      say: 'Halkaya her dokunuşta bir tane sayılır.',
-      dua: 'Ellerinizi göğsünüzün hizasında açıp dua edin.',
+      say: 'Sağ elinizin parmaklarıyla ya da tesbihle sayın. Halkaya her dokunuşta bir tane sayılır.',
+      dua: 'Ellerinizi göğsünüzün hizasında açıp dua edin. Bitince ellerinizi yüzünüze sürün.',
       tesrik: 'Farzın selamından hemen sonra, konuşmadan bir kere söyleyin.',
       sehivBas: 'Son oturuşta Tahiyyât’ı ve kelime-i şehadeti okuyun, salavatlara geçmeyin.',
       sehivSelam: 'İki yana selam verip yerinizde kalın. İmam yalnız sağa selam verir.',
@@ -281,6 +281,7 @@ export const rehber = {
       oturus: 'Eller uylukların üzerinde.',
       sehadet: 'Yalnız sağ elin şehadet parmağı kalkar.',
       dua: 'Eller açık, avuçlar yukarı bakar.',
+      tesbih: 'Sağ elin başparmağı her sayıda sıradaki boğuma değer.',
     },
     ayak: {
       ayakta: 'Ayakların arası dört parmak kadar açık.',
@@ -322,6 +323,7 @@ export const rehber = {
       ayakParmak: 'Parmaklar kıbleye',
       sagYanda: 'İki ayak sağ yanda',
       avucYukari: 'Avuçlar yukarı',
+      tesbih: 'Başparmakla sayılır',
     },
     /** Okunanların anlamı. Sûrelerin meali burada değil, ayet paketindedir. */
     anlam: {

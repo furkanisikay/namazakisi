@@ -259,8 +259,8 @@ export const rehber: Sozluk['rehber'] = {
       cenazeDua: 'Ẹ ṣe àdúà fún òkú àti gbogbo onígbàgbọ́.',
       ayaktaSelam: 'Ẹ fi ọwọ́ sílẹ̀ sí ẹ̀gbẹ́ kí ẹ sì kọ́kọ́ yí orí sí ọ̀tún.',
       tesbihatBas: 'Ẹ kà á lẹ́yìn sálámà, ṣáájú dídìde.',
-      say: 'Ìfọwọ́kàn òbìrí kọ̀ọ̀kan ni a kà sí ẹyọ kan.',
-      dua: 'Ẹ ṣí ọwọ́ ní gíga àyà kí ẹ sì ṣe àdúà.',
+      say: 'Ẹ fi àwọn ìka ọwọ́ ọ̀tún tàbí tẹ̀súbà kà á. Ìfọwọ́kàn òbìrí kọ̀ọ̀kan ni a kà sí ẹyọ kan.',
+      dua: 'Ẹ ṣí ọwọ́ ní gíga àyà kí ẹ sì ṣe àdúà. Nígbà tí ẹ bá parí, ẹ fi ọwọ́ pa ojú yín.',
       tesrik: 'Ẹ sọ ọ́ lẹ́ẹ̀kan lẹ́sẹ̀kẹsẹ̀ lẹ́yìn sálámà fard, kí ẹ tó sọ̀rọ̀.',
       sehivBas: 'Nínú ìjókòó ìkẹyìn, ẹ ka Tahiyyat àti ìjẹ́rìí, ẹ má kọjá sí salawat.',
       sehivSelam: 'Ẹ ṣe sálámà sí ẹ̀gbẹ́ méjèèjì kí ẹ sì dúró sí ààyè yín. Ọ̀tún nìkan ni imam máa ń ṣe sálámà sí.',
@@ -286,6 +286,7 @@ export const rehber: Sozluk['rehber'] = {
       oturus: 'Ọwọ́ wà lórí itan.',
       sehadet: 'Ìka ìfábẹ̀là ọwọ́ ọ̀tún nìkan ló ń gbéra.',
       dua: 'Ọwọ́ ṣí sílẹ̀, àtẹ́lẹwọ́ kọjú sókè.',
+      tesbih: 'Àtàǹpàkò ọwọ́ ọ̀tún ń lọ sí oríkèé ìka tó kàn ní kíkà kọ̀ọ̀kan.',
     },
     ayak: {
       ayakta: 'Àlàfo ẹsẹ̀ méjèèjì tó ìka mẹ́rin.',
@@ -326,6 +327,7 @@ export const rehber: Sozluk['rehber'] = {
       ayakParmak: 'Ìka sí Ƙiblah',
       sagYanda: 'Ẹsẹ̀ méjèèjì sí ọ̀tún',
       avucYukari: 'Àtẹ́lẹwọ́ sókè',
+      tesbih: 'Ẹ fi àtàǹpàkò kà',
     },
     anlam: {
       tekbir: 'Allāhu ló tóbi jùlọ.',

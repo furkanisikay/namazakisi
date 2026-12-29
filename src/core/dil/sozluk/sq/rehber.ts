@@ -259,8 +259,8 @@ export const rehber: Sozluk['rehber'] = {
       cenazeDua: 'Bëni dua për të ndjerin dhe për të gjithë besimtarët.',
       ayaktaSelam: 'Lëshoni duart anash dhe ktheni kokën së pari djathtas.',
       tesbihatBas: 'Lexojini pas selamit, para se të ngriheni.',
-      say: 'Çdo prekje e unazës numërohet një.',
-      dua: 'Hapni duart në lartësinë e gjoksit dhe bëni dua.',
+      say: 'Numëroni me gishtat e dorës së djathtë ose me tespih. Çdo prekje e unazës numërohet një.',
+      dua: 'Hapni duart në lartësinë e gjoksit dhe bëni dua. Kur të mbaroni, kaloni duart mbi fytyrë.',
       tesrik: 'Thojeni një herë menjëherë pas selamit të farzit, pa folur më parë.',
       sehivBas: 'Në uljen e fundit lexoni Et-tehijatin dhe shehadetin, mos kaloni te salavatet.',
       sehivSelam: 'Jepni selam në të dyja anët dhe qëndroni në vend. Imami jep selam vetëm djathtas.',
@@ -286,6 +286,7 @@ export const rehber: Sozluk['rehber'] = {
       oturus: 'Duart janë mbi kofshë.',
       sehadet: 'Ngrihet vetëm gishti tregues i dorës së djathtë.',
       dua: 'Duart janë hapur, pëllëmbët lart.',
+      tesbih: 'Gishti i madh i dorës së djathtë kalon te nyja tjetër në çdo numërim.',
     },
     ayak: {
       ayakta: 'Këmbët janë rreth katër gishta larg njëra-tjetrës.',
@@ -326,6 +327,7 @@ export const rehber: Sozluk['rehber'] = {
       ayakParmak: 'Gishtat nga kibla',
       sagYanda: 'Të dyja këmbët djathtas',
       avucYukari: 'Pëllëmbët lart',
+      tesbih: 'Numërohet me gishtin e madh',
     },
     anlam: {
       tekbir: 'Allahu është më i Madhi.',

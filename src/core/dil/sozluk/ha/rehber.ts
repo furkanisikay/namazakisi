@@ -259,8 +259,8 @@ export const rehber: Sozluk['rehber'] = {
       cenazeDua: 'Ku yi wa mamaci da dukan muminai adduʼa.',
       ayaktaSelam: 'Ku saki hannaye a gefe ku fara juya kai dama.',
       tesbihatBas: 'Ku karanta bayan sallama, kafin ku tashi.',
-      say: 'Duk taɓa daʼirar ana ƙirga ta ɗaya.',
-      dua: 'Ku buɗe hannaye a tsayin ƙirji ku yi adduʼa.',
+      say: 'Ku ƙirga da yatsun hannun dama ko da carbi. Duk taɓa daʼirar ana ƙirga ta ɗaya.',
+      dua: 'Ku buɗe hannaye a tsayin ƙirji ku yi adduʼa. Idan kun gama, ku shafa fuskarku da hannaye.',
       tesrik: 'Ku faɗa sau ɗaya nan da nan bayan sallamar farilla, kafin ku yi magana.',
       sehivBas: 'A zaman ƙarshe ku karanta tahiyya da shahada, kada ku wuce zuwa salati.',
       sehivSelam: 'Ku yi sallama ga ɓangarori biyu ku tsaya a wurinku. Liman yana yin sallama zuwa dama kaɗai.',
@@ -286,6 +286,7 @@ export const rehber: Sozluk['rehber'] = {
       oturus: 'Hannaye suna kan cinyoyi.',
       sehadet: 'Yatsan manuniya na hannun dama kaɗai yake tashi.',
       dua: 'Hannaye a buɗe, tafuka suna kallon sama.',
+      tesbih: 'Babban yatsan dama yana komawa gaɓar yatsa ta gaba a kowace ƙirga.',
     },
     ayak: {
       ayakta: 'Tsakanin ƙafafu akwai kamar yatsa huɗu.',
@@ -326,6 +327,7 @@ export const rehber: Sozluk['rehber'] = {
       ayakParmak: 'Yatsu zuwa Alƙibla',
       sagYanda: 'Ƙafafu biyu a dama',
       avucYukari: 'Tafuka sama',
+      tesbih: 'Ƙirga da babban yatsa',
     },
     anlam: {
       tekbir: 'Allah shi ne Mafi Girma.',

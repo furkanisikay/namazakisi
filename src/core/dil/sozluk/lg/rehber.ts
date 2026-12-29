@@ -259,8 +259,8 @@ export const rehber: Sozluk['rehber'] = {
       cenazeDua: 'Sabira omufu n’abakkiriza bonna.',
       ayaktaSelam: 'Ssa emikono ku mabbali osooke okyuse omutwe ku ddyo.',
       tesbihatBas: 'Soma oluvannyuma lwa salaamu, nga tonnasituka.',
-      say: 'Buli lw’okwata ku nkulungo kubalibwa ng’omulundi gumu.',
-      dua: 'Yanjuluza emikono ku buwanvu bw’ekifuba osabe dduwa.',
+      say: 'Balira ku ngalo z’omukono ogwa ddyo oba ku ttasubiifu. Buli lw’okwata ku nkulungo kubalibwa ng’omulundi gumu.',
+      dua: 'Yanjuluza emikono ku buwanvu bw’ekifuba osabe dduwa. Bw’omala, siiga emikono mu maaso go.',
       tesrik: 'Gigambe omulundi gumu amangu ddala oluvannyuma lwa salaamu ya faradhi, nga tonnayogera.',
       sehivBas: 'Mu kutuula okusembayo soma Tahiyyaati ne shahaada, naye togenda ku ssalawaati.',
       sehivSelam: 'Toola salaamu ku njuyi zombi osigale mu kifo. Imaamu atoola salaamu ku ddyo lwokka.',
@@ -286,6 +286,7 @@ export const rehber: Sozluk['rehber'] = {
       oturus: 'Emikono giri ku bisambi.',
       sehadet: 'Olunwe olusonga olw’omukono ogwa ddyo lwokka lwe lusituka.',
       dua: 'Emikono myanjuluze, ebibatu bitunudde waggulu.',
+      tesbih: 'Ekinkumu eky’omukono ogwa ddyo kigenda ku nnyingo y’olugalo eddako buli lw’obala.',
     },
     ayak: {
       ayakta: 'Wakati w’ebigere waliwo ebbanga nga lya ngalo nnya.',
@@ -326,6 +327,7 @@ export const rehber: Sozluk['rehber'] = {
       ayakParmak: 'Engalo e Kibula',
       sagYanda: 'Ebigere byombi ku ddyo',
       avucYukari: 'Ebibatu waggulu',
+      tesbih: 'Okubala n’ekinkumu',
     },
     anlam: {
       tekbir: 'Allah ye Asinga Obukulu.',

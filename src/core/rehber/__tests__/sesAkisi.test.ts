@@ -2,7 +2,7 @@ import { readFileSync, statSync } from 'fs';
 import { join } from 'path';
 import { gunzipSync } from 'zlib';
 import { imamPlani } from '../../../../scripts/rehber/kaynak/cemaat.js';
-import { parcalar, plan } from '../../../../scripts/rehber/kaynak/klip.js';
+import { parcalar, plan, sayKare, TS } from '../../../../scripts/rehber/kaynak/klip.js';
 import { adimlariKur, NAMAZLAR, yetismeler, type Adim, type NamazId, type Secenek } from '../namazlar';
 import { OKUMALAR, satirSesi } from '../okumalar';
 import { IMAM_SELAMI, SES_SURESI, SesAkisi, zamanla, type SesIstegi, type Zaman } from '../sesAkisi';
@@ -183,4 +183,12 @@ test('sonradan yetişen, imam iki yana selam vermeden kalkmaz; birlikte kılına
 test.each(['erkek', 'kadin'] as const)('%s: sola selamdan dönüş, kaydın kesildiği bozuk karelere girmez', (cins) => {
   const p = P[cins] as unknown as { selam_sol: { son: number }; son: { a: number } };
   expect(p.selam_sol.son).toBeLessThanOrEqual(p.son.a - 5);
+});
+
+test('parmakla sayma: her sayı kendi boğumunda durur, 33 sayıda sayma bölümünün dışına çıkmaz', () => {
+  expect([0, 1, 2, 10, 11, 21, 33].map(sayKare)).toEqual([0, 1, 2, 10, 1, 1, 3].map((n) => n * TS));
+  for (const cins of ['erkek', 'kadin'] as const) {
+    const { say } = P[cins] as unknown as { say: { a: number; son: number } };
+    for (let x = 0; x <= 33; x += 0.05) expect(say.a + sayKare(x)).toBeLessThanOrEqual(say.son);
+  }
 });

@@ -14,7 +14,7 @@ export type BolumId = 'sunnet' | 'ilkSunnet' | 'farz' | 'sonSunnet' | 'vitir' | 
 /** Figürün hâli: kamerayı, yön işaretlerini, el/ayak/bakış cümlelerini ve şeritteki resmi belirler. */
 export type Durus =
   | 'niyet' | 'tekbir' | 'kiyam' | 'ruku' | 'kavme' | 'secde' | 'celse' | 'secde2' | 'kalkis' | 'kade' | 'sehadet'
-  | 'selamSag' | 'selamSol' | 'ayaktaSelamSag' | 'ayaktaSelamSol' | 'dua'; // prettier-ignore
+  | 'selamSag' | 'selamSol' | 'ayaktaSelamSag' | 'ayaktaSelamSol' | 'dua' | 'tesbih'; // prettier-ignore
 
 /** `gecis`: hareket sürerken söylenir. `kez`: kaç kere. `bastan`: kaçıncı satırdan başlanır (eûzü besmele ayrı okunduysa). */
 export type Okuma = { id: OkumaId; gecis?: true; kez?: number; bastan?: number };
@@ -118,15 +118,16 @@ export const yetismeler = (namaz: NamazId, b: Bolum): number[] =>
 
 const TEKBIR: Okuma = { id: 'tekbir', gecis: true };
 const dur = (rekat: number, durus: Durus, ad: string, oku: Okuma[], yap: string | null = null): Adim => ({ durus, rekat, klip: [], oku, ad, yap });
-const say33 = (ad: OkumaId): Adim => dur(0, 'kade', ad, [{ id: ad, kez: 33 }], 'say');
-
 const oturarak = (ad: string, ...oku: Okuma[]): Adim => dur(0, 'kade', ad, oku);
+/** İçinde sayılan zikir (`kez`) olan tesbihat adımı: figür sağ elinin parmaklarıyla sayar. Namazın içinde parmakla sayılmaz. */
+const sayarak = (ad: string, oku: Okuma[], yap: string | null = null): Adim => ({ ...dur(0, 'tesbih', ad, oku, yap), klip: ['tesbih'] });
+const say33 = (ad: OkumaId): Adim => sayarak(ad, [{ id: ad, kez: 33 }], 'say');
 const gizli = (a: Adim[]): Adim[] => a.map((x) => (x.oku.length && !x.ses ? { ...x, ses: 'gizli' } : x));
 const TESRIK = dur(0, 'kade', 'tesrik', [{ id: 'tesrik' }], 'tesrik');
 
 /** Farzın selamından hemen sonra okunanlar: son sünneti olan vakitte farzın sonunda, öbürlerinde tesbihatın başındadır. */
 const selamdanSonra = (tur?: TesbihatTuru): Adim[] => [
-  ...(tur === 'kucuk' || tur === 'buyuk' ? [oturarak('istigfar', { id: 'istigfar', kez: 3 })] : []),
+  ...(tur === 'kucuk' || tur === 'buyuk' ? [sayarak('istigfar', [{ id: 'istigfar', kez: 3 }])] : []),
   oturarak('entesselam', { id: 'entesselam' }),
   ...(tur === 'kucuk' || tur === 'buyuk' ? [oturarak('munciye', { id: 'munciye' })] : []),
 ];
@@ -138,8 +139,8 @@ function tesbihat(ilk: boolean, tur: TesbihatTuru = 'normal', vakit: VakitNamazi
     ...(ilk ? selamdanSonra(tur) : []),
     ...(buyuk && (vakit === 'sabah' || vakit === 'aksam')
       ? [
-          oturarak('tehlilUzun', { id: 'nukaddimu' }, { id: 'tehlilUzun', kez: 10 }, { id: 'masir' }),
-          oturarak('ecirna', { id: 'ecirna', kez: 7 }, { id: 'cennet' }),
+          sayarak('tehlilUzun', [{ id: 'nukaddimu' }, { id: 'tehlilUzun', kez: 10 }, { id: 'masir' }]),
+          sayarak('ecirna', [{ id: 'ecirna', kez: 7 }, { id: 'cennet' }]),
         ]
       : []),
     oturarak('salavat', { id: 'salavat' }),
@@ -152,16 +153,14 @@ function tesbihat(ilk: boolean, tur: TesbihatTuru = 'normal', vakit: VakitNamazi
     { durus: 'dua', rekat: 0, klip: ['dua'], oku: [{ id: 'rabbenaAtina' }, { id: 'rabbenagfirli' }], yap: 'dua' } as Adim,
   ];
   if (tur !== 'normal') {
-    a.push(
-      dur(0, 'kade', 'tevhid', [{ id: 'falem' }, { id: 'tevhid', kez: 33 }, { id: 'tevhidSon' }], 'say')
-    );
+    a.push(sayarak('tevhid', [{ id: 'falem' }, { id: 'tevhid', kez: 33 }, { id: 'tevhidSon' }], 'say'));
   }
   if (buyuk) {
     const isimler: Okuma[] = vakit === 'sabah' || vakit === 'ikindi' ? [{ id: 'tercuman' }] : [{ id: 'ismiazam' }, { id: 'ismiazamDua' }];
     const asir = { sabah: 'hasr', ogle: 'fetih', ikindi: 'nebe', aksam: 'hasr', yatsi: 'amenerresulu' } as const;
-    if (vakit === 'sabah') a.push(oturarak('melik', { id: 'melik', kez: 10 }));
+    if (vakit === 'sabah') a.push(sayarak('melik', [{ id: 'melik', kez: 10 }]));
     a.push(
-      oturarak('salavatAyeti', { id: 'salavatAyeti' }, { id: 'salavatSifa', kez: 3 }, { id: 'salavatSon' }, { id: 'elfu' }, { id: 'escar' }),
+      sayarak('salavatAyeti', [{ id: 'salavatAyeti' }, { id: 'salavatSifa', kez: 3 }, { id: 'salavatSon' }, { id: 'elfu' }, { id: 'escar' }]),
       oturarak(isimler[0].id, ...isimler),
       oturarak(asir[vakit], { id: 'euzuBesmele' }, { id: asir[vakit] })
     );

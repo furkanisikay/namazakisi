@@ -259,8 +259,8 @@ export const rehber: Sozluk['rehber'] = {
       cenazeDua: 'Proś za osobę zmarłą i wszystkich wierzących.',
       ayaktaSelam: 'Opuść ręce wzdłuż ciała i obróć głowę najpierw w prawo.',
       tesbihatBas: 'Recytuj po salamie, przed wstaniem z miejsca.',
-      say: 'Każde dotknięcie pierścienia liczy się jako jeden.',
-      dua: 'Otwórz dłonie na wysokości piersi i proś.',
+      say: 'Licz na palcach prawej ręki albo na sznurze modlitewnym. Każde dotknięcie pierścienia liczy się jako jeden.',
+      dua: 'Otwórz dłonie na wysokości piersi i proś. Na koniec przesuń dłońmi po twarzy.',
       tesrik: 'Powiedz go raz zaraz po salamie modlitwy fard, zanim się odezwiesz.',
       sehivBas: 'W ostatnim siadzie recytuj Tahijjat i wyznanie wiary, nie przechodząc do salawat.',
       sehivSelam: 'Przekaż salam w obie strony i zostań na miejscu. Imam przekazuje salam tylko w prawo.',
@@ -286,6 +286,7 @@ export const rehber: Sozluk['rehber'] = {
       oturus: 'Ręce spoczywają na udach.',
       sehadet: 'Unosi się tylko palec wskazujący prawej ręki.',
       dua: 'Ręce otwarte, dłonie skierowane w górę.',
+      tesbih: 'Przy każdym liczeniu prawy kciuk przechodzi na kolejny paliczek.',
     },
     ayak: {
       ayakta: 'Stopy są rozstawione na około cztery palce.',
@@ -326,6 +327,7 @@ export const rehber: Sozluk['rehber'] = {
       ayakParmak: 'Palce ku kibli',
       sagYanda: 'Obie stopy po prawej',
       avucYukari: 'Dłonie w górę',
+      tesbih: 'Liczenie kciukiem',
     },
     anlam: {
       tekbir: 'Allah jest największy.',

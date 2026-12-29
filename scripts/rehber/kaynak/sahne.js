@@ -135,6 +135,12 @@ const kumasMal = (ad, renk, desen, parlak = .35, geri = 0) => yama(new T.MeshPhy
 });
 
 /* ---------- insan ---------- */
+const D3 = [0, 0, 0];
+/** (x, y, z, w) dönüşünü `v`nin o. noktasına uygular, sonuç D3'te */
+function dondur(x, y, z, w, v, o) {
+  const a = v[o], b = v[o + 1], c = v[o + 2], p = 2 * (y * c - z * b), q = 2 * (z * a - x * c), r = 2 * (x * b - y * a);
+  D3[0] = a + w * p + y * r - z * q; D3[1] = b + w * q + z * p - x * r; D3[2] = c + w * r + x * q - y * p;
+}
 export class Insan {
   static async kur(h, cins) {
     const s = new Insan(); s.h = h; s.cins = cins; s.kok = new T.Mesh(); s.kok.visible = true; s.N = h.N; s.kq = h.al('kq'); s.kt = h.al('kt'); s.kao = h.al('kao');
@@ -184,20 +190,26 @@ export class Insan {
   }
   /** ornek: [[kare, ağırlık], …] ya da tek kare. Ağırlıklar 1'e toplanır; geçişte iki ayrı hareketin kareleri karışır. */
   kare(ornek, yerDoku) { this.poz(ornek, this.cikti); this.yaz(yerDoku); }
+  /** Alt çenenin açıklığı (radyan): bütün figürlerde ortak, çünkü cemaat aynı zikri birlikte okur. */
+  static agiz = 0;
   /** Duruşu hesaplar: kemikler, kumaş ve yer gölgesi `c`ye yazılır. */
   poz(ornek, c_) {
     const S = []; for (const [t0, w] of typeof ornek === 'number' ? [[ornek, 1]] : ornek) { const t = kis(t0, 0, this.N - 1.001), i = Math.floor(t), f = t - i; S.push([i, w * (1 - f)], [i + 1, w * f]); }
-    const nb = this.h.kemik, bm = c_.bm, q = this.kq, tt = this.kt, [lo, r] = this.h.kt, kao = this.kao, Q_ = this.bq ||= new Float32Array(nb * 4), P_ = this.bt ||= new Float32Array(nb * 3), n0 = S[0][0] * nb;
+    const nb = this.h.kemik, bm = c_.bm, q = this.kq, tt = this.kt, [lo, r] = this.h.kt, kao = this.kao, Q_ = this.bq ||= new Float32Array(nb * 4), P_ = this.bt ||= new Float32Array(nb * 3), n0 = S[0][0] * nb, E = S.length > 2 && this.h.mafsal; // E: birbirinden uzak duruşlar karışırken yer, kemiğin mafsalında karışır (yoksa parmak dönerken uzar)
     for (let b = 0; b < nb; b++) {
       let x = 0, y = 0, z = 0, w = 0, X = 0, Y = 0, Z = 0, K = 0; const a0 = (n0 + b) * 4;
       for (const [i, g0] of S) {
         const a = (i * nb + b) * 4, u = (i * nb + b) * 3, g = q[a] * q[a0] + q[a + 1] * q[a0 + 1] + q[a + 2] * q[a0 + 2] + q[a + 3] * q[a0 + 3] < 0 ? -g0 : g0; // uzak karelerin dörteyi ters işaretli olabilir
-        x += q[a] * g; y += q[a + 1] * g; z += q[a + 2] * g; w += q[a + 3] * g; X += tt[u] * g0; Y += tt[u + 1] * g0; Z += tt[u + 2] * g0; if (kao) K += kao[i * nb + b] * g0;
+        x += q[a] * g; y += q[a + 1] * g; z += q[a + 2] * g; w += q[a + 3] * g; X += tt[u] * g0; Y += tt[u + 1] * g0; Z += tt[u + 2] * g0; if (E) { dondur(q[a] / 8191, q[a + 1] / 8191, q[a + 2] / 8191, q[a + 3] / 8191, E, b * 3); X += D3[0] * g0 / r; Y += D3[1] * g0 / r; Z += D3[2] * g0 / r; } if (kao) K += kao[i * nb + b] * g0;
       }
-      const l = 1 / Math.hypot(x, y, z, w), o = b * 16, c = b * 4; x *= l; y *= l; z *= l; w *= l; Q_[c] = x; Q_[c + 1] = y; Q_[c + 2] = z; Q_[c + 3] = w;
+      const l = 1 / Math.hypot(x, y, z, w), o = b * 16, c = b * 4; x *= l; y *= l; z *= l; w *= l; Q_[c] = x; Q_[c + 1] = y; Q_[c + 2] = z; Q_[c + 3] = w; if (E) { dondur(x, y, z, w, E, b * 3); X -= D3[0] / r; Y -= D3[1] / r; Z -= D3[2] / r; }
       bm[o] = 1 - 2 * (y * y + z * z); bm[o + 1] = 2 * (x * y + w * z); bm[o + 2] = 2 * (x * z - w * y); bm[o + 3] = kao ? K / 255 : 1;
       bm[o + 4] = 2 * (x * y - w * z); bm[o + 5] = 1 - 2 * (x * x + z * z); bm[o + 6] = 2 * (y * z + w * x); bm[o + 7] = 0; bm[o + 8] = 2 * (x * z + w * y); bm[o + 9] = 2 * (y * z - w * x); bm[o + 10] = 1 - 2 * (x * x + y * y); bm[o + 11] = 0;
       bm[o + 12] = P_[b * 3] = lo + X * r; bm[o + 13] = P_[b * 3 + 1] = lo + Y * r; bm[o + 14] = P_[b * 3 + 2] = lo + Z * r; bm[o + 15] = 1;
+    }
+    if (Insan.agiz > .001) { // okurken alt çene kendi mafsalında hafifçe açılıp kapanır
+      const [kem, my, mz] = this.h.cene, co = Math.cos(Insan.agiz), si = Math.sin(Insan.agiz), ty = my - co * my + si * mz, tz = mz - si * my - co * mz;
+      for (const b of kem) for (let o = b * 16, j = 0; j < 3; j++, o++) { const y = bm[o + 4], z = bm[o + 8]; bm[o + 12] += y * ty + z * tz; bm[o + 4] = y * co + z * si; bm[o + 8] = z * co - y * si; }
     }
     c_.otur = kis((1.05 - bm[this.h.bas * 16 + 2] * this.h.nok.bas[0] - bm[this.h.bas * 16 + 6] * this.h.nok.bas[1] - bm[this.h.bas * 16 + 10] * this.h.nok.bas[2] - bm[this.h.bas * 16 + 14]) / .15, 0, 1); // otururken çorap eteğin altında kalır
     this.kumas.forEach((k, j) => k.coz(S, this.bq, this.bt, c_.k[j]));

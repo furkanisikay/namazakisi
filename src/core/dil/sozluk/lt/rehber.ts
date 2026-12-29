@@ -259,8 +259,8 @@ export const rehber: Sozluk['rehber'] = {
       cenazeDua: 'Melskite už mirusįjį ir visus tikinčiuosius.',
       ayaktaSelam: 'Nuleiskite rankas prie šonų ir pirmiausia pasukite galvą į dešinę.',
       tesbihatBas: 'Skaitykite po salam, prieš atsistodami.',
-      say: 'Kiekvienas apskritimo palietimas skaičiuojamas kaip vienas.',
-      dua: 'Ištieskite atvertas rankas krūtinės aukštyje ir melskite.',
+      say: 'Skaičiuokite dešinės rankos pirštais arba karoliais. Kiekvienas apskritimo palietimas skaičiuojamas kaip vienas.',
+      dua: 'Ištieskite atvertas rankas krūtinės aukštyje ir melskite. Pabaigę perbraukite rankomis veidą.',
       tesrik: 'Ištarkite vieną kartą iškart po fard maldos salam, dar nekalbėję.',
       sehivBas: 'Paskutinį kartą sėdėdami skaitykite Tahijat ir liudijimą, bet nepereikite prie salavatų.',
       sehivSelam: 'Tarkite salam į abi puses ir likite vietoje. Imamas taria salam tik į dešinę.',
@@ -286,6 +286,7 @@ export const rehber: Sozluk['rehber'] = {
       oturus: 'Rankos ant šlaunų.',
       sehadet: 'Keliamas tik dešinės rankos smilius.',
       dua: 'Rankos atvertos, delnai į viršų.',
+      tesbih: 'Kaskart skaičiuojant dešinės rankos nykštys pereina prie kito piršto sąnario.',
     },
     ayak: {
       ayakta: 'Tarp pėdų maždaug keturių pirštų tarpas.',
@@ -326,6 +327,7 @@ export const rehber: Sozluk['rehber'] = {
       ayakParmak: 'Pirštai į kiblą',
       sagYanda: 'Abi pėdos dešinėje',
       avucYukari: 'Delnai į viršų',
+      tesbih: 'Skaičiuojama nykščiu',
     },
     anlam: {
       tekbir: 'Alachas yra didžiausias.',

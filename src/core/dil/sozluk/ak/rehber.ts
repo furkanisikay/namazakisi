@@ -259,8 +259,8 @@ export const rehber: Sozluk['rehber'] = {
       cenazeDua: 'Monyɛ dua mma owufo no ne agyidifo nyinaa.',
       ayaktaSelam: 'Munnyaa mo nsa mu wɔ mo nkyɛn na munni kan nnan mo ti nkɔ nifa.',
       tesbihatBas: 'Monkenkan salaam akyi, ansa na moasɔre.',
-      say: 'Bere biara a mode mo nsa bɛka kurukuruwa no, wobu no baako.',
-      dua: 'Mumue mo nsa wɔ mo koko so na monyɛ dua.',
+      say: 'Fa wo nsa nifa nsateaa anaa tasbih kan. Bere biara a mode mo nsa bɛka kurukuruwa no, wobu no baako.',
+      dua: 'Mumue mo nsa wɔ mo koko so na monyɛ dua. Sɛ mowie a, momfa mo nsa mfa mo anim.',
       tesrik: 'Monka no prɛko fard salaam akyi pɛɛ, ansa na moakasa.',
       sehivBas: 'Tenase a etwa to mu no, monkenkan Tahiyyat ne shahada, na monnkɔ salawat so.',
       sehivSelam: 'Momma salaam afã abien nyinaa na montena hɔ ara. Imam no ma salaam nifa nko ara.',
@@ -286,6 +286,7 @@ export const rehber: Sozluk['rehber'] = {
       oturus: 'Nsa no da asrɛ so.',
       sehadet: 'Nsa nifa nsateaa kyerɛfoɔ no nko ara na ɛma ne ho so.',
       dua: 'Nsa abue, nsayam hwɛ soro.',
+      tesbih: 'Nsa nifa kokuroko ka nsateaa apɔ a ɛdi so bere biara a wokan.',
     },
     ayak: {
       ayakta: 'Nan mmienu no ntam yɛ bɛyɛ nsateaa nan.',
@@ -326,6 +327,7 @@ export const rehber: Sozluk['rehber'] = {
       ayakParmak: 'Nansoaa kyerɛ Qibla',
       sagYanda: 'Nan mmienu kɔ nifa',
       avucYukari: 'Nsayam hwɛ soro',
+      tesbih: 'Fa kokuroko kan',
     },
     anlam: {
       tekbir: 'Allah ne Ɔkɛse.',

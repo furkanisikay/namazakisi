@@ -259,8 +259,8 @@ export const rehber: Sozluk['rehber'] = {
       cenazeDua: 'Merhum we ähli möminler üçin doga ediň.',
       ayaktaSelam: 'Elleriňizi ýanyňyza düşürip, başyňyzy ilki saga öwrüň.',
       tesbihatBas: 'Salamdan soň, ýeriňizden turman okaň.',
-      say: 'Halka her degilende bir sanalýar.',
-      dua: 'Elleriňizi döş deňinde açyp doga ediň.',
+      say: 'Sag eliňiziň barmaklary ýa-da tesbi bilen sanaň. Halka her degilende bir sanalýar.',
+      dua: 'Elleriňizi döş deňinde açyp doga ediň. Gutaranyňyzda elleriňizi ýüzüňize sylaň.',
       tesrik: 'Parzyň salamyndan soň derrew, geplemän bir gezek aýdyň.',
       sehivBas: 'Soňky oturyşda Tahyýaty we şahadat kelimesini okaň, salawatlara geçmäň.',
       sehivSelam: 'Iki tarapa salam berip, ýeriňizde galyň. Ymam diňe saga salam berýär.',
@@ -286,6 +286,7 @@ export const rehber: Sozluk['rehber'] = {
       oturus: 'Eller butlaryň üstünde.',
       sehadet: 'Diňe sag eliň şaýatlyk barmagy galýar.',
       dua: 'Eller açyk, aýalar ýokary bakýar.',
+      tesbih: 'Sag eliň başam barmagy her sananda indiki bogna degýär.',
     },
     ayak: {
       ayakta: 'Aýaklaryň arasy takmynan dört barmak.',
@@ -326,6 +327,7 @@ export const rehber: Sozluk['rehber'] = {
       ayakParmak: 'Barmaklar kybla',
       sagYanda: 'Iki aýak sagda',
       avucYukari: 'Aýalar ýokary',
+      tesbih: 'Başam barmak bilen',
     },
     anlam: {
       tekbir: 'Alla iň beýikdir.',

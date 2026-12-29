@@ -259,8 +259,8 @@ export const rehber: Sozluk['rehber'] = {
       cenazeDua: 'Vəfat edən şəxs və bütün möminlər üçün dua edin.',
       ayaktaSelam: 'Əllərinizi yanlarınıza salıb başınızı əvvəlcə sağa çevirin.',
       tesbihatBas: 'Salamdan sonra yerinizdən qalxmadan oxuyun.',
-      say: 'Halqaya hər toxunuşda bir dənə sayılır.',
-      dua: 'Əllərinizi sinə hizasında açıb dua edin.',
+      say: 'Sağ əlinizin barmaqları ilə və ya təsbehlə sayın. Halqaya hər toxunuşda bir dənə sayılır.',
+      dua: 'Əllərinizi sinə hizasında açıb dua edin. Bitirəndə əllərinizi üzünüzə çəkin.',
       tesrik: 'Fərzin salamından dərhal sonra, danışmadan bir dəfə deyin.',
       sehivBas: 'Son oturuşda Təhiyyatı və şəhadət kəlməsini oxuyun, salavatlara keçməyin.',
       sehivSelam: 'İki tərəfə salam verib yerinizdə qalın. İmam yalnız sağa salam verir.',
@@ -286,6 +286,7 @@ export const rehber: Sozluk['rehber'] = {
       oturus: 'Əllər budların üstündədir.',
       sehadet: 'Yalnız sağ əlin şəhadət barmağı qalxır.',
       dua: 'Əllər açıqdır, ovuclar yuxarı baxır.',
+      tesbih: 'Sağ əlin baş barmağı hər sayda növbəti buğuma toxunur.',
     },
     ayak: {
       ayakta: 'Ayaqların arası təxminən dörd barmaqdır.',
@@ -326,6 +327,7 @@ export const rehber: Sozluk['rehber'] = {
       ayakParmak: 'Barmaqlar qibləyə',
       sagYanda: 'İki ayaq sağda',
       avucYukari: 'Ovuclar yuxarı',
+      tesbih: 'Baş barmaqla sayılır',
     },
     anlam: {
       tekbir: 'Allah ən böyükdür.',

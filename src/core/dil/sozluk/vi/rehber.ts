@@ -259,8 +259,8 @@ export const rehber: Sozluk['rehber'] = {
       cenazeDua: 'Đọc du’a cho người đã khuất và mọi tín đồ.',
       ayaktaSelam: 'Thả tay xuống hai bên và quay đầu sang phải trước.',
       tesbihatBas: 'Đọc sau salam, trước khi đứng dậy.',
-      say: 'Mỗi lần chạm vào vòng tròn được tính là một.',
-      dua: 'Mở hai tay ngang ngực và đọc du’a.',
+      say: 'Đếm bằng các ngón tay phải hoặc chuỗi tasbih. Mỗi lần chạm vào vòng tròn được tính là một.',
+      dua: 'Mở hai tay ngang ngực và đọc du’a. Khi xong, vuốt hai tay lên mặt.',
       tesrik: 'Nói một lần ngay sau salam của lễ fard, trước khi nói chuyện.',
       sehivBas: 'Ở lần ngồi cuối, hãy đọc Tahiyyat và shahadah, đừng chuyển sang salawat.',
       sehivSelam: 'Nói salam cả hai bên và ở yên tại chỗ. Imam chỉ nói salam bên phải.',
@@ -286,6 +286,7 @@ export const rehber: Sozluk['rehber'] = {
       oturus: 'Hai tay đặt trên đùi.',
       sehadet: 'Chỉ ngón trỏ của tay phải giơ lên.',
       dua: 'Hai tay mở, lòng tay hướng lên.',
+      tesbih: 'Ngón cái tay phải chuyển sang đốt ngón tay kế tiếp ở mỗi lần đếm.',
     },
     ayak: {
       ayakta: 'Hai bàn chân cách nhau khoảng bốn ngón tay.',
@@ -326,6 +327,7 @@ export const rehber: Sozluk['rehber'] = {
       ayakParmak: 'Ngón hướng Qiblah',
       sagYanda: 'Hai chân sang phải',
       avucYukari: 'Lòng tay hướng lên',
+      tesbih: 'Đếm bằng ngón cái',
     },
     anlam: {
       tekbir: 'Allah là Đấng Vĩ Đại Nhất.',

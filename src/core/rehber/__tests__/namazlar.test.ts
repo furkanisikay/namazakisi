@@ -138,6 +138,15 @@ describe('namazların adımları', () => {
     expect([...son].sort()).toEqual(['-tekbir', 'kiyam', 'tekbir']);
   });
 
+  // Hanefî'de namaz içinde tesbihi parmakla saymak mekruhtur; namazdan sonra sayılanlar sağ elle sayılır
+  it('namazdan sonra sayılan zikirler parmakla sayılır, namazın içinde parmakla sayılmaz', () => {
+    const adim = hepsi.flatMap((x) => x.a);
+    expect(adim.filter((a) => a.rekat && a.durus === 'tesbih')).toEqual([]);
+    const sayilan = adim.filter((a) => !a.rekat && !a.durus.startsWith('secde') && a.oku.some((o) => (o.kez ?? 1) >= 3)); // sehiv ve tilavet secdesi namazdandır
+    expect(sayilan.filter((a) => a.durus !== 'tesbih').map((a) => a.oku[0].id)).toEqual([]);
+    expect(sayilan.length).toBeGreaterThan(0);
+  });
+
   it('her hareket parçası iki figürün verisinde var', () => {
     for (const c of ['erkek', 'kadin']) {
       const s = readFileSync(join(__dirname, `../../../../assets/rehber/${c}.bin`), 'latin1');

@@ -259,8 +259,8 @@ export const rehber: Sozluk['rehber'] = {
       cenazeDua: 'Åkalla för den avlidne och alla troende.',
       ayaktaSelam: 'Låt händerna falla längs sidorna och vrid huvudet först åt höger.',
       tesbihatBas: 'Läs efter salam, innan du reser dig.',
-      say: 'Varje tryck på ringen räknas som en.',
-      dua: 'Öppna händerna i höjd med bröstet och åkalla.',
+      say: 'Räkna på höger hands fingrar eller med ett radband. Varje tryck på ringen räknas som en.',
+      dua: 'Öppna händerna i höjd med bröstet och åkalla. Stryk sedan händerna över ansiktet.',
       tesrik: 'Säg den en gång direkt efter fardbönens salam, innan du talar.',
       sehivBas: 'Läs Tahiyyat och trosbekännelsen i det sista sittandet, men gå inte vidare till salawat.',
       sehivSelam: 'Ge salam åt båda sidor och sitt kvar. Imamen ger salam bara åt höger.',
@@ -286,6 +286,7 @@ export const rehber: Sozluk['rehber'] = {
       oturus: 'Händerna vilar på låren.',
       sehadet: 'Bara höger pekfinger lyfts.',
       dua: 'Händerna öppna, handflatorna uppåt.',
+      tesbih: 'Höger tumme flyttas till nästa fingerled för varje räkning.',
     },
     ayak: {
       ayakta: 'Fötterna står ungefär fyra fingrar isär.',
@@ -326,6 +327,7 @@ export const rehber: Sozluk['rehber'] = {
       ayakParmak: 'Tårna mot Qibla',
       sagYanda: 'Båda fötterna åt höger',
       avucYukari: 'Handflator uppåt',
+      tesbih: 'Räkna med tummen',
     },
     anlam: {
       tekbir: 'Allah är störst.',

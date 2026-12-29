@@ -259,8 +259,8 @@ export const rehber: Sozluk['rehber'] = {
       cenazeDua: '为亡人和所有信士做都阿。',
       ayaktaSelam: '双手垂放两侧，先将头转向右边。',
       tesbihatBas: '说完色兰后、起身前念。',
-      say: '每触碰一次圆圈计一遍。',
-      dua: '双手在胸部高度张开，做都阿。',
+      say: '用右手手指或念珠计数。每触碰一次圆圈计一遍。',
+      dua: '双手在胸部高度张开，做都阿。结束后用双手抹脸。',
       tesrik: '主命拜说完色兰后、说话之前，马上念一次。',
       sehivBas: '末坐时念台善乎德和作证词，不要接着念赞圣词。',
       sehivSelam: '向两边说色兰，留在原位。伊玛目只向右边说色兰。',
@@ -286,6 +286,7 @@ export const rehber: Sozluk['rehber'] = {
       oturus: '双手放在大腿上。',
       sehadet: '只抬起右手食指。',
       dua: '双手张开，手掌朝上。',
+      tesbih: '每计一次，右手拇指移到下一个指节。',
     },
     ayak: {
       ayakta: '两脚之间相距约四指。',
@@ -326,6 +327,7 @@ export const rehber: Sozluk['rehber'] = {
       ayakParmak: '脚趾对朝向',
       sagYanda: '双脚在右侧',
       avucYukari: '手掌朝上',
+      tesbih: '用拇指计数',
     },
     anlam: {
       tekbir: '安拉至大。',

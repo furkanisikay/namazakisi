@@ -259,8 +259,8 @@ export const rehber: Sozluk['rehber'] = {
       cenazeDua: 'Nama du\'ee fi mu\'mintoota hundaaf du\'aa\'ii godhaa.',
       ayaktaSelam: 'Harka cinaatti gad dhiisaatii dura mataa gara mirgaatti garagalchaa.',
       tesbihatBas: 'Salaamta booda, ka\'uu dura qara\'aa.',
-      say: 'Yeroo geengoo tuqxan hundi akka tokkootti lakkaa\'ama.',
-      dua: 'Harka olka\'iinsa qomaatti banaatii du\'aa\'ii godhaa.',
+      say: 'Quba harka mirgaatiin yookaan tasbihaan lakkaa\'aa. Yeroo geengoo tuqxan hundi akka tokkootti lakkaa\'ama.',
+      dua: 'Harka olka\'iinsa qomaatti banaatii du\'aa\'ii godhaa. Yommuu xumurtan, harkaan fuula keessan haxaa\'aa.',
       tesrik: 'Salaamta fardaa booda battalumatti, osoo hin dubbatin si\'a tokko jedhaa.',
       sehivBas: 'Taa\'umsa dhumaa irratti Tahiyyaataa fi shahaadaa qara\'aa, gara salawaataatti hin darbinaa.',
       sehivSelam: 'Gara lamaaniitti salaamta kennaatii bakkuma sana turaa. Imaamni gara mirgaa qofatti salaamta kenna.',
@@ -286,6 +286,7 @@ export const rehber: Sozluk['rehber'] = {
       oturus: 'Harki gudeeda irra jira.',
       sehadet: 'Quba agarsiiftuu harka mirgaa qofatu ol ka\'a.',
       dua: 'Harki banaadha, barruun harkaa gara ol ilaala.',
+      tesbih: 'Quba guddaan harka mirgaa lakkoofsa hundatti gara buusaa quba itti aanuu deema.',
     },
     ayak: {
       ayakta: 'Miila gidduu gara quba afuriitu jira.',
@@ -326,6 +327,7 @@ export const rehber: Sozluk['rehber'] = {
       ayakParmak: 'Quba gara Qiblaa',
       sagYanda: 'Miila lamaan mirga',
       avucYukari: 'Barruu harkaa ol',
+      tesbih: 'Quba guddaan lakkaa\'ama',
     },
     anlam: {
       tekbir: 'Rabbiin guddaadha.',

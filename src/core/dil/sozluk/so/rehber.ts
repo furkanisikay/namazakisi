@@ -259,8 +259,8 @@ export const rehber: Sozluk['rehber'] = {
       cenazeDua: 'U ducee meydka iyo dhammaan mu\'miniinta.',
       ayaktaSelam: 'Gacmaha dhinacyada u sii daa oo madaxa marka hore midig u jeedi.',
       tesbihatBas: 'Akhri salaanta kadib, kicitaanka ka hor.',
-      say: 'Taabasho kasta oo goobada waxaa loo tiriyaa hal.',
-      dua: 'Gacmaha ku fur dhererka xabadka oo duceyso.',
+      say: 'Ku tiri faraha gacanta midig ama tusbax. Taabasho kasta oo goobada waxaa loo tiriyaa hal.',
+      dua: 'Gacmaha ku fur dhererka xabadka oo duceyso. Markaad dhammayso, gacmaha wejiga ku masax.',
       tesrik: 'Hal mar dheh isla markiiba salaanta faralka kadib, hadalka ka hor.',
       sehivBas: 'Fadhiga dambe ku akhri Attaxiyaatka iyo shahaadada, hana u gudbin salliga.',
       sehivSelam: 'Labada dhinac u salaan oo meeshaada joog. Imaamku midig oo keliya ayuu u salaamaa.',
@@ -286,6 +286,7 @@ export const rehber: Sozluk['rehber'] = {
       oturus: 'Gacmuhu waxay saaran yihiin bowdyaha.',
       sehadet: 'Farta tilmaanta ee gacanta midig oo keliya ayaa kor u kacda.',
       dua: 'Gacmuhu way furan yihiin, calaacalaha oo kor u jeeda.',
+      tesbih: 'Suulka gacanta midig wuxuu u gudbaa kala-goyska farta xiga tiro kasta.',
     },
     ayak: {
       ayakta: 'Cagaha waxaa u dhexeeya qiyaastii afar farood.',
@@ -326,6 +327,7 @@ export const rehber: Sozluk['rehber'] = {
       ayakParmak: 'Faraha Qiblada',
       sagYanda: 'Labada cagood midig',
       avucYukari: 'Calaacalaha kor',
+      tesbih: 'Suulka lagu tiriyaa',
     },
     anlam: {
       tekbir: 'Ilaahay baa weyn.',

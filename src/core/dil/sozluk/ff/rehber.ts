@@ -259,8 +259,8 @@ export const rehber: Sozluk['rehber'] = {
       cenazeDua: 'Nduwanee maayɗo oo e gooŋɗinɓe fof.',
       ayaktaSelam: 'Njaltinee juuɗe e bannge, adee yiiltude hoore ñaamo.',
       tesbihatBas: 'Janngee caggal salminal, ado ummaade.',
-      say: 'Memgol taarngo kala ina limee gootel.',
-      dua: 'Udditee juuɗe e tolno becce, nduwee.',
+      say: 'Limiree kolli jungo ñaamo ngoo maa kurus. Memgol taarngo kala ina limee gootel.',
+      dua: 'Udditee juuɗe e tolno becce, nduwee. Si on gaynii, moomee juuɗe mon e yeeso mon.',
       tesrik: 'Haalee ɗum laawol gootol ɗoon e ɗoon caggal salminal farilla, ado haalde.',
       sehivBas: 'E joɗnde cakkitiinde janngee Tahiyaatu e shahaada, hoto njokkee juulde e Nelaaɗo.',
       sehivSelam: 'Calminee bannge ɗiɗi, keddee e nokku mon. Imaam ina salmina ñaamo tan.',
@@ -286,6 +286,7 @@ export const rehber: Sozluk['rehber'] = {
       oturus: 'Juuɗe ɗee hino dow buhe.',
       sehadet: 'Ko hondu holloowu ñaamo tun ɓamtotoo.',
       dua: 'Juuɗe ina udditii, newe ina ndaara dow.',
+      tesbih: 'Wordu jungo ñaamo ngoo yahay e jokkorde hondu rewnde nden e limgol kala.',
     },
     ayak: {
       ayakta: 'Hakkunde koyɗe ɗee ko wa kolli nay.',
@@ -326,6 +327,7 @@ export const rehber: Sozluk['rehber'] = {
       ayakParmak: 'Kolli e qibla',
       sagYanda: 'Koyɗe ɗiɗi ñaamo',
       avucYukari: 'Newe dow',
+      tesbih: 'Limiree wordu',
     },
     anlam: {
       tekbir: 'Alla ko mawɗo.',

@@ -259,8 +259,8 @@ export const rehber: Sozluk['rehber'] = {
       cenazeDua: 'Mwombee dua maiti na waumini wote.',
       ayaktaSelam: 'Acha mikono pembeni na ugeuze kichwa kulia kwanza.',
       tesbihatBas: 'Soma baada ya salamu, kabla ya kuinuka.',
-      say: 'Kila unapogusa duara huhesabiwa mara moja.',
-      dua: 'Fungua mikono usawa wa kifua na uombe dua.',
+      say: 'Hesabu kwa vidole vya mkono wa kulia au kwa tasbihi. Kila unapogusa duara huhesabiwa mara moja.',
+      dua: 'Fungua mikono usawa wa kifua na uombe dua. Ukimaliza, pangusa uso kwa mikono.',
       tesrik: 'Isome mara moja papo hapo baada ya salamu ya faradhi, kabla ya kuzungumza.',
       sehivBas: 'Katika kikao cha mwisho soma Tahiyatu na shahada, usiendelee na swala za Mtume.',
       sehivSelam: 'Toa salamu pande zote mbili na ubaki mahali pako. Imamu hutoa salamu kulia tu.',
@@ -286,6 +286,7 @@ export const rehber: Sozluk['rehber'] = {
       oturus: 'Mikono iko juu ya mapaja.',
       sehadet: 'Kidole cha shahada cha mkono wa kulia pekee ndicho kinachoinuka.',
       dua: 'Mikono imefunguliwa, viganja vinaelekea juu.',
+      tesbih: 'Kidole gumba cha kulia huenda kwenye pingili inayofuata kwa kila hesabu.',
     },
     ayak: {
       ayakta: 'Nafasi kati ya miguu ni kama vidole vinne.',
@@ -326,6 +327,7 @@ export const rehber: Sozluk['rehber'] = {
       ayakParmak: 'Vidole kwa Kibla',
       sagYanda: 'Miguu yote kulia',
       avucYukari: 'Viganja juu',
+      tesbih: 'Hesabu kwa kidole gumba',
     },
     anlam: {
       tekbir: 'Allah ni Mkubwa kabisa.',

@@ -259,8 +259,8 @@ export const rehber: Sozluk['rehber'] = {
       cenazeDua: '고인과 모든 믿는 이를 위해 두아하세요.',
       ayaktaSelam: '두 손을 옆으로 내리고 고개를 먼저 오른쪽으로 돌리세요.',
       tesbihatBas: '살람 후 일어나기 전에 읽으세요.',
-      say: '원을 누를 때마다 한 번으로 셉니다.',
-      dua: '두 손을 가슴 높이에서 펴고 두아하세요.',
+      say: '오른손 손가락이나 타스비흐 염주로 세세요. 원을 누를 때마다 한 번으로 셉니다.',
+      dua: '두 손을 가슴 높이에서 펴고 두아하세요. 마치면 두 손으로 얼굴을 쓸어내리세요.',
       tesrik: '파르드의 살람 직후, 말하기 전에 한 번 읽으세요.',
       sehivBas: '마지막 앉기에서 타히야트와 샤하다를 읽고 살라와트로 넘어가지 마세요.',
       sehivSelam: '양쪽으로 살람을 하고 자리에 머무르세요. 이맘은 오른쪽으로만 살람을 합니다.',
@@ -286,6 +286,7 @@ export const rehber: Sozluk['rehber'] = {
       oturus: '두 손은 허벅지 위에 둡니다.',
       sehadet: '오른손 집게손가락만 올라갑니다.',
       dua: '두 손을 펴고 손바닥을 위로 향합니다.',
+      tesbih: '오른손 엄지가 셀 때마다 다음 손가락 마디로 옮겨 갑니다.',
     },
     ayak: {
       ayakta: '두 발 사이는 손가락 네 개 정도 벌립니다.',
@@ -326,6 +327,7 @@ export const rehber: Sozluk['rehber'] = {
       ayakParmak: '발가락은 예배 방향',
       sagYanda: '두 발은 오른쪽',
       avucYukari: '손바닥은 위로',
+      tesbih: '엄지로 셉니다',
     },
     anlam: {
       tekbir: '알라는 가장 위대하십니다.',

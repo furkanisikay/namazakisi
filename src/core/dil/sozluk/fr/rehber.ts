@@ -259,8 +259,8 @@ export const rehber: Sozluk['rehber'] = {
       cenazeDua: 'Invoquez Allah pour le défunt et tous les croyants.',
       ayaktaSelam: 'Laissez les mains le long du corps et tournez d’abord la tête à droite.',
       tesbihatBas: 'Récitez après le salut, avant de vous lever.',
-      say: 'Chaque appui sur l’anneau compte pour un.',
-      dua: 'Ouvrez les mains à hauteur de la poitrine et invoquez Allah.',
+      say: 'Comptez sur les doigts de la main droite ou avec un chapelet. Chaque appui sur l’anneau compte pour un.',
+      dua: 'Ouvrez les mains à hauteur de la poitrine et invoquez Allah. À la fin, passez les mains sur le visage.',
       tesrik: 'Dites-le une fois juste après le salut de la prière fard, sans parler avant.',
       sehivBas: 'Dans l’assise finale, récitez le Tahiyyat et l’attestation de foi, sans passer aux salawat.',
       sehivSelam: 'Saluez des deux côtés et restez assis. L’imam ne salue qu’à droite.',
@@ -286,6 +286,7 @@ export const rehber: Sozluk['rehber'] = {
       oturus: 'Les mains reposent sur les cuisses.',
       sehadet: 'Seul l’index de la main droite se lève.',
       dua: 'Mains ouvertes, paumes vers le haut.',
+      tesbih: 'À chaque compte, le pouce droit passe à la phalange suivante.',
     },
     ayak: {
       ayakta: 'Les pieds sont écartés d’environ quatre doigts.',
@@ -326,6 +327,7 @@ export const rehber: Sozluk['rehber'] = {
       ayakParmak: 'Orteils vers la Qibla',
       sagYanda: 'Deux pieds à droite',
       avucYukari: 'Paumes vers le haut',
+      tesbih: 'On compte avec le pouce',
     },
     anlam: {
       tekbir: 'Allah est le plus Grand.',

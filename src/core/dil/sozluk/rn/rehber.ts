@@ -259,8 +259,8 @@ export const rehber: Sozluk['rehber'] = {
       cenazeDua: 'Musabire uwapfuye n’abemera bose.',
       ayaktaSelam: 'Murekurire amaboko ku mpande, mubanze muhindukize umutwe iburyo.',
       tesbihatBas: 'Musome inyuma ya salamu, imbere yo guhaguruka.',
-      say: 'Buri gukora ku muzingi biharurwa nka rimwe.',
-      dua: 'Mwugurure amaboko ku burebure bw’igikiriza musabe dua.',
+      say: 'Muharure ku ntoke z’iburyo canke kuri tasbihi. Buri gukora ku muzingi biharurwa nka rimwe.',
+      dua: 'Mwugurure amaboko ku burebure bw’igikiriza musabe dua. Muhejeje, mwihanagure amaboko mu maso.',
       tesrik: 'Muyivuge rimwe ubwo nyene inyuma ya salamu ya faradhi, mutaravuga.',
       sehivBas: 'Mu kwicara kwa nyuma musome Tahiyati na shahada, ntimuje kuri salawati.',
       sehivSelam: 'Mutange salamu ku mpande zompi mugume aho muri. Imamu atanga salamu iburyo gusa.',
@@ -286,6 +286,7 @@ export const rehber: Sozluk['rehber'] = {
       oturus: 'Ibiganza biri ku bibero.',
       sehadet: 'Urutoke rwa shahada rw’iburyo ni rwo rwonyene ruduga.',
       dua: 'Amaboko aruguruye, ibiganza biraba hejuru.',
+      tesbih: 'Igikumu c’iburyo kija ku rugingo rw’urutoke rukurikira kuri buri giharuro.',
     },
     ayak: {
       ayakta: 'Hagati y’ibirenge harimwo umwanya w’intoke zine.',
@@ -326,6 +327,7 @@ export const rehber: Sozluk['rehber'] = {
       ayakParmak: 'Amano kuri Qibla',
       sagYanda: 'Ibirenge vyompi iburyo',
       avucYukari: 'Ibiganza hejuru',
+      tesbih: 'Guharura n’igikumu',
     },
     anlam: {
       tekbir: 'Allah ni we Mukuru.',
