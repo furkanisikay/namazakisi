@@ -142,7 +142,6 @@ export const genel: Sozluk['genel'] = {
     NamazVakitleriAyarlari: 'Maldų laikai',
     SaatVeWidgetAyarlari: 'Laikrodis ir valdiklis',
     GununAyeti: 'Dienos ajatas',
-    GununAyetiAyarlari: 'Valdiklis ir ekrano fonas',
     Yardim: 'Pagalba',
     Camilerim: 'Mano mečetės',
     KonumAyarlari: 'Vietovė',

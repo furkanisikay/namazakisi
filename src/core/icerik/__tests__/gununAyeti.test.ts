@@ -1,7 +1,7 @@
 /**
  * Günün ayeti seçimi: namaz günü sınırı (imsak), dilden bağımsız seçim, tam tur, künye.
  */
-import { aktifNamazGunu, ayetMealiOku, dilHavuzu, gununAyetiGorunumu, gununAyetiKaydi, gununAyetiPlani, gunNumarasi, isoGun, sonDilimler, tumHavuz, AYET_SIKLIKLARI, ayetSikligiNormalize } from '../gununAyeti';
+import { aktifNamazGunu, ayetMealiOku, dilHavuzu, gununAyetiGorunumu, gununAyetiKaydi, gununAyetiPlani, gunNumarasi, isoGun, okumaKunyesi, siradakiDilim, sonDilimler, tumHavuz, AYET_SIKLIKLARI, ayetSikligiNormalize } from '../gununAyeti';
 import { GUNUN_AYETI_HAVUZU } from '../../data/gununAyetiHavuzu';
 
 /** Her gün 06:00'da imsak. */
@@ -169,6 +169,24 @@ describe('sıklık', () => {
     expect(saatler(plan)).toEqual(['06:00', '13:00', '15:30', '18:00', '19:30']);
     expect(new Set(plan.map((p) => p.ref)).size).toBe(5);
     expect(gununAyetiPlani(simdi, imsak6, 3, 'tr', 'vakit', () => null)).toEqual(gununAyetiPlani(simdi, imsak6, 3, 'tr'));
+  });
+
+  it('sıradaki dilim: ilk farklı ayet, vaktiyle', () => {
+    const oglen = new Date(2026, 11, 28, 14);
+    const sira = (siklik: Parameters<typeof siradakiDilim>[2], v: Parameters<typeof siradakiDilim>[3] = vakitler) => {
+      const d = siradakiDilim(oglen, imsak6, siklik, v, 'tr');
+      expect(d?.kayit.ref).not.toBe(sonDilimler(oglen, imsak6, siklik, v, 0, 'tr')[0].kayit.ref);
+      return d && [new Date(d.baslangicMs).getDate(), new Date(d.baslangicMs).getHours(), d.vakit];
+    };
+    expect(sira('gun')).toEqual([29, 6, 0]);
+    expect(sira('vakit')).toEqual([28, 15, 2]);
+    expect(sira(3)).toEqual([28, 15, undefined]);
+    expect(sira('vakit', () => null)).toEqual([29, 6, 0]);
+  });
+
+  it('okuma künyesi: Türkçede sure ve ayet sözle, öteki dillerde kısa künye', () => {
+    expect(okumaKunyesi('17:30', 'tr')).toBe('İsrâ suresi, 30. ayet');
+    expect(okumaKunyesi('17:30', 'en')).toBe('Quran 17:30');
   });
 
   it('bir tur bitmeden ayet yinelenmez (saatlik ve vakitlik)', () => {

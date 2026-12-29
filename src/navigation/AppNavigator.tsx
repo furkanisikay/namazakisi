@@ -39,7 +39,6 @@ import {
   NamazVakitleriSayfasi,
   SaatVeWidgetSayfasi,
   GununAyetiSayfasi,
-  GununAyetiAyarlariSayfasi,
   AyetPaylasSayfasi,
   DuvarDuzenleyiciSayfasi,
   YardimSayfasi,
@@ -162,8 +161,8 @@ const AYARLAR_EKRAN_TANIMLARI: Record<
   OzelGunAyarlari: { component: OzelGunSayfasi, baslik: (e) => e.OzelGunAyarlari },
   NamazVakitleriAyarlari: { component: NamazVakitleriSayfasi, baslik: (e) => e.NamazVakitleriAyarlari },
   SaatVeWidgetAyarlari: { component: SaatVeWidgetSayfasi, baslik: (e) => e.SaatVeWidgetAyarlari },
-  GununAyeti: { component: GununAyetiSayfasi, baslik: (e) => e.GununAyeti },
-  GununAyetiAyarlari: { component: GununAyetiAyarlariSayfasi, baslik: (e) => e.GununAyetiAyarlari },
+  // Ekranın kendisi duvar kâğıdıdır: üst çubuğunu kendisi çizer.
+  GununAyeti: { component: GununAyetiSayfasi, baslik: (e) => e.GununAyeti, options: { headerShown: false } },
   AyetPaylas: { component: AyetPaylasSayfasi, baslik: () => metin().gununAyeti.sayfa.gorselPaylasin },
   // Duvar kâğıdı düzenleyicisi kendi üst çubuğunu taşır (Vazgeçin / Uygulayın); kaydırma
   // hareketi yazıyı taşıdığı için iOS'ta kenardan geri kaydırma kapalı.
@@ -236,7 +235,7 @@ const ayarlarYerlesimi = anaAyrintiYerlesimiOlustur(
       )
     ),
   },
-  ['IceAktarmaSihirbazi', 'DuvarDuzenleyici']
+  ['IceAktarmaSihirbazi', 'DuvarDuzenleyici', 'GununAyeti']
 );
 
 /** Kaza ana-ayrıntı: solda defter, sağda (kökteyken) geçmiş. */
@@ -493,8 +492,8 @@ const MainTabs: React.FC = () => {
         component={AyarlarStack}
         options={({ route }) => ({
           headerShown: false,
-          // Rehber dikey alanın tamamını kullanır; kısa telefonda sekme çubuğu figürü küçültüyordu.
-          ...(gezinme === 'alt' && getFocusedRouteNameFromRoute(route) === 'NamazRehberi'
+          // Rehber ve günün ayeti dikey alanın tamamını kullanır; kısa telefonda sekme çubuğu figürü küçültüyordu.
+          ...(gezinme === 'alt' && ['NamazRehberi', 'GununAyeti'].includes(getFocusedRouteNameFromRoute(route) ?? '')
             ? { tabBarStyle: { display: 'none' as const } }
             : {}),
           tabBarLabel: sekme.ayarlar,

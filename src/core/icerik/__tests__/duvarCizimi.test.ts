@@ -1,6 +1,6 @@
 /**
  * Duvar kâğıdı çizim ayrıntıları: yazı saat alanına girmez (sözleşme bantları), sürüklemede
- * varsayılana oturma, hiza, fotoğraf kırpması, hazır görünümler, palet okunurluğu ve
+ * varsayılana oturma, hiza, fotoğraf kırpması, palet okunurluğu ve
  * düzenleyici metinlerinin her dilde dolu olduğu.
  */
 import { DILLER } from '../../dil/diller';
@@ -19,14 +19,12 @@ import {
 } from '../duvarTasarimi';
 import { VARSAYILAN_DUVAR_AYARI } from '../gununAyetiYuku';
 import {
-  DUVAR_HAZIRLARI,
   duvarRenkleri,
   duvarYazisiYeri,
   etkinSaatAlani,
   fotoDosyaAdi,
   fotoKaydir,
   fotoYerlesimi,
-  hazirUygula,
   hizaSec,
   okunurPaletZemini,
   saatSolmasiDuraklari,
@@ -180,22 +178,6 @@ describe('fotoğraf kırpması', () => {
       const ad = fotoDosyaAdi(ozet);
       expect(fotoAyariNormalize({ dosya: ad }).dosya).toBe(ad);
     }
-  });
-});
-
-describe('hazır görünümler', () => {
-  it('yalnız zemin, yazı tipi ve süs değişir; yer ve Arapça korunur', () => {
-    const ayar = { ...VARSAYILAN_DUVAR_AYARI, acik: true, yer: 'ikisi' as const, arapca: true };
-    expect(hazirUygula(ayar, 'sade')).toMatchObject({ zemin: 'kagit', yazi: { tip: 'sade' }, sus: { tur: 'yok' }, yer: 'ikisi', arapca: true, acik: true });
-    expect(hazirUygula(ayar, 'mihrap')).toMatchObject({ zemin: 'ikindi', yazi: { tip: 'klasik' }, sus: { tur: 'mihrap' } });
-    // "Gece" gün içinde başka göğe dönmesin: vakte uyma kapanır.
-    expect(hazirUygula(ayar, 'gece')).toMatchObject({ zemin: 'yatsi', vakteUysun: false, sus: { tur: 'girih' } });
-    expect(hazirUygula(ayar, 'mihrap').vakteUysun).toBe(ayar.vakteUysun);
-    // Fotoğraf seçilmemişse zemin değişmez (seçimi düzenleyici yapar).
-    expect(hazirUygula(ayar, 'foto')).toBe(ayar);
-    const fotolu = { ...ayar, foto: { ...ayar.foto, dosya: 'duvar-foto-12345678.jpg' } };
-    expect(hazirUygula(fotolu, 'foto').zemin).toBe('foto');
-    expect(DUVAR_HAZIRLARI).toEqual(['sade', 'mihrap', 'gece', 'foto']);
   });
 });
 

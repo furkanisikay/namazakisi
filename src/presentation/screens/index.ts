@@ -30,7 +30,6 @@ export {
 export { NamazVakitleriSayfasi } from './NamazVakitleriSayfasi';
 export { SaatVeWidgetSayfasi } from './SaatVeWidgetSayfasi';
 export { GununAyetiSayfasi } from './GununAyetiSayfasi';
-export { GununAyetiAyarlariSayfasi } from './GununAyetiAyarlariSayfasi';
 export { DuvarDuzenleyiciSayfasi } from './DuvarDuzenleyiciSayfasi';
 export { AyetPaylasSayfasi } from './AyetPaylasSayfasi';
 export { YardimSayfasi } from './YardimSayfasi';
