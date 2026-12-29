@@ -72,6 +72,9 @@ const FONT_KAYNAKLARI = {
   'NotoSansNKo-Regular.ttf': path.join(KOK, 'assets', 'fonts', 'NotoSansNKo-Regular.ttf'),
 };
 const UZANTI_FONTLARI = Object.keys(FONT_KAYNAKLARI);
+/** Dunya kutusunun resim dilimleri: tek kaynak Android'in `res/raw` dosyasi. */
+const DUNYA_KAROLARI = 'dunya_karolari.bin';
+const DUNYA_DIZINI = path.join(KOK, 'android', 'app', 'src', 'main', 'res', 'raw');
 /**
  * Bu uzantinin canli etkinlik CIZDIGINI soyleyen Info.plist anahtari. `NSSupportsLiveActivities`
  * artik sinyal degil: AlarmKit icin uzantidan bagimsiz yazilir (`withMuhafizAlarmKit`).
@@ -441,6 +444,7 @@ function uzantiDosyalariniYaz(platformKoku, surum, derleme) {
   for (const ad of ALARMKIT_KOPYALARI) kopyala(ALARMKIT_KAYNAGI, ad);
   // Fontlar kaynak (Swift degil): kopyalanir ama `adlar`'a (Sources) girmez.
   for (const ad of UZANTI_FONTLARI) fs.copyFileSync(FONT_KAYNAKLARI[ad], path.join(hedefDizin, ad));
+  fs.copyFileSync(path.join(DUNYA_DIZINI, DUNYA_KAROLARI), path.join(hedefDizin, DUNYA_KAROLARI));
   fs.writeFileSync(path.join(hedefDizin, 'Info.plist'), infoPlistIcerigi(surum, derleme));
   fs.writeFileSync(path.join(hedefDizin, `${HEDEF_ADI}.entitlements`), entitlementsIcerigi());
   // Ayni ad iki kaynakta olmamali (sessizce ezilirdi).
@@ -495,7 +499,7 @@ function withNamazWidget(config, secenekler) {
     });
     // ActivityKit iOS 16.1'de; ana hedefin dagitim hedefi 15.1 → ZAYIF bag (AppIntents deseni).
     sonuc.addFramework('ActivityKit.framework', { weak: true, target: anaHedefUuid });
-    uzantiHedefiniEkle(sonuc, { anaHedefUuid, kimlik, kaynaklar, paketKaynaklari: UZANTI_FONTLARI });
+    uzantiHedefiniEkle(sonuc, { anaHedefUuid, kimlik, kaynaklar, paketKaynaklari: [...UZANTI_FONTLARI, DUNYA_KAROLARI] });
     mod.modResults = sonuc;
     return mod;
   });
@@ -512,4 +516,5 @@ module.exports.APP_GROUP = APP_GROUP;
 module.exports.CANLI_ETKINLIK_ANAHTARI = CANLI_ETKINLIK_ANAHTARI;
 module.exports.ALARMKIT_KOPYALARI = ALARMKIT_KOPYALARI;
 module.exports.UZANTI_FONTLARI = UZANTI_FONTLARI;
+module.exports.DUNYA_KAROLARI = DUNYA_KAROLARI;
 module.exports.uzantiDosyalariniYaz = uzantiDosyalariniYaz;

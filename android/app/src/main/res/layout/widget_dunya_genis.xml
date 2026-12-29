@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dünya kutusu 4×2. Çizici: `DunyaKutusuGuncelleyici`. Buradaki metinler YALNIZ seçici önizlemesidir. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_kok"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/widget_dunya_zemin"
+    android:clipToOutline="true">
+
+    <include layout="@layout/widget_dunya_ust" />
+</FrameLayout>

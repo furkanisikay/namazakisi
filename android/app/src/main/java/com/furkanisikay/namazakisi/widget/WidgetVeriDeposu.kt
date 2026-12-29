@@ -2,6 +2,7 @@ package com.furkanisikay.namazakisi.widget
 
 import android.content.Context
 import android.util.Log
+import com.furkanisikay.namazakisi.cekirdek.DunyaVerisi
 import com.furkanisikay.namazakisi.cekirdek.KildimDurumKarari
 import com.furkanisikay.namazakisi.cekirdek.KildimDurumu
 import com.furkanisikay.namazakisi.cekirdek.VakitAni
@@ -60,6 +61,14 @@ object WidgetVeriDeposu {
     } catch (e: Exception) {
         Log.w(TAG, "Widget vakit verisi okunamadi", e)
         emptyList()
+    }
+
+    /** Dünya kutularının yükü (`dunyaYuku.ts`); yoksa ya da bozuksa `null`, kutu yalın adlarla çizilir. */
+    fun dunya(context: Context): DunyaVerisi? = try {
+        prefs(context).getString(KEY_DATA, null)?.let { JSONObject(it).optJSONObject("dunya") }?.let(DunyaVerisi::coz)
+    } catch (e: Exception) {
+        Log.w(TAG, "Dunya kutusu verisi okunamadi", e)
+        null
     }
 
     fun kilinanlar(context: Context): Map<String, Set<String>> = try {

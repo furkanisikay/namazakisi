@@ -1,0 +1,8 @@
+# tohum: ikindi
+# hazirlik: dunya-kutu
+# Dünya kutuları: uygulama bir kez açılır (kutuların verisi yazılır), gerisi `android-dunya-kutu.sh`.
+appId: com.furkanisikay.namazakisi
+---
+- runFlow: _acilis.yaml
+- waitForAnimationToEnd:
+    timeout: 5000

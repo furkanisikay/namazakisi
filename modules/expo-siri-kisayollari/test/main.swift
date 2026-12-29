@@ -1737,6 +1737,75 @@ esitMi(GununAyetiKarari.duvardaArapca(duvarKaydi, ayar: arapcaAyar), false, "duv
 arapcaAyar.arapca = true
 esitMi(GununAyetiKarari.duvardaArapca(duvarKaydi, ayar: arapcaAyar), true, "duvar: Arapca acik")
 
+// MARK: - 15) Dunya kutusu — dunya-ornek.json (Kotlin ortak)
+
+struct DunyaOrnek: Decodable {
+    struct Yuk: Decodable { let vakitler: [SiriVakitAni] }
+    struct Hal: Decodable {
+        let ad: String
+        let simdiMs: Int64
+        let kilinan: [String]
+        let kilinacak, hedef, isik, sehir: String?
+    }
+    struct Cizim: Decodable {
+        let boy: String
+        let en, yukseklik: Int
+        let simdiMs: Int64
+        let siz: [Double]
+        let renkler: [Int64]
+    }
+    let yuk: Yuk
+    let haller: [Hal]
+    let cizimler: [Cizim]
+}
+let dunyaYolu = URL(fileURLWithPath: argumanlar[1]).deletingLastPathComponent().appendingPathComponent("dunya-ornek.json")
+let dunyaOrnek = oku(dunyaYolu.path, DunyaOrnek.self)
+let dunyaYuku = (try! JSONSerialization.jsonObject(with: Data(contentsOf: dunyaYolu)) as! [String: Any])["yuk"]!
+let dunyaVerisi = DunyaKarari.coz(String(data: try! JSONSerialization.data(withJSONObject: dunyaYuku), encoding: .utf8))!
+esitMi(DunyaKarari.coz(#"{"vakitler":[],"dunya":{"enlem":"bozuk"}}"#), nil, "dunya: bozuk alan nil")
+
+for h in dunyaOrnek.haller {
+    let hal = DunyaKarari.hal(dunyaOrnek.yuk.vakitler, simdiMs: h.simdiMs, veri: dunyaVerisi) { h.kilinan.contains($0.vakit) }
+    let gercek: [String?] = [hal?.kilinacak?.vakit, hal?.kilinan?.vakit, hal?.hedef.vakit, hal?.isik.vakit, hal?.sehir?.ad]
+    let beklenen: [String?] = [h.kilinacak, h.kilinan.first, h.hedef, h.isik, h.sehir]
+    esitMi(gercek, beklenen, "dunya: \(h.ad)")
+}
+
+/// Yapay dilim: `DunyaKutusuTest.karo` ile ayni.
+func dunyaKarosu(_ i: Int) -> [UInt32] {
+    let en: Int = DunyaCizimi.karoEn
+    var karo = [UInt32](repeating: 0, count: en * DunyaCizimi.karoBoy)
+    for n in karo.indices {
+        let s: Int = n / en
+        let q: Int = n % en
+        if s < 2048 {
+            let r: Int = 60 + i * 8
+            let g: Int = 40 + s / 16
+            karo[n] = UInt32(r << 16 | g << 8 | 90)
+        } else if (s / 32 + q / 32) % 3 == 0 {
+            karo[n] = 0x969696
+        }
+    }
+    return karo
+}
+for c in dunyaOrnek.cizimler {
+    let hal = DunyaKarari.hal(dunyaOrnek.yuk.vakitler, simdiMs: c.simdiMs, veri: dunyaVerisi) { _ in false }!
+    let cizim = DunyaCizimi(DunyaBoyu(rawValue: c.boy)!, en: c.en, yukseklik: c.yukseklik, veri: dunyaVerisi, hal: hal, simdiMs: c.simdiMs)
+    let siz = cizim.yer(dunyaVerisi.enlem, dunyaVerisi.boylam)!
+    esitMi(abs(siz.x - c.siz[0]) < 0.02 && abs(siz.y - c.siz[1]) < 0.02, true, "dunya: \(c.boy) kullanicinin yeri \(siz)")
+    let resim = cizim.ciz(dunyaKarosu)
+    for (n, beklenen) in c.renkler.enumerated() {
+        let satir: Int = c.yukseklik - 1 - n / 4 * (c.yukseklik / 5)
+        let sutun: Int = (n % 4 * 2 + 1) * c.en / 8
+        let renk = Int64(resim[satir * c.en + sutun])
+        let yakin = [Int64(16), 8, 0].allSatisfy { (k: Int64) -> Bool in
+            let fark: Int64 = (renk >> k & 0xFF) - (beklenen >> k & 0xFF)
+            return abs(fark) <= 2
+        }
+        esitMi(yakin, true, "dunya: \(c.boy) renk \(n) (\(String(renk, radix: 16)))")
+    }
+}
+
 // MARK: - Sonuc
 
 if hatalar.isEmpty {
