@@ -17,6 +17,7 @@
 import { NamazAdi } from '../constants/UygulamaSabitleri';
 import type { GunlukNamazlar, VakitAdi } from '../types';
 import { gunEkle } from '../utils/TarihYardimcisi';
+import type { DunyaYuku } from '../dunyaKutusu/dunyaYuku';
 import { gunVakitleriniHesapla, type NafileKoordinat } from '../nafile/gunVakitleri';
 
 /** 2: her girişe `tarih` (namaz günü) eklendi, pencere dün + 8 gün oldu. */
@@ -45,6 +46,8 @@ export interface WidgetVerisi {
     /** Takvim günü — yalnız tanı içindir, karar `vakitler[].tarih`'ten verilir. */
     tarih: string;
     vakitler: WidgetVakitAni[];
+    /** Dünya kutuları (`dunyaYukuOlustur`); eski native okuyucu yok sayar. */
+    dunya?: DunyaYuku;
 }
 
 /** Widget kodu ↔ kayıt katmanının `VakitAdi`'sı (widget tarihsel olarak 'sabah' der). */

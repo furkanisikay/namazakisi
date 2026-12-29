@@ -186,6 +186,14 @@ on:
         type: boolean
         required: false
         default: false
+      app_run_id:
+        description: 'Özellik turu: önceki koşunun simülatör uygulamasını kullan (boş = yeniden derle). JS de içindedir; yalnız kare betiği değiştiyse kullanın.'
+        required: false
+        default: ''
+      ozellik_bolum:
+        description: 'Özellik turu: yalnız bu adlı bölümü koş (boş = hepsi; ör. dunya kutulari)'
+        required: false
+        default: ''
       saat_hedef:
         description: 'Apple Watch kareleri hangi vakitte: ogle (dilim hilesi) | simdi (gerçek İstanbul vakti, telefon kareleriyle aynı)'
         type: choice
@@ -303,7 +311,21 @@ jobs:
           xcrun simctl status_bar "$UDID" override --time "09:41" --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3 || true
           xcrun simctl list devices | grep "$UDID"
 
+      - name: 📦 Önceki uygulamayı indir
+        if: ${{ inputs.app_run_id != '' }}
+        uses: actions/download-artifact@v8
+        with:
+          name: ios-simulator-uygulamasi
+          path: onceki-app
+          run-id: ${{ inputs.app_run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: 📦 Önceki uygulamayı aç
+        if: ${{ inputs.app_run_id != '' }}
+        run: mkdir -p ios && tar -xzf onceki-app/uygulama.tgz -C ios
+
       - name: 🏗️ Expo prebuild (iOS)
+        if: ${{ inputs.app_run_id == '' }}
         run: npx expo prebuild --platform ios --no-install
         env:
           EXPO_NO_TELEMETRY: '1'
@@ -314,10 +336,12 @@ jobs:
           NAMAZ_IOS_BILDIRIM: '1'
 
       - name: 🧩 CocoaPods
+        if: ${{ inputs.app_run_id == '' }}
         working-directory: ios
         run: pod install --repo-update
 
       - name: 🔨 Simülatör için Release derle
+        if: ${{ inputs.app_run_id == '' }}
         id: derleme
         working-directory: ios
         run: |
@@ -335,7 +359,8 @@ jobs:
           fi
           echo "workspace=$WS scheme=$SCHEME"
           # Release: JS paketi uygulamanin icine gomulur (Metro sunucusu gerekmez).
-          # CODE_SIGNING_ALLOWED=NO: simulator build'i imza istemez.
+          # Yerel imza ("-"): hesap istemez, ama App Group yetkisi pakete girer. Hic imzasiz
+          # derlemede kutular ortak veriyi okuyamaz, "uygulamayi acin" yazar.
           # `-sdk iphonesimulator` VERILMEZ: Apple Watch hedefi (withNamazSaat etkin) varken
           # tum hedeflerin SDKROOT'unu ezer, watchOS kodu iPhone SDK'siyla derlenip duser.
           xcodebuild \
@@ -344,7 +369,7 @@ jobs:
             -configuration Release \
             -derivedDataPath build \
             -destination "platform=iOS Simulator,id=${{ steps.sim.outputs.udid }}" \
-            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGN_IDENTITY=- CODE_SIGNING_REQUIRED=NO DEVELOPMENT_TEAM= \
             -quiet
           # .app'i BURADA dogrula: eksikligini bir sonraki adimda fark etmek,
           # hatayi urettigi adimdan koparir.
@@ -354,6 +379,23 @@ jobs:
           echo "uretilen: $APP"
           # Kutuphane bagli degilse uzanti acilir acilmaz coker, derleme yesil kalir (withBildirimKarti EK_AYARLAR).
           if [ -d "$APP/PlugIns/NamazBildirim.appex" ]; then otool -L "$APP/PlugIns/NamazBildirim.appex/NamazBildirim" | grep UserNotificationsUI; fi
+
+      # Özellik turu yinelenirken ~40 dk'lık derleme atlanabilsin (tar: çalıştırma biti ve bağlar korunur).
+      - name: 🗜️ Uygulamayı paketle
+        if: ${{ inputs.app_run_id == '' && inputs.tur == 'ozellik' }}
+        working-directory: ios
+        run: |
+          set -eo pipefail
+          APP=$(find build -path '*-iphonesimulator/*' -name '*.app' -maxdepth 5 -not -path '*.dSYM*' -not -path '*/Watch/*' | head -1)
+          tar -czf ../uygulama.tgz "$APP"
+
+      - name: ⬆️ Uygulamayı yükle
+        if: ${{ inputs.app_run_id == '' && inputs.tur == 'ozellik' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: ios-simulator-uygulamasi
+          path: uygulama.tgz
+          retention-days: 3
 
       - name: 🧰 idb kur (erişilebilirlik tabanlı dokunma)
         run: |
@@ -438,6 +480,8 @@ jobs:
       # Magaza adimi dustuyse de kossun (`!cancelled()`): iki tur bagimsiz.
       - name: 🧭 Özellik turu
         if: ${{ !cancelled() && (inputs.tur == 'ozellik' || inputs.tur == 'ikisi' || inputs.tur == 'bildirim') }}
+        env:
+          OZELLIK_BOLUM: ${{ inputs.ozellik_bolum }}
         run: |
           set -eo pipefail
           idb connect "${{ steps.sim.outputs.udid }}" || true
@@ -446,7 +490,7 @@ jobs:
           for tema in $TEMALAR; do
             # Bir tema dusse de digeri cekilsin.
             node scripts/simulator-ozellik-cek.js "kareler-ozellik/iphone-$tema" \
-              --udid "${{ steps.sim.outputs.udid }}" --bundle "${{ steps.kurulum.outputs.bundle }}" --tema "$tema" ${{ inputs.tur == 'bildirim' && '--bolum bildirim' || '' }} \
+              --udid "${{ steps.sim.outputs.udid }}" --bundle "${{ steps.kurulum.outputs.bundle }}" --tema "$tema" ${{ inputs.tur == 'bildirim' && '--bolum bildirim' || '' }} ${OZELLIK_BOLUM:+--bolum "$OZELLIK_BOLUM"} \
               || echo "UYARI: özellik turu ($tema) hatayla bitti"
           done
 

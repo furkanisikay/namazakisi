@@ -51,7 +51,7 @@ const BUTUN_ROZETLER = JSON.stringify(
 /** Kocun onerileri (`koc<oneri>`): her biri kendi sebebinin gecmisini tasir. */
 const KOC_VARYANTLARI = ['kocsabah', 'kocsesli', 'kocerken', 'kockildim', 'kockusluk', 'kockutu'];
 
-const VARYANTLAR = [...KOC_VARYANTLARI, 'ozellik', 'sade', 'butce', 'ses', 'esitleme', 'kildim', 'dunya', 'jakim', 'baku', 'gecmis', 'duneksik', 'yatsieksik', 'sahur', 'sehir', 'guncelleme', 'bildirim'];
+const VARYANTLAR = [...KOC_VARYANTLARI, 'ozellik', 'sade', 'butce', 'ses', 'esitleme', 'kildim', 'dunya', 'jakim', 'baku', 'gecmis', 'duneksik', 'yatsieksik', 'sahur', 'sehir', 'guncelleme', 'bildirim', 'ikindi'];
 
 /**
  * `ses` varyantinda sabaha secilmis sesin adi. Bu UYGULAMA METNI DEGIL: kullanicinin sectigi
@@ -392,10 +392,11 @@ function ozellikTohumVerisi({ varyant = 'ozellik', tema = 'acik', boylam } = {})
         });
     }
 
-    if (varyant === 'kildim' || varyant === 'bildirim') {
+    if (varyant === 'kildim' || varyant === 'bildirim' || varyant === 'ikindi') {
         // Samimiyet karesi: o anki vakit KILINMAMIS olsun ki akis "Kıldım"a basip duayi
         // ("Allah kabul etsin") ve gerekiyorsa gun tamam kartini cekebilsin.
-        const suanki = suankiVakitAdi();
+        // `ikindi`: cihaz saati sonradan ikindiye alinir (dunya kutusu).
+        const suanki = varyant === 'ikindi' ? 'İkindi' : suankiVakitAdi();
         // Imsaktan once suren yatsi DUNUN kaydindadir; orada kilinmis kalirsa dugme ve hatirlatma gelmez.
         const anahtar = `namaz_gun_${gun(suanki === 'Yatsı' && new Date().getHours() < 12 ? 1 : 0)}`;
         const bugun = JSON.parse(depo[anahtar] || '{}');
