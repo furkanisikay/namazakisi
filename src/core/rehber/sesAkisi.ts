@@ -46,7 +46,7 @@ export function zamanla(a: Adim & { okumalar: Okunan[] }, p: Hareket): Zaman {
   return {
     gecis, satirlar, okuBas, okuSon: t, hareketBas, donBas,
     hareketSon: sehadet ? cumle : on + p.sure,
-    son: Math.max(t, p.don ? donBas + (p.don[1] - p.don[0]) / 30 : 0) + 0.4,
+    son: Math.max(t, p.don ? donBas + Math.abs(p.don[1] - p.don[0]) / 30 : 0) + 0.4,
   }; // prettier-ignore
 }
 

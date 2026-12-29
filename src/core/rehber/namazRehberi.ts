@@ -22,6 +22,8 @@ export type RehberTercihi = {
   gorunum?: Record<string, boolean>;
   sureler?: Record<string, string>;
   tesbihat?: string;
+  /** 33'lük zikir neyle sayılır. */
+  sayma?: string;
   sesli?: boolean;
   /** Yazı boyu: '1' (olağan), '2', '3'. */
   boy?: string;
