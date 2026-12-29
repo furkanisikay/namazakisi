@@ -327,7 +327,7 @@ function kocTohumu(depo, varyant, boylam) {
         if (EKSIK[1].includes(i)) delete kayit[EKSIK[0]];
         // Ramazan oncesi sabahlar bos; gec yatilan gecelerin sabahi bos.
         if (varyant === 'kocbayram' && tarih(i) < '2027-02-08') delete kayit.Sabah;
-        if (varyant === 'kocyatsi' && gecMi(i + 1)) delete kayit.Sabah;
+        if (varyant === 'kocyatsi' && (gecMi(i + 1) || i === 10)) delete kayit.Sabah;
         depo[`namaz_gun_${tarih(i)}`] = JSON.stringify(kayit);
         const g = new Date();
         g.setDate(g.getDate() - i + kayma);

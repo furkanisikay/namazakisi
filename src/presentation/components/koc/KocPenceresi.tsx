@@ -187,7 +187,7 @@ export const KocPenceresi: React.FC<{ oneri: KocPenceresiOnerisi; onKapat: () =>
         : oneri.id === 'gunKisaliyor'
           ? { ...k.erkenHatirlatma, satir: k.gunKisaliyor.bildirimGovde }
           : oneri.id === 'erkenYatsi'
-            ? { baslik: k.erkenHatirlatma.baslik, satir: k.erkenYatsi.satir }
+            ? { baslik: k.erkenHatirlatma.baslik, satir: k.erkenYatsi.satir, kur: metinler.gununAyeti.acin }
             : k[oneri.id as 'sesliOkuma' | 'erkenHatirlatma' | 'kusluk'];
     const izinAc = () => void (Platform.OS === 'ios' ? izinler.ayariAc() : izinler.tamAlarmAyariAc()).then(() => setIzinYok(false));
     const kurEtiketi = m.kur ?? metinler.muhafizAyar.sesliOnay.acin;
@@ -273,7 +273,7 @@ export const KocPenceresi: React.FC<{ oneri: KocPenceresiOnerisi; onKapat: () =>
 
 const s = StyleSheet.create({
     sayfa: { borderTopLeftRadius: 24, borderTopRightRadius: 24, paddingHorizontal: 16, paddingTop: 16, width: '100%', maxWidth: 560, alignSelf: 'center' },
-    sahne: { height: 170, borderRadius: 18, overflow: 'hidden' },
+    sahne: { width: '100%', aspectRatio: 1.5, maxHeight: 260, borderRadius: 18, overflow: 'hidden' },
     // Yerel resim kendi ölçüsünü taşır; ölçü verilmezse çerçeveye sığdırılmaz, sol üst köşesi görünür.
     resim: { width: '100%', height: '100%' },
     saat: { position: 'absolute', right: 18, bottom: 18, width: 60, height: 60, borderRadius: 30, alignItems: 'center', justifyContent: 'center' },

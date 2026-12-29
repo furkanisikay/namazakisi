@@ -140,6 +140,9 @@ it('yatsıyı alışılan saatten önce hatırlatır, geri alınca eski ayar dö
     await ac({ id: 'erkenYatsi', vakit: 'yatsi', ek: { esikDk: 22 * 60, gece: 9, sabah: 8 } });
     await waitFor(() => expect(screen.getByText('Erken kıldığınız 9 gecenin sabahında 8 kez kalktınız.')).toBeTruthy());
     expect(screen.getByText('Her akşam 21:45. Kıldıysanız gelmez.')).toBeTruthy();
+    // Düğme kurulan şeyi söyler; varsayılan etiket sesli okumanındır.
+    expect(screen.getByText('Açın')).toBeTruthy();
+    expect(screen.queryByText('Sesli okumayı açın')).toBeNull();
     await fireEvent.press(screen.getByTestId('koc-birincil'));
     await waitFor(() => expect(screen.getByText('Ayarlandı')).toBeTruthy());
     expect(mockYatis).toMatchObject({ aktif: true, saat: 22, dakika: 0, muhasebe: false, yatsiHatirlatmasi: true, onceDk: 15 });
