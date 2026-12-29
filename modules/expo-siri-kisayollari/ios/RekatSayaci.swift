@@ -22,6 +22,7 @@ public final class RekatSayaci {
     private static let azamiIz = 6000
     private static let aciFark = 7.0
     private static let zikzak = 0.09
+    private static let oturusTavani = 0.6
 
     private var beklenen: Int
     private var sira: [Int]
@@ -30,7 +31,7 @@ public final class RekatSayaci {
 
     private var gx = 0.0, gy = 0.0, gz = 0.0
     private var gVar = false
-    private var t = 0.0, ai = 0.0, wi = 0.0, sakin = 0.0
+    private var t = 0.0, taban = 0.0, ai = 0.0, wi = 0.0, sakin = 0.0
     private var hareket = false
     private var hs = 0.0
     private var izDt: [Double] = []
@@ -49,6 +50,7 @@ public final class RekatSayaci {
 
     private var y0 = 0.0, dip = 0.0, tepe = 0.0
     private var asama = 0
+    private var ikiIndi = false
     private var oturBas = 0.0, yukari = 0.0, yukariAn = 0.0
     private var ilkOturus = 0.0
 
@@ -85,7 +87,10 @@ public final class RekatSayaci {
 
     private func aci() -> Double { acos(max(-1.0, min(1.0, rx * gx + ry * gy + rz * gz))) * 57.2958 }
 
-    private func ekle(_ dt: Double, _ av: Double, _ w: Double) -> SayacOlayi? {
+    private func ekle(_ dt: Double, _ hamAv: Double, _ w: Double) -> SayacOlayi? {
+        // Algilayicinin olcek ve sapma hatasi yalniz durgunken ogrenilir; dusulmezse yukseklik kayar.
+        if wi < 0.35 && abs(ai) < 0.8 { taban += (hamAv - taban) * min(1.0, dt) }
+        let av = hamAv - taban
         t += dt
         let u = min(1.0, dt / 0.08)
         ai += (av - ai) * u
@@ -141,19 +146,20 @@ public final class RekatSayaci {
             if y < -esik && yukari > 0 && t - yukariAn < 8 {
                 let net = y + yukari
                 yukari = 0
-                if net > -esik { return nil }
+                // El kaldirmadan sonra bile bu kadar derin inis secdedir (rukudan kalkarken el kaldiran).
+                if net > -0.2 || (net > -esik && y > -0.65) { return nil }
             }
         }
         if ayaktaMi && y < -esik {
             ayaktaMi = false
             indiAn = t
             parcalar.removeAll(); aciAn.removeAll(keepingCapacity: true); aciDeger.removeAll(keepingCapacity: true)
-            y0 = 0; dip = 0; asama = 0; oturBas = t
+            y0 = 0; dip = 0; asama = 0; ikiIndi = false; oturBas = t
             return SayacOlayi(tur: .indi, rekat: rekat)
         }
         if ayaktaMi || y <= esik { return nil }
         ayaktaMi = true
-        let iki = yer == .bilek ? asama >= 2 : ikiSecde(max(kalkisBas, t - 2.2))
+        let iki = yer == .bilek ? ikiIndi : ikiSecde(max(kalkisBas, t - 2.2))
         if !iki && t - indiAn < 14 { return SayacOlayi(tur: .tekSecde, rekat: rekat) }
         let otur = yer == .bilek ? (oncekiAsama >= 3 ? kalkisBas - oncekiOtur : 0) : cepteOturus()
         if beklenen > 0 && rekat >= beklenen && otur >= sonOturusEsigi() {
@@ -191,7 +197,11 @@ public final class RekatSayaci {
             if y0 - dip > Self.zikzak { asama += 1; tepe = y0; oturBas = ts }
         } else {
             if y0 > tepe { tepe = y0 }
-            if tepe - y0 > Self.zikzak { asama += 1; dip = y0 }
+            if tepe - y0 > Self.zikzak {
+                // Ayaktaki boya cikip inen el oturmuyordur: secde izi bastan aranir.
+                if tepe - dip > Self.oturusTavani { asama = 0 } else { asama += 1; if asama == 2 { ikiIndi = true } }
+                dip = y0
+            }
         }
     }
 

@@ -93,6 +93,9 @@ fun AnaEkran(
     rekatMetni: String? = null,
     rekatSuruyor: Boolean = false,
     onRekat: () -> Unit = {},
+    /** Eksik ya da fazla sayılan namaz (başlık, soru); null = soru yok. */
+    rekatSorusu: Pair<String, String>? = null,
+    onRekatCevap: (kildi: Boolean) -> Unit = {},
 ) {
     val liste = rememberTransformingLazyColumnState()
     val donusum = rememberTransformationSpec()
@@ -123,16 +126,17 @@ fun AnaEkran(
     // Bitince sayaca dönülür: "Kılındı" orada yazar.
     val sayimSatirda = rekatMetni != null && rekatSuruyor
     var sayimIzlendi by remember { mutableStateOf(false) }
-    LaunchedEffect(sayimSatirda) {
-        if (!sayimSatirda && !sayimIzlendi) return@LaunchedEffect
-        sayimIzlendi = sayimSatirda
+    val rekatOnde = sayimSatirda || rekatSorusu != null
+    LaunchedEffect(sayimSatirda, rekatSorusu) {
+        if (!rekatOnde && !sayimIzlendi) return@LaunchedEffect
+        sayimIzlendi = rekatOnde
         withFrameNanos { }
-        liste.animateScrollToItem(if (sayimSatirda) 1 + listOfNotNull(cami?.soru, cami?.camide).size else 0)
+        liste.animateScrollToItem(if (rekatOnde) 1 + listOfNotNull(cami?.soru, cami?.camide).size else 0)
     }
 
     SaatTemasi {
         // Sayarken liste yarım kaydırılmış durur; saat yazısı sayacın üstüne binmesin.
-        AppScaffold(timeText = { if (!sayimSatirda) TimeText() }) {
+        AppScaffold(timeText = { if (!rekatOnde) TimeText() }) {
             // Onay katmanı açıkken alttaki ekran erişilebilirlik ağacından çıkar: katman
             // görsel olarak modal, TalkBack için de modal olmalı.
             val katmanAcik = onay != null && yuk != null
@@ -205,6 +209,21 @@ fun AnaEkran(
                                     },
                                 ),
                                 kilitli = istekSuruyor,
+                            )
+                        }
+                    }
+                    rekatSorusu?.let { (baslik, metin) ->
+                        item(key = "rekat_soru") {
+                            val kildim = stringResource(R.string.kildim)
+                            val kapat = stringResource(R.string.kapat)
+                            CamiSatiri(
+                                baslik = baslik,
+                                alt = metin,
+                                dugmeler = listOf(
+                                    Triple(kildim, kildim) { onRekatCevap(true) },
+                                    Triple(kapat, kapat) { onRekatCevap(false) },
+                                ),
+                                kilitli = false,
                             )
                         }
                     }

@@ -47,6 +47,7 @@ class RekatSayaci(
     private var gVar = false
 
     private var t = 0.0
+    private var taban = 0.0
     private var ai = 0.0
     private var wi = 0.0
     private var sakin = 0.0
@@ -77,6 +78,7 @@ class RekatSayaci(
     private var dip = 0.0
     private var tepe = 0.0
     private var asama = 0
+    private var ikiIndi = false
     private var oturBas = 0.0
     private var yukari = 0.0
     private var yukariAn = 0.0
@@ -111,7 +113,10 @@ class RekatSayaci(
 
     private fun aci(): Double = acos(max(-1.0, min(1.0, rx * gx + ry * gy + rz * gz))) * 57.2958
 
-    private fun ekle(dt: Double, av: Double, w: Double): SayacOlayi? {
+    private fun ekle(dt: Double, hamAv: Double, w: Double): SayacOlayi? {
+        // Algılayıcının ölçek ve sapma hatası yalnız durgunken öğrenilir; düşülmezse yükseklik kayar.
+        if (wi < .35 && abs(ai) < .8) taban += (hamAv - taban) * min(1.0, dt)
+        val av = hamAv - taban
         t += dt
         val u = min(1.0, dt / .08)
         ai += (av - ai) * u
@@ -173,19 +178,20 @@ class RekatSayaci(
             if (y < -esik && yukari > 0 && t - yukariAn < 8) {
                 val net = y + yukari
                 yukari = 0.0
-                if (net > -esik) return null
+                // El kaldırmadan sonra bile bu kadar derin iniş secdedir (rükûdan kalkarken el kaldıran).
+                if (net > -.2 || (net > -esik && y > -.65)) return null
             }
         }
         if (ayaktaMi && y < -esik) {
             ayaktaMi = false
             indiAn = t
             parcalar.clear(); aciAn.n = 0; aciDeger.n = 0
-            y0 = 0.0; dip = 0.0; asama = 0; oturBas = t
+            y0 = 0.0; dip = 0.0; asama = 0; ikiIndi = false; oturBas = t
             return SayacOlayi(SayacOlayTuru.INDI, rekat)
         }
         if (ayaktaMi || y <= esik) return null
         ayaktaMi = true
-        val iki = if (yer == SayacYeri.BILEK) asama >= 2 else ikiSecde(max(kalkisBas, t - 2.2))
+        val iki = if (yer == SayacYeri.BILEK) ikiIndi else ikiSecde(max(kalkisBas, t - 2.2))
         if (!iki && (kati || t - indiAn < 14)) return SayacOlayi(SayacOlayTuru.TEK_SECDE, rekat)
         kati = false
         val otur = if (yer == SayacYeri.BILEK) (if (oncekiAsama >= 3) kalkisBas - oncekiOtur else 0.0) else cepteOturus()
@@ -229,7 +235,11 @@ class RekatSayaci(
             if (y0 - dip > ZIKZAK) { asama++; tepe = y0; oturBas = ts }
         } else {
             if (y0 > tepe) tepe = y0
-            if (tepe - y0 > ZIKZAK) { asama++; dip = y0 }
+            if (tepe - y0 > ZIKZAK) {
+                // Ayaktaki boya çıkıp inen el oturmuyordur: secde izi baştan aranır.
+                if (tepe - dip > OTURUS_TAVANI) asama = 0 else if (++asama == 2) ikiIndi = true
+                dip = y0
+            }
         }
     }
 
@@ -241,5 +251,6 @@ class RekatSayaci(
         const val AZAMI_IZ = 6000
         const val ACI_FARK = 7.0
         const val ZIKZAK = .09
+        const val OTURUS_TAVANI = .6
     }
 }

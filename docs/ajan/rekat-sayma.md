@@ -11,7 +11,7 @@ Telefon cepte ya da saat bilekte: her rekâtta sayı kadar titreşim, namaz biti
 ## Sayma kuralları
 - Ölçülen, iki durgun an arasındaki **yükseklik farkıdır** (dikey ivmenin çift integrali), telefonun açısı değil: cepte açı her pantolonda farklıdır. Açı yalnız iki secdeyi ve son oturuşu ayırmaya yarar.
 - Bitiş: son oturuşun ilk oturuşa göre uzunluğu + kalkış, ya da telefonun cepten çıkması. **Sabit süreli "fazla rekât" eşiği KOYMA:** hızlı kılanda yanlış uyarı verdi.
-- Eksik ya da fazla sayılan namaz ASLA kendiliğinden işaretlenmez, sorulur: iki telefonda da sayfadaki kart (`yuk().soru`), Android'de ve saatte ayrıca sessiz bildirim. Vakit başka yerden işaretlenirse soru kalkar.
+- Eksik ya da fazla sayılan namaz ASLA kendiliğinden işaretlenmez, sorulur: iki telefonda sayfadaki kart (`yuk().soru`), saatte ana ekran satırı (`SaatRekat.soru`), Android'de ve saatte ayrıca sessiz bildirim. Vakit başka yerden işaretlenirse soru kalkar.
 - Sayılıp işaretlenen vakit yarım saat boyunca sayfada duasıyla görünür (`yuk().kabul`, iki platformda da native bellekte): telefonu cepten çıkaran kişi sonucu bildirim aramadan görsün.
 - Varsayılan yalnız farzdır; bu seçimde sünnetini de kılan kişinin ilk namazı farz sanılır → "Sünnetleri de kılıyorum" anahtarı.
 - Sünnetler de sayılıyorken gelinen rekâtın yanında hangi namaz olduğu yazar (`sayimMetni`: Farz, Sünnet; farz dışında üç rekâtlı tek namaz vitirdir, vacip olduğu için "Sünnet" denmez).
@@ -47,4 +47,4 @@ Kayıtlı namaz hareketi algılayıcının yerine oynatılır; kareyle birlikte 
 - iPhone: `tur=ozellik`, `ozellik_bolum=rekat`; simülatörde algılayıcı olmadığı için kaydı `RekatTelefon.swift` (yalnız simülatör derlemesinde) okur.
 
 ## Ölçüm
-Bilgisayarda, iki kişinin hareket kaydından türetilen benzetimle: dar cep 900/900, bol 884/900, çok bol 837/900; bitiş ve sünnete geçiş 359, 337, 284 (360 namazda); bilek 1440/1440 (aynı veride ayarlandı, iyimserdir). **Gerçek telefon, saat ve pil ölçülmedi.**
+Bilgisayarda, iki kişinin hareket kaydından türetilen benzetimle: dar cep 900/900, bol 884/900, çok bol 837/900; bitiş ve sünnete geçiş 359, 337, 284 (360 namazda); bilek 1439/1440 sayma, 1439/1440 bitiş. Algılayıcı hatası (ölçek, sapma, gürültü, düşen örnek) eklenince baştan sona doğru sayılan namaz: bilek 711/720, iki kat hatada 677/720; dar cep 355/360 ve 353/360. Çekirdek aynı veride ayarlandı, sayılar iyimserdir; değişiklikten sonra hatasız VE hatalı ölçüm birlikte koşulur (yalnız temiz veriyle ayarlanan bilek 602/720'ye düşüyordu). **Gerçek telefon, saat ve pil ölçülmedi.**

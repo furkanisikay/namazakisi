@@ -355,6 +355,15 @@ for _ in 1 2 3 4 5; do
 done
 echo "rekat saati: $(adb shell date +%H:%M | tr -d '\r')"
 ana_ac
+# Once yarim kalan namaz: sekiz dakika kipirtisiz kalinca saat ekranda sorar.
+if bul_ve_dokun 'Rekât say'; then
+  node scripts/rekat-emulator-besle.js bilek-3-2 /tmp/yarim --son 45 || echo "UYARI: rekat kaydi oynatilamadi"
+  sleep 490
+  ana_ac
+  kare 11-rekat-soru 2 || true
+  bul_ve_dokun 'Kapat' || echo "UYARI: rekat sorusu acilmadi"
+fi
+ana_ac
 if bul_ve_dokun 'Rekât say' 11-rekat-say; then
   kare 11-rekat-bekliyor 3 || true
   node scripts/rekat-emulator-besle.js bilek-3-2 "$CIKIS/11-rekat" || echo "UYARI: rekat kaydi oynatilamadi"

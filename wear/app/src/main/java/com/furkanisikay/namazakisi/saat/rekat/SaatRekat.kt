@@ -11,6 +11,7 @@ import com.furkanisikay.namazakisi.ortak.rekat.RekatAlarmi
 import com.furkanisikay.namazakisi.ortak.rekat.RekatDeposu
 import com.furkanisikay.namazakisi.ortak.rekat.RekatDurumu
 import com.furkanisikay.namazakisi.ortak.rekat.RekatServisi
+import com.furkanisikay.namazakisi.ortak.rekat.RekatSorusu
 import com.furkanisikay.namazakisi.ortak.rekat.RekatUygulamasi
 import com.furkanisikay.namazakisi.ortak.rekat.SayacYeri
 import com.furkanisikay.namazakisi.saat.R
@@ -38,6 +39,9 @@ object SaatRekat : RekatUygulamasi {
 
     /** Ana ekrandaki düğme bunu izler. */
     val durum = MutableStateFlow<RekatDurumu?>(null)
+
+    /** Eksik ya da fazla sayılan namazın sorusu; bildirimle birlikte ana ekranda da durur. */
+    val soru = MutableStateFlow<RekatSorusu?>(null)
 
     /** Yeni yük geldi ya da bir vakit kılındı: plan yazılır, sıradaki izleme yeniden kurulur. */
     fun tazele(c: Context, yuk: Yuk?) {
@@ -80,6 +84,7 @@ object SaatRekat : RekatUygulamasi {
 
     override fun durumDegisti(c: Context) {
         durum.value = RekatServisi.durum
+        soru.value = RekatServisi.soru
     }
 
     /** Telefon `KildimKuyruguKurallari.KAYNAK_REKAT_SAAT` ile AYNI. */

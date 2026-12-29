@@ -176,6 +176,11 @@ class AnaAktivite : ComponentActivity() {
             val yuk = remember(surum) { depo.yuk() }
             val bekleyen = remember(surum) { depo.bekleyenler() }
             val rekatDurumu by SaatRekat.durum.collectAsState()
+            val rekatSorusu by SaatRekat.soru.collectAsState()
+            // Vakit başka yerden işaretlendiyse ya da eskidiyse soru kalkar.
+            val soru = remember(rekatSorusu, surum, simdi / 60_000) {
+                rekatSorusu?.takeIf { it == RekatServisi.soru && !SaatRekat.kilindiMi(this@AnaAktivite, it.tarih, it.vakit) }
+            }
             // Metinler telefonun dilinde ve planın içindedir; vakit yokken düğme de yoktur.
             val rekatPlani = remember(surum, yuk) { yuk?.rekat?.takeIf { RekatOlcer.destekleniyorMu(this@AnaAktivite) }?.let { RekatPlani.coz(it) } }
             val rekatMetni = rekatPlani?.let { p ->
@@ -240,6 +245,12 @@ class AnaAktivite : ComponentActivity() {
                     istekSuruyor = istekSuruyor,
                     rekatMetni = rekatMetni,
                     rekatSuruyor = rekatDurumu != null,
+                    rekatSorusu = soru?.let { s -> rekatPlani?.let { it.metin("yarim", s.vakit, s.rekat) to it.metin("sor") } },
+                    onRekatCevap = { kildi ->
+                        RekatServisi.soruyuKapat(this@AnaAktivite)
+                        SaatRekat.durumDegisti(this@AnaAktivite)
+                        if (kildi && soru != null) SaatRekat.kildim(this@AnaAktivite, soru.tarih, soru.vakit, 0)
+                    },
                     onRekat = {
                         val d = RekatServisi.durum
                         // Kendiliğinden bekleyen izleme varken dokunuş "şimdi başla" demektir.
