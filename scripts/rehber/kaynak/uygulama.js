@@ -323,7 +323,7 @@ function ornek(k = H) {
   else { k.donOnce = null; let i = nefes(p.dur, h - p.sure); i = p.say ? sayan(p, i) : H.a[H.no].durus === 'tane' ? ceken(i) : [[i, 1]]; o = p.sure ? i : karis(k.once, i, h * 30); }
   k.kare = o.at(-1)[0]; return o;
 }
-const bagla = (no, ardisik) => { for (const k of [H, E, D]) if (k.pl(no)) k.once = k.durak = ardisik && k.kare !== null ? k.kare : k.pl(no).once; H.bek = 0; };
+const bagla = (no, ardisik) => { for (const k of [H, E, D]) if (k.pl(no)) k.once = k.durak = ardisik && k.kare !== null ? k.kare : k.pl(no).once; H.bek = 0; uyan(); };
 
 /* cemaat: imam önde, kişi ve yanındakiler safta. Hepsi imamın hareketini kendi gecikmesiyle, geriden izler (`Iz`). */
 H.pl = no => H.a[no]?.p; // H: ekrandaki kişi, E: erkek safı (kişiden ayrıysa), D: hutbedeki imam
@@ -401,19 +401,25 @@ function hedef() {
   K.hm.set(0, g1.y * .5 - .02, Math.max(g1.z * .5, .36) + .04); if (I.acik && I.goz && isler.bakis) K.hm.y = Math.min(K.hm.y, isler.bakis.y * .4); if (darSecde(d) > 1) K.hm.z += .2; return K.hm; // baktığı yer de kadraja girsin
 }
 function boyut() { // panelin bindiği ve düğmelerin durduğu pay için sahne biraz yukarı kayar
-  sigdir();
+  sigdir(); uyan();
   const r = $('sahne').getBoundingClientRect(); if (!r.width) return; sahne.c.setPixelRatio(H.oran ||= Math.min(devicePixelRatio, 2)); sahne.c.setSize(r.width, r.height, false); sahne.kam.aspect = r.width / r.height; dar.matches ? sahne.kam.setViewOffset(r.width, r.height, 0, ALT / 2 - 14, r.width, r.height) : sahne.kam.setViewOffset(r.width, r.height, 0, Math.min(44, r.height * .06), r.width, r.height);
   if (H.hazir) sahne.c.render(sahne.s, sahne.kam); // boyut değişince tuval silinir; aynı karede çizilmezse sahne bir an kararır
 }
-let son = 0, sure = 0, sayac = 0, sira = 0, ara = 0, nefesli = 0;
-const dur = () => { cancelAnimationFrame(sira); clearTimeout(ara); sira = 0; };
+let son = 0, sure = 0, sayac = 0, sira = 0, ara = 0, nefesli = 0, uyku = 0, kipirdadi = 0;
+const GOZ = 4300; // göz kırpma aralığı (sahne.js > ciz)
+const dur = () => { cancelAnimationFrame(sira); clearTimeout(ara); clearTimeout(uyku); sira = uyku = 0; };
 const devam = () => { if (!sira && H.hazir && !H.gizli && !H.bekle) { son = performance.now(); sure = sayac = 0; sira = requestAnimationFrame(dongu); } };
+// figür dururken aynı kare yeniden çizilmez: dokunuş, adım ve boyut değişimi uyandırır, arada yalnız göz kırpar
+const uyan = () => { kipirdadi = performance.now(); if (uyku) { dur(); devam(); } };
+for (const o of ['pointerdown', 'pointermove', 'wheel', 'keydown', 'click', 'input']) addEventListener(o, uyan, { capture: true, passive: true });
 // ekran görünmüyorken hiç çizilmez, ses susar
-function gorunur(g) { H.gizli = !g; if (g) return devam(); dur(); if (H.hazir) { sus(); H.oyna = H.akis = false; dugme(); } }
+function gorunur(g) { H.gizli = !g; if (g) { uyan(); return devam(); } dur(); if (H.hazir) { sus(); H.oyna = H.akis = false; dugme(); } }
 function dongu(z) {
   const fark = Math.max(0, z - son) / 1000, dt = Math.min(.1, fark || .016); son = z;
   // çok yavaş ekran kartında kareler arka arkaya dizilirse dokunuşa sıra gelmez: beklerken (oynatma yokken) araya boşluk konur
   nefesli = !H.oyna && fark - nefesli > .15 ? .2 : 0; if (nefesli) ara = setTimeout(() => { sira = requestAnimationFrame(dongu); }, 200); else sira = requestAnimationFrame(dongu);
+  if (H.oyna || H.akis || H.ani_ || F.tut || F.hedef !== null || P.size) kipirdadi = z;
+  if (z - kipirdadi > 3000 && z % GOZ > 300) { dur(); uyku = setTimeout(() => { uyku = 0; devam(); }, GOZ - z % GOZ); } // 3 sn: kamera, kumaş ve cemaat yerine oturur
   if (!H.oyna && !H.akis && document.querySelector('dialog[open]:not(#gorunum)')) return; // pencerenin arkasında duran sahne çizilmez (ayarlar dışında: işaretler anında görünür)
   kare(dt, z / 1000);
   // yavaş cihazda çözünürlük, geciktiği kadar düşer (ilk kareler derleme payı taşıdığı için sayılmaz)
