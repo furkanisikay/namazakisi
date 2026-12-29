@@ -1,6 +1,6 @@
 import { tr } from '../../../../core/dil/sozluk/tr';
 import * as React from 'react';
-import { Platform } from 'react-native';
+import { Dimensions, Platform, StyleSheet } from 'react-native';
 import type { NafileAyarlari } from '../../../../core/nafile/nafileTipleri';
 import { configureStore } from '@reduxjs/toolkit';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react-native';
@@ -164,4 +164,15 @@ it('bayramdan sonra sabah alarmını kurar', async () => {
     const { alarmVar } = await ac({ id: 'bayramSonrasi', vakit: 'imsak' });
     await fireEvent.press(screen.getByTestId('koc-birincil'));
     await waitFor(() => expect(alarmVar()).toBe(true));
+});
+
+it.each([[360, 328 / 1.5], [440, 260], [800, 260]])('%i genişlikte resim düğme kadar geniş kalır', async (width, height) => {
+    const eski = Dimensions.get('window');
+    Dimensions.set({ window: { ...eski, width } });
+    await ac();
+    // aspectRatio ile birlikte verilen üst sınır eni de daraltır.
+    const stil = StyleSheet.flatten(screen.getByTestId('koc-sahne', { includeHiddenElements: true }).props.style);
+    expect(stil).toMatchObject({ width: '100%', height });
+    expect(stil.aspectRatio).toBeUndefined();
+    Dimensions.set({ window: eski });
 });

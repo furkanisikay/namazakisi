@@ -6,7 +6,7 @@
  * yazdığı için birincil düğme ortak rızadır (`useGenelRiza`); ayrı onay penceresi açılmaz.
  */
 import * as React from 'react';
-import { Animated, Easing, Image, Modal, Platform, Pressable, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { Animated, Easing, Image, Modal, Platform, Pressable, StyleSheet, Text, TouchableOpacity, useWindowDimensions, View } from 'react-native';
 import FontAwesome5 from '@expo/vector-icons/FontAwesome5';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { bicim, sayili } from '../../../core/dil/aktifDil';
@@ -57,6 +57,7 @@ const IKONLAR = { bayramSonrasi: 'bell', gunKisaliyor: 'clock', erkenYatsi: 'moo
 const Sahne: React.FC<{ kuruldu: boolean; resim: number; ikon: string }> = ({ kuruldu, resim, ikon }) => {
     const renkler = useRenkler();
     const azalt = useHareketAzalt();
+    const { width } = useWindowDimensions();
     const t = React.useRef(new Animated.Value(0)).current;
     React.useEffect(() => {
         if (azalt) return;
@@ -66,7 +67,7 @@ const Sahne: React.FC<{ kuruldu: boolean; resim: number; ikon: string }> = ({ ku
         return () => a.stop();
     }, [azalt, kuruldu, t]);
     return (
-        <View style={s.sahne} importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
+        <View testID="koc-sahne" style={[s.sahne, { height: Math.min(260, (Math.min(width, 560) - 32) / 1.5) }]} importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
             <Image source={resim} style={s.resim} resizeMode="cover" />
             <Animated.View
                 style={[
@@ -285,7 +286,8 @@ export const KocPenceresi: React.FC<{ oneri: KocPenceresiOnerisi; onKapat: () =>
 
 const s = StyleSheet.create({
     sayfa: { borderTopLeftRadius: 24, borderTopRightRadius: 24, paddingHorizontal: 16, paddingTop: 16, width: '100%', maxWidth: 560, alignSelf: 'center' },
-    sahne: { width: '100%', aspectRatio: 1.5, maxHeight: 260, borderRadius: 18, overflow: 'hidden' },
+    // `aspectRatio` + `maxHeight` geniş telefonda eni de daraltır (resim düğmeden kısa kalır); boy elle hesaplanır.
+    sahne: { width: '100%', borderRadius: 18, overflow: 'hidden' },
     // Yerel resim kendi ölçüsünü taşır; ölçü verilmezse çerçeveye sığdırılmaz, sol üst köşesi görünür.
     resim: { width: '100%', height: '100%' },
     saat: { position: 'absolute', right: 18, bottom: 18, width: 60, height: 60, borderRadius: 30, alignItems: 'center', justifyContent: 'center' },

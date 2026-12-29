@@ -251,13 +251,17 @@ async function sahurdaAc(dk) {
             await bekle(2000);
             const yuk = path.join(cikis, 'agac', `koc-${ad}.json`);
             fs.writeFileSync(yuk, JSON.stringify({ aps: { alert: { title, body }, sound: 'default' }, body: { tip: 'koc_oneri', ...veri } }));
-            s.simctl('push', UDID || 'booted', BUNDLE, yuk);
             const kalip = new RegExp(title.replace('?', '\\?'), 'i');
-            const yer = await bildirimiBekle(kalip, 30000, `koc ${ad}`, `38-koc-${ad}-serit`);
-            if (yer) s.idb('ui', 'tap', ...yer);
-            await bekle(9000);
-            // Serit dokunustan once kalktiysa ayni bildirime Bildirim Merkezi'nden basilir.
-            if (!bul(await agac(`koc-${ad}-pencere`), /koc-birincil/) && (await merkezdeAc(kalip))) await bekle(4000);
+            // Serit dokunustan once kalkabilir; pencere acilana kadar bildirim yeniden dusurulur.
+            for (let deneme = 0; deneme < 3; deneme++) {
+                s.simctl('push', UDID || 'booted', BUNDLE, yuk);
+                const yer = await bildirimiBekle(kalip, 30000, `koc ${ad}`, `38-koc-${ad}-serit`);
+                if (yer) s.idb('ui', 'tap', ...yer);
+                await bekle(9000);
+                if (bul(await agac(`koc-${ad}-pencere`), /koc-birincil/)) break;
+                s.idb('ui', 'button', 'HOME');
+                await bekle(2000);
+            }
             cek(`38-koc-${ad}-pencere`);
         }
         s.simctl('status_bar', UDID || 'booted', 'clear');
