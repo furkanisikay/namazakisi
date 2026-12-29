@@ -78,7 +78,8 @@ import type { AyarlarEkranAdi, AyarlarStackParamList } from './ayarlarEkranlari'
 import { DilAyarlariSayfasi } from '../presentation/screens/DilAyarlariSayfasi';
 import { KAZA_EKRAN_BASLIKLARI, type KazaStackParamList } from './kazaEkranlari';
 import { DEPOLAMA_ANAHTARLARI } from '../core/constants/UygulamaSabitleri';
-import { useRenkler } from '../core/theme';
+import { useRenkler, useTema } from '../core/theme';
+import { iosDurumCubugu } from './iosDurumCubugu';
 import { canli, metin } from '../core/dil/aktifDil';
 import type { Sozluk } from '../core/dil/sozluk/tr';
 import { useMetin } from '../presentation/hooks/useMetin';
@@ -256,6 +257,7 @@ const kazaYerlesimi = anaAyrintiYerlesimiOlustur({
  */
 const AyarlarStack: React.FC = () => {
   const renkler = useRenkler();
+  const { koyuMu } = useTema();
   // Dil değişince başlıklar yeniden kurulsun (options her çizimde sözlükten okunur).
   const ekranlar = useMetin().genel.ekranlar;
   // Ana-ayrıntıda başlık yalnız ayrıntının üstünde çizilir (native başlık tam genişlikti).
@@ -278,6 +280,8 @@ const AyarlarStack: React.FC = () => {
         // ("AyarlarAna") gorunuyordu. Yalniz ok gosterilir.
         headerBackButtonDisplayMode: 'minimal',
         headerShown: !anaAyrinti,
+        // Yeşil başlığın üstünde saat hep beyaz; başlıksız ekranda temaya uyar.
+        ...iosDurumCubugu(koyuMu || !anaAyrinti),
       }}
       // Katlanabilir/tablet (issue #283): orta pencerede okunabilir sütun, geniş
       // pencerede ana-ayrıntı; telefonda etkisizdir.
@@ -290,7 +294,11 @@ const AyarlarStack: React.FC = () => {
           key={ad}
           name={ad}
           component={tanim.component}
-          options={tanim.baslik ? { ...tanim.options, title: tanim.baslik(ekranlar) } : tanim.options}
+          options={{
+            ...tanim.options,
+            ...(tanim.options?.headerShown === false ? iosDurumCubugu(koyuMu) : {}),
+            ...(tanim.baslik ? { title: tanim.baslik(ekranlar) } : {}),
+          }}
         />
       ))}
     </Stack.Navigator>
@@ -303,6 +311,7 @@ const AyarlarStack: React.FC = () => {
  */
 const KazaStack: React.FC = () => {
   const renkler = useRenkler();
+  const { koyuMu } = useTema();
   const m = useMetin().genel;
   const anaAyrinti = anaAyrintiMi(useWindowDimensions().width);
   return (
@@ -314,13 +323,15 @@ const KazaStack: React.FC = () => {
         ...sigdirilanBaslikSecenegi(),
         headerBackButtonDisplayMode: 'minimal',
         headerShown: !anaAyrinti,
+        // Yeşil başlığın üstünde saat hep beyaz; başlıksız ekranda temaya uyar.
+        ...iosDurumCubugu(koyuMu || !anaAyrinti),
       }}
       screenLayout={kazaYerlesimi}
     >
       <KazaStackNav.Screen
         name="KazaDefteriAna"
         component={KazaDefteriSayfasi}
-        options={{ headerShown: false, title: m.sekmeler.kazaDefteri }}
+        options={{ headerShown: false, title: m.sekmeler.kazaDefteri, ...iosDurumCubugu(koyuMu) }}
       />
       <KazaStackNav.Screen name="KazaGecmisi" component={KazaGecmisiSayfasi} options={{ title: KAZA_EKRAN_BASLIKLARI.KazaGecmisi }} />
       <KazaStackNav.Screen
@@ -536,6 +547,7 @@ const MainTabs: React.FC = () => {
  */
 export const AppNavigator: React.FC = () => {
   const [ilkKurulum, setIlkKurulum] = useState<boolean | null>(null);
+  const { koyuMu } = useTema();
   // Dile abone: kök düzeyindeki onay metinleri (Kıldım bağlantısı) dil değişince tazelensin.
   useMetin();
 
@@ -570,7 +582,7 @@ export const AppNavigator: React.FC = () => {
     >
       <ErrorBoundary name="NavigatorBoundary">
         <RootStack.Navigator
-          screenOptions={{ headerShown: false }}
+          screenOptions={{ headerShown: false, ...iosDurumCubugu(koyuMu) }}
           initialRouteName={ilkKurulum ? 'KurulumSihirbazi' : 'MainTabs'}
         >
           <RootStack.Screen name="KurulumSihirbazi" component={KurulumSihirbaziSayfasi} />

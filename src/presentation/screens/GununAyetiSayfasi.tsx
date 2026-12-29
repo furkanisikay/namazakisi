@@ -13,6 +13,7 @@ import FontAwesome5 from '@expo/vector-icons/FontAwesome5';
 import { useIsFocused, useNavigation } from '@react-navigation/native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useRenkler, useTema } from '../../core/theme';
+import { iosDurumCubugu } from '../../navigation/iosDurumCubugu';
 import { Logger } from '../../core/utils/Logger';
 import { kontrastOrani } from '../../core/utils/kontrastOrani';
 import { duvarRenkleri, gokMu } from '../../core/icerik/duvarCizimi';
@@ -47,7 +48,7 @@ import { SiklikPaneli } from '../components/gununAyeti/ekran/SiklikPaneli';
 import { useAyetGecisi } from '../components/gununAyeti/ekran/useAyetGecisi';
 import { ayetServisi, useDuvarAyari } from '../components/gununAyeti/ekran/useDuvarAyari';
 
-type Navigasyon = { navigate: (ekran: string, params?: object) => void; goBack: () => void };
+type Navigasyon = { navigate: (ekran: string, params?: object) => void; goBack: () => void; setOptions: (secenek: object) => void };
 type Panel = 'ana' | 'ayrinti' | 'siklik' | 'paylas' | 'duzen' | 'kurulum';
 
 /**
@@ -236,6 +237,8 @@ export const GununAyetiSayfasi: React.FC = () => {
   const cizilen = useMemo<DuvarKagidiAyari>(() => (anlikAyar.zemin === 'foto' && !foto ? { ...anlikAyar, zemin: 'gece' } : anlikAyar), [anlikAyar, foto]);
   const { metin: renk, perde } = duvarRenkleri(cizilen);
   const koyuYazi = kontrastOrani(renk, '#FFFFFF') > 4.5;
+  const acikDurumYazisi = panel === 'duzen' ? koyuMu : !koyuYazi;
+  React.useLayoutEffect(() => navigation.setOptions(iosDurumCubugu(acikDurumYazisi)), [navigation, acikDurumYazisi]);
   const yerler: { deger: DuvarYeri; etiket: string }[] = [
     { deger: 'kilit', etiket: m.ayar.yerler.kilit },
     { deger: 'ana', etiket: m.ayar.yerler.ana },
@@ -327,7 +330,7 @@ export const GununAyetiSayfasi: React.FC = () => {
 
   return (
     <View style={{ flex: 1, overflow: 'hidden', backgroundColor: renkler.arkaplan }} onLayout={(e) => setKap({ g: e.nativeEvent.layout.width, y: e.nativeEvent.layout.height })}>
-      {odakta ? <StatusBar barStyle={(panel === 'duzen' ? !koyuMu : koyuYazi) ? 'dark-content' : 'light-content'} /> : null}
+      {odakta ? <StatusBar barStyle={acikDurumYazisi ? 'light-content' : 'dark-content'} /> : null}
       {kap.g > 0 && kayitli ? <GokGecisi genislik={kap.g} yukseklik={kap.y} ayar={cizilen} kutu={[0.08, ust / kap.y, 0.92, 1]} foto={foto} kimlik="ayet-ekrani" cisimYeri={CISIM_YERI} yildizsiz={yildizsiz} /> : null}
 
       <View style={{ flex: 1 }} accessibilityElementsHidden={sahneGizli} importantForAccessibility={sahneGizli ? 'no-hide-descendants' : 'auto'}>

@@ -497,6 +497,8 @@ async function sahurdaAc(dk) {
         cek('58-ayarlar-ayet-karti');
         const bas = async (kimlik, sure = 2500) => dokun(await agac(kimlik), new RegExp(kimlik), kimlik, { bekle: sure });
         if (!(await bas('ayarlar-gunun-ayeti', 4000))) return;
+        // Yavas makinede ekran 4 sn'de gelmeyebiliyor; kare acilmadan cekilmesin.
+        for (let i = 0; i < 10 && !bul(await agac(`gunun-ayeti-acilis-${i}`), /gunun-ayeti-siklik-ac/); i++) await bekle(1000);
         cek('59-gunun-ayeti');
         await bas('gunun-ayeti-siklik-ac');
         cek('61-gunun-ayeti-siklik');

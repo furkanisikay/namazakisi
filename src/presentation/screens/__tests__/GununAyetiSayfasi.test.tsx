@@ -19,6 +19,7 @@ let mockSiklik: gununAyeti.AyetSikligi = 'gun';
 let mockKoordinat = { lat: 0, lng: 0 };
 const mockNavigate = jest.fn();
 const mockGoBack = jest.fn();
+const mockSetOptions = jest.fn();
 const mockServis = {
     siklikDinle: () => () => undefined,
     siklikAnlik: () => mockSiklik,
@@ -33,7 +34,7 @@ const mockServis = {
 jest.mock('../../../domain/services/GununAyetiServisi', () => ({ GununAyetiServisi: { getInstance: () => mockServis } }));
 jest.mock('@react-navigation/native', () => ({
     useIsFocused: () => true,
-    useNavigation: () => ({ navigate: mockNavigate, goBack: mockGoBack, addListener: () => () => undefined }),
+    useNavigation: () => ({ navigate: mockNavigate, goBack: mockGoBack, setOptions: mockSetOptions, addListener: () => () => undefined }),
 }));
 jest.mock('react-native-safe-area-context', () => ({ useSafeAreaInsets: () => ({ top: 24, bottom: 0, left: 0, right: 0 }) }));
 jest.mock('../../../core/theme', () => {
@@ -326,6 +327,14 @@ describe('GununAyetiSayfasi', () => {
 
     describe('iPhone', () => {
         beforeEach(() => jest.replaceProperty(Platform, 'OS', 'ios'));
+
+        it('saat ve pil rengini gezinme ekranına verir: koyu gökte beyaz, açık temalı kalem kipinde koyu', async () => {
+            ayarla({ zemin: 'gece' });
+            const e = await ac();
+            await waitFor(() => expect(mockSetOptions).toHaveBeenLastCalledWith({ statusBarStyle: 'light' }));
+            fireEvent.press(e.getByTestId('gunun-ayeti-kalem'));
+            expect(mockSetOptions).toHaveBeenLastCalledWith({ statusBarStyle: 'dark' });
+        });
 
         it('kurulum Kısayollar\'ı açar ve önizler; Android köprüsüne dokunmaz', async () => {
             const baglanti = jest.spyOn(Linking, 'openURL').mockResolvedValue(undefined);
