@@ -5,6 +5,16 @@ Bu dosyada projenin tüm önemli değişiklikleri belgelenmiştir.
 Format [Keep a Changelog](https://keepachangelog.com/tr/1.0.0/) standardına dayanmaktadır.
 [Semantik Sürümleme](https://semver.org/lang/tr/) kullanılmaktadır.
 
+## [0.94.0] - 2026-12-29
+
+### Eklendi
+- [koc] alışılan saat, mevsim ve kaza bitiş günü önerileri
+
+### Düzeltildi
+- [koc] pencere resmi geniş telefonda düğmeyle aynı ende kalır
+- [koc] pencereler hatırlatmanın saatini ve karşılaştırmayı yazar
+- [koc] yatsı penceresinin düğmesi ve resmi
+
 ## [0.93.0] - 2026-12-29
 
 ### Eklendi
