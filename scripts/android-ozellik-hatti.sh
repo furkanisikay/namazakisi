@@ -493,10 +493,6 @@ hazirlik_bitir() {
       # Dar telefon (320 dp); ekran bundan sonra kapatildigi icin gezinme kaybi onemsiz.
       adb shell wm density 540 || true
       sleep 5
-      adb shell input keyevent KEYCODE_BACK || true
-      sleep 3
-      dugum_dokun '/(text|content-desc)="(Rekât sayma|Rakat counter)\\./'
-      sleep 6
       kare "$r-dar.png"
       adb shell wm density reset || true
       # 3) Ertesi aksam: uygulama kapali, alisilan saat gelir; kisi hicbir seye dokunmaz.

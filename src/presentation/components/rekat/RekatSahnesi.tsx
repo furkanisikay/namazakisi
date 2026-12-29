@@ -146,50 +146,52 @@ export const RekatSahnesi: React.FC<RekatSahnesiProps> = ({ sayim, yanilinca, ya
 
     return (
         <LinearGradient colors={[renkler.birincil + '12', renkler.birincil + '33']} style={styles.pano}>
-            <View importantForAccessibility="no-hide-descendants" accessibilityElementsHidden style={[styles.kisi, I18nManager.isRTL && styles.kisiSagda]}>
-                <Image
-                    source={require('../../../../assets/rekat/durus.webp')}
-                    style={{ width: G, height: Y, opacity: oynuyor ? 0 : 1 }}
-                    fadeDuration={0}
-                />
-                {ornek ? (
-                    <View style={[StyleSheet.absoluteFill, { overflow: 'hidden', opacity: oynuyor ? 1 : 0 }]}>
-                        <Animated.Image
-                            testID="rekat-kareler"
-                            source={require('../../../../assets/rekat/kalkis.webp')}
-                            onLoad={oyna}
-                            fadeDuration={0}
-                            style={{
-                                width: G * SUTUN,
-                                height: Y * SUTUN,
-                                transform: [
-                                    { translateX: basamak(kare, (i) => -(i % SUTUN) * G) },
-                                    { translateY: basamak(kare, (i) => -Math.floor(i / SUTUN) * Y) },
-                                ],
-                            }}
-                        />
-                    </View>
-                ) : null}
-                <Animated.View style={[styles.cep, cep]}>
-                    {[36, 55].map((boy) => (
-                        <Animated.View
-                            key={boy}
-                            style={{
-                                position: 'absolute',
-                                left: -boy / 2,
-                                top: -boy / 2,
-                                width: boy,
-                                height: boy,
-                                borderRadius: boy,
-                                borderWidth: 2,
-                                borderColor: renk,
-                                opacity: halka.interpolate({ inputRange: [0, 0.2, 1], outputRange: [0, 1, 0] }),
-                                transform: [{ scale: halka.interpolate({ inputRange: [0, 1], outputRange: [0.35, 1.25] }) }],
-                            }}
-                        />
-                    ))}
-                    <Animated.View style={[styles.telefon, { backgroundColor: renk, transform: [{ rotate: egim }] }]} />
-                </Animated.View>
+            <View importantForAccessibility="no-hide-descendants" accessibilityElementsHidden style={[styles.yer, I18nManager.isRTL && styles.yerSagda]}>
+                <View style={styles.kisi}>
+                    <Image
+                        source={require('../../../../assets/rekat/durus.webp')}
+                        style={{ width: G, height: Y, opacity: oynuyor ? 0 : 1 }}
+                        fadeDuration={0}
+                    />
+                    {ornek ? (
+                        <View style={[StyleSheet.absoluteFill, { overflow: 'hidden', opacity: oynuyor ? 1 : 0 }]}>
+                            <Animated.Image
+                                testID="rekat-kareler"
+                                source={require('../../../../assets/rekat/kalkis.webp')}
+                                onLoad={oyna}
+                                fadeDuration={0}
+                                style={{
+                                    width: G * SUTUN,
+                                    height: Y * SUTUN,
+                                    transform: [
+                                        { translateX: basamak(kare, (i) => -(i % SUTUN) * G) },
+                                        { translateY: basamak(kare, (i) => -Math.floor(i / SUTUN) * Y) },
+                                    ],
+                                }}
+                            />
+                        </View>
+                    ) : null}
+                    <Animated.View style={[styles.cep, cep]}>
+                        {[36, 55].map((boy) => (
+                            <Animated.View
+                                key={boy}
+                                style={{
+                                    position: 'absolute',
+                                    left: -boy / 2,
+                                    top: -boy / 2,
+                                    width: boy,
+                                    height: boy,
+                                    borderRadius: boy,
+                                    borderWidth: 2,
+                                    borderColor: renk,
+                                    opacity: halka.interpolate({ inputRange: [0, 0.2, 1], outputRange: [0, 1, 0] }),
+                                    transform: [{ scale: halka.interpolate({ inputRange: [0, 1], outputRange: [0.35, 1.25] }) }],
+                                }}
+                            />
+                        ))}
+                        <Animated.View style={[styles.telefon, { backgroundColor: renk, transform: [{ rotate: egim }] }]} />
+                    </Animated.View>
+                </View>
             </View>
 
             <View style={styles.yan} accessibilityLiveRegion={sayim || sonuc ? 'polite' : 'none'}>
@@ -251,9 +253,10 @@ const Sayi: React.FC<{ n: number; renk: string; acik: boolean }> = ({ n, renk, a
 const styles = StyleSheet.create({
     pano: { height: 206, borderRadius: 16, overflow: 'hidden', flexDirection: 'row' },
     // Resim aynalanmaz: cebin yeri sağdan sola dillerde de sol kenardan ölçülür.
-    kisi: { direction: 'ltr', width: G, height: Y, marginStart: -8, marginEnd: -36 },
-    // Kutunun boş yeri solundadır; sağda dururken gölge kenarda kesilmesin.
-    kisiSagda: { marginStart: 10, marginEnd: -42 },
+    // Yer dış kutudadır: `direction` verilen kutunun kendi başlangıç/bitiş boşluğu da o yöne döner.
+    kisi: { direction: 'ltr', width: G, height: Y },
+    yer: { marginStart: -8, marginEnd: -36 },
+    yerSagda: { marginStart: 0, marginEnd: -42 },
     cep: { position: 'absolute', left: 0, top: 0, width: 0, height: 0 },
     telefon: { position: 'absolute', left: -5, top: -9.5, width: 10, height: 19, borderRadius: 2, borderWidth: 1, borderColor: '#FFFFFF' },
     yan: { flex: 1, alignItems: 'center', justifyContent: 'center', paddingEnd: 12 },
