@@ -12,6 +12,10 @@
  *     `hesapParametreleriOlustur` çıktısı + TV'ye giden özet (`tvHesapOzeti`). TS kaynağı
  *     `sucrase/register` ile doğrudan okunur (kopya mantık yok).
  *
+ *  4. `tv/app/src/main/assets/tv-tablo.json` ← Ramazan aralıkları, bayramın ilk günleri, Türkçe
+ *     sûre adları; `tv/app/src/test/resources/tv-ayet-fiksturu.json` ← günün ayeti ve bayram
+ *     namazı örnekleri.
+ *
  * İki taraf da kilitli: Kotlin `VakitHesabiTest` fikstürü kendi adhan2 hesabıyla,
  * jest `TvVakitParitesi.test.ts` aynı fikstürü telefonun servisiyle doğrular.
  * Telefon hesabı/kerahat sabiti değişirse bu betiği yeniden koşun:
@@ -109,6 +113,32 @@ function main() {
   fs.writeFileSync(fiksturYolu, JSON.stringify(fikstur, null, 1) + '\n');
   console.log(`iller: ${iller.length}, ornek: ${ornekler.length}`);
   dunyaFiksturu();
+  tabloVeAyet();
+}
+
+function tabloVeAyet() {
+  require('sucrase/register/ts');
+  const { OZEL_GUNLER, RAMAZAN_ARALIKLARI } = require('../../src/core/samimiyet/ozelGunler.ts');
+  const { bayramNamaziGunuMu, bayramNamaziSaati } = require('../../src/core/ozelGun/bayramNamazi.ts');
+  const { SURE_ADLARI_TR } = require('../../src/core/data/sureAdlari.ts');
+  const { gununAyetiKaydi, ayetMealiOku } = require('../../src/core/icerik/gununAyeti.ts');
+  const bayramlar = OZEL_GUNLER.map((g) => g.tarih).filter(bayramNamaziGunuMu);
+  const tablo = { ramazanlar: RAMAZAN_ARALIKLARI.map((r) => [r.baslangic, r.bitis]), bayramlar, sureler: SURE_ADLARI_TR };
+  fs.writeFileSync(path.join(KOK, 'tv/app/src/main/assets/tv-tablo.json'), JSON.stringify(tablo, null, 1) + '\n');
+
+  const ayetler = [];
+  for (const gun of ['2026-12-29', '2027-03-09', '2028-02-29']) {
+    for (const dil of ['tr', 'en', 'ar', 'ff', 'nqo']) {
+      const k = gununAyetiKaydi(gun, dil);
+      ayetler.push({ gun, dil, ref: k.ref, meal: ayetMealiOku(k, dil) });
+    }
+  }
+  const iller = illeriOku().filter((i) => ['34', '65', '22', '57', '31'].includes(i.plaka));
+  const bayram = bayramlar.flatMap((gun) =>
+    iller.map((il) => ({ gun, lat: il.lat, lng: il.lng, ms: bayramNamaziSaati(il, gun).getTime() })),
+  );
+  fs.writeFileSync(path.join(KOK, 'tv/app/src/test/resources/tv-ayet-fiksturu.json'), JSON.stringify({ ayetler, bayram }, null, 1) + '\n');
+  console.log(`bayram: ${bayramlar.join(', ')}, ayet ornegi: ${ayetler.length}`);
 }
 
 /** Türkiye dışı yöntemler: her profil kendi bölgesinde + elle düzeltme/açı + yüksek enlem + Ramazan. */

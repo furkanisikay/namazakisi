@@ -174,7 +174,6 @@ fun KodGirisEkrani(
     Row(
         Modifier
             .fillMaxSize()
-            .background(Renkler.arkaplan)
             .onPreviewKeyEvent { olay ->
                 if (olay.type != KeyEventType.KeyDown) return@onPreviewKeyEvent false
                 when (val k = olay.key.nativeKeyCode) {

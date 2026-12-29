@@ -1,12 +1,9 @@
 package com.furkanisikay.namazakisi.tv.ui
 
 import android.provider.Settings
-import android.view.WindowManager
-import androidx.activity.compose.LocalActivity
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -29,7 +26,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -56,9 +52,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.tv.material3.Border
-import androidx.tv.material3.ClickableSurfaceDefaults
-import androidx.tv.material3.Surface
 import androidx.tv.material3.Text
 import com.furkanisikay.namazakisi.tv.R
 import com.furkanisikay.namazakisi.tv.cekirdek.Bicim
@@ -77,18 +70,24 @@ import kotlinx.coroutines.delay
 import java.time.LocalDate
 import java.time.ZoneId
 
+/** Ekranın saati. Kayma yalnız deneme derlemesinde verilir (ekran görüntüsü hattı istediği anı çeker). */
+object Saat {
+    var kayma = 0L
+    fun simdi(): Long = System.currentTimeMillis() + kayma
+}
+
 /** Saniye sınırına hizalı saat (her saniye bir kez yeniden çizim). */
 @Composable
-fun simdiyiIzle(): State<Long> = produceState(System.currentTimeMillis()) {
+fun simdiyiIzle(): State<Long> = produceState(Saat.simdi()) {
     while (true) {
-        val simdi = System.currentTimeMillis()
+        val simdi = Saat.simdi()
         value = simdi
         delay(1000L - simdi % 1000L)
     }
 }
 
 /** Gün bazında vakit önbelleği: saniyelik çizim adhan hesabını her seferinde yapmasın. */
-private class VakitOnbellegi(private val il: Il) {
+class VakitOnbellegi(private val il: Il) {
     private val harita = HashMap<LocalDate, GunlukVakitler>()
 
     fun al(tarih: LocalDate): GunlukVakitler {
@@ -133,26 +132,12 @@ private val RAKAM = TextStyle(fontFeatureSettings = "tnum")
  * Hareket YALNIZ OLAYLA: vakit değişince aktif satırın zemini 600 ms'de yeni satıra geçer,
  * sıradaki vaktin adı/simgesi 400 ms crossfade. Saat ve süre her saniye değişir ama
  * animasyon değildir. "Animasyonları kaldır" açıksa geçişler anında son kareye atlar.
- *
- * [ekraniAcikTut] yalnız etkinlikte (Activity) true verilir: `FLAG_KEEP_SCREEN_ON` YALNIZ
- * bu ekran görünürken pencerede durur. Ekran koruyucuda (DreamService) sistem ekranı zaten
- * açık tutar.
  */
 @Composable
 fun PanoEkrani(
     il: Il,
-    ekraniAcikTut: Boolean,
     uyeler: List<UyeHali> = emptyList(),
-    onAyarlar: (() -> Unit)?,
 ) {
-    if (ekraniAcikTut) {
-        val pencere = LocalActivity.current?.window
-        DisposableEffect(pencere) {
-            pencere?.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
-            onDispose { pencere?.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON) }
-        }
-    }
-
     val simdi by simdiyiIzle()
     val bolge = remember { ZoneId.systemDefault() }
     val onbellek = remember(il) { VakitOnbellegi(il) }
@@ -173,10 +158,22 @@ fun PanoEkrani(
                 .offset(dx.dp, dy.dp),
             horizontalArrangement = Arrangement.spacedBy(48.dp),
         ) {
-            SolSutun(il, durum, simdi, bolge, azalt, onAyarlar, uyeler, onbellek, Modifier.weight(1.1f))
+            SolSutun(il, durum, simdi, bolge, azalt, uyeler, onbellek, Modifier.weight(1.1f))
             VakitListesi(durum, simdi, bolge, azalt, Modifier.weight(1f))
         }
     }
+}
+
+/** Görülen bant herkes kılınca kapandıysa kısa süre doğru: yerine "Allah kabul etsin" yazılır. */
+@Composable
+fun kabulGosterilsin(bant: String?, hepsiKildi: Boolean, simdi: Long): Boolean {
+    var oncekiBant by remember { mutableStateOf<String?>(null) }
+    var kabulBitis by remember { mutableLongStateOf(0L) }
+    LaunchedEffect(bant, hepsiKildi) {
+        if (oncekiBant != null && bant == null && hepsiKildi) kabulBitis = Saat.simdi() + EvDurumu.KABUL_SURESI_MS
+        oncekiBant = bant
+    }
+    return bant == null && simdi < kabulBitis
 }
 
 @Composable
@@ -186,7 +183,6 @@ private fun SolSutun(
     simdi: Long,
     bolge: ZoneId,
     azalt: Boolean,
-    onAyarlar: (() -> Unit)?,
     uyeler: List<UyeHali>,
     onbellek: VakitOnbellegi,
     modifier: Modifier,
@@ -197,16 +193,7 @@ private fun SolSutun(
     val bant = EvDurumu.bant(durum, uyeler, simdi, dil)
     // Bant görünürken durumu sayılan herkes kıldıysa bant kısa süre "Allah kabul etsin"e
     // döner (kişi/sayı yok), sonra pano sakin hâline döner. Geçiş yalnız GÖRÜLEN bir banttan.
-    val hepsiKildi = EvDurumu.hepsiKildi(durum, uyeler, simdi)
-    var oncekiBant by remember { mutableStateOf<String?>(null) }
-    var kabulBitis by remember { mutableLongStateOf(0L) }
-    LaunchedEffect(bant, hepsiKildi) {
-        if (oncekiBant != null && bant == null && hepsiKildi) {
-            kabulBitis = System.currentTimeMillis() + EvDurumu.KABUL_SURESI_MS
-        }
-        oncekiBant = bant
-    }
-    val kabul = bant == null && simdi < kabulBitis
+    val kabul = kabulGosterilsin(bant, EvDurumu.hepsiKildi(durum, uyeler, simdi), simdi)
     val selam = if (bant == null && !kabul) EvDurumu.selam(durum, uyeler, simdi, dil) else null
     val cumaCikis = EvDurumu.cumaCikisMs(durum, uyeler, simdi)
     val ramazanSayaci = if (EvDurumu.ramazan(uyeler, simdi)) {
@@ -260,8 +247,6 @@ private fun SolSutun(
         }
 
         BilgiCipleri(durum, bolge, cumaCikis, simdi)
-
-        if (onAyarlar != null) AyarlarDugmesi(onAyarlar)
     }
 }
 
@@ -399,45 +384,6 @@ private fun BilgiCipi(simge: Int, simgeRengi: Color, baslik: String, ek: String,
         )
         Spacer(Modifier.width(12.dp))
         Text(ek.yerelRakam(), style = RAKAM, color = Renkler.metinIkincil, fontSize = 24.sp, maxLines = 1, softWrap = false)
-    }
-}
-
-/**
- * Panodaki TEK odaklanabilir öğe (ekran görüntüsü hattı D-pad ↓ ile bunu bulur).
- * Odakta: beyaz zemin + yeşil halka + hafif büyüme — uzaktan renk körü kullanıcı da görür.
- */
-@Composable
-private fun AyarlarDugmesi(onAyarlar: () -> Unit) {
-    val aciklama = stringResource(R.string.pano_ayarlar_erisim)
-    Surface(
-        onClick = onAyarlar,
-        shape = ClickableSurfaceDefaults.shape(RoundedCornerShape(28.dp)),
-        colors = ClickableSurfaceDefaults.colors(
-            containerColor = Renkler.kart,
-            contentColor = Renkler.metin,
-            focusedContainerColor = Renkler.metin,
-            focusedContentColor = Renkler.arkaplan,
-        ),
-        border = ClickableSurfaceDefaults.border(
-            focusedBorder = Border(BorderStroke(3.dp, Renkler.birincil), inset = (-4).dp),
-        ),
-        scale = ClickableSurfaceDefaults.scale(focusedScale = 1.06f),
-        modifier = Modifier.semantics { contentDescription = aciklama },
-    ) {
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            modifier = Modifier.padding(start = 18.dp, end = 24.dp, top = 10.dp, bottom = 10.dp),
-        ) {
-            // Simge içerik rengini izler (odakta koyu, değilken beyaz).
-            Image(
-                painterResource(R.drawable.ic_ayarlar),
-                contentDescription = null,
-                colorFilter = ColorFilter.tint(androidx.tv.material3.LocalContentColor.current),
-                modifier = Modifier.size(24.dp),
-            )
-            Spacer(Modifier.width(10.dp))
-            Text(stringResource(R.string.ayarlar), fontSize = 22.sp)
-        }
     }
 }
 

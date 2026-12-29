@@ -116,6 +116,21 @@ object VakitHesabi {
         )
     }
 
+    /**
+     * Bayram namazının vakti: güneşin 5° yükseldiği an (telefon ikizi `core/ozelGun/bayramNamazi.ts`).
+     * Yalnız Türkiye konumunda sorulur; güneşin 5°'ye çıkmadığı yerde `null`.
+     */
+    fun bayramNamazi(lat: Double, lng: Double, tarih: LocalDate): Long? {
+        val pt = PrayerTimes(
+            Coordinates(lat, lng),
+            DateComponents(tarih.year, tarih.monthValue, tarih.dayOfMonth),
+            // Negatif "imsak açısı" güneşin ufkun üstündeki yüksekliğidir.
+            PARAMETRELER.copy(fajrAngle = -5.0, method = CalculationMethod.OTHER, methodAdjustments = PARAMETRELER.methodAdjustments.copy(fajr = 0)),
+        )
+        val ms = pt.fajr.toEpochMilliseconds()
+        return ms.takeIf { it > pt.sunrise.toEpochMilliseconds() && it < pt.dhuhr.toEpochMilliseconds() }
+    }
+
     /** Telefonun `hesapParametreleriOlustur` çıktısının adhan2 karşılığı (düzeltmeler toplam). */
     private fun parametreler(h: TvHesap, tarih: LocalDate): CalculationParameters {
         val ramazanEki = h.ramazan

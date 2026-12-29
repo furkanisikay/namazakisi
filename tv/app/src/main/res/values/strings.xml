@@ -21,10 +21,9 @@
     <string name="pano_bugun_cuma">Bugün cuma</string>
     <string name="pano_ogle">öğle %1$s</string>
     <string name="pano_bugun_cuma_erisim">Bugün cuma. Cuma namazı öğle vaktinde, %1$s</string>
-    <string name="pano_ayarlar_erisim">Ayarlar: telefon ekleme, konum, bağlı telefonlar</string>
     <string name="pano_simdiki_vakit">şu anki vakit</string>
     <string name="pano_siradaki_vakit">sıradaki vakit</string>
-    <!-- Eşleştirme (ui/EslemeEkrani). Etiketler telefondaki JS rehberiyle birebir: "Add your phone", "Enter code", "I'll choose the city myself", "Add". -->
+    <!-- Eşleştirme (ui/EslemeEkrani). -->
     <string name="kodla_girin">Kodla girin</string>
     <string name="ili_kendim_secin">İli kendim seçeyim</string>
     <string name="yeniden_deneyin">Yeniden deneyin</string>
@@ -33,17 +32,10 @@
     <string name="esleme_gonderiyor">Telefonunuz konumunu ve durumunu gönderiyor…</string>
     <string name="esleme_tamamlanamadi">Eşleşme tamamlanamadı</string>
     <string name="esleme_saklanamadi">Bu TV, bağlantı anahtarını güvenli saklayamıyor. Konumu kodla girebilir ya da ilinizi seçebilirsiniz.</string>
-    <string name="telefonunuzu_ekleyin">Telefonunuzu ekleyin</string>
-    <string name="esleme_alt">Vakitler konumunuza göre; kıldığınız namazlar da görünür.</string>
-    <string name="esleme_adim1">Telefonda Namaz Akışı\'nı açın</string>
-    <string name="esleme_adim2">Ayarlar › Cihazlarım › TV ekleyin</string>
-    <string name="esleme_adim3">Telefonun kamerasını koda tutun</string>
-    <string name="esleme_ayni_wifi">Telefon ile TV aynı Wi-Fi ağında olmalı.</string>
     <string name="esleme_onay_soru">Bu telefonu ekleyelim mi?</string>
     <string name="esleme_onay_aciklama">Eklenen telefon bu TV\'ye konumunu ve kıldığı namazları gönderebilir.</string>
     <string name="ekleyin">Ekleyin</string>
     <string name="hayir">Hayır</string>
-    <string name="esleme_eklendi">%1$s eklendi</string>
     <string name="konumunuz_geldi">Konumunuz geldi</string>
     <string name="konuma_gore_hesaplanacak">Vakitler bu konuma göre hesaplanacak.</string>
     <string name="qr_konum_alindi">Konum alındı</string>
@@ -60,10 +52,7 @@
     <string name="kod_sil_aciklama">Son haneyi silin</string>
     <string name="kod_geri">Geri</string>
     <string name="vazgecin">Vazgeçin</string>
-    <!-- İl seçimi (ui/IlSecimEkrani), ekran koruyucu (ui/PanoDreamServisi). İl/şehir adı VERİDİR, çevrilmez. -->
-    <string name="il_secin">Bulunduğunuz ili seçin</string>
-    <string name="il_merkezine_gore">Vakitler il merkezine göre hesaplanır.</string>
-    <string name="il_secili">%1$s, seçili</string>
+    <!-- Ekran koruyucu (ui/PanoDreamServisi). İl/şehir adı VERİDİR, çevrilmez. -->
     <string name="dream_il_yok">Vakit panosunu görmek için Namaz Akışı uygulamasını açıp ilinizi seçin.</string>
     <!-- TV ayarları (ui/TvAyarlarEkrani) -->
     <string name="ayar_konum">Konum: %1$s</string>
@@ -95,4 +84,81 @@
     <string name="kaldir_aciklama">Bu telefon artık TV\'ye bilgi gönderemez. Yeniden eklemek için kare kodu tekrar okutmanız gerekir.</string>
     <!-- Veri yedekleri (veri/UyeDeposu): telefon ad göndermezse. -->
     <string name="telefondaki_konum">Telefonunuzdaki konum</string>
+    <!-- Ana ekran (ui/AnaEkran) ve an sahneleri. "sabah" imsakta kılınan namazın adı. -->
+    <string name="sabah">Sabah</string>
+    <string name="birlikte_kilalim">Birlikte kılalım</string>
+    <string name="kosede_dursun">Köşede dursun</string>
+    <string name="rehber_baslik">Namaz rehberi</string>
+    <string name="gorunum">Görünüm</string>
+    <string name="ana_simdi">Şimdi %1$s</string>
+    <string name="ana_sonra">%1$s sonra</string>
+    <string name="ana_once">%1$s önce</string>
+    <string name="vakit_girdi">%1$s vakti girdi</string>
+    <string name="haydi_namaza">Haydi namaza</string>
+    <string name="tamam">Tamam</string>
+    <string name="bayram_selami">Bayramınız mübarek olsun</string>
+    <string name="bayram_namazi">Bayram namazı</string>
+    <string name="kose_acilamadi">Köşe penceresi bu televizyonda açılamadı</string>
+    <!-- Birlikte kılalım (ui/BirlikteEkrani) -->
+    <string name="birlikte_kac_dakika">Kaç dakika sonra?</string>
+    <string name="birlikte_kiliyoruz">%1$s namazını birlikte kılıyoruz</string>
+    <!-- Görünüm (ui/GorunumEkrani) -->
+    <string name="gorunum_gok">Gökyüzü</string>
+    <string name="gorunum_dunya">Dünya</string>
+    <string name="gorunum_ayet">Günün ayeti</string>
+    <string name="gorunum_sade">Sade</string>
+    <string name="dunya_siz">Siz</string>
+    <string name="ayet_kuran">Kur\'an</string>
+    <!-- Ayarlar (ui/AyarlarEkrani) -->
+    <string name="ayar_telefonunuz">Telefonunuz</string>
+    <string name="ayar_bagli">Bağlı</string>
+    <string name="ayar_baglanin">Bağlanın</string>
+    <string name="ayar_sehir">Şehir</string>
+    <string name="ayar_vakit_girince">Vakit girince</string>
+    <string name="ayar_sahne_acilsin">Sahne açılsın</string>
+    <string name="ayar_ekran_degismesin">Ekran değişmesin</string>
+    <string name="ayar_ekran_acik">Ekran açık kalsın</string>
+    <string name="ayar_aksama_kadar">Akşama kadar</string>
+    <string name="ayar_televizyon_karar">Televizyon karar versin</string>
+    <string name="ayar_gece">Gece</string>
+    <string name="ayar_gece_kisilsin">Kendiliğinden kısılsın</string>
+    <string name="ayar_gece_parlak">Hep parlak kalsın</string>
+    <!-- Kurulum ve izin (ui/EslemeEkrani, ui/PanoActivity) -->
+    <string name="kurulum_baslik">Telefonunuzla bağlayın</string>
+    <string name="kurulum_aciklama">Telefonda Namaz Akışı\'nı açın, Cihazlarım\'dan bu kareyi okutun.</string>
+    <string name="kurulum_telefonsuz">Telefonsuz, şehir seçin</string>
+    <string name="sehir_secin">Şehir seçin</string>
+    <string name="baglandi">Bağlandı</string>
+    <string name="baglandi_alt">Şehriniz ve ayarlarınız geldi.</string>
+    <string name="telefon_bulunamadi">Telefonunuz bulunamadı</string>
+    <string name="telefon_ayni_wifi">İkisi de aynı Wi-Fi\'da mı?</string>
+    <string name="izin_baslik">Vakit girince açılsın mı?</string>
+    <string name="izin_alt">Televizyonunuz izin soracak.</string>
+    <string name="izin_acilsin">Açılsın</string>
+    <string name="izin_simdi_degil">Şimdi değil</string>
+    <string name="izin_acilamadi">İzin ekranı açılamadı. Televizyonun ayarlarından Namaz Akışı\'na “diğer uygulamaların üzerinde göster” izni verebilirsiniz.</string>
+    <!-- Namaz rehberi (ui/RehberEkrani); telefonun rehberiyle aynı sözler. -->
+    <string name="rehber_oynat">Baştan sona</string>
+    <string name="rehber_durdur">Durdurun</string>
+    <string name="rehber_erkek">Erkek</string>
+    <string name="rehber_kadin">Kadın</string>
+    <string name="rehber_ad_niyet">Niyet</string>
+    <string name="rehber_ad_tekbir">İftitah tekbiri</string>
+    <string name="rehber_ad_kiyam">Kıyam</string>
+    <string name="rehber_ad_ruku">Rükû</string>
+    <string name="rehber_ad_kavme">Doğrulma</string>
+    <string name="rehber_ad_secde">Secde</string>
+    <string name="rehber_ad_celse">Ara oturuş</string>
+    <string name="rehber_ad_kade">Son oturuş</string>
+    <string name="rehber_yap_niyet">Kıbleye dönün, kılacağınız namaza kalbinizle niyet edin.</string>
+    <string name="rehber_yap_tekbir_erkek">Ellerinizi kulaklarınıza kadar kaldırın.</string>
+    <string name="rehber_yap_tekbir_kadin">Ellerinizi göğsünüzün hizasına kadar kaldırın.</string>
+    <string name="rehber_yap_kiyam_erkek">Ellerinizi göbeğinizin altında bağlayıp ayakta durun.</string>
+    <string name="rehber_yap_kiyam_kadin">Ellerinizi göğsünüzün üstünde bağlayıp ayakta durun.</string>
+    <string name="rehber_yap_ruku_erkek">Önce ellerinizi yanlarınıza bırakın. Sırtınız düz, dizleriniz dik olacak şekilde eğilin.</string>
+    <string name="rehber_yap_ruku_kadin">Önce ellerinizi yanlarınıza bırakın. Dizleriniz hafif bükük, sırtınız meyilli olacak şekilde eğilin.</string>
+    <string name="rehber_yap_kavme">Doğrulup dimdik durun.</string>
+    <string name="rehber_yap_secde">Yere önce dizlerinizi, sonra ellerinizi, sonra yüzünüzü koyun.</string>
+    <string name="rehber_yap_celse">İki secde arasında kısa bir süre oturun.</string>
+    <string name="rehber_yap_kade">Tahiyyât’ı oturarak okuyun.</string>
 </resources>

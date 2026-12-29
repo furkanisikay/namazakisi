@@ -70,7 +70,7 @@ fun TvAyarlarEkrani(
     }
     val simdi = System.currentTimeMillis()
 
-    Box(Modifier.fillMaxSize().background(Renkler.arkaplan)) {
+    Box(Modifier.fillMaxSize()) {
         // 10-foot: iki dengeli sütun; sol eylemler, sağ bağlı telefonlar + ne gönderdikleri.
         // Dikey pay 32 dp (TV taşma güvenli alanı ~%5 = 27 dp); sağ sütun daha geniş: uzun dilde
         // (Amharca, Yoruba) başlık ve bilgi kartı satır kırdıkça kart ekranın altından kesiliyordu.

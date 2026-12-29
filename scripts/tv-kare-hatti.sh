@@ -34,8 +34,9 @@ if [ "$(adb shell getprop persist.sys.locale | tr -d '\r')" != "$HEDEF_DIL" ]; t
     && echo "uygulama dili: $HEDEF_DIL" || echo "UYARI: uygulama dili kurulamadi ($HEDEF_DIL)"
 fi
 
-# Saat DEGISTIRILEMEZ (android-tv imaji production build: adb root yok, olculdu). Sessiz bant
-# karesi yalniz Kadikoy'de bir vaktin son 30 dakikasindaysak cikar: hat o pencerede calistirilir.
+# Cihazin saati DEGISTIRILEMEZ (android-tv imaji production build: adb root yok, olculdu). Deneme
+# derlemesi `--es an <yerel tarih-saat>` ile panonun saatini kaydirir (PanoActivity.niyetiAl):
+# iftar, cuma, bayram gibi anlar bununla cekilir.
 
 kare() {
   local ad="$1"
@@ -50,37 +51,89 @@ kare() {
 }
 tus() { adb shell input keyevent "$1"; sleep "${2:-1}"; }
 
-# --- Tohum: il secimi atlanir (Istanbul, plaka 34) ---
-adb shell am force-stop "$PAKET"
-cat > /tmp/namazakisi_tv.xml <<XML
-<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
-<map>
-    <string name="il_plaka">34</string>
-</map>
-XML
-adb push /tmp/namazakisi_tv.xml /data/local/tmp/namazakisi_tv.xml
-adb shell run-as "$PAKET" mkdir -p shared_prefs
-adb shell run-as "$PAKET" cp /data/local/tmp/namazakisi_tv.xml shared_prefs/namazakisi_tv.xml
+# --- Tohum: Istanbul secili, izin sorusu gecilmis; $1 = gorunum (GOK|DUNYA|AYET|SADE) ---
+tohumla() {
+  adb shell am force-stop "$PAKET"
+  printf '%s' "<?xml version='1.0' encoding='utf-8' standalone='yes' ?><map><string name=\"il_plaka\">34</string></map>" > /tmp/namazakisi_tv.xml
+  printf '%s' "<?xml version='1.0' encoding='utf-8' standalone='yes' ?><map><string name=\"gorunum\">${1:-GOK}</string><boolean name=\"izin_soruldu\" value=\"true\" /></map>" > /tmp/namazakisi_tv_ayar.xml
+  adb shell run-as "$PAKET" mkdir -p shared_prefs
+  local d
+  for d in namazakisi_tv namazakisi_tv_ayar; do
+    adb push "/tmp/$d.xml" "/data/local/tmp/$d.xml" >/dev/null
+    adb shell run-as "$PAKET" cp "/data/local/tmp/$d.xml" "shared_prefs/$d.xml"
+  done
+}
+# Panoyu istenen anda acar: ac <yerel tarih-saat> [gorunum]
+ac() {
+  tohumla "${2:-GOK}"
+  adb shell am start -W -n "$PAKET/$SINIF.ui.PanoActivity" --es an "$1" >/dev/null
+  sleep 4
+}
+IKINDI=2026-12-29T16:12:00
 
-# --- 01: pano (odak yokken; "Konumu değiştirin" dugmesi sakin gorunur) ---
-adb shell am start -W -n "$PAKET/$SINIF.ui.PanoActivity"
-kare 01-pano 6 || true
+# --- Ilk acilis: kurulum -> sehir -> izin sorusu ---
+adb shell am start -W -n "$PAKET/$SINIF.ui.PanoActivity" --es an "$IKINDI"
+kare 01-kurulum 6 || true
+tus KEYCODE_DPAD_CENTER 2
+tus KEYCODE_DPAD_DOWN
+kare 02-sehir 1 || true
+tus KEYCODE_DPAD_CENTER 2
+kare 03-izin 1 || true
 
-# --- 02-04: cihaz agi v2 UCTAN UCA (telefonu taklit eden SIFRELI istemci, curl DEGIL).
-# Pano -> "Ayarlar" -> "Telefon ekleyin" (ilk odak) -> QR. Debug derleme QR metnini loga yazar
-# (TvSunucusu); port host'a adb forward ile acilir. Istemci /esle (202) yollar, TV kumandayla
-# "Bu telefonu ekleyelim mi?" sorar (03), DPAD_CENTER = "Ekleyin"; istemci onayi /esle-durum ile
-# alir, ilk sifreli esitlemeyi yollar (konum + kilinmamis vakit + bant acik) -> eklendi sahnesi
-# ve pano (sessiz bant ancak secilen ilde vaktin son dakikalarindaysak gorunur).
+# --- Ana ekran, gorunumler ve anlar ---
+ac "$IKINDI"
+kare 10-ana-menu 0 || true
+tus KEYCODE_BACK
+kare 11-ana 1 || true
+tus KEYCODE_DPAD_RIGHT
+kare 12-vakit-gezme 1 || true
+ac "$IKINDI" AYET && tus KEYCODE_BACK && { kare 13-gorunum-ayet 1 || true; }
+ac "$IKINDI" DUNYA && tus KEYCODE_BACK && { kare 14-gorunum-dunya 1 || true; }
+ac "$IKINDI" SADE && tus KEYCODE_BACK && { kare 15-gorunum-sade 1 || true; }
+ac 2026-12-29T17:52:00 && { kare 16-vakit-girdi 0 || true; }
+ac 2027-02-20T18:30:00 && { kare 17-iftar 0 || true; }
+ac 2027-02-20T05:45:00 && { kare 18-sahur 0 || true; }
+ac 2027-01-01T12:30:00 && { kare 19-cuma 0 || true; }
+ac 2027-03-09T07:15:00 && { kare 20-bayram 0 || true; }
+ac 2026-12-29T23:40:00 && tus KEYCODE_BACK && { kare 21-gece 3 || true; }
+ac 2026-12-29T07:10:00 && tus KEYCODE_BACK && { kare 22-sabah 1 || true; }
+
+# --- Menuden acilan ekranlar. Kose dugmesi yalniz kucuk pencere destegi olan cihazda var. ---
+KOSE=$(adb shell pm list features | grep -c picture_in_picture || true)
+menu() { # menu <kacinci dugme, 0 = Birlikte kilalim>
+  ac "$IKINDI"
+  local i
+  for i in $(seq 1 "$1"); do tus KEYCODE_DPAD_RIGHT 0.5; done
+  tus KEYCODE_DPAD_CENTER 2
+}
+menu 0
+kare 30-birlikte-sure 0 || true
+tus KEYCODE_DPAD_CENTER 3
+kare 31-birlikte-geri-sayim 0 || true
+if [ "$KOSE" != 0 ]; then
+  menu 1
+  kare 32-kose 2 || true
+fi
+menu $((1 + (KOSE > 0)))
+kare 33-rehber 0 || true
+tus KEYCODE_DPAD_CENTER 8
+kare 34-rehber-oynuyor 0 || true
+menu $((2 + (KOSE > 0)))
+kare 35-gorunum-secimi 0 || true
+AYAR_SIRASI=$((3 + (KOSE > 0)))
+menu "$AYAR_SIRASI"
+kare 36-ayarlar 0 || true
+
+# --- Cihaz agi v2 UCTAN UCA (telefonu taklit eden SIFRELI istemci, curl DEGIL).
+# Ayarlar -> "Telefonunuz" (ilk odak) -> QR. Debug derleme QR metnini loga yazar (TvSunucusu);
+# port host'a adb forward ile acilir. Istemci /esle (202) yollar, TV kumandayla "Bu telefonu
+# ekleyelim mi?" sorar, DPAD_CENTER = "Ekleyin"; istemci onayi /esle-durum ile alir, ilk sifreli
+# esitlemeyi yollar (konum + kilinmamis vakit + bant acik) -> baglandi sahnesi ve ana ekran.
 ISTEMCI="node scripts/tv/tv-esitleme-istemci.js"
 UYELIK=/tmp/tv-uyelik.json
 rm -f "$UYELIK"
 adb logcat -c || true
-tus KEYCODE_DPAD_DOWN
-tus KEYCODE_DPAD_CENTER 3
-kare 02-tv-ayarlar-bos 1 || true
-tus KEYCODE_DPAD_CENTER 3
-kare 02-esleme-qr 2 || true
+tus KEYCODE_DPAD_CENTER 4
 
 QR=$(adb logcat -d -s TvEsleme:D | grep -o 'namazakisi://tv?[^ ]*' | tail -1 || true)
 if [ -n "$QR" ]; then
@@ -91,7 +144,7 @@ if [ -n "$QR" ]; then
   ESLE_PID=$!
   for _ in $(seq 1 20); do grep -q ISTEK_GONDERILDI /tmp/tv-esle.log && break; sleep 0.5; done
   cat /tmp/tv-esle.log
-  kare 03-onay-soruluyor 1.5 || true
+  kare 40-onay-soruluyor 1.5 || true
   # Uygulama çöktüyse nedeni loga düşsün (kare hattı aksi halde yalnız "socket hang up" görür).
   adb logcat -d -b crash 2>/dev/null | grep -m1 -A20 "FATAL EXCEPTION" || true
   tus KEYCODE_DPAD_CENTER 0
@@ -99,13 +152,13 @@ if [ -n "$QR" ]; then
   cat /tmp/tv-esle.log
   if [ -s "$UYELIK" ]; then
     $ISTEMCI esitle 47555 "$UYELIK" bant || echo "UYARI: ilk esitleme basarisiz"
-    kare 04-eklendi-sahne 0.8 || true
-    kare 04-pano-telefondan 5 || true
+    kare 41-baglandi 0.8 || true
+    kare 42-ana-telefondan 5 || true
     $ISTEMCI esitle 47555 "$UYELIK" ramazan || echo "UYARI: ramazan esitlemesi basarisiz"
-    kare 04-pano-ramazan 3 || true
-    tus KEYCODE_DPAD_DOWN
+    for _ in $(seq 0 "$AYAR_SIRASI"); do tus KEYCODE_DPAD_RIGHT 0.5; done
+    tus KEYCODE_DPAD_CENTER 2
     tus KEYCODE_DPAD_CENTER 3
-    kare 04-tv-ayarlar-uyeler 1 || true
+    kare 43-telefonlar 1 || true
     tus KEYCODE_BACK 2
     # Guvenlik kapilari: yanlis anahtar ve tekrarlanan sayac -> ikisi de sessiz 403.
     $ISTEMCI redler 47555 "$UYELIK" || echo "UYARI: ret kapilari beklendigi gibi degil"
@@ -115,34 +168,24 @@ else
   adb logcat -d -s TvEsleme:D | tail -5 || true
 fi
 
-# --- 05-07: kodla giris (ag yok yedegi). Pano -> Ayarlar -> "Konumu kodla girin". ---
+# --- Kodla giris (ag yok yedegi): Ayarlar -> Telefonunuz -> [bagli degilse kurulum] "Kodla girin". ---
 adb shell am force-stop "$PAKET"
-adb shell am start -W -n "$PAKET/$SINIF.ui.PanoActivity"
-sleep 4
-tus KEYCODE_DPAD_DOWN
-tus KEYCODE_DPAD_CENTER 3
-tus KEYCODE_DPAD_DOWN
+adb shell run-as "$PAKET" rm -f shared_prefs/namazakisi_cihaz_agi.xml || true
+menu "$AYAR_SIRASI"
+tus KEYCODE_DPAD_CENTER 4
+tus KEYCODE_DPAD_RIGHT
 tus KEYCODE_DPAD_CENTER 2
 for r in 1 6 8 4; do tus "KEYCODE_$r" 0.4; done
-kare 05-kod-giris 1 || true
+kare 50-kod-giris 1 || true
 # Yanlis son hane: kutular titrer, kenarlar kirmizi, yonlendirici metin.
 for r in 8 9 3; do tus "KEYCODE_$r" 0.3; done
-kare 06-kod-hata 0.2 || true
+kare 51-kod-hata 0.2 || true
 tus KEYCODE_DEL 0.5
 tus KEYCODE_2 0
-kare 07-kod-basari 1.1 || true
+kare 52-kod-basari 1.1 || true
 sleep 4
 
-# --- 08: il secimi (Ayarlar > "Ili kendim seceyim") ---
-tus KEYCODE_DPAD_DOWN
-tus KEYCODE_DPAD_CENTER 3
-tus KEYCODE_DPAD_DOWN
-tus KEYCODE_DPAD_DOWN
-tus KEYCODE_DPAD_CENTER 3
-kare 08-il-secimi 2 || true
-tus KEYCODE_BACK 2
-
-# --- 09: ekran koruyucu (Daydream; en iyi gayret) ---
+# --- Ekran koruyucu (Daydream; en iyi gayret) ---
 adb shell am force-stop "$PAKET"
 adb shell settings put secure screensaver_enabled 1 || true
 adb shell settings put secure screensaver_components "$PAKET/$SINIF.ui.PanoDreamServisi" || true
@@ -151,32 +194,28 @@ adb shell settings put secure screensaver_activate_on_sleep 1 || true
 adb shell service call dreams 1 || adb shell am start -n com.android.systemui/.Somnambulator || true
 sleep 5
 if adb shell dumpsys dreams 2>/dev/null | grep -q "PanoDreamServisi"; then
-  kare 09-ekran-koruyucu 3 || true
+  kare 60-ekran-koruyucu 3 || true
 else
   echo "UYARI: ekran koruyucu baslatilamadi"
   adb shell dumpsys dreams 2>/dev/null | head -30 || true
 fi
 
-# --- VIDEO: D-pad odak hareketi (odak halkası + büyüme, il ızgarası), en gayret ---
-# Emulator `disable-animations: true` ile açılır; kayıt için animator ölçeği yalnız
-# burada 1 yapılır. Vakit değişimi geçişi (zemin 600 ms) zamana bağlı olduğu için
-# kayda alınamaz; yalnız kullanıcı olayıyla başlayan odak geçişleri kaydedilir.
+# --- VIDEO: menu, vakit gezme, birlikte kilalim (en gayret) ---
+# Emulator `disable-animations: true` ile acilir; animator olcegi yalniz kayit icin 1 yapilir.
 VIDEO="videolar-tv"
 mkdir -p "$VIDEO"
 adb shell input keyevent KEYCODE_WAKEUP || true
 adb shell settings put global animator_duration_scale 1 || true
-adb shell am force-stop "$PAKET"
-adb shell am start -W -n "$PAKET/$SINIF.ui.PanoActivity"
-sleep 5
+ac "$IKINDI"
 adb shell rm -f /sdcard/odak.mp4 || true
-adb shell screenrecord --time-limit 12 /sdcard/odak.mp4 &
+adb shell screenrecord --time-limit 25 /sdcard/odak.mp4 &
 KAYIT=$!
 sleep 1.5
-tus KEYCODE_DPAD_DOWN 1.5
-tus KEYCODE_DPAD_CENTER 2.5
-tus KEYCODE_DPAD_RIGHT 1
-tus KEYCODE_DPAD_DOWN 1
 tus KEYCODE_BACK 2
+for _ in 1 2 3; do tus KEYCODE_DPAD_RIGHT 1.5; done
+tus KEYCODE_DPAD_CENTER 1.5
+tus KEYCODE_DPAD_CENTER 2.5
+tus KEYCODE_DPAD_CENTER 6
 wait "$KAYIT" || true
 sleep 1
 if adb pull /sdcard/odak.mp4 "$VIDEO/tv-odak.mp4" >/dev/null 2>&1 && [ -s "$VIDEO/tv-odak.mp4" ]; then

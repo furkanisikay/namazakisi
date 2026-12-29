@@ -12,6 +12,13 @@
     <!-- Yerel ağda soket açmak için zorunlu (ServerSocket). Bkz. üstteki not. -->
     <uses-permission android:name="android.permission.INTERNET" />
 
+    <!-- "Vakit girince açılsın" (veri/VakitAlarmi): kişi ekranda isteyip sistem izin sayfasında
+         onaylarsa vakitte pano öne gelir. İzin verilmezse alarm kurulmaz. -->
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" android:maxSdkVersion="32" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+
     <!-- Yalnız TV'ye kurulur; dokunmatik ekran istenmez (D-pad). -->
     <uses-feature android:name="android.software.leanback" android:required="true" />
     <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
@@ -28,12 +35,29 @@
             android:name=".ui.PanoActivity"
             android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize|density|uiMode"
             android:exported="true"
-            android:launchMode="singleTask">
+            android:launchMode="singleTask"
+            android:resizeableActivity="true"
+            android:supportsPictureInPicture="true">
+            <!-- Köşe penceresi: televizyonda küçük pencerenin türü "canlı bilgi". -->
+            <meta-data
+                android:name="com.google.android.tv.pip.category"
+                android:value="ticker" />
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <receiver
+            android:name=".veri.VakitAlarmi"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+            </intent-filter>
+        </receiver>
 
         <!-- İsteğe bağlı ekran koruyucu (Daydream). Yalnız sistem bağlanabilir. -->
         <service

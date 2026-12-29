@@ -1,119 +1,301 @@
 package com.furkanisikay.namazakisi.tv.ui
 
+import android.app.PictureInPictureParams
+import android.content.ActivityNotFoundException
+import android.content.Intent
+import android.content.pm.ApplicationInfo
+import android.content.pm.PackageManager
+import android.content.res.Configuration
+import android.net.Uri
 import android.os.Bundle
+import android.provider.Settings
+import android.util.Rational
+import android.view.WindowManager
+import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
+import com.furkanisikay.namazakisi.tv.R
+import com.furkanisikay.namazakisi.tv.cekirdek.An
 import com.furkanisikay.namazakisi.tv.cekirdek.Il
+import com.furkanisikay.namazakisi.tv.cekirdek.OzelGunler
 import com.furkanisikay.namazakisi.tv.cekirdek.UyeHali
+import com.furkanisikay.namazakisi.tv.cekirdek.Vakit
+import com.furkanisikay.namazakisi.tv.veri.EkranAcik
 import com.furkanisikay.namazakisi.tv.veri.KonumDeposu
+import com.furkanisikay.namazakisi.tv.veri.PanoAyarlari
 import com.furkanisikay.namazakisi.tv.veri.TvSunucusu
 import com.furkanisikay.namazakisi.tv.veri.UyeDeposu
+import com.furkanisikay.namazakisi.tv.veri.VakitAlarmi
 
 /**
- * TV giriş noktası (LEANBACK_LAUNCHER).
- *
- * Konum yoksa önerilen yol "Telefonunuzu ekleyin" (QR v2 eşleştirme); oradan kodla giriş ve
- * elle il seçimi açılır. Panodaki "Ayarlar": telefon ekleme, konum ve eşleşik telefonlar.
+ * TV giriş noktası (LEANBACK_LAUNCHER). Konum yoksa önce "Telefonunuzla bağlayın".
  *
  * Cihaz ağı sunucusu YALNIZ uygulama görünürken açıktır (onStart/onStop) ve yalnız eşleşik
  * üye varsa (ya da eşleştirme ekranı açıksa): pil ve saldırı yüzeyi.
  */
 class PanoActivity : ComponentActivity() {
     private lateinit var sunucu: TvSunucusu
+    private var kosede by mutableStateOf(false)
+    private var izinVar by mutableStateOf(false)
+    private var kendiliginden by mutableStateOf(false)
+    private var sonTusMs by mutableLongStateOf(0L)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         val konum = KonumDeposu(this)
         val uyeler = UyeDeposu(this, konum)
+        val ayar = PanoAyarlari(this)
+        val ozel = ozelGunler(this)
         sunucu = TvSunucusu(this, uyeler)
-        setContent { PanoTemasi { Uygulama(konum, sunucu) } }
+        sonTusMs = Saat.simdi()
+        niyetiAl(intent)
+        setContent { PanoTemasi { Uygulama(konum, sunucu, ayar, ozel) } }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        niyetiAl(intent)
+    }
+
+    private fun niyetiAl(i: Intent) {
+        kendiliginden = i.getBooleanExtra(KENDILIGINDEN, false)
+        // Deneme derlemesinde ekran görüntüsü hattı istediği anı çekebilsin (emülatörün saati değişmez).
+        if (applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE != 0) i.getStringExtra("an")?.let {
+            Saat.kayma = java.time.LocalDateTime.parse(it).atZone(java.time.ZoneId.systemDefault()).toInstant().toEpochMilli() - System.currentTimeMillis()
+        }
     }
 
     override fun onStart() {
         super.onStart()
+        gorunur = true
         if (sunucu.depo.uyeVarMi()) sunucu.ac()
     }
 
+    override fun onResume() {
+        super.onResume()
+        izinVar = VakitAlarmi.izinVar(this)
+        VakitAlarmi.kur(this)
+    }
+
     override fun onStop() {
+        gorunur = false
         sunucu.kapat()
+        VakitAlarmi.kur(this)
         super.onStop()
+    }
+
+    override fun onUserInteraction() {
+        sonTusMs = Saat.simdi()
+    }
+
+    override fun onPictureInPictureModeChanged(isInPictureInPictureMode: Boolean, newConfig: Configuration) {
+        super.onPictureInPictureModeChanged(isInPictureInPictureMode, newConfig)
+        kosede = isInPictureInPictureMode
+    }
+
+    private fun koseyeAl() {
+        val oldu = try {
+            enterPictureInPictureMode(PictureInPictureParams.Builder().setAspectRatio(Rational(16, 9)).build())
+        } catch (_: IllegalStateException) {
+            false
+        }
+        if (!oldu) Toast.makeText(this, R.string.kose_acilamadi, Toast.LENGTH_LONG).show()
+    }
+
+    /** @return ekran açıldı mı; açılamazsa çağıran yolu yazıyla söyler. */
+    private fun izinEkraniniAc(): Boolean = try {
+        startActivity(Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:$packageName")))
+        true
+    } catch (_: ActivityNotFoundException) {
+        false
+    }
+
+    private enum class Ekran { ANA, BIRLIKTE, REHBER, GORUNUM, AYARLAR, ESLEME, KOD, SEHIR, TELEFONLAR, IZIN }
+
+    @Composable
+    private fun Uygulama(depo: KonumDeposu, sunucu: TvSunucusu, ayar: PanoAyarlari, ozel: OzelGunler) {
+        var konum by remember { mutableStateOf<Il?>(depo.seciliIl()) }
+        var ekran by remember { mutableStateOf(if (konum == null) Ekran.ESLEME else Ekran.ANA) }
+        var birlikteVakti by remember { mutableStateOf(Vakit.OGLE) }
+        var uyeler by remember { mutableStateOf<List<UyeHali>>(sunucu.depo.uyeHalleri()) }
+        var uyeOzetleri by remember { mutableStateOf(sunucu.depo.ozetler()) }
+        DisposableEffect(Unit) {
+            sunucu.depo.degisti = {
+                uyeler = sunucu.depo.uyeHalleri()
+                uyeOzetleri = sunucu.depo.ozetler()
+                // Konum sahibi üye yeni konum gönderdiyse pano onu izler.
+                depo.seciliIl()?.let { if (it != konum) konum = it }
+            }
+            onDispose { sunucu.depo.degisti = null }
+        }
+        // Vakitte kendiliğinden açıldıysa hangi ekranda kalındığına bakılmaz.
+        LaunchedEffect(kendiliginden) { if (kendiliginden && konum != null) ekran = Ekran.ANA }
+
+        val il = konum
+        val tamam: (Il?) -> Unit = {
+            if (it == null) {
+                ekran = Ekran.SEHIR
+            } else {
+                konum = it
+                ekran = if (!ayar.izinSoruldu && !izinVar) Ekran.IZIN else Ekran.ANA
+            }
+        }
+        val elleSecildi: (Il) -> Unit = {
+            sunucu.depo.konumSahibiniBirak()
+            tamam(it)
+        }
+        val geri = { ekran = if (il != null) Ekran.AYARLAR else Ekran.ESLEME }
+
+        // Rakam sistemi konumun ülkesine göre (telefonla aynı karar, `cekirdek/Rakam.kt`).
+        RakamSaglayici(il) {
+            val g = remember(il, uyeler) { il?.let { PanoGirdisi(it, uyeler, ozel, ayar) } }
+            if (g != null && !kosede) EkraniAcikTut(g, ekran == Ekran.BIRLIKTE)
+            when {
+                g != null && kosede -> KoseEkrani(g)
+                ekran == Ekran.KOD -> KoyuSahne { KodGirisEkrani(depo = depo, onTamam = { it?.let(elleSecildi) }, onGeri = geri) }
+                ekran == Ekran.SEHIR -> SehirEkrani(depo.iller, depo.seciliPlaka(), onSec = { depo.kaydet(it.plaka); elleSecildi(it) }, onGeri = geri)
+                // İlk kurulumda geri tuşu uygulamadan çıkar.
+                ekran == Ekran.ESLEME || g == null -> EslemeEkrani(
+                    sunucu = sunucu,
+                    konum = depo,
+                    onTamam = tamam,
+                    onKodla = { ekran = Ekran.KOD },
+                    onIlSec = { ekran = Ekran.SEHIR },
+                    onGeri = if (g != null) geri else null,
+                )
+                ekran == Ekran.IZIN -> IzinEkrani(ayar) { ekran = Ekran.ANA }
+                ekran == Ekran.BIRLIKTE -> BirlikteEkrani(birlikteVakti, g.il.ad) { ekran = Ekran.ANA }
+                ekran == Ekran.REHBER -> RehberEkrani(ayar) { ekran = Ekran.ANA }
+                ekran == Ekran.GORUNUM -> GorunumEkrani(g) { ekran = Ekran.ANA }
+                ekran == Ekran.TELEFONLAR -> KoyuSahne {
+                    TvAyarlarEkrani(
+                        uyeler = uyeOzetleri,
+                        konumAdi = g.il.ad,
+                        onTelefonEkle = { ekran = Ekran.ESLEME },
+                        onKodla = { ekran = Ekran.KOD },
+                        onIlSec = { ekran = Ekran.SEHIR },
+                        onKaldir = { sunucu.depo.uyeSil(it) },
+                        onGeri = geri,
+                    )
+                }
+                ekran == Ekran.AYARLAR -> AyarlarEkrani(
+                    g, telefonVar = uyeOzetleri.isNotEmpty(),
+                    onTelefon = { ekran = if (uyeOzetleri.isEmpty()) Ekran.ESLEME else Ekran.TELEFONLAR },
+                    onSehir = { ekran = Ekran.SEHIR },
+                    onVakitSahnesiAcildi = { if (!izinVar) ekran = Ekran.IZIN },
+                    onGeri = { ekran = Ekran.ANA },
+                )
+                else -> {
+                    AnaEkran(
+                        g,
+                        remember {
+                            AnaEkranYollari(
+                                birlikte = { birlikteVakti = it; kendiliginden = false; ekran = Ekran.BIRLIKTE },
+                                kose = if (packageManager.hasSystemFeature(PackageManager.FEATURE_PICTURE_IN_PICTURE)) ::koseyeAl else null,
+                                rehber = { ekran = Ekran.REHBER },
+                                gorunum = { ekran = Ekran.GORUNUM },
+                                ayarlar = { ekran = Ekran.AYARLAR },
+                            )
+                        },
+                    )
+                    if (kendiliginden) YayinaDon(g)
+                }
+            }
+        }
+    }
+
+    /** Vakitte kendiliğinden açıldıysa sahne kapanınca kişinin izlediği yayına dönülür. */
+    @Composable
+    private fun YayinaDon(g: PanoGirdisi) {
+        val sahneAcik = panoAni(g).an is An.VakitGirdi
+        var gorundu by remember { mutableStateOf(false) }
+        LaunchedEffect(sahneAcik) {
+            if (sahneAcik) {
+                gorundu = true
+            } else if (gorundu) {
+                kendiliginden = false
+                moveTaskToBack(true)
+            }
+        }
+    }
+
+    /** Ekran kararmasın: kişinin seçtiği süre boyunca, "vakit girdi" sahnesinde ve birlikte kılarken. */
+    @Composable
+    private fun EkraniAcikTut(g: PanoGirdisi, birlikte: Boolean) {
+        val p = panoAni(g)
+        val acik = birlikte || p.an is An.VakitGirdi || when (g.ayar.ekranAcik) {
+            EkranAcik.BIR_SAAT -> p.simdi - sonTusMs < 60 * 60_000L
+            EkranAcik.AKSAMA_KADAR -> p.durum.aktif != Vakit.AKSAM && p.durum.aktif != Vakit.YATSI
+            EkranAcik.TELEVIZYON -> false
+        }
+        DisposableEffect(acik) {
+            if (acik) window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+            onDispose { window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON) }
+        }
+    }
+
+    @Composable
+    private fun IzinEkrani(ayar: PanoAyarlari, onBitti: () -> Unit) {
+        var acilamadi by remember { mutableStateOf(false) }
+        LaunchedEffect(izinVar) {
+            ayar.izinSoruldu = true
+            if (izinVar) {
+                ayar.vakitSahnesi = true
+                VakitAlarmi.kur(this@PanoActivity)
+                onBitti()
+            }
+        }
+        SoruSahnesi(
+            vakitSahnesi(Vakit.AKSAM, kandil = true),
+            stringResource(R.string.izin_baslik),
+            stringResource(if (acilamadi) R.string.izin_acilamadi else R.string.izin_alt),
+            if (acilamadi) {
+                listOf(Dugme(stringResource(R.string.tamam), R.drawable.ic_tamam, onBitti))
+            } else {
+                listOf(
+                    Dugme(stringResource(R.string.izin_acilsin), R.drawable.ic_tamam) { acilamadi = !izinEkraniniAc() },
+                    Dugme(stringResource(R.string.izin_simdi_degil), null) {
+                        ayar.vakitSahnesi = false
+                        onBitti()
+                    },
+                )
+            },
+            onGeri = onBitti,
+        )
+    }
+
+    companion object {
+        const val KENDILIGINDEN = "kendiliginden"
+
+        /** Uygulama zaten görünüyorsa alarm onu yeniden açmaz; sahneye kendisi döner. */
+        @Volatile
+        var gorunur = false
+            private set
     }
 }
 
-private enum class Ekran { Pano, Esleme, Kod, Il, Ayarlar }
+fun ozelGunler(baglam: android.content.Context): OzelGunler =
+    baglam.assets.open("tv-tablo.json").bufferedReader().use { OzelGunler.coz(it.readText()) }
 
+/** Yönetim ekranlarının zemini: gece sahnesi, koyu perde. */
 @Composable
-private fun Uygulama(depo: KonumDeposu, sunucu: TvSunucusu) {
-    var konum by remember { mutableStateOf<Il?>(depo.seciliIl()) }
-    var ekran by remember { mutableStateOf(if (konum == null) Ekran.Esleme else Ekran.Pano) }
-    var uyeler by remember { mutableStateOf<List<UyeHali>>(sunucu.depo.uyeHalleri()) }
-    var uyeOzetleri by remember { mutableStateOf(sunucu.depo.ozetler()) }
-    DisposableEffect(Unit) {
-        sunucu.depo.degisti = {
-            uyeler = sunucu.depo.uyeHalleri()
-            uyeOzetleri = sunucu.depo.ozetler()
-            // Konum sahibi üye yeni konum gönderdiyse pano onu izler.
-            depo.seciliIl()?.let { if (it != konum) konum = it }
-        }
-        onDispose { sunucu.depo.degisti = null }
-    }
-    val il = konum
-    val tamam: (Il?) -> Unit = {
-        if (it == null) {
-            ekran = Ekran.Il
-        } else {
-            konum = it
-            ekran = Ekran.Pano
-        }
-    }
-
-    // Rakam sistemi konumun ülkesine göre (telefonla aynı karar, `cekirdek/Rakam.kt`).
-    RakamSaglayici(il) {
-        when {
-            il != null && ekran == Ekran.Pano ->
-                PanoEkrani(il = il, ekraniAcikTut = true, uyeler = uyeler, onAyarlar = { ekran = Ekran.Ayarlar })
-            ekran == Ekran.Ayarlar -> TvAyarlarEkrani(
-                uyeler = uyeOzetleri,
-                konumAdi = il?.ad,
-                onTelefonEkle = { ekran = Ekran.Esleme },
-                onKodla = { ekran = Ekran.Kod },
-                onIlSec = { ekran = Ekran.Il },
-                onKaldir = { sunucu.depo.uyeSil(it) },
-                onGeri = { ekran = if (il != null) Ekran.Pano else Ekran.Esleme },
-            )
-            ekran == Ekran.Kod -> KodGirisEkrani(
-                depo = depo,
-                onTamam = {
-                    sunucu.depo.konumSahibiniBirak()
-                    tamam(it)
-                },
-                onGeri = { ekran = if (il != null) Ekran.Ayarlar else Ekran.Esleme },
-            )
-            ekran == Ekran.Il -> IlSecimEkrani(
-                iller = depo.iller,
-                seciliPlaka = depo.seciliPlaka(),
-                onSec = {
-                    depo.kaydet(it.plaka)
-                    sunucu.depo.konumSahibiniBirak()
-                    tamam(it)
-                },
-                onGeri = { ekran = if (il != null) Ekran.Ayarlar else Ekran.Esleme },
-            )
-            else -> EslemeEkrani(
-                sunucu = sunucu,
-                konum = depo,
-                onTamam = tamam,
-                onKodla = { ekran = Ekran.Kod },
-                onIlSec = { ekran = Ekran.Il },
-                // İlk kurulumda null → geri tuşu uygulamadan çıkar.
-                onGeri = if (il != null) ({ ekran = Ekran.Ayarlar }) else null,
-            )
-        }
+private fun KoyuSahne(icerik: @Composable () -> Unit) {
+    Box(Modifier.fillMaxSize()) {
+        Sahne(SahneTarifi(R.drawable.sahne_yatsi), 0)
+        Box(Modifier.fillMaxSize().background(Color(0xE0090F1E))) { icerik() }
     }
 }

@@ -60,6 +60,25 @@ object Bicim {
         return kalanParcalari(kalanMs, dil).joinToString(d.parcaAyirici) { "${it.sayi}${d.birimAyirici}${it.birim}" }
     }
 
+    /** Uzaktan okunan sakin süre: son dakikaya dek saniyesiz ("1 sa 26 dk", "18 dk", "42 sn"). */
+    fun kalanDakika(kalanMs: Long, dil: String = "tr"): String {
+        if (kalanMs < 60_000) return kalanKisa(kalanMs, dil)
+        val d = tvDili(dil)
+        val dk = kalanMs / 60_000
+        val parcalar = listOf(dk / 60 to d.birimSa, dk % 60 to d.birimDk).filter { it.first > 0 }
+        return parcalar.joinToString(d.parcaAyirici) { "${it.first}${d.birimAyirici}${it.second}" }
+    }
+
+    /** Türkçede vakit adı yönelme ekiyle ("Akşama"); öbür diller `pano_vaktine_kalan` kalıbını kullanır. */
+    fun yonelmeTr(vakit: Vakit, cuma: Boolean): String = when (vakit) {
+        Vakit.IMSAK -> "İmsaka"
+        Vakit.GUNES -> "Güneşe"
+        Vakit.OGLE -> if (cuma) "Cumaya" else "Öğleye"
+        Vakit.IKINDI -> "İkindiye"
+        Vakit.AKSAM -> "Akşama"
+        Vakit.YATSI -> "Yatsıya"
+    }
+
     /** Ekran okuyucu metni, DAKİKA çözünürlüklü: "1 saat 16 dakika", "18 dakika", "1 dakikadan az". */
     fun kalanSesli(kalanMs: Long, dil: String = "tr"): String {
         val d = tvDili(dil)
