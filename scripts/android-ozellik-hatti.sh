@@ -391,6 +391,8 @@ hazirlik_uygula() {
     # Ikindi suruyor, aksam doguda: kutunun asil ani. Is hazirlik_bitir'de.
     dunya-kutu) saat_kur "$(TZ=Europe/Istanbul date +%m%d)1640$(TZ=Europe/Istanbul date +%Y)" ;;
     ilk-acilis)
+      # Kurulumda tema secimi yoktur, telefonunki gecerlidir.
+      adb shell cmd uimode night "$([ "${tema:-}" = koyu ] && echo yes || echo no)" >/dev/null || true
       # Tertemiz kurulum: veri + izinler silinir, JS dev mode tercihi yeniden yazilir.
       adb shell pm clear "$PAKET" >/dev/null || true
       adb shell run-as "$PAKET" mkdir -p shared_prefs
@@ -410,9 +412,15 @@ hazirlik_bitir() {
       surum="v$(node -p "require('./package.json').version")"
       curl -fsSL -o /tmp/yayin.apk "https://github.com/furkanisikay/namazakisi/releases/download/$surum/NamazAkisi-$surum.apk" || { echo "UYARI: yayin APK'si inmedi"; return 0; }
       for a in window_animation_scale transition_animation_scale animator_duration_scale; do adb shell settings put global "$a" 1; done
+      acilis_kaydi "$CIKIS/${PROFIL}-$2/99-acilis-debug.mp4"
       adb uninstall "$PAKET" >/dev/null || true
       adb install /tmp/yayin.apk
-      [ "$2" = "koyu" ] && adb shell cmd uimode night yes || adb shell cmd uimode night no
+      # Yayin APK'si yalniz arm64 tasir ve .so'lari APK icinden acar; ceviri katmanli x86_64
+      # emulatorde SoLoader onlari bulamaz → kurulum dizinine elle konur (imaj root'a acik).
+      rm -rf /tmp/yayin-so && unzip -qoj /tmp/yayin.apk 'lib/arm64-v8a/*.so' -d /tmp/yayin-so
+      adb root >/dev/null; adb wait-for-device; adb shell setenforce 0 || true
+      a="$(adb shell pm path "$PAKET" | sed -n 's/^package://;1p' | tr -d '\r')"; a="${a%/base.apk}/lib/arm64"
+      adb shell mkdir -p "$a" && adb push /tmp/yayin-so/. "$a/" >/dev/null && adb shell chmod -R 755 "$a"
       acilis_kaydi "$CIKIS/${PROFIL}-$2/99-acilis-ilk.mp4"
       # Kurulumu ayni akisla bitir, sonra siradan acilis.
       adb shell pm clear "$PAKET" >/dev/null || true
