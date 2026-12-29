@@ -489,6 +489,15 @@ hazirlik_bitir() {
       kare "$r-tam-bildirim.png"
       adb shell cmd statusbar collapse || true
       adb shell service call notification 1 >/dev/null 2>&1 || true
+      # Dar telefon (320 dp) ve buyuk yazi; ekran bundan sonra kapatildigi icin gezinme kaybi onemsiz.
+      adb shell wm density 540 || true
+      sleep 5
+      kare "$r-dar.png"
+      adb shell wm density reset || true
+      adb shell settings put system font_scale 1.3 || true
+      sleep 5
+      kare "$r-buyuk-yazi.png"
+      adb shell settings put system font_scale 1.0 || true
       # 3) Ertesi aksam: uygulama kapali, alisilan saat gelir; kisi hicbir seye dokunmaz.
       adb shell input keyevent KEYCODE_HOME || true
       sleep 3
