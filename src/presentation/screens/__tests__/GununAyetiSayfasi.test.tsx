@@ -109,8 +109,8 @@ describe('GununAyetiSayfasi', () => {
             const baglanti = jest.spyOn(Linking, 'openURL').mockResolvedValue(undefined);
             const a = bugununAyeti('tr');
             const e = await ac();
-            // Android kutuda keser: son satırın kesrası için pay şart (harekePayi).
-            expect(Number(StyleSheet.flatten(e.getAllByText(a.ar)[0].props.style).paddingBottom)).toBeGreaterThan(8);
+            // Android kutuda keser: son satırın kesrası taşabilmeli.
+            expect(StyleSheet.flatten(e.getAllByText(a.ar)[0].props.style).overflow).toBe('visible');
             expect(e.getAllByText(a.meal as string).length).toBeGreaterThan(0);
             expect(e.getByText(okumaKunyesi(a.ref, 'tr'))).toBeTruthy();
             expect(e.getByTestId('gunun-ayeti-zaman').props.children).toBe('Bugün');
