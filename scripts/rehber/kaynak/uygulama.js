@@ -229,6 +229,7 @@ function bitti() {
 function zaman(dt) {
   if (!H.oyna) return; const a = H.a[H.no], p = a.p, hiz = H.yavas ? .4 : 1, t = H.ses ? ses.ilerlet(H.t, dt, hiz, performance.now()) : H.t + dt * hiz; H.t = t; if (t <= a.hareketBas) H.bek += dt;
   if (H.akis) { if (t >= a.son) bitti(); }
+  else if (H.ses && a.durus === 'dua') { if (t >= a.son) { H.oyna = false; vurgula(null); dugme(); } } // sesli duada okuma bitince eller yüze sürülür; sessizde kişi kendi okurken eller açık kalır
   else if (H.ses ? !ses.kuyruk?.length && t >= Math.max(a.hareketBas + p.sure, a.okumalar.length ? a.okuSon : 0) - .05 : t >= Math.max(a.hareketBas + p.sure, .5)) { H.t = Math.min(t, a.donBas - .001); H.oyna = false; if (H.ses) vurgula(null); dugme(); }
 }
 /** Hareket başlamadan (anlatım sürerken, sesin açılması beklenirken) figür önceki duruşunda soluklanır. */
