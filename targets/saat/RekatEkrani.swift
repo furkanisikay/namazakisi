@@ -15,6 +15,7 @@ final class SaatRekat: NSObject, ObservableObject, HKWorkoutSessionDelegate {
     @Published private(set) var oturum: RekatOturumu?
     @Published private(set) var rekat = 0
     @Published private(set) var sayiyor = false
+    // shortcut: soru yalniz bellekte, Apple Watch sayimi denemeden cikinca telefondaki gibi kalici olmali.
     @Published private(set) var soru: String?
     private(set) var plan: RekatPlani?
 

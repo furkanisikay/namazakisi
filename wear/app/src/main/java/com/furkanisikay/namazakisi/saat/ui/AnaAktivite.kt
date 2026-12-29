@@ -34,6 +34,7 @@ import com.furkanisikay.namazakisi.saat.cekirdek.TelefonKomutu
 import com.furkanisikay.namazakisi.saat.cekirdek.AnonsKarari
 import com.furkanisikay.namazakisi.saat.cekirdek.KalanSure
 import com.furkanisikay.namazakisi.saat.rekat.SaatRekat
+import com.furkanisikay.namazakisi.ortak.rekat.RekatDeposu
 import com.furkanisikay.namazakisi.ortak.rekat.RekatOlcer
 import com.furkanisikay.namazakisi.ortak.rekat.RekatPlani
 import com.furkanisikay.namazakisi.ortak.rekat.RekatServisi
@@ -125,6 +126,8 @@ class AnaAktivite : ComponentActivity() {
         super.onCreate(savedInstanceState)
         val depo = YukDeposu(this)
         val camiDepo = CamiDurumDeposu(this)
+        // Süreç yeniden başladıysa bekleyen soru depodan gelir.
+        SaatRekat.durumDegisti(this)
         lifecycle.addObserver(AmbientLifecycleObserver(this, ambientGeriCagrisi))
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
             ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
@@ -179,7 +182,7 @@ class AnaAktivite : ComponentActivity() {
             val rekatSorusu by SaatRekat.soru.collectAsState()
             // Vakit başka yerden işaretlendiyse ya da eskidiyse soru kalkar.
             val soru = remember(rekatSorusu, surum, simdi / 60_000) {
-                rekatSorusu?.takeIf { it == RekatServisi.soru && !SaatRekat.kilindiMi(this@AnaAktivite, it.tarih, it.vakit) }
+                rekatSorusu?.takeIf { it == RekatDeposu.soru(this@AnaAktivite) && !SaatRekat.kilindiMi(this@AnaAktivite, it.tarih, it.vakit) }
             }
             // Metinler telefonun dilinde ve planın içindedir; vakit yokken düğme de yoktur.
             val rekatPlani = remember(surum, yuk) { yuk?.rekat?.takeIf { RekatOlcer.destekleniyorMu(this@AnaAktivite) }?.let { RekatPlani.coz(it) } }

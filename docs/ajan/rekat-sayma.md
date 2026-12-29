@@ -11,7 +11,7 @@ Telefon cepte ya da saat bilekte: her rekâtta sayı kadar titreşim, namaz biti
 ## Sayma kuralları
 - Ölçülen, iki durgun an arasındaki **yükseklik farkıdır** (dikey ivmenin çift integrali), telefonun açısı değil: cepte açı her pantolonda farklıdır. Açı yalnız iki secdeyi ve son oturuşu ayırmaya yarar.
 - Bitiş: son oturuşun ilk oturuşa göre uzunluğu + kalkış, ya da telefonun cepten çıkması. **Sabit süreli "fazla rekât" eşiği KOYMA:** hızlı kılanda yanlış uyarı verdi.
-- Eksik ya da fazla sayılan namaz ASLA kendiliğinden işaretlenmez, sorulur: iki telefonda sayfadaki kart (`yuk().soru`), saatte ana ekran satırı (`SaatRekat.soru`), Android'de ve saatte ayrıca sessiz bildirim. Vakit başka yerden işaretlenirse soru kalkar.
+- Eksik ya da fazla sayılan namaz ASLA kendiliğinden işaretlenmez, sorulur: iki telefonda sayfadaki kart (`yuk().soru`), saatte ana ekran satırı (`SaatRekat.soru`), Android'de ve saatte ayrıca sessiz bildirim. Soru kalıcı yazılır (`RekatDeposu.soru`, iOS `rekat_soru`, üç saatte eskir): bellekte tutulursa süreç ölünce bildirime dokunan kişi hiçbir şey bulamaz. Vakit başka yerden işaretlenirse soru kalkar.
 - Sayılıp işaretlenen vakit yarım saat boyunca sayfada duasıyla görünür (`yuk().kabul`, iki platformda da native bellekte): telefonu cepten çıkaran kişi sonucu bildirim aramadan görsün.
 - Varsayılan yalnız farzdır; bu seçimde sünnetini de kılan kişinin ilk namazı farz sanılır → "Sünnetleri de kılıyorum" anahtarı.
 - Sünnetler de sayılıyorken gelinen rekâtın yanında hangi namaz olduğu yazar (`sayimMetni`: Farz, Sünnet; farz dışında üç rekâtlı tek namaz vitirdir, vacip olduğu için "Sünnet" denmez).

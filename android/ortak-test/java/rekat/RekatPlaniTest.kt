@@ -16,6 +16,14 @@ class RekatPlaniTest {
     )!!
 
     @Test
+    fun `soru surec olse de geri okunur`() {
+        val s = RekatSorusu(2, "2026-12-29", "aksam", 1_798_000_000_000)
+        assertEquals(s, RekatSorusu.coz(s.metne()))
+        assertNull(RekatSorusu.coz(null))
+        assertNull(RekatSorusu.coz("2|bozuk"))
+    }
+
+    @Test
     fun `siradaki pencere yalniz secili cihazda ve bir kez acilir`() {
         assertEquals("ogle", plan().siradaki("telefon", 0, 0)?.vakit)
         // Pencerenin içinde: yeniden kurulsa da açılmamışsa açılır, açıldıysa sıradakine geçer.

@@ -85,7 +85,7 @@ object RekatTelefon : RekatUygulamasi {
     /** Sayfaya giden yük: süren sayım, cevap bekleyen soru ya da son yarım saatte sayılan vakit. */
     fun yuk(c: Context): WritableMap = Arguments.createMap().apply {
         putMap("durum", haritala(RekatServisi.durum))
-        RekatServisi.soru?.takeIf { !kilindiMi(c, it.tarih, it.vakit) }?.let {
+        RekatDeposu.soru(c)?.takeIf { !kilindiMi(c, it.tarih, it.vakit) }?.let {
             putMap("soru", Arguments.createMap().apply { putInt("rekat", it.rekat); putString("tarih", it.tarih); putString("vakit", it.vakit) })
         }
         kabul?.takeIf { System.currentTimeMillis() - it.first < 1_800_000 }?.let { (_, tarih, vakit) ->

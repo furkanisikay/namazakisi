@@ -84,7 +84,7 @@ object SaatRekat : RekatUygulamasi {
 
     override fun durumDegisti(c: Context) {
         durum.value = RekatServisi.durum
-        soru.value = RekatServisi.soru
+        soru.value = RekatDeposu.soru(c)
     }
 
     /** Telefon `KildimKuyruguKurallari.KAYNAK_REKAT_SAAT` ile AYNI. */

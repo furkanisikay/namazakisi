@@ -356,9 +356,10 @@ done
 echo "rekat saati: $(adb shell date +%H:%M | tr -d '\r')"
 ana_ac
 # Once yarim kalan namaz: sekiz dakika kipirtisiz kalinca saat ekranda sorar.
+# `ana_ac` sureci oldurur: sorunun kalici oldugu da burada gorulur.
 if bul_ve_dokun 'Rekât say'; then
   node scripts/rekat-emulator-besle.js bilek-3-2 /tmp/yarim --son 45 || echo "UYARI: rekat kaydi oynatilamadi"
-  sleep 490
+  sleep 530
   ana_ac
   kare 11-rekat-soru 2 || true
   bul_ve_dokun 'Kapat' || echo "UYARI: rekat sorusu acilmadi"

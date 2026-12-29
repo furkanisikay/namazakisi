@@ -31,7 +31,15 @@ final class RekatTelefon: NSObject {
     private var tarih = ""
     private var vakit = ""
     private var sonAn = 0.0
-    private var soru: [String: Any]?
+    /// Cevap bekleyen soru kalicidir: uygulama bellekten atilsa da sayfada durur, uc saatte eskir.
+    private var soru: [String: Any]? {
+        get {
+            guard let s = UserDefaults.standard.dictionary(forKey: "rekat_soru"), let an = s["an"] as? Double,
+                  (0..<10_800).contains(Date().timeIntervalSince1970 - an) else { return nil }
+            return s
+        }
+        set { UserDefaults.standard.set(newValue, forKey: "rekat_soru") }
+    }
     /// Sayilip isaretlenen son vakit: telefon cepten cikinca sayfa sonucu gosterir.
     private var kabul: (an: Date, tarih: String, vakit: String)?
     private var gozlemciler: [NSObjectProtocol] = []
@@ -147,7 +155,7 @@ final class RekatTelefon: NSObject {
         }
         guard let son = c.son else { haberVer(); return }
         if !sorma, son == .yarim || son == .fazla {
-            soru = ["tur": son.rawValue, "rekat": o.rekat, "tarih": tarih, "vakit": vakit]
+            soru = ["tur": son.rawValue, "rekat": o.rekat, "tarih": tarih, "vakit": vakit, "an": Date().timeIntervalSince1970]
         }
         // Son titresim bitmeden motor kapanmasin.
         kapat(gecikme: c.titresim == 0 ? 0 : 2.5)

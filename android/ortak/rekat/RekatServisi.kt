@@ -50,14 +50,25 @@ data class RekatDurumu(
 )
 
 /** Eksik ya da fazla sayılan namaz: bildirimde ve telefonun sayfasında sorulur. */
-data class RekatSorusu(val rekat: Int, val tarih: String, val vakit: String, val an: Long)
+data class RekatSorusu(val rekat: Int, val tarih: String, val vakit: String, val an: Long) {
+    fun metne() = "$rekat|$tarih|$vakit|$an"
+
+    companion object {
+        fun coz(ham: String?): RekatSorusu? {
+            val d = ham?.split('|')?.takeIf { it.size == 4 } ?: return null
+            return RekatSorusu(d[0].toIntOrNull() ?: return null, d[1], d[2], d[3].toLongOrNull() ?: return null)
+        }
+    }
+}
 
 /** Plan, açılmış pencere ve öbür cihazın durumu. */
 object RekatDeposu {
     private const val PLAN = "plan"
     private const val SON_ACILAN = "son_acilan"
     private const val ES_BITIS = "es_bitis"
+    private const val SORU = "soru"
     private const val ES_EN_UZUN_MS = 60 * 60_000L
+    internal const val SORU_OMRU_MS = 3 * 60 * 60_000L
 
     private fun p(c: Context) = c.getSharedPreferences("namazakisi_rekat", Context.MODE_PRIVATE)
     fun plan(c: Context): RekatPlani? = RekatPlani.coz(p(c).getString(PLAN, null))
@@ -70,6 +81,10 @@ object RekatDeposu {
         return 0
     }
     fun acildi(c: Context, baslangic: Long) { p(c).edit().putLong(SON_ACILAN, baslangic).commit() }
+    /** Cevap bekleyen soru; bildirimle birlikte eskir. Kalıcıdır: süreç ölünce bildirime dokunan onu bulmalı. */
+    fun soru(c: Context): RekatSorusu? =
+        RekatSorusu.coz(p(c).getString(SORU, null))?.takeIf { System.currentTimeMillis() - it.an in 0 until SORU_OMRU_MS }
+    fun soruYaz(c: Context, s: RekatSorusu?) { p(c).edit().putString(SORU, s?.metne()).commit() }
     fun esSayiyorMu(c: Context) = System.currentTimeMillis() < p(c).getLong(ES_BITIS, 0)
     fun esYaz(c: Context, sayiyor: Boolean) {
         p(c).edit().putLong(ES_BITIS, if (sayiyor) System.currentTimeMillis() + ES_EN_UZUN_MS else 0).commit()
@@ -265,7 +280,7 @@ abstract class RekatServisi(private val u: RekatUygulamasi) : Service() {
     }
 
     private fun sor(son: OturumSonu) {
-        soru = RekatSorusu(oturum.rekat, tarih, vakit, System.currentTimeMillis())
+        RekatDeposu.soruYaz(this, RekatSorusu(oturum.rekat, tarih, vakit, System.currentTimeMillis()))
         val b = NotificationCompat.Builder(this, KANAL)
             .setSmallIcon(u.simge)
             .setContentTitle(plan.metin(if (son == OturumSonu.FAZLA) "fazla" else "yarim", vakit, oturum.rekat))
@@ -274,7 +289,7 @@ abstract class RekatServisi(private val u: RekatUygulamasi) : Service() {
             .setContentIntent(PendingIntent.getActivity(this, NO_SORU, u.acilis(this), PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE))
             .addAction(0, plan.metin("kildim"), yayin(this, u, KILDIM, tarih, vakit))
             .setAutoCancel(true).setSilent(true).setLocalOnly(true)
-            .setTimeoutAfter(SORU_OMRU_MS)
+            .setTimeoutAfter(RekatDeposu.SORU_OMRU_MS)
         bildirimler(this)?.notify(NO_SORU, b.build())
     }
 
@@ -285,17 +300,11 @@ abstract class RekatServisi(private val u: RekatUygulamasi) : Service() {
         @Volatile var durum: RekatDurumu? = null
             private set
 
-        /** Cevap bekleyen soru; bildirimle birlikte eskir. */
-        @Volatile var soru: RekatSorusu? = null
-            get() = field?.takeIf { System.currentTimeMillis() - it.an < SORU_OMRU_MS }
-            private set
-
         fun soruyuKapat(c: Context) {
-            soru = null
+            RekatDeposu.soruYaz(c, null)
             bildirimler(c)?.cancel(NO_SORU)
         }
 
-        private const val SORU_OMRU_MS = 3 * 60 * 60_000L
         const val DURDUR = "com.furkanisikay.namazakisi.REKAT_DURDUR"
         const val KILDIM = "com.furkanisikay.namazakisi.REKAT_KILDIM"
         const val EK_TARIH = "tarih"
