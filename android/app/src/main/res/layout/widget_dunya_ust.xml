@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dünya kutularının 4×2 ve 4×4'te ortak üstü: resim, sayaç, saat, Kıldım ya da kılındı duası. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <ImageView
+        android:id="@+id/widget_dunya_resim"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:importantForAccessibility="no"
+        android:scaleType="centerCrop"
+        android:src="@drawable/widget_dunya_onizleme" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:baselineAligned="false"
+        android:orientation="horizontal"
+        android:paddingStart="16dp"
+        android:paddingTop="12dp"
+        android:paddingEnd="14dp">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="6"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/widget_vakit_adi"
+                android:layout_width="match_parent"
+                android:layout_height="22dp"
+                android:text="@string/widget_onizleme_aksam"
+                android:autoSizeMaxTextSize="16dp"
+                android:autoSizeMinTextSize="10dp"
+                android:autoSizeStepGranularity="1dp"
+                android:autoSizeTextType="uniform"
+                android:gravity="center_vertical|start"
+                android:maxLines="1"
+                android:shadowColor="#E6000000"
+                android:shadowDy="1"
+                android:shadowRadius="4"
+                android:textColor="@color/widget_dunya_vurgu"
+                android:textSize="12dp"
+                android:textStyle="bold" />
+
+            <Chronometer
+                android:id="@+id/widget_kalan"
+                android:layout_width="match_parent"
+                android:layout_height="44dp"
+                android:format="1:17:00"
+                android:includeFontPadding="false"
+                android:autoSizeMaxTextSize="38dp"
+                android:autoSizeMinTextSize="20dp"
+                android:autoSizeStepGranularity="1dp"
+                android:autoSizeTextType="uniform"
+                android:gravity="center_vertical|start"
+                android:maxLines="1"
+                android:shadowColor="#E6000000"
+                android:shadowDy="1"
+                android:shadowRadius="4"
+                android:textColor="@color/widget_dunya_metin"
+                android:textSize="22dp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:layout_weight="5"
+            android:gravity="end"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/widget_bitis"
+                android:layout_width="match_parent"
+                android:layout_height="22dp"
+                android:text="17:49"
+                android:autoSizeMaxTextSize="16dp"
+                android:autoSizeMinTextSize="10dp"
+                android:autoSizeStepGranularity="1dp"
+                android:autoSizeTextType="uniform"
+                android:gravity="center_vertical|end"
+                android:maxLines="1"
+                android:shadowColor="#E6000000"
+                android:shadowDy="1"
+                android:shadowRadius="4"
+                android:textColor="@color/widget_dunya_metin"
+                android:textSize="12dp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/widget_kildim"
+                android:layout_width="wrap_content"
+                android:layout_height="44dp"
+                android:layout_marginTop="2dp"
+                android:background="@drawable/widget_dunya_dugme"
+                android:ellipsize="end"
+                android:gravity="center"
+                android:maxLines="2"
+                android:paddingStart="14dp"
+                android:paddingEnd="14dp"
+                android:text="@string/widget_dugme_kildim"
+                android:textColor="@color/widget_dunya_dugme_ustu"
+                android:textSize="14dp"
+                android:textStyle="bold" />
+
+            <LinearLayout
+                android:id="@+id/widget_dunya_kilindi"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <TextView
+                    android:id="@+id/widget_dunya_kilindi_ad"
+                    android:layout_width="match_parent"
+                    android:layout_height="20dp"
+                    android:autoSizeMaxTextSize="14dp"
+                    android:autoSizeMinTextSize="9dp"
+                    android:autoSizeStepGranularity="1dp"
+                    android:autoSizeTextType="uniform"
+                    android:gravity="center_vertical|end"
+                    android:maxLines="1"
+                    android:shadowColor="#E6000000"
+                    android:shadowDy="1"
+                    android:shadowRadius="4"
+                    android:textColor="@color/widget_dunya_kilindi"
+                    android:textSize="11dp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/widget_dunya_dua"
+                    android:layout_width="match_parent"
+                    android:layout_height="20dp"
+                    android:autoSizeMaxTextSize="14dp"
+                    android:autoSizeMinTextSize="9dp"
+                    android:autoSizeStepGranularity="1dp"
+                    android:autoSizeTextType="uniform"
+                    android:gravity="center_vertical|end"
+                    android:maxLines="1"
+                    android:shadowColor="#E6000000"
+                    android:shadowDy="1"
+                    android:shadowRadius="4"
+                    android:textColor="@color/widget_dunya_metin"
+                    android:textSize="11dp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>

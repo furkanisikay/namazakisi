@@ -370,6 +370,8 @@ hazirlik_uygula() {
       adb shell ime disable "$ESKI_KLAVYE" >/dev/null 2>&1 || true
       echo "klavye kapatildi: $ESKI_KLAVYE"
       ;;
+    # Ikindi suruyor, aksam doguda: kutunun asil ani. Is hazirlik_bitir'de.
+    dunya-kutu) saat_kur "$(TZ=Europe/Istanbul date +%m%d)1640$(TZ=Europe/Istanbul date +%Y)" ;;
     bildirim-kartlari) ;; # is hazirlik_bitir'de: uygulama bir kez acildiktan sonra
     *) echo "UYARI: bilinmeyen hazirlik $1" ;;
   esac
@@ -441,6 +443,10 @@ hazirlik_bitir() {
         || adb shell service call alarm 3 s16 Europe/Istanbul >/dev/null 2>&1 || true
       ;;
     sabah) saati_geri_al ;;
+    dunya-kutu)
+      [ "$2" = koyu ] || bash scripts/android-dunya-kutu.sh "$CIKIS/${PROFIL}-$2" || echo "UYARI: dunya kutulari cekilemedi"
+      saati_geri_al
+      ;;
     koc-ani)
       # Bildirimin ani uygulamanin kendi kaydindan okunur; saat oraya atlatilir ve GERCEK bildirim duser.
       local ek an
@@ -732,6 +738,12 @@ for tema in "${TEMALAR[@]}"; do
     isaret=$(mktemp)
     # Bir akis dusse de digerleri cekilsin (her biri uygulamayi kendisi baslatir).
     maestro test "$akis" || echo "UYARI: $akis tamamlanamadi ($PROFIL/$tema)"
+    # Emulator sessizce oldurulduyse neden (bellek / cokme) yalniz makine gunlugunde gorunur.
+    if ! adb get-state >/dev/null 2>&1; then
+      echo "UYARI: emulator dustu"
+      # `saat_kur` cihazi sonsuza dek beklerdi.
+      exit 1
+    fi
     if [ -n "$hazirlik" ]; then hazirlik_bitir "$hazirlik" "$tema"; fi
     # Yalniz BU akisin kareleri: isaret dosyasindan yeni olanlar.
     find "$HOME/.maestro/tests" "$PWD/ozk" -newer "$isaret" -path '*ozk/*' \( -name '*.png' -o -name '*.mp4' \) \

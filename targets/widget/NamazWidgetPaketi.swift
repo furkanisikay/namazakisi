@@ -11,6 +11,8 @@ import WidgetKit
 struct NamazWidgetPaketi: WidgetBundle {
     var body: some Widget {
         NamazVakitWidget()
+        // Vaktin isigi uzaydan gorunen dunyada (kucuk / orta / buyuk).
+        NamazDunyaWidget()
         // Gunun ayeti (#380 iOS ikizi): kucuk / orta / buyuk + kilit ekrani dikdortgen.
         GununAyetiWidget()
         NamazCanliEtkinlikWidget()
