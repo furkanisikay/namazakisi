@@ -81,7 +81,7 @@ function figur(c, i) { H.cins = c; sahne.sec(i); H.P = i.parca; document.body.da
 async function cins(c) {
   if (c === H.cins || H.bekle) return; const d = document.querySelector(`[data-c=${c}]`); H.bekle = c; d.classList.add('bekle');
   dur(); // çizim sürerken yavaş ekran kartı veri yüklemesini aç bırakıyor; yükleme bitene kadar kare durur
-  try { const i = await getir(c), { no, t } = H; figur(c, i); sakla('cins', c); planla(); H.t = t; bagla(no); H.ani_ = true; serit(); grupYaz(); $('sahne').classList.remove('degis'); void $('sahne').offsetWidth; $('sahne').classList.add('degis'); }
+  try { const i = await getir(c), { no, t } = H; figur(c, i); sakla('cins', c); planla(); H.t = t; bagla(no); H.ani_ = true; serit(); grupYaz(); aktifle(); halka(H.elsay); $('sahne').classList.remove('degis'); void $('sahne').offsetWidth; $('sahne').classList.add('degis'); }
   catch { bildir(ayar.hata); } finally { H.bekle = null; d.classList.remove('bekle'); devam(); }
 }
 const planla = () => { plan(H.P, H.a).forEach((p, i) => { const a = zamanla(H.a[i], H.a[i].p = p); Object.assign(p, { bas: a.hareketBas, hiz: 1, donBas: a.donBas }); }); cemaatKur(); };
@@ -182,7 +182,7 @@ function yaz() {
   $('yanildim').hidden = !H.b.rekat || H.namaz === 'cenaze' || a.durus === 'niyet';
   const k = kilinisVar(), r = rekatYazi(a); $('rek').disabled = !k; $('rek').innerHTML = k ? `${cizgi(NIK[kilinisi() && a.etiket?.kim !== 'kendi' ? 'cemaat' : 'kisi'])}<span>${r || (kilinisi() ? M.secim.uyan : M.secim.yalniz)}</span>${cizgi('<path d="M6 9.5l6 6 6-6"/>')}` : r; k ? $('rek').setAttribute('aria-label', `${M.secim.nasil} ${$('rek').textContent}`) : $('rek').removeAttribute('aria-label'); baslikSigdir(); hepsi('#bolumler [aria-pressed=true] i').forEach((i, n) => i.className = n + 1 < a.rekat || H.bitti ? 'dolu' : n + 1 === a.rekat ? 'simdi' : '');
   document.querySelector('[data-o=ayak] span').textContent = secdeMi(a.durus) ? M.dugme.beden : M.dugme.ayaklar;
-  for (const d of hepsi('#oku section')) d.classList.toggle('aktif', +d.dataset.a === H.no); H.elsay = H.tane = 0; vurgula(null); gorunSatir(document.querySelector('#oku .aktif'), true);
+  aktifle(); H.elsay = H.tane = 0; vurgula(null); gorunSatir(document.querySelector('#oku .aktif'), true);
   $('onceki').disabled = !H.no && !H.sira && H.tur < 2; $('sonraki').disabled = son && !sonraki; $('sirada').hidden = true; dugme();
 }
 function gorunSatir(d, bas) {
@@ -198,6 +198,7 @@ function vurgula(v) {
   const z = d.parentNode.querySelector('.kez'); if (z) { z.querySelectorAll('i').forEach((i, j) => i.className = j <= v.tur ? 'dolu' : ''); const b = z.querySelector('b'); if (b) b.textContent = `${rakam(v.tur + 1)} / ${rakam(z.dataset.n)}`; }
   const kez = H.a[H.no].okumalar[v.o].kez; H.tane = kez >= 3 ? v.tur + 1 : 0; if (H.a[H.no].yap === 'say' && kez === N33) halka(H.elsay = H.tane);
 }
+const aktifle = () => { for (const d of hepsi('#oku section')) d.classList.toggle('aktif', +d.dataset.a === H.no); };
 function halka(n) { const h = document.querySelector('.aktif #halka'); if (!h) return; h.querySelectorAll('circle').forEach((c, i) => c.classList.toggle('dolu', i < n)); h.querySelector('b').textContent = rakam(n); }
 function say() { if (H.elsay >= N33) return; H.akis = H.oyna = false; sus(); dugme(); halka(H.tane = ++H.elsay); gonder({ tur: 'titre', son: H.elsay === N33 }); if (H.elsay === N33) { const n = H.no; setTimeout(() => H.no === n && H.elsay === N33 && ileri(1), 700); } }
 
@@ -451,7 +452,7 @@ document.addEventListener('click', e => {
   else if (v.kim) { S.cenaze = v.kim; yenidenKur(H.no); }
   else if (v.s) { const [no, o, k] = v.s.split(':').map(Number), x = H.a[no], s = x.satirlar.find(q => q.o === o && q.k === k); if (no !== H.no) git(no, s?.bas || 0); else if (s) { sus(); H.t = s.bas; H.oyna = H.akis || !!H.ses; if (H.ses) sirala(s.bas); dugme(); } }
   else if (d.id === 'halka') say(); else if (v.c) cins(v.c); else if (d.id === 'sirada') { ileri(1); H.akis = true; H.oyna = true; dugme(); } else if (v.boy) { boyYaz(v.boy); sakla('boy', v.boy); } else if (v.g) git(H.g[v.g].a[0].no);
-  else if (v.o) { H.odak = v.o === H.odak ? 'butun' : v.o; if (!H.oyna && H.odak !== 'butun') { const { p, hareketBas, donBas } = H.a[H.no]; H.t = Math.max(H.t, Math.min(hareketBas + p.sure + (C.saf ? C.gec : 0), donBas - .001)); } /* duraklatılmışken yakın bakış duruşun bitmiş hâlini gösterir */ $('butun').hidden = H.odak === 'butun'; for (const x of hepsi('.odak button')) x.setAttribute('aria-pressed', x.dataset.o === H.odak); kamera(true); grupYaz(); yaz(); if (H.ses && H.oyna) { sus(); sirala(); } }
+  else if (v.o) { H.odak = v.o === H.odak ? 'butun' : v.o; if (!H.oyna && H.odak !== 'butun') { const { p, hareketBas, donBas } = H.a[H.no]; H.t = Math.max(H.t, Math.min(hareketBas + p.sure + (C.saf ? C.gec : 0), donBas - .001)); } /* duraklatılmışken yakın bakış duruşun bitmiş hâlini gösterir */ $('butun').hidden = H.odak === 'butun'; for (const x of hepsi('.odak button')) x.setAttribute('aria-pressed', x.dataset.o === H.odak); kamera(true); const n = H.elsay; grupYaz(); yaz(); if (n) halka(H.elsay = H.tane = n); else if (H.ses && H.oyna) { sus(); sirala(); } } // zikir sayılırken yakın bakış sesi kesmez, sayıyı başa almaz
   else if (d.id === 'oynat') oynat(); else if (d.id === 'onceki') ileri(-1); else if (d.id === 'sonraki') ileri(1);
   else if (d.id === 'buyut') { const b = document.body.classList.toggle('buyuk'); d.setAttribute('aria-label', b ? M.dugme.kucult : M.dugme.buyut); d.setAttribute('aria-expanded', b); }
   else if (d.id === 'isaretac') { I.acik = !I.acik; if (I.acik && !(I.goz || I.el || I.ayak || I.gov)) I.goz = true; isaretYaz(); } else if (v.y) { I[v.y] = !I[v.y]; if (!(I.goz || I.el || I.ayak || I.gov)) I.acik = false; isaretYaz(); }
