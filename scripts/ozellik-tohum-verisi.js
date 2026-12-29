@@ -523,7 +523,7 @@ function ozellikTohumVerisi({ varyant = 'ozellik', tema = 'acik', boylam } = {})
             izler[gun(i)] = { Sabah: iz(v.fajr, 40), 'Öğle': iz(v.dhuhr, 40), 'Akşam': iz(v.maghrib, 55) };
         }
         depo['@namaz_akisi/kildim_izi'] = JSON.stringify(izler);
-        depo['@namaz_akisi/rekat_ayarlari'] = JSON.stringify({ oto: true, cihaz: 'telefon', sunnet: true, yanilinca: false, cuma: true, seferi: true });
+        depo['@namaz_akisi/rekat_ayarlari'] = JSON.stringify({ oto: true, cihaz: 'telefon', sunnet: true, yanilinca: false, guc: 'orta', sor: false, cuma: true, seferi: true, vakitler: { ikindi: { yanilinca: true } } });
         depo.muhafiz_ayarlari = JSON.stringify({ ...JSON.parse(depo.muhafiz_ayarlari), aktif: false });
         depo.kaza_oneri_ayarlari = JSON.stringify({ farzSonrasiOner: false });
         depo.rozet_verileri = BUTUN_ROZETLER;

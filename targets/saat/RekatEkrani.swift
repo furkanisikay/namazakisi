@@ -46,7 +46,7 @@ final class SaatRekat: NSObject, ObservableObject, HKWorkoutSessionDelegate {
         vakit = kayit
         soru = nil
         sonAn = 0
-        oturum = RekatOturumu(bolumler: bolumler, yer: .bilek, yalnizYanilinca: plan.yanilinca)
+        oturum = RekatOturumu(bolumler: bolumler, yer: .bilek, yalnizYanilinca: plan.yanilinca(kayit))
         antrenmaniAc()
         hareket.deviceMotionUpdateInterval = 1.0 / 50
         hareket.startDeviceMotionUpdates(to: .main) { [weak self] m, _ in if let m { self?.olcum(m) } }
@@ -84,12 +84,14 @@ final class SaatRekat: NSObject, ObservableObject, HKWorkoutSessionDelegate {
         titret(c.titresim)
         rekat = o.rekat
         sayiyor = o.sayiyor
-        if c.farzTamam {
+        if c.farzTamam, let plan, plan.tamdaSor {
+            soru = plan.metin("soru", vakit: vakit, n: plan.farzRekati(tarih: tarih, vakit: vakit))
+        } else if c.farzTamam {
             let baslangic = SaatDeposu.simdiMs() - Int64((o.sure - o.farzBaslangic) * 1000)
             SaatBaglantisi.paylasilan.kildimKayit(tarih: tarih, vakit: vakit, baslangic: baslangic)
         }
         guard let son = c.son else { return }
-        if !elle, son == .yarim || son == .fazla { soru = plan?.metin(son.rawValue, vakit: vakit, n: o.rekat) }
+        if !elle, son == .yarim || son == .fazla { soru = plan?.metin("soru", vakit: vakit, n: o.rekat) }
         kapat()
     }
 

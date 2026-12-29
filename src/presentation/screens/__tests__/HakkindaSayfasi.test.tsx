@@ -69,6 +69,10 @@ describe('HakkindaSayfasi', () => {
     expect(getByText('Güncelleme Kontrolü')).toBeTruthy();
   });
 
+  it('hareket kaydının atfı görünür (CC BY 4.0 zorunluluğu)', () => {
+    expect(render(<HakkindaSayfasi />).getByText(/TÜBİTAK Aperta \(CC BY 4\.0\)/)).toBeTruthy();
+  });
+
   it('sürüm metni render edilir', () => {
     const { getByText } = render(<HakkindaSayfasi />);
     expect(getByText(UYGULAMA.VERSIYON)).toBeTruthy();

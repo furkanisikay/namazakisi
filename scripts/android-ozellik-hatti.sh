@@ -466,6 +466,15 @@ hazirlik_bitir() {
       sleep 2
       dugum_dokun '/(text|content-desc)="(Kapat|Close)"/'
       sleep 2
+      # Sahnenin ornegi: titresim secildikce bir kez oynar.
+      adb shell screenrecord --time-limit 14 --bit-rate 6000000 /sdcard/rekat-ornek.mp4 &
+      local ornek=$!
+      sleep 1
+      dugum_dokun '/(text|content-desc)="(Yalnız fazla rekâtta|Only for an extra rakat)"/'
+      sleep 5
+      dugum_dokun '/(text|content-desc)="(Her rekâtta|In every rakat)"/'
+      wait "$ornek" 2>/dev/null || true
+      adb pull /sdcard/rekat-ornek.mp4 "$CIKIS/rekat-ornek-$2.mp4" >/dev/null 2>&1 || echo "UYARI: ornek videosu alinamadi"
       # 2) Aksamin farzi ve sunneti bastan sona, ekran kaydiyla.
       dugum_dokun '/(text|content-desc)="(Rekât say|Count rakats)"/'
       adb shell screenrecord --time-limit 170 --bit-rate 3000000 /sdcard/rekat.mp4 &

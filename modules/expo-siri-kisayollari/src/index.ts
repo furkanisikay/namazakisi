@@ -459,6 +459,7 @@ interface RekatNative {
     rekatDurdur(): Promise<void>;
     rekatDurum(): Promise<unknown>;
     rekatSoruyuKapat(): Promise<void>;
+    rekatDene(titresim: number, guc: string): Promise<void>;
     addListener(olay: 'onRekat', fn: (y: unknown) => void): Abonelik;
 }
 

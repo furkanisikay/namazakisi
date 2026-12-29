@@ -3,7 +3,7 @@ import type { KildimIzDefteri } from '../../kildim/kildimIzi';
 import { ISOTarihiDateNesnesiNeCevir, bugunuAl, gunEkle } from '../../utils/TarihYardimcisi';
 import { cumaMi } from '../../cami/vakitGirisleri';
 import { aliskanligiBul, type VakitAraligi } from '../aliskanlik';
-import { rekatAyarlariniNormalize, VARSAYILAN_REKAT_AYARLARI } from '../rekatAyarlari';
+import { rekatAyarlariniNormalize, vakitAyariniDegistir, VARSAYILAN_REKAT_AYARLARI } from '../rekatAyarlari';
 import { rekatPencereleri, rekatPlaniOlustur, type RekatPlanGirdisi, type RekatVakti } from '../rekatPlani';
 
 const DK = 60_000;
@@ -86,20 +86,51 @@ describe('rekât planı', () => {
         expect(p.some((x) => cumaMi(x.t))).toBe(false);
     });
     test('kısaltma yalnız yolculukta', () => {
-        expect(rekatPlaniOlustur(girdi()).seferi).toBe(false);
-        expect(rekatPlaniOlustur(girdi({ yolculukta: true })).seferi).toBe(true);
-        expect(rekatPlaniOlustur(girdi({ yolculukta: true, ayarlar: { ...VARSAYILAN_REKAT_AYARLARI, seferi: false } })).seferi).toBe(false);
+        const ayarlar = { ...VARSAYILAN_REKAT_AYARLARI, sunnet: true };
+        const sira = (g: Partial<RekatPlanGirdisi>) => Object.values(rekatPlaniOlustur(girdi({ ayarlar, ...g })).v).map((v) => v.b);
+        const tam = [[-2, 2], [-4, 4, -2], [-4, 4], [3, -2], [-4, 4, -2, -3]];
+        expect(sira({})).toEqual(tam);
+        // Yolcu sünnetleri saymaz; sabah ve akşam kısalmaz.
+        expect(sira({ yolculukta: true })).toEqual([[2], [2], [2], [3], [2]]);
+        expect(sira({ yolculukta: true, ayarlar: { ...ayarlar, seferi: false } })).toEqual(tam);
+    });
+    test('vakitte yalnız dokunulan seçim ayrılır, gerisi ilk ekranı izler', () => {
+        const ayarlar = rekatAyarlariniNormalize({ sunnet: true, vakitler: { ikindi: { yanilinca: true }, yatsi: { ek: { vitir: false } } } });
+        const { v } = rekatPlaniOlustur(girdi({ ayarlar }));
+        expect(v.ikindi).toEqual({ b: [-4, 4], y: true });
+        expect(v.yatsi).toEqual({ b: [-4, 4, -2] });
+        expect(v.ogle).toEqual({ b: [-4, 4, -2], c: [-4, 2, -4] });
+        expect(rekatPlaniOlustur(girdi({ ayarlar: { ...ayarlar, cuma: false } })).v.ogle.c).toBeUndefined();
+    });
+    test('saati öğrenilmemiş vakit de kişi açınca, seçtiği dakikada başlar', () => {
+        const oku = (vakitler: object, oto = false) =>
+            rekatPencereleri(girdi({ ayarlar: rekatAyarlariniNormalize({ oto, vakitler }) })).filter((p) => p.t === bugun);
+        const [p, ...kalan] = oku({ ikindi: { oto: true, dk: 45 } });
+        expect(kalan).toEqual([]);
+        const g = aralik(bugun, 'ikindi').giris;
+        expect([p.v, p.b <= g + 45 * DK, p.s > g + 45 * DK]).toEqual(['ikindi', true, true]);
+        // Genel anahtar açıkken kapatılan vakit açılmaz.
+        expect(oku({ yatsi: { oto: false } }, true)).toEqual([]);
     });
     test('native metinlerin hepsi planda (Kotlin ve Swift bu adları okur)', () => {
         const { m, vakit } = rekatPlaniOlustur(girdi());
-        for (const a of ['baslik', 'rekat', 'farz', 'sunnet', 'vitir', 'bekliyor', 'cebe', 'tekbir', 'say', 'durdur', 'fazla', 'yarim', 'sor', 'kildim', 'kilitlendi']) {
+        for (const a of ['baslik', 'rekat', 'farz', 'sunnet', 'vitir', 'bekliyor', 'cebe', 'tekbir', 'say', 'durdur', 'soru', 'sor', 'sorTamam', 'kildim', 'kilitlendi']) {
             expect(m[a]).toBeTruthy();
         }
-        expect(m.sor).not.toContain('{kildim}');
+        expect(m.sor + m.sorTamam).not.toContain('{kildim}');
         expect(Object.keys(vakit)).toEqual(['imsak', 'ogle', 'ikindi', 'aksam', 'yatsi']);
     });
     test('bozuk ayar varsayılana düşer', () => {
         expect(rekatAyarlariniNormalize('x')).toEqual(VARSAYILAN_REKAT_AYARLARI);
+        expect(rekatAyarlariniNormalize({ vakitler: { ogle: { dk: 'x', ek: 3, oto: false }, gunes: { oto: true } }, guc: 'cok' })).toEqual(VARSAYILAN_REKAT_AYARLARI);
         expect(rekatAyarlariniNormalize({ oto: 1, cihaz: 'saat' })).toEqual({ ...VARSAYILAN_REKAT_AYARLARI, cihaz: 'saat' });
+    });
+    test('ilk ekranla eşitlenen seçim silinir', () => {
+        const a = rekatAyarlariniNormalize({ vakitler: { ogle: { yanilinca: true, ek: { ilk: true, son: false } } } });
+        expect(a.vakitler).toEqual({ ogle: { yanilinca: true, ek: { ilk: true } } });
+        const degis = (d: Parameters<typeof vakitAyariniDegistir>[2]) => rekatAyarlariniNormalize({ ...a, vakitler: vakitAyariniDegistir(a, 'ogle', d) }).vakitler;
+        expect(degis({ ek: { ilk: false } })).toEqual({ ogle: { yanilinca: true } });
+        expect(degis(null)).toEqual({});
+        expect(rekatAyarlariniNormalize({ ...a, yanilinca: true, sunnet: true }).vakitler).toEqual({});
     });
 });

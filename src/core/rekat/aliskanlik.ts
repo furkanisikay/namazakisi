@@ -70,9 +70,13 @@ export function aliskanligiBul(
     };
 }
 
+/** Alıştığı an, vaktin girişinden kaç dakika sonra. */
+export const aliskanlikDakikasi = (a: Aliskanlik, tarih: string, giris: number): number =>
+    a.tur === 'giris' ? a.ortancaDk : Math.max(0, Math.round((gunBasi(tarih) - giris) / DK) + a.ortancaDk);
+
 /** Alışkanlığın [tarih]teki izleme aralığı, vaktin içine kırpılmış; sığmıyorsa null. */
 export function aliskanlikPenceresi(a: Aliskanlik, tarih: string, aralik: VakitAraligi): VakitAraligi | null {
-    const orta = (a.tur === 'saat' ? gunBasi(tarih) : aralik.giris) + a.ortancaDk * DK;
+    const orta = aralik.giris + aliskanlikDakikasi(a, tarih, aralik.giris) * DK;
     const giris = Math.max(aralik.giris, orta - a.yariDk * DK);
     const cikis = Math.min(aralik.cikis, orta + a.yariDk * DK);
     return cikis - giris >= 5 * DK ? { giris, cikis } : null;

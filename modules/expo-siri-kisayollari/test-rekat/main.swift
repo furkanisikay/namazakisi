@@ -50,7 +50,7 @@ for o in f.ornekler {
 func bul(_ ad: String) -> Fikstur.Ornek { f.ornekler.first { $0.ad == ad }! }
 for ad in ["cep-3-2", "bilek-3-2"] {
     let k = bul(ad)
-    let c = kos(satirlar(k)[...], RekatOturumu(bolumler: RekatOturumu.bolumler("aksam", sunnetler: true, seferi: false, cuma: false), yer: yer(k)))
+    let c = kos(satirlar(k)[...], RekatOturumu(bolumler: [NamazBolumu(3, true), NamazBolumu(2, false)], yer: yer(k)))
     esitMi(c.map(\.titresim), [1, 2, 3, -1, 2, -1], "\(ad) titresim")
     esitMi(c.map(\.farzTamam), [false, false, false, true, false, false], "\(ad) farz")
     esitMi(c.last?.son, .tamam, "\(ad) son")
@@ -77,18 +77,17 @@ for ad in ["cep-tilavet", "bilek-tilavet"] {
     esitMi(c.map(\.farzTamam), [true], "\(ad) tesbihat")
     esitMi(c.map(\.son), [.tamam], "\(ad) tesbihat son")
 }
-func sira(_ v: String, _ s: Bool = true, _ sef: Bool = false, _ c: Bool = false) -> String {
-    RekatOturumu.bolumler(v, sunnetler: s, seferi: sef, cuma: c).map { "\($0.rekat)\($0.farz ? "f" : "s")" }.joined(separator: " ")
-}
-esitMi([sira("imsak"), sira("ogle"), sira("ogle", true, false, true), sira("aksam"), sira("yatsi"), sira("ikindi", true, true), sira("aksam", true, true), sira("gunes")],
-       ["2s 2f", "4s 4f 2s", "4s 2f 4s", "3f 2s", "4s 4f 2s 3s", "2f", "3f", ""], "kilinis sirasi")
-let plan = RekatPlani.coz(#"{"cihaz":"telefon","oto":true,"sunnet":false,"yanilinca":false,"seferi":false,"cuma":true,"pencereler":[],"sifir":"٠","m":{"rekat":"{vakit} {n}"},"vakit":{"ogle":"Öğle"}}"#)!
+let plan = RekatPlani.coz(#"{"cihaz":"telefon","guc":"guclu","sor":true,"pencereler":[],"v":{"ogle":{"b":[4],"c":[2],"y":true},"imsak":{"b":[-2,2]}},"sifir":"٠","m":{"rekat":"{vakit} {n}"},"vakit":{"ogle":"Öğle"}}"#)!
 esitMi(plan.metin("rekat", vakit: "ogle", n: 12), "Öğle ١٢", "yerel rakam")
 esitMi(plan.sayimMetni(vakit: "ogle", rekat: 2, beklenen: 4, farz: true), "Öğle ٢", "yalniz farzda bolum adi yok")
-let tam = RekatPlani.coz(#"{"sunnet":true,"yanilinca":false,"seferi":false,"cuma":true,"m":{"rekat":"{n}. rekât","farz":"Farz","sunnet":"Sünnet","vitir":"Vitir"},"vakit":{}}"#)!
+let tam = RekatPlani.coz(#"{"v":{"yatsi":{"b":[4,-2,-3]}},"m":{"rekat":"{n}. rekât","farz":"Farz","sunnet":"Sünnet","vitir":"Vitir"},"vakit":{}}"#)!
 esitMi([(4, true), (2, false), (3, false)].map { tam.sayimMetni(vakit: "yatsi", rekat: 1, beklenen: $0.0, farz: $0.1) },
        ["Farz: 1. rekât", "Sünnet: 1. rekât", "Vitir: 1. rekât"], "bolum adi")
 esitMi(plan.bolumler(tarih: "2027-01-01", vakit: "ogle"), [NamazBolumu(2, true)], "cuma iki rekat")
 esitMi(plan.bolumler(tarih: "2027-01-02", vakit: "ogle"), [NamazBolumu(4, true)], "cumartesi dort rekat")
+esitMi(plan.bolumler(tarih: "2027-01-02", vakit: "imsak"), [NamazBolumu(2, false), NamazBolumu(2, true)], "sunnet once")
+esitMi(plan.bolumler(tarih: "2027-01-02", vakit: "gunes"), [], "vakit disi")
+esitMi([plan.yanilinca("ogle"), plan.yanilinca("imsak"), plan.tamdaSor, tam.tamdaSor], [true, false, true, false], "vaktin titresimi ve sorma")
+esitMi([plan.titresimGucu, tam.titresimGucu], [.guclu, .orta], "titresim gucu")
 print(hata == 0 ? "TAMAM (\(f.ornekler.count) kayit)" : "\(hata) HATA")
 exit(hata == 0 ? 0 : 1)

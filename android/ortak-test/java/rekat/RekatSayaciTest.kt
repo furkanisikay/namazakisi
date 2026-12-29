@@ -63,7 +63,7 @@ class RekatSayaciTest {
     fun `farz ve ardindan sunnet - farz bitince isaretlenir, sunnet de sayilir`() {
         for (ad in listOf("cep-3-2", "bilek-3-2")) {
             val k = kayit(ad)
-            val o = RekatOturumu(RekatOturumu.bolumler("aksam", sunnetler = true, seferi = false, cuma = false), k.yer)
+            val o = RekatOturumu(listOf(NamazBolumu(3, true), NamazBolumu(2, false)), k.yer)
             val c = oturumKos(k, o)
             assertEquals(ad, listOf(1, 2, 3, RekatOturumu.BITTI, 2, RekatOturumu.BITTI), c.map { it.titresim })
             assertEquals(ad, listOf(false, false, false, true, false, false), c.map { it.farzTamam })
@@ -74,7 +74,7 @@ class RekatSayaciTest {
     @Test
     fun `yalniz farz seciliyse farz bitince oturum kapanir`() {
         val k = kayit("cep-3-2")
-        val c = oturumKos(k, RekatOturumu(RekatOturumu.bolumler("aksam", false, false, false), k.yer))
+        val c = oturumKos(k, RekatOturumu(listOf(NamazBolumu(3, true)), k.yer))
         assertTrue(c.last().farzTamam)
         assertEquals(OturumSonu.TAMAM, c.last().son)
         assertEquals(4, c.size)
@@ -186,22 +186,9 @@ class RekatSayaciTest {
     }
 
     @Test
-    fun `vaktin kilinis sirasi`() {
-        fun r(v: String, s: Boolean = true, sef: Boolean = false, c: Boolean = false) =
-            RekatOturumu.bolumler(v, s, sef, c).joinToString(" ") { "${it.rekat}${if (it.farz) "f" else "s"}" }
-        assertEquals("2s 2f", r("imsak"))
-        assertEquals("4s 4f 2s", r("ogle"))
-        assertEquals("4s 2f 4s", r("ogle", c = true))
-        assertEquals("3f 2s", r("aksam"))
-        assertEquals("4s 4f 2s 3s", r("yatsi"))
-        assertEquals("2f", r("ikindi", sef = true))
-        assertEquals("3f", r("aksam", sef = true))
-        assertEquals("", r("gunes"))
-    }
-
-    @Test
     fun `titresim deseni sayi kadar vurur`() {
         assertEquals(8, RekatOturumu.desen(4).size)
+        assertEquals(listOf(140L, 220L, 320L), TitresimGucu.entries.map { RekatOturumu.desen(1, it)[1] })
         assertNull(RekatOturumu.desen(0).firstOrNull())
     }
 }

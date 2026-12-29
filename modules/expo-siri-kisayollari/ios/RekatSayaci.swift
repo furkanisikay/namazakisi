@@ -218,6 +218,13 @@ public struct NamazBolumu: Equatable {
     public init(_ rekat: Int, _ farz: Bool) { self.rekat = rekat; self.farz = farz }
 }
 
+/// Kisa vurusun suresi (sn) ve siddeti.
+public enum TitresimGucu: String {
+    case hafif, orta, guclu
+    var kisa: Double { self == .hafif ? 0.14 : self == .orta ? 0.22 : 0.32 }
+    public var siddet: Float { self == .hafif ? 0.55 : self == .orta ? 0.85 : 1 }
+}
+
 public enum OturumSonu: String { case tamam, yarim, fazla, bos }
 
 public struct OturumCiktisi: Equatable {
@@ -342,41 +349,22 @@ public final class RekatOturumu {
     }
 
     /// Titresim vuruslari (baslangic sn, sure sn). Sayi kadar kisa; bitis tek uzun; fazla uc uzun.
-    public static func desen(_ titresim: Int) -> [(an: Double, sure: Double)] {
-        if titresim > 0 { return (0..<titresim).map { (Double($0) * 0.45, 0.22) } }
+    public static func desen(_ titresim: Int, guc: TitresimGucu = .orta) -> [(an: Double, sure: Double)] {
+        if titresim > 0 { return (0..<titresim).map { (Double($0) * (guc.kisa + 0.23), guc.kisa) } }
         if titresim == bitti { return [(0, 0.8)] }
         return titresim == fazla ? (0..<3).map { (Double($0) * 0.85, 0.6) } : []
     }
 
-    public static func bolumler(_ vakit: String, sunnetler: Bool, seferi: Bool, cuma: Bool) -> [NamazBolumu] {
-        let farz: Int
-        switch vakit {
-        case "imsak": farz = 2
-        case "aksam": farz = 3
-        case "ogle": farz = cuma ? 2 : 4
-        case "ikindi", "yatsi": farz = 4
-        default: return []
-        }
-        let f = NamazBolumu(seferi && farz == 4 ? 2 : farz, true)
-        if !sunnetler || seferi { return [f] }
-        func s(_ n: Int) -> NamazBolumu { NamazBolumu(n, false) }
-        switch vakit {
-        case "imsak": return [s(2), f]
-        case "ogle": return cuma ? [s(4), f, s(4)] : [s(4), f, s(2)]
-        case "ikindi": return [s(4), f]
-        case "aksam": return [f, s(2)]
-        default: return [s(4), f, s(2), s(3)]
-        }
-    }
 }
 
 // MARK: - Plan (JS `src/core/rekat/rekatPlani.ts`)
 
 public struct RekatPlani: Decodable {
-    public let sunnet: Bool
-    public let yanilinca: Bool
-    public let seferi: Bool
-    public let cuma: Bool
+    /// Kilinis sirasiyla sayilacaklar; farz arti, oburleri eksi (`[-4, 4, -2]`). `c` cuma gunu `b` yerine gecer.
+    struct Vakit: Decodable { let b: [Int]; let c: [Int]?; let y: Bool? }
+    private let guc: String?
+    private let sor: Bool?
+    let v: [String: Vakit]?
     public let sifir: String?
     public let m: [String: String]
     public let vakit: [String: String]
@@ -387,8 +375,16 @@ public struct RekatPlani: Decodable {
     }
 
     public func bolumler(tarih: String, vakit: String) -> [NamazBolumu] {
-        RekatOturumu.bolumler(vakit, sunnetler: sunnet, seferi: seferi, cuma: cuma && vakit == "ogle" && Self.cumaGunuMu(tarih))
+        guard let p = v?[vakit] else { return [] }
+        return ((Self.cumaGunuMu(tarih) ? p.c : nil) ?? p.b).filter { $0 != 0 }.map { NamazBolumu(abs($0), $0 > 0) }
     }
+
+    public func farzRekati(tarih: String, vakit: String) -> Int { bolumler(tarih: tarih, vakit: vakit).first { $0.farz }?.rekat ?? 0 }
+    /// Bu vakitte her rekatta degil, yalniz fazla rekatta titrer.
+    public func yanilinca(_ vakit: String) -> Bool { v?[vakit]?.y ?? false }
+    public var titresimGucu: TitresimGucu { guc.flatMap(TitresimGucu.init(rawValue:)) ?? .orta }
+    /// Tam sayilan namaz da kendiliginden isaretlenmez, sorulur.
+    public var tamdaSor: Bool { sor ?? false }
 
     public func metin(_ anahtar: String, vakit kod: String = "", n: Int = 0) -> String {
         (m[anahtar] ?? "")
@@ -396,10 +392,10 @@ public struct RekatPlani: Decodable {
             .replacingOccurrences(of: "{n}", with: yerelRakam(n))
     }
 
-    /// Gelinen rekat; sunnetler de sayiliyorsa basinda hangi namaz oldugu yazar (Kotlin `sayimMetni`).
+    /// Gelinen rekat; vakitte baska namaz da sayiliyorsa basinda hangi namaz oldugu yazar (Kotlin `sayimMetni`).
     public func sayimMetni(vakit kod: String, rekat: Int, beklenen: Int, farz: Bool) -> String {
         // Farz disinda uc rekatli tek namaz vitirdir.
-        let ad = sunnet ? metin(farz ? "farz" : beklenen == 3 ? "vitir" : "sunnet") : ""
+        let ad = (v?[kod]?.b.count ?? 0) > 1 ? metin(farz ? "farz" : beklenen == 3 ? "vitir" : "sunnet") : ""
         return (ad.isEmpty ? "" : "\(ad): ") + metin("rekat", vakit: kod, n: rekat)
     }
 

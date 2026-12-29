@@ -49,14 +49,14 @@ data class RekatDurumu(
     val farz: Boolean,
 )
 
-/** Eksik ya da fazla sayılan namaz: bildirimde ve telefonun sayfasında sorulur. */
-data class RekatSorusu(val rekat: Int, val tarih: String, val vakit: String, val an: Long) {
-    fun metne() = "$rekat|$tarih|$vakit|$an"
+/** Eksik ya da fazla sayılan (kişi istediyse her) namaz: bildirimde ve telefonun sayfasında sorulur. */
+data class RekatSorusu(val rekat: Int, val tarih: String, val vakit: String, val an: Long, /** Sayım tamdı, kişi sorulmasını istedi. */ val tam: Boolean = false) {
+    fun metne() = "$rekat|$tarih|$vakit|$an|$tam"
 
     companion object {
         fun coz(ham: String?): RekatSorusu? {
-            val d = ham?.split('|')?.takeIf { it.size == 4 } ?: return null
-            return RekatSorusu(d[0].toIntOrNull() ?: return null, d[1], d[2], d[3].toLongOrNull() ?: return null)
+            val d = ham?.split('|')?.takeIf { it.size == 5 } ?: return null
+            return RekatSorusu(d[0].toIntOrNull() ?: return null, d[1], d[2], d[3].toLongOrNull() ?: return null, d[4] == "true")
         }
     }
 }
@@ -178,11 +178,11 @@ abstract class RekatServisi(private val u: RekatUygulamasi) : Service() {
         if (!oneCik() || bolumler.isEmpty()) { kapat(); return START_NOT_STICKY }
         val sonMs = i?.getLongExtra(EK_SON, 0) ?: 0
         oturum = RekatOturumu(
-            bolumler, u.yer, otomatik = oto, yalnizYanilinca = plan.yanilinca,
+            bolumler, u.yer, otomatik = oto, yalnizYanilinca = plan.yanilinca(v),
             yakinlikVar = u.yer == SayacYeri.CEP && RekatOlcer.yakinlikVarMi(this),
             izlemeSuresi = if (oto) maxOf(60.0, (sonMs - System.currentTimeMillis()) / 1000.0) else 40 * 60.0,
         )
-        olcer = RekatOlcer(this, oturum, u.yer, ::geldi).also { it.basla() }
+        olcer = RekatOlcer(this, oturum, u.yer, plan.guc, ::geldi).also { it.basla() }
         etkin = this
         yenile()
         if (oto) RekatAlarmi.pencereSonu(this, u, sonMs + 1_000) else haberVer()
@@ -192,7 +192,8 @@ abstract class RekatServisi(private val u: RekatUygulamasi) : Service() {
     /** Ölçüm iş parçacığında koşar. */
     private fun geldi(c: OturumCiktisi) {
         if (c.farzTamam && !u.kilindiMi(this, tarih, vakit)) {
-            u.kildim(this, tarih, vakit, System.currentTimeMillis() - ((oturum.sure - oturum.farzBaslangic) * 1000).toLong())
+            if (plan.sor) sor(tam = true)
+            else u.kildim(this, tarih, vakit, System.currentTimeMillis() - ((oturum.sure - oturum.farzBaslangic) * 1000).toLong())
         }
         // Tesbihattaki kişi "Kıldım"ı sonra görür; sünnetler sürüyorsa sayım devam eder.
         val son = c.son
@@ -202,7 +203,7 @@ abstract class RekatServisi(private val u: RekatUygulamasi) : Service() {
             yenile()
             return
         }
-        if ((son == OturumSonu.YARIM || son == OturumSonu.FAZLA) && !u.kilindiMi(this, tarih, vakit)) sor(son)
+        if ((son == OturumSonu.YARIM || son == OturumSonu.FAZLA) && !u.kilindiMi(this, tarih, vakit)) sor(tam = false)
         kapat()
     }
 
@@ -226,7 +227,7 @@ abstract class RekatServisi(private val u: RekatUygulamasi) : Service() {
     /** Plan değişti: bekleyen izlemenin vakti kılındıysa ya da kapatıldıysa beklemeye gerek kalmaz. */
     fun planDegisti() {
         olcer?.calistir {
-            if (otomatik && !oturum.sayiyor && (RekatDeposu.plan(this)?.oto != true || u.kilindiMi(this, tarih, vakit))) kapat()
+            if (otomatik && !oturum.sayiyor && (RekatDeposu.plan(this)?.bekler(u.cihaz, tarih, vakit) != true || u.kilindiMi(this, tarih, vakit))) kapat()
         }
     }
 
@@ -279,13 +280,15 @@ abstract class RekatServisi(private val u: RekatUygulamasi) : Service() {
         return b.build()
     }
 
-    private fun sor(son: OturumSonu) {
-        RekatDeposu.soruYaz(this, RekatSorusu(oturum.rekat, tarih, vakit, System.currentTimeMillis()))
+    private fun sor(tam: Boolean) {
+        val n = if (tam) plan.farzRekati(tarih, vakit) else oturum.rekat
+        RekatDeposu.soruYaz(this, RekatSorusu(n, tarih, vakit, System.currentTimeMillis(), tam))
+        val metin = plan.metin(if (tam) "sorTamam" else "sor")
         val b = NotificationCompat.Builder(this, KANAL)
             .setSmallIcon(u.simge)
-            .setContentTitle(plan.metin(if (son == OturumSonu.FAZLA) "fazla" else "yarim", vakit, oturum.rekat))
-            .setContentText(plan.metin("sor"))
-            .setStyle(NotificationCompat.BigTextStyle().bigText(plan.metin("sor")))
+            .setContentTitle(plan.metin("soru", vakit, n))
+            .setContentText(metin)
+            .setStyle(NotificationCompat.BigTextStyle().bigText(metin))
             .setContentIntent(PendingIntent.getActivity(this, NO_SORU, u.acilis(this), PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE))
             .addAction(0, plan.metin("kildim"), yayin(this, u, KILDIM, tarih, vakit))
             .setAutoCancel(true).setSilent(true).setLocalOnly(true)

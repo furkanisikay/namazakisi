@@ -17,7 +17,7 @@ import { aktifDil } from '../../core/dil/aktifDil';
 import { sesliOkumaSesiYok } from '../../core/dil/sesliOkuma';
 import { sagdanSolaMi } from '../../core/dil/yon';
 import { useRakamCevir } from '../components/metin/useRakamCevir';
-import { DEPOLAMA_ANAHTARLARI } from '../../core/constants/UygulamaSabitleri';
+import { DEPOLAMA_ANAHTARLARI, HAREKET_KAYDI } from '../../core/constants/UygulamaSabitleri';
 import type { RehberHedefi, RehberMesaji, RehberTercihi, RehberYeri } from '../../core/rehber/namazRehberi';
 import { Depolama } from '../../data/local/Depolama';
 import { DUA_SESLERI } from '../../data/local/rehberDuaSesleri';
@@ -32,8 +32,6 @@ import { useEkranCanli } from '../components/hareket/dongu';
 import { useDonanimGeriTusu } from '../hooks/useDonanimGeriTusu';
 import { useMetin } from '../hooks/useMetin';
 
-/** Hareket kaydının atfı (CC BY 4.0). Adres sayfadan alınmaz, sabittir. */
-const KAYNAK_ADRESI = 'https://doi.org/10.48623/APERTA.252060';
 /** Sayfa bu sürede "açıldı" demezse hata gösterilir. */
 const ACILIS_SINIRI_MS = 12000;
 /** Bu süre içinde geri dönen (ya da sistemin sayfasını kapattığı) kişi kaldığı adımdan sürdürür. */
@@ -234,7 +232,7 @@ export const NamazRehberiSayfasi: React.FC<Ozellikler> = ({ route, navigation })
       case 'bilgi':
         return setBilgiAcik(mesaj.acik);
       case 'kaynak':
-        return void Linking.openURL(KAYNAK_ADRESI).catch((e) => Logger.warn('NamazRehberi', 'Kaynak açılamadı', e));
+        return void Linking.openURL(HAREKET_KAYDI.ADRES).catch((e) => Logger.warn('NamazRehberi', 'Kaynak açılamadı', e));
     }
   };
 

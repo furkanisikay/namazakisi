@@ -12,7 +12,13 @@ jest.mock('../../../core/theme', () => ({
 }));
 jest.mock('../../components/common/KisaBildirim', () => ({ kisaBildirimGoster: jest.fn() }));
 jest.mock('@expo/vector-icons/FontAwesome5', () => () => null);
-jest.mock('../../components/rekat/RekatSahnesi', () => ({ RekatSahnesi: () => null }));
+let mockSahne: React.ComponentProps<typeof import('../../components/rekat/RekatSahnesi').RekatSahnesi>;
+jest.mock('../../components/rekat/RekatSahnesi', () => ({
+    RekatSahnesi: (p: React.ComponentProps<typeof import('../../components/rekat/RekatSahnesi').RekatSahnesi>) => {
+        mockSahne = p;
+        return null;
+    },
+}));
 
 const mockBasla = jest.fn();
 let mockSonuc: Record<string, unknown>;
@@ -20,11 +26,14 @@ jest.mock('../../hooks/useRekatSayma', () => ({ useRekatSayma: () => mockSonuc }
 
 const kur = (ortam: Record<string, unknown> = {}, ust: Record<string, unknown> = {}) => {
     mockSonuc = {
-        ortam: { ayarlar: VARSAYILAN_REKAT_AYARLARI, sayar: true, bilinen: [], yolculukta: false, saatVar: false, ...ortam },
+        ortam: { ayarlar: VARSAYILAN_REKAT_AYARLARI, sayar: true, saatler: {}, yolculukta: false, saatVar: false, ...ortam },
         konumVar: true,
         durum: null,
         soru: null,
+        kabul: null,
         guncelle: jest.fn(),
+        dene: jest.fn(),
+        geriAl: jest.fn().mockResolvedValue(undefined),
         basla: mockBasla,
         durdur: jest.fn(),
         soruKildim: jest.fn(),
@@ -61,46 +70,86 @@ describe('RekatAyarlariSayfasi', () => {
         expect(nav.setParams).toHaveBeenCalledWith({ basla: undefined });
     });
 
-    it('eksik/fazla namaz kendiliğinden işaretlenmez, sorulur', () => {
+    it('eksik/fazla namaz kendiliğinden işaretlenmez, sorulur', async () => {
         const soruKildim = jest.fn().mockResolvedValue(undefined);
-        kur({}, { soru: { rekat: 3, tarih: '2026-12-28', vakit: 'ogle' }, soruKildim });
+        kur({}, { soru: { rekat: 3, tarih: '2026-12-28', vakit: 'ogle', tam: false }, soruKildim });
         const e = render(<RekatAyarlariSayfasi />);
-        expect(e.getByText('Öğle: 3 rekât')).toBeTruthy();
-        fireEvent.press(e.getByLabelText('Kıldım'));
+        expect(mockSahne.sonuc).toEqual({ baslik: 'Öğle: 3 rekât', tik: false });
+        expect(e.getByText(/Eksik ya da fazla sayılmış olabilir/)).toBeTruthy();
+        expect(e.queryByLabelText('Rekât say')).toBeNull();
+        await act(async () => fireEvent.press(e.getByLabelText('Kıldım')));
         expect(soruKildim).toHaveBeenCalled();
     });
 
-    it('sayım bitince sonuç sayfada durur; yeni sayım başlayınca kalkar', () => {
+    it('her namazda sorulmasını isteyene tam sayımda "eksik olabilir" denmez', () => {
+        kur({}, { soru: { rekat: 4, tarih: '2026-12-28', vakit: 'ogle', tam: true } });
+        const e = render(<RekatAyarlariSayfasi />);
+        expect(e.queryByText(/Eksik ya da fazla/)).toBeNull();
+        expect(e.getByText('Namazınız bittiyse “Kıldım”a dokunun')).toBeTruthy();
+    });
+
+    it('biten sayım sahnede durur, yerinde geri alınır; yeni sayım başlayınca kalkar', async () => {
         const kabul = { tarih: '2026-12-28', vakit: 'aksam' };
         kur({}, { kabul });
         const e = render(<RekatAyarlariSayfasi />);
-        expect(e.getByText('Akşam: kılındı')).toBeTruthy();
+        expect(mockSahne.sonuc).toMatchObject({ baslik: 'Akşam: kılındı', tik: true });
+        await act(async () => fireEvent.press(e.getByLabelText('Geri al')));
+        expect(mockSonuc.geriAl).toHaveBeenCalledTimes(1);
         e.unmount();
-        kur({}, { kabul, durum: { sayiyor: false, rekat: 0, beklenen: 3 } });
-        expect(render(<RekatAyarlariSayfasi />).queryByText('Akşam: kılındı')).toBeNull();
+        kur({}, { kabul, durum: { sayiyor: false, rekat: 0, beklenen: 3, vakit: 'aksam', farz: true } });
+        expect(render(<RekatAyarlariSayfasi />).queryByLabelText('Geri al')).toBeNull();
+        expect(mockSahne.sonuc).toBeUndefined();
     });
 
-    it('sünnetler de sayılıyorsa hangi namazda olduğu yazar; vitire sünnet denmez', () => {
-        const yaz = (sunnet: boolean, farz: boolean, beklenen: number) => {
-            kur({ ayarlar: { ...VARSAYILAN_REKAT_AYARLARI, sunnet } }, { durum: { sayiyor: true, rekat: 2, beklenen, farz } });
-            const e = render(<RekatAyarlariSayfasi />);
-            const v = ['Farz', 'Sünnet', 'Vitir'].filter((a) => e.queryByText(a));
-            e.unmount();
-            return v;
+    it('hangi namaz sayıldığı yazar; vitire sünnet denmez', () => {
+        const yaz = (farz: boolean, beklenen: number) => {
+            kur({}, { durum: { sayiyor: true, rekat: 2, beklenen, farz, vakit: 'yatsi' } });
+            render(<RekatAyarlariSayfasi />).unmount();
+            return mockSahne.sayim?.ad;
         };
-        expect([yaz(true, true, 4), yaz(true, false, 2), yaz(true, false, 3), yaz(false, true, 4)]).toEqual([['Farz'], ['Sünnet'], ['Vitir'], []]);
+        expect([yaz(true, 4), yaz(false, 2), yaz(false, 3)]).toEqual(['Yatsı: Farz', 'Yatsı: Sünnet', 'Yatsı: Vitir']);
     });
 
-    it("telefon mu saat mi seçimi yalnız Android'de; kilit notu yalnız iPhone'da", () => {
-        kur({ saatVar: true, ayarlar: { ...VARSAYILAN_REKAT_AYARLARI, oto: true } });
+    it('titreşim seçilince örnek yeniden oynar; aynı seçime yeniden yazılmaz', () => {
+        const e = render(<RekatAyarlariSayfasi />);
+        fireEvent.press(e.getByLabelText('Her rekâtta'));
+        expect(mockSahne.oyun).toBe(1);
+        expect(mockSonuc.guncelle).not.toHaveBeenCalled();
+        fireEvent.press(e.getByLabelText('Yalnız fazla rekâtta'));
+        expect(mockSahne.oyun).toBe(2);
+        expect(mockSonuc.guncelle).toHaveBeenCalledWith({ yanilinca: true });
+    });
+
+    it('ayrılan vakti ilk ekran söyler; ayrıntı sayfası açılır', () => {
+        const navigate = jest.fn();
+        kur({ ayarlar: { ...VARSAYILAN_REKAT_AYARLARI, vakitler: { ikindi: { yanilinca: true } } } });
+        const e = render(<RekatAyarlariSayfasi navigation={{ navigate }} />);
+        expect(e.getByText('İkindi hariç')).toBeTruthy();
+        expect(e.getByText('Ayrı: İkindi')).toBeTruthy();
+        fireEvent.press(e.getByTestId('rekat-ayrinti'));
+        expect(navigate).toHaveBeenCalledWith('RekatAyrinti');
+    });
+
+    it('kendiliğinden başlama: saat öğrenilmediyse ne yapılacağı, öğrenildiyse vakitler yazar', () => {
+        const oto = { ...VARSAYILAN_REKAT_AYARLARI, oto: true };
+        kur({ ayarlar: oto });
         const a = render(<RekatAyarlariSayfasi />);
-        expect(a.queryByText('Akıllı saat')).toBeTruthy();
+        expect(a.getByText(/saatinizi öğrenince başlar/)).toBeTruthy();
+        a.unmount();
+        kur({ ayarlar: oto, saatler: { ogle: { giris: 0, sureDk: 180, ogrenilenDk: 25 } } });
+        expect(render(<RekatAyarlariSayfasi />).getByText('Öğle')).toBeTruthy();
+    });
+
+    it("kilit notu yalnız iPhone'da; yolculuk satırı yalnız yolculukta", () => {
+        const a = render(<RekatAyarlariSayfasi />);
         expect(a.queryByText(/Ekranı kilitlemeyin/)).toBeNull();
+        expect(a.queryByText('Yolculuk namazı')).toBeNull();
         a.unmount();
         jest.replaceProperty(Platform, 'OS', 'ios');
+        kur({ yolculukta: true });
         const i = render(<RekatAyarlariSayfasi />);
-        expect(i.queryByText('Akıllı saat')).toBeNull();
         expect(i.queryByText(/Ekranı kilitlemeyin/)).toBeTruthy();
+        expect(i.queryByText('Yolculuk namazı')).toBeTruthy();
     });
 
     it('algılayıcısı olmayan telefonda düğme yok, nedeni yazılı', () => {
@@ -113,7 +162,7 @@ describe('RekatAyarlariSayfasi', () => {
     it.each(['android', 'ios'] as const)('%s İngilizce: Türkçe metin kalmaz', (os) => {
         const geriAl = ingilizceyeGec();
         jest.replaceProperty(Platform, 'OS', os);
-        kur({ yolculukta: true, saatVar: true, bilinen: ['ogle'], ayarlar: { ...VARSAYILAN_REKAT_AYARLARI, oto: true } }, { soru: { rekat: 3, tarih: '2026-12-28', vakit: 'ogle' } });
+        kur({ yolculukta: true, saatVar: true, saatler: { ogle: { giris: 0, sureDk: 180, ogrenilenDk: 25 } }, ayarlar: { ...VARSAYILAN_REKAT_AYARLARI, oto: true, vakitler: { ikindi: { yanilinca: true } } } }, { soru: { rekat: 3, tarih: '2026-12-28', vakit: 'ogle' } });
         const e = render(<RekatAyarlariSayfasi />);
         expect(turkceKalanlar(e.toJSON() as never, ['Rekat', 'Telefon', 'Saat', 'Namaz'])).toEqual([]);
         e.unmount();

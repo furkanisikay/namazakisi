@@ -217,6 +217,12 @@ async function sahurdaAc(dk) {
         await temizAcilis('rekat', ['--boylam', String(yer.lng)]);
         await sayfa();
         cek('39-rekat-sayfa');
+        await dokun(await agac('rekat-ayrinti'), new RegExp(`^${m('Ayrıntılı ayarlar')}`, 'i'), 'ayrinti', { bekle: 2500 });
+        cek('39-rekat-ayrinti');
+        await dokun(await agac('rekat-vakit'), new RegExp(`^${m('İkindi')}\\.`, 'i'), 'ikindi', { bekle: 2500 });
+        cek('39-rekat-vakit');
+        await temizAcilis('rekat', ['--boylam', String(yer.lng)]);
+        await sayfa();
         await say();
         cek('39-rekat-cebe');
         await bekle(32000);

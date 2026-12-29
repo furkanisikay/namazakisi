@@ -8,18 +8,21 @@ import org.junit.Test
 class RekatPlaniTest {
     private val dk = 60_000L
     private fun plan(oto: Boolean = true, cihaz: String = "telefon") = RekatPlani.coz(
-        """{"cihaz":"$cihaz","oto":$oto,"sunnet":false,"cuma":true,"pencereler":[
+        """{"cihaz":"$cihaz","guc":"guclu","sor":true,"pencereler":[${if (oto) pencereler else ""}],
+        "v":{"ogle":{"b":[-4,4],"c":[2],"y":true},"ikindi":{"b":[4]}},
+        "m":{"rekat":"{vakit}: {n}. rekât"},"vakit":{"ogle":"Öğle","ikindi":"İkindi"}}""",
+    )!!
+    private val pencereler get() = """
         {"t":"2026-12-29","v":"ikindi","b":${200 * dk},"s":${230 * dk}},
         {"t":"2026-12-29","v":"ogle","b":${100 * dk},"s":${130 * dk}},
-        {"t":"2026-12-29","v":"yatsi","b":${300 * dk},"s":${900 * dk}}],
-        "m":{"rekat":"{vakit}: {n}. rekât"},"vakit":{"ogle":"Öğle"}}""",
-    )!!
+        {"t":"2026-12-29","v":"yatsi","b":${300 * dk},"s":${900 * dk}}"""
 
     @Test
     fun `soru surec olse de geri okunur`() {
         val s = RekatSorusu(2, "2026-12-29", "aksam", 1_798_000_000_000)
         assertEquals(s, RekatSorusu.coz(s.metne()))
         assertNull(RekatSorusu.coz(null))
+        assertEquals(s.copy(tam = true), RekatSorusu.coz(s.copy(tam = true).metne()))
         assertNull(RekatSorusu.coz("2|bozuk"))
     }
 
@@ -38,24 +41,33 @@ class RekatPlaniTest {
 
     @Test
     fun `cuma ogle iki, diger gunler dort rekat`() {
-        assertEquals(2, plan().bolumler("2027-01-01", "ogle").single().rekat)
-        assertEquals(4, plan().bolumler("2026-12-29", "ogle").single().rekat)
+        assertEquals(listOf(NamazBolumu(2, true)), plan().bolumler("2027-01-01", "ogle"))
+        assertEquals(listOf(NamazBolumu(4, false), NamazBolumu(4, true)), plan().bolumler("2026-12-29", "ogle"))
+        assertEquals(2, plan().farzRekati("2027-01-01", "ogle"))
+        assertTrue(plan().bolumler("2026-12-29", "gunes").isEmpty())
         assertEquals(4, plan().bolumler("2027-01-01", "ikindi").single().rekat)
+    }
+
+    @Test
+    fun `her vaktin kendi titresimi, bekleyen izleme yalniz planda oldukca surer`() {
+        assertEquals(listOf(true, false, false), listOf("ogle", "ikindi", "gunes").map { plan().yanilinca(it) })
+        assertEquals(TitresimGucu.GUCLU, plan().guc)
+        assertEquals(TitresimGucu.ORTA, RekatPlani.coz("{}")!!.guc)
+        assertTrue(plan().bekler("telefon", "2026-12-29", "ikindi"))
+        assertEquals(false, plan().bekler("telefon", "2026-12-30", "ikindi") || plan().bekler("saat", "2026-12-29", "ikindi"))
     }
 
     @Test
     fun `metin plandan gelir`() = assertEquals("Öğle: 3. rekât", plan().metin("rekat", "ogle", 3))
 
     @Test
-    fun `sunnetler de sayiliyorsa hangi namaz oldugu yazar`() {
-        assertEquals("Öğle: 2. rekât", plan().sayimMetni("ogle", 2, 4, true))
-        val tam = RekatPlani.coz("""{"sunnet":true,"m":{"rekat":"{n}. rekât","farz":"Farz","sunnet":"Sünnet","vitir":"Vitir"}}""")!!
+    fun `vakitte birden cok namaz sayiliyorsa hangi namaz oldugu yazar`() {
+        assertEquals("İkindi: 2. rekât", plan().sayimMetni("ikindi", 2, 4, true))
+        val tam = RekatPlani.coz("""{"v":{"yatsi":{"b":[4,-2,-3]}},"m":{"rekat":"{n}. rekât","farz":"Farz","sunnet":"Sünnet","vitir":"Vitir"}}""")!!
         assertEquals(
             listOf("Farz: 1. rekât", "Sünnet: 1. rekât", "Vitir: 1. rekât"),
             listOf(4 to true, 2 to false, 3 to false).map { (n, farz) -> tam.sayimMetni("yatsi", 1, n, farz) },
         )
-        // Eski telefonun planında bölüm adı yoktur.
-        assertEquals("1. rekât", RekatPlani.coz("""{"sunnet":true,"m":{"rekat":"{n}. rekât"}}""")!!.sayimMetni("yatsi", 1, 4, true))
     }
 
     @Test

@@ -11,15 +11,26 @@ Telefon cepte ya da saat bilekte: her rekâtta sayı kadar titreşim, namaz biti
 ## Sayma kuralları
 - Ölçülen, iki durgun an arasındaki **yükseklik farkıdır** (dikey ivmenin çift integrali), telefonun açısı değil: cepte açı her pantolonda farklıdır. Açı yalnız iki secdeyi ve son oturuşu ayırmaya yarar.
 - Bitiş: son oturuşun ilk oturuşa göre uzunluğu + kalkış, ya da telefonun cepten çıkması. **Sabit süreli "fazla rekât" eşiği KOYMA:** hızlı kılanda yanlış uyarı verdi.
-- Eksik ya da fazla sayılan namaz ASLA kendiliğinden işaretlenmez, sorulur: iki telefonda sayfadaki kart (`yuk().soru`), saatte ana ekran satırı (`SaatRekat.soru`), Android'de ve saatte ayrıca sessiz bildirim. Soru kalıcı yazılır (`RekatDeposu.soru`, iOS `rekat_soru`, üç saatte eskir): bellekte tutulursa süreç ölünce bildirime dokunan kişi hiçbir şey bulamaz. Vakit başka yerden işaretlenirse soru kalkar.
+- Eksik ya da fazla sayılan namaz ASLA kendiliğinden işaretlenmez, sorulur: iki telefonda sayfanın sahne kartı (`yuk().soru`), saatte ana ekran satırı (`SaatRekat.soru`), Android'de ve saatte ayrıca sessiz bildirim. Soru kalıcı yazılır (`RekatDeposu.soru`, iOS `rekat_soru`, üç saatte eskir): bellekte tutulursa süreç ölünce bildirime dokunan kişi hiçbir şey bulamaz. Vakit başka yerden işaretlenirse soru kalkar.
 - Sayılıp işaretlenen vakit yarım saat boyunca sayfada duasıyla görünür (`yuk().kabul`, iki platformda da native bellekte): telefonu cepten çıkaran kişi sonucu bildirim aramadan görsün.
-- Varsayılan yalnız farzdır; bu seçimde sünnetini de kılan kişinin ilk namazı farz sanılır → "Sünnetleri de kılıyorum" anahtarı.
+- Varsayılan yalnız farzdır; bu seçimde sünnetini de kılan kişinin ilk namazı farz sanılır → "Sünnetler de sayılsın" anahtarı.
 - Sünnetler de sayılıyorken gelinen rekâtın yanında hangi namaz olduğu yazar (`sayimMetni`: Farz, Sünnet; farz dışında üç rekâtlı tek namaz vitirdir, vacip olduğu için "Sünnet" denmez).
 - Seferî (farz 2 rekât) yalnız kişi yolculuktayken okunur ve görünür.
 - **Ham hareket yazılmaz, gönderilmez, loglanmaz.** Kalıcı tek iz, Kıldım izindeki başlangıç anıdır (`kildimIzi`, kaynak `rekat-telefon` / `rekat-saat`).
 
+## Ekran ve ayarlar
+- İki kat: ilk ekran (kaydırmasız: sahne + düğme, "Ne zaman titresin?", üç satır) hemen değiştirip çıkana, `RekatAyrinti` vakit vakit düzenleyene. İlk ekrana yeni seçim ekleme; vakte özgü ya da seyrek olan ayrıntıya gider.
+- **Vakitte yalnız dokunulan alan yazılır** (`vakitler[v]`), gerisi ilk ekranı izler; ilk ekranla eşitlenen alan `rekatAyarlariniNormalize`'da düşer (`oto` hariç: genel anahtar yalnız öğrenilmiş vakitte başlatır). "Ayrı" rozeti ve "İkindi hariç" bu kaydın varlığından gelir. Okuyan her yer `etkinVakitAyari` kullanır, ham alanı okumaz.
+- `sor`: tam sayım da işaretlenmez, sorulur (`soru.tam`); bu soruda "eksik olabilir" denmez.
+- Sayım sürerken alttaki seçimler kilitlidir: cepteki dokunuş ayar değiştirmesin.
+
+### Sahne
+- `components/rekat/RekatSahnesi.tsx`; kareler 3B rehberin kişisinden (hareketin 146-194. kareleri, `assets/rekat/kalkis.webp` 7×7) ve ayakta duruştan (`durus.webp`). Örnek girişte ve titreşim seçilince bir kez oynar. Kare sayfası açıkken ~16 MB tutar, yalnız örnek oynarken bağlıdır.
+- Gerçek sayımda kişi ayakta durur: sayaç duruşu ekrana iletmez, uydurma hareket gösterme.
+- Hareket kaydı CC BY 4.0'dır; atfı Hakkında sayfasındadır, kaldırma (nöbetçi `HakkindaSayfasi.test.tsx`).
+
 ## Kendiliğinden başlama
-- `core/rekat/aliskanlik.ts`: vakit başına son 14 günde ≥5 kayıt ve orta %60'ın yayılımı ≤20 dk ise pencere açılır; yoksa hiç açılmaz (tahmin yok). Pencere 24-40 dk'dır, cuma öğlesinde ve özel günde kurulmaz.
+- `core/rekat/aliskanlik.ts`: vakit başına son 14 günde ≥5 kayıt ve orta %60'ın yayılımı ≤20 dk ise pencere açılır; yoksa kendiliğinden açılmaz (tahmin yok). Kişi vakti elle açarsa seçtiği dakikanın çevresinde açılır (`VARSAYILAN_OTO_DK`). Pencere 24-40 dk'dır, cuma öğlesinde ve özel günde kurulmaz.
 - Android'de her an yalnız sıradaki pencerenin TAM alarmı kuruludur (arka planda ön plan servisi başlatma hakkı yalnız ondadır). Telefonda pencere yakınlık algılayıcısıyla (cepte mi) beklenir; namaza durulmadan 50 Hz ölçüm açılmaz.
 - Açılmış pencerenin kaydı (`son_acilan`) cihaz saati geri alınınca ileride kalabilir; `RekatDeposu.sonAcilan` onu siler, yoksa sonraki pencereler sessizce atlanırdı.
 - iPhone arka planda kendiliğinden başlatamaz: aynı pencereye bildirim kurulur (en çok 3; `rekat_hatirlat_…`), dokununca sayfa açılıp sayma başlar. Sayfanın `basla` parametresi yalnız boolean `true` ile çalışır (dış bağlantı dizedir, sayma başlatamaz).

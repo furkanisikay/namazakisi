@@ -36,6 +36,8 @@ export const AYARLAR_EKRANLARI = [
   'NamazRehberi',
   // Cepteki telefonun (ya da saatin) rekât sayması
   'RekatAyarlari',
+  // Rekât saymanın vakit vakit seçimleri
+  'RekatAyrinti',
   'Yardim',
   'Camilerim',
   'KonumAyarlari',

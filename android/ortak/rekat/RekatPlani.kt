@@ -3,6 +3,7 @@ package com.furkanisikay.namazakisi.ortak.rekat
 import org.json.JSONObject
 import java.util.Calendar
 import java.util.GregorianCalendar
+import kotlin.math.abs
 
 /**
  * JS'in yazdığı rekât planı (`src/core/rekat/rekatPlani.ts`): seçimler, kendiliğinden izleme
@@ -14,11 +15,13 @@ class RekatPlani private constructor(private val o: JSONObject) {
 
     /** Kendiliğinden izleme bu cihazda mı: `telefon` | `saat`. */
     val cihaz: String get() = o.optString("cihaz", "telefon")
-    val oto: Boolean get() = o.optBoolean("oto")
-    val sunnet: Boolean get() = o.optBoolean("sunnet")
-    val yanilinca: Boolean get() = o.optBoolean("yanilinca")
-    private val seferi get() = o.optBoolean("seferi")
-    private val cuma get() = o.optBoolean("cuma", true)
+    val guc: TitresimGucu get() = TitresimGucu.coz(o.optString("guc"))
+    /** Tam sayılan namaz da kendiliğinden işaretlenmez, sorulur. */
+    val sor: Boolean get() = o.optBoolean("sor")
+
+    private fun vakitPlani(vakit: String) = o.optJSONObject("v")?.optJSONObject(vakit)
+    /** Bu vakitte her rekâtta değil, yalnız fazla rekâtta titrer. */
+    fun yanilinca(vakit: String): Boolean = vakitPlani(vakit)?.optBoolean("y") ?: false
 
     val pencereler: List<Pencere> by lazy {
         val d = o.optJSONArray("pencereler") ?: return@lazy emptyList()
@@ -31,11 +34,20 @@ class RekatPlani private constructor(private val o: JSONObject) {
 
     /** Bu cihazda açılacak ilk pencere; açılmış olanlar ([sonAcilan]) yinelenmez. */
     fun siradaki(cihaz: String, simdi: Long, sonAcilan: Long): Pencere? =
-        if (!oto || this.cihaz != cihaz) null
+        if (this.cihaz != cihaz) null
         else pencereler.firstOrNull { it.bitis - simdi > EN_KISA_KALAN_MS && it.baslangic > sonAcilan }
 
-    fun bolumler(tarih: String, vakit: String): List<NamazBolumu> =
-        RekatOturumu.bolumler(vakit, sunnet, seferi, cuma && vakit == "ogle" && cumaGunuMu(tarih))
+    fun bekler(cihaz: String, tarih: String, vakit: String): Boolean =
+        this.cihaz == cihaz && pencereler.any { it.tarih == tarih && it.vakit == vakit }
+
+    /** Kılınış sırasıyla sayılacaklar; farz artı, öbürleri eksi yazılıdır (`[-4, 4, -2]`). */
+    fun bolumler(tarih: String, vakit: String): List<NamazBolumu> {
+        val v = vakitPlani(vakit) ?: return emptyList()
+        val d = (if (cumaGunuMu(tarih)) v.optJSONArray("c") else null) ?: v.optJSONArray("b") ?: return emptyList()
+        return (0 until d.length()).map { d.optInt(it) }.filter { it != 0 }.map { NamazBolumu(abs(it), it > 0) }
+    }
+
+    fun farzRekati(tarih: String, vakit: String): Int = bolumler(tarih, vakit).firstOrNull { it.farz }?.rekat ?: 0
 
     /** Metin planda yoksa boş döner; `{n}` ve `{vakit}` doldurulur. */
     fun metin(anahtar: String, vakit: String = "", n: Int = 0): String =
@@ -43,10 +55,10 @@ class RekatPlani private constructor(private val o: JSONObject) {
             .replace("{vakit}", o.optJSONObject("vakit")?.optString(vakit) ?: "")
             .replace("{n}", yerelRakam(n))
 
-    /** Gelinen rekât; sünnetler de sayılıyorsa başında hangi namaz olduğu yazar ("Farz: 2. rekât"). */
+    /** Gelinen rekât; vakitte başka namaz da sayılıyorsa başında hangi namaz olduğu yazar ("Farz: 2. rekât"). */
     fun sayimMetni(vakit: String, rekat: Int, beklenen: Int, farz: Boolean): String {
         // Farz dışında üç rekâtlı tek namaz vitirdir.
-        val ad = if (sunnet) metin(if (farz) "farz" else if (beklenen == 3) "vitir" else "sunnet") else ""
+        val ad = if ((vakitPlani(vakit)?.optJSONArray("b")?.length() ?: 0) > 1) metin(if (farz) "farz" else if (beklenen == 3) "vitir" else "sunnet") else ""
         return (if (ad.isEmpty()) "" else "$ad: ") + metin("rekat", vakit, rekat)
     }
 

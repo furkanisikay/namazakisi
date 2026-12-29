@@ -3,6 +3,17 @@ package com.furkanisikay.namazakisi.ortak.rekat
 /** Sayılacak bir namaz: [farz] tamamlanınca vakit "Kıldım" olur. */
 data class NamazBolumu(val rekat: Int, val farz: Boolean)
 
+/** Kısa vuruşun süresi ve genliği (1..255; -1 cihazın kendi genliği). */
+enum class TitresimGucu(val kisaMs: Long, val genlik: Int) {
+    HAFIF(140, 110),
+    ORTA(220, -1),
+    GUCLU(320, 255);
+
+    companion object {
+        fun coz(ad: String?) = entries.firstOrNull { it.name.equals(ad, ignoreCase = true) } ?: ORTA
+    }
+}
+
 /** Oturumun sonu: ne işaretlenir, kişiye ne sorulur. */
 enum class OturumSonu {
     /** Farz tamam (Kıldım zaten verildi) ya da sayılacak bir şey kalmadı. */
@@ -204,29 +215,11 @@ class RekatOturumu(
         private const val ILK_KIYAM_SN = 60.0
 
         /** Bekle, titre, bekle, titre… (ms). Sayı kadar kısa; bitiş tek uzun; fazla üç uzun. */
-        fun desen(titresim: Int): LongArray = when {
-            titresim > 0 -> LongArray(titresim * 2) { if (it == 0) 0L else if (it % 2 == 1) 220L else 230L }
+        fun desen(titresim: Int, guc: TitresimGucu = TitresimGucu.ORTA): LongArray = when {
+            titresim > 0 -> LongArray(titresim * 2) { if (it == 0) 0L else if (it % 2 == 1) guc.kisaMs else 230L }
             titresim == BITTI -> longArrayOf(0, 800)
             titresim == FAZLA -> longArrayOf(0, 600, 250, 600, 250, 600)
             else -> longArrayOf()
-        }
-
-        /**
-         * Vaktin kılınış sırası. Sünnetler kapalıysa yalnız farz; yolcu farzı iki rekât kılar
-         * (sabah ve akşam değişmez), sünnetler o hâlde sayılmaz.
-         */
-        fun bolumler(vakit: String, sunnetler: Boolean, seferi: Boolean, cuma: Boolean): List<NamazBolumu> {
-            val farz = when (vakit) { "imsak" -> 2; "aksam" -> 3; "ogle" -> if (cuma) 2 else 4; "ikindi", "yatsi" -> 4; else -> return emptyList() }
-            val f = NamazBolumu(if (seferi && farz == 4) 2 else farz, true)
-            if (!sunnetler || seferi) return listOf(f)
-            fun s(n: Int) = NamazBolumu(n, false)
-            return when (vakit) {
-                "imsak" -> listOf(s(2), f)
-                "ogle" -> if (cuma) listOf(s(4), f, s(4)) else listOf(s(4), f, s(2))
-                "ikindi" -> listOf(s(4), f)
-                "aksam" -> listOf(f, s(2))
-                else -> listOf(s(4), f, s(2), s(3))
-            }
         }
     }
 }

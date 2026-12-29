@@ -7,12 +7,11 @@ import { cumaMi } from '../cami/vakitGirisleri';
 import { bicim, metin, aktifRakamSistemi } from '../dil/aktifDil';
 import { rakamlariCevir } from '../dil/rakam';
 import type { KildimIzDefteri } from '../kildim/kildimIzi';
-import type { VakitAdi } from '../types';
 import { gunEkle } from '../utils/TarihYardimcisi';
-import { aliskanligiBul, aliskanlikPenceresi, type Aliskanlik, type VakitAraligi } from './aliskanlik';
-import type { RekatAyarlari } from './rekatAyarlari';
+import { aliskanligiBul, aliskanlikDakikasi, aliskanlikPenceresi, type Aliskanlik, type VakitAraligi } from './aliskanlik';
+import { etkinVakitAyari, VAKIT_NAMAZLARI, type RekatAyarlari, type RekatVakti } from './rekatAyarlari';
 
-export type RekatVakti = Exclude<VakitAdi, 'gunes'>;
+export type { RekatVakti } from './rekatAyarlari';
 export const REKAT_VAKITLERI: readonly (readonly [RekatVakti, NamazAdi])[] = [
     ['imsak', NamazAdi.Sabah],
     ['ogle', NamazAdi.Ogle],
@@ -24,21 +23,35 @@ export const REKAT_VAKITLERI: readonly (readonly [RekatVakti, NamazAdi])[] = [
 /** Uygulama hiç açılmasa da izleme bu kadar gün sürer; arka plan turu her gün ileri taşır. */
 export const REKAT_PLAN_GUN = 7;
 
+/** Saati kişi seçtiyse pencere bu kadar önce açılır, bu kadar sonra kapanır. */
+const SECILEN_SAAT_YARI_DK = 15;
+
 export interface RekatPenceresi {
     t: string;
     v: RekatVakti;
     b: number;
     s: number;
+    /** Kişinin saati: iPhone bu anda hatırlatır, ekran bunu yazar. */
+    o: number;
+}
+
+/** Bir vakitte sayılacaklar: kılınış sırasıyla rekâtlar, farz artı, öbürleri eksi (`[-4, 4, -2]`). */
+export interface RekatVakitPlani {
+    b: number[];
+    /** Cuma günü `b` yerine geçer (yalnız öğlede). */
+    c?: number[];
+    /** Yalnız fazla rekâtta titrer. */
+    y?: true;
 }
 
 export interface RekatPlani {
     cihaz: RekatAyarlari['cihaz'];
-    oto: boolean;
-    sunnet: boolean;
-    yanilinca: boolean;
-    seferi: boolean;
-    cuma: boolean;
+    guc: RekatAyarlari['guc'];
+    /** Tam sayılan namaz da sorulur. */
+    sor: boolean;
+    /** Kendiliğinden başlama; hiçbiri yoksa kapalıdır. */
     pencereler: RekatPenceresi[];
+    v: Record<RekatVakti, RekatVakitPlani>;
     /** Yerel rakamın sıfırı; Batı rakamında yazılmaz. */
     sifir?: string;
     m: Record<string, string>;
@@ -71,23 +84,39 @@ export function aliskanliklar(g: Pick<RekatPlanGirdisi, 'izler' | 'bugun' | 'ara
 }
 
 export function rekatPencereleri(g: RekatPlanGirdisi): RekatPenceresi[] {
-    if (!g.ayarlar.oto) return [];
-    const a = aliskanliklar(g);
+    const { ayarlar } = g;
+    if (!ayarlar.oto && !Object.values(ayarlar.vakitler).some((v) => v?.oto)) return [];
+    const bilinen = aliskanliklar(g);
+    const a: typeof bilinen = {};
+    for (const [v] of REKAT_VAKITLERI) {
+        const e = etkinVakitAyari(ayarlar, v, !!bilinen[v]);
+        if (e.oto) a[v] = e.dk === undefined ? bilinen[v] : { tur: 'giris', ortancaDk: e.dk, yariDk: SECILEN_SAAT_YARI_DK };
+    }
     const sonuc: RekatPenceresi[] = [];
     // Dün: gece yarısından sonra süren yatsı düne aittir.
     for (let i = -1; i < REKAT_PLAN_GUN; i++) {
         const t = gunEkle(g.bugun, i);
         if (g.gunAtlanirMi(t)) continue;
         for (const [v] of REKAT_VAKITLERI) {
-            // Cuma öğlesinde kişi hutbededir; izleme boşuna açık kalır.
-            const al = v === 'ogle' && cumaMi(t) ? undefined : a[v];
+            // Cuma namazında kişi hutbededir; izleme boşuna açık kalır.
+            const al = v === 'ogle' && ayarlar.cuma && cumaMi(t) ? undefined : a[v];
             const aralik = al && g.aralik(t, v);
             const p = al && aralik && aliskanlikPenceresi(al, t, aralik);
             // Geçmiş pencereyi native eler; burada elense yük her vakitte değişip saate yeniden giderdi.
-            if (p) sonuc.push({ t, v, b: p.giris, s: p.cikis });
+            if (p) sonuc.push({ t, v, b: p.giris, s: p.cikis, o: aralik.giris + aliskanlikDakikasi(al, t, aralik.giris) * 60_000 });
         }
     }
     return sonuc;
+}
+
+/** Yolcu dört rekâtlı farzı iki kılar; sünnetler o hâlde sayılmaz. */
+function vakitPlani(a: RekatAyarlari, vakit: RekatVakti, seferi: boolean): RekatVakitPlani {
+    const e = etkinVakitAyari(a, vakit, false);
+    const sirala = (cuma: boolean) =>
+        VAKIT_NAMAZLARI[vakit]
+            .filter(([ad]) => (seferi ? ad === 'farz' : e.sayilir(ad)))
+            .map(([ad, n]) => (ad === 'farz' ? ((cuma || seferi) && n === 4 ? 2 : n) : -(cuma ? 4 : n)));
+    return { b: sirala(false), ...(vakit === 'ogle' && a.cuma && { c: sirala(true) }), ...(e.yanilinca && { y: true as const }) };
 }
 
 export function rekatPlaniOlustur(g: RekatPlanGirdisi): RekatPlani {
@@ -95,15 +124,14 @@ export function rekatPlaniOlustur(g: RekatPlanGirdisi): RekatPlani {
     const { sayfa } = rehber;
     const kildim = vakit.eylem.kildim;
     const sifir = rakamlariCevir('0', aktifRakamSistemi());
-    const { oto, cihaz, sunnet, yanilinca, cuma } = g.ayarlar;
+    const { cihaz, guc, sor } = g.ayarlar;
+    const seferi = g.yolculukta && g.ayarlar.seferi;
     return {
         cihaz,
-        oto,
-        sunnet,
-        yanilinca,
-        seferi: g.yolculukta && g.ayarlar.seferi,
-        cuma,
+        guc,
+        sor,
         pencereler: rekatPencereleri(g),
+        v: Object.fromEntries(REKAT_VAKITLERI.map(([v]) => [v, vakitPlani(g.ayarlar, v, seferi)])) as RekatPlani['v'],
         ...(sifir === '0' ? {} : { sifir }),
         // Adlar Kotlin ve Swift'le sözleşmedir; `{n}` ve `{vakit}` native'de dolar.
         m: {
@@ -114,12 +142,12 @@ export function rekatPlaniOlustur(g: RekatPlanGirdisi): RekatPlani {
             tekbir: r.bekliyor,
             kilitlendi: r.kilit,
             sor: bicim(r.sor, { kildim }),
+            sorTamam: bicim(r.sorTamam, { kildim }),
             rekat: sayfa.rekat,
             farz: sayfa.bolum.farz,
             sunnet: sayfa.bolum.sunnet,
             vitir: kaza.adlar.vitir,
-            fazla: `{vakit}: ${sayfa.rekatSayi}`,
-            yarim: `{vakit}: ${sayfa.rekatSayi}`,
+            soru: `{vakit}: ${sayfa.rekatSayi}`,
             durdur: r.durdur,
             kildim,
         },

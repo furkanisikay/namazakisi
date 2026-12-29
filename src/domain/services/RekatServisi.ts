@@ -16,14 +16,15 @@ import {
     aliskanliklar,
     REKAT_BILDIRIM_TIPI,
     REKAT_HATIRLATMA_ONEKI,
+    REKAT_VAKITLERI,
     rekatHatirlatmaKimligi,
     rekatPlaniOlustur,
     type RekatPlani,
     type RekatPlanGirdisi,
     type RekatVakti,
 } from '../../core/rekat/rekatPlani';
-import type { RekatAyarlari } from '../../core/rekat/rekatAyarlari';
-import type { VakitAraligi } from '../../core/rekat/aliskanlik';
+import type { RekatAyarlari, TitresimGucu } from '../../core/rekat/rekatAyarlari';
+import { aliskanlikDakikasi, type VakitAraligi } from '../../core/rekat/aliskanlik';
 import { seferilikDurumunuHesapla } from '../../core/seferilik/seferilikKarari';
 import { bugunuAl, gunEkle } from '../../core/utils/TarihYardimcisi';
 import { Logger } from '../../core/utils/Logger';
@@ -40,9 +41,11 @@ export interface RekatDurumu {
     farz: boolean;
 }
 
-/** Eksik ya da fazla sayılan namazın sorusu. */
+/** Eksik ya da fazla sayılan (kişi istediyse her) namazın sorusu. */
 export interface RekatSorusu {
     rekat: number;
+    /** Sayım tamdı. */
+    tam?: boolean;
     tarih: string;
     vakit: RekatVakti;
 }
@@ -60,7 +63,10 @@ interface AndroidKoprusu {
     basla(): Promise<boolean>;
     durdur(): Promise<void>;
     durum(): Promise<unknown>;
+    /** Soruyu ve son sonucu kaldırır. */
     soruyuKapat(): Promise<void>;
+    /** Seçilen titreşimi bir kez hissettirir. */
+    dene(titresim: number, guc: TitresimGucu): Promise<void>;
 }
 
 interface RekatKoprusu extends Omit<AndroidKoprusu, 'durum'> {
@@ -86,6 +92,7 @@ function androidKoprusu(): RekatKoprusu | null {
         durum: async () => yukle(await m.durum()),
         dinle: (fn) => DeviceEventEmitter.addListener('RekatDurumu', (y: unknown) => fn(yukle(y))),
         soruyuKapat: () => m.soruyuKapat(),
+        dene: (n, guc) => m.dene(n, guc),
     };
 }
 
@@ -103,6 +110,7 @@ function iosKoprusu(): RekatKoprusu | null {
             durum: async () => yukle(await m.rekatDurum()),
             dinle: (fn) => m.addListener('onRekat', (y) => fn(yukle(y))),
             soruyuKapat: () => m.rekatSoruyuKapat(),
+            dene: (n, guc) => m.rekatDene(n, guc),
         };
     } catch {
         return null;
@@ -167,7 +175,7 @@ export async function rekatPlaniniHazirla(k: NafileKoordinat | null | undefined)
 /** Bekleyen bildirim sınırı (64) muhafızındır; tur her açılışta ve vakitte yinelenir. */
 const HATIRLATMA_SAYISI = 3;
 
-/** iPhone: alışılan saatten biraz önce "Rekât say" hatırlatması; dokununca sayma başlar. */
+/** iPhone: alışılan (ya da seçilen) saatte "Rekât say" hatırlatması; dokununca sayma başlar. */
 async function hatirlatmalariKur(plan: RekatPlani): Promise<void> {
     const N = require('expo-notifications') as typeof import('expo-notifications');
     const eski = (await N.getAllScheduledNotificationsAsync()).map((b) => b.identifier).filter((id) => id.startsWith(REKAT_HATIRLATMA_ONEKI));
@@ -176,15 +184,14 @@ async function hatirlatmalariKur(plan: RekatPlani): Promise<void> {
     const { yakinKilinanlariOku } = require('./TakvimCakismaServisi') as typeof import('./TakvimCakismaServisi');
     const kilinan = await yakinKilinanlariOku();
     const siradaki = plan.pencereler
-        .map((p) => ({ ...p, an: p.b + (p.s - p.b) / 4 }))
-        .filter((p) => p.an > Date.now() && !kilinan[p.t]?.includes(p.v))
-        .sort((a, b) => a.an - b.an)
+        .filter((p) => p.o > Date.now() && !kilinan[p.t]?.includes(p.v))
+        .sort((a, b) => a.o - b.o)
         .slice(0, HATIRLATMA_SAYISI);
     for (const p of siradaki) {
         await N.scheduleNotificationAsync({
             identifier: rekatHatirlatmaKimligi(p.t, p.v),
             content: { title: `${plan.m.say}: ${plan.vakit[p.v]}`, body: plan.m.cebe, sound: true, data: { tip: REKAT_BILDIRIM_TIPI } },
-            trigger: { type: N.SchedulableTriggerInputTypes.DATE, date: p.an },
+            trigger: { type: N.SchedulableTriggerInputTypes.DATE, date: p.o },
         });
     }
 }
@@ -202,10 +209,29 @@ export async function rekatPlaniniTazele(k: NafileKoordinat | null | undefined):
     }
 }
 
-/** Alışkanlığı bilinen vakitler (ekran: "hangi vakitlerde kendiliğinden başlar"). */
-export async function bilinenVakitler(k: NafileKoordinat): Promise<RekatVakti[]> {
-    const izler = await kildimIzleriniOku();
-    return Object.keys(aliskanliklar({ izler, bugun: bugunuAl(), aralik: aralikOkuyucu(k) })) as RekatVakti[];
+/** Vaktin bugünkü başlangıcı ve öğrenilen kılma dakikası. */
+export interface VakitSaati {
+    /** Bugün vakit girişi (epoch ms). */
+    giris: number;
+    /** Vaktin süresi (dk). */
+    sureDk: number;
+    /** Alıştığı saat, girişten kaç dakika sonra; bilinmiyorsa yok. */
+    ogrenilenDk?: number;
+}
+
+/** Ekran: vakitler bugün kaçta giriyor, kişi hangisinde ne zaman kılıyor. */
+export async function vakitSaatleri(k: NafileKoordinat): Promise<Partial<Record<RekatVakti, VakitSaati>>> {
+    const [izler, bugun, aralik] = [await kildimIzleriniOku(), bugunuAl(), aralikOkuyucu(k)];
+    const bilinen = aliskanliklar({ izler, bugun, aralik });
+    return Object.fromEntries(
+        REKAT_VAKITLERI.flatMap(([v]) => {
+            const a = aralik(bugun, v);
+            if (!a) return [];
+            const p = bilinen[v];
+            const saat: VakitSaati = { giris: a.giris, sureDk: Math.floor((a.cikis - a.giris) / 60_000) };
+            return [[v, p ? { ...saat, ogrenilenDk: aliskanlikDakikasi(p, bugun, a.giris) } : saat]];
+        })
+    );
 }
 
 /** Seçimi kaydeder, planı telefona ve saate yeniden verir. */
@@ -217,6 +243,9 @@ export async function rekatAyariniDegistir(degisim: Partial<RekatAyarlari>, k: N
     return yeni;
 }
 
+/** Native `RekatOturumu.FAZLA`. */
+export const FAZLA_REKAT = -2;
+
 export const RekatSayaci = {
     yetenek: async (): Promise<{ sayar: boolean; yakinlik: boolean }> => (await kopru()?.yetenek()) ?? { sayar: false, yakinlik: false },
     /** `false`: kılınacak vakit yok ya da konum seçilmemiş. */
@@ -227,6 +256,8 @@ export const RekatSayaci = {
     durdur: async (): Promise<void> => kopru()?.durdur(),
     durum: async (): Promise<RekatYuku> => (await kopru()?.durum()) ?? { durum: null, soru: null },
     soruyuKapat: async (): Promise<void> => kopru()?.soruyuKapat(),
+    /** @param titresim rekât sayısı; `FAZLA_REKAT` üç uzun titrer. */
+    dene: async (titresim: number, guc: TitresimGucu): Promise<void> => kopru()?.dene(titresim, guc),
     dinle: (fn: (y: RekatYuku) => void): (() => void) => {
         const a = kopru()?.dinle(fn);
         return () => a?.remove();

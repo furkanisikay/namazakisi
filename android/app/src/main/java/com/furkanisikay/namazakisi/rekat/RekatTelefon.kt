@@ -32,6 +32,7 @@ import com.furkanisikay.namazakisi.ortak.rekat.RekatOlcer
 import com.furkanisikay.namazakisi.ortak.rekat.RekatServisi
 import com.furkanisikay.namazakisi.ortak.rekat.RekatUygulamasi
 import com.furkanisikay.namazakisi.ortak.rekat.SayacYeri
+import com.furkanisikay.namazakisi.ortak.rekat.TitresimGucu
 import com.furkanisikay.namazakisi.widget.WidgetGuncelleyici
 import com.furkanisikay.namazakisi.widget.WidgetVeriDeposu
 
@@ -66,6 +67,13 @@ object RekatTelefon : RekatUygulamasi {
         KildimKuyrugu.jsUyandir(c)
     }
 
+    /** Kişi soruyu cevapladı ya da işareti geri aldı. */
+    fun sonucuKaldir(c: Context) {
+        kabul = null
+        RekatServisi.soruyuKapat(c)
+        durumDegisti(c)
+    }
+
     override fun acilis(c: Context): Intent =
         Intent(c, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP)
 
@@ -86,13 +94,13 @@ object RekatTelefon : RekatUygulamasi {
     fun yuk(c: Context): WritableMap = Arguments.createMap().apply {
         putMap("durum", haritala(RekatServisi.durum))
         RekatDeposu.soru(c)?.takeIf { !kilindiMi(c, it.tarih, it.vakit) }?.let {
-            putMap("soru", Arguments.createMap().apply { putInt("rekat", it.rekat); putString("tarih", it.tarih); putString("vakit", it.vakit) })
+            putMap("soru", Arguments.createMap().apply { putInt("rekat", it.rekat); putString("tarih", it.tarih); putString("vakit", it.vakit); putBoolean("tam", it.tam) })
         }
         kabul?.takeIf { System.currentTimeMillis() - it.first < 1_800_000 }?.let { (_, tarih, vakit) ->
             putMap("kabul", Arguments.createMap().apply {
                 putString("tarih", tarih)
                 putString("vakit", vakit)
-                putInt("rekat", RekatDeposu.plan(c)?.bolumler(tarih, vakit)?.firstOrNull { it.farz }?.rekat ?: 0)
+                putInt("rekat", RekatDeposu.plan(c)?.farzRekati(tarih, vakit) ?: 0)
             })
         }
     }
@@ -180,8 +188,14 @@ class RekatModulu(private val rc: ReactApplicationContext) : ReactContextBaseJav
 
     @ReactMethod
     fun soruyuKapat(p: Promise) {
-        RekatServisi.soruyuKapat(rc)
-        RekatTelefon.durumDegisti(rc)
+        RekatTelefon.sonucuKaldir(rc)
+        p.resolve(null)
+    }
+
+    /** Ayar ekranı: seçilen titreşimi bir kez hissettirir. */
+    @ReactMethod
+    fun dene(titresim: Double, guc: String, p: Promise) {
+        RekatOlcer.titret(rc, titresim.toInt(), TitresimGucu.coz(guc))
         p.resolve(null)
     }
 

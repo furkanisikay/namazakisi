@@ -80,7 +80,7 @@ final class RekatTelefon: NSObject {
         durduBildiriminiKaldir()
         sonAn = 0
         let yakinlik = yakinlikVar
-        oturum = RekatOturumu(bolumler: bolumler, yer: .cep, yalnizYanilinca: plan.yanilinca, yakinlikVar: yakinlik)
+        oturum = RekatOturumu(bolumler: bolumler, yer: .cep, yalnizYanilinca: plan.yanilinca(kayit), yakinlikVar: yakinlik)
 
         UIApplication.shared.isIdleTimerDisabled = true
         UIDevice.current.isProximityMonitoringEnabled = yakinlik
@@ -145,9 +145,11 @@ final class RekatTelefon: NSObject {
     }
 
     private func isle(_ c: OturumCiktisi, _ o: RekatOturumu, sorma: Bool = false) {
-        if c.titresim != 0 { titret(c.titresim) }
+        if c.titresim != 0 { titret(c.titresim, plan?.titresimGucu ?? .orta) }
         let simdi = SiriDeposu.simdiMs()
-        if c.farzTamam {
+        if c.farzTamam, plan?.tamdaSor == true {
+            soruYaz(plan?.farzRekati(tarih: tarih, vakit: vakit) ?? 0, tam: true)
+        } else if c.farzTamam {
             kabul = (Date(), tarih, vakit)
             SiriDeposu.varsayilan.kildimEkle(
                 tarih: tarih, vakit: vakit, kaynak: SiriDeposu.rekatTelefonKaynagi, simdiMs: simdi,
@@ -155,10 +157,15 @@ final class RekatTelefon: NSObject {
         }
         guard let son = c.son else { haberVer(); return }
         if !sorma, son == .yarim || son == .fazla {
-            soru = ["tur": son.rawValue, "rekat": o.rekat, "tarih": tarih, "vakit": vakit, "an": Date().timeIntervalSince1970]
+            soruYaz(o.rekat, tam: false)
         }
         // Son titresim bitmeden motor kapanmasin.
         kapat(gecikme: c.titresim == 0 ? 0 : 2.5)
+    }
+
+    /// `tam`: sayim eksiksizdi, kisi sorulmasini istedi.
+    private func soruYaz(_ rekat: Int, tam: Bool) {
+        soru = ["rekat": rekat, "tarih": tarih, "vakit": vakit, "tam": tam, "an": Date().timeIntervalSince1970]
     }
 
     func durdur() {
@@ -222,13 +229,14 @@ final class RekatTelefon: NSObject {
         if let soru, let t = soru["tarih"] as? String, let v = soru["vakit"] as? String,
            SiriDeposu.varsayilan.kilinanlar()[t]?.contains(v == "imsak" ? "sabah" : v) != true { y["soru"] = soru }
         if let kabul, Date().timeIntervalSince(kabul.an) < 1800 {
-            let farz = plan?.bolumler(tarih: kabul.tarih, vakit: kabul.vakit).first { $0.farz }?.rekat ?? 0
+            let farz = plan?.farzRekati(tarih: kabul.tarih, vakit: kabul.vakit) ?? 0
             y["kabul"] = ["tarih": kabul.tarih, "vakit": kabul.vakit, "rekat": farz] as [String: Any]
         }
         return y
     }
 
-    func soruyuKapat() { soru = nil; durduBildiriminiKaldir(); haberVer() }
+    /// Kisi soruyu cevapladi ya da isareti geri aldi.
+    func soruyuKapat() { soru = nil; kabul = nil; durduBildiriminiKaldir(); haberVer() }
 
     private func durduBildiriminiKaldir() {
         UNUserNotificationCenter.current().removeDeliveredNotifications(withIdentifiers: ["rekat_durdu"])
@@ -247,12 +255,27 @@ final class RekatTelefon: NSObject {
         motor = m
     }
 
-    private func titret(_ n: Int) {
-        let desen = RekatOturumu.desen(n)
+    private var denemeNo = 0
+
+    /// Ayar ekrani: secilen titresimi bir kez hissettirir.
+    func dene(_ n: Int, guc: String) {
+        if motor == nil { motoruKur() }
+        titret(n, TitresimGucu(rawValue: guc) ?? .orta)
+        denemeNo += 1
+        let no = denemeNo
+        DispatchQueue.main.asyncAfter(deadline: .now() + 3.5) { [weak self] in
+            guard let self, self.denemeNo == no, self.oturum == nil else { return }
+            self.motor?.stop()
+            self.motor = nil
+        }
+    }
+
+    private func titret(_ n: Int, _ guc: TitresimGucu) {
+        let desen = RekatOturumu.desen(n, guc: guc)
         if UIApplication.shared.applicationState != .background, let motor {
             let olaylar = desen.map {
                 CHHapticEvent(eventType: .hapticContinuous, parameters: [
-                    CHHapticEventParameter(parameterID: .hapticIntensity, value: 1),
+                    CHHapticEventParameter(parameterID: .hapticIntensity, value: guc.siddet),
                     CHHapticEventParameter(parameterID: .hapticSharpness, value: 0.5),
                 ], relativeTime: $0.an, duration: $0.sure)
             }

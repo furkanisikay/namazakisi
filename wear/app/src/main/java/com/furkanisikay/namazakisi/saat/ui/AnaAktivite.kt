@@ -248,7 +248,7 @@ class AnaAktivite : ComponentActivity() {
                     istekSuruyor = istekSuruyor,
                     rekatMetni = rekatMetni,
                     rekatSuruyor = rekatDurumu != null,
-                    rekatSorusu = soru?.let { s -> rekatPlani?.let { it.metin("yarim", s.vakit, s.rekat) to it.metin("sor") } },
+                    rekatSorusu = soru?.let { s -> rekatPlani?.let { it.metin("soru", s.vakit, s.rekat) to it.metin(if (s.tam) "sorTamam" else "sor") } },
                     onRekatCevap = { kildi ->
                         RekatServisi.soruyuKapat(this@AnaAktivite)
                         SaatRekat.durumDegisti(this@AnaAktivite)

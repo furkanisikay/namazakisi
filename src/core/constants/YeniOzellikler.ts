@@ -105,7 +105,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
         detaylar: [
             'Dilerseniz yalnız fazla rekâtta titresin; diğer rekâtlarda sessiz kalır',
             'Alıştığınız namaz saatini öğrenir: vakti gelince saymaya hazır olur ya da size hatırlatır',
-            'Sünnetleri de kılıyorsanız söyleyin, sırayla sayar',
+            'Her vakit ayrı ayarlanır: hangi sünnetler sayılsın, ne zaman titresin, kendiliğinden başlasın mı',
             'Bildirim panelindeki kısayollardan tek dokunuşla başlatabilirsiniz',
         ],
     },

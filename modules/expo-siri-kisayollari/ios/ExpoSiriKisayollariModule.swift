@@ -49,6 +49,7 @@ public class ExpoSiriKisayollariModule: Module {
         AsyncFunction("rekatBasla") { () -> Bool in return RekatTelefon.paylasilan.basla() }.runOnQueue(.main)
         AsyncFunction("rekatDurdur") { RekatTelefon.paylasilan.durdur() }.runOnQueue(.main)
         AsyncFunction("rekatDurum") { () -> [String: Any] in return RekatTelefon.paylasilan.yuk() }.runOnQueue(.main)
+        AsyncFunction("rekatDene") { (titresim: Int, guc: String) in RekatTelefon.paylasilan.dene(titresim, guc: guc) }.runOnQueue(.main)
         AsyncFunction("rekatSoruyuKapat") { RekatTelefon.paylasilan.soruyuKapat() }.runOnQueue(.main)
 
         // Intent uygulama ACIKKEN calisirsa (ayni surec) JS hemen haberdar olur;

@@ -29,6 +29,7 @@ class RekatOlcer(
     context: Context,
     private val oturum: RekatOturumu,
     private val yer: SayacYeri,
+    private val guc: TitresimGucu,
     private val cikti: (OturumCiktisi) -> Unit,
 ) : SensorEventListener2 {
     private enum class Kip { KAPALI, YAKINLIK, BEKLETMELI, CANLI }
@@ -93,7 +94,7 @@ class RekatOlcer(
     }
 
     private fun ver(c: OturumCiktisi) {
-        if (c.titresim != 0) titret(app, RekatOturumu.desen(c.titresim))
+        if (c.titresim != 0) titret(app, c.titresim, guc)
         cikti(c)
     }
 
@@ -166,16 +167,20 @@ class RekatOlcer(
 
         /** Alarm kullanımıyla titrer: sessizde ve Rahatsız Etmeyin'de de hissedilir, ses çıkarmaz. */
         @Suppress("DEPRECATION")
-        fun titret(context: Context, desen: LongArray) {
+        fun titret(context: Context, titresim: Int, guc: TitresimGucu) {
+            val desen = RekatOturumu.desen(titresim, guc)
             val v = context.getSystemService(Context.VIBRATOR_SERVICE) as? Vibrator ?: return
             val ses = AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_ALARM).build()
             try {
+                fun dalga() =
+                    if (guc.genlik > 0 && v.hasAmplitudeControl()) VibrationEffect.createWaveform(desen, IntArray(desen.size) { if (it % 2 == 1) guc.genlik else 0 }, -1)
+                    else VibrationEffect.createWaveform(desen, -1)
                 when {
                     Build.VERSION.SDK_INT >= 33 -> v.vibrate(
-                        VibrationEffect.createWaveform(desen, -1),
+                        dalga(),
                         VibrationAttributes.createForUsage(VibrationAttributes.USAGE_ALARM),
                     )
-                    Build.VERSION.SDK_INT >= 26 -> v.vibrate(VibrationEffect.createWaveform(desen, -1), ses)
+                    Build.VERSION.SDK_INT >= 26 -> v.vibrate(dalga(), ses)
                     else -> v.vibrate(desen, -1, ses)
                 }
             } catch (e: Exception) {

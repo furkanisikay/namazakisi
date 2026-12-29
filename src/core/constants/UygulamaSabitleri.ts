@@ -537,3 +537,8 @@ export const BILDIRIM_SABITLERI = {
   },
 } as const;
 
+/** 3B rehber ve rekât sahnesindeki hareketin kaynağı (CC BY 4.0, atıf zorunlu). */
+export const HAREKET_KAYDI = {
+  AD: 'İzmir Yüksek Teknoloji Enstitüsü Biyomekanik Laboratuvarı, TÜBİTAK Aperta (CC BY 4.0)', // dil-haric: kaynağın özel adı
+  ADRES: 'https://doi.org/10.48623/APERTA.252060',
+} as const;

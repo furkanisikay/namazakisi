@@ -3,14 +3,16 @@
  * yüklenir: native köprüler Ayarlar yığınını açan testlere sızmasın (`useSaatAyarlari` dersi).
  */
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { AppState, Platform } from 'react-native';
+import { Platform } from 'react-native';
 import { LocalRekatAyarlariServisi } from '../../data/local/LocalRekatAyarlariServisi';
 import { koordinatGecerliMi } from '../../core/nafile/gunVakitleri';
-import type { RekatAyarlari } from '../../core/rekat/rekatAyarlari';
-import type { RekatVakti } from '../../core/rekat/rekatPlani';
-import type { RekatYuku } from '../../domain/services/RekatServisi';
+import { rekatAyarlariniNormalize, type RekatAyarlari } from '../../core/rekat/rekatAyarlari';
+import { REKAT_VAKITLERI } from '../../core/rekat/rekatPlani';
+import type { RekatYuku, vakitSaatleri } from '../../domain/services/RekatServisi';
 import { Logger } from '../../core/utils/Logger';
-import { useAppSelector } from '../store/hooks';
+import { useAppDispatch, useAppSelector } from '../store/hooks';
+import { namazDurumunuDegistir } from '../store/namazSlice';
+import { useEkranCanli } from '../components/hareket/dongu';
 
 const servis = () => require('../../domain/services/RekatServisi') as typeof import('../../domain/services/RekatServisi');
 const bildirim = () =>
@@ -19,7 +21,8 @@ const bildirim = () =>
 interface Ortam {
     ayarlar: RekatAyarlari;
     sayar: boolean;
-    bilinen: RekatVakti[];
+    /** Konum yoksa boş. */
+    saatler: Awaited<ReturnType<typeof vakitSaatleri>>;
     yolculukta: boolean;
     saatVar: boolean;
 }
@@ -28,10 +31,14 @@ export function useRekatSayma() {
     const koordinatlar = useAppSelector((s) => s.konum.koordinatlar);
     const [ortam, setOrtam] = useState<Ortam | null>(null);
     const [yuk, setYuk] = useState<RekatYuku>({ durum: null, soru: null });
+    const canli = useEkranCanli();
+    const dispatch = useAppDispatch();
     const k = useRef(koordinatlar);
     k.current = koordinatlar;
 
+    // Ayrıntılı ayarlardan ya da arka plandan dönünce yeniden okunur; uyurken biten sayımın olayı kaçmış olabilir.
     useEffect(() => {
+        if (!canli) return;
         let iptal = false;
         const s = servis();
         const tazele = () => {
@@ -42,30 +49,27 @@ export function useRekatSayma() {
         (async () => {
             const konumVar = koordinatGecerliMi(koordinatlar);
             const { alaniOku } = require('../../domain/services/CihazDurumOkuyucu') as typeof import('../../domain/services/CihazDurumOkuyucu');
-            const [ayarlar, yetenek, bilinen, yolculukta, saat] = await Promise.all([
+            const [ayarlar, yetenek, saatler, yolculukta, saat] = await Promise.all([
                 LocalRekatAyarlariServisi.oku(),
                 s.RekatSayaci.yetenek().catch(() => ({ sayar: false })),
-                konumVar ? s.bilinenVakitler(koordinatlar).catch(() => []) : [],
+                konumVar ? s.vakitSaatleri(koordinatlar).catch(() => ({})) : {},
                 konumVar ? s.yolculuktaMi(koordinatlar).catch(() => false) : false,
                 alaniOku('esliSaat'),
             ]);
-            if (!iptal) setOrtam({ ayarlar, sayar: yetenek.sayar, bilinen, yolculukta, saatVar: saat === 'esli' });
+            if (!iptal) setOrtam({ ayarlar, sayar: yetenek.sayar, saatler, yolculukta, saatVar: saat === 'esli' });
         })().catch((e) => Logger.warn('useRekatSayma', 'Rekat sayma okunamadi', e));
         tazele();
         const birak = s.RekatSayaci.dinle((y) => !iptal && setYuk(y));
-        // Uygulama uyurken biten sayımın olayı kaçmış olabilir.
-        const on = AppState.addEventListener('change', (d) => d === 'active' && tazele());
         return () => {
             iptal = true;
             birak();
-            on.remove();
         };
-    }, [koordinatlar]);
+    }, [koordinatlar, canli]);
 
     const guncelle = useCallback(async (degisim: Partial<RekatAyarlari>) => {
-        setOrtam((o) => o && { ...o, ayarlar: { ...o.ayarlar, ...degisim } });
+        setOrtam((o) => o && { ...o, ayarlar: rekatAyarlariniNormalize({ ...o.ayarlar, ...degisim }) });
         // iPhone'da "kendiliğinden" bir hatırlatmadır, bildirim izni ister.
-        if (Platform.OS === 'ios' && degisim.oto) await bildirim().izinIste();
+        if (Platform.OS === 'ios' && (degisim.oto || Object.values(degisim.vakitler ?? {}).some((v) => v.oto))) await bildirim().izinIste();
         await servis().rekatAyariniDegistir(degisim, k.current);
     }, []);
 
@@ -79,5 +83,17 @@ export function useRekatSayma() {
         await soruyuKapat();
     }, [soru, soruyuKapat]);
 
-    return { ortam, konumVar: koordinatGecerliMi(koordinatlar), durum: yuk.durum, soru, kabul: yuk.kabul, guncelle, basla, durdur, soruKildim, soruyuKapat };
+    const { kabul } = yuk;
+    const geriAl = useCallback(async () => {
+        if (!kabul) return;
+        const namazAdi = REKAT_VAKITLERI.find(([v]) => v === kabul.vakit)![1];
+        await dispatch(namazDurumunuDegistir({ tarih: kabul.tarih, namazAdi, tamamlandi: false })).unwrap();
+        await soruyuKapat();
+    }, [kabul, soruyuKapat, dispatch]);
+    const dene = useCallback((yanilinca: boolean, guc: RekatAyarlari['guc']) => {
+        const s = servis();
+        void s.RekatSayaci.dene(yanilinca ? s.FAZLA_REKAT : 2, guc).catch(() => undefined);
+    }, []);
+
+    return { ortam, konumVar: koordinatGecerliMi(koordinatlar), durum: yuk.durum, soru, kabul, guncelle, dene, geriAl, basla, durdur, soruKildim, soruyuKapat };
 }

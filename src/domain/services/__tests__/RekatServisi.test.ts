@@ -5,7 +5,7 @@ import { DEPOLAMA_ANAHTARLARI, NamazAdi } from '../../../core/constants/Uygulama
 import { gunVakitleriniHesapla } from '../../../core/nafile/gunVakitleri';
 import type { RekatPlani } from '../../../core/rekat/rekatPlani';
 import { bugunuAl, gunEkle } from '../../../core/utils/TarihYardimcisi';
-import { appleWatchSayarMi, bilinenVakitler, rekatAyariniDegistir, rekatPlaniniHazirla, rekatPlaniniTazele, RekatSayaci } from '../RekatServisi';
+import { appleWatchSayarMi, rekatAyariniDegistir, rekatPlaniniHazirla, rekatPlaniniTazele, RekatSayaci, vakitSaatleri } from '../RekatServisi';
 
 let mockIos: Record<string, jest.Mock> | null = null;
 let mockIzler: object = {};
@@ -31,6 +31,7 @@ const kopruKur = () => ({
     durdur: jest.fn().mockResolvedValue(undefined),
     durum: jest.fn().mockResolvedValue({ durum: DURUM }),
     soruyuKapat: jest.fn().mockResolvedValue(undefined),
+    dene: jest.fn().mockResolvedValue(undefined),
 });
 const iosKur = () => ({
     rekatYetenek: jest.fn().mockResolvedValue({ sayar: true, yakinlik: true }),
@@ -39,6 +40,7 @@ const iosKur = () => ({
     rekatDurdur: jest.fn().mockResolvedValue(undefined),
     rekatDurum: jest.fn().mockResolvedValue({ durum: DURUM }),
     rekatSoruyuKapat: jest.fn().mockResolvedValue(undefined),
+    rekatDene: jest.fn().mockResolvedValue(undefined),
     addListener: jest.fn(() => ({ remove: jest.fn() })),
 });
 
@@ -83,7 +85,10 @@ describe('plan', () => {
         expect(await rekatPlaniniHazirla(K)).toBeNull();
     });
     test('düzenli kişide beş vakit de bilinir ve pencereler vaktin içindedir', async () => {
-        expect((await bilinenVakitler(K)).sort()).toEqual(['aksam', 'ikindi', 'imsak', 'ogle', 'yatsi']);
+        const saatler = await vakitSaatleri(K);
+        expect(Object.keys(saatler)).toEqual(['imsak', 'ogle', 'ikindi', 'aksam', 'yatsi']);
+        // Vakit günden güne kayar; öğrenilen dakika bir iki dakika oynayabilir.
+        for (const s of Object.values(saatler)) expect(Math.abs(s.ogrenilenDk! - 20)).toBeLessThanOrEqual(6);
         await AsyncStorage.setItem(DEPOLAMA_ANAHTARLARI.REKAT_AYARLARI, '{"oto":true}');
         const plan = (await rekatPlaniniHazirla(K))!;
         expect(plan.pencereler.length).toBeGreaterThan(0);
@@ -103,7 +108,7 @@ describe('Android', () => {
         const m = (NativeModules.RekatSayimi = kopruKur());
         expect(await rekatAyariniDegistir({ oto: true }, K)).toMatchObject({ oto: true });
         const plan = JSON.parse(m.planYaz.mock.calls[0][0]) as RekatPlani;
-        expect(plan.oto).toBe(true);
+        expect(plan.pencereler.length).toBeGreaterThan(0);
         expect(mockSaateGonder).toHaveBeenCalledTimes(1);
         // Hatırlatma yalnız iPhone'dadır.
         expect(Notifications.scheduleNotificationAsync).not.toHaveBeenCalled();

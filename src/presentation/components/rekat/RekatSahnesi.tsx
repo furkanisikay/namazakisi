@@ -1,146 +1,261 @@
 /**
- * Rekât sayma sahnesi: seccadesinde duran kişi, cebindeki telefon ve titreşim halkaları.
- * Altındaki dört kutu kuralı sözsüz anlatır: birinci rekâtta bir, ikincide iki… titreşim.
+ * Rekât sayma sahnesi: 3B rehberin kişisi, cebindeki telefon ve o anki sayı.
  *
- * Sayım yokken sahne sırayla dört rekâtı oynatır; sürerken geçilenler dolar, gelinen çerçevelenir;
- * bitince kılınan farzın kutuları yanık durur.
- * Döngü kapısı `hareket/dongu.ts`; yalnız ölçek/opaklık, native sürücü. Dinlenme pozu eksiksiz.
+ * Boştayken girişte ve titreşim seçilince BİR KEZ kısa örnek oynar (secdeden kalkar, sayı artar, telefon
+ * titrer), sonra tek cümleyle durur. Gerçek sayımda kişi ayakta durur: hangi duruşta olduğu ekrana gelmez.
+ * Hareket kapısı `hareket/dongu.ts`; yalnız dönüşüm/opaklık, native sürücü. Kare sayfası (~16 MB açık
+ * bellek) yalnız örnek oynarken bağlıdır. Kareler: `docs/ajan/rekat-sayma.md > Sahne`.
  */
 import * as React from 'react';
-import { Animated, Easing, Text, View } from 'react-native';
-import Svg, { Circle, Ellipse, Path, Rect } from 'react-native-svg';
+import { Animated, Easing, Image, PixelRatio, StyleSheet, Text, View } from 'react-native';
+import FontAwesome5 from '@expo/vector-icons/FontAwesome5';
+import { LinearGradient } from 'expo-linear-gradient';
 import { useRenkler } from '../../../core/theme';
-import { useDonguAcik, useDonguAnimasyonu } from '../hareket/dongu';
+import { useMetin } from '../../hooks/useMetin';
+import { useDonguAcik } from '../hareket/dongu';
+import { EGRI } from '../hareket/sureler';
 
-const G = 200;
-const Y = 176;
-/** Telefonun (cebin) sahnedeki ortası. */
-const CEP = { x: 118, y: 104 };
-const HALKA = 64;
-const KUTULAR = [1, 2, 3, 4] as const;
+const px = PixelRatio.roundToNearestPixel;
+/** Kişinin kutusu; kare oranı 280:291. */
+const G = px(212);
+const Y = px(220);
+const SUTUN = 7;
+const SON_KARE = 48;
+const KARE_MS = 30;
+/** Kalkış boyunca cebin yeri (kutunun oranı) ve telefonun eğimi. */
+const ANLAR = [0, 12, 24, 36, SON_KARE];
+const CEP_X = [0.4029, 0.4448, 0.5419, 0.664, 0.6702];
+const CEP_Y = [0.6967, 0.6814, 0.6998, 0.4815, 0.4571];
+const kareler = Array.from({ length: SON_KARE + 1 }, (_, i) => i);
+/** Native sürücüde kare atlatma: aralık boyunca sabit, sınırda sıçrar. */
+const basamak = (deger: Animated.Value, yer: (i: number) => number) =>
+    deger.interpolate({
+        inputRange: kareler.flatMap((i) => [i, i + 0.999]),
+        outputRange: kareler.flatMap((i) => [yer(i), yer(i)]),
+        extrapolate: 'clamp',
+    });
 
 export interface RekatSahnesiProps {
-    /** Süren sayımda gelinen rekât; sayım yoksa null. */
-    rekat: number | null;
-    /** Namazın rekât sayısı (sayım sürerken). */
-    beklenen?: number;
-    /** Az önce kılınan farzın rekât sayısı: kutuları yanık durur, sahne oynamaz. */
-    sonuc?: number;
+    /** Süren sayım; `rekat: null` namaza durulması bekleniyor. */
+    sayim?: { rekat: number | null; beklenen: number; /** Hangi namaz (sünnetler de sayılıyorsa). */ ad?: string } | null;
+    /** Yalnız fazla rekâtta titrer. */
+    yanilinca: boolean;
+    /** Boştayken ve beklerken yazan cümle. */
+    yazi: string;
+    /** Biten sayım: işaretlendi (`tik`) ya da soruluyor. */
+    sonuc?: { baslik: string; alt?: string; tik: boolean };
+    /** Arttıkça örnek yeniden oynar ve `onTitre` çağrılır (kişi titreşimi seçti). */
+    oyun?: number;
+    onTitre?: () => void;
 }
 
-export const RekatSahnesi: React.FC<RekatSahnesiProps> = ({ rekat, beklenen = 4, sonuc }) => {
+type Ornek = 'yukle' | 'once' | 'sonra' | null;
+
+export const RekatSahnesi: React.FC<RekatSahnesiProps> = ({ sayim, yanilinca, yazi, sonuc, oyun = 0, onTitre }) => {
     const renkler = useRenkler();
-    const acik = useDonguAcik() && rekat === null && !sonuc;
-    const halka = React.useRef(new Animated.Value(0.5)).current;
-    const kutu = React.useRef(KUTULAR.map(() => new Animated.Value(1))).current;
+    const m = useMetin().rekat;
+    const acik = useDonguAcik();
+    const [ornek, setOrnek] = React.useState<Ornek>(null);
+    const [yanan, setYanan] = React.useState(0);
+    const kare = React.useRef(new Animated.Value(SON_KARE)).current;
+    const halka = React.useRef(new Animated.Value(1)).current;
+    const oynanan = React.useRef(-1);
+    const titreRef = React.useRef(onTitre);
+    titreRef.current = onTitre;
 
-    useDonguAnimasyonu(
-        acik,
-        () => {
-            const titre = () =>
-                Animated.sequence([
-                    Animated.timing(halka, { toValue: 0, duration: 1, useNativeDriver: true }),
-                    Animated.timing(halka, { toValue: 1, duration: 420, easing: Easing.out(Easing.quad), useNativeDriver: true }),
-                ]);
-            const yak = (i: number, deger: number, sure: number) =>
-                Animated.timing(kutu[i], { toValue: deger, duration: sure, useNativeDriver: true });
-            return Animated.sequence([
-                Animated.parallel(KUTULAR.map((_, i) => yak(i, 0.3, 240))),
-                ...KUTULAR.map((n, i) =>
-                    Animated.sequence([yak(i, 1, 160), ...Array.from({ length: n }, titre), Animated.delay(620)])
-                ),
-                Animated.delay(900),
-            ]);
-        },
-        () => {
-            halka.setValue(0.5);
-            kutu.forEach((k) => k.setValue(1));
+    const bos = !sayim && !sonuc;
+    React.useEffect(() => {
+        if (oynanan.current === oyun) return;
+        if (!bos || !acik) {
+            // Hareket azaltılmışsa seçilen titreşim yine hissedilir.
+            if (oyun > 0) titreRef.current?.();
+            if (oyun > 0 || !bos) oynanan.current = oyun;
+            return;
         }
-    );
+        oynanan.current = oyun;
+        setYanan(0);
+        setOrnek('yukle');
+    }, [acik, bos, oyun]);
+    React.useEffect(() => {
+        if (acik && bos) return;
+        kare.stopAnimation();
+        setOrnek(null);
+    }, [acik, bos, kare]);
 
-    const { birincil, metinIkincil, arkaplan, sinir } = renkler;
-    const kutular = rekat === null ? KUTULAR.slice(0, sonuc || 4) : KUTULAR.slice(0, Math.max(1, Math.min(4, Math.max(beklenen, rekat))));
+    const oyna = () => {
+        kare.setValue(0);
+        setOrnek('once');
+        Animated.sequence([
+            Animated.delay(350),
+            Animated.timing(kare, { toValue: SON_KARE, duration: SON_KARE * KARE_MS, easing: Easing.linear, useNativeDriver: true }),
+        ]).start(({ finished }) => {
+            if (!finished) return;
+            setOrnek('sonra');
+            if (oynanan.current > 0) titreRef.current?.();
+        });
+    };
+
+    // Örnekte 1'den 2'ye, fazla kipinde 4'ten 5'e kalkar.
+    const ilk = yanilinca ? 4 : 1;
+    const sayi = sayim ? sayim.rekat : ornek === 'once' ? ilk : ornek === 'sonra' ? ilk + 1 : null;
+    const fazla = sayi !== null && sayi > (sayim ? sayim.beklenen : 4);
+    const cizgi = sayi === null ? 0 : fazla ? 2 : yanilinca ? 0 : sayi;
+    const titrer = cizgi > 0 && ornek !== 'once';
+    const renk = fazla ? renkler.durum.tehlike : renkler.birincil;
+
+    React.useEffect(() => {
+        if (!titrer) return;
+        if (!acik) return setYanan(cizgi);
+        let dur = false;
+        const vur = (j: number) => {
+            if (dur) return;
+            if (j === cizgi) {
+                if (ornek === 'sonra') son = setTimeout(() => setOrnek(null), 1100);
+                return;
+            }
+            setYanan(j + 1);
+            halka.setValue(0);
+            Animated.timing(halka, { toValue: 1, duration: fazla ? 620 : 340, easing: EGRI.giris, useNativeDriver: true }).start(
+                ({ finished }) => finished && vur(j + 1)
+            );
+        };
+        let son: ReturnType<typeof setTimeout> | undefined;
+        setYanan(0);
+        vur(0);
+        return () => {
+            dur = true;
+            clearTimeout(son);
+            halka.stopAnimation();
+            halka.setValue(1);
+        };
+    }, [titrer, cizgi, sayi, fazla, acik, ornek, halka]);
+
+    const oynuyor = ornek === 'once';
+    const cep = {
+        transform: [
+            { translateX: kare.interpolate({ inputRange: ANLAR, outputRange: CEP_X.map((x) => x * G) }) },
+            { translateY: kare.interpolate({ inputRange: ANLAR, outputRange: CEP_Y.map((y) => y * Y) }) },
+        ],
+    };
+    const egim = kare.interpolate({
+        inputRange: [0, 5.5, 11, 16.5, 22, SON_KARE],
+        outputRange: ['-105deg', '-89deg', '-52deg', '-16deg', '0deg', '0deg'],
+    });
+    const ust = sayim?.ad ?? sonuc?.baslik ?? (ornek === 'once' || ornek === 'sonra' ? m.ornek : undefined);
 
     return (
-        <View importantForAccessibility="no-hide-descendants" accessibilityElementsHidden style={{ alignItems: 'center' }}>
-            <View style={{ width: G, height: Y }}>
-                <Svg width={G} height={Y} viewBox={`0 0 ${G} ${Y}`}>
-                    {/* Mihrap */}
-                    <Path d="M38 160V74C38 40 72 22 100 8c28 14 62 32 62 66v86z" fill={birincil} opacity={0.1} />
-                    <Path d="M38 160V74C38 40 72 22 100 8c28 14 62 32 62 66v86" fill="none" stroke={birincil} strokeWidth={2} opacity={0.35} />
-                    {/* Seccade */}
-                    <Ellipse cx={100} cy={161} rx={76} ry={10} fill={birincil} opacity={0.3} />
-                    <Ellipse cx={100} cy={161} rx={60} ry={6.5} fill="none" stroke={birincil} strokeWidth={1.5} opacity={0.6} />
-                    {/* Ayaklar */}
-                    <Path d="M84 160v-7a7 7 0 0 1 14 0v7zM102 160v-7a7 7 0 0 1 14 0v7z" fill="#D9A47C" />
-                    {/* Pantolon */}
-                    <Path d="M80 96h40l-3 56h-14l-3-38-3 38H83z" fill="#4A5568" />
-                    {/* Gömlek */}
-                    <Path d="M100 48c14 0 24 6 26 18l3 34c0 3-2 5-5 5H76c-3 0-5-2-5-5l3-34c2-12 12-18 26-18z" fill="#F7F3EA" stroke="#D8D0BF" strokeWidth={1.2} />
-                    {/* Bağlı eller */}
-                    <Path d="M76 66c-4 10-3 17 4 20l22 1M124 66c4 10 3 15-4 18l-22 1" fill="none" stroke="#D8D0BF" strokeWidth={9} strokeLinecap="round" />
-                    <Rect x={88} y={79} width={24} height={11} rx={5.5} fill="#D9A47C" />
-                    {/* Baş, sakal, takke */}
-                    <Path d="M94 40h12v10a6 6 0 0 1-12 0z" fill="#C98F66" />
-                    <Circle cx={100} cy={32} r={13} fill="#D9A47C" />
-                    <Path d="M87 33c0 10 5 14 13 14s13-4 13-14c-3 5-7 6-13 6s-10-1-13-6z" fill="#3B2F2A" />
-                    <Path d="M87 29c0-9 5-14 13-14s13 5 13 14c-8-3-18-3-26 0z" fill="#FFFFFF" stroke="#D8D0BF" strokeWidth={1.2} />
-                    {/* Cepteki telefon */}
-                    <Rect x={CEP.x - 7} y={CEP.y - 3} width={14} height={24} rx={3} fill={birincil} stroke="#FFFFFF" strokeWidth={1.5} />
-                </Svg>
-                {[1, 0.62].map((boy) => (
-                    <Animated.View
-                        key={boy}
-                        style={{
-                            position: 'absolute',
-                            left: CEP.x - (HALKA * boy) / 2,
-                            top: CEP.y + 9 - (HALKA * boy) / 2,
-                            width: HALKA * boy,
-                            height: HALKA * boy,
-                            borderRadius: HALKA,
-                            borderWidth: 2.5,
-                            borderColor: birincil,
-                            opacity: halka.interpolate({ inputRange: [0, 0.2, 1], outputRange: [0, 0.9, 0.15] }),
-                            transform: [{ scale: halka.interpolate({ inputRange: [0, 1], outputRange: [0.5, 1.15] }) }],
-                        }}
-                    />
-                ))}
-            </View>
-            <View style={{ flexDirection: 'row', marginTop: 10 }}>
-                {kutular.map((n, i) => {
-                    const simdiki = rekat === null || n === Math.min(rekat, 4);
-                    // Geçilen rekâtlar dolu kalır, yalnız gelinenin çerçevesi yanar.
-                    const yanik = simdiki || n < (rekat ?? 0);
-                    return (
-                        <Animated.View
-                            key={n}
-                            testID={`rekat-kutu-${n}`}
+        <LinearGradient colors={[renkler.birincil + '12', renkler.birincil + '33']} style={styles.pano}>
+            <View importantForAccessibility="no-hide-descendants" accessibilityElementsHidden style={styles.kisi}>
+                <Image
+                    source={require('../../../../assets/rekat/durus.webp')}
+                    style={{ width: G, height: Y, opacity: oynuyor ? 0 : 1 }}
+                    fadeDuration={0}
+                />
+                {ornek ? (
+                    <View style={[StyleSheet.absoluteFill, { overflow: 'hidden', opacity: oynuyor ? 1 : 0 }]}>
+                        <Animated.Image
+                            testID="rekat-kareler"
+                            source={require('../../../../assets/rekat/kalkis.webp')}
+                            onLoad={oyna}
+                            fadeDuration={0}
                             style={{
-                                width: 56,
-                                marginHorizontal: 5,
-                                paddingVertical: 7,
-                                borderRadius: 14,
-                                alignItems: 'center',
-                                backgroundColor: yanik ? birincil + '20' : arkaplan,
-                                borderWidth: 1,
-                                borderColor: simdiki ? birincil : sinir,
-                                // Hep bağlı kalır: sabit 1'e geçince native sürücünün son solukluğu ekranda kalıyordu.
-                                opacity: kutu[i],
+                                width: G * SUTUN,
+                                height: Y * SUTUN,
+                                transform: [
+                                    { translateX: basamak(kare, (i) => -(i % SUTUN) * G) },
+                                    { translateY: basamak(kare, (i) => -Math.floor(i / SUTUN) * Y) },
+                                ],
                             }}
-                        >
-                            <Text style={{ fontSize: 16, fontWeight: '700', color: yanik ? renkler.metin : metinIkincil }}>{n}</Text>
-                            <View style={{ flexDirection: 'row', marginTop: 4 }}>
-                                {Array.from({ length: n }, (_, j) => (
-                                    <View
-                                        key={j}
-                                        style={{ width: 6, height: 6, borderRadius: 3, marginHorizontal: 1.5, backgroundColor: yanik ? birincil : metinIkincil }}
-                                    />
-                                ))}
-                            </View>
-                        </Animated.View>
-                    );
-                })}
+                        />
+                    </View>
+                ) : null}
+                <Animated.View style={[styles.cep, cep]}>
+                    {[36, 55].map((boy) => (
+                        <Animated.View
+                            key={boy}
+                            style={{
+                                position: 'absolute',
+                                left: -boy / 2,
+                                top: -boy / 2,
+                                width: boy,
+                                height: boy,
+                                borderRadius: boy,
+                                borderWidth: 2,
+                                borderColor: renk,
+                                opacity: halka.interpolate({ inputRange: [0, 0.2, 1], outputRange: [0, 1, 0] }),
+                                transform: [{ scale: halka.interpolate({ inputRange: [0, 1], outputRange: [0.35, 1.25] }) }],
+                            }}
+                        />
+                    ))}
+                    <Animated.View style={[styles.telefon, { backgroundColor: renk, transform: [{ rotate: egim }] }]} />
+                </Animated.View>
             </View>
-        </View>
+
+            <View style={styles.yan} accessibilityLiveRegion={sayim || sonuc ? 'polite' : 'none'}>
+                {ust ? (
+                    <Text style={[styles.ust, { color: renkler.metin }]} maxFontSizeMultiplier={1.3}>
+                        {ust}
+                    </Text>
+                ) : null}
+                {sonuc ? (
+                    <>
+                        <FontAwesome5 name={sonuc.tik ? 'check' : 'question'} size={52} color={renkler.birincil} solid style={{ marginVertical: 12 }} />
+                        <Text style={[styles.yazi, { color: renkler.metin }]} maxFontSizeMultiplier={1.3}>
+                            {sonuc.alt}
+                        </Text>
+                    </>
+                ) : sayi === null ? (
+                    <Text style={[styles.yazi, { color: renkler.metin }]} maxFontSizeMultiplier={1.3}>
+                        {yazi}
+                    </Text>
+                ) : (
+                    <>
+                        <Sayi key={sayi} n={sayi} renk={fazla ? renk : renkler.metin} acik={acik} />
+                        <View style={styles.cizgiler}>
+                            {Array.from({ length: cizgi }, (_, j) => (
+                                <View
+                                    key={j}
+                                    testID={j < yanan ? 'rekat-titresim-yanik' : 'rekat-titresim'}
+                                    style={{ width: fazla ? 20 : 6, height: 18, borderRadius: 4, backgroundColor: renk, opacity: j < yanan ? 1 : 0.28 }}
+                                />
+                            ))}
+                        </View>
+                    </>
+                )}
+            </View>
+        </LinearGradient>
     );
 };
+
+/** Sayı değişince alttan yerine oturur. */
+const Sayi: React.FC<{ n: number; renk: string; acik: boolean }> = ({ n, renk, acik }) => {
+    const giris = React.useRef(new Animated.Value(acik ? 0 : 1)).current;
+    React.useEffect(() => {
+        Animated.timing(giris, { toValue: 1, duration: 260, easing: EGRI.giris, useNativeDriver: true }).start();
+    }, [giris]);
+    return (
+        <Animated.Text
+            testID="rekat-sayi"
+            maxFontSizeMultiplier={1.1}
+            style={[
+                styles.sayi,
+                { color: renk, opacity: giris, transform: [{ translateY: giris.interpolate({ inputRange: [0, 1], outputRange: [10, 0] }) }] },
+            ]}
+        >
+            {n}
+        </Animated.Text>
+    );
+};
+
+const styles = StyleSheet.create({
+    pano: { height: 206, borderRadius: 16, overflow: 'hidden', flexDirection: 'row' },
+    // Resim aynalanmaz: cebin yeri sağdan sola dillerde de sol kenardan ölçülür.
+    kisi: { direction: 'ltr', width: G, height: Y, marginStart: -8, marginEnd: -36 },
+    cep: { position: 'absolute', left: 0, top: 0, width: 0, height: 0 },
+    telefon: { position: 'absolute', left: -5, top: -9.5, width: 10, height: 19, borderRadius: 2, borderWidth: 1, borderColor: '#FFFFFF' },
+    yan: { flex: 1, alignItems: 'center', justifyContent: 'center', paddingEnd: 12 },
+    ust: { fontSize: 17, fontWeight: '700', textAlign: 'center' },
+    yazi: { fontSize: 15, lineHeight: 21, fontWeight: '600', textAlign: 'center' },
+    sayi: { fontSize: 88, lineHeight: 96, fontWeight: '800', fontVariant: ['tabular-nums'] },
+    cizgiler: { flexDirection: 'row', gap: 6, height: 20, alignItems: 'center' },
+});
