@@ -136,13 +136,14 @@ async function merkezdeAc(kalip) {
     return true;
 }
 
-/** Bildirim seridi dusene kadar bakar. */
-async function bildirimiBekle(kalip, sureMs, ad) {
+/** Bildirim seridi dusene kadar bakar; `kareAdi` verilirse seridin goruldugu kare saklanir (serit 5 sn durur, yeniden cekilemez). */
+async function bildirimiBekle(kalip, sureMs, ad, kareAdi) {
     const son = Date.now() + sureMs;
     while (Date.now() < son) {
         const yer = yaziBul(kalip);
         if (yer) {
             console.log(`  bildirim dustu: ${ad} @ ${yer}`);
+            if (kareAdi) fs.copyFileSync(path.join(cikis, 'agac', 'yazi.png'), path.join(cikis, `${kareAdi}.png`));
             return yer;
         }
         await bekle(500);
@@ -247,18 +248,19 @@ async function sahurdaAc(dk) {
             const yuk = path.join(cikis, 'agac', `koc-${ad}.json`);
             fs.writeFileSync(yuk, JSON.stringify({ aps: { alert: { title, body }, sound: 'default' }, body: { tip: 'koc_oneri', ...veri } }));
             s.simctl('push', UDID || 'booted', BUNDLE, yuk);
-            const yer = await bildirimiBekle(new RegExp(title.replace('?', '\\?'), 'i'), 30000, `koc ${ad}`);
-            cek(`38-koc-${ad}-serit`);
+            const kalip = new RegExp(title.replace('?', '\\?'), 'i');
+            const yer = await bildirimiBekle(kalip, 30000, `koc ${ad}`, `38-koc-${ad}-serit`);
             if (yer) s.idb('ui', 'tap', ...yer);
             await bekle(9000);
+            // Serit dokunustan once kalktiysa ayni bildirime Bildirim Merkezi'nden basilir.
+            if (!bul(await agac(`koc-${ad}-pencere`), /koc-birincil/) && (await merkezdeAc(kalip))) await bekle(4000);
             cek(`38-koc-${ad}-pencere`);
         }
         // Yoklama gercektir: ogle 39 dk once giren yerde bildirim 42. dakikada duser.
         await temizAcilis('kocyoklama', ['--boylam', String(imsagaKalanYer(-39, 'dhuhr').lng)]);
         await bekle(5000);
         s.idb('ui', 'button', 'HOME');
-        await bildirimiBekle(/seni bekliyor/i, 6 * 60000, 'koc yoklama');
-        cek('38-koc-yoklama-serit');
+        await bildirimiBekle(/seni bekliyor/i, 6 * 60000, 'koc yoklama', '38-koc-yoklama-serit');
         await temizAcilis('kockutu', ['--boylam', '28.9784']);
         await ayarlaraGit();
         cek('38-koc-kutu');
