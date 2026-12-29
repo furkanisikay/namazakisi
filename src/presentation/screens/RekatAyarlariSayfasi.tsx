@@ -8,7 +8,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import FontAwesome5 from '@expo/vector-icons/FontAwesome5';
 import { useRenkler } from '../../core/theme';
 import { bicim } from '../../core/dil/aktifDil';
-import { etkinVakitAyari, type RekatVakti } from '../../core/rekat/rekatAyarlari';
+import { etkinVakitAyari, vakitFarki, type RekatVakti } from '../../core/rekat/rekatAyarlari';
 import { REKAT_VAKITLERI } from '../../core/rekat/rekatPlani';
 import { kabulCumlesi, kabulDuasi } from '../../core/samimiyet/kabulDuasi';
 import { useMetin } from '../hooks/useMetin';
@@ -65,7 +65,7 @@ export const RekatAyarlariSayfasi: React.FC<Ozellikler> = ({ route, navigation }
         return vakitler ? bicim(m.haric, { vakitler }) : undefined;
     };
     const baslayan = adlar((v) => etkin(v).oto);
-    const ayri = adlar((v) => !!ayarlar.vakitler[v]);
+    const ayri = adlar((v) => !!vakitFarki(ayarlar, v));
     const otoOzet = ayarlar.oto
         ? baslayan || bicim(m.otoYok, { kildim })
         : baslayan
@@ -162,7 +162,7 @@ export const RekatAyarlariSayfasi: React.FC<Ozellikler> = ({ route, navigation }
                             <AnahtarSatiri
                                 ikon="pray"
                                 baslik={m.sunnet}
-                                ozet={haric((v) => Object.keys(ayarlar.vakitler[v]?.ek ?? {}).length > 0)}
+                                ozet={haric((v) => !!vakitFarki(ayarlar, v)?.ek)}
                                 deger={ayarlar.sunnet}
                                 onDegistir={(sunnet) => void guncelle({ sunnet })}
                             />

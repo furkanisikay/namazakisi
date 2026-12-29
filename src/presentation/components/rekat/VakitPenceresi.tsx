@@ -9,6 +9,7 @@ import { saatMetni } from '../../../core/anaEkran/vakitAraligi';
 import { OKUNABILIR_MAKS_GENISLIK_DP } from '../../../core/utils/ekranSinifi';
 import {
     etkinVakitAyari,
+    vakitFarki,
     VAKIT_NAMAZLARI,
     VARSAYILAN_OTO_DK,
     type EkNamaz,
@@ -166,7 +167,7 @@ export const VakitPenceresi: React.FC<VakitPenceresiProps> = ({ vakit, ayarlar, 
                             ) : null}
                         </View>
 
-                        {ayarlar.vakitler[vakit] ? (
+                        {vakitFarki(ayarlar, vakit) ? (
                             <TouchableOpacity onPress={() => onDegistir(null)} activeOpacity={0.7} accessibilityRole="button" style={styles.ayni}>
                                 <Text style={{ fontSize: 15, fontWeight: '600', textAlign: 'center', color: renkler.metin }}>{m.ayni}</Text>
                             </TouchableOpacity>

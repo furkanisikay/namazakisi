@@ -20,7 +20,7 @@ Telefon cepte ya da saat bilekte: her rekâtta sayı kadar titreşim, namaz biti
 
 ## Ekran ve ayarlar
 - İki kat: ilk ekran (kaydırmasız: sahne + düğme, "Ne zaman titresin?", üç satır) hemen değiştirip çıkana, `RekatAyrinti` vakit vakit düzenleyene. İlk ekrana yeni seçim ekleme; vakte özgü ya da seyrek olan ayrıntıya gider.
-- **Vakitte yalnız dokunulan alan yazılır** (`vakitler[v]`), gerisi ilk ekranı izler; ilk ekranla eşitlenen alan `rekatAyarlariniNormalize`'da düşer (`oto` hariç: genel anahtar yalnız öğrenilmiş vakitte başlatır). "Ayrı" rozeti ve "İkindi hariç" bu kaydın varlığından gelir. Okuyan her yer `etkinVakitAyari` kullanır, ham alanı okumaz.
+- **Vakitte yalnız dokunulan alan yazılır** (`vakitler[v]`), gerisi ilk ekranı izler; dokunulan alan ilk ekranla eşitlenirse `vakitAyariniDegistir` siler. İlk ekran değişince silme: titreşimi deneyip geri dönen kişi vakte özel seçimini kaybeder. "Ayrı" rozeti ve "İkindi hariç" `vakitFarki`'ndan gelir, kaydın varlığından değil. Okuyan her yer `etkinVakitAyari` kullanır, ham alanı okumaz.
 - `sor`: tam sayım da işaretlenmez, sorulur (`soru.tam`); bu soruda "eksik olabilir" denmez.
 - Sayım sürerken alttaki seçimler kilitlidir: cepteki dokunuş ayar değiştirmesin.
 

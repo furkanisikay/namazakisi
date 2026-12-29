@@ -59,7 +59,7 @@ export const VARSAYILAN_OTO_DK = 20;
 
 const nesne = (h: unknown): Record<string, unknown> => (h && typeof h === 'object' ? (h as Record<string, unknown>) : {});
 
-/** Bozuk/eksik alan varsayılana düşer (asla fırlatmaz); ilk ekranla aynı olan vakit seçimi silinir. */
+/** Bozuk/eksik alan varsayılana düşer (asla fırlatmaz). */
 export function rekatAyarlariniNormalize(ham: unknown): RekatAyarlari {
     const o = nesne(ham);
     const v = VARSAYILAN_REKAT_AYARLARI;
@@ -78,13 +78,12 @@ export function rekatAyarlariniNormalize(ham: unknown): RekatAyarlari {
     for (const vakit of VAKITLER) {
         const h = nesne(nesne(o.vakitler)[vakit]);
         const s: VakitRekatAyari = {};
-        if (typeof h.yanilinca === 'boolean' && h.yanilinca !== a.yanilinca) s.yanilinca = h.yanilinca;
-        // `oto` ilk ekranla aynı görünse de kalır: genel anahtar yalnız öğrenilmiş vakitte başlatır.
-        if (typeof h.oto === 'boolean' && (h.oto || a.oto)) s.oto = h.oto;
+        if (typeof h.yanilinca === 'boolean') s.yanilinca = h.yanilinca;
+        if (typeof h.oto === 'boolean') s.oto = h.oto;
         if (typeof h.dk === 'number' && Number.isFinite(h.dk)) s.dk = Math.min(720, Math.max(0, Math.round(h.dk)));
         const ek = VAKIT_NAMAZLARI[vakit].flatMap(([ad]) => {
             const d = ad === 'farz' ? undefined : nesne(h.ek)[ad];
-            return typeof d === 'boolean' && d !== a.sunnet ? [[ad, d] as const] : [];
+            return typeof d === 'boolean' ? [[ad, d] as const] : [];
         });
         if (ek.length) s.ek = Object.fromEntries(ek);
         if (Object.keys(s).length) a.vakitler[vakit] = s;
@@ -111,8 +110,28 @@ export function etkinVakitAyari(a: RekatAyarlari, vakit: RekatVakti, ogrenildi: 
     };
 }
 
-/** Vaktin seçimini değiştirir; `null` vakti yeniden ilk ekrana bağlar. */
+/** Vaktin ilk ekrandan ayrılan seçimleri; ayrılan yoksa `undefined`. */
+export function vakitFarki(a: RekatAyarlari, vakit: RekatVakti): VakitRekatAyari | undefined {
+    const { yanilinca, oto, ek, ...kalan } = a.vakitler[vakit] ?? {};
+    const f: VakitRekatAyari = kalan;
+    if (yanilinca !== undefined && yanilinca !== a.yanilinca) f.yanilinca = yanilinca;
+    // Açık `oto` ilk ekranla aynı görünse de ayrıdır: genel anahtar yalnız öğrenilmiş vakitte başlatır.
+    if (oto || (oto === false && a.oto)) f.oto = oto;
+    const e = Object.entries(ek ?? {}).filter(([, d]) => d !== a.sunnet);
+    if (e.length) f.ek = Object.fromEntries(e);
+    return Object.keys(f).length ? f : undefined;
+}
+
+/**
+ * Vaktin seçimini değiştirir; `null` vakti yeniden ilk ekrana bağlar. Dokunulan alan ilk ekranla
+ * eşitlenirse silinir. İlk ekran değişince silinmez: kişi geri dönünce vaktin seçimi yerinde durur.
+ */
 export function vakitAyariniDegistir(a: RekatAyarlari, vakit: RekatVakti, d: VakitRekatAyari | null): RekatAyarlari['vakitler'] {
     const { [vakit]: eski, ...kalan } = a.vakitler;
-    return d ? { ...kalan, [vakit]: { ...eski, ...d, ...(d.ek && { ek: { ...eski?.ek, ...d.ek } }) } } : kalan;
+    if (!d) return kalan;
+    const yeni: VakitRekatAyari = { ...eski, ...d, ...(d.ek && { ek: { ...eski?.ek, ...d.ek } }) };
+    if (d.yanilinca === a.yanilinca) delete yeni.yanilinca;
+    if (d.oto === false && !a.oto) delete yeni.oto;
+    for (const ad of Object.keys(d.ek ?? {}) as EkNamaz[]) if (d.ek?.[ad] === a.sunnet) delete yeni.ek?.[ad];
+    return { ...kalan, [vakit]: yeni };
 }

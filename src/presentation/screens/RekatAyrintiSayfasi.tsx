@@ -5,7 +5,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRenkler } from '../../core/theme';
 import { bicim } from '../../core/dil/aktifDil';
 import { saatMetni } from '../../core/anaEkran/vakitAraligi';
-import { etkinVakitAyari, vakitAyariniDegistir, VAKIT_NAMAZLARI, VARSAYILAN_OTO_DK, type RekatVakti } from '../../core/rekat/rekatAyarlari';
+import { etkinVakitAyari, vakitAyariniDegistir, vakitFarki, VAKIT_NAMAZLARI, VARSAYILAN_OTO_DK, type RekatVakti } from '../../core/rekat/rekatAyarlari';
 import { useMetin } from '../hooks/useMetin';
 import { useRekatSayma } from '../hooks/useRekatSayma';
 import { VakitIkonu } from '../components/ortak/VakitIkonu';
@@ -49,7 +49,7 @@ export const RekatAyrintiSayfasi: React.FC = () => {
                             !e.oto ? m.siz : an ? bicim(ios ? m.hatirlatir : m.kendi, { saat: an }) : null,
                             e.yanilinca !== ayarlar.yanilinca ? (e.yanilinca ? m.fazla : m.her) : null,
                         ].filter((x): x is string => !!x);
-                        const ayri = !!ayarlar.vakitler[v];
+                        const ayri = !!vakitFarki(ayarlar, v);
                         return (
                             <TouchableOpacity
                                 key={v}

@@ -3,7 +3,7 @@ import type { KildimIzDefteri } from '../../kildim/kildimIzi';
 import { ISOTarihiDateNesnesiNeCevir, bugunuAl, gunEkle } from '../../utils/TarihYardimcisi';
 import { cumaMi } from '../../cami/vakitGirisleri';
 import { aliskanligiBul, type VakitAraligi } from '../aliskanlik';
-import { rekatAyarlariniNormalize, vakitAyariniDegistir, VARSAYILAN_REKAT_AYARLARI } from '../rekatAyarlari';
+import { rekatAyarlariniNormalize, vakitAyariniDegistir, vakitFarki, VARSAYILAN_REKAT_AYARLARI } from '../rekatAyarlari';
 import { rekatPencereleri, rekatPlaniOlustur, type RekatPlanGirdisi, type RekatVakti } from '../rekatPlani';
 
 const DK = 60_000;
@@ -122,15 +122,21 @@ describe('rekât planı', () => {
     });
     test('bozuk ayar varsayılana düşer', () => {
         expect(rekatAyarlariniNormalize('x')).toEqual(VARSAYILAN_REKAT_AYARLARI);
-        expect(rekatAyarlariniNormalize({ vakitler: { ogle: { dk: 'x', ek: 3, oto: false }, gunes: { oto: true } }, guc: 'cok' })).toEqual(VARSAYILAN_REKAT_AYARLARI);
+        expect(rekatAyarlariniNormalize({ vakitler: { ogle: { dk: 'x', ek: 3 }, gunes: { oto: true } }, guc: 'cok' })).toEqual(VARSAYILAN_REKAT_AYARLARI);
         expect(rekatAyarlariniNormalize({ oto: 1, cihaz: 'saat' })).toEqual({ ...VARSAYILAN_REKAT_AYARLARI, cihaz: 'saat' });
     });
-    test('ilk ekranla eşitlenen seçim silinir', () => {
+    test('dokunulan seçim ilk ekranla eşitlenince silinir, ilk ekran değişince silinmez', () => {
         const a = rekatAyarlariniNormalize({ vakitler: { ogle: { yanilinca: true, ek: { ilk: true, son: false } } } });
-        expect(a.vakitler).toEqual({ ogle: { yanilinca: true, ek: { ilk: true } } });
+        expect(vakitFarki(a, 'ogle')).toEqual({ yanilinca: true, ek: { ilk: true } });
         const degis = (d: Parameters<typeof vakitAyariniDegistir>[2]) => rekatAyarlariniNormalize({ ...a, vakitler: vakitAyariniDegistir(a, 'ogle', d) }).vakitler;
-        expect(degis({ ek: { ilk: false } })).toEqual({ ogle: { yanilinca: true } });
+        expect(degis({ ek: { ilk: false, son: false } })).toEqual({ ogle: { yanilinca: true } });
+        expect(degis({ yanilinca: false, oto: false })).toEqual({ ogle: { ek: { ilk: true, son: false } } });
         expect(degis(null)).toEqual({});
-        expect(rekatAyarlariniNormalize({ ...a, yanilinca: true, sunnet: true }).vakitler).toEqual({});
+        const genel = rekatAyarlariniNormalize({ ...a, yanilinca: true });
+        expect(vakitFarki(genel, 'ogle')).toEqual({ ek: { ilk: true } });
+        expect(vakitFarki(rekatAyarlariniNormalize({ ...genel, yanilinca: false }), 'ogle')).toEqual(vakitFarki(a, 'ogle'));
+        const kapali = rekatAyarlariniNormalize({ vakitler: { yatsi: { oto: false } } });
+        expect(vakitFarki(kapali, 'yatsi')).toBeUndefined();
+        expect(vakitFarki({ ...kapali, oto: true }, 'yatsi')).toEqual({ oto: false });
     });
 });
