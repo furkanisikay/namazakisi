@@ -46,6 +46,7 @@ import com.furkanisikay.namazakisi.saat.cekirdek.KalanSure
 import com.furkanisikay.namazakisi.saat.cekirdek.SaatPaleti
 import com.furkanisikay.namazakisi.saat.cekirdek.VakitHesabi
 import com.furkanisikay.namazakisi.saat.cekirdek.Yuk
+import java.text.BreakIterator
 
 /**
  * Ana ekran (yeniden tasarım W1): ilk öğe TAM EKRAN vakit yayı + sayaç; aşağı kaydırınca
@@ -218,7 +219,7 @@ fun AnaEkran(
                             val kapat = stringResource(R.string.kapat)
                             CamiSatiri(
                                 baslik = baslik,
-                                alt = metin,
+                                alt = ilkCumle(metin),
                                 dugmeler = listOf(
                                     Triple(kildim, kildim) { onRekatCevap(true) },
                                     Triple(kapat, kapat) { onRekatCevap(false) },
@@ -342,6 +343,10 @@ fun AnaEkran(
     }
 }
 
+/** Bileğe sığan kısım: gerisi zaten düğmelerin adıdır, bildirimde tamamı durur. */
+private fun ilkCumle(metin: String): String =
+    metin.take(BreakIterator.getSentenceInstance().apply { setText(metin) }.next().coerceAtLeast(0)).trim()
+
 /** Rekât sayma: dokununca başlar, sürerken aynı düğme durdurur. */
 @Composable
 private fun RekatSatiri(metin: String, suruyor: Boolean, onDokun: () -> Unit, modifier: Modifier) {
@@ -349,7 +354,7 @@ private fun RekatSatiri(metin: String, suruyor: Boolean, onDokun: () -> Unit, mo
     val ikon: @Composable BoxScope.() -> Unit = { DugmeIkonu(R.drawable.ic_rekat) }
     // Küçük düğme tek satırdır; "Namaza durmanız bekleniyor" gibi uzun metin orada kesilir.
     if (suruyor || metin.length > 14) {
-        Button(modifier = modifier, onClick = onDokun, colors = renkler, icon = ikon, label = { Text(yerelRakam(metin), maxLines = 2) })
+        Button(modifier = modifier, onClick = onDokun, colors = renkler, icon = ikon, label = { Text(yerelRakam(metin), maxLines = 3) })
     } else {
         CompactButton(onClick = onDokun, colors = renkler, icon = ikon, label = { Text(yerelRakam(metin)) })
     }

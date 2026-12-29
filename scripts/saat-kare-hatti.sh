@@ -347,16 +347,21 @@ adb shell am force-stop "$PAKET"
 AKSAM=$(node scripts/saat/saat-tohum-yuku.js /tmp/saat_veri.xml aksam | tail -1)
 adb push /tmp/saat_veri.xml /data/local/tmp/saat_veri.xml >/dev/null
 adb shell run-as "$PAKET" cp /data/local/tmp/saat_veri.xml shared_prefs/saat_veri.xml
-# Emulator saati ana makineyle yeniden esitleyebiliyor: tutana kadar kur.
-for _ in 1 2 3 4 5; do
-  adb shell date "$(TZ=Europe/Istanbul date -d "@$AKSAM" +%m%d%H%M%Y.%S)" >/dev/null 2>&1 || true
-  sleep 3
-  [ "$(adb shell date +%H | tr -d '\r')" = "$(TZ=Europe/Istanbul date -d "@$AKSAM" +%H)" ] && break
-done
-echo "rekat saati: $(adb shell date +%H:%M | tr -d '\r')"
+# Emulator saati ana makineyle yeniden esitleyebiliyor: her sayimdan once, tutana kadar kur.
+aksam_kur() {
+  for _ in 1 2 3 4 5; do
+    fark=$(($(adb shell date +%s | tr -d '\r') - AKSAM))
+    if [ "$fark" -ge -5 ] && [ "$fark" -lt 2400 ]; then break; fi
+    adb shell date "$(TZ=Europe/Istanbul date -d "@$AKSAM" +%m%d%H%M%Y.%S)" >/dev/null 2>&1 || true
+    sleep 5
+  done
+  echo "rekat saati: $(adb shell date +%H:%M | tr -d '\r')"
+}
+aksam_kur
 ana_ac
 # Once yarim kalan namaz: sekiz dakika kipirtisiz kalinca saat ekranda sorar.
 # `ana_ac` sureci oldurur: sorunun kalici oldugu da burada gorulur.
+aksam_kur
 if bul_ve_dokun 'Rekât say'; then
   node scripts/rekat-emulator-besle.js bilek-3-2 /tmp/yarim --son 45 || echo "UYARI: rekat kaydi oynatilamadi"
   sleep 530
@@ -365,6 +370,7 @@ if bul_ve_dokun 'Rekât say'; then
   bul_ve_dokun 'Kapat' || echo "UYARI: rekat sorusu acilmadi"
 fi
 ana_ac
+aksam_kur
 if bul_ve_dokun 'Rekât say' 11-rekat-say; then
   kare 11-rekat-bekliyor 3 || true
   node scripts/rekat-emulator-besle.js bilek-3-2 "$CIKIS/11-rekat" || echo "UYARI: rekat kaydi oynatilamadi"
