@@ -17,6 +17,8 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     metniPaylasin: 'ߛߓߍ߫ ߕߌߟߊ',
     paylasilamadi: 'ߕߌߟߊߟߌ ߕߍ߫ ߛߋ߫ ߞߊ߬ ߞߍ߫ ߣߌ߲߬ ߡߌߣߍ߲ ߣߊ߬.',
     gorselPaylasin: 'ߊ߬ ߕߌߟߊ ߖߊ߭ ߦߋ߫',
+    logoGoster: 'ߟߏߜ߭ߏ',
+    hikayeNotu: 'ߊ߬ ߓߍ߫ ߛߋ߫ ߞߊ߬ ߕߌߟߊ Instagram߸ WhatsApp ߊߣߌ ߕߐ߮ ߟߎ߬ ߞߊ߲.',
     widgetVeDuvar: 'Widget ߣߌ߫ ߞߐߜߐߖߊ',
     widgetVeDuvarAciklama: 'ߊߟߎ߫ ߦߋ߫ ߊ߬ ߟߊ߫ ߊߟߎ߫ ߟߊ߫ ߢߍ߫ ߝߟߐ ߞߊ߲߸ ߞߊ߬ ߊ߬ ߟߊߖߍ ߘߊߕߎߜߎ ߢߍ߫ ߞߊ߲',
     oncekiGunler: 'ߟߏ߲ ߕߍߡߍ߲ߠߍ߲ ߟߎ߬',

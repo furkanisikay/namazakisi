@@ -32,7 +32,13 @@ import {
 import { MUHAFIZ_VAKITLERI, type MuhafizMatrisi } from '../../muhafiz/matrisTipleri';
 import { muhafizTeslimPlaniOlustur, muhafizVakitleriniHesapla } from '../../muhafiz/muhafizTeslimPlani';
 
-const { ozellikTohumVerisi, VARYANTLAR } = require('../../../../scripts/ozellik-tohum-verisi');
+import { muhafizDurumunuOku } from '../../../data/local/LocalMuhafizOkuyucu';
+import { hafizayiCoz } from '../../koc/oneriHafizasi';
+import { kocOnerisiSec, kutuOnerilirMi, type KocOneriGirdisi } from '../../koc/oneriler';
+import type { VakitAdi } from '..';
+import { tarihiISOFormatinaCevir } from '../../utils/TarihYardimcisi';
+
+const { ozellikTohumVerisi, VARYANTLAR, KOC_VARYANTLARI } = require('../../../../scripts/ozellik-tohum-verisi');
 const { tohumVerisi } = require('../../../../scripts/magaza-tohum-verisi');
 
 const yaz = async (depo: Record<string, string>) => {
@@ -66,8 +72,8 @@ describe('ozellik turu tohumu', () => {
         }
     });
 
-    // `sahur` ve `sehir` öbür hatırlatmaları bilerek kapatır (panelde yalnız kendi bildirimi kalsın).
-    it.each((VARYANTLAR as string[]).filter((v) => v !== 'sahur' && v !== 'sehir'))('%s: her ayar okuma yolundan DEGISMEDEN ve ACIK gecer', async (varyant) => {
+    // `sahur`, `sehir` ve `koc*` öbür hatırlatmaları bilerek kapatır (panelde yalnız kendi bildirimi kalsın).
+    it.each((VARYANTLAR as string[]).filter((v) => v !== 'sahur' && v !== 'sehir' && !KOC_VARYANTLARI.includes(v)))('%s: her ayar okuma yolundan DEGISMEDEN ve ACIK gecer', async (varyant) => {
         const depo = ozellikTohumVerisi({ varyant });
         await yaz(depo);
         const ham = (anahtar: string) => JSON.parse(depo[anahtar]);
@@ -258,5 +264,45 @@ describe('özellik turu tohumu: rekât sayma', () => {
             return { giris: g.aksam.getTime(), cikis: g.yatsi.getTime() };
         });
         expect(Math.abs((aksam?.ortancaDk ?? 0) - 45)).toBeLessThanOrEqual(10);
+    });
+});
+
+describe('ozellik turu tohumu — koçun önerileri', () => {
+    afterEach(() => jest.useRealTimers());
+
+    const sec = async (varyant: string) => {
+        const depo = ozellikTohumVerisi({ varyant });
+        await yaz(depo);
+        const oku = (a: string) => JSON.parse(depo[a] ?? 'null');
+        const koordinat = oku(DEPOLAMA_ANAHTARLARI.KONUM_AYARLARI).koordinatlar;
+        const kilinanlar = Object.fromEntries(
+            Object.keys(depo)
+                .filter((k) => k.startsWith('namaz_gun_'))
+                .map((k) => [k.slice(10), Object.keys(JSON.parse(depo[k])).map((ad) => ({ Sabah: 'imsak', 'Öğle': 'ogle', 'İkindi': 'ikindi', 'Akşam': 'aksam', 'Yatsı': 'yatsi' })[ad] as VakitAdi)])
+        );
+        const muhafiz = await muhafizDurumunuOku();
+        return (simdi: Date): KocOneriGirdisi => ({
+            platform: 'android', koordinat, simdi, kilinanlar, muhafiz,
+            alarmVar: true,
+            kuslukAcik: false,
+            kildimIzleri: oku(DEPOLAMA_ANAHTARLARI.KILDIM_IZI),
+            hatirlatmaIzleri: oku(DEPOLAMA_ANAHTARLARI.HATIRLATMA_IZI),
+            ozelGundeMi: () => false,
+            hafiza: hafizayiCoz(oku(DEPOLAMA_ANAHTARLARI.KOC_ONERILERI), simdi.getTime()),
+        });
+    };
+
+    it.each(['2026-12-28T09:00:00Z', '2027-01-02T20:00:00Z', '2027-01-03T06:00:00Z'])('%s: pazar sabahı her tohum kendi önerisini üretir', async (an) => {
+        jest.useFakeTimers({ doNotFake: ['nextTick', 'setImmediate', 'setTimeout'] }).setSystemTime(new Date(an));
+        const pazar = new Date();
+        pazar.setDate(pazar.getDate() + ((7 - pazar.getDay()) % 7));
+        pazar.setUTCHours(5, 30, 0, 0);
+        const bulunan: Record<string, string | null> = {};
+        for (const v of KOC_VARYANTLARI) bulunan[v] = kocOnerisiSec((await sec(v))(pazar))?.id ?? null;
+        expect(bulunan).toEqual({
+            kocsabah: 'sabahAlarmi', kocsesli: 'sesliOkuma', kocerken: 'erkenHatirlatma', kockildim: 'kildimDugmesi', kockusluk: 'kusluk', kockutu: null,
+        });
+        const bugun = tarihiISOFormatinaCevir(pazar);
+        expect(kutuOnerilirMi({ ...(await sec('kockutu'))(pazar), bugun })).toBe(true);
     });
 });

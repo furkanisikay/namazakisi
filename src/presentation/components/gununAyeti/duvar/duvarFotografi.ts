@@ -53,13 +53,19 @@ async function iosKopyala(uri: string, dosya: string): Promise<boolean> {
   }
 }
 
+/** Sistem fotoğraf seçicisi; vazgeçilirse `null`. */
+export async function fotografSec(): Promise<{ uri: string; genislik: number; yukseklik: number } | null> {
+  const Secici = require('expo-image-picker') as typeof import('expo-image-picker');
+  const sonuc = await Secici.launchImageLibraryAsync({ mediaTypes: ['images'], quality: 0.9, allowsEditing: false, exif: false });
+  const varlik = sonuc.canceled ? null : sonuc.assets?.[0];
+  return varlik ? { uri: varlik.uri, genislik: varlik.width, yukseklik: varlik.height } : null;
+}
+
 /**
  * Fotoğraf seçtirir ve kopyalar. Vazgeçilirse `null`; kopyalanamazsa hata fırlatır.
  */
 export async function fotografSecVeKopyala(): Promise<SecilenFoto | null> {
-  const Secici = require('expo-image-picker') as typeof import('expo-image-picker');
-  const sonuc = await Secici.launchImageLibraryAsync({ mediaTypes: ['images'], quality: 0.9, allowsEditing: false, exif: false });
-  const varlik = sonuc.canceled ? null : sonuc.assets?.[0];
+  const varlik = await fotografSec();
   if (!varlik) return null;
   const Crypto = require('expo-crypto') as typeof import('expo-crypto');
   const dosya = fotoDosyaAdi(Crypto.randomUUID().replace(/-/g, '').slice(0, 16));
@@ -70,7 +76,7 @@ export async function fotografSecVeKopyala(): Promise<SecilenFoto | null> {
   const hedef = dizin + dosya;
   await fs.copyAsync({ from: varlik.uri, to: hedef });
   const iosAktarilamadi = Platform.OS === 'ios' ? !(await iosKopyala(hedef, dosya)) : false;
-  return { dosya, uri: hedef, genislik: varlik.width, yukseklik: varlik.height, iosAktarilamadi };
+  return { dosya, uri: hedef, genislik: varlik.genislik, yukseklik: varlik.yukseklik, iosAktarilamadi };
 }
 
 /** Uygulama kopyasını (iPhone'da ayrıca App Group kopyasını) siler; yoksa sessiz. */

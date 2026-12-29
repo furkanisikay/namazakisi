@@ -42,8 +42,9 @@ import { rakam } from './rakam';
 import { oruc } from './oruc';
 import { rehber } from './rehber';
 import { anlar } from './anlar';
+import { koc } from './koc';
 import { ozelGun } from './ozelGun';
 import { rekat } from './rekat';
 
-export const tr = { ortak, vakit, tarih, sure, anaEkran, hesap, seferilik, kaza, seri, sade, muhafiz, icerik, otomasyon, bildirim, nafile, sayac, nowBar, ilerleme, muhafizAyar, takvim, ayarlar, konum, genel, cami, yedekleme, cihaz, kible, saat, anons, dilAyar, gununAyeti, yon, rakam, kurulum, hatirlatma, samimiyet, oruc, rehber, anlar, ozelGun, rekat } as const;
+export const tr = { ortak, vakit, tarih, sure, anaEkran, hesap, seferilik, kaza, seri, sade, muhafiz, icerik, otomasyon, bildirim, nafile, sayac, nowBar, ilerleme, muhafizAyar, takvim, ayarlar, konum, genel, cami, yedekleme, cihaz, kible, saat, anons, dilAyar, gununAyeti, yon, rakam, kurulum, hatirlatma, samimiyet, oruc, rehber, anlar, koc, ozelGun, rekat } as const;
 export type Sozluk = Genislet<typeof tr>;

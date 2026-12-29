@@ -16,6 +16,8 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     metniPaylasin: 'मजकूर शेअर करा',
     paylasilamadi: 'या डिव्हाइसवर शेअर करणे उपलब्ध नाही.',
     gorselPaylasin: 'चित्र म्हणून शेअर करा',
+    logoGoster: 'लोगो',
+    hikayeNotu: 'Instagram, WhatsApp आणि Facebook स्टोरीसाठी अगदी योग्य.',
     widgetVeDuvar: 'विजेट आणि वॉलपेपर',
     widgetVeDuvarAciklama: 'होम स्क्रीनवर जोडा, लॉक स्क्रीनवर पाहा',
     oncekiGunler: 'मागील दिवस',

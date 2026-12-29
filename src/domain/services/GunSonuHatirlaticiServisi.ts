@@ -111,14 +111,19 @@ const NAMAZDAN_VAKTE: Partial<Record<string, VakitAdi>> = {
  * Okuma hatasi BOS sayilir: tam gun yanlislikla "eksik" gorunur ve hatirlatma
  * kurulur — sessizce dusurmekten iyidir. Defter (#298) AYNI okuyucuyu kullanir.
  */
-export async function gunSonuKilinanlariOku(
-  gunSayisi: number,
-  simdi: Date = new Date()
-): Promise<Record<string, VakitAdi[]>> {
-  const sonuc: Record<string, VakitAdi[]> = {};
+export const gunSonuKilinanlariOku = (gunSayisi: number, simdi: Date = new Date()): Promise<Record<string, VakitAdi[]>> => {
   const bugun = tarihiISOFormatinaCevir(simdi);
+  return araligiOku(gunEkle(bugun, -1), gunEkle(bugun, gunSayisi + 1));
+};
+
+/** `sonGun` dahil geriye doğru `gunSayisi` günün kılınan vakitleri (koç). */
+export const kilinanVakitleriOku = (sonGun: string, gunSayisi: number): Promise<Record<string, VakitAdi[]>> =>
+  araligiOku(gunEkle(sonGun, 1 - gunSayisi), sonGun);
+
+async function araligiOku(ilk: string, son: string): Promise<Record<string, VakitAdi[]>> {
+  const sonuc: Record<string, VakitAdi[]> = {};
   try {
-    const yanit = await localTarihAraligindakiNamazlariGetir(gunEkle(bugun, -1), gunEkle(bugun, gunSayisi + 1));
+    const yanit = await localTarihAraligindakiNamazlariGetir(ilk, son);
     for (const gun of yanit.veri ?? []) {
       sonuc[gun.tarih] = gun.namazlar
         .filter((n) => n.tamamlandi)

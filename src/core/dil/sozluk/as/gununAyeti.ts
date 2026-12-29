@@ -17,6 +17,8 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     metniPaylasin: 'পাঠ শ্বেয়াৰ কৰক',
     paylasilamadi: 'এই ডিভাইচত শ্বেয়াৰ কৰাৰ সুবিধা নাই।',
     gorselPaylasin: 'ছবি হিচাপে শ্বেয়াৰ কৰক',
+    logoGoster: "ল'গ'",
+    hikayeNotu: "Instagram, WhatsApp আৰু Facebook ষ্ট'ৰীৰ বাবে একেবাৰে উপযুক্ত।",
     widgetVeDuvar: 'ৱিজেট আৰু ৱালপেপাৰ',
     widgetVeDuvarAciklama: 'গৃহ স্ক্ৰীনত যোগ কৰক, লক স্ক্ৰীনত চাওক',
     oncekiGunler: 'আগৰ দিনবোৰ',

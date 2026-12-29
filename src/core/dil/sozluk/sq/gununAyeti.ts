@@ -17,6 +17,8 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     metniPaylasin: 'Ndani tekstin',
     paylasilamadi: 'Ndarja nuk mund të hapet në këtë pajisje.',
     gorselPaylasin: 'Ndani si figurë',
+    logoGoster: 'Logoja',
+    hikayeNotu: 'I përshtatet plotësisht historive në Instagram, WhatsApp dhe Facebook.',
     widgetVeDuvar: 'Widget-i dhe sfondi',
     widgetVeDuvarAciklama: 'Shtojeni në ekranin kryesor, shikojeni në ekranin e kyçjes',
     oncekiGunler: 'Ditët e mëparshme',

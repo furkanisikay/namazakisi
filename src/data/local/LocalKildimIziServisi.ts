@@ -33,6 +33,9 @@ export const kildimIziYaz = async (
 export const kildimIzleriniOku = async (): Promise<KildimIzDefteri> =>
     (await Depolama.oku<KildimIzDefteri>(DEPOLAMA_ANAHTARLARI.KILDIM_IZI)) ?? {};
 
+export const hatirlatmaIzleriniOku = async (): Promise<HatirlatmaIzDefteri> =>
+    (await Depolama.oku<HatirlatmaIzDefteri>(DEPOLAMA_ANAHTARLARI.HATIRLATMA_IZI)) ?? {};
+
 /** Bildirim merkezinde o an duran bildirimleri işler (muhafız hatırlatması yoksa diske dokunmaz). */
 export const hatirlatmaIziYaz = async (
     duranlar: readonly { id: string; date: number }[],

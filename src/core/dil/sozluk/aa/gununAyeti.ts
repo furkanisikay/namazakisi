@@ -17,6 +17,8 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     metniPaylasin: 'Maxco acuwa',
     paylasilamadi: 'Ama aalatal acuwaanam mali.',
     gorselPaylasin: 'Suurat acuwa',
+    logoGoster: 'Logo',
+    hikayeNotu: 'Instagram, WhatsApp kee akah acuwimta.',
     widgetVeDuvar: 'Widget kee fooca suura',
     widgetVeDuvarAciklama: 'Qimbiso foocal ossa, alifo foocal ubla',
     oncekiGunler: 'Duma ayyaam',

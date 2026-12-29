@@ -239,6 +239,52 @@ async function sahurdaAc(dk) {
         cek('39-rekat-ana');
         delete process.env.SIMCTL_CHILD_NAMAZ_REKAT_ORNEKLER;
     });
+    await bolum('koc onerileri', async () => {
+        // Uygulama Istanbul diliminde kalir (`Etc/GMT` dilimi cihazda etkisiz kaldi); oneri gunu tutsun diye
+        // bu bolum Istanbul'da 06:00'dan SONRA kosmali, yoksa kaydirilan yerin gunu takvimin gerisinde kalir.
+        process.env.TZ = process.env.SIMCTL_CHILD_TZ = 'Europe/Istanbul';
+        try {
+            s.simctl('status_bar', UDID || 'booted', 'clear');
+        } catch {
+            /* yalniz gorunen saat */
+        }
+        const yer = imsagaKalanYer(-1, 'asr');
+        // Ikindi bir dakika once girdi; oneri vakit girdikten bes dakika sonra duser.
+        await temizAcilis('kocsesli', ['--boylam', String(yer.lng)]);
+        await bekle(5000);
+        s.idb('ui', 'button', 'HOME');
+        const serit = await bildirimiBekle(/sesli söyleyeyim/i, 6 * 60000, 'koc sesli');
+        cek('38-koc-sesli-serit');
+        if (serit) {
+            s.idb('ui', 'swipe', '220', '100', '220', '500', '--duration', '0.4');
+            await bekle(6000);
+            cek('38-koc-sesli-acik');
+            // Genis kartta baslik iki satira bolunur.
+            const baslik = yaziBul(/söyleyeyim mi/i);
+            if (baslik) s.idb('ui', 'tap', ...baslik);
+            await bekle(8000);
+            cek('38-koc-sesli-pencere');
+            await dokun(await agac('koc-sesli'), /koc-birincil/, 'koc birincil', { bekle: 2500 });
+            cek('38-koc-sesli-kuruldu');
+        }
+        // Simulatorun saati ileri alinamaz: aksam bildirimi elle dusurulur, pencere gercektir.
+        await temizAcilis('kocsabah', ['--boylam', '28.9784']);
+        s.idb('ui', 'button', 'HOME');
+        await bekle(2000);
+        const yuk = path.join(cikis, 'agac', 'koc-sabah.json');
+        fs.writeFileSync(yuk, JSON.stringify({
+            aps: { alert: { title: 'Yarın seni ben kaldırayım mı?', body: 'Dokun, alarmın kurulsun.' }, sound: 'default' },
+            body: { tip: 'koc_oneri', oneri: 'sabahAlarmi', vakit: 'imsak' },
+        }));
+        s.simctl('push', UDID || 'booted', BUNDLE, yuk);
+        const sabah = await bildirimiBekle(/seni ben/i, 30000, 'koc sabah');
+        if (sabah) s.idb('ui', 'tap', ...sabah);
+        await bekle(9000);
+        cek('38-koc-sabah-pencere');
+        await temizAcilis('kockutu', ['--boylam', '28.9784']);
+        await ayarlaraGit();
+        cek('38-koc-kutu');
+    });
     [process.env.TZ, process.env.SIMCTL_CHILD_TZ] = eskiDilim;
     for (const ad of ['TZ', 'SIMCTL_CHILD_TZ']) if (process.env[ad] === 'undefined') delete process.env[ad];
     await bolum('sehir ani', async () => {

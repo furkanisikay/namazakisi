@@ -122,7 +122,7 @@ dugum_dokun() {
   adb shell uiautomator dump /sdcard/panel.xml >/dev/null 2>&1 || true
   adb pull /sdcard/panel.xml /tmp/panel.xml >/dev/null 2>&1 || true
   yer=$(node -e 'const s=require("fs").readFileSync("/tmp/panel.xml","utf8");const d=(s.match(/<node [^>]*>/g)||[]).find(x=>eval(process.argv[1]).test(x));const b=d&&d.match(/bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/);if(b)console.log((+b[1]+ +b[3])/2|0,(+b[2]+ +b[4])/2|0)' "$1" || true)
-  [ -n "$yer" ] && adb shell input tap $yer || true
+  if [ -n "$yer" ]; then adb shell input tap $yer || true; else echo "UYARI: dugum bulunamadi ($1)"; fi
   sleep 2
 }
 
@@ -357,6 +357,10 @@ hazirlik_uygula() {
       # Sabah sorusu ogle girince kapanir: saat bugunun 09:30'una alinir. hazirlik_bitir geri alir.
       saat_kur "$(TZ=Europe/Istanbul date +%m%d0930%Y)"
       ;;
+    koc-ani)
+      # Koc tohumlari (`koc*`) onumuzdeki pazara gore yazilir; uygulama plani o sabah kurar.
+      saat_kur "$(TZ=Europe/Istanbul date -d "+$(( (7 - $(TZ=Europe/Istanbul date +%w)) % 7 )) days" +%m%d0830%Y)"
+      ;;
     sahur-ani|sehir-ani) ;;
     rekat-ani)
       adb emu sensor set proximity 1 || true
@@ -498,6 +502,36 @@ for s in sqlite3.connect("/tmp/rekat.db").execute("select key,substr(value,-700)
       cat "$r-kayit.txt" "$r-titresim.txt"
       adb logcat -d 2>/dev/null | grep -E " Rekat *:|FATAL|ForegroundService" | tail -20 || true
       for a in window_animation_scale transition_animation_scale animator_duration_scale; do adb shell settings put global "$a" 0; done
+      saati_geri_al
+      ;;
+    koc-ani)
+      # Bildirimin ani uygulamanin kendi kaydindan okunur; saat oraya atlatilir ve GERCEK bildirim duser.
+      local ek an
+      for ek in "" -wal -shm; do adb exec-out run-as "$PAKET" cat "databases/RKStorage$ek" > "/tmp/koc.db$ek" 2>/dev/null || true; done
+      an=$(node -e 'const{DatabaseSync:D}=require("node:sqlite");const r=new D("/tmp/koc.db").prepare("SELECT value FROM catalystLocalStorage WHERE key=?").get("@namaz_akisi/koc_onerileri");const p=r&&JSON.parse(r.value).planli;if(p)console.log(p.anMs/1000|0)' 2>/dev/null || true)
+      if [ -z "$an" ]; then echo "koc: planli bildirim yok ($varyant)"; saati_geri_al; return; fi
+      echo "koc: $varyant bildirimi $(TZ=Europe/Istanbul date -d "@$an")"
+      saat_kur "$(TZ=Europe/Istanbul date -d "@$((an - 60))" +%m%d%H%M%Y)"
+      sleep 15
+      adb shell service call notification 1 >/dev/null 2>&1 || true
+      saat_kur "$(TZ=Europe/Istanbul date -d "@$((an + 60))" +%m%d%H%M%Y)"
+      sleep 25
+      kapali_acik "$CIKIS/${PROFIL}-$2/38-$varyant"
+      if [ "$varyant" = kockildim ]; then
+        dugum_dokun '/text="[^"]*(Kıldım|I.ve prayed)"/i'
+        sleep 20
+        kare "$CIKIS/${PROFIL}-$2/38-$varyant-kildim.png"
+        adb shell cmd statusbar collapse || true
+      else
+        dugum_dokun '/text="[^"]*(kaldırayım|söyleyeyim|ekleyelim|wake you|Shall)[^"]*"/i'
+        sleep 25
+        dugum_dokun '/text="Sonra"/' # guncelleme onerisi sahneyi ortmesin
+        kare "$CIKIS/${PROFIL}-$2/38-$varyant-pencere.png"
+        dugum_dokun '/resource-id="koc-birincil"/'
+        sleep 3
+        kare "$CIKIS/${PROFIL}-$2/38-$varyant-kuruldu.png"
+        adb shell input keyevent KEYCODE_HOME || true
+      fi
       saati_geri_al
       ;;
     sahur-ani)

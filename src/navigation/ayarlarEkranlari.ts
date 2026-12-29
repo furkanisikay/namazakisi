@@ -28,6 +28,8 @@ export const AYARLAR_EKRANLARI = [
   // Günün ayeti (#380 widget, #381 duvar kâğıdı): sayfa widget'tan da açılır (`namazakisi://gunun-ayeti`)
   'GununAyeti',
   'GununAyetiAyarlari',
+  // Ayeti seçilen arka planla hikâye görseli olarak paylaşma
+  'AyetPaylas',
   // Duvar kâğıdı görünümü düzenleyicisi (tam ekran, kendi üst çubuğu)
   'DuvarDuzenleyici',
   // 3B namaz rehberi (yalnız Türkçe arayüzde satırı görünür)
@@ -90,6 +92,8 @@ export type AyarlarStackParamList = Record<AyarlarEkranAdi, OrtakAyarParametrele
   NamazRehberi: (OrtakAyarParametreleri & { anaEkrandan?: boolean; namaz?: NamazId }) | undefined;
   /** `basla`: hatırlatmadan ya da Kontrol Merkezi'nden gelindi, sayma hemen başlar. */
   RekatAyarlari: (OrtakAyarParametreleri & { basla?: boolean }) | undefined;
+  /** `ayetRef`: paylaşılacak ayet ("62:9"); yoksa şu anki ayet. */
+  AyetPaylas: (OrtakAyarParametreleri & { ayetRef?: string }) | undefined;
   /** `hazir`: ayar sayfasındaki hazır görünüm (düzenleyici açılınca bir kez uygulanır). */
   DuvarDuzenleyici: (OrtakAyarParametreleri & { hazir?: DuvarHazirAdi }) | undefined;
 };

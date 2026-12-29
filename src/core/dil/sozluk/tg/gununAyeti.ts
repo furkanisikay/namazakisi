@@ -16,6 +16,8 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     metniPaylasin: 'Матнро мубодила кунед',
     paylasilamadi: 'Мубодила дар ин дастгоҳ дастрас нест.',
     gorselPaylasin: 'Ҳамчун тасвир мубодила кунед',
+    logoGoster: 'Логотип',
+    hikayeNotu: 'Барои сторисҳои Instagram, WhatsApp ва Facebook комилан мувофиқ аст.',
     widgetVeDuvar: 'Виҷет ва тасвири замина',
     widgetVeDuvarAciklama: 'Ба экрани асосӣ илова кунед, дар экрани қулф бинед',
     oncekiGunler: 'Рӯзҳои пешина',

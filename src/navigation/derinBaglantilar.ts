@@ -45,6 +45,8 @@ type AyarlarDerinParamList = {
     NamazRehberi: { namaz?: NamazId } | undefined;
     /** `basla` bağlantıdan alınmaz (dışarıdan açılan adres sayma başlatmasın); yalnız içeriden verilir. */
     RekatAyarlari: { basla?: boolean } | undefined;
+    /** Bağlantısı yok; koçun "Takvimime göre ayarlayın" düğmesi açar. */
+    TakvimCakismaAyarlari: undefined;
 };
 
 /** Derin bağlantının ihtiyaç duyduğu kök yığın şekli (`RootStackParamList` ile uyumlu). */

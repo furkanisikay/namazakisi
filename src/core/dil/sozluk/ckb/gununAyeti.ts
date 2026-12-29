@@ -21,6 +21,8 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     metniPaylasin: 'ھاوبەشکردنی دەق',
     paylasilamadi: 'ھاوبەشکردن لەم ئامێرەدا بەردەست نییە.',
     gorselPaylasin: 'ھاوبەشکردن وەک وێنە',
+    logoGoster: 'لۆگۆ',
+    hikayeNotu: 'بەتەواوی گونجاوە بۆ ستۆری Instagram، WhatsApp و Facebook.',
     widgetVeDuvar: 'ویجێت و وێنەی پاشبنەما',
     widgetVeDuvarAciklama: 'بیخەنە سەر شاشەی سەرەکی، لە شاشەی قوفڵدا بیبینن',
     oncekiGunler: 'ڕۆژانی پێشوو',

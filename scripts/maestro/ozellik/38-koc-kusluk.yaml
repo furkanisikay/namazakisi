@@ -1,0 +1,11 @@
+# tohum: kockusluk
+# hazirlik: koc-ani
+# profil: telefon
+# Koç önerisi: üç hafta tam olana kuşluk. Uygulama açılıp bildirimi kurar; hat saati bildirimin anına alır, bildirimi ve
+# açılan pencereyi çeker (38-kockusluk-*).
+appId: com.furkanisikay.namazakisi
+---
+- runFlow: _acilis.yaml
+- waitForAnimationToEnd:
+    timeout: 5000
+- pressKey: Home

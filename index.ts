@@ -134,6 +134,11 @@ if (Platform.OS === 'android') {
         .then(() => import('./src/domain/services/GunSonuHatirlaticiServisi'))
         .then(({ gunSonuDinleyicisiniBaslat }) => gunSonuDinleyicisiniBaslat())
         .catch(() => undefined);
+    // Koç önerisi: muhafız planı arka planda tazelenince öneriye de bakılır.
+    baglamHazirBekle()
+        .then(() => import('./src/domain/services/KocOneriServisi'))
+        .then(({ kocDinleyicisiniBaslat }) => kocDinleyicisiniBaslat())
+        .catch(() => undefined);
     // Takvim çakışması (issue #291): kılınan vaktin uyarısı headless'ta da iptal edilsin.
     baglamHazirBekle()
         .then(() => import('./src/domain/services/TakvimCakismaServisi'))
