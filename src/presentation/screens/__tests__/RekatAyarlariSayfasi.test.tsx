@@ -7,6 +7,10 @@ import { VARSAYILAN_REKAT_AYARLARI } from '../../../core/rekat/rekatAyarlari';
 import { kisaBildirimGoster } from '../../components/common/KisaBildirim';
 import { ingilizceyeGec, turkceKalanlar } from '../../../__tests__/yardimci/ingilizceDenetimi';
 
+jest.mock('react-native-safe-area-context', () => ({
+    SafeAreaView: jest.requireActual('react-native').View,
+    useSafeAreaInsets: () => ({ top: 0, bottom: 0, left: 0, right: 0 }),
+}));
 jest.mock('../../../core/theme', () => ({
     useRenkler: () => new Proxy({}, { get: () => '#333333' }),
 }));

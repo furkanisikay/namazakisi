@@ -4,7 +4,7 @@
  */
 import * as React from 'react';
 import { Platform, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import FontAwesome5 from '@expo/vector-icons/FontAwesome5';
 import { useRenkler } from '../../core/theme';
 import { bicim } from '../../core/dil/aktifDil';
@@ -28,6 +28,7 @@ interface Ozellikler {
 export const RekatAyarlariSayfasi: React.FC<Ozellikler> = ({ route, navigation }) => {
     const renkler = useRenkler();
     const s = useMetin();
+    const alt = useSafeAreaInsets().bottom;
     const m = s.rekat;
     const { sayfa } = s.rehber;
     const kildim = s.vakit.eylem.kildim;
@@ -106,8 +107,8 @@ export const RekatAyarlariSayfasi: React.FC<Ozellikler> = ({ route, navigation }
           : undefined;
 
     return (
-        <SafeAreaView style={{ flex: 1, backgroundColor: renkler.arkaplan }} edges={['bottom', 'left', 'right']}>
-            <ScrollView contentContainerStyle={{ padding: 14, paddingBottom: 24 }}>
+        <SafeAreaView style={{ flex: 1, backgroundColor: renkler.arkaplan }} edges={['left', 'right']}>
+            <ScrollView contentContainerStyle={{ padding: 14, paddingBottom: 24 + alt }}>
                 <View style={[styles.sahne, kart]}>
                     <RekatSahnesi
                         sayim={durum && !soru ? { rekat: durum.sayiyor ? durum.rekat : null, beklenen: durum.beklenen, ad: `${s.vakit.adlar[durum.vakit]}: ${sayimAdi}` } : null}

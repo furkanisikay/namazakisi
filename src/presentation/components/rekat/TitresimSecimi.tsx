@@ -23,9 +23,8 @@ export const TitresimSecimi: React.FC<{ yanilinca: boolean; onSec: (yanilinca: b
                 accessibilityRole="radio"
                 accessibilityLabel={etiket}
                 accessibilityState={{ selected: secili, checked: secili }}
-                style={[styles.kart, { backgroundColor: renkler.kartArkaplan, borderColor: secili ? renkler.birincil : renkler.sinir }]}
+                style={[styles.kart, { backgroundColor: secili ? renkler.birincil + '1A' : renkler.kartArkaplan, borderColor: secili ? renkler.birincil : renkler.sinir }]}
             >
-                <View style={[StyleSheet.absoluteFill, { borderRadius: 18, backgroundColor: secili ? renkler.birincil + '1A' : 'transparent' }]} />
                 <View style={styles.resim}>{resim}</View>
                 <Text style={{ fontSize: 15, fontWeight: secili ? '700' : '600', textAlign: 'center', color: renkler.metin }}>{etiket}</Text>
             </TouchableOpacity>
@@ -41,7 +40,7 @@ export const TitresimSecimi: React.FC<{ yanilinca: boolean; onSec: (yanilinca: b
                     {[1, 2, 3, 4].map((n) => (
                         <View key={n} style={{ width: 7, height: 7, borderRadius: 4, marginBottom: 5, backgroundColor: renkler.metinIkincil, opacity: 0.45 }} />
                     ))}
-                    {cizgi(2, 15, renkler.durum.tehlike)}
+                    {cizgi(3, 12, renkler.durum.tehlike)}
                 </>
             )}
         </View>

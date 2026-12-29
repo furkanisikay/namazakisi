@@ -99,7 +99,7 @@ export const RekatSahnesi: React.FC<RekatSahnesiProps> = ({ sayim, yanilinca, ya
     const ilk = yanilinca ? 4 : 1;
     const sayi = sayim ? sayim.rekat : ornek === 'once' ? ilk : ornek === 'sonra' ? ilk + 1 : null;
     const fazla = sayi !== null && sayi > (sayim ? sayim.beklenen : 4);
-    const cizgi = sayi === null ? 0 : fazla ? 2 : yanilinca ? 0 : sayi;
+    const cizgi = sayi === null ? 0 : fazla ? 3 : yanilinca ? 0 : sayi;
     const titrer = cizgi > 0 && ornek !== 'once';
     const renk = fazla ? renkler.durum.tehlike : renkler.birincil;
 
@@ -115,7 +115,8 @@ export const RekatSahnesi: React.FC<RekatSahnesiProps> = ({ sayim, yanilinca, ya
             }
             setYanan(j + 1);
             halka.setValue(0);
-            Animated.timing(halka, { toValue: 1, duration: fazla ? 620 : 340, easing: EGRI.giris, useNativeDriver: true }).start(
+            // Süreler telefonun vuruş + aralığıdır (`RekatOturumu.desen`): görülen ile hissedilen birlikte biter.
+            Animated.timing(halka, { toValue: 1, duration: fazla ? 850 : 450, easing: EGRI.giris, useNativeDriver: true }).start(
                 ({ finished }) => finished && vur(j + 1)
             );
         };

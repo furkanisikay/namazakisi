@@ -1,4 +1,4 @@
-/** Sahne sayılanı gösterir: rekâtın sayısı kadar titreşim, fazlada iki uzun, yanılınca kipinde sessizlik. */
+/** Sahne sayılanı gösterir: rekâtın sayısı kadar titreşim, fazlada üç uzun, yanılınca kipinde sessizlik. */
 import React from 'react';
 import { act, fireEvent, render } from '@testing-library/react-native';
 import { RekatSahnesi } from '../RekatSahnesi';
@@ -27,10 +27,10 @@ describe('RekatSahnesi', () => {
         expect(say({ sayim: { rekat: 3, beklenen: 4 } })).toEqual([3, 3]);
         expect(ciz({ sayim: { rekat: 3, beklenen: 4 } }).queryByTestId('rekat-kareler', { includeHiddenElements: true })).toBeNull();
     });
-    it('fazla rekâtta iki uzun titreşim; yalnız fazlada titriyorsa öncesi sessizdir', () => {
-        expect(say({ sayim: { rekat: 4, beklenen: 3 } })).toEqual([4, 2]);
+    it('fazla rekâtta üç uzun titreşim; yalnız fazlada titriyorsa öncesi sessizdir', () => {
+        expect(say({ sayim: { rekat: 4, beklenen: 3 } })).toEqual([4, 3]);
         expect(say({ yanilinca: true, sayim: { rekat: 3, beklenen: 3 } })).toEqual([3, 0]);
-        expect(say({ yanilinca: true, sayim: { rekat: 4, beklenen: 3 } })).toEqual([4, 2]);
+        expect(say({ yanilinca: true, sayim: { rekat: 4, beklenen: 3 } })).toEqual([4, 3]);
     });
     it('namaza durulması beklenirken sayı yok, cümle var', () => {
         expect(say({ sayim: { rekat: null, beklenen: 4 } })).toEqual([null, 0]);

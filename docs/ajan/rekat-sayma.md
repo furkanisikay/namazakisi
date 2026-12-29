@@ -19,13 +19,14 @@ Telefon cepte ya da saat bilekte: her rekâtta sayı kadar titreşim, namaz biti
 - **Ham hareket yazılmaz, gönderilmez, loglanmaz.** Kalıcı tek iz, Kıldım izindeki başlangıç anıdır (`kildimIzi`, kaynak `rekat-telefon` / `rekat-saat`).
 
 ## Ekran ve ayarlar
+- İki sayfada `edges` alt boşluğu içermez, boşluk kaydırma içeriğindedir: alt menü güvenli alanı zaten taşır, ikisi birlikte içeriği menünün üstünde düz çizgiyle keser.
 - İki kat: ilk ekran (kaydırmasız: sahne + düğme, "Ne zaman titresin?", üç satır) hemen değiştirip çıkana, `RekatAyrinti` vakit vakit düzenleyene. İlk ekrana yeni seçim ekleme; vakte özgü ya da seyrek olan ayrıntıya gider.
 - **Vakitte yalnız dokunulan alan yazılır** (`vakitler[v]`), gerisi ilk ekranı izler; dokunulan alan ilk ekranla eşitlenirse `vakitAyariniDegistir` siler. İlk ekran değişince silme: titreşimi deneyip geri dönen kişi vakte özel seçimini kaybeder. "Ayrı" rozeti ve "İkindi hariç" `vakitFarki`'ndan gelir, kaydın varlığından değil. Okuyan her yer `etkinVakitAyari` kullanır, ham alanı okumaz.
 - `sor`: tam sayım da işaretlenmez, sorulur (`soru.tam`); bu soruda "eksik olabilir" denmez.
 - Sayım sürerken alttaki seçimler kilitlidir: cepteki dokunuş ayar değiştirmesin.
 
 ### Sahne
-- `components/rekat/RekatSahnesi.tsx`; kareler 3B rehberin kişisinden (hareketin 146-194. kareleri, `assets/rekat/kalkis.webp` 7×7) ve ayakta duruştan (`durus.webp`). Örnek girişte ve titreşim seçilince bir kez oynar. Kare sayfası açıkken ~16 MB tutar, yalnız örnek oynarken bağlıdır.
+- `components/rekat/RekatSahnesi.tsx`; kareler 3B rehberin kişisinden (hareketin 146-194. kareleri, `assets/rekat/kalkis.webp` 7×7) ve ayakta duruştan (`durus.webp`). Örnek girişte ve titreşim seçilince bir kez oynar; çizgi sayısı ve süresi telefonun titreşimiyle aynıdır (`desen`: fazla rekâtta üç uzun). Kare sayfası açıkken ~16 MB tutar, yalnız örnek oynarken bağlıdır.
 - Gerçek sayımda kişi ayakta durur: sayaç duruşu ekrana iletmez, uydurma hareket gösterme.
 - Hareket kaydı CC BY 4.0'dır; atfı Hakkında sayfasındadır, kaldırma (nöbetçi `HakkindaSayfasi.test.tsx`).
 

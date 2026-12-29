@@ -1,7 +1,7 @@
 /** Rekât saymanın ayrıntılı ayarları: vakit vakit seçimler ve bütün vakitlerde geçerli olanlar. */
 import * as React from 'react';
 import { Platform, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useRenkler } from '../../core/theme';
 import { bicim } from '../../core/dil/aktifDil';
 import { saatMetni } from '../../core/anaEkran/vakitAraligi';
@@ -16,6 +16,7 @@ import { namazAdi, VakitPenceresi } from '../components/rekat/VakitPenceresi';
 export const RekatAyrintiSayfasi: React.FC = () => {
     const renkler = useRenkler();
     const s = useMetin();
+    const alt = useSafeAreaInsets().bottom;
     const m = s.rekat;
     const { ortam, guncelle, dene } = useRekatSayma();
     const [acik, setAcik] = React.useState<RekatVakti | null>(null);
@@ -34,8 +35,8 @@ export const RekatAyrintiSayfasi: React.FC = () => {
     );
 
     return (
-        <SafeAreaView style={{ flex: 1, backgroundColor: renkler.arkaplan }} edges={['bottom', 'left', 'right']}>
-            <ScrollView contentContainerStyle={{ padding: 14, paddingBottom: 28 }}>
+        <SafeAreaView style={{ flex: 1, backgroundColor: renkler.arkaplan }} edges={['left', 'right']}>
+            <ScrollView contentContainerStyle={{ padding: 14, paddingBottom: 28 + alt }}>
                 <View style={kart}>
                     {(Object.keys(VAKIT_NAMAZLARI) as RekatVakti[]).map((v, i) => {
                         const saat = saatler[v];
