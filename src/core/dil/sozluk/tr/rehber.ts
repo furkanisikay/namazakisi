@@ -144,6 +144,8 @@ export const rehber = {
       uyan: 'İmamla',
       gec: 'Geç yetiştim',
       sure: 'Hangi sûreyi okuyacaksınız?',
+      tesbih: 'Tesbihle',
+      parmak: 'Parmakla',
       kimin: 'Cenaze kimin?',
       oglan: 'Erkek çocuk',
       kiz: 'Kız çocuk',
@@ -254,7 +256,8 @@ export const rehber = {
       cenazeDua: 'Ölen kişi ve bütün müminler için dua edin.',
       ayaktaSelam: 'Ellerinizi yanlarınıza bırakıp başınızı önce sağa çevirin.',
       tesbihatBas: 'Selamdan sonra yerinizden kalkmadan okuyun.',
-      say: 'Sağ elinizin parmaklarıyla ya da tesbihle sayın. Halkaya her dokunuşta bir tane sayılır.',
+      say: 'Halkaya her dokunuşta bir tane sayılır.',
+      sayBas: 'Sağ elinizin parmaklarıyla ya da tesbihle sayın.',
       dua: 'Ellerinizi göğsünüzün hizasında açıp dua edin. Bitince ellerinizi yüzünüze sürün.',
       tesrik: 'Farzın selamından hemen sonra, konuşmadan bir kere söyleyin.',
       sehivBas: 'Son oturuşta Tahiyyât’ı ve kelime-i şehadeti okuyun, salavatlara geçmeyin.',
@@ -282,6 +285,7 @@ export const rehber = {
       sehadet: 'Yalnız sağ elin şehadet parmağı kalkar.',
       dua: 'Eller açık, avuçlar yukarı bakar.',
       tesbih: 'Sağ elin başparmağı her sayıda sıradaki boğuma değer.',
+      tane: 'Sağ elin başparmağı her sayıda bir tane çeker.',
     },
     ayak: {
       ayakta: 'Ayakların arası dört parmak kadar açık.',
@@ -324,6 +328,7 @@ export const rehber = {
       sagYanda: 'İki ayak sağ yanda',
       avucYukari: 'Avuçlar yukarı',
       tesbih: 'Başparmakla sayılır',
+      tane: 'Her sayıda bir tane',
     },
     /** Okunanların anlamı. Sûrelerin meali burada değil, ayet paketindedir. */
     anlam: {

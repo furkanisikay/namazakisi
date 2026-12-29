@@ -253,7 +253,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
         detaylar: [
             'Tek başına mı, imamla mı kılıyorsunuz, cemaate geç mi yetiştiniz? Resimden seçin; geç yetişen kendi başına kaç rekât kılacağını hemen görür',
             'Namazda yanıldıysanız “Yanıldım”a dokunun: o anda olabilecek yanılmalar en üstte çıkar',
-            'Tesbihatta figür zikirleri sağ elinin parmaklarıyla sayar. Vakti kıldığınızı işaretleyince ana ekrandaki bağlantı tesbihatı açar',
+            'Tesbihatta figür 33’lük zikirleri tesbihle sayar; dilerseniz parmakla sayana geçin. Vakti kıldığınızı işaretleyince ana ekrandaki bağlantı tesbihatı açar',
             'Oynatınca Fâtiha ve sûreleri hafız, duaları yapay ses okur; ses tek dokunuşla kapanır. Dilerseniz yalnız kulaklığınızdan gelir',
             'Bakışın, ellerin ve ayakların yönünü gösteren işaretleri açıp kapatabilirsiniz',
         ],

@@ -1,5 +1,6 @@
 // Sahne: insan, kumaş, oda ve ışık. Ölçüler metre, z yukarı, kıble -y yönünde.
 import * as T0 from './uc.js';
+import { Ip, RT, TANE, TUR } from './tesbih.js';
 const T = { ...T0, wb(d) { const h = d.type === 1016, A = d.data, f = [.87, 1, 1.18]; for (let i = 0; i < A.length; i += 4) for (let j = 0; j < 3; j++) A[i + j] = h ? T0.DataUtils.toHalfFloat(T0.DataUtils.fromHalfFloat(A[i + j]) * f[j]) : A[i + j] * f[j]; } };
 const U = { goz: { value: 0 }, otur: { value: 0 } };
 const kis = (x, a, b) => Math.min(b, Math.max(a, x));
@@ -218,6 +219,47 @@ export class Insan {
   yaz(yerDoku) { this.kumas.forEach(k => k.orta()); U.otur.value = this.cikti.otur; if (yerDoku) { yerDoku.image.data.set(this.cikti.yer); yerDoku.needsUpdate = true; } }
   bosCikti() { return { z: 0, otur: 0, bm: new Float32Array(this.h.kemik * 16), k: this.kumas.map(k => ({ p: new Float32Array(k.n * 3), no: new Float32Array(k.n * 3), ao: new Uint8Array(k.n) })), yer: new Uint8Array(48 * 60).fill(255) }; }
   nokta(b, p, c) { const m = this.isk.boneMatrices, o = b * 16, [x, y, z] = p; return c.set(m[o] * x + m[o + 4] * y + m[o + 8] * z + m[o + 12], m[o + 1] * x + m[o + 5] * y + m[o + 9] * z + m[o + 13], m[o + 2] * x + m[o + 6] * y + m[o + 10] * z + m[o + 14]); }
+}
+
+/* ---------- tesbih ---------- */
+/** Noktalardan geçen, yarıçapı boyunca değişen boru: imame ve püskül. kesit: [[boyunca 0-1, yarıçap], …], tel: püskülün iplik dişi */
+class Boru {
+  constructor(kesit, mal, tel = 0) {
+    const Y = this.Y = tel ? 28 : 14, n = kesit.length, F = []; Object.assign(this, { kesit, tel, p: new Float32Array((n * Y + 1) * 3) });
+    for (let i = 0; i < n - 1; i++) for (let j = 0; j < Y; j++) { const a = i * Y + j, b = i * Y + (j + 1) % Y; F.push(a, b, a + Y, b, b + Y, a + Y); } for (let j = 0; j < Y; j++) F.push((n - 1) * Y + j, (n - 1) * Y + (j + 1) % Y, n * Y);
+    const g = this.g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(this.p, 3)); g.setIndex(F); this.mesh = new T.Mesh(g, mal); this.mesh.frustumCulled = false; this.mesh.castShadow = this.mesh.receiveShadow = true;
+  }
+  ciz(d) { // d: Vector3 dizisi
+    const { p, Y, kesit, tel } = this, m = d.length - 1, c = new T.Vector3(), t = new T.Vector3(), u = new T.Vector3(), w = new T.Vector3(), yer = (x, o) => { x *= m; const i = Math.min(m - 1, Math.floor(x)), f = x - i, [a, b, e, h] = [d[Math.max(0, i - 1)], d[i], d[i + 1], d[Math.min(m, i + 2)]]; for (const k of ['x', 'y', 'z']) o[k] = b[k] + .5 * f * (e[k] - a[k] + f * (2 * a[k] - 5 * b[k] + 4 * e[k] - h[k] + f * (3 * (b[k] - e[k]) + h[k] - a[k]))); return o; };
+    kesit.forEach(([x, r], i) => { yer(x, c); yer(Math.min(1, x + .04), t).sub(yer(Math.max(0, x - .04), u)).normalize(); u.set(-.95, .31, 0).cross(t).normalize(); w.crossVectors(t, u); for (let j = 0; j < Y; j++) { const a = j / Y * 6.28319, q = r * (tel && j % 2 ? 1 - tel : 1), o = (i * Y + j) * 3; for (const [k, ad] of ['x', 'y', 'z'].entries()) p[o + k] = c[ad] + (u[ad] * Math.cos(a) + w[ad] * Math.sin(a)) * q; } });
+    c.toArray(p, kesit.length * Y * 3); this.g.attributes.position.needsUpdate = true; this.g.computeVertexNormals();
+  }
+}
+/** Seccadede duran, tesbihatta sağ elin çektiği tesbih. Yerleri figür verisindedir (`tes`), ipi `tesbih.js` hesaplar. */
+export class Tesbih {
+  constructor(insan) {
+    const v = this.v = insan.h.tes, mal = (color, o) => new T.MeshPhysicalMaterial({ color, roughness: .3, envMapIntensity: 1, ...o }); this.i = insan; this.ip = new Ip(v.yer); this.ilk = true; this.alt = new T.Vector3(); this.kok = new T.Mesh();
+    this.tane = new T.InstancedMesh(new T.SphereGeometry(RT, 18, 12), mal(0x8e1f14, { roughness: .22, clearcoat: 1, clearcoatRoughness: .08 }), TANE); this.tane.frustumCulled = false; this.tane.castShadow = this.tane.receiveShadow = true;
+    this.imame = new Boru([[0, .0012], [.03, .0040], [.16, .0046], [.28, .0044], [.34, .0030], [.40, .0036], [.52, .0040], [.68, .0033], [.84, .0023], [.90, .0030], [.97, .0028], [1, .0012]], mal(0xc9cccf, { metalness: 1, roughness: .28 }));
+    this.puskul = new Boru([[0, .0009], [.28, .0010], [.33, .0026], [.40, .0034], [.44, .0026], [.55, .0034], [.75, .0042], [.95, .0049], [1, .0047]], mal(0x5a120d, { roughness: .7, sheen: .8, sheenRoughness: .4, sheenColor: new T.Color(0xc06050) }), .3);
+    this.iplik = new Boru([.12, .25, .375, .5, .625, .75, .88].map(x => [x, .0009]), this.puskul.mesh.material); // imamenin iki yanında ip görünür
+    this.kok.add(this.tane, this.imame.mesh, this.puskul.mesh, this.iplik.mesh); insan.kok.add(this.kok);
+    this.serbest = insan.kumas.map(k => Uint8Array.from({ length: k.n }, (_, a) => { let kol = 0; for (let j = 0; j < 4; j++) if (v.kol.includes(k.BI[a * 4 + j])) kol += k.BW[a * 4 + j]; return kol < 90; })); // elin üstünden sarkan yen zemin sayılmaz
+  }
+  /** Tesbihin çevresindeki kumaşın yüksekliği: kucağa değen taneler etekte durur. Karnın önü gibi dik duran kumaş taneyi taşımaz. */
+  zemin() {
+    const p = this.ip.p, k = [9, -9, 9, -9], N = []; for (let i = 0; i < p.length; i += 3) { k[0] = Math.min(k[0], p[i]); k[1] = Math.max(k[1], p[i]); k[2] = Math.min(k[2], p[i + 1]); k[3] = Math.max(k[3], p[i + 1]); }
+    this.i.kumas.forEach(({ p: q, no, n }, j) => { const s = this.serbest[j]; for (let a = 0, o = 0; a < n; a++, o += 3) if (s[a] && no[o + 2] ** 2 > .36 * (no[o] ** 2 + no[o + 1] ** 2 + no[o + 2] ** 2) && q[o] > k[0] - .02 && q[o] < k[1] + .02 && q[o + 1] > k[2] - .02 && q[o + 1] < k[3] + .02) N.push(q[o], q[o + 1], q[o + 2]); });
+    return (x, y, z) => { let e = 0; for (let i = 0; i < N.length; i += 3) if (N[i + 2] > e && N[i + 2] < z + .012 && (N[i] - x) ** 2 + (N[i + 1] - y) ** 2 < 4e-4) e = N[i + 2]; return e; };
+  }
+  /** s: çekilen tane sayısı (kesirli); ani: duruş atlandı, tesbih de yerine geçer */
+  kare(dt, tut, s, ani) {
+    const { v, i, ip } = this, n = (b, p) => i.nokta(b, p, new T.Vector3()).toArray(), O = n(v.uc, [0, 0, 0]);
+    const el = tut ? { tut, q: n(v.uc, v.q), p: n(v.uc, v.p).map((x, j) => x - O[j]), kap: v.kap.map(([b, a1, a2, a3, b1, b2, b3, r]) => [n(b, [a1, a2, a3]), n(b, [b1, b2, b3]), r]), yol: v.yol.map(y => y.map(p => n(v.uc, p))) } : { tut };
+    if (ani || this.ilk) ip.kur(el, s, this.zemin()); else { if (ip.uyku && !tut) return; ip.adim(dt, el, s, tut ? this.zemin() : null); } this.ilk = false;
+    const m = this.tane.instanceMatrix.array, d = a => new T.Vector3().fromArray(ip.p, a * 3); this.alt.z = 9; for (let a = 0; a < TANE; a++) { const o = a * 16; m[o] = m[o + 5] = m[o + 10] = m[o + 15] = 1; m.set(ip.p.subarray(a * 3, a * 3 + 3), o + 12); if (m[o + 14] < this.alt.z) this.alt.fromArray(m, o + 12); } this.tane.instanceMatrix.needsUpdate = true;
+    this.imame.ciz([d(TANE), d(TUR)]); this.puskul.ciz([d(TUR), d(TUR + 1), d(TUR + 2), d(TUR + 3)]); this.iplik.ciz([d(TANE - 2), d(TANE - 1), d(TANE), d(0), d(1)]);
+  }
 }
 
 /* ---------- cemaat ---------- */

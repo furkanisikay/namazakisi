@@ -1,7 +1,7 @@
 import { readFileSync } from 'fs';
 import { join } from 'path';
 import { gunzipSync } from 'zlib';
-import { adimlariKur, NAMAZLAR, SECDE_AYETLERI, yetismeler, type NamazId, type Secenek } from '../namazlar';
+import { type Adim, adimlariKur, NAMAZLAR, SECDE_AYETLERI, yetismeler, type NamazId, type Secenek } from '../namazlar';
 import { OKUMALAR, KISA_SURELER, type OkumaId, type Satir } from '../okumalar';
 import { okunusKiril, okunusLatin, okunusSec } from '../okunus';
 
@@ -139,12 +139,16 @@ describe('namazların adımları', () => {
   });
 
   // Hanefî'de namaz içinde tesbihi parmakla saymak mekruhtur; namazdan sonra sayılanlar sağ elle sayılır
-  it('namazdan sonra sayılan zikirler parmakla sayılır, namazın içinde parmakla sayılmaz', () => {
+  it('namazdan sonra sayılan zikirler tesbihle ya da parmakla sayılır, namazın içinde sayılmaz', () => {
+    const sayar = (a: Adim) => a.durus === 'tesbih' || a.durus === 'tane';
+    const kez = (a: Adim) => Math.max(...a.oku.map((o) => o.kez ?? 1), 1);
     const adim = hepsi.flatMap((x) => x.a);
-    expect(adim.filter((a) => a.rekat && a.durus === 'tesbih')).toEqual([]);
-    const sayilan = adim.filter((a) => !a.rekat && !a.durus.startsWith('secde') && a.oku.some((o) => (o.kez ?? 1) >= 3)); // sehiv ve tilavet secdesi namazdandır
-    expect(sayilan.filter((a) => a.durus !== 'tesbih').map((a) => a.oku[0].id)).toEqual([]);
-    expect(sayilan.length).toBeGreaterThan(0);
+    expect(adim.filter((a) => a.rekat && sayar(a))).toEqual([]);
+    const sayilan = adim.filter((a) => !a.rekat && !a.durus.startsWith('secde') && kez(a) >= 3); // sehiv ve tilavet secdesi namazdandır
+    // 33'lük zikir seçime göre, 3, 7 ve 10 kez okunan hep parmakla: tesbih eline alınmaya değmez
+    expect(sayilan.filter((a) => a.durus !== (kez(a) === 33 ? 'tane' : 'tesbih')).map((a) => a.oku[0].id)).toEqual([]);
+    const say = (sayma?: 'tesbih' | 'parmak') => new Set(adimlariKur('tesbihat', 0, { tesbihat: 'buyuk', sayma }).filter((a) => a.yap === 'say').map((a) => a.durus));
+    expect([say(), say('tesbih'), say('parmak')]).toEqual([new Set(['tane']), new Set(['tane']), new Set(['tesbih'])]);
   });
 
   it('her hareket parçası iki figürün verisinde var', () => {
