@@ -1,0 +1,11 @@
+# tohum: kocsesli
+# hazirlik: koc-ani
+# profil: telefon
+# Koç önerisi: duyulmayan hatırlatmaya sesli okuma. Uygulama açılıp bildirimi kurar; hat saati bildirimin anına alır, bildirimi ve
+# açılan pencereyi çeker (38-kocsesli-*).
+appId: com.furkanisikay.namazakisi
+---
+- runFlow: _acilis.yaml
+- waitForAnimationToEnd:
+    timeout: 5000
+- pressKey: Home

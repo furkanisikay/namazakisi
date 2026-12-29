@@ -169,7 +169,7 @@ describe('namazSlice', () => {
       // Diger namazlar etkilenmedi
       const sabah = s.gunlukNamazlar!.namazlar.find((n) => n.namazAdi === NamazAdi.Sabah);
       expect(sabah!.tamamlandi).toBe(false);
-      expect(mockLocalNamazDurumunuGuncelle).toHaveBeenCalledWith('2026-03-15', NamazAdi.Ogle, true, undefined);
+      expect(mockLocalNamazDurumunuGuncelle).toHaveBeenCalledWith('2026-03-15', NamazAdi.Ogle, true, undefined, undefined, undefined);
     });
 
     test('payload tarihi yuklu gunden FARKLIYSA state degismez (guard dali)', async () => {
@@ -198,7 +198,7 @@ describe('namazSlice', () => {
 
       await store.dispatch(namazDurumunuDegistir({ tarih: '2026-03-15', namazAdi: NamazAdi.Ogle, tamamlandi: true, cemaatle: true }));
       expect(ogle()).toMatchObject({ tamamlandi: true, cemaatle: true });
-      expect(mockLocalNamazDurumunuGuncelle).toHaveBeenLastCalledWith('2026-03-15', NamazAdi.Ogle, true, true);
+      expect(mockLocalNamazDurumunuGuncelle).toHaveBeenLastCalledWith('2026-03-15', NamazAdi.Ogle, true, true, undefined, undefined);
 
       await store.dispatch(namazDurumunuDegistir({ tarih: '2026-03-15', namazAdi: NamazAdi.Ogle, tamamlandi: true, cemaatle: false }));
       expect(ogle().cemaatle).toBeUndefined();

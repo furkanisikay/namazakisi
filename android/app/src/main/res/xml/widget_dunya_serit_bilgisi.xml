@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Dünya kutusu 4×1. Sabit görünüm: yapılandırma yok. -->
 <appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
-    android:description="@string/widget_aciklama"
+    android:description="@string/widget_namaz_vakti"
     android:initialLayout="@layout/widget_dunya_serit"
     android:minHeight="40dp"
     android:minResizeWidth="180dp"

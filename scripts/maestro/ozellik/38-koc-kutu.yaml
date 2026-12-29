@@ -1,0 +1,8 @@
+# tohum: kockutu
+# hazirlik: koc-ani
+# profil: telefon
+# Koç önerisi: "Kıldım" kutusu, Ayarlar'daki duyuru kartının yerinde.
+appId: com.furkanisikay.namazakisi
+---
+- runFlow: _ayarlar.yaml
+- takeScreenshot: ozk/38-koc-kutu

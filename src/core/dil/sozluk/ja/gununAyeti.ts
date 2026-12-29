@@ -17,6 +17,8 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     metniPaylasin: 'テキストを共有',
     paylasilamadi: 'このデバイスでは共有を使えません。',
     gorselPaylasin: '画像として共有',
+    logoGoster: 'ロゴ',
+    hikayeNotu: 'Instagram、WhatsApp、Facebookのストーリーにぴったりです。',
     widgetVeDuvar: 'ウィジェットと壁紙',
     widgetVeDuvarAciklama: 'ホーム画面に追加したり、ロック画面で見たりできます',
     oncekiGunler: '過去の日',

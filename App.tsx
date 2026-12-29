@@ -29,6 +29,7 @@ import { IftarSayacBildirimServisi } from './src/domain/services/IftarSayacBildi
 import { SahurSayacBildirimServisi } from './src/domain/services/SahurSayacBildirimServisi';
 import { SeriSayacBildirimServisi } from './src/domain/services/SeriSayacBildirimServisi';
 import { seriSayacAyarlariniHazirla } from './src/domain/services/SeriSayacHazirlayici';
+import { kocDinleyicisiniBaslat } from './src/domain/services/KocOneriServisi';
 import { gunSonuDinleyicisiniBaslat, gunSonuHatirlatmalariniGuncelle } from './src/domain/services/GunSonuHatirlaticiServisi';
 import { VakitBildirimYoneticiServisi } from './src/domain/services/VakitBildirimYoneticiServisi';
 import { CumaHatirlatmaServisi } from './src/domain/services/CumaHatirlatmaServisi';
@@ -448,6 +449,7 @@ const AppIcerik: React.FC = () => {
         YatisHatirlatmaServisi.getInstance().baslat();
         // Gün sonu seri hatırlatması: gün tamamlanınca o günün tetiği kalkar.
         gunSonuDinleyicisiniBaslat();
+        kocDinleyicisiniBaslat();
         // iOS canlı etkinlik (#295): yalnız uygulama açıkken başlatılabilir → açılışta eşitle,
         // kılınmışlık değişince ("Kıldım") tazele. Android'de no-op (planı sayaçlar kurar).
         if (Platform.OS === 'ios') {

@@ -16,6 +16,8 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     metniPaylasin: 'Bokabola maloba',
     paylasilamadi: 'Kokabola ekoki te na esaleli oyo.',
     gorselPaylasin: 'Bokabola lokola elilingi',
+    logoGoster: 'Logo',
+    hikayeNotu: 'Ebongi mpenza mpo na ba stories ya Instagram, WhatsApp mpe Facebook.',
     widgetVeDuvar: 'Widget mpe elilingi ya ekran',
     widgetVeDuvarAciklama: 'Bobakisa yango na ekran ya liboso, bomona yango na ekran ya kokanga',
     oncekiGunler: 'Mikɔlɔ eleki',

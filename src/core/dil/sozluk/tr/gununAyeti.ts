@@ -25,6 +25,9 @@ export const gununAyeti = {
     metniPaylasin: 'Metni paylaşın',
     paylasilamadi: 'Paylaşım bu cihazda açılamadı.',
     gorselPaylasin: 'Görsel paylaşın',
+    /** Paylaşım görselindeki küçük logo (anahtar). */
+    logoGoster: 'Namaz Akışı logosu',
+    hikayeNotu: 'Instagram, WhatsApp ve Facebook hikâyelerine tam oturur.',
     widgetVeDuvar: 'Widget ve duvar kâğıdı',
     widgetVeDuvarAciklama: 'Ana ekrana ekleyin, kilit ekranında görün',
     oncekiGunler: 'Önceki günler',

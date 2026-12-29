@@ -100,6 +100,8 @@ object DunyaKutusuGuncelleyici {
             resmiCiz(context, yonetici, id)
         } catch (e: Throwable) {
             Log.e(TAG, "Dunya cizilemedi: id=$id", e)
+            // Hiç çizilmemiş kutuda seçicinin örnek saati kalmasın: yazı resimsiz de tam gider.
+            if (id !in cizilen) yalnizYazi(context, yonetici, id)
         }
         // Işık yürüsün diye tek, yaklaşık ve UYANDIRMAYAN alarm; vakit sınırı kendi alarmıyla gelir.
         // Kutu kaldırılınca son alarm yukarıda döner, zincir kendiliğinden biter.
@@ -109,6 +111,13 @@ object DunyaKutusuGuncelleyici {
                 context, 0, DunyaKutusuAlici.niyet(context), PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
             ),
         )
+    }
+
+    private fun yalnizYazi(context: Context, yonetici: AppWidgetManager, id: Int) {
+        val boy = boy(yonetici, id) ?: return
+        val anlik = WidgetVeriDeposu.anlik(context)
+        val veri = WidgetVeriDeposu.dunya(context)
+        yonetici.updateAppWidget(id, yazi(context, yonetici, id, boy, anlik, veri, hal(anlik, veri)))
     }
 
     private fun resmiCiz(context: Context, yonetici: AppWidgetManager, id: Int) {

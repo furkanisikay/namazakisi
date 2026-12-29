@@ -61,7 +61,7 @@ describe('Offline Namaz Entegrasyon Testi (Redux namazSlice <-> LocalStorage)', 
         // 3. Verify AsyncStorage interaction
         // It saves to "namaz_verileri" key
         expect(AsyncStorage.setItem).toHaveBeenCalled();
-        const callArgs = (AsyncStorage.setItem as jest.Mock).mock.lastCall;
+        const callArgs = (AsyncStorage.setItem as jest.Mock).mock.calls.filter(([anahtar]) => anahtar.startsWith('namaz_gun_')).pop()!;
 
         // Gun-bazli model (Faz 1): anahtar `namaz_gun_<tarih>`, deger o gunun {namazAdi:bool} JSON'i.
         expect(callArgs[0]).toContain(mockDate); // Tarih artik ANAHTARDA

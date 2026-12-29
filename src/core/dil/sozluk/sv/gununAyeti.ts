@@ -16,6 +16,8 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     metniPaylasin: 'Dela text',
     paylasilamadi: 'Delning är inte tillgänglig på den här enheten.',
     gorselPaylasin: 'Dela som bild',
+    logoGoster: 'Logotyp',
+    hikayeNotu: 'Passar perfekt för händelser på Instagram, WhatsApp och Facebook.',
     widgetVeDuvar: 'Widget och bakgrundsbild',
     widgetVeDuvarAciklama: 'Lägg till den på hemskärmen, se den på låsskärmen',
     oncekiGunler: 'Tidigare dagar',

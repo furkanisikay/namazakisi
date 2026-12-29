@@ -16,6 +16,8 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     metniPaylasin: 'Raba rubutu',
     paylasilamadi: 'Ba a iya rabawa a wannan naʼura.',
     gorselPaylasin: 'Raba a matsayin hoto',
+    logoGoster: 'Tambari',
+    hikayeNotu: 'Ya dace sosai da labaran Instagram, WhatsApp da Facebook.',
     widgetVeDuvar: 'Widget da fuskar bango',
     widgetVeDuvarAciklama: 'Ku saka ta a allon gida, ku gan ta a allon kulle',
     oncekiGunler: 'Kwanakin baya',

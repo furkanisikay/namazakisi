@@ -40,6 +40,7 @@ import {
   SaatVeWidgetSayfasi,
   GununAyetiSayfasi,
   GununAyetiAyarlariSayfasi,
+  AyetPaylasSayfasi,
   DuvarDuzenleyiciSayfasi,
   YardimSayfasi,
   CamilerimSayfasi,
@@ -99,6 +100,8 @@ import {
 import { KildimIzinModali } from '../presentation/components/kildim/KildimIzinModali';
 import { useSiriEkranIstegi } from '../presentation/hooks/useSiriEkranIstegi';
 import { useNasilKilinirIstegi } from '../presentation/hooks/useNasilKilinirIstegi';
+import { useKocOnerisiIstegi } from '../presentation/hooks/useKocOnerisiIstegi';
+import { KocPenceresi } from '../presentation/components/koc/KocPenceresi';
 import { derinBaglantiYapilandirmasi, type AnaSekmeParamList } from './derinBaglantilar';
 import { anaAyrintiYerlesimiOlustur } from '../presentation/components/common/AnaAyrintiDuzeni';
 import { CihazRoluSorusu } from '../presentation/components/cihaz/CihazRoluSorusu';
@@ -161,6 +164,7 @@ const AYARLAR_EKRAN_TANIMLARI: Record<
   SaatVeWidgetAyarlari: { component: SaatVeWidgetSayfasi, baslik: (e) => e.SaatVeWidgetAyarlari },
   GununAyeti: { component: GununAyetiSayfasi, baslik: (e) => e.GununAyeti },
   GununAyetiAyarlari: { component: GununAyetiAyarlariSayfasi, baslik: (e) => e.GununAyetiAyarlari },
+  AyetPaylas: { component: AyetPaylasSayfasi, baslik: () => metin().gununAyeti.sayfa.gorselPaylasin },
   // Duvar kâğıdı düzenleyicisi kendi üst çubuğunu taşır (Vazgeçin / Uygulayın); kaydırma
   // hareketi yazıyı taşıdığı için iOS'ta kenardan geri kaydırma kapalı.
   DuvarDuzenleyici: { component: DuvarDuzenleyiciSayfasi, options: { headerShown: false, gestureEnabled: false } },
@@ -550,6 +554,7 @@ export const AppNavigator: React.FC = () => {
   const navRef = useNavigationContainerRef<RootStackParamList>();
   const siriEkranIstegiIsle = useSiriEkranIstegi(ilkKurulum === false, navRef);
   const nasilKilinirIsle = useNasilKilinirIstegi(ilkKurulum === false, navRef);
+  const kocOnerisi = useKocOnerisiIstegi(ilkKurulum === false);
 
   if (ilkKurulum === null) {
     return <View style={{ flex: 1, backgroundColor: '#fff' }} />;
@@ -586,6 +591,13 @@ export const AppNavigator: React.FC = () => {
         onEngelle={kildimOnayi.engelle}
         onVazgec={kildimOnayi.vazgec}
       />
+      {kocOnerisi.oneri ? (
+        <KocPenceresi
+          oneri={kocOnerisi.oneri}
+          onKapat={kocOnerisi.kapat}
+          onTakvim={() => navRef.navigate('MainTabs', { screen: 'Ayarlar', params: { screen: 'TakvimCakismaAyarlari', initial: false } })}
+        />
+      ) : null}
     </NavigationContainer>
   );
 };

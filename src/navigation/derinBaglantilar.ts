@@ -43,6 +43,8 @@ type AyarlarDerinParamList = {
     GununAyeti: undefined;
     /** Bağlantısı yok; sahur bildirimindeki "Nasıl kılınır" açar (`useNasilKilinirIstegi`). */
     NamazRehberi: { namaz?: NamazId } | undefined;
+    /** Bağlantısı yok; koçun "Takvimime göre ayarlayın" düğmesi açar. */
+    TakvimCakismaAyarlari: undefined;
 };
 
 /** Derin bağlantının ihtiyaç duyduğu kök yığın şekli (`RootStackParamList` ile uyumlu). */

@@ -17,6 +17,8 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     metniPaylasin: 'Nivîsê parve bikin',
     paylasilamadi: 'Parvekirin li ser vê cîhazê tune.',
     gorselPaylasin: 'Wekî wêne parve bikin',
+    logoGoster: 'Logo',
+    hikayeNotu: 'Ji bo çîrokên Instagram, WhatsApp û Facebookê tam li gorî ye.',
     widgetVeDuvar: 'Wîdcet û wêneyê dîwêr',
     widgetVeDuvarAciklama: 'Wê li dîmena xwe ya sereke zêde bikin, li ser dîmena kilîtê bibînin',
     oncekiGunler: 'Rojên berê',

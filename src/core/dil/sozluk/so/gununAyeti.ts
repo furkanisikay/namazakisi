@@ -16,6 +16,8 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     metniPaylasin: 'La wadaag qoraalka',
     paylasilamadi: 'La wadaagistu lagama heli karo qalabkan.',
     gorselPaylasin: 'U wadaag sawir ahaan',
+    logoGoster: 'Astaanta',
+    hikayeNotu: 'Waxaa lagu wadaagi karaa Instagram, WhatsApp iyo kuwo kale.',
     widgetVeDuvar: 'Wijitka iyo sawirka asalka',
     widgetVeDuvarAciklama: 'Ku dar shaashadda hore, ku arag shaashadda qufulka',
     oncekiGunler: 'Maalmihii hore',

@@ -17,6 +17,8 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     metniPaylasin: 'Bendrinti tekstą',
     paylasilamadi: 'Šiame įrenginyje bendrinti nepavyko.',
     gorselPaylasin: 'Bendrinti kaip vaizdą',
+    logoGoster: 'Logotipas',
+    hikayeNotu: 'Puikiai tinka „Instagram“, „WhatsApp“ ir „Facebook“ istorijoms.',
     widgetVeDuvar: 'Valdiklis ir ekrano fonas',
     widgetVeDuvarAciklama: 'Pridėkite prie pagrindinio ekrano, matykite užrakinimo ekrane',
     oncekiGunler: 'Ankstesnės dienos',
