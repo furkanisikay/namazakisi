@@ -12,6 +12,8 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
   sigmiyor: 'អាយ៉ាត់ថ្ងៃនេះមិនសមនឹងទំហំនេះទេ។ ប៉ះដើម្បីអាន។',
   acin: 'បើក',
   sayfa: {
+    onceki: 'ថយ',
+    sonraki: 'បន្ទាប់',
     tarih: '{gunAdi} {gun} {ay}',
     kisaTarih: '{gun} {ay}',
     metniPaylasin: 'ចែករំលែកអត្ថបទ',

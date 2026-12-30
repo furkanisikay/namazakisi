@@ -12,6 +12,8 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
   sigmiyor: 'Šiandienos ajatas netelpa į šį dydį. Palieskite ir perskaitykite.',
   acin: 'Atidaryti',
   sayfa: {
+    onceki: 'Atgal',
+    sonraki: 'Toliau',
     tarih: '{gunAdi}, {ay} {gun} d.',
     kisaTarih: '{ay} {gun}',
     metniPaylasin: 'Bendrinti tekstą',

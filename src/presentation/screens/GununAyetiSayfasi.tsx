@@ -276,7 +276,7 @@ export const GununAyetiSayfasi: React.FC = () => {
         onPress={() => gecis.git(d)}
         disabled={son}
         accessibilityRole="button"
-        accessibilityLabel={d === 1 ? s.rehber.sayfa.dugme.onceki : s.rehber.sayfa.dugme.sonraki}
+        accessibilityLabel={d === 1 ? s.gununAyeti.sayfa.onceki : s.gununAyeti.sayfa.sonraki}
         accessibilityState={{ disabled: son }}
         style={{ width: 48, height: 44, alignItems: 'center', justifyContent: 'center', opacity: son ? 0.35 : 1 }}
       >

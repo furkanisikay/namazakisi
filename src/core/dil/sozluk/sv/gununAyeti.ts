@@ -11,6 +11,8 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
   sigmiyor: 'Dagens vers får inte plats i den här storleken. Tryck för att läsa den.',
   acin: 'Öppna',
   sayfa: {
+    onceki: 'Tillbaka',
+    sonraki: 'Nästa',
     tarih: '{gunAdi} {gun} {ay}',
     kisaTarih: '{gun} {ay}',
     metniPaylasin: 'Dela text',

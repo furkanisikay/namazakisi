@@ -12,6 +12,8 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
   sigmiyor: 'આજની આયત આ કદમાં સમાતી નથી. વાંચવા ટૅપ કરો.',
   acin: 'ખોલો',
   sayfa: {
+    onceki: 'પાછળ',
+    sonraki: 'આગળ',
     tarih: '{gunAdi}, {gun} {ay}',
     kisaTarih: '{gun} {ay}',
     metniPaylasin: 'લખાણ શેર કરો',

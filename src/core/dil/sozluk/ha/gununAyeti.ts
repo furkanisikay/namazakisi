@@ -11,6 +11,8 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
   sigmiyor: 'Ayar yau ba ta dace da wannan girma ba. Ku taɓa don karanta ta.',
   acin: 'Buɗe',
   sayfa: {
+    onceki: 'Baya',
+    sonraki: 'Gaba',
     tarih: '{gunAdi}, {gun} {ay}',
     kisaTarih: '{gun} {ay}',
     metniPaylasin: 'Raba rubutu',

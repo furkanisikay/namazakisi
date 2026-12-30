@@ -17,6 +17,8 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
   sigmiyor: 'اج دی آیت ایس سائز وچ نہیں سماندی۔ پڑھن لئی ٹیپ کرو۔',
   acin: 'کھولو',
   sayfa: {
+    onceki: 'پچھے',
+    sonraki: 'اگے',
     tarih: '{gunAdi}، {gun} {ay}',
     kisaTarih: '{gun} {ay}',
     metniPaylasin: 'متن شیئر کرو',

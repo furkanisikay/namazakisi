@@ -11,6 +11,8 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
   sigmiyor: '오늘의 구절이 이 크기에 맞지 않습니다. 탭하여 읽으세요.',
   acin: '열기',
   sayfa: {
+    onceki: '뒤로',
+    sonraki: '다음',
     tarih: '{ay} {gun}일 {gunAdi}',
     kisaTarih: '{ay} {gun}일',
     metniPaylasin: '텍스트 공유',

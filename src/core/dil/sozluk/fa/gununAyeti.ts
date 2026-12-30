@@ -12,6 +12,8 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
   sigmiyor: 'آیهٔ امروز در این اندازه جا نمی‌شود. برای خواندن ضربه بزنید.',
   acin: 'باز کردن',
   sayfa: {
+    onceki: 'بازگشت',
+    sonraki: 'بعدی',
     tarih: '{gunAdi}، {gun} {ay}',
     kisaTarih: '{gun} {ay}',
     metniPaylasin: 'اشتراک‌گذاری متن',

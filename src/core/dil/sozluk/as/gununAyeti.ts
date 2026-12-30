@@ -12,6 +12,8 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
   sigmiyor: 'আজিৰ আয়াত এই আকাৰত নধৰে। পঢ়িবলৈ টিপক।',
   acin: 'খোলক',
   sayfa: {
+    onceki: 'উভতক',
+    sonraki: 'আগলৈ',
     tarih: '{gunAdi}, {gun} {ay}',
     kisaTarih: '{gun} {ay}',
     metniPaylasin: 'পাঠ শ্বেয়াৰ কৰক',

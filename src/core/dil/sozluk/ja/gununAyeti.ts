@@ -12,6 +12,8 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
   sigmiyor: '今日のアーヤはこのサイズに収まりません。タップして読んでください。',
   acin: '開く',
   sayfa: {
+    onceki: '戻る',
+    sonraki: '次へ',
     tarih: '{ay}{gun}日{gunAdi}',
     kisaTarih: '{ay}{gun}日',
     metniPaylasin: 'テキストを共有',

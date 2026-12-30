@@ -11,6 +11,8 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
   sigmiyor: 'Бүгінгі аят бұл өлшемге сыймайды. Оқу үшін түртіңіз.',
   acin: 'Ашу',
   sayfa: {
+    onceki: 'Артқа',
+    sonraki: 'Әрі қарай',
     tarih: '{gunAdi}, {gun} {ay}',
     kisaTarih: '{gun} {ay}',
     metniPaylasin: 'Мәтінмен бөлісу',

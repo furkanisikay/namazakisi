@@ -12,6 +12,8 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
   sigmiyor: 'Câu Kinh hôm nay không vừa kích thước này. Chạm để đọc.',
   acin: 'Mở',
   sayfa: {
+    onceki: 'Lùi',
+    sonraki: 'Tiếp',
     tarih: '{gunAdi}, {gun} {ay}',
     kisaTarih: '{gun} {ay}',
     metniPaylasin: 'Chia sẻ văn bản',

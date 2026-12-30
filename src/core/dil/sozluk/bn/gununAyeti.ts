@@ -11,6 +11,8 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
   sigmiyor: 'আজকের আয়াত এই আকারে আঁটে না। পড়তে ট্যাপ করুন।',
   acin: 'খুলুন',
   sayfa: {
+    onceki: 'পেছনে',
+    sonraki: 'পরবর্তী',
     tarih: '{gunAdi}, {gun} {ay}',
     kisaTarih: '{gun} {ay}',
     metniPaylasin: 'লেখা শেয়ার করুন',

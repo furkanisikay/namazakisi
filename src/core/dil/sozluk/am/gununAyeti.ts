@@ -11,6 +11,8 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
   sigmiyor: 'የዛሬው አንቀጽ በዚህ መጠን አይበቃም። ለማንበብ ይንኩ።',
   acin: 'ክፈት',
   sayfa: {
+    onceki: 'ተመለስ',
+    sonraki: 'ቀጣይ',
     tarih: '{gunAdi}፣ {ay} {gun}',
     kisaTarih: '{ay} {gun}',
     metniPaylasin: 'ጽሑፉን አጋራ',

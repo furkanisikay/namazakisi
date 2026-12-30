@@ -12,6 +12,8 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
   sigmiyor: 'بۈگۈنكى ئايەت بۇ چوڭلۇققا پاتمايدۇ. ئوقۇش ئۈچۈن چېكىڭ.',
   acin: 'ئېچىڭ',
   sayfa: {
+    onceki: 'قايتىش',
+    sonraki: 'كېيىنكى',
     tarih: '{gunAdi}، {gun}-{ay}',
     kisaTarih: '{gun}-{ay}',
     metniPaylasin: 'تېكىستنى ھەمبەھىرلەڭ',

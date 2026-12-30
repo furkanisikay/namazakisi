@@ -12,6 +12,8 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
   sigmiyor: 'Сьогоднішній аят не вміщається в цей розмір. Торкніться, щоб прочитати.',
   acin: 'Відкрити',
   sayfa: {
+    onceki: 'Назад',
+    sonraki: 'Далі',
     tarih: '{gunAdi}, {gun} {ay}',
     kisaTarih: '{gun} {ay}',
     metniPaylasin: 'Поділитися текстом',

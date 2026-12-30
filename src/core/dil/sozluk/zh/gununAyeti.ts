@@ -11,6 +11,8 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
   sigmiyor: '今天的经文放不下此尺寸。点按即可阅读。',
   acin: '打开',
   sayfa: {
+    onceki: '返回',
+    sonraki: '下一步',
     tarih: '{ay}{gun}日 {gunAdi}',
     kisaTarih: '{ay}{gun}日',
     metniPaylasin: '分享文字',

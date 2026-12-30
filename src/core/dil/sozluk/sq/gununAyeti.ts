@@ -12,6 +12,8 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
   sigmiyor: 'Ajeti i sotëm nuk nxë në këtë madhësi. Prekni për ta lexuar.',
   acin: 'Hapni',
   sayfa: {
+    onceki: 'Prapa',
+    sonraki: 'Tjetra',
     tarih: '{gunAdi}, {gun} {ay}',
     kisaTarih: '{gun} {ay}',
     metniPaylasin: 'Ndani tekstin',

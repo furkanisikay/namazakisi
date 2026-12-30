@@ -12,6 +12,8 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
   sigmiyor: 'آج کی آیت اس سائز میں نہیں سماتی۔ پڑھنے کے لیے تھپتھپائیں۔',
   acin: 'کھولیں',
   sayfa: {
+    onceki: 'واپس',
+    sonraki: 'آگے',
     tarih: '{gunAdi}، {gun} {ay}',
     kisaTarih: '{gun} {ay}',
     metniPaylasin: 'متن شیئر کریں',

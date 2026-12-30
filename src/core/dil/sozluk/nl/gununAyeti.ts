@@ -11,6 +11,8 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
   sigmiyor: 'Het vers van vandaag past niet in dit formaat. Tik om het te lezen.',
   acin: 'Openen',
   sayfa: {
+    onceki: 'Terug',
+    sonraki: 'Verder',
     tarih: '{gunAdi} {gun} {ay}',
     kisaTarih: '{gun} {ay}',
     metniPaylasin: 'Tekst delen',

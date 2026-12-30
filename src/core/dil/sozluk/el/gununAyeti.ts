@@ -12,6 +12,8 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
   sigmiyor: 'Το σημερινό εδάφιο δεν χωράει σε αυτό το μέγεθος. Πατήστε για να το διαβάσετε.',
   acin: 'Άνοιγμα',
   sayfa: {
+    onceki: 'Πίσω',
+    sonraki: 'Επόμενο',
     tarih: '{gunAdi} {gun} {ay}',
     kisaTarih: '{gun} {ay}',
     metniPaylasin: 'Κοινοποίηση κειμένου',

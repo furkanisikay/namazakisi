@@ -12,6 +12,8 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
   sigmiyor: 'Di masulud su ayat nu gay sa kadakel ini. I-tap para basaen.',
   acin: 'Bukatan',
   sayfa: {
+    onceki: 'Mbalingan',
+    sonraki: 'Tundug',
     tarih: '{gunAdi}, {ay} {gun}',
     kisaTarih: '{ay} {gun}',
     metniPaylasin: 'I-share su sulat',

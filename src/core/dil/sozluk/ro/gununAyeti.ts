@@ -11,6 +11,8 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
   sigmiyor: 'Versetul de azi nu încape în această dimensiune. Atingeți pentru a-l citi.',
   acin: 'Deschideți',
   sayfa: {
+    onceki: 'Înapoi',
+    sonraki: 'Înainte',
     tarih: '{gunAdi}, {gun} {ay}',
     kisaTarih: '{gun} {ay}',
     metniPaylasin: 'Distribuiți textul',

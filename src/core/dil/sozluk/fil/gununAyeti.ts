@@ -12,6 +12,8 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
   sigmiyor: 'Hindi kasya sa laking ito ang talata ngayon. I-tap para basahin.',
   acin: 'Buksan',
   sayfa: {
+    onceki: 'Bumalik',
+    sonraki: 'Susunod',
     tarih: '{gunAdi}, {ay} {gun}',
     kisaTarih: '{ay} {gun}',
     metniPaylasin: 'Ibahagi ang teksto',

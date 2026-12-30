@@ -12,6 +12,8 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
   sigmiyor: 'Dili mohaom niining gidak-on ang bersikulo karon. I-tap aron basahon.',
   acin: 'Ablihi',
   sayfa: {
+    onceki: 'Balik',
+    sonraki: 'Sunod',
     tarih: '{gunAdi}, {ay} {gun}',
     kisaTarih: '{ay} {gun}',
     metniPaylasin: 'Ipaambit ang teksto',

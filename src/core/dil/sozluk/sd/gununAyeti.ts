@@ -16,6 +16,8 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
   sigmiyor: 'اڄ جي آيت هن ماپ ۾ نٿي سمائجي. پڙهڻ لاءِ ٽيپ ڪريو.',
   acin: 'کوليو',
   sayfa: {
+    onceki: 'پوئتي',
+    sonraki: 'اڳتي',
     tarih: '{gunAdi}، {gun} {ay}',
     kisaTarih: '{gun} {ay}',
     metniPaylasin: 'عبارت شيئر ڪريو',
