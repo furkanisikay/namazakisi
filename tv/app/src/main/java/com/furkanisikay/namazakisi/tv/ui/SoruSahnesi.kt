@@ -83,6 +83,6 @@ fun VakitYokEkrani(il: Il, dugmeler: List<Dugme>) {
     val tarih = Bicim.tarih(Instant.ofEpochMilli(simdi).atZone(bolge).toLocalDate(), stringResource(R.string.dil_kodu))
     SoruSahnesi(
         SahneTarifi(R.drawable.sahne_yatsi), stringResource(R.string.vakit_olusmuyor),
-        "${il.ad}\n${Bicim.saat(simdi, bolge).yerelRakam()}\n$tarih", dugmeler, onGeri = null,
+        "${il.ad}\n${Bicim.saat(simdi, bolge).yerelRakam()}\n${tarih.yerelRakam()}", dugmeler, onGeri = null,
     )
 }

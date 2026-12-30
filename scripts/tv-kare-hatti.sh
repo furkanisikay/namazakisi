@@ -34,6 +34,10 @@ if [ "$(adb shell getprop persist.sys.locale | tr -d '\r')" != "$HEDEF_DIL" ]; t
     && echo "uygulama dili: $HEDEF_DIL" || echo "UYARI: uygulama dili kurulamadi ($HEDEF_DIL)"
 fi
 
+# Sagdan sola dillerde dizilis aynalanir: "ileri" sol tustur.
+ILERI=KEYCODE_DPAD_RIGHT
+case "$HEDEF_DIL" in ar*|ur*|fa*|ps*|ckb*) ILERI=KEYCODE_DPAD_LEFT ;; esac
+
 # Cihazin saati DEGISTIRILEMEZ (android-tv imaji production build: adb root yok, olculdu). Deneme
 # derlemesi `--es an <yerel tarih-saat>` ile panonun saatini kaydirir (PanoActivity.niyetiAl):
 # iftar, cuma, bayram gibi anlar bununla cekilir.
@@ -85,7 +89,7 @@ ac "$IKINDI"
 kare 10-ana-menu 0 || true
 tus KEYCODE_BACK
 kare 11-ana 1 || true
-tus KEYCODE_DPAD_RIGHT
+tus "$ILERI"
 kare 12-vakit-gezme 1 || true
 ac "$IKINDI" AYET && tus KEYCODE_BACK && { kare 13-gorunum-ayet 1 || true; }
 ac "$IKINDI" DUNYA && tus KEYCODE_BACK && { kare 14a-gorunum-dunya-taslak 0 || true; kare 14-gorunum-dunya 40 || true; }
@@ -112,7 +116,7 @@ KOSE=$(adb shell pm list features | grep -c picture_in_picture || true)
 menu() { # menu <kacinci dugme, 0 = Birlikte kilalim>
   ac "$IKINDI"
   local i
-  for i in $(seq 1 "$1"); do tus KEYCODE_DPAD_RIGHT 0.5; done
+  for i in $(seq 1 "$1"); do tus "$ILERI" 0.5; done
   tus KEYCODE_DPAD_CENTER 2
 }
 menu 0
@@ -169,7 +173,7 @@ if [ -n "$QR" ]; then
     kare 41-baglandi 0.8 || true
     kare 42-ana-telefondan 5 || true
     $ISTEMCI esitle 47555 "$UYELIK" ramazan || echo "UYARI: ramazan esitlemesi basarisiz"
-    for _ in $(seq 0 "$AYAR_SIRASI"); do tus KEYCODE_DPAD_RIGHT 0.5; done
+    for _ in $(seq 0 "$AYAR_SIRASI"); do tus "$ILERI" 0.5; done
     tus KEYCODE_DPAD_CENTER 2
     tus KEYCODE_DPAD_CENTER 3
     kare 43-telefonlar 1 || true
@@ -187,7 +191,7 @@ adb shell am force-stop "$PAKET"
 adb shell run-as "$PAKET" rm -f shared_prefs/namazakisi_cihaz_agi.xml || true
 menu "$AYAR_SIRASI"
 tus KEYCODE_DPAD_CENTER 4
-tus KEYCODE_DPAD_RIGHT
+tus "$ILERI"
 tus KEYCODE_DPAD_CENTER 2
 for r in 1 6 8 4; do tus "KEYCODE_$r" 0.4; done
 kare 50-kod-giris 1 || true
@@ -226,7 +230,7 @@ adb shell screenrecord --time-limit 25 /sdcard/odak.mp4 &
 KAYIT=$!
 sleep 1.5
 tus KEYCODE_BACK 2
-for _ in 1 2 3; do tus KEYCODE_DPAD_RIGHT 1.5; done
+for _ in 1 2 3; do tus "$ILERI" 1.5; done
 tus KEYCODE_DPAD_CENTER 1.5
 tus KEYCODE_DPAD_CENTER 2.5
 tus KEYCODE_DPAD_CENTER 6
@@ -237,6 +241,14 @@ if adb pull /sdcard/odak.mp4 "$VIDEO/tv-odak.mp4" >/dev/null 2>&1 && [ -s "$VIDE
 else
   echo "UYARI: tv odak videosu alinamadi"
 fi
+# Geri sayim surerken: seccadelerin yarisi serili, sonra son saniyeler ve "Haydi namaza".
+kare 31a-birlikte-yari 135 || true
+sleep 125
+adb shell rm -f /sdcard/birlikte.mp4 || true
+adb shell screenrecord --time-limit 30 /sdcard/birlikte.mp4 || true
+sleep 1
+adb pull /sdcard/birlikte.mp4 "$VIDEO/tv-birlikte.mp4" >/dev/null 2>&1 || echo "UYARI: birlikte videosu alinamadi"
+kare 31b-birlikte-namaz 1 || true
 adb shell settings put global animator_duration_scale 0 || true
 
 ls -la "$CIKIS"

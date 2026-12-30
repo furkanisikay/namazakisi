@@ -21,7 +21,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.graphics.drawscope.Fill
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
@@ -90,8 +92,9 @@ fun Dunya(il: Il, simdiMs: Long, modifier: Modifier = Modifier) {
                 drawCircle(Color(0xFF03060F), 6.5.dp.toPx() * k, m, style = Stroke(2.5.dp.toPx() * k))
                 if (k < .5f) return@Canvas
                 val sol = Offset(m.x - yazi.size.width - 12.dp.toPx(), m.y - yazi.size.height / 2)
-                drawText(yazi, Color(0xFF03060F), sol, drawStyle = Stroke(4.dp.toPx()))
-                drawText(yazi, Color.White, sol)
+                drawText(yazi, Color(0xFF03060F), sol, drawStyle = Stroke(4.dp.toPx(), join = StrokeJoin.Round))
+                // Yazının fırçası paylaşılır: Fill yazılmazsa önceki çağrının kontur biçimi kalır.
+                drawText(yazi, Color.White, sol, drawStyle = Fill)
             }
         }
     }

@@ -40,7 +40,7 @@ fun KoseEkrani(g: PanoGirdisi) {
         Column(Modifier.padding(start = en * .06f, top = en * .05f, end = 6.dp)) {
             with(yogunluk) {
                 SahneYazisi(p.durum.gorunenAd(p.durum.siradaki, dil), sp(.085f).dp.toSp())
-                SahneYazisi(Bicim.kalanDakika(p.durum.kalanMs, dil).yerelRakam(), sp(.15f).dp.toSp())
+                SahneYazisi(Bicim.kalanDakika(p.durum.kalanMs, dil).yerelRakam(), sp(.125f).dp.toSp())
             }
         }
     }
