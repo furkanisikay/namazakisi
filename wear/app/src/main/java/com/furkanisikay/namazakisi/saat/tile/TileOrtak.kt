@@ -154,6 +154,8 @@ object TileOrtak {
     const val ALT_YAZI = 0xFFE6EAF2L
     private const val ORTU = 0x66050916
 
+    const val ZEMIN_PAYI = 9f
+
     /** Alt satırların zemini: caminin ışıklı pencereleri tam bu yazıların arkasına denk gelir. */
     fun koyuZemin(): ModifiersBuilders.Modifiers =
         ModifiersBuilders.Modifiers.Builder()
@@ -165,7 +167,7 @@ object TileOrtak {
             )
             .setPadding(
                 ModifiersBuilders.Padding.Builder()
-                    .setStart(dp(12f)).setEnd(dp(12f)).setTop(dp(4f)).setBottom(dp(4f))
+                    .setStart(dp(ZEMIN_PAYI)).setEnd(dp(ZEMIN_PAYI)).setTop(dp(4f)).setBottom(dp(4f))
                     .build(),
             )
             .build()

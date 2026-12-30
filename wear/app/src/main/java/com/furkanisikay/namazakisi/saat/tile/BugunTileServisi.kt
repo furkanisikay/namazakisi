@@ -271,7 +271,7 @@ class BugunTileServisi : TileService() {
      */
     private fun ipucuSatiri(yazi: String, renk: Long): LayoutElementBuilders.LayoutElement =
         LayoutElementBuilders.Box.Builder()
-            .setWidth(dp(resources.configuration.screenWidthDp * IPUCU_GENISLIK_ORANI))
+            .setWidth(dp(resources.configuration.screenWidthDp * IPUCU_GENISLIK_ORANI + 2 * TileOrtak.ZEMIN_PAYI))
             .addContent(
                 LayoutElementBuilders.Text.Builder()
                     .setText(rakamlariYerellestir(yazi, sifir))
