@@ -739,6 +739,10 @@ do {
     esitMi(sahne(once, aksam12 - 10 * dk).fener, false, "sahne: ikindi kilinmadiysa once o")
     esitMi([SaatSahne.gez(secim: nil, simdikiSira: 0, yon: -1), SaatSahne.gez(secim: nil, simdikiSira: 2, yon: 1), SaatSahne.gez(secim: 5, simdikiSira: 2, yon: 1)], [0, 3, 5], "sahne: gezinme uclarda durur")
 
+    esitMi(SaatSahneMetinleri.tablo.filter { $0.value.ilerleme.isEmpty }.count, 0, "ilerleme adi her dilde")
+    let istekler: [SaatIstek] = [.kible, .tesbihat, .kildim(tarih: "2026-10-12", vakit: "ikindi")]
+    esitMi(istekler.map { SaatIstek($0.adres) }, istekler, "istek: adres gidis donus")
+    esitMi(["", "https://kible", "namazsaat://kildim", "namazsaat://baska"].map { SaatIstek($0) }, [nil, nil, nil, nil], "istek: gecersiz adres")
     esitMi(Set(SaatSahneMetinleri.tablo.keys), Set(ArayuzDili.desteklenenler), "sahne metinleri her dilde")
     esitMi(SaatSahneMetinleri.tablo.filter { $0.value.girise.count != 6 || !$0.value.sonra.contains("{sure}") }.map { $0.key }, [], "sahne metinleri tam")
 

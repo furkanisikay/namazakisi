@@ -61,6 +61,8 @@ const SAAT_FONTLARI = Object.keys(FONT_KAYNAKLARI);
 /** Saat uygulamasinin sahne resimleri (`scripts/saat/sahne-uret.js` uretir). */
 const SAHNE_KAYNAGI = path.join(KOK, 'targets', 'saat', 'sahne');
 const SAHNE_RESIMLERI = fs.readdirSync(SAHNE_KAYNAGI).filter((ad) => /\.(jpg|png)$/.test(ad)).sort();
+/** Akilli deste kartinin zemini: yalniz gokyuzleri. */
+const DESTE_RESIMLERI = SAHNE_RESIMLERI.filter((ad) => ad.endsWith('.jpg'));
 const POD_KAYNAGI = path.join(KOK, 'modules', 'expo-siri-kisayollari', 'ios');
 /** Pod'dan saat hedeflerine kopyalanan SAF dosyalar (yalniz Foundation). */
 const POD_KOPYALARI = ['VakitKarari.swift', 'WidgetKarari.swift', 'SaatIletisi.swift'];
@@ -433,7 +435,7 @@ function saatHedefleriniEkle(proje, { anaHedefUuid, anaKimlik, saatKaynaklari, w
     urunUzantisi: 'appex',
     dosyaTuru: 'wrapper.app-extension',
     kaynaklar: widgetKaynaklari,
-    paketKaynaklari: SAAT_FONTLARI,
+    paketKaynaklari: [...SAAT_FONTLARI, ...DESTE_RESIMLERI],
     kosul: 'NAMAZ_SAAT_WIDGET',
     ayarlar: {
       APPLICATION_EXTENSION_API_ONLY: 'YES',
@@ -538,6 +540,7 @@ async function saatDosyalariniYaz({ projectRoot, platformKoku, ikonYolu, surum, 
     for (const ad of SAAT_FONTLARI) fs.copyFileSync(FONT_KAYNAKLARI[ad], path.join(dizin, ad));
   }
   for (const ad of SAHNE_RESIMLERI) fs.copyFileSync(path.join(SAHNE_KAYNAGI, ad), path.join(saatDizini, ad));
+  for (const ad of DESTE_RESIMLERI) fs.copyFileSync(path.join(SAHNE_KAYNAGI, ad), path.join(widgetDizini, ad));
 
   fs.writeFileSync(path.join(saatDizini, 'Info.plist'), saatInfoPlist(surum, derleme, anaKimlik));
   fs.writeFileSync(path.join(saatDizini, `${SAAT_HEDEFI}.entitlements`), entitlementsIcerigi());
@@ -598,6 +601,7 @@ module.exports.kaynaklariKopyala = kaynaklariKopyala;
 module.exports.saatDosyalariniYaz = saatDosyalariniYaz;
 module.exports.SAAT_FONTLARI = SAAT_FONTLARI;
 module.exports.SAHNE_RESIMLERI = SAHNE_RESIMLERI;
+module.exports.DESTE_RESIMLERI = DESTE_RESIMLERI;
 module.exports.SAAT_HEDEFI = SAAT_HEDEFI;
 module.exports.WIDGET_HEDEFI = WIDGET_HEDEFI;
 module.exports.PLIST_ANAHTARI = PLIST_ANAHTARI;

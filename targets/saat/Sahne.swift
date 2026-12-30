@@ -46,8 +46,6 @@ enum Olcu {
     static let yavaslama = Animation.timingCurve(0.23, 1, 0.32, 1, duration: 0.6)
 }
 
-func sahneResmi(_ dosya: String) -> Image { Image(uiImage: UIImage(named: dosya) ?? UIImage()) }
-
 /// Icerigi butun ekrana yayar; saat ve geri dugmesi sistemin yerinde kalir.
 struct TamEkran<Icerik: View>: View {
     @ViewBuilder let icerik: () -> Icerik
@@ -295,6 +293,7 @@ struct SahneDugmesi: View {
             .contentShape(Rectangle())
         }
         .buttonStyle(BasmaBicimi())
+        .parmakKisayolu(tur == .ana)
         .accessibilityLabel(aciklama)
     }
 }

@@ -22,6 +22,8 @@ enum SaatAcilisEkrani: String {
     case ana, vakitler, onay, kilindi, kildimDemo, tesbihat, kible, uyandirma
     /// Telefondan henuz veri gelmemis ilk acilis.
     case bos
+    /// Akilli destedeki kart.
+    case kart
 }
 
 enum SaatSimulatorTohumu {

@@ -268,6 +268,7 @@ if [ -n "$VIDEO" ]; then
   # Magaza setinde olmayan hâller (inceleme icin): donulecek yon ve verisiz ilk acilis.
   YON=88 kareCek kible-donus kible "$VIDEO/kible-donus.png" 16 || true
   kareCek ilk-acilis bos "$VIDEO/ilk-acilis.png" 16 || true
+  kareCek deste-karti kart "$VIDEO/deste-karti.png" 16 || true
 fi
 
 # --- Kucuk ekran kaniti (istege bagli, video dizinine): en kucuk mevcut saat ----------

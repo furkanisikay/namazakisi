@@ -94,7 +94,7 @@ final class SaatBaglantisi: NSObject, ObservableObject, WCSessionDelegate, @unch
         depo.bekleyenEkle(b)
         // Oturum hazir degilse kayit depoda isaretli durur, etkinlesince gonderilir.
         if WCSession.default.activationState == .activated { kildimYolla(b) } else { baslat() }
-        WidgetCenter.shared.reloadAllTimelines()
+        yuzeyleriTazele()
         degisti()
     }
 
@@ -140,19 +140,25 @@ final class SaatBaglantisi: NSObject, ObservableObject, WCSessionDelegate, @unch
         // Arayuz dili (W5) yukun kardesidir: yuk ayni kalsa da dil degismis olabilir →
         // gorunumler, komplikasyonlar ve bildirim eylemi yeni dille yeniden cizilir.
         if let dil = SaatIletisi.dil(baglam), depo.diliYaz(dil) {
-            WidgetCenter.shared.reloadAllTimelines()
+            yuzeyleriTazele()
             SaatHatirlatici.paylasilan.kategorileriKur()
             degisti()
         }
         guard let json = SaatIletisi.yukJson(baglam) else { return }
         if depo.yeniYukuIsle(json, simdiMs: SaatDeposu.simdiMs()) {
-            WidgetCenter.shared.reloadAllTimelines()
+            yuzeyleriTazele()
             // Telefonun hazir plani degisti: bilekteki yerel hatirlatmalar esitlenir; uygulama
             // etkinse siradaki sessiz uyandirma da yeniden kurulur (arka planda kurulamaz).
             SaatHatirlatici.paylasilan.tazele()
             SaatUyandirici.paylasilan.kur()
             degisti()
         }
+    }
+
+    /// Kadran yuvalari, akilli deste ve Denetim Merkezi.
+    private func yuzeyleriTazele() {
+        WidgetCenter.shared.reloadAllTimelines()
+        if #available(watchOS 26.0, *) { ControlCenter.shared.reloadAllControls() }
     }
 
     private func degisti() {

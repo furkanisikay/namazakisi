@@ -19,6 +19,7 @@ struct AnaEkran: View {
     @EnvironmentObject private var baglanti: SaatBaglantisi
     @EnvironmentObject private var uyandirici: SaatUyandirici
     @Environment(\.scenePhase) private var evre
+    @ObservedObject private var yonlendirici = SaatYonlendirici.paylasilan
     @State private var yol: [SaatSayfa] = SaatSimulatorTohumu.acilisYolu
 
     var body: some View {
@@ -28,7 +29,9 @@ struct AnaEkran: View {
             // 06-uyandirma cogu denemede acilis simgesi, ardindan gelen kareleri de takiyordu);
             // gecikmeli sunum ise gecis sirasinda sistemin kapatma dugmesini kareye katiyordu.
             // Cihazda `uyandirmaKaydi()` daima nil → bu dal hic secilmez.
-            if uyandirici.calan == nil, let kayit = SaatSimulatorTohumu.uyandirmaKaydi() {
+            if SaatSimulatorTohumu.acilisEkrani == .kart {
+                SaatVerisi { KartOnizleme(veri: $0, simdi: $1) }
+            } else if uyandirici.calan == nil, let kayit = SaatSimulatorTohumu.uyandirmaKaydi() {
                 UyandirmaEkrani(kayit: kayit)
                     .environmentObject(uyandirici)
             } else {
@@ -53,6 +56,17 @@ struct AnaEkran: View {
                     // Sunum ayri bir kok: ortam aktarimina guvenmeden kapi burada da.
                     .nkoVarsayilanYaziTipi()
             }
+        }
+        // Kadrandan, akilli desteden ya da Denetim Merkezi'nden gelen istek.
+        .onOpenURL { yonlendirici.istek = SaatIstek($0.absoluteString) }
+        .onChange(of: yonlendirici.istek, initial: true) { _, istek in
+            switch istek {
+            case .kible: yol = [.kible]
+            case .tesbihat: yol = [.tesbihat]
+            case .kildim: yol = [] // `SimdiEkrani` isaretler
+            case nil: return
+            }
+            if yol != [] { yonlendirici.istek = nil }
         }
         .onChange(of: evre) { _, yeni in
             guard yeni == .active else { return }
@@ -108,6 +122,7 @@ private struct SimdiEkrani: View {
     let simdi: Date
     let ac: (SaatSayfa) -> Void
     @EnvironmentObject private var baglanti: SaatBaglantisi
+    @ObservedObject private var yonlendirici = SaatYonlendirici.paylasilan
     @Environment(\.isLuminanceReduced) private var sistemSonuk
     @Environment(\.accessibilityReduceMotion) private var hareketAzalt
     /// Tacla gezilen vaktin sirasi; nil = simdi
@@ -179,6 +194,14 @@ private struct SimdiEkrani: View {
             }
         )
         .animation(hareketAzalt ? nil : .easeOut(duration: 0.22), value: kabul)
+        .onChange(of: yonlendirici.istek, initial: true) { _, istek in
+            guard case let .kildim(tarih, vakit) = istek else { return }
+            yonlendirici.istek = nil
+            let satir = veri.flatMap { v in
+                SaatSahne.satirlar(v.durum, simdiMs: SaatDeposu.simdiMs()).first { $0.tarih == tarih && $0.vakit == vakit }
+            }
+            if let satir, satir.isaretlenebilir { isaretle(satir) } else { WKInterfaceDevice.current().play(.failure) }
+        }
         .task(id: secim) {
             guard secim != nil, await bekle(Self.secimSaniye) else { return }
             secim = nil
@@ -297,6 +320,27 @@ private struct SimdiEkrani: View {
     private var bilgi: some View {
         let metin = veri != nil ? m.veriEski : (SaatDeposu.varsayilan.surumYeniMi() ? m.saatiGuncelleyin : m.iphonedaBirKezAcin)
         return YaziBlogu(aciklama: metin) { SahneYazisi(metin: metin, boy: 9.4, satir: 5) }
+    }
+}
+
+/// Yalniz simulator karesi: akilli destedeki kart, kendi gorunumuyle.
+private struct KartOnizleme: View {
+    let veri: SaatVeri?
+    let simdi: Date
+
+    var body: some View {
+        if let veri, let aktif = veri.durum.gorunum.aktif, let bitis = veri.durum.gorunum.bitisMs {
+            let m = SaatDili.metin, ad = SaatDili.vakit.vakitAdi(aktif.vakit), vakit = SaatSahne.kayitKodu(aktif.vakit)
+            DesteKarti(
+                ad: ad, simge: "sun.haze.fill", renk: SahneRengi.vakit(vakit), simdi: simdi, bitis: SaatDeposu.tarih(bitis),
+                alt: m.bicim(m.cikisSaat, ["saat": SaatDeposu.saatMetni(bitis)]),
+                kildim: .kildim(tarih: aktif.tarih, vakit: vakit), kildimAciklama: ad, dugme: true
+            )
+            .padding(.horizontal, 12)
+            .frame(width: Olcu.en(94), height: Olcu.en(42))
+            .background(DesteZemini(gokyuzu: vakit))
+            .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
+        }
     }
 }
 

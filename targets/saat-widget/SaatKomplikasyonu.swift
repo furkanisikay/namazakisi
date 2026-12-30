@@ -5,14 +5,18 @@ import WidgetKit
 //
 // Girdiler YALNIZ vakit sinirlarinda (`WidgetKarari.sinirlar`); kalan sureyi ve ilerlemeyi
 // sistem cizer (`Text(timerInterval:)`, `ProgressView(timerInterval:)`) → dakikalik
-// tazeleme yok, WidgetKit butcesi harcanmaz. Komplikasyon SALT OKUNUR: dokununca saat
-// uygulamasi acilir ("Kildim" oradadir).
+// tazeleme yok, WidgetKit butcesi harcanmaz. Kadranda dokunus uygulamayi acar; akilli
+// destede dikdortgenin "Kildim" dugmesi vardir (`DesteKarti`, `SaatNiyeti`).
 
 struct SaatGirdisi: TimelineEntry {
     let date: Date
     /// nil → iPhone henuz veri gondermedi.
     let gorunum: WidgetGorunumu?
     let veriEski: Bool
+    /// O gun kilinan farz sayisi; nil → veri yok
+    var kilinan: Int?
+    /// Zemin: icinde bulunulan vaktin gokyuzu (KAYIT kodu)
+    var gokyuzu = "yatsi"
     /// Smart Stack (watchOS 10) onemi: suren ve kilinmamis vakit yukselir, cikisina 45 dk
     /// kala en yuksege cikar; kilininca duser. Ayrica sistem kendi sinyallerini ekler.
     var relevance: TimelineEntryRelevance? = nil
@@ -54,6 +58,8 @@ struct SaatSaglayici: TimelineProvider {
             let g = WidgetKarari.gorunum(vakitler: vakitler, kilinanlar: kilinanlar, bekleyenler: bekleyenler, simdiMs: ms)
             return SaatGirdisi(
                 date: SaatDeposu.tarih(ms), gorunum: g, veriEski: g.aktif == nil && g.sonraki == nil,
+                kilinan: SaatKarari.ekranDurumu(yuk: yuk, bekleyenler: depo.bekleyenler(), simdiMs: ms).satirlar.filter(\.kilindi).count,
+                gokyuzu: SaatSahne.simdiki(yuk, simdiMs: ms) ?? "yatsi",
                 relevance: onem(g, ms: ms)
             )
         }
@@ -89,7 +95,7 @@ struct SaatSaglayici: TimelineProvider {
         return SaatGirdisi(
             date: Date(),
             gorunum: WidgetGorunumu(aktif: ogle, bitisMs: ikindi.ms, kilindi: false, sonraki: ikindi, gunTarihi: ogle.tarih),
-            veriEski: false
+            veriEski: false, kilinan: 2, gokyuzu: "ogle"
         )
     }
 }
@@ -166,10 +172,9 @@ struct KomplikasyonGorunumu: View {
 
     var body: some View {
         icerik
-            // Smart Stack'teki dikdortgen: vaktin tonu zemine hafif duser (uygulamayla ayni dil).
             .containerBackground(for: .widget) {
                 if aile == .accessoryRectangular {
-                    Rectangle().fill(KomplikasyonMetin.renk(girdi).opacity(0.35).gradient)
+                    DesteZemini(gokyuzu: girdi.gokyuzu)
                 } else {
                     Color.clear
                 }
@@ -294,20 +299,19 @@ private struct Kose: View {
 
 private struct Dikdortgen: View {
     let girdi: SaatGirdisi
+    @Environment(\.showsWidgetContainerBackground) private var destede
 
     var body: some View {
         VStack(alignment: .leading, spacing: 1) {
             if let s = surenVakit(girdi) {
-                Label(KomplikasyonMetin.ad(s.aktif.vakit), systemImage: KomplikasyonMetin.ikon(s.aktif.vakit))
-                    .font(SaatYaziTipi.stil(.headline))
-                    .widgetAccentable()
-                Text(timerInterval: KomplikasyonMetin.aralik(girdi.date, s.bitis), countsDown: true)
-                    .font(SaatYaziTipi.stil(.title3, tasarim: .rounded).weight(.semibold))
-                    .monospacedDigit()
-                Label(SaatDeposu.saatMetni(s.bitis), systemImage: "hourglass.bottomhalf.filled")
-                    .font(SaatYaziTipi.stil(.caption2))
-                    .foregroundStyle(.secondary)
-                    .accessibilityLabel(KomplikasyonMetin.m.bicim(KomplikasyonMetin.m.cikisSaat, ["saat": SaatDeposu.saatMetni(s.bitis)]))
+                let m = KomplikasyonMetin.m, ad = KomplikasyonMetin.ad(s.aktif.vakit)
+                DesteKarti(
+                    ad: ad, simge: KomplikasyonMetin.ikon(s.aktif.vakit), renk: KomplikasyonMetin.renk(girdi),
+                    simdi: girdi.date, bitis: SaatDeposu.tarih(s.bitis),
+                    alt: m.bicim(m.cikisSaat, ["saat": SaatDeposu.saatMetni(s.bitis)]),
+                    kildim: .kildim(tarih: s.aktif.tarih, vakit: SaatSahne.kayitKodu(s.aktif.vakit)),
+                    kildimAciklama: m.bicim(m.kildimErisim, ["ad": ad]), dugme: destede
+                )
             } else if let g = girdi.gorunum, let sonraki = g.sonraki {
                 if let aktif = g.aktif, g.kilindi {
                     Label(KomplikasyonMetin.m.bicim(KomplikasyonMetin.m.kilindiBaslik, ["ad": KomplikasyonMetin.ad(aktif.vakit)]), systemImage: "checkmark.circle.fill")
