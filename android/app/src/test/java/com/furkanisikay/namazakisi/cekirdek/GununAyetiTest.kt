@@ -427,7 +427,7 @@ class GununAyetiTest {
     private fun ekli(kayitEki: String): GununAyetiYuku {
         val o = JSONObject(ham)
         o.getJSONObject("metin").put("bilgiEtiketi", "Bunu biliyor muydunuz?").put("bilgiIpucu", "Cevabı görün")
-        val k = o.getJSONArray("plan").getJSONObject(0)
+        val k = o.getJSONArray("plan").getJSONObject(1) // en erken gün: okununca plan sıralanır
         val e = JSONObject(kayitEki)
         e.keys().forEach { k.put(it, e.get(it)) }
         return requireNotNull(GununAyetiKurallari.coz(o.toString()))
