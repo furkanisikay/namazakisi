@@ -153,6 +153,39 @@ object CanliPlanKurallari {
      */
     fun kimligiDusur(plan: List<PlanOlayi>, id: String): List<PlanOlayi> = plan.filter { it.id != id }
 
+    /** Kimliğin şu an gösterilen penceresinin hedefi (gösterilmiyorsa ya da süresi dolduysa null). */
+    fun gosterilenHedef(plan: List<PlanOlayi>, id: String, simdi: Long): Long? =
+        plan.filter { it.id == id && it.gosterimMi && it.anMs <= simdi && it.hedefMs > simdi }
+            .maxByOrNull { it.anMs }?.hedefMs
+
+    /** Kapatılan pencere, konum/hesap kayması kadar oynayan hedefte de aynı penceredir. */
+    private const val KAPATMA_PAYI_MS = 60 * 60_000L
+
+    /**
+     * Kullanıcının kapattığı pencerelerin gösterimleri düşer. Kimliği günden güne DEĞİŞMEYEN
+     * sayaç (seri) ertesi gün yeniden görünür: hedefi bir gün sonradır.
+     */
+    fun kapatilanlariSuz(plan: List<PlanOlayi>, kapatilanlar: Map<String, Long>): List<PlanOlayi> =
+        plan.filterNot { o ->
+            val hedef = kapatilanlar[o.id]
+            hedef != null && o.gosterimMi && o.hedefMs <= hedef + KAPATMA_PAYI_MS
+        }
+
+    /** Yeni planda hiç geçmeyen kimlik unutulur: penceresi bitti ya da kullanıcı öğeyi kapattı. */
+    fun kapatilanlariBudat(kapatilanlar: Map<String, Long>, gelen: List<PlanOlayi>): Map<String, Long> {
+        val kimlikler = gelen.map { it.id }.toSet()
+        return kapatilanlar.filterKeys { it in kimlikler }
+    }
+
+    fun kapatilanlariCoz(json: String?): Map<String, Long> = try {
+        val o = JSONObject(json ?: "{}")
+        o.keys().asSequence().associateWith { o.getLong(it) }
+    } catch (_: Exception) {
+        emptyMap()
+    }
+
+    fun kapatilanlarJsonu(kapatilanlar: Map<String, Long>): String = JSONObject(kapatilanlar).toString()
+
     /** Plan yenilenince artık gösterilmemesi gereken (öncekiden kalan) kimlikler. */
     fun kaldirilacaklar(oncekiGosterilen: Set<String>, guncelGosterilen: Set<String>): Set<String> =
         oncekiGosterilen - guncelGosterilen

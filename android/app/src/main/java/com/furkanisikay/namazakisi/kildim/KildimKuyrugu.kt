@@ -40,8 +40,9 @@ object KildimKuyrugu {
     /**
      * @return öğe geçerliyse (yeni ya da zaten kuyrukta) true.
      *
-     * Başarılı eklemede o vaktin GERÇEK ALARMLARI (issue #74) da hemen susturulur — bekleyenler
-     * iptal, çalan alarm kapatılır. JS'in kuyruğu işlemesi Samsung uyku kısıtında dakikalar
+     * Başarılı eklemede o vaktin GERÇEK ALARMLARI (issue #74; bekleyenler iptal, çalan kapatılır),
+     * bekleyen muhafız bildirimleri, sesli okumaları ve gösterilen uyarıları da hemen kalkar
+     * ([BildirimKildimIsleyici.uyarilariSustur]). JS'in kuyruğu işlemesi Samsung uyku kısıtında dakikalar
      * sürebilir; bu arada saatten "Kıldım" diyen kişiye DND delen alarm çalmamalı (Fable M1).
      * Kaynaktan bağımsızdır: yeni bir kuyruk kaynağı eklendiğinde de kendiliğinden geçerli.
      */
@@ -58,6 +59,7 @@ object KildimKuyrugu {
         } catch (e: Exception) {
             Log.w(TAG, "Vaktin alarmlari susturulamadi; JS kuyrugu tamamlayacak", e)
         }
+        BildirimKildimIsleyici.uyarilariSustur(context, BildirimKildimKurallari.Vakit(tarih!!, vakit!!))
         return true
     }
 

@@ -145,6 +145,13 @@ export function gununAyetiGorunumu(kayit: GununAyetiKaydi, dil: DilKodu = aktifD
   return gorunumKur(kayit, dil, ayetMealiOku(kayit, dil), mealDiliMi(dil) ? ayetTemeli().kaynaklar.mealler[dil] : null);
 }
 
+/** Okuma ekranının künyesi: "İsrâ suresi, 30. ayet" ("17:30" saat sanılabilir); öteki dillerde "Quran 17:30". */
+export function okumaKunyesi(ref: string, dil: DilKodu = aktifDil()): string {
+  const m = sozluk(dil).gununAyeti;
+  const [sure, ayet] = ref.split(':');
+  return dil === 'tr' ? bicim(m.ekran.uzunKunye, { sure: sureAdiTr(Number(sure)), ref: ayet }) : bicim(m.ekran.uzunKunye, { sure: m.kuran, ref });
+}
+
 /** Duvar kâğıdı anının ayeti; o dilde meali yoksa yalnız Arapça. */
 export function anAyetiGorunumu(an: DuvarAni, dil: DilKodu = aktifDil()): GununAyetiGorunumu {
   const t = ayetTemeli();
@@ -210,6 +217,8 @@ export interface AyetDilimi {
   /** Ayetin gösterilmeye başladığı an, epoch ms. */
   baslangicMs: number;
   kayit: GununAyetiKaydi;
+  /** Dilim bir vakitle başlıyorsa vaktin sırası (0 imsak, 1 öğle … 4 yatsı); saat başıyla başlıyorsa yok. */
+  vakit?: number;
 }
 
 const gunEkle = (gun: Date, n: number): Date => new Date(gun.getFullYear(), gun.getMonth(), gun.getDate() + n);
@@ -243,13 +252,13 @@ export function gununDilimleri(
     });
   }
   const v = siklik === 'vakit' ? vakitler(gun) : null;
-  if (!v) return [{ gun: gunMetni, baslangicMs: bas, kayit: gununAyetiKaydi(gunMetni, dil) }];
+  if (!v) return [{ gun: gunMetni, baslangicMs: bas, kayit: gununAyetiKaydi(gunMetni, dil), vakit: 0 }];
   const dilimler: AyetDilimi[] = [];
   v.forEach((t, i) => {
     const ms = i === 0 ? bas : t.getTime();
     // Uç enlemde hesaplanamayan ya da sırası bozulan vakit atlanır.
     if (i > 0 && !(ms > dilimler[dilimler.length - 1].baslangicMs)) return;
-    dilimler.push({ gun: gunMetni, baslangicMs: ms, kayit: siradakiKayit(gunNumarasi(gunMetni) * v.length + i, dil) });
+    dilimler.push({ gun: gunMetni, baslangicMs: ms, kayit: siradakiKayit(gunNumarasi(gunMetni) * v.length + i, dil), vakit: i });
   });
   return dilimler;
 }
@@ -277,6 +286,25 @@ export function sonDilimler(
     gun = gunEkle(gun, -1);
   }
   return sonuc.slice(0, onceki + 1);
+}
+
+/** Şimdikinden sonra gelecek ilk FARKLI ayetin dilimi (yalnız imsakta süren ayet sayılmaz). */
+export function siradakiDilim(
+  simdi: Date,
+  imsak: ImsakKaynagi,
+  siklik: AyetSikligi,
+  vakitler: VakitBaslangiciKaynagi,
+  dil: DilKodu = aktifDil()
+): AyetDilimi | null {
+  const suanki = sonDilimler(simdi, imsak, siklik, vakitler, 0, dil)[0];
+  const gun = aktifNamazGunu(simdi, imsak);
+  for (let n = 0; n < 3; n++) {
+    const d = gununDilimleri(gunEkle(gun, n), imsak, siklik, vakitler, dil).find(
+      (x) => x.baslangicMs > simdi.getTime() && x.kayit.ref !== suanki.kayit.ref
+    );
+    if (d) return d;
+  }
+  return null;
 }
 
 export interface GununAyetiPlanKaydi extends GununAyetiGorunumu {

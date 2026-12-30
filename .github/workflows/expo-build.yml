@@ -138,6 +138,9 @@ on:
 concurrency:
   group: eas-build-${{ github.ref_name }}
   cancel-in-progress: false
+  # Varsayilan (single) yeni kosu gelince BEKLEYENI iptal eder. Kosularin girdileri farkli
+  # (iOS, yalniz gonderim, saat/TV): biri otekinin yerini tutmaz, hepsi sirayla kosar.
+  queue: max
 
 # Least-privilege: varsayilan read-only; dispatch yapan job actions:write ekler
 permissions:
@@ -196,7 +199,7 @@ jobs:
           path: node_modules
           # Node surumu ANAHTARA dahil: Node surumu degisince (20 → 22 gibi) eski
           # node_modules geri yuklenmesin (native/binary artifact uyusmazligi).
-          key: ${{ runner.os }}-node${{ env.NODE_VERSION }}-${{ hashFiles('package-lock.json') }}
+          key: ${{ runner.os }}-node${{ env.NODE_VERSION }}-${{ hashFiles('package-lock.json', 'patches/**') }}
 
       - name: 📚 Install dependencies
         if: steps.cache-modules.outputs.cache-hit != 'true'
@@ -612,6 +615,7 @@ jobs:
           fi
 
       - name: 🚀 TestFlight'e Gönder
+        id: testflight
         if: |
           inputs.build_ios == true &&
           inputs.testflight_a_gonder == true &&
@@ -753,10 +757,14 @@ jobs:
           IOS_DURUM="${{ inputs.build_ios == true && (steps.ios_durum.outputs.durum == 'FINISHED' && '✅ Başarılı' || format('❌ {0}', steps.ios_durum.outputs.durum)) || '⏭️ Seçilmedi' }}"
           if [ "${{ inputs.build_ios }}" != "true" ] || [ "${{ inputs.testflight_a_gonder }}" != "true" ]; then
             TESTFLIGHT_DURUM="⏭️ Seçilmedi"
-          elif [ "${{ steps.asc.outputs.available }}" == "true" ]; then
+          elif [ "${{ steps.testflight.outcome }}" = "success" ]; then
             TESTFLIGHT_DURUM="✅ Gönderildi"
-          else
+          elif [ "${{ steps.testflight.outcome }}" = "failure" ]; then
+            TESTFLIGHT_DURUM="❌ Gönderim başarısız"
+          elif [ "${{ steps.asc.outputs.available }}" = "false" ]; then
             TESTFLIGHT_DURUM="⚠️ ASC_API_KEY eksik"
+          else
+            TESTFLIGHT_DURUM="❌ Gönderilmedi (iOS paketi yok)"
           fi
 
           # Adimlarin GERCEK sonucu (eskiden secret varligi "Gönderildi" sayiliyordu).
@@ -821,6 +829,21 @@ jobs:
           fi
           echo "::error title=Telefon AAB'si üretilmedi::EAS durumu=${DURUM:--}, yol=${YOL:--}. Play'e telefon paketi GİTMEDİ."
           exit 1
+
+      # iOS adimi da continue-on-error: kapi olmadan uretilmeyen paket yesil gorunur.
+      - name: 🚦 iOS teslim kapısı
+        if: always() && inputs.build_ios == true && inputs.sadece_submit != true
+        run: |
+          DURUM="${{ steps.ios_durum.outputs.durum }}"
+          case "$DURUM" in
+            FINISHED)
+              echo "✅ iOS paketi üretildi" ;;
+            IN_QUEUE|IN_PROGRESS|NEW|PENDING_CANCEL)
+              echo "::warning title=iOS beklemede::EAS build'i hâlâ $DURUM. TestFlight'a gönderilmedi; bitince Expo panelinden gönderin." ;;
+            *)
+              echo "::error title=iOS paketi üretilmedi::EAS durumu=${DURUM:--}. TestFlight'a paket GİTMEDİ."
+              exit 1 ;;
+          esac
 
   # ========================================================================
   # Saat (Wear OS) + Android TV → Play form faktörü kanalları

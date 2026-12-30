@@ -6,6 +6,7 @@ import android.app.NotificationManager
 import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
+import android.content.SharedPreferences
 import android.os.Build
 import android.util.Log
 import expo.modules.countdownnotification.cekirdek.CanliPlanKurallari
@@ -28,7 +29,8 @@ import expo.modules.countdownnotification.cekirdek.CanliPlanKurallari.PlanOlayi
  *
  * Kullanıcı bildirimi kapatırsa (kaydırma / "Durdur") ya da "Kıldım" derse, ya da JS
  * sayacı durdurursa o kimliğin İLERİDEKİ olayları da düşer (`kimligiDusur`) — plan
- * kapatılan sayacı bir sonraki dilimde geri getirmesin.
+ * kapatılan sayacı bir sonraki dilimde geri getirmesin. Kullanıcının kapattığı pencere
+ * ayrıca saklanır (`kullaniciKapatti`): JS planı baştan gönderince de geri gelmez.
  */
 object CanliPlan {
     private const val TAG = "CanliPlan"
@@ -36,6 +38,8 @@ object CanliPlan {
     private const val ANAHTAR_PLAN = "plan"
     private const val ANAHTAR_SON = "son"
     private const val ANAHTAR_GOSTERILEN = "gosterilen"
+    /** Kullanıcının kapattığı pencereler: `{ kimlik: hedefMs }`. */
+    private const val ANAHTAR_KAPATILAN = "kapatilan"
 
     /** Zincirin tek istek kodu: yeniden kurmak öncekinin YERİNE geçer. */
     private const val ISTEK_KODU = 0x4E4F57
@@ -43,11 +47,18 @@ object CanliPlan {
     /** Now Bar'a özel adayların kanalı (`canliSayacPlani.ts > CANLI_SAYAC_KANALI`). */
     const val KANAL = "canli_sayac"
 
+    /** @param jstenGeldi false → saklı plan yeniden kuruluyor (kapatılanlar onda zaten yok, unutulmaz). */
     @Synchronized
-    fun kur(context: Context, json: String) {
+    fun kur(context: Context, json: String, jstenGeldi: Boolean = true) {
         val app = context.applicationContext
-        val plan = CanliPlanKurallari.planiCoz(json)
         val prefs = app.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+        val gelen = CanliPlanKurallari.planiCoz(json)
+        var kapatilanlar = CanliPlanKurallari.kapatilanlariCoz(prefs.getString(ANAHTAR_KAPATILAN, null))
+        if (jstenGeldi && kapatilanlar.isNotEmpty()) {
+            kapatilanlar = CanliPlanKurallari.kapatilanlariBudat(kapatilanlar, gelen)
+            kapatilanlariYaz(prefs, kapatilanlar)
+        }
+        val plan = CanliPlanKurallari.kapatilanlariSuz(gelen, kapatilanlar)
         val simdi = System.currentTimeMillis()
         val guncel = CanliPlanKurallari.vadesiGelenler(plan, Long.MIN_VALUE, simdi)
         val oncekiGosterilen = prefs.getStringSet(ANAHTAR_GOSTERILEN, emptySet())?.toSet() ?: emptySet()
@@ -101,7 +112,30 @@ object CanliPlan {
         val json = prefs.getString(ANAHTAR_PLAN, null) ?: return
         // Gösterilen kümesi geçersiz (bildirimler silindi); `kur` baştan kurar.
         prefs.edit().remove(ANAHTAR_GOSTERILEN).apply()
-        kur(app, json)
+        kur(app, json, jstenGeldi = false)
+    }
+
+    /**
+     * Kullanıcı bildirimi kaydırdı / "Gizle" dedi: o pencere bitene kadar JS planı yeniden
+     * gönderse de gösterilmez ("Kıldım" ve JS durdurması buradan GEÇMEZ).
+     */
+    @Synchronized
+    fun kullaniciKapatti(context: Context, id: String) {
+        try {
+            val prefs = context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+            val plan = CanliPlanKurallari.planiCoz(prefs.getString(ANAHTAR_PLAN, null))
+            val hedef = CanliPlanKurallari.gosterilenHedef(plan, id, System.currentTimeMillis())
+            if (hedef != null) {
+                kapatilanlariYaz(prefs, CanliPlanKurallari.kapatilanlariCoz(prefs.getString(ANAHTAR_KAPATILAN, null)) + (id to hedef))
+            }
+        } catch (e: Exception) {
+            Log.w(TAG, "Kapatilan sayac saklanamadi", e)
+        }
+        kimligiDusur(context, id)
+    }
+
+    private fun kapatilanlariYaz(prefs: SharedPreferences, kapatilanlar: Map<String, Long>) {
+        prefs.edit().putString(ANAHTAR_KAPATILAN, CanliPlanKurallari.kapatilanlarJsonu(kapatilanlar)).apply()
     }
 
     /**

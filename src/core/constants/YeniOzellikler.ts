@@ -388,8 +388,8 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
     {
         id: 'gunun-ayeti-android',
         platformlar: ['android'],
-        surum: '0.91.0',
-        tarih: '2026-12-28',
+        surum: '0.97.0',
+        tarih: '2026-12-30',
         baslik: 'Günün ayeti ana ekranınızda',
         aciklama:
             'Her gün imsakta değişen bir ayeti ve mealini ana ekranınıza widget olarak ekleyebilir, isterseniz kilit ekranınızın duvar kâğıdı yapabilirsiniz.',
@@ -411,8 +411,8 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
         id: 'gunun-ayeti-ios',
         platformlar: ['ios'],
         yetenek: 'iosWidget',
-        surum: '0.91.0',
-        tarih: '2026-12-28',
+        surum: '0.97.0',
+        tarih: '2026-12-30',
         baslik: 'Günün ayeti ana ekranınızda',
         aciklama:
             'Her gün imsakta değişen bir ayeti ve mealini ana ekranınıza ve kilit ekranınıza widget olarak ekleyebilirsiniz.',
@@ -659,7 +659,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
         id: 'wear-kadran-yuzeyleri',
         oncekiIdler: ['wear-tesbihat', 'saat-is-bolumu'],
         platformlar: ['android'],
-        surum: '0.97.0',
+        surum: '0.98.0',
         tarih: '2026-12-30',
         baslik: 'Wear OS saatinizde Namaz Akışı',
         aciklama:
@@ -848,7 +848,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
     {
         id: 'apple-watch-uygulamasi',
         platformlar: ['ios'],
-        surum: '0.97.0',
+        surum: '0.98.0',
         tarih: '2026-12-30',
         baslik: 'Namaz Akışı Apple Watch\'ta',
         aciklama:

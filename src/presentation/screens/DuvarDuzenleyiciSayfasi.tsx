@@ -22,7 +22,7 @@ import * as React from 'react';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ActivityIndicator, Dimensions, PanResponder, Platform, ScrollView, Text, TouchableOpacity, View, type GestureResponderEvent } from 'react-native';
 import FontAwesome5 from '@expo/vector-icons/FontAwesome5';
-import { useNavigation, useRoute, type RouteProp } from '@react-navigation/native';
+import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Circle, Path, Polygon, Rect } from 'react-native-svg';
@@ -50,7 +50,6 @@ import {
   etkinSaatAlani,
   fotoKaydir,
   gokMu,
-  hazirUygula,
   hizaSec,
   istenenMerkez,
   surukleMerkezi,
@@ -149,8 +148,6 @@ export const DuvarDuzenleyiciSayfasi: React.FC = () => {
   const m = s.gununAyeti;
   const d = m.duvar;
   const navigation = useNavigation<NativeStackNavigationProp<AyarlarStackParamList>>();
-  const route = useRoute<RouteProp<AyarlarStackParamList, 'DuvarDuzenleyici'>>();
-  const hazir = route.params?.hazir;
   const insets = useSafeAreaInsets();
   const platform: DuvarPlatformu = Platform.OS === 'ios' ? 'ios' : 'android';
   const yaziTipleri = useDuvarYaziTipleri();
@@ -212,21 +209,11 @@ export const DuvarDuzenleyiciSayfasi: React.FC = () => {
         kayitliRef.current = a;
         setKayitli(a);
         setSaatKaynagi(kaynak);
-        setTaslak(hazir && hazir !== 'foto' ? hazirUygula(a, hazir) : a);
-        // Seçici geçiş animasyonu bitince açılır (iOS'ta geçiş sürerken sunulan seçici görünmeyebilir).
-        if (hazir === 'foto') {
-          const kaldir = navigation.addListener('transitionEnd', (olay) => {
-            if (olay.data?.closing) return;
-            kaldir();
-            if (!iptal) fotoSec().catch(() => undefined);
-          });
-        }
+        setTaslak(a);
       });
     return () => {
       iptal = true;
     };
-    // Yalnız açılışta: hazır görünüm bir kez uygulanır.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   // Uygulanmadan çıkılırsa bu oturumda kopyalanan fotoğraflar silinir.
