@@ -441,6 +441,9 @@ function ozellikTohumVerisi({ varyant = 'ozellik', tema = 'acik', boylam } = {})
         depo.kaza_oneri_ayarlari = JSON.stringify({ farzSonrasiOner: false });
     }
 
+    // Hutbe agdan iner; kareler agsiz ve gunu belli olsun diye birikim elle konur (yalniz Turkce: `en` bos hâldir).
+    depo.hutbe_arsivi_tr = JSON.stringify({ ...require('./ornek-hutbe.json'), sonDeneme: 0 });
+
     const kocMu = KOC_VARYANTLARI.includes(varyant);
     if (varyant === 'sahur' || varyant === 'sehir' || kocMu) {
         const kapali = (anahtar) => { depo[anahtar] = JSON.stringify({ ...JSON.parse(depo[anahtar]), aktif: false }); };

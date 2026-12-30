@@ -438,6 +438,9 @@ hazirlik_bitir() {
           adb shell cmd statusbar collapse || true
         done
       fi
+      if [ "$1" = "tarih-122513172026" ] && [ "$2" != koyu ]; then
+        bash scripts/android-hutbe-telefon.sh "$PAKET" "$CIKIS/${PROFIL}-$2" || echo "UYARI: hutbede telefon hatirlatmasi beklendigi gibi degil"
+      fi
       for a in window_animation_scale transition_animation_scale animator_duration_scale; do
         adb shell settings put global "$a" 0
       done
