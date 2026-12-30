@@ -153,26 +153,37 @@ export const GununAyetiSayfasi: React.FC = () => {
   const [blokY, setBlokY] = useState(0);
   const yaziUstu = ust + Math.max(0, alan - blokY) / 2;
   const kayma = useRef(new Animated.Value(0)).current;
+  const olcek = useRef(new Animated.Value(1)).current;
   const gezinme = useRef(new Animated.Value(1)).current;
-  const fark = Math.max(0, panelY - anaY.current - GEZINME);
-  const hedefKayma = panel === 'ana' ? 0 : -Math.min(fark / 2, Math.max(0, (alan - blokY) / 2 - 8));
+  // Büyük panelde ayet panelin altında yarım kalmaz: kalan yere ortalanır, sığmazsa bütünüyle küçülür.
+  const gorunen = panel === 'ana' ? alan : Math.min(alan, kap.y - panelY - ust - 12);
+  const hedefKayma = -(alan - gorunen) / 2;
+  const hedefOlcek = blokY ? Math.min(1, Math.max(0, gorunen) / Math.min(blokY, alan)) : 1;
   useEffect(() => {
     const ayarla = [
       { deger: kayma, toValue: hedefKayma },
+      { deger: olcek, toValue: hedefOlcek },
       { deger: gezinme, toValue: panel === 'ana' ? 1 : 0 },
     ];
     if (azalt) ayarla.forEach((a) => a.deger.setValue(a.toValue));
     else Animated.parallel(ayarla.map((a) => Animated.timing(a.deger, { toValue: a.toValue, duration: PANEL_SURESI, easing: CEKMECE, useNativeDriver: true }))).start();
-  }, [hedefKayma, panel, azalt, kayma, gezinme]);
+  }, [hedefKayma, hedefOlcek, panel, azalt, kayma, olcek, gezinme]);
 
-  const anaPaneleDon = useCallback(() => setPanel('ana'), []);
+  /** Kalem açılırken yazı; çarpı ve geri buna döner. `null` = "Tüm ayarlar"dan geçildi, orası kendi kaydeder. */
+  const ilkYazi = useRef<DuvarKagidiAyari['yazi'] | null>(null);
+  const anaPaneleDon = useCallback(() => {
+    const ilk = ilkYazi.current;
+    ilkYazi.current = null;
+    if (ilk && ilk !== ayarRef.current.yazi) void kaydet({ ...ayarRef.current, yazi: ilk }, false);
+    setPanel('ana');
+  }, [kaydet]);
   const onizlemeyiKapat = useCallback(() => setOnizle(false), []);
   useDonanimGeriTusu(
     odakta && (panel !== 'ana' || onizle),
     useCallback(() => {
       if (onizle) setOnizle(false);
-      else setPanel('ana');
-    }, [onizle])
+      else anaPaneleDon();
+    }, [onizle, anaPaneleDon])
   );
   useEffect(() => {
     if (!onizle) return;
@@ -242,13 +253,21 @@ export const GununAyetiSayfasi: React.FC = () => {
     [goster, kaydet]
   );
   const duzenlemeyiBitir = () => {
-    setPanel('ana');
-    if (!android || !ayarRef.current.acik || engelli) return;
+    const degisti = ilkYazi.current !== null && ilkYazi.current !== ayarRef.current.yazi;
+    ilkYazi.current = null;
+    // Yazı kilit ekranı içindir; orada durmuyorsa sonraki adım kurmaktır.
+    setPanel(!android && degisti ? 'kurulum' : 'ana');
+    if (!android || engelli) return;
+    if (!ayarRef.current.acik) {
+      if (degisti) setOnayGorunur(true);
+      return;
+    }
     void kaydet(ayarRef.current);
     setOnizle(true);
   };
 
   const duzenleyiciyiAc = () => {
+    ilkYazi.current = null;
     geriAlBandiniKapat();
     navigation.navigate('DuvarDuzenleyici');
   };
@@ -344,7 +363,7 @@ export const GununAyetiSayfasi: React.FC = () => {
     if (panel === 'siklik') return <SiklikPaneli onKapat={anaPaneleDon} onIcerik={() => setBilgide(false)} />;
     if (panel === 'paylas')
       return <PaylasPaneli ayet={ayet} ayar={cizilen} foto={foto} yaziTipleri={yaziTipleri} onKapat={anaPaneleDon} onBaskaArkaPlan={() => navigation.navigate('AyetPaylas', { ayetRef: ayet.ref, ...(bilgide ? { bilgi: true } : null) })} />;
-    if (panel === 'duzen') return <DuzenlemePaneli yazi={ayar.yazi} yaziTipleri={yaziTipleri} onYazi={yaziYaz} onTumAyarlar={duzenleyiciyiAc} onTamam={duzenlemeyiBitir} />;
+    if (panel === 'duzen') return <DuzenlemePaneli yazi={ayar.yazi} yaziTipleri={yaziTipleri} onYazi={yaziYaz} onTumAyarlar={duzenleyiciyiAc} onTamam={duzenlemeyiBitir} onVazgec={anaPaneleDon} />;
     if (panel === 'kurulum') return <KilitKurulumPaneli {...cizimOrtak} ayet={kilitAyeti} onKapat={anaPaneleDon} onNasilDuracak={() => setOnizle(true)} />;
     return anaPanel;
   };
@@ -368,14 +387,14 @@ export const GununAyetiSayfasi: React.FC = () => {
           <Text accessibilityRole="header" numberOfLines={1} style={{ flex: 1, textAlign: 'center', fontSize: 17, fontWeight: '600', color: renk }}>
             {ayet.soru ? m.bilgi.baslik : m.baslik}
           </Text>
-          <TouchableOpacity testID="gunun-ayeti-kalem" onPress={() => setPanel('duzen')} accessibilityRole="button" accessibilityLabel={m.duvar.duzenleyin} style={{ width: 48, height: 48, alignItems: 'center', justifyContent: 'center' }}>
+          <TouchableOpacity testID="gunun-ayeti-kalem" onPress={() => { ilkYazi.current = ayarRef.current.yazi; setPanel('duzen'); }} accessibilityRole="button" accessibilityLabel={m.duvar.duzenleyin} style={{ width: 48, height: 48, alignItems: 'center', justifyContent: 'center' }}>
             <FontAwesome5 name="pen" size={16} color={renk} solid />
           </TouchableOpacity>
         </View>
 
         {alan > 0 && kayitli ? (
           <View style={{ height: alan + GEZINME }} {...gecis.panHandlers}>
-            <Animated.View style={{ height: alan, transform: [{ translateY: kayma }] }}>
+            <Animated.View style={{ height: alan, transform: [{ translateY: kayma }, { scale: olcek }] }}>
               <Animated.View style={gecis.stil}>
                 <OkunanAyet
                   ayet={ayet}
@@ -387,7 +406,6 @@ export const GununAyetiSayfasi: React.FC = () => {
                   mealTipi={yaziTipiAdi(ayar.yazi.tip, yaziTipleri)}
                   cevapAcik={acilanCevap === ayet.ref || (!!params?.cevap && gecis.i === 0)}
                   onCevap={() => setAcilanCevap(ayet.ref)}
-                  kunyeGizli={panel === 'ayrinti'}
                   onSecde={() => navigation.navigate('NamazRehberi', { namaz: 'tilavet' })}
                   onBoy={setBlokY}
                 />
@@ -431,7 +449,7 @@ export const GununAyetiSayfasi: React.FC = () => {
         onTutamak={(yon) => {
           if (panel === 'ana') {
             if (yon !== 'asagi') setPanel('ayrinti');
-          } else if (yon !== 'yukari') setPanel('ana');
+          } else if (yon !== 'yukari') anaPaneleDon();
         }}
         onYukseklik={setPanelY}
       >

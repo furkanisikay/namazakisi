@@ -291,6 +291,26 @@ describe('GununAyetiSayfasi', () => {
             fireEvent.press(e.getByTestId('gunun-ayeti-tamam'));
             await waitFor(() => expect(mockServis.duvarKagidiniSimdiUygula).toHaveBeenCalledTimes(1));
         });
+
+        it('kalemde çarpı yazıyı eski hâline döndürür', async () => {
+            ayarla({ acik: true });
+            const e = await ac();
+            fireEvent.press(e.getByTestId('gunun-ayeti-kalem'));
+            fireEvent.press(e.getByTestId('gunun-ayeti-tip-sade'));
+            fireEvent.press(e.getByTestId('gunun-ayeti-panel-kapat'));
+            await waitFor(() => expect(mockServis.duvarAyariKaydet).toHaveBeenLastCalledWith(expect.objectContaining({ yazi: expect.objectContaining({ tip: 'klasik' }) })));
+            expect(mockServis.duvarKagidiniSimdiUygula).not.toHaveBeenCalled();
+        });
+
+        it.each(['android', 'ios'] as const)('kilit ekranında durmuyorken "Tamam" değişikliğin görüneceği yeri önerir (%s)', async (os) => {
+            jest.replaceProperty(Platform, 'OS', os);
+            const e = await ac();
+            fireEvent.press(e.getByTestId('gunun-ayeti-kalem'));
+            fireEvent.press(e.getByTestId('gunun-ayeti-tip-sade'));
+            fireEvent.press(e.getByTestId('gunun-ayeti-tamam'));
+            if (os === 'ios') expect(e.getByTestId('gunun-ayeti-kurulum')).toBeTruthy();
+            else expect(e.getByTestId('onay-birincil')).toBeTruthy();
+        });
     });
 
     describe('sıklık', () => {

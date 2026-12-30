@@ -12,6 +12,7 @@ import { SECDE_AYETLERI } from '../../../../core/rehber/namazlar';
 import { useAktifDil, useMetin } from '../../../hooks/useMetin';
 import { YonluIkon } from '../../common/YonluIkon';
 import { surumuKoru } from '../../metin/surumuKoru';
+import { ArapcaMetin } from '../ArapcaMetin';
 
 const ARAPCA = 36;
 const MEAL = 21;
@@ -33,14 +34,12 @@ interface Props {
   /** Bilginin cevabı açık mı? */
   cevapAcik: boolean;
   onCevap: () => void;
-  /** Açılan panel künyeyi tam yazar; alttaki satır panelin kenarında yarım kalmasın. */
-  kunyeGizli?: boolean;
   onSecde: () => void;
   /** Yerleşen metnin yüksekliği (dp). */
   onBoy?: (boy: number) => void;
 }
 
-export const OkunanAyet: React.FC<Props> = ({ ayet, genislik, yukseklik, renk, perde, arapcaTipi, mealTipi, cevapAcik, onCevap, kunyeGizli, onSecde, onBoy }) => {
+export const OkunanAyet: React.FC<Props> = ({ ayet, genislik, yukseklik, renk, perde, arapcaTipi, mealTipi, cevapAcik, onCevap, onSecde, onBoy }) => {
   const s = useMetin();
   const m = s.gununAyeti;
   const dil = useAktifDil();
@@ -62,7 +61,7 @@ export const OkunanAyet: React.FC<Props> = ({ ayet, genislik, yukseklik, renk, p
           <Text testID="gunun-ayeti-cevap" style={{ fontFamily: mealTipi, fontSize: Math.min(meal, boyut), lineHeight: Math.min(meal, boyut) * 1.45, textAlign: 'center', color: renk }}>
             {cevap}
           </Text>
-          <Text style={{ marginTop: 10, fontSize: 12, textAlign: 'center', color: renk, opacity: kunyeGizli ? 0 : 1 }}>{kaynak}</Text>
+          <Text style={{ marginTop: 10, fontSize: 12, textAlign: 'center', color: renk }}>{kaynak}</Text>
         </View>
       ) : (
         <TouchableOpacity
@@ -107,17 +106,16 @@ export const OkunanAyet: React.FC<Props> = ({ ayet, genislik, yukseklik, renk, p
           bilgi(ayet.soru, ayet.meal, ayet.mealKaynagi ?? ayet.kisaKunye, meal * 1.2)
         ) : (
           <>
-            {/* rakamKoru: Tanzil metni birebir; metin kapısı (rakam, Urduca yazı tipi) dokunmaz.
-                key: Android'de rengi güncellenen Text taşan kesrayı yeniden kesiyor; yeniden kurulur. */}
-            <Text key={renk} rakamKoru style={{ fontFamily: arapcaTipi, fontSize: arapca, lineHeight: arapca * 1.9, overflow: 'visible', textAlign: 'center', writingDirection: 'rtl', color: renk }}>
+            {/* rakamKoru: Tanzil metni birebir; metin kapısı (rakam, Urduca yazı tipi) dokunmaz. */}
+            <ArapcaMetin rakamKoru style={{ fontFamily: arapcaTipi, fontSize: arapca, lineHeight: arapca * 1.9, textAlign: 'center', color: renk }}>
               {ayet.ar}
-            </Text>
+            </ArapcaMetin>
             <Text style={{ marginTop: 14, fontFamily: ayet.meal ? mealTipi : undefined, fontSize: ayet.meal ? meal : 14, lineHeight: ayet.meal ? meal * 1.45 : 20, textAlign: 'center', color: renk }}>
               {ayet.meal ?? m.sayfa.mealYok}
             </Text>
-            <Text style={{ marginTop: 16, fontSize: 14, fontWeight: '600', textAlign: 'center', color: renk, opacity: kunyeGizli ? 0 : 1 }}>{okumaKunyesi(ayet.ref, dil)}</Text>
+            <Text style={{ marginTop: 16, fontSize: 14, fontWeight: '600', textAlign: 'center', color: renk }}>{okumaKunyesi(ayet.ref, dil)}</Text>
             {ayet.mealKaynagi ? (
-              <Text style={{ marginTop: 3, fontSize: 12, textAlign: 'center', color: renk, opacity: kunyeGizli ? 0 : 1 }}>{surumuKoru(ayet.mealKaynagi, ayet.mealSurumu)}</Text>
+              <Text style={{ marginTop: 3, fontSize: 12, textAlign: 'center', color: renk }}>{surumuKoru(ayet.mealKaynagi, ayet.mealSurumu)}</Text>
             ) : null}
           </>
         )}

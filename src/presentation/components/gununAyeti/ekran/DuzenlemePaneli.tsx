@@ -17,15 +17,17 @@ interface Props {
   onYazi: (yazi: Partial<DuvarKagidiAyari['yazi']>, bitti: boolean) => void;
   onTumAyarlar: () => void;
   onTamam: () => void;
+  /** Çarpı: yazı kalemden önceki hâline döner. */
+  onVazgec: () => void;
 }
 
-export const DuzenlemePaneli: React.FC<Props> = ({ yazi, yaziTipleri, onYazi, onTumAyarlar, onTamam }) => {
+export const DuzenlemePaneli: React.FC<Props> = ({ yazi, yaziTipleri, onYazi, onTumAyarlar, onTamam, onVazgec }) => {
   const renkler = useRenkler();
   const s = useMetin();
   const m = s.gununAyeti;
   return (
     <View>
-      <PanelBasligi metin={m.ekran.surukleyin} onKapat={onTamam} />
+      <PanelBasligi metin={m.ekran.surukleyin} onKapat={onVazgec} />
       <View style={{ paddingHorizontal: 18, paddingBottom: 6, gap: 12 }}>
         <Kaydirici testID="gunun-ayeti-boyut" etiket={m.duvar.boyut} deger={yazi.olcek} min={0.7} max={1.6} onDegistir={(olcek) => onYazi({ olcek }, false)} onBirak={(olcek) => onYazi({ olcek }, true)} />
         <View accessibilityRole="radiogroup" style={{ flexDirection: 'row', gap: 8 }}>

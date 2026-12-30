@@ -26,17 +26,19 @@ export const siradakiEtiketi = (d: AyetDilimi, s: Sozluk): string => {
 };
 
 /** Okunan ayetin zamanı; `suanki` şimdi gösterilen ayettir. */
-export function ayetZamani(x: GosterilenAyet, suanki: GosterilenAyet, siklik: AyetSikligi, s: Sozluk): string {
+export function ayetZamani(x: GosterilenAyet, suanki: GosterilenAyet, siklik: AyetSikligi, s: Sozluk, simdi = new Date()): string {
   const gunluk = siklik === 'gun';
   if (x === suanki) return gunluk ? s.genel.sekmeler.bugun : s.sade.simdi;
   // Öğlen: gün metninden kurulan tarih saat dilimiyle başka güne kaymasın.
   const gunTarihi = (gun: string) => new Date(`${gun}T12:00:00`);
-  const bugun = gunTarihi(suanki.gun);
+  // Saati yazılan ayetin günü takvim günüdür: gece 02:00'de gelen ayete sabah "Dün 02:00" denmez.
+  const gun = gunluk ? x.gun : isoGun(x.baslangic);
+  const bugun = gunluk ? gunTarihi(suanki.gun) : simdi;
   const dun = isoGun(new Date(bugun.getFullYear(), bugun.getMonth(), bugun.getDate() - 1));
-  const t = gunTarihi(x.gun);
+  const t = gunTarihi(gun);
   const m = s.gununAyeti.sayfa;
-  const gunAdi = x.gun === dun ? m.dun : bicim(m.kisaTarih, { gun: t.getDate(), ay: s.tarih.aylar[t.getMonth()] });
+  const gunAdi = gun === dun ? m.dun : bicim(m.kisaTarih, { gun: t.getDate(), ay: s.tarih.aylar[t.getMonth()] });
   if (gunluk) return gunAdi;
   const an = siklik === 'vakit' && x.vakit !== undefined ? vakitEtiketi(x.vakit, s) : saatMetni(x.baslangic);
-  return x.gun === suanki.gun ? an : `${gunAdi} ${an}`;
+  return gun === isoGun(simdi) ? an : `${gunAdi} ${an}`;
 }

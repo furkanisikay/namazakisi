@@ -66,7 +66,7 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     vakteUysunAciklama: 'Der Hintergrund wechselt im Laufe des Tages zum Himmel der aktuellen Gebetszeit.',
     vakteUysunAndroid: 'Er wird zu jeder Gebetszeit neu gezeichnet.',
     vakteUysunIos:
-      'Ist „Den Gebetszeiten folgen“ an, können Sie in Kurzbefehle weitere Automationen hinzufügen, etwa zu Sonnenaufgang und Sonnenuntergang; so wechselt der Hintergrund im Laufe des Tages.',
+      'Ist „Nach Gebetszeit“ an, können Sie in Kurzbefehle weitere Automationen hinzufügen, etwa zu Sonnenaufgang und Sonnenuntergang; so wechselt der Hintergrund im Laufe des Tages.',
     fotografiniz: 'Ihr Foto',
     fotoIpucu: 'Verschieben und mit zwei Fingern vergrößern',
     degistirin: 'Ändern',
