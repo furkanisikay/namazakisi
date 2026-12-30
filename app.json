@@ -142,7 +142,7 @@
         "android.permission.MODIFY_AUDIO_SETTINGS",
         "android.permission.WAKE_LOCK"
       ],
-      "versionCode": 193
+      "versionCode": 194
     },
     "web": {
       "favicon": "./assets/favicon.png"
