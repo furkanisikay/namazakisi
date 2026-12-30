@@ -68,8 +68,10 @@ object CamiDurumu {
         CamiBildirimleri.kapat(ctx, CamiBildirimleri.ID_CAMIDE)
         CamiOtomasyonYayini.yay(ctx, null)
         CamiGunluk.ekle(ctx, sebep, mapOf("yer" to c.ad, "dk" to ((System.currentTimeMillis() - c.girisMs) / 60_000)))
-        // "Cami değil" yanlış algılamadır → soru sorulmaz.
-        if (sebep != "haric" && ayarlar.kildimSor && c.vakit != null && c.tarih != null) {
+        // "Cami değil" yanlış algılamadır → soru sorulmaz. Zaten kılındı işaretli vakit de sorulmaz.
+        if (sebep != "haric" && ayarlar.kildimSor && c.vakit != null && c.tarih != null &&
+            !CamiKarar.kilindiMi(CamiDepo.kilinanlarHam(ctx), c.tarih, c.vakit)
+        ) {
             CamiBildirimleri.kildinizMi(ctx, c.vakit, c.tarih, c.cuma)
         }
         CamiOlaylari.yay("cikis")

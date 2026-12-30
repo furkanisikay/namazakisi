@@ -68,6 +68,8 @@ class CamiGeofenceAlicisi : BroadcastReceiver() {
         val olay = GeofencingEvent.fromIntent(intent)
         if (olay == null || olay.hasError()) {
             CamiGunluk.ekle(ctx, "izlemeHatasi", mapOf("kod" to olay?.errorCode))
+            // Konum kapanınca Play Services kayıtları düşürür ve geri getirmez: 15 dk görevi yeniden kursun.
+            if (olay != null) CamiDepo.kayitBasariliYaz(ctx, false)
             kapat()
             return
         }
@@ -200,8 +202,11 @@ class CamiGeofenceAlicisi : BroadcastReceiver() {
                     } else {
                         // Bayat konumla ASLA yeniden kayıt yapılmaz: 15 dk'lık JS görevi onarır.
                         // Çemberden çıkıldığı BİLİNİYOR → merkez artık "içerdesiniz" demez;
-                        // periyodik yol onu bayat koordinatla taşıyabilsin.
+                        // periyodik yol onu bayat koordinatla taşıyabilsin. Kayıt da "canlı" sayılmaz:
+                        // dışarıdaki cihaza yeni EXIT gelmez, ancak yeniden kurulan çemberin
+                        // başlangıç tetiği yeni bir ölçüm başlatır.
                         CamiDepo.yenilemeBayatla(ctx)
+                        CamiDepo.kayitBasariliYaz(ctx, false)
                         kapat()
                     }
                 } catch (e: Exception) {

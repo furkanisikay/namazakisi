@@ -50,6 +50,8 @@ export interface NamazModuDurumu {
     destek: 'kural' | 'filtre';
     erisim: boolean;
     kuralVar: boolean;
+    /** Kural telefonun kendi ayarından devre dışı bırakılmış: mod açılamaz (eski native'de alan yok). */
+    kuralKapali?: boolean;
     aktif: boolean;
     ayarlar: NamazModuNativeAyarlari;
 }
@@ -214,7 +216,7 @@ export const kildimBasarisiz = (id: string): Promise<void> => guvenli((m) => m.k
 export const namazModuDurumu = (): Promise<NamazModuDurumu | null> =>
     guvenli(async (m) => jsonCoz<NamazModuDurumu | null>(await m.namazModuDurumu(), null), null);
 
-/** @returns 'tamam' | 'erisimYok' | 'hata' | 'yok' */
+/** @returns 'tamam' | 'kuralKapali' | 'erisimYok' | 'hata' | 'yok' */
 export const namazModuAyarlariniYaz = (ayarlar: NamazModuNativeAyarlari): Promise<string> =>
     guvenli((m) => m.namazModuAyarlariniYaz(JSON.stringify(ayarlar)), 'yok');
 
