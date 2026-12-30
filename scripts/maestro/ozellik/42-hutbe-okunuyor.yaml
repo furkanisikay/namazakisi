@@ -1,0 +1,39 @@
+# tohum: ozellik
+# hazirlik: tarih-122513142026
+# Hutbe okunurken (25 Aralik 2026 13.14): dinleme cagrisi. Ardindan telefon hatirlatmasi gercek alarmla denenir
+# (scripts/android-hutbe-telefon.sh): duran telefonda gelmez, elde kipirdayanda gelir.
+appId: com.furkanisikay.namazakisi
+---
+- runFlow: _ayarlar.yaml
+- runFlow:
+    file: _liste-kaydir.yaml
+    env:
+      HEDEF: "(Hatırlatmalar|Reminders)\\..*"
+- tapOn:
+    text: "(Hatırlatmalar|Reminders)\\..*"
+- scrollUntilVisible:
+    element:
+      id: "satir-cuma"
+    direction: DOWN
+    centerElement: true
+    timeout: 300000
+    waitToSettleTimeoutMs: 1500
+- tapOn:
+    id: "satir-cuma"
+- scrollUntilVisible:
+    element:
+      id: "satir-hutbe"
+    direction: DOWN
+    centerElement: true
+    timeout: 300000
+    waitToSettleTimeoutMs: 1500
+- tapOn:
+    id: "satir-hutbe"
+- waitForAnimationToEnd:
+    timeout: 4000
+- takeScreenshot: ozk/110-hutbe-10-okunuyor
+- tapOn:
+    id: "hutbe-yine-de"
+- waitForAnimationToEnd:
+    timeout: 4000
+- takeScreenshot: ozk/110-hutbe-11-yine-de

@@ -100,6 +100,9 @@ public struct SaatBekleyen: Codable, Equatable {
     /// KAYIT kodu (`imsak`...).
     public let vakit: String
     public let ms: Int64
+    /// Henuz sisteme verilmedi (uygulama o arada kapanirsa sonraki acilista yeniden gonderilir).
+    /// nil: verildi ya da bu alandan once yazilmis kayit.
+    public var teslimBekliyor: Bool?
 
     public init(tarih: String, vakit: String, ms: Int64) {
         self.tarih = tarih

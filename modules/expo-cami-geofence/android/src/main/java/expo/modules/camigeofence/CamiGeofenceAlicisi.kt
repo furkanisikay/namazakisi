@@ -54,6 +54,7 @@ class CamiGeofenceAlicisi : BroadcastReceiver() {
             try {
                 when (intent.action) {
                     CamiDurumu.ACTION_UST_SURE -> { CamiDurumu.bitir(ctx, "sure"); kapat() }
+                    HutbeTelefonu.ACTION_YOKLA -> { HutbeTelefonu.yokla(ctx); kapat() }
                     CamiIzleyici.ACTION_GEOFENCE -> geofenceOlayi(ctx, intent, kapat)
                     else -> kapat()
                 }

@@ -1,0 +1,102 @@
+# tohum: ozellik
+# hazirlik: tarih-122515002026
+# Cuma hutbesi (25 Aralik 2026 ikindi): ayar karti, sayfa, sozun yeri, buyuk yazi, paylasma, soru, bos hâl (Ingilizce).
+appId: com.furkanisikay.namazakisi
+---
+- runFlow: _ayarlar.yaml
+- runFlow:
+    file: _liste-kaydir.yaml
+    env:
+      HEDEF: "(Hatırlatmalar|Reminders)\\..*"
+- tapOn:
+    text: "(Hatırlatmalar|Reminders)\\..*"
+- scrollUntilVisible:
+    element:
+      id: "satir-cuma"
+    direction: DOWN
+    centerElement: true
+    timeout: 300000
+    waitToSettleTimeoutMs: 1500
+- tapOn:
+    id: "satir-cuma"
+- scrollUntilVisible:
+    element:
+      id: "satir-hutbe"
+    direction: DOWN
+    centerElement: true
+    timeout: 300000
+    waitToSettleTimeoutMs: 1500
+- waitForAnimationToEnd:
+    timeout: 4000
+- takeScreenshot: ozk/110-hutbe-01-ayar
+- tapOn:
+    id: "satir-hutbe"
+- waitForAnimationToEnd:
+    timeout: 4000
+- takeScreenshot: ozk/110-hutbe-02-sayfa
+- swipe:
+    start: 85%, 45%
+    end: 15%, 45%
+    duration: 500
+- waitForAnimationToEnd:
+    timeout: 4000
+- takeScreenshot: ozk/110-hutbe-03-ikinci-soz
+- tapOn:
+    id: "hutbe-paylas"
+- waitForAnimationToEnd:
+    timeout: 4000
+- takeScreenshot: ozk/110-hutbe-04-paylas
+- back
+- tapOn:
+    text: "(Yerini görün|See in text)"
+    index: 0
+- waitForAnimationToEnd:
+    timeout: 4000
+- takeScreenshot: ozk/110-hutbe-05-metin-yeri
+- scrollUntilVisible:
+    element:
+      text: "A\\+"
+    direction: UP
+    timeout: 120000
+    waitToSettleTimeoutMs: 1500
+- tapOn: "A\\+"
+- waitForAnimationToEnd:
+    timeout: 4000
+- takeScreenshot: ozk/110-hutbe-06-buyuk-yazi
+- back
+- tapOn:
+    text: "(Yerini görün|See in text)"
+    index: 0
+- waitForAnimationToEnd:
+    timeout: 4000
+- takeScreenshot: ozk/110-hutbe-10-buyuk-yazida-yeri
+- back
+- scrollUntilVisible:
+    element:
+      id: "hutbe-soru-hatirlat"
+    direction: DOWN
+    centerElement: true
+    timeout: 120000
+    waitToSettleTimeoutMs: 1500
+- tapOn:
+    id: "hutbe-soru-hatirlat"
+- waitForAnimationToEnd:
+    timeout: 4000
+- takeScreenshot: ozk/110-hutbe-07-soru
+- tapOn: "Söz Sorumluluğu"
+- waitForAnimationToEnd:
+    timeout: 4000
+- takeScreenshot: ozk/110-hutbe-11-sozler-onaysiz
+- back
+- back
+- tapOn: "English"
+- tapOn:
+    id: "satir-hutbe"
+- waitForAnimationToEnd:
+    timeout: 4000
+- takeScreenshot: ozk/110-hutbe-08-bos
+- tapOn:
+    id: "hutbe-indir"
+- waitForAnimationToEnd:
+    timeout: 4000
+- takeScreenshot: ozk/110-hutbe-09-inmedi

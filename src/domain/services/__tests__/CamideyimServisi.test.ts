@@ -59,6 +59,17 @@ describe('CamideyimServisi.konumaBagliTazele', () => {
         expect(k.izlemeyiTazele).toHaveBeenCalledWith(41.01, 28.97);
     });
 
+    it('hutbede telefon hatırlatması: yalnız cumanın öğlesinden 7-22 dk sonrası, metniyle', async () => {
+        await servis.konumaBagliTazele(ISTANBUL);
+        const h = k.hutbeTelefonunuYaz.mock.calls[0][0];
+        expect(h).toMatchObject({ acik: true, baslik: 'Telefonu bırak, hutbeyi dinle' });
+        expect(h.pencereler?.length).toBeGreaterThan(0);
+        for (const p of h.pencereler ?? []) {
+            expect(new Date(p.bas).getDay()).toBe(5);
+            expect(p.son - p.bas).toBe(15 * 60_000);
+        }
+    });
+
     it('Camideyim kapalıyken izleme kurulmaz ama mod planı yine gider', async () => {
         k.ayarlariAl.mockResolvedValue({ aktif: false });
         await servis.konumaBagliTazele(ISTANBUL);

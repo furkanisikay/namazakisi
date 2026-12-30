@@ -109,6 +109,12 @@ ağında dinler, her seferinde yeni bir tek kullanımlık anahtar kullanır. Wi-
 kullanmak istemezseniz televizyona 7 haneli bir kodu kumandayla girebilirsiniz; bu yolda
 hiçbir ağ kullanılmaz. iPhone ilk aktarımda "yerel ağ" izni sorar.
 
+### Hutbede telefon hatırlatması (yalnız Android)
+
+Camideyim açıksa ve cuma günü camideyseniz, hutbe sırasında telefonun elinizde kullanılıp
+kullanılmadığına bakılır: ekran açık mı, telefon cepte mi, kıpırdıyor mu. Hangi uygulamayı
+kullandığınız ve ekranda ne olduğu **okunmaz**; bu bilgiler saklanmaz, telefonunuzdan çıkmaz.
+
 ## İnternet kullanımı
 
 Uygulama namaz vakitleri için internete **ihtiyaç duymaz**. İnternet yalnızca şu
@@ -128,6 +134,10 @@ durumlarda ve yalnızca bilgi **indirmek** için kullanılır:
    `cdn.islamic.network` adresinden bir kez indirilir, sonra telefonunuzdan çalar.
    İstekte yalnızca kaydın numarası yer alır; size ait hiçbir bilgi gönderilmez.
    Sesli okumayı açmazsanız bu indirme de olmaz.
+5. **Cuma hutbesi:** Diyanet İşleri Başkanlığı'nın haftalık hutbesi `cdn.jsdelivr.net`
+   adresinden haftada bir indirilir, sonra internetsiz okunur. "Dinleyin" düğmesine basarsanız
+   ses dosyası Diyanet'in sitesinden (`dinhizmetleri.diyanet.gov.tr`) iner. İki istekte de size
+   ait hiçbir bilgi gönderilmez. Hutbeyi kapatırsanız bu indirmeler olmaz.
 
 ## Verilerinizin saklanması
 

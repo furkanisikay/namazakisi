@@ -42,6 +42,8 @@ Katmanlar: kararı **native** verir (`modules/expo-cami-geofence`, `goAsync()`; 
 - **Namaz modu camide olmadan açılınca (vakit, cuma, saat) "namazdasın" bildirimi gider** (`CamiBildirimleri.namazdasiniz`, 7404): telefonun neden sustuğunu ve ne zaman açılacağını söyler. Yalnız yeni turda kurulur (kapatılan bildirim geri gelmez), camideyken kurulmaz. Sözler `cekirdek/SessizSozleri` (yalnız Türkçe); öbür diller dizgelerle gider. Kartların sahnesi hareketlidir (`sekil` `camide` / `namazda`).
 - **Namaz modu "Kıldım deyince kapansın"** `LocalNamazServisi` adlı yuvası `namazModu`'dur (`kayitDegistiDinleyicisiEkle('namazModu', …)`); `CamideyimServisi.baslat()` hem `App.tsx`'te hem `index.ts`'te (headless) çağrılır, idempotenttir.
 
+- **Hutbede telefon hatırlatması (`HutbeTelefonu.kt`) camide durumuna bağlıdır:** `CamiDurumu` giriş/bitiş/yeniden kurmada `HutbeTelefonu.kur` çağırır. Kurallar: [cuma-hutbesi](cuma-hutbesi.md).
+
 ## Namaz modu (Rahatsız Etmeyin kuralı)
 - **Sürüm dalları:** API 35+ `AutomaticZenRule.Builder`, 29–34 `addAutomaticZenRule` + `setAutomaticZenRuleState`, 24–28 `setInterruptionFilter`. Kural bir kez kurulur, GÜNCELLENMEZ (kullanıcı özelleştirmesi ezilmez); kullanıcı silerse özellik kapanır, zorla geri kurulmaz.
 - **Kural telefonun ayarından devre dışı bırakılmışsa mod "açıldı" DENMEZ:** `kuraliGarantile` `isEnabled`'a bakar, `ac` `"kuralKapali"` döner; ekran `durum.kuralKapali` ile bilgi satırı gösterip modun sistem ayarına götürür. Kural zorla yeniden etkinleştirilmez. Cihazda doğrulanmadı.

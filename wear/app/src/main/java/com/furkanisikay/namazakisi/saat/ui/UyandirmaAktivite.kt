@@ -88,6 +88,13 @@ class UyandirmaAktivite : ComponentActivity() {
             }
         }
     }
+
+    /** singleTop: ekran açıkken gelen yeni uyandırma eskisinin düğmelerine düşmesin. */
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        recreate()
+    }
 }
 
 @Composable

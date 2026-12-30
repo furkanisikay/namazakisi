@@ -57,6 +57,9 @@ Ne zaman okunur: `.github/workflows` düzenlerken, PR birleştirirken/release be
 - **`react-test-renderer` listede değil ama `react` sürümüne kilitlidir** (peer `react@^<kendi sürümü>`); react'tan önde giden bump `npm ci`'da `ERESOLVE` ile düşer → kapat.
 - **`@react-navigation/bottom-tabs` ve `native` birlikte gider** (peer); ayrı PR'lar tek başına birleştirilemez.
 
+## Haftalık hutbe verisi (`hutbe.yml`)
+- Diyanet'in hutbesini `hutbe-verisi` dalına JSON olarak yazar; master'a yazmaz, sürüm kesmez. Özün onayı ve kapatma anahtarı: [cuma-hutbesi](cuma-hutbesi.md).
+
 ## README ve belgeler kendiliğinden güncellenir (`belgeler.yml`)
 
 - **Otomatik bölgeleri ve `docs/ekran-goruntuleri/`'ni ELLE DÜZENLEME; kaynağı değiştir.** README.md ve docs/index.md'deki `<!-- OTOMATIK:BASLA ad -->` … `<!-- OTOMATIK:BITIR ad -->` arası `scripts/belgeleri-guncelle.js` ile `package.json` (sürüm, teknoloji sürümleri), `app.json` (iOS widget / Apple Watch bayrakları), `eas.json` (ascAppId), `YeniOzellikler.ts` (özellik listesi) ve `docs/ekran-goruntuleri/manifest.json`'dan üretilir; elle yazılan anlatım bölgelerin DIŞINDA kalır. `docs/ekran-goruntuleri/README.md` (tam galeri) tümüyle üretilir. Yeni bölge = betikte `hedefler()`'e üretici + belgeye iki işaret.

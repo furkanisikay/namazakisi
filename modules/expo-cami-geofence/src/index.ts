@@ -104,6 +104,7 @@ interface CamiNativeModulu {
     ayarlariAl(): Promise<string>;
     ayarlariYaz(json: string, lat: number | null, lng: number | null): Promise<string>;
     pencereleriYaz(json: string): Promise<void>;
+    hutbeTelefonunuYaz?(json: string): Promise<void>;
     izlemeyiTazele(lat: number, lng: number): Promise<string>;
     suresiGecenleriTemizle?(): Promise<void>;
     yakinCamiler(lat: number, lng: number, k: number): Promise<string>;
@@ -173,6 +174,18 @@ export const ayarlariYaz = (ayarlar: object, merkez: { lat: number; lng: number 
 
 export const pencereleriYaz = (pencereler: readonly object[]): Promise<void> =>
     guvenli((m) => m.pencereleriYaz(JSON.stringify(pencereler)), undefined);
+
+/** Hutbede telefon hatırlatması; yalnız verilen alanlar değişir. */
+export const hutbeTelefonunuYaz = (ayar: {
+    acik?: boolean;
+    baslik?: string;
+    govde?: string;
+    kanal?: string;
+    pencereler?: readonly { bas: number; son: number }[];
+}): Promise<void> =>
+    guvenli(async (m) => {
+        await m.hutbeTelefonunuYaz?.(JSON.stringify(ayar));
+    }, undefined);
 
 /**
  * Merkez native'de BAYAT sayılır: canlı taze merkezi ezmez, değişiklik yoksa kayda dokunmaz.

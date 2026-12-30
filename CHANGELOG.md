@@ -5,6 +5,16 @@ Bu dosyada projenin tüm önemli değişiklikleri belgelenmiştir.
 Format [Keep a Changelog](https://keepachangelog.com/tr/1.0.0/) standardına dayanmaktadır.
 [Semantik Sürümleme](https://semver.org/lang/tr/) kullanılmaktadır.
 
+## [0.96.0] - 2026-12-30
+
+### Eklendi
+- [hutbe] haftanın cuma hutbesi internetsiz okunur (#475)
+
+## [0.95.2] - 2026-12-30
+
+### Düzeltildi
+- [saat] Apple Watch ve Wear OS hatırlatma, uyandırma, kıble ve Kıldım düzeltmeleri (#471)
+
 ## [0.95.1] - 2026-12-30
 
 ## [0.95.1] - 2026-12-30
