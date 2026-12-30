@@ -1,4 +1,5 @@
 import './global.css';
+import { cokmeYakalayiciyiKur } from './src/domain/services/CokmeKaydiServisi';
 import { registerRootComponent } from 'expo';
 import { configureReanimatedLogger, ReanimatedLogLevel } from 'react-native-reanimated';
 import notifee, { EventType } from '@notifee/react-native';
@@ -6,6 +7,9 @@ import { createElement } from 'react';
 import { Platform, AppRegistry } from 'react-native';
 import * as TaskManager from 'expo-task-manager';
 import * as Notifications from 'expo-notifications';
+
+// Yakalanmayan hata süreç ölmeden telefona yazılsın; sonraki açılışta kişiye sorulur, kendiliğinden gitmez.
+cokmeYakalayiciyiKur();
 
 // Reanimated strict mode uyarilarini kapat (3. parti kutuphaneler nedeniyle)
 configureReanimatedLogger({
