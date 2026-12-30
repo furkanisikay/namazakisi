@@ -1,20 +1,27 @@
 /** "Günün ayeti" panelinin ortak parçaları: başlık, düğme, satır. */
 import * as React from 'react';
-import { ActivityIndicator, Text, TouchableOpacity, View } from 'react-native';
+import { ActivityIndicator, Text, TouchableOpacity, View, type GestureResponderHandlers } from 'react-native';
 import FontAwesome5 from '@expo/vector-icons/FontAwesome5';
 import { useRenkler } from '../../../../core/theme';
 import { useMetin } from '../../../hooks/useMetin';
 import { YonluIkon } from '../../common/YonluIkon';
 import { IkonCipi } from '../../ortak/IkonCipi';
 
-export const PanelBasligi: React.FC<{ metin: string; onKapat: () => void }> = ({ metin, onKapat }) => {
+/** `AltPanel`'in çekme dokunuşları: başlık satırı da tutamak gibi çekilir. */
+export const PanelCekme = React.createContext<GestureResponderHandlers>({});
+
+export const PanelBasligi: React.FC<{ metin: string; altMetin?: string; onKapat: () => void }> = ({ metin, altMetin, onKapat }) => {
+  const cekme = React.useContext(PanelCekme);
   const renkler = useRenkler();
   const kapatin = useMetin().ortak.kapatin;
   return (
-    <View style={{ flexDirection: 'row', alignItems: 'center', minHeight: 44, paddingStart: 20, paddingEnd: 6 }}>
-      <Text accessibilityRole="header" style={{ flex: 1, fontSize: 17, fontWeight: '700', color: renkler.metin }}>
-        {metin}
-      </Text>
+    <View {...cekme} style={{ flexDirection: 'row', alignItems: 'center', minHeight: 44, paddingStart: 20, paddingEnd: 6 }}>
+      <View style={{ flex: 1 }}>
+        <Text accessibilityRole="header" style={{ fontSize: 17, fontWeight: '700', color: renkler.metin }}>
+          {metin}
+        </Text>
+        {altMetin ? <Text style={{ marginTop: 1, fontSize: 14, color: renkler.metinIkincil }}>{altMetin}</Text> : null}
+      </View>
       <TouchableOpacity testID="gunun-ayeti-panel-kapat" onPress={onKapat} accessibilityRole="button" accessibilityLabel={kapatin} style={{ width: 48, height: 48, alignItems: 'center', justifyContent: 'center' }}>
         <FontAwesome5 name="times" size={17} color={renkler.metin} />
       </TouchableOpacity>

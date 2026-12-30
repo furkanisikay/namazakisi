@@ -511,8 +511,7 @@ async function sahurdaAc(dk) {
         await bas('gunun-ayeti-tamam');
         await bas('gunun-ayeti-kur');
         cek('62a-gunun-ayeti-kurulum');
-        // Onizleme 2,6 sn sonra kapanir.
-        await bas('gunun-ayeti-nasil-duracak', 900);
+        await bas('gunun-ayeti-nasil-duracak');
         cek('62b-gunun-ayeti-nasil-duracak');
     });
 

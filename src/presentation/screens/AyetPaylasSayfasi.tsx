@@ -5,7 +5,7 @@
  * Fotoğraf kopyalanmaz ve saklanmaz.
  */
 import * as React from 'react';
-import { type ComponentRef, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { type ComponentRef, useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
 import {
   ActivityIndicator,
   FlatList,
@@ -38,11 +38,11 @@ import { kisaBildirimGoster } from '../components/common/KisaBildirim';
 import { NotSatiri } from '../components/ortak/NotSatiri';
 import { ayetGorseliniPaylas } from '../components/gununAyeti/AyetGorseli';
 import { HIKAYE_ORANI, HIKAYE_YAZI_MERKEZI, HikayeGorseli, hikayeTamGenisligi } from '../components/gununAyeti/HikayeGorseli';
-import { DuvarSahnesi, type FotoKaynagi } from '../components/gununAyeti/duvar/DuvarSahnesi';
+import { ZeminKaresi, type FotoKaynagi } from '../components/gununAyeti/duvar/DuvarSahnesi';
 import { useDuvarYaziTipleri } from '../components/gununAyeti/duvar/DuvarYazisi';
 import { Kaydirici } from '../components/gununAyeti/duvar/Kaydirici';
 import { ZEMIN_SIRASI, zeminEtiketi } from '../components/gununAyeti/duvar/duvarEtiketleri';
-import { fotografSec } from '../components/gununAyeti/duvar/duvarFotografi';
+import { fotografSec, seciciKopyasiniSil } from '../components/gununAyeti/duvar/duvarFotografi';
 import { useSonAyetler } from '../components/gununAyeti/duvar/useBugununAyeti';
 import { useAktifDil, useMetin } from '../hooks/useMetin';
 
@@ -93,13 +93,13 @@ interface Secim {
   arapca: boolean;
   logo: boolean;
 }
-const VARSAYILAN_SECIM: Secim = { arka: 'aksam', arapca: false, logo: true };
+const VARSAYILAN_SECIM: Secim = { arka: 'aksam', arapca: true, logo: true };
 
 /** Bozuk ya da eksik kayıt varsayılanla tamamlanır; fotoğraf saklanmadığı için arka plan olarak geri gelmez. */
 export function secimNormalize(ham: unknown): Secim {
   const k = (ham && typeof ham === 'object' ? ham : {}) as Partial<Record<keyof Secim, unknown>>;
   const arka = [...ZEMINLER, ...SAHNELER.map((x) => x.resim)].find((a) => a === k.arka);
-  return { arka: arka ?? VARSAYILAN_SECIM.arka, arapca: k.arapca === true, logo: k.logo !== false };
+  return { arka: arka ?? VARSAYILAN_SECIM.arka, arapca: k.arapca !== false, logo: k.logo !== false };
 }
 
 const anAdi = (an: DuvarAni, s: Sozluk): string =>
@@ -129,9 +129,11 @@ export const AyetPaylasSayfasi: React.FC = () => {
   const [ayetRef, setAyetRef] = useState(() => route.params?.ayetRef ?? ayetler[0].ayet.ref);
   const ayet = (ayetler.find((x) => x.ayet.ref === ayetRef) ?? ayetler[0]).ayet;
 
-  const [secim, setSecim] = useState<Secim>(VARSAYILAN_SECIM);
-  const [foto, setFoto] = useState<FotoKaynagi | null>(null);
-  const [fotoAyari, setFotoAyari] = useState<DuvarFotoAyari>(VARSAYILAN_FOTO);
+  /** Ayet ekranındaki görünüm: sayfa onunla açılır, son seçimin yerine geçer; kişi bir şey değiştirmedikçe kayda yazılmaz. */
+  const [gorunum] = useState(() => route.params?.gorunum);
+  const [secim, setSecim] = useState<Secim>({ ...VARSAYILAN_SECIM, ...(gorunum && { arka: gorunum.arka }) });
+  const [foto, setFoto] = useState<FotoKaynagi | null>(gorunum?.foto ?? null);
+  const [fotoAyari, setFotoAyari] = useState<DuvarFotoAyari>(gorunum?.fotoAyari ?? VARSAYILAN_FOTO);
   const [fotoHatasi, setFotoHatasi] = useState(false);
   const [paylasiliyor, setPaylasiliyor] = useState(false);
   const gorselRef = useRef<ViewInstance>(null);
@@ -144,10 +146,14 @@ export const AyetPaylasSayfasi: React.FC = () => {
   useEffect(() => {
     Depolama.oku<unknown>(DEPOLAMA_ANAHTARLARI.GUNUN_AYETI_PAYLASIM)
       .then((ham) => {
-        if (!dokunuldu.current) setSecim(secimNormalize(ham));
+        if (!dokunuldu.current) setSecim({ ...secimNormalize(ham), ...(gorunum && { arka: gorunum.arka }) });
       })
       .catch(() => undefined);
-  }, []);
+  }, [gorunum]);
+
+  // Seçicinin önbelleğe koyduğu kopya yeni fotoğraf seçilince ve sayfadan çıkınca silinir.
+  const fotoUri = foto?.uri;
+  useEffect(() => (fotoUri ? () => void seciciKopyasiniSil(fotoUri) : undefined), [fotoUri]);
 
   const sec = (degisen: Partial<Secim>) => {
     dokunuldu.current = true;
@@ -210,8 +216,11 @@ export const AyetPaylasSayfasi: React.FC = () => {
     [sahne, ayet, dil]
   );
 
-  const gorsel = (genislik: number, kimlik: string) => (
-    <HikayeGorseli genislik={genislik} ayar={ayar} ayet={ayet} foto={foto} yaziTipleri={yaziTipleri} kimlik={kimlik} an={an} logo={secim.logo} />
+  // Tam boy görsel ekranda değildir: fotoğraf sürüklenirken önizlemeyi bekletmesin, arkasından çizilsin.
+  const tamAyar = useDeferredValue(ayar);
+  const tamGorsel = useMemo(
+    () => <HikayeGorseli genislik={hikayeTamGenisligi()} ayar={tamAyar} ayet={ayet} foto={foto} yaziTipleri={yaziTipleri} kimlik="paylas-tam" an={an} logo={secim.logo} />,
+    [tamAyar, ayet, foto, yaziTipleri, an, secim.logo]
   );
 
   const onizlemeG = Math.round(Math.min((ekranY * 0.35) / HIKAYE_ORANI, ekranG - 64));
@@ -319,7 +328,7 @@ export const AyetPaylasSayfasi: React.FC = () => {
       {/* Paylaşılan görsel: ekran dışında tam boyda çizilir, yalnız yakalanır. */}
       <View style={{ position: 'absolute', left: -10000, top: 0 }} pointerEvents="none" accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
         <View ref={gorselRef} collapsable={false}>
-          {gorsel(hikayeTamGenisligi(), 'paylas-tam')}
+          {tamGorsel}
         </View>
       </View>
 
@@ -333,7 +342,7 @@ export const AyetPaylasSayfasi: React.FC = () => {
           style={{ alignSelf: 'center', width: onizlemeG, height: onizlemeG * HIKAYE_ORANI, borderRadius: 22, overflow: 'hidden' }}
           {...yanit.panHandlers}
         >
-          {gorsel(onizlemeG, 'paylas-onizleme')}
+          <HikayeGorseli genislik={onizlemeG} ayar={ayar} ayet={ayet} foto={foto} yaziTipleri={yaziTipleri} kimlik="paylas-onizleme" an={an} logo={secim.logo} />
         </View>
         {fotoKipi ? <Text style={{ marginTop: 8, textAlign: 'center', fontSize: 12, color: renkler.metinIkincil }}>{m.duvar.fotoIpucu}</Text> : null}
       </View>
@@ -352,7 +361,7 @@ export const AyetPaylasSayfasi: React.FC = () => {
               kare(x.resim, anAdi(x.an, s), `${anAdi(x.an, s)} ${SAHNELER.filter((y) => y.an === x.an).indexOf(x) + 1}`, <Image source={x.kucuk} style={{ width: KARE_G, height: KARE_Y }} />, () => arkaSec(x.resim))
             )}
             {ZEMINLER.map((z) =>
-              kare(z, zeminEtiketi(z, s), zeminEtiketi(z, s), <DuvarSahnesi genislik={KARE_G} yukseklik={KARE_Y} ayar={{ ...ayar, zemin: z }} kutu={null} susGoster={false} kimlik={`paylas-${z}`} />, () => arkaSec(z))
+              kare(z, zeminEtiketi(z, s), zeminEtiketi(z, s), <ZeminKaresi zemin={z} paletRenk={renkler.birincil} genislik={KARE_G} yukseklik={KARE_Y} kimlik={`paylas-${z}`} />, () => arkaSec(z))
             )}
           </ScrollView>
           {fotoHatasi ? <NotSatiri testID="ayet-paylas-foto-hata" metin={m.duvar.fotoKaydedilemedi} tip="uyari" style={{ marginTop: 12, marginHorizontal: 16 }} /> : null}

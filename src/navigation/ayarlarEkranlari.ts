@@ -9,6 +9,7 @@
  * `src/core/ayarlar/aramaIndeksi.ts` de her kaydın `sayfa` alanı için bu
  * tipi `import type` ile kullanır (runtime bağ kurmaz, `src/core/` saf kalır).
  */
+import type { DuvarKagidiAyari } from '../core/icerik/gununAyetiYuku';
 import type { NamazId } from '../core/rehber/namazlar';
 export const AYARLAR_EKRANLARI = [
   'AyarlarAna',
@@ -94,5 +95,5 @@ export type AyarlarStackParamList = Record<AyarlarEkranAdi, OrtakAyarParametrele
   /** `vurgu`: özdeki sözün sırası; metin ona kaydırılır. */
   HutbeMetni: OrtakAyarParametreleri & { tarih: string; vurgu?: number };
   /** `ayetRef`: paylaşılacak ayet ("62:9"); yoksa şu anki ayet. */
-  AyetPaylas: (OrtakAyarParametreleri & { ayetRef?: string }) | undefined;
+  AyetPaylas: (OrtakAyarParametreleri & { ayetRef?: string; gorunum?: { arka: DuvarKagidiAyari['zemin']; foto: { uri: string; genislik: number; yukseklik: number } | null; fotoAyari: DuvarKagidiAyari['foto'] } }) | undefined;
 };

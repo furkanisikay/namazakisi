@@ -481,6 +481,16 @@ class DuvarTasarimiTest {
     }
 
     @Test
+    fun fotoOrnegiEkranaYeterVeBellekTavaniniAsmaz() {
+        // 12 MP: yarı boy ekrana yetmez; 48 MP: yarı boy yeter.
+        assertEquals(1, DuvarCizim.fotoOrnegi(3024, 4032, 1080, 2400, 1.0))
+        assertEquals(2, DuvarCizim.fotoOrnegi(6048, 8064, 1080, 2400, 1.0))
+        // 48 ve 200 MP, 3 kat yakınlaştırma: tavan olmasa tam boy çözülürdü.
+        assertEquals(2, DuvarCizim.fotoOrnegi(6048, 8064, 1080, 2400, 3.0))
+        assertEquals(4, DuvarCizim.fotoOrnegi(12240, 16320, 1080, 2400, 3.0))
+    }
+
+    @Test
     fun fotoKirpmasiOrnekle() {
         val dizi = cizim.getJSONArray("foto")
         assertTrue(dizi.length() >= 4)

@@ -35,6 +35,8 @@ const mockBildirim = jest.fn();
 jest.mock('../../components/common/KisaBildirim', () => ({ kisaBildirimGoster: (...a: unknown[]) => mockBildirim(...a) }));
 const mockSec = jest.fn();
 jest.mock('expo-image-picker', () => ({ launchImageLibraryAsync: (...a: unknown[]) => mockSec(...a) }));
+const mockSil = jest.fn();
+jest.mock('expo-file-system/legacy', () => ({ cacheDirectory: 'file:///onbellek/', deleteAsync: (...a: unknown[]) => Promise.resolve(mockSil(...a)) }));
 const mockYakala = jest.fn();
 jest.mock('react-native-view-shot', () => ({ captureRef: (...a: unknown[]) => mockYakala(...a) }));
 const mockPaylas = jest.fn();
@@ -147,6 +149,32 @@ describe('AyetPaylasSayfasi', () => {
         expect(mockKayit).toMatchObject({ arka: 'gece' });
     });
 
+    it('ayet ekranındaki görünümle açılır; son seçimin arka planı onu ezmez', async () => {
+        mockKayit = { arka: 'gece', logo: false };
+        const foto = { uri: 'file:///belge/duvar/a.jpg', genislik: 3000, yukseklik: 2000 };
+        mockParametreler = { gorunum: { arka: 'foto', foto, fotoAyari: { dosya: null, x: 0.2, y: 0.5, yakinlik: 1.5, okunurluk: true, bulaniklik: 0 } } };
+        const e = await ac();
+        expect(e.getByTestId('ayet-paylas-arka-foto').props.accessibilityState.selected).toBe(true);
+        expect(e.queryAllByTestId('ayet-paylas-logo', { includeHiddenElements: true })).toHaveLength(0);
+        expect(mockSec).not.toHaveBeenCalled();
+        // Kullanıcının duvar kâğıdı fotoğrafı seçicinin kopyası değildir: çıkışta silinmez.
+        await act(async () => e.unmount());
+        expect(mockSil).not.toHaveBeenCalled();
+    });
+
+    it('seçicinin önbellekteki kopyası yeni fotoğraf seçilince ve çıkışta silinir', async () => {
+        const secim = (ad: string) => ({ canceled: false, assets: [{ uri: `file:///onbellek/${ad}.jpg`, width: 3000, height: 2000 }] });
+        const e = await ac();
+        mockSec.mockResolvedValueOnce(secim('a'));
+        await act(async () => fireEvent.press(e.getByTestId('ayet-paylas-arka-foto')));
+        expect(mockSil).not.toHaveBeenCalled();
+        mockSec.mockResolvedValueOnce(secim('b'));
+        await act(async () => fireEvent.press(e.getByTestId('ayet-paylas-arka-foto')));
+        expect(mockSil).toHaveBeenLastCalledWith('file:///onbellek/a.jpg', { idempotent: true });
+        await act(async () => e.unmount());
+        expect(mockSil).toHaveBeenLastCalledWith('file:///onbellek/b.jpg', { idempotent: true });
+    });
+
     it('paylaşılamazsa kısa bildirim gösterir', async () => {
         mockYakala.mockRejectedValue(new Error('boom'));
         const e = await ac();
@@ -154,9 +182,9 @@ describe('AyetPaylasSayfasi', () => {
         await waitFor(() => expect(mockBildirim).toHaveBeenCalled());
     });
 
-    it('secimNormalize: bozuk kayıt varsayılana, logo yalnız açıkça kapatılmışsa kapalı', () => {
-        expect(secimNormalize(null)).toEqual({ arka: 'aksam', arapca: false, logo: true });
-        expect(secimNormalize({ arka: 'foto', logo: false, arapca: true })).toEqual({ arka: 'aksam', arapca: true, logo: false });
+    it('secimNormalize: bozuk kayıt varsayılana, logo ve Arapça yalnız açıkça kapatılmışsa kapalı', () => {
+        expect(secimNormalize(null)).toEqual({ arka: 'aksam', arapca: true, logo: true });
+        expect(secimNormalize({ arka: 'foto', logo: false, arapca: false })).toEqual({ arka: 'aksam', arapca: false, logo: false });
     });
 
     it('İngilizcede Türkçe metin kalmaz', async () => {

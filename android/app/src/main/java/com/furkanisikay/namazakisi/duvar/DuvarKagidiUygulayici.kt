@@ -130,6 +130,11 @@ object DuvarKagidiUygulayici {
         val (genislik, yukseklik) = ekranBoyutu(context)
         // Fotoğraf zemini iki ekran için BİR KEZ çözülür/kırpılır/bulanıklaştırılır (`yer=ikisi`).
         val foto = if (an == null && yuk.duvar.zemin == DuvarZemini.FOTO) DuvarFotoZemini.hazirla(context, yuk.duvar, genislik, yukseklik) else null
+        // Dosya duruyor ama açılamadı (bellek, bozuk): gece zeminini "başarılı" yazmak hatayı gizlerdi.
+        if (foto == null && an == null && DuvarFotoZemini.damga(context, yuk.duvar) != null) {
+            GununAyetiDeposu.duvarBasarisiz(context)
+            return false
+        }
         return try {
             // Sıra: önce ana ekran, sonra kilit (`DuvarAyari.ekranlar`): kilidin ayrı görseli yokken
             // yalnız FLAG_SYSTEM yazımında sistem eski ortak görseli kilide taşır (AOSP

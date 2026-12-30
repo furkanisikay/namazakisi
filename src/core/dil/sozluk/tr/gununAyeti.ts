@@ -163,7 +163,7 @@ export const gununAyeti = {
   },
   /** iPhone: uygulama duvar kâğıdını kendisi değiştiremez, Kısayollar otomasyonu değiştirir. */
   ios: {
-    adim1: 'Kısayollar\'da "Günün ayeti görseli" eylemini, altına da duvar kâğıdını ayarlayan eylemi ekleyin',
+    adim1: 'Kısayollar\'da "Günün ayeti görseli" eylemini, altına da duvar kâğıdını ayarlayan eylemi ekleyin ("Duvar kâğıdı" diye aratın)',
     adim2: 'Otomasyonu imsaktan sonraki bir saate kurun',
     adim3: '"Hemen Çalıştır" seçin, gerisi kendiliğinden olur',
     kisayollariAcin: "Kısayollar'ı açın",

@@ -80,7 +80,8 @@ export const GununAyetiSayfasi: React.FC = () => {
   const [kap, setKap] = useState({ g: 0, y: 0 });
   const [panel, setPanel] = useState<Panel>('ana');
   const [panelY, setPanelY] = useState(0);
-  const [onizle, setOnizle] = useState(false);
+  /** `kisa` kendiliğinden kapanır (sonucu bir an gösterir); `acik` kişi istediği için kapatılana kadar durur. */
+  const [onizle, setOnizle] = useState<'kisa' | 'acik' | null>(null);
   const [onayGorunur, setOnayGorunur] = useState(false);
   const [fotoHatasi, setFotoHatasi] = useState<string | null>(null);
   const [sabitlenebilir, setSabitlenebilir] = useState(false);
@@ -158,17 +159,17 @@ export const GununAyetiSayfasi: React.FC = () => {
     if (ilk && ilk !== ayarRef.current.yazi) void kaydet({ ...ayarRef.current, yazi: ilk }, false);
     setPanel('ana');
   }, [kaydet]);
-  const onizlemeyiKapat = useCallback(() => setOnizle(false), []);
+  const onizlemeyiKapat = useCallback(() => setOnizle(null), []);
   useDonanimGeriTusu(
-    odakta && (panel !== 'ana' || onizle),
+    odakta && (panel !== 'ana' || onizle !== null),
     useCallback(() => {
-      if (onizle) setOnizle(false);
+      if (onizle) setOnizle(null);
       else anaPaneleDon();
     }, [onizle, anaPaneleDon])
   );
   useEffect(() => {
-    if (!onizle) return;
-    const z = setTimeout(() => setOnizle(false), ONIZLEME_MS);
+    if (onizle !== 'kisa') return;
+    const z = setTimeout(() => setOnizle(null), ONIZLEME_MS);
     return () => clearTimeout(z);
   }, [onizle]);
 
@@ -244,7 +245,7 @@ export const GununAyetiSayfasi: React.FC = () => {
       return;
     }
     void kaydet(ayarRef.current);
-    setOnizle(true);
+    setOnizle('kisa');
   };
 
   const duzenleyiciyiAc = () => {
@@ -264,7 +265,7 @@ export const GununAyetiSayfasi: React.FC = () => {
     { deger: 'ikisi', etiket: m.ayar.yerler.ikisi },
   ];
   const kilitOzeti = engelli ? m.ayar.kullanilamiyor : !ayar.acik ? m.ayar.duvarKapaliOzet : siklik === 'gun' ? m.ekran.herGunImsakta : m.ekran.yenilenir;
-  const sahneGizli = onizle || panel === 'duzen';
+  const sahneGizli = onizle !== null || panel === 'duzen';
   const yildizsiz = useMemo(() => [yaziUstu / (kap.y || 1), (yaziUstu + blokY) / (kap.y || 1)] as const, [yaziUstu, blokY, kap.y]);
   const cizimOrtak = { ayar: cizilen, ayet, foto, yaziTipleri };
 
@@ -285,13 +286,14 @@ export const GununAyetiSayfasi: React.FC = () => {
     );
   };
 
+  const yalnizAna = ayar.yer === 'ana';
   const anaPanel = (
     <View>
       <GorunumSeridi secili={seciliGorunum(ayar)} foto={foto} onSec={seritSec} />
       <View style={{ paddingHorizontal: 18 }}>
         {fotoHatasi ? <NotSatiri testID="gunun-ayeti-foto-hata" metin={fotoHatasi} tip="uyari" style={{ marginTop: 8 }} /> : null}
         {android ? (
-          <AnahtarSatiri testID="gunun-ayeti-duvar-anahtar" ikon="lock" kapaliIkon="lock-open" baslik={m.ekran.kilitte} ozet={kilitOzeti} deger={ayar.acik && !engelli} devreDisi={engelli || !kayitli} onDegistir={kilitAnahtari} />
+          <AnahtarSatiri testID="gunun-ayeti-duvar-anahtar" ikon={yalnizAna ? 'mobile-alt' : 'lock'} kapaliIkon={yalnizAna ? 'mobile-alt' : 'lock-open'} baslik={yalnizAna ? m.ayar.yerler.ana : m.ekran.kilitte} ozet={kilitOzeti} deger={ayar.acik && !engelli} devreDisi={engelli || !kayitli} onDegistir={kilitAnahtari} />
         ) : (
           <PanelSatiri testID="gunun-ayeti-kur" ikon="lock" baslik={m.ekran.kilitte} ozet={m.ekran.birKezKurulur} sagIkon="chevron-right" onPress={() => setPanel('kurulum')} />
         )}
@@ -341,9 +343,9 @@ export const GununAyetiSayfasi: React.FC = () => {
   const panelIcerigi = () => {
     if (panel === 'siklik') return <SiklikPaneli onKapat={anaPaneleDon} />;
     if (panel === 'paylas')
-      return <PaylasPaneli ayet={ayet} ayar={cizilen} foto={foto} yaziTipleri={yaziTipleri} onKapat={anaPaneleDon} onBaskaArkaPlan={() => navigation.navigate('AyetPaylas', { ayetRef: ayet.ref })} />;
-    if (panel === 'duzen') return <DuzenlemePaneli yazi={ayar.yazi} yaziTipleri={yaziTipleri} onYazi={yaziYaz} onTumAyarlar={duzenleyiciyiAc} onTamam={duzenlemeyiBitir} onVazgec={anaPaneleDon} />;
-    if (panel === 'kurulum') return <KilitKurulumPaneli {...cizimOrtak} ayet={ayetler[0].ayet} onKapat={anaPaneleDon} onNasilDuracak={() => setOnizle(true)} />;
+      return <PaylasPaneli ayet={ayet} ayar={cizilen} foto={foto} yaziTipleri={yaziTipleri} onKapat={anaPaneleDon} onBaskaArkaPlan={() => navigation.navigate('AyetPaylas', { ayetRef: ayet.ref, gorunum: { arka: cizilen.zemin, foto, fotoAyari: cizilen.foto } })} />;
+    if (panel === 'duzen') return <DuzenlemePaneli ekran={yalnizAna ? 'ana' : 'kilit'} yazi={ayar.yazi} yaziTipleri={yaziTipleri} onYazi={yaziYaz} onTumAyarlar={duzenleyiciyiAc} onTamam={duzenlemeyiBitir} onVazgec={anaPaneleDon} />;
+    if (panel === 'kurulum') return <KilitKurulumPaneli {...cizimOrtak} ayet={ayetler[0].ayet} onKapat={anaPaneleDon} onNasilDuracak={() => setOnizle('acik')} />;
     return anaPanel;
   };
 
@@ -412,13 +414,14 @@ export const GununAyetiSayfasi: React.FC = () => {
           ustPay={insets.top + 12}
           altPay={panelY + 16}
           onKapat={onizlemeyiKapat}
+          kapatmaGoster={onizle === 'acik'}
           onYazi={yaziYaz}
         />
       ) : null}
 
       <AltPanel
         icerik={panel === 'ayrinti' ? 'ana' : panel}
-        gizli={onizle}
+        gizli={onizle !== null}
         enCokYukseklik={kap.y ? kap.y * 0.74 : 600}
         altBosluk={Math.max(insets.bottom, 12) + 4}
         acik={panel !== 'ana'}
@@ -446,7 +449,7 @@ export const GununAyetiSayfasi: React.FC = () => {
           setOnayGorunur(false);
           geriAlBandiniKapat();
           void kaydet({ ...ayarRef.current, acik: true });
-          setOnizle(true);
+          setOnizle('kisa');
         }}
         kapatEtiketi={s.ortak.vazgecin}
         onKapat={() => setOnayGorunur(false)}
