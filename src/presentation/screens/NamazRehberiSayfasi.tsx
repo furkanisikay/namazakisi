@@ -7,12 +7,13 @@
  */
 import * as React from 'react';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { ActivityIndicator, Linking, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { ActivityIndicator, Linking, StyleSheet, Text, TouchableOpacity, useWindowDimensions, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { WebView, type DomWebViewRef } from '@expo/dom-webview';
 import { useKeepAwake } from 'expo-keep-awake';
 import { useRenkler, useTema } from '../../core/theme';
 import { Logger } from '../../core/utils/Logger';
+import { gezinmeTuruSec } from '../../core/utils/ekranSinifi';
 import { aktifDil } from '../../core/dil/aktifDil';
 import { sesliOkumaSesiYok } from '../../core/dil/sesliOkuma';
 import { sagdanSolaMi } from '../../core/dil/yon';
@@ -60,6 +61,7 @@ type Ozellikler = {
 
 export const NamazRehberiSayfasi: React.FC<Ozellikler> = ({ route, navigation }) => {
   const renkler = useRenkler();
+  const altMenu = gezinmeTuruSec(useWindowDimensions().width) === 'alt';
   const { koyuMu } = useTema();
   const m = useMetin();
   const canli = useEkranCanli();
@@ -239,7 +241,8 @@ export const NamazRehberiSayfasi: React.FC<Ozellikler> = ({ route, navigation })
   };
 
   return (
-    <SafeAreaView edges={['bottom', 'left', 'right']} style={{ flex: 1, backgroundColor: renkler.kartArkaplan }}>
+    // Menü yandayken alt boşluğu sahne zaten bırakır (AppNavigator > sceneStyle)
+    <SafeAreaView edges={altMenu ? ['bottom', 'left', 'right'] : ['left', 'right']} style={{ flex: 1, backgroundColor: renkler.kartArkaplan }}>
       {canli && oynuyor ? <EkraniAcikTut /> : null}
       {kaynak && durum !== 'hata' ? (
         <WebView
