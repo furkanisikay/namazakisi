@@ -161,6 +161,18 @@ describe('rehberde sözün, okuyuşun ve hareketin sırası', () => {
     for (let an = 0; an < 400; an += 0.1) t = akis.ilerlet(t, 0.1, 1, an * 1000);
     expect(t).toBeGreaterThan(ruku.z.son);
   });
+
+  it('100 saniyeyi aşan âyet (48:29, 118 sn) bitmeden bölüm bitmez', () => {
+    const { a, z } = hepsi.find((x) => x.a.oku.some((o) => o.id === 'fetih')) as Sahne;
+    const son = z.satirlar.at(-1) as (typeof z.satirlar)[number];
+    let no = 0;
+    const akis = new SesAkisi((m) => 'no' in m && (no = m.no), SESLER);
+    akis.baslat(z, son.bas, null);
+    let t = akis.ilerlet(son.bas, 0.1, 1, 0);
+    akis.basladi(no);
+    for (let an = 0; an < 118; an += 0.1) t = akis.ilerlet(t, 0.1, 1, an * 1000);
+    expect([a.durus, son.ses, t < son.son]).toEqual([a.durus, '48:29', true]);
+  });
 });
 
 test('sonradan yetişen, imam iki yana selam vermeden kalkmaz; birlikte kılınan duruşa imamdan önce varmaz', () => {
