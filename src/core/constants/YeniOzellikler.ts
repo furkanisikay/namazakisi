@@ -88,10 +88,10 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
         tarih: '2026-12-30',
         baslik: 'Camiden çıkınca "Kıldınız mı?" diye sorar',
         aciklama:
-            'Vakit yakınında camiye girince sessiz bir bildirim gelir, çıkınca kılıp kılmadığınızı sorar. "Kıldım"a basmanız yeter, uygulama açılmaz.',
+            'Vakit yakınında bir camide birkaç dakika kalınca sessiz bir bildirim gelir, çıkınca kılıp kılmadığınızı sorar. "Kıldım"a basmanız yeter, uygulama açılmaz.',
         detaylar: [
-            'Yakınınızdaki camiler uygulama kapalıyken de izlenir',
             'Önünden geçmek ya da vakit dışında uğramak sayılmaz',
+            'Yanından sık geçtiğiniz bir yere "Cami değil" diyebilirsiniz, orada bir daha sorulmaz',
             'Bildirimdeki "Kıldım" uygulamayı açmadan işaretler ve kısa bir dua gösterir',
         ],
         ikon: 'mosque',

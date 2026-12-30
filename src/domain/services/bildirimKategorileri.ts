@@ -55,6 +55,19 @@ export async function bildirimKategorileriniKaydet(): Promise<void> {
     await Notifications.setNotificationCategoryAsync(eskiKategori, [kildim]);
   }
 
+  // iPhone camiye giriş/çıkış: "Cami değil" uygulamayı açar, yer işaretlenir ve geri alma
+  // satırı görünür (`useBildirimGezinmesi`); iOS'ta JS arka planda güvenilir koşmaz.
+  if (Platform.OS === 'ios') {
+    await Notifications.setNotificationCategoryAsync(BILDIRIM_SABITLERI.KATEGORI.IOS_CAMI, [
+      kildim,
+      {
+        identifier: BILDIRIM_SABITLERI.AKSIYONLAR.CAMI_DEGIL,
+        buttonTitle: metin().cami.yer.camiDegilDugme,
+        options: { opensAppToForeground: true },
+      },
+    ]);
+  }
+
   // Gün sonu muhasebesi (issue #290).
   await Notifications.setNotificationCategoryAsync(MUHASEBE_KATEGORILERI.TEK, [
     kildim,

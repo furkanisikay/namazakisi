@@ -127,10 +127,10 @@ export const NamazdaSessizIosSayfasi: React.FC = () => {
                         </View>
                         <View className="flex-1 mx-3">
                             <Text className="text-base font-semibold" style={{ color: renkler.metin }}>
-                                {ms.camiyeGirince}
+                                {ms.kildimSor}
                             </Text>
                             <Text className="text-xs leading-4 mt-0.5" style={{ color: renkler.metinIkincil }}>
-                                {ms.kildimSor}
+                                {ms.kildimSorAciklama}
                             </Text>
                         </View>
                         <Anahtar
@@ -141,11 +141,11 @@ export const NamazdaSessizIosSayfasi: React.FC = () => {
                             trackColor={{ false: renkler.sinir, true: renkler.birincil }}
                         />
                     </View>
-                    {camiBildirimi.acik && !camiBildirimi.izinVar && (
+                    {camiBildirimi.sorun && (
                         <View testID="cami-bildirimi-izin" className="flex-row items-center mt-4">
                             <FontAwesome5 name="map-marker-alt" size={13} color={renkler.durum.dikkat} solid />
                             <Text className="text-xs leading-4 ml-2 flex-1" style={{ color: renkler.metin }}>
-                                {ms.izinArkaPlan}
+                                {camiBildirimi.sorun === 'izin' ? ms.izinArkaPlan : ms.yerEklenemedi}
                             </Text>
                             <TouchableOpacity
                                 testID="cami-bildirimi-izin-ac"
@@ -160,6 +160,26 @@ export const NamazdaSessizIosSayfasi: React.FC = () => {
                             </TouchableOpacity>
                         </View>
                     )}
+                    {camiBildirimi.haricler.map((h) => (
+                        <View key={h.id} testID={`cami-haric-${h.id}`} className="flex-row items-center mt-3">
+                            <FontAwesome5 name="ban" size={12} color={renkler.metinIkincil} solid />
+                            <Text className="text-sm ml-2 flex-1" style={{ color: renkler.metin }} numberOfLines={2}>
+                                {`${h.ad || metinler.cami.camiVarsayilan} · ${metinler.cami.yer.camiDegil}`}
+                            </Text>
+                            <TouchableOpacity
+                                testID={`cami-haric-geri-${h.id}`}
+                                onPress={() => camiBildirimi.geriAl(h.id)}
+                                accessibilityRole="button"
+                                accessibilityLabel={bicim(metinler.cami.yer.geriAlErisim, { ad: h.ad || metinler.cami.camiVarsayilan })}
+                                className="rounded-xl px-4 ml-3 items-center justify-center"
+                                style={{ minHeight: 44, backgroundColor: renkler.arkaplan, borderWidth: 1, borderColor: renkler.sinir }}
+                            >
+                                <Text className="text-sm font-semibold" style={{ color: renkler.metin }}>
+                                    {metinler.cami.yer.geriAlin}
+                                </Text>
+                            </TouchableOpacity>
+                        </View>
+                    ))}
                 </View>
 
                 <View className="p-5" style={kart}>

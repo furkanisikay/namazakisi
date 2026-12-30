@@ -16,10 +16,10 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
     en: {
         baslik: 'Asks "Have you prayed?" as you leave the mosque',
         aciklama:
-            'When you enter a mosque near prayer time, a quiet notification arrives; when you leave, it asks whether you prayed. Just tap "I’ve prayed", the app doesn’t open.',
+            'When you stay at a mosque for a few minutes near prayer time, a quiet notification arrives; when you leave, it asks whether you prayed. Just tap "I’ve prayed", the app doesn’t open.',
         detaylar: [
-            'Nearby mosques are watched even when the app is closed',
             'Walking past or stopping by outside prayer time doesn’t count',
+            'Mark a place you often pass as "Not a mosque" and you won’t be asked there again',
             '"I’ve prayed" in the notification marks the prayer without opening the app and shows a short prayer',
         ],
     },

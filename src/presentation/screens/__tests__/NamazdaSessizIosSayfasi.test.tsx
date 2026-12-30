@@ -29,7 +29,13 @@ jest.mock('@expo/vector-icons/FontAwesome5', () => {
 });
 jest.mock('../../components/common/KisaBildirim', () => ({ kisaBildirimGoster: jest.fn() }));
 
-const mockCamiBildirimi = { acik: false, izinVar: true, degistir: jest.fn() };
+const mockCamiBildirimi: { acik: boolean; sorun: 'izin' | 'konum' | null; haricler: { id: string; ad: string }[]; degistir: jest.Mock; geriAl: jest.Mock } = {
+    acik: false,
+    sorun: null,
+    haricler: [],
+    degistir: jest.fn(),
+    geriAl: jest.fn(),
+};
 jest.mock('../../hooks/useIosCamiBildirimi', () => ({ useIosCamiBildirimi: () => mockCamiBildirimi }));
 
 const mockCamiler = jest.fn();
@@ -40,7 +46,7 @@ jest.mock('../../../domain/services/IosCamiAramaServisi', () => ({
 describe('NamazdaSessizIosSayfasi', () => {
     beforeEach(async () => {
         await AsyncStorage.clear();
-        Object.assign(mockCamiBildirimi, { acik: false, izinVar: true });
+        Object.assign(mockCamiBildirimi, { acik: false, sorun: null, haricler: [] });
         mockCamiBildirimi.degistir.mockReset();
         mockCamiler.mockReset();
         mockCamiler.mockResolvedValue([
@@ -95,13 +101,25 @@ describe('NamazdaSessizIosSayfasi', () => {
         fireEvent(ekran.getByTestId('cami-bildirimi-anahtar'), 'valueChange', true);
         expect(mockCamiBildirimi.degistir).toHaveBeenCalledWith(true);
 
-        Object.assign(mockCamiBildirimi, { acik: true, izinVar: false });
+        Object.assign(mockCamiBildirimi, { acik: true, sorun: 'izin' });
         const ayar = jest.spyOn(Linking, 'openSettings').mockResolvedValue(undefined);
         ekran.rerender(<NamazdaSessizIosSayfasi />);
-        expect(ekran.getByTestId('cami-bildirimi-izin')).toBeTruthy();
+        expect(ekran.getByText('Konum izni "Her zaman" değil; uygulama kapalıyken camide olduğunuz anlaşılamaz.')).toBeTruthy();
         fireEvent.press(ekran.getByTestId('cami-bildirimi-izin-ac'));
         expect(ayar).toHaveBeenCalled();
         ayar.mockRestore();
+
+        // Konum alınamadıysa izin değil konum söylenir.
+        Object.assign(mockCamiBildirimi, { sorun: 'konum' });
+        ekran.rerender(<NamazdaSessizIosSayfasi />);
+        expect(ekran.getByText('Konumunuz alınamadı; konum izni ve GPS açık mı kontrol edin.')).toBeTruthy();
+
+        // "Cami değil" denen yer kartta görünür ve geri alınır.
+        Object.assign(mockCamiBildirimi, { sorun: null, haricler: [{ id: 'osm:n9', ad: 'Ev yanı mescit' }] });
+        ekran.rerender(<NamazdaSessizIosSayfasi />);
+        expect(ekran.getByText('Ev yanı mescit · cami değil')).toBeTruthy();
+        fireEvent.press(ekran.getByTestId('cami-haric-geri-osm:n9'));
+        expect(mockCamiBildirimi.geriAl).toHaveBeenCalledWith('osm:n9');
         await waitFor(() => expect(mockCamiler).toHaveBeenCalled());
     });
 });
@@ -114,6 +132,7 @@ describe('NamazdaSessizIosSayfasi — İngilizce', () => {
     let geriAl: () => void;
     beforeEach(async () => {
         geriAl = ingilizceyeGec();
+        Object.assign(mockCamiBildirimi, { acik: false, sorun: null, haricler: [] });
         await AsyncStorage.clear();
         mockCamiler.mockReset();
         mockCamiler.mockResolvedValue([{ id: 'osm:w2', ad: 'Blue Mosque', lat: 41.007, lng: 28.975, mesafeM: 1450 }]);

@@ -1,19 +1,37 @@
 /**
  * iPhone camiye giriş/çıkış bildirimi anahtarı. Açınca konum izni ("Her zaman") istenir
- * ve bölgeler camilerle yeniden kurulur; izin yoksa ekran bunu bir satırla söyler.
+ * ve cami bölgeleri kurulur; konum takibi ayarına dokunulmaz. Kurulamazsa ekran nedenini
+ * (izin ya da konum) bir satırla söyler.
  */
 import { useCallback, useEffect, useState } from 'react';
 import { AppState } from 'react-native';
-import { iosCamiBildirimiAcikMi, iosCamiBildiriminiYaz } from '../../domain/services/IosCamiBildirimServisi';
+import {
+    iosCamiBildirimiAcikMi,
+    iosCamiBildiriminiYaz,
+    iosCamiHaricleriniOku,
+    iosCamiHaricindenCikar,
+    type IosCamiHarici,
+} from '../../domain/services/IosCamiBildirimServisi';
 import { KonumTakipServisi } from '../../domain/services/KonumTakipServisi';
 
-export function useIosCamiBildirimi(): { acik: boolean; izinVar: boolean; degistir: (acik: boolean) => void } {
+export type IosCamiSorunu = 'izin' | 'konum' | null;
+
+export function useIosCamiBildirimi(): {
+    acik: boolean;
+    sorun: IosCamiSorunu;
+    haricler: IosCamiHarici[];
+    degistir: (acik: boolean) => void;
+    geriAl: (id: string) => void;
+} {
     const [acik, setAcik] = useState(false);
     const [izinVar, setIzinVar] = useState(true);
+    const [konumYok, setKonumYok] = useState(false);
+    const [haricler, setHaricler] = useState<IosCamiHarici[]>([]);
 
     const yukle = useCallback(async () => {
         setAcik(await iosCamiBildirimiAcikMi());
         setIzinVar(await KonumTakipServisi.getInstance().arkaPlanIzniVarMi());
+        setHaricler(await iosCamiHaricleriniOku());
     }, []);
 
     useEffect(() => {
@@ -26,14 +44,26 @@ export function useIosCamiBildirimi(): { acik: boolean; izinVar: boolean; degist
 
     const degistir = useCallback((yeni: boolean) => {
         setAcik(yeni);
+        setKonumYok(false);
         (async () => {
             await iosCamiBildiriminiYaz(yeni);
             const takip = KonumTakipServisi.getInstance();
-            // Açarken izin istenir ve bölgeler camilerle kurulur; kapatırken camiler listeden düşer.
-            if (yeni) setIzinVar(await takip.baslat());
-            else await takip.yenidenBaslat();
+            if (!yeni) return takip.camiIzlemesiniKapat();
+            const sonuc = await takip.camiIzlemesiniKur();
+            setIzinVar(sonuc !== 'izinYok');
+            setKonumYok(sonuc === 'konumYok');
         })().catch(() => undefined);
     }, []);
 
-    return { acik, izinVar, degistir };
+    const geriAl = useCallback((id: string) => {
+        setHaricler((l) => l.filter((h) => h.id !== id));
+        (async () => {
+            await iosCamiHaricindenCikar(id);
+            // Yer yeniden izlensin: bölgeler güncel listeyle kurulur.
+            if (await iosCamiBildirimiAcikMi()) await KonumTakipServisi.getInstance().camiIzlemesiniKur();
+        })().catch(() => undefined);
+    }, []);
+
+    const sorun: IosCamiSorunu = !acik ? null : !izinVar ? 'izin' : konumYok ? 'konum' : null;
+    return { acik, sorun, haricler, degistir, geriAl };
 }

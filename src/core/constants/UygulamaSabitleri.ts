@@ -506,6 +506,8 @@ export const BILDIRIM_SABITLERI = {
     INCELE: 'incele_action',
     /** 3B rehberi teheccüdde açar (sahur bildirimi). */
     NASIL_KILINIR: 'nasil_kilinir_action',
+    /** iPhone cami bildirimi: "Cami değil" → yer bir daha izlenmez. */
+    CAMI_DEGIL: 'cami_degil_action',
   },
   // Kategoriler
   KATEGORI: {
@@ -513,6 +515,8 @@ export const BILDIRIM_SABITLERI = {
     SAHUR_TEHECCUD: 'sahur_teheccud_category',
     /** Düğmesiz iPhone bildirimi: kart uzantısı (`plugins/withBildirimKarti.js`) yalnız kategorili bildirimi çizer. */
     RESIMLI: 'resimli_category',
+    /** iPhone camiye giriş/çıkış: "Kıldım" + "Cami değil". */
+    IOS_CAMI: 'ios_cami_category',
   },
   // Bildirim ID Onekleri
   ONEKLEME: {

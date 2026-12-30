@@ -21,6 +21,7 @@ import { bugunuAl, ISOTarihiDateNesnesiNeCevir } from '../../core/utils/TarihYar
 import { cumaMi } from '../../core/utils/cumaYardimcisi';
 import { widgetKoduNamazAdina, widgetKoduVakitAdina, widgetVerisiOlustur, type WidgetVakitKodu } from '../../core/widget/widgetYuku';
 import {
+    IOS_EN_AZ_KALMA_MS,
     IOS_KAYIT_SESSIZ_MS,
     iosCamiBolgeleri,
     iosCamiKimligi,
@@ -42,11 +43,18 @@ interface IosCamiAyari {
     aktif: boolean;
 }
 
-/** Kurulan bölgelerin adları (olay yalnız kimliği taşır) + kurulum anı + camide kaydı. */
+/** Kurulan bölgelerin adları (olay yalnız kimliği taşır) + kurulum anı + camide kaydı + "Cami değil" dedikleri. */
 interface IosCamiDurumu {
     adlar: Record<string, string>;
     kayitMs: number;
     camide: IosCamideKaydi | null;
+    /** id → ad. Anahtar kapanıp açılsa da korunur. */
+    haric?: Record<string, string>;
+}
+
+export interface IosCamiHarici {
+    id: string;
+    ad: string;
 }
 
 const BOS_DURUM: IosCamiDurumu = { adlar: {}, kayitMs: 0, camide: null };
@@ -58,7 +66,37 @@ export async function iosCamiBildirimiAcikMi(): Promise<boolean> {
 
 export async function iosCamiBildiriminiYaz(aktif: boolean): Promise<void> {
     await Depolama.yaz<IosCamiAyari>(AYAR, { aktif });
-    if (!aktif) await Depolama.guncelle<IosCamiDurumu>(DURUM, () => BOS_DURUM);
+    if (!aktif) await Depolama.guncelle<IosCamiDurumu>(DURUM, (d) => ({ ...BOS_DURUM, haric: d?.haric }));
+}
+
+export async function iosCamiHaricleriniOku(): Promise<IosCamiHarici[]> {
+    const haric = (await Depolama.oku<IosCamiDurumu>(DURUM).catch(() => null))?.haric ?? {};
+    return Object.entries(haric).map(([id, ad]) => ({ id, ad }));
+}
+
+/**
+ * Bildirimdeki "Cami değil": yer bir daha izlenmez ve sorulmaz (evi, işi caminin dibinde olan
+ * her vakit yanlış soru almasın). Açık camide hâli ve bildirimler kalkar. Yerin adını döner.
+ */
+export async function iosCamiHaricTut(yer: string): Promise<string> {
+    let ad = '';
+    await Depolama.guncelle<IosCamiDurumu>(DURUM, (d) => {
+        const durum = d ?? BOS_DURUM;
+        ad = durum.adlar[yer] ?? durum.camide?.ad ?? '';
+        return { ...durum, camide: durum.camide?.yer === yer ? null : durum.camide, haric: { ...durum.haric, [yer]: ad } };
+    });
+    await girisBildiriminiKaldir();
+    await Notifications.dismissNotificationAsync(CIKIS_ID).catch(() => undefined);
+    return ad;
+}
+
+export async function iosCamiHaricindenCikar(id: string): Promise<void> {
+    await Depolama.guncelle<IosCamiDurumu>(DURUM, (d) => {
+        const durum = d ?? BOS_DURUM;
+        const haric = { ...durum.haric };
+        delete haric[id];
+        return { ...durum, haric };
+    });
 }
 
 /** Seyahat bölgesinin yanına eklenecek cami bölgeleri (kapalıysa boş). Hata bölge kurulumunu düşürmez. */
@@ -67,7 +105,8 @@ export async function iosCamiBolgeleriniHazirla(lat: number, lng: number): Promi
         if (!(await iosCamiBildirimiAcikMi())) return [];
         const { yakinCamileriBul } = require('./IosCamiAramaServisi') as typeof import('./IosCamiAramaServisi');
         const camiler = await yakinCamileriBul(lat, lng, 30);
-        const bolgeler = iosCamiBolgeleri(camiler);
+        const haric = Object.keys((await Depolama.oku<IosCamiDurumu>(DURUM).catch(() => null))?.haric ?? {});
+        const bolgeler = iosCamiBolgeleri(camiler, haric);
         const adlar = Object.fromEntries(camiler.map((c) => [c.id, c.ad]));
         await Depolama.guncelle<IosCamiDurumu>(DURUM, (d) => ({ ...(d ?? BOS_DURUM), adlar, kayitMs: Date.now() }));
         return bolgeler;
@@ -93,20 +132,25 @@ async function kilindiMi(tarih: string, vakit: WidgetVakitKodu): Promise<boolean
     return !!(gun.basarili && gun.veri?.namazlar.some((n) => n.namazAdi === namazAdi && n.tamamlandi));
 }
 
-async function gonder(id: string, baslik: string, kayit: IosCamideKaydi, sesli: boolean): Promise<void> {
+async function gonder(id: string, baslik: string, kayit: IosCamideKaydi, sesli: boolean, gecikmeSn = 0): Promise<void> {
     const govde = metin().cami.sessiz.kildimSorAciklama;
     await Notifications.scheduleNotificationAsync({
         identifier: id,
         content: {
             ...iosGorunusu(baslik, govde, () => ({ ust: kayit.ad || metin().cami.camiVarsayilan, buyuk: baslik, gok: 'yesil', sekil: 'cami' })),
-            // Kategori resimli kartı ezer: "Kıldım" düğmesi buradan gelir.
-            categoryIdentifier: BILDIRIM_SABITLERI.KATEGORI.MUHAFIZ,
+            // "Kıldım" + "Cami değil" düğmeleri; kart uzantısı bu kategoriyi de çizer (`withBildirimKarti`).
+            categoryIdentifier: BILDIRIM_SABITLERI.KATEGORI.IOS_CAMI,
             sound: sesli ? 'default' : undefined,
             interruptionLevel: sesli ? 'active' : 'passive',
-            data: { tip: 'muhafiz', vakit: widgetKoduVakitAdina(kayit.vakit as WidgetVakitKodu), tarih: kayit.tarih },
+            data: { tip: 'muhafiz', vakit: widgetKoduVakitAdina(kayit.vakit as WidgetVakitKodu), tarih: kayit.tarih, yer: kayit.yer },
         },
-        trigger: null,
+        trigger: gecikmeSn > 0 ? { type: Notifications.SchedulableTriggerInputTypes.TIME_INTERVAL, seconds: gecikmeSn } : null,
     });
+}
+
+async function girisBildiriminiKaldir(): Promise<void> {
+    await Notifications.cancelScheduledNotificationAsync(GIRIS_ID).catch(() => undefined);
+    await Notifications.dismissNotificationAsync(GIRIS_ID).catch(() => undefined);
 }
 
 async function girisIsle(yer: string, simdiMs: number): Promise<void> {
@@ -121,7 +165,8 @@ async function girisIsle(yer: string, simdiMs: number): Promise<void> {
     const cuma = v.vakit === 'ogle' && cumaMi(ISOTarihiDateNesnesiNeCevir(v.tarih));
     const kayit: IosCamideKaydi = { yer, ad: durum.adlar[yer] ?? '', vakit: v.vakit, tarih: v.tarih, cuma, girisMs: simdiMs };
     await Depolama.guncelle<IosCamiDurumu>(DURUM, (d) => ({ ...(d ?? BOS_DURUM), camide: kayit }));
-    await gonder(GIRIS_ID, bicim(metin().cami.sessiz.camidesiniz, { ad: kayit.ad || metin().cami.camiVarsayilan }), kayit, false);
+    // Kalma eşiği dolunca görünür; önünden geçen eşik dolmadan çıkar ve bildirim iptal olur.
+    await gonder(GIRIS_ID, bicim(metin().cami.sessiz.camidesiniz, { ad: kayit.ad || metin().cami.camiVarsayilan }), kayit, false, IOS_EN_AZ_KALMA_MS / 1000);
     Logger.info('IosCami', `Camide: ${v.vakit}`);
 }
 
@@ -131,7 +176,7 @@ async function cikisIsle(yer: string, simdiMs: number): Promise<void> {
     if (karar === 'yok' || !durum.camide) return;
     const kayit = durum.camide;
     await Depolama.guncelle<IosCamiDurumu>(DURUM, (d) => ({ ...(d ?? BOS_DURUM), camide: null }));
-    await Notifications.dismissNotificationAsync(GIRIS_ID).catch(() => undefined);
+    await girisBildiriminiKaldir();
     if (karar !== 'sor') return;
     // Girişteki bildirimden basılan "Kıldım" native kuyrukta bekliyor olabilir.
     const { KildimKuyruguServisi } = require('./KildimKuyruguServisi') as typeof import('./KildimKuyruguServisi');
@@ -149,6 +194,7 @@ export async function iosCamiOlayiniIsle(giris: boolean, bolgeKimligi: string, s
         const durum = (await Depolama.oku<IosCamiDurumu>(DURUM)) ?? BOS_DURUM;
         if (simdiMs - durum.kayitMs < IOS_KAYIT_SESSIZ_MS) return;
         const yer = iosCamiKimligi(bolgeKimligi);
+        if (durum.haric?.[yer] !== undefined) return;
         if (giris) await girisIsle(yer, simdiMs);
         else await cikisIsle(yer, simdiMs);
     } catch (e) {

@@ -48,9 +48,10 @@ export interface IosCamiBolgesi {
     notifyOnExit: true;
 }
 
-export function iosCamiBolgeleri(camiler: readonly IosCamiOzeti[]): IosCamiBolgesi[] {
+/** `haric`: kullanıcının "Cami değil" dediği yerler; izlenmez, yerine sıradaki cami girer. */
+export function iosCamiBolgeleri(camiler: readonly IosCamiOzeti[], haric: readonly string[] = []): IosCamiBolgesi[] {
     return camiler
-        .filter((c) => c.mesafeM <= IOS_CAMI_UZAKLIK_M)
+        .filter((c) => c.mesafeM <= IOS_CAMI_UZAKLIK_M && !haric.includes(c.id))
         .slice(0, IOS_CAMI_AZAMI)
         .map((c) => ({
             identifier: IOS_CAMI_ONEKI + c.id,

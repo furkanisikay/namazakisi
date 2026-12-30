@@ -59,6 +59,13 @@ describe('iosCamiBolgeleri', () => {
         expect(b[0]).toMatchObject({ identifier: 'cami:osm:n0', notifyOnEnter: true, notifyOnExit: true });
         expect(iosCamiBolgeleri([cami(99, 9000)])).toHaveLength(0);
     });
+    it('"Cami değil" denen yer izlenmez, yerine sıradaki girer', () => {
+        const liste = Array.from({ length: 20 }, (_, i) => cami(i, i * 100));
+        const b = iosCamiBolgeleri(liste, ['osm:n0']);
+        expect(b).toHaveLength(IOS_CAMI_AZAMI);
+        expect(b.map((x) => x.identifier)).not.toContain('cami:osm:n0');
+        expect(b[0].identifier).toBe('cami:osm:n1');
+    });
     it('kimlik ayrıştırma', () => {
         expect(iosCamiBolgesiMi('cami:osm:n5')).toBe(true);
         expect(iosCamiBolgesiMi('aktif_konum_bolgesi')).toBe(false);
