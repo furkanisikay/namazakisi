@@ -81,6 +81,44 @@ export type YeniOzellikCevirisi = Pick<YeniOzellik, 'baslik' | 'aciklama' | 'det
 
 export const YENI_OZELLIKLER: YeniOzellik[] = [
     {
+        id: 'cuma-hutbesi',
+        platformlar: ['android', 'ios'],
+        surum: '0.96.0',
+        tarih: '2026-12-30',
+        baslik: 'Cuma hutbesi telefonunuzda',
+        aciklama: 'Diyanet’in haftalık hutbesi gelir, internetsiz okunur. Öne çıkan sözlerini kart kart görürsünüz.',
+        ikon: 'book-open',
+        hedefSayfa: 'CumaHutbesi',
+        ctaEtiketi: 'Hutbeyi açın',
+        kartGoster: true,
+        sozlukten: (s) => ({ baslik: s.hutbe.baslik, aciklama: s.hutbe.kaynak, detaylar: [s.hutbe.hazir, s.hutbe.ayar.ozet] }),
+        detaylar: [
+            'Cuma hatırlatması o haftanın konusunu söyler',
+            'Sözün altındaki düğme sizi metindeki yerine götürür',
+            'İsterseniz çarşamba akşamı hutbenin sorusu bir kez sorulur',
+            'Bir sözü resim olarak evdekilere gönderebilir, hutbeyi sesli dinleyebilirsiniz',
+            'Açmak, kapatmak ve dilini seçmek için Hatırlatmalar sayfasından cumaya girin',
+        ],
+    },
+    {
+        id: 'hutbede-telefon',
+        platformlar: ['android'],
+        surum: '0.96.0',
+        tarih: '2026-12-30',
+        baslik: 'Hutbede telefona dalarsanız sessizce hatırlatır',
+        aciklama: 'Cuma günü camideyken telefon birkaç dakika elinizde kalırsa ekranda tek bir uyarı görürsünüz. Ses ve titreşim yoktur.',
+        ikon: 'mobile-alt',
+        hedefSayfa: 'CumaHatirlatmaAyarlari',
+        ctaEtiketi: 'Ayarını görün',
+        kartGoster: false,
+        sozlukten: (s) => ({ baslik: s.hutbe.ayar.telefon, aciklama: s.hutbe.ayar.telefonOzeti }),
+        detaylar: [
+            'Telefon cebinizde, yerde ya da ekranı kapalıysa hiç gelmez',
+            'Hangi uygulamayı kullandığınıza bakılmaz',
+            'Camide olduğunuzu Camideyim özelliği bilir; o kapalıysa çalışmaz',
+        ],
+    },
+    {
         id: 'koc-onerileri',
         platformlar: ['android', 'ios'],
         surum: '0.94.0',
@@ -212,7 +250,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
     {
         id: 'namaz-rehberi',
         platformlar: ['android', 'ios'],
-        surum: '0.95.0',
+        surum: '0.96.0',
         tarih: '2026-12-30',
         baslik: 'Namazınızı niyetten selama adım adım izleyin',
         aciklama:
@@ -225,7 +263,8 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
         sozlukten: (s) => ({ baslik: s.rehber.baslik, aciklama: s.rehber.duyuru, detayAciklama: s.rehber.ozet, ctaEtiketi: s.rehber.baslik }),
         kartGoster: true,
         detaylar: [
-            'Tek başına mı, imamla mı kılıyorsunuz, cemaate geç mi yetiştiniz? Resimden seçin; geç yetişen kendi başına kaç rekât kılacağını hemen görür',
+            'Tek başına mı, imamla mı kılıyorsunuz, cemaate geç mi yetiştiniz? Resimden seçip “Başla”ya dokunun; geç yetişen kendi başına kaç rekât kılacağını hemen görür',
+            'Alttaki duruş resimlerini kaydırın: figür parmağınızın hızında namaz kılar, bıraktığınız harekette durur. Durunca başa, ellere ve ayaklara yakından bakabilirsiniz',
             'Namazda yanıldıysanız “Yanıldım”a dokunun: o anda olabilecek yanılmalar en üstte çıkar',
             'Tesbihatta figür 33’lük zikirleri tesbihle sayar; dilerseniz parmakla sayana geçin. Vakti kıldığınızı işaretleyince ana ekrandaki bağlantı tesbihatı açar',
             'Oynatınca Fâtiha ve sûreleri hafız, duaları yapay ses okur; ses tek dokunuşla kapanır. Dilerseniz yalnız kulaklığınızdan gelir',
@@ -349,7 +388,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
     {
         id: 'gunun-ayeti-android',
         platformlar: ['android'],
-        surum: '0.96.0',
+        surum: '0.97.0',
         tarih: '2026-12-30',
         baslik: 'Günün ayeti ana ekranınızda',
         aciklama:
@@ -374,7 +413,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
         id: 'gunun-ayeti-ios',
         platformlar: ['ios'],
         yetenek: 'iosWidget',
-        surum: '0.96.0',
+        surum: '0.97.0',
         tarih: '2026-12-30',
         baslik: 'Günün ayeti ana ekranınızda',
         aciklama:

@@ -18,6 +18,8 @@ export const gununAyeti = {
   sigmiyor: 'Bugünün ayeti bu boyuta sığmıyor. Okumak için dokunun.',
   acin: 'Açın',
   sayfa: {
+    onceki: 'Önceki',
+    sonraki: 'Sonraki',
     /** Başlık tarihi: "Cumartesi, 24 Ekim". */
     tarih: '{gunAdi}, {gun} {ay}',
     /** Önceki günler listesi: "22 Eki". */

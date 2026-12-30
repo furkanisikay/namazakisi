@@ -12,6 +12,8 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
   sigmiyor: 'இன்றைய வசனம் இந்த அளவில் பொருந்தவில்லை. படிக்கத் தட்டவும்.',
   acin: 'திறக்க',
   sayfa: {
+    onceki: 'பின்',
+    sonraki: 'அடுத்து',
     tarih: '{gunAdi}, {gun} {ay}',
     kisaTarih: '{gun} {ay}',
     metniPaylasin: 'உரையைப் பகிர்க',

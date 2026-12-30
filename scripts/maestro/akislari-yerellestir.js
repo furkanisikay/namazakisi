@@ -20,6 +20,7 @@ const dil = process.argv[2];
 const KOK = path.resolve(__dirname, '..', '..');
 const { sozluk } = require(path.join(KOK, 'src', 'core', 'dil', 'aktifDil'));
 const { DILLER } = require(path.join(KOK, 'src', 'core', 'dil', 'diller'));
+const { rakamlariCevir, dilYerelRakami } = require(path.join(KOK, 'src', 'core', 'dil', 'rakam'));
 
 if (!DILLER.some((d) => d.kod === dil)) {
   console.error(`Bilinmeyen dil: ${dil}`);
@@ -70,6 +71,7 @@ for (const harita of kaynak) {
 
 /** Bir yer tutucu değerinin hedef dildeki karşılığı (regex); bulunamazsa `.*`. */
 function degerKarsiligi(deger) {
+  if (/^\d+$/.test(deger)) return dilYerelRakami(dil) ? `(?:${deger}|${rakamlariCevir(deger, dilYerelRakami(dil))})` : deger;
   // Kurum kısaltması ("JAKIM", "MWL") her dilde aynı yazılır.
   if (/^[A-Z0-9][A-Z0-9 .-]*$/.test(deger)) return kacir(deger);
   const adaylar = [...(dizin.get(deger) ?? [])].map((y) => hedef.get(y)).filter((v) => v && !/[{}]/.test(v));

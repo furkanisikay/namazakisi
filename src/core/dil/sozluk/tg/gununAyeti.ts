@@ -11,6 +11,8 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
   sigmiyor: 'Ояти имрӯз ба ин андоза намеғунҷад. Барои хондан пахш кунед.',
   acin: 'Кушодан',
   sayfa: {
+    onceki: 'Бозгашт',
+    sonraki: 'Навбатӣ',
     tarih: '{gunAdi}, {gun} {ay}',
     kisaTarih: '{gun} {ay}',
     metniPaylasin: 'Матнро мубодила кунед',

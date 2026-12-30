@@ -16,6 +16,8 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
   sigmiyor: 'ئایەتی ئەمڕۆ لەم قەبارەیەدا جێی نابێتەوە. بۆ خوێندنەوە دەستی لێ بدەن.',
   acin: 'کردنەوە',
   sayfa: {
+    onceki: 'گەڕانەوە',
+    sonraki: 'دواتر',
     tarih: '{gunAdi}، {gun}ی {ay}',
     kisaTarih: '{gun}ی {ay}',
     metniPaylasin: 'ھاوبەشکردنی دەق',

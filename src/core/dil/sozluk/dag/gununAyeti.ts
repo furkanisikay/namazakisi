@@ -12,6 +12,8 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
   sigmiyor: 'Zuŋɔ aaya bi yɛn nya shee ŋɔ ni. Dihimi ya ka karim li.',
   acin: 'Yoomi ya',
   sayfa: {
+    onceki: 'Labi',
+    sonraki: 'Tooni',
     tarih: '{gunAdi}, {gun} {ay}',
     kisaTarih: '{gun} {ay}',
     metniPaylasin: 'Talimi ya sabbu',

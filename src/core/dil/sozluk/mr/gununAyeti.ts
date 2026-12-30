@@ -11,6 +11,8 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
   sigmiyor: 'आजची आयत या आकारात मावत नाही. वाचण्यासाठी टॅप करा.',
   acin: 'उघडा',
   sayfa: {
+    onceki: 'मागे',
+    sonraki: 'पुढे',
     tarih: '{gunAdi}, {gun} {ay}',
     kisaTarih: '{gun} {ay}',
     metniPaylasin: 'मजकूर शेअर करा',

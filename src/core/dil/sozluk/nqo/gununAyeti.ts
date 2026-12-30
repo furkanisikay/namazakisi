@@ -12,6 +12,8 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
   sigmiyor: 'ߓߌ߬ ߊߦߊ ߕߍ߫ ߛߋ߫ ߣߌ߲߬ ߓߏ߲߬ߧߊ߬ ߟߊ߫. ߊߟߎ߫ ߦߋ߫ ߊ߬ ߘߌߜߌ ߞߊ߬ ߊ߬ ߞߊߟߊ߲.',
   acin: 'ߊ߬ ߘߊߦߟߍ߬',
   sayfa: {
+    onceki: 'ߛߊ߬ߦߌ߲߬',
+    sonraki: 'ߢߍߝߍ߬',
     tarih: '{gunAdi}߸ {ay} {gun}',
     kisaTarih: '{ay} {gun}',
     metniPaylasin: 'ߛߓߍ߫ ߕߌߟߊ',

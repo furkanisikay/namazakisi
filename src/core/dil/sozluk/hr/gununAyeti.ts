@@ -12,6 +12,8 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
   sigmiyor: 'Današnji ajet ne stane u ovu veličinu. Dodirnite da ga pročitate.',
   acin: 'Otvorite',
   sayfa: {
+    onceki: 'Natrag',
+    sonraki: 'Dalje',
     tarih: '{gunAdi}, {gun}. {ay}',
     kisaTarih: '{gun}. {ay}',
     metniPaylasin: 'Podijelite tekst',

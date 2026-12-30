@@ -11,6 +11,8 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
   sigmiyor: "Today's verse doesn't fit this size. Tap to read it.",
   acin: 'Open',
   sayfa: {
+    onceki: 'Previous',
+    sonraki: 'Next',
     tarih: '{gunAdi}, {ay} {gun}',
     kisaTarih: '{ay} {gun}',
     metniPaylasin: 'Share text',

@@ -12,6 +12,8 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
   sigmiyor: 'הפסוק של היום לא נכנס בגודל הזה. הקישו כדי לקרוא.',
   acin: 'פתיחה',
   sayfa: {
+    onceki: 'חזרה',
+    sonraki: 'הבא',
     tarih: '{gunAdi}, {gun} ב{ay}',
     kisaTarih: '{gun} ב{ay}',
     metniPaylasin: 'שיתוף הטקסט',

@@ -11,6 +11,8 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
   sigmiyor: 'Ayat hari ini tidak muat di ukuran ini. Ketuk untuk membacanya.',
   acin: 'Buka',
   sayfa: {
+    onceki: 'Kembali',
+    sonraki: 'Lanjut',
     tarih: '{gunAdi}, {gun} {ay}',
     kisaTarih: '{gun} {ay}',
     metniPaylasin: 'Bagikan teks',

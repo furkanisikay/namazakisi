@@ -56,6 +56,11 @@ describe('3B namaz rehberi', () => {
     expect(oku('scripts/rehber/kaynak/uygulama.js')).toMatch(/addEventListener\('contextmenu'[\s\S]*addEventListener\('pointerup'[^\n]*b\.click\(\)/);
   });
 
+  it('panel altta ve panel yanda düzenlerinin koşulu betikte ve sayfada aynıdır', () => {
+    const [, dar] = oku('scripts/rehber/kaynak/uygulama.js').match(/const dar = matchMedia\('([^']+)'\)/)!;
+    expect(oku('scripts/rehber/kaynak/sayfa.html')).toContain(`@media${dar}{`);
+  });
+
   it('sayfa internete çıkmaz', () => {
     const kaynak = oku('scripts/rehber/kaynak/sayfa.html');
     expect(kaynak).toContain("default-src 'none'");

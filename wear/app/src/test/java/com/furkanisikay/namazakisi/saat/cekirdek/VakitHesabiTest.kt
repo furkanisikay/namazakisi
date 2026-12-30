@@ -92,6 +92,17 @@ class VakitHesabiTest {
         assertEquals(setOf(VakitHesabi.kimlik(bugun.tarih, "ogle")), VakitHesabi.bekleyeniAyikla(yuk, bekleyen))
     }
 
+    /** Telefon günlerce susunca bugün yükün 3., 4. sırasına kayar; saatteki işaret silinmesin. */
+    @Test
+    fun telefonGunlerceSusuncaBekleyenKorunur() {
+        val gecGunler = yuk.gunler.drop(2)
+        assertTrue(gecGunler.isNotEmpty())
+        for (g in gecGunler) {
+            val bekleyen = setOf(VakitHesabi.kimlik(g.tarih, "ogle"))
+            assertEquals(bekleyen, VakitHesabi.bekleyeniAyikla(yuk, bekleyen))
+        }
+    }
+
     @Test
     fun kerahatPencereleriYuktenGelir() {
         assertTrue(VakitHesabi.kerahatMi(yuk, v(bugun, "gunes") + 10 * dk))

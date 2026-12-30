@@ -11,6 +11,8 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
   sigmiyor: "Tsy omby amin'ity habe ity ny andininy anio. Kitiho raha hamaky azy.",
   acin: 'Sokafy',
   sayfa: {
+    onceki: 'Miverina',
+    sonraki: 'Manaraka',
     tarih: '{gunAdi} {gun} {ay}',
     kisaTarih: '{gun} {ay}',
     metniPaylasin: 'Zarao ny soratra',

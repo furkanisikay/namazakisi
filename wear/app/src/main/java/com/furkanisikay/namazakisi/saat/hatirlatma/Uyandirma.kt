@@ -193,6 +193,7 @@ class UyandirmaAlicisi : BroadcastReceiver() {
         }
         val simdi = System.currentTimeMillis()
         val sonMs = kayit?.sonMs ?: (simdi + 60 * 60_000L)
+        var tekrarlar = emptySet<String>()
         val telefonIslemi = when (islem) {
             KILDIM -> {
                 // Teheccüd: o gecenin TÜM teheccüd uyandırmaları (tekrarlar dahil) susar.
@@ -201,10 +202,7 @@ class UyandirmaAlicisi : BroadcastReceiver() {
                 // Sabah = FARZ: olağan kalıcı kuyruk (telefon uzaktaysa bağlanınca iletir).
                 if (kayit != null && !kayit.nafile) Senkron.kildimGonder(app, kayit.tarih, "imsak")
                 if (kayit?.nafile == true) {
-                    // Telefon nafileyi BİR KEZ kılınmış sayar; diğer tekrarların yedekleri de gitsin.
-                    kapsam.filter { it != id }.forEach {
-                        TelefonIstemcisi.gonder(app, TelefonKomutu.UYANDIRMA_KAPANDI_YOLU, TelefonKomutu.uyandirmaKapandi(it, "kapat", sonMs))
-                    }
+                    tekrarlar = kapsam - id
                     "kildim"
                 } else {
                     "kapat"
@@ -221,6 +219,11 @@ class UyandirmaAlicisi : BroadcastReceiver() {
             TelefonKomutu.UYANDIRMA_KAPANDI_YOLU,
             TelefonKomutu.uyandirmaKapandi(id, telefonIslemi, sonMs),
         )
+        // Telefon nafileyi BİR KEZ kılınmış sayar; diğer tekrarların yedekleri de gitsin. Asıl
+        // cevaptan SONRA: toplam süre 9 sn, telefon yavaşsa "Kıldım" sırada kaybolmasın.
+        tekrarlar.forEach {
+            TelefonIstemcisi.gonder(app, TelefonKomutu.UYANDIRMA_KAPANDI_YOLU, TelefonKomutu.uyandirmaKapandi(it, "kapat", sonMs))
+        }
     }
 
     companion object {
