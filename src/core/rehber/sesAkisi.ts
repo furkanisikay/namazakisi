@@ -46,7 +46,7 @@ export function zamanla(a: Adim & { okumalar: Okunan[] }, p: Hareket): Zaman {
   return {
     gecis, satirlar, okuBas, okuSon: t, hareketBas, donBas,
     hareketSon: sehadet ? cumle : on + p.sure,
-    son: Math.max(t, p.don ? donBas + (p.don[1] - p.don[0]) / 30 : 0) + 0.4,
+    son: Math.max(t, p.don ? donBas + Math.abs(p.don[1] - p.don[0]) / 30 : 0) + 0.4,
   }; // prettier-ignore
 }
 
@@ -108,7 +108,7 @@ export class SesAkisi {
         q.sure = ses ? SES_SURESI[ses] : undefined;
         this.yolla('soyle' in q ? { tur: 'soyle', no: ++this.no, metin: q.soyle } : { tur: 'cal', no: ++this.no, ses: ses as string });
       }
-      if (simdi - q.yollandi > (s ? (q.basladi ? 100000 : 25000) : 25000)) continue; // haber hiç gelmezse takılıp kalmaz
+      if (simdi - q.yollandi > (s ? (q.basladi ? 180000 : 25000) : 25000)) continue; // haber hiç gelmezse takılıp kalmaz; en uzun kayıt (48:29) 118 sn
       // anlatım sürerken figür bekler; ses telefonda geç açılırsa hareket de onunla başlar
       if (!s || !q.basladi) return t;
       const dogal = q.sure ? (s.son - s.bas) / q.sure : hiz;

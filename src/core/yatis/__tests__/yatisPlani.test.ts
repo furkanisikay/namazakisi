@@ -261,6 +261,12 @@ describe('yatış yatsı girişinden ÖNCE (yaz fikstürü)', () => {
         expect(k.zaman.getTime()).toBeLessThan(v.yatsi.cikis.getTime());
     });
 
+    it('plan, ham an ile kaymış an ARASINDA yeniden kurulunca o günün hatırlatması kalır', () => {
+        const kaymis = plan();
+        const arada = yatisPlaniOlustur({ koordinat: ISTANBUL, ayarlar: ayar, simdi: new Date(v.yatsi.giris.getTime() - 10 * 60_000), gunSayisi: 1 });
+        expect(arada).toEqual([kaymis]);
+    });
+
     it('yatsı zaten kılınmışsa seçilen saat KORUNUR (muhasebe)', () => {
         const k = plan({}, ['imsak', 'ikindi', 'aksam', 'yatsi']);
         expect(k.zaman.getTime()).toBe(v.yatsi.giris.getTime() - 60 * 60_000);

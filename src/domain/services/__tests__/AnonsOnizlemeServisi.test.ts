@@ -5,8 +5,10 @@
  * (AGENTS.md tuzagi). Ses calar da mock'lanir ki cagri sayisi olculebilsin.
  */
 const mockPlanlaAnons = jest.fn();
+const mockIptalEtAnons = jest.fn();
 jest.mock('../../../../modules/expo-countdown-notification/src', () => ({
   planlaAnons: (...args: unknown[]) => mockPlanlaAnons(...args),
+  iptalEtAnons: (...args: unknown[]) => mockIptalEtAnons(...args),
 }));
 
 const mockBildirimSesiniCal = jest.fn().mockResolvedValue(undefined);
@@ -24,6 +26,7 @@ jest.mock('../OnizlemeSesServisi', () => ({
 import {
   adimiOnizle,
   anonsuOnizle,
+  onizlemeyiBitir,
   ONIZLEME_ANONS_ID,
   ONIZLEME_GECIKMESI_MS,
   BILDIRIM_SONRASI_ANONS_GECIKMESI_MS,
@@ -33,6 +36,32 @@ const METIN = 'İkindi vakti çıkıyor, son 10 dakika.';
 
 /** planlaAnons(id, zaman, metin) → butona basildiktan sonraki gecikme (ms). */
 const anonsGecikmesi = () => mockPlanlaAnons.mock.calls[0][1] - Date.now();
+
+describe('onizlemeyiBitir (ekran kapanınca)', () => {
+  beforeEach(() => {
+    onizlemeyiBitir();
+    jest.clearAllMocks();
+  });
+
+  it('zil sesi beklenirken kapanırsa okuma hiç başlamaz', async () => {
+    let zilBitti!: () => void;
+    mockBitisiniBekle.mockReturnValueOnce(new Promise<void>((c) => { zilBitti = c; }));
+    const suren = adimiOnizle({ kanallar: { bildirim: true, sesli: true }, bildirimSesi: 'can', cozulmusMetin: METIN });
+    await new Promise((c) => setTimeout(c, 0));
+    onizlemeyiBitir();
+    zilBitti();
+    await suren;
+    expect(mockPlanlaAnons).not.toHaveBeenCalled();
+  });
+
+  it('kurulmuş okumayı iptal eder; okuma yoksa hiçbir şeye dokunmaz', () => {
+    onizlemeyiBitir();
+    expect(mockIptalEtAnons).not.toHaveBeenCalled();
+    anonsuOnizle(METIN);
+    onizlemeyiBitir();
+    expect(mockIptalEtAnons).toHaveBeenCalledWith(ONIZLEME_ANONS_ID);
+  });
+});
 
 describe('adimiOnizle', () => {
   beforeEach(() => {

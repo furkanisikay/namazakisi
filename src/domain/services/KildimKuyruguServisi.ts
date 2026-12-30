@@ -122,6 +122,7 @@ const modul = (): KildimKuyruguModulu | null => {
 export class KildimKuyruguServisi {
     private static instance: KildimKuyruguServisi;
     private surenIsleme: Promise<void> | null = null;
+    private yenidenBak = false;
 
     private constructor() { }
 
@@ -134,16 +135,25 @@ export class KildimKuyruguServisi {
 
     /**
      * Kuyruğu boşaltır. Eşzamanlı çağrılar aynı turu paylaşır (headless + ön plan
-     * olayı aynı anda gelebilir → çift işleme yok).
+     * olayı aynı anda gelebilir → çift işleme yok); tur sürerken gelen çağrı kuyruğa
+     * bir kez daha baktırır (native her öğede yalnız bir kez uyandırır).
      */
     public bekleyenleriIsle(): Promise<void> {
         if (!modul()) return Promise.resolve();
-        if (!this.surenIsleme) {
-            this.surenIsleme = this.isle().finally(() => {
-                this.surenIsleme = null;
-            });
-        }
+        this.yenidenBak = true;
+        this.surenIsleme ??= this.turlariKos();
         return this.surenIsleme;
+    }
+
+    private async turlariKos(): Promise<void> {
+        try {
+            while (this.yenidenBak) {
+                this.yenidenBak = false;
+                await this.isle();
+            }
+        } finally {
+            this.surenIsleme = null;
+        }
     }
 
     private async isle(): Promise<void> {
@@ -286,5 +296,6 @@ export class KildimKuyruguServisi {
     /** Yalnız testler için. */
     public __testIcinSifirla(): void {
         this.surenIsleme = null;
+        this.yenidenBak = false;
     }
 }

@@ -41,9 +41,11 @@ export const HesapAyariServisi = {
   /** Kaydeder ve etkin ayarı kurar. Vakitler değiştiyse `true` döner (çağıran yaymalı). */
   async kaydet(ayar: HesapAyari): Promise<boolean> {
     const normal = hesapAyariNormalize(ayar);
-    await Depolama.yaz(DEPOLAMA_ANAHTARLARI.HESAP_AYARI, normal);
     const onceki = JSON.stringify(hesapParametreImzasi(aktifHesapAyari()));
+    // Diskten ÖNCE, eşzamanlı: store ayarı iyimser gösterir; açık ekranlar o çizimde vakti buradan hesaplar.
+    // Yazılamazsa çağıran `yukle(true)` ile diske döner.
     aktifHesapAyariniKur(normal);
+    await Depolama.yaz(DEPOLAMA_ANAHTARLARI.HESAP_AYARI, normal);
     yukleme = Promise.resolve(aktifHesapAyari());
     return onceki !== JSON.stringify(hesapParametreImzasi(normal));
   },

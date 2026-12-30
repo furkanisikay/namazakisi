@@ -7,6 +7,7 @@ import {
     type CamiyeGitAyarlari,
 } from '../../core/camiyeGit/camiyeGitAyarlari';
 import type { RootState } from './store';
+import { ayarKaydedici } from './ayarKaydedici';
 import { metin } from '../../core/dil/aktifDil';
 
 interface CamiyeGitState {
@@ -20,6 +21,8 @@ const initialState: CamiyeGitState = {
     yukleniyor: false,
     hata: null,
 };
+
+const { kaydedildi, kaydet } = ayarKaydedici<CamiyeGitAyarlari>('camiyeGit');
 
 export const camiyeGitAyarlariniYukle = createAsyncThunk('camiyeGit/yukle', async () =>
     LocalCamiyeGitServisi.getAyarlar()
@@ -35,12 +38,13 @@ export const camiyeGitAyarlariniYukle = createAsyncThunk('camiyeGit/yukle', asyn
  */
 export const camiyeGitAyariniGuncelle = createAsyncThunk(
     'camiyeGit/guncelle',
-    async (degisiklik: Partial<CamiyeGitAyarlari>, { getState }) => {
+    async (degisiklik: Partial<CamiyeGitAyarlari>, { getState, dispatch }) => {
         const state = getState() as RootState;
-        const yeni = camiyeGitAyarlariniBirlestir(state.camiyeGit.ayarlar, degisiklik);
-
-        const kaydedildi = await LocalCamiyeGitServisi.saveAyarlar(yeni);
-        if (!kaydedildi) throw new Error('Camiye gitme hatırlatması kaydedilemedi');
+        await kaydet(dispatch, async () => {
+            const yeni = camiyeGitAyarlariniBirlestir((getState() as RootState).camiyeGit.ayarlar, degisiklik);
+            if (!(await LocalCamiyeGitServisi.saveAyarlar(yeni))) throw new Error('Camiye gitme hatırlatması kaydedilemedi');
+            return yeni;
+        });
 
         await CamiyeGitHatirlatmaServisi.getInstance().hatirlatmalariGuncelle(
             state.konum.koordinatlar ?? null
@@ -66,6 +70,9 @@ const camiyeGitSlice = createSlice({
             .addCase(camiyeGitAyarlariniYukle.rejected, (state, action) => {
                 state.yukleniyor = false;
                 state.hata = action.error.message || metin().muhafizAyar.hata.yuklenemedi;
+            })
+            .addCase(kaydedildi, (state, action) => {
+                state.ayarlar = action.payload;
             })
             .addCase(camiyeGitAyariniGuncelle.fulfilled, (state, action) => {
                 state.ayarlar = action.payload;

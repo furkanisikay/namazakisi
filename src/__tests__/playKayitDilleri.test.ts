@@ -36,9 +36,16 @@ describe('Play mağaza kaydı dilleri', () => {
     expect(['tr-TR', ...Object.values(PLAY_DILLERI)]).toContain(VARSAYILAN_DIL);
   });
 
+  test('Türkçe tam açıklama Wear OS komplikasyonunu anar', () => {
+    const metin = fs.readFileSync(path.join(KOK, 'docs/app-store/magaza-metinleri.md'), 'utf8');
+    const tamAciklama = metin.split('#### Play — tam açıklama')[1].split('```')[1];
+    expect(tamAciklama).toMatch(/Wear OS.*komplikasyon/);
+  });
+
   test('denetleyici sınır aşımını ve eksik bağlantıyı yakalar', () => {
     const hatalar = kayitDenetle({ title: 'Namaz Akışı: ' + 'x'.repeat(30), shortDescription: 'kısa', fullDescription: 'bağlantısız' });
     expect(hatalar.some((h) => h.startsWith('title'))).toBe(true);
     expect(hatalar).toContain('tam açıklamada depo bağlantısı yok');
+    expect(hatalar).toContain('Wear OS komplikasyonu tam açıklamada geçmiyor');
   });
 });

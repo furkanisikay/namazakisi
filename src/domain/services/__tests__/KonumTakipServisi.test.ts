@@ -168,6 +168,24 @@ describe('KonumTakipServisi', () => {
             );
         });
 
+        it.each([
+            ['baska sehirde: konum yazilir ve yayilir', 39.9208, 32.8541, true],
+            ['ayni sehirde: yalniz nabiz yazilir', 41.0085, 28.979, false],
+        ])('bolge taze noktaya kurulunca konum da islenir (%s)', async (_ad, lat, lng, yayilir) => {
+            (Location.requestForegroundPermissionsAsync as jest.Mock).mockResolvedValue({ status: 'granted' });
+            (Location.requestBackgroundPermissionsAsync as jest.Mock).mockResolvedValue({ status: 'granted' });
+            (TaskManager.isTaskRegisteredAsync as jest.Mock).mockResolvedValue(false);
+            (Location.reverseGeocodeAsync as jest.Mock).mockResolvedValue([]);
+            (AsyncStorage.getItem as jest.Mock).mockImplementation((key: string) =>
+                Promise.resolve(key === '@namaz_akisi/konum_ayarlari' ? JSON.stringify({ konumModu: 'oto', koordinatlar: { lat: 41.0082, lng: 28.9784 } }) : null));
+            (Location.getCurrentPositionAsync as jest.Mock).mockResolvedValue(konumNesnesiUret(lat, lng));
+
+            expect(await servis.baslat()).toBe(true);
+
+            expect((konumDegistiUygula as jest.Mock).mock.calls).toEqual(yayilir ? [[{ lat, lng }]] : []);
+            (AsyncStorage.getItem as jest.Mock).mockResolvedValue(null);
+        });
+
         it('KALICI BILDIRIM: eski foreground service li gorev kayitliysa DURDURULMALI (surum gecisi)', async () => {
             // Yukseltme yapan kullanicida eski gorev diskte kayitli kalir ve kalici
             // bildirimi ekranda tutar. baslat() onu acikca durdurmali.
@@ -842,8 +860,8 @@ describe('Arka Plan Bolge Gorevi (defineTask callback)', () => {
         await bolgeGorevi(cikisOlayi());
 
         expect(Location.reverseGeocodeAsync).toHaveBeenCalledWith({
-            latitude: 39.9208,
-            longitude: 32.8541,
+            latitude: 39.92,
+            longitude: 32.85,
         });
 
         const sonYazma = (AsyncStorage.setItem as jest.Mock).mock.calls.find(

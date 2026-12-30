@@ -48,6 +48,7 @@ import {
     TakipProfilKonfigurasyonu,
 } from '../../core/constants/UygulamaSabitleri';
 import { yerAdi } from '../../core/konum/yerAdi';
+import { adresSorguKoordinati } from '../../core/konum/adresSorgusu';
 
 /**
  * ESKİ arka plan konum görevi adı.
@@ -155,6 +156,12 @@ export interface KonumTakipAyarlari {
     sonGuncellemeTarihi: string | null;
 }
 
+/**
+ * Çıkışta taze konum alınamadıysa 15 dakikalık görev en çok bu kadar kez yeniden ölçer
+ * (kayıttaki `tazeKonumDenemesi`). Sınırsız olsa kapalı mekânda her turda GPS açılırdı.
+ */
+const TAZE_KONUM_DENEMESI = 4;
+
 const CELISKI_DENEMESI = 2;
 const CELISKI_ARASI_MS = 4000;
 
@@ -238,7 +245,10 @@ TaskManager.defineTask(KONUM_GEOFENCE_GOREVI, async ({ data, error }: TaskManage
         // onarımı 15 dakikalık arka plan görevi üstlenir.
         if (!yeniKonum || !konumTazeMi(yeniKonum.timestamp, Date.now())) {
             Logger.warn('KonumTakip', 'Taze konum yok, bolge yeniden kurulmuyor (dongu korumasi)');
-            await otoKonumKaydiniYamala({ sonGeofenceOlayi: new Date(simdi).toISOString() });
+            await otoKonumKaydiniYamala({
+                sonGeofenceOlayi: new Date(simdi).toISOString(),
+                tazeKonumDenemesi: TAZE_KONUM_DENEMESI,
+            });
             return;
         }
 
@@ -271,11 +281,12 @@ TaskManager.defineTask(KONUM_GEOFENCE_GOREVI, async ({ data, error }: TaskManage
 /**
  * Taze bir konum sabitlemesini diske işler ve gerekiyorsa tüm tüketicilere yayar.
  *
- * İKİ ÇAĞIRAN VAR ve ikisi de bu fonksiyondan geçmek ZORUNDA:
+ * Bölgeyi taze konuma kuran HER YOL bu fonksiyondan geçmek ZORUNDA:
  *  1. Bölge çıkış olayı (`KONUM_GEOFENCE_GOREVI`)
  *  2. Arka plan ONARIM yolu (`ArkaplanGorevServisi`)
+ *  3. `KonumTakipServisi.baslat` (açılış, öne geliş, ayarın açılması)
  *
- * (2) neden şart: onarım bölgeyi TAZE konuma kurar → cihaz çemberin İÇİNDE olur
+ * (2) ve (3) neden şart: onarım bölgeyi TAZE konuma kurar → cihaz çemberin İÇİNDE olur
  * → hiçbir çıkış olayı **doğmaz**. Kullanıcı başka bir şehirde yeniden başlattıysa
  * (reboot) diskteki koordinat orada bayat kalır ve tüm bildirimler eski şehre göre
  * planlanmış olarak sürer — kullanıcı uygulamayı açana kadar. Bu yüzden onarım da
@@ -325,7 +336,7 @@ export async function yeniKonumuUygula(
 
         if (mesafe < esikMesafe) {
             Logger.info('KonumTakip', 'Mesafe esigi asilmadi, konum guncelleme atlanıyor');
-            await otoKonumKaydiniYamala({ sonGpsGuncellemesi: simdi, ...ekAlanlar });
+            await otoKonumKaydiniYamala({ sonGpsGuncellemesi: simdi, tazeKonumDenemesi: undefined, ...ekAlanlar });
             return false;
         }
     }
@@ -336,10 +347,7 @@ export async function yeniKonumuUygula(
     // takvimi önerisi yeni ülkede hiç çıkmaz; yokluğunda koordinattan bulunur).
     let ulkeKodu: string | undefined;
     try {
-        const adresler = await Location.reverseGeocodeAsync({
-            latitude: yeniLat,
-            longitude: yeniLng,
-        });
+        const adresler = await Location.reverseGeocodeAsync(adresSorguKoordinati(yeniLat, yeniLng));
         if (adresler && adresler.length > 0) {
             const adres = adresler[0];
             gpsAdres = { semt: '', ...yerAdi(adres) };
@@ -356,6 +364,7 @@ export async function yeniKonumuUygula(
         sonGpsGuncellemesi: simdi,
         ulkeKodu,
         dunyaSehri: null,
+        tazeKonumDenemesi: undefined,
         ...ekAlanlar,
     });
     if (!yazildi) {
@@ -492,6 +501,16 @@ export class KonumTakipServisi {
             await this.ayarlariKaydet({ aktif: true, sonKoordinatlar: null, sonGuncellemeTarihi: null });
 
             Logger.info('KonumTakip', 'Konum takibi (bolge izleme) baslatildi');
+
+            // Bölge artık taze noktada: eski şehrin çıkış olayı bir daha doğmaz, konumu burada işle.
+            if (merkez.tazeMi) {
+                try {
+                    await baglamHazir();
+                    await yeniKonumuUygula(merkez.lat, merkez.lng, profil.mesafe, {}, { degisimiBildir: true, vakitDegismediyseYayma: true });
+                } catch (e) {
+                    Logger.error('KonumTakip', 'Taze konum islenemedi:', e);
+                }
+            }
             return true;
         } catch (e) {
             Logger.error('KonumTakip', 'Baslama hatasi:', e);
@@ -508,11 +527,15 @@ export class KonumTakipServisi {
      */
     private async bolgeMerkeziniBelirle(
         profil: TakipProfilKonfigurasyonu,
-    ): Promise<{ lat: number; lng: number } | null> {
+    ): Promise<{ lat: number; lng: number; tazeMi: boolean } | null> {
         try {
             const konum = await Location.getCurrentPositionAsync({ accuracy: await olcumDogrulugu(profil.dogruluk) });
             if (konum?.coords) {
-                return { lat: konum.coords.latitude, lng: konum.coords.longitude };
+                return {
+                    lat: konum.coords.latitude,
+                    lng: konum.coords.longitude,
+                    tazeMi: konumTazeMi(konum.timestamp, Date.now()),
+                };
             }
         } catch (e) {
             Logger.warn('KonumTakip', 'Taze konum alinamadi, kayitli koordinata dusuluyor:', e);
@@ -525,7 +548,7 @@ export class KonumTakipServisi {
                 const lat = konumAyarlari.koordinatlar?.lat;
                 const lng = konumAyarlari.koordinatlar?.lng;
                 if (typeof lat === 'number' && typeof lng === 'number') {
-                    return { lat, lng };
+                    return { lat, lng, tazeMi: false };
                 }
             }
         } catch (e) {

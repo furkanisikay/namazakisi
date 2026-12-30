@@ -187,15 +187,13 @@ describe('LocalNamazServisi — yazma kuyruğu dayanıklılığı (hata izolasyo
     ) as typeof orijinalSetItem;
   };
 
-  // En kritik garanti: bir yazma setItem hatasıyla başarısız olsa bile { basarili:false }
-  // döner, KUYRUK KIRILMAZ ve SONRAKİ yazma hâlâ çalışıp veriyi kalıcı yapar.
+  // En kritik garanti: bir yazma setItem hatasıyla başarısız olunca çağıran bunu GÖRÜR
+  // (fırlatır), KUYRUK KIRILMAZ ve SONRAKİ yazma hâlâ çalışıp veriyi kalıcı yapar.
   it('bir yazma setItem hatasıyla başarısız olsa bile kuyruk ölmez, sonraki yazma çalışır', async () => {
     ilkSetItemdeHataFirlat('disk dolu');
 
-    // 1. yazma: setItem reject -> basarili:false, ama kuyruğu kırmamalı.
-    const hataliSonuc = await localNamazDurumunuGuncelle('2026-06-15', NamazAdi.Ogle, true);
-    expect(hataliSonuc.basarili).toBe(false);
-    expect(hataliSonuc.hata).toBe('disk dolu');
+    // 1. yazma: setItem reject -> çağırana ulaşır, ama kuyruğu kırmamalı.
+    await expect(localNamazDurumunuGuncelle('2026-06-15', NamazAdi.Ogle, true)).rejects.toThrow('disk dolu');
 
     // 2. yazma: artık setItem normal çalışır -> başarılı olmalı (kuyruk ölmedi).
     const ikinciSonuc = await localNamazDurumunuGuncelle('2026-06-15', NamazAdi.Ikindi, true);
@@ -207,12 +205,10 @@ describe('LocalNamazServisi — yazma kuyruğu dayanıklılığı (hata izolasyo
   });
 
   // Toplu güncelleme yolu da aynı hata sözleşmesini izlemeli.
-  it('localTumNamazlariGuncelle setItem hatasında basarili:false döner ve kuyruğu kırmaz', async () => {
+  it('localTumNamazlariGuncelle setItem hatasında fırlatır ve kuyruğu kırmaz', async () => {
     ilkSetItemdeHataFirlat('yazma hatası');
 
-    const hataliSonuc = await localTumNamazlariGuncelle('2026-06-16', true);
-    expect(hataliSonuc.basarili).toBe(false);
-    expect(hataliSonuc.hata).toBe('yazma hatası');
+    await expect(localTumNamazlariGuncelle('2026-06-16', true)).rejects.toThrow('yazma hatası');
 
     const sonrakiSonuc = await localNamazDurumunuGuncelle('2026-06-16', NamazAdi.Sabah, true);
     expect(sonrakiSonuc.basarili).toBe(true);

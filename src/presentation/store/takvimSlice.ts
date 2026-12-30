@@ -8,6 +8,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { DEPOLAMA_ANAHTARLARI } from '../../core/constants/UygulamaSabitleri';
 import { Logger } from '../../core/utils/Logger';
 import type { RootState } from './store';
+import { ayarKaydedici } from './ayarKaydedici';
 
 export type TakvimVakitAdi = 'imsak' | 'ogle' | 'ikindi' | 'aksam' | 'yatsi';
 
@@ -90,21 +91,24 @@ export const takvimAyarlariniYukle = createAsyncThunk(
     }
 );
 
+const { kaydedildi, kaydet } = ayarKaydedici<TakvimAyarlari>('takvim');
+
 export const takvimAyarlariniGuncelle = createAsyncThunk(
     'takvim/guncelle',
-    async (degisiklik: Partial<TakvimAyarlari>, { getState, rejectWithValue }) => {
+    async (degisiklik: Partial<TakvimAyarlari>, { getState, dispatch, rejectWithValue }) => {
         try {
-            const state = getState() as RootState;
-            const mevcutAyarlar = state.takvim.ayarlar;
-            const yeniAyarlar: TakvimAyarlari = {
-                ...mevcutAyarlar,
-                ...degisiklik,
-                vakitAyarlari: degisiklik.vakitAyarlari
-                    ? { ...mevcutAyarlar.vakitAyarlari, ...degisiklik.vakitAyarlari }
-                    : mevcutAyarlar.vakitAyarlari,
-            };
-            await AsyncStorage.setItem(DEPOLAMA_ANAHTARLARI.TAKVIM_AYARLARI, JSON.stringify(yeniAyarlar));
-            return yeniAyarlar;
+            return await kaydet(dispatch, async () => {
+                const mevcutAyarlar = (getState() as RootState).takvim.ayarlar;
+                const yeniAyarlar: TakvimAyarlari = {
+                    ...mevcutAyarlar,
+                    ...degisiklik,
+                    vakitAyarlari: degisiklik.vakitAyarlari
+                        ? { ...mevcutAyarlar.vakitAyarlari, ...degisiklik.vakitAyarlari }
+                        : mevcutAyarlar.vakitAyarlari,
+                };
+                await AsyncStorage.setItem(DEPOLAMA_ANAHTARLARI.TAKVIM_AYARLARI, JSON.stringify(yeniAyarlar));
+                return yeniAyarlar;
+            });
         } catch (hata: any) {
             Logger.error('TakvimSlice', 'Ayarlar kaydedilemedi', hata);
             return rejectWithValue(hata?.message || 'Ayarlar kaydedilemedi');
@@ -115,12 +119,17 @@ export const takvimAyarlariniGuncelle = createAsyncThunk(
 export const takvimOlaylariniOlustur = createAsyncThunk(
     'takvim/olayOlustur',
     async (
-        { ayarlar, koordinatlar }: { ayarlar: TakvimAyarlari; koordinatlar: { lat: number; lng: number } },
+        { ayarlar, koordinatlar, oncekiTakvimId }: {
+            ayarlar: TakvimAyarlari;
+            koordinatlar: { lat: number; lng: number };
+            /** Son aktarımın takvimi (değiştiyse eskisi de temizlenir). */
+            oncekiTakvimId?: string | null;
+        },
         { rejectWithValue }
     ) => {
         try {
             const { TakvimServisi } = await import('../../domain/services/TakvimServisi');
-            const sayi = await TakvimServisi.getInstance().takvimOlaylariOlustur(ayarlar, koordinatlar);
+            const sayi = await TakvimServisi.getInstance().takvimOlaylariOlustur(ayarlar, koordinatlar, oncekiTakvimId);
             return { olusturulanSayi: sayi };
         } catch (hata: any) {
             Logger.error('TakvimSlice', 'Olaylar olusturulamadi', hata);
@@ -146,6 +155,9 @@ const takvimSlice = createSlice({
             })
             .addCase(takvimAyarlariniYukle.rejected, (state) => {
                 state.yukleniyor = false;
+            })
+            .addCase(kaydedildi, (state, action) => {
+                state.ayarlar = action.payload;
             })
             .addCase(takvimAyarlariniGuncelle.fulfilled, (state, action) => {
                 state.ayarlar = action.payload;

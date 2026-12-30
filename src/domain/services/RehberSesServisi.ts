@@ -2,8 +2,9 @@
  * Namaz rehberinde okunanların sesi. Âyetler hafız kaydından çalar: ilk dinleyişte telefona iner,
  * sonra internetsiz çalışır. Duaların yapay sesi uygulamanın içindedir. Cihazın anlatım sesi ayrı servistedir (`RehberAnlatimServisi`).
  */
-import { createAudioPlayer, setAudioModeAsync, type AudioPlayer } from 'expo-audio';
+import { createAudioPlayer, type AudioPlayer } from 'expo-audio';
 import { Directory, File, Paths } from 'expo-file-system';
+import { icerikSesKipiniKur } from '../../core/feedback/sesKipi';
 import { ayetKaydi } from '../../core/rehber/kayitAdresi';
 import { Logger } from '../../core/utils/Logger';
 import { DUA_SESLERI } from '../../data/local/rehberDuaSesleri';
@@ -59,10 +60,11 @@ export function rehberKaydiSus(): void {
 export async function rehberKaydiCal(ses: string, duyuldu?: () => void): Promise<KayitSonucu> {
   rehberKaydiSus();
   const no = sira;
+  let suruyor = true;
   try {
     const kaynak = DUA_SESLERI[ses] ?? { uri: await kayitDosyasi(ses) };
     if (no !== sira) return 'sustu';
-    await setAudioModeAsync({ playsInSilentMode: true, shouldPlayInBackground: false }).catch(() => undefined);
+    await icerikSesKipiniKur(() => suruyor);
     if (no !== sira) return 'sustu';
     const kesit = ayetKaydi(ses);
     let bas = kesit?.bas;
@@ -100,5 +102,7 @@ export async function rehberKaydiCal(ses: string, duyuldu?: () => void): Promise
   } catch (e) {
     Logger.warn('RehberSes', 'Kayıt çalınamadı', e);
     return no === sira ? 'hata' : 'sustu';
+  } finally {
+    suruyor = false;
   }
 }

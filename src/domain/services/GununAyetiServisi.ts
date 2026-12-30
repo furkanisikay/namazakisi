@@ -23,6 +23,7 @@ import {
 import { ayetSikligiNormalize, type AyetSikligi } from '../../core/icerik/gununAyeti';
 import { anPencereleri } from '../../core/icerik/duvarAnlari';
 import type { SaatAlaniKaynagi } from '../../core/icerik/duvarTasarimi';
+import { sonYazimKaydet, sonYazimOku, yukOzeti, type SonYazim } from './sonYazimKaydi';
 import { Logger } from '../../core/utils/Logger';
 import { Depolama } from '../../data/local/Depolama';
 
@@ -73,7 +74,8 @@ const duvarModulu = (): DuvarKagidiModulu | null =>
 
 export class GununAyetiServisi {
   private static instance: GununAyetiServisi;
-  private sonYuk: string | null = null;
+  /** Son başarıyla yazılan yükün özeti (disk kopyası: `sonYazimKaydi.ts`). */
+  private sonYazim: SonYazim | null = null;
   private sonKoordinat: { lat: number; lng: number } | null = null;
   private siklik: AyetSikligi | null = null;
   private readonly siklikDinleyenleri = new Set<() => void>();
@@ -143,6 +145,11 @@ export class GununAyetiServisi {
     else await Depolama.sil(DEPOLAMA_ANAHTARLARI.GUNUN_AYETI_SAAT_KAYNAGI);
   }
 
+  /** 15 dk turu: süreç yeni doğduysa önceki sürecin yazdığını hatırla (yalnız arka plan çağırır). */
+  public async arkaplanHafizasiniOku(): Promise<void> {
+    this.sonYazim ??= await sonYazimOku('ayet');
+  }
+
   /**
    * Planı (14 gün; saatlik sıklıkta 7) native'e yazar. `koordinat` verilmezse son bilinen kullanılır; o da yoksa
    * gün sınırı 05:00'e düşer (konum gelince yeniden yazılır). ASLA reddetmez.
@@ -168,9 +175,11 @@ export class GununAyetiServisi {
           koordinatVakitBaslangiclari(this.sonKoordinat)
         )
       );
-      if (yuk === this.sonYuk) return;
+      const ozet = yukOzeti(yuk);
+      if (ozet === this.sonYazim?.ozet) return;
       await hedef.gununAyetiKaydet(yuk);
-      this.sonYuk = yuk;
+      this.sonYazim = { ozet, ms: Date.now() };
+      await sonYazimKaydet('ayet', this.sonYazim);
     } catch (e) {
       Logger.warn('GununAyetiServisi', 'Günün ayeti yükü yazılamadı', e);
     }

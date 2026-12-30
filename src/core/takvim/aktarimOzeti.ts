@@ -9,11 +9,17 @@
  *   son başarılı aktarımdaki ayarların özeti ≠ şimdiki özet  ⇒  "Bekleyen değişiklik".
  *
  * Özete yalnız takvime yazılanı etkileyen alanlar girer (takvim, gün sayısı, vakit
- * ayarları ve KONUM — konum değişince etkinlik saatleri de değişir); ana anahtar
+ * ayarları, KONUM ve HESAP AYARI — ikisi değişince etkinlik saatleri de değişir); ana anahtar
  * (`aktif`) ve takvimin görünen adı girmez. Konum 2 ondalığa (~1 km) yuvarlanır:
  * GPS titremesi bant çıkarmasın. Etkinlikler silinince son özet TEMİZLENİR (bant
  * silinmiş etkinliklerin "güncellenmesini" istemesin).
  */
+
+import { aktifHesapAyari } from '../vakit/aktifHesap';
+import { HESAP_PROFILLERI, type HesapAyari } from '../vakit/hesapProfilleri';
+
+/** Takvime en çok kaç gün ileriye yazılır; temizlik de bu ufku tarar. */
+export const TAKVIM_AZAMI_GUN = 90;
 
 export interface AktarimVakitAyari {
     aktif: boolean;
@@ -36,6 +42,14 @@ export interface AktarimKonumu {
 const konumIzi = (k: AktarimKonumu | null | undefined): string | null =>
     k && Number.isFinite(k.lat) && Number.isFinite(k.lng) ? `${k.lat.toFixed(2)},${k.lng.toFixed(2)}` : null;
 
+/** Saatleri etkileyen hesap alanları. Dokunulmamış Diyanet `undefined`: eski kayıtlı özetler aynı kalır. */
+function hesapIzi(h: HesapAyari): unknown[] | undefined {
+    const ikindi = h.ikindi ?? HESAP_PROFILLERI[h.profil].ikindi;
+    const ofsetler = Object.entries(h.ofsetler ?? {}).filter(([, dk]) => dk).sort(([x], [y]) => (x < y ? -1 : 1));
+    if (h.profil === 'diyanet' && ikindi === 'evvel' && ofsetler.length === 0 && !h.aci?.fecr && !h.aci?.yatsi) return undefined;
+    return [h.profil, ikindi, ofsetler, h.aci?.fecr ?? null, h.aci?.yatsi ?? null];
+}
+
 /** Anahtar sırasından bağımsız, kararlı özet dizesi. */
 export function aktarimOzeti(a: AktarimAyarlari, konum?: AktarimKonumu | null): string {
     const vakitler = Object.keys(a.vakitAyarlari ?? {})
@@ -44,7 +58,17 @@ export function aktarimOzeti(a: AktarimAyarlari, konum?: AktarimKonumu | null): 
             const x = a.vakitAyarlari[v];
             return [v, x?.aktif === true, x?.sureDakika ?? null, x?.baslangicTipi ?? null, x?.dakika ?? null];
         });
-    return JSON.stringify({ t: a.takvimId ?? null, g: a.kaciGunIlerisi, v: vakitler, k: konumIzi(konum) });
+    return JSON.stringify({ t: a.takvimId ?? null, g: a.kaciGunIlerisi, v: vakitler, k: konumIzi(konum), h: hesapIzi(aktifHesapAyari()) });
+}
+
+/** Son aktarımın yazıldığı takvim; özet yoksa ya da okunamıyorsa null. */
+export function ozettekiTakvim(ozet: string | null): string | null {
+    try {
+        const t = ozet ? (JSON.parse(ozet) as { t?: unknown }).t : null;
+        return typeof t === 'string' ? t : null;
+    } catch {
+        return null;
+    }
 }
 
 /**
