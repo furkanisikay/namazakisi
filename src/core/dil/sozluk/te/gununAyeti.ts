@@ -29,6 +29,15 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     iosNot:
       'విడ్జెట్ దానంతట అదే మారుతుంది. రోజులో వాల్‌పేపర్ కూడా మారడానికి, మీకు కావలసిన సమయాలకు షార్ట్‌కట్‌లలో మరిన్ని ఆటోమేషన్‌లు జోడించవచ్చు.',
   },
+  bilgi: {
+    baslik: 'ఇది మీకు తెలుసా?',
+    neDemek: '“{soz}” అంటే ఏమిటి?',
+    cevap: 'జవాబు చూడండి',
+    ayet: 'ఆయత్',
+    bilgi: 'సమాచారం',
+    ikisi: 'రెండూ',
+    sirayla: 'ఒకదాని తర్వాత ఒకటి',
+  },
   ayar: {
     widgetEkleyin: 'మీ హోమ్ స్క్రీన్‌కు విడ్జెట్‌ను జోడించండి',
     widgetEkleyinAciklama: 'మీ హోమ్ స్క్రీన్‌లో ఖాళీ చోట నొక్కి పట్టుకోండి, విడ్జెట్‌లు, Namaz Akışı, ఈ రోజు ఆయత్',
@@ -114,8 +123,7 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     yenilenir: 'దానంతట అదే అప్‌డేట్ అవుతుంది',
     birKezKurulur: 'ఒక్కసారి సెటప్ చేస్తే చాలు',
     digerleri: 'విడ్జెట్ మరియు మరిన్ని',
-    widgetGorunur: 'యాప్ తెరవకుండా కనిపిస్తుంది',
-    siklikBaslik: 'ఆయత్ ఎంత తరచుగా మారాలి',
+    siklikBaslik: 'ఎంత తరచుగా మారాలి',
     saatBasi: 'ప్రతి గంట',
     arayla: '{sure}',
     siradaki: 'తర్వాత: {an}',

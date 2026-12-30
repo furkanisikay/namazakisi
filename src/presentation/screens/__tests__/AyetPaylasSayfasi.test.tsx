@@ -19,7 +19,7 @@ jest.mock('../../../data/local/Depolama', () => ({
     },
 }));
 jest.mock('../../../domain/services/GununAyetiServisi', () => ({
-    GununAyetiServisi: { getInstance: () => ({ siklikDinle: () => () => undefined, siklikAnlik: () => 'gun' }) },
+    GununAyetiServisi: { getInstance: () => ({ siklikDinle: () => () => undefined, siklikAnlik: () => 'gun', icerikAnlik: () => 'ayet' }) },
 }));
 let mockParametreler: Record<string, unknown> | undefined;
 jest.mock('@react-navigation/native', () => ({ useRoute: () => ({ params: mockParametreler }) }));

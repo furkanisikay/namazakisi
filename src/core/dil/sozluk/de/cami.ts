@@ -249,6 +249,7 @@ export const cami: Sozluk['cami'] = {
     modKapali: 'Damit das Telefon in der Moschee stumm wird, muss der Gebetsmodus an sein.',
     acin: 'Einschalten',
     camidesiniz: 'Sie sind in der Moschee · {ad}',
+    camidesinizKisa: 'Sie sind in der Moschee',
     camideDegilim: 'Ich bin nicht in der Moschee',
     camideMisiniz: 'Sind Sie in der Moschee? · {ad}',
     hayirErisim: 'Nein, ich bin nicht in der Moschee',
@@ -345,5 +346,14 @@ export const cami: Sozluk['cami'] = {
     hemenCalistir: 'Wählen Sie in der Automation „Sofort ausführen“. Wenn Sie auf eine Benachrichtigung zur Gebetszeit tippen, wechselt Ihr iPhone in den Fokus „Gebet“.',
     kisayollariAcin: 'Kurzbefehle öffnen',
     kisayollarAcilamadi: 'Kurzbefehle konnte nicht geöffnet werden. Die App wurde vielleicht gelöscht; Sie können sie aus dem App Store laden.',
+  },
+  /** iPhone camiden çıkış sorusu (Android `camigeofence_kildiniz_mi` ile aynı söz). */
+  kildinizMi: {
+    sabah: 'Haben Sie Fajr gebetet?',
+    ogle: 'Haben Sie Dhuhr gebetet?',
+    ikindi: 'Haben Sie Asr gebetet?',
+    aksam: 'Haben Sie Maghrib gebetet?',
+    yatsi: 'Haben Sie Isha gebetet?',
+    cuma: 'Haben Sie Freitagsgebet gebetet?',
   },
 };

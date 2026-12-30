@@ -260,6 +260,7 @@ export const cami: Sozluk['cami'] = {
     modKapali: 'Para silenciar en la mezquita, debe activarse el modo rezo.',
     acin: 'Activar',
     camidesiniz: 'Está en la mezquita · {ad}',
+    camidesinizKisa: 'Está en la mezquita',
     camideDegilim: 'No estoy en la mezquita',
     camideMisiniz: '¿Está en la mezquita? · {ad}',
     hayirErisim: 'No, no estoy en la mezquita',
@@ -356,5 +357,14 @@ export const cami: Sozluk['cami'] = {
     hemenCalistir: 'En la automatización, elija «Ejecutar inmediatamente». Cuando toque la notificación de la hora del rezo, el iPhone pasa a la concentración Rezo.',
     kisayollariAcin: 'Abrir Atajos',
     kisayollarAcilamadi: 'No se pudo abrir Atajos. Puede que se haya eliminado la app; puede instalarla desde el App Store.',
+  },
+  /** iPhone camiden çıkış sorusu (Android `camigeofence_kildiniz_mi` ile aynı söz). */
+  kildinizMi: {
+    sabah: '¿Ya rezó Fajr?',
+    ogle: '¿Ya rezó Dhuhr?',
+    ikindi: '¿Ya rezó Asr?',
+    aksam: '¿Ya rezó Maghrib?',
+    yatsi: '¿Ya rezó Isha?',
+    cuma: '¿Ya rezó Yumu’a?',
   },
 };

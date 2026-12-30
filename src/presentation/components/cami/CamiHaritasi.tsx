@@ -59,7 +59,6 @@ import { mesafeKmYaz, mesafeM } from '../../../core/cami/geometri';
 import { bicim } from '../../../core/dil/aktifDil';
 import { useMetin } from '../../hooks/useMetin';
 import type { CamideyimDurumu } from '../../hooks/useCamideyim';
-import * as kopru from '../../../../modules/expo-cami-geofence/src';
 
 /** Harita kaydırıldıktan sonra yakın camiler yeniden sorgulanmadan önce beklenen süre ve mesafe. */
 const SORGU_GECIKMESI_MS = 600;
@@ -146,8 +145,8 @@ export const CamiHaritasi: React.FC<Props> = ({ c }) => {
     useEffect(() => {
         if (!sorguMerkezi) return;
         let iptal = false;
-        kopru
-            .yakinCamiler(sorguMerkezi.lat, sorguMerkezi.lng, HARITA_CAMI_SAYISI)
+        cRef.current
+            .yakinAra(sorguMerkezi.lat, sorguMerkezi.lng, HARITA_CAMI_SAYISI)
             .then((liste) => {
                 if (!iptal) setYakinlar(liste);
             })
@@ -460,7 +459,7 @@ export const CamiHaritasi: React.FC<Props> = ({ c }) => {
                     <Text className="text-xs mb-2" style={{ color: renkler.metinIkincil }}>
                         {my.hicbirZaman}
                     </Text>
-                ) : (
+                ) : !c.sinirAyari ? null : (
                     <View className="mb-2">
                         <SinirAyari
                             girdi={{

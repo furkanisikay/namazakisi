@@ -13,6 +13,11 @@
   <string name="widget_klasik_genis_aciklama">كلاسسىك يېشىل كۆرۈنۈش: تەتۈر ساناش ۋە بۈگۈنكى ۋاقىتلار</string>
   <string name="widget_ayet_adi">كۈننىڭ ئايىتى</string>
   <string name="widget_ayet_aciklama">ھەر كۈنى بامداتتا يېڭىلىنىدىغان بىر ئايەت ۋە تەرجىمىسى</string>
+  <string name="widget_bilgi_adi">بۇنى بىلەمسىز؟</string>
+  <string name="widget_bilgi_aciklama">جاۋابىنى كۆرۈڭ</string>
+  <string name="widget_bilgi_ornek">«اَللَّهُ أَكْبَرُ» نېمە دېگەن سۆز؟</string>
+  <string name="widget_ikisi_adi">ئايەت · بىلىم</string>
+  <string name="widget_ikisi_aciklama">كۈننىڭ ئايىتى · بۇنى بىلەمسىز؟</string>
   <string name="widget_ayar_zemin_palet">ئەپ رەڭگى (ئوچۇق تۈس)</string>
   <string name="widget_ayar_ayet_icerik">كىچىك كۋادرات چوڭلۇقتا كۆرسىتىلسۇن</string>
   <string name="widget_ayar_ayet_icerik_meal">تەرجىمە</string>

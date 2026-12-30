@@ -30,6 +30,15 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     iosNot:
       'Widget maa maŋmaŋ\' taɣira. Di yi niŋ ka yi bɔri ni wallpaper gba taɣi dabsili puuni, yi ni tooi pahi automation shɛŋa Shortcuts ni saha shɛŋa yi ni bɔra.',
   },
+  bilgi: {
+    baslik: 'A daa mi ŋɔ?',
+    neDemek: '“{soz}” gbunni nyɛla bo?',
+    cevap: 'Nyamma labisibu',
+    ayet: 'Aaya',
+    bilgi: 'Baŋsim',
+    ikisi: 'Di ayi zaa',
+    sirayla: 'Taɣi taɣi',
+  },
   ayar: {
     widgetEkleyin: 'Pahimi ya widget yi solɔɣu yaɣili zuɣu',
     widgetEkleyinAciklama: 'Ŋmɛmi ya shee din kani binshɛɣu solɔɣu yaɣili zuɣu ka yuui, Widgets, Namaz Akışı, Dabsili aaya',
@@ -115,8 +124,7 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     yenilenir: 'Di maŋmaŋa taɣima',
     birKezKurulur: 'Yoomi ya Shortcuts',
     digerleri: 'Widget · Luɣili',
-    widgetGorunur: 'Dabsili aaya',
-    siklikBaslik: 'Saha shɛli aaya ni yɛn taɣira',
+    siklikBaslik: 'Saha shɛli di ni yɛn taɣira',
     saatBasi: 'hawa 1',
     arayla: '{sure}',
     siradaki: 'Tooni: {an}',

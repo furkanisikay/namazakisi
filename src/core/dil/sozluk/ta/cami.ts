@@ -248,6 +248,7 @@ export const cami: Sozluk['cami'] = {
     modKapali: 'பள்ளிவாசலில் ஃபோனை அமைதியாக்க, தொழுகைப் பயன்முறை இயக்கத்தில் இருக்க வேண்டும்.',
     acin: 'இயக்குக',
     camidesiniz: 'நீங்கள் பள்ளிவாசலில் இருக்கிறீர்கள் · {ad}',
+    camidesinizKisa: 'நீங்கள் பள்ளிவாசலில் இருக்கிறீர்கள்',
     camideDegilim: 'நான் பள்ளிவாசலில் இல்லை',
     camideMisiniz: 'பள்ளிவாசலில் இருக்கிறீர்களா? · {ad}',
     hayirErisim: 'இல்லை, நான் பள்ளிவாசலில் இல்லை',
@@ -344,5 +345,14 @@ export const cami: Sozluk['cami'] = {
     hemenCalistir: 'தானியக்கத்தில் Run Immediately என்பதைத் தேர்ந்தெடுக்கவும். தொழுகை நேர அறிவிப்பைத் தட்டும்போது, உங்கள் iPhone தொழுகை Focus-க்கு மாறும்.',
     kisayollariAcin: 'Shortcuts-ஐத் திறக்க',
     kisayollarAcilamadi: 'Shortcuts-ஐத் திறக்க முடியவில்லை. ஆப்ஸ் நீக்கப்பட்டிருக்கலாம்; App Store-இலிருந்து நிறுவலாம்.',
+  },
+  /** iPhone camiden çıkış sorusu (Android `camigeofence_kildiniz_mi` ile aynı söz). */
+  kildinizMi: {
+    sabah: 'ஃபஜ்ர் தொழுதீர்களா?',
+    ogle: 'லுஹர் தொழுதீர்களா?',
+    ikindi: 'அஸர் தொழுதீர்களா?',
+    aksam: 'மஃரிப் தொழுதீர்களா?',
+    yatsi: 'இஷா தொழுதீர்களா?',
+    cuma: 'ஜுமுஆ தொழுதீர்களா?',
   },
 };

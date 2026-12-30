@@ -22,7 +22,8 @@ import java.util.concurrent.atomic.AtomicBoolean
  * - Ses akisi `USAGE_ALARM` + `CONTENT_TYPE_SPEECH` -> sessiz mod/DND asilir
  *   (namaz uygulamasi beklentisi; vakit cikiyor uyarisi kacmamali).
  * - Audio focus `AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK` -> muzik kisilir, konusma
- *   biter, muzik geri gelir. Android 8+ `AudioFocusRequest` nesnesi kullanilir ve
+ *   biter, muzik geri gelir. Android 15+'ta uygulama ekranda degilken istek
+ *   REDDEDILIR (FGS yok): muzik kisilmaz, konusma yine yapilir. Android 8+ `AudioFocusRequest` nesnesi kullanilir ve
  *   AYNI nesneyle birakilir.
  * - Turkce dil verisi yoksa SESSIZCE vazgecilir (bildirim zaten cikiyor).
  * - Cagiran taraf `BroadcastReceiver.goAsync()` penceresinde oldugu icin
@@ -149,7 +150,7 @@ object AnonsKonusucu {
 
                 aktifMotor.setAudioAttributes(ozellikler)
 
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                val odak = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
                     val istek = AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK)
                         .setAudioAttributes(ozellikler)
                         .setOnAudioFocusChangeListener(odakDinleyicisi)
@@ -163,6 +164,9 @@ object AnonsKonusucu {
                         AudioManager.STREAM_ALARM,
                         AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK
                     )
+                }
+                if (odak != AudioManager.AUDIOFOCUS_REQUEST_GRANTED) {
+                    Log.i(ETIKET, "Ses odagi verilmedi (sonuc=$odak); calan ses kisilmadan okunuyor")
                 }
 
                 aktifMotor.setOnUtteranceProgressListener(object : UtteranceProgressListener() {

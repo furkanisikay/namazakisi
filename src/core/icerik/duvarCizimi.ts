@@ -65,6 +65,9 @@ export const YAZI_OLCULERI = {
   atifUst: 6,
   /** Atıf zorunlu ve okunur: kullanıcının yazı ölçeği bunun altına indirmez. */
   atifEnAzOlcek: 0.9,
+  /** "İkisi": ayetin altındaki bilgi; satırı `mealSatir`, kaynağı atıf boyunda. */
+  ek: 15,
+  ekUst: 20,
 } as const;
 
 // --- Süs geometrisi (taslak 2, sahip onaylı) ---------------------------------------------

@@ -9,7 +9,7 @@ import { aktifDil, sozluk } from '../dil/aktifDil';
 import type { DilKodu } from '../dil/diller';
 import { aktifPrayerTimes } from '../vakit/aktifHesap';
 import { anAyariNormalize, anIcerikleri, VARSAYILAN_AN, type AnIcerigi, type AnPenceresi, type DuvarAnAyari, type DuvarAni } from './duvarAnlari';
-import { aktifNamazGunu, gununAyetiPlani, type AyetSikligi, type GununAyetiPlanKaydi, type ImsakKaynagi, type VakitBaslangiciKaynagi } from './gununAyeti';
+import { aktifNamazGunu, gununAyetiPlani, type AyetSikligi, type GunlukIcerik, type GununAyetiPlanKaydi, type ImsakKaynagi, type VakitBaslangiciKaynagi } from './gununAyeti';
 import {
   DUVAR_GOKLERI,
   fotoAyariNormalize,
@@ -98,7 +98,7 @@ export function duvarAyariNormalize(ham: unknown): DuvarKagidiAyari {
 export interface GununAyetiYuku {
   v: 1;
   dil: DilKodu;
-  metin: { etiket: string; sigmiyor: string; acin: string; arapcaKaynagi: string };
+  metin: { etiket: string; sigmiyor: string; acin: string; arapcaKaynagi: string; bilgiEtiketi: string; bilgiIpucu: string };
   plan: (Omit<GununAyetiPlanKaydi, 'tamKunye'> & { vakitler?: GunVakitleri })[];
   duvar: DuvarKagidiAyari;
   /** Vakit gökleri (tek kaynak `duvarTasarimi.GOK_SAHNELERI`); native sanatı yeniden tanımlamaz. */
@@ -160,15 +160,16 @@ export function gununAyetiYukuOlustur(
   vakitler: VakitKaynagi = () => null,
   anPencereleri: readonly AnPenceresi[] = [],
   siklik: AyetSikligi = 'gun',
-  vakitBaslangiclari: VakitBaslangiciKaynagi = () => null
+  vakitBaslangiclari: VakitBaslangiciKaynagi = () => null,
+  icerik: GunlukIcerik = 'ayet'
 ): GununAyetiYuku {
   const gunVakitleri = new Map<string, GunVakitleri | null>();
   const m = sozluk(dil).gununAyeti;
   return {
     v: 1,
     dil,
-    metin: { etiket: m.etiket, sigmiyor: m.sigmiyor, acin: m.acin, arapcaKaynagi: m.arapcaKaynagi },
-    plan: gununAyetiPlani(simdi, imsak, gunSayisi, dil, siklik, vakitBaslangiclari).map(({ tamKunye: _tam, ...kayit }) => {
+    metin: { etiket: m.etiket, sigmiyor: m.sigmiyor, acin: m.acin, arapcaKaynagi: m.arapcaKaynagi, bilgiEtiketi: m.bilgi.baslik, bilgiIpucu: m.bilgi.cevap },
+    plan: gununAyetiPlani(simdi, imsak, gunSayisi, dil, siklik, vakitBaslangiclari, icerik).map(({ tamKunye: _tam, ...kayit }) => {
       if (!gunVakitleri.has(kayit.gun)) {
         const [yil, ay, gun] = kayit.gun.split('-').map(Number);
         gunVakitleri.set(kayit.gun, vakitler(new Date(yil, ay - 1, gun, 12)));

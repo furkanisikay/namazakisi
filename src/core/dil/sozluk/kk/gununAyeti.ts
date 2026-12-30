@@ -29,6 +29,15 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     iosNot:
       'Виджет өздігінен ауысады. Тұсқағаз да күні бойы ауысуы үшін «Жылдам пәрмендерге» қалаған уақыттарыңызда қосымша автоматтандырулар қоса аласыз.',
   },
+  bilgi: {
+    baslik: 'Мұны білдіңіз бе?',
+    neDemek: '«{soz}» деген не?',
+    cevap: 'Жауабын көру',
+    ayet: 'Аят',
+    bilgi: 'Білім',
+    ikisi: 'Екеуі де',
+    sirayla: 'Кезекпен',
+  },
   ayar: {
     widgetEkleyin: 'Басты экранға виджет қосыңыз',
     widgetEkleyinAciklama: 'Басты экрандағы бос жерді басып тұрыңыз, Виджеттер, Namaz Akışı, Күннің аяты',
@@ -114,8 +123,7 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     yenilenir: 'Автоматты түрде жаңартылады',
     birKezKurulur: 'Бір рет қана бапталады',
     digerleri: 'Виджет және тағы басқалар',
-    widgetGorunur: 'Қосымшаны ашпай-ақ көруге болады',
-    siklikBaslik: 'Аят қаншалықты жиі ауысады',
+    siklikBaslik: 'Қаншалықты жиі ауысады',
     saatBasi: 'Сағат сайын',
     arayla: 'Әр {sure} сайын',
     siradaki: 'Әрі қарай: {an}',

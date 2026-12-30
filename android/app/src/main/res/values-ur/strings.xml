@@ -13,6 +13,11 @@
   <string name="widget_klasik_genis_aciklama">کلاسک سبز انداز: الٹی گنتی اور آج کے نماز کے اوقات</string>
   <string name="widget_ayet_adi">آج کی آیت</string>
   <string name="widget_ayet_aciklama">ایک آیت اور اس کا ترجمہ، ہر روز فجر کے وقت نیا</string>
+  <string name="widget_bilgi_adi">کیا آپ جانتے تھے؟</string>
+  <string name="widget_bilgi_aciklama">جواب دیکھیں</string>
+  <string name="widget_bilgi_ornek">”اَللَّهُ أَكْبَرُ“ کا کیا مطلب ہے؟</string>
+  <string name="widget_ikisi_adi">آیت · معلومات</string>
+  <string name="widget_ikisi_aciklama">آج کی آیت · کیا آپ جانتے تھے؟</string>
   <string name="widget_ayar_zemin_palet">ایپ کا رنگ (ہلکا شیڈ)</string>
   <string name="widget_ayar_ayet_icerik">مربع سائز میں دکھائیں</string>
   <string name="widget_ayar_ayet_icerik_meal">ترجمہ</string>

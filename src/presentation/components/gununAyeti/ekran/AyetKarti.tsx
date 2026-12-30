@@ -35,7 +35,7 @@ export const AyetKarti: React.FC<{ onPress: () => void; yeni?: boolean; secili?:
   const sahneY = Math.round(g * 2);
   const cizilen = anlik && (anlik.zemin !== 'foto' || foto) ? anlik : { ...(anlik ?? VARSAYILAN_DUVAR_AYARI), zemin: 'gece' as const };
   const renk = duvarRenkleri(cizilen).metin;
-  const kunye = okumaKunyesi(ayet.ref, dil);
+  const kunye = ayet.soru ?? okumaKunyesi(ayet.ref, dil);
   const kilitte = Platform.OS === 'android' && ayar?.acik === true && !engelli;
 
   return (

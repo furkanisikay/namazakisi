@@ -10,8 +10,8 @@
  * native'e doğru kaydı yazar; Namaz modu erişimi yoksa rehber çıkar.
  */
 import React from 'react';
-import { StyleSheet } from 'react-native';
-import { act, fireEvent, render, waitFor } from '@testing-library/react-native';
+import { Platform, StyleSheet } from 'react-native';
+import { act, fireEvent, render, waitFor, within } from '@testing-library/react-native';
 import * as Location from 'expo-location';
 import { useAppSelector } from '../../store/hooks';
 import { useRenkler } from '../../../core/theme';
@@ -450,6 +450,15 @@ describe('NamazdaSessizSayfasi — Namaz vakitlerinde', () => {
         await waitFor(() => expect(k.erisimAyariniAc).toHaveBeenCalled());
     });
 
+    it('kural telefonun ayarından kapatılmışsa uyarı çıkar, düğme mod ayarına götürür', async () => {
+        k.namazModuDurumu.mockResolvedValue({ ...MOD_DURUMU, kuralKapali: true });
+        k.modAyarlariniAc.mockResolvedValue(true);
+        const e = render(<NamazdaSessizSayfasi />);
+        const satir = await e.findByTestId('namaz-modu-kural-kapali');
+        fireEvent.press(within(satir).getByLabelText('Modun ayarlarını açın'));
+        await waitFor(() => expect(k.modAyarlariniAc).toHaveBeenCalled());
+    });
+
     it('"Namaz vakitlerinde" açılınca hiçbir tetik yoksa cuma hutbesiyle başlar', async () => {
         k.namazModuDurumu.mockResolvedValue({
             ...MOD_DURUMU,
@@ -596,6 +605,8 @@ describe('NamazdaSessizSayfasi — İngilizce', () => {
     });
 
     it('köprü yoksa boş durum İngilizce', async () => {
+        // Köprüsüz Android (iPhone'da Camilerim uygulamanın kendi deposuyla açılır).
+        const platform = jest.replaceProperty(Platform, 'OS', 'android');
         k.camiModuluVarMi.mockReturnValue(false);
         const e = render(<NamazdaSessizSayfasi />);
         await bosalt();
@@ -603,6 +614,10 @@ describe('NamazdaSessizSayfasi — İngilizce', () => {
         const c = render(<CamilerimSayfasi />);
         await bosalt();
         expect(kalan(c.toJSON())).toEqual([]);
+        // Platformu geri almadan sök: dil geri alınınca yeniden çizim iPhone kancasına düşmesin.
+        c.unmount();
+        e.unmount();
+        platform.restore();
     });
 
     it('Namaz modu erişim rehberi İngilizce', async () => {

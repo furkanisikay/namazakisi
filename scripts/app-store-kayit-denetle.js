@@ -7,7 +7,7 @@
  */
 const fs = require('fs');
 const path = require('path');
-const { ASC_DILLERI, SINIRLAR } = require('./app-store-dilleri');
+const { ASC_DILLERI, NOT_SURUMU, SINIRLAR } = require('./app-store-dilleri');
 
 const KLASOR = path.resolve(__dirname, '..', 'docs/app-store/app-store-kayitlari');
 const DEPO = 'https://github.com/furkanisikay/namazakisi';
@@ -56,6 +56,15 @@ function kayitDenetle(kayit) {
     return hatalar;
 }
 
+/** Türkçe dışındaki "Yenilikler" metinleri istenen sürümün mü; değilse fırlatır. */
+function notSurumunuDenetle(surum) {
+    if (surum === NOT_SURUMU) return;
+    throw new Error(
+        'Turkce disindaki notlar ' + NOT_SURUMU + ' surumunun; ' + surum + ' icin app-store-kayitlari/*.json > whatsNew ' +
+            'metinlerini yenileyip scripts/app-store-dilleri.js > NOT_SURUMU degerini yukseltin.'
+    );
+}
+
 function hepsiniDenetle(diller) {
     const sonuc = {};
     for (const dil of diller) {
@@ -82,4 +91,4 @@ if (require.main === module) {
     process.exit(hataVar ? 1 : 0);
 }
 
-module.exports = { KLASOR, FIYAT, kayitOku, kayitDenetle, hepsiniDenetle, uzunluk };
+module.exports = { KLASOR, FIYAT, kayitOku, kayitDenetle, notSurumunuDenetle, hepsiniDenetle, uzunluk };

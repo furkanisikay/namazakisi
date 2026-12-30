@@ -12,6 +12,11 @@
   <string name="widget_klasik_genis_aciklama">Klasikong berde nga hitsura: countdown ug mga oras sa Salah karon</string>
   <string name="widget_ayet_adi">Bersikulo sa adlaw</string>
   <string name="widget_ayet_aciklama">Usa ka bersikulo ug ang hubad niini, bag-o matag adlaw sa Fajr</string>
+  <string name="widget_bilgi_adi">Nahibalo ba ka niini?</string>
+  <string name="widget_bilgi_aciklama">Tan-awa ang tubag</string>
+  <string name="widget_bilgi_ornek">Unsa ang kahulogan sa “Allahu akbar”?</string>
+  <string name="widget_ikisi_adi">Bersikulo · Kahibalo</string>
+  <string name="widget_ikisi_aciklama">Bersikulo sa adlaw · Nahibalo ba ka niini?</string>
   <string name="widget_ayar_zemin_palet">Kolor sa app (hayag nga tono)</string>
   <string name="widget_ayar_ayet_icerik">Sa kwadrado nga gidak-on, ipakita</string>
   <string name="widget_ayar_ayet_icerik_meal">Hubad</string>

@@ -62,9 +62,7 @@ object MuhafizAlarmEylemleri {
         }
         val vakit = BildirimKildimKurallari.vakitCoz(yuk.kimlik) ?: return
         val islendi = try {
-            BildirimKildimIsleyici.vakitIsle(
-                context, vakit, ExpoSchedulingDelegate(context), KildimKuyruguKurallari.KAYNAK_ALARM,
-            )
+            BildirimKildimIsleyici.vakitIsle(context, vakit, KildimKuyruguKurallari.KAYNAK_ALARM)
         } catch (e: Exception) {
             Log.w(TAG, "Kildim native islenemedi", e)
             false

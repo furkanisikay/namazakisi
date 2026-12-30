@@ -90,7 +90,7 @@ Geçmiyorsa iş **bitmemiştir** — düzelt, çözemiyorsan açıkça raporla. 
 - **`eas`/`expo` CLI komutları `app.json`'ı kendiliğinden yeniden yazabilir** (`expo install` eklenti ekler, eas-cli izin enjekte eder — `RECORD_AUDIO` bilinçli olarak kaldırılmıştır). Her CLI komutundan sonra `git status`; yazmadığın değişikliği `git checkout app.json` ile at.
 - **`expo prebuild` yalnız `-p ios --no-clean`** — `android/` elle bakılır ve prebuild onu siler.
 - **master'a HER merge bir release keser** (semantic-version; `feat(...)` minor, diğerleri patch; imzalı APK + Play internal ~24 dk). master CI koşuları iptal edilmez, sıraya girer; yine de ilişkili PR'ları tek dalda birleştir (her merge ayrı sürüm ve EAS kuyruğu demek). Araç/betik/workflow işini ayrı dalda `gh workflow run <wf> --ref <dal>` ile geliştir; yalnız araç/belge içeren PR'ı `[skip ci]` konulu merge commit'iyle birleştir. Uygulamaya dokunmayan commit'e `feat:` verme.
-- **Release adımında tag push'tan SONRA atılır** (rebase release commit'ini yeniden yazar). Sürüm numarasını elle değiştirme. Ayrıntı: [ci-ve-yayin](docs/ajan/ci-ve-yayin.md).
+- **Release adımında tag push'tan SONRA atılır** (release commit'i araya giren değişiklikle birleşir). Sürüm numarasını elle değiştirme. Ayrıntı: [ci-ve-yayin](docs/ajan/ci-ve-yayin.md).
 
 ## Güvenlik
 - Harici URL açmadan önce doğrula (`guvenilirBaglantiMi`: https + tam ana bilgisayar beyaz listesi); güncelleme/indirme bağlantısı `guvenilirSurumBaglantisiMi`'den geçer (GitHub'da yalnız bu deponun `/releases` yolu — ana bilgisayar tek başına başkasının APK'sını da kabul eder). Nöbetçi: `GuncellemeServisi.test.ts`.

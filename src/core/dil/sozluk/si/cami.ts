@@ -248,6 +248,7 @@ export const cami: Sozluk['cami'] = {
     modKapali: 'මස්ජිදයේදී දුරකථනය නිහඬ කිරීමට සලාත් ප්‍රකාරය ක්‍රියාත්මක විය යුතුය.',
     acin: 'ක්‍රියාත්මක කරන්න',
     camidesiniz: 'ඔබ මස්ජිදයේ සිටී · {ad}',
+    camidesinizKisa: 'ඔබ මස්ජිදයේ සිටී',
     camideDegilim: 'මම මස්ජිදයේ නැත',
     camideMisiniz: 'ඔබ මස්ජිදයේද? · {ad}',
     hayirErisim: 'නැත, මම මස්ජිදයේ නැත',
@@ -344,5 +345,14 @@ export const cami: Sozluk['cami'] = {
     hemenCalistir: 'ස්වයංක්‍රියකරණයේ Run Immediately තෝරන්න. ඔබ සලාත් වේලා දැනුම්දීමක් තට්ටු කළ විට, ඔබගේ iPhone "සලාතය" Focus වෙත මාරු වේ.',
     kisayollariAcin: 'Shortcuts විවෘත කරන්න',
     kisayollarAcilamadi: 'Shortcuts විවෘත කළ නොහැකි විය. යෙදුම මකා දමා තිබිය හැක; එය App Store වෙතින් ස්ථාපනය කළ හැක.',
+  },
+  /** iPhone camiden çıkış sorusu (Android `camigeofence_kildiniz_mi` ile aynı söz). */
+  kildinizMi: {
+    sabah: 'ඔබ ෆජ්ර් ඉටු කළාද?',
+    ogle: 'ඔබ ලුහර් ඉටු කළාද?',
+    ikindi: 'ඔබ අසර් ඉටු කළාද?',
+    aksam: 'ඔබ මග්රිබ් ඉටු කළාද?',
+    yatsi: 'ඔබ ඉෂා ඉටු කළාද?',
+    cuma: 'ඔබ ජුමුආ ඉටු කළාද?',
   },
 };

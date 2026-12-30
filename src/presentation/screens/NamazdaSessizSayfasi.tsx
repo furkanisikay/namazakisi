@@ -288,6 +288,8 @@ export const NamazdaSessizSayfasi: React.FC = () => {
 
     const izinEksik = ayarlar.aktif && durum != null && durum.izin !== 'tamam';
     const erisimYok = mod.etkin && m.durum != null && !m.durum.erisim;
+    // Kural telefonun kendi ayarından kapatılmış: mod açılamaz, yolu orasıdır.
+    const kuralKapali = mod.etkin && !erisimYok && m.durum?.kuralKapali === true;
     const modKapali = ayarlar.namazModu && m.durum != null && !mod.etkin;
     const ozet = camideyimOzetiOlustur(ayarlar, durum);
     const vakitlerdeOzet = !vakitlerdeAcik
@@ -522,6 +524,19 @@ export const NamazdaSessizSayfasi: React.FC = () => {
                         style={{ marginTop: 12 }}
                         durum={{ tip: 'uyari', metin: t.erisimYok, eylem: 'dnd' }}
                         onEylem={() => m.rehberiAc()}
+                    />
+                ) : null}
+                {kuralKapali ? (
+                    <DurumSatiri
+                        testID="namaz-modu-kural-kapali"
+                        style={{ marginTop: 12 }}
+                        durum={{
+                            tip: 'uyari',
+                            metin: ayarlar.namazModu ? t.modKapali : metinler.olay.modAcilmadi,
+                            eylem: 'dnd',
+                            eylemEtiketi: t.modAyarlari,
+                        }}
+                        onEylem={m.modAyarlariniAc}
                     />
                 ) : null}
                 {modKapali ? (

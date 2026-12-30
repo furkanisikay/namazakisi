@@ -33,16 +33,17 @@ const yuk = (o, dugmeli, paketten) => ({
     resim: o.resim,
     gecen: o.kart.ilerleme === undefined ? undefined : Math.round(o.kart.ilerleme * 100),
     dugme: dugmeli ? o.kildim : undefined,
+    dugme2: dugmeli ? o.ikinciDugme : undefined,
     paketten,
 });
 /** Android panosundakiyle ayni ornekler (`KART_PANO_DOSYASI`): iki telefon yan yana konur. */
 const PANO = arg('pano') ? JSON.parse(fs.readFileSync(arg('pano'), 'utf8')) : [];
-const TURLER = ['muhafiz-son', 'muhafiz-giris', 'sabah-girdi', 'ikindi-girdi', 'camiye', 'takvim-kaplar', 'cuma', 'sahura-kaldirma', 'teheccud', 'gun-sonu-seri', 'konum', 'muhasebe', 'sahur-sabah'];
-const DUGMELI = /muhafiz|yatis|sahur-sabah/;
+const TURLER = ['ios-cami-giris', 'ios-cami-cikis', 'muhafiz-son', 'muhafiz-giris', 'sabah-girdi', 'ikindi-girdi', 'camiye', 'takvim-kaplar', 'cuma', 'sahura-kaldirma', 'teheccud', 'gun-sonu-seri', 'konum', 'muhasebe', 'sahur-sabah'];
+const DUGMELI = /muhafiz|yatis|sahur-sabah|ios-cami/;
 
 const isler = [];
 for (const tur of TURLER) isler.push(['tr', tur, 'light', 'large']);
-for (const tur of ['muhafiz-ikindi', 'yatis-muhasebeTek']) isler.push(['tr', tur, 'dark', 'large']);
+for (const tur of ['muhafiz-ikindi', 'yatis-muhasebeTek', 'ios-cami-cikis']) isler.push(['tr', tur, 'dark', 'large']);
 for (const dil of ['de', 'ta', 'ar']) {
     isler.push([dil, 'muhafiz', 'light', 'large'], [dil, 'konum', 'light', 'large']);
 }

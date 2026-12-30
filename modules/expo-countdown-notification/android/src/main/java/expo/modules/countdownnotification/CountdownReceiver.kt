@@ -41,11 +41,12 @@ class CountdownReceiver : BroadcastReceiver() {
                 CountdownNotificationHelper.cancelNotification(context, id)
             }
             ACTION_STOP -> {
+                // Kullanıcı kapattı: Now Bar planı onu bu pencerede geri getirmesin. Bildirimden ÖNCE:
+                // araya giren plan turu yeniden gösterse bile aşağıda kalkar.
+                CanliPlan.kullaniciKapatti(context, id)
                 // Bildirimi kapat; kurulmuş bitiş alarmını da iptal et
                 CountdownNotificationHelper.cancelNotification(context, id)
                 CountdownNotificationHelper.bitisAlarminiIptalEt(context, id)
-                // Kullanıcı kapattı: Now Bar planı onu sonraki dilimde geri getirmesin.
-                CanliPlan.kimligiDusur(context, id)
             }
             ACTION_CANLI_TAZELE -> CanliGuncelleme.tazele(context, id)
             ACTION_KILDIM -> CanliGuncelleme.kildimIsle(

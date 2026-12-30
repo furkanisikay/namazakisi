@@ -231,7 +231,9 @@ export function olaySatiriOlustur(o: HamOlay): OlaySatiri | null {
                       ? m.modKullaniciKapatti
                       : o.mod === 'erisimYok'
                         ? m.modErisimYok
-                        : m.modSessiz;
+                        : o.mod === 'kuralKapali' || o.mod === 'hata'
+                          ? m.modAcilmadi
+                          : m.modSessiz;
             return { zamanMs: t, ikon: 'mosque', baslik: bicim(m.camidesiniz, { yer }), aciklama: mod, ton: 'iyi' };
         }
         case 'cikis':

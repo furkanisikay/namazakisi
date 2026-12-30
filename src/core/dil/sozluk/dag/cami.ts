@@ -248,6 +248,7 @@ export const cami: Sozluk['cami'] = {
     modKapali: 'Jiŋli soli tu ni di yooi ka bɛ kpari tilifoŋ kukoli jiŋli ni.',
     acin: 'Yoomi ya',
     camidesiniz: 'Yi be jiŋli ni · {ad}',
+    camidesinizKisa: 'Yi be jiŋli ni',
     camideDegilim: 'N ka jiŋli ni',
     camideMisiniz: 'Yi be jiŋli ni? · {ad}',
     hayirErisim: 'Aayi, n ka jiŋli ni',
@@ -344,5 +345,14 @@ export const cami: Sozluk['cami'] = {
     hemenCalistir: 'Piimi ya Run Immediately automation maa ni. Yi yi dihi jiŋli saha lahabali, yi iPhone chaŋdi Jiŋli Focus ni.',
     kisayollariAcin: 'Yoomi ya Shortcuts',
     kisayollarAcilamadi: 'Shortcuts bi tooi yooi. Bɛ ni tooi yihi app maa; yi ni tooi lahi deei li App Store ni.',
+  },
+  /** iPhone camiden çıkış sorusu (Android `camigeofence_kildiniz_mi` ile aynı söz). */
+  kildinizMi: {
+    sabah: 'Yi puhi Subaahi?',
+    ogle: 'Yi puhi Azafari?',
+    ikindi: 'Yi puhi Lahisari?',
+    aksam: 'Yi puhi Magarbi?',
+    yatsi: 'Yi puhi Isha’i?',
+    cuma: 'Yi puhi Alizumma?',
   },
 };

@@ -249,6 +249,7 @@ export const cami: Sozluk['cami'] = {
     modKapali: 'Мәчеттә тавышсыз итү өчен Намаз режимы кабызылган булырга тиеш.',
     acin: 'Кабызу',
     camidesiniz: 'Мәчеттәсез · {ad}',
+    camidesinizKisa: 'Мәчеттәсез',
     camideDegilim: 'Мәчеттә түгелмен',
     camideMisiniz: 'Мәчеттәме сез? · {ad}',
     hayirErisim: 'Юк, мәчеттә түгелмен',
@@ -345,5 +346,14 @@ export const cami: Sozluk['cami'] = {
     hemenCalistir: 'Автоматлаштыруда «Шунда ук башкару»ны сайлагыз. Намаз вакыты хәбәрнамәсенә баскач iPhone Намаз фокусына күчә.',
     kisayollariAcin: '«Командалар»ны ачу',
     kisayollarAcilamadi: '«Командалар» ачылмады. Кушымта бетерелгән булырга мөмкин; аны App Store аша урнаштыра аласыз.',
+  },
+  /** iPhone camiden çıkış sorusu (Android `camigeofence_kildiniz_mi` ile aynı söz). */
+  kildinizMi: {
+    sabah: 'Иртәнге намазын укыдыгызмы?',
+    ogle: 'Өйлә намазын укыдыгызмы?',
+    ikindi: 'Икенде намазын укыдыгызмы?',
+    aksam: 'Ахшам намазын укыдыгызмы?',
+    yatsi: 'Ястү намазын укыдыгызмы?',
+    cuma: 'Җомга намазын укыдыгызмы?',
   },
 };

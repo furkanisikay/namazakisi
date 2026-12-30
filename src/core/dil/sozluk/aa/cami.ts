@@ -248,6 +248,7 @@ export const cami: Sozluk['cami'] = {
     modKapali: 'Masgidil telefoon xongolo malik haysaanamkeh Salat caala faka tekkem faxxa.',
     acin: 'Faka',
     camidesiniz: 'Masgidil tanin · {ad}',
+    camidesinizKisa: 'Masgidil tanin',
     camideDegilim: 'Masgidil ma anu',
     camideMisiniz: 'Masgidil tanaa? · {ad}',
     hayirErisim: 'Maleey, masgidil ma anu',
@@ -344,5 +345,14 @@ export const cami: Sozluk['cami'] = {
     hemenCalistir: 'Automation addal Run Immediately doorita. Salat waktih warsa xagisseenik, sinni iPhone Salat Focus fan korsitta.',
     kisayollariAcin: 'Shortcuts faka',
     kisayollarAcilamadi: 'Shortcuts fakime wee. App bayime yakke; App Storek ossaanam duddan.',
+  },
+  /** iPhone camiden çıkış sorusu (Android `camigeofence_kildiniz_mi` ile aynı söz). */
+  kildinizMi: {
+    sabah: 'Subci salat abteenaa?',
+    ogle: 'Dohori salat abteenaa?',
+    ikindi: 'Qasri salat abteenaa?',
+    aksam: 'Magrib salat abteenaa?',
+    yatsi: 'Qisha salat abteenaa?',
+    cuma: 'Jumqatta salat abteenaa?',
   },
 };

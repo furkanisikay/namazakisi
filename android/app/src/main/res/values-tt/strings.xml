@@ -13,6 +13,11 @@
   <string name="widget_klasik_genis_aciklama">Классик яшел күренеш: кире санау һәм бүгенге намаз вакытлары</string>
   <string name="widget_ayet_adi">Көннең аяте</string>
   <string name="widget_ayet_aciklama">Көн саен иртәнге вакытта яңара торган аять</string>
+  <string name="widget_bilgi_adi">Моны белә идегезме?</string>
+  <string name="widget_bilgi_aciklama">Җавапны карау</string>
+  <string name="widget_bilgi_ornek">«Аллаху акбар» нәрсә дигән сүз?</string>
+  <string name="widget_ikisi_adi">Аять · Белем</string>
+  <string name="widget_ikisi_aciklama">Көннең аяте · Моны белә идегезме?</string>
   <string name="widget_ayar_zemin_palet">Кушымта төсе (якты төс)</string>
   <string name="widget_ayar_ayet_icerik">Квадрат зурлыкта күрсәтү</string>
   <string name="widget_ayar_ayet_icerik_meal">Тәрҗемә</string>

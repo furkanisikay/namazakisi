@@ -247,6 +247,7 @@ export const cami: Sozluk['cami'] = {
     modKapali: "Tsy maintsy mandeha ny Fomba soalat mba hampanginana ny finday ao amin'ny moske.",
     acin: 'Alefaso',
     camidesiniz: "Ao amin'ny moske ianao · {ad}",
+    camidesinizKisa: "Ao amin'ny moske ianao",
     camideDegilim: "Tsy ao amin'ny moske aho",
     camideMisiniz: "Ao amin'ny moske ve ianao? · {ad}",
     hayirErisim: "Tsia, tsy ao amin'ny moske aho",
@@ -343,5 +344,14 @@ export const cami: Sozluk['cami'] = {
     hemenCalistir: "Fidio ny « Run Immediately » ao amin'ny automation. Rehefa kitihinao ny fampandrenesana fotoanan'ny soalat, mifindra amin'ny Focus Soalat ny iPhone-nao.",
     kisayollariAcin: 'Sokafy ny Shortcuts',
     kisayollarAcilamadi: "Tsy nety nisokatra ny Shortcuts. Mety voafafa ny fampiharana; azonao apetraka avy amin'ny App Store izy.",
+  },
+  /** iPhone camiden çıkış sorusu (Android `camigeofence_kildiniz_mi` ile aynı söz). */
+  kildinizMi: {
+    sabah: 'Nivavaka ny Fajr ve ianao?',
+    ogle: 'Nivavaka ny Zohr ve ianao?',
+    ikindi: 'Nivavaka ny Asr ve ianao?',
+    aksam: 'Nivavaka ny Maghrib ve ianao?',
+    yatsi: 'Nivavaka ny Isha ve ianao?',
+    cuma: 'Nivavaka ny Zoma ve ianao?',
   },
 };
