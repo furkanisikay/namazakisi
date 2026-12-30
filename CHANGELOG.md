@@ -5,6 +5,11 @@ Bu dosyada projenin tüm önemli değişiklikleri belgelenmiştir.
 Format [Keep a Changelog](https://keepachangelog.com/tr/1.0.0/) standardına dayanmaktadır.
 [Semantik Sürümleme](https://semver.org/lang/tr/) kullanılmaktadır.
 
+## [0.99.0] - 2026-12-30
+
+### Eklendi
+- [ios] bildirimden Kıldım, cami bildirimi ve Camilerim haritası, temalı simge (#479)
+
 ## [0.98.0] - 2026-12-30
 
 ### Eklendi
