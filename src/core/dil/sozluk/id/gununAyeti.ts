@@ -30,6 +30,15 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     iosNot:
       'Widget berganti dengan sendirinya. Agar wallpaper juga berganti sepanjang hari, Anda dapat menambahkan otomatisasi lain di Pintasan pada waktu yang Anda inginkan.',
   },
+  bilgi: {
+    baslik: 'Tahukah Anda?',
+    neDemek: 'Apa arti “{soz}”?',
+    cevap: 'Lihat jawaban',
+    ayet: 'Ayat',
+    bilgi: 'Info',
+    ikisi: 'Keduanya',
+    sirayla: 'Bergantian',
+  },
   ayar: {
     widgetEkleyin: 'Tambahkan widget ke layar utama',
     widgetEkleyinAciklama: 'Tekan lama tempat kosong di layar utama, Widget, Namaz Akışı, Ayat hari ini',
@@ -115,8 +124,7 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     yenilenir: 'Diperbarui secara otomatis',
     birKezKurulur: 'Cukup diatur sekali',
     digerleri: 'Widget dan lainnya',
-    widgetGorunur: 'Dapat dilihat tanpa membuka aplikasi',
-    siklikBaslik: 'Seberapa sering ayat berganti',
+    siklikBaslik: 'Seberapa sering berganti',
     saatBasi: 'Setiap jam',
     arayla: 'Setiap {sure}',
     siradaki: 'Lanjut: {an}',

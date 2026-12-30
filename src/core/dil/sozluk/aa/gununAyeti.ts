@@ -31,6 +31,15 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     iosNot:
       'Widget isih isi korisa. Ayro addal wallpaper korisittuh, Shortcutsil faxxa wakti gide automation osissam dudda.',
   },
+  bilgi: {
+    baslik: 'Tah taaxigee?',
+    neDemek: '“{soz}” macaay?',
+    cevap: 'Gacsa wagit',
+    ayet: 'Aayat',
+    bilgi: 'Ixxiga',
+    ikisi: 'Nammay',
+    sirayla: 'Addaffarih',
+  },
   ayar: {
     widgetEkleyin: 'Qimbiso foocal widget ossa',
     widgetEkleyinAciklama: 'Qimbiso foocal maaqo le arac waaqa xagisa, Widgets, Namaz Akışı, Ayroh aayat',
@@ -115,8 +124,7 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     yenilenir: 'Isih isi korisa',
     birKezKurulur: 'Shortcuts faka',
     digerleri: 'Widget · Arac',
-    widgetGorunur: 'Ayroh aayat',
-    siklikBaslik: 'Aayat makina adda korisa',
+    siklikBaslik: 'Makina adda korisa',
     saatBasi: '1 saaqat',
     arayla: '{sure}',
     siradaki: 'Wadir: {an}',

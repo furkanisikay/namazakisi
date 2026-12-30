@@ -31,6 +31,15 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     iosNot:
       'Widget se mijenja sam. Da se i pozadina mijenja tijekom dana, u Prečacima možete dodati još automatizacija za željena vremena.',
   },
+  bilgi: {
+    baslik: 'Jeste li znali?',
+    neDemek: 'Što znači „{soz}“?',
+    cevap: 'Pogledajte odgovor',
+    ayet: 'Ajet',
+    bilgi: 'Znanje',
+    ikisi: 'Oboje',
+    sirayla: 'Naizmjence',
+  },
   ayar: {
     widgetEkleyin: 'Dodajte widget na početni zaslon',
     widgetEkleyinAciklama: 'Dugo pritisnite prazno mjesto na početnom zaslonu, Widgeti, Namaz Akışı, Ajet dana',
@@ -116,8 +125,7 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     yenilenir: 'Automatski se osvježava',
     birKezKurulur: 'Postavite ga samo jednom',
     digerleri: 'Widget i više',
-    widgetGorunur: 'Vidljivo bez otvaranja aplikacije',
-    siklikBaslik: 'Koliko se često ajet mijenja',
+    siklikBaslik: 'Koliko se često mijenja',
     saatBasi: 'Svaki sat',
     arayla: '{sure}',
     siradaki: 'Dalje: {an}',

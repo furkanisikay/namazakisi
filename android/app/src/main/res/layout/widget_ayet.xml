@@ -99,5 +99,15 @@
             android:maxLines="1"
             android:fontFamily="sans-serif"
             android:textSize="11sp" />
+
+        <TextView
+            android:id="@+id/ayet_ek"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:breakStrategy="high_quality"
+            android:hyphenationFrequency="none"
+            android:fontFamily="sans-serif"
+            android:textSize="13sp"
+            android:visibility="gone" />
     </LinearLayout>
 </FrameLayout>

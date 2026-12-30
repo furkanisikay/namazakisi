@@ -12,6 +12,11 @@
   <string name="widget_klasik_genis_aciklama">ڪلاسڪ سائو ڏيک: ڳڻپ ۽ اڄ جا نماز جا وقت</string>
   <string name="widget_ayet_adi">ڏينهن جي آيت</string>
   <string name="widget_ayet_aciklama">هڪ آيت، هر روز فجر تي نئين</string>
+  <string name="widget_bilgi_adi">ڇا توهان کي خبر هئي؟</string>
+  <string name="widget_bilgi_aciklama">جواب ڏسو</string>
+  <string name="widget_bilgi_ornek">”اَللَّهُ أَكْبَرُ“ جو مطلب ڇا آهي؟</string>
+  <string name="widget_ikisi_adi">آيت · معلومات</string>
+  <string name="widget_ikisi_aciklama">ڏينهن جي آيت · ڇا توهان کي خبر هئي؟</string>
   <string name="widget_ayar_zemin_palet">ايپ جو رنگ (هلڪو)</string>
   <string name="widget_ayar_ayet_icerik">چورس ماپ ۾ ڏيکاريو</string>
   <string name="widget_ayar_ayet_icerik_meal">ترجمو</string>

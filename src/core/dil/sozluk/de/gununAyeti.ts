@@ -31,6 +31,15 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     iosNot:
       'Das Widget wechselt von selbst. Damit auch das Hintergrundbild im Laufe des Tages wechselt, können Sie in Kurzbefehle weitere Automationen zu den gewünschten Zeiten hinzufügen.',
   },
+  bilgi: {
+    baslik: 'Wussten Sie schon?',
+    neDemek: 'Was bedeutet „{soz}“?',
+    cevap: 'Antwort anzeigen',
+    ayet: 'Vers',
+    bilgi: 'Wissen',
+    ikisi: 'Beides',
+    sirayla: 'Abwechselnd',
+  },
   ayar: {
     widgetEkleyin: 'Widget zum Startbildschirm hinzufügen',
     widgetEkleyinAciklama: 'Lange auf eine freie Stelle des Startbildschirms drücken, Widgets, Namaz Akışı, Vers des Tages',
@@ -117,8 +126,7 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     yenilenir: 'Wird automatisch aktualisiert',
     birKezKurulur: 'Einmalig einrichten',
     digerleri: 'Widget und mehr',
-    widgetGorunur: 'Sichtbar, ohne die App zu öffnen',
-    siklikBaslik: 'Wie oft der Vers wechselt',
+    siklikBaslik: 'Wie oft gewechselt wird',
     saatBasi: 'Stündlich',
     arayla: 'Alle {sure}',
     siradaki: 'Weiter: {an}',

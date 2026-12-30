@@ -31,6 +31,15 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     iosNot:
       'ვიჯეტი თავისით იცვლება. რომ ფონის სურათიც შეიცვალოს დღის განმავლობაში, Shortcuts-ში შეგიძლიათ დაამატოთ სხვა ავტომატიზაციებიც სასურველ დროს.',
   },
+  bilgi: {
+    baslik: 'იცოდით ეს?',
+    neDemek: 'რას ნიშნავს „{soz}“?',
+    cevap: 'პასუხის ნახვა',
+    ayet: 'აიათი',
+    bilgi: 'ცოდნა',
+    ikisi: 'ორივე',
+    sirayla: 'მონაცვლეობით',
+  },
   ayar: {
     widgetEkleyin: 'დაამატეთ ვიჯეტი მთავარ ეკრანზე',
     widgetEkleyinAciklama: 'ხანგრძლივად შეეხეთ ცარიელ ადგილს მთავარ ეკრანზე, ვიჯეტები, Namaz Akışı, დღის აიათი',
@@ -116,8 +125,7 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     yenilenir: 'ავტომატურად ახლდება',
     birKezKurulur: 'მხოლოდ ერთხელ ყენდება',
     digerleri: 'ვიჯეტი და მეტი',
-    widgetGorunur: 'ჩანს აპლიკაციის გახსნის გარეშე',
-    siklikBaslik: 'რამდენად ხშირად იცვლება აიათი',
+    siklikBaslik: 'რამდენად ხშირად იცვლება',
     saatBasi: 'ყოველ საათს',
     arayla: '{sure}',
     siradaki: 'შემდეგი: {an}',

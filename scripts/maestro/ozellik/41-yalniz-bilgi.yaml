@@ -1,0 +1,48 @@
+# tohum: ozellik
+# hazirlik: ayet-bilgi
+# profil: telefon
+# Yalnız bilgi: ekran, 40'ın eklediği widget'lar (seçimden etkilenmez; bilgininki dokununca cevapla açılır) ve (hazirlik_bitir'de) kilit ekranı.
+appId: com.furkanisikay.namazakisi
+---
+- runFlow: _ayarlar.yaml
+- tapOn:
+    id: "ayarlar-gunun-ayeti"
+- extendedWaitUntil:
+    visible:
+      id: "gunun-ayeti-kart"
+    timeout: 10000
+- tapOn:
+    id: "gunun-ayeti-siklik-ac"
+- waitForAnimationToEnd:
+    timeout: 3000
+- tapOn:
+    id: "gunun-ayeti-icerik-bilgi"
+- waitForAnimationToEnd:
+    timeout: 3000
+- tapOn:
+    id: "gunun-ayeti-geri"
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: ozk/80-bilgi
+- tapOn:
+    id: "gunun-ayeti-duvar-anahtar"
+- tapOn:
+    text: "(Açın|Turn on)"
+- waitForAnimationToEnd:
+    timeout: 6000
+- pressKey: Home
+- waitForAnimationToEnd:
+    timeout: 5000
+- takeScreenshot: ozk/81-bilgi-ana-ekran
+- swipe:
+    direction: RIGHT
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: ozk/81b-ikinci-sayfa
+- tapOn:
+    text: ".*(Bunu biliyor muydunuz|Did you know).*"
+- extendedWaitUntil:
+    visible:
+      id: "gunun-ayeti-cevap"
+    timeout: 20000
+- takeScreenshot: ozk/81a-widgettan-cevap

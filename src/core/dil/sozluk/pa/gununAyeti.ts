@@ -36,6 +36,15 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     iosNot:
       'وجیٹ آپے بدلدا اے۔ دن وچ وال پیپر وی بدلے، ایہدے لئی تُسی Shortcuts وچ اپنی مرضی دے ویلیاں تے ہور آٹومیشن شامل کر سکدے او۔',
   },
+  bilgi: {
+    baslik: 'کیہ تہانوں پتا سی؟',
+    neDemek: '”{soz}“ دا مطلب کیہ اے؟',
+    cevap: 'جواب ویکھو',
+    ayet: 'آیت',
+    bilgi: 'جانکاری',
+    ikisi: 'دونویں',
+    sirayla: 'وارو واری',
+  },
   ayar: {
     widgetEkleyin: 'ہوم سکرین تے ویجیٹ شامل کرو',
     widgetEkleyinAciklama: 'ہوم سکرین تے کسے خالی تھاں نوں دبا کے رکھو، ویجیٹس، Namaz Akışı، اج دی آیت',
@@ -120,8 +129,7 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     yenilenir: 'آپے نواں ہوندا اے',
     birKezKurulur: 'صرف اک وار سیٹ کرو',
     digerleri: 'ویجٹ تے ہور',
-    widgetGorunur: 'ایپ کھولے بغیر دسدا اے',
-    siklikBaslik: 'آیت کنی واری بدلے',
+    siklikBaslik: 'کنی واری بدلے',
     saatBasi: 'ہر گھنٹے',
     arayla: 'ہر {sure}',
     siradaki: 'اگے: {an}',

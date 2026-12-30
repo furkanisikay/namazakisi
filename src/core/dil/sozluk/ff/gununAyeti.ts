@@ -31,6 +31,15 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     iosNot:
       'Widget oo waylotoo hoore mum. So on njiɗii nde wallpaper oo kadi waylotoo e nder ñalawma, mbaawon ɓeydude golle ummotooɗe e Shortcuts e waqtuuji ɗi njiɗ-ɗon.',
   },
+  bilgi: {
+    baslik: 'Aɗa anndunoo ɗum?',
+    neDemek: '“{soz}” ko ɗum woni maanaa mum?',
+    cevap: 'Yiy jaabawol',
+    ayet: 'Aaya',
+    bilgi: 'Anndal',
+    ikisi: 'Ɗiɗi ɗin fow',
+    sirayla: 'Lomto-lomto',
+  },
   ayar: {
     widgetEkleyin: 'Ɓeydee widget e yaynirde arannde mon',
     widgetEkleyinAciklama: 'Dobee ɓooyde e nokku mehiɗo e yaynirde arannde mon, Widgets, Namaz Akışı, Aaya ñalawma',
@@ -116,8 +125,7 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     yenilenir: 'Waylo hoore mum',
     birKezKurulur: 'Udditee Shortcuts',
     digerleri: 'Widget · Honto',
-    widgetGorunur: 'Aaya ñalawma',
-    siklikBaslik: 'Hono aaya foti waylaade',
+    siklikBaslik: 'Hono foti waylaade',
     saatBasi: '1 saa’i',
     arayla: '{sure}',
     siradaki: 'Yeeso: {an}',

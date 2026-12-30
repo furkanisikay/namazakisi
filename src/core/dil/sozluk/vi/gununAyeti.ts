@@ -31,6 +31,15 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     iosNot:
       'Widget tự thay đổi. Để hình nền cũng đổi trong ngày, bạn có thể thêm tự động hóa trong Phím tắt vào những giờ bạn muốn.',
   },
+  bilgi: {
+    baslik: 'Bạn có biết?',
+    neDemek: '“{soz}” nghĩa là gì?',
+    cevap: 'Xem câu trả lời',
+    ayet: 'Câu Kinh',
+    bilgi: 'Kiến thức',
+    ikisi: 'Cả hai',
+    sirayla: 'Luân phiên',
+  },
   ayar: {
     widgetEkleyin: 'Thêm tiện ích vào màn hình chính',
     widgetEkleyinAciklama: 'Nhấn giữ một chỗ trống trên màn hình chính, Tiện ích, Namaz Akışı, Câu Kinh hôm nay',
@@ -116,8 +125,7 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     yenilenir: 'Tự động làm mới',
     birKezKurulur: 'Chỉ cần thiết lập một lần',
     digerleri: 'Widget và mục khác',
-    widgetGorunur: 'Xem được mà không cần mở ứng dụng',
-    siklikBaslik: 'Câu Kinh đổi bao lâu một lần',
+    siklikBaslik: 'Đổi bao lâu một lần',
     saatBasi: 'Mỗi giờ',
     arayla: 'Mỗi {sure}',
     siradaki: 'Tiếp: {an}',

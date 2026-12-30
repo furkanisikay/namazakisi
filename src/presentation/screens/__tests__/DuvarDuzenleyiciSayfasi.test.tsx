@@ -23,6 +23,7 @@ const mockServis = {
     saatAlaniKaynagiKaydet: jest.fn(),
     siklikDinle: () => () => undefined,
     siklikAnlik: () => 'gun',
+    icerikAnlik: () => 'ayet',
 };
 jest.mock('../../../domain/services/GununAyetiServisi', () => ({ GununAyetiServisi: { getInstance: () => mockServis } }));
 

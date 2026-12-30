@@ -30,6 +30,15 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     iosNot:
       'विजेट आपोआप बदलते. दिवसभरात वॉलपेपरही बदलण्यासाठी शॉर्टकट्समध्ये तुम्हाला हव्या त्या वेळांसाठी आणखी ऑटोमेशन जोडता येतात.',
   },
+  bilgi: {
+    baslik: 'तुम्हाला हे माहीत होते का?',
+    neDemek: '“{soz}” चा अर्थ काय?',
+    cevap: 'उत्तर पाहा',
+    ayet: 'आयत',
+    bilgi: 'माहिती',
+    ikisi: 'दोन्ही',
+    sirayla: 'आळीपाळीने',
+  },
   ayar: {
     widgetEkleyin: 'होम स्क्रीनवर विजेट जोडा',
     widgetEkleyinAciklama: 'होम स्क्रीनवरील रिकाम्या जागेवर जास्त वेळ दाबा, विजेट, Namaz Akışı, आजची आयत',
@@ -114,8 +123,7 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     yenilenir: 'आपोआप अपडेट होते',
     birKezKurulur: 'फक्त एकदाच सेट करावे लागते',
     digerleri: 'विजेट आणि इतर',
-    widgetGorunur: 'अॅप न उघडता दिसते',
-    siklikBaslik: 'आयत किती वेळाने बदलावी',
+    siklikBaslik: 'किती वेळाने बदलावी',
     saatBasi: 'प्रत्येक तासाला',
     arayla: '{sure}',
     siradaki: 'पुढे: {an}',

@@ -31,6 +31,15 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     iosNot:
       'הווידג׳ט מתחלף מעצמו. כדי שגם הטפט יתחלף במהלך היום, אפשר להוסיף ב„קיצורים” אוטומציות נוספות בשעות הרצויות.',
   },
+  bilgi: {
+    baslik: 'הידעתם?',
+    neDemek: 'מה פירוש „{soz}”?',
+    cevap: 'הצגת התשובה',
+    ayet: 'פסוק',
+    bilgi: 'ידע',
+    ikisi: 'שניהם',
+    sirayla: 'לסירוגין',
+  },
   ayar: {
     widgetEkleyin: "הוספת ווידג'ט למסך הבית",
     widgetEkleyinAciklama: "לחיצה ארוכה על מקום ריק במסך הבית, ווידג'טים, Namaz Akışı, פסוק היום",
@@ -115,8 +124,7 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     yenilenir: 'מתעדכן באופן אוטומטי',
     birKezKurulur: 'מגדירים פעם אחת בלבד',
     digerleri: "ווידג'ט ועוד",
-    widgetGorunur: 'מוצג בלי לפתוח את האפליקציה',
-    siklikBaslik: 'תדירות החלפת הפסוק',
+    siklikBaslik: 'תדירות ההחלפה',
     saatBasi: 'מדי שעה',
     arayla: 'כל {sure}',
     siradaki: 'הבא: {an}',

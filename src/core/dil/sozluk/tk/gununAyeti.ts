@@ -35,6 +35,15 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     iosNot:
       'Widjet öz-özünden üýtgeýär. Fon suraty hem gün dowamynda üýtgesin diýseňiz, Gysga ýollara isleýän wagtlaryňyzda goşmaça awtomatlaşdyrmalar goşup bilersiňiz.',
   },
+  bilgi: {
+    baslik: 'Muny bilýärdiňizmi?',
+    neDemek: '“{soz}” näme diýmek?',
+    cevap: 'Jogabyny görüň',
+    ayet: 'Aýat',
+    bilgi: 'Bilgi',
+    ikisi: 'Ikisi hem',
+    sirayla: 'Gezekleşip',
+  },
   ayar: {
     widgetEkleyin: 'Baş ekranyňyza widjet goşuň',
     widgetEkleyinAciklama: 'Baş ekranyňyzdaky boş ýere uzak basyň, Widjetler, Namaz Akışı, Günüň aýaty',
@@ -120,8 +129,7 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     yenilenir: 'Öz-özünden täzelenýär',
     birKezKurulur: 'Diňe bir gezek sazlanýar',
     digerleri: 'Widget we beýlekiler',
-    widgetGorunur: 'Programmany açmazdan görünýär',
-    siklikBaslik: 'Aýat näçe ýygy üýtgesin',
+    siklikBaslik: 'Näçe ýygy üýtgesin',
     saatBasi: 'Her sagat',
     arayla: '{sure}',
     siradaki: 'Indiki: {an}',

@@ -34,6 +34,15 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     iosNot:
       'Widżet zmienia się sam. Aby w ciągu dnia zmieniała się także tapeta, możesz dodać w Skrótach kolejne automatyzacje o wybranych porach.',
   },
+  bilgi: {
+    baslik: 'Czy wiedzą Państwo?',
+    neDemek: 'Co znaczy „{soz}”?',
+    cevap: 'Zobacz odpowiedź',
+    ayet: 'Werset',
+    bilgi: 'Ciekawostka',
+    ikisi: 'Oba',
+    sirayla: 'Na zmianę',
+  },
   ayar: {
     widgetEkleyin: 'Dodaj widżet do ekranu głównego',
     widgetEkleyinAciklama: 'Przytrzymaj puste miejsce na ekranie głównym, Widżety, Namaz Akışı, Werset dnia',
@@ -118,8 +127,7 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     yenilenir: 'Odświeża się automatycznie',
     birKezKurulur: 'Wystarczy skonfigurować raz',
     digerleri: 'Widżet i inne',
-    widgetGorunur: 'Widoczne bez otwierania aplikacji',
-    siklikBaslik: 'Jak często zmienia się werset',
+    siklikBaslik: 'Jak często się zmienia',
     saatBasi: 'Co godzinę',
     arayla: 'Co {sure}',
     siradaki: 'Dalej: {an}',

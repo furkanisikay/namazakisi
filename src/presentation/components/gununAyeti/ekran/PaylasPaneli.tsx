@@ -18,12 +18,13 @@ import { PanelBasligi, PanelDugmesi } from './PanelParcalari';
 
 const ONIZLEME_G = 104;
 
-/** Paylaşılan düz metin: Arapça, meal ve künye (atıf her zaman metinle gider). */
+/** Paylaşılan düz metin: Arapça (bilgide soru), meal, künye ve varsa ayetin yanındaki bilgi (atıf her zaman metinle gider). */
 export function ayetPaylasimMetni(a: GununAyetiGorunumu): string {
-  const satirlar = [a.ar];
+  const satirlar = [a.soru ?? a.ar];
   if (a.meal) satirlar.push('', a.meal);
   satirlar.push('', a.kisaKunye);
   if (a.mealKaynagi) satirlar.push(a.mealKaynagi);
+  if (a.ek) satirlar.push('', a.ek.cumle, a.ek.kunye);
   return satirlar.join('\n');
 }
 
@@ -98,7 +99,7 @@ export const PaylasPaneli: React.FC<Props> = ({ ayet, ayar, foto, yaziTipleri, o
           <HikayeGorseli {...ortak} genislik={hikayeTamGenisligi()} kimlik="ayet-hikaye-tam" />
         </View>
       </View>
-      <PanelBasligi metin={m.ekran.paylasBaslik} onKapat={onKapat} />
+      <PanelBasligi metin={ayet.soru ? s.seri.kutlama.paylasin : m.ekran.paylasBaslik} onKapat={onKapat} />
       <View style={{ flexDirection: 'row', alignItems: 'center', paddingHorizontal: 18, paddingTop: 4, paddingBottom: 8 }}>
         <TouchableOpacity
           testID="gunun-ayeti-paylas-onizleme"
@@ -114,7 +115,7 @@ export const PaylasPaneli: React.FC<Props> = ({ ayet, ayar, foto, yaziTipleri, o
           <PanelDugmesi testID="gunun-ayeti-gorsel-paylas" genis ana ikon="image" metin={m.ekran.hikayede} mesgul={mesgul} onPress={() => void gorseliPaylas()} />
           <PanelDugmesi testID="gunun-ayeti-metin-paylas" genis ikon="align-left" metin={m.sayfa.metniPaylasin} onPress={metniPaylas} />
           <View>
-            {ayet.meal ? anahtar('gunun-ayeti-paylas-arapca', s.rehber.sayfa.secim.arapca, secim.arapca, (arapca) => degistir({ arapca })) : null}
+            {ayet.meal && ayet.ar ? anahtar('gunun-ayeti-paylas-arapca', s.rehber.sayfa.secim.arapca, secim.arapca, (arapca) => degistir({ arapca })) : null}
             {arapcaDustu ? <NotSatiri testID="gunun-ayeti-paylas-arapca-not" metin={m.sayfa.arapcaSigmiyor} /> : null}
             {anahtar('gunun-ayeti-logo', m.sayfa.logoGoster, secim.logo, (logo) => degistir({ logo }))}
           </View>

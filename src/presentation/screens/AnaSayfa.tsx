@@ -23,6 +23,7 @@ import { kisaBildirimGoster } from '../components/common/KisaBildirim';
 import { okunurMetinRengi } from '../../core/sade/sadeGorunum';
 import { KOYU_METIN_ADAYI } from '../../core/anaEkran/kildimDugmesiRenkleri';
 import { GununKartlari } from '../components/home/GununKartlari';
+import { BilgiSatiri } from '../components/home/BilgiSatiri';
 import { gununKartlari, teravihGecesiMi } from '../../core/ozelGun/gununKartlari';
 import { ozelGunAktifMi } from '../../core/seri/ozelGunKapisi';
 import { VakitAkisi } from '../components/home/VakitAkisi';
@@ -203,6 +204,13 @@ export const AnaSayfa: React.FC = () => {
   const yontemSayfasiniAc = useCallback(() => {
     (navigation as unknown as { navigate?: (ad: string, p?: object) => void } | undefined)?.navigate?.('Ayarlar', {
       screen: 'HesapYontemiAyarlari',
+    });
+  }, [navigation]);
+  const bilgiyiAc = useCallback(() => {
+    (navigation as unknown as { navigate?: (ad: string, p?: object) => void } | undefined)?.navigate?.('Ayarlar', {
+      screen: 'GununAyeti',
+      params: { anaEkrandan: true, icerik: 'bilgi', cevap: true },
+      initial: false,
     });
   }, [navigation]);
   const rehberiAc = useCallback((namaz?: 'tesbihat' | 'bayram' | 'teravih') => {
@@ -1193,6 +1201,7 @@ export const AnaSayfa: React.FC = () => {
           gecmisGunKarti
         )}
         {aktifGunKontrol ? gununKartiAlt : null}
+        {aktifGunKontrol ? <BilgiSatiri onAc={bilgiyiAc} /> : null}
       </>
     );
 

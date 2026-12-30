@@ -16,6 +16,8 @@ import { DILLER } from '../../../core/dil/diller';
 
 const { aktifNamazGunu, gununAyetiGorunumu, gununAyetiKaydi, isoGun, okumaKunyesi, sonDilimler } = gununAyeti;
 let mockSiklik: gununAyeti.AyetSikligi = 'gun';
+let mockIcerik: gununAyeti.GunlukIcerik = 'ayet';
+let mockParametreler: object | undefined;
 let mockKoordinat = { lat: 0, lng: 0 };
 const mockNavigate = jest.fn();
 const mockGoBack = jest.fn();
@@ -24,6 +26,8 @@ const mockServis = {
     siklikDinle: () => () => undefined,
     siklikAnlik: () => mockSiklik,
     siklikKaydet: jest.fn(),
+    icerikAnlik: () => mockIcerik,
+    icerikKaydet: jest.fn(),
     duvarAyariOku: jest.fn(),
     duvarAyariKaydet: jest.fn(),
     duvarKagidiDurumu: jest.fn(),
@@ -34,6 +38,7 @@ const mockServis = {
 jest.mock('../../../domain/services/GununAyetiServisi', () => ({ GununAyetiServisi: { getInstance: () => mockServis } }));
 jest.mock('@react-navigation/native', () => ({
     useIsFocused: () => true,
+    useRoute: () => ({ params: mockParametreler }),
     useNavigation: () => ({ navigate: mockNavigate, goBack: mockGoBack, setOptions: mockSetOptions, addListener: () => () => undefined }),
 }));
 jest.mock('react-native-safe-area-context', () => ({ useSafeAreaInsets: () => ({ top: 24, bottom: 0, left: 0, right: 0 }) }));
@@ -93,6 +98,9 @@ describe('GununAyetiSayfasi', () => {
     beforeEach(() => {
         jest.clearAllMocks();
         mockSiklik = 'gun';
+        mockIcerik = 'ayet';
+        mockParametreler = undefined;
+        mockServis.icerikKaydet.mockResolvedValue(undefined);
         mockKoordinat = { lat: 0, lng: 0 };
         mockServis.siklikKaydet.mockResolvedValue(undefined);
         ayarla({});
@@ -156,7 +164,7 @@ describe('GununAyetiSayfasi', () => {
         it('secde ayeti çıkan günde tilavet secdesinin rehberi açılır, öbür günde satır yoktur', async () => {
             const gunler = Array.from({ length: 800 }, (_, i) => new Date(2026, 0, 1 + i, 12));
             const secdeli = gunler.find((g) => gununAyetiKaydi(isoGun(g), 'tr').ref === '32:15') as Date;
-            const dilim = (g: Date) => [{ gun: isoGun(g), baslangicMs: g.getTime(), kayit: gununAyetiKaydi(isoGun(g), 'tr') }];
+            const dilim = (g: Date) => [{ gun: isoGun(g), baslangicMs: g.getTime(), sira: 0, kayit: gununAyetiKaydi(isoGun(g), 'tr') }];
             const casus = jest.spyOn(gununAyeti, 'sonDilimler').mockReturnValue(dilim(secdeli));
             const e = await ac();
             fireEvent.press(e.getByTestId('gunun-ayeti-secde'));
@@ -253,8 +261,7 @@ describe('GununAyetiSayfasi', () => {
             const kapali = await ac();
             fireEvent.press(kapali.getByTestId('gunun-ayeti-digerleri'));
             expect(kapali.queryByText('Nerede')).toBeNull();
-            fireEvent.press(kapali.getByTestId('gunun-ayeti-widget-ekle'));
-            expect(mockServis.widgetiSabitle).not.toHaveBeenCalled();
+            expect(kapali.queryByTestId('gunun-ayeti-widget-ayet')).toBeNull();
             kapali.unmount();
 
             ayarla({ acik: true });
@@ -262,10 +269,12 @@ describe('GununAyetiSayfasi', () => {
             const e = await ac();
             fireEvent.press(e.getByTestId('gunun-ayeti-digerleri'));
             expect(e.getByText(/galeriden kendiniz/)).toBeTruthy();
-            fireEvent.press(e.getByText('İkisi'));
+            fireEvent.press(e.getAllByText('İkisi')[0]);
             await waitFor(() => expect(mockServis.duvarAyariKaydet).toHaveBeenCalledWith(expect.objectContaining({ yer: 'ikisi' })));
-            fireEvent.press(e.getByTestId('gunun-ayeti-widget-ekle'));
-            expect(mockServis.widgetiSabitle).toHaveBeenCalled();
+            for (const tur of ['ayet', 'bilgi', 'ikisi']) {
+                fireEvent.press(e.getByTestId(`gunun-ayeti-widget-${tur}`));
+                expect(mockServis.widgetiSabitle).toHaveBeenLastCalledWith(tur);
+            }
         });
 
         it('kalem: yazı taşınır ve tipi değişir, duvar kâğıdı "Tamam"da bir kez yazılır; "Tüm ayarlar" düzenleyiciyi açar', async () => {
@@ -353,6 +362,68 @@ describe('GununAyetiSayfasi', () => {
             const i = await ac();
             fireEvent.press(i.getByTestId('gunun-ayeti-siklik-ac'));
             expect(i.getByTestId('gunun-ayeti-siklik-ios')).toBeTruthy();
+        });
+    });
+
+    describe('bilgi', () => {
+        const dilim = () => sonDilimler(new Date(), () => null, 'gun', () => null, 0, 'tr')[0];
+        const bugununBilgisi = () => gununAyeti.siradakiBilgi(dilim().sira, 'tr');
+
+        it('soru gelir, cevabı dokununca kaynağıyla açılır; ayete özgü satırlar çizilmez, paylaşım soruyla gider', async () => {
+            const paylas = jest.spyOn(Share, 'share').mockResolvedValue({ action: 'sharedAction', activityType: undefined });
+            mockIcerik = 'bilgi';
+            const b = bugununBilgisi();
+            const e = await ac();
+            expect(e.getByText('Bunu biliyor muydunuz?')).toBeTruthy();
+            expect(e.getByText(b.soru)).toBeTruthy();
+            expect(e.queryByTestId('gunun-ayeti-cevap')).toBeNull();
+            fireEvent.press(e.getByTestId('gunun-ayeti-cevabi-gor'));
+            expect(e.getByTestId('gunun-ayeti-cevap').props.children).toBe(b.cevap);
+            expect(e.getAllByText(b.kaynak ?? b.kunye).length).toBeGreaterThan(0);
+            fireEvent.press(e.getByTestId('gunun-ayeti-digerleri'));
+            expect(e.queryByTestId('gunun-ayeti-tanzil')).toBeNull();
+            fireEvent.press(e.getByTestId('gunun-ayeti-paylas-ac'));
+            fireEvent.press(e.getByTestId('gunun-ayeti-metin-paylas'));
+            expect((paylas.mock.calls[0][0] as { message: string }).message.split('\n').slice(0, 3)).toEqual([b.soru, '', b.cevap]);
+        });
+
+        it('ikisi: ayet tam durur, bilgi altındadır', async () => {
+            mockIcerik = 'ikisi';
+            const e = await ac();
+            expect(e.getByText(okumaKunyesi(bugununAyeti('tr').ref, 'tr'))).toBeTruthy();
+            expect(e.getByText(bugununBilgisi().soru)).toBeTruthy();
+            fireEvent.press(e.getByTestId('gunun-ayeti-cevabi-gor'));
+            expect(e.getByTestId('gunun-ayeti-cevap').props.children).toBe(bugununBilgisi().cumle);
+        });
+
+        it('ana sayfadaki sorudan açılınca seçim "Ayet" olsa da cevap açık gelir; seçim yapınca ayete döner', async () => {
+            mockParametreler = { icerik: 'bilgi', cevap: true };
+            const e = await ac();
+            expect(e.getByTestId('gunun-ayeti-cevap').props.children).toBe(bugununBilgisi().cevap);
+            fireEvent.press(e.getByTestId('gunun-ayeti-siklik-ac'));
+            await act(async () => fireEvent.press(e.getByTestId('gunun-ayeti-icerik-ayet')));
+            expect(mockServis.icerikKaydet).not.toHaveBeenCalled();
+            await waitFor(() => expect(e.getByText(okumaKunyesi(bugununAyeti('tr').ref, 'tr'))).toBeTruthy());
+        });
+
+        it("widget'tan açılınca seçim başka olsa da dokunulan içerik okunur; bozuk değer seçimi ezmez", async () => {
+            mockIcerik = 'bilgi';
+            mockParametreler = { icerik: 'ayet' };
+            const e = await ac();
+            expect(e.getByText(okumaKunyesi(bugununAyeti('tr').ref, 'tr'))).toBeTruthy();
+            e.unmount();
+            mockParametreler = { icerik: 'x' as never };
+            const b = await ac();
+            expect(b.getByText(bugununBilgisi().soru)).toBeTruthy();
+        });
+
+        it('seçim kaydedilir ve duvar kâğıdına hemen uygulanır', async () => {
+            const e = await ac();
+            fireEvent.press(e.getByTestId('gunun-ayeti-siklik-ac'));
+            expect(e.getByTestId('gunun-ayeti-icerik-ayet').props.accessibilityState.selected).toBe(true);
+            fireEvent.press(e.getByTestId('gunun-ayeti-icerik-sirayla'));
+            expect(mockServis.icerikKaydet).toHaveBeenCalledWith('sirayla');
+            await waitFor(() => expect(mockServis.duvarKagidiniSimdiUygula).toHaveBeenCalled());
         });
     });
 

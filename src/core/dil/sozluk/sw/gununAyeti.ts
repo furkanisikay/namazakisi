@@ -30,6 +30,15 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     iosNot:
       'Wijeti hubadilika yenyewe. Ili mandhari ya skrini nayo ibadilike mchana, unaweza kuongeza otomatiki nyingine kwenye Shortcuts kwa nyakati unazotaka.',
   },
+  bilgi: {
+    baslik: 'Je, ulijua hili?',
+    neDemek: '“{soz}” ina maana gani?',
+    cevap: 'Angalia jibu',
+    ayet: 'Aya',
+    bilgi: 'Maarifa',
+    ikisi: 'Zote mbili',
+    sirayla: 'Kwa zamu',
+  },
   ayar: {
     widgetEkleyin: 'Ongeza wijeti kwenye skrini yako kuu',
     widgetEkleyinAciklama: 'Bonyeza kwa muda mahali patupu kwenye skrini kuu, Wijeti, Namaz Akışı, Aya ya siku',
@@ -115,8 +124,7 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     yenilenir: 'Hujisasisha yenyewe',
     birKezKurulur: 'Huwekwa mara moja tu',
     digerleri: 'Widgeti na zaidi',
-    widgetGorunur: 'Inaonekana bila kufungua programu',
-    siklikBaslik: 'Aya ibadilike mara ngapi',
+    siklikBaslik: 'Ibadilike mara ngapi',
     saatBasi: 'Kila saa',
     arayla: '{sure}',
     siradaki: 'Endelea: {an}',

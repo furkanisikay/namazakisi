@@ -31,6 +31,15 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     iosNot:
       'Kusang nagbabago ang widget. Para magbago rin ang wallpaper sa buong araw, maaari kayong magdagdag ng iba pang automation sa Shortcuts sa mga oras na gusto ninyo.',
   },
+  bilgi: {
+    baslik: 'Alam ba ninyo ito?',
+    neDemek: 'Ano ang kahulugan ng “{soz}”?',
+    cevap: 'Tingnan ang sagot',
+    ayet: 'Talata',
+    bilgi: 'Kaalaman',
+    ikisi: 'Pareho',
+    sirayla: 'Salitan',
+  },
   ayar: {
     widgetEkleyin: 'Magdagdag ng widget sa home screen',
     widgetEkleyinAciklama: 'Pindutin nang matagal ang bakanteng puwesto sa home screen, Mga Widget, Namaz Akışı, Talata ng araw',
@@ -116,8 +125,7 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     yenilenir: 'Kusang nagre-refresh',
     birKezKurulur: 'Isang beses lang ise-set up',
     digerleri: 'Widget at iba pa',
-    widgetGorunur: 'Nakikita kahit hindi binubuksan ang app',
-    siklikBaslik: 'Gaano kadalas magpalit ang talata',
+    siklikBaslik: 'Gaano kadalas magpalit',
     saatBasi: 'Bawat oras',
     arayla: '{sure}',
     siradaki: 'Susunod: {an}',

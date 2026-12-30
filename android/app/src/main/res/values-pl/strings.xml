@@ -12,6 +12,11 @@
   <string name="widget_klasik_genis_aciklama">Klasyczny zielony wygląd: odliczanie i dzisiejsze czasy modlitw</string>
   <string name="widget_ayet_adi">Werset dnia</string>
   <string name="widget_ayet_aciklama">Werset po arabsku, odnawiany codziennie o Fadżr</string>
+  <string name="widget_bilgi_adi">Czy wiedzą Państwo?</string>
+  <string name="widget_bilgi_aciklama">Zobacz odpowiedź</string>
+  <string name="widget_bilgi_ornek">Co znaczy „Allahu akbar”?</string>
+  <string name="widget_ikisi_adi">Werset · Ciekawostka</string>
+  <string name="widget_ikisi_aciklama">Werset dnia · Czy wiedzą Państwo?</string>
   <string name="widget_ayar_zemin_palet">Kolor aplikacji (jasny odcień)</string>
   <string name="widget_ayar_ayet_icerik">W rozmiarze kwadratowym pokazuj</string>
   <string name="widget_ayar_ayet_icerik_meal">Przekład</string>

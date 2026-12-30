@@ -541,6 +541,9 @@ object DuvarCizim {
     const val KUNYE_UST = 18.0
     const val ATIF_UST = 6.0
     const val ATIF_EN_AZ_OLCEK = 0.9
+    /** "İkisi": ayetin altındaki bilgi. */
+    const val EK = 15.0
+    const val EK_UST = 20.0
 
     // --- Süs ------------------------------------------------------------------------------
     val MIHRAP_YAZI_YAN_PAYI = 84.0 / TUVAL

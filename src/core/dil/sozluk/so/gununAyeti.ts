@@ -30,6 +30,15 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     iosNot:
       'Widget-ku iskiis ayuu isu beddelaa. Si uu gidaarka shaashadduna maalintii isu beddelo, waxaad "Shortcuts" ku dari kartaa otomaatig kale waqtiyada aad rabto.',
   },
+  bilgi: {
+    baslik: 'Ma ogayd tan?',
+    neDemek: '“{soz}” maxay ka dhigan tahay?',
+    cevap: 'Arag jawaabta',
+    ayet: 'Aayad',
+    bilgi: 'Aqoon',
+    ikisi: 'Labadaba',
+    sirayla: 'Isdhaafsi',
+  },
   ayar: {
     widgetEkleyin: 'Ku dar wijit shaashaddaada hore',
     widgetEkleyinAciklama: 'Si dheer u taabo meel bannaan oo shaashadda hore ah, "Widgets", Namaz Akışı, Aayadda maanta',
@@ -115,8 +124,7 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     yenilenir: 'Si otomaatig ah u beddel',
     birKezKurulur: 'Fur "Shortcuts"',
     digerleri: 'Wijitka · Meesha',
-    widgetGorunur: 'Aayadda maanta',
-    siklikBaslik: 'Inta jeer ee aayaddu isbeddesho',
+    siklikBaslik: 'Inta jeer ee ay isbeddesho',
     saatBasi: '1 saac',
     arayla: '{sure}',
     siradaki: 'Xiga: {an}',

@@ -69,7 +69,7 @@ export const PanelDugmesi: React.FC<{ ikon: string; metin: string; onPress: () =
 };
 
 /** İkonlu satır; `onPress` yoksa yalnız bilgi verir. */
-export const PanelSatiri: React.FC<{ ikon: string; baslik: string; ozet: string; sagIkon?: string; onPress?: () => void; testID?: string }> = ({ ikon, baslik, ozet, sagIkon, onPress, testID }) => {
+export const PanelSatiri: React.FC<{ ikon: string; baslik: string; ozet?: string; sagIkon?: string; onPress?: () => void; testID?: string }> = ({ ikon, baslik, ozet, sagIkon, onPress, testID }) => {
   const renkler = useRenkler();
   return (
     <TouchableOpacity
@@ -83,7 +83,7 @@ export const PanelSatiri: React.FC<{ ikon: string; baslik: string; ozet: string;
       <IkonCipi ikon={ikon} />
       <View style={{ flex: 1, marginStart: 14 }}>
         <Text style={{ fontSize: 16, fontWeight: '600', color: renkler.metin }}>{baslik}</Text>
-        <Text style={{ marginTop: 2, fontSize: 14, color: renkler.metinIkincil }}>{ozet}</Text>
+        {ozet ? <Text style={{ marginTop: 2, fontSize: 14, color: renkler.metinIkincil }}>{ozet}</Text> : null}
       </View>
       {onPress && sagIkon ? <YonluIkon name={sagIkon} size={15} color={renkler.birincil} style={{ marginStart: 10 }} /> : null}
     </TouchableOpacity>

@@ -30,6 +30,15 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     iosNot:
       'วิดเจ็ตเปลี่ยนเองโดยอัตโนมัติ หากต้องการให้วอลเปเปอร์เปลี่ยนระหว่างวันด้วย คุณสามารถเพิ่มการทำงานอัตโนมัติในคำสั่งลัดตามเวลาที่ต้องการได้',
   },
+  bilgi: {
+    baslik: 'ทราบหรือไม่',
+    neDemek: '“{soz}” แปลว่าอะไร',
+    cevap: 'ดูคำตอบ',
+    ayet: 'อายะฮ์',
+    bilgi: 'เกร็ดความรู้',
+    ikisi: 'ทั้งสอง',
+    sirayla: 'สลับกัน',
+  },
   ayar: {
     widgetEkleyin: 'เพิ่มวิดเจ็ตลงในหน้าจอหลัก',
     widgetEkleyinAciklama: 'แตะค้างที่พื้นที่ว่างบนหน้าจอหลัก วิดเจ็ต, Namaz Akışı, อายะฮ์ประจำวัน',
@@ -114,8 +123,7 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     yenilenir: 'อัปเดตอัตโนมัติ',
     birKezKurulur: 'ตั้งค่าเพียงครั้งเดียว',
     digerleri: 'วิดเจ็ตและอื่นๆ',
-    widgetGorunur: 'เห็นได้โดยไม่ต้องเปิดแอป',
-    siklikBaslik: 'อายะฮ์เปลี่ยนบ่อยแค่ไหน',
+    siklikBaslik: 'เปลี่ยนบ่อยแค่ไหน',
     saatBasi: 'ทุกชั่วโมง',
     arayla: 'ทุก {sure}',
     siradaki: 'ถัดไป: {an}',

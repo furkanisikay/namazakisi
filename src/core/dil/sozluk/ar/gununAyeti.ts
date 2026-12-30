@@ -35,6 +35,15 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     iosNot:
       'تتغير الأداة تلقائيًا. ولتغيير خلفية الشاشة خلال اليوم أيضًا، يمكن إضافة أتمتة أخرى في تطبيق الاختصارات في الأوقات المطلوبة.',
   },
+  bilgi: {
+    baslik: 'هل كنت تعلم؟',
+    neDemek: 'ما معنى «{soz}»؟',
+    cevap: 'عرض الجواب',
+    ayet: 'آية',
+    bilgi: 'معلومة',
+    ikisi: 'كلتاهما',
+    sirayla: 'بالتناوب',
+  },
   ayar: {
     widgetEkleyin: 'إضافة أداة إلى الشاشة الرئيسية',
     widgetEkleyinAciklama: 'ضغطة مطوّلة على مكان فارغ في الشاشة الرئيسية، ثم الأدوات، ثم Namaz Akışı، ثم آية اليوم',
@@ -119,8 +128,7 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     yenilenir: 'يتم التحديث تلقائيًا',
     birKezKurulur: 'يُعدّ مرة واحدة فقط',
     digerleri: 'الويدجت والمزيد',
-    widgetGorunur: 'تظهر دون فتح التطبيق',
-    siklikBaslik: 'معدل تغيّر الآية',
+    siklikBaslik: 'معدل التغيّر',
     saatBasi: 'كل ساعة',
     arayla: 'كل {sure}',
     siradaki: 'التالي: {an}',

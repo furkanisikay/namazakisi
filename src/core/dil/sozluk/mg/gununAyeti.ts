@@ -30,6 +30,15 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     iosNot:
       'Miova ho azy ny widget. Raha tianao hiova mandritra ny andro koa ny sary ambadika, afaka manampy fanao mandeha ho azy hafa ao amin\'ny Shortcuts ianao amin\'ny ora tianao.',
   },
+  bilgi: {
+    baslik: 'Fantatrao ve izany?',
+    neDemek: 'Inona no dikan’ny « {soz} »?',
+    cevap: 'Hijery ny valiny',
+    ayet: 'Andininy',
+    bilgi: 'Fahalalana',
+    ikisi: 'Izy roa',
+    sirayla: 'Mifandimby',
+  },
   ayar: {
     widgetEkleyin: "Ampio widget eo amin'ny efijery fandraisana",
     widgetEkleyinAciklama: "Tsindrio ela ny toerana malalaka eo amin'ny efijery fandraisana, Widget, Namaz Akışı, Andininy anio",
@@ -115,8 +124,7 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     yenilenir: 'Mavao ho azy',
     birKezKurulur: 'Indray mandeha ihany no mametraka azy',
     digerleri: 'Widget sy ny maro hafa',
-    widgetGorunur: 'Hita nefa tsy manokatra ny fampiharana',
-    siklikBaslik: 'Impiry no miova ny andininy',
+    siklikBaslik: 'Impiry no miova',
     saatBasi: "Isan'ora",
     arayla: '{sure}',
     siradaki: 'Manaraka: {an}',
