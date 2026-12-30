@@ -84,7 +84,7 @@
     "version": "0.95.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
-    "userInterfaceStyle": "light",
+    "userInterfaceStyle": "automatic",
     "scheme": "namazakisi",
     "ios": {
       "supportsTablet": true,
@@ -92,6 +92,7 @@
       "infoPlist": {
         "CFBundleDisplayName": "Namaz Akışı",
         "UIDesignRequiresCompatibility": true,
+        "RCTAsyncStorageExcludeFromBackup": false,
         "UIApplicationShortcutItems": [
           {
             "UIApplicationShortcutItemType": "com.furkanisikay.namazakisi.kildim",

@@ -24,12 +24,13 @@
  *
  * Native cagri asla UI'i dusurmemeli -> hata yutulup loglanir.
  */
-import { planlaAnons } from '../../../modules/expo-countdown-notification/src';
+import { iptalEtAnons, planlaAnons } from '../../../modules/expo-countdown-notification/src';
 import {
     anonsModuluVarMi,
     anonsuKonus,
     anonsuSustur,
 } from '../../../modules/expo-muhafiz-anons/src';
+import { icerikSesKipiniKur, konusmaSuruyorMu } from '../../core/feedback/sesKipi';
 import { Logger } from '../../core/utils/Logger';
 import { bildirimSesiGerekliMi, sesliAnonsGerekliMi } from '../../core/muhafiz/motorAdaptoru';
 import { onizlemedeCalinirMi } from '../../core/muhafiz/sesKimligi';
@@ -55,6 +56,31 @@ export const ONIZLEME_GECIKMESI_MS = 900;
  */
 export const BILDIRIM_SONRASI_ANONS_GECIKMESI_MS = 400;
 
+/** Suren onizlemenin numarasi; ekran kapaninca artar, bekleyen okuma devam etmez. */
+let tur = 0;
+/** Yalniz bu servisin baslattigi okuma susturulur (baska yuzeyin okumasina dokunulmaz). */
+let okumaBasladi = false;
+let zamanlayici: ReturnType<typeof setTimeout> | null = null;
+
+/** "Dinle"yi bitirir: calan ses, bekleyen ve suren sesli okuma. Ekran kapanirken cagrilir. */
+export function onizlemeyiBitir(): void {
+    tur++;
+    OnizlemeSesServisi.temizle();
+    if (!okumaBasladi) return;
+    okumaBasladi = false;
+    if (zamanlayici) clearTimeout(zamanlayici);
+    zamanlayici = null;
+    if (anonsModuluVarMi()) {
+        void anonsuSustur();
+        return;
+    }
+    try {
+        iptalEtAnons(ONIZLEME_ANONS_ID);
+    } catch (error) {
+        Logger.error('AnonsOnizleme', 'Onizleme anonsu iptal edilemedi:', error);
+    }
+}
+
 /**
  * Verilen (yer tutuculari COZULMUS) metni kisa bir gecikmeyle okutur.
  * Bos metin sessizce yok sayilir.
@@ -64,6 +90,7 @@ export function anonsuOnizle(
     gecikmeMs: number = ONIZLEME_GECIKMESI_MS
 ): void {
     if (!cozulmusMetin || cozulmusMetin.trim().length === 0) return;
+    okumaBasladi = true;
 
     // iOS (cihaz-ici anons modulu var): uygulama on plandayken dogrudan konusulur.
     // Ayni `AVSpeechSynthesizer` sesi bildirim klibini de uretir → kullanici
@@ -72,7 +99,10 @@ export function anonsuOnizle(
     // yoktur, Android testleri sessizce bu dala kaymaz.
     if (anonsModuluVarMi()) {
         void anonsuSustur();
-        setTimeout(() => {
+        if (zamanlayici) clearTimeout(zamanlayici);
+        zamanlayici = setTimeout(() => {
+            // Beklenmez: iki cagri ayni native kuyrukta sirayla kosar.
+            void icerikSesKipiniKur(konusmaSuruyorMu(cozulmusMetin));
             void anonsuKonus(cozulmusMetin.trim());
         }, gecikmeMs);
         return;
@@ -129,6 +159,7 @@ export async function adimiOnizle({
     // Ayni dosyadaki `anonsuOnizle` zaten ayni savunmayi yapiyor (satir 59).
     const anonsVar = sesliAnonsGerekliMi(kanallar) && !!cozulmusMetin?.trim();
 
+    const benimTurum = tur;
     if (bildirimVar) {
         // Servis kendi hatalarini yutar, reddetmez.
         await OnizlemeSesServisi.bildirimSesiniCal(bildirimSesi);
@@ -138,6 +169,7 @@ export async function adimiOnizle({
 
     if (bildirimVar) {
         await OnizlemeSesServisi.bitisiniBekle(bildirimSesi);
+        if (benimTurum !== tur) return;
         anonsuOnizle(cozulmusMetin, BILDIRIM_SONRASI_ANONS_GECIKMESI_MS);
         return;
     }

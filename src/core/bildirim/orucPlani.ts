@@ -84,7 +84,7 @@ export function orucPlaniOlustur(
         const imsak = aktifPrayerTimes(coordinates, ISOTarihiDateNesnesiNeCevir(iso)).fajr;
         for (const [sira, uyari] of adimPlani.entries()) {
             const zaman = new Date(imsak.getTime() - uyari.kalanDk * 60000);
-            if (zaman.getTime() <= simdi.getTime()) continue;
+            if (!(zaman.getTime() > simdi.getTime())) continue; // NaN (kutup dairesi) da elenir
             const ilkMi = sira === 0;
             plan.push({
                 id: ilkMi ? orucKimlikOneki(iso) : `${orucKimlikOneki(iso)}_${uyari.kalanDk}`,

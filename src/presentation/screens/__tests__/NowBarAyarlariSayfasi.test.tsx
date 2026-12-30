@@ -237,11 +237,11 @@ describe('NowBarAyarlariSayfasi — iOS canlı etkinlik (#295)', () => {
     const ekran = await kur();
     expect(ekran.getByText('Canlı etkinlikler açık')).toBeTruthy();
     expect(ekran.getByTestId('now-bar-politika').props.children).toContain(
-      'Canlı etkinlik yalnız uygulama açıkken başlatılabilir'
+      'Geri sayım uygulamayı açtığınızda başlar'
     );
     expect(ekran.getByTestId('now-bar-politika').props.children).toContain('en fazla 8 saat');
     // Uzun pencere kesilmez, geç başlar (`iosGorunurBaslangic`) — ekran bunu söyler.
-    expect(ekran.getByTestId('now-bar-politika').props.children).toContain('bitişten 8 saat önce başlar');
+    expect(ekran.getByTestId('now-bar-politika').props.children).toContain('daha uzunsa bitişten 8 saat önce başlar');
     expect(mockCanliDurumu).not.toHaveBeenCalled();
   });
 

@@ -145,6 +145,12 @@ Namaz kayıtlarınız, kaza defteriniz, seriniz, rozetleriniz ve tüm ayarların
 telefonunuzun kendi depolama alanında tutulur. Uygulamayı silmeniz bu verileri de
 siler.
 
+**iPhone yedeği:** iPhone'unuzu iCloud'a ya da bilgisayarınıza yedekliyorsanız
+uygulamadaki kayıtlarınız ve ayarlarınız da (seçtiğiniz konum dahil) bu yedeğe
+girer; telefon değiştirince geri gelirler. Yedek sizin Apple hesabınızda ya da
+bilgisayarınızda durur, geliştirici göremez. İstemiyorsanız iPhone'unuzun iCloud
+yedekleme ayarlarından Namaz Akışı'nı kapatabilirsiniz.
+
 **Yedekleme:** Verilerinizi bir yedek dosyasına aktarıp başka bir cihaza
 taşıyabilirsiniz. Bu dosya siz nereye kaydederseniz oraya gider; uygulama onu
 hiçbir yere yüklemez. Dosya bozulmaya karşı korunur ancak parola içermez ve

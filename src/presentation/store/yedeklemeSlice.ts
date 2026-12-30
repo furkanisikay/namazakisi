@@ -12,7 +12,7 @@
 
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 import { metin } from '../../core/dil/aktifDil';
-import { YedekPayload, KategoriSecimleri, GunlukNamazlar } from '../../core/types';
+import { YedekPayload, KategoriSecimleri } from '../../core/types';
 import { DEPOLAMA_ANAHTARLARI } from '../../core/constants/UygulamaSabitleri';
 import { Depolama } from '../../data/local/Depolama';
 import { mevcutVeriyiTopla, planiDiskeYaz } from '../../domain/services/YedeklemeServisi';
@@ -88,7 +88,7 @@ export const iceAktarmayiUygula = createAsyncThunk(
     // 1) Planı diske yaz (anahtar-bazlı atomik Depolama; lost-update korumalı) ve
     // 2) göç bayrağını set et — açılış göçü içe-aktarılan günleri EZMESİN (spec §11).
     // Ortak disk adımı: cihazlar arası eşitlemenin arka plan yolu da buradan geçer.
-    await planiDiskeYaz(plan);
+    await planiDiskeYaz(plan, { gelen: arg.payload, secimler: arg.secimler });
     if (arg.seriyiOnar) await Depolama.sil(DEPOLAMA_ANAHTARLARI.SERI_ONARILDI);
 
     // 3) Store'u KRİTİK SIRAYLA tazele (spec §10).
@@ -118,15 +118,15 @@ export const iceAktarmayiUygula = createAsyncThunk(
       dispatch(seferilikYukle({ zorla: true })),
       dispatch(takvimAyarlariniYukle()),
     ]);
-    await dispatch(namazlariYukle({ tarih: bugunuAl() }));
+    // Ekranda açık olan gün yüklenir: takvim gününü yüklemek, yatsı sürerken (namaz günü dün)
+    // ya da geçmiş güne bakılırken ekranı başka güne kaydırırdı.
+    const acikGun = (getState() as { namaz?: { mevcutTarih?: string } }).namaz?.mevcutTarih;
+    await dispatch(namazlariYukle({ tarih: acikGun ?? bugunuAl() }));
     await dispatch(seriVerileriniYukle());
 
     // reconcile SIRALI (paralel DEĞİL — AGENTS.md tek-yazıcı/yarış kuralı):
-    // seriKontrolet bugünün namazlarını ister; namazlariYukle ile tazelenen state'ten al.
-    const bugunNamazlar =
-      ((getState() as { namaz?: { gunlukNamazlar: GunlukNamazlar | null } }).namaz
-        ?.gunlukNamazlar) ?? null;
-    await dispatch(seriKontrolet({ bugunNamazlar }));
+    // Açık gün aktif gün olmayabilir → seriKontrolet aktif günün kaydını diskten kendisi okur.
+    await dispatch(seriKontrolet({}));
     await dispatch(puanlamayiYenidenHesapla({ sessiz: true }));
 
     await dispatch(kazaVerileriniYukle());

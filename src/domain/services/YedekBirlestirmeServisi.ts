@@ -206,6 +206,8 @@ const birlestirKilinanVakitler = (
 const rozetleriBirlestir = (mevcut: unknown, gelen: unknown): unknown[] =>
   rozetleriTekillestir([...(Array.isArray(mevcut) ? mevcut : []), ...(Array.isArray(gelen) ? gelen : [])]);
 
+const ayniMi = (a: unknown, b: unknown): boolean => JSON.stringify(a) === JSON.stringify(b);
+
 /** Etkilenen namaz günlerini ve kılınan vakitleri plana ekler. */
 const namazPlaniEkle = (
   plan: YazimPlani,
@@ -225,12 +227,15 @@ const namazPlaniEkle = (
   );
 
   // Yalnız ETKİLENEN (gelenden değişen/eklenen) tarihleri plana koy.
+  // Birleşim cihazdakinin aynısıysa yazacak bir şey yoktur.
   for (const tarih of Object.keys(gelen.namazGunleri)) {
     if (strateji === 'eksikleriEkle' && tarih in mevcut.namazGunleri) continue;
+    if (ayniMi(birlesikGunler[tarih], mevcut.namazGunleri[tarih])) continue;
     plan[`${DEPOLAMA_ANAHTARLARI.NAMAZ_GUN_ONEK}${tarih}`] = birlesikGunler[tarih];
   }
   for (const tarih of Object.keys(gelen.kilinanVakitler)) {
     if (strateji === 'eksikleriEkle' && tarih in mevcut.kilinanVakitler) continue;
+    if (ayniMi(birlesikKilinan[tarih], mevcut.kilinanVakitler[tarih])) continue;
     plan[`${KILINAN_VAKIT_ONEK}${tarih}`] = birlesikKilinan[tarih];
   }
 };
@@ -301,6 +306,18 @@ const puanPlaniEkle = (
   plan[DEPOLAMA_ANAHTARLARI.TOPARLANMA_SAYISI] = gelen.istatistik.toparlanma;
 };
 
+/** Günlük kaza sayılarında gün başına büyük olan kalır. */
+const tempoBirlestir = (
+  mevcut: Record<string, number> | null | undefined,
+  gelen: Record<string, number> | null | undefined
+): Record<string, number> => {
+  const sonuc: Record<string, number> = { ...mevcut };
+  for (const [tarih, sayi] of Object.entries(gelen ?? {})) {
+    sonuc[tarih] = Math.max(sonuc[tarih] ?? 0, sayi);
+  }
+  return sonuc;
+};
+
 /** Göç/eski yedek bağlamı (testte sabitlenir). */
 export interface BirlestirmeBaglami {
   zaman: string;
@@ -368,11 +385,7 @@ const kazaPlaniEkle = (
     plan[DEPOLAMA_ANAHTARLARI.KAZA_TEMPO_GECMIS] = gelen.kazaTempo;
     return;
   }
-  const birlesikTempo: Record<string, number> = { ...mevcut.kazaTempo };
-  for (const tarih of Object.keys(gelen.kazaTempo ?? {})) {
-    birlesikTempo[tarih] = Math.max(birlesikTempo[tarih] ?? 0, gelen.kazaTempo[tarih]);
-  }
-  plan[DEPOLAMA_ANAHTARLARI.KAZA_TEMPO_GECMIS] = birlesikTempo;
+  plan[DEPOLAMA_ANAHTARLARI.KAZA_TEMPO_GECMIS] = tempoBirlestir(mevcut.kazaTempo, gelen.kazaTempo);
 };
 
 /** Ayarlar kategorisini plana ekler (yalnız uzerineYaz yazar; akilli/eksikleriEkle dokunmaz). */
@@ -427,4 +440,40 @@ export const birlestirmePlaniOlustur = (
   kazaPlaniEkle(plan, secimler.kaza, mevcut, gelen, baglam);
   ayarPlaniEkle(plan, secimler.ayarlar, mevcut, gelen);
   return plan;
+};
+
+/**
+ * Plandaki bir anahtarın YAZMA ANINDAKİ birleştiricisi: diskteki güncel kaydı gelenle
+ * plandaki kuralın aynısıyla birleştirir. Plan toplanırken okunan görüntü, yazılana kadar
+ * eskiyebilir (o arada bildirimden "Kıldım"); plandaki değeri düz yazmak o işareti silerdi.
+ * Kullanıcının "üzerine yaz" seçimi ve birleştirme kuralı olmayan anahtarlar `null` döner.
+ */
+export const yazimAniBirlestiricisi = (
+  anahtar: string,
+  gelen: YedekPayload,
+  secimler: KategoriSecimleri
+): ((mevcut: unknown) => unknown) | null => {
+  if (secimler.namaz !== 'uzerineYaz') {
+    if (anahtar.startsWith(DEPOLAMA_ANAHTARLARI.NAMAZ_GUN_ONEK)) {
+      const t = anahtar.slice(DEPOLAMA_ANAHTARLARI.NAMAZ_GUN_ONEK.length);
+      if (!(t in gelen.namazGunleri)) return null;
+      return (m) =>
+        birlestirNamazGunleri(secimler.namaz, m ? { [t]: m as GunNamazHaritasi } : {}, { [t]: gelen.namazGunleri[t] })[t];
+    }
+    if (anahtar.startsWith(KILINAN_VAKIT_ONEK)) {
+      const t = anahtar.slice(KILINAN_VAKIT_ONEK.length);
+      if (!(t in gelen.kilinanVakitler)) return null;
+      return (m) =>
+        birlestirKilinanVakitler(secimler.namaz, m ? { [t]: m as string[] } : {}, { [t]: gelen.kilinanVakitler[t] })[t];
+    }
+  }
+  if (secimler.puan === 'akilli') {
+    if (anahtar === DEPOLAMA_ANAHTARLARI.BONUS_PUAN) return (m) => Math.max(sayiAl(m), sayiAl(gelen.bonusPuan));
+    if (anahtar === DEPOLAMA_ANAHTARLARI.ROZET_VERILERI) return (m) => rozetleriBirlestir(m, gelen.rozetler);
+    if (anahtar === DEPOLAMA_ANAHTARLARI.SERI_DURUMU) return (m) => seriBirlestir(m, gelen.seri) ?? m;
+  }
+  if (secimler.kaza === 'akilli' && anahtar === DEPOLAMA_ANAHTARLARI.KAZA_TEMPO_GECMIS) {
+    return (m) => tempoBirlestir(m as Record<string, number> | null, gelen.kazaTempo);
+  }
+  return null;
 };

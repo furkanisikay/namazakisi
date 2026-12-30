@@ -11,7 +11,7 @@ jest.mock('@expo/vector-icons/FontAwesome5', () => {
 });
 jest.mock('../../../../core/theme', () => ({ useRenkler: () => ({}) }));
 jest.mock('../../../../domain/services/CihazDurumOkuyucu', () => ({ surumuOku: () => 34 }));
-jest.mock('../../../../domain/services/AnonsOnizlemeServisi', () => ({ adimiOnizle: jest.fn() }));
+jest.mock('../../../../domain/services/AnonsOnizlemeServisi', () => ({ adimiOnizle: jest.fn(), onizlemeyiBitir: jest.fn() }));
 jest.mock('../../ortak/DurumSatiri', () => {
     const { Text } = require('react-native');
     return { DurumSatiri: ({ durum }: { durum: { metin: string } }) => <Text>{durum.metin}</Text> };

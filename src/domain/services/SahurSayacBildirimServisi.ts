@@ -62,7 +62,11 @@ export class SahurSayacBildirimServisi extends SayacBildirimTemeli {
   /**
    * Servisi yapılandır ve bildirimleri planla
    */
-  public async yapilandirVePlanla(ayarlar: SahurSayacAyarlari): Promise<void> {
+  public yapilandirVePlanla(ayarlar: SahurSayacAyarlari): Promise<void> {
+    return this.sirala(() => this.planla(ayarlar));
+  }
+
+  private async planla(ayarlar: SahurSayacAyarlari): Promise<void> {
     this.ayarlar = ayarlar;
 
     // Önce tüm sahur sayaç bildirimlerini temizle
@@ -131,8 +135,12 @@ export class SahurSayacBildirimServisi extends SayacBildirimTemeli {
           ]
         : []
     );
-    // iOS (#249): bildirim kurulmaz ama pencere canlı etkinlik için planlayıcıya bildirilir.
-    if (Platform.OS !== 'android') return;
+    // iOS (#249): sayaç canlı etkinliktir, yalnız "imsak girdi" bildirimi kurulur.
+    // Geçmiş vakit yeniden çaldırılmaz: her tur aynı kimliği yeniden gösterirdi.
+    if (Platform.OS !== 'android') {
+      if (simdi < hedefImsak) await this.vakitGirdiBildirimiPlanla(vakitGirdiId, hedefImsak.getTime());
+      return;
+    }
 
     if (simdi.getTime() < imsakBugun.getTime()) {
       // Gece yarisini gecmisiz, imsak (sahur) vaktine dogru ilerliyoruz

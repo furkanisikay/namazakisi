@@ -13,6 +13,7 @@ import type { NativeStackNavigationProp, NativeStackNavigationOptions } from '@r
 import { Dimensions, Platform, Text, StyleSheet, View, useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import FontAwesome5 from '@expo/vector-icons/FontAwesome5';
+import { loadAsync } from 'expo-font';
 import { KenarGezinme } from '../presentation/components/gezinme/KenarGezinme';
 import {
   SEKME_ETIKETI_STILI,
@@ -21,70 +22,15 @@ import {
 } from '../presentation/components/gezinme/SigdirilanEtiketler';
 import { gezinmeTuruSec } from '../core/utils/ekranSinifi';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import {
-  AnaSayfa,
-  IlerlemeSayfasi,
-  AyarlarSayfasi,
-  MuhafizAyarlariSayfasi,
-  GorunumAyarlariSayfasi,
-  HatirlatmalarSayfasi,
-  VakitGirinceSayfasi,
-  CumaHatirlatmaSayfasi,
-  OrucSayfasi,
-  CamiyeGitSayfasi,
-  YatisHatirlatmaSayfasi,
-  TakvimCakismaSayfasi,
-  GunSonuSayfasi,
-  OzelGunSayfasi,
-  NamazVakitleriSayfasi,
-  SaatVeWidgetSayfasi,
-  GununAyetiSayfasi,
-  GununAyetiAyarlariSayfasi,
-  AyetPaylasSayfasi,
-  CumaHutbesiSayfasi,
-  HutbeMetniSayfasi,
-  DuvarDuzenleyiciSayfasi,
-  YardimSayfasi,
-  CamilerimSayfasi,
-  SeriHedefAyarlariSayfasi,
-  HakkindaSayfasi,
-  KonumAyarlariSayfasi,
-  KibleSayfasi,
-  NafileAyarlariSayfasi,
-  NowBarAyarlariSayfasi,
-  NamazdaSessizSayfasi,
-  NamazdaSessizIosSayfasi,
-  SaatAyarlariSayfasi,
-  TelevizyonSayfasi,
-  CihazlarimSayfasi,
-  CihazEkleSayfasi,
-  KildimUygulamalariSayfasi,
-  OtomasyonRehberiSayfasi,
-  DebugLogsSayfasi,
-  KazaDefteriSayfasi,
-  KazaGecmisiSayfasi,
-  KazaOtomatikAyarSayfasi,
-  KazaTemizlikSayfasi,
-  KazaYenidenHesaplaSayfasi,
-  KurulumSihirbaziSayfasi,
-  TakvimAyarlariSayfasi,
-  SeferilikAyarlariSayfasi,
-  HesapYontemiSayfasi,
-  NamazRehberiSayfasi,
-  NelerYeniSayfasi,
-  YedeklemeSayfasi,
-  IceAktarmaSihirbaziSayfasi,
-  EsitlemeSayfasi,
-  TaniGeriBildirimSayfasi,
-} from '../presentation/screens';
+import { ekranYukle } from '../presentation/screens';
 import type { AyarlarEkranAdi, AyarlarStackParamList } from './ayarlarEkranlari';
-import { DilAyarlariSayfasi } from '../presentation/screens/DilAyarlariSayfasi';
 import { KAZA_EKRAN_BASLIKLARI, type KazaStackParamList } from './kazaEkranlari';
 import { DEPOLAMA_ANAHTARLARI } from '../core/constants/UygulamaSabitleri';
 import { useRenkler } from '../core/theme';
 import { canli, metin } from '../core/dil/aktifDil';
 import type { Sozluk } from '../core/dil/sozluk/tr';
 import { useMetin } from '../presentation/hooks/useMetin';
+import { etkilesimSonrasi } from '../presentation/components/ortak/etkilesimSonrasi';
 import { useAppDispatch, useAppSelector } from '../presentation/store/hooks';
 import { useEvEkraniAyari } from '../presentation/hooks/useEvEkraniAyari';
 import { EvEkraniPanosu } from '../presentation/components/evEkrani/EvEkraniPanosu';
@@ -124,6 +70,9 @@ export type RootStackParamList = {
 /** Navigation prop type for screens inside root stack. */
 export type RootNavigationProp = NativeStackNavigationProp<RootStackParamList>;
 
+// İkon yazı tipi yükleme ekranı dururken iner; yoksa her ikon önce boş çizilip sonra belirir.
+loadAsync(FontAwesome5.font).catch(() => undefined);
+
 const Tab = createBottomTabNavigator();
 const Stack = createNativeStackNavigator<AyarlarStackParamList>();
 const RootStack = createNativeStackNavigator<RootStackParamList>();
@@ -143,7 +92,7 @@ type EkranBasliklari = Sozluk['genel']['ekranlar'];
 const AYARLAR_EKRAN_TANIMLARI: Record<
   AyarlarEkranAdi,
   {
-    component: React.ComponentType;
+    getComponent: () => React.ComponentType;
     options?: NativeStackNavigationOptions;
     /** Başlık etkin dilin sözlüğünden (dil değişince `AyarlarStack` yeniden çizer). */
     baslik?: (e: EkranBasliklari) => string;
@@ -151,67 +100,67 @@ const AYARLAR_EKRAN_TANIMLARI: Record<
 > = {
   // `title` baslik icin degil (header gizli): iOS geri dugmesinin erisilebilirlik
   // etiketi ve uzun basista acilan gecmis menusu onceki ekranin basligini okur.
-  AyarlarAna: { component: AyarlarSayfasi, options: { headerShown: false }, baslik: (e) => e.AyarlarAna },
+  AyarlarAna: { getComponent: ekranYukle.AyarlarSayfasi, options: { headerShown: false }, baslik: (e) => e.AyarlarAna },
   // Sade tasarım (Dalga 3): tek Hatırlatmalar sayfası + ayrıntıları.
-  Hatirlatmalar: { component: HatirlatmalarSayfasi, baslik: (e) => e.Hatirlatmalar },
-  VakitGirinceAyarlari: { component: VakitGirinceSayfasi, baslik: (e) => e.VakitGirinceAyarlari },
-  CumaHatirlatmaAyarlari: { component: CumaHatirlatmaSayfasi, baslik: (e) => e.CumaHatirlatmaAyarlari },
-  OrucAyarlari: { component: OrucSayfasi, baslik: () => metin().oruc.baslik },
-  CamiyeGitAyarlari: { component: CamiyeGitSayfasi, baslik: (e) => e.CamiyeGitAyarlari },
-  YatisHatirlatmaAyarlari: { component: YatisHatirlatmaSayfasi, baslik: (e) => e.YatisHatirlatmaAyarlari },
-  TakvimCakismaAyarlari: { component: TakvimCakismaSayfasi, baslik: (e) => e.TakvimCakismaAyarlari },
-  GunSonuAyarlari: { component: GunSonuSayfasi, baslik: (e) => e.GunSonuAyarlari },
-  OzelGunAyarlari: { component: OzelGunSayfasi, baslik: (e) => e.OzelGunAyarlari },
-  NamazVakitleriAyarlari: { component: NamazVakitleriSayfasi, baslik: (e) => e.NamazVakitleriAyarlari },
-  SaatVeWidgetAyarlari: { component: SaatVeWidgetSayfasi, baslik: (e) => e.SaatVeWidgetAyarlari },
-  GununAyeti: { component: GununAyetiSayfasi, baslik: (e) => e.GununAyeti },
-  GununAyetiAyarlari: { component: GununAyetiAyarlariSayfasi, baslik: (e) => e.GununAyetiAyarlari },
-  AyetPaylas: { component: AyetPaylasSayfasi, baslik: () => metin().gununAyeti.sayfa.gorselPaylasin },
+  Hatirlatmalar: { getComponent: ekranYukle.HatirlatmalarSayfasi, baslik: (e) => e.Hatirlatmalar },
+  VakitGirinceAyarlari: { getComponent: ekranYukle.VakitGirinceSayfasi, baslik: (e) => e.VakitGirinceAyarlari },
+  CumaHatirlatmaAyarlari: { getComponent: ekranYukle.CumaHatirlatmaSayfasi, baslik: (e) => e.CumaHatirlatmaAyarlari },
+  OrucAyarlari: { getComponent: ekranYukle.OrucSayfasi, baslik: () => metin().oruc.baslik },
+  CamiyeGitAyarlari: { getComponent: ekranYukle.CamiyeGitSayfasi, baslik: (e) => e.CamiyeGitAyarlari },
+  YatisHatirlatmaAyarlari: { getComponent: ekranYukle.YatisHatirlatmaSayfasi, baslik: (e) => e.YatisHatirlatmaAyarlari },
+  TakvimCakismaAyarlari: { getComponent: ekranYukle.TakvimCakismaSayfasi, baslik: (e) => e.TakvimCakismaAyarlari },
+  GunSonuAyarlari: { getComponent: ekranYukle.GunSonuSayfasi, baslik: (e) => e.GunSonuAyarlari },
+  OzelGunAyarlari: { getComponent: ekranYukle.OzelGunSayfasi, baslik: (e) => e.OzelGunAyarlari },
+  NamazVakitleriAyarlari: { getComponent: ekranYukle.NamazVakitleriSayfasi, baslik: (e) => e.NamazVakitleriAyarlari },
+  SaatVeWidgetAyarlari: { getComponent: ekranYukle.SaatVeWidgetSayfasi, baslik: (e) => e.SaatVeWidgetAyarlari },
+  GununAyeti: { getComponent: ekranYukle.GununAyetiSayfasi, baslik: (e) => e.GununAyeti },
+  GununAyetiAyarlari: { getComponent: ekranYukle.GununAyetiAyarlariSayfasi, baslik: (e) => e.GununAyetiAyarlari },
+  AyetPaylas: { getComponent: ekranYukle.AyetPaylasSayfasi, baslik: () => metin().gununAyeti.sayfa.gorselPaylasin },
   // Duvar kâğıdı düzenleyicisi kendi üst çubuğunu taşır (Vazgeçin / Uygulayın); kaydırma
   // hareketi yazıyı taşıdığı için iOS'ta kenardan geri kaydırma kapalı.
-  DuvarDuzenleyici: { component: DuvarDuzenleyiciSayfasi, options: { headerShown: false, gestureEnabled: false } },
-  CumaHutbesi: { component: CumaHutbesiSayfasi, options: { headerShown: false } },
-  HutbeMetni: { component: HutbeMetniSayfasi, baslik: () => metin().hutbe.baslik },
-  NamazRehberi: { component: NamazRehberiSayfasi, baslik: () => metin().rehber.baslik },
-  Yardim: { component: YardimSayfasi, baslik: (e) => e.Yardim },
-  Camilerim: { component: CamilerimSayfasi, baslik: (e) => e.Camilerim },
-  KonumAyarlari: { component: KonumAyarlariSayfasi, baslik: (e) => e.KonumAyarlari },
-  GorünumAyarlari: { component: GorunumAyarlariSayfasi, baslik: (e) => e.GorunumAyarlari }, // dil-haric: kimlik (rota adı)
-  DilAyarlari: { component: DilAyarlariSayfasi, baslik: (e) => e.DilAyarlari },
+  DuvarDuzenleyici: { getComponent: ekranYukle.DuvarDuzenleyiciSayfasi, options: { headerShown: false, gestureEnabled: false } },
+  CumaHutbesi: { getComponent: ekranYukle.CumaHutbesiSayfasi, options: { headerShown: false } },
+  HutbeMetni: { getComponent: ekranYukle.HutbeMetniSayfasi, baslik: () => metin().hutbe.baslik },
+  NamazRehberi: { getComponent: ekranYukle.NamazRehberiSayfasi, baslik: () => metin().rehber.baslik },
+  Yardim: { getComponent: ekranYukle.YardimSayfasi, baslik: (e) => e.Yardim },
+  Camilerim: { getComponent: ekranYukle.CamilerimSayfasi, baslik: (e) => e.Camilerim },
+  KonumAyarlari: { getComponent: ekranYukle.KonumAyarlariSayfasi, baslik: (e) => e.KonumAyarlari },
+  GorünumAyarlari: { getComponent: ekranYukle.GorunumAyarlariSayfasi, baslik: (e) => e.GorunumAyarlari }, // dil-haric: kimlik (rota adı)
+  DilAyarlari: { getComponent: ekranYukle.DilAyarlariSayfasi, baslik: (e) => e.DilAyarlari },
   // Eski "Bildirimler" rotası (Neler Yeni, eski bağlantılar) Hatırlatmalar sayfasını açar.
-  BildirimAyarlari: { component: HatirlatmalarSayfasi, baslik: (e) => e.BildirimAyarlari },
-  SeriHedefAyarlari: { component: SeriHedefAyarlariSayfasi, baslik: (e) => e.SeriHedefAyarlari },
-  MuhafizAyarlari: { component: MuhafizAyarlariSayfasi, baslik: (e) => e.MuhafizAyarlari },
-  Hakkinda: { component: HakkindaSayfasi, baslik: (e) => e.Hakkinda },
-  NafileAyarlari: { component: NafileAyarlariSayfasi, baslik: (e) => e.NafileAyarlari },
+  BildirimAyarlari: { getComponent: ekranYukle.HatirlatmalarSayfasi, baslik: (e) => e.BildirimAyarlari },
+  SeriHedefAyarlari: { getComponent: ekranYukle.SeriHedefAyarlariSayfasi, baslik: (e) => e.SeriHedefAyarlari },
+  MuhafizAyarlari: { getComponent: ekranYukle.MuhafizAyarlariSayfasi, baslik: (e) => e.MuhafizAyarlari },
+  Hakkinda: { getComponent: ekranYukle.HakkindaSayfasi, baslik: (e) => e.Hakkinda },
+  NafileAyarlari: { getComponent: ekranYukle.NafileAyarlariSayfasi, baslik: (e) => e.NafileAyarlari },
   // iOS (#295): ayni secim canli etkinlik (Dinamik Ada / kilit ekrani) olarak calisir.
   NowBarAyarlari: {
-    component: NowBarAyarlariSayfasi,
+    getComponent: ekranYukle.NowBarAyarlariSayfasi,
     // Ad marka terimi DEĞİL (Now Bar yalnız Samsung'da); kök satırıyla aynı ad.
     baslik: (e) => (Platform.OS === 'ios' ? e.NowBarIos : e.NowBarAndroid),
   },
   // Camideyim + Namaz modu TEK sayfa ("Namazda sessiz"); iki eski rota da onu açar
   // (derin bağlantı `namazakisi://camideyim` ve saat W3 çalışmaya devam eder).
   // iPhone'da Camideyim modülü yok; aynı rota Odak + Kısayollar kurulum rehberini açar.
-  CamideyimAyarlari: { component: Platform.OS === 'ios' ? NamazdaSessizIosSayfasi : NamazdaSessizSayfasi, baslik: (e) => e.CamideyimAyarlari },
-  NamazModuAyarlari: { component: Platform.OS === 'ios' ? NamazdaSessizIosSayfasi : NamazdaSessizSayfasi, baslik: (e) => e.NamazModuAyarlari },
+  CamideyimAyarlari: { getComponent: Platform.OS === 'ios' ? ekranYukle.NamazdaSessizIosSayfasi : ekranYukle.NamazdaSessizSayfasi, baslik: (e) => e.CamideyimAyarlari },
+  NamazModuAyarlari: { getComponent: Platform.OS === 'ios' ? ekranYukle.NamazdaSessizIosSayfasi : ekranYukle.NamazdaSessizSayfasi, baslik: (e) => e.NamazModuAyarlari },
   // Wear OS saati ile iş bölümü (saat W3) — listede yalnız Android'de görünür.
-  SaatAyarlari: { component: SaatAyarlariSayfasi, baslik: (e) => e.SaatAyarlari },
-  Cihazlarim: { component: CihazlarimSayfasi, baslik: (e) => e.Cihazlarim },
-  CihazEkle: { component: CihazEkleSayfasi, baslik: (e) => e.CihazEkle },
+  SaatAyarlari: { getComponent: ekranYukle.SaatAyarlariSayfasi, baslik: (e) => e.SaatAyarlari },
+  Cihazlarim: { getComponent: ekranYukle.CihazlarimSayfasi, baslik: (e) => e.Cihazlarim },
+  CihazEkle: { getComponent: ekranYukle.CihazEkleSayfasi, baslik: (e) => e.CihazEkle },
   // TV ekranı "Ayarlar › Cihazlarım › TV ekleyin" der; başlık bu yolla birebir aynı kalmalı.
-  TelevizyonAyarlari: { component: TelevizyonSayfasi, baslik: (e) => e.TelevizyonAyarlari },
-  KildimUygulamalari: { component: KildimUygulamalariSayfasi, baslik: (e) => e.KildimUygulamalari },
-  OtomasyonRehberi: { component: OtomasyonRehberiSayfasi, baslik: (e) => e.OtomasyonRehberi },
-  DebugLogs: { component: DebugLogsSayfasi, baslik: (e) => e.DebugLogs },
-  TakvimAyarlari: { component: TakvimAyarlariSayfasi, baslik: (e) => e.TakvimAyarlari },
-  SeferilikAyarlari: { component: SeferilikAyarlariSayfasi, baslik: (e) => e.SeferilikAyarlari },
-  HesapYontemiAyarlari: { component: HesapYontemiSayfasi, baslik: (e) => e.HesapYontemiAyarlari },
-  NelerYeni: { component: NelerYeniSayfasi, baslik: (e) => e.NelerYeni },
-  YedeklemeAktarim: { component: YedeklemeSayfasi, baslik: (e) => e.YedeklemeAktarim },
-  IceAktarmaSihirbazi: { component: IceAktarmaSihirbaziSayfasi, options: { headerShown: false } },
-  EsitlemeAyarlari: { component: EsitlemeSayfasi, baslik: (e) => e.EsitlemeAyarlari },
-  TaniGeriBildirim: { component: TaniGeriBildirimSayfasi, baslik: (e) => e.TaniGeriBildirim },
+  TelevizyonAyarlari: { getComponent: ekranYukle.TelevizyonSayfasi, baslik: (e) => e.TelevizyonAyarlari },
+  KildimUygulamalari: { getComponent: ekranYukle.KildimUygulamalariSayfasi, baslik: (e) => e.KildimUygulamalari },
+  OtomasyonRehberi: { getComponent: ekranYukle.OtomasyonRehberiSayfasi, baslik: (e) => e.OtomasyonRehberi },
+  DebugLogs: { getComponent: ekranYukle.DebugLogsSayfasi, baslik: (e) => e.DebugLogs },
+  TakvimAyarlari: { getComponent: ekranYukle.TakvimAyarlariSayfasi, baslik: (e) => e.TakvimAyarlari },
+  SeferilikAyarlari: { getComponent: ekranYukle.SeferilikAyarlariSayfasi, baslik: (e) => e.SeferilikAyarlari },
+  HesapYontemiAyarlari: { getComponent: ekranYukle.HesapYontemiSayfasi, baslik: (e) => e.HesapYontemiAyarlari },
+  NelerYeni: { getComponent: ekranYukle.NelerYeniSayfasi, baslik: (e) => e.NelerYeni },
+  YedeklemeAktarim: { getComponent: ekranYukle.YedeklemeSayfasi, baslik: (e) => e.YedeklemeAktarim },
+  IceAktarmaSihirbazi: { getComponent: ekranYukle.IceAktarmaSihirbaziSayfasi, options: { headerShown: false } },
+  EsitlemeAyarlari: { getComponent: ekranYukle.EsitlemeSayfasi, baslik: (e) => e.EsitlemeAyarlari },
+  TaniGeriBildirim: { getComponent: ekranYukle.TaniGeriBildirimSayfasi, baslik: (e) => e.TaniGeriBildirim },
 };
 
 /**
@@ -227,8 +176,12 @@ const ayarEkraniYerlesimi = ({ children }: { children: React.ReactElement }) => 
 const ayarlarYerlesimi = anaAyrintiYerlesimiOlustur(
   {
     anaRota: 'AyarlarAna',
-    Ana: AyarlarSayfasi,
-    Varsayilan: HatirlatmalarSayfasi,
+    get Ana() {
+      return ekranYukle.AyarlarSayfasi();
+    },
+    get Varsayilan() {
+      return ekranYukle.HatirlatmalarSayfasi();
+    },
     varsayilanRota: 'Hatirlatmalar',
     // Etkin dilde okunur (getter + canlı görünüm); `AnaAyrintiCercevesi` dile abonedir.
     get varsayilanBaslik() {
@@ -246,8 +199,12 @@ const ayarlarYerlesimi = anaAyrintiYerlesimiOlustur(
 /** Kaza ana-ayrıntı: solda defter, sağda (kökteyken) geçmiş. */
 const kazaYerlesimi = anaAyrintiYerlesimiOlustur({
   anaRota: 'KazaDefteriAna',
-  Ana: KazaDefteriSayfasi,
-  Varsayilan: KazaGecmisiSayfasi,
+  get Ana() {
+    return ekranYukle.KazaDefteriSayfasi();
+  },
+  get Varsayilan() {
+    return ekranYukle.KazaGecmisiSayfasi();
+  },
   varsayilanRota: 'KazaGecmisi',
   get varsayilanBaslik() {
     return KAZA_EKRAN_BASLIKLARI.KazaGecmisi;
@@ -294,7 +251,7 @@ const AyarlarStack: React.FC = () => {
         <Stack.Screen
           key={ad}
           name={ad}
-          component={tanim.component}
+          getComponent={tanim.getComponent}
           options={tanim.baslik ? { ...tanim.options, title: tanim.baslik(ekranlar) } : tanim.options}
         />
       ))}
@@ -324,19 +281,19 @@ const KazaStack: React.FC = () => {
     >
       <KazaStackNav.Screen
         name="KazaDefteriAna"
-        component={KazaDefteriSayfasi}
+        getComponent={ekranYukle.KazaDefteriSayfasi}
         options={{ headerShown: false, title: m.sekmeler.kazaDefteri }}
       />
-      <KazaStackNav.Screen name="KazaGecmisi" component={KazaGecmisiSayfasi} options={{ title: KAZA_EKRAN_BASLIKLARI.KazaGecmisi }} />
+      <KazaStackNav.Screen name="KazaGecmisi" getComponent={ekranYukle.KazaGecmisiSayfasi} options={{ title: KAZA_EKRAN_BASLIKLARI.KazaGecmisi }} />
       <KazaStackNav.Screen
         name="KazaOtomatikAyar"
-        component={KazaOtomatikAyarSayfasi}
+        getComponent={ekranYukle.KazaOtomatikAyarSayfasi}
         options={{ title: KAZA_EKRAN_BASLIKLARI.KazaOtomatikAyar }}
       />
-      <KazaStackNav.Screen name="KazaTemizlik" component={KazaTemizlikSayfasi} options={{ title: KAZA_EKRAN_BASLIKLARI.KazaTemizlik }} />
+      <KazaStackNav.Screen name="KazaTemizlik" getComponent={ekranYukle.KazaTemizlikSayfasi} options={{ title: KAZA_EKRAN_BASLIKLARI.KazaTemizlik }} />
       <KazaStackNav.Screen
         name="KazaYenidenHesapla"
-        component={KazaYenidenHesaplaSayfasi}
+        getComponent={ekranYukle.KazaYenidenHesaplaSayfasi}
         options={{ title: KAZA_EKRAN_BASLIKLARI.KazaYenidenHesapla }}
       />
     </KazaStackNav.Navigator>
@@ -363,6 +320,15 @@ const MainTabs: React.FC = () => {
   useEffect(() => {
     dispatch(ozellikleriYukle());
   }, [dispatch]);
+
+  // Sekmelerin kodu açılışta değil, ilk çizimden sonra boş anda yüklenir: hem açılış kısa kalır
+  // hem de sekmeye ilk dokunuş beklemez.
+  useEffect(() => {
+    const isler = [ekranYukle.KibleSayfasi, ekranYukle.KazaDefteriSayfasi, ekranYukle.IlerlemeSayfasi, ekranYukle.AyarlarSayfasi].map(
+      (yukle) => etkilesimSonrasi(yukle)
+    );
+    return () => isler.forEach((is) => is.cancel());
+  }, []);
 
   // Tablet / iPad: alt çubuk yerine ray (orta) ya da kalıcı kenar çubuğu (geniş).
   const pencere = useWindowDimensions();
@@ -440,7 +406,7 @@ const MainTabs: React.FC = () => {
     >
       <Tab.Screen
         name="AnaSayfa"
-        component={AnaSayfa}
+        getComponent={ekranYukle.AnaSayfa}
         options={{
           title: 'Namaz Akışı', // dil-haric: marka adı
           // Rota adı `AnaSayfa` KALIR (derin bağlantı `ana`, testler); görünen ad "Bugün".
@@ -454,7 +420,7 @@ const MainTabs: React.FC = () => {
       />
       <Tab.Screen
         name="Kible"
-        component={KibleSayfasi}
+        getComponent={ekranYukle.KibleSayfasi}
         // Tablet/açık katlanabilirde okunabilir sütun (Ayarlar/Kaza yığınlarıyla aynı sarmalayıcı).
         layout={ayarEkraniYerlesimi}
         options={{
@@ -480,7 +446,7 @@ const MainTabs: React.FC = () => {
       />
       <Tab.Screen
         name="Ilerleme"
-        component={IlerlemeSayfasi}
+        getComponent={ekranYukle.IlerlemeSayfasi}
         // Tablet/açık katlanabilirde okunabilir sütun (Ayarlar/Kaza yığınlarıyla aynı sarmalayıcı).
         layout={ayarEkraniYerlesimi}
         options={{
@@ -578,7 +544,7 @@ export const AppNavigator: React.FC = () => {
           screenOptions={{ headerShown: false }}
           initialRouteName={ilkKurulum ? 'KurulumSihirbazi' : 'MainTabs'}
         >
-          <RootStack.Screen name="KurulumSihirbazi" component={KurulumSihirbaziSayfasi} />
+          <RootStack.Screen name="KurulumSihirbazi" getComponent={ekranYukle.KurulumSihirbaziSayfasi} />
           <RootStack.Screen name="MainTabs" component={MainTabs} />
         </RootStack.Navigator>
       </ErrorBoundary>

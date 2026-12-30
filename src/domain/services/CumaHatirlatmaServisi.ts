@@ -2,6 +2,7 @@ import { hatirlatmaKurulabilirMi } from '../../data/local/LocalCihazRoluServisi'
 import { hatirlatmaPlanKapisi, hatirlatmaPlanKaydiniSil } from './hatirlatmaPlanKapisi';
 import { bildirimleriTopluIptalEt, tazePlanliBildirimOkuyucu, type PlanliBildirimOkuyucu } from './planliBildirimOkuyucu';
 import { Platform } from 'react-native';
+import { metin } from '../../core/dil/aktifDil';
 import { Logger } from '../../core/utils/Logger';
 import { LocalCumaHatirlatmaServisi } from '../../data/local/LocalCumaHatirlatmaServisi';
 import { BILDIRIM_SABITLERI } from '../../core/constants/UygulamaSabitleri';
@@ -240,7 +241,7 @@ export class CumaHatirlatmaServisi {
                     // Göçten gelen (varsayılan ses, titreşimsiz) adım bugünkü kanalda kalır.
                     varsayilanKanalId: BILDIRIM_SABITLERI.KANALLAR.VAKIT_BILDIRIM,
                     varsayilanSistemSesi: true,
-                    alarmAdi: 'Cuma',
+                    alarmAdi: metin().vakit.cuma,
                     alarmTuru: 'bilgi',
                 },
             });

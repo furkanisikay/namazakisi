@@ -89,6 +89,42 @@ describe('HesapYontemiSayfasi', () => {
   });
 });
 
+describe('art arda değişiklik', () => {
+  const ARTIR = 'Akşam vaktini bir dakika geciktirin';
+  const diskteki = async () => JSON.parse((await AsyncStorage.getItem(DEPOLAMA_ANAHTARLARI.HESAP_AYARI)) ?? '{}');
+
+  it('NÖBETÇİ: yayma sürerken gelen değişiklikler birbirini ezmez, tek turla yayılır', async () => {
+    let bitir: () => void = () => {};
+    mockYay.mockImplementationOnce(() => new Promise<undefined>((c) => { bitir = () => c(undefined); }));
+    const { getByLabelText, store } = kur(KUALA_LUMPUR);
+    await waitFor(() => expect(store.getState().hesap.yuklendi).toBe(true));
+
+    fireEvent.press(getByLabelText(ARTIR));
+    fireEvent.press(getByLabelText(ARTIR));
+    fireEvent.press(getByLabelText(ARTIR));
+    await waitFor(() => expect(mockYay).toHaveBeenCalledTimes(1));
+    fireEvent.press(getByLabelText(/^Asr-ı sânî\./));
+
+    const beklenen = { ofsetler: { aksam: 3 }, ikindi: 'sani' };
+    expect(store.getState().hesap.ayar).toMatchObject(beklenen);
+    await waitFor(async () => expect(await diskteki()).toMatchObject(beklenen));
+    expect(mockYay).toHaveBeenCalledTimes(1);
+    bitir();
+    await waitFor(() => expect(mockYay).toHaveBeenCalledTimes(2));
+    await waitFor(() => expect(store.getState().hesap.ayar).toMatchObject(beklenen));
+  });
+
+  it('kayıt başarısızsa ekran diskteki değere döner', async () => {
+    const { getByLabelText, store } = kur(KUALA_LUMPUR);
+    await waitFor(() => expect(store.getState().hesap.yuklendi).toBe(true));
+    const casus = jest.spyOn(HesapAyariServisi, 'kaydet').mockRejectedValueOnce(new Error('disk dolu'));
+    fireEvent.press(getByLabelText(ARTIR));
+    expect(store.getState().hesap.ayar.ofsetler).toEqual({ aksam: 1 });
+    await waitFor(() => expect(store.getState().hesap.ayar.ofsetler).toBeUndefined());
+    casus.mockRestore();
+  });
+});
+
 describe('HesapYontemiSayfasi — İngilizce', () => {
   let geriAl: () => void;
   beforeEach(() => {

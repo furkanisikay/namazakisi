@@ -1,6 +1,6 @@
 import React from 'react';
 import { render, fireEvent, act, waitFor } from '@testing-library/react-native';
-import { I18nManager, StyleSheet, type ViewStyle } from 'react-native';
+import { AppState, I18nManager, StyleSheet, type ViewStyle } from 'react-native';
 import { KibleSayfasi } from '../KibleSayfasi';
 import { kalibrasyonOturumunuSifirla } from '../KalibrasyonRehberi';
 import { useKible } from '../../../hooks/useKible';
@@ -328,6 +328,17 @@ describe('KibleSayfasi', () => {
       expect(getByLabelText('Ayarları açın')).toBeTruthy();
       fireEvent.press(getByLabelText('Pusulayı kullanın'));
       expect(getByLabelText('Pusula modu').props.accessibilityState).toEqual({ selected: true });
+    });
+
+    it('Ayarlardan dönünce kamera izni yeniden okunur', async () => {
+      kamera.__izinAyarla({ granted: false, canAskAgain: false, status: 'denied' });
+      const dinle = AppState.addEventListener as jest.Mock;
+      dinle.mockClear();
+      const { getByLabelText } = render(<KibleSayfasi />);
+      fireEvent.press(getByLabelText('Kamera modu'));
+      kamera.__oku.mockClear();
+      await act(async () => dinle.mock.calls.forEach(([ad, cb]) => ad === 'change' && cb('active')));
+      expect(kamera.__oku).toHaveBeenCalledTimes(1);
     });
 
     it('izin varken kamera önizlemesi + Kâbe işareti; dik değilse "dik tutun"', () => {

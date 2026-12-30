@@ -6,7 +6,7 @@
  * kapsamında tekrarlar da. Alarmsız tetikte etiket YOK.
  */
 import React from 'react';
-import { render } from '@testing-library/react-native';
+import { render, within } from '@testing-library/react-native';
 
 jest.mock('@expo/vector-icons/FontAwesome5', () => {
     const { Text } = require('react-native');
@@ -67,6 +67,14 @@ describe('Akışı önizle — gerçek alarm', () => {
         expect(ekran.getAllByTestId('onizleme-alarm')).toHaveLength(1);
         // Ekran okuyucu da duyar.
         expect(ekran.getByLabelText(/Alarm çalar: 13:52/)).toBeTruthy();
+    });
+
+    it('ekran okuyucu etiketi "Dinle"yi ve bildirim metnini kapsamaz (iOS çocukları gizler)', () => {
+        const ekran = kur({ seviyeler: [adim(30)] });
+        const etiketli = ekran.getByLabelText(/^30 dk/);
+        expect(etiketli.props.accessible).toBe(true);
+        expect(within(etiketli).queryByRole('button')).toBeNull();
+        expect(ekran.getAllByLabelText(/30/).length).toBeGreaterThan(1);
     });
 
     it('"Her uyarıda": tekrarlar da alarm olarak gösterilir', () => {

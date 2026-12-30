@@ -23,7 +23,8 @@ interface Props extends BottomTabBarProps {
 
 export const KenarGezinme: React.FC<Props> = ({ state, descriptors, navigation, insets, tur }) => {
     const renkler = useRenkler();
-    const marka = useMetin().ortak.marka;
+    const metinler = useMetin();
+    const marka = metinler.ortak.marka;
     const odak = descriptors[state.routes[state.index].key]?.options;
     // Sade görünüm sekme çubuğunu gizler (`tabBarStyle: { display: 'none' }`); kenar da gizlenir.
     const gizli = (odak?.tabBarStyle as { display?: string } | undefined)?.display === 'none';
@@ -69,7 +70,7 @@ export const KenarGezinme: React.FC<Props> = ({ state, descriptors, navigation, 
                         onPress={bas}
                         accessibilityRole="tab"
                         accessibilityState={{ selected: odakli }}
-                        accessibilityLabel={rozet ? `${etiket}, yeni` : etiket}
+                        accessibilityLabel={rozet ? `${etiket}, ${metinler.genel.yeniOzellik.satirRozeti}` : etiket}
                         testID={`gezinme-${route.name}`}
                         style={kenar ? stil.kenarSatir : stil.raySatir}
                     >

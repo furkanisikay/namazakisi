@@ -17,6 +17,7 @@ import { VARSAYILAN_SES } from '../../muhafiz/matrisTipleri';
 import { cumaAyarlariniNormalize } from '../../cuma/cumaAyarlari';
 import { ekAdim } from '../../hatirlatma/adimDizisi';
 import { cumaPlaniOlustur, CUMA_ID_ONEKI, PLANLANACAK_CUMA_SAYISI } from '../cumaPlani';
+import { aktifDiliKur, aktifDilSifirla } from '../../dil/aktifDil';
 import { ekAlarmKurarMi, ekAnonsAlarmiKurarMi } from '../../hatirlatma/ekPlan';
 
 /** DONDURULMUŞ eski pencere (refactor öncesi `cumaYardimcisi.cumaPenceresiOlustur`). */
@@ -144,4 +145,15 @@ describe('cumaPlaniOlustur — çok adım, metin, alarm/anons, pay', () => {
     it('tüm adımlar kapalıysa plan boş', () => {
         expect(cumaPlaniOlustur(ISTANBUL, { aktif: true, adimlar: [ekAdim(60, 'birkez', {})] }, SIMDI)).toEqual([]);
     });
+});
+
+it('kendi sesli okuma metnindeki {vakit} etkin dilin cuma adıyla okunur', () => {
+    aktifDiliKur('en');
+    try {
+        const ayar = cumaAyarlariniNormalize({ aktif: true, adimlar: [{ ...ekAdim(30, 'birkez', { sesli: true }), anonsMetni: '{vakit}!' }] });
+        const [ilk] = cumaPlaniOlustur({ lat: 41, lng: 29 }, ayar, new Date(2026, 9, 12, 9, 0));
+        expect(ilk.uyari.anonsMetni).toBe("Jumu'ah!");
+    } finally {
+        aktifDilSifirla();
+    }
 });

@@ -122,6 +122,8 @@ describe('nowBarAdaylariniOlustur — planlayıcının kendi adayları', () => {
       hedefMs: an('2026-10-16', '12:30'),
       tema: 'cuma',
     });
+    const ozel = adaylar(a, an('2026-10-15', '10:00'), { ozelGundeMi: (t) => t === '2026-10-16' });
+    expect(ozel.some((x) => x.oge === 'cuma')).toBe(false);
   });
 
   test('teheccüdün "girince"si yatsı değil gecenin son üçte biri', () => {

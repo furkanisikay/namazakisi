@@ -16,13 +16,15 @@ import { icerikDaraltilmaliMi, OKUNABILIR_MAKS_GENISLIK_DP } from '../../../core
 
 interface OkunabilirGenislikProps {
   children: React.ReactNode;
+  /** Sütuna sınırlama (ana-ayrıntı bölmesi); ağaç şekli yine aynı kalır. */
+  serbest?: boolean;
 }
 
-export const OkunabilirGenislik: React.FC<OkunabilirGenislikProps> = ({ children }) => {
+export const OkunabilirGenislik: React.FC<OkunabilirGenislikProps> = ({ children, serbest }) => {
   const { width } = useWindowDimensions();
   const renkler = useRenkler();
 
-  const daralt = icerikDaraltilmaliMi(width);
+  const daralt = !serbest && icerikDaraltilmaliMi(width);
 
   // Ağaç ŞEKLİ iki durumda da aynıdır (dış + iç View); yalnız stil değişir.
   // Dallanıp farklı ağaç döndürseydik katla/aç anında alt ekran yeniden

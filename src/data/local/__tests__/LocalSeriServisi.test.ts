@@ -844,3 +844,9 @@ describe('LocalSeriServisi - Kaydetme (round-trip) ve hata yollari', () => {
     });
   });
 });
+
+test('ayni anda gelen iki toparlanma artisinin ikisi de sayilir', async () => {
+  await AsyncStorage.clear();
+  await Promise.all([localToparlanmaSayisiniArttir(), localToparlanmaSayisiniArttir()]);
+  expect((await localToparlanmaSayisiniGetir()).veri).toBe(2);
+});

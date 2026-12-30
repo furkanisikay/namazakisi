@@ -137,8 +137,8 @@ export const butceArtigiMi = (vakit: Pick<MuhafizVakitZamani, 'yarininImsagi'>, 
 /**
  * Bugünün (ve gerekiyorsa dünün sürmekte olan yatsısının) vakit pencereleri.
  *
- * Gece yarısını aşan yatsı: şu an imsaktan önceyse dünün yatsısı hâlâ aktiftir
- * ve listeye BAŞA eklenir → liste KRONOLOJİKTİR (iOS bütçesi buna dayanır).
+ * Gece yarısını aşan yatsı: şu an imsaktan önceyse dünün yatsısı (henüz girmediyse
+ * önünde dünün akşamı) hâlâ aktiftir ve listeye BAŞA eklenir → liste KRONOLOJİKTİR (iOS bütçesi buna dayanır).
  * `yarininImsagi` açıkken yarının imsağı SONA eklenir.
  */
 export function muhafizVakitleriniHesapla(
@@ -163,6 +163,10 @@ export function muhafizVakitleriniHesapla(
 
     const vakitler: MuhafizVakitZamani[] = [];
     if (simdi < bugun.fajr) {
+        // Yüksek enlemde yaz yatsısı gece yarısını aşar: o ana dek dünün akşamı sürer.
+        if (simdi < dun.isha) {
+            vakitler.push({ vakit: 'aksam', giris: dun.maghrib, cikis: dun.isha < bugun.fajr ? dun.isha : bugun.fajr, tarih: dunStr });
+        }
         vakitler.push({ vakit: 'yatsi', giris: dun.isha, cikis: bugun.fajr, tarih: dunStr });
     }
     vakitler.push(

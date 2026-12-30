@@ -70,6 +70,11 @@ describe('arka plan yükü (index.ts statik bağımlılıkları)', () => {
         expect(tanimlayanlar.filter((d) => !graf.has(d))).toEqual([]);
     });
 
+    it('ayet mealleri tablosu (bütün diller) uyanışta yüklenmez', () => {
+        expect(graf.has('src/core/icerik/nassDili.ts')).toBe(true);
+        expect(graf.has('src/core/data/ayetMealleri.ts')).toBe(false);
+    });
+
     it('ülke adları tablosu (78 dil) açılışta yüklenmez', () => {
         expect(statikBagimliliklar(path.join(KOK, 'src/core/konum/ulkeAdlari.ts'))).not.toContain('./ulkeAdlariVerisi');
     });

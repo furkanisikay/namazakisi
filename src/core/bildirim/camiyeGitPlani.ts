@@ -111,7 +111,8 @@ export function camiyeGitPlaniOlustur(
     const adimPlani = vakitUyariPlaniOlustur({ yon: 'cikisaDogru', seviyeler: ayarlar.adimlar }, enBuyukEsik);
 
     const plan: CamiyeGitPlanKaydi[] = [];
-    for (let i = 0; i < secenekler.gunSayisi; i++) {
+    // Dünden başlar: yüksek enlemde yaz yatsısı gece yarısından sonra girer, namaz günü dündür.
+    for (let i = -1; i < secenekler.gunSayisi; i++) {
         // YEREL gün aritmetiği (ISO parse UTC tuzağı — cumaYardimcisi notu).
         const gun = new Date(simdi.getFullYear(), simdi.getMonth(), simdi.getDate() + i);
         const tarih = tarihiISOFormatinaCevir(gun);
@@ -124,7 +125,7 @@ export function camiyeGitPlaniOlustur(
             if (!giris) continue;
             for (const [sira, uyari] of adimPlani.entries()) {
                 const zaman = new Date(giris.getTime() - uyari.kalanDk * 60_000);
-                if (zaman.getTime() <= simdi.getTime()) continue;
+                if (!(zaman.getTime() > simdi.getTime())) continue; // NaN (kutup dairesi) da elenir
                 const onek = camiyeGitKimlikOneki(tarih, vakit);
                 plan.push({
                     id: sira === 0 ? onek : `${onek}_${uyari.kalanDk}`,

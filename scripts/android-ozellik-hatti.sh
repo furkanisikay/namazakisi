@@ -17,6 +17,9 @@
 # tohumu diger akislari bozmaz ve her akis temiz acilistan baslar.
 set -euo pipefail
 
+# Kare degil acilis olcumu istendiyse kendi betigi kosar (dal ile master, ayni emulatorde).
+[ "${AKIS_FILTRESI:-}" = "acilis-olcumu" ] && exec bash scripts/android-acilis-olcumu.sh
+
 PROFIL="${1:?profil etiketi (telefon|tablet) gerekli}"
 shift
 TEMALAR=("$@")

@@ -28,8 +28,9 @@ import * as Location from 'expo-location';
 import FontAwesome5 from '@expo/vector-icons/FontAwesome5';
 import { useRenkler } from '../../core/theme';
 import { useAppDispatch, useAppSelector } from '../store/hooks';
-import { konumAyarlariniGuncelle, GpsAdres } from '../store/konumSlice';
-import type { TakipHassasiyeti } from '../store/konumSlice';
+import { konumAyarlariniGuncelle, konumAyarlariniYukle, GpsAdres } from '../store/konumSlice';
+import type { Koordinatlar, KonumState, TakipHassasiyeti } from '../store/konumSlice';
+import { konumuYay } from '../store/konumYayma';
 import { VARSAYILAN_TAKIP_HASSASIYETI } from '../../core/constants/UygulamaSabitleri';
 import { NamazVaktiHesaplayiciServisi } from '../../domain/services/NamazVaktiHesaplayiciServisi';
 import { Il, Ilce } from '../../domain/services/TurkiyeKonumServisi';
@@ -52,6 +53,8 @@ import { BolumBasligi } from '../components/ortak/BolumBasligi';
 import { useMetin } from '../hooks/useMetin';
 import { bicim, metin, sayili } from '../../core/dil/aktifDil';
 import { yerAdi } from '../../core/konum/yerAdi';
+import { adresSorguKoordinati } from '../../core/konum/adresSorgusu';
+import { GPS_ZAMAN_ASIMI_MS, zamanAsimiyla } from '../../core/utils/zamanAsimi';
 
 /**
  * Bildirim modalı durumu — Alert.alert yerine tema-uyumlu BildirimModali ile gösterilir.
@@ -187,6 +190,20 @@ const KonumAyarlariIcerik: React.FC = () => {
         takibiDurdur();
     }, [konumAyarlari.konumModu]);
 
+    /** Takip taze konumu diske işler: ekran ve sonraki yazımlar eski koordinatla sürmesin. */
+    const takibiBaslat = async (): Promise<boolean> => {
+        const basarili = await KonumTakipServisi.getInstance().baslat();
+        if (basarili) await dispatch(konumAyarlariniYukle());
+        return basarili;
+    };
+
+    /** Üç seçim yolunun (GPS, il/ilçe, dünya şehri) ortak yazımı: hesaplayıcı, kayıt, yayma. */
+    const konumuKaydet = (degisiklik: Partial<KonumState> & { koordinatlar: Koordinatlar }) => {
+        NamazVaktiHesaplayiciServisi.getInstance().guncelleKonumManuel(degisiklik.koordinatlar);
+        dispatch(konumAyarlariniGuncelle(degisiklik));
+        void dispatch(konumuYay());
+    };
+
     const handleHassasiyetDegistir = async (yeniHassasiyet: TakipHassasiyeti) => {
         await butonTiklandiFeedback();
         setSeciliHassasiyet(yeniHassasiyet);
@@ -195,9 +212,8 @@ const KonumAyarlariIcerik: React.FC = () => {
         // Takip aktifse profili hemen uygula (durdur + yeniden baslat)
         if (takipAktif) {
             try {
-                const servis = KonumTakipServisi.getInstance();
-                await servis.durdur();
-                await servis.baslat();
+                await KonumTakipServisi.getInstance().durdur();
+                await takibiBaslat();
             } catch (e) {
                 Logger.error('KonumAyarlariSayfasi', 'Hassasiyet degistirme hatasi', e);
             }
@@ -218,7 +234,7 @@ const KonumAyarlariIcerik: React.FC = () => {
                     disclosureGoster('arkaPlan', async () => {
                         setTakipDurumuYukleniyor(true);
                         try {
-                            const basarili = await servis.baslat();
+                            const basarili = await takibiBaslat();
                             if (basarili) {
                                 setTakipAktif(true);
                                 dispatch(konumAyarlariniGuncelle({ akilliTakipAktif: true }));
@@ -232,7 +248,7 @@ const KonumAyarlariIcerik: React.FC = () => {
                     return;
                 }
 
-                const basarili = await servis.baslat();
+                const basarili = await takibiBaslat();
                 if (basarili) {
                     setTakipAktif(true);
                     dispatch(konumAyarlariniGuncelle({ akilliTakipAktif: true }));
@@ -257,42 +273,71 @@ const KonumAyarlariIcerik: React.FC = () => {
         }
     };
 
+    /** GPS turu: elle seçim ya da yeni tur sayacı artırır, eski turun geç gelen sonucu yazılmaz. */
+    const konumTuru = useRef(0);
+    const gpsTurunuBitir = () => {
+        konumTuru.current += 1;
+        setYukleniyor(false);
+    };
+
     const guncelleKonumOtoInternal = async () => {
+        const tur = ++konumTuru.current;
+        const gecersizMi = () => tur !== konumTuru.current;
         setYukleniyor(true);
         try {
-            const sonuc = await NamazVaktiHesaplayiciServisi.getInstance().guncelleKonumOto();
-
-            if (sonuc) {
-                let gpsAdres: GpsAdres | null = null;
-                let ulkeKodu: string | undefined;
-
-                try {
-                    const adresler = await Location.reverseGeocodeAsync({
-                        latitude: sonuc.lat,
-                        longitude: sonuc.lng,
-                    });
-
-                    if (adresler && adresler.length > 0) {
-                        const adres = adresler[0];
-                        gpsAdres = { semt: '', ...yerAdi(adres) };
-                        if (adres.isoCountryCode && /^[A-Z]{2}$/.test(adres.isoCountryCode)) ulkeKodu = adres.isoCountryCode;
-                    }
-                } catch (geoError) {
-                    Logger.warn('KonumAyarlariSayfasi', 'Reverse geocoding basarisiz', geoError);
-                }
-
-                dispatch(konumAyarlariniGuncelle({
-                    konumModu: 'oto',
-                    koordinatlar: sonuc,
-                    gpsAdres,
-                    seciliSehirId: '',
-                    sonGpsGuncellemesi: new Date().toISOString(),
-                    ulkeKodu,
-                    dunyaSehri: null,
-                }));
+            const izin = await Location.requestForegroundPermissionsAsync();
+            if (gecersizMi()) return;
+            if (izin.status !== 'granted') {
+                setBildirim({
+                    gorunur: true,
+                    tip: 'bilgi',
+                    baslik: m.izinGerekli,
+                    mesaj: s.konum.yenile.izinYok,
+                    birincilEtiket: m.ayarlaraGit,
+                    birincilIkon: 'cog',
+                    onBirincil: () => {
+                        bildirimKapat();
+                        Linking.openSettings();
+                    },
+                    kapatEtiketi: s.genel.ortak.vazgec,
+                });
+                return;
             }
+            const { coords } = await zamanAsimiyla(
+                Location.getCurrentPositionAsync({ accuracy: Location.Accuracy.Balanced }),
+                GPS_ZAMAN_ASIMI_MS,
+            );
+            if (gecersizMi()) return;
+            const koordinatlar = { lat: coords.latitude, lng: coords.longitude };
+            let gpsAdres: GpsAdres | null = null;
+            let ulkeKodu: string | undefined;
+
+            try {
+                const adres = (await Location.reverseGeocodeAsync(adresSorguKoordinati(koordinatlar.lat, koordinatlar.lng)))?.[0];
+                if (adres) {
+                    gpsAdres = { semt: '', ...yerAdi(adres) };
+                    if (adres.isoCountryCode && /^[A-Z]{2}$/.test(adres.isoCountryCode)) ulkeKodu = adres.isoCountryCode;
+                }
+            } catch (geoError) {
+                Logger.warn('KonumAyarlariSayfasi', 'Reverse geocoding basarisiz', geoError);
+            }
+            if (gecersizMi()) return;
+
+            konumuKaydet({
+                konumModu: 'oto',
+                koordinatlar,
+                gpsAdres,
+                seciliSehirId: '',
+                sonGpsGuncellemesi: new Date().toISOString(),
+                ulkeKodu,
+                dunyaSehri: null,
+            });
+        } catch (hata) {
+            if (gecersizMi()) return;
+            Logger.warn('KonumAyarlariSayfasi', 'Konum alinamadi', hata);
+            setBildirim({ gorunur: true, tip: 'hata', baslik: m.hataBaslik, mesaj: s.kurulum.konum.bulunamadi });
         } finally {
-            setYukleniyor(false);
+            if (!gecersizMi()) setYukleniyor(false);
         }
     };
 
@@ -314,16 +359,14 @@ const KonumAyarlariIcerik: React.FC = () => {
     };
 
     const handleKonumSecimi = async (il: Il, ilce?: Ilce) => {
+        gpsTurunuBitir();
         await butonTiklandiFeedback();
         // İlçe merkezi çevrimdışı tablodan (API ilçe koordinatı vermez); yoksa il merkezi.
         const ilceMerkezi = ilce ? ilceKoordinatiBul(il.id, ilce.ad, ilce.id) : null;
         const lat = ilceMerkezi?.lat ?? (ilce?.lat || il.lat);
         const lng = ilceMerkezi?.lng ?? (ilce?.lng || il.lng);
 
-        // Vakit hesabı SEÇİLEN noktaya kurulur (plaka verilseydi il merkezine düşerdi).
-        NamazVaktiHesaplayiciServisi.getInstance().guncelleKonumManuel({ lat, lng });
-
-        dispatch(konumAyarlariniGuncelle({
+        konumuKaydet({
             konumModu: 'manuel',
             seciliSehirId: il.plakaKodu,
             seciliIlId: il.id,
@@ -333,13 +376,13 @@ const KonumAyarlariIcerik: React.FC = () => {
             koordinatlar: { lat, lng },
             ulkeKodu: 'TR',
             dunyaSehri: null,
-        }));
+        });
     };
 
     const handleDunyaSehriSecimi = async (sehir: DunyaSehri) => {
+        gpsTurunuBitir();
         await butonTiklandiFeedback();
-        NamazVaktiHesaplayiciServisi.getInstance().guncelleKonumManuel({ lat: sehir.lat, lng: sehir.lng });
-        dispatch(konumAyarlariniGuncelle({
+        konumuKaydet({
             konumModu: 'manuel',
             seciliSehirId: '',
             seciliIlId: null,
@@ -349,7 +392,7 @@ const KonumAyarlariIcerik: React.FC = () => {
             koordinatlar: { lat: sehir.lat, lng: sehir.lng },
             ulkeKodu: sehir.ulke,
             dunyaSehri: { ad: sehir.ad, ulke: sehir.ulke, bolge: sehir.bolge, saatDilimi: sehir.saatDilimi },
-        }));
+        });
     };
 
     const sonGuncellemeMetniOlustur = (): string | null => {

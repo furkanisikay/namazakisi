@@ -638,6 +638,19 @@ describe('SeriHesaplayiciServisi Unit Testleri', () => {
       expect(sonuc.seriDurumu.sonTamGun).toBe(bugun);
       expect(sonuc.seriBozuldu).toBe(false);
     });
+
+    test('NOBETCI: tam sayilan gunde ozel gunu acip kapatmak gunu ikinci kez saymaz', () => {
+      const bugun = '2026-06-15';
+      jest.setSystemTime(new Date(2026, 5, 15, 12, 0, 0));
+      const once: SeriDurumu = { ...bosSeriDurumuOlustur(), mevcutSeri: 5, enUzunSeri: 5, sonTamGun: bugun };
+
+      const acik = seriHesapla(once, tamNamazlar(bugun), null, varsayilanAyarlar, ozelGunAyarlariOlustur(true, bugun, bugun));
+      expect(acik.seriDurumu.dondurulduMu).toBe(true);
+      const kapali = seriHesapla(acik.seriDurumu, tamNamazlar(bugun), null, varsayilanAyarlar, ozelGunAyarlariOlustur(false, bugun, bugun));
+
+      expect(kapali.seriDurumu).toMatchObject({ dondurulduMu: false, mevcutSeri: 5, enUzunSeri: 5, sonTamGun: bugun });
+      expect(kapali.kazanilanPuan).toBe(0);
+    });
   });
 });
 
