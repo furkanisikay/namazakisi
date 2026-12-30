@@ -33,6 +33,7 @@ const crypto = require('crypto');
 const fs = require('fs');
 const https = require('https');
 const path = require('path');
+const { surumAdiEslesir } = require('./play-surum-adi');
 
 const PAKET = process.env.PLAY_PAKET || 'com.furkanisikay.namazakisi';
 const DIL = 'tr-TR';
@@ -372,7 +373,7 @@ function gorselDiliniDenetle(klasor) {
             const notlar = surumNotlari(surum);
             // Surum kodu ic test kanalindan bulunur: EAS o kanala yukluyor.
             const ic = await api('GET', '/edits/' + editId + '/tracks/internal');
-            const kaynak = ((ic.j && ic.j.releases) || []).find((r) => (r.name || '').includes(surum));
+            const kaynak = ((ic.j && ic.j.releases) || []).find((r) => surumAdiEslesir(r.name, surum));
             if (!kaynak) throw new Error(surum + ' ic test kanalinda bulunamadi');
             const oran = arg('oran');
             const surumKaydi = {
@@ -396,7 +397,7 @@ function gorselDiliniDenetle(klasor) {
             // Saat (Wear OS) ayri form faktoru kanalindadir: `wear:internal`'da ayni surum
             // varsa ayni edit'te `wear:production`'a alinir. Not `#### X.Y.Z (saat)` blogundan.
             const saatIc = await api('GET', '/edits/' + editId + '/tracks/' + encodeURIComponent('wear:internal'));
-            const saatKaynak = ((saatIc.j && saatIc.j.releases) || []).find((r) => (r.name || '').includes(surum));
+            const saatKaynak = ((saatIc.j && saatIc.j.releases) || []).find((r) => surumAdiEslesir(r.name, surum));
             if (saatKaynak) {
                 const saatNot = surumNotlari(surum, '(saat)');
                 const saatKaydi = { ...surumKaydi, name: surum + ' (saat)', versionCodes: saatKaynak.versionCodes, releaseNotes: saatNot };
@@ -613,6 +614,7 @@ function gorselDiliniDenetle(klasor) {
                 await api('DELETE', '/edits/' + editId + '/listings/' + encodeURIComponent(GORSEL_DIL) + '/featureGraphic');
                 const r = await gorselYukle(editId, 'featureGraphic', one);
                 console.log('  one-cikan.png -> ' + r.kod);
+                if (r.kod >= 300) throw new Error('one-cikan.png yuklenemedi: ' + JSON.stringify(r.j).slice(0, 200));
             }
         }
         }
