@@ -1,10 +1,8 @@
 /**
  * Ayeti hikâye görseli (1080 × 1920) olarak paylaşma: Instagram, WhatsApp ve Facebook hikâyesi aynı
  * orandadır. Arka plan uygulamadaki bütün duvar kâğıdı zeminleri ve sahneleri ya da kullanıcının
- * fotoğrafıdır; çizim duvar kâğıdıyla aynı bileşendir (`DuvarOnizleme`), künye ve meal kaynağı hep durur.
- *
- * Yazı ve logo hikâyenin güvenli alanındadır (`HIKAYE_BANDI`): üstte profil satırı,
- * altta yanıt kutusu görselin üstüne biner. Fotoğraf kopyalanmaz ve saklanmaz.
+ * fotoğrafıdır; çizim duvar kâğıdıyla aynı bileşendir (`HikayeGorseli`), künye ve meal kaynağı hep durur.
+ * Fotoğraf kopyalanmaz ve saklanmaz.
  */
 import * as React from 'react';
 import { type ComponentRef, useCallback, useEffect, useMemo, useRef, useState } from 'react';
@@ -13,7 +11,6 @@ import {
   FlatList,
   Image,
   PanResponder,
-  PixelRatio,
   ScrollView,
   Text,
   TouchableOpacity,
@@ -29,7 +26,7 @@ import { DEPOLAMA_ANAHTARLARI } from '../../core/constants/UygulamaSabitleri';
 import { useRenkler } from '../../core/theme';
 import { Logger } from '../../core/utils/Logger';
 import { anDurumYazisi, type AnIcerigi, type AnResmi, type DuvarAni } from '../../core/icerik/duvarAnlari';
-import { duvarRenkleri, fotoKaydir } from '../../core/icerik/duvarCizimi';
+import { fotoKaydir } from '../../core/icerik/duvarCizimi';
 import { anAyetiGorunumu, isoGun, type GununAyetiGorunumu } from '../../core/icerik/gununAyeti';
 import { VARSAYILAN_DUVAR_AYARI, type DuvarKagidiAyari, type DuvarZemini } from '../../core/icerik/gununAyetiYuku';
 import { VARSAYILAN_FOTO, type DuvarFotoAyari } from '../../core/icerik/duvarTasarimi';
@@ -40,7 +37,7 @@ import type { AyarlarStackParamList } from '../../navigation/ayarlarEkranlari';
 import { kisaBildirimGoster } from '../components/common/KisaBildirim';
 import { NotSatiri } from '../components/ortak/NotSatiri';
 import { ayetGorseliniPaylas } from '../components/gununAyeti/AyetGorseli';
-import { DuvarOnizleme } from '../components/gununAyeti/duvar/DuvarOnizleme';
+import { HIKAYE_ORANI, HIKAYE_YAZI_MERKEZI, HikayeGorseli, hikayeTamGenisligi } from '../components/gununAyeti/HikayeGorseli';
 import { DuvarSahnesi, type FotoKaynagi } from '../components/gununAyeti/duvar/DuvarSahnesi';
 import { useDuvarYaziTipleri } from '../components/gununAyeti/duvar/DuvarYazisi';
 import { Kaydirici } from '../components/gununAyeti/duvar/Kaydirici';
@@ -49,25 +46,10 @@ import { fotografSec } from '../components/gununAyeti/duvar/duvarFotografi';
 import { useSonAyetler } from '../components/gununAyeti/duvar/useBugununAyeti';
 import { useAktifDil, useMetin } from '../hooks/useMetin';
 
-/** Görselin piksel genişliği; yüksekliği `ORAN` katı (1080 × 1920). */
-const GORSEL_GENISLIGI = 1080;
-const ORAN = 16 / 9;
-/**
- * Yazının güvenli aralığı (yükseklik kesri): üst %14 profil satırı, alt %20 yanıt kutusu. Logo aralığın dışında,
- * güvenli alanın içindedir: düz zemin, gök ve fotoğrafta altta, sahnede üstte (altta camiyi, mihrabı kapatırdı).
- */
-const HIKAYE_BANDI = [[0.14, 0.735]] as const;
-const SAHNE_BANDI = [[0.195, 0.735]] as const;
-const LOGO_MERKEZI = 0.775;
-const SAHNE_LOGO_MERKEZI = 0.16;
-/** Gök, düz zemin ve fotoğrafta yazının istenen merkezi; sahnede yazı konunun üstüne kendisi oturur. */
-const YAZI_MERKEZI = 0.44;
-/** Güneşin ve hilalin kendi konumları yazıya değerse buraya, yazının üstüne çizilir (küçük karede görünen görselde de olsun). */
-const CISIM_YERI = [0.76, 0.17] as const;
 const ONCEKI_SAYISI = 30;
 const AYET_G = 220;
 const KARE_G = 54;
-const KARE_Y = KARE_G * ORAN;
+const KARE_Y = KARE_G * HIKAYE_ORANI;
 const SERIT_ARALIK = 8;
 const SERIT_KENAR = 14;
 
@@ -126,21 +108,6 @@ const anAdi = (an: DuvarAni, s: Sozluk): string =>
 const parmakMesafesi = (e: GestureResponderEvent): number | null => {
   const [a, b] = e.nativeEvent.touches;
   return a && b ? Math.hypot(a.pageX - b.pageX, a.pageY - b.pageY) : null;
-};
-
-/** Küçük marka satırı; fotoğrafın üstünde koyu zeminli. */
-const Logo: React.FC<{ genislik: number; merkez: number; renk: string; zeminli: boolean; marka: string }> = ({ genislik, merkez, renk, zeminli, marka }) => {
-  const b = genislik / 412;
-  return (
-    <View testID="ayet-paylas-logo" style={{ position: 'absolute', left: 0, right: 0, top: genislik * ORAN * merkez - 20 * b, height: 40 * b, alignItems: 'center', justifyContent: 'center' }}>
-      <View style={{ flexDirection: 'row', alignItems: 'center', height: 36 * b, borderRadius: 18 * b, paddingLeft: 7 * b, paddingRight: 13 * b, backgroundColor: zeminli ? 'rgba(0,0,0,0.42)' : 'transparent' }}>
-        <Image source={require('../../../assets/logo-kucuk.webp')} fadeDuration={0} style={{ width: 24 * b, height: 24 * b, borderRadius: 6 * b }} />
-        <Text allowFontScaling={false} style={{ marginLeft: 7 * b, fontSize: 14 * b, fontWeight: '600', color: renk }}>
-          {marka}
-        </Text>
-      </View>
-    </View>
-  );
 };
 
 export const AyetPaylasSayfasi: React.FC = () => {
@@ -232,7 +199,7 @@ export const AyetPaylasSayfasi: React.FC = () => {
       arapca: secim.arapca,
       paletRenk: renkler.birincil,
       foto: fotoAyari,
-      yazi: { ...VARSAYILAN_DUVAR_AYARI.yazi, anaY: sahne ? null : YAZI_MERKEZI },
+      yazi: { ...VARSAYILAN_DUVAR_AYARI.yazi, anaY: sahne ? null : HIKAYE_YAZI_MERKEZI },
       sus: { ...VARSAYILAN_DUVAR_AYARI.sus, tur: sahne || secim.arka === 'foto' ? 'yok' : 'girih' },
       an: { ...VARSAYILAN_DUVAR_AYARI.an, durum: selamAcik },
     }),
@@ -244,25 +211,10 @@ export const AyetPaylasSayfasi: React.FC = () => {
   );
 
   const gorsel = (genislik: number, kimlik: string) => (
-    <DuvarOnizleme
-      genislik={genislik}
-      yukseklik={genislik * ORAN}
-      ayar={ayar}
-      ayet={ayet}
-      ekran="ana"
-      platform="android"
-      foto={foto}
-      yaziTipleri={yaziTipleri}
-      kimlik={kimlik}
-      an={an}
-      bantlar={sahne && secim.logo ? SAHNE_BANDI : HIKAYE_BANDI}
-      cisimYeri={CISIM_YERI}
-    >
-      {secim.logo ? <Logo genislik={genislik} merkez={sahne ? SAHNE_LOGO_MERKEZI : LOGO_MERKEZI} renk={sahne || fotoKipi ? '#FFFFFF' : duvarRenkleri(ayar).metin} zeminli={fotoKipi} marka={s.ortak.marka} /> : null}
-    </DuvarOnizleme>
+    <HikayeGorseli genislik={genislik} ayar={ayar} ayet={ayet} foto={foto} yaziTipleri={yaziTipleri} kimlik={kimlik} an={an} logo={secim.logo} />
   );
 
-  const onizlemeG = Math.round(Math.min((ekranY * 0.35) / ORAN, ekranG - 64));
+  const onizlemeG = Math.round(Math.min((ekranY * 0.35) / HIKAYE_ORANI, ekranG - 64));
 
   // Fotoğraf: tek parmakla kayar, iki parmakla yaklaşır (duvar kâğıdı düzenleyicisiyle aynı).
   const anlik = useRef({ foto, fotoAyari, fotoKipi, onizlemeG, b: null as { foto: DuvarFotoAyari; mesafe: number | null } | null });
@@ -288,7 +240,7 @@ export const AyetPaylasSayfasi: React.FC = () => {
           return;
         }
         const yakinlik = simdi !== null && b.mesafe !== null ? Math.min(4, Math.max(1, (b.foto.yakinlik * simdi) / Math.max(1, b.mesafe))) : b.foto.yakinlik;
-        const konum = fotoKaydir(gen, gen * ORAN, f.genislik, f.yukseklik, { ...b.foto, yakinlik }, simdi === null ? g.dx : 0, simdi === null ? g.dy : 0);
+        const konum = fotoKaydir(gen, gen * HIKAYE_ORANI, f.genislik, f.yukseklik, { ...b.foto, yakinlik }, simdi === null ? g.dx : 0, simdi === null ? g.dy : 0);
         setFotoAyari((t) => ({ ...t, yakinlik, ...konum }));
       },
       onPanResponderRelease: birak,
@@ -367,7 +319,7 @@ export const AyetPaylasSayfasi: React.FC = () => {
       {/* Paylaşılan görsel: ekran dışında tam boyda çizilir, yalnız yakalanır. */}
       <View style={{ position: 'absolute', left: -10000, top: 0 }} pointerEvents="none" accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
         <View ref={gorselRef} collapsable={false}>
-          {gorsel(GORSEL_GENISLIGI / PixelRatio.get(), 'paylas-tam')}
+          {gorsel(hikayeTamGenisligi(), 'paylas-tam')}
         </View>
       </View>
 
@@ -378,7 +330,7 @@ export const AyetPaylasSayfasi: React.FC = () => {
           accessible
           accessibilityRole="image"
           accessibilityLabel={`${m.sayfa.gorselPaylasin}. ${ayet.meal ?? ayet.ar} ${ayet.kisaKunye}`}
-          style={{ alignSelf: 'center', width: onizlemeG, height: onizlemeG * ORAN, borderRadius: 22, overflow: 'hidden' }}
+          style={{ alignSelf: 'center', width: onizlemeG, height: onizlemeG * HIKAYE_ORANI, borderRadius: 22, overflow: 'hidden' }}
           {...yanit.panHandlers}
         >
           {gorsel(onizlemeG, 'paylas-onizleme')}

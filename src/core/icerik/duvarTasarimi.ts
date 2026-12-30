@@ -442,6 +442,8 @@ export function yaziYerlesimi(
 
 /** Yazı kutusunun cisimle kesişme denetiminde kenar payı (genişlik kesri). */
 export const CISIM_PAYI = 0.04;
+/** Saatten kaçan cismin (pay dahil) dikey sınırları: üstte durum çubuğu, altta fener ve kamera düğmesi. */
+export const CISIM_SINIRI: SaatAlani = [0.06, 0.9];
 
 /** Cisim diski (+ pay) yazı kutusuna değiyor mu? (y kesri `oran` ile genişlik birimine çevrilir.) */
 function kutuyaDeger(k: readonly [number, number], r: number, kutu: readonly [number, number, number, number] | null, oran: number): boolean {
@@ -457,7 +459,8 @@ function kutuyaDeger(k: readonly [number, number], r: number, kutu: readonly [nu
  * Gök cisminin yeri. Sırayla: (1) yazı kutusuna (x1,y1,x2,y2 kesir; `null` = yazı yok) ve saat
  * alanına (tam genişlik dikey aralık; `null` = yok, ör. ana ekran) değmeyen ilk aday; (2) yoksa
  * kutuya değmeyen ilk adayın x'inde, saat alanının hemen ÜSTÜNE (sığmazsa hemen altına) kaydırılmış
- * konum (yine kutuya değmemeli, ekrandan taşmamalı); (3) hiçbiri olmazsa `null` (cisim çizilmez).
+ * konum; (3) yoksa en soldaki adayın x'inde yazının hemen altı. (2) ve (3) kutuya ve saate değmez,
+ * `CISIM_SINIRI`'nda kalır; hiçbiri olmazsa `null` (cisim çizilmez).
  * Kesişme: cismin ışımasız diski + `CISIM_PAYI`. `oran` = yükseklik/genişlik.
  */
 export function cisimKonumuSec(
@@ -474,10 +477,13 @@ export function cisimKonumuSec(
   }
   if (!saatAlani) return null;
   const temel = cisim.konumlar.find((k) => !kutuyaDeger(k, r, kutu, oran));
-  if (!temel) return null;
-  for (const y of [saatAlani[0] - ry, saatAlani[1] + ry]) {
-    const aday: readonly [number, number] = [temel[0], dort(y)];
-    if (y - ry >= 0 && y + ry <= 1 && !kutuyaDeger(aday, r, kutu, oran)) return aday;
+  const yerler: [number, number][] = temel ? [[temel[0], saatAlani[0] - ry], [temel[0], saatAlani[1] + ry]] : [];
+  // 0,005: tam sınırdaki temas yuvarlamayla platformdan platforma değişmesin.
+  if (kutu) yerler.push([Math.min(...cisim.konumlar.map((k) => k[0])), kutu[3] + ry + 0.005]);
+  for (const [x, y] of yerler) {
+    const aday: readonly [number, number] = [x, dort(y)];
+    const saatte = y + ry > saatAlani[0] + 1e-9 && y - ry < saatAlani[1] - 1e-9;
+    if (!saatte && y - ry >= CISIM_SINIRI[0] && y + ry <= CISIM_SINIRI[1] && !kutuyaDeger(aday, r, kutu, oran)) return aday;
   }
   return null;
 }

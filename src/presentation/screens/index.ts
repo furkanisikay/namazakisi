@@ -32,7 +32,6 @@ export const ekranYukle = {
   NamazVakitleriSayfasi: () => (require('./NamazVakitleriSayfasi') as typeof import('./NamazVakitleriSayfasi')).NamazVakitleriSayfasi,
   SaatVeWidgetSayfasi: () => (require('./SaatVeWidgetSayfasi') as typeof import('./SaatVeWidgetSayfasi')).SaatVeWidgetSayfasi,
   GununAyetiSayfasi: () => (require('./GununAyetiSayfasi') as typeof import('./GununAyetiSayfasi')).GununAyetiSayfasi,
-  GununAyetiAyarlariSayfasi: () => (require('./GununAyetiAyarlariSayfasi') as typeof import('./GununAyetiAyarlariSayfasi')).GununAyetiAyarlariSayfasi,
   DuvarDuzenleyiciSayfasi: () => (require('./DuvarDuzenleyiciSayfasi') as typeof import('./DuvarDuzenleyiciSayfasi')).DuvarDuzenleyiciSayfasi,
   AyetPaylasSayfasi: () => (require('./AyetPaylasSayfasi') as typeof import('./AyetPaylasSayfasi')).AyetPaylasSayfasi,
   CumaHutbesiSayfasi: () => (require('./CumaHutbesiSayfasi') as typeof import('./CumaHutbesiSayfasi')).CumaHutbesiSayfasi,
