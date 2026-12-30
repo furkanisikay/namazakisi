@@ -19,6 +19,7 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     paylasilamadi: "Sharing isn't available on this device.",
     gorselPaylasin: 'Share as image',
     logoGoster: 'Namaz Akışı logo',
+    arapcaSigmiyor: "The Arabic text doesn't fit this image.",
     hikayeNotu: 'Fits Instagram, WhatsApp and Facebook stories exactly.',
     dun: 'Yesterday',
     mealYok: 'No translation in this language yet; the Arabic text is shown.',

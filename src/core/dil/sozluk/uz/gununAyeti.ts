@@ -20,6 +20,7 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     paylasilamadi: 'Бу қурилмада улашиш мавжуд эмас.',
     gorselPaylasin: 'Расм сифатида улашиш',
     logoGoster: 'Логотип',
+    arapcaSigmiyor: 'Арабча матн бу расмга сиғмайди.',
     hikayeNotu: 'Instagram, WhatsApp ва Facebook сторисларига айнан мос.',
     dun: 'Кеча',
     mealYok: 'Бу тилда ҳали таржима йўқ; арабча матн кўрсатилади.',

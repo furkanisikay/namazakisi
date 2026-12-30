@@ -19,6 +19,7 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     paylasilamadi: 'Okugabana tekusoboka ku ssimu eno.',
     gorselPaylasin: 'Gabana ng’ekifaananyi',
     logoGoster: 'Logo',
+    arapcaSigmiyor: 'Ebiwandiiko by’Oluwarabu tebigya mu kifaananyi kino.',
     hikayeNotu: 'Kisobola okugabanibwa ku Instagram, WhatsApp n’ebirala.',
     dun: 'Jjo',
     mealYok: 'Tewannabaawo nkyusa mu lulimi luno; ekiwandiiko ky’Oluwarabu kye kirabika.',

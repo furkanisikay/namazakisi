@@ -20,6 +20,7 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     paylasilamadi: 'Talibu kani tilifoŋ ŋɔ zuɣu.',
     gorselPaylasin: 'Talimi ya ka di nyɛ foto',
     logoGoster: 'Logo',
+    arapcaSigmiyor: 'Larabanchi sabbu bi yɛn nya shee anfooni ŋɔ ni.',
     hikayeNotu: 'Yi ni tooi talim li Instagram, WhatsApp mini din pahi.',
     dun: 'Sɔɣa',
     mealYok: 'Gbinni na kani balli ŋɔ ni; bɛ wuhiri Larabanchi sabbu maa.',

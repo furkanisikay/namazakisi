@@ -19,6 +19,7 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     paylasilamadi: 'Kushiriki hakupatikani kwenye kifaa hiki.',
     gorselPaylasin: 'Shiriki kama picha',
     logoGoster: 'Nembo',
+    arapcaSigmiyor: 'Maandishi ya Kiarabu hayatoshei kwenye picha hii.',
     hikayeNotu: 'Inafaa kabisa kwa stori za Instagram, WhatsApp na Facebook.',
     dun: 'Jana',
     mealYok: 'Bado hakuna tafsiri katika lugha hii; maandishi ya Kiarabu yanaonyeshwa.',

@@ -19,6 +19,7 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     paylasilamadi: 'Kokabola ekoki te na esaleli oyo.',
     gorselPaylasin: 'Bokabola lokola elilingi',
     logoGoster: 'Logo',
+    arapcaSigmiyor: 'Makomi ya Arabe ekoki na elilingi oyo te.',
     hikayeNotu: 'Ebongi mpenza mpo na ba stories ya Instagram, WhatsApp mpe Facebook.',
     dun: 'Lobi eleki',
     mealYok: 'Libongoli na lokota oyo ezali naino te; maloba ya Arabe nde emonisami.',

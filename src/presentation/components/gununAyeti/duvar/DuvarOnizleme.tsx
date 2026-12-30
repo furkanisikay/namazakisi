@@ -45,6 +45,8 @@ export interface DuvarYerlesimi {
   ust: number;
   yukseklik: number;
   durum: { ust: number; yukseklik: number } | null;
+  /** Arapça istendi ama sığmadığı için düştü. */
+  arapcaDustu: boolean;
 }
 
 interface Aday {
@@ -164,9 +166,10 @@ export const DuvarOnizleme: React.FC<DuvarOnizlemeProps> = ({
   );
 
   const [yUst, yBoy, dUst, dBoy] = secim && y > 0 ? [secim.ust, secim.h / y, secim.durum?.ust ?? null, secim.durum ? secim.durum.h / y : null] : [null, null, null, null];
+  const arapcaDustu = ayar.arapca && !!ayet.meal && !!secim && !secim.aday.arapca;
   React.useEffect(() => {
-    if (yUst !== null) onYerlesim?.({ ust: yUst, yukseklik: yBoy, durum: dUst !== null && dBoy !== null ? { ust: dUst, yukseklik: dBoy } : null });
-  }, [yUst, yBoy, dUst, dBoy, onYerlesim]);
+    if (yUst !== null) onYerlesim?.({ ust: yUst, yukseklik: yBoy, durum: dUst !== null && dBoy !== null ? { ust: dUst, yukseklik: dBoy } : null, arapcaDustu });
+  }, [yUst, yBoy, dUst, dBoy, arapcaDustu, onYerlesim]);
 
   const pay = yaziYanPayi(etkin);
   const kutuKur = (ust: number, h: number): YaziKutusu => [pay, ust, 1 - pay, ust + h / y];

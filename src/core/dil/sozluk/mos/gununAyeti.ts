@@ -19,6 +19,7 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     paylasilamadi: 'Tʋmsg pa be telefõn-kãngã pʋgẽ ye.',
     gorselPaylasin: 'Tʋm-y wala foto',
     logoGoster: 'Logo',
+    arapcaSigmiyor: 'Arab gʋlsgã pa sek ne foto-kãngã ye.',
     hikayeNotu: 'Y tõe n tʋm-a Instagram, WhatsApp la a taaba.',
     dun: 'Zaame',
     mealYok: 'Lebgr nan ka be goam-kãngã pʋgẽ ye; b wilgda Arab gʋlsgã.',

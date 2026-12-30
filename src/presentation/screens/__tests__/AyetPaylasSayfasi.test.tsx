@@ -3,7 +3,7 @@
  * künye ve meal kaynağı hep durur, fotoğraf saklanmaz, seçim hatırlanır.
  */
 import React from 'react';
-import { act, fireEvent, render, waitFor } from '@testing-library/react-native';
+import { act, fireEvent, render, waitFor, within } from '@testing-library/react-native';
 import { AyetPaylasSayfasi, secimNormalize } from '../AyetPaylasSayfasi';
 import { anAyetiGorunumu, aktifNamazGunu, gununAyetiGorunumu, gununAyetiKaydi, isoGun } from '../../../core/icerik/gununAyeti';
 import { ingilizceyeGec, turkceKalanlar } from '../../../__tests__/yardimci/ingilizceDenetimi';
@@ -110,6 +110,22 @@ describe('AyetPaylasSayfasi', () => {
         fireEvent.press(e.getByTestId('ayet-paylas-arka-cuma'));
         expect(e.getByTestId('ayet-paylas-selam').props.accessibilityState.checked).toBe(true);
         gun.mockRestore();
+    });
+
+    it('Arapça sahneye sığmayıp düşerse söylenir; gökte ve anahtar kapalıyken söylenmez', async () => {
+        const e = await ac();
+        expect(e.queryByTestId('ayet-paylas-arapca-not')).toBeNull();
+        fireEvent.press(e.getByTestId('ayet-paylas-arka-cuma'));
+        const kayit = { includeHiddenElements: true };
+        const { ar } = gununAyetiGorunumu(gununAyetiKaydi(isoGun(aktifNamazGunu(new Date(), () => null)), 'tr'), 'tr');
+        for (let i = 0; i < 40; i++) {
+            const olcumler = e.queryAllByTestId('duvar-yazi-olcum', kayit);
+            if (!olcumler.length) break;
+            olcumler.forEach((o) => fireEvent(o, 'layout', { nativeEvent: { layout: { height: within(o).queryByText(ar, kayit) ? 2000 : 20 } } }));
+        }
+        expect(e.getByTestId('ayet-paylas-arapca-not')).toBeTruthy();
+        fireEvent.press(e.getByTestId('ayet-paylas-arapca'));
+        expect(e.queryByTestId('ayet-paylas-arapca-not')).toBeNull();
     });
 
     it('sahne ayeti seçilince sahnesi de gelir; açılış ayeti rotadan', async () => {

@@ -20,6 +20,7 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     paylasilamadi: 'ߕߌߟߊߟߌ ߕߍ߫ ߛߋ߫ ߞߊ߬ ߞߍ߫ ߣߌ߲߬ ߡߌߣߍ߲ ߣߊ߬.',
     gorselPaylasin: 'ߊ߬ ߕߌߟߊ ߖߊ߭ ߦߋ߫',
     logoGoster: 'ߟߏߜ߭ߏ',
+    arapcaSigmiyor: 'ߊߙߊߓߎߞߊ߲ ߕߍ߫ ߛߋ߫ ߣߌ߲߬ ߖߌ߬ߦߊ߬ߓߍ ߟߊ߫.',
     hikayeNotu: 'ߊ߬ ߓߍ߫ ߛߋ߫ ߞߊ߬ ߕߌߟߊ Instagram߸ WhatsApp ߊߣߌ ߕߐ߮ ߟߎ߬ ߞߊ߲.',
     dun: 'ߞߎߣߎ߲߬',
     mealYok: 'ߓߊߦߍߟߍߡߊ߲ߠߌ ߛߌ߫ ߕߍ߫ ߣߌ߲߬ ߞߊ߲ ߣߊ߬ ߝߟߐ; ߊߙߊߓߎߞߊ߲ ߛߓߍ߫ ߓߍ߫ ߦߌ߬ߘߊ߬.',

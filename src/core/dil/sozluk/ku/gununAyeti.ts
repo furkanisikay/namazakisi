@@ -20,6 +20,7 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     paylasilamadi: 'Parvekirin li ser vê cîhazê tune.',
     gorselPaylasin: 'Wekî wêne parve bikin',
     logoGoster: 'Logo',
+    arapcaSigmiyor: 'Nivîsa erebî di vê wêneyê de cih nagire.',
     hikayeNotu: 'Ji bo çîrokên Instagram, WhatsApp û Facebookê tam li gorî ye.',
     dun: 'Duh',
     mealYok: 'Hîn wergera bi vî zimanî tune; tenê nivîsa Erebî tê nîşandan.',

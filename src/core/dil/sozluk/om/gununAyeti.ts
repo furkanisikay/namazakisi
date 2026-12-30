@@ -19,6 +19,7 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     paylasilamadi: "Qooddachuun meeshaa kana irratti hin danda'amu.",
     gorselPaylasin: 'Akka suuraatti qooddadhaa',
     logoGoster: 'Asxaa',
+    arapcaSigmiyor: 'Barreeffamni Arabaa suuraa kanaaf hin gahu.',
     hikayeNotu: "Seenaa Instagram, WhatsApp fi Facebook'iif sirriitti ta'a.",
     dun: 'Kaleessa',
     mealYok: "Afaan kanaan ammallee hiikkaan hin jiru; barreeffamni Arabaa mul'ata.",

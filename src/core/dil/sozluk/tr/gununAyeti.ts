@@ -29,6 +29,7 @@ export const gununAyeti = {
     gorselPaylasin: 'Görsel paylaşın',
     /** Paylaşım görselindeki küçük logo (anahtar). */
     logoGoster: 'Namaz Akışı logosu',
+    arapcaSigmiyor: 'Arapçası bu görsele sığmıyor.',
     hikayeNotu: 'Instagram, WhatsApp ve Facebook hikâyelerine tam oturur.',
     dun: 'Dün',
     mealYok: 'Bu dilde meal henüz yok; Arapça metin gösteriliyor.',

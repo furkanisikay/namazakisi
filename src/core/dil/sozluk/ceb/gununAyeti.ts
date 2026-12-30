@@ -20,6 +20,7 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     paylasilamadi: 'Dili magamit ang pagpaambit niining device.',
     gorselPaylasin: 'Ipaambit isip hulagway',
     logoGoster: 'Logo',
+    arapcaSigmiyor: 'Dili mohaom niining hulagway ang tekstong Arabiko.',
     hikayeNotu: 'Haom kaayo sa mga story sa Instagram, WhatsApp ug Facebook.',
     dun: 'Kagahapon',
     mealYok: 'Wala pay hubad niining pinulongan; ang Arabikong teksto ang gipakita.',

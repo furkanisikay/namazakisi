@@ -20,6 +20,7 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     paylasilamadi: 'Gusangiza ntibishoboka kuri iki gikoresho.',
     gorselPaylasin: 'Musangize nk’ishusho',
     logoGoster: 'Logo',
+    arapcaSigmiyor: 'Icandikwa c’icarabu ntigikwiye muri iyi shusho.',
     hikayeNotu: 'Bishobora gusangizwa kuri Instagram, WhatsApp n’ahandi.',
     dun: 'Ejo haheze',
     mealYok: 'Nta busobanuro buraboneka muri uru rurimi; herekanwa inyandiko y’Icarabu.',

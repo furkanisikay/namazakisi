@@ -38,6 +38,7 @@ import { kisaBildirimGoster } from '../components/common/KisaBildirim';
 import { NotSatiri } from '../components/ortak/NotSatiri';
 import { ayetGorseliniPaylas } from '../components/gununAyeti/AyetGorseli';
 import { HIKAYE_ORANI, HIKAYE_YAZI_MERKEZI, HikayeGorseli, hikayeTamGenisligi } from '../components/gununAyeti/HikayeGorseli';
+import type { DuvarYerlesimi } from '../components/gununAyeti/duvar/DuvarOnizleme';
 import { ZeminKaresi, type FotoKaynagi } from '../components/gununAyeti/duvar/DuvarSahnesi';
 import { useDuvarYaziTipleri } from '../components/gununAyeti/duvar/DuvarYazisi';
 import { Kaydirici } from '../components/gununAyeti/duvar/Kaydirici';
@@ -141,6 +142,9 @@ export const AyetPaylasSayfasi: React.FC = () => {
   const dokunuldu = useRef(false);
   /** Kişinin bu açılışta seçtiği arka plan ayet değişince korunur. */
   const arkaSecildi = useRef(false);
+  /** Sahnede konunun üstüne sığmayan Arapça düşer; çip açıkken sessiz kalmasın. */
+  const [arapcaDustu, setArapcaDustu] = useState(false);
+  const yerlesti = useCallback((y: DuvarYerlesimi) => setArapcaDustu(y.arapcaDustu), []);
   const [selam, setSelam] = useState<boolean | null>(null);
 
   useEffect(() => {
@@ -342,7 +346,7 @@ export const AyetPaylasSayfasi: React.FC = () => {
           style={{ alignSelf: 'center', width: onizlemeG, height: onizlemeG * HIKAYE_ORANI, borderRadius: 22, overflow: 'hidden' }}
           {...yanit.panHandlers}
         >
-          <HikayeGorseli genislik={onizlemeG} ayar={ayar} ayet={ayet} foto={foto} yaziTipleri={yaziTipleri} kimlik="paylas-onizleme" an={an} logo={secim.logo} />
+          <HikayeGorseli genislik={onizlemeG} ayar={ayar} ayet={ayet} foto={foto} yaziTipleri={yaziTipleri} kimlik="paylas-onizleme" an={an} logo={secim.logo} onYerlesim={yerlesti} />
         </View>
         {fotoKipi ? <Text style={{ marginTop: 8, textAlign: 'center', fontSize: 12, color: renkler.metinIkincil }}>{m.duvar.fotoIpucu}</Text> : null}
       </View>
@@ -377,6 +381,7 @@ export const AyetPaylasSayfasi: React.FC = () => {
           {ayet.meal ? cip(s.rehber.sayfa.secim.arapca, secim.arapca, (arapca) => sec({ arapca }), 'ayet-paylas-arapca') : null}
           {sahne && SELAMLI.includes(sahne.an) ? cip(anDurumYazisi(sahne.an, dil), selamAcik, setSelam, 'ayet-paylas-selam') : null}
         </View>
+        {arapcaDustu ? <NotSatiri testID="ayet-paylas-arapca-not" metin={m.sayfa.arapcaSigmiyor} style={{ marginTop: 8 }} /> : null}
 
         <FlatList
           horizontal

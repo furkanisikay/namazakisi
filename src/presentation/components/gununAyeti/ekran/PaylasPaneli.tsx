@@ -10,8 +10,9 @@ import { Depolama } from '../../../../data/local/Depolama';
 import { useMetin } from '../../../hooks/useMetin';
 import { Anahtar } from '../../common/Anahtar';
 import { kisaBildirimGoster } from '../../common/KisaBildirim';
+import { NotSatiri } from '../../ortak/NotSatiri';
 import { ayetGorseliniPaylas } from '../AyetGorseli';
-import type { DuvarOnizlemeProps } from '../duvar/DuvarOnizleme';
+import type { DuvarOnizlemeProps, DuvarYerlesimi } from '../duvar/DuvarOnizleme';
 import { HIKAYE_ORANI, HIKAYE_YAZI_MERKEZI, HikayeGorseli, hikayeTamGenisligi } from '../HikayeGorseli';
 import { PanelBasligi, PanelDugmesi } from './PanelParcalari';
 
@@ -55,6 +56,9 @@ export const PaylasPaneli: React.FC<Props> = ({ ayet, ayar, foto, yaziTipleri, o
     };
   }, []);
 
+  /** Uzun ayette Arapça sığmayıp düşebilir; anahtar açıkken sessiz kalmasın. */
+  const [arapcaDustu, setArapcaDustu] = React.useState(false);
+  const yerlesti = React.useCallback((y: DuvarYerlesimi) => setArapcaDustu(y.arapcaDustu), []);
   const degistir = (degisen: Partial<typeof secim>) => {
     setSecim((o) => ({ ...o, ...degisen }));
     Depolama.guncelle<Partial<typeof secim>>(DEPOLAMA_ANAHTARLARI.GUNUN_AYETI_PAYLASIM, (eski) => ({ ...eski, ...degisen })).catch(() => undefined);
@@ -104,13 +108,14 @@ export const PaylasPaneli: React.FC<Props> = ({ ayet, ayar, foto, yaziTipleri, o
           activeOpacity={0.85}
           style={{ width: ONIZLEME_G, height: ONIZLEME_G * HIKAYE_ORANI, borderRadius: 14, overflow: 'hidden' }}
         >
-          <HikayeGorseli {...ortak} genislik={ONIZLEME_G} kimlik="ayet-hikaye-kucuk" />
+          <HikayeGorseli {...ortak} genislik={ONIZLEME_G} kimlik="ayet-hikaye-kucuk" onYerlesim={yerlesti} />
         </TouchableOpacity>
         <View style={{ flex: 1, marginStart: 16, gap: 10 }}>
           <PanelDugmesi testID="gunun-ayeti-gorsel-paylas" genis ana ikon="image" metin={m.ekran.hikayede} mesgul={mesgul} onPress={() => void gorseliPaylas()} />
           <PanelDugmesi testID="gunun-ayeti-metin-paylas" genis ikon="align-left" metin={m.sayfa.metniPaylasin} onPress={metniPaylas} />
           <View>
             {ayet.meal ? anahtar('gunun-ayeti-paylas-arapca', s.rehber.sayfa.secim.arapca, secim.arapca, (arapca) => degistir({ arapca })) : null}
+            {arapcaDustu ? <NotSatiri testID="gunun-ayeti-paylas-arapca-not" metin={m.sayfa.arapcaSigmiyor} /> : null}
             {anahtar('gunun-ayeti-logo', m.sayfa.logoGoster, secim.logo, (logo) => degistir({ logo }))}
           </View>
         </View>
