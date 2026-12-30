@@ -19,12 +19,21 @@ data class AyetMetinleri(
     val sigmiyor: String,
     val acin: String,
     val arapcaKaynagi: String,
+    val bilgiEtiketi: String = "",
+    val bilgiIpucu: String = "",
 )
+
+/** "İkisi": ayetin altındaki bilgi. Widget [soru]yu, duvar kâğıdı [cumle]yi gösterir. */
+data class BilgiEki(val soru: String, val cumle: String, val kunye: String)
+
+/** Ayet ailesinin widget'ları: içeriği tür belirler, uygulamadaki seçim yalnız ekranı ve kilit ekranını yönetir. */
+enum class AyetWidgetTuru(val kod: String) { AYET("ayet"), BILGI("bilgi"), IKISI("ikisi") }
 
 /**
  * Planın bir günü. [meal] null olabilir (meali olmayan dil): o zaman yalnız Arapça çizilir.
  * [vakitler] konum varsa o namaz gününün imsak, güneş, ikindi, akşam, yatsı vakitleri (epoch ms;
- * vakte uyan gök için), yoksa `null`.
+ * vakte uyan gök için), yoksa `null`. [soru] doluysa kayıt bir bilgidir: [ar] boş, [meal] cevaptır.
+ * [kutuSoru] bilgi widget'larının sorusu; [kutuAyet] kaydın kendisi günün ayeti değilse ayet widget'ınınki.
  */
 data class AyetKaydi(
     val gun: String,
@@ -35,6 +44,10 @@ data class AyetKaydi(
     val kisaKunye: String,
     val mealKaynagi: String?,
     val vakitler: List<Long>? = null,
+    val soru: String? = null,
+    val ek: BilgiEki? = null,
+    val kutuSoru: String? = null,
+    val kutuAyet: AyetKaydi? = null,
 )
 
 enum class DuvarYeri(val kod: String) {
@@ -178,6 +191,8 @@ object GununAyetiKurallari {
                 sigmiyor = m.optString("sigmiyor"),
                 acin = m.optString("acin"),
                 arapcaKaynagi = m.optString("arapcaKaynagi"),
+                bilgiEtiketi = m.optString("bilgiEtiketi"),
+                bilgiIpucu = m.optString("bilgiIpucu"),
             )
             val dizi = o.optJSONArray("plan") ?: return null
             val plan = (0 until dizi.length()).mapNotNull { i -> dizi.optJSONObject(i)?.let(::kaydiCoz) }
@@ -228,14 +243,16 @@ object GununAyetiKurallari {
 
     internal fun kaydiCoz(o: JSONObject): AyetKaydi? {
         if (!o.has("baslangicMs")) return null
-        val ar = metinVeyaNull(o, "ar") ?: return null
+        val soru = metinVeyaNull(o, "soru")
+        val meal = metinVeyaNull(o, "meal")
+        val ar = metinVeyaNull(o, "ar") ?: if (soru != null && meal != null) "" else return null
         val ref = metinVeyaNull(o, "ref") ?: return null
         return AyetKaydi(
             gun = o.optString("gun"),
             baslangicMs = o.getLong("baslangicMs"),
             ref = ref,
             ar = ar,
-            meal = metinVeyaNull(o, "meal"),
+            meal = meal,
             kisaKunye = metinVeyaNull(o, "kisaKunye") ?: ref,
             mealKaynagi = metinVeyaNull(o, "mealKaynagi"),
             vakitler = try {
@@ -243,8 +260,34 @@ object GununAyetiKurallari {
             } catch (_: Exception) {
                 null
             },
+            soru = soru,
+            ek = o.optJSONObject("ek")?.let { e ->
+                val ekSoru = metinVeyaNull(e, "soru")
+                val cumle = metinVeyaNull(e, "cumle")
+                if (ekSoru == null || cumle == null) null else BilgiEki(ekSoru, cumle, metinVeyaNull(e, "kunye").orEmpty())
+            },
+            kutuSoru = metinVeyaNull(o, "kutuSoru"),
+            kutuAyet = o.optJSONObject("kutuAyet")?.let { a ->
+                kaydiCoz(a.put("gun", o.optString("gun")).put("baslangicMs", o.getLong("baslangicMs")))
+            },
         )
     }
+
+    /**
+     * Kaydın bu widget türündeki hâli; tür için içerik yoksa (eski yük) `null` → "uygulamayı açın" kartı.
+     * Bilgide yalnız soru görünür, cevap dokununca açılır (duvar kâğıdına dokunulamaz: orada cevap yazar).
+     */
+    fun widgetKaydi(k: AyetKaydi, tur: AyetWidgetTuru, metin: AyetMetinleri): AyetKaydi? {
+        if (tur == AyetWidgetTuru.BILGI) {
+            val soru = k.kutuSoru ?: return null
+            return k.copy(ar = "", meal = soru, kisaKunye = metin.bilgiIpucu, mealKaynagi = null, soru = soru, ek = null)
+        }
+        val ayet = (k.kutuAyet ?: k).takeIf { it.soru == null } ?: return null
+        return ayet.copy(ek = k.kutuSoru?.takeIf { tur == AyetWidgetTuru.IKISI }?.let { BilgiEki(it, "", "") })
+    }
+
+    fun widgetMetni(tur: AyetWidgetTuru, metin: AyetMetinleri): AyetMetinleri =
+        if (tur == AyetWidgetTuru.BILGI) metin.copy(etiket = metin.bilgiEtiketi) else metin
 
     /** JSON `null` ve boş dize → null (Android org.json `optString` null için "null" döndürür). */
     private fun metinVeyaNull(o: JSONObject, ad: String): String? =
@@ -328,12 +371,13 @@ object GununAyetiKurallari {
             metin.arapcaKaynagi.takeIf { (arapcaGorunuyor || k.meal == null) && it.isNotBlank() },
         ).joinToString(" · ")
 
-    /** Ekran okuyucu metni: etiket, meal (yoksa Arapça), künye — tamamı, kesmesiz. */
+    /** Ekran okuyucu metni: etiket, meal (yoksa Arapça), künye, varsa bilginin sorusu — tamamı, kesmesiz. */
     fun erisimMetni(k: AyetKaydi, metin: AyetMetinleri): String =
         listOfNotNull(
             metin.etiket.takeIf { it.isNotBlank() },
             k.meal ?: k.ar,
             widgetKunyesi(k, metin, mealGorunuyor = true, arapcaGorunuyor = k.meal == null),
+            k.ek?.soru,
         ).fold("") { birikim, parca ->
             when {
                 birikim.isEmpty() -> parca
@@ -344,7 +388,8 @@ object GununAyetiKurallari {
         }
 
     /** Duvar kâğıdında Arapça satır çizilsin mi? Meal yoksa Arapça tek içeriktir (ayardan bağımsız). */
-    fun duvardaArapca(k: AyetKaydi, ayar: DuvarAyari): Boolean = ayar.arapca || k.meal == null
+    fun duvardaArapca(k: AyetKaydi, ayar: DuvarAyari): Boolean =
+        (ayar.arapca || k.meal == null) && k.ar.isNotEmpty()
 
     /**
      * Duvar kâğıdı İMZASI: bu değişmedikçe görsel yeniden yazılmaz. Yük her açılışta, konum
@@ -383,6 +428,7 @@ object GununAyetiKurallari {
         } else if (ayar.sus.tur == SusTuru.YOK) SusTuru.YOK.kod else "${ayar.sus.tur.kod}:${ayar.sus.belirginlik}"
         return listOf(
             k.gun, k.ref, k.ar, k.meal.orEmpty(), k.kisaKunye, k.mealKaynagi.orEmpty(), metin.arapcaKaynagi,
+            k.ek?.cumle.orEmpty(),
             ayar.yer.kod, zemin, ayar.arapca.toString(),
             if (DuvarEkrani.KILIT in ekranlar) y.kilitY.toString() else "-",
             if (DuvarEkrani.ANA in ekranlar) y.anaY.toString() else "-",
@@ -458,9 +504,11 @@ object AyetDuzenSecici {
      * - 4×3: büyük yazı + tarih (Arapça ≤3 satır) → büyük yalnız meal → 4×2 yazısıyla aynı iki adım.
      * - 2×2: meal; "hat" seçiliyse yalnız Arapça (sığmazsa kısaltma yerine "dokunun").
      * - 4×1: iki satır meal, Arapça YOK.
+     * - Arapça yoksa (bilgi) yalnız meal düzenleri.
      * - Meal yoksa (meali olmayan dil) her boyutta yalnız Arapça; şeritte tek satır sığarsa.
      */
-    fun adaylar(boyut: AyetBoyutu, icerik: AyetIcerigi, mealVar: Boolean): List<AyetAdayi> {
+    fun adaylar(boyut: AyetBoyutu, icerik: AyetIcerigi, mealVar: Boolean, arapcaVar: Boolean = true): List<AyetAdayi> {
+        if (!arapcaVar) return adaylar(boyut, AyetIcerigi.MEAL, mealVar = true).filter { it.duzen == AyetDuzeni.MEAL }
         if (!mealVar) {
             return when (boyut) {
                 AyetBoyutu.SERIT -> listOf(AyetAdayi(AyetDuzeni.HAT, enFazlaArapcaSatir = 1))

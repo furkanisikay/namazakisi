@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- "Bunu biliyor muydunuz?" widget'ı: davranışı `gunun_ayeti_widget_info` ile aynı, 2×2 başlar. -->
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:configure="com.furkanisikay.namazakisi.widget.WidgetYapilandirmaActivity"
+    android:description="@string/widget_bilgi_aciklama"
+    android:initialLayout="@layout/widget_bilgi_onizleme"
+    android:minHeight="110dp"
+    android:minResizeHeight="40dp"
+    android:minResizeWidth="110dp"
+    android:minWidth="110dp"
+    android:previewLayout="@layout/widget_bilgi_onizleme"
+    android:resizeMode="horizontal|vertical"
+    android:targetCellHeight="2"
+    android:targetCellWidth="2"
+    android:updatePeriodMillis="0"
+    android:widgetCategory="home_screen"
+    android:widgetFeatures="reconfigurable|configuration_optional" />

@@ -29,6 +29,15 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     iosNot:
       'Виҷет худаш иваз мешавад. Барои он ки тасвири замина низ дар тӯли рӯз иваз шавад, дар «Фармонҳои зуд» метавонед барои вақтҳои дилхоҳатон боз автоматикунониҳо илова кунед.',
   },
+  bilgi: {
+    baslik: 'Оё шумо медонистед?',
+    neDemek: '«{soz}» чӣ маъно дорад?',
+    cevap: 'Ҷавобро бинед',
+    ayet: 'Оят',
+    bilgi: 'Дониш',
+    ikisi: 'Ҳарду',
+    sirayla: 'Бо навбат',
+  },
   ayar: {
     widgetEkleyin: 'Ба экрани асосӣ виҷет илова кунед',
     widgetEkleyinAciklama: 'Ҷои холии экрани асосиро пахш карда нигоҳ доред, Виҷетҳо, Namaz Akışı, Ояти рӯз',
@@ -114,8 +123,7 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     yenilenir: 'Худкорна навсозӣ мешавад',
     birKezKurulur: 'Танҳо як бор танзим мешавад',
     digerleri: 'Виджет ва ғайра',
-    widgetGorunur: 'Бе кушодани барнома дида мешавад',
-    siklikBaslik: 'Оят чанд вақт пас иваз шавад',
+    siklikBaslik: 'Чанд вақт пас иваз шавад',
     saatBasi: 'Ҳар соат',
     arayla: '{sure}',
     siradaki: 'Навбатӣ: {an}',

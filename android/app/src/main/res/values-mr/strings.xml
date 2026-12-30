@@ -12,6 +12,11 @@
   <string name="widget_klasik_genis_aciklama">क्लासिक हिरवे स्वरूप: उलटगणती आणि आजच्या नमाजच्या वेळा</string>
   <string name="widget_ayet_adi">आजची आयत</string>
   <string name="widget_ayet_aciklama">एक आयत आणि तिचे भाषांतर, दररोज फज्रला नवीन</string>
+  <string name="widget_bilgi_adi">तुम्हाला हे माहीत होते का?</string>
+  <string name="widget_bilgi_aciklama">उत्तर पाहा</string>
+  <string name="widget_bilgi_ornek">“Allahu akbar” चा अर्थ काय?</string>
+  <string name="widget_ikisi_adi">आयत · माहिती</string>
+  <string name="widget_ikisi_aciklama">आजची आयत · तुम्हाला हे माहीत होते का?</string>
   <string name="widget_ayar_zemin_palet">ॲपचा रंग (हलकी छटा)</string>
   <string name="widget_ayar_ayet_icerik">चौकोनी आकारात दाखवा</string>
   <string name="widget_ayar_ayet_icerik_meal">भाषांतर</string>

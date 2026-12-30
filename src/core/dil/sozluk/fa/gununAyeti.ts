@@ -30,6 +30,15 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     iosNot:
       'ابزارک خودش عوض می‌شود. برای اینکه تصویر زمینه هم در طول روز عوض شود، می‌توانید در میانبرها برای ساعت‌های دلخواه خودکارسازی‌های بیشتری بیفزایید.',
   },
+  bilgi: {
+    baslik: 'آیا می‌دانستید؟',
+    neDemek: '«{soz}» یعنی چه؟',
+    cevap: 'دیدن پاسخ',
+    ayet: 'آیه',
+    bilgi: 'دانستنی',
+    ikisi: 'هر دو',
+    sirayla: 'به نوبت',
+  },
   ayar: {
     widgetEkleyin: 'افزودن ابزارک به صفحهٔ اصلی',
     widgetEkleyinAciklama: 'روی جای خالی صفحهٔ اصلی انگشت را نگه دارید، ابزارک‌ها، Namaz Akışı، آیهٔ روز',
@@ -115,8 +124,7 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     yenilenir: 'به‌طور خودکار تازه می‌شود',
     birKezKurulur: 'فقط یک‌بار راه‌اندازی می‌شود',
     digerleri: 'ویجت و موارد بیشتر',
-    widgetGorunur: 'قابل مشاهده بدون باز کردن برنامه',
-    siklikBaslik: 'آیه هر چند وقت عوض شود',
+    siklikBaslik: 'هر چند وقت عوض شود',
     saatBasi: 'هر ساعت',
     arayla: 'هر {sure}',
     siradaki: 'بعدی: {an}',

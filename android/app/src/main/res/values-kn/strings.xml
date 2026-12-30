@@ -12,6 +12,11 @@
   <string name="widget_klasik_genis_aciklama">ಕ್ಲಾಸಿಕ್ ಹಸಿರು ನೋಟ: ಕೌಂಟ್‌ಡೌನ್ ಮತ್ತು ಇಂದಿನ ನಮಾಝ್ ಸಮಯಗಳು</string>
   <string name="widget_ayet_adi">ದಿನದ ವಚನ</string>
   <string name="widget_ayet_aciklama">ಒಂದು ವಚನ ಮತ್ತು ಅದರ ಅರ್ಥಾನುವಾದ, ಪ್ರತಿದಿನ ಫಜ್ರ್ ಸಮಯದಲ್ಲಿ ನವೀಕರಣ</string>
+  <string name="widget_bilgi_adi">ಇದು ನಿಮಗೆ ತಿಳಿದಿತ್ತೇ?</string>
+  <string name="widget_bilgi_aciklama">ಉತ್ತರ ನೋಡಿ</string>
+  <string name="widget_bilgi_ornek">“Allahu akbar” ಅರ್ಥವೇನು?</string>
+  <string name="widget_ikisi_adi">ಆಯತ್ · ಮಾಹಿತಿ</string>
+  <string name="widget_ikisi_aciklama">ದಿನದ ವಚನ · ಇದು ನಿಮಗೆ ತಿಳಿದಿತ್ತೇ?</string>
   <string name="widget_ayar_zemin_palet">ಆ್ಯಪ್ ಬಣ್ಣ (ತಿಳಿ ಛಾಯೆ)</string>
   <string name="widget_ayar_ayet_icerik">ಚೌಕ ಗಾತ್ರದಲ್ಲಿ ತೋರಿಸಿ</string>
   <string name="widget_ayar_ayet_icerik_meal">ಅರ್ಥಾನುವಾದ</string>

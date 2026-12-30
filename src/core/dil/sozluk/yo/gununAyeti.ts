@@ -29,6 +29,15 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     iosNot:
       'Widget ń yí padà fúnra rẹ̀. Kí àwòrán ẹ̀yìn náà lè yí padà láàárín ọjọ́, ẹ lè fi àwọn iṣẹ́ aládàáṣe míì kún Shortcuts ní àwọn àkókò tí ẹ bá fẹ́.',
   },
+  bilgi: {
+    baslik: 'Ṣé ẹ mọ̀ èyí?',
+    neDemek: 'Kí ni ìtumọ̀ “{soz}”?',
+    cevap: 'Wo ìdáhùn',
+    ayet: 'Āyah',
+    bilgi: 'Ìmọ̀',
+    ikisi: 'Méjèèjì',
+    sirayla: 'Ní ìyípo',
+  },
   ayar: {
     widgetEkleyin: 'Ẹ fi wíjẹ́ẹ̀tì kún ojú-ìbòjú ilé yín',
     widgetEkleyinAciklama: 'Ẹ tẹ ibi òfo kan lórí ojú-ìbòjú ilé pẹ́, Widgets, Namaz Akışı, Āyah ti òní',
@@ -113,8 +122,7 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     yenilenir: 'Kí ó máa yí padà fúnra rẹ̀',
     birKezKurulur: 'Ṣí Shortcuts',
     digerleri: 'Wíjẹ́ẹ̀tì · Ibo',
-    widgetGorunur: 'Āyah ti òní',
-    siklikBaslik: 'Ìgbà tí āyah ń yí padà',
+    siklikBaslik: 'Ìgbà tí ó ń yí padà',
     saatBasi: 'wákàtí 1',
     arayla: '{sure}',
     siradaki: 'Tó kàn: {an}',

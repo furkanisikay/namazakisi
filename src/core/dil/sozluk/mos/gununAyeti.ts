@@ -29,6 +29,15 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     iosNot:
       'Wijeetã toeemda a mens. Sã n yaa tɩ yãmb rat tɩ wallpaper wã me toeem raarã pʋgẽ, y tõe n paasa automation a taab Shortcuts pʋgẽ, wakat ning yãmb sẽn date.',
   },
+  bilgi: {
+    baslik: 'Y ra mii rẽ?',
+    neDemek: '“{soz}” võor yaa bõe?',
+    cevap: 'Ges-y leokrã',
+    ayet: 'Aaya',
+    bilgi: 'Bãngre',
+    ikisi: 'A yiibã fãa',
+    sirayla: 'Tẽeg-tẽega',
+  },
   ayar: {
     widgetEkleyin: 'Paas-y widget y sɩngr ekraanã zugu',
     widgetEkleyinAciklama: 'Dig-y n kell zĩig sẽn yaa vaalg y sɩngr ekraanã zugu, Widgets, Namaz Akışı, Raarã aaya',
@@ -114,8 +123,7 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     yenilenir: 'A toeem a mens',
     birKezKurulur: 'Pak-y Shortcuts',
     digerleri: 'Widget · Zĩiga',
-    widgetGorunur: 'Raarã aaya',
-    siklikBaslik: 'Aayã toeengr naoor a wãna',
+    siklikBaslik: 'A toeengr naoor a wãna',
     saatBasi: '1 lɛɛr',
     arayla: '{sure}',
     siradaki: 'Taoore: {an}',

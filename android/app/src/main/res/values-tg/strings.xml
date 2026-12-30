@@ -13,6 +13,11 @@
   <string name="widget_klasik_genis_aciklama">Намуди сабзи классикӣ: ҳисоби баръакс ва вақтҳои имрӯз</string>
   <string name="widget_ayet_adi">Ояти рӯз</string>
   <string name="widget_ayet_aciklama">Оят бо тарҷумааш, ки ҳар рӯз ҳангоми бомдод нав мешавад</string>
+  <string name="widget_bilgi_adi">Оё шумо медонистед?</string>
+  <string name="widget_bilgi_aciklama">Ҷавобро бинед</string>
+  <string name="widget_bilgi_ornek">«Аллаху акбар» чӣ маъно дорад?</string>
+  <string name="widget_ikisi_adi">Оят · Дониш</string>
+  <string name="widget_ikisi_aciklama">Ояти рӯз · Оё шумо медонистед?</string>
   <string name="widget_ayar_zemin_palet">Ранги барнома (оҳанги равшан)</string>
   <string name="widget_ayar_ayet_icerik">Дар андозаи мураббаъ нишон диҳед</string>
   <string name="widget_ayar_ayet_icerik_meal">Тарҷума</string>
