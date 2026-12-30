@@ -311,7 +311,12 @@ export const TaniGeriBildirimSayfasi: React.FC = () => {
                     </View>
                 </Animated.View>
             </ScrollView>
-            {gidiyor ? <ActivityIndicator accessibilityLabel={m.gonder} color={renkler.birincil} style={stil.bekleme} /> : null}
+            {/* Zarf uçarken üstüne binmesin: uçuş bitince görünür. */}
+            {gidiyor ? (
+                <Animated.View style={[stil.bekleme, { opacity: azalt ? 1 : ara([0.9, 1], [0, 1]) }]}>
+                    <ActivityIndicator accessibilityLabel={m.gonder} color={renkler.birincil} />
+                </Animated.View>
+            ) : null}
 
             <KayitSayfasi
                 gorunur={kayitAcik}

@@ -40,13 +40,13 @@ export const SorunKarti: React.FC<{ etkin: boolean; onGoster: (konu: SorunKonusu
 
     return (
         <Modal visible animationType="fade" transparent statusBarTranslucent onRequestClose={kapat}>
-            <View style={{ flex: 1, justifyContent: 'flex-end' }}>
+            <View style={{ flex: 1, justifyContent: 'flex-end', padding: 12, paddingBottom: 12 + alt }}>
                 <Pressable style={[StyleSheet.absoluteFill, { backgroundColor: 'rgba(0,0,0,0.35)' }]} onPress={kapat} accessible={false} />
                 <View
                     testID="sorun-karti"
                     style={{
-                        margin: 12,
-                        marginBottom: 12 + alt,
+                        // Genişlik açık verilir: `alignSelf` tek başına kartı içeriğe daraltır, Android metni kırpar.
+                        width: '100%',
                         padding: 16,
                         paddingBottom: 8,
                         borderRadius: 24,

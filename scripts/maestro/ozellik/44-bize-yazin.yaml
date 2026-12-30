@@ -1,7 +1,7 @@
 # tohum: ozellik
 # hazirlik: kapanma
 # Bize yazın: hazırlık uygulamayı gerçekten çökertir; sonraki açılışta soru kartı, zarfı hazır sayfa,
-# teknik kayıt, vakit sorunu, istek ve gönderim (emülatörde posta uygulaması yoktur).
+# teknik kayıt, vakit sorunu, istek ve gönderim (Gmail açılır; hesap olmadığı için karşılama ekranı).
 appId: com.furkanisikay.namazakisi
 ---
 - launchApp:
