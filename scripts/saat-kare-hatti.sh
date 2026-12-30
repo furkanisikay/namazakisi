@@ -353,7 +353,7 @@ if adb shell am start -W -n "$PAKET/$SINIF.ui.UyandirmaAktivite" --es id magaza_
 elif hazir_bekle 'Kıldım|Kapat'; then
   # Emulator saati ana makineyle yeniden esitleyebiliyor (bir kosuda kare 21:56 gosterdi):
   # cekimden hemen once saati yeniden kur, ekrandaki saat guncellensin, sonra cek.
-  for _ in 1 2 3; do
+  for _ in 1 2 3 4 5 6; do
     adb shell date "${DUN:0:4}0651${DUN:4:4}.00" >/dev/null 2>&1 || true
     sleep 3
     dump_al
