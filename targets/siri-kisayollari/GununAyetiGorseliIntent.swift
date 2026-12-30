@@ -544,9 +544,9 @@ private struct DuvarCizici {
         let asamalar = DuvarAnlari.asamalar(
             arapca: GununAyetiKarari.duvardaArapca(kayit, ayar: ayar), mealVar: kayit.meal != nil, merkez: merkez, bantlar: bantlar, darBantlar: darBantlar
         )
-        // "Ikisi": ayet bilgi icin kuculmez; bilgi yalniz ilk iki boyda denenir, sigmazsa duser (`DuvarOnizleme`).
+        // "Ikisi": bilgi meal okunur kaldikca denenir (x0,7; Arapcalida x0,94), sigmazsa duser (`DuvarOnizleme`).
         if kayit.ek != nil, let a = asamalar.first {
-            for carpan in a.adimlar.prefix(2) {
+            for carpan in a.adimlar.prefix(a.arapca ? 2 : 6) {
                 let b = blokKur(arapca: a.arapca, carpan: CGFloat(carpan), renk: renk, durum: durum, ek: true)
                 if let y = DuvarTasarimi.yaziYerlesimi(a.merkez, Double(b.yukseklik / H), a.bantlar) { return (b, y.ust) }
             }

@@ -556,7 +556,8 @@ async function sahurdaAc(dk) {
         await kutulariKoy('GununAyetiWidget');
         for (let i = 0; i < 8 && !yaziBul(/GÜNÜN AYETİ/i); i++) await bekle(15000);
         cek('80-ikisi-kutu-buyuk-orta');
-        s.idb('ui', 'swipe', '340', '640', '60', '640', '--duration', '0.4');
+        // Kutu satirinin altindaki bosluktan kaydirilir: kutudan baslayan kaydirma yutuluyor.
+        s.idb('ui', 'swipe', '340', '690', '60', '690', '--duration', '0.4');
         await bekle(6000);
         cek('80a-ikisi-kutu-kucuk');
         s.simctl('launch', UDID, BUNDLE);
@@ -569,10 +570,13 @@ async function sahurdaAc(dk) {
         cek('81-bilgi');
         s.idb('ui', 'button', 'HOME');
         await bekle(15000);
-        cek('82-bilgi-kutu-kucuk');
-        s.idb('ui', 'swipe', '60', '640', '340', '640', '--duration', '0.4');
+        // Uygulamadan cikis uygulamanin sayfasina doner; ikinci HOME ilk sayfaya (buyuk + orta) gider.
+        s.idb('ui', 'button', 'HOME');
         await bekle(6000);
         cek('82a-bilgi-kutu-buyuk-orta');
+        s.idb('ui', 'swipe', '340', '690', '60', '690', '--duration', '0.4');
+        await bekle(6000);
+        cek('82-bilgi-kutu-kucuk');
         const soru = yaziBul(/Bunu biliyor/i);
         if (!soru) return;
         s.idb('ui', 'tap', ...soru);

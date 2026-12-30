@@ -4,7 +4,7 @@
  * izinli banda (`izinliBantlar`: kilit ekranında ayardaki saat alanına göre) oturur; sığmazsa
  * yazı boyu `KUCULTME_ADIMLARI` ile küçültülüp satırlar YENİDEN kırılır,
  * en küçükte de sığmazsa Arapça düşer ve küçültme baştan denenir; yine sığmazsa son blok en geniş
- * bandın üstüne yaslanır. "İkisi"nde bilgi önce ayetle denenir, ilk iki boyda sığmazsa düşer. Ölçüm görünmeyen bir kopyada yapılır (görünen yazı denemeler sırasında
+ * bandın üstüne yaslanır. "İkisi"nde bilgi önce ayetle denenir, sığmazsa düşer. Ölçüm görünmeyen bir kopyada yapılır (görünen yazı denemeler sırasında
  * yanıp sönmez). Ayar sayfasındaki küçük önizlemeler ve düzenleyicinin tuvali aynı bileşendir.
  */
 import * as React from 'react';
@@ -107,8 +107,8 @@ export const DuvarOnizleme: React.FC<DuvarOnizlemeProps> = ({
     adimlar: KUCULTME_ADIMLARI,
     darBantlar: an && !ayetTasindi && g > 0 && y > 0 ? konuUstuBantlar(bantlar, konuUstu(g, y)) : [],
   }).flatMap((a) => a.adimlar.map((carpan) => ({ carpan, arapca: a.arapca, merkez: a.merkez, bantlar: a.bantlar })));
-  // Ayet bilgi için küçülmez: bilgi yalnız ilk iki boyda denenir (native `EK_ADIMLARI`).
-  const adaylar = !an && ayet.ek ? [...ayetAdaylari.slice(0, 2).map((a) => ({ ...a, ek: true })), ...ayetAdaylari] : ayetAdaylari;
+  // Bilgi, meal okunur kaldıkça denenir: ×0,7 (17 birim); Arapçalı meal zaten küçüktür, ×0,94 (native ile aynı).
+  const adaylar = !an && ayet.ek ? [...ayetAdaylari.slice(0, ayetAdaylari[0].arapca ? 2 : 6).map((a) => ({ ...a, ek: true })), ...ayetAdaylari] : ayetAdaylari;
 
   // Blok yüksekliği yalnız yazının kırılışına bağlıdır (merkez/ekran/yükseklik DEĞİL): ölçüler bu
   // anahtarla saklanır, yerleşim her çizimde ölçülerden hesaplanır (sürüklemede yeniden ölçüm yok).

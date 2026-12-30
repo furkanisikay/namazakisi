@@ -226,10 +226,10 @@ object DuvarKagidiCizici {
         // İlk sığan aşama kazanır (`DuvarAnlari.asamalar`): seçili Arapçayla sığana kadar küçült, sonra
         // Arapçasız baştan. Hiçbiri sığmazsa son denenen (en küçük) blok en geniş bandın üstüne yaslanır.
         val asamalar = DuvarAnlari.asamalar(GununAyetiKurallari.duvardaArapca(kayit, yuk.duvar), kayit.meal != null, merkez, bantlar, darBantlar)
-        // "İkisi": ayet bilgi için küçülmez; bilgi yalnız ilk iki boyda denenir, sığmazsa düşer (`DuvarOnizleme`).
+        // "İkisi": bilgi meal okunur kaldıkça denenir (×0,7; Arapçalıda ×0,94), sığmazsa düşer (`DuvarOnizleme`).
         if (kayit.ek != null) {
             val a = asamalar.first()
-            for (adim in a.adimlar.take(2)) {
+            for (adim in a.adimlar.take(if (a.arapca) 2 else 6)) {
                 val carpan = adim.toFloat()
                 val b = blokKur(context, yuk, kayit, renk, a.arapca, s, icGenislik, carpan, durum, ek = true)
                 val yer = DuvarTasarimi.yaziYerlesimi(a.merkez, b.yukseklik.toDouble() / h, a.bantlar) ?: continue

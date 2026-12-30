@@ -1427,6 +1427,7 @@ private struct BuyukAyetGorunumu: View {
             // "Ikisi": once soruyla birlikte sigan duzen, yoksa yalniz ayet.
             if kayit.ek != nil {
                 duzen(arapca: true, ek: kayit.ek)
+                if !kayit.ar.isEmpty { duzen(arapca: true, ek: kayit.ek, arapcaBoyu: 19) }
                 if kayit.meal != nil { duzen(arapca: false, ek: kayit.ek) }
             }
             // 1) Tam: Arapca + meal (bilgide Arapca yok).
@@ -1438,10 +1439,10 @@ private struct BuyukAyetGorunumu: View {
         }
     }
 
-    private func duzen(arapca: Bool, ek: BilgiEki?) -> some View {
+    private func duzen(arapca: Bool, ek: BilgiEki?, arapcaBoyu: CGFloat = 24) -> some View {
         VStack(alignment: .leading, spacing: 10) {
             baslik
-            if arapca { ArapcaMetin(ar: kayit.ar, boyut: 24) }
+            if arapca { ArapcaMetin(ar: kayit.ar, boyut: arapcaBoyu) }
             if let meal = kayit.meal { MealMetni(meal: meal, stil: .body) }
             KunyeSatiri(metin: GununAyetiKarari.kunyeSatiri(kayit, metin: metin, arapcaVar: arapca))
             EkSorusu(ek: ek)
