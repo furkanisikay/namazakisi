@@ -39,7 +39,7 @@ export const ayarlar: Sozluk['ayarlar'] = {
     'sayfa-televizyon': { baslik: 'Ɓeydee telewisiyon', kelimeler: 'tv, telewisiyon, android tv, google tv, jokkondirde, qr, kod qr, yaynirde mawnde' },
     'sayfa-yedekleme': { baslik: 'Danndugol e fotondirde', kelimeler: 'danndugol, yaltinde, naatnude, kopi, fotondirde' },
     'sayfa-yardim': { baslik: 'Ballal', kelimeler: 'ballal, teeltugol, fuɗɗitde teeltugol' },
-    'sayfa-tani': { baslik: 'Tintinee caɗeele', kelimeler: 'ƴeewndo, tintinde caɗeele, miijo, juumre, bug' },
+    'sayfa-tani': { baslik: 'Winndee en', kelimeler: 'Mi jogii ɗaɓɓaande, ƴeewndo, tintinde caɗeele, miijo, juumre, bug' },
     'sayfa-nelerYeni': { baslik: 'Ko hesɗi', kelimeler: 'huunde hesere, hesɗitinde, ko hesɗi' },
     'sayfa-hakkinda': { baslik: 'Fii jaaɓngal', kelimeler: 'fii jaaɓngal, yamre, jokkondiral' },
     konumModu: { baslik: 'Mode nokkuure', kelimeler: 'e hoore mum, e juuɗe, mode nokkuure, gps' },

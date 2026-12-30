@@ -39,7 +39,7 @@ export const ayarlar: Sozluk['ayarlar'] = {
     'sayfa-televizyon': { baslik: 'تېلېۋىزور قوشۇڭ', kelimeler: 'tv, تېلېۋىزور, android tv, google tv, جۈپلەش, qr, qr كود, چوڭ ئېكران' },
     'sayfa-yedekleme': { baslik: 'زاپاس ۋە قەدەمداشلاش', kelimeler: 'زاپاس, چىقىرىش, ئەكىرىش, زاپاسلاش, قەدەمداشلاش' },
     'sayfa-yardim': { baslik: 'ياردەم', kelimeler: 'ياردەم, تەڭشەش, يېتەكچى, قايتا باشلاش' },
-    'sayfa-tani': { baslik: 'مەسىلە مەلۇم قىلىڭ', kelimeler: 'دىئاگنوز, مەسىلە مەلۇم قىلىش, پىكىر, خاتالىق' },
+    'sayfa-tani': { baslik: 'بىزگە يېزىڭ', kelimeler: 'تەلىپىم بار, دىئاگنوز, مەسىلە مەلۇم قىلىش, پىكىر, خاتالىق' },
     'sayfa-nelerYeni': { baslik: 'نېمە يېڭىلىق', kelimeler: 'يېڭى ئىقتىدار, يېڭىلاش, نېمە يېڭىلىق' },
     'sayfa-hakkinda': { baslik: 'ھەققىدە', kelimeler: 'ھەققىدە, نەشرى, ۋېرسىيە, ئالاقە' },
     konumModu: { baslik: 'ئورۇن ھالىتى', kelimeler: 'ئاپتوماتىك, قولدا, ئورۇن ھالىتى, gps' },

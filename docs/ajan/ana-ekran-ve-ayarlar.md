@@ -109,7 +109,12 @@ Katmanlar: `screens/AnaSayfa.tsx` → `components/home/*` (`GunSayfasiDuzeni`, `
 
 ## Tanı / sorun bildir
 
-- **Sessiz hatalar kullanıcı onaylı, cihazdan gönderilen e-postayla bildirilir; otomatik gönderim YOK.** `TaniRaporuServisi.loglariMaskele` (konum varsayılan gizli, açıksa `toFixed(1)`; token redaksiyonu) · `taniRaporuOlustur` (sürüm/cihaz/OS + maskeli log, kişisel ibadet verisi yok) · `TaniGonderServisi.taniEpostasiniAc` (`expo-mail-composer`, yoksa `expo-sharing`; alıcı `UYGULAMA.DESTEK_EPOSTA`) · `taniSlice` (oturumda bir kez tetik + kalıcı `hatirlatmaAcik`) · `taniListener` (kaza yükleme reddi → `sorunBildirildi`) · UI `TaniBildirModali` (App kökü) + `TaniOnizleme` + Ayarlar `TaniGeriBildirimSayfasi`.
+- **"Bize yazın" (`TaniGeriBildirimSayfasi`) kişinin kendi e-postasıyla gider; otomatik gönderim ve sunucu YOK.** Zarfta yazmayan hiçbir şey gönderilmez: saf metin `core/tani/mektup.ts`, teknik kayıt `TaniRaporuServisi.teknikKayitMetni` (maskeli, konumsuz; kişinin okuduğu metin ile giden metin AYNI dizedir), gönderim `TaniGonderServisi` (`expo-mail-composer`, posta uygulaması yoksa paylaşım). Şehir yalnız "Vakit yanlış" konusunda ve kişi ekleyince gider. Nöbetçi: `TaniGeriBildirimSayfasi.test.tsx`, `mektup.test.ts`.
+- **GitHub bağlantısı herkese açık sayfa açar: adrese telefon, şehir ve teknik kayıt KONMAZ** (`githubAdresi`). Uygulamaya GitHub anahtarı gömülmez, herkes çıkarabilir.
+- **Mağaza düğmesi yalnız mağaza sayfasını açar;** öncesinde "beğendiniz mi" sorulmaz, puan penceresi düğmeden açılmaz, yorum için ödül verilmez (Google ve Apple kuralı).
+- **Kapanma telefonda yakalanır, sonraki açılışta BİR KEZ sorulur (`SorunKarti`, `App.tsx` → `cokmeleriTopla`).** Üç kaynak tek deftere (`COKME_DEFTERI`) yazılır: JS (`index.ts` → `cokmeYakalayiciyiKur`, senkron dosya), Android (`CokmeYakalayici.kt`: Java yığını + `ApplicationExitInfo`), iOS (MetricKit). Karar saf `core/tani/cokme.ts`: arka plandaki kapanma, sorulmuş imza ve haftada ikinci soru SORULMAZ, yalnız deftere girer. Ana sayfa değişmez; kart ilk kurulumda ve koç önerisi varken çıkmaz.
+- **Her ekranın kendi hata sınırı vardır (`AppNavigator > ekranSiniri`, `screenLayout`):** bozulan sayfa alt menüyü ve öbür sekmeleri düşürmez. `ErrorBoundary` çizim dosyasını (`HataEkrani`) tembel yükler. 10 sn içinde yinelenen hata "Bize yazın"ı öne alır.
+- `taniSlice`: `tur: 'sorun' | 'kapanma'`, oturumda tek soru; kapanma sorusu ekrandayken başka sorun yerini almaz. `taniListener`: kaza yükleme reddi → `sorunBildirildi`.
 
 ## Uygulama içi güncelleme
 

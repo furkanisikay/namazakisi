@@ -5,15 +5,26 @@
  */
 
 import React from 'react';
-import { View, Text, ScrollView, TouchableOpacity, StyleSheet } from 'react-native';
 import { Logger } from '../../../core/utils/Logger';
-import { TemaContext } from '../../../core/theme/TemaContext';
 import { metin } from '../../../core/dil/aktifDil';
+
+/** Yeniden denemeden sonra bu süre içinde dönen hata "yine açılamadı" sayılır. */
+const YINE_MS = 10_000;
+
+/** Gezinme de çöktüyse sayfa açılamaz: mektup, kaydıyla doğrudan e-posta uygulamasında açılır. */
+async function dogrudanYaz(): Promise<void> {
+    // Tembel: sınır açılışta yüklenir, e-posta ve dosya modülleri yalnız burada gerekir.
+    const { mektubuGonder, mektubuPaylas } = require('../../../domain/services/TaniGonderServisi') as typeof import('../../../domain/services/TaniGonderServisi');
+    const { teknikKayitMetni } = require('../../../domain/services/TaniRaporuServisi') as typeof import('../../../domain/services/TaniRaporuServisi');
+    const m = metin().genel.tani.sayfa;
+    const mektup = { baslik: m.konular.takildi, selam: m.selam, yazi: '', ekler: [] };
+    const kayit = await teknikKayitMetni();
+    if ((await mektubuGonder(mektup, kayit)) === 'postaYok') await mektubuPaylas(mektup, kayit);
+}
 
 interface ErrorBoundaryState {
     hasError: boolean;
-    error: Error | null;
-    errorInfo: React.ErrorInfo | null;
+    yine: boolean;
 }
 
 interface ErrorBoundaryProps {
@@ -21,6 +32,8 @@ interface ErrorBoundaryProps {
     fallback?: React.ReactNode;
     /** Unique name to identify which boundary caught the error */
     name?: string;
+    /** "Bize yazın" sayfasını açar; verilmezse mektup doğrudan e-postada açılır. */
+    onBizeYazin?: () => void;
 }
 
 /**
@@ -28,13 +41,11 @@ interface ErrorBoundaryProps {
  * Provides detailed component stack information for debugging.
  */
 class ErrorBoundary extends React.Component<ErrorBoundaryProps, ErrorBoundaryState> {
-    constructor(props: ErrorBoundaryProps) {
-        super(props);
-        this.state = { hasError: false, error: null, errorInfo: null };
-    }
+    state: ErrorBoundaryState = { hasError: false, yine: false };
+    private sonDeneme = 0;
 
-    static getDerivedStateFromError(error: Error): Partial<ErrorBoundaryState> {
-        return { hasError: true, error };
+    static getDerivedStateFromError(): Partial<ErrorBoundaryState> {
+        return { hasError: true };
     }
 
     componentDidCatch(error: Error, errorInfo: React.ErrorInfo): void {
@@ -55,11 +66,12 @@ class ErrorBoundary extends React.Component<ErrorBoundaryProps, ErrorBoundarySta
         const componentStack = (errorInfo.componentStack ?? '').slice(0, 2000);
         Logger.error(boundaryName, `COMPONENT STACK:\n${componentStack}`);
 
-        this.setState({ errorInfo });
+        this.setState({ yine: Date.now() - this.sonDeneme < YINE_MS });
     }
 
     private handleRetry = (): void => {
-        this.setState({ hasError: false, error: null, errorInfo: null });
+        this.sonDeneme = Date.now();
+        this.setState({ hasError: false });
     };
 
     render(): React.ReactNode {
@@ -68,107 +80,19 @@ class ErrorBoundary extends React.Component<ErrorBoundaryProps, ErrorBoundarySta
                 return this.props.fallback;
             }
 
-            // Sınıf bileşeni hook kullanamaz → renkler Consumer ile tema token'larından
-            // gelir. Provider yoksa (ör. sınırın kendisi Provider'ın dışında kalırsa)
-            // TemaContext'in varsayılan değeri (açık tema) devreye girer.
+            // Tembel: çizim ve simge kodu yalnız hata olunca yüklenir.
+            const { HataEkrani } = require('../Tani/HataEkrani') as typeof import('../Tani/HataEkrani');
             return (
-                <TemaContext.Consumer>
-                    {({ tema }) => (
-                        // Sınıf bileşeni: metin çizim anında etkin dilden okunur.
-                        <View style={[styles.container, { backgroundColor: tema.renkler.arkaplan }]}>
-                            <ScrollView contentContainerStyle={styles.scroll}>
-                                <Text style={[styles.title, { color: tema.renkler.durum.hata }]}>{metin().genel.hataEkrani.baslik}</Text>
-                                <Text style={[styles.errorMessage, { color: tema.renkler.metin }]}>
-                                    {this.state.error?.message}
-                                </Text>
-
-                                {this.state.errorInfo?.componentStack && (
-                                    <View
-                                        style={[
-                                            styles.stackContainer,
-                                            {
-                                                backgroundColor: tema.renkler.kartArkaplan,
-                                                // Açık temada #FFFFFF kutu #FAFAFA zeminden ayırt edilemiyordu.
-                                                borderColor: tema.renkler.sinir,
-                                            },
-                                        ]}
-                                    >
-                                        {/* 13 dp metin: hata kırmızısı açık zeminde 3,68:1 kalıyordu (AA 4,5 altı) */}
-                                        <Text style={[styles.stackTitle, { color: tema.renkler.metin }]}>Component Stack:</Text>
-                                        <Text style={[styles.stackText, { color: tema.renkler.metinIkincil }]}>
-                                            {this.state.errorInfo.componentStack}
-                                        </Text>
-                                    </View>
-                                )}
-
-                                <TouchableOpacity
-                                    style={[styles.retryButton, { backgroundColor: tema.renkler.durum.hata }]}
-                                    onPress={this.handleRetry}
-                                    accessibilityRole="button"
-                                    accessibilityLabel={metin().genel.hataEkrani.tekrarDene}
-                                >
-                                    <Text style={styles.retryText}>{metin().genel.hataEkrani.tekrarDene}</Text>
-                                </TouchableOpacity>
-                            </ScrollView>
-                        </View>
-                    )}
-                </TemaContext.Consumer>
+                <HataEkrani
+                    yine={this.state.yine}
+                    onTekrar={this.handleRetry}
+                    onBizeYazin={this.props.onBizeYazin ?? (() => void dogrudanYaz())}
+                />
             );
         }
 
         return this.props.children;
     }
 }
-
-const styles = StyleSheet.create({
-    container: {
-        flex: 1,
-        padding: 20,
-    },
-    scroll: {
-        flexGrow: 1,
-        justifyContent: 'center',
-    },
-    title: {
-        fontSize: 20,
-        fontWeight: 'bold',
-        textAlign: 'center',
-        marginBottom: 12,
-    },
-    errorMessage: {
-        fontSize: 14,
-        textAlign: 'center',
-        marginBottom: 20,
-        lineHeight: 20,
-    },
-    stackContainer: {
-        borderRadius: 8,
-        borderWidth: 1,
-        padding: 12,
-        marginBottom: 20,
-    },
-    stackTitle: {
-        fontSize: 13,
-        fontWeight: 'bold',
-        marginBottom: 8,
-    },
-    stackText: {
-        fontSize: 11,
-        fontFamily: 'monospace',
-        lineHeight: 16,
-    },
-    retryButton: {
-        borderRadius: 8,
-        padding: 14,
-        alignItems: 'center',
-    },
-    retryText: {
-        // Dolu butonda beyaz metin (uygulamanın birincil buton deseni).
-        // Kalın ≥18,66 dp "büyük metin" sayılır → 3:1 yeter; beyaz #F44336 üstünde 3,68:1.
-        color: '#FFFFFF',
-        fontSize: 19,
-        fontWeight: 'bold',
-    },
-});
 
 export default ErrorBoundary;

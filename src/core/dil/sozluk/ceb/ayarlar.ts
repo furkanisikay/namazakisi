@@ -38,7 +38,7 @@ export const ayarlar: Sozluk['ayarlar'] = {
     'sayfa-televizyon': { baslik: 'Idugang ang TV', kelimeler: 'tv, telebisyon, android tv, google tv, pair, qr, qr code, dakong screen' },
     'sayfa-yedekleme': { baslik: 'Backup ug sync', kelimeler: 'backup, export, import, i-backup, sync' },
     'sayfa-yardim': { baslik: 'Tabang', kelimeler: 'tabang, setup, wizard, sugdi pag-usab ang setup' },
-    'sayfa-tani': { baslik: 'Ireport ang problema', kelimeler: 'diagnostics, ireport ang problema, feedback, sayop, bug' },
+    'sayfa-tani': { baslik: 'Sulati kami', kelimeler: 'Aduna koy hangyo, diagnostics, ireport ang problema, feedback, sayop, bug' },
     'sayfa-nelerYeni': { baslik: 'Unsay bag-o', kelimeler: 'bag-ong feature, update, unsay bag-o' },
     'sayfa-hakkinda': { baslik: 'Bahin sa app', kelimeler: 'bahin, bersyon, kontak' },
     konumModu: { baslik: 'Mode sa lokasyon', kelimeler: 'awtomatiko, mano-mano, mode sa lokasyon, gps' },

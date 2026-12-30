@@ -81,6 +81,24 @@ export type YeniOzellikCevirisi = Pick<YeniOzellik, 'baslik' | 'aciklama' | 'det
 
 export const YENI_OZELLIKLER: YeniOzellik[] = [
     {
+        id: 'bize-yazin',
+        platformlar: ['android', 'ios'],
+        surum: '0.98.0',
+        tarih: '2026-12-30',
+        baslik: 'Bize yazın',
+        aciklama: 'İsteğinizi ya da yaşadığınız sorunu tek sayfadan iletin. Neyin gideceğini görür, istemediğinizi çıkarırsınız.',
+        ikon: 'envelope',
+        hedefSayfa: 'TaniGeriBildirim',
+        ctaEtiketi: 'Bize yazın',
+        kartGoster: false,
+        sozlukten: (s) => ({ baslik: s.genel.ekranlar.TaniGeriBildirim, aciklama: s.genel.yardim.bizeYazinOzet, detaylar: [s.genel.tani.sayfa.gitmez] }),
+        detaylar: [
+            'Uygulama kendiliğinden kapanırsa sonraki açılışta iletmek isteyip istemediğiniz sorulur',
+            'Namaz, kaza ve puan kayıtlarınız gitmez',
+            'Yardım sayfasından açılır',
+        ],
+    },
+    {
         id: 'cuma-hutbesi',
         platformlar: ['android', 'ios'],
         surum: '0.96.0',

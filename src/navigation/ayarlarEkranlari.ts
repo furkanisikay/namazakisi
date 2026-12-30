@@ -10,6 +10,7 @@
  * tipi `import type` ile kullanır (runtime bağ kurmaz, `src/core/` saf kalır).
  */
 import type { NamazId } from '../core/rehber/namazlar';
+import type { SorunKonusu } from '../core/tani/mektup';
 export const AYARLAR_EKRANLARI = [
   'AyarlarAna',
   // Sade tasarım (Dalga 3): görev bazlı yeni sayfalar
@@ -93,6 +94,8 @@ export type AyarlarStackParamList = Record<AyarlarEkranAdi, OrtakAyarParametrele
   CumaHutbesi: (OrtakAyarParametreleri & { tarih?: string }) | undefined;
   /** `vurgu`: özdeki sözün sırası; metin ona kaydırılır. */
   HutbeMetni: OrtakAyarParametreleri & { tarih: string; vurgu?: number };
+  /** `konu`: sorun bu konu seçili açılır (kapanma kartı, açılmayan ekran). */
+  TaniGeriBildirim: (OrtakAyarParametreleri & { konu?: SorunKonusu }) | undefined;
   /** `ayetRef`: paylaşılacak ayet ("62:9"); yoksa şu anki ayet. */
   AyetPaylas: (OrtakAyarParametreleri & { ayetRef?: string }) | undefined;
 };

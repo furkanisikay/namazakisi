@@ -5,7 +5,7 @@
  */
 import React from 'react';
 import { StyleSheet } from 'react-native';
-import { render, screen } from '@testing-library/react-native';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 import ErrorBoundary from '../ErrorBoundary';
 import { TemaContext } from '../../../../core/theme/TemaContext';
 import { ACIK_TEMA, KOYU_TEMA, RENK_PALETLERI, Tema } from '../../../../core/theme/temalar';
@@ -13,6 +13,15 @@ import { ACIK_TEMA, KOYU_TEMA, RENK_PALETLERI, Tema } from '../../../../core/the
 jest.mock('../../../../core/utils/Logger', () => ({
   Logger: { error: jest.fn(), warn: jest.fn(), info: jest.fn(), debug: jest.fn() },
 }));
+
+jest.mock('@expo/vector-icons/FontAwesome5', () => ({ __esModule: true, default: 'FontAwesome5' }));
+const mockGonder = jest.fn();
+const mockPaylas = jest.fn();
+jest.mock('../../../../domain/services/TaniGonderServisi', () => ({
+  mektubuGonder: (...a: unknown[]) => mockGonder(...a),
+  mektubuPaylas: (...a: unknown[]) => mockPaylas(...a),
+}));
+jest.mock('../../../../domain/services/TaniRaporuServisi', () => ({ teknikKayitMetni: async () => 'KAYIT' }));
 
 const Firlatan: React.FC = () => {
   throw new Error('Deneme hatası');
@@ -56,25 +65,31 @@ describe('ErrorBoundary yedek ekranı', () => {
       </TemaContext.Provider>,
     );
 
-    const baslik = screen.getByText('Bir hata oluştu');
-    expect(stilAl(baslik).color).toBe(tema.renkler.durum.hata);
-    expect(stilAl(screen.getByText('Deneme hatası')).color).toBe(tema.renkler.metin);
+    expect(stilAl(screen.getByText('Bu ekran açılamadı')).color).toBe(tema.renkler.metin);
+    expect(stilAl(screen.getByRole('button', { name: 'Tekrar deneyin' })).backgroundColor).toBe(RENK_PALETLERI[0].birincil);
+  });
 
-    // "Component Stack:" 13 dp → hata kırmızısı AA'yı geçmiyordu, metin rengi kullanılır.
-    const yiginBasligi = screen.getByText('Component Stack:');
-    expect(stilAl(yiginBasligi).color).toBe(tema.renkler.metin);
+  it('hata metni ve kod yığını ekranda durmaz', () => {
+    render(<ErrorBoundary><Firlatan /></ErrorBoundary>);
+    expect(screen.queryByText(/Deneme hatası|Component Stack/)).toBeNull();
+  });
 
-    // Kutu zeminden sınır çizgisiyle ayrılır.
-    const yiginKutusu = yiginBasligi.parent?.parent as { props: { style?: unknown } };
-    const kutuStili = stilAl(yiginKutusu);
-    expect(kutuStili.backgroundColor).toBe(tema.renkler.kartArkaplan);
-    expect(kutuStili.borderColor).toBe(tema.renkler.sinir);
-    expect(kutuStili.borderWidth).toBe(1);
+  it('yeniden denemede hemen dönen hata "Bize yazın"ı öne alır, düğme çağıranın sayfasını açar', () => {
+    const onBizeYazin = jest.fn();
+    render(<ErrorBoundary onBizeYazin={onBizeYazin}><Firlatan /></ErrorBoundary>);
+    expect(screen.getAllByRole('button')[0].props.accessibilityLabel).toBe('Tekrar deneyin');
+    fireEvent.press(screen.getByText('Tekrar deneyin'));
+    expect(screen.getByText('Yine açılamadı')).toBeTruthy();
+    expect(screen.getAllByRole('button')[0].props.accessibilityLabel).toBe('Bize yazın');
+    fireEvent.press(screen.getByText('Bize yazın'));
+    expect(onBizeYazin).toHaveBeenCalledTimes(1);
+  });
 
-    const buton = screen.getByRole('button', { name: 'Tekrar Dene' });
-    expect(stilAl(buton).backgroundColor).toBe(tema.renkler.durum.hata);
-    // Kalın ≥18,66 dp = büyük metin → beyaz metin 3:1 eşiğini geçer.
-    expect(stilAl(screen.getByText('Tekrar Dene')).fontSize).toBe(19);
+  it('gezinme yoksa mektup kaydıyla doğrudan e-postada açılır, e-posta yoksa paylaşılır', async () => {
+    mockGonder.mockResolvedValue('postaYok');
+    render(<ErrorBoundary><Firlatan /></ErrorBoundary>);
+    fireEvent.press(screen.getByText('Bize yazın'));
+    await waitFor(() => expect(mockPaylas).toHaveBeenCalledWith(expect.objectContaining({ baslik: 'Ekran takıldı' }), 'KAYIT'));
   });
 
   it('Provider olmadan da yedek ekran varsayılan (açık) temayla çizilir', () => {
@@ -84,8 +99,7 @@ describe('ErrorBoundary yedek ekranı', () => {
       </ErrorBoundary>,
     );
 
-    const baslik = screen.getByText('Bir hata oluştu');
-    expect(stilAl(baslik).color).toBe(ACIK_TEMA.renkler.durum.hata);
-    expect(screen.getByRole('button', { name: 'Tekrar Dene' })).toBeTruthy();
+    expect(stilAl(screen.getByText('Bu ekran açılamadı')).color).toBe(ACIK_TEMA.renkler.metin);
+    expect(screen.getByRole('button', { name: 'Tekrar deneyin' })).toBeTruthy();
   });
 });

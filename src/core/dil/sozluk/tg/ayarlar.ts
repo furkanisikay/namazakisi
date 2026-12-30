@@ -39,7 +39,7 @@ export const ayarlar: Sozluk['ayarlar'] = {
     'sayfa-televizyon': { baslik: 'Телевизор илова кунед', kelimeler: 'телевизор, tv, android tv, google tv, ҷуфт кардан, qr, рамзи qr, экрани калон' },
     'sayfa-yedekleme': { baslik: 'Нусхаи эҳтиётӣ ва ҳамоҳангсозӣ', kelimeler: 'нусхаи эҳтиётӣ, содирот, воридот, барқарор, ҳамоҳангсозӣ' },
     'sayfa-yardim': { baslik: 'Ёрӣ', kelimeler: 'ёрӣ, танзими аввалия, устод, аз нав оғоз' },
-    'sayfa-tani': { baslik: 'Дар бораи мушкил хабар диҳед', kelimeler: 'ташхис, хабар додан дар бораи мушкил, фикру мулоҳиза, хато' },
+    'sayfa-tani': { baslik: 'Ба мо нависед', kelimeler: 'Хоҳише дорам, ташхис, хабар додан дар бораи мушкил, фикру мулоҳиза, хато' },
     'sayfa-nelerYeni': { baslik: 'Чӣ нав аст', kelimeler: 'имконоти нав, навсозӣ, чӣ нав аст' },
     'sayfa-hakkinda': { baslik: 'Дар бораи барнома', kelimeler: 'дар бораи барнома, версия, тамос' },
     konumModu: { baslik: 'Реҷаи макон', kelimeler: 'худкор, дастӣ, реҷаи макон, gps' },

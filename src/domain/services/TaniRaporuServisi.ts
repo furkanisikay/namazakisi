@@ -1,12 +1,15 @@
 /**
- * Tanı raporu üretimi + log maskeleme (saf, store-bağımsız).
- * Gizlilik: kişisel veri içermez; konum varsayılan gizli, açıksa şehir düzeyi.
+ * Teknik kayıt metni + log maskeleme (store-bağımsız).
+ * Gizlilik: kişisel veri içermez; konum gizlidir.
  */
 
 import { Platform } from 'react-native';
 import { UYGULAMA } from '../../core/constants/UygulamaSabitleri';
 import { Logger } from '../../core/utils/Logger';
-import { bicim, metin } from '../../core/dil/aktifDil';
+import { aktifHesapAyari } from '../../core/vakit/aktifHesap';
+import { hamSistemDurumuAl } from '../../../modules/expo-sistem-durumu/src';
+import { izinDurumunuOku } from './BildirimIzinOkuyucu';
+import { cokmeKayitlari } from './CokmeKaydiServisi';
 
 const GIZLENDI = '[gizlendi]';
 const KONUM_GIZLENDI = '[konum gizlendi]';
@@ -210,30 +213,36 @@ export function maskeliLogMetni(secenek: { konumDahil: boolean }): string {
   return loglariMaskele(Logger.exportLogs((veri) => veriyiMaskele(veri, secenek)), secenek);
 }
 
-export function taniRaporuOlustur(opts: {
-  baglam?: string;
-  konumDahil: boolean;
-  neOldu?: string;
-}): { konu: string; govde: string; logMetni: string } {
+/** Zarftaki telefon satırı: "Pixel 8, Android 16" / "iPhone, iOS 26.1". */
+export function telefonSatiri(): string {
+  if (Platform.OS === 'ios') return `${Platform.isPad ? 'iPad' : 'iPhone'}, iOS ${Platform.Version}`;
   const c = (Platform.constants ?? {}) as { Model?: string; Release?: string };
-  const m = metin().genel.tani.rapor;
-  const cihaz = c.Model ?? m.bilinmiyor;
-  const os = `${Platform.OS} ${c.Release ?? Platform.Version}`;
-  const logMetni = maskeliLogMetni({ konumDahil: opts.konumDahil });
+  return [c.Model, `Android ${c.Release ?? Platform.Version}`].filter(Boolean).join(', ');
+}
 
-  const govde = [
-    m.giris,
-    '',
-    bicim(m.surum, { surum: UYGULAMA.VERSIYON }),
-    bicim(m.cihaz, { cihaz }),
-    `Android/OS: ${os}`,
-    opts.baglam ? bicim(m.baglam, { baglam: opts.baglam }) : '',
-    opts.neOldu ? bicim(m.neOldu, { neOldu: opts.neOldu }) : '',
-  ].filter(Boolean).join('\n');
-
-  return {
-    konu: bicim(m.konu, { ad: UYGULAMA.ADI, surum: UYGULAMA.VERSIYON }),
-    govde,
-    logMetni,
-  };
+/**
+ * Zarfa konan teknik kayıt; kişi göndermeden önce BUNUN AYNISINI okur. Konum her zaman gizlidir.
+ * Metin destek içindir (arayüz dili değil), o yüzden sözlüğe girmez.
+ */
+export async function teknikKayitMetni(simdi: Date = new Date()): Promise<string> {
+  const secenek = { konumDahil: false };
+  const [izin, sistem, kapanmalar] = await Promise.all([izinDurumunuOku(), hamSistemDurumuAl(), cokmeKayitlari()]);
+  const hesap = aktifHesapAyari();
+  const bolumler = [
+    [
+      simdi.toISOString(),
+      `${UYGULAMA.VERSIYON}, ${telefonSatiri()}`,
+      `Bildirim izni: ${izin}`,
+      `Hesap: ${hesap.profil}, ikindi: ${hesap.ikindi ?? 'profil'}`,
+      ...(sistem ? [`Sistem: ${JSON.stringify(sistem)}`] : []),
+    ].join('\n'),
+    ...[...kapanmalar].reverse().map((k) =>
+      loglariMaskele(
+        [`[${new Date(k.zaman).toISOString()}] ${k.tur}${k.onPlanda ? '' : ' (arka plan)'} ${k.surum ?? ''}`, k.mesaj, k.yigin].filter(Boolean).join('\n'),
+        secenek,
+      ),
+    ),
+    maskeliLogMetni(secenek),
+  ];
+  return bolumler.join('\n\n');
 }

@@ -61,7 +61,7 @@ class ExpoSistemDurumuModule : Module() {
 
         AsyncFunction("durumAl") { durum() }
 
-        AsyncFunction("cokmeleriAl") { baglam()?.let { CokmeYakalayici.al(it) } ?: emptyList() }
+        AsyncFunction("cokmeleriAl") { baglam()?.let { CokmeYakalayici.al(it) } ?: emptyList<Map<String, Any?>>() }
 
         AsyncFunction("yenidenBaslat") { yenidenBaslat() }
 

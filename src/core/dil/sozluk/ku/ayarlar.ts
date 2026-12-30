@@ -38,7 +38,7 @@ export const ayarlar: Sozluk['ayarlar'] = {
     'sayfa-televizyon': { baslik: 'TV zêde bikin', kelimeler: 'tv, televizyon, android tv, google tv, cot bike, qr, koda qr, dîmena mezin' },
     'sayfa-yedekleme': { baslik: 'Paşekeft û hevdemkirin', kelimeler: 'paşekeft, derxistin, hawirdekirin, tomarkirin, hevdemkirin' },
     'sayfa-yardim': { baslik: 'Alîkarî', kelimeler: 'alîkarî, sazkirin, sêrbaz, sazkirinê ji nû ve dest pê bike' },
-    'sayfa-tani': { baslik: 'Pirsgirêkekê ragihînin', kelimeler: 'teşhîs, pirsgirêk ragihîne, nêrîn, çewtî, xeletî' },
+    'sayfa-tani': { baslik: 'Ji me re binivîsin', kelimeler: 'Daxwazeke min heye, teşhîs, pirsgirêk ragihîne, nêrîn, çewtî, xeletî' },
     'sayfa-nelerYeni': { baslik: 'Çi nû ye', kelimeler: 'taybetiya nû, nûkirin, çi nû ye' },
     'sayfa-hakkinda': { baslik: 'Derbarê', kelimeler: 'derbarê, guherto, têkilî' },
     konumModu: { baslik: 'Moda cih', kelimeler: 'otomatîk, bi destan, moda cih, gps' },
