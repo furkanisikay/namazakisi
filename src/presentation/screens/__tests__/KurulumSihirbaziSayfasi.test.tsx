@@ -38,6 +38,7 @@ jest.mock('../../hooks/useHareketAzalt', () => ({ useHareketAzalt: () => true })
 const mockDispatch = jest.fn((_a: unknown) => ({ unwrap: () => Promise.resolve() }));
 const mockDurum = { hesap: { ayar: { profil: 'diyanet' }, yuklendi: true, yukleniyor: false } };
 jest.mock('react-redux', () => ({ useDispatch: () => mockDispatch, useSelector: (f: (s: unknown) => unknown) => f(mockDurum) }));
+jest.mock('../../store/konumYayma', () => ({ konumuYay: () => ({ type: 'test/yay' }) }));
 jest.mock('../../store/hesapSlice', () => ({ hesapAyariniKaydet: (a: unknown) => ({ type: 'test/hesap', payload: a }) }));
 const mockKualaLumpur = { ad: 'Kuala Lumpur', ascii: 'kuala lumpur', lat: 3.139, lng: 101.687, ulke: 'MY', bolge: 'Kuala Lumpur', saatDilimi: 'Asia/Kuala_Lumpur', nufus: 1 };
 const mockBaku = { ad: 'Baku', ascii: 'baku', lat: 40.41, lng: 49.87, ulke: 'AZ', bolge: 'Baku', saatDilimi: 'Asia/Baku', nufus: 1 };
@@ -60,7 +61,8 @@ jest.mock('../../store/sadeGorunumSlice', () => ({ sadeGorunumuAyarla: (a: boole
 jest.mock('../../store/hatirlatmaRizaSlice', () => ({ hatirlatmaRizasiVer: (a: unknown) => ({ type: 'test/riza', payload: a }) }));
 jest.mock('../../store/cumaHatirlatmaSlice', () => ({ cumaHatirlatmaAyariniGuncelle: (a: unknown) => ({ type: 'test/cuma', payload: a }) }));
 
-import { KurulumSihirbaziSayfasi, zamanAsimiyla, GPS_ZAMAN_ASIMI_MS } from '../KurulumSihirbaziSayfasi';
+import { KurulumSihirbaziSayfasi } from '../KurulumSihirbaziSayfasi';
+import { zamanAsimiyla, GPS_ZAMAN_ASIMI_MS } from '../../../core/utils/zamanAsimi';
 
 const izinler: Record<string, string | null> = {};
 const navigation = { replace: jest.fn() };
@@ -264,7 +266,10 @@ describe('KurulumSihirbaziSayfasi', () => {
         const setItem = AsyncStorage.setItem as jest.Mock;
         const bayrakSirasi =
             setItem.mock.invocationCallOrder[setItem.mock.calls.findIndex((c) => c[0] === '@namaz_akisi/ilk_kurulum_tamamlandi')];
-        expect(Math.max(...mockDispatch.mock.invocationCallOrder)).toBeLessThan(bayrakSirasi);
+        // Bütün ayarlar bayraktan önce yazılır; konumun yayılması en sonda gelir.
+        const sira = mockDispatch.mock.invocationCallOrder;
+        expect(Math.max(...sira.slice(0, -1))).toBeLessThan(bayrakSirasi);
+        expect(mockDispatch.mock.calls.at(-1)).toEqual([{ type: 'test/yay' }]);
     });
 
     it('Hafif ve Kapalı düzeyde sesli bilgi görünmez → rıza YAZILMAZ', async () => {

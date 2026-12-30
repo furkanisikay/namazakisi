@@ -321,6 +321,56 @@ describe('arkaplandanKonumTakibiniYenidenBaslat', () => {
         });
     });
 
+    describe('son cikista taze konum alinamamissa (metro, ucak)', () => {
+        const konumYazimlari = () =>
+            (AsyncStorage.setItem as jest.Mock).mock.calls
+                .filter(([anahtar]) => anahtar === KONUM_DEPOLAMA_ANAHTARI)
+                .map(([, deger]) => JSON.parse(deger));
+        const kur = () => {
+            aktifTakipKur({ koordinatlar: { lat: 41.0369, lng: 28.985 }, tazeKonumDenemesi: 4 });
+            gorevKayitDurumu({ eski: false, bolge: true });
+        };
+
+        it('tek olcum yapip bolgeyi tasimali, konumu yaymali ve isareti silmeli', async () => {
+            kur();
+            (Location.getCurrentPositionAsync as jest.Mock).mockResolvedValue(tazeKonum(39.9208, 32.8541));
+
+            await arkaplandanKonumTakibiniYenidenBaslat();
+
+            expect(Location.getCurrentPositionAsync).toHaveBeenCalledTimes(1);
+            expect(Location.startGeofencingAsync).toHaveBeenCalledTimes(1);
+            expect(konumDegistiUygula).toHaveBeenCalledWith({ lat: 39.9208, lng: 32.8541 });
+            expect(konumYazimlari().pop()).not.toHaveProperty('tazeKonumDenemesi');
+        });
+
+        it('taze konum yine yoksa bolgeye dokunmamali, deneme hakki azalmali', async () => {
+            kur();
+            (Location.getCurrentPositionAsync as jest.Mock).mockRejectedValue(new Error('GPS yok'));
+
+            await arkaplandanKonumTakibiniYenidenBaslat();
+
+            expect(Location.startGeofencingAsync).not.toHaveBeenCalled();
+            expect(konumDegistiUygula).not.toHaveBeenCalled();
+            expect(konumYazimlari().pop().tazeKonumDenemesi).toBe(3);
+        });
+
+        it('GPS hic yanit vermezse gorev takilmamali', async () => {
+            kur();
+            (Location.getCurrentPositionAsync as jest.Mock).mockReturnValue(new Promise(() => undefined));
+            jest.useFakeTimers();
+            try {
+                const tur = arkaplandanKonumTakibiniYenidenBaslat();
+                await jest.advanceTimersByTimeAsync(15000);
+                await tur;
+            } finally {
+                jest.useRealTimers();
+            }
+
+            expect(Location.startGeofencingAsync).not.toHaveBeenCalled();
+            expect(konumYazimlari().pop().tazeKonumDenemesi).toBe(3);
+        });
+    });
+
     // ==========================================
     // SENARYO 6: Bolge olmus -> ONARIM
     // (reboot / app kill / sessiz kurulum hatasi)

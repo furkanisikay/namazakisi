@@ -109,6 +109,9 @@ const guncellemeSlice = createSlice({
             state.bildirimiKapatti = false;
           }
         }
+        // "Sonra" denen sürüm soğuk açılışta kartı yeniden açmasın; Hakkında sürümü yine gösterir
+        if (action.payload.ertelendi) state.bildirimiKapatti = true;
+        state.hata = action.payload.basarisiz ? 'Guncelleme kontrol edilemedi' : null;
 
         state.guncellemeMevcut = action.payload.guncellemeMevcut;
         state.bilgi = action.payload.bilgi;

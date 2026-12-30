@@ -1,5 +1,5 @@
 /**
- * Elle yazılmış sesli okuma metinleri — altı yüzey kaydında okuma ve toplu değiştirme.
+ * Elle yazılmış sesli okuma metinleri — yedi yüzey kaydında okuma ve toplu değiştirme.
  *
  * Dil değişince "bir kez sor" akışı (bkz. `core/hatirlatma/ozelAnonsMetinleri.ts`) buradan
  * sayar ve kullanıcı onaylarsa değiştirir. Yazım `Depolama.hamGuncelle` ile anahtar-kuyruğunda
@@ -23,6 +23,7 @@ const YUZEY_ANAHTARLARI: Readonly<Record<AnonsYuzeyi, string>> = {
     camiyeGit: DEPOLAMA_ANAHTARLARI.CAMIYE_GIT_AYARLARI,
     yatis: DEPOLAMA_ANAHTARLARI.YATIS_HATIRLATMA_AYARLARI,
     takvim: DEPOLAMA_ANAHTARLARI.TAKVIM_CAKISMA_AYARLARI,
+    oruc: DEPOLAMA_ANAHTARLARI.ORUC_AYARLARI,
 };
 
 const YUZEYLER = Object.keys(YUZEY_ANAHTARLARI) as AnonsYuzeyi[];

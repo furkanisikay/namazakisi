@@ -96,8 +96,6 @@ const MuhafizAyarlariIcerik: React.FC = () => {
     const scrollRef = useVurguKurulumu();
     const dispatch = useAppDispatch();
     const muhafizAyarlari = useAppSelector((state) => state.muhafiz);
-    const konumAyarlari = useAppSelector((state) => state.konum);
-    const sayacAyarlari = useAppSelector((state) => state.vakitSayac?.ayarlar);
     // TEK RIZA (Dalga 3): sesli okuma / gerçek alarm onayı tüm hatırlatmalar için ortak.
     const genelRiza = useGenelRiza();
 
@@ -215,12 +213,7 @@ const MuhafizAyarlariIcerik: React.FC = () => {
      * Ekranda yapılan değişikliği GERÇEK plana yansıtır (debounce'lu; çıkışta hemen) —
      * Hatırlatmalar sayfasıyla AYNI kanca (`useMuhafizPlanlama`, gerekçe orada).
      */
-    const { planlamayiKuyrugaAl } = useMuhafizPlanlama({
-        aktif: muhafizAyarlari.aktif,
-        matris,
-        koordinatlar: konumAyarlari.koordinatlar,
-        sayacAyarlari,
-    });
+    const { planlamayiKuyrugaAl } = useMuhafizPlanlama();
 
     /** Düzey seçimi (kapalı / hafif / normal / yoğun / kendi ayarınız) — Hatırlatmalar sayfasıyla ortak. */
     const duzey = useMuhafizDuzeyi(planlamayiKuyrugaAl);

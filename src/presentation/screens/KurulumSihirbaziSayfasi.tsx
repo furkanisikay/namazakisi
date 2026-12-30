@@ -37,6 +37,7 @@ import { Logger } from '../../core/utils/Logger';
 import { tumVakitBildirimAyarlariniGuncelle } from '../store/vakitBildirimSlice';
 import { muhafizAyarlariniGuncelle, presetAyarlariniOlustur } from '../store/muhafizSlice';
 import { konumAyarlariniGuncelle } from '../store/konumSlice';
+import { konumuYay } from '../store/konumYayma';
 import { hesapAyariniKaydet } from '../store/hesapSlice';
 import { bolgeOnerisi } from '../../core/vakit/ulkeProfilleri';
 import { HESAP_PROFILLERI } from '../../core/vakit/hesapProfilleri';
@@ -79,30 +80,13 @@ import { useAlarmIzinleri } from '../hooks/useAlarmIzinleri';
 import { usePlatformYetenekleri } from '../hooks/usePlatformYetenekleri';
 import { yatayIsaret } from '../components/common/yon';
 import { yerAdi } from '../../core/konum/yerAdi';
+import { adresSorguKoordinati } from '../../core/konum/adresSorgusu';
+import { GPS_ZAMAN_ASIMI_MS, zamanAsimiyla } from '../../core/utils/zamanAsimi';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'KurulumSihirbazi'>;
 
 const TOPLAM = KURULUM_ADIMLARI.length;
 const KAYMA = 16;
-/** GPS bu sürede yanıt vermezse şehir listesine düşülür (kapalı alanda sonsuz bekleme yok). */
-export const GPS_ZAMAN_ASIMI_MS = 15000;
-
-export function zamanAsimiyla<T>(is: Promise<T>, ms: number): Promise<T> {
-    return new Promise<T>((coz, reddet) => {
-        const z = setTimeout(() => reddet(new Error('zaman aşımı')), ms); // dil-haric: iç hata, ekranda gösterilmez
-        is.then(
-            (d) => {
-                clearTimeout(z);
-                coz(d);
-            },
-            (e) => {
-                clearTimeout(z);
-                reddet(e);
-            },
-        );
-    });
-}
-
 const konumIzniOku = () => alaniOku('konumIzni');
 const konumIzniIste = () => Location.requestForegroundPermissionsAsync();
 const bildirimIzniOku = () => alaniOku('bildirimIzni');
@@ -282,8 +266,8 @@ export const KurulumSihirbaziSayfasi: React.FC<Props> = ({ navigation }) => {
             let gpsAdres = { il: '', ilce: '', semt: '' };
             let ulkeKodu: string | undefined;
             try {
-                const g = (await Location.reverseGeocodeAsync({ latitude: lat, longitude: lng }))[0];
-                if (g) gpsAdres = { ...yerAdi(g), semt: g.street || '' };
+                const g = (await Location.reverseGeocodeAsync(adresSorguKoordinati(lat, lng)))[0];
+                if (g) gpsAdres = { semt: '', ...yerAdi(g) };
                 ulkeKodu = g?.isoCountryCode || undefined;
             } catch (error) {
                 // Ters geocode isteğe bağlı; koordinat yine kullanılır.
@@ -438,6 +422,8 @@ export const KurulumSihirbaziSayfasi: React.FC<Props> = ({ navigation }) => {
             }
             // Bayrak EN SON: yarıda kalan kurulum bir sonraki açılışta yeniden sorulsun.
             await AsyncStorage.setItem(DEPOLAMA_ANAHTARLARI.ILK_KURULUM_TAMAMLANDI, 'true');
+            // Açılış planlaması sihirbazdan önce varsayılan konumla koştu; geçiş beklemez.
+            void dispatch(konumuYay());
             navigation.replace('MainTabs');
         } catch (error) {
             Logger.error('KurulumSihirbazi', 'Kurulum tamamlanamadı', error);

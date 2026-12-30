@@ -16,6 +16,7 @@
  */
 import { Coordinates } from 'adhan';
 import { aktifPrayerTimes } from '../vakit/aktifHesap';
+import { metin as sozlukMetni } from '../dil/aktifDil';
 import type { SeviyeAyari } from '../muhafiz/matrisTipleri';
 import { vakitUyariPlaniOlustur, type UyariPlani } from '../muhafiz/motorAdaptoru';
 import { tarihiISOFormatinaCevir } from '../utils/TarihYardimcisi';
@@ -90,7 +91,7 @@ export function cumaPlaniOlustur(
         // Motor çıktısı kalanDk'ya göre AZALAN = kronolojik; ilk = cumanın ilk tetiği.
         for (const [sira, uyari] of adimPlani.entries()) {
             const zaman = hatirlatmaZamaniHesapla(ogle, uyari.kalanDk);
-            if (zaman.getTime() <= simdi.getTime()) continue;
+            if (!(zaman.getTime() > simdi.getTime())) continue; // NaN (kutup dairesi) da elenir
             const ilkMi = sira === 0;
             const metin = cumaBildirimMetni(uyari.kalanDk, ilkMi, cuma);
             plan.push({
@@ -105,7 +106,7 @@ export function cumaPlaniOlustur(
                 // bugünkü otomatik cuma cümlesi (eski kayıtlar birebir).
                 uyari: {
                     ...uyari,
-                    anonsMetni: adimAnonsMetni(uyari.anonsMetni, { vakit: 'Cuma', sureDk: uyari.kalanDk }, () =>
+                    anonsMetni: adimAnonsMetni(uyari.anonsMetni, { vakit: sozlukMetni().vakit.cuma, sureDk: uyari.kalanDk }, () =>
                         cumaAnonsMetni(uyari.kalanDk)
                     ),
                 },

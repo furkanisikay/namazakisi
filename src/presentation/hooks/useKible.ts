@@ -120,6 +120,8 @@ export const SENSOR_ARALIGI_MS = 20;
 export const VEKTOR_SUZGECI_TAU_MS = 70;
 /** Özet (metin) yazım aralığı — ekran okuyucu ve derece yazısı için yeter. */
 export const OZET_ARALIGI_MS = 250;
+/** Bundan eski konum ölçümü, ekrana dönülünce yenilenir. */
+export const KONUM_YENILEME_MS = 10 * 60 * 1000;
 /** Manyetometre bu kadar susarsa vektör yolu bayat sayılır, yön konum servisine düşer. */
 const MANYETIK_BAYAT_MS = 600;
 
@@ -224,15 +226,21 @@ export const useKible = (aktif = true): UseKibleSonuc => {
     };
   }, []);
 
+  /** Son konum ölçümünün anı (Date.now). */
+  const konumMsRef = useRef(0);
+  const kibleyiHesapla = useCallback((lat: number, lng: number) => {
+    if (!Number.isFinite(lat) || !Number.isFinite(lng)) return;
+    const aci = Qibla(new Coordinates(lat, lng));
+    kibleRef.current = aci;
+    setKibleAcisi(aci);
+    setKonum({ lat, lng });
+  }, []);
+
   // 1) İzin + kıble açısı. Sensörlerden BAĞIMSIZ: kıble açısı gelmeden de kadran döner.
   useEffect(() => {
     let isMounted = true;
     const kibleYaz = (lat: number, lng: number) => {
-      if (!isMounted || !Number.isFinite(lat) || !Number.isFinite(lng)) return;
-      const aci = Qibla(new Coordinates(lat, lng));
-      kibleRef.current = aci;
-      setKibleAcisi(aci);
-      setKonum({ lat, lng });
+      if (isMounted) kibleyiHesapla(lat, lng);
     };
 
     const baslat = async () => {
@@ -249,6 +257,7 @@ export const useKible = (aktif = true): UseKibleSonuc => {
           return;
         }
         if (isMounted) {
+          konumMsRef.current = Date.now();
           setIzinVerildi(true);
           setIzinTekrarSorulabilir(null);
           setHata(null);
@@ -304,10 +313,28 @@ export const useKible = (aktif = true): UseKibleSonuc => {
     return () => {
       isMounted = false;
     };
-  }, [deneme]);
+  }, [deneme, kibleyiHesapla]);
 
   // 2) Sensörler: yalnız izin varken, ekran etkin ve uygulama ön plandayken.
   const calisiyor = izinVerildi && aktif && onPlanda;
+
+  // Sekme sökülmez, süreç günlerce yaşar: ölçüm eskiyse ekrana dönüşte sessizce yenilenir,
+  // yoksa şehir değiştiren kişi eski şehrin yönünü görür. Hata olursa eldeki açı kalır.
+  useEffect(() => {
+    if (!calisiyor || Date.now() - konumMsRef.current < KONUM_YENILEME_MS) return;
+    let iptal = false;
+    Location.getCurrentPositionAsync({ accuracy: Location.Accuracy.Balanced })
+      .then(({ coords }) => {
+        if (iptal) return;
+        konumMsRef.current = Date.now();
+        kibleyiHesapla(coords.latitude, coords.longitude);
+      })
+      .catch((e) => Logger.warn('Kible', 'Konum yenilenemedi, eldeki aci kullaniliyor', e));
+    return () => {
+      iptal = true;
+    };
+  }, [calisiyor, kibleyiHesapla]);
+
   useEffect(() => {
     if (!calisiyor) return;
     let isMounted = true;

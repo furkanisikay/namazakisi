@@ -87,7 +87,7 @@ export async function esles(
         if (!durum) return 'gecersiz';
         if (durum.durum === 'bekliyor') continue;
         if (durum.durum === 'red') return 'red';
-        await CihazAgiDeposu.kaydet({
+        const kaydedildi = await CihazAgiDeposu.kaydet({
             tur: qr.tur === 'tv' ? 'tv' : (qr.aliciTuru ?? 'tablet'),
             aliciKimlik: qr.aliciKimlik,
             aliciAdi: durum.aliciAdi || qr.aliciAdi,
@@ -101,8 +101,9 @@ export async function esles(
             eklenmeMs: Date.now(),
             sonEsitlemeMs: 0,
             durum: 'tamam',
-        });
-        return 'onay';
+        }).then(() => true, () => false);
+        // Güvenli depo şu an okunamıyor/yazılamıyor: ekran "yeniden deneyin" desin.
+        return kaydedildi ? 'onay' : 'ulasilamadi';
     }
     return 'zamanAsimi';
 }

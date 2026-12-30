@@ -14,6 +14,8 @@ import * as React from 'react';
 import { Animated, Text, View } from 'react-native';
 import FontAwesome5 from '@expo/vector-icons/FontAwesome5';
 import { useRenkler } from '../../../core/theme';
+import { sayili } from '../../../core/dil/aktifDil';
+import { useMetin } from '../../hooks/useMetin';
 import { useHareketAzalt } from '../../hooks/useHareketAzalt';
 import { EGRI, YAY } from '../../components/hareket/sureler';
 
@@ -27,6 +29,7 @@ interface Props {
 
 export const TakvimeEkleHareketi: React.FC<Props> = ({ sayi }) => {
   const renkler = useRenkler();
+  const m = useMetin().takvim.sayfa;
   const azalt = useHareketAzalt();
   const kap = React.useRef(new Animated.Value(azalt ? 1 : 0)).current;
   const dusen = React.useRef(new Animated.Value(azalt ? 1 : 0)).current;
@@ -79,7 +82,7 @@ export const TakvimeEkleHareketi: React.FC<Props> = ({ sayi }) => {
       testID="takvime-ekle-hareketi"
       accessible
       accessibilityRole="image"
-      accessibilityLabel={`${sayi} etkinlik takviminize eklendi`}
+      accessibilityLabel={`${m.eklendi}: ${sayili(m.etkinlikSayisi, sayi)}`}
       style={{ alignItems: 'center', justifyContent: 'center', width: 112, height: 104, marginBottom: 12 }}
     >
       {/* Düşen vakit işareti */}

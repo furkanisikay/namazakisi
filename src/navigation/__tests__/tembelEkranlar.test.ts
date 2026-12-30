@@ -20,6 +20,10 @@ it.each(['App.tsx', 'src/navigation/AppNavigator.tsx'])('%s ekranları yalnız k
   expect(duzYollar(oku(dosya)).filter((y) => /presentation\/screens\/./.test(y))).toEqual([]);
 });
 
+it('ikon yazı tipi gezinme yüklenirken istenir (ilk ikonun çizilmesi beklenmez)', () => {
+  expect(oku('src/navigation/AppNavigator.tsx')).toMatch(/^loadAsync\(FontAwesome5\.font\)/m);
+});
+
 it('Neler Yeni çevirileri düz import edilmez', () => {
   expect(duzYollar(oku('src/core/constants/yeniOzellikDili.ts'))).not.toContain('./yeniOzellikCevirileri');
 });

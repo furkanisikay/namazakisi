@@ -414,8 +414,10 @@ export const seriHesapla = (
       ...durum,
       dondurulduMu: false,
       dondurulmaTarihi: null,
-      // Dondurulma bittiginde serinin bozulmamasi icin son tam gunu dunden baslatiyoruz
-      sonTamGun: durum.mevcutSeri > 0 && !durum.kirikKontrolGunu ? dun : durum.sonTamGun,
+      // Dondurulma bittiginde serinin bozulmamasi icin son tam gunu dunden baslatiyoruz.
+      // Bugun zaten sayildiysa dokunma: ozel gunu ayni gun acip kapatmak bugunu ikinci kez sayardi.
+      sonTamGun:
+        durum.mevcutSeri > 0 && !durum.kirikKontrolGunu && durum.sonTamGun !== bugun ? dun : durum.sonTamGun,
       sonGuncelleme: new Date().toISOString(),
     };
     sonuc.seriDegisti = true;

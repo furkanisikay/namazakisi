@@ -62,7 +62,11 @@ export class SahurSayacBildirimServisi extends SayacBildirimTemeli {
   /**
    * Servisi yapılandır ve bildirimleri planla
    */
-  public async yapilandirVePlanla(ayarlar: SahurSayacAyarlari): Promise<void> {
+  public yapilandirVePlanla(ayarlar: SahurSayacAyarlari): Promise<void> {
+    return this.sirala(() => this.planla(ayarlar));
+  }
+
+  private async planla(ayarlar: SahurSayacAyarlari): Promise<void> {
     this.ayarlar = ayarlar;
 
     // Önce tüm sahur sayaç bildirimlerini temizle

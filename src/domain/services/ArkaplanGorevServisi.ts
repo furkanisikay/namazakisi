@@ -28,6 +28,7 @@ import { seriSayacAyarlariniHazirla } from './SeriSayacHazirlayici';
 import { gunSonuHatirlatmalariniGuncelle } from './GunSonuHatirlaticiServisi';
 import { YatisHatirlatmaServisi } from './YatisHatirlatmaServisi';
 import { TakvimCakismaServisi } from './TakvimCakismaServisi';
+import { VakitBildirimYoneticiServisi } from './VakitBildirimYoneticiServisi';
 import { muhafizMatrisiniCoz } from '../../core/muhafiz/motorAdaptoru';
 import { turIciPlanliBildirimOkuyucu } from './planliBildirimOkuyucu';
 import {
@@ -44,6 +45,7 @@ import {
 } from './KonumTakipServisi';
 import { otoKonumKaydiniYamala } from '../../data/local/LocalKonumServisi';
 import { konumTazeMi } from '../../core/utils/geofenceKararYardimcisi';
+import { GPS_ZAMAN_ASIMI_MS, zamanAsimiyla } from '../../core/utils/zamanAsimi';
 import { Logger } from '../../core/utils/Logger';
 import { metin } from '../../core/dil/aktifDil';
 import { baglamHazir } from './baglamHazir';
@@ -174,7 +176,8 @@ async function onarimMerkeziniBelirle(
     dogruluk: number,
 ): Promise<{ lat: number; lng: number; tazeMi: boolean } | null> {
     try {
-        const konum = await Location.getCurrentPositionAsync({ accuracy: dogruluk });
+        // GPS yanıt vermezse görevin kalanı (hatırlatma planları) beklemede kalmasın.
+        const konum = await zamanAsimiyla(Location.getCurrentPositionAsync({ accuracy: dogruluk }), GPS_ZAMAN_ASIMI_MS);
         if (konum?.coords) {
             return {
                 lat: konum.coords.latitude,
@@ -206,6 +209,20 @@ async function onarimMerkeziniBelirle(
 }
 
 /**
+ * Bölge çıkışında taze konum alınamamışsa (metro, uçak) tek ölçümle yeniden dener. Çıkış
+ * olayı ikinci kez gelmez; denenmezse vakitler eski şehirde kalır. Taze konum yine yoksa
+ * bölgeye dokunulmaz (döngü koruması) ve deneme hakkı bir azalır.
+ */
+async function kacanCikisiIsle(kalanDeneme: number): Promise<void> {
+    await otoKonumKaydiniYamala({ tazeKonumDenemesi: kalanDeneme - 1 });
+    const profil = await aktifProfilGetir();
+    const merkez = await onarimMerkeziniBelirle(profil.dogruluk);
+    if (!merkez?.tazeMi) return;
+    await bolgeyiKaydet(merkez.lat, merkez.lng, profil.mesafe);
+    await yeniKonumuUygula(merkez.lat, merkez.lng, profil.mesafe, {}, { degisimiBildir: true });
+}
+
+/**
  * Arka plandan konum takibini onar / nabzını at
  *
  * Bu fonksiyon arka plan gorevinden (background fetch) cagrilir ve HİBRİT
@@ -222,7 +239,7 @@ async function onarimMerkeziniBelirle(
  * 1. Surum gecisi temizligi: eski foreground service'li gorev varsa durdurulur
  * 2. Kullanici daha once akilli takibi actiysa → aktif: true AsyncStorage'da kalir
  * 3. Izin iptal edildiyse → graceful deactivation
- * 4. Bolge kayitliysa → dokunma, yalniz nabzi at
+ * 4. Bolge kayitliysa → dokunma, yalniz nabzi at (son cikista taze konum alinamadiysa tek olcum)
  * 5. Bolge olmusse (reboot / app kill / sessiz hata) → yeniden kur
  */
 export async function arkaplandanKonumTakibiniYenidenBaslat(): Promise<void> {
@@ -245,9 +262,11 @@ export async function arkaplandanKonumTakibiniYenidenBaslat(): Promise<void> {
         }
 
         // 2. Konum modu GPS mi kontrol et
+        let kalanDeneme = 0;
         const konumAyarlariJson = await AsyncStorage.getItem(KONUM_DEPOLAMA_ANAHTARI);
         if (konumAyarlariJson) {
             const konumAyarlari = JSON.parse(konumAyarlariJson);
+            kalanDeneme = Number(konumAyarlari.tazeKonumDenemesi) || 0;
             if (konumAyarlari.konumModu !== 'oto') {
                 return; // Manuel modda konum takibine gerek yok
             }
@@ -263,6 +282,10 @@ export async function arkaplandanKonumTakibiniYenidenBaslat(): Promise<void> {
         const kayitliMi = await TaskManager.isTaskRegisteredAsync(KONUM_GEOFENCE_GOREVI);
         if (kayitliMi) {
             Logger.info('ArkaplanGorev', 'Bolge izleme zaten kayitli ve calisiyor');
+            if (kalanDeneme > 0) {
+                await kacanCikisiIsle(kalanDeneme);
+                return;
+            }
             // Saglikli: yalniz nabzi at (konum sabitlemesi ALINMAZ, pil maliyeti yok)
             await nabziGuncelle();
             return;
@@ -386,6 +409,18 @@ TaskManager.defineTask(BILDIRIM_YENILEME_GOREVI, async () => {
             );
         } catch (e) {
             Logger.error('ArkaplanGorev', 'Camiye gitme hatırlatması tazelenemedi', e);
+        }
+
+        // ADIM 1.53: "VAKİT GİRDİ" BİLDİRİMLERİ — cuma ile AYNI gerekçe; pencere yalnız
+        // yarına uzanır, uygulama iki gün açılmazsa bildirimler susardı.
+        try {
+            const koordinat = await arkaplandaKoordinatOku();
+            // (0,0) = konum yüklenmemiş: eldeki plan korunur.
+            if (koordinat && (koordinat.lat !== 0 || koordinat.lng !== 0)) {
+                await VakitBildirimYoneticiServisi.getInstance().bildirimleriGuncelle(koordinat, bekleyenOkuyucu);
+            }
+        } catch (e) {
+            Logger.error('ArkaplanGorev', 'Vakit bildirimleri tazelenemedi', e);
         }
 
         // =====================================================

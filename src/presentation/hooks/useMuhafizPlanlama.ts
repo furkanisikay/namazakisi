@@ -9,32 +9,29 @@
  * matristen türer; eksik geçilirse sayaç bastırması bozulur.
  *
  * Stepper'a arka arkaya basmak TEK planlamaya iner (1200 ms); ekrandan çıkışta bekleyen
- * planlama HEMEN uygulanır. Geri çağrı kapanış değil REF okur — gecikme boyunca değişen
- * ayar kaybolmasın.
+ * planlama HEMEN uygulanır. Ayar, planlama ÇALIŞTIĞI anda MAĞAZADAN okunur: "Geri al" bandı
+ * ekran söküldükten sonra da çağırır, render'da tutulan kopya orada eski kalırdı.
  */
 import { useCallback, useEffect, useRef } from 'react';
-import type { MuhafizMatrisi } from '../../core/muhafiz/matrisTipleri';
+import { muhafizMatrisiniCoz } from '../../core/muhafiz/motorAdaptoru';
 import { sayacBaslangicEsikleriHesapla, muhafizUyarilanVakitleriBul } from '../../core/utils/vakitSayacYardimcisi';
 import { ArkaplanMuhafizServisi } from '../../domain/services/ArkaplanMuhafizServisi';
 import { VakitSayacBildirimServisi } from '../../domain/services/VakitSayacBildirimServisi';
 import { Logger } from '../../core/utils/Logger';
+import { useAppStore } from '../store/hooks';
 
 export const MUHAFIZ_YENIDEN_PLANLAMA_GECIKMESI_MS = 1200;
 
-export interface MuhafizPlanlamaVerisi {
-    aktif: boolean;
-    matris: MuhafizMatrisi;
-    koordinatlar: { lat: number; lng: number };
-    sayacAyarlari?: { aktif?: boolean; sayacBaslangicSeviyesi?: number };
-}
-
-export function useMuhafizPlanlama(veri: MuhafizPlanlamaVerisi): { planlamayiKuyrugaAl: () => void } {
-    const veriRef = useRef(veri);
-    veriRef.current = veri;
+export function useMuhafizPlanlama(): { planlamayiKuyrugaAl: () => void } {
+    const store = useAppStore();
 
     const yenidenPlanla = useCallback(async () => {
-        const { aktif, matris, koordinatlar, sayacAyarlari: sayac } = veriRef.current;
+        const { muhafiz, konum, vakitSayac } = store.getState();
+        const { aktif } = muhafiz;
+        const { koordinatlar } = konum;
+        const sayac = vakitSayac?.ayarlar;
         try {
+            const matris = muhafizMatrisiniCoz(muhafiz);
             await ArkaplanMuhafizServisi.getInstance().yapilandirVePlanla({ aktif, koordinatlar, matris });
             await VakitSayacBildirimServisi.getInstance().yapilandirVePlanla({
                 aktif: sayac?.aktif === true,
@@ -46,7 +43,7 @@ export function useMuhafizPlanlama(veri: MuhafizPlanlamaVerisi): { planlamayiKuy
         } catch (hata) {
             Logger.error('MuhafizAyarlari', 'Bildirimler yeniden planlanamadi', hata);
         }
-    }, []);
+    }, [store]);
 
     const zamanlayiciRef = useRef<ReturnType<typeof setTimeout> | null>(null);
     const bekleyenRef = useRef(false);

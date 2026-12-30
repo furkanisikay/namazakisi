@@ -842,4 +842,26 @@ describe('VakitSayacBildirimServisi — Now Bar planlayıcısı (issue #282 ikin
     });
     expect(bildir).toHaveBeenCalledWith('vakitSayac', []);
   });
+
+  it('süren tur bitmeden "Kıldım" gelirse o vaktin sayacı kurulu kalmaz', async () => {
+    saatiDondur(new OriginalDate('2026-02-19T10:00:00'));
+    const kurulu = new Set<string>();
+    (notifee.createTriggerNotification as jest.Mock).mockImplementation(async (b: { id: string }) => {
+      kurulu.add(b.id);
+    });
+    (notifee.cancelTriggerNotification as jest.Mock).mockImplementation(async (id: string) => {
+      kurulu.delete(id);
+    });
+    const servis = VakitSayacBildirimServisi.getInstance();
+
+    await Promise.all([
+      servis.yapilandirVePlanla({ aktif: true, koordinatlar: { lat: 41, lng: 29 }, baslangicEsikleri: TUM_VAKITLER_30 }),
+      servis.vakitSayaciniIptalEt('ogle', '2026-02-19'),
+    ]);
+
+    expect(kurulu.size).toBeGreaterThan(0);
+    expect(kurulu.has(`${BILDIRIM_SABITLERI.ONEKLEME.SAYAC}2026-02-19_ogle`)).toBe(false);
+    (notifee.createTriggerNotification as jest.Mock).mockReset().mockResolvedValue('trigger-id');
+    (notifee.cancelTriggerNotification as jest.Mock).mockReset().mockResolvedValue(undefined);
+  });
 });

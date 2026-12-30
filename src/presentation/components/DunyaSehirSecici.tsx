@@ -7,7 +7,7 @@
  * Liste ilk açılışta varlıktan okunur (≈1,4 MB); okunamazsa yeniden dene düğmesi çıkar.
  */
 import * as React from 'react';
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useDeferredValue, useEffect, useMemo, useState } from 'react';
 import {
   ActivityIndicator,
   Dimensions,
@@ -132,15 +132,17 @@ export const DunyaSehirSecici: React.FC<DunyaSehirSeciciProps> = ({ secili, onSe
     [veri, sozlukMetni],
   );
 
+  // Süzme 34 bin kaydı gezer: harf kutuya hemen düşsün, liste arkadan gelsin.
+  const sorgu = useDeferredValue(arama);
   const satirlar = useMemo<Satir[]>(() => {
     if (!veri) return [];
-    if (!ulke && !arama.trim()) {
+    if (!ulke && !sorgu.trim()) {
       return ulkeListesi.map((u) => ({ tur: 'ulke' as const, kod: u.kod, ad: u.ad }));
     }
-    const sehirler = sehirAra(veri, arama, { ulke: ulke ?? undefined, limit: ulke ? 200 : 40 });
+    const sehirler = sehirAra(veri, sorgu, { ulke: ulke ?? undefined, limit: ulke ? 200 : 40 });
     const sonuc: Satir[] = [];
-    if (!ulke && arama.trim()) {
-      const anahtar = aramaAnahtari(arama);
+    if (!ulke && sorgu.trim()) {
+      const anahtar = aramaAnahtari(sorgu);
       for (const u of ulkeListesi) {
         if (anahtar && aramaAnahtari(u.ad).startsWith(anahtar)) sonuc.push({ tur: 'ulke', kod: u.kod, ad: u.ad });
         if (sonuc.length >= 3) break;
@@ -148,7 +150,7 @@ export const DunyaSehirSecici: React.FC<DunyaSehirSeciciProps> = ({ secili, onSe
     }
     for (const s of sehirler) sonuc.push({ tur: 'sehir', sehir: s });
     return sonuc;
-  }, [veri, ulke, arama, ulkeListesi]);
+  }, [veri, ulke, sorgu, ulkeListesi]);
 
   const sec = useCallback(
     (s: DunyaSehri) => {

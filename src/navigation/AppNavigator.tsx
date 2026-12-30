@@ -13,6 +13,7 @@ import type { NativeStackNavigationProp, NativeStackNavigationOptions } from '@r
 import { Dimensions, Platform, Text, StyleSheet, View, useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import FontAwesome5 from '@expo/vector-icons/FontAwesome5';
+import { loadAsync } from 'expo-font';
 import { KenarGezinme } from '../presentation/components/gezinme/KenarGezinme';
 import {
   SEKME_ETIKETI_STILI,
@@ -68,6 +69,9 @@ export type RootStackParamList = {
 
 /** Navigation prop type for screens inside root stack. */
 export type RootNavigationProp = NativeStackNavigationProp<RootStackParamList>;
+
+// İkon yazı tipi yükleme ekranı dururken iner; yoksa her ikon önce boş çizilip sonra belirir.
+loadAsync(FontAwesome5.font).catch(() => undefined);
 
 const Tab = createBottomTabNavigator();
 const Stack = createNativeStackNavigator<AyarlarStackParamList>();
