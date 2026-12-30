@@ -11,7 +11,7 @@ import android.os.Build
  *  - plan alarmı (sıradaki pencere geçişi),
  *  - süre alarmı (`NamazModu.ACTION_SURE`: bilekten açılan modun bitişi),
  *  - API 35+ `ACTION_AUTOMATIC_ZEN_RULE_STATUS_CHANGED`: kullanıcı modu elle
- *    kapattıysa (DEACTIVATED) o turda yeniden açılmaz; kuralı sildiyse (REMOVED)
+ *    kapattıysa (DEACTIVATED) ya da kuralı devre dışı bıraktıysa (DISABLED) o turda yeniden açılmaz; kuralı sildiyse (REMOVED)
  *    özellik kapanır — kullanıcının kararı zorla geri alınmaz.
  */
 class NamazModuAlicisi : BroadcastReceiver() {
@@ -28,7 +28,8 @@ class NamazModuAlicisi : BroadcastReceiver() {
                 val id = intent.getStringExtra(NotificationManager.EXTRA_AUTOMATIC_ZEN_RULE_ID)
                 if (id == null || id != NamazModu.kuralId(ctx)) return
                 when (intent.getIntExtra(NotificationManager.EXTRA_AUTOMATIC_ZEN_RULE_STATUS, NotificationManager.AUTOMATIC_RULE_STATUS_UNKNOWN)) {
-                    NotificationManager.AUTOMATIC_RULE_STATUS_DEACTIVATED -> {
+                    NotificationManager.AUTOMATIC_RULE_STATUS_DEACTIVATED,
+                    NotificationManager.AUTOMATIC_RULE_STATUS_DISABLED -> {
                         if (NamazModu.aktifMi(ctx)) NamazModu.kullaniciKapatti(ctx)
                     }
                     NotificationManager.AUTOMATIC_RULE_STATUS_REMOVED -> NamazModu.kuralSilindi(ctx)

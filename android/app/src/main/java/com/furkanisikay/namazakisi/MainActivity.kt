@@ -21,10 +21,23 @@ class MainActivity : ReactActivity() {
     // coloring the background, status bar, and navigation bar.
     // This is required for expo-splash-screen.
     setTheme(R.style.AppTheme);
+    tuketilmisBaglantiyiBirak(savedInstanceState)
     super.onCreate(null)
     yonKilidiniUygula()
     // `namazakisi://kildim` başlatanı (issue #299): getReferrer() yalnız BU AN geçerli.
     KildimDerinBaglantiKaydi.yakala(this, intent)
+  }
+
+  /**
+   * Süreç ölüp görev son uygulamalardan ya da simgeden dönünce sistem etkinliği İLK niyetle
+   * yeniden kurar; içindeki bağlantı (`namazakisi://kildim`, `…/kible`) ikinci kez işlenmesin:
+   * o anki vakit sormadan "kılındı" yazılabilirdi. Yeni bağlantı her zaman `onNewIntent`le gelir.
+   */
+  private fun tuketilmisBaglantiyiBirak(savedInstanceState: Bundle?) {
+    val gecmisten = ((intent?.flags ?: 0) and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY) != 0
+    if (intent?.data != null && (savedInstanceState != null || gecmisten)) {
+      intent = Intent(this, MainActivity::class.java).setAction(Intent.ACTION_MAIN)
+    }
   }
 
   override fun onNewIntent(intent: Intent) {

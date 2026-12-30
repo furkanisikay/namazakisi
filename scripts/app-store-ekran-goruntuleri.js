@@ -26,8 +26,21 @@ const { APP, api, hata, kimlikDenetle } = require('./asc-istemci');
 
 kimlikDenetle();
 
-/** Rezervasyonun verdigi imzali adrese ham parcayi yukler (Authorization basligi YOK). */
-function parcaYukle(islem, tampon) {
+/** Parcayi yukler; gecici hatada iki kez daha dener (ayni parcayi yeniden yazmak zararsiz). */
+async function parcaYukle(islem, tampon) {
+    for (let deneme = 1; ; deneme++) {
+        try {
+            return await parcaGonder(islem, tampon);
+        } catch (e) {
+            if (deneme === 3) throw e;
+            console.log('  ' + e.message + '; yeniden deneniyor (' + deneme + '/3)');
+            await new Promise((c) => setTimeout(c, deneme * 2000));
+        }
+    }
+}
+
+/** Rezervasyonun verdigi imzali adrese ham parcayi gonderir (Authorization basligi YOK). */
+function parcaGonder(islem, tampon) {
     return new Promise((coz, reddet) => {
         const u = new URL(islem.url);
         const dilim = tampon.subarray(islem.offset, islem.offset + islem.length);
@@ -64,6 +77,15 @@ function parcaYukle(islem, tampon) {
         console.error('Ekran goruntulerinin bulundugu klasoru verin. --durum ile mevcut durumu listeleyebilirsiniz.');
         process.exit(1);
     }
+
+    // Magazaya dokunmadan ONCE okunur: --degistir eskileri siler, yuklenecek kare yoksa set bos kalirdi.
+    const dosyalar = yalnizDurum
+        ? []
+        : fs
+              .readdirSync(klasor)
+              .filter((f) => /\.png$/i.test(f))
+              .sort();
+    if (!yalnizDurum && !dosyalar.length) throw new Error(klasor + ' icinde .png bulunamadi.');
 
     const sv = await api('GET', '/v1/apps/' + APP + '/appStoreVersions?limit=10');
     if (sv.kod >= 300) hata('surumler okunamadi', sv);
@@ -124,11 +146,6 @@ function parcaYukle(islem, tampon) {
         }
     }
 
-    const dosyalar = fs
-        .readdirSync(klasor)
-        .filter((f) => /\.png$/i.test(f))
-        .sort();
-    if (!dosyalar.length) throw new Error(klasor + ' icinde .png bulunamadi.');
     console.log(dosyalar.length + ' goruntu yuklenecek: ' + dosyalar.join(', '));
 
     for (const ad of dosyalar) {

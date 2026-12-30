@@ -84,6 +84,19 @@ class CamiKararTest {
     }
 
     @Test
+    fun kilinanVakitTaninir() {
+        val ham = """{"2026-10-15":["yatsi"],"2026-10-16":["sabah","ogle"]}"""
+        assertEquals(true, CamiKarar.kilindiMi(ham, "2026-10-16", "ogle"))
+        // Kayıtta "imsak", widget yükünde "sabah".
+        assertEquals(true, CamiKarar.kilindiMi(ham, "2026-10-16", "imsak"))
+        assertEquals(false, CamiKarar.kilindiMi(ham, "2026-10-16", "yatsi"))
+        assertEquals(false, CamiKarar.kilindiMi(ham, "2026-10-14", "ogle"))
+        // Bilinmiyorsa soru sorulur.
+        assertEquals(false, CamiKarar.kilindiMi(null, "2026-10-16", "ogle"))
+        assertEquals(false, CamiKarar.kilindiMi("bozuk", "2026-10-16", "ogle"))
+    }
+
+    @Test
     fun secimHaricAtlarFavoriEkler() {
         val osm = listOf(
             CamiKaydi("osm:n1", "1", 41.001, 29.0, 0.0, null),

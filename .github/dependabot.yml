@@ -34,6 +34,12 @@ updates:
         update-types:
           - "minor"
           - "patch"
+      # Dolaylı paketlerin güvenlik düzeltmesi yalnız bu yoldan gelir (sürüm güncellemesi doğrudan
+      # bağımlılıklara bakar). Depo ayarında "Dependabot security updates" açık olmalı.
+      npm-guvenlik:
+        applies-to: security-updates
+        patterns:
+          - "*"
     # Major sürümler kırıcı olabilir; bilinçli yükseltme için ayrı tutulur
     ignore:
       - dependency-name: "*"

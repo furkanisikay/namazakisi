@@ -64,6 +64,15 @@ class IzlemeKarariTest {
     }
 
     @Test
+    fun cikistaOlcumAlinamayincaCemberIcindekiKoordinatlaDaKurulur() {
+        // Evden çıkıldı, ölçüm kaba geldi: kayıtlı koordinat hâlâ ev olsa da izleme yeniden kurulmalı.
+        val bayat = merkez.copy(taze = false)
+        val s = IzlemeKarari.merkezSec(bayat, yakinLat, yakinLng, IzlemeKipi.PERIYODIK, kayitCanli = false)
+        assertFalse(s.mevcutKorundu)
+        assertFalse(IzlemeKarari.dokunmaMi(IzlemeKipi.PERIYODIK, false, s, listOf("a"), listOf("a")))
+    }
+
+    @Test
     fun merkezYoksaYeniKoordinat() {
         val s = IzlemeKarari.merkezSec(null, yakinLat, yakinLng, IzlemeKipi.PERIYODIK, kayitCanli = true)
         assertEquals(yakinLat, s.lat, 0.0)
