@@ -117,15 +117,26 @@ struct SahneZemini: View {
 
 // MARK: - Gunun halkasi
 
-/// Ekranin kenarindaki yol: alt ortadan (gece yarisi) baslar, saat yonunde doner.
-private struct HalkaYolu: Shape {
+/// Ekranin kenarindaki yol: alt ortadan (gece yarisi) baslar, saat yonunde doner. Sag ust
+/// kosede kesilir: orada sistemin saati durur ve gizlenemez, halka ile gunes ustune binerdi.
+struct HalkaYolu: Shape {
+    /// Geri dugmesi olan ekranda sol ust kose de bos kalir.
+    var solUstBos = false
+    var pay: CGFloat = 0.0305
+
     func path(in r: CGRect) -> Path {
-        let k = r.insetBy(dx: r.width * 0.0305, dy: r.width * 0.0305), q = r.width * 0.232
+        let k = r.insetBy(dx: r.width * pay, dy: r.width * pay), q = r.width * 0.232
         var p = Path()
         p.move(to: CGPoint(x: k.midX, y: k.maxY))
         p.addArc(tangent1End: CGPoint(x: k.minX, y: k.maxY), tangent2End: CGPoint(x: k.minX, y: k.midY), radius: q)
-        p.addArc(tangent1End: CGPoint(x: k.minX, y: k.minY), tangent2End: CGPoint(x: k.midX, y: k.minY), radius: q)
-        p.addArc(tangent1End: CGPoint(x: k.maxX, y: k.minY), tangent2End: CGPoint(x: k.maxX, y: k.midY), radius: q)
+        if solUstBos {
+            p.addLine(to: CGPoint(x: k.minX, y: k.minY + q))
+            p.move(to: CGPoint(x: k.minX + q, y: k.minY))
+        } else {
+            p.addArc(tangent1End: CGPoint(x: k.minX, y: k.minY), tangent2End: CGPoint(x: k.midX, y: k.minY), radius: q)
+        }
+        p.addLine(to: CGPoint(x: k.maxX - q, y: k.minY))
+        p.move(to: CGPoint(x: k.maxX, y: k.minY + q))
         p.addArc(tangent1End: CGPoint(x: k.maxX, y: k.maxY), tangent2End: CGPoint(x: k.midX, y: k.maxY), radius: q)
         p.addLine(to: CGPoint(x: k.midX, y: k.maxY))
         return p

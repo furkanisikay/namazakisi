@@ -55,11 +55,12 @@ struct TesbihatEkrani: View {
         let tehlil = durum.faz == .tehlil
         VStack(spacing: 0) {
             SahneYazisi(metin: durum.faz.ad(dil: dil), boy: 8.6, renk: Color(hex: 0xFFE2B8))
+                .frame(width: Olcu.en(50))
             if tehlil {
                 SahneYazisi(metin: Tesbihat.tehlilMetni(dil: dil), boy: 6.4, agirlik: .medium, satir: 5)
                 SahneYazisi(metin: "\(durum.toplam) / \(Tesbihat.toplamHedef)", boy: 7, renk: SahneRengi.alt, agirlik: .medium).monospacedDigit()
             } else {
-                SahneYazisi(metin: "\(durum.fazSayisi)", boy: 30).monospacedDigit()
+                SahneYazisi(metin: "\(durum.fazSayisi)", boy: 25).monospacedDigit()
                 SahneYazisi(metin: "/ \(durum.faz.hedef)", boy: 7, renk: SahneRengi.alt, agirlik: .medium).monospacedDigit()
             }
         }

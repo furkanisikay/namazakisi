@@ -215,8 +215,8 @@ private struct KibleCizimi: View, Animatable {
                     center: CGPoint(x: boyut.width / 2, y: boyut.height / 2), startRadius: 0, endRadius: boyut.height * 0.6
                 ))
                 y.stroke(
-                    Path(roundedRect: CGRect(origin: .zero, size: boyut).insetBy(dx: 3.5 * b, dy: 3.5 * b), cornerRadius: 38 * b),
-                    with: .color(Color(hex: 0xB9F7CB)), lineWidth: 7 * b
+                    HalkaYolu(solUstBos: true, pay: 0.026).path(in: CGRect(origin: .zero, size: boyut)),
+                    with: .color(Color(hex: 0xB9F7CB)), style: StrokeStyle(lineWidth: 7 * b, lineCap: .round)
                 )
             }
             c.translateBy(x: boyut.width / 2, y: (hal == .genis ? 84 : 98) * b)
