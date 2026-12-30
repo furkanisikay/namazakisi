@@ -42,6 +42,8 @@ function kayitDenetle(kayit) {
     if (typeof kayit.title === 'string' && !kayit.title.startsWith(AD)) hatalar.push('başlık "' + AD + '" ile başlamalı');
     if (typeof kayit.fullDescription === 'string') {
         if (!kayit.fullDescription.includes(DEPO)) hatalar.push('tam açıklamada depo bağlantısı yok');
+        // Wear kalite yönergesi: komplikasyon sunan uygulamanın açıklaması bunu anmazsa Play güncellemeyi reddeder.
+        if (!/[ck]ompli[ck]/i.test(kayit.fullDescription)) hatalar.push('Wear OS komplikasyonu tam açıklamada geçmiyor');
         if (/[—]/.test(kayit.fullDescription + kayit.shortDescription)) hatalar.push('uzun çizgi (—) kullanılmış');
     }
     return hatalar;
