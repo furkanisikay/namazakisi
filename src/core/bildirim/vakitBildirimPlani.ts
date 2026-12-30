@@ -2,7 +2,8 @@
  * "Vakit girdi" bildirimlerinin PLANI — SAF (issue #298'de servisten çıkarıldı).
  *
  * `VakitBildirimYoneticiServisi` ve bildirim defteri AYNI listeyi kullanır.
- * Pencere bugün + yarın; özel gün (issue #272) GÜN bazında atlanır. Metin
+ * Pencere bugün + yarın, artı düne ait olup gece yarısından SONRA giren yatsı (yüksek
+ * enlem, yaz); özel gün (issue #272) GÜN bazında atlanır. Metin
  * (rastgele içerik) serviste kalır.
  */
 import { Coordinates } from 'adhan';
@@ -30,7 +31,7 @@ export interface VakitBildirimPlanKaydi {
 const yerelGun = (d: Date): string =>
     `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 
-/** Bugün ve yarının gelecekteki "vakit girdi" bildirimleri (kronolojik). */
+/** Dün, bugün ve yarının gelecekteki "vakit girdi" bildirimleri (kronolojik). */
 export function vakitBildirimPlaniOlustur(
     koordinat: { lat: number; lng: number },
     ayarlar: VakitBildirimPlanAyarlari,
@@ -38,12 +39,10 @@ export function vakitBildirimPlaniOlustur(
     gunAtlanirMi: (iso: string) => boolean = () => false
 ): VakitBildirimPlanKaydi[] {
     const coordinates = new Coordinates(koordinat.lat, koordinat.lng);
-    const bugun = new Date(simdi);
-    const yarin = new Date(simdi);
-    yarin.setDate(yarin.getDate() + 1);
-
     const plan: VakitBildirimPlanKaydi[] = [];
-    for (const gun of [bugun, yarin]) {
+    for (const kayma of [-1, 0, 1]) {
+        const gun = new Date(simdi);
+        gun.setDate(gun.getDate() + kayma);
         const iso = tarihiISOFormatinaCevir(gun);
         if (gunAtlanirMi(iso)) continue;
         const pt = aktifPrayerTimes(coordinates, gun);
@@ -55,7 +54,8 @@ export function vakitBildirimPlaniOlustur(
             ['yatsi', pt.isha],
         ];
         for (const [vakit, zaman] of zamanlar) {
-            if (zaman.getTime() <= simdi.getTime()) continue;
+            // Kutup dairesinin ötesinde an geçersiz (NaN) olabilir; olumsuz karşılaştırma onu da eler.
+            if (!(zaman.getTime() > simdi.getTime())) continue;
             const ozel = ayarlar.bayramTesrik === false ? null : gununBildirimi(iso, vakit, koordinat);
             if (!ayarlar[vakit] && !ozel?.onemli) continue;
             plan.push({ id: `${VAKIT_BILDIRIM_ID_ONEKI}${vakit}_${yerelGun(gun)}`, vakit, zaman, ...(ozel && { govde: ozel.govde }) });

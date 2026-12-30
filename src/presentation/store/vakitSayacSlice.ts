@@ -8,6 +8,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { DEPOLAMA_ANAHTARLARI } from '../../core/constants/UygulamaSabitleri';
 import { Logger } from '../../core/utils/Logger';
 import type { RootState } from './store';
+import { ayarKaydedici } from './ayarKaydedici';
 import { metin } from '../../core/dil/aktifDil';
 
 /**
@@ -61,25 +62,28 @@ export const vakitSayacAyarlariniYukle = createAsyncThunk(
   }
 );
 
+const { kaydedildi, kaydet } = ayarKaydedici<VakitSayacAyarlari>('vakitSayac');
+
 /**
  * Ayarı günceller
  */
 export const vakitSayacAyariniGuncelle = createAsyncThunk(
   'vakitSayac/guncelle',
-  async (ayarlar: Partial<VakitSayacAyarlari>, { getState }) => {
+  async (ayarlar: Partial<VakitSayacAyarlari>, { getState, dispatch }) => {
     try {
-      const state = (getState() as RootState).vakitSayac;
-      const yeniAyarlar: VakitSayacAyarlari = {
-        ...state.ayarlar,
-        ...ayarlar,
-      };
+      return await kaydet(dispatch, async () => {
+        const yeniAyarlar: VakitSayacAyarlari = {
+          ...(getState() as RootState).vakitSayac.ayarlar,
+          ...ayarlar,
+        };
 
-      await AsyncStorage.setItem(
-        DEPOLAMA_ANAHTARLARI.VAKIT_SAYAC_AYARLARI,
-        JSON.stringify(yeniAyarlar)
-      );
+        await AsyncStorage.setItem(
+          DEPOLAMA_ANAHTARLARI.VAKIT_SAYAC_AYARLARI,
+          JSON.stringify(yeniAyarlar)
+        );
 
-      return yeniAyarlar;
+        return yeniAyarlar;
+      });
     } catch (error) {
       Logger.error('vakitSayacSlice', 'Ayar guncellenemedi', error);
       throw error;
@@ -109,6 +113,9 @@ const vakitSayacSlice = createSlice({
     });
 
     // Güncelleme
+    builder.addCase(kaydedildi, (state, action) => {
+      state.ayarlar = action.payload;
+    });
     builder.addCase(vakitSayacAyariniGuncelle.fulfilled, (state, action) => {
       state.ayarlar = action.payload;
     });

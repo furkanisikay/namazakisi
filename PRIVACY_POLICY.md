@@ -32,6 +32,8 @@ Ezan sesi ve bildirim seslerinin çalınabilmesi için ses erişimi kullanılmak
 
 Uygulama, kullanıcı tercihleri (şehir, bildirim ayarları, tema vb.) yalnızca cihazınızda yerel olarak saklar. Herhangi bir kişisel veri uzak sunuculara gönderilmez veya üçüncü taraflarla paylaşılmaz.
 
+**iPhone yedeği:** iPhone'unuzu iCloud'a ya da bilgisayarınıza yedekliyorsanız uygulamadaki kayıt ve ayarlar (seçtiğiniz konum dahil) kendi yedeğinize girer. Geliştirici bu yedeği göremez; iCloud yedekleme ayarlarından uygulamayı kapatabilirsiniz.
+
 **Saklama Süresi:** Tüm veriler, uygulamayı cihazınızdan kaldırana kadar saklanır. Uygulama kaldırıldığında tüm yerel veriler otomatik olarak silinir.
 
 **Konum verisi:** Son alınan GPS koordinatları yalnızca namaz vakti ve kıble yönü hesaplaması için cihazınızda yerel olarak saklanır; yeni bir konum alındığında önceki koordinatın üzerine yazılır. Yukarıda "Konum Bilgisi" bölümünde anlatılan, telefonunuzun konum hizmetinden yer adı alınması dışında hiçbir yere aktarılmaz.
@@ -100,6 +102,8 @@ Audio access is used to play the adhan (call to prayer) and notification sounds.
 ### Data Storage and Retention
 
 The app stores user preferences (city, notification settings, theme, etc.) locally on your device only. No personal data is sent to remote servers or shared with third parties.
+
+**iPhone backup:** If you back up your iPhone to iCloud or a computer, the app's records and settings (including your chosen location) are part of your own backup. The developer cannot see it; you can turn the app off in your iCloud backup settings.
 
 **Retention Period:** All data is retained until you uninstall the app from your device. When the app is uninstalled, all local data is automatically deleted.
 

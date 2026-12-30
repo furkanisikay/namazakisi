@@ -59,9 +59,9 @@ import { sayacBaslangicEsikleriHesapla, muhafizUyarilanVakitleriBul } from './sr
 import { muhafizMatrisiniCoz } from './src/core/muhafiz/motorAdaptoru';
 import { iftarSayacAyarlariniYukle } from './src/presentation/store/iftarSayacSlice';
 import { sahurSayacAyarlariniYukle } from './src/presentation/store/sahurSayacSlice';
-import { konumAyarlariniYukle, konumAyarlariniGuncelle } from './src/presentation/store/konumSlice';
+import { konumAyarlariniYukle } from './src/presentation/store/konumSlice';
+import { konumTakibiniEsitle } from './src/presentation/store/konumTakipEsitleme';
 import { namazlariYukle } from './src/presentation/store/namazSlice';
-import { KonumTakipServisi } from './src/domain/services/KonumTakipServisi';
 import { onPlandaKonumuTazele } from './src/domain/services/KonumYenilemeServisi';
 import { guncellemeKontrolEt, indirmeTamamlandiIsaretle } from './src/presentation/store/guncellemeSlice';
 import { PlayStoreModulu } from './src/domain/services/PlayStoreGuncellemeModulu';
@@ -189,31 +189,7 @@ const iosKonumunuTazele = async () => {
 
 const konumTakibiniSenkronizeEt = async () => {
   try {
-    const konumState = store.getState().konum;
-
-    // Sadece GPS modunda ve akilli takip aktifse
-    if (konumState.konumModu !== 'oto' || !konumState.akilliTakipAktif) {
-      return;
-    }
-
-    const servis = KonumTakipServisi.getInstance();
-
-    // Arka plandan guncellenmis konum verisini Redux'a senkronize et
-    const sonKonum = await servis.sonKonumBilgisiniGetir();
-    if (sonKonum && sonKonum.sonGpsGuncellemesi) {
-      // Sadece arka planda daha yeni bir guncelleme varsa Redux'i guncelle
-      if (sonKonum.sonGpsGuncellemesi !== konumState.sonGpsGuncellemesi) {
-        store.dispatch(konumAyarlariniGuncelle({
-          koordinatlar: sonKonum.koordinatlar,
-          gpsAdres: sonKonum.gpsAdres,
-          sonGpsGuncellemesi: sonKonum.sonGpsGuncellemesi,
-        }));
-        Logger.info('App', 'Konum state arka plan verisinden senkronize edildi');
-      }
-    }
-
-    // Konum takibini yeniden baslat (OS tarafindan durdurulan gorevi canlandir)
-    await servis.yenidenBaslat();
+    await konumTakibiniEsitle(store);
   } catch (error) {
     Logger.error('App', 'Konum takip senkronizasyon hatasi', error);
   }

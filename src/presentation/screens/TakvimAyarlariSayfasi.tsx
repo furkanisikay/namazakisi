@@ -59,7 +59,7 @@ import { useVurguKurulumu } from '../components/ayar/useVurguKurulumu';
 import { AyarCapasi } from '../components/ayar/AyarCapasi';
 import { Depolama } from '../../data/local/Depolama';
 import { DEPOLAMA_ANAHTARLARI } from '../../core/constants/UygulamaSabitleri';
-import { aktarimOzeti, bekleyenDegisiklikVarMi } from '../../core/takvim/aktarimOzeti';
+import { aktarimOzeti, bekleyenDegisiklikVarMi, ozettekiTakvim, TAKVIM_AZAMI_GUN } from '../../core/takvim/aktarimOzeti';
 import { RizaModali } from '../components/ortak/RizaModali';
 import { useIzinAkisi } from '../components/ortak/useIzinAkisi';
 import { DurumSatiri } from '../components/ortak/DurumSatiri';
@@ -583,7 +583,7 @@ const TakvimAyarlariIcerik: React.FC = () => {
     const handleOlaylariOlustur = async () => {
         await butonTiklandiFeedback();
 
-        if (!ayarlar.takvimId) {
+        if (!ayarlar.takvimId || seciliTakvimSilinmis) {
             bildirimGoster(metin().takvim.sayfa.takvimSecin, 'bilgi');
             return;
         }
@@ -593,13 +593,17 @@ const TakvimAyarlariIcerik: React.FC = () => {
         }
 
         const aktarilan = aktarimOzeti(ayarlar, koordinatlar);
-        const result = await dispatch(takvimOlaylariniOlustur({ ayarlar, koordinatlar }));
+        const result = await dispatch(takvimOlaylariniOlustur({ ayarlar, koordinatlar, oncekiTakvimId: ozettekiTakvim(sonAktarim) }));
         if (takvimOlaylariniOlustur.fulfilled.match(result)) {
-            setOlusturmaSonucu({ sayi: result.payload.olusturulanSayi });
+            const { olusturulanSayi } = result.payload;
+            // Bir kısmı yazılamadıysa başarı penceresi açılmaz.
+            if (olusturulanSayi < aktifVakitler.length * ayarlar.kaciGunIlerisi) bildirimGoster(metin().takvim.sayfa.olusturmaHatasi, 'hata');
+            else setOlusturmaSonucu({ sayi: olusturulanSayi });
             setSonAktarim(aktarilan);
             Depolama.hamYaz(DEPOLAMA_ANAHTARLARI.TAKVIM_SON_AKTARIM, aktarilan).catch(() => undefined);
         } else {
-            bildirimGoster(String(result.payload) || metin().takvim.sayfa.olusturmaHatasi, 'hata');
+            // Ham mesaj (Türkçe ya da native) yalnız logdadır (`takvimSlice`).
+            bildirimGoster(metin().takvim.sayfa.olusturmaHatasi, 'hata');
         }
     };
 
@@ -637,6 +641,8 @@ const TakvimAyarlariIcerik: React.FC = () => {
 
     const seciliTakvim = cihazTakvimleri.find((t) => t.id === ayarlar.takvimId) ?? null;
     const listeGorunur = takvimListesiAcik || !seciliTakvim;
+    // Hesabı kaldırılmış ya da başka telefonun yedeğinden gelmiş kimlik: seçilmemiş sayılır.
+    const seciliTakvimSilinmis = cihazTakvimleri.length > 0 && !seciliTakvim;
     const bugunAraliklari = useMemo(() => {
         const sonuc = {} as Record<TakvimVakitAdi, string | null>;
         for (const v of VAKIT_SIRASI) {
@@ -659,7 +665,7 @@ const TakvimAyarlariIcerik: React.FC = () => {
     // Anahtar kapalıyken son isteğin sonucu red ise izin satırı pasif görünümde de çıkar.
     const pasifIzinNotu = !ayarlar.aktif && (izin.sonuc === 'tekrarDene' || izin.sonuc === 'ayarlar') ? izinNotu : null;
 
-    const olusturButonuMesaji = !ayarlar.takvimId
+    const olusturButonuMesaji = !ayarlar.takvimId || seciliTakvimSilinmis
         ? ms.takvimSecilmedi
         : !koordinatlar
             ? ms.konumBulunamadi
@@ -942,7 +948,7 @@ const TakvimAyarlariIcerik: React.FC = () => {
                                         <SayisalSecici
                                             deger={ayarlar.kaciGunIlerisi}
                                             min={1}
-                                            max={90}
+                                            max={TAKVIM_AZAMI_GUN}
                                             adim={1}
                                             birim={ms.gunBirim}
                                             onChange={v => dispatch(takvimAyarlariniGuncelle({ kaciGunIlerisi: v }))}

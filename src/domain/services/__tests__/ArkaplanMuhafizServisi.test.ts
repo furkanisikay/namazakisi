@@ -944,6 +944,53 @@ describe('ArkaplanMuhafizServisi - Kullanici tetikli akislar (kildim/kilmadim)',
         expect(JSON.parse(depo[kilinanAnahtar]).sort()).toEqual(['ikindi', 'ogle']);
     });
 
+    describe('ust uste binen turlar', () => {
+        const AYAR = { koordinatlar: { lat: 41.0, lng: 29.0 }, matris: STANDART_MATRIS };
+        /** Durum tutan sahte plan ve depo: gercek cihazda ne kaldigi olculur. */
+        const cihazKur = () => {
+            const kurulu = new Set<string>();
+            const depo: Record<string, string> = {};
+            (Notifications.scheduleNotificationAsync as jest.Mock).mockImplementation(async (i: { identifier: string }) => {
+                kurulu.add(i.identifier);
+                return i.identifier;
+            });
+            (Notifications.cancelScheduledNotificationAsync as jest.Mock).mockImplementation(async (id: string) => {
+                kurulu.delete(id);
+            });
+            (Notifications.getAllScheduledNotificationsAsync as jest.Mock).mockImplementation(async () =>
+                [...kurulu].map((identifier) => ({ identifier }))
+            );
+            (AsyncStorage.getItem as jest.Mock).mockImplementation(async (k: string) => depo[k] ?? null);
+            (AsyncStorage.setItem as jest.Mock).mockImplementation(async (k: string, v: string) => {
+                depo[k] = v;
+            });
+            return kurulu;
+        };
+        afterEach(() => {
+            (Notifications.scheduleNotificationAsync as jest.Mock).mockReset().mockResolvedValue('id');
+            (Notifications.cancelScheduledNotificationAsync as jest.Mock).mockReset().mockResolvedValue(undefined);
+            (Notifications.getAllScheduledNotificationsAsync as jest.Mock).mockReset().mockResolvedValue([]);
+        });
+
+        test('suren tur, ardindan kapatilan muhafizi geri kuramaz', async () => {
+            const kurulu = cihazKur();
+            await Promise.all([
+                servis.yapilandirVePlanla({ ...AYAR, aktif: true }),
+                servis.yapilandirVePlanla({ ...AYAR, aktif: false }),
+                servis.yenidenPlanla(),
+            ]);
+            expect([...kurulu]).toEqual([]);
+        });
+
+        test('tur surerken kilinan vaktin uyarisi kalmaz', async () => {
+            const kurulu = cihazKur();
+            const tur = servis.yapilandirVePlanla({ ...AYAR, aktif: true });
+            while (kurulu.size === 0) await Promise.resolve();
+            await Promise.all([tur, servis.vakitBildirimleriniIptalEt('aksam', bugunuAl())]);
+            expect([...kurulu].filter((id) => id.includes('_vakit_aksam'))).toEqual([]);
+        });
+    });
+
     test('vakitKilindisiniGeriAl: kilinan listesinden cikarir ve bildirimleri YENIDEN planlar', async () => {
         // this.ayarlar dolsun ki geri-alma sonrasi yeniden planlama tetiklensin.
         await servis.yapilandirVePlanla({

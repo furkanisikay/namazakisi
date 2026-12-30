@@ -44,7 +44,7 @@ export const CihazEkleSayfasi: React.FC = () => {
         setQrMetni(null);
         setDurum({ tur: 'bos' });
         s.istekDinleyicisi = (i) => !iptal && setIstek(i);
-        void s.eslesmeOturumuAc().then((o) => {
+        void s.eslesmeOturumuAc().catch(() => null).then((o) => {
             if (iptal) return;
             if (!o) {
                 setDurum({ tur: 'hata', metin: metin().cihaz.ekle.agYok });
@@ -55,7 +55,8 @@ export const CihazEkleSayfasi: React.FC = () => {
         const sure = setTimeout(() => {
             if (iptal) return;
             setQrMetni(null);
-            setDurum({ tur: 'bilgi', metin: metin().cihaz.ekle.suresiDoldu });
+            // Eşleşme tamamlandıysa sonuç ekranda kalır.
+            setDurum((d) => (d.tur === 'tamam' ? d : { tur: 'bilgi', metin: metin().cihaz.ekle.suresiDoldu }));
         }, KOD_OMRU_MS);
         return () => {
             iptal = true;
@@ -68,7 +69,12 @@ export const CihazEkleSayfasi: React.FC = () => {
     const istegiYanitla = React.useCallback(async (onay: boolean) => {
         const i = istek;
         setIstek(null);
-        await CihazEsServisi.getInstance().eslesmeyiYanitla(onay);
+        try {
+            await CihazEsServisi.getInstance().eslesmeyiYanitla(onay);
+        } catch {
+            setDurum({ tur: 'hata', metin: m.ulasilamadi });
+            return;
+        }
         if (onay && i) {
             setQrMetni(null);
             setDurum({ tur: 'tamam', metin: bicim(m.eklendi, { ad: i.cihazAdi }) });
@@ -124,6 +130,8 @@ export const CihazEkleSayfasi: React.FC = () => {
             } else if (sonuc !== 'iptal') {
                 setDurum({ tur: 'hata', metin: m.ulasilamadi });
             }
+        } catch {
+            setDurum({ tur: 'hata', metin: m.ulasilamadi });
         } finally {
             islemde.current = false;
         }

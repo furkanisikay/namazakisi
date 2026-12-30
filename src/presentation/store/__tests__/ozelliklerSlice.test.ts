@@ -92,6 +92,20 @@ describe('ozelliklerSlice', () => {
         expect([...state.gorulenIdler].sort()).toEqual(['a', 'b', 'c']);
     });
 
+    it('aynı anda gelen işaretler birbirini ezmez (grup satırı alt sayfaları tek tek işaretler)', async () => {
+        await Promise.all([
+            store.dispatch(ozellikGorulduIsaretle('a')),
+            store.dispatch(ozellikGorulduIsaretle('b')),
+            store.dispatch(ozellikKartiKapat('k')),
+        ]);
+        const beklenen = { gorulenIdler: ['a', 'b'], kapatilanKartIdler: ['k'] };
+        expect(store.getState().ozellikler).toMatchObject(beklenen);
+        expect(AsyncStorage.setItem).toHaveBeenLastCalledWith(
+            DEPOLAMA_ANAHTARLARI.GORULEN_OZELLIKLER,
+            JSON.stringify(beklenen)
+        );
+    });
+
     it('ozellikKartiKapat kartı kapatır ama görülenleri etkilemez', async () => {
         await store.dispatch(ozellikKartiKapat('takvim-entegrasyonu'));
         const state = store.getState().ozellikler;

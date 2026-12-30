@@ -1411,7 +1411,55 @@ describe('GuncellemeServisi — erteleme ZAMAN siniri (ERTELEME_SURESI = 24 saat
 
     // Erteleme aktif + cache bayat degil -> kisa devre: API cagrilmaz, banner gizli
     expect(mockFetch).not.toHaveBeenCalled();
-    expect(sonuc.guncellemeMevcut).toBe(true); // cache'deki son sonuc dondurulur
+    expect(sonuc.guncellemeMevcut).toBe(true); // surum bilinir (Hakkinda gosterir)
+    expect(sonuc.ertelendi).toBe(true); // kart yeniden acilmaz
+  });
+});
+
+describe('GuncellemeServisi — basarisiz denetim', () => {
+  const eskiKayit = () => ({
+    sonKontrolZamani: Date.now() - 7 * 60 * 60 * 1000,
+    sonSonuc: {
+      guncellemeMevcut: true,
+      bilgi: { yeniVersiyon: '99.0.0', mevcutVersiyon: UYGULAMA.VERSIYON, degisiklikNotlari: '', indirmeBaglantisi: '', yayinTarihi: '', kaynak: 'github', zorunluMu: false },
+    },
+    ertelenenVersiyon: null,
+    ertelemeZamani: null,
+  });
+  beforeEach(() => {
+    Object.keys(asyncStorageMock).forEach((k) => delete asyncStorageMock[k]);
+    GuncellemeServisi.resetInstance();
+    mockNetInfoFetch.mockReset().mockResolvedValue({ isConnected: true });
+    mockKurulumKaynagiGetir.mockReset().mockResolvedValue('sideload');
+    mockFetch.mockReset().mockResolvedValue({ ok: false, status: 403 });
+  });
+
+  it('403: "guncel" denmez, bulunmus guncelleme ve onbellek korunur', async () => {
+    const kayit = JSON.stringify(eskiKayit());
+    asyncStorageMock[GUNCELLEME_SABITLERI.DEPOLAMA_ANAHTARI] = kayit;
+
+    const sonuc = await GuncellemeServisi.getInstance().guncellemeKontrolEt(true);
+
+    expect(sonuc).toMatchObject({ basarisiz: true, guncellemeMevcut: true, bilgi: { yeniVersiyon: '99.0.0' } });
+    expect(asyncStorageMock[GUNCELLEME_SABITLERI.DEPOLAMA_ANAHTARI]).toBe(kayit);
+  });
+
+  it('otomatik denetim kisa sure yeniden sormaz, elle denetim hemen sorar', async () => {
+    const servis = GuncellemeServisi.getInstance();
+    await servis.guncellemeKontrolEt(false);
+    expect((await servis.guncellemeKontrolEt(false)).basarisiz).toBe(true);
+    expect(mockFetch).toHaveBeenCalledTimes(1);
+
+    mockFetch.mockResolvedValue(githubYanitiOlustur('99.0.0'));
+    const sonuc = await servis.guncellemeKontrolEt(true);
+    expect(mockFetch).toHaveBeenCalledTimes(2);
+    expect(sonuc.guncellemeMevcut).toBe(true);
+    expect(sonuc.basarisiz).toBeUndefined();
+  });
+
+  it('cevrimdisiyken "guncel" denmez', async () => {
+    mockNetInfoFetch.mockResolvedValue({ isConnected: false });
+    expect((await GuncellemeServisi.getInstance().guncellemeKontrolEt(true)).basarisiz).toBe(true);
   });
 });
 

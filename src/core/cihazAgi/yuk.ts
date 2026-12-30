@@ -55,24 +55,30 @@ export interface CihazAgiYuku {
     sil?: true;
     /** Çift yönlü cihaz: gönderenin olay günlüğünde bildiği aralık (karşı taraf eksiğini yollar). */
     bilinen?: Record<string, number>;
+    /** Çift yönlü cihaz: gönderenin günlüğünde cihaz başına duran en küçük seq (`gunlukTabani`). Eski sürüm yollamaz, atlar. */
+    taban?: Record<string, number>;
     /** Çift yönlü cihaz: gönderenin şu anki dinleme portu (alıcı kimliği doğrulayınca adresi tazeler). */
     port?: number;
 }
 
+const seqHaritasi = (ham: unknown): Record<string, number> => {
+    const m: Record<string, number> = {};
+    if (ham && typeof ham === 'object') {
+        for (const [c, n] of Object.entries(ham as Record<string, unknown>)) {
+            if (/^[0-9a-f]{16}$/.test(c) && Number.isInteger(n) && (n as number) >= 0) m[c] = n as number;
+        }
+    }
+    return m;
+};
+
 /** Çift yönlü alıcıda düz yükü güvenle çözer (TV'nin `CihazYuku.kt` ayrıştırıcısının JS ikizi). */
-export function yukCoz(duz: string | null): { olaylar: unknown[]; bilinen: Record<string, number>; sil: boolean; port: number | null } | null {
+export function yukCoz(duz: string | null): { olaylar: unknown[]; bilinen: Record<string, number>; taban: Record<string, number>; sil: boolean; port: number | null } | null {
     if (!duz) return null;
     try {
         const o = JSON.parse(duz) as Record<string, unknown>;
         if (!o || typeof o !== 'object' || o.v !== YUK_SURUMU) return null;
-        const bilinen: Record<string, number> = {};
-        if (o.bilinen && typeof o.bilinen === 'object') {
-            for (const [c, n] of Object.entries(o.bilinen as Record<string, unknown>)) {
-                if (/^[0-9a-f]{16}$/.test(c) && Number.isInteger(n) && (n as number) >= 0) bilinen[c] = n as number;
-            }
-        }
         const port = Number.isInteger(o.port) && (o.port as number) >= 1024 && (o.port as number) <= 65535 ? (o.port as number) : null;
-        return { olaylar: Array.isArray(o.olaylar) ? o.olaylar.slice(0, 200) : [], bilinen, sil: o.sil === true, port };
+        return { olaylar: Array.isArray(o.olaylar) ? o.olaylar.slice(0, 200) : [], bilinen: seqHaritasi(o.bilinen), taban: seqHaritasi(o.taban), sil: o.sil === true, port };
     } catch {
         return null;
     }
@@ -107,6 +113,7 @@ export function yukuYaz(yuk: CihazAgiYuku): string {
         ...(yuk.olaylar && yuk.olaylar.length > 0 ? { olaylar: yuk.olaylar } : {}),
         ...(yuk.sil ? { sil: true } : {}),
         ...(yuk.port ? { port: yuk.port } : {}),
+        ...(yuk.taban && Object.keys(yuk.taban).length > 0 ? { taban: yuk.taban } : {}),
         ...(yuk.bilinen ? { bilinen: Object.fromEntries(Object.keys(yuk.bilinen).sort().map((k) => [k, yuk.bilinen![k]])) } : {}),
     });
 }

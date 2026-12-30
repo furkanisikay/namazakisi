@@ -8,6 +8,7 @@
 import {
     muhafizTeslimPlaniOlustur,
     muhafizVakitleriniHesapla,
+    vakitTeslimAdaylari,
     yarininImsagiKipi,
     yarininImsagiPlanlanirMi,
     butceArtigiMi,
@@ -114,4 +115,12 @@ describe('yarininImsagiKipi — tek kaynak', () => {
         expect(butceArtigiMi(yarin, 'android')).toBe(false);
         expect(liste.slice(0, -1).some((v) => butceArtigiMi(v, 'ios'))).toBe(false);
     });
+});
+
+it('pencereden uzun eşik vakit GİRMEDEN çalmaz (kısa yaz yatsısı)', () => {
+    const giris = new Date(2027, 5, 21, 22, 38);
+    const vakit = { vakit: 'yatsi' as const, tarih: '2027-06-21', giris, cikis: new Date(2027, 5, 21, 23, 0) };
+    const adaylar = vakitTeslimAdaylari(matrisKur(), vakit, new Date(2027, 5, 21, 12, 0));
+    expect(adaylar.length).toBeGreaterThan(0);
+    expect(adaylar.filter((a) => a.zaman <= giris)).toEqual([]);
 });

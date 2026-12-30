@@ -62,14 +62,19 @@ export function aramaAnahtari(metin: string): string {
   return sonuc;
 }
 
-/** `dunya.bin` metnini çözer. Bozuk satırları atlar, asla fırlatmaz. */
-export function dunyaVerisiniCoz(metin: string): DunyaSehirVerisi {
+/** Bu kadar satırda bir iş parçacığı bırakılır (dokunuş ve kaydırma donmasın). */
+const DILIM_SATIR = 1000;
+
+/** `dunya.bin` metnini dilim dilim çözer. Bozuk satırları atlar, asla fırlatmaz. */
+export async function dunyaVerisiniCoz(metin: string): Promise<DunyaSehirVerisi> {
   const sehirler: DunyaSehri[] = [];
   const anahtarlar: string[] = [];
   const ulkeler = new Set<string>();
   let saatDilimleri: string[] = [];
   const bolgeler = new Map<string, string>();
+  let sayac = 0;
   for (const satir of metin.split('\n')) {
+    if (++sayac % DILIM_SATIR === 0) await new Promise<void>((devam) => setTimeout(devam, 0));
     if (!satir) continue;
     if (satir.startsWith('#S ')) {
       saatDilimleri = satir.slice(3).split('\t');

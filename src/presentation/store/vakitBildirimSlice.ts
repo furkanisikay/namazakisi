@@ -8,6 +8,7 @@ import {
 } from '../../core/bildirim/vakitBildirimSesi';
 import type { VakitBildirimVakti } from '../../core/bildirim/vakitBildirimPlani';
 import { metin } from '../../core/dil/aktifDil';
+import { ayarKaydedici } from './ayarKaydedici';
 
 interface VakitBildirimState {
     ayarlar: VakitBildirimAyarlari;
@@ -32,6 +33,9 @@ const initialState: VakitBildirimState = {
 
 // Thunks
 
+const ayarSirasi = ayarKaydedici<VakitBildirimAyarlari>('vakitBildirim/ayarlar');
+const sesSirasi = ayarKaydedici<VakitBildirimSesleri>('vakitBildirim/sesler');
+
 /**
  * Ayarları yerel depolamadan yükler
  */
@@ -48,16 +52,20 @@ export const vakitBildirimAyarlariniYukle = createAsyncThunk(
  */
 export const vakitBildirimAyariniGuncelle = createAsyncThunk(
     'vakitBildirim/guncelle',
-    async ({ vakit, aktif }: { vakit: keyof VakitBildirimAyarlari; aktif: boolean }) => {
+    async ({ vakit, aktif }: { vakit: keyof VakitBildirimAyarlari; aktif: boolean }, { getState, dispatch }) => {
         // 1. Yerel veriyi güncelle
-        const yeniAyarlar = await LocalVakitBildirimServisi.updateVakitAyar(vakit, aktif);
-        if (!yeniAyarlar) throw new Error('Ayar güncellenemedi');
+        await ayarSirasi.kaydet(dispatch, async () => {
+            const yeni = await LocalVakitBildirimServisi.updateVakitAyar(vakit, aktif);
+            if (!yeni) throw new Error('Ayar güncellenemedi');
+            return yeni;
+        });
 
         // 2. Bildirimleri yeniden planla (Background service)
         const yonetici = VakitBildirimYoneticiServisi.getInstance();
         await yonetici.bildirimleriGuncelle();
 
-        return yeniAyarlar;
+        // Planlama sürerken başka bir vakit değişmiş olabilir.
+        return (getState() as { vakitBildirim: VakitBildirimState }).vakitBildirim.ayarlar;
     }
 );
 
@@ -91,14 +99,16 @@ export const vakitBildirimSesleriniYukle = createAsyncThunk('vakitBildirim/sesle
  */
 export const vakitBildirimSesiniGuncelle = createAsyncThunk(
     'vakitBildirim/sesGuncelle',
-    async ({ vakit, secim }: { vakit: VakitBildirimVakti; secim: VakitSesSecimi | null }) => {
-        const mevcut = await LocalVakitBildirimServisi.getSesler();
-        const yeni = vakitSesiniAyarla(mevcut, vakit, secim);
-        if (!(await LocalVakitBildirimServisi.saveSesler(yeni))) {
-            throw new Error('Vakit bildirim sesi kaydedilemedi');
-        }
+    async ({ vakit, secim }: { vakit: VakitBildirimVakti; secim: VakitSesSecimi | null }, { getState, dispatch }) => {
+        await sesSirasi.kaydet(dispatch, async () => {
+            const yeni = vakitSesiniAyarla(await LocalVakitBildirimServisi.getSesler(), vakit, secim);
+            if (!(await LocalVakitBildirimServisi.saveSesler(yeni))) {
+                throw new Error('Vakit bildirim sesi kaydedilemedi');
+            }
+            return yeni;
+        });
         await VakitBildirimYoneticiServisi.getInstance().bildirimleriGuncelle();
-        return yeni;
+        return (getState() as { vakitBildirim: VakitBildirimState }).vakitBildirim.sesler;
     }
 );
 
@@ -125,6 +135,12 @@ const vakitBildirimSlice = createSlice({
 
         builder.addCase(vakitBildirimSesleriniYukle.fulfilled, (state, action) => {
             state.sesler = action.payload;
+        });
+        builder.addCase(sesSirasi.kaydedildi, (state, action) => {
+            state.sesler = action.payload;
+        });
+        builder.addCase(ayarSirasi.kaydedildi, (state, action) => {
+            state.ayarlar = action.payload;
         });
         builder.addCase(vakitBildirimSesiniGuncelle.fulfilled, (state, action) => {
             state.sesler = action.payload;

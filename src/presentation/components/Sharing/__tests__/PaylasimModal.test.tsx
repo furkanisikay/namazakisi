@@ -45,6 +45,7 @@ jest.mock('expo-blur', () => {
 });
 
 import { PaylasimModal } from '../PaylasimModal';
+import { BildirimModali } from '../../common/BildirimModali';
 
 describe('PaylasimModal', () => {
   beforeEach(() => {
@@ -85,6 +86,16 @@ describe('PaylasimModal', () => {
     // Tamam butonu ile kapatılabilmeli
     expect(getByText('Tamam')).toBeTruthy();
     errSpy.mockRestore();
+  });
+
+  it('bildirim penceresi paylaşım modalının İÇİNDEDİR (iOS iki kardeş modalı sunamaz)', () => {
+    const { UNSAFE_getAllByType } = render(
+      <PaylasimModal gorunur onKapat={jest.fn()}>
+        <Icerik />
+      </PaylasimModal>
+    );
+    const [dis] = UNSAFE_getAllByType(Modal);
+    expect(dis.findAllByType(BildirimModali)).toHaveLength(1);
   });
 
   it('paylaşım desteklenmiyorsa bilgi modalı gösterilir', async () => {

@@ -53,6 +53,16 @@ describe('OnizlemeSesServisi', () => {
     expect(sonCalar().play).toHaveBeenCalledTimes(1);
   });
 
+  it('ses hazirlanirken ekran kapanirsa kapanmis ekranda calmaz', async () => {
+    const { servis, audio } = tazeKur();
+
+    const calma = servis.bildirimSesiniCal('varsayilan');
+    servis.temizle();
+    await calma;
+
+    expect(audio.createAudioPlayer).not.toHaveBeenCalled();
+  });
+
   it('ust uste basinca ses UST USTE BINMEZ: tek calar, basa sarilir', async () => {
     const { servis, audio, sonCalar } = tazeKur();
 
@@ -71,13 +81,13 @@ describe('OnizlemeSesServisi', () => {
     expect(calar.seekTo).toHaveBeenLastCalledWith(0);
   });
 
-  it('ses modu yalniz BIR KEZ ayarlanir', async () => {
+  it('ses modu HER calista kurulur (arada dokunma sesi kendi kipini kurmus olabilir)', async () => {
     const { servis, audio } = tazeKur();
 
     await servis.bildirimSesiniCal('varsayilan');
     await servis.bildirimSesiniCal('varsayilan');
 
-    expect(audio.setAudioModeAsync).toHaveBeenCalledTimes(1);
+    expect(audio.setAudioModeAsync).toHaveBeenCalledTimes(2);
   });
 
   it('temizle() calari serbest birakir ve sonraki calma yeni calar yaratir', async () => {

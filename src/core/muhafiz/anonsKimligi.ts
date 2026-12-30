@@ -48,7 +48,7 @@ function ayniTakvimGunu(a: Date, b: Date): boolean {
  * Vaktin ait oldugu tarihi secer — `ArkaplanMuhafizServisi`'nin planlama sirasinda
  * kullandigi tarihle BIREBIR ayni sonucu vermelidir (id parite sarti).
  *
- * Tek ozel durum yatsidir: gece yarisi gecildikten sonra hala suren yatsi DUNE
+ * Ozel durum yatsidir: gece yarisi gecildikten sonra hala suren yatsi DUNE
  * aittir. Bunu fajr saatini tekrar hesaplamadan anlarız — o durumda vaktin CIKISI
  * (bugunun imsagi) `simdi` ile AYNI takvim gunundedir. Aksam saatlerinde suren
  * yatsinin cikisi (yarinin imsagi) ise ERTESI gundedir.
@@ -61,5 +61,7 @@ export function muhafizVaktiTarihiniSec(
   dun: string
 ): string {
   if (vakit === 'yatsi' && ayniTakvimGunu(simdi, cikis)) return dun;
+  // Gece yarısından sonra süren akşam (yüksek enlem, yaz) da düne aittir.
+  if (vakit === 'aksam' && simdi.getHours() < 12) return dun;
   return bugun;
 }

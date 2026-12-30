@@ -26,6 +26,7 @@ describe('LocalSesReferansServisi.varsayilanaDondur', () => {
             DEPOLAMA_ANAHTARLARI.CUMA_HATIRLATMA_AYARLARI,
             JSON.stringify({ aktif: true, adimlar: [{ bildirimSesi: DOSYA, sesAdi: 'Ezan' }] })
         );
+        await AsyncStorage.setItem(DEPOLAMA_ANAHTARLARI.ORUC_AYARLARI, JSON.stringify({ adimlar: [{ bildirimSesi: DOSYA }] }));
         // Başka ses kullanan yüzey DEĞİŞMEZ.
         const takvim = JSON.stringify({ aktif: true, adimlar: [{ bildirimSesi: 'paket:zil' }] });
         await AsyncStorage.setItem(DEPOLAMA_ANAHTARLARI.TAKVIM_CAKISMA_AYARLARI, takvim);
@@ -36,7 +37,7 @@ describe('LocalSesReferansServisi.varsayilanaDondur', () => {
 
         const degisen = await LocalSesReferansServisi.varsayilanaDondur(DOSYA);
 
-        expect([...degisen].sort()).toEqual(['cuma', 'muhafiz', 'nafile', 'vakitSesi']);
+        expect([...degisen].sort()).toEqual(['cuma', 'muhafiz', 'nafile', 'oruc', 'vakitSesi']);
         expect(await oku(DEPOLAMA_ANAHTARLARI.MUHAFIZ_AYARLARI)).toEqual({
             matris: { imsak: { seviyeler: [{ bildirimSesi: 'varsayilan' }] } },
             ozelMatrisYedegi: { ogle: { seviyeler: [{ bildirimSesi: 'varsayilan' }] } },

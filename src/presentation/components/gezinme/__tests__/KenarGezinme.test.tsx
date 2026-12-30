@@ -1,7 +1,8 @@
 import React from 'react';
 import { Text } from 'react-native';
-import { fireEvent, render } from '@testing-library/react-native';
+import { act, fireEvent, render } from '@testing-library/react-native';
 import { KenarGezinme } from '../KenarGezinme';
+import { ingilizceyeGec } from '../../../../__tests__/yardimci/ingilizceDenetimi';
 
 jest.mock('../../../../core/theme', () => ({
     useRenkler: () => ({
@@ -42,7 +43,16 @@ describe('KenarGezinme', () => {
         expect(ekran.getByTestId('kenar-gezinme')).toBeTruthy();
         expect(ekran.getByText('Namaz Akışı')).toBeTruthy();
         expect(ekran.getByLabelText('Bugün').props.accessibilityState).toEqual({ selected: true });
-        expect(ekran.getByLabelText('Ayarlar, yeni')).toBeTruthy();
+        expect(ekran.getByLabelText('Ayarlar, Yeni')).toBeTruthy();
+    });
+
+    it('rozet etiketi etkin dildedir', () => {
+        const geriAl = ingilizceyeGec();
+        try {
+            expect(kur('kenar').ekran.getByLabelText('Ayarlar, New')).toBeTruthy();
+        } finally {
+            act(() => geriAl());
+        }
     });
 
     it('rayda uygulama adı yok, etiketler ikonun altında', () => {
@@ -54,7 +64,7 @@ describe('KenarGezinme', () => {
 
     it('başka sekmeye basınca tabPress yayılır ve gezinir', () => {
         const { ekran, navigation } = kur('kenar');
-        fireEvent.press(ekran.getByLabelText('Ayarlar, yeni'));
+        fireEvent.press(ekran.getByLabelText('Ayarlar, Yeni'));
         expect(navigation.emit).toHaveBeenCalledWith(expect.objectContaining({ type: 'tabPress', target: 'b' }));
         expect(navigation.navigate).toHaveBeenCalledWith('Ayarlar', undefined);
     });
