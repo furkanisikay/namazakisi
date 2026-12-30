@@ -266,7 +266,7 @@ private struct SimdiEkrani: View {
                 SahneYazisi(metin: e.saat, boy: 23).monospacedDigit()
             }
             if let alt = e.alt {
-                SahneYazisi(metin: alt, boy: 8.4, renk: e.kerahat ? SahneRengi.kerahat : SahneRengi.alt, agirlik: .medium)
+                SahneYazisi(metin: alt, boy: 8.4, renk: SahneRengi.alt, agirlik: .medium, satir: e.kerahat ? 2 : 1)
             }
         }
         // Dokunma alttaki alana gecer; ekran okuyucu gun ekranini bu dugumden acar.

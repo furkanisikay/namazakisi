@@ -16,7 +16,6 @@ enum SahneRengi {
     static let eylem = Color(hex: 0x66BB6A)
     static let eylemUstu = Color(hex: 0x06210A)
     static let acil = Color(hex: 0xFF7A6B)
-    static let kerahat = Color(hex: 0xFFCA28)
     static let cam = Color(hex: 0x121A2A, 0.82)
     static let alt = Color(hex: 0xE6EAF2)
     static let altin = Color(hex: 0xFFD257)

@@ -296,7 +296,7 @@ private fun BoxScope.AnIcerigi(
             } else {
                 Text(yerelRakam(e.saat), style = RAKAM, fontSize = sabitBoyut(0.20f), fontWeight = FontWeight.SemiBold, color = Color.White, maxLines = 1)
             }
-            altMetni(e.alt)?.let { AltYazi(it, if (e.alt == SahneKarari.Alt.Kerahat) renk(SaatPaleti.KERAHAT) else ALT_RENGI) }
+            altMetni(e.alt)?.let { AltYazi(it, satir = if (e.alt == SahneKarari.Alt.Kerahat) 2 else 1) }
         }
     }
     // Namaz modunu kapatma düğmesi mod sürdüğü sürece elin altında durur.
@@ -363,8 +363,14 @@ fun AdSatiri(ad: String, renk: Color) {
 }
 
 @Composable
-fun AltYazi(metin: String, renk: Color = ALT_RENGI) {
-    SigdirilanMetin(metin, enFazla = sinirliBoyut(0.072f), renk = renk, agirlik = FontWeight.Medium, enAz = sabitBoyut(0.05f))
+fun AltYazi(metin: String, satir: Int = 1) {
+    val boy = sinirliBoyut(0.072f)
+    val enAz = sabitBoyut(0.05f)
+    SigdirilanMetin(
+        metin, enFazla = boy, renk = ALT_RENGI, agirlik = FontWeight.Medium, enAz = enAz,
+        // Cümle küçülmez, ikinci satıra geçer.
+        enCokSatir = satir, tekSatirTabani = if (satir > 1) boy else enAz,
+    )
 }
 
 /** Düğme sırası yuvarlak ekranda halkaya değmeyecek kadar yukarıdadır; 48 dp'lik dokunma alanı bu ölçüden düşülür. */

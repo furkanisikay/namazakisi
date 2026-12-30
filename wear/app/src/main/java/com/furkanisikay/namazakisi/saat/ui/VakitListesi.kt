@@ -92,18 +92,29 @@ fun VakitSatiri(
                 .background(vakitRengi.copy(alpha = if (satir.girdi || satir.kilindi) 1f else 0.5f), CircleShape),
         )
         Column(Modifier.weight(1f).clearAndSetSemantics { }) {
-            // Ad KESİLMEZ, sütuna sığana dek küçülür: kare saatte "La'asar" "La'asa"ya, "Adhuhuri"
-            // "Adhuh"a üç noktasız kesiliyordu (Hausa, Svahili; 2026-10-30).
-            val adStili = MaterialTheme.typography.titleSmall
-            SigdirilanMetin(
-                ad,
-                enFazla = adStili.fontSize,
-                renk = yazi,
-                modifier = Modifier.fillMaxWidth(),
-                agirlik = adStili.fontWeight ?: FontWeight.Medium,
-                ortala = false,
-                stil = adStili,
-            )
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                // Ad KESİLMEZ, sütuna sığana dek küçülür: kare saatte "La'asar" "La'asa"ya, "Adhuhuri"
+                // "Adhuh"a üç noktasız kesiliyordu (Hausa, Svahili; 2026-10-30).
+                val adStili = MaterialTheme.typography.titleSmall
+                SigdirilanMetin(
+                    ad,
+                    enFazla = adStili.fontSize,
+                    renk = yazi,
+                    modifier = Modifier.weight(1f),
+                    agirlik = adStili.fontWeight ?: FontWeight.Medium,
+                    ortala = false,
+                    stil = adStili,
+                )
+                Text(
+                    yerelRakam(saat),
+                    style = RAKAM,
+                    fontSize = MaterialTheme.typography.titleSmall.fontSize,
+                    fontWeight = FontWeight.SemiBold,
+                    color = yazi,
+                    maxLines = 1,
+                    modifier = Modifier.width(46.dp),
+                )
+            }
             val alt = when {
                 satir.esitleniyor -> esitleniyor
                 // "kaldı" eki kare ekranda "2 sa 41 dk"yı "2 sa 41"e kesiyordu; süre tek başına okunur.
@@ -124,15 +135,6 @@ fun VakitSatiri(
                 )
             }
         }
-        Text(
-            yerelRakam(saat),
-            style = RAKAM,
-            fontSize = MaterialTheme.typography.titleSmall.fontSize,
-            fontWeight = FontWeight.SemiBold,
-            color = yazi,
-            maxLines = 1,
-            modifier = Modifier.width(46.dp).clearAndSetSemantics { },
-        )
         // Girmemiş vakitte halka çizilmez (işaretlenemez), yeri korunur: saatler alt alta kalır.
         if (satir.girdi || satir.kilindi) DurumDairesi(satir.kilindi, if (aktif) vakitRengi else renk(SaatPaleti.METIN2))
         else Spacer(Modifier.size(22.dp))
