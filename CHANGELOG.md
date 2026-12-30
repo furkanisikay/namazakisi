@@ -7,6 +7,8 @@ Format [Keep a Changelog](https://keepachangelog.com/tr/1.0.0/) standardına day
 
 ## [0.95.1] - 2026-12-30
 
+## [0.95.1] - 2026-12-30
+
 ### Düzeltildi
 - [ios] iftar/sahur geri sayımı, iftar ve imsak girdi bildirimi, Sistem teması iPhone'da (#470)
 

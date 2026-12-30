@@ -210,6 +210,17 @@ function surumNotunuOku(surum, ek = '') {
     return md.slice(bas, son).replace(/^[a-z]*\n/, '').trim();
 }
 
+/**
+ * Yeni surum ic test kanalindaki eskisinin yerini alir; paket Play'de durur ama kanalda gorunmez.
+ * O zaman kodlar notun ustundeki "Play kodu: 123,456" satirindan okunur.
+ */
+function nottakiKodlar(surum, ek = '') {
+    const md = fs.readFileSync(path.resolve(__dirname, '..', 'docs/app-store/surum-notlari.md'), 'utf8');
+    const i = md.indexOf('#### ' + surum + (ek ? ' ' + ek : '') + '\n');
+    const e = i >= 0 && md.slice(i, md.indexOf('```', i)).match(/^Play kodu: (\d+(?:,\d+)*)$/m);
+    return e ? { versionCodes: e[1].split(',') } : undefined;
+}
+
 /** magaza-metinleri.md icindeki Play bolumunden metinleri okur. */
 function playMetinleri() {
     const md = fs.readFileSync(path.resolve(__dirname, '..', 'docs/app-store/magaza-metinleri.md'), 'utf8');
@@ -373,8 +384,8 @@ function gorselDiliniDenetle(klasor) {
             const notlar = surumNotlari(surum);
             // Surum kodu ic test kanalindan bulunur: EAS o kanala yukluyor.
             const ic = await api('GET', '/edits/' + editId + '/tracks/internal');
-            const kaynak = ((ic.j && ic.j.releases) || []).find((r) => surumAdiEslesir(r.name, surum));
-            if (!kaynak) throw new Error(surum + ' ic test kanalinda bulunamadi');
+            const kaynak = ((ic.j && ic.j.releases) || []).find((r) => surumAdiEslesir(r.name, surum)) || nottakiKodlar(surum);
+            if (!kaynak) throw new Error(surum + ' ic test kanalinda yok, notunda "Play kodu:" satiri da yok');
             const oran = arg('oran');
             const surumKaydi = {
                 name: surum,
@@ -397,7 +408,7 @@ function gorselDiliniDenetle(klasor) {
             // Saat (Wear OS) ayri form faktoru kanalindadir: `wear:internal`'da ayni surum
             // varsa ayni edit'te `wear:production`'a alinir. Not `#### X.Y.Z (saat)` blogundan.
             const saatIc = await api('GET', '/edits/' + editId + '/tracks/' + encodeURIComponent('wear:internal'));
-            const saatKaynak = ((saatIc.j && saatIc.j.releases) || []).find((r) => surumAdiEslesir(r.name, surum));
+            const saatKaynak = ((saatIc.j && saatIc.j.releases) || []).find((r) => surumAdiEslesir(r.name, surum)) || nottakiKodlar(surum, '(saat)');
             if (saatKaynak) {
                 const saatNot = surumNotlari(surum, '(saat)');
                 const saatKaydi = { ...surumKaydi, name: surum + ' (saat)', versionCodes: saatKaynak.versionCodes, releaseNotes: saatNot };
