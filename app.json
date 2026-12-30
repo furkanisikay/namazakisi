@@ -92,6 +92,7 @@
       "infoPlist": {
         "CFBundleDisplayName": "Namaz Akışı",
         "UIDesignRequiresCompatibility": true,
+        "UIViewControllerBasedStatusBarAppearance": true,
         "RCTAsyncStorageExcludeFromBackup": false,
         "UIApplicationShortcutItems": [
           {

@@ -539,7 +539,7 @@ class DuvarTasarimiTest {
     @Test
     fun saatCisimOrnekleri() {
         val dizi = saat.getJSONArray("cisim")
-        assertEquals(45, dizi.length())
+        assertEquals(60, dizi.length())
         var kaydirilan = 0
         for (i in 0 until dizi.length()) {
             val o = dizi.getJSONObject(i)

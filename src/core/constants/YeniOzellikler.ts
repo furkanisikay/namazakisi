@@ -388,8 +388,8 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
     {
         id: 'gunun-ayeti-android',
         platformlar: ['android'],
-        surum: '0.91.0',
-        tarih: '2026-12-28',
+        surum: '0.97.0',
+        tarih: '2026-12-30',
         baslik: 'Günün ayeti ana ekranınızda',
         aciklama:
             'Her gün imsakta değişen bir ayeti ve mealini ana ekranınıza widget olarak ekleyebilir, isterseniz kilit ekranınızın duvar kâğıdı yapabilirsiniz.',
@@ -411,8 +411,8 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
         id: 'gunun-ayeti-ios',
         platformlar: ['ios'],
         yetenek: 'iosWidget',
-        surum: '0.91.0',
-        tarih: '2026-12-28',
+        surum: '0.97.0',
+        tarih: '2026-12-30',
         baslik: 'Günün ayeti ana ekranınızda',
         aciklama:
             'Her gün imsakta değişen bir ayeti ve mealini ana ekranınıza ve kilit ekranınıza widget olarak ekleyebilirsiniz.',

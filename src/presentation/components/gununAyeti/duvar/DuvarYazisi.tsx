@@ -17,6 +17,7 @@ import type { YaziHizasi, YaziTipi } from '../../../../core/icerik/duvarTasarimi
 import { useMetin } from '../../../hooks/useMetin';
 import { surumuKoru } from '../../metin/surumuKoru';
 import { sagdanSolaCiziliyor } from '../../common/yon';
+import { ArapcaMetin } from '../ArapcaMetin';
 import { ARAPCA_YAZI_TIPI } from '../AyetGorseli';
 
 /** Duvar kâğıdı yazı tipleri (OFL 1.1, `assets/fonts/OFL.txt`); yüklenmeyen sistem yazı tipine düşer. */
@@ -123,19 +124,18 @@ export const DuvarYazisi: React.FC<Props> = ({ ayet, ayar, genislik, renk, yaziT
       ) : null}
       {arapcaGorunur ? (
         // rakamKoru: Tanzil metni birebir; metin kapısı (rakam, Urduca yazı tipi) dokunmaz.
-        <Text
+        <ArapcaMetin
           rakamKoru
           style={{
             fontFamily: yaziTipleri.arapca,
             fontSize: YAZI_OLCULERI.arapca * s,
             lineHeight: YAZI_OLCULERI.arapca * s * YAZI_OLCULERI.arapcaSatir,
             textAlign: arapcaHiza,
-            writingDirection: 'rtl',
             color: renk.metin,
           }}
         >
           {ayet.ar}
-        </Text>
+        </ArapcaMetin>
       ) : null}
       {ayet.meal ? (
         <Text

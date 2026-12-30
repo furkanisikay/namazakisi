@@ -28,6 +28,8 @@ export interface GosterilenAyet {
   gun: string;
   /** Gösterilmeye başladığı an. */
   baslangic: Date;
+  /** Vakitle başladıysa vaktin sırası (`AyetDilimi.vakit`). */
+  vakit?: number;
   ayet: GununAyetiGorunumu;
 }
 
@@ -49,9 +51,9 @@ export function useSonAyetler(onceki: number): GosterilenAyet[] {
     [dakika, lat, lng, siklik, onceki, dil]
   );
   // Ayet aynıysa aynı nesne döner: önizlemeler dakikada bir yeniden çizilmez.
-  const anahtar = `${dil}|${dilimler.map((d) => `${d.baslangicMs}:${d.kayit.ref}`).join()}`;
+  const anahtar = `${dil}|${dilimler.map((d) => `${d.baslangicMs}:${d.vakit}:${d.kayit.ref}`).join()}`;
   return useMemo(
-    () => dilimler.map((d) => ({ gun: d.gun, baslangic: new Date(d.baslangicMs), ayet: gununAyetiGorunumu(d.kayit, dil) })),
+    () => dilimler.map((d) => ({ gun: d.gun, baslangic: new Date(d.baslangicMs), vakit: d.vakit, ayet: gununAyetiGorunumu(d.kayit, dil) })),
     // `sozlukler`: alfabe (Latin/Kiril) değişince meal yeniden çevrilir; dil aynı kalır, sözlük referansı değişir.
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [anahtar, sozlukler]

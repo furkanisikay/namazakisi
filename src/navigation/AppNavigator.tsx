@@ -26,7 +26,8 @@ import { ekranYukle } from '../presentation/screens';
 import type { AyarlarEkranAdi, AyarlarStackParamList } from './ayarlarEkranlari';
 import { KAZA_EKRAN_BASLIKLARI, type KazaStackParamList } from './kazaEkranlari';
 import { DEPOLAMA_ANAHTARLARI } from '../core/constants/UygulamaSabitleri';
-import { useRenkler } from '../core/theme';
+import { useRenkler, useTema } from '../core/theme';
+import { iosDurumCubugu } from './iosDurumCubugu';
 import { canli, metin } from '../core/dil/aktifDil';
 import type { Sozluk } from '../core/dil/sozluk/tr';
 import { useMetin } from '../presentation/hooks/useMetin';
@@ -113,13 +114,13 @@ const AYARLAR_EKRAN_TANIMLARI: Record<
   OzelGunAyarlari: { getComponent: ekranYukle.OzelGunSayfasi, baslik: (e) => e.OzelGunAyarlari },
   NamazVakitleriAyarlari: { getComponent: ekranYukle.NamazVakitleriSayfasi, baslik: (e) => e.NamazVakitleriAyarlari },
   SaatVeWidgetAyarlari: { getComponent: ekranYukle.SaatVeWidgetSayfasi, baslik: (e) => e.SaatVeWidgetAyarlari },
-  GununAyeti: { getComponent: ekranYukle.GununAyetiSayfasi, baslik: (e) => e.GununAyeti },
-  GununAyetiAyarlari: { getComponent: ekranYukle.GununAyetiAyarlariSayfasi, baslik: (e) => e.GununAyetiAyarlari },
+  // Ekranın kendisi duvar kâğıdıdır: üst çubuğunu kendisi çizer.
+  GununAyeti: { getComponent: ekranYukle.GununAyetiSayfasi, baslik: (e) => e.GununAyeti, options: { headerShown: false } },
   AyetPaylas: { getComponent: ekranYukle.AyetPaylasSayfasi, baslik: () => metin().gununAyeti.sayfa.gorselPaylasin },
   // Duvar kâğıdı düzenleyicisi kendi üst çubuğunu taşır (Vazgeçin / Uygulayın); kaydırma
   // hareketi yazıyı taşıdığı için iOS'ta kenardan geri kaydırma kapalı.
   DuvarDuzenleyici: { getComponent: ekranYukle.DuvarDuzenleyiciSayfasi, options: { headerShown: false, gestureEnabled: false } },
-  CumaHutbesi: { getComponent: ekranYukle.CumaHutbesiSayfasi, options: { headerShown: false } },
+  CumaHutbesi: { getComponent: ekranYukle.CumaHutbesiSayfasi, options: { headerShown: false, ...iosDurumCubugu(true) } },
   HutbeMetni: { getComponent: ekranYukle.HutbeMetniSayfasi, baslik: () => metin().hutbe.baslik },
   NamazRehberi: { getComponent: ekranYukle.NamazRehberiSayfasi, baslik: () => metin().rehber.baslik },
   Yardim: { getComponent: ekranYukle.YardimSayfasi, baslik: (e) => e.Yardim },
@@ -193,7 +194,7 @@ const ayarlarYerlesimi = anaAyrintiYerlesimiOlustur(
       )
     ),
   },
-  ['IceAktarmaSihirbazi', 'DuvarDuzenleyici', 'CumaHutbesi']
+  ['IceAktarmaSihirbazi', 'DuvarDuzenleyici', 'GununAyeti', 'CumaHutbesi']
 );
 
 /** Kaza ana-ayrıntı: solda defter, sağda (kökteyken) geçmiş. */
@@ -218,6 +219,7 @@ const kazaYerlesimi = anaAyrintiYerlesimiOlustur({
  */
 const AyarlarStack: React.FC = () => {
   const renkler = useRenkler();
+  const { koyuMu } = useTema();
   // Dil değişince başlıklar yeniden kurulsun (options her çizimde sözlükten okunur).
   const ekranlar = useMetin().genel.ekranlar;
   // Ana-ayrıntıda başlık yalnız ayrıntının üstünde çizilir (native başlık tam genişlikti).
@@ -240,6 +242,8 @@ const AyarlarStack: React.FC = () => {
         // ("AyarlarAna") gorunuyordu. Yalniz ok gosterilir.
         headerBackButtonDisplayMode: 'minimal',
         headerShown: !anaAyrinti,
+        // Yeşil başlığın üstünde saat hep beyaz; başlıksız ekranda temaya uyar.
+        ...iosDurumCubugu(koyuMu || !anaAyrinti),
       }}
       // Katlanabilir/tablet (issue #283): orta pencerede okunabilir sütun, geniş
       // pencerede ana-ayrıntı; telefonda etkisizdir.
@@ -252,7 +256,11 @@ const AyarlarStack: React.FC = () => {
           key={ad}
           name={ad}
           getComponent={tanim.getComponent}
-          options={tanim.baslik ? { ...tanim.options, title: tanim.baslik(ekranlar) } : tanim.options}
+          options={{
+            ...(tanim.options?.headerShown === false ? iosDurumCubugu(koyuMu) : {}),
+            ...tanim.options,
+            ...(tanim.baslik ? { title: tanim.baslik(ekranlar) } : {}),
+          }}
         />
       ))}
     </Stack.Navigator>
@@ -265,6 +273,7 @@ const AyarlarStack: React.FC = () => {
  */
 const KazaStack: React.FC = () => {
   const renkler = useRenkler();
+  const { koyuMu } = useTema();
   const m = useMetin().genel;
   const anaAyrinti = anaAyrintiMi(useWindowDimensions().width);
   return (
@@ -276,13 +285,15 @@ const KazaStack: React.FC = () => {
         ...sigdirilanBaslikSecenegi(),
         headerBackButtonDisplayMode: 'minimal',
         headerShown: !anaAyrinti,
+        // Yeşil başlığın üstünde saat hep beyaz; başlıksız ekranda temaya uyar.
+        ...iosDurumCubugu(koyuMu || !anaAyrinti),
       }}
       screenLayout={kazaYerlesimi}
     >
       <KazaStackNav.Screen
         name="KazaDefteriAna"
         getComponent={ekranYukle.KazaDefteriSayfasi}
-        options={{ headerShown: false, title: m.sekmeler.kazaDefteri }}
+        options={{ headerShown: false, title: m.sekmeler.kazaDefteri, ...iosDurumCubugu(koyuMu) }}
       />
       <KazaStackNav.Screen name="KazaGecmisi" getComponent={ekranYukle.KazaGecmisiSayfasi} options={{ title: KAZA_EKRAN_BASLIKLARI.KazaGecmisi }} />
       <KazaStackNav.Screen
@@ -463,8 +474,8 @@ const MainTabs: React.FC = () => {
         component={AyarlarStack}
         options={({ route }) => ({
           headerShown: false,
-          // Rehber dikey alanın tamamını kullanır; kısa telefonda sekme çubuğu figürü küçültüyordu.
-          ...(gezinme === 'alt' && getFocusedRouteNameFromRoute(route) === 'NamazRehberi'
+          // Rehber ve günün ayeti dikey alanın tamamını kullanır; kısa telefonda sekme çubuğu figürü küçültüyordu.
+          ...(gezinme === 'alt' && ['NamazRehberi', 'GununAyeti'].includes(getFocusedRouteNameFromRoute(route) ?? '')
             ? { tabBarStyle: { display: 'none' as const } }
             : {}),
           tabBarLabel: sekme.ayarlar,
@@ -507,6 +518,7 @@ const MainTabs: React.FC = () => {
  */
 export const AppNavigator: React.FC = () => {
   const [ilkKurulum, setIlkKurulum] = useState<boolean | null>(null);
+  const { koyuMu } = useTema();
   // Dile abone: kök düzeyindeki onay metinleri (Kıldım bağlantısı) dil değişince tazelensin.
   useMetin();
 
@@ -541,7 +553,7 @@ export const AppNavigator: React.FC = () => {
     >
       <ErrorBoundary name="NavigatorBoundary">
         <RootStack.Navigator
-          screenOptions={{ headerShown: false }}
+          screenOptions={{ headerShown: false, ...iosDurumCubugu(koyuMu) }}
           initialRouteName={ilkKurulum ? 'KurulumSihirbazi' : 'MainTabs'}
         >
           <RootStack.Screen name="KurulumSihirbazi" getComponent={ekranYukle.KurulumSihirbaziSayfasi} />
