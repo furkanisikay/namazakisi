@@ -39,6 +39,16 @@ object CamiDepo {
     const val SESSIZ_DOSYA = "namazakisi_cami_durum"
     const val SESSIZ_BITIS_ANAHTARI = "sessiz_bitis_ms"
 
+    /**
+     * Uygulamanın widget için yazdığı kılınmışlık (`WidgetVeriDeposu.PREFS_NAME` / `KEY_KILINAN`);
+     * modül uygulamayı import edemez → adlar iki yerde sabittir. YALNIZ okunur.
+     */
+    fun kilinanlarHam(ctx: Context): String? = try {
+        ctx.getSharedPreferences("namazakisi_widget", Context.MODE_PRIVATE).getString("widget_kilinan", null)
+    } catch (_: Exception) {
+        null
+    }
+
     private fun prefs(ctx: Context) = ctx.getSharedPreferences(DOSYA, Context.MODE_PRIVATE)
 
     private fun jsonOku(ctx: Context, anahtar: String): JSONObject? = try {

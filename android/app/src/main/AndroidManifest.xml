@@ -213,7 +213,8 @@
           android:resource="@xml/widget_klasik_genis_bilgisi" />
     </receiver>
 
-    <!-- Günün ayeti widget'ı (#380): AYRI sağlayıcı ve AYRI çizici/alarm (GununAyetiGuncelleyici);
+    <!-- Günün ayeti widget'ı (#380): tek başına bilgi ve ikisi bir arada kardeşleriyle
+         AYRI sağlayıcı ve AYRI çizici/alarm (GununAyetiGuncelleyici);
          namaz widget'larının sağlayıcı listesine girmez. -->
     <receiver
         android:name=".widget.GununAyetiWidget"
@@ -225,6 +226,28 @@
       <meta-data
           android:name="android.appwidget.provider"
           android:resource="@xml/gunun_ayeti_widget_info" />
+    </receiver>
+    <receiver
+        android:name=".widget.GununBilgisiWidget"
+        android:label="@string/widget_bilgi_adi"
+        android:exported="true">
+      <intent-filter>
+        <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+      </intent-filter>
+      <meta-data
+          android:name="android.appwidget.provider"
+          android:resource="@xml/gunun_bilgisi_widget_info" />
+    </receiver>
+    <receiver
+        android:name=".widget.AyetVeBilgiWidget"
+        android:label="@string/widget_ikisi_adi"
+        android:exported="true">
+      <intent-filter>
+        <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+      </intent-filter>
+      <meta-data
+          android:name="android.appwidget.provider"
+          android:resource="@xml/ayet_ve_bilgi_widget_info" />
     </receiver>
     <!-- Günün ayeti sınır alarmı (planın bir sonraki imsakı) ve NamazWidgetAlarmAlici'nin
          ilettiği sistem olayları; duvar kâğıdı burada goAsync ile yazılır. Yalnız açık niyet. -->

@@ -191,6 +191,11 @@ export function konumKarti(yer: string, fark?: string): BildirimKarti {
   return { ust: fark ?? m.yenile.basarili, buyuk: yer, ...(fark && { cumle: m.bildirim.govde }), gok: 'ogle', sekil: 'konum' };
 }
 
+/** iPhone camiye giriş/çıkış bildirimi: üstte caminin adı, büyük satırda soru ya da "Camidesiniz". */
+export function camiKarti(ad: string, baslik: string): BildirimKarti {
+  return { ust: ad || metin().cami.camiVarsayilan, buyuk: baslik, gok: 'yesil', sekil: 'cami' };
+}
+
 /** Sahurun yanındaki sessiz teheccüd bildirimi. */
 export function sahurTeheccuduKarti(): BildirimKarti {
   return { ust: metin().oruc.alarmAdi, buyuk: NAFILE_ADLARI.teheccud, gok: 'yatsi', sekil: 'teheccud' };

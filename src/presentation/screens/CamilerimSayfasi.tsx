@@ -4,16 +4,24 @@
  * ve yazma yolu (`useCamideyim` → native) aynıdır.
  */
 import * as React from 'react';
-import { Text, View } from 'react-native';
+import { Platform, Text, View } from 'react-native';
 import FontAwesome5 from '@expo/vector-icons/FontAwesome5';
 import { useRenkler } from '../../core/theme';
-import { useCamideyim } from '../hooks/useCamideyim';
+import { useCamideyim, type CamideyimDurumu } from '../hooks/useCamideyim';
 import { CamiHaritasi } from '../components/cami/CamiHaritasi';
+import * as kopru from '../../../modules/expo-cami-geofence/src';
 import { useMetin } from '../hooks/useMetin';
+
+// iPhone'da native Camideyim yok: yerler uygulamada tutulur, cami bildirimiyle izlenir.
+// Seçim süreç boyunca sabit (kanca sırası değişmez); iPhone kancası tembel yüklenir.
+const useCamiDurumu = (): CamideyimDurumu =>
+    (Platform.OS === 'ios' && !kopru.camiModuluVarMi()
+        ? (require('../hooks/useIosCamideyim') as typeof import('../hooks/useIosCamideyim')).useIosCamideyim
+        : useCamideyim)();
 
 export const CamilerimSayfasi: React.FC = () => {
     const renkler = useRenkler();
-    const c = useCamideyim();
+    const c = useCamiDurumu();
     const m = useMetin().cami.camilerim;
     if (!c.kullanilabilir) {
         return (

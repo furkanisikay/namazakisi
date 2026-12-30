@@ -270,6 +270,7 @@ export const cami: Sozluk['cami'] = {
     modKapali: 'Чтобы включать тишину в мечети, нужно включить режим намаза.',
     acin: 'Включить',
     camidesiniz: 'Вы в мечети · {ad}',
+    camidesinizKisa: 'Вы в мечети',
     camideDegilim: 'Я не в мечети',
     camideMisiniz: 'Вы в мечети? · {ad}',
     hayirErisim: 'Нет, я не в мечети',
@@ -366,5 +367,14 @@ export const cami: Sozluk['cami'] = {
     hemenCalistir: 'В автоматизации выберите «Запускать сразу». Когда вы нажмёте на уведомление о времени намаза, iPhone перейдёт в фокусирование «Намаз».',
     kisayollariAcin: 'Открыть «Быстрые команды»',
     kisayollarAcilamadi: 'Не удалось открыть «Быстрые команды». Возможно, приложение удалено; его можно установить из App Store.',
+  },
+  /** iPhone camiden çıkış sorusu (Android `camigeofence_kildiniz_mi` ile aynı söz). */
+  kildinizMi: {
+    sabah: 'Вы совершили намаз Фаджр?',
+    ogle: 'Вы совершили намаз Зухр?',
+    ikindi: 'Вы совершили намаз Аср?',
+    aksam: 'Вы совершили намаз Магриб?',
+    yatsi: 'Вы совершили намаз Иша?',
+    cuma: 'Вы совершили Джума-намаз?',
   },
 };

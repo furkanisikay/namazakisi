@@ -60,7 +60,7 @@ export const gecAnahtari = (namazAdi: string): string => `${namazAdi}#gec`;
 // Uygulama meta verileri
 export const UYGULAMA = {
   ADI: 'Namaz Akışı', // dil-haric: marka adı (her dilde aynı)
-  VERSIYON: '0.96.0',
+  VERSIYON: '0.99.0',
   /** Etkin dilde (getter). */
   get ACIKLAMA(): string {
     return metin().genel.hakkinda.uygulamaAciklamasi;
@@ -304,6 +304,8 @@ export const DEPOLAMA_ANAHTARLARI = {
   // Ayetin değişme sıklığı ('gun' | 'vakit' | saat sayısı; `core/icerik/gununAyeti.ts`). Widget ve duvar
   // kâğıdının ekran davranışıdır: CİHAZA ÖZGÜ, YEDEKLENMEZ.
   GUNUN_AYETI_SIKLIK: '@namaz_akisi/gunun_ayeti_siklik',
+  /** Ayet, bilgi, ikisi, sırayla (`GunlukIcerik`); cihaza özgü, yedeklenmez. */
+  GUNUN_AYETI_ICERIK: '@namaz_akisi/gunun_ayeti_icerik',
   // Ayet görseli paylaşırken yapılan son seçim (arka plan, Arapça, logo; `AyetPaylasSayfasi`). YEDEKLENMEZ.
   GUNUN_AYETI_PAYLASIM: '@namaz_akisi/gunun_ayeti_paylasim',
   // Kilit ekranı saat alanının kaynağı ('olcum' | 'elle'; yoksa alan tahminidir). Yalnız düzenleyicinin
@@ -322,6 +324,11 @@ export const DEPOLAMA_ANAHTARLARI = {
   // iPhone "Namazda sessiz" kurulum rehberinde tamamlandı işaretli adımlar. Yalnız ekran
   // kolaylığıdır (Odak'ın gerçek durumu okunamaz); cihaza özgü → yedeklemeye GİRMEZ.
   IOS_SESSIZ_KURULUM: '@namaz_akisi/ios_sessiz_kurulum',
+  // iPhone camiye giriş/çıkış bildirimi açık mı + izlenen camilerin adları ve camide kaydı. Cihaza özgü → yedeklenmez.
+  IOS_CAMI_BILDIRIMI: '@namaz_akisi/ios_cami_bildirimi',
+  IOS_CAMI_DURUMU: '@namaz_akisi/ios_cami_durumu',
+  /** iPhone'da kullanıcının yerleri (kendi eklediği, favori, "cami değil"); Android'de native `CamiDepo`. */
+  IOS_CAMI_YERLERI: '@namaz_akisi/ios_cami_yerleri',
   // "Basılı tutun: cemaatle" ipucu ilk cemaat işaretinden sonra kaybolur; ekran kolaylığı → yedeklenmez.
   CEMAAT_IPUCU_KULLANILDI: '@namaz_akisi/cemaat_ipucu_kullanildi',
   // 3B namaz rehberi: seçili figür, açık yön işaretleri, ipucu görüldü mü. Ekran kolaylığı → yedeklenmez.
@@ -503,6 +510,8 @@ export const BILDIRIM_SABITLERI = {
     INCELE: 'incele_action',
     /** 3B rehberi teheccüdde açar (sahur bildirimi). */
     NASIL_KILINIR: 'nasil_kilinir_action',
+    /** iPhone cami bildirimi: "Cami değil" → yer bir daha izlenmez. */
+    CAMI_DEGIL: 'cami_degil_action',
   },
   // Kategoriler
   KATEGORI: {
@@ -510,6 +519,8 @@ export const BILDIRIM_SABITLERI = {
     SAHUR_TEHECCUD: 'sahur_teheccud_category',
     /** Düğmesiz iPhone bildirimi: kart uzantısı (`plugins/withBildirimKarti.js`) yalnız kategorili bildirimi çizer. */
     RESIMLI: 'resimli_category',
+    /** iPhone camiye giriş/çıkış: "Kıldım" + "Cami değil". */
+    IOS_CAMI: 'ios_cami_category',
   },
   // Bildirim ID Onekleri
   ONEKLEME: {

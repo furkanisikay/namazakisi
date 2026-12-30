@@ -381,6 +381,7 @@ class DuvarTasarimiTest {
             "kunyeHarfAraligi" to DuvarCizim.KUNYE_HARF_ARALIGI, "mealUstArapcali" to DuvarCizim.MEAL_UST_ARAPCALI,
             "mealUstYildizli" to DuvarCizim.MEAL_UST_YILDIZLI, "kunyeUstArapcali" to DuvarCizim.KUNYE_UST_ARAPCALI,
             "kunyeUst" to DuvarCizim.KUNYE_UST, "atifUst" to DuvarCizim.ATIF_UST, "atifEnAzOlcek" to DuvarCizim.ATIF_EN_AZ_OLCEK,
+            "ek" to DuvarCizim.EK, "ekUst" to DuvarCizim.EK_UST,
         )
         // Örnekteki her yazı ölçüsü native'de de var (yeni ölçü eklenirse bu test düşer).
         assertEquals(y.anahtarlar(), yazi.keys)
@@ -539,7 +540,7 @@ class DuvarTasarimiTest {
     @Test
     fun saatCisimOrnekleri() {
         val dizi = saat.getJSONArray("cisim")
-        assertEquals(45, dizi.length())
+        assertEquals(60, dizi.length())
         var kaydirilan = 0
         for (i in 0 until dizi.length()) {
             val o = dizi.getJSONObject(i)

@@ -141,7 +141,6 @@ export const genel: Sozluk['genel'] = {
     NamazVakitleriAyarlari: 'Heures de prière',
     SaatVeWidgetAyarlari: 'Montre et widgets',
     GununAyeti: 'Verset du jour',
-    GununAyetiAyarlari: 'Widget et fond d’écran',
     Yardim: 'Aide',
     Camilerim: 'Mes mosquées',
     KonumAyarlari: 'Position',

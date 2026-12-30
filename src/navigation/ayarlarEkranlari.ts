@@ -9,7 +9,7 @@
  * `src/core/ayarlar/aramaIndeksi.ts` de her kaydın `sayfa` alanı için bu
  * tipi `import type` ile kullanır (runtime bağ kurmaz, `src/core/` saf kalır).
  */
-import type { DuvarHazirAdi } from '../core/icerik/duvarCizimi';
+import type { GunlukIcerik } from '../core/icerik/gununAyeti';
 import type { NamazId } from '../core/rehber/namazlar';
 export const AYARLAR_EKRANLARI = [
   'AyarlarAna',
@@ -27,7 +27,6 @@ export const AYARLAR_EKRANLARI = [
   'SaatVeWidgetAyarlari',
   // Günün ayeti (#380 widget, #381 duvar kâğıdı): sayfa widget'tan da açılır (`namazakisi://gunun-ayeti`)
   'GununAyeti',
-  'GununAyetiAyarlari',
   // Ayeti seçilen arka planla hikâye görseli olarak paylaşma
   'AyetPaylas',
   // Duvar kâğıdı görünümü düzenleyicisi (tam ekran, kendi üst çubuğu)
@@ -95,8 +94,8 @@ export type AyarlarStackParamList = Record<AyarlarEkranAdi, OrtakAyarParametrele
   CumaHutbesi: (OrtakAyarParametreleri & { tarih?: string }) | undefined;
   /** `vurgu`: özdeki sözün sırası; metin ona kaydırılır. */
   HutbeMetni: OrtakAyarParametreleri & { tarih: string; vurgu?: number };
-  /** `ayetRef`: paylaşılacak ayet ("62:9"); yoksa şu anki ayet. */
-  AyetPaylas: (OrtakAyarParametreleri & { ayetRef?: string }) | undefined;
-  /** `hazir`: ayar sayfasındaki hazır görünüm (düzenleyici açılınca bir kez uygulanır). */
-  DuvarDuzenleyici: (OrtakAyarParametreleri & { hazir?: DuvarHazirAdi }) | undefined;
+  /** `bilgi`: seçim ne olursa olsun bilgiler okunur; `cevap`: sorunun cevabı açık gelir (widget dokunuşunda sorgudan "1"). */
+  GununAyeti: (OrtakAyarParametreleri & { anaEkrandan?: boolean; icerik?: GunlukIcerik; cevap?: boolean | string }) | undefined;
+  /** `ayetRef`: paylaşılacak ayet ("62:9"); yoksa şu anki ayet. `bilgi`: liste bilgilerden kurulur. */
+  AyetPaylas: (OrtakAyarParametreleri & { ayetRef?: string; icerik?: GunlukIcerik }) | undefined;
 };

@@ -23,6 +23,7 @@ const mockServis = {
     saatAlaniKaynagiKaydet: jest.fn(),
     siklikDinle: () => () => undefined,
     siklikAnlik: () => 'gun',
+    icerikAnlik: () => 'ayet',
 };
 jest.mock('../../../domain/services/GununAyetiServisi', () => ({ GununAyetiServisi: { getInstance: () => mockServis } }));
 
@@ -31,19 +32,13 @@ const mockNavigate = jest.fn();
 let mockOzet: Record<string, unknown> = {};
 const mockOzetYenile = () => Promise.resolve();
 jest.mock('../../hooks/useCamideyimOzeti', () => ({ useCamideyimOzeti: () => ({ ...mockOzet, yenile: mockOzetYenile }) }));
-let mockParametreler: Record<string, unknown> | undefined;
 jest.mock('@react-navigation/native', () => ({
     ...jest.requireActual('@react-navigation/native'),
-    // Geçiş sonu (`transitionEnd`) hemen yayılır: düzenleyici "Fotoğraf" hazırında seçiciyi ancak ondan sonra açar.
     useNavigation: () => ({
         goBack: mockGoBack,
         navigate: (...a: unknown[]) => mockNavigate(...a),
-        addListener: (olay: string, dinleyici: (e: { data?: { closing?: boolean } }) => void) => {
-            if (olay === 'transitionEnd') setTimeout(() => dinleyici({ data: { closing: false } }), 0);
-            return () => undefined;
-        },
+        addListener: () => () => undefined,
     }),
-    useRoute: () => ({ params: mockParametreler }),
 }));
 jest.mock('react-native-safe-area-context', () => ({ useSafeAreaInsets: () => ({ top: 0, bottom: 0, left: 0, right: 0 }) }));
 jest.mock('../../../core/theme', () => ({
@@ -118,7 +113,6 @@ const parmak = (yer: number) => (onceki: number, y: number, zaman: number) => ({
 describe('DuvarDuzenleyiciSayfasi', () => {
     beforeEach(() => {
         jest.clearAllMocks();
-        mockParametreler = undefined;
         mockServis.duvarAyariKaydet.mockResolvedValue(undefined);
         mockServis.duvarKagidiniSimdiUygula.mockResolvedValue(true);
         mockServis.saatAlaniKaynagiOku.mockResolvedValue(null);
@@ -179,16 +173,6 @@ describe('DuvarDuzenleyiciSayfasi', () => {
         fireEvent.press(e.getByTestId('duvar-vazgec'));
         expect(mockGoBack).toHaveBeenCalled();
         expect(mockServis.duvarAyariKaydet).not.toHaveBeenCalled();
-    });
-
-    it('hazır görünüm açılışta bir kez uygulanır ve düzenlenebilir', async () => {
-        mockParametreler = { hazir: 'mihrap' };
-        const e = await ac({ zemin: 'gece', sus: { tur: 'yok', belirginlik: 0.5 } });
-        fireEvent.press(e.getByTestId('duvar-sekme-yazi'));
-        fireEvent.press(e.getByTestId('duvar-tip-sade'));
-        fireEvent.press(e.getByTestId('duvar-uygula'));
-        await waitFor(() => expect(mockServis.duvarAyariKaydet).toHaveBeenCalled());
-        expect(kaydedilen()).toMatchObject({ zemin: 'ikindi', sus: { tur: 'mihrap' }, yazi: { tip: 'sade' } });
     });
 
     it('yazı taşınırken saat alanına girmez (Android kilit ekranı)', async () => {
@@ -429,8 +413,8 @@ describe('DuvarDuzenleyiciSayfasi', () => {
 
         it('seçilen fotoğraf uygulama dizinine kopyalanır; uygulanınca eski kopya silinir', async () => {
             mockSec.mockResolvedValue(secim);
-            mockParametreler = { hazir: 'foto' };
-            const e = await ac({ foto: { ...VARSAYILAN_DUVAR_AYARI.foto, dosya: 'duvar-foto-eskieski1.jpg' } });
+            const e = await ac({ zemin: 'foto', foto: { ...VARSAYILAN_DUVAR_AYARI.foto, dosya: 'duvar-foto-eskieski1.jpg' } });
+            fireEvent.press(await e.findByTestId('duvar-foto-degistir'));
             await waitFor(() => expect(mockKopyala).toHaveBeenCalledWith({ from: 'file:///secici/a.heic', to: `file:///belge/duvar/${YENI_DOSYA}` }));
             expect(mockSec).toHaveBeenCalledWith(expect.objectContaining({ mediaTypes: ['images'] }));
             expect(await e.findByText('Fotoğrafınız')).toBeTruthy();

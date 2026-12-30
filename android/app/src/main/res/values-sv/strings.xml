@@ -12,6 +12,11 @@
   <string name="widget_klasik_genis_aciklama">Klassiskt grönt utseende: nedräkning och dagens bönetider</string>
   <string name="widget_ayet_adi">Dagens vers</string>
   <string name="widget_ayet_aciklama">En vers med översättning, förnyas varje dag vid Fajr</string>
+  <string name="widget_bilgi_adi">Visste du detta?</string>
+  <string name="widget_bilgi_aciklama">Visa svaret</string>
+  <string name="widget_bilgi_ornek">Vad betyder ”Allahu akbar”?</string>
+  <string name="widget_ikisi_adi">Vers · Fakta</string>
+  <string name="widget_ikisi_aciklama">Dagens vers · Visste du detta?</string>
   <string name="widget_ayar_zemin_palet">Appens färg (ljus ton)</string>
   <string name="widget_ayar_ayet_icerik">I kvadratisk storlek, visa</string>
   <string name="widget_ayar_ayet_icerik_meal">Översättning</string>

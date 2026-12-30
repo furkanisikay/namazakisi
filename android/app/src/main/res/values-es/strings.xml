@@ -12,6 +12,11 @@
   <string name="widget_klasik_genis_aciklama">Aspecto verde clásico: cuenta atrás y horas de rezo de hoy</string>
   <string name="widget_ayet_adi">Aleya del día</string>
   <string name="widget_ayet_aciklama">Una aleya y su traducción, renovadas cada día en Fajr</string>
+  <string name="widget_bilgi_adi">¿Lo sabía?</string>
+  <string name="widget_bilgi_aciklama">Ver la respuesta</string>
+  <string name="widget_bilgi_ornek">¿Qué significa «Allahu akbar»?</string>
+  <string name="widget_ikisi_adi">Aleya · Dato</string>
+  <string name="widget_ikisi_aciklama">Aleya del día · ¿Lo sabía?</string>
   <string name="widget_ayar_zemin_palet">Color de la aplicación (tono claro)</string>
   <string name="widget_ayar_ayet_icerik">En tamaño cuadrado, mostrar</string>
   <string name="widget_ayar_ayet_icerik_meal">Traducción</string>

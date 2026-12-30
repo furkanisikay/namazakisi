@@ -118,6 +118,13 @@ object AracKarari {
         .filter { gecerliMi(it.lat, it.lng) }
         .maxByOrNull { it.zamanMs }
 
+    /** Liste bu kadar yol gidilince yenilenir: sürüşte sık değişip dikkat dağıtmasın. */
+    const val LISTE_YENILEME_M = 1_000.0
+
+    /** [yeni] konum, listenin kurulduğu [eski] konumdan daha taze ve yeterince uzak mı? */
+    fun listeEskidiMi(eski: KonumAdayi, yeni: KonumAdayi, mesafeM: Double): Boolean =
+        yeni.zamanMs > eski.zamanMs && mesafeM >= LISTE_YENILEME_M
+
     fun gecerliMi(lat: Double, lng: Double): Boolean =
         !lat.isNaN() && !lng.isNaN() && lat in -90.0..90.0 && lng in -180.0..180.0 && !(lat == 0.0 && lng == 0.0)
 

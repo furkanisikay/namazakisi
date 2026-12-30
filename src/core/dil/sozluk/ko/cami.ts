@@ -248,6 +248,7 @@ export const cami: Sozluk['cami'] = {
     modKapali: '성원에서 휴대전화를 무음으로 하려면 예배 모드가 켜져 있어야 합니다.',
     acin: '켜기',
     camidesiniz: '성원에 있습니다 · {ad}',
+    camidesinizKisa: '성원에 있습니다',
     camideDegilim: '성원에 있지 않습니다',
     camideMisiniz: '성원에 있나요? · {ad}',
     hayirErisim: '아니요, 성원에 있지 않습니다',
@@ -344,5 +345,14 @@ export const cami: Sozluk['cami'] = {
     hemenCalistir: '자동화에서 "즉시 실행"을 선택하세요. 예배 시간 알림을 탭하면 iPhone이 예배 집중 모드로 바뀝니다.',
     kisayollariAcin: '단축어 열기',
     kisayollarAcilamadi: '단축어를 열 수 없습니다. 앱이 삭제되었을 수 있으며, App Store에서 설치할 수 있습니다.',
+  },
+  /** iPhone camiden çıkış sorusu (Android `camigeofence_kildiniz_mi` ile aynı söz). */
+  kildinizMi: {
+    sabah: '새벽: 예배를 드렸나요?',
+    ogle: '정오: 예배를 드렸나요?',
+    ikindi: '오후: 예배를 드렸나요?',
+    aksam: '저녁: 예배를 드렸나요?',
+    yatsi: '밤: 예배를 드렸나요?',
+    cuma: '금요예배: 예배를 드렸나요?',
   },
 };

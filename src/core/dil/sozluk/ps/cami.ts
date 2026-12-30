@@ -247,6 +247,7 @@ export const cami: Sozluk['cami'] = {
     modKapali: 'په جومات کې د چوپولو لپاره باید د لمانځه حالت فعال وي.',
     acin: 'فعال یې کړئ',
     camidesiniz: 'تاسو په جومات کې یاست · {ad}',
+    camidesinizKisa: 'تاسو په جومات کې یاست',
     camideDegilim: 'په جومات کې نه یم',
     camideMisiniz: 'ایا په جومات کې یاست؟ · {ad}',
     hayirErisim: 'نه، په جومات کې نه یم',
@@ -341,5 +342,14 @@ export const cami: Sozluk['cami'] = {
     hemenCalistir: 'په automation کې Run Immediately وټاکئ. کله چې د لمانځه د وخت خبرتیا کېکاږئ، iPhone د لمونځ Focus ته اوړي.',
     kisayollariAcin: 'Shortcuts پرانیزئ',
     kisayollarAcilamadi: 'Shortcuts پرانیستل نه شو. کېدای شي اپ ړنګ شوی وي؛ له App Store څخه یې نصبولای شئ.',
+  },
+  /** iPhone camiden çıkış sorusu (Android `camigeofence_kildiniz_mi` ile aynı söz). */
+  kildinizMi: {
+    sabah: 'ایا د سهار لمونځ مو وکړ؟',
+    ogle: 'ایا د ماسپښین لمونځ مو وکړ؟',
+    ikindi: 'ایا د مازدیګر لمونځ مو وکړ؟',
+    aksam: 'ایا د ماښام لمونځ مو وکړ؟',
+    yatsi: 'ایا د ماسخوتن لمونځ مو وکړ؟',
+    cuma: 'ایا د جمعه لمونځ مو وکړ؟',
   },
 };

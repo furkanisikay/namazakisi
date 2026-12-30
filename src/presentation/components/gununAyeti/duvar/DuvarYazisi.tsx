@@ -1,5 +1,5 @@
 /**
- * Duvar kâğıdının YAZI bloğu: (Arapça) + meal + künye + atıf satırı. Ölçüler Android çizicisiyle
+ * Duvar kâğıdının YAZI bloğu: (Arapça) + meal + künye + atıf satırı + ("İkisi"nde bilgi). Ölçüler Android çizicisiyle
  * aynı (`YAZI_OLCULERI`, 412 tasarım genişliği) ve `yazi.olcek` ile çarpılır; yan pay mihrap
  * süsünde kemerin içine daralır. Künye ve meal kaynağı her görselde ZORUNLU (QuranEnc atıf şartı).
  *
@@ -17,6 +17,7 @@ import type { YaziHizasi, YaziTipi } from '../../../../core/icerik/duvarTasarimi
 import { useMetin } from '../../../hooks/useMetin';
 import { surumuKoru } from '../../metin/surumuKoru';
 import { sagdanSolaCiziliyor } from '../../common/yon';
+import { ArapcaMetin } from '../ArapcaMetin';
 import { ARAPCA_YAZI_TIPI } from '../AyetGorseli';
 
 /** Duvar kâğıdı yazı tipleri (OFL 1.1, `assets/fonts/OFL.txt`); yüklenmeyen sistem yazı tipine düşer. */
@@ -55,6 +56,8 @@ interface Props {
   carpan?: number;
   /** Sığmayınca Arapça düşürülür (`false`); verilmezse ayar. */
   arapca?: boolean;
+  /** Ayetin altında bilgisi de çizilsin mi (`ayet.ek`)? */
+  ek?: boolean;
   /** Anın durum yazısı ("Namazdasın"), ayetin hemen üstünde. */
   durum?: string | null;
   testID?: string;
@@ -93,17 +96,20 @@ export const DurumYazisi: React.FC<{ metin: string; ayar: DuvarKagidiAyari; geni
   );
 };
 
-export const DuvarYazisi: React.FC<Props> = ({ ayet, ayar, genislik, renk, yaziTipleri, onLayout, carpan = 1, arapca, durum, testID = 'duvar-yazi' }) => {
+export const DuvarYazisi: React.FC<Props> = ({ ayet, ayar, genislik, renk, yaziTipleri, onLayout, carpan = 1, arapca, ek = false, durum, testID = 'duvar-yazi' }) => {
   const m = useMetin().gununAyeti;
   const s = (genislik / YAZI_TASARIM_GENISLIGI) * ayar.yazi.olcek * carpan;
-  const arapcaGorunur = (arapca ?? ayar.arapca) || !ayet.meal;
+  const arapcaGorunur = ((arapca ?? ayar.arapca) || !ayet.meal) && !!ayet.ar;
   const rtl = sagdanSolaCiziliyor();
   const hiza = fizikselHiza(ayar.yazi.hiza, rtl);
   const arapcaHiza = ayar.yazi.hiza === 'orta' ? 'center' : fizikselHiza(ayar.yazi.hiza, true);
-  const kucukYildiz = ayar.sus.tur === 'yildiz' && !arapcaGorunur;
+  // "İkisi"nde yıldızın yeri bilgiye kalır (büyük saatin altında ikisi birden sığmıyor; native ile aynı).
+  const kucukYildiz = ayar.sus.tur === 'yildiz' && !arapcaGorunur && !(ek && ayet.ek);
   const atif = [ayet.mealKaynagi, arapcaGorunur ? m.arapcaKaynagi : null].filter(Boolean).join(' · ');
   const yildizBoyu = YAZI_OLCULERI.kucukYildiz * s;
   const yildizHizasi = kutuHizasi(hiza);
+  const atifBoyu =
+    YAZI_OLCULERI.atif * Math.max(YAZI_OLCULERI.atifEnAzOlcek, ayar.yazi.olcek) * Math.max(YAZI_OLCULERI.atifEnAzOlcek, carpan) * (genislik / YAZI_TASARIM_GENISLIGI);
   const mealBoyu = (arapcaGorunur ? YAZI_OLCULERI.mealArapcali : YAZI_OLCULERI.meal) * s;
 
   return (
@@ -123,19 +129,18 @@ export const DuvarYazisi: React.FC<Props> = ({ ayet, ayar, genislik, renk, yaziT
       ) : null}
       {arapcaGorunur ? (
         // rakamKoru: Tanzil metni birebir; metin kapısı (rakam, Urduca yazı tipi) dokunmaz.
-        <Text
+        <ArapcaMetin
           rakamKoru
           style={{
             fontFamily: yaziTipleri.arapca,
             fontSize: YAZI_OLCULERI.arapca * s,
             lineHeight: YAZI_OLCULERI.arapca * s * YAZI_OLCULERI.arapcaSatir,
             textAlign: arapcaHiza,
-            writingDirection: 'rtl',
             color: renk.metin,
           }}
         >
           {ayet.ar}
-        </Text>
+        </ArapcaMetin>
       ) : null}
       {ayet.meal ? (
         <Text
@@ -166,11 +171,7 @@ export const DuvarYazisi: React.FC<Props> = ({ ayet, ayar, genislik, renk, yaziT
       {atif ? (
         <Text
           style={{
-            fontSize:
-              YAZI_OLCULERI.atif *
-              Math.max(YAZI_OLCULERI.atifEnAzOlcek, ayar.yazi.olcek) *
-              Math.max(YAZI_OLCULERI.atifEnAzOlcek, carpan) *
-              (genislik / YAZI_TASARIM_GENISLIGI),
+            fontSize: atifBoyu,
             marginTop: YAZI_OLCULERI.atifUst * s,
             textAlign: hiza,
             color: renk.atif,
@@ -179,6 +180,24 @@ export const DuvarYazisi: React.FC<Props> = ({ ayet, ayar, genislik, renk, yaziT
         >
           {surumuKoru(atif, ayet.mealSurumu)}
         </Text>
+      ) : null}
+      {ek && ayet.ek ? (
+        <>
+          <Text
+            testID="duvar-ek"
+            style={{
+              fontFamily: yaziTipiAdi(ayar.yazi.tip, yaziTipleri),
+              fontSize: YAZI_OLCULERI.ek * s,
+              lineHeight: YAZI_OLCULERI.ek * s * YAZI_OLCULERI.mealSatir,
+              marginTop: YAZI_OLCULERI.ekUst * s,
+              textAlign: hiza,
+              color: renk.metin,
+            }}
+          >
+            {ayet.ek.cumle}
+          </Text>
+          <Text style={{ fontSize: atifBoyu, marginTop: YAZI_OLCULERI.atifUst * s, textAlign: hiza, color: renk.atif, opacity: renk.atifOpaklik }}>{ayet.ek.kunye}</Text>
+        </>
       ) : null}
     </View>
   );

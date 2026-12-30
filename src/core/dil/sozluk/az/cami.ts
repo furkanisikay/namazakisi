@@ -250,6 +250,7 @@ export const cami: Sozluk['cami'] = {
     modKapali: 'Məsciddə səssizə almaq üçün namaz rejimi açılmalıdır.',
     acin: 'Açın',
     camidesiniz: 'Məsciddəsiniz · {ad}',
+    camidesinizKisa: 'Məsciddəsiniz',
     camideDegilim: 'Məsciddə deyiləm',
     camideMisiniz: 'Məsciddəsiniz? · {ad}',
     hayirErisim: 'Xeyr, məsciddə deyiləm',
@@ -346,5 +347,14 @@ export const cami: Sozluk['cami'] = {
     hemenCalistir: 'Avtomatlaşdırmada "Run Immediately" seçin. Vaxt bildirişinə toxunduqda iPhone Namaz fokusuna keçir.',
     kisayollariAcin: 'Shortcuts tətbiqini açın',
     kisayollarAcilamadi: 'Shortcuts açılmadı. Tətbiq silinmiş ola bilər; App Store-dan quraşdıra bilərsiniz.',
+  },
+  /** iPhone camiden çıkış sorusu (Android `camigeofence_kildiniz_mi` ile aynı söz). */
+  kildinizMi: {
+    sabah: 'Sübh namazını qıldınızmı?',
+    ogle: 'Zöhr namazını qıldınızmı?',
+    ikindi: 'Əsr namazını qıldınızmı?',
+    aksam: 'Məğrib namazını qıldınızmı?',
+    yatsi: 'İşa namazını qıldınızmı?',
+    cuma: 'Cümə namazını qıldınızmı?',
   },
 };

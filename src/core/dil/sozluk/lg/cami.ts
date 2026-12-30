@@ -243,6 +243,7 @@ export const cami: Sozluk['cami'] = {
     modKapali: 'Engeri y’esswala erina okuba ku okusirisa essimu ku muzikiti.',
     acin: 'Teekako',
     camidesiniz: 'Oli ku muzikiti · {ad}',
+    camidesinizKisa: 'Oli ku muzikiti',
     camideDegilim: 'Siri ku muzikiti',
     camideMisiniz: 'Oli ku muzikiti? · {ad}',
     hayirErisim: 'Nedda, siri ku muzikiti',
@@ -339,5 +340,14 @@ export const cami: Sozluk['cami'] = {
     hemenCalistir: 'Londa Run Immediately mu automation. Bw’onyiga obubaka bw’ekiseera ky’esswala, iPhone yo ekyuka n’eyingira Focus y’Esswala.',
     kisayollariAcin: 'Ggulawo Shortcuts',
     kisayollarAcilamadi: 'Shortcuts tesobodde kugguka. App eyinza okuba nga yasangulwa; osobola okugiteeka okuva ku App Store.',
+  },
+  /** iPhone camiden çıkış sorusu (Android `camigeofence_kildiniz_mi` ile aynı söz). */
+  kildinizMi: {
+    sabah: 'Osaaze Subuhi?',
+    ogle: 'Osaaze Dhuhur?',
+    ikindi: 'Osaaze Aswiri?',
+    aksam: 'Osaaze Magaribi?',
+    yatsi: 'Osaaze Ishai?',
+    cuma: 'Osaaze Ejjuma?',
   },
 };

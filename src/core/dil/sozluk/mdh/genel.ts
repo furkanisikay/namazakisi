@@ -142,7 +142,6 @@ export const genel: Sozluk['genel'] = {
     NamazVakitleriAyarlari: 'Manga waktu nu sambayang',
     SaatVeWidgetAyarlari: 'Relo endu manga widget',
     GununAyeti: 'Ayat nu gay',
-    GununAyetiAyarlari: 'Widget endu wallpaper',
     Yardim: 'Tabang',
     Camilerim: 'Manga masjid ku',
     KonumAyarlari: 'Lokasyun',

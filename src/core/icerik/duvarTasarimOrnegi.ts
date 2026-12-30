@@ -109,7 +109,7 @@ function saatOrnegi() {
   const alanlar: (SaatAlani | null)[] = [null, [0.26, 0.64], [0.3, 0.5], [0.1, 0.7], [0.06, 0.3], [0.5, 0.82], [0.02, 0.62]];
   const platformlar: DuvarPlatformu[] = ['android', 'ios'];
   const bantlar = platformlar.flatMap((p) => alanlar.map((alan) => ({ platform: p, alan, beklenen: izinliBantlar(p, 'kilit', alan) })));
-  const kutular: (readonly [number, number, number, number] | null)[] = [null, [0.1, 0.66, 0.9, 0.82], [0.1, 0.1, 0.9, 0.24]];
+  const kutular: (readonly [number, number, number, number] | null)[] = [null, [0.1, 0.66, 0.9, 0.82], [0.1, 0.1, 0.9, 0.24], [0.1, 0.42, 0.9, 0.76]];
   const cisim: unknown[] = [];
   for (const g of DUVAR_GOKLERI) {
     const c = GOK_SAHNELERI[g].cisim;

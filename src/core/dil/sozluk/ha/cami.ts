@@ -243,6 +243,7 @@ export const cami: Sozluk['cami'] = {
     modKapali: 'Dole ne Yanayin salla ya kasance a kunne don sa wayar shiru a masallaci.',
     acin: 'Kunna',
     camidesiniz: 'Kuna masallaci · {ad}',
+    camidesinizKisa: 'Kuna masallaci',
     camideDegilim: 'Ba na masallaci',
     camideMisiniz: 'Kuna masallaci? · {ad}',
     hayirErisim: 'Aʼa, ba na masallaci',
@@ -339,5 +340,14 @@ export const cami: Sozluk['cami'] = {
     hemenCalistir: 'Ku zaɓi Run Immediately a cikin automation. Idan kuka taɓa sanarwar lokacin salla, iPhone ɗinku yana komawa Focus na Salla.',
     kisayollariAcin: 'Buɗe Shortcuts',
     kisayollarAcilamadi: 'Shortcuts bai buɗe ba. Wataƙila an share manhajar; kuna iya saka ta daga App Store.',
+  },
+  /** iPhone camiden çıkış sorusu (Android `camigeofence_kildiniz_mi` ile aynı söz). */
+  kildinizMi: {
+    sabah: 'Kun yi sallar Asuba?',
+    ogle: 'Kun yi sallar Azahar?',
+    ikindi: 'Kun yi sallar Laʼasar?',
+    aksam: 'Kun yi sallar Magariba?',
+    yatsi: 'Kun yi sallar Isha?',
+    cuma: 'Kun yi sallar Jumuʼa?',
   },
 };

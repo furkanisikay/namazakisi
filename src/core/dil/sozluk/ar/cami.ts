@@ -276,6 +276,7 @@ export const cami: Sozluk['cami'] = {
     modKapali: 'لكتم الهاتف في المسجد يلزم تفعيل وضع الصلاة.',
     acin: 'تفعيل',
     camidesiniz: 'أنت في المسجد · {ad}',
+    camidesinizKisa: 'أنت في المسجد',
     camideDegilim: 'لست في المسجد',
     camideMisiniz: 'هل أنت في المسجد؟ · {ad}',
     hayirErisim: 'لا، لست في المسجد',
@@ -372,5 +373,14 @@ export const cami: Sozluk['cami'] = {
     hemenCalistir: 'اختيار «التشغيل فورًا» في الأتمتة. وعند النقر على إشعار الوقت ينتقل iPhone إلى تركيز «الصلاة».',
     kisayollariAcin: 'فتح الاختصارات',
     kisayollarAcilamadi: 'تعذّر فتح الاختصارات. ربما حُذف التطبيق؛ ويمكن تثبيته من App Store.',
+  },
+  /** iPhone camiden çıkış sorusu (Android `camigeofence_kildiniz_mi` ile aynı söz). */
+  kildinizMi: {
+    sabah: 'هل أُدّيت صلاة الفجر؟',
+    ogle: 'هل أُدّيت صلاة الظهر؟',
+    ikindi: 'هل أُدّيت صلاة العصر؟',
+    aksam: 'هل أُدّيت صلاة المغرب؟',
+    yatsi: 'هل أُدّيت صلاة العشاء؟',
+    cuma: 'هل أُدّيت صلاة الجمعة؟',
   },
 };
