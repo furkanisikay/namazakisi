@@ -239,7 +239,7 @@ export const PaylasilabilirKutlama: React.FC<PaylasilabilirKutlamaProps> = ({ ku
                         fontSize: 22,
                         fontWeight: 'bold',
                         textAlign: 'center',
-                        marginBottom: 8,
+                        marginBottom: 20,
                         letterSpacing: 0.3,
                     }}
                 >
