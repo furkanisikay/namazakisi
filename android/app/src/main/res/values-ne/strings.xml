@@ -12,6 +12,11 @@
   <string name="widget_klasik_genis_aciklama">क्लासिक हरियो रूप: काउन्टडाउन र आजका नमाजका समय</string>
   <string name="widget_ayet_adi">आजको आयत</string>
   <string name="widget_ayet_aciklama">एउटा आयत र यसको अनुवाद, हरेक दिन फज्रमा नयाँ</string>
+  <string name="widget_bilgi_adi">के तपाईंलाई थाहा थियो?</string>
+  <string name="widget_bilgi_aciklama">जवाफ हेर्नुहोस्</string>
+  <string name="widget_bilgi_ornek">“Allahu akbar” को अर्थ के हो?</string>
+  <string name="widget_ikisi_adi">आयत · जानकारी</string>
+  <string name="widget_ikisi_aciklama">आजको आयत · के तपाईंलाई थाहा थियो?</string>
   <string name="widget_ayar_zemin_palet">एपको रङ (हल्का)</string>
   <string name="widget_ayar_ayet_icerik">वर्ग साइजमा देखाउनुहोस्</string>
   <string name="widget_ayar_ayet_icerik_meal">अनुवाद</string>

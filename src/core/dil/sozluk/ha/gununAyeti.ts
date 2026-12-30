@@ -29,6 +29,15 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     iosNot:
       'Widget yana canzawa da kansa. Don hoton bango ma ya canza a cikin rana, kuna iya ƙara wasu ayyukan atomatik a Shortcuts a lokutan da kuke so.',
   },
+  bilgi: {
+    baslik: 'Kun san wannan?',
+    neDemek: 'Me “{soz}” ke nufi?',
+    cevap: 'Duba amsar',
+    ayet: 'Aya',
+    bilgi: 'Ilimi',
+    ikisi: 'Duka biyun',
+    sirayla: 'Bi da bi',
+  },
   ayar: {
     widgetEkleyin: 'Ƙara widget a allon gidanku',
     widgetEkleyinAciklama: 'Ku danna ku riƙe wani wuri maras komai a allon gida, Widgets, Namaz Akışı, Ayar yau',
@@ -114,8 +123,7 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     yenilenir: 'Yana sabunta kansa ta atomatik',
     birKezKurulur: 'Sau ɗaya kawai ake saitawa',
     digerleri: 'Widget da ƙari',
-    widgetGorunur: 'Ana ganinsa ba tare da buɗe manhaja ba',
-    siklikBaslik: 'Sau nawa ayar take canzawa',
+    siklikBaslik: 'Sau nawa zai canza',
     saatBasi: 'Kowane awa',
     arayla: '{sure}',
     siradaki: 'Gaba: {an}',

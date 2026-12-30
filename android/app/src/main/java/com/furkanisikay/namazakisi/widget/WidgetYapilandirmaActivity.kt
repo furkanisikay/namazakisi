@@ -14,6 +14,7 @@ import android.widget.Switch
 import com.furkanisikay.namazakisi.R
 import com.furkanisikay.namazakisi.dildeBaglam
 import com.furkanisikay.namazakisi.cekirdek.AyetIcerigi
+import com.furkanisikay.namazakisi.cekirdek.AyetWidgetTuru
 import com.furkanisikay.namazakisi.cekirdek.SureGosterimi
 import com.furkanisikay.namazakisi.cekirdek.WidgetAyari
 import com.furkanisikay.namazakisi.cekirdek.WidgetZemini
@@ -59,12 +60,12 @@ class WidgetYapilandirmaActivity : AppCompatActivity() {
         }
         setContentView(R.layout.activity_widget_yapilandirma)
 
-        val ayetWidgeti = try {
-            AppWidgetManager.getInstance(this).getAppWidgetInfo(appWidgetId)?.provider?.className ==
-                GununAyetiWidget::class.java.name
+        val ayetTuru = try {
+            GununAyetiGuncelleyici.tur(AppWidgetManager.getInstance(this), appWidgetId)
         } catch (_: Exception) {
-            false
+            null
         }
+        val ayetWidgeti = ayetTuru != null
 
         val mevcut = WidgetVeriDeposu.ayar(this, appWidgetId)
         val zemin = findViewById<RadioGroup>(R.id.ayar_zemin)
@@ -81,8 +82,8 @@ class WidgetYapilandirmaActivity : AppCompatActivity() {
             }
             findViewById<View>(R.id.ayar_zemin_palet).visibility = View.VISIBLE
             // Mealsiz dilde (Arapça arayüz yalnız Kur'an metnini gösterir) "Meal / hat" seçimi
-            // anlamsız: widget zaten Arapça metni çizer, seçenek gizlenir. Yük yoksa gösterilir.
-            val mealVar = GununAyetiDeposu.yuk(this)?.plan?.any { it.meal != null } ?: true
+            // anlamsız: widget zaten Arapça metni çizer, seçenek gizlenir. Yük yoksa gösterilir. Yalnız bilgide ayet yok.
+            val mealVar = ayetTuru != AyetWidgetTuru.BILGI && GununAyetiDeposu.yuk(this)?.plan?.any { (it.kutuAyet ?: it).meal != null } != false
             val icerikGorunurlugu = if (mealVar) View.VISIBLE else View.GONE
             findViewById<View>(R.id.ayar_ayet_icerik_baslik).visibility = icerikGorunurlugu
             ayetIcerik.visibility = icerikGorunurlugu

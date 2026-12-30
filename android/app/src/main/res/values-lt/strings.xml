@@ -12,6 +12,11 @@
   <string name="widget_klasik_genis_aciklama">Klasikinė žalia išvaizda: atgalinė atskaita ir šiandienos maldų laikai</string>
   <string name="widget_ayet_adi">Dienos ajatas</string>
   <string name="widget_ayet_aciklama">Ajatas ir jo vertimas, atnaujinami kasdien Fajr metu</string>
+  <string name="widget_bilgi_adi">Ar žinojote?</string>
+  <string name="widget_bilgi_aciklama">Žiūrėti atsakymą</string>
+  <string name="widget_bilgi_ornek">Ką reiškia „Allahu akbar“?</string>
+  <string name="widget_ikisi_adi">Ajatas · Žinios</string>
+  <string name="widget_ikisi_aciklama">Dienos ajatas · Ar žinojote?</string>
   <string name="widget_ayar_zemin_palet">Programos spalva (šviesus tonas)</string>
   <string name="widget_ayar_ayet_icerik">Kvadratiniame dydyje rodyti</string>
   <string name="widget_ayar_ayet_icerik_meal">Vertimą</string>

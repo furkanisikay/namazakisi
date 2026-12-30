@@ -30,6 +30,15 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     iosNot:
       'كىچىك قورال ئۆزى ئالمىشىدۇ. تام قەغىزىمۇ كۈن بويى ئالماشسۇن دېسىڭىز، تېزلەتمىلەرگە خالىغان ۋاقىتلاردا قوشۇمچە ئاپتوماتلاشتۇرۇش قوشالايسىز.',
   },
+  bilgi: {
+    baslik: 'بۇنى بىلەمسىز؟',
+    neDemek: '«{soz}» نېمە دېگەن سۆز؟',
+    cevap: 'جاۋابىنى كۆرۈڭ',
+    ayet: 'ئايەت',
+    bilgi: 'بىلىم',
+    ikisi: 'ئىككىلىسى',
+    sirayla: 'نۆۋەت بىلەن',
+  },
   ayar: {
     widgetEkleyin: 'باش ئېكرانغا كىچىك قورال قوشۇڭ',
     widgetEkleyinAciklama: 'باش ئېكراندىكى بوش يەرنى ئۇزۇن بېسىڭ، كىچىك قوراللار، Namaz Akışı، كۈننىڭ ئايىتى',
@@ -115,8 +124,7 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     yenilenir: 'ئاپتوماتىك ئالماشسۇن',
     birKezKurulur: 'تېزلەتمىلەرنى ئېچىڭ',
     digerleri: 'كىچىك قورال · قەيەردە',
-    widgetGorunur: 'كۈننىڭ ئايىتى',
-    siklikBaslik: 'ئايەت قانچە ۋاقىتتا ئالماشسۇن',
+    siklikBaslik: 'قانچە ۋاقىتتا ئالماشسۇن',
     saatBasi: '1 سائەت',
     arayla: '{sure}',
     siradaki: 'كېيىنكى: {an}',

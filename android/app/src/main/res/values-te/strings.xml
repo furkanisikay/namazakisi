@@ -12,6 +12,11 @@
   <string name="widget_klasik_genis_aciklama">క్లాసిక్ ఆకుపచ్చ రూపం: కౌంట్‌డౌన్, ఈ రోజు నమాజ్ సమయాలు</string>
   <string name="widget_ayet_adi">ఈ రోజు ఆయత్</string>
   <string name="widget_ayet_aciklama">ప్రతిరోజూ ఫజ్ర్‌లో కొత్తగా వచ్చే ఒక ఆయత్, దాని అనువాదం</string>
+  <string name="widget_bilgi_adi">ఇది మీకు తెలుసా?</string>
+  <string name="widget_bilgi_aciklama">జవాబు చూడండి</string>
+  <string name="widget_bilgi_ornek">“Allahu akbar” అంటే ఏమిటి?</string>
+  <string name="widget_ikisi_adi">ఆయత్ · సమాచారం</string>
+  <string name="widget_ikisi_aciklama">ఈ రోజు ఆయత్ · ఇది మీకు తెలుసా?</string>
   <string name="widget_ayar_zemin_palet">యాప్ రంగు (లేత ఛాయ)</string>
   <string name="widget_ayar_ayet_icerik">చతురస్ర పరిమాణంలో, చూపండి</string>
   <string name="widget_ayar_ayet_icerik_meal">అనువాదం</string>

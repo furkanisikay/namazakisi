@@ -12,6 +12,11 @@
   <string name="widget_klasik_genis_aciklama">រូបរាងបៃតងបុរាណ៖ ការរាប់ថយក្រោយ និងពេលសឡាតថ្ងៃនេះ</string>
   <string name="widget_ayet_adi">អាយ៉ាត់ប្រចាំថ្ងៃ</string>
   <string name="widget_ayet_aciklama">អាយ៉ាត់មួយ និងការបកប្រែរបស់វា ធ្វើឲ្យថ្មីរាល់ថ្ងៃនៅពេលស៊ូពុស</string>
+  <string name="widget_bilgi_adi">តើអ្នកដឹងទេ?</string>
+  <string name="widget_bilgi_aciklama">មើលចម្លើយ</string>
+  <string name="widget_bilgi_ornek">«Allahu akbar» មានន័យដូចម្ដេច?</string>
+  <string name="widget_ikisi_adi">អាយ៉ាត់ · ចំណេះដឹង</string>
+  <string name="widget_ikisi_aciklama">អាយ៉ាត់ប្រចាំថ្ងៃ · តើអ្នកដឹងទេ?</string>
   <string name="widget_ayar_zemin_palet">ពណ៌កម្មវិធី (ពណ៌ស្រាល)</string>
   <string name="widget_ayar_ayet_icerik">នៅទំហំការ៉េ បង្ហាញ</string>
   <string name="widget_ayar_ayet_icerik_meal">ការបកប្រែ</string>

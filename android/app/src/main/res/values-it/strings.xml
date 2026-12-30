@@ -12,6 +12,11 @@
   <string name="widget_klasik_genis_aciklama">Aspetto verde classico: conto alla rovescia e orari di oggi</string>
   <string name="widget_ayet_adi">Versetto del giorno</string>
   <string name="widget_ayet_aciklama">Un versetto e la sua traduzione, rinnovati ogni giorno al Fajr</string>
+  <string name="widget_bilgi_adi">Lo sapeva?</string>
+  <string name="widget_bilgi_aciklama">Vedere la risposta</string>
+  <string name="widget_bilgi_ornek">Che cosa significa «Allahu akbar»?</string>
+  <string name="widget_ikisi_adi">Versetto · Curiosità</string>
+  <string name="widget_ikisi_aciklama">Versetto del giorno · Lo sapeva?</string>
   <string name="widget_ayar_zemin_palet">Colore dell’app (tono chiaro)</string>
   <string name="widget_ayar_ayet_icerik">Nel formato quadrato, mostrare</string>
   <string name="widget_ayar_ayet_icerik_meal">Traduzione</string>

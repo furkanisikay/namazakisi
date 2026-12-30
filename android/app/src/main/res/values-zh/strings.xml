@@ -12,6 +12,11 @@
   <string name="widget_klasik_genis_aciklama">经典绿色外观: 倒计时和今天的礼拜时间</string>
   <string name="widget_ayet_adi">每日经文</string>
   <string name="widget_ayet_aciklama">一节经文及其译文，每天晨礼时更新</string>
+  <string name="widget_bilgi_adi">您知道吗？</string>
+  <string name="widget_bilgi_aciklama">查看答案</string>
+  <string name="widget_bilgi_ornek">“Allahu akbar”是什么意思？</string>
+  <string name="widget_ikisi_adi">经文 · 知识</string>
+  <string name="widget_ikisi_aciklama">每日经文 · 您知道吗？</string>
   <string name="widget_ayar_zemin_palet">应用颜色（浅色调）</string>
   <string name="widget_ayar_ayet_icerik">方形尺寸时显示</string>
   <string name="widget_ayar_ayet_icerik_meal">译文</string>

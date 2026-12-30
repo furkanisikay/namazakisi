@@ -30,6 +30,15 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     iosNot:
       'විජට්ටුව ඉබේම වෙනස් වේ. දවස තුළ බිතුපතද වෙනස් වීමට, ඔබ කැමති වේලාවන්ට Shortcuts හි තවත් ස්වයංක්‍රීයකරණ එක් කළ හැකිය.',
   },
+  bilgi: {
+    baslik: 'ඔබ මෙය දැන සිටියාද?',
+    neDemek: '“{soz}” යන්නෙහි තේරුම කුමක්ද?',
+    cevap: 'පිළිතුර බලන්න',
+    ayet: 'ආයතය',
+    bilgi: 'දැනුම',
+    ikisi: 'දෙකම',
+    sirayla: 'මාරුවෙන් මාරුවට',
+  },
   ayar: {
     widgetEkleyin: 'ඔබගේ මුල් තිරයට විජට් එකක් එක් කරන්න',
     widgetEkleyinAciklama: 'ඔබගේ මුල් තිරයේ හිස් තැනක් දිගු ඔබන්න, විජට්, Namaz Akışı, දවසේ ආයතය',
@@ -114,8 +123,7 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     yenilenir: 'ස්වයංක්‍රීයව වෙනස් වන්න',
     birKezKurulur: 'Shortcuts විවෘත කරන්න',
     digerleri: 'විජට් · කොතැනද',
-    widgetGorunur: 'දවසේ ආයතය',
-    siklikBaslik: 'ආයතය වෙනස් වන වාර ගණන',
+    siklikBaslik: 'වෙනස් වන වාර ගණන',
     saatBasi: '1 පැය',
     arayla: '{sure}',
     siradaki: 'ඊළඟ: {an}',

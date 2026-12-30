@@ -12,6 +12,11 @@
   <string name="widget_klasik_genis_aciklama">Ìrísí ewé àtijọ́: ìkàsẹ̀yìn àti àwọn àkókò ìrun òní</string>
   <string name="widget_ayet_adi">Āyah ti òní</string>
   <string name="widget_ayet_aciklama">Āyah kan àti ìtumọ̀ rẹ̀, tí a ń tún ṣe lójoojúmọ́ ní Subh</string>
+  <string name="widget_bilgi_adi">Ṣé ẹ mọ̀ èyí?</string>
+  <string name="widget_bilgi_aciklama">Wo ìdáhùn</string>
+  <string name="widget_bilgi_ornek">Kí ni ìtumọ̀ “Allahu akbar”?</string>
+  <string name="widget_ikisi_adi">Āyah · Ìmọ̀</string>
+  <string name="widget_ikisi_aciklama">Āyah ti òní · Ṣé ẹ mọ̀ èyí?</string>
   <string name="widget_ayar_zemin_palet">Àwọ̀ ìṣàfilọ́lẹ̀ (àwọ̀ ìmọ́lẹ̀)</string>
   <string name="widget_ayar_ayet_icerik">Ní ìwọ̀n onígun mẹ́rin, fi hàn</string>
   <string name="widget_ayar_ayet_icerik_meal">Ìtumọ̀</string>

@@ -12,6 +12,11 @@
   <string name="widget_klasik_genis_aciklama">Endrika maitso klasika: fanisana mihemotra sy ny fotoanan\'ny soalat anio</string>
   <string name="widget_ayet_adi">Andininy anio</string>
   <string name="widget_ayet_aciklama">Andininy iray sy ny dikan-teniny, havaozina isan\'andro amin\'ny Fajr</string>
+  <string name="widget_bilgi_adi">Fantatrao ve izany?</string>
+  <string name="widget_bilgi_aciklama">Hijery ny valiny</string>
+  <string name="widget_bilgi_ornek">Inona no dikan’ny « Allahu akbar »?</string>
+  <string name="widget_ikisi_adi">Andininy · Fahalalana</string>
+  <string name="widget_ikisi_aciklama">Andininy anio · Fantatrao ve izany?</string>
   <string name="widget_ayar_zemin_palet">Loko ny fampiharana (loko mazava)</string>
   <string name="widget_ayar_ayet_icerik">Amin\'ny habe efajoro, asehoy</string>
   <string name="widget_ayar_ayet_icerik_meal">Dikan-teny</string>

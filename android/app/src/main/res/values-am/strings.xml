@@ -12,6 +12,11 @@
   <string name="widget_klasik_genis_aciklama">ክላሲክ አረንጓዴ ገጽታ፦ ቆጠራ እና የዛሬ የሶላት ሰዓቶች</string>
   <string name="widget_ayet_adi">የዕለቱ አንቀጽ</string>
   <string name="widget_ayet_aciklama">አንቀጽ እና ትርጉሙ፣ በየቀኑ በፈጅር ይታደሳል</string>
+  <string name="widget_bilgi_adi">ይህን ያውቁ ነበር?</string>
+  <string name="widget_bilgi_aciklama">መልሱን ይመልከቱ</string>
+  <string name="widget_bilgi_ornek">“Allahu akbar” ምን ማለት ነው?</string>
+  <string name="widget_ikisi_adi">አንቀጽ · ዕውቀት</string>
+  <string name="widget_ikisi_aciklama">የዕለቱ አንቀጽ · ይህን ያውቁ ነበር?</string>
   <string name="widget_ayar_zemin_palet">የመተግበሪያ ቀለም (ፈዛዛ)</string>
   <string name="widget_ayar_ayet_icerik">በካሬ መጠን የሚታየው</string>
   <string name="widget_ayar_ayet_icerik_meal">ትርጉም</string>

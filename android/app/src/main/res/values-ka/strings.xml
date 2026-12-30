@@ -12,6 +12,11 @@
   <string name="widget_klasik_genis_aciklama">კლასიკური მწვანე იერი: უკუთვლა და დღის ლოცვის დროები</string>
   <string name="widget_ayet_adi">დღის აიათი</string>
   <string name="widget_ayet_aciklama">აიათი და მისი თარგმანი, ახლდება ყოველდღე ფაჯრზე</string>
+  <string name="widget_bilgi_adi">იცოდით ეს?</string>
+  <string name="widget_bilgi_aciklama">პასუხის ნახვა</string>
+  <string name="widget_bilgi_ornek">რას ნიშნავს „Allahu akbar“?</string>
+  <string name="widget_ikisi_adi">აიათი · ცოდნა</string>
+  <string name="widget_ikisi_aciklama">დღის აიათი · იცოდით ეს?</string>
   <string name="widget_ayar_zemin_palet">აპის ფერი (ღია ტონი)</string>
   <string name="widget_ayar_ayet_icerik">კვადრატულ ზომაზე ჩვენება</string>
   <string name="widget_ayar_ayet_icerik_meal">თარგმანი</string>

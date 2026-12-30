@@ -20,7 +20,7 @@ appId: com.furkanisikay.namazakisi
       id: "gunun-ayeti-widget-ekle"
     timeout: 10000
 - tapOn:
-    id: "gunun-ayeti-widget-ekle"
+    id: "gunun-ayeti-widget-ayet"
 - waitForAnimationToEnd:
     timeout: 4000
 - takeScreenshot: ozk/63-gunun-ayeti-widget-ekle

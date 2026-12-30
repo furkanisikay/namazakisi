@@ -2,7 +2,7 @@
 import { bicim, sayili } from '../../../../core/dil/aktifDil';
 import type { Sozluk } from '../../../../core/dil/sozluk/tr';
 import { saatMetni } from '../../../../core/anaEkran/vakitAraligi';
-import { isoGun, type AyetDilimi, type AyetSikligi } from '../../../../core/icerik/gununAyeti';
+import { isoGun, type AyetDilimi, type AyetSikligi, type GunlukIcerik } from '../../../../core/icerik/gununAyeti';
 import type { GosterilenAyet } from '../duvar/useBugununAyeti';
 
 /** Kaydırıcının sırası: seyrekten sıka. */
@@ -17,6 +17,8 @@ export const siklikEtiketi = (siklik: AyetSikligi, s: Sozluk): string => {
 
 const vakitEtiketi = (sira: number, s: Sozluk): string =>
   [s.vakit.imsakVakti, s.vakit.adlar.ogle, s.vakit.adlar.ikindi, s.vakit.adlar.aksam, s.vakit.adlar.yatsi][sira];
+
+export const icerikEtiketi = (icerik: GunlukIcerik, s: Sozluk): string => s.gununAyeti.bilgi[icerik];
 
 export const siradakiEtiketi = (d: AyetDilimi, s: Sozluk): string => {
   const saat = saatMetni(new Date(d.baslangicMs));

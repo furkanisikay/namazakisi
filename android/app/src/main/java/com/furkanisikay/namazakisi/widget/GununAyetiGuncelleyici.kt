@@ -8,6 +8,7 @@ import android.content.Context
 import android.content.Intent
 import android.os.Build
 import android.util.Log
+import com.furkanisikay.namazakisi.cekirdek.AyetWidgetTuru
 import com.furkanisikay.namazakisi.cekirdek.GununAyetiKurallari
 import com.furkanisikay.namazakisi.cekirdek.GununAyetiYuku
 import com.furkanisikay.namazakisi.cekirdek.SinirAlarmi
@@ -42,12 +43,22 @@ object GununAyetiGuncelleyici {
     /** Tam alarm izni yokken pencere (API 31+'da sistem ≥10 dk'ya genişletir, `SinirAlarmi`). */
     private const val PENCERE_MS = 5_000L
 
-    /** Ayet widget sağlayıcıları — TEK liste. */
-    val SAGLAYICILAR = listOf(GununAyetiWidget::class.java)
+    /** Ayet widget sağlayıcıları ve gösterdikleri — TEK liste. */
+    private val SAGLAYICILAR = mapOf(
+        GununAyetiWidget::class.java to AyetWidgetTuru.AYET,
+        GununBilgisiWidget::class.java to AyetWidgetTuru.BILGI,
+        AyetVeBilgiWidget::class.java to AyetWidgetTuru.IKISI,
+    )
+
+    /** Widget örneğinin türü; bu aileden değilse `null`. */
+    fun tur(yonetici: AppWidgetManager, appWidgetId: Int): AyetWidgetTuru? {
+        val ad = yonetici.getAppWidgetInfo(appWidgetId)?.provider?.className ?: return null
+        return SAGLAYICILAR.entries.firstOrNull { it.key.name == ad }?.value
+    }
 
     fun widgetSayisi(context: Context): Int = try {
         val yonetici = AppWidgetManager.getInstance(context)
-        SAGLAYICILAR.sumOf { yonetici.getAppWidgetIds(ComponentName(context, it)).size }
+        SAGLAYICILAR.keys.sumOf { yonetici.getAppWidgetIds(ComponentName(context, it)).size }
     } catch (_: Exception) {
         0
     }
@@ -60,10 +71,10 @@ object GununAyetiGuncelleyici {
             val yuk = GununAyetiDeposu.yuk(uygulama)
             val simdi = System.currentTimeMillis()
             var widgetVar = false
-            for (sinif in SAGLAYICILAR) {
+            for ((sinif, tur) in SAGLAYICILAR) {
                 for (id in yonetici.getAppWidgetIds(ComponentName(uygulama, sinif))) {
                     widgetVar = true
-                    guncelle(uygulama, yonetici, id, yuk, simdi)
+                    guncelle(uygulama, yonetici, id, tur, yuk, simdi)
                 }
             }
             val duvarAcik = yuk?.duvar?.acik == true
@@ -81,11 +92,12 @@ object GununAyetiGuncelleyici {
         context: Context,
         yonetici: AppWidgetManager,
         appWidgetId: Int,
+        tur: AyetWidgetTuru,
         yuk: GununAyetiYuku? = GununAyetiDeposu.yuk(context),
         simdiMs: Long = System.currentTimeMillis(),
     ) {
         try {
-            yonetici.updateAppWidget(appWidgetId, GununAyetiCizici.gorunum(context, yonetici, appWidgetId, yuk, simdiMs))
+            yonetici.updateAppWidget(appWidgetId, GununAyetiCizici.gorunum(context, yonetici, appWidgetId, tur, yuk, simdiMs))
         } catch (e: Throwable) {
             Log.e(TAG, "Ayet widget'i cizilemedi: id=$appWidgetId", e)
         }

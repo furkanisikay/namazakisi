@@ -30,6 +30,15 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     iosNot:
       'ವಿಜೆಟ್ ತಾನಾಗಿಯೇ ಬದಲಾಗುತ್ತದೆ. ದಿನದಲ್ಲಿ ವಾಲ್‌ಪೇಪರ್ ಕೂಡ ಬದಲಾಗಲು, ಶಾರ್ಟ್‌ಕಟ್‌ಗಳಲ್ಲಿ ನಿಮಗೆ ಬೇಕಾದ ಸಮಯಗಳಿಗೆ ಇನ್ನಷ್ಟು ಸ್ವಯಂಚಾಲನೆಗಳನ್ನು ಸೇರಿಸಬಹುದು.',
   },
+  bilgi: {
+    baslik: 'ಇದು ನಿಮಗೆ ತಿಳಿದಿತ್ತೇ?',
+    neDemek: '“{soz}” ಅರ್ಥವೇನು?',
+    cevap: 'ಉತ್ತರ ನೋಡಿ',
+    ayet: 'ಆಯತ್',
+    bilgi: 'ಮಾಹಿತಿ',
+    ikisi: 'ಎರಡೂ',
+    sirayla: 'ಸರದಿಯಂತೆ',
+  },
   ayar: {
     widgetEkleyin: 'ಹೋಮ್ ಸ್ಕ್ರೀನ್‌ಗೆ ವಿಜೆಟ್ ಸೇರಿಸಿ',
     widgetEkleyinAciklama: 'ಹೋಮ್ ಸ್ಕ್ರೀನ್‌ನ ಖಾಲಿ ಜಾಗದಲ್ಲಿ ದೀರ್ಘವಾಗಿ ಒತ್ತಿರಿ, ವಿಜೆಟ್‌ಗಳು, Namaz Akışı, ದಿನದ ವಚನ',
@@ -115,8 +124,7 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     yenilenir: 'ತಾನಾಗಿಯೇ ಬದಲಾಗಲಿ',
     birKezKurulur: 'ಶಾರ್ಟ್‌ಕಟ್‌ಗಳನ್ನು ತೆರೆಯಿರಿ',
     digerleri: 'ವಿಜೆಟ್ · ಎಲ್ಲಿ',
-    widgetGorunur: 'ದಿನದ ವಚನ',
-    siklikBaslik: 'ಆಯತ್ ಎಷ್ಟು ಬಾರಿ ಬದಲಾಗಬೇಕು',
+    siklikBaslik: 'ಎಷ್ಟು ಬಾರಿ ಬದಲಾಗಬೇಕು',
     saatBasi: '1 ಗಂಟೆ',
     arayla: '{sure}',
     siradaki: 'ಮುಂದೆ: {an}',

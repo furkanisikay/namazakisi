@@ -12,6 +12,11 @@
   <string name="widget_klasik_genis_aciklama">Yaşıl klassik görünüş: geri sayım və günün vaxtları</string>
   <string name="widget_ayet_adi">Günün ayəsi</string>
   <string name="widget_ayet_aciklama">Hər gün sübhdə yenilənən bir ayə və onun tərcüməsi</string>
+  <string name="widget_bilgi_adi">Bunu bilirdinizmi?</string>
+  <string name="widget_bilgi_aciklama">Cavaba baxın</string>
+  <string name="widget_bilgi_ornek">“Allahu akbar” nə deməkdir?</string>
+  <string name="widget_ikisi_adi">Ayə · Bilgi</string>
+  <string name="widget_ikisi_aciklama">Günün ayəsi · Bunu bilirdinizmi?</string>
   <string name="widget_ayar_zemin_palet">Tətbiqin rəngi (açıq ton)</string>
   <string name="widget_ayar_ayet_icerik">Kvadrat ölçüdə göstərilsin</string>
   <string name="widget_ayar_ayet_icerik_meal">Tərcümə</string>

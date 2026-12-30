@@ -12,6 +12,11 @@
   <string name="widget_klasik_genis_aciklama">Classic green look: countdown and today\'s prayer times</string>
   <string name="widget_ayet_adi">Verse of the day</string>
   <string name="widget_ayet_aciklama">A verse and its translation, renewed every day at Fajr</string>
+  <string name="widget_bilgi_adi">Did you know?</string>
+  <string name="widget_bilgi_aciklama">A new question every day; tap to see the answer</string>
+  <string name="widget_bilgi_ornek">What does “Allahu akbar” mean?</string>
+  <string name="widget_ikisi_adi">Verse and fact</string>
+  <string name="widget_ikisi_aciklama">A verse every day with a short question below it</string>
   <string name="widget_ayar_zemin_palet">App color (light tone)</string>
   <string name="widget_ayar_ayet_icerik">At square size, show</string>
   <string name="widget_ayar_ayet_icerik_meal">Translation</string>

@@ -12,6 +12,11 @@
   <string name="widget_klasik_genis_aciklama">Giao diện xanh cổ điển: đếm ngược và giờ Salah hôm nay</string>
   <string name="widget_ayet_adi">Câu Kinh hôm nay</string>
   <string name="widget_ayet_aciklama">Một câu Kinh kèm bản dịch, đổi mới mỗi ngày vào giờ Fajr</string>
+  <string name="widget_bilgi_adi">Bạn có biết?</string>
+  <string name="widget_bilgi_aciklama">Xem câu trả lời</string>
+  <string name="widget_bilgi_ornek">“Allahu akbar” nghĩa là gì?</string>
+  <string name="widget_ikisi_adi">Câu Kinh · Kiến thức</string>
+  <string name="widget_ikisi_aciklama">Câu Kinh hôm nay · Bạn có biết?</string>
   <string name="widget_ayar_zemin_palet">Màu ứng dụng (tông sáng)</string>
   <string name="widget_ayar_ayet_icerik">Ở kích thước vuông, hiển thị</string>
   <string name="widget_ayar_ayet_icerik_meal">Bản dịch</string>

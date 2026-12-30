@@ -29,6 +29,15 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     iosNot:
       'Widget ebongwanaka yango moko. Mpo wallpaper mpe ebongwana na kati ya mokɔlɔ, bokoki kobakisa automation mosusu na Shortcuts na bangonga oyo bolingi.',
   },
+  bilgi: {
+    baslik: 'Oyebaki yango?',
+    neDemek: '“{soz}” elimboli nini?',
+    cevap: 'Kotala eyano',
+    ayet: 'Molɔngɔ',
+    bilgi: 'Boyebi',
+    ikisi: 'Nyɔnsɔ mibale',
+    sirayla: 'Na molɔngɔ moko moko',
+  },
   ayar: {
     widgetEkleyin: 'Bobakisa widget na ekran ya liboso',
     widgetEkleyinAciklama: 'Bofina ntango molai na esika ezangi elɔkɔ na ekran ya liboso, Widgets, Namaz Akışı, Molɔngɔ ya mokɔlɔ',
@@ -114,8 +123,7 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     yenilenir: 'Ekomisami sika yango moko',
     birKezKurulur: 'Otyaka yango kaka mbala moko',
     digerleri: 'Widget mpe makambo mosusu',
-    widgetGorunur: 'Emonani kozanga kofungola application',
-    siklikBaslik: 'Mbala boni molɔngɔ ebongwanaka',
+    siklikBaslik: 'Mbala boni ebongwanaka',
     saatBasi: 'Ngonga nyonso',
     arayla: '{sure}',
     siradaki: 'Oyo elandi: {an}',

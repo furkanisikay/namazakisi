@@ -12,6 +12,11 @@
   <string name="widget_klasik_genis_aciklama">Mwonekano wa kijani wa kawaida: muda uliobaki na nyakati za Swala za leo</string>
   <string name="widget_ayet_adi">Aya ya siku</string>
   <string name="widget_ayet_aciklama">Aya na tafsiri yake, inayobadilika kila siku wakati wa Alfajiri</string>
+  <string name="widget_bilgi_adi">Je, ulijua hili?</string>
+  <string name="widget_bilgi_aciklama">Angalia jibu</string>
+  <string name="widget_bilgi_ornek">“Allahu akbar” ina maana gani?</string>
+  <string name="widget_ikisi_adi">Aya · Maarifa</string>
+  <string name="widget_ikisi_aciklama">Aya ya siku · Je, ulijua hili?</string>
   <string name="widget_ayar_zemin_palet">Rangi ya programu (toni nyepesi)</string>
   <string name="widget_ayar_ayet_icerik">Kwa ukubwa wa mraba, onyesha</string>
   <string name="widget_ayar_ayet_icerik_meal">Tafsiri</string>
