@@ -54,6 +54,7 @@ object CamiDurumu {
         CamiGunluk.ekle(ctx, "camide", mapOf("yer" to yer.ad, "vakit" to karar.vakit, "mod" to modSonucu))
         CamiBildirimleri.camidesiniz(ctx, c, ayarlar.sessiz)
         CamiOtomasyonYayini.yay(ctx, c)
+        HutbeTelefonu.kur(ctx)
         CamiOlaylari.yay("camide")
     }
 
@@ -64,6 +65,7 @@ object CamiDurumu {
         val ayarlar = CamiDepo.ayarlar(ctx)
         CamiDepo.camideYaz(ctx, null, false)
         PlanliAlarm.iptal(ctx, ustSureIntent(ctx))
+        HutbeTelefonu.kur(ctx)
         NamazModu.kapat(ctx, KAYNAK)
         CamiBildirimleri.kapat(ctx, CamiBildirimleri.ID_CAMIDE)
         CamiOtomasyonYayini.yay(ctx, null)
@@ -91,6 +93,7 @@ object CamiDurumu {
         if (c != null) {
             if (c.bitisMs <= System.currentTimeMillis()) bitir(ctx, "sure") else PlanliAlarm.kur(ctx, c.bitisMs, ustSureIntent(ctx))
         }
+        HutbeTelefonu.kur(ctx)
         NamazModu.suresiGecenleriTemizle(ctx)
     }
 

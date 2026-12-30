@@ -207,6 +207,11 @@ export function geceSorusuKarti(): BildirimKarti {
   return { ust: metin().vakit.adlar.yatsi, buyuk: metin().bildirim.geceSorusu.baslik, gok: 'yatsi' };
 }
 
+/** Hutbenin haftalık sorusu; üst satırda hutbenin konusu. */
+export function hutbeSorusuKarti(konu: string, soru: string): BildirimKarti {
+  return { ust: konu, buyuk: metin().hutbe.soru, cumle: soru, gok: 'yesil', sekil: 'cami' };
+}
+
 /** Koçun önerisi; üst satırda ilgili vakit ve (vakit sürüyorsa) saati yazar. */
 export function kocKarti(o: { baslik: string; govde: string; vakit: VakitAdi | 'kusluk'; an?: number }): BildirimKarti {
   const kuslukMu = o.vakit === 'kusluk';

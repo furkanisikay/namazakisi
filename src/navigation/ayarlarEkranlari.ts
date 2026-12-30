@@ -9,7 +9,6 @@
  * `src/core/ayarlar/aramaIndeksi.ts` de her kaydın `sayfa` alanı için bu
  * tipi `import type` ile kullanır (runtime bağ kurmaz, `src/core/` saf kalır).
  */
-import type { DuvarHazirAdi } from '../core/icerik/duvarCizimi';
 import type { NamazId } from '../core/rehber/namazlar';
 export const AYARLAR_EKRANLARI = [
   'AyarlarAna',
@@ -27,11 +26,13 @@ export const AYARLAR_EKRANLARI = [
   'SaatVeWidgetAyarlari',
   // Günün ayeti (#380 widget, #381 duvar kâğıdı): sayfa widget'tan da açılır (`namazakisi://gunun-ayeti`)
   'GununAyeti',
-  'GununAyetiAyarlari',
   // Ayeti seçilen arka planla hikâye görseli olarak paylaşma
   'AyetPaylas',
   // Duvar kâğıdı görünümü düzenleyicisi (tam ekran, kendi üst çubuğu)
   'DuvarDuzenleyici',
+  // Cuma hutbesi: özü (kendi üst çubuğu) ve tam metni; cuma hatırlatmasından da açılır (`useHutbeIstegi`)
+  'CumaHutbesi',
+  'HutbeMetni',
   // 3B namaz rehberi (yalnız Türkçe arayüzde satırı görünür)
   'NamazRehberi',
   'Yardim',
@@ -88,8 +89,10 @@ export type AyarlarStackParamList = Record<AyarlarEkranAdi, OrtakAyarParametrele
   TelevizyonAyarlari: (OrtakAyarParametreleri & TvDerinParametreleri) | undefined;
   /** `namaz`: rehber sıradaki yerine bu namazla açılır. */
   NamazRehberi: (OrtakAyarParametreleri & { anaEkrandan?: boolean; namaz?: NamazId }) | undefined;
+  /** `tarih`: hutbenin cuması (YYYY-MM-DD); yoksa telefondaki son hutbe. */
+  CumaHutbesi: (OrtakAyarParametreleri & { tarih?: string }) | undefined;
+  /** `vurgu`: özdeki sözün sırası; metin ona kaydırılır. */
+  HutbeMetni: OrtakAyarParametreleri & { tarih: string; vurgu?: number };
   /** `ayetRef`: paylaşılacak ayet ("62:9"); yoksa şu anki ayet. */
   AyetPaylas: (OrtakAyarParametreleri & { ayetRef?: string }) | undefined;
-  /** `hazir`: ayar sayfasındaki hazır görünüm (düzenleyici açılınca bir kez uygulanır). */
-  DuvarDuzenleyici: (OrtakAyarParametreleri & { hazir?: DuvarHazirAdi }) | undefined;
 };

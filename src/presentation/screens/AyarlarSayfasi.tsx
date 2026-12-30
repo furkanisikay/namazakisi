@@ -44,6 +44,7 @@ import { MEZHEP_ADLARI } from '../../core/seferilik/seferilikAyarlari';
 import { konumMetniHesapla } from '../../core/ayarlar/konumMetni';
 import { useAppSelector } from '../store/hooks';
 import { KonumYenileButonu } from '../components/common/KonumYenileButonu';
+import { AyetKarti } from '../components/gununAyeti/ekran/AyetKarti';
 import { YeniOzellikKarti } from '../components/YeniOzellikKarti';
 import { AyarGrubu } from './Ayarlar/AyarGrubu';
 import { AyarSatiri } from './Ayarlar/AyarSatiri';
@@ -96,7 +97,7 @@ const CIHAZ_SAYFALARI: readonly AyarlarEkranAdi[] = [
   'OtomasyonRehberi',
   'KildimUygulamalari',
 ];
-const GUNUN_AYETI_SAYFALARI: readonly AyarlarEkranAdi[] = ['GununAyeti', 'GununAyetiAyarlari'];
+const GUNUN_AYETI_SAYFALARI: readonly AyarlarEkranAdi[] = ['GununAyeti'];
 const YARDIM_SAYFALARI: readonly AyarlarEkranAdi[] = ['Yardim', 'TaniGeriBildirim', 'Hakkinda'];
 
 export const AyarlarSayfasi: React.FC = () => {
@@ -311,6 +312,12 @@ export const AyarlarSayfasi: React.FC = () => {
                 pilUyarisiGosteriliyor={sorunlar.some((x) => x.id === 'pilKisiti' || x.id === 'arkaPlanKisiti')}
               />
 
+              <AyetKarti
+                yeni={grupOkunmamisMi(GUNUN_AYETI_SAYFALARI)}
+                secili={grupSecili(GUNUN_AYETI_SAYFALARI)}
+                onPress={() => grubaGit('GununAyeti', GUNUN_AYETI_SAYFALARI)}
+              />
+
               <AyarGrubu baslik={s.ayarlar.aramaGruplari.namaz}>
                 <AyarSatiri
                   varyant="navigasyon"
@@ -406,15 +413,6 @@ export const AyarlarSayfasi: React.FC = () => {
                     onPress={() => grubaGit('SaatVeWidgetAyarlari', CIHAZ_SAYFALARI)}
                   />,
                 ]}
-                <AyarSatiri
-                  varyant="navigasyon"
-                  ikon={<FontAwesome5 name="book-open" size={18} color={ikonRengi} />}
-                  baslik={e.GununAyeti}
-                  ozet={s.gununAyeti.sayfa.widgetVeDuvarAciklama}
-                  yeniRozetGoster={grupOkunmamisMi(GUNUN_AYETI_SAYFALARI)}
-                  secili={grupSecili(GUNUN_AYETI_SAYFALARI)}
-                  onPress={() => grubaGit('GununAyeti', GUNUN_AYETI_SAYFALARI)}
-                />
                 {/* Cihaz ağı (TV'ler + saat). TV ekranı "Ayarlar › Cihazlarım › TV ekleyin" der;
                     yol bu satırla ve sayfadaki düğmeyle birebir aynı kalmalı (persona testi bulgusu). */}
                 <AyarSatiri

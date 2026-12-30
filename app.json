@@ -81,7 +81,7 @@
     },
     "name": "Namaz Akisi",
     "slug": "namazakisi",
-    "version": "0.95.0",
+    "version": "0.97.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
@@ -97,6 +97,7 @@
       "infoPlist": {
         "CFBundleDisplayName": "Namaz Akışı",
         "UIDesignRequiresCompatibility": true,
+        "UIViewControllerBasedStatusBarAppearance": true,
         "RCTAsyncStorageExcludeFromBackup": false,
         "UIApplicationShortcutItems": [
           {
@@ -147,7 +148,7 @@
         "android.permission.MODIFY_AUDIO_SETTINGS",
         "android.permission.WAKE_LOCK"
       ],
-      "versionCode": 192
+      "versionCode": 197
     },
     "web": {
       "favicon": "./assets/favicon.png"

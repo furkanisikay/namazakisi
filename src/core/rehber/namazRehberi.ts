@@ -19,6 +19,8 @@ export type RehberTercihi = {
   cins?: string;
   isaretler?: Record<string, boolean>;
   ipucu?: boolean;
+  /** Duruş resimlerinin kaydırıldığı bir kez söylendi. */
+  film?: boolean;
   gorunum?: Record<string, boolean>;
   sureler?: Record<string, string>;
   tesbihat?: string;

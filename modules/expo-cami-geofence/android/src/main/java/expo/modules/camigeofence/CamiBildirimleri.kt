@@ -33,6 +33,8 @@ object CamiBildirimleri {
     const val ID_CAMIDE = 7401
     const val ID_SORU = 7402
     const val ID_NAMAZDA = 7404
+    private const val KANAL_HUTBE = "hutbe_telefon"
+    private const val ID_HUTBE = 7405
 
     /** `NamazModu` kaynağının tur kimliği (`namazModuPlani.ts > turdanNamaz` ile aynı). */
     private val TUR = Regex("^(cuma|vakit|saat):(\\d{4}-\\d{2}-\\d{2})(?:_([a-z]+))?$")
@@ -235,6 +237,35 @@ object CamiBildirimleri {
             sekil = "namazda",
         )
         gonder(ctx, ID_NAMAZDA, b, kart)
+    }
+
+    /**
+     * Hutbede telefonuyla oynayana (`HutbeTelefonu`). Ekranda görünür ama ses ve titreşim yoktur
+     * (safta kimse duymaz); on saniyede kendiliğinden kalkar. Metin JS sözlüğünden gelir.
+     */
+    fun telefonuBirak(ctx: Context, baslik: String, govde: String, kanalAdi: String) {
+        if (baslik.isBlank()) return
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            val nm = ctx.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+            nm.kanaliGarantileVeAdlandir(KANAL_HUTBE, kanalAdi, "") {
+                NotificationChannel(KANAL_HUTBE, kanalAdi, NotificationManager.IMPORTANCE_HIGH).apply {
+                    setSound(null, null)
+                    enableVibration(false)
+                    setShowBadge(false)
+                    // Camideyken telefonu Namaz modu susturmuş olabilir; bu sessiz uyarı yine görünsün.
+                    if (nm.isNotificationPolicyAccessGranted) setBypassDnd(true)
+                }
+            }
+        }
+        val b = NotificationCompat.Builder(ctx, KANAL_HUTBE)
+            .setSmallIcon(R.drawable.ic_namaz_modu)
+            .setContentTitle(baslik)
+            .setContentText(govde)
+            .setPriority(NotificationCompat.PRIORITY_HIGH)
+            .setAutoCancel(true)
+            .setTimeoutAfter(10_000)
+            .setCategory(NotificationCompat.CATEGORY_REMINDER)
+        gonder(ctx, ID_HUTBE, b, KartVerisi(ust = kanalAdi, buyuk = baslik, cumle = govde, gok = "yesil", sekil = "cami"))
     }
 
     private fun turkceMi(ctx: Context): Boolean = ArayuzDili.oku(ctx) == ArayuzDili.VARSAYILAN

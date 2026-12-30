@@ -10,6 +10,8 @@ import WidgetKit
 //    `sendMessage` (iPhone uygulamasini arka planda uyandirir, aninda islenir), degilse
 //    `transferUserInfo` (kuyruklu, sistem teslimi garanti eder). Telefon ayni tarih+vakit
 //    iki kez gelirse kuyrukta TEK tutar.
+//    Sisteme verilemeden uygulama kapanirsa kayit depoda isaretli kalir, sonraki
+//    etkinlesmede gider (`SaatDeposu.teslimBekleyenler`).
 //  - Gonderilen "Kildim" yuk onu tasiyana kadar IYIMSER gosterilir (`SaatBekleyen`).
 //  - saat → iPhone: sessiz uyandirma cevabi (`SaatIletisi.uyandirmaIletisi`) — telefon
 //    yedegini iptal eder; ayni kuyruklu/anlik teslim yolu.
@@ -70,7 +72,12 @@ final class SaatBaglantisi: NSObject, ObservableObject, WCSessionDelegate, @unch
         }
         let ms = SaatDeposu.simdiMs()
         depo.bekleyenEkle(SaatBekleyen(tarih: tarih, vakit: vakit, ms: ms))
-        gonder(SaatIletisi.kildimIletisi(tarih: tarih, vakit: vakit, ms: ms))
+        // Oturum hazir degilse kayit depoda isaretli durur, etkinlesince gonderilir.
+        if WCSession.default.activationState == .activated {
+            kildimYolla(SaatBekleyen(tarih: tarih, vakit: vakit, ms: ms))
+        } else {
+            baslat()
+        }
         SaatHatirlatici.paylasilan.vaktiSustur(tarih: tarih, vakit: vakit)
         WidgetCenter.shared.reloadAllTimelines()
         degisti()
@@ -87,7 +94,14 @@ final class SaatBaglantisi: NSObject, ObservableObject, WCSessionDelegate, @unch
 
     // MARK: - Ic
 
-    private func gonder(_ ileti: [String: Any]) {
+    private func kildimYolla(_ b: SaatBekleyen) {
+        gonder(SaatIletisi.kildimIletisi(tarih: b.tarih, vakit: b.vakit, ms: b.ms)) {
+            self.depo.teslimEdildi(tarih: b.tarih, vakit: b.vakit)
+        }
+    }
+
+    /// `verildi`: ileti kuyruga girdi ya da telefon cevapladi (artik kaybolmaz).
+    private func gonder(_ ileti: [String: Any], verildi: @escaping () -> Void = {}) {
         let oturum = WCSession.default
         guard oturum.activationState == .activated else {
             kilit.lock()
@@ -97,12 +111,14 @@ final class SaatBaglantisi: NSObject, ObservableObject, WCSessionDelegate, @unch
             return
         }
         if oturum.isReachable {
-            oturum.sendMessage(ileti, replyHandler: { _ in }, errorHandler: { _ in
+            oturum.sendMessage(ileti, replyHandler: { _ in verildi() }, errorHandler: { _ in
                 // Anlik teslim olmadi → kuyruklu teslime dus (telefon tekrar gelirse tekil tutar).
                 WCSession.default.transferUserInfo(ileti)
+                verildi()
             })
         } else {
             oturum.transferUserInfo(ileti)
+            verildi()
         }
     }
 
@@ -140,6 +156,7 @@ final class SaatBaglantisi: NSObject, ObservableObject, WCSessionDelegate, @unch
         bekleyenIletiler.removeAll()
         kilit.unlock()
         for ileti in iletiler { gonder(ileti) }
+        for b in depo.teslimBekleyenler() { kildimYolla(b) }
     }
 
     func session(_ session: WCSession, didReceiveApplicationContext applicationContext: [String: Any]) {
