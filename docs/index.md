@@ -13,7 +13,7 @@ Gizlilik odaklı, tamamen çevrimdışı ibadet asistanı.
   <a href="https://apps.apple.com/tr/app/id6813061360"><img alt="App Store'dan indirin" height="40" src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/tr-tr"></a>
 </p>
 
-Kaynak koddaki sürüm: **0.94.0** · Mağazada: Google Play: **0.73.0** · App Store: **0.73.0**
+Kaynak koddaki sürüm: **0.95.0** · Mağazada: Google Play: **0.73.0** · App Store: **0.73.0**
 <!-- OTOMATIK:BITIR magaza -->
 
 ## Ekran görüntüleri
@@ -86,7 +86,7 @@ Kaynak koddaki sürüm: **0.94.0** · Mağazada: Google Play: **0.73.0** · App 
 - **Bildirimleriniz vaktin gökyüzüyle geliyor** — Bildirimin yanında o vaktin gökyüzü durur. Basılı tutunca kart açılır, asıl haber büyük yazılır. <sub>iOS · 0.87.0</sub>
 - **Bildirimleriniz vaktin gökyüzüyle geliyor** — Her bildirimde vaktin adı ve kalan süre büyük yazılır, yanında o vaktin gökyüzü durur. Ne olduğunu okumadan anlarsınız. <sub>Android · 0.84.0</sub>
 - **Bayram namazı, teravih ve teşrik tekbiri vaktinde karşınızda** — Günü gelince ana ekranda görünürler. Dokununca nasıl kılındığını ya da ne söylendiğini görürsünüz. <sub>Android · iOS · 0.82.0</sub>
-- **Namazınızı niyetten selama adım adım izleyin** — Namaz rehberi kılacağınız namazla açılır: kaç rekât, nerede ne okunur, nasıl okunur, anlamı ne. Her hareketi üç boyutlu figür gösterir. <sub>Android · iOS · 0.86.0</sub>
+- **Namazınızı niyetten selama adım adım izleyin** — Namaz rehberi kılacağınız namazla açılır: kaç rekât, nerede ne okunur, nasıl okunur, anlamı ne. Her hareketi üç boyutlu figür gösterir. <sub>Android · iOS · 0.95.0</sub>
 
 <details>
 <summary>Diğer 48 özellik</summary>
