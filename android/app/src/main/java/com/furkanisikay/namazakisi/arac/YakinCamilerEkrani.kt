@@ -40,6 +40,7 @@ import com.furkanisikay.namazakisi.rakamla
 import com.furkanisikay.namazakisi.widget.WidgetVeriDeposu
 import expo.modules.camigeofence.CamiDepo
 import expo.modules.camigeofence.CamiVeriKaynagi
+import expo.modules.camigeofence.cekirdek.Geometri
 import java.util.concurrent.Executors
 
 /**
@@ -56,7 +57,9 @@ import java.util.concurrent.Executors
  * Konum + en yakın arama arka plan iş parçacığında yapılır (ilk çağrı veri dosyasını
  * açar; `DR-2/DR-3` 10 sn sınırı ana thread'i bekletmemeyi gerektirir). Başlık dakika
  * başında `invalidate()` ile tazelenir; yalnız ekran görünürken (STARTED) zamanlayıcı
- * kuruludur. Aynı şablon türünün tazelenmesi host'un adım bütçesine sayılmaz.
+ * kuruludur. Aynı tikte son bilinen konum yeniden OKUNUR (konum izlemesi açılmaz); yeterince
+ * yol gidildiyse liste yerinde yenilenir. Aynı şablon türünün tazelenmesi host'un adım
+ * bütçesine sayılmaz.
  */
 class YakinCamilerEkrani(carContext: CarContext) : Screen(carContext) {
 
@@ -76,6 +79,7 @@ class YakinCamilerEkrani(carContext: CarContext) : Screen(carContext) {
     private val tazele = object : Runnable {
         override fun run() {
             invalidate()
+            yolAlindiysaYenile()
             ana.postDelayed(this, gecikme())
         }
     }
@@ -85,7 +89,7 @@ class YakinCamilerEkrani(carContext: CarContext) : Screen(carContext) {
             override fun onStart(owner: LifecycleOwner) {
                 // Konum bulunamadıysa ekran her görünür olduğunda yeniden dener (API < 5
                 // hostlarda yenileme düğmesi yoktur).
-                if (sonuc is Sonuc.KonumYok) yenidenAra()
+                if (sonuc is Sonuc.KonumYok) yenidenAra() else yolAlindiysaYenile()
                 ana.removeCallbacks(tazele)
                 ana.postDelayed(tazele, gecikme())
             }
@@ -197,7 +201,13 @@ class YakinCamilerEkrani(carContext: CarContext) : Screen(carContext) {
         invalidate()
     }
 
-    private fun aramayiBaslat() {
+    /** Eski liste ekranda dururken arkada bakılır; "yükleniyor"a düşülmez. */
+    private fun yolAlindiysaYenile() {
+        (sonuc as? Sonuc.Hazir)?.let { aramayiBaslat(it.konum) }
+    }
+
+    /** [eski] verilirse yalnız ondan yeterince uzaklaşıldıysa aranır, yoksa ekrandaki liste kalır. */
+    private fun aramayiBaslat(eski: AracKarari.KonumAdayi? = null) {
         if (araniyor) return
         araniyor = true
         val ctx = carContext.applicationContext
@@ -205,15 +215,17 @@ class YakinCamilerEkrani(carContext: CarContext) : Screen(carContext) {
         try {
             isci.execute {
                 val yeni = try {
-                    ara(ctx, sinir)
+                    ara(ctx, sinir, eski)
                 } catch (e: Exception) {
                     Log.w(TAG, "cami aramasi basarisiz", e)
-                    Sonuc.KonumYok
+                    if (eski == null) Sonuc.KonumYok else null
                 }
                 ana.post {
-                    sonuc = yeni
                     araniyor = false
-                    invalidate()
+                    if (yeni != null) {
+                        sonuc = yeni
+                        invalidate()
+                    }
                 }
             }
         } catch (e: Exception) {
@@ -233,8 +245,13 @@ class YakinCamilerEkrani(carContext: CarContext) : Screen(carContext) {
         null
     }
 
-    private fun ara(ctx: Context, sinir: Int): Sonuc {
-        val konum = AracKarari.konumSec(konumAdaylari(ctx)) ?: return Sonuc.KonumYok
+    /** `null`: ekrandaki liste geçerli (yalnız [eski] verilince). */
+    private fun ara(ctx: Context, sinir: Int, eski: AracKarari.KonumAdayi?): Sonuc? {
+        val konum = AracKarari.konumSec(konumAdaylari(ctx)) ?: return if (eski == null) Sonuc.KonumYok else null
+        if (eski != null) {
+            val mesafe = Geometri.mesafeM(eski.lat, eski.lng, konum.lat, konum.lng)
+            if (!AracKarari.listeEskidiMi(eski, konum, mesafe)) return null
+        }
         val adsiz = ctx.dildeBaglam().getString(R.string.arac_adsiz_cami)
         val camiler = CamiVeriKaynagi.al(ctx)
             ?.enYakinlar(konum.lat, konum.lng, sinir)

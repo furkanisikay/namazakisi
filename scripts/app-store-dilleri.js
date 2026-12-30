@@ -54,6 +54,12 @@ const KAYNAK_YEREL = 'tr';
  */
 const BIRINCIL_YEREL = 'en-US';
 
+/**
+ * app-store-kayitlari/<dil>.json > whatsNew metinlerinin ait oldugu surum. Notlar yeni surum icin
+ * BUTUN dillerde yenilenince elle yukseltilir; uyusmazsa surum hazirlanmaz (eski not yazilirdi).
+ */
+const NOT_SURUMU = '0.95.0';
+
 const SINIRLAR = { name: 30, subtitle: 30, keywords: 100, promotionalText: 170, description: 4000, whatsNew: 4000 };
 
-module.exports = { ASC_DILLERI, KAYNAK_YEREL, BIRINCIL_YEREL, SINIRLAR };
+module.exports = { ASC_DILLERI, KAYNAK_YEREL, BIRINCIL_YEREL, NOT_SURUMU, SINIRLAR };

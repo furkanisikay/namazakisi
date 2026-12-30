@@ -50,7 +50,42 @@ env:
   JAVA_VERSION: '17'
 
 jobs:
+  # Release, dalin ucunu keser. Bekleyen kosu siraya girdiginde uc zaten etiketliyse
+  # (degisikligi onundeki surume girmis) kesilecek bir sey yoktur: is atlanir, kosu yesil biter.
+  surum_gerekli:
+    name: 🏷️ Sürüm gerekli mi
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    outputs:
+      atla: ${{ steps.uc.outputs.atla }}
+    steps:
+      - name: 🔎 Dalın ucu zaten sürümlendi mi
+        id: uc
+        if: inputs.build_type == 'release'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          DEPO: ${{ github.repository }}
+          DEPO_URL: ${{ github.server_url }}/${{ github.repository }}
+          DAL: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          # Okunamazsa surum DURMAZ: bos liste "etiketsiz" sayilir, build isindeki denetim yakalar.
+          REFLER=$(git ls-remote "$DEPO_URL" "refs/heads/$DAL" 'refs/tags/v*') \
+            || { echo "::warning::Etiketler okunamadi; surum isi normal surer."; REFLER=""; }
+          UC=$(awk -v r="refs/heads/$DAL" '$2 == r { print $1 }' <<< "$REFLER")
+          ETIKET=$(awk -v uc="$UC" 'uc != "" && $1 == uc && $2 ~ /^refs\/tags\/v[0-9]+\.[0-9]+\.[0-9]+(\^\{\})?$/ {
+            sub("^refs/tags/", "", $2); sub("\\^\\{\\}$", "", $2); ad = $2 } END { print ad }' <<< "$REFLER")
+          # GitHub surumu yoksa onceki kosu yarida kalmistir: atlanmaz, build isi acikca duser.
+          if [ -n "$ETIKET" ] && gh release view "$ETIKET" --repo "$DEPO" --json tagName > /dev/null; then
+            echo "::notice::$DAL ucu zaten $ETIKET olarak yayinlandi; yeni surum kesilmedi."
+            echo "atla=true" >> "$GITHUB_OUTPUT"
+          fi
+
   build:
+    needs: surum_gerekli
+    if: needs.surum_gerekli.outputs.atla != 'true'
     name: ${{ inputs.build_type == 'release' && '🚀 Release Build' || '🔧 Debug Build' }}
     runs-on: ubuntu-latest
     timeout-minutes: 60
@@ -90,7 +125,7 @@ jobs:
         uses: actions/cache@v6
         with:
           path: node_modules
-          key: ${{ runner.os }}-node-${{ hashFiles('package-lock.json') }}
+          key: ${{ runner.os }}-node-${{ hashFiles('package-lock.json', 'patches/**') }}
 
       - name: ☕ Setup Java
         uses: actions/setup-java@v6
@@ -147,6 +182,14 @@ jobs:
           version_format: "${major}.${minor}.${patch}"
           search_commit_body: true
           user_format_type: "csv"
+
+      # Etiketli commit'te surum ARTMAZ: ayni numarayla ikinci surum commit'i master'a gider,
+      # is var olan etikette duserdi. Bu, onceki kosunun etiketten sonra yarida kaldigi durumdur.
+      - name: 🛑 Etiketli commit yeniden sürümlenmez (Release)
+        if: inputs.build_type == 'release' && steps.version.outputs.is_tagged == 'true'
+        run: |
+          echo "::error::Dalin ucu zaten ${{ steps.version.outputs.version_tag }} etiketli ama GitHub surumu yok. Surumu elle tamamlayin (GitHub Release + expo-build.yml) ya da yeni bir commit gonderin."
+          exit 1
 
       - name: 📝 Versiyon dosyalarini guncelle (Release)
         if: inputs.build_type == 'release'
@@ -528,16 +571,20 @@ jobs:
           git add package.json package-lock.json app.json android/app/build.gradle src/core/constants/UygulamaSabitleri.ts CHANGELOG.md
           git commit -m "chore(release): ${{ steps.version.outputs.version }} [skip ci]"
 
+          SURUM_COMMIT=$(git rev-parse HEAD)
+
           # Bu koşu sürerken $DAL ilerlemiş olabilir (araya kaçan docs push'u, merge...).
-          # Eskiden push dogrudan yapiliyordu -> non-fast-forward reddi = release
-          # sessizce kesilmezdi (APK/tag/Release yok). Simdi rebase + retry.
+          # REBASE DEGIL MERGE: etiket APK'nin derlendigi agaci gosterir. Rebase edilseydi araya
+          # giren degisiklik etiketin altinda kalir, APK'da ve hicbir surum notunda olmazdi;
+          # merge ile etiketin disinda kalir ve siradaki kosu onu yeni surumle keser.
           #
-          # TAG'I PUSH'TAN SONRA ATIYORUZ: once atilsaydi rebase commit'i yeniden
-          # yazacagi icin tag $DAL'da olmayan YETIM bir commit'i gosterirdi.
+          # TAG'I PUSH'TAN SONRA ATIYORUZ: push reddedilirse $DAL'da olmayan bir
+          # commit'i gosteren YETIM tag kalirdi.
           for deneme in 1 2 3; do
-            if ! git pull --rebase --autostash origin "$DAL"; then
-              git rebase --abort 2>/dev/null || true
-              echo "::error::Release commit'i $DAL uzerine rebase edilemedi (cakisma). Elle mudahale gerekiyor."
+            git fetch origin "$DAL"
+            if ! git merge --autostash -m "chore(release): ${{ steps.version.outputs.version }} $DAL ile birlestirildi [skip ci]" FETCH_HEAD; then
+              git merge --abort 2>/dev/null || true
+              echo "::error::Release commit'i $DAL ile birlestirilemedi (cakisma). Elle mudahale gerekiyor."
               exit 1
             fi
 
@@ -555,7 +602,7 @@ jobs:
             sleep 5
           done
 
-          git tag -a "$SURUM_TAG" -m "Release $SURUM_TAG"
+          git tag -a "$SURUM_TAG" -m "Release $SURUM_TAG" "$SURUM_COMMIT"
           git push origin "$SURUM_TAG"
 
       - name: 🚀 GitHub Release (Release)

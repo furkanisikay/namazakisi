@@ -4,6 +4,7 @@ import android.app.AlarmManager
 import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
+import android.content.SharedPreferences
 import android.os.Build
 import android.util.Log
 import org.json.JSONObject
@@ -17,11 +18,11 @@ import org.json.JSONObject
  * `foregroundServiceType` zorunlulugu (mediaPlayback / specialUse) ve buna bagli
  * Play Store inceleme/red riski hic dogmaz. Yeni FGS izni de gerekmez.
  *
- * Planlanan id'ler SharedPreferences'ta tutulur; boylece surec olduruldukten sonra
+ * Planlanan anonslar SharedPreferences'ta tutulur; boylece surec olduruldukten sonra
  * bile "tumunu iptal et" (yeniden planlama oncesi temizlik) calisir.
  *
  * YENIDEN BASLATMA: Android cihaz kapaninca TUM alarmlari siler. Tetik zamani ve
- * cozulmus metin de (id -> {t, m}) saklanir; [AnonsYenidenKurucu] BOOT_COMPLETED /
+ * cozulmus metin de saklanir; [AnonsYenidenKurucu] BOOT_COMPLETED /
  * MY_PACKAGE_REPLACED'te [yenidenKur] ile gecmisi atip kalani yeniden kurar.
  * Aksi halde telefon yeniden baslayinca sesli anonslar, uygulama acilana ya da
  * 15 dk'lik arka plan gorevi kosana kadar (Samsung'un uyku kisitinda gunlerce)
@@ -30,45 +31,41 @@ import org.json.JSONObject
 object AnonsZamanlayici {
     private const val ETIKET = "AnonsZamanlayici"
     private const val KAYIT_DOSYASI = "muhafiz_anons_kayit"
-    private const val KAYIT_ANAHTARI = "planli_idler"
-    private const val DETAY_ANAHTARI = "planli_anons_detay"
+    /** Her anons KENDI anahtarinda: `a:<id>` -> `{t, m}`. Tek JSON'da tutmak N anonsu N kez yazardi. */
+    private const val KAYIT_ONEKI = "a:"
+    /** Eski bicim (id kumesi + tek JSON); ilk okumada yeni anahtarlara tasinir. */
+    private const val ESKI_IDLER = "planli_idler"
+    private const val ESKI_DETAY = "planli_anons_detay"
 
     /**
-     * Kayit defterinin (id kumesi + detay) TEK kilidi. Okuma-degistir-yaz adimlari
+     * Kayit defterinin TEK kilidi. Okuma-degistir-yaz adimlari
      * farkli thread'lerden gelir: JS `planlaAnons` (expo modul kuyrugu) ile RN
      * `MuhafizAlarm.sahipliIptalEt` (native-modules thread'i) paralel calisir;
      * kilitsiz kayip guncelleme kurulu alarmi kayittan dusurur → iptal/Kıldım onu
-     * bulamaz, "hayalet" anons konusur. JVM monitorleri yeniden girilebilir:
-     * `eslesenleriIptalEt → iptal → kayittanCikar` ic ice kilit almasi guvenlidir.
+     * bulamaz, "hayalet" anons konusur. JVM monitorleri yeniden girilebilir (ic ice alinir).
      */
     private val kilit = Any()
 
     /** CountdownReceiver'in istek kodu araligiyla (id.hashCode + 0) carpismasin diye kaydirilir. */
     private fun istekKodu(id: String): Int = (id.hashCode() and 0x7FFFFFFF) % 1_000_000 + 900_000
 
-    private fun kayitliIdler(context: Context): MutableSet<String> {
+    private fun defter(context: Context): SharedPreferences {
         val prefs = context.getSharedPreferences(KAYIT_DOSYASI, Context.MODE_PRIVATE)
-        return HashSet(prefs.getStringSet(KAYIT_ANAHTARI, emptySet()) ?: emptySet())
+        if (!prefs.contains(ESKI_IDLER) && !prefs.contains(ESKI_DETAY)) return prefs
+        val detay = try { JSONObject(prefs.getString(ESKI_DETAY, null) ?: "{}") } catch (_: Exception) { JSONObject() }
+        val idler = prefs.getStringSet(ESKI_IDLER, null).orEmpty() + detay.keys().asSequence()
+        val yazici = prefs.edit().remove(ESKI_IDLER).remove(ESKI_DETAY)
+        idler.forEach { yazici.putString(KAYIT_ONEKI + it, detay.optJSONObject(it)?.toString() ?: "{}") }
+        yazici.apply()
+        return prefs
     }
 
-    private fun kayitYaz(context: Context, idler: Set<String>) {
-        context.getSharedPreferences(KAYIT_DOSYASI, Context.MODE_PRIVATE)
-            .edit()
-            .putStringSet(KAYIT_ANAHTARI, HashSet(idler))
-            .apply()
-    }
-
-    private fun detayOku(context: Context): JSONObject {
-        val ham = context.getSharedPreferences(KAYIT_DOSYASI, Context.MODE_PRIVATE).getString(DETAY_ANAHTARI, null)
-        return try { if (ham.isNullOrEmpty()) JSONObject() else JSONObject(ham) } catch (_: Exception) { JSONObject() }
-    }
-
-    private fun detayYaz(context: Context, detay: JSONObject) {
-        context.getSharedPreferences(KAYIT_DOSYASI, Context.MODE_PRIVATE)
-            .edit()
-            .putString(DETAY_ANAHTARI, detay.toString())
-            .apply()
-    }
+    /** Kayitli butun anonslar: id -> `{t, m}` (bozuk kayit bos nesne). */
+    private fun kayitlar(context: Context): Map<String, JSONObject> =
+        defter(context).all.entries.filter { it.key.startsWith(KAYIT_ONEKI) }.associate { (anahtar, ham) ->
+            anahtar.removePrefix(KAYIT_ONEKI) to
+                (try { JSONObject(ham as String) } catch (_: Exception) { JSONObject() })
+        }
 
     /**
      * Alarm PendingIntent'i. `AlarmManager.cancel` Intent'leri `filterEquals` ile
@@ -109,12 +106,9 @@ object AnonsZamanlayici {
                     alarmYoneticisi.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, tetikZamanMs, pendingIntent)
                 }
 
-                val idler = kayitliIdler(context)
-                idler.add(id)
-                kayitYaz(context, idler)
-                val detay = detayOku(context)
-                detay.put(id, JSONObject().put("t", tetikZamanMs).put("m", metin))
-                detayYaz(context, detay)
+                defter(context).edit()
+                    .putString(KAYIT_ONEKI + id, JSONObject().put("t", tetikZamanMs).put("m", metin).toString())
+                    .apply()
             } catch (e: Exception) {
                 Log.e(ETIKET, "Anons alarmi kurulamadi: ${e.message}")
             }
@@ -127,21 +121,13 @@ object AnonsZamanlayici {
      * @return yeniden kurulan anons sayisi
      */
     fun yenidenKur(context: Context): Int = synchronized(kilit) {
-        val detay = detayOku(context)
         val simdi = System.currentTimeMillis()
-        val gelecek = mutableListOf<Triple<String, Long, String>>()
-        detay.keys().forEach { id ->
-            try {
-                val o = detay.getJSONObject(id)
-                val t = o.getLong("t")
-                val m = o.getString("m")
-                if (t > simdi && m.isNotBlank()) gelecek.add(Triple(id, t, m))
-            } catch (_: Exception) { /* bozuk kayit atlanir */ }
-        }
-        // Temiz sayfa: gecmisler ve bozuklar dusulur, planla() kalanlari yeniden yazar.
-        detayYaz(context, JSONObject())
-        kayitYaz(context, emptySet())
-        gelecek.forEach { (id, t, m) -> planla(context, id, t, m) }
+        val (gelecek, gecersiz) = kayitlar(context).entries
+            .partition { (_, o) -> o.optLong("t") > simdi && o.optString("m").isNotBlank() }
+        val yazici = defter(context).edit()
+        gecersiz.forEach { yazici.remove(KAYIT_ONEKI + it.key) }
+        yazici.apply()
+        gelecek.forEach { (id, o) -> planla(context, id, o.getLong("t"), o.getString("m")) }
         return gelecek.size
     }
 
@@ -152,26 +138,31 @@ object AnonsZamanlayici {
      * @return taşındıysa true
      */
     fun yenidenZamanla(context: Context, id: String, yeniTetikMs: Long): Boolean = synchronized(kilit) {
-        val metin = try {
-            detayOku(context).optJSONObject(id)?.optString("m", "").orEmpty()
-        } catch (_: Exception) {
-            ""
-        }
+        val metin = kayitlar(context)[id]?.optString("m").orEmpty()
         if (metin.isBlank() || yeniTetikMs <= System.currentTimeMillis()) return@synchronized false
         planla(context, id, yeniTetikMs, metin)
-        detayOku(context).optJSONObject(id)?.optLong("t", 0L) == yeniTetikMs
+        kayitlar(context)[id]?.optLong("t", 0L) == yeniTetikMs
     }
 
     fun iptal(context: Context, id: String) {
+        if (id.isNotEmpty()) topluIptal(context, listOf(id))
+    }
+
+    /** Alarmlari iptal eder, kayitlari TEK yazimla siler. */
+    private fun topluIptal(context: Context, idler: Collection<String>) {
         synchronized(kilit) {
-            if (id.isEmpty()) return
-            try {
-                val alarmYoneticisi = context.getSystemService(Context.ALARM_SERVICE) as? AlarmManager
-                alarmYoneticisi?.cancel(anonsIntenti(context, id, ""))
-            } catch (e: Exception) {
-                Log.e(ETIKET, "Anons alarmi iptal edilemedi: ${e.message}")
+            if (idler.isEmpty()) return
+            val alarmYoneticisi = context.getSystemService(Context.ALARM_SERVICE) as? AlarmManager
+            val yazici = defter(context).edit()
+            idler.forEach { id ->
+                try {
+                    alarmYoneticisi?.cancel(anonsIntenti(context, id, ""))
+                } catch (e: Exception) {
+                    Log.e(ETIKET, "Anons alarmi iptal edilemedi: ${e.message}")
+                }
+                yazici.remove(KAYIT_ONEKI + id)
             }
-            kayittanCikar(context, id)
+            yazici.apply()
         }
     }
 
@@ -183,27 +174,13 @@ object AnonsZamanlayici {
      * @return iptal edilen kimlikler
      */
     fun eslesenleriIptalEt(context: Context, esles: (String) -> Boolean): List<String> = synchronized(kilit) {
-        val secilen = kayitliIdler(context).filter(esles)
-        secilen.forEach { iptal(context, it) }
+        val secilen = kayitlar(context).keys.filter(esles)
+        topluIptal(context, secilen)
         return secilen
     }
 
     fun tumunuIptal(context: Context) {
-        synchronized(kilit) {
-            val idler = kayitliIdler(context)
-            try {
-                val alarmYoneticisi = context.getSystemService(Context.ALARM_SERVICE) as? AlarmManager
-                idler.forEach { id ->
-                    try {
-                        alarmYoneticisi?.cancel(anonsIntenti(context, id, ""))
-                    } catch (_: Exception) { /* tek tek hata yutulur, digerleri iptal edilsin */ }
-                }
-            } catch (e: Exception) {
-                Log.e(ETIKET, "Anons alarmlari iptal edilemedi: ${e.message}")
-            }
-            kayitYaz(context, emptySet())
-            detayYaz(context, JSONObject())
-        }
+        eslesenleriIptalEt(context) { true }
     }
 
     /**
@@ -212,27 +189,12 @@ object AnonsZamanlayici {
      * zaten tetiklendi ya da hic kurulmadi; sistemin havuzunda degiller.
      */
     fun bekleyenSayisi(context: Context): Int = synchronized(kilit) {
-        val detay = detayOku(context)
         val simdi = System.currentTimeMillis()
-        var sayi = 0
-        detay.keys().forEach { id ->
-            try {
-                if (detay.getJSONObject(id).getLong("t") > simdi) sayi++
-            } catch (_: Exception) { /* bozuk kayit sayilmaz */ }
-        }
-        return sayi
+        kayitlar(context).values.count { it.optLong("t") > simdi }
     }
 
     /** Alarm tetiklendikten sonra kaydi temizler (alarm zaten tuketildi). */
     fun kayittanCikar(context: Context, id: String) {
-        synchronized(kilit) {
-            val idler = kayitliIdler(context)
-            if (idler.remove(id)) kayitYaz(context, idler)
-            val detay = detayOku(context)
-            if (detay.has(id)) {
-                detay.remove(id)
-                detayYaz(context, detay)
-            }
-        }
+        synchronized(kilit) { defter(context).edit().remove(KAYIT_ONEKI + id).apply() }
     }
 }
