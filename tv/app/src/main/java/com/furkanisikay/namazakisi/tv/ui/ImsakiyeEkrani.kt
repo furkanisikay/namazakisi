@@ -107,15 +107,15 @@ fun ImsakiyeEkrani(g: PanoGirdisi, onGeri: () -> Unit) {
                     contentDescription = listOfNotNull(gunAdi, tarih, kadir, "$imsakAdi ${s.imsak}", "$iftarAdi ${s.iftar}").joinToString()
                 }
                 .padding(start = 40.dp, top = 30.dp, end = 48.dp, bottom = 30.dp),
-            horizontalArrangement = Arrangement.spacedBy(28.dp),
+            horizontalArrangement = Arrangement.spacedBy(20.dp),
         ) {
             Row(Modifier.weight(1f).fillMaxHeight(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 for (k in 0 until 3) {
                     Column(Modifier.weight(1f).fillMaxHeight(), verticalArrangement = Arrangement.spacedBy(3.dp)) {
-                        Row(Modifier.fillMaxWidth().height(26.dp).padding(horizontal = 10.dp)) {
-                            Spacer(Modifier.weight(1.5f))
-                            SahneYazisi(imsakAdi, 17.sp, Modifier.weight(1f), renk = SOLUK, buyuk = false, enKucuk = .5f)
-                            SahneYazisi(iftarAdi, 17.sp, Modifier.weight(1f), renk = SOLUK, buyuk = false, enKucuk = .5f)
+                        Row(Modifier.fillMaxWidth().height(26.dp).padding(horizontal = 8.dp)) {
+                            Spacer(Modifier.weight(1f))
+                            SahneYazisi(imsakAdi, 17.sp, Modifier.width(SAAT_ENI).padding(end = 6.dp), renk = SOLUK, buyuk = false, enKucuk = .5f)
+                            SahneYazisi(iftarAdi, 17.sp, Modifier.width(SAAT_ENI), renk = SOLUK, buyuk = false, enKucuk = .5f)
                         }
                         for (r in 0 until satir) {
                             val i = k * satir + r
@@ -131,7 +131,7 @@ fun ImsakiyeEkrani(g: PanoGirdisi, onGeri: () -> Unit) {
                     }
                 }
             }
-            Column(Modifier.width(232.dp).fillMaxHeight()) {
+            Column(Modifier.width(212.dp).fillMaxHeight()) {
                 SahneYazisi(g.il.ad, 22.sp, buyuk = false, enKucuk = .7f)
                 Spacer(Modifier.height(14.dp))
                 SahneYazisi(gunAdi, 46.sp, satir = 2)
@@ -157,17 +157,18 @@ private fun Hucre(i: Int, g: ImsakiyeGunu, dil: String, secili: Boolean, bugun: 
         modifier
             .background(if (secili) Color.White else Color(0x14FFFFFF), sekil)
             .then(if (bugun) Modifier.border(2.dp, ALTIN, sekil) else Modifier)
-            .padding(horizontal = 10.dp),
+            .padding(horizontal = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         // Saatler ölçülmeden yazılır: otuz günün hepsi zayıf televizyonda da hemen çizilsin.
-        val yazi = sahneYazisi("0", 20.sp, buyuk = false, golge = false).copy(color = renk)
-        BasicText("${i + 1}".yerelRakam(), Modifier.weight(.42f), yazi, maxLines = 1)
-        SahneYazisi(kisaTarih(g.gun, dil).yerelRakam(), 16.sp, Modifier.weight(1.08f).padding(end = 6.dp), renk = renk.copy(alpha = .8f), buyuk = false, enKucuk = .5f)
-        BasicText(g.imsak.yerelRakam(), Modifier.weight(1f), yazi, maxLines = 1)
-        BasicText(g.iftar.yerelRakam(), Modifier.weight(1f), yazi, maxLines = 1)
+        val yazi = sahneYazisi("0", 18.sp, buyuk = false, golge = false).copy(color = renk)
+        BasicText("${i + 1}".yerelRakam(), Modifier.width(26.dp), yazi, maxLines = 1, softWrap = false)
+        SahneYazisi(kisaTarih(g.gun, dil).yerelRakam(), 16.sp, Modifier.weight(1f).padding(end = 6.dp), renk = renk.copy(alpha = .8f), buyuk = false, enKucuk = .5f)
+        BasicText(g.imsak.yerelRakam(), Modifier.width(SAAT_ENI), yazi, maxLines = 1, softWrap = false)
+        BasicText(g.iftar.yerelRakam(), Modifier.width(SAAT_ENI), yazi, maxLines = 1, softWrap = false)
     }
 }
 
+private val SAAT_ENI = 52.dp
 private val ALTIN = Color(0xFFFFD98A)
 private val SOLUK = Color(0x9EFFFFFF)

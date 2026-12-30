@@ -80,7 +80,7 @@ IKINDI=2026-12-29T16:12:00
 
 # --- Ilk acilis: sehir onerisi (saat diliminden) -> baska sehir -> arama -> onay -> izin sorusu ---
 adb shell am start -W -n "$PAKET/$SINIF.ui.PanoActivity" --es an "$IKINDI"
-kare 01-ilk-acilis 8 || true
+kare 01-ilk-acilis 14 || true
 tus "$ILERI" 0.5
 tus "$ILERI" 0.5
 tus KEYCODE_DPAD_CENTER 3

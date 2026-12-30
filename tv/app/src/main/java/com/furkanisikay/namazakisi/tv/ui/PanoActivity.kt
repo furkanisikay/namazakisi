@@ -434,7 +434,7 @@ class PanoActivity : ComponentActivity() {
         }
         SoruSahnesi(
             if (izin == Izin.SAHUR) SAHUR_SAHNESI else vakitSahnesi(Vakit.AKSAM, kandil = true),
-            izin.baslik.map { stringResource(it) }.joinToString(": "),
+            izin.baslik.map { stringResource(it) }.joinToString("\n"),
             stringResource(if (acilamadi) R.string.izin_acilamadi else R.string.izin_alt),
             if (acilamadi) {
                 listOf(Dugme(stringResource(R.string.tamam), R.drawable.ic_tamam, onBitti))
@@ -457,7 +457,7 @@ class PanoActivity : ComponentActivity() {
         var deneniyor by remember { mutableStateOf(false) }
         SoruSahnesi(
             SAHUR_SAHNESI,
-            if (deneniyor) stringResource(R.string.sahur_kapatin) else Izin.SAHUR.baslik.map { stringResource(it) }.joinToString(": "),
+            if (deneniyor) stringResource(R.string.sahur_kapatin) else Izin.SAHUR.baslik.map { stringResource(it) }.joinToString("\n"),
             stringResource(if (deneniyor) R.string.sahur_kapatin_alt else R.string.sahur_alt),
             listOfNotNull(
                 if (deneniyor) null else Dugme(stringResource(R.string.sahur_deneyin), R.drawable.ic_oynat) {
