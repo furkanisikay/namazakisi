@@ -1,4 +1,5 @@
-import { aktarimOzeti, bekleyenDegisiklikVarMi, type AktarimAyarlari } from '../aktarimOzeti';
+import { aktifHesapAyariniKur, aktifHesapSifirla } from '../../vakit/aktifHesap';
+import { aktarimOzeti, bekleyenDegisiklikVarMi, ozettekiTakvim, type AktarimAyarlari } from '../aktarimOzeti';
 
 const vakit = (aktif: boolean) => ({ aktif, sureDakika: 15, baslangicTipi: 'vakit_girisi', dakika: 5 });
 const ayar = (degisik: Partial<AktarimAyarlari> = {}): AktarimAyarlari => ({
@@ -23,6 +24,29 @@ describe('aktarimOzeti / bekleyenDegisiklikVarMi', () => {
         const ozet = aktarimOzeti(ayar(), ist);
         expect(bekleyenDegisiklikVarMi(ozet, ayar(), { lat: 41.0083, lng: 28.9786 })).toBe(false);
         expect(bekleyenDegisiklikVarMi(ozet, ayar(), { lat: 39.9334, lng: 32.8597 })).toBe(true);
+    });
+
+    it.each([
+        ['yöntem', { profil: 'mwl' }],
+        ['ikindi hesabı', { profil: 'diyanet', ikindi: 'sani' }],
+        ['dakika düzeltmesi', { profil: 'diyanet', ofsetler: { ogle: 2 } }],
+    ])('hesap ayarı (%s) değişince bekleyen var', (_ad, hesap) => {
+        const ozet = aktarimOzeti(ayar());
+        aktifHesapAyariniKur(hesap);
+        expect(bekleyenDegisiklikVarMi(ozet, ayar())).toBe(true);
+        aktifHesapSifirla();
+    });
+
+    it('dokunulmamış Diyanet ayarında özet eski biçimiyle aynıdır', () => {
+        aktifHesapAyariniKur({ profil: 'diyanet', ikindi: 'evvel', ofsetler: { ogle: 0 }, secildi: true });
+        expect(Object.keys(JSON.parse(aktarimOzeti(ayar())))).toEqual(['t', 'g', 'v', 'k']);
+        aktifHesapSifirla();
+    });
+
+    it('ozettekiTakvim son aktarımın takvimini verir; özet yoksa ya da bozuksa null', () => {
+        expect(ozettekiTakvim(aktarimOzeti(ayar()))).toBe('k1');
+        expect(ozettekiTakvim(null)).toBeNull();
+        expect(ozettekiTakvim('bozuk')).toBeNull();
     });
 
     it.each([

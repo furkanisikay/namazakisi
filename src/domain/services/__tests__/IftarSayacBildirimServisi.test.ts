@@ -31,6 +31,7 @@ jest.mock('expo-notifications', () => ({
   dismissNotificationAsync: jest.fn().mockResolvedValue(undefined),
 }));
 
+jest.mock('../iosBildirimGorunusu', () => ({ iosGorunusu: jest.fn(() => ({ title: 'kart', categoryIdentifier: 'resimli' })) }));
 jest.mock('react-native', () => ({ Platform: { OS: 'android' } }));
 jest.mock('adhan');
 jest.mock('@react-native-async-storage/async-storage');
@@ -345,6 +346,19 @@ describe('IftarSayacBildirimServisi', () => {
     expect(mockStartCountdown).not.toHaveBeenCalled();
     expect(notifee.createTriggerNotification).not.toHaveBeenCalled();
     expect(notifee.displayNotification).not.toHaveBeenCalled();
+
+    // iPhone'da yalnız "iftar vakti girdi" bildirimi, resimli iPhone görünüşüyle.
+    const [girdi] = vakitGirdileri();
+    expect(vakitGirdileri()).toHaveLength(1);
+    expect(girdi.trigger.date.getTime()).toBe(mockPrayerTimes.maghrib.getTime());
+    expect(girdi.content).toEqual(expect.objectContaining({ title: 'kart', categoryIdentifier: 'resimli' }));
+  });
+
+  it('iPhone: akşam geçtiyse iftar bildirimi yeniden çalınmaz', async () => {
+    saatiDondur('2026-02-19T18:05:00');
+    (Platform as any).OS = 'ios';
+    await IftarSayacBildirimServisi.getInstance().yapilandirVePlanla({ aktif: true, koordinatlar: { lat: 41, lng: 29 } });
+    expect(vakitGirdileri()).toHaveLength(0);
   });
 
   // ==================== Kanal onbellegi ====================

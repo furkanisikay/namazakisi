@@ -54,7 +54,7 @@ function DakikaAdimlayici({
 }: {
   ad: string;
   deger: number;
-  onDegistir: (yeni: number) => void;
+  onDegistir: (yon: -1 | 1) => void;
 }) {
   const renkler = useRenkler();
   const s = useMetin();
@@ -64,7 +64,7 @@ function DakikaAdimlayici({
     const kapali = yon < 0 ? deger <= -OFSET_SINIRI : deger >= OFSET_SINIRI;
     return (
       <TouchableOpacity
-        onPress={() => onDegistir(deger + yon)}
+        onPress={() => onDegistir(yon)}
         disabled={kapali}
         className="w-11 h-11 rounded-xl items-center justify-center"
         style={{ backgroundColor: renkler.arkaplan, borderWidth: 1, borderColor: renkler.sinir, opacity: kapali ? 0.4 : 1 }}
@@ -117,10 +117,13 @@ export const HesapYontemiSayfasi: React.FC = () => {
   const yerAdi = konum.dunyaSehri?.ad || konum.seciliIlceAdi || konum.seciliIlAdi || konum.gpsAdres?.il || '';
 
   const kaydet = useCallback(
-    (degisiklik: Partial<HesapAyari>) => {
-      void dispatch(hesapAyariniKaydet({ ...ayar, ...degisiklik, secildi: true }));
-    },
-    [dispatch, ayar],
+    // Taban çizimdeki kopya değil store'un O ANKİ ayarı: hızlı dokunuşlar birbirini ezmesin.
+    (degisiklikAl: (guncel: HesapAyari) => Partial<HesapAyari>) =>
+      dispatch((gonder, getState) => {
+        const guncel = getState().hesap.ayar;
+        void gonder(hesapAyariniKaydet({ ...guncel, ...degisiklikAl(guncel), secildi: true }));
+      }),
+    [dispatch],
   );
 
   const profilSecenekleri = useMemo<Secenek<HesapProfiliKimligi>[]>(
@@ -145,12 +148,14 @@ export const HesapYontemiSayfasi: React.FC = () => {
   );
 
   const ofsetDegistir = useCallback(
-    (anahtar: VakitOfsetAnahtari, yeni: number) => {
-      const ofsetler = { ...(ayar.ofsetler ?? {}), [anahtar]: Math.max(-OFSET_SINIRI, Math.min(OFSET_SINIRI, yeni)) };
-      if (ofsetler[anahtar] === 0) delete ofsetler[anahtar];
-      kaydet({ ofsetler: Object.keys(ofsetler).length ? ofsetler : undefined });
-    },
-    [ayar.ofsetler, kaydet],
+    (anahtar: VakitOfsetAnahtari, yon: -1 | 1) =>
+      kaydet((guncel) => {
+        const yeni = (guncel.ofsetler?.[anahtar] ?? 0) + yon;
+        const ofsetler = { ...(guncel.ofsetler ?? {}), [anahtar]: Math.max(-OFSET_SINIRI, Math.min(OFSET_SINIRI, yeni)) };
+        if (ofsetler[anahtar] === 0) delete ofsetler[anahtar];
+        return { ofsetler: Object.keys(ofsetler).length ? ofsetler : undefined };
+      }),
+    [kaydet],
   );
 
   const kaynagiAc = useCallback(() => {
@@ -240,7 +245,7 @@ export const HesapYontemiSayfasi: React.FC = () => {
         <SecenekListesi
           secenekler={profilSecenekleri}
           secili={ayar.profil}
-          onSec={(p) => kaydet({ profil: p, ikindi: undefined })}
+          onSec={(p) => kaydet(() => ({ profil: p, ikindi: undefined }))}
           erisimEtiketi={s.genel.ekranlar.HesapYontemiAyarlari}
         />
         <NotSatiri metin={m.secimDegismez} style={{ marginTop: 10 }} />
@@ -251,7 +256,7 @@ export const HesapYontemiSayfasi: React.FC = () => {
         <SecenekListesi
           secenekler={ikindiSecenekleri}
           secili={ikindi}
-          onSec={(i) => kaydet({ ikindi: i === profil.ikindi ? undefined : i })}
+          onSec={(i) => kaydet(() => ({ ikindi: i === profil.ikindi ? undefined : i }))}
           erisimEtiketi={m.ikindiVakti}
         />
         <NotSatiri metin={m.ikindiNotu} style={{ marginTop: 10 }} />
@@ -265,7 +270,7 @@ export const HesapYontemiSayfasi: React.FC = () => {
               <DakikaAdimlayici
                 ad={s.vakit.adlar[anahtar]}
                 deger={ayar.ofsetler?.[anahtar] ?? 0}
-                onDegistir={(yeni) => ofsetDegistir(anahtar, yeni)}
+                onDegistir={(yon) => ofsetDegistir(anahtar, yon)}
               />
             </View>
           ))}

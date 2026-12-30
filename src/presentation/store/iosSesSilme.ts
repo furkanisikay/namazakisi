@@ -30,6 +30,7 @@ const YUKLEYICILER: Readonly<Record<SesYuzeyi, () => unknown>> = {
         (require('./yatisHatirlatmaSlice') as typeof import('./yatisHatirlatmaSlice')).yatisHatirlatmaAyarlariniYukle(),
     takvim: () =>
         (require('./takvimCakismaSlice') as typeof import('./takvimCakismaSlice')).takvimCakismaAyarlariniYukle(),
+    oruc: () => (require('./orucSlice') as typeof import('./orucSlice')).orucAyarlariniYukle(),
     vakitSesi: () =>
         (require('./vakitBildirimSlice') as typeof import('./vakitBildirimSlice')).vakitBildirimSesleriniYukle(),
 };

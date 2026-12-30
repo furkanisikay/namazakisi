@@ -4,7 +4,6 @@
  */
 import React from 'react';
 import { fireEvent, render } from '@testing-library/react-native';
-import { Platform } from 'react-native';
 import { useAppDispatch, useAppSelector } from '../../../store/hooks';
 import { useRenkler } from '../../../../core/theme';
 import { orucAyariniGuncelle } from '../../../store/orucSlice';
@@ -49,8 +48,9 @@ jest.mock('../../../../domain/services/OnizlemeSesServisi', () => ({
 
 const mockIftar = jest.fn();
 const mockSahur = jest.fn();
+let mockSayacVar = true;
 jest.mock('../../../hooks/useRamazanSayaclari', () => ({
-    useRamazanSayaclari: () => ({ iftar: false, sahur: true, iftarDegistir: mockIftar, sahurDegistir: mockSahur }),
+    useRamazanSayaclari: () => ({ kullanilabilir: mockSayacVar, iftar: false, sahur: true, iftarDegistir: mockIftar, sahurDegistir: mockSahur }),
 }));
 
 const RENKLER = {
@@ -120,17 +120,18 @@ describe('OrucBolumu', () => {
         expect(guncelleMock.mock.calls[0][0].gunler.tarihler).toContain(yarin);
     });
 
-    it('Android: iftar/sahur geri sayımı bu sayfada, oruç günlerine bağlı olduğunu söyler', () => {
-        jest.replaceProperty(Platform, 'OS', 'android');
+    it('iftar/sahur geri sayımı bu sayfada (Android bildirimi, iPhone canlı etkinliği), oruç günlerine bağlı olduğunu söyler', () => {
+        mockSayacVar = true;
         const e = kur(KAPALI);
         expect(e.getByTestId('oruc-sayac-not').props.children).toBe('Sayaçlar yalnız oruç günlerinizde görünür.');
         fireEvent(e.getByTestId('oruc-sayac-iftar'), 'valueChange', true);
         expect(mockIftar).toHaveBeenCalledWith(true);
     });
 
-    it('iPhone: geri sayım bölümü yok (sayaç Android bildirimidir)', () => {
-        jest.replaceProperty(Platform, 'OS', 'ios');
+    it('canlı etkinlik taşımayan iPhone build\'inde geri sayım bölümü yok', () => {
+        mockSayacVar = false;
         const e = kur(KAPALI);
         expect(e.queryByTestId('oruc-sayac-iftar')).toBeNull();
+        mockSayacVar = true;
     });
 });

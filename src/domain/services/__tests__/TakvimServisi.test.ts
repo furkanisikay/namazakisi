@@ -5,6 +5,7 @@
 
 import * as Calendar from 'expo-calendar/legacy';
 import { TakvimServisi } from '../TakvimServisi';
+import { TAKVIM_AZAMI_GUN } from '../../../core/takvim/aktarimOzeti';
 
 // ─── Mock'lar ──────────────────────────────────────────────────────────────────
 
@@ -166,6 +167,28 @@ describe('TakvimServisi', () => {
         });
     });
 
+    describe('takvimOlaylariOlustur — başarısız yazma ve takvim değişimi', () => {
+        it('hiçbir etkinlik yazılamadıysa hata fırlatır, eski takvime dokunmaz', async () => {
+            (mockCalendar.createEventAsync as jest.Mock).mockRejectedValue(new Error('takvim yok'));
+
+            await expect(
+                servis.takvimOlaylariOlustur(ayarlarOlustur() as never, KOORDINAT, 'cal-eski')
+            ).rejects.toThrow('Etkinlikler oluşturulurken hata oluştu.');
+
+            expect((mockCalendar.getEventsAsync as jest.Mock).mock.calls.map(([t]) => t)).toEqual([['cal-1']]);
+        });
+
+        it('takvim değiştiyse önceki takvimdeki etkinlikler de silinir', async () => {
+            (mockCalendar.getEventsAsync as jest.Mock).mockImplementation(async ([t]: string[]) =>
+                t === 'cal-eski' ? [{ id: 'eski', notes: OLUSTURULDU_NOTU }] : []
+            );
+
+            await servis.takvimOlaylariOlustur(ayarlarOlustur() as never, KOORDINAT, 'cal-eski');
+
+            expect(mockCalendar.deleteEventAsync).toHaveBeenCalledWith('eski');
+        });
+    });
+
     // ─── hesaplaBaslangic (private) ──────────────────────────────────────────
 
     describe('hesaplaBaslangic — başlangıç tipi mantığı', () => {
@@ -210,20 +233,20 @@ describe('TakvimServisi', () => {
             expect(mockCalendar.deleteEventAsync).not.toHaveBeenCalledWith('b');
         });
 
-        it('gün sayısı düşük olsa bile en az 31 günlük aralığı tarar (orphan önleme)', async () => {
+        it('gün sayısı düşük olsa bile ekranın izin verdiği en uzun aralığı (90 gün) tarar', async () => {
             await servis.eskiOlaylariTemizle('cal-1', 7);
 
             const [, baslangic, bitis] = (mockCalendar.getEventsAsync as jest.Mock).mock.calls[0];
             const gunFarki = Math.round((bitis.getTime() - baslangic.getTime()) / (24 * 60 * 60 * 1000));
-            expect(gunFarki).toBeGreaterThanOrEqual(31);
+            expect(gunFarki).toBe(TAKVIM_AZAMI_GUN);
         });
 
-        it('gün sayısı 31’den büyükse o değeri kullanır', async () => {
-            await servis.eskiOlaylariTemizle('cal-1', 60);
+        it('gün sayısı sınırdan büyükse o değeri kullanır', async () => {
+            await servis.eskiOlaylariTemizle('cal-1', 120);
 
             const [, baslangic, bitis] = (mockCalendar.getEventsAsync as jest.Mock).mock.calls[0];
             const gunFarki = Math.round((bitis.getTime() - baslangic.getTime()) / (24 * 60 * 60 * 1000));
-            expect(gunFarki).toBe(60);
+            expect(gunFarki).toBe(120);
         });
     });
 
@@ -258,15 +281,15 @@ describe('TakvimServisi', () => {
     // ─── etkinlikleriSil ──────────────────────────────────────────────────────
 
     describe('etkinlikleriSil', () => {
-        it('başarıyla silinen etkinlik sayısını döndürür', async () => {
+        it('silinemeyen etkinliklerin kimliğini döndürür, kalanları siler', async () => {
             (mockCalendar.deleteEventAsync as jest.Mock)
                 .mockResolvedValueOnce(undefined)
                 .mockRejectedValueOnce(new Error('silinemedi'))
                 .mockResolvedValueOnce(undefined);
 
-            const silinen = await servis.etkinlikleriSil(['a', 'b', 'c']);
+            const silinemeyen = await servis.etkinlikleriSil(['a', 'b', 'c']);
 
-            expect(silinen).toBe(2);
+            expect(silinemeyen).toEqual(['b']);
             expect(mockCalendar.deleteEventAsync).toHaveBeenCalledTimes(3);
         });
     });

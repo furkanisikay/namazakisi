@@ -186,7 +186,7 @@ export const CumaHatirlatmaBolumu: React.FC<CumaHatirlatmaBolumuProps> = ({ basl
             ekHatirlatmaPencereTanimi({
                 kaynak: 'cuma',
                 yuzey: 'cuma',
-                anonsVakitAdi: 'Cuma',
+                anonsVakitAdi: metin().vakit.cuma,
                 baslik: metin().hatirlatma.cuma.baslik,
                 baslikKucuk: metin().hatirlatma.cuma.baslikKucuk,
                 ikon: 'mosque',

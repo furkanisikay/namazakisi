@@ -27,8 +27,11 @@ const initialState: OzelliklerState = {
     yuklendi: false,
 };
 
-async function kaydet(durum: OzelliklerKalici): Promise<void> {
-    await AsyncStorage.setItem(DEPOLAMA_ANAHTARLARI.GORULEN_OZELLIKLER, JSON.stringify(durum));
+async function kaydet({ gorulenIdler, kapatilanKartIdler }: OzelliklerKalici): Promise<void> {
+    await AsyncStorage.setItem(
+        DEPOLAMA_ANAHTARLARI.GORULEN_OZELLIKLER,
+        JSON.stringify({ gorulenIdler, kapatilanKartIdler })
+    );
 }
 
 export const ozellikleriYukle = createAsyncThunk(
@@ -49,42 +52,26 @@ export const ozellikleriYukle = createAsyncThunk(
     }
 );
 
+/** Durum `pending`'de birleşmiştir (aynı anda gelen işaretler birbirini ezmesin); burada yalnız yazılır. */
 export const ozellikGorulduIsaretle = createAsyncThunk(
     'ozellikler/gorulduIsaretle',
-    async (id: string | string[], { getState }) => {
-        const state = getState() as RootState;
-        const mevcut = state.ozellikler;
-        const yeniIdler = Array.isArray(id) ? id : [id];
-        const gorulenIdler = Array.from(new Set([...mevcut.gorulenIdler, ...yeniIdler]));
-        const durum: OzelliklerKalici = {
-            gorulenIdler,
-            kapatilanKartIdler: mevcut.kapatilanKartIdler,
-        };
+    async (_id: string | string[], { getState }) => {
         try {
-            await kaydet(durum);
+            await kaydet((getState() as RootState).ozellikler);
         } catch (hata) {
             Logger.error('OzelliklerSlice', 'Görüldü işaretlenemedi', hata);
         }
-        return durum;
     }
 );
 
 export const ozellikKartiKapat = createAsyncThunk(
     'ozellikler/kartiKapat',
-    async (id: string, { getState }) => {
-        const state = getState() as RootState;
-        const mevcut = state.ozellikler;
-        const kapatilanKartIdler = Array.from(new Set([...mevcut.kapatilanKartIdler, id]));
-        const durum: OzelliklerKalici = {
-            gorulenIdler: mevcut.gorulenIdler,
-            kapatilanKartIdler,
-        };
+    async (_id: string, { getState }) => {
         try {
-            await kaydet(durum);
+            await kaydet((getState() as RootState).ozellikler);
         } catch (hata) {
             Logger.error('OzelliklerSlice', 'Kart kapatılamadı', hata);
         }
-        return durum;
     }
 );
 
@@ -99,13 +86,11 @@ const ozelliklerSlice = createSlice({
                 state.kapatilanKartIdler = action.payload.kapatilanKartIdler;
                 state.yuklendi = true;
             })
-            .addCase(ozellikGorulduIsaretle.fulfilled, (state, action) => {
-                state.gorulenIdler = action.payload.gorulenIdler;
-                state.kapatilanKartIdler = action.payload.kapatilanKartIdler;
+            .addCase(ozellikGorulduIsaretle.pending, (state, action) => {
+                state.gorulenIdler = Array.from(new Set(state.gorulenIdler.concat(action.meta.arg)));
             })
-            .addCase(ozellikKartiKapat.fulfilled, (state, action) => {
-                state.gorulenIdler = action.payload.gorulenIdler;
-                state.kapatilanKartIdler = action.payload.kapatilanKartIdler;
+            .addCase(ozellikKartiKapat.pending, (state, action) => {
+                state.kapatilanKartIdler = Array.from(new Set(state.kapatilanKartIdler.concat(action.meta.arg)));
             });
     },
 });

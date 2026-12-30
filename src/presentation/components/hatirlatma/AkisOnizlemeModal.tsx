@@ -29,7 +29,7 @@ import { useRenkler } from '../../../core/theme';
 import { useDonanimGeriTusu } from '../../hooks/useDonanimGeriTusu';
 import type { VakitMuhafizAyari } from '../../../core/muhafiz/matrisTipleri';
 import { bildirimSesiGerekliMi } from '../../../core/muhafiz/motorAdaptoru';
-import { OnizlemeSesServisi } from '../../../domain/services/OnizlemeSesServisi';
+import { onizlemeyiBitir } from '../../../domain/services/AnonsOnizlemeServisi';
 import { anonsMetniniCoz } from '../../../core/muhafiz/anonsMetni';
 import {
     basligiOlustur,
@@ -87,9 +87,9 @@ export const AkisOnizlemeModal: React.FC<AkisOnizlemeModalProps> = ({
     // `RingtoneManager` calmayi surdurur ve `AudioPlayer` serbest birakilmaz.
     useEffect(() => {
         if (gorunur) return;
-        OnizlemeSesServisi.temizle();
+        onizlemeyiBitir();
     }, [gorunur]);
-    useEffect(() => () => OnizlemeSesServisi.temizle(), []);
+    useEffect(() => onizlemeyiBitir, []);
 
     const girisYonu = tanim.yon === 'girisindenItibaren';
 
@@ -288,13 +288,17 @@ export const AkisOnizlemeModal: React.FC<AkisOnizlemeModalProps> = ({
                                                 borderLeftWidth: 4,
                                                 borderLeftColor: bilgi.renk,
                                             }}
-                                            accessible
-                                            accessibilityLabel={`${esikIfadesi(adim.olcuDk, tanim.yon)}, ${adimEtiketi}${tonErisim}, ${kanalListesiMetni(tetikKanallari)}${alarmEtiketi ? `, ${alarmEtiketi}` : ''}`}
                                         >
                                             {/* Adım başlığı: SAAT büyük, yönlü ifade küçük ("45 dk" tek
                                                 başına giriş yönünde belirsizdi — kala mı, sonra mı?);
-                                                kanallar sağda ikon çipi. Orta noktalı metin yok. */}
-                                            <View className="flex-row items-center mb-2">
+                                                kanallar sağda ikon çipi. Orta noktalı metin yok.
+                                                Etiket kartta değil BURADA: iOS'ta `accessible` kart
+                                                metinleri ve "Dinle" düğmesini VoiceOver'a kapatır. */}
+                                            <View
+                                                className="flex-row items-center mb-2"
+                                                accessible
+                                                accessibilityLabel={`${esikIfadesi(adim.olcuDk, tanim.yon)}, ${adimEtiketi}${tonErisim}, ${kanalListesiMetni(tetikKanallari)}${alarmEtiketi ? `, ${alarmEtiketi}` : ''}`}
+                                            >
                                                 <View
                                                     className="w-2.5 h-2.5 rounded-full mr-2"
                                                     style={{ backgroundColor: bilgi.renk }}

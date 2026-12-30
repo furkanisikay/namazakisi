@@ -60,7 +60,7 @@ export const gecAnahtari = (namazAdi: string): string => `${namazAdi}#gec`;
 // Uygulama meta verileri
 export const UYGULAMA = {
   ADI: 'Namaz Akışı', // dil-haric: marka adı (her dilde aynı)
-  VERSIYON: '0.94.0',
+  VERSIYON: '0.95.0',
   /** Etkin dilde (getter). */
   get ACIKLAMA(): string {
     return metin().genel.hakkinda.uygulamaAciklamasi;
@@ -187,6 +187,9 @@ export const DEPOLAMA_ANAHTARLARI = {
   MUHAFIZ_PLAN_KAYDI: '@namaz_akisi/muhafiz_plan_kaydi',
   // Ek hatirlatma yuzeylerinin ayni kaydi; sonuna `_<yuzey>` eklenir (`hatirlatmaPlanKapisi`).
   HATIRLATMA_PLAN_KAYDI: '@namaz_akisi/hatirlatma_plan_kaydi',
+  // Ana ekran kutularina son yazilan yukun ozeti; sonuna `_<yuk>` eklenir (`sonYazimKaydi`).
+  // Cihaza ozgu → yedeklemeye GIRMEZ.
+  WIDGET_SON_YAZIM: '@namaz_akisi/widget_son_yazim',
   // iOS anons kliplerinin son kullanim gunleri (GC icin). CIHAZA OZGUDUR — dosyalar
   // bu cihazin Library/Sounds'unda yasar; yedekleme beyaz listesine GIRMEZ.
   IOS_ANONS_KLIP_KULLANIMI: '@namaz_akisi/ios_anons_klip_kullanimi',
