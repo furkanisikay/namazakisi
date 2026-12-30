@@ -48,6 +48,9 @@ class RekatOlcer(
 
     private var kip = Kip.KAPALI
     private var gecis = 0
+    /** Bekletmeliden canlıya geçişte canlıdan gelenler; eskinin kuyruğu boşalınca sırayla işlenir. */
+    private val bekleyen = ArrayList<Olcum>()
+    private var canliyaGeciyor = false
     private var bitti = false
     private var sonGecti = 0L
 
@@ -61,6 +64,18 @@ class RekatOlcer(
             gecenSure()
             oturum.yakinlik(e.values[0] < minOf(5f, e.sensor.maximumRange))
             kipSec()
+        }
+        override fun onAccuracyChanged(s: Sensor?, d: Int) = Unit
+    }
+
+    private class Olcum(val tur: Int, val t: Long, val x: Float, val y: Float, val z: Float)
+
+    private val canliDinleyici = object : SensorEventListener {
+        override fun onSensorChanged(e: SensorEvent) {
+            if (bitti) return
+            val v = e.values
+            if (canliyaGeciyor) bekleyen.add(Olcum(e.sensor.type, e.timestamp, v[0], v[1], v[2]))
+            else isle(e.sensor.type, e.timestamp, v[0], v[1], v[2])
         }
         override fun onAccuracyChanged(s: Sensor?, d: Int) = Unit
     }
@@ -81,7 +96,7 @@ class RekatOlcer(
     fun kapat() = calistir {
         bitti = true
         sm.unregisterListener(yakinlikDinleyici)
-        sm.unregisterListener(this)
+        olcumuBirak()
         if (kilit.isHeld) kilit.release()
         isci.quitSafely()
     }
@@ -106,6 +121,17 @@ class RekatOlcer(
             else -> Kip.BEKLETMELI
         }
         if (yeni == kip) return
+        // Secdeden kalkışa denk gelen yarım saniyelik boşluk bile ilk rekâtı yutuyordu: canlı ölçüm
+        // eskisi kapanmadan açılır, eskinin kuyruğu boşalınca kaldığı yerden sürer.
+        if (kip == Kip.BEKLETMELI && yeni == Kip.CANLI) {
+            canliyaGeciyor = true
+            gecis = 2
+            kilit.acquire(KILIT_EN_UZUN_MS)
+            dinle(canliDinleyici, 0)
+            sm.flush(this)
+            el.postDelayed({ if (gecis > 0) { gecis = 0; kipSecKesin() } }, 1_500)
+            return
+        }
         // Kuyrukta bekleyen örnekler kaybolmasın: önce boşalt, sonra geç.
         if (kip == Kip.BEKLETMELI && sm.flush(this)) {
             gecis = 2
@@ -117,29 +143,48 @@ class RekatOlcer(
 
     private fun kipSecKesin() {
         if (bitti) return
+        if (canliyaGeciyor) {
+            canliyaGeciyor = false
+            sm.unregisterListener(this)
+            kip = Kip.CANLI
+            for (o in bekleyen) if (!bitti) isle(o.tur, o.t, o.x, o.y, o.z)
+            bekleyen.clear()
+            return
+        }
         gec(if (!oturum.olcumGerek) Kip.YAKINLIK else if (oturum.canliGerek) Kip.CANLI else Kip.BEKLETMELI)
     }
 
     private fun gec(yeni: Kip) {
         if (yeni == kip) return
-        sm.unregisterListener(this)
+        olcumuBirak()
         eslestirici.sifirla()
         kip = yeni
         sonGecti = SystemClock.elapsedRealtime()
         val olc = yeni == Kip.BEKLETMELI || yeni == Kip.CANLI
         if (olc && (yeni == Kip.CANLI || !uyandiran)) kilit.acquire(KILIT_EN_UZUN_MS) else if (kilit.isHeld) kilit.release()
         if (!olc) return
-        val beklet = if (yeni == Kip.CANLI) 0 else BEKLETME_US
+        if (yeni == Kip.CANLI) dinle(canliDinleyici, 0) else dinle(this, BEKLETME_US)
+    }
+
+    private fun dinle(kim: SensorEventListener, beklet: Int) {
         for (s in listOfNotNull(ivme, donus)) {
-            if (!sm.registerListener(this, s, ORNEK_US, beklet, el)) Log.w("Rekat", "Algilayici acilamadi: ${s.name}")
+            if (!sm.registerListener(kim, s, ORNEK_US, beklet, el)) Log.w("Rekat", "Algilayici acilamadi: ${s.name}")
         }
+    }
+
+    private fun olcumuBirak() {
+        sm.unregisterListener(this)
+        sm.unregisterListener(canliDinleyici)
     }
 
     override fun onSensorChanged(e: SensorEvent) {
         if (bitti) return
         val v = e.values
-        if (e.sensor.type == Sensor.TYPE_GYROSCOPE) eslestirici.donus(e.timestamp, v[0], v[1], v[2])
-        else eslestirici.ivme(e.timestamp, v[0], v[1], v[2])
+        isle(e.sensor.type, e.timestamp, v[0], v[1], v[2])
+    }
+
+    private fun isle(tur: Int, t: Long, x: Float, y: Float, z: Float) {
+        if (tur == Sensor.TYPE_GYROSCOPE) eslestirici.donus(t, x, y, z) else eslestirici.ivme(t, x, y, z)
         kipSec()
     }
 

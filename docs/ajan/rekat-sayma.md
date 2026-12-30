@@ -33,6 +33,7 @@ Telefon cepte ya da saat bilekte: her rekâtta sayı kadar titreşim, namaz biti
 ## Kendiliğinden başlama
 - Alışkanlık koçla ortaktır (`core/koc/aliskanlik.ts`), penceresi `core/rekat/aliskanlik.ts`tedir: vakit başına son 14 günde ≥5 kayıt ve orta %60'ın yayılımı ≤20 dk ise pencere açılır; yoksa kendiliğinden açılmaz (tahmin yok). Kişi vakti elle açarsa seçtiği dakikanın çevresinde açılır (`VARSAYILAN_OTO_DK`). Pencere 24-40 dk'dır, cuma öğlesinde ve özel günde kurulmaz.
 - Android'de her an yalnız sıradaki pencerenin TAM alarmı kuruludur (arka planda ön plan servisi başlatma hakkı yalnız ondadır). Telefonda pencere yakınlık algılayıcısıyla (cepte mi) beklenir; namaza durulmadan 50 Hz ölçüm açılmaz.
+- **Bekletmeliden canlıya geçişte ölçümü kapatıp açma:** canlı dinleyici önce açılır, eskisi kuyruğu boşalınca kapanır, çakışan örnek zaman damgasıyla atılır (`RekatOlcer.kipSec`, `OrnekEslestirici`). Kalkışa denk gelen 0,3-1,5 sn'lik boşluk ilk rekâtı yutuyor, farz sünnete karışıyordu.
 - Açılmış pencerenin kaydı (`son_acilan`) cihaz saati geri alınınca ileride kalabilir; `RekatDeposu.sonAcilan` onu siler, yoksa sonraki pencereler sessizce atlanırdı.
 - iPhone arka planda kendiliğinden başlatamaz: aynı pencereye bildirim kurulur (en çok 3; `rekat_hatirlat_…`), dokununca sayfa açılıp sayma başlar. Sayfanın `basla` parametresi yalnız boolean `true` ile çalışır (dış bağlantı dizedir, sayma başlatamaz).
 

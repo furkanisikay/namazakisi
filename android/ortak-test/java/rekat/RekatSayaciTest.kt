@@ -191,4 +191,25 @@ class RekatSayaciTest {
         assertEquals(listOf(140L, 220L, 320L), TitresimGucu.entries.map { RekatOturumu.desen(1, it)[1] })
         assertNull(RekatOturumu.desen(0).firstOrNull())
     }
+
+    /** Ölçüm bekletmeliden canlıya, yarım saniye çakışarak geçer ([RekatOlcer]): hangi anda olursa olsun sayım aynı kalır. */
+    @Test
+    fun `canli olcume gecerken iki kez gelen ornekler sayimi degistirmez`() {
+        val k = kayit("cep-3-2")
+        for (gecis in 900..1500 step 25) {
+            val o = RekatOturumu(listOf(NamazBolumu(3, true), NamazBolumu(2, false)), k.yer, otomatik = true)
+            val c = ArrayList<Int>()
+            var n = 0
+            val e = OrnekEslestirici { t, ax, ay, az, wx, wy, wz -> n++; o.ornek(t, ax, ay, az, wx, wy, wz)?.let { c.add(it.titresim) } }
+            fun ver(i: Int) {
+                val t = (i + 1) * 20_000_000L
+                fun v(j: Int) = k.v(i, j).toFloat()
+                e.donus(t, v(3), v(4), v(5)); e.ivme(t, v(0), v(1), v(2))
+            }
+            for (i in 0 until gecis) ver(i)
+            for (i in gecis - 25 until k.n) ver(i)
+            assertEquals(k.n, n)
+            assertEquals("gecis $gecis", listOf(2, 3, RekatOturumu.BITTI, 2, RekatOturumu.BITTI), c)
+        }
+    }
 }

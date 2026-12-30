@@ -28,19 +28,24 @@ class OrnekEslestirici(
     private var wy = 0.0
     private var wz = 0.0
     private var sonDonus = 0L
+    private var sonIvme = 0L
     private var son = 0L
     private var sx = 0.0
     private var sy = 0.0
     private var sz = 0.0
     private var sn = 0
 
+    /** Kip geçişinde iki dinleyici kısa süre birlikte açıktır: aynı örnek ikinci kez gelirse atılır. */
     fun ivme(t: Long, x: Float, y: Float, z: Float) {
+        if (t <= sonIvme) return
+        sonIvme = t
         if (ivmeler.n == KAPASITE) islet()
         ivmeler.ekle(t, x, y, z)
         bosalt()
     }
 
     fun donus(t: Long, x: Float, y: Float, z: Float) {
+        if (t <= sonDonus) return
         // İvme hiç gelmiyorsa kuyruk taşmasın.
         if (donusler.n == KAPASITE) donusler.at()
         donusler.ekle(t, x, y, z)
