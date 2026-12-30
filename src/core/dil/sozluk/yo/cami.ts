@@ -341,4 +341,13 @@ export const cami: Sozluk['cami'] = {
     kisayollariAcin: 'Ṣí Shortcuts',
     kisayollarAcilamadi: 'Shortcuts kò lè ṣí. Ó lè jẹ́ pé a ti pa ìṣàfilọ́lẹ̀ náà rẹ́; ẹ lè fi sórí ẹ̀rọ láti App Store.',
   },
+  /** iPhone camiden çıkış sorusu (Android `camigeofence_kildiniz_mi` ile aynı söz). */
+  kildinizMi: {
+    sabah: 'Ṣé ẹ ti kí Subh?',
+    ogle: 'Ṣé ẹ ti kí Ṭḥuhr?',
+    ikindi: 'Ṣé ẹ ti kí ‘Asr?',
+    aksam: 'Ṣé ẹ ti kí Mọgrib?',
+    yatsi: 'Ṣé ẹ ti kí ‘Iṣā’?',
+    cuma: 'Ṣé ẹ ti kí Jum‘ah?',
+  },
 };

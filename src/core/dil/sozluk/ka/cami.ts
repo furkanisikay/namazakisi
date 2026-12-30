@@ -341,4 +341,13 @@ export const cami: Sozluk['cami'] = {
     kisayollariAcin: 'Shortcuts-ის გახსნა',
     kisayollarAcilamadi: 'Shortcuts ვერ გაიხსნა. შესაძლოა აპი წაშლილია; მისი დაყენება App Store-დან შეგიძლიათ.',
   },
+  /** iPhone camiden çıkış sorusu (Android `camigeofence_kildiniz_mi` ile aynı söz). */
+  kildinizMi: {
+    sabah: 'შეასრულეთ ფაჯრი?',
+    ogle: 'შეასრულეთ ზუჰრი?',
+    ikindi: 'შეასრულეთ ასრი?',
+    aksam: 'შეასრულეთ მაღრიბი?',
+    yatsi: 'შეასრულეთ იშა?',
+    cuma: 'შეასრულეთ პარასკევის ლოცვა?',
+  },
 };

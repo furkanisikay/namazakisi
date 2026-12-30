@@ -346,4 +346,13 @@ export const cami: Sozluk['cami'] = {
     kisayollariAcin: 'Shortcuts खोलें',
     kisayollarAcilamadi: 'Shortcuts नहीं खुल सका। मुमकिन है ऐप मिटा दिया गया हो; इसे App Store से इंस्टॉल किया जा सकता है।',
   },
+  /** iPhone camiden çıkış sorusu (Android `camigeofence_kildiniz_mi` ile aynı söz). */
+  kildinizMi: {
+    sabah: 'क्या आपने फ़ज्र की नमाज़ पढ़ ली?',
+    ogle: 'क्या आपने ज़ुहर की नमाज़ पढ़ ली?',
+    ikindi: 'क्या आपने अस्र की नमाज़ पढ़ ली?',
+    aksam: 'क्या आपने मग़रिब की नमाज़ पढ़ ली?',
+    yatsi: 'क्या आपने इशा की नमाज़ पढ़ ली?',
+    cuma: 'क्या आपने जुमा की नमाज़ पढ़ ली?',
+  },
 };

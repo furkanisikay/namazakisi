@@ -341,4 +341,13 @@ export const cami: Sozluk['cami'] = {
     kisayollariAcin: 'Öppna Genvägar',
     kisayollarAcilamadi: 'Genvägar kunde inte öppnas. Appen kan ha raderats; du kan installera den från App Store.',
   },
+  /** iPhone camiden çıkış sorusu (Android `camigeofence_kildiniz_mi` ile aynı söz). */
+  kildinizMi: {
+    sabah: 'Har du bett Fajr?',
+    ogle: 'Har du bett Dhuhr?',
+    ikindi: 'Har du bett Asr?',
+    aksam: 'Har du bett Maghrib?',
+    yatsi: 'Har du bett Isha?',
+    cuma: 'Har du bett fredagsbönen?',
+  },
 };

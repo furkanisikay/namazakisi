@@ -341,4 +341,13 @@ export const cami: Sozluk['cami'] = {
     kisayollariAcin: 'Shortcuts ખોલો',
     kisayollarAcilamadi: 'Shortcuts ખૂલી શક્યું નહીં. ઍપ ડિલીટ થઈ હોઈ શકે; તમે તેને App Storeમાંથી ઇન્સ્ટૉલ કરી શકો છો.',
   },
+  /** iPhone camiden çıkış sorusu (Android `camigeofence_kildiniz_mi` ile aynı söz). */
+  kildinizMi: {
+    sabah: 'શું તમે ફજર પઢી લીધી?',
+    ogle: 'શું તમે ઝોહર પઢી લીધી?',
+    ikindi: 'શું તમે અસર પઢી લીધી?',
+    aksam: 'શું તમે મગરિબ પઢી લીધી?',
+    yatsi: 'શું તમે ઈશા પઢી લીધી?',
+    cuma: 'શું તમે જુમ્મા પઢી લીધી?',
+  },
 };

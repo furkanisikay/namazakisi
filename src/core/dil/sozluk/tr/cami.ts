@@ -354,4 +354,13 @@ export const cami = {
     kisayollariAcin: "Kısayollar'ı açın",
     kisayollarAcilamadi: "Kısayollar açılamadı. Uygulama silinmiş olabilir; App Store'dan yükleyebilirsiniz.",
   },
+  /** iPhone camiden çıkış sorusu (Android `camigeofence_kildiniz_mi` ile aynı söz). */
+  kildinizMi: {
+    sabah: 'Sabah namazını kıldınız mı?',
+    ogle: 'Öğle namazını kıldınız mı?',
+    ikindi: 'İkindi namazını kıldınız mı?',
+    aksam: 'Akşam namazını kıldınız mı?',
+    yatsi: 'Yatsı namazını kıldınız mı?',
+    cuma: 'Cuma namazını kıldınız mı?',
+  },
 } as const;

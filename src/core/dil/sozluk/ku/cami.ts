@@ -340,4 +340,13 @@ export const cami: Sozluk['cami'] = {
     kisayollariAcin: 'Shortcuts vekin',
     kisayollarAcilamadi: 'Shortcuts venebû. Dibe ku sepan hatibe jêbirin; hûn dikarin wê ji App Store saz bikin.',
   },
+  /** iPhone camiden çıkış sorusu (Android `camigeofence_kildiniz_mi` ile aynı söz). */
+  kildinizMi: {
+    sabah: 'We nimêja Sibe kir?',
+    ogle: 'We nimêja Nîvro kir?',
+    ikindi: 'We nimêja Esir kir?',
+    aksam: 'We nimêja Êvar kir?',
+    yatsi: 'We nimêja Eşa kir?',
+    cuma: 'We nimêja Înî kir?',
+  },
 };

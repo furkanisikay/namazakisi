@@ -340,4 +340,13 @@ export const cami: Sozluk['cami'] = {
     kisayollariAcin: 'Pak-y Shortcuts',
     kisayollarAcilamadi: 'Shortcuts pa tõog n pak ye. B tõe n yik aplikaasõ wã; y tõe n ning-a App Store pʋgẽ.',
   },
+  /** iPhone camiden çıkış sorusu (Android `camigeofence_kildiniz_mi` ile aynı söz). */
+  kildinizMi: {
+    sabah: 'Y pʋʋsa Fagir?',
+    ogle: 'Y pʋʋsa Zafar?',
+    ikindi: 'Y pʋʋsa Laansar?',
+    aksam: 'Y pʋʋsa Magrib?',
+    yatsi: 'Y pʋʋsa Sãanfo?',
+    cuma: 'Y pʋʋsa Arzũma?',
+  },
 };

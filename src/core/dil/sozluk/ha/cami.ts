@@ -340,4 +340,13 @@ export const cami: Sozluk['cami'] = {
     kisayollariAcin: 'Buɗe Shortcuts',
     kisayollarAcilamadi: 'Shortcuts bai buɗe ba. Wataƙila an share manhajar; kuna iya saka ta daga App Store.',
   },
+  /** iPhone camiden çıkış sorusu (Android `camigeofence_kildiniz_mi` ile aynı söz). */
+  kildinizMi: {
+    sabah: 'Kun yi sallar Asuba?',
+    ogle: 'Kun yi sallar Azahar?',
+    ikindi: 'Kun yi sallar Laʼasar?',
+    aksam: 'Kun yi sallar Magariba?',
+    yatsi: 'Kun yi sallar Isha?',
+    cuma: 'Kun yi sallar Jumuʼa?',
+  },
 };

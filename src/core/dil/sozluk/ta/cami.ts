@@ -345,4 +345,13 @@ export const cami: Sozluk['cami'] = {
     kisayollariAcin: 'Shortcuts-ஐத் திறக்க',
     kisayollarAcilamadi: 'Shortcuts-ஐத் திறக்க முடியவில்லை. ஆப்ஸ் நீக்கப்பட்டிருக்கலாம்; App Store-இலிருந்து நிறுவலாம்.',
   },
+  /** iPhone camiden çıkış sorusu (Android `camigeofence_kildiniz_mi` ile aynı söz). */
+  kildinizMi: {
+    sabah: 'ஃபஜ்ர் தொழுதீர்களா?',
+    ogle: 'லுஹர் தொழுதீர்களா?',
+    ikindi: 'அஸர் தொழுதீர்களா?',
+    aksam: 'மஃரிப் தொழுதீர்களா?',
+    yatsi: 'இஷா தொழுதீர்களா?',
+    cuma: 'ஜுமுஆ தொழுதீர்களா?',
+  },
 };

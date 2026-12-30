@@ -12,6 +12,18 @@ import type { DilKodu } from '../dil/diller';
 import type { YeniOzellikCevirisi } from './YeniOzellikler';
 
 export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilKodu, 'tr'>, YeniOzellikCevirisi>>> = {
+  'ios-cami-giris-cikis': {
+    en: {
+        baslik: 'Asks "Have you prayed?" as you leave the mosque',
+        aciklama:
+            'When you enter a mosque near prayer time, a quiet notification arrives; when you leave, it asks whether you prayed. Just tap "I’ve prayed", the app doesn’t open.',
+        detaylar: [
+            'Nearby mosques are watched even when the app is closed',
+            'Walking past or stopping by outside prayer time doesn’t count',
+            '"I’ve prayed" in the notification marks the prayer without opening the app and shows a short prayer',
+        ],
+    },
+  },
   'resimli-bildirim-ios': {
     en: {
         baslik: 'Notifications with the sky of each prayer',

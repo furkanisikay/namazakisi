@@ -340,4 +340,13 @@ export const cami: Sozluk['cami'] = {
     kisayollariAcin: 'Отворете „Бързи команди“',
     kisayollarAcilamadi: '„Бързи команди“ не можаха да се отворят. Приложението може да е изтрито; можете да го инсталирате от App Store.',
   },
+  /** iPhone camiden çıkış sorusu (Android `camigeofence_kildiniz_mi` ile aynı söz). */
+  kildinizMi: {
+    sabah: 'Изпълнихте ли Зора?',
+    ogle: 'Изпълнихте ли Обяд?',
+    ikindi: 'Изпълнихте ли Следобяд?',
+    aksam: 'Изпълнихте ли Залез?',
+    yatsi: 'Изпълнихте ли Нощ?',
+    cuma: 'Изпълнихте ли Джума?',
+  },
 };

@@ -358,4 +358,13 @@ export const cami: Sozluk['cami'] = {
     kisayollariAcin: 'Ouvrir Raccourcis',
     kisayollarAcilamadi: 'Impossible d’ouvrir Raccourcis. L’app a peut-être été supprimée ; vous pouvez l’installer depuis l’App Store.',
   },
+  /** iPhone camiden çıkış sorusu (Android `camigeofence_kildiniz_mi` ile aynı söz). */
+  kildinizMi: {
+    sabah: 'Avez-vous prié Fajr ?',
+    ogle: 'Avez-vous prié Dhuhr ?',
+    ikindi: 'Avez-vous prié Asr ?',
+    aksam: 'Avez-vous prié Maghrib ?',
+    yatsi: 'Avez-vous prié Isha ?',
+    cuma: 'Avez-vous prié Joumoua ?',
+  },
 };

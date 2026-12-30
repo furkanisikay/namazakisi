@@ -340,4 +340,13 @@ export const cami: Sozluk['cami'] = {
     kisayollariAcin: 'షార్ట్‌కట్‌లను తెరవండి',
     kisayollarAcilamadi: 'షార్ట్‌కట్‌లు తెరుచుకోలేదు. యాప్ తొలగించబడి ఉండవచ్చు; App Store నుండి దాన్ని ఇన్‌స్టాల్ చేయవచ్చు.',
   },
+  /** iPhone camiden çıkış sorusu (Android `camigeofence_kildiniz_mi` ile aynı söz). */
+  kildinizMi: {
+    sabah: 'మీరు ఫజ్ర్ ఆచరించారా?',
+    ogle: 'మీరు జుహ్ర్ ఆచరించారా?',
+    ikindi: 'మీరు అస్ర్ ఆచరించారా?',
+    aksam: 'మీరు మగ్రిబ్ ఆచరించారా?',
+    yatsi: 'మీరు ఇషా ఆచరించారా?',
+    cuma: 'మీరు జుమా ఆచరించారా?',
+  },
 };

@@ -345,4 +345,13 @@ export const cami: Sozluk['cami'] = {
     kisayollariAcin: 'Shortcuts banaa',
     kisayollarAcilamadi: "Shortcuts banamuu hin dandeenye. Appichi haqamee ta'uu danda'a; App Store irraa fe'uu dandeessu.",
   },
+  /** iPhone camiden çıkış sorusu (Android `camigeofence_kildiniz_mi` ile aynı söz). */
+  kildinizMi: {
+    sabah: 'Subhii salaattaniittuu?',
+    ogle: 'Zuhrii salaattaniittuu?',
+    ikindi: 'Asrii salaattaniittuu?',
+    aksam: 'Maghriba salaattaniittuu?',
+    yatsi: "Ishaa'ii salaattaniittuu?",
+    cuma: 'Jimaata salaattaniittuu?',
+  },
 };

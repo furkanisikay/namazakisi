@@ -370,4 +370,13 @@ export const cami: Sozluk['cami'] = {
     kisayollariAcin: 'Otwórz Skróty',
     kisayollarAcilamadi: 'Nie udało się otworzyć Skrótów. Aplikacja mogła zostać usunięta; możesz ją zainstalować z App Store.',
   },
+  /** iPhone camiden çıkış sorusu (Android `camigeofence_kildiniz_mi` ile aynı söz). */
+  kildinizMi: {
+    sabah: 'Czy modlitwa Fadżr jest odprawiona?',
+    ogle: 'Czy modlitwa Zuhr jest odprawiona?',
+    ikindi: 'Czy modlitwa Asr jest odprawiona?',
+    aksam: 'Czy modlitwa Maghrib jest odprawiona?',
+    yatsi: 'Czy modlitwa Isza jest odprawiona?',
+    cuma: 'Czy modlitwa Dżumu’a jest odprawiona?',
+  },
 };

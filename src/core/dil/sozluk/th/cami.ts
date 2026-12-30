@@ -337,4 +337,13 @@ export const cami: Sozluk['cami'] = {
     kisayollariAcin: 'เปิดคำสั่งลัด',
     kisayollarAcilamadi: 'เปิดคำสั่งลัดไม่ได้ แอปอาจถูกลบไปแล้ว คุณติดตั้งได้จาก App Store',
   },
+  /** iPhone camiden çıkış sorusu (Android `camigeofence_kildiniz_mi` ile aynı söz). */
+  kildinizMi: {
+    sabah: 'คุณละหมาดซุบฮ์แล้วหรือยัง',
+    ogle: 'คุณละหมาดดุฮ์ริแล้วหรือยัง',
+    ikindi: 'คุณละหมาดอัสร์แล้วหรือยัง',
+    aksam: 'คุณละหมาดมักริบแล้วหรือยัง',
+    yatsi: 'คุณละหมาดอีซาแล้วหรือยัง',
+    cuma: 'คุณละหมาดญุมอัตแล้วหรือยัง',
+  },
 };

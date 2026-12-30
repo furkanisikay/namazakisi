@@ -346,4 +346,13 @@ export const cami: Sozluk['cami'] = {
     kisayollariAcin: 'Kurzbefehle öffnen',
     kisayollarAcilamadi: 'Kurzbefehle konnte nicht geöffnet werden. Die App wurde vielleicht gelöscht; Sie können sie aus dem App Store laden.',
   },
+  /** iPhone camiden çıkış sorusu (Android `camigeofence_kildiniz_mi` ile aynı söz). */
+  kildinizMi: {
+    sabah: 'Haben Sie Fajr gebetet?',
+    ogle: 'Haben Sie Dhuhr gebetet?',
+    ikindi: 'Haben Sie Asr gebetet?',
+    aksam: 'Haben Sie Maghrib gebetet?',
+    yatsi: 'Haben Sie Isha gebetet?',
+    cuma: 'Haben Sie Freitagsgebet gebetet?',
+  },
 };

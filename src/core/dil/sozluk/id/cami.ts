@@ -342,4 +342,13 @@ export const cami: Sozluk['cami'] = {
     kisayollariAcin: 'Buka Pintasan',
     kisayollarAcilamadi: 'Pintasan tidak dapat dibuka. Aplikasinya mungkin terhapus; Anda dapat memasangnya dari App Store.',
   },
+  /** iPhone camiden çıkış sorusu (Android `camigeofence_kildiniz_mi` ile aynı söz). */
+  kildinizMi: {
+    sabah: 'Apakah Anda sudah salat Subuh?',
+    ogle: 'Apakah Anda sudah salat Dzuhur?',
+    ikindi: 'Apakah Anda sudah salat Ashar?',
+    aksam: 'Apakah Anda sudah salat Maghrib?',
+    yatsi: 'Apakah Anda sudah salat Isya?',
+    cuma: 'Apakah Anda sudah salat Jumat?',
+  },
 };

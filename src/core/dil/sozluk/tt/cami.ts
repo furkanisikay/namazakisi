@@ -346,4 +346,13 @@ export const cami: Sozluk['cami'] = {
     kisayollariAcin: '«Командалар»ны ачу',
     kisayollarAcilamadi: '«Командалар» ачылмады. Кушымта бетерелгән булырга мөмкин; аны App Store аша урнаштыра аласыз.',
   },
+  /** iPhone camiden çıkış sorusu (Android `camigeofence_kildiniz_mi` ile aynı söz). */
+  kildinizMi: {
+    sabah: 'Иртәнге намазын укыдыгызмы?',
+    ogle: 'Өйлә намазын укыдыгызмы?',
+    ikindi: 'Икенде намазын укыдыгызмы?',
+    aksam: 'Ахшам намазын укыдыгызмы?',
+    yatsi: 'Ястү намазын укыдыгызмы?',
+    cuma: 'Җомга намазын укыдыгызмы?',
+  },
 };

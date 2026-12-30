@@ -345,4 +345,13 @@ export const cami: Sozluk['cami'] = {
     kisayollariAcin: '«Фармонҳои зуд»-ро кушоед',
     kisayollarAcilamadi: '«Фармонҳои зуд» (Shortcuts) кушода нашуд. Шояд барнома нест карда шуда бошад; онро аз App Store насб карда метавонед.',
   },
+  /** iPhone camiden çıkış sorusu (Android `camigeofence_kildiniz_mi` ile aynı söz). */
+  kildinizMi: {
+    sabah: 'Намози бомдодро хондед?',
+    ogle: 'Намози пешинро хондед?',
+    ikindi: 'Намози асрро хондед?',
+    aksam: 'Намози шомро хондед?',
+    yatsi: 'Намози хуфтанро хондед?',
+    cuma: 'Намози ҷумъаро хондед?',
+  },
 };

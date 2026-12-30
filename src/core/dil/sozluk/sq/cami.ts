@@ -344,4 +344,13 @@ export const cami: Sozluk['cami'] = {
     kisayollariAcin: 'Hapni Shortcuts',
     kisayollarAcilamadi: 'Shortcuts nuk u hap. Aplikacioni mund të jetë fshirë; mund ta instaloni nga App Store.',
   },
+  /** iPhone camiden çıkış sorusu (Android `camigeofence_kildiniz_mi` ile aynı söz). */
+  kildinizMi: {
+    sabah: 'Sabahu: e falët?',
+    ogle: 'Dreka: e falët?',
+    ikindi: 'Ikindia: e falët?',
+    aksam: 'Akshami: e falët?',
+    yatsi: 'Jacia: e falët?',
+    cuma: 'Xhumaja: e falët?',
+  },
 };

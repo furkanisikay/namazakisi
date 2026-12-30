@@ -340,4 +340,13 @@ export const cami: Sozluk['cami'] = {
     kisayollariAcin: 'Open Shortcuts',
     kisayollarAcilamadi: "Shortcuts couldn't open. The app may have been deleted; you can install it from the App Store.",
   },
+  /** iPhone camiden çıkış sorusu (Android `camigeofence_kildiniz_mi` ile aynı söz). */
+  kildinizMi: {
+    sabah: 'Have you prayed Fajr?',
+    ogle: 'Have you prayed Dhuhr?',
+    ikindi: 'Have you prayed Asr?',
+    aksam: 'Have you prayed Maghrib?',
+    yatsi: 'Have you prayed Isha?',
+    cuma: "Have you prayed Jumu'ah?",
+  },
 };

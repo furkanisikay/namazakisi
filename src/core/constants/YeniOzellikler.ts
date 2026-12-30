@@ -80,6 +80,25 @@ export interface YeniOzellik {
 export type YeniOzellikCevirisi = Pick<YeniOzellik, 'baslik' | 'aciklama' | 'detayAciklama' | 'ctaEtiketi' | 'detaylar'>;
 
 export const YENI_OZELLIKLER: YeniOzellik[] = [
+    // iPhone: camiye giriş/çıkış bildirimi + bildirimden açmadan "Kıldım" (Android Camideyim bildirimlerinin karşılığı).
+    {
+        id: 'ios-cami-giris-cikis',
+        platformlar: ['ios'],
+        surum: '0.96.0',
+        tarih: '2026-12-30',
+        baslik: 'Camiden çıkınca "Kıldınız mı?" diye sorar',
+        aciklama:
+            'Vakit yakınında camiye girince sessiz bir bildirim gelir, çıkınca kılıp kılmadığınızı sorar. "Kıldım"a basmanız yeter, uygulama açılmaz.',
+        detaylar: [
+            'Yakınınızdaki camiler uygulama kapalıyken de izlenir',
+            'Önünden geçmek ya da vakit dışında uğramak sayılmaz',
+            'Bildirimdeki "Kıldım" uygulamayı açmadan işaretler ve kısa bir dua gösterir',
+        ],
+        ikon: 'mosque',
+        hedefSayfa: 'CamideyimAyarlari',
+        ctaEtiketi: 'Açın',
+        kartGoster: true,
+    },
     {
         id: 'koc-onerileri',
         platformlar: ['android', 'ios'],

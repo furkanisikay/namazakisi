@@ -340,4 +340,13 @@ export const cami: Sozluk['cami'] = {
     kisayollariAcin: 'Shortcuts খোলক',
     kisayollarAcilamadi: 'Shortcuts খুলিব পৰা নগ’ল। এপটো মচা হ’ব পাৰে; App Store-ৰ পৰা ইনষ্টল কৰিব পাৰে।',
   },
+  /** iPhone camiden çıkış sorusu (Android `camigeofence_kildiniz_mi` ile aynı söz). */
+  kildinizMi: {
+    sabah: 'আপুনি ফজৰৰ নামাজ পঢ়িলেনে?',
+    ogle: 'আপুনি জোহৰৰ নামাজ পঢ়িলেনে?',
+    ikindi: 'আপুনি আছৰৰ নামাজ পঢ়িলেনে?',
+    aksam: 'আপুনি মাগৰিবৰ নামাজ পঢ়িলেনে?',
+    yatsi: 'আপুনি ঈশ্বাৰ নামাজ পঢ়িলেনে?',
+    cuma: 'আপুনি জুমুআৰ নামাজ পঢ়িলেনে?',
+  },
 };

@@ -345,4 +345,13 @@ export const cami: Sozluk['cami'] = {
     kisayollariAcin: 'បើក Shortcuts',
     kisayollarAcilamadi: 'មិនអាចបើក Shortcuts បានទេ។ កម្មវិធីប្រហែលត្រូវបានលុប អ្នកអាចដំឡើងវាពី App Store។',
   },
+  /** iPhone camiden çıkış sorusu (Android `camigeofence_kildiniz_mi` ile aynı söz). */
+  kildinizMi: {
+    sabah: 'អ្នកបានសឡាតស៊ូពុសហើយឬ?',
+    ogle: 'អ្នកបានសឡាតហ្ស៊ូហូរហើយឬ?',
+    ikindi: 'អ្នកបានសឡាតអាសើរហើយឬ?',
+    aksam: 'អ្នកបានសឡាតម៉ាហ្គ្រិបហើយឬ?',
+    yatsi: 'អ្នកបានសឡាតអ៊ីស្ហាហើយឬ?',
+    cuma: 'អ្នកបានសឡាតជុមអាត់ហើយឬ?',
+  },
 };

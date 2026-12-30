@@ -345,4 +345,13 @@ export const cami: Sozluk['cami'] = {
     kisayollariAcin: 'تېزلەتمىلەرنى ئېچىڭ',
     kisayollarAcilamadi: 'تېزلەتمىلەر ئەپى ئېچىلمىدى. ئەپ ئۆچۈرۈلگەن بولۇشى مۇمكىن؛ App Store دىن قاچىلىيالايسىز.',
   },
+  /** iPhone camiden çıkış sorusu (Android `camigeofence_kildiniz_mi` ile aynı söz). */
+  kildinizMi: {
+    sabah: 'بامدات نامىزىنى ئوقۇدىڭىزمۇ؟',
+    ogle: 'پېشىن نامىزىنى ئوقۇدىڭىزمۇ؟',
+    ikindi: 'ئەسىر نامىزىنى ئوقۇدىڭىزمۇ؟',
+    aksam: 'شام نامىزىنى ئوقۇدىڭىزمۇ؟',
+    yatsi: 'خۇپتەن نامىزىنى ئوقۇدىڭىزمۇ؟',
+    cuma: 'جۈمە نامىزىنى ئوقۇدىڭىزمۇ؟',
+  },
 };

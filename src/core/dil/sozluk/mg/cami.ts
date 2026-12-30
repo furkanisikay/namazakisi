@@ -344,4 +344,13 @@ export const cami: Sozluk['cami'] = {
     kisayollariAcin: 'Sokafy ny Shortcuts',
     kisayollarAcilamadi: "Tsy nety nisokatra ny Shortcuts. Mety voafafa ny fampiharana; azonao apetraka avy amin'ny App Store izy.",
   },
+  /** iPhone camiden çıkış sorusu (Android `camigeofence_kildiniz_mi` ile aynı söz). */
+  kildinizMi: {
+    sabah: 'Nivavaka ny Fajr ve ianao?',
+    ogle: 'Nivavaka ny Zohr ve ianao?',
+    ikindi: 'Nivavaka ny Asr ve ianao?',
+    aksam: 'Nivavaka ny Maghrib ve ianao?',
+    yatsi: 'Nivavaka ny Isha ve ianao?',
+    cuma: 'Nivavaka ny Zoma ve ianao?',
+  },
 };

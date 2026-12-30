@@ -341,4 +341,13 @@ export const cami: Sozluk['cami'] = {
     kisayollariAcin: 'Abrir Atalhos',
     kisayollarAcilamadi: 'Não foi possível abrir os Atalhos. A aplicação pode ter sido eliminada; pode instalá-la a partir da App Store.',
   },
+  /** iPhone camiden çıkış sorusu (Android `camigeofence_kildiniz_mi` ile aynı söz). */
+  kildinizMi: {
+    sabah: 'Já rezou a oração de Fajr?',
+    ogle: 'Já rezou a oração de Zuhr?',
+    ikindi: 'Já rezou a oração de Assr?',
+    aksam: 'Já rezou a oração de Magrib?',
+    yatsi: 'Já rezou a oração de Ishá?',
+    cuma: 'Já rezou a oração de Jumu’ah?',
+  },
 };

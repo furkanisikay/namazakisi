@@ -346,4 +346,13 @@ export const cami: Sozluk['cami'] = {
     kisayollariAcin: 'Shortcuts کھولیں',
     kisayollarAcilamadi: 'Shortcuts نہیں کھل سکی۔ ممکن ہے ایپ حذف ہو گئی ہو؛ اسے App Store سے انسٹال کیا جا سکتا ہے۔',
   },
+  /** iPhone camiden çıkış sorusu (Android `camigeofence_kildiniz_mi` ile aynı söz). */
+  kildinizMi: {
+    sabah: 'کیا آپ نے فجر کی نماز پڑھ لی؟',
+    ogle: 'کیا آپ نے ظہر کی نماز پڑھ لی؟',
+    ikindi: 'کیا آپ نے عصر کی نماز پڑھ لی؟',
+    aksam: 'کیا آپ نے مغرب کی نماز پڑھ لی؟',
+    yatsi: 'کیا آپ نے عشاء کی نماز پڑھ لی؟',
+    cuma: 'کیا آپ نے جمعہ کی نماز پڑھ لی؟',
+  },
 };

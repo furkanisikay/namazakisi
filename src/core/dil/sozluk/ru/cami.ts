@@ -367,4 +367,13 @@ export const cami: Sozluk['cami'] = {
     kisayollariAcin: 'Открыть «Быстрые команды»',
     kisayollarAcilamadi: 'Не удалось открыть «Быстрые команды». Возможно, приложение удалено; его можно установить из App Store.',
   },
+  /** iPhone camiden çıkış sorusu (Android `camigeofence_kildiniz_mi` ile aynı söz). */
+  kildinizMi: {
+    sabah: 'Вы совершили намаз Фаджр?',
+    ogle: 'Вы совершили намаз Зухр?',
+    ikindi: 'Вы совершили намаз Аср?',
+    aksam: 'Вы совершили намаз Магриб?',
+    yatsi: 'Вы совершили намаз Иша?',
+    cuma: 'Вы совершили Джума-намаз?',
+  },
 };

@@ -345,4 +345,13 @@ export const cami: Sozluk['cami'] = {
     kisayollariAcin: 'פתיחת קיצורים',
     kisayollarAcilamadi: 'לא ניתן היה לפתוח את קיצורים. ייתכן שהאפליקציה נמחקה; אפשר להתקין אותה מ-App Store.',
   },
+  /** iPhone camiden çıkış sorusu (Android `camigeofence_kildiniz_mi` ile aynı söz). */
+  kildinizMi: {
+    sabah: "התפללתם את תפילת פג'ר?",
+    ogle: 'התפללתם את תפילת זוהר?',
+    ikindi: 'התפללתם את תפילת עצר?',
+    aksam: 'התפללתם את תפילת מגרב?',
+    yatsi: 'התפללתם את תפילת עשאא?',
+    cuma: "התפללתם את תפילת ג'ומעה?",
+  },
 };

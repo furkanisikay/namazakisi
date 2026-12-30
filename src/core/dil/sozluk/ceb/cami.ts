@@ -345,4 +345,13 @@ export const cami: Sozluk['cami'] = {
     kisayollariAcin: 'Ablihi ang Shortcuts',
     kisayollarAcilamadi: 'Dili maablihan ang Shortcuts. Basin napapas ang app; ma-install ninyo kini gikan sa App Store.',
   },
+  /** iPhone camiden çıkış sorusu (Android `camigeofence_kildiniz_mi` ile aynı söz). */
+  kildinizMi: {
+    sabah: 'Nakaampo na ba kamo sa Fajr?',
+    ogle: 'Nakaampo na ba kamo sa Dhuhr?',
+    ikindi: 'Nakaampo na ba kamo sa Asr?',
+    aksam: 'Nakaampo na ba kamo sa Maghrib?',
+    yatsi: 'Nakaampo na ba kamo sa Isha?',
+    cuma: "Nakaampo na ba kamo sa Jum'ah?",
+  },
 };

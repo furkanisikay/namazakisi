@@ -341,4 +341,13 @@ export const cami: Sozluk['cami'] = {
     kisayollariAcin: 'Командаларды ачуу',
     kisayollarAcilamadi: 'Командалар ачылган жок. Колдонмо өчүрүлгөн болушу мүмкүн; аны App Store аркылуу орното аласыз.',
   },
+  /** iPhone camiden çıkış sorusu (Android `camigeofence_kildiniz_mi` ile aynı söz). */
+  kildinizMi: {
+    sabah: 'Багымдат намазын окудуңузбу?',
+    ogle: 'Бешим намазын окудуңузбу?',
+    ikindi: 'Аср намазын окудуңузбу?',
+    aksam: 'Шам намазын окудуңузбу?',
+    yatsi: 'Куптан намазын окудуңузбу?',
+    cuma: 'Жума намазын окудуңузбу?',
+  },
 };

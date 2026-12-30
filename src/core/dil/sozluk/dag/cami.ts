@@ -345,4 +345,13 @@ export const cami: Sozluk['cami'] = {
     kisayollariAcin: 'Yoomi ya Shortcuts',
     kisayollarAcilamadi: 'Shortcuts bi tooi yooi. Bɛ ni tooi yihi app maa; yi ni tooi lahi deei li App Store ni.',
   },
+  /** iPhone camiden çıkış sorusu (Android `camigeofence_kildiniz_mi` ile aynı söz). */
+  kildinizMi: {
+    sabah: 'Yi puhi Subaahi?',
+    ogle: 'Yi puhi Azafari?',
+    ikindi: 'Yi puhi Lahisari?',
+    aksam: 'Yi puhi Magarbi?',
+    yatsi: 'Yi puhi Isha’i?',
+    cuma: 'Yi puhi Alizumma?',
+  },
 };

@@ -341,4 +341,13 @@ export const cami: Sozluk['cami'] = {
     kisayollariAcin: 'Opdrachten openen',
     kisayollarAcilamadi: 'Opdrachten kon niet worden geopend. De app is misschien verwijderd; u kunt hem installeren via de App Store.',
   },
+  /** iPhone camiden çıkış sorusu (Android `camigeofence_kildiniz_mi` ile aynı söz). */
+  kildinizMi: {
+    sabah: 'Hebt u Fajr gebeden?',
+    ogle: 'Hebt u Dhuhr gebeden?',
+    ikindi: 'Hebt u Asr gebeden?',
+    aksam: 'Hebt u Maghrib gebeden?',
+    yatsi: 'Hebt u Isha gebeden?',
+    cuma: "Hebt u Djoemoe'a gebeden?",
+  },
 };

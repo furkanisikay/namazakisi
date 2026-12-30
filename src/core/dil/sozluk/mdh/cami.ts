@@ -344,4 +344,13 @@ export const cami: Sozluk['cami'] = {
     kisayollariAcin: 'Bukatan su Shortcuts',
     kisayollarAcilamadi: 'Di nabukatan su Shortcuts. Maaden a nakwa su app; ma-install nu sya ebpun sa App Store.',
   },
+  /** iPhone camiden çıkış sorusu (Android `camigeofence_kildiniz_mi` ile aynı söz). */
+  kildinizMi: {
+    sabah: 'Midsambayang kanu ba sa Subuh?',
+    ogle: 'Midsambayang kanu ba sa Dhuhur?',
+    ikindi: 'Midsambayang kanu ba sa Asr?',
+    aksam: 'Midsambayang kanu ba sa Maghrib?',
+    yatsi: 'Midsambayang kanu ba sa Isha?',
+    cuma: "Midsambayang kanu ba sa Jum'at?",
+  },
 };

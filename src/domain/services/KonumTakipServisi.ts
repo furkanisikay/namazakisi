@@ -30,6 +30,7 @@
 import { konumDegisimBildirimiGerekliMi } from '../../core/konum/konumDegisimBildirimi';
 import { konumYaymasiGerekliMi } from '../../core/konum/konumYaymaKarari';
 import { konumDegisimBildirimiGonder } from './KonumBildirimServisi';
+import { Platform } from 'react-native';
 import * as Location from 'expo-location';
 import * as TaskManager from 'expo-task-manager';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -37,6 +38,8 @@ import { otoKonumKaydiniYamala } from '../../data/local/LocalKonumServisi';
 import { mesafeHesapla } from '../../core/utils/MesafeHesaplayici';
 import { Logger } from '../../core/utils/Logger';
 import { baglamHazir } from './baglamHazir';
+import { iosCamiBildirimiAcikMi, iosCamiBolgeleriniHazirla, iosCamiOlayiniIsle } from './IosCamiBildirimServisi';
+import { iosCamiBolgesiMi } from '../../core/cami/iosCamiKarari';
 import { konumTazeMi, olayIslenebilirMi } from '../../core/utils/geofenceKararYardimcisi';
 import { konumDegistiUygula } from './KonumDegisikligiServisi';
 import { BILINMEYEN_SISTEM_DURUMU, konumDogrulugunuSinirla } from '../../core/sistem/sistemDurumu';
@@ -110,7 +113,11 @@ async function aktifProfilGetir(): Promise<TakipProfilKonfigurasyonu> {
  * olay yolunda ise `konumTazeMi` ile engellenir.
  */
 export async function bolgeyiKaydet(lat: number, lng: number, yaricap: number): Promise<void> {
+    // iPhone cami bölgeleri AYNI listeye girer: iOS bölgeleri uygulama genelinde ortaktır,
+    // ayrı görev expo'nun yeniden kurulumunda (hepsini siler) birbirini düşürürdü.
+    const camiBolgeleri = Platform.OS === 'ios' ? await iosCamiBolgeleriniHazirla(lat, lng) : [];
     await Location.startGeofencingAsync(KONUM_GEOFENCE_GOREVI, [
+        ...camiBolgeleri,
         {
             identifier: AKTIF_BOLGE_KIMLIGI,
             latitude: lat,
@@ -188,6 +195,12 @@ TaskManager.defineTask(KONUM_GEOFENCE_GOREVI, async ({ data, error }: TaskManage
         return;
     }
 
+    if (data && iosCamiBolgesiMi(data.region?.identifier)) {
+        await baglamHazir();
+        await iosCamiOlayiniIsle(data.eventType === Location.LocationGeofencingEventType.Enter, data.region.identifier as string);
+        return;
+    }
+
     if (!data || data.eventType !== Location.LocationGeofencingEventType.Exit) {
         // Giriş olayı beklenmiyor (notifyOnEnter:false) — gelirse yok say.
         return;
@@ -206,8 +219,9 @@ TaskManager.defineTask(KONUM_GEOFENCE_GOREVI, async ({ data, error }: TaskManage
 
         const konumAyarlari = JSON.parse(konumAyarlariJson);
 
-        // GPS modu degilse cik
-        if (konumAyarlari.konumModu !== 'oto') {
+        // GPS modu degilse cik (iPhone cami bildirimi açıksa yalnız bölgeler taşınır, konum yazılmaz).
+        const yalnizBolgeTasi = konumAyarlari.konumModu !== 'oto' && (await iosCamiBildirimiAcikMi());
+        if (konumAyarlari.konumModu !== 'oto' && !yalnizBolgeTasi) {
             Logger.info('KonumTakip', 'GPS modu aktif degil');
             return;
         }
@@ -266,6 +280,8 @@ TaskManager.defineTask(KONUM_GEOFENCE_GOREVI, async ({ data, error }: TaskManage
         } catch (kayitHatasi) {
             Logger.error('KonumTakip', 'Bolge yeniden kurulamadi:', kayitHatasi);
         }
+
+        if (yalnizBolgeTasi) return;
 
         await yeniKonumuUygula(yeniLat, yeniLng, profil.mesafe, {
             sonGeofenceOlayi: new Date(simdi).toISOString(),

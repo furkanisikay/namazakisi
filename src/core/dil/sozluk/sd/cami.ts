@@ -345,4 +345,13 @@ export const cami: Sozluk['cami'] = {
     kisayollariAcin: 'Shortcuts کوليو',
     kisayollarAcilamadi: 'Shortcuts کلي نه سگهيو. شايد ايپ ختم ٿي وئي هجي؛ ان کي App Store مان انسٽال ڪري سگهو ٿا.',
   },
+  /** iPhone camiden çıkış sorusu (Android `camigeofence_kildiniz_mi` ile aynı söz). */
+  kildinizMi: {
+    sabah: 'ڇا فجر جي نماز پڙهي ورتي؟',
+    ogle: 'ڇا ظهر جي نماز پڙهي ورتي؟',
+    ikindi: 'ڇا عصر جي نماز پڙهي ورتي؟',
+    aksam: 'ڇا مغرب جي نماز پڙهي ورتي؟',
+    yatsi: 'ڇا عشاء جي نماز پڙهي ورتي؟',
+    cuma: 'ڇا جمعو جي نماز پڙهي ورتي؟',
+  },
 };

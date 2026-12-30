@@ -357,4 +357,13 @@ export const cami: Sozluk['cami'] = {
     kisayollariAcin: 'Abrir Atajos',
     kisayollarAcilamadi: 'No se pudo abrir Atajos. Puede que se haya eliminado la app; puede instalarla desde el App Store.',
   },
+  /** iPhone camiden çıkış sorusu (Android `camigeofence_kildiniz_mi` ile aynı söz). */
+  kildinizMi: {
+    sabah: '¿Ya rezó Fajr?',
+    ogle: '¿Ya rezó Dhuhr?',
+    ikindi: '¿Ya rezó Asr?',
+    aksam: '¿Ya rezó Maghrib?',
+    yatsi: '¿Ya rezó Isha?',
+    cuma: '¿Ya rezó Yumu’a?',
+  },
 };

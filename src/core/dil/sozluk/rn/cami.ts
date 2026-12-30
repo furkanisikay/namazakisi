@@ -354,4 +354,13 @@ export const cami: Sozluk['cami'] = {
     kisayollariAcin: 'Mwugurure Shortcuts',
     kisayollarAcilamadi: 'Shortcuts ntiyashoboye kwuguruka. Porogarama ishobora kuba yarafuswe; murashobora kuyishiramwo muri App Store.',
   },
+  /** iPhone camiden çıkış sorusu (Android `camigeofence_kildiniz_mi` ile aynı söz). */
+  kildinizMi: {
+    sabah: 'Mwasenze Fajri?',
+    ogle: 'Mwasenze Adhuhuri?',
+    ikindi: 'Mwasenze Asr?',
+    aksam: 'Mwasenze Maghrib?',
+    yatsi: 'Mwasenze Isha?',
+    cuma: 'Mwasenze Ijuma?',
+  },
 };

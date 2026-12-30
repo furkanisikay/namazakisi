@@ -350,4 +350,13 @@ export const cami: Sozluk['cami'] = {
     kisayollariAcin: 'Отворите Пречице',
     kisayollarAcilamadi: 'Пречице нису могле да се отворе. Апликација је можда избрисана; можете је инсталирати из продавнице App Store.',
   },
+  /** iPhone camiden çıkış sorusu (Android `camigeofence_kildiniz_mi` ile aynı söz). */
+  kildinizMi: {
+    sabah: 'Сабах: да ли сте клањали?',
+    ogle: 'Подне: да ли сте клањали?',
+    ikindi: 'Икиндија: да ли сте клањали?',
+    aksam: 'Акшам: да ли сте клањали?',
+    yatsi: 'Јација: да ли сте клањали?',
+    cuma: 'Џума: да ли сте клањали?',
+  },
 };

@@ -366,4 +366,13 @@ export const cami: Sozluk['cami'] = {
     kisayollariAcin: 'Відкрити «Швидкі команди»',
     kisayollarAcilamadi: 'Не вдалося відкрити «Швидкі команди». Можливо, програму видалено; її можна встановити з App Store.',
   },
+  /** iPhone camiden çıkış sorusu (Android `camigeofence_kildiniz_mi` ile aynı söz). */
+  kildinizMi: {
+    sabah: 'Ви здійснили молитву Фаджр?',
+    ogle: 'Ви здійснили молитву Зугр?',
+    ikindi: 'Ви здійснили молитву Аср?',
+    aksam: 'Ви здійснили молитву Магріб?',
+    yatsi: 'Ви здійснили молитву Іша?',
+    cuma: 'Ви здійснили молитву Джума?',
+  },
 };

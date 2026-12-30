@@ -348,4 +348,13 @@ export const cami: Sozluk['cami'] = {
     kisayollariAcin: 'Отворете ги Кратенки',
     kisayollarAcilamadi: 'Кратенки не можеа да се отворат. Апликацијата можеби е избришана; можете да ја инсталирате од продавницата App Store.',
   },
+  /** iPhone camiden çıkış sorusu (Android `camigeofence_kildiniz_mi` ile aynı söz). */
+  kildinizMi: {
+    sabah: 'Дали го клањавте намазот (Сабах)?',
+    ogle: 'Дали го клањавте намазот (Пладне)?',
+    ikindi: 'Дали го клањавте намазот (Икиндија)?',
+    aksam: 'Дали го клањавте намазот (Акшам)?',
+    yatsi: 'Дали го клањавте намазот (Јација)?',
+    cuma: 'Дали го клањавте намазот (Џума)?',
+  },
 };

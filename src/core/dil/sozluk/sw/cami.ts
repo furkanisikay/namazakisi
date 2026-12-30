@@ -340,4 +340,13 @@ export const cami: Sozluk['cami'] = {
     kisayollariAcin: 'Fungua Shortcuts',
     kisayollarAcilamadi: 'Shortcuts haikuweza kufunguka. Huenda programu imefutwa; unaweza kuisakinisha kutoka App Store.',
   },
+  /** iPhone camiden çıkış sorusu (Android `camigeofence_kildiniz_mi` ile aynı söz). */
+  kildinizMi: {
+    sabah: 'Umeswali Alfajiri?',
+    ogle: 'Umeswali Adhuhuri?',
+    ikindi: 'Umeswali Alasiri?',
+    aksam: 'Umeswali Magharibi?',
+    yatsi: 'Umeswali Isha?',
+    cuma: 'Umeswali Ijumaa?',
+  },
 };

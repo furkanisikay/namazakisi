@@ -345,4 +345,13 @@ export const cami: Sozluk['cami'] = {
     kisayollariAcin: 'Shortcuts иловасини очиш',
     kisayollarAcilamadi: 'Shortcuts иловасини очиб бўлмади. Илова ўчирилган бўлиши мумкин; уни App Store’дан ўрнатишингиз мумкин.',
   },
+  /** iPhone camiden çıkış sorusu (Android `camigeofence_kildiniz_mi` ile aynı söz). */
+  kildinizMi: {
+    sabah: 'Bomdod namozini oʻqidingizmi?',
+    ogle: 'Peshin namozini oʻqidingizmi?',
+    ikindi: 'Asr namozini oʻqidingizmi?',
+    aksam: 'Shom namozini oʻqidingizmi?',
+    yatsi: 'Xufton namozini oʻqidingizmi?',
+    cuma: 'Juma namozini oʻqidingizmi?',
+  },
 };

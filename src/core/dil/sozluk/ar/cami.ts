@@ -373,4 +373,13 @@ export const cami: Sozluk['cami'] = {
     kisayollariAcin: 'فتح الاختصارات',
     kisayollarAcilamadi: 'تعذّر فتح الاختصارات. ربما حُذف التطبيق؛ ويمكن تثبيته من App Store.',
   },
+  /** iPhone camiden çıkış sorusu (Android `camigeofence_kildiniz_mi` ile aynı söz). */
+  kildinizMi: {
+    sabah: 'هل أُدّيت صلاة الفجر؟',
+    ogle: 'هل أُدّيت صلاة الظهر؟',
+    ikindi: 'هل أُدّيت صلاة العصر؟',
+    aksam: 'هل أُدّيت صلاة المغرب؟',
+    yatsi: 'هل أُدّيت صلاة العشاء؟',
+    cuma: 'هل أُدّيت صلاة الجمعة؟',
+  },
 };

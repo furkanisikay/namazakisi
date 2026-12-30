@@ -19,6 +19,7 @@ jest.mock('../../../core/theme', () => ({
         metin: '#15161A',
         metinIkincil: '#757575',
         sinir: '#E0E0E0',
+        durum: { dikkat: '#E65100' },
     }),
     useTema: () => ({ koyuMu: false }),
 }));
@@ -28,6 +29,9 @@ jest.mock('@expo/vector-icons/FontAwesome5', () => {
 });
 jest.mock('../../components/common/KisaBildirim', () => ({ kisaBildirimGoster: jest.fn() }));
 
+const mockCamiBildirimi = { acik: false, izinVar: true, degistir: jest.fn() };
+jest.mock('../../hooks/useIosCamiBildirimi', () => ({ useIosCamiBildirimi: () => mockCamiBildirimi }));
+
 const mockCamiler = jest.fn();
 jest.mock('../../../domain/services/IosCamiAramaServisi', () => ({
     yakinCamileriBul: (...a: unknown[]) => mockCamiler(...a),
@@ -36,6 +40,8 @@ jest.mock('../../../domain/services/IosCamiAramaServisi', () => ({
 describe('NamazdaSessizIosSayfasi', () => {
     beforeEach(async () => {
         await AsyncStorage.clear();
+        Object.assign(mockCamiBildirimi, { acik: false, izinVar: true });
+        mockCamiBildirimi.degistir.mockReset();
         mockCamiler.mockReset();
         mockCamiler.mockResolvedValue([
             { id: 'osm:w1', ad: 'Sultan Ahmet Camii', lat: 41.0054, lng: 28.9768, mesafeM: 120 },
@@ -81,6 +87,22 @@ describe('NamazdaSessizIosSayfasi', () => {
         mockCamiler.mockResolvedValue([]);
         const ekran = render(<NamazdaSessizIosSayfasi />);
         await waitFor(() => expect(ekran.getByTestId('cami-yok')).toBeTruthy());
+    });
+    it('camiye giriş/çıkış anahtarı: açınca kaydeder, izin yoksa nedenini ve ayar düğmesini gösterir', async () => {
+        const ekran = render(<NamazdaSessizIosSayfasi />);
+        expect(ekran.getByText('Çıkınca "Kıldınız mı?" diye sorulsun')).toBeTruthy();
+        expect(ekran.queryByTestId('cami-bildirimi-izin')).toBeNull();
+        fireEvent(ekran.getByTestId('cami-bildirimi-anahtar'), 'valueChange', true);
+        expect(mockCamiBildirimi.degistir).toHaveBeenCalledWith(true);
+
+        Object.assign(mockCamiBildirimi, { acik: true, izinVar: false });
+        const ayar = jest.spyOn(Linking, 'openSettings').mockResolvedValue(undefined);
+        ekran.rerender(<NamazdaSessizIosSayfasi />);
+        expect(ekran.getByTestId('cami-bildirimi-izin')).toBeTruthy();
+        fireEvent.press(ekran.getByTestId('cami-bildirimi-izin-ac'));
+        expect(ayar).toHaveBeenCalled();
+        ayar.mockRestore();
+        await waitFor(() => expect(mockCamiler).toHaveBeenCalled());
     });
 });
 

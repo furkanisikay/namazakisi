@@ -345,4 +345,13 @@ export const cami: Sozluk['cami'] = {
     kisayollariAcin: '단축어 열기',
     kisayollarAcilamadi: '단축어를 열 수 없습니다. 앱이 삭제되었을 수 있으며, App Store에서 설치할 수 있습니다.',
   },
+  /** iPhone camiden çıkış sorusu (Android `camigeofence_kildiniz_mi` ile aynı söz). */
+  kildinizMi: {
+    sabah: '새벽: 예배를 드렸나요?',
+    ogle: '정오: 예배를 드렸나요?',
+    ikindi: '오후: 예배를 드렸나요?',
+    aksam: '저녁: 예배를 드렸나요?',
+    yatsi: '밤: 예배를 드렸나요?',
+    cuma: '금요예배: 예배를 드렸나요?',
+  },
 };

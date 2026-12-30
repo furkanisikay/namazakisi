@@ -345,4 +345,13 @@ export const cami: Sozluk['cami'] = {
     kisayollariAcin: 'باز کردن میانبرها',
     kisayollarAcilamadi: 'میانبرها باز نشد. شاید برنامه حذف شده باشد؛ می‌توانید آن را از App Store نصب کنید.',
   },
+  /** iPhone camiden çıkış sorusu (Android `camigeofence_kildiniz_mi` ile aynı söz). */
+  kildinizMi: {
+    sabah: 'نماز صبح را خواندید؟',
+    ogle: 'نماز ظهر را خواندید؟',
+    ikindi: 'نماز عصر را خواندید؟',
+    aksam: 'نماز مغرب را خواندید؟',
+    yatsi: 'نماز عشا را خواندید؟',
+    cuma: 'نماز جمعه را خواندید؟',
+  },
 };

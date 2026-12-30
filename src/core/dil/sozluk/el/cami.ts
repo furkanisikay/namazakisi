@@ -341,4 +341,13 @@ export const cami: Sozluk['cami'] = {
     kisayollariAcin: 'Άνοιγμα Συντομεύσεων',
     kisayollarAcilamadi: 'Δεν ήταν δυνατό το άνοιγμα των Συντομεύσεων. Η εφαρμογή ίσως διαγράφηκε· μπορείτε να την εγκαταστήσετε από το App Store.',
   },
+  /** iPhone camiden çıkış sorusu (Android `camigeofence_kildiniz_mi` ile aynı söz). */
+  kildinizMi: {
+    sabah: 'Τελέσατε την προσευχή Φατζρ;',
+    ogle: 'Τελέσατε την προσευχή Δουχρ;',
+    ikindi: 'Τελέσατε την προσευχή ‘Ασρ;',
+    aksam: 'Τελέσατε την προσευχή Μάγριμπ;',
+    yatsi: 'Τελέσατε την προσευχή ‘Ισά’;',
+    cuma: 'Τελέσατε την προσευχή της Παρασκευής;',
+  },
 };

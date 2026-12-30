@@ -341,4 +341,13 @@ export const cami: Sozluk['cami'] = {
     kisayollariAcin: 'አቋራጮችን ክፈት',
     kisayollarAcilamadi: 'አቋራጮች ሊከፈቱ አልቻሉም። መተግበሪያው ተሰርዞ ሊሆን ይችላል፤ ከApp Store መጫን ይችላሉ።',
   },
+  /** iPhone camiden çıkış sorusu (Android `camigeofence_kildiniz_mi` ile aynı söz). */
+  kildinizMi: {
+    sabah: 'ፈጅርን ሰግደዋል?',
+    ogle: 'ዙህርን ሰግደዋል?',
+    ikindi: 'አስርን ሰግደዋል?',
+    aksam: 'መግሪብን ሰግደዋል?',
+    yatsi: 'ኢሻን ሰግደዋል?',
+    cuma: 'ጁሙዓን ሰግደዋል?',
+  },
 };

@@ -341,4 +341,13 @@ export const cami: Sozluk['cami'] = {
     kisayollariAcin: 'ショートカットを開く',
     kisayollarAcilamadi: 'ショートカットを開けませんでした。アプリが削除されている可能性があります。App Storeからインストールできます。',
   },
+  /** iPhone camiden çıkış sorusu (Android `camigeofence_kildiniz_mi` ile aynı söz). */
+  kildinizMi: {
+    sabah: 'ファジュルを礼拝しましたか？',
+    ogle: 'ズフルを礼拝しましたか？',
+    ikindi: 'アスルを礼拝しましたか？',
+    aksam: 'マグリブを礼拝しましたか？',
+    yatsi: 'イシャーを礼拝しましたか？',
+    cuma: '金曜礼拝を礼拝しましたか？',
+  },
 };

@@ -340,4 +340,13 @@ export const cami: Sozluk['cami'] = {
     kisayollariAcin: 'Ggulawo Shortcuts',
     kisayollarAcilamadi: 'Shortcuts tesobodde kugguka. App eyinza okuba nga yasangulwa; osobola okugiteeka okuva ku App Store.',
   },
+  /** iPhone camiden çıkış sorusu (Android `camigeofence_kildiniz_mi` ile aynı söz). */
+  kildinizMi: {
+    sabah: 'Osaaze Subuhi?',
+    ogle: 'Osaaze Dhuhur?',
+    ikindi: 'Osaaze Aswiri?',
+    aksam: 'Osaaze Magaribi?',
+    yatsi: 'Osaaze Ishai?',
+    cuma: 'Osaaze Ejjuma?',
+  },
 };

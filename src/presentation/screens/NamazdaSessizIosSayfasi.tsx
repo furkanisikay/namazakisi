@@ -34,6 +34,8 @@ import { KisayolBlogu, KurulumAdimi, OdakSemasi, YolCipleri } from '../component
 import { mesafeKmYaz } from '../../core/cami/geometri';
 import { bicim } from '../../core/dil/aktifDil';
 import { useMetin } from '../hooks/useMetin';
+import { useIosCamiBildirimi } from '../hooks/useIosCamiBildirimi';
+import { Anahtar } from '../components/common/Anahtar';
 
 const CAMI_SAYISI = 4;
 
@@ -54,7 +56,10 @@ async function ac(url: string, hata: string) {
 
 export const NamazdaSessizIosSayfasi: React.FC = () => {
     const renkler = useRenkler();
-    const m = useMetin().cami.ios;
+    const metinler = useMetin();
+    const m = metinler.cami.ios;
+    const ms = metinler.cami.sessiz;
+    const camiBildirimi = useIosCamiBildirimi();
     const koordinat = useAppSelector((s) => s.konum.koordinatlar);
     const { kurulum, adimiDegistir, dakikaYaz } = useIosSessizKurulum();
     const [camiler, setCamiler] = useState<YakinCamiOzeti[] | null>(null);
@@ -114,6 +119,48 @@ export const NamazdaSessizIosSayfasi: React.FC = () => {
                 <Text className="text-sm leading-5 mt-4 mb-6 px-1" style={{ color: renkler.metinIkincil }}>
                     {m.giris}
                 </Text>
+
+                <View className="p-5 mb-4" style={kart} testID="cami-bildirimi">
+                    <View className="flex-row items-center">
+                        <View className="w-11 h-11 rounded-xl items-center justify-center" style={{ backgroundColor: `${renkler.birincil}20` }}>
+                            <FontAwesome5 name="mosque" size={16} color={renkler.birincil} solid />
+                        </View>
+                        <View className="flex-1 mx-3">
+                            <Text className="text-base font-semibold" style={{ color: renkler.metin }}>
+                                {ms.camiyeGirince}
+                            </Text>
+                            <Text className="text-xs leading-4 mt-0.5" style={{ color: renkler.metinIkincil }}>
+                                {ms.kildimSor}
+                            </Text>
+                        </View>
+                        <Anahtar
+                            testID="cami-bildirimi-anahtar"
+                            accessibilityLabel={ms.kildimSor}
+                            value={camiBildirimi.acik}
+                            onValueChange={camiBildirimi.degistir}
+                            trackColor={{ false: renkler.sinir, true: renkler.birincil }}
+                        />
+                    </View>
+                    {camiBildirimi.acik && !camiBildirimi.izinVar && (
+                        <View testID="cami-bildirimi-izin" className="flex-row items-center mt-4">
+                            <FontAwesome5 name="map-marker-alt" size={13} color={renkler.durum.dikkat} solid />
+                            <Text className="text-xs leading-4 ml-2 flex-1" style={{ color: renkler.metin }}>
+                                {ms.izinArkaPlan}
+                            </Text>
+                            <TouchableOpacity
+                                testID="cami-bildirimi-izin-ac"
+                                onPress={() => Linking.openSettings().catch(() => kisaBildirimGoster(m.ayarlarAcilamadi))}
+                                accessibilityRole="button"
+                                className="rounded-xl px-4 ml-3 items-center justify-center"
+                                style={{ minHeight: 44, backgroundColor: renkler.arkaplan, borderWidth: 1, borderColor: renkler.sinir }}
+                            >
+                                <Text className="text-sm font-semibold" style={{ color: renkler.metin }}>
+                                    {ms.acin}
+                                </Text>
+                            </TouchableOpacity>
+                        </View>
+                    )}
+                </View>
 
                 <View className="p-5" style={kart}>
                     <KurulumAdimi
@@ -261,6 +308,7 @@ export const NamazdaSessizIosSayfasi: React.FC = () => {
                         )}
                     </KurulumAdimi>
                 </View>
+
             </ScrollView>
         </View>
     );

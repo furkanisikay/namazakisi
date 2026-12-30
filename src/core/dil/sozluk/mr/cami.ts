@@ -340,4 +340,13 @@ export const cami: Sozluk['cami'] = {
     kisayollariAcin: 'शॉर्टकट्स उघडा',
     kisayollarAcilamadi: 'शॉर्टकट्स उघडता आले नाहीत. ॲप हटवले गेले असेल; तुम्ही ते App Store वरून इंस्टॉल करू शकता.',
   },
+  /** iPhone camiden çıkış sorusu (Android `camigeofence_kildiniz_mi` ile aynı söz). */
+  kildinizMi: {
+    sabah: 'तुम्ही फज्र ची नमाज अदा केली का?',
+    ogle: 'तुम्ही जोहर ची नमाज अदा केली का?',
+    ikindi: 'तुम्ही असर ची नमाज अदा केली का?',
+    aksam: 'तुम्ही मगरिब ची नमाज अदा केली का?',
+    yatsi: 'तुम्ही इशा ची नमाज अदा केली का?',
+    cuma: 'तुम्ही जुमा ची नमाज अदा केली का?',
+  },
 };

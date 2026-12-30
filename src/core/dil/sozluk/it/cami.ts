@@ -341,4 +341,13 @@ export const cami: Sozluk['cami'] = {
     kisayollariAcin: 'Aprire Comandi',
     kisayollarAcilamadi: 'Impossibile aprire Comandi. L’app potrebbe essere stata eliminata; può installarla dall’App Store.',
   },
+  /** iPhone camiden çıkış sorusu (Android `camigeofence_kildiniz_mi` ile aynı söz). */
+  kildinizMi: {
+    sabah: 'Ha compiuto Fajr?',
+    ogle: 'Ha compiuto Zuhr?',
+    ikindi: 'Ha compiuto Asr?',
+    aksam: 'Ha compiuto Maghrib?',
+    yatsi: 'Ha compiuto Isha?',
+    cuma: 'Ha compiuto Jumu’ah?',
+  },
 };

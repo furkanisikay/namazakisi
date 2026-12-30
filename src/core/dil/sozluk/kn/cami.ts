@@ -346,4 +346,13 @@ export const cami: Sozluk['cami'] = {
     kisayollariAcin: 'ಶಾರ್ಟ್‌ಕಟ್‌ಗಳನ್ನು ತೆರೆಯಿರಿ',
     kisayollarAcilamadi: 'ಶಾರ್ಟ್‌ಕಟ್‌ಗಳನ್ನು ತೆರೆಯಲಾಗಲಿಲ್ಲ. ಆ್ಯಪ್ ಅಳಿಸಲ್ಪಟ್ಟಿರಬಹುದು; App Store ನಿಂದ ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಬಹುದು.',
   },
+  /** iPhone camiden çıkış sorusu (Android `camigeofence_kildiniz_mi` ile aynı söz). */
+  kildinizMi: {
+    sabah: 'ಫಜ್ರ್ ನಮಾಝ್ ನಿರ್ವಹಿಸಿದಿರಾ?',
+    ogle: 'ಝುಹರ್ ನಮಾಝ್ ನಿರ್ವಹಿಸಿದಿರಾ?',
+    ikindi: 'ಅಸರ್ ನಮಾಝ್ ನಿರ್ವಹಿಸಿದಿರಾ?',
+    aksam: 'ಮಗ್ರಿಬ್ ನಮಾಝ್ ನಿರ್ವಹಿಸಿದಿರಾ?',
+    yatsi: 'ಇಶಾ ನಮಾಝ್ ನಿರ್ವಹಿಸಿದಿರಾ?',
+    cuma: 'ಜುಮಾ ನಮಾಝ್ ನಿರ್ವಹಿಸಿದಿರಾ?',
+  },
 };

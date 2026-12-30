@@ -342,4 +342,13 @@ export const cami: Sozluk['cami'] = {
     kisayollariAcin: '«Жылдам пәрмендерді» ашу',
     kisayollarAcilamadi: '«Жылдам пәрмендер» ашылмады. Қолданба жойылған болуы мүмкін; оны App Store арқылы орната аласыз.',
   },
+  /** iPhone camiden çıkış sorusu (Android `camigeofence_kildiniz_mi` ile aynı söz). */
+  kildinizMi: {
+    sabah: 'Таң намазын оқыдыңыз ба?',
+    ogle: 'Бесін намазын оқыдыңыз ба?',
+    ikindi: 'Екінті намазын оқыдыңыз ба?',
+    aksam: 'Ақшам намазын оқыдыңыз ба?',
+    yatsi: 'Құптан намазын оқыдыңыз ба?',
+    cuma: 'Жұма намазын оқыдыңыз ба?',
+  },
 };

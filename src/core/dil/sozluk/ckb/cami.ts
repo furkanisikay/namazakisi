@@ -345,4 +345,13 @@ export const cami: Sozluk['cami'] = {
     kisayollariAcin: 'Shortcuts بکەنەوە',
     kisayollarAcilamadi: 'Shortcuts نەکرایەوە. لەوانەیە ئەپەکە سڕابێتەوە؛ دەتوانن لە App Store دایبمەزرێننەوە.',
   },
+  /** iPhone camiden çıkış sorusu (Android `camigeofence_kildiniz_mi` ile aynı söz). */
+  kildinizMi: {
+    sabah: 'نوێژی بەیانیتان کرد؟',
+    ogle: 'نوێژی نیوەڕۆتان کرد؟',
+    ikindi: 'نوێژی عەسرتان کرد؟',
+    aksam: 'نوێژی ئێوارەتان کرد؟',
+    yatsi: 'نوێژی خەوتنانتان کرد؟',
+    cuma: 'نوێژی ھەینیتان کرد؟',
+  },
 };

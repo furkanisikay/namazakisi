@@ -346,4 +346,13 @@ export const cami: Sozluk['cami'] = {
     kisayollariAcin: 'Atidaryti „Spartieji klavišai“',
     kisayollarAcilamadi: 'Nepavyko atidaryti „Spartieji klavišai“. Galbūt programa ištrinta; ją galite įdiegti iš „App Store“.',
   },
+  /** iPhone camiden çıkış sorusu (Android `camigeofence_kildiniz_mi` ile aynı söz). */
+  kildinizMi: {
+    sabah: 'Ar atlikote Fajr maldą?',
+    ogle: 'Ar atlikote Dhuhr maldą?',
+    ikindi: 'Ar atlikote Asr maldą?',
+    aksam: 'Ar atlikote Maghrib maldą?',
+    yatsi: 'Ar atlikote Isha maldą?',
+    cuma: 'Ar atlikote Džumua maldą?',
+  },
 };

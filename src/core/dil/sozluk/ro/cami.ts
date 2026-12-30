@@ -357,4 +357,13 @@ export const cami: Sozluk['cami'] = {
     kisayollariAcin: 'Deschideți Scurtături',
     kisayollarAcilamadi: 'Scurtături nu s-a putut deschide. Aplicația poate fi ștearsă; o puteți instala din App Store.',
   },
+  /** iPhone camiden çıkış sorusu (Android `camigeofence_kildiniz_mi` ile aynı söz). */
+  kildinizMi: {
+    sabah: 'Ați efectuat Fajr?',
+    ogle: 'Ați efectuat Dhuhr?',
+    ikindi: 'Ați efectuat Asr?',
+    aksam: 'Ați efectuat Maghrib?',
+    yatsi: 'Ați efectuat Ișa?',
+    cuma: 'Ați efectuat Jumu’ah?',
+  },
 };
