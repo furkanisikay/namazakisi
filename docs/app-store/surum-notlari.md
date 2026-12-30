@@ -20,6 +20,50 @@ sonraki sürümde üslup kayar.
 
 Dil başına not: Türkçe `#### X.Y.Z`, İngilizce `#### X.Y.Z [en-US]` (saat için `#### X.Y.Z (saat) [en-US]`). İngilizce not, varsayılan kayıt dili İngilizce olduğundan kendi notu olmayan dillerde gösterilir; yazılmazsa betik yalnız Türkçeyi gönderir.
 
+#### 0.95.0
+
+Üretimdeki önceki sürüm 0.73.0; not 0.74.0 ile 0.95.0 arasını kapsar. iPhone'a özgü geri sayımlar girmez. Saat uygulamasının kodu bu arada değişmedi.
+
+Play kodu: 1798581698,1798582346
+
+```
+- Vakit kaçınca size göre yol önerir: sabaha alarm, sesli okuma, erken hatırlatma.
+- Namaz rehberi: bütün namazlar niyetten selama, sesli ve üç boyutlu.
+- Yeni kutular vaktin dünyada nereye ulaştığını gösterir.
+- Bildirimler vaktin gökyüzüyle gelir.
+- Oruç günlerinizde sizi sahura kaldırır.
+- İşaretlemeyi unuttuğunuz vakit ertesi gün öğleye kadar bekler.
+- Cemaatle kıldıysanız düğmeyi basılı tutun.
+- Kaza Defteri biteceği günü gösterir.
+```
+
+#### 0.95.0 [en-US]
+
+```
+- If you often miss a prayer, get a suggestion that helps: a Fajr alarm, spoken or earlier reminders.
+- Prayer guide: every prayer from start to finish, in 3D with audio.
+- New widgets show where in the world the prayer time has reached.
+- Notifications come with the sky of each prayer.
+- Wake-up for suhoor on your fasting days.
+- Forgot to mark a prayer? You have until Dhuhr the next day.
+- Prayed in congregation? Press and hold.
+- The Qada log shows the day you will finish.
+```
+
+#### 0.95.0 (saat)
+
+Play kodu: 1798581697
+
+```
+- Kararlılık iyileştirmeleri.
+```
+
+#### 0.95.0 (saat) [en-US]
+
+```
+- Stability improvements.
+```
+
 #### 0.72.1
 
 Üretimdeki önceki sürüm 0.70.1; not 0.71.0 ile 0.72.1 arasını kapsar. iPhone bildirim sesi iOS'a özgü olduğu için girmedi.
@@ -161,6 +205,20 @@ Kayıt için (üretimdeki not, mağazadan okundu).
 ## App Store
 
 Öteki dillerin notu `docs/app-store/app-store-kayitlari/<dil>.json > whatsNew` alanındadır (o sürüm için yazılır; `scripts/app-store-surum.js diller` yazar).
+
+#### 0.95.0
+
+Yayındaki önceki sürüm 0.87.0; not 0.88.0 ile 0.95.0 arasını kapsar. iPhone'da duvar kâğıdı Kısayollar ile değiştiği için yeni sahneler girmedi.
+
+```
+- Bir vakti sık kaçırıyorsanız işinize yarayacak bir özellik önerir: sabah için alarm, duyulmayan hatırlatma için sesli okuma. Haftada en çok bir kez sorar.
+- Kaza Defteri, kazalarınızın biteceği günü ve günde biraz fazla kılmanın ne kazandırdığını gösterir.
+- Ana ekran için yeni kutular: vaktin dünyada nereye ulaştığını ve size ne kadar kaldığını görün.
+- Başka şehre gittiğinizde sıradaki vaktin evinizdekinden ne kadar farklı olduğunu söyler, sahurda teheccüdü hatırlatır.
+- Günün ayeti ne sıklıkta değişsin, siz seçin; ayeti kendi fotoğrafınızla hikâyede paylaşın.
+- Namaz rehberinde figür tesbihi çekerek ya da parmaklarıyla sayar.
+- Güvenlik ve kararlılık iyileştirmeleri.
+```
 
 #### 0.87.0
 
