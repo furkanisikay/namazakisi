@@ -332,7 +332,11 @@ export function canliZamanCizelgesiOlustur(
     });
     olaylar.push(...gizlemeler, ...gosterimler);
   }
-  return olaylar;
+  // Hiç gösterilmeyecek aday da planda geçer: native taraf plandan çıkan kimliğin
+  // "kullanıcı kapattı" kaydını unutur, yarışı kaybeden öğe unutulmasın.
+  const gecen = new Set(olaylar.map((o) => o.id));
+  const hicGorunmeyen = etkinler.filter((e) => !gecen.has(e.aday.id));
+  return [...hicGorunmeyen.map((e): CanliOlay => ({ anMs: simdiMs, id: e.aday.id, eylem: 'gizle' })), ...olaylar];
 }
 
 // ---------------------------------------------------------------------------

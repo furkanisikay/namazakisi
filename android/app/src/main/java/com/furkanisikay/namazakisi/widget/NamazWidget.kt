@@ -5,6 +5,7 @@ import android.appwidget.AppWidgetProvider
 import android.content.ComponentName
 import android.content.Context
 import android.os.Bundle
+import com.furkanisikay.namazakisi.otomasyon.OtomasyonDeposu
 
 /**
  * Namaz widget'larının ORTAK sağlayıcı davranışı (issue #275). Çizim ve zamanlama
@@ -39,7 +40,8 @@ open class NamazWidgetSaglayicisi : AppWidgetProvider() {
         val yonetici = AppWidgetManager.getInstance(context)
         val kalan = WidgetGuncelleyici.SAGLAYICILAR
             .sumOf { yonetici.getAppWidgetIds(ComponentName(context, it)).size }
-        if (kalan == 0) WidgetGuncelleyici.sinirAlarminiIptalEt(context)
+        // Otomasyonun "vakit girdi" olayı aynı alarmdan gelir: koşul kullanan varken zincir sürer.
+        if (kalan == 0 && !OtomasyonDeposu.kosulKullaniliyor(context)) WidgetGuncelleyici.sinirAlarminiIptalEt(context)
     }
 }
 

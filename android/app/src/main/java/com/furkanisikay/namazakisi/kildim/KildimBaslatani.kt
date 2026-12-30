@@ -139,8 +139,8 @@ data class KildimBaslatani(val paket: String?, val sinif: KaynakSinifi, val ad: 
  * gelir ve JS'te işlenir (iOS ile ortak yol, tema uyumlu soru penceresi); ama JS başlatanı
  * GÖREMEZ. MainActivity bağlantıyı gördüğü an (`getReferrer()` yalnız o an geçerli)
  * başlatanı buraya yazar, JS `KildimGuvenModulu.derinBaglantiKarari` ile TEK KEZ alır.
- * Kayıt bellek-içidir ve kısa ömürlüdür: süreç ölürse JS de yeniden başlar ve bağlantı
- * zaten yeni bir onCreate ile yeniden yakalanır.
+ * Kayıt bellek-içidir ve kısa ömürlüdür: süreç ölürse bağlantı yeniden işlenmez
+ * (`MainActivity.tuketilmisBaglantiyiBirak`).
  */
 object KildimDerinBaglantiKaydi {
     private class Kayit(val baslatan: KildimBaslatani, val zamanMs: Long)
