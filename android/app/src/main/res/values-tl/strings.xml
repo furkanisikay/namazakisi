@@ -12,6 +12,11 @@
   <string name="widget_klasik_genis_aciklama">Klasikong berdeng itsura: countdown at mga oras ng dasal ngayon</string>
   <string name="widget_ayet_adi">Talata ng araw</string>
   <string name="widget_ayet_aciklama">Isang talata at ang salin nito, binabago araw-araw sa Fajr</string>
+  <string name="widget_bilgi_adi">Alam ba ninyo ito?</string>
+  <string name="widget_bilgi_aciklama">Tingnan ang sagot</string>
+  <string name="widget_bilgi_ornek">Ano ang kahulugan ng “Allahu akbar”?</string>
+  <string name="widget_ikisi_adi">Talata · Kaalaman</string>
+  <string name="widget_ikisi_aciklama">Talata ng araw · Alam ba ninyo ito?</string>
   <string name="widget_ayar_zemin_palet">Kulay ng app (maliwanag na tono)</string>
   <string name="widget_ayar_ayet_icerik">Sa parisukat na laki, ipakita ang</string>
   <string name="widget_ayar_ayet_icerik_meal">Salin</string>

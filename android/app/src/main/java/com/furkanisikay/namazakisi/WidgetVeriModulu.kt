@@ -87,7 +87,7 @@ class WidgetVeriModulu(reactContext: ReactApplicationContext) :
         }
     }
 
-    /** Ana ekranda en az bir "Günün ayeti" widget'ı var mı? Okunamazsa `null`. */
+    /** Ana ekranda en az bir ayet ailesi widget'ı var mı? Okunamazsa `null`. */
     @ReactMethod
     fun gununAyetiWidgetEkliMi(promise: Promise) {
         try {
@@ -106,6 +106,14 @@ class WidgetVeriModulu(reactContext: ReactApplicationContext) :
     @ReactMethod
     fun gununAyetiWidgetiniSabitle(promise: Promise) =
         sabitle(com.furkanisikay.namazakisi.widget.GununAyetiWidget::class.java, promise)
+
+    @ReactMethod
+    fun bilgiWidgetiniSabitle(promise: Promise) =
+        sabitle(com.furkanisikay.namazakisi.widget.GununBilgisiWidget::class.java, promise)
+
+    @ReactMethod
+    fun ayetVeBilgiWidgetiniSabitle(promise: Promise) =
+        sabitle(com.furkanisikay.namazakisi.widget.AyetVeBilgiWidget::class.java, promise)
 
     /** Aynı pencere, vakitleri ve "Kıldım" düğmesini taşıyan geniş kutu için. */
     @ReactMethod

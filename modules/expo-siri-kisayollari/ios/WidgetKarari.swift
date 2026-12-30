@@ -180,6 +180,29 @@ public struct BilgiEki: Codable, Equatable, Sendable {
     public let kunye: String
 }
 
+public struct KutuAyeti: Codable, Equatable, Sendable {
+    public let ref: String
+    public let ar: String
+    public let meal: String?
+    public let kisaKunye: String
+    public let mealKaynagi: String?
+}
+
+/// Ayet ailesinin widget'lari: icerigi tur belirler, uygulamadaki secim yalniz ekrani ve kilit ekranini
+/// yonetir. Ham deger derin baglantinin `icerik` alanidir. Kotlin `AyetWidgetTuru` ikizi.
+public enum AyetWidgetTuru: String, CaseIterable, Sendable {
+    case ayet, bilgi, ikisi
+
+    /// WidgetKit `kind`; yayimlandiktan sonra DEGISTIRILMEZ (ana ekrandaki widget'lar duser).
+    public var kind: String {
+        switch self {
+        case .ayet: return "GununAyetiWidget"
+        case .bilgi: return "GununBilgisiWidget"
+        case .ikisi: return "AyetVeBilgiWidget"
+        }
+    }
+}
+
 public struct GununAyetiKaydi: Codable, Equatable, Sendable {
     /// Namaz gunu (`YYYY-MM-DD`).
     public let gun: String
@@ -197,10 +220,14 @@ public struct GununAyetiKaydi: Codable, Equatable, Sendable {
     /// Doluysa kayit bir bilgidir: `ar` bos, `meal` cevaptir.
     public let soru: String?
     public let ek: BilgiEki?
+    /// Bilgi widget'larinin sorusu.
+    public let kutuSoru: String?
+    /// Ayet widget'inin ayeti; yalniz kaydin kendisi gunun ayeti degilse.
+    public let kutuAyet: KutuAyeti?
 
     public init(
         gun: String, baslangicMs: Int64, ref: String, ar: String, meal: String?, kisaKunye: String, mealKaynagi: String?,
-        soru: String? = nil, ek: BilgiEki? = nil
+        soru: String? = nil, ek: BilgiEki? = nil, kutuSoru: String? = nil, kutuAyet: KutuAyeti? = nil
     ) {
         self.gun = gun
         self.baslangicMs = baslangicMs
@@ -211,6 +238,8 @@ public struct GununAyetiKaydi: Codable, Equatable, Sendable {
         self.mealKaynagi = mealKaynagi
         self.soru = soru
         self.ek = ek
+        self.kutuSoru = kutuSoru
+        self.kutuAyet = kutuAyet
     }
 }
 
@@ -228,8 +257,6 @@ public struct GununAyetiGirdisi: Equatable, Sendable {
 }
 
 public enum GununAyetiKarari {
-    /// Widget turu (`kind`). Kopru YALNIZ bu turu tazeler (`reloadTimelines(ofKind:)`).
-    public static let widgetTuru = "GununAyetiWidget"
     /// Desteklenen yuk surumu; baska surum okunmaz (bos durum cizilir).
     public static let surum = 1
 
@@ -306,17 +333,26 @@ public enum GununAyetiKarari {
         kayit.meal ?? kayit.ar
     }
 
-    /// Widget bilginin sorusunu gosterir, cevap dokununca acilir (duvar kagidina dokunulamaz: orada cevap yazar).
+    /// Kaydin bu widget turundeki hali; tur icin icerik yoksa (eski yuk) nil → "uygulamayi acin". Bilgide yalniz
+    /// soru gorunur, cevap dokununca acilir (duvar kagidina dokunulamaz: orada cevap yazar).
     /// Kotlin `widgetKaydi` / `widgetMetni` ikizi.
-    public static func widgetKaydi(_ k: GununAyetiKaydi, metin: GununAyetiMetinleri) -> GununAyetiKaydi {
-        guard let soru = k.soru else { return k }
+    public static func widgetKaydi(_ k: GununAyetiKaydi, tur: AyetWidgetTuru, metin: GununAyetiMetinleri) -> GununAyetiKaydi? {
+        if tur == .bilgi {
+            guard let soru = k.kutuSoru else { return nil }
+            return GununAyetiKaydi(
+                gun: k.gun, baslangicMs: k.baslangicMs, ref: k.ref, ar: "", meal: soru, kisaKunye: metin.bilgiIpucu ?? "", mealKaynagi: nil, soru: soru
+            )
+        }
+        if k.kutuAyet == nil, k.soru != nil { return nil }
+        let a = k.kutuAyet ?? KutuAyeti(ref: k.ref, ar: k.ar, meal: k.meal, kisaKunye: k.kisaKunye, mealKaynagi: k.mealKaynagi)
+        let ek = tur == .ikisi ? k.kutuSoru.map { BilgiEki(soru: $0, cumle: "", kunye: "") } : nil
         return GununAyetiKaydi(
-            gun: k.gun, baslangicMs: k.baslangicMs, ref: k.ref, ar: k.ar, meal: soru, kisaKunye: metin.bilgiIpucu ?? "", mealKaynagi: nil, soru: soru
+            gun: k.gun, baslangicMs: k.baslangicMs, ref: a.ref, ar: a.ar, meal: a.meal, kisaKunye: a.kisaKunye, mealKaynagi: a.mealKaynagi, ek: ek
         )
     }
 
-    public static func widgetMetni(_ k: GununAyetiKaydi, metin: GununAyetiMetinleri) -> GununAyetiMetinleri {
-        guard k.soru != nil, let etiket = metin.bilgiEtiketi else { return metin }
+    public static func widgetMetni(_ tur: AyetWidgetTuru, metin: GununAyetiMetinleri) -> GununAyetiMetinleri {
+        guard tur == .bilgi, let etiket = metin.bilgiEtiketi else { return metin }
         return GununAyetiMetinleri(etiket: etiket, sigmiyor: metin.sigmiyor, acin: metin.acin, arapcaKaynagi: metin.arapcaKaynagi)
     }
 

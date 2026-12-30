@@ -9,6 +9,7 @@
  * `src/core/ayarlar/aramaIndeksi.ts` de her kaydın `sayfa` alanı için bu
  * tipi `import type` ile kullanır (runtime bağ kurmaz, `src/core/` saf kalır).
  */
+import type { GunlukIcerik } from '../core/icerik/gununAyeti';
 import type { NamazId } from '../core/rehber/namazlar';
 export const AYARLAR_EKRANLARI = [
   'AyarlarAna',
@@ -87,7 +88,7 @@ export type AyarlarStackParamList = Record<AyarlarEkranAdi, OrtakAyarParametrele
   /** `namaz`: rehber sıradaki yerine bu namazla açılır. */
   NamazRehberi: (OrtakAyarParametreleri & { anaEkrandan?: boolean; namaz?: NamazId }) | undefined;
   /** `bilgi`: seçim ne olursa olsun bilgiler okunur; `cevap`: sorunun cevabı açık gelir (widget dokunuşunda sorgudan "1"). */
-  GununAyeti: (OrtakAyarParametreleri & { anaEkrandan?: boolean; bilgi?: boolean; cevap?: boolean | string }) | undefined;
+  GununAyeti: (OrtakAyarParametreleri & { anaEkrandan?: boolean; icerik?: GunlukIcerik; cevap?: boolean | string }) | undefined;
   /** `ayetRef`: paylaşılacak ayet ("62:9"); yoksa şu anki ayet. `bilgi`: liste bilgilerden kurulur. */
-  AyetPaylas: (OrtakAyarParametreleri & { ayetRef?: string; bilgi?: boolean }) | undefined;
+  AyetPaylas: (OrtakAyarParametreleri & { ayetRef?: string; icerik?: GunlukIcerik }) | undefined;
 };

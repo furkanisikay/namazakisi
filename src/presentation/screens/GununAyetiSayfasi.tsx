@@ -16,6 +16,7 @@ import { useRenkler, useTema } from '../../core/theme';
 import { iosDurumCubugu } from '../../navigation/iosDurumCubugu';
 import { Logger } from '../../core/utils/Logger';
 import { kontrastOrani } from '../../core/utils/kontrastOrani';
+import { GUNLUK_ICERIKLER } from '../../core/icerik/gununAyeti';
 import { duvarRenkleri, gokMu } from '../../core/icerik/duvarCizimi';
 import type { DuvarPlatformu } from '../../core/icerik/duvarTasarimi';
 import { VARSAYILAN_DUVAR_AYARI, type DuvarKagidiAyari, type DuvarYeri } from '../../core/icerik/gununAyetiYuku';
@@ -46,6 +47,7 @@ import { OkunanAyet } from '../components/gununAyeti/ekran/OkunanAyet';
 import { PanelDugmesi, PanelSatiri } from '../components/gununAyeti/ekran/PanelParcalari';
 import { PaylasPaneli } from '../components/gununAyeti/ekran/PaylasPaneli';
 import { SiklikPaneli } from '../components/gununAyeti/ekran/SiklikPaneli';
+import { WidgetEkleme } from '../components/gununAyeti/ekran/WidgetEkleme';
 import { useAyetGecisi } from '../components/gununAyeti/ekran/useAyetGecisi';
 import { ayetServisi, useDuvarAyari } from '../components/gununAyeti/ekran/useDuvarAyari';
 
@@ -96,19 +98,21 @@ export const GununAyetiSayfasi: React.FC = () => {
   const siklik = useAyetSikligi();
   const icerik = useGunlukIcerik();
   const { params } = useRoute<RouteProp<AyarlarStackParamList, 'GununAyeti'>>();
-  // Ana sayfadaki sorudan gelen, seçimi "Ayet" olsa da bilgileri okur; panelde seçim yapınca kendi seçimine döner.
-  const [bilgide, setBilgide] = useState(!!params?.bilgi);
-  useEffect(() => setBilgide(!!params?.bilgi), [params]);
+  // Ana sayfadaki sorudan ya da widget'tan gelen, dokunduğu şeyi okur (seçimi başka olsa da); panelde seçim yapınca kendi seçimine döner.
+  // Derin bağlantıdan gelen değer süzülür: tanınmayan içerik kişinin seçimini ezmez.
+  const gelen = GUNLUK_ICERIKLER.find((x) => x === params?.icerik);
+  const [gelenIcerik, setGelenIcerik] = useState(gelen);
+  useEffect(() => setGelenIcerik(gelen), [params, gelen]);
   const [acilanCevap, setAcilanCevap] = useState<string | null>(null);
-  const ayetler = useSonAyetler(ONCEKI_SAYISI, bilgide ? 'bilgi' : undefined);
-  /** Kilit ekranında duran: ana sayfadaki sorudan gelinse de kişinin kendi seçimi. */
+  const ayetler = useSonAyetler(ONCEKI_SAYISI, gelenIcerik);
+  /** Kilit ekranında duran: ana sayfadan ya da widget'tan gelinse de kişinin kendi seçimi. */
   const kilitAyeti = useBugununAyeti();
   const gecis = useAyetGecisi(ayetler.length);
   const { basaDon } = gecis;
   const okunan = ayetler[gecis.i];
   const { ayet } = okunan;
 
-  useEffect(basaDon, [siklik, icerik, bilgide, basaDon]);
+  useEffect(basaDon, [siklik, icerik, gelenIcerik, basaDon]);
 
   // Ana sayfadan gelen, geri dönünce yine ana sayfayı görür (rehberle aynı yol).
   const anaEkrandan = params?.anaEkrandan;
@@ -344,9 +348,8 @@ export const GununAyetiSayfasi: React.FC = () => {
               ikon="th-large"
               baslik={m.ayar.widgetEkleyin}
               ozet={sabitlenebilir ? m.ekran.widgetGorunur : android ? m.ayar.widgetEkleyinAciklama : m.ayar.widgetEkleyinAciklamaIos}
-              sagIkon="plus"
-              onPress={sabitlenebilir ? () => void ayetServisi().widgetiSabitle().catch(() => false) : undefined}
             />
+            {sabitlenebilir ? <WidgetEkleme /> : null}
             {ayet.soru ? null : (
             <TouchableOpacity testID="gunun-ayeti-tanzil" onPress={() => void Linking.openURL(TANZIL_ADRESI).catch(() => undefined)} accessibilityRole="link" accessibilityHint={m.sayfa.tanzilBaglanti} style={{ minHeight: 44, marginTop: 4, flexDirection: 'row', alignItems: 'center' }}>
               <Text style={{ flex: 1, marginEnd: 12, fontSize: 12, lineHeight: 17, color: renkler.metinIkincil }}>{surumuKoru(ayet.tamKunye, ayet.mealSurumu)}</Text>
@@ -360,9 +363,9 @@ export const GununAyetiSayfasi: React.FC = () => {
   );
 
   const panelIcerigi = () => {
-    if (panel === 'siklik') return <SiklikPaneli onKapat={anaPaneleDon} onIcerik={() => setBilgide(false)} />;
+    if (panel === 'siklik') return <SiklikPaneli onKapat={anaPaneleDon} onIcerik={() => setGelenIcerik(undefined)} />;
     if (panel === 'paylas')
-      return <PaylasPaneli ayet={ayet} ayar={cizilen} foto={foto} yaziTipleri={yaziTipleri} onKapat={anaPaneleDon} onBaskaArkaPlan={() => navigation.navigate('AyetPaylas', { ayetRef: ayet.ref, ...(bilgide ? { bilgi: true } : null) })} />;
+      return <PaylasPaneli ayet={ayet} ayar={cizilen} foto={foto} yaziTipleri={yaziTipleri} onKapat={anaPaneleDon} onBaskaArkaPlan={() => navigation.navigate('AyetPaylas', { ayetRef: ayet.ref, ...(gelenIcerik ? { icerik: gelenIcerik } : null) })} />;
     if (panel === 'duzen') return <DuzenlemePaneli yazi={ayar.yazi} yaziTipleri={yaziTipleri} onYazi={yaziYaz} onTumAyarlar={duzenleyiciyiAc} onTamam={duzenlemeyiBitir} onVazgec={anaPaneleDon} />;
     if (panel === 'kurulum') return <KilitKurulumPaneli {...cizimOrtak} ayet={kilitAyeti} onKapat={anaPaneleDon} onNasilDuracak={() => setOnizle(true)} />;
     return anaPanel;

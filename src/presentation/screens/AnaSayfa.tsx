@@ -209,7 +209,7 @@ export const AnaSayfa: React.FC = () => {
   const bilgiyiAc = useCallback(() => {
     (navigation as unknown as { navigate?: (ad: string, p?: object) => void } | undefined)?.navigate?.('Ayarlar', {
       screen: 'GununAyeti',
-      params: { anaEkrandan: true, bilgi: true, cevap: true },
+      params: { anaEkrandan: true, icerik: 'bilgi', cevap: true },
       initial: false,
     });
   }, [navigation]);

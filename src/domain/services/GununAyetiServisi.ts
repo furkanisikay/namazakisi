@@ -35,7 +35,17 @@ interface AyetYazici {
 interface WidgetSabitleyici {
   widgetSabitlemeDestekleniyorMu?(): Promise<boolean>;
   gununAyetiWidgetiniSabitle?(): Promise<boolean>;
+  bilgiWidgetiniSabitle?(): Promise<boolean>;
+  ayetVeBilgiWidgetiniSabitle?(): Promise<boolean>;
 }
+
+/** Widget türü ile köprü yöntemi: her widget'ın içeriği sabittir, uygulamadaki seçime bakmaz. */
+const WIDGET_SABITLEME = {
+  ayet: 'gununAyetiWidgetiniSabitle',
+  bilgi: 'bilgiWidgetiniSabitle',
+  ikisi: 'ayetVeBilgiWidgetiniSabitle',
+} as const;
+export type AyetWidgetTuru = keyof typeof WIDGET_SABITLEME;
 
 const widgetKoprusu = (): WidgetSabitleyici | null =>
   Platform.OS === 'android' ? ((NativeModules.WidgetVeri as WidgetSabitleyici | undefined) ?? null) : null;
@@ -278,12 +288,13 @@ export class GununAyetiServisi {
   }
 
   /** Başlatıcının "ana ekrana ekle" penceresini açar; açılamazsa `false`. */
-  public async widgetiSabitle(): Promise<boolean> {
+  public async widgetiSabitle(tur: AyetWidgetTuru = 'ayet'): Promise<boolean> {
     const k = widgetKoprusu();
-    if (!k?.gununAyetiWidgetiniSabitle) return false;
+    const yontem = WIDGET_SABITLEME[tur];
+    if (!k?.[yontem]) return false;
     await this.yaz();
     try {
-      return (await k.gununAyetiWidgetiniSabitle()) === true;
+      return (await k[yontem]()) === true;
     } catch (e) {
       Logger.warn('GununAyetiServisi', 'Widget sabitlenemedi', e);
       return false;

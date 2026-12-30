@@ -260,8 +260,7 @@ describe('GununAyetiSayfasi', () => {
             const kapali = await ac();
             fireEvent.press(kapali.getByTestId('gunun-ayeti-digerleri'));
             expect(kapali.queryByText('Nerede')).toBeNull();
-            fireEvent.press(kapali.getByTestId('gunun-ayeti-widget-ekle'));
-            expect(mockServis.widgetiSabitle).not.toHaveBeenCalled();
+            expect(kapali.queryByTestId('gunun-ayeti-widget-ayet')).toBeNull();
             kapali.unmount();
 
             ayarla({ acik: true });
@@ -269,10 +268,12 @@ describe('GununAyetiSayfasi', () => {
             const e = await ac();
             fireEvent.press(e.getByTestId('gunun-ayeti-digerleri'));
             expect(e.getByText(/galeriden kendiniz/)).toBeTruthy();
-            fireEvent.press(e.getByText('İkisi'));
+            fireEvent.press(e.getAllByText('İkisi')[0]);
             await waitFor(() => expect(mockServis.duvarAyariKaydet).toHaveBeenCalledWith(expect.objectContaining({ yer: 'ikisi' })));
-            fireEvent.press(e.getByTestId('gunun-ayeti-widget-ekle'));
-            expect(mockServis.widgetiSabitle).toHaveBeenCalled();
+            for (const tur of ['ayet', 'bilgi', 'ikisi']) {
+                fireEvent.press(e.getByTestId(`gunun-ayeti-widget-${tur}`));
+                expect(mockServis.widgetiSabitle).toHaveBeenLastCalledWith(tur);
+            }
         });
 
         it('kalem: yazı taşınır ve tipi değişir, duvar kâğıdı "Tamam"da bir kez yazılır; "Tüm ayarlar" düzenleyiciyi açar', async () => {
@@ -385,13 +386,24 @@ describe('GununAyetiSayfasi', () => {
         });
 
         it('ana sayfadaki sorudan açılınca seçim "Ayet" olsa da cevap açık gelir; seçim yapınca ayete döner', async () => {
-            mockParametreler = { bilgi: true, cevap: true };
+            mockParametreler = { icerik: 'bilgi', cevap: true };
             const e = await ac();
             expect(e.getByTestId('gunun-ayeti-cevap').props.children).toBe(bugununBilgisi().cevap);
             fireEvent.press(e.getByTestId('gunun-ayeti-siklik-ac'));
             await act(async () => fireEvent.press(e.getByTestId('gunun-ayeti-icerik-ayet')));
             expect(mockServis.icerikKaydet).not.toHaveBeenCalled();
             await waitFor(() => expect(e.getByText(okumaKunyesi(bugununAyeti('tr').ref, 'tr'))).toBeTruthy());
+        });
+
+        it("widget'tan açılınca seçim başka olsa da dokunulan içerik okunur; bozuk değer seçimi ezmez", async () => {
+            mockIcerik = 'bilgi';
+            mockParametreler = { icerik: 'ayet' };
+            const e = await ac();
+            expect(e.getByText(okumaKunyesi(bugununAyeti('tr').ref, 'tr'))).toBeTruthy();
+            e.unmount();
+            mockParametreler = { icerik: 'x' as never };
+            const b = await ac();
+            expect(b.getByText(bugununBilgisi().soru)).toBeTruthy();
         });
 
         it('seçim kaydedilir ve duvar kâğıdına hemen uygulanır', async () => {

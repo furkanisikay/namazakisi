@@ -33,6 +33,7 @@ import com.furkanisikay.namazakisi.cekirdek.AyetDuzeni
 import com.furkanisikay.namazakisi.cekirdek.AyetIcerigi
 import com.furkanisikay.namazakisi.cekirdek.AyetKaydi
 import com.furkanisikay.namazakisi.cekirdek.AyetOlcumu
+import com.furkanisikay.namazakisi.cekirdek.AyetWidgetTuru
 import com.furkanisikay.namazakisi.cekirdek.DuvarAyari
 import com.furkanisikay.namazakisi.cekirdek.DuvarKagidiKurallari
 import com.furkanisikay.namazakisi.cekirdek.GununAyetiKurallari
@@ -131,18 +132,20 @@ object GununAyetiCizici {
         context: Context,
         yonetici: AppWidgetManager,
         appWidgetId: Int,
+        tur: AyetWidgetTuru,
         yuk: GununAyetiYuku?,
         simdiMs: Long,
     ): RemoteViews {
         val ayar = WidgetVeriDeposu.ayar(context, appWidgetId)
         val icerik = GununAyetiDeposu.icerik(context, appWidgetId)
-        val hamKayit = yuk?.let { GununAyetiKurallari.gecerliKayit(it.plan, simdiMs) }
-        val gorunenYuk = yuk?.let { if (hamKayit == null) it else it.copy(metin = GununAyetiKurallari.widgetMetni(hamKayit, it.metin)) }
-        val kayit = gorunenYuk?.let { y -> hamKayit?.let { GununAyetiKurallari.widgetKaydi(it, y.metin) } }
+        val gorunenYuk = yuk?.let { it.copy(metin = GununAyetiKurallari.widgetMetni(tur, it.metin)) }
+        val kayit = yuk?.let { y ->
+            GununAyetiKurallari.gecerliKayit(y.plan, simdiMs)?.let { GununAyetiKurallari.widgetKaydi(it, tur, y.metin) }
+        }
         val boyutlar = boyutlar(yonetici.getAppWidgetOptions(appWidgetId))
         val dm = context.resources.displayMetrics
         val butce = (dm.widthPixels.toLong() * dm.heightPixels * 4 * 3 / 2) / boyutlar.size
-        val c = Cizim(context, gorunenYuk, kayit, ayar, icerik, renkler(ayar, yuk), butce)
+        val c = Cizim(context, tur, gorunenYuk, kayit, ayar, icerik, renkler(ayar, yuk), butce)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
             return RemoteViews(boyutlar.associateWith { c.ciz(it) })
         }
@@ -218,6 +221,7 @@ object GununAyetiCizici {
 
     private class Cizim(
         val context: Context,
+        val tur: AyetWidgetTuru,
         val yuk: GununAyetiYuku?,
         val kayit: AyetKaydi?,
         val ayar: WidgetAyari,
@@ -226,7 +230,7 @@ object GununAyetiCizici {
         val bitmapButcesi: Long,
     ) {
         private val dm = context.resources.displayMetrics
-        private val dokunus: PendingIntent? = dokunusNiyeti(context, cevap = kayit?.soru != null || kayit?.ek != null)
+        private val dokunus: PendingIntent? = dokunusNiyeti(context, tur)
 
         /** Görünen metnin rakamı (künye, meal, etiket); Arapça ayet resmi Tanzil birebir kalır. */
         private val sifir: Char = context.rakamSifiri()
@@ -441,12 +445,12 @@ object GununAyetiCizici {
             return v
         }
 
-        /** Yük yoksa (uygulama henüz yazmadı ya da bozuk): "Günün ayeti · Uygulamayı açın". */
+        /** Yük yoksa (uygulama henüz yazmadı, eski ya da bozuk): widget'ın adı ve "Uygulamayı açın". */
         fun veriYokKarti(sinif: AyetBoyutu): RemoteViews {
             val m = context.dildeBaglam()
             val v = kart(sinif)
             if (sinif != AyetBoyutu.SERIT) {
-                baslik(v, m.getString(R.string.widget_ayet_adi), 11f)
+                baslik(v, m.getString(if (tur == AyetWidgetTuru.BILGI) R.string.widget_bilgi_adi else R.string.widget_ayet_adi), 11f)
                 v.setViewVisibility(R.id.ayet_dokunun_acin, View.GONE)
                 v.setViewVisibility(R.id.ayet_dokunun_ok, View.GONE)
             }
@@ -483,9 +487,13 @@ object GununAyetiCizici {
         null
     }
 
-    /** Dokunuş uygulamada "Günün ayeti" sayfasını açar, soru göründüyse cevabıyla (açık bileşen: seçim penceresi çıkmaz). */
-    private fun dokunusNiyeti(context: Context, cevap: Boolean): PendingIntent? = try {
-        val niyet = Intent(Intent.ACTION_VIEW, Uri.parse(if (cevap) "$DERIN_BAGLANTI?cevap=1" else DERIN_BAGLANTI))
+    /**
+     * Dokunuş uygulamada "Günün ayeti" sayfasını widget'ın içeriğiyle açar, soru göründüyse cevabıyla
+     * (açık bileşen: seçim penceresi çıkmaz). Adresler farklı olduğundan üç türün niyeti birbirini ezmez.
+     */
+    private fun dokunusNiyeti(context: Context, tur: AyetWidgetTuru): PendingIntent? = try {
+        val cevap = if (tur == AyetWidgetTuru.AYET) "" else "&cevap=1"
+        val niyet = Intent(Intent.ACTION_VIEW, Uri.parse("$DERIN_BAGLANTI?icerik=${tur.kod}$cevap"))
             .setClass(context, MainActivity::class.java)
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         PendingIntent.getActivity(

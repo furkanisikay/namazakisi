@@ -435,14 +435,20 @@ class GununAyetiTest {
 
     @Test
     fun bilgiDuvardaCevabiWidgettaSoruyuGosterir() {
-        val y = ekli("""{"ref":"bilgi:x","ar":"","soru":"Âmin ne demek?","meal":"Kabul eyle.","kisaKunye":"Âmin","mealKaynagi":null}""")
+        val y = ekli("""{"ref":"bilgi:x","ar":"","soru":"Âmin ne demek?","meal":"Kabul eyle.","kisaKunye":"Âmin","mealKaynagi":null,"kutuSoru":"Rükû ne demek?","kutuAyet":{"ref":"94:6","ar":"إِنَّ","meal":"Kolaylık vardır.","kisaKunye":"İnşirâh 94:6","mealKaynagi":"Rowwad"}}""")
         val k = y.plan.first()
         assertEquals("", k.ar)
         assertFalse(GununAyetiKurallari.duvardaArapca(k, DuvarAyari(arapca = true)))
         assertEquals("", GununAyetiKurallari.atifSatiri(k, y.metin, arapcaGorunuyor = false))
-        val w = GununAyetiKurallari.widgetKaydi(k, y.metin)
-        assertEquals("Âmin ne demek?", w.meal)
-        assertEquals("Bunu biliyor muydunuz? Âmin ne demek? Cevabı görün", GununAyetiKurallari.erisimMetni(w, GununAyetiKurallari.widgetMetni(k, y.metin)))
+        val w = requireNotNull(GununAyetiKurallari.widgetKaydi(k, AyetWidgetTuru.BILGI, y.metin))
+        assertEquals("Rükû ne demek?", w.meal)
+        assertEquals("Bunu biliyor muydunuz? Rükû ne demek? Cevabı görün", GununAyetiKurallari.erisimMetni(w, GununAyetiKurallari.widgetMetni(AyetWidgetTuru.BILGI, y.metin)))
+        // Seçim "Bilgi" iken ayet widget'ı yine günün ayetini gösterir.
+        val ayet = requireNotNull(GununAyetiKurallari.widgetKaydi(k, AyetWidgetTuru.AYET, y.metin))
+        assertEquals("Kolaylık vardır.", ayet.meal)
+        assertNull(ayet.soru)
+        assertEquals(k.baslangicMs, ayet.baslangicMs)
+        assertEquals("Rükû ne demek?", GununAyetiKurallari.widgetKaydi(k, AyetWidgetTuru.IKISI, y.metin)?.ek?.soru)
         for (b in AyetBoyutu.values()) {
             val a = AyetDuzenSecici.adaylar(b, AyetIcerigi.HAT, mealVar = true, arapcaVar = false)
             assertTrue(b.name, a.isNotEmpty() && a.all { it.duzen == AyetDuzeni.MEAL })
@@ -454,7 +460,9 @@ class GununAyetiTest {
         val y = ekli("""{"ek":{"soru":"Âmin ne demek?","cumle":"Âmin: Kabul eyle.","kunye":"Namaz rehberi"}}""")
         val k = y.plan.first()
         assertEquals(yuk.plan.first(), k.copy(ek = null))
-        assertEquals(k, GununAyetiKurallari.widgetKaydi(k, y.metin))
+        // Ayet widget'ı "İkisi" seçiliyken de yalnız ayettir; eski yükte bilgi widget'ı boş kartta kalır.
+        assertEquals(yuk.plan.first(), GununAyetiKurallari.widgetKaydi(k, AyetWidgetTuru.AYET, y.metin))
+        assertNull(GununAyetiKurallari.widgetKaydi(k, AyetWidgetTuru.BILGI, y.metin))
         assertTrue(GununAyetiKurallari.erisimMetni(k, y.metin).endsWith("Âmin ne demek?"))
         assertNotEquals(GununAyetiKurallari.duvarImzasi(yuk.plan.first(), y.metin, y.duvar), GununAyetiKurallari.duvarImzasi(k, y.metin, y.duvar))
         // Cevabı ya da sorusu eksik ek yok sayılır, kayıt düşmez.

@@ -618,17 +618,21 @@ if let ayet = GununAyetiKarari.coz(ayetHam) {
 // Bilgi: duvarda cevap (Arapca yok), widget'ta soru + ipucu. "Ikisi": ayet aynen, bilgi ek.
 let bilgiHam = """
 {"v":1,"dil":"tr","metin":{"etiket":"AYET","sigmiyor":"x","acin":"x","arapcaKaynagi":"Arapça: Tanzil","bilgiEtiketi":"Bunu biliyor muydunuz?","bilgiIpucu":"Cevabı görün"},
- "plan":[{"gun":"g","baslangicMs":1,"ref":"bilgi:x","ar":"","meal":"Kabul eyle.","kisaKunye":"Âmin","mealKaynagi":null,"soru":"Âmin ne demek?"},
+ "plan":[{"gun":"g","baslangicMs":1,"ref":"bilgi:x","ar":"","meal":"Kabul eyle.","kisaKunye":"Âmin","mealKaynagi":null,"soru":"Âmin ne demek?","kutuSoru":"Rükû ne demek?","kutuAyet":{"ref":"94:6","ar":"ا","meal":"a","kisaKunye":"k","mealKaynagi":"q"}},
          {"gun":"g","baslangicMs":2,"ref":"94:6","ar":"ا","meal":"m","kisaKunye":"k","mealKaynagi":"q","ek":{"soru":"s?","cumle":"c","kunye":"r"}}]}
 """
 if let b = GununAyetiKarari.coz(bilgiHam) {
     let k = b.plan[0]
     esitMi(GununAyetiKarari.duvardaArapca(k, ayar: duvarAyariCoz(#"{"arapca":true}"#)), false, "bilgi: duvarda Arapca yok")
     esitMi(GununAyetiKarari.atifSatiri(k, metin: b.metin, arapcaGorunuyor: false), "", "bilgi: atif satiri yok")
-    let w = GununAyetiKarari.widgetKaydi(k, metin: b.metin)
-    esitMi([w.meal ?? "-", w.kisaKunye, GununAyetiKarari.widgetMetni(k, metin: b.metin).etiket], ["Âmin ne demek?", "Cevabı görün", "Bunu biliyor muydunuz?"], "bilgi: widget soruyu gosterir")
+    let w = GununAyetiKarari.widgetKaydi(k, tur: .bilgi, metin: b.metin)
+    esitMi([w?.meal ?? "-", w?.kisaKunye ?? "-", GununAyetiKarari.widgetMetni(.bilgi, metin: b.metin).etiket], ["Rükû ne demek?", "Cevabı görün", "Bunu biliyor muydunuz?"], "bilgi: widget soruyu gosterir")
     esitMi(b.plan[1].ek, BilgiEki(soru: "s?", cumle: "c", kunye: "r"), "ikisi: ek cozulur")
-    esitMi(GununAyetiKarari.widgetKaydi(b.plan[1], metin: b.metin), b.plan[1], "ikisi: ayet aynen kalir")
+    let a = GununAyetiKarari.widgetKaydi(k, tur: .ayet, metin: b.metin)
+    esitMi([a?.meal, a?.soru, a?.ek?.soru], ["a", nil, nil], "secim bilgi: ayet widget'i yine ayet gosterir")
+    esitMi(GununAyetiKarari.widgetKaydi(k, tur: .ikisi, metin: b.metin)?.ek?.soru, "Rükû ne demek?", "ikili widget: ayet ve soru")
+    esitMi(GununAyetiKarari.widgetKaydi(b.plan[1], tur: .ayet, metin: b.metin)?.ek, nil, "ayet widget'i secim ikisi iken de yalniz ayettir")
+    esitMi(GununAyetiKarari.widgetKaydi(b.plan[1], tur: .bilgi, metin: b.metin) == nil, true, "eski yuk: bilgi widget'i bos karta duser")
 } else {
     hatalar.append("bilgi: yuk cozulemedi")
 }

@@ -355,6 +355,18 @@ export interface GununAyetiPlanKaydi extends GununAyetiGorunumu {
   gun: string;
   /** Bu kaydın gösterilmeye başladığı an (günlük sıklıkta o günün imsakı), epoch ms. */
   baslangicMs: number;
+  /** Widget'ların içeriği seçime BAKMAZ (tür belirler): bilgi ve ikili widget'ın sorusu. */
+  kutuSoru: string;
+  /** Ayet widget'ının ayeti; yalnız kaydın kendisi bu ayet değilse (seçim "Bilgi" ya da "Sırayla"). */
+  kutuAyet?: Pick<GununAyetiGorunumu, 'ref' | 'ar' | 'meal' | 'kisaKunye' | 'mealKaynagi'>;
+}
+
+/** Kaydın ayeti, bilginin yerine geçtiği ya da "Sırayla"nın başka ayet verdiği dilimde widget'lar için. */
+function kutuIcerigi(d: AyetDilimi, g: GununAyetiGorunumu, dil: DilKodu): Pick<GununAyetiPlanKaydi, 'kutuSoru' | 'kutuAyet'> {
+  const kutuSoru = siradakiBilgi(d.sira, dil).soru;
+  if (!g.soru && g.ref === d.kayit.ref) return { kutuSoru };
+  const { ref, ar, meal, kisaKunye, mealKaynagi } = gununAyetiGorunumu(d.kayit, dil);
+  return { kutuSoru, kutuAyet: { ref, ar, meal, kisaKunye, mealKaynagi } };
 }
 
 /**
@@ -374,5 +386,8 @@ export function gununAyetiPlani(
   const ilk = aktifNamazGunu(simdi, imsak);
   return Array.from({ length: gunSayisi }, (_, i) => gununDilimleri(gunEkle(ilk, i), imsak, siklik, vakitler, dil))
     .flat()
-    .map((d) => ({ gun: d.gun, baslangicMs: d.baslangicMs, ...dilimGorunumu(d, icerik, dil) }));
+    .map((d) => {
+      const g = dilimGorunumu(d, icerik, dil);
+      return { gun: d.gun, baslangicMs: d.baslangicMs, ...g, ...kutuIcerigi(d, g, dil) };
+    });
 }

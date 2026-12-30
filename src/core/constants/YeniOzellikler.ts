@@ -362,6 +362,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
         detaylar: [
             'Ayetin ne sıklıkta değişeceğini siz seçersiniz: günde bir, her vakitte ya da birkaç saatte bir.',
             'Ayetin yanında ya da yerine kısa, kaynaklı bir bilgi de gösterebilirsiniz: ayet, bilgi, ikisi birden ya da sırayla. "Bunu biliyor muydunuz?" satırı ana sayfada da durur.',
+            'Ana ekranınıza üç ayrı widget ekleyebilirsiniz: yalnız ayet, yalnız "Bunu biliyor muydunuz?" ya da ikisi bir arada.',
             'Namazda, camide, cuma vaktinde, iftarda ve bayramda duvar kâğıdı o ana uygun bir sahneye ve ayete geçer.',
             'Meal hiçbir boyutta kesilmez; sığmadığı gün widget okumak için dokunmanızı ister.',
             'Duvar kâğıdının görünümünü siz seçersiniz: vakte göre değişen gökyüzü, kendi fotoğrafınız, yazı tipi ve süs. Duvar kâğıdında Arapça metin isteğe bağlıdır ve başta kapalıdır.',
@@ -386,6 +387,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
         detaylar: [
             'Ayetin ne sıklıkta değişeceğini siz seçersiniz: günde bir, her vakitte ya da birkaç saatte bir.',
             'Ayetin yanında ya da yerine kısa, kaynaklı bir bilgi de gösterebilirsiniz: ayet, bilgi, ikisi birden ya da sırayla. "Bunu biliyor muydunuz?" satırı ana sayfada da durur.',
+            'Ana ekranınıza üç ayrı widget ekleyebilirsiniz: yalnız ayet, yalnız "Bunu biliyor muydunuz?" ya da ikisi bir arada.',
             'Meal hiçbir boyutta kesilmez; sığmadığı gün widget okumak için dokunmanızı ister.',
             'Kısayollar uygulamasıyla günün ayetini her sabah duvar kâğıdınız yapabilirsiniz; adımlar uygulamada anlatılır. Duvar kâğıdının görünümünü siz seçersiniz: vakte göre değişen gökyüzü, kendi fotoğrafınız, yazı tipi ve süs.',
             'Kilit ekranınızdaki saatin yerini ölçüp ayetin ve süslerin saatin altında kalmamasını sağlayabilirsiniz.',

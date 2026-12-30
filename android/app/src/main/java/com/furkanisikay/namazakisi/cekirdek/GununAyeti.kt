@@ -26,10 +26,14 @@ data class AyetMetinleri(
 /** "İkisi": ayetin altındaki bilgi. Widget [soru]yu, duvar kâğıdı [cumle]yi gösterir. */
 data class BilgiEki(val soru: String, val cumle: String, val kunye: String)
 
+/** Ayet ailesinin widget'ları: içeriği tür belirler, uygulamadaki seçim yalnız ekranı ve kilit ekranını yönetir. */
+enum class AyetWidgetTuru(val kod: String) { AYET("ayet"), BILGI("bilgi"), IKISI("ikisi") }
+
 /**
  * Planın bir günü. [meal] null olabilir (meali olmayan dil): o zaman yalnız Arapça çizilir.
  * [vakitler] konum varsa o namaz gününün imsak, güneş, ikindi, akşam, yatsı vakitleri (epoch ms;
  * vakte uyan gök için), yoksa `null`. [soru] doluysa kayıt bir bilgidir: [ar] boş, [meal] cevaptır.
+ * [kutuSoru] bilgi widget'larının sorusu; [kutuAyet] kaydın kendisi günün ayeti değilse ayet widget'ınınki.
  */
 data class AyetKaydi(
     val gun: String,
@@ -42,6 +46,8 @@ data class AyetKaydi(
     val vakitler: List<Long>? = null,
     val soru: String? = null,
     val ek: BilgiEki? = null,
+    val kutuSoru: String? = null,
+    val kutuAyet: AyetKaydi? = null,
 )
 
 enum class DuvarYeri(val kod: String) {
@@ -260,15 +266,28 @@ object GununAyetiKurallari {
                 val cumle = metinVeyaNull(e, "cumle")
                 if (ekSoru == null || cumle == null) null else BilgiEki(ekSoru, cumle, metinVeyaNull(e, "kunye").orEmpty())
             },
+            kutuSoru = metinVeyaNull(o, "kutuSoru"),
+            kutuAyet = o.optJSONObject("kutuAyet")?.let { a ->
+                kaydiCoz(a.put("gun", o.optString("gun")).put("baslangicMs", o.getLong("baslangicMs")))
+            },
         )
     }
 
-    /** Widget bilginin sorusunu gösterir, cevap dokununca açılır (duvar kâğıdına dokunulamaz: orada cevap yazar). */
-    fun widgetKaydi(k: AyetKaydi, metin: AyetMetinleri): AyetKaydi =
-        if (k.soru == null) k else k.copy(meal = k.soru, kisaKunye = metin.bilgiIpucu, mealKaynagi = null)
+    /**
+     * Kaydın bu widget türündeki hâli; tür için içerik yoksa (eski yük) `null` → "uygulamayı açın" kartı.
+     * Bilgide yalnız soru görünür, cevap dokununca açılır (duvar kâğıdına dokunulamaz: orada cevap yazar).
+     */
+    fun widgetKaydi(k: AyetKaydi, tur: AyetWidgetTuru, metin: AyetMetinleri): AyetKaydi? {
+        if (tur == AyetWidgetTuru.BILGI) {
+            val soru = k.kutuSoru ?: return null
+            return k.copy(ar = "", meal = soru, kisaKunye = metin.bilgiIpucu, mealKaynagi = null, soru = soru, ek = null)
+        }
+        val ayet = (k.kutuAyet ?: k).takeIf { it.soru == null } ?: return null
+        return ayet.copy(ek = k.kutuSoru?.takeIf { tur == AyetWidgetTuru.IKISI }?.let { BilgiEki(it, "", "") })
+    }
 
-    fun widgetMetni(k: AyetKaydi, metin: AyetMetinleri): AyetMetinleri =
-        if (k.soru == null) metin else metin.copy(etiket = metin.bilgiEtiketi)
+    fun widgetMetni(tur: AyetWidgetTuru, metin: AyetMetinleri): AyetMetinleri =
+        if (tur == AyetWidgetTuru.BILGI) metin.copy(etiket = metin.bilgiEtiketi) else metin
 
     /** JSON `null` ve boş dize → null (Android org.json `optString` null için "null" döndürür). */
     private fun metinVeyaNull(o: JSONObject, ad: String): String? =

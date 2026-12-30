@@ -553,7 +553,8 @@ async function sahurdaAc(dk) {
         cek('79-ikisi-kilit-onizleme');
         await bekle(5000);
         s.idb('ui', 'button', 'HOME');
-        await kutulariKoy('GununAyetiWidget');
+        // Ucu de sabit icerik gosterir: ikisi (buyuk), bilgi (orta); ikinci sayfada ayet ve bilgi (kucuk), ikisi (orta).
+        await kutulariKoy('large:AyetVeBilgiWidget,medium:GununBilgisiWidget/small:GununAyetiWidget,small:GununBilgisiWidget,medium:AyetVeBilgiWidget');
         for (let i = 0; i < 8 && !yaziBul(/GÜNÜN AYETİ/i); i++) await bekle(15000);
         cek('80-ikisi-kutu-buyuk-orta');
         // Kutu satirinin altindaki bosluktan kaydirilir: kutudan baslayan kaydirma yutuluyor.

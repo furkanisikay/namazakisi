@@ -118,7 +118,7 @@ export const AyetPaylasSayfasi: React.FC = () => {
   const { width: ekranG, height: ekranY } = useWindowDimensions();
   const yaziTipleri = useDuvarYaziTipleri();
   const route = useRoute<RouteProp<AyarlarStackParamList, 'AyetPaylas'>>();
-  const sonAyetler = useSonAyetler(ONCEKI_SAYISI, route.params?.bilgi ? 'bilgi' : undefined);
+  const sonAyetler = useSonAyetler(ONCEKI_SAYISI, route.params?.icerik);
 
   const ayetler = useMemo(() => {
     const [suanki, ...onceki] = sonAyetler.map((x): AyetSecenegi => ({ ayet: x.ayet, an: null }));

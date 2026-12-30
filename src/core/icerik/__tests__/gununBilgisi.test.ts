@@ -57,3 +57,14 @@ it('ana sayfanın bilgisi, bilgi seçiliyken ekrandakiyle aynıdır', () => {
   expect(suankiSira(simdi, imsak6, 'gun', () => null)).toBe(d.sira);
   expect(dilimGorunumu(d, 'bilgi', 'tr').soru).toBe(siradakiBilgi(d.sira, 'tr').soru);
 });
+
+it("widget'ların içeriği seçime bakmaz: her seçimde aynı ayet, aynı soru", () => {
+  const ayetler = plan('ayet');
+  expect(ayetler.every((k) => !!k.kutuSoru && !k.kutuAyet)).toBe(true);
+  for (const secim of ['bilgi', 'ikisi', 'sirayla'] as const) {
+    plan(secim).forEach((k, i) => {
+      const a = k.kutuAyet ?? k;
+      expect([a.ref, a.ar, a.meal, a.kisaKunye, k.kutuSoru]).toEqual([ayetler[i].ref, ayetler[i].ar, ayetler[i].meal, ayetler[i].kisaKunye, ayetler[i].kutuSoru]);
+    });
+  }
+});

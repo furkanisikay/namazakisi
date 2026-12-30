@@ -106,6 +106,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         detaylar: [
             'You choose how often the verse changes: once a day, at each prayer time, or every few hours.',
             'You can also show what the words of the prayer mean: verse, fact, both, or one after the other. A "Did you know?" row on the home page shows it too.',
+            'You can add three separate widgets to your home screen: verse only, "Did you know?" only, or both together.',
             'In prayer, at the mosque, at Friday prayer time, at iftar and on Eid, the wallpaper switches to a scene and a verse that fit the moment.',
             "The translation is never cut off; on days it doesn't fit, the widget asks you to tap to read it.",
             'You choose the wallpaper\'s look: a sky that follows the prayer times, your own photo, the font and an ornament. Arabic text on the wallpaper is optional and starts off.',
@@ -1265,6 +1266,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         detaylar: [
             'You choose how often the verse changes: once a day, at each prayer time, or every few hours.',
             'You can also show what the words of the prayer mean: verse, fact, both, or one after the other. A "Did you know?" row on the home page shows it too.',
+            'You can add three separate widgets to your home screen: verse only, "Did you know?" only, or both together.',
             "The translation is never cut off; on days it doesn't fit, the widget asks you to tap to read it.",
             'With the Shortcuts app you can make the verse of the day your wallpaper every morning; the app walks you through the steps. You choose the wallpaper\'s look: a sky that follows the prayer times, your own photo, the font and an ornament.',
             'You can measure where the clock sits on your lock screen so the verse and ornaments stay clear of it.',

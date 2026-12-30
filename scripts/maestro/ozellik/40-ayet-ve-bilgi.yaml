@@ -1,7 +1,7 @@
 # tohum: ozellik
 # hazirlik: ayet-ikisi
 # profil: telefon
-# Ayet ve bilgi: ana sayfadaki "Bunu biliyor muydunuz?" satırı, içerik seçimi, "İkisi" ekranda, widget'ta ve
+# Ayet ve bilgi: ana sayfadaki "Bunu biliyor muydunuz?" satırı, içerik seçimi, üç widget, "İkisi" ekranda ve
 # (hazirlik_bitir'de) kilit ekranında.
 appId: com.furkanisikay.namazakisi
 ---
@@ -46,10 +46,30 @@ appId: com.furkanisikay.namazakisi
     visible:
       id: "gunun-ayeti-widget-ekle"
     timeout: 10000
+- takeScreenshot: ozk/78b-uc-widget
 - tapOn:
-    id: "gunun-ayeti-widget-ekle"
+    id: "gunun-ayeti-widget-ikisi"
 - waitForAnimationToEnd:
     timeout: 4000
+- takeScreenshot: ozk/78c-ekle-ikisi
+- tapOn:
+    text: "(?i)(add to home screen|ana ekrana ekle)"
+- waitForAnimationToEnd:
+    timeout: 4000
+- tapOn:
+    id: "gunun-ayeti-widget-bilgi"
+- waitForAnimationToEnd:
+    timeout: 4000
+- takeScreenshot: ozk/78d-ekle-bilgi
+- tapOn:
+    text: "(?i)(add to home screen|ana ekrana ekle)"
+- waitForAnimationToEnd:
+    timeout: 4000
+- tapOn:
+    id: "gunun-ayeti-widget-ayet"
+- waitForAnimationToEnd:
+    timeout: 4000
+- takeScreenshot: ozk/78e-ekle-ayet
 - tapOn:
     text: "(?i)(add to home screen|ana ekrana ekle)"
 - waitForAnimationToEnd:
@@ -64,3 +84,8 @@ appId: com.furkanisikay.namazakisi
 - waitForAnimationToEnd:
     timeout: 5000
 - takeScreenshot: ozk/79-ikisi-ana-ekran
+- swipe:
+    direction: LEFT
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: ozk/79b-ikinci-sayfa

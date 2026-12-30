@@ -33,7 +33,7 @@ const NOKTA = 14;
 const gunKesri = (t: Date): number => (t.getHours() + t.getMinutes() / 60) / 24;
 
 /** Seçeneğin resmi: ayet yazı satırları, bilgi soru işaretidir; "Sırayla"da ikisi yan yana durur. */
-const IcerikResmi: React.FC<{ icerik: GunlukIcerik; renk: string }> = ({ icerik, renk }) => {
+export const IcerikResmi: React.FC<{ icerik: GunlukIcerik; renk: string }> = ({ icerik, renk }) => {
   const satirlar = (boylar: readonly number[]) => (
     <View style={{ alignItems: 'center', gap: 4 }}>
       {boylar.map((w, i) => (
