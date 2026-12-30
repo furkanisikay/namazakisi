@@ -3,6 +3,7 @@ import { AppState } from 'react-native';
 import {
   BOS_DOGRULUK_IZI,
   DOGRULUK_KARARLI_MS,
+  KONUM_YENILEME_MS,
   KibleKaresi,
   OZET_ARALIGI_MS,
   dogrulukAdimi,
@@ -265,6 +266,32 @@ describe('useKible', () => {
     await waitFor(() => expect(result.current.izinVerildi).toBe(true));
     expect(mockSensor.hareket).toBeNull();
     expect(Location.watchHeadingAsync).not.toHaveBeenCalled();
+  });
+
+  it('şehir değişince: eski ölçüm sekmeye dönüşte yenilenir, taze ölçüm yinelenmez, hata açıyı silmez', async () => {
+    (Location.getForegroundPermissionsAsync as jest.Mock).mockResolvedValue({ status: 'granted' });
+    const olc = Location.getCurrentPositionAsync as jest.Mock;
+    olc.mockResolvedValue({ coords: { latitude: 41.0082, longitude: 28.9784 } });
+    const { result, rerender } = renderHook(({ odakta }: { odakta: boolean }) => useKible(odakta), { initialProps: { odakta: true } });
+    await waitFor(() => expect(result.current.kibleAcisi).toBeCloseTo(151.62, 1));
+    const don = async () => {
+      rerender({ odakta: false });
+      await act(async () => rerender({ odakta: true }));
+    };
+    await don();
+    expect(olc).toHaveBeenCalledTimes(1);
+
+    simdi += KONUM_YENILEME_MS;
+    olc.mockResolvedValue({ coords: { latitude: 52.52, longitude: 13.405 } }); // Berlin
+    await don();
+    await waitFor(() => expect(result.current.kibleAcisi).toBeCloseTo(136.68, 1));
+
+    simdi += KONUM_YENILEME_MS;
+    olc.mockRejectedValue(new Error('GPS yok'));
+    await don();
+    expect(olc).toHaveBeenCalledTimes(3);
+    expect(result.current.kibleAcisi).toBeCloseTo(136.68, 1);
+    expect(result.current.hata).toBeNull();
   });
 
   it('uygulama arka plana gidince sensörler kapanır, öne gelince yeniden açılır', async () => {

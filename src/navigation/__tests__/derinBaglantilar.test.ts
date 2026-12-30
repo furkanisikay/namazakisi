@@ -40,6 +40,12 @@ describe('ekran eşlemesi', () => {
         expect(kok?.state?.routes[0].name).toBe('KazaDefteri');
     });
 
+    it.each(['kaza', 'kaza?screen=KazaYenidenHesapla'])('%s → yalnız Kaza kökü (sorgu iç ekran seçemez)', (yol) => {
+        const sekme = durum(yol)?.routes[0].state?.routes[0];
+        expect(sekme?.params).toBeUndefined();
+        expect(sekme?.state?.routes.map((r) => r.name)).toEqual(['KazaDefteriAna']);
+    });
+
     it('ana → MainTabs > AnaSayfa', () => {
         expect(durum('ana')?.routes[0].state?.routes[0].name).toBe('AnaSayfa');
     });

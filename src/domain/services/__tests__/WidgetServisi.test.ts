@@ -16,7 +16,8 @@ jest.mock('../../../data/local/LocalNamazServisi', () => ({
     kayitDegistiDinleyicisiEkle: (...a: unknown[]) => mockDinleyiciEkle(...a),
 }));
 
-import { WIDGET_DINLEYICI_ADI, WIDGET_ONARIM_ARALIGI_MS, WidgetServisi } from '../WidgetServisi';
+import { WIDGET_ONARIM_ARALIGI_MS } from '../sonYazimKaydi';
+import { WIDGET_DINLEYICI_ADI, WidgetServisi } from '../WidgetServisi';
 
 const modul = { vakitlerKaydet: jest.fn(), kilinanlarKaydet: jest.fn() };
 const servis = WidgetServisi.getInstance();
@@ -198,5 +199,37 @@ describe('baslat', () => {
         dinleyici();
         await servis.kilinanlariYaz();
         expect(modul.kilinanlarKaydet).toHaveBeenCalled();
+    });
+});
+
+describe('süreç turlar arasında ölürse (sonYazimKaydi)', () => {
+    const konum = { lat: 41.0082, lng: 28.9784 };
+
+    it('arka plan turu aynı yükü yeniden yazmaz, uygulama açılışı yazar', async () => {
+        await servis.vakitleriyaz(konum);
+        await servis.kilinanlariYaz();
+        jest.clearAllMocks();
+
+        servis.__testIcinSifirla(); // yeni süreç: arka plan turu
+        await servis.arkaplanHafizasiniOku();
+        await servis.vakitleriyaz(konum);
+        await servis.kilinanlariYaz();
+        expect(modul.vakitlerKaydet).not.toHaveBeenCalled();
+        expect(modul.kilinanlarKaydet).not.toHaveBeenCalled();
+
+        servis.__testIcinSifirla(); // yeni süreç: uygulama açılışı hafızayı okumaz
+        await servis.vakitleriyaz(konum);
+        expect(modul.vakitlerKaydet).toHaveBeenCalledTimes(1);
+    });
+
+    it('onarım süresi dolduysa arka plan turu da yazar', async () => {
+        await servis.vakitleriyaz(konum);
+        servis.__testIcinSifirla();
+        jest.clearAllMocks();
+        const an = Date.now() + WIDGET_ONARIM_ARALIGI_MS;
+        jest.spyOn(Date, 'now').mockReturnValue(an);
+        await servis.arkaplanHafizasiniOku();
+        await servis.vakitleriyaz(konum);
+        expect(modul.vakitlerKaydet).toHaveBeenCalledTimes(1);
     });
 });

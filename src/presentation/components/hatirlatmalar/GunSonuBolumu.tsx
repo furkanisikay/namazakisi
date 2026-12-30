@@ -51,6 +51,17 @@ export function gunSonuSinirVakitleri(simdi: Date = new Date()): { yatsi: Date |
     };
 }
 
+/** Sabit saatin o gün seçimindeki aralığı. Planlayıcı 12'den önceki saati ertesi güne kurar. */
+export function gunSonuSaatAraligi(
+    secim: BildirimGunSecimi,
+    { yatsi, imsak }: { yatsi: Date | null; imsak: Date | null }
+): { min: number; max: number } {
+    if (secim === 'ertesiGun') return { min: 0, max: imsak ? imsak.getHours() : 6 };
+    const saat = yatsi ? yatsi.getHours() : 18;
+    // Yatsı gece yarısından sonra giriyorsa (yüksek enlem, yaz) aynı günde yalnız 23 kalır.
+    return { min: saat < 12 ? 23 : saat, max: 23 };
+}
+
 const saatYazisi = (t: Date | null | undefined) =>
     t ? `${String(t.getHours()).padStart(2, '0')}:${String(t.getMinutes()).padStart(2, '0')}` : null;
 
@@ -63,11 +74,16 @@ export const GunSonuBolumu: React.FC = () => {
 
     const yaz = (degisiklik: Partial<SeriAyarlari>) => dispatch(seriAyarlariniGuncelle({ ayarlar: degisiklik }));
 
-    const { yatsi, imsak } = useMemo(() => gunSonuSinirVakitleri(), []);
+    const sinirlar = useMemo(() => gunSonuSinirVakitleri(), []);
+    const { yatsi, imsak } = sinirlar;
 
     const ayniGun = ayarlar.bildirimGunSecimi === 'ayniGun';
-    const saatMin = ayniGun ? (yatsi ? yatsi.getHours() : 18) : 0;
-    const saatMax = ayniGun ? 23 : imsak ? imsak.getHours() : 6;
+    const { min: saatMin, max: saatMax } = gunSonuSaatAraligi(ayarlar.bildirimGunSecimi, sinirlar);
+    /** Saat de yeni günün aralığına taşınır: planlayıcı günü saatten çıkarır. */
+    const gunuSec = (gun: BildirimGunSecimi) => {
+        const { min, max } = gunSonuSaatAraligi(gun, sinirlar);
+        yaz({ bildirimGunSecimi: gun, bildirimSaati: Math.min(max, Math.max(min, ayarlar.bildirimSaati || 0)) });
+    };
 
     return (
         <View>
@@ -116,7 +132,7 @@ export const GunSonuBolumu: React.FC = () => {
                             <SecenekListesi
                                 secenekler={GUNLER}
                                 secili={ayarlar.bildirimGunSecimi}
-                                onSec={(g) => yaz({ bildirimGunSecimi: g })}
+                                onSec={gunuSec}
                                 gorunum="cip"
                                 erisimEtiketi={m.hangiGun}
                             />

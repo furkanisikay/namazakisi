@@ -7,6 +7,7 @@ import {
     type TakvimCakismaAyarlari,
 } from '../../core/takvimCakisma/takvimCakismaAyarlari';
 import type { RootState } from './store';
+import { ayarKaydedici } from './ayarKaydedici';
 import { metin } from '../../core/dil/aktifDil';
 
 interface TakvimCakismaState {
@@ -20,6 +21,8 @@ const initialState: TakvimCakismaState = {
     yukleniyor: false,
     hata: null,
 };
+
+const { kaydedildi, kaydet } = ayarKaydedici<TakvimCakismaAyarlari>('takvimCakisma');
 
 export const takvimCakismaAyarlariniYukle = createAsyncThunk('takvimCakisma/yukle', async () =>
     LocalTakvimCakismaServisi.getAyarlar()
@@ -37,12 +40,13 @@ export const takvimCakismaAyarlariniYukle = createAsyncThunk('takvimCakisma/yukl
  */
 export const takvimCakismaAyariniGuncelle = createAsyncThunk(
     'takvimCakisma/guncelle',
-    async (degisiklik: Partial<TakvimCakismaAyarlari>, { getState }) => {
+    async (degisiklik: Partial<TakvimCakismaAyarlari>, { getState, dispatch }) => {
         const state = getState() as RootState;
-        const yeni: TakvimCakismaAyarlari = takvimCakismaAyarlariniBirlestir(state.takvimCakisma.ayarlar, degisiklik);
-
-        const kaydedildi = await LocalTakvimCakismaServisi.saveAyarlar(yeni);
-        if (!kaydedildi) throw new Error('Takvim çakışması ayarı kaydedilemedi');
+        await kaydet(dispatch, async () => {
+            const yeni = takvimCakismaAyarlariniBirlestir((getState() as RootState).takvimCakisma.ayarlar, degisiklik);
+            if (!(await LocalTakvimCakismaServisi.saveAyarlar(yeni))) throw new Error('Takvim çakışması ayarı kaydedilemedi');
+            return yeni;
+        });
 
         await TakvimCakismaServisi.getInstance().hatirlatmalariGuncelle(state.konum.koordinatlar ?? null);
         return LocalTakvimCakismaServisi.getAyarlar();
@@ -66,6 +70,9 @@ const takvimCakismaSlice = createSlice({
             .addCase(takvimCakismaAyarlariniYukle.rejected, (state, action) => {
                 state.yukleniyor = false;
                 state.hata = action.error.message || metin().muhafizAyar.hata.yuklenemedi;
+            })
+            .addCase(kaydedildi, (state, action) => {
+                state.ayarlar = action.payload;
             })
             .addCase(takvimCakismaAyariniGuncelle.fulfilled, (state, action) => {
                 state.ayarlar = action.payload;

@@ -111,35 +111,49 @@ const AnaAyrintiCercevesi: React.FC<CerceveProps> = ({ tanim, route, navigation,
     useMetin();
     const listeNav = React.useMemo(() => listeGezinmesi(navigation, tanim.anaRota), [navigation, tanim.anaRota]);
 
-    if (!anaAyrintiMi(width)) return <OkunabilirGenislik>{children}</OkunabilirGenislik>;
-
+    const genis = anaAyrintiMi(width);
     const kokteMi = route.name === tanim.anaRota;
+    const kokListe = genis && kokteMi;
+    const ayrinti = genis && !kokteMi;
     const { Ana, Varsayilan } = tanim;
-    const durum = navigation.getState();
-    const derinlik = durum.index;
-    const secili = kokteMi ? tanim.varsayilanRota : (durum.routes[1]?.name ?? route.name);
+    const durum = genis ? navigation.getState() : null;
+    const secili = kokteMi ? tanim.varsayilanRota : (durum?.routes[1]?.name ?? route.name);
+    // `children` dar ve geniş pencerede AYNI yerde durur (`icerik` > sağlayıcı > sütun); yalnız stil ve
+    // yan bölmeler değişir. Ayrı dal, döndürünce açık sayfayı söküp kaydedilmemiş işi silerdi.
     return (
-        <View testID="ana-ayrinti" style={[stil.kok, { backgroundColor: renkler.arkaplan }]}>
-            <View testID="ana-ayrinti-liste" style={[stil.liste, { borderRightColor: renkler.sinir }]}>
-                <AnaAyrintiSecimi.Provider value={secili}>
-                    {kokteMi ? (
-                        children
-                    ) : (
+        <View testID={genis ? 'ana-ayrinti' : undefined} style={genis ? [stil.kok, { backgroundColor: renkler.arkaplan }] : stil.sayfa}>
+            {ayrinti ? (
+                <View key="liste" testID="ana-ayrinti-liste" style={[stil.liste, { borderRightColor: renkler.sinir }]}>
+                    <AnaAyrintiSecimi.Provider value={secili}>
                         <NavigationContext.Provider value={listeNav as never}>
                             <Ana />
                         </NavigationContext.Provider>
-                    )}
+                    </AnaAyrintiSecimi.Provider>
+                </View>
+            ) : null}
+            <View
+                key="icerik"
+                testID={kokListe ? 'ana-ayrinti-liste' : ayrinti ? 'ana-ayrinti-sayfa' : undefined}
+                style={kokListe ? [stil.liste, { borderRightColor: renkler.sinir }] : stil.sayfa}
+            >
+                {ayrinti && !kendiBasligi ? (
+                    <AyrintiBasligi
+                        baslik={tanim.basliklar[route.name]}
+                        geri={durum && durum.index >= 2 ? navigation.goBack : undefined}
+                    />
+                ) : null}
+                <AnaAyrintiSecimi.Provider value={kokListe ? secili : null}>
+                    <OkunabilirGenislik serbest={genis}>{children}</OkunabilirGenislik>
                 </AnaAyrintiSecimi.Provider>
             </View>
-            <View testID="ana-ayrinti-sayfa" style={stil.sayfa}>
-                {kendiBasligi ? null : (
-                    <AyrintiBasligi
-                        baslik={kokteMi ? tanim.varsayilanBaslik : tanim.basliklar[route.name]}
-                        geri={!kokteMi && derinlik >= 2 ? navigation.goBack : undefined}
-                    />
-                )}
-                <View style={stil.sayfaIcerik}>{kokteMi ? <Varsayilan /> : children}</View>
-            </View>
+            {kokListe ? (
+                <View key="varsayilan" testID="ana-ayrinti-sayfa" style={stil.sayfa}>
+                    {kendiBasligi ? null : <AyrintiBasligi baslik={tanim.varsayilanBaslik} />}
+                    <View style={stil.sayfaIcerik}>
+                        <Varsayilan />
+                    </View>
+                </View>
+            ) : null}
         </View>
     );
 };

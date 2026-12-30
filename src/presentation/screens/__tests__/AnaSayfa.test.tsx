@@ -33,6 +33,7 @@ import { NamazAdi } from '../../../core/constants/UygulamaSabitleri';
 import { localNamazDurumunuGuncelle } from '../../../data/local/LocalNamazServisi';
 import { VARSAYILAN_NAFILE_AYARLARI } from '../../../core/nafile/nafileTipleri';
 import { useEkranSinifi } from '../../hooks/useEkranSinifi';
+import { tr } from '../../../core/dil/sozluk/tr';
 
 // AnaSayfa sabitleri: GECMIS_GUN_SAYISI = 90 → bugünün sayfa indeksi 90.
 const BUGUN_INDEKSI = 90;
@@ -367,7 +368,9 @@ const gunduzSenaryosu = () => {
 };
 
 describe('AnaSayfa', () => {
-  const dispatchMock = jest.fn();
+  // Kaydeden thunk'lar `unwrap` ile beklenir: varsayılan, kayıt başarılı.
+  const kayitBasarili = (_eylem?: unknown): unknown => Object.assign(Promise.resolve(), { unwrap: () => Promise.resolve({ gec: false }) });
+  const dispatchMock = jest.fn(kayitBasarili);
   const feedbackMock = {
     tumNamazlarTamamlandiFeedback: jest.fn().mockResolvedValue(undefined),
     namazTamamlandiFeedback: jest.fn().mockResolvedValue(undefined),
@@ -610,6 +613,115 @@ describe('AnaSayfa', () => {
         expect(mockPagerDogumlari).toEqual([BUGUN_INDEKSI - 1, BUGUN_INDEKSI]);
         expect(mockPagerSetPage).not.toHaveBeenCalled();
         expect(mockPagerSetPageWithoutAnimation).not.toHaveBeenCalled();
+      }
+    });
+  });
+
+  describe('Gün dönümü ve gün geçişi', () => {
+    type AkisProplari = {
+      gunTarihiIso: string;
+      aktifGunMu: boolean;
+      gelecekGunMu: boolean;
+      tamamlananSayisi: number;
+      namazlar: { tamamlandi: boolean }[];
+    };
+    const sonAkis = () => mockVakitAkisiProplari.at(-1) as unknown as AkisProplari;
+
+    it('NÖBETÇİ: ekran açıkken gece yarısı geçince sayfa aktif günde kalır (yatsı işaretlenebilsin)', async () => {
+      gunduzSenaryosu();
+      mockPagerCocuklari.ciz = true;
+      const bugun = bugunuAl();
+      const ekran = await kur(bugun);
+      const casus = jest
+        .spyOn(jest.requireActual('../../../core/utils/TarihYardimcisi'), 'bugunuAl')
+        .mockReturnValue(gunEkle(bugun, 1));
+      try {
+        const once = mockVakitAkisiProplari.length;
+        yenidenCiz(ekran);
+        expect(casus).toHaveBeenCalled();
+        expect(mockVakitAkisiProplari.length).toBeGreaterThan(once);
+        expect(sonAkis()).toMatchObject({ gunTarihiIso: bugun, aktifGunMu: true, gelecekGunMu: false });
+      } finally {
+        casus.mockRestore();
+      }
+    });
+
+    it('NÖBETÇİ: kayıt başka güne aitken işaretleri çizilmez, dokunuş bu güne yazılmaz', async () => {
+      gunduzSenaryosu();
+      mockPagerCocuklari.ciz = true;
+      const bugun = bugunuAl();
+      const taban = stateOlustur(bugun, { ikindiKilindi: true });
+      const state = {
+        ...taban,
+        namaz: {
+          ...taban.namaz,
+          gunlukNamazlar: {
+            tarih: gunEkle(bugun, -1),
+            namazlar: taban.namaz.gunlukNamazlar.namazlar.map((n) => (n.namazAdi === 'Öğle' ? { ...n, tamamlandi: true } : n)),
+          },
+        },
+      };
+      (useAppSelector as unknown as jest.Mock).mockImplementation((selector: (s: typeof state) => unknown) => selector(state));
+      const { AnaSayfa } = require('../AnaSayfa');
+      render(<AnaSayfa />);
+      await act(async () => { await Promise.resolve(); });
+
+      expect(sonAkis().tamamlananSayisi).toBe(0);
+      expect(sonAkis().namazlar.some((n) => n.tamamlandi)).toBe(false);
+      await act(async () => { mockVakitAkisiProplari.at(-1)!.onVakitTikla!('Öğle', true); });
+      // Basılı tutma da (cemaatle) önceki günün "kılındı"sını bu güne taşımaz.
+      await act(async () => { (mockVakitKartiProplari.at(-1) as { onCemaatle?: () => void }).onCemaatle!(); });
+      expect(dispatchMock).not.toHaveBeenCalledWith(expect.objectContaining({ type: 'namaz/degistir' }));
+    });
+
+    it('NÖBETÇİ: kaydedilemeyen "Kıldım" için dua değil hata gösterilir, hatırlatmalar iptal edilmez', async () => {
+      gunduzSenaryosu();
+      mockPagerCocuklari.ciz = true;
+      await kur(bugunuAl());
+      const { BildirimServisi } = jest.requireMock('../../../domain/services/BildirimServisi');
+      const temizle = jest.spyOn(BildirimServisi, 'getInstance');
+      const bildirim = jest.spyOn(jest.requireActual('../../components/common/KisaBildirim'), 'kisaBildirimGoster').mockImplementation(() => undefined);
+      dispatchMock.mockImplementation((a?: unknown): unknown =>
+        (a as { type?: string } | undefined)?.type === 'namaz/degistir' ? { unwrap: () => Promise.reject(new Error('disk dolu')) } : Promise.resolve()
+      );
+      try {
+        await act(async () => { await mockVakitAkisiProplari.at(-1)!.onVakitTikla!('Öğle', true); });
+        expect(dispatchMock).toHaveBeenCalledWith(expect.objectContaining({ type: 'namaz/degistir' }));
+        expect(bildirim.mock.calls).toEqual([[tr.kaza.ayrinti.hata]]);
+        expect(temizle).not.toHaveBeenCalled();
+      } finally {
+        bildirim.mockRestore();
+        temizle.mockRestore();
+        dispatchMock.mockReset();
+        dispatchMock.mockImplementation(kayitBasarili);
+      }
+    });
+
+    it('NÖBETÇİ: seri denetimi sürerken gelen işaretleme düşmez, sırası gelince denetlenir', async () => {
+      gunduzSenaryosu();
+      const bugun = bugunuAl();
+      const seri = { ...stateOlustur(bugun).seri, sonYukleme: 'x' };
+      const durumlar = [{ ...stateOlustur(bugun), seri }, { ...stateOlustur(bugun, { ikindiKilindi: true }), seri }];
+      let sira = 0;
+      (useAppSelector as unknown as jest.Mock).mockImplementation((s: (d: unknown) => unknown) => s(durumlar[sira]));
+      let bitir: () => void = () => {};
+      dispatchMock.mockImplementation((a) =>
+        (a as { type: string }).type === 'seri/kontrol' && sira === 0 ? new Promise<void>((c) => { bitir = c; }) : Promise.resolve()
+      );
+      const { AnaSayfa } = require('../AnaSayfa');
+      const ekran = render(<AnaSayfa />);
+      const denetimler = () => (dispatchMock.mock.calls as unknown as [{ type?: string; payload: { bugunNamazlar: unknown } }][]).filter(([a]) => a?.type === 'seri/kontrol').map(([a]) => a.payload.bugunNamazlar);
+      try {
+        await waitFor(() => expect(denetimler()).toHaveLength(1));
+        sira = 1;
+        await act(async () => { yenidenCiz(ekran); });
+        expect(denetimler()).toHaveLength(1);
+        await act(async () => { bitir(); });
+        await waitFor(() => expect(denetimler()).toHaveLength(2));
+        expect(denetimler()[1]).toBe(durumlar[1].namaz.gunlukNamazlar);
+      } finally {
+        dispatchMock.mockReset();
+        dispatchMock.mockImplementation(kayitBasarili);
       }
     });
   });

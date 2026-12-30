@@ -44,6 +44,7 @@ import { adimKapaliMi, kanalAcikMi } from '../../../core/muhafiz/kanalKumesi';
 import { cihazdaCalinirMi, ozelSesMi, sesGorunenAdi } from '../../../core/muhafiz/sesKimligi';
 import { sesSec } from '../../../../modules/expo-countdown-notification/src';
 import { OnizlemeSesServisi } from '../../../domain/services/OnizlemeSesServisi';
+import { onizlemeyiBitir } from '../../../domain/services/AnonsOnizlemeServisi';
 import { SesSecimSatiri } from './SesSecimSatiri';
 import { KanalKarti, AltAnahtarSatiri } from './KanalKarti';
 import { useSesDosyasiSecimi } from '../../hooks/useSesDosyasiSecimi';
@@ -319,9 +320,9 @@ export const AdimDetayModal: React.FC<AdimDetayModalProps> = ({
     // "Dinle" ile baslatilan ses modal kapaninca DEVAM ETMEMELI.
     useEffect(() => {
         if (gorunur) return;
-        OnizlemeSesServisi.temizle();
+        onizlemeyiBitir();
     }, [gorunur]);
-    useEffect(() => () => OnizlemeSesServisi.temizle(), []);
+    useEffect(() => onizlemeyiBitir, []);
 
     const metniYaz = useCallback(
         (metin: string) => {

@@ -61,6 +61,15 @@ const NAMAZ_VAKIT: Partial<Record<string, VakitAdi>> = {
     [NamazAdi.Yatsi]: 'yatsi',
 };
 
+/** TV 12 saat haber almadığı üyeyi bayat sayar: yük değişmese de bu aralıkta bir yinelenir. */
+const YINELEME_MS = 6 * 3_600_000;
+/** "Reddedildi" yanıtı imzasızdır (geçici iç hata ya da ağdaki başka bir cihaz olabilir): günde bir yeniden denenir. */
+const RET_BEKLEME_MS = 24 * 3_600_000;
+
+/** Reddeden üye şimdi denensin mi? `zorla`: kullanıcı Cihazlarım'ı açtı. */
+export const denenebilirMi = (u: Pick<CihazUyeligi, 'durum' | 'sonHataMs'>, zorla: boolean): boolean =>
+    u.durum !== 'reddedildi' || zorla || Date.now() - (u.sonHataMs ?? 0) >= RET_BEKLEME_MS;
+
 type GonderimSonucu = 'tamam' | 'ayni' | 'ulasilamadi' | 'reddedildi' | 'atlandi';
 
 export class TvSenkronServisi {
@@ -117,7 +126,7 @@ export class TvSenkronServisi {
         const sonuc: Record<string, GonderimSonucu> = {};
         let uyeler: CihazUyeligi[];
         try {
-            uyeler = (await CihazAgiDeposu.liste()).filter((u) => u.tur === 'tv' && u.durum !== 'reddedildi');
+            uyeler = (await CihazAgiDeposu.liste()).filter((u) => u.tur === 'tv' && denenebilirMi(u, zorla));
         } catch {
             return sonuc;
         }
@@ -138,7 +147,7 @@ export class TvSenkronServisi {
                 durum: { ...ortak, durumumSayilsin: u.durumumSayilsin, tvHatirlat: u.tvHatirlat },
             });
             const ozet = fnv1aHex(duz);
-            if (!zorla && ozetler.get(u.aliciKimlik) === ozet) {
+            if (!zorla && ozetler.get(u.aliciKimlik) === ozet && Date.now() - u.sonEsitlemeMs < YINELEME_MS) {
                 sonuc[u.aliciKimlik] = 'ayni';
                 continue;
             }
@@ -195,6 +204,8 @@ export class TvSenkronServisi {
             if (bulunan && (bulunan.adres !== u.adres || bulunan.port !== u.port)) {
                 try {
                     sonuc = await dene(bulunan.adres, bulunan.port);
+                    // mDNS duyurusu doğrulanmamıştır: oradan gelen ret üyeliği düşürmez.
+                    if (sonuc === 'reddedildi') sonuc = 'ulasilamadi';
                 } catch {
                     sonuc = 'ulasilamadi';
                 }
@@ -204,7 +215,9 @@ export class TvSenkronServisi {
         }
         const simdi = Date.now();
         await CihazAgiDeposu.guncelle(u.aliciKimlik, {
-            durum: sonuc === 'reddedildi' ? 'reddedildi' : sonuc === 'tamam' ? 'tamam' : 'ulasilamadi',
+            // Reddeden üye yeniden denemede yalnız ulaşılamadıysa uyarısı ("yeniden ekleyin") kalır.
+            durum: sonuc === 'tamam' ? 'tamam' : sonuc === 'reddedildi' || u.durum === 'reddedildi' ? 'reddedildi' : 'ulasilamadi',
+            ...(sonuc === 'reddedildi' ? { sonHataMs: simdi } : {}),
             ...(sonuc === 'tamam' ? { sonEsitlemeMs: simdi, sonHataMs: 0, hataSayisi: 0 } : {}),
             ...(sonuc === 'ulasilamadi' ? { sonHataMs: simdi, hataSayisi: (u.hataSayisi ?? 0) + (geriCekilmeyiArtir ? 1 : 0) } : {}),
         });

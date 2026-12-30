@@ -48,10 +48,6 @@ const LISTE = 'cihazAgi.liste';
 const kayitAnahtari = (k: string) => `cihazAgi.u.${k}`;
 const KIMLIK = /^[0-9a-f]{16}$/;
 
-async function listeOku(): Promise<string[]> {
-    return (await listeOkuDurumlu()).kimlikler;
-}
-
 /** Liste + okunabildi mi (`okunamadi`: depo geçici olarak okunamadı → "kayıp" denmez). */
 async function listeOkuDurumlu(): Promise<{ kimlikler: string[]; okunamadi: boolean }> {
     const { deger, hata } = await GuvenliDepo.okuDurumlu(LISTE);
@@ -63,6 +59,9 @@ async function listeOkuDurumlu(): Promise<{ kimlikler: string[]; okunamadi: bool
         return { kimlikler: [], okunamadi: hata };
     }
 }
+
+/** Depo şu an okunamıyor: "kayıt yok" sanılıp üstüne yazılmaz, eş "kaldırılmış" sayılmaz. */
+const okunamadiHatasi = () => new Error('guvenli depo okunamadi');
 
 function gecerliMi(o: unknown): o is CihazUyeligi {
     const k = o as Partial<CihazUyeligi> | null;
@@ -169,12 +168,22 @@ export const CihazAgiDeposu = {
         });
     },
 
+    /** Tek üyelik; yoksa `null`. @throws Depo şu an okunamıyorsa. */
+    async bul(aliciKimlik: string): Promise<CihazUyeligi | null> {
+        const { uyeler, okunamadi } = await uyelikleriOku();
+        const u = uyeler.find((x) => x.aliciKimlik === aliciKimlik);
+        if (!u && okunamadi) throw okunamadiHatasi();
+        return u ?? null;
+    },
+
+    /** @throws Depo okunamıyorsa (eldeki eşleştirmeler ezilmesin) ya da yazılamazsa. */
     kaydet(u: CihazUyeligi): Promise<void> {
         return sirala(async () => {
+            const { kimlikler, okunamadi } = await listeOkuDurumlu();
+            if (okunamadi) throw okunamadiHatasi();
             // Gölgesi olmayan eski kurulum: önce mevcut üyelikler gölgeye (göç `liste()`'den önce de olsun).
             const onceki = (await golgeOku()) ?? (await uyelikleriOku()).uyeler.map(golgeKaydi);
             await GuvenliDepo.yaz(kayitAnahtari(u.aliciKimlik), JSON.stringify(u));
-            const kimlikler = await listeOku();
             if (!kimlikler.includes(u.aliciKimlik)) await GuvenliDepo.yaz(LISTE, JSON.stringify([...kimlikler, u.aliciKimlik]));
             // Yeni eşleşme: gölgedeki kayıplar bırakılır (kullanıcı yeniden ekliyor).
             await golgeYaz([golgeKaydi(u), ...onceki.filter((x) => x.kimlik !== u.aliciKimlik && kimlikler.includes(x.kimlik))]);
@@ -192,10 +201,14 @@ export const CihazAgiDeposu = {
         });
     },
 
-    /** Sayacı artırıp ÖNCE diske yazar (çökme → tekrar değil atlama; alıcı "kesin artan" ister). */
+    /**
+     * Sayacı artırıp ÖNCE diske yazar (çökme → tekrar değil atlama; alıcı "kesin artan" ister).
+     * Kayıt yoksa `null`. @throws Depo şu an okunamıyorsa.
+     */
     sonrakiN(aliciKimlik: string): Promise<number | null> {
         return sirala(async () => {
-            const ham = await GuvenliDepo.oku(kayitAnahtari(aliciKimlik));
+            const { deger: ham, hata } = await GuvenliDepo.okuDurumlu(kayitAnahtari(aliciKimlik));
+            if (hata) throw okunamadiHatasi();
             const o = ham ? (JSON.parse(ham) as unknown) : null;
             if (!gecerliMi(o)) return null;
             const n = o.n + 1;
@@ -207,8 +220,9 @@ export const CihazAgiDeposu = {
     sil(aliciKimlik: string): Promise<void> {
         return sirala(async () => {
             await GuvenliDepo.sil(kayitAnahtari(aliciKimlik));
-            const kimlikler = await listeOku();
-            await GuvenliDepo.yaz(LISTE, JSON.stringify(kimlikler.filter((k) => k !== aliciKimlik))).catch(() => undefined);
+            // Liste okunamadıysa yazılmaz (öbür eşleştirmeler silinirdi); kaydı olmayan kimlik zaten atlanır.
+            const { kimlikler, okunamadi } = await listeOkuDurumlu();
+            if (!okunamadi) await GuvenliDepo.yaz(LISTE, JSON.stringify(kimlikler.filter((k) => k !== aliciKimlik))).catch(() => undefined);
             const g = await golgeOku();
             if (g) await golgeYaz(g.filter((x) => x.kimlik !== aliciKimlik));
         });

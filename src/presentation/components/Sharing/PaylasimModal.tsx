@@ -103,7 +103,6 @@ export const PaylasimModal: React.FC<PaylasimModalProps> = ({
   };
 
   return (
-    <>
     <Modal
       animationType="slide"
       transparent={true}
@@ -193,20 +192,19 @@ export const PaylasimModal: React.FC<PaylasimModalProps> = ({
           </Text>
 
         </View>
+
+        {/* Hata/bilgi bildirimi — modalın İÇİNDE: iOS iki kardeş modalı birlikte sunamaz */}
+        <BildirimModali
+          gorunur={bildirim.gorunur}
+          tip={bildirim.tip}
+          baslik={bildirim.baslik}
+          mesaj={bildirim.mesaj}
+          birincilEtiket={m.tamam}
+          birincilIkon="check"
+          onBirincil={bildirimKapat}
+          onKapat={bildirimKapat}
+        />
       </View>
     </Modal>
-
-    {/* Hata/bilgi bildirimi — Alert.alert yerine tema-uyumlu modal */}
-    <BildirimModali
-      gorunur={bildirim.gorunur}
-      tip={bildirim.tip}
-      baslik={bildirim.baslik}
-      mesaj={bildirim.mesaj}
-      birincilEtiket={m.tamam}
-      birincilIkon="check"
-      onBirincil={bildirimKapat}
-      onKapat={bildirimKapat}
-    />
-    </>
   );
 };

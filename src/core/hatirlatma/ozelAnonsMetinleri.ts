@@ -15,7 +15,7 @@ import type { DilKodu } from '../dil/diller';
 import { aktifDil } from '../dil/aktifDil';
 
 /** Sesli okuma metni taşıyan yüzeyler (depolama kaydı başına bir). */
-export type AnonsYuzeyi = 'muhafiz' | 'nafile' | 'cuma' | 'camiyeGit' | 'yatis' | 'takvim';
+export type AnonsYuzeyi = 'muhafiz' | 'nafile' | 'cuma' | 'camiyeGit' | 'yatis' | 'takvim' | 'oruc';
 
 /** Elle yazılmış (boş olmayan, hiçbir dilin hazır şablonu olmayan) metin mi? */
 export const ozelAnonsMetniMi = (x: unknown): x is string =>

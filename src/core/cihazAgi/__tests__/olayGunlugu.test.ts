@@ -5,6 +5,8 @@ import {
     gelenleriAl,
     gonderilecekler,
     gunlukNormalize,
+    gunlukTabani,
+    kendiSeqiniYukselt,
     olayNormalize,
     olayOlustur,
     olaylariBirlestir,
@@ -142,6 +144,43 @@ describe('olay günlüğü', () => {
     });
 });
 
+describe('kırpılmış ya da kaybolmuş günlük', () => {
+    it('tavanı aşan günlükten boş eşe birkaç turda son olay ulaşır; eski sürümün tabansız yükü bozulmaz', () => {
+        const tel = uret(bosGunluk(TEL), GUNLUK_AZAMI_OLAY + 5).g;
+        expect(gunlukTabani(tel)).toEqual({ [TEL]: 6 });
+        let tab = bosGunluk(TAB);
+        for (let tur = 0; tur < 30; tur++) tab = gelenleriAl(tab, gonderilecekler(tel, tab.bilinen), T0, gunlukTabani(tel)).gunluk;
+        expect(tab.bilinen[TEL]).toBe(GUNLUK_AZAMI_OLAY + 5);
+        expect(gelenleriAl(bosGunluk(TAB), gonderilecekler(tel, {}), T0).gunluk.bilinen[TEL]).toBe(0);
+    });
+
+    it('takılı kalmış eş (olaylar günlükte, bilinen 0) aynı paketle açılır; boşluğun altı günlükten düşer', () => {
+        const tel = uret(bosGunluk(TEL), 10);
+        const takili = gelenleriAl(bosGunluk(TAB), tel.olaylar.slice(4, 6), T0).gunluk;
+        expect(takili.bilinen[TEL]).toBe(0);
+        expect(gelenleriAl(takili, tel.olaylar.slice(4, 6), T0, { [TEL]: 5 }).gunluk.bilinen[TEL]).toBe(6);
+        const atladi = gelenleriAl(takili, tel.olaylar.slice(8), T0, { [TEL]: 9 }).gunluk;
+        expect(atladi.bilinen[TEL]).toBe(10);
+        expect(gunlukTabani(atladi)).toEqual({ [TEL]: 9 });
+    });
+
+    it('eksik olayı bekleyen cihaz taban duyurmaz: üçüncü cihaz o olayı atlamaz', () => {
+        const tel = uret(bosGunluk(TEL), 3);
+        const bekleyen = gelenleriAl(bosGunluk(TAB), tel.olaylar.slice(1), T0).gunluk;
+        expect(gunlukTabani(bekleyen)).toEqual({});
+        expect(gunlukTabani(gelenleriAl(bekleyen, tel.olaylar.slice(0, 1), T0).gunluk)).toEqual({ [TEL]: 1 });
+    });
+
+    it('eş bizden ileriyi biliyorsa sayaç oraya çekilir ve yeni olay artık gider', () => {
+        const yeni = uret(bosGunluk(TEL), 2).g;
+        const g = kendiSeqiniYukselt(yeni, 300);
+        expect(g.olaylar).toEqual([]);
+        expect(gonderilecekler(uret(g, 1).g, { [TEL]: 300 }).map((o) => o.seq)).toEqual([301]);
+        expect(kendiSeqiniYukselt(yeni, 1)).toBe(yeni);
+        expect(kendiSeqiniYukselt(yeni, undefined)).toBe(yeni);
+    });
+});
+
 describe('uygulama', () => {
     it('kildim → kuyruk, kaza hareketi → G-Set, hepsi tek turda', async () => {
         let tel = bosGunluk(TEL);
@@ -152,7 +191,7 @@ describe('uygulama', () => {
         const u = await olaylariUygula(r.yeniler, hedef, r.gunluk.ayarHlc);
         expect(kayit.kildim).toEqual(['2026-10-21_ikindi']);
         expect(kayit.kaza).toEqual([{ id: 'h1', kaynak: 'kilindi', vakit: 'ogle', adet: 1, zaman: 1 }]);
-        expect(u.hatalar).toBe(0);
+        expect(u.basarisizlar).toEqual([]);
     });
 
     it('ayar LWW (HLC): daha yeni yerel ayar eski gelenle EZİLMEZ; paketteki en yenisi kazanır', async () => {
@@ -188,7 +227,7 @@ describe('uygulama', () => {
             },
         }, {});
         expect(kildim).toEqual(['2026-10-21_aksam']);
-        expect(u.hatalar).toBe(1);
+        expect(u.basarisizlar).toEqual([`${TEL}:1`]);
         expect(u.ayarHlc.X_AYARI).toBeUndefined();
     });
 });

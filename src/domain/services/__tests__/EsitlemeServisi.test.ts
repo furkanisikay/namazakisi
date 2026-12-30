@@ -30,7 +30,8 @@ import { KdfParametreleri, anahtarTuret } from '../../../core/esitleme/anahtarTu
 import { zarfiAyristir, zarfiAc, zarfOlustur } from '../../../core/esitleme/esitlemeZarfi';
 import { icerikOzeti } from '../../../core/esitleme/esitlemeIcerigi';
 import { birlestirNamazGunleri } from '../YedekBirlestirmeServisi';
-import { EsitlemeOrtami, EsitlemeServisi, diskeUygula, esitlemeTuru } from '../EsitlemeServisi';
+import { EsitlemeOrtami, EsitlemeServisi, diskeUygula,
+  diskYazildiDinleyicisiKur, esitlemeTuru } from '../EsitlemeServisi';
 import { saglayicilariAyarla } from '../esitlemeSaglayicilari';
 import { DEPOLAMA_ANAHTARLARI } from '../../../core/constants/UygulamaSabitleri';
 
@@ -459,6 +460,18 @@ describe('EsitlemeServisi (kurulum, tur, kapatma)', () => {
     await diskeUygula({ ...bos(), namazGunleri: { '2026-10-09': { Sabah: true } } });
     const plan = (planiDiskeYaz as jest.Mock).mock.calls.at(-1)[0];
     expect(plan[`${DEPOLAMA_ANAHTARLARI.NAMAZ_GUN_ONEK}2026-10-09`]).toEqual({ Sabah: true });
+  });
+
+  it('arka plan yazımı bitince açık store haberdar edilir; dinleyici kalkınca edilmez', async () => {
+    const { planiDiskeYaz } = require('../YedeklemeServisi');
+    const sira: string[] = [];
+    (planiDiskeYaz as jest.Mock).mockImplementationOnce(async () => { sira.push('disk'); });
+    diskYazildiDinleyicisiKur(async () => { sira.push('store'); });
+    await diskeUygula(bos());
+    expect(sira).toEqual(['disk', 'store']);
+    diskYazildiDinleyicisiKur(null);
+    await diskeUygula(bos());
+    expect(sira).toHaveLength(2);
   });
 
   it('cihaza özgü ayarlar içerik özetini değiştirmez (her cihaz kendi ayarını korur)', () => {

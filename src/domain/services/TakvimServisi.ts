@@ -9,6 +9,7 @@ import { Coordinates } from 'adhan';
 import { aktifPrayerTimes } from '../../core/vakit/aktifHesap';
 import { Logger } from '../../core/utils/Logger';
 import { UYGULAMA_TAKVIM_NOTU } from '../../core/takvimCakisma/takvimCakismaAyarlari';
+import { TAKVIM_AZAMI_GUN } from '../../core/takvim/aktarimOzeti';
 import { aktifDil, bicim, sozluk } from '../../core/dil/aktifDil';
 import type { DilKodu } from '../../core/dil/diller';
 
@@ -101,9 +102,9 @@ export class TakvimServisi {
             const bugun = new Date();
             bugun.setHours(0, 0, 0, 0);
             const bitis = new Date(bugun);
-            // Kullanici gun sayisini dusurse (ornegin 30->7) eski etkinliklerin yetim kalmamasi icin
-            // her zaman en az 31 gunluk (maksimum sinir) bir araligi temizle
-            const temizlemeGunSayisi = Math.max(gunSayisi, 31);
+            // Kullanici gun sayisini dusurse (ornegin 90->7) eski etkinliklerin yetim kalmamasi icin
+            // her zaman ekranin izin verdigi en uzun araligi temizle
+            const temizlemeGunSayisi = Math.max(gunSayisi, TAKVIM_AZAMI_GUN);
             bitis.setDate(bitis.getDate() + temizlemeGunSayisi);
 
             const etkinlikler = await Calendar.getEventsAsync([takvimId], bugun, bitis);
@@ -166,22 +167,25 @@ export class TakvimServisi {
         return sonuclar.sort((a, b) => a.startDate.getTime() - b.startDate.getTime());
     }
 
-    public async etkinlikleriSil(eventIds: string[]): Promise<number> {
-        let silinen = 0;
+    /** Silinemeyen etkinliklerin kimliklerini döndürür (boş = hepsi silindi). */
+    public async etkinlikleriSil(eventIds: string[]): Promise<string[]> {
+        const silinemeyen: string[] = [];
         for (const id of eventIds) {
             try {
                 await Calendar.deleteEventAsync(id);
-                silinen++;
             } catch (hata) {
                 Logger.error('TakvimServisi', `Etkinlik ${id} silinemedi`, hata);
+                silinemeyen.push(id);
             }
         }
-        return silinen;
+        return silinemeyen;
     }
 
+    /** `oncekiTakvimId`: son aktarımın takvimi; takvim değiştiyse oradaki eski etkinlikler de silinir. */
     public async takvimOlaylariOlustur(
         ayarlar: TakvimAyarlari,
-        koordinatlar: { lat: number; lng: number }
+        koordinatlar: { lat: number; lng: number },
+        oncekiTakvimId: string | null = null
     ): Promise<number> {
         const izin = await this.izinIste();
         if (!izin) {
@@ -196,6 +200,7 @@ export class TakvimServisi {
 
         const coordinates = new Coordinates(koordinatlar.lat, koordinatlar.lng);
         let toplamOlusturulan = 0;
+        let basarisiz = 0;
 
         // IANA timezone: 'local' gecersiz, cihazin gercek timezone'unu al
         const deviceTimeZone = Platform.OS === 'android'
@@ -254,9 +259,18 @@ export class TakvimServisi {
                     });
                     toplamOlusturulan++;
                 } catch (hata) {
+                    basarisiz++;
                     Logger.error('TakvimServisi', `${vakit} etkinliği oluşturulamadı`, hata);
                 }
             }
+        }
+
+        if (basarisiz > 0 && toplamOlusturulan === 0) {
+            throw new Error(sozluk(aktifDil()).takvim.sayfa.olusturmaHatasi);
+        }
+        // Yenileri yazıldıktan SONRA: yazma başarısızsa eski takvimdekiler yerinde kalsın.
+        if (oncekiTakvimId && oncekiTakvimId !== ayarlar.takvimId) {
+            await this.eskiOlaylariTemizle(oncekiTakvimId, ayarlar.kaciGunIlerisi);
         }
 
         Logger.info('TakvimServisi', `${toplamOlusturulan} takvim etkinliği oluşturuldu`);

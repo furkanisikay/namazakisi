@@ -34,8 +34,17 @@ jest.mock('../../../domain/services/CihazDurumOkuyucu', () => ({
 jest.mock('expo-calendar/legacy', () => ({ requestCalendarPermissionsAsync: () => mockIste() }));
 
 const mockTakvimler = jest.fn(async () => [{ id: 'k1', title: 'Kişisel', color: '#00f' }]);
+const mockOlustur = jest.fn();
+const mockSil = jest.fn();
+const mockGetir = jest.fn();
 jest.mock('../../../domain/services/TakvimServisi', () => ({
-  TakvimServisi: { getInstance: () => ({ cihazTakvimleriniGetir: () => mockTakvimler() }) },
+  TakvimServisi: {
+    getInstance: () => ({
+      cihazTakvimleriniGetir: () => mockTakvimler(),
+      etkinlikleriGetir: () => mockGetir(),
+      etkinlikleriSil: (ids: string[]) => mockSil(ids),
+    }),
+  },
 }));
 jest.mock('../../../domain/services/NamazVaktiHesaplayiciServisi', () => ({
   NamazVaktiHesaplayiciServisi: { getInstance: () => ({ getGunlukVakitler: () => null }) },
@@ -76,8 +85,12 @@ jest.mock('../../store/hooks', () => ({
 }));
 jest.mock('../../store/takvimSlice', () => {
   const gercek = jest.requireActual('../../store/takvimSlice');
+  const olustur = Object.assign((a: unknown) => mockOlustur(a), {
+    fulfilled: { match: (s: { tamam?: boolean } | undefined) => s?.tamam === true },
+  });
   return {
     ...gercek,
+    takvimOlaylariniOlustur: olustur,
     takvimAyarlariniYukle: () => ({ type: 'takvim/yukle' }),
     takvimAyarlariniGuncelle: (d: unknown) => ({ type: 'takvim/guncelle', payload: d }),
   };
@@ -220,6 +233,84 @@ describe('TakvimAyarlariSayfasi — bekleyen değişiklik', () => {
     const { queryByTestId, findByText } = render(<Sayfa />);
     expect(await findByText('Kişisel')).toBeTruthy();
     await waitFor(() => expect(queryByTestId('takvim-bekleyen-degisiklik')).toBeNull());
+  });
+});
+
+describe('TakvimAyarlariSayfasi — aktarım sonucu', () => {
+  const vakitli = {
+    ...VARSAYILAN_TAKVIM_AYARLARI,
+    aktif: true,
+    takvimId: 'k1',
+    vakitAyarlari: { ...VARSAYILAN_TAKVIM_AYARLARI.vakitAyarlari, ogle: { ...VARSAYILAN_TAKVIM_AYARLARI.vakitAyarlari.ogle, aktif: true } },
+  };
+  const ekle = async (r: ReturnType<typeof render>) => {
+    const dugme = await r.findByTestId('takvime-ekle-dugmesi');
+    await act(async () => {
+      fireEvent.press(dugme);
+    });
+  };
+
+  it('son aktarımın takvimi servise gider; hepsi yazılınca başarı penceresi açılır', async () => {
+    mockDepo.set('@namaz_akisi/takvim_son_aktarim', aktarimOzeti({ ...vakitli, takvimId: 'eski' }, mockState.konum.koordinatlar));
+    mockState.takvim.ayarlar = vakitli;
+    mockOlustur.mockReturnValue({ tamam: true, payload: { olusturulanSayi: 7 } });
+    const Sayfa = sayfa();
+    const r = render(<Sayfa />);
+    await r.findByTestId('takvim-secili-satir');
+    await ekle(r);
+    expect(mockOlustur).toHaveBeenCalledWith(expect.objectContaining({ oncekiTakvimId: 'eski' }));
+    expect(r.queryByText('Takviminize eklendi')).toBeTruthy();
+  });
+
+  it('bir kısmı yazılamadıysa başarı penceresi açılmaz, hata söylenir', async () => {
+    mockState.takvim.ayarlar = vakitli;
+    mockOlustur.mockReturnValue({ tamam: true, payload: { olusturulanSayi: 3 } });
+    const Sayfa = sayfa();
+    const r = render(<Sayfa />);
+    await r.findByTestId('takvim-secili-satir');
+    await ekle(r);
+    expect(r.queryByText('Takviminize eklendi')).toBeNull();
+    expect(r.getByText('Etkinlikler oluşturulurken hata oluştu.')).toBeTruthy();
+    r.unmount();
+  });
+
+  it('aktarım hatasında ham mesaj değil sözlük metni gösterilir', async () => {
+    mockState.takvim.ayarlar = vakitli;
+    mockOlustur.mockReturnValue({ tamam: false, payload: 'ham hata' });
+    const Sayfa = sayfa();
+    const r = render(<Sayfa />);
+    await r.findByTestId('takvim-secili-satir');
+    await ekle(r);
+    expect(r.queryByText('ham hata')).toBeNull();
+    expect(r.getByText('Etkinlikler oluşturulurken hata oluştu.')).toBeTruthy();
+    r.unmount();
+  });
+
+  it('kayıtlı takvim cihazda yoksa seçilmemiş sayılır, aktarım başlamaz', async () => {
+    mockState.takvim.ayarlar = { ...vakitli, takvimId: 'silinmis' };
+    const Sayfa = sayfa();
+    const r = render(<Sayfa />);
+    expect(await r.findByText('Takvim seçilmedi')).toBeTruthy();
+    await ekle(r);
+    expect(mockOlustur).not.toHaveBeenCalled();
+    r.unmount();
+  });
+
+  it('silinemeyen etkinlik varsa "temizlendi" denmez; listede kalan yeniden denenir', async () => {
+    mockGetir.mockResolvedValue(['a', 'b'].map((id) => ({ id, title: id, startDate: new Date(), takvimId: 'k1' })));
+    mockSil.mockResolvedValueOnce(['b']).mockResolvedValueOnce([]);
+    const onSilindi = jest.fn();
+    const { TemizleModali } = require('../TakvimAyarlari/TemizleModali');
+    const r = render(
+      <TemizleModali gorunur onKapat={jest.fn()} secilenTakvimId="k1" secilenTakvimAdi="Kişisel" cihazTakvimleri={[]} onSilindi={onSilindi} />
+    );
+    fireEvent.press(r.getByText('Etkinlikleri Tara'));
+    fireEvent.press(await r.findByText('2 Etkinliği Sil'));
+    expect(await r.findByText('Etkinlikler silinemedi. Tekrar deneyin.')).toBeTruthy();
+    expect(onSilindi).not.toHaveBeenCalled();
+    fireEvent.press(r.getByText('1 Etkinliği Sil'));
+    await waitFor(() => expect(onSilindi).toHaveBeenCalledTimes(1));
+    expect(mockSil).toHaveBeenLastCalledWith(['b']);
   });
 });
 

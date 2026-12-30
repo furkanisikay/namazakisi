@@ -22,6 +22,7 @@ const mockKilinanlar = jest.fn(async (): Promise<Record<string, string[]>> => ({
 jest.mock('../TvSenkronServisi', () => ({
     dunBugunKilinanlar: () => mockKilinanlar(),
     yerelAgVarMi: async () => true,
+    denenebilirMi: jest.requireActual('../TvSenkronServisi').denenebilirMi,
     geriCekilmeMs: (h: number) => (h <= 0 ? 0 : 30_000 * 2 ** (h - 1)),
 }));
 jest.mock('../../../data/local/LocalNamazServisi', () => ({ kayitDegistiDinleyicisiEkle: jest.fn() }));
@@ -31,7 +32,7 @@ const kopru = require('../../../../modules/expo-tv-esleme/src');
 const TEL = 'aaaaaaaaaaaaaaaa';
 
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { CihazEsServisi, yanitAad } from '../CihazEsServisi';
+import { CihazEsServisi, cihazKimligi, yanitAad } from '../CihazEsServisi';
 const kildimler: string[] = [];
 
 beforeEach(async () => {
@@ -180,6 +181,104 @@ describe('telefon ↔ tablet', () => {
         expect(mockGonder).not.toHaveBeenCalled();
     });
 
+    it('uygulanamayan olay "alındı" sayılmaz, yeniden gelince uygulanır; sürekli bozuk olay sonrakileri tıkamaz', async () => {
+        const { tablet, anahtar } = await eslesmisKur();
+        const bir = olayOlustur(bosGunluk(TEL), { tur: 'kildim', tarih: '2026-10-21', vakit: 'ogle' }, Date.now());
+        const iki = olayOlustur(bir.gunluk, { tur: 'kildim', tarih: '2026-10-21', vakit: 'ikindi' }, Date.now());
+        const duz = yukuYaz({ v: 2, olaylar: iki.gunluk.olaylar, bilinen: iki.gunluk.bilinen });
+        const s = CihazEsServisi.getInstance();
+        let bozuk = true;
+        s.hedefleriAyarla({
+            kildim: async (t, v) => {
+                if (bozuk && v === 'ogle') throw new Error('disk');
+                kildimler.push(`${t}_${v}`);
+            },
+            kazaHareketleri: async () => undefined,
+            ayar: async () => undefined,
+        });
+        await s.istegeYanit('/esitle', telefonZarfi(tablet, anahtar, 1, duz));
+        expect((await s.gunlukOku()).bilinen[TEL] ?? 0).toBe(0);
+        bozuk = false;
+        await s.istegeYanit('/esitle', telefonZarfi(tablet, anahtar, 2, duz));
+        expect(kildimler).toEqual(['2026-10-21_ikindi', '2026-10-21_ogle']);
+        expect((await s.gunlukOku()).bilinen[TEL]).toBe(2);
+
+        await AsyncStorage.clear();
+        bozuk = true;
+        for (let n = 3; n < 8; n++) await s.istegeYanit('/esitle', telefonZarfi(tablet, anahtar, n, duz));
+        expect((await s.gunlukOku()).bilinen[TEL]).toBe(2);
+    });
+
+    it('günlük silinip kimlik kaldıysa: sayaç eşin bildiğine çekilir, bugünün işareti yanıtla gider', async () => {
+        const { tablet, anahtar } = await eslesmisKur();
+        mockKilinanlar.mockResolvedValue({ '2026-10-21': ['imsak'] });
+        const s = CihazEsServisi.getInstance();
+        await s.olaylariUret();
+        const y = await s.istegeYanit('/esitle', telefonZarfi(tablet, anahtar, 1, yukuYaz({ v: 2, olaylar: [], bilinen: { [tablet]: 300 } })));
+        const z = JSON.parse(y.govde);
+        const yanit = yukCoz(coz(anahtar, z.iv, yanitAad(TEL, tablet, 1), z.ct))!;
+        expect(yanit.olaylar).toEqual([expect.objectContaining({ vakit: 'imsak', id: `${tablet}:301` })]);
+        expect(yanit.taban).toEqual({ [tablet]: 301 });
+    });
+
+    it('güvenli depo okunamazken: kimlik yenilenmez, gelen istek 403 değil 503 alır, eş "reddedildi" olmaz', async () => {
+        const { tablet, anahtar } = await eslesmisKur();
+        const secure = require('expo-secure-store');
+        const oku = secure.getItemAsync.getMockImplementation();
+        const s = CihazEsServisi.getInstance();
+        const yanitla = jest.fn(async () => undefined);
+        const istek = telefonZarfi(tablet, anahtar, 1, yukuYaz({ v: 2, olaylar: [], bilinen: {} }));
+        try {
+            secure.getItemAsync.mockRejectedValue(new Error('keystore'));
+            await expect(cihazKimligi()).rejects.toThrow();
+            await (s as unknown as { istegiIsle(k: unknown, i: unknown): Promise<void> }).istegiIsle(
+                { dinleyiciYanitla: yanitla },
+                { id: 'i1', yol: '/esitle', govde: istek },
+            );
+            expect(yanitla).toHaveBeenCalledWith('i1', 503, '');
+            // Yalnız üyelik kaydının sayaç okuması bozulursa eş yine de kaldırılmış sayılmaz.
+            secure.getItemAsync.mockImplementation(oku);
+            const n = jest.spyOn(CihazAgiDeposu, 'sonrakiN').mockRejectedValue(new Error('keystore'));
+            expect(await s.esitle(true)).toEqual({ [TEL]: 'ulasilamadi' });
+            n.mockRestore();
+        } finally {
+            secure.getItemAsync.mockImplementation(oku);
+        }
+        expect(await cihazKimligi()).toBe(tablet);
+        expect((await CihazAgiDeposu.liste())[0].durum).toBe('ulasilamadi');
+    });
+
+    it('açılış beklerken arka plana geçilirse port açık kalmaz', async () => {
+        const s = CihazEsServisi.getInstance();
+        await eslesmisKur();
+        const k = kopru.androidDinleyici();
+        k.dinleyiciBaslat.mockClear();
+        const acilis = s.dinlemeyiBaslat();
+        (AppState as { currentState: string }).currentState = 'background';
+        expect(await acilis).toBeNull();
+        expect(k.dinleyiciBaslat).not.toHaveBeenCalled();
+
+        (AppState as { currentState: string }).currentState = 'active';
+        k.dinleyiciBaslat.mockImplementationOnce(async () => {
+            (AppState as { currentState: string }).currentState = 'background';
+            return 47555;
+        });
+        expect(await s.dinlemeyiBaslat()).toBeNull();
+        expect(k.dinleyiciDurdur).toHaveBeenCalled();
+    });
+
+    it('açılışta sistem izin penceresi çıkarsa (inactive) dinleyici açık kalır', async () => {
+        const s = CihazEsServisi.getInstance();
+        await eslesmisKur();
+        (AppState as { currentState: string }).currentState = 'active';
+        kopru.androidDinleyici().dinleyiciBaslat.mockImplementationOnce(async () => {
+            (AppState as { currentState: string }).currentState = 'inactive';
+            return 47555;
+        });
+        expect(await s.dinlemeyiBaslat()).toBe(47555);
+        (AppState as { currentState: string }).currentState = 'active';
+    });
+
     it('dinleyici ön planda ve yalnız eş/oturum varken açılır', async () => {
         const s = CihazEsServisi.getInstance();
         expect(await s.dinlemeyiBaslat()).toBeNull();
@@ -263,7 +362,7 @@ describe('telefon ↔ tablet', () => {
         expect(await CihazAgiDeposu.liste()).toEqual([]);
     });
 
-    it('eşe 403 → üyelik "reddedildi" ve bir daha denenmez', async () => {
+    it('eşe 403 → üyelik "reddedildi"; kendiliğinden denenmez, kullanıcı isteyince denenir', async () => {
         await eslesmisKur();
         mockGonder.mockResolvedValue({ kod: 403, govde: '' });
         const s = CihazEsServisi.getInstance();
@@ -271,6 +370,8 @@ describe('telefon ↔ tablet', () => {
         mockGonder.mockClear();
         expect(await s.esitle()).toEqual({});
         expect(mockGonder).not.toHaveBeenCalled();
+        await s.esitle(true);
+        expect(mockGonder).toHaveBeenCalledTimes(1);
     });
 
     it('kılınmışlık değişince (yuva "cihazEs") kısa beklemeyle tek eşitleme; tür ve köprü varlığı', async () => {
@@ -304,6 +405,9 @@ describe('varsayılan olay hedefleri', () => {
         const { VARSAYILAN_HEDEFLER } = require('../CihazEsServisi');
         await VARSAYILAN_HEDEFLER.kildim('2026-10-21', 'ogle');
         expect(ekle).toHaveBeenCalledWith('2026-10-21', 'ogle');
+        // Köprü yazamadıysa hata görünür (olay alınmış sayılmaz).
+        ekle.mockResolvedValueOnce(false);
+        await expect(VARSAYILAN_HEDEFLER.kildim('2026-10-21', 'ogle')).rejects.toThrow();
 
         jest.replaceProperty(Platform, 'OS', 'ios');
         const siri = require('expo-siri-kisayollari');

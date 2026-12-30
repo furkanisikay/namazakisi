@@ -71,7 +71,11 @@ export class SeriSayacBildirimServisi extends SayacBildirimTemeli {
    * Sayaci kur ya da kaldir. HER cagrida once tumuyle temizler → idempotent;
    * arka plan gorevi 15 dk'da bir cagirabilir.
    */
-  public async yapilandirVePlanla(ayarlar: SeriSayacAyarlari): Promise<void> {
+  public yapilandirVePlanla(ayarlar: SeriSayacAyarlari): Promise<void> {
+    return this.sirala(() => this.planla(ayarlar));
+  }
+
+  private async planla(ayarlar: SeriSayacAyarlari): Promise<void> {
     await this.tumBildirimleriniTemizle();
 
     // Gun zaten tamsa hatirlatacak bir sey yok — kalici bir bildirimle

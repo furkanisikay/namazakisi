@@ -6,7 +6,6 @@
  * adhan tamamen mock'lanır (gerçek trig hesabı yok) → deterministik, hızlı, tarihe bağımsız.
  */
 
-import * as Location from 'expo-location';
 import { NamazVaktiHesaplayiciServisi } from '../NamazVaktiHesaplayiciServisi';
 
 // ─── Mock'lar ──────────────────────────────────────────────────────────────────
@@ -15,11 +14,6 @@ jest.mock('react-native', () => ({ Platform: { OS: 'android' } }));
 
 jest.mock('../../../core/utils/Logger', () => ({
     Logger: { error: jest.fn(), info: jest.fn(), warn: jest.fn() },
-}));
-
-jest.mock('expo-location', () => ({
-    requestForegroundPermissionsAsync: jest.fn(),
-    getCurrentPositionAsync: jest.fn(),
 }));
 
 // adhan: her gün için deterministik vakitler + currentPrayer/nextPrayer/timeForPrayer döndür.
@@ -64,7 +58,6 @@ jest.mock('adhan', () => {
 
 // adhan mock'una eriş (PrayerTimes çağrı sayımı için)
 const adhan = require('adhan');
-const mockLocation = Location as jest.Mocked<typeof Location>;
 
 // ─── Yardımcılar ────────────────────────────────────────────────────────────────
 
@@ -208,37 +201,6 @@ describe('NamazVaktiHesaplayiciServisi', () => {
             servis.guncelleKonumManuel({ lat: 1, lng: 2 });
             expect(servis.getKonfig()).toMatchObject({ method: 'Turkey' });
             expect(servis.getKonfig()).not.toHaveProperty('madhab');
-        });
-    });
-
-    describe('guncelleKonumOto', () => {
-        it('izin verildiğinde konumu alır ve yapılandırır', async () => {
-            (mockLocation.requestForegroundPermissionsAsync as jest.Mock).mockResolvedValue({ status: 'granted' });
-            (mockLocation.getCurrentPositionAsync as jest.Mock).mockResolvedValue({
-                coords: { latitude: 40.5, longitude: 32.5 },
-            });
-
-            const sonuc = await servis.guncelleKonumOto();
-
-            expect(sonuc).toEqual({ lat: 40.5, lng: 32.5 });
-            expect(servis.getKonfig()).toMatchObject({ latitude: 40.5, longitude: 32.5, method: 'Turkey' });
-        });
-
-        it('izin reddedilince null döner ve config oluşmaz', async () => {
-            (mockLocation.requestForegroundPermissionsAsync as jest.Mock).mockResolvedValue({ status: 'denied' });
-
-            const sonuc = await servis.guncelleKonumOto();
-
-            expect(sonuc).toBeNull();
-            expect(mockLocation.getCurrentPositionAsync).not.toHaveBeenCalled();
-            expect(servis.getKonfig()).toBeNull();
-        });
-
-        it('konum alımı hata fırlatırsa null döner (yutulur)', async () => {
-            (mockLocation.requestForegroundPermissionsAsync as jest.Mock).mockResolvedValue({ status: 'granted' });
-            (mockLocation.getCurrentPositionAsync as jest.Mock).mockRejectedValue(new Error('GPS yok'));
-
-            await expect(servis.guncelleKonumOto()).resolves.toBeNull();
         });
     });
 

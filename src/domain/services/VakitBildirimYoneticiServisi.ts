@@ -7,7 +7,7 @@ import { LocalVakitBildirimServisi } from '../../data/local/LocalVakitBildirimSe
 import { ozelGunSuzgeciniOku } from '../../data/local/LocalOzelGunOkuyucu';
 import { vakitGirdiKarti } from '../../core/bildirim/bildirimKarti';
 import { iosGorunusu } from './iosBildirimGorunusu';
-import { vakitBildirimPlaniOlustur } from '../../core/bildirim/vakitBildirimPlani';
+import { VAKIT_BILDIRIM_ID_ONEKI, vakitBildirimPlaniOlustur } from '../../core/bildirim/vakitBildirimPlani';
 import { davetSozu, ikiSatir } from '../../core/icerik/davetSozu';
 import { VAKIT_BILDIRIM_ICERIKLERI, VakitBildirimTipi } from '../../core/data/VakitBildirimIcerikleri';
 import { BILDIRIM_SABITLERI } from '../../core/constants/UygulamaSabitleri';
@@ -15,9 +15,15 @@ import { vakitGirdiBasligi } from '../../core/otomasyon/anahtarKelimeler';
 import { kartaSigar } from '../../core/icerik/kartSigma';
 import { vakitBildirimKanalId, vakitIosSesi, type VakitBildirimSesleri } from '../../core/bildirim/vakitBildirimSesi';
 import { vakitKanallariniHazirla } from './VakitKanalServisi';
+import { siraliCalistirici } from '../../core/utils/siraliCalistirici';
+import { hatirlatmaPlanKapisi, hatirlatmaPlanKaydiniSil } from './hatirlatmaPlanKapisi';
+import type { TeslimSonucu } from './MuhafizTeslimcisi';
+import { tazePlanliBildirimOkuyucu, type PlanliBildirimOkuyucu } from './planliBildirimOkuyucu';
 
 export class VakitBildirimYoneticiServisi {
     private static instance: VakitBildirimYoneticiServisi;
+    /** Her tur önce temizler; iki tur iç içe geçerse kapatılan vakit yeniden kurulabilir. */
+    private readonly sirala = siraliCalistirici();
 
     private constructor() { }
 
@@ -30,55 +36,69 @@ export class VakitBildirimYoneticiServisi {
 
     /**
      * Tüm vakit bildirimlerini günceller ve planlar
-     * Genellikle ayarlar değiştiğinde veya uygulama açıldığında çağrılır
+     * Genellikle ayarlar değiştiğinde veya uygulama açıldığında çağrılır; 15 dk görevi de
+     * tazeler (pencere yarında biter).
+     *
+     * @param koordinat Headless görev verir (orada hesaplayıcı yapılandırılmamıştır).
      */
-    public async bildirimleriGuncelle(): Promise<void> {
+    public bildirimleriGuncelle(
+        koordinat?: { lat: number; lng: number },
+        okuyucu: PlanliBildirimOkuyucu = tazePlanliBildirimOkuyucu
+    ): Promise<void> {
+        return this.sirala(() => this.planla(koordinat, okuyucu));
+    }
+
+    private async planla(
+        verilenKoordinat: { lat: number; lng: number } | undefined,
+        okuyucu: PlanliBildirimOkuyucu
+    ): Promise<void> {
         Logger.info('VakitBildirim', 'Bildirimler güncelleniyor...');
 
         // 1. Mevcut ayarları al
         const ayarlar = await LocalVakitBildirimServisi.getAyarlar();
 
-        // 2. Önceki planlanmış vakit bildirimlerini temizle
-        await this.mevcutBildirimleriTemizle();
+        // 2. Konum yapılandırmasını al
+        const config = NamazVaktiHesaplayiciServisi.getInstance().getKonfig();
+        const koordinat = verilenKoordinat ?? (config ? { lat: config.latitude, lng: config.longitude } : null);
 
-        // Tek beyin: ikinci cihaz (tablet/iPad) ve ev ekranı modu hatırlatma kurmaz.
-        if (!(await hatirlatmaKurulabilirMi())) {
-            Logger.info('VakitBildirim', 'Bu cihazda hatırlatma kurulmuyor (ikinci cihaz)');
-            return;
-        }
-
-        // 3. Konum yapılandırmasını al
-        const hesaplayici = NamazVaktiHesaplayiciServisi.getInstance();
-        const config = hesaplayici.getKonfig();
-
-        if (!config) {
-            Logger.warn('VakitBildirim', 'Namaz hesaplayıcı yapılandırılmamış (Konum yok), bildirim planlanamıyor.');
-            return;
-        }
-
-        // 4. Plan SAF ureticiden (`core/bildirim/vakitBildirimPlani.ts`): bildirim
+        // 3. Plan SAF ureticiden (`core/bildirim/vakitBildirimPlani.ts`): bildirim
         // defteri (issue #298) ayni listeyi sayar. Pencere bugun + yarin.
-        // Özel gün (issue #272): aralıktaki GÜN hiç planlanmaz. Eski plan 2. adımda
-        // temizlendi; pencere bugün+yarın olduğu için aralığın son günü açılan
+        // Özel gün (issue #272): aralıktaki GÜN hiç planlanmaz. Eski plan 4. adımda
+        // temizlenir; pencere bugün+yarın olduğu için aralığın son günü açılan
         // uygulama ertesi günün bildirimlerini zaten kurar.
         const ozelGundeMi = await ozelGunSuzgeciniOku();
+        // Tek beyin: ikinci cihaz (tablet/iPad) ve ev ekranı modu hatırlatma kurmaz.
+        const plan =
+            koordinat && (await hatirlatmaKurulabilirMi())
+                ? vakitBildirimPlaniOlustur(koordinat, ayarlar, new Date(), ozelGundeMi)
+                : [];
+        if (!koordinat) {
+            Logger.warn('VakitBildirim', 'Namaz hesaplayıcı yapılandırılmamış (Konum yok), bildirim planlanamıyor.');
+        }
+
+        // 4. Önceki planlanmış vakit bildirimlerini temizle (kurulu plan aynıysa dokunma).
+        const kayitliSesler = (await LocalVakitBildirimServisi.getSesler()) ?? {};
+        const kapi = await hatirlatmaPlanKapisi({
+            yuzey: 'vakitBildirim',
+            plan: [plan, kayitliSesler],
+            kimlikBizimMi: (id) => id.startsWith(VAKIT_BILDIRIM_ID_ONEKI),
+            okuyucu,
+        });
+        if (!kapi) return;
+        await hatirlatmaPlanKaydiniSil('vakitBildirim');
+        await this.mevcutBildirimleriTemizle(okuyucu);
+
         // Vakit başına ses: kanal hazırlığı (Android) / dosya doğrulaması (iPhone) planlamadan
         // ÖNCE, plan DOĞRULANMIŞ kayıtla kurulur. Ses seçilmemiş vakit taban `vakit_bildirim`
         // kanalında (iPhone'da `sound: true`) kalır.
         let sesler: VakitBildirimSesleri = {};
         try {
-            sesler = await vakitKanallariniHazirla((await LocalVakitBildirimServisi.getSesler()) ?? {});
+            sesler = await vakitKanallariniHazirla(kayitliSesler);
         } catch (e) {
             Logger.warn('VakitBildirim', 'Vakit sesleri hazırlanamadı; varsayılan ses kullanılacak', e);
         }
-        const plan = vakitBildirimPlaniOlustur(
-            { lat: config.latitude, lng: config.longitude },
-            ayarlar,
-            new Date(),
-            ozelGundeMi
-        );
         for (const kayit of plan) {
-            await this.tekBildirimPlanla(
+            const sonuc = await this.tekBildirimPlanla(
                 kayit.vakit,
                 kayit.zaman,
                 kayit.id,
@@ -87,7 +107,9 @@ export class VakitBildirimYoneticiServisi {
                 Platform.OS === 'ios' ? vakitIosSesi(sesler[kayit.vakit]) : null,
                 kayit.govde
             );
+            kapi.ekle(kayit.id, kayit.zaman, sonuc);
         }
+        await kapi.yaz();
 
         Logger.info('VakitBildirim', 'Bildirim planlama tamamlandı.');
     }
@@ -104,12 +126,12 @@ export class VakitBildirimYoneticiServisi {
         iosSesi: string | null = null,
         /** Bayram, teşrik ya da teravih gününün metni; havuzdaki çağrının yerine geçer. */
         ozelGovde?: string
-    ): Promise<void> {
+    ): Promise<TeslimSonucu> {
         const simdi = new Date();
 
         // Geçmiş zaman için planlama yapma
         if (zaman.getTime() <= simdi.getTime()) {
-            return;
+            return {};
         }
 
         // İçerik seç
@@ -171,18 +193,20 @@ export class VakitBildirimYoneticiServisi {
                 },
             });
             Logger.info('VakitBildirim', `Planlandı: ${baslik} @ ${zaman.toLocaleTimeString()}`);
+            return { bildirim: true };
         } catch (e) {
             Logger.error('VakitBildirim', `Planlama hatası (${vakit}):`, e);
+            return { hata: true };
         }
     }
 
     /**
      * Vakit bildirimlerini temizler
      */
-    private async mevcutBildirimleriTemizle(): Promise<void> {
-        const tumBildirimler = await Notifications.getAllScheduledNotificationsAsync();
+    private async mevcutBildirimleriTemizle(okuyucu: PlanliBildirimOkuyucu): Promise<void> {
+        const tumBildirimler = await okuyucu.oku();
         const silinecekler = tumBildirimler.filter(b =>
-            b.identifier.startsWith('vakit_bildirim_')
+            b.identifier.startsWith(VAKIT_BILDIRIM_ID_ONEKI)
         );
 
         for (const bildirim of silinecekler) {

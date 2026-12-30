@@ -25,6 +25,8 @@ import {
     gelenleriAl,
     gonderilecekler,
     gunlukNormalize,
+    gunlukTabani,
+    kendiSeqiniYukselt,
     olayOlustur,
     olaylariUygula,
     type OlayGunlugu,
@@ -38,11 +40,13 @@ import { CihazAgiDeposu, type CihazUyeligi } from '../../data/local/CihazAgiDepo
 import { androidDinleyici, alicilariBul, type CihazIstegi, type DinleyiciKoprusu } from '../../../modules/expo-tv-esleme/src';
 import { iosDinleyici } from '../../../modules/expo-siri-kisayollari/src';
 import { rastgeleBaytlar, yereleGonder } from './CihazAgiTasima';
-import { dunBugunKilinanlar, geriCekilmeMs, yerelAgVarMi } from './TvSenkronServisi';
+import { denenebilirMi, dunBugunKilinanlar, geriCekilmeMs, yerelAgVarMi } from './TvSenkronServisi';
 
 const KIMLIK_ANAHTARI = 'cihazAgi.kimlik';
 const GUNLUK_ANAHTARI = 'cihazAgi_olay_gunlugu';
 const ESLESME_OMRU_MS = 3 * 60_000;
+/** Uygulanamayan olay bu kadar denemeden sonra alınmış sayılır (tek bozuk olay sonrakileri tıkamasın). */
+const OLAY_AZAMI_DENEME = 5;
 export const CIHAZ_ES_DINLEYICI_ADI = 'cihazEs';
 const hex = (b: Uint8Array) => Array.from(b, (x) => x.toString(16).padStart(2, '0')).join('');
 
@@ -54,8 +58,10 @@ export function buCihazinTuru(): 'tablet' | 'telefon' {
     return Math.min(width, height) >= 600 ? 'tablet' : 'telefon';
 }
 
+/** @throws Depo şu an okunamıyorsa: yeni kimlik üretmek var olan eşleştirmeleri koparırdı. */
 export async function cihazKimligi(): Promise<string> {
-    const mevcut = await GuvenliDepo.oku(KIMLIK_ANAHTARI).catch(() => null);
+    const { deger: mevcut, hata } = await GuvenliDepo.okuDurumlu(KIMLIK_ANAHTARI);
+    if (hata) throw new Error('Cihaz kimliği şu an okunamıyor');
     if (mevcut && /^[0-9a-f]{16}$/.test(mevcut)) return mevcut;
     const yeni = hex(rastgeleBaytlar(8));
     await GuvenliDepo.yaz(KIMLIK_ANAHTARI, yeni);
@@ -70,15 +76,26 @@ export function cihazAgiDinleyicisiVarMi(): boolean {
     return dinleyiciKoprusu() != null;
 }
 
+/** Uzaktan gelen gövde; bozuksa boş nesne (alan denetimleri sessizce reddeder). */
+function govdeyiAyristir<T extends object>(govde: string): Partial<T> {
+    try {
+        const o = JSON.parse(govde) as unknown;
+        return o && typeof o === 'object' ? (o as Partial<T>) : {};
+    } catch {
+        return {};
+    }
+}
+
+/** Kuyruğa yazılamadıysa (köprü `false` döner ya da yoktur) FIRLATIR: olay alınmış sayılmasın. */
 async function kuyrugaKildim(tarih: string, vakit: VakitAdi): Promise<void> {
     if (Platform.OS === 'ios') {
         const { siriKildimKuyrugu } = require('../../../modules/expo-siri-kisayollari/src') as typeof import('../../../modules/expo-siri-kisayollari/src');
-        await siriKildimKuyrugu()?.cihazdanKildimEkle?.(tarih, vakit);
+        if (!(await siriKildimKuyrugu()?.cihazdanKildimEkle?.(tarih, vakit))) throw new Error('Kıldım kuyruğa yazılamadı');
         return;
     }
     const { NativeModules } = require('react-native') as typeof import('react-native');
     const m = NativeModules.WearSenkron as { cihazdanKildimEkle?: (t: string, v: string) => Promise<boolean> } | undefined;
-    await m?.cihazdanKildimEkle?.(tarih, vakit);
+    if (!(await m?.cihazdanKildimEkle?.(tarih, vakit))) throw new Error('Kıldım kuyruğa yazılamadı');
 }
 
 /** Gelen olayların gerçek hedefleri (enjekte edilebilir: testler sahte verir). */
@@ -187,14 +204,30 @@ export class CihazEsServisi {
         });
     }
 
-    private async gelenleriIsle(olaylar: unknown[]): Promise<number> {
-        const { yeniler, ayarHlc } = await this.gunlukGuncelle((g) => {
-            const r = gelenleriAl(g, olaylar, Date.now());
-            return { gunluk: r.gunluk, sonuc: { yeniler: r.yeniler, ayarHlc: r.gunluk.ayarHlc } };
+    /** Uygulanamayan olayların deneme sayısı (süreç içi). */
+    private olayDenemeleri = new Map<string, number>();
+
+    /**
+     * Önce UYGULAR, sonra günlüğe alır: "biliyorum" denen olayı eş bir daha yollamaz; hedefler
+     * yinelenmeye dayanıklıdır. Uygulanamayan olay günlüğe girmez, sonraki turda yeniden gelir.
+     */
+    private async gelenleriIsle(yuk: { olaylar: unknown[]; bilinen: Record<string, number>; taban: Record<string, number> }): Promise<number> {
+        const onceki = await this.gunlukOku();
+        const { yeniler } = gelenleriAl(onceki, yuk.olaylar, Date.now(), yuk.taban);
+        const u = await olaylariUygula(yeniler, this.hedefler, onceki.ayarHlc);
+        const bekleyen = new Set<string>();
+        for (const id of u.basarisizlar) {
+            const deneme = (this.olayDenemeleri.get(id) ?? 0) + 1;
+            this.olayDenemeleri.set(id, deneme);
+            if (deneme < OLAY_AZAMI_DENEME) bekleyen.add(id);
+            Logger.warn('CihazEs', 'Eşten gelen olay uygulanamadı', { deneme });
+        }
+        const alinanlar = yuk.olaylar.filter((o) => !bekleyen.has((o as { id?: string } | null)?.id ?? ''));
+        await this.gunlukGuncelle((g) => {
+            const { gunluk } = gelenleriAl(kendiSeqiniYukselt(g, yuk.bilinen[g.cihaz]), alinanlar, Date.now(), yuk.taban);
+            return { gunluk: { ...gunluk, ayarHlc: u.ayarHlc }, sonuc: undefined };
         });
         if (yeniler.length === 0) return 0;
-        const u = await olaylariUygula(yeniler, this.hedefler, ayarHlc);
-        await this.gunlukGuncelle((g) => ({ gunluk: { ...g, ayarHlc: u.ayarHlc }, sonuc: undefined }));
         if (yeniler.some((o) => o.tur === 'kildim')) {
             const { KildimKuyruguServisi } = require('./KildimKuyruguServisi') as typeof import('./KildimKuyruguServisi');
             await KildimKuyruguServisi.getInstance().bekleyenleriIsle().catch(() => undefined);
@@ -218,7 +251,7 @@ export class CihazEsServisi {
     private async esitleTuru(zorla: boolean): Promise<Record<string, 'tamam' | 'ulasilamadi' | 'reddedildi'>> {
         const sonuc: Record<string, 'tamam' | 'ulasilamadi' | 'reddedildi'> = {};
         const esler = (await CihazAgiDeposu.liste().catch(() => [] as CihazUyeligi[])).filter(
-            (u) => (u.tur === 'tablet' || u.tur === 'telefon') && u.durum !== 'reddedildi',
+            (u) => (u.tur === 'tablet' || u.tur === 'telefon') && denenebilirMi(u, zorla),
         );
         if (esler.length === 0) return sonuc;
         await this.olaylariUret().catch(() => 0);
@@ -236,7 +269,7 @@ export class CihazEsServisi {
                 Logger.info('CihazEs', 'Eşe ulaşılamadı', { hata: String(hata) });
                 sonuc[e.aliciKimlik] = 'ulasilamadi';
                 // Zorla deneme (kullanıcı sayfayı açtı) geri çekilmeyi uzatmaz; yalnız zamanı yazar.
-                await CihazAgiDeposu.guncelle(e.aliciKimlik, { durum: 'ulasilamadi', sonHataMs: Date.now(), hataSayisi: (e.hataSayisi ?? 0) + (zorla ? 0 : 1) });
+                await CihazAgiDeposu.guncelle(e.aliciKimlik, { durum: e.durum === 'reddedildi' ? 'reddedildi' : 'ulasilamadi', sonHataMs: Date.now(), hataSayisi: (e.hataSayisi ?? 0) + (zorla ? 0 : 1) });
             }
         }
         return sonuc;
@@ -244,7 +277,7 @@ export class CihazEsServisi {
 
     private async eseGonder(e: CihazUyeligi): Promise<'tamam' | 'ulasilamadi' | 'reddedildi'> {
         const g = await this.gunlukOku();
-        const duz = yukuYaz({ v: 2, olaylar: gonderilecekler(g, e.karsiBilinen ?? {}), bilinen: g.bilinen, port: this.port ?? kararliPort(e.uye) });
+        const duz = yukuYaz({ v: 2, olaylar: gonderilecekler(g, e.karsiBilinen ?? {}), bilinen: g.bilinen, taban: gunlukTabani(g), port: this.port ?? kararliPort(e.uye) });
         const dene = async (adres: string, port: number) => {
             const n = await CihazAgiDeposu.sonrakiN(e.aliciKimlik);
             if (n == null) return { kod: 403, govde: '', n: 0 };
@@ -263,16 +296,18 @@ export class CihazEsServisi {
             adres = b.adres;
             port = b.port;
             y = await dene(adres, port);
+            // mDNS duyurusu doğrulanmamıştır: oradan gelen ret üyeliği düşürmez.
+            if (y.kod === 403) throw new Error('doğrulanmamış adresten ret');
         }
         if (y.kod === 403) {
-            await CihazAgiDeposu.guncelle(e.aliciKimlik, { durum: 'reddedildi' });
+            await CihazAgiDeposu.guncelle(e.aliciKimlik, { durum: 'reddedildi', sonHataMs: Date.now() });
             return 'reddedildi';
         }
         if (y.kod !== 200) throw new Error(`kod ${y.kod}`);
         const z = JSON.parse(y.govde) as Partial<KanalZarfi>;
         const yanit = yukCoz(coz(base64Coz(e.anahtar), z.iv ?? '', yanitAad(e.uye, e.aliciKimlik, y.n), z.ct ?? ''));
         if (!yanit) throw new Error('yanıt çözülemedi');
-        await this.gelenleriIsle(yanit.olaylar);
+        await this.gelenleriIsle(yanit);
         await CihazAgiDeposu.guncelle(e.aliciKimlik, {
             durum: 'tamam',
             sonEsitlemeMs: Date.now(),
@@ -298,7 +333,13 @@ export class CihazEsServisi {
         if (!this.abonelik) this.abonelik = k.addListener('onCihazIstegi', (i) => void this.istegiIsle(k, i));
         const { telefonAdi } = require('./CihazEslesmeServisi') as typeof import('./CihazEslesmeServisi');
         const kimlik = await cihazKimligi();
-        this.port = await k.dinleyiciBaslat(kimlik, telefonAdi(), kararliPort(kimlik)).catch(() => null);
+        // Beklerken arka plana geçildiyse kapatma çağrısı çoktan koşmuştur: port açık kalmasın.
+        // `inactive` arka plan değildir: iPhone'da yerel ağ izni penceresi açılırken de gelir.
+        const arkaPlandaMi = () => AppState.currentState === 'background';
+        if (!arkaPlandaMi()) {
+            this.port = await k.dinleyiciBaslat(kimlik, telefonAdi(), kararliPort(kimlik)).catch(() => null);
+        }
+        if (arkaPlandaMi()) await this.dinlemeyiDurdur();
         return this.port;
     }
 
@@ -318,7 +359,8 @@ export class CihazEsServisi {
     }
 
     private async istegiIsle(k: DinleyiciKoprusu, i: CihazIstegi): Promise<void> {
-        let kod = 403;
+        // İç hata (depo okunamadı/yazılamadı) geçicidir; 403 "bu cihaz beni kaldırmış" demektir.
+        let kod = 503;
         let govde = '';
         try {
             const r = await this.istegeYanit(i.yol, i.govde, i.ip);
@@ -339,10 +381,10 @@ export class CihazEsServisi {
     }
 
     private async esitleIstegi(govde: string, ip?: string): Promise<{ kod: number; govde: string }> {
-        const z = JSON.parse(govde) as Partial<KanalZarfi>;
+        const z = govdeyiAyristir<KanalZarfi>(govde);
         if (z.v !== 2 || typeof z.u !== 'string' || typeof z.n !== 'number') return { kod: 403, govde: '' };
-        const e = (await CihazAgiDeposu.liste()).find((u) => u.aliciKimlik === z.u && (u.tur === 'tablet' || u.tur === 'telefon'));
-        if (!e || z.n <= (e.sonGelenN ?? 0)) return { kod: 403, govde: '' };
+        const e = await CihazAgiDeposu.bul(z.u);
+        if (!e || e.tur === 'tv' || z.n <= (e.sonGelenN ?? 0)) return { kod: 403, govde: '' };
         const anahtar = base64Coz(e.anahtar);
         const yuk = yukCoz(coz(anahtar, z.iv ?? '', kanalAad(e.uye, e.aliciKimlik, z.n), z.ct ?? ''));
         if (!yuk) return { kod: 403, govde: '' };
@@ -355,11 +397,12 @@ export class CihazEsServisi {
             this.degisti?.();
             return { kod: 200, govde: '' };
         }
+        // Üretim SONRA: gelen yük kendi sayacımızı ileri çekebilir (`kendiSeqiniYukselt`).
+        await this.gelenleriIsle(yuk);
         await this.olaylariUret().catch(() => 0);
-        await this.gelenleriIsle(yuk.olaylar);
         const g = await this.gunlukOku();
         await CihazAgiDeposu.guncelle(e.aliciKimlik, { karsiBilinen: yuk.bilinen });
-        const duz = yukuYaz({ v: 2, olaylar: gonderilecekler(g, yuk.bilinen), bilinen: g.bilinen });
+        const duz = yukuYaz({ v: 2, olaylar: gonderilecekler(g, yuk.bilinen), bilinen: g.bilinen, taban: gunlukTabani(g) });
         const iv = rastgeleBaytlar(12);
         return { kod: 200, govde: JSON.stringify({ iv: base64Yaz(iv), ct: sifrele(anahtar, iv, yanitAad(e.aliciKimlik, e.uye, z.n), duz) }) };
     }
@@ -393,7 +436,7 @@ export class CihazEsServisi {
     private async esleIstegi(govde: string): Promise<{ kod: number; govde: string }> {
         const o = this.oturumGecerli();
         if (!o) return { kod: 403, govde: '' };
-        const z = JSON.parse(govde) as { iv?: string; ct?: string };
+        const z = govdeyiAyristir<{ iv: string; ct: string }>(govde);
         const kimlik = await cihazKimligi();
         const duz = coz(o.sir, z.iv ?? '', esleIstekAad(kimlik), z.ct ?? '');
         if (!duz) return { kod: 403, govde: '' };
@@ -425,6 +468,8 @@ export class CihazEsServisi {
         }
         const anahtar = base64Yaz(rastgeleBaytlar(32));
         const b = o.bekleyen;
+        // Kaydedilemezse (depo okunamıyor) karşı taraf beklemede kalmasın: ret döner.
+        o.karar = 'red';
         await CihazAgiDeposu.kaydet({
             tur: b.tur,
             aliciKimlik: b.kimlik,
@@ -447,7 +492,7 @@ export class CihazEsServisi {
 
     private async esleDurumu(govde: string): Promise<{ kod: number; govde: string }> {
         const o = this.oturumGecerli();
-        const p = JSON.parse(govde) as { ist?: string };
+        const p = govdeyiAyristir<{ ist: string }>(govde);
         if (!o?.bekleyen || p.ist !== o.bekleyen.ist) return { kod: 403, govde: '' };
         const kimlik = await cihazKimligi();
         const { telefonAdi } = require('./CihazEslesmeServisi') as typeof import('./CihazEslesmeServisi');

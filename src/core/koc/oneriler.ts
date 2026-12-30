@@ -15,7 +15,8 @@ import { VARSAYILAN_PENCERE_YONU } from '../muhafiz/pencereTipleri';
 import { gunEkle, ISOTarihiDateNesnesiNeCevir } from '../utils/TarihYardimcisi';
 import { bitenRamazan } from '../samimiyet/ozelGunler';
 import { KOD_NAMAZ } from '../sade/sadeGorunum';
-import { YATIS_SAATLERI } from '../yatis/yatisAyarlari';
+import { ekAdim } from '../hatirlatma/adimDizisi';
+import { varsayilanYatisAyarlari, YATIS_SAATLERI, yatisAyarlariniNormalize, type YatisAyarlari } from '../yatis/yatisAyarlari';
 import { alisilanAn, aliskanligiBul, gunBasi, namazAni } from './aliskanlik';
 import { isaretsizGunler, kaynakKullanildiMi, PENCERE_GUN, penceredekiGunler, topluIsaretlenenGunler, type Gecmis, type KilinanGunler } from './gecmis';
 import { onerilebilirMi, type KocOneriHafizasi, type KocOneriId } from './oneriHafizasi';
@@ -45,6 +46,28 @@ const SABAH_FARKI = 0.4;
 const YARIM_SAAT = 30;
 /** Yatsı hatırlatması eşikten bu kadar önce gelir. */
 export const ERKEN_YATSI_ONCE_DK = 15;
+
+/**
+ * Erken yatsı önerisinin yatış ayarına uygulanışı. Kişinin kapalı duran kendi düzeni korunur:
+ * saat değişir, yatağa en yakın adım `ERKEN_YATSI_ONCE_DK`'ya çekilir, kalanına dokunulmaz.
+ */
+export function yatsiyiErkeneAl(mevcut: YatisAyarlari, esikDk: number): Partial<YatisAyarlari> {
+    const ortak = { aktif: true, saat: Math.floor(esikDk / 60) % 24, dakika: esikDk % 60, yatsiHatirlatmasi: true };
+    const dokunulmamis =
+        JSON.stringify(yatisAyarlariniNormalize({ ...mevcut, aktif: false })) ===
+        JSON.stringify(yatisAyarlariniNormalize(varsayilanYatisAyarlari()));
+    if (dokunulmamis) return { ...ortak, muhasebe: false, adimlar: [ekAdim(ERKEN_YATSI_ONCE_DK)] };
+    const hazir = mevcut.adimlar.findIndex((a) => a.esikDk === ERKEN_YATSI_ONCE_DK);
+    const hedef = hazir >= 0 ? hazir : mevcut.adimlar.length - 1;
+    return {
+        ...ortak,
+        adimlar: mevcut.adimlar.map((a, i) =>
+            i !== hedef
+                ? a
+                : { ...a, esikDk: ERKEN_YATSI_ONCE_DK, ...(adimKapaliMi(a.kanallar) ? { kanallar: { ...a.kanallar, bildirim: true } } : {}) }
+        ),
+    };
+}
 
 export interface KocOneriGirdisi {
     platform: 'android' | 'ios';

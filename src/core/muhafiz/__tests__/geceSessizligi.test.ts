@@ -3,6 +3,8 @@
  * (`vakitTeslimAdaylari`, defter de buradan beslenir) üzerinden uçtan uca.
  * Saatler YEREL kurulur (kural da yerel saate bakar) → saat diliminden bağımsız.
  */
+import { Coordinates } from 'adhan';
+import { aktifPrayerTimes } from '../../vakit/aktifHesap';
 import {
     VARSAYILAN_GECE_SESSIZLIGI,
     geceBaslangicMs,
@@ -75,18 +77,16 @@ describe('vakitTeslimAdaylari — gece sessizliği (arka plan + defter AYNI üre
         expect(adaylar[0].uyari.alarm).toBe(true);
     });
 
-    it('YATSI ÇAPASI (plan girdisi → servis + defter): 25/10/3 sessizlik başlangıcına göre kurulur', () => {
+    it('YATSI ÇAPASI (plan girdisi → servis + defter): 10/3 sessizlik başlangıcına göre kurulur; 25, yatsı girmeden (22:35) çalacağı için kurulmaz', () => {
         const plan = muhafizTeslimPlaniOlustur({ matris, vakitler: [yatsi], simdi, geceSessizligi: ACIK });
         expect(plan.map((a) => a.zaman.getTime())).toEqual([
-            yerel(21, 22, 35).getTime(),
             yerel(21, 22, 50).getTime(),
             yerel(21, 22, 57).getTime(),
         ]);
         // Kimlik biçimi aynı; kalanDk ETKİN çıkışa göre (ön plan ve saat de böyle üretir).
         expect(plan.map((a) => a.id)).toEqual([
-            muhafizBildirimIdOlustur('yatsi', plan[0].uyari.seviye, '2026-06-21', 25),
-            muhafizBildirimIdOlustur('yatsi', plan[1].uyari.seviye, '2026-06-21', 10),
-            muhafizBildirimIdOlustur('yatsi', plan[2].uyari.seviye, '2026-06-21', 3),
+            muhafizBildirimIdOlustur('yatsi', plan[0].uyari.seviye, '2026-06-21', 10),
+            muhafizBildirimIdOlustur('yatsi', plan[1].uyari.seviye, '2026-06-21', 3),
         ]);
     });
 
@@ -123,7 +123,9 @@ describe('saatin hazır planı (Wear) — telefonla AYNI kural', () => {
             .flat()
             .filter((k) => k.vakit === 'yatsi' && k.tarih === '2026-06-21')
             .map((k) => k.ms);
-        expect(anlar).toEqual([yerel(21, 22, 35).getTime(), yerel(21, 22, 50).getTime(), yerel(21, 22, 57).getTime()]);
+        // Türkiye saatinde yatsı 22:38'de girer: 22:35 vakitten öncedir, saate de gitmez.
+        const giris = aktifPrayerTimes(new Coordinates(g.koordinat.lat, g.koordinat.lng), yerel(21, 12, 0)).isha;
+        expect(anlar).toEqual([yerel(21, 22, 35), yerel(21, 22, 50), yerel(21, 22, 57)].filter((a) => a > giris).map((a) => a.getTime()));
     });
 });
 
