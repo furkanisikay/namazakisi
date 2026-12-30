@@ -68,7 +68,7 @@ export const gununAyeti = {
     vakteUysunAciklama: 'Zemin gün içinde o anki vaktin göğüne geçer.',
     vakteUysunAndroid: 'Her vakit girdiğinde yeniden çizilir.',
     vakteUysunIos:
-      '"Vakte uysun" açıksa Kısayollar\'a gün doğumu ve gün batımı gibi saatlerde ek otomasyonlar ekleyebilirsiniz; zemin gün içinde değişir.',
+      'Gök gün içinde de değişsin isterseniz gün doğumu ve gün batımına birer otomasyon daha ekleyin.',
     fotografiniz: 'Fotoğrafınız',
     fotoIpucu: 'Kaydırıp iki parmakla yaklaştırın',
     degistirin: 'Değiştirin',

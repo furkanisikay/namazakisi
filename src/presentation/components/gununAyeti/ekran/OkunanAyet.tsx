@@ -30,14 +30,12 @@ interface Props {
   perde?: { renk: string; opaklik: number } | null;
   arapcaTipi?: string;
   mealTipi?: string;
-  /** Açılan panel künyeyi tam yazar; alttaki satır panelin kenarında yarım kalmasın. */
-  kunyeGizli?: boolean;
   onSecde: () => void;
   /** Yerleşen metnin yüksekliği (dp). */
   onBoy?: (boy: number) => void;
 }
 
-export const OkunanAyet: React.FC<Props> = ({ ayet, genislik, yukseklik, renk, perde, arapcaTipi, mealTipi, kunyeGizli, onSecde, onBoy }) => {
+export const OkunanAyet: React.FC<Props> = ({ ayet, genislik, yukseklik, renk, perde, arapcaTipi, mealTipi, onSecde, onBoy }) => {
   const s = useMetin();
   const m = s.gununAyeti;
   const dil = useAktifDil();
@@ -82,9 +80,9 @@ export const OkunanAyet: React.FC<Props> = ({ ayet, genislik, yukseklik, renk, p
         <Text style={{ marginTop: 14, fontFamily: ayet.meal ? mealTipi : undefined, fontSize: ayet.meal ? meal : 14, lineHeight: ayet.meal ? meal * 1.45 : 20, textAlign: 'center', color: renk }}>
           {ayet.meal ?? m.sayfa.mealYok}
         </Text>
-        <Text style={{ marginTop: 16, fontSize: 14, fontWeight: '600', textAlign: 'center', color: renk, opacity: kunyeGizli ? 0 : 1 }}>{okumaKunyesi(ayet.ref, dil)}</Text>
+        <Text style={{ marginTop: 16, fontSize: 14, fontWeight: '600', textAlign: 'center', color: renk }}>{okumaKunyesi(ayet.ref, dil)}</Text>
         {ayet.mealKaynagi ? (
-          <Text style={{ marginTop: 3, fontSize: 12, textAlign: 'center', color: renk, opacity: kunyeGizli ? 0 : 1 }}>{surumuKoru(ayet.mealKaynagi, ayet.mealSurumu)}</Text>
+          <Text style={{ marginTop: 3, fontSize: 12, textAlign: 'center', color: renk }}>{surumuKoru(ayet.mealKaynagi, ayet.mealSurumu)}</Text>
         ) : null}
         {secdeAyeti ? (
           <TouchableOpacity testID="gunun-ayeti-secde" onPress={onSecde} accessibilityRole="button" accessibilityHint={s.rehber.sayfa.not.tilavet} style={{ minHeight: 44, flexDirection: 'row', alignItems: 'center' }}>
