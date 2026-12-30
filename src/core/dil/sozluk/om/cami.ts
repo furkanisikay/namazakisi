@@ -248,6 +248,7 @@ export const cami: Sozluk['cami'] = {
     modKapali: "Masjiida keessatti bilbila callisuuf Haalli salaataa banaa ta'uu qaba.",
     acin: 'Banaa',
     camidesiniz: 'Masjiida keessa jirtu · {ad}',
+    camidesinizKisa: 'Masjiida keessa jirtu',
     camideDegilim: 'Ani masjiida keessa hin jiru',
     camideMisiniz: 'Masjiida keessa jirtuu? · {ad}',
     hayirErisim: 'Lakki, ani masjiida keessa hin jiru',

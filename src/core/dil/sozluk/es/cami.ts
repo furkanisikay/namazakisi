@@ -260,6 +260,7 @@ export const cami: Sozluk['cami'] = {
     modKapali: 'Para silenciar en la mezquita, debe activarse el modo rezo.',
     acin: 'Activar',
     camidesiniz: 'Está en la mezquita · {ad}',
+    camidesinizKisa: 'Está en la mezquita',
     camideDegilim: 'No estoy en la mezquita',
     camideMisiniz: '¿Está en la mezquita? · {ad}',
     hayirErisim: 'No, no estoy en la mezquita',

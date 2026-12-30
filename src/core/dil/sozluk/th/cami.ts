@@ -240,6 +240,7 @@ export const cami: Sozluk['cami'] = {
     modKapali: 'ต้องเปิดโหมดละหมาดเพื่อให้โทรศัพท์เงียบที่มัสยิด',
     acin: 'เปิด',
     camidesiniz: 'คุณอยู่ที่มัสยิด · {ad}',
+    camidesinizKisa: 'คุณอยู่ที่มัสยิด',
     camideDegilim: 'ฉันไม่ได้อยู่ที่มัสยิด',
     camideMisiniz: 'คุณอยู่ที่มัสยิดหรือไม่ · {ad}',
     hayirErisim: 'ไม่ ฉันไม่ได้อยู่ที่มัสยิด',

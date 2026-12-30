@@ -243,6 +243,7 @@ export const cami: Sozluk['cami'] = {
     modKapali: 'Режимът „Намаз“ трябва да е включен, за да се заглушава телефонът в джамията.',
     acin: 'Включете',
     camidesiniz: 'В джамията сте · {ad}',
+    camidesinizKisa: 'В джамията сте',
     camideDegilim: 'Не съм в джамията',
     camideMisiniz: 'В джамията ли сте? · {ad}',
     hayirErisim: 'Не, не съм в джамията',

@@ -244,6 +244,7 @@ export const cami: Sozluk['cami'] = {
     modKapali: 'Ipò ìrun gbọ́dọ̀ wà ní títàn láti pa fóònù lẹ́nu mọ́ ní mọ́sálásí.',
     acin: 'Tàn án',
     camidesiniz: 'Ẹ wà ní mọ́sálásí · {ad}',
+    camidesinizKisa: 'Ẹ wà ní mọ́sálásí',
     camideDegilim: 'Èmi kò sí ní mọ́sálásí',
     camideMisiniz: 'Ṣé ẹ wà ní mọ́sálásí? · {ad}',
     hayirErisim: 'Bẹ́ẹ̀ kọ́, èmi kò sí ní mọ́sálásí',

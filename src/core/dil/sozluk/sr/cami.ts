@@ -253,6 +253,7 @@ export const cami: Sozluk['cami'] = {
     modKapali: 'За утишавање у џамији мора бити укључен Режим намаза.',
     acin: 'Укључите',
     camidesiniz: 'У џамији сте · {ad}',
+    camidesinizKisa: 'У џамији сте',
     camideDegilim: 'Нисам у џамији',
     camideMisiniz: 'Да ли сте у џамији? · {ad}',
     hayirErisim: 'Не, нисам у џамији',

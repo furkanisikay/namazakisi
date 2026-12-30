@@ -248,6 +248,7 @@ export const cami: Sozluk['cami'] = {
     modKapali: 'برای بی‌صدا کردن تلفن در مسجد، حالت نماز باید روشن باشد.',
     acin: 'روشن کردن',
     camidesiniz: 'در مسجد هستید · {ad}',
+    camidesinizKisa: 'در مسجد هستید',
     camideDegilim: 'در مسجد نیستم',
     camideMisiniz: 'در مسجد هستید؟ · {ad}',
     hayirErisim: 'نه، در مسجد نیستم',

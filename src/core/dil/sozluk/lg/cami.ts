@@ -243,6 +243,7 @@ export const cami: Sozluk['cami'] = {
     modKapali: 'Engeri y’esswala erina okuba ku okusirisa essimu ku muzikiti.',
     acin: 'Teekako',
     camidesiniz: 'Oli ku muzikiti · {ad}',
+    camidesinizKisa: 'Oli ku muzikiti',
     camideDegilim: 'Siri ku muzikiti',
     camideMisiniz: 'Oli ku muzikiti? · {ad}',
     hayirErisim: 'Nedda, siri ku muzikiti',

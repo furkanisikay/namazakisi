@@ -269,6 +269,7 @@ export const cami: Sozluk['cami'] = {
     modKapali: 'Щоб приглушувати телефон у мечеті, має бути ввімкнено Режим молитви.',
     acin: 'Увімкнути',
     camidesiniz: 'Ви в мечеті · {ad}',
+    camidesinizKisa: 'Ви в мечеті',
     camideDegilim: 'Я не в мечеті',
     camideMisiniz: 'Ви в мечеті? · {ad}',
     hayirErisim: 'Ні, я не в мечеті',

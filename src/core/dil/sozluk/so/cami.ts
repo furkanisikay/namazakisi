@@ -243,6 +243,7 @@ export const cami: Sozluk['cami'] = {
     modKapali: 'Qaabka Salaaddu waa inuu shidan yahay si taleefanka loogu aamusiyo masjidka.',
     acin: 'Shid',
     camidesiniz: 'Waxaad joogtaa masjidka · {ad}',
+    camidesinizKisa: 'Waxaad joogtaa masjidka',
     camideDegilim: 'Masjidka ma joogo',
     camideMisiniz: 'Masjidka ma joogtaa? · {ad}',
     hayirErisim: 'Maya, masjidka ma joogo',

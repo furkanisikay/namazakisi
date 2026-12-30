@@ -248,6 +248,7 @@ export const cami: Sozluk['cami'] = {
     modKapali: '성원에서 휴대전화를 무음으로 하려면 예배 모드가 켜져 있어야 합니다.',
     acin: '켜기',
     camidesiniz: '성원에 있습니다 · {ad}',
+    camidesinizKisa: '성원에 있습니다',
     camideDegilim: '성원에 있지 않습니다',
     camideMisiniz: '성원에 있나요? · {ad}',
     hayirErisim: '아니요, 성원에 있지 않습니다',

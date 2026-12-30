@@ -245,6 +245,7 @@ export const cami: Sozluk['cami'] = {
     modKapali: 'Untuk membisukan di masjid, Mode salat harus diaktifkan.',
     acin: 'Aktifkan',
     camidesiniz: 'Anda di masjid · {ad}',
+    camidesinizKisa: 'Anda di masjid',
     camideDegilim: 'Saya tidak di masjid',
     camideMisiniz: 'Apakah Anda di masjid? · {ad}',
     hayirErisim: 'Tidak, saya tidak di masjid',

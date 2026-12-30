@@ -244,6 +244,7 @@ export const cami: Sozluk['cami'] = {
     modKapali: 'მეჩეთში ტელეფონის დასადუმებლად ლოცვის რეჟიმი ჩართული უნდა იყოს.',
     acin: 'ჩართვა',
     camidesiniz: 'მეჩეთში ხართ · {ad}',
+    camidesinizKisa: 'მეჩეთში ხართ',
     camideDegilim: 'მეჩეთში არ ვარ',
     camideMisiniz: 'მეჩეთში ხართ? · {ad}',
     hayirErisim: 'არა, მეჩეთში არ ვარ',

@@ -243,6 +243,7 @@ export const cami: Sozluk['cami'] = {
     modKapali: 'মছজিদত ফ’ন নীৰৱ কৰিবলৈ নামাজ ম’ড অন থাকিব লাগিব।',
     acin: 'অন কৰক',
     camidesiniz: 'আপুনি মছজিদত আছে · {ad}',
+    camidesinizKisa: 'আপুনি মছজিদত আছে',
     camideDegilim: 'মই মছজিদত নাই',
     camideMisiniz: 'আপুনি মছজিদত আছেনে? · {ad}',
     hayirErisim: 'নহয়, মই মছজিদত নাই',

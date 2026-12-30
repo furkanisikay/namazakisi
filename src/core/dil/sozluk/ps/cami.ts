@@ -247,6 +247,7 @@ export const cami: Sozluk['cami'] = {
     modKapali: 'په جومات کې د چوپولو لپاره باید د لمانځه حالت فعال وي.',
     acin: 'فعال یې کړئ',
     camidesiniz: 'تاسو په جومات کې یاست · {ad}',
+    camidesinizKisa: 'تاسو په جومات کې یاست',
     camideDegilim: 'په جومات کې نه یم',
     camideMisiniz: 'ایا په جومات کې یاست؟ · {ad}',
     hayirErisim: 'نه، په جومات کې نه یم',

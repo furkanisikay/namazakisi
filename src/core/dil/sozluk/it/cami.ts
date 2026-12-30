@@ -244,6 +244,7 @@ export const cami: Sozluk['cami'] = {
     modKapali: 'Per silenziare il telefono in moschea deve essere attiva la modalità preghiera.',
     acin: 'Attivare',
     camidesiniz: 'È in moschea · {ad}',
+    camidesinizKisa: 'È in moschea',
     camideDegilim: 'Non sono in moschea',
     camideMisiniz: 'È in moschea? · {ad}',
     hayirErisim: 'No, non sono in moschea',

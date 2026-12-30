@@ -244,6 +244,7 @@ export const cami: Sozluk['cami'] = {
     modKapali: 'Para silenciar o telemóvel na mesquita, o Modo oração tem de estar ativado.',
     acin: 'Ativar',
     camidesiniz: 'Está na mesquita · {ad}',
+    camidesinizKisa: 'Está na mesquita',
     camideDegilim: 'Não estou na mesquita',
     camideMisiniz: 'Está na mesquita? · {ad}',
     hayirErisim: 'Não, não estou na mesquita',

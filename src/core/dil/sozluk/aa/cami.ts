@@ -248,6 +248,7 @@ export const cami: Sozluk['cami'] = {
     modKapali: 'Masgidil telefoon xongolo malik haysaanamkeh Salat caala faka tekkem faxxa.',
     acin: 'Faka',
     camidesiniz: 'Masgidil tanin · {ad}',
+    camidesinizKisa: 'Masgidil tanin',
     camideDegilim: 'Masgidil ma anu',
     camideMisiniz: 'Masgidil tanaa? · {ad}',
     hayirErisim: 'Maleey, masgidil ma anu',

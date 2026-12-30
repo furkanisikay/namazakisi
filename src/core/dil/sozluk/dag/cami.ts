@@ -248,6 +248,7 @@ export const cami: Sozluk['cami'] = {
     modKapali: 'Jiŋli soli tu ni di yooi ka bɛ kpari tilifoŋ kukoli jiŋli ni.',
     acin: 'Yoomi ya',
     camidesiniz: 'Yi be jiŋli ni · {ad}',
+    camidesinizKisa: 'Yi be jiŋli ni',
     camideDegilim: 'N ka jiŋli ni',
     camideMisiniz: 'Yi be jiŋli ni? · {ad}',
     hayirErisim: 'Aayi, n ka jiŋli ni',

@@ -244,6 +244,7 @@ export const cami: Sozluk['cami'] = {
     modKapali: 'Böneläge måste vara på för att telefonen ska tystas i moskén.',
     acin: 'Slå på',
     camidesiniz: 'Du är i moskén · {ad}',
+    camidesinizKisa: 'Du är i moskén',
     camideDegilim: 'Jag är inte i moskén',
     camideMisiniz: 'Är du i moskén? · {ad}',
     hayirErisim: 'Nej, jag är inte i moskén',

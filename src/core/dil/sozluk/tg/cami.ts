@@ -248,6 +248,7 @@ export const cami: Sozluk['cami'] = {
     modKapali: 'Барои дар масҷид бесадо кардан «Реҷаи намоз» бояд фаъол бошад.',
     acin: 'Фаъол кунед',
     camidesiniz: 'Шумо дар масҷид ҳастед · {ad}',
+    camidesinizKisa: 'Шумо дар масҷид ҳастед',
     camideDegilim: 'Ман дар масҷид нестам',
     camideMisiniz: 'Шумо дар масҷидед? · {ad}',
     hayirErisim: 'Не, ман дар масҷид нестам',

@@ -244,6 +244,7 @@ export const cami: Sozluk['cami'] = {
     modKapali: 'በመስጂድ ውስጥ ስልኩን ጸጥ ለማድረግ የሶላት ሁነታ መብራት አለበት።',
     acin: 'አብራ',
     camidesiniz: 'መስጂድ ውስጥ ነዎት · {ad}',
+    camidesinizKisa: 'መስጂድ ውስጥ ነዎት',
     camideDegilim: 'መስጂድ ውስጥ አይደለሁም',
     camideMisiniz: 'መስጂድ ውስጥ ነዎት? · {ad}',
     hayirErisim: 'አይ፣ መስጂድ ውስጥ አይደለሁም',

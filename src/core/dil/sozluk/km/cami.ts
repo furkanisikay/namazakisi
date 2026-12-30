@@ -248,6 +248,7 @@ export const cami: Sozluk['cami'] = {
     modKapali: 'មុខងារសឡាតត្រូវតែបើក ដើម្បីបិទសំឡេងទូរសព្ទនៅម៉ាស្ជិត។',
     acin: 'បើក',
     camidesiniz: 'អ្នកនៅម៉ាស្ជិត · {ad}',
+    camidesinizKisa: 'អ្នកនៅម៉ាស្ជិត',
     camideDegilim: 'ខ្ញុំមិននៅម៉ាស្ជិតទេ',
     camideMisiniz: 'អ្នកនៅម៉ាស្ជិតឬ? · {ad}',
     hayirErisim: 'ទេ ខ្ញុំមិននៅម៉ាស្ជិតទេ',

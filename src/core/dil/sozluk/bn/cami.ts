@@ -243,6 +243,7 @@ export const cami: Sozluk['cami'] = {
     modKapali: 'মসজিদে ফোন নীরব করতে নামাজ মোড চালু থাকতে হবে।',
     acin: 'চালু করুন',
     camidesiniz: 'আপনি মসজিদে আছেন · {ad}',
+    camidesinizKisa: 'আপনি মসজিদে আছেন',
     camideDegilim: 'আমি মসজিদে নেই',
     camideMisiniz: 'আপনি কি মসজিদে আছেন? · {ad}',
     hayirErisim: 'না, আমি মসজিদে নেই',

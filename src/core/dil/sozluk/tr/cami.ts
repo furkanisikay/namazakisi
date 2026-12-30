@@ -256,6 +256,7 @@ export const cami = {
     modKapali: 'Camide sessize almak için namaz modu açılmalı.',
     acin: 'Açın',
     camidesiniz: 'Camidesiniz · {ad}',
+    camidesinizKisa: 'Camidesiniz',
     camideDegilim: 'Camide değilim',
     camideMisiniz: 'Camide misiniz? · {ad}',
     hayirErisim: 'Hayır, camide değilim',

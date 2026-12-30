@@ -244,6 +244,7 @@ export const cami: Sozluk['cami'] = {
     modKapali: 'Da bi se telefon utišao u džamiji, način za namaz mora biti uključen.',
     acin: 'Uključite',
     camidesiniz: 'U džamiji ste · {ad}',
+    camidesinizKisa: 'U džamiji ste',
     camideDegilim: 'Nisam u džamiji',
     camideMisiniz: 'Jeste li u džamiji? · {ad}',
     hayirErisim: 'Ne, nisam u džamiji',

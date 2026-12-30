@@ -247,6 +247,7 @@ export const cami: Sozluk['cami'] = {
     modKapali: 'Ɛsɛ sɛ Nyamefrɛ tebea abue ansa na fon no ayɛ komm wɔ masjid.',
     acin: 'Bue',
     camidesiniz: 'Wowɔ masjid · {ad}',
+    camidesinizKisa: 'Wowɔ masjid',
     camideDegilim: 'Menni masjid',
     camideMisiniz: 'Wowɔ masjid? · {ad}',
     hayirErisim: 'Daabi, menni masjid',

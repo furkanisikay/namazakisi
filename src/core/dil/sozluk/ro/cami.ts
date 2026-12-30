@@ -258,6 +258,7 @@ export const cami: Sozluk['cami'] = {
     modKapali: 'Modul rugăciune trebuie să fie activat pentru a trece telefonul pe silențios la moschee.',
     acin: 'Activați',
     camidesiniz: 'Sunteți la moschee · {ad}',
+    camidesinizKisa: 'Sunteți la moschee',
     camideDegilim: 'Nu sunt la moschee',
     camideMisiniz: 'Sunteți la moschee? · {ad}',
     hayirErisim: 'Nu, nu sunt la moschee',

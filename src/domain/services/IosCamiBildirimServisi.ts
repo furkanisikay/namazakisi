@@ -15,7 +15,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Depolama } from '../../data/local/Depolama';
 import { DEPOLAMA_ANAHTARLARI, BILDIRIM_SABITLERI } from '../../core/constants/UygulamaSabitleri';
 import { Logger } from '../../core/utils/Logger';
-import { bicim, metin } from '../../core/dil/aktifDil';
+import { metin } from '../../core/dil/aktifDil';
 import { koordinatGecerliMi } from '../../core/nafile/gunVakitleri';
 import { bugunuAl, ISOTarihiDateNesnesiNeCevir } from '../../core/utils/TarihYardimcisi';
 import { cumaMi } from '../../core/utils/cumaYardimcisi';
@@ -33,6 +33,7 @@ import {
 } from '../../core/cami/iosCamiKarari';
 import { localNamazlariGetir } from '../../data/local/LocalNamazServisi';
 import { iosGorunusu } from './iosBildirimGorunusu';
+import { camiKarti } from '../../core/bildirim/bildirimKarti';
 
 const AYAR = DEPOLAMA_ANAHTARLARI.IOS_CAMI_BILDIRIMI;
 const DURUM = DEPOLAMA_ANAHTARLARI.IOS_CAMI_DURUMU;
@@ -137,7 +138,7 @@ async function gonder(id: string, baslik: string, kayit: IosCamideKaydi, sesli: 
     await Notifications.scheduleNotificationAsync({
         identifier: id,
         content: {
-            ...iosGorunusu(baslik, govde, () => ({ ust: kayit.ad || metin().cami.camiVarsayilan, buyuk: baslik, gok: 'yesil', sekil: 'cami' })),
+            ...iosGorunusu(baslik, govde, () => camiKarti(kayit.ad, baslik)),
             // "Kıldım" + "Cami değil" düğmeleri; kart uzantısı bu kategoriyi de çizer (`withBildirimKarti`).
             categoryIdentifier: BILDIRIM_SABITLERI.KATEGORI.IOS_CAMI,
             sound: sesli ? 'default' : undefined,
@@ -166,7 +167,8 @@ async function girisIsle(yer: string, simdiMs: number): Promise<void> {
     const kayit: IosCamideKaydi = { yer, ad: durum.adlar[yer] ?? '', vakit: v.vakit, tarih: v.tarih, cuma, girisMs: simdiMs };
     await Depolama.guncelle<IosCamiDurumu>(DURUM, (d) => ({ ...(d ?? BOS_DURUM), camide: kayit }));
     // Kalma eşiği dolunca görünür; önünden geçen eşik dolmadan çıkar ve bildirim iptal olur.
-    await gonder(GIRIS_ID, bicim(metin().cami.sessiz.camidesiniz, { ad: kayit.ad || metin().cami.camiVarsayilan }), kayit, false, IOS_EN_AZ_KALMA_MS / 1000);
+    // Caminin adı kartın üst satırında (alt başlık): büyük satırda yinelenmez.
+    await gonder(GIRIS_ID, metin().cami.sessiz.camidesinizKisa, kayit, false, IOS_EN_AZ_KALMA_MS / 1000);
     Logger.info('IosCami', `Camide: ${v.vakit}`);
 }
 

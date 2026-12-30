@@ -243,6 +243,7 @@ export const cami: Sozluk['cami'] = {
     modKapali: 'Ji bo bêdengkirina telefonê li mizgeftê, divê moda nimêjê vekirî be.',
     acin: 'Vekin',
     camidesiniz: 'Hûn li mizgeftê ne · {ad}',
+    camidesinizKisa: 'Hûn li mizgeftê ne',
     camideDegilim: 'Ez ne li mizgeftê me',
     camideMisiniz: 'Hûn li mizgeftê ne? · {ad}',
     hayirErisim: 'Na, ez ne li mizgeftê me',

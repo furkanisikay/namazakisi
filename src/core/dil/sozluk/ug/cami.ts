@@ -248,6 +248,7 @@ export const cami: Sozluk['cami'] = {
     modKapali: 'مەسچىتتە ئۈنسىز قىلىش ئۈچۈن ناماز ھالىتى ئوچۇق بولۇشى كېرەك.',
     acin: 'ئېچىڭ',
     camidesiniz: 'مەسچىتتىسىز · {ad}',
+    camidesinizKisa: 'مەسچىتتىسىز',
     camideDegilim: 'مەسچىتتە ئەمەسمەن',
     camideMisiniz: 'مەسچىتتىمۇسىز؟ · {ad}',
     hayirErisim: 'ياق، مەسچىتتە ئەمەسمەن',

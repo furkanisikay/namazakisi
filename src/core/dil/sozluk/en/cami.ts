@@ -243,6 +243,7 @@ export const cami: Sozluk['cami'] = {
     modKapali: 'Prayer mode must be on to silence the phone at the mosque.',
     acin: 'Turn on',
     camidesiniz: "You're at the mosque · {ad}",
+    camidesinizKisa: "You're at the mosque",
     camideDegilim: "I'm not at the mosque",
     camideMisiniz: 'Are you at the mosque? · {ad}',
     hayirErisim: "No, I'm not at the mosque",

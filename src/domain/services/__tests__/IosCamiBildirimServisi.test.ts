@@ -17,7 +17,9 @@ jest.mock('../../../data/local/LocalNamazServisi', () => ({ localNamazlariGetir:
 jest.mock('../KildimKuyruguServisi', () => ({
     KildimKuyruguServisi: { getInstance: () => ({ bekleyenleriIsle: mockKuyruk }) },
 }));
-jest.mock('../iosBildirimGorunusu', () => ({ iosGorunusu: (title: string, body: string) => ({ title, body }) }));
+jest.mock('../iosBildirimGorunusu', () => ({
+    iosGorunusu: (title: string, body: string, kart: () => { ust: string }) => ({ title, subtitle: kart().ust, body }),
+}));
 jest.mock('../../../core/widget/widgetYuku', () => {
     const gercek = jest.requireActual('../../../core/widget/widgetYuku');
     return { ...gercek, widgetVerisiOlustur: () => ({ vakitler: mockVakitler }) };
@@ -86,7 +88,8 @@ it('vakitte giriş sessiz "Camidesiniz", çıkış sesli "Kıldınız mı?" sora
     expect(zamanla).toHaveBeenCalledTimes(1);
     const giris = zamanla.mock.calls[0][0];
     expect(giris.content).toMatchObject({
-        title: 'Camidesiniz · Mihrimah Sultan',
+        title: 'Camidesiniz',
+        subtitle: 'Mihrimah Sultan',
         categoryIdentifier: 'ios_cami_category',
         interruptionLevel: 'passive',
         data: { tip: 'muhafiz', vakit: 'ogle', tarih: '2026-01-05', yer: 'osm:n1' },

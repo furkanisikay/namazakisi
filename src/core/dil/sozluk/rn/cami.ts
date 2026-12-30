@@ -255,6 +255,7 @@ export const cami: Sozluk['cami'] = {
     modKapali: 'Uburyo bw’isengesho bukwiye gukora kugira terefone iceceke ku musigiti.',
     acin: 'Mufungure',
     camidesiniz: 'Muri ku musigiti · {ad}',
+    camidesinizKisa: 'Muri ku musigiti',
     camideDegilim: 'Sindi ku musigiti',
     camideMisiniz: 'Muri ku musigiti? · {ad}',
     hayirErisim: 'Oya, sindi ku musigiti',

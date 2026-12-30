@@ -261,6 +261,7 @@ export const cami: Sozluk['cami'] = {
     modKapali: 'Pour passer en silencieux à la mosquée, le mode prière doit être activé.',
     acin: 'Activer',
     camidesiniz: 'Vous êtes à la mosquée · {ad}',
+    camidesinizKisa: 'Vous êtes à la mosquée',
     camideDegilim: 'Je ne suis pas à la mosquée',
     camideMisiniz: 'Êtes-vous à la mosquée ? · {ad}',
     hayirErisim: 'Non, je ne suis pas à la mosquée',

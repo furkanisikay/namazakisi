@@ -244,6 +244,7 @@ export const cami: Sozluk['cami'] = {
     modKapali: 'Metjitde telefony sessizleşdirmek üçin Namaz tertibi açyk bolmaly.',
     acin: 'Açyň',
     camidesiniz: 'Metjitdesiňiz · {ad}',
+    camidesinizKisa: 'Metjitdesiňiz',
     camideDegilim: 'Men metjitde däl',
     camideMisiniz: 'Metjitdemisiňiz? · {ad}',
     hayirErisim: 'Ýok, men metjitde däl',

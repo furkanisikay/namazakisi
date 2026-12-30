@@ -243,6 +243,7 @@ export const cami: Sozluk['cami'] = {
     modKapali: 'Pʋʋsg mood segd n pak tɩ b pag telefõnã koɛɛg miisrẽ.',
     acin: 'Pak-y',
     camidesiniz: 'Y bee miisrẽ · {ad}',
+    camidesinizKisa: 'Y bee miisrẽ',
     camideDegilim: 'M pa be miisrẽ ye',
     camideMisiniz: 'Y bee miisrẽ? · {ad}',
     hayirErisim: 'Ayo, m pa be miisrẽ ye',

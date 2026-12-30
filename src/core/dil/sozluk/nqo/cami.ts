@@ -244,6 +244,7 @@ export const cami: Sozluk['cami'] = {
     modKapali: 'ߛߊߟߌ ߗߏߜߏ ߞߊ߬ ߞߊ߲ ߞߊ߬ ߘߊߦߟߍ߬ ߥߊߟߊߛߊ ߞߊ߬ ߕߋߟߋߝߐߣߌ ߡߊߞߎ߲߬ ߕߌ߲ߓߌߘߌ߲ߘߊ ߟߊ߫.',
     acin: 'ߊ߬ ߘߊߦߟߍ߬',
     camidesiniz: 'ߊߟߎ߫ ߓߍ߫ ߕߌ߲ߓߌߘߌ߲ߘߊ ߟߊ߫ · {ad}',
+    camidesinizKisa: 'ߊߟߎ߫ ߓߍ߫ ߕߌ߲ߓߌߘߌ߲ߘߊ ߟߊ߫',
     camideDegilim: 'ߒ ߕߍ߫ ߕߌ߲ߓߌߘߌ߲ߘߊ ߟߊ߫',
     camideMisiniz: 'ߊߟߎ߫ ߓߍ߫ ߕߌ߲ߓߌߘߌ߲ߘߊ ߟߊ߫ ߥߊ߫؟ · {ad}',
     hayirErisim: 'ߊ߬ߦߌ߫߸ ߒ ߕߍ߫ ߕߌ߲ߓߌߘߌ߲ߘߊ ߟߊ߫',

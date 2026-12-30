@@ -243,6 +243,7 @@ export const cami: Sozluk['cami'] = {
     modKapali: 'Ndɛngɛ ya losambo esengeli kofungwama mpɔ na kotia telefone na kimia na moskeye.',
     acin: 'Bofungola',
     camidesiniz: 'Bozali na moskeye · {ad}',
+    camidesinizKisa: 'Bozali na moskeye',
     camideDegilim: 'Nazali na moskeye te',
     camideMisiniz: 'Bozali na moskeye? · {ad}',
     hayirErisim: 'Te, nazali na moskeye te',

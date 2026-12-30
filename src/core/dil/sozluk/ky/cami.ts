@@ -244,6 +244,7 @@ export const cami: Sozluk['cami'] = {
     modKapali: 'Мечитте телефонду үнсүз кылуу үчүн Намаз режими күйүк болушу керек.',
     acin: 'Күйгүзүү',
     camidesiniz: 'Сиз мечиттесиз · {ad}',
+    camidesinizKisa: 'Сиз мечиттесиз',
     camideDegilim: 'Мен мечитте эмесмин',
     camideMisiniz: 'Мечиттесизби? · {ad}',
     hayirErisim: 'Жок, мен мечитте эмесмин',

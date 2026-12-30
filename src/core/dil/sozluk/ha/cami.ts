@@ -243,6 +243,7 @@ export const cami: Sozluk['cami'] = {
     modKapali: 'Dole ne Yanayin salla ya kasance a kunne don sa wayar shiru a masallaci.',
     acin: 'Kunna',
     camidesiniz: 'Kuna masallaci · {ad}',
+    camidesinizKisa: 'Kuna masallaci',
     camideDegilim: 'Ba na masallaci',
     camideMisiniz: 'Kuna masallaci? · {ad}',
     hayirErisim: 'Aʼa, ba na masallaci',

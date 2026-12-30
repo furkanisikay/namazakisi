@@ -248,6 +248,7 @@ export const cami: Sozluk['cami'] = {
     modKapali: 'כדי להשתיק במסגד, מצב התפילה צריך להיות פעיל.',
     acin: 'הפעלה',
     camidesiniz: 'אתם במסגד · {ad}',
+    camidesinizKisa: 'אתם במסגד',
     camideDegilim: 'אני לא במסגד',
     camideMisiniz: 'אתם במסגד? · {ad}',
     hayirErisim: 'לא, אני לא במסגד',

@@ -250,6 +250,7 @@ export const cami: Sozluk['cami'] = {
     modKapali: 'Məsciddə səssizə almaq üçün namaz rejimi açılmalıdır.',
     acin: 'Açın',
     camidesiniz: 'Məsciddəsiniz · {ad}',
+    camidesinizKisa: 'Məsciddəsiniz',
     camideDegilim: 'Məsciddə deyiləm',
     camideMisiniz: 'Məsciddəsiniz? · {ad}',
     hayirErisim: 'Xeyr, məsciddə deyiləm',

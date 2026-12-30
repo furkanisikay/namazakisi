@@ -248,6 +248,7 @@ export const cami: Sozluk['cami'] = {
     modKapali: 'මස්ජිදයේදී දුරකථනය නිහඬ කිරීමට සලාත් ප්‍රකාරය ක්‍රියාත්මක විය යුතුය.',
     acin: 'ක්‍රියාත්මක කරන්න',
     camidesiniz: 'ඔබ මස්ජිදයේ සිටී · {ad}',
+    camidesinizKisa: 'ඔබ මස්ජිදයේ සිටී',
     camideDegilim: 'මම මස්ජිදයේ නැත',
     camideMisiniz: 'ඔබ මස්ජිදයේද? · {ad}',
     hayirErisim: 'නැත, මම මස්ජිදයේ නැත',

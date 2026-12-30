@@ -244,6 +244,7 @@ export const cami: Sozluk['cami'] = {
     modKapali: 'モスクでスマートフォンを消音にするには、礼拝モードをオンにする必要があります。',
     acin: 'オンにする',
     camidesiniz: 'モスクにいます・{ad}',
+    camidesinizKisa: 'モスクにいます',
     camideDegilim: 'モスクにはいません',
     camideMisiniz: 'モスクにいますか？・{ad}',
     hayirErisim: 'いいえ、モスクにはいません',

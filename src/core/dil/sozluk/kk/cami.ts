@@ -245,6 +245,7 @@ export const cami: Sozluk['cami'] = {
     modKapali: 'Мешітте дыбыссыз ету үшін Намаз режимі қосулы болуы керек.',
     acin: 'Қосу',
     camidesiniz: 'Мешіттесіз · {ad}',
+    camidesinizKisa: 'Мешіттесіз',
     camideDegilim: 'Мешітте емеспін',
     camideMisiniz: 'Мешіттесіз бе? · {ad}',
     hayirErisim: 'Жоқ, мешітте емеспін',

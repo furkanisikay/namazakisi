@@ -247,6 +247,7 @@ export const cami: Sozluk['cami'] = {
     modKapali: "Tsy maintsy mandeha ny Fomba soalat mba hampanginana ny finday ao amin'ny moske.",
     acin: 'Alefaso',
     camidesiniz: "Ao amin'ny moske ianao · {ad}",
+    camidesinizKisa: "Ao amin'ny moske ianao",
     camideDegilim: "Tsy ao amin'ny moske aho",
     camideMisiniz: "Ao amin'ny moske ve ianao? · {ad}",
     hayirErisim: "Tsia, tsy ao amin'ny moske aho",

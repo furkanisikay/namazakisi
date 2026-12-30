@@ -249,6 +249,7 @@ export const cami: Sozluk['cami'] = {
     modKapali: 'Мәчеттә тавышсыз итү өчен Намаз режимы кабызылган булырга тиеш.',
     acin: 'Кабызу',
     camidesiniz: 'Мәчеттәсез · {ad}',
+    camidesinizKisa: 'Мәчеттәсез',
     camideDegilim: 'Мәчеттә түгелмен',
     camideMisiniz: 'Мәчеттәме сез? · {ad}',
     hayirErisim: 'Юк, мәчеттә түгелмен',

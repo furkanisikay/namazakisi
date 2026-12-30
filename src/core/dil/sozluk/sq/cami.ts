@@ -247,6 +247,7 @@ export const cami: Sozluk['cami'] = {
     modKapali: 'Që telefoni të heshtet në xhami, Modaliteti i namazit duhet të jetë aktiv.',
     acin: 'Aktivizoni',
     camidesiniz: 'Jeni në xhami · {ad}',
+    camidesinizKisa: 'Jeni në xhami',
     camideDegilim: 'Nuk jam në xhami',
     camideMisiniz: 'A jeni në xhami? · {ad}',
     hayirErisim: 'Jo, nuk jam në xhami',

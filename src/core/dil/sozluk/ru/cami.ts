@@ -270,6 +270,7 @@ export const cami: Sozluk['cami'] = {
     modKapali: 'Чтобы включать тишину в мечети, нужно включить режим намаза.',
     acin: 'Включить',
     camidesiniz: 'Вы в мечети · {ad}',
+    camidesinizKisa: 'Вы в мечети',
     camideDegilim: 'Я не в мечети',
     camideMisiniz: 'Вы в мечети? · {ad}',
     hayirErisim: 'Нет, я не в мечети',

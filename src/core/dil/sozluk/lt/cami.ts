@@ -249,6 +249,7 @@ export const cami: Sozluk['cami'] = {
     modKapali: 'Kad telefonas būtų nutildomas mečetėje, turi būti įjungtas Maldos režimas.',
     acin: 'Įjungti',
     camidesiniz: 'Esate mečetėje · {ad}',
+    camidesinizKisa: 'Esate mečetėje',
     camideDegilim: 'Nesu mečetėje',
     camideMisiniz: 'Ar esate mečetėje? · {ad}',
     hayirErisim: 'Ne, nesu mečetėje',

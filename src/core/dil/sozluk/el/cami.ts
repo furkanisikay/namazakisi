@@ -244,6 +244,7 @@ export const cami: Sozluk['cami'] = {
     modKapali: 'Η Λειτουργία προσευχής πρέπει να είναι ενεργή για να σιγάζεται το τηλέφωνο στο τζαμί.',
     acin: 'Ενεργοποίηση',
     camidesiniz: 'Είστε στο τζαμί · {ad}',
+    camidesinizKisa: 'Είστε στο τζαμί',
     camideDegilim: 'Δεν είμαι στο τζαμί',
     camideMisiniz: 'Είστε στο τζαμί; · {ad}',
     hayirErisim: 'Όχι, δεν είμαι στο τζαμί',

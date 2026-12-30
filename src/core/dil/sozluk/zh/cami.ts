@@ -239,6 +239,7 @@ export const cami: Sozluk['cami'] = {
     modKapali: '要在清真寺让手机静音，必须开启礼拜模式。',
     acin: '开启',
     camidesiniz: '您在清真寺 · {ad}',
+    camidesinizKisa: '您在清真寺',
     camideDegilim: '我不在清真寺',
     camideMisiniz: '您在清真寺吗？ · {ad}',
     hayirErisim: '否，我不在清真寺',

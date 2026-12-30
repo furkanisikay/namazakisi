@@ -250,6 +250,7 @@ export const cami: Sozluk['cami'] = {
     modKapali: 'مسجد وچ چُپ کرن لئی نماز موڈ چالو ہونا چاہیدا اے۔',
     acin: 'چالو کرو',
     camidesiniz: 'تسیں مسجد وچ او · {ad}',
+    camidesinizKisa: 'تسیں مسجد وچ او',
     camideDegilim: 'میں مسجد وچ نہیں آں',
     camideMisiniz: 'کیہ تسیں مسجد وچ او؟ · {ad}',
     hayirErisim: 'نہیں، میں مسجد وچ نہیں آں',

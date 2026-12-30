@@ -248,6 +248,7 @@ export const cami: Sozluk['cami'] = {
     modKapali: 'بۆ بێدەنگکردنی مۆبایلەکە لە مزگەوت دەبێت دۆخی نوێژ چالاک بێت.',
     acin: 'چالاککردن',
     camidesiniz: 'لە مزگەوتن · {ad}',
+    camidesinizKisa: 'لە مزگەوتن',
     camideDegilim: 'لە مزگەوت نیم',
     camideMisiniz: 'لە مزگەوتن؟ · {ad}',
     hayirErisim: 'نەخێر، لە مزگەوت نیم',

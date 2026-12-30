@@ -276,6 +276,7 @@ export const cami: Sozluk['cami'] = {
     modKapali: 'لكتم الهاتف في المسجد يلزم تفعيل وضع الصلاة.',
     acin: 'تفعيل',
     camidesiniz: 'أنت في المسجد · {ad}',
+    camidesinizKisa: 'أنت في المسجد',
     camideDegilim: 'لست في المسجد',
     camideMisiniz: 'هل أنت في المسجد؟ · {ad}',
     hayirErisim: 'لا، لست في المسجد',

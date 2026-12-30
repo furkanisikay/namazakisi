@@ -244,6 +244,7 @@ export const cami: Sozluk['cami'] = {
     modKapali: 'Cần bật Chế độ Salah để tắt tiếng điện thoại tại Masjid.',
     acin: 'Bật',
     camidesiniz: 'Bạn đang ở Masjid · {ad}',
+    camidesinizKisa: 'Bạn đang ở Masjid',
     camideDegilim: 'Tôi không ở Masjid',
     camideMisiniz: 'Bạn đang ở Masjid? · {ad}',
     hayirErisim: 'Không, tôi không ở Masjid',

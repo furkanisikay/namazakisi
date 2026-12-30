@@ -248,6 +248,7 @@ export const cami: Sozluk['cami'] = {
     modKapali: 'Масжидда телефонни жим қилиш учун Намоз режими ёниқ бўлиши керак.',
     acin: 'Ёқиш',
     camidesiniz: 'Масжиддасиз · {ad}',
+    camidesinizKisa: 'Масжиддасиз',
     camideDegilim: 'Мен масжидда эмасман',
     camideMisiniz: 'Масжиддамисиз? · {ad}',
     hayirErisim: 'Йўқ, мен масжидда эмасман',
