@@ -4,7 +4,6 @@ import { useRef, useState } from 'react';
 import { Image, Modal, Text, TouchableOpacity, View, useWindowDimensions, type ViewInstance } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import FontAwesome5 from '@expo/vector-icons/FontAwesome5';
-import { useRenkler } from '../../../core/theme';
 import { useDonanimGeriTusu } from '../../hooks/useDonanimGeriTusu';
 import { useMetin } from '../../hooks/useMetin';
 import { ayetGorseliniPaylas } from '../gununAyeti/AyetGorseli';
@@ -12,6 +11,9 @@ import { kisaBildirimGoster } from '../common/KisaBildirim';
 import { HutbeDugmesi } from './HutbeDugmesi';
 import { HutbeSahnesi } from './HutbeSahnesi';
 import { hutbeYazisi } from './hutbeYazisi';
+
+/** İki temada da koyu: sayfanın durum çubuğu beyazdır, açık zeminde saat okunmaz. */
+const ZEMIN_RENGI = '#0B3D2A';
 
 interface Props {
   gorunur: boolean;
@@ -23,7 +25,6 @@ interface Props {
 }
 
 export const HutbePaylasModali: React.FC<Props> = ({ gorunur, onKapat, soz, kunye, yaziTipi }) => {
-  const renkler = useRenkler();
   const s = useMetin();
   const insets = useSafeAreaInsets();
   const { width, height } = useWindowDimensions();
@@ -46,9 +47,9 @@ export const HutbePaylasModali: React.FC<Props> = ({ gorunur, onKapat, soz, kuny
 
   return (
     <Modal visible={gorunur} transparent statusBarTranslucent animationType="fade" onRequestClose={onKapat}>
-      <View style={{ flex: 1, backgroundColor: renkler.arkaplan, paddingTop: insets.top + 8, paddingBottom: insets.bottom + 16, paddingHorizontal: 20 }}>
+      <View style={{ flex: 1, backgroundColor: ZEMIN_RENGI, paddingTop: insets.top + 8, paddingBottom: insets.bottom + 16, paddingHorizontal: 20 }}>
         <TouchableOpacity onPress={onKapat} accessibilityRole="button" accessibilityLabel={s.ortak.kapatin} style={{ width: 44, height: 44, alignItems: 'center', justifyContent: 'center', marginStart: -10 }}>
-          <FontAwesome5 name="times" size={20} color={renkler.metin} />
+          <FontAwesome5 name="times" size={20} color="#FFFFFF" />
         </TouchableOpacity>
         <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>
           <View ref={gorsel} collapsable={false} style={{ width: g, height: y }}>

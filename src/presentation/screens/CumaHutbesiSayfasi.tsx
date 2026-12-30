@@ -155,6 +155,7 @@ export const CumaHutbesiSayfasi: React.FC = () => {
 
   const [{ genislik, yukseklik }, setBoyut] = useState({ genislik: 0, yukseklik: 0 });
   const [sira, setSira] = useState(0);
+  const [kaydi, setKaydi] = useState(false);
   const [paylas, setPaylas] = useState(false);
   const [yineDe, setYineDe] = useState(false);
   const [ses, setSes] = useState<'sustu' | 'iniyor' | 'caliyor'>('sustu');
@@ -246,8 +247,13 @@ export const CumaHutbesiSayfasi: React.FC = () => {
   return kok(
     <>
       {/* Kayan kartlar saatin ve pilin altına girmesin. */}
-      <View pointerEvents="none" style={{ position: 'absolute', zIndex: 1, top: 0, left: 0, right: 0, height: insets.top, backgroundColor: UST_RENK }} />
-      <ScrollView contentContainerStyle={{ paddingBottom: insets.bottom + 32 }} showsVerticalScrollIndicator={false}>
+      {kaydi ? <View pointerEvents="none" style={{ position: 'absolute', zIndex: 1, top: 0, left: 0, right: 0, height: insets.top, backgroundColor: UST_RENK }} /> : null}
+      <ScrollView
+        contentContainerStyle={{ paddingBottom: insets.bottom + 32 }}
+        showsVerticalScrollIndicator={false}
+        scrollEventThrottle={16}
+        onScroll={(e) => setKaydi(e.nativeEvent.contentOffset.y > ustYukseklik - BINME - insets.top)}
+      >
         <HutbeSahnesi genislik={genislik} yukseklik={ustYukseklik} kayma={azalt ? undefined : sahneKaymasi}>
           {cubuk(gelmedi ? { ikon: 'clock', metin: m.gelmedi } : { ikon: 'check', metin: m.hazir })}
           <View style={{ paddingHorizontal: KENAR, paddingTop: 2 }}>
