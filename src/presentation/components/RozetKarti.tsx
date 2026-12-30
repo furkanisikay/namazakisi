@@ -236,11 +236,11 @@ export const RozetKarti: React.FC<RozetKartiProps> = ({
           </Text>
           <View
             className="px-2 py-0.5 rounded-lg ml-2"
-            style={{ backgroundColor: `${seviyeRengi}20` }}
+            style={{ backgroundColor: `${seviyeRengi}40` }}
           >
             <Text
               className="font-bold"
-              style={{ fontSize: 9, color: seviyeRengi }}
+              style={{ fontSize: 11, color: renkler.metin }}
             >
               {sozluk.seri.rozetSeviyeleri[rozet.seviye]}
             </Text>
@@ -250,7 +250,7 @@ export const RozetKarti: React.FC<RozetKartiProps> = ({
         <Text
           className="text-xs leading-4"
           style={{
-            color: rozet.kazanildiMi ? renkler.metinIkincil : renkler.sinir,
+            color: renkler.metinIkincil,
           }}
           numberOfLines={2}
         >
@@ -260,7 +260,7 @@ export const RozetKarti: React.FC<RozetKartiProps> = ({
         {rozet.kazanildiMi && rozet.kazanilmaTarihi && (
           <Text
             className="text-xs font-semibold mt-1"
-            style={{ color: seviyeRengi }}
+            style={{ color: renkler.metin }}
           >
             {kazanilmaTarihiMetni(rozet.kazanilmaTarihi)}
           </Text>

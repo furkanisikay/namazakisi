@@ -283,7 +283,6 @@ export const PaylasilabilirKutlama: React.FC<PaylasilabilirKutlamaProps> = ({ ku
                         color: '#FFFFFF',
                         fontWeight: 'bold',
                         letterSpacing: 2,
-                        textTransform: 'uppercase',
                         fontSize: 11,
                     }}
                 >

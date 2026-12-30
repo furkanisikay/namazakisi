@@ -99,7 +99,11 @@ export const KonumIzniDisclosureModali: React.FC<Props> = ({
       .filter((m) => !(ios && tip === 'arkaPlan' && m.ikon === 'mosque')),
   };
 
+  // Çift dokunuş izin isteğini iki kez başlatmasın
+  const kapaniyor = useRef(false);
+
   useEffect(() => {
+    kapaniyor.current = false;
     if (gorunur) {
       Animated.parallel([
         Animated.spring(animDeger, {
@@ -133,6 +137,8 @@ export const KonumIzniDisclosureModali: React.FC<Props> = ({
   }, [gorunur]);
 
   const kapatAnimasyonu = (sonrasinda: () => void) => {
+    if (kapaniyor.current) return;
+    kapaniyor.current = true;
     Animated.timing(animDeger, {
       toValue: 0,
       duration: 220,

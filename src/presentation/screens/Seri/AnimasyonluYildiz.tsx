@@ -259,6 +259,15 @@ export const AnimasyonluYildiz: React.FC<AnimasyonluYildizProps> = ({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [durdurma]);
 
+  // Ay değişince ortak günün bileşeni yaşar; parlaklığı yeni aya göre yazılır.
+  const cizilenOpaklik = useRef(baseOpacity);
+  useEffect(() => {
+    if (cizilenOpaklik.current === baseOpacity) return;
+    cizilenOpaklik.current = baseOpacity;
+    cancelAnimation(opacity);
+    opacity.value = baseOpacity;
+  }, [baseOpacity, opacity]);
+
   const animatedProps = useAnimatedProps(() => ({ opacity: opacity.value }));
 
   return (

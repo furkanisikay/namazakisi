@@ -64,15 +64,12 @@ export const TaniOnizleme: React.FC<TaniOnizlemeProps> = ({
                 neOldu: neOldu.trim() || undefined,
             });
             // Hata'da önizlemeyi KAPATMA — kullanıcı baştan başlamadan tekrar deneyebilsin.
-            // Başarı/iptal'de kapat; teyit/hata modalı kardeş olduğundan kapanış sonrası
-            // state set güvenli (bileşen unmount olmaz, yalnız Modal gizlenir).
+            // Gönderim/paylaşım hazırlandıysa teyit göster, teyit kapanınca kapat; iptalde sessizce kapat.
             if (sonuc === 'hata') {
                 setHataBildirimi(true);
+            } else if (sonuc === 'gonderildi' || sonuc === 'paylasildi') {
+                setBasariBildirimi(true);
             } else {
-                if (sonuc === 'gonderildi' || sonuc === 'paylasildi') {
-                    // 'iptal'de sessiz kal; gönderim/paylaşım hazırlandıysa teyit göster.
-                    setBasariBildirimi(true);
-                }
                 onKapat();
             }
         } finally {
@@ -240,25 +237,28 @@ export const TaniOnizleme: React.FC<TaniOnizlemeProps> = ({
                         </View>
                     </View>
                 </View>
+
+                {/* İç içe: iOS iki kardeş modalı birlikte sunamaz. Teyit kapanınca önizleme de kapanır */}
+                <BildirimModali
+                    gorunur={basariBildirimi}
+                    tip="basari"
+                    baslik={m.tesekkurler}
+                    mesaj={m.hazirlandi}
+                    onKapat={() => {
+                        setBasariBildirimi(false);
+                        onKapat();
+                    }}
+                />
+
+                {/* Hata bildirimi — önizleme açık kalır */}
+                <BildirimModali
+                    gorunur={hataBildirimi}
+                    tip="hata"
+                    baslik={m.gonderilemedi}
+                    mesaj={m.gonderilemediMesaj}
+                    onKapat={() => setHataBildirimi(false)}
+                />
             </Modal>
-
-            {/* Başarı/teyit bildirimi — önizleme kapatıldıktan sonra gösterilir */}
-            <BildirimModali
-                gorunur={basariBildirimi}
-                tip="basari"
-                baslik={m.tesekkurler}
-                mesaj={m.hazirlandi}
-                onKapat={() => setBasariBildirimi(false)}
-            />
-
-            {/* Hata bildirimi — önizleme kapatıldıktan sonra gösterilir */}
-            <BildirimModali
-                gorunur={hataBildirimi}
-                tip="hata"
-                baslik={m.gonderilemedi}
-                mesaj={m.gonderilemediMesaj}
-                onKapat={() => setHataBildirimi(false)}
-            />
         </>
     );
 };
