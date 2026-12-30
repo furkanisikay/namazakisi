@@ -73,6 +73,7 @@
     <string name="namaz_modu_ac_aciklama">તમારા ફોન પર નમાઝ મોડ ચાલુ કરો</string>
     <string name="namaz_modu_kapatin">નમાઝ મોડ બંધ કરો</string>
     <string name="namaz_modu_acin">નમાઝ મોડ ચાલુ કરો</string>
+    <string name="birlikte_kilalim">ચાલો સાથે નમાઝ પઢીએ</string>
     <string name="namaz_modu_acik_bitis">ચાલુ, અંત %1$s</string>
     <!-- Kıble (ui/KibleEkrani). kible_sensor_yok kare hattı sözleşmesidir ("sensörü bulunmuyor"): Türkçesi değişmez. -->
     <string name="kible_olculuyor">દિશા શોધાય છે…</string>

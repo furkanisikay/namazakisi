@@ -160,6 +160,50 @@ class CihazAgiTest {
         assertEquals(403, m.isle("/esle", govde).kod)
     }
 
+    /** Telefonun işi ekrana verilir, sonucu yalnız üye anahtarıyla okunur. */
+    @Test
+    fun komutUygulanirVeSifreliYanitlanir() {
+        val anahtar = ByteArray(32) { 7 }
+        val depo = BellekDepo().apply { uyeEkle("a1b2c3d4e5f60718", anahtar, "Telefon") }
+        val gelenler = mutableListOf<TvKomut>()
+        var birlikte: JSONObject? = null
+        val alici = "0123456789abcdef"
+        val m = AliciMantigi(alici, { "TV" }, depo, { 0L }, ::rastgele, komutIsle = {
+            gelenler += it
+            if (it is TvKomut.RehberKapat) null else JSONObject().put("dk", 10)
+        }, sonBirlikte = { birlikte })
+        var n = 0L
+        fun gonder(komut: String): JSONObject {
+            n++
+            val y = m.isle("/esitle", zarf(anahtar, "a1b2c3d4e5f60718", n, "{\"v\":2$komut}"))
+            assertEquals(200, y.kod)
+            val o = JSONObject(y.govde)
+            if (o.length() == 0) return o
+            // Aynı sayaçla istek AAD'si yanıtı açmaz: telefonun kendi zarfı geri oynatılamaz.
+            assertNull(CihazKanali.coz(anahtar, o.getString("iv"), CihazKanali.kanalAad(alici, "a1b2c3d4e5f60718", n), o.getString("ct")))
+            return JSONObject(CihazKanali.coz(anahtar, o.getString("iv"), CihazKanali.kanalYanitAad(alici, "a1b2c3d4e5f60718", n), o.getString("ct"))!!)
+        }
+        assertEquals(0, gonder("").length())
+        assertEquals(10, gonder(",\"komut\":{\"tur\":\"birlikte\",\"dk\":15}").getJSONObject("komut").getInt("dk"))
+        gonder(",\"komut\":{\"tur\":\"rehber\",\"durus\":5,\"kadin\":true}")
+        assertEquals(false, gonder(",\"komut\":{\"tur\":\"rehberKapat\"}").get("komut"))
+        assertEquals(listOf(TvKomut.Birlikte(15), TvKomut.Rehber(5, true), TvKomut.RehberKapat), gelenler)
+        // Tanınmayan ya da sınır dışı iş yok sayılır.
+        for (k in listOf("{\"tur\":\"birlikte\",\"dk\":7}", "{\"tur\":\"rehber\",\"durus\":8}", "{\"tur\":\"x\"}")) assertEquals(0, gonder(",\"komut\":$k").length())
+        assertEquals(3, gelenler.size)
+        birlikte = JSONObject("{\"gun\":\"2026-12-30\",\"vakit\":\"ikindi\",\"ms\":5}")
+        assertEquals("ikindi", gonder("").getJSONObject("birlikte").getString("vakit"))
+    }
+
+    @Test
+    fun istenenSureVakteSigdirilir() {
+        val dk = 60_000L
+        assertEquals(15, Birlikte.sigdir(15, 0, 60 * dk))
+        assertEquals(5, Birlikte.sigdir(15, 0, 16 * dk))
+        assertEquals(5, Birlikte.sigdir(5, 0, 60 * dk))
+        assertEquals(0, Birlikte.sigdir(5, 0, 12 * dk))
+    }
+
     @Test
     fun kumandaReddi() {
         val m = AliciMantigi("0123456789abcdef", { "TV" }, BellekDepo(), { 0L }, ::rastgele)

@@ -62,17 +62,19 @@ private enum class BirlikteAsamasi { SOR, SAY, HAYDI, NAMAZ, DUA }
 /**
  * "Birlikte kılalım": ev halkı için geri sayım. Süre ilerledikçe seccadeler sırayla serilir,
  * bitince ekran "Haydi namaza" deyip kararır; namaz boyunca yalnız loş saat durur. Kim kıldı
- * sorulmaz, bir kayıt tutulmaz. [vakitBitisMs]: vakte sığmayan süre sunulmaz, hiçbiri sığmazsa
- * sormadan "Haydi namaza" denir.
+ * sorulmaz; namaz bitince [onKilindi] ile yalnız vakit bildirilir, bağlı telefonlar kendi sahibine
+ * sorar. [istenenDk]: telefondan ya da saatten başlatıldı, süre sorulmaz. [vakitBitisMs]: vakte
+ * sığmayan süre sunulmaz, hiçbiri sığmazsa sormadan "Haydi namaza" denir.
  */
 @Composable
-fun BirlikteEkrani(vakit: Vakit, vakitBitisMs: Long, sehir: String, onBitti: () -> Unit) {
+fun BirlikteEkrani(vakit: Vakit, vakitBitisMs: Long, sehir: String, istenenDk: Int?, onKilindi: () -> Unit, onBitti: () -> Unit) {
     BackHandler(onBack = onBitti)
     val dil = stringResource(R.string.dil_kodu)
     val simdi by simdiyiIzle()
-    var asama by remember { mutableStateOf(BirlikteAsamasi.SOR) }
-    var baslangic by remember { mutableLongStateOf(0L) }
-    var hedef by remember { mutableLongStateOf(0L) }
+    val sure = remember { istenenDk?.let { Birlikte.sigdir(it, Saat.simdi(), vakitBitisMs) } }
+    var asama by remember { mutableStateOf(if (sure == null) BirlikteAsamasi.SOR else if (sure == 0) BirlikteAsamasi.HAYDI else BirlikteAsamasi.SAY) }
+    var baslangic by remember { mutableLongStateOf(Saat.simdi()) }
+    var hedef by remember { mutableLongStateOf(baslangic + (sure ?: 0) * 60_000L) }
     val kok = remember { FocusRequester() }
 
     val sureler = Birlikte.sureler(simdi, vakitBitisMs)
@@ -87,7 +89,7 @@ fun BirlikteEkrani(vakit: Vakit, vakitBitisMs: Long, sehir: String, onBitti: () 
             }
             BirlikteAsamasi.HAYDI -> { delay(3200); asama = BirlikteAsamasi.NAMAZ }
             BirlikteAsamasi.NAMAZ -> { delay(Birlikte.NAMAZ_MS); asama = BirlikteAsamasi.DUA }
-            BirlikteAsamasi.DUA -> { delay(5000); onBitti() }
+            BirlikteAsamasi.DUA -> { onKilindi(); delay(5000); onBitti() }
             BirlikteAsamasi.SOR -> Unit
         }
     }

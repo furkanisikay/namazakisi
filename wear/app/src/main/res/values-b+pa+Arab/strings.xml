@@ -72,6 +72,7 @@
     <string name="namaz_modu_ac_aciklama">اپنے فون تے نماز موڈ چالو کرو</string>
     <string name="namaz_modu_kapatin">نماز موڈ بند کرو</string>
     <string name="namaz_modu_acin">نماز موڈ چالو کرو</string>
+    <string name="birlikte_kilalim">آؤ رل کے نماز پڑھیے</string>
     <string name="namaz_modu_acik_bitis">چالو، اختتام %1$s</string>
     <!-- Kıble (ui/KibleEkrani). kible_sensor_yok kare hattı sözleşmesidir ("sensörü bulunmuyor"): Türkçesi değişmez. -->
     <string name="kible_olculuyor">سمت لبھی جا رہی اے…</string>

@@ -22,6 +22,8 @@
   "durum": {
     "camide": { "yerId": "osm:n123", "ad": "Fatih Camii", "bitisMs": 1791805000000 },
     "soru": null,
-    "modBitisMs": 1791805000000
-  }
+    "modBitisMs": 1791805000000,
+    "tv": "Salon TV"
+  },
+  "tvBirlikte": { "yol": "/namazakisi/tv/birlikte", "istek": { "dk": 10 }, "dk": 10 }
 }

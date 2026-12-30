@@ -72,6 +72,7 @@
     <string name="namaz_modu_ac_aciklama">Włącz Tryb modlitwy na telefonie</string>
     <string name="namaz_modu_kapatin">Wyłącz Tryb modlitwy</string>
     <string name="namaz_modu_acin">Włącz Tryb modlitwy</string>
+    <string name="birlikte_kilalim">Módlmy się razem</string>
     <string name="namaz_modu_acik_bitis">Wł., koniec %1$s</string>
     <!-- Kıble (ui/KibleEkrani). kible_sensor_yok kare hattı sözleşmesidir ("sensörü bulunmuyor"): Türkçesi değişmez. -->
     <string name="kible_olculuyor">Wyznaczanie kierunku…</string>

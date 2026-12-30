@@ -72,6 +72,7 @@
     <string name="namaz_modu_ac_aciklama">เปิดโหมดละหมาดบนโทรศัพท์</string>
     <string name="namaz_modu_kapatin">ปิดโหมดละหมาด</string>
     <string name="namaz_modu_acin">เปิดโหมดละหมาด</string>
+    <string name="birlikte_kilalim">ละหมาดด้วยกัน</string>
     <string name="namaz_modu_acik_bitis">เปิดอยู่ สิ้นสุด %1$s</string>
     <!-- Kıble (ui/KibleEkrani). kible_sensor_yok kare hattı sözleşmesidir ("sensörü bulunmuyor"): Türkçesi değişmez. -->
     <string name="kible_olculuyor">กำลังหาทิศทาง…</string>

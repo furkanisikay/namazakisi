@@ -72,6 +72,7 @@
     <string name="namaz_modu_ac_aciklama">Turn on Prayer mode on your phone</string>
     <string name="namaz_modu_kapatin">Turn off Prayer mode</string>
     <string name="namaz_modu_acin">Turn on Prayer mode</string>
+    <string name="birlikte_kilalim">Let\'s pray together</string>
     <string name="namaz_modu_acik_bitis">On, ends %1$s</string>
     <!-- Kıble (ui/KibleEkrani). kible_sensor_yok kare hattı sözleşmesidir ("sensörü bulunmuyor"): Türkçesi değişmez. -->
     <string name="kible_olculuyor">Finding the direction…</string>

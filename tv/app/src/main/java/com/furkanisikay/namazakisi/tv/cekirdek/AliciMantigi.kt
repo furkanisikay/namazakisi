@@ -9,7 +9,7 @@ import org.json.JSONObject
  * Yollar (yalnız POST):
  * - `/esle`        sırla şifreli `{cihaz, ist}` → 202; kumanda onayı istenir.
  * - `/esle-durum`  düz `{ist}` → sırla şifreli `{durum, u?, k?, tvAdi?}`.
- * - `/esitle`      üye zarfı `{v,u,n,iv,ct}` → 200 `{}`.
+ * - `/esitle`      üye zarfı `{v,u,n,iv,ct}` → 200 `{}` ya da üye anahtarıyla şifreli `{komut?, birlikte?}`.
  * Yanlış anahtar, bilinmeyen üye, tekrar (n ≤ son görülen) ve bozuk gövde AYNI yanıtı alır:
  * gövdesiz 403 (üye kimliği ya da hata türü sızmasın). Hız sınırı çağıranda (`HizSiniri`).
  */
@@ -37,6 +37,10 @@ class AliciMantigi(
     private val depo: UyeDeposuArayuzu,
     private val saat: () -> Long,
     private val rastgele: (Int) -> ByteArray,
+    /** İşi ekrana verir; sonucu telefona döner, null = şu an yapılamıyor. */
+    private val komutIsle: (TvKomut) -> JSONObject? = { null },
+    /** Az önce televizyonla birlikte kılınan vakit `{gun, vakit, ms}`; telefon sahibine sorar. */
+    private val sonBirlikte: () -> JSONObject? = { null },
 ) {
     enum class OnayDurumu { BEKLIYOR, ONAY, RED }
 
@@ -183,7 +187,12 @@ class AliciMantigi(
             return Yanit(200, "{}")
         }
         depo.mesajYaz(uye, duz, saat())
-        return Yanit(200, "{}")
+        val ic = JSONObject()
+        yuk.komut?.let { ic.put("komut", komutIsle(it) ?: false) }
+        sonBirlikte()?.let { ic.put("birlikte", it) }
+        if (ic.length() == 0) return Yanit(200, "{}")
+        val iv = rastgele(12)
+        return Yanit(200, JSONObject().put("iv", CihazKanali.b64(iv)).put("ct", CihazKanali.sifrele(anahtar, iv, CihazKanali.kanalYanitAad(aliciKimlik, uye, n), ic.toString())).toString())
     }
 
     private fun json(s: String): JSONObject? = try {

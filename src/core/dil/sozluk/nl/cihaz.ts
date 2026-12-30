@@ -193,6 +193,12 @@ export const cihaz: Sozluk['cihaz'] = {
     vazgecin: 'Annuleren',
     tamam: '{ad} toegevoegd. De tv toont nu de gebedstijden voor {konum}.',
     tvVarsayilan: 'Tv',
+    birlikte: {
+      baslat: 'Samen bidden',
+      soru: 'Hebt u {vakit} gebeden?',
+      soruAlt: 'U kunt het met één tik markeren.',
+      namaz: { imsak: 'Fajr', ogle: 'Dhuhr', ikindi: 'Asr', aksam: 'Maghrib', yatsi: 'Isha' },
+    },
     kumandaylaEkleyin: 'Druk op de tv met de afstandsbediening op “Toevoegen”…',
     gonderiliyor: 'Wordt naar de tv gestuurd…',
     hazir: 'Klaar. Scan de QR-code op het tv-scherm.',

@@ -72,6 +72,7 @@
     <string name="namaz_modu_ac_aciklama">Huɓɓinee Mode juulde e talifon mon</string>
     <string name="namaz_modu_kapatin">Ñifee Mode juulde</string>
     <string name="namaz_modu_acin">Huɓɓinee Mode juulde</string>
+    <string name="birlikte_kilalim">Njuulen denndude</string>
     <string name="namaz_modu_acik_bitis">Huɓɓinaa, gasay %1$s</string>
     <!-- Kıble (ui/KibleEkrani). kible_sensor_yok kare hattı sözleşmesidir ("sensörü bulunmuyor"): Türkçesi değişmez. -->
     <string name="kible_olculuyor">Baŋŋe ngal hino yiylee…</string>

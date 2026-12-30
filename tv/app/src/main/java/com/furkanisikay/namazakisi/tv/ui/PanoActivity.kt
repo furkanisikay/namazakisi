@@ -22,7 +22,7 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.mutableLongStateOf
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -32,14 +32,19 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import com.furkanisikay.namazakisi.tv.R
 import com.furkanisikay.namazakisi.tv.cekirdek.An
+import com.furkanisikay.namazakisi.tv.cekirdek.Birlikte
 import com.furkanisikay.namazakisi.tv.cekirdek.Il
 import com.furkanisikay.namazakisi.tv.cekirdek.OzelGunler
+import com.furkanisikay.namazakisi.tv.cekirdek.PanoDurumu
+import com.furkanisikay.namazakisi.tv.cekirdek.PanoHesabi
 import com.furkanisikay.namazakisi.tv.cekirdek.Sehir
 import com.furkanisikay.namazakisi.tv.cekirdek.SehirArama
 import com.furkanisikay.namazakisi.tv.cekirdek.TvHesap
+import com.furkanisikay.namazakisi.tv.cekirdek.TvKomut
 import com.furkanisikay.namazakisi.tv.cekirdek.UlkeHesabi
 import com.furkanisikay.namazakisi.tv.cekirdek.UyeHali
 import com.furkanisikay.namazakisi.tv.cekirdek.Vakit
+import com.furkanisikay.namazakisi.tv.cekirdek.VakitHesabi
 import com.furkanisikay.namazakisi.tv.veri.EkranAcik
 import com.furkanisikay.namazakisi.tv.veri.KonumDeposu
 import com.furkanisikay.namazakisi.tv.veri.PanoAyarlari
@@ -48,6 +53,9 @@ import com.furkanisikay.namazakisi.tv.veri.UyeDeposu
 import com.furkanisikay.namazakisi.tv.veri.VakitAlarmi
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import org.json.JSONObject
+import java.time.Instant
+import java.time.ZoneId
 
 /**
  * TV giriş noktası (LEANBACK_LAUNCHER). Konum yoksa önce şehir sorulur (telefon gerekmez).
@@ -63,6 +71,10 @@ class PanoActivity : ComponentActivity() {
     private var donus by mutableIntStateOf(0)
     private var sonTusMs by mutableLongStateOf(0L)
 
+    /** Telefondan ya da saatten gelen iş; her istek ayrı nesnedir ki aynısı yeniden de işlesin. */
+    private class Istek(val komut: TvKomut)
+    private var istek by mutableStateOf<Istek?>(null)
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         val konum = KonumDeposu(this)
@@ -70,9 +82,38 @@ class PanoActivity : ComponentActivity() {
         val ayar = PanoAyarlari(this)
         val ozel = ozelGunler(this)
         sunucu = TvSunucusu(this, uyeler)
+        sunucu.komut = { komutAl(it, konum) }
+        sunucu.sonBirlikte = { ayar.sonBirlikte(Saat.simdi()) }
         sonTusMs = Saat.simdi()
         niyetiAl(intent)
         setContent { PanoTemasi { Uygulama(konum, sunucu, ayar, ozel) } }
+    }
+
+    /** Sunucunun iş parçacığında koşar: yapılabiliyorsa ekrana bırakır, sonucu telefona döner. */
+    private fun komutAl(k: TvKomut, depo: KonumDeposu): JSONObject? {
+        val il = depo.seciliIl() ?: return null
+        val yanit = JSONObject()
+        if (k is TvKomut.Birlikte) {
+            val d = durumu(il) ?: return null
+            if (d.aktif == Vakit.GUNES) return null
+            val simdi = Saat.simdi()
+            val dk = Birlikte.sigdir(k.dk, simdi, d.siradakiMs)
+            yanit.put("gun", d.tarih.toString()).put("vakit", d.aktif.kod).put("dk", dk)
+        }
+        runOnUiThread {
+            sonTusMs = Saat.simdi()
+            istek = Istek(k)
+            // Köşe penceresindeyken istenen iş büyük ekranda görünür.
+            if (kosede && k !is TvKomut.RehberKapat) startActivity(Intent(this, PanoActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT))
+        }
+        return yanit
+    }
+
+    private fun durumu(il: Il): PanoDurumu? {
+        val simdi = Saat.simdi()
+        val bolge = ZoneId.systemDefault()
+        if (!VakitHesabi.olusuyor(il, Instant.ofEpochMilli(simdi).atZone(bolge).toLocalDate())) return null
+        return PanoHesabi.hesapla(simdi, bolge) { VakitHesabi.hesapla(il.lat, il.lng, it, il.hesap) }
     }
 
     override fun onNewIntent(intent: Intent) {
@@ -145,6 +186,31 @@ class PanoActivity : ComponentActivity() {
         var ekran by remember { mutableStateOf(if (konum == null) Ekran.ILK else Ekran.ANA) }
         var birlikteVakti by remember { mutableStateOf(Vakit.OGLE) }
         var birlikteBitisMs by remember { mutableLongStateOf(0L) }
+        var birlikteGun by remember { mutableStateOf("") }
+        var istenenDk by remember { mutableStateOf<Int?>(null) }
+        var uzaktanDurus by remember { mutableStateOf<Int?>(null) }
+        val birlikteAc: (PanoDurumu, Int?) -> Unit = { d, dk ->
+            birlikteVakti = d.aktif
+            birlikteBitisMs = d.siradakiMs
+            birlikteGun = d.tarih.toString()
+            istenenDk = dk
+            kendiliginden = false
+            ekran = Ekran.BIRLIKTE
+        }
+        LaunchedEffect(istek) {
+            val il = konum ?: return@LaunchedEffect
+            when (val k = istek?.komut) {
+                is TvKomut.Birlikte -> durumu(il)?.takeIf { it.aktif != Vakit.GUNES }?.let { birlikteAc(it, k.dk) }
+                is TvKomut.Rehber -> {
+                    k.kadin?.let { ayar.rehberKadin = it }
+                    uzaktanDurus = k.durus
+                    kendiliginden = false
+                    ekran = Ekran.REHBER
+                }
+                TvKomut.RehberKapat -> if (ekran == Ekran.REHBER) ekran = Ekran.ANA
+                null -> Unit
+            }
+        }
         var uyeler by remember { mutableStateOf<List<UyeHali>>(sunucu.depo.uyeHalleri()) }
         var uyeOzetleri by remember { mutableStateOf(sunucu.depo.ozetler()) }
         DisposableEffect(Unit) {
@@ -237,8 +303,13 @@ class PanoActivity : ComponentActivity() {
                     ),
                 )
                 ekran == Ekran.IZIN -> IzinEkrani(ayar) { ekran = Ekran.ANA }
-                ekran == Ekran.BIRLIKTE -> BirlikteEkrani(birlikteVakti, birlikteBitisMs, g.il.ad) { ekran = Ekran.ANA }
-                ekran == Ekran.REHBER -> RehberEkrani(ayar) { ekran = Ekran.ANA }
+                ekran == Ekran.BIRLIKTE -> key(istek) {
+                    BirlikteEkrani(
+                        birlikteVakti, birlikteBitisMs, g.il.ad, istenenDk,
+                        onKilindi = { ayar.birlikteYaz(birlikteGun, birlikteVakti.kod, Saat.simdi()) },
+                    ) { ekran = Ekran.ANA }
+                }
+                ekran == Ekran.REHBER -> RehberEkrani(ayar, uzaktanDurus) { ekran = Ekran.ANA }
                 ekran == Ekran.GORUNUM -> GorunumEkrani(g) { ekran = Ekran.ANA }
                 ekran == Ekran.TELEFONLAR -> KoyuSahne {
                     TvAyarlarEkrani(
@@ -263,10 +334,10 @@ class PanoActivity : ComponentActivity() {
                         g,
                         remember {
                             AnaEkranYollari(
-                                birlikte = { vakit, bitisMs -> birlikteVakti = vakit; birlikteBitisMs = bitisMs; kendiliginden = false; ekran = Ekran.BIRLIKTE },
+                                birlikte = { birlikteAc(it, null) },
                                 // Deneme derlemesinde hep görünür: emülatörün penceresi yok, düğme karede yine görülsün.
                                 kose = if (deneme || packageManager.hasSystemFeature(PackageManager.FEATURE_PICTURE_IN_PICTURE)) ::koseyeAl else null,
-                                rehber = { ekran = Ekran.REHBER },
+                                rehber = { uzaktanDurus = null; ekran = Ekran.REHBER },
                                 gorunum = { ekran = Ekran.GORUNUM },
                                 ayarlar = { ekran = Ekran.AYARLAR },
                             )

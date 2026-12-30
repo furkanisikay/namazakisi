@@ -72,6 +72,7 @@
     <string name="namaz_modu_ac_aciklama">Включете режим „Намаз“ на телефона</string>
     <string name="namaz_modu_kapatin">Изключете режим „Намаз“</string>
     <string name="namaz_modu_acin">Включете режим „Намаз“</string>
+    <string name="birlikte_kilalim">Да се молим заедно</string>
     <string name="namaz_modu_acik_bitis">Вкл., до %1$s</string>
     <!-- Kıble (ui/KibleEkrani). kible_sensor_yok kare hattı sözleşmesidir ("sensörü bulunmuyor"): Türkçesi değişmez. -->
     <string name="kible_olculuyor">Определя се посоката…</string>

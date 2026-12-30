@@ -72,6 +72,7 @@
     <string name="namaz_modu_ac_aciklama">ჩართეთ ლოცვის რეჟიმი ტელეფონზე</string>
     <string name="namaz_modu_kapatin">ლოცვის რეჟიმის გამორთვა</string>
     <string name="namaz_modu_acin">ლოცვის რეჟიმის ჩართვა</string>
+    <string name="birlikte_kilalim">ვილოცოთ ერთად</string>
     <string name="namaz_modu_acik_bitis">ჩართულია, სრულდება %1$s</string>
     <!-- Kıble (ui/KibleEkrani). kible_sensor_yok kare hattı sözleşmesidir ("sensörü bulunmuyor"): Türkçesi değişmez. -->
     <string name="kible_olculuyor">მიმართულება განისაზღვრება…</string>

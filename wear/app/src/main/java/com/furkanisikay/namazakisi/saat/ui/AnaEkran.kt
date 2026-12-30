@@ -43,6 +43,7 @@ import com.furkanisikay.namazakisi.saat.cekirdek.KalanSure
 import com.furkanisikay.namazakisi.saat.cekirdek.SaatPaleti
 import com.furkanisikay.namazakisi.saat.cekirdek.VakitHesabi
 import com.furkanisikay.namazakisi.saat.cekirdek.Yuk
+import com.furkanisikay.namazakisi.saat.cekirdek.saatDili
 
 /**
  * Ana ekran (yeniden tasarım W1): ilk öğe TAM EKRAN vakit yayı + sayaç; aşağı kaydırınca
@@ -75,6 +76,8 @@ fun AnaEkran(
     onNamazModu: () -> Unit = {},
     /** Camideyim cevabı (saat W3, fikir 5): "evet" | "hayir" | "camiDegil". */
     onCamiCevap: (cevap: String, yerId: String) -> Unit = { _, _ -> },
+    /** Televizyonda "Birlikte kılalım" (dakika); yalnız eşleşik televizyon varken çizilir. */
+    onTvBirlikte: (Int) -> Unit = {},
     /** Telefona istek sürüyor (düğmeler kilitli, çift dokunuş olmasın). */
     istekSuruyor: Boolean = false,
     /**
@@ -220,6 +223,21 @@ fun AnaEkran(
                     // listesinin ALTINDA: kaydırınca ilk görülen şey günün vakitleri olsun.
                     // Açıkken (kapatma eylemi) listenin üstünde durur — açık modun izi görünür kalsın.
                     if (!namazModuAcik) item(key = "namaz_modu") { namazModu() }
+                    cami?.tv?.let { tv ->
+                        item(key = "tv_birlikte") {
+                            val birlikte = stringResource(R.string.birlikte_kilalim)
+                            val d = saatDili(dil)
+                            CamiSatiri(
+                                baslik = birlikte,
+                                alt = tv,
+                                dugmeler = TelefonKomutu.TV_DAKIKALARI.map { dk ->
+                                    val sure = yerelRakam("$dk${d.birimAyirici}${d.birimDk}")
+                                    Triple(sure, "$birlikte, $sure") { onTvBirlikte(dk) }
+                                },
+                                kilitli = istekSuruyor,
+                            )
+                        }
+                    }
                     if (yuk != null) {
                         item(key = "konum") { BilgiMetni(yuk.konumAdi, Modifier.padding(top = 6.dp)) }
                     }

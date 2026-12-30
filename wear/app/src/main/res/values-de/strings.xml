@@ -72,6 +72,7 @@
     <string name="namaz_modu_ac_aciklama">Gebetsmodus auf dem Telefon einschalten</string>
     <string name="namaz_modu_kapatin">Gebetsmodus ausschalten</string>
     <string name="namaz_modu_acin">Gebetsmodus einschalten</string>
+    <string name="birlikte_kilalim">Gemeinsam beten</string>
     <string name="namaz_modu_acik_bitis">An, bis %1$s</string>
     <!-- Kıble (ui/KibleEkrani). kible_sensor_yok kare hattı sözleşmesidir ("sensörü bulunmuyor"): Türkçesi değişmez. -->
     <string name="kible_olculuyor">Richtung wird ermittelt…</string>

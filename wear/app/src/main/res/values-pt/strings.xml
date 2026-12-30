@@ -72,6 +72,7 @@
     <string name="namaz_modu_ac_aciklama">Ativar o Modo oração no telemóvel</string>
     <string name="namaz_modu_kapatin">Desativar o Modo oração</string>
     <string name="namaz_modu_acin">Ativar o Modo oração</string>
+    <string name="birlikte_kilalim">Rezemos juntos</string>
     <string name="namaz_modu_acik_bitis">Ativado, termina às %1$s</string>
     <!-- Kıble (ui/KibleEkrani). kible_sensor_yok kare hattı sözleşmesidir ("sensörü bulunmuyor"): Türkçesi değişmez. -->
     <string name="kible_olculuyor">A calcular a direção…</string>

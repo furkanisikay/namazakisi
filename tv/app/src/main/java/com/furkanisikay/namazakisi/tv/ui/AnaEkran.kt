@@ -65,7 +65,7 @@ import kotlinx.coroutines.delay
 
 /** Menüdeki yollar; [kose] null ise televizyon köşe penceresini desteklemez, düğme çizilmez. */
 class AnaEkranYollari(
-    val birlikte: (Vakit, bitisMs: Long) -> Unit,
+    val birlikte: (PanoDurumu) -> Unit,
     val kose: (() -> Unit)?,
     val rehber: () -> Unit,
     val gorunum: () -> Unit,
@@ -373,7 +373,7 @@ private fun VakitGirdiYazisi(an: An.VakitGirdi, p: PanoAni, g: PanoGirdisi, yoll
             Row(Modifier.belir(1000), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
                 SahneDugmesi(stringResource(R.string.birlikte_kilalim), R.drawable.ic_birlikte, {
                     g.ayar.kapatilanMs = an.girisMs
-                    yollar.birlikte(an.vakit, p.durum.siradakiMs)
+                    yollar.birlikte(p.durum)
                 }, Modifier.focusRequester(odak), ana = true)
                 SahneDugmesi(stringResource(R.string.tamam), R.drawable.ic_tamam, { g.ayar.kapatilanMs = an.girisMs })
             }
@@ -445,7 +445,7 @@ private fun Menu(yollar: AnaEkranYollari, durum: PanoDurumu, odak: FocusRequeste
     val aktif = durum.aktif
     val dugmeler = buildList {
         // Güneş doğduktan sonra öğleye dek kılınacak vakit namazı yoktur.
-        if (aktif != Vakit.GUNES) add(Triple(stringResource(R.string.birlikte_kilalim), R.drawable.ic_birlikte) { yollar.birlikte(aktif, durum.siradakiMs) })
+        if (aktif != Vakit.GUNES) add(Triple(stringResource(R.string.birlikte_kilalim), R.drawable.ic_birlikte) { yollar.birlikte(durum) })
         yollar.kose?.let { add(Triple(stringResource(R.string.kosede_dursun), R.drawable.ic_kose, it)) }
         add(Triple(stringResource(R.string.rehber_baslik), R.drawable.ic_rehber, yollar.rehber))
         add(Triple(stringResource(R.string.gorunum), R.drawable.ic_gorunum, yollar.gorunum))

@@ -72,6 +72,7 @@
     <string name="namaz_modu_ac_aciklama">Slå på Böneläge på telefonen</string>
     <string name="namaz_modu_kapatin">Stäng av Böneläge</string>
     <string name="namaz_modu_acin">Slå på Böneläge</string>
+    <string name="birlikte_kilalim">Be tillsammans</string>
     <string name="namaz_modu_acik_bitis">På, slutar %1$s</string>
     <!-- Kıble (ui/KibleEkrani). kible_sensor_yok kare hattı sözleşmesidir ("sensörü bulunmuyor"): Türkçesi değişmez. -->
     <string name="kible_olculuyor">Hittar riktningen…</string>

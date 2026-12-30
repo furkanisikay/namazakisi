@@ -72,6 +72,7 @@
     <string name="namaz_modu_ac_aciklama">Sinni telefoonal Salat caala faka</string>
     <string name="namaz_modu_kapatin">Salat caala alifa</string>
     <string name="namaz_modu_acin">Salat caala faka</string>
+    <string name="birlikte_kilalim">Ittaluk salatnay</string>
     <string name="namaz_modu_acik_bitis">Faka, %1$s gexa</string>
     <!-- Kıble (ui/KibleEkrani). kible_sensor_yok kare hattı sözleşmesidir ("sensörü bulunmuyor"): Türkçesi değişmez. -->
     <string name="kible_olculuyor">Gita geyimta…</string>

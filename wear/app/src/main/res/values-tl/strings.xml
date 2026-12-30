@@ -72,6 +72,7 @@
     <string name="namaz_modu_ac_aciklama">I-on ang Mode ng dasal sa telepono</string>
     <string name="namaz_modu_kapatin">I-off ang Mode ng dasal</string>
     <string name="namaz_modu_acin">I-on ang Mode ng dasal</string>
+    <string name="birlikte_kilalim">Sabay tayong magdasal</string>
     <string name="namaz_modu_acik_bitis">Naka-on, matatapos %1$s</string>
     <!-- Kıble (ui/KibleEkrani). kible_sensor_yok kare hattı sözleşmesidir ("sensörü bulunmuyor"): Türkçesi değişmez. -->
     <string name="kible_olculuyor">Hinahanap ang direksyon…</string>

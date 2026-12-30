@@ -76,13 +76,20 @@ private val KOYU = Color(0xFF1E1913)
  * Yön her dilde soldan sağa: figürün sağı ve solu değişmesin diye resim aynalanmaz.
  */
 @Composable
-fun RehberEkrani(ayar: PanoAyarlari, onGeri: () -> Unit) {
+fun RehberEkrani(ayar: PanoAyarlari, uzaktan: Int?, onGeri: () -> Unit) {
     BackHandler(onBack = onGeri)
-    var sira by remember { mutableIntStateOf(0) }
+    var sira by remember { mutableIntStateOf(uzaktan ?: 0) }
     var oynuyor by remember { mutableStateOf(false) }
     var seritte by remember { mutableStateOf(false) }
     val odaklar = remember { DURUSLAR.map { FocusRequester() } }
-    IlkOdak(odaklar[0])
+    IlkOdak(remember { odaklar[sira] })
+    // Telefon ilerledikçe büyük resim onu izler; kumandayla da gezilebilir.
+    LaunchedEffect(uzaktan) {
+        if (uzaktan == null) return@LaunchedEffect
+        oynuyor = false
+        sira = uzaktan
+        odaklar[uzaktan].dene()
+    }
     LaunchedEffect(oynuyor) {
         while (oynuyor) {
             delay(DURUS_MS)

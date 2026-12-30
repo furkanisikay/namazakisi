@@ -72,6 +72,7 @@
     <string name="namaz_modu_ac_aciklama">Bật Chế độ Salah trên điện thoại</string>
     <string name="namaz_modu_kapatin">Tắt Chế độ Salah</string>
     <string name="namaz_modu_acin">Bật Chế độ Salah</string>
+    <string name="birlikte_kilalim">Cùng nhau lễ nguyện</string>
     <string name="namaz_modu_acik_bitis">Bật, kết thúc %1$s</string>
     <!-- Kıble (ui/KibleEkrani). kible_sensor_yok kare hattı sözleşmesidir ("sensörü bulunmuyor"): Türkçesi değişmez. -->
     <string name="kible_olculuyor">Đang tìm hướng…</string>

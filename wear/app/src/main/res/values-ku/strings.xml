@@ -72,6 +72,7 @@
     <string name="namaz_modu_ac_aciklama">Moda nimêjê li ser telefona xwe vekin</string>
     <string name="namaz_modu_kapatin">Moda nimêjê bigirin</string>
     <string name="namaz_modu_acin">Moda nimêjê vekin</string>
+    <string name="birlikte_kilalim">Em bi hev re nimêj bikin</string>
     <string name="namaz_modu_acik_bitis">Vekirî, di %1$s de diqede</string>
     <!-- Kıble (ui/KibleEkrani). kible_sensor_yok kare hattı sözleşmesidir ("sensörü bulunmuyor"): Türkçesi değişmez. -->
     <string name="kible_olculuyor">Alî tê dîtin…</string>

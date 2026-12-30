@@ -17,10 +17,13 @@ import kotlinx.coroutines.withTimeoutOrNull
 object TelefonIstemcisi {
     private const val ZAMAN_ASIMI_MS = 8_000L
 
-    suspend fun gonder(context: Context, yol: String, govde: String): TelefonKomutu.Sonuc {
+    /** Televizyon isteğinde telefon önce uygulamayı uyandırır, sonra televizyonu arar. */
+    const val TV_ZAMAN_ASIMI_MS = 20_000L
+
+    suspend fun gonder(context: Context, yol: String, govde: String, zamanAsimiMs: Long = ZAMAN_ASIMI_MS): TelefonKomutu.Sonuc {
         val app = context.applicationContext
         return try {
-            withTimeoutOrNull(ZAMAN_ASIMI_MS) {
+            withTimeoutOrNull(zamanAsimiMs) {
                 val dugumler = Wearable.getNodeClient(app).connectedNodes.await()
                 val hedef = dugumler.firstOrNull { it.isNearby } ?: dugumler.firstOrNull()
                     ?: return@withTimeoutOrNull TelefonKomutu.Sonuc(TelefonKomutu.ULASILAMADI)

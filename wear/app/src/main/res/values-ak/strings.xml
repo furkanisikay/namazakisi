@@ -72,6 +72,7 @@
     <string name="namaz_modu_ac_aciklama">Bue Nyamefrɛ tebea wɔ wo fon so</string>
     <string name="namaz_modu_kapatin">Dum Nyamefrɛ tebea</string>
     <string name="namaz_modu_acin">Bue Nyamefrɛ tebea</string>
+    <string name="birlikte_kilalim">Momma yɛmmɔ mpae bom</string>
     <string name="namaz_modu_acik_bitis">Abue, ɛba awieɛ %1$s</string>
     <!-- Kıble (ui/KibleEkrani). kible_sensor_yok kare hattı sözleşmesidir ("sensörü bulunmuyor"): Türkçesi değişmez. -->
     <string name="kible_olculuyor">Ɛrehwehwɛ fam no…</string>

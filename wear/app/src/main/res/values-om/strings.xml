@@ -72,6 +72,7 @@
     <string name="namaz_modu_ac_aciklama">Bilbila keessan irratti Haala salaataa banaa</string>
     <string name="namaz_modu_kapatin">Haala salaataa cufaa</string>
     <string name="namaz_modu_acin">Haala salaataa banaa</string>
+    <string name="birlikte_kilalim">Waliin haa salaannu</string>
     <string name="namaz_modu_acik_bitis">Banaa, %1$s xumurama</string>
     <!-- Kıble (ui/KibleEkrani). kible_sensor_yok kare hattı sözleşmesidir ("sensörü bulunmuyor"): Türkçesi değişmez. -->
     <string name="kible_olculuyor">Kallattiin barbaadamaa jira…</string>

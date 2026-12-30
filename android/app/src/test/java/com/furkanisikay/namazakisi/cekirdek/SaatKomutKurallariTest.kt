@@ -52,8 +52,18 @@ class SaatKomutKurallariTest {
             SaatKomutKurallari.CamideBilgisi(c.getString("yerId"), c.getString("ad"), c.getLong("bitisMs")),
             null,
             d.getLong("modBitisMs"),
+            d.getString("tv"),
         )
         assertTrue(uretilen, ayni(JSONObject(uretilen), d))
+    }
+
+    @Test
+    fun televizyondaBirlikteYalnizUcSureyiKabulEder() {
+        val o = fikstur.getJSONObject("tvBirlikte")
+        assertEquals(o.getString("yol"), SaatKomutKurallari.TV_BIRLIKTE_YOLU)
+        assertEquals(o.getInt("dk"), SaatKomutKurallari.tvBirlikteDk(o.getJSONObject("istek").toString()))
+        assertNull(SaatKomutKurallari.tvBirlikteDk("""{"dk":90}"""))
+        assertNull(SaatKomutKurallari.tvBirlikteDk("bozuk"))
     }
 
     @Test

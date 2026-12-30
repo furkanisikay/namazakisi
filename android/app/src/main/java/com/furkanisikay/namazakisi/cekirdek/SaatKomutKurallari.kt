@@ -19,6 +19,7 @@ object SaatKomutKurallari {
     const val CAMI_CEVAP_YOLU = "/namazakisi/cami/cevap"
     const val UYANDIRMA_KAPANDI_YOLU = "/namazakisi/uyandirma/kapandi"
     const val CAMI_DURUM_YOLU = "/namazakisi/camidurum"
+    const val TV_BIRLIKTE_YOLU = "/namazakisi/tv/birlikte"
 
     /**
      * Telefon → saat (TEK YÖNLÜ mesaj, saat W3 / inceleme bulgusu 7): telefondaki uyandırma
@@ -36,6 +37,9 @@ object SaatKomutKurallari {
 
     private val TARIH = Regex("""^\d{4}-\d{2}-\d{2}$""")
     private val VAKITLER = setOf("imsak", "ogle", "ikindi", "aksam", "yatsi")
+
+    /** `{"dk":5|10|15}`: televizyondaki seçeneklerle aynı. */
+    fun tvBirlikteDk(json: String?): Int? = nesne(json)?.optInt("dk")?.takeIf { it == 5 || it == 10 || it == 15 }
 
     data class ModIstegi(val ac: Boolean, val tur: String, val bitisMs: Long)
 
@@ -155,9 +159,12 @@ object SaatKomutKurallari {
         return cikis
     }
 
-    /** Cevap gövdesi: `{"sonuc":…}` (+ açıldıysa `bitisMs`). */
-    fun cevap(sonuc: String, bitisMs: Long? = null): String =
-        JSONObject().put("sonuc", sonuc).apply { if (bitisMs != null) put("bitisMs", bitisMs) }.toString()
+    /** Cevap gövdesi: `{"sonuc":…}` (+ açıldıysa `bitisMs`, televizyonda saatte yazılacak `metin`). */
+    fun cevap(sonuc: String, bitisMs: Long? = null, metin: String? = null): String =
+        JSONObject().put("sonuc", sonuc).apply {
+            if (bitisMs != null) put("bitisMs", bitisMs)
+            if (metin != null) put("metin", metin)
+        }.toString()
 
     data class CamideBilgisi(val yerId: String, val ad: String, val bitisMs: Long)
     data class SoruBilgisi(val yerId: String, val ad: String, val bitisMs: Long)
@@ -167,11 +174,12 @@ object SaatKomutKurallari {
      * değişimde "yeni" olmasın). Yalnız GÖSTERİM içindir; saat kopya tutmaz, komut yollar.
      * Alanlar yoksa `null` yazılır (anahtar kümesi sabit).
      */
-    fun durumJson(camide: CamideBilgisi?, soru: SoruBilgisi?, modBitisMs: Long?): String =
+    fun durumJson(camide: CamideBilgisi?, soru: SoruBilgisi?, modBitisMs: Long?, tvAdi: String? = null): String =
         JSONObject()
             .put("camide", camide?.let { JSONObject().put("yerId", it.yerId).put("ad", it.ad).put("bitisMs", it.bitisMs) } ?: JSONObject.NULL)
             .put("soru", soru?.let { JSONObject().put("yerId", it.yerId).put("ad", it.ad).put("bitisMs", it.bitisMs) } ?: JSONObject.NULL)
             .put("modBitisMs", modBitisMs ?: JSONObject.NULL)
+            .put("tv", tvAdi ?: JSONObject.NULL)
             .toString()
 
     private fun nesne(json: String?): JSONObject? = try {

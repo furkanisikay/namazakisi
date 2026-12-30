@@ -33,6 +33,7 @@ import com.furkanisikay.namazakisi.saat.cekirdek.TelefonKomutu
 import com.furkanisikay.namazakisi.saat.cekirdek.AnonsKarari
 import com.furkanisikay.namazakisi.saat.hatirlatma.SaatAnonsu
 import com.furkanisikay.namazakisi.saat.cekirdek.VakitHesabi
+import com.furkanisikay.namazakisi.saat.cekirdek.saatDili
 import com.furkanisikay.namazakisi.saat.hatirlatma.Hatirlatici
 import com.furkanisikay.namazakisi.saat.hatirlatma.MuhafizBildirimci
 import com.furkanisikay.namazakisi.saat.veri.Senkron
@@ -234,6 +235,21 @@ class AnaAktivite : ComponentActivity() {
                                     s.sonuc == "acildi" || s.sonuc == "kapandi",
                                     TelefonKomutu.modMetni(s.sonuc, s.bitisMs?.let { VakitHesabi.saat(it) }, dil),
                                 )
+                            }
+                        }
+                    },
+                    onTvBirlikte = { dk ->
+                        if (!istekSuruyor) {
+                            istekSuruyor = true
+                            kapsam.launch {
+                                val s = TelefonIstemcisi.gonder(
+                                    this@AnaAktivite,
+                                    TelefonKomutu.TV_BIRLIKTE_YOLU,
+                                    TelefonKomutu.tvBirlikte(dk),
+                                    TelefonIstemcisi.TV_ZAMAN_ASIMI_MS,
+                                )
+                                istekSuruyor = false
+                                TelefondaAc.onay(this@AnaAktivite, s.sonuc == "tamam", s.metin ?: saatDili(dil).telefonaUlasilamadi)
                             }
                         }
                     },

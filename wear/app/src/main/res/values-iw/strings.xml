@@ -72,6 +72,7 @@
     <string name="namaz_modu_ac_aciklama">הפעלת מצב תפילה בטלפון</string>
     <string name="namaz_modu_kapatin">כיבוי מצב תפילה</string>
     <string name="namaz_modu_acin">הפעלת מצב תפילה</string>
+    <string name="birlikte_kilalim">נתפלל יחד</string>
     <string name="namaz_modu_acik_bitis">פעיל, מסתיים ב-%1$s</string>
     <!-- Kıble (ui/KibleEkrani). kible_sensor_yok kare hattı sözleşmesidir ("sensörü bulunmuyor"): Türkçesi değişmez. -->
     <string name="kible_olculuyor">מאתר את הכיוון…</string>

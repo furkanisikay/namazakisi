@@ -72,6 +72,7 @@
     <string name="namaz_modu_ac_aciklama">ߛߊߟߌ ߗߏߜߏ ߘߊߦߟߍ߬ ߊߟߎ߫ ߟߊ߫ ߕߋߟߋߝߐߣߌ ߞߊ߲</string>
     <string name="namaz_modu_kapatin">ߛߊߟߌ ߗߏߜߏ ߘߊߕߎߜߎ</string>
     <string name="namaz_modu_acin">ߛߊߟߌ ߗߏߜߏ ߘߊߦߟߍ߬</string>
+    <string name="birlikte_kilalim">ߊ߬ߟߎ߫ ߦߋ߫ ߊ߲ ߧߋ߫ ߛߊߟߌ߫ ߢߐ߲߰ ߝߍ߬</string>
     <string name="namaz_modu_acik_bitis">ߊ߬ ߘߊߦߍߟߍߣߍ߲߸ ߊ߬ ߓߍ߫ ߓߊ߲߫ %1$s</string>
     <!-- Kıble (ui/KibleEkrani). kible_sensor_yok kare hattı sözleşmesidir ("sensörü bulunmuyor"): Türkçesi değişmez. -->
     <string name="kible_olculuyor">ߢߊߛߌ߲߫ ߓߍ߫ ߢߌߣߌ…</string>

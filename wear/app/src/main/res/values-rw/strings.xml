@@ -72,6 +72,7 @@
     <string name="namaz_modu_ac_aciklama">Gufungura Uburyo bw’iswala kuri telefoni yanyu</string>
     <string name="namaz_modu_kapatin">Gufunga Uburyo bw’iswala</string>
     <string name="namaz_modu_acin">Gufungura Uburyo bw’iswala</string>
+    <string name="birlikte_kilalim">Dusali hamwe</string>
     <string name="namaz_modu_acik_bitis">Burafunguye, burangira %1$s</string>
     <!-- Kıble (ui/KibleEkrani). kible_sensor_yok kare hattı sözleşmesidir ("sensörü bulunmuyor"): Türkçesi değişmez. -->
     <string name="kible_olculuyor">Icyerekezo kiri gushakishwa…</string>

@@ -72,6 +72,7 @@
     <string name="namaz_modu_ac_aciklama">Uključite Režim namaza na telefonu</string>
     <string name="namaz_modu_kapatin">Isključite Režim namaza</string>
     <string name="namaz_modu_acin">Uključite Režim namaza</string>
+    <string name="birlikte_kilalim">Klanjajmo zajedno</string>
     <string name="namaz_modu_acik_bitis">Uključen, do %1$s</string>
     <!-- Kıble (ui/KibleEkrani). kible_sensor_yok kare hattı sözleşmesidir ("sensörü bulunmuyor"): Türkçesi değişmez. -->
     <string name="kible_olculuyor">Određivanje smjera…</string>

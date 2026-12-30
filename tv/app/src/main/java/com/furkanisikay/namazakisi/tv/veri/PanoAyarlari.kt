@@ -5,6 +5,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import org.json.JSONObject
 
 enum class Gorunum { GOK, DUNYA, AYET, SADE }
 
@@ -48,6 +49,14 @@ class PanoAyarlari(context: Context) {
     var izinSoruldu: Boolean
         get() = p.getBoolean("izin_soruldu", false)
         set(v) = p.edit().putBoolean("izin_soruldu", v).apply()
+
+    /** Birlikte kılınan vakit. Kimin kıldığı yazılmaz; bağlı telefonlar kendi sahibine sorar. */
+    fun birlikteYaz(gun: String, vakit: String, ms: Long) =
+        p.edit().putString("birlikte", JSONObject().put("gun", gun).put("vakit", vakit).put("ms", ms).toString()).apply()
+
+    /** Son üç saatte birlikte kılınan vakit; daha eskisi artık sorulmaz. */
+    fun sonBirlikte(simdiMs: Long): JSONObject? = p.getString("birlikte", null)
+        ?.let { JSONObject(it) }?.takeIf { simdiMs - it.getLong("ms") in 0..3 * 3_600_000L }
 
     private inline fun <reified T : Enum<T>> enumOku(anahtar: String, yoksa: T): T =
         enumValues<T>().firstOrNull { it.name == p.getString(anahtar, null) } ?: yoksa

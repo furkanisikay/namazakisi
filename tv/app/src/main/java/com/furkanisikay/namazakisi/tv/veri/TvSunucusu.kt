@@ -10,7 +10,9 @@ import android.util.Log
 import com.furkanisikay.namazakisi.tv.cekirdek.AgProtokolu
 import com.furkanisikay.namazakisi.tv.cekirdek.AliciMantigi
 import com.furkanisikay.namazakisi.tv.cekirdek.HizSiniri
+import com.furkanisikay.namazakisi.tv.cekirdek.TvKomut
 import com.furkanisikay.namazakisi.tv.cekirdek.Yanit
+import org.json.JSONObject
 import java.io.ByteArrayOutputStream
 import java.net.Inet4Address
 import java.net.InetSocketAddress
@@ -35,9 +37,19 @@ class TvSunucusu(context: Context, val depo: UyeDeposu) {
     private val baglam = context.applicationContext
     private val ana = Handler(Looper.getMainLooper())
     private val rastgele = SecureRandom()
-    val mantik = AliciMantigi(depo.tvKimlik, { depo.tvAdi() }, depo, { System.currentTimeMillis() }) { n ->
-        ByteArray(n).also { rastgele.nextBytes(it) }
-    }
+
+    /** Telefonun istediği işi ekrana verir (iş parçacığı sunucununki); null = şu an yapılamıyor. */
+    @Volatile var komut: ((TvKomut) -> JSONObject?)? = null
+
+    /** Az önce birlikte kılınan vakit. */
+    @Volatile var sonBirlikte: (() -> JSONObject?)? = null
+
+    val mantik = AliciMantigi(
+        depo.tvKimlik, { depo.tvAdi() }, depo, { System.currentTimeMillis() },
+        { n -> ByteArray(n).also { rastgele.nextBytes(it) } },
+        komutIsle = { komut?.invoke(it) },
+        sonBirlikte = { sonBirlikte?.invoke() },
+    )
     private val hiz = HizSiniri { System.currentTimeMillis() }
     // Boşta kalan iş parçacığı ölür: etkinlik her kurulduğunda yeni havuz açılıyor.
     private val islem = ThreadPoolExecutor(3, 3, 30, TimeUnit.SECONDS, LinkedBlockingQueue()).apply { allowCoreThreadTimeOut(true) }

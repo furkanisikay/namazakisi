@@ -495,6 +495,22 @@ describe('D-08: saat yoksa kurma, birleştir, aciliyet', () => {
     });
 });
 
+it('saate televizyonun adı durumdan ÖNCE yazılır; televizyon yoksa null', async () => {
+    const sira: unknown[] = [];
+    const { CihazAgiDeposu } = require('../../../data/local/CihazAgiDeposu');
+    const liste = jest.spyOn(CihazAgiDeposu, 'liste').mockResolvedValue([{ tur: 'tv', aliciAdi: 'Salon TV', durum: 'tamam' }]);
+    (NativeModules as Record<string, unknown>).WearSenkron = {
+        ...modul,
+        tvAdiYaz: async (ad: string | null) => sira.push(ad),
+        camiDurumunuTazele: async () => sira.push('durum'),
+    };
+    konumKur();
+    await servis.gonder();
+    liste.mockResolvedValue([{ tur: 'tv', aliciAdi: 'Salon TV', durum: 'reddedildi' }]);
+    await servis.gonder();
+    expect(sira).toEqual(['Salon TV', 'durum', null, 'durum']);
+});
+
 describe('bekleyenleriIsle', () => {
     it('ortak "Kıldım" kuyruğuna DEVREDER (saat, widget, kutu tek kuyruk — #275/#276)', async () => {
         await servis.bekleyenleriIsle();

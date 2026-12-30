@@ -73,6 +73,7 @@
     <string name="namaz_modu_ac_aciklama">دۆخی نوێژ لەسەر مۆبایلەکەتان چالاک بکەن</string>
     <string name="namaz_modu_kapatin">دۆخی نوێژ بکوژێننەوە</string>
     <string name="namaz_modu_acin">دۆخی نوێژ چالاک بکەن</string>
+    <string name="birlikte_kilalim">با پێکەوە نوێژ بکەین</string>
     <string name="namaz_modu_acik_bitis">چالاکە، کۆتایی %1$s</string>
     <!-- Kıble (ui/KibleEkrani). kible_sensor_yok kare hattı sözleşmesidir ("sensörü bulunmuyor"): Türkçesi değişmez. -->
     <string name="kible_olculuyor">ئاراستە دەدۆزرێتەوە…</string>

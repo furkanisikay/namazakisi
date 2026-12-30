@@ -72,6 +72,7 @@
     <string name="namaz_modu_ac_aciklama">Attivare la modalità preghiera sul telefono</string>
     <string name="namaz_modu_kapatin">Disattivare la modalità preghiera</string>
     <string name="namaz_modu_acin">Attivare la modalità preghiera</string>
+    <string name="birlikte_kilalim">Preghiamo insieme</string>
     <string name="namaz_modu_acik_bitis">Attiva, fino alle %1$s</string>
     <!-- Kıble (ui/KibleEkrani). kible_sensor_yok kare hattı sözleşmesidir ("sensörü bulunmuyor"): Türkçesi değişmez. -->
     <string name="kible_olculuyor">Ricerca della direzione…</string>

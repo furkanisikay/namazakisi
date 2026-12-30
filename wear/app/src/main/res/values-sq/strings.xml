@@ -72,6 +72,7 @@
     <string name="namaz_modu_ac_aciklama">Aktivizoni Modalitetin e namazit në telefon</string>
     <string name="namaz_modu_kapatin">Çaktivizoni Modalitetin e namazit</string>
     <string name="namaz_modu_acin">Aktivizoni Modalitetin e namazit</string>
+    <string name="birlikte_kilalim">Të falemi bashkë</string>
     <string name="namaz_modu_acik_bitis">Aktiv, deri %1$s</string>
     <!-- Kıble (ui/KibleEkrani). kible_sensor_yok kare hattı sözleşmesidir ("sensörü bulunmuyor"): Türkçesi değişmez. -->
     <string name="kible_olculuyor">Po gjendet drejtimi…</string>

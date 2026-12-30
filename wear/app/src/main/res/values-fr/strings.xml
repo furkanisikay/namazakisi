@@ -72,6 +72,7 @@
     <string name="namaz_modu_ac_aciklama">Activer le mode prière sur votre téléphone</string>
     <string name="namaz_modu_kapatin">Désactiver le mode prière</string>
     <string name="namaz_modu_acin">Activer le mode prière</string>
+    <string name="birlikte_kilalim">Prions ensemble</string>
     <string name="namaz_modu_acik_bitis">Activé, fin à %1$s</string>
     <!-- Kıble (ui/KibleEkrani). kible_sensor_yok kare hattı sözleşmesidir ("sensörü bulunmuyor"): Türkçesi değişmez. -->
     <string name="kible_olculuyor">Recherche de la direction…</string>

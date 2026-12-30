@@ -73,6 +73,7 @@
     <string name="namaz_modu_ac_aciklama">Hidupkan mod Solat di telefon anda</string>
     <string name="namaz_modu_kapatin">Matikan mod Solat</string>
     <string name="namaz_modu_acin">Hidupkan mod Solat</string>
+    <string name="birlikte_kilalim">Mari solat bersama</string>
     <string name="namaz_modu_acik_bitis">Hidup, tamat %1$s</string>
     <!-- Kıble (ui/KibleEkrani). kible_sensor_yok kare hattı sözleşmesidir ("sensörü bulunmuyor"): Türkçesi değişmez. -->
     <string name="kible_olculuyor">Mencari arah…</string>

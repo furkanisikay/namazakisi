@@ -193,6 +193,12 @@ export const cihaz: Sozluk['cihaz'] = {
     vazgecin: 'បោះបង់',
     tamam: 'បានបន្ថែម{ad}។ ឥឡូវទូរទស្សន៍បង្ហាញពេលសឡាតសម្រាប់{konum}។',
     tvVarsayilan: 'ទូរទស្សន៍',
+    birlikte: {
+      baslat: 'សូមសឡាត់ជាមួយគ្នា',
+      soru: 'អ្នកបានសឡាត{vakit}ហើយឬ?',
+      soruAlt: 'អ្នកអាចសម្គាល់វាដោយប៉ះតែម្ដង។',
+      namaz: { imsak: 'ស៊ូពុស', ogle: 'ហ្ស៊ូហូរ', ikindi: 'អាសើរ', aksam: 'ម៉ាហ្គ្រិប', yatsi: 'អ៊ីស្ហា' },
+    },
     kumandaylaEkleyin: 'ចុច «បន្ថែម» នៅលើទូរទស្សន៍ដោយតេឡេបញ្ជា…',
     gonderiliyor: 'កំពុងផ្ញើទៅទូរទស្សន៍…',
     hazir: 'រួចរាល់។ ស្កេនកូដ QR នៅលើអេក្រង់ទូរទស្សន៍។',
