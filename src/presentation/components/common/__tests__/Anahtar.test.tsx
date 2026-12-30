@@ -5,7 +5,7 @@
 // Platform MODULUNU mock'lama: RN ic parcalari (safe-area/css-interop) bozulur
 // (AGENTS.md'de kayitli). Yalniz `OS` ozelligi test basina degistirilir.
 import React from 'react';
-import { Platform, Switch } from 'react-native';
+import { Platform, StyleSheet, Switch } from 'react-native';
 import { render } from '@testing-library/react-native';
 import { Anahtar, iosIzRengi, IOS_RENKLI_ZEMIN_IZI } from '../Anahtar';
 
@@ -37,6 +37,7 @@ describe('Anahtar', () => {
     expect(props.thumbColor).toBeUndefined();
     expect(props.trackColor).toEqual({ false: '#E0E0E0', true: '#4CAF50' });
     expect(props.ios_backgroundColor).toBe('#E0E0E0');
+    expect(StyleSheet.flatten(props.style).alignSelf).toBe('auto');
   });
 
   it('Android: props birebir aynen gecer', () => {

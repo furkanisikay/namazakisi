@@ -91,16 +91,17 @@ const sahneBul = (arka: ArkaPlan) => SAHNELER.find((x) => x.resim === arka);
 
 interface Secim {
   arka: ArkaPlan;
-  arapca: boolean;
+  /** Eski sürüm her seçimde `arapca: false` de yazıyordu; o kayıt kişinin tercihi sayılmasın diye adı ayrıdır. */
+  arapcali: boolean;
   logo: boolean;
 }
-const VARSAYILAN_SECIM: Secim = { arka: 'aksam', arapca: true, logo: true };
+const VARSAYILAN_SECIM: Secim = { arka: 'aksam', arapcali: true, logo: true };
 
 /** Bozuk ya da eksik kayıt varsayılanla tamamlanır; fotoğraf saklanmadığı için arka plan olarak geri gelmez. */
 export function secimNormalize(ham: unknown): Secim {
   const k = (ham && typeof ham === 'object' ? ham : {}) as Partial<Record<keyof Secim, unknown>>;
   const arka = [...ZEMINLER, ...SAHNELER.map((x) => x.resim)].find((a) => a === k.arka);
-  return { arka: arka ?? VARSAYILAN_SECIM.arka, arapca: k.arapca !== false, logo: k.logo !== false };
+  return { arka: arka ?? VARSAYILAN_SECIM.arka, arapcali: k.arapcali !== false, logo: k.logo !== false };
 }
 
 const anAdi = (an: DuvarAni, s: Sozluk): string =>
@@ -206,7 +207,7 @@ export const AyetPaylasSayfasi: React.FC = () => {
     () => ({
       ...VARSAYILAN_DUVAR_AYARI,
       zemin: sahne ? 'yatsi' : (secim.arka as DuvarZemini),
-      arapca: secim.arapca,
+      arapca: secim.arapcali,
       paletRenk: renkler.birincil,
       foto: fotoAyari,
       yazi: { ...VARSAYILAN_DUVAR_AYARI.yazi, anaY: sahne ? null : HIKAYE_YAZI_MERKEZI },
@@ -378,7 +379,7 @@ export const AyetPaylasSayfasi: React.FC = () => {
 
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 12 }}>
           {cip(m.sayfa.logoGoster, secim.logo, (logo) => sec({ logo }), 'ayet-paylas-logo-anahtar')}
-          {ayet.meal && ayet.ar ? cip(s.rehber.sayfa.secim.arapca, secim.arapca, (arapca) => sec({ arapca }), 'ayet-paylas-arapca') : null}
+          {ayet.meal && ayet.ar ? cip(s.rehber.sayfa.secim.arapca, secim.arapcali, (arapcali) => sec({ arapcali }), 'ayet-paylas-arapca') : null}
           {sahne && SELAMLI.includes(sahne.an) ? cip(anDurumYazisi(sahne.an, dil), selamAcik, setSelam, 'ayet-paylas-selam') : null}
         </View>
         {arapcaDustu ? <NotSatiri testID="ayet-paylas-arapca-not" metin={m.sayfa.arapcaSigmiyor} style={{ marginTop: 8 }} /> : null}

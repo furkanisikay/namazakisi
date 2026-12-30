@@ -43,13 +43,13 @@ export const PaylasPaneli: React.FC<Props> = ({ ayet, ayar, foto, yaziTipleri, o
   const m = s.gununAyeti;
   const gorselRef = React.useRef<ViewInstance>(null);
   const [mesgul, setMesgul] = React.useState(false);
-  const [secim, setSecim] = React.useState({ logo: true, arapca: true });
+  const [secim, setSecim] = React.useState({ logo: true, arapcali: true });
 
   React.useEffect(() => {
     let iptal = false;
-    Depolama.oku<{ logo?: unknown; arapca?: unknown }>(DEPOLAMA_ANAHTARLARI.GUNUN_AYETI_PAYLASIM)
+    Depolama.oku<{ logo?: unknown; arapcali?: unknown }>(DEPOLAMA_ANAHTARLARI.GUNUN_AYETI_PAYLASIM)
       .then((k) => {
-        if (!iptal) setSecim({ logo: k?.logo !== false, arapca: k?.arapca !== false });
+        if (!iptal) setSecim({ logo: k?.logo !== false, arapcali: k?.arapcali !== false });
       })
       .catch(() => undefined);
     return () => {
@@ -66,7 +66,7 @@ export const PaylasPaneli: React.FC<Props> = ({ ayet, ayar, foto, yaziTipleri, o
   };
 
   // Yazı hikâyenin ortasında ve düzenleyicideki boydan bağımsızdır (küçük boy hikâyede okunmaz).
-  const hikayeAyari = React.useMemo<DuvarKagidiAyari>(() => ({ ...ayar, arapca: secim.arapca, yazi: { ...ayar.yazi, anaY: HIKAYE_YAZI_MERKEZI, olcek: 1, hiza: 'orta' } }), [ayar, secim.arapca]);
+  const hikayeAyari = React.useMemo<DuvarKagidiAyari>(() => ({ ...ayar, arapca: secim.arapcali, yazi: { ...ayar.yazi, anaY: HIKAYE_YAZI_MERKEZI, olcek: 1, hiza: 'orta' } }), [ayar, secim.arapcali]);
   const ortak = { ayar: hikayeAyari, ayet, foto, yaziTipleri, logo: secim.logo };
 
   const gorseliPaylas = async () => {
@@ -115,7 +115,7 @@ export const PaylasPaneli: React.FC<Props> = ({ ayet, ayar, foto, yaziTipleri, o
           <PanelDugmesi testID="gunun-ayeti-gorsel-paylas" genis ana ikon="image" metin={m.ekran.hikayede} mesgul={mesgul} onPress={() => void gorseliPaylas()} />
           <PanelDugmesi testID="gunun-ayeti-metin-paylas" genis ikon="align-left" metin={m.sayfa.metniPaylasin} onPress={metniPaylas} />
           <View>
-            {ayet.meal && ayet.ar ? anahtar('gunun-ayeti-paylas-arapca', s.rehber.sayfa.secim.arapca, secim.arapca, (arapca) => degistir({ arapca })) : null}
+            {ayet.meal && ayet.ar ? anahtar('gunun-ayeti-paylas-arapca', s.rehber.sayfa.secim.arapca, secim.arapcali, (arapcali) => degistir({ arapcali })) : null}
             {arapcaDustu ? <NotSatiri testID="gunun-ayeti-paylas-arapca-not" metin={m.sayfa.arapcaSigmiyor} /> : null}
             {anahtar('gunun-ayeti-logo', m.sayfa.logoGoster, secim.logo, (logo) => degistir({ logo }))}
           </View>

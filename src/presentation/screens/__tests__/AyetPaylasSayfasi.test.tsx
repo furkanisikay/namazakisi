@@ -199,8 +199,10 @@ describe('AyetPaylasSayfasi', () => {
     });
 
     it('secimNormalize: bozuk kayıt varsayılana, logo ve Arapça yalnız açıkça kapatılmışsa kapalı', () => {
-        expect(secimNormalize(null)).toEqual({ arka: 'aksam', arapca: true, logo: true });
-        expect(secimNormalize({ arka: 'foto', logo: false, arapca: false })).toEqual({ arka: 'aksam', arapca: false, logo: false });
+        // Eski sürümün kendiliğinden yazdığı `arapca: false` Arapçayı kapatmaz.
+        expect(secimNormalize({ arka: 'gece', arapca: false }).arapcali).toBe(true);
+        expect(secimNormalize(null)).toEqual({ arka: 'aksam', arapcali: true, logo: true });
+        expect(secimNormalize({ arka: 'foto', logo: false, arapcali: false })).toEqual({ arka: 'aksam', arapcali: false, logo: false });
     });
 
     it('İngilizcede Türkçe metin kalmaz', async () => {
