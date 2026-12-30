@@ -568,7 +568,9 @@ function withNamazSaat(config, secenekler) {
     const proje = mod.modResults;
     const { projectRoot, platformProjectRoot } = mod.modRequest;
     const projeAdi = IOSConfig.XcodeUtils.getProjectName(projectRoot);
-    const ikon = (mod.ios && mod.ios.icon) || mod.icon || './assets/icon.png';
+    const iosIkon = mod.ios && mod.ios.icon;
+    // ios.icon nesne biçiminde ({light,dark,tinted}) saat yalnız açık simgeyi kullanır.
+    const ikon = (iosIkon && typeof iosIkon === 'object' ? iosIkon.light : iosIkon) || mod.icon || './assets/icon.png';
     const { saatKaynaklari, widgetKaynaklari } = await saatDosyalariniYaz({
       projectRoot,
       platformKoku: platformProjectRoot,
