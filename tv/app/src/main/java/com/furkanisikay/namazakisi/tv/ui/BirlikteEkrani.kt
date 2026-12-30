@@ -20,6 +20,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -30,7 +31,9 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.platform.LocalLayoutDirection
@@ -57,7 +60,11 @@ import com.furkanisikay.namazakisi.tv.cekirdek.tvDili
 import kotlinx.coroutines.delay
 import java.time.ZoneId
 
-private enum class BirlikteAsamasi { SOR, SAY, HAYDI, NAMAZ, DUA }
+private const val TESBIH_SONU = 99
+private const val TESBIH_ARASI_MS = 1100L
+private val ONAY = setOf(Key.DirectionCenter, Key.Enter, Key.NumPadEnter)
+
+private enum class BirlikteAsamasi { SOR, SAY, HAYDI, NAMAZ, DUA, TESBIHAT }
 
 /**
  * "Birlikte kılalım": ev halkı için geri sayım. Süre ilerledikçe seccadeler sırayla serilir,
@@ -80,6 +87,11 @@ fun BirlikteEkrani(vakit: Vakit, vakitBitisMs: Long, sehir: String, istenenDk: I
     val sureler = Birlikte.sureler(simdi, vakitBitisMs)
     LaunchedEffect(sureler.isEmpty()) { if (sureler.isEmpty() && asama == BirlikteAsamasi.SOR) asama = BirlikteAsamasi.HAYDI }
 
+    // Namazdan sonra tesbihat: kendiliğinden ilerler, OK'a basan kendi sayar. Ses yok.
+    var tesbih by remember { mutableIntStateOf(0) }
+    var elle by remember { mutableStateOf(false) }
+    LaunchedEffect(tesbih == TESBIH_SONU) { if (tesbih == TESBIH_SONU) { delay(3000); onBitti() } }
+
     LaunchedEffect(asama) {
         if (asama != BirlikteAsamasi.SOR) kok.dene()
         when (asama) {
@@ -89,7 +101,10 @@ fun BirlikteEkrani(vakit: Vakit, vakitBitisMs: Long, sehir: String, istenenDk: I
             }
             BirlikteAsamasi.HAYDI -> { delay(3200); asama = BirlikteAsamasi.NAMAZ }
             BirlikteAsamasi.NAMAZ -> { delay(Birlikte.NAMAZ_MS); asama = BirlikteAsamasi.DUA }
-            BirlikteAsamasi.DUA -> { onKilindi(); delay(5000); onBitti() }
+            BirlikteAsamasi.DUA -> { onKilindi(); delay(5000); asama = BirlikteAsamasi.TESBIHAT }
+            BirlikteAsamasi.TESBIHAT -> {
+                while (tesbih < TESBIH_SONU && !elle) { delay(TESBIH_ARASI_MS); if (!elle) tesbih++ }
+            }
             BirlikteAsamasi.SOR -> Unit
         }
     }
@@ -101,7 +116,7 @@ fun BirlikteEkrani(vakit: Vakit, vakitBitisMs: Long, sehir: String, istenenDk: I
     }
     val serilme by animateFloatAsState(ilerleme, tween(if (hareketAzaltilmis()) 0 else 1000, easing = LinearEasing), label = "seccade")
     val karart by animateFloatAsState(
-        when (asama) { BirlikteAsamasi.NAMAZ -> .8f; BirlikteAsamasi.DUA -> .35f; else -> 0f }, tween(1400), label = "karart",
+        when (asama) { BirlikteAsamasi.NAMAZ -> .8f; BirlikteAsamasi.DUA -> .35f; BirlikteAsamasi.TESBIHAT -> .72f; else -> 0f }, tween(1400), label = "karart",
     )
     Box(
         Modifier
@@ -110,6 +125,12 @@ fun BirlikteEkrani(vakit: Vakit, vakitBitisMs: Long, sehir: String, istenenDk: I
                 // Namaz hâlinde herhangi bir tuş duaya geçer; geri tuşu ana ekrana döner.
                 if (asama == BirlikteAsamasi.NAMAZ && e.type == KeyEventType.KeyDown && e.nativeKeyEvent.keyCode != android.view.KeyEvent.KEYCODE_BACK) {
                     asama = BirlikteAsamasi.DUA
+                    true
+                } else if (asama == BirlikteAsamasi.TESBIHAT && e.key in ONAY) {
+                    if (e.type == KeyEventType.KeyDown && e.nativeKeyEvent.repeatCount == 0) {
+                        elle = true
+                        if (tesbih < TESBIH_SONU) tesbih++
+                    }
                     true
                 } else {
                     false
@@ -162,6 +183,7 @@ fun BirlikteEkrani(vakit: Vakit, vakitBitisMs: Long, sehir: String, istenenDk: I
                 BirlikteAsamasi.DUA -> SahneYazisi(
                     EvDurumu.kabulDuasi(dil), 65.sp, sol.padding(top = 95.dp).belir().widthIn(max = 560.dp), satir = 2,
                 )
+                BirlikteAsamasi.TESBIHAT -> Tesbihat(tesbih)
             }
         }
     }

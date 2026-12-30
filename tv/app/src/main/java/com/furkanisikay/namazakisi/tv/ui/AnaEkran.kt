@@ -4,11 +4,12 @@ import android.view.accessibility.AccessibilityManager
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.focusable
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -17,6 +18,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -27,12 +29,17 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.key.Key
@@ -41,13 +48,11 @@ import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
@@ -62,12 +67,16 @@ import com.furkanisikay.namazakisi.tv.cekirdek.PanoDurumu
 import com.furkanisikay.namazakisi.tv.cekirdek.Vakit
 import com.furkanisikay.namazakisi.tv.veri.Gorunum
 import kotlinx.coroutines.delay
+import java.time.Instant
 
 /** Menüdeki yollar; [kose] null ise televizyon köşe penceresini desteklemez, düğme çizilmez. */
 class AnaEkranYollari(
     val birlikte: (PanoDurumu) -> Unit,
     val kose: (() -> Unit)?,
     val rehber: () -> Unit,
+    val izle: () -> Unit,
+    val kible: () -> Unit,
+    val imsakiye: () -> Unit,
     val gorunum: () -> Unit,
     val ayarlar: () -> Unit,
 )
@@ -198,7 +207,7 @@ fun AnaEkran(g: PanoGirdisi, yollar: AnaEkranYollari?) {
         }
         if (yollar != null && menuOrani > 0f) {
             Menu(
-                yollar, p.durum, menuOdagi, acik = kumanda == Kumanda.MENU,
+                yollar, p, g, menuOdagi, acik = kumanda == Kumanda.MENU,
                 Modifier.align(Alignment.BottomCenter).graphicsLayer {
                     alpha = menuOrani
                     translationY = 60.dp.toPx() * (1 - menuOrani)
@@ -441,44 +450,56 @@ private fun Serit(p: PanoAni, gezilen: Vakit?, odaklar: List<FocusRequester>, mo
 }
 
 @Composable
-private fun Menu(yollar: AnaEkranYollari, durum: PanoDurumu, odak: FocusRequester, acik: Boolean, modifier: Modifier) {
+private fun Menu(yollar: AnaEkranYollari, p: PanoAni, g: PanoGirdisi, odak: FocusRequester, acik: Boolean, modifier: Modifier) {
+    val durum = p.durum
     val aktif = durum.aktif
+    val bugun = Instant.ofEpochMilli(p.simdi).atZone(p.bolge).toLocalDate()
     val dugmeler = buildList {
         // Güneş doğduktan sonra öğleye dek kılınacak vakit namazı yoktur.
         if (aktif != Vakit.GUNES) add(Triple(stringResource(R.string.birlikte_kilalim), R.drawable.ic_birlikte) { yollar.birlikte(durum) })
-        yollar.kose?.let { add(Triple(stringResource(R.string.kosede_dursun), R.drawable.ic_kose, it)) }
+        if (g.imsakiye(bugun) != null) add(Triple(stringResource(R.string.imsakiye), R.drawable.ic_imsakiye, yollar.imsakiye))
+        add(Triple(stringResource(R.string.izle_baslik), R.drawable.ic_izle, yollar.izle))
         add(Triple(stringResource(R.string.rehber_baslik), R.drawable.ic_rehber, yollar.rehber))
-        add(Triple(stringResource(R.string.gorunum), R.drawable.ic_gorunum, yollar.gorunum))
+        add(Triple(stringResource(R.string.kible), R.drawable.ic_kible, yollar.kible))
+        yollar.kose?.let { add(Triple(stringResource(R.string.kosede_dursun), R.drawable.ic_kose, it)) }
     }
-    BoxWithConstraints(modifier.fillMaxWidth().padding(start = 48.dp, end = 48.dp, bottom = 27.dp)) {
-        // Bütün düğmeler tek satırda aynı yazı boyuyla: uzun dilde birlikte küçülür, yetmezse iki satıra iner.
-        val olcer = rememberTextMeasurer()
-        val yogunluk = LocalDensity.current
-        val metinler = dugmeler.map { it.first }
-        val (boy, satir) = remember(metinler, constraints.maxWidth, yogunluk) {
-            val yer = with(yogunluk) { constraints.maxWidth - ((58 + 9) * metinler.size + 52 + 6).dp.toPx() }
-            listOf(21f, 20f, 19f, 18f, 17f).firstOrNull { b ->
-                metinler.sumOf { olcer.measure(it, sahneYazisi(it, b.sp, buyuk = false), maxLines = 1, softWrap = false).size.width } <= yer
-            }?.let { it.sp to 1 } ?: (16.sp to 2)
-        }
+    val kaydirma = rememberScrollState()
+    Row(
+        modifier.fillMaxWidth().padding(start = 44.dp, end = 48.dp, bottom = 23.dp).focusProperties { canFocus = acik },
+        horizontalArrangement = Arrangement.spacedBy(9.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        // Sığmayan düğmeler kaydırılır; devamı olan uç solar.
         Row(
-            Modifier.fillMaxWidth().focusProperties { canFocus = acik },
+            Modifier.weight(1f).ucuSolar(kaydirma, LocalLayoutDirection.current == LayoutDirection.Rtl).horizontalScroll(kaydirma).padding(4.dp),
             horizontalArrangement = Arrangement.spacedBy(9.dp),
-            verticalAlignment = Alignment.CenterVertically,
         ) {
-            Row(Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(9.dp)) {
-                dugmeler.forEachIndexed { i, (metin, ikon, git) ->
-                    SahneDugmesi(
-                        metin, ikon, git,
-                        (if (satir > 1) Modifier.weight(1f, fill = false) else Modifier)
-                            .then(if (i == 0) Modifier.focusRequester(odak) else Modifier)
-                            .focusProperties { canFocus = acik },
-                        ana = i == 0 && aktif != Vakit.GUNES, boy = boy, satir = satir,
-                    )
-                }
+            dugmeler.forEachIndexed { i, (metin, ikon, git) ->
+                SahneDugmesi(
+                    metin, ikon, git,
+                    (if (i == 0) Modifier.focusRequester(odak) else Modifier).focusProperties { canFocus = acik },
+                    ana = i == 0 && aktif != Vakit.GUNES,
+                )
             }
-            val ayarlar = stringResource(R.string.ayarlar)
-            SahneDugmesi(null, R.drawable.ic_ayarlar, yollar.ayarlar, Modifier.focusProperties { canFocus = acik }, aciklama = ayarlar)
+        }
+        for ((ad, ikon, git) in listOf(
+            Triple(R.string.gorunum, R.drawable.ic_gorunum, yollar.gorunum),
+            Triple(R.string.ayarlar, R.drawable.ic_ayarlar, yollar.ayarlar),
+        )) {
+            // Simge düğmesi, üstüne gelinince adını da yazar.
+            var odakta by remember { mutableStateOf(false) }
+            val metin = stringResource(ad)
+            SahneDugmesi(metin.takeIf { odakta }, ikon, git, Modifier.onFocusChanged { odakta = it.isFocused }.focusProperties { canFocus = acik }, aciklama = metin)
         }
     }
 }
+
+private fun Modifier.ucuSolar(k: ScrollState, sagdanSola: Boolean): Modifier =
+    graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }.drawWithContent {
+        drawContent()
+        val en = 40.dp.toPx()
+        fun soldur(renkler: List<Color>, x: Float) =
+            drawRect(Brush.horizontalGradient(renkler, x, x + en), Offset(x, 0f), Size(en, size.height), blendMode = BlendMode.DstIn)
+        if (if (sagdanSola) k.canScrollForward else k.canScrollBackward) soldur(listOf(Color.Transparent, Color.Black), 0f)
+        if (if (sagdanSola) k.canScrollBackward else k.canScrollForward) soldur(listOf(Color.Black, Color.Transparent), size.width - en)
+    }

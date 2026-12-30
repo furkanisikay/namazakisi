@@ -121,8 +121,9 @@ kare 23-vakit-olusmuyor 4 || true
 
 # --- Menuden acilan ekranlar. Deneme derlemesinde kose dugmesi hep var; pencere yalniz destekleyen cihazda acilir. ---
 KOSE=$(adb shell pm list features | grep -c picture_in_picture || true)
-menu() { # menu <kacinci dugme, 0 = Birlikte kilalim>
-  ac "$IKINDI"
+# Sira: 0 birlikte, (Ramazan'a bir hafta kala imsakiye), 1 izleme, 2 rehber, 3 kible, 4 kose, 5 gorunum, 6 ayarlar.
+menu() { # menu <kacinci dugme> [an]
+  ac "${2:-$IKINDI}"
   local i
   for i in $(seq 1 "$1"); do tus "$ILERI" 0.5; done
   tus KEYCODE_DPAD_CENTER 2
@@ -132,7 +133,7 @@ kare 30-birlikte-sure 0 || true
 tus KEYCODE_DPAD_CENTER 3
 kare 31-birlikte-geri-sayim 0 || true
 if [ "$KOSE" != 0 ]; then
-  menu 1
+  menu 4
   kare 32-kose 2 || true
 else
   # Emulator kose penceresini acamaz: ayni icerik tam ekranda cekilir (deneme derlemesine ozel `kose`).
@@ -150,9 +151,31 @@ tus KEYCODE_DPAD_UP
 [ "$ILERI" = KEYCODE_DPAD_LEFT ] && tus "$ILERI"
 tus KEYCODE_DPAD_CENTER 2
 kare 34b-rehber-kadin 0 || true
+menu 1
+kare 37-izleme-bir-saat 0 || true
+tus "$ILERI"
+kare 37b-izleme-iki-saat 0 || true
 menu 3
+kare 38-kible 0 || true
+# Yon odanin yonudur: her dilde sag tus.
+for _ in 1 2 3; do tus KEYCODE_DPAD_RIGHT 0.5; done
+kare 38b-kible-cevrildi 1 || true
+menu 1 2027-02-20T14:00:00
+kare 39-imsakiye 0 || true
+menu 5
 kare 35-gorunum-secimi 40 || true
-AYAR_SIRASI=4
+AYAR_SIRASI=6
+# Sahurda acilma: izin sorusu, sonra izin verilmis haliyle deneme ekrani.
+menu "$AYAR_SIRASI"
+for _ in 1 2 3 4 5; do tus KEYCODE_DPAD_DOWN 0.4; done
+tus KEYCODE_DPAD_CENTER 2
+kare 36b-sahur-izni 0 || true
+adb shell appops set "$PAKET" SYSTEM_ALERT_WINDOW allow || true
+menu "$AYAR_SIRASI"
+for _ in 1 2 3 4 5; do tus KEYCODE_DPAD_DOWN 0.4; done
+tus KEYCODE_DPAD_CENTER 2
+kare 36c-sahur-deneyin 0 || true
+adb shell appops set "$PAKET" SYSTEM_ALERT_WINDOW default || true
 menu "$AYAR_SIRASI"
 kare 36-ayarlar 0 || true
 
@@ -263,13 +286,17 @@ adb shell screenrecord --time-limit 30 /sdcard/birlikte.mp4 || true
 sleep 1
 adb pull /sdcard/birlikte.mp4 "$VIDEO/tv-birlikte.mp4" >/dev/null 2>&1 || echo "UYARI: birlikte videosu alinamadi"
 kare 31b-birlikte-namaz 1 || true
+# Namaz ekraninda bir tus duayi getirir, bes saniye sonra tesbihat baslar.
+tus KEYCODE_DPAD_CENTER 1
+kare 31c-kabul-duasi 1 || true
+kare 31d-tesbihat 12 || true
 # Ikinci kayit: gorunum secimi ve ayarlar.
 ac "$IKINDI"
 adb shell rm -f /sdcard/menu.mp4 || true
 adb shell screenrecord --time-limit 25 /sdcard/menu.mp4 &
 KAYIT=$!
 sleep 1.5
-for _ in 1 2 3; do tus "$ILERI" 0.8; done
+for _ in 1 2 3 4 5; do tus "$ILERI" 0.8; done
 tus KEYCODE_DPAD_CENTER 3
 for _ in 1 2; do tus "$ILERI" 2; done
 tus KEYCODE_BACK 2

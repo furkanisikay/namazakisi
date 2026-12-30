@@ -170,4 +170,43 @@
     <string name="takvim_baslik">Takvim</string>
     <string name="takvim_mwl">Müslüman Dünya Birliği</string>
     <string name="takvim_qmi">Kafkas Müslümanları İdaresi</string>
+    <!-- Ramazan imsakiyesi (ui/ImsakiyeEkrani) -->
+    <string name="imsakiye">İmsakiye</string>
+    <string name="imsakiye_gun">%1$d Ramazan</string>
+    <string name="imsakiye_iftar">İftar</string>
+    <string name="imsakiye_kadir">Kadir Gecesi</string>
+    <string name="imsakiye_bayram">Bayram</string>
+    <!-- İzlemeden önce (ui/IzlemeEkrani): %1$s namazın ya da vaktin adı, %2$s süre. -->
+    <string name="izle_baslik">İzlemeden önce</string>
+    <string name="izle_kaliyor">Bitince %1$s için %2$s kalıyor</string>
+    <string name="izle_cikiyor">%1$s, siz izlerken çıkıyor</string>
+    <string name="izle_var">Bitince %1$s vaktine %2$s var</string>
+    <string name="izle_giriyor">%1$s, siz izlerken giriyor</string>
+    <!-- Kıble (ui/KibleEkrani): yönler televizyona bakan kişiye göredir. -->
+    <string name="kible">Kıble</string>
+    <string name="kible_soru">Kıble ne tarafta?</string>
+    <string name="kible_bakarken">Televizyona bakarken</string>
+    <string name="kible_cevirin">Telefonunuzdaki kıble ekranına bakıp ‹ › ile çevirin</string>
+    <string name="kible_on">Kıble televizyonun olduğu tarafta</string>
+    <string name="kible_sol_on">Kıble televizyonun solunda</string>
+    <string name="kible_sag_on">Kıble televizyonun sağında</string>
+    <string name="kible_sol">Kıble solunuzda</string>
+    <string name="kible_sag">Kıble sağınızda</string>
+    <string name="kible_sol_arka">Kıble solunuzda, biraz arkanızda</string>
+    <string name="kible_sag_arka">Kıble sağınızda, biraz arkanızda</string>
+    <string name="kible_arka">Kıble televizyonun tam karşısında</string>
+    <!-- Tesbihat (ui/Tesbihat) -->
+    <string name="tesbih_subhanallah">Sübhânallah</string>
+    <string name="tesbih_elhamdulillah">Elhamdülillâh</string>
+    <string name="tesbih_allahuekber">Allâhu ekber</string>
+    <!-- Sahurda ve yeniden başlayınca açılma (kapalı gelir) -->
+    <string name="ayar_kapali">Kapalı</string>
+    <string name="ayar_sahur">Sahurda</string>
+    <string name="ayar_sahur_acilsin">Ekran açılsın</string>
+    <string name="ayar_acilis">Televizyon yeniden başlayınca</string>
+    <string name="ayar_acilis_gorunsun">Vakitler görünsün</string>
+    <string name="sahur_alt">Ramazan\'da imsaka 45 dakika kala. Bazı televizyonlar kapalıyken açılmaz, önce deneyin.</string>
+    <string name="sahur_deneyin">Şimdi deneyin</string>
+    <string name="sahur_kapatin">Televizyonu şimdi kapatın</string>
+    <string name="sahur_kapatin_alt">Bir dakika sonra kendiliğinden açılması gerekir.</string>
 </resources>

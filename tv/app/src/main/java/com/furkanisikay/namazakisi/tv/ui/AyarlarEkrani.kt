@@ -51,14 +51,16 @@ import com.furkanisikay.namazakisi.tv.veri.EkranAcik
 /** @property secenekli sol/sağ değeri değiştirir; değilse satır başka ekrana gider. */
 private class Satir(val ikon: Int, val ad: String, val deger: String, val secenekli: Boolean, val degis: (Int) -> Unit)
 
-/** Beş satırlık ayarlar; değişen her ayarın sonucu solda canlı görünür. */
+/** Ayarlar; değişen her ayarın sonucu solda canlı görünür. */
 @Composable
 fun AyarlarEkrani(
     g: PanoGirdisi,
     telefonVar: Boolean,
     onTelefon: () -> Unit,
     onSehir: () -> Unit,
-    onVakitSahnesiAcildi: () -> Unit,
+    izinVar: Boolean,
+    onIzin: (Izin) -> Unit,
+    onSahur: () -> Unit,
     onGeri: () -> Unit,
 ) {
     BackHandler(onBack = onGeri)
@@ -70,7 +72,8 @@ fun AyarlarEkrani(
     IlkOdak(odak)
     val sagdanSola = LocalLayoutDirection.current == LayoutDirection.Rtl
 
-    val satirlar = listOf(
+    val kapali = stringResource(R.string.ayar_kapali)
+    val satirlar = listOfNotNull(
         Satir(R.drawable.ic_telefon, stringResource(R.string.ayar_telefonunuz), stringResource(if (telefonVar) R.string.ayar_bagli else R.string.ayar_baglanin), false) { onTelefon() },
         Satir(R.drawable.ic_konum, stringResource(R.string.ayar_sehir), g.il.ad, false) { onSehir() },
         Satir(
@@ -78,7 +81,7 @@ fun AyarlarEkrani(
             stringResource(if (ayar.vakitSahnesi) R.string.ayar_sahne_acilsin else R.string.ayar_ekran_degismesin), true,
         ) {
             ayar.vakitSahnesi = !ayar.vakitSahnesi
-            if (ayar.vakitSahnesi) onVakitSahnesiAcildi()
+            if (ayar.vakitSahnesi && !izinVar) onIzin(Izin.VAKIT)
         },
         Satir(
             R.drawable.ic_ekran, stringResource(R.string.ayar_ekran_acik),
@@ -93,6 +96,13 @@ fun AyarlarEkrani(
             R.drawable.ic_gece, stringResource(R.string.ayar_gece),
             stringResource(if (ayar.geceKisilsin) R.string.ayar_gece_kisilsin else R.string.ayar_gece_parlak), true,
         ) { ayar.geceKisilsin = !ayar.geceKisilsin },
+        // Ramazan tablosu yalnız Türkiye'yi bilir.
+        if (g.turkiye) Satir(R.drawable.ic_sahur, stringResource(R.string.ayar_sahur), if (ayar.sahur && izinVar) stringResource(R.string.ayar_sahur_acilsin) else kapali, true) {
+            if (ayar.sahur && izinVar) ayar.sahur = false else if (izinVar) { ayar.sahur = true; onSahur() } else onIzin(Izin.SAHUR)
+        } else null,
+        Satir(R.drawable.ic_acilis, stringResource(R.string.ayar_acilis), if (ayar.acilis && izinVar) stringResource(R.string.ayar_acilis_gorunsun) else kapali, true) {
+            if (ayar.acilis && izinVar) ayar.acilis = false else if (izinVar) ayar.acilis = true else onIzin(Izin.ACILIS)
+        },
     )
 
     Box(Modifier.fillMaxSize()) {

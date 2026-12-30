@@ -7,6 +7,7 @@ import android.content.pm.ApplicationInfo
 import android.content.pm.PackageManager
 import android.content.res.Configuration
 import android.net.Uri
+import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
 import android.util.Rational
@@ -52,6 +53,7 @@ import com.furkanisikay.namazakisi.tv.veri.TvSunucusu
 import com.furkanisikay.namazakisi.tv.veri.UyeDeposu
 import com.furkanisikay.namazakisi.tv.veri.VakitAlarmi
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
 import org.json.JSONObject
 import java.time.Instant
@@ -68,6 +70,7 @@ class PanoActivity : ComponentActivity() {
     private var kosede by mutableStateOf(false)
     private var izinVar by mutableStateOf(false)
     private var kendiliginden by mutableStateOf(false)
+    private var acilista by mutableStateOf(false)
     private var donus by mutableIntStateOf(0)
     private var sonTusMs by mutableLongStateOf(0L)
 
@@ -124,7 +127,14 @@ class PanoActivity : ComponentActivity() {
     private val deneme get() = applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE != 0
 
     private fun niyetiAl(i: Intent) {
-        kendiliginden = i.getBooleanExtra(KENDILIGINDEN, false)
+        val uyandir = i.getBooleanExtra(UYANDIR, false)
+        kendiliginden = uyandir || i.getBooleanExtra(KENDILIGINDEN, false)
+        acilista = i.getBooleanExtra(ACILIS, false)
+        if (uyandir) sonTusMs = Saat.simdi()
+        if (Build.VERSION.SDK_INT >= 27) {
+            setTurnScreenOn(uyandir)
+            setShowWhenLocked(uyandir)
+        }
         // Deneme derlemesinde ekran görüntüsü hattı istediği anı çekebilsin (emülatörün saati değişmez).
         if (deneme) i.getStringExtra("an")?.let {
             kosede = i.getBooleanExtra("kose", false)
@@ -154,6 +164,7 @@ class PanoActivity : ComponentActivity() {
 
     override fun onUserInteraction() {
         sonTusMs = Saat.simdi()
+        acilista = false
     }
 
     override fun onPictureInPictureModeChanged(isInPictureInPictureMode: Boolean, newConfig: Configuration) {
@@ -178,7 +189,7 @@ class PanoActivity : ComponentActivity() {
         false
     }
 
-    private enum class Ekran { ANA, BIRLIKTE, REHBER, GORUNUM, AYARLAR, ILK, SEHIR_BUL, SEHIR, TAKVIM, ESLEME, KOD, TELEFONLAR, IZIN }
+    private enum class Ekran { ANA, BIRLIKTE, REHBER, GORUNUM, AYARLAR, ILK, SEHIR_BUL, SEHIR, TAKVIM, ESLEME, KOD, TELEFONLAR, IZIN, SAHUR, IZLE, KIBLE, IMSAKIYE }
 
     @Composable
     private fun Uygulama(depo: KonumDeposu, sunucu: TvSunucusu, ayar: PanoAyarlari, ozel: OzelGunler) {
@@ -224,6 +235,15 @@ class PanoActivity : ComponentActivity() {
         }
         // Vakitte kendiliğinden açıldıysa hangi ekranda kalındığına bakılmaz.
         LaunchedEffect(kendiliginden) { if (kendiliginden && konum != null) ekran = Ekran.ANA }
+        // Televizyon yeniden başlayınca vakitler görünür, tuşa basılmazsa televizyon kişiye kalır.
+        LaunchedEffect(acilista) {
+            if (acilista) {
+                delay(PanoAyarlari.ACILIS_MS)
+                acilista = false
+                moveTaskToBack(true)
+            }
+        }
+        var izin by remember { mutableStateOf(Izin.VAKIT) }
 
         val il = konum
         val tamam: (Il?) -> Unit = {
@@ -302,7 +322,13 @@ class PanoActivity : ComponentActivity() {
                         },
                     ),
                 )
-                ekran == Ekran.IZIN -> IzinEkrani(ayar) { ekran = Ekran.ANA }
+                ekran == Ekran.IZIN -> IzinEkrani(ayar, izin) {
+                    ekran = if (izin == Izin.SAHUR && ayar.sahur) Ekran.SAHUR else if (izin == Izin.VAKIT) Ekran.ANA else Ekran.AYARLAR
+                }
+                ekran == Ekran.SAHUR -> SahurDenemesi { ekran = Ekran.AYARLAR }
+                ekran == Ekran.IZLE -> IzlemeEkrani(g, onBirlikte = { birlikteAc(it, null) }) { ekran = Ekran.ANA }
+                ekran == Ekran.KIBLE -> KibleEkrani(ayar) { ekran = Ekran.ANA }
+                ekran == Ekran.IMSAKIYE -> ImsakiyeEkrani(g) { ekran = Ekran.ANA }
                 ekran == Ekran.BIRLIKTE -> key(istek) {
                     BirlikteEkrani(
                         birlikteVakti, birlikteBitisMs, g.il.ad, istenenDk,
@@ -326,7 +352,9 @@ class PanoActivity : ComponentActivity() {
                     g, telefonVar = uyeOzetleri.isNotEmpty(),
                     onTelefon = { ekran = if (uyeOzetleri.isEmpty()) Ekran.ESLEME else Ekran.TELEFONLAR },
                     onSehir = { sehirAra(false) },
-                    onVakitSahnesiAcildi = { if (!izinVar) ekran = Ekran.IZIN },
+                    izinVar = izinVar,
+                    onIzin = { izin = it; ekran = Ekran.IZIN },
+                    onSahur = { VakitAlarmi.kur(this@PanoActivity); ekran = Ekran.SAHUR },
                     onGeri = { ekran = Ekran.ANA },
                 )
                 else -> {
@@ -338,6 +366,9 @@ class PanoActivity : ComponentActivity() {
                                 // Deneme derlemesinde hep görünür: emülatörün penceresi yok, düğme karede yine görülsün.
                                 kose = if (deneme || packageManager.hasSystemFeature(PackageManager.FEATURE_PICTURE_IN_PICTURE)) ::koseyeAl else null,
                                 rehber = { uzaktanDurus = null; ekran = Ekran.REHBER },
+                                izle = { ekran = Ekran.IZLE },
+                                kible = { ekran = Ekran.KIBLE },
+                                imsakiye = { ekran = Ekran.IMSAKIYE },
                                 gorunum = { ekran = Ekran.GORUNUM },
                                 ayarlar = { ekran = Ekran.AYARLAR },
                             )
@@ -391,19 +422,19 @@ class PanoActivity : ComponentActivity() {
     }
 
     @Composable
-    private fun IzinEkrani(ayar: PanoAyarlari, onBitti: () -> Unit) {
+    private fun IzinEkrani(ayar: PanoAyarlari, izin: Izin, onBitti: () -> Unit) {
         var acilamadi by remember { mutableStateOf(false) }
         LaunchedEffect(izinVar) {
-            ayar.izinSoruldu = true
+            if (izin == Izin.VAKIT) ayar.izinSoruldu = true
             if (izinVar) {
-                ayar.vakitSahnesi = true
+                izin.yaz(ayar, true)
                 VakitAlarmi.kur(this@PanoActivity)
                 onBitti()
             }
         }
         SoruSahnesi(
-            vakitSahnesi(Vakit.AKSAM, kandil = true),
-            stringResource(R.string.izin_baslik),
+            if (izin == Izin.SAHUR) SAHUR_SAHNESI else vakitSahnesi(Vakit.AKSAM, kandil = true),
+            izin.baslik.map { stringResource(it) }.joinToString(": "),
             stringResource(if (acilamadi) R.string.izin_acilamadi else R.string.izin_alt),
             if (acilamadi) {
                 listOf(Dugme(stringResource(R.string.tamam), R.drawable.ic_tamam, onBitti))
@@ -411,7 +442,7 @@ class PanoActivity : ComponentActivity() {
                 listOf(
                     Dugme(stringResource(R.string.izin_acilsin), R.drawable.ic_tamam) { acilamadi = !izinEkraniniAc() },
                     Dugme(stringResource(R.string.izin_simdi_degil), null) {
-                        ayar.vakitSahnesi = false
+                        izin.yaz(ayar, false)
                         onBitti()
                     },
                 )
@@ -420,8 +451,31 @@ class PanoActivity : ComponentActivity() {
         )
     }
 
+    /** Televizyon kapalıyken açılabiliyor mu, kişi kendi gözüyle görür. */
+    @Composable
+    private fun SahurDenemesi(onBitti: () -> Unit) {
+        var deneniyor by remember { mutableStateOf(false) }
+        SoruSahnesi(
+            SAHUR_SAHNESI,
+            if (deneniyor) stringResource(R.string.sahur_kapatin) else Izin.SAHUR.baslik.map { stringResource(it) }.joinToString(": "),
+            stringResource(if (deneniyor) R.string.sahur_kapatin_alt else R.string.sahur_alt),
+            listOfNotNull(
+                if (deneniyor) null else Dugme(stringResource(R.string.sahur_deneyin), R.drawable.ic_oynat) {
+                    VakitAlarmi.dene(this)
+                    deneniyor = true
+                },
+                Dugme(stringResource(R.string.tamam), R.drawable.ic_tamam, onBitti),
+            ),
+            onGeri = onBitti,
+        )
+    }
+
     companion object {
         const val KENDILIGINDEN = "kendiliginden"
+
+        /** Sahur: ekran kapalıysa açtırmayı dener. */
+        const val UYANDIR = "uyandir"
+        const val ACILIS = "acilis"
 
         /** Uygulama zaten görünüyorsa alarm onu yeniden açmaz; sahneye kendisi döner. */
         @Volatile
@@ -429,6 +483,15 @@ class PanoActivity : ComponentActivity() {
             private set
     }
 }
+
+/** "Diğer uygulamaların üzerinde göster" iznini gerektiren ayarlar. */
+enum class Izin(val baslik: List<Int>, val yaz: (PanoAyarlari, Boolean) -> Unit) {
+    VAKIT(listOf(R.string.izin_baslik), { a, v -> a.vakitSahnesi = v }),
+    SAHUR(listOf(R.string.ayar_sahur, R.string.ayar_sahur_acilsin), { a, v -> a.sahur = v }),
+    ACILIS(listOf(R.string.ayar_acilis, R.string.ayar_acilis_gorunsun), { a, v -> a.acilis = v }),
+}
+
+private val SAHUR_SAHNESI = SahneTarifi(R.drawable.sahne_sahur, CanliCizim.SAHUR)
 
 fun ozelGunler(baglam: android.content.Context): OzelGunler =
     baglam.assets.open("tv-tablo.json").bufferedReader().use { OzelGunler.coz(it.readText()) }

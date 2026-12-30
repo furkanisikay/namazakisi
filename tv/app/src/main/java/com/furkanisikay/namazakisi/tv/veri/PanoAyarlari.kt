@@ -42,6 +42,24 @@ class PanoAyarlari(context: Context) {
         get() = _rehberKadin
         set(v) { _rehberKadin = v; p.edit().putBoolean("rehber_kadin", v).apply() }
 
+    private var _sahur by mutableStateOf(p.getBoolean("sahur", false))
+    /** Ramazan gecesi imsaka [SAHUR_ONCESI_MS] kala ekran açılır. */
+    var sahur: Boolean
+        get() = _sahur
+        set(v) { _sahur = v; p.edit().putBoolean("sahur", v).apply() }
+
+    private var _acilis by mutableStateOf(p.getBoolean("acilis", false))
+    /** Televizyon yeniden başlayınca vakitler [ACILIS_MS] görünür. */
+    var acilis: Boolean
+        get() = _acilis
+        set(v) { _acilis = v; p.edit().putBoolean("acilis", v).apply() }
+
+    private var _kible by mutableStateOf(if (p.contains("kible")) p.getInt("kible", 0) else null)
+    /** Kıblenin odadaki yönü (`KibleYonu`); ayarlanmadıysa null. */
+    var kible: Int?
+        get() = _kible
+        set(v) { _kible = v; p.edit().apply { if (v == null) remove("kible") else putInt("kible", v) }.apply() }
+
     /** Kişinin kapattığı "vakit girdi" sahnesinin giriş anı; yalnız bu oturumda geçerli. */
     var kapatilanMs by mutableLongStateOf(0L)
 
@@ -57,6 +75,11 @@ class PanoAyarlari(context: Context) {
     /** Son üç saatte birlikte kılınan vakit; daha eskisi artık sorulmaz. */
     fun sonBirlikte(simdiMs: Long): JSONObject? = p.getString("birlikte", null)
         ?.let { JSONObject(it) }?.takeIf { simdiMs - it.getLong("ms") in 0..3 * 3_600_000L }
+
+    companion object {
+        const val SAHUR_ONCESI_MS = 45 * 60_000L
+        const val ACILIS_MS = 10_000L
+    }
 
     private inline fun <reified T : Enum<T>> enumOku(anahtar: String, yoksa: T): T =
         enumValues<T>().firstOrNull { it.name == p.getString(anahtar, null) } ?: yoksa

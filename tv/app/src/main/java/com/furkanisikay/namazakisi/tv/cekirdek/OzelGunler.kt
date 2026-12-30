@@ -18,6 +18,9 @@ class OzelGunler(
     /** Tablo bu yılı biliyor mu; bilmediği yılda telefonun söylediğine bakılır. */
     fun biliyor(gun: LocalDate) = ramazanlar.any { it.start.year == gun.year }
 
+    /** İmsakiyenin günleri: Ramazan'dan bir hafta önce görünür, bayramda kalkar. */
+    fun imsakiye(bugun: LocalDate): ClosedRange<LocalDate>? = ramazanlar.firstOrNull { bugun in it.start.minusDays(7)..it.endInclusive }
+
     /** Bayram namazı yalnız ilk gün kılınır. */
     fun bayramMi(gun: LocalDate) = gun in bayramlar
 

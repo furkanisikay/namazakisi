@@ -100,3 +100,6 @@ class KonumDeposu(context: Context) {
         private const val ANAHTAR_TEL_RAKAM = "tel_rakam"
     }
 }
+
+/** Elle seçilen il ya da telefonun/listenin Türkiye dediği konum. */
+fun Il.turkiyede() = plaka != KonumDeposu.PLAKA_TELEFON || rakam?.ulke == "TR"

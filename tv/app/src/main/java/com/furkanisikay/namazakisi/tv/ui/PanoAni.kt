@@ -16,15 +16,17 @@ import com.furkanisikay.namazakisi.tv.cekirdek.PanoHesabi
 import com.furkanisikay.namazakisi.tv.cekirdek.UyeHali
 import com.furkanisikay.namazakisi.tv.cekirdek.Vakit
 import com.furkanisikay.namazakisi.tv.cekirdek.VakitHesabi
-import com.furkanisikay.namazakisi.tv.veri.KonumDeposu
 import com.furkanisikay.namazakisi.tv.veri.PanoAyarlari
+import com.furkanisikay.namazakisi.tv.veri.turkiyede
 import java.time.LocalDate
 import java.time.ZoneId
 
 /** Ekranların ortak girdisi: konum, evdeki telefonların durumu, özel gün tablosu ve tercihler. */
 class PanoGirdisi(val il: Il, val uyeler: List<UyeHali>, val ozel: OzelGunler, val ayar: PanoAyarlari) {
     /** Diyanet tablosu yalnız Türkiye'de geçerli. */
-    private val turkiye = il.plaka != KonumDeposu.PLAKA_TELEFON || il.rakam?.ulke == "TR"
+    val turkiye = il.turkiyede()
+
+    fun imsakiye(bugun: LocalDate) = if (turkiye) ozel.imsakiye(bugun) else null
 
     fun ramazanMi(gun: LocalDate, simdi: Long) =
         if (turkiye && ozel.biliyor(gun)) ozel.ramazanMi(gun) else EvDurumu.ramazan(uyeler, simdi)

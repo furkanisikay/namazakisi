@@ -120,8 +120,6 @@ fun SahneDugmesi(
     modifier: Modifier = Modifier,
     ana: Boolean = false,
     aciklama: String? = metin,
-    boy: TextUnit = 21.sp,
-    satir: Int = 1,
 ) {
     Surface(
         onClick = onClick,
@@ -141,10 +139,10 @@ fun SahneDugmesi(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             if (ikon != null) Ikon(ikon, LocalContentColor.current, 22.dp)
-            // Harf aralığı temadan gelmesin: menü düğmeleri ölçülürken sayılmaz, Almanca etiket kesilirdi.
+            // Harf aralığı temadan gelmesin: Almanca gibi uzun etiketler gereksiz genişlemesin.
             if (metin != null) Text(
-                metin, fontSize = boy, letterSpacing = 0.sp, lineHeight = boy * 1.1f, fontWeight = FontWeight.SemiBold, maxLines = satir,
-                softWrap = satir > 1, overflow = TextOverflow.Ellipsis,
+                metin, fontSize = 21.sp, letterSpacing = 0.sp, lineHeight = 23.sp, fontWeight = FontWeight.SemiBold, maxLines = 1,
+                softWrap = false, overflow = TextOverflow.Ellipsis,
             )
         }
     }
