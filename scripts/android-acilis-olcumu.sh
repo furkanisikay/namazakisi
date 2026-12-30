@@ -24,12 +24,15 @@ paketle() {
   local ad="$1" d="$IS/$1"
   cp -al "$KOK/node_modules" "$d/node_modules"
   (cd "$d" && node -e '
-    const fs=require("fs"),f="src/presentation/screens/AnaSayfa.tsx";const s=fs.readFileSync(f,"utf8");
-    const y=s.replace(/(export const AnaSayfa\b[^\n]*=>\s*\{\n)/,"$1  React.useEffect(() => { console.log(\"OLCUM_ANA_EKRAN\"); }, []);\n");
-    if(y===s)throw new Error("AnaSayfa imzasi bulunamadi");fs.writeFileSync(f,y);'
+    const fs=require("fs");const iz=(f,ara,ek)=>{const s=fs.readFileSync(f,"utf8");const y=s.replace(ara,ek);if(y===s)throw new Error("iz konamadi: "+f);fs.writeFileSync(f,y);};
+    iz("index.ts",/$/,"\nconsole.log(\"OLCUM_KOD_YUKLENDI\");\n");
+    iz("App.tsx","  if (!hazir) return <YuklemeEkrani />;","  if (!hazir) return <YuklemeEkrani />;\n  console.log(\"OLCUM_DIL_HAZIR\");");
+    iz("App.tsx","  // Tema yuklenirken bekle\n  if (yukleniyor) {\n    return <YuklemeEkrani />;\n  }","  if (yukleniyor) {\n    return <YuklemeEkrani />;\n  }\n  console.log(\"OLCUM_TEMA_HAZIR\");");
+    iz("src/presentation/screens/AnaSayfa.tsx",/(export const AnaSayfa\b[^\n]*=>\s*\{\n)/,"$1  React.useState(() => console.log(\"OLCUM_CIZIM_BASLADI\"));\n  React.useEffect(() => { console.log(\"OLCUM_ANA_EKRAN\"); }, []);\n");'
    npx expo export:embed --platform android --dev false --minify false --entry-file index.ts \
      --bundle-output "$IS/$ad.js" --assets-dest "$IS/$ad-res" >/dev/null)
   mkdir -p "$IS/$ad-apk/assets"
+  sed -i '1i nativeLoggingHook("OLCUM_PAKET_BASLADI",1);' "$IS/$ad.js"
   "$KOK"/node_modules/hermes-compiler/hermesc/linux64-bin/hermesc -O -w -emit-binary \
     -out "$IS/$ad-apk/assets/index.android.bundle" "$IS/$ad.js"
   cp "$APK" "$IS/$ad-ham.apk"
@@ -61,7 +64,7 @@ adb shell rm -f "$VT-wal" "$VT-shm" "$VT-journal"
 adb push "$IS/RKStorage" "$VT" >/dev/null
 adb shell chown "$SAHIP" "$VT"; adb shell restorecon "$VT"
 
-: > "$IS/olcum.tsv"
+: > "$IS/olcum.tsv"; : > "$IS/adim.tsv"
 olc() {
   local ad="$1" n="$2" bas ana pss
   adb shell am force-stop "$PAKET"; sleep 3
@@ -74,6 +77,8 @@ olc() {
   ana=$(grep -m1 OLCUM_ANA_EKRAN "$IS/log.txt" | awk '{print $1}')
   pss=$(adb shell dumpsys meminfo "$PAKET" | awk '/TOTAL PSS:/{print $3; exit}')
   [ -n "$bas" ] && [ -n "$ana" ] || { echo "UYARI: olcum eksik ($ad $n)"; tail -40 "$IS/log.txt"; return 0; }
+  # Adim adim sureler (yalniz sayilan acilislar).
+  [ "$n" -gt 1 ] && grep -o '^ *[0-9.]*\|OLCUM_[A-Z_]*' "$IS/log.txt" | awk -v b="$bas" -v ad="$ad" '/^ *[0-9]/{t=$1;next}!($0 in g){g[$0]=1;printf "%s\t%s\t%d\n",ad,$0,(t-b)*1000}' >> "$IS/adim.tsv"
   # Her turun ilk acilisi atilir: kurulumdan sonraki ilk acilis sogugun da sogugudur.
   [ "$n" -gt 1 ] && printf '%s\t%s\t%s\t%s\n' "$ad" "$(awk "BEGIN{printf \"%d\",($ana-$bas)*1000}")" \
     "$(awk '/TotalTime/{print $2}' "$IS/start.txt" | tr -d '\r')" "$pss" | tee -a "$IS/olcum.tsv"
@@ -95,6 +100,12 @@ console.log('| JS | n | Ana ekran ilk çizim (ortanca ms) | en az–en çok | Pe
 for (const ad of ['master', 'dal']) {
   const k = r.filter((x) => x[0] === ad), s = (i) => k.map((x) => +x[i]);
   console.log(`| ${ad} | ${k.length} | ${orta(s(1))} | ${Math.min(...s(1))}–${Math.max(...s(1))} | ${orta(s(2))} | ${(orta(s(3)) / 1024).toFixed(1)} |`);
+}
+const m = fs.readFileSync(`${d}/adim.tsv`, 'utf8').trim().split('\n').map((x) => x.split('\t'));
+console.log('\n| Adım (ortanca ms) | master | dal |\n|---|---|---|');
+for (const adim of [...new Set(m.map((x) => x[1]))]) {
+  const o = (ad) => orta(m.filter((x) => x[0] === ad && x[1] === adim).map((x) => +x[2]));
+  console.log(`| ${adim} | ${o('master')} | ${o('dal')} |`);
 }
 JS
 cat "$CIKIS/performans-ozet.md"
