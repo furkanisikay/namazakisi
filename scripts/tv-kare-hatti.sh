@@ -88,7 +88,7 @@ kare 11-ana 1 || true
 tus KEYCODE_DPAD_RIGHT
 kare 12-vakit-gezme 1 || true
 ac "$IKINDI" AYET && tus KEYCODE_BACK && { kare 13-gorunum-ayet 1 || true; }
-ac "$IKINDI" DUNYA && tus KEYCODE_BACK && { kare 14-gorunum-dunya 1 || true; }
+ac "$IKINDI" DUNYA && tus KEYCODE_BACK && { kare 14a-gorunum-dunya-taslak 0 || true; kare 14-gorunum-dunya 40 || true; }
 ac "$IKINDI" SADE && tus KEYCODE_BACK && { kare 15-gorunum-sade 1 || true; }
 ac 2026-12-29T17:52:00 && { kare 16-vakit-girdi 0 || true; }
 ac 2027-02-20T18:30:00 && { kare 17-iftar 0 || true; }
@@ -122,13 +122,18 @@ kare 31-birlikte-geri-sayim 0 || true
 if [ "$KOSE" != 0 ]; then
   menu 1
   kare 32-kose 2 || true
+else
+  # Emulator kose penceresini acamaz: ayni icerik tam ekranda cekilir (deneme derlemesine ozel `kose`).
+  tohumla
+  adb shell am start -W -n "$PAKET/$SINIF.ui.PanoActivity" --es an "$IKINDI" --ez kose true >/dev/null
+  kare 32-kose-icerigi 4 || true
 fi
 menu $((1 + (KOSE > 0)))
 kare 33-rehber 0 || true
 tus KEYCODE_DPAD_CENTER 8
 kare 34-rehber-oynuyor 0 || true
 menu $((2 + (KOSE > 0)))
-kare 35-gorunum-secimi 0 || true
+kare 35-gorunum-secimi 40 || true
 AYAR_SIRASI=$((3 + (KOSE > 0)))
 menu "$AYAR_SIRASI"
 kare 36-ayarlar 0 || true

@@ -169,7 +169,7 @@ fun AnaEkran(g: PanoGirdisi, yollar: AnaEkranYollari?) {
             an != null -> Sahne(anSahnesi(an), p.simdi / SAAT_MS * SAAT_MS)
             else -> Arkaplan(g.ayar.gorunum, g, p, gezilen)
         }
-        val gece by animateFloatAsState(if (p.gece && kumanda == Kumanda.BOS && !sade) 1f else 0f, tween(1400), label = "gece")
+        val gece by animateFloatAsState(if (p.gece && an !is An.Sahur && kumanda == Kumanda.BOS && !sade) 1f else 0f, tween(1400), label = "gece")
         val (dx, dy) = if (kumanda == Kumanda.BOS) Kaydirma.ofset(p.simdi) else 0 to 0
         if (gece > 0f) Box(Modifier.fillMaxSize().background(Color(0xFF02040A).copy(alpha = .58f * gece)))
         Box(
@@ -224,12 +224,8 @@ private fun anSahnesi(an: An): SahneTarifi = when (an) {
 @Composable
 fun Arkaplan(gorunum: Gorunum, g: PanoGirdisi, p: PanoAni, gezilen: Vakit? = null) {
     val saat = p.simdi / SAAT_MS * SAAT_MS
-    when {
-        gezilen != null -> Sahne(vakitSahnesi(gezilen), saat)
-        gorunum == Gorunum.DUNYA -> Dunya(g.il, p.simdi)
-        gorunum == Gorunum.AYET -> Sahne(SahneTarifi(R.drawable.sahne_yatsi), saat)
-        else -> Sahne(vakitSahnesi(AnlikSahne.gok(p.durum, p.simdi)), saat)
-    }
+    if (gezilen == null && gorunum == Gorunum.DUNYA) return Dunya(g.il, p.simdi)
+    Sahne(if (gezilen == null && gorunum == Gorunum.AYET) SahneTarifi(R.drawable.sahne_yatsi) else vakitSahnesi(gezilen ?: AnlikSahne.gok(p.durum, p.simdi)), saat)
 }
 
 /** Üst satır: şehir ve yanındakiler. */
@@ -325,7 +321,9 @@ private fun AnYazisi(an: An, p: PanoAni, g: PanoGirdisi, yollar: AnaEkranYollari
         }
         is An.Sahur -> {
             UstSatir(g.il.ad, Bicim.saat(p.simdi, p.bolge))
-            SahneYazisi(kalanMetni(p.durum).yerelRakam(), 85.sp, sol.padding(top = 80.dp).widthIn(max = 480.dp), satir = 2)
+            // Sayı birimiyle aynı satırda kalır.
+            val sure = Bicim.kalanDakika(p.durum.kalanMs, dil)
+            SahneYazisi(kalanMetni(p.durum).replace(sure, sure.replace(' ', '\u00A0')).yerelRakam(), 85.sp, sol.padding(top = 80.dp).widthIn(max = 480.dp), satir = 2)
         }
         is An.Cuma -> {
             UstSatir(g.il.ad, tarih)
@@ -358,7 +356,7 @@ private fun VakitGirdiYazisi(an: An.VakitGirdi, g: PanoGirdisi, yollar: AnaEkran
     Column(Modifier.fillMaxSize().padding(start = 56.dp, top = 84.dp, end = 56.dp, bottom = 35.dp)) {
         SahneYazisi(
             stringResource(R.string.vakit_girdi, namazAdi(an.vakit)), if (an.iftar) 75.sp else 92.sp,
-            Modifier.weight(1f, fill = false).widthIn(max = if (an.iftar) 400.dp else 540.dp).belir(500), satir = 2,
+            Modifier.weight(1f, fill = false).widthIn(max = if (an.iftar) 400.dp else 440.dp).belir(500), satir = 2,
         )
         Spacer(Modifier.height(10.dp))
         SahneYazisi(

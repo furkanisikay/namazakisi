@@ -285,12 +285,12 @@ private fun HaneKutusu(rakam: Char?, aktif: Boolean, hatali: Boolean, modifier: 
     val kenar = when {
         hatali -> Renkler.hata
         aktif -> Renkler.birincil
-        else -> Renkler.sinir
+        else -> Renkler.geceSinir
     }
     Box(
         modifier
             .size(width = KUTU_EN.dp, height = 76.dp)
-            .background(Renkler.kart, RoundedCornerShape(14.dp))
+            .background(Renkler.geceKart, RoundedCornerShape(14.dp))
             .border(BorderStroke(if (aktif || hatali) 3.dp else 1.dp, kenar), RoundedCornerShape(14.dp))
             .semantics { contentDescription = rakam?.toString() ?: bosHane },
         contentAlignment = Alignment.Center,
@@ -384,11 +384,11 @@ private fun Tus(
         modifier = modifier.size(TUS_EN.dp, TUS_BOY.dp).semantics { contentDescription = erisim },
         shape = ClickableSurfaceDefaults.shape(RoundedCornerShape(16.dp)),
         colors = ClickableSurfaceDefaults.colors(
-            containerColor = Renkler.kart,
+            containerColor = Renkler.geceKart,
             contentColor = Renkler.metin,
             focusedContainerColor = Renkler.metin,
             focusedContentColor = Renkler.arkaplan,
-            disabledContainerColor = Renkler.kart.copy(alpha = 0.5f),
+            disabledContainerColor = Renkler.geceKart.copy(alpha = 0.5f),
             disabledContentColor = Renkler.metinIkincil,
         ),
         border = ClickableSurfaceDefaults.border(focusedBorder = Border(BorderStroke(2.dp, Renkler.birincil))),

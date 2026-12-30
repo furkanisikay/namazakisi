@@ -283,11 +283,11 @@ fun EslemeEkrani(
 @Composable
 fun PencereKarti(icerik: @Composable ColumnScope.() -> Unit) {
     Box(
-        Modifier.fillMaxSize().background(Renkler.arkaplan.copy(alpha = 0.96f)).padding(vertical = 24.dp),
+        Modifier.fillMaxSize().background(GECE.copy(alpha = 0.96f)).padding(vertical = 24.dp),
         contentAlignment = Alignment.Center,
     ) {
         Column(
-            Modifier.width(860.dp).background(Renkler.kart, RoundedCornerShape(36.dp)).padding(horizontal = 56.dp, vertical = 40.dp),
+            Modifier.width(860.dp).background(Renkler.geceKart, RoundedCornerShape(36.dp)).padding(horizontal = 56.dp, vertical = 40.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
             content = icerik,
         )

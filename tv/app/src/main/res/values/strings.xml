@@ -132,7 +132,7 @@
     <string name="baglandi_alt">Şehriniz ve ayarlarınız geldi.</string>
     <string name="telefon_bulunamadi">Telefonunuz bulunamadı</string>
     <string name="telefon_ayni_wifi">İkisi de aynı Wi-Fi\'da mı?</string>
-    <string name="izin_baslik">Vakit girince açılsın mı?</string>
+    <string name="izin_baslik">Vakit girince açılsın\u00A0mı?</string>
     <string name="izin_alt">Televizyonunuz izin soracak.</string>
     <string name="izin_acilsin">Açılsın</string>
     <string name="izin_simdi_degil">Şimdi değil</string>

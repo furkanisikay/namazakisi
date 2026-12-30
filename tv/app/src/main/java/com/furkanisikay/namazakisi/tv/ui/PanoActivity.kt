@@ -77,6 +77,7 @@ class PanoActivity : ComponentActivity() {
         kendiliginden = i.getBooleanExtra(KENDILIGINDEN, false)
         // Deneme derlemesinde ekran görüntüsü hattı istediği anı çekebilsin (emülatörün saati değişmez).
         if (applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE != 0) i.getStringExtra("an")?.let {
+            kosede = i.getBooleanExtra("kose", false)
             Saat.kayma = java.time.LocalDateTime.parse(it).atZone(java.time.ZoneId.systemDefault()).toInstant().toEpochMilli() - System.currentTimeMillis()
         }
     }

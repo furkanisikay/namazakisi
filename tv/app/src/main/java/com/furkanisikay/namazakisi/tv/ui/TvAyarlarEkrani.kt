@@ -83,7 +83,7 @@ fun TvAyarlarEkrani(
                         // Tek sözcüklük başlık TEK satır, sığmazsa küçülür: dar sütunda sözcüğün
                         // ortasından kırılıyordu ("அமைப்புக / ள்", "ക്രമീകരണ / ങ്ങൾ").
                         BasicText(
-                            stringResource(R.string.ayarlar),
+                            stringResource(R.string.ayar_telefonunuz),
                             style = TextStyle(fontSize = 48.sp, fontWeight = FontWeight.SemiBold),
                             color = { Renkler.metin },
                             maxLines = 1,
@@ -132,7 +132,7 @@ fun TvAyarlarEkrani(
                         items(uyeler, key = { it.uye }) { u ->
                             // Ad TAM genişlikte (düğmenin yanında "Ahmet'i…" diye kesiliyordu); durum + "Kaldırın"
                             // ikinci satırda — kart alçak kalır, altındaki bilgi kartı sığar.
-                            Column(Modifier.fillMaxWidth().background(Renkler.kart, RoundedCornerShape(28.dp)).padding(horizontal = 28.dp, vertical = 20.dp)) {
+                            Column(Modifier.fillMaxWidth().background(Renkler.geceKart, RoundedCornerShape(28.dp)).padding(horizontal = 28.dp, vertical = 20.dp)) {
                                 Row(verticalAlignment = Alignment.CenterVertically) {
                                     Box(Modifier.size(56.dp).background(Renkler.birincil.copy(alpha = 0.16f), CircleShape), contentAlignment = Alignment.Center) {
                                         TelefonSimgesi(Renkler.birincil, Modifier.size(32.dp))
@@ -184,7 +184,7 @@ fun TvAyarlarEkrani(
 @Composable
 private fun GonderilenlerKarti() {
     Column(
-        Modifier.fillMaxWidth().border(1.dp, Renkler.sinir, RoundedCornerShape(28.dp)).padding(horizontal = 22.dp, vertical = 14.dp),
+        Modifier.fillMaxWidth().border(1.dp, Renkler.geceSinir, RoundedCornerShape(28.dp)).padding(horizontal = 22.dp, vertical = 14.dp),
         verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
         Text(stringResource(R.string.ayar_ne_gonderir), color = Renkler.metin, fontSize = 22.sp, fontWeight = FontWeight.SemiBold)

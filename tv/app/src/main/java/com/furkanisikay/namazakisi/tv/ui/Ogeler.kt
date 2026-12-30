@@ -132,7 +132,7 @@ fun SahneDugmesi(
             focusedContainerColor = Color.White,
             focusedContentColor = ODAK_YAZISI,
         ),
-        scale = ClickableSurfaceDefaults.scale(focusedScale = 1.07f),
+        scale = ClickableSurfaceDefaults.scale(focusedScale = 1.04f),
         modifier = modifier.semantics { aciklama?.let { contentDescription = it } },
     ) {
         Row(

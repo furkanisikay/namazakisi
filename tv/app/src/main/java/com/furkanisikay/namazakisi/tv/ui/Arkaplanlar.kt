@@ -69,6 +69,8 @@ fun Dunya(il: Il, simdiMs: Long, modifier: Modifier = Modifier) {
     val anahtar = "${il.lat},${il.lng},$dilim"
     val dunya by produceState(sonDunya?.second, anahtar) {
         if (sonDunya?.first != anahtar) {
+            // Tam çizim zayıf televizyonda saniyeler sürer: önce on altıda bir noktayla taslağı görünür.
+            if (sonDunya == null) value = withContext(Dispatchers.Default) { dunyaCiz(baglam, il, simdiMs, 4) }
             withContext(Dispatchers.Default) { dunyaCiz(baglam, il, simdiMs) }?.let { sonDunya = anahtar to it }
         }
         value = sonDunya?.second
@@ -95,7 +97,9 @@ fun Dunya(il: Il, simdiMs: Long, modifier: Modifier = Modifier) {
     }
 }
 
-private fun dunyaCiz(baglam: Context, il: Il, simdiMs: Long): DunyaResmi? {
+private fun dunyaCiz(baglam: Context, il: Il, simdiMs: Long, bolen: Int = 1): DunyaResmi? {
+    val en = EN / bolen
+    val boy = BOY / bolen
     val bugun = Instant.ofEpochMilli(simdiMs).atZone(ZoneId.systemDefault()).toLocalDate()
     val vakitler = (-1L..1L).flatMap { g ->
         val gun = bugun.plusDays(g)
@@ -106,16 +110,16 @@ private fun dunyaCiz(baglam: Context, il: Il, simdiMs: Long): DunyaResmi? {
     val hal = DunyaKarari.hal(vakitler, simdiMs, veri) { false } ?: return null
     val ham = baglam.assets.open("dunya_karolari.bin").use { it.readBytes() }
     val uzunluk = ByteBuffer.wrap(ham).asIntBuffer().let { b -> IntArray(DunyaCizimi.KARO_SAYISI) { b.get(it) } }
-    val cizim = DunyaCizimi(DunyaBoyu.BUYUK, EN, BOY, veri, hal, simdiMs)
+    val cizim = DunyaCizimi(DunyaBoyu.BUYUK, en, boy, veri, hal, simdiMs)
     val noktalar = cizim.ciz { i ->
         BitmapFactory.decodeByteArray(ham, 4 * uzunluk.size + uzunluk.take(i).sum(), uzunluk[i])?.let { b ->
             IntArray(b.width * b.height).also { b.getPixels(it, 0, b.width, 0, 0, b.width, b.height); b.recycle() }
         }
     }
-    val yer = cizim.yer(il.lat, il.lng)?.takeIf { (x, y) -> x in 0f..EN.toFloat() && y in 0f..BOY.toFloat() }
+    val yer = cizim.yer(il.lat, il.lng)?.takeIf { (x, y) -> x in 0f..en.toFloat() && y in 0f..boy.toFloat() }
     return DunyaResmi(
-        Bitmap.createBitmap(noktalar, EN, BOY, Bitmap.Config.ARGB_8888).asImageBitmap(),
-        yer?.let { Offset(it.first / EN, it.second / BOY) },
+        Bitmap.createBitmap(noktalar, en, boy, Bitmap.Config.ARGB_8888).asImageBitmap(),
+        yer?.let { Offset(it.first / en, it.second / boy) },
     )
 }
 

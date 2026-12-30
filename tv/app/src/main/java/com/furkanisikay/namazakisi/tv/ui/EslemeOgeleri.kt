@@ -163,13 +163,13 @@ fun EslemeDugmesi(
         modifier = modifier,
         shape = ClickableSurfaceDefaults.shape(RoundedCornerShape(if (buyuk) 32.dp else 24.dp)),
         colors = ClickableSurfaceDefaults.colors(
-            containerColor = if (birincil) Renkler.birincilKoyu else Renkler.kart,
+            containerColor = if (birincil) Renkler.birincilKoyu else Renkler.geceKart,
             contentColor = Renkler.metin,
             focusedContainerColor = Renkler.metin,
             focusedContentColor = Renkler.arkaplan,
         ),
         border = ClickableSurfaceDefaults.border(
-            border = Border(BorderStroke(1.dp, Renkler.sinir)),
+            border = Border(BorderStroke(1.dp, Renkler.geceSinir)),
             // Odak halkası dışa taşar: kanepeden (3 m) hangi düğmede olduğunuz görünsün.
             // inset VERİLMEZ: negatif inset, belirip büyüyen (onay penceresi) yüzeyin ilk karesinde
             // SurfaceBorderNode'u "Width and height must be ≥ 0" ile çökertti (kare hattında görüldü).

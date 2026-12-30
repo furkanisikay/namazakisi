@@ -75,6 +75,9 @@ fun odaResmi(v: Vakit): Int = when (v) {
     Vakit.YATSI -> R.drawable.oda_yatsi
 }
 
+/** Son görünen sahne: ekran değişince yenisi açılana dek bu durur, araya boş kare girmez. */
+private var sonSahne: Pair<SahneTarifi, ImageBitmap>? = null
+
 /**
  * Sahneyi çizer; tarif değişince 1,1 sn'de yenisine geçer. Resim arka planda açılır, o ana dek
  * eski sahne durur. Sağdan sola dillerde ayna çizilir: yazı hep sahnenin boş yanındadır.
@@ -83,9 +86,11 @@ fun odaResmi(v: Vakit): Int = when (v) {
 fun Sahne(tarif: SahneTarifi, simdiMs: Long, modifier: Modifier = Modifier, ornek: Int = 1) {
     val kaynaklar = LocalContext.current.resources
     val azalt = hareketAzaltilmis()
-    var gosterilen by remember { mutableStateOf<Pair<SahneTarifi, ImageBitmap>?>(null) }
+    var gosterilen by remember { mutableStateOf(sonSahne) }
     LaunchedEffect(tarif) {
-        gosterilen = withContext(Dispatchers.IO) { resimAc(kaynaklar, tarif.kaynak, ornek) }?.let { tarif to it }
+        val eldeki = gosterilen?.takeIf { it.first.kaynak == tarif.kaynak }?.second
+        gosterilen = (eldeki ?: withContext(Dispatchers.IO) { resimAc(kaynaklar, tarif.kaynak, ornek) })?.let { tarif to it }
+        if (ornek == 1) sonSahne = gosterilen
     }
     Crossfade(gosterilen, modifier.fillMaxSize().background(GECE), tween(if (azalt) 0 else 1100), label = "sahne") { g ->
         if (g != null) {
@@ -190,7 +195,7 @@ fun Oda(vakit: Vakit, ilerleme: Float, modifier: Modifier = Modifier) {
     }
     Canvas(modifier.fillMaxSize().background(GECE).yonluAyna()) {
         val hedef = IntSize(size.width.toInt(), size.height.toInt())
-        oda?.let { drawImage(it, dstOffset = IntOffset.Zero, dstSize = hedef) }
+        (oda ?: sonSahne?.second)?.let { drawImage(it, dstOffset = IntOffset.Zero, dstSize = hedef) }
         val resim = seccade ?: return@Canvas
         SECCADELER.forEachIndexed { i, (ox, oy) ->
             val t = ((ilerleme - i * .23f) / .23f).coerceIn(0f, 1f)

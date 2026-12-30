@@ -79,12 +79,18 @@ fun RehberEkrani(ayar: PanoAyarlari, onGeri: () -> Unit) {
     BackHandler(onBack = onGeri)
     var sira by remember { mutableIntStateOf(0) }
     var oynuyor by remember { mutableStateOf(false) }
+    var seritte by remember { mutableStateOf(false) }
     val odaklar = remember { DURUSLAR.map { FocusRequester() } }
     IlkOdak(odaklar[0])
     LaunchedEffect(oynuyor) {
         while (oynuyor) {
             delay(DURUS_MS)
-            if (sira < DURUSLAR.lastIndex) sira++ else oynuyor = false
+            if (sira < DURUSLAR.lastIndex) {
+                sira++
+                if (seritte) odaklar[sira].dene()
+            } else {
+                oynuyor = false
+            }
         }
     }
     val durus = DURUSLAR[sira]
@@ -120,7 +126,7 @@ fun RehberEkrani(ayar: PanoAyarlari, onGeri: () -> Unit) {
                 Spacer(Modifier.height(112.dp))
             }
             Row(
-                Modifier.align(Alignment.BottomCenter).fillMaxWidth().padding(start = 48.dp, end = 48.dp, bottom = 27.dp),
+                Modifier.align(Alignment.BottomCenter).onFocusChanged { seritte = it.hasFocus }.fillMaxWidth().padding(start = 48.dp, end = 48.dp, bottom = 27.dp),
                 horizontalArrangement = Arrangement.spacedBy(9.dp),
             ) {
                 DURUSLAR.forEachIndexed { i, d ->
@@ -137,7 +143,7 @@ fun RehberEkrani(ayar: PanoAyarlari, onGeri: () -> Unit) {
                             .weight(1f)
                             .aspectRatio(16 / 9.6f)
                             .focusRequester(odaklar[i])
-                            // Odak elle gezdirilince duruş onu izler; oynatırken odak yerinde kalır.
+                            // Odak elle gezdirilince duruş onu izler; oynatırken odak duruşu izler.
                             .onFocusChanged { if (it.isFocused && !oynuyor) sira = i }
                             .semantics { contentDescription = ad },
                     ) {
