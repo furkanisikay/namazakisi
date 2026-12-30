@@ -116,7 +116,8 @@ final class SaatHatirlatici: NSObject, UNUserNotificationCenterDelegate, @unchec
         // yine de bilekte normal bildirim olarak gelir (telefondaki ayni kayit Odak'i deler).
         icerik.interruptionLevel = .active
         let an = SaatDeposu.tarih(k.ms)
-        let bilesenler = Calendar.current.dateComponents([.year, .month, .day, .hour, .minute, .second], from: an)
+        // Dilim ACIKCA yazilir: yoksa tetik duvar saatidir ve ulke degisince plan baska anda calar.
+        let bilesenler = Calendar.current.dateComponents([.timeZone, .year, .month, .day, .hour, .minute, .second], from: an)
         let tetik = UNCalendarNotificationTrigger(dateMatching: bilesenler, repeats: false)
         return UNNotificationRequest(identifier: k.id, content: icerik, trigger: tetik)
     }
