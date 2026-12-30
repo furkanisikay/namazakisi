@@ -151,4 +151,14 @@
     <string name="rehber_yap_celse">អង្គុយមួយភ្លែតរវាងស៊ូជូតទាំងពីរ។</string>
     <string name="rehber_yap_kade">អង្គុយ ហើយសូត្រអាត់តាហ៊ីយ៉ាត់។</string>
     <string name="vakit_olusmuyor">ថ្ងៃនេះមិនអាចគណនាពេលសឡាតសម្រាប់ទីតាំងនេះបានទេ</string>
+    <string name="ilk_burada_misiniz">តើអ្នកនៅទីនេះមែនទេ?</string>
+    <string name="ilk_evet">យល់ព្រម</string>
+    <string name="ilk_sehrimi_bul">រកទីតាំងខ្ញុំ</string>
+    <string name="ilk_baska_sehir">ទីក្រុងផ្សេង</string>
+    <string name="ilk_araniyor">កំពុងរកទីតាំង</string>
+    <string name="ilk_bulunamadi">យើងរកទីតាំងរបស់អ្នកមិនឃើញទេ។ សូមជ្រើសទីក្រុងរបស់អ្នក។</string>
+    <string name="ara_soyleyin">ស្វែងរកដោយសំឡេង</string>
+    <string name="takvim_baslik">តារាងពេល</string>
+    <string name="takvim_mwl">សម្ព័ន្ធពិភពលោកមូស្លីម</string>
+    <string name="takvim_qmi">ក្រុមប្រឹក្សាមូស្លីមកូកាស</string>
 </resources>

@@ -154,4 +154,14 @@
     <string name="rehber_yap_celse">Umupo sandali sa pagitan ng dalawang sujud.</string>
     <string name="rehber_yap_kade">Umupo at bigkasin ang at-tahiyyat.</string>
     <string name="vakit_olusmuyor">Hindi makalkula ngayon ang mga oras ng dasal para sa lokasyong ito</string>
+    <string name="ilk_burada_misiniz">Narito ba kayo?</string>
+    <string name="ilk_evet">Oo</string>
+    <string name="ilk_sehrimi_bul">Hanapin ang lokasyon ko</string>
+    <string name="ilk_baska_sehir">Ibang lungsod</string>
+    <string name="ilk_araniyor">Hinahanap ang lokasyon</string>
+    <string name="ilk_bulunamadi">Hindi namin mahanap ang inyong lokasyon. Pumili ng lungsod.</string>
+    <string name="ara_soyleyin">Maghanap gamit ang boses</string>
+    <string name="takvim_baslik">Talaan ng oras</string>
+    <string name="takvim_mwl">Muslim World League</string>
+    <string name="takvim_qmi">Caucasus Muslims Board</string>
 </resources>

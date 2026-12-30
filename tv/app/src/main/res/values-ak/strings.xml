@@ -154,4 +154,14 @@
     <string name="rehber_yap_celse">Tenase kakra wɔ sujuud mmienu no ntam.</string>
     <string name="rehber_yap_kade">Tenase na kan at-tahiyyatu.</string>
     <string name="vakit_olusmuyor">Wontumi mmu nyamefrɛ mmerɛ ho akontaa wɔ ha nnɛ</string>
+    <string name="ilk_burada_misiniz">Mowɔ ha anaa?</string>
+    <string name="ilk_evet">Aane</string>
+    <string name="ilk_sehrimi_bul">Hwehwɛ me beaeɛ</string>
+    <string name="ilk_baska_sehir">Kuropɔn foforo</string>
+    <string name="ilk_araniyor">Ɛrehwehwɛ beaeɛ</string>
+    <string name="ilk_bulunamadi">Yɛanhunu wo beaeɛ. Paw wo kuropɔn.</string>
+    <string name="ara_soyleyin">Fa kasa hwehwɛ</string>
+    <string name="takvim_baslik">Berɛ krataa</string>
+    <string name="takvim_mwl">Muslim World League</string>
+    <string name="takvim_qmi">Caucasus Muslimfoɔ Badwa</string>
 </resources>

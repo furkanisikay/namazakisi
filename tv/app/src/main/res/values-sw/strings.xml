@@ -154,4 +154,14 @@
     <string name="rehber_yap_celse">Kaa kidogo kati ya sijda mbili.</string>
     <string name="rehber_yap_kade">Kaa na usome at-tahiyyatu.</string>
     <string name="vakit_olusmuyor">Leo nyakati za Swala haziwezi kukokotolewa kwa mahali hapa</string>
+    <string name="ilk_burada_misiniz">Je, mko hapa?</string>
+    <string name="ilk_evet">Ndiyo</string>
+    <string name="ilk_sehrimi_bul">Tafuta mahali nilipo</string>
+    <string name="ilk_baska_sehir">Mji mwingine</string>
+    <string name="ilk_araniyor">Inatafuta mahali</string>
+    <string name="ilk_bulunamadi">Hatukuweza kupata mahali ulipo. Chagua mji wako.</string>
+    <string name="ara_soyleyin">Tafuta kwa sauti</string>
+    <string name="takvim_baslik">Ratiba</string>
+    <string name="takvim_mwl">Jumuiya ya Kiislamu ya Ulimwengu (MWL)</string>
+    <string name="takvim_qmi">Bodi ya Waislamu wa Caucasus</string>
 </resources>

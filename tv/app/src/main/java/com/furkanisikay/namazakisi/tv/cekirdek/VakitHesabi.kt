@@ -145,9 +145,7 @@ object VakitHesabi {
 
     /** Telefonun `hesapParametreleriOlustur` çıktısının adhan2 karşılığı (düzeltmeler toplam). */
     private fun parametreler(h: TvHesap, tarih: LocalDate): CalculationParameters {
-        val ramazanEki = h.ramazan
-            ?.takeIf { h.yatsiAraligi > 0 && !tarih.isBefore(it.bas) && !tarih.isAfter(it.son) }
-            ?.dk ?: 0
+        val ramazanEki = h.ramazan.firstOrNull { h.yatsiAraligi > 0 && tarih in it.bas..it.son }?.dk ?: 0
         return CalculationParameters(
             fajrAngle = h.fecrAcisi,
             ishaAngle = h.yatsiAcisi,

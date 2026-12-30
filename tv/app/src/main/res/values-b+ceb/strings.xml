@@ -154,4 +154,14 @@
     <string name="rehber_yap_celse">Lingkod kadiyot taliwala sa duha ka sujud.</string>
     <string name="rehber_yap_kade">Lingkod ug litoka ang at-tahiyyat.</string>
     <string name="vakit_olusmuyor">Dili makalkulo ang mga oras sa Salah niining lokasyon karon</string>
+    <string name="ilk_burada_misiniz">Ania ba mo dinhi?</string>
+    <string name="ilk_evet">Oo</string>
+    <string name="ilk_sehrimi_bul">Pangitaa ang akong lokasyon</string>
+    <string name="ilk_baska_sehir">Laing siyudad</string>
+    <string name="ilk_araniyor">Gipangita ang lokasyon</string>
+    <string name="ilk_bulunamadi">Wala namo makit-an ang inyong lokasyon. Pilia ang inyong siyudad.</string>
+    <string name="ara_soyleyin">Pangitaa pinaagi sa tingog</string>
+    <string name="takvim_baslik">Iskedyul sa oras</string>
+    <string name="takvim_mwl">Muslim World League</string>
+    <string name="takvim_qmi">Caucasus Muslims Board</string>
 </resources>

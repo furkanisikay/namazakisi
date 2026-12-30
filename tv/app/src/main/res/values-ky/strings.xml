@@ -154,4 +154,14 @@
     <string name="rehber_yap_celse">Эки сажданын ортосунда бир аз отуруңуз.</string>
     <string name="rehber_yap_kade">Отуруп «Аттахиятты» окуңуз.</string>
     <string name="vakit_olusmuyor">Бул жайгашкан жер үчүн бүгүн намаз убактыларын эсептөө мүмкүн эмес</string>
+    <string name="ilk_burada_misiniz">Ушул жердесизби?</string>
+    <string name="ilk_evet">Ооба</string>
+    <string name="ilk_sehrimi_bul">Жайгашкан жеримди аныктоо</string>
+    <string name="ilk_baska_sehir">Башка шаар</string>
+    <string name="ilk_araniyor">Жайгашкан жер аныкталууда</string>
+    <string name="ilk_bulunamadi">Жайгашкан жериңизди аныктай алган жокпуз. Шаарыңызды тандаңыз.</string>
+    <string name="ara_soyleyin">Үн менен издөө</string>
+    <string name="takvim_baslik">Жадыбал</string>
+    <string name="takvim_mwl">Мусулман дүйнөсүнүн лигасы (MWL)</string>
+    <string name="takvim_qmi">Кавказ мусулмандар башкармалыгы</string>
 </resources>

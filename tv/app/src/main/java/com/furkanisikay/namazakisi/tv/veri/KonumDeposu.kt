@@ -4,16 +4,19 @@ import android.content.Context
 import com.furkanisikay.namazakisi.tv.cekirdek.Il
 import com.furkanisikay.namazakisi.tv.cekirdek.IlListesi
 import com.furkanisikay.namazakisi.tv.cekirdek.RakamKarari
+import com.furkanisikay.namazakisi.tv.cekirdek.Sehir
+import com.furkanisikay.namazakisi.tv.cekirdek.SehirArama
 import com.furkanisikay.namazakisi.tv.cekirdek.TvHesap
 import com.furkanisikay.namazakisi.tv.cekirdek.TvHesapCozucu
 import com.furkanisikay.namazakisi.tv.cekirdek.TvRakam
+import com.furkanisikay.namazakisi.tv.cekirdek.UlkeHesabi
 import org.json.JSONObject
 
 /**
  * TV'nin konumu — tek kalıcı ayar. SharedPreferences; yedeklemeye girmez
  * (`allowBackup=false`, telefonla aynı duruş). İki kaynak, SON YAZAN geçerli:
  * - elle seçilen il (`il_plaka`; ekran görüntüsü hattı bu anahtarı tohumluyor, adı korunur),
- * - telefondan aktarılan konum (`tel_*`; QR ya da kodla, issue: TV eşleştirme). Eşleşik telefon
+ * - telefondan aktarılan (QR ya da kodla) ya da televizyonda seçilen ilçe/dünya şehri (`tel_*`). Eşleşik telefon
  *   Türkiye dışı bir hesap yöntemi kullanıyorsa o da `tel_hesap`'ta durur; elle il ve 7 haneli
  *   kod Türkiye yoluna döner (kod Türkiye ızgarasıdır). Konumun ülkesi ve telefondaki rakam
  *   seçimleri `tel_rakam`'da (panonun rakam sistemi, `cekirdek/Rakam.kt`).
@@ -28,6 +31,17 @@ class KonumDeposu(context: Context) {
     val iller: List<Il> by lazy {
         baglam.assets.open("iller.json").bufferedReader(Charsets.UTF_8).use { IlListesi.coz(it.readText()) }
     }
+
+    /** Telefonsuz seçilebilen bütün yerler. Ağır (36 bin satır): ana iş parçacığında çağırma. */
+    fun sehirAramasi(): SehirArama = SehirArama.coz(iller, metin("ilceler.txt"), metin("dunya.bin"))
+
+    fun ulkeHesabi() = UlkeHesabi(metin("ulke-hesap.json"))
+
+    private fun metin(ad: String) = baglam.assets.open(ad).bufferedReader().use { it.readText() }
+
+    /** Elle seçilen şehir: Türkiye ili plakayla, öbürleri koordinatı ve ülkesinin takvimiyle durur. */
+    fun sehirKaydet(s: Sehir, hesap: TvHesap?) =
+        if (s.plaka != null) kaydet(s.plaka) else telefondanKaydet(s.ad, s.lat, s.lng, hesap, TvRakam(s.ulke))
 
     fun seciliPlaka(): String? = tercihler.getString(ANAHTAR_PLAKA, null)
 

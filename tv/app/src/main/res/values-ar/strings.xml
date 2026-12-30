@@ -167,4 +167,14 @@
     <string name="rehber_yap_celse">جلسة قصيرة بين السجدتين.</string>
     <string name="rehber_yap_kade">قراءة التحيات جلوسًا.</string>
     <string name="vakit_olusmuyor">يتعذّر حساب مواقيت الصلاة لهذا الموقع اليوم</string>
+    <string name="ilk_burada_misiniz">هل أنتم هنا؟</string>
+    <string name="ilk_evet">نعم</string>
+    <string name="ilk_sehrimi_bul">تحديد موقعي</string>
+    <string name="ilk_baska_sehir">مدينة أخرى</string>
+    <string name="ilk_araniyor">جارٍ تحديد الموقع</string>
+    <string name="ilk_bulunamadi">تعذّر تحديد موقعك. يُرجى اختيار مدينتك.</string>
+    <string name="ara_soyleyin">البحث بالصوت</string>
+    <string name="takvim_baslik">التقويم</string>
+    <string name="takvim_mwl">رابطة العالم الإسلامي</string>
+    <string name="takvim_qmi">إدارة مسلمي القوقاز</string>
 </resources>

@@ -157,4 +157,14 @@
     <string name="rehber_yap_celse">Stați jos pentru scurt timp între cele două prosternări.</string>
     <string name="rehber_yap_kade">Recitați Tahiyyat în poziția șezând.</string>
     <string name="vakit_olusmuyor">Orele de rugăciune nu pot fi calculate astăzi pentru această locație</string>
+    <string name="ilk_burada_misiniz">Sunteți aici?</string>
+    <string name="ilk_evet">Da</string>
+    <string name="ilk_sehrimi_bul">Găsiți-mi locația</string>
+    <string name="ilk_baska_sehir">Alt oraș</string>
+    <string name="ilk_araniyor">Se caută locația</string>
+    <string name="ilk_bulunamadi">Nu am putut găsi locația. Alegeți orașul.</string>
+    <string name="ara_soyleyin">Căutare vocală</string>
+    <string name="takvim_baslik">Calendar</string>
+    <string name="takvim_mwl">Liga Lumii Musulmane</string>
+    <string name="takvim_qmi">Consiliul Musulmanilor din Caucaz</string>
 </resources>

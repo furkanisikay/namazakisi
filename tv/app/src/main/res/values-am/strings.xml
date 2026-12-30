@@ -154,4 +154,14 @@
     <string name="rehber_yap_celse">በሁለቱ ሱጁዶች መካከል ትንሽ ይቀመጡ።</string>
     <string name="rehber_yap_kade">ተቀምጠው አተሒያቱን ያንብቡ።</string>
     <string name="vakit_olusmuyor">ዛሬ ለዚህ አካባቢ የሶላት ሰዓቶችን ማስላት አይቻልም</string>
+    <string name="ilk_burada_misiniz">እዚህ ነዎት?</string>
+    <string name="ilk_evet">አዎ</string>
+    <string name="ilk_sehrimi_bul">አካባቢዬን ፈልግ</string>
+    <string name="ilk_baska_sehir">ሌላ ከተማ</string>
+    <string name="ilk_araniyor">አካባቢን በማግኘት ላይ</string>
+    <string name="ilk_bulunamadi">አካባቢዎን ማግኘት አልቻልንም። ከተማዎን ይምረጡ።</string>
+    <string name="ara_soyleyin">በድምፅ ይፈልጉ</string>
+    <string name="takvim_baslik">የጊዜ ሰሌዳ</string>
+    <string name="takvim_mwl">የሙስሊም ዓለም ሊግ</string>
+    <string name="takvim_qmi">የካውካሰስ ሙስሊሞች ቦርድ</string>
 </resources>

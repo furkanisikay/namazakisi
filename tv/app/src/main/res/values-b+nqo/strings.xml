@@ -151,4 +151,14 @@
     <string name="rehber_yap_celse">ߊߟߎ߫ ߦߋ߫ ߛߌ߰ ߘߐߜߐ߫ ߛߎߖߎߘߎ ߝߌ߬ߟߊ ߕߍߓߍߟߍ.</string>
     <string name="rehber_yap_kade">ߊߟߎ߫ ߦߋ߫ ߛߌ߰ ߞߊ߬ ߊߕߊߤߌߦߊߕߎ ߞߊ߬ߙߊ߲߬.</string>
     <string name="vakit_olusmuyor">ߓߌ߬߸ ߛߊߟߌ ߥߊ߯ߕߌ ߟߎ߬ ߕߍ߫ ߛߋ߫ ߖߊ߬ߕߋ߬ ߟߊ߫ ߦߙߐ ߣߌ߲߬ ߦߋ߫</string>
+    <string name="ilk_burada_misiniz">ߊߟߎ߫ ߦߋ߫ ߦߊ߲߬ ߓߊ߬؟</string>
+    <string name="ilk_evet">ߐ߲߬ߤߐ߲߫</string>
+    <string name="ilk_sehrimi_bul">ߒ ߦߙߐ߫ ߢߌߣߌ</string>
+    <string name="ilk_baska_sehir">ߛߏ߬ ߜߘߍ߫</string>
+    <string name="ilk_araniyor">ߦߙߐ߫ ߓߍ߫ ߢߌߣߌ</string>
+    <string name="ilk_bulunamadi">ߊ߲ ߡߊ߬ ߛߋ߫ ߞߊ߬ ߊߟߎ߫ ߦߙߐ߫ ߛߐ߬ߘߐ߲߬. ߊߟߎ߫ ߦߋ߫ ߊߟߎ߫ ߟߊ߫ ߘߎߜߎ ߛߎߥߊ߲ߘߌ߫.</string>
+    <string name="ara_soyleyin">ߢߌߣߌ߲ߠߌ߲ ߞߊ߲ ߘߐ߫</string>
+    <string name="takvim_baslik">ߥߊ߯ߕߌ߫ ߛߓߍ߫</string>
+    <string name="takvim_mwl">ߛߌߟߊߡߍ ߘߌ߬ߢߍ ߖߍߞߎߟߎ (MWL)</string>
+    <string name="takvim_qmi">Kafikasi ߛߌߟߊߡߍ ߟߎ߬ ߢߍߡߐߜߐߦߊ</string>
 </resources>

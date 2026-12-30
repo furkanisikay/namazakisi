@@ -155,4 +155,14 @@
     <string name="rehber_yap_celse">দুই সিজদার মাঝে অল্প সময় বসুন।</string>
     <string name="rehber_yap_kade">বসে আত্তাহিয়্যাতু পড়ুন।</string>
     <string name="vakit_olusmuyor">আজ এই অবস্থানের জন্য নামাজের সময় গণনা করা যাচ্ছে না</string>
+    <string name="ilk_burada_misiniz">আপনি কি এখানে?</string>
+    <string name="ilk_evet">হ্যাঁ</string>
+    <string name="ilk_sehrimi_bul">আমার অবস্থান খুঁজুন</string>
+    <string name="ilk_baska_sehir">অন্য শহর</string>
+    <string name="ilk_araniyor">অবস্থান খোঁজা হচ্ছে</string>
+    <string name="ilk_bulunamadi">আপনার অবস্থান খুঁজে পাওয়া যায়নি। আপনার শহর বেছে নিন।</string>
+    <string name="ara_soyleyin">বলে খুঁজুন</string>
+    <string name="takvim_baslik">সময়সূচি</string>
+    <string name="takvim_mwl">মুসলিম ওয়ার্ল্ড লীগ</string>
+    <string name="takvim_qmi">ককেশাস মুসলিম বোর্ড</string>
 </resources>

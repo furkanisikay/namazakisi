@@ -25,6 +25,9 @@ adb shell wm size
 adb shell settings put system time_12_24 24 || true
 adb shell settings put global hide_error_dialogs 1 || true
 adb shell svc power stayon true || true
+# Ilk acilis sehri televizyonun saat diliminden onerir.
+adb shell cmd alarm set-timezone Europe/Istanbul || adb shell service call alarm 3 s16 Europe/Istanbul || true
+adb shell getprop persist.sys.timezone
 adb install -r "$APK"
 # TV imajinda kok yok: sistem dili degismediyse uygulamaya ozel dil (Android 13+). Pano
 # metinleri kaynak sisteminden (`values-<dil>`) gelir; aksi halde varsayilan Ingilizce cizer.
@@ -75,12 +78,16 @@ ac() {
 }
 IKINDI=2026-12-29T16:12:00
 
-# --- Ilk acilis: kurulum -> sehir -> izin sorusu ---
+# --- Ilk acilis: sehir onerisi (saat diliminden) -> baska sehir -> arama -> onay -> izin sorusu ---
 adb shell am start -W -n "$PAKET/$SINIF.ui.PanoActivity" --es an "$IKINDI"
-kare 01-kurulum 6 || true
-tus KEYCODE_DPAD_CENTER 2
-tus KEYCODE_DPAD_DOWN
-kare 02-sehir 1 || true
+kare 01-ilk-acilis 8 || true
+tus "$ILERI" 0.5
+tus "$ILERI" 0.5
+tus KEYCODE_DPAD_CENTER 3
+kare 02-sehir-ara 0 || true
+adb shell am force-stop "$PAKET"
+adb shell am start -W -n "$PAKET/$SINIF.ui.PanoActivity" --es an "$IKINDI"
+sleep 8
 tus KEYCODE_DPAD_CENTER 2
 kare 03-izin 1 || true
 

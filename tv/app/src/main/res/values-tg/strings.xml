@@ -154,4 +154,14 @@
     <string name="rehber_yap_celse">Дар байни ду саҷда каме нишинед.</string>
     <string name="rehber_yap_kade">Нишаста «Аттаҳиёт»-ро хонед.</string>
     <string name="vakit_olusmuyor">Имрӯз вақтҳои намозро барои ин макон ҳисоб кардан мумкин нест</string>
+    <string name="ilk_burada_misiniz">Шумо дар ин ҷоед?</string>
+    <string name="ilk_evet">Ҳа</string>
+    <string name="ilk_sehrimi_bul">Макони маро ёбед</string>
+    <string name="ilk_baska_sehir">Шаҳри дигар</string>
+    <string name="ilk_araniyor">Макон ҷустуҷӯ мешавад</string>
+    <string name="ilk_bulunamadi">Макони Шумо ёфт нашуд. Шаҳратонро интихоб кунед.</string>
+    <string name="ara_soyleyin">Ҷустуҷӯи овозӣ</string>
+    <string name="takvim_baslik">Тақвим</string>
+    <string name="takvim_mwl">Робитаи ҷаҳони ислом</string>
+    <string name="takvim_qmi">Идораи мусулмонони Қафқоз</string>
 </resources>

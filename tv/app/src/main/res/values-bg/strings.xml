@@ -154,4 +154,14 @@
     <string name="rehber_yap_celse">Седнете за кратко между двете седждета.</string>
     <string name="rehber_yap_kade">Четете Ет-тахийят в седнало положение.</string>
     <string name="vakit_olusmuyor">Днес времената за намаз не могат да се изчислят за това място</string>
+    <string name="ilk_burada_misiniz">Тук ли сте?</string>
+    <string name="ilk_evet">Да</string>
+    <string name="ilk_sehrimi_bul">Определете местоположението ми</string>
+    <string name="ilk_baska_sehir">Друг град</string>
+    <string name="ilk_araniyor">Определя се местоположението</string>
+    <string name="ilk_bulunamadi">Не успяхме да определим местоположението ви. Изберете града си.</string>
+    <string name="ara_soyleyin">Търсене с глас</string>
+    <string name="takvim_baslik">График</string>
+    <string name="takvim_mwl">Мюсюлманска световна лига</string>
+    <string name="takvim_qmi">Управление на мюсюлманите от Кавказ</string>
 </resources>

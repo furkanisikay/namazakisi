@@ -151,4 +151,14 @@
     <string name="rehber_yap_celse">Zĩnd-y bilf sujuud a yiibã sʋka.</string>
     <string name="rehber_yap_kade">Zĩnd-y n karem at-tahiyyatu.</string>
     <string name="vakit_olusmuyor">Rũndã, b ka tõe n geel pʋʋsg wakat zĩ-kãngã yĩng ye</string>
+    <string name="ilk_burada_misiniz">Y bee ka bɩ?</string>
+    <string name="ilk_evet">Ẽye</string>
+    <string name="ilk_sehrimi_bul">Bao-y m zĩigã</string>
+    <string name="ilk_baska_sehir">Tẽng a to</string>
+    <string name="ilk_araniyor">D baoda zĩigã</string>
+    <string name="ilk_bulunamadi">D pa yã y zĩigã ye. Tũus-y y tẽngã.</string>
+    <string name="ara_soyleyin">Bao ne koɛɛga</string>
+    <string name="takvim_baslik">Wakat-gʋlsgo</string>
+    <string name="takvim_mwl">Muslim World League</string>
+    <string name="takvim_qmi">Caucasus Muslims Board</string>
 </resources>

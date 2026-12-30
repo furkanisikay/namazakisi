@@ -16,6 +16,10 @@
  *     sûre adları; `tv/app/src/test/resources/tv-ayet-fiksturu.json` ← günün ayeti ve bayram
  *     namazı örnekleri.
  *
+ *  5. `tv/app/src/main/assets/ilceler.txt` ← ilçe merkezleri (OSM, ODbL) ve
+ *     `tv/app/src/main/assets/ulke-hesap.json` ← ülke → hesap özeti: telefon bağlanmadan seçilen
+ *     şehrin vakti telefonun ülke varsayılanıyla çıksın.
+ *
  * İki taraf da kilitli: Kotlin `VakitHesabiTest` fikstürü kendi adhan2 hesabıyla,
  * jest `TvVakitParitesi.test.ts` aynı fikstürü telefonun servisiyle doğrular.
  * Telefon hesabı/kerahat sabiti değişirse bu betiği yeniden koşun:
@@ -114,6 +118,51 @@ function main() {
   console.log(`iller: ${iller.length}, ornek: ${ornekler.length}`);
   dunyaFiksturu();
   tabloVeAyet();
+  fs.writeFileSync(path.join(KOK, 'tv/app/src/main/assets/ilceler.txt'), ilceMetni());
+  fs.writeFileSync(path.join(KOK, 'tv/app/src/main/assets/ulke-hesap.json'), JSON.stringify(ulkeHesaplari()) + '\n');
+}
+
+/** Satır: plaka, ilçe, enlem, boylam. İl merkezinin kendisi (`Merkez` ya da ille aynı ad) yazılmaz. */
+function ilceMetni() {
+  require('sucrase/register/ts');
+  const { ILCE_MERKEZLERI } = require('../../src/core/konum/ilceMerkezleriVerisi.ts');
+  return illeriOku()
+    .flatMap((il) =>
+      ILCE_MERKEZLERI[String(Number(il.plaka))]
+        .filter(([, ad]) => ad !== 'Merkez' && ad !== il.ad)
+        .map(([, ad, lat, lng]) => `${il.plaka}\t${ad}\t${lat}\t${lng}\n`),
+    )
+    .join('');
+}
+
+/** `ulkeler[kod]` = [özet sırası, yüksek enlemdeki özet sırası]; -1 = Diyanet (TV'nin Türkiye yolu). */
+function ulkeHesaplari() {
+  require('sucrase/register/ts');
+  const { tvHesapOzeti } = require('../../src/core/vakit/tvHesapOzeti.ts');
+  const { UMMUL_KURA_RAMAZAN, YUKSEK_ENLEM_ESIGI } = require('../../src/core/vakit/hesapProfilleri.ts');
+  const { ulkeVarsayilani, ULKE_ALTERNATIFLERI } = require('../../src/core/vakit/ulkeProfilleri.ts');
+  const ozetler = [];
+  const sira = (ayar, enlem) => {
+    const ozet = tvHesapOzeti(ayar, enlem, new Date(2026, 0, 1));
+    if (!ozet) return -1;
+    if (ozet.rmz) ozet.rmz = UMMUL_KURA_RAMAZAN.map(([b, s]) => ({ b, s, dk: ozet.rmz.dk }));
+    const metin = JSON.stringify(ozet);
+    if (!ozetler.includes(metin)) ozetler.push(metin);
+    return ozetler.indexOf(metin);
+  };
+  const ikisi = (ayar) => [sira(ayar, 0), sira(ayar, YUKSEK_ENLEM_ESIGI + 1)];
+  const kodlar = new Set(
+    fs.readFileSync(path.join(KOK, 'assets/konum/dunya.bin'), 'utf8').split('\n')
+      .filter((s) => s && !s.startsWith('#')).map((s) => s.split('\t')[4]),
+  );
+  const ulkeler = {};
+  for (const kod of [...kodlar].filter((k) => /^[A-Z]{2}$/.test(k)).sort()) {
+    const { profil, ikindi } = ulkeVarsayilani(kod);
+    ulkeler[kod] = ikisi(ikindi ? { profil, ikindi } : { profil });
+  }
+  const esit = {};
+  for (const [kod, profil] of Object.entries(ULKE_ALTERNATIFLERI)) esit[kod] = ikisi({ profil });
+  return { esik: YUKSEK_ENLEM_ESIGI, ulkeler, esit, ozetler: ozetler.map((o) => JSON.parse(o)) };
 }
 
 function tabloVeAyet() {
@@ -212,4 +261,6 @@ function dunyaFiksturu() {
   console.log(`dunya ornek: ${ornekler.length}`);
 }
 
-main();
+if (require.main === module) main();
+
+module.exports = { ilceMetni, ulkeHesaplari };

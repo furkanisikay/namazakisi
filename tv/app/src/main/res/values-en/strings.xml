@@ -154,4 +154,14 @@
     <string name="rehber_yap_celse">Sit briefly between the two sujuds.</string>
     <string name="rehber_yap_kade">Recite the Tahiyyat while sitting.</string>
     <string name="vakit_olusmuyor">Prayer times can’t be calculated for this location today</string>
+    <string name="ilk_burada_misiniz">Are you here?</string>
+    <string name="ilk_evet">Yes</string>
+    <string name="ilk_sehrimi_bul">Find my location</string>
+    <string name="ilk_baska_sehir">Another city</string>
+    <string name="ilk_araniyor">Finding location</string>
+    <string name="ilk_bulunamadi">We couldn’t find your location. Choose your city.</string>
+    <string name="ara_soyleyin">Search by voice</string>
+    <string name="takvim_baslik">Timetable</string>
+    <string name="takvim_mwl">Muslim World League</string>
+    <string name="takvim_qmi">Caucasus Muslims Board</string>
 </resources>

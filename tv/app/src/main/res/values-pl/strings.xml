@@ -160,4 +160,14 @@
     <string name="rehber_yap_celse">Usiądź na chwilę między dwoma pokłonami.</string>
     <string name="rehber_yap_kade">Recytuj Tahijjat w siadzie.</string>
     <string name="vakit_olusmuyor">Dziś nie można obliczyć czasów modlitw dla tej lokalizacji</string>
+    <string name="ilk_burada_misiniz">Czy to tutaj?</string>
+    <string name="ilk_evet">Tak</string>
+    <string name="ilk_sehrimi_bul">Znajdź moją lokalizację</string>
+    <string name="ilk_baska_sehir">Inne miasto</string>
+    <string name="ilk_araniyor">Ustalanie lokalizacji</string>
+    <string name="ilk_bulunamadi">Nie udało się ustalić lokalizacji. Wybierz miasto.</string>
+    <string name="ara_soyleyin">Wyszukiwanie głosowe</string>
+    <string name="takvim_baslik">Kalendarz</string>
+    <string name="takvim_mwl">Muzułmańska Liga Świata</string>
+    <string name="takvim_qmi">Zarząd Muzułmanów Kaukazu</string>
 </resources>

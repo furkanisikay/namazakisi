@@ -157,4 +157,14 @@
     <string name="rehber_yap_celse">Asseyez-vous un court instant entre les deux prosternations.</string>
     <string name="rehber_yap_kade">Récitez le Tahiyyat en position assise.</string>
     <string name="vakit_olusmuyor">Impossible de calculer les heures de prière pour ce lieu aujourd’hui</string>
+    <string name="ilk_burada_misiniz">Êtes-vous ici ?</string>
+    <string name="ilk_evet">Oui</string>
+    <string name="ilk_sehrimi_bul">Trouver ma position</string>
+    <string name="ilk_baska_sehir">Autre ville</string>
+    <string name="ilk_araniyor">Recherche de la position</string>
+    <string name="ilk_bulunamadi">Votre position est introuvable. Choisissez votre ville.</string>
+    <string name="ara_soyleyin">Recherche vocale</string>
+    <string name="takvim_baslik">Calendrier</string>
+    <string name="takvim_mwl">Ligue islamique mondiale</string>
+    <string name="takvim_qmi">Administration des musulmans du Caucase</string>
 </resources>

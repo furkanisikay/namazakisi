@@ -154,4 +154,14 @@
     <string name="rehber_yap_celse">ორ სეჯდეს შორის ცოტა ხნით დაჯექით.</string>
     <string name="rehber_yap_kade">დამჯდარმა წაიკითხეთ თაჰიათი.</string>
     <string name="vakit_olusmuyor">დღეს ამ მდებარეობისთვის ლოცვის დროების გამოთვლა შეუძლებელია</string>
+    <string name="ilk_burada_misiniz">აქ ხართ?</string>
+    <string name="ilk_evet">დიახ</string>
+    <string name="ilk_sehrimi_bul">ჩემი მდებარეობის პოვნა</string>
+    <string name="ilk_baska_sehir">სხვა ქალაქი</string>
+    <string name="ilk_araniyor">მდებარეობა იძებნება</string>
+    <string name="ilk_bulunamadi">თქვენი მდებარეობა ვერ ვიპოვეთ. აირჩიეთ ქალაქი.</string>
+    <string name="ara_soyleyin">ხმით ძიება</string>
+    <string name="takvim_baslik">განრიგი</string>
+    <string name="takvim_mwl">მსოფლიო მუსლიმური ლიგა</string>
+    <string name="takvim_qmi">კავკასიის მუსლიმთა სამმართველო</string>
 </resources>

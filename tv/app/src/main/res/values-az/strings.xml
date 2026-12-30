@@ -154,4 +154,14 @@
     <string name="rehber_yap_celse">İki səcdə arasında qısa müddət oturun.</string>
     <string name="rehber_yap_kade">Oturaraq Təhiyyatı oxuyun.</string>
     <string name="vakit_olusmuyor">Bu məkan üçün bu gün namaz vaxtları hesablana bilmir</string>
+    <string name="ilk_burada_misiniz">Buradasınız?</string>
+    <string name="ilk_evet">Bəli</string>
+    <string name="ilk_sehrimi_bul">Məkanımı tapın</string>
+    <string name="ilk_baska_sehir">Başqa şəhər</string>
+    <string name="ilk_araniyor">Məkan müəyyən edilir</string>
+    <string name="ilk_bulunamadi">Məkanınız tapılmadı. Şəhərinizi seçin.</string>
+    <string name="ara_soyleyin">Səslə axtarın</string>
+    <string name="takvim_baslik">Təqvim</string>
+    <string name="takvim_mwl">Müsəlman Dünyası Liqası</string>
+    <string name="takvim_qmi">Qafqaz Müsəlmanları İdarəsi</string>
 </resources>

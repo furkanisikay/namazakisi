@@ -151,4 +151,14 @@
     <string name="rehber_yap_celse">Ẹ jókòó díẹ̀ láàárín sùjúdù méjèèjì.</string>
     <string name="rehber_yap_kade">Ẹ jókòó, kí ẹ sì ka àtàyá.</string>
     <string name="vakit_olusmuyor">A kò lè ṣírò àwọn àkókò ìrun fún ibùdó yìí lónìí</string>
+    <string name="ilk_burada_misiniz">Ṣé ibí ni ẹ wà?</string>
+    <string name="ilk_evet">Bẹ́ẹ̀ ni</string>
+    <string name="ilk_sehrimi_bul">Wá ibùdó mi</string>
+    <string name="ilk_baska_sehir">Ìlú mìíràn</string>
+    <string name="ilk_araniyor">À ń wá ibùdó</string>
+    <string name="ilk_bulunamadi">A kò rí ibùdó yín. Ẹ yan ìlú yín.</string>
+    <string name="ara_soyleyin">Fi ohùn wá a</string>
+    <string name="takvim_baslik">Àkọsílẹ̀ àkókò</string>
+    <string name="takvim_mwl">Muslim World League</string>
+    <string name="takvim_qmi">Caucasus Muslims Board</string>
 </resources>

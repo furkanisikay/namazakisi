@@ -154,4 +154,14 @@
     <string name="rehber_yap_celse">Καθίστε για λίγο ανάμεσα στις δύο γονυκλισίες.</string>
     <string name="rehber_yap_kade">Διαβάστε το Ταχιγιάτ καθιστοί.</string>
     <string name="vakit_olusmuyor">Οι ώρες προσευχής δεν μπορούν να υπολογιστούν σήμερα για αυτήν την τοποθεσία</string>
+    <string name="ilk_burada_misiniz">Είστε εδώ;</string>
+    <string name="ilk_evet">Ναι</string>
+    <string name="ilk_sehrimi_bul">Εύρεση της τοποθεσίας μου</string>
+    <string name="ilk_baska_sehir">Άλλη πόλη</string>
+    <string name="ilk_araniyor">Εύρεση τοποθεσίας</string>
+    <string name="ilk_bulunamadi">Δεν βρέθηκε η τοποθεσία σας. Επιλέξτε την πόλη σας.</string>
+    <string name="ara_soyleyin">Φωνητική αναζήτηση</string>
+    <string name="takvim_baslik">Ωρολόγιο</string>
+    <string name="takvim_mwl">Παγκόσμιος Μουσουλμανικός Σύνδεσμος (MWL)</string>
+    <string name="takvim_qmi">Συμβούλιο Μουσουλμάνων του Καυκάσου</string>
 </resources>

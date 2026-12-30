@@ -154,4 +154,14 @@
     <string name="rehber_yap_celse">இரண்டு ஸஜ்தாக்களுக்கு இடையே சிறிது நேரம் அமரவும்.</string>
     <string name="rehber_yap_kade">அமர்ந்தபடி அத்தஹிய்யாத் ஓதவும்.</string>
     <string name="vakit_olusmuyor">இன்று இந்த இருப்பிடத்திற்குத் தொழுகை நேரங்களைக் கணக்கிட முடியவில்லை</string>
+    <string name="ilk_burada_misiniz">நீங்கள் இங்கே இருக்கிறீர்களா?</string>
+    <string name="ilk_evet">ஆம்</string>
+    <string name="ilk_sehrimi_bul">என் இருப்பிடத்தைக் கண்டறி</string>
+    <string name="ilk_baska_sehir">வேறு நகரம்</string>
+    <string name="ilk_araniyor">இருப்பிடம் கண்டறியப்படுகிறது</string>
+    <string name="ilk_bulunamadi">உங்கள் இருப்பிடத்தைக் கண்டறிய முடியவில்லை. உங்கள் நகரத்தைத் தேர்ந்தெடுக்கவும்.</string>
+    <string name="ara_soyleyin">குரல் மூலம் தேடுக</string>
+    <string name="takvim_baslik">நேர அட்டவணை</string>
+    <string name="takvim_mwl">முஸ்லிம் உலக லீக்</string>
+    <string name="takvim_qmi">காகசஸ் முஸ்லிம்கள் வாரியம்</string>
 </resources>

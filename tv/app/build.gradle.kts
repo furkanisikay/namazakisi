@@ -116,6 +116,7 @@ val paylasilanAsset = tasks.register<Sync>("paylasilanAsset") {
         into("ayet")
     }
     from(telefonKoku.resolve("android/app/src/main/res/raw/dunya_karolari.bin"))
+    from(telefonKoku.resolve("assets/konum")) { include("dunya.bin") }
     into(paylasilan.map { it.dir("assets") })
 }
 val paylasilanKotlin = tasks.register<Sync>("paylasilanKotlin") {

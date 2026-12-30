@@ -151,4 +151,14 @@
     <string name="rehber_yap_celse">Mwicare akanya gato hagati ya sijida zompi.</string>
     <string name="rehber_yap_kade">Mwicare musome at-tahiyyatu.</string>
     <string name="vakit_olusmuyor">Uyu musi ibihe vy’isengesho ntibishobora guharurwa kuri iki kibanza</string>
+    <string name="ilk_burada_misiniz">Muri hano?</string>
+    <string name="ilk_evet">Ego</string>
+    <string name="ilk_sehrimi_bul">Murondere ikibanza canje</string>
+    <string name="ilk_baska_sehir">Ikindi gisagara</string>
+    <string name="ilk_araniyor">Ikibanza kiriko kiraronderwa</string>
+    <string name="ilk_bulunamadi">Ntitwashoboye kubona ikibanza canyu. Muhitemwo igisagara canyu.</string>
+    <string name="ara_soyleyin">Murondere n’ijwi</string>
+    <string name="takvim_baslik">Urutonde</string>
+    <string name="takvim_mwl">Ishirahamwe ry’Abisilamu ku Isi (MWL)</string>
+    <string name="takvim_qmi">Inama y’Abisilamu bo muri Kawukaze</string>
 </resources>

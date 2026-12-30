@@ -151,4 +151,14 @@
     <string name="rehber_yap_celse">Ngồi một lát giữa hai lần sujud.</string>
     <string name="rehber_yap_kade">Ngồi và đọc at-tahiyyat.</string>
     <string name="vakit_olusmuyor">Hôm nay không thể tính giờ Salah cho vị trí này</string>
+    <string name="ilk_burada_misiniz">Bạn ở đây phải không?</string>
+    <string name="ilk_evet">Có</string>
+    <string name="ilk_sehrimi_bul">Tìm vị trí của tôi</string>
+    <string name="ilk_baska_sehir">Thành phố khác</string>
+    <string name="ilk_araniyor">Đang tìm vị trí</string>
+    <string name="ilk_bulunamadi">Không tìm thấy vị trí của bạn. Hãy chọn thành phố.</string>
+    <string name="ara_soyleyin">Tìm bằng giọng nói</string>
+    <string name="takvim_baslik">Lịch</string>
+    <string name="takvim_mwl">Liên đoàn Hồi giáo Thế giới</string>
+    <string name="takvim_qmi">Ban Hồi giáo Kavkaz</string>
 </resources>

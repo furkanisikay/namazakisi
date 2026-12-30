@@ -160,4 +160,14 @@
     <string name="rehber_yap_celse">İki secde arasında kısa bir süre oturun.</string>
     <string name="rehber_yap_kade">Tahiyyât’ı oturarak okuyun.</string>
     <string name="vakit_olusmuyor">Bu konumda bugün vakit hesaplanamıyor</string>
+    <string name="ilk_burada_misiniz">Burada mısınız?</string>
+    <string name="ilk_evet">Evet</string>
+    <string name="ilk_sehrimi_bul">Şehrimi bul</string>
+    <string name="ilk_baska_sehir">Başka şehir</string>
+    <string name="ilk_araniyor">Şehriniz aranıyor</string>
+    <string name="ilk_bulunamadi">Konumunuz bulunamadı. Şehrinizi seçin.</string>
+    <string name="ara_soyleyin">Sesle arayın</string>
+    <string name="takvim_baslik">Takvim</string>
+    <string name="takvim_mwl">Müslüman Dünya Birliği</string>
+    <string name="takvim_qmi">Kafkas Müslümanları İdaresi</string>
 </resources>

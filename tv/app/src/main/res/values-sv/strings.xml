@@ -154,4 +154,14 @@
     <string name="rehber_yap_celse">Sitt en kort stund mellan de två sujud.</string>
     <string name="rehber_yap_kade">Läs Tahiyyat sittande.</string>
     <string name="vakit_olusmuyor">Bönetiderna kan inte beräknas för den här platsen i dag</string>
+    <string name="ilk_burada_misiniz">Är du här?</string>
+    <string name="ilk_evet">Ja</string>
+    <string name="ilk_sehrimi_bul">Hitta min plats</string>
+    <string name="ilk_baska_sehir">En annan stad</string>
+    <string name="ilk_araniyor">Hittar plats</string>
+    <string name="ilk_bulunamadi">Vi kunde inte hitta din plats. Välj din stad.</string>
+    <string name="ara_soyleyin">Sök med rösten</string>
+    <string name="takvim_baslik">Tidtabell</string>
+    <string name="takvim_mwl">Muslimska världsligan (MWL)</string>
+    <string name="takvim_qmi">Kaukasiens muslimska råd</string>
 </resources>

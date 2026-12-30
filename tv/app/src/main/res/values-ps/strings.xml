@@ -154,4 +154,14 @@
     <string name="rehber_yap_celse">د دوو سجدو ترمنځ لږ کېنئ.</string>
     <string name="rehber_yap_kade">په ناسته التحیات ولولئ.</string>
     <string name="vakit_olusmuyor">نن د دې موقعیت لپاره د لمانځه وختونه نه شي محاسبه کېدای</string>
+    <string name="ilk_burada_misiniz">تاسو دلته یاست؟</string>
+    <string name="ilk_evet">هو</string>
+    <string name="ilk_sehrimi_bul">زما موقعیت ومومئ</string>
+    <string name="ilk_baska_sehir">بل ښار</string>
+    <string name="ilk_araniyor">موقعیت موندل کېږي</string>
+    <string name="ilk_bulunamadi">ستاسو موقعیت ونه موندل شو. خپل ښار وټاکئ.</string>
+    <string name="ara_soyleyin">په غږ لټون</string>
+    <string name="takvim_baslik">جدول</string>
+    <string name="takvim_mwl">د اسلامي نړۍ رابطه</string>
+    <string name="takvim_qmi">د قفقاز د مسلمانانو اداره</string>
 </resources>

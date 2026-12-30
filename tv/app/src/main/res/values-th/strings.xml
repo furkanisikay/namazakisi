@@ -151,4 +151,14 @@
     <string name="rehber_yap_celse">นั่งครู่หนึ่งระหว่างสองสุญูด</string>
     <string name="rehber_yap_kade">นั่งแล้วอ่านอัตตะฮียาต</string>
     <string name="vakit_olusmuyor">วันนี้ไม่สามารถคำนวณเวลาละหมาดสำหรับตำแหน่งนี้ได้</string>
+    <string name="ilk_burada_misiniz">คุณอยู่ที่นี่ใช่ไหม</string>
+    <string name="ilk_evet">ใช่</string>
+    <string name="ilk_sehrimi_bul">หาตำแหน่งของฉัน</string>
+    <string name="ilk_baska_sehir">เมืองอื่น</string>
+    <string name="ilk_araniyor">กำลังหาตำแหน่ง</string>
+    <string name="ilk_bulunamadi">หาตำแหน่งของคุณไม่พบ โปรดเลือกเมืองของคุณ</string>
+    <string name="ara_soyleyin">ค้นหาด้วยเสียง</string>
+    <string name="takvim_baslik">ตารางเวลา</string>
+    <string name="takvim_mwl">สันนิบาตมุสลิมโลก (MWL)</string>
+    <string name="takvim_qmi">คณะกรรมการมุสลิมคอเคซัส</string>
 </resources>

@@ -154,4 +154,14 @@
     <string name="rehber_yap_celse">Di navbera du secdeyan de hinekî rûnin.</string>
     <string name="rehber_yap_kade">Rûniştî Tehiyatê bixwînin.</string>
     <string name="vakit_olusmuyor">Îro demên nimêjê ji bo vî cihî nayên hesabkirin</string>
+    <string name="ilk_burada_misiniz">Hûn li vir in?</string>
+    <string name="ilk_evet">Erê</string>
+    <string name="ilk_sehrimi_bul">Cihê min bibînin</string>
+    <string name="ilk_baska_sehir">Bajarekî din</string>
+    <string name="ilk_araniyor">Cih tê dîtin</string>
+    <string name="ilk_bulunamadi">Me cihê we nedît. Bajarê xwe hilbijêrin.</string>
+    <string name="ara_soyleyin">Bi deng bigerin</string>
+    <string name="takvim_baslik">Salname</string>
+    <string name="takvim_mwl">Komeleya Cîhana Îslamê (MWL)</string>
+    <string name="takvim_qmi">Desteya Misilmanên Kafkasyayê</string>
 </resources>

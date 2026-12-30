@@ -155,4 +155,14 @@
     <string name="rehber_yap_celse">Ikki sajda orasida biroz oʻtiring.</string>
     <string name="rehber_yap_kade">Oʻtirgan holda Attahiyotni oʻqing.</string>
     <string name="vakit_olusmuyor">Bugun bu joy uchun namoz vaqtlarini hisoblab boʻlmaydi</string>
+    <string name="ilk_burada_misiniz">Shu yerdamisiz?</string>
+    <string name="ilk_evet">Ha</string>
+    <string name="ilk_sehrimi_bul">Joylashuvimni aniqlash</string>
+    <string name="ilk_baska_sehir">Boshqa shahar</string>
+    <string name="ilk_araniyor">Joylashuv aniqlanmoqda</string>
+    <string name="ilk_bulunamadi">Joylashuvingizni aniqlay olmadik. Shahringizni tanlang.</string>
+    <string name="ara_soyleyin">Ovoz bilan qidirish</string>
+    <string name="takvim_baslik">Taqvim</string>
+    <string name="takvim_mwl">Musulmon olami ligasi</string>
+    <string name="takvim_qmi">Kavkaz musulmonlari idorasi</string>
 </resources>

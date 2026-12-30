@@ -35,10 +35,10 @@ import java.time.ZoneId
 
 class Dugme(val metin: String, val ikon: Int?, val onClick: () -> Unit)
 
-/** Tek soruluk ekran: sahne, büyük cümle, bir satır açıklama, düğmeler (ilki önerilen). */
+/** Tek soruluk ekran: sahne, büyük cümle, bir satır açıklama, düğmeler (ilki önerilen; [esit] ise hiçbiri öne çıkmaz). */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun SoruSahnesi(sahne: SahneTarifi, baslik: String, alt: String?, dugmeler: List<Dugme>, onGeri: (() -> Unit)?) {
+fun SoruSahnesi(sahne: SahneTarifi, baslik: String, alt: String?, dugmeler: List<Dugme>, onGeri: (() -> Unit)?, esit: Boolean = false) {
     if (onGeri != null) BackHandler(onBack = onGeri)
     val simdi = remember { Saat.simdi() }
     val odak = remember { FocusRequester() }
@@ -60,7 +60,7 @@ fun SoruSahnesi(sahne: SahneTarifi, baslik: String, alt: String?, dugmeler: List
             }
             FlowRow(horizontalArrangement = Arrangement.spacedBy(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 dugmeler.forEachIndexed { i, d ->
-                    SahneDugmesi(d.metin, d.ikon, d.onClick, if (i == 0) Modifier.focusRequester(odak) else Modifier, ana = i == 0)
+                    SahneDugmesi(d.metin, d.ikon, d.onClick, if (i == 0) Modifier.focusRequester(odak) else Modifier, ana = i == 0 && !esit)
                 }
             }
         }

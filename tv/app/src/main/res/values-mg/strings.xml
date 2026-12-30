@@ -154,4 +154,14 @@
     <string name="rehber_yap_celse">Mipetraha kely eo anelanelan\'ny sojoda roa.</string>
     <string name="rehber_yap_kade">Mipetraha ary vakio ny at-tahiyyat.</string>
     <string name="vakit_olusmuyor">Tsy azo kajiana anio ny fotoanan’ny soalat ho an’ity toerana ity</string>
+    <string name="ilk_burada_misiniz">Eto ve ianao?</string>
+    <string name="ilk_evet">Eny</string>
+    <string name="ilk_sehrimi_bul">Tadiavo ny toerako</string>
+    <string name="ilk_baska_sehir">Tanàna hafa</string>
+    <string name="ilk_araniyor">Tadiavina ny toerana</string>
+    <string name="ilk_bulunamadi">Tsy hitanay ny toeranao. Fidio ny tanànanao.</string>
+    <string name="ara_soyleyin">Hitady amin\'ny feo</string>
+    <string name="takvim_baslik">Tetiandro</string>
+    <string name="takvim_mwl">Ligin\'ny Tontolo Silamo</string>
+    <string name="takvim_qmi">Biraon\'ny Silamo any Kaokazy</string>
 </resources>

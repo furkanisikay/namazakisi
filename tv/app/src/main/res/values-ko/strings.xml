@@ -151,4 +151,14 @@
     <string name="rehber_yap_celse">두 수주드 사이에 잠시 앉으세요.</string>
     <string name="rehber_yap_kade">앉아서 앗타히야트를 읽으세요.</string>
     <string name="vakit_olusmuyor">오늘은 이 위치의 예배 시간을 계산할 수 없습니다</string>
+    <string name="ilk_burada_misiniz">이곳에 계신가요?</string>
+    <string name="ilk_evet">예</string>
+    <string name="ilk_sehrimi_bul">내 위치 찾기</string>
+    <string name="ilk_baska_sehir">다른 도시</string>
+    <string name="ilk_araniyor">위치를 찾는 중</string>
+    <string name="ilk_bulunamadi">위치를 찾을 수 없습니다. 도시를 선택하세요.</string>
+    <string name="ara_soyleyin">음성으로 검색</string>
+    <string name="takvim_baslik">시간표</string>
+    <string name="takvim_mwl">무슬림 세계 연맹</string>
+    <string name="takvim_qmi">코카서스 무슬림청</string>
 </resources>

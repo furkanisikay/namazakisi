@@ -154,4 +154,14 @@
     <string name="rehber_yap_celse">రెండు సజ్దాల మధ్య కొద్దిసేపు కూర్చోండి.</string>
     <string name="rehber_yap_kade">కూర్చుని అత్తహియ్యాత్ చదవండి.</string>
     <string name="vakit_olusmuyor">ఈరోజు ఈ లొకేషన్‌కు నమాజ్ సమయాలను లెక్కించడం సాధ్యం కాదు</string>
+    <string name="ilk_burada_misiniz">మీరు ఇక్కడ ఉన్నారా?</string>
+    <string name="ilk_evet">అవును</string>
+    <string name="ilk_sehrimi_bul">నా లొకేషన్‌ను కనుగొనండి</string>
+    <string name="ilk_baska_sehir">మరో నగరం</string>
+    <string name="ilk_araniyor">లొకేషన్ కనుగొంటోంది</string>
+    <string name="ilk_bulunamadi">మీ లొకేషన్‌ను కనుగొనలేకపోయాం. మీ నగరాన్ని ఎంచుకోండి.</string>
+    <string name="ara_soyleyin">మాట్లాడి వెతకండి</string>
+    <string name="takvim_baslik">టైమ్‌టేబుల్</string>
+    <string name="takvim_mwl">ముస్లిం వరల్డ్ లీగ్</string>
+    <string name="takvim_qmi">కాకసస్ ముస్లిముల బోర్డు</string>
 </resources>

@@ -152,4 +152,14 @@
     <string name="rehber_yap_celse">Ике сәҗдә арасында бераз утырыгыз.</string>
     <string name="rehber_yap_kade">Утырып «Әттәхият»не укыгыз.</string>
     <string name="vakit_olusmuyor">Бүген бу урын өчен намаз вакытларын исәпләп булмый</string>
+    <string name="ilk_burada_misiniz">Сез мондамы?</string>
+    <string name="ilk_evet">Әйе</string>
+    <string name="ilk_sehrimi_bul">Урнашу урынымны табу</string>
+    <string name="ilk_baska_sehir">Башка шәһәр</string>
+    <string name="ilk_araniyor">Урын билгеләнә</string>
+    <string name="ilk_bulunamadi">Урнашу урыныгыз табылмады. Шәһәрегезне сайлагыз.</string>
+    <string name="ara_soyleyin">Тавыш белән эзләү</string>
+    <string name="takvim_baslik">Календарь</string>
+    <string name="takvim_mwl">Бөтендөнья мөселман лигасы</string>
+    <string name="takvim_qmi">Кавказ мөселманнары идарәсе</string>
 </resources>

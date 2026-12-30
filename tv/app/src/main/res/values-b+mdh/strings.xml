@@ -152,4 +152,14 @@
     <string name="rehber_yap_celse">Umagayan kanu sa paydu sa pageletan nu duwa a sujud.</string>
     <string name="rehber_yap_kade">Umagayan kanu endu batia nu su at-tahiyyat.</string>
     <string name="vakit_olusmuyor">Di mabilang su manga waktu nu sambayang sa nya lokasyun saguna a gay</string>
+    <string name="ilk_burada_misiniz">Siya kanu ba?</string>
+    <string name="ilk_evet">Uway</string>
+    <string name="ilk_sehrimi_bul">Tuntayen su lokasyun ku</string>
+    <string name="ilk_baska_sehir">Salakaw a inged</string>
+    <string name="ilk_araniyor">Pedtuntayen su lokasyun</string>
+    <string name="ilk_bulunamadi">Da nami matuntay su lokasyun nu. Pamili sa inged nu.</string>
+    <string name="ara_soyleyin">Pangilay sa suwala</string>
+    <string name="takvim_baslik">Iskedyul</string>
+    <string name="takvim_mwl">Muslim World League</string>
+    <string name="takvim_qmi">Caucasus Muslims Board</string>
 </resources>

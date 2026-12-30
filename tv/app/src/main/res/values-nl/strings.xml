@@ -154,4 +154,14 @@
     <string name="rehber_yap_celse">Zit kort tussen de twee neerknielingen.</string>
     <string name="rehber_yap_kade">Reciteer de Tahiyyat terwijl u zit.</string>
     <string name="vakit_olusmuyor">Voor deze locatie kunnen vandaag geen gebedstijden worden berekend</string>
+    <string name="ilk_burada_misiniz">Bent u hier?</string>
+    <string name="ilk_evet">Ja</string>
+    <string name="ilk_sehrimi_bul">Mijn locatie bepalen</string>
+    <string name="ilk_baska_sehir">Andere stad</string>
+    <string name="ilk_araniyor">Locatie wordt bepaald</string>
+    <string name="ilk_bulunamadi">Uw locatie is niet gevonden. Kies uw stad.</string>
+    <string name="ara_soyleyin">Zoeken met uw stem</string>
+    <string name="takvim_baslik">Rooster</string>
+    <string name="takvim_mwl">Islamitische Wereldliga</string>
+    <string name="takvim_qmi">Raad van Moslims van de Kaukasus</string>
 </resources>

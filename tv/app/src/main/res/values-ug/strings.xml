@@ -155,4 +155,14 @@
     <string name="rehber_yap_celse">ئىككى سەجدە ئارىسىدا ئازراق ئولتۇرۇڭ.</string>
     <string name="rehber_yap_kade">ئولتۇرۇپ ئەتتەھىيياتنى ئوقۇڭ.</string>
     <string name="vakit_olusmuyor">بۈگۈن بۇ ئورۇن ئۈچۈن ناماز ۋاقىتلىرىنى ھېسابلىغىلى بولمايدۇ</string>
+    <string name="ilk_burada_misiniz">بۇ يەردىمۇسىز؟</string>
+    <string name="ilk_evet">ھەئە</string>
+    <string name="ilk_sehrimi_bul">ئورنۇمنى تېپىڭ</string>
+    <string name="ilk_baska_sehir">باشقا شەھەر</string>
+    <string name="ilk_araniyor">ئورۇن تېپىلىۋاتىدۇ</string>
+    <string name="ilk_bulunamadi">ئورنىڭىز تېپىلمىدى. شەھىرىڭىزنى تاللاڭ.</string>
+    <string name="ara_soyleyin">ئاۋازلىق ئىزدەش</string>
+    <string name="takvim_baslik">ۋاقىت جەدۋىلى</string>
+    <string name="takvim_mwl">دۇنيا ئىسلام بىرلىكى</string>
+    <string name="takvim_qmi">كاۋكاز مۇسۇلمانلىرى ئىدارىسى</string>
 </resources>

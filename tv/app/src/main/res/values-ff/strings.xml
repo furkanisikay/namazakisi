@@ -154,4 +154,14 @@
     <string name="rehber_yap_celse">Jooɗee seeɗa hakkunde sujuuduuji ɗiɗi ɗii.</string>
     <string name="rehber_yap_kade">Jooɗee, janngee at-tahiyyatu.</string>
     <string name="vakit_olusmuyor">Hannde saa’iiji juulɗe mbaawaa hiiseede e ndee nokkuure</string>
+    <string name="ilk_burada_misiniz">Oɗon ɗoo?</string>
+    <string name="ilk_evet">Awa</string>
+    <string name="ilk_sehrimi_bul">Yiylee nokkuure am</string>
+    <string name="ilk_baska_sehir">Saare woɗnde</string>
+    <string name="ilk_araniyor">Nokkuure hino yiylee</string>
+    <string name="ilk_bulunamadi">Min keɓaali nokkuure mon. Suɓee saare mon.</string>
+    <string name="ara_soyleyin">Yiiloree daande</string>
+    <string name="takvim_baslik">Kalandar</string>
+    <string name="takvim_mwl">Fedde Aduna Juulɓe</string>
+    <string name="takvim_qmi">Goomu Juulɓe Kawkaas</string>
 </resources>

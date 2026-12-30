@@ -149,6 +149,14 @@ describe('Android TV panosu — telefonla vakit paritesi', () => {
     );
   });
 
+  it('TV ilçe listesi ve ülke hesapları telefonla aynı (tv-verisi-uret.js yeniden koşulmalı)', () => {
+    const { ilceMetni, ulkeHesaplari } = require('../../../../scripts/tv/tv-verisi-uret.js');
+    expect(fs.readFileSync(path.join(KOK, 'tv/app/src/main/assets/ilceler.txt'), 'utf8')).toBe(ilceMetni());
+    expect(JSON.parse(fs.readFileSync(path.join(KOK, 'tv/app/src/main/assets/ulke-hesap.json'), 'utf8'))).toEqual(
+      JSON.parse(JSON.stringify(ulkeHesaplari())),
+    );
+  });
+
   it('Ramazan, bayram, bayram namazı ve günün ayeti telefonla aynı (tv-verisi-uret.js yeniden koşulmalı)', () => {
     const oku = (yol: string) => JSON.parse(fs.readFileSync(path.join(KOK, yol), 'utf8'));
     expect(oku('tv/app/src/main/assets/tv-tablo.json')).toEqual({

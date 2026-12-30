@@ -154,4 +154,14 @@
     <string name="rehber_yap_celse">Bofanda mwa moke na kati ya sujud mibale.</string>
     <string name="rehber_yap_kade">Bofanda mpe botanga at-tahiyyatu.</string>
     <string name="vakit_olusmuyor">Lelo, bangonga ya losambo ekoki kotángama te mpo na esika oyo</string>
+    <string name="ilk_burada_misiniz">Bozali awa?</string>
+    <string name="ilk_evet">Ɛɛ</string>
+    <string name="ilk_sehrimi_bul">Boluka esika na ngai</string>
+    <string name="ilk_baska_sehir">Engumba mosusu</string>
+    <string name="ilk_araniyor">Ezali koluka esika</string>
+    <string name="ilk_bulunamadi">Tokoki komona esika na bino te. Bopona engumba na bino.</string>
+    <string name="ara_soyleyin">Luka na mongongo</string>
+    <string name="takvim_baslik">Manaka</string>
+    <string name="takvim_mwl">Muslim World League</string>
+    <string name="takvim_qmi">Caucasus Muslims Board</string>
 </resources>

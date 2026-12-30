@@ -151,4 +151,14 @@
     <string name="rehber_yap_celse">Ʒinimi ya biɛla sujuud ayi maa sunsuuni.</string>
     <string name="rehber_yap_kade">Ʒinimi ya ka karim at-tahiyyatu.</string>
     <string name="vakit_olusmuyor">Zuŋɔ, bi tooi kali jiŋli saha luɣili ŋɔ</string>
+    <string name="ilk_burada_misiniz">Yi be kpe?</string>
+    <string name="ilk_evet">Iin</string>
+    <string name="ilk_sehrimi_bul">Nyami ya n luɣili</string>
+    <string name="ilk_baska_sehir">Tiŋ shɛli</string>
+    <string name="ilk_araniyor">Luɣili ka bɛ bɔri</string>
+    <string name="ilk_bulunamadi">Ti bi tooi nya yi luɣili. Piimi ya yi tiŋa.</string>
+    <string name="ara_soyleyin">Bɔmi ni kukoli</string>
+    <string name="takvim_baslik">Saha gbaŋ</string>
+    <string name="takvim_mwl">Muslim World League</string>
+    <string name="takvim_qmi">Caucasus Muslims Board</string>
 </resources>

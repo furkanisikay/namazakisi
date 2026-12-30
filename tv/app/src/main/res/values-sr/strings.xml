@@ -157,4 +157,14 @@
     <string name="rehber_yap_celse">Кратко седите између две сеџде.</string>
     <string name="rehber_yap_kade">Учите Ет-техијјату у седећем положају.</string>
     <string name="vakit_olusmuyor">Данас се времена намаза не могу израчунати за ову локацију</string>
+    <string name="ilk_burada_misiniz">Да ли сте овде?</string>
+    <string name="ilk_evet">Да</string>
+    <string name="ilk_sehrimi_bul">Пронађите моју локацију</string>
+    <string name="ilk_baska_sehir">Други град</string>
+    <string name="ilk_araniyor">Тражи се локација</string>
+    <string name="ilk_bulunamadi">Ваша локација није пронађена. Изаберите свој град.</string>
+    <string name="ara_soyleyin">Гласовна претрага</string>
+    <string name="takvim_baslik">Вактија</string>
+    <string name="takvim_mwl">Муслиманска светска лига</string>
+    <string name="takvim_qmi">Управа муслимана Кавказа</string>
 </resources>

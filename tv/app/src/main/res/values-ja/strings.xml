@@ -151,4 +151,14 @@
     <string name="rehber_yap_celse">2回のサジダの間に少し座ってください。</string>
     <string name="rehber_yap_kade">座ってアッタヒーヤートを唱えてください。</string>
     <string name="vakit_olusmuyor">この場所の礼拝時間は、今日は計算できません</string>
+    <string name="ilk_burada_misiniz">こちらにお住まいですか？</string>
+    <string name="ilk_evet">はい</string>
+    <string name="ilk_sehrimi_bul">現在地を探す</string>
+    <string name="ilk_baska_sehir">他の都市</string>
+    <string name="ilk_araniyor">現在地を探しています</string>
+    <string name="ilk_bulunamadi">現在地が見つかりませんでした。都市を選んでください。</string>
+    <string name="ara_soyleyin">音声で検索</string>
+    <string name="takvim_baslik">時刻表</string>
+    <string name="takvim_mwl">イスラーム世界連盟</string>
+    <string name="takvim_qmi">コーカサス・ムスリム評議会</string>
 </resources>

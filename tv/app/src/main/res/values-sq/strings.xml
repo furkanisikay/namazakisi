@@ -154,4 +154,14 @@
     <string name="rehber_yap_celse">Uluni pak kohë midis dy sexhdeve.</string>
     <string name="rehber_yap_kade">Lexoni Et-tehijatin ulur.</string>
     <string name="vakit_olusmuyor">Sot kohët e namazit nuk mund të llogariten për këtë vendndodhje</string>
+    <string name="ilk_burada_misiniz">A jeni këtu?</string>
+    <string name="ilk_evet">Po</string>
+    <string name="ilk_sehrimi_bul">Gjeni vendndodhjen time</string>
+    <string name="ilk_baska_sehir">Qytet tjetër</string>
+    <string name="ilk_araniyor">Po gjendet vendndodhja</string>
+    <string name="ilk_bulunamadi">Vendndodhja juaj nuk u gjet. Zgjidhni qytetin tuaj.</string>
+    <string name="ara_soyleyin">Kërkim me zë</string>
+    <string name="takvim_baslik">Takvimi</string>
+    <string name="takvim_mwl">Lidhja Botërore Myslimane</string>
+    <string name="takvim_qmi">Administrata e Myslimanëve të Kaukazit</string>
 </resources>

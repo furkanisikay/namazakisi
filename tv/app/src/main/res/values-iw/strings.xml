@@ -160,4 +160,14 @@
     <string name="rehber_yap_celse">יש לשבת לרגע בין שתי ההשתחוויות.</string>
     <string name="rehber_yap_kade">יש לומר את א־תחיאת בישיבה.</string>
     <string name="vakit_olusmuyor">לא ניתן לחשב היום את זמני התפילה למיקום הזה</string>
+    <string name="ilk_burada_misiniz">אתם כאן?</string>
+    <string name="ilk_evet">כן</string>
+    <string name="ilk_sehrimi_bul">איתור המיקום שלי</string>
+    <string name="ilk_baska_sehir">עיר אחרת</string>
+    <string name="ilk_araniyor">מאתרים מיקום</string>
+    <string name="ilk_bulunamadi">לא הצלחנו לאתר את המיקום שלכם. בחרו את העיר שלכם.</string>
+    <string name="ara_soyleyin">חיפוש קולי</string>
+    <string name="takvim_baslik">לוח זמנים</string>
+    <string name="takvim_mwl">הליגה המוסלמית העולמית</string>
+    <string name="takvim_qmi">מועצת המוסלמים של הקווקז</string>
 </resources>

@@ -160,4 +160,14 @@
     <string name="rehber_yap_celse">Trumpai pasėdėkite tarp dviejų nusilenkimų.</string>
     <string name="rehber_yap_kade">Sėdėdami skaitykite Tahiyyat.</string>
     <string name="vakit_olusmuyor">Šiandien šiai vietovei maldų laikų apskaičiuoti neįmanoma</string>
+    <string name="ilk_burada_misiniz">Ar esate čia?</string>
+    <string name="ilk_evet">Taip</string>
+    <string name="ilk_sehrimi_bul">Nustatyti mano vietovę</string>
+    <string name="ilk_baska_sehir">Kitas miestas</string>
+    <string name="ilk_araniyor">Nustatoma vietovė</string>
+    <string name="ilk_bulunamadi">Nepavyko nustatyti jūsų vietovės. Pasirinkite savo miestą.</string>
+    <string name="ara_soyleyin">Ieškoti balsu</string>
+    <string name="takvim_baslik">Tvarkaraštis</string>
+    <string name="takvim_mwl">Pasaulio musulmonų lyga</string>
+    <string name="takvim_qmi">Kaukazo musulmonų valdyba</string>
 </resources>

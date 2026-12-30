@@ -34,6 +34,10 @@ import com.furkanisikay.namazakisi.tv.R
 import com.furkanisikay.namazakisi.tv.cekirdek.An
 import com.furkanisikay.namazakisi.tv.cekirdek.Il
 import com.furkanisikay.namazakisi.tv.cekirdek.OzelGunler
+import com.furkanisikay.namazakisi.tv.cekirdek.Sehir
+import com.furkanisikay.namazakisi.tv.cekirdek.SehirArama
+import com.furkanisikay.namazakisi.tv.cekirdek.TvHesap
+import com.furkanisikay.namazakisi.tv.cekirdek.UlkeHesabi
 import com.furkanisikay.namazakisi.tv.cekirdek.UyeHali
 import com.furkanisikay.namazakisi.tv.cekirdek.Vakit
 import com.furkanisikay.namazakisi.tv.veri.EkranAcik
@@ -42,9 +46,11 @@ import com.furkanisikay.namazakisi.tv.veri.PanoAyarlari
 import com.furkanisikay.namazakisi.tv.veri.TvSunucusu
 import com.furkanisikay.namazakisi.tv.veri.UyeDeposu
 import com.furkanisikay.namazakisi.tv.veri.VakitAlarmi
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 /**
- * TV giriş noktası (LEANBACK_LAUNCHER). Konum yoksa önce "Telefonunuzla bağlayın".
+ * TV giriş noktası (LEANBACK_LAUNCHER). Konum yoksa önce şehir sorulur (telefon gerekmez).
  *
  * Cihaz ağı sunucusu YALNIZ uygulama görünürken açıktır (onStart/onStop) ve yalnız eşleşik
  * üye varsa (ya da eşleştirme ekranı açıksa): pil ve saldırı yüzeyi.
@@ -131,12 +137,12 @@ class PanoActivity : ComponentActivity() {
         false
     }
 
-    private enum class Ekran { ANA, BIRLIKTE, REHBER, GORUNUM, AYARLAR, ESLEME, KOD, SEHIR, TELEFONLAR, IZIN }
+    private enum class Ekran { ANA, BIRLIKTE, REHBER, GORUNUM, AYARLAR, ILK, SEHIR_BUL, SEHIR, TAKVIM, ESLEME, KOD, TELEFONLAR, IZIN }
 
     @Composable
     private fun Uygulama(depo: KonumDeposu, sunucu: TvSunucusu, ayar: PanoAyarlari, ozel: OzelGunler) {
         var konum by remember { mutableStateOf<Il?>(depo.seciliIl()) }
-        var ekran by remember { mutableStateOf(if (konum == null) Ekran.ESLEME else Ekran.ANA) }
+        var ekran by remember { mutableStateOf(if (konum == null) Ekran.ILK else Ekran.ANA) }
         var birlikteVakti by remember { mutableStateOf(Vakit.OGLE) }
         var birlikteBitisMs by remember { mutableLongStateOf(0L) }
         var uyeler by remember { mutableStateOf<List<UyeHali>>(sunucu.depo.uyeHalleri()) }
@@ -166,7 +172,37 @@ class PanoActivity : ComponentActivity() {
             sunucu.depo.konumSahibiniBirak()
             tamam(it)
         }
-        val geri = { ekran = if (il != null) Ekran.AYARLAR else Ekran.ESLEME }
+        val geri = { ekran = if (il != null) Ekran.AYARLAR else Ekran.ILK }
+        // Şehir listesi yalnız seçim ekranlarında gerekir; ilk ihtiyaçta bir kez okunur.
+        var arama by remember { mutableStateOf<SehirArama?>(null) }
+        var ulkeHesabi by remember { mutableStateOf<UlkeHesabi?>(null) }
+        var bulunamadi by remember { mutableStateOf(false) }
+        var takvimBekleyen by remember { mutableStateOf<Sehir?>(null) }
+        val secimde = ekran in listOf(Ekran.ILK, Ekran.SEHIR_BUL, Ekran.SEHIR)
+        LaunchedEffect(secimde) {
+            if (!secimde || arama != null) return@LaunchedEffect
+            withContext(Dispatchers.Default) { depo.ulkeHesabi() to depo.sehirAramasi() }.let { (h, a) ->
+                ulkeHesabi = h
+                arama = a
+            }
+        }
+        val hesapla: (Sehir) -> TvHesap? = { ulkeHesabi?.varsayilan(it) }
+        val sehirKaydet: (Sehir, TvHesap?) -> Unit = { s, h ->
+            depo.sehirKaydet(s, h)
+            depo.seciliIl()?.let(elleSecildi)
+        }
+        val sehirSec: (Sehir) -> Unit = {
+            if (ulkeHesabi?.esit(it) != null) {
+                takvimBekleyen = it
+                ekran = Ekran.TAKVIM
+            } else {
+                sehirKaydet(it, hesapla(it))
+            }
+        }
+        val sehirAra: (Boolean) -> Unit = {
+            bulunamadi = it
+            ekran = Ekran.SEHIR
+        }
 
         // Rakam sistemi konumun ülkesine göre (telefonla aynı karar, `cekirdek/Rakam.kt`).
         RakamSaglayici(il) {
@@ -176,21 +212,24 @@ class PanoActivity : ComponentActivity() {
             when {
                 g != null && vakitVar && kosede -> KoseEkrani(g)
                 ekran == Ekran.KOD -> KoyuSahne { KodGirisEkrani(depo = depo, onTamam = { it?.let(elleSecildi) }, onGeri = geri) }
-                ekran == Ekran.SEHIR -> SehirEkrani(depo.iller, depo.seciliPlaka(), onSec = { depo.kaydet(it.plaka); elleSecildi(it) }, onGeri = geri)
-                // İlk kurulumda geri tuşu uygulamadan çıkar.
-                ekran == Ekran.ESLEME || g == null -> EslemeEkrani(
+                ekran == Ekran.SEHIR -> SehirEkrani(arama, hesapla, bulunamadi, sehirSec, onBul = { ekran = Ekran.SEHIR_BUL }, onGeri = geri)
+                ekran == Ekran.SEHIR_BUL -> IlkAcilisEkrani(arama, hesapla, hemenBul = true, sehirSec, sehirAra, onGeri = { sehirAra(false) })
+                ekran == Ekran.TAKVIM && takvimBekleyen != null -> TakvimSorusu(takvimBekleyen!!, ulkeHesabi!!, sehirKaydet) { sehirAra(false) }
+                ekran == Ekran.ESLEME -> EslemeEkrani(
                     sunucu = sunucu,
                     konum = depo,
                     donus = donus,
                     onTamam = tamam,
                     onKodla = { ekran = Ekran.KOD },
-                    onIlSec = { ekran = Ekran.SEHIR },
-                    onGeri = if (g != null) geri else null,
+                    onIlSec = { sehirAra(false) },
+                    onGeri = geri,
                 )
+                // İlk kurulumda geri tuşu uygulamadan çıkar.
+                g == null || ekran == Ekran.ILK -> IlkAcilisEkrani(arama, hesapla, hemenBul = false, sehirSec, sehirAra, onGeri = null)
                 !vakitVar && ekran != Ekran.TELEFONLAR -> VakitYokEkrani(
                     g.il,
                     listOf(
-                        Dugme(stringResource(R.string.sehir_secin), R.drawable.ic_konum) { ekran = Ekran.SEHIR },
+                        Dugme(stringResource(R.string.sehir_secin), R.drawable.ic_konum) { sehirAra(false) },
                         Dugme(stringResource(R.string.kodla_girin), null) { ekran = Ekran.KOD },
                         Dugme(stringResource(R.string.ayar_telefonunuz), R.drawable.ic_telefon) {
                             ekran = if (uyeOzetleri.isEmpty()) Ekran.ESLEME else Ekran.TELEFONLAR
@@ -207,7 +246,7 @@ class PanoActivity : ComponentActivity() {
                         konumAdi = g.il.ad,
                         onTelefonEkle = { ekran = Ekran.ESLEME },
                         onKodla = { ekran = Ekran.KOD },
-                        onIlSec = { ekran = Ekran.SEHIR },
+                        onIlSec = { sehirAra(false) },
                         onKaldir = { sunucu.depo.uyeSil(it) },
                         onGeri = geri,
                     )
@@ -215,7 +254,7 @@ class PanoActivity : ComponentActivity() {
                 ekran == Ekran.AYARLAR -> AyarlarEkrani(
                     g, telefonVar = uyeOzetleri.isNotEmpty(),
                     onTelefon = { ekran = if (uyeOzetleri.isEmpty()) Ekran.ESLEME else Ekran.TELEFONLAR },
-                    onSehir = { ekran = Ekran.SEHIR },
+                    onSehir = { sehirAra(false) },
                     onVakitSahnesiAcildi = { if (!izinVar) ekran = Ekran.IZIN },
                     onGeri = { ekran = Ekran.ANA },
                 )
@@ -238,6 +277,17 @@ class PanoActivity : ComponentActivity() {
             }
         }
     }
+
+    /** İki takvimin yaygın olduğu ülkede (Azerbaycan) biri varsayılmaz, eşit iki düğmeyle sorulur. */
+    @Composable
+    private fun TakvimSorusu(s: Sehir, h: UlkeHesabi, onSec: (Sehir, TvHesap?) -> Unit, onGeri: () -> Unit) = SoruSahnesi(
+        vakitSahnesi(Vakit.AKSAM), stringResource(R.string.takvim_baslik), s.ad,
+        listOf(
+            Dugme(stringResource(R.string.takvim_mwl), null) { onSec(s, h.varsayilan(s)) },
+            Dugme(stringResource(R.string.takvim_qmi), null) { onSec(s, h.esit(s)) },
+        ),
+        onGeri = onGeri, esit = true,
+    )
 
     /** Vakitte kendiliğinden açıldıysa sahne kapanınca kişinin izlediği yayına dönülür. */
     @Composable

@@ -154,4 +154,14 @@
     <string name="rehber_yap_celse">Iki sejdäniň arasynda gysga wagt oturyň.</string>
     <string name="rehber_yap_kade">Oturan ýagdaýda Tahyýaty okaň.</string>
     <string name="vakit_olusmuyor">Bu ýer üçin şu gün namaz wagtlaryny hasaplap bolmaýar</string>
+    <string name="ilk_burada_misiniz">Şu ýerdemi?</string>
+    <string name="ilk_evet">Hawa</string>
+    <string name="ilk_sehrimi_bul">Ýerleşişimi tapyň</string>
+    <string name="ilk_baska_sehir">Başga şäher</string>
+    <string name="ilk_araniyor">Ýerleşiş tapylýar</string>
+    <string name="ilk_bulunamadi">Ýerleşişiňizi tapyp bilmedik. Şäheriňizi saýlaň.</string>
+    <string name="ara_soyleyin">Ses bilen gözläň</string>
+    <string name="takvim_baslik">Tablisa</string>
+    <string name="takvim_mwl">Musulman dünýäsi ligasy</string>
+    <string name="takvim_qmi">Kawkaz musulmanlarynyň edarasy</string>
 </resources>

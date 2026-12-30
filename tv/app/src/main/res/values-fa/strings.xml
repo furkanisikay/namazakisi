@@ -155,4 +155,14 @@
     <string name="rehber_yap_celse">میان دو سجده کمی بنشینید.</string>
     <string name="rehber_yap_kade">نشسته التحیات را بخوانید.</string>
     <string name="vakit_olusmuyor">امروز اوقات نماز برای این موقعیت قابل محاسبه نیست</string>
+    <string name="ilk_burada_misiniz">اینجا هستید؟</string>
+    <string name="ilk_evet">بله</string>
+    <string name="ilk_sehrimi_bul">پیدا کردن موقعیتم</string>
+    <string name="ilk_baska_sehir">شهری دیگر</string>
+    <string name="ilk_araniyor">در حال پیدا کردن موقعیت</string>
+    <string name="ilk_bulunamadi">موقعیت شما پیدا نشد. شهر خود را انتخاب کنید.</string>
+    <string name="ara_soyleyin">جستجوی صوتی</string>
+    <string name="takvim_baslik">جدول</string>
+    <string name="takvim_mwl">رابطهٔ جهان اسلام</string>
+    <string name="takvim_qmi">ادارهٔ مسلمانان قفقاز</string>
 </resources>

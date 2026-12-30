@@ -154,4 +154,14 @@
     <string name="rehber_yap_celse">দুই ছিজদাৰ মাজত অলপ সময় বহক।</string>
     <string name="rehber_yap_kade">বহি আত্তাহিয়্যাতু পঢ়ক।</string>
     <string name="vakit_olusmuyor">আজি এই অৱস্থানৰ বাবে নামাজৰ সময় গণনা কৰিব নোৱাৰি</string>
+    <string name="ilk_burada_misiniz">আপুনি ইয়াত আছেনে?</string>
+    <string name="ilk_evet">হয়</string>
+    <string name="ilk_sehrimi_bul">মোৰ অৱস্থান বিচাৰক</string>
+    <string name="ilk_baska_sehir">আন চহৰ</string>
+    <string name="ilk_araniyor">অৱস্থান বিচৰা হৈছে</string>
+    <string name="ilk_bulunamadi">আপোনাৰ অৱস্থান বিচাৰি পোৱা নগ’ল। আপোনাৰ চহৰ বাছনি কৰক।</string>
+    <string name="ara_soyleyin">মাতেৰে বিচাৰক</string>
+    <string name="takvim_baslik">সময়সূচী</string>
+    <string name="takvim_mwl">মুছলিম ৱৰ্ল্ড লীগ</string>
+    <string name="takvim_qmi">ককেছাছ মুছলিম ব’ৰ্ড</string>
 </resources>

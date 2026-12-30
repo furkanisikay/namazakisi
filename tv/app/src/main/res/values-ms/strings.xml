@@ -152,4 +152,14 @@
     <string name="rehber_yap_celse">Duduk seketika di antara dua sujud.</string>
     <string name="rehber_yap_kade">Duduk dan baca tahiyat.</string>
     <string name="vakit_olusmuyor">Waktu solat untuk lokasi ini tidak dapat dikira hari ini</string>
+    <string name="ilk_burada_misiniz">Adakah anda di sini?</string>
+    <string name="ilk_evet">Ya</string>
+    <string name="ilk_sehrimi_bul">Cari lokasi saya</string>
+    <string name="ilk_baska_sehir">Bandar lain</string>
+    <string name="ilk_araniyor">Mencari lokasi</string>
+    <string name="ilk_bulunamadi">Lokasi anda tidak ditemui. Pilih bandar anda.</string>
+    <string name="ara_soyleyin">Cari dengan suara</string>
+    <string name="takvim_baslik">Jadual waktu</string>
+    <string name="takvim_mwl">Liga Muslim Sedunia</string>
+    <string name="takvim_qmi">Lembaga Muslim Kaukasus</string>
 </resources>

@@ -160,4 +160,14 @@
     <string name="rehber_yap_celse">Посидьте недовго між двома суджудами.</string>
     <string name="rehber_yap_kade">Сидячи читайте «Ат-тахіят».</string>
     <string name="vakit_olusmuyor">Сьогодні для цього місця неможливо обчислити час молитов</string>
+    <string name="ilk_burada_misiniz">Ви тут?</string>
+    <string name="ilk_evet">Так</string>
+    <string name="ilk_sehrimi_bul">Визначити місцезнаходження</string>
+    <string name="ilk_baska_sehir">Інше місто</string>
+    <string name="ilk_araniyor">Визначаємо місце</string>
+    <string name="ilk_bulunamadi">Не вдалося визначити ваше місцезнаходження. Виберіть місто.</string>
+    <string name="ara_soyleyin">Голосовий пошук</string>
+    <string name="takvim_baslik">Розклад</string>
+    <string name="takvim_mwl">Ліга ісламського світу</string>
+    <string name="takvim_qmi">Управління мусульман Кавказу</string>
 </resources>

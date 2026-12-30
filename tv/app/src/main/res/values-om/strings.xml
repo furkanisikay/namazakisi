@@ -154,4 +154,14 @@
     <string name="rehber_yap_celse">Sujuuda lamaan gidduutti xiqqoo taa\'aa.</string>
     <string name="rehber_yap_kade">Taa\'aatii attahiyyaatu qara\'aa.</string>
     <string name="vakit_olusmuyor">Har’a yeroon salaataa bakka kanaaf herregamuu hin danda’u</string>
+    <string name="ilk_burada_misiniz">Asi jirtuu?</string>
+    <string name="ilk_evet">Eeyyee</string>
+    <string name="ilk_sehrimi_bul">Bakka koo barbaadi</string>
+    <string name="ilk_baska_sehir">Magaalaa biraa</string>
+    <string name="ilk_araniyor">Bakki barbaadamaa jira</string>
+    <string name="ilk_bulunamadi">Bakka keessan argachuu hin dandeenye. Magaalaa keessan filadhaa.</string>
+    <string name="ara_soyleyin">Sagaleen barbaadaa</string>
+    <string name="takvim_baslik">Sagantaa yeroo</string>
+    <string name="takvim_mwl">Raabitaa Addunyaa Islaamaa</string>
+    <string name="takvim_qmi">Boordii Musliimota Kaawukaasiis</string>
 </resources>

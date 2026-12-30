@@ -154,4 +154,14 @@
     <string name="rehber_yap_celse">Ku zauna kaɗan tsakanin sujada biyu.</string>
     <string name="rehber_yap_kade">Ku zauna ku karanta at-tahiyyatu.</string>
     <string name="vakit_olusmuyor">Ba za a iya lissafa lokutan salla na wannan wuri a yau ba</string>
+    <string name="ilk_burada_misiniz">Kuna nan?</string>
+    <string name="ilk_evet">Ee</string>
+    <string name="ilk_sehrimi_bul">Gano wurina</string>
+    <string name="ilk_baska_sehir">Wani birni</string>
+    <string name="ilk_araniyor">Ana gano wuri</string>
+    <string name="ilk_bulunamadi">Ba mu iya gano wurinku ba. Ku zaɓi birninku.</string>
+    <string name="ara_soyleyin">Ku nema da murya</string>
+    <string name="takvim_baslik">Jadawali</string>
+    <string name="takvim_mwl">Ƙungiyar Musulmi ta Duniya (MWL)</string>
+    <string name="takvim_qmi">Hukumar Musulmin Kawkaz</string>
 </resources>

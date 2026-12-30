@@ -151,4 +151,14 @@
     <string name="rehber_yap_celse">在两次叩头之间稍坐片刻。</string>
     <string name="rehber_yap_kade">坐着念安泰希亚图。</string>
     <string name="vakit_olusmuyor">今天无法计算该位置的礼拜时间</string>
+    <string name="ilk_burada_misiniz">您在这里吗？</string>
+    <string name="ilk_evet">是</string>
+    <string name="ilk_sehrimi_bul">查找我的位置</string>
+    <string name="ilk_baska_sehir">其他城市</string>
+    <string name="ilk_araniyor">正在查找位置</string>
+    <string name="ilk_bulunamadi">找不到您的位置。选择您的城市。</string>
+    <string name="ara_soyleyin">语音搜索</string>
+    <string name="takvim_baslik">时间表</string>
+    <string name="takvim_mwl">穆斯林世界联盟</string>
+    <string name="takvim_qmi">高加索穆斯林管理局</string>
 </resources>

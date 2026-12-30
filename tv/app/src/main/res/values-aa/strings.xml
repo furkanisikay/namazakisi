@@ -151,4 +151,14 @@
     <string name="rehber_yap_celse">Namma sujuudih fanal dago wakti daffeya.</string>
     <string name="rehber_yap_kade">Daffeyaay at-tahiyyatu ikriya.</string>
     <string name="vakit_olusmuyor">Tah arakal asaaku salat waktitte loowimta mayan</string>
+    <string name="ilk_burada_misiniz">Akke tanitoonuu?</string>
+    <string name="ilk_evet">Yeey</string>
+    <string name="ilk_sehrimi_bul">Yi arac gurrusa</string>
+    <string name="ilk_baska_sehir">Aka magaala</string>
+    <string name="ilk_araniyor">Arac geyimta</string>
+    <string name="ilk_bulunamadi">Sinni arac geyne wee. Sinni magaala doorita.</string>
+    <string name="ara_soyleyin">Yaabal wagita</string>
+    <string name="takvim_baslik">Wakti kitaab</string>
+    <string name="takvim_mwl">Muslim World League</string>
+    <string name="takvim_qmi">Kawkaaz Muslimiinih Majlis</string>
 </resources>

@@ -155,4 +155,14 @@
     <string name="rehber_yap_celse">لەنێوان دوو سوجدەکەدا کەمێک دابنیشن.</string>
     <string name="rehber_yap_kade">بە دانیشتنەوە تەحیات بخوێنن.</string>
     <string name="vakit_olusmuyor">ئەمڕۆ ناتوانرێت کاتەکانی نوێژ بۆ ئەم شوێنە ئەژمار بکرێن</string>
+    <string name="ilk_burada_misiniz">لێرەن؟</string>
+    <string name="ilk_evet">بەڵێ</string>
+    <string name="ilk_sehrimi_bul">شوێنەکەم بدۆزەرەوە</string>
+    <string name="ilk_baska_sehir">شارێکی تر</string>
+    <string name="ilk_araniyor">شوێن دەدۆزرێتەوە</string>
+    <string name="ilk_bulunamadi">نەمانتوانی شوێنەکەتان بدۆزینەوە. شارەکەتان ھەڵبژێرن.</string>
+    <string name="ara_soyleyin">بە دەنگ بگەڕێن</string>
+    <string name="takvim_baslik">خشتە</string>
+    <string name="takvim_mwl">ڕابیتەی جیھانیی ئیسلامی</string>
+    <string name="takvim_qmi">دەستەی موسوڵمانانی قەوقاز</string>
 </resources>
