@@ -127,15 +127,35 @@ describe('TV durum gönderimi', () => {
         expect((await CihazAgiDeposu.liste())[0].n).toBe(1);
     });
 
-    it('TV bu telefonu kaldırdıysa (403) üyelik "reddedildi" olur ve bir daha denenmez', async () => {
+    it('TV bu telefonu kaldırdıysa (403) üyelik "reddedildi" olur; yalnız günde bir ya da kullanıcı isteyince yeniden denenir', async () => {
         await eslesmisKur();
         mockGonder.mockResolvedValue({ kod: 403, govde: '' });
         const { TvSenkronServisi } = require('../TvSenkronServisi');
         expect(await TvSenkronServisi.getInstance().gonder(true)).toEqual({ [TV]: 'reddedildi' });
         expect((await CihazAgiDeposu.liste())[0].durum).toBe('reddedildi');
         mockGonder.mockClear();
-        await TvSenkronServisi.getInstance().gonder(true);
+        await TvSenkronServisi.getInstance().gonder();
         expect(mockGonder).not.toHaveBeenCalled();
+        // Ulaşılamayan deneme "yeniden ekleyin" uyarısını silmez.
+        mockGonder.mockRejectedValue(new Error('kapalı'));
+        await TvSenkronServisi.getInstance().gonder(true);
+        expect((await CihazAgiDeposu.liste())[0].durum).toBe('reddedildi');
+        await CihazAgiDeposu.guncelle(TV, { sonHataMs: Date.now() - 25 * 3_600_000 });
+        mockGonder.mockResolvedValue({ kod: 200, govde: '' });
+        await TvSenkronServisi.getInstance().gonder();
+        expect(mockGonder).toHaveBeenCalled();
+    });
+
+    it('yük değişmese de 6 saatte bir yinelenir (TV üyeyi bayat saymasın)', async () => {
+        const tv = sahteTv();
+        await eslesmisKur();
+        const { TvSenkronServisi } = require('../TvSenkronServisi');
+        const s = TvSenkronServisi.getInstance();
+        await s.gonder(true);
+        expect(await s.gonder()).toEqual({ [TV]: 'ayni' });
+        await CihazAgiDeposu.guncelle(TV, { sonEsitlemeMs: Date.now() - 6 * 3_600_000 });
+        expect(await s.gonder()).toEqual({ [TV]: 'tamam' });
+        expect(tv.alinan).toHaveLength(2);
     });
 
     it('PİL: ulaşılamayan TV üstel geri çekilir — bekleme içinde denenmez, "zorla" atlar, başarı sıfırlar', async () => {
@@ -180,7 +200,7 @@ describe('TV durum gönderimi', () => {
         kopru.alicilariBul.mockResolvedValue([{ i: TV, adres: '192.168.1.66', port: 50000 }]);
         const { TvSenkronServisi } = require('../TvSenkronServisi');
         await TvSenkronServisi.getInstance().gonder(true);
-        expect((await CihazAgiDeposu.liste())[0].adres).toBe('192.168.1.23');
+        expect((await CihazAgiDeposu.liste())[0]).toMatchObject({ adres: '192.168.1.23', durum: 'ulasilamadi' });
     });
 
     it('kaldırma: TV\'ye "sil" gider, sonra yerelde silinir', async () => {

@@ -19,6 +19,7 @@
  */
 import { NativeModules, Platform } from 'react-native';
 import { siriVeriYazici } from '../../../modules/expo-siri-kisayollari/src';
+import { sonYazimKaydet, sonYazimOku, WIDGET_ONARIM_ARALIGI_MS, yukOzeti, type SonYazim } from './sonYazimKaydi';
 import { Logger } from '../../core/utils/Logger';
 import { bugunuAl, gunEkle, ISOTarihiDateNesnesiNeCevir } from '../../core/utils/TarihYardimcisi';
 import { koordinatGecerliMi } from '../../core/nafile/gunVakitleri';
@@ -35,9 +36,6 @@ interface WidgetVeriModulu {
   kilinanlarKaydet?(json: string): void | Promise<void>;
 }
 
-/** İçerik aynı olsa da Android'de vakit yükünün yeniden yazılma aralığı (bkz. `onarimZamaniMi`). */
-export const WIDGET_ONARIM_ARALIGI_MS = 60 * 60 * 1000;
-
 /** `LocalNamazServisi` dinleyici yuvasının adı. */
 export const WIDGET_DINLEYICI_ADI = 'widget';
 
@@ -53,16 +51,14 @@ export class WidgetServisi {
   /** Kılınmışlık yazımları SIRALI: hızlı aç/kapa'da eski durum yenisinin üstüne yazılmasın. */
   private kilinanZinciri: Promise<void> = Promise.resolve();
   /**
-   * Son BAŞARIYLA yazılan yükler (denetim D-21). İçerik aynıysa native'e gidilmez:
+   * Son BAŞARIYLA yazılan yüklerin özeti (denetim D-21). İçerik aynıysa native'e gidilmez:
    * Android'de her yazım `commit()` + tüm widget örneklerinin yeniden çizimi + sınır
    * alarmının yeniden kurulumu demektir (başlatıcı sürecini uyandırır), iOS'ta
-   * `reloadAllTimelines` WidgetKit'in günlük bütçesinden yer. Hafıza bellek-içidir:
-   * süreç yeniden başlayınca bir kez yazılır (zararsız). Yazım reddedilirse hafıza
-   * GÜNCELLENMEZ → sonraki çağrı yeniden dener.
+   * `reloadAllTimelines` WidgetKit'in günlük bütçesinden yer. Yazım reddedilirse hafıza
+   * GÜNCELLENMEZ → sonraki çağrı yeniden dener. Disk kopyası: `sonYazimKaydi.ts`.
    */
-  private sonVakitYuku: string | null = null;
-  private sonVakitYazimMs = 0;
-  private sonKilinanYuku: string | null = null;
+  private sonVakit: SonYazim | null = null;
+  private sonKilinan: SonYazim | null = null;
 
   public static getInstance(): WidgetServisi {
     if (!WidgetServisi.instance) {
@@ -79,6 +75,12 @@ export class WidgetServisi {
     });
   }
 
+  /** 15 dk turu: süreç yeni doğduysa önceki sürecin yazdığını hatırla (yalnız arka plan çağırır). */
+  public async arkaplanHafizasiniOku(): Promise<void> {
+    this.sonVakit ??= await sonYazimOku('vakit');
+    this.sonKilinan ??= await sonYazimOku('kilinan');
+  }
+
   /**
    * Verilen koordinatlar için dün + 8 günlük vakitleri yazar. (0,0) "konum yok"
    * nöbetçisidir: Gine Körfezi vakitleri yazılmaz. Modül yoksa no-op.
@@ -92,10 +94,11 @@ export class WidgetServisi {
         ...widgetVerisiOlustur(koordinatlar, bugun),
         dunya: this.dunya(koordinatlar, bugun),
       });
-      if (json === this.sonVakitYuku && !this.onarimZamaniMi()) return;
+      const ozet = yukOzeti(json);
+      if (ozet === this.sonVakit?.ozet && !this.onarimZamaniMi()) return;
       await m.vakitlerKaydet(json);
-      this.sonVakitYuku = json;
-      this.sonVakitYazimMs = Date.now();
+      this.sonVakit = { ozet, ms: Date.now() };
+      await sonYazimKaydet('vakit', this.sonVakit);
     } catch (e) {
       Logger.error('WidgetServisi', 'Widget verisi kaydedilemedi', e);
     }
@@ -119,7 +122,7 @@ export class WidgetServisi {
    * her tazeleme WidgetKit bütçesinden yer → orada onarım YOK.
    */
   private onarimZamaniMi(): boolean {
-    return Platform.OS === 'android' && Date.now() - this.sonVakitYazimMs >= WIDGET_ONARIM_ARALIGI_MS;
+    return Platform.OS === 'android' && Date.now() - (this.sonVakit?.ms ?? 0) >= WIDGET_ONARIM_ARALIGI_MS;
   }
 
   /** Dün + bugünün kılınmışlığını yazar (gece yarısından sonra yatsı dünündür). */
@@ -137,9 +140,11 @@ export class WidgetServisi {
       const kayit = await localTarihAraligindakiNamazlariGetir(gunEkle(bugun, -1), bugun);
       if (!kayit.basarili || !kayit.veri) return;
       const json = JSON.stringify(widgetKilinanlariOlustur(kayit.veri));
-      if (json === this.sonKilinanYuku) return;
+      const ozet = yukOzeti(json);
+      if (ozet === this.sonKilinan?.ozet) return;
       await m.kilinanlarKaydet(json);
-      this.sonKilinanYuku = json;
+      this.sonKilinan = { ozet, ms: Date.now() };
+      await sonYazimKaydet('kilinan', this.sonKilinan);
     } catch (e) {
       Logger.warn('WidgetServisi', 'Widget kilinmislik verisi yazilamadi', e);
     }
@@ -148,8 +153,7 @@ export class WidgetServisi {
   /** Yalnız testler için. */
   public __testIcinSifirla(): void {
     this.kilinanZinciri = Promise.resolve();
-    this.sonVakitYuku = null;
-    this.sonVakitYazimMs = 0;
-    this.sonKilinanYuku = null;
+    this.sonVakit = null;
+    this.sonKilinan = null;
   }
 }

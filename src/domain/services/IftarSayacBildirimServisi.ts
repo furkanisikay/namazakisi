@@ -61,7 +61,11 @@ export class IftarSayacBildirimServisi extends SayacBildirimTemeli {
   /**
    * Servisi yapılandır ve bildirimleri planla
    */
-  public async yapilandirVePlanla(ayarlar: IftarSayacAyarlari): Promise<void> {
+  public yapilandirVePlanla(ayarlar: IftarSayacAyarlari): Promise<void> {
+    return this.sirala(() => this.planla(ayarlar));
+  }
+
+  private async planla(ayarlar: IftarSayacAyarlari): Promise<void> {
     this.ayarlar = ayarlar;
 
     // Önce tüm iftar sayaç bildirimlerini temizle

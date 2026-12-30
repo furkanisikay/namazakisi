@@ -110,6 +110,13 @@ jest.mock('../CamiyeGitHatirlatmaServisi', () => ({
     },
 }));
 
+const mockVakitBildirimGuncelle = jest.fn((..._a: unknown[]) => Promise.resolve());
+jest.mock('../VakitBildirimYoneticiServisi', () => ({
+    VakitBildirimYoneticiServisi: {
+        getInstance: () => ({ bildirimleriGuncelle: (...a: unknown[]) => mockVakitBildirimGuncelle(...a) }),
+    },
+}));
+
 // Cihazlar arası eşitleme (issue #288): görev onu TEMBEL require ile çağırır.
 const mockArkaplandaEsitle = jest.fn((): Promise<{ tur: string }> => Promise.resolve({ tur: 'kapali' }));
 jest.mock('../EsitlemeServisi', () => ({
@@ -561,6 +568,24 @@ describe('gorev govdesi > gun sonu hatirlatmasi tazelemesi', () => {
 
         expect(sonuc).not.toBe(BackgroundFetch.BackgroundFetchResult.Failed);
         expect(mockYapilandirVePlanla).toHaveBeenCalled();
+    });
+});
+
+describe('gorev govdesi > "vakit girdi" bildirimleri', () => {
+    it('muhafiz ayari yokken de diskteki konumla ve tur ici okuyucuyla tazelenir', async () => {
+        mockDepo.set(KONUM_DEPOLAMA_ANAHTARI, JSON.stringify({ koordinatlar: { lat: 39.9, lng: 41.27 } }));
+        await gorevGeriCagrisiniAl()();
+        expect(mockVakitBildirimGuncelle).toHaveBeenCalledWith(
+            { lat: 39.9, lng: 41.27 },
+            expect.objectContaining({ degismediyseAtla: true })
+        );
+    });
+
+    it('konum yokken eldeki plana dokunmaz', async () => {
+        mockVakitBildirimGuncelle.mockClear();
+        mockDepo.set(KONUM_DEPOLAMA_ANAHTARI, JSON.stringify({ koordinatlar: { lat: 0, lng: 0 } }));
+        await gorevGeriCagrisiniAl()();
+        expect(mockVakitBildirimGuncelle).not.toHaveBeenCalled();
     });
 });
 

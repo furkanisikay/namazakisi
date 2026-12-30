@@ -3,8 +3,9 @@
  * Kullanici etkilesimlerinde ses geri bildirimi
  */
 
-import { createAudioPlayer, setAudioModeAsync, AudioPlayer } from 'expo-audio';
+import { createAudioPlayer, AudioPlayer } from 'expo-audio';
 import { Logger } from '../utils/Logger';
+import { arayuzSesKipiniKur } from './sesKipi';
 
 /**
  * Ses tipleri
@@ -51,19 +52,20 @@ const guvenliSesCal = async (sesTipi: SesTipi, volume: number = 0.5): Promise<vo
   if (!SES_ETKIN) return;
 
   try {
+    if (!(await arayuzSesKipiniKur())) return;
+
     // Cache'den kontrol et
     let player = yukluSesler.get(sesTipi);
 
-    if (!player) {
+    if (player) {
+      // Biten çalar sonda kalır ve `play()` sessiz geçer: her seferinde başa sar.
+      if (player.playing) player.pause();
+      await player.seekTo(0);
+    } else {
       player = sesDosyasiniYukle(sesTipi);
     }
 
     if (player) {
-      // Ses zaten oynatılıyorsa başa sar
-      if (player.playing) {
-        player.pause();
-        player.seekTo(0);
-      }
       player.volume = volume;
       player.play();
     }
@@ -84,17 +86,7 @@ export const SesServisi = {
    */
   hazirla: async (): Promise<void> => {
     if (!SES_ETKIN) return;
-
-    try {
-      // Android'de interruptionMode string casting hatası nedeniyle 
-      // şimdilik sadece temel ayarları yapıyoruz
-      await setAudioModeAsync({
-        playsInSilentMode: true,
-        shouldPlayInBackground: false,
-      });
-    } catch (hata) {
-      Logger.warn('SesServisi', 'Ses sistemi hazirlama hatasi:', hata);
-    }
+    await arayuzSesKipiniKur();
   },
 
   /**

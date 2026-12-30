@@ -3,7 +3,7 @@
  * Offline kullanim ve misafir modu icin
  */
 
-import AsyncStorage from '@react-native-async-storage/async-storage';
+import { Depolama } from './Depolama';
 import {
   SeriDurumu,
   SeriAyarlari,
@@ -31,7 +31,7 @@ export const localSeriDurumunuGetir = async (): Promise<
   ApiYanit<SeriDurumu>
 > => {
   try {
-    const veri = await AsyncStorage.getItem(DEPOLAMA_ANAHTARLARI.SERI_DURUMU);
+    const veri = await Depolama.ham(DEPOLAMA_ANAHTARLARI.SERI_DURUMU);
 
     if (veri) {
       const parsed = JSON.parse(veri) as SeriDurumu;
@@ -72,10 +72,7 @@ export const localSeriDurumunuKaydet = async (
   seriDurumu: SeriDurumu
 ): Promise<ApiYanit<void>> => {
   try {
-    await AsyncStorage.setItem(
-      DEPOLAMA_ANAHTARLARI.SERI_DURUMU,
-      JSON.stringify(seriDurumu)
-    );
+    await Depolama.yaz(DEPOLAMA_ANAHTARLARI.SERI_DURUMU, seriDurumu);
     return { basarili: true };
   } catch (error) {
     return {
@@ -94,7 +91,7 @@ export const localRozetleriGetir = async (): Promise<
   ApiYanit<KullaniciRozeti[]>
 > => {
   try {
-    const veri = await AsyncStorage.getItem(DEPOLAMA_ANAHTARLARI.ROZET_VERILERI);
+    const veri = await Depolama.ham(DEPOLAMA_ANAHTARLARI.ROZET_VERILERI);
 
     if (veri) {
       return { basarili: true, veri: JSON.parse(veri) };
@@ -118,10 +115,7 @@ export const localRozetleriKaydet = async (
   rozetler: KullaniciRozeti[]
 ): Promise<ApiYanit<void>> => {
   try {
-    await AsyncStorage.setItem(
-      DEPOLAMA_ANAHTARLARI.ROZET_VERILERI,
-      JSON.stringify(rozetler)
-    );
+    await Depolama.yaz(DEPOLAMA_ANAHTARLARI.ROZET_VERILERI, rozetler);
     return { basarili: true };
   } catch (error) {
     return {
@@ -140,7 +134,7 @@ export const localSeviyeDurumunuGetir = async (): Promise<
   ApiYanit<SeviyeDurumu>
 > => {
   try {
-    const veri = await AsyncStorage.getItem(DEPOLAMA_ANAHTARLARI.SEVIYE_DURUMU);
+    const veri = await Depolama.ham(DEPOLAMA_ANAHTARLARI.SEVIYE_DURUMU);
 
     if (veri) {
       const parsed = JSON.parse(veri) as SeviyeDurumu;
@@ -173,10 +167,7 @@ export const localSeviyeDurumunuKaydet = async (
   seviyeDurumu: SeviyeDurumu
 ): Promise<ApiYanit<void>> => {
   try {
-    await AsyncStorage.setItem(
-      DEPOLAMA_ANAHTARLARI.SEVIYE_DURUMU,
-      JSON.stringify(seviyeDurumu)
-    );
+    await Depolama.yaz(DEPOLAMA_ANAHTARLARI.SEVIYE_DURUMU, seviyeDurumu);
     return { basarili: true };
   } catch (error) {
     return {
@@ -195,7 +186,7 @@ export const localSeriAyarlariniGetir = async (): Promise<
   ApiYanit<SeriAyarlari>
 > => {
   try {
-    const veri = await AsyncStorage.getItem(DEPOLAMA_ANAHTARLARI.SERI_AYARLARI);
+    const veri = await Depolama.ham(DEPOLAMA_ANAHTARLARI.SERI_AYARLARI);
 
     if (veri) {
       const parsed = JSON.parse(veri) as Partial<SeriAyarlari>;
@@ -230,10 +221,7 @@ export const localSeriAyarlariniKaydet = async (
   ayarlar: SeriAyarlari
 ): Promise<ApiYanit<void>> => {
   try {
-    await AsyncStorage.setItem(
-      DEPOLAMA_ANAHTARLARI.SERI_AYARLARI,
-      JSON.stringify(ayarlar)
-    );
+    await Depolama.yaz(DEPOLAMA_ANAHTARLARI.SERI_AYARLARI, ayarlar);
     return { basarili: true };
   } catch (error) {
     return {
@@ -261,7 +249,7 @@ export const localOzelGunAyarlariniGetir = async (): Promise<
   ApiYanit<OzelGunAyarlari>
 > => {
   try {
-    const veri = await AsyncStorage.getItem(
+    const veri = await Depolama.ham(
       DEPOLAMA_ANAHTARLARI.OZEL_GUN_AYARLARI
     );
 
@@ -286,10 +274,7 @@ export const localOzelGunAyarlariniKaydet = async (
   ayarlar: OzelGunAyarlari
 ): Promise<ApiYanit<void>> => {
   try {
-    await AsyncStorage.setItem(
-      DEPOLAMA_ANAHTARLARI.OZEL_GUN_AYARLARI,
-      JSON.stringify(ayarlar)
-    );
+    await Depolama.yaz(DEPOLAMA_ANAHTARLARI.OZEL_GUN_AYARLARI, ayarlar);
     return { basarili: true };
   } catch (error) {
     return {
@@ -308,7 +293,7 @@ export const localToplamKilinanNamaziGetir = async (): Promise<
   ApiYanit<number>
 > => {
   try {
-    const veri = await AsyncStorage.getItem(
+    const veri = await Depolama.ham(
       DEPOLAMA_ANAHTARLARI.TOPLAM_KILILAN_NAMAZ
     );
     return { basarili: true, veri: veri ? parseInt(veri, 10) : 0 };
@@ -327,10 +312,7 @@ export const localToplamKilinanNamaziKaydet = async (
   sayi: number
 ): Promise<ApiYanit<void>> => {
   try {
-    await AsyncStorage.setItem(
-      DEPOLAMA_ANAHTARLARI.TOPLAM_KILILAN_NAMAZ,
-      sayi.toString()
-    );
+    await Depolama.hamYaz(DEPOLAMA_ANAHTARLARI.TOPLAM_KILILAN_NAMAZ, sayi.toString());
     return { basarili: true };
   } catch (error) {
     return {
@@ -347,7 +329,7 @@ export const localToparlanmaSayisiniGetir = async (): Promise<
   ApiYanit<number>
 > => {
   try {
-    const veri = await AsyncStorage.getItem(
+    const veri = await Depolama.ham(
       DEPOLAMA_ANAHTARLARI.TOPARLANMA_SAYISI
     );
     return { basarili: true, veri: veri ? parseInt(veri, 10) : 0 };
@@ -359,6 +341,14 @@ export const localToparlanmaSayisiniGetir = async (): Promise<
   }
 };
 
+/** Oku-degistir-yaz tek kuyrukta: art arda iki islem birbirinin sayisini ezmez. */
+const toparlanmaSayisiniGuncelle = async (donustur: (mevcut: number) => number): Promise<number> => {
+  const yeni = await Depolama.hamGuncelle(DEPOLAMA_ANAHTARLARI.TOPARLANMA_SAYISI, (ham) =>
+    donustur(parseInt(ham ?? '', 10) || 0).toString()
+  );
+  return parseInt(yeni ?? '0', 10);
+};
+
 /**
  * Toparlanma sayisini arttirir
  */
@@ -366,13 +356,7 @@ export const localToparlanmaSayisiniArttir = async (): Promise<
   ApiYanit<number>
 > => {
   try {
-    const mevcutYanit = await localToparlanmaSayisiniGetir();
-    const mevcut = mevcutYanit.veri || 0;
-    const yeni = mevcut + 1;
-    await AsyncStorage.setItem(
-      DEPOLAMA_ANAHTARLARI.TOPARLANMA_SAYISI,
-      yeni.toString()
-    );
+    const yeni = await toparlanmaSayisiniGuncelle((mevcut) => mevcut + 1);
     return { basarili: true, veri: yeni };
   } catch (error) {
     return {
@@ -394,13 +378,7 @@ export const localToparlanmaSayisiniAzalt = async (): Promise<
   ApiYanit<number>
 > => {
   try {
-    const mevcutYanit = await localToparlanmaSayisiniGetir();
-    const mevcut = mevcutYanit.veri || 0;
-    const yeni = Math.max(0, mevcut - 1);
-    await AsyncStorage.setItem(
-      DEPOLAMA_ANAHTARLARI.TOPARLANMA_SAYISI,
-      yeni.toString()
-    );
+    const yeni = await toparlanmaSayisiniGuncelle((mevcut) => Math.max(0, mevcut - 1));
     return { basarili: true, veri: yeni };
   } catch (error) {
     return {
@@ -417,7 +395,7 @@ export const localMukemmelGunSayisiniGetir = async (): Promise<
   ApiYanit<number>
 > => {
   try {
-    const veri = await AsyncStorage.getItem(
+    const veri = await Depolama.ham(
       DEPOLAMA_ANAHTARLARI.MUKEMMEL_GUN_SAYISI
     );
     return { basarili: true, veri: veri ? parseInt(veri, 10) : 0 };
@@ -436,10 +414,7 @@ export const localMukemmelGunSayisiniKaydet = async (
   sayi: number
 ): Promise<ApiYanit<void>> => {
   try {
-    await AsyncStorage.setItem(
-      DEPOLAMA_ANAHTARLARI.MUKEMMEL_GUN_SAYISI,
-      Math.max(0, Math.round(sayi)).toString()
-    );
+    await Depolama.hamYaz(DEPOLAMA_ANAHTARLARI.MUKEMMEL_GUN_SAYISI, Math.max(0, Math.round(sayi)).toString());
     return { basarili: true };
   } catch (error) {
     return {
@@ -459,7 +434,7 @@ export const localBonusPuaniGetir = async (): Promise<
   ApiYanit<number | null>
 > => {
   try {
-    const veri = await AsyncStorage.getItem(DEPOLAMA_ANAHTARLARI.BONUS_PUAN);
+    const veri = await Depolama.ham(DEPOLAMA_ANAHTARLARI.BONUS_PUAN);
     return { basarili: true, veri: veri !== null ? parseInt(veri, 10) : null };
   } catch (error) {
     return {
@@ -476,10 +451,7 @@ export const localBonusPuaniKaydet = async (
   puan: number
 ): Promise<ApiYanit<void>> => {
   try {
-    await AsyncStorage.setItem(
-      DEPOLAMA_ANAHTARLARI.BONUS_PUAN,
-      Math.max(0, Math.round(puan)).toString()
-    );
+    await Depolama.hamYaz(DEPOLAMA_ANAHTARLARI.BONUS_PUAN, Math.max(0, Math.round(puan)).toString());
     return { basarili: true };
   } catch (error) {
     return {
@@ -556,13 +528,13 @@ export const localTumSeriVerileriniTemizle = async (): Promise<
 > => {
   try {
     await Promise.all([
-      AsyncStorage.removeItem(DEPOLAMA_ANAHTARLARI.SERI_DURUMU),
-      AsyncStorage.removeItem(DEPOLAMA_ANAHTARLARI.ROZET_VERILERI),
-      AsyncStorage.removeItem(DEPOLAMA_ANAHTARLARI.SEVIYE_DURUMU),
-      AsyncStorage.removeItem(DEPOLAMA_ANAHTARLARI.TOPLAM_KILILAN_NAMAZ),
-      AsyncStorage.removeItem(DEPOLAMA_ANAHTARLARI.TOPARLANMA_SAYISI),
-      AsyncStorage.removeItem(DEPOLAMA_ANAHTARLARI.MUKEMMEL_GUN_SAYISI),
-      AsyncStorage.removeItem(DEPOLAMA_ANAHTARLARI.BONUS_PUAN),
+      Depolama.sil(DEPOLAMA_ANAHTARLARI.SERI_DURUMU),
+      Depolama.sil(DEPOLAMA_ANAHTARLARI.ROZET_VERILERI),
+      Depolama.sil(DEPOLAMA_ANAHTARLARI.SEVIYE_DURUMU),
+      Depolama.sil(DEPOLAMA_ANAHTARLARI.TOPLAM_KILILAN_NAMAZ),
+      Depolama.sil(DEPOLAMA_ANAHTARLARI.TOPARLANMA_SAYISI),
+      Depolama.sil(DEPOLAMA_ANAHTARLARI.MUKEMMEL_GUN_SAYISI),
+      Depolama.sil(DEPOLAMA_ANAHTARLARI.BONUS_PUAN),
       // Ayarlar korunur
     ]);
     return { basarili: true };

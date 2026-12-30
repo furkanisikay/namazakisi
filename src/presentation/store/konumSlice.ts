@@ -251,7 +251,8 @@ const konumSlice = createSlice({
                 // ONEMLI: Immer'da ya state'i mutate et YA DA yeni deger return et
                 if (action.payload) {
                     Logger.debug('KonumSlice', 'State guncelleniyor', { konumModu: action.payload.konumModu });
-                    return { ...state, ...action.payload, yukleniyor: false };
+                    // Kayıtta olmayan alan (silinen `ulkeKodu`) store'daki eski değeriyle kalmasın.
+                    return { ...varsayilanKonum, ...action.payload, yenileniyor: state.yenileniyor, yukleniyor: false };
                 }
                 // Payload yoksa (ilk calisma) sadece yukleniyor'u kapat
                 return { ...state, yukleniyor: false };

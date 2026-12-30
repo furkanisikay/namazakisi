@@ -5,6 +5,11 @@ Bu dosyada projenin tüm önemli değişiklikleri belgelenmiştir.
 Format [Keep a Changelog](https://keepachangelog.com/tr/1.0.0/) standardına dayanmaktadır.
 [Semantik Sürümleme](https://semver.org/lang/tr/) kullanılmaktadır.
 
+## [0.95.0] - 2026-12-29
+
+### Eklendi
+- [rehber] tesbihatta figür tesbih çeker ya da parmaklarıyla sayar (#466)
+
 ## [0.94.0] - 2026-12-29
 
 ### Eklendi

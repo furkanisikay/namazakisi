@@ -7,6 +7,7 @@ import {
     type YatisAyarlari,
 } from '../../core/yatis/yatisAyarlari';
 import type { RootState } from './store';
+import { ayarKaydedici } from './ayarKaydedici';
 import { metin } from '../../core/dil/aktifDil';
 
 /**
@@ -26,6 +27,8 @@ const initialState: YatisHatirlatmaState = {
     hata: null,
 };
 
+const { kaydedildi, kaydet } = ayarKaydedici<YatisAyarlari>('yatisHatirlatma');
+
 export const yatisHatirlatmaAyarlariniYukle = createAsyncThunk('yatisHatirlatma/yukle', async () =>
     LocalYatisHatirlatmaServisi.getAyarlar()
 );
@@ -38,18 +41,20 @@ export const yatisHatirlatmaAyarlariniYukle = createAsyncThunk('yatisHatirlatma/
  */
 export const yatisHatirlatmaAyariniGuncelle = createAsyncThunk(
     'yatisHatirlatma/guncelle',
-    async (degisiklik: Partial<YatisAyarlari>, { getState }) => {
+    async (degisiklik: Partial<YatisAyarlari>, { getState, dispatch }) => {
         const state = getState() as RootState;
-        const yeni: YatisAyarlari = yatisAyarlariniBirlestir(state.yatisHatirlatma.ayarlar, degisiklik);
-        const kaydedildi = await LocalYatisHatirlatmaServisi.saveAyarlar(yeni);
-        if (!kaydedildi) throw new Error('Yatış hatırlatması ayarı kaydedilemedi');
+        await kaydet(dispatch, async () => {
+            const yeni = yatisAyarlariniBirlestir((getState() as RootState).yatisHatirlatma.ayarlar, degisiklik);
+            if (!(await LocalYatisHatirlatmaServisi.saveAyarlar(yeni))) throw new Error('Yatış hatırlatması ayarı kaydedilemedi');
+            return yeni;
+        });
 
-        const normalize = await LocalYatisHatirlatmaServisi.getAyarlar();
         await YatisHatirlatmaServisi.getInstance().hatirlatmalariGuncelle(
             state.konum.koordinatlar ?? null,
-            normalize
+            await LocalYatisHatirlatmaServisi.getAyarlar()
         );
-        return normalize;
+        // Planlama sürerken yazılmış olabilir: store'a diskin SON hâli döner.
+        return LocalYatisHatirlatmaServisi.getAyarlar();
     }
 );
 
@@ -70,6 +75,9 @@ const yatisHatirlatmaSlice = createSlice({
             .addCase(yatisHatirlatmaAyarlariniYukle.rejected, (state, action) => {
                 state.yukleniyor = false;
                 state.hata = action.error.message || metin().muhafizAyar.hata.yuklenemedi;
+            })
+            .addCase(kaydedildi, (state, action) => {
+                state.ayarlar = action.payload;
             })
             .addCase(yatisHatirlatmaAyariniGuncelle.fulfilled, (state, action) => {
                 state.ayarlar = action.payload;

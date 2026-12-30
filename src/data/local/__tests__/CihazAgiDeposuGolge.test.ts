@@ -52,6 +52,29 @@ beforeEach(() => {
     CihazAgiDeposu._sifirla();
 });
 
+describe('depo geçici okunamazken', () => {
+    const A = '0123456789abcdef';
+    const B = '1123456789abcdef';
+
+    it('ekleme reddedilir, kaldırma listeyi ezmez: öbür eşleştirmeler kalır', async () => {
+        await CihazAgiDeposu.kaydet(uye(A, 'Salon TV'));
+        await CihazAgiDeposu.kaydet(uye(B, 'Mutfak TV'));
+        mockOkumaHatasi = true;
+        await expect(CihazAgiDeposu.kaydet(uye('2123456789abcdef', 'Yeni'))).rejects.toThrow();
+        await CihazAgiDeposu.sil(B);
+        mockOkumaHatasi = false;
+        expect((await CihazAgiDeposu.liste()).map((u) => u.aliciKimlik)).toEqual([A]);
+    });
+
+    it('"yok" ile "okunamadı" ayrılır', async () => {
+        expect(await CihazAgiDeposu.bul(A)).toBeNull();
+        expect(await CihazAgiDeposu.sonrakiN(A)).toBeNull();
+        mockOkumaHatasi = true;
+        await expect(CihazAgiDeposu.bul(A)).rejects.toThrow();
+        await expect(CihazAgiDeposu.sonrakiN(A)).rejects.toThrow();
+    });
+});
+
 describe('CihazAgiDeposu gölgesi', () => {
     it('eklenen üyelik gölgeye adıyla girer; anahtar ve adres girmez', async () => {
         await CihazAgiDeposu.kaydet(uye('0123456789abcdef', 'Salon TV'));

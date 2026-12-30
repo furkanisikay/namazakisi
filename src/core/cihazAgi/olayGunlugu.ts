@@ -193,11 +193,41 @@ export function gonderilecekler(g: OlayGunlugu, karsiBilinen: Record<string, num
     return sonuc;
 }
 
+/** Cihaz başına günlükte duran en küçük seq. Tavan yüzünden düşen olaylar bir daha gelmez; alıcı onları beklemesin. */
+export function gunlukTabani(g: OlayGunlugu): Record<string, number> {
+    const taban: Record<string, number> = {};
+    for (const o of g.olaylar) taban[o.cihaz] = Math.min(taban[o.cihaz] ?? o.seq, o.seq);
+    // Eksik olayı hâlâ beklediğimiz cihazın tabanı duyurulmaz: üçüncü cihaz o olayı "artık gelmez" sayıp atlardı.
+    for (const c of Object.keys(taban)) if (taban[c] > (g.bilinen[c] ?? 0)) delete taban[c];
+    return taban;
+}
+
+/**
+ * Günlük kaybolup kimlik kaldıysa (iPhone'da sil/kur: Anahtar Zinciri kalır) eş bizim eski
+ * seq'imizi bilir ve küçük numaralı yeni olayları atlar. Sayaç eşin bildiğine çekilir; küçük
+ * numaralı kendi olaylarımız düşer, dün + bugünün işaretleri yeni numarayla yeniden doğar.
+ */
+export function kendiSeqiniYukselt(g: OlayGunlugu, esinBildigi: number | undefined): OlayGunlugu {
+    if (!esinBildigi || esinBildigi <= g.seq) return g;
+    return {
+        ...g,
+        seq: esinBildigi,
+        olaylar: g.olaylar.filter((o) => o.cihaz !== g.cihaz),
+        bilinen: { ...g.bilinen, [g.cihaz]: esinBildigi },
+    };
+}
+
 /**
  * Gelen olayları günlüğe alır; YALNIZ yeni olanları (uygulanacakları) döner. Kendi olaylarımız,
- * bildiğimiz aralıktakiler ve zaten günlükte olanlar atlanır. `bilinen` ardışık ilerler.
+ * bildiğimiz aralıktakiler ve zaten günlükte olanlar atlanır. `bilinen` ardışık ilerler;
+ * `taban` (gönderenin `gunlukTabani`; eski sürüm eş yollamaz) altındaki boşluk beklenmez.
  */
-export function gelenleriAl(g: OlayGunlugu, ham: readonly unknown[], simdiMs: number): { gunluk: OlayGunlugu; yeniler: GunlukOlayi[] } {
+export function gelenleriAl(
+    g: OlayGunlugu,
+    ham: readonly unknown[],
+    simdiMs: number,
+    taban: Record<string, number> = {},
+): { gunluk: OlayGunlugu; yeniler: GunlukOlayi[] } {
     const mevcut = new Set(g.olaylar.map((o) => o.id));
     const yeniler: GunlukOlayi[] = [];
     let hlc = hlcCoz(g.hlc) as Hlc;
@@ -208,18 +238,23 @@ export function gelenleriAl(g: OlayGunlugu, ham: readonly unknown[], simdiMs: nu
         yeniler.push(o);
         hlc = hlcAl(hlc, hlcCoz(o.hlc), simdiMs);
     }
-    if (yeniler.length === 0) return { gunluk: g, yeniler };
-    const olaylar = kirp([...g.olaylar, ...yeniler].sort(sirala));
+    // Boşluğu atlanan cihazlar: günlükte boşluğun altında kalanlar da düşer (günlük deliksiz kalsın).
+    const atlanan = Object.keys(taban).filter((c) => c !== g.cihaz && taban[c] > (g.bilinen[c] ?? 0) + 1);
+    if (yeniler.length === 0 && atlanan.length === 0) return { gunluk: g, yeniler };
+    const olaylar = kirp(
+        [...g.olaylar, ...yeniler].filter((o) => !atlanan.includes(o.cihaz) || o.seq >= taban[o.cihaz]).sort(sirala),
+    );
     const bilinen = { ...g.bilinen };
+    for (const c of atlanan) bilinen[c] = taban[c] - 1;
     const seqler = new Map<string, Set<number>>();
     for (const o of [...g.olaylar, ...yeniler]) {
         if (!seqler.has(o.cihaz)) seqler.set(o.cihaz, new Set());
         seqler.get(o.cihaz)!.add(o.seq);
     }
-    for (const c of new Set(yeniler.map((o) => o.cihaz))) {
+    for (const c of new Set([...yeniler.map((o) => o.cihaz), ...atlanan])) {
         let s = bilinen[c] ?? 0;
-        const kume = seqler.get(c)!;
-        while (kume.has(s + 1)) s += 1;
+        const kume = seqler.get(c);
+        while (kume?.has(s + 1)) s += 1;
         bilinen[c] = s;
     }
     return { gunluk: { ...g, hlc: hlcYaz(hlc), olaylar, bilinen }, yeniler: yeniler.sort(sirala) };
@@ -240,24 +275,26 @@ export interface OlayHedefleri {
 /**
  * Yeni olayları hedeflere uygular. Ayar için LWW kararı burada (aynı anahtarın paketteki en
  * büyük HLC'lisi yazılır); güncellenmiş `ayarHlc` döner. Bir hedef fırlatırsa diğerleri yine
- * denenir; hata çağırana raporlanır (`hatalar`).
+ * denenir; uygulanamayan olayların kimlikleri çağırana döner (`basarisizlar`).
  */
 export async function olaylariUygula(
     yeniler: readonly GunlukOlayi[],
     hedef: OlayHedefleri,
     ayarHlc: Record<string, string>,
-): Promise<{ ayarHlc: Record<string, string>; hatalar: number }> {
-    let hatalar = 0;
-    const dene = async (is: () => Promise<void>) => {
+): Promise<{ ayarHlc: Record<string, string>; basarisizlar: string[] }> {
+    const basarisizlar: string[] = [];
+    const dene = async (olaylar: readonly GunlukOlayi[], is: () => Promise<void>): Promise<boolean> => {
         try {
             await is();
+            return true;
         } catch {
-            hatalar += 1;
+            basarisizlar.push(...olaylar.map((o) => o.id));
+            return false;
         }
     };
-    for (const o of yeniler) if (o.tur === 'kildim') await dene(() => hedef.kildim(o.tarih, o.vakit));
-    const kaza = yeniler.filter((o): o is KazaHareketOlayi => o.tur === 'kazaHareket').map((o) => o.hareket);
-    if (kaza.length > 0) await dene(() => hedef.kazaHareketleri(kaza));
+    for (const o of yeniler) if (o.tur === 'kildim') await dene([o], () => hedef.kildim(o.tarih, o.vakit));
+    const kaza = yeniler.filter((o): o is KazaHareketOlayi => o.tur === 'kazaHareket');
+    if (kaza.length > 0) await dene(kaza, () => hedef.kazaHareketleri(kaza.map((o) => o.hareket)));
     const yeniHlc = { ...ayarHlc };
     const ayarlar = new Map<string, AyarOlayi>();
     for (const o of yeniler) {
@@ -267,18 +304,9 @@ export async function olaylariUygula(
     }
     for (const o of ayarlar.values()) {
         if (!ayarKazanirMi(yeniHlc[o.anahtar], o.hlc)) continue;
-        let tamam = true;
-        await dene(async () => {
-            try {
-                await hedef.ayar(o.anahtar, o.deger);
-            } catch (e) {
-                tamam = false;
-                throw e;
-            }
-        });
-        if (tamam) yeniHlc[o.anahtar] = o.hlc;
+        if (await dene([o], () => hedef.ayar(o.anahtar, o.deger))) yeniHlc[o.anahtar] = o.hlc;
     }
-    return { ayarHlc: yeniHlc, hatalar };
+    return { ayarHlc: yeniHlc, basarisizlar };
 }
 
 /** Bulut zarfı / yedek için: iki olay kümesinin kimliğe göre birleşimi (sıralı, tavanlı). */

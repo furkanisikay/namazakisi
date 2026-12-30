@@ -152,9 +152,15 @@ export const TemizleModali: React.FC<TemizleModaliProps> = ({
         setSiliniyor(true);
         try {
             const ids = bulunanEtkinlikler.map(e => e.id);
-            const silinen = await TakvimServisi.getInstance().etkinlikleriSil(ids);
-            setSilinenSayi(silinen);
+            const silinemeyen = await TakvimServisi.getInstance().etkinlikleriSil(ids);
             setSiliniyor(false);
+            if (silinemeyen.length > 0) {
+                // Listede yalnız kalanlar durur; aynı düğme yeniden dener.
+                setBulunanEtkinlikler(bulunanEtkinlikler.filter(e => silinemeyen.includes(e.id)));
+                setHata(metin().takvim.temizle.silinemedi);
+                return;
+            }
+            setSilinenSayi(ids.length);
             setAdim('tamamlandi');
             onSilindi?.();
         } catch (error) {

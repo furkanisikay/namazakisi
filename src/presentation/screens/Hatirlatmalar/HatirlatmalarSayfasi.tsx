@@ -147,8 +147,6 @@ const HatirlatmalarIcerik: React.FC = () => {
     const muhafiz = useAppSelector((s) => s.muhafiz);
     // Düzey kartı "sesli" sözünü rızaya bağlar (rıza yoksa düzey sesliyi bildirimle kurar).
     const genelRiza = useGenelRiza();
-    const konum = useAppSelector((s) => s.konum);
-    const sayac = useAppSelector((s) => s.vakitSayac?.ayarlar);
     const vakitBildirim = useAppSelector((s) => s.vakitBildirim.ayarlar);
     const cuma = useAppSelector((s) => s.cumaHatirlatma.ayarlar);
     const camiyeGit = useAppSelector((s) => s.camiyeGit.ayarlar);
@@ -171,12 +169,7 @@ const HatirlatmalarIcerik: React.FC = () => {
     const { durum: cihaz, yenile: cihazYenile } = useCihazDurumu(CIHAZ_ALANLARI);
 
     // ── Muhafız düzeyi (muhafız ayrıntısıyla AYNI kanca) ──
-    const { planlamayiKuyrugaAl } = useMuhafizPlanlama({
-        aktif: muhafiz.aktif,
-        matris: muhafizMatrisiniCoz(muhafiz),
-        koordinatlar: konum.koordinatlar,
-        sayacAyarlari: sayac,
-    });
+    const { planlamayiKuyrugaAl } = useMuhafizPlanlama();
     const duzey = useMuhafizDuzeyi(planlamayiKuyrugaAl);
     const oneri = useVarsayilanOnerisi(planlamayiKuyrugaAl);
 

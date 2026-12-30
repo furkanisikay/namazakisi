@@ -210,6 +210,20 @@ export const otoKonumKaydiniYamala = async (yama: Record<string, unknown>): Prom
 };
 
 /**
+ * Koordinattan bulunan ülkeyi kayda ekler (tespit pahalıdır, bir kez yapılsın). Konum arada
+ * değiştiyse ya da ülke zaten yazıldıysa dokunmaz.
+ * @returns yazıldıysa true
+ */
+export const tespitEdilenUlkeyiYaz = async (koordinat: Koordinatlar, ulkeKodu: string): Promise<boolean> => {
+    const yazilan = await Depolama.hamGuncelle(KONUM_DEPOLAMA_ANAHTARI, (ham) => {
+        const kayit = ham ? (JSON.parse(ham) as Partial<KonumAyarlari>) : null;
+        const ayniKonum = kayit?.koordinatlar?.lat === koordinat.lat && kayit?.koordinatlar?.lng === koordinat.lng;
+        return kayit?.konumModu === 'oto' && ayniKonum && !kayit.ulkeKodu ? JSON.stringify({ ...kayit, ulkeKodu }) : null;
+    });
+    return yazilan !== null;
+};
+
+/**
  * Konum verilerini tamamen temizler
  * Fabrika ayarlarina donmek icin kullanilir
  */

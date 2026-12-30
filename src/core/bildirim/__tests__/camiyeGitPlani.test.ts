@@ -13,6 +13,7 @@ import {
 } from '../camiyeGitPlani';
 import { camiyeGitAyarlariniNormalize, CAMIYE_GIT_VAKITLERI, type CamiyeGitVakti } from '../../camiyeGit/camiyeGitAyarlari';
 import { ekAdim } from '../../hatirlatma/adimDizisi';
+import { aktifPrayerTimes } from '../../vakit/aktifHesap';
 import { cumaMi } from '../../utils/cumaYardimcisi';
 import { tarihiISOFormatinaCevir } from '../../utils/TarihYardimcisi';
 
@@ -50,6 +51,19 @@ describe('camiyeGitPlaniOlustur', () => {
     it('GEÇMİŞ hatırlatma kurulmaz (09:00 → bugünün sabahı yok)', () => {
         const plan = camiyeGitPlaniOlustur(ISTANBUL, AYAR, SALI_SABAH, { gunSayisi: 1 });
         expect(plan.map((k) => k.vakit)).toEqual(['ogle', 'ikindi', 'aksam', 'yatsi']);
+    });
+
+    it('gece yarısından sonra giren yatsının hatırlatması gece yarısından sonraki planda da kalır', () => {
+        // Yatsının yerel gece yarısını aştığı boylam (koşulan saat diliminden bağımsız).
+        const lng = Array.from({ length: 72 }, (_, i) => -180 + i * 5).find((l) => {
+            const pt = aktifPrayerTimes(new Coordinates(52.5, l), new Date(2026, 5, 21));
+            const gece = new Date(2026, 5, 22).getTime();
+            const imsak = aktifPrayerTimes(new Coordinates(52.5, l), new Date(2026, 5, 22)).fajr;
+            return pt.isha.getTime() > gece + 30 * 60_000 && pt.isha < imsak && pt.maghrib.getTime() < gece;
+        })!;
+        expect(lng).toBeDefined();
+        const plan = camiyeGitPlaniOlustur({ lat: 52.5, lng }, AYAR, new Date(2026, 5, 22, 0, 5), { gunSayisi: 1 });
+        expect(plan[0]).toMatchObject({ vakit: 'yatsi', tarih: '2026-06-21' });
     });
 
     it('yalnız seçili vakitler; GÜN BAZINDA hesap (her gün kendi vakti)', () => {

@@ -19,7 +19,7 @@ import { View, Text, TouchableOpacity, TouchableWithoutFeedback, Modal, StyleShe
 import FontAwesome5 from '@expo/vector-icons/FontAwesome5';
 import { useRenkler } from '../../../core/theme';
 import { useDonanimGeriTusu } from '../../hooks/useDonanimGeriTusu';
-import { OnizlemeSesServisi } from '../../../domain/services/OnizlemeSesServisi';
+import { onizlemeyiBitir } from '../../../domain/services/AnonsOnizlemeServisi';
 import { TurkceTtsUyarisi, DinleButonu } from '../../components/hatirlatma/AnonsBilesenleri';
 import { bicim, metin } from '../../../core/dil/aktifDil';
 import { useMetin } from '../../hooks/useMetin';
@@ -92,9 +92,9 @@ export const SesliOnayModal: React.FC<SesliOnayModalProps> = ({
     // `RingtoneManager` calmayi surdurur ve `AudioPlayer` serbest birakilmaz.
     useEffect(() => {
         if (gorunur) return;
-        OnizlemeSesServisi.temizle();
+        onizlemeyiBitir();
     }, [gorunur]);
-    useEffect(() => () => OnizlemeSesServisi.temizle(), []);
+    useEffect(() => onizlemeyiBitir, []);
 
     return (
         <Modal

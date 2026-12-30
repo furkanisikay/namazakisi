@@ -23,6 +23,7 @@ import {
   YedekZarfi,
   YedekPayload,
   YazimPlani,
+  KategoriSecimleri,
   NamazGunleri,
   GunNamazHaritasi,
   YEDEK_BICIMI,
@@ -35,7 +36,7 @@ import { defteriHesapla } from './KazaDefteriServisi';
 import { eskiAnlikGoruntuUret } from '../../core/kaza/kazaDefteriHesabi';
 import { sifrele, coz, kontrolHesapla } from '../../core/utils/yedekSifreleme';
 import { AZAMI_YEDEK_DOSYASI_BAYT, yedekPayloadDogrula } from '../../core/yedek/yedekPayloadDogrula';
-import { YEDEK_AYAR_ALANLARI } from './YedekBirlestirmeServisi';
+import { YEDEK_AYAR_ALANLARI, yazimAniBirlestiricisi } from './YedekBirlestirmeServisi';
 import { bugunuAl } from '../../core/utils/TarihYardimcisi';
 import { Logger } from '../../core/utils/Logger';
 
@@ -260,8 +261,14 @@ export const mevcutVeriyiTopla = (): Promise<YedekPayload> => payloadOlustur();
  *
  * Sıra (AGENTS.md "İçe-aktarma sırası"): plan → göç bayrağı (açılış göçü
  * içe-aktarılan günleri EZMESİN).
+ *
+ * `kaynak`: planın türediği gelen veri. Birleşen anahtarlar plandaki (eskimiş olabilecek)
+ * değerle değil, yazma kuyruğunun içinde diskteki GÜNCEL kayıtla yeniden birleştirilir.
  */
-export const planiDiskeYaz = async (plan: YazimPlani): Promise<void> => {
+export const planiDiskeYaz = async (
+  plan: YazimPlani,
+  kaynak: { gelen: YedekPayload; secimler: KategoriSecimleri }
+): Promise<void> => {
   for (const [anahtar, deger] of Object.entries(plan)) {
     if (anahtar.startsWith(DEPOLAMA_ANAHTARLARI.KAZA_HAREKET_ONEK)) {
       // Kaza defteri: düz yazım DEĞİL, defterin tek kapısından kimlik birleşimi —
@@ -270,7 +277,9 @@ export const planiDiskeYaz = async (plan: YazimPlani): Promise<void> => {
       await hareketleriEkle(Array.isArray(deger) ? (deger as unknown[]) : []);
       continue;
     }
-    await Depolama.yaz(anahtar, deger);
+    const birlestir = yazimAniBirlestiricisi(anahtar, kaynak.gelen, kaynak.secimler);
+    if (birlestir) await Depolama.guncelle<unknown>(anahtar, birlestir);
+    else await Depolama.yaz(anahtar, deger);
   }
   await Depolama.hamYaz(DEPOLAMA_ANAHTARLARI.NAMAZ_GUN_MIGRASYON, '1');
 };

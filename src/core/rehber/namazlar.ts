@@ -14,7 +14,7 @@ export type BolumId = 'sunnet' | 'ilkSunnet' | 'farz' | 'sonSunnet' | 'vitir' | 
 /** Figürün hâli: kamerayı, yön işaretlerini, el/ayak/bakış cümlelerini ve şeritteki resmi belirler. */
 export type Durus =
   | 'niyet' | 'tekbir' | 'kiyam' | 'ruku' | 'kavme' | 'secde' | 'celse' | 'secde2' | 'kalkis' | 'kade' | 'sehadet'
-  | 'selamSag' | 'selamSol' | 'ayaktaSelamSag' | 'ayaktaSelamSol' | 'dua'; // prettier-ignore
+  | 'selamSag' | 'selamSol' | 'ayaktaSelamSag' | 'ayaktaSelamSol' | 'dua' | 'tesbih' | 'tane'; // prettier-ignore
 
 /** `gecis`: hareket sürerken söylenir. `kez`: kaç kere. `bastan`: kaçıncı satırdan başlanır (eûzü besmele ayrı okunduysa). */
 export type Okuma = { id: OkumaId; gecis?: true; kez?: number; bastan?: number };
@@ -55,6 +55,8 @@ export type Secenek = {
   sureler?: Partial<Record<string, SureId>>;
   cenaze?: 'erkek' | 'kadin' | 'oglan' | 'kiz';
   tesbihat?: TesbihatTuru;
+  /** 33'lük zikir neyle sayılır; yoksa tesbihle. Az sayılanlar hep parmakla sayılır. */
+  sayma?: 'tesbih' | 'parmak';
   /** Büyük tesbihat vakte göre değişir; tesbihat tek başına açıldıysa hangi vaktinki. */
   vakit?: VakitNamazi;
   /** Teşrik günü: farzın selamından hemen sonra tekbir getirilir (`core/ozelGun/tesrik.ts`). */
@@ -118,15 +120,16 @@ export const yetismeler = (namaz: NamazId, b: Bolum): number[] =>
 
 const TEKBIR: Okuma = { id: 'tekbir', gecis: true };
 const dur = (rekat: number, durus: Durus, ad: string, oku: Okuma[], yap: string | null = null): Adim => ({ durus, rekat, klip: [], oku, ad, yap });
-const say33 = (ad: OkumaId): Adim => dur(0, 'kade', ad, [{ id: ad, kez: 33 }], 'say');
-
 const oturarak = (ad: string, ...oku: Okuma[]): Adim => dur(0, 'kade', ad, oku);
+/** İçinde sayılan zikir (`kez`) olan tesbihat adımı: figür sağ elinin parmaklarıyla sayar (`tesbih`) ya da tesbih çeker (`tane`). Namazın içinde ikisi de yoktur. */
+const sayarak = (ad: string, oku: Okuma[], yap: string | null = null): Adim => ({ ...dur(0, 'tesbih', ad, oku, yap), klip: ['tesbih'] });
+const say33 = (ad: OkumaId, oku: Okuma[] = [{ id: ad, kez: 33 }]): Adim => ({ ...sayarak(ad, oku, 'say'), durus: 'tane', klip: ['al'] });
 const gizli = (a: Adim[]): Adim[] => a.map((x) => (x.oku.length && !x.ses ? { ...x, ses: 'gizli' } : x));
 const TESRIK = dur(0, 'kade', 'tesrik', [{ id: 'tesrik' }], 'tesrik');
 
 /** Farzın selamından hemen sonra okunanlar: son sünneti olan vakitte farzın sonunda, öbürlerinde tesbihatın başındadır. */
 const selamdanSonra = (tur?: TesbihatTuru): Adim[] => [
-  ...(tur === 'kucuk' || tur === 'buyuk' ? [oturarak('istigfar', { id: 'istigfar', kez: 3 })] : []),
+  ...(tur === 'kucuk' || tur === 'buyuk' ? [sayarak('istigfar', [{ id: 'istigfar', kez: 3 }])] : []),
   oturarak('entesselam', { id: 'entesselam' }),
   ...(tur === 'kucuk' || tur === 'buyuk' ? [oturarak('munciye', { id: 'munciye' })] : []),
 ];
@@ -138,8 +141,8 @@ function tesbihat(ilk: boolean, tur: TesbihatTuru = 'normal', vakit: VakitNamazi
     ...(ilk ? selamdanSonra(tur) : []),
     ...(buyuk && (vakit === 'sabah' || vakit === 'aksam')
       ? [
-          oturarak('tehlilUzun', { id: 'nukaddimu' }, { id: 'tehlilUzun', kez: 10 }, { id: 'masir' }),
-          oturarak('ecirna', { id: 'ecirna', kez: 7 }, { id: 'cennet' }),
+          sayarak('tehlilUzun', [{ id: 'nukaddimu' }, { id: 'tehlilUzun', kez: 10 }, { id: 'masir' }]),
+          sayarak('ecirna', [{ id: 'ecirna', kez: 7 }, { id: 'cennet' }]),
         ]
       : []),
     oturarak('salavat', { id: 'salavat' }),
@@ -152,16 +155,14 @@ function tesbihat(ilk: boolean, tur: TesbihatTuru = 'normal', vakit: VakitNamazi
     { durus: 'dua', rekat: 0, klip: ['dua'], oku: [{ id: 'rabbenaAtina' }, { id: 'rabbenagfirli' }], yap: 'dua' } as Adim,
   ];
   if (tur !== 'normal') {
-    a.push(
-      dur(0, 'kade', 'tevhid', [{ id: 'falem' }, { id: 'tevhid', kez: 33 }, { id: 'tevhidSon' }], 'say')
-    );
+    a.push(say33('tevhid', [{ id: 'falem' }, { id: 'tevhid', kez: 33 }, { id: 'tevhidSon' }]));
   }
   if (buyuk) {
     const isimler: Okuma[] = vakit === 'sabah' || vakit === 'ikindi' ? [{ id: 'tercuman' }] : [{ id: 'ismiazam' }, { id: 'ismiazamDua' }];
     const asir = { sabah: 'hasr', ogle: 'fetih', ikindi: 'nebe', aksam: 'hasr', yatsi: 'amenerresulu' } as const;
-    if (vakit === 'sabah') a.push(oturarak('melik', { id: 'melik', kez: 10 }));
+    if (vakit === 'sabah') a.push(sayarak('melik', [{ id: 'melik', kez: 10 }]));
     a.push(
-      oturarak('salavatAyeti', { id: 'salavatAyeti' }, { id: 'salavatSifa', kez: 3 }, { id: 'salavatSon' }, { id: 'elfu' }, { id: 'escar' }),
+      sayarak('salavatAyeti', [{ id: 'salavatAyeti' }, { id: 'salavatSifa', kez: 3 }, { id: 'salavatSon' }, { id: 'elfu' }, { id: 'escar' }]),
       oturarak(isimler[0].id, ...isimler),
       oturarak(asir[vakit], { id: 'euzuBesmele' }, { id: asir[vakit] })
     );
@@ -259,7 +260,10 @@ export function adimlariKur(namaz: NamazId, sira: number, s: Secenek = {}): Adim
   const farzSira = bolumler.findIndex((x) => x.id === 'farz');
   // son sünneti olan vakitlerde "Allâhümme ente's-selâm" farzdan hemen sonra, tesbihin gerisi sünnetten sonra okunur
   const selamFarzda = farzSira >= 0 && (bolumler[farzSira + 1]?.rekat ?? 0) > 0;
-  if (b.id === 'tesbihat') return tesbihat(!selamFarzda, s.tesbihat, VAKITLER.find((v) => v === namaz) ?? (namaz === 'cuma' ? 'ogle' : s.vakit));
+  if (b.id === 'tesbihat') {
+    const a = tesbihat(!selamFarzda, s.tesbihat, VAKITLER.find((v) => v === namaz) ?? (namaz === 'cuma' ? 'ogle' : s.vakit));
+    return s.sayma === 'parmak' ? a.map((x) => (x.durus === 'tane' ? { ...x, durus: 'tesbih', klip: ['tesbih'] } : x)) : a;
+  }
   if (b.id === 'hutbe') return [dur(0, 'kade', 'hutbe', namaz === 'bayram' ? [{ id: 'tesrik' }] : [], namaz === 'bayram' ? 'bayramHutbe' : 'hutbe')];
   if (b.id === 'dua') return [{ durus: 'dua', rekat: 0, klip: ['dua'], oku: [{ id: namaz === 'hacet' ? 'hacet' : 'istihare' }], ad: 'dua', yap: 'dua' }];
   if (namaz === 'cenaze') return gizli(cenaze(s));

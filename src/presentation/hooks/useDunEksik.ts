@@ -113,7 +113,15 @@ export function useDunEksik(aktifGun: string, koordinat: { lat: number; lng: num
             if (zamanlayici.current) clearTimeout(zamanlayici.current);
             zamanlayici.current = setTimeout(() => setSonuc(null), SONUC_SURESI_MS);
             void namazTamamlandiFeedback();
-            const yazilan = await dispatch(namazDurumunuDegistir({ tarih: dun, namazAdi: vakit, tamamlandi: true, kaynak: 'dun' })).unwrap();
+            const yazilan = await dispatch(namazDurumunuDegistir({ tarih: dun, namazAdi: vakit, tamamlandi: true, kaynak: 'dun' }))
+                .unwrap()
+                .catch(() => null);
+            if (!yazilan) {
+                // Kaydedilemedi: soru geri gelir, hatırlatmalar yerinde kalır.
+                setSonuc(null);
+                kisaBildirimGoster(metin().kaza.ayrinti.hata);
+                return;
+            }
             if (yazilan.gec) {
                 setSonuc(null);
                 gecIsaretBildir(vakit);
