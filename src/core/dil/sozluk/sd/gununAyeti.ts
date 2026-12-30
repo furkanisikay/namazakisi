@@ -34,6 +34,15 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     iosNot:
       'ويجيٽ پاڻمرادو بدلجي ٿو. ڏينهن ۾ وال پيپر به بدلجي، ان لاءِ توهان Shortcuts ۾ پنهنجي پسند جي وقتن تي وڌيڪ آٽوميشن شامل ڪري سگهو ٿا.',
   },
+  bilgi: {
+    baslik: 'ڇا توهان کي خبر هئي؟',
+    neDemek: '”{soz}“ جو مطلب ڇا آهي؟',
+    cevap: 'جواب ڏسو',
+    ayet: 'آيت',
+    bilgi: 'معلومات',
+    ikisi: 'ٻئي',
+    sirayla: 'واري واري سان',
+  },
   ayar: {
     widgetEkleyin: 'مکيه اسڪرين تي ويجيٽ شامل ڪريو',
     widgetEkleyinAciklama: 'مکيه اسڪرين جي خالي جاءِ کي دٻائي رکو، ويجيٽ، Namaz Akışı، ڏينهن جي آيت',
@@ -118,8 +127,7 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     yenilenir: 'پاڻمرادو بدلجي',
     birKezKurulur: 'Shortcuts کوليو',
     digerleri: 'ويجيٽ · ڪٿي',
-    widgetGorunur: 'ڏينهن جي آيت',
-    siklikBaslik: 'آيت ڪيترو جلدي بدلجي',
+    siklikBaslik: 'ڪيترو جلدي بدلجي',
     saatBasi: '1 ڪلاڪ',
     arayla: '{sure}',
     siradaki: 'اڳتي: {an}',

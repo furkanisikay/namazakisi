@@ -20,7 +20,7 @@ import {
   koordinatVakitKaynagi,
   type DuvarKagidiAyari,
 } from '../../core/icerik/gununAyetiYuku';
-import { ayetSikligiNormalize, type AyetSikligi } from '../../core/icerik/gununAyeti';
+import { ayetSikligiNormalize, gunlukIcerikNormalize, type AyetSikligi, type GunlukIcerik } from '../../core/icerik/gununAyeti';
 import { anPencereleri } from '../../core/icerik/duvarAnlari';
 import type { SaatAlaniKaynagi } from '../../core/icerik/duvarTasarimi';
 import { sonYazimKaydet, sonYazimOku, yukOzeti, type SonYazim } from './sonYazimKaydi';
@@ -35,7 +35,17 @@ interface AyetYazici {
 interface WidgetSabitleyici {
   widgetSabitlemeDestekleniyorMu?(): Promise<boolean>;
   gununAyetiWidgetiniSabitle?(): Promise<boolean>;
+  bilgiWidgetiniSabitle?(): Promise<boolean>;
+  ayetVeBilgiWidgetiniSabitle?(): Promise<boolean>;
 }
+
+/** Widget türü ile köprü yöntemi: her widget'ın içeriği sabittir, uygulamadaki seçime bakmaz. */
+const WIDGET_SABITLEME = {
+  ayet: 'gununAyetiWidgetiniSabitle',
+  bilgi: 'bilgiWidgetiniSabitle',
+  ikisi: 'ayetVeBilgiWidgetiniSabitle',
+} as const;
+export type AyetWidgetTuru = keyof typeof WIDGET_SABITLEME;
 
 const widgetKoprusu = (): WidgetSabitleyici | null =>
   Platform.OS === 'android' ? ((NativeModules.WidgetVeri as WidgetSabitleyici | undefined) ?? null) : null;
@@ -78,6 +88,8 @@ export class GununAyetiServisi {
   private sonYazim: SonYazim | null = null;
   private sonKoordinat: { lat: number; lng: number } | null = null;
   private siklik: AyetSikligi | null = null;
+  private icerik: GunlukIcerik | null = null;
+  /** Sıklık ya da içerik değişince haber alanlar. */
   private readonly siklikDinleyenleri = new Set<() => void>();
 
   public static getInstance(): GununAyetiServisi {
@@ -98,7 +110,10 @@ export class GununAyetiServisi {
   /** Bellekteki sıklık; henüz okunmadıysa `null` (açılıştaki `yaz` okur). */
   public readonly siklikAnlik = (): AyetSikligi | null => this.siklik;
 
-  /** Sıklık değişince haber verir; dönen işlev aboneliği kapatır. */
+  /** Bellekteki içerik seçimi; henüz okunmadıysa `null`. */
+  public readonly icerikAnlik = (): GunlukIcerik | null => this.icerik;
+
+  /** Sıklık ya da içerik değişince haber verir; dönen işlev aboneliği kapatır. */
   public readonly siklikDinle = (dinleyen: () => void): (() => void) => {
     this.siklikDinleyenleri.add(dinleyen);
     return () => {
@@ -126,6 +141,28 @@ export class GununAyetiServisi {
   public async siklikKaydet(yeni: AyetSikligi): Promise<void> {
     this.siklikYay(yeni);
     await Depolama.yaz(DEPOLAMA_ANAHTARLARI.GUNUN_AYETI_SIKLIK, yeni);
+    await this.yaz(this.sonKoordinat);
+  }
+
+  private icerikYay(yeni: GunlukIcerik): void {
+    if (this.icerik === yeni) return;
+    this.icerik = yeni;
+    this.siklikDinleyenleri.forEach((d) => d());
+  }
+
+  /** Ne gösterilsin; okunamazsa ayet. ASLA reddetmez. */
+  public async icerikOku(): Promise<GunlukIcerik> {
+    if (this.icerik === null) {
+      const ham = await Depolama.oku<unknown>(DEPOLAMA_ANAHTARLARI.GUNUN_AYETI_ICERIK).catch(() => null);
+      if (this.icerik === null) this.icerikYay(gunlukIcerikNormalize(ham));
+    }
+    return this.icerik ?? 'ayet';
+  }
+
+  /** Seçimi kaydeder ve yükü hemen yeniden yazar. */
+  public async icerikKaydet(yeni: GunlukIcerik): Promise<void> {
+    this.icerikYay(yeni);
+    await Depolama.yaz(DEPOLAMA_ANAHTARLARI.GUNUN_AYETI_ICERIK, yeni);
     await this.yaz(this.sonKoordinat);
   }
 
@@ -161,6 +198,7 @@ export class GununAyetiServisi {
     try {
       const duvar = await this.duvarAyariOku();
       const siklik = await this.siklikOku();
+      const icerik = await this.icerikOku();
       const simdi = new Date();
       const yuk = JSON.stringify(
         gununAyetiYukuOlustur(
@@ -172,7 +210,8 @@ export class GununAyetiServisi {
           koordinatVakitKaynagi(this.sonKoordinat),
           anPencereleri(simdi, this.sonKoordinat),
           siklik,
-          koordinatVakitBaslangiclari(this.sonKoordinat)
+          koordinatVakitBaslangiclari(this.sonKoordinat),
+          icerik
         )
       );
       const ozet = yukOzeti(yuk);
@@ -249,12 +288,13 @@ export class GununAyetiServisi {
   }
 
   /** Başlatıcının "ana ekrana ekle" penceresini açar; açılamazsa `false`. */
-  public async widgetiSabitle(): Promise<boolean> {
+  public async widgetiSabitle(tur: AyetWidgetTuru = 'ayet'): Promise<boolean> {
     const k = widgetKoprusu();
-    if (!k?.gununAyetiWidgetiniSabitle) return false;
+    const yontem = WIDGET_SABITLEME[tur];
+    if (!k?.[yontem]) return false;
     await this.yaz();
     try {
-      return (await k.gununAyetiWidgetiniSabitle()) === true;
+      return (await k[yontem]()) === true;
     } catch (e) {
       Logger.warn('GununAyetiServisi', 'Widget sabitlenemedi', e);
       return false;

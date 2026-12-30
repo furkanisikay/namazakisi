@@ -105,6 +105,8 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         ctaEtiketi: 'Open the verse of the day',
         detaylar: [
             'You choose how often the verse changes: once a day, at each prayer time, or every few hours.',
+            'You can also show what the words of the prayer mean: verse, fact, both, or one after the other. A "Did you know?" row on the home page shows it too.',
+            'You can add three separate widgets to your home screen: verse only, "Did you know?" only, or both together.',
             'In prayer, at the mosque, at Friday prayer time, at iftar and on Eid, the wallpaper switches to a scene and a verse that fit the moment.',
             "The translation is never cut off; on days it doesn't fit, the widget asks you to tap to read it.",
             'You choose the wallpaper\'s look: a sky that follows the prayer times, your own photo, the font and an ornament. Arabic text on the wallpaper is optional and starts off.',
@@ -119,6 +121,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         ctaEtiketi: 'Buka ayat hari ini',
         detaylar: [
             'Anda memilih seberapa sering ayat berganti: sekali sehari, setiap waktu salat, atau setiap beberapa jam.',
+            'Tahukah Anda? Ayat · Info · Keduanya · Bergantian',
             'Saat salat, di masjid, waktu salat Jumat, berbuka, dan hari raya, wallpaper berganti ke pemandangan dan ayat yang sesuai dengan saat itu.',
             'Terjemahan tidak pernah dipotong; pada hari terjemahan tidak muat, widget meminta Anda mengetuk untuk membacanya.',
             'Anda memilih tampilan wallpaper: langit yang mengikuti waktu salat, foto Anda sendiri, jenis huruf, dan hiasan. Teks Arab di wallpaper bersifat opsional dan awalnya nonaktif.',
@@ -133,6 +136,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         ctaEtiketi: 'Vers des Tages öffnen',
         detaylar: [
             'Sie wählen, wie oft der Vers wechselt: einmal am Tag, zu jeder Gebetszeit oder alle paar Stunden.',
+            'Wussten Sie schon? Vers · Wissen · Beides · Abwechselnd',
             'Beim Gebet, in der Moschee, zur Freitagsgebetszeit, beim Iftar und am Festtag wechselt der Hintergrund zu einer Szene und einem Vers, die zum Moment passen.',
             'Die Übersetzung wird nie abgeschnitten; passt sie an einem Tag nicht, bittet das Widget Sie, zum Lesen zu tippen.',
             'Das Aussehen des Hintergrundbilds wählen Sie selbst: ein Himmel, der den Gebetszeiten folgt, Ihr eigenes Foto, die Schrift und eine Verzierung. Der arabische Text auf dem Hintergrundbild ist optional und anfangs aus.',
@@ -147,6 +151,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         ctaEtiketi: 'Ouvrir le verset du jour',
         detaylar: [
             'Vous choisissez la fréquence de changement du verset : une fois par jour, à chaque prière ou toutes les quelques heures.',
+            'Le saviez-vous ? Verset · Savoir · Les deux · En alternance',
             'En prière, à la mosquée, à l’heure de la prière du vendredi, à l’iftar et le jour de l’Aïd, le fond d’écran passe à une scène et à un verset adaptés au moment.',
             'La traduction n’est jamais coupée ; les jours où elle ne tient pas, le widget vous invite à la toucher pour la lire.',
             'Vous choisissez l’apparence du fond d’écran : un ciel qui suit les heures de prière, votre propre photo, la police et un ornement. Le texte arabe sur le fond d’écran est facultatif et désactivé au départ.',
@@ -161,6 +166,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         ctaEtiketi: 'Otvorite ajet dana',
         detaylar: [
             'Vi birate koliko se često ajet mijenja: jednom dnevno, u svako namasko vrijeme ili svakih nekoliko sati.',
+            'Jeste li znali? Ajet · Znanje · Oboje · Naizmjenično',
             'U namazu, u džamiji, u vrijeme džume, na iftaru i na Bajram pozadina prelazi na prizor i ajet koji odgovaraju tom trenutku.',
             'Prijevod značenja se nikada ne skraćuje; u danima kada ne stane, widget Vas poziva da ga dodirnete i pročitate.',
             'Izgled pozadine birate sami: nebo koje prati namaska vremena, vlastitu fotografiju, slova i ukras. Arapski tekst na pozadini je opcionalan i u početku je isključen.',
@@ -175,6 +181,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         ctaEtiketi: 'Открыть аят дня',
         detaylar: [
             'Вы сами выбираете, как часто меняется аят: раз в день, с наступлением каждой молитвы или раз в несколько часов.',
+            'А вы знали? Аят · Факт · Оба · По очереди',
             'Во время намаза, в мечети, в час пятничной молитвы, на ифтаре и в праздник обои сменяются сценой и аятом, подходящими к этому моменту.',
             'Перевод смыслов никогда не обрезается; если в какой-то день он не помещается, виджет предложит нажать, чтобы прочитать.',
             'Вид обоев вы выбираете сами: небо, следующее времени намаза, собственное фото, шрифт и узор. Арабский текст на обоях — по желанию, по умолчанию выключен.',
@@ -189,6 +196,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         ctaEtiketi: 'Buka ayat hari ini',
         detaylar: [
             'Anda memilih kekerapan ayat bertukar: sekali sehari, pada setiap waktu solat, atau setiap beberapa jam.',
+            'Tahukah anda? Ayat · Info · Kedua-duanya · Bergilir-gilir',
             'Semasa solat, di masjid, pada waktu solat Jumaat, ketika berbuka dan pada hari raya, kertas dinding bertukar kepada pemandangan dan ayat yang sesuai dengan saat itu.',
             'Terjemahan tidak sekali-kali dipotong; pada hari ia tidak muat, widget meminta anda mengetik untuk membacanya.',
             'Anda memilih rupa kertas dinding: langit yang mengikut waktu solat, foto anda sendiri, fon dan hiasan. Teks Arab pada kertas dinding adalah pilihan dan dimatikan pada mulanya.',
@@ -203,6 +211,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         ctaEtiketi: 'فتح آية اليوم',
         detaylar: [
             'أنتم تختارون معدل تغيّر الآية: مرة في اليوم، أو عند دخول كل صلاة، أو كل بضع ساعات.',
+            'هل كنت تعلم؟ آية · معلومة · كلتاهما · بالتناوب',
             'في الصلاة وفي المسجد ووقت الجمعة وعند الإفطار وفي العيد تتبدّل الخلفية إلى مشهد وآية يناسبان اللحظة.',
             'لا تُقطع الآية أبدًا؛ وفي الأيام التي لا تتسع فيها تدعو الأداة إلى النقر لقراءتها.',
             'يمكن اختيار مظهر الخلفية: سماء تتبع أوقات الصلاة أو صورة خاصة، مع الخط والزخرفة. يمكن اختيار الخلفية اللونية للصورة ومكانها: شاشة القفل أو الشاشة الرئيسية أو كلتاهما.',
@@ -217,6 +226,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         ctaEtiketi: 'آج کی آیت کھولیں',
         detaylar: [
             'آیت کتنی دیر میں بدلے، یہ آپ چنتے ہیں: دن میں ایک بار، ہر نماز کے وقت یا چند گھنٹوں بعد۔',
+            'کیا آپ جانتے تھے؟ آیت · معلومات · دونوں · باری باری',
             'نماز میں، مسجد میں، جمعے کے وقت، افطار پر اور عید کے دن وال پیپر اس لمحے کے مناسب منظر اور آیت میں بدل جاتا ہے۔',
             'ترجمہ کبھی کاٹا نہیں جاتا؛ جس دن پورا نہ سمائے، ویجیٹ پڑھنے کے لیے تھپتھپانے کو کہتا ہے۔',
             'وال پیپر کا انداز آپ خود چنتے ہیں: نماز کے اوقات کے ساتھ بدلتا آسمان، اپنی تصویر، تحریر کا انداز اور آرائش۔ وال پیپر پر عربی متن اختیاری ہے اور شروع میں بند ہوتا ہے۔',
@@ -231,6 +241,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         ctaEtiketi: 'Abrir la aleya del día',
         detaylar: [
             'Usted elige con qué frecuencia cambia la aleya: una vez al día, en cada oración o cada pocas horas.',
+            '¿Lo sabía? Aleya · Dato · Ambos · Alternar',
             'En el rezo, en la mezquita, a la hora del rezo del viernes, en el iftar y el día del Eid, el fondo cambia a una escena y una aleya acordes con el momento.',
             'La traducción nunca se corta; los días en que no cabe, el widget le pide que toque para leerla.',
             'Usted elige el aspecto del fondo de pantalla: un cielo que sigue los horarios de oración, su propia foto, la letra y un adorno. El texto árabe en el fondo de pantalla es opcional y empieza desactivado.',
@@ -245,6 +256,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         ctaEtiketi: 'Het vers van de dag openen',
         detaylar: [
             'U kiest hoe vaak het vers wisselt: één keer per dag, bij elke gebedstijd of om de paar uur.',
+            'Wist u dit? Vers · Weetje · Beide · Om en om',
             'In gebed, in de moskee, rond het vrijdaggebed, bij de iftar en op het feest wisselt de achtergrond naar een tafereel en een vers die bij het moment passen.',
             'De vertaling wordt nooit afgekapt; op dagen dat ze niet past, vraagt de widget u te tikken om te lezen.',
             'U kiest zelf het uiterlijk van de achtergrond: een hemel die de gebedstijden volgt, uw eigen foto, het lettertype en een versiering. De Arabische tekst op de achtergrond is optioneel en staat in het begin uit.',
@@ -259,6 +271,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         ctaEtiketi: 'Hapni ajetin e ditës',
         detaylar: [
             'Ju zgjidhni sa shpesh ndryshon ajeti: një herë në ditë, në çdo kohë namazi ose çdo disa orë.',
+            'A e dinit këtë? Ajet · Dije · Të dyja · Me radhë',
             'Në namaz, në xhami, në kohën e xhumasë, në iftar dhe në Bajram, sfondi kalon te një pamje dhe një ajet që i përshtaten çastit.',
             'Përkthimi nuk shkurtohet kurrë; në ditët kur nuk nxë, widget-i ju fton ta prekni për ta lexuar.',
             'Pamjen e sfondit e zgjidhni vetë: një qiell që ndjek kohët e namazit, foton tuaj, shkronjat dhe një zbukurim. Teksti arab në sfond është opsional dhe fillimisht joaktiv.',
@@ -273,6 +286,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         ctaEtiketi: 'आज की आयत खोलें',
         detaylar: [
             'आयत कितनी बार बदले, यह आप चुनते हैं: दिन में एक बार, हर नमाज़ के वक़्त या कुछ घंटों में एक बार।',
+            'क्या आप जानते थे? आयत · जानकारी · दोनों · बारी-बारी से',
             'नमाज़ में, मस्जिद में, जुमे के वक़्त, इफ़्तार पर और ईद के दिन वॉलपेपर उस लम्हे के मुताबिक़ मंज़र और आयत में बदल जाता है।',
             'तर्जुमा कभी काटा नहीं जाता; जिस दिन वह नहीं समाता, विजेट पढ़ने के लिए टैप करने को कहता है।',
             'वॉलपेपर का रूप आप ख़ुद चुनते हैं: नमाज़ के वक़्तों के साथ बदलता आसमान, अपनी फ़ोटो, लिखावट और सजावट। वॉलपेपर पर अरबी टेक्स्ट अपनी मर्ज़ी से है और शुरू में बंद रहता है।',
@@ -287,6 +301,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         ctaEtiketi: 'দিনের আয়াত খুলুন',
         detaylar: [
             'আয়াত কত ঘন ঘন বদলাবে তা আপনি বেছে নেন: দিনে একবার, প্রতি ওয়াক্তে বা কয়েক ঘণ্টা পরপর।',
+            'আপনি কি জানতেন? আয়াত · তথ্য · দুটোই · পালাক্রমে',
             'নামাজে, মসজিদে, জুমার সময়, ইফতারে এবং ঈদের দিনে ওয়ালপেপার সেই মুহূর্তের উপযোগী দৃশ্য ও আয়াতে বদলে যায়।',
             'অনুবাদ কখনো কাটা হয় না; যেদিন আঁটে না, সেদিন উইজেট পড়তে ট্যাপ করতে বলে।',
             'ওয়ালপেপারের চেহারা আপনিই বেছে নেন: নামাজের সময়ের সাথে বদলানো আকাশ, নিজের ছবি, লেখার ধরন ও অলংকরণ। ওয়ালপেপারে আরবি লেখা ঐচ্ছিক এবং শুরুতে বন্ধ থাকে।',
@@ -301,6 +316,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         ctaEtiketi: 'باز کردن آیهٔ روز',
         detaylar: [
             'شما انتخاب می‌کنید آیه هر چند وقت عوض شود: روزی یک بار، در هر وقت نماز یا هر چند ساعت یک بار.',
+            'آیا می‌دانستید؟ آیه · دانستنی · هر دو · به نوبت',
             'در نماز، در مسجد، هنگام نماز جمعه، وقت افطار و روز عید، کاغذدیواری به منظره و آیه‌ای درخور آن لحظه تغییر می‌کند.',
             'ترجمه هرگز بریده نمی‌شود؛ روزهایی که جا نشود، ابزارک از شما می‌خواهد برای خواندن ضربه بزنید.',
             'ظاهر تصویر زمینه را خودتان انتخاب می‌کنید: آسمانی همراه با وقت‌های نماز، عکس خودتان، قلم و آرایه. متن عربی روی تصویر زمینه اختیاری است و در آغاز خاموش است.',
@@ -315,6 +331,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         ctaEtiketi: 'د ورځې آیت پرانیزئ',
         detaylar: [
             'تاسو ټاکئ چې آیت څومره ژر بدل شي: په ورځ کې یو ځل، د هر لمانځه په وخت کې یا هر څو ساعته وروسته.',
+            'ایا تاسو پوهېدئ؟ آیت · معلومات · دواړه · په وار سره',
             'په لمانځه کې، په جومات کې، د جمعې پر وخت، په روژه ماتي او د اختر په ورځ شالید د هماغې شېبې سره وړ منظرې او آیت ته بدلېږي.',
             'ژباړه هېڅکله نه پرې کېږي؛ په هغو ورځو چې نه ځایېږي، ویجټ غواړي چې د لوستلو لپاره یې کېکاږئ.',
             'د سکرین د شالید بڼه تاسو پخپله ټاکئ: د لمانځه له وختونو سره بدلېدونکی آسمان، خپل انځور، لیک بڼه او ښکلا. په شالید کې عربي متن اختیاري دی او په پیل کې بند دی.',
@@ -329,6 +346,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         ctaEtiketi: 'کردنەوەی ئایەتی ڕۆژ',
         detaylar: [
             'ئێوە هەڵدەبژێرن ئایەت چەند جار بگۆڕێت: ڕۆژی یەک جار، لە هەر کاتێکی نوێژدا یان هەر چەند کاتژمێرێک جارێک.',
+            'ئایا ئەمەت دەزانی؟ ئایەت · زانیاری · ھەردووکیان · بە نۆرە',
             'لە نوێژدا، لە مزگەوت، لە کاتی نوێژی هەینی، لە بەربانگ و لە جەژندا، وێنەی پشتەوە دەگۆڕێت بۆ دیمەن و ئایەتێک کە لەگەڵ ئەو ساتە دەگونجێت.',
             'وەرگێڕانەکە ھەرگیز ناپچڕێت؛ لەو ڕۆژانەی جێی نابێتەوە، ویجێتەکە داواتان لێ دەکات بۆ خوێندنەوە دەستی لێ بدەن.',
             'ڕووکاری وێنەی پاشبنەما خۆتان ھەڵدەبژێرن: ئاسمانێک کە لەگەڵ کاتەکانی نوێژ دەگۆڕێت، وێنەی خۆتان، جۆری نووسین و ڕازاندنەوە. دەقی عەرەبی لەسەر وێنەی پاشبنەما ئارەزوومەندانەیە و لە سەرەتادا ناچالاکە.',
@@ -343,6 +361,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         ctaEtiketi: 'كۈننىڭ ئايىتىنى ئېچىڭ',
         detaylar: [
             'ئايەتنىڭ قانچە ۋاقىتتا ئالمىشىدىغانلىقىنى ئۆزىڭىز تاللايسىز: كۈندە بىر قېتىم، ھەر ناماز ۋاقتىدا ياكى بىر نەچچە سائەتتە بىر قېتىم.',
+            'بۇنى بىلەمسىز؟ ئايەت · بىلىم · ئىككىلىسى · نۆۋەت بىلەن',
             'نامازدا، مەسچىتتە، جۈمە ۋاقتىدا، ئىپتاردا ۋە ھېيتتا تام قەغىزى شۇ پەيتكە ماس كۆرۈنۈش ۋە ئايەتكە ئالمىشىدۇ.',
             'تەرجىمە ھېچقانداق چوڭلۇقتا كېسىلمەيدۇ؛ سىغمىغان كۈنى كىچىك قورال ئوقۇش ئۈچۈن چېكىشىڭىزنى سورايدۇ.',
             'تام قەغىزىنىڭ كۆرۈنۈشىنى ئۆزىڭىز تاللايسىز: ناماز ۋاقتىغا ئەگىشىدىغان ئاسمان، ئۆز سۈرىتىڭىز، خەت نۇسخىسى ۋە بېزەك. تام قەغىزىدىكى ئەرەبچە تېكىست ئىختىيارىي بولۇپ، باشتا تاقاق تۇرىدۇ.',
@@ -357,6 +376,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         ctaEtiketi: 'Günün ayəsini açın',
         detaylar: [
             'Ayənin nə qədər tez-tez dəyişəcəyini siz seçirsiniz: gündə bir dəfə, hər namaz vaxtında və ya bir neçə saatdan bir.',
+            'Bunu bilirdinizmi? Ayə · Bilgi · Hər ikisi · Növbə ilə',
             'Namazda, məsciddə, cümə vaxtında, iftarda və bayramda divar kağızı həmin ana uyğun səhnəyə və ayəyə keçir.',
             'Tərcümə heç vaxt kəsilmir; sığmadığı günlərdə vidcet oxumaq üçün toxunmağınızı xahiş edir.',
             'Divar kağızının görünüşünü özünüz seçirsiniz: namaz vaxtına uyğun dəyişən səma, öz fotonuz, şrift və bəzək. Divar kağızında ərəbcə mətn istəyə bağlıdır və əvvəlcə bağlı olur.',
@@ -371,6 +391,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         ctaEtiketi: 'Кун оятини очиш',
         detaylar: [
             'Оят қанчалик тез-тез алмашишини ўзингиз танлайсиз: кунига бир марта, ҳар намоз вақтида ёки бир неча соатда бир.',
+            'Буни билармидингиз? Оят · Билим · Иккаласи · Навбат билан',
             'Намозда, масжидда, жума вақтида, ифторда ва ҳайитда фон расми ўша лаҳзага мос манзара ва оятга ўтади.',
             'Таржима ҳеч бир ўлчамда қисқартирилмайди; сиғмаган куни виджет ўқиш учун босишингизни сўрайди.',
             'Фон расмининг кўринишини ўзингиз танлайсиз: намоз вақтига мос ўзгарадиган осмон, ўз суратингиз, ҳарф шакли ва безак. Фон расмидаги арабча матн ихтиёрий ва бошида ўчиқ.',
@@ -385,6 +406,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         ctaEtiketi: 'Күннің аятын ашу',
         detaylar: [
             'Аяттың қаншалықты жиі ауысатынын өзіңіз таңдайсыз: күніне бір рет, әр намаз уақытында немесе бірнеше сағат сайын.',
+            'Мұны білдіңіз бе? Аят · Білім · Екеуі де · Кезекпен',
             'Намазда, мешітте, жұма уақытында, ауызашарда және айт күні тұсқағаз сол сәтке сай көрініс пен аятқа ауысады.',
             'Аударма ешбір өлшемде қысқартылмайды; сыймаған күні виджет оқу үшін түртуді сұрайды.',
             'Тұсқағаздың көрінісін өзіңіз таңдайсыз: намаз уақытына сай өзгеретін аспан, өз фотоңыз, қаріп және өрнек. Тұсқағаздағы арабша мәтін міндетті емес және басында өшірулі.',
@@ -399,6 +421,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         ctaEtiketi: 'Күндүн аятын ачуу',
         detaylar: [
             'Аят канчалык тез-тез алмашарын өзүңүз тандайсыз: күнүнө бир жолу, ар бир намаз убактысында же бир нече саатта бир.',
+            'Муну билчү белеңиз? Аят · Билим · Экөө тең · Кезек менен',
             'Намазда, мечитте, жума убагында, ооз ачарда жана айт күнү тушкагаз ошол учурга ылайык көрүнүшкө жана аятка алмашат.',
             'Котормо эч качан кесилбейт; батпаган күндөрү виджет окуу үчүн басууну сунуштайт.',
             'Тушкагаздын көрүнүшүн өзүңүз тандайсыз: намаз убактысына жараша өзгөргөн асман, өз сүрөтүңүз, шрифт жана оюм. Тушкагаздагы арабча текст милдеттүү эмес жана башында өчүк турат.',
@@ -413,6 +436,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         ctaEtiketi: 'Ояти рӯзро кушоед',
         detaylar: [
             'Шумо интихоб мекунед, ки оят чанд вақт пас иваз шавад: рӯзе як бор, дар ҳар вақти намоз ё ҳар чанд соат.',
+            'Оё шумо медонистед? Оят · Дониш · Ҳарду · Бо навбат',
             'Дар намоз, дар масҷид, дар вақти намози ҷумъа, дар ифтор ва дар рӯзи ид тасвири замина ба манзара ва ояти муносиби ҳамон лаҳза мегузарад.',
             'Тарҷума ҳеҷ гоҳ бурида намешавад; дар рӯзҳое, ки намеғунҷад, виҷет хоҳиш мекунад, ки барои хондан пахш кунед.',
             'Намуди тасвири заминаро худатон интихоб мекунед: осмоне, ки ба вақтҳои намоз пайравӣ мекунад, акси худатон, ҳуруф ва ороиш. Матни арабӣ дар тасвири замина ихтиёрӣ аст ва дар аввал хомӯш аст.',
@@ -427,6 +451,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         ctaEtiketi: 'Fungua aya ya siku',
         detaylar: [
             'Mnachagua aya ibadilike mara ngapi: mara moja kwa siku, kila wakati wa sala, au kila baada ya saa chache.',
+            'Je, ulijua hili? Aya · Maarifa · Zote mbili · Kwa zamu',
             'Ukiwa katika Swala, msikitini, wakati wa Ijumaa, kwenye iftari na siku ya Idi, mandhari hubadilika kuwa mandhari na aya zinazofaa wakati huo.',
             'Tafsiri haikatwi kamwe; siku isipotoshea, wijeti inakuomba uguse ili uisome.',
             'Unachagua mwonekano wa mandhari: anga inayofuata nyakati za swala, picha yako mwenyewe, mtindo wa herufi na pambo. Maandishi ya Kiarabu kwenye mandhari ni hiari na yanaanza yakiwa yamezimwa.',
@@ -441,6 +466,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         ctaEtiketi: 'Buɗe ayar yau',
         detaylar: [
             "Ku ne kuke zaɓar sau nawa ayar take canzawa: sau ɗaya a rana, a kowane lokacin salla, ko bayan 'yan awanni.",
+            'Kun san wannan? Aya · Ilimi · Duka biyun · Bi da bi',
             'A cikin sallah, a masallaci, a lokacin Jumuʼa, lokacin buɗa baki da ranar idi, fuskar bango tana canjawa zuwa hoto da aya da suka dace da lokacin.',
             'Ba a taɓa yanke fassara; a ranakun da ba ta dace ba, widget yana roƙon ku ku taɓa don karanta ta.',
             'Ku ne kuke zaɓar kamannin fuskar bango: sararin samaniya mai bin lokutan sallah, hotonku, salon rubutu da ado. Rubutun Larabci a fuskar bango zaɓi ne kuma a kashe yake da farko.',
@@ -455,6 +481,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         ctaEtiketi: 'የዕለቱን አንቀጽ ክፈት',
         detaylar: [
             'አንቀጹ በየስንት ጊዜው እንደሚቀየር እርስዎ ይመርጣሉ፦ በቀን አንድ ጊዜ፣ በየሶላት ወቅቱ ወይም በየጥቂት ሰዓታት።',
+            'ይህን ያውቁ ነበር? አንቀጽ · ዕውቀት · ሁለቱም · በየተራ',
             'በሶላት፣ በመስጂድ፣ በጁሙዓ ሰዓት፣ በኢፍጣር እና በዒድ ቀን የግድግዳ ወረቀቱ ለዚያ ጊዜ ተስማሚ ወደሆነ ትዕይንትና አንቀጽ ይቀየራል።',
             'ትርጉሙ በፍጹም አይቆረጥም፤ በማይበቃባቸው ቀናት ዊጀቱ ለማንበብ እንዲነኩ ይጠይቅዎታል።',
             'የግድግዳ ምስሉን መልክ እርስዎ ይመርጣሉ፤ የሶላት ጊዜያትን የሚከተል ሰማይ፣ የራስዎ ፎቶ፣ የፊደል ቅርጽና ጌጥ። በግድግዳ ምስሉ ላይ የዓረብኛ ጽሑፍ አማራጭ ሲሆን በመጀመሪያ ጠፍቷል።',
@@ -469,6 +496,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         ctaEtiketi: 'Aayata guyyaa banaa',
         detaylar: [
             'Aayanni yeroo hammamitti akka jijjiiramu isintu filata: guyyaatti al tokko, yeroo salaataa hundatti yookaan sa’aatii muraasa booda.',
+            'Kana beektuu? Aayata · Beekumsa · Lachuu · Dabareen',
             'Salaata keessatti, masjiida keessatti, yeroo Jimaataa, yeroo afursaatii fi guyyaa Iidaa suuraan duubaa gara suuraa fi aayata yeroo sanaaf malutti jijjiirama.',
             'Hiikkaan gonkumaa hin kutamu; guyyaa hin geenye, wiijetiin akka dubbisuuf tuqxan isin gaafata.',
             'Bifa suuraa duubaa ofii keessaniin filattu: samii yeroo salaataa hordofu, suuraa keessan, bifa qubee fi miidhagina. Barreeffamni Arabaa suuraa duubaa irratti filannoo dha, jalqaba irratti cufaa dha.',
@@ -483,6 +511,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         ctaEtiketi: 'Fur aayadda maanta',
         detaylar: [
             'Idinka ayaa dooranaya inta jeer ee aayaddu isbeddesho: hal mar maalintii, waqti kasta oo salaadeed, ama dhowrkii saacadoodba mar.',
+            'Ma ogayd tan? Aayad · Aqoon · Labadaba · Isdhaafsi',
             'Salaadda, masjidka, waqtiga Jimcaha, afurka iyo maalinta Ciidda sawirka shaashaddu wuxuu isu beddelaa muuqaal iyo aayad ku habboon xilligaas.',
             'Tarjumaadda marnaba lama gooyo; maalmaha aysan ku filnayn, wijitku wuxuu kaa codsadaa inaad taabato si aad u akhrido.',
             'Adigaa dooranaya muuqaalka sawirka asalka: cir raacaya waqtiyada salaadda, sawirkaaga, qaabka farta iyo qurxin. Qoraalka Carabiga ee sawirka asalka waa ikhtiyaari, wuxuuna ku bilaabmaa isagoo dansan.',
@@ -497,6 +526,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         ctaEtiketi: 'Udditee aaya ñalawma',
         detaylar: [
             'Onon cuɓata hono aaya foti waylaade: laawol gootol e ñalawma, waqtu juulde kala, walla waqtuuji seeɗa kala.',
+            'Aɗa anndunoo ɗum? Aaya · Anndal · Ɗiɗi ɗin fow · Lomto-lomto',
             'E juulde, e juulirde, waqtu Juma, e huntaari e ñalnde juulde, natal yaynirde waylotoo e nataluuji e aaya hawrooɗo e oon saa’i.',
             'Firo ngo taƴetaake abada; ñalɗe ɗe ngo haanaani, widget ngo hino ƴama on dobde ngam janngude ngo.',
             'Ko onon suɓata mbaydi natal yaynirde: asamaan rewoowo waqtuuji juulde, natal mon, mbaydi binndol e cuɗaari. Binndi Aarabeere e natal yaynirde ko e suɓaade, hino fuɗɗoo ñifaa.',
@@ -511,6 +541,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         ctaEtiketi: 'Ṣí āyah ti òní',
         detaylar: [
             'Ẹ̀yin ni ẹ máa yan ìgbà tí āyah ń yí padà: ẹ̀ẹ̀kan lójúmọ́, ní gbogbo àkókò ìrun, tàbí ní wákàtí mélòó kan sí ara wọn.',
+            'Ṣé ẹ mọ̀ èyí? Āyah · Ìmọ̀ · Méjèèjì · Ní ìyípo',
             'Nínú ìrun, ní mọ́sálásí, ní àkókò Jum‘ah, nígbà ìsinu àti ní ọjọ́ Ọdún, àwòrán ìbòjú yóò yí padà sí àwòrán àti āyah tó bá àkókò náà mu.',
             'A kì í gé ìtumọ̀ kúrú láéláé; ní ọjọ́ tí kò bá bá a mu, wíjẹ́ẹ̀tì yóò ní kí ẹ tẹ̀ ẹ́ láti kà á.',
             'Ẹ̀yin ni ẹ ń yan ìrísí àwòrán ìbòjú: ojú ọ̀run tí ó ń tẹ̀lé àkókò ìrun, fọ́tò tiyín, irú ọ̀rọ̀ àti ọ̀ṣọ́. Ọ̀rọ̀ Lárúbáwá lórí àwòrán ìbòjú jẹ́ àṣàyàn, ó sì wà ní pípa ní ìbẹ̀rẹ̀.',
@@ -525,6 +556,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         ctaEtiketi: '打开每日经文',
         detaylar: [
             '您可以选择经文更换的频率：每天一次、每个礼拜时间，或每隔几小时。',
+            '您知道吗？ 经文 · 知识 · 两者 · 轮流',
             '礼拜中、在清真寺、主麻时间、开斋时和节日当天，壁纸会换成与此刻相宜的画面和经文。',
             '译文绝不会被截断；放不下的日子，小组件会提示您点按阅读。',
             '壁纸外观由您选择：随礼拜时间变化的天空、您自己的照片、字体和装饰。 壁纸上的阿拉伯语原文是可选的，默认关闭。',
@@ -539,6 +571,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         ctaEtiketi: 'இன்றைய வசனத்தைத் திறக்க',
         detaylar: [
             'வசனம் எவ்வளவு அடிக்கடி மாற வேண்டும் என்பதை நீங்கள் தேர்ந்தெடுக்கிறீர்கள்: ஒரு நாளுக்கு ஒரு முறை, ஒவ்வொரு தொழுகை நேரத்திலும் அல்லது சில மணி நேரங்களுக்கு ஒரு முறை.',
+            'இது உங்களுக்குத் தெரியுமா? வசனம் · தகவல் · இரண்டும் · மாறி மாறி',
             'தொழுகையில், பள்ளிவாசலில், ஜும்ஆ நேரத்தில், இஃப்தாரில், பெருநாளில் வால்பேப்பர் அந்தத் தருணத்துக்கு ஏற்ற காட்சிக்கும் வசனத்துக்கும் மாறும்.',
             'மொழிபெயர்ப்பு ஒருபோதும் வெட்டப்படாது; பொருந்தாத நாட்களில் படிக்கத் தட்டுமாறு விட்ஜெட் கேட்கும்.',
             'வால்பேப்பரின் தோற்றத்தை நீங்களே தேர்வு செய்யலாம்: தொழுகை நேரங்களைப் பின்பற்றும் வானம், உங்கள் சொந்தப் புகைப்படம், எழுத்துரு, அலங்காரம். வால்பேப்பரில் அரபு உரை விருப்பத்தேர்வு; தொடக்கத்தில் முடக்கத்தில் இருக்கும்.',
@@ -553,6 +586,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         ctaEtiketi: 'ഇന്നത്തെ ആയത്ത് തുറക്കുക',
         detaylar: [
             'ആയത്ത് എത്ര ഇടവിട്ട് മാറണമെന്ന് നിങ്ങൾ തിരഞ്ഞെടുക്കുന്നു: ദിവസത്തിൽ ഒരിക്കൽ, ഓരോ നമസ്കാര സമയത്തും, അല്ലെങ്കിൽ ഏതാനും മണിക്കൂർ കൂടുമ്പോൾ.',
+            'ഇത് അറിയാമായിരുന്നോ? ആയത്ത് · അറിവ് · രണ്ടും · മാറിമാറി',
             'നമസ്കാരത്തിലും പള്ളിയിലും ജുമുഅ സമയത്തും ഇഫ്താറിലും പെരുന്നാളിലും വാൾപേപ്പർ ആ നിമിഷത്തിന് ചേർന്ന ദൃശ്യത്തിലേക്കും ആയത്തിലേക്കും മാറും.',
             'പരിഭാഷ ഒരിക്കലും മുറിക്കില്ല; ഒതുങ്ങാത്ത ദിവസങ്ങളിൽ വായിക്കാൻ ടാപ്പ് ചെയ്യാൻ വിജറ്റ് പറയും.',
             'വാൾപേപ്പറിന്റെ രൂപം നിങ്ങൾ തന്നെ തിരഞ്ഞെടുക്കുന്നു: നമസ്കാര സമയങ്ങൾ പിന്തുടരുന്ന ആകാശം, സ്വന്തം ഫോട്ടോ, അക്ഷരരൂപം, അലങ്കാരം. വാൾപേപ്പറിലെ അറബി പാഠം ഐച്ഛികമാണ്, തുടക്കത്തിൽ ഓഫാണ്.',
@@ -567,6 +601,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         ctaEtiketi: 'เปิดอายะฮ์ประจำวัน',
         detaylar: [
             'คุณเลือกได้ว่าอายะฮ์จะเปลี่ยนบ่อยแค่ไหน: วันละครั้ง ทุกเวลาละหมาด หรือทุกสองสามชั่วโมง',
+            'ทราบหรือไม่ อายะฮ์ · เกร็ดความรู้ · ทั้งสอง · สลับกัน',
             'ขณะละหมาด ที่มัสยิด เวลาละหมาดวันศุกร์ ตอนละศีลอด และวันอีด วอลเปเปอร์จะเปลี่ยนเป็นภาพและอายะฮ์ที่เหมาะกับช่วงเวลานั้น',
             'คำแปลจะไม่ถูกตัด ในวันที่ไม่พอดี วิดเจ็ตจะขอให้คุณแตะเพื่ออ่าน',
             'คุณเลือกรูปลักษณ์ของวอลเปเปอร์เองได้: ท้องฟ้าที่เปลี่ยนตามเวลาละหมาด รูปภาพของคุณเอง แบบอักษร และลวดลาย ตัวบทภาษาอาหรับบนวอลเปเปอร์เป็นตัวเลือกและปิดไว้ตั้งแต่ต้น',
@@ -581,6 +616,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         ctaEtiketi: '오늘의 구절 열기',
         detaylar: [
             '구절이 바뀌는 빈도를 직접 고를 수 있습니다. 하루에 한 번, 예배 시간마다, 또는 몇 시간마다 바뀝니다.',
+            '알고 계셨나요? 구절 · 상식 · 둘 다 · 번갈아',
             '예배 중, 성원에서, 금요 예배 시간, 이프타르 때, 그리고 이드 날에 배경화면이 그 순간에 어울리는 장면과 구절로 바뀝니다.',
             '번역은 절대 잘리지 않으며, 맞지 않는 날에는 위젯이 탭하여 읽으라고 안내합니다.',
             '배경화면 모양은 직접 고릅니다. 예배 시간에 맞춰 바뀌는 하늘, 내 사진, 글꼴과 장식. 배경화면의 아랍어 원문은 선택 사항이며 처음에는 꺼져 있습니다.',
@@ -595,6 +631,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         ctaEtiketi: 'Mở Câu Kinh hôm nay',
         detaylar: [
             'Bạn chọn câu Kinh đổi bao lâu một lần: mỗi ngày một lần, vào mỗi giờ lễ nguyện hoặc vài giờ một lần.',
+            'Bạn có biết? Câu Kinh · Kiến thức · Cả hai · Luân phiên',
             'Khi hành lễ, ở Masjid, vào giờ lễ thứ Sáu, lúc xả chay và ngày Eid, hình nền chuyển sang khung cảnh và câu Kinh hợp với khoảnh khắc đó.',
             'Bản dịch không bao giờ bị cắt; vào những ngày không vừa, tiện ích sẽ mời bạn chạm để đọc.',
             'Bạn tự chọn giao diện hình nền: bầu trời theo giờ cầu nguyện, ảnh của riêng bạn, kiểu chữ và hoa văn. Văn bản Ả Rập trên hình nền là tùy chọn và ban đầu được tắt.',
@@ -609,6 +646,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         ctaEtiketi: 'Abrir o versículo do dia',
         detaylar: [
             'Escolhe com que frequência muda o versículo: uma vez por dia, a cada oração ou de poucas em poucas horas.',
+            'Sabia disto? Versículo · Saber · Ambos · Alternar',
             'Na oração, na mesquita, à hora da oração de sexta-feira, no iftar e no dia do Eid, o fundo muda para uma cena e um versículo adequados ao momento.',
             'A tradução nunca é cortada; nos dias em que não cabe, o widget convida a tocar para a ler.',
             'Escolhe o aspeto do papel de parede: um céu que acompanha as horas de oração, a sua própria fotografia, a letra e um ornamento. O texto árabe no papel de parede é opcional e começa desativado.',
@@ -623,6 +661,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         ctaEtiketi: 'Aprire il versetto del giorno',
         detaylar: [
             'Scegliete voi ogni quanto cambia il versetto: una volta al giorno, a ogni preghiera o ogni poche ore.',
+            'Lo sapeva? Versetto · Curiosità · Entrambi · Alternati',
             'In preghiera, in moschea, all’ora della preghiera del venerdì, all’iftar e nel giorno dell’Eid, lo sfondo passa a una scena e a un versetto adatti al momento.',
             'La traduzione non viene mai tagliata; nei giorni in cui non entra, il widget invita a toccare per leggerla.',
             'Scegliete voi l’aspetto dello sfondo: un cielo che segue gli orari di preghiera, una vostra foto, il carattere e un ornamento. Il testo arabo sullo sfondo è facoltativo e all’inizio è disattivato.',
@@ -637,6 +676,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         ctaEtiketi: 'Öppna dagens vers',
         detaylar: [
             'Du väljer hur ofta versen byts: en gång om dagen, vid varje bönetid eller med några timmars mellanrum.',
+            'Visste du detta? Vers · Fakta · Båda · Turas om',
             'Under bönen, i moskén, vid fredagsbönen, vid iftar och på Eid byter bakgrunden till en scen och en vers som passar stunden.',
             'Översättningen kortas aldrig av; de dagar den inte får plats ber widgeten dig att trycka för att läsa den.',
             'Du väljer bakgrundsbildens utseende: en himmel som följer bönetiderna, ditt eget foto, typsnittet och ett ornament. Arabisk text på bakgrundsbilden är valfri och är avstängd från början.',
@@ -651,6 +691,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         ctaEtiketi: 'Відкрити аят дня',
         detaylar: [
             'Ви самі обираєте, як часто змінюється аят: раз на день, з настанням кожної молитви або раз на кілька годин.',
+            'А ви знали? Аят · Факт · Обидва · По черзі',
             'Під час намазу, у мечеті, у час п’ятничної молитви, на іфтарі та у свято шпалери змінюються на сцену й аят, що відповідають цій миті.',
             'Переклад ніколи не обрізається; у дні, коли він не вміщається, віджет пропонує торкнутися, щоб прочитати.',
             'Вигляд шпалер ви обираєте самі: небо, що слідує часу намазу, власне фото, шрифт і візерунок. Арабський текст на шпалерах необов’язковий і спочатку вимкнений.',
@@ -665,6 +706,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         ctaEtiketi: 'Deschideți versetul zilei',
         detaylar: [
             'Dumneavoastră alegeți cât de des se schimbă versetul: o dată pe zi, la fiecare rugăciune sau la câteva ore.',
+            'Știați asta? Verset · Informație · Ambele · Alternativ',
             'În rugăciune, la moschee, la ora rugăciunii de vineri, la iftar și de Eid, imaginea de fundal trece la o scenă și un verset potrivite momentului.',
             'Traducerea nu este tăiată niciodată; în zilele în care nu încape, widgetul vă invită să atingeți pentru a o citi.',
             'Alegeți aspectul fundalului: un cer care urmează orele de rugăciune, propria fotografie, fontul și un ornament. Textul arab pe fundal este opțional și pornește dezactivat.',
@@ -679,6 +721,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         ctaEtiketi: 'Otvorite ajet dana',
         detaylar: [
             'Vi birate koliko se često ajet mijenja: jednom dnevno, u svako namasko vrijeme ili svakih nekoliko sati.',
+            'Jeste li znali? Ajet · Znanje · Oboje · Naizmjence',
             'U namazu, u džamiji, u vrijeme džume, na iftaru i na Bajram pozadina prelazi na prizor i ajet koji odgovaraju tom trenutku.',
             'Prijevod se nikad ne skraćuje; u danima kad ne stane, widget vas poziva da ga dodirnete i pročitate.',
             'Izgled pozadine birate sami: nebo koje prati vremena namaza, vlastitu fotografiju, slova i ukras. Arapski tekst na pozadini nije obavezan i na početku je isključen.',
@@ -693,6 +736,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         ctaEtiketi: 'Отворите ајет дана',
         detaylar: [
             'Ви бирате колико се често ајет мења: једном дневно, у свако намаско време или на неколико сати.',
+            'Да ли сте знали? Ајет · Знање · Обоје · Наизменично',
             'У намазу, у џамији, у време џуме, на ифтару и на Бајрам позадина прелази на призор и ајет који одговарају том тренутку.',
             'Превод значења се никада не скраћује; у данима када не стаје, виџет вас позива да га додирнете и прочитате.',
             'Изглед позадине бирате сами: небо које прати времена намаза, сопствену фотографију, слова и украс. Арапски текст на позадини је необавезан и у почетку је искључен.',
@@ -707,6 +751,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         ctaEtiketi: 'Άνοιγμα του εδαφίου της ημέρας',
         detaylar: [
             'Εσείς επιλέγετε πόσο συχνά αλλάζει το εδάφιο: μία φορά την ημέρα, σε κάθε ώρα προσευχής ή κάθε λίγες ώρες.',
+            'Το γνωρίζατε; Εδάφιο · Γνώση · Και τα δύο · Εναλλάξ',
             'Στην προσευχή, στο τζαμί, την ώρα της προσευχής της Παρασκευής, στο ιφτάρ και στη γιορτή, η ταπετσαρία αλλάζει σε σκηνή και εδάφιο που ταιριάζουν στη στιγμή.',
             'Η μετάφραση δεν κόβεται ποτέ· τις ημέρες που δεν χωράει, το widget σας ζητά να το πατήσετε για να τη διαβάσετε.',
             'Την εμφάνιση της ταπετσαρίας τη διαλέγετε εσείς: ουρανός που ακολουθεί τις ώρες προσευχής, δική σας φωτογραφία, γραμματοσειρά και διακόσμηση. Το αραβικό κείμενο στην ταπετσαρία είναι προαιρετικό και αρχικά ανενεργό.',
@@ -721,6 +766,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         ctaEtiketi: 'Ayeta rojê vekin',
         detaylar: [
             'Hûn hildibijêrin ku ayet çiqas caran biguhere: rojê carekê, di her wextê nimêjê de an jî her çend saetan carekê.',
+            'We ev dizanî? Ayet · Zanîn · Herdu · Bi dorê',
             'Di nimêjê de, li mizgeftê, di wexta înê de, di fitarê de û di cejnê de, wêneyê paşxaneyê diguhere dîmen û ayeteke li gorî wê kêliyê.',
             'Ayet qet nayê birîn; di rojên ku cih nagire de, wîdcet ji we dixwaze ku ji bo xwendinê bitikînin.',
             'Hûn xuyangê wêneyê dîwêr bi xwe hildibijêrin: asmanek li gorî demên nimêjê, wêneyê xwe, cureyê nivîsê û xemil. Nivîsa Erebî ya li ser wêneyê dîwêr bijarte ye û di destpêkê de girtî ye.',
@@ -735,6 +781,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         ctaEtiketi: 'Günüň aýatyny açyň',
         detaylar: [
             'Aýatyň näçe ýygy üýtgejekdigini özüňiz saýlaýarsyňyz: günde bir gezek, her namaz wagtynda ýa-da birnäçe sagatdan bir.',
+            'Muny bilýärdiňizmi? Aýat · Bilgi · Ikisi hem · Gezekleşip',
             'Namazda, metjitde, juma wagtynda, agyzaçarda we baýramda diwar kagyzy şol pursada laýyk görnüşe we aýata geçýär.',
             'Aýat hiç haçan kesilmeýär; sygmaýan günlerde widjet okamak üçin basmagyňyzy soraýar.',
             'Diwar kagyzynyň görnüşini özüňiz saýlaýarsyňyz: namaz wagtyna görä üýtgeýän asman, öz suratyňyz, şrift we bezeg. Diwar kagyzynda arapça tekst islege görä, başda öçük.',
@@ -749,6 +796,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         ctaEtiketi: 'Көннең аятен ачу',
         detaylar: [
             'Аятьнең ни дәрәҗәдә еш алышынуын үзегез сайлыйсыз: көненә бер тапкыр, һәр намаз вакытында яки берничә сәгать саен.',
+            'Моны белә идегезме? Аять · Белем · Икесе дә · Чиратлап',
             'Намазда, мәчеттә, җомга вакытында, ифтарда һәм бәйрәмдә обой шул мизгелгә туры килгән күренешкә һәм аятькә күчә.',
             'Аять беркайчан да киселми; сыймаган көннәрдә виджет уку өчен басарга тәкъдим итә.',
             'Тышкы рәсемнең күренешен үзегез сайлыйсыз: намаз вакытына карап үзгәрә торган күк, үз фотогыз, шрифт һәм бизәк. Тышкы рәсемдә гарәпчә текст ихтыяри һәм башта сүндерелгән.',
@@ -763,6 +811,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         ctaEtiketi: 'ڏينهن جي آيت کوليو',
         detaylar: [
             'آيت ڪيترو جلدي بدلجي، اهو توهان چونڊيو ٿا: ڏينهن ۾ هڪ ڀيرو، هر نماز جي وقت يا ڪجهه ڪلاڪن کان پوءِ.',
+            'ڇا توهان کي خبر هئي؟ آيت · معلومات · ٻئي · واري واري سان',
             'نماز ۾، مسجد ۾، جمعي جي وقت، افطار تي ۽ عيد جي ڏينهن وال پيپر ان لمحي سان ٺهڪندڙ منظر ۽ آيت ۾ بدلجي وڃي ٿو.',
             'آيت ڪڏهن به اڌوري نٿي ٿئي؛ جنهن ڏينهن نه سمائجي، ويجيٽ پڙهڻ لاءِ ٽيپ ڪرڻ جو چوي ٿو.',
             'وال پيپر جو انداز توهان پاڻ چونڊيو ٿا: نماز جي وقتن سان بدلجندڙ آسمان، پنهنجي تصوير، لکت جو انداز ۽ سينگار. وال پيپر تي عربي متن اختياري آهي ۽ شروع ۾ بند هوندو آهي.',
@@ -777,6 +826,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         ctaEtiketi: 'Otwórz werset dnia',
         detaylar: [
             'Sami wybierają Państwo, jak często zmienia się werset: raz dziennie, o każdej porze modlitwy lub co kilka godzin.',
+            'Czy wiedzą Państwo? Werset · Ciekawostka · Oba · Na zmianę',
             'W trakcie modlitwy, w meczecie, w porze modlitwy piątkowej, podczas iftaru i w święto tapeta zmienia się na scenę i werset pasujące do tej chwili.',
             'Werset nigdy nie jest ucinany; w dni, gdy się nie mieści, widżet prosi o dotknięcie, aby go przeczytać.',
             'Wygląd tapety wybierasz sam: niebo zgodne z porami modlitwy, własne zdjęcie, czcionkę i ozdobę. Tekst arabski na tapecie jest pokazywany zawsze, gdy nie ma przekładu.',
@@ -791,6 +841,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         ctaEtiketi: '今日のアーヤを開く',
         detaylar: [
             'アーヤが変わる頻度を選べます。1日1回、礼拝時刻ごと、または数時間ごとです。',
+            'ご存じでしたか？ アーヤ · 豆知識 · 両方 · 交互',
             '礼拝中、モスク、金曜礼拝の時間、イフタール、イードの日に、壁紙がそのときに合う情景と節に切り替わります。',
             '訳が途中で切れることはありません。収まらない日は、ウィジェットがタップして読むよう案内します。',
             '壁紙の見た目はご自分で選べます。礼拝時刻に合わせて変わる空、お手持ちの写真、書体、装飾。 壁紙のアラビア語本文は任意で、初期設定ではオフです。',
@@ -805,6 +856,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         ctaEtiketi: 'આજની આયત ખોલો',
         detaylar: [
             'આયત કેટલી વાર બદલાય તે તમે પસંદ કરો છો: દિવસમાં એકવાર, દરેક નમાઝના સમયે કે થોડા કલાકે.',
+            'શું તમે જાણતા હતા? આયત · જાણકારી · બંને · વારાફરતી',
             'નમાઝમાં, મસ્જિદમાં, જુમાના સમયે, ઇફ્તારમાં અને ઈદના દિવસે વૉલપેપર તે ક્ષણને અનુરૂપ દૃશ્ય અને આયતમાં બદલાય છે.',
             'અનુવાદ ક્યારેય કપાતો નથી; જે દિવસે તે ન સમાય, ત્યારે વિજેટ વાંચવા ટૅપ કરવાનું કહે છે.',
             'વૉલપેપરનો દેખાવ તમે જાતે પસંદ કરો છો: નમાઝના સમય સાથે બદલાતું આકાશ, તમારો પોતાનો ફોટો, અક્ષરશૈલી અને શણગાર. વૉલપેપર પર અરબી લખાણ વૈકલ્પિક છે અને શરૂઆતમાં બંધ હોય છે.',
@@ -819,6 +871,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         ctaEtiketi: 'Отворете аята на деня',
         detaylar: [
             'Вие избирате колко често се сменя аятът: веднъж дневно, при всяка молитва или на няколко часа.',
+            'Знаехте ли това? Аят · Знание · И двете · Редуване',
             'В намаз, в джамията, по време на петъчната молитва, на ифтар и на Байрам тапетът преминава към сцена и айет, подходящи за момента.',
             'Преводът никога не се съкращава; в дните, в които не се побира, уиджетът ви кани да докоснете, за да го прочетете.',
             'Облика на тапета избирате сами: небе, което следва времената за молитва, ваша снимка, шрифта и украса. Арабският текст на тапета е по желание и в началото е изключен.',
@@ -833,6 +886,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         ctaEtiketi: 'Отворете го ајетот на денот',
         detaylar: [
             'Вие избирате колку често се менува ајетот: еднаш дневно, во секое намаско време или на неколку часа.',
+            'Дали знаевте? Ајет · Знаење · Двете · Наизменично',
             'Во намаз, во џамија, во време на џума, на ифтар и на Бајрам, позадината преминува на сцена и ајет што одговараат на мигот.',
             'Преводот никогаш не се скратува; во деновите кога не собира, виџетот ве повикува да допрете за да го прочитате.',
             'Изгледот на позадината го бирате сами: небо што ги следи времињата за намаз, ваша фотографија, буквите и украс. Арапскиот текст на позадината е по избор и на почеток е исклучен.',
@@ -847,6 +901,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         ctaEtiketi: 'Buksan ang talata ng araw',
         detaylar: [
             'Kayo ang pipili kung gaano kadalas magpalit ang talata: isang beses sa isang araw, sa bawat oras ng salah, o kada ilang oras.',
+            'Alam ba ninyo ito? Talata · Kaalaman · Pareho · Salitan',
             'Sa pagdarasal, sa masjid, sa oras ng Jumu’ah, sa iftar, at sa araw ng Eid, lumilipat ang wallpaper sa tanawin at talatang bagay sa sandaling iyon.',
             'Hindi kailanman pinuputol ang salin; sa mga araw na hindi ito kasya, hinihiling ng widget na i-tap ninyo ito para basahin.',
             'Kayo ang pipili ng itsura ng wallpaper: langit na sumusunod sa oras ng pagdarasal, sariling larawan, font, at palamuti. Opsyonal ang tekstong Arabe sa wallpaper at naka-off ito sa simula.',
@@ -861,6 +916,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         ctaEtiketi: 'ఈ రోజు ఆయత్‌ను తెరవండి',
         detaylar: [
             'ఆయత్ ఎంత తరచుగా మారాలో మీరే ఎంచుకుంటారు: రోజుకు ఒకసారి, ప్రతి నమాజ్ సమయానికి లేదా కొన్ని గంటలకు ఒకసారి.',
+            'ఇది మీకు తెలుసా? ఆయత్ · సమాచారం · రెండూ · ఒకదాని తర్వాత ఒకటి',
             'నమాజ్‌లో, మస్జిద్‌లో, జుమా సమయంలో, ఇఫ్తార్‌లో, పండుగ రోజున వాల్‌పేపర్ ఆ క్షణానికి తగిన దృశ్యం, ఆయత్‌కు మారుతుంది.',
             'అనువాదం ఎప్పుడూ కత్తిరించబడదు; సరిపోని రోజుల్లో, చదవడానికి నొక్కమని విడ్జెట్ అడుగుతుంది.',
             'వాల్‌పేపర్ రూపాన్ని మీరే ఎంచుకుంటారు: నమాజు సమయాలను అనుసరించే ఆకాశం, మీ సొంత ఫోటో, అక్షర శైలి, అలంకారం. వాల్‌పేపర్‌పై అరబిక్ పాఠం ఐచ్ఛికం, మొదట ఆఫ్‌లో ఉంటుంది.',
@@ -875,6 +931,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         ctaEtiketi: 'ದಿನದ ವಚನ ತೆರೆಯಿರಿ',
         detaylar: [
             'ಆಯತ್ ಎಷ್ಟು ಬಾರಿ ಬದಲಾಗಬೇಕೆಂದು ನೀವು ಆರಿಸುತ್ತೀರಿ: ದಿನಕ್ಕೊಮ್ಮೆ, ಪ್ರತಿ ನಮಾಝ್ ಸಮಯದಲ್ಲಿ ಅಥವಾ ಕೆಲವು ಗಂಟೆಗಳಿಗೊಮ್ಮೆ.',
+            'ಇದು ನಿಮಗೆ ತಿಳಿದಿತ್ತೇ? ಆಯತ್ · ಮಾಹಿತಿ · ಎರಡೂ · ಸರದಿಯಂತೆ',
             'ನಮಾಝಿನಲ್ಲಿ, ಮಸೀದಿಯಲ್ಲಿ, ಜುಮಾ ಸಮಯದಲ್ಲಿ, ಇಫ್ತಾರ್‌ನಲ್ಲಿ ಮತ್ತು ಈದ್ ದಿನ ವಾಲ್‌ಪೇಪರ್ ಆ ಕ್ಷಣಕ್ಕೆ ತಕ್ಕ ದೃಶ್ಯ ಮತ್ತು ಆಯತ್‌ಗೆ ಬದಲಾಗುತ್ತದೆ.',
             'ಅರ್ಥಾನುವಾದವನ್ನು ಎಂದೂ ಕತ್ತರಿಸಲಾಗುವುದಿಲ್ಲ; ಅದು ಹೊಂದದ ದಿನ, ಓದಲು ಟ್ಯಾಪ್ ಮಾಡುವಂತೆ ವಿಜೆಟ್ ಕೇಳುತ್ತದೆ.',
             'ವಾಲ್‌ಪೇಪರ್‌ನ ನೋಟವನ್ನು ನೀವೇ ಆಯ್ಕೆಮಾಡುತ್ತೀರಿ: ನಮಾಜಿನ ಸಮಯವನ್ನು ಅನುಸರಿಸುವ ಆಕಾಶ, ನಿಮ್ಮದೇ ಫೋಟೋ, ಅಕ್ಷರಶೈಲಿ ಮತ್ತು ಅಲಂಕಾರ. ವಾಲ್‌ಪೇಪರ್‌ನಲ್ಲಿ ಅರೇಬಿಕ್ ಪಠ್ಯ ಐಚ್ಛಿಕ ಮತ್ತು ಆರಂಭದಲ್ಲಿ ಆಫ್ ಆಗಿರುತ್ತದೆ.',
@@ -889,6 +946,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         ctaEtiketi: 'आजची आयत उघडा',
         detaylar: [
             'आयत किती वेळाने बदलावी ते तुम्ही निवडता: दिवसातून एकदा, प्रत्येक नमाजच्या वेळी किंवा काही तासांनी.',
+            'तुम्हाला हे माहीत होते का? आयत · माहिती · दोन्ही · आळीपाळीने',
             'नमाजात, मशिदीत, जुम्याच्या वेळी, इफ्तारला आणि ईदच्या दिवशी वॉलपेपर त्या क्षणाला साजेशा दृश्यात आणि आयतीत बदलतो.',
             'भाषांतर कधीही कापले जात नाही; ज्या दिवशी ते मावत नाही, त्या दिवशी विजेट वाचण्यासाठी टॅप करायला सांगते.',
             'वॉलपेपरचे रूप तुम्हीच निवडता: नमाजच्या वेळांनुसार बदलणारे आकाश, तुमचा स्वतःचा फोटो, अक्षरशैली आणि सजावट. वॉलपेपरवरील अरबी मजकूर ऐच्छिक आहे आणि सुरुवातीला बंद असतो.',
@@ -903,6 +961,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         ctaEtiketi: 'اج دی آیت کھولو',
         detaylar: [
             'آیت کنی واری بدلے، ایہہ تُسی چُندے او: دن وچ اک واری، ہر نماز دے ویلے یا کجھ گھنٹیاں بعد۔',
+            'کیہ تہانوں پتا سی؟ آیت · جانکاری · دونویں · وارو واری',
             'نماز وچ، مسجد وچ، جمعے دے ویلے، افطار تے اتے عید دے دن وال پیپر اوس ویلے نال ڈھکدے منظر تے آیت وچ بدل جاندا اے۔',
             'آیت کدے ادھوری نہیں کٹی جاندی؛ جس دن پوری نہ سماوے، ویجیٹ پڑھن لئی ٹیپ کرن نوں آکھدا اے۔',
             'وال پیپر دا روپ تُسی آپ چُندے او: نماز دے ویلیاں نال بدلدا اسمان، اپنی تصویر، لکھت دا انداز تے سجاوٹ۔ وال پیپر تے عربی متن اپنی مرضی دا اے تے شروع وچ بند ہوندا اے۔',
@@ -917,6 +976,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         ctaEtiketi: 'আজিৰ আয়াত খোলক',
         detaylar: [
             'আয়াত কিমান সঘনাই সলনি হ’ব আপুনি বাছে: দিনত এবাৰ, প্ৰতিটো নামাজৰ সময়ত, বা কেইঘণ্টামানৰ মূৰে মূৰে।',
+            'আপুনি জানিছিলনে? আয়াত · তথ্য · দুয়োটা · পাল পাতি',
             'নামাজত, মছজিদত, জুম্মাৰ সময়ত, ইফতাৰত আৰু ঈদৰ দিনা ৱালপেপাৰ সেই মুহূৰ্তৰ উপযোগী দৃশ্য আৰু আয়াতলৈ সলনি হয়।',
             'অৰ্থানুবাদ কেতিয়াও কটা নহয়; যিদিনা নধৰে, সেইদিনা ৱিজেটে পঢ়িবলৈ টিপিবলৈ কয়।',
             'ৱালপেপাৰৰ ৰূপ আপুনি নিজেই বাছে: নামাজৰ সময়ৰ লগত সলনি হোৱা আকাশ, নিজৰ ফটো, লিখনিৰ ধৰণ আৰু অলংকৰণ। ৱালপেপাৰত আৰবী পাঠ ঐচ্ছিক আৰু আৰম্ভণিতে অফ থাকে।',
@@ -931,6 +991,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         ctaEtiketi: 'आजको आयत खोल्नुहोस्',
         detaylar: [
             'आयत कति पटक बदलिने तपाईं छान्नुहुन्छ: दिनमा एक पटक, हरेक नमाजको समयमा वा केही घण्टामा एक पटक।',
+            'के तपाईंलाई थाहा थियो? आयत · जानकारी · दुवै · पालैपालो',
             'नमाजमा, मस्जिदमा, जुमाको समयमा, इफ्तारमा र ईदको दिन वालपेपर त्यस क्षणसँग मिल्ने दृश्य र आयतमा बदलिन्छ।',
             'अनुवाद कहिल्यै काटिँदैन; नअटाउने दिन विजेटले पढ्न ट्याप गर्न भन्छ।',
             'वालपेपरको रूप तपाईं आफैँ छान्नुहुन्छ: नमाजको समयसँगै बदलिने आकाश, आफ्नै फोटो, अक्षरशैली र सजावट। वालपेपरमा अरबी पाठ ऐच्छिक हो र सुरुमा निष्क्रिय हुन्छ।',
@@ -945,6 +1006,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         ctaEtiketi: 'දවසේ ආයතය විවෘත කරන්න',
         detaylar: [
             'ආයතය වෙනස් වන වාර ගණන ඔබ තෝරයි: දිනකට වරක්, සෑම සලාත වේලාවකම හෝ පැය කිහිපයකට වරක්.',
+            'ඔබ මෙය දැන සිටියාද? ආයතය · දැනුම · දෙකම · මාරුවෙන් මාරුවට',
             'සලාතයේදී, මස්ජිදයේදී, ජුමුආ වේලාවේදී, ඉෆ්තාර්හිදී සහ ඊද් දිනයේදී වෝල්පේපරය ඒ අවස්ථාවට ගැළපෙන දර්ශනයකට සහ ආයත් එකකට මාරු වේ.',
             'පරිවර්තනය කිසිවිටෙක කපා හරින්නේ නැත; එය නොගැළපෙන දිනවල, කියවීමට තට්ටු කරන ලෙස විජට් එක ඉල්ලයි.',
             'බිතුපතේ පෙනුම ඔබම තෝරයි: සලාත් වේලාවන් අනුගමනය කරන අහස, ඔබේම ඡායාරූපය, අකුරු විලාසය සහ අලංකාරය. බිතුපතේ අරාබි පාඨය විකල්පයක් වන අතර මුලින් අක්‍රියයි.',
@@ -959,6 +1021,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         ctaEtiketi: 'បើកអាយ៉ាត់ប្រចាំថ្ងៃ',
         detaylar: [
             'អ្នកជ្រើសរើសថាអាយ៉ាត់ប្ដូរញឹកញាប់ប៉ុនណា៖ ម្ដងក្នុងមួយថ្ងៃ រាល់ពេលសឡាត ឬរៀងរាល់ពីរបីម៉ោង។',
+            'តើអ្នកដឹងទេ? អាយ៉ាត់ · ចំណេះដឹង · ទាំងពីរ · ឆ្លាស់គ្នា',
             'ពេលសឡាត នៅម៉ាស្ជិត ម៉ោងសឡាតថ្ងៃសុក្រ ពេលស្រាយបួស និងថ្ងៃអ៊ីដ ផ្ទាំងរូបភាពប្ដូរទៅជាទិដ្ឋភាព និងអាយ៉ាត់ដែលសមនឹងពេលនោះ។',
             'ការបកប្រែមិនដែលត្រូវបានកាត់ទេ នៅថ្ងៃដែលវាមិនសម ធាតុក្រាហ្វិកនឹងស្នើឲ្យអ្នកប៉ះដើម្បីអាន។',
             'អ្នកជ្រើសរូបរាងផ្ទាំងរូបភាពដោយខ្លួនឯង៖ មេឃដែលប្ដូរតាមម៉ោងសឡាត រូបថតផ្ទាល់ខ្លួន ពុម្ពអក្សរ និងការតុបតែង។ អត្ថបទអារ៉ាប់លើផ្ទាំងរូបភាពជាជម្រើស ហើយបិទតាមលំនាំដើម។',
@@ -973,6 +1036,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         ctaEtiketi: 'פתיחת פסוק היום',
         detaylar: [
             'אתם בוחרים באיזו תדירות הפסוק מתחלף: פעם ביום, בכל זמן תפילה או כל כמה שעות.',
+            'הידעתם? פסוק · ידע · שניהם · לסירוגין',
             'בתפילה, במסגד, בשעת תפילת יום שישי, באפטאר ובחג, הטפט עובר לסצנה ולפסוק שמתאימים לרגע.',
             "התרגום אף פעם לא נחתך; בימים שהוא לא נכנס, הווידג'ט מבקש להקיש כדי לקרוא אותו.",
             'את מראה תמונת הרקע בוחרים בעצמכם: שמיים שמשתנים לפי זמני התפילה, תמונה משלכם, הגופן ועיטור. הטקסט הערבי בתמונת הרקע הוא אופציונלי וכבוי בהתחלה.',
@@ -987,6 +1051,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         ctaEtiketi: 'დღის აიათის გახსნა',
         detaylar: [
             'თქვენ ირჩევთ, რამდენად ხშირად იცვლება აიათი: დღეში ერთხელ, ყოველი ლოცვის დროს ან რამდენიმე საათში ერთხელ.',
+            'იცოდით ეს? აიათი · ცოდნა · ორივე · მონაცვლეობით',
             'ლოცვისას, მეჩეთში, პარასკევის ლოცვის დროს, იფთარზე და დღესასწაულზე ფონი იცვლება იმ მომენტის შესაფერისი სცენითა და აიათით.',
             'თარგმანი არასოდეს იჭრება; როცა არ ეტევა, ვიჯეტი გთხოვთ, შეეხოთ და წაიკითხოთ.',
             'ფონის იერსახეს თავად ირჩევთ: ლოცვის დროებს მიყოლილ ცას, საკუთარ ფოტოს, შრიფტს და მორთულობას. არაბული ტექსტი ფონზე არასავალდებულოა და თავიდან გამორთულია.',
@@ -1001,6 +1066,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         ctaEtiketi: 'Atidaryti dienos ajatą',
         detaylar: [
             'Jūs pasirenkate, kaip dažnai keičiasi ajatas: kartą per dieną, kiekvienos maldos metu ar kas kelias valandas.',
+            'Ar žinojote? Ajatas · Žinios · Abu · Pakaitomis',
             'Meldžiantis, mečetėje, penktadienio maldos metu, per iftarą ir per šventę ekrano fonas pasikeičia į akimirkai tinkamą vaizdą ir eilutę.',
             'Vertimas niekada nenukerpamas; tomis dienomis, kai jis netelpa, valdiklis paprašo paliesti ir perskaityti.',
             'Ekrano fono išvaizdą pasirenkate patys: dangus pagal maldos laikus, jūsų nuotrauka, šriftas ir puošmena. Arabiškas tekstas ekrano fone neprivalomas ir iš pradžių išjungtas.',
@@ -1015,6 +1081,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         ctaEtiketi: 'Sokafy ny andininy anio',
         detaylar: [
             "Ianareo no misafidy hoe impiry no miova ny andininy: indray mandeha isan'andro, isaky ny fotoam-bavaka, na isaky ny ora vitsivitsy.",
+            'Fantatrao ve izany? Andininy · Fahalalana · Izy roa · Mifandimby',
             'Ao anatin’ny soalat, ao amin’ny moske, amin’ny fotoanan’ny Zoma, amin’ny iftar ary amin’ny andron’ny Eid, miova ho sary sy andininy mifanaraka amin’izay fotoana izay ny sary ambadika.',
             "Tsy tapahina mihitsy ny dikan-teny; amin'ny andro tsy ombany, asain'ny widget kitihinao izy raha hamaky azy.",
             'Ianao no misafidy ny endriky ny sary ambadika: lanitra manaraka ny fotoam-bavaka, ny saryo manokana, ny endri-tsoratra ary haingo. Tsy voatery ny soratra arabo eo amin\'ny sary ambadika ary maty izy amin\'ny voalohany.',
@@ -1029,6 +1096,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         ctaEtiketi: 'Ggulawo aaya y’olwaleero',
         detaylar: [
             'Mmwe mulonda emirundi aaya gy’ekyuka: omulundi gumu olunaku, ku buli ssaawa ya sswala, oba buli luvannyuma lwa ssaawa ntono.',
+            'Kino obadde okimanyi? Aaya · Okumanya · Byombi · Mu mpalo',
             'Mu kusaala, ku muzikiti, mu kiseera ky’Ejjuma, ku iftar ne ku Idd, ekifaananyi ky’emabega kikyuka ne kifuuka ekifaananyi n’aaya ebigya n’ekiseera ekyo.',
             'Enkyusa tesalibwako; ku lunaku lw’etagya, wijeti ekusaba onyige ogisome.',
             'Ggwe olonda endabika y’ekifaananyi ky’emabega: eggulu erigoberera essaawa z’okusaala, ekifaananyi kyo, ennukuta n’eby’okwewunda. Ekiwandiiko ky’Oluwarabu ku kifaananyi ky’emabega si kya buwaze era kitandika nga kiggyiddwako.',
@@ -1043,6 +1111,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         ctaEtiketi: 'Gufungura umurongo w’umunsi',
         detaylar: [
             'Ni mwe muhitamo inshuro umurongo uhinduka: rimwe ku munsi, kuri buri gihe cy’isengesho cyangwa buri masaha make.',
+            'Mwari mubizi? Umurongo · Ubumenyi · Byombi · Gusimburana',
             'Mu isengesho, ku musigiti, mu gihe cya Ijuma, kuri iftari no ku munsi w’Ilayidi, ishusho y’inyuma ihinduka ishusho n’umurongo bijyanye n’icyo gihe.',
             'Ibisobanuro ntibicibwa na rimwe; ku minsi bitakwirwamo, widijeti ibasaba gukanda kugira ngo mubisome.',
             'Ni mwe muhitamo isura y’ifoto y’inyuma: ijuru rikurikira ibihe by’isengesho, ifoto yanyu, imiterere y’inyuguti n’umutako. Inyandiko y’Icyarabu ku ifoto y’inyuma ni iy’ubushake kandi mu ntangiriro iba ifunze.',
@@ -1057,6 +1126,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         ctaEtiketi: 'Mwugurure umurongo w’umusi',
         detaylar: [
             'Ni mwebwe muhitamwo incuro umurongo uhinduka: rimwe ku musi, ku mwanya wose w’isengesho canke inyuma y’amasaha makeyi.',
+            'Mwari mubizi? Umurongo · Ubumenyi · Vyompi · Gusubirizanya',
             'Mu isengesho, ku musigiti, mu gihe ca Ijuma, kuri ifutari no ku musi w’Ilayidi, ishusho y’inyuma ihinduka ishusho n’umurongo bijanye n’ico gihe.',
             'Ubusobanuro ntibuhagarikwa na rimwe; ku misi butakwirwamwo, widget ibasaba gukanda kugira mubusome.',
             'Ni mwebwe muhitamwo isura y’ishusho y’inyuma: ijuru rikurikira ibihe vy’isengesho, ifoto yanyu, ingene indome zimeze n’umutako. Inyandiko y’Icarabu ku shusho y’inyuma ni iy’ubushake kandi mu ntango irazimije.',
@@ -1071,6 +1141,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         ctaEtiketi: 'Bofungola molɔngɔ ya mokɔlɔ',
         detaylar: [
             'Bino nde bopona mbala boni molɔngɔ ebongwanaka: mbala moko na mokɔlɔ, na ntango nyonso ya losambo, to nsima ya bangonga moke.',
+            'Oyebaki yango? Molɔngɔ · Boyebi · Nyɔnsɔ mibale · Na molɔngɔ moko moko',
             'Na losambo, na moskeye, na ngonga ya Jumu’a, na iftar mpe na mokolo ya Eid, elilingi ya ekran ebongwanaka elilingi mpe molɔngɔ oyo ebongi na ntango yango.',
             'Libongoli ekatamaka soki moke te; na mikɔlɔ oyo ekoki te, widget esɛngaka bino bofina mpɔ na kotanga yango.',
             'Bino moko bopona lolenge ya elilingi ya ekran: likoló oyo elandaka bantango ya losambo, foto na bino, lolenge ya makomi mpe bokɛmɛli. Maloba ya Arabe na elilingi ya ekran ezali ya kopona mpe ebandaka ekangami.',
@@ -1085,6 +1156,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         ctaEtiketi: 'Yoomi ya dabsili aaya',
         detaylar: [
             'Yinima n piirila saha shɛli aaya ni yɛn taɣira: dabsili puuni yim, jiŋli saha kam, bee awa biɛla kam.',
+            'A daa mi ŋɔ? Aaya · Baŋsim · Di ayi zaa · Taɣi taɣi',
             'Jiŋli ni, jiŋli duu ni, Alizumma jiŋli saha, iftar saha mini Chuɣu dali, yaɣili foto maa taɣirila foto mini aaya din doli saha maa.',
             'Bɛ bi kɔhiri gbinni maa abada; dabsili shɛli di ni bi saɣi, widget maa yɛliri ya ni yi dihi ka karim li.',
             'Yi n-nyɛ ban gahindi yaɣili foto maa binshɛɣu: sagbana din doli jiŋli saha, yi maŋmaŋa foto, sabbu yɛtɔɣa mini yuuni. Larabanchi sabbu yaɣili foto zuɣu nyɛla yi piibu, ka di kpariya piligu ni.',
@@ -1099,6 +1171,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         ctaEtiketi: 'Pak-y raarã aayã',
         detaylar: [
             'Yãmb n yãkda aayã toeengrã wakato: vugr a yembre, pʋʋsg wakat fãa, wall lɛɛr a wãna fãa.',
+            'Y ra mii rẽ? Aaya · Bãngre · A yiibã fãa · Tẽeg-tẽega',
             'Pʋʋsg wakate, miisrẽ, Arzũma pʋʋsg wakate, noor-lokr wakate la kibs raare, ekraan-foto wã teegda n yɩ foto la aaya sẽn zems ne wakat kãnga.',
             'B pa kɩdgd lebgrã wakat baa a ye ye; raar ning a sẽn pa sek ye, widget wã sokda-y tɩ y dig n karem-a.',
             'Yãmb n yãkd ekraan-foto wã neɛrlem: saas sẽn pʋgd pʋʋsg wakato, y meng foto, gʋlsg buudu la neerẽ. Arab gʋlsgã ekraan-foto wã zugu yaa y sẽn date, la a sɩngda n pagame.',
@@ -1113,6 +1186,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         ctaEtiketi: 'Ayroh aayat faka',
         detaylar: [
             'Aayat makina adda korisam isin dooritan: ayrol inkitto, salaatak wakti kulli, hinnay dago saaqatital.',
+            'Tah taaxigee? Aayat · Ixxiga · Nammay · Addaffarih',
             'Salaatal, masgidil, Jumqatta salat wakti, iftaaral kee Qiid ayro, fooca suura woo wakti le bica suuraa kee aayatal korsitta.',
             'Korissa ayyu wakti ma xiqimta; ma gexxa ayrol, widget ikriyaanamah xagisaanam sin essera.',
             'Fooca suurah ubuxxa isin dooritan: salaatak wakti kataysa qaraan, isin suura, xagar ubuxxa kee qaxxeenta. Fooca suural Qarab maxco faxxinteenik tan, isih alifime.',
@@ -1127,6 +1201,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         ctaEtiketi: 'Bukatan su ayat nu gay',
         detaylar: [
             'Sekanu i pamili sa kapila mailay su ayat: makaisa sa uman gay, uman waktu na sambayang, atawa uman pila ka uras.',
+            'Katawan nengka i? Ayat · Katawan · Dua silan · Sambi-sambi',
             'Sa sambayang, sa masjid, sa waktu na Jum’at, sa iftar endu sa gay na Eid, su wallpaper na pembaluy a ladawan endu ayat a bagay sa entu a waktu.',
             'Di pedtuputulen su salin; sa manga gay a di masulud, ipangeni nu widget i i-tap para basaen.',
             'Sekanu i mamili kanu lanu nu wallpaper: langit a tumundug sa waktu na sambayang, litrato nu, font, andu pagidu. Su sulat a Arab sa wallpaper na di kailangan endu naka-off sa kapamula.',
@@ -1141,6 +1216,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         ctaEtiketi: 'Bue Ɛnnɛ Aaya',
         detaylar: [
             'Mo na mopaw mpɛn dodow a aaya no sesa: da biara pɛnkoro, asɔre bere biara, anaa nnɔnhwerew kakra biara.',
+            'Na wunim eyi? Aaya · Nimdeɛ · Mmienu no nyinaa · Ɛdi adane',
             'Nyamefrɛ mu, masjid, Efiada Nyamefrɛ berɛ, Iftar berɛ ne Eid da no, skrin mfoni no sesa yɛ mfoni ne Aaya a ɛfata saa berɛ no.',
             'Wɔntwitwa nkyerɛaseɛ no da; nna a ɛmfata no, wijet no ka sɛ mia so na kenkan.',
             'Wo ara na wopaw skrin mfoni no nsusuwii: soro a ɛdi mpaebɔ bere akyi, wo ankasa wo mfoni, nkyerɛwee su ne ahoɔfɛ. Arabeke nsɛm wɔ skrin mfoni so no, wopɛ a; ɛhyɛ ase sɛ ato mu.',
@@ -1155,6 +1231,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         ctaEtiketi: 'Ablihi ang bersikulo sa adlaw',
         detaylar: [
             'Kamo ang mopili kung unsa ka subsob mausab ang bersikulo: kausa sa usa ka adlaw, matag oras sa pag-ampo, o matag pipila ka oras.',
+            'Nahibalo ba ka niini? Bersikulo · Kahibalo · Pareho · Puli-puli',
             'Sa pag-ampo, sa masjid, sa oras sa Jumu’ah, sa iftar, ug sa adlaw sa Eid, mobalhin ang wallpaper ngadto sa talan-awon ug bersikulo nga haom sa maong higayon.',
             'Ang hubad dili gayod putlon; sa mga adlaw nga dili kini mohaom, hangyoon kamo sa widget nga i-tap aron basahon.',
             'Kamo ang mopili sa dagway sa wallpaper: langit nga mosunod sa oras sa pag-ampo, inyong kaugalingong litrato, font, ug dayandayan. Opsyonal ang Arabikong teksto sa wallpaper ug naka-off kini sa sinugdanan.',
@@ -1169,6 +1246,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         ctaEtiketi: 'ߓߌ߬ ߊߦߊ ߘߊߦߟߍ߬',
         detaylar: [
             'ߊߟߎ߫ ߟߋ߬ ߦߋ߫ ߊߦߊ ߡߊߦߟߍ߬ߡߊ߲ ߛߌ߬ߢߊ ߛߎߥߊ߲ߘߌ߫ ߟߊ߫: ߛߌ߬ߢߊ߬ ߞߋߟߋ߲߫ ߟߏ߲ ߞߏߣߐ߫، ߛߊߟߌ߫ ߥߊ߯ߕߌ ߓߍ߯، ߥߟߊ߫ ߕߎ߬ߡߊ߬ߙߋ߲߫ ߘߊߡߊߘߐ߫ ߓߍ߯.',
+            'ߌ ߕߘߍ߬ ߣߌ߲߬ ߟߐ߲߫ ߓߊ߬؟ ߊߦߊ · ߟߐ߲ߠߌ߲ · ߎ߯ ߝߌ߬ߟߊ · ߢߐ߲߮ ߞߐ߫',
             'ߛߊߟߌ ߞߐ߬ߣߐ߫߸ ߕߌ߲ߓߌߘߌ߲ߘߊ ߟߊ߫߸ ߛߌ߬ߣߌ߲߬ߟߏ߲ ߛߊߟߌ ߕߎߡߊ߸ ߛߎ߲ߘߊߓߐ ߣߌ߫ ߛߊߟߌ ߟߏ߲߸ ߞߐߜߐߖߊ ߓߍ߫ ߦߍߟߍߡߊ߫ ߞߊ߬ ߞߍ߫ ߖߊ߭ ߣߌ߫ ߊߦߊ ߦߋ߫ ߡߍ߲ ߠߎ߬ ߣߌ߫ ߏ߬ ߕߎߡߊ ߓߍ߲߬ߣߍ߲߫.',
             'ߓߊߦߍߟߍߡߊ߲ߠߌ ߕߍ߫ ߕߌߜߍ ߊߓߊߘߊ; ߟߏ߲ ߡߌ߲ߠߎ ߊ߬ ߕߍ߫ ߛߋ߫߸ Widget ߓߍ߫ ߊ߬ ߢߌߣߌ ߊߟߎ߫ ߝߍ߬ ߞߊ߬ ߊ߬ ߘߌߜߌ ߞߊ߬ ߊ߬ ߞߊߟߊ߲.',
             'ߊߟߎ߫ ߖߍ߫ ߟߋ߬ ߓߍ߫ ߞߐߜߐߖߊ ߢߍߘߊ ߛߎߥߊ߲ߘߌ߫: ߛߊ߲ ߡߍ߲ ߦߋ߫ ߛߊߟߌ ߕߎߡߊ ߟߎ߬ ߣߐ߬ߣߐ߬߸ ߊߟߎ߫ ߖߘߍ߬ ߟߊ߫ ߖߊ߭߸ ߛߓߍߟߌ ߛߎ߮ ߣߌ߫ ߡߊߛߊ߬ߟߊ߬ߟߌ. ߊߙߊߓߎߞߊ߲ ߛߓߍ߫ ߞߐߜߐߖߊ ߞߊ߲ ߦߋ߫ ߛߎߥߊ߲ߘߟߌ ߦߋ߫߸ ߊ߬ ߘߊߕߎߜߎ߲ߠߍ߲ ߘߏ߲߬ ߊ߬ ߘߊߡߌ߬ߣߊ߬ ߣߊ߬.',
@@ -1187,6 +1265,8 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         ctaEtiketi: 'Open the verse of the day',
         detaylar: [
             'You choose how often the verse changes: once a day, at each prayer time, or every few hours.',
+            'You can also show what the words of the prayer mean: verse, fact, both, or one after the other. A "Did you know?" row on the home page shows it too.',
+            'You can add three separate widgets to your home screen: verse only, "Did you know?" only, or both together.',
             "The translation is never cut off; on days it doesn't fit, the widget asks you to tap to read it.",
             'With the Shortcuts app you can make the verse of the day your wallpaper every morning; the app walks you through the steps. You choose the wallpaper\'s look: a sky that follows the prayer times, your own photo, the font and an ornament.',
             'You can measure where the clock sits on your lock screen so the verse and ornaments stay clear of it.',
@@ -1200,6 +1280,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         ctaEtiketi: 'Buka ayat hari ini',
         detaylar: [
             'Anda memilih seberapa sering ayat berganti: sekali sehari, setiap waktu salat, atau setiap beberapa jam.',
+            'Tahukah Anda? Ayat · Info · Keduanya · Bergantian',
             'Terjemahan tidak pernah dipotong; pada hari terjemahan tidak muat, widget meminta Anda mengetuk untuk membacanya.',
             'Dengan aplikasi Pintasan, Anda dapat menjadikan ayat hari ini sebagai wallpaper setiap pagi; aplikasi memandu langkah-langkahnya. Anda memilih tampilan wallpaper: langit yang mengikuti waktu salat, foto Anda sendiri, jenis huruf, dan hiasan.',
             'Anda dapat mengukur letak jam di layar kunci agar ayat dan hiasan tidak tertutup jam.',
@@ -1213,6 +1294,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         ctaEtiketi: 'Vers des Tages öffnen',
         detaylar: [
             'Sie wählen, wie oft der Vers wechselt: einmal am Tag, zu jeder Gebetszeit oder alle paar Stunden.',
+            'Wussten Sie schon? Vers · Wissen · Beides · Abwechselnd',
             'Die Übersetzung wird nie abgeschnitten; passt sie an einem Tag nicht, bittet das Widget Sie, zum Lesen zu tippen.',
             'Mit der App Kurzbefehle können Sie den Vers des Tages jeden Morgen zum Hintergrundbild machen; die App führt Sie durch die Schritte. Das Aussehen des Hintergrundbilds wählen Sie selbst: ein Himmel, der den Gebetszeiten folgt, Ihr eigenes Foto, die Schrift und eine Verzierung.',
             'Sie können messen, wo die Uhr auf Ihrem Sperrbildschirm steht, damit Vers und Verzierung nicht unter der Uhr liegen.',
@@ -1226,6 +1308,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         ctaEtiketi: 'Ouvrir le verset du jour',
         detaylar: [
             'Vous choisissez la fréquence de changement du verset : une fois par jour, à chaque prière ou toutes les quelques heures.',
+            'Le saviez-vous ? Verset · Savoir · Les deux · En alternance',
             'La traduction n’est jamais coupée ; les jours où elle ne tient pas, le widget vous invite à la toucher pour la lire.',
             'Avec l’app Raccourcis, vous pouvez faire du verset du jour votre fond d’écran chaque matin ; l’application vous guide pas à pas. Vous choisissez l’apparence du fond d’écran : un ciel qui suit les heures de prière, votre propre photo, la police et un ornement.',
             'Vous pouvez mesurer l’emplacement de l’horloge sur votre écran de verrouillage pour que le verset et l’ornement ne passent pas sous l’horloge.',
@@ -1239,6 +1322,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         ctaEtiketi: 'Otvorite ajet dana',
         detaylar: [
             'Vi birate koliko se često ajet mijenja: jednom dnevno, u svako namasko vrijeme ili svakih nekoliko sati.',
+            'Jeste li znali? Ajet · Znanje · Oboje · Naizmjenično',
             'Prijevod značenja se nikada ne skraćuje; u danima kada ne stane, widget Vas poziva da ga dodirnete i pročitate.',
             'Pomoću aplikacije Prečice ajet dana svako jutro može postati Vaša pozadina; aplikacija Vas vodi kroz korake. Izgled pozadine birate sami: nebo koje prati namaska vremena, vlastitu fotografiju, slova i ukras.',
             'Možete izmjeriti gdje je sat na zaključanom ekranu kako ajet i ukras ne bi ostali ispod sata.',
@@ -1252,6 +1336,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         ctaEtiketi: 'Открыть аят дня',
         detaylar: [
             'Вы сами выбираете, как часто меняется аят: раз в день, с наступлением каждой молитвы или раз в несколько часов.',
+            'А вы знали? Аят · Факт · Оба · По очереди',
             'Перевод смыслов никогда не обрезается; если в какой-то день он не помещается, виджет предложит нажать, чтобы прочитать.',
             'С приложением «Быстрые команды» аят дня может каждое утро становиться вашими обоями; приложение покажет все шаги. Вид обоев вы выбираете сами: небо, следующее времени намаза, собственное фото, шрифт и узор.',
             'Можно измерить, где на экране блокировки находятся часы, чтобы аят и узор не оказались под ними.',
@@ -1265,6 +1350,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         ctaEtiketi: 'Buka ayat hari ini',
         detaylar: [
             'Anda memilih kekerapan ayat bertukar: sekali sehari, pada setiap waktu solat, atau setiap beberapa jam.',
+            'Tahukah anda? Ayat · Info · Kedua-duanya · Bergilir-gilir',
             'Terjemahan tidak sekali-kali dipotong; pada hari ia tidak muat, widget meminta anda mengetik untuk membacanya.',
             'Dengan aplikasi Pintasan, anda boleh menjadikan ayat hari ini kertas dinding anda setiap pagi; aplikasi membimbing anda langkah demi langkah. Anda memilih rupa kertas dinding: langit yang mengikut waktu solat, foto anda sendiri, fon dan hiasan.',
             'Anda boleh mengukur kedudukan jam pada skrin kunci supaya ayat dan hiasan tidak terlindung oleh jam.',
@@ -1278,6 +1364,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         ctaEtiketi: 'فتح آية اليوم',
         detaylar: [
             'أنتم تختارون معدل تغيّر الآية: مرة في اليوم، أو عند دخول كل صلاة، أو كل بضع ساعات.',
+            'هل كنت تعلم؟ آية · معلومة · كلتاهما · بالتناوب',
             'لا تُقطع الآية أبدًا؛ وفي الأيام التي لا تتسع فيها تدعو الأداة إلى النقر لقراءتها.',
             'بتطبيق الاختصارات يمكن جعل آية اليوم خلفية كل صباح؛ ويرشدك التطبيق خطوة بخطوة. يمكن اختيار مظهر الخلفية: سماء تتبع أوقات الصلاة أو صورة خاصة، مع الخط والزخرفة.',
             'يمكن قياس موضع الساعة على شاشة القفل حتى لا تقع الآية والزخرفة تحت الساعة.',
@@ -1291,6 +1378,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         ctaEtiketi: 'آج کی آیت کھولیں',
         detaylar: [
             'آیت کتنی دیر میں بدلے، یہ آپ چنتے ہیں: دن میں ایک بار، ہر نماز کے وقت یا چند گھنٹوں بعد۔',
+            'کیا آپ جانتے تھے؟ آیت · معلومات · دونوں · باری باری',
             'ترجمہ کبھی کاٹا نہیں جاتا؛ جس دن پورا نہ سمائے، ویجیٹ پڑھنے کے لیے تھپتھپانے کو کہتا ہے۔',
             'Shortcuts ایپ سے آج کی آیت کو ہر صبح وال پیپر بنایا جا سکتا ہے؛ ایپ مراحل میں رہنمائی کرتی ہے۔ وال پیپر کا انداز آپ خود چنتے ہیں: نماز کے اوقات کے ساتھ بدلتا آسمان، اپنی تصویر، تحریر کا انداز اور آرائش۔',
             'آپ لاک اسکرین پر گھڑی کی جگہ ناپ سکتے ہیں تاکہ آیت اور آرائش گھڑی کے نیچے نہ آئیں۔',
@@ -1304,6 +1392,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         ctaEtiketi: 'Abrir la aleya del día',
         detaylar: [
             'Usted elige con qué frecuencia cambia la aleya: una vez al día, en cada oración o cada pocas horas.',
+            '¿Lo sabía? Aleya · Dato · Ambos · Alternar',
             'La traducción nunca se corta; los días en que no cabe, el widget le pide que toque para leerla.',
             'Con la app Atajos puede poner cada mañana la aleya del día como fondo de pantalla; la aplicación le guía paso a paso. Usted elige el aspecto del fondo de pantalla: un cielo que sigue los horarios de oración, su propia foto, la letra y un adorno.',
             'Puede medir dónde está el reloj en su pantalla de bloqueo para que la aleya y el adorno no queden debajo del reloj.',
@@ -1317,6 +1406,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         ctaEtiketi: 'Het vers van de dag openen',
         detaylar: [
             'U kiest hoe vaak het vers wisselt: één keer per dag, bij elke gebedstijd of om de paar uur.',
+            'Wist u dit? Vers · Weetje · Beide · Om en om',
             'De vertaling wordt nooit afgekapt; op dagen dat ze niet past, vraagt de widget u te tikken om te lezen.',
             'Met de app Opdrachten kunt u het vers van de dag elke ochtend als achtergrond instellen; de app leidt u door de stappen. U kiest zelf het uiterlijk van de achtergrond: een hemel die de gebedstijden volgt, uw eigen foto, het lettertype en een versiering.',
             'U kunt meten waar de klok op uw vergrendelscherm staat, zodat het vers en de versiering niet onder de klok vallen.',
@@ -1330,6 +1420,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         ctaEtiketi: 'Hapni ajetin e ditës',
         detaylar: [
             'Ju zgjidhni sa shpesh ndryshon ajeti: një herë në ditë, në çdo kohë namazi ose çdo disa orë.',
+            'A e dinit këtë? Ajet · Dije · Të dyja · Me radhë',
             'Përkthimi nuk shkurtohet kurrë; në ditët kur nuk nxë, widget-i ju fton ta prekni për ta lexuar.',
             'Me aplikacionin Shortcuts mund ta bëni ajetin e ditës sfond çdo mëngjes; aplikacioni ju udhëzon hap pas hapi. Pamjen e sfondit e zgjidhni vetë: një qiell që ndjek kohët e namazit, foton tuaj, shkronjat dhe një zbukurim.',
             'Mund të matni vendin e orës në ekranin e kyçjes, që ajeti dhe zbukurimi të mos mbeten nën orë.',
@@ -1343,6 +1434,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         ctaEtiketi: 'आज की आयत खोलें',
         detaylar: [
             'आयत कितनी बार बदले, यह आप चुनते हैं: दिन में एक बार, हर नमाज़ के वक़्त या कुछ घंटों में एक बार।',
+            'क्या आप जानते थे? आयत · जानकारी · दोनों · बारी-बारी से',
             'तर्जुमा कभी काटा नहीं जाता; जिस दिन वह नहीं समाता, विजेट पढ़ने के लिए टैप करने को कहता है।',
             'Shortcuts ऐप से आज की आयत को हर सुबह वॉलपेपर बनाया जा सकता है; ऐप आपको क़दम-ब-क़दम बताता है। वॉलपेपर का रूप आप ख़ुद चुनते हैं: नमाज़ के वक़्तों के साथ बदलता आसमान, अपनी फ़ोटो, लिखावट और सजावट।',
             'आप लॉक स्क्रीन पर घड़ी की जगह माप सकते हैं, ताकि आयत और सजावट घड़ी के नीचे न आएँ।',
@@ -1356,6 +1448,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         ctaEtiketi: 'দিনের আয়াত খুলুন',
         detaylar: [
             'আয়াত কত ঘন ঘন বদলাবে তা আপনি বেছে নেন: দিনে একবার, প্রতি ওয়াক্তে বা কয়েক ঘণ্টা পরপর।',
+            'আপনি কি জানতেন? আয়াত · তথ্য · দুটোই · পালাক্রমে',
             'অনুবাদ কখনো কাটা হয় না; যেদিন আঁটে না, সেদিন উইজেট পড়তে ট্যাপ করতে বলে।',
             'Shortcuts অ্যাপ দিয়ে প্রতিদিন সকালে দিনের আয়াতকে ওয়ালপেপার করতে পারেন; অ্যাপ ধাপগুলো দেখিয়ে দেয়। ওয়ালপেপারের চেহারা আপনিই বেছে নেন: নামাজের সময়ের সাথে বদলানো আকাশ, নিজের ছবি, লেখার ধরন ও অলংকরণ।',
             'লক স্ক্রিনে ঘড়ির জায়গা মেপে নিতে পারেন, যাতে আয়াত ও অলংকরণ ঘড়ির নিচে ঢাকা না পড়ে।',
@@ -1369,6 +1462,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         ctaEtiketi: 'باز کردن آیهٔ روز',
         detaylar: [
             'شما انتخاب می‌کنید آیه هر چند وقت عوض شود: روزی یک بار، در هر وقت نماز یا هر چند ساعت یک بار.',
+            'آیا می‌دانستید؟ آیه · دانستنی · هر دو · به نوبت',
             'ترجمه هرگز بریده نمی‌شود؛ روزهایی که جا نشود، ابزارک از شما می‌خواهد برای خواندن ضربه بزنید.',
             'با برنامهٔ «میانبرها» می‌توانید آیهٔ روز را هر صبح تصویر زمینه کنید؛ برنامه گام‌به‌گام راهنمایی‌تان می‌کند. ظاهر تصویر زمینه را خودتان انتخاب می‌کنید: آسمانی همراه با وقت‌های نماز، عکس خودتان، قلم و آرایه.',
             'می‌توانید جای ساعت را در صفحهٔ قفل اندازه بگیرید تا آیه و آرایه زیر ساعت نروند.',
@@ -1382,6 +1476,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         ctaEtiketi: 'د ورځې آیت پرانیزئ',
         detaylar: [
             'تاسو ټاکئ چې آیت څومره ژر بدل شي: په ورځ کې یو ځل، د هر لمانځه په وخت کې یا هر څو ساعته وروسته.',
+            'ایا تاسو پوهېدئ؟ آیت · معلومات · دواړه · په وار سره',
             'ژباړه هېڅکله نه پرې کېږي؛ په هغو ورځو چې نه ځایېږي، ویجټ غواړي چې د لوستلو لپاره یې کېکاږئ.',
             'د Shortcuts اپ په مرسته کولای شئ د ورځې آیت هر سهار خپل شالید کړئ؛ اپ ګامونه درښيي. د سکرین د شالید بڼه تاسو پخپله ټاکئ: د لمانځه له وختونو سره بدلېدونکی آسمان، خپل انځور، لیک بڼه او ښکلا.',
             'تاسو کولی شئ د قلف سکرین پر مخ د ساعت ځای اندازه کړئ، څو آیت او ښکلا د ساعت لاندې پاتې نه شي.',
@@ -1395,6 +1490,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         ctaEtiketi: 'کردنەوەی ئایەتی ڕۆژ',
         detaylar: [
             'ئێوە هەڵدەبژێرن ئایەت چەند جار بگۆڕێت: ڕۆژی یەک جار، لە هەر کاتێکی نوێژدا یان هەر چەند کاتژمێرێک جارێک.',
+            'ئایا ئەمەت دەزانی؟ ئایەت · زانیاری · ھەردووکیان · بە نۆرە',
             'وەرگێڕانەکە ھەرگیز ناپچڕێت؛ لەو ڕۆژانەی جێی نابێتەوە، ویجێتەکە داواتان لێ دەکات بۆ خوێندنەوە دەستی لێ بدەن.',
             'بە ئەپی Shortcuts دەتوانن ھەموو بەیانییەک ئایەتی ڕۆژ بکەنە وێنەی پاشبنەما؛ ئەپەکە ھەنگاوەکانتان پیشان دەدات. ڕووکاری وێنەی پاشبنەما خۆتان ھەڵدەبژێرن: ئاسمانێک کە لەگەڵ کاتەکانی نوێژ دەگۆڕێت، وێنەی خۆتان، جۆری نووسین و ڕازاندنەوە.',
             'دەتوانن شوێنی کاتژمێر لەسەر شاشەی قوفڵ بپێون، تا ئایەت و ڕازاندنەوە نەکەونە ژێر کاتژمێرەکە.',
@@ -1408,6 +1504,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         ctaEtiketi: 'كۈننىڭ ئايىتىنى ئېچىڭ',
         detaylar: [
             'ئايەتنىڭ قانچە ۋاقىتتا ئالمىشىدىغانلىقىنى ئۆزىڭىز تاللايسىز: كۈندە بىر قېتىم، ھەر ناماز ۋاقتىدا ياكى بىر نەچچە سائەتتە بىر قېتىم.',
+            'بۇنى بىلەمسىز؟ ئايەت · بىلىم · ئىككىلىسى · نۆۋەت بىلەن',
             'تەرجىمە ھېچقانداق چوڭلۇقتا كېسىلمەيدۇ؛ سىغمىغان كۈنى كىچىك قورال ئوقۇش ئۈچۈن چېكىشىڭىزنى سورايدۇ.',
             'تېزلەتمىلەر ئەپى بىلەن كۈننىڭ ئايىتىنى ھەر ئەتىگەن تام قەغىزىڭىز قىلالايسىز؛ قەدەملەر ئەپتە چۈشەندۈرۈلىدۇ. تام قەغىزىنىڭ كۆرۈنۈشىنى ئۆزىڭىز تاللايسىز: ناماز ۋاقتىغا ئەگىشىدىغان ئاسمان، ئۆز سۈرىتىڭىز، خەت نۇسخىسى ۋە بېزەك.',
             'قۇلۇپ ئېكرانىڭىزدىكى سائەتنىڭ ئورنىنى ئۆلچەپ، ئايەت ۋە بېزەكنىڭ سائەت ئاستىدا قالماسلىقىنى كاپالەتلەندۈرەلەيسىز.',
@@ -1421,6 +1518,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         ctaEtiketi: 'Günün ayəsini açın',
         detaylar: [
             'Ayənin nə qədər tez-tez dəyişəcəyini siz seçirsiniz: gündə bir dəfə, hər namaz vaxtında və ya bir neçə saatdan bir.',
+            'Bunu bilirdinizmi? Ayə · Bilgi · Hər ikisi · Növbə ilə',
             'Tərcümə heç vaxt kəsilmir; sığmadığı günlərdə vidcet oxumaq üçün toxunmağınızı xahiş edir.',
             'Shortcuts tətbiqi ilə günün ayəsini hər səhər divar kağızı edə bilərsiniz; tətbiq addımları sizə göstərir. Divar kağızının görünüşünü özünüz seçirsiniz: namaz vaxtına uyğun dəyişən səma, öz fotonuz, şrift və bəzək.',
             'Kilid ekranınızdakı saatın yerini ölçə bilərsiniz ki, ayə və bəzək saatın altında qalmasın.',
@@ -1434,6 +1532,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         ctaEtiketi: 'Кун оятини очиш',
         detaylar: [
             'Оят қанчалик тез-тез алмашишини ўзингиз танлайсиз: кунига бир марта, ҳар намоз вақтида ёки бир неча соатда бир.',
+            'Буни билармидингиз? Оят · Билим · Иккаласи · Навбат билан',
             'Таржима ҳеч бир ўлчамда қисқартирилмайди; сиғмаган куни виджет ўқиш учун босишингизни сўрайди.',
             'Shortcuts иловаси билан кун оятини ҳар тонг фон расмингиз қилишингиз мумкин; қадамлар иловада тушунтирилади. Фон расмининг кўринишини ўзингиз танлайсиз: намоз вақтига мос ўзгарадиган осмон, ўз суратингиз, ҳарф шакли ва безак.',
             'Қулф экранингиздаги соатнинг ўрнини ўлчаб, оят ва безак соат остида қолмаслигини таъминлашингиз мумкин.',
@@ -1447,6 +1546,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         ctaEtiketi: 'Күннің аятын ашу',
         detaylar: [
             'Аяттың қаншалықты жиі ауысатынын өзіңіз таңдайсыз: күніне бір рет, әр намаз уақытында немесе бірнеше сағат сайын.',
+            'Мұны білдіңіз бе? Аят · Білім · Екеуі де · Кезекпен',
             'Аударма ешбір өлшемде қысқартылмайды; сыймаған күні виджет оқу үшін түртуді сұрайды.',
             '«Жылдам пәрмендер» қолданбасы арқылы күннің аятын күн сайын таңертең тұсқағаз ете аласыз; қадамдар қолданбада түсіндірілген. Тұсқағаздың көрінісін өзіңіз таңдайсыз: намаз уақытына сай өзгеретін аспан, өз фотоңыз, қаріп және өрнек.',
             'Құлып экранындағы сағаттың орнын өлшеп, аят пен өрнектің сағат астында қалмауын қамтамасыз ете аласыз.',
@@ -1460,6 +1560,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         ctaEtiketi: 'Күндүн аятын ачуу',
         detaylar: [
             'Аят канчалык тез-тез алмашарын өзүңүз тандайсыз: күнүнө бир жолу, ар бир намаз убактысында же бир нече саатта бир.',
+            'Муну билчү белеңиз? Аят · Билим · Экөө тең · Кезек менен',
             'Котормо эч качан кесилбейт; батпаган күндөрү виджет окуу үчүн басууну сунуштайт.',
             'Командалар колдонмосу менен күндүн аятын ар таң тушкагаз кыла аласыз; колдонмо кадамдарды көрсөтүп берет. Тушкагаздын көрүнүшүн өзүңүз тандайсыз: намаз убактысына жараша өзгөргөн асман, өз сүрөтүңүз, шрифт жана оюм.',
             'Кулпу экраныңыздагы сааттын ордун өлчөй аласыз, ошондо аят менен оюм сааттын астында калбайт.',
@@ -1473,6 +1574,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         ctaEtiketi: 'Ояти рӯзро кушоед',
         detaylar: [
             'Шумо интихоб мекунед, ки оят чанд вақт пас иваз шавад: рӯзе як бор, дар ҳар вақти намоз ё ҳар чанд соат.',
+            'Оё шумо медонистед? Оят · Дониш · Ҳарду · Бо навбат',
             'Тарҷума ҳеҷ гоҳ бурида намешавад; дар рӯзҳое, ки намеғунҷад, виҷет хоҳиш мекунад, ки барои хондан пахш кунед.',
             'Бо барномаи «Фармонҳои зуд» (Shortcuts) метавонед ояти рӯзро ҳар саҳар тасвири заминаи худ кунед; барнома қадамҳоро ба Шумо нишон медиҳад. Намуди тасвири заминаро худатон интихоб мекунед: осмоне, ки ба вақтҳои намоз пайравӣ мекунад, акси худатон, ҳуруф ва ороиш.',
             'Шумо метавонед ҷойи соатро дар экрани қулф чен кунед, то оят ва ороиш зери соат намонанд.',
@@ -1486,6 +1588,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         ctaEtiketi: 'Fungua aya ya siku',
         detaylar: [
             'Mnachagua aya ibadilike mara ngapi: mara moja kwa siku, kila wakati wa sala, au kila baada ya saa chache.',
+            'Je, ulijua hili? Aya · Maarifa · Zote mbili · Kwa zamu',
             'Tafsiri haikatwi kamwe; siku isipotoshea, wijeti inakuomba uguse ili uisome.',
             'Kwa programu ya Shortcuts unaweza kuifanya aya ya siku kuwa mandhari yako kila asubuhi; programu inakuongoza hatua kwa hatua. Unachagua mwonekano wa mandhari: anga inayofuata nyakati za swala, picha yako mwenyewe, mtindo wa herufi na pambo.',
             'Unaweza kupima mahali saa ilipo kwenye skrini iliyofungwa ili aya na pambo zisifunikwe na saa.',
@@ -1499,6 +1602,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         ctaEtiketi: 'Buɗe ayar yau',
         detaylar: [
             "Ku ne kuke zaɓar sau nawa ayar take canzawa: sau ɗaya a rana, a kowane lokacin salla, ko bayan 'yan awanni.",
+            'Kun san wannan? Aya · Ilimi · Duka biyun · Bi da bi',
             'Ba a taɓa yanke fassara; a ranakun da ba ta dace ba, widget yana roƙon ku ku taɓa don karanta ta.',
             'Da manhajar Shortcuts kuna iya mai da ayar yau fuskar bangonku kowace safiya; manhajar tana jagorantar ku mataki-mataki. Ku ne kuke zaɓar kamannin fuskar bango: sararin samaniya mai bin lokutan sallah, hotonku, salon rubutu da ado.',
             'Kuna iya auna wurin agogo a allon kullenku don kada aya da ado su faɗa ƙarƙashin agogon.',
@@ -1512,6 +1616,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         ctaEtiketi: 'የዕለቱን አንቀጽ ክፈት',
         detaylar: [
             'አንቀጹ በየስንት ጊዜው እንደሚቀየር እርስዎ ይመርጣሉ፦ በቀን አንድ ጊዜ፣ በየሶላት ወቅቱ ወይም በየጥቂት ሰዓታት።',
+            'ይህን ያውቁ ነበር? አንቀጽ · ዕውቀት · ሁለቱም · በየተራ',
             'ትርጉሙ በፍጹም አይቆረጥም፤ በማይበቃባቸው ቀናት ዊጀቱ ለማንበብ እንዲነኩ ይጠይቅዎታል።',
             'በአቋራጮች መተግበሪያ የዕለቱን አንቀጽ በየጠዋቱ የግድግዳ ምስልዎ ማድረግ ይችላሉ፤ መተግበሪያው ደረጃዎቹን ያሳይዎታል። የግድግዳ ምስሉን መልክ እርስዎ ይመርጣሉ፤ የሶላት ጊዜያትን የሚከተል ሰማይ፣ የራስዎ ፎቶ፣ የፊደል ቅርጽና ጌጥ።',
             'የመቆለፊያ ገጽዎ ላይ ሰዓቱ ያለበትን ቦታ መለካት ይችላሉ፤ በዚህም አንቀጹና ጌጡ ከሰዓቱ ስር አይገቡም።',
@@ -1525,6 +1630,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         ctaEtiketi: 'Aayata guyyaa banaa',
         detaylar: [
             'Aayanni yeroo hammamitti akka jijjiiramu isintu filata: guyyaatti al tokko, yeroo salaataa hundatti yookaan sa’aatii muraasa booda.',
+            'Kana beektuu? Aayata · Beekumsa · Lachuu · Dabareen',
             'Hiikkaan gonkumaa hin kutamu; guyyaa hin geenye, wiijetiin akka dubbisuuf tuqxan isin gaafata.',
             'Appii Shortcuts fayyadamuun ganama ganama aayata guyyaa suuraa duubaa gochuu dandeessu; appichi tarkaanfiilee isin qajeelcha. Bifa suuraa duubaa ofii keessaniin filattu: samii yeroo salaataa hordofu, suuraa keessan, bifa qubee fi miidhagina.',
             'Bakka sa’aatiin fuula cufaa keessan irra jiru safaruu dandeessu, akka aayanni fi miidhaginni sa’aatii jala hin seenneef.',
@@ -1538,6 +1644,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         ctaEtiketi: 'Fur aayadda maanta',
         detaylar: [
             'Idinka ayaa dooranaya inta jeer ee aayaddu isbeddesho: hal mar maalintii, waqti kasta oo salaadeed, ama dhowrkii saacadoodba mar.',
+            'Ma ogayd tan? Aayad · Aqoon · Labadaba · Isdhaafsi',
             'Tarjumaadda marnaba lama gooyo; maalmaha aysan ku filnayn, wijitku wuxuu kaa codsadaa inaad taabato si aad u akhrido.',
             'Barnaamijka "Shortcuts" waxaad aayadda maanta uga dhigi kartaa sawirka asalka subax kasta; barnaamijku tallaabooyinka ayuu kugu hagayaa. Adigaa dooranaya muuqaalka sawirka asalka: cir raacaya waqtiyada salaadda, sawirkaaga, qaabka farta iyo qurxin.',
             'Waxaad cabbiri kartaa meesha saacaddu kaga taal shaashadda qufulka, si aayadda iyo qurxintu aysan saacadda hoosteeda u gelin.',
@@ -1551,6 +1658,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         ctaEtiketi: 'Udditee aaya ñalawma',
         detaylar: [
             'Onon cuɓata hono aaya foti waylaade: laawol gootol e ñalawma, waqtu juulde kala, walla waqtuuji seeɗa kala.',
+            'Aɗa anndunoo ɗum? Aaya · Anndal · Ɗiɗi ɗin fow · Lomto-lomto',
             'Firo ngo taƴetaake abada; ñalɗe ɗe ngo haanaani, widget ngo hino ƴama on dobde ngam janngude ngo.',
             'E jaaɓngal Shortcuts hiɗon mbaawi waɗude aaya ñalawma natal yaynirde mon bimmbi kala; jaaɓngal ngal hino hollira on taaɓe ɗen. Ko onon suɓata mbaydi natal yaynirde: asamaan rewoowo waqtuuji juulde, natal mon, mbaydi binndol e cuɗaari.',
             'Ina mbaawon betde nokku montoor e yaynirde uddaande mon, ngam aaya e cuɗaari hoto naat les montoor.',
@@ -1564,6 +1672,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         ctaEtiketi: 'Ṣí āyah ti òní',
         detaylar: [
             'Ẹ̀yin ni ẹ máa yan ìgbà tí āyah ń yí padà: ẹ̀ẹ̀kan lójúmọ́, ní gbogbo àkókò ìrun, tàbí ní wákàtí mélòó kan sí ara wọn.',
+            'Ṣé ẹ mọ̀ èyí? Āyah · Ìmọ̀ · Méjèèjì · Ní ìyípo',
             'A kì í gé ìtumọ̀ kúrú láéláé; ní ọjọ́ tí kò bá bá a mu, wíjẹ́ẹ̀tì yóò ní kí ẹ tẹ̀ ẹ́ láti kà á.',
             'Pẹ̀lú ìṣàfilọ́lẹ̀ Shortcuts, ẹ lè fi āyah ti òní ṣe àwòrán ìbòjú yín ní àràárọ̀; ìṣàfilọ́lẹ̀ yóò tọ́ yín sọ́nà ní ìgbésẹ̀ kọ̀ọ̀kan. Ẹ̀yin ni ẹ ń yan ìrísí àwòrán ìbòjú: ojú ọ̀run tí ó ń tẹ̀lé àkókò ìrun, fọ́tò tiyín, irú ọ̀rọ̀ àti ọ̀ṣọ́.',
             'Ẹ lè wọn ibi tí aago wà lórí ojú-ìbòjú títì yín, kí āyah àti ọ̀ṣọ́ má baà bọ́ sí abẹ́ aago.',
@@ -1577,6 +1686,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         ctaEtiketi: '打开每日经文',
         detaylar: [
             '您可以选择经文更换的频率：每天一次、每个礼拜时间，或每隔几小时。',
+            '您知道吗？ 经文 · 知识 · 两者 · 轮流',
             '译文绝不会被截断；放不下的日子，小组件会提示您点按阅读。',
             '借助“快捷指令”应用，可以每天早上将每日经文设为墙纸；应用会逐步引导您设置。 壁纸外观由您选择：随礼拜时间变化的天空、您自己的照片、字体和装饰。',
             '您可以测量锁屏上时钟的位置，让经文和装饰不被时钟遮挡。',
@@ -1590,6 +1700,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         ctaEtiketi: 'இன்றைய வசனத்தைத் திறக்க',
         detaylar: [
             'வசனம் எவ்வளவு அடிக்கடி மாற வேண்டும் என்பதை நீங்கள் தேர்ந்தெடுக்கிறீர்கள்: ஒரு நாளுக்கு ஒரு முறை, ஒவ்வொரு தொழுகை நேரத்திலும் அல்லது சில மணி நேரங்களுக்கு ஒரு முறை.',
+            'இது உங்களுக்குத் தெரியுமா? வசனம் · தகவல் · இரண்டும் · மாறி மாறி',
             'மொழிபெயர்ப்பு ஒருபோதும் வெட்டப்படாது; பொருந்தாத நாட்களில் படிக்கத் தட்டுமாறு விட்ஜெட் கேட்கும்.',
             'Shortcuts ஆப்ஸ் மூலம் ஒவ்வொரு காலையும் இன்றைய வசனத்தை வால்பேப்பராக அமைக்கலாம்; ஆப்ஸ் படிப்படியாக வழிகாட்டும். வால்பேப்பரின் தோற்றத்தை நீங்களே தேர்வு செய்யலாம்: தொழுகை நேரங்களைப் பின்பற்றும் வானம், உங்கள் சொந்தப் புகைப்படம், எழுத்துரு, அலங்காரம்.',
             'பூட்டுத் திரையில் கடிகாரம் இருக்கும் இடத்தை அளந்து, வசனமும் அலங்காரமும் கடிகாரத்தின் கீழ் மறையாமல் செய்யலாம்.',
@@ -1603,6 +1714,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         ctaEtiketi: 'ഇന്നത്തെ ആയത്ത് തുറക്കുക',
         detaylar: [
             'ആയത്ത് എത്ര ഇടവിട്ട് മാറണമെന്ന് നിങ്ങൾ തിരഞ്ഞെടുക്കുന്നു: ദിവസത്തിൽ ഒരിക്കൽ, ഓരോ നമസ്കാര സമയത്തും, അല്ലെങ്കിൽ ഏതാനും മണിക്കൂർ കൂടുമ്പോൾ.',
+            'ഇത് അറിയാമായിരുന്നോ? ആയത്ത് · അറിവ് · രണ്ടും · മാറിമാറി',
             'പരിഭാഷ ഒരിക്കലും മുറിക്കില്ല; ഒതുങ്ങാത്ത ദിവസങ്ങളിൽ വായിക്കാൻ ടാപ്പ് ചെയ്യാൻ വിജറ്റ് പറയും.',
             'Shortcuts ആപ്പ് ഉപയോഗിച്ച് എല്ലാ പ്രഭാതത്തിലും ഇന്നത്തെ ആയത്ത് വാൾപേപ്പറാക്കാം; ആപ്പ് ഘട്ടങ്ങൾ കാണിച്ചുതരും. വാൾപേപ്പറിന്റെ രൂപം നിങ്ങൾ തന്നെ തിരഞ്ഞെടുക്കുന്നു: നമസ്കാര സമയങ്ങൾ പിന്തുടരുന്ന ആകാശം, സ്വന്തം ഫോട്ടോ, അക്ഷരരൂപം, അലങ്കാരം.',
             'ലോക്ക് സ്ക്രീനിലെ ക്ലോക്കിന്റെ സ്ഥാനം അളന്ന്, ആയത്തും അലങ്കാരവും ക്ലോക്കിന് താഴെ മറയാതെ നോക്കാം.',
@@ -1616,6 +1728,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         ctaEtiketi: 'เปิดอายะฮ์ประจำวัน',
         detaylar: [
             'คุณเลือกได้ว่าอายะฮ์จะเปลี่ยนบ่อยแค่ไหน: วันละครั้ง ทุกเวลาละหมาด หรือทุกสองสามชั่วโมง',
+            'ทราบหรือไม่ อายะฮ์ · เกร็ดความรู้ · ทั้งสอง · สลับกัน',
             'คำแปลจะไม่ถูกตัด ในวันที่ไม่พอดี วิดเจ็ตจะขอให้คุณแตะเพื่ออ่าน',
             'คุณตั้งอายะฮ์ประจำวันเป็นวอลเปเปอร์ทุกเช้าได้ด้วยแอปคำสั่งลัด แอปจะแนะนำขั้นตอนให้ คุณเลือกรูปลักษณ์ของวอลเปเปอร์เองได้: ท้องฟ้าที่เปลี่ยนตามเวลาละหมาด รูปภาพของคุณเอง แบบอักษร และลวดลาย',
             'คุณวัดตำแหน่งนาฬิกาบนหน้าจอล็อกได้ เพื่อไม่ให้อายะฮ์และลวดลายถูกนาฬิกาบัง',
@@ -1629,6 +1742,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         ctaEtiketi: '오늘의 구절 열기',
         detaylar: [
             '구절이 바뀌는 빈도를 직접 고를 수 있습니다. 하루에 한 번, 예배 시간마다, 또는 몇 시간마다 바뀝니다.',
+            '알고 계셨나요? 구절 · 상식 · 둘 다 · 번갈아',
             '번역은 절대 잘리지 않으며, 맞지 않는 날에는 위젯이 탭하여 읽으라고 안내합니다.',
             '단축어 앱으로 매일 아침 오늘의 구절을 배경화면으로 만들 수 있으며, 앱이 단계를 안내합니다. 배경화면 모양은 직접 고릅니다. 예배 시간에 맞춰 바뀌는 하늘, 내 사진, 글꼴과 장식.',
             '잠금 화면에서 시계 위치를 측정해 구절과 장식이 시계에 가려지지 않게 할 수 있습니다.',
@@ -1642,6 +1756,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         ctaEtiketi: 'Mở Câu Kinh hôm nay',
         detaylar: [
             'Bạn chọn câu Kinh đổi bao lâu một lần: mỗi ngày một lần, vào mỗi giờ lễ nguyện hoặc vài giờ một lần.',
+            'Bạn có biết? Câu Kinh · Kiến thức · Cả hai · Luân phiên',
             'Bản dịch không bao giờ bị cắt; vào những ngày không vừa, tiện ích sẽ mời bạn chạm để đọc.',
             'Với ứng dụng Phím tắt, bạn có thể đặt câu Kinh hôm nay làm hình nền mỗi sáng; ứng dụng sẽ hướng dẫn bạn từng bước. Bạn tự chọn giao diện hình nền: bầu trời theo giờ cầu nguyện, ảnh của riêng bạn, kiểu chữ và hoa văn.',
             'Bạn có thể đo vị trí đồng hồ trên màn hình khóa để câu Kinh và hoa văn không bị đồng hồ che.',
@@ -1655,6 +1770,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         ctaEtiketi: 'Abrir o versículo do dia',
         detaylar: [
             'Escolhe com que frequência muda o versículo: uma vez por dia, a cada oração ou de poucas em poucas horas.',
+            'Sabia disto? Versículo · Saber · Ambos · Alternar',
             'A tradução nunca é cortada; nos dias em que não cabe, o widget convida a tocar para a ler.',
             'Com a aplicação Atalhos, pode pôr o versículo do dia como papel de parede todas as manhãs; a aplicação mostra os passos. Escolhe o aspeto do papel de parede: um céu que acompanha as horas de oração, a sua própria fotografia, a letra e um ornamento.',
             'Pode medir onde fica o relógio no ecrã de bloqueio para que o versículo e o ornamento não fiquem por baixo do relógio.',
@@ -1668,6 +1784,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         ctaEtiketi: 'Aprire il versetto del giorno',
         detaylar: [
             'Scegliete voi ogni quanto cambia il versetto: una volta al giorno, a ogni preghiera o ogni poche ore.',
+            'Lo sapeva? Versetto · Curiosità · Entrambi · Alternati',
             'La traduzione non viene mai tagliata; nei giorni in cui non entra, il widget invita a toccare per leggerla.',
             'Con l’app Comandi può usare ogni mattina il versetto del giorno come sfondo; l’app la guida passo per passo. Scegliete voi l’aspetto dello sfondo: un cielo che segue gli orari di preghiera, una vostra foto, il carattere e un ornamento.',
             'Potete misurare dove si trova l’orologio sulla schermata di blocco, così il versetto e l’ornamento non finiscono sotto l’orologio.',
@@ -1681,6 +1798,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         ctaEtiketi: 'Öppna dagens vers',
         detaylar: [
             'Du väljer hur ofta versen byts: en gång om dagen, vid varje bönetid eller med några timmars mellanrum.',
+            'Visste du detta? Vers · Fakta · Båda · Turas om',
             'Översättningen kortas aldrig av; de dagar den inte får plats ber widgeten dig att trycka för att läsa den.',
             'Med appen Genvägar kan du göra dagens vers till bakgrundsbild varje morgon; appen guidar dig genom stegen. Du väljer bakgrundsbildens utseende: en himmel som följer bönetiderna, ditt eget foto, typsnittet och ett ornament.',
             'Du kan mäta var klockan sitter på låsskärmen så att versen och ornamentet inte hamnar under klockan.',
@@ -1694,6 +1812,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         ctaEtiketi: 'Відкрити аят дня',
         detaylar: [
             'Ви самі обираєте, як часто змінюється аят: раз на день, з настанням кожної молитви або раз на кілька годин.',
+            'А ви знали? Аят · Факт · Обидва · По черзі',
             'Переклад ніколи не обрізається; у дні, коли він не вміщається, віджет пропонує торкнутися, щоб прочитати.',
             'За допомогою «Швидких команд» аят дня можна щоранку робити шпалерами; застосунок покроково підкаже, як це налаштувати. Вигляд шпалер ви обираєте самі: небо, що слідує часу намазу, власне фото, шрифт і візерунок.',
             'Можна виміряти, де на екрані блокування розташований годинник, щоб аят і візерунок не опинилися під ним.',
@@ -1707,6 +1826,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         ctaEtiketi: 'Deschideți versetul zilei',
         detaylar: [
             'Dumneavoastră alegeți cât de des se schimbă versetul: o dată pe zi, la fiecare rugăciune sau la câteva ore.',
+            'Știați asta? Verset · Informație · Ambele · Alternativ',
             'Traducerea nu este tăiată niciodată; în zilele în care nu încape, widgetul vă invită să atingeți pentru a o citi.',
             'Cu aplicația Scurtături puteți face din versetul zilei fundalul în fiecare dimineață; aplicația vă arată pașii. Alegeți aspectul fundalului: un cer care urmează orele de rugăciune, propria fotografie, fontul și un ornament.',
             'Puteți măsura unde se află ceasul pe ecranul de blocare, ca versetul și ornamentul să nu ajungă sub ceas.',
@@ -1720,6 +1840,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         ctaEtiketi: 'Otvorite ajet dana',
         detaylar: [
             'Vi birate koliko se često ajet mijenja: jednom dnevno, u svako namasko vrijeme ili svakih nekoliko sati.',
+            'Jeste li znali? Ajet · Znanje · Oboje · Naizmjence',
             'Prijevod se nikad ne skraćuje; u danima kad ne stane, widget vas poziva da ga dodirnete i pročitate.',
             'Pomoću aplikacije Prečaci ajet dana svako jutro može postati vaša pozadina; aplikacija vas vodi kroz korake. Izgled pozadine birate sami: nebo koje prati vremena namaza, vlastitu fotografiju, slova i ukras.',
             'Možete izmjeriti gdje je sat na zaključanom zaslonu kako ajet i ukras ne bi ostali ispod sata.',
@@ -1733,6 +1854,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         ctaEtiketi: 'Отворите ајет дана',
         detaylar: [
             'Ви бирате колико се често ајет мења: једном дневно, у свако намаско време или на неколико сати.',
+            'Да ли сте знали? Ајет · Знање · Обоје · Наизменично',
             'Превод значења се никада не скраћује; у данима када не стаје, виџет вас позива да га додирнете и прочитате.',
             'Помоћу апликације Пречице ајет дана сваког јутра може да постане ваша позадина; апликација вас води кроз кораке. Изглед позадине бирате сами: небо које прати времена намаза, сопствену фотографију, слова и украс.',
             'Можете да измерите где је сат на закључаном екрану како ајет и украс не би остали испод сата.',
@@ -1746,6 +1868,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         ctaEtiketi: 'Άνοιγμα του εδαφίου της ημέρας',
         detaylar: [
             'Εσείς επιλέγετε πόσο συχνά αλλάζει το εδάφιο: μία φορά την ημέρα, σε κάθε ώρα προσευχής ή κάθε λίγες ώρες.',
+            'Το γνωρίζατε; Εδάφιο · Γνώση · Και τα δύο · Εναλλάξ',
             'Η μετάφραση δεν κόβεται ποτέ· τις ημέρες που δεν χωράει, το widget σας ζητά να το πατήσετε για να τη διαβάσετε.',
             'Με την εφαρμογή Συντομεύσεις μπορείτε να κάνετε το εδάφιο της ημέρας ταπετσαρία κάθε πρωί· η εφαρμογή σας καθοδηγεί βήμα βήμα. Την εμφάνιση της ταπετσαρίας τη διαλέγετε εσείς: ουρανός που ακολουθεί τις ώρες προσευχής, δική σας φωτογραφία, γραμματοσειρά και διακόσμηση.',
             'Μπορείτε να μετρήσετε πού βρίσκεται το ρολόι στην οθόνη κλειδώματος, ώστε το εδάφιο και η διακόσμηση να μη μένουν κάτω από το ρολόι.',
@@ -1759,6 +1882,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         ctaEtiketi: 'Ayeta rojê vekin',
         detaylar: [
             'Hûn hildibijêrin ku ayet çiqas caran biguhere: rojê carekê, di her wextê nimêjê de an jî her çend saetan carekê.',
+            'We ev dizanî? Ayet · Zanîn · Herdu · Bi dorê',
             'Ayet qet nayê birîn; di rojên ku cih nagire de, wîdcet ji we dixwaze ku ji bo xwendinê bitikînin.',
             'Bi sepana Shortcuts hûn dikarin ayeta rojê her sibe bikin wêneyê dîwêr; sepan gav bi gav rê nîşanî we dide. Hûn xuyangê wêneyê dîwêr bi xwe hildibijêrin: asmanek li gorî demên nimêjê, wêneyê xwe, cureyê nivîsê û xemil.',
             'Hûn dikarin cihê saetê li ser dîmena kilîtê bipîvin, da ku ayet û xemil nekevin bin saetê.',
@@ -1772,6 +1896,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         ctaEtiketi: 'Günüň aýatyny açyň',
         detaylar: [
             'Aýatyň näçe ýygy üýtgejekdigini özüňiz saýlaýarsyňyz: günde bir gezek, her namaz wagtynda ýa-da birnäçe sagatdan bir.',
+            'Muny bilýärdiňizmi? Aýat · Bilgi · Ikisi hem · Gezekleşip',
             'Aýat hiç haçan kesilmeýär; sygmaýan günlerde widjet okamak üçin basmagyňyzy soraýar.',
             'Gysga ýollar programmasy bilen günüň aýatyny her irden diwar kagyzy edip bilersiňiz; programma ädimleri size görkezýär. Diwar kagyzynyň görnüşini özüňiz saýlaýarsyňyz: namaz wagtyna görä üýtgeýän asman, öz suratyňyz, şrift we bezeg.',
             'Gulp ekranyňyzdaky sagadyň ýerini ölçüp, aýatyň we bezegiň sagadyň aşagynda galmazlygyny üpjün edip bilersiňiz.',
@@ -1785,6 +1910,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         ctaEtiketi: 'Көннең аятен ачу',
         detaylar: [
             'Аятьнең ни дәрәҗәдә еш алышынуын үзегез сайлыйсыз: көненә бер тапкыр, һәр намаз вакытында яки берничә сәгать саен.',
+            'Моны белә идегезме? Аять · Белем · Икесе дә · Чиратлап',
             'Аять беркайчан да киселми; сыймаган көннәрдә виджет уку өчен басарга тәкъдим итә.',
             '«Командалар» кушымтасы белән көннең аятен һәр иртә тышкы рәсем итә аласыз; кушымта адымнарны күрсәтеп бара. Тышкы рәсемнең күренешен үзегез сайлыйсыз: намаз вакытына карап үзгәрә торган күк, үз фотогыз, шрифт һәм бизәк.',
             'Бикләү экранындагы сәгатьнең урынын үлчәп, аять һәм бизәк сәгать астында калмасын өчен көйли аласыз.',
@@ -1798,6 +1924,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         ctaEtiketi: 'ڏينهن جي آيت کوليو',
         detaylar: [
             'آيت ڪيترو جلدي بدلجي، اهو توهان چونڊيو ٿا: ڏينهن ۾ هڪ ڀيرو، هر نماز جي وقت يا ڪجهه ڪلاڪن کان پوءِ.',
+            'ڇا توهان کي خبر هئي؟ آيت · معلومات · ٻئي · واري واري سان',
             'آيت ڪڏهن به اڌوري نٿي ٿئي؛ جنهن ڏينهن نه سمائجي، ويجيٽ پڙهڻ لاءِ ٽيپ ڪرڻ جو چوي ٿو.',
             'Shortcuts ايپ سان ڏينهن جي آيت کي هر صبح وال پيپر بڻائي سگهو ٿا؛ ايپ قدم قدم رهنمائي ڪري ٿي. وال پيپر جو انداز توهان پاڻ چونڊيو ٿا: نماز جي وقتن سان بدلجندڙ آسمان، پنهنجي تصوير، لکت جو انداز ۽ سينگار.',
             'توهان لاڪ اسڪرين تي گھڙيال جي جاءِ ماپي سگھو ٿا ته جيئن آيت ۽ سينگار گھڙيال جي هيٺان نه اچن.',
@@ -1811,6 +1938,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         ctaEtiketi: 'Otwórz werset dnia',
         detaylar: [
             'Sami wybierają Państwo, jak często zmienia się werset: raz dziennie, o każdej porze modlitwy lub co kilka godzin.',
+            'Czy wiedzą Państwo? Werset · Ciekawostka · Oba · Na zmianę',
             'Werset nigdy nie jest ucinany; w dni, gdy się nie mieści, widżet prosi o dotknięcie, aby go przeczytać.',
             'Za pomocą aplikacji Skróty możesz co rano ustawiać werset dnia jako tapetę; aplikacja prowadzi przez kolejne kroki. Wygląd tapety wybierasz sam: niebo zgodne z porami modlitwy, własne zdjęcie, czcionkę i ozdobę.',
             'Możesz zmierzyć, gdzie na ekranie blokady jest zegar, aby werset i ozdoba nie znalazły się pod nim.',
@@ -1824,6 +1952,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         ctaEtiketi: '今日のアーヤを開く',
         detaylar: [
             'アーヤが変わる頻度を選べます。1日1回、礼拝時刻ごと、または数時間ごとです。',
+            'ご存じでしたか？ アーヤ · 豆知識 · 両方 · 交互',
             '訳が途中で切れることはありません。収まらない日は、ウィジェットがタップして読むよう案内します。',
             'ショートカットAppを使えば、毎朝今日のアーヤを壁紙にできます。アプリが手順を案内します。 壁紙の見た目はご自分で選べます。礼拝時刻に合わせて変わる空、お手持ちの写真、書体、装飾。',
             'ロック画面の時計の位置を測定して、アーヤや装飾が時計に重ならないようにできます。',
@@ -1837,6 +1966,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         ctaEtiketi: 'આજની આયત ખોલો',
         detaylar: [
             'આયત કેટલી વાર બદલાય તે તમે પસંદ કરો છો: દિવસમાં એકવાર, દરેક નમાઝના સમયે કે થોડા કલાકે.',
+            'શું તમે જાણતા હતા? આયત · જાણકારી · બંને · વારાફરતી',
             'અનુવાદ ક્યારેય કપાતો નથી; જે દિવસે તે ન સમાય, ત્યારે વિજેટ વાંચવા ટૅપ કરવાનું કહે છે.',
             'Shortcuts ઍપથી તમે દરરોજ સવારે આજની આયતને તમારું વૉલપેપર બનાવી શકો છો; ઍપ તમને પગલાં બતાવે છે. વૉલપેપરનો દેખાવ તમે જાતે પસંદ કરો છો: નમાઝના સમય સાથે બદલાતું આકાશ, તમારો પોતાનો ફોટો, અક્ષરશૈલી અને શણગાર.',
             'લૉક સ્ક્રીન પર ઘડિયાળનું સ્થાન માપીને આયત અને શણગાર ઘડિયાળની નીચે ન આવે તેવું કરી શકો છો.',
@@ -1850,6 +1980,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         ctaEtiketi: 'Отворете аята на деня',
         detaylar: [
             'Вие избирате колко често се сменя аятът: веднъж дневно, при всяка молитва или на няколко часа.',
+            'Знаехте ли това? Аят · Знание · И двете · Редуване',
             'Преводът никога не се съкращава; в дните, в които не се побира, уиджетът ви кани да докоснете, за да го прочетете.',
             'С приложението „Бързи команди“ можете всяка сутрин да правите аята на деня свой тапет; приложението ви води през стъпките. Облика на тапета избирате сами: небе, което следва времената за молитва, ваша снимка, шрифта и украса.',
             'Можете да измерите къде е часовникът на заключения екран, така че аятът и украсата да не остават под него.',
@@ -1863,6 +1994,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         ctaEtiketi: 'Отворете го ајетот на денот',
         detaylar: [
             'Вие избирате колку често се менува ајетот: еднаш дневно, во секое намаско време или на неколку часа.',
+            'Дали знаевте? Ајет · Знаење · Двете · Наизменично',
             'Преводот никогаш не се скратува; во деновите кога не собира, виџетот ве повикува да допрете за да го прочитате.',
             'Со апликацијата Кратенки ајетот на денот може секое утро да ви биде позадина; апликацијата ве води низ чекорите. Изгледот на позадината го бирате сами: небо што ги следи времињата за намаз, ваша фотографија, буквите и украс.',
             'Можете да измерите каде е часовникот на заклучениот екран, за ајетот и украсот да не останат под него.',
@@ -1876,6 +2008,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         ctaEtiketi: 'Buksan ang talata ng araw',
         detaylar: [
             'Kayo ang pipili kung gaano kadalas magpalit ang talata: isang beses sa isang araw, sa bawat oras ng salah, o kada ilang oras.',
+            'Alam ba ninyo ito? Talata · Kaalaman · Pareho · Salitan',
             'Hindi kailanman pinuputol ang salin; sa mga araw na hindi ito kasya, hinihiling ng widget na i-tap ninyo ito para basahin.',
             'Gamit ang app na Shortcuts, magagawa ninyong wallpaper ang talata ng araw tuwing umaga; gagabayan kayo ng app sa mga hakbang. Kayo ang pipili ng itsura ng wallpaper: langit na sumusunod sa oras ng pagdarasal, sariling larawan, font, at palamuti.',
             'Maaari ninyong sukatin kung nasaan ang orasan sa lock screen para hindi matakpan ng orasan ang talata at palamuti.',
@@ -1889,6 +2022,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         ctaEtiketi: 'ఈ రోజు ఆయత్‌ను తెరవండి',
         detaylar: [
             'ఆయత్ ఎంత తరచుగా మారాలో మీరే ఎంచుకుంటారు: రోజుకు ఒకసారి, ప్రతి నమాజ్ సమయానికి లేదా కొన్ని గంటలకు ఒకసారి.',
+            'ఇది మీకు తెలుసా? ఆయత్ · సమాచారం · రెండూ · ఒకదాని తర్వాత ఒకటి',
             'అనువాదం ఎప్పుడూ కత్తిరించబడదు; సరిపోని రోజుల్లో, చదవడానికి నొక్కమని విడ్జెట్ అడుగుతుంది.',
             'షార్ట్‌కట్‌ల యాప్‌తో ప్రతి ఉదయం ఈ రోజు ఆయత్‌ను మీ వాల్‌పేపర్‌గా చేసుకోవచ్చు; యాప్ దశలవారీగా మీకు చూపిస్తుంది. వాల్‌పేపర్ రూపాన్ని మీరే ఎంచుకుంటారు: నమాజు సమయాలను అనుసరించే ఆకాశం, మీ సొంత ఫోటో, అక్షర శైలి, అలంకారం.',
             'లాక్ స్క్రీన్‌పై గడియారం ఉన్న చోటును కొలిచి, ఆయత్ మరియు అలంకారం గడియారం కింద పడకుండా చూసుకోవచ్చు.',
@@ -1902,6 +2036,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         ctaEtiketi: 'ದಿನದ ವಚನ ತೆರೆಯಿರಿ',
         detaylar: [
             'ಆಯತ್ ಎಷ್ಟು ಬಾರಿ ಬದಲಾಗಬೇಕೆಂದು ನೀವು ಆರಿಸುತ್ತೀರಿ: ದಿನಕ್ಕೊಮ್ಮೆ, ಪ್ರತಿ ನಮಾಝ್ ಸಮಯದಲ್ಲಿ ಅಥವಾ ಕೆಲವು ಗಂಟೆಗಳಿಗೊಮ್ಮೆ.',
+            'ಇದು ನಿಮಗೆ ತಿಳಿದಿತ್ತೇ? ಆಯತ್ · ಮಾಹಿತಿ · ಎರಡೂ · ಸರದಿಯಂತೆ',
             'ಅರ್ಥಾನುವಾದವನ್ನು ಎಂದೂ ಕತ್ತರಿಸಲಾಗುವುದಿಲ್ಲ; ಅದು ಹೊಂದದ ದಿನ, ಓದಲು ಟ್ಯಾಪ್ ಮಾಡುವಂತೆ ವಿಜೆಟ್ ಕೇಳುತ್ತದೆ.',
             'Shortcuts ಆ್ಯಪ್ ಮೂಲಕ ಪ್ರತಿದಿನ ಬೆಳಿಗ್ಗೆ ದಿನದ ವಚನವನ್ನು ನಿಮ್ಮ ವಾಲ್‌ಪೇಪರ್ ಆಗಿ ಮಾಡಬಹುದು; ಆ್ಯಪ್ ಹಂತಗಳನ್ನು ತೋರಿಸುತ್ತದೆ. ವಾಲ್‌ಪೇಪರ್‌ನ ನೋಟವನ್ನು ನೀವೇ ಆಯ್ಕೆಮಾಡುತ್ತೀರಿ: ನಮಾಜಿನ ಸಮಯವನ್ನು ಅನುಸರಿಸುವ ಆಕಾಶ, ನಿಮ್ಮದೇ ಫೋಟೋ, ಅಕ್ಷರಶೈಲಿ ಮತ್ತು ಅಲಂಕಾರ.',
             'ಲಾಕ್ ಸ್ಕ್ರೀನ್‌ನಲ್ಲಿ ಗಡಿಯಾರದ ಸ್ಥಾನವನ್ನು ಅಳೆದು, ವಚನ ಮತ್ತು ಅಲಂಕಾರ ಗಡಿಯಾರದ ಕೆಳಗೆ ಮರೆಯಾಗದಂತೆ ಮಾಡಬಹುದು.',
@@ -1915,6 +2050,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         ctaEtiketi: 'आजची आयत उघडा',
         detaylar: [
             'आयत किती वेळाने बदलावी ते तुम्ही निवडता: दिवसातून एकदा, प्रत्येक नमाजच्या वेळी किंवा काही तासांनी.',
+            'तुम्हाला हे माहीत होते का? आयत · माहिती · दोन्ही · आळीपाळीने',
             'भाषांतर कधीही कापले जात नाही; ज्या दिवशी ते मावत नाही, त्या दिवशी विजेट वाचण्यासाठी टॅप करायला सांगते.',
             'शॉर्टकट्स ॲपने आजची आयत दररोज सकाळी वॉलपेपर करता येते; ॲप तुम्हाला पायरी-पायरीने सांगते. वॉलपेपरचे रूप तुम्हीच निवडता: नमाजच्या वेळांनुसार बदलणारे आकाश, तुमचा स्वतःचा फोटो, अक्षरशैली आणि सजावट.',
             'लॉक स्क्रीनवरील घड्याळाची जागा मोजून आयत आणि सजावट घड्याळाखाली येणार नाहीत असे करू शकता.',
@@ -1928,6 +2064,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         ctaEtiketi: 'اج دی آیت کھولو',
         detaylar: [
             'آیت کنی واری بدلے، ایہہ تُسی چُندے او: دن وچ اک واری، ہر نماز دے ویلے یا کجھ گھنٹیاں بعد۔',
+            'کیہ تہانوں پتا سی؟ آیت · جانکاری · دونویں · وارو واری',
             'آیت کدے ادھوری نہیں کٹی جاندی؛ جس دن پوری نہ سماوے، ویجیٹ پڑھن لئی ٹیپ کرن نوں آکھدا اے۔',
             'Shortcuts ایپ نال اج دی آیت نوں ہر سویرے وال پیپر بنایا جا سکدا اے؛ ایپ قدم قدم رہنمائی کردی اے۔ وال پیپر دا روپ تُسی آپ چُندے او: نماز دے ویلیاں نال بدلدا اسمان، اپنی تصویر، لکھت دا انداز تے سجاوٹ۔',
             'تُسی لاک سکرین اتے گھڑی دی تھاں ناپ سکدے او تاں جے آیت تے سجاوٹ گھڑی دے ہیٹھاں نہ آون۔',
@@ -1941,6 +2078,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         ctaEtiketi: 'আজিৰ আয়াত খোলক',
         detaylar: [
             'আয়াত কিমান সঘনাই সলনি হ’ব আপুনি বাছে: দিনত এবাৰ, প্ৰতিটো নামাজৰ সময়ত, বা কেইঘণ্টামানৰ মূৰে মূৰে।',
+            'আপুনি জানিছিলনে? আয়াত · তথ্য · দুয়োটা · পাল পাতি',
             'অৰ্থানুবাদ কেতিয়াও কটা নহয়; যিদিনা নধৰে, সেইদিনা ৱিজেটে পঢ়িবলৈ টিপিবলৈ কয়।',
             'Shortcuts এপেৰে প্ৰতিদিনে ৰাতিপুৱা আজিৰ আয়াত ৱালপেপাৰ কৰিব পাৰে; এপে আপোনাক পদক্ষেপবোৰ দেখুৱাই দিয়ে। ৱালপেপাৰৰ ৰূপ আপুনি নিজেই বাছে: নামাজৰ সময়ৰ লগত সলনি হোৱা আকাশ, নিজৰ ফটো, লিখনিৰ ধৰণ আৰু অলংকৰণ।',
             'লক স্ক্ৰীনত ঘড়ীৰ স্থান জুখি আয়াত আৰু অলংকৰণ ঘড়ীৰ তলত নপৰাকৈ ৰাখিব পাৰে।',
@@ -1954,6 +2092,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         ctaEtiketi: 'आजको आयत खोल्नुहोस्',
         detaylar: [
             'आयत कति पटक बदलिने तपाईं छान्नुहुन्छ: दिनमा एक पटक, हरेक नमाजको समयमा वा केही घण्टामा एक पटक।',
+            'के तपाईंलाई थाहा थियो? आयत · जानकारी · दुवै · पालैपालो',
             'अनुवाद कहिल्यै काटिँदैन; नअटाउने दिन विजेटले पढ्न ट्याप गर्न भन्छ।',
             'Shortcuts एपबाट आजको आयतलाई हरेक बिहान वालपेपर बनाउन सक्नुहुन्छ; एपले चरणहरू देखाउँछ। वालपेपरको रूप तपाईं आफैँ छान्नुहुन्छ: नमाजको समयसँगै बदलिने आकाश, आफ्नै फोटो, अक्षरशैली र सजावट।',
             'लक स्क्रिनमा घडीको ठाउँ नापेर आयत र सजावट घडीमुनि नपर्ने बनाउन सक्नुहुन्छ।',
@@ -1967,6 +2106,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         ctaEtiketi: 'දවසේ ආයතය විවෘත කරන්න',
         detaylar: [
             'ආයතය වෙනස් වන වාර ගණන ඔබ තෝරයි: දිනකට වරක්, සෑම සලාත වේලාවකම හෝ පැය කිහිපයකට වරක්.',
+            'ඔබ මෙය දැන සිටියාද? ආයතය · දැනුම · දෙකම · මාරුවෙන් මාරුවට',
             'පරිවර්තනය කිසිවිටෙක කපා හරින්නේ නැත; එය නොගැළපෙන දිනවල, කියවීමට තට්ටු කරන ලෙස විජට් එක ඉල්ලයි.',
             'Shortcuts යෙදුමෙන් සෑම උදෑසනකම දවසේ ආයතය ඔබගේ බිතුපත කළ හැක; යෙදුම පියවර ඔබට පෙන්වා දෙයි. බිතුපතේ පෙනුම ඔබම තෝරයි: සලාත් වේලාවන් අනුගමනය කරන අහස, ඔබේම ඡායාරූපය, අකුරු විලාසය සහ අලංකාරය.',
             'අගුළු තිරයේ ඔරලෝසුව ඇති තැන මැන, ආයතය සහ අලංකාරය ඔරලෝසුවට යටින් නොවැටෙන ලෙස සැකසිය හැක.',
@@ -1980,6 +2120,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         ctaEtiketi: 'បើកអាយ៉ាត់ប្រចាំថ្ងៃ',
         detaylar: [
             'អ្នកជ្រើសរើសថាអាយ៉ាត់ប្ដូរញឹកញាប់ប៉ុនណា៖ ម្ដងក្នុងមួយថ្ងៃ រាល់ពេលសឡាត ឬរៀងរាល់ពីរបីម៉ោង។',
+            'តើអ្នកដឹងទេ? អាយ៉ាត់ · ចំណេះដឹង · ទាំងពីរ · ឆ្លាស់គ្នា',
             'ការបកប្រែមិនដែលត្រូវបានកាត់ទេ នៅថ្ងៃដែលវាមិនសម ធាតុក្រាហ្វិកនឹងស្នើឲ្យអ្នកប៉ះដើម្បីអាន។',
             'ជាមួយកម្មវិធី Shortcuts អ្នកអាចដាក់អាយ៉ាត់ប្រចាំថ្ងៃជាផ្ទាំងរូបភាពរាល់ព្រឹក កម្មវិធីណែនាំអ្នកតាមជំហាននីមួយៗ។ អ្នកជ្រើសរូបរាងផ្ទាំងរូបភាពដោយខ្លួនឯង៖ មេឃដែលប្ដូរតាមម៉ោងសឡាត រូបថតផ្ទាល់ខ្លួន ពុម្ពអក្សរ និងការតុបតែង។',
             'អ្នកអាចវាស់ទីតាំងនាឡិកានៅលើអេក្រង់ចាក់សោ ដើម្បីកុំឱ្យអាយ៉ាត់ និងការតុបតែងស្ថិតនៅក្រោមនាឡិកា។',
@@ -1993,6 +2134,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         ctaEtiketi: 'פתיחת פסוק היום',
         detaylar: [
             'אתם בוחרים באיזו תדירות הפסוק מתחלף: פעם ביום, בכל זמן תפילה או כל כמה שעות.',
+            'הידעתם? פסוק · ידע · שניהם · לסירוגין',
             "התרגום אף פעם לא נחתך; בימים שהוא לא נכנס, הווידג'ט מבקש להקיש כדי לקרוא אותו.",
             'בעזרת אפליקציית קיצורים אפשר להגדיר את פסוק היום כתמונת הרקע בכל בוקר; האפליקציה מדריכה אתכם שלב אחר שלב. את מראה תמונת הרקע בוחרים בעצמכם: שמיים שמשתנים לפי זמני התפילה, תמונה משלכם, הגופן ועיטור.',
             'אפשר למדוד היכן נמצא השעון במסך הנעילה, כדי שהפסוק והעיטור לא יוסתרו מתחת לשעון.',
@@ -2006,6 +2148,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         ctaEtiketi: 'დღის აიათის გახსნა',
         detaylar: [
             'თქვენ ირჩევთ, რამდენად ხშირად იცვლება აიათი: დღეში ერთხელ, ყოველი ლოცვის დროს ან რამდენიმე საათში ერთხელ.',
+            'იცოდით ეს? აიათი · ცოდნა · ორივე · მონაცვლეობით',
             'თარგმანი არასოდეს იჭრება; როცა არ ეტევა, ვიჯეტი გთხოვთ, შეეხოთ და წაიკითხოთ.',
             'Shortcuts აპით დღის აიათი შეგიძლიათ ყოველ დილით ფონად დააყენოთ; აპი ნაბიჯ-ნაბიჯ გიხელმძღვანელებთ. ფონის იერსახეს თავად ირჩევთ: ლოცვის დროებს მიყოლილ ცას, საკუთარ ფოტოს, შრიფტს და მორთულობას.',
             'შეგიძლიათ გაზომოთ, სად არის საათი ჩაკეტილ ეკრანზე, რომ აიათი და მორთულობა საათის ქვეშ არ მოხვდეს.',
@@ -2019,6 +2162,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         ctaEtiketi: 'Atidaryti dienos ajatą',
         detaylar: [
             'Jūs pasirenkate, kaip dažnai keičiasi ajatas: kartą per dieną, kiekvienos maldos metu ar kas kelias valandas.',
+            'Ar žinojote? Ajatas · Žinios · Abu · Pakaitomis',
             'Vertimas niekada nenukerpamas; tomis dienomis, kai jis netelpa, valdiklis paprašo paliesti ir perskaityti.',
             'Su programa „Spartieji klavišai“ dienos ajatą galite kas rytą nustatyti ekrano fonu; programa žingsnis po žingsnio parodo, ką daryti. Ekrano fono išvaizdą pasirenkate patys: dangus pagal maldos laikus, jūsų nuotrauka, šriftas ir puošmena.',
             'Galite išmatuoti, kur užrakinimo ekrane yra laikrodis, kad ajatas ir puošmena neatsidurtų po juo.',
@@ -2032,6 +2176,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         ctaEtiketi: 'Sokafy ny andininy anio',
         detaylar: [
             "Ianareo no misafidy hoe impiry no miova ny andininy: indray mandeha isan'andro, isaky ny fotoam-bavaka, na isaky ny ora vitsivitsy.",
+            'Fantatrao ve izany? Andininy · Fahalalana · Izy roa · Mifandimby',
             "Tsy tapahina mihitsy ny dikan-teny; amin'ny andro tsy ombany, asain'ny widget kitihinao izy raha hamaky azy.",
             'Amin\'ny fampiharana Shortcuts dia azonao atao sary ambadika isa-maraina ny andininy anio; ny fampiharana no mitarika anao amin\'ny dingana. Ianao no misafidy ny endriky ny sary ambadika: lanitra manaraka ny fotoam-bavaka, ny saryo manokana, ny endri-tsoratra ary haingo.',
             'Afaka mandrefy ny toeran’ny famantaranandro eo amin’ny efijery mihidy ianao, mba tsy ho voasaron’ny famantaranandro ny andininy sy ny haingo.',
@@ -2045,6 +2190,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         ctaEtiketi: 'Ggulawo aaya y’olwaleero',
         detaylar: [
             'Mmwe mulonda emirundi aaya gy’ekyuka: omulundi gumu olunaku, ku buli ssaawa ya sswala, oba buli luvannyuma lwa ssaawa ntono.',
+            'Kino obadde okimanyi? Aaya · Okumanya · Byombi · Mu mpalo',
             'Enkyusa tesalibwako; ku lunaku lw’etagya, wijeti ekusaba onyige ogisome.',
             'Ne app ya Shortcuts osobola okufuula aaya y’olwaleero ekifaananyi ky’emabega buli nkya; app ekulaga emitendera. Ggwe olonda endabika y’ekifaananyi ky’emabega: eggulu erigoberera essaawa z’okusaala, ekifaananyi kyo, ennukuta n’eby’okwewunda.',
             'Osobola okupima ekifo ky’essaawa ku lupapula lw’okusiba, aaya n’eby’okwewunda bireme okubikkibwa essaawa.',
@@ -2058,6 +2204,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         ctaEtiketi: 'Gufungura umurongo w’umunsi',
         detaylar: [
             'Ni mwe muhitamo inshuro umurongo uhinduka: rimwe ku munsi, kuri buri gihe cy’isengesho cyangwa buri masaha make.',
+            'Mwari mubizi? Umurongo · Ubumenyi · Byombi · Gusimburana',
             'Ibisobanuro ntibicibwa na rimwe; ku minsi bitakwirwamo, widijeti ibasaba gukanda kugira ngo mubisome.',
             'Mukoresheje porogaramu ya Shortcuts, mushobora kugira umurongo w’umunsi ifoto y’inyuma buri gitondo; porogaramu ibayobora intambwe ku yindi. Ni mwe muhitamo isura y’ifoto y’inyuma: ijuru rikurikira ibihe by’isengesho, ifoto yanyu, imiterere y’inyuguti n’umutako.',
             'Mushobora gupima aho isaha iri kuri ekarani ifunze, kugira ngo umurongo n’umutako bitajya munsi y’isaha.',
@@ -2071,6 +2218,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         ctaEtiketi: 'Mwugurure umurongo w’umusi',
         detaylar: [
             'Ni mwebwe muhitamwo incuro umurongo uhinduka: rimwe ku musi, ku mwanya wose w’isengesho canke inyuma y’amasaha makeyi.',
+            'Mwari mubizi? Umurongo · Ubumenyi · Vyompi · Gusubirizanya',
             'Ubusobanuro ntibuhagarikwa na rimwe; ku misi butakwirwamwo, widget ibasaba gukanda kugira mubusome.',
             'Mukoresheje porogarama Shortcuts, murashobora kugira umurongo w’umusi ishusho y’inyuma buri gitondo; porogarama ibayobora intambwe ku yindi. Ni mwebwe muhitamwo isura y’ishusho y’inyuma: ijuru rikurikira ibihe vy’isengesho, ifoto yanyu, ingene indome zimeze n’umutako.',
             'Murashobora gupima aho isaha iri ku rupapuro rwo kwugara, kugira umurongo n’umutako ntibije munsi y’isaha.',
@@ -2084,6 +2232,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         ctaEtiketi: 'Bofungola molɔngɔ ya mokɔlɔ',
         detaylar: [
             'Bino nde bopona mbala boni molɔngɔ ebongwanaka: mbala moko na mokɔlɔ, na ntango nyonso ya losambo, to nsima ya bangonga moke.',
+            'Oyebaki yango? Molɔngɔ · Boyebi · Nyɔnsɔ mibale · Na molɔngɔ moko moko',
             'Libongoli ekatamaka soki moke te; na mikɔlɔ oyo ekoki te, widget esɛngaka bino bofina mpɔ na kotanga yango.',
             'Na aplikasiɔ Shortcuts bokoki kotia molɔngɔ ya mokɔlɔ elilingi ya ekran ntɔngɔ nyɔnsɔ; aplikasiɔ elakisaka bino bitape. Bino moko bopona lolenge ya elilingi ya ekran: likoló oyo elandaka bantango ya losambo, foto na bino, lolenge ya makomi mpe bokɛmɛli.',
             'Bokoki komeka esika ya ngonga na ekran ya kokanga, mpo molɔngɔ mpe bokɛmɛli ezipama te na ngonga.',
@@ -2097,6 +2246,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         ctaEtiketi: 'Yoomi ya dabsili aaya',
         detaylar: [
             'Yinima n piirila saha shɛli aaya ni yɛn taɣira: dabsili puuni yim, jiŋli saha kam, bee awa biɛla kam.',
+            'A daa mi ŋɔ? Aaya · Baŋsim · Di ayi zaa · Taɣi taɣi',
             'Bɛ bi kɔhiri gbinni maa abada; dabsili shɛli di ni bi saɣi, widget maa yɛliri ya ni yi dihi ka karim li.',
             'Shortcuts app ni, yi ni tooi zaŋ dabsili aaya n-niŋ yi yaɣili foto asiba kam; app maa wuhiri ya kpalinsi maa. Yi n-nyɛ ban gahindi yaɣili foto maa binshɛɣu: sagbana din doli jiŋli saha, yi maŋmaŋa foto, sabbu yɛtɔɣa mini yuuni.',
             'Yi ni tooi maɣisi saha kpaŋa shee yi kparibu yaɣili zuɣu, ka aaya mini yuuni ku kpe saha kpaŋa maa gbinni.',
@@ -2110,6 +2260,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         ctaEtiketi: 'Pak-y raarã aayã',
         detaylar: [
             'Yãmb n yãkda aayã toeengrã wakato: vugr a yembre, pʋʋsg wakat fãa, wall lɛɛr a wãna fãa.',
+            'Y ra mii rẽ? Aaya · Bãngre · A yiibã fãa · Tẽeg-tẽega',
             'B pa kɩdgd lebgrã wakat baa a ye ye; raar ning a sẽn pa sek ye, widget wã sokda-y tɩ y dig n karem-a.',
             'Ne Shortcuts aplikaasõ wã, y tõe n maan raarã aayã y ekraan-foto yibeoog fãa; aplikaasõ wã wilgda-y tʋʋmã. Yãmb n yãkd ekraan-foto wã neɛrlem: saas sẽn pʋgd pʋʋsg wakato, y meng foto, gʋlsg buudu la neerẽ.',
             'Y tõe n mak wakat-makã zĩigã y pagr ekraanã zugu, tɩ aaya la neerẽ ra kẽ wakat-makã tẽngr ye.',
@@ -2123,6 +2274,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         ctaEtiketi: 'Ayroh aayat faka',
         detaylar: [
             'Aayat makina adda korisam isin dooritan: ayrol inkitto, salaatak wakti kulli, hinnay dago saaqatital.',
+            'Tah taaxigee? Aayat · Ixxiga · Nammay · Addaffarih',
             'Korissa ayyu wakti ma xiqimta; ma gexxa ayrol, widget ikriyaanamah xagisaanam sin essera.',
             'Shortcuts appat saaku saaku ayroh aayat sinni fooca suura abaanam duddan; app gurra siinih ubulsa. Fooca suurah ubuxxa isin dooritan: salaatak wakti kataysa qaraan, isin suura, xagar ubuxxa kee qaxxeenta.',
             'Alifo foocal saaqatih arac maaqisuu dudditton, aayat kee qaxxeenta saaqatih gubal maxxa culinnoh.',
@@ -2136,6 +2288,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         ctaEtiketi: 'Bukatan su ayat nu gay',
         detaylar: [
             'Sekanu i pamili sa kapila mailay su ayat: makaisa sa uman gay, uman waktu na sambayang, atawa uman pila ka uras.',
+            'Katawan nengka i? Ayat · Katawan · Dua silan · Sambi-sambi',
             'Di pedtuputulen su salin; sa manga gay a di masulud, ipangeni nu widget i i-tap para basaen.',
             'Sa app a Shortcuts, mabaluy nu su ayat nu gay a wallpaper nu uman mapita; pedtuduan kanu nu app sa manga hakbang. Sekanu i mamili kanu lanu nu wallpaper: langit a tumundug sa waktu na sambayang, litrato nu, font, andu pagidu.',
             'Mapakagaga nu sukatin su darpa na orasan sa lock screen nu, ka di matakpan na orasan su ayat andu su pagidu.',
@@ -2149,6 +2302,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         ctaEtiketi: 'Bue Ɛnnɛ Aaya',
         detaylar: [
             'Mo na mopaw mpɛn dodow a aaya no sesa: da biara pɛnkoro, asɔre bere biara, anaa nnɔnhwerew kakra biara.',
+            'Na wunim eyi? Aaya · Nimdeɛ · Mmienu no nyinaa · Ɛdi adane',
             'Wɔntwitwa nkyerɛaseɛ no da; nna a ɛmfata no, wijet no ka sɛ mia so na kenkan.',
             'Wobɛtumi de Shortcuts app no ayɛ Ɛnnɛ Aaya wo skrin mfoni anɔpa biara; app no kyerɛ wo anammɔn no. Wo ara na wopaw skrin mfoni no nsusuwii: soro a ɛdi mpaebɔ bere akyi, wo ankasa wo mfoni, nkyerɛwee su ne ahoɔfɛ.',
             'Wobɛtumi asusuw dɔnhwerew no beae wɔ wo skrin a wato mu so, sɛnea ɛbɛyɛ a Aaya no ne ahoɔfɛ no renkɔ dɔnhwerew no ase.',
@@ -2162,6 +2316,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         ctaEtiketi: 'Ablihi ang bersikulo sa adlaw',
         detaylar: [
             'Kamo ang mopili kung unsa ka subsob mausab ang bersikulo: kausa sa usa ka adlaw, matag oras sa pag-ampo, o matag pipila ka oras.',
+            'Nahibalo ba ka niini? Bersikulo · Kahibalo · Pareho · Puli-puli',
             'Ang hubad dili gayod putlon; sa mga adlaw nga dili kini mohaom, hangyoon kamo sa widget nga i-tap aron basahon.',
             'Pinaagi sa Shortcuts app mahimo ninyong wallpaper ang bersikulo sa adlaw matag buntag; giyahan kamo sa app sa mga lakang. Kamo ang mopili sa dagway sa wallpaper: langit nga mosunod sa oras sa pag-ampo, inyong kaugalingong litrato, font, ug dayandayan.',
             'Mahimo ninyong sukdon kon asa ang orasan sa lock screen aron dili matabonan sa orasan ang bersikulo ug dayandayan.',
@@ -2175,6 +2330,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         ctaEtiketi: 'ߓߌ߬ ߊߦߊ ߘߊߦߟߍ߬',
         detaylar: [
             'ߊߟߎ߫ ߟߋ߬ ߦߋ߫ ߊߦߊ ߡߊߦߟߍ߬ߡߊ߲ ߛߌ߬ߢߊ ߛߎߥߊ߲ߘߌ߫ ߟߊ߫: ߛߌ߬ߢߊ߬ ߞߋߟߋ߲߫ ߟߏ߲ ߞߏߣߐ߫، ߛߊߟߌ߫ ߥߊ߯ߕߌ ߓߍ߯، ߥߟߊ߫ ߕߎ߬ߡߊ߬ߙߋ߲߫ ߘߊߡߊߘߐ߫ ߓߍ߯.',
+            'ߌ ߕߘߍ߬ ߣߌ߲߬ ߟߐ߲߫ ߓߊ߬؟ ߊߦߊ · ߟߐ߲ߠߌ߲ · ߎ߯ ߝߌ߬ߟߊ · ߢߐ߲߮ ߞߐ߫',
             'ߓߊߦߍߟߍߡߊ߲ߠߌ ߕߍ߫ ߕߌߜߍ ߊߓߊߘߊ; ߟߏ߲ ߡߌ߲ߠߎ ߊ߬ ߕߍ߫ ߛߋ߫߸ Widget ߓߍ߫ ߊ߬ ߢߌߣߌ ߊߟߎ߫ ߝߍ߬ ߞߊ߬ ߊ߬ ߘߌߜߌ ߞߊ߬ ߊ߬ ߞߊߟߊ߲.',
             'ߣߌ߫ Shortcuts ߔߏߙߏߜߊߙߊߡߎ ߦߋ߫߸ ߊߟߎ߫ ߓߍ߫ ߛߋ߫ ߞߊ߬ ߓߌ߬ ߊߦߊ ߞߍ߫ ߊߟߎ߫ ߟߊ߫ ߞߐߜߐߖߊ ߦߋ߫ ߛߐߜߐߡߊ ߏ߬ ߛߐߜߐߡߊ; ߔߏߙߏߜߊߙߊߡߎ ߓߍ߫ ߕߊߓߟߏ ߟߎ߬ ߦߌ߬ߘߊ߬ ߊߟߎ߫ ߟߊ߫. ߊߟߎ߫ ߖߍ߫ ߟߋ߬ ߓߍ߫ ߞߐߜߐߖߊ ߢߍߘߊ ߛߎߥߊ߲ߘߌ߫: ߛߊ߲ ߡߍ߲ ߦߋ߫ ߛߊߟߌ ߕߎߡߊ ߟߎ߬ ߣߐ߬ߣߐ߬߸ ߊߟߎ߫ ߖߘߍ߬ ߟߊ߫ ߖߊ߭߸ ߛߓߍߟߌ ߛߎ߮ ߣߌ߫ ߡߊߛߊ߬ߟߊ߬ߟߌ.',
             'ߊߟߎ߫ ߘߌ߫ ߛߋ߫ ߘߊߕߎߜߎ ߢߍ߫ ߕߎߡߊߟߊ߲ ߦߙߐ ߛߎߡߊ߫ ߟߊ߫߸ ߛߴߊߦߊ ߣߌ߫ ߡߊߛߊ߬ߟߊ߬ߟߌ ߞߊߣߊ߬ ߕߊ߯ ߕߎߡߊߟߊ߲ ߘߎ߰ߞߘߐ߫.',

@@ -29,6 +29,15 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     iosNot:
       'Widgetiin ofumaan jijjiirama. Suuraan duubaa guyyaa keessa akka jijjiiramuuf, Shortcuts keessatti sa’aatii barbaaddanitti hojii ofumaan hojjetaman biroo dabaluu dandeessu.',
   },
+  bilgi: {
+    baslik: 'Kana beektuu?',
+    neDemek: '“{soz}” jechuun maal jechuudha?',
+    cevap: 'Deebii ilaali',
+    ayet: 'Aayata',
+    bilgi: 'Beekumsa',
+    ikisi: 'Lachuu',
+    sirayla: 'Dabareen',
+  },
   ayar: {
     widgetEkleyin: 'Fuula jalqabaa keessanitti wiijetii dabalaa',
     widgetEkleyinAciklama: 'Fuula jalqabaa irratti bakka duwwaa dheeressaa tuqaa, Wiijetii, Namaz Akışı, Aayata guyyaa',
@@ -115,8 +124,7 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     yenilenir: 'Ofumaan haaromsa',
     birKezKurulur: 'Yeroo tokko qofa itti qindeessita',
     digerleri: 'Wiijetii fi kanneen biroo',
-    widgetGorunur: "Appii osoo hin banin mul'achuu",
-    siklikBaslik: 'Aayanni yeroo hammamitti jijjiiramu',
+    siklikBaslik: 'Yeroo hammamitti jijjiiramu',
     saatBasi: "Sa'aatii hundatti",
     arayla: '{sure}',
     siradaki: 'Itti aanu: {an}',
