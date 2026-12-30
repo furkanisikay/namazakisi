@@ -242,8 +242,8 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
     {
         id: 'namaz-rehberi',
         platformlar: ['android', 'ios'],
-        surum: '0.86.0',
-        tarih: '2026-12-26',
+        surum: '0.95.0',
+        tarih: '2026-12-30',
         baslik: 'Namazınızı niyetten selama adım adım izleyin',
         aciklama:
             'Namaz rehberi kılacağınız namazla açılır: kaç rekât, nerede ne okunur, nasıl okunur, anlamı ne. Her hareketi üç boyutlu figür gösterir.',
@@ -257,7 +257,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
         detaylar: [
             'Tek başına mı, imamla mı kılıyorsunuz, cemaate geç mi yetiştiniz? Resimden seçin; geç yetişen kendi başına kaç rekât kılacağını hemen görür',
             'Namazda yanıldıysanız “Yanıldım”a dokunun: o anda olabilecek yanılmalar en üstte çıkar',
-            'Tesbihatın küçüğü ve büyüğü var. Vakti kıldığınızı işaretleyince ana ekrandaki bağlantı tesbihatı açar',
+            'Tesbihatta figür 33’lük zikirleri tesbihle sayar; dilerseniz parmakla sayana geçin. Vakti kıldığınızı işaretleyince ana ekrandaki bağlantı tesbihatı açar',
             'Oynatınca Fâtiha ve sûreleri hafız, duaları yapay ses okur; ses tek dokunuşla kapanır. Dilerseniz yalnız kulaklığınızdan gelir',
             'Bakışın, ellerin ve ayakların yönünü gösteren işaretleri açıp kapatabilirsiniz',
         ],
@@ -440,8 +440,8 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
     {
         id: 'gunun-ayeti-android',
         platformlar: ['android'],
-        surum: '0.95.0',
-        tarih: '2026-12-29',
+        surum: '0.96.0',
+        tarih: '2026-12-30',
         baslik: 'Günün ayeti ana ekranınızda',
         aciklama:
             'Her gün imsakta değişen bir ayeti ve mealini ana ekranınıza widget olarak ekleyebilir, isterseniz kilit ekranınızın duvar kâğıdı yapabilirsiniz.',
@@ -1545,8 +1545,8 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
         id: 'gunun-ayeti-ios',
         platformlar: ['ios'],
         yetenek: 'iosWidget',
-        surum: '0.95.0',
-        tarih: '2026-12-29',
+        surum: '0.96.0',
+        tarih: '2026-12-30',
         baslik: 'Günün ayeti ana ekranınızda',
         aciklama:
             'Her gün imsakta değişen bir ayeti ve mealini ana ekranınıza ve kilit ekranınıza widget olarak ekleyebilirsiniz.',

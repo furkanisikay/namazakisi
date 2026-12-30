@@ -4,7 +4,7 @@
 
 <!-- OTOMATIK bölgeler (OTOMATIK:BASLA … OTOMATIK:BITIR) scripts/belgeleri-guncelle.js ile kaynaktan üretilir; elle düzenlemeyin. -->
 <!-- OTOMATIK:BASLA rozetler -->
-![Sürüm](https://img.shields.io/badge/s%C3%BCr%C3%BCm-0.93.0-2e7d32.svg) ![Lisans](https://img.shields.io/badge/license-GPLv3-blue.svg) ![Platform](https://img.shields.io/badge/platform-Android%20%7C%20iOS%20%7C%20Wear%20OS%20%7C%20watchOS-lightgrey.svg) ![Çevrimdışı](https://img.shields.io/badge/mode-Offline%20First-green.svg)
+![Sürüm](https://img.shields.io/badge/s%C3%BCr%C3%BCm-0.95.0-2e7d32.svg) ![Lisans](https://img.shields.io/badge/license-GPLv3-blue.svg) ![Platform](https://img.shields.io/badge/platform-Android%20%7C%20iOS%20%7C%20Wear%20OS%20%7C%20watchOS-lightgrey.svg) ![Çevrimdışı](https://img.shields.io/badge/mode-Offline%20First-green.svg)
 <!-- OTOMATIK:BITIR rozetler -->
 
 Namaz Akışı, internet bağlantısına ihtiyaç duymadan namaz vakitlerini takip etmenizi, kaza namazlarınızı kaydetmenizi ve ibadet istikrarınızı korumanızı sağlayan modern, açık kaynaklı bir mobil uygulamadır.
@@ -17,7 +17,7 @@ Namaz Akışı, internet bağlantısına ihtiyaç duymadan namaz vakitlerini tak
   <a href="https://apps.apple.com/tr/app/id6813061360"><img alt="App Store'dan indirin" height="40" src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/tr-tr"></a>
 </p>
 
-Kaynak koddaki sürüm: **0.93.0** · Mağazada: Google Play: **0.73.0** · App Store: **0.73.0**
+Kaynak koddaki sürüm: **0.95.0** · Mağazada: Google Play: **0.73.0** · App Store: **0.73.0**
 <!-- OTOMATIK:BITIR magaza -->
 
 ## 📸 Ekran Görüntüleri
@@ -81,11 +81,31 @@ Kaynak koddaki sürüm: **0.93.0** · Mağazada: Google Play: **0.73.0** · App 
 <summary><b>Android — tüm ekranlar (açık tema)</b></summary>
 
 <p>
-  <img src="docs/ekran-goruntuleri/uygulama/android-acik/90-rehber-ana-ekran.webp" width="160" alt="Rehber ana ekran" title="Rehber ana ekran">
-  <img src="docs/ekran-goruntuleri/uygulama/android-acik/91-rehber-acilis.webp" width="160" alt="Rehber acilis" title="Rehber acilis">
-  <img src="docs/ekran-goruntuleri/uygulama/android-acik/92-rehber-secde.webp" width="160" alt="Rehber secde" title="Rehber secde">
-  <img src="docs/ekran-goruntuleri/uygulama/android-acik/93-rehber-kadin.webp" width="160" alt="Rehber kadin" title="Rehber kadin">
-  <img src="docs/ekran-goruntuleri/uygulama/android-acik/94-rehber-namazlar.webp" width="160" alt="Rehber namazlar" title="Rehber namazlar">
+  <img src="docs/ekran-goruntuleri/uygulama/android-acik/13-bildirim-ayarlari.webp" width="160" alt="Bildirim ayarları" title="Bildirim ayarları">
+  <img src="docs/ekran-goruntuleri/uygulama/android-acik/13-yoklama.webp" width="160" alt="Yoklama" title="Yoklama">
+  <img src="docs/ekran-goruntuleri/uygulama/android-acik/14-cuma.webp" width="160" alt="Cuma" title="Cuma">
+  <img src="docs/ekran-goruntuleri/uygulama/android-acik/15-yatis.webp" width="160" alt="Yatış" title="Yatış">
+  <img src="docs/ekran-goruntuleri/uygulama/android-acik/16-camiye-git.webp" width="160" alt="Camiye git" title="Camiye git">
+  <img src="docs/ekran-goruntuleri/uygulama/android-acik/17-bileklik-rehberi.webp" width="160" alt="Bileklik rehberi" title="Bileklik rehberi">
+  <img src="docs/ekran-goruntuleri/uygulama/android-acik/28-kaza-hedef.webp" width="160" alt="Kaza hedef" title="Kaza hedef">
+  <img src="docs/ekran-goruntuleri/uygulama/android-acik/28-kaza.webp" width="160" alt="Kaza" title="Kaza">
+  <img src="docs/ekran-goruntuleri/uygulama/android-acik/29-kaza-her-farzla.webp" width="160" alt="Kaza her farzla" title="Kaza her farzla">
+  <img src="docs/ekran-goruntuleri/uygulama/android-acik/38-kocbayram-acik.webp" width="160" alt="Kocbayram acik" title="Kocbayram acik">
+  <img src="docs/ekran-goruntuleri/uygulama/android-acik/38-kocbayram-kapali.webp" width="160" alt="Kocbayram kapali" title="Kocbayram kapali">
+  <img src="docs/ekran-goruntuleri/uygulama/android-acik/38-kocbayram-kuruldu.webp" width="160" alt="Kocbayram kuruldu" title="Kocbayram kuruldu">
+  <img src="docs/ekran-goruntuleri/uygulama/android-acik/38-kocbayram-pencere.webp" width="160" alt="Kocbayram pencere" title="Kocbayram pencere">
+  <img src="docs/ekran-goruntuleri/uygulama/android-acik/38-kocgun-acik.webp" width="160" alt="Kocgun acik" title="Kocgun acik">
+  <img src="docs/ekran-goruntuleri/uygulama/android-acik/38-kocgun-kapali.webp" width="160" alt="Kocgun kapali" title="Kocgun kapali">
+  <img src="docs/ekran-goruntuleri/uygulama/android-acik/38-kocgun-kuruldu.webp" width="160" alt="Kocgun kuruldu" title="Kocgun kuruldu">
+  <img src="docs/ekran-goruntuleri/uygulama/android-acik/38-kocgun-pencere.webp" width="160" alt="Kocgun pencere" title="Kocgun pencere">
+  <img src="docs/ekran-goruntuleri/uygulama/android-acik/38-kocyatsi-acik.webp" width="160" alt="Kocyatsi acik" title="Kocyatsi acik">
+  <img src="docs/ekran-goruntuleri/uygulama/android-acik/38-kocyatsi-kapali.webp" width="160" alt="Kocyatsi kapali" title="Kocyatsi kapali">
+  <img src="docs/ekran-goruntuleri/uygulama/android-acik/38-kocyatsi-kuruldu.webp" width="160" alt="Kocyatsi kuruldu" title="Kocyatsi kuruldu">
+  <img src="docs/ekran-goruntuleri/uygulama/android-acik/38-kocyatsi-pencere.webp" width="160" alt="Kocyatsi pencere" title="Kocyatsi pencere">
+  <img src="docs/ekran-goruntuleri/uygulama/android-acik/38-kocyoklama-acik.webp" width="160" alt="Kocyoklama acik" title="Kocyoklama acik">
+  <img src="docs/ekran-goruntuleri/uygulama/android-acik/38-kocyoklama-kapali.webp" width="160" alt="Kocyoklama kapali" title="Kocyoklama kapali">
+  <img src="docs/ekran-goruntuleri/uygulama/android-acik/38-kocyoklama-kildim-sonra.webp" width="160" alt="Kocyoklama kıldım sonra" title="Kocyoklama kıldım sonra">
+  <img src="docs/ekran-goruntuleri/uygulama/android-acik/38-kocyoklama-kildim.webp" width="160" alt="Kocyoklama kıldım" title="Kocyoklama kıldım">
 </p>
 
 </details>
@@ -94,11 +114,31 @@ Kaynak koddaki sürüm: **0.93.0** · Mağazada: Google Play: **0.73.0** · App 
 <summary><b>Android — koyu tema</b></summary>
 
 <p>
-  <img src="docs/ekran-goruntuleri/uygulama/android-koyu/90-rehber-ana-ekran.webp" width="160" alt="Rehber ana ekran" title="Rehber ana ekran">
-  <img src="docs/ekran-goruntuleri/uygulama/android-koyu/91-rehber-acilis.webp" width="160" alt="Rehber acilis" title="Rehber acilis">
-  <img src="docs/ekran-goruntuleri/uygulama/android-koyu/92-rehber-secde.webp" width="160" alt="Rehber secde" title="Rehber secde">
-  <img src="docs/ekran-goruntuleri/uygulama/android-koyu/93-rehber-kadin.webp" width="160" alt="Rehber kadin" title="Rehber kadin">
-  <img src="docs/ekran-goruntuleri/uygulama/android-koyu/94-rehber-namazlar.webp" width="160" alt="Rehber namazlar" title="Rehber namazlar">
+  <img src="docs/ekran-goruntuleri/uygulama/android-koyu/13-bildirim-ayarlari.webp" width="160" alt="Bildirim ayarları" title="Bildirim ayarları">
+  <img src="docs/ekran-goruntuleri/uygulama/android-koyu/13-yoklama.webp" width="160" alt="Yoklama" title="Yoklama">
+  <img src="docs/ekran-goruntuleri/uygulama/android-koyu/14-cuma.webp" width="160" alt="Cuma" title="Cuma">
+  <img src="docs/ekran-goruntuleri/uygulama/android-koyu/15-yatis.webp" width="160" alt="Yatış" title="Yatış">
+  <img src="docs/ekran-goruntuleri/uygulama/android-koyu/16-camiye-git.webp" width="160" alt="Camiye git" title="Camiye git">
+  <img src="docs/ekran-goruntuleri/uygulama/android-koyu/17-bileklik-rehberi.webp" width="160" alt="Bileklik rehberi" title="Bileklik rehberi">
+  <img src="docs/ekran-goruntuleri/uygulama/android-koyu/28-kaza-hedef.webp" width="160" alt="Kaza hedef" title="Kaza hedef">
+  <img src="docs/ekran-goruntuleri/uygulama/android-koyu/28-kaza.webp" width="160" alt="Kaza" title="Kaza">
+  <img src="docs/ekran-goruntuleri/uygulama/android-koyu/29-kaza-her-farzla.webp" width="160" alt="Kaza her farzla" title="Kaza her farzla">
+  <img src="docs/ekran-goruntuleri/uygulama/android-koyu/38-kocbayram-acik.webp" width="160" alt="Kocbayram acik" title="Kocbayram acik">
+  <img src="docs/ekran-goruntuleri/uygulama/android-koyu/38-kocbayram-kapali.webp" width="160" alt="Kocbayram kapali" title="Kocbayram kapali">
+  <img src="docs/ekran-goruntuleri/uygulama/android-koyu/38-kocbayram-kuruldu.webp" width="160" alt="Kocbayram kuruldu" title="Kocbayram kuruldu">
+  <img src="docs/ekran-goruntuleri/uygulama/android-koyu/38-kocbayram-pencere.webp" width="160" alt="Kocbayram pencere" title="Kocbayram pencere">
+  <img src="docs/ekran-goruntuleri/uygulama/android-koyu/38-kocgun-acik.webp" width="160" alt="Kocgun acik" title="Kocgun acik">
+  <img src="docs/ekran-goruntuleri/uygulama/android-koyu/38-kocgun-kapali.webp" width="160" alt="Kocgun kapali" title="Kocgun kapali">
+  <img src="docs/ekran-goruntuleri/uygulama/android-koyu/38-kocgun-kuruldu.webp" width="160" alt="Kocgun kuruldu" title="Kocgun kuruldu">
+  <img src="docs/ekran-goruntuleri/uygulama/android-koyu/38-kocgun-pencere.webp" width="160" alt="Kocgun pencere" title="Kocgun pencere">
+  <img src="docs/ekran-goruntuleri/uygulama/android-koyu/38-kocyatsi-acik.webp" width="160" alt="Kocyatsi acik" title="Kocyatsi acik">
+  <img src="docs/ekran-goruntuleri/uygulama/android-koyu/38-kocyatsi-kapali.webp" width="160" alt="Kocyatsi kapali" title="Kocyatsi kapali">
+  <img src="docs/ekran-goruntuleri/uygulama/android-koyu/38-kocyatsi-kuruldu.webp" width="160" alt="Kocyatsi kuruldu" title="Kocyatsi kuruldu">
+  <img src="docs/ekran-goruntuleri/uygulama/android-koyu/38-kocyatsi-pencere.webp" width="160" alt="Kocyatsi pencere" title="Kocyatsi pencere">
+  <img src="docs/ekran-goruntuleri/uygulama/android-koyu/38-kocyoklama-acik.webp" width="160" alt="Kocyoklama acik" title="Kocyoklama acik">
+  <img src="docs/ekran-goruntuleri/uygulama/android-koyu/38-kocyoklama-kapali.webp" width="160" alt="Kocyoklama kapali" title="Kocyoklama kapali">
+  <img src="docs/ekran-goruntuleri/uygulama/android-koyu/38-kocyoklama-kildim-sonra.webp" width="160" alt="Kocyoklama kıldım sonra" title="Kocyoklama kıldım sonra">
+  <img src="docs/ekran-goruntuleri/uygulama/android-koyu/38-kocyoklama-kildim.webp" width="160" alt="Kocyoklama kıldım" title="Kocyoklama kıldım">
 </p>
 
 </details>
@@ -203,6 +243,7 @@ Kaynak koddaki sürüm: **0.93.0** · Mağazada: Google Play: **0.73.0** · App 
   <img src="docs/ekran-goruntuleri/uygulama/iphone-acik/19-kabul-once.webp" width="160" alt="Kabul once" title="Kabul once">
   <img src="docs/ekran-goruntuleri/uygulama/iphone-acik/19-kabul-sonra.webp" width="160" alt="Kabul sonra" title="Kabul sonra">
   <img src="docs/ekran-goruntuleri/uygulama/iphone-acik/19-kabul-yerlesti.webp" width="160" alt="Kabul yerlesti" title="Kabul yerlesti">
+  <img src="docs/ekran-goruntuleri/uygulama/iphone-acik/19-kaza-hedef.webp" width="160" alt="Kaza hedef" title="Kaza hedef">
   <img src="docs/ekran-goruntuleri/uygulama/iphone-acik/19-kaza.webp" width="160" alt="Kaza" title="Kaza">
   <img src="docs/ekran-goruntuleri/uygulama/iphone-acik/20-kaza-her-farzla.webp" width="160" alt="Kaza her farzla" title="Kaza her farzla">
   <img src="docs/ekran-goruntuleri/uygulama/iphone-acik/21-neler-yeni.webp" width="160" alt="Neler yeni" title="Neler yeni">
@@ -210,7 +251,29 @@ Kaynak koddaki sürüm: **0.93.0** · Mağazada: Google Play: **0.73.0** · App 
   <img src="docs/ekran-goruntuleri/uygulama/iphone-acik/23-namazda-sessiz.webp" width="160" alt="Namazda sessiz" title="Namazda sessiz">
   <img src="docs/ekran-goruntuleri/uygulama/iphone-acik/24-namazda-sessiz-camiler.webp" width="160" alt="Namazda sessiz camiler" title="Namazda sessiz camiler">
   <img src="docs/ekran-goruntuleri/uygulama/iphone-acik/25-namazda-sessiz-vakit.webp" width="160" alt="Namazda sessiz vakit" title="Namazda sessiz vakit">
+  <img src="docs/ekran-goruntuleri/uygulama/iphone-acik/36-sabah-kapali.webp" width="160" alt="Sabah kapali" title="Sabah kapali">
+  <img src="docs/ekran-goruntuleri/uygulama/iphone-acik/36-sahur-bildirimi.webp" width="160" alt="Sahur bildirimi" title="Sahur bildirimi">
+  <img src="docs/ekran-goruntuleri/uygulama/iphone-acik/36-teheccud-rehberi.webp" width="160" alt="Teheccüd rehberi" title="Teheccüd rehberi">
+  <img src="docs/ekran-goruntuleri/uygulama/iphone-acik/37-sehir-bildirimi.webp" width="160" alt="Sehir bildirimi" title="Sehir bildirimi">
+  <img src="docs/ekran-goruntuleri/uygulama/iphone-acik/37-sehir-seridi.webp" width="160" alt="Sehir şeridi" title="Sehir şeridi">
+  <img src="docs/ekran-goruntuleri/uygulama/iphone-acik/38-koc-bayram-pencere.webp" width="160" alt="Koc bayram pencere" title="Koc bayram pencere">
+  <img src="docs/ekran-goruntuleri/uygulama/iphone-acik/38-koc-bayram-serit.webp" width="160" alt="Koc bayram serit" title="Koc bayram serit">
+  <img src="docs/ekran-goruntuleri/uygulama/iphone-acik/38-koc-gun-pencere.webp" width="160" alt="Koc gün pencere" title="Koc gün pencere">
+  <img src="docs/ekran-goruntuleri/uygulama/iphone-acik/38-koc-gun-serit.webp" width="160" alt="Koc gün serit" title="Koc gün serit">
+  <img src="docs/ekran-goruntuleri/uygulama/iphone-acik/38-koc-kutu.webp" width="160" alt="Koc kutu" title="Koc kutu">
+  <img src="docs/ekran-goruntuleri/uygulama/iphone-acik/38-koc-sabah-pencere.webp" width="160" alt="Koc sabah pencere" title="Koc sabah pencere">
+  <img src="docs/ekran-goruntuleri/uygulama/iphone-acik/38-koc-sabah-serit.webp" width="160" alt="Koc sabah serit" title="Koc sabah serit">
+  <img src="docs/ekran-goruntuleri/uygulama/iphone-acik/38-koc-sesli-serit.webp" width="160" alt="Koc sesli serit" title="Koc sesli serit">
+  <img src="docs/ekran-goruntuleri/uygulama/iphone-acik/38-koc-yatsi-pencere.webp" width="160" alt="Koc yatsi pencere" title="Koc yatsi pencere">
+  <img src="docs/ekran-goruntuleri/uygulama/iphone-acik/38-koc-yatsi-serit.webp" width="160" alt="Koc yatsi serit" title="Koc yatsi serit">
+  <img src="docs/ekran-goruntuleri/uygulama/iphone-acik/38-koc-yoklama-serit.webp" width="160" alt="Koc yoklama serit" title="Koc yoklama serit">
   <img src="docs/ekran-goruntuleri/uygulama/iphone-acik/44-adim-detay-tekrar-acik.webp" width="160" alt="Adım detay tekrar acik" title="Adım detay tekrar acik">
+  <img src="docs/ekran-goruntuleri/uygulama/iphone-acik/60-bildirim-kilit.webp" width="160" alt="Bildirim kilit" title="Bildirim kilit">
+  <img src="docs/ekran-goruntuleri/uygulama/iphone-acik/61-bildirim-acik.webp" width="160" alt="Bildirim acik" title="Bildirim acik">
+  <img src="docs/ekran-goruntuleri/uygulama/iphone-acik/62-bildirim-kildim.webp" width="160" alt="Bildirim kıldım" title="Bildirim kıldım">
+  <img src="docs/ekran-goruntuleri/uygulama/iphone-acik/71-dunya-buyuk-orta.webp" width="160" alt="Dunya buyuk orta" title="Dunya buyuk orta">
+  <img src="docs/ekran-goruntuleri/uygulama/iphone-acik/72-dunya-kucuk.webp" width="160" alt="Dunya kucuk" title="Dunya kucuk">
+  <img src="docs/ekran-goruntuleri/uygulama/iphone-acik/74-dunya-kildim.webp" width="160" alt="Dunya kıldım" title="Dunya kıldım">
 </p>
 
 </details>
@@ -320,14 +383,14 @@ Bu proje, ticari bir kaygı güdülmeden, **"Sadaka-i Cariye"** niyetiyle geliş
 ### 🆕 Son Eklenenler
 
 <!-- OTOMATIK:BASLA yenilikler -->
+- **Vakit kaçınca size göre bir yol önerir** — İşaretlerinize bakar, işinize yarayacak bir özellik varsa haftada en çok bir kez önerir. <sub>Android · iOS · 0.94.0</sub>
 - **Vakit dünyayı dolaşıp size geliyor** — Telefonunuzun ana ekranına ekleyebileceğiniz yeni kutuda, vaktin dünyada nereye ulaştığını ve size ne kadar kaldığını görürsünüz. <sub>Android · iOS · 0.93.0</sub>
-- **Vakit kaçınca size göre bir yol önerir** — Hangi vaktin neden kaçtığına bakar, işinize yarayacak bir özellik varsa haftada en çok bir kez önerir. <sub>Android · iOS · 0.92.0</sub>
 - **Yolda, sahurda ve kıblede yanınızda** — Başka şehirde vaktin ne kadar değiştiğini söyler, sahurda teheccüdü hatırlatır, kıbleye baktığınızda bekler. <sub>Android · iOS · 0.88.0</sub>
 - **İşaretlemeyi unuttuğunuz vakit serinizi bozmaz** — Kıldığınız ama işaretlemediğiniz vakti ertesi gün öğle girene kadar işaretleyebilirsiniz. Seriniz o zamana kadar bekler. <sub>Android · iOS · 0.82.0</sub>
 - **Bildirimleriniz vaktin gökyüzüyle geliyor** — Bildirimin yanında o vaktin gökyüzü durur. Basılı tutunca kart açılır, asıl haber büyük yazılır. <sub>iOS · 0.87.0</sub>
 - **Bildirimleriniz vaktin gökyüzüyle geliyor** — Her bildirimde vaktin adı ve kalan süre büyük yazılır, yanında o vaktin gökyüzü durur. Ne olduğunu okumadan anlarsınız. <sub>Android · 0.84.0</sub>
 - **Bayram namazı, teravih ve teşrik tekbiri vaktinde karşınızda** — Günü gelince ana ekranda görünürler. Dokununca nasıl kılındığını ya da ne söylendiğini görürsünüz. <sub>Android · iOS · 0.82.0</sub>
-- **Namazınızı niyetten selama adım adım izleyin** — Namaz rehberi kılacağınız namazla açılır: kaç rekât, nerede ne okunur, nasıl okunur, anlamı ne. Her hareketi üç boyutlu figür gösterir. <sub>Android · iOS · 0.86.0</sub>
+- **Namazınızı niyetten selama adım adım izleyin** — Namaz rehberi kılacağınız namazla açılır: kaç rekât, nerede ne okunur, nasıl okunur, anlamı ne. Her hareketi üç boyutlu figür gösterir. <sub>Android · iOS · 0.95.0</sub>
 
 <details>
 <summary>Diğer 48 özellik</summary>
