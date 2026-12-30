@@ -12,7 +12,9 @@ CIKIS=kareler-ozellik; mkdir -p "$CIKIS"
 KOK=$PWD; IS=/tmp/acilis; rm -rf "$IS"; mkdir -p "$IS"
 TUR=${TUR:-3}; ACILIS=${ACILIS:-7}
 
-(cd android && chmod +x gradlew && ./gradlew assembleRelease -PreactNativeArchitectures=x86_64 --no-daemon -q)
+# Release derlemesi depodaki 512 MB metaspace'e sigmaz ve Gradle hata vermeden asilir (yayin hatti da 1 GB verir).
+(cd android && chmod +x gradlew && timeout 45m ./gradlew assembleRelease -PreactNativeArchitectures=x86_64 --no-daemon -q \
+  "-Dorg.gradle.jvmargs=-Xmx4g -XX:MaxMetaspaceSize=1g" -Dkotlin.daemon.jvmargs=-Xmx2g)
 APK=$(find android/app/build/outputs/apk/release -name '*.apk' | head -1)
 ARAC=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
 
