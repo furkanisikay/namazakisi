@@ -84,7 +84,7 @@
     "version": "0.94.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
-    "userInterfaceStyle": "light",
+    "userInterfaceStyle": "automatic",
     "scheme": "namazakisi",
     "ios": {
       "supportsTablet": true,
