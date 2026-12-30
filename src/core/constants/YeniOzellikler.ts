@@ -388,7 +388,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
     {
         id: 'gunun-ayeti-android',
         platformlar: ['android'],
-        surum: '0.97.0',
+        surum: '0.98.0',
         tarih: '2026-12-30',
         baslik: 'Günün ayeti ana ekranınızda',
         aciklama:
@@ -413,7 +413,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
         id: 'gunun-ayeti-ios',
         platformlar: ['ios'],
         yetenek: 'iosWidget',
-        surum: '0.97.0',
+        surum: '0.98.0',
         tarih: '2026-12-30',
         baslik: 'Günün ayeti ana ekranınızda',
         aciklama:
