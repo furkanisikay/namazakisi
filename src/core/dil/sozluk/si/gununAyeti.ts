@@ -123,7 +123,6 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     yenilenir: 'ස්වයංක්‍රීයව වෙනස් වන්න',
     birKezKurulur: 'Shortcuts විවෘත කරන්න',
     digerleri: 'විජට් · කොතැනද',
-    widgetGorunur: 'දවසේ ආයතය',
     siklikBaslik: 'වෙනස් වන වාර ගණන',
     saatBasi: '1 පැය',
     arayla: '{sure}',

@@ -125,7 +125,6 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     yenilenir: 'Si aggiorna automaticamente',
     birKezKurulur: 'Si configura una sola volta',
     digerleri: 'Widget e altro',
-    widgetGorunur: "Visibile senza aprire l'app",
     siklikBaslik: 'Ogni quanto cambia',
     saatBasi: 'Ogni ora',
     arayla: 'Ogni {sure}',

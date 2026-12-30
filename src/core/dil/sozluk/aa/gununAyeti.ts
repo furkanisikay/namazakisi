@@ -123,7 +123,6 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     yenilenir: 'Isih isi korisa',
     birKezKurulur: 'Shortcuts faka',
     digerleri: 'Widget · Arac',
-    widgetGorunur: 'Ayroh aayat',
     siklikBaslik: 'Makina adda korisa',
     saatBasi: '1 saaqat',
     arayla: '{sure}',

@@ -123,7 +123,6 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     yenilenir: 'Hujisasisha yenyewe',
     birKezKurulur: 'Huwekwa mara moja tu',
     digerleri: 'Widgeti na zaidi',
-    widgetGorunur: 'Inaonekana bila kufungua programu',
     siklikBaslik: 'Ibadilike mara ngapi',
     saatBasi: 'Kila saa',
     arayla: '{sure}',

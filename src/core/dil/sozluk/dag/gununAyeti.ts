@@ -124,7 +124,6 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     yenilenir: 'Di maŋmaŋa taɣima',
     birKezKurulur: 'Yoomi ya Shortcuts',
     digerleri: 'Widget · Luɣili',
-    widgetGorunur: 'Dabsili aaya',
     siklikBaslik: 'Saha shɛli di ni yɛn taɣira',
     saatBasi: 'hawa 1',
     arayla: '{sure}',

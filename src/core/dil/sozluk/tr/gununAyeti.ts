@@ -140,7 +140,6 @@ export const gununAyeti = {
     yenilenir: 'Kendiliğinden yenilenir',
     birKezKurulur: 'Kısayollar ile bir kez kurulur',
     digerleri: 'Widget ve diğerleri',
-    widgetGorunur: 'Ayet uygulamayı açmadan görünür',
     siklikBaslik: 'Ne gelsin, ne zaman gelsin',
     saatBasi: 'Saat başı',
     /** `{sure}` = `sure.saat` ("3 saat"). */

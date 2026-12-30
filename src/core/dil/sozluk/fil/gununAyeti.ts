@@ -124,7 +124,6 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     yenilenir: 'Kusang nagre-refresh',
     birKezKurulur: 'Isang beses lang ise-set up',
     digerleri: 'Widget at iba pa',
-    widgetGorunur: 'Nakikita kahit hindi binubuksan ang app',
     siklikBaslik: 'Gaano kadalas magpalit',
     saatBasi: 'Bawat oras',
     arayla: '{sure}',

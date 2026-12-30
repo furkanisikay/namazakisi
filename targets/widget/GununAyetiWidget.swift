@@ -1922,6 +1922,11 @@ private struct AyetGorunumu: View {
                         MealMetni(meal: meal, stil: .footnote)
                         KunyeSatiri(metin: GununAyetiKarari.kunyeSatiri(kayit, metin: metin, arapcaVar: false))
                     }
+                    // Orta uzunlukta ayet "sigmiyor" kartina dusmesin.
+                    VStack(alignment: .leading, spacing: 2) {
+                        MealMetni(meal: meal, stil: .caption2)
+                        KunyeSatiri(metin: GununAyetiKarari.kunyeSatiri(kayit, metin: metin, arapcaVar: false))
+                    }
                 }
             } else {
                 VStack(alignment: .leading, spacing: 6) {

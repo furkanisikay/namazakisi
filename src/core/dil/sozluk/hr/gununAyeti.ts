@@ -124,7 +124,6 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     yenilenir: 'Automatski se osvježava',
     birKezKurulur: 'Postavite ga samo jednom',
     digerleri: 'Widget i više',
-    widgetGorunur: 'Vidljivo bez otvaranja aplikacije',
     siklikBaslik: 'Koliko se često mijenja',
     saatBasi: 'Svaki sat',
     arayla: '{sure}',

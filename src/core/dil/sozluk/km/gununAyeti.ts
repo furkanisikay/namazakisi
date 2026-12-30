@@ -124,7 +124,6 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     yenilenir: 'ប្ដូរដោយស្វ័យប្រវត្តិ',
     birKezKurulur: 'បើក Shortcuts',
     digerleri: 'ធាតុក្រាហ្វិក · ទីកន្លែង',
-    widgetGorunur: 'អាយ៉ាត់ប្រចាំថ្ងៃ',
     siklikBaslik: 'ប្ដូរញឹកញាប់ប៉ុនណា',
     saatBasi: '1 ម៉ោង',
     arayla: '{sure}',

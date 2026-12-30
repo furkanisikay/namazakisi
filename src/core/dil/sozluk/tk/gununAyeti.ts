@@ -128,7 +128,6 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     yenilenir: 'Öz-özünden täzelenýär',
     birKezKurulur: 'Diňe bir gezek sazlanýar',
     digerleri: 'Widget we beýlekiler',
-    widgetGorunur: 'Programmany açmazdan görünýär',
     siklikBaslik: 'Näçe ýygy üýtgesin',
     saatBasi: 'Her sagat',
     arayla: '{sure}',

@@ -124,7 +124,6 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     yenilenir: 'Waylo hoore mum',
     birKezKurulur: 'Udditee Shortcuts',
     digerleri: 'Widget · Honto',
-    widgetGorunur: 'Aaya ñalawma',
     siklikBaslik: 'Hono foti waylaade',
     saatBasi: '1 saa’i',
     arayla: '{sure}',

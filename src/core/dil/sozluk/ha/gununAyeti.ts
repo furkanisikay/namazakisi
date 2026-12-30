@@ -123,7 +123,6 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     yenilenir: 'Yana sabunta kansa ta atomatik',
     birKezKurulur: 'Sau ɗaya kawai ake saitawa',
     digerleri: 'Widget da ƙari',
-    widgetGorunur: 'Ana ganinsa ba tare da buɗe manhaja ba',
     siklikBaslik: 'Sau nawa zai canza',
     saatBasi: 'Kowane awa',
     arayla: '{sure}',

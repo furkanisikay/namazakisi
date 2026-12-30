@@ -124,7 +124,6 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     yenilenir: 'ئاپتوماتىك ئالماشسۇن',
     birKezKurulur: 'تېزلەتمىلەرنى ئېچىڭ',
     digerleri: 'كىچىك قورال · قەيەردە',
-    widgetGorunur: 'كۈننىڭ ئايىتى',
     siklikBaslik: 'قانچە ۋاقىتتا ئالماشسۇن',
     saatBasi: '1 سائەت',
     arayla: '{sure}',

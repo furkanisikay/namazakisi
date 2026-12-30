@@ -123,7 +123,6 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     yenilenir: 'Mavao ho azy',
     birKezKurulur: 'Indray mandeha ihany no mametraka azy',
     digerleri: 'Widget sy ny maro hafa',
-    widgetGorunur: 'Hita nefa tsy manokatra ny fampiharana',
     siklikBaslik: 'Impiry no miova',
     saatBasi: "Isan'ora",
     arayla: '{sure}',

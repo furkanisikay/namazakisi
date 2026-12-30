@@ -347,7 +347,7 @@ export const GununAyetiSayfasi: React.FC = () => {
               testID="gunun-ayeti-widget-ekle"
               ikon="th-large"
               baslik={m.ayar.widgetEkleyin}
-              ozet={sabitlenebilir ? m.ekran.widgetGorunur : android ? m.ayar.widgetEkleyinAciklama : m.ayar.widgetEkleyinAciklamaIos}
+              ozet={sabitlenebilir ? undefined : android ? m.ayar.widgetEkleyinAciklama : m.ayar.widgetEkleyinAciklamaIos}
             />
             {sabitlenebilir ? <WidgetEkleme /> : null}
             {ayet.soru ? null : (

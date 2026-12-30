@@ -122,7 +122,6 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     yenilenir: 'በራሱ ይቀየር',
     birKezKurulur: 'አቋራጮችን ክፈት',
     digerleri: 'ዊጀት · የት',
-    widgetGorunur: 'የዕለቱ አንቀጽ',
     siklikBaslik: 'በየስንት ጊዜው ይቀየር',
     saatBasi: '1 ሰዓት',
     arayla: '{sure}',

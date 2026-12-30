@@ -124,7 +124,6 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     yenilenir: 'Mailay sa kandin',
     birKezKurulur: 'Bukatan su Shortcuts',
     digerleri: 'Widget · Endaw',
-    widgetGorunur: 'Ayat nu gay',
     siklikBaslik: 'Kapila mailay',
     saatBasi: '1 oras',
     arayla: '{sure}',

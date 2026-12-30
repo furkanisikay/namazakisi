@@ -123,7 +123,6 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     yenilenir: 'Аутоматски се освежава',
     birKezKurulur: 'Подешавате га само једном',
     digerleri: 'Виџет и још',
-    widgetGorunur: 'Видљиво без отварања апликације',
     siklikBaslik: 'Колико често се мења',
     saatBasi: 'Сваки сат',
     arayla: '{sure}',

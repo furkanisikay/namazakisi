@@ -124,7 +124,6 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     yenilenir: 'Atnaujinama automatiškai',
     birKezKurulur: 'Nustatoma tik vieną kartą',
     digerleri: 'Valdiklis ir kita',
-    widgetGorunur: 'Matoma neatidarant programėlės',
     siklikBaslik: 'Kaip dažnai keičiasi',
     saatBasi: 'Kas valandą',
     arayla: '{sure}',

@@ -124,7 +124,6 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     yenilenir: 'Bixweber nû dibe',
     birKezKurulur: 'Tenê carekê tê sazkirin',
     digerleri: 'Wîjet û zêdetir',
-    widgetGorunur: 'Bêyî vekirina sepanê xuya dibe',
     siklikBaslik: 'Çiqas caran biguhere',
     saatBasi: 'Her saet',
     arayla: 'Her {sure}an',

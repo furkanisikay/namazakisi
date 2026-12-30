@@ -124,7 +124,6 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     yenilenir: 'തനിയെ പുതുക്കപ്പെടും',
     birKezKurulur: 'ഒരിക്കൽ മാത്രം സജ്ജീകരിച്ചാൽ മതി',
     digerleri: 'വിജറ്റും മറ്റുള്ളവയും',
-    widgetGorunur: 'ആപ്പ് തുറക്കാതെ കാണാം',
     siklikBaslik: 'എത്ര ഇടവിട്ട് മാറണം',
     saatBasi: 'ഓരോ മണിക്കൂറും',
     arayla: '{sure}',

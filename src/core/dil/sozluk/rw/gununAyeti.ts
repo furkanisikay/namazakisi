@@ -123,7 +123,6 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     yenilenir: 'Bihinduke ubwabyo',
     birKezKurulur: 'Gufungura Shortcuts',
     digerleri: 'Widijeti · Aho',
-    widgetGorunur: 'Umurongo w’umunsi',
     siklikBaslik: 'Inshuro bihinduka',
     saatBasi: 'amasaha 1',
     arayla: '{sure}',

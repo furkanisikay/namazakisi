@@ -124,7 +124,6 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     yenilenir: 'Se actualizează automat',
     birKezKurulur: 'Se configurează o singură dată',
     digerleri: 'Widget și altele',
-    widgetGorunur: 'Se vede fără a deschide aplicația',
     siklikBaslik: 'Cât de des se schimbă',
     saatBasi: 'La fiecare oră',
     arayla: 'La fiecare {sure}',

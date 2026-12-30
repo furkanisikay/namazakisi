@@ -123,7 +123,6 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     yenilenir: 'Ekomisami sika yango moko',
     birKezKurulur: 'Otyaka yango kaka mbala moko',
     digerleri: 'Widget mpe makambo mosusu',
-    widgetGorunur: 'Emonani kozanga kofungola application',
     siklikBaslik: 'Mbala boni ebongwanaka',
     saatBasi: 'Ngonga nyonso',
     arayla: '{sure}',

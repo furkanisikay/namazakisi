@@ -124,7 +124,6 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     yenilenir: 'স্বয়ংক্ৰিয়ভাৱে সতেজ হয়',
     birKezKurulur: 'আপুনি কেৱল এবাৰহে ইয়াক ছেট আপ কৰে',
     digerleri: 'উইজেট আৰু অধিক',
-    widgetGorunur: 'এপটো নোখোলাকৈ দৃশ্যমান',
     siklikBaslik: 'কিমান সঘনাই সলনি হ’ব',
     saatBasi: 'প্ৰতি ঘণ্টাত',
     arayla: '{sure}',

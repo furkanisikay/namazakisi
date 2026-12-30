@@ -122,7 +122,6 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     yenilenir: '자동으로 갱신',
     birKezKurulur: '한 번만 설정하면 됩니다',
     digerleri: '위젯 및 기타',
-    widgetGorunur: '앱을 열지 않아도 볼 수 있음',
     siklikBaslik: '바뀌는 빈도',
     saatBasi: '매시간',
     arayla: '{sure}마다',

@@ -127,7 +127,6 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     yenilenir: 'پاڻمرادو بدلجي',
     birKezKurulur: 'Shortcuts کوليو',
     digerleri: 'ويجيٽ · ڪٿي',
-    widgetGorunur: 'ڏينهن جي آيت',
     siklikBaslik: 'ڪيترو جلدي بدلجي',
     saatBasi: '1 ڪلاڪ',
     arayla: '{sure}',

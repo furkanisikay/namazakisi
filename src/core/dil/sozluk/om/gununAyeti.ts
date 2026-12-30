@@ -124,7 +124,6 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     yenilenir: 'Ofumaan haaromsa',
     birKezKurulur: 'Yeroo tokko qofa itti qindeessita',
     digerleri: 'Wiijetii fi kanneen biroo',
-    widgetGorunur: "Appii osoo hin banin mul'achuu",
     siklikBaslik: 'Yeroo hammamitti jijjiiramu',
     saatBasi: "Sa'aatii hundatti",
     arayla: '{sure}',

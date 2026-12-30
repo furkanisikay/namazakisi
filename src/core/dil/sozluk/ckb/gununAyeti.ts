@@ -128,7 +128,6 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     yenilenir: 'بە شێوەیەکی ئۆتۆماتیکی نوێ دەبێتەوە',
     birKezKurulur: 'تەنھا یەک جار ڕێکی دەخەیت',
     digerleri: 'وێجێت و زیاتر',
-    widgetGorunur: 'بینراوە بەبێ کردنەوەی ئەپەکە',
     siklikBaslik: 'چەند جار بگۆڕێت',
     saatBasi: 'ھەموو کاتژمێرێک',
     arayla: 'ھەر {sure}',

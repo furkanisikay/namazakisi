@@ -123,7 +123,6 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     yenilenir: 'Refreshes by itself',
     birKezKurulur: 'You set it up once with Shortcuts',
     digerleri: 'Widget and more',
-    widgetGorunur: 'See the verse without opening the app',
     siklikBaslik: 'What comes and when',
     saatBasi: 'Every hour',
     arayla: 'Every {sure}',

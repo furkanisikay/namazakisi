@@ -123,7 +123,6 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     yenilenir: 'Ekyuke yokka',
     birKezKurulur: 'Ggulawo Shortcuts',
     digerleri: 'Wijeti · Wa',
-    widgetGorunur: 'Aaya y’olwaleero',
     siklikBaslik: 'Kikyuka emirundi emeka',
     saatBasi: 'essaawa 1',
     arayla: '{sure}',

@@ -123,7 +123,6 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     yenilenir: 'Dikemas kini secara automatik',
     birKezKurulur: 'Tetapkan sekali sahaja',
     digerleri: 'Widget dan lain-lain',
-    widgetGorunur: 'Kelihatan tanpa membuka aplikasi',
     siklikBaslik: 'Kekerapan bertukar',
     saatBasi: 'Setiap jam',
     arayla: 'Setiap {sure}',

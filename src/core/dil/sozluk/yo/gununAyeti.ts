@@ -122,7 +122,6 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     yenilenir: 'Kí ó máa yí padà fúnra rẹ̀',
     birKezKurulur: 'Ṣí Shortcuts',
     digerleri: 'Wíjẹ́ẹ̀tì · Ibo',
-    widgetGorunur: 'Āyah ti òní',
     siklikBaslik: 'Ìgbà tí ó ń yí padà',
     saatBasi: 'wákàtí 1',
     arayla: '{sure}',

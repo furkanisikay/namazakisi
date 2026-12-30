@@ -124,7 +124,6 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     yenilenir: 'Bihinduke ubwavyo',
     birKezKurulur: 'Mwugurure Shortcuts',
     digerleri: 'Widget · Aho',
-    widgetGorunur: 'Umurongo w’umusi',
     siklikBaslik: 'Incuro bihinduka',
     saatBasi: 'isaha 1',
     arayla: '{sure}',

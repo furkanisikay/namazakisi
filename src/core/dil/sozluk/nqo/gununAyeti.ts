@@ -123,7 +123,6 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     yenilenir: 'ߊ߬ ߦߍ߬ߘߍ ߦߋ߫ ߡߊߦߟߍ߬ߡߊ߬',
     birKezKurulur: 'Shortcuts ߘߊߦߟߍ߬',
     digerleri: 'Widget · ߦߙߐ߫',
-    widgetGorunur: 'ߓߌ߬ ߊߦߊ',
     siklikBaslik: 'ߊ߬ ߦߋ߫ ߡߊߦߟߍ߬ߡߊ߬ ߛߌ߬ߢߊ߬ ߖߋ߬ߟߌ߬',
     saatBasi: '1 ߕߎ߬ߡߊ߬ߙߋ߲',
     arayla: '{sure}',
