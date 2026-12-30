@@ -81,7 +81,8 @@ fun ImsakiyeEkrani(g: PanoGirdisi, onGeri: () -> Unit) {
     val tarih = Bicim.tarih(s.gun, dil).yerelRakam()
     val imsakAdi = Vakit.IMSAK.ad(dil)
     val iftarAdi = stringResource(R.string.imsakiye_iftar)
-    val kadir = stringResource(R.string.imsakiye_kadir).takeIf { secili == KADIR }
+    val kadirAdi = stringResource(R.string.imsakiye_kadir)
+    val kadir = kadirAdi.takeIf { secili == KADIR }
 
     Box(Modifier.fillMaxSize()) {
         Sahne(SahneTarifi(R.drawable.sahne_sahur), simdi)
@@ -131,12 +132,15 @@ fun ImsakiyeEkrani(g: PanoGirdisi, onGeri: () -> Unit) {
                     }
                 }
             }
-            Column(Modifier.width(212.dp).fillMaxHeight()) {
+            Column(Modifier.width(200.dp).fillMaxHeight()) {
                 SahneYazisi(g.il.ad, 22.sp, buyuk = false, enKucuk = .7f)
                 Spacer(Modifier.height(14.dp))
                 SahneYazisi(gunAdi, 46.sp, satir = 2)
                 SahneYazisi(tarih, 21.sp, satir = 2, buyuk = false, enKucuk = .7f)
-                Box(Modifier.height(40.dp), contentAlignment = Alignment.CenterStart) { if (kadir != null) SahneYazisi(kadir, 25.sp, renk = ALTIN, buyuk = false, enKucuk = .6f) }
+                Box(Modifier.height(40.dp), contentAlignment = Alignment.CenterStart) {
+                    // Listedeki altın satırın adı: her zaman tarihiyle yazar.
+                    if (gunler.size > KADIR) SahneYazisi(kadir ?: "$kadirAdi, ${kisaTarih(gunler[KADIR].gun, dil)}".yerelRakam(), if (kadir != null) 25.sp else 19.sp, renk = ALTIN, buyuk = false, enKucuk = .6f)
+                }
                 for ((ad, saat) in listOf(imsakAdi to s.imsak, iftarAdi to s.iftar)) {
                     Spacer(Modifier.height(10.dp))
                     SahneYazisi(ad, 24.sp, renk = SOLUK, buyuk = false)
@@ -162,7 +166,7 @@ private fun Hucre(i: Int, g: ImsakiyeGunu, dil: String, secili: Boolean, bugun: 
     ) {
         // Saatler ölçülmeden yazılır: otuz günün hepsi zayıf televizyonda da hemen çizilsin.
         val yazi = sahneYazisi("0", 18.sp, buyuk = false, golge = false).copy(color = renk)
-        BasicText("${i + 1}".yerelRakam(), Modifier.width(26.dp), yazi, maxLines = 1, softWrap = false)
+        BasicText("${i + 1}".yerelRakam(), Modifier.width(30.dp), yazi, maxLines = 1, softWrap = false)
         SahneYazisi(kisaTarih(g.gun, dil).yerelRakam(), 16.sp, Modifier.weight(1f).padding(end = 6.dp), renk = renk.copy(alpha = .8f), buyuk = false, enKucuk = .5f)
         BasicText(g.imsak.yerelRakam(), Modifier.width(SAAT_ENI), yazi, maxLines = 1, softWrap = false)
         BasicText(g.iftar.yerelRakam(), Modifier.width(SAAT_ENI), yazi, maxLines = 1, softWrap = false)

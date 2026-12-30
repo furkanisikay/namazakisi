@@ -30,16 +30,16 @@
     <string name="esleme_ekleniyor">%1$s ekleniyor</string>
     <string name="esleme_gonderiyor">Telefonunuz konumunu ve durumunu gönderiyor…</string>
     <string name="esleme_tamamlanamadi">Eşleşme tamamlanamadı</string>
-    <string name="esleme_saklanamadi">Bu TV, bağlantı anahtarını güvenli saklayamıyor. Konumu kodla girebilir ya da ilinizi seçebilirsiniz.</string>
+    <string name="esleme_saklanamadi">Bu televizyon, bağlantı anahtarını güvenli saklayamıyor. Konumu kodla girebilir ya da ilinizi seçebilirsiniz.</string>
     <string name="esleme_onay_soru">Bu telefonu ekleyelim mi?</string>
-    <string name="esleme_onay_aciklama">Eklenen telefon bu TV\'ye konumunu ve kıldığı namazları gönderebilir.</string>
+    <string name="esleme_onay_aciklama">Eklenen telefon bu televizyona konumunu ve kıldığı namazları gönderebilir.</string>
     <string name="ekleyin">Ekleyin</string>
     <string name="hayir">Hayır</string>
     <string name="konumunuz_geldi">Konumunuz geldi</string>
     <string name="konuma_gore_hesaplanacak">Vakitler bu konuma göre hesaplanacak.</string>
     <string name="qr_konum_alindi">Konum alındı</string>
     <string name="qr_kodu">Telefonunuzla okutacağınız eşleştirme kodu</string>
-    <string name="ag_yok">TV ağa bağlı değil</string>
+    <string name="ag_yok">Televizyon ağa bağlı değil</string>
     <string name="ag_yok_aciklama">Telefonunuzdaki 7 haneli kodu girerek ya da ilinizi seçerek devam edebilirsiniz.</string>
     <!-- Kodla konum (ui/KodGirisEkrani) -->
     <string name="kod_baslik">Telefonunuzdaki kodu girin</string>
@@ -57,7 +57,7 @@
     <string name="ayar_konum">Konum: %1$s</string>
     <string name="ayar_konum_yok">Konum seçilmedi</string>
     <string name="ayar_telefon_ekleyin">Telefon ekleyin</string>
-    <string name="ayar_bagli_telefonlar">Bu TV\'ye bağlı telefonlar</string>
+    <string name="ayar_bagli_telefonlar">Bu televizyona bağlı telefonlar</string>
     <string name="ayar_telefon_yok">Henüz telefon eklenmedi. Soldaki “%1$s” ile ekranda çıkan kodu okutun.</string>
     <string name="kaldirin">Kaldırın</string>
     <string name="ayar_ne_gonderir">Telefonlar ne gönderir?</string>
@@ -79,7 +79,7 @@
         <item quantity="other">%1$d gün önce</item>
     </plurals>
     <string name="kaldir_soru">%1$s kaldırılsın mı?</string>
-    <string name="kaldir_aciklama">Bu telefon artık TV\'ye bilgi gönderemez. Yeniden eklemek için kare kodu tekrar okutmanız gerekir.</string>
+    <string name="kaldir_aciklama">Bu telefon artık televizyona bilgi gönderemez. Yeniden eklemek için kare kodu tekrar okutmanız gerekir.</string>
     <!-- Veri yedekleri (veri/UyeDeposu): telefon ad göndermezse. -->
     <string name="telefondaki_konum">Telefonunuzdaki konum</string>
     <!-- Ana ekran (ui/AnaEkran) ve an sahneleri. "sabah" imsakta kılınan namazın adı. -->
@@ -162,7 +162,7 @@
     <string name="vakit_olusmuyor">Bu konumda bugün vakit hesaplanamıyor</string>
     <string name="ilk_burada_misiniz">Burada mısınız?</string>
     <string name="ilk_evet">Evet</string>
-    <string name="ilk_sehrimi_bul">Şehrimi bul</string>
+    <string name="ilk_sehrimi_bul">Şehrinizi bulun</string>
     <string name="ilk_baska_sehir">Başka şehir</string>
     <string name="ilk_araniyor">Şehriniz aranıyor</string>
     <string name="ilk_bulunamadi">Konumunuz bulunamadı. Şehrinizi seçin.</string>

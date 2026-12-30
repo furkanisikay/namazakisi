@@ -62,6 +62,9 @@ import java.time.ZoneId
 
 private const val TESBIH_SONU = 99
 private const val TESBIH_ARASI_MS = 1100L
+
+/** Kendi sayan bu kadar durursa sayım sürer: yanlışlıkla basılan tuş ekranı açık bırakmasın. */
+private const val ELLE_BEKLEME_MS = 20_000L
 private val ONAY = setOf(Key.DirectionCenter, Key.Enter, Key.NumPadEnter)
 
 private enum class BirlikteAsamasi { SOR, SAY, HAYDI, NAMAZ, DUA, TESBIHAT }
@@ -102,10 +105,14 @@ fun BirlikteEkrani(vakit: Vakit, vakitBitisMs: Long, sehir: String, istenenDk: I
             BirlikteAsamasi.HAYDI -> { delay(3200); asama = BirlikteAsamasi.NAMAZ }
             BirlikteAsamasi.NAMAZ -> { delay(Birlikte.NAMAZ_MS); asama = BirlikteAsamasi.DUA }
             BirlikteAsamasi.DUA -> { onKilindi(); delay(5000); asama = BirlikteAsamasi.TESBIHAT }
-            BirlikteAsamasi.TESBIHAT -> {
-                while (tesbih < TESBIH_SONU && !elle) { delay(TESBIH_ARASI_MS); if (!elle) tesbih++ }
-            }
-            BirlikteAsamasi.SOR -> Unit
+            BirlikteAsamasi.TESBIHAT, BirlikteAsamasi.SOR -> Unit
+        }
+    }
+    LaunchedEffect(asama, tesbih) {
+        if (asama == BirlikteAsamasi.TESBIHAT && tesbih < TESBIH_SONU) {
+            delay(if (elle) ELLE_BEKLEME_MS else TESBIH_ARASI_MS)
+            elle = false
+            tesbih++
         }
     }
 

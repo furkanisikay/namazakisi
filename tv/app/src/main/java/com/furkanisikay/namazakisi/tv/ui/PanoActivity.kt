@@ -317,7 +317,7 @@ class PanoActivity : ComponentActivity() {
                     listOf(
                         Dugme(stringResource(R.string.sehir_secin), R.drawable.ic_konum) { sehirAra(false) },
                         Dugme(stringResource(R.string.kodla_girin), null) { ekran = Ekran.KOD },
-                        Dugme(stringResource(R.string.ayar_telefonunuz), R.drawable.ic_telefon) {
+                        Dugme(stringResource(R.string.kurulum_baslik), R.drawable.ic_telefon) {
                             ekran = if (uyeOzetleri.isEmpty()) Ekran.ESLEME else Ekran.TELEFONLAR
                         },
                     ),
@@ -434,7 +434,7 @@ class PanoActivity : ComponentActivity() {
         }
         SoruSahnesi(
             if (izin == Izin.SAHUR) SAHUR_SAHNESI else vakitSahnesi(Vakit.AKSAM, kandil = true),
-            izin.baslik.map { stringResource(it) }.joinToString("\n"),
+            stringResource(izin.baslik.last()),
             stringResource(if (acilamadi) R.string.izin_acilamadi else R.string.izin_alt),
             if (acilamadi) {
                 listOf(Dugme(stringResource(R.string.tamam), R.drawable.ic_tamam, onBitti))
@@ -448,6 +448,7 @@ class PanoActivity : ComponentActivity() {
                 )
             },
             onGeri = onBitti,
+            ust = izin.baslik.first().takeIf { izin.baslik.size > 1 }?.let { stringResource(it) },
         )
     }
 
@@ -457,7 +458,7 @@ class PanoActivity : ComponentActivity() {
         var deneniyor by remember { mutableStateOf(false) }
         SoruSahnesi(
             SAHUR_SAHNESI,
-            if (deneniyor) stringResource(R.string.sahur_kapatin) else Izin.SAHUR.baslik.map { stringResource(it) }.joinToString("\n"),
+            if (deneniyor) stringResource(R.string.sahur_kapatin) else stringResource(R.string.ayar_sahur_acilsin),
             stringResource(if (deneniyor) R.string.sahur_kapatin_alt else R.string.sahur_alt),
             listOfNotNull(
                 if (deneniyor) null else Dugme(stringResource(R.string.sahur_deneyin), R.drawable.ic_oynat) {
@@ -467,6 +468,7 @@ class PanoActivity : ComponentActivity() {
                 Dugme(stringResource(R.string.tamam), R.drawable.ic_tamam, onBitti),
             ),
             onGeri = onBitti,
+            ust = if (deneniyor) null else stringResource(R.string.ayar_sahur),
         )
     }
 

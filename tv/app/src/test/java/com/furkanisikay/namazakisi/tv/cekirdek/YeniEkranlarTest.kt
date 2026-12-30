@@ -37,6 +37,14 @@ class YeniEkranlarTest {
     }
 
     @Test
+    fun `ikindi kerahate dusuyorsa once kilmak onerilir ve kerahat soylenir`() {
+        val d = durum("2026-12-29T16:12:00")
+        val s = Izleme.karar(d, d.siradakiMs - 75 * 60_000L, 60)
+        assertEquals(listOf(Izleme.Hal.KALIYOR, true, d.siradakiMs - Kerahat.GURUB_DK * 60_000L), listOf(s.hal, s.once, s.kerahatMs))
+        assertNull(Izleme.karar(d, d.siradakiMs - 90 * 60_000L, 60).kerahatMs)
+    }
+
+    @Test
     fun `gunes dogduktan sonra ogleye bakar, gece yarini imsaki gorur`() {
         val sabah = "2026-12-29T10:00:00"
         assertEquals(Izleme.Sonuc(Izleme.Hal.VAR, Vakit.OGLE, durum(sabah).siradakiMs - ms(sabah) - 30 * 60_000L, false), Izleme.karar(durum(sabah), ms(sabah), 30))

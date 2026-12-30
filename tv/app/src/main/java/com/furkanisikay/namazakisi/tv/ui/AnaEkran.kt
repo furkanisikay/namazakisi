@@ -175,7 +175,7 @@ fun AnaEkran(g: PanoGirdisi, yollar: AnaEkranYollari?) {
             .focusable(),
     ) {
         when {
-            sade -> PanoEkrani(g.il, g.uyeler)
+            sade -> PanoEkrani(g)
             an != null -> Sahne(anSahnesi(an), p.simdi / SAAT_MS * SAAT_MS)
             else -> Arkaplan(g.ayar.gorunum, g, p, gezilen)
         }
@@ -502,4 +502,11 @@ private fun Modifier.ucuSolar(k: ScrollState, sagdanSola: Boolean): Modifier =
             drawRect(Brush.horizontalGradient(renkler, x, x + en), Offset(x, 0f), Size(en, size.height), blendMode = BlendMode.DstIn)
         if (if (sagdanSola) k.canScrollForward else k.canScrollBackward) soldur(listOf(Color.Transparent, Color.Black), 0f)
         if (if (sagdanSola) k.canScrollBackward else k.canScrollForward) soldur(listOf(Color.Black, Color.Transparent), size.width - en)
+        // Devamı olduğu okunsun: solan uca küçük bir ok.
+        val x = if (sagdanSola) 8.dp.toPx() else size.width - 8.dp.toPx()
+        val u = 7.dp.toPx() * if (sagdanSola) -1 else 1
+        if (k.canScrollForward) {
+            drawLine(Color.White, Offset(x - u, size.height / 2 - 9.dp.toPx()), Offset(x, size.height / 2), 3.dp.toPx(), StrokeCap.Round)
+            drawLine(Color.White, Offset(x - u, size.height / 2 + 9.dp.toPx()), Offset(x, size.height / 2), 3.dp.toPx(), StrokeCap.Round)
+        }
     }

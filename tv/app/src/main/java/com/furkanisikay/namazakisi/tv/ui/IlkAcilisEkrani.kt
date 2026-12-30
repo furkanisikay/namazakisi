@@ -128,7 +128,7 @@ fun IlkAcilisEkrani(
             a is Adim.Bulundu -> Oneri(a.sehir, hesapla(a.sehir), dil, onSec, listOf(baska), onGeri)
             a == Adim.Araniyor || hemenBul -> {
                 Sahne(vakitSahnesi(Vakit.IKINDI), 0)
-                Box(Modifier.fillMaxSize().yaziPerdesi(0f, LocalLayoutDirection.current == LayoutDirection.Rtl)) {
+                Box(Modifier.fillMaxSize().yaziPerdesi(1f, LocalLayoutDirection.current == LayoutDirection.Rtl)) {
                     SahneYazisi(
                         stringResource(R.string.ilk_araniyor), 66.sp,
                         Modifier.padding(start = 56.dp, top = 84.dp).widthIn(max = 480.dp).semantics { liveRegion = LiveRegionMode.Polite }, satir = 3,

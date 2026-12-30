@@ -17,6 +17,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
@@ -38,7 +39,7 @@ class Dugme(val metin: String, val ikon: Int?, val onClick: () -> Unit)
 /** Tek soruluk ekran: sahne, büyük cümle, bir satır açıklama, düğmeler (ilki önerilen; [esit] ise hiçbiri öne çıkmaz). */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun SoruSahnesi(sahne: SahneTarifi, baslik: String, alt: String?, dugmeler: List<Dugme>, onGeri: (() -> Unit)?, esit: Boolean = false) {
+fun SoruSahnesi(sahne: SahneTarifi, baslik: String, alt: String?, dugmeler: List<Dugme>, onGeri: (() -> Unit)?, esit: Boolean = false, ust: String? = null) {
     if (onGeri != null) BackHandler(onBack = onGeri)
     val simdi = remember { Saat.simdi() }
     val odak = remember { FocusRequester() }
@@ -48,10 +49,11 @@ fun SoruSahnesi(sahne: SahneTarifi, baslik: String, alt: String?, dugmeler: List
         Column(
             Modifier
                 .fillMaxSize()
-                .yaziPerdesi(0f, LocalLayoutDirection.current == LayoutDirection.Rtl)
+                .yaziPerdesi(1f, LocalLayoutDirection.current == LayoutDirection.Rtl)
                 .padding(start = 56.dp, top = 84.dp, end = 56.dp, bottom = 35.dp),
         ) {
             Column(Modifier.weight(1f).semantics { liveRegion = LiveRegionMode.Polite }) {
+                if (ust != null) SahneYazisi(ust, 30.sp, Modifier.widthIn(max = 540.dp), renk = Color(0xFFFFD98A), agirlik = FontWeight.Medium, buyuk = false, enKucuk = .7f)
                 SahneYazisi(baslik, 66.sp, Modifier.weight(1f, fill = false).widthIn(max = 540.dp), satir = 3)
                 if (alt != null) {
                     Spacer(Modifier.height(14.dp))

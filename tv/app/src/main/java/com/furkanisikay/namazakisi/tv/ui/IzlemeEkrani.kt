@@ -4,6 +4,7 @@ import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -16,6 +17,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -43,6 +45,7 @@ import com.furkanisikay.namazakisi.tv.cekirdek.Bicim
 import com.furkanisikay.namazakisi.tv.cekirdek.Izleme
 import com.furkanisikay.namazakisi.tv.cekirdek.PanoDurumu
 import com.furkanisikay.namazakisi.tv.cekirdek.tvDili
+import java.util.Locale
 
 /** Çizginin boyu: en uzun süre ve biraz sonrası. */
 private const val CIZGI_MS = 160 * 60_000L
@@ -61,10 +64,12 @@ fun IzlemeEkrani(g: PanoGirdisi, onBirlikte: (PanoDurumu) -> Unit, onGeri: () ->
     val s = Izleme.karar(p.durum, p.simdi, Izleme.DAKIKALAR[secili])
     val ad = if (s.vakit == p.durum.aktif) namazAdi(s.vakit) else s.vakit.ad(dil)
     val kalan = Bicim.kalanDakika(s.kalanMs, dil)
+    // Türkçede cümle ortasındaki vakit adı küçük harfle yazılır.
+    val ortada = if (dil == "tr") ad.lowercase(Locale("tr")) else ad
     val cumle = when (s.hal) {
-        Izleme.Hal.KALIYOR -> stringResource(R.string.izle_kaliyor, ad, kalan)
+        Izleme.Hal.KALIYOR -> stringResource(R.string.izle_kaliyor, ortada, kalan)
         Izleme.Hal.CIKIYOR -> stringResource(R.string.izle_cikiyor, ad)
-        Izleme.Hal.VAR -> stringResource(R.string.izle_var, ad, kalan)
+        Izleme.Hal.VAR -> stringResource(R.string.izle_var, ortada, kalan)
         Izleme.Hal.GIRIYOR -> stringResource(R.string.izle_giriyor, ad)
     }
     Box(Modifier.fillMaxSize()) {
@@ -73,8 +78,11 @@ fun IzlemeEkrani(g: PanoGirdisi, onBirlikte: (PanoDurumu) -> Unit, onGeri: () ->
             Modifier.fillMaxSize().yaziPerdesi(1f, LocalLayoutDirection.current == LayoutDirection.Rtl)
                 .padding(start = 56.dp, top = 48.dp, end = 56.dp, bottom = 35.dp),
         ) {
-            Box(Modifier.weight(1f).semantics { liveRegion = LiveRegionMode.Polite }) {
-                SahneYazisi(cumle.yerelRakam(), 62.sp, Modifier.widthIn(max = 700.dp), satir = 3)
+            Column(Modifier.weight(1f).widthIn(max = 450.dp).semantics { liveRegion = LiveRegionMode.Polite }) {
+                SahneYazisi(cumle.yerelRakam(), 56.sp, Modifier.weight(1f, fill = false), satir = 3)
+                s.kerahatMs?.let {
+                    SahneYazisi("${stringResource(R.string.pano_kerahat_vakti)} ${Bicim.saat(it, p.bolge)}".yerelRakam(), 28.sp, renk = Color(0xFFFFD98A), buyuk = false, enKucuk = .7f)
+                }
             }
             ZamanCizgisi(p, sureMs, dikkat = s.once)
             Spacer(Modifier.height(24.dp))
@@ -120,7 +128,7 @@ private fun ZamanCizgisi(p: PanoAni, sureMs: Long, dikkat: Boolean) {
             val x = (en * ((ms - p.simdi) / CIZGI_MS.toFloat()) - 8.dp).coerceIn(0.dp, en - 200.dp)
             SahneYazisi(
                 "${p.durum.gorunenAd(v, dil)} ${Bicim.saat(ms, p.bolge)}".yerelRakam(), 22.sp,
-                Modifier.offset(x = x, y = if (i % 2 == 0) 0.dp else 87.dp).widthIn(max = 200.dp), buyuk = false,
+                Modifier.offset(x = x, y = if (i % 2 == 0) 0.dp else 87.dp).widthIn(max = 200.dp).background(Color(0x940C1426), RoundedCornerShape(8.dp)).padding(horizontal = 8.dp), buyuk = false,
             )
         }
     }

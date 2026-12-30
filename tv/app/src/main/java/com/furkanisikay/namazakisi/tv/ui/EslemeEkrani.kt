@@ -233,7 +233,7 @@ fun EslemeEkrani(
         qr is QrDurumu.Bekliyor -> Box(Modifier.fillMaxSize()) {
             Sahne(vakitSahnesi(Vakit.OGLE), 0)
             Column(
-                Modifier.fillMaxSize().yaziPerdesi(0f, LocalLayoutDirection.current == LayoutDirection.Rtl)
+                Modifier.fillMaxSize().yaziPerdesi(1f, LocalLayoutDirection.current == LayoutDirection.Rtl)
                     .padding(start = 56.dp, top = 44.dp, end = 56.dp, bottom = 33.dp),
             ) {
                 val bagli = asama == Asama.EKLENDI

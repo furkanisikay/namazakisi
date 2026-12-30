@@ -4,6 +4,7 @@ import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -68,15 +69,16 @@ fun KibleEkrani(ayar: PanoAyarlari, onGeri: () -> Unit) {
             // Yön odanın yönüdür: sağ tuş her dilde saat yönünde çevirir.
             val yon = when (e.key) { Key.DirectionRight -> 1; Key.DirectionLeft -> -1; else -> return@onPreviewKeyEvent false }
             if (e.type == KeyEventType.KeyDown) {
-                aci += yon * KibleYonu.ADIM
+                // İlk basış yalnız oku gösterir: kıblesi televizyon tarafında olan da kaydedebilsin.
+                if (belli) aci += yon * KibleYonu.ADIM
                 belli = true
             }
             true
         },
     ) {
         Sahne(vakitSahnesi(Vakit.YATSI), 0)
-        Canvas(Modifier.fillMaxSize()) {
-            scale(size.width / 640f, size.height / 360f, Offset.Zero) { translate(left = if (sagdanSola) 160f else 480f) { odaPlani(donus) } }
+        Canvas(Modifier.fillMaxSize().background(Color(0xB8060A1C))) {
+            scale(size.width / 640f, size.height / 360f, Offset.Zero) { translate(left = if (sagdanSola) 160f else 480f) { odaPlani(donus, belli) } }
         }
         Column(Modifier.fillMaxSize().padding(start = 56.dp, top = 76.dp, end = 56.dp, bottom = 35.dp)) {
             Column(Modifier.weight(1f).widthIn(max = 450.dp).semantics { liveRegion = LiveRegionMode.Polite }) {
@@ -87,8 +89,12 @@ fun KibleEkrani(ayar: PanoAyarlari, onGeri: () -> Unit) {
                 SahneYazisi(stringResource(R.string.kible_cevirin), 24.sp, renk = Color.White.copy(alpha = .8f), agirlik = FontWeight.Medium, satir = 3, buyuk = false, enKucuk = .7f)
             }
             SahneDugmesi(stringResource(R.string.tamam), R.drawable.ic_tamam, {
-                if (belli) ayar.kible = Math.floorMod(aci, 360)
-                onGeri()
+                if (belli) {
+                    ayar.kible = Math.floorMod(aci, 360)
+                    onGeri()
+                } else {
+                    belli = true
+                }
             }, Modifier.focusRequester(odak), ana = true)
         }
     }
@@ -106,7 +112,7 @@ private fun yonMetni(y: KibleYonu) = when (y) {
 }
 
 /** Odanın kuş bakışı: üstte televizyon, altta koltuk, ortada kıbleye dönen seccade. Ortası x = 0. */
-private fun DrawScope.odaPlani(derece: Float) {
+private fun DrawScope.odaPlani(derece: Float, belli: Boolean) {
     fun kutu(renk: Color, x: Float, y: Float, en: Float, boy: Float, kose: Float) = drawRoundRect(renk, Offset(x, y), Size(en, boy), CornerRadius(kose))
     kutu(Color(0xFFE9DCC3), -126f, 43f, 252f, 273f, 20f)
     drawRoundRect(Color.White, Offset(-126f, 43f), Size(252f, 273f), CornerRadius(20f), Stroke(3f))
@@ -118,7 +124,7 @@ private fun DrawScope.odaPlani(derece: Float) {
             kutu(Color(0xFF1F7A5C), -25f, -43f, 50f, 87f, 3f)
             drawRoundRect(Color(0xFFFFD98A), Offset(-20f, -38f), Size(40f, 77f), CornerRadius(2f), Stroke(2f))
             drawPath(MIHRAP, Color(0x8CFFD98A))
-            drawPath(OK_UCU, Color(0xFFC8402F))
+            if (belli) drawPath(OK_UCU, Color(0xFFC8402F))
         }
     }
 }

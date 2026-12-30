@@ -7,13 +7,15 @@ object Izleme {
     /** KALIYOR/CIKIYOR içinde bulunulan namazı, VAR/GIRIYOR (güneş doğduktan sonra) sıradakini söyler. */
     enum class Hal { KALIYOR, CIKIYOR, VAR, GIRIYOR }
 
-    /** @property once namaz izlemeden önce kılınsa iyi olur: sonrasına namaz payı kalmıyor. */
-    data class Sonuc(val hal: Hal, val vakit: Vakit, val kalanMs: Long, val once: Boolean)
+    /** @property once namaz izlemeden önce kılınsa iyi olur: sonrasına namaz payı kalmıyor ya da ikindi kerahate düşüyor.
+     *  @property kerahatMs bitiş akşam öncesi kerahate düşüyorsa kerahatin başlangıcı. */
+    data class Sonuc(val hal: Hal, val vakit: Vakit, val kalanMs: Long, val once: Boolean, val kerahatMs: Long? = null)
 
     fun karar(d: PanoDurumu, simdiMs: Long, dk: Int): Sonuc {
         val kalan = d.siradakiMs - (simdiMs + dk * 60_000L)
         if (d.aktif == Vakit.GUNES) return Sonuc(if (kalan > 0) Hal.VAR else Hal.GIRIYOR, d.siradaki, kalan, once = false)
-        return Sonuc(if (kalan > 0) Hal.KALIYOR else Hal.CIKIYOR, d.aktif, kalan, once = kalan < Birlikte.NAMAZ_MS)
+        val kerahat = Kerahat.aktif(d.vakitler, simdiMs + dk * 60_000L)?.takeIf { d.aktif == Vakit.IKINDI && it.tur == Kerahat.Tur.GURUB }?.baslangic
+        return Sonuc(if (kalan > 0) Hal.KALIYOR else Hal.CIKIYOR, d.aktif, kalan, once = kalan < Birlikte.NAMAZ_MS || kerahat != null, kerahat)
     }
 
     /** Zaman çizgisine düşen vakit girişleri. */

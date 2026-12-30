@@ -111,7 +111,7 @@ fun RehberEkrani(ayar: PanoAyarlari, uzaktan: Int?, onGeri: () -> Unit) {
             }
             // Resim aynalanmaz ama yazı kendi dilinin yönünde akar (nokta yanlış uca düşmesin).
             CompositionLocalProvider(LocalLayoutDirection provides yaziYonu) {
-                Column(Modifier.absolutePadding(left = 56.dp, top = 40.dp).widthIn(max = 330.dp)) {
+                Column(Modifier.absolutePadding(left = 56.dp, top = 40.dp).widthIn(max = 310.dp)) {
                     SahneYazisi(stringResource(durus.ad), 48.sp, renk = KOYU, satir = 2, enKucuk = .5f)
                     Spacer(Modifier.height(8.dp))
                     SahneYazisi(

@@ -62,7 +62,7 @@ fun GorunumEkrani(g: PanoGirdisi, onBitti: () -> Unit) {
     val sagdanSola = LocalLayoutDirection.current == LayoutDirection.Rtl
     Box(Modifier.fillMaxSize().background(Renkler.arkaplan)) {
         if (bakilan == Gorunum.SADE) {
-            Box(Modifier.fillMaxSize().graphicsLayer { scaleX = .68f; scaleY = .68f; transformOrigin = TransformOrigin(.5f, 0f) }) { PanoEkrani(g.il, g.uyeler) }
+            Box(Modifier.fillMaxSize().graphicsLayer { scaleX = .68f; scaleY = .68f; transformOrigin = TransformOrigin(.5f, 0f) }) { PanoEkrani(g) }
         } else {
             Arkaplan(bakilan, g, p)
             Box(Modifier.fillMaxSize().yaziPerdesi(1f, sagdanSola)) {

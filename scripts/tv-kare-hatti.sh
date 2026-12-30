@@ -102,6 +102,8 @@ ac "$IKINDI" AYET && tus KEYCODE_BACK && { kare 13-gorunum-ayet 1 || true; }
 ac "$IKINDI" DUNYA && tus KEYCODE_BACK && { kare 14a-gorunum-dunya-taslak 0 || true; kare 14-gorunum-dunya 40 || true; }
 ac 2026-11-24T11:30:00 && { kare 14b-kasim-gun 0 || true; }
 ac "$IKINDI" SADE && tus KEYCODE_BACK && { kare 15-gorunum-sade 1 || true; }
+ac 2027-02-20T17:30:00 SADE && tus KEYCODE_BACK && { kare 15b-sade-ramazan 1 || true; }
+ac 2027-02-20T14:00:00 && { kare 10b-ramazan-menu 1 || true; }
 ac 2026-12-29T17:52:00 && { kare 16-vakit-girdi 0 || true; }
 ac 2027-02-20T18:30:00 && { kare 17-iftar 0 || true; }
 ac 2027-02-20T05:45:00 && { kare 18-sahur 0 || true; }
@@ -155,10 +157,13 @@ menu 1
 kare 37-izleme-bir-saat 0 || true
 tus "$ILERI"
 kare 37b-izleme-iki-saat 0 || true
+menu 1 2026-12-29T16:35:00
+kare 37c-izleme-kerahat 0 || true
 menu 3
 kare 38-kible 0 || true
 # Yon odanin yonudur: her dilde sag tus.
-for _ in 1 2 3; do tus KEYCODE_DPAD_RIGHT 0.5; done
+# Ilk basis yalniz oku gosterir.
+for _ in 1 2 3 4; do tus KEYCODE_DPAD_RIGHT 0.5; done
 kare 38b-kible-cevrildi 1 || true
 menu 1 2027-02-20T14:00:00
 kare 39-imsakiye 0 || true

@@ -134,10 +134,8 @@ private val RAKAM = TextStyle(fontFeatureSettings = "tnum")
  * animasyon değildir. "Animasyonları kaldır" açıksa geçişler anında son kareye atlar.
  */
 @Composable
-fun PanoEkrani(
-    il: Il,
-    uyeler: List<UyeHali> = emptyList(),
-) {
+fun PanoEkrani(g: PanoGirdisi) {
+    val il = g.il
     val simdi by simdiyiIzle()
     val bolge = ZoneId.systemDefault()
     val onbellek = remember(il) { VakitOnbellegi(il) }
@@ -158,7 +156,7 @@ fun PanoEkrani(
                 .offset(dx.dp, dy.dp),
             horizontalArrangement = Arrangement.spacedBy(48.dp),
         ) {
-            SolSutun(il, durum, simdi, bolge, azalt, uyeler, onbellek, Modifier.weight(1.1f))
+            SolSutun(g, durum, simdi, bolge, azalt, onbellek, Modifier.weight(1.1f))
             VakitListesi(durum, simdi, bolge, azalt, Modifier.weight(1f))
         }
     }
@@ -178,15 +176,16 @@ fun kabulGosterilsin(bant: String?, hepsiKildi: Boolean, simdi: Long): Boolean {
 
 @Composable
 private fun SolSutun(
-    il: Il,
+    g: PanoGirdisi,
     durum: PanoDurumu,
     simdi: Long,
     bolge: ZoneId,
     azalt: Boolean,
-    uyeler: List<UyeHali>,
     onbellek: VakitOnbellegi,
     modifier: Modifier,
 ) {
+    val il = g.il
+    val uyeler = g.uyeler
     // Çekirdek metinlerinin dili: kaynak sisteminin seçtiği values-xx (TV cihaz dili).
     val dil = stringResource(R.string.dil_kodu)
     // Ev ekranı katmanı (tasarım §4.6): yalnız eşleşik üyelerden gelen durumla; boşta hesap ucuz.
@@ -196,8 +195,8 @@ private fun SolSutun(
     val kabul = kabulGosterilsin(bant, EvDurumu.hepsiKildi(durum, uyeler, simdi), simdi)
     val selam = if (bant == null && !kabul) EvDurumu.selam(durum, uyeler, simdi, dil) else null
     val cumaCikis = EvDurumu.cumaCikisMs(durum, uyeler, simdi)
-    val ramazanSayaci = if (EvDurumu.ramazan(uyeler, simdi)) {
-        val bugun = java.time.Instant.ofEpochMilli(simdi).atZone(bolge).toLocalDate()
+    val bugun = java.time.Instant.ofEpochMilli(simdi).atZone(bolge).toLocalDate()
+    val ramazanSayaci = if (g.ramazanMi(bugun, simdi)) {
         val gun = onbellek.al(bugun)
         EvDurumu.ramazanSayaci(gun, onbellek.al(bugun.plusDays(1)).imsak, simdi, dil) to EvDurumu.ramazanSayacTuru(gun, simdi)
     } else {
@@ -394,7 +393,7 @@ private fun VakitListesi(durum: PanoDurumu, simdi: Long, bolge: ZoneId, azalt: B
     val siradakiEtiket = stringResource(R.string.pano_siradaki_vakit)
     Column(
         modifier.fillMaxSize(),
-        verticalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterVertically),
+        verticalArrangement = Arrangement.spacedBy(10.dp, Alignment.CenterVertically),
     ) {
         for (vakit in Vakit.entries) {
             val aktif = vakit == durum.aktif
