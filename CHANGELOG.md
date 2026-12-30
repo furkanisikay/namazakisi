@@ -5,6 +5,11 @@ Bu dosyada projenin tüm önemli değişiklikleri belgelenmiştir.
 Format [Keep a Changelog](https://keepachangelog.com/tr/1.0.0/) standardına dayanmaktadır.
 [Semantik Sürümleme](https://semver.org/lang/tr/) kullanılmaktadır.
 
+## [0.98.0] - 2026-12-30
+
+### Eklendi
+- [gunun-ayeti] günün bilgisi ve üç ayrı widget (#476)
+
 ## [0.97.1] - 2026-12-30
 
 ### Düzeltildi
