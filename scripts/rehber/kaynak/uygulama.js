@@ -175,14 +175,14 @@ function noktalar() {
   const k = document.querySelector('.odak'), var_ = od === 'butun' && H.odak === 'butun' && !oynuyorMu() && !F.tut && F.hedef === null && !document.body.classList.contains('sorar'); k.classList.toggle('var', var_); if (!var_) return;
   const w = ekranda(), m = hepsi('.odak button'), s = [0, 1, 2].sort((a, b) => NY[a][1] - NY[b][1]), y = s.map(n => Math.max(90, NY[n][1]));
   for (let n = 1; n < 3; n++) y[n] = Math.max(y[n], y[n - 1] + 46); y[2] = Math.min(y[2], $('sahne').clientHeight - (dar.matches ? ALT + 20 : 24)); for (let n = 1; n >= 0; n--) y[n] = Math.min(y[n], y[n + 1] - 44);
-  s.forEach((n, j) => { m[n].style.transform = `translate(${RTL > 0 ? w - m[n].offsetWidth - 10 : 10}px,${y[j].toFixed(1)}px)`; });
+  s.forEach((n, j) => { m[n].style.transform = `translate(${w - m[n].offsetWidth - 10}px,${y[j].toFixed(1)}px)`; });
 }
 /** Yazıların girmeyeceği pay: kişi düğmeleri ya da mercekler hangi yandaysa orası açık kalır. */
-function yanBos() { const k = document.querySelector('.odak').classList.contains('var') ? Math.max(...[...hepsi('.odak button')].map(d => d.offsetWidth)) + 18 : document.body.matches('.sorar.ilk') ? 84 : 12; return [RTL > 0 ? 12 : k, RTL > 0 ? k : 12, dar.matches ? ALT + 6 : 74]; }
+function yanBos() { const o = document.querySelector('.odak').classList.contains('var'), k = o ? Math.max(...[...hepsi('.odak button')].map(d => d.offsetWidth)) + 18 : document.body.matches('.sorar.ilk') ? 84 : 12, sag = o || RTL > 0; return [sag ? 12 : k, sag ? k : 12, dar.matches ? ALT + 6 : 74]; }
 /** Parmakla çekilirken kamera da kişiyle aynı oranda ilerler; hareket yarıdayken sonraki duruşa sokulmaz. */
 function kadraj() {
   const a = H.a[H.no], o = H.a[H.no - 1]; if (!(F.tut || F.hedef !== null) || od !== 'butun' || safta() || !o || a.p.sure < .1) return [K.hy, K.he, K.hu];
-  const [y, e, u0] = DURUS[o.durus].kam.butun, u = u0 * darSecde(o.durus), f = kis((H.t - a.hareketBas) / a.p.sure, 0, 1);
+  const [y, e, u0] = DURUS[o.durus].kam.butun, u = u0 * darPay(o.durus), f = kis((H.t - a.hareketBas) / a.p.sure, 0, 1);
   const k = K.hu > u ? (1 - f) ** 3 : 1 - f ** 3; // doğrulurken kadraj önden açılır, inerken geriden daralır: baş hep içeride
   return [K.hy + (((y - K.hy + 540) % 360) - 180) * k, K.he + (e - K.he) * k, K.hu + (u - K.hu) * k];
 }
@@ -211,8 +211,8 @@ function kilinis(k = kilinisi()) {
 /** İmamın rekâtları: yetiştiğiniz kareye basılır; kaçanlar sönük, imamla kılınanlar dolu, sonra tek başınıza kılacaklarınız çerçeveli. */
 function yetisSec(y) {
   const R = H.b.rekat, n = S.yetisme, son = n > R, tane = (ik, ad, r) => `<li class="${ik}">${cizgi(NIK[ik ? 'cemaat' : 'kisi'])}<span>${ad}<b>${doldur(M.rekatSayi, { n: r })}</b></span></li>`;
-  const kutu = (nit, sinif, x, m) => `<button ${nit} class="${sinif}" aria-label="${doldur(M.rekat, { n: x })}"><i style="${poz('ruku', 'erkek')}"></i><span><b>${rakam(x)}</b><small>${m}</small></span></button>`;
-  return `<p class="soru">${M.secim.kacinci}</p><div class="yol" role="group">${kutu('data-imam="1"', 'gecti', 1, M.secim.kacti)}${y.filter(x => x <= R).map(x => kutu(`data-yetis="${x}" aria-pressed="${x === n}"`, x < n ? 'gecti' : 'imamla', x, x < n ? M.secim.kacti : M.secim.uyan)).join('')}<button data-yetis="${R + 1}" aria-pressed="${son}" class="imamla otur"><i style="${poz('kade', 'erkek')}"></i><small>${M.secim.sonRuku}</small></button></div>`
+  const kutu = (nit, sinif, x, m) => `<button ${nit} class="${sinif}" aria-label="${doldur(M.rekat, { n: x })}"><i style="${poz('ruku', H.cins)}"></i><span><b>${rakam(x)}</b><small>${m}</small></span></button>`;
+  return `<p class="soru">${M.secim.kacinci}</p><div class="yol" role="group">${kutu('data-imam="1"', 'gecti', 1, M.secim.kacti)}${y.filter(x => x <= R).map(x => kutu(`data-yetis="${x}" aria-pressed="${x === n}"`, x < n ? 'gecti' : 'imamla', x, x < n ? M.secim.kacti : M.secim.uyan)).join('')}<button data-yetis="${R + 1}" aria-pressed="${son}" class="imamla otur"><i style="${poz('kade', H.cins)}"></i><small>${M.secim.sonRuku}</small></button></div>`
     + (n ? `<ul class="sonuc">${son ? '' : tane('dolu', M.secim.uyan, R - n + 1)}${tane('', M.secim.yalniz, Math.min(n - 1, R))}</ul>` : '') + `<p class="ipnot">${cizgi(NIK.yanilma)}${M.secim.rukuNot}</p>`;
 }
 const duzey = d => d ? `<button class="duzey" data-duzey="${d}">${cizgi(NIK[d])}${M.ses[d]}</button>` : '';
@@ -385,12 +385,12 @@ const odak = () => H.odak !== 'butun' && H.oyna && !H.elle && !yerinde() ? 'butu
 let od = '', bd = '';
 // imama otururken yetişen önce ayakta tekbir alır: oturana kadar ayaktaki görünüm
 const beden = () => { const a = H.a[H.no], [x, y] = a.p.yol[0] || [0, 0]; return a.ad === 'imamlaOturus' && H.oyna && H.t * 30 < Math.abs(y - x) + 32 ? 'kiyam' : a.durus; };
-/** Dar telefonda secdede kişi biraz uzaklaşır: eli, başı ve yazıları ekrana sığar. */
-const darSecde = d => dar.matches && secdeMi(d) ? 1.14 : 1;
-function kamera(sifirla) { let [y, e, u] = DURUS[(od = odak()) === 'butun' ? bd = beden() : bitis(H.a[H.no])].kam[od]; if (safta()) [y, e, u] = KAMERA[H.cins][secdeMi(H.a[H.no].durus) ? 'secde' : 'kam']; else if (od === 'butun') u *= darSecde(H.a[H.no].durus); if (sifirla) H.elle = false; if (H.elle) { K.hu = u * (H.kat || 1); return; } H.kat = 1; const d = ((y - K.y + 540) % 360) - 180; K.hy = K.y + d; K.he = e; K.hu = u; K.vy = K.ve = 0; }
+/** Dar telefonda secdede ve oturuşta kişi biraz uzaklaşıp yükselir: ellerin altında yazılara yer kalır. */
+const darPay = d => dar.matches ? secdeMi(d) ? 1.14 : /^(kade|sehadet)$/.test(d) ? 1.12 : 1 : 1;
+function kamera(sifirla) { let [y, e, u] = DURUS[(od = odak()) === 'butun' ? bd = beden() : bitis(H.a[H.no])].kam[od]; if (safta()) [y, e, u] = KAMERA[H.cins][secdeMi(H.a[H.no].durus) ? 'secde' : 'kam']; else if (od === 'butun') u *= darPay(H.a[H.no].durus); if (sifirla) H.elle = false; if (H.elle) { K.hu = u * (H.kat || 1); return; } H.kat = 1; const d = ((y - K.y + 540) % 360) - 180; K.hy = K.y + d; K.he = e; K.hu = u; K.vy = K.ve = 0; }
 const safta = () => C.saf && od === 'butun';
 function hedef() {
-  if (safta()) { const k = KAMERA[H.cins], [x, y, z] = k.hedef; return K.hm.set(x, y + (secdeMi(H.a[H.no].durus) ? k.yana : 0) + (dar.matches ? innerHeight < 600 ? -.8 : -.5 : 0), z); } // imamın adı üstteki namaz düğmesinin altında kalmasın
+  if (safta()) { const k = KAMERA[H.cins], [x, y, z] = k.hedef; return K.hm.set(x, y + (secdeMi(H.a[H.no].durus) ? k.yana : 0), z + (dar.matches ? k.kam[2] * .05 : 0)); } // imamın adı üstteki namaz düğmesinin altında kalmasın
   const i = sahne.insan, b = i.h.bas, r = i.h.nok, d = H.a[H.no].durus; i.nokta(b, r.bas, g1);
   if (od === 'bas') return K.hm.copy(g1);
   i.nokta(r.elb[0], r.el[0], g2); const e2 = i.nokta(r.elb[1], r.el[1], new Vector3());
@@ -398,7 +398,7 @@ function hedef() {
   if (od === 'el') return d === 'tesbih' ? i.nokta(...i.h.yon.R.avuc.slice(0, 2), K.hm) : d === 'sehadet' ? K.hm.copy(e2) : K.hm.addVectors(g2, e2).multiplyScalar(.5);
   if (od === 'ayak') return secdeMi(d) ? K.hm.set(0, (g1.y - .1) / 2, .28) : K.hm.set(0, i.nokta(r.ayb, r.ay, g2).y - .05, d === 'ruku' || d === 'kalkis' ? .38 : .12);
   if (d === 'tesbih' || d === 'tane') return K.hm.set(e2.x * .4, (g1.y + e2.y) * .5, g1.z * .68); // sayan parmak görünsün: baş ile el arası
-  K.hm.set(0, g1.y * .5 - .02, Math.max(g1.z * .5, .36) + .04); if (I.acik && I.goz && isler.bakis) K.hm.y = Math.min(K.hm.y, isler.bakis.y * .4); if (darSecde(d) > 1) K.hm.z += .2; return K.hm; // baktığı yer de kadraja girsin
+  K.hm.set(0, g1.y * (sahne.kam.aspect < 1 && secdeMi(d) ? .8 : .5) - .02, Math.max(g1.z * .5, .36) + .04); if (I.acik && I.goz && isler.bakis) K.hm.y = Math.min(K.hm.y, isler.bakis.y * (sahne.kam.aspect < 1 ? .5 : .4)); K.hm.z -= (darPay(d) - 1) * 2; return K.hm; // baktığı yer de kadraja girsin
 }
 function boyut() { // panelin bindiği ve düğmelerin durduğu pay için sahne biraz yukarı kayar
   sigdir(); uyan();
@@ -432,7 +432,7 @@ function kare(dt, z) {
   if (C.saf) { cemaatKare(dt, H.ani_ || H.ani); if (sahne.insan.tes) sahne.insan.tes.kok.visible = false; } else { const o = ornek(); sahne.insan.kare(o, sahne.yerDoku); tesbihKare(dt, o); } H.ani_ = false; if ((odak() !== od || od === 'butun' && beden() !== bd) && !H.elle) kamera(); hedef();
   const f = H.ani ? 1 : 1 - Math.exp(-dt * (sakin ? 60 : 4.2)), f2 = H.ani ? 1 : 1 - Math.exp(-dt * 6); K.m.lerp(K.hm, f2);
   if (H.elle) { if (!P.size) { K.y += K.vy * dt; K.e += K.ve * dt; K.vy *= Math.exp(-dt * 5); K.ve *= Math.exp(-dt * 5); } K.u += (K.hu - K.u) * f2; } else { const [hy, he, hu] = kadraj(); K.y += (hy - K.y) * f; K.e += (he - K.e) * f; K.u += (hu - K.u) * f; }
-  K.e = kis(K.e, -3, 80); const en = sahne.kam.aspect, u = K.u * (od === 'butun' ? (dar.matches ? (C.saf ? kis(1.18 / en, 1.12, 1.6) : kis(.94 / en, 1.04, 1.5) * (/^ta|^te/.test(H.a[H.no].durus) && H.a[H.no].yap === 'say' ? 1.12 : 1)) : 1.1) : (dar.matches ? 1.25 : 1)), y = K.y * Math.PI / 180, e = K.e * Math.PI / 180;
+  K.e = kis(K.e, -3, 80); const en = sahne.kam.aspect, u = K.u * (od === 'butun' ? (C.saf ? dar.matches && en > 1.2 ? 1.3 : kis(1.18 / en, 1.12, 1.6) : kis(.94 / en, dar.matches ? 1.04 : 1.2, 1.5) * (/^ta|^te/.test(H.a[H.no].durus) && H.a[H.no].yap === 'say' && dar.matches ? 1.12 : 1)) : (dar.matches ? 1.25 : 1)), y = K.y * Math.PI / 180, e = K.e * Math.PI / 180;
   const c = sahne.kam; c.position.set(K.m.x + Math.sin(y) * Math.cos(e) * u, K.m.y - Math.cos(y) * Math.cos(e) * u, Math.max(.04, K.m.z + Math.sin(e) * u)); c.lookAt(K.m); c.updateProjectionMatrix(); sahne.ciz(null, z);
   isler.kisiler = safta() ? [[M.kisi.siz, sahne.insan], [M.kisi.imam, C.saf.es[0]]] : null; isler.ciz(sahne.insan, c, I.acik ? I : {}, { ...isaret(bitis(a), H.cins), ...(t >= a.donBas && { el: null, goz: null }) }, od === 'butun' && yerinde(), H.ani || sakin ? 9 : dt, yanBos(), H.tane);
   film(dt); noktalar();
