@@ -25,6 +25,8 @@ Uygulamanın veri taşıdığı ve sakladığı her yolun envanteri, bugünkü k
 | İl/ilçe listesi (`api.turkiyeapi.dev`) | Seçilen il/ilçe | TLS | Sunucu destekliyor; iki platformda PQ |
 | Google oturum ve Drive (`oauth2.googleapis.com`, `www.googleapis.com`) | Belirteç, şifreli eşitleme verisi | TLS + uçtan uca | Sunucu destekliyor; içerik zaten şifreli |
 | Hafız kaydı (`cdn.islamic.network`, namaz rehberi) | Yalnız dinlenen âyetin numarası | TLS | Sunucu yalnız X25519 (2026-12-24); taşınan veri herkese açık, risk yok |
+| Cuma hutbesi metni (`cdn.jsdelivr.net`, `HutbeServisi.ts`) | Yalnız dil dosyasının adı (`tr.json` / `en.json`) | TLS | Sunucu destekliyor; veri herkese açık |
+| Hutbenin sesi (`dinhizmetleri.diyanet.gov.tr`, yalnız "Dinleyin"e basınca) | Yalnız ses dosyasının adı | TLS | Sunucu yalnız X25519 (2026-12-30); veri herkese açık, risk yok |
 | Güncelleme denetimi (`api.github.com`) | Yalnız depo adı (herkese açık) | TLS | Sunucu yalnız X25519; taşınan veri herkese açık, risk yok |
 | Güncelleme indirme (`github.com` → `release-assets.githubusercontent.com`) | Herkese açık APK | TLS + Android imza denetimi | Yönlendirme yalnız X25519, dosya sunucusu PQ; veri herkese açık |
 | CI gizli anahtarları, APK/IPA imzası | İmza anahtarları | GitHub şifreli sırları, platform imza şemaları | İmza "sonra çöz" tehdidine girmez; Android/Apple PQ imza şeması sunmuyor |

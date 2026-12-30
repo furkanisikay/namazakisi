@@ -30,6 +30,9 @@ export const AYARLAR_EKRANLARI = [
   'AyetPaylas',
   // Duvar kâğıdı görünümü düzenleyicisi (tam ekran, kendi üst çubuğu)
   'DuvarDuzenleyici',
+  // Cuma hutbesi: özü (kendi üst çubuğu) ve tam metni; cuma hatırlatmasından da açılır (`useHutbeIstegi`)
+  'CumaHutbesi',
+  'HutbeMetni',
   // 3B namaz rehberi (yalnız Türkçe arayüzde satırı görünür)
   'NamazRehberi',
   'Yardim',
@@ -86,6 +89,10 @@ export type AyarlarStackParamList = Record<AyarlarEkranAdi, OrtakAyarParametrele
   TelevizyonAyarlari: (OrtakAyarParametreleri & TvDerinParametreleri) | undefined;
   /** `namaz`: rehber sıradaki yerine bu namazla açılır. */
   NamazRehberi: (OrtakAyarParametreleri & { anaEkrandan?: boolean; namaz?: NamazId }) | undefined;
+  /** `tarih`: hutbenin cuması (YYYY-MM-DD); yoksa telefondaki son hutbe. */
+  CumaHutbesi: (OrtakAyarParametreleri & { tarih?: string }) | undefined;
+  /** `vurgu`: özdeki sözün sırası; metin ona kaydırılır. */
+  HutbeMetni: OrtakAyarParametreleri & { tarih: string; vurgu?: number };
   /** `ayetRef`: paylaşılacak ayet ("62:9"); yoksa şu anki ayet. */
   AyetPaylas: (OrtakAyarParametreleri & { ayetRef?: string }) | undefined;
 };

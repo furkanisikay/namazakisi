@@ -130,6 +130,18 @@ describe('cumaPlaniOlustur — çok adım, metin, alarm/anons, pay', () => {
         expect(plan.map((k) => k.tarih)).toEqual(['2026-08-07', '2026-08-21', '2026-08-28']);
     });
 
+    it('hutbe konusu yalnız o cumanın ilk tetiğinde söylenir; hutbesi inmemiş cuma eskisi gibidir', () => {
+        const ayar = { aktif: true, adimlar: [ekAdim(60, { herDk: 30 })] };
+        const yalin = cumaPlaniOlustur(ISTANBUL, ayar, SIMDI);
+        const plan = cumaPlaniOlustur(ISTANBUL, ayar, SIMDI, () => false, { konuBul: (iso) => (iso === '2026-08-07' ? 'Muhasebe' : null) });
+        const [ilk, tekrar] = plan;
+        expect(ilk.govde).toContain('Muhasebe');
+        expect(ilk.govde.endsWith(yalin[0].govde)).toBe(true);
+        expect([ilk.hutbe, tekrar.hutbe]).toEqual([true, true]);
+        expect(tekrar.govde).toBe(yalin[1].govde);
+        expect(plan.slice(2)).toEqual(yalin.slice(2));
+    });
+
     it('tüm adımlar kapalıysa plan boş', () => {
         expect(cumaPlaniOlustur(ISTANBUL, { aktif: true, adimlar: [ekAdim(60, 'birkez', {})] }, SIMDI)).toEqual([]);
     });

@@ -33,6 +33,7 @@ import { kocDinleyicisiniBaslat } from './src/domain/services/KocOneriServisi';
 import { gunSonuDinleyicisiniBaslat, gunSonuHatirlatmalariniGuncelle } from './src/domain/services/GunSonuHatirlaticiServisi';
 import { VakitBildirimYoneticiServisi } from './src/domain/services/VakitBildirimYoneticiServisi';
 import { CumaHatirlatmaServisi } from './src/domain/services/CumaHatirlatmaServisi';
+import { hutbeyiTazele } from './src/domain/services/HutbeServisi';
 import { OrucHatirlatmaServisi } from './src/domain/services/OrucHatirlatmaServisi';
 import { orucAyarlariniYukle } from './src/presentation/store/orucSlice';
 import { cumaHatirlatmaAyarlariniYukle } from './src/presentation/store/cumaHatirlatmaSlice';
@@ -371,6 +372,11 @@ const arkaplanMuhafiziBildirimleriniPlanla = async () => {
       // değişir → her açılışta tazelenir. İkiz liste: KonumDegisikligiServisi.
       TakvimCakismaServisi.getInstance().hatirlatmalariGuncelle(konumState.koordinatlar),
     ]);
+
+    // Haftanın hutbesi açılışı bekletmeden iner; cuma hatırlatması konusunu söylesin diye yeniden bakılır.
+    hutbeyiTazele()
+      .then(() => CumaHatirlatmaServisi.getInstance().hatirlatmalariGuncelle(konumState.koordinatlar))
+      .catch(() => undefined);
 
     Logger.info('App', 'Arka plan muhafiz, vakit bildirimleri ve sayac planlandi');
   } catch (error) {
