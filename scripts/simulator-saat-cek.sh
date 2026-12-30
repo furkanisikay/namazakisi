@@ -147,6 +147,7 @@ baslat() {
     if SIMCTL_CHILD_TZ="$TZ_ADI" \
       SIMCTL_CHILD_NAMAZ_SAAT_EKRAN="$1" \
       SIMCTL_CHILD_NAMAZ_SAAT_SONUK="${2:-0}" \
+      SIMCTL_CHILD_NAMAZ_SAAT_UZAKTA="${UZAKTA:-0}" \
       SIMCTL_CHILD_NAMAZ_SAAT_TOHUM_YUK="$YUK" \
       SIMCTL_CHILD_NAMAZ_SAAT_TOHUM_TESBIHAT="45" \
       SIMCTL_CHILD_NAMAZ_SAAT_TOHUM_YON="${YON:-150}" \
@@ -267,6 +268,7 @@ if [ -n "$VIDEO" ]; then
   done
   # Magaza setinde olmayan hâller (inceleme icin): donulecek yon ve verisiz ilk acilis.
   YON=88 kareCek kible-donus kible "$VIDEO/kible-donus.png" 16 || true
+  UZAKTA=1 kareCek telefon-uzakta ana "$VIDEO/telefon-uzakta.png" 16 || true
   kareCek ilk-acilis bos "$VIDEO/ilk-acilis.png" 16 || true
   kareCek deste-karti kart "$VIDEO/deste-karti.png" 16 || true
 fi

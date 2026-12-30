@@ -22,6 +22,8 @@ final class SaatBaglantisi: NSObject, ObservableObject, WCSessionDelegate, @unch
 
     /// Gorunumleri yeniden cizdirmek icin sayac (degeri anlamsiz).
     @Published private(set) var yenileme = 0
+    /// Telefon ulasilabilir degil: isaret saatte bekler, ana ekrandaki kucuk simge bunu soyler.
+    @Published private(set) var telefonUzakta = SaatSimulatorTohumu.telefonUzakta
 
     private let depo = SaatDeposu.varsayilan
     private let kilit = NSLock()
@@ -169,6 +171,7 @@ final class SaatBaglantisi: NSObject, ObservableObject, WCSessionDelegate, @unch
 
     func session(_ session: WCSession, activationDidCompleteWith activationState: WCSessionActivationState, error: Error?) {
         guard activationState == .activated else { return }
+        yakinligiOku(session)
         // Uygulama kapaliyken gelmis son yuk.
         yukuIsle(session.receivedApplicationContext)
         kilit.lock()
@@ -177,6 +180,14 @@ final class SaatBaglantisi: NSObject, ObservableObject, WCSessionDelegate, @unch
         kilit.unlock()
         for ileti in iletiler { gonder(ileti) }
         for b in depo.teslimBekleyenler() { kildimYolla(b) }
+    }
+
+    func sessionReachabilityDidChange(_ session: WCSession) { yakinligiOku(session) }
+
+    private func yakinligiOku(_ session: WCSession) {
+        guard SaatSimulatorTohumu.acilisEkrani == nil else { return }
+        let uzakta = session.activationState == .activated && !session.isReachable
+        DispatchQueue.main.async { self.telefonUzakta = uzakta }
     }
 
     func session(_ session: WCSession, didReceiveApplicationContext applicationContext: [String: Any]) {

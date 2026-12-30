@@ -162,6 +162,15 @@ class AnaAktivite : ComponentActivity() {
                 onDispose { camiDepo.birak(dinleyici) }
             }
             val cami = remember(camiSurum, simdi / 30_000) { camiDepo.durum(simdi) }
+            // Telefon yakında mı: yalnız ekran açıkken, dakikada bir sorulur.
+            var telefonUzakta by remember { mutableStateOf(false) }
+            LaunchedEffect(saniyeli, dondur) {
+                if (dondur) telefonUzakta = intent.getBooleanExtra(TELEFON_UZAKTA, false)
+                while (saniyeli && !dondur) {
+                    telefonUzakta = !TelefonIstemcisi.yakindaTelefonVarMi(this@AnaAktivite)
+                    delay(60_000)
+                }
+            }
             var istekSuruyor by remember { mutableStateOf(false) }
             // Sesli okuma denemesi (saat W3): sonuç diske yazılır, bilgi satırı yeniden okunur.
             var sesSurum by remember { mutableIntStateOf(0) }
@@ -247,6 +256,7 @@ class AnaAktivite : ComponentActivity() {
                     onNamazModu = namazModu,
                     onCamiCevap = camiCevap,
                     istekSuruyor = istekSuruyor,
+                    telefonUzakta = telefonUzakta,
                 )
             } else {
                 GunEkrani(
@@ -298,6 +308,8 @@ class AnaAktivite : ComponentActivity() {
 
         /** Yalnız debug derlemede okunur (bkz. `ekranGoruntusuKipi`); hat `--ez` ile verir. */
         const val EKRAN_GORUNTUSU = "ekran_goruntusu"
+        /** Yalnız ekran görüntüsü kipinde okunur. */
+        const val TELEFON_UZAKTA = "telefon_uzakta"
 
         /** Aynı aktivite gün ekranını çizer: sistemin sağa kaydırması onu kapatıp ana ekrana döner. */
         const val GUN = "gun"

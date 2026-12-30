@@ -66,6 +66,15 @@ enum SaatSimulatorTohumu {
         #endif
     }()
 
+    /// "Telefon uzakta" isaretinin karesi: `NAMAZ_SAAT_UZAKTA=1` (cihazda daima false).
+    static let telefonUzakta: Bool = {
+        #if targetEnvironment(simulator)
+        return ProcessInfo.processInfo.environment["NAMAZ_SAAT_UZAKTA"] == "1"
+        #else
+        return false
+        #endif
+    }()
+
     /// Kible karesi icin sabit pusula yonu (derece, cihazda daima nil).
     static let kibleYonu: Double? = {
         #if targetEnvironment(simulator)

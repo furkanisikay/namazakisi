@@ -394,6 +394,10 @@ an_karesi 25-ogle 14:20 || true
 an_karesi 17-kerahat 17:40 || true
 an_karesi 18-aksam 18:10 --kilindi || true
 an_karesi 19-yatsi 21:30 || true
+# Telefon yakinda degilken ana ekrandaki isaret.
+adb shell am start -S -W -n "$PAKET/$SINIF.ui.AnaAktivite" --ez ekran_goruntusu true --ez telefon_uzakta true
+hazir_bekle 'ulaşılamadı' || true
+kare 26-telefon-uzakta 1 || true
 # Camideyim sorusu ve "camidesiniz": telefonun gonderdigi durumun aynisi.
 cami_karesi() {
   local ad="$1" json="$2"

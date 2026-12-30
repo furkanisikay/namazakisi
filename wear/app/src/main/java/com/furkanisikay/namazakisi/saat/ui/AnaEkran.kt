@@ -19,6 +19,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -38,6 +39,7 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -47,6 +49,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.coerceAtLeast
 import androidx.compose.ui.unit.dp
+import androidx.wear.compose.material3.Icon
 import androidx.wear.compose.material3.Text
 import com.furkanisikay.namazakisi.saat.R
 import com.furkanisikay.namazakisi.saat.cekirdek.AnaEkranKarari
@@ -91,6 +94,8 @@ fun AnaEkran(
     onCamiCevap: (cevap: String, yerId: String) -> Unit = { _, _ -> },
     /** Telefona istek sürüyor (düğmeler kilitli, çift dokunuş olmasın). */
     istekSuruyor: Boolean = false,
+    /** Telefon yakında değil: işaret burada bekler, küçük simge bunu söyler. */
+    telefonUzakta: Boolean = false,
 ) {
     val dil = stringResource(R.string.dil_kodu)
     val titresim = LocalHapticFeedback.current
@@ -176,6 +181,12 @@ fun AnaEkran(
             if (e != null && katman is Katman.An) {
                 val gunAdi = stringResource(R.string.bugun_tile_adi)
                 Box(Modifier.fillMaxSize().clickable(null, null, onClickLabel = gunAdi, onClick = onGun))
+                if (telefonUzakta) {
+                    Icon(
+                        painterResource(R.drawable.ic_telefon_uzakta), stringResource(R.string.telefona_ulasilamadi),
+                        Modifier.padding(start = yuzde(17f), top = yuzde(19f)).size(yuzde(7.5f)), tint = ALT_RENGI,
+                    )
+                }
             }
             val azalt = hareketAzaltilmis()
             AnimatedContent(

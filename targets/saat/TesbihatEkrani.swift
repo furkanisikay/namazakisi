@@ -60,7 +60,7 @@ struct TesbihatEkrani: View {
                 SahneYazisi(metin: Tesbihat.tehlilMetni(dil: dil), boy: 6.4, agirlik: .medium, satir: 5)
                 SahneYazisi(metin: "\(durum.toplam) / \(Tesbihat.toplamHedef)", boy: 7, renk: SahneRengi.alt, agirlik: .medium).monospacedDigit()
             } else {
-                SahneYazisi(metin: "\(durum.fazSayisi)", boy: 25).monospacedDigit()
+                SahneYazisi(metin: "\(durum.fazSayisi)", boy: 32).monospacedDigit().padding(.vertical, -Olcu.en(5))
                 SahneYazisi(metin: "/ \(durum.faz.hedef)", boy: 7, renk: SahneRengi.alt, agirlik: .medium).monospacedDigit()
             }
         }
@@ -76,7 +76,7 @@ struct TesbihatEkrani: View {
         if durum.toplam > 0 {
             SahneDugmesi(simge: "arrow.uturn.backward", aciklama: m.sonSayimiGeriAlin) { geriAl() }
                 .scaleEffect(0.8)
-                .padding(.bottom, Olcu.boy(13))
+                .padding(.bottom, Olcu.boy(16))
                 .frame(maxHeight: .infinity, alignment: .bottom)
         }
     }

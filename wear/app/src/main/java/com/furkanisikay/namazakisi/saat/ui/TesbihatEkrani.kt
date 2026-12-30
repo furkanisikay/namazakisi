@@ -235,9 +235,7 @@ private fun SayimIcerigi(durum: Tesbihat.Durum) {
             // kararı oranlar (%82 / %48) Latin glif boyuna göreydi, Tamilce/Malayalamca ad yuvarlakta
             // yaya değiyor, karede "சுப்ஹானல்…" diye kesiliyordu. Konum bilinene dek (ilk kare)
             // eski oran. Sığmazsa küçülür, kesilmez. En küçük boyda da sığmazsa (kare saat, 384 px:
-            // tepedeki kiriş ~125 px, Tamilce ad ~160 px) blok SIKIŞTIRILIR: rakamın boş üst/alt
-            // payı kırpılır, ortalanmış sütunda ad ~13 px aşağı, kirişin geniş yerine iner ve
-            // taban 0,6×'ten 0,5×'e iner. Sığan dilde (tr, en) hiç tetiklenmez: görünüm aynı.
+            // tepedeki kiriş ~125 px, Tamilce ad ~160 px) taban 0,6×'ten 0,5×'e iner. Sığan dilde (tr, en) hiç tetiklenmez: görünüm aynı.
             val adAraligi = remember { mutableStateOf<Pair<Float, Float>?>(null) }
             val adSiniri = adAraligi.value?.let { (ust, alt) -> halkaIci(ust, alt) }
             val adBoyu = sinirliBoyut(0.072f)
@@ -253,7 +251,7 @@ private fun SayimIcerigi(durum: Tesbihat.Durum) {
                 // Konum ölçülmeden (ilk karede yedek oran) karar verilmez.
                 onSigmadi = if (adSiniri != null) ({ sikistir = true }) else null,
             )
-            val rakamBoyu = sabitBoyut(0.22f)
+            val rakamBoyu = sabitBoyut(0.28f)
             val rakamBoyuPx = with(LocalDensity.current) { rakamBoyu.toPx() }
             Text(
                 yerelRakam(durum.fazSayisi.toString()),
@@ -262,7 +260,7 @@ private fun SayimIcerigi(durum: Tesbihat.Durum) {
                 fontWeight = FontWeight.SemiBold,
                 color = renk(SaatPaleti.METIN),
                 maxLines = 1,
-                modifier = (if (sikistir) Modifier.dikeyPayiKirp(rakamBoyuPx) else Modifier).graphicsLayer {
+                modifier = Modifier.dikeyPayiKirp(rakamBoyuPx).graphicsLayer {
                     scaleX = vurus.value
                     scaleY = vurus.value
                 },
@@ -465,7 +463,7 @@ private val ZIKIR_ADI_RENGI = Color(0xFFFFD9A0)
 private fun BoxScope.GeriAlDugmesi(etkin: Boolean, onGeriAl: () -> Unit) {
     SahneDugmesi(
         onGeriAl, stringResource(R.string.tesbihat_geri_al_aciklama), simge = R.drawable.ic_geri, etkin = etkin,
-        modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = yuzde(13f)),
+        modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = yuzde(15f)),
     )
 }
 

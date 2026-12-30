@@ -44,36 +44,39 @@ struct GunEkrani: View {
             }
         }
         .padding(.horizontal, Olcu.en(3))
-        .opacity(sistemSonuk || SaatSimulatorTohumu.sonuk ? 0.55 : 1)
+        .opacity(sistemSonuk || SaatSimulatorTohumu.sonuk ? 0.7 : 1)
     }
 
     private func satir(_ s: SaatSahneSatiri, boy: CGFloat) -> some View {
         let geriAlinabilir = s.kilindi && veri?.yuk.geriAlinir == true
+        let belirgin = s.kilindi || s.isaretlenebilir
         return Button {
+            guard s.isaretlenebilir || geriAlinabilir else { return }
             let oldu = s.kilindi
                 ? baglanti.geriAl(tarih: s.tarih, vakit: s.vakit)
                 : baglanti.kildimKayit(tarih: s.tarih, vakit: s.vakit)
             WKInterfaceDevice.current().play(oldu ? (s.kilindi ? .click : .success) : .failure)
         } label: {
             HStack(spacing: Olcu.en(3)) {
-                Capsule().fill(SahneRengi.vakit(s.vakit)).frame(width: Olcu.en(3), height: boy * 0.6)
+                Capsule().fill(SahneRengi.vakit(s.vakit)).opacity(belirgin ? 1 : 0.6).frame(width: Olcu.en(3), height: boy * 0.6)
                 Text(s.ad).fontWeight(.semibold)
                 Spacer(minLength: 0)
                 Text(SaatDeposu.saatMetni(s.ms)).monospacedDigit().fontWeight(.medium)
                 isaret(s).frame(width: Olcu.en(9), height: Olcu.en(9))
             }
             .font(SaatYaziTipi.boy(Olcu.en(9), tasarim: .rounded))
-            .foregroundStyle(.white)
+            // Girmemis vakit soluk ama okunur: listeye cogu zaman siradaki vakte bakmak icin girilir.
+            .foregroundStyle(belirgin ? .white : Color(hex: 0xA9B3C1))
             .lineLimit(1)
             .minimumScaleFactor(0.5)
             .padding(.horizontal, Olcu.en(3.5))
             .frame(height: boy)
             .background(Color(hex: 0x141A24), in: RoundedRectangle(cornerRadius: Olcu.en(6), style: .continuous))
-            .opacity(s.kilindi || s.isaretlenebilir ? 1 : 0.55)
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .disabled(!(s.isaretlenebilir || geriAlinabilir))
+        // `disabled` satiri bir kez daha soldururdu.
+        .allowsHitTesting(s.isaretlenebilir || geriAlinabilir)
         .accessibilityLabel(m.bicim(m.noktaErisim, [
             "ad": s.ad, "saat": SaatDeposu.saatMetni(s.ms), "durum": s.kilindi ? m.kilindiKucuk : m.kilinmadiKucuk,
         ]))

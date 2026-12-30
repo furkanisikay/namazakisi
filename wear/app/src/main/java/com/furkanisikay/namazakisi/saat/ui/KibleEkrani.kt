@@ -272,8 +272,8 @@ private fun BoxScope.TitresimDugmesi(acik: Boolean, onDokun: () -> Unit) {
         Icon(
             painterResource(if (acik) R.drawable.ic_titresim else R.drawable.ic_titresim_kapali),
             contentDescription = null,
-            modifier = Modifier.padding(bottom = yuzde(3.5f)).size(yuzde(7.5f)),
-            tint = if (acik) ALTIN else Color(0xFF9AA3B2),
+            modifier = Modifier.padding(bottom = yuzde(2f)).size(yuzde(10f)),
+            tint = if (acik) ALTIN else Color(0xFFC3CAD6),
         )
     }
 }

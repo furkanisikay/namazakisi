@@ -162,6 +162,16 @@ private struct SimdiEkrani: View {
                             .contentShape(Rectangle())
                             .onTapGesture { ac(.gun) }
                             .accessibilityHidden(true)
+                        if baglanti.telefonUzakta {
+                            Image(systemName: "iphone.slash")
+                                .font(.system(size: Olcu.en(7.5)))
+                                .foregroundStyle(SahneRengi.alt)
+                                .accessibilityLabel(sm.telefonUzakta)
+                                .padding(.leading, Olcu.en(12))
+                                .padding(.top, Olcu.en(9))
+                                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+                                .allowsHitTesting(false)
+                        }
                     }
                 }
                 Group {

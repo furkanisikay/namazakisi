@@ -6,6 +6,10 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.ui.res.stringResource
 import com.furkanisikay.namazakisi.saat.R
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
@@ -91,6 +95,17 @@ fun GunEkrani(
             kilitli = istekSuruyor,
             onDokun = onNamazModu,
         )
+    }
+
+    // Beş satır 48 dp dokunma payıyla ekrana sığmaz: liste süren vakitte açılır. Üstte haber ya da
+    // soru varsa tepeden başlar.
+    var acildi by rememberSaveable { mutableStateOf(false) }
+    val aktifSira = satirlar.indexOfFirst { sayilan?.mod == KalanSure.Mod.CIKIS && sayilan.tarih == it.tarih && sayilan.vakit == it.vakit }
+    val ustBos = cami?.soru == null && cami?.camide == null && !namazModuAcik && !guncellemeGerekli && sesBilgisi == null && bildirimIzni
+    LaunchedEffect(satirlar.isNotEmpty()) {
+        if (acildi || satirlar.isEmpty()) return@LaunchedEffect
+        acildi = true
+        if (ustBos && aktifSira > 1) liste.scrollToItem(aktifSira)
     }
 
     // Bilek jesti (saat W3): merkezdeki öğeden bir adım; ilk kompozisyonda (sira 0) yok.
