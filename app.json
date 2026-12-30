@@ -92,6 +92,7 @@
       "infoPlist": {
         "CFBundleDisplayName": "Namaz Akışı",
         "UIDesignRequiresCompatibility": true,
+        "RCTAsyncStorageExcludeFromBackup": false,
         "UIApplicationShortcutItems": [
           {
             "UIApplicationShortcutItemType": "com.furkanisikay.namazakisi.kildim",
