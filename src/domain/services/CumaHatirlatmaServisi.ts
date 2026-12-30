@@ -10,6 +10,7 @@ import { ANDROID_CUMA_PAYI, IOS_ALARMKIT_CUMA_PAYI } from '../../core/bildirim/b
 import { onekSahipligi } from '../../core/muhafiz/teslimSahipligi';
 import type { CumaHatirlatmaAyarlari } from '../../core/cuma/cumaAyarlari';
 import { ozelGunSuzgeciniOku } from '../../data/local/LocalOzelGunOkuyucu';
+import { hutbeKonusuBulucu } from './HutbeServisi';
 import type { MuhafizTeslimcisi, TeslimSonucu } from './MuhafizTeslimcisi';
 
 /** Bildirim id oneki — temizlik bu onekle SUZER (tek kaynak: `core/bildirim/cumaPlani.ts`). */
@@ -185,7 +186,7 @@ export class CumaHatirlatmaServisi {
             ayarlar,
             new Date(),
             ozelGundeMi,
-            Platform.OS === 'android' ? { alarmButcesi: ANDROID_CUMA_PAYI } : {}
+            { ...(Platform.OS === 'android' && { alarmButcesi: ANDROID_CUMA_PAYI }), konuBul: await hutbeKonusuBulucu() }
         );
 
         const teslimci = cumaTeslimcisiniAl();
@@ -233,7 +234,7 @@ export class CumaHatirlatmaServisi {
                 // Pencere sonu (öğle girişi): gerçek alarm geç tetiklenirse çalmaz.
                 cikis: kayit.ogle,
                 ozel: {
-                    veri: { ...CUMA_BILDIRIM_VERISI },
+                    veri: { ...CUMA_BILDIRIM_VERISI, ...(kayit.hutbe && { tarih: kayit.tarih }) },
                     // Kategori YOK: muhafızın "Kıldım" düğmesi FARZ öğleyi yazardı.
                     kategori: null,
                     // Göçten gelen (varsayılan ses, titreşimsiz) adım bugünkü kanalda kalır.

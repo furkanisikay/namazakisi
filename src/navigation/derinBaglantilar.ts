@@ -41,7 +41,9 @@ type AyarlarDerinParamList = {
     CamideyimAyarlari: undefined;
     TelevizyonAyarlari: undefined;
     GununAyeti: undefined;
-    /** Bağlantısı yok; sahur bildirimindeki "Nasıl kılınır" açar (`useNasilKilinirIstegi`). */
+    /** Bağlantısı yok; cuma hatırlatması ve hutbe sorusu açar (`useBildirimGezinmesi`). */
+    CumaHutbesi: { tarih?: string } | undefined;
+    /** Bağlantısı yok; sahur bildirimindeki "Nasıl kılınır" açar (`useBildirimGezinmesi`). */
     NamazRehberi: { namaz?: NamazId } | undefined;
     /** Bağlantısı yok; koçun "Takvimime göre ayarlayın" düğmesi açar. */
     TakvimCakismaAyarlari: undefined;

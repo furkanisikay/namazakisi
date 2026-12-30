@@ -179,6 +179,12 @@ class ExpoCamiGeofenceModule : Module() {
             promise.resolve(null)
         }
 
+        /** Hutbede telefon hatırlatması: ayar, metin ve hutbe pencereleri (yalnız gelen alanlar yazılır). */
+        AsyncFunction("hutbeTelefonunuYaz") { json: String, promise: Promise ->
+            ctx()?.let { c -> try { HutbeTelefonu.ayariYaz(c, JSONObject(json)) } catch (_: Exception) { /* bozuk yok sayılır */ } }
+            promise.resolve(null)
+        }
+
         /**
          * İzlemeyi yeni bir merkeze göre tazele (konum değişimi, 15 dk görevi). Merkez
          * BAYAT sayılır: canlı taze merkezi ezmez, değişiklik yoksa "degismedi".

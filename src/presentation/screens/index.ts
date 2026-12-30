@@ -33,6 +33,8 @@ export { GununAyetiSayfasi } from './GununAyetiSayfasi';
 export { GununAyetiAyarlariSayfasi } from './GununAyetiAyarlariSayfasi';
 export { DuvarDuzenleyiciSayfasi } from './DuvarDuzenleyiciSayfasi';
 export { AyetPaylasSayfasi } from './AyetPaylasSayfasi';
+export { CumaHutbesiSayfasi } from './CumaHutbesiSayfasi';
+export { HutbeMetniSayfasi } from './HutbeMetniSayfasi';
 export { YardimSayfasi } from './YardimSayfasi';
 export { CamilerimSayfasi } from './CamilerimSayfasi';
 export { SeriHedefAyarlariSayfasi } from './SeriHedefAyarlariSayfasi';

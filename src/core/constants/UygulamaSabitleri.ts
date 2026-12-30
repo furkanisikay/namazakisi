@@ -306,6 +306,10 @@ export const DEPOLAMA_ANAHTARLARI = {
   // Kilit ekranı saat alanının kaynağı ('olcum' | 'elle'; yoksa alan tahminidir). Yalnız düzenleyicinin
   // durum satırı içindir, yüke/`DuvarKagidiAyari`'na girmez. CİHAZA ÖZGÜ, YEDEKLENMEZ.
   GUNUN_AYETI_SAAT_KAYNAGI: '@namaz_akisi/gunun_ayeti_saat_kaynagi',
+  // Cuma hutbesi: ayar CİHAZA ÖZGÜ, YEDEKLENMEZ (ülke ve dilden kendiliğinden gelir). Arşiv dil başınadır
+  // (`<anahtar>_<tr|en>`) ve yeniden indirilir, yedeğe girmez (`HutbeServisi`).
+  HUTBE_AYARLARI: 'hutbe_ayarlari',
+  HUTBE_ARSIVI: 'hutbe_arsivi',
   // "Her farzla bir kaza" önerisi (issue #294) — ayar YEDEKLENİR (beyaz listenin
   // ÜÇ yerinde); sorulma hafızası cihaza özgü, tek günlük → yedeklemeye GİRMEZ.
   KAZA_ONERI_AYARLARI: 'kaza_oneri_ayarlari',

@@ -14,6 +14,7 @@ import * as BackgroundFetch from 'expo-background-fetch';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { ArkaplanMuhafizServisi, ArkaplanMuhafizAyarlari } from './ArkaplanMuhafizServisi';
 import { CumaHatirlatmaServisi, CumaKoordinat } from './CumaHatirlatmaServisi';
+import { hutbeyiTazele } from './HutbeServisi';
 import { OrucHatirlatmaServisi } from './OrucHatirlatmaServisi';
 import { NafileHatirlatmaServisi } from './NafileHatirlatmaServisi';
 import { CamiyeGitHatirlatmaServisi } from './CamiyeGitHatirlatmaServisi';
@@ -355,7 +356,9 @@ TaskManager.defineTask(BILDIRIM_YENILEME_GOREVI, async () => {
         // bağımsız bir ayardır; buradan sonraya konsaydı muhafızı kapatan
         // kullanıcıda dört haftalık pencere hiç tazelenmez ve hatırlatma
         // sessizce biterdi. Hatası da muhafız planlamasını düşürmemeli.
+        // Hutbe ÖNCE iner: hatırlatma konusunu söyler (`hutbeyiTazele` fırlatmaz, gerekmiyorsa ağa çıkmaz).
         // =====================================================
+        await hutbeyiTazele();
         try {
             await CumaHatirlatmaServisi.getInstance().hatirlatmalariGuncelle(
                 await arkaplandaKoordinatOku(),
