@@ -333,7 +333,8 @@ object DuvarKagidiCizici {
             val d = durumMetni(durum, o, genislik, satirHizasi(durum))
             parcalar += Parca(0f, d.yukseklik + DuvarAnlari.DURUM_ALT.toFloat() * o) { t, x, y, _ -> d.ciz(t, x, y) }
         }
-        val kucukYildiz = !arapca && yuk.duvar.sus.tur == SusTuru.YILDIZ
+        // "İkisi"nde yıldızın yeri bilgiye kalır (büyük saatin altında ikisi birden sığmıyor).
+        val kucukYildiz = !arapca && !ek && yuk.duvar.sus.tur == SusTuru.YILDIZ
         if (arapca) {
             val boyut = DuvarCizim.ARAPCA.toFloat() * o
             val ar = yerlesim(kayit.ar, boya(AyetYazitipleri.arapca(context), boyut, renk.metin), genislik, hiza, rtl = true, satir = boyut * DuvarCizim.ARAPCA_SATIR.toFloat())

@@ -102,7 +102,8 @@ export const DuvarYazisi: React.FC<Props> = ({ ayet, ayar, genislik, renk, yaziT
   const rtl = sagdanSolaCiziliyor();
   const hiza = fizikselHiza(ayar.yazi.hiza, rtl);
   const arapcaHiza = ayar.yazi.hiza === 'orta' ? 'center' : fizikselHiza(ayar.yazi.hiza, true);
-  const kucukYildiz = ayar.sus.tur === 'yildiz' && !arapcaGorunur;
+  // "İkisi"nde yıldızın yeri bilgiye kalır (büyük saatin altında ikisi birden sığmıyor; native ile aynı).
+  const kucukYildiz = ayar.sus.tur === 'yildiz' && !arapcaGorunur && !(ek && ayet.ek);
   const atif = [ayet.mealKaynagi, arapcaGorunur ? m.arapcaKaynagi : null].filter(Boolean).join(' · ');
   const yildizBoyu = YAZI_OLCULERI.kucukYildiz * s;
   const yildizHizasi = kutuHizasi(hiza);

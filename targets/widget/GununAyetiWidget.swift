@@ -1374,6 +1374,24 @@ private struct SigmiyorKarti: View {
     }
 }
 
+/// Bilgi: soru kutunun ortasinda, iri; "Cevabi gorun" altta (Android widget'i gibi). Uzun soru
+/// sigmazsa `ViewThatFits` meal duzenine iner.
+private struct SoruDuzeni: View {
+    let soru: String
+    let stil: Font.TextStyle
+    let kayit: GununAyetiKaydi
+    let metin: GununAyetiMetinleri
+    var body: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            AyetEtiketi(metin: metin.etiket)
+            Spacer(minLength: 0)
+            MealMetni(meal: soru, stil: stil)
+            Spacer(minLength: 0)
+            KunyeSatiri(metin: GununAyetiKarari.kunyeSatiri(kayit, metin: metin, arapcaVar: false))
+        }
+    }
+}
+
 // MARK: - Ana ekran kucuk / orta: meal + kunye (Arapca yalniz meal yoksa)
 
 private struct AyetGorunumu: View {
@@ -1385,6 +1403,7 @@ private struct AyetGorunumu: View {
     var body: some View {
         ViewThatFits(in: .vertical) {
             if let meal = kayit.meal {
+                if kayit.soru != nil { SoruDuzeni(soru: meal, stil: buyuk ? .title3 : .headline, kayit: kayit, metin: metin) }
                 if kayit.ek != nil { mealli(meal, ek: kayit.ek) }
                 mealli(meal, ek: nil)
                 if !buyuk {
@@ -1430,6 +1449,7 @@ private struct BuyukAyetGorunumu: View {
                 if !kayit.ar.isEmpty { duzen(arapca: true, ek: kayit.ek, arapcaBoyu: 19) }
                 if kayit.meal != nil { duzen(arapca: false, ek: kayit.ek) }
             }
+            if kayit.soru != nil, let soru = kayit.meal { SoruDuzeni(soru: soru, stil: .title, kayit: kayit, metin: metin) }
             // 1) Tam: Arapca + meal (bilgide Arapca yok).
             if !kayit.ar.isEmpty { duzen(arapca: true, ek: nil) }
             // 2) Arapca sigmiyor: yalniz meal (Android 4x2 kurali).

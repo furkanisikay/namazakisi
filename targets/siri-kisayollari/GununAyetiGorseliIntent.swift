@@ -453,7 +453,8 @@ private struct DuvarCizici {
             parcalar.append(Parca(ustBosluk: 0, yukseklik: d.1, tur: .metin(d.0)))
         }
         let ilkUst = durum == nil ? 0 : CGFloat(DuvarAnlari.durumAlt) * o
-        let kucukYildiz = !arapca && ayar.sus.tur == "yildiz"
+        // "Ikisi"nde yildizin yeri bilgiye kalir.
+        let kucukYildiz = !arapca && !ek && ayar.sus.tur == "yildiz"
         if arapca {
             let boy = CGFloat(c.arapca) * o
             let ar = metinParcasi(
