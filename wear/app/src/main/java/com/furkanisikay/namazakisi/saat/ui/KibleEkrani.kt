@@ -204,7 +204,7 @@ private fun BoxScope.PusulaIcerigi(g: KibleGorunumu.Pusula, yonlendirme: Boolean
         }
         else -> {
             val metin = if (g.egimIpucu) stringResource(R.string.kible_egim) else g.donus
-            KibleYazisi(0.765f, if (g.egimIpucu) "$metin. $aciklama" else aciklama, genislik = 0.62f) {
+            KibleYazisi(0.745f, if (g.egimIpucu) "$metin. $aciklama" else aciklama, genislik = 0.62f) {
                 SigdirilanMetin(
                     metin, sinirliBoyut(if (g.egimIpucu) 0.07f else 0.115f), Color.White, agirlik = FontWeight.SemiBold, stil = RAKAM,
                     enAz = sabitBoyut(0.045f), enCokSatir = if (g.egimIpucu) 2 else 1,
@@ -272,7 +272,7 @@ private fun BoxScope.TitresimDugmesi(acik: Boolean, onDokun: () -> Unit) {
         Icon(
             painterResource(if (acik) R.drawable.ic_titresim else R.drawable.ic_titresim_kapali),
             contentDescription = null,
-            modifier = Modifier.padding(bottom = yuzde(2f)).size(yuzde(10f)),
+            modifier = Modifier.padding(bottom = yuzde(1f)).size(yuzde(9f)),
             tint = if (acik) ALTIN else Color(0xFFC3CAD6),
         )
     }
