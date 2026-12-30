@@ -33,6 +33,8 @@ import { useHutbe } from '../hooks/useHutbe';
 import { useMetin } from '../hooks/useMetin';
 
 const KENAR = 20;
+/** Sahnenin göğünün üst kenarı. */
+const UST_RENK = '#3F9863';
 const ARALIK = 10;
 /** Kartlar sahnenin üstüne bu kadar biner. */
 const BINME = 34;
@@ -222,9 +224,9 @@ export const CumaHutbesiSayfasi: React.FC = () => {
 
   if (okunuyor && sonMu && !yineDe) {
     return kok(
-      <HutbeSahnesi genislik={genislik} yukseklik={yukseklik} style={{ justifyContent: 'space-between' }}>
+      <HutbeSahnesi genislik={genislik} yukseklik={yukseklik}>
         {cubuk()}
-        <View style={{ margin: KENAR, marginBottom: insets.bottom + 24, padding: 22, borderRadius: 24, backgroundColor: 'rgba(11,61,42,0.92)' }}>
+        <View style={{ margin: KENAR, marginTop: 24, padding: 22, borderRadius: 24, backgroundColor: 'rgba(11,61,42,0.92)' }}>
           <Text accessibilityRole="header" style={{ fontSize: 26, fontWeight: '700', color: '#FFFFFF' }}>{m.okunuyor.baslik}</Text>
           <Text style={{ marginTop: 6, fontSize: 17, lineHeight: 24, color: '#FFFFFF' }}>{m.okunuyor.aciklama}</Text>
           <TouchableOpacity testID="hutbe-yine-de" onPress={() => setYineDe(true)} accessibilityRole="button" style={{ minHeight: 44, justifyContent: 'center', alignSelf: 'flex-start', marginTop: 8 }}>
@@ -243,6 +245,8 @@ export const CumaHutbesiSayfasi: React.FC = () => {
 
   return kok(
     <>
+      {/* Kayan kartlar saatin ve pilin altına girmesin. */}
+      <View pointerEvents="none" style={{ position: 'absolute', zIndex: 1, top: 0, left: 0, right: 0, height: insets.top, backgroundColor: UST_RENK }} />
       <ScrollView contentContainerStyle={{ paddingBottom: insets.bottom + 32 }} showsVerticalScrollIndicator={false}>
         <HutbeSahnesi genislik={genislik} yukseklik={ustYukseklik} kayma={azalt ? undefined : sahneKaymasi}>
           {cubuk(gelmedi ? { ikon: 'clock', metin: m.gelmedi } : { ikon: 'check', metin: m.hazir })}

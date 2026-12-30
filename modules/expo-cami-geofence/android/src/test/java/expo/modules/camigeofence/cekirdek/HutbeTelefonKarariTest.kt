@@ -36,7 +36,8 @@ class HutbeTelefonKarariTest {
 
     @Test
     fun algilayiciYoksaEkranVeKilitYeter() {
-        assertTrue(HutbeTelefonKarari.oynuyorMu(elde.copy(cepte = null, kipirdiyor = null)))
+        assertTrue(HutbeTelefonKarari.oynuyorMu(elde.copy(cepte = null)))
+        assertFalse(HutbeTelefonKarari.oynuyorMu(elde.copy(kipirdiyor = null)))
     }
 
     @Test

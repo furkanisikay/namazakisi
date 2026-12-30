@@ -28,7 +28,7 @@ object HutbeTelefonKarari {
     private const val GEREKEN_MS = 180_000L
 
     fun oynuyorMu(a: TelefonAni): Boolean =
-        a.ekranAcik && !a.kilitli && !a.gorusmede && !a.uygulamaOnde && a.cepte != true && a.kipirdiyor != false
+        a.ekranAcik && !a.kilitli && !a.gorusmede && !a.uygulamaOnde && a.cepte != true && a.kipirdiyor == true
 
     /** Ekranı kendiliğinden geç kapanan telefonda bırakılmış telefon da bir süre açık görünür. */
     fun gerekenMs(ekranSuresiMs: Long): Long = maxOf(GEREKEN_MS, ekranSuresiMs.coerceAtLeast(0) + ARALIK_MS)

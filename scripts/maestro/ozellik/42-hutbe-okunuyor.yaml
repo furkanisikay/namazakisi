@@ -1,6 +1,6 @@
 # tohum: ozellik
-# hazirlik: tarih-122513172026
-# Hutbe okunurken (25 Aralik 2026 13.17): dinleme cagrisi. Ardindan telefon hatirlatmasi gercek alarmla denenir
+# hazirlik: tarih-122513142026
+# Hutbe okunurken (25 Aralik 2026 13.14): dinleme cagrisi. Ardindan telefon hatirlatmasi gercek alarmla denenir
 # (scripts/android-hutbe-telefon.sh): duran telefonda gelmez, elde kipirdayanda gelir.
 appId: com.furkanisikay.namazakisi
 ---

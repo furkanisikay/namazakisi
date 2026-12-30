@@ -11,9 +11,16 @@ adb shell am force-stop "$PAKET"
 simdi=$(adb shell date +%s | tr -d '\r')
 yazi="{&quot;yerId&quot;:&quot;kare&quot;,&quot;ad&quot;:&quot;Cami&quot;,&quot;cuma&quot;:true,&quot;girisMs&quot;:1,&quot;bitisMs&quot;:$(((simdi + 3600) * 1000))}"
 adb shell run-as "$PAKET" cat shared_prefs/namazakisi_cami.xml > /tmp/hutbe-cami.xml
-sed -i "/name=\"camide\"/d; s#</map>#<string name=\"camide\">$yazi</string></map>#" /tmp/hutbe-cami.xml
+# sed DEGIL: metindeki `&` sed'de "eslesen parca" demektir.
+python3 - "$yazi" <<'PY'
+import re, sys
+f = "/tmp/hutbe-cami.xml"
+s = re.sub(r'\s*<string name="camide">.*?</string>', "", open(f, encoding="utf8").read(), flags=re.S)
+open(f, "w", encoding="utf8").write(s.replace("</map>", f'<string name="camide">{sys.argv[1]}</string></map>'))
+PY
 adb push /tmp/hutbe-cami.xml /data/local/tmp/hutbe-cami.xml >/dev/null
 adb shell run-as "$PAKET" cp /data/local/tmp/hutbe-cami.xml shared_prefs/namazakisi_cami.xml
+eski_sure=$(adb shell settings get system screen_off_timeout | tr -d '\r')
 adb shell settings put system screen_off_timeout 60000
 adb shell svc power stayon true || true
 adb shell settings put global heads_up_notifications_enabled 1
@@ -22,6 +29,7 @@ adb shell monkey -p "$PAKET" -c android.intent.category.LAUNCHER 1 >/dev/null
 sleep 30
 # Baska bir uygulama onde: ayarlar.
 adb shell am start -a android.settings.SETTINGS >/dev/null
+echo "camide: $(adb shell run-as "$PAKET" cat shared_prefs/namazakisi_cami.xml | grep -c 'name="camide"' || true)"
 echo "hutbe ayari: $(adb shell run-as "$PAKET" cat shared_prefs/namazakisi_hutbe.xml | tr -d '\r\n')"
 adb shell dumpsys alarm | grep -B1 -A4 HUTBE_YOKLA | head -12 || true
 
@@ -44,6 +52,7 @@ for i in $(seq 1 420); do
 done
 echo "iz: $(adb shell run-as "$PAKET" cat shared_prefs/namazakisi_hutbe.xml | tr -d '\r\n')"
 adb shell settings put global heads_up_notifications_enabled 0
-adb shell svc power stayon false || true
+# Ekran acik birakilir: sonraki akislar kapali ekranda duser.
+adb shell settings put system screen_off_timeout "$eski_sure"
 echo "SONUC hutbede telefon: duran=$sakin (0 olmali), elde=$geldi (1 olmali)"
 [ "$sakin" = 0 ] && [ "$geldi" = 1 ]
