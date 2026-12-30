@@ -15,10 +15,11 @@
 # ile acilir: YALNIZ debug derlemede saniye dongusu donar (dakikalik tazeleme surer),
 # "idle" durumu olusur (Maestro gerekmez). Release davranisi degismez.
 #
-# ICERIK ACIKLAMASI SOZLESMESI (Kotlin'de AnaEkranKarari / KildimOnayi ile ayni):
+# ICERIK ACIKLAMASI SOZLESMESI (Kotlin'de AnaEkranKarari / SahneKarari ile ayni):
 #   sayac dugumu   "<Vakit> vaktinin cikmasina|girmesine ..."
 #   ana ekran Kildim  "<Vakit> vaktini kildim olarak isaretleyin"
-#   onay katmani      kenar dugmesi "Kıldım"
+#                     (tek dokunus; ardindan 5 sn "Geri al" durur)
+#   ana ekran ortasi  dokununca gun ekrani (vakit listesi) acilir
 #   kible ekrani      "Kıble ..." (pusula), sensorsuz: "... sensörü bulunmuyor ..." (KibleEkrani)
 set -euo pipefail
 
@@ -52,14 +53,6 @@ adb shell settings put system screen_off_timeout 1800000 || true
 # -g: calisma zamani izinleri (POST_NOTIFICATIONS) kurulumda verilsin — izin
 # penceresi ana ekranin ustune acilip ilk kareyi orterdi.
 adb install -r -g "$APK"
-
-# --- Tohum ---
-adb shell am force-stop "$PAKET"
-node scripts/saat/saat-tohum-yuku.js /tmp/saat_veri.xml
-adb push /tmp/saat_veri.xml /data/local/tmp/saat_veri.xml
-adb shell run-as "$PAKET" mkdir -p shared_prefs
-adb shell run-as "$PAKET" cp /data/local/tmp/saat_veri.xml shared_prefs/saat_veri.xml
-adb shell run-as "$PAKET" ls -la shared_prefs
 
 kare() {
   local ad="$1"
@@ -143,28 +136,54 @@ bul_ve_dokun() {
 
 ana_ac() {
   adb shell am start -S -W -n "$PAKET/$SINIF.ui.AnaAktivite" --ez ekran_goruntusu true
-  hazir_bekle 'çıkmasına|girmesine|telefonunuzda' || true
+  # Durtme kaydirmasi gunu gezdirebilir; desen yalniz SIMDI gorunurken eslesir.
+  hazir_bekle 'çıkmasına|girmesine|telefonunuzda|cami|Cami|vakit' || true
+}
+
+# Ana ekran liste DEGILDIR: kaydirmak vakitler arasinda gezer, hedef kaydirmadan bulunur.
+dokun_desen() {
+  local desen="$1" xy
+  dump_al
+  if xy=$(node scripts/saat/ui-merkez.js /tmp/saat-ui.xml "$desen"); then
+    echo "dokunma ($desen): $xy"
+    adb shell input tap $xy
+    return 0
+  fi
+  echo "UYARI: '$desen' bulunamadi"
+  grep -o 'content-desc="[^"]\+"' /tmp/saat-ui.xml | head -20 || true
+  return 1
+}
+
+# Telefonun gonderecegi yuku saatin deposuna yazar (uygulama kapaliyken).
+tohumla() {
+  adb shell am force-stop "$PAKET"
+  node scripts/saat/saat-tohum-yuku.js /tmp/saat_veri.xml "$@"
+  adb push /tmp/saat_veri.xml /data/local/tmp/saat_veri.xml
+  adb shell run-as "$PAKET" mkdir -p shared_prefs
+  adb shell run-as "$PAKET" cp /data/local/tmp/saat_veri.xml shared_prefs/saat_veri.xml
 }
 
 # --- 01 / 02: ana ekran + vakit listesi ---
+tohumla
 ana_ac
 kare 01-ana-ekran 2 || true
-# Ilk oge TAM EKRAN sayactir: uc kisa adim (her biri ekranin ~1/3'u) vakit satirlarini
-# ekrana getirir. Kare ekranda satirlar gorece buyuk → bir kisa adim daha.
+# Taca/cerceveye denk kaydirma: gunun vakitlerinde gezer (birakinca simdiye doner).
 yukari_kaydir
-yukari_kaydir
-yukari_kaydir
-if [ "$ETIKET" = kare ]; then
-  adb shell input swipe $((G / 2)) $((Y / 2)) $((G / 2)) $((Y / 3)) 600
-  sleep 1.5
-fi
+kare 11-gezinti 1 || true
+sleep 9
+dokun_merkez
+sleep 2
 kare 02-vakitler 1 || true
+yukari_kaydir
+yukari_kaydir
+kare 12-gun-alti 1 || true
 
-# --- 03: "Kıldım" onayi (su anki vakit kilinmamis tohumlandi) — ana ekran dugmesinden ---
+# --- 03: "Kıldım" (su anki vakit kilinmamis tohumlandi) — tek dokunus, dua ve "Geri al" ---
 ana_ac
-if bul_ve_dokun 'kıldım olarak işaretleyin'; then
-  kare 03-kildim-onayi 2 || true
-  adb shell input keyevent KEYCODE_BACK
+if dokun_desen 'kıldım olarak işaretleyin'; then
+  kare 03-kildim-onayi 1 || true
+  sleep 7
+  kare 13-kilindi 0 || true
 fi
 
 # --- 07: ana ekran ambient (always-on) ---
@@ -215,12 +234,12 @@ fi
 
 # --- 08: kible pusulasi ---
 # Konum tohum yukunden gelir (`konum`, 1 ondalik). Emulator sensorleri konsoldan
-# beslenir: yuz yukari yatay, saat kuzeye bakiyor (Istanbul alani: yatay ~26 uT
-# kuzeye, dusey ~39 uT asagi). Emulatorun donme vektoru sunup sunmadigi
+# beslenir: yuz yukari yatay, saat doguya bakiyor (Istanbul alani: yatay ~26 uT
+# kuzeye, dusey ~39 uT asagi; kible 152° → "Saga 60°"). Emulatorun donme vektoru sunup sunmadigi
 # DOGRULANMADI: sunmazsa ivme+manyetik yedek yolu cizer; hicbiri yoksa ekran
 # "pusula sensoru bulunmuyor" der → kare UYARI ile silinir (magazaya konmaz).
 adb emu sensor set acceleration 0:0:9.8 || true
-adb emu sensor set magnetic-field 0:26:-39 || true
+adb emu sensor set magnetic-field -26:0:-39 || true
 adb shell am force-stop "$PAKET"
 adb shell am start -W -n "$PAKET/$SINIF.ui.KibleAktivite"
 hazir_bekle 'Kıble|kıble|sensörü|°' || true
@@ -235,6 +254,10 @@ if kare 08-kible 3; then
   elif grep -q 'sensörü bulunmuyor' /tmp/saat-ui.xml; then
     echo "UYARI: 08-kible pusula sensoru yok (emulator) — kare silindi"
     rm -f "$CIKIS/08-kible.png"
+  else
+    # Kible yonune don: seccade buyur, ekran yesile doner.
+    adb emu sensor set magnetic-field -14.5:-21.6:-39 || true
+    kare 14-kible-hizali 4 || true
   fi
 fi
 
@@ -291,8 +314,8 @@ if dump_al && node scripts/saat/ui-merkez.js /tmp/saat-ui.xml 'kıldım olarak i
   sleep 1.5
   adb shell input tap $(cat /tmp/kildim-xy)
   sleep 2
-  # Onay katmaninin kenar dugmesi ("Kıldım"): ekranin alt ortasi.
-  adb shell input tap $((G / 2)) $((Y * 7 / 8))
+  # "Geri al": ayni yerde, ekranin alt ortasi.
+  adb shell input tap $((G / 2)) $((Y * 17 / 20))
   wait "$KAYIT" || true
   sleep 1
   if adb pull /sdcard/kildim.mp4 "$VIDEO/$ETIKET-kildim.mp4" >/dev/null 2>&1 && [ -s "$VIDEO/$ETIKET-kildim.mp4" ]; then
@@ -339,6 +362,45 @@ elif hazir_bekle 'Kıldım|Kapat'; then
 else
   echo "UYARI: 10-uyandirma ekrani acilmadi — kare atlandi"
 fi
+
+# --- 15+: gunun oteki anlari (gokyuzu vakte gore degisir) ---
+# Saat ancak root ile kurulur; kurulamazsa kare atlanir (yanlis gokyuzu kaydedilmez).
+an_karesi() {
+  local ad="$1" saat="$2"
+  shift 2
+  tohumla "$saat" "$@"
+  adb shell date "${GUN:0:4}${saat/:/}${GUN:4:4}.00" >/dev/null 2>&1 || true
+  if [ "$(adb shell date +%H:%M | tr -d '\r')" != "$saat" ]; then
+    echo "UYARI: $ad icin saat $saat'e alinamadi"
+    return 1
+  fi
+  ana_ac
+  kare "$ad" 1
+}
+an_karesi 15-sabah 07:40 || true
+an_karesi 16-kusluk 10:20 --kilindi || true
+an_karesi 17-kerahat 17:30 || true
+an_karesi 18-aksam 18:10 --kilindi || true
+an_karesi 19-yatsi 21:30 || true
+# Camideyim sorusu ve "camidesiniz": telefonun gonderdigi durumun aynisi.
+cami_karesi() {
+  local ad="$1" json="$2"
+  printf "<?xml version='1.0' encoding='utf-8' standalone='yes' ?>\n<map>\n    <string name=\"durum\">%s</string>\n</map>\n" "${json//\"/&quot;}" > /tmp/saat_cami.xml
+  adb shell am force-stop "$PAKET"
+  adb push /tmp/saat_cami.xml /data/local/tmp/saat_cami.xml
+  adb shell run-as "$PAKET" cp /data/local/tmp/saat_cami.xml shared_prefs/saat_cami.xml
+  ana_ac
+  kare "$ad" 1
+}
+YER='{"yerId":"a","ad":"Fatih Camii","bitisMs":4102444800000}'
+cami_karesi 20-cami-sorusu "{\"soru\":$YER,\"modBitisMs\":null}" || true
+cami_karesi 21-camide "{\"camide\":$YER,\"modBitisMs\":4102444800000}" || true
+# Telefondan hic veri gelmemis ilk acilis.
+adb shell am force-stop "$PAKET"
+adb shell run-as "$PAKET" rm -f shared_prefs/saat_veri.xml shared_prefs/saat_cami.xml
+ana_ac
+kare 22-ilk-acilis 1 || true
+
 adb shell am force-stop "$PAKET"
 adb shell settings put global auto_time 1 || true
 adb shell settings put global auto_time_zone 1 || true

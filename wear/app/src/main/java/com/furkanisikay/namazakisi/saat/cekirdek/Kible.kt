@@ -1,9 +1,13 @@
 package com.furkanisikay.namazakisi.saat.cekirdek
 
+import kotlin.math.asin
 import kotlin.math.atan2
 import kotlin.math.cos
 import kotlin.math.floor
+import kotlin.math.pow
+import kotlin.math.roundToInt
 import kotlin.math.sin
+import kotlin.math.sqrt
 import kotlin.math.tan
 
 /**
@@ -26,6 +30,13 @@ object Kible {
         val terim2 = cos(radyan(enlem)) * tan(radyan(KABE_ENLEM))
         val terim3 = sin(radyan(enlem)) * cos(radyan(KABE_BOYLAM) - radyan(boylam))
         return dereceSar(derece(atan2(terim1, terim2 - terim3)))
+    }
+
+    /** Kâbe'ye kuş uçuşu uzaklık, 10 km'ye yuvarlı (konum zaten yaklaşıktır). */
+    fun uzaklikKm(enlem: Double, boylam: Double): Int {
+        val a = sin(radyan(KABE_ENLEM - enlem) / 2).pow(2) +
+            cos(radyan(enlem)) * cos(radyan(KABE_ENLEM)) * sin(radyan(KABE_BOYLAM - boylam) / 2).pow(2)
+        return (2 * 6371.0 * asin(sqrt(a)) / 10).roundToInt() * 10
     }
 
     /** adhan `unwindAngle` = `normalizeToScale(x, 360)`: `x - 360·floor(x/360)`. */

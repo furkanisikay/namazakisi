@@ -38,7 +38,7 @@ import com.furkanisikay.namazakisi.saat.cekirdek.VakitHesabi
 /**
  * Günün vakitleri listesinin satırı. Göz yukarıdan aşağı saatleri tarar: saat solda
  * sabit genişlikte, ad ortada, durum sağda. Dokunulabilirlik biçimden okunur ("dokunarak
- * işaretleyin" talimatı yok); kılınabilir satıra dokunmak ana ekrandaki AYNI onayı açar.
+ * işaretleyin" talimatı yok); satıra dokunmak işaretler, bir daha dokunmak geri alır.
  *
  * @param kalanMetni yalnız şu anki vakitte ("1 sa 58 dk kaldı")
  */
@@ -49,6 +49,8 @@ fun VakitSatiri(
     kalanMetni: String?,
     onSec: () -> Unit,
     modifier: Modifier = Modifier,
+    /** Kılınmış satır da dokunulur: işaret geri alınır. */
+    geriAlinabilir: Boolean = false,
 ) {
     val vakitRengi = renk(SaatPaleti.vakitRengi(satir.vakit))
     val saat = VakitHesabi.saat(satir.ms)
@@ -61,7 +63,7 @@ fun VakitSatiri(
         aktif -> stringResource(R.string.durum_simdiki)
         else -> stringResource(R.string.durum_kilinmadi)
     }
-    val isaretleyin = stringResource(R.string.isaretleyin)
+    val isaretleyin = stringResource(if (geriAlinabilir) R.string.tesbihat_geri_al else R.string.isaretleyin)
     val esitleniyor = stringResource(R.string.esitleniyor)
     val zemin = when {
         aktif -> renk(SaatPaleti.YUZEY2)
@@ -84,7 +86,7 @@ fun VakitSatiri(
                 } else Modifier
             )
             .clickable(
-                enabled = satir.isaretlenebilir,
+                enabled = satir.isaretlenebilir || geriAlinabilir,
                 role = Role.Button,
                 onClickLabel = isaretleyin,
                 onClick = onSec,

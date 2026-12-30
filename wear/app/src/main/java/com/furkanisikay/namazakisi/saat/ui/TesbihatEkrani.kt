@@ -1,10 +1,12 @@
 package com.furkanisikay.namazakisi.saat.ui
 
 import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.background
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -42,7 +44,6 @@ import androidx.wear.compose.material3.CompactButton
 import androidx.wear.compose.material3.LocalTextStyle
 import androidx.wear.compose.material3.MaterialTheme
 import androidx.wear.compose.material3.Text
-import androidx.wear.compose.material3.TimeText
 import android.os.SystemClock
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.CubicBezierEasing
@@ -51,10 +52,13 @@ import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.PathMeasure
 import androidx.compose.ui.graphics.StrokeJoin
@@ -62,7 +66,6 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.foundation.Canvas
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -73,6 +76,7 @@ import com.furkanisikay.namazakisi.saat.cekirdek.SaatPaleti
 import com.furkanisikay.namazakisi.saat.cekirdek.TesbihatYaylari
 import kotlinx.coroutines.launch
 import kotlin.math.PI
+import kotlin.math.cos
 import kotlin.math.min
 import kotlin.math.sin
 import com.furkanisikay.namazakisi.saat.cekirdek.TacBiriktirici
@@ -81,8 +85,8 @@ import com.furkanisikay.namazakisi.saat.cekirdek.Tesbihat
 /**
  * Tesbihat sayacı ekranı (issue #293). Ekranın TAMAMI tek dokunma hedefidir (+1);
  * taç/çerçeve saat yönünde çevrilince sayar, ters yönde son sayımı geri alır. Kenarda
- * o fazın ilerleme halkası, ortada faz adı ve büyük rakam. Uzun basış = "baştan başla"
- * (onaylı). Arayüz dili kibar "siz".
+ * otuz üç taneli tesbih: çekilen tane yanar. Ortada zikrin adı ve büyük rakam. Uzun basış =
+ * "baştan başla" (onaylı). Arayüz dili kibar "siz".
  *
  * Taşma kuralı: halkanın içindeki her metin `guvenliGenislikOrani()` sütununda, tek satır
  * (tehlil hariç) + üç nokta; boyu `sinirliBoyut` (yazı ölçeği en fazla 1,15×) ya da
@@ -124,11 +128,13 @@ fun TesbihatEkrani(
     val bastanEtiketi = stringResource(R.string.tesbihat_bastan_baslayin)
 
     SaatTemasi {
-        AppScaffold(timeText = { TimeText() }) {
+        // Sistem saati tanelerin üstüne binerdi: saat dizinin içinde yazılır.
+        AppScaffold(timeText = { }) {
             Box(
                 contentAlignment = Alignment.Center,
                 modifier = Modifier
                     .fillMaxSize()
+                    .background(TESBIH_ZEMINI)
                     .onRotaryScrollEvent { olay ->
                         // Saat yönü sayar, ters yön son sayımı geri alır (tamamken de: 100 → 99).
                         when (tac.olay(olay.verticalScrollPixels, olay.uptimeMillis)) {
@@ -152,11 +158,13 @@ fun TesbihatEkrani(
                         liveRegion = LiveRegionMode.Polite
                     },
             ) {
-                TesbihatHalkasi(durum)
+                TesbihDizisi(durum)
+                SaatYazisi(remember(durum.toplam) { System.currentTimeMillis() }, ust = 0.17f)
                 if (durum.tamamMi) {
                     TamamIcerigi(onYenidenBasla = onSifirla)
                 } else {
-                    SayimIcerigi(durum, onGeriAl)
+                    SayimIcerigi(durum)
+                    GeriAlDugmesi(durum.toplam > 0, onGeriAl)
                 }
             }
 
@@ -180,7 +188,7 @@ fun TesbihatEkrani(
 }
 
 @Composable
-private fun SayimIcerigi(durum: Tesbihat.Durum, onGeriAl: () -> Unit) {
+private fun SayimIcerigi(durum: Tesbihat.Durum) {
     val dil = stringResource(R.string.dil_kodu)
     val azalt = hareketAzaltilmis()
     // Sayım "vuruşu": rakam bir kez hafifçe büyüyüp yaylanarak yerine oturur (olay tetikli;
@@ -205,7 +213,9 @@ private fun SayimIcerigi(durum: Tesbihat.Durum, onGeriAl: () -> Unit) {
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
-        modifier = Modifier.fillMaxWidth(guvenliGenislikOrani(kareOran = HALKA_ICI_KARE_ORANI)),
+        modifier = Modifier
+            .fillMaxWidth(guvenliGenislikOrani(kareOran = HALKA_ICI_KARE_ORANI))
+            .offset(y = -yuzde(3f)),
     ) {
         if (durum.faz == Tesbihat.Faz.TEHLIL) {
             // Yüzü tamamlayan tek söz: rakam yerine metnin kendisi okunur. Boyu yazı ölçeğinden
@@ -234,7 +244,7 @@ private fun SayimIcerigi(durum: Tesbihat.Durum, onGeriAl: () -> Unit) {
             SigdirilanMetin(
                 durum.faz.ad(dil),
                 enFazla = adBoyu,
-                renk = renk(SaatPaleti.METIN),
+                renk = ZIKIR_ADI_RENGI,
                 modifier = (
                     if (adSiniri != null) Modifier.widthIn(max = adSiniri).fillMaxWidth()
                     else Modifier.fillMaxWidth(if (LocalConfiguration.current.isScreenRound) ZIKIR_ADI_ORANI else ZIKIR_ADI_KARE_ORANI)
@@ -243,7 +253,7 @@ private fun SayimIcerigi(durum: Tesbihat.Durum, onGeriAl: () -> Unit) {
                 // Konum ölçülmeden (ilk karede yedek oran) karar verilmez.
                 onSigmadi = if (adSiniri != null) ({ sikistir = true }) else null,
             )
-            val rakamBoyu = sabitBoyut(0.24f)
+            val rakamBoyu = sabitBoyut(0.30f)
             val rakamBoyuPx = with(LocalDensity.current) { rakamBoyu.toPx() }
             Text(
                 yerelRakam(durum.fazSayisi.toString()),
@@ -265,40 +275,6 @@ private fun SayimIcerigi(durum: Tesbihat.Durum, onGeriAl: () -> Unit) {
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             maxLines = 1,
         )
-        Spacer(Modifier.height(4.dp))
-        val geriAlAciklama = stringResource(R.string.tesbihat_geri_al_aciklama)
-        // Etiket kesilmez, sığmazsa küçülür (Malayalamca "പഴയപടിയാ…" kesiliyordu); genişlik
-        // sütun ile halkanın düğme hizasındaki kirişinin darıdır (kare saatte düğme alt yaya
-        // değiyordu). Genişlik düğmenin DIŞINDA ölçülür (`TamamIcerigi` notu: etikete
-        // BoxWithConstraints konursa CompactButton iç ölçümde çöker).
-        val dugmeAraligi = remember { mutableStateOf<Pair<Float, Float>?>(null) }
-        val yogunluk = LocalDensity.current
-        BoxWithConstraints(Modifier.fillMaxWidth().dikeyAraligiIzle(dugmeAraligi), contentAlignment = Alignment.Center) {
-            val kiris = dugmeAraligi.value?.let { (ust, alt) ->
-                // Görünen hap 32 dp, dokunma kutusu 48 dp: kiriş hapın kenarında alınır.
-                val orta = (ust + alt) / 2f
-                val yari = with(yogunluk) { (DUGME_GORUNEN_BOY / 2).toPx() }
-                // Alt sınır: konum ölçümü beklenmedikse (düğme halkanın dışında) etiket yok olmasın.
-                with(yogunluk) { halkaIci(orta - yari, orta + yari).roundToPx() }.coerceAtLeast(constraints.maxWidth / 2)
-            }
-            val etiketGenisligi = minOf(constraints.maxWidth, kiris ?: constraints.maxWidth) -
-                with(yogunluk) { DUGME_YATAY_PAYI.roundToPx() }
-            CompactButton(
-                onClick = onGeriAl,
-                enabled = durum.toplam > 0,
-                colors = ButtonDefaults.filledTonalButtonColors(),
-                modifier = Modifier.semantics { contentDescription = geriAlAciklama },
-                label = {
-                    val stil = LocalTextStyle.current
-                    val yazi = stringResource(R.string.tesbihat_geri_al)
-                    val olcer = rememberTextMeasurer()
-                    val boy = remember(yazi, etiketGenisligi, stil) {
-                        sigdirilanBoy(olcer, yazi, etiketGenisligi, stil.fontSize, stil, stil.fontWeight ?: FontWeight.Medium)
-                    }
-                    Text(yazi, style = stil, fontSize = boy, maxLines = 1, softWrap = false, overflow = TextOverflow.Ellipsis)
-                },
-            )
-        }
     }
 }
 
@@ -313,7 +289,7 @@ private fun rememberHalkaIci(): (Float, Float) -> Dp {
     return remember(konf.screenWidthDp, konf.screenHeightDp, y) {
         val en = konf.screenWidthDp * y.density
         val boy = konf.screenHeightDp * y.density
-        val r = with(y) { Sigdirma.halkaIcYaricapi(min(en, boy), HALKA_KALINLIGI.toPx(), HALKA_KENAR_PAYI.toPx()) }
+        val r = min(en, boy) / BIRIM * (DIZI_YARICAPI - TANE_YARICAPI)
         val pay = with(y) { HALKA_METIN_PAYI.toPx() }
         val hesap: (Float, Float) -> Dp = { ust, alt -> with(y) { Sigdirma.guvenliGenislik(r, boy / 2f, ust, alt, pay).toDp() } }
         hesap
@@ -470,81 +446,86 @@ private val DUGME_YATAY_PAYI = 32.dp
 /** CompactButton'ın görünen hap yüksekliği (dokunma kutusu 48 dp). */
 private val DUGME_GORUNEN_BOY = 32.dp
 
-/** Tesbihat halkası: çizgi kalınlığı ve ekran kenarından payı (çizim + metin genişliği hesabı). */
-private val HALKA_KALINLIGI = 6.dp
-private val HALKA_KENAR_PAYI = 5.dp
-
 /** Halkanın iç kenarı ile metin arasında her yanda bırakılan boşluk. */
 private val HALKA_METIN_PAYI = 4.dp
 private const val BITIS_HALKA_MS = 520
 
-/** Üç yayın her biri 300°'lik çerçevede (ana ekran yayıyla aynı; tepe sistem saatine). */
-private const val YAY_ARASI = 8f
-private const val YAY_UZUNLUGU = (YAY_TARAMA - YAY_ARASI * (TesbihatYaylari.YAY_SAYISI - 1)) / TesbihatYaylari.YAY_SAYISI
 private const val ILERLEME_MS = 120
 private const val PARLAMA_MS = 300
 
+/** Ekranın 200'de biri; tesbihin çizim birimi. */
+private const val BIRIM = 200f
+private const val DIZI_YARICAPI = 84f
+private const val TANE_YARICAPI = 6.6f
+private val TESBIH_ZEMINI = Brush.radialGradient(listOf(Color(0xFF3A2413), Color(0xFF120A06)))
+private val ZIKIR_ADI_RENGI = Color(0xFFFFD9A0)
+
+/** Yanlış dokunuşu geri alan küçük düğme (tacı olmayan saatte tek yol). */
+@Composable
+private fun BoxScope.GeriAlDugmesi(etkin: Boolean, onGeriAl: () -> Unit) {
+    SahneDugmesi(
+        onGeriAl, stringResource(R.string.tesbihat_geri_al_aciklama), simge = R.drawable.ic_geri, etkin = etkin,
+        modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = yuzde(13f)),
+    )
+}
+
 /**
- * Üç yay: her çentikte biten kısım 120 ms'de ilerler; hızlı çevirmede (bir öncekinden
- * < 120 ms) animasyon atlanır, sayı anında yazılır. 33/66/99'da biten yay, 100'de üçü
- * 300 ms bir kez parlar (titreşimi `TesbihatHissi` verir). Dekoratiftir — sayı ve faz
- * ekranın tek düğümlü açıklamasında okunur.
+ * Otuz üç taneli tesbih, imamesi altta: çekilen tane yanar, son çekilenin hâlesi vardır. Yeni
+ * zikirde taneler yeniden başlar; 33, 66 ve 99'da bütün dizi 300 ms bir kez parlar (titreşimi
+ * `TesbihatHissi` verir). Dekoratiftir: sayı ve faz ekranın tek düğümlü açıklamasında okunur.
  */
 @Composable
-private fun TesbihatHalkasi(durum: Tesbihat.Durum) {
+private fun TesbihDizisi(durum: Tesbihat.Durum) {
     val azalt = hareketAzaltilmis()
-    val hedefler = TesbihatYaylari.doluluk(durum)
-    val doluluk = remember { List(TesbihatYaylari.YAY_SAYISI) { Animatable(hedefler[it]) } }
     val parlama = remember { Animatable(0f) }
-    var parlayan by remember { mutableStateOf<Int?>(null) }
-    val parlamaSahibi = remember { arrayOfNulls<Any>(1) }
-    val son = remember { longArrayOf(0L, durum.toplam.toLong()) }
+    val onceki = remember { intArrayOf(durum.toplam) }
     LaunchedEffect(durum.toplam) {
-        val an = SystemClock.uptimeMillis()
-        val hizli = azalt || an - son[0] < ILERLEME_MS
-        val biten = TesbihatYaylari.parlayan(son[1].toInt(), durum.toplam)
-        son[0] = an
-        son[1] = durum.toplam.toLong()
-        hedefler.forEachIndexed { i, h ->
-            launch { if (hizli) doluluk[i].snapTo(h) else doluluk[i].animateTo(h, tween(ILERLEME_MS)) }
-        }
+        val biten = TesbihatYaylari.parlayan(onceki[0], durum.toplam)
+        onceki[0] = durum.toplam
         if (biten != null && !azalt) {
-            // Hızlı çevirmede bir sonraki sayım bu effect'i iptal eder: `finally` olmadan
-            // `parlayan` kalır ve yay kalın donardı. Kalınlık `parlayan == null` iken
-            // kullanılmaz; değer de sonraki parlamanın başında sıfırlanır. Sahiplik
-            // belirteci: iptal edilen eski parlamanın `finally`'si, yerine başlamış YENİ
-            // parlamayı silmesin.
-            val bu = Any()
-            parlamaSahibi[0] = bu
-            try {
-                parlayan = biten
-                parlama.snapTo(0f)
-                parlama.animateTo(1f, tween(PARLAMA_MS))
-            } finally {
-                if (parlamaSahibi[0] === bu) parlayan = null
-            }
+            parlama.snapTo(1f)
+            parlama.animateTo(0f, tween(PARLAMA_MS))
+        } else {
+            parlama.snapTo(0f)
         }
     }
-    val iz = renk(SaatPaleti.IZ)
-    val dolu = renk(SaatPaleti.EYLEM)
+    val cekilen = if (durum.faz == Tesbihat.Faz.TEHLIL) Tesbihat.FAZ_HEDEFI else durum.fazSayisi
     Canvas(Modifier.fillMaxSize().clearAndSetSemantics { }) {
-        // Geometri `Sigdirma.halkaIcYaricapi` ile AYNI (metin genişliği bu halkaya göre hesaplanır).
-        val k = HALKA_KALINLIGI.toPx()
-        val pay = HALKA_KENAR_PAYI.toPx() + k * 2.2f
-        val cap = min(size.width, size.height) - pay * 2
-        if (cap <= 0f) return@Canvas
-        val solUst = Offset((size.width - cap) / 2, (size.height - cap) / 2)
-        val boyut = Size(cap, cap)
-        for (i in 0 until TesbihatYaylari.YAY_SAYISI) {
-            val bas = YAY_BASLANGIC + i * (YAY_UZUNLUGU + YAY_ARASI)
-            val p = parlayan
-            val parliyor = p != null && (p == i || p == TesbihatYaylari.HEPSI)
-            val kalinlik = if (parliyor) k * (1f + 0.6f * sin(PI.toFloat() * parlama.value)) else k
-            drawArc(iz, bas, YAY_UZUNLUGU, false, solUst, boyut, style = Stroke(k, cap = StrokeCap.Round))
-            val oran = doluluk[i].value
-            if (oran > 0f) {
-                drawArc(dolu, bas, YAY_UZUNLUGU * oran, false, solUst, boyut, style = Stroke(kalinlik, cap = StrokeCap.Round))
-            }
+        val b = size.minDimension / BIRIM
+        fun yer(i: Float): Offset {
+            val a = i / (Tesbihat.FAZ_HEDEFI + 1.8f) * 2 * PI.toFloat()
+            return Offset(center.x - DIZI_YARICAPI * b * sin(a), center.y + DIZI_YARICAPI * b * cos(a))
         }
+        drawCircle(Color(0xFF7A5A35), DIZI_YARICAPI * b, style = Stroke(b))
+        repeat(Tesbihat.FAZ_HEDEFI) { i ->
+            val m = yer(i + 1.4f)
+            val yanik = i < cekilen
+            val hale = if (i == cekilen - 1) 0.8f else 0.8f * parlama.value
+            if (hale > 0f) {
+                drawCircle(
+                    Brush.radialGradient(listOf(Color(0xFFFFCF7A).copy(alpha = hale), Color(0x00FFCF7A)), m, 15f * b),
+                    15f * b, m,
+                )
+            }
+            val r = TANE_YARICAPI * b
+            val renkler = if (yanik) arrayOf(0f to Color(0xFFFFE2A8), 0.45f to Color(0xFFE79A3C), 1f to Color(0xFF8A4A12))
+            else arrayOf(0f to Color(0xFF7A5A3C), 1f to Color(0xFF3A2716))
+            drawCircle(Brush.radialGradient(*renkler, center = m, radius = r), r, m)
+            drawCircle(Color.White, 1.3f * b, m + Offset(-1.8f * b, -2f * b), alpha = if (yanik) 0.8f else 0.2f)
+        }
+        // İmame ve püskül.
+        val i = yer(0f)
+        for (x in listOf(-2f to 13f, 0f to 15f, 2f to 13f)) {
+            drawLine(Color(0xFFC23B3B), i + Offset(x.first * b, 5 * b), i + Offset(x.first * b, x.second * b), 1.3f * b, StrokeCap.Round)
+        }
+        val govde = Path().apply {
+            moveTo(i.x - 4 * b, i.y - 9 * b)
+            lineTo(i.x + 4 * b, i.y - 9 * b)
+            lineTo(i.x + 3 * b, i.y + 5 * b)
+            lineTo(i.x - 3 * b, i.y + 5 * b)
+            close()
+        }
+        drawPath(govde, Color(0xFFE8B94A))
+        drawCircle(Color(0xFFC98A2C), 4.4f * b, i + Offset(0f, -10 * b))
     }
 }
