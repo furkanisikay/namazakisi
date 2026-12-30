@@ -27,7 +27,7 @@ function tema(t) { if (!t) return; document.documentElement.dataset.theme = t.ko
 tema(ayar.tema);
 const $ = i => document.getElementById(i), hepsi = s => document.querySelectorAll(s), sakin = matchMedia('(prefers-reduced-motion: reduce)').matches, kis = (x, a, b) => Math.min(b, Math.max(a, x));
 const sakla = (anahtar, deger) => gonder({ tur: 'sakla', anahtar, deger }), saklanan = ayar.saklanan || {};
-const dar = matchMedia('(max-width:599px),(max-width:859px) and (min-height:501px)'), RTL = ayar.rtl ? -1 : 1; // dar: panel altta (koşul sayfa.html ile birdir); değilse yanda
+const dar = matchMedia('(max-width:599px),(max-width:859px) and (orientation:portrait)'), RTL = ayar.rtl ? -1 : 1; // dar: panel altta (koşul sayfa.html ile birdir); değilse yanda
 // no: adım, t: adımın başından saniye, akis: baştan sona oynuyor, oyna: zaman ilerliyor (akış ya da tek adım), kare: son çizilen kare
 const H = { cins: saklanan.cins === 'kadin' ? 'kadin' : 'erkek', namaz: [ayar.namaz, ayar.simdi?.id].find(n => n in NAMAZLAR) || 'sabah', sira: 0, tur: 1, no: 0, t: 0, a: [], g: [], oyna: false, akis: false, yavas: false, odak: 'butun', ses: saklanan.sesli !== false && !ayar.camide };
 // kişinin seçimleri; imam saklanmaz: ertesi gün evde tek başına kılan Fâtiha'yı atlamasın. yetisme: imama kaçıncı rekâtta yetişti (0: baştan), vakit: tesbihat tek başına açılınca hangi namazınki (sıradakinden önceki)
@@ -222,7 +222,7 @@ function adimYaz(a, g) {
   if (a.yap === 'sehivBas' || a.yap === 'tilavetBas') y += `<p class="neden">${M.secim[a.yap === 'sehivBas' ? 'sehivNeden' : 'tilavetNeden']}</p>`;
   if (yap) y += `<p class="yap">${yap}</p>`;
   if (a.durus === 'niyet') y = (kilinisVar() ? `<div class="secimler">${kilinis()}</div>` : '') + y + `<p class="niyet">“${niyet(H.namaz, H.b, uyanMi(H.b, S))}”</p><p class="an">${M.niyet.kalben}</p>`;
-  if (!a.no && !H.sira && H.tur < 2 && M.not[H.namaz]) y = `<p class="ipnot">${namazIkon(H.namaz)}${M.not[H.namaz]}</p>` + y;
+  if (!a.no && !H.sira && H.tur < 2 && M.not[H.namaz] && a.yap !== 'tesbihatBas') y = `<p class="ipnot">${namazIkon(H.namaz)}${M.not[H.namaz]}</p>` + y;
   if (a.yap === 'tilavetBas') y += `<p class="soru">${M.secim.secdeAyetleri}</p><p class="cip">${SECDE_AYETLERI.map(([, n, tr, ar]) => `<span>${adOku(tr, ar)}<b>${rakam(n)}</b></span>`).join('')}</p>`;
   if (a.yap === 'tesbihatBas') y += ikili('tesbihat', Object.entries(M.tesbihatTur), S.tesbihat) + `<p class="an not">${M.tesbihatNot[S.tesbihat]}</p>` + (H.namaz === 'tesbihat' && S.tesbihat === 'buyuk' ? ikili('vakit', VAKITLER.map(v => [v, namazAdi(v)]), S.vakit) : '');
   if (a.ad === 'cenazeDua') y += ikili('kim', [['erkek', M.dugme.erkek], ['kadin', M.dugme.kadin], ['oglan', M.secim.oglan], ['kiz', M.secim.kiz]], S.cenaze, M.secim.kimin);
