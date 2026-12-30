@@ -539,6 +539,9 @@ async function sahurdaAc(dk) {
         if (!(await ayarlaraGit())) return;
         if (!(await kaydirarakDokun(new RegExp(`^${m('Namazda sessiz')}\\.`, 'i'), 'namazda sessiz satiri', 'namazda-sessiz-cami', { bekle: 4000 }))) return;
         cek('23b-namazda-sessiz-cami-izin');
+        // iPhone'da da Camilerim haritasi: kendi yer ekleme, favori, "Cami degil".
+        const satir = await getir(/^camilerim$|Camilerim, yakındaki camilerin haritası/i, 'camilerim-satiri', { ust: 0.2, alt: 0.8 });
+        if (satir && (await dokun(satir.ogeler, /^camilerim$|Camilerim, yakındaki camilerin haritası/i, 'camilerim', { bekle: 8000 }))) cek('23c-camilerim-harita');
     });
 
     await bolum('oruc', async () => {

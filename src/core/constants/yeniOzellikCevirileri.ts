@@ -20,6 +20,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         detaylar: [
             'Walking past or stopping by outside prayer time doesn’t count',
             'Mark a place you often pass as "Not a mosque" and you won’t be asked there again',
+            'Add your own places, such as the prayer room at work, from the My mosques map',
             '"I’ve prayed" in the notification marks the prayer without opening the app and shows a short prayer',
         ],
     },

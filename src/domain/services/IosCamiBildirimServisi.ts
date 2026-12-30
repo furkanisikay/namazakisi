@@ -32,11 +32,14 @@ import {
     type IosCamideKaydi,
 } from '../../core/cami/iosCamiKarari';
 import { localNamazlariGetir } from '../../data/local/LocalNamazServisi';
+import { yerDurumunuAyarla } from '../../core/cami/camideyimAyarlari';
+import type { YerKaydi } from '../../core/cami/camiTipleri';
 import { iosGorunusu } from './iosBildirimGorunusu';
 import { camiKarti } from '../../core/bildirim/bildirimKarti';
 
 const AYAR = DEPOLAMA_ANAHTARLARI.IOS_CAMI_BILDIRIMI;
 const DURUM = DEPOLAMA_ANAHTARLARI.IOS_CAMI_DURUMU;
+const YERLER = DEPOLAMA_ANAHTARLARI.IOS_CAMI_YERLERI;
 const GIRIS_ID = 'ios_cami_giris';
 const CIKIS_ID = 'ios_cami_cikis';
 
@@ -44,14 +47,14 @@ interface IosCamiAyari {
     aktif: boolean;
 }
 
-/** Kurulan bölgelerin adları (olay yalnız kimliği taşır) + kurulum anı + camide kaydı + "Cami değil" dedikleri. */
+/** Kurulan bölgelerin adları (olay yalnız kimliği taşır) + kurulum anı + camide kaydı. */
 interface IosCamiDurumu {
     adlar: Record<string, string>;
     kayitMs: number;
     camide: IosCamideKaydi | null;
-    /** id → ad. Anahtar kapanıp açılsa da korunur. */
-    haric?: Record<string, string>;
 }
+
+type Yerler = Record<string, YerKaydi>;
 
 export interface IosCamiHarici {
     id: string;
@@ -67,12 +70,29 @@ export async function iosCamiBildirimiAcikMi(): Promise<boolean> {
 
 export async function iosCamiBildiriminiYaz(aktif: boolean): Promise<void> {
     await Depolama.yaz<IosCamiAyari>(AYAR, { aktif });
-    if (!aktif) await Depolama.guncelle<IosCamiDurumu>(DURUM, (d) => ({ ...BOS_DURUM, haric: d?.haric }));
+    if (!aktif) await Depolama.guncelle<IosCamiDurumu>(DURUM, () => BOS_DURUM);
+}
+
+/** Kullanıcının yerleri (harita ve "Cami değil"); anahtar kapanıp açılsa da korunur. */
+export async function iosCamiYerleriniOku(): Promise<Yerler> {
+    return (await Depolama.oku<Yerler>(YERLER).catch(() => null)) ?? {};
+}
+
+export async function iosCamiYeriniGuncelle(id: string, degisiklik: Partial<YerKaydi> | null): Promise<Yerler> {
+    let sonuc: Yerler = {};
+    await Depolama.guncelle<Yerler>(YERLER, (y) => {
+        const yerler = { ...(y ?? {}) };
+        if (degisiklik === null) delete yerler[id];
+        sonuc = degisiklik === null ? yerler : yerDurumunuAyarla(yerler, id, degisiklik);
+        return sonuc;
+    });
+    return sonuc;
 }
 
 export async function iosCamiHaricleriniOku(): Promise<IosCamiHarici[]> {
-    const haric = (await Depolama.oku<IosCamiDurumu>(DURUM).catch(() => null))?.haric ?? {};
-    return Object.entries(haric).map(([id, ad]) => ({ id, ad }));
+    return Object.entries(await iosCamiYerleriniOku())
+        .filter(([, y]) => y.durum === 'haric')
+        .map(([id, y]) => ({ id, ad: y.ad ?? '' }));
 }
 
 /**
@@ -84,20 +104,17 @@ export async function iosCamiHaricTut(yer: string): Promise<string> {
     await Depolama.guncelle<IosCamiDurumu>(DURUM, (d) => {
         const durum = d ?? BOS_DURUM;
         ad = durum.adlar[yer] ?? durum.camide?.ad ?? '';
-        return { ...durum, camide: durum.camide?.yer === yer ? null : durum.camide, haric: { ...durum.haric, [yer]: ad } };
+        return { ...durum, camide: durum.camide?.yer === yer ? null : durum.camide };
     });
+    const onceki = (await iosCamiYerleriniOku())[yer];
+    await iosCamiYeriniGuncelle(yer, { durum: 'haric', ad: onceki?.ad ?? (ad || undefined) });
     await girisBildiriminiKaldir();
     await Notifications.dismissNotificationAsync(CIKIS_ID).catch(() => undefined);
-    return ad;
+    return onceki?.ad ?? ad;
 }
 
 export async function iosCamiHaricindenCikar(id: string): Promise<void> {
-    await Depolama.guncelle<IosCamiDurumu>(DURUM, (d) => {
-        const durum = d ?? BOS_DURUM;
-        const haric = { ...durum.haric };
-        delete haric[id];
-        return { ...durum, haric };
-    });
+    await iosCamiYeriniGuncelle(id, { durum: 'normal' });
 }
 
 /** Seyahat bölgesinin yanına eklenecek cami bölgeleri (kapalıysa boş). Hata bölge kurulumunu düşürmez. */
@@ -106,9 +123,12 @@ export async function iosCamiBolgeleriniHazirla(lat: number, lng: number): Promi
         if (!(await iosCamiBildirimiAcikMi())) return [];
         const { yakinCamileriBul } = require('./IosCamiAramaServisi') as typeof import('./IosCamiAramaServisi');
         const camiler = await yakinCamileriBul(lat, lng, 30);
-        const haric = Object.keys((await Depolama.oku<IosCamiDurumu>(DURUM).catch(() => null))?.haric ?? {});
-        const bolgeler = iosCamiBolgeleri(camiler, haric);
-        const adlar = Object.fromEntries(camiler.map((c) => [c.id, c.ad]));
+        const yerler = await iosCamiYerleriniOku();
+        const bolgeler = iosCamiBolgeleri(camiler, yerler, { lat, lng });
+        const adlar = {
+            ...Object.fromEntries(camiler.map((c) => [c.id, c.ad])),
+            ...Object.fromEntries(Object.entries(yerler).flatMap(([id, y]) => (y.ad ? [[id, y.ad]] : []))),
+        };
         await Depolama.guncelle<IosCamiDurumu>(DURUM, (d) => ({ ...(d ?? BOS_DURUM), adlar, kayitMs: Date.now() }));
         return bolgeler;
     } catch (e) {
@@ -196,7 +216,7 @@ export async function iosCamiOlayiniIsle(giris: boolean, bolgeKimligi: string, s
         const durum = (await Depolama.oku<IosCamiDurumu>(DURUM)) ?? BOS_DURUM;
         if (simdiMs - durum.kayitMs < IOS_KAYIT_SESSIZ_MS) return;
         const yer = iosCamiKimligi(bolgeKimligi);
-        if (durum.haric?.[yer] !== undefined) return;
+        if ((await iosCamiYerleriniOku())[yer]?.durum === 'haric') return;
         if (giris) await girisIsle(yer, simdiMs);
         else await cikisIsle(yer, simdiMs);
     } catch (e) {

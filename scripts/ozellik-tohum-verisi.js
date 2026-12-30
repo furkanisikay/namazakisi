@@ -591,7 +591,7 @@ function ozellikTohumVerisi({ varyant = 'ozellik', tema = 'acik', boylam } = {})
     if (varyant === 'cami') {
         // iPhone camiye giris/cikis bildirimi ACIK + bir yer "Cami degil" isaretli (kartin geri alma satiri).
         depo['@namaz_akisi/ios_cami_bildirimi'] = JSON.stringify({ aktif: true });
-        depo['@namaz_akisi/ios_cami_durumu'] = JSON.stringify({ adlar: {}, kayitMs: 0, camide: null, haric: { 'osm:n1': 'Sitenin mescidi' } });
+        depo['@namaz_akisi/ios_cami_yerleri'] = JSON.stringify({ 'osm:n1': { durum: 'haric', ad: 'Sitenin mescidi' } });
     }
 
     if (varyant === 'bildirim') {

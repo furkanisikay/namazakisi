@@ -325,6 +325,8 @@ export const DEPOLAMA_ANAHTARLARI = {
   // iPhone camiye giriş/çıkış bildirimi açık mı + izlenen camilerin adları ve camide kaydı. Cihaza özgü → yedeklenmez.
   IOS_CAMI_BILDIRIMI: '@namaz_akisi/ios_cami_bildirimi',
   IOS_CAMI_DURUMU: '@namaz_akisi/ios_cami_durumu',
+  /** iPhone'da kullanıcının yerleri (kendi eklediği, favori, "cami değil"); Android'de native `CamiDepo`. */
+  IOS_CAMI_YERLERI: '@namaz_akisi/ios_cami_yerleri',
   // "Basılı tutun: cemaatle" ipucu ilk cemaat işaretinden sonra kaybolur; ekran kolaylığı → yedeklenmez.
   CEMAAT_IPUCU_KULLANILDI: '@namaz_akisi/cemaat_ipucu_kullanildi',
   // 3B namaz rehberi: seçili figür, açık yön işaretleri, ipucu görüldü mü. Ekran kolaylığı → yedeklenmez.

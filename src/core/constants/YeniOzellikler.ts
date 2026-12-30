@@ -92,6 +92,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
         detaylar: [
             'Önünden geçmek ya da vakit dışında uğramak sayılmaz',
             'Yanından sık geçtiğiniz bir yere "Cami değil" diyebilirsiniz, orada bir daha sorulmaz',
+            'İş yerinizin mescidi gibi kendi yerlerinizi Camilerim haritasından ekleyebilirsiniz',
             'Bildirimdeki "Kıldım" uygulamayı açmadan işaretler ve kısa bir dua gösterir',
         ],
         ikon: 'mosque',

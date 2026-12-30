@@ -37,6 +37,8 @@ const mockCamiBildirimi: { acik: boolean; sorun: 'izin' | 'konum' | null; haricl
     geriAl: jest.fn(),
 };
 jest.mock('../../hooks/useIosCamiBildirimi', () => ({ useIosCamiBildirimi: () => mockCamiBildirimi }));
+const mockGit = jest.fn();
+jest.mock('@react-navigation/native', () => ({ useNavigation: () => ({ navigate: mockGit }) }));
 
 const mockCamiler = jest.fn();
 jest.mock('../../../domain/services/IosCamiAramaServisi', () => ({
@@ -120,6 +122,10 @@ describe('NamazdaSessizIosSayfasi', () => {
         expect(ekran.getByText('Ev yanı mescit · cami değil')).toBeTruthy();
         fireEvent.press(ekran.getByTestId('cami-haric-geri-osm:n9'));
         expect(mockCamiBildirimi.geriAl).toHaveBeenCalledWith('osm:n9');
+
+        // Haritada kendi yerinizi ekler, favori seçersiniz.
+        fireEvent.press(ekran.getByTestId('camilerim'));
+        expect(mockGit).toHaveBeenCalledWith('Camilerim');
         await waitFor(() => expect(mockCamiler).toHaveBeenCalled());
     });
 });

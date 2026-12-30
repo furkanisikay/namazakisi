@@ -19,6 +19,7 @@
 import * as React from 'react';
 import { useEffect, useMemo, useState } from 'react';
 import { Linking, ScrollView, Text, TouchableOpacity, View } from 'react-native';
+import { useNavigation } from '@react-navigation/native';
 import FontAwesome5 from '@expo/vector-icons/FontAwesome5';
 import { useRenkler } from '../../core/theme';
 import { useAppSelector } from '../store/hooks';
@@ -36,6 +37,7 @@ import { bicim } from '../../core/dil/aktifDil';
 import { useMetin } from '../hooks/useMetin';
 import { useIosCamiBildirimi } from '../hooks/useIosCamiBildirimi';
 import { Anahtar } from '../components/common/Anahtar';
+import { YonluIkon } from '../components/common/YonluIkon';
 
 const CAMI_SAYISI = 4;
 
@@ -60,6 +62,7 @@ export const NamazdaSessizIosSayfasi: React.FC = () => {
     const m = metinler.cami.ios;
     const ms = metinler.cami.sessiz;
     const camiBildirimi = useIosCamiBildirimi();
+    const navigation = useNavigation() as unknown as { navigate: (ekran: 'Camilerim') => void };
     const koordinat = useAppSelector((s) => s.konum.koordinatlar);
     const { kurulum, adimiDegistir, dakikaYaz } = useIosSessizKurulum();
     const [camiler, setCamiler] = useState<YakinCamiOzeti[] | null>(null);
@@ -180,6 +183,20 @@ export const NamazdaSessizIosSayfasi: React.FC = () => {
                             </TouchableOpacity>
                         </View>
                     ))}
+                    <TouchableOpacity
+                        testID="camilerim"
+                        onPress={() => navigation.navigate('Camilerim')}
+                        accessibilityRole="button"
+                        accessibilityLabel={ms.camilerimErisimBos}
+                        className="flex-row items-center mt-4 pt-4"
+                        style={{ minHeight: 44, borderTopWidth: 1, borderTopColor: renkler.sinir }}
+                    >
+                        <FontAwesome5 name="map-marked-alt" size={14} color={renkler.birincil} solid />
+                        <Text className="text-sm font-semibold ml-3 flex-1" style={{ color: renkler.metin }}>
+                            {ms.camilerim}
+                        </Text>
+                        <YonluIkon name="chevron-right" size={12} color={renkler.metinIkincil} />
+                    </TouchableOpacity>
                 </View>
 
                 <View className="p-5" style={kart}>

@@ -61,10 +61,27 @@ describe('iosCamiBolgeleri', () => {
     });
     it('"Cami değil" denen yer izlenmez, yerine sıradaki girer', () => {
         const liste = Array.from({ length: 20 }, (_, i) => cami(i, i * 100));
-        const b = iosCamiBolgeleri(liste, ['osm:n0']);
+        const b = iosCamiBolgeleri(liste, { 'osm:n0': { durum: 'haric' } });
         expect(b).toHaveLength(IOS_CAMI_AZAMI);
         expect(b.map((x) => x.identifier)).not.toContain('cami:osm:n0');
         expect(b[0].identifier).toBe('cami:osm:n1');
+    });
+    it('kendi eklenen ve favori yerler önce gelir, büyütülen daire korunur, uzaktaki favori girmez', () => {
+        const liste = Array.from({ length: 20 }, (_, i) => cami(i, i * 100));
+        const b = iosCamiBolgeleri(
+            liste,
+            {
+                'kendi:1': { durum: 'normal', kendi: true, ad: 'İş yerinin mescidi', lat: 41.001, lng: 29, alanM: 150 },
+                'osm:n7': { durum: 'favori', lat: 41, lng: 29.001 },
+                'osm:uzak': { durum: 'favori', lat: 42, lng: 29 },
+            },
+            { lat: 41, lng: 29 },
+        );
+        expect(b.slice(0, 2).map((x) => x.identifier)).toEqual(['cami:osm:n7', 'cami:kendi:1']);
+        expect(b[1].radius).toBe(150);
+        expect(b.map((x) => x.identifier)).not.toContain('cami:osm:uzak');
+        expect(b.filter((x) => x.identifier === 'cami:osm:n7')).toHaveLength(1);
+        expect(b).toHaveLength(IOS_CAMI_AZAMI);
     });
     it('kimlik ayrıştırma', () => {
         expect(iosCamiBolgesiMi('cami:osm:n5')).toBe(true);

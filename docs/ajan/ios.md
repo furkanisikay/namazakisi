@@ -176,7 +176,7 @@ Yeni bir Android özelliği eklerken bu tabloya bak; iOS karşılığı yoksa "n
 | Otomasyon TETİĞİ ("vakit girdi/çıkıyor", "camidesiniz") | ✅ Locale olayı + bildirim anahtar kelimesi | ❌ | HAYIR: üçüncü taraf uygulama Kısayollar'a kişisel otomasyon tetiği tanımlayamaz. Yedek: Kısayollar "Günün saati" tetiği + "Sıradaki namaz" eylemi | — |
 | Asistan (AppFunctions ↔ App Intents) | 🟡 üç fonksiyon, Gemini önizlemede | ✅ aynı üç eylem Siri'de | Evet | — |
 | Odak/Rahatsız Etmeyin uyumu | ✅ Namaz modu (DND kuralı) | 🟡 Odak filtresi yalnız uygulamanın kendi uyarılarını susturur | Uygulama Odak AÇAMAZ | — |
-| Camideyim / Namaz modu | ✅ | 🟡 giriş/çıkış bildirimi ✅ ("Camidesiniz", çıkışta "Kıldınız mı?", "Cami değil"); sessize alma Odak rehberiyle; harita, kendi yeriniz, camide muhafızın sertleşmemesi YOK | Uygulama Odak AÇAMAZ; bölge izleme en çok 20 bölge, ~100 m ölçek | Yapıldı |
+| Camideyim / Namaz modu | ✅ | 🟡 giriş/çıkış bildirimi ✅ ("Camidesiniz", çıkışta "Kıldınız mı?", "Cami değil"); Camilerim haritası, kendi yeriniz, favori ✅; sessize alma Odak rehberiyle; camide muhafızın sertleşmemesi ve algılama alanı ayarı YOK | Uygulama Odak AÇAMAZ; bölge izleme en çok 20 bölge, ~100 m ölçek | Yapıldı |
 | Sesli okuma | ✅ TTS alarmı, sessiz modu deler | 🟡 bildirim sesi olarak sentez, sessiz anahtarında duyulmaz | Sessizliği yalnız AlarmKit deler | — |
 | Gerçek alarm | ✅ | 🟡 AlarmKit (iOS 26+, izinle); ses kullanıcıya göre değil `.default` | Evet | — |
 | Bildirim sesi / titreşim seçimi | ✅ | 🟡 ses ✅ (uygulamanın 4 sesi + kendi dosyanız, ≤29,5 sn'ye kırpılır), titreşim ❌ | Sistem ses seçicisi yok; titreşim: uygulama denetleyemez | — |

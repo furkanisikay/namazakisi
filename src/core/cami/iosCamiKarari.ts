@@ -9,6 +9,8 @@
  */
 import type { WidgetVakitAni } from '../widget/widgetYuku';
 import { aktifVakitBul } from '../widget/widgetYuku';
+import type { YerKaydi } from './camiTipleri';
+import { mesafeM } from './geometri';
 
 export const IOS_CAMI_ONEKI = 'cami:';
 /** iOS'un güvenilir izleyebildiği en küçük ölçek civarı; daha küçük daire olay üretmeyebilir. */
@@ -48,19 +50,34 @@ export interface IosCamiBolgesi {
     notifyOnExit: true;
 }
 
-/** `haric`: kullanıcının "Cami değil" dediği yerler; izlenmez, yerine sıradaki cami girer. */
-export function iosCamiBolgeleri(camiler: readonly IosCamiOzeti[], haric: readonly string[] = []): IosCamiBolgesi[] {
-    return camiler
-        .filter((c) => c.mesafeM <= IOS_CAMI_UZAKLIK_M && !haric.includes(c.id))
-        .slice(0, IOS_CAMI_AZAMI)
-        .map((c) => ({
-            identifier: IOS_CAMI_ONEKI + c.id,
-            latitude: c.lat,
-            longitude: c.lng,
-            radius: IOS_CAMI_YARICAP_M,
-            notifyOnEnter: true,
-            notifyOnExit: true,
-        }));
+/**
+ * İzlenecek bölgeler. Önce kullanıcının kendi eklediği ve favori yerleri (merkeze 5 km içinde),
+ * sonra en yakın camiler; "Cami değil" denenler hiç girmez. Kullanıcı daireyi büyüttüyse
+ * o yarıçap kullanılır (100 m altı iOS'ta güvenilir değil, alt sınır odur).
+ */
+export function iosCamiBolgeleri(
+    camiler: readonly IosCamiOzeti[],
+    yerler: Readonly<Record<string, YerKaydi>> = {},
+    merkez: { lat: number; lng: number } | null = null,
+): IosCamiBolgesi[] {
+    const bolge = (id: string, lat: number, lng: number): IosCamiBolgesi => ({
+        identifier: IOS_CAMI_ONEKI + id,
+        latitude: lat,
+        longitude: lng,
+        radius: Math.max(IOS_CAMI_YARICAP_M, yerler[id]?.alanM ?? 0),
+        notifyOnEnter: true,
+        notifyOnExit: true,
+    });
+    const secilen = merkez
+        ? Object.entries(yerler)
+              .filter(([, y]) => (y.kendi || y.durum === 'favori') && y.durum !== 'haric' && y.lat != null && y.lng != null)
+              .map(([id, y]) => ({ id, lat: y.lat as number, lng: y.lng as number, m: mesafeM(merkez.lat, merkez.lng, y.lat as number, y.lng as number) }))
+              .filter((y) => y.m <= IOS_CAMI_UZAKLIK_M)
+              .sort((a, b) => a.m - b.m)
+        : [];
+    const alinan = new Set(secilen.map((y) => y.id));
+    const yakin = camiler.filter((c) => c.mesafeM <= IOS_CAMI_UZAKLIK_M && yerler[c.id]?.durum !== 'haric' && !alinan.has(c.id));
+    return [...secilen.map((y) => bolge(y.id, y.lat, y.lng)), ...yakin.map((c) => bolge(c.id, c.lat, c.lng))].slice(0, IOS_CAMI_AZAMI);
 }
 
 export const iosCamiBolgesiMi = (kimlik: string | undefined | null): kimlik is string =>

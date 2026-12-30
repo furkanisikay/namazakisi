@@ -10,7 +10,7 @@
  * native'e doğru kaydı yazar; Namaz modu erişimi yoksa rehber çıkar.
  */
 import React from 'react';
-import { StyleSheet } from 'react-native';
+import { Platform, StyleSheet } from 'react-native';
 import { act, fireEvent, render, waitFor } from '@testing-library/react-native';
 import * as Location from 'expo-location';
 import { useAppSelector } from '../../store/hooks';
@@ -596,6 +596,8 @@ describe('NamazdaSessizSayfasi — İngilizce', () => {
     });
 
     it('köprü yoksa boş durum İngilizce', async () => {
+        // Köprüsüz Android (iPhone'da Camilerim uygulamanın kendi deposuyla açılır).
+        const platform = jest.replaceProperty(Platform, 'OS', 'android');
         k.camiModuluVarMi.mockReturnValue(false);
         const e = render(<NamazdaSessizSayfasi />);
         await bosalt();
@@ -603,6 +605,10 @@ describe('NamazdaSessizSayfasi — İngilizce', () => {
         const c = render(<CamilerimSayfasi />);
         await bosalt();
         expect(kalan(c.toJSON())).toEqual([]);
+        // Platformu geri almadan sök: dil geri alınınca yeniden çizim iPhone kancasına düşmesin.
+        c.unmount();
+        e.unmount();
+        platform.restore();
     });
 
     it('Namaz modu erişim rehberi İngilizce', async () => {
