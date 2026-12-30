@@ -1,73 +1,81 @@
 {
- "surum": 1,
- "hutbeler": [
-  {
-   "tarih": "2026-12-25",
-   "baslik": "Muhasebe",
-   "metin": [
-    "Muhterem Müslümanlar!",
-    "Zaman, bir su misali akıp gidiyor. Günler aylara, aylar yıllara eklenirken ömür sermayemiz yavaş yavaş tükeniyor. Her koparılan takvim yaprağı bizlere şu hakikatleri haykırıyor: Ey İnsan! Her günün paha biçilmez bir hazinedir ve ebedi hayata doğru attığın bir adımdır. Ey İnsan! Hayatının muhasebesini yapmalı, hesaba çekilmeden önce kendini hesaba çekmelisin. Ve Ey İnsan! Doğrularını ve yanlışlarını gözden geçirmeli, iyiliklere yol alırken kötülüklerden uzaklaşmalısın.",
-    "Aziz Müminler!",
-    "Bir ayet-i kerimede Yüce Rabbimiz şöyle buyurmaktadır: “Ey iman edenler! Allah’a karşı gelmekten sakının ve herkes, yarın için önceden ne göndermiş olduğuna baksın. Allah’a karşı gelmekten sakının. Şüphesiz Allah, yaptıklarınızdan hakkıyla haberdardır.”¹ Bu ilahi ikaz, geçmişin pişmanlıklarına hapsolmamız için değildir. Bu ilahi ikaz; Rabbimize, kendimize, ailemize ve çevremize karşı sorumluluklarımızı ne ölçüde yerine getirdiğimizi vicdan terazimizde tartmak içindir. Bu ilahi ikaz; “Yarın başlarım!” diye ertelediğimiz ibadetlerin mahcubiyetini, kırdığımız gönüllerin sızısını, bir iyiliği ertelemenin hüznünü içimizde hissetmemiz içindir. Bu ilahi ikaz; kalbimizi hasetten, dilimizi yalandan, gözümüzü haramdan korumamız; hatalarımızı fark etmemiz, günahlarımıza tövbe etmemiz içindir.",
-    "Kardeşlerim!",
-    "Yeni bir miladi yılın arefesindeyiz. Bu günler; hanelerin, işyerlerinin ve sokakların inancımızda ve kültürümüzde yeri olmayan semboller ve figürlerle donatıldığı günler olmamalıdır. Bu günler; kimliğimizle bağdaşmayan eğlencelerin düzenlendiği, kazanana hiçbir hayır getirmeyen kumar, piyango ve şans oyunlarına tamah edildiği günler olmamalıdır. Bugünlerde önceliğimiz; ömrümüzü nerede tükettiğimizi, gençliğimizi nerede ve nasıl geçirdiğimizi, malımızı nereden kazanıp nereye harcadığımızı, öğrendiklerimizle amel edip etmediğimizi² gözden geçirmek olmalıdır. Önceliğimiz, başkalarının yanlışlarıyla ilgilenmek yerine kendi kusurlarımızla yüzleşmek olmalıdır.",
-    "Aziz Müslümanlar!",
-    "Geliniz, üç aylar gibi manevi bir iklimin içinden geçtiğimiz şu günlerde yaptıklarımızı ve yapamadıklarımızı muhasebe edelim. Bir seneye veda ederken kendimize şu soruları soralım: En son hangi muhtaca ve mazluma el uzattık? Hangi yetim ve öksüzün duasına talip olduk? En son hangi hastanın başucuna vardık? Hangi yaşlının gönlünü hoş eyledik? Ailemizde sevgiyi, akrabalıkta merhameti ve komşulukta muhabbeti hâkim kılabildik mi? Anne ve babamızın, eşimiz ve çocuklarımızın haklarını gözetebildik mi? Hayrın anahtarı şerrin kilidi olabildik mi? Hâsılı Kardeşlerim! Cenâb-ı Hakk’alayık bir kul, Sevgili Peygamberimiz (s.a.s)’e layık bir ümmet olabildik mi?",
-    "Bu vesile ile yeni miladi yılın vatanımıza, milletimize ve bütün İslam âlemine hayırlı olmasını Cenâb-ı Hak’tan niyaz ediyoruz. Hutbemizi, Peygamber Efendimiz (s.a.s)’in şu hadis-i şerifleriyle bitiriyoruz:“Akıllı kişi kendisini hesaba çeken ve ölümden sonrası için çalışandır...”³"
-   ],
-   "dipnot": [
-    "Haşr, 59/18.",
-    "Tirmizî, Sıfatü’l-kıyâme, 1.",
-    "Tirmizî, Sıfatü’l-kıyâme, 25."
-   ],
-   "belge": "https://dinhizmetleri.diyanet.gov.tr/Documents/Muhasebe.pdf",
-   "ses": "https://dinhizmetleri.diyanet.gov.tr/Documents/Sesli%20Hutbe%20(Muhasebe).mp3",
-   "oz": {
-    "sozler": [
-     "Doğrularını ve yanlışlarını gözden geçirmeli, iyiliklere yol alırken kötülüklerden uzaklaşmalısın.",
-     "Önceliğimiz, başkalarının yanlışlarıyla ilgilenmek yerine kendi kusurlarımızla yüzleşmek olmalıdır.",
-     "Geliniz, üç aylar gibi manevi bir iklimin içinden geçtiğimiz şu günlerde yaptıklarımızı ve yapamadıklarımızı muhasebe edelim."
-    ],
-    "ayet": {
-     "metin": "“Ey iman edenler! Allah’a karşı gelmekten sakının ve herkes, yarın için önceden ne göndermiş olduğuna baksın. Allah’a karşı gelmekten sakının. Şüphesiz Allah, yaptıklarınızdan hakkıyla haberdardır.”",
-     "kunye": "Haşr, 59/18"
+  "surum": 1,
+  "hutbeler": [
+    {
+      "tarih": "2026-12-25",
+      "baslik": "Muhasebe",
+      "metin": [
+        "Muhterem Müslümanlar!",
+        "Zaman, bir su misali akıp gidiyor. Günler aylara, aylar yıllara eklenirken ömür sermayemiz yavaş yavaş tükeniyor. Her koparılan takvim yaprağı bizlere şu hakikatleri haykırıyor: Ey İnsan! Her günün paha biçilmez bir hazinedir ve ebedi hayata doğru attığın bir adımdır. Ey İnsan! Hayatının muhasebesini yapmalı, hesaba çekilmeden önce kendini hesaba çekmelisin. Ve Ey İnsan! Doğrularını ve yanlışlarını gözden geçirmeli, iyiliklere yol alırken kötülüklerden uzaklaşmalısın.",
+        "Aziz Müminler!",
+        "Bir ayet-i kerimede Yüce Rabbimiz şöyle buyurmaktadır: “Ey iman edenler! Allah’a karşı gelmekten sakının ve herkes, yarın için önceden ne göndermiş olduğuna baksın. Allah’a karşı gelmekten sakının. Şüphesiz Allah, yaptıklarınızdan hakkıyla haberdardır.”¹ Bu ilahi ikaz, geçmişin pişmanlıklarına hapsolmamız için değildir. Bu ilahi ikaz; Rabbimize, kendimize, ailemize ve çevremize karşı sorumluluklarımızı ne ölçüde yerine getirdiğimizi vicdan terazimizde tartmak içindir. Bu ilahi ikaz; “Yarın başlarım!” diye ertelediğimiz ibadetlerin mahcubiyetini, kırdığımız gönüllerin sızısını, bir iyiliği ertelemenin hüznünü içimizde hissetmemiz içindir. Bu ilahi ikaz; kalbimizi hasetten, dilimizi yalandan, gözümüzü haramdan korumamız; hatalarımızı fark etmemiz, günahlarımıza tövbe etmemiz içindir.",
+        "Kardeşlerim!",
+        "Yeni bir miladi yılın arefesindeyiz. Bu günler; hanelerin, işyerlerinin ve sokakların inancımızda ve kültürümüzde yeri olmayan semboller ve figürlerle donatıldığı günler olmamalıdır. Bu günler; kimliğimizle bağdaşmayan eğlencelerin düzenlendiği, kazanana hiçbir hayır getirmeyen kumar, piyango ve şans oyunlarına tamah edildiği günler olmamalıdır. Bugünlerde önceliğimiz; ömrümüzü nerede tükettiğimizi, gençliğimizi nerede ve nasıl geçirdiğimizi, malımızı nereden kazanıp nereye harcadığımızı, öğrendiklerimizle amel edip etmediğimizi² gözden geçirmek olmalıdır. Önceliğimiz, başkalarının yanlışlarıyla ilgilenmek yerine kendi kusurlarımızla yüzleşmek olmalıdır.",
+        "Aziz Müslümanlar!",
+        "Geliniz, üç aylar gibi manevi bir iklimin içinden geçtiğimiz şu günlerde yaptıklarımızı ve yapamadıklarımızı muhasebe edelim. Bir seneye veda ederken kendimize şu soruları soralım: En son hangi muhtaca ve mazluma el uzattık? Hangi yetim ve öksüzün duasına talip olduk? En son hangi hastanın başucuna vardık? Hangi yaşlının gönlünü hoş eyledik? Ailemizde sevgiyi, akrabalıkta merhameti ve komşulukta muhabbeti hâkim kılabildik mi? Anne ve babamızın, eşimiz ve çocuklarımızın haklarını gözetebildik mi? Hayrın anahtarı şerrin kilidi olabildik mi? Hâsılı Kardeşlerim! Cenâb-ı Hakk’alayık bir kul, Sevgili Peygamberimiz (s.a.s)’e layık bir ümmet olabildik mi?",
+        "Bu vesile ile yeni miladi yılın vatanımıza, milletimize ve bütün İslam âlemine hayırlı olmasını Cenâb-ı Hak’tan niyaz ediyoruz. Hutbemizi, Peygamber Efendimiz (s.a.s)’in şu hadis-i şerifleriyle bitiriyoruz:“Akıllı kişi kendisini hesaba çeken ve ölümden sonrası için çalışandır...”³"
+      ],
+      "dipnot": [
+        "Haşr, 59/18.",
+        "Tirmizî, Sıfatü’l-kıyâme, 1.",
+        "Tirmizî, Sıfatü’l-kıyâme, 25."
+      ],
+      "belge": "https://dinhizmetleri.diyanet.gov.tr/Documents/Muhasebe.pdf",
+      "ses": "https://dinhizmetleri.diyanet.gov.tr/Documents/Sesli%20Hutbe%20(Muhasebe).mp3",
+      "oz": {
+        "sozler": [
+          "Doğrularını ve yanlışlarını gözden geçirmeli, iyiliklere yol alırken kötülüklerden uzaklaşmalısın.",
+          "Önceliğimiz, başkalarının yanlışlarıyla ilgilenmek yerine kendi kusurlarımızla yüzleşmek olmalıdır.",
+          "Geliniz, üç aylar gibi manevi bir iklimin içinden geçtiğimiz şu günlerde yaptıklarımızı ve yapamadıklarımızı muhasebe edelim."
+        ],
+        "ayet": {
+          "metin": "“Ey iman edenler! Allah’a karşı gelmekten sakının ve herkes, yarın için önceden ne göndermiş olduğuna baksın. Allah’a karşı gelmekten sakının. Şüphesiz Allah, yaptıklarınızdan hakkıyla haberdardır.”",
+          "kunye": "Haşr, 59/18"
+        },
+        "hadis": {
+          "metin": "“Akıllı kişi kendisini hesaba çeken ve ölümden sonrası için çalışandır...”",
+          "kunye": "Tirmizî, Sıfatü’l-kıyâme, 25"
+        },
+        "soru": "En son hangi muhtaca ve mazluma el uzattık?"
+      }
     },
-    "hadis": {
-     "metin": "“Akıllı kişi kendisini hesaba çeken ve ölümden sonrası için çalışandır...”",
-     "kunye": "Tirmizî, Sıfatü’l-kıyâme, 25"
+    {
+      "tarih": "2026-12-18",
+      "baslik": "Söz Sorumluluğu",
+      "metin": [
+        "Muhterem Müslümanlar!",
+        "Zaman, bir su misali akıp gidiyor. Günler aylara, aylar yıllara eklenirken ömür sermayemiz yavaş yavaş tükeniyor. Her koparılan takvim yaprağı bizlere şu hakikatleri haykırıyor: Ey İnsan! Her günün paha biçilmez bir hazinedir ve ebedi hayata doğru attığın bir adımdır. Ey İnsan! Hayatının muhasebesini yapmalı, hesaba çekilmeden önce kendini hesaba çekmelisin. Ve Ey İnsan! Doğrularını ve yanlışlarını gözden geçirmeli, iyiliklere yol alırken kötülüklerden uzaklaşmalısın.",
+        "Aziz Müminler!",
+        "Bir ayet-i kerimede Yüce Rabbimiz şöyle buyurmaktadır: “Ey iman edenler! Allah’a karşı gelmekten sakının ve herkes, yarın için önceden ne göndermiş olduğuna baksın. Allah’a karşı gelmekten sakının. Şüphesiz Allah, yaptıklarınızdan hakkıyla haberdardır.”¹ Bu ilahi ikaz, geçmişin pişmanlıklarına hapsolmamız için değildir. Bu ilahi ikaz; Rabbimize, kendimize, ailemize ve çevremize karşı sorumluluklarımızı ne ölçüde yerine getirdiğimizi vicdan terazimizde tartmak içindir. Bu ilahi ikaz; “Yarın başlarım!” diye ertelediğimiz ibadetlerin mahcubiyetini, kırdığımız gönüllerin sızısını, bir iyiliği ertelemenin hüznünü içimizde hissetmemiz içindir. Bu ilahi ikaz; kalbimizi hasetten, dilimizi yalandan, gözümüzü haramdan korumamız; hatalarımızı fark etmemiz, günahlarımıza tövbe etmemiz içindir.",
+        "Kardeşlerim!",
+        "Yeni bir miladi yılın arefesindeyiz. Bu günler; hanelerin, işyerlerinin ve sokakların inancımızda ve kültürümüzde yeri olmayan semboller ve figürlerle donatıldığı günler olmamalıdır. Bu günler; kimliğimizle bağdaşmayan eğlencelerin düzenlendiği, kazanana hiçbir hayır getirmeyen kumar, piyango ve şans oyunlarına tamah edildiği günler olmamalıdır. Bugünlerde önceliğimiz; ömrümüzü nerede tükettiğimizi, gençliğimizi nerede ve nasıl geçirdiğimizi, malımızı nereden kazanıp nereye harcadığımızı, öğrendiklerimizle amel edip etmediğimizi² gözden geçirmek olmalıdır. Önceliğimiz, başkalarının yanlışlarıyla ilgilenmek yerine kendi kusurlarımızla yüzleşmek olmalıdır.",
+        "Aziz Müslümanlar!",
+        "Geliniz, üç aylar gibi manevi bir iklimin içinden geçtiğimiz şu günlerde yaptıklarımızı ve yapamadıklarımızı muhasebe edelim. Bir seneye veda ederken kendimize şu soruları soralım: En son hangi muhtaca ve mazluma el uzattık? Hangi yetim ve öksüzün duasına talip olduk? En son hangi hastanın başucuna vardık? Hangi yaşlının gönlünü hoş eyledik? Ailemizde sevgiyi, akrabalıkta merhameti ve komşulukta muhabbeti hâkim kılabildik mi? Anne ve babamızın, eşimiz ve çocuklarımızın haklarını gözetebildik mi? Hayrın anahtarı şerrin kilidi olabildik mi? Hâsılı Kardeşlerim! Cenâb-ı Hakk’alayık bir kul, Sevgili Peygamberimiz (s.a.s)’e layık bir ümmet olabildik mi?",
+        "Bu vesile ile yeni miladi yılın vatanımıza, milletimize ve bütün İslam âlemine hayırlı olmasını Cenâb-ı Hak’tan niyaz ediyoruz. Hutbemizi, Peygamber Efendimiz (s.a.s)’in şu hadis-i şerifleriyle bitiriyoruz:“Akıllı kişi kendisini hesaba çeken ve ölümden sonrası için çalışandır...”³"
+      ],
+      "dipnot": [],
+      "belge": "https://dinhizmetleri.diyanet.gov.tr/Documents/S%C3%B6z%20Sorumlulu%C4%9Fu.pdf",
+      "ses": "https://dinhizmetleri.diyanet.gov.tr/Documents/Sesli%20Hutbe%20(S%C3%B6z%20Sorumlulu%C4%9Fu).mp3"
     },
-    "soru": "Bir seneye veda ederken kendimize şu soruları soralım: En son hangi muhtaca ve mazluma el uzattık?"
-   }
-  },
-  {
-   "tarih": "2026-12-18",
-   "baslik": "Söz Sorumluluğu",
-   "metin": [
-    "Muhterem Müslümanlar!"
-   ],
-   "dipnot": [],
-   "belge": "https://dinhizmetleri.diyanet.gov.tr/Documents/S%C3%B6z%20Sorumlulu%C4%9Fu.pdf",
-   "ses": "https://dinhizmetleri.diyanet.gov.tr/Documents/Sesli%20Hutbe%20(S%C3%B6z%20Sorumlulu%C4%9Fu).mp3"
-  },
-  {
-   "tarih": "2026-12-11",
-   "baslik": "Rağbetin Sabahında",
-   "metin": [
-    "Muhterem Müslümanlar!"
-   ],
-   "dipnot": [],
-   "belge": "https://dinhizmetleri.diyanet.gov.tr/Documents/Ra%C4%9Fbetin%20Sabah%C4%B1nda.pdf",
-   "ses": "https://dinhizmetleri.diyanet.gov.tr/Documents/Sesli%20Hutbe%20(Ra%C4%9Fbetin%20Sabah%C4%B1nda).mp3"
-  },
-  {
-   "tarih": "2026-12-04",
-   "baslik": "Üç Aylar",
-   "metin": [
-    "Muhterem Müslümanlar!"
-   ],
-   "dipnot": [],
-   "belge": "https://dinhizmetleri.diyanet.gov.tr/Documents/U%CC%88c%CC%A7%20Aylar.pdf",
-   "ses": "https://dinhizmetleri.diyanet.gov.tr/Documents/Sesli%20Hutbe%20(U%CC%88c%CC%A7%20Aylar).mp3"
-  }
- ]
+    {
+      "tarih": "2026-12-11",
+      "baslik": "Rağbetin Sabahında",
+      "metin": [
+        "Muhterem Müslümanlar!"
+      ],
+      "dipnot": [],
+      "belge": "https://dinhizmetleri.diyanet.gov.tr/Documents/Ra%C4%9Fbetin%20Sabah%C4%B1nda.pdf",
+      "ses": "https://dinhizmetleri.diyanet.gov.tr/Documents/Sesli%20Hutbe%20(Ra%C4%9Fbetin%20Sabah%C4%B1nda).mp3"
+    },
+    {
+      "tarih": "2026-12-04",
+      "baslik": "Üç Aylar",
+      "metin": [
+        "Muhterem Müslümanlar!"
+      ],
+      "dipnot": [],
+      "belge": "https://dinhizmetleri.diyanet.gov.tr/Documents/U%CC%88c%CC%A7%20Aylar.pdf",
+      "ses": "https://dinhizmetleri.diyanet.gov.tr/Documents/Sesli%20Hutbe%20(U%CC%88c%CC%A7%20Aylar).mp3"
+    }
+  ]
 }

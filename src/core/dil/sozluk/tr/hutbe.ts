@@ -28,7 +28,7 @@ export const hutbe = {
   ayar: {
     ozet: 'Konusu hatırlatmada görünür',
     dil: 'Hutbenin dili',
-    telefon: 'Hutbede telefonu bırakma',
+    telefon: 'Hutbede telefon hatırlatması',
     telefonOzeti: 'Yalnız camide, telefon elinizde kalırsa',
   },
   bildirim: {

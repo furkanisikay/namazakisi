@@ -58,15 +58,17 @@ export const HutbePaylasModali: React.FC<Props> = ({ gorunur, onKapat, soz, kuny
                 <Text allowFontScaling={false} rakamKoru adjustsFontSizeToFit numberOfLines={11} style={[hutbeYazisi(yaziTipi), { maxHeight: y * 0.56, fontSize: g * boy, lineHeight: g * boy * 1.4, color: '#FFFFFF' }]}>
                   {soz}
                 </Text>
-                <Text allowFontScaling={false} rakamKoru style={{ marginTop: g * 0.03, fontSize: g * 0.034, fontWeight: '600', color: '#FFFFFF' }}>
-                  {kunye}
-                </Text>
-              </View>
-              <View style={{ position: 'absolute', end: g * 0.05, bottom: g * 0.035, flexDirection: 'row', alignItems: 'center', borderRadius: g * 0.05, paddingHorizontal: g * 0.025, paddingVertical: g * 0.012, backgroundColor: 'rgba(11,61,42,0.85)' }}>
-                <Image source={require('../../../../assets/logo-kucuk.webp')} fadeDuration={0} style={{ width: g * 0.055, height: g * 0.055, borderRadius: g * 0.014 }} />
-                <Text allowFontScaling={false} style={{ marginStart: 6, fontSize: g * 0.034, fontWeight: '600', color: '#FFFFFF' }}>
-                  {s.ortak.marka}
-                </Text>
+                <View style={{ marginTop: g * 0.03, flexDirection: 'row', alignItems: 'center', gap: g * 0.03 }}>
+                  <Text allowFontScaling={false} rakamKoru style={{ flex: 1, fontSize: g * 0.034, fontWeight: '600', color: '#FFFFFF' }}>
+                    {kunye}
+                  </Text>
+                  <View style={{ flexDirection: 'row', alignItems: 'center', borderRadius: g * 0.05, paddingHorizontal: g * 0.025, paddingVertical: g * 0.012, backgroundColor: 'rgba(11,61,42,0.85)' }}>
+                    <Image source={require('../../../../assets/logo-kucuk.webp')} fadeDuration={0} style={{ width: g * 0.055, height: g * 0.055, borderRadius: g * 0.014 }} />
+                    <Text allowFontScaling={false} style={{ marginStart: 6, fontSize: g * 0.034, fontWeight: '600', color: '#FFFFFF' }}>
+                      {s.ortak.marka}
+                    </Text>
+                  </View>
+                </View>
               </View>
             </HutbeSahnesi>
           </View>

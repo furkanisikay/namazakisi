@@ -70,6 +70,13 @@ appId: com.furkanisikay.namazakisi
     timeout: 4000
 - takeScreenshot: ozk/110-hutbe-06-buyuk-yazi
 - back
+- tapOn:
+    text: "(Yerini görün|See in text)"
+    index: 0
+- waitForAnimationToEnd:
+    timeout: 4000
+- takeScreenshot: ozk/110-hutbe-10-buyuk-yazida-yeri
+- back
 - scrollUntilVisible:
     element:
       id: "hutbe-soru-hatirlat"
@@ -82,6 +89,11 @@ appId: com.furkanisikay.namazakisi
 - waitForAnimationToEnd:
     timeout: 4000
 - takeScreenshot: ozk/110-hutbe-07-soru
+- tapOn: "Söz Sorumluluğu"
+- waitForAnimationToEnd:
+    timeout: 4000
+- takeScreenshot: ozk/110-hutbe-11-sozler-onaysiz
+- back
 - back
 - tapOn: "English"
 - tapOn:

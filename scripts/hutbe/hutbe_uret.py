@@ -169,12 +169,13 @@ def aday_oz(h):
             hadis = hadis or soz
     duz = re.sub(r'“[^”]*”', ' ⟂ ', yalin(h['metin']))
     cumleler = [c.strip() for c in re.split(r'(?<=[.!?…])\s+', duz) if '⟂' not in c]
-    sorular = [c for c in cumleler if c.endswith('?') and 25 <= len(c) <= 110]
+    # "Şu soruları soralım: En son ... mı?": tek başına okunan kısmı alınır.
+    sorular = [c for c in cumleler if c.endswith('?') and 25 <= len(c.split(': ')[-1]) <= 110]
     bag = r'(Bu|O|Zira|Çünkü|Nitekim|Üstelik|Oysa|Dolayısıyla|Kaldı ki|Bununla|Ancak|Hutbe\w*|This|These|It|They|However|Indeed|Thus|We conclude)\b'
     uygun = [c for c in cumleler if c.endswith('.') and 45 <= len(c) <= 170 and not re.match(bag, c)]
     puan = lambda c: (bool(re.search(r'(lım|lim|malıdır|melidir|yoktur|vardır|değildir)\.$', c)), -abs(len(c) - 95))
     secilen = sorted(uygun, key=puan, reverse=True)[:3]
-    oz = {'sozler': sorted(secilen, key=metin.find), 'ayet': ayet, 'hadis': hadis, 'soru': sorular[0] if sorular else None}
+    oz = {'sozler': sorted(secilen, key=metin.find), 'ayet': ayet, 'hadis': hadis, 'soru': sorular[0].split(': ')[-1] if sorular else None}
     return oz if oz['sozler'] or ayet or hadis else None
 
 
@@ -247,11 +248,11 @@ def sina():
            + t(10, 55, '<b>Tarih: 01.01.2027</b>') + t(40, 51, 'بسم الله') + t(70, 98, '<b>BAŞLIK</b>')
            + t(100, 98, '<b>Muhterem Müslümanlar! </b>') + t(130, 98, 'Zaman  akıp gidi-') + t(157, 55, 'yor. Şöyle buyrulur: <b>“Yarın için ne</b>')
            + t(184, 55, '<b>gönderdiğinize bakın.”</b>') + t(183, 200, '1', 2, 11) + t(184, 210, ' Bu bir', g=40) + t(184, 260, 'uyarıdır.')
-           + t(100, 510, 'Birbirimizin kapısını çalalım, hâl hatır soralım artık.') + t(127, 468, 'En son kimin kapısını çaldık acaba?')
+           + t(100, 510, 'Birbirimizin kapısını çalalım, hâl hatır soralım artık.') + t(127, 468, 'Şunu soralım: En son kimin kapısını çaldık acaba?')
            + t(200, 468, '1', 2, 9) + t(201, 473, 'Haşr, 59/18.', 3, 13) + '</page></pdf2xml>')
     metin, dipnot = pdf_coz(xml)
     assert metin == ['Muhterem Müslümanlar!', 'Zaman akıp gidiyor. Şöyle buyrulur: “Yarın için ne gönderdiğinize bakın.”¹ Bu bir uyarıdır.',
-                     'Birbirimizin kapısını çalalım, hâl hatır soralım artık. En son kimin kapısını çaldık acaba?'], metin
+                     'Birbirimizin kapısını çalalım, hâl hatır soralım artık. Şunu soralım: En son kimin kapısını çaldık acaba?'], metin
     assert dipnot == ['Haşr, 59/18.'], dipnot
     h = {'metin': metin, 'dipnot': dipnot}
     h['oz'] = aday_oz(h)

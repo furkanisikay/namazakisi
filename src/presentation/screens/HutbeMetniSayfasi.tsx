@@ -15,6 +15,12 @@ import { useHareketAzalt } from '../hooks/useHareketAzalt';
 import { useHutbe } from '../hooks/useHutbe';
 import { useMetin } from '../hooks/useMetin';
 
+/** Gidilecek sözün paragraftaki ilk harfinin sırası; söz bu paragrafta değilse -1. */
+function vurguYeri(parcalar: { metin: string; soz: number | null }[], vurgu?: number): number {
+  const i = vurgu === undefined ? -1 : parcalar.findIndex((p) => p.soz === vurgu);
+  return i < 0 ? -1 : parcalar.slice(0, i).reduce((t, p) => t + p.metin.length, 0);
+}
+
 export const HutbeMetniSayfasi: React.FC = () => {
   const renkler = useRenkler();
   const s = useMetin();
@@ -25,6 +31,14 @@ export const HutbeMetniSayfasi: React.FC = () => {
   const { veri, ayarla } = useHutbe();
   const kaydirici = useRef<ComponentRef<typeof ScrollView>>(null);
   const gidildi = useRef(false);
+  /** Gidilecek paragrafın yeri ve sözün onun içindeki satırı; ikisi ayrı olayla gelir. */
+  const hedef = useRef<{ paragraf?: number; satir?: number }>({});
+  const hedefiYaz = (yeni: { paragraf?: number; satir?: number }) => {
+    const { paragraf, satir } = Object.assign(hedef.current, yeni);
+    if (gidildi.current || paragraf === undefined || satir === undefined) return;
+    gidildi.current = true;
+    kaydirici.current?.scrollTo({ y: Math.max(0, paragraf + satir - 80), animated: !azalt });
+  };
   const hutbe = veri?.arsiv.hutbeler.find((h) => h.tarih === params?.tarih);
   const paragraflar = useMemo(() => {
     const sozler = hutbe?.oz ? ozKartlari(hutbe.oz).map((k) => k.metin) : [];
@@ -58,9 +72,13 @@ export const HutbeMetniSayfasi: React.FC = () => {
           selectable
           style={[yazi, { marginBottom: 16 }]}
           onLayout={(e) => {
-            if (gidildi.current || params?.vurgu === undefined || !parcalar.some((p) => p.soz === params.vurgu)) return;
-            gidildi.current = true;
-            kaydirici.current?.scrollTo({ y: Math.max(0, e.nativeEvent.layout.y - 80), animated: !azalt });
+            if (vurguYeri(parcalar, params?.vurgu) >= 0) hedefiYaz({ paragraf: e.nativeEvent.layout.y });
+          }}
+          onTextLayout={(e) => {
+            let kalan = vurguYeri(parcalar, params?.vurgu);
+            if (kalan < 0) return;
+            const satir = e.nativeEvent.lines.find((l) => (kalan -= l.text.length) < 0);
+            hedefiYaz({ satir: satir?.y ?? 0 });
           }}
         >
           {parcalar.map((p, k) =>

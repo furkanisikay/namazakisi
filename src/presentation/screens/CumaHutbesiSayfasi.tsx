@@ -19,7 +19,7 @@ import { useRenkler } from '../../core/theme';
 import { tarihiGorunumFormatinaCevir } from '../../core/utils/TarihYardimcisi';
 import { aktifPrayerTimes } from '../../core/vakit/aktifHesap';
 import { hamKoordinatOku } from '../../data/local/LocalKoordinatOkuyucu';
-import { hutbeSesiniBirak, hutbeSesiniCal, hutbeSesiniDuraklat } from '../../domain/services/HutbeSesServisi';
+import { hutbeSesiHazirMi, hutbeSesiniBirak, hutbeSesiniCal, hutbeSesiniDuraklat } from '../../domain/services/HutbeSesServisi';
 import type { AyarlarStackParamList } from '../../navigation/ayarlarEkranlari';
 import { YonluIkon } from '../components/common/YonluIkon';
 import { kisaBildirimGoster } from '../components/common/KisaBildirim';
@@ -67,7 +67,8 @@ const Soru: React.FC<{ soru: string; hatirlatilacak: boolean; onDegis: (acik: bo
   const etiket = hatirlatilacak ? m.hatirlatilacak : m.hatirlat;
   return (
     <View style={{ marginHorizontal: KENAR, marginTop: 14, padding: 18, borderRadius: 24, backgroundColor: renkler.birincil + '20' }}>
-      <Text style={{ fontSize: 13, fontWeight: '700', color: renkler.metin }}>{m.soru}</Text>
+      {/* Eski hutbede "bu haftanın" denmez. */}
+      {hatirlatilabilir ? <Text style={{ fontSize: 13, fontWeight: '700', color: renkler.metin }}>{m.soru}</Text> : null}
       <Text rakamKoru style={[hutbeYazisi(yaziTipi), { marginTop: 4, fontSize: 20, lineHeight: 28, color: renkler.metin }]}>{soru}</Text>
       {hatirlatilabilir ? (
         <TouchableOpacity
@@ -116,7 +117,8 @@ const OzSeridi: React.FC<{ hutbe: Hutbe; genislik: number; kayma: Animated.Value
             key={k.metin}
             style={{ width: kartG, minHeight: 200, padding: 20, borderRadius: 24, backgroundColor: renkler.kartArkaplan, shadowColor: '#000', shadowOpacity: 0.12, shadowRadius: 10, shadowOffset: { width: 0, height: 4 }, elevation: 4 }}
           >
-            <Text rakamKoru style={[hutbeYazisi(yaziTipi), { flexGrow: 1, fontSize: k.metin.length > 150 ? 16 : 20, lineHeight: k.metin.length > 150 ? 24 : 28, color: renkler.metin }]}>{k.metin}</Text>
+            {/* Özü onaylanmamış hutbede metnin başı görünür, gerisi "Tamamı"ndadır. */}
+            <Text rakamKoru numberOfLines={hutbe.oz ? undefined : 5} style={[hutbeYazisi(yaziTipi), { flexGrow: 1, fontSize: k.metin.length > 150 ? 16 : 20, lineHeight: k.metin.length > 150 ? 24 : 28, color: renkler.metin }]}>{k.metin}</Text>
             <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: 8, marginBottom: -10 }}>
               <Text rakamKoru style={{ flex: 1, fontSize: 13, color: renkler.metinIkincil }}>{k.kunye ?? ''}</Text>
               {hutbe.oz && hutbe.metin.length ? (
@@ -162,10 +164,15 @@ export const CumaHutbesiSayfasi: React.FC = () => {
   const kayma = useRef(new Animated.Value(0)).current;
   const sahneKaymasi = useMemo(() => kayma.interpolate({ inputRange: [0, 1200], outputRange: [0, -SAHNE_KAYMASI], extrapolate: 'clamp' }), [kayma]);
   useEffect(() => hutbeSesiniBirak, []);
+  // Camide duyulmasın: hutbe vakti girince süren ses (ya da indirme) kesilir.
+  useEffect(() => {
+    if (okunuyor) hutbeSesiniBirak();
+  }, [okunuyor]);
 
   const arsiv = veri?.arsiv.hutbeler ?? [];
   const hutbe = arsiv.find((h) => h.tarih === params?.tarih) ?? arsiv.at(0);
   const sonMu = hutbe === arsiv.at(0);
+  const sesAdi = `${veri?.durum.dil}-${hutbe?.tarih}`;
 
   const indirVeSoyle = async () => {
     if (!(await indir())) kisaBildirimGoster(m.inmedi, true);
@@ -174,9 +181,9 @@ export const CumaHutbesiSayfasi: React.FC = () => {
     if (!hutbe?.ses || ses === 'iniyor') return;
     if (ses === 'caliyor') return hutbeSesiniDuraklat();
     setSes('iniyor');
-    const caldi = await hutbeSesiniCal(`${veri?.durum.dil}-${hutbe.tarih}`, hutbe.ses, () => setSes('sustu'));
+    const caldi = await hutbeSesiniCal(sesAdi, hutbe.ses, () => setSes('sustu'));
     setSes(caldi ? 'caliyor' : 'sustu');
-    if (!caldi) kisaBildirimGoster(m.inmedi, true);
+    if (caldi === false) kisaBildirimGoster(m.inmedi, true);
   };
 
   const ustYukseklik = insets.top + Math.max(300, genislik * 0.62);
@@ -241,7 +248,7 @@ export const CumaHutbesiSayfasi: React.FC = () => {
   const gelmedi = sonMu && hutbe.tarih < sonCuma(new Date());
   const kartlar = hutbe.oz ? ozKartlari(hutbe.oz) : [];
   const secili = kartlar[sira];
-  const oncekiler = arsiv.filter((h) => h !== hutbe);
+  const oncekiler = arsiv.filter((h) => h.tarih < hutbe.tarih);
   const hutbeKunyesi = `${hutbe.baslik}, ${tarihiGorunumFormatinaCevir(hutbe.tarih)}`;
 
   return kok(
@@ -272,7 +279,7 @@ export const CumaHutbesiSayfasi: React.FC = () => {
           {gelmedi ? (
             <HutbeDugmesi testID="hutbe-yenile" ikon="sync-alt" etiket={s.ortak.tekrarDeneyin} mesgul={iniyor} onPress={() => void indirVeSoyle()} style={{ flex: 1 }} />
           ) : hutbe.ses ? (
-            <HutbeDugmesi testID="hutbe-dinle" ikon={ses === 'caliyor' ? 'pause' : 'headphones'} etiket={ses === 'caliyor' ? s.rehber.sayfa.dugme.durdur : s.kurulum.duzey.dinleyin} mesgul={ses === 'iniyor'} onPress={() => void sesiDegistir()} style={{ flex: 1 }} />
+            <HutbeDugmesi testID="hutbe-dinle" ikon={ses === 'caliyor' ? 'pause' : 'headphones'} etiket={ses === 'caliyor' ? s.rehber.sayfa.dugme.durdur : `${s.kurulum.duzey.dinleyin}${hutbeSesiHazirMi(sesAdi) ? '' : ', ~10 MB'}`} mesgul={ses === 'iniyor'} onPress={() => void sesiDegistir()} style={{ flex: 1 }} />
           ) : null}
         </View>
 
@@ -300,7 +307,7 @@ export const CumaHutbesiSayfasi: React.FC = () => {
           </View>
         ) : null}
       </ScrollView>
-      {secili ? <HutbePaylasModali gorunur={paylas} onKapat={() => setPaylas(false)} soz={secili.metin} kunye={secili.kunye ?? hutbeKunyesi} yaziTipi={klasik} /> : null}
+      {secili ? <HutbePaylasModali gorunur={paylas} onKapat={() => setPaylas(false)} soz={secili.metin} kunye={`${secili.kunye ?? hutbeKunyesi}\n${m.baslik}, Diyanet`} yaziTipi={klasik} /> : null}
     </>
   );
 };

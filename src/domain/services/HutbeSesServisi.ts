@@ -12,6 +12,13 @@ let calar: AudioPlayer | null = null;
 /** Çalan ya da duraklayan kaydın adı. */
 let calanAd: string | null = null;
 let sira = 0;
+/** Son çalmanın `sustu`'su: sesi başka bir sayfa bırakınca da düğme eski hâline döner. */
+let sustuBildir: (() => void) | null = null;
+
+/** Ses telefonda mı (internetsiz çalar mı)? */
+export function hutbeSesiHazirMi(ad: string): boolean {
+  return new File(Paths.cache, 'hutbe-ses', `${ad}.mp3`).exists;
+}
 
 async function sesDosyasi(ad: string, adres: string): Promise<string> {
   const klasor = new Directory(Paths.cache, 'hutbe-ses');
@@ -33,6 +40,9 @@ export function hutbeSesiniBirak(): void {
   sira++;
   calar?.remove();
   calar = null;
+  const bildir = sustuBildir;
+  sustuBildir = null;
+  bildir?.();
 }
 
 /** Kaldığı yer durur; `hutbeSesiniCal` oradan sürdürür. */
@@ -40,19 +50,23 @@ export function hutbeSesiniDuraklat(): void {
   calar?.pause();
 }
 
-/** Sesi çalar; indirilemez ya da çalınamazsa `false`. `sustu`: kayıt bitti, duraklatıldı ya da sistem durdurdu. */
-export async function hutbeSesiniCal(ad: string, adres: string, sustu: () => void): Promise<boolean> {
+/**
+ * Sesi çalar; indirilemez ya da çalınamazsa `false`, inerken vazgeçildiyse `null`.
+ * `sustu`: kayıt bitti, duraklatıldı, bırakıldı ya da sistem durdurdu.
+ */
+export async function hutbeSesiniCal(ad: string, adres: string, sustu: () => void): Promise<boolean | null> {
   if (calar && calanAd === ad) {
     calar.play();
     return true;
   }
   hutbeSesiniBirak();
   const no = sira;
+  sustuBildir = sustu;
   try {
     const uri = await sesDosyasi(ad, adres);
-    if (no !== sira) return true;
+    if (no !== sira) return null;
     await setAudioModeAsync({ playsInSilentMode: true, shouldPlayInBackground: false }).catch(() => undefined);
-    if (no !== sira) return true;
+    if (no !== sira) return null;
     const c = (calar = createAudioPlayer({ uri }));
     calanAd = ad;
     let caliyor = false;
@@ -60,7 +74,6 @@ export async function hutbeSesiniCal(ad: string, adres: string, sustu: () => voi
       if (calar !== c) return;
       if (d.error || d.didJustFinish) {
         hutbeSesiniBirak();
-        sustu();
       } else if (caliyor && !d.playing && !d.isBuffering) {
         caliyor = false;
         sustu();
@@ -70,6 +83,6 @@ export async function hutbeSesiniCal(ad: string, adres: string, sustu: () => voi
     return true;
   } catch (e) {
     Logger.warn('HutbeSes', 'Hutbe sesi çalınamadı', e);
-    return no !== sira;
+    return no === sira ? false : null;
   }
 }

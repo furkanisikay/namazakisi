@@ -22,3 +22,8 @@ Ne zaman okunur: `src/core/hutbe`, `HutbeServisi`, `HutbeSesServisi`, `CumaHutbe
 - Kanal `hutbe_telefon` sessiz ve titreşimsizdir ama önemi yüksektir (ekranda görünsün); hutbe başına bir kez, 10 sn sonra kalkar. Hangi uygulamanın açık olduğunu OKUMA (kullanım erişimi izni ekleme).
 - Kıpırtı eşiği gerçek telefonlarda ölçülmedi.
 - **iPhone'da yok:** Ekran Süresi API'si Apple onayı ister. Yol: Kısayollar'da "uygulama açılınca" otomasyonu + Namaz odağı koşulu + hutbe vaktini söyleyen App Intent.
+
+## Ses ve onaysız öz
+- **Ses sayfadan bırakılınca `sustu` mutlaka çağrılır** (`hutbeSesiniBirak`), inerken vazgeçilen çalma `null` döner: aynı sayfa üst üste açılabilir, üstteki kapanınca alttakinin düğmesi "Durdur"da kalırdı. Nöbetçi: `HutbeSesServisi.test.ts`.
+- **Hutbe vakti girince ses kesilir**: ses sessiz modda da çalar, camide duyulurdu.
+- **Öz onaylanmadıysa** kartta metnin ilk beş satırı durur; paylaşma ve soru çıkmaz. Kare: `110-hutbe-11-sozler-onaysiz`.
