@@ -17,6 +17,7 @@ import { YonluIkon } from './common/YonluIkon';
 import { useRenkler } from '../../core/theme';
 import { useDonanimGeriTusu } from '../hooks/useDonanimGeriTusu';
 import { TurkiyeKonumServisi, Il, Ilce, TURKIYE_ILLERI_OFFLINE } from '../../domain/services/TurkiyeKonumServisi';
+import { adAnahtari } from '../../core/konum/ilceKoordinati';
 import { useMetin } from '../hooks/useMetin';
 import { bicim, sayili } from '../../core/dil/aktifDil';
 
@@ -60,30 +61,24 @@ export const IlIlceSecici: React.FC<IlIlceSeciciProps> = ({
         illerYukle();
     }, []);
 
-    const normalizeMetin = useCallback((metin: string) => {
-        return metin.toLowerCase().replace(/[ığüşöçİ]/g, (char) => { // dil-haric: arama normalleştirme
-            const harita: Record<string, string> = {
-                'ı': 'i', 'ğ': 'g', 'ü': 'u', 'ş': 's', 'ö': 'o', 'ç': 'c', 'İ': 'i' // dil-haric: arama normalleştirme
-            };
-            return harita[char] || char;
-        });
-    }, []);
-
     const filtreliIller = useMemo(() => {
         if (!aramaMetni) return iller.sort((a, b) => a.ad.localeCompare(b.ad, 'tr'));
-        const aramaKucuk = normalizeMetin(aramaMetni);
+        const aramaKucuk = adAnahtari(aramaMetni);
         return iller
-            .filter(il => normalizeMetin(il.ad).includes(aramaKucuk))
+            .filter(il => adAnahtari(il.ad).includes(aramaKucuk))
             .sort((a, b) => a.ad.localeCompare(b.ad, 'tr'));
-    }, [iller, aramaMetni, normalizeMetin]);
+    }, [iller, aramaMetni]);
 
     const filtreliIlceler = useMemo(() => {
         if (!aramaMetni) return ilceler.sort((a, b) => a.ad.localeCompare(b.ad, 'tr'));
-        const aramaKucuk = normalizeMetin(aramaMetni);
+        const aramaKucuk = adAnahtari(aramaMetni);
         return ilceler
-            .filter(ilce => normalizeMetin(ilce.ad).includes(aramaKucuk))
+            .filter(ilce => adAnahtari(ilce.ad).includes(aramaKucuk))
             .sort((a, b) => a.ad.localeCompare(b.ad, 'tr'));
-    }, [ilceler, aramaMetni, normalizeMetin]);
+    }, [ilceler, aramaMetni]);
+
+    /** İlçe isteğinin turu: pencere kapanınca ya da başka il seçilince eski yanıt yok sayılır. */
+    const ilceTuru = useRef(0);
 
     const modalAc = useCallback(() => {
         setModalGorunum(true);
@@ -99,6 +94,8 @@ export const IlIlceSecici: React.FC<IlIlceSeciciProps> = ({
     }, [animDeger]);
 
     const modalKapat = useCallback(() => {
+        ilceTuru.current += 1;
+        setIlcelerYukleniyor(false);
         Animated.timing(animDeger, {
             toValue: 0,
             duration: 200,
@@ -112,10 +109,12 @@ export const IlIlceSecici: React.FC<IlIlceSeciciProps> = ({
     }, [animDeger]);
 
     const ilSecHandler = useCallback(async (il: Il) => {
+        const tur = ++ilceTuru.current;
         setSecilenIl(il);
         setAramaMetni('');
         setIlcelerYukleniyor(true);
         const ilceData = await TurkiyeKonumServisi.ilceleriGetir(il.id);
+        if (tur !== ilceTuru.current) return;
         setIlceler(ilceData);
         setIlcelerYukleniyor(false);
         if (ilceData.length > 0) {

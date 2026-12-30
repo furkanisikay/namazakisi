@@ -93,11 +93,23 @@ describe('bekleyenleriIsle', () => {
         expect(modul.tamamlandi).toHaveBeenCalledWith('b');
     });
 
-    it('eşzamanlı çağrılar TEK turu paylaşır (headless + ön plan olayı)', async () => {
-        modul.bekleyenleriAl.mockResolvedValue(JSON.stringify([{ id: 'a', tarih: bugunuAl(), vakit: 'ogle' }]));
+    it('eşzamanlı çağrılar TEK turu paylaşır (headless + ön plan olayı): öğe bir kez işlenir', async () => {
+        modul.bekleyenleriAl.mockResolvedValueOnce(JSON.stringify([{ id: 'a', tarih: bugunuAl(), vakit: 'ogle' }]));
         await Promise.all([servis.bekleyenleriIsle(), servis.bekleyenleriIsle()]);
-        expect(modul.bekleyenleriAl).toHaveBeenCalledTimes(1);
         expect(mockKuyruktanKildim).toHaveBeenCalledTimes(1);
+    });
+
+    it('tur sürerken gelen öğe beklemez, aynı çağrıda işlenir', async () => {
+        const oge = (id: string, vakit: string) => JSON.stringify([{ id, tarih: bugunuAl(), vakit }]);
+        modul.bekleyenleriAl.mockResolvedValueOnce(oge('a', 'ogle')).mockResolvedValueOnce(oge('b', 'ikindi'));
+        let ikinci: Promise<void> | undefined;
+        mockKuyruktanKildim.mockImplementationOnce(async () => {
+            ikinci = servis.bekleyenleriIsle();
+        });
+        await servis.bekleyenleriIsle();
+        await ikinci;
+        expect(modul.tamamlandi.mock.calls).toEqual([['a'], ['b']]);
+        expect(modul.bekleyenleriAl).toHaveBeenCalledTimes(2);
     });
 
     it('boş kuyrukta hiçbir şey tazelenmez', async () => {

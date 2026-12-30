@@ -14,8 +14,10 @@ import * as Notifications from 'expo-notifications';
 import { Platform } from 'react-native';
 import notifee, { AndroidImportance } from '@notifee/react-native';
 import { zamanTetigiOlustur } from './notifeeTetik';
+import { iosGorunusu } from './iosBildirimGorunusu';
 import { startCountdown, stopCountdown } from '../../../modules/expo-countdown-notification/src';
 import type { BildirimKarti } from '../../core/bildirim/bildirimKarti';
+import { siraliCalistirici } from '../../core/utils/siraliCalistirici';
 import { Logger } from '../../core/utils/Logger';
 import { canliGuncellemeyeUygunMu, type CanliGuncellemeYuku } from '../../core/sayac/canliGuncelleme';
 import { canliKarti, type CanliKart } from '../../core/sayac/canliKart';
@@ -60,6 +62,8 @@ export interface VakitGirdiIcerigi {
 
 export abstract class SayacBildirimTemeli {
   private kanalOlusturuldu = false;
+  /** Her tur önce temizler; iki tur iç içe geçerse biri ötekinin kurduğunu siler. */
+  protected readonly sirala = siraliCalistirici();
 
   /** Alt sinifa ozel sabit konfigurasyon. */
   protected abstract get konfig(): SayacKonfig;
@@ -183,6 +187,7 @@ export abstract class SayacBildirimTemeli {
         content: {
           title: icerik.baslik,
           body: icerik.govde,
+          ...(Platform.OS === 'ios' && iosGorunusu(icerik.baslik, icerik.govde, () => icerik.kart)),
           ...(icerik.kalici ? { sticky: true, autoDismiss: false } : {}),
           data: { tip: 'sayac_vakit_girdi', kart: icerik.kart },
         },
@@ -233,7 +238,7 @@ export abstract class SayacBildirimTemeli {
   /** Bu servise ait tum bildirimleri (prefix bazli) temizle + native countdown'lari durdur. */
   public async tumBildirimleriniTemizle(): Promise<void> {
     // Seride "vakit girdi" bildirimi yoktur: 15 dk turunda boşuna tam liste okunmasın.
-    if (Platform.OS === 'android' && this.konfig.themeType !== 'seri') {
+    if (this.konfig.themeType !== 'seri') {
       await this.vakitGirdileriTemizle().catch((e) => Logger.warn(`${this.konfig.themeType}Sayac`, 'Vakit girdi bildirimleri temizlenemedi', e));
     }
     try {

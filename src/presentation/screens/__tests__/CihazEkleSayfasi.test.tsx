@@ -64,8 +64,9 @@ it('kare kod yolu: modüller tek SVG yoluna çevrilir', () => {
     expect(yol).toMatch(/^M\d+ \d+h1v1h-1z/);
 });
 
-it('tablette varsayılan: kod gösterilir; gelen istek BU cihazda sorulur, onayda eklenir', async () => {
+it('tablette varsayılan: kod gösterilir; gelen istek BU cihazda sorulur, onayda eklenir; kodun süresi dolunca sonuç silinmez', async () => {
     mockTur = 'tablet';
+    const kur = jest.spyOn(global, 'setTimeout');
     const { findByLabelText, findByText, getByText, getByTestId } = render(<CihazEkleSayfasi />);
     expect(await findByLabelText('Diğer cihazla okutulacak kare kod')).toBeTruthy();
     act(() => mockServis.istekDinleyicisi?.({ ist: 'x', cihazAdi: "Ahmet'in telefonu", kimlik: 'aaaaaaaaaaaaaaaa', adres: '', port: 0, tur: 'telefon' }));
@@ -73,6 +74,10 @@ it('tablette varsayılan: kod gösterilir; gelen istek BU cihazda sorulur, onayd
     fireEvent.press(getByText('Ekleyin'));
     await waitFor(() => expect(mockServis.eslesmeyiYanitla).toHaveBeenCalledWith(true));
     await waitFor(() => expect(getByTestId('cihaz-ekle-durum').props.children).toMatch(/Ahmet'in telefonu eklendi/));
+    const sureDoldu = kur.mock.calls.find(([, ms]) => ms === 3 * 60_000)![0] as () => void;
+    kur.mockRestore();
+    act(() => sureDoldu());
+    expect(getByTestId('cihaz-ekle-durum').props.children).toMatch(/Ahmet'in telefonu eklendi/);
 });
 
 it('telefonda varsayılan: kod okutulur, önce bu cihazda onay, sonra kendi adresiyle eşleşir ve eşitler', async () => {

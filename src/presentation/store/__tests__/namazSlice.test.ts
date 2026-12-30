@@ -89,6 +89,18 @@ describe('namazSlice', () => {
   });
 
   describe('namazlariYukle', () => {
+    test('hızlı gün gezerken geride kalan okuma ekranı eski güne çekmez', async () => {
+      let ilkiniBitir: (y: unknown) => void = () => {};
+      mockLocalNamazlariGetir.mockReturnValueOnce(new Promise((c) => { ilkiniBitir = c; }));
+      mockLocalNamazlariGetir.mockResolvedValueOnce({ basarili: true, veri: gunOlustur('2026-03-14') });
+      const ilk = store.dispatch(namazlariYukle({ tarih: '2026-03-15' }));
+      await store.dispatch(namazlariYukle({ tarih: '2026-03-14' }));
+      ilkiniBitir({ basarili: true, veri: gunOlustur('2026-03-15') });
+      await ilk;
+      expect(store.getState().namaz.mevcutTarih).toBe('2026-03-14');
+      expect(store.getState().namaz.gunlukNamazlar?.tarih).toBe('2026-03-14');
+    });
+
     test('basarili: gunlukNamazlar ve mevcutTarih payload ile guncellenir, yukleniyor kapanir', async () => {
       const veri = gunOlustur('2026-03-15', { [NamazAdi.Sabah]: true });
       mockLocalNamazlariGetir.mockResolvedValueOnce({ basarili: true, veri });

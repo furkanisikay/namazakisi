@@ -9,7 +9,6 @@
  */
 import { aktifDil, bicim, sozluk, yaziyaCevir } from '../dil/aktifDil';
 import type { DilKodu } from '../dil/diller';
-import { AYET_MEALLERI } from '../data/ayetMealleri';
 
 /** Hadis gösterilen diller. */
 export const HADIS_DILLERI: readonly DilKodu[] = ['tr'];
@@ -31,6 +30,8 @@ function yayimci(baslik: string): string {
  */
 export function ayetMeali(ref: string, dil: DilKodu = aktifDil()): { metin: string; kaynak: string } | null {
   if (dil === 'tr') return null;
+  // TEMBEL: bütün dillerin meali; Türkçede hiç gerekmez, arka plan uyanışında belleğe girmesin.
+  const { AYET_MEALLERI } = require('../data/ayetMealleri') as typeof import('../data/ayetMealleri');
   const kaynak = AYET_MEALLERI[dil];
   const metin = kaynak?.ayetler[ref];
   if (!kaynak || !metin) return null;

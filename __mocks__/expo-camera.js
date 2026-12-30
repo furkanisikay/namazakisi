@@ -5,9 +5,10 @@
  */
 let izin = { granted: false, canAskAgain: true, status: 'undetermined' };
 const istek = jest.fn(async () => izin);
+const oku = jest.fn(async () => izin);
 module.exports = {
   CameraView: 'CameraView',
-  useCameraPermissions: () => [izin, istek, jest.fn(async () => izin)],
+  useCameraPermissions: () => [izin, istek, oku],
   Camera: {
     getCameraPermissionsAsync: jest.fn(async () => izin),
     requestCameraPermissionsAsync: istek,
@@ -16,4 +17,5 @@ module.exports = {
     izin = { ...izin, ...yeni };
   },
   __istek: istek,
+  __oku: oku,
 };

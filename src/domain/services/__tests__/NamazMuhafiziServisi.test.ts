@@ -670,6 +670,34 @@ describe('NamazMuhafiziServisi Unit Testleri', () => {
             expect(bildirimSpx).toHaveBeenCalledTimes(1);
             expect(bildirimSpx).toHaveBeenCalledWith('', 0);
         });
+
+        test('dün yatsıyı kılana BU AKŞAMKİ yatsı yine hatırlatılır', async () => {
+            jest.setSystemTime(new Date(2026, 9, 14, 22, 0));
+            mockKilinanVakitleriAl.mockImplementation(async (tarih: string) => (tarih === dunuAl() ? ['yatsi'] : []));
+            mockHesaplayici.getSuankiVakitBilgisi.mockReturnValue({
+                vakit: 'yatsi',
+                kalanSureMs: 10 * 60 * 1000,
+                saat: new Date(2026, 9, 15, 0, 0), // ertesi güne sarkan çıkış
+            });
+            await muhafiz.acilistaKilinanlariYukle();
+            // kalanDk pencereden gelir: 23:50'de 10 dk kalır.
+            jest.setSystemTime(new Date(2026, 9, 14, 23, 50));
+            muhafiz.baslat(bildirimSpx);
+            expect(bildirimSpx.mock.calls.map((c) => c[1])).toEqual([3]);
+        });
+
+        test('gece yarısından önce kılınan yatsı 00:00 geçince de susar', () => {
+            jest.setSystemTime(new Date(2026, 9, 14, 22, 0));
+            muhafiz.namazKilindiIsaretle('yatsi', '2026-10-14');
+            jest.setSystemTime(new Date(2026, 9, 15, 5, 0));
+            mockHesaplayici.getSuankiVakitBilgisi.mockReturnValue({
+                vakit: 'yatsi',
+                kalanSureMs: 10 * 60 * 1000,
+                saat: new Date(2026, 9, 15, 5, 10),
+            });
+            muhafiz.baslat(bildirimSpx);
+            expect(bildirimSpx.mock.calls).toEqual([['', 0]]);
+        });
     });
 
     // ── FAZ 3: matris motoru (sessiz seviye + vakit bazlı eşik) ───────────────

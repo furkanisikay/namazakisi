@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { Linking, Platform, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { AppState, Linking, Platform, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import Animated, { useAnimatedStyle, useSharedValue } from 'react-native-reanimated';
 import { CameraView, useCameraPermissions } from 'expo-camera';
 import FontAwesome5 from '@expo/vector-icons/FontAwesome5';
@@ -45,7 +45,16 @@ export const KameraGorunumu: React.FC<{
   const renkler = useRenkler();
   const metinler = useMetin().kible;
   const m = metinler.kamera;
-  const [izin, izinIste] = useCameraPermissions();
+  const [izin, izinIste, izinOku] = useCameraPermissions();
+  const izinli = izin?.granted === true;
+  // Kanca izni yalnız bağlanırken okur: Ayarlar'da verilip dönülen izin burada tazelenir (diyalog açmaz).
+  useEffect(() => {
+    if (izinli) return undefined;
+    const abonelik = AppState.addEventListener('change', (d) => {
+      if (d === 'active') void izinOku().catch(() => undefined);
+    });
+    return () => abonelik.remove();
+  }, [izinli, izinOku]);
   const [kameraHatasi, setKameraHatasi] = useState(false);
   const [alan, setAlan] = useState({ w: 0, h: 0 });
   const alanRef = useRef(alan);

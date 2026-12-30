@@ -19,6 +19,7 @@
 import { Platform } from 'react-native';
 import { planlaAnons } from '../../../modules/expo-countdown-notification/src';
 import { anonsModuluVarMi, anonsuKonus, anonsuSustur } from '../../../modules/expo-muhafiz-anons/src';
+import { icerikSesKipiniKur, konusmaSuruyorMu } from '../../core/feedback/sesKipi';
 import { Logger } from '../../core/utils/Logger';
 
 /** Sade görünüm okumasının sabit anons kimliği. */
@@ -42,6 +43,8 @@ export function sesliOku(metin: string): boolean {
 
   if (anonsModuluVarMi()) {
     void anonsuSustur();
+    // Beklenmez: iki çağrı aynı native kuyrukta sırayla koşar.
+    void icerikSesKipiniKur(konusmaSuruyorMu(temiz));
     void anonsuKonus(temiz);
     return true;
   }

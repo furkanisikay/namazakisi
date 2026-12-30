@@ -69,6 +69,15 @@ describe('HakkindaSayfasi', () => {
     expect(getByText('Güncelleme Kontrolü')).toBeTruthy();
   });
 
+  it('denetim başarısızsa "güncel" yazmaz, yeniden denemeye çağırır', () => {
+    (useAppSelector as jest.Mock).mockImplementation((selector: (state: { guncelleme: unknown }) => unknown) =>
+      selector({ guncelleme: { ...guncellemeState, hata: 'x' } })
+    );
+    const { queryByText, getByText } = render(<HakkindaSayfasi />);
+    expect(queryByText(metin().genel.hakkinda.guncel)).toBeNull();
+    expect(getByText(metin().ortak.tekrarDeneyin)).toBeTruthy();
+  });
+
   it('sürüm metni render edilir', () => {
     const { getByText } = render(<HakkindaSayfasi />);
     expect(getByText(UYGULAMA.VERSIYON)).toBeTruthy();

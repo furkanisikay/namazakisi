@@ -9,6 +9,10 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useAppDispatch, useAppSelector } from '../store/hooks';
 import { hesapAyariniKaydet } from '../store/hesapSlice';
+import { konumAyarlariniYukle } from '../store/konumSlice';
+import { tespitEdilenUlkeyiYaz } from '../../data/local/LocalKonumServisi';
+import { etkilesimSonrasi } from '../components/ortak/etkilesimSonrasi';
+import { Logger } from '../../core/utils/Logger';
 import { bolgeOnerisi, type BolgeOnerisi } from '../../core/vakit/ulkeProfilleri';
 import { kayitliUlkeKodu, koordinatinUlkesi } from '../../core/konum/ulkeTespiti';
 
@@ -31,7 +35,8 @@ export function useBolgeTakvimiOnerisi(): BolgeTakvimiOnerisi | null {
   const lat = konum.koordinatlar?.lat;
   const lng = konum.koordinatlar?.lng;
 
-  // GPS'te ülke kayıtta yoksa koordinattan bul (yaklaşık 11 km'lik ızgarada bir kez).
+  // GPS'te ülke kayıtta yoksa koordinattan bul ve KAYDA yaz: 34 bin şehirlik veri her
+  // açılışta yeniden çözülmesin. İlk çizimin arkasına bırakılır.
   const izgara = typeof lat === 'number' && typeof lng === 'number' ? `${lat.toFixed(1)},${lng.toFixed(1)}` : '';
   useEffect(() => {
     if (kayitli || !izgara || typeof lat !== 'number' || typeof lng !== 'number') {
@@ -47,11 +52,20 @@ export function useBolgeTakvimiOnerisi(): BolgeTakvimiOnerisi | null {
     } catch {
       veriAl = async () => null;
     }
-    void veriAl().then((veri) => {
-      if (!iptal) setTespitEdilen(koordinatinUlkesi(lat, lng, veri));
+    const tespitEt = async () => {
+      const veri = await veriAl();
+      if (iptal) return;
+      const ulkeKodu = koordinatinUlkesi(lat, lng, veri);
+      setTespitEdilen(ulkeKodu);
+      // Liste okunamadıysa tespit yalnız Türkiye'ye bakar: kalıcı yazılmaz.
+      if (ulkeKodu && veri && (await tespitEdilenUlkeyiYaz({ lat, lng }, ulkeKodu))) await dispatch(konumAyarlariniYukle());
+    };
+    const is = etkilesimSonrasi(() => {
+      tespitEt().catch((e) => Logger.warn('BolgeTakvimi', 'Ülke tespiti yapılamadı', e));
     });
     return () => {
       iptal = true;
+      is.cancel();
     };
     // lat/lng yalnız ızgara değişince okunur.
     // eslint-disable-next-line react-hooks/exhaustive-deps

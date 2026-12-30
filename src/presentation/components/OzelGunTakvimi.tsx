@@ -52,15 +52,16 @@ export const OzelGunTakvimi: React.FC<OzelGunTakvimiProps> = ({
         }
 
         if (selectedDate) {
-            if (seciciModu === 'baslangic') {
+            if (seciciModu === 'bitis') {
+                setBitisTarihi(new Date(selectedDate));
+            } else {
+                // iOS tekerleği satıra dokunulmadan da (`null`) başlangıcı gösterir.
                 const yeniBaslangic = new Date(selectedDate);
                 setBaslangicTarihi(yeniBaslangic);
                 // Baslangic bitisten buyukse veya esitse bitisi 7 gun sonraya guncelle
                 if (yeniBaslangic >= bitisTarihi) {
                     setBitisTarihi(new Date(yeniBaslangic.getTime() + 7 * 24 * 60 * 60 * 1000));
                 }
-            } else if (seciciModu === 'bitis') {
-                setBitisTarihi(new Date(selectedDate));
             }
         }
     };

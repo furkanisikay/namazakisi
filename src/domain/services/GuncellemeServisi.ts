@@ -64,6 +64,10 @@ export interface GuncellemeKontrolSonucu {
   guncellemeMevcut: boolean;
   /** Guncelleme bilgisi (mevcut ise) */
   bilgi: GuncellemeBilgisi | null;
+  /** Kullanici bu surume "Sonra" dedi ve sure dolmadi: surum bilinir ama kart acilmaz */
+  ertelendi?: boolean;
+  /** Kaynaga ulasilamadi: "guncel" DEMEK DEGILDIR, onbellege yazilmaz */
+  basarisiz?: boolean;
 }
 
 /**
@@ -135,7 +139,7 @@ export class GitHubGuncellemeKaynagi implements GuncellemeKaynagi {
       if (!yanit.ok) {
         clearTimeout(timeoutId);
         Logger.warn('GuncellemeServisi', `GitHub API hatasi: ${yanit.status}`);
-        return { guncellemeMevcut: false, bilgi: null };
+        return { guncellemeMevcut: false, bilgi: null, basarisiz: true };
       }
 
       const veri = await yanit.json();
@@ -177,7 +181,7 @@ export class GitHubGuncellemeKaynagi implements GuncellemeKaynagi {
         Logger.warn('GuncellemeServisi', 'GitHub API hatasi:', hata?.message);
       }
 
-      return { guncellemeMevcut: false, bilgi: null };
+      return { guncellemeMevcut: false, bilgi: null, basarisiz: true };
     }
   }
 
@@ -316,6 +320,9 @@ export class GitHubGuncellemeKaynagi implements GuncellemeKaynagi {
 
 // ==================== ANA SERVIS ====================
 
+/** Basarisiz denetimden sonra otomatik denetimin bekledigi sure (elle denetim beklemez) */
+const BASARISIZ_BEKLEME_MS = 15 * 60 * 1000;
+
 /**
  * Guncelleme Servisi (Singleton)
  *
@@ -331,6 +338,8 @@ export class GuncellemeServisi {
   private onbellek: GuncellemeOnbellek | null = null;
   /** Kurulum kaynağı tespit edildi mi (lazy init) */
   private kurulumKaynagiTespitEdildi: boolean = false;
+  /** Son basarisiz denetim (yalniz bellekte): otomatik denetim kaynagi pes pese yoklamasin */
+  private sonBasarisizZamani: number | null = null;
 
   private constructor() {
     // Varsayilan olarak GitHub kaynagini ekle
@@ -414,12 +423,17 @@ export class GuncellemeServisi {
       if (!playStoreAktif && !zorla) {
         // Erteleme kontrolu: erteleme sureci devam ediyorsa VE cache bayat degilse
         if (this.ertelemeSurecindeMi() && !this.onbellekBayatMi()) {
-          return this.onbellek?.sonSonuc || { guncellemeMevcut: false, bilgi: null };
+          const sonSonuc = this.onbellek?.sonSonuc || { guncellemeMevcut: false, bilgi: null };
+          return { ...sonSonuc, ertelendi: this.onbellek?.ertelenenVersiyon === sonSonuc.bilgi?.yeniVersiyon };
         }
 
         // Onbellek gecerli mi kontrol et
         if (this.onbellekGecerliMi()) {
           return this.onbellek!.sonSonuc;
+        }
+
+        if (this.sonBasarisizZamani !== null && Date.now() - this.sonBasarisizZamani < BASARISIZ_BEKLEME_MS) {
+          return this.basarisizSonuc();
         }
       }
 
@@ -428,11 +442,7 @@ export class GuncellemeServisi {
         const agDurumu = await NetInfo.fetch();
         if (!agDurumu.isConnected) {
           Logger.info('GuncellemeServisi', 'Cevrimdisi - kontrol atlaniyor');
-          // Bayat cache varsa guncelleme yok olarak dondur
-          if (this.onbellekBayatMi()) {
-            return { guncellemeMevcut: false, bilgi: null };
-          }
-          return this.onbellek?.sonSonuc || { guncellemeMevcut: false, bilgi: null };
+          return this.basarisizSonuc();
         }
 
         // Ölçülen ağda / Veri Tasarrufu ya da Düşük Veri Modu açıkken otomatik kontrol
@@ -453,6 +463,11 @@ export class GuncellemeServisi {
 
       // Desteklenen kaynaklardan kontrol et
       const sonuc = await this.kaynaklardanKontrolEt();
+      if (sonuc.basarisiz) {
+        this.sonBasarisizZamani = Date.now();
+        return this.basarisizSonuc();
+      }
+      this.sonBasarisizZamani = null;
 
       // Gercek durumu onbellege kaydet
       await this.onbellegeKaydet(sonuc);
@@ -472,8 +487,14 @@ export class GuncellemeServisi {
       return sonuc;
     } catch (hata) {
       Logger.error('GuncellemeServisi', 'Guncelleme kontrol hatasi:', hata);
-      return { guncellemeMevcut: false, bilgi: null };
+      return { guncellemeMevcut: false, bilgi: null, basarisiz: true };
     }
+  }
+
+  /** Denetlenemedi: daha once bulunan (bayat olmayan) guncelleme korunur. */
+  private basarisizSonuc(): GuncellemeKontrolSonucu {
+    const eski = this.onbellekBayatMi() ? null : this.onbellek?.sonSonuc;
+    return { guncellemeMevcut: false, bilgi: null, ...eski, basarisiz: true };
   }
 
   /**
@@ -504,6 +525,7 @@ export class GuncellemeServisi {
    * Ilk basarili sonucu dondurur
    */
   private async kaynaklardanKontrolEt(): Promise<GuncellemeKontrolSonucu> {
+    let basarisiz = false;
     for (const kaynak of this.kaynaklar) {
       if (!kaynak.destekleniyor()) {
         continue;
@@ -514,12 +536,14 @@ export class GuncellemeServisi {
         if (sonuc.guncellemeMevcut) {
           return sonuc;
         }
+        if (sonuc.basarisiz) basarisiz = true;
       } catch (hata) {
+        basarisiz = true;
         Logger.warn('GuncellemeServisi', `${kaynak.tip} kaynagi hatasi:`, hata);
       }
     }
 
-    return { guncellemeMevcut: false, bilgi: null };
+    return basarisiz ? { guncellemeMevcut: false, bilgi: null, basarisiz } : { guncellemeMevcut: false, bilgi: null };
   }
 
   /**

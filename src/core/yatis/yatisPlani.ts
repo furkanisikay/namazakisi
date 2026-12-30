@@ -406,6 +406,17 @@ export function yatisPlaniOlustur(g: YatisPlanGirdisi): YatisPlanKaydi[] {
     const enBuyukEsik = Math.max(...ayarlar.adimlar.map((a) => a.esikDk));
     const adimPlani = vakitUyariPlaniOlustur({ yon: 'cikisaDogru', seviyeler: ayarlar.adimlar }, enBuyukEsik);
 
+    /** Tetiğin çalacağı an hâlâ önümüzde mi? Ham an geçmişse yatsı girişine KAYMIŞ hâline bakılır. */
+    const gelecektekiMi = (zaman: Date, gunTarih: Date): boolean => {
+        if (zaman.getTime() > simdi.getTime()) return true;
+        try {
+            const kilinan = kilinanlar(tarihiISOFormatinaCevir(gunTarih));
+            return yatsiHatirlatmaTetigi(zaman, namazGunuVakitleri(koordinat, gunTarih), kilinan, ayarlar).getTime() > simdi.getTime();
+        } catch {
+            return false;
+        }
+    };
+
     const bugun = gunKaydir(simdi, 0);
     const adaylar: Array<{ gun: string; gunTarih: Date; tetikler: YatisTetigi[] }> = [];
     // k = -1: gece yarısından sonra (imsak öncesi) hâlâ DÜNÜN namaz günü sürüyor.
@@ -415,7 +426,7 @@ export function yatisPlaniOlustur(g: YatisPlanGirdisi): YatisPlanKaydi[] {
         if (!gecerliTarih(yatis)) continue;
         const tetikler = adimPlani
             .map((uyari, sira) => ({ sira, uyari, zaman: new Date(yatis.getTime() - uyari.kalanDk * 60_000) }))
-            .filter((t) => t.zaman.getTime() > simdi.getTime());
+            .filter((t) => gelecektekiMi(t.zaman, gunTarih));
         if (tetikler.length > 0) adaylar.push({ gun: tarihiISOFormatinaCevir(gunTarih), gunTarih, tetikler });
     }
 

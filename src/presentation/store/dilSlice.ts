@@ -139,13 +139,14 @@ export const ozelAnonslariDegistir = createAsyncThunk<number, void>('dil/ozelAno
   await DilServisi.ozelAnonsDiliniKaydet(aktifDil()).catch((e: unknown) => Logger.warn('dilSlice', 'Metin dili kaydedilemedi', e));
   if (degisen.length === 0) return 0;
   try {
-    const yukleyiciler: Record<string, () => unknown> = {
+    const yukleyiciler: Record<(typeof degisen)[number], () => unknown> = {
       muhafiz: () => (require('./muhafizSlice') as typeof import('./muhafizSlice')).muhafizAyarlariniYukle(),
       nafile: () => (require('./nafileSlice') as typeof import('./nafileSlice')).nafileAyarlariniYukle(),
       cuma: () => (require('./cumaHatirlatmaSlice') as typeof import('./cumaHatirlatmaSlice')).cumaHatirlatmaAyarlariniYukle(),
       camiyeGit: () => (require('./camiyeGitSlice') as typeof import('./camiyeGitSlice')).camiyeGitAyarlariniYukle(),
       yatis: () => (require('./yatisHatirlatmaSlice') as typeof import('./yatisHatirlatmaSlice')).yatisHatirlatmaAyarlariniYukle(),
       takvim: () => (require('./takvimCakismaSlice') as typeof import('./takvimCakismaSlice')).takvimCakismaAyarlariniYukle(),
+      oruc: () => (require('./orucSlice') as typeof import('./orucSlice')).orucAyarlariniYukle(),
     };
     for (const y of degisen) await dispatch(yukleyiciler[y]() as never);
   } catch (e) {

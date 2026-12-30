@@ -530,6 +530,22 @@ async function sahurdaAc(dk) {
         if (await getir(/kisayollari-ac|Kısayollar'ı açın/i, 'kisayollar', { ust: 0.4, alt: 0.85 })) cek('25-namazda-sessiz-vakit');
     });
 
+    await bolum('oruc', async () => {
+        // iPhone'da iftar/sahur geri sayimi canli etkinliktir; anahtarlar bu sayfadadir.
+        if (!(await ayrintiyaGit('satir-oruc', 'oruc'))) return;
+        cek('26-oruc');
+        if (await getir(/oruc-sayac-iftar/, 'oruc-sayac', { ust: 0.3, alt: 0.8 })) cek('27-oruc-geri-sayim');
+    });
+
+    await bolum('canli etkinlikler', async () => {
+        await temizAcilis('ozellik');
+        if (!(await ayarlaraGit())) return;
+        if (!(await kaydirarakDokun(new RegExp(`^${m('Saat ve widget')}\\.`, 'i'), 'saat widget satiri', 'saat-widget', { bekle: 3000 }))) return;
+        cek('28-saat-widget');
+        if (!(await kaydirarakDokun(new RegExp(`^${m('Canlı etkinlikler')}\\.`, 'i'), 'canli satiri', 'canli', { bekle: 3000 }))) return;
+        cek('29-canli-etkinlikler');
+    });
+
     // Dunya kutulari: ana ekran kaydina yazilir (galeri dokunuslari yavas makinede yutuluyor).
     await bolum('dunya kutulari', async () => {
         // Kutunun saat yazisi cihazin saat dilimindedir; simulator onu makineden alir.
