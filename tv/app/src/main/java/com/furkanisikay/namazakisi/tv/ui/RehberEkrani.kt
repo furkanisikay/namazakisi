@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.absolutePadding
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -95,35 +96,39 @@ fun RehberEkrani(ayar: PanoAyarlari, onGeri: () -> Unit) {
     }
     val durus = DURUSLAR[sira]
     val kadin = ayar.rehberKadin
+    val yaziYonu = LocalLayoutDirection.current
     CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
         Box(Modifier.fillMaxSize().background(Color(0xFFEDE6DA))) {
             Crossfade(if (kadin) durus.kadin else durus.erkek, animationSpec = tween(if (hareketAzaltilmis()) 0 else 700), label = "durus") { id ->
                 resim(id)?.let { Image(it, null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop) }
             }
-            Column(Modifier.padding(start = 56.dp, top = 40.dp).widthIn(max = 330.dp)) {
-                SahneYazisi(stringResource(durus.ad), 48.sp, renk = KOYU, satir = 2, enKucuk = .5f)
-                Spacer(Modifier.height(8.dp))
-                SahneYazisi(
-                    stringResource(if (kadin) durus.yapKadin else durus.yapErkek), 25.sp, Modifier.weight(1f, fill = false),
-                    satir = 6, renk = KOYU, agirlik = FontWeight.Medium, buyuk = false, enKucuk = .6f,
-                )
-                Spacer(Modifier.height(20.dp))
-                // Aşağı = o anki duruşun resmi.
-                Row(
-                    Modifier.focusProperties { down = odaklar[sira] },
-                    horizontalArrangement = Arrangement.spacedBy(12.dp),
-                ) {
-                    SahneDugmesi(
-                        stringResource(if (oynuyor) R.string.rehber_durdur else R.string.rehber_oynat),
-                        if (oynuyor) R.drawable.ic_durdur else R.drawable.ic_oynat,
-                        {
-                            if (!oynuyor && sira == DURUSLAR.lastIndex) sira = 0
-                            oynuyor = !oynuyor
-                        },
+            // Resim aynalanmaz ama yazı kendi dilinin yönünde akar (nokta yanlış uca düşmesin).
+            CompositionLocalProvider(LocalLayoutDirection provides yaziYonu) {
+                Column(Modifier.absolutePadding(left = 56.dp, top = 40.dp).widthIn(max = 330.dp)) {
+                    SahneYazisi(stringResource(durus.ad), 48.sp, renk = KOYU, satir = 2, enKucuk = .5f)
+                    Spacer(Modifier.height(8.dp))
+                    SahneYazisi(
+                        stringResource(if (kadin) durus.yapKadin else durus.yapErkek), 25.sp, Modifier.weight(1f, fill = false),
+                        satir = 6, renk = KOYU, agirlik = FontWeight.Medium, buyuk = false, enKucuk = .6f,
                     )
-                    SahneDugmesi(stringResource(if (kadin) R.string.rehber_kadin else R.string.rehber_erkek), R.drawable.ic_birlikte, { ayar.rehberKadin = !kadin })
+                    Spacer(Modifier.height(20.dp))
+                    // Aşağı = o anki duruşun resmi.
+                    Row(
+                        Modifier.focusProperties { down = odaklar[sira] },
+                        horizontalArrangement = Arrangement.spacedBy(12.dp),
+                    ) {
+                        SahneDugmesi(
+                            stringResource(if (oynuyor) R.string.rehber_durdur else R.string.rehber_oynat),
+                            if (oynuyor) R.drawable.ic_durdur else R.drawable.ic_oynat,
+                            {
+                                if (!oynuyor && sira == DURUSLAR.lastIndex) sira = 0
+                                oynuyor = !oynuyor
+                            },
+                        )
+                        SahneDugmesi(stringResource(if (kadin) R.string.rehber_kadin else R.string.rehber_erkek), R.drawable.ic_birlikte, { ayar.rehberKadin = !kadin })
+                    }
+                    Spacer(Modifier.height(112.dp))
                 }
-                Spacer(Modifier.height(112.dp))
             }
             Row(
                 Modifier.align(Alignment.BottomCenter).onFocusChanged { seritte = it.hasFocus }.fillMaxWidth().padding(start = 48.dp, end = 48.dp, bottom = 27.dp),
