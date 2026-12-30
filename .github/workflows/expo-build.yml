@@ -206,7 +206,7 @@ jobs:
         run: npm ci
 
       - name: 🚀 Setup Expo & EAS
-        uses: expo/expo-github-action@5273c2136bd09c2a341fe3340d3e767ce5a13015 # 9.0.2
+        uses: expo/expo-github-action@fff17c9d151baaa36bea7a3c408ba2345fd38b7e # 9.0.3
         with:
           eas-version: 20.1.0
           token: ${{ secrets.EXPO_TOKEN }}
@@ -365,7 +365,7 @@ jobs:
 
       - name: 🐘 Gradle (GitHub yedeği)
         if: steps.aab_yol.outputs.yol == 'github'
-        uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+        uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
 
       - name: 🤖 Android SDK (GitHub yedeği)
         if: steps.aab_yol.outputs.yol == 'github'
@@ -884,7 +884,7 @@ jobs:
           java-version: '21'
 
       - name: 🐘 Gradle
-        uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+        uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
 
       - name: 🤖 Android SDK
         uses: android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd # v4.0.4
