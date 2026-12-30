@@ -53,18 +53,12 @@ appId: com.furkanisikay.namazakisi
 - waitForAnimationToEnd:
     timeout: 4000
 - takeScreenshot: ozk/110-hutbe-05-metin-yeri
-- swipe:
-    start: 50%, 35%
-    end: 50%, 90%
-    duration: 400
-- swipe:
-    start: 50%, 35%
-    end: 50%, 90%
-    duration: 400
-- swipe:
-    start: 50%, 35%
-    end: 50%, 90%
-    duration: 400
+- scrollUntilVisible:
+    element:
+      text: "A\\+"
+    direction: UP
+    timeout: 120000
+    waitToSettleTimeoutMs: 1500
 - tapOn: "A\\+"
 - waitForAnimationToEnd:
     timeout: 4000
