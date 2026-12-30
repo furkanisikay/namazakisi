@@ -141,8 +141,9 @@ fun SahneDugmesi(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             if (ikon != null) Ikon(ikon, LocalContentColor.current, 22.dp)
+            // Harf aralığı temadan gelmesin: menü düğmeleri ölçülürken sayılmaz, Almanca etiket kesilirdi.
             if (metin != null) Text(
-                metin, fontSize = boy, lineHeight = boy * 1.1f, fontWeight = FontWeight.SemiBold, maxLines = satir,
+                metin, fontSize = boy, letterSpacing = 0.sp, lineHeight = boy * 1.1f, fontWeight = FontWeight.SemiBold, maxLines = satir,
                 softWrap = satir > 1, overflow = TextOverflow.Ellipsis,
             )
         }

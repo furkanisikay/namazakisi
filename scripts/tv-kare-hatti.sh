@@ -139,7 +139,8 @@ tus KEYCODE_DPAD_CENTER 8
 kare 34-rehber-oynuyor 0 || true
 tus KEYCODE_DPAD_CENTER
 tus KEYCODE_DPAD_UP
-tus "$ILERI"
+# Yukari, resme en yakin dugmeye gider: soldan saga dilde "Erkek/Kadin", sagdan solada "Bastan sona".
+[ "$ILERI" = KEYCODE_DPAD_LEFT ] && tus "$ILERI"
 tus KEYCODE_DPAD_CENTER 2
 kare 34b-rehber-kadin 0 || true
 menu 3

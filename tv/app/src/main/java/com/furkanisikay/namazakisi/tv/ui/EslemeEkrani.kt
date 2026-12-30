@@ -239,7 +239,7 @@ fun EslemeEkrani(
                 val bagli = asama == Asama.EKLENDI
                 SahneYazisi(
                     stringResource(when { bagli -> R.string.baglandi; asama == Asama.EKLENIYOR -> R.string.esleme_ekleniyor; else -> R.string.kurulum_baslik }, telefon),
-                    64.sp, Modifier.semantics { liveRegion = LiveRegionMode.Polite },
+                    64.sp, Modifier.widthIn(max = 450.dp).semantics { liveRegion = LiveRegionMode.Polite },
                 )
                 Spacer(Modifier.height(22.dp))
                 Row(Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(29.dp)) {
