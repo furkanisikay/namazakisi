@@ -15,6 +15,7 @@ import { useVurguKurulumu } from '../../components/ayar/useVurguKurulumu';
 import { AyarCapasi } from '../../components/ayar/AyarCapasi';
 import type { CapaId } from '../../../core/ayarlar/capalar';
 import { CumaHatirlatmaBolumu } from '../../components/cuma/CumaHatirlatmaBolumu';
+import { HutbeAyarKarti } from '../../components/hutbe/HutbeAyarKarti';
 import { YatisHatirlatmaBolumu } from '../../components/ayar/YatisHatirlatmaBolumu';
 import { CamiyeGitBolumu } from '../../components/camiyeGit/CamiyeGitBolumu';
 import { TakvimCakismaBolumu } from '../../components/takvimCakisma/TakvimCakismaBolumu';
@@ -51,7 +52,12 @@ const sayfa = (capa: CapaId, Icerik: React.FC) => {
 };
 
 export const VakitGirinceSayfasi = sayfa('vakitBildirimleri', VakitGirinceBolumu);
-export const CumaHatirlatmaSayfasi = sayfa('cumaHatirlatmasi', () => <CumaHatirlatmaBolumu baslikGizle />);
+export const CumaHatirlatmaSayfasi = sayfa('cumaHatirlatmasi', () => (
+    <>
+        <CumaHatirlatmaBolumu baslikGizle />
+        <HutbeAyarKarti />
+    </>
+));
 export const CamiyeGitSayfasi = sayfa('camiyeGitHatirlatmasi', CamiyeGitBolumu);
 export const YatisHatirlatmaSayfasi = sayfa('yatisHatirlatmasi', () => <YatisHatirlatmaBolumu baslikGizle />);
 export const GunSonuSayfasi = sayfa('gunSonuBildirimi', GunSonuBolumu);

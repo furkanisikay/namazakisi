@@ -286,7 +286,7 @@ export class BildirimServisi {
     }
 
     // Sahur bildirimindeki "Teheccüdü kıldım": nafile kaydıdır, farz sabaha ve seriye dokunmaz.
-    // "Nasıl kılınır" gezinmedir, `useNasilKilinirIstegi` işler.
+    // "Nasıl kılınır" gezinmedir, `useBildirimGezinmesi` işler.
     if (data?.tip === 'oruc_sahur') {
       if (actionIdentifier !== BILDIRIM_SABITLERI.AKSIYONLAR.KILDIM || typeof data.tarih !== 'string') return;
       try {
