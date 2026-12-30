@@ -85,7 +85,7 @@ appId: com.furkanisikay.namazakisi
     timeout: 5000
 - takeScreenshot: ozk/79-ikisi-ana-ekran
 - swipe:
-    direction: LEFT
+    direction: RIGHT
 - waitForAnimationToEnd:
     timeout: 3000
 - takeScreenshot: ozk/79b-ikinci-sayfa

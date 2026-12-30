@@ -1909,7 +1909,12 @@ private struct AyetGorunumu: View {
         ViewThatFits(in: .vertical) {
             if let meal = kayit.meal {
                 if kayit.soru != nil { SoruDuzeni(soru: meal, stil: buyuk ? .title3 : .headline, kayit: kayit, metin: metin) }
-                if kayit.ek != nil { mealli(meal, ek: kayit.ek) }
+                // "Ikisi": soru dusmeden once meal kuculur (kutunun adi iki icerigi de vaat ediyor).
+                if kayit.ek != nil {
+                    mealli(meal, ek: kayit.ek)
+                    mealli(meal, ek: kayit.ek, stil: .subheadline)
+                    mealli(meal, ek: kayit.ek, stil: .footnote)
+                }
                 mealli(meal, ek: nil)
                 if !buyuk {
                     // Kucukte etiket yer yerse: etiketsiz meal + kunye.
@@ -1929,10 +1934,10 @@ private struct AyetGorunumu: View {
         }
     }
 
-    private func mealli(_ meal: String, ek: BilgiEki?) -> some View {
-        VStack(alignment: .leading, spacing: 6) {
+    private func mealli(_ meal: String, ek: BilgiEki?, stil: Font.TextStyle? = nil) -> some View {
+        VStack(alignment: .leading, spacing: stil == nil ? 6 : 4) {
             AyetEtiketi(metin: metin.etiket)
-            MealMetni(meal: meal, stil: buyuk ? .body : .subheadline)
+            MealMetni(meal: meal, stil: stil ?? (buyuk ? .body : .subheadline))
             KunyeSatiri(metin: GununAyetiKarari.kunyeSatiri(kayit, metin: metin, arapcaVar: false))
             EkSorusu(ek: ek)
         }
