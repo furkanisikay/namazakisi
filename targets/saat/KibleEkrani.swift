@@ -8,16 +8,17 @@ import WatchKit
 // Pusula: `CLLocationManager.startUpdatingHeading()` (watchOS 2+, `headingAvailable` olan
 // saatlerde — Series 5 ve sonrasi). Konum IZNI ISTENMEZ: saat konumu telefondan bilir.
 // `trueHeading` gecerliyse (konum servisi acik) gercek kuzey kullanilir, degilse manyetik
-// kuzey — Turkiye'de fark 5-7°; ekran bunu "yaklaşık" diye soyler. Pusulanin izin isteyip
-// istemedigi ve dogrulugu cihazda DOGRULANMADI.
+// kuzeye telefonun konumundan hesaplanan sapma eklenir (`ManyetikSapma`; Turkiye'de ~6°).
+// Pusulanin izin isteyip istemedigi ve dogrulugu cihazda DOGRULANMADI.
 //
 // Hareket: ok yalniz SENSOR OLAYIYLA doner (en kisa yay, asmasiz yay animasyonu); ekran
 // gorunmezken pusula durur. Hizaya giriste TEK titresim (histerezis — cikis 15°).
 final class SaatPusulasi: NSObject, ObservableObject, CLLocationManagerDelegate {
     @Published private(set) var yon: Double?
     @Published private(set) var dogrulukDusuk = false
-    @Published private(set) var gercekKuzey = false
     let destekleniyor: Bool
+    /// Manyetik kuzeyden gercek kuzeye (derece); konum gelince ekran yazar.
+    var manyetikSapma = 0.0
 
     private let yonetici = CLLocationManager()
 
@@ -31,10 +32,7 @@ final class SaatPusulasi: NSObject, ObservableObject, CLLocationManagerDelegate 
     func baslat() {
         if let sabit = SaatSimulatorTohumu.kibleYonu {
             // Gorunum guncellemesi icinde yayin yapma: bir sonraki turda yaz.
-            DispatchQueue.main.async {
-                self.yon = sabit
-                self.gercekKuzey = true
-            }
+            DispatchQueue.main.async { self.yon = sabit }
             return
         }
         guard CLLocationManager.headingAvailable() else { return }
@@ -46,10 +44,10 @@ final class SaatPusulasi: NSObject, ObservableObject, CLLocationManagerDelegate 
     }
 
     func locationManager(_ manager: CLLocationManager, didUpdateHeading newHeading: CLHeading) {
-        let gercek = newHeading.trueHeading >= 0
-        let deger = gercek ? newHeading.trueHeading : newHeading.magneticHeading
+        let deger = newHeading.trueHeading >= 0
+            ? newHeading.trueHeading
+            : Kible.dereceSar(newHeading.magneticHeading + manyetikSapma)
         DispatchQueue.main.async {
-            self.gercekKuzey = gercek
             self.dogrulukDusuk = newHeading.headingAccuracy < 0 || newHeading.headingAccuracy > 25
             self.yon = deger
         }
@@ -89,8 +87,10 @@ struct KibleEkrani: View {
         .containerBackground((hizali ? SaatGorunum.yesil : Color.white).opacity(sonuk ? 0.05 : (hizali ? 0.3 : 0.08)).gradient, for: .tabView)
         .onAppear {
             NSLog("[NamazSaat] Kible acildi (konum: %@, pusula: %@)", konum == nil ? "yok" : "var", pusula.destekleniyor ? "var" : "yok")
+            sapmayiYaz()
             pusula.baslat()
         }
+        .onChange(of: konum) { _, _ in sapmayiYaz() }
         .onDisappear { pusula.durdur() }
         .onChange(of: pusula.yon) { _, yeni in
             guard let yeni, let kibleAcisi else { return }
@@ -105,6 +105,11 @@ struct KibleEkrani: View {
                 withAnimation(.spring(response: 0.35, dampingFraction: 1.0)) { cizimAcisi = yeniCizim }
             }
         }
+    }
+
+    private func sapmayiYaz() {
+        guard let konum else { return }
+        pusula.manyetikSapma = ManyetikSapma.derece(enlem: konum.lat, boylam: konum.lng, tarih: Date())
     }
 
     private func pusulaGorunumu(_ kibleAcisi: Double) -> some View {

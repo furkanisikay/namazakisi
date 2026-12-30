@@ -92,6 +92,11 @@ object Senkron {
      * kapalıyken gelen değişikliği kaçırmış olabilir; DataItem kalıcıdır.
      */
     suspend fun sonYukuCek(context: Context) {
+        sonDurumuOku(context)
+        gonderilmeyenleriYolla(context)
+    }
+
+    private suspend fun sonDurumuOku(context: Context) {
         try {
             val tampon = Wearable.getDataClient(context)
                 .getDataItems(Uri.parse("wear://*$DURUM_YOLU"))
@@ -136,6 +141,17 @@ object Senkron {
         // kimlik zinciri o vakti atlatır, ekrandaki bildirim kaldırılır.
         MuhafizBildirimci.vakitBildiriminiKaldir(context, tarih, vakit)
         yerelVeriDegisti(context)
+        kildimYaz(context, tarih, vakit)
+    }
+
+    /** Yazılamamış "Kıldım"ları yeniden dener (uygulama açılışı ve telefondan her yeni yük). */
+    suspend fun gonderilmeyenleriYolla(context: Context) {
+        for (kimlik in YukDeposu(context).gonderilmeyenler()) {
+            kildimYaz(context, kimlik.substringBefore('_'), kimlik.substringAfter('_'))
+        }
+    }
+
+    private suspend fun kildimYaz(context: Context, tarih: String, vakit: String) {
         try {
             val istek = PutDataMapRequest.create("$KILDIM_YOLU_ONEKI${tarih}_$vakit").apply {
                 dataMap.putString("tarih", tarih)
@@ -143,9 +159,10 @@ object Senkron {
                 dataMap.putLong("zamanMs", System.currentTimeMillis())
             }.asPutDataRequest().setUrgent()
             Wearable.getDataClient(context).putDataItem(istek).await()
+            YukDeposu(context).gonderildi(VakitHesabi.kimlik(tarih, vakit))
         } catch (e: Exception) {
-            // Yerel kuyrukta kalır; Data Layer bağlanınca iletir.
-            Log.w(TAG, "Kildim istegi yazilamadi", e)
+            // Öğe YAZILMADI (Data Layer'ın kuyruğunda değil) → `gonderilmeyenler`de kalır.
+            Log.w(TAG, "Kildim istegi yazilamadi, yeniden denenecek", e)
         }
     }
 }

@@ -38,7 +38,7 @@ class KerahatKomplikasyonServisi : GuvenliKomplikasyonServisi() {
         return ShortTextComplicationData.Builder(duz("—"), duz(getString(R.string.komplikasyon_bekleniyor_aciklama)))
             .setTitle(duz(getString(R.string.komplikasyon_kerahat)))
             .setMonochromaticImage(KomplikasyonOrtak.monokrom(this, R.drawable.ic_vakit_gunes))
-            .setTapAction(KomplikasyonOrtak.uygulamayiAc(this))
+            .setTapAction(dokunus)
             .build()
     }
 
@@ -57,7 +57,7 @@ class KerahatKomplikasyonServisi : GuvenliKomplikasyonServisi() {
         return ShortTextComplicationData.Builder(metin, duz(aciklama))
             .setTitle(duz(getString(R.string.komplikasyon_kerahat)))
             .setMonochromaticImage(KomplikasyonOrtak.monokrom(this, R.drawable.ic_vakit_gunes))
-            .setTapAction(KomplikasyonOrtak.uygulamayiAc(this))
+            .setTapAction(dokunus)
             .build()
     }
 }
