@@ -288,6 +288,10 @@ do {
     esitMi(depo.yuk()?.surum, 2, "yeni surumde eski veri korunur")
     esitMi(depo.yeniYukuIsle("{bozuk", simdiMs: ikindi12), false, "gecersiz yuk yok sayilir")
     depo.bekleyenEkle(SaatBekleyen(tarih: "2026-10-12", vakit: "ikindi", ms: ikindi12))
+    esitMi(depo.teslimBekleyenler().map { $0.vakit }, ["ikindi"], "sisteme verilmeyen Kildim yeniden gonderilir")
+    depo.teslimEdildi(tarih: "2026-10-12", vakit: "ikindi")
+    esitMi(depo.teslimBekleyenler().isEmpty, true, "teslim edilen yeniden gonderilmez")
+    esitMi(depo.bekleyenler().count, 1, "teslim edilen iyimser gosterilmeye devam eder")
     depo.bekleyenEkle(SaatBekleyen(tarih: "2026-10-12", vakit: "ikindi", ms: ikindi12 + dk))
     esitMi(depo.bekleyenler().count, 1, "ayni bekleyen iki kez eklenmez")
     let onayli = yukMetni { o in
@@ -502,6 +506,23 @@ do {
     esitMi(Kible.hiza(oncekiHizali: false, hedef: 355.5).hizali, true, "sol yandan hiza")
     esitMi(Kible.enKisaYol(onceki: 359, yeni: 1), 361, "359 → 1 en kisa yol")
     esitMi(Kible.erisimMetni(36, hizali: false), "Kıble 40 derece sağınızda", "erisim metni 10° adim")
+}
+
+// Manyetik sapma (WMM2025): beklenenler NOAA'nin 100 dogrulama satiriyla (en cok 0,005° fark)
+// denetlenmis bagimsiz hesaptan, deniz seviyesinde.
+do {
+    let ornekler: [(String, Double, Double, Double, Double)] = [
+        ("Istanbul", 41, 29, 2026, 6.0402), ("Van", 38.5, 43.4, 2026, 6.0494),
+        ("Berlin", 52.5, 13.4, 2027.5, 5.2755), ("New York", 40.7, -74, 2025, -12.5346),
+        ("Auckland", -36.8, 174.8, 2029, 20.4423), ("Cakarta", -6.2, 106.8, 2026, 0.6289),
+    ]
+    for (ad, enlem, boylam, yil, beklenen) in ornekler {
+        let sapma = ManyetikSapma.derece(enlem: enlem, boylam: boylam, yil: yil)
+        esitMi(abs(sapma - beklenen) < 0.001, true, "manyetik sapma \(ad): \(sapma) != \(beklenen)")
+    }
+    esitMi(ManyetikSapma.derece(enlem: 90, boylam: 0, yil: 2026).isFinite, true, "kutupta sonlu")
+    let ocak2026 = Date(timeIntervalSince1970: 1_767_225_600)
+    esitMi(abs(ManyetikSapma.derece(enlem: 41, boylam: 29, tarih: ocak2026) - 6.0402) < 0.01, true, "tarih → yil")
 }
 
 // MARK: - 13) Bugun kadrani (yeniden tasarim) + Kabe uzakligi

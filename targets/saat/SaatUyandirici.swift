@@ -27,10 +27,6 @@ final class SaatUyandirici: NSObject, ObservableObject, WKExtendedRuntimeSession
     @Published private(set) var kurulu: SaatUyandirmaKaydi?
 
     private var oturum: WKExtendedRuntimeSession?
-    private var kuruluId: String?
-    /// Oturumu biz mi bitirdik (Kildim/Kapat/2 dk)? Degilse sistemin "Durdur"u.
-    private var kendimizBitirdik = false
-    private var calmaBaslangici: Date?
 
     /// Siradaki uyandirmayi kurar (gerekirse oncekini birakir). YALNIZ uygulama etkinken.
     func kur() {
@@ -88,31 +84,36 @@ final class SaatUyandirici: NSObject, ObservableObject, WKExtendedRuntimeSession
             case .running:
                 return // calan alarm planlama yuzunden kesilmez
             case .scheduled:
-                if kuruluId == hedef?.id { return }
-                kendimizBitirdik = true
-                o.invalidate()
+                // Ayni kimlik yeni saatle gelebilir (konum/hesap yontemi degisti) → an da karsilastirilir.
+                if kurulu?.id == hedef?.id && kurulu?.ms == hedef?.ms { return }
             default:
                 break
             }
-            oturum = nil
+            birak()
         }
-        kuruluId = nil
         kurulu = nil
         guard let hedef else { return }
         let yeni = WKExtendedRuntimeSession()
         yeni.delegate = self
         yeni.start(at: SaatDeposu.tarih(hedef.ms))
         oturum = yeni
-        kuruluId = hedef.id
         kurulu = hedef
-        kendimizBitirdik = false
+    }
+
+    /// Oturumu BIZ bitiriyoruz: once birakilir, sonra gecersizlestirilir. `didInvalidateWith`
+    /// gec gelir; `oturum`a ait olmayan geri cagri yok sayilir, boylece hem sistemin "Durdur"u
+    /// ile karismaz hem o arada kurulan YENI uyandirmanin gostergesini silmez.
+    private func birak() {
+        let eski = oturum
+        oturum = nil
+        calan = nil
+        eski?.invalidate()
     }
 
     private func bitir() {
         DispatchQueue.main.async {
-            self.kendimizBitirdik = true
-            self.oturum?.invalidate()
-            self.calan = nil
+            self.birak()
+            self.kurulu = nil
             self.kur()
         }
     }
@@ -129,29 +130,20 @@ final class SaatUyandirici: NSObject, ObservableObject, WKExtendedRuntimeSession
         }
         DispatchQueue.main.async {
             self.calan = kayit
-            self.calmaBaslangici = Date()
-            self.kendimizBitirdik = false
         }
         guard kayit != nil else {
             // Bu arada kilindi/kapatildi: sistem "haptik calmadi" uyarisi vermesin diye TEK
             // kisa haptik, sonra biter (telefonun yedegi zaten iptal ya da gerekli degil).
             extendedRuntimeSession.notifyUser(hapticType: .click) { _ in 60 }
-            DispatchQueue.main.async {
-                self.kendimizBitirdik = true
-                extendedRuntimeSession.invalidate()
-            }
+            DispatchQueue.main.async { self.birak() }
             return
         }
+        let baslangic = Date()
         extendedRuntimeSession.notifyUser(hapticType: .notification) { [weak self] sonraki in
             sonraki.pointee = .notification
-            guard let self, let bas = self.calmaBaslangici else { return 2 }
             // En cok 2 dk: sonra telefonun yedegi esas olur.
-            if Date().timeIntervalSince(bas) * 1000 >= Double(SaatUyandirmaKarari.calmaSuresiMs) {
-                DispatchQueue.main.async {
-                    self.kendimizBitirdik = true
-                    self.oturum?.invalidate()
-                    self.calan = nil
-                }
+            if Date().timeIntervalSince(baslangic) * 1000 >= Double(SaatUyandirmaKarari.calmaSuresiMs) {
+                DispatchQueue.main.async { self?.birak() }
                 return 60
             }
             return 2
@@ -166,17 +158,16 @@ final class SaatUyandirici: NSObject, ObservableObject, WKExtendedRuntimeSession
         error: Error?
     ) {
         DispatchQueue.main.async {
-            if extendedRuntimeSession === self.oturum { self.oturum = nil }
+            if let error { NSLog("[NamazSaat] Uyandirma oturumu bitti: %@", error.localizedDescription) }
+            guard extendedRuntimeSession === self.oturum else { return }
+            self.oturum = nil
             // Sistemin "Durdur"u: kullanici uyandi → telefonun yedegi de susmali.
-            if !self.kendimizBitirdik, let kayit = self.calan {
+            if let kayit = self.calan {
                 SaatDeposu.varsayilan.uyandirmalariKapat([kayit.id: kayit.sonMs], simdiMs: SaatDeposu.simdiMs())
                 SaatBaglantisi.paylasilan.uyandirmaCevabi(kayit, islem: "kapat")
             }
             self.calan = nil
-            self.kuruluId = nil
             self.kurulu = nil
-            self.kendimizBitirdik = false
-            if let error { NSLog("[NamazSaat] Uyandirma oturumu bitti: %@", error.localizedDescription) }
         }
     }
 }

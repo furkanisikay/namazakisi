@@ -7,7 +7,6 @@ import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.spring
-import androidx.compose.runtime.getValue
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.drawText
@@ -132,7 +131,7 @@ fun KibleEkrani(
                         }
                     }
                     is KibleGorunumu.Olculuyor -> {
-                        Halka(yonCizim = 0.0, hedefCizim = null, hizali = false)
+                        Halka(yonAcisi = { 0.0 }, hedefAcisi = null, hizali = false)
                         Mesaj(
                             stringResource(R.string.kible_olculuyor),
                             alt = stringResource(R.string.kible_derece, derece(g.kibleAcisi)) + "\n" + g.konumAdi,
@@ -152,10 +151,11 @@ private fun PusulaIcerigi(g: KibleGorunumu.Pusula, yonlendirme: Boolean, onYonle
     // yayla hedefe süzülür (uyarlamalı süzgecin ÜSTÜNE ≈ 100 ms). Değerler sarılmamış
     // (`enKisaYol`) olduğu için 359 → 1 geçişinde yay dolaşmaz. Azaltılmış harekette anında.
     val yay: AnimationSpec<Float> = if (azalt) snap() else spring(dampingRatio = Spring.DampingRatioNoBouncy, stiffness = Spring.StiffnessMediumLow)
-    val yon by animateFloatAsState(g.yonCizim.toFloat(), yay, label = "kibleYon")
-    val hedef by animateFloatAsState(g.hedefCizim.toFloat(), yay, label = "kibleHedef")
+    // `State` olarak kalır: değer yalnız Canvas içinde okunur → her karede metinler değil çizim yenilenir.
+    val yon = animateFloatAsState(g.yonCizim.toFloat(), yay, label = "kibleYon")
+    val hedef = animateFloatAsState(g.hedefCizim.toFloat(), yay, label = "kibleHedef")
     // Hizada iç zemine yeşil hâle yumuşakça gelir/gider (olay tetikli, 300 ms; sonra durağan).
-    val hale by animateFloatAsState(if (g.hizali) 1f else 0f, if (azalt) snap() else tween(300), label = "kibleHale")
+    val hale = animateFloatAsState(if (g.hizali) 1f else 0f, if (azalt) snap() else tween(300), label = "kibleHale")
     val aciklama = stringResource(R.string.kible_erisim, g.erisim, derece(g.kibleAcisi), g.konumAdi)
     val hizaliMetni = stringResource(R.string.kible_hizali)
     Box(
@@ -163,12 +163,12 @@ private fun PusulaIcerigi(g: KibleGorunumu.Pusula, yonlendirme: Boolean, onYonle
         modifier = Modifier.fillMaxSize(),
     ) {
         Halka(
-            yonCizim = yon.toDouble(),
-            hedefCizim = hedef.toDouble(),
+            yonAcisi = { yon.value.toDouble() },
+            hedefAcisi = { hedef.value.toDouble() },
             hizali = g.hizali,
             vurgu = hizaVurgusu(g.hizali),
             kabeOturma = kabeOturmasi(g.hizali),
-            hale = hale,
+            haleOrani = { hale.value },
         )
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
@@ -301,12 +301,12 @@ private fun Mesaj(metin: String, alt: String? = null) {
  */
 @Composable
 private fun Halka(
-    yonCizim: Double,
-    hedefCizim: Double?,
+    yonAcisi: () -> Double,
+    hedefAcisi: (() -> Double)?,
     hizali: Boolean,
     vurgu: Float = 0f,
     kabeOturma: Float = 1f,
-    hale: Float = 0f,
+    haleOrani: () -> Float = { 0f },
 ) {
     val ikincil = renk(SaatPaleti.METIN2)
     val metin = renk(SaatPaleti.METIN)
@@ -324,6 +324,9 @@ private fun Halka(
     )
     val harfler = remember(harfStili, yonHarfleri) { yonHarfleri.map { olcucu.measure(it, harfStili) } }
     Canvas(Modifier.fillMaxSize().padding(4.dp)) {
+        val yonCizim = yonAcisi()
+        val hedefCizim = hedefAcisi?.invoke()
+        val hale = haleOrani()
         val r = min(size.width, size.height) / 2f
         val merkez = center
         val kalinlik = 6.dp.toPx()

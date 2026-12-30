@@ -16,24 +16,37 @@ appId: com.furkanisikay.namazakisi
 # süren vakit kılındıysa bağlantı "Tesbihat"tır ve rehber tesbihatta açılır
 - tapOn: "(Namaz rehberi|Prayer guide|Tesbihat|Tasbih)"
 - extendedWaitUntil:
-    visible: "(Oynat|Play)"
+    visible: "(Başla|Start|Oynat|Play)"
     timeout: 60000
 - extendedWaitUntil:
     notVisible: "(Sahne hazırlanıyor|Preparing the scene)"
     timeout: 180000
+# Sünnet, Farz, Tesbihat namaz listesinin tepesindedir
 - runFlow:
     when:
-      notVisible: "(Farz|Fard).*"
+      notVisible: "(Farz|Fard)(, .*)?"
     commands:
-      - tapOn: "(Tesbihat|Tasbih)"
+      - tapOn:
+          text: "(Tesbihat|Tasbih|Sabah|Öğle|İkindi|Akşam|Yatsı|Cuma|Fajr|Dhuhr|Asr|Maghrib|Isha|Jumu.*)( .*)?"
+          retryTapIfNoChange: false
       - waitForAnimationToEnd:
           timeout: 20000
-      - tapOn: "(Öğle|Dhuhr).*"
+      # ana ekrandaki satır tesbihatta açtıysa önce bir vakit seçilir (pencere kapanır), sonra liste yine açılır
+      - runFlow:
+          when:
+            notVisible: "(Farz|Fard)(, .*)?"
+          commands:
+            - tapOn: "(Yatsı|Isha).*"
+            - waitForAnimationToEnd:
+                timeout: 20000
+            - tapOn:
+                text: "(Tesbihat|Tasbih|Sabah|Öğle|İkindi|Akşam|Yatsı|Cuma|Fajr|Dhuhr|Asr|Maghrib|Isha|Jumu.*)( .*)?"
+                retryTapIfNoChange: false
+            - waitForAnimationToEnd:
+                timeout: 20000
+      - tapOn: "(Farz|Fard)(, .*)?"
       - waitForAnimationToEnd:
           timeout: 20000
-- tapOn: "(Farz|Fard).*"
-- waitForAnimationToEnd:
-    timeout: 20000
 - takeScreenshot: ozk/91-rehber-acilis
 # niyet adımında kılınış resimli kartlardan seçilir; geç yetişen rekâtını, kalanı da görür
 - tapOn: ".*(Geç yetiştim|Joined late)"
@@ -42,7 +55,7 @@ appId: com.furkanisikay.namazakisi
 - takeScreenshot: ozk/91a-rehber-gec-yetisen
 - tapOn: "(Tek başıma|On my own)"
 # ses açık gelir
-- tapOn: "(Oynat|Play)"
+- tapOn: "(Başla|Start)"
 - waitForAnimationToEnd:
     timeout: 20000
 # başka uygulamaya geçip dönünce okuyuş kaldığı satırdan sürer (yanan satır okunandır)
@@ -52,10 +65,10 @@ appId: com.furkanisikay.namazakisi
 - launchApp:
     stopApp: false
 - extendedWaitUntil:
-    visible: "(Oynat|Play)"
+    visible: "(Başla|Start|Oynat|Play)"
     timeout: 60000
 - takeScreenshot: ozk/96s1-rehber-donus
-- tapOn: "(Oynat|Play)"
+- tapOn: "(Başla|Start|Oynat|Play)"
 - waitForAnimationToEnd:
     timeout: 8000
 - takeScreenshot: ozk/96s2-rehber-donus-okuyor
@@ -64,18 +77,10 @@ appId: com.furkanisikay.namazakisi
 - takeScreenshot: ozk/96s3-rehber-donus-ilerledi
 - tapOn: "(Durdurun|Durdur|Pause)"
 - tapOn: "(Ses açık|Voice)"
-# niyette duruş şeridi yoktur (yerini kılınış seçimi alır): anlatım ilerlemediyse sonraki adıma geçilir
-- runFlow:
-    when:
-      visible: "(Nasıl kılıyorsunuz|How are you praying|İmamla ilk hangi|In which rak).*"
-    commands:
-      - tapOn: "(Sonraki|Next)"
-      - waitForAnimationToEnd:
-          timeout: 20000
-# WebView ekran dışındaki duruşu ağaca koymaz: önce şerit kaydırılır
+# duruş resimleri parmakla çekilir, kişi o hızda namaz kılar (WebView ekran dışındaki resmi ağaca koymaz)
 - swipe:
-    start: 90%, 76%
-    end: 25%, 76%
+    start: 90%, 83%
+    end: 25%, 83%
     duration: 800
 # sağdan sola dilde şerit ters yöne kayar
 - runFlow:
@@ -83,8 +88,8 @@ appId: com.furkanisikay.namazakisi
       notVisible: "(Birinci secde|First sujud).*"
     commands:
       - swipe:
-          start: 25%, 76%
-          end: 90%, 76%
+          start: 25%, 83%
+          end: 90%, 83%
           duration: 800
 - extendedWaitUntil:
     visible: "(Birinci secde|First sujud).*"
@@ -95,13 +100,20 @@ appId: com.furkanisikay.namazakisi
 - waitForAnimationToEnd:
     timeout: 20000
 - takeScreenshot: ozk/92-rehber-secde
+- tapOn: "(Ayarlar|Settings)"
+- waitForAnimationToEnd:
+    timeout: 20000
+- takeScreenshot: ozk/92a-rehber-ayarlar
 - tapOn: "(Kadın|Woman)"
 # yazılımla çizimde yeni figürün ilk karesi yarım dakikayı bulur
 - waitForAnimationToEnd:
     timeout: 60000
+- tapOn: "(Kapatın|Close)"
+- waitForAnimationToEnd:
+    timeout: 20000
 - takeScreenshot: ozk/93-rehber-kadin
 # namaz listesi: açan düğmenin adı seçili namazdır (sıradaki vakit)
-- tapOn: "(Sabah|Öğle|İkindi|Akşam|Yatsı|Cuma|Fajr|Dhuhr|Asr|Maghrib|Isha|Jumu.*)"
+- tapOn: "(Sabah|Öğle|İkindi|Akşam|Yatsı|Cuma|Fajr|Dhuhr|Asr|Maghrib|Isha|Jumu.*)( .*)?"
 - extendedWaitUntil:
     visible: "(Merak edilenler|Good to know)"
     timeout: 60000
@@ -126,7 +138,7 @@ appId: com.furkanisikay.namazakisi
 - takeScreenshot: ozk/94c-rehber-imamla
 # sahne kalabalıkken liste yeniden açılır ve bir süre açık kalır
 - tapOn:
-    text: "(Sabah|Öğle|İkindi|Akşam|Yatsı|Cuma|Fajr|Dhuhr|Asr|Maghrib|Isha|Jumu.*)"
+    text: "(Tesbihat|Tasbih|Sabah|Öğle|İkindi|Akşam|Yatsı|Cuma|Fajr|Dhuhr|Asr|Maghrib|Isha|Jumu.*)( .*)?"
     retryTapIfNoChange: false
 - extendedWaitUntil:
     visible: "(Merak edilenler|Good to know)"

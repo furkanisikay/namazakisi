@@ -92,7 +92,6 @@ open class GunlukIlerlemeKomplikasyonServisi : GunDurumuKomplikasyonu() {
     override fun veri(tur: ComplicationType, ozet: GunDurumu.Ozet): ComplicationData? {
         val aciklama = duz(aciklama(ozet))
         val metin = duz(oran(ozet))
-        val dokunus = KomplikasyonOrtak.uygulamayiAc(this)
         val ikon = KomplikasyonOrtak.monokrom(this, R.drawable.ic_vakit)
         val kilinan = ozet.kilinanSayisi.toFloat()
         val hedef = GunDurumu.FARZ_SAYISI.toFloat()
@@ -135,7 +134,6 @@ class GunlukIlerlemeYedekKomplikasyonServisi : GunlukIlerlemeKomplikasyonServisi
 open class GunDagilimiKomplikasyonServisi : GunDurumuKomplikasyonu() {
     override fun veri(tur: ComplicationType, ozet: GunDurumu.Ozet): ComplicationData? {
         val aciklama = duz(aciklama(ozet))
-        val dokunus = KomplikasyonOrtak.uygulamayiAc(this)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && tur == ComplicationType.WEIGHTED_ELEMENTS) {
             val dilimler = ozet.haller.map {
                 WeightedElementsComplicationData.Element(
