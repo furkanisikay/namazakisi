@@ -1,5 +1,6 @@
 package expo.modules.camigeofence.cekirdek
 
+import org.json.JSONObject
 import kotlin.math.max
 import kotlin.math.min
 
@@ -9,6 +10,18 @@ import kotlin.math.min
  * fikstürüyle sınanır (CamiKararTest ↔ camiKarar.test.ts).
  */
 object CamiKarar {
+
+    /**
+     * Vakit zaten kılındı mı? [kilinanlarJson] widget'ın `{"<tarih>":["sabah","ogle",…]}` yüküdür;
+     * orada sabahın kodu `sabah`, burada `imsak`. Veri yok/bozuksa false (soru sorulur).
+     */
+    fun kilindiMi(kilinanlarJson: String?, tarih: String, vakit: String): Boolean = try {
+        val kod = if (vakit == "imsak") "sabah" else vakit
+        val gun = kilinanlarJson?.let { JSONObject(it).optJSONArray(tarih) }
+        gun != null && (0 until gun.length()).any { gun.optString(it) == kod }
+    } catch (_: Exception) {
+        false
+    }
 
     /** Çakışmada en geç başlayan pencere kazanır. */
     fun kapiPenceresiniBul(simdiMs: Long, pencereler: List<KapiPenceresi>): KapiPenceresi? {

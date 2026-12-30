@@ -88,7 +88,7 @@ object NamazModu {
 
     /**
      * Ayarı yazar; etkinleşince kuralı kurar, kapanınca kaldırır.
-     * @return "tamam" | "erisimYok" | "hata"
+     * @return "tamam" | "kuralKapali" | "erisimYok" | "hata"
      */
     fun ayarlariYaz(ctx: Context, ham: JSONObject): String {
         val onceki = ayarlar(ctx).etkin
@@ -105,13 +105,23 @@ object NamazModu {
     // ------------------------------------------------------------------ kural
     fun kuralId(ctx: Context): String? = prefs(ctx).getString(KURAL_ID, null)
 
-    /** Kural yoksa kurar. @return "tamam" | "erisimYok" | "hata" */
+    /**
+     * Kural sistemde duruyor ama kullanıcı onu telefonun ayarından devre dışı mı bıraktı?
+     * Devre dışı kural telefonu susturmaz; zorla açılmaz (karar kullanıcınındır). Kural yoksa null.
+     */
+    private fun kuralKapaliMi(ctx: Context, id: String): Boolean? = try {
+        nm(ctx).getAutomaticZenRule(id)?.let { !it.isEnabled }
+    } catch (_: Exception) {
+        null
+    }
+
+    /** Kural yoksa kurar. @return "tamam" | "kuralKapali" | "erisimYok" | "hata" */
     fun kuraliGarantile(ctx: Context): String {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) return if (erisimVarMi(ctx)) "tamam" else "erisimYok"
         val mevcut = kuralId(ctx)
         if (mevcut != null) {
-            val var_ = try { nm(ctx).getAutomaticZenRule(mevcut) != null } catch (_: Exception) { false }
-            if (var_) return "tamam"
+            val kapali = kuralKapaliMi(ctx, mevcut)
+            if (kapali != null) return if (kapali) "kuralKapali" else "tamam"
         }
         return try {
             // Ad ve tetik açıklaması kural KURULURKEN arayüz dilinde yazılır; kural sonra
@@ -254,7 +264,7 @@ object NamazModu {
      * [kullaniciIstegi]: kişi modu AÇIKÇA istedi (saatteki düğme, saat W3) → bu turda daha
      * önce elle kapatmış olsa bile açılır ("elle kapattı → yeniden açma" kuralı OTOMATİK
      * açılışlar içindir; kişinin yeni isteğini yutmaz).
-     * @return "acildi" | "kapali" | "kullaniciKapatti" | "erisimYok" | "hata"
+     * @return "acildi" | "kapali" | "kullaniciKapatti" | "kuralKapali" | "erisimYok" | "hata"
      */
     @Synchronized
     fun ac(ctx: Context, kaynak: String, tur: String, bitisMs: Long, kullaniciIstegi: Boolean = false): String {
@@ -381,6 +391,7 @@ object NamazModu {
         .put("destek", destek())
         .put("erisim", erisimVarMi(ctx))
         .put("kuralVar", kuralId(ctx) != null)
+        .put("kuralKapali", Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q && kuralId(ctx)?.let { kuralKapaliMi(ctx, it) } == true)
         .put("aktif", aktifMi(ctx))
         .put("ayarlar", ayarlarHam(ctx))
 }

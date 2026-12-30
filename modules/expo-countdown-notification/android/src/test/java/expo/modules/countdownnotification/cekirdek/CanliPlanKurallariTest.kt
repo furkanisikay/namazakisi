@@ -77,6 +77,37 @@ class CanliPlanKurallariTest {
     }
 
     @Test
+    fun kapatilanPencereYeniPlanlaGeriGelmez() {
+        val gun = 24 * 3_600_000L
+        val plan = listOf(
+            PlanOlayi(10, "v", "oneCikar", "sayac", 50_000_000),
+            PlanOlayi(20, "v", "normal", "sayac", 50_000_000),
+            PlanOlayi(10, "seri", "normal", "sayac", 60_000_000),
+        )
+        val hedef = k.gosterilenHedef(plan, "v", 15)
+        assertEquals(50_000_000L, hedef)
+        assertNull(k.gosterilenHedef(plan, "v", 5))
+        assertNull(k.gosterilenHedef(plan, "v", 50_000_000))
+
+        val kapatilan = k.kapatilanlariCoz(k.kapatilanlarJsonu(mapOf("v" to hedef!!, "seri" to 60_000_000L)))
+        assertTrue(k.kapatilanlariSuz(plan, kapatilan).isEmpty())
+        // Hedef birkaç dakika kaysa da aynı pencere.
+        assertTrue(k.kapatilanlariSuz(listOf(plan[0].copy(hedefMs = 50_300_000)), kapatilan).isEmpty())
+        // Kimliği sabit sayaç ertesi gün yeniden görünür.
+        val yarin = plan[2].copy(anMs = 10 + gun, hedefMs = 60_000_000 + gun)
+        assertEquals(listOf(yarin), k.kapatilanlariSuz(plan + yarin, kapatilan))
+    }
+
+    @Test
+    fun plandanCikanKimlikUnutulur() {
+        val kapatilan = mapOf("a" to 100L, "b" to 100L)
+        // Yarışı kaybeden aday yalnız `gizle` taşır; kapatma hatırlanır.
+        assertEquals(mapOf("b" to 100L), k.kapatilanlariBudat(kapatilan, listOf(PlanOlayi(0, "b", "gizle"))))
+        assertTrue(k.kapatilanlariCoz("bozuk").isEmpty())
+        assertTrue(k.kapatilanlariCoz(null).isEmpty())
+    }
+
+    @Test
     fun kimlikDusunceIleridekiOlaylariDaGider() {
         val plan = listOf(PlanOlayi(10, "a", "normal", "sayac", 100), PlanOlayi(20, "a", "oneCikar", "sayac", 100))
         assertTrue(k.kimligiDusur(plan, "a").isEmpty())
