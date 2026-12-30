@@ -244,6 +244,7 @@ export const cami: Sozluk['cami'] = {
     modKapali: 'Böneläge måste vara på för att telefonen ska tystas i moskén.',
     acin: 'Slå på',
     camidesiniz: 'Du är i moskén · {ad}',
+    camidesinizKisa: 'Du är i moskén',
     camideDegilim: 'Jag är inte i moskén',
     camideMisiniz: 'Är du i moskén? · {ad}',
     hayirErisim: 'Nej, jag är inte i moskén',
@@ -340,5 +341,14 @@ export const cami: Sozluk['cami'] = {
     hemenCalistir: 'Välj Kör direkt i automationen. När du trycker på en avisering om bönetid växlar din iPhone till fokuset Bön.',
     kisayollariAcin: 'Öppna Genvägar',
     kisayollarAcilamadi: 'Genvägar kunde inte öppnas. Appen kan ha raderats; du kan installera den från App Store.',
+  },
+  /** iPhone camiden çıkış sorusu (Android `camigeofence_kildiniz_mi` ile aynı söz). */
+  kildinizMi: {
+    sabah: 'Har du bett Fajr?',
+    ogle: 'Har du bett Dhuhr?',
+    ikindi: 'Har du bett Asr?',
+    aksam: 'Har du bett Maghrib?',
+    yatsi: 'Har du bett Isha?',
+    cuma: 'Har du bett fredagsbönen?',
   },
 };

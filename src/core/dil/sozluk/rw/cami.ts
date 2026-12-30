@@ -243,6 +243,7 @@ export const cami: Sozluk['cami'] = {
     modKapali: 'Uburyo bw’iswala bugomba kuba bufunguye kugira ngo telefoni iceceke ku musigiti.',
     acin: 'Gufungura',
     camidesiniz: 'Muri ku musigiti · {ad}',
+    camidesinizKisa: 'Muri ku musigiti',
     camideDegilim: 'Sindi ku musigiti',
     camideMisiniz: 'Muri ku musigiti? · {ad}',
     hayirErisim: 'Oya, sindi ku musigiti',
@@ -339,5 +340,14 @@ export const cami: Sozluk['cami'] = {
     hemenCalistir: 'Muhitemo Run Immediately muri automation. Nimukanda ku imenyesha ry’igihe cy’iswala, iPhone yanyu ijya muri Focus y’Iswala.',
     kisayollariAcin: 'Gufungura Shortcuts',
     kisayollarAcilamadi: 'Shortcuts ntiyashoboye gufunguka. Porogaramu ishobora kuba yarasibwe; mushobora kuyishyiramo muri App Store.',
+  },
+  /** iPhone camiden çıkış sorusu (Android `camigeofence_kildiniz_mi` ile aynı söz). */
+  kildinizMi: {
+    sabah: 'Mwasali Fajri?',
+    ogle: 'Mwasali Adhuhuri?',
+    ikindi: 'Mwasali Asr?',
+    aksam: 'Mwasali Maghrib?',
+    yatsi: 'Mwasali Isha?',
+    cuma: 'Mwasali Ijuma?',
   },
 };

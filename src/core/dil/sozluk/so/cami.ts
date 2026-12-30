@@ -243,6 +243,7 @@ export const cami: Sozluk['cami'] = {
     modKapali: 'Qaabka Salaaddu waa inuu shidan yahay si taleefanka loogu aamusiyo masjidka.',
     acin: 'Shid',
     camidesiniz: 'Waxaad joogtaa masjidka · {ad}',
+    camidesinizKisa: 'Waxaad joogtaa masjidka',
     camideDegilim: 'Masjidka ma joogo',
     camideMisiniz: 'Masjidka ma joogtaa? · {ad}',
     hayirErisim: 'Maya, masjidka ma joogo',
@@ -339,5 +340,14 @@ export const cami: Sozluk['cami'] = {
     hemenCalistir: 'Dooro "Run Immediately" otomaatigga. Marka aad taabato ogeysiis waqti salaadeed, iPhone-kaagu wuxuu u wareegaa Focus-ka Salaadda.',
     kisayollariAcin: 'Fur "Shortcuts"',
     kisayollarAcilamadi: '"Shortcuts" lama furi karin. Barnaamijka waxaa laga yaabaa in la tirtiray; waxaad ka rakibi kartaa App Store.',
+  },
+  /** iPhone camiden çıkış sorusu (Android `camigeofence_kildiniz_mi` ile aynı söz). */
+  kildinizMi: {
+    sabah: 'Ma tukatay Subax?',
+    ogle: 'Ma tukatay Duhur?',
+    ikindi: 'Ma tukatay Casar?',
+    aksam: 'Ma tukatay Maghrib?',
+    yatsi: 'Ma tukatay Cishe?',
+    cuma: 'Ma tukatay Jimce?',
   },
 };

@@ -243,6 +243,7 @@ export const cami: Sozluk['cami'] = {
     modKapali: 'Prayer mode must be on to silence the phone at the mosque.',
     acin: 'Turn on',
     camidesiniz: "You're at the mosque · {ad}",
+    camidesinizKisa: "You're at the mosque",
     camideDegilim: "I'm not at the mosque",
     camideMisiniz: 'Are you at the mosque? · {ad}',
     hayirErisim: "No, I'm not at the mosque",
@@ -339,5 +340,14 @@ export const cami: Sozluk['cami'] = {
     hemenCalistir: 'Choose Run Immediately in the automation. When you tap a prayer time notification, your iPhone switches to the Prayer Focus.',
     kisayollariAcin: 'Open Shortcuts',
     kisayollarAcilamadi: "Shortcuts couldn't open. The app may have been deleted; you can install it from the App Store.",
+  },
+  /** iPhone camiden çıkış sorusu (Android `camigeofence_kildiniz_mi` ile aynı söz). */
+  kildinizMi: {
+    sabah: 'Have you prayed Fajr?',
+    ogle: 'Have you prayed Dhuhr?',
+    ikindi: 'Have you prayed Asr?',
+    aksam: 'Have you prayed Maghrib?',
+    yatsi: 'Have you prayed Isha?',
+    cuma: "Have you prayed Jumu'ah?",
   },
 };

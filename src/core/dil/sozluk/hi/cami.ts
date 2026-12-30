@@ -249,6 +249,7 @@ export const cami: Sozluk['cami'] = {
     modKapali: 'मस्जिद में ख़ामोश करने के लिए नमाज़ मोड चालू होना चाहिए।',
     acin: 'चालू करें',
     camidesiniz: 'आप मस्जिद में हैं · {ad}',
+    camidesinizKisa: 'आप मस्जिद में हैं',
     camideDegilim: 'मैं मस्जिद में नहीं हूँ',
     camideMisiniz: 'क्या आप मस्जिद में हैं? · {ad}',
     hayirErisim: 'नहीं, मैं मस्जिद में नहीं हूँ',
@@ -345,5 +346,14 @@ export const cami: Sozluk['cami'] = {
     hemenCalistir: 'ऑटोमेशन में Run Immediately चुनें। नमाज़ के वक़्त की सूचना पर टैप करने से iPhone नमाज़ फ़ोकस पर चला जाता है।',
     kisayollariAcin: 'Shortcuts खोलें',
     kisayollarAcilamadi: 'Shortcuts नहीं खुल सका। मुमकिन है ऐप मिटा दिया गया हो; इसे App Store से इंस्टॉल किया जा सकता है।',
+  },
+  /** iPhone camiden çıkış sorusu (Android `camigeofence_kildiniz_mi` ile aynı söz). */
+  kildinizMi: {
+    sabah: 'क्या आपने फ़ज्र की नमाज़ पढ़ ली?',
+    ogle: 'क्या आपने ज़ुहर की नमाज़ पढ़ ली?',
+    ikindi: 'क्या आपने अस्र की नमाज़ पढ़ ली?',
+    aksam: 'क्या आपने मग़रिब की नमाज़ पढ़ ली?',
+    yatsi: 'क्या आपने इशा की नमाज़ पढ़ ली?',
+    cuma: 'क्या आपने जुमा की नमाज़ पढ़ ली?',
   },
 };

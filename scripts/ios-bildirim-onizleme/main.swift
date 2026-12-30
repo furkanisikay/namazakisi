@@ -24,6 +24,8 @@ struct Ornek: Decodable {
     let govde: String
     let resim: String
     let dugme: String?
+    /// "Kildim"in yanindaki ikinci dugme (cami bildiriminde "Cami degil").
+    let dugme2: String?
     /// Verilirse resim paketten dogrudan eklenir (varsayilan: uygulamadaki gibi onbellek kopyasi).
     let paketten: Bool?
     /// Vaktin gecen yuzdesi (`iosBildirimGorunusu.ts` ekin adina yazar).
@@ -52,8 +54,9 @@ func gonder() async {
         merkez.removeAllDeliveredNotifications()
         if let dugme = ornek.dugme {
             let eylem = UNNotificationAction(identifier: "kildim", title: dugme, options: [.foreground])
+            let ikinci = ornek.dugme2.map { UNNotificationAction(identifier: "ikinci", title: $0, options: [.foreground]) }
             merkez.setNotificationCategories([
-                UNNotificationCategory(identifier: "muhafiz_category", actions: [eylem], intentIdentifiers: []),
+                UNNotificationCategory(identifier: "muhafiz_category", actions: [eylem] + (ikinci.map { [$0] } ?? []), intentIdentifiers: []),
             ])
         }
         let icerik = UNMutableNotificationContent()

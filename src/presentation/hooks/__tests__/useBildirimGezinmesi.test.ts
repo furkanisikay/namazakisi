@@ -2,6 +2,9 @@ import * as Notifications from 'expo-notifications';
 import { renderHook } from '@testing-library/react-native';
 import { useBildirimGezinmesi } from '../useBildirimGezinmesi';
 
+const mockHaricTut = jest.fn().mockResolvedValue('Ev yanı mescit');
+jest.mock('../../../domain/services/IosCamiBildirimServisi', () => ({ iosCamiHaricTut: (...a: unknown[]) => mockHaricTut(...a) }));
+
 const yanit = (id: string, actionIdentifier = 'nasil_kilinir_action', data: object = {}) => ({
   actionIdentifier,
   notification: { date: 1, request: { identifier: id, content: { data } } },
@@ -53,4 +56,13 @@ it('hutbesi inmiş cuma hatırlatmasına ve haftanın sorusuna dokununca o hutbe
     screen: 'Ayarlar',
     params: { screen: 'CumaHutbesi', params: { tarih: '2026-12-25' }, initial: false },
   });
+});
+
+it('iPhone cami bildirimindeki "Cami değil": önce yeri kaydeder, sonra geri alma satırının olduğu sayfayı açar', async () => {
+  const n = nav();
+  await renderHook(() => useBildirimGezinmesi(true, n as never));
+  dinleyici(yanit('d', 'cami_degil_action', { tip: 'muhafiz', yer: 'osm:n9' }));
+  expect(mockHaricTut).toHaveBeenCalledWith('osm:n9');
+  await new Promise((r) => setImmediate(r));
+  expect(n.navigate).toHaveBeenCalledWith('MainTabs', { screen: 'Ayarlar', params: { screen: 'CamideyimAyarlari', initial: false } });
 });

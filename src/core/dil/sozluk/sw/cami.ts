@@ -243,6 +243,7 @@ export const cami: Sozluk['cami'] = {
     modKapali: 'Hali ya Swala lazima iwashwe ili kunyamazisha simu msikitini.',
     acin: 'Washa',
     camidesiniz: 'Uko msikitini · {ad}',
+    camidesinizKisa: 'Uko msikitini',
     camideDegilim: 'Siko msikitini',
     camideMisiniz: 'Uko msikitini? · {ad}',
     hayirErisim: 'Hapana, siko msikitini',
@@ -339,5 +340,14 @@ export const cami: Sozluk['cami'] = {
     hemenCalistir: 'Chagua Run Immediately katika otomatiki. Ukigusa arifa ya wakati wa Swala, iPhone yako inabadilika kwenda Focus ya Swala.',
     kisayollariAcin: 'Fungua Shortcuts',
     kisayollarAcilamadi: 'Shortcuts haikuweza kufunguka. Huenda programu imefutwa; unaweza kuisakinisha kutoka App Store.',
+  },
+  /** iPhone camiden çıkış sorusu (Android `camigeofence_kildiniz_mi` ile aynı söz). */
+  kildinizMi: {
+    sabah: 'Umeswali Alfajiri?',
+    ogle: 'Umeswali Adhuhuri?',
+    ikindi: 'Umeswali Alasiri?',
+    aksam: 'Umeswali Magharibi?',
+    yatsi: 'Umeswali Isha?',
+    cuma: 'Umeswali Ijumaa?',
   },
 };

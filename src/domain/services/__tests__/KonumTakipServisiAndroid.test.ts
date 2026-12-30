@@ -43,6 +43,7 @@ jest.mock('../../../core/utils/Logger', () => ({
 
 import { KonumTakipServisi, KONUM_GEOFENCE_GOREVI, yeniKonumuUygula } from '../KonumTakipServisi';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { Platform } from 'react-native';
 import * as Location from 'expo-location';
 import * as TaskManager from 'expo-task-manager';
 
@@ -96,6 +97,9 @@ beforeEach(() => {
     // clearAllMocks IMPLEMENTASYONU silmez; her testte temiz zemin kur.
     mutluYolKur();
 });
+
+// Bu dosya Android yolunu sınar (iPhone'da görev ayrıca takip ayarını sorar).
+beforeEach(() => jest.replaceProperty(Platform, 'OS', 'android'));
 
 describe('baslat — kurulum hatasi (catch dali)', () => {
     it('bolge kurulumu patlarsa false donmeli ve ayarlar aktif YAZILMAMALI', async () => {
