@@ -47,7 +47,7 @@ import {
 } from '../presentation/hooks/useKildimDerinBaglantisi';
 import { KildimIzinModali } from '../presentation/components/kildim/KildimIzinModali';
 import { useSiriEkranIstegi } from '../presentation/hooks/useSiriEkranIstegi';
-import { useNasilKilinirIstegi } from '../presentation/hooks/useNasilKilinirIstegi';
+import { useBildirimGezinmesi } from '../presentation/hooks/useBildirimGezinmesi';
 import { useKocOnerisiIstegi } from '../presentation/hooks/useKocOnerisiIstegi';
 import { KocPenceresi } from '../presentation/components/koc/KocPenceresi';
 import { derinBaglantiYapilandirmasi, type AnaSekmeParamList } from './derinBaglantilar';
@@ -119,6 +119,8 @@ const AYARLAR_EKRAN_TANIMLARI: Record<
   // Duvar kâğıdı düzenleyicisi kendi üst çubuğunu taşır (Vazgeçin / Uygulayın); kaydırma
   // hareketi yazıyı taşıdığı için iOS'ta kenardan geri kaydırma kapalı.
   DuvarDuzenleyici: { getComponent: ekranYukle.DuvarDuzenleyiciSayfasi, options: { headerShown: false, gestureEnabled: false } },
+  CumaHutbesi: { getComponent: ekranYukle.CumaHutbesiSayfasi, options: { headerShown: false } },
+  HutbeMetni: { getComponent: ekranYukle.HutbeMetniSayfasi, baslik: () => metin().hutbe.baslik },
   NamazRehberi: { getComponent: ekranYukle.NamazRehberiSayfasi, baslik: () => metin().rehber.baslik },
   Yardim: { getComponent: ekranYukle.YardimSayfasi, baslik: (e) => e.Yardim },
   Camilerim: { getComponent: ekranYukle.CamilerimSayfasi, baslik: (e) => e.Camilerim },
@@ -191,7 +193,7 @@ const ayarlarYerlesimi = anaAyrintiYerlesimiOlustur(
       )
     ),
   },
-  ['IceAktarmaSihirbazi', 'DuvarDuzenleyici']
+  ['IceAktarmaSihirbazi', 'DuvarDuzenleyici', 'CumaHutbesi']
 );
 
 /** Kaza ana-ayrıntı: solda defter, sağda (kökteyken) geçmiş. */
@@ -521,7 +523,7 @@ export const AppNavigator: React.FC = () => {
   // gezinme kabı hazır olunca tüketilir (soğuk açılışta bağlantı olayı kaybolurdu).
   const navRef = useNavigationContainerRef<RootStackParamList>();
   const siriEkranIstegiIsle = useSiriEkranIstegi(ilkKurulum === false, navRef);
-  const nasilKilinirIsle = useNasilKilinirIstegi(ilkKurulum === false, navRef);
+  const bildirimGezinmesiIsle = useBildirimGezinmesi(ilkKurulum === false, navRef);
   const kocOnerisi = useKocOnerisiIstegi(ilkKurulum === false);
 
   if (ilkKurulum === null) {
@@ -533,7 +535,7 @@ export const AppNavigator: React.FC = () => {
       ref={navRef}
       onReady={() => {
         siriEkranIstegiIsle();
-        nasilKilinirIsle();
+        bildirimGezinmesiIsle();
       }}
       linking={ilkKurulum ? undefined : derinBaglantiYapilandirmasi}
     >
