@@ -124,6 +124,8 @@ function uret(simdi, secenek = {}) {
   };
   const yuk = {
     surum: 2,
+    // Telefon gibi: dua karesinde "Geri al" görünsün.
+    geriAlinir: true,
     konumAdi: 'Fatih, İstanbul',
     kerahatDk: { suruk: 20, istiva: 5, gurub: 20 },
     gunler: gunler.map(({ tarih: t, vakitler, kilinan }) => ({ tarih: t, vakitler, kilinan })),
