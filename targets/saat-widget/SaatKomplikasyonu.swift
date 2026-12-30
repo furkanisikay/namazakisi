@@ -127,17 +127,17 @@ enum KomplikasyonMetin {
         }
     }
 
-    /// Vaktin tonu (uygulamadaki `SaatGorunum.renk` ile ayni degerler; uzanti onu goremez).
+    /// Vaktin tonu (uygulamadaki `SahneRengi.vakit` ile ayni degerler; uzanti onu goremez).
     static func renk(_ girdi: SaatGirdisi) -> Color {
         let kod = girdi.gorunum?.aktif?.vakit ?? girdi.gorunum?.sonraki?.vakit ?? ""
         if let g = girdi.gorunum, g.aktif != nil, g.kilindi { return yesil }
         switch kod {
-        case "sabah": return Color(red: 0.62, green: 0.56, blue: 1.00)
-        case "ogle": return Color(red: 1.00, green: 0.78, blue: 0.27)
-        case "ikindi": return Color(red: 1.00, green: 0.62, blue: 0.27)
-        case "aksam": return Color(red: 1.00, green: 0.44, blue: 0.38)
-        case "yatsi": return Color(red: 0.42, green: 0.55, blue: 1.00)
-        default: return Color(red: 1.00, green: 0.82, blue: 0.48)
+        case "sabah": return Color(red: 0x9F / 255.0, green: 0xA8 / 255.0, blue: 1)
+        case "ogle": return Color(red: 1, green: 0xE0 / 255.0, blue: 0x7A / 255.0)
+        case "ikindi": return Color(red: 1, green: 0xB3 / 255.0, blue: 0x7A / 255.0)
+        case "aksam": return Color(red: 1, green: 0x9E / 255.0, blue: 0x9E / 255.0)
+        case "yatsi": return Color(red: 0xC3 / 255.0, green: 0xAE / 255.0, blue: 1)
+        default: return Color(red: 1, green: 0xCC / 255.0, blue: 0x80 / 255.0)
         }
     }
 

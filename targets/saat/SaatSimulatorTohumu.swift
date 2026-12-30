@@ -16,10 +16,12 @@ import Foundation
 // Kod YALNIZ simulator derlemesinde vardir (`targetEnvironment(simulator)`): cihaz
 // ikilisinde ortam okunmaz, `acilisEkrani` daima nil → uretim davranisi degismez.
 enum SaatAcilisEkrani: String {
-    /// `ana` = Simdi sayfasi, `vakitler` = Bugun kadrani, `kilindi` = Simdi'de suren vakit
-    /// kilinmis, `kildimDemo` = Simdi acilir ve 1,5 sn sonra "Kildim" sahnesi kendiliginden
-    /// oynar (video icin; onay penceresi atlanir).
+    /// `ana` = ana ekran, `vakitler` = gun ekrani, `kilindi` = ana ekranda suren vakit
+    /// kilinmis, `onay` = az once "Kildim" denmis hal (dua ve "Geri al") sabit durur,
+    /// `kildimDemo` = ana ekran acilir ve 1,5 sn sonra "Kildim" kendiliginden islenir (video).
     case ana, vakitler, onay, kilindi, kildimDemo, tesbihat, kible, uyandirma
+    /// Telefondan henuz veri gelmemis ilk acilis.
+    case bos
 }
 
 enum SaatSimulatorTohumu {
@@ -33,13 +35,22 @@ enum SaatSimulatorTohumu {
         #endif
     }()
 
-    /// Acilista secilecek dikey sayfa (cihazda daima Simdi).
-    static var acilisSayfasi: SaatSayfa {
+    /// Acilista ana ekranin ustune acilacak ekran (cihazda daima bos).
+    static var acilisYolu: [SaatSayfa] {
         switch acilisEkrani {
-        case .vakitler: return .bugun
-        case .kible: return .kible
-        case .tesbihat: return .tesbihat
-        default: return .simdi
+        case .vakitler: return [.gun]
+        case .kible: return [.kible]
+        case .tesbihat: return [.tesbihat]
+        default: return []
+        }
+    }
+
+    /// "Kildim"in kendiliginden islenecegi an (saniye; cihazda daima nil).
+    static var kildimBeklemesi: Double? {
+        switch acilisEkrani {
+        case .onay: return 0.6
+        case .kildimDemo: return 1.5
+        default: return nil
         }
     }
 

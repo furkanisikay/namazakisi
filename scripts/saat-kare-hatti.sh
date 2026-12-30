@@ -385,7 +385,7 @@ an_karesi 19-yatsi 21:30 || true
 # Camideyim sorusu ve "camidesiniz": telefonun gonderdigi durumun aynisi.
 cami_karesi() {
   local ad="$1" json="$2"
-  printf "<?xml version='1.0' encoding='utf-8' standalone='yes' ?>\n<map>\n    <string name=\"durum\">%s</string>\n</map>\n" "${json//\"/&quot;}" > /tmp/saat_cami.xml
+  printf "<?xml version='1.0' encoding='utf-8' standalone='yes' ?>\n<map>\n    <string name=\"durum\">%s</string>\n</map>\n" "$(sed 's/"/\&quot;/g' <<<"$json")" > /tmp/saat_cami.xml
   adb shell am force-stop "$PAKET"
   adb push /tmp/saat_cami.xml /data/local/tmp/saat_cami.xml
   adb shell run-as "$PAKET" cp /data/local/tmp/saat_cami.xml shared_prefs/saat_cami.xml

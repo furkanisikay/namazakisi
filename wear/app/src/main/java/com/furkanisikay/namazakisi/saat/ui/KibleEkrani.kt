@@ -195,7 +195,7 @@ private fun BoxScope.PusulaIcerigi(g: KibleGorunumu.Pusula, yonlendirme: Boolean
                 }
             }
         }
-        g.hizali -> KibleYazisi(0.71f, aciklama) {
+        g.hizali -> KibleYazisi(0.71f, aciklama, genislik = 0.64f) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(yuzde(1f))) {
                 Icon(painterResource(R.drawable.ic_tamam), null, Modifier.size(yuzde(9f)), tint = Color.White)
                 SigdirilanMetin(stringResource(R.string.kible_hizali), sinirliBoyut(0.09f), Color.White, agirlik = FontWeight.SemiBold)
@@ -204,7 +204,7 @@ private fun BoxScope.PusulaIcerigi(g: KibleGorunumu.Pusula, yonlendirme: Boolean
         }
         else -> {
             val metin = if (g.egimIpucu) stringResource(R.string.kible_egim) else g.donus
-            KibleYazisi(0.80f, if (g.egimIpucu) "$metin. $aciklama" else aciklama, genislik = 0.62f) {
+            KibleYazisi(0.765f, if (g.egimIpucu) "$metin. $aciklama" else aciklama, genislik = 0.62f) {
                 SigdirilanMetin(
                     metin, sinirliBoyut(if (g.egimIpucu) 0.07f else 0.115f), Color.White, agirlik = FontWeight.SemiBold, stil = RAKAM,
                     enAz = sabitBoyut(0.045f), enCokSatir = if (g.egimIpucu) 2 else 1,
@@ -272,7 +272,7 @@ private fun BoxScope.TitresimDugmesi(acik: Boolean, onDokun: () -> Unit) {
         Icon(
             painterResource(if (acik) R.drawable.ic_titresim else R.drawable.ic_titresim_kapali),
             contentDescription = null,
-            modifier = Modifier.padding(bottom = yuzde(2f)).size(yuzde(7.5f)),
+            modifier = Modifier.padding(bottom = yuzde(3.5f)).size(yuzde(7.5f)),
             tint = if (acik) ALTIN else Color(0xFF9AA3B2),
         )
     }

@@ -159,10 +159,10 @@ fun TesbihatEkrani(
                     },
             ) {
                 TesbihDizisi(durum)
-                SaatYazisi(remember(durum.toplam) { System.currentTimeMillis() }, ust = 0.17f)
                 if (durum.tamamMi) {
                     TamamIcerigi(onYenidenBasla = onSifirla)
                 } else {
+                    SaatYazisi(remember(durum.toplam) { System.currentTimeMillis() }, ust = 0.135f)
                     SayimIcerigi(durum)
                     GeriAlDugmesi(durum.toplam > 0, onGeriAl)
                 }
@@ -253,7 +253,7 @@ private fun SayimIcerigi(durum: Tesbihat.Durum) {
                 // Konum ölçülmeden (ilk karede yedek oran) karar verilmez.
                 onSigmadi = if (adSiniri != null) ({ sikistir = true }) else null,
             )
-            val rakamBoyu = sabitBoyut(0.30f)
+            val rakamBoyu = sabitBoyut(0.26f)
             val rakamBoyuPx = with(LocalDensity.current) { rakamBoyu.toPx() }
             Text(
                 yerelRakam(durum.fazSayisi.toString()),

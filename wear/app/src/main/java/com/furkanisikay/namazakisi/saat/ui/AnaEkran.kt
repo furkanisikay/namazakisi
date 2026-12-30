@@ -310,7 +310,7 @@ private fun BoxScope.AnIcerigi(
             AltSira {
                 SahneDugmesi(
                     { onKildim(s) }, AnaEkranKarari.dugmeAciklamasi(VakitHesabi.ad(s.vakit, dil), dil),
-                    simge = R.drawable.ic_tamam, etiket = stringResource(R.string.kildim), tur = DugmeTuru.ANA, enCokGenislik = yuzde(48f),
+                    simge = R.drawable.ic_tamam, etiket = stringResource(R.string.kildim), tur = DugmeTuru.ANA, enCokGenislik = yuzde(42f),
                 )
                 // Gezilen vakitte tek iş işaretlemektir; şimdiki vakitte yanında kıble (camideyken namaz modu) durur.
                 if (modBitis != null) modDugmesi()
@@ -342,7 +342,7 @@ private fun altMetni(a: SahneKarari.Alt): String? = when (a) {
 
 /** Yazı bloğu tek ekran okuyucu düğümüdür; `liveRegion` yalnız tek seferlik sonuçta (her saniye okunmasın). */
 @Composable
-private fun BoxScope.YaziBlogu(aciklama: String, canli: Boolean = false, icerik: @Composable () -> Unit) {
+fun BoxScope.YaziBlogu(aciklama: String, canli: Boolean = false, icerik: @Composable () -> Unit) {
     val kare = !LocalConfiguration.current.isScreenRound
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -358,21 +358,21 @@ private fun BoxScope.YaziBlogu(aciklama: String, canli: Boolean = false, icerik:
 }
 
 @Composable
-private fun AdSatiri(ad: String, renk: Color) {
+fun AdSatiri(ad: String, renk: Color) {
     SigdirilanMetin(ad, enFazla = sinirliBoyut(0.09f), renk = renk, agirlik = FontWeight.SemiBold, enAz = sabitBoyut(0.05f))
 }
 
 @Composable
-private fun AltYazi(metin: String, renk: Color = ALT_RENGI) {
+fun AltYazi(metin: String, renk: Color = ALT_RENGI) {
     SigdirilanMetin(metin, enFazla = sinirliBoyut(0.072f), renk = renk, agirlik = FontWeight.Medium, enAz = sabitBoyut(0.05f))
 }
 
-/** Düğme sırası: görünen düğme alttan %7,5 yukarıda; 48 dp'lik dokunma alanı bu ölçüden düşülür. */
+/** Düğme sırası yuvarlak ekranda halkaya değmeyecek kadar yukarıdadır; 48 dp'lik dokunma alanı bu ölçüden düşülür. */
 @Composable
 fun BoxScope.AltSira(kisayol: Boolean = false, icerik: @Composable () -> Unit) {
     val h = LocalConfiguration.current.screenHeightDp.dp
     val tasma = ((48.dp - yuzde(if (kisayol) 25f else 17f)) / 2).coerceAtLeast(0.dp)
-    val alt: Dp = (h * (if (kisayol) 0.085f else 0.075f) - tasma).coerceAtLeast(0.dp)
+    val alt: Dp = (h * (if (kisayol) 0.085f else 0.12f) - tasma).coerceAtLeast(0.dp)
     Row(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(yuzde(2.5f)),

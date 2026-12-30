@@ -128,10 +128,10 @@ echo "saat paketi: $BUNDLE"
 # --- Kareler ----------------------------------------------------------------------
 # ad:ekran:bekleme(sn)
 # Kible: simulatorde pusula yok → sabit yon (`NAMAZ_SAAT_TOHUM_YON`, Istanbul kiblesi
-# ~152° → hizada (yesil halka)). Uyandirma: akilli alarm oturumu simulatorde tetiklenmez →
+# ~152° → hizada (yesil ekran)). Uyandirma: akilli alarm oturumu simulatorde tetiklenmez →
 # ekran yukun ilk uyandirma kaydiyla, oturumsuz cizilir.
-# Sayfalar (dikey TabView): 01 Simdi, 02 Bugun kadrani, 03 kilinmis Simdi, 04 Kible,
-# 05 Tesbihat, 06 Uyandirma, 07 Kildim onayi.
+# 01 ana ekran, 02 gun ekrani, 03 vakit kilinmis, 04 Kible (hizada), 05 Tesbihat,
+# 06 Uyandirma, 07 "Kildim" sonrasi dua ve "Geri al".
 # Uyandirma (ilk cizimde tam ekran kapak) EN SONDA: takildiginda sonraki acilislari da
 # acilis ekraninda birakiyordu (kare hatti: 07 ancak saat yeniden acilinca cizildi).
 KARELER="01-simdi:ana:20 02-bugun:vakitler:14 03-kilindi:kilindi:14 04-kible:kible:16 05-tesbihat:tesbihat:14 07-kildim-onayi:onay:12 06-uyandirma:uyandirma:16"
@@ -149,7 +149,7 @@ baslat() {
       SIMCTL_CHILD_NAMAZ_SAAT_SONUK="${2:-0}" \
       SIMCTL_CHILD_NAMAZ_SAAT_TOHUM_YUK="$YUK" \
       SIMCTL_CHILD_NAMAZ_SAAT_TOHUM_TESBIHAT="45" \
-      SIMCTL_CHILD_NAMAZ_SAAT_TOHUM_YON="150" \
+      SIMCTL_CHILD_NAMAZ_SAAT_TOHUM_YON="${YON:-150}" \
       SIMCTL_CHILD_NAMAZ_SAAT_TOHUM_DIL="${TOHUM_DIL:-tr}" \
       xcrun simctl launch "$SAAT" "$BUNDLE" >/dev/null 2>&1; then
       return 0
@@ -238,7 +238,7 @@ done
 VIDEO="${3:-}"
 if [ -n "$VIDEO" ]; then
   mkdir -p "$VIDEO"
-  # kildim-sahnesi: Simdi acilir, 1,5 sn sonra "Kildim" kendiliginden oynar (halka kapanir + tik).
+  # kildim-sahnesi: Simdi acilir, 1,5 sn sonra "Kildim" kendiliginden oynar (kandiller yanar, dua yazar).
   # Ilk kayit bazen tek kare kaliyor (kaydedici isinmamis) → once bir isinma kaydi.
   for v in "isinma:ana" "kildim-sahnesi:kildimDemo" "simdi-acilisi:ana" "bugun-acilisi:vakitler" "kible-acilisi:kible" "uyandirma-acilisi:uyandirma"; do
     IFS=: read -r AD EKRAN <<<"$v"
@@ -265,6 +265,9 @@ if [ -n "$VIDEO" ]; then
     IFS=: read -r AD EKRAN <<<"$v"
     kareCek "$AD" "$EKRAN" "$VIDEO/$AD.png" 16 1 && echo "sönük kare: $AD.png"
   done
+  # Magaza setinde olmayan hâller (inceleme icin): donulecek yon ve verisiz ilk acilis.
+  YON=88 kareCek kible-donus kible "$VIDEO/kible-donus.png" 16 || true
+  kareCek ilk-acilis bos "$VIDEO/ilk-acilis.png" 16 || true
 fi
 
 # --- Kucuk ekran kaniti (istege bagli, video dizinine): en kucuk mevcut saat ----------
@@ -285,7 +288,7 @@ if [ -n "${VIDEO:-}" ]; then
     saatiAc || true
     xcrun simctl install "$SAAT" "$APP" || echo "UYARI: küçük saate kurulamadı"
     mkdir -p "$VIDEO/kucuk"
-    for v in "01-simdi:ana" "02-bugun:vakitler" "03-kilindi:kilindi" "04-kible:kible" "06-uyandirma:uyandirma"; do
+    for v in "01-simdi:ana" "02-bugun:vakitler" "03-kilindi:kilindi" "04-kible:kible" "05-tesbihat:tesbihat" "07-kildim-onayi:onay" "06-uyandirma:uyandirma"; do
       IFS=: read -r AD EKRAN <<<"$v"
       KUCUK_BEKLENEN=$((KUCUK_BEKLENEN + 1))
       if kareCek "kucuk-$AD" "$EKRAN" "$VIDEO/kucuk/$AD.png" 16; then

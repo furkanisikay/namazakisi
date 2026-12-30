@@ -70,18 +70,32 @@ final class SaatBaglantisi: NSObject, ObservableObject, WCSessionDelegate, @unch
         if let yuk = depo.yuk(), SaatHatirlatmaPlani.kilinmisMi(yuk, depo.bekleyenler(), tarih: tarih, vakit: vakit) {
             return false
         }
-        let ms = SaatDeposu.simdiMs()
-        depo.bekleyenEkle(SaatBekleyen(tarih: tarih, vakit: vakit, ms: ms))
-        // Oturum hazir degilse kayit depoda isaretli durur, etkinlesince gonderilir.
-        if WCSession.default.activationState == .activated {
-            kildimYolla(SaatBekleyen(tarih: tarih, vakit: vakit, ms: ms))
-        } else {
-            baslat()
-        }
+        isle(SaatBekleyen(tarih: tarih, vakit: vakit, ms: SaatDeposu.simdiMs()))
         SaatHatirlatici.paylasilan.vaktiSustur(tarih: tarih, vakit: vakit)
+        return true
+    }
+
+    /**
+     * Kilindi isaretini geri alir (vakit KAYIT kodu). Telefon bu istegi taniyorsa calisir
+     * (`SaatYuku.geriAlinir`): eski telefon onu yeni bir "Kildim" sanardi.
+     */
+    @discardableResult
+    func geriAl(tarih: String, vakit: String) -> Bool {
+        guard SaatIletisi.kayitVakitleri.contains(vakit), SaatIletisi.isoTarihMi(tarih),
+              let yuk = depo.yuk(), yuk.geriAlinir,
+              SaatHatirlatmaPlani.kilinmisMi(yuk, depo.bekleyenler(), tarih: tarih, vakit: vakit) else { return false }
+        isle(SaatBekleyen(tarih: tarih, vakit: vakit, ms: SaatDeposu.simdiMs(), geri: true))
+        // Susturulan hatirlatmalar geri kurulur.
+        SaatHatirlatici.paylasilan.tazele()
+        return true
+    }
+
+    private func isle(_ b: SaatBekleyen) {
+        depo.bekleyenEkle(b)
+        // Oturum hazir degilse kayit depoda isaretli durur, etkinlesince gonderilir.
+        if WCSession.default.activationState == .activated { kildimYolla(b) } else { baslat() }
         WidgetCenter.shared.reloadAllTimelines()
         degisti()
-        return true
     }
 
     /// Sessiz uyandirma kapatildi / Kildim: telefon YEDEGINI iptal etsin (kalici kayit).
@@ -95,8 +109,8 @@ final class SaatBaglantisi: NSObject, ObservableObject, WCSessionDelegate, @unch
     // MARK: - Ic
 
     private func kildimYolla(_ b: SaatBekleyen) {
-        gonder(SaatIletisi.kildimIletisi(tarih: b.tarih, vakit: b.vakit, ms: b.ms)) {
-            self.depo.teslimEdildi(tarih: b.tarih, vakit: b.vakit)
+        gonder(SaatIletisi.kildimIletisi(tarih: b.tarih, vakit: b.vakit, ms: b.ms, geri: b.geri == true)) {
+            self.depo.teslimEdildi(b)
         }
     }
 

@@ -292,7 +292,7 @@ do {
     esitMi(depo.yeniYukuIsle("{bozuk", simdiMs: ikindi12), false, "gecersiz yuk yok sayilir")
     depo.bekleyenEkle(SaatBekleyen(tarih: "2026-10-12", vakit: "ikindi", ms: ikindi12))
     esitMi(depo.teslimBekleyenler().map { $0.vakit }, ["ikindi"], "sisteme verilmeyen Kildim yeniden gonderilir")
-    depo.teslimEdildi(tarih: "2026-10-12", vakit: "ikindi")
+    depo.teslimEdildi(SaatBekleyen(tarih: "2026-10-12", vakit: "ikindi", ms: ikindi12))
     esitMi(depo.teslimBekleyenler().isEmpty, true, "teslim edilen yeniden gonderilmez")
     esitMi(depo.bekleyenler().count, 1, "teslim edilen iyimser gosterilmeye devam eder")
     depo.bekleyenEkle(SaatBekleyen(tarih: "2026-10-12", vakit: "ikindi", ms: ikindi12 + dk))
@@ -683,6 +683,85 @@ do {
     esitMi(depo.diliYaz("en-GB"), false, "ayni dil degisiklik degil")
     esitMi(depo.dil(), "en", "dil okunur")
     esitMi(depo.diliYaz("tr"), true, "geri donus degisiklik")
+    defaults.removePersistentDomain(forName: suite)
+}
+
+// MARK: - 17) Sahne karari (Wear `SahneKarariTest` ikizi) + "Geri al"
+
+do {
+    let bolge = TimeZone(identifier: "Europe/Istanbul")!
+    func temiz(_ kilinan: Set<String>) -> SaatYuku {
+        var y = yuk
+        y.gunler = yuk.gunler.map { SaatGunu(tarih: $0.tarih, vakitler: $0.vakitler, kilinan: $0.tarih == "2026-10-12" ? kilinan : []) }
+        y.iftar = []
+        y.geriAlinir = true
+        return y
+    }
+    func sahne(_ y: SaatYuku, _ an: Int64, _ secim: Int? = nil, dil: String = "tr") -> SaatSahneEkrani {
+        SaatSahne.kur(yuk: y, durum: SaatKarari.ekranDurumu(yuk: y, bekleyenler: [], simdiMs: an, dil: dil), simdiMs: an, secim: secim, dil: dil, saatDilimi: bolge)!
+    }
+    esitMi(yuk.geriAlinir, true, "yukte geriAlinir")
+    esitMi(yuk.iftar.map { $0.ad }, ["İftar"], "yukte iftar penceresi")
+    let surer = sahne(temiz([]), ogle12 + 10 * dk)
+    esitMi([surer.gokyuzu, surer.ust, surer.alt], ["ogle", "Öğle", "Çıkış \(SaatDeposu.saatMetni(ikindi12, saatDilimi: bolge))"], "sahne: kilinmamis vakit")
+    esitMi(surer.tus, .kildim, "sahne: Kildim")
+    esitMi(surer.satir?.vakit, "ogle", "sahne: isaretlenecek vakit")
+    let kilinmis = sahne(temiz(["ogle"]), ogle12 + 10 * dk)
+    esitMi([kilinmis.gokyuzu, kilinmis.ust], ["ogle", "İkindiye"], "sahne: kilininca siradaki namaz")
+    esitMi(kilinmis.hedefMs, ikindi12, "sahne: ikindiye sayar")
+    esitMi(kilinmis.tus, .kisayollar, "sahne: kisayollar")
+    esitMi(sahne(temiz([]), gunes12 + 60 * dk).ust, "Öğleye", "sahne: gunes vaktinde ogleye")
+    esitMi(sahne(temiz(["imsak"]), imsak12 + 10 * dk).ust, "Öğleye", "sahne: sabah kilindiysa gunese degil ogleye")
+    let gurub = sahne(temiz([]), aksam12 - 20 * dk)
+    esitMi([gurub.alt, gurub.kerahat ? "k" : ""], ["Kerahat vaktindesiniz.", "k"], "sahne: kerahat soylenir")
+    esitMi(gurub.tus, .kildim, "sahne: kerahatte dugme kalir")
+    esitMi([gurub.acil, sahne(temiz([]), aksam12 - 10 * dk).acil], [false, true], "sahne: son 15 dk")
+    let an = ikindi12 + 10 * dk
+    let gezen = (0...5).map { sahne(temiz(["ogle"]), an, $0) }
+    esitMi(gezen.map { $0.tus }, [.kildim, .yok, .geriAl, .kildim, .yok, .yok], "sahne: gezilen vaktin dugmesi")
+    esitMi(gezen[0].saat, SaatDeposu.saatMetni(imsak12, saatDilimi: bolge), "sahne: gezilen vaktin saati")
+    esitMi(gezen[1].alt, "Kerahat \(yuk.kerahat.suruk) dk", "sahne: gunes")
+    esitMi([gezen[0].alt, gezen[2].alt], [nil, "Kılındı"], "sahne: gecmis vakit")
+    esitMi(gezen[4].alt, "2 sa 23 dk sonra", "sahne: gelecek vakit")
+    var eskiTelefon = temiz(["ogle"])
+    eskiTelefon.geriAlinir = false
+    esitMi(sahne(eskiTelefon, an, 2).tus, .yok, "sahne: eski telefonda geri al yok")
+    esitMi(surer.halka.map { $0.vakit }, ["imsak", "ogle", "ikindi", "aksam", "yatsi"], "sahne: bes yay")
+    esitMi(surer.halka.map { $0.yaylar.count }, [1, 1, 1, 1, 2], "sahne: yatsi gece yarisini asar")
+    esitMi(kilinmis.halka.map { $0.kilindi }, [false, true, false, false, false], "sahne: kilinan yay")
+    let gece = sahne(temiz([]), imsak13 - 60 * dk)
+    esitMi([gece.gokyuzu, gece.satir?.tarih], ["yatsi", "2026-10-12"], "sahne: gece yarisindan sonra yatsi dune ait")
+    var oruc = temiz(["ikindi"])
+    oruc.iftar = [SaatIftar(ad: "İftar", bas: aksam12 - 60 * dk, bitis: aksam12)]
+    esitMi([sahne(oruc, aksam12 - 10 * dk).ust, sahne(oruc, aksam12 - 10 * dk).fener ? "f" : ""], ["İftar", "f"], "sahne: iftar")
+    var once = temiz([])
+    once.iftar = oruc.iftar
+    esitMi(sahne(once, aksam12 - 10 * dk).fener, false, "sahne: ikindi kilinmadiysa once o")
+    esitMi([SaatSahne.gez(secim: nil, simdikiSira: 0, yon: -1), SaatSahne.gez(secim: nil, simdikiSira: 2, yon: 1), SaatSahne.gez(secim: 5, simdikiSira: 2, yon: 1)], [0, 3, 5], "sahne: gezinme uclarda durur")
+
+    esitMi(Set(SaatSahneMetinleri.tablo.keys), Set(ArayuzDili.desteklenenler), "sahne metinleri her dilde")
+    esitMi(SaatSahneMetinleri.tablo.filter { $0.value.girise.count != 6 || !$0.value.sonra.contains("{sure}") }.map { $0.key }, [], "sahne metinleri tam")
+
+    // Geri al: yuk hala "kilindi" derken bile hemen kilinmamis gorunur; telefon isleyince ayiklanir.
+    let suite = "test.namazakisi.saat.geri.\(UUID().uuidString)"
+    let defaults = UserDefaults(suiteName: suite)!
+    let depo = SaatDeposu(defaults: defaults)
+    depo.yeniYukuIsle(fikstur, simdiMs: ogle12)
+    let sabah = { depo.yuk()!.gunler[1].kilinan.contains("imsak") }
+    esitMi(sabah(), true, "geri: once kilinmis")
+    let geri = SaatBekleyen(tarih: "2026-10-12", vakit: "imsak", ms: ogle12, geri: true)
+    depo.bekleyenEkle(geri)
+    esitMi(sabah(), false, "geri: hemen kilinmamis")
+    esitMi(depo.bekleyenler().count, 0, "geri: iyimser Kildim sayilmaz")
+    esitMi(depo.teslimBekleyenler().map { $0.geri }, [true], "geri: telefona gidecek")
+    depo.teslimEdildi(geri)
+    esitMi(depo.teslimBekleyenler().count, 0, "geri: ikinci kez gonderilmez")
+    depo.yeniYukuIsle(fikstur, simdiMs: ogle12)
+    esitMi(sabah(), false, "geri: telefon hala kilindi diyorsa bekler")
+    esitMi(SaatKarari.bekleyenleriSuz([geri], yuk: temiz([]), simdiMs: ogle12).count, 0, "geri: telefon kaldirinca duser")
+    depo.bekleyenEkle(SaatBekleyen(tarih: "2026-10-12", vakit: "imsak", ms: ogle12 + 1))
+    esitMi(sabah(), true, "geri: sonra basilan Kildim kazanir")
+    esitMi(depo.bekleyenler().count, 1, "geri: birlikte durmazlar")
     defaults.removePersistentDomain(forName: suite)
 }
 
