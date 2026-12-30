@@ -155,4 +155,5 @@
     <string name="cami_erisim">%1$s : %2$s. %3$s</string>
     <string name="telefonda_acildi">Ouvert sur votre téléphone</string>
     <string name="telefona_ulasilamadi">Impossible de joindre votre téléphone</string>
+    <string name="pil_vakte_yetmeyebilir">La batterie de la montre faiblit. Gardez votre téléphone avec vous.</string>
 </resources>

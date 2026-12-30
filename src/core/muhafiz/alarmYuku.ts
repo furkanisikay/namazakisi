@@ -109,6 +109,14 @@ export interface AlarmYukuGirdisi {
      * "Kıldım" kuyruğunda bekliyorsa çalmaz; `vakit` + `tarih` bu yüzden yükten okunur.
      */
     kilinmisligaBagli?: boolean;
+    /** Saat yedeği: telefonun saate soracağı özgün an ve o ana ait metin. Yalnız varsa yazılır. */
+    erken?: AlarmErken;
+}
+
+export interface AlarmErken {
+    ms: number;
+    baslik: string;
+    metin: string;
 }
 
 export interface AlarmYuku {
@@ -130,6 +138,7 @@ export interface AlarmYuku {
     veri: Record<string, unknown>;
     tur?: AlarmTuru;
     kilinmisligaBagli?: true;
+    erken?: AlarmErken;
 }
 
 /** Native `MuhafizAlarm.planla`'ya giden yük. */
@@ -153,5 +162,6 @@ export function alarmYukuOlustur(g: AlarmYukuGirdisi): AlarmYuku {
         veri: g.veri,
         ...(g.tur ? { tur: g.tur } : {}),
         ...(g.kilinmisligaBagli === true ? { kilinmisligaBagli: true as const } : {}),
+        ...(g.erken ? { erken: g.erken } : {}),
     };
 }

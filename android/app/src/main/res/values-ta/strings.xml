@@ -89,4 +89,6 @@
   <string name="asistan_vakit_okunamadi">தொழுகை நேரத் தரவைப் படிக்க முடியவில்லை.</string>
   <string name="asistan_isaretleme_yapilamadi">தொழுகையைக் குறிக்க முடியவில்லை.</string>
   <string name="asistan_aciklama">தொழுகை நேரங்களைக் கேட்கலாம், தற்போதைய தொழுகையைத் தொழுததாகக் குறிக்கலாம், கிப்லா திரையைத் திறக்கலாம்.</string>
+  <string name="saatiniz_doldu">உங்கள் வாட்ச்சும் சார்ஜ் ஆகிவிட்டது</string>
+  <string name="saat_sarjda_telefon_calar">சார்ஜ் ஆகும்போது வாட்ச் ஒலிக்காது; அப்போது உங்கள் ஃபோன் ஒலிக்கும்.</string>
 </resources>

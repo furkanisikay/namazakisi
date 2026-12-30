@@ -89,4 +89,6 @@
   <string name="asistan_vakit_okunamadi">Vaxt məlumatı oxunmadı.</string>
   <string name="asistan_isaretleme_yapilamadi">Qeyd etmək mümkün olmadı.</string>
   <string name="asistan_aciklama">Namaz vaxtlarını soruşa, hazırkı vaxtı qılındı kimi qeyd edə və Qiblə ekranını aça bilərsiniz.</string>
+  <string name="saatiniz_doldu">Saatınız da doldu</string>
+  <string name="saat_sarjda_telefon_calar">Saatınız şarj olunarkən çalmır; o zaman telefonunuz çalır.</string>
 </resources>

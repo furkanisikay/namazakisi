@@ -155,4 +155,5 @@
     <string name="cami_erisim">%1$s: %2$s. %3$s</string>
     <string name="telefonda_acildi">Nabuksan sa telepono</string>
     <string name="telefona_ulasilamadi">Hindi maabot ang telepono</string>
+    <string name="pil_vakte_yetmeyebilir">Paubos na ang baterya ng relo. Dalhin ang inyong telepono.</string>
 </resources>

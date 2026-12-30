@@ -155,4 +155,5 @@
     <string name="cami_erisim">%1$s: %2$s۔ %3$s</string>
     <string name="telefonda_acildi">فون پر کھل گیا</string>
     <string name="telefona_ulasilamadi">آپ کے فون سے رابطہ نہیں ہو سکا</string>
+    <string name="pil_vakte_yetmeyebilir">گھڑی کی بیٹری کم ہو رہی ہے۔ فون اپنے ساتھ رکھیں۔</string>
 </resources>

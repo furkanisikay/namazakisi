@@ -155,4 +155,5 @@
     <string name="cami_erisim">%1$s: %2$s. %3$s</string>
     <string name="telefonda_acildi">휴대전화에서 열었습니다</string>
     <string name="telefona_ulasilamadi">휴대전화에 연결할 수 없습니다</string>
+    <string name="pil_vakte_yetmeyebilir">시계 배터리가 얼마 남지 않았습니다. 휴대전화를 챙기세요.</string>
 </resources>

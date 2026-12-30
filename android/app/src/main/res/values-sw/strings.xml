@@ -89,4 +89,6 @@
   <string name="asistan_vakit_okunamadi">Data ya nyakati za Swala haikuweza kusomwa.</string>
   <string name="asistan_isaretleme_yapilamadi">Swala haikuweza kuwekwa alama.</string>
   <string name="asistan_aciklama">Unaweza kuuliza nyakati za Swala, kuweka alama Swala ya sasa imeswaliwa na kufungua skrini ya Kibla.</string>
+  <string name="saatiniz_doldu">Saa yako pia imejaa chaji</string>
+  <string name="saat_sarjda_telefon_calar">Saa yako hailii ikiwa inachajiwa; simu yako inalia badala yake.</string>
 </resources>

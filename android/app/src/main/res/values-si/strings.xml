@@ -90,4 +90,6 @@
   <string name="asistan_vakit_okunamadi">සලාත් වේලා දත්ත කියවිය නොහැකි විය.</string>
   <string name="asistan_isaretleme_yapilamadi">සලාතය සලකුණු කළ නොහැකි විය.</string>
   <string name="asistan_aciklama">ඔබට සලාත් වේලාවන් විමසීමට, වත්මන් සලාතය ඉටු කළ බව සලකුණු කිරීමට සහ කිබ්ලා තිරය විවෘත කිරීමට හැක.</string>
+  <string name="saatiniz_doldu">ඔබගේ ඔරලෝසුවත් ආරෝපණය වී ඇත</string>
+  <string name="saat_sarjda_telefon_calar">ආරෝපණය වන විට ඔබගේ ඔරලෝසුව නාද නොවේ; ඒ වෙනුවට ඔබගේ දුරකථනය නාද වේ.</string>
 </resources>

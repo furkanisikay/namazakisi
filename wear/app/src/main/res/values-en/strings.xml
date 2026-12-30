@@ -155,4 +155,5 @@
     <string name="cami_erisim">%1$s: %2$s. %3$s</string>
     <string name="telefonda_acildi">Opened on your phone</string>
     <string name="telefona_ulasilamadi">Your phone can\'t be reached</string>
+    <string name="pil_vakte_yetmeyebilir">Watch battery is running low. Keep your phone with you.</string>
 </resources>

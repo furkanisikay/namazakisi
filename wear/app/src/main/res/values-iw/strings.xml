@@ -155,4 +155,5 @@
     <string name="cami_erisim">%1$s: %2$s. %3$s</string>
     <string name="telefonda_acildi">נפתח בטלפון</string>
     <string name="telefona_ulasilamadi">אין גישה לטלפון</string>
+    <string name="pil_vakte_yetmeyebilir">סוללת השעון עומדת להיגמר. קחו את הטלפון אתכם.</string>
 </resources>

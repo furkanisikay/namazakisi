@@ -155,4 +155,5 @@
     <string name="cami_erisim">%1$s：%2$s。%3$s</string>
     <string name="telefonda_acildi">スマートフォンで開きました</string>
     <string name="telefona_ulasilamadi">スマートフォンに接続できません</string>
+    <string name="pil_vakte_yetmeyebilir">ウォッチの電池が残りわずかです。スマートフォンをお持ちください。</string>
 </resources>

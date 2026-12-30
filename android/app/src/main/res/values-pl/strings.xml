@@ -89,4 +89,6 @@
   <string name="asistan_vakit_okunamadi">Nie udało się odczytać danych o czasach modlitw.</string>
   <string name="asistan_isaretleme_yapilamadi">Nie udało się oznaczyć modlitwy.</string>
   <string name="asistan_aciklama">Możesz zapytać o czasy modlitw, oznaczyć bieżącą modlitwę jako odprawioną i otworzyć ekran kibli.</string>
+  <string name="saatiniz_doldu">Zegarek też jest naładowany</string>
+  <string name="saat_sarjda_telefon_calar">Zegarek nie dzwoni podczas ładowania; zamiast niego dzwoni telefon.</string>
 </resources>

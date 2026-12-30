@@ -155,4 +155,5 @@
     <string name="cami_erisim">%1$s: %2$s. %3$s</string>
     <string name="telefonda_acildi">Geopend op uw telefoon</string>
     <string name="telefona_ulasilamadi">Uw telefoon is niet bereikbaar</string>
+    <string name="pil_vakte_yetmeyebilir">De batterij van het horloge raakt leeg. Neem uw telefoon mee.</string>
 </resources>

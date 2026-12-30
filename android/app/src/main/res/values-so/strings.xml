@@ -89,4 +89,6 @@
   <string name="asistan_vakit_okunamadi">Xogta waqtiga salaadda lama akhrin karin.</string>
   <string name="asistan_isaretleme_yapilamadi">Salaadda lama calaamadeyn karin.</string>
   <string name="asistan_aciklama">Waxaad weydiin kartaa waqtiyada salaadda, u calaamadeyn kartaa salaadda hadda la tukaday, oo furi kartaa shaashadda Qiblada.</string>
+  <string name="saatiniz_doldu">Saacaddaaduna way buuxsantay</string>
+  <string name="saat_sarjda_telefon_calar">Saacaddaadu ma dhawaaqdo inta ay dallacayso; taleefankaaga ayaa beddelkeeda dhawaaqa.</string>
 </resources>

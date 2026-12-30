@@ -9,6 +9,7 @@ export const saat: Sozluk['saat'] = {
       'Dridhet vetëm kyçi i dorës suaj, kush fle pranë jush nuk zgjohet. Nëse nuk e fikni në orë, telefoni bie si rezervë pas {dk} minutash. Nëse Namaz Akışı nuk është në orën tuaj ose nuk është i përditësuar, telefoni bie çdo mëngjes {dk} minuta më vonë.',
     saatAciklamaIos:
       'Dridhet vetëm kyçi i dorës suaj, kush fle pranë jush nuk zgjohet. Nëse nuk e fikni në orë, iPhone-i bie si rezervë pas {dk} minutash.',
+    yedekAciklama: 'Nëse nuk e fikni në orë, telefoni bie si rezervë pas {dk} minutash.',
     ikisiBaslik: 'Në të dyja',
     ikisiAciklama: 'Ora dhe telefoni bien njëkohësisht; kur e fikni në orë, heshtet edhe telefoni.',
     ikisiAciklamaIos: 'Ora dhe iPhone-i bien njëkohësisht; kur e fikni në orë, heshtet edhe iPhone-i.',

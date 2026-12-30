@@ -89,4 +89,6 @@
   <string name="asistan_vakit_okunamadi">Ebiseera by’esswala tebisobodde kusomebwa.</string>
   <string name="asistan_isaretleme_yapilamadi">Esswala tesobodde kuteekebwako kabonero.</string>
   <string name="asistan_aciklama">Osobola okubuuza ebiseera by’esswala, okuteeka akabonero ku sswala eriwo nti esaaliddwa, n’okuggulawo olupapula lwa Kibula.</string>
+  <string name="saatiniz_doldu">N’essaawa yo ejjudde</string>
+  <string name="saat_sarjda_telefon_calar">Essaawa yo tevuga ng’ecaajingibwa; essimu yo y’evuga mu kifo kyayo.</string>
 </resources>

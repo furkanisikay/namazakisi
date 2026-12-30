@@ -90,4 +90,6 @@
   <string name="asistan_vakit_okunamadi">اطلاعات اوقات نماز خوانده نشد.</string>
   <string name="asistan_isaretleme_yapilamadi">علامت زدن نماز انجام نشد.</string>
   <string name="asistan_aciklama">می‌توانید اوقات نماز را بپرسید، نماز کنونی را خوانده‌شده علامت بزنید و صفحهٔ قبله را باز کنید.</string>
+  <string name="saatiniz_doldu">ساعت شما هم شارژ شد</string>
+  <string name="saat_sarjda_telefon_calar">ساعت شما هنگام شارژ به صدا درنمی‌آید؛ به جای آن تلفن شما به صدا درمی‌آید.</string>
 </resources>

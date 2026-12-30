@@ -155,4 +155,5 @@
     <string name="cami_erisim">%1$s: %2$s. %3$s</string>
     <string name="telefonda_acildi">په موبایل کې پرانیستل شو</string>
     <string name="telefona_ulasilamadi">موبایل ته لاسرسی نشته</string>
+    <string name="pil_vakte_yetmeyebilir">د ساعت بټرۍ کمېږي. موبایل له ځان سره وساتئ.</string>
 </resources>

@@ -89,4 +89,6 @@
   <string name="asistan_vakit_okunamadi">د لمانځه د وختونو معلومات ونه لوستل شول.</string>
   <string name="asistan_isaretleme_yapilamadi">لمونځ نښه نه شو.</string>
   <string name="asistan_aciklama">کولای شئ د لمانځه وختونه وپوښتئ، اوسنی لمونځ د ادا شوي په توګه نښه کړئ او د قبلې سکرین پرانیزئ.</string>
+  <string name="saatiniz_doldu">ستاسو ساعت هم چارج شو</string>
+  <string name="saat_sarjda_telefon_calar">کله چې ساعت چارج کېږي زنګ نه وهي؛ هغه وخت موبایل زنګ وهي.</string>
 </resources>

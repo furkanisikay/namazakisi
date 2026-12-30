@@ -31,6 +31,14 @@ class MuhafizPlanKimligiTest {
     }
 
     @Test
+    fun vakitOnekiVeGun() {
+        val k = "muhafiz_2026-10-12_vakit_ogle_seviye_2_dk_25"
+        assertEquals("muhafiz_2026-10-12_vakit_ogle", MuhafizPlanKimligi.vakitOneki(k))
+        assertEquals("2026-10-12", MuhafizPlanKimligi.gun(k))
+        assertEquals(null, MuhafizPlanKimligi.gun("nafile_2026-10-12_kusluk_45"))
+    }
+
+    @Test
     fun eskiErteleEylemleriJsIleAyni() {
         val d = ornek.getJSONArray("eylemler")
         for (i in 0 until d.length()) {

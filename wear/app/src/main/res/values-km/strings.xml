@@ -155,4 +155,5 @@
     <string name="cami_erisim">%1$s៖ %2$s។ %3$s</string>
     <string name="telefonda_acildi">បានបើកនៅលើទូរសព្ទ</string>
     <string name="telefona_ulasilamadi">មិនអាចភ្ជាប់ទូរសព្ទបានទេ</string>
+    <string name="pil_vakte_yetmeyebilir">ថ្មនាឡិកាជិតអស់ហើយ។ សូមយកទូរសព្ទតាមខ្លួន។</string>
 </resources>

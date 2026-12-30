@@ -155,4 +155,5 @@
     <string name="cami_erisim">%1$s: %2$s. %3$s</string>
     <string name="telefonda_acildi">Bilbila keessan irratti baneera</string>
     <string name="telefona_ulasilamadi">Bilbilli keessan hin argamu</string>
+    <string name="pil_vakte_yetmeyebilir">Baatiriin sa\'aatii dhumaa jira. Bilbila keessan of biratti qabadhaa.</string>
 </resources>

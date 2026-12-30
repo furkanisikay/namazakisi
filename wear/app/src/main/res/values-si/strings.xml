@@ -156,4 +156,5 @@
     <string name="cami_erisim">%1$s: %2$s. %3$s</string>
     <string name="telefonda_acildi">ඔබගේ දුරකථනයේ විවෘත කළා</string>
     <string name="telefona_ulasilamadi">ඔබගේ දුරකථනයට ළඟා විය නොහැක</string>
+    <string name="pil_vakte_yetmeyebilir">ඔරලෝසුවේ බැටරිය අඩු වෙමින් පවතී. දුරකථනය ළඟ තබා ගන්න.</string>
 </resources>

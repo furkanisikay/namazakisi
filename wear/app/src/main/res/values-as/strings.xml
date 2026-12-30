@@ -155,4 +155,5 @@
     <string name="cami_erisim">%1$s: %2$s। %3$s</string>
     <string name="telefonda_acildi">আপোনাৰ ফ’নত খোলা হ’ল</string>
     <string name="telefona_ulasilamadi">আপোনাৰ ফ’নৰ সৈতে সংযোগ কৰিব পৰা নাই</string>
+    <string name="pil_vakte_yetmeyebilir">ঘড়ীৰ বেটাৰী কমি আহিছে। ফ’নটো লগত ৰাখক।</string>
 </resources>

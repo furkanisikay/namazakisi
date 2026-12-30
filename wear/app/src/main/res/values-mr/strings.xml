@@ -155,4 +155,5 @@
     <string name="cami_erisim">%1$s: %2$s. %3$s</string>
     <string name="telefonda_acildi">तुमच्या फोनवर उघडले</string>
     <string name="telefona_ulasilamadi">तुमच्या फोनशी संपर्क होऊ शकत नाही</string>
+    <string name="pil_vakte_yetmeyebilir">घड्याळाची बॅटरी कमी होत आहे. फोन सोबत ठेवा.</string>
 </resources>

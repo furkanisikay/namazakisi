@@ -155,4 +155,5 @@
     <string name="cami_erisim">%1$s: %2$s. %3$s</string>
     <string name="telefonda_acildi">మీ ఫోన్‌లో తెరుచుకుంది</string>
     <string name="telefona_ulasilamadi">మీ ఫోన్‌ను చేరుకోవడం సాధ్యం కాదు</string>
+    <string name="pil_vakte_yetmeyebilir">వాచ్ బ్యాటరీ తగ్గిపోతోంది. ఫోన్‌ను మీతో ఉంచుకోండి.</string>
 </resources>

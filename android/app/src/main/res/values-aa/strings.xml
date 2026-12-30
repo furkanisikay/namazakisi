@@ -89,4 +89,6 @@
   <string name="asistan_vakit_okunamadi">Salat waktih maxco ikriyime wee.</string>
   <string name="asistan_isaretleme_yapilamadi">Salat calaamisime wee.</string>
   <string name="asistan_aciklama">Salat wakti essertaanam, asaakuh salat abime calaamisaanam kee kiblat fooca fakaanam duddan.</string>
+  <string name="saatiniz_doldu">Sinni saaqat battarih kinnim gufte</string>
+  <string name="saat_sarjda_telefon_calar">Sinni gaba saaqat baatri beytek xongolo ma yacee; sinni telefoon xongolo yacee.</string>
 </resources>

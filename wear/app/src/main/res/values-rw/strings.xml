@@ -155,4 +155,5 @@
     <string name="cami_erisim">%1$s: %2$s. %3$s</string>
     <string name="telefonda_acildi">Byafunguwe kuri telefoni yanyu</string>
     <string name="telefona_ulasilamadi">Telefoni yanyu ntishobora kugerwaho</string>
+    <string name="pil_vakte_yetmeyebilir">Bateri y’isaha igiye gushira. Mujyane telefoni yanyu.</string>
 </resources>

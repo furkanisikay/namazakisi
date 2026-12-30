@@ -155,4 +155,5 @@
     <string name="cami_erisim">%1$s: %2$s. %3$s</string>
     <string name="telefonda_acildi">Телефонуңузда ачылды</string>
     <string name="telefona_ulasilamadi">Телефонуңузга туташуу мүмкүн эмес</string>
+    <string name="pil_vakte_yetmeyebilir">Сааттын батареясы азайып баратат. Телефонуңузду жаныңызга алыңыз.</string>
 </resources>

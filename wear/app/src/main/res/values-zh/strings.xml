@@ -155,4 +155,5 @@
     <string name="cami_erisim">%1$s: %2$s。%3$s</string>
     <string name="telefonda_acildi">已在手机上打开</string>
     <string name="telefona_ulasilamadi">无法连接您的手机</string>
+    <string name="pil_vakte_yetmeyebilir">手表电量不足。请随身携带手机。</string>
 </resources>

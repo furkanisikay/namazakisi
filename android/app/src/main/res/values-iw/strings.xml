@@ -89,4 +89,6 @@
   <string name="asistan_vakit_okunamadi">לא ניתן היה לקרוא את נתוני זמני התפילה.</string>
   <string name="asistan_isaretleme_yapilamadi">לא ניתן היה לסמן את התפילה.</string>
   <string name="asistan_aciklama">אפשר לשאול על זמני התפילה, לסמן את התפילה הנוכחית כבוצעה ולפתוח את מסך הקיבלה.</string>
+  <string name="saatiniz_doldu">גם השעון שלכם טעון</string>
+  <string name="saat_sarjda_telefon_calar">השעון לא מצלצל בזמן טעינה; במקרה כזה הטלפון מצלצל.</string>
 </resources>

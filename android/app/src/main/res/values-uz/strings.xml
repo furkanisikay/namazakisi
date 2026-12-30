@@ -90,4 +90,6 @@
   <string name="asistan_vakit_okunamadi">Namoz vaqti maʼlumotini oʻqib boʻlmadi.</string>
   <string name="asistan_isaretleme_yapilamadi">Namozni belgilab boʻlmadi.</string>
   <string name="asistan_aciklama">Namoz vaqtlarini soʻrashingiz, joriy namozni oʻqildi deb belgilashingiz va Qibla ekranini ochishingiz mumkin.</string>
+  <string name="saatiniz_doldu">Соатингиз ҳам тўлди</string>
+  <string name="saat_sarjda_telefon_calar">Соатингиз зарядланаётганда жирингламайди; ўрнига телефонингиз жиринглайди.</string>
 </resources>

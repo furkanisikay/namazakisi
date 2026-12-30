@@ -89,4 +89,6 @@
   <string name="asistan_vakit_okunamadi">Sango ya ntango ya losambo ekoki kotangama te.</string>
   <string name="asistan_isaretleme_yapilamadi">Elembo ekoki kotiama na losambo te.</string>
   <string name="asistan_aciklama">Bokoki kotuna bangonga ya losambo, kotia elembo ete losambo ya sikoyo esambelami mpe kofungola ekran ya Qibla.</string>
+  <string name="saatiniz_doldu">Montre na bino mpe etondi</string>
+  <string name="saat_sarjda_telefon_calar">Montre na bino ebɛtaka te ntango ezali kozwa kura; telefone na bino nde ebɛtaka.</string>
 </resources>

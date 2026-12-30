@@ -90,4 +90,6 @@
   <string name="asistan_vakit_okunamadi">नमाज़ के वक़्त की जानकारी पढ़ी नहीं जा सकी।</string>
   <string name="asistan_isaretleme_yapilamadi">नमाज़ पर निशान नहीं लग सका।</string>
   <string name="asistan_aciklama">नमाज़ के वक़्त पूछे जा सकते हैं, मौजूदा नमाज़ पर \"पढ़ ली गई\" का निशान लगाया जा सकता है और क़िबले की स्क्रीन खोली जा सकती है।</string>
+  <string name="saatiniz_doldu">आपकी घड़ी भी चार्ज हो गई</string>
+  <string name="saat_sarjda_telefon_calar">घड़ी चार्ज होते समय नहीं बजती; उस हालत में फ़ोन बजता है।</string>
 </resources>

@@ -89,4 +89,6 @@
   <string name="asistan_vakit_okunamadi">Không đọc được dữ liệu giờ Salah.</string>
   <string name="asistan_isaretleme_yapilamadi">Không thể đánh dấu Salah.</string>
   <string name="asistan_aciklama">Bạn có thể hỏi giờ Salah, đánh dấu Salah hiện tại là đã hành lễ và mở màn hình Qiblah.</string>
+  <string name="saatiniz_doldu">Đồng hồ của bạn cũng đã sạc đầy</string>
+  <string name="saat_sarjda_telefon_calar">Đồng hồ không đổ chuông khi đang sạc; điện thoại sẽ đổ chuông thay.</string>
 </resources>

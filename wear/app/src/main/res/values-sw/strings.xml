@@ -155,4 +155,5 @@
     <string name="cami_erisim">%1$s: %2$s. %3$s</string>
     <string name="telefonda_acildi">Imefunguliwa kwenye simu yako</string>
     <string name="telefona_ulasilamadi">Simu yako haifikiki</string>
+    <string name="pil_vakte_yetmeyebilir">Betri ya saa inakaribia kuisha. Beba simu yako.</string>
 </resources>

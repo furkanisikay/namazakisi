@@ -155,4 +155,5 @@
     <string name="cami_erisim">%1$s: %2$s. %3$s</string>
     <string name="telefonda_acildi">Auf dem Telefon geöffnet</string>
     <string name="telefona_ulasilamadi">Ihr Telefon ist nicht erreichbar</string>
+    <string name="pil_vakte_yetmeyebilir">Der Akku der Uhr geht zur Neige. Nehmen Sie Ihr Telefon mit.</string>
 </resources>

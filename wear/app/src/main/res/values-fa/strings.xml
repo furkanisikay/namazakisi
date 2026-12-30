@@ -156,4 +156,5 @@
     <string name="cami_erisim">%1$s: %2$s. %3$s</string>
     <string name="telefonda_acildi">روی تلفن باز شد</string>
     <string name="telefona_ulasilamadi">به تلفن شما دسترسی نشد</string>
+    <string name="pil_vakte_yetmeyebilir">باتری ساعت رو به اتمام است. تلفنتان را همراه داشته باشید.</string>
 </resources>

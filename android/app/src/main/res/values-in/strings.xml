@@ -89,4 +89,6 @@
   <string name="asistan_vakit_okunamadi">Data waktu salat tidak dapat dibaca.</string>
   <string name="asistan_isaretleme_yapilamadi">Salat tidak dapat ditandai.</string>
   <string name="asistan_aciklama">Anda dapat menanyakan waktu salat, menandai waktu salat saat ini sudah ditunaikan, dan membuka layar kiblat.</string>
+  <string name="saatiniz_doldu">Jam tangan Anda juga sudah penuh</string>
+  <string name="saat_sarjda_telefon_calar">Jam tangan Anda tidak berbunyi saat diisi daya; ponsel Anda yang berbunyi.</string>
 </resources>

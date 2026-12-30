@@ -155,4 +155,5 @@
     <string name="cami_erisim">%1$s: %2$s. %3$s</string>
     <string name="telefonda_acildi">გაიხსნა ტელეფონზე</string>
     <string name="telefona_ulasilamadi">ტელეფონი მიუწვდომელია</string>
+    <string name="pil_vakte_yetmeyebilir">საათის ელემენტი იწურება. თან იქონიეთ ტელეფონი.</string>
 </resources>

@@ -89,4 +89,6 @@
   <string name="asistan_vakit_okunamadi">নামাজৰ সময়ৰ তথ্য পঢ়িব পৰা নগ’ল।</string>
   <string name="asistan_isaretleme_yapilamadi">নামাজ চিহ্নিত কৰিব পৰা নগ’ল।</string>
   <string name="asistan_aciklama">আপুনি নামাজৰ সময় সুধিব, বৰ্তমানৰ নামাজ পঢ়া হ’ল বুলি চিহ্নিত কৰিব আৰু কিবলাৰ স্ক্ৰীন খুলিব পাৰে।</string>
+  <string name="saatiniz_doldu">আপোনাৰ ঘড়ীও চাৰ্জ হ’ল</string>
+  <string name="saat_sarjda_telefon_calar">চাৰ্জ হৈ থাকোঁতে আপোনাৰ ঘড়ী নাবাজে; তাৰ সলনি ফ’ন বাজে।</string>
 </resources>

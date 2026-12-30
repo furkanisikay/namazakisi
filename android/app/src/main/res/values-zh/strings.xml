@@ -89,4 +89,6 @@
   <string name="asistan_vakit_okunamadi">无法读取礼拜时间数据。</string>
   <string name="asistan_isaretleme_yapilamadi">无法标记礼拜。</string>
   <string name="asistan_aciklama">您可以询问礼拜时间、将当前礼拜标记为已礼拜，并打开礼拜朝向界面。</string>
+  <string name="saatiniz_doldu">手表也已充满电</string>
+  <string name="saat_sarjda_telefon_calar">手表充电时不会响铃；改由手机响铃。</string>
 </resources>

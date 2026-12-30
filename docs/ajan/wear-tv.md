@@ -98,6 +98,18 @@ Katmanlar: `wear/` ve `tv/` **bağımsız Gradle kökleridir** — `android/` RN
 - **"Telefonda açın"** `RemoteActivityHelper` yalnız gezinme bağlantıları: `kaza`, `kible`, `ayarlar`, `camideyim` (`derinBaglantilar.ts`; `initialRouteName: 'AyarlarAna'`, ayrı tipli sabit). `kildim` ASLA. Bilek jesti `KEYCODE_NAVIGATE_NEXT/PREVIOUS` yalnız ana listede.
 - **Test tuzağı:** saat/telefon JVM testleri android.jar'ın org.json taklidiyle derlenir → `JSONObject.similar`/`keySet` YOK; `keys()` ile karşılaştır.
 
+### Telefon ve saat ayrı düşünce kim uyarır
+Tek ilke: uyarıyı kişinin yanındaki cihaz verir; belli değilse telefon SUSMAZ. Saf kurallar `cekirdek/SaatKomutKurallari.kt` (telefon), nöbetçi `saatHaliSozlesmesiVeKimUyarir`; yollar ortak fikstürde.
+- **Telefon saate sorar** (`wear/SaatSorgusu` → RPC `/namazakisi/saathali`, cevap `{sarjda, pil}`): saat bağlı değil = `null`; bağlı ama cevapsız (eski saat uygulaması) = `sarjda` bilinmiyor.
+- **Yedek uyandırma üç dakikayı boşuna beklemez:** üretici yedeğe özgün anı koyar (`erken`), native o anda yoklar (`MuhafizAlarmZamanlayici.EYLEM_YOKLA`); saat yoksa ya da şarjdaysa alarm o an, o anın metniyle çalar (`erkeneCevir`). Gerçek alarm olmayan teheccüd bildiriminde yoklama yok, üç dakika kalır.
+- **Saat şarjdayken susar, ama yakında bağlı telefon yoksa kendisi çalar** (`MuhafizAlarmAlicisi`): yoksa hiçbiri uyarmazdı.
+- **Telefon uzaktayken bilekte verilen uyandırma cevabı kaybolmaz:** RPC ulaşmazsa `/namazakisi/uyandirma/cevap/<id>` DataItem'ı bırakılır, bağ gelince telefona iner.
+- **Şarjda bırakılan telefon hatırlatmayı bir kez çalar, o vaktin sonrakilerini sessiz gösterir** (`wear/AyriDusme`): yalnız saat cevap veriyor, şarjda değil ve menzil dışındaysa (saat Wi-Fi ya da hücresel bağlıyken kesinleşir). Gerçek alarm bu yolla ASLA susmaz.
+- **"Önce bilek" (`onceBilek`, Android, kapalı gelir):** telefon bildirimi sessiz gösterir, üç dakika sonra çalar; saat yoksa beklemez. Gerçek alarm, sessiz soru ve vaktin son on dakikası hariç (`onceBilekOlcuDk`).
+- **Yeni bildirim yalnız iki tane:** saat uyandırmadan önceki on saatte şarja takılırsa telefon "sizi ben uyandıracağım" der (`SarjIsi`, JobScheduler şarj koşulu; yalnız telefonda gerçekten kurulu yedek varsa); saatin pili sıradaki vakte yetmeyecekse ve telefon yanda değilse saat söyler (`PilUyarisi`, `PilTahmini`, günde bir). "Saatiniz de doldu" ayrı bildirim değildir, hatırlatmanın alt başlığına eklenir.
+- **iPhone / Apple Watch'ta karşılığı yok:** iPhone hatırlatmaları önceden kurulur ve bilek köprüsünü sistem yönetir; uygulama teslim anında çalışmaz.
+- Bilekte olma bilgisi (vücut algılayıcısı izni) bilinçli olarak İSTENMEZ. Bu bölümün hiçbiri gerçek saatte DOĞRULANMADI.
+
 **Cihazda DOĞRULANMADI (Wear):** taç yönünün gerçek bezelde/taçta (Galaxy Watch dönen çerçeve, Pixel Watch taç) "saat yönü = pozitif piksel" olduğu; Now Bar/Ongoing simgesinin `setColor` ile renklendiği, ikon-only modda yeni kum saatli simgelerin okunduğu; `TTS_SERVICE` sorgusunun saat anonsunu açtığı; kıble kadranında harflerin/altın yayın gerçek saatte okunurluğu ve uyarlamalı süzgecin hissi; Apple Watch Digital Crown yönü (pozitif = sayım) ve tamam ekranının 40/41 mm'e sığması; saat kaydırmasının aktiviteyi kapatıp kaydı yazmaması; gerçek saatte kıble yön doğruluğu, sağ bilek dönüşü, rotation vector `accuracy` güvenilirliği; Wear OS'un `requestPromotedOngoing`'i Now Bar'a taşıması; tesbihat ambient; RPC'nin uyuyan telefonda gecikmesi; uyandırma bildiriminin tam ekran kart/uyku modunda titreşimi, `FLAG_INSISTENT` döngüsü; saatte Türkçe TTS; LTE saatte `isNearby`; Samsung "Rahatsız Etmeyin'i eşitle".
 
 ## Android TV vakit panosu (#286)

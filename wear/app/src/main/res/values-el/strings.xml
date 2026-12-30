@@ -155,4 +155,5 @@
     <string name="cami_erisim">%1$s: %2$s. %3$s</string>
     <string name="telefonda_acildi">Άνοιξε στο τηλέφωνο</string>
     <string name="telefona_ulasilamadi">Το τηλέφωνό σας δεν είναι προσβάσιμο</string>
+    <string name="pil_vakte_yetmeyebilir">Η μπαταρία του ρολογιού εξαντλείται. Πάρτε το τηλέφωνο μαζί σας.</string>
 </resources>

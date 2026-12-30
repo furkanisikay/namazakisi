@@ -9,6 +9,7 @@ export const saat: Sozluk['saat'] = {
       'Su lima nu bu i pedkurug, na di mabangun su taw a pedtulug sa siken nu. Amayka di nu takepen sa relo, pedtunog su telepono nu sa {dk} minutu sa ulyan. Amayka da su Namaz Akışı sa relo nu atawka di pan bagu, pedtunog su telepono nu sa {dk} minutu a ulyan uman mapita.',
     saatAciklamaIos:
       'Su lima nu bu i pedkurug, na di mabangun su taw a pedtulug sa siken nu. Amayka di nu takepen sa relo, pedtunog su iPhone nu sa {dk} minutu sa ulyan.',
+    yedekAciklama: 'Amayka di nu takepen sa relo, pedtunog su telepono nu sa {dk} minutu sa ulyan.',
     ikisiBaslik: 'Sa dua',
     ikisiAciklama: 'Pedtunog su relo endu telepono sa isa a timpu; amayka takepen nu sa relo, matakep bun su telepono.',
     ikisiAciklamaIos: 'Pedtunog su relo endu iPhone sa isa a timpu; amayka takepen nu sa relo, matakep bun su iPhone.',

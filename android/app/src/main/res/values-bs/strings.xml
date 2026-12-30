@@ -89,4 +89,6 @@
   <string name="asistan_vakit_okunamadi">Podaci o vremenima nisu se mogli pročitati.</string>
   <string name="asistan_isaretleme_yapilamadi">Označavanje nije uspjelo.</string>
   <string name="asistan_aciklama">Možete pitati za namaska vremena, označiti trenutni vakat kao klanjan i otvoriti ekran kible.</string>
+  <string name="saatiniz_doldu">I sat vam je napunjen</string>
+  <string name="saat_sarjda_telefon_calar">Sat ne zvoni dok se puni; tada zvoni telefon.</string>
 </resources>

@@ -90,4 +90,6 @@
   <string name="asistan_vakit_okunamadi">Не удалось прочитать данные о времени намазов.</string>
   <string name="asistan_isaretleme_yapilamadi">Не удалось отметить намаз.</string>
   <string name="asistan_aciklama">Можно узнать время намазов, отметить текущий намаз как совершённый и открыть экран киблы.</string>
+  <string name="saatiniz_doldu">Часы тоже заряжены</string>
+  <string name="saat_sarjda_telefon_calar">Во время зарядки часы не звонят; тогда звонит телефон.</string>
 </resources>

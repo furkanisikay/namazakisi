@@ -90,4 +90,6 @@
   <string name="asistan_vakit_okunamadi">નમાઝના સમયની માહિતી વાંચી શકાઈ નહીં.</string>
   <string name="asistan_isaretleme_yapilamadi">નમાઝ નોંધી શકાઈ નહીં.</string>
   <string name="asistan_aciklama">તમે નમાઝના સમય પૂછી શકો છો, હાલની નમાઝ પઢી લીધી તરીકે નોંધી શકો છો અને કિબ્લા સ્ક્રીન ખોલી શકો છો.</string>
+  <string name="saatiniz_doldu">તમારી ઘડિયાળ પણ ચાર્જ થઈ ગઈ</string>
+  <string name="saat_sarjda_telefon_calar">ચાર્જ થતી વખતે ઘડિયાળ વાગતી નથી; તેના બદલે ફોન વાગે છે.</string>
 </resources>

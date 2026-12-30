@@ -89,4 +89,6 @@
   <string name="asistan_vakit_okunamadi">Δεν ήταν δυνατή η ανάγνωση των ωρών προσευχής.</string>
   <string name="asistan_isaretleme_yapilamadi">Δεν ήταν δυνατή η σήμανση της προσευχής.</string>
   <string name="asistan_aciklama">Μπορείτε να ζητήσετε τις ώρες προσευχής, να σημειώσετε την τρέχουσα προσευχή ως τελεσμένη και να ανοίξετε την οθόνη Κίμπλα.</string>
+  <string name="saatiniz_doldu">Και το ρολόι σας φορτίστηκε</string>
+  <string name="saat_sarjda_telefon_calar">Το ρολόι δεν χτυπά όσο φορτίζει· χτυπά το τηλέφωνο στη θέση του.</string>
 </resources>

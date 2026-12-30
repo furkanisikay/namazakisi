@@ -90,4 +90,6 @@
   <string name="asistan_vakit_okunamadi">زانیاریی کاتی نوێژ نەخوێندرایەوە.</string>
   <string name="asistan_isaretleme_yapilamadi">نوێژەکە نیشانە نەکرا.</string>
   <string name="asistan_aciklama">دەتوانن داوای کاتەکانی نوێژ بکەن، نوێژی ئێستا وەک کراو نیشانە بکەن و شاشەی قیبلە بکەنەوە.</string>
+  <string name="saatiniz_doldu">کاتژمێرەکەشتان پڕ بووەوە</string>
+  <string name="saat_sarjda_telefon_calar">کاتژمێرەکەتان لە کاتی بارگەکردندا زەنگ لێنادات؛ لەبری ئەوە مۆبایلەکەتان زەنگ لێدەدات.</string>
 </resources>

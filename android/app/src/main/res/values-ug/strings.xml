@@ -90,4 +90,6 @@
   <string name="asistan_vakit_okunamadi">ناماز ۋاقتى سانلىق مەلۇماتى ئوقۇلمىدى.</string>
   <string name="asistan_isaretleme_yapilamadi">ناماز بەلگىلەنمىدى.</string>
   <string name="asistan_aciklama">ناماز ۋاقىتلىرىنى سورىيالايسىز، ھازىرقى ۋاقىتنى ئوقۇلدى دەپ بەلگىلىيەلەيسىز ۋە قىبلە ئېكرانىنى ئاچالايسىز.</string>
+  <string name="saatiniz_doldu">سائىتىڭىزمۇ توشتى</string>
+  <string name="saat_sarjda_telefon_calar">سائىتىڭىز توك قاچىلىنىۋاتقاندا جىرىڭلىمايدۇ؛ ئۇنىڭ ئورنىغا تېلېفونىڭىز جىرىڭلايدۇ.</string>
 </resources>

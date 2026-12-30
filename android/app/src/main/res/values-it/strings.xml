@@ -89,4 +89,6 @@
   <string name="asistan_vakit_okunamadi">Impossibile leggere i dati degli orari di preghiera.</string>
   <string name="asistan_isaretleme_yapilamadi">Impossibile segnare la preghiera.</string>
   <string name="asistan_aciklama">Può chiedere gli orari di preghiera, segnare come compiuta la preghiera attuale e aprire la schermata della qibla.</string>
+  <string name="saatiniz_doldu">Anche l’orologio è carico</string>
+  <string name="saat_sarjda_telefon_calar">L’orologio non suona mentre è in carica; suona invece il telefono.</string>
 </resources>

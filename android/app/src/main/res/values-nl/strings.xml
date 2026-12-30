@@ -89,4 +89,6 @@
   <string name="asistan_vakit_okunamadi">De gebedstijden konden niet worden gelezen.</string>
   <string name="asistan_isaretleme_yapilamadi">Het gebed kon niet worden gemarkeerd.</string>
   <string name="asistan_aciklama">U kunt naar de gebedstijden vragen, het huidige gebed als gebeden markeren en het qibla-scherm openen.</string>
+  <string name="saatiniz_doldu">Uw horloge is ook opgeladen</string>
+  <string name="saat_sarjda_telefon_calar">Uw horloge gaat niet af tijdens het opladen; dan gaat uw telefoon af.</string>
 </resources>

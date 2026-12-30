@@ -155,4 +155,5 @@
     <string name="cami_erisim">%1$s: %2$s. %3$s</string>
     <string name="telefonda_acildi">U hap në telefon</string>
     <string name="telefona_ulasilamadi">Telefoni juaj nuk arrihet</string>
+    <string name="pil_vakte_yetmeyebilir">Bateria e orës po mbaron. Merreni telefonin me vete.</string>
 </resources>

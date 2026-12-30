@@ -156,4 +156,5 @@
     <string name="cami_erisim">%1$s: %2$s. %3$s</string>
     <string name="telefonda_acildi">તમારા ફોન પર ખૂલ્યું</string>
     <string name="telefona_ulasilamadi">તમારા ફોન સુધી પહોંચી શકાતું નથી</string>
+    <string name="pil_vakte_yetmeyebilir">ઘડિયાળની બૅટરી ઘટી રહી છે. ફોન સાથે રાખો.</string>
 </resources>

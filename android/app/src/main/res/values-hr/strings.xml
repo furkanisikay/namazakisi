@@ -89,4 +89,6 @@
   <string name="asistan_vakit_okunamadi">Podatke o vremenima namaza nije bilo moguće pročitati.</string>
   <string name="asistan_isaretleme_yapilamadi">Namaz nije bilo moguće označiti.</string>
   <string name="asistan_aciklama">Možete pitati za vremena namaza, označiti trenutačni namaz kao klanjan i otvoriti zaslon kible.</string>
+  <string name="saatiniz_doldu">I sat vam je napunjen</string>
+  <string name="saat_sarjda_telefon_calar">Vaš se sat ne oglašava dok se puni; umjesto njega oglašava se telefon.</string>
 </resources>

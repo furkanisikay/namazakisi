@@ -89,4 +89,6 @@
   <string name="asistan_vakit_okunamadi">Hindi mabasa ang datos ng oras ng dasal.</string>
   <string name="asistan_isaretleme_yapilamadi">Hindi mamarkahan ang dasal.</string>
   <string name="asistan_aciklama">Maaari kayong magtanong ng mga oras ng dasal, markahang naidasal na ang kasalukuyang dasal at buksan ang screen ng Qiblah.</string>
+  <string name="saatiniz_doldu">Puno na rin ang inyong relo</string>
+  <string name="saat_sarjda_telefon_calar">Hindi tumutunog ang relo habang nagcha-charge; ang telepono ang tutunog.</string>
 </resources>

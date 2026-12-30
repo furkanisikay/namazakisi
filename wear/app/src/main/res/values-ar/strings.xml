@@ -156,4 +156,5 @@
     <string name="cami_erisim">%1$s: %2$s. %3$s</string>
     <string name="telefonda_acildi">فُتح على هاتفك</string>
     <string name="telefona_ulasilamadi">يتعذّر الوصول إلى هاتفك</string>
+    <string name="pil_vakte_yetmeyebilir">بطارية الساعة توشك على النفاد. أبقِ هاتفك معك.</string>
 </resources>

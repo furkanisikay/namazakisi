@@ -90,4 +90,6 @@
   <string name="asistan_vakit_okunamadi">Намаз вакытлары мәгълүматы укылмады.</string>
   <string name="asistan_isaretleme_yapilamadi">Намазны билгеләп булмады.</string>
   <string name="asistan_aciklama">Намаз вакытларын сорый, хәзерге намазны укылды дип билгели һәм Кыйбла экранын ача аласыз.</string>
+  <string name="saatiniz_doldu">Сәгатегез дә тулды</string>
+  <string name="saat_sarjda_telefon_calar">Сәгатегез корылганда шалтырамый; ул вакытта телефоныгыз шалтырый.</string>
 </resources>

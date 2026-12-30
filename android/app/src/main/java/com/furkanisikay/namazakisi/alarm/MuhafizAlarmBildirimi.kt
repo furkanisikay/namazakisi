@@ -12,6 +12,7 @@ import android.media.RingtoneManager
 import android.net.Uri
 import android.os.Build
 import android.provider.Settings
+import android.text.format.DateFormat
 import android.util.Log
 import androidx.core.app.NotificationCompat
 import com.furkanisikay.namazakisi.R
@@ -20,6 +21,7 @@ import com.furkanisikay.namazakisi.rakamSifiri
 import com.furkanisikay.namazakisi.rakamla
 import com.furkanisikay.namazakisi.cekirdek.MuhafizAlarmKurallari
 import expo.modules.countdownnotification.BildirimKarti
+import java.util.Date
 
 /**
  * Gerçek alarmın (issue #74) bildirimi ve KANALI.
@@ -250,6 +252,23 @@ object MuhafizAlarmBildirimi {
             .build()
             .let { BildirimKarti.giydir(context, it, yuk.veri) }
         goster(context, yuk.kimlik, bildirim)
+    }
+
+    /** Sessiz bilgi: saat şarjda, uyandırma telefonda. Alarm anında kendiliğinden kalkar, saate gitmez. */
+    fun saatSarjdaGoster(context: Context, alarmMs: Long, kalanMs: Long) {
+        val metin = context.dildeBaglam().getString(R.string.saat_sarjda_telefon_calar)
+        val bildirim = NotificationCompat.Builder(context, mevcutKanal(context, "muhafiz"))
+            .setSmallIcon(R.drawable.notification_icon)
+            .setContentTitle(DateFormat.getTimeFormat(context).format(Date(alarmMs)))
+            .setContentText(metin)
+            .setStyle(NotificationCompat.BigTextStyle().bigText(metin))
+            .setSilent(true)
+            .setLocalOnly(true)
+            .setAutoCancel(true)
+            .setTimeoutAfter(kalanMs)
+            .setContentIntent(acilisIntenti(context))
+            .build()
+        goster(context, "saat_sarjda", bildirim)
     }
 
     fun kaldir(context: Context, kimlik: String) {

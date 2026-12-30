@@ -155,4 +155,5 @@
     <string name="cami_erisim">%1$s: %2$s %3$s</string>
     <string name="telefonda_acildi">เปิดบนโทรศัพท์แล้ว</string>
     <string name="telefona_ulasilamadi">เชื่อมต่อโทรศัพท์ไม่ได้</string>
+    <string name="pil_vakte_yetmeyebilir">แบตเตอรี่นาฬิกาใกล้หมด โปรดพกโทรศัพท์ไว้กับตัว</string>
 </resources>

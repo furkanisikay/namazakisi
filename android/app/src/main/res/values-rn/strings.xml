@@ -89,4 +89,6 @@
   <string name="asistan_vakit_okunamadi">Amakuru y’ibihe vy’isengesho ntiyashoboye gusomwa.</string>
   <string name="asistan_isaretleme_yapilamadi">Isengesho ntiryashoboye kwemezwa.</string>
   <string name="asistan_aciklama">Murashobora kubaza ibihe vy’isengesho, kwemeza ko isengesho ry’ubu ryasenzwe no kwugurura urupapuro rw’ubutumbero.</string>
+  <string name="saatiniz_doldu">Isaha yanyu na yo yuzuye</string>
+  <string name="saat_sarjda_telefon_calar">Isaha yanyu ntisona igihe iriko irashirwamwo umuyagankuba; terefone yanyu ni yo isona.</string>
 </resources>

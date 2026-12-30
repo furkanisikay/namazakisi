@@ -90,4 +90,6 @@
   <string name="asistan_vakit_okunamadi">نماز کے اوقات کی معلومات پڑھی نہیں جا سکیں۔</string>
   <string name="asistan_isaretleme_yapilamadi">نماز پر نشان نہیں لگ سکا۔</string>
   <string name="asistan_aciklama">نماز کے اوقات پوچھے جا سکتے ہیں، موجودہ نماز پر ادا شدہ کا نشان لگایا جا سکتا ہے اور قبلہ کی اسکرین کھولی جا سکتی ہے۔</string>
+  <string name="saatiniz_doldu">آپ کی گھڑی بھی چارج ہو گئی</string>
+  <string name="saat_sarjda_telefon_calar">گھڑی چارج ہوتے وقت نہیں بجتی؛ اس صورت میں فون بجتا ہے۔</string>
 </resources>

@@ -156,4 +156,5 @@
     <string name="cami_erisim">%1$s: %2$s. %3$s</string>
     <string name="telefonda_acildi">Nabukatan sa telepono nu</string>
     <string name="telefona_ulasilamadi">Di masampay su telepono nu</string>
+    <string name="pil_vakte_yetmeyebilir">Magan den maubus su baterya nu relo. Uyaga nu su telepono nu.</string>
 </resources>

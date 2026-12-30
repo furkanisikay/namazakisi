@@ -89,4 +89,6 @@
   <string name="asistan_vakit_okunamadi">Daneyên demên nimêjê nehatin xwendin.</string>
   <string name="asistan_isaretleme_yapilamadi">Nimêj nehate nîşankirin.</string>
   <string name="asistan_aciklama">Hûn dikarin demên nimêjê bipirsin, nimêja niha wekî kirî nîşan bikin û dîmena Qibleyê vekin.</string>
+  <string name="saatiniz_doldu">Saeta we jî tije bû</string>
+  <string name="saat_sarjda_telefon_calar">Dema ku saeta we tê barkirin lê nade; li şûna wê telefona we lê dide.</string>
 </resources>

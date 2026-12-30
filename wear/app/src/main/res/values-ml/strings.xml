@@ -155,4 +155,5 @@
     <string name="cami_erisim">%1$s: %2$s. %3$s</string>
     <string name="telefonda_acildi">ഫോണിൽ തുറന്നു</string>
     <string name="telefona_ulasilamadi">ഫോണുമായി ബന്ധപ്പെടാനാവുന്നില്ല</string>
+    <string name="pil_vakte_yetmeyebilir">വാച്ചിലെ ബാറ്ററി തീരാറായി. ഫോൺ കൂടെ കരുതുക.</string>
 </resources>

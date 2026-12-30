@@ -89,4 +89,6 @@
   <string name="asistan_vakit_okunamadi">نماز دے وقتاں دی معلومات پڑھی نہیں جا سکی۔</string>
   <string name="asistan_isaretleme_yapilamadi">نماز تے نشان نہیں لگ سکیا۔</string>
   <string name="asistan_aciklama">نماز دے وقت پچھے جا سکدے نیں، موجودہ نماز تے ادا ہو گئی دا نشان لایا جا سکدا اے تے قبلہ والی سکرین کھولی جا سکدی اے۔</string>
+  <string name="saatiniz_doldu">تہاڈی گھڑی وی چارج ہو گئی</string>
+  <string name="saat_sarjda_telefon_calar">گھڑی چارج ہوندیاں نہیں وجدی؛ ایس صورت وچ فون وجدا اے۔</string>
 </resources>

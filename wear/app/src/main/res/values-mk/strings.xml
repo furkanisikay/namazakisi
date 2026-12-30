@@ -155,4 +155,5 @@
     <string name="cami_erisim">%1$s: %2$s. %3$s</string>
     <string name="telefonda_acildi">Отворено на телефонот</string>
     <string name="telefona_ulasilamadi">Вашиот телефон не е достапен</string>
+    <string name="pil_vakte_yetmeyebilir">Батеријата на часовникот е при крај. Земете го телефонот со себе.</string>
 </resources>

@@ -89,4 +89,6 @@
   <string name="asistan_vakit_okunamadi">Не вдалося прочитати дані про час молитов.</string>
   <string name="asistan_isaretleme_yapilamadi">Не вдалося позначити молитву.</string>
   <string name="asistan_aciklama">Можна запитати час молитов, позначити поточну молитву як здійснену і відкрити екран Кибли.</string>
+  <string name="saatiniz_doldu">Годинник теж заряджено</string>
+  <string name="saat_sarjda_telefon_calar">Під час заряджання годинник не дзвонить; замість нього дзвонить телефон.</string>
 </resources>

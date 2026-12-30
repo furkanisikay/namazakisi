@@ -89,4 +89,6 @@
   <string name="asistan_vakit_okunamadi">Odeeffannoo yeroo salaataa dubbisuu hin dandeenye.</string>
   <string name="asistan_isaretleme_yapilamadi">Salaata mallatteessuu hin dandeenye.</string>
   <string name="asistan_aciklama">Yeroo salaataa gaafachuu, salaata ammaa akka salaatameetti mallatteessuufi fuula qiblaa banuu dandeessu.</string>
+  <string name="saatiniz_doldu">Sa\'aatiin keessanis guuteera</string>
+  <string name="saat_sarjda_telefon_calar">Sa\'aatiin keessan yeroo chaarjii irra jiru hin bilbilu; bakka isaa bilbilli keessan bilbila.</string>
 </resources>
