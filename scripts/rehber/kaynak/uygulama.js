@@ -178,7 +178,7 @@ function noktalar() {
   s.forEach((n, j) => { m[n].style.transform = `translate(${w - m[n].offsetWidth - 10}px,${y[j].toFixed(1)}px)`; });
 }
 /** Yazıların girmeyeceği pay: kişi düğmeleri ya da mercekler hangi yandaysa orası açık kalır. */
-function yanBos() { const o = document.querySelector('.odak').classList.contains('var'), k = o ? Math.max(...[...hepsi('.odak button')].map(d => d.offsetWidth)) + 18 : document.body.matches('.sorar.ilk') ? 84 : 12, sag = o || RTL > 0; return [sag ? 12 : k, sag ? k : 12, dar.matches ? ALT + 6 : 74]; }
+function yanBos() { const o = document.querySelector('.odak').classList.contains('var'), k = o ? Math.max(...[...hepsi('.odak button')].map(d => d.offsetWidth)) + 18 : document.body.matches('.sorar.ilk') ? 84 : 12; return [12, k, dar.matches ? ALT + 6 : 74]; }
 /** Parmakla çekilirken kamera da kişiyle aynı oranda ilerler; hareket yarıdayken sonraki duruşa sokulmaz. */
 function kadraj() {
   const a = H.a[H.no], o = H.a[H.no - 1]; if (!(F.tut || F.hedef !== null) || od !== 'butun' || safta() || !o || a.p.sure < .1) return [K.hy, K.he, K.hu];

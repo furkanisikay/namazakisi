@@ -14,6 +14,8 @@ svg{width:22px;height:22px;flex:none}
 
 /* üst çubuk sahnenin üstünde durur: bir yanda namaz, öbür yanda ayarlar */
 #cubuk{position:absolute;inset:0 0 auto;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px;pointer-events:none}#cubuk button{pointer-events:auto;background:var(--cam);transition:transform .15s}#cubuk button:active{transform:scale(.97)}
+/* sahnede kişi her dilde sağda durur: geniş namaz düğmesi sağdan sola dilde de solda, başın üstüne binmez */
+[dir=rtl] #cubuk{flex-direction:row-reverse}
 #namazsec{max-width:calc(100% - 58px);min-height:48px;padding:0 14px 0 10px;border-radius:24px;display:flex;align-items:center;gap:8px;line-height:1.12;text-align:start}#namazik,#namazsec>svg{flex:none}#namazik{display:flex;color:var(--cini)}#namazik svg{width:28px;height:28px}#namazsec>svg{width:16px;height:16px;color:var(--soluk)}
 .nb{display:grid}.nb b{font-size:17px;font-weight:600;white-space:nowrap}.nb small{font-size:13.5px;font-weight:500;color:var(--soluk)}.nb small:empty{display:none}
 #ac{flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center}#ac svg{width:24px;height:24px}
@@ -29,7 +31,7 @@ svg{width:22px;height:22px;flex:none}
 /* erkek, kadın: ilk açılışta sahnede, sonra ayarlarda */
 .kisi{display:flex;gap:8px}.kisi button{position:relative;flex:1;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;justify-items:start;gap:10px;padding:6px 12px;border-radius:16px;border:2.5px solid var(--cizgi);font-size:16px;font-weight:600;line-height:1.1;transition:transform .15s}.kisi span{max-width:100%}.kisi button:active{transform:scale(.97)}.kisi [aria-pressed=true]{border-color:var(--cini);background:var(--cinid);color:var(--cini)}
 .kimres{width:44px;height:44px;border-radius:12px;background-color:var(--cinid);background-size:250%;background-position:50% 3%}[aria-pressed=false]>.kimres{opacity:.7}
-#sahne .kisi{position:absolute;inset-inline-end:10px;bottom:var(--dip);flex-direction:column;gap:6px}body:not(.sorar.ilk) #sahne .kisi{display:none}#sahne .kisi button{flex:none;grid-template-columns:auto;justify-items:center;gap:2px;min-width:60px;padding:4px 4px 5px;border:0;font-size:13px;background:var(--cam)}#sahne .kisi [aria-pressed=true]{background:var(--cini);color:var(--ustu)}
+#sahne .kisi{position:absolute;right:10px;bottom:var(--dip);flex-direction:column;gap:6px}body:not(.sorar.ilk) #sahne .kisi{display:none}#sahne .kisi button{flex:none;grid-template-columns:auto;justify-items:center;gap:2px;min-width:60px;padding:4px 4px 5px;border:0;font-size:13px;background:var(--cam)}#sahne .kisi [aria-pressed=true]{background:var(--cini);color:var(--ustu)}
 .bekle::after{content:"";position:absolute;inset:auto 12px 3px;height:3px;border-radius:3px;background:var(--nar);animation:bek 1s infinite alternate}@keyframes bek{from{opacity:.2}}
 #butun{position:absolute;left:50%;bottom:var(--dip);translate:-50%;display:flex;align-items:center;gap:7px;min-height:46px;padding:0 18px 0 12px;border-radius:23px;background:var(--zemin);box-shadow:0 3px 14px #0005;font-weight:600;font-size:15px;white-space:nowrap;transition:transform .15s}#butun:active{transform:scale(.96)}#butun svg{width:18px;height:18px}
 #ipucu{position:absolute;left:50%;bottom:var(--dip);translate:-50%;white-space:nowrap;background:#0c1a1dd9;color:#fff;font-size:14px;border-radius:12px;padding:9px 14px;display:flex;gap:8px;align-items:center;pointer-events:none;transition:opacity .4s}#ipucu.git{opacity:0}
@@ -139,13 +141,13 @@ dialog{width:100%;max-width:none;margin:auto 0 0;border-radius:22px 22px 0 0;max
 @media(min-width:860px),(min-width:600px) and (orientation:landscape){
 :root{--yan:22px;--dip:18px;--kol:min(400px,50vw)}
 body{display:grid;overflow:hidden;grid-template:minmax(0,1fr)/var(--kol) minmax(0,1fr)}#sahne{grid-area:1/2}#panel{grid-area:1/1;padding:70px var(--yan) 16px;box-shadow:1px 0 0 var(--cizgi)}[dir=rtl] #panel{box-shadow:-1px 0 0 var(--cizgi)}
-#cubuk #namazsec{max-width:calc(var(--kol) - 20px);background:var(--cinid)}#buyut{display:none}}
+[dir=rtl] #cubuk{flex-direction:row}#cubuk #namazsec{max-width:calc(var(--kol) - 20px);background:var(--cinid)}#buyut{display:none}}
 @media(min-width:860px) and (min-height:501px){h1{font-size:26px}#panel{gap:10px}}
 /* kısa ekran: önce resimler ve düğmeler küçülür, okunacak metin yerini korur */
 @media(max-width:859px) and (max-height:720px){
 :root{--film:66px;--res:36px;--oynat:62px}#panel{height:max(312px,57vh);padding-top:36px}body:has(#halka) #panel{height:max(330px,60vh)}
 .bas{min-height:30px}h1{font-size:20px}.ad{height:27px;font-size:12px}.sorar .kumanda{height:54px}.sorar .kumanda #oynat{height:52px}.sorar .res3{height:52px}
-#sahne .kisi button{min-width:54px}#sahne .kimres{width:36px;height:36px}#halka{width:92px;height:92px}}
+#sahne .kisi button{min-width:54px}#sahne .kimres{width:36px;height:36px}body:has(.yol) #sahne .kisi{display:none}#halka{width:92px;height:92px}}
 @media(max-height:600px){:root{--film:48px;--kare:62px;--res:40px}.ad{display:none}#sirada{border-radius:14px}#sirada b{font-size:18px}}
 @media(min-width:600px) and (max-width:859px) and (orientation:landscape),(min-width:600px) and (max-height:500px){#panel{height:auto;padding:62px var(--yan) 8px}body:has(#halka) #panel{height:auto}}
 @media(max-width:380px){dialog .kisi button{padding-inline:8px;gap:6px}.yol{gap:3px}}
