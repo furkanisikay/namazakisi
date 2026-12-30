@@ -169,6 +169,15 @@ public struct GununAyetiMetinleri: Codable, Equatable, Sendable {
     public let acin: String
     /// Arapca cizildiginde kaynak ("Arapça: Tanzil").
     public let arapcaKaynagi: String
+    public var bilgiEtiketi: String? = nil
+    public var bilgiIpucu: String? = nil
+}
+
+/// "Ikisi": ayetin altindaki bilgi. Widget `soru`yu, duvar kagidi `cumle`yi gosterir. Kotlin `BilgiEki` ikizi.
+public struct BilgiEki: Codable, Equatable, Sendable {
+    public let soru: String
+    public let cumle: String
+    public let kunye: String
 }
 
 public struct GununAyetiKaydi: Codable, Equatable, Sendable {
@@ -185,8 +194,14 @@ public struct GununAyetiKaydi: Codable, Equatable, Sendable {
     public let kisaKunye: String
     /// "Rowwad Translation Center, QuranEnc 1.0.4"; meal yoksa nil.
     public let mealKaynagi: String?
+    /// Doluysa kayit bir bilgidir: `ar` bos, `meal` cevaptir.
+    public let soru: String?
+    public let ek: BilgiEki?
 
-    public init(gun: String, baslangicMs: Int64, ref: String, ar: String, meal: String?, kisaKunye: String, mealKaynagi: String?) {
+    public init(
+        gun: String, baslangicMs: Int64, ref: String, ar: String, meal: String?, kisaKunye: String, mealKaynagi: String?,
+        soru: String? = nil, ek: BilgiEki? = nil
+    ) {
         self.gun = gun
         self.baslangicMs = baslangicMs
         self.ref = ref
@@ -194,6 +209,8 @@ public struct GununAyetiKaydi: Codable, Equatable, Sendable {
         self.meal = meal
         self.kisaKunye = kisaKunye
         self.mealKaynagi = mealKaynagi
+        self.soru = soru
+        self.ek = ek
     }
 }
 
@@ -289,6 +306,20 @@ public enum GununAyetiKarari {
         kayit.meal ?? kayit.ar
     }
 
+    /// Widget bilginin sorusunu gosterir, cevap dokununca acilir (duvar kagidina dokunulamaz: orada cevap yazar).
+    /// Kotlin `widgetKaydi` / `widgetMetni` ikizi.
+    public static func widgetKaydi(_ k: GununAyetiKaydi, metin: GununAyetiMetinleri) -> GununAyetiKaydi {
+        guard let soru = k.soru else { return k }
+        return GununAyetiKaydi(
+            gun: k.gun, baslangicMs: k.baslangicMs, ref: k.ref, ar: k.ar, meal: soru, kisaKunye: metin.bilgiIpucu ?? "", mealKaynagi: nil, soru: soru
+        )
+    }
+
+    public static func widgetMetni(_ k: GununAyetiKaydi, metin: GununAyetiMetinleri) -> GununAyetiMetinleri {
+        guard k.soru != nil, let etiket = metin.bilgiEtiketi else { return metin }
+        return GununAyetiMetinleri(etiket: etiket, sigmiyor: metin.sigmiyor, acin: metin.acin, arapcaKaynagi: metin.arapcaKaynagi)
+    }
+
     /// Kunye satiri: "kisaKunye · mealKaynagi" (+ Arapca cizildiyse " · Arapça: Tanzil").
     /// Meal kaynagi gosterildigi her yuzeyde ZORUNLU (QuranEnc kosulu).
     public static func kunyeSatiri(_ kayit: GununAyetiKaydi, metin: GununAyetiMetinleri, arapcaVar: Bool) -> String {
@@ -300,7 +331,7 @@ public enum GununAyetiKarari {
 
     /// Duvar kagidinda Arapca cizilir mi? Ayar acik ya da meal yok (Kotlin `duvardaArapca` ikizi).
     public static func duvardaArapca(_ kayit: GununAyetiKaydi, ayar: DuvarAyari) -> Bool {
-        ayar.arapca || kayit.meal == nil
+        (ayar.arapca || kayit.meal == nil) && !kayit.ar.isEmpty
     }
 
     /// Duvar kagidinin ATIF satiri (kunyenin altinda, her gorselde): meal kaynagi + Arapca
@@ -1302,6 +1333,9 @@ public enum DuvarCizim {
     public static let kunyeUst = 18.0
     public static let atifUst = 6.0
     public static let atifEnAzOlcek = 0.9
+    /// "Ikisi": ayetin altindaki bilgi.
+    public static let ek = 15.0
+    public static let ekUst = 20.0
 
     // --- Sus --------------------------------------------------------------------------------
     public static let mihrapYaziYanPayi = 84.0 / tuval

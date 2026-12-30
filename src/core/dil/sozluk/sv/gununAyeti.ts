@@ -27,6 +27,15 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     iosNot:
       'Widgeten byts av sig själv. Om även bakgrundsbilden ska bytas under dagen kan du lägga till fler automationer i Genvägar vid de tider du vill.',
   },
+  bilgi: {
+    baslik: 'Visste du detta?',
+    neDemek: 'Vad betyder ”{soz}”?',
+    cevap: 'Visa svaret',
+    ayet: 'Vers',
+    bilgi: 'Fakta',
+    ikisi: 'Båda',
+    sirayla: 'Turas om',
+  },
   ayar: {
     widgetEkleyin: 'Lägg till en widget på hemskärmen',
     widgetEkleyinAciklama: 'Tryck länge på en tom plats på hemskärmen, Widgetar, Namaz Akışı, Dagens vers',
@@ -113,7 +122,7 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     birKezKurulur: 'Ställs in en gång',
     digerleri: 'Widget och mer',
     widgetGorunur: 'Synligt utan att öppna appen',
-    siklikBaslik: 'Hur ofta versen byts',
+    siklikBaslik: 'Hur ofta det byts',
     saatBasi: 'Varje timme',
     arayla: '{sure}',
     siradaki: 'Nästa: {an}',

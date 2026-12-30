@@ -27,6 +27,15 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     iosNot:
       '위젯은 저절로 바뀝니다. 배경화면도 하루 동안 바뀌게 하려면 단축어에 원하는 시간의 자동화를 더 추가할 수 있습니다.',
   },
+  bilgi: {
+    baslik: '알고 계셨나요?',
+    neDemek: '“{soz}”의 뜻은 무엇일까요?',
+    cevap: '답 보기',
+    ayet: '구절',
+    bilgi: '상식',
+    ikisi: '둘 다',
+    sirayla: '번갈아',
+  },
   ayar: {
     widgetEkleyin: '홈 화면에 위젯 추가',
     widgetEkleyinAciklama: '홈 화면의 빈 곳을 길게 누르고 위젯, Namaz Akışı, 오늘의 구절 순으로 선택하세요',
@@ -112,7 +121,7 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     birKezKurulur: '한 번만 설정하면 됩니다',
     digerleri: '위젯 및 기타',
     widgetGorunur: '앱을 열지 않아도 볼 수 있음',
-    siklikBaslik: '구절이 바뀌는 빈도',
+    siklikBaslik: '바뀌는 빈도',
     saatBasi: '매시간',
     arayla: '{sure}마다',
     siradaki: '다음: {an}',

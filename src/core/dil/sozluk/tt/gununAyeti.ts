@@ -32,6 +32,15 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     iosNot:
       'Виджет үзе алышына. Обойлар да көн дәвамында алышынсын өчен, «Командалар»га теләгән вакытларда өстәмә автоматлаштыру өсти аласыз.',
   },
+  bilgi: {
+    baslik: 'Моны белә идегезме?',
+    neDemek: '«{soz}» нәрсә дигән сүз?',
+    cevap: 'Җавапны карау',
+    ayet: 'Аять',
+    bilgi: 'Белем',
+    ikisi: 'Икесе дә',
+    sirayla: 'Чиратлап',
+  },
   ayar: {
     widgetEkleyin: 'Баш экранга виджет өстәгез',
     widgetEkleyinAciklama: 'Баш экрандагы буш урынга озак басыгыз, Виджетлар, Namaz Akışı, Көннең аяте',
@@ -118,7 +127,7 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     birKezKurulur: 'Бер генә тапкыр көйләнә',
     digerleri: 'Виджет һәм башкалар',
     widgetGorunur: 'Кушымтаны ачмыйча күренә',
-    siklikBaslik: 'Аять ни дәрәҗәдә еш алышына',
+    siklikBaslik: 'Ни дәрәҗәдә еш алышына',
     saatBasi: 'Һәр сәгать',
     arayla: '{sure}',
     siradaki: 'Алга: {an}',

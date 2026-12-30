@@ -27,6 +27,15 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     iosNot:
       'വിജറ്റ് തനിയെ മാറും. പകൽ സമയത്ത് വാൾപേപ്പറും മാറാൻ, നിങ്ങൾക്ക് വേണ്ട സമയങ്ങൾക്ക് Shortcuts-ൽ കൂടുതൽ ഓട്ടോമേഷനുകൾ ചേർക്കാം.',
   },
+  bilgi: {
+    baslik: 'ഇത് അറിയാമായിരുന്നോ?',
+    neDemek: '“{soz}” എന്നതിന്റെ അർഥം എന്താണ്?',
+    cevap: 'ഉത്തരം കാണുക',
+    ayet: 'ആയത്ത്',
+    bilgi: 'അറിവ്',
+    ikisi: 'രണ്ടും',
+    sirayla: 'മാറിമാറി',
+  },
   ayar: {
     widgetEkleyin: 'ഹോം സ്ക്രീനിൽ ഒരു വിജറ്റ് ചേർക്കുക',
     widgetEkleyinAciklama: 'ഹോം സ്ക്രീനിലെ ഒഴിഞ്ഞ സ്ഥലത്ത് അമർത്തിപ്പിടിക്കുക, വിജറ്റുകൾ, Namaz Akışı, ഇന്നത്തെ ആയത്ത്',
@@ -114,7 +123,7 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     birKezKurulur: 'ഒരിക്കൽ മാത്രം സജ്ജീകരിച്ചാൽ മതി',
     digerleri: 'വിജറ്റും മറ്റുള്ളവയും',
     widgetGorunur: 'ആപ്പ് തുറക്കാതെ കാണാം',
-    siklikBaslik: 'ആയത്ത് എത്ര ഇടവിട്ട് മാറണം',
+    siklikBaslik: 'എത്ര ഇടവിട്ട് മാറണം',
     saatBasi: 'ഓരോ മണിക്കൂറും',
     arayla: '{sure}',
     siradaki: 'അടുത്തത്: {an}',

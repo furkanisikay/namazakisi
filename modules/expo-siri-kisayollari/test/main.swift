@@ -615,6 +615,23 @@ if let ayet = GununAyetiKarari.coz(ayetHam) {
 } else {
     hatalar.append("ayet: sozlesme ornegi cozulemedi")
 }
+// Bilgi: duvarda cevap (Arapca yok), widget'ta soru + ipucu. "Ikisi": ayet aynen, bilgi ek.
+let bilgiHam = """
+{"v":1,"dil":"tr","metin":{"etiket":"AYET","sigmiyor":"x","acin":"x","arapcaKaynagi":"Arapça: Tanzil","bilgiEtiketi":"Bunu biliyor muydunuz?","bilgiIpucu":"Cevabı görün"},
+ "plan":[{"gun":"g","baslangicMs":1,"ref":"bilgi:x","ar":"","meal":"Kabul eyle.","kisaKunye":"Âmin","mealKaynagi":null,"soru":"Âmin ne demek?"},
+         {"gun":"g","baslangicMs":2,"ref":"94:6","ar":"ا","meal":"m","kisaKunye":"k","mealKaynagi":"q","ek":{"soru":"s?","cumle":"c","kunye":"r"}}]}
+"""
+if let b = GununAyetiKarari.coz(bilgiHam) {
+    let k = b.plan[0]
+    esitMi(GununAyetiKarari.duvardaArapca(k, ayar: duvarAyariCoz(#"{"arapca":true}"#)), false, "bilgi: duvarda Arapca yok")
+    esitMi(GununAyetiKarari.atifSatiri(k, metin: b.metin, arapcaGorunuyor: false), "", "bilgi: atif satiri yok")
+    let w = GununAyetiKarari.widgetKaydi(k, metin: b.metin)
+    esitMi([w.meal ?? "-", w.kisaKunye, GununAyetiKarari.widgetMetni(k, metin: b.metin).etiket], ["Âmin ne demek?", "Cevabı görün", "Bunu biliyor muydunuz?"], "bilgi: widget soruyu gosterir")
+    esitMi(b.plan[1].ek, BilgiEki(soru: "s?", cumle: "c", kunye: "r"), "ikisi: ek cozulur")
+    esitMi(GununAyetiKarari.widgetKaydi(b.plan[1], metin: b.metin), b.plan[1], "ikisi: ayet aynen kalir")
+} else {
+    hatalar.append("bilgi: yuk cozulemedi")
+}
 esitMi(GununAyetiKarari.coz(ayetHam.replacingOccurrences(of: "\"v\":1", with: "\"v\":2")) == nil, true, "ayet: baska surum okunmaz")
 esitMi(GununAyetiKarari.coz("{bozuk") == nil, true, "ayet: bozuk JSON → nil")
 esitMi(GununAyetiKarari.coz(nil) == nil, true, "ayet: yok → nil")
@@ -1621,7 +1638,7 @@ let yaziSabitleri: [String: Double] = [
     "arapcaSatir": DuvarCizim.arapcaSatir, "mealSatir": DuvarCizim.mealSatir, "kunyeHarfAraligi": DuvarCizim.kunyeHarfAraligi,
     "mealUstArapcali": DuvarCizim.mealUstArapcali, "mealUstYildizli": DuvarCizim.mealUstYildizli,
     "kunyeUstArapcali": DuvarCizim.kunyeUstArapcali, "kunyeUst": DuvarCizim.kunyeUst, "atifUst": DuvarCizim.atifUst,
-    "atifEnAzOlcek": DuvarCizim.atifEnAzOlcek,
+    "atifEnAzOlcek": DuvarCizim.atifEnAzOlcek, "ek": DuvarCizim.ek, "ekUst": DuvarCizim.ekUst,
 ]
 // Ornekteki her yazi olcusu native'de de var (yeni olcu eklenirse bu kontrol duser).
 esitMi(Set(yaziSabitleri.keys), Set(cz.yazi.keys), "cizim: yazi olcusu adlari")

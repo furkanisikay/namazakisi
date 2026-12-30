@@ -28,6 +28,15 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     iosNot:
       'Виджет ўзи алмашади. Экран фони ҳам кун давомида алмашиши учун Shortcuts иловасига хоҳлаган вақтларингизда қўшимча автоматлаштиришлар қўшишингиз мумкин.',
   },
+  bilgi: {
+    baslik: 'Буни билармидингиз?',
+    neDemek: '“{soz}” нима дегани?',
+    cevap: 'Жавобини кўриш',
+    ayet: 'Оят',
+    bilgi: 'Билим',
+    ikisi: 'Иккаласи',
+    sirayla: 'Навбат билан',
+  },
   ayar: {
     widgetEkleyin: 'Бош экранга виджет қўшинг',
     widgetEkleyinAciklama: 'Бош экрандаги бўш жойни босиб туринг, Виджетлар, Namaz Akışı, Кун ояти',
@@ -114,7 +123,7 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     birKezKurulur: 'Фақат бир марта созланади',
     digerleri: 'Виджет ва бошқалар',
     widgetGorunur: 'Иловани очмасдан кўринади',
-    siklikBaslik: 'Оят қанчалик тез-тез алмашсин',
+    siklikBaslik: 'Қанчалик тез-тез алмашсин',
     saatBasi: 'Ҳар соат',
     arayla: 'Ҳар {sure}да',
     siradaki: 'Кейинги: {an}',

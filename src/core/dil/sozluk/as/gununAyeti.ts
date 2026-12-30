@@ -28,6 +28,15 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     iosNot:
       'উইজেটটো নিজে নিজে সলনি হয়। দিনৰ ভিতৰত ৱালপেপাৰো সলনি কৰিবলৈ আপুনি বিচৰা সময়ৰ বাবে Shortcuts-ত অধিক স্বয়ংক্ৰিয়তা যোগ কৰিব পাৰে।',
   },
+  bilgi: {
+    baslik: 'আপুনি জানিছিলনে?',
+    neDemek: '“{soz}”-ৰ অৰ্থ কি?',
+    cevap: 'উত্তৰ চাওক',
+    ayet: 'আয়াত',
+    bilgi: 'তথ্য',
+    ikisi: 'দুয়োটা',
+    sirayla: 'পাল পাতি',
+  },
   ayar: {
     widgetEkleyin: 'গৃহ স্ক্ৰীনত এটা ৱিজেট যোগ কৰক',
     widgetEkleyinAciklama: 'গৃহ স্ক্ৰীনৰ খালী ঠাইত টিপি ধৰি ৰাখক, ৱিজেট, Namaz Akışı, আজিৰ আয়াত',
@@ -114,7 +123,7 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     birKezKurulur: 'আপুনি কেৱল এবাৰহে ইয়াক ছেট আপ কৰে',
     digerleri: 'উইজেট আৰু অধিক',
     widgetGorunur: 'এপটো নোখোলাকৈ দৃশ্যমান',
-    siklikBaslik: 'আয়াত কিমান সঘনাই সলনি হ’ব',
+    siklikBaslik: 'কিমান সঘনাই সলনি হ’ব',
     saatBasi: 'প্ৰতি ঘণ্টাত',
     arayla: '{sure}',
     siradaki: 'আগলৈ: {an}',

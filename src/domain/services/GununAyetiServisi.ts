@@ -20,7 +20,7 @@ import {
   koordinatVakitKaynagi,
   type DuvarKagidiAyari,
 } from '../../core/icerik/gununAyetiYuku';
-import { ayetSikligiNormalize, type AyetSikligi } from '../../core/icerik/gununAyeti';
+import { ayetSikligiNormalize, gunlukIcerikNormalize, type AyetSikligi, type GunlukIcerik } from '../../core/icerik/gununAyeti';
 import { anPencereleri } from '../../core/icerik/duvarAnlari';
 import type { SaatAlaniKaynagi } from '../../core/icerik/duvarTasarimi';
 import { Logger } from '../../core/utils/Logger';
@@ -76,6 +76,8 @@ export class GununAyetiServisi {
   private sonYuk: string | null = null;
   private sonKoordinat: { lat: number; lng: number } | null = null;
   private siklik: AyetSikligi | null = null;
+  private icerik: GunlukIcerik | null = null;
+  /** Sıklık ya da içerik değişince haber alanlar. */
   private readonly siklikDinleyenleri = new Set<() => void>();
 
   public static getInstance(): GununAyetiServisi {
@@ -96,7 +98,10 @@ export class GununAyetiServisi {
   /** Bellekteki sıklık; henüz okunmadıysa `null` (açılıştaki `yaz` okur). */
   public readonly siklikAnlik = (): AyetSikligi | null => this.siklik;
 
-  /** Sıklık değişince haber verir; dönen işlev aboneliği kapatır. */
+  /** Bellekteki içerik seçimi; henüz okunmadıysa `null`. */
+  public readonly icerikAnlik = (): GunlukIcerik | null => this.icerik;
+
+  /** Sıklık ya da içerik değişince haber verir; dönen işlev aboneliği kapatır. */
   public readonly siklikDinle = (dinleyen: () => void): (() => void) => {
     this.siklikDinleyenleri.add(dinleyen);
     return () => {
@@ -127,6 +132,28 @@ export class GununAyetiServisi {
     await this.yaz(this.sonKoordinat);
   }
 
+  private icerikYay(yeni: GunlukIcerik): void {
+    if (this.icerik === yeni) return;
+    this.icerik = yeni;
+    this.siklikDinleyenleri.forEach((d) => d());
+  }
+
+  /** Ne gösterilsin; okunamazsa ayet. ASLA reddetmez. */
+  public async icerikOku(): Promise<GunlukIcerik> {
+    if (this.icerik === null) {
+      const ham = await Depolama.oku<unknown>(DEPOLAMA_ANAHTARLARI.GUNUN_AYETI_ICERIK).catch(() => null);
+      if (this.icerik === null) this.icerikYay(gunlukIcerikNormalize(ham));
+    }
+    return this.icerik ?? 'ayet';
+  }
+
+  /** Seçimi kaydeder ve yükü hemen yeniden yazar. */
+  public async icerikKaydet(yeni: GunlukIcerik): Promise<void> {
+    this.icerikYay(yeni);
+    await Depolama.yaz(DEPOLAMA_ANAHTARLARI.GUNUN_AYETI_ICERIK, yeni);
+    await this.yaz(this.sonKoordinat);
+  }
+
   /** Kilit ekranı saat alanının kaynağı; yoksa, bozuksa ya da okunamazsa `null`. ASLA reddetmez. */
   public async saatAlaniKaynagiOku(): Promise<SaatAlaniKaynagi | null> {
     try {
@@ -154,6 +181,7 @@ export class GununAyetiServisi {
     try {
       const duvar = await this.duvarAyariOku();
       const siklik = await this.siklikOku();
+      const icerik = await this.icerikOku();
       const simdi = new Date();
       const yuk = JSON.stringify(
         gununAyetiYukuOlustur(
@@ -165,7 +193,8 @@ export class GununAyetiServisi {
           koordinatVakitKaynagi(this.sonKoordinat),
           anPencereleri(simdi, this.sonKoordinat),
           siklik,
-          koordinatVakitBaslangiclari(this.sonKoordinat)
+          koordinatVakitBaslangiclari(this.sonKoordinat),
+          icerik
         )
       );
       if (yuk === this.sonYuk) return;

@@ -28,6 +28,15 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     iosNot:
       'Valdiklis keičiasi pats. Kad per dieną keistųsi ir ekrano fonas, „Sparčiuosiuose klavišuose“ galite pridėti daugiau automatizacijų norimu laiku.',
   },
+  bilgi: {
+    baslik: 'Ar žinojote?',
+    neDemek: 'Ką reiškia „{soz}“?',
+    cevap: 'Žiūrėti atsakymą',
+    ayet: 'Ajatas',
+    bilgi: 'Žinios',
+    ikisi: 'Abu',
+    sirayla: 'Pakaitomis',
+  },
   ayar: {
     widgetEkleyin: 'Pridėkite valdiklį prie pagrindinio ekrano',
     widgetEkleyinAciklama: 'Ilgai paspauskite tuščią vietą pagrindiniame ekrane, Valdikliai, Namaz Akışı, Dienos ajatas',
@@ -114,7 +123,7 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     birKezKurulur: 'Nustatoma tik vieną kartą',
     digerleri: 'Valdiklis ir kita',
     widgetGorunur: 'Matoma neatidarant programėlės',
-    siklikBaslik: 'Kaip dažnai keičiasi ajatas',
+    siklikBaslik: 'Kaip dažnai keičiasi',
     saatBasi: 'Kas valandą',
     arayla: '{sure}',
     siradaki: 'Toliau: {an}',

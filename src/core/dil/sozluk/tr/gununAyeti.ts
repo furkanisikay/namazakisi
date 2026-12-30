@@ -38,6 +38,17 @@ export const gununAyeti = {
     iosNot:
       'Widget kendiliğinden değişir. Duvar kâğıdı da gün içinde değişsin isterseniz Kısayollar\'a istediğiniz saatlerde ek otomasyonlar ekleyebilirsiniz.',
   },
+  /** Ayetin yanında bilgi (`core/icerik/gununBilgisi.ts`): seçim adları, soru kalıbı, widget ve ana sayfa. */
+  bilgi: {
+    baslik: 'Bunu biliyor muydunuz?',
+    /** `{soz}` = namazda söylenen ("Semiallâhü limen hamideh"). */
+    neDemek: '“{soz}” ne demek?',
+    cevap: 'Cevabı görün',
+    ayet: 'Ayet',
+    bilgi: 'Bilgi',
+    ikisi: 'İkisi',
+    sirayla: 'Sırayla',
+  },
   ayar: {
     widgetEkleyin: 'Ana ekrana widget ekleyin',
     widgetEkleyinAciklama: 'Ana ekranda boş bir yere uzun basın, Widget’lar, Namaz Akışı, Günün ayeti',
@@ -128,12 +139,12 @@ export const gununAyeti = {
     birKezKurulur: 'Kısayollar ile bir kez kurulur',
     digerleri: 'Widget ve diğerleri',
     widgetGorunur: 'Ayet uygulamayı açmadan görünür',
-    siklikBaslik: 'Yeni ayet ne zaman gelsin',
+    siklikBaslik: 'Ne gelsin, ne zaman gelsin',
     saatBasi: 'Saat başı',
     /** `{sure}` = `sure.saat` ("3 saat"). */
     arayla: '{sure} arayla',
     /** `{an}` = "İmsak 06:48" ya da "18:00". */
-    siradaki: 'Sıradaki ayet: {an}',
+    siradaki: 'Sıradaki: {an}',
     seyrek: 'Seyrek',
     sik: 'Sık',
     paylasBaslik: 'Ayeti paylaşın',

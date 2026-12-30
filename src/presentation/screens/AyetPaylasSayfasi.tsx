@@ -118,7 +118,7 @@ export const AyetPaylasSayfasi: React.FC = () => {
   const { width: ekranG, height: ekranY } = useWindowDimensions();
   const yaziTipleri = useDuvarYaziTipleri();
   const route = useRoute<RouteProp<AyarlarStackParamList, 'AyetPaylas'>>();
-  const sonAyetler = useSonAyetler(ONCEKI_SAYISI);
+  const sonAyetler = useSonAyetler(ONCEKI_SAYISI, route.params?.bilgi ? 'bilgi' : undefined);
 
   const ayetler = useMemo(() => {
     const [suanki, ...onceki] = sonAyetler.map((x): AyetSecenegi => ({ ayet: x.ayet, an: null }));
@@ -301,12 +301,12 @@ export const AyetPaylasSayfasi: React.FC = () => {
         testID={`ayet-paylas-ayet-${a.ref}`}
         onPress={() => ayetSec(a.ref)}
         accessibilityRole="radio"
-        accessibilityLabel={`${a.kisaKunye}. ${a.meal ?? a.ar}`}
+        accessibilityLabel={`${a.soru ?? a.kisaKunye}. ${a.meal ?? a.ar}`}
         accessibilityState={{ selected: secili }}
         activeOpacity={0.8}
         style={{ width: AYET_G, height: 92, marginEnd: SERIT_ARALIK, padding: 12, borderRadius: 16, borderWidth: 1.5, borderColor: secili ? renkler.birincil : renkler.sinir, backgroundColor: renkler.kartArkaplan }}
       >
-        <Text numberOfLines={1} style={{ fontSize: 12, fontWeight: '700', color: secili ? renkler.birincil : renkler.metinIkincil }}>{a.kisaKunye}</Text>
+        <Text numberOfLines={1} style={{ fontSize: 12, fontWeight: '700', color: secili ? renkler.birincil : renkler.metinIkincil }}>{a.soru ?? a.kisaKunye}</Text>
         <Text numberOfLines={2} style={{ marginTop: 4, fontSize: 14, lineHeight: 20, color: renkler.metin }}>{a.meal ?? a.ar}</Text>
       </TouchableOpacity>
     );
@@ -365,7 +365,7 @@ export const AyetPaylasSayfasi: React.FC = () => {
 
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 12 }}>
           {cip(m.sayfa.logoGoster, secim.logo, (logo) => sec({ logo }), 'ayet-paylas-logo-anahtar')}
-          {ayet.meal ? cip(s.rehber.sayfa.secim.arapca, secim.arapca, (arapca) => sec({ arapca }), 'ayet-paylas-arapca') : null}
+          {ayet.meal && ayet.ar ? cip(s.rehber.sayfa.secim.arapca, secim.arapca, (arapca) => sec({ arapca }), 'ayet-paylas-arapca') : null}
           {sahne && SELAMLI.includes(sahne.an) ? cip(anDurumYazisi(sahne.an, dil), selamAcik, setSelam, 'ayet-paylas-selam') : null}
         </View>
 

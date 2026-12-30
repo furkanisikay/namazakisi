@@ -73,6 +73,8 @@ object GununAyetiCizici {
     /** Ölçüm ile başlatıcının yuvarlaması arasındaki pay. */
     private const val GUVENLIK_PAYI_DP = 4f
     private const val TARIH_BOSLUGU_DP = 2f
+    /** "İkisi": ayetin altındaki sorunun yazısı. */
+    private const val EK_SP = 13f
     private const val ARAPCA_SATIR_CARPANI = 1.05f
     /** Boyut bilinmiyorsa (yerleşimden önce) 4×2 varsayılır. */
     private const val VARSAYILAN_GENISLIK_DP = 300f
@@ -134,11 +136,13 @@ object GununAyetiCizici {
     ): RemoteViews {
         val ayar = WidgetVeriDeposu.ayar(context, appWidgetId)
         val icerik = GununAyetiDeposu.icerik(context, appWidgetId)
-        val kayit = yuk?.let { GununAyetiKurallari.gecerliKayit(it.plan, simdiMs) }
+        val hamKayit = yuk?.let { GununAyetiKurallari.gecerliKayit(it.plan, simdiMs) }
+        val gorunenYuk = yuk?.let { if (hamKayit == null) it else it.copy(metin = GununAyetiKurallari.widgetMetni(hamKayit, it.metin)) }
+        val kayit = gorunenYuk?.let { y -> hamKayit?.let { GununAyetiKurallari.widgetKaydi(it, y.metin) } }
         val boyutlar = boyutlar(yonetici.getAppWidgetOptions(appWidgetId))
         val dm = context.resources.displayMetrics
         val butce = (dm.widthPixels.toLong() * dm.heightPixels * 4 * 3 / 2) / boyutlar.size
-        val c = Cizim(context, yuk, kayit, ayar, icerik, renkler(ayar, yuk), butce)
+        val c = Cizim(context, gorunenYuk, kayit, ayar, icerik, renkler(ayar, yuk), butce)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
             return RemoteViews(boyutlar.associateWith { c.ciz(it) })
         }
@@ -208,6 +212,7 @@ object GununAyetiCizici {
         val arapca: StaticLayout?,
         val mealVar: Boolean,
         val kunye: String,
+        val ek: String?,
         val olcum: AyetOlcumu,
     )
 
@@ -221,7 +226,7 @@ object GununAyetiCizici {
         val bitmapButcesi: Long,
     ) {
         private val dm = context.resources.displayMetrics
-        private val dokunus: PendingIntent? = dokunusNiyeti(context)
+        private val dokunus: PendingIntent? = dokunusNiyeti(context, cevap = kayit?.soru != null || kayit?.ek != null)
 
         /** Görünen metnin rakamı (künye, meal, etiket); Arapça ayet resmi Tanzil birebir kalır. */
         private val sifir: Char = context.rakamSifiri()
@@ -246,18 +251,24 @@ object GununAyetiCizici {
             val y = yuk
             val k = kayit
             if (y == null || k == null) return veriYokKarti(sinif)
-            val adaylar = AyetDuzenSecici.adaylar(sinif, icerik, mealVar = k.meal != null)
-            val hazirliklar = HashMap<AyetAdayi, Hazirlik>()
-            val secim = AyetDuzenSecici.sec(adaylar) { aday ->
-                hazirla(sinif, boyut, aday, y, k).also { hazirliklar[aday] = it }.olcum
+            val adaylar = AyetDuzenSecici.adaylar(sinif, icerik, mealVar = k.meal != null, arapcaVar = k.ar.isNotEmpty())
+            fun sec(ek: String?): Hazirlik? {
+                val hazirliklar = HashMap<AyetAdayi, Hazirlik>()
+                return hazirliklar[
+                    AyetDuzenSecici.sec(adaylar) { aday ->
+                        hazirla(sinif, boyut, aday, y, k, ek).also { hazirliklar[aday] = it }.olcum
+                    },
+                ]
             }
-            val h = hazirliklar[secim] ?: return dokununKarti(sinif, y, k)
+            // "İkisi": önce soruyla birlikte sığan düzen, yoksa yalnız ayet. Şeritte soruya yer yok.
+            val ek = k.ek?.soru?.takeIf { sinif != AyetBoyutu.SERIT }
+            val h = ek?.let(::sec) ?: sec(null) ?: return dokununKarti(sinif, y, k)
             return duzenCiz(sinif, h, y, k)
         }
 
         // --- Ölçüm --------------------------------------------------------------------
 
-        private fun hazirla(sinif: AyetBoyutu, boyut: SizeF, aday: AyetAdayi, y: GununAyetiYuku, k: AyetKaydi): Hazirlik {
+        private fun hazirla(sinif: AyetBoyutu, boyut: SizeF, aday: AyetAdayi, y: GununAyetiYuku, k: AyetKaydi, ek: String?): Hazirlik {
             val o = olcu(sinif, aday)
             val icGenislik = maxOf(1, Math.round(dp(boyut.width) - 2 * dp(o.padYatayDp)))
             val arapcaVar = aday.duzen == AyetDuzeni.ARAPCA_MEAL || aday.duzen == AyetDuzeni.HAT
@@ -288,9 +299,10 @@ object GununAyetiCizici {
                 if (arapcaVar) gereken += dp(o.boslukDp)
             }
             gereken += tekSatirYuksekligi(sp(o.kunyeSp), SANS)
+            if (ek != null) gereken += dp(o.boslukDp) + metinYerlesimi(ek, sp(EK_SP), SANS, icGenislik).height
             val kullanilabilir = dp(boyut.height) - dp(GUVENLIK_PAYI_DP)
             return Hazirlik(
-                aday, o, arapca, mealVar, kunye,
+                aday, o, arapca, mealVar, kunye, ek,
                 AyetOlcumu(Math.ceil(gereken.toDouble()).toInt(), kullanilabilir.toInt(), arapcaSatir, mealSatir),
             )
         }
@@ -399,10 +411,20 @@ object GununAyetiCizici {
             v.setInt(R.id.ayet_kunye, "setGravity", hiza)
             v.setViewPadding(R.id.ayet_kunye, 0, if (serit) dpi(o.boslukDp) else 0, 0, 0)
             metinBoya(context, v, R.id.ayet_kunye, renk.ikincil)
+            if (!serit) {
+                v.setViewVisibility(R.id.ayet_ek, if (h.ek != null) View.VISIBLE else View.GONE)
+                if (h.ek != null) {
+                    v.setTextViewText(R.id.ayet_ek, h.ek.rakamla(sifir))
+                    v.setTextViewTextSize(R.id.ayet_ek, TypedValue.COMPLEX_UNIT_SP, EK_SP)
+                    v.setInt(R.id.ayet_ek, "setGravity", hiza)
+                    v.setViewPadding(R.id.ayet_ek, 0, dpi(o.boslukDp), 0, 0)
+                    metinBoya(context, v, R.id.ayet_ek, renk.vurgu)
+                }
+            }
             return v
         }
 
-        /** "Bugünün ayeti bu boyuta sığmıyor. Okumak için dokunun." — künye + metin + "Açın". */
+        /** "Bugünün ayeti bu boyuta sığmıyor. Okumak için dokunun." — künye + metin + "Açın". Sığmayan soruda "Cevabı görün". */
         private fun dokununKarti(sinif: AyetBoyutu, y: GununAyetiYuku, k: AyetKaydi): RemoteViews {
             val v = kart(sinif)
             if (sinif != AyetBoyutu.SERIT) {
@@ -410,8 +432,12 @@ object GununAyetiCizici {
                 v.setTextViewText(R.id.ayet_dokunun_acin, y.metin.acin)
                 metinBoya(context, v, R.id.ayet_dokunun_acin, renk.vurgu)
             }
-            v.setTextViewText(R.id.ayet_dokunun_kunye, k.kisaKunye.rakamla(sifir))
-            v.setTextViewText(R.id.ayet_dokunun_metin, y.metin.sigmiyor)
+            // Şeritte başlık yok: bilgide künyenin yerine başlık, altına "Cevabı görün" yazar.
+            val bilgi = k.soru != null
+            val bilgiSeridi = bilgi && sinif == AyetBoyutu.SERIT
+            v.setTextViewText(R.id.ayet_dokunun_kunye, (if (bilgiSeridi) y.metin.etiket else k.kisaKunye).rakamla(sifir))
+            v.setTextViewText(R.id.ayet_dokunun_metin, if (bilgiSeridi) k.kisaKunye else y.metin.sigmiyor)
+            if (bilgi && !bilgiSeridi) v.setViewVisibility(R.id.ayet_dokunun_metin, View.GONE)
             return v
         }
 
@@ -457,9 +483,9 @@ object GununAyetiCizici {
         null
     }
 
-    /** Dokunuş uygulamada "Günün ayeti" sayfasını açar (açık bileşen: seçim penceresi çıkmaz). */
-    private fun dokunusNiyeti(context: Context): PendingIntent? = try {
-        val niyet = Intent(Intent.ACTION_VIEW, Uri.parse(DERIN_BAGLANTI))
+    /** Dokunuş uygulamada "Günün ayeti" sayfasını açar, soru göründüyse cevabıyla (açık bileşen: seçim penceresi çıkmaz). */
+    private fun dokunusNiyeti(context: Context, cevap: Boolean): PendingIntent? = try {
+        val niyet = Intent(Intent.ACTION_VIEW, Uri.parse(if (cevap) "$DERIN_BAGLANTI?cevap=1" else DERIN_BAGLANTI))
             .setClass(context, MainActivity::class.java)
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         PendingIntent.getActivity(

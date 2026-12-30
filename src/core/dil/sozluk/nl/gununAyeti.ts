@@ -27,6 +27,15 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     iosNot:
       'De widget wisselt vanzelf. Wilt u dat ook de achtergrond in de loop van de dag wisselt, dan kunt u in Opdrachten extra automatiseringen toevoegen op de gewenste tijden.',
   },
+  bilgi: {
+    baslik: 'Wist u dit?',
+    neDemek: 'Wat betekent ‘{soz}’?',
+    cevap: 'Antwoord bekijken',
+    ayet: 'Vers',
+    bilgi: 'Weetje',
+    ikisi: 'Beide',
+    sirayla: 'Om en om',
+  },
   ayar: {
     widgetEkleyin: 'Een widget op het startscherm zetten',
     widgetEkleyinAciklama: 'Houd een lege plek op uw startscherm ingedrukt, Widgets, Namaz Akışı, Vers van de dag',
@@ -114,7 +123,7 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     birKezKurulur: 'Eén keer instellen',
     digerleri: 'Widget en meer',
     widgetGorunur: 'Zichtbaar zonder de app te openen',
-    siklikBaslik: 'Hoe vaak het vers wisselt',
+    siklikBaslik: 'Hoe vaak het wisselt',
     saatBasi: 'Elk uur',
     arayla: 'Om de {sure}',
     siradaki: 'Verder: {an}',

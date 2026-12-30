@@ -28,6 +28,15 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     iosNot:
       'Widget-i ndryshon vetë. Që edhe sfondi i ekranit të ndryshojë gjatë ditës, mund të shtoni automatizime të tjera te Shortcuts në orët që dëshironi.',
   },
+  bilgi: {
+    baslik: 'A e dinit këtë?',
+    neDemek: 'Çfarë do të thotë „{soz}“?',
+    cevap: 'Shihni përgjigjen',
+    ayet: 'Ajet',
+    bilgi: 'Dije',
+    ikisi: 'Të dyja',
+    sirayla: 'Me radhë',
+  },
   ayar: {
     widgetEkleyin: 'Shtoni një widget në ekranin kryesor',
     widgetEkleyinAciklama: 'Shtypni gjatë një vend bosh në ekranin kryesor, Widget-et, Namaz Akışı, Ajeti i ditës',
@@ -114,7 +123,7 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     birKezKurulur: 'Vendoset vetëm një herë',
     digerleri: 'Widget dhe më shumë',
     widgetGorunur: 'E dukshme pa hapur aplikacionin',
-    siklikBaslik: 'Sa shpesh ndryshon ajeti',
+    siklikBaslik: 'Sa shpesh ndryshon',
     saatBasi: 'Çdo orë',
     arayla: 'Çdo {sure}',
     siradaki: 'Tjetra: {an}',

@@ -3,7 +3,8 @@
 Ne zaman okunur: günün ayeti havuzuna/üreticisine, ayet widget'ına (Android, iOS), duvar kâğıdına, "Günün ayeti" sayfasına ya da ayarına dokunuyorsan. (#382 dinamik ikon sahip kararıyla YAPILMADI.)
 
 ## Sahip kararları (2026-10-24)
-- **Yalnız ayet; hadis EKLENMEZ.** İçerik ayarı yok.
+- **İçerik seçilebilir (sahip kararı 2026-12-29): ayet (varsayılan), bilgi, ikisi, sırayla** (`GunlukIcerik`). Tek ayar; sayfa, widget ve duvar kâğıdı birlikte uyar. Cihaza özgü, yedeklenmez (`GUNUN_AYETI_ICERIK`). Hadis havuzu yok. Bildirim, sayaç, seri ve sınav yok (sahip kararı).
+- **Ana sayfada "Bunu biliyor muydunuz?" satırı (sahip kararı 2026-12-29)** içerik seçiminden bağımsız durur; aşağıda > Bilgi.
 - **Gün imsakta değişir** (namaz günü). Türkçe ve İngilizce aynı gün aynı ayeti görür; diğer diller kendi alt havuzundan seçer (aşağıda).
 - **Sıklık seçilebilir (sahip kararı 2026-12-28):** günde bir (varsayılan), her vakit girince ya da 1, 2, 3, 4, 6, 8, 12 saatte bir (`AyetSikligi`). Tek ayar; widget, duvar kâğıdı ve sayfa birlikte uyar. Cihaza özgü, yedeklenmez (`GUNUN_AYETI_SIKLIK`).
 - **Havuz kuralları:** meal her dilde en çok 200 harf; dipnot işaretli, önceki ayetin cümlesini sürdüren, yalnız Peygamber'e hitap eden ve vakte özgü ayet girmez; İsrâ 17/79 yok.
@@ -118,6 +119,13 @@ Seçim `src/core/icerik/gununAyeti.ts` (`gununAyetiPlani`). Native yüzeyler aye
 - Pil: saatte bir + duvar kâğıdı = günde ~25 uyandıran alarm ve yazım. Gerçek telefonda ÖLÇÜLMEDİ.
 - Ekranlar ayeti `useSonAyetler`'den alır; `gununAyetiKaydi`'yı ekranda doğrudan çağırma (sıklığı bilmez). Nöbetçi: `gununAyeti.test.ts > sıklık`, `GununAyetiServisiSiklik.test.ts`. Kareler: `ayet_sikligi_kareleri` (72 kilit, 73 ana ekran kutusu).
 
+**Bilgi (`gununBilgisi.ts`, `data/bilgiHavuzu.ts`):**
+- Havuz: her dilde namazda söylenen 19 sözün anlamı (metin rehberin sözlüğünden, çeviri tek yerde); yalnız Türkçede ayrıca 58 kaynaklı bilgi. Kaynak künyede ZORUNLU; künyesi yazmayan bilginin kaynağı TDV İslâm Ansiklopedisi'dir. Yeni bilgi: cevap soru görünmeden de anlaşılır, tartışmalı hüküm girmez.
+- Havuz boyu TEK kalır: "Sırayla"da bilgi yalnız tek sıralara düşer, çift boylu havuzun yarısı hiç görünmezdi. Ayet "Sırayla"da `sira / 2` ile seçilir (aynı neden). Nöbetçi: `gununBilgisi.test.ts`.
+- Kilit ekranı CEVABI yazar (dokunulamaz); widget ve ana sayfa SORUYU yazar, dokununca sayfa cevapla açılır (`namazakisi://gunun-ayeti?cevap=1`).
+- "İkisi": yer yetmezse bilgi düşer, ayet ve künyesi asla. Duvar kâğıdında bilgi yalnız ilk aşamanın ilk iki boyunda denenir (ayet bilgi için küçülmez); widget'ta önce soruyla sığan düzen (Arapça düşebilir), yoksa yalnız ayet; şerit, kilit widget'ı ve anlar bilgi taşımaz.
+- Ana sayfa satırı `components/home/BilgiSatiri`: `suankiSira` ile yalnız sırayı hesaplar, ayet havuzunu açmaz (açılışta ucuz). Sade görünümde ve masaüstü bandında yok.
+
 ### Yük şeması (v1) — Android `WidgetVeri.gununAyetiKaydet(json)`, iOS `ExpoSiriKisayollari.gununAyetiKaydet(json)`
 ```json
 {
@@ -145,6 +153,7 @@ Seçim `src/core/icerik/gununAyeti.ts` (`gununAyetiPlani`). Native yüzeyler aye
 ```
 - Metinler JS'te etkin dilde çözülür; native ek çeviri taşımaz (dil değişince JS yükü yeniden yazar).
 - `meal` null olabilir (meali olmayan dil): yalnız Arapça çizilir.
+- Bilgi kaydı: `soru` dolu, `ar` boş dize, `meal` cevap, `kisaKunye` kaynak. "İkisi": ayet kaydına `ek: { soru, cumle, kunye }`. `metin.bilgiEtiketi` ve `metin.bilgiIpucu` widget'ın başlığı ve "Cevabı görün" yazısıdır. Alanlar yalnız EKLENİR; Arapçayı `ar` boşken çizme (`duvardaArapca`, `adaylar(arapcaVar = false)`).
 - `duvar.yer`: `kilit` | `ana` | `ikisi`; `zemin` ve kişiselleştirme alanları, `sahneler` ve plan kaydının `vakitler`'i: aşağıda > Duvar kâğıdı kişiselleştirme. iOS widget'ı `duvar`'ı okumaz; Kısayollar görseli okur (aşağıda > iOS).
 - Widget'a dokunma uygulamada "Günün ayeti" sayfasını açar: derin bağlantı `namazakisi://gunun-ayeti` (Ayarlar yığını, altında `AyarlarAna`; nöbetçi `derinBaglantilar.test.ts`).
 

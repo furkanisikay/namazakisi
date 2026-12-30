@@ -28,6 +28,15 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     iosNot:
       'វិដជិតប្ដូរដោយខ្លួនឯង។ ដើម្បីឲ្យផ្ទាំងរូបភាពប្ដូរក្នុងពេលថ្ងៃដែរ អ្នកអាចបន្ថែមស្វ័យប្រវត្តិកម្មផ្សេងទៀតក្នុង Shortcuts តាមម៉ោងដែលអ្នកចង់បាន។',
   },
+  bilgi: {
+    baslik: 'តើអ្នកដឹងទេ?',
+    neDemek: '«{soz}» មានន័យដូចម្ដេច?',
+    cevap: 'មើលចម្លើយ',
+    ayet: 'អាយ៉ាត់',
+    bilgi: 'ចំណេះដឹង',
+    ikisi: 'ទាំងពីរ',
+    sirayla: 'ឆ្លាស់គ្នា',
+  },
   ayar: {
     widgetEkleyin: 'បន្ថែមធាតុក្រាហ្វិកទៅអេក្រង់ដើម',
     widgetEkleyinAciklama: 'ចុចឲ្យយូរលើកន្លែងទំនេរនៃអេក្រង់ដើម, ធាតុក្រាហ្វិក, Namaz Akışı, អាយ៉ាត់ប្រចាំថ្ងៃ',
@@ -114,7 +123,7 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     birKezKurulur: 'បើក Shortcuts',
     digerleri: 'ធាតុក្រាហ្វិក · ទីកន្លែង',
     widgetGorunur: 'អាយ៉ាត់ប្រចាំថ្ងៃ',
-    siklikBaslik: 'អាយ៉ាត់ប្ដូរញឹកញាប់ប៉ុនណា',
+    siklikBaslik: 'ប្ដូរញឹកញាប់ប៉ុនណា',
     saatBasi: '1 ម៉ោង',
     arayla: '{sure}',
     siradaki: 'បន្ទាប់: {an}',

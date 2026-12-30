@@ -28,6 +28,15 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     iosNot:
       'Το widget αλλάζει μόνο του. Για να αλλάζει και η ταπετσαρία μέσα στη μέρα, μπορείτε να προσθέσετε κι άλλους αυτοματισμούς στις Συντομεύσεις για τις ώρες που θέλετε.',
   },
+  bilgi: {
+    baslik: 'Το γνωρίζατε;',
+    neDemek: 'Τι σημαίνει «{soz}»;',
+    cevap: 'Δείτε την απάντηση',
+    ayet: 'Εδάφιο',
+    bilgi: 'Γνώση',
+    ikisi: 'Και τα δύο',
+    sirayla: 'Εναλλάξ',
+  },
   ayar: {
     widgetEkleyin: 'Προσθήκη widget στην αρχική οθόνη',
     widgetEkleyinAciklama: 'Πατήστε παρατεταμένα ένα κενό σημείο της αρχικής οθόνης, Widget, Namaz Akışı, Εδάφιο της ημέρας',
@@ -114,7 +123,7 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     birKezKurulur: 'Ρυθμίζεται μόνο μία φορά',
     digerleri: 'Widget και άλλα',
     widgetGorunur: 'Εμφανίζεται χωρίς να ανοίξει η εφαρμογή',
-    siklikBaslik: 'Πόσο συχνά αλλάζει το εδάφιο',
+    siklikBaslik: 'Πόσο συχνά αλλάζει',
     saatBasi: 'Κάθε ώρα',
     arayla: 'Κάθε {sure}',
     siradaki: 'Επόμενο: {an}',

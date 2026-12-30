@@ -27,6 +27,15 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     iosNot:
       'Le widget change tout seul. Pour que le fond d’écran change aussi au fil de la journée, vous pouvez ajouter d’autres automatisations dans Raccourcis aux heures de votre choix.',
   },
+  bilgi: {
+    baslik: 'Le saviez-vous ?',
+    neDemek: 'Que signifie « {soz} » ?',
+    cevap: 'Voir la réponse',
+    ayet: 'Verset',
+    bilgi: 'Savoir',
+    ikisi: 'Les deux',
+    sirayla: 'En alternance',
+  },
   ayar: {
     widgetEkleyin: 'Ajouter un widget à l’écran d’accueil',
     widgetEkleyinAciklama: 'Appui long sur un espace vide de l’écran d’accueil, Widgets, Namaz Akışı, Verset du jour',
@@ -114,7 +123,7 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     birKezKurulur: 'À configurer une seule fois',
     digerleri: 'Widget et plus',
     widgetGorunur: 'Visible sans ouvrir l’application',
-    siklikBaslik: 'Fréquence de changement du verset',
+    siklikBaslik: 'Fréquence de changement',
     saatBasi: 'Toutes les heures',
     arayla: 'Toutes les {sure}',
     siradaki: 'Suivant: {an}',

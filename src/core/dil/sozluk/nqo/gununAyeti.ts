@@ -28,6 +28,15 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     iosNot:
       'Widget ߦߋ߫ ߡߊߦߟߍ߬ߡߊ߬ ߊ߬ ߖߘߍ߬ߡߊ߬. ߛߴߊ߬ ߞߍ߫ ߞߐߜߐ ߝߣߊ߫ ߦߋ߫ ߡߊߦߟߍ߬ߡߊ߬ ߟߏ߲ ߞߏߣߐ߫߸ ߊߟߎ߫ ߓߍ߫ ߛߋ߫ ߞߊ߬ ߓߊ߯ߙߊ߫ ߖߘߍ߬ߞߊ߬ߞߍ ߜߘߏ߫ ߟߎ߬ ߝߙߊ߬ Shortcuts ߞߊ߲߬.',
   },
+  bilgi: {
+    baslik: 'ߌ ߕߘߍ߬ ߣߌ߲߬ ߟߐ߲߫ ߓߊ߬؟',
+    neDemek: '«{soz}» ߞߘߐ ߦߋ߫ ߡߎ߲߬ ߘߌ߫؟',
+    cevap: 'ߖߋ߬ߓߌ ߦߋ߫',
+    ayet: 'ߊߦߊ',
+    bilgi: 'ߟߐ߲ߠߌ߲',
+    ikisi: 'ߎ߯ ߝߌ߬ߟߊ',
+    sirayla: 'ߢߐ߲߮ ߞߐ߫',
+  },
   ayar: {
     widgetEkleyin: 'ߊߟߎ߫ ߦߋ߫ Widget ߟߊ߫ ߊߟߎ߫ ߟߊ߫ ߢߍ߫ ߝߟߐ ߞߊ߲',
     widgetEkleyinAciklama: 'ߊߟߎ߫ ߦߋ߫ ߦߙߐ߫ ߟߊ߲ߞߏߟߏ߲ ߘߌߜߌ ߞߊ߬ ߡߍ߲ ߢߍ߫ ߝߟߐ ߞߊ߲߸ Widgets߸ Namaz Akışı߸ ߓߌ߬ ߊߦߊ',
@@ -113,7 +122,7 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     birKezKurulur: 'Shortcuts ߘߊߦߟߍ߬',
     digerleri: 'Widget · ߦߙߐ߫',
     widgetGorunur: 'ߓߌ߬ ߊߦߊ',
-    siklikBaslik: 'ߊߦߊ ߦߋ߫ ߡߊߦߟߍ߬ߡߊ߬ ߛߌ߬ߢߊ߬ ߖߋ߬ߟߌ߬',
+    siklikBaslik: 'ߊ߬ ߦߋ߫ ߡߊߦߟߍ߬ߡߊ߬ ߛߌ߬ߢߊ߬ ߖߋ߬ߟߌ߬',
     saatBasi: '1 ߕߎ߬ߡߊ߬ߙߋ߲',
     arayla: '{sure}',
     siradaki: 'ߢߍߝߍ߬: {an}',

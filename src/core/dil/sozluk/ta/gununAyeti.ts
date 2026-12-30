@@ -28,6 +28,15 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     iosNot:
       'விட்ஜெட் தானாகவே மாறும். பகலில் வால்பேப்பரும் மாற, நீங்கள் விரும்பும் நேரங்களுக்கு Shortcuts-இல் கூடுதல் தானியக்கங்களைச் சேர்க்கலாம்.',
   },
+  bilgi: {
+    baslik: 'இது உங்களுக்குத் தெரியுமா?',
+    neDemek: '“{soz}” என்பதன் பொருள் என்ன?',
+    cevap: 'பதிலைக் காண்க',
+    ayet: 'வசனம்',
+    bilgi: 'தகவல்',
+    ikisi: 'இரண்டும்',
+    sirayla: 'மாறி மாறி',
+  },
   ayar: {
     widgetEkleyin: 'முகப்புத் திரையில் விட்ஜெட்டைச் சேர்க்கவும்',
     widgetEkleyinAciklama: 'முகப்புத் திரையில் காலியான இடத்தை நீண்ட நேரம் அழுத்தவும், விட்ஜெட்டுகள், Namaz Akışı, இன்றைய வசனம்',
@@ -114,7 +123,7 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     birKezKurulur: 'ஒருமுறை மட்டும் அமைத்தால் போதும்',
     digerleri: 'விட்ஜெட் மற்றும் பல',
     widgetGorunur: 'ஆப்பைத் திறக்காமலேயே தெரியும்',
-    siklikBaslik: 'வசனம் எவ்வளவு அடிக்கடி மாறும்',
+    siklikBaslik: 'எவ்வளவு அடிக்கடி மாறும்',
     saatBasi: 'ஒவ்வொரு மணி நேரமும்',
     arayla: '{sure}',
     siradaki: 'அடுத்து: {an}',

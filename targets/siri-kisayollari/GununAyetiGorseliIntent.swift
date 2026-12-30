@@ -291,6 +291,7 @@ private struct DuvarCizici {
         let parcalar: [Parca]
         let arapca: Bool
         let carpan: CGFloat
+        let ek: Bool
         var yukseklik: CGFloat { parcalar.reduce(0) { $0 + $1.ustBosluk + $1.yukseklik } }
     }
 
@@ -325,7 +326,7 @@ private struct DuvarCizici {
                 renkler = Renkler(tek: .white)
             }
         }
-        let blok = blokKur(arapca: olcu.arapca, carpan: olcu.carpan, renk: renkler)
+        let blok = blokKur(arapca: olcu.arapca, carpan: olcu.carpan, renk: renkler, ek: olcu.ek)
 
         let bicim = UIGraphicsImageRendererFormat()
         bicim.scale = olcek
@@ -441,9 +442,9 @@ private struct DuvarCizici {
     /// Mealin (yoksa Arapcanin) yonu: kunye, atif ve kucuk yildiz buna gore hizalanir.
     private var sagdanSola: Bool { DuvarTasarimi.sagdanSolaMi(kayit.meal ?? kayit.ar) }
 
-    /// (Arapca | yildiz susunde kucuk yildiz) + meal + kunye + atif; olculer 412 tasarim px × `s` ×
+    /// (Arapca | yildiz susunde kucuk yildiz) + meal + kunye + atif (+ `ek` ise bilgi ve kaynagi); olculer 412 tasarim px × `s` ×
     /// kullanici olcegi × kucultme `carpan`.
-    private func blokKur(arapca: Bool, carpan: CGFloat, renk: Renkler, durum: String? = nil) -> Blok {
+    private func blokKur(arapca: Bool, carpan: CGFloat, renk: Renkler, durum: String? = nil, ek: Bool = false) -> Blok {
         let c = DuvarCizim.self
         let o = s * CGFloat(ayar.yazi.olcek) * carpan
         var parcalar: [Parca] = []
@@ -479,14 +480,25 @@ private struct DuvarCizici {
         )
         parcalar.append(Parca(ustBosluk: CGFloat(arapca ? c.kunyeUstArapcali : c.kunyeUst) * o, yukseklik: kunye.1, tur: .metin(kunye.0)))
         let atifMetni = GununAyetiKarari.atifSatiri(kayit, metin: metin, arapcaGorunuyor: arapca)
-        if !atifMetni.isEmpty {
+        func atifEkle(_ yazi: String) {
+            guard !yazi.isEmpty else { return }
             // Atif zorunlu ve okunur: kullanici olcegi ×0,9'un altina indirmez; kucultme de ×0,9'da durur.
             let enAz = CGFloat(c.atifEnAzOlcek)
             let atifBoyu = CGFloat(c.atif) * s * max(enAz, CGFloat(ayar.yazi.olcek)) * max(enAz, carpan)
-            let atif = metinParcasi(atifMetni, yazitipi: UIFont.systemFont(ofSize: atifBoyu), renk: renk.atif, sagdanSola: sagdanSola)
+            let atif = metinParcasi(yazi, yazitipi: UIFont.systemFont(ofSize: atifBoyu), renk: renk.atif, sagdanSola: sagdanSola)
             parcalar.append(Parca(ustBosluk: CGFloat(c.atifUst) * o, yukseklik: atif.1, tur: .metin(atif.0)))
         }
-        return Blok(parcalar: parcalar, arapca: arapca, carpan: carpan)
+        atifEkle(atifMetni)
+        if ek, let bilgi = kayit.ek {
+            let boy = CGFloat(c.ek) * o
+            let tip = DuvarTasarimi.mealYazitipi(ayar.yazi.tip, meal: bilgi.cumle)
+            let m = metinParcasi(
+                bilgi.cumle, yazitipi: DuvarYazitipleri.meal(tip, boy), renk: renk.metin, sagdanSola: sagdanSola, satir: boy * CGFloat(c.mealSatir)
+            )
+            parcalar.append(Parca(ustBosluk: CGFloat(c.ekUst) * o, yukseklik: m.1, tur: .metin(m.0)))
+            atifEkle(bilgi.kunye)
+        }
+        return Blok(parcalar: parcalar, arapca: arapca, carpan: carpan, ek: ek)
     }
 
     /// Olculmus metin. `satir` verilirse her satir o MUTLAK yukseklikte (onizlemenin `lineHeight`'i):
@@ -530,8 +542,15 @@ private struct DuvarCizici {
         let bantlar = DuvarTasarimi.bantlar("ios", ekranAdi, saatAlani: ayar.saatAlani)
         let merkez = DuvarTasarimi.yaziMerkezi(ayar.yazi, ekran: ekranAdi)
         let asamalar = DuvarAnlari.asamalar(
-            arapca: ayar.arapca, mealVar: kayit.meal != nil, merkez: merkez, bantlar: bantlar, darBantlar: darBantlar
+            arapca: GununAyetiKarari.duvardaArapca(kayit, ayar: ayar), mealVar: kayit.meal != nil, merkez: merkez, bantlar: bantlar, darBantlar: darBantlar
         )
+        // "Ikisi": ayet bilgi icin kuculmez; bilgi yalniz ilk iki boyda denenir, sigmazsa duser (`DuvarOnizleme`).
+        if kayit.ek != nil, let a = asamalar.first {
+            for carpan in a.adimlar.prefix(2) {
+                let b = blokKur(arapca: a.arapca, carpan: CGFloat(carpan), renk: renk, durum: durum, ek: true)
+                if let y = DuvarTasarimi.yaziYerlesimi(a.merkez, Double(b.yukseklik / H), a.bantlar) { return (b, y.ust) }
+            }
+        }
         var son: Blok?
         for a in asamalar {
             for carpan in a.adimlar {

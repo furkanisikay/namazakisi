@@ -27,6 +27,15 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     iosNot:
       'Widget ekyuka yokka. Okukyusa n’ekifaananyi ky’emabega mu lunaku, osobola okwongera automation endala mu Shortcuts ku ssaawa z’oyagala.',
   },
+  bilgi: {
+    baslik: 'Kino obadde okimanyi?',
+    neDemek: '“{soz}” kitegeeza ki?',
+    cevap: 'Laba eky’okuddamu',
+    ayet: 'Aaya',
+    bilgi: 'Okumanya',
+    ikisi: 'Byombi',
+    sirayla: 'Mu mpalo',
+  },
   ayar: {
     widgetEkleyin: 'Gatta wijeti ku lupapula olukulu',
     widgetEkleyinAciklama: 'Nyiga okumala akaseera ku kifo ekyereere ku lupapula olukulu, Widgets, Namaz Akışı, Aaya y’olwaleero',
@@ -113,7 +122,7 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     birKezKurulur: 'Ggulawo Shortcuts',
     digerleri: 'Wijeti · Wa',
     widgetGorunur: 'Aaya y’olwaleero',
-    siklikBaslik: 'Aaya ekyuka emirundi emeka',
+    siklikBaslik: 'Kikyuka emirundi emeka',
     saatBasi: 'essaawa 1',
     arayla: '{sure}',
     siradaki: 'Ekiddako: {an}',

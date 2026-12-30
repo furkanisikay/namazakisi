@@ -28,6 +28,15 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     iosNot:
       'Vidcet öz-özünə dəyişir. Divar kağızının da gün ərzində dəyişməsi üçün Shortcuts tətbiqinə istədiyiniz saatlarda əlavə avtomatlaşdırmalar əlavə edə bilərsiniz.',
   },
+  bilgi: {
+    baslik: 'Bunu bilirdinizmi?',
+    neDemek: '“{soz}” nə deməkdir?',
+    cevap: 'Cavaba baxın',
+    ayet: 'Ayə',
+    bilgi: 'Bilgi',
+    ikisi: 'Hər ikisi',
+    sirayla: 'Növbə ilə',
+  },
   ayar: {
     widgetEkleyin: 'Ana ekrana vidcet əlavə edin',
     widgetEkleyinAciklama: 'Ana ekranda boş yerə uzun basın, Vidcetlər, Namaz Akışı, Günün ayəsi',
@@ -114,7 +123,7 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     birKezKurulur: 'Yalnız bir dəfə qurulur',
     digerleri: 'Vijet və daha çox',
     widgetGorunur: 'Tətbiqi açmadan görünür',
-    siklikBaslik: 'Ayə nə qədər tez-tez dəyişsin',
+    siklikBaslik: 'Nə gəlsin, nə vaxt gəlsin',
     saatBasi: 'Hər saat',
     arayla: 'Hər {sure}da bir',
     siradaki: 'İrəli: {an}',

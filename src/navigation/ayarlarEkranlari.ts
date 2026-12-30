@@ -86,6 +86,8 @@ export type AyarlarStackParamList = Record<AyarlarEkranAdi, OrtakAyarParametrele
   TelevizyonAyarlari: (OrtakAyarParametreleri & TvDerinParametreleri) | undefined;
   /** `namaz`: rehber sıradaki yerine bu namazla açılır. */
   NamazRehberi: (OrtakAyarParametreleri & { anaEkrandan?: boolean; namaz?: NamazId }) | undefined;
-  /** `ayetRef`: paylaşılacak ayet ("62:9"); yoksa şu anki ayet. */
-  AyetPaylas: (OrtakAyarParametreleri & { ayetRef?: string }) | undefined;
+  /** `bilgi`: seçim ne olursa olsun bilgiler okunur; `cevap`: sorunun cevabı açık gelir (widget dokunuşunda sorgudan "1"). */
+  GununAyeti: (OrtakAyarParametreleri & { anaEkrandan?: boolean; bilgi?: boolean; cevap?: boolean | string }) | undefined;
+  /** `ayetRef`: paylaşılacak ayet ("62:9"); yoksa şu anki ayet. `bilgi`: liste bilgilerden kurulur. */
+  AyetPaylas: (OrtakAyarParametreleri & { ayetRef?: string; bilgi?: boolean }) | undefined;
 };

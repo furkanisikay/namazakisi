@@ -28,6 +28,15 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     iosNot:
       'Ang widget mausab sa iyang kaugalingon. Aron mausab usab ang wallpaper sulod sa adlaw, makadugang kamo og laing automation sa Shortcuts sa mga oras nga inyong gusto.',
   },
+  bilgi: {
+    baslik: 'Nahibalo ba ka niini?',
+    neDemek: 'Unsa ang kahulogan sa “{soz}”?',
+    cevap: 'Tan-awa ang tubag',
+    ayet: 'Bersikulo',
+    bilgi: 'Kahibalo',
+    ikisi: 'Pareho',
+    sirayla: 'Puli-puli',
+  },
   ayar: {
     widgetEkleyin: 'Idugang ang widget sa inyong home screen',
     widgetEkleyinAciklama: 'Pindota og dugay ang bakanteng dapit sa home screen, Mga widget, Namaz Akışı, Bersikulo sa adlaw',
@@ -114,7 +123,7 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     birKezKurulur: 'I-set up kausa ra',
     digerleri: 'Widget ug uban pa',
     widgetGorunur: 'Makita bisan wala giablihan ang app',
-    siklikBaslik: 'Unsa ka subsob mausab ang bersikulo',
+    siklikBaslik: 'Unsa ka subsob mausab',
     saatBasi: 'Matag oras',
     arayla: '{sure}',
     siradaki: 'Sunod: {an}',

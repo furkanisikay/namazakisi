@@ -18,6 +18,8 @@ import WidgetKit
 
 enum GununAyetiSabitleri {
     static let acilis = URL(string: "namazakisi://gunun-ayeti")
+    /// Soru gorunduyse sayfa cevabiyla acilir.
+    static let cevapAcilisi = URL(string: "namazakisi://gunun-ayeti?cevap=1")
     /// Amiri Quran'in PostScript adi (dosya `AmiriQuran-Regular.ttf`).
     static let arapcaFont = "AmiriQuran-Regular"
 }
@@ -1222,7 +1224,8 @@ struct GununAyetiSaglayici: TimelineProvider {
         guard !liste.isEmpty else { return ([.bos(simdi)], false) }
         let girdiler = liste.map {
             AyetWidgetGirdisi(
-                date: VakitSaglayici.tarih($0.ms), metin: yuk.metin, kayit: $0.kayit, dil: yuk.dil
+                date: VakitSaglayici.tarih($0.ms), metin: GununAyetiKarari.widgetMetni($0.kayit, metin: yuk.metin),
+                kayit: GununAyetiKarari.widgetKaydi($0.kayit, metin: yuk.metin), dil: yuk.dil
             )
         }
         return (girdiler, liste.count > 1)
@@ -1248,7 +1251,7 @@ struct GununAyetiGorunumu: View {
     var body: some View {
         icerik
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-            .widgetURL(GununAyetiSabitleri.acilis)
+            .widgetURL(girdi.kayit?.soru != nil || girdi.kayit?.ek != nil ? GununAyetiSabitleri.cevapAcilisi : GununAyetiSabitleri.acilis)
             .widgetArkaplani(aile)
     }
 
@@ -1274,7 +1277,7 @@ enum AyetErisim {
     static func etiket(_ kayit: GununAyetiKaydi, metin: GununAyetiMetinleri) -> String {
         let govde = GununAyetiKarari.widgetGovdesi(kayit)
         let kunye = GununAyetiKarari.kunyeSatiri(kayit, metin: metin, arapcaVar: kayit.meal == nil)
-        return "\(govde) \(kunye)"
+        return [govde, kunye, kayit.ek?.soru].compactMap { $0 }.joined(separator: " ")
     }
 }
 
@@ -1336,6 +1339,19 @@ private struct KunyeSatiri: View {
     }
 }
 
+/// "Ikisi": ayetin altindaki bilginin sorusu; cevap dokununca acilir. Sigmazsa duser, ayet kalir.
+private struct EkSorusu: View {
+    let ek: BilgiEki?
+    var body: some View {
+        if let ek {
+            Text(WidgetMetin.rakam(ek.soru))
+                .font(YaziTipi.stil(.caption))
+                .foregroundStyle(WidgetSabitleri.yesil)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+    }
+}
+
 /// Son adim: ayet sigmiyor → kisa kunye + "Okumak için dokunun." (Android "dokunun" karti).
 private struct SigmiyorKarti: View {
     let kayit: GununAyetiKaydi
@@ -1347,10 +1363,13 @@ private struct SigmiyorKarti: View {
                 .font(YaziTipi.stil(.headline, tasarim: GununAyetiKarari.mealSerifMi(kayit.kisaKunye) ? .serif : .default))
                 .lineLimit(2)
                 .minimumScaleFactor(0.7)
-            Text(metin.sigmiyor)
-                .font(YaziTipi.stil(.caption))
-                .foregroundStyle(.secondary)
-                .minimumScaleFactor(0.6)
+            // Bilgide kunyenin yerinde zaten "Cevabi gorun" yazar.
+            if kayit.soru == nil {
+                Text(metin.sigmiyor)
+                    .font(YaziTipi.stil(.caption))
+                    .foregroundStyle(.secondary)
+                    .minimumScaleFactor(0.6)
+            }
         }
     }
 }
@@ -1366,11 +1385,8 @@ private struct AyetGorunumu: View {
     var body: some View {
         ViewThatFits(in: .vertical) {
             if let meal = kayit.meal {
-                VStack(alignment: .leading, spacing: 6) {
-                    AyetEtiketi(metin: metin.etiket)
-                    MealMetni(meal: meal, stil: buyuk ? .body : .subheadline)
-                    KunyeSatiri(metin: GununAyetiKarari.kunyeSatiri(kayit, metin: metin, arapcaVar: false))
-                }
+                if kayit.ek != nil { mealli(meal, ek: kayit.ek) }
+                mealli(meal, ek: nil)
                 if !buyuk {
                     // Kucukte etiket yer yerse: etiketsiz meal + kunye.
                     VStack(alignment: .leading, spacing: 4) {
@@ -1388,6 +1404,15 @@ private struct AyetGorunumu: View {
             SigmiyorKarti(kayit: kayit, metin: metin)
         }
     }
+
+    private func mealli(_ meal: String, ek: BilgiEki?) -> some View {
+        VStack(alignment: .leading, spacing: 6) {
+            AyetEtiketi(metin: metin.etiket)
+            MealMetni(meal: meal, stil: buyuk ? .body : .subheadline)
+            KunyeSatiri(metin: GununAyetiKarari.kunyeSatiri(kayit, metin: metin, arapcaVar: false))
+            EkSorusu(ek: ek)
+        }
+    }
 }
 
 // MARK: - Ana ekran buyuk: tarih + Arapca + meal + kunye
@@ -1399,25 +1424,27 @@ private struct BuyukAyetGorunumu: View {
 
     var body: some View {
         ViewThatFits(in: .vertical) {
-            // 1) Tam: Arapca + meal.
-            VStack(alignment: .leading, spacing: 10) {
-                baslik
-                ArapcaMetin(ar: kayit.ar, boyut: 24)
-                if let meal = kayit.meal {
-                    MealMetni(meal: meal, stil: .body)
-                }
-                KunyeSatiri(metin: GununAyetiKarari.kunyeSatiri(kayit, metin: metin, arapcaVar: true))
+            // "Ikisi": once soruyla birlikte sigan duzen, yoksa yalniz ayet.
+            if kayit.ek != nil {
+                duzen(arapca: true, ek: kayit.ek)
+                if kayit.meal != nil { duzen(arapca: false, ek: kayit.ek) }
             }
+            // 1) Tam: Arapca + meal (bilgide Arapca yok).
+            if !kayit.ar.isEmpty { duzen(arapca: true, ek: nil) }
             // 2) Arapca sigmiyor: yalniz meal (Android 4x2 kurali).
-            if let meal = kayit.meal {
-                VStack(alignment: .leading, spacing: 10) {
-                    baslik
-                    MealMetni(meal: meal, stil: .body)
-                    KunyeSatiri(metin: GununAyetiKarari.kunyeSatiri(kayit, metin: metin, arapcaVar: false))
-                }
-            }
+            if kayit.meal != nil { duzen(arapca: false, ek: nil) }
             // 3) Hicbiri sigmiyor: "dokunun" karti.
             SigmiyorKarti(kayit: kayit, metin: metin)
+        }
+    }
+
+    private func duzen(arapca: Bool, ek: BilgiEki?) -> some View {
+        VStack(alignment: .leading, spacing: 10) {
+            baslik
+            if arapca { ArapcaMetin(ar: kayit.ar, boyut: 24) }
+            if let meal = kayit.meal { MealMetni(meal: meal, stil: .body) }
+            KunyeSatiri(metin: GununAyetiKarari.kunyeSatiri(kayit, metin: metin, arapcaVar: arapca))
+            EkSorusu(ek: ek)
         }
     }
 

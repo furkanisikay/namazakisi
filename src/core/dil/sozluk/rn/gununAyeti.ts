@@ -28,6 +28,15 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     iosNot:
       'Widget irihindura ubwayo. Kugira n’ishusho y’inyuma ihinduke ku musi, murashobora kwongera ibindi bikorwa vyikora muri Shortcuts ku masaha mushaka.',
   },
+  bilgi: {
+    baslik: 'Mwari mubizi?',
+    neDemek: '“{soz}” bisobanura iki?',
+    cevap: 'Raba inyishu',
+    ayet: 'Umurongo',
+    bilgi: 'Ubumenyi',
+    ikisi: 'Vyompi',
+    sirayla: 'Gusubirizanya',
+  },
   ayar: {
     widgetEkleyin: 'Mushire widget ku rupapuro nyamukuru',
     widgetEkleyinAciklama: 'Mukande igihe kirekire ahantu hatarimwo ikintu ku rupapuro nyamukuru, Widgets, Namaz Akışı, Umurongo w’umusi',
@@ -114,7 +123,7 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     birKezKurulur: 'Mwugurure Shortcuts',
     digerleri: 'Widget · Aho',
     widgetGorunur: 'Umurongo w’umusi',
-    siklikBaslik: 'Incuro umurongo uhinduka',
+    siklikBaslik: 'Incuro bihinduka',
     saatBasi: 'isaha 1',
     arayla: '{sure}',
     siradaki: 'Ibikurikira: {an}',

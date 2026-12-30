@@ -28,6 +28,15 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     iosNot:
       'Widget bi xwe diguhere. Ji bo ku dîwarpîşk jî di nava rojê de biguhere, hûn dikarin di Shortcuts de ji bo demên ku hûn dixwazin otomasyonên din lê zêde bikin.',
   },
+  bilgi: {
+    baslik: 'We ev dizanî?',
+    neDemek: '“{soz}” tê çi wateyê?',
+    cevap: 'Bersivê bibînin',
+    ayet: 'Ayet',
+    bilgi: 'Zanîn',
+    ikisi: 'Herdu',
+    sirayla: 'Bi dorê',
+  },
   ayar: {
     widgetEkleyin: 'Wîdcetekê li dîmena xwe ya sereke zêde bikin',
     widgetEkleyinAciklama: 'Li ser cihekî vala yê dîmena sereke dirêj bitikînin, Wîdcet, Namaz Akışı, Ayeta rojê',
@@ -114,7 +123,7 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     birKezKurulur: 'Tenê carekê tê sazkirin',
     digerleri: 'Wîjet û zêdetir',
     widgetGorunur: 'Bêyî vekirina sepanê xuya dibe',
-    siklikBaslik: 'Ayet çiqas caran biguhere',
+    siklikBaslik: 'Çiqas caran biguhere',
     saatBasi: 'Her saet',
     arayla: 'Her {sure}an',
     siradaki: 'Pêş: {an}',

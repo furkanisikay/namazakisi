@@ -27,6 +27,15 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     iosNot:
       'Виџетот се менува сам. За да се менува и позадината во текот на денот, во Кратенки можете да додадете уште автоматизации за саканите времиња.',
   },
+  bilgi: {
+    baslik: 'Дали знаевте?',
+    neDemek: 'Што значи „{soz}“?',
+    cevap: 'Погледнете го одговорот',
+    ayet: 'Ајет',
+    bilgi: 'Знаење',
+    ikisi: 'Двете',
+    sirayla: 'Наизменично',
+  },
   ayar: {
     widgetEkleyin: 'Додајте виџет на почетниот екран',
     widgetEkleyinAciklama: 'Притиснете долго на празно место на почетниот екран, Виџети, Namaz Akışı, Ајет на денот',
@@ -113,7 +122,7 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     birKezKurulur: 'Се поставува само еднаш',
     digerleri: 'Виџет и повеќе',
     widgetGorunur: 'Видливо без отворање на апликацијата',
-    siklikBaslik: 'Колку често се менува ајетот',
+    siklikBaslik: 'Колку често се менува',
     saatBasi: 'Секој час',
     arayla: 'Секои {sure}',
     siradaki: 'Напред: {an}',

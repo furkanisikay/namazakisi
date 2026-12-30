@@ -11,7 +11,8 @@
  * Sıklık (sahip kararı 2026-12-28): ayet istenirse her vakitte ya da birkaç saatte bir değişir
  * (`AyetSikligi`); varsayılan günde birdir. Native bunu bilmez, plana gün içi kayıtlar girer.
  *
- * Yalnız ayet (sahip kararı: hadis eklenmez). Meal QuranEnc'ten, Arapça Tanzil'den birebir.
+ * İçerik (sahip kararı 2026-12-29): ayet, bilgi, ikisi ya da sırayla (`GunlukIcerik`); varsayılan
+ * ayettir. Bilgi `gununBilgisi.ts` havuzundandır; hadis eklenmez. Meal QuranEnc'ten, Arapça Tanzil'den birebir.
  */
 import { aktifDil, bicim, sozluk, yaziyaCevir } from '../dil/aktifDil';
 import type { DilKodu } from '../dil/diller';
@@ -20,6 +21,7 @@ import { AYET_MEAL_PAKETLERI, ayetTemelPaketi } from '../data/ayetPaketi';
 import { paketiAc } from '../dil/paketAc';
 import { sureAdiTr } from '../data/sureAdlari';
 import type { DuvarAni } from './duvarAnlari';
+import { bilgiHavuzu, type GununBilgisi } from './gununBilgisi';
 
 /** Verilen takvim gününün imsakı; kaynak yoksa `null` (yapısal: `ImsakSaglayici`). */
 export type ImsakKaynagi = (tarih: Date) => Date | null;
@@ -115,9 +117,13 @@ export function gununAyetiKaydi(namazGunu: string, dil: DilKodu = aktifDil()): G
   return siradakiKayit(gunNumarasi(namazGunu), dil);
 }
 
-/** Havuzda `sira`ncı değişimin ayeti: bir tur bitmeden hiçbir ayet yinelenmez. */
-function siradakiKayit(sira: number, dil: DilKodu): GununAyetiKaydi {
-  const havuz = dilHavuzu(dil);
+const siradakiKayit = (sira: number, dil: DilKodu): GununAyetiKaydi => siradan(dilHavuzu(dil), sira);
+
+/** Değişimin sırasındaki bilgi; ana sayfa satırı her seçimde bunu gösterir. */
+export const siradakiBilgi = (sira: number, dil: DilKodu = aktifDil()): GununBilgisi => siradan(bilgiHavuzu(dil), sira);
+
+/** Havuzda `sira`ncı değişimin kaydı: bir tur bitmeden hiçbiri yinelenmez. */
+function siradan<T>(havuz: readonly T[], sira: number): T {
   const n = havuz.length;
   let adim = ADIM;
   while (ebob(adim, n) !== 1) adim++;
@@ -139,6 +145,37 @@ export interface GununAyetiGorunumu {
   tamKunye: string;
   /** Künyedeki QuranEnc sürümü ("1.0.4"); çizimde yerel rakama çevrilmez. Meal yoksa `null`. */
   mealSurumu: string | null;
+  /** Doluysa bu bir bilgidir: `ar` boş, `meal` cevap, künye kaynaktır. */
+  soru?: string;
+  /** "İkisi": ayetin altındaki bilgi. Yer kalmazsa o düşer, ayet kalır. */
+  ek?: { soru: string; cumle: string; kunye: string };
+}
+
+/** Ne gösterilsin? */
+export type GunlukIcerik = 'ayet' | 'bilgi' | 'ikisi' | 'sirayla';
+export const GUNLUK_ICERIKLER: readonly GunlukIcerik[] = ['ayet', 'bilgi', 'ikisi', 'sirayla'];
+export const gunlukIcerikNormalize = (ham: unknown): GunlukIcerik =>
+  GUNLUK_ICERIKLER.includes(ham as GunlukIcerik) ? (ham as GunlukIcerik) : 'ayet';
+
+export const bilgiGorunumu = (b: GununBilgisi): GununAyetiGorunumu => ({
+  ref: `bilgi:${b.id}`,
+  ar: '',
+  meal: b.cevap,
+  kisaKunye: b.kunye,
+  mealKaynagi: b.kaynak,
+  tamKunye: b.kaynak ? `${b.kunye} · ${b.kaynak}` : b.kunye,
+  mealSurumu: null,
+  soru: b.soru,
+});
+
+/** Dilimde gösterilen: ayet, bilgi ya da ikisi. */
+export function dilimGorunumu(d: AyetDilimi, icerik: GunlukIcerik, dil: DilKodu = aktifDil()): GununAyetiGorunumu {
+  if (icerik === 'bilgi' || (icerik === 'sirayla' && d.sira % 2 !== 0)) return bilgiGorunumu(siradakiBilgi(d.sira, dil));
+  // Sırayla'da ayete yalnız çift sıralar düşer: yarıya bölünür ki havuzun tamamı dolaşılsın.
+  const g = gununAyetiGorunumu(icerik === 'sirayla' ? siradakiKayit(d.sira / 2, dil) : d.kayit, dil);
+  if (icerik !== 'ikisi') return g;
+  const { soru, cumle, kunye, kaynak } = siradakiBilgi(d.sira, dil);
+  return { ...g, ek: { soru, cumle, kunye: kaynak ?? kunye } };
 }
 
 export function gununAyetiGorunumu(kayit: GununAyetiKaydi, dil: DilKodu = aktifDil()): GununAyetiGorunumu {
@@ -216,6 +253,8 @@ export interface AyetDilimi {
   gun: string;
   /** Ayetin gösterilmeye başladığı an, epoch ms. */
   baslangicMs: number;
+  /** Kaçıncı değişim; aynı sıradaki dilimler aynı içeriği gösterir. */
+  sira: number;
   kayit: GununAyetiKaydi;
   /** Dilim bir vakitle başlıyorsa vaktin sırası (0 imsak, 1 öğle … 4 yatsı); saat başıyla başlıyorsa yok. */
   vakit?: number;
@@ -228,13 +267,16 @@ const gunEkle = (gun: Date, n: number): Date => new Date(gun.getFullYear(), gun.
  * DEĞİŞTİRMEZ (saat başı değiştirir), yalnız kaydın gününü ve vakitlerini yeniler: vakte uyan gök
  * kaydın kendi gününün vakitleriyle çizilir. Vakitler bilinmiyorsa gün tek dilimdir.
  */
-export function gununDilimleri(
-  gun: Date,
-  imsak: ImsakKaynagi,
-  siklik: AyetSikligi,
-  vakitler: VakitBaslangiciKaynagi,
-  dil: DilKodu
-): AyetDilimi[] {
+export const gununDilimleri = (gun: Date, imsak: ImsakKaynagi, siklik: AyetSikligi, vakitler: VakitBaslangiciKaynagi, dil: DilKodu): AyetDilimi[] =>
+  gununSiralari(gun, imsak, siklik, vakitler).map((d) => ({ ...d, kayit: siradakiKayit(d.sira, dil) }));
+
+/** Şu anki değişimin sırası; ayet havuzunu açmaz (ana sayfa açılışında ucuz). */
+export function suankiSira(simdi: Date, imsak: ImsakKaynagi, siklik: AyetSikligi, vakitler: VakitBaslangiciKaynagi): number {
+  const siralar = gununSiralari(aktifNamazGunu(simdi, imsak), imsak, siklik, vakitler);
+  return (siralar.filter((d) => d.baslangicMs <= simdi.getTime()).pop() ?? siralar[0]).sira;
+}
+
+function gununSiralari(gun: Date, imsak: ImsakKaynagi, siklik: AyetSikligi, vakitler: VakitBaslangiciKaynagi): Omit<AyetDilimi, 'kayit'>[] {
   const gunMetni = isoGun(gun);
   const bas = gunBaslangici(gun, imsak).getTime();
   if (typeof siklik === 'number') {
@@ -248,17 +290,18 @@ export function gununDilimleri(
     return anlar.map((ms) => {
       const t = new Date(ms);
       const sira = gunNumarasi(isoGun(t)) * (24 / siklik) + Math.floor(t.getHours() / siklik);
-      return { gun: gunMetni, baslangicMs: ms, kayit: siradakiKayit(sira, dil) };
+      return { gun: gunMetni, baslangicMs: ms, sira };
     });
   }
   const v = siklik === 'vakit' ? vakitler(gun) : null;
-  if (!v) return [{ gun: gunMetni, baslangicMs: bas, kayit: gununAyetiKaydi(gunMetni, dil), vakit: 0 }];
-  const dilimler: AyetDilimi[] = [];
+  if (!v) return [{ gun: gunMetni, baslangicMs: bas, sira: gunNumarasi(gunMetni), vakit: 0 }];
+  const dilimler: Omit<AyetDilimi, 'kayit'>[] = [];
   v.forEach((t, i) => {
     const ms = i === 0 ? bas : t.getTime();
     // Uç enlemde hesaplanamayan ya da sırası bozulan vakit atlanır.
     if (i > 0 && !(ms > dilimler[dilimler.length - 1].baslangicMs)) return;
-    dilimler.push({ gun: gunMetni, baslangicMs: ms, kayit: siradakiKayit(gunNumarasi(gunMetni) * v.length + i, dil), vakit: i });
+    const sira = gunNumarasi(gunMetni) * v.length + i;
+    dilimler.push({ gun: gunMetni, baslangicMs: ms, sira, vakit: i });
   });
   return dilimler;
 }
@@ -279,7 +322,7 @@ export function sonDilimler(
     for (const d of dilimler.reverse()) {
       const son = sonuc[sonuc.length - 1];
       // İmsakta süren ayet tek satırdır; şu anki dilim kendi gününü korur, eskiler ilk göründüğü anı.
-      if (son && son.kayit.ref === d.kayit.ref) {
+      if (son && son.sira === d.sira) {
         if (sonuc.length > 1) sonuc[sonuc.length - 1] = d;
       } else sonuc.push(d);
     }
@@ -300,7 +343,7 @@ export function siradakiDilim(
   const gun = aktifNamazGunu(simdi, imsak);
   for (let n = 0; n < 3; n++) {
     const d = gununDilimleri(gunEkle(gun, n), imsak, siklik, vakitler, dil).find(
-      (x) => x.baslangicMs > simdi.getTime() && x.kayit.ref !== suanki.kayit.ref
+      (x) => x.baslangicMs > simdi.getTime() && x.sira !== suanki.sira
     );
     if (d) return d;
   }
@@ -325,10 +368,11 @@ export function gununAyetiPlani(
   gunSayisi = 14,
   dil: DilKodu = aktifDil(),
   siklik: AyetSikligi = 'gun',
-  vakitler: VakitBaslangiciKaynagi = () => null
+  vakitler: VakitBaslangiciKaynagi = () => null,
+  icerik: GunlukIcerik = 'ayet'
 ): GununAyetiPlanKaydi[] {
   const ilk = aktifNamazGunu(simdi, imsak);
   return Array.from({ length: gunSayisi }, (_, i) => gununDilimleri(gunEkle(ilk, i), imsak, siklik, vakitler, dil))
     .flat()
-    .map(({ gun, baslangicMs, kayit }) => ({ gun, baslangicMs, ...gununAyetiGorunumu(kayit, dil) }));
+    .map((d) => ({ gun: d.gun, baslangicMs: d.baslangicMs, ...dilimGorunumu(d, icerik, dil) }));
 }

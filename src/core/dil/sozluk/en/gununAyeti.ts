@@ -27,6 +27,15 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     iosNot:
       'The widget changes by itself. To change the wallpaper during the day too, you can add more automations in Shortcuts for the times you want.',
   },
+  bilgi: {
+    baslik: 'Did you know?',
+    neDemek: 'What does “{soz}” mean?',
+    cevap: 'See the answer',
+    ayet: 'Verse',
+    bilgi: 'Fact',
+    ikisi: 'Both',
+    sirayla: 'Take turns',
+  },
   ayar: {
     widgetEkleyin: 'Add a widget to your home screen',
     widgetEkleyinAciklama: 'Long-press an empty spot on your home screen, Widgets, Namaz Akışı, Verse of the day',
@@ -113,10 +122,10 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     birKezKurulur: 'You set it up once with Shortcuts',
     digerleri: 'Widget and more',
     widgetGorunur: 'See the verse without opening the app',
-    siklikBaslik: 'When a new verse comes',
+    siklikBaslik: 'What comes and when',
     saatBasi: 'Every hour',
     arayla: 'Every {sure}',
-    siradaki: 'Next verse: {an}',
+    siradaki: 'Next: {an}',
     seyrek: 'Less often',
     sik: 'More often',
     paylasBaslik: 'Share the verse',

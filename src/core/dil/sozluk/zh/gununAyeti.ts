@@ -27,6 +27,15 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     iosNot:
       '小组件会自动更换。如果希望壁纸在一天中也随之更换，可以在快捷指令中按您想要的时间添加更多自动化。',
   },
+  bilgi: {
+    baslik: '您知道吗？',
+    neDemek: '“{soz}”是什么意思？',
+    cevap: '查看答案',
+    ayet: '经文',
+    bilgi: '知识',
+    ikisi: '两者',
+    sirayla: '轮流',
+  },
   ayar: {
     widgetEkleyin: '在主屏幕上添加小组件',
     widgetEkleyinAciklama: '长按主屏幕空白处，小组件，Namaz Akışı，每日经文',
@@ -112,7 +121,7 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     birKezKurulur: '只需设置一次',
     digerleri: '小组件及其他',
     widgetGorunur: '无需打开应用即可看到',
-    siklikBaslik: '经文更换频率',
+    siklikBaslik: '更换频率',
     saatBasi: '每小时',
     arayla: '每{sure}',
     siradaki: '下一步: {an}',

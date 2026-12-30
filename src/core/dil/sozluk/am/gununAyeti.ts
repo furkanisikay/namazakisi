@@ -27,6 +27,15 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     iosNot:
       'ዊጄቱ በራሱ ይቀየራል። የግድግዳ ወረቀቱም በቀኑ ውስጥ እንዲቀየር በአቋራጮች ውስጥ በሚፈልጓቸው ሰዓታት ተጨማሪ ራስ-ሰር ተግባሮችን ማከል ይችላሉ።',
   },
+  bilgi: {
+    baslik: 'ይህን ያውቁ ነበር?',
+    neDemek: '“{soz}” ምን ማለት ነው?',
+    cevap: 'መልሱን ይመልከቱ',
+    ayet: 'አንቀጽ',
+    bilgi: 'ዕውቀት',
+    ikisi: 'ሁለቱም',
+    sirayla: 'በየተራ',
+  },
   ayar: {
     widgetEkleyin: 'ወደ መነሻ ገጽዎ ዊጀት ያክሉ',
     widgetEkleyinAciklama: 'በመነሻ ገጽዎ ባዶ ቦታ ላይ ረጅም ይጫኑ፣ ዊጀቶች፣ Namaz Akışı፣ የዕለቱ አንቀጽ',
@@ -112,7 +121,7 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     birKezKurulur: 'አቋራጮችን ክፈት',
     digerleri: 'ዊጀት · የት',
     widgetGorunur: 'የዕለቱ አንቀጽ',
-    siklikBaslik: 'አንቀጹ በየስንት ጊዜው ይቀየር',
+    siklikBaslik: 'በየስንት ጊዜው ይቀየር',
     saatBasi: '1 ሰዓት',
     arayla: '{sure}',
     siradaki: 'ቀጣይ: {an}',

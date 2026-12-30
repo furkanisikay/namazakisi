@@ -28,6 +28,15 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     iosNot:
       'Su widget na pembalu-balui sa kandin. Amay ka kiugan nu a mailay bun su wallpaper sa ngaludan na gay, makadtalu kanu a manga automation sa Shortcuts kanu manga uras a kiugan nu.',
   },
+  bilgi: {
+    baslik: 'Katawan nengka i?',
+    neDemek: 'Ngin i ma’na nu “{soz}”?',
+    cevap: 'Ilay su sawal',
+    ayet: 'Ayat',
+    bilgi: 'Katawan',
+    ikisi: 'Dua silan',
+    sirayla: 'Sambi-sambi',
+  },
   ayar: {
     widgetEkleyin: 'Isama su widget sa home screen nu',
     widgetEkleyinAciklama: 'I-long press su da isi a lugar sa home screen nu, Widgets, Namaz Akışı, Ayat nu gay',
@@ -114,7 +123,7 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     birKezKurulur: 'Bukatan su Shortcuts',
     digerleri: 'Widget · Endaw',
     widgetGorunur: 'Ayat nu gay',
-    siklikBaslik: 'Kapila mailay su ayat',
+    siklikBaslik: 'Kapila mailay',
     saatBasi: '1 oras',
     arayla: '{sure}',
     siradaki: 'Tundug: {an}',

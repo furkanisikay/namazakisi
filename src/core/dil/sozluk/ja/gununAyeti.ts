@@ -28,6 +28,15 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     iosNot:
       'ウィジェットは自動で変わります。壁紙も一日の中で変えたい場合は、ショートカットにお好みの時刻のオートメーションを追加できます。',
   },
+  bilgi: {
+    baslik: 'ご存じでしたか？',
+    neDemek: '「{soz}」の意味は？',
+    cevap: '答えを見る',
+    ayet: 'アーヤ',
+    bilgi: '豆知識',
+    ikisi: '両方',
+    sirayla: '交互',
+  },
   ayar: {
     widgetEkleyin: 'ホーム画面にウィジェットを追加',
     widgetEkleyinAciklama: 'ホーム画面の空いている所を長押し、ウィジェット、Namaz Akışı、今日のアーヤ',
@@ -113,7 +122,7 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     birKezKurulur: '設定は一度だけ',
     digerleri: 'ウィジェットなど',
     widgetGorunur: 'アプリを開かなくても表示',
-    siklikBaslik: 'アーヤが変わる頻度',
+    siklikBaslik: '変わる頻度',
     saatBasi: '1時間ごと',
     arayla: '{sure}ごと',
     siradaki: '次へ: {an}',

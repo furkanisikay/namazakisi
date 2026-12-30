@@ -32,6 +32,15 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     iosNot:
       'ویجێتەکە خۆی دەگۆڕێت. بۆ ئەوەی وێنەی پاشبنەماش لە ماوەی ڕۆژدا بگۆڕێت، دەتوانن لە Shortcuts خۆکارکردنی زیاتر بۆ ئەو کاتانەی دەتانەوێت زیاد بکەن.',
   },
+  bilgi: {
+    baslik: 'ئایا ئەمەت دەزانی؟',
+    neDemek: '«{soz}» واتای چییە؟',
+    cevap: 'بینینی وەڵام',
+    ayet: 'ئایەت',
+    bilgi: 'زانیاری',
+    ikisi: 'ھەردووکیان',
+    sirayla: 'بە نۆرە',
+  },
   ayar: {
     widgetEkleyin: 'ویجێتێک بخەنە سەر شاشەی سەرەکی',
     widgetEkleyinAciklama: 'پەنجە لەسەر شوێنێکی بەتاڵی شاشەی سەرەکی ڕابگرن، ویجێتەکان، Namaz Akışı، ئایەتی ڕۆژ',
@@ -118,7 +127,7 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     birKezKurulur: 'تەنھا یەک جار ڕێکی دەخەیت',
     digerleri: 'وێجێت و زیاتر',
     widgetGorunur: 'بینراوە بەبێ کردنەوەی ئەپەکە',
-    siklikBaslik: 'ئایەت چەند جار بگۆڕێت',
+    siklikBaslik: 'چەند جار بگۆڕێت',
     saatBasi: 'ھەموو کاتژمێرێک',
     arayla: 'ھەر {sure}',
     siradaki: 'دواتر: {an}',

@@ -127,7 +127,7 @@ object DuvarKagidiCizici {
 
             // 5) Perde ve yazı.
             perde?.let { (p, o) -> perdeCiz(tuval, kutu, p, o, w) }
-            val blok = blokKur(context, yuk, kayit, renk, duzen.arapca, s, icGenislik, duzen.carpan)
+            val blok = blokKur(context, yuk, kayit, renk, duzen.arapca, s, icGenislik, duzen.carpan, ek = duzen.ek)
             blok.ciz(tuval, x, duzen.ustPx, icGenislik)
             return bmp
         } finally {
@@ -204,7 +204,7 @@ object DuvarKagidiCizici {
 
     // --- Yerleşim ------------------------------------------------------------------------------
 
-    private class Duzen(val blok: Blok, val arapca: Boolean, val carpan: Float, val ustPx: Float)
+    private class Duzen(val blok: Blok, val arapca: Boolean, val carpan: Float, val ustPx: Float, val ek: Boolean = false)
 
     private fun duzenBul(
         context: Context,
@@ -226,6 +226,16 @@ object DuvarKagidiCizici {
         // İlk sığan aşama kazanır (`DuvarAnlari.asamalar`): seçili Arapçayla sığana kadar küçült, sonra
         // Arapçasız baştan. Hiçbiri sığmazsa son denenen (en küçük) blok en geniş bandın üstüne yaslanır.
         val asamalar = DuvarAnlari.asamalar(GununAyetiKurallari.duvardaArapca(kayit, yuk.duvar), kayit.meal != null, merkez, bantlar, darBantlar)
+        // "İkisi": ayet bilgi için küçülmez; bilgi yalnız ilk iki boyda denenir, sığmazsa düşer (`DuvarOnizleme`).
+        if (kayit.ek != null) {
+            val a = asamalar.first()
+            for (adim in a.adimlar.take(2)) {
+                val carpan = adim.toFloat()
+                val b = blokKur(context, yuk, kayit, renk, a.arapca, s, icGenislik, carpan, durum, ek = true)
+                val yer = DuvarTasarimi.yaziYerlesimi(a.merkez, b.yukseklik.toDouble() / h, a.bantlar) ?: continue
+                return Duzen(b, a.arapca, carpan, (yer.ust * h).toFloat(), ek = true)
+            }
+        }
         lateinit var son: Duzen
         for (a in asamalar) {
             for (adim in a.adimlar) {
@@ -277,7 +287,7 @@ object DuvarKagidiCizici {
     }
 
     /**
-     * (Arapça | yıldız süsünde küçük yıldız) + meal + künye + atıf. Ölçüler `DuvarCizim` (412 tasarım
+     * (Arapça | yıldız süsünde küçük yıldız) + meal + künye + atıf (+ [ek] ise bilgi ve kaynağı). Ölçüler `DuvarCizim` (412 tasarım
      * px) × [s] × kullanıcı ölçeği × küçültme [carpan]; boşluklar önizlemedeki gibi.
      */
     private fun blokKur(
@@ -290,6 +300,7 @@ object DuvarKagidiCizici {
         genislik: Int,
         carpan: Float,
         durum: String? = null,
+        ek: Boolean = false,
     ): Blok {
         val yazi = yuk.duvar.yazi
         val o = s * yazi.olcek.toFloat() * carpan
@@ -357,8 +368,21 @@ object DuvarKagidiCizici {
         val atifMetni = GununAyetiKurallari.atifSatiri(kayit, yuk.metin, arapca)
         val enAz = DuvarCizim.ATIF_EN_AZ_OLCEK.toFloat()
         val atifBoyu = DuvarCizim.ATIF.toFloat() * s * maxOf(enAz, yazi.olcek.toFloat()) * maxOf(enAz, carpan)
-        val atif = yerlesim(atifMetni, boya(Typeface.create("sans-serif", Typeface.NORMAL), atifBoyu, renk.atif), genislik, satirHizasi(atifMetni))
-        parcalar += Parca(DuvarCizim.ATIF_UST.toFloat() * o, atif.yukseklik) { t, x, y, _ -> atif.ciz(t, x, y) }
+        fun atifEkle(metin: String) {
+            if (metin.isEmpty()) return
+            val atif = yerlesim(metin, boya(Typeface.create("sans-serif", Typeface.NORMAL), atifBoyu, renk.atif), genislik, satirHizasi(metin))
+            parcalar += Parca(DuvarCizim.ATIF_UST.toFloat() * o, atif.yukseklik) { t, x, y, _ -> atif.ciz(t, x, y) }
+        }
+        atifEkle(atifMetni)
+        val bilgi = kayit.ek
+        if (ek && bilgi != null) {
+            val cumle = bilgi.cumle.rakamla(sifir)
+            val boyut = DuvarCizim.EK.toFloat() * o
+            val yazitipi = AyetYazitipleri.duvarMeali(context, cumle, yazi.tip)
+            val m = yerlesim(cumle, boya(yazitipi, boyut, renk.metin), genislik, satirHizasi(cumle), satir = boyut * DuvarCizim.MEAL_SATIR.toFloat())
+            parcalar += Parca(DuvarCizim.EK_UST.toFloat() * o, m.yukseklik) { t, x, y, _ -> m.ciz(t, x, y) }
+            atifEkle(bilgi.kunye)
+        }
         return Blok(parcalar)
     }
 

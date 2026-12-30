@@ -28,6 +28,15 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     iosNot:
       'Widget no sesa ankasa. Sɛ mopɛ sɛ wallpaper no nso sesa da no mu a, mubetumi de automation foforo aka Shortcuts ho wɔ mmerɛ a mopɛ mu.',
   },
+  bilgi: {
+    baslik: 'Na wunim eyi?',
+    neDemek: '“{soz}” ase ne sɛn?',
+    cevap: 'Hwɛ mmuaeɛ no',
+    ayet: 'Aaya',
+    bilgi: 'Nimdeɛ',
+    ikisi: 'Mmienu no nyinaa',
+    sirayla: 'Ɛdi adane',
+  },
   ayar: {
     widgetEkleyin: 'Fa wijet ka wo skrin titire ho',
     widgetEkleyinAciklama: 'Mia baabi a hwee nni wɔ wo skrin titire so kyɛ, Widgets, Namaz Akışı, Ɛnnɛ Aaya',
@@ -113,7 +122,7 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     birKezKurulur: 'Bue Shortcuts',
     digerleri: 'Wijet · Baabi',
     widgetGorunur: 'Ɛnnɛ Aaya',
-    siklikBaslik: 'Mpɛn dodow a aaya no sesa',
+    siklikBaslik: 'Mpɛn dodow a ɛsesa',
     saatBasi: 'dɔnhwere 1',
     arayla: '{sure}',
     siradaki: 'Nea edi hɔ: {an}',
