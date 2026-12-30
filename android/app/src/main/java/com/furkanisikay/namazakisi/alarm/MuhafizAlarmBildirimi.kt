@@ -258,7 +258,7 @@ object MuhafizAlarmBildirimi {
     fun saatSarjdaGoster(context: Context, alarmMs: Long, kalanMs: Long) {
         val metin = context.dildeBaglam().getString(R.string.saat_sarjda_telefon_calar)
         val bildirim = NotificationCompat.Builder(context, mevcutKanal(context, "muhafiz"))
-            .setSmallIcon(R.drawable.notification_icon)
+            .setSmallIcon(R.drawable.ic_alarm_muhafiz)
             .setContentTitle(DateFormat.getTimeFormat(context).format(Date(alarmMs)))
             .setContentText(metin)
             .setStyle(NotificationCompat.BigTextStyle().bigText(metin))
