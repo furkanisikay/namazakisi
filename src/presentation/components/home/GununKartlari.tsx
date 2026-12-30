@@ -152,6 +152,7 @@ const TesrikKarti: React.FC<{ sira: number; one: boolean }> = ({ sira, one }) =>
                 </View>
             </View>
             <Text
+                key={renkler.metin}
                 testID="tesrik-arapca"
                 accessibilityLanguage="ar"
                 style={{ fontSize: 23, lineHeight: 44, overflow: 'visible', marginTop: 8, textAlign: 'center', writingDirection: 'rtl', color: renkler.metin }}

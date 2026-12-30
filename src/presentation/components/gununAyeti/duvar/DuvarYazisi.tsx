@@ -123,7 +123,9 @@ export const DuvarYazisi: React.FC<Props> = ({ ayet, ayar, genislik, renk, yaziT
       ) : null}
       {arapcaGorunur ? (
         // rakamKoru: Tanzil metni birebir; metin kapısı (rakam, Urduca yazı tipi) dokunmaz.
+        // key: Android'de güncellenen Text taşan kesrayı yeniden kesiyor; yeniden kurulur.
         <Text
+          key={`${renk.metin}|${s}|${yaziTipleri.arapca}`}
           rakamKoru
           style={{
             fontFamily: yaziTipleri.arapca,

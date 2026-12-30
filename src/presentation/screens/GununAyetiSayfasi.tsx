@@ -364,6 +364,7 @@ export const GununAyetiSayfasi: React.FC = () => {
                   perde={perde}
                   arapcaTipi={yaziTipleri.arapca}
                   mealTipi={yaziTipiAdi(ayar.yazi.tip, yaziTipleri)}
+                  kunyeGizli={panel === 'ayrinti'}
                   onSecde={() => navigation.navigate('NamazRehberi', { namaz: 'tilavet' })}
                   onBoy={setBlokY}
                 />
