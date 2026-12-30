@@ -213,7 +213,7 @@ function yetisSec(y) {
   const R = H.b.rekat, n = S.yetisme, son = n > R, tane = (ik, ad, r) => `<li class="${ik}">${cizgi(NIK[ik ? 'cemaat' : 'kisi'])}<span>${ad}<b>${doldur(M.rekatSayi, { n: r })}</b></span></li>`;
   const kutu = (nit, sinif, x, m) => `<button ${nit} class="${sinif}" aria-label="${doldur(M.rekat, { n: x })}"><i style="${poz('ruku', 'erkek')}"></i><span><b>${rakam(x)}</b><small>${m}</small></span></button>`;
   return `<p class="soru">${M.secim.kacinci}</p><div class="yol" role="group">${kutu('data-imam="1"', 'gecti', 1, M.secim.kacti)}${y.filter(x => x <= R).map(x => kutu(`data-yetis="${x}" aria-pressed="${x === n}"`, x < n ? 'gecti' : 'imamla', x, x < n ? M.secim.kacti : M.secim.uyan)).join('')}<button data-yetis="${R + 1}" aria-pressed="${son}" class="imamla otur"><i style="${poz('kade', 'erkek')}"></i><small>${M.secim.sonRuku}</small></button></div>`
-    + `<ul class="sonuc">${son ? '' : tane('dolu', M.secim.uyan, R - n + 1)}${tane('', M.secim.yalniz, Math.min(n - 1, R))}</ul><p class="ipnot">${cizgi(NIK.yanilma)}${M.secim.rukuNot}</p>`;
+    + (n ? `<ul class="sonuc">${son ? '' : tane('dolu', M.secim.uyan, R - n + 1)}${tane('', M.secim.yalniz, Math.min(n - 1, R))}</ul>` : '') + `<p class="ipnot">${cizgi(NIK.yanilma)}${M.secim.rukuNot}</p>`;
 }
 const duzey = d => d ? `<button class="duzey" data-duzey="${d}">${cizgi(NIK[d])}${M.ses[d]}</button>` : '';
 function adimYaz(a, g) {
