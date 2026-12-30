@@ -43,7 +43,7 @@ const REHBER_NAMAZLARI = ['tesbihat', 'tesrik', 'sehiv', 'tilavet', 'cuma', 'ter
 const REHBER_KONULARI = ['kilinis', 'yanilma'] as const;
 type RehberId = `rehber-${(typeof REHBER_NAMAZLARI)[number] | (typeof REHBER_KONULARI)[number]}`;
 
-type AramaId = keyof Sozluk['ayarlar']['arama'] | 'sayfa-namaz-rehberi' | 'bayram-tesrik' | RehberId;
+type AramaId = keyof Sozluk['ayarlar']['arama'] | 'sayfa-namaz-rehberi' | 'bayram-tesrik' | 'sayfa-hutbe' | RehberId;
 type GrupId = keyof Sozluk['ayarlar']['aramaGruplari'];
 
 interface KayitTanimi {
@@ -57,9 +57,10 @@ interface KayitTanimi {
 /** Sözlükte anahtar kelimeler virgülle ayrılmış tek dizedir. */
 const bol = (dize: string): string[] => dize.split(',').map((k) => k.trim()).filter(Boolean);
 
-/** Rehberin ve bayram/teşrik satırının başlığı kendi sözlüklerindedir. */
+/** Rehberin, hutbenin ve bayram/teşrik satırının başlığı kendi sözlüklerindedir. */
 function aramaMetni(s: Sozluk, id: AramaId): { baslik: string; kelimeler: string } {
   if (id === 'sayfa-namaz-rehberi') return s.rehber;
+  if (id === 'sayfa-hutbe') return { baslik: s.hutbe.baslik, kelimeler: 'diyanet' };
   if (id === 'bayram-tesrik') return { baslik: bayramTesrikBasligi(s), kelimeler: s.ozelGun.tesrik };
   if (!id.startsWith('rehber-')) return s.ayarlar.arama[id as keyof Sozluk['ayarlar']['arama']];
   const { namaz, not, secim, yanilma, tesbihatTur } = s.rehber.sayfa;
@@ -126,6 +127,7 @@ const TANIMLAR: KayitTanimi[] = [
   { id: 'vakitBildirimleri', sayfa: 'VakitGirinceAyarlari', grup: 'hatirlatmalar', capa: 'vakitBildirimleri' },
   { id: 'bayram-tesrik', sayfa: 'Hatirlatmalar', grup: 'hatirlatmalar' },
   { id: 'cumaHatirlatmasi', sayfa: 'CumaHatirlatmaAyarlari', grup: 'hatirlatmalar', capa: 'cumaHatirlatmasi' },
+  { id: 'sayfa-hutbe', sayfa: 'CumaHutbesi', grup: 'namaz' },
   { id: 'orucSahur', sayfa: 'OrucAyarlari', grup: 'hatirlatmalar', capa: 'orucSahur' },
   { id: 'yatisHatirlatmasi', sayfa: 'YatisHatirlatmaAyarlari', grup: 'hatirlatmalar', capa: 'yatisHatirlatmasi' },
   { id: 'camiyeGitHatirlatmasi', sayfa: 'CamiyeGitAyarlari', grup: 'hatirlatmalar', capa: 'camiyeGitHatirlatmasi' },

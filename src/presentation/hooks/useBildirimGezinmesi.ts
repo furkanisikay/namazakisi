@@ -1,5 +1,6 @@
 /**
- * Sahur bildirimindeki "Nasıl kılınır": 3B rehberi doğrudan teheccüdde açar.
+ * Dokunulan bildirimden Ayarlar yığınındaki sayfaya gezinme: sahur bildirimindeki "Nasıl kılınır" 3B
+ * rehberi teheccüdde, hutbesi inmiş cumanın hatırlatması ve haftanın sorusu hutbeyi açar.
  * Soğuk açılışta yanıt gezinme hazır olunca (`onReady`), uygulama açıkken dinleyiciden işlenir.
  */
 import { useCallback, useEffect } from 'react';
@@ -11,20 +12,29 @@ import type { RootStackParamList } from '../../navigation/AppNavigator';
 /** Aynı yanıt süreç boyunca bir kez gezdirir (son yanıt işletim sisteminde kalıcıdır). */
 let sonIslenen: string | null = null;
 
-export function useNasilKilinirIstegi(
+const HUTBE_TIPLERI: readonly unknown[] = ['cuma_hatirlatma', 'hutbe_soru'];
+
+function hedef(yanit: Notifications.NotificationResponse) {
+  if (yanit.actionIdentifier === BILDIRIM_SABITLERI.AKSIYONLAR.NASIL_KILINIR) return { screen: 'NamazRehberi', params: { namaz: 'teheccud' } } as const;
+  const veri = yanit.notification.request.content.data;
+  if (yanit.actionIdentifier === Notifications.DEFAULT_ACTION_IDENTIFIER && HUTBE_TIPLERI.includes(veri?.tip) && typeof veri?.tarih === 'string') {
+    return { screen: 'CumaHutbesi', params: { tarih: veri.tarih } } as const;
+  }
+  return null;
+}
+
+export function useBildirimGezinmesi(
   etkin: boolean,
   navRef: NavigationContainerRefWithCurrent<RootStackParamList>
 ): () => void {
   const ac = useCallback(
     (yanit: Notifications.NotificationResponse | null) => {
-      if (yanit?.actionIdentifier !== BILDIRIM_SABITLERI.AKSIYONLAR.NASIL_KILINIR) return;
+      const nereye = yanit && hedef(yanit);
+      if (!nereye) return;
       const kimlik = `${yanit.notification.request.identifier}_${yanit.notification.date}`;
       if (!etkin || !navRef.isReady() || kimlik === sonIslenen) return;
       sonIslenen = kimlik;
-      navRef.navigate('MainTabs', {
-        screen: 'Ayarlar',
-        params: { screen: 'NamazRehberi', params: { namaz: 'teheccud' }, initial: false },
-      });
+      navRef.navigate('MainTabs', { screen: 'Ayarlar', params: { ...nereye, initial: false } });
     },
     [etkin, navRef]
   );
