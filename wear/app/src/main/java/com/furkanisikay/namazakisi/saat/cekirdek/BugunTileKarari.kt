@@ -12,8 +12,9 @@ package com.furkanisikay.namazakisi.saat.cekirdek
  *  - `onay|<tarih_vakit>|<seçim ms>`: ikinci dokunuş → seçimden bu yana 8 sn
  *    geçmediyse ve vakit hâlâ işaretlenebilirse "Kıldım".
  *
- * Yalnız İŞARETLEME vardır, geri alma yoktur (bilekte yanlışlıkla bir kaydı silmek,
- * yanlışlıkla eklemekten pahalıdır; geri alma telefonda).
+ * TEK DOKUNUŞ: telefon geri almayı destekliyorsa (`Yuk.geriAlinir`) ilk dokunuş işaretler ve
+ * 8 sn "Geri al" durur (`geri|<tarih_vakit>|<işaret ms>`). Eski telefonda geri dönüş olmadığı
+ * için iki dokunuş kalır.
  *
  * SON KİMLİK TEKRARI: sistem, dokunuşla tetiklenmeyen bir yenilemede (ör. yeni yük)
  * son tıklanan kimliği yeniden gönderebilir. Her işlenen kimlik saklanır ve ikinci
@@ -25,11 +26,14 @@ object BugunTileKarari {
 
     private const val SEC = "sec"
     private const val ONAY = "onay"
+    private const val GERI = "geri"
     private const val AYRAC = '|'
 
     fun secKimligi(kimlik: String, uretimMs: Long) = "$SEC$AYRAC$kimlik$AYRAC$uretimMs"
 
     fun onayKimligi(kimlik: String, secimMs: Long) = "$ONAY$AYRAC$kimlik$AYRAC$secimMs"
+
+    fun geriKimligi(kimlik: String, isaretMs: Long) = "$GERI$AYRAC$kimlik$AYRAC$isaretMs"
 
     sealed class Karar {
         /** Bir şey yapma; normal görünüm. */
@@ -40,17 +44,22 @@ object BugunTileKarari {
 
         /** İkinci dokunuş geçerli: vakit "kılındı" işaretlenir. */
         data class Isaretle(val kimlik: String) : Karar()
+
+        /** Az önceki işaret geri alınır. */
+        data class GeriAl(val kimlik: String) : Karar()
     }
 
     /**
      * @param tiklanan isteğin `lastClickableId`'si (boş/null olabilir)
      * @param sonIslenen bir önceki istekte işlenmiş kimlik (tekrar koruması)
+     * @param geriAlinir telefon geri almayı destekliyor mu (tek dokunuş)
      * @param isaretlenebilir `<tarih>_<vakit>` → şu an işaretlenebilir mi?
      */
     fun karar(
         tiklanan: String?,
         sonIslenen: String?,
         simdi: Long,
+        geriAlinir: Boolean = false,
         isaretlenebilir: (String) -> Boolean,
     ): Karar {
         if (tiklanan.isNullOrEmpty() || tiklanan == sonIslenen) return Karar.Yok
@@ -58,11 +67,13 @@ object BugunTileKarari {
         if (parcalar.size != 3) return Karar.Yok
         val (tur, kimlik, msMetni) = parcalar
         val ms = msMetni.toLongOrNull() ?: return Karar.Yok
+        val surede = simdi >= ms && simdi - ms <= ONAY_SURESI_MS
+        if (tur == GERI) return if (geriAlinir && surede && !isaretlenebilir(kimlik)) Karar.GeriAl(kimlik) else Karar.Yok
         if (!isaretlenebilir(kimlik)) return Karar.Yok
         return when (tur) {
-            SEC -> Karar.OnayBekle(kimlik, simdi, simdi + ONAY_SURESI_MS)
+            SEC -> if (geriAlinir) Karar.Isaretle(kimlik) else Karar.OnayBekle(kimlik, simdi, simdi + ONAY_SURESI_MS)
             // Saat geri alındıysa (simdi < ms) da onay geçersizdir: süre ölçülemez.
-            ONAY -> if (simdi >= ms && simdi - ms <= ONAY_SURESI_MS) Karar.Isaretle(kimlik) else Karar.Yok
+            ONAY -> if (surede) Karar.Isaretle(kimlik) else Karar.Yok
             else -> Karar.Yok
         }
     }

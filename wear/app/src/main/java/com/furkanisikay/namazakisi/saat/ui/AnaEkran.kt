@@ -349,7 +349,7 @@ fun BoxScope.YaziBlogu(aciklama: String, canli: Boolean = false, icerik: @Compos
         modifier = Modifier
             .align(Alignment.TopCenter)
             .padding(top = LocalConfiguration.current.screenHeightDp.dp * 0.20f)
-            .fillMaxWidth(if (kare) 0.78f else 0.76f)
+            .fillMaxWidth(if (kare) 0.72f else 0.70f)
             .clearAndSetSemantics {
                 contentDescription = aciklama
                 if (canli) liveRegion = LiveRegionMode.Polite

@@ -45,7 +45,7 @@ object SahneKarari {
         val aciklama: String,
     )
 
-    private const val DK_ACI = 0.25f
+    const val DK_ACI = 0.25f
     /** Komşu vakitlerin yayları arasındaki boşluğun yarısı (dk). */
     private const val BOSLUK_DK = 16f
     private const val DK = 60_000L
@@ -134,7 +134,8 @@ object SahneKarari {
         }
         if (g.dugme == AnaEkranKarari.Dugme.ISARETLE) {
             return Ekran(
-                gokyuzu = simdikiVakit, ust = g.adSatiri, sayac = g.sayac, saat = "",
+                // "son 15 dk" eşiği yazılmaz: hemen altındaki sayaçla ("6 dk") çelişir; aciliyeti renk söyler.
+                gokyuzu = simdikiVakit, ust = g.sayilan.ad(dil), sayac = g.sayac, saat = "",
                 alt = if (VakitHesabi.kerahatMi(yuk, simdi)) Alt.Kerahat else Alt.Metin(g.altYazi),
                 renk = g.renk, tus = Tus.KILDIM, satir = g.satir, halka = halka, noktaAcisi = nokta,
                 fener = false, aciklama = g.aciklama,

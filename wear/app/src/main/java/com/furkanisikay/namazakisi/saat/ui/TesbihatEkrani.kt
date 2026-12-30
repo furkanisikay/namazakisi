@@ -215,7 +215,7 @@ private fun SayimIcerigi(durum: Tesbihat.Durum) {
         verticalArrangement = Arrangement.Center,
         modifier = Modifier
             .fillMaxWidth(guvenliGenislikOrani(kareOran = HALKA_ICI_KARE_ORANI))
-            .offset(y = -yuzde(3f)),
+            .offset(y = -yuzde(4f)),
     ) {
         if (durum.faz == Tesbihat.Faz.TEHLIL) {
             // Yüzü tamamlayan tek söz: rakam yerine metnin kendisi okunur. Boyu yazı ölçeğinden
@@ -253,7 +253,7 @@ private fun SayimIcerigi(durum: Tesbihat.Durum) {
                 // Konum ölçülmeden (ilk karede yedek oran) karar verilmez.
                 onSigmadi = if (adSiniri != null) ({ sikistir = true }) else null,
             )
-            val rakamBoyu = sabitBoyut(0.26f)
+            val rakamBoyu = sabitBoyut(0.22f)
             val rakamBoyuPx = with(LocalDensity.current) { rakamBoyu.toPx() }
             Text(
                 yerelRakam(durum.fazSayisi.toString()),

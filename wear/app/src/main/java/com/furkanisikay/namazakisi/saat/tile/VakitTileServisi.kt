@@ -3,7 +3,6 @@ package com.furkanisikay.namazakisi.saat.tile
 import androidx.concurrent.futures.CallbackToFutureAdapter
 import androidx.wear.protolayout.ActionBuilders
 import androidx.wear.protolayout.DimensionBuilders.dp
-import androidx.wear.protolayout.DimensionBuilders.expand
 import androidx.wear.protolayout.LayoutElementBuilders
 import androidx.wear.protolayout.ModifiersBuilders
 import androidx.wear.protolayout.ResourceBuilders
@@ -26,7 +25,7 @@ import com.google.common.util.concurrent.ListenableFuture
  * Güneş namaz değildir: sabah vaktinde sıradaki Öğle'dir (`ZamanCizelgesi` `yalnizNamaz`).
  * (ana ekran "ne zaman çıkıyor?" sorusunu cevaplar; ikisi aynı sayıyı tekrarlamaz).
  *
- * Giriş saati en büyük öğe, üstünde vaktin adı kendi tonunda, altında "ne kadar sonra";
+ * Zemin o vaktin gökyüzüdür. Giriş saati en büyük öğe, üstünde vaktin adı kendi tonunda, altında "ne kadar sonra";
  * altta sıradaki iki vakit. Konum kalktı (ana ekranda ve telefonda var).
  *
  * Saniye YOK (karar 5). Dakikalık "ne kadar sonra" çizicide dinamik (şema 1.2,
@@ -45,7 +44,7 @@ class VakitTileServisi : TileService() {
         requestParams: RequestBuilders.ResourcesRequest,
     ): ListenableFuture<ResourceBuilders.Resources> =
         CallbackToFutureAdapter.getFuture { tamamlayici ->
-            tamamlayici.set(ResourceBuilders.Resources.Builder().setVersion(KAYNAK_SURUMU).build())
+            tamamlayici.set(TileOrtak.kaynaklar())
             "VakitTileKaynak"
         }
 
@@ -84,7 +83,7 @@ class VakitTileServisi : TileService() {
             }
         }
         return TileBuilders.Tile.Builder()
-            .setResourcesVersion(KAYNAK_SURUMU)
+            .setResourcesVersion(TileOrtak.KAYNAK_SURUMU)
             .setTileTimeline(cizelge.build())
             // Asıl yenilemeyi telefon verisi tetikler (Senkron.yuzeyleriTazele); tazelik
             // girdi tavanının ufkunu diskteki yükle kaydırır (telefon susarken de dolu kalır).
@@ -101,11 +100,12 @@ class VakitTileServisi : TileService() {
                     TileOrtak.metin(
                         getString(if (yukVar) R.string.tile_vakitler_icin else R.string.tile_telefonda_acin),
                         13f,
-                        SaatPaleti.METIN2,
+                        TileOrtak.ALT_YAZI,
                         sifir = sifir,
                     )
                 )
                 .build(),
+            "yatsi",
             getString(R.string.uygulamayi_acin),
         )
 
@@ -116,13 +116,13 @@ class VakitTileServisi : TileService() {
         val sonra = getString(R.string.tile_sonra, TileOrtak.YER_TUTUCU)
         val sutun = LayoutElementBuilders.Column.Builder()
             .setHorizontalAlignment(LayoutElementBuilders.HORIZONTAL_ALIGN_CENTER)
-            .addContent(TileOrtak.metin(ad, 16f, SaatPaleti.vakitRengi(siradaki.vakit), true, sifir = sifir))
-            .addContent(TileOrtak.metin(saat, 40f, SaatPaleti.METIN, true, sifir = sifir))
+            .addContent(TileOrtak.metin(ad, 19f, SaatPaleti.vakitRengi(siradaki.vakit), true, sifir = sifir))
+            .addContent(TileOrtak.metin(saat, 44f, SaatPaleti.METIN, true, sifir = sifir))
             .addContent(
                 TileOrtak.dinamikMetin(
                     TileOrtak.kalanMetni(siradaki.ms, getString(R.string.tile_adi), dil, sonra, sifir = sifir),
-                    13f,
-                    SaatPaleti.METIN2,
+                    14f,
+                    TileOrtak.ALT_YAZI,
                     kalip = TileOrtak.kalanKalibi(dil, sonra),
                     sifir = sifir,
                 )
@@ -131,22 +131,20 @@ class VakitTileServisi : TileService() {
             sutun.addContent(LayoutElementBuilders.Spacer.Builder().setHeight(dp(8f)).build())
             for (v in sonrakiler) sutun.addContent(sonrakiSatiri(v, dil))
         }
-        return kutu(sutun.build(), getString(R.string.tile_siradaki_aciklama, ad, saat))
+        return kutu(sutun.build(), siradaki.vakit, getString(R.string.tile_siradaki_aciklama, ad, saat))
     }
 
     /** "İkindi   15:56": ad solda ikincil, saat sağda birincil. */
     private fun sonrakiSatiri(v: VakitHesabi.VakitAni, dil: String): LayoutElementBuilders.LayoutElement =
         LayoutElementBuilders.Row.Builder()
             .setVerticalAlignment(LayoutElementBuilders.VERTICAL_ALIGN_CENTER)
-            .addContent(TileOrtak.metin(v.ad(dil), 12f, SaatPaleti.METIN2, sifir = sifir))
+            .addContent(TileOrtak.metin(v.ad(dil), 13f, TileOrtak.ALT_YAZI, sifir = sifir))
             .addContent(LayoutElementBuilders.Spacer.Builder().setWidth(dp(10f)).build())
-            .addContent(TileOrtak.metin(VakitHesabi.saat(v.ms), 12f, SaatPaleti.METIN, sifir = sifir))
+            .addContent(TileOrtak.metin(VakitHesabi.saat(v.ms), 13f, SaatPaleti.METIN, true, sifir = sifir))
             .build()
 
-    private fun kutu(icerik: LayoutElementBuilders.LayoutElement, aciklama: String): LayoutElementBuilders.LayoutElement =
-        LayoutElementBuilders.Box.Builder()
-            .setWidth(expand())
-            .setHeight(expand())
+    private fun kutu(icerik: LayoutElementBuilders.LayoutElement, gokyuzu: String, aciklama: String): LayoutElementBuilders.LayoutElement =
+        TileOrtak.sahne(gokyuzu, icerik)
             .setModifiers(
                 ModifiersBuilders.Modifiers.Builder()
                     .setClickable(
@@ -167,11 +165,9 @@ class VakitTileServisi : TileService() {
                     .setSemantics(ModifiersBuilders.Semantics.Builder().setContentDescription(aciklama).build())
                     .build()
             )
-            .addContent(icerik)
             .build()
 
     companion object {
-        private const val KAYNAK_SURUMU = "1"
         private const val SONRAKI_SAYISI = 2
     }
 }
