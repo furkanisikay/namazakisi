@@ -18,7 +18,7 @@
  */
 import * as React from 'react';
 import { useCallback } from 'react';
-import { Platform, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { YonluIkon } from '../../components/common/YonluIkon';
 import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import { useRenkler } from '../../../core/theme';
@@ -238,7 +238,7 @@ const HatirlatmalarIcerik: React.FC = () => {
 
     // Satır bütün sayfayı temsil eder: kapatmak sahura kaldırmayı ve geri sayımı birlikte kapatır.
     const sayaclar = useRamazanSayaclari();
-    const sayacAcik = Platform.OS === 'android' && (sayaclar.iftar || sayaclar.sahur);
+    const sayacAcik = sayaclar.kullanilabilir && (sayaclar.iftar || sayaclar.sahur);
     const orucDegistir = (v: boolean) => {
         void butonTiklandiFeedback();
         const yeni = { ...oruc, aktif: v };

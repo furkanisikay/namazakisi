@@ -93,12 +93,15 @@ const SaatVeWidgetIcerik: React.FC = () => {
                 </View>
             ) : null}
 
-            <AyarCapasi id="vakitSayaci">
-                <BolumBasligi metin={m.geriSayim} />
-                <View style={{ backgroundColor: renkler.kartArkaplan, borderRadius: 24, paddingHorizontal: 16, paddingVertical: 4 }}>
-                    <VakitSayaciBolumu />
-                </View>
-            </AyarCapasi>
+            {/* iPhone'da vakit geri sayımı canlı etkinliktir (üstteki satır); bildirim sayacı orada yok, ölü satır gösterme. */}
+            {Platform.OS === 'ios' && nowBar.kullanilabilir ? null : (
+                <AyarCapasi id="vakitSayaci">
+                    <BolumBasligi metin={m.geriSayim} />
+                    <View style={{ backgroundColor: renkler.kartArkaplan, borderRadius: 24, paddingHorizontal: 16, paddingVertical: 4 }}>
+                        <VakitSayaciBolumu />
+                    </View>
+                </AyarCapasi>
+            )}
 
             <View style={{ marginTop: 24 }}>
                 <BileklikRehberKarti />
