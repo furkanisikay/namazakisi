@@ -17,7 +17,7 @@ it('seri 0 iken "ateşiniz yanıyor" demez ve paylaşım sunmaz; seri varken iki
   const sifir = ciz(0);
   expect(sifir.queryByText('Seri ateşiniz yanıyor')).toBeNull();
   expect(sifir.queryByText('Paylaşın')).toBeNull();
-  expect(sifir.getByText('günlük seri')).toBeTruthy();
+  expect(sifir.getByText('Seri: 0 gün')).toBeTruthy();
 
   const var5 = ciz(5);
   expect(var5.getByText('Seri ateşiniz yanıyor')).toBeTruthy();

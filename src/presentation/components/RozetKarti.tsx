@@ -60,7 +60,7 @@ const ROZET_IKONLARI: Record<string, string> = {
   '👑': 'crown',
   '🔄': 'sync-alt',
   '⭐': 'star',
-  '💯': 'percent',
+  '💯': 'mosque',
   '🏅': 'medal',
 };
 

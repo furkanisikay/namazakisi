@@ -23,7 +23,8 @@ export const SeriKartiModal: React.FC<SeriKartiModalProps> = ({
     mevcutSeri,
     enUzunSeri
 }) => {
-    const metinler = useMetin().seri;
+    const sozluk = useMetin();
+    const metinler = sozluk.seri;
     const m = metinler.kart;
     const [paylasimModalGorunur, setPaylasimModalGorunur] = useState(false);
     // Paylaşım modalı açıkken geri tuşu önce onu kapatsın, değilse ana modalı
@@ -33,6 +34,9 @@ export const SeriKartiModal: React.FC<SeriKartiModalProps> = ({
     const hedefler = [7, 21, 60, 90];
     const sonrakiHedef = hedefler.find(h => h > mevcutSeri) || 90;
     const kalanGun = sonrakiHedef - mevcutSeri;
+
+    // Oklar halkanın ortasında dursun: alttaki sayının yüksekliği kadar yukarı
+    const okHizasi = { marginBottom: 20 };
 
     const HedefCircle = ({ target, icon, color }: { target: number, icon: string, color: string }) => {
         // Renk mapping
@@ -45,8 +49,8 @@ export const SeriKartiModal: React.FC<SeriKartiModalProps> = ({
         const isReached = mevcutSeri >= target;
 
         return (
-            <View className="flex-col items-center" style={{ opacity: isReached ? 1 : 0.6 }}>
-                <View className={`w-12 h-12 rounded-full border-2 flex items-center justify-center bg-white/10 backdrop-blur-sm ${isReached ? 'border-white' : 'border-white/40'}`}>
+            <View className="flex-col items-center">
+                <View className={`w-12 h-12 rounded-full border-2 flex items-center justify-center bg-white/10 backdrop-blur-sm ${isReached ? 'border-white' : 'border-white/40'}`} style={{ opacity: isReached ? 1 : 0.7 }}>
                     <Text>
                         {/* MaterialIcons is not directly compatible with string name for all without mapping, but user asked for design replication */}
                         {/* Using FontAwesome5/MaterialIcons mapping based on look */}
@@ -95,7 +99,7 @@ export const SeriKartiModal: React.FC<SeriKartiModalProps> = ({
                         <View className="flex-row justify-between items-start mb-2">
                             <View className="flex-1">
                                 <Text className="font-bold text-lg leading-tight text-white">
-                                    {mevcutSeri > 0 ? m.baslik : metinler.sekme.gunlukSeri}
+                                    {mevcutSeri > 0 ? m.baslik : sayili(sozluk.anaEkran.baslik.seriErisim, 0)}
                                 </Text>
                                 <Text className="text-sm text-orange-100 mt-1">
                                     {sayili(m.enUzun, enUzunSeri)}
@@ -104,7 +108,8 @@ export const SeriKartiModal: React.FC<SeriKartiModalProps> = ({
                             <MaterialIcons name="local-fire-department" size={40} color={mevcutSeri > 0 ? '#fde047' : 'rgba(255,255,255,0.4)'} />
                             <TouchableOpacity
                                 onPress={onKapat}
-                                className="w-11 h-11 items-center justify-center -mt-2 -mr-3 ml-1"
+                                className="items-center justify-center -mt-2 -mr-3 ml-1"
+                                style={{ width: 44, height: 44 }}
                                 accessibilityRole="button"
                                 accessibilityLabel={metinler.paylasim.kapat}
                                 testID="seri-karti-kapat"
@@ -126,11 +131,11 @@ export const SeriKartiModal: React.FC<SeriKartiModalProps> = ({
                         {/* Milestones */}
                         <View className="flex-row justify-center items-center gap-1 mb-6">
                             <HedefCircle target={7} icon="eco" color="green-300" />
-                            <MaterialIcons name="arrow-forward" size={16} color="rgba(255,255,255,0.4)" style={yonluIkonStili('arrow-forward')} />
+                            <MaterialIcons name="arrow-forward" size={16} color="rgba(255,255,255,0.4)" style={[yonluIkonStili('arrow-forward'), okHizasi]} />
                             <HedefCircle target={21} icon="local_fire_department" color="yellow-300" />
-                            <MaterialIcons name="arrow-forward" size={16} color="rgba(255,255,255,0.4)" style={yonluIkonStili('arrow-forward')} />
+                            <MaterialIcons name="arrow-forward" size={16} color="rgba(255,255,255,0.4)" style={[yonluIkonStili('arrow-forward'), okHizasi]} />
                             <HedefCircle target={60} icon="diamond" color="blue-300" />
-                            <MaterialIcons name="arrow-forward" size={16} color="rgba(255,255,255,0.4)" style={yonluIkonStili('arrow-forward')} />
+                            <MaterialIcons name="arrow-forward" size={16} color="rgba(255,255,255,0.4)" style={[yonluIkonStili('arrow-forward'), okHizasi]} />
                             <HedefCircle target={90} icon="crown" color="white" />
                         </View>
 

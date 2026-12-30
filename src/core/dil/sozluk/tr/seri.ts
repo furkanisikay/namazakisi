@@ -14,9 +14,9 @@ export const seri = {
 
   /** Seri hedefleri (`SERI_HEDEFLERI`, rozet kimliğiyle). `cumle`: Tesbih'teki sentence case ad. */
   hedefler: {
-    ilk_adim: { ad: 'İlk Hafta', aciklama: '7 gün kesintisiz namaz kıl', cumle: 'İlk hafta' },
+    ilk_adim: { ad: 'İlk Hafta', aciklama: '7 gün kesintisiz namaz kıl', cumle: 'İlk adım' },
     aliskanlik_ustasi: { ad: 'Alışkanlık Ustası', aciklama: '21 gün - alışkanlık oluşturma süresi', cumle: 'Alışkanlık ustası' },
-    kararlilik: { ad: 'Kararlılık', aciklama: '60 gün kesintisiz devam', cumle: 'Kararlılık' },
+    kararlilik: { ad: 'Kararlılık', aciklama: '60 gün kesintisiz devam', cumle: 'Kararlı' },
     efsane: { ad: 'Efsane', aciklama: '90 gün - üstün kararlılık', cumle: 'Efsane' },
   },
 
@@ -62,7 +62,7 @@ export const seri = {
     hedefBaslik: cogul({ one: '{n} gün', other: '{n} gün' }),
     hedefMesaj: '"{ad}" hedefini tamamladınız. Allah daim etsin.',
     seviyeBaslik: 'Yeni seviyeniz',
-    yeniRank: 'Yeni rank: {rank}',
+    yeniRank: 'Yeni seviye: {rank}',
     seviyeMesaj: 'Artık bir "{rank}" olarak devam ediyorsunuz. Allah daim etsin.',
     toparlanmaBaslik: 'Serinize yeniden kavuştunuz',
     toparlanmaMesaj: cogul({

@@ -54,7 +54,7 @@ export const PaylasilabilirRozet: React.FC<PaylasilabilirRozetProps> = ({ rozet 
             '👑': 'crown',
             '🔄': 'sync-alt',
             '⭐': 'star',
-            '💯': 'percent',
+            '💯': 'mosque',
             '🏅': 'medal',
         };
         return ROZET_IKONLARI[emojiIkon] || 'award';

@@ -9,8 +9,8 @@ import { View, Text, Dimensions } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import FontAwesome5 from '@expo/vector-icons/FontAwesome5';
 import MaterialIcons from '@expo/vector-icons/MaterialIcons';
-import { KutlamaBilgisi, KutlamaTipi } from '../../../core/types/SeriTipleri';
-import { metin } from '../../../core/dil/aktifDil';
+import { KutlamaBilgisi, KutlamaTipi, rozetMetni, seviyeAdi } from '../../../core/types/SeriTipleri';
+import { metin, sayili } from '../../../core/dil/aktifDil';
 import { useMetin } from '../../hooks/useMetin';
 
 interface PaylasilabilirKutlamaProps {
@@ -88,6 +88,25 @@ const motivasyonMesajiAl = (kutlama: KutlamaBilgisi): string => {
         hash = (hash * 31 + anahtar.charCodeAt(i)) >>> 0;
     }
     return mesajlar[hash % mesajlar.length];
+};
+
+/**
+ * Kart kisinin kendi agzindan paylasilir: "kazandiniz" diyen kutlama mesaji yerine
+ * yalniz kazanilanin adi ya da gun sayisi yazilir.
+ */
+const kartBasligiAl = (kutlama: KutlamaBilgisi): string => {
+    const veri = (kutlama.ekstraVeri ?? {}) as {
+        rozet?: { id: string; ad: string };
+        hedefAd?: string;
+        seviye?: { seviye: number };
+        kurtarilanSeri?: number;
+        seri?: number;
+    };
+    if (veri.rozet) return rozetMetni(veri.rozet.id)?.ad ?? veri.rozet.ad;
+    if (veri.seviye) return seviyeAdi(veri.seviye.seviye);
+    if (veri.hedefAd) return veri.hedefAd;
+    const gun = veri.kurtarilanSeri ?? veri.seri;
+    return gun === undefined ? kutlama.baslik : sayili(metin().seri.kutlama.hedefBaslik, gun);
 };
 
 /**
@@ -224,21 +243,7 @@ export const PaylasilabilirKutlama: React.FC<PaylasilabilirKutlamaProps> = ({ ku
                         letterSpacing: 0.3,
                     }}
                 >
-                    {kutlama.baslik}
-                </Text>
-
-                {/* Mesaj */}
-                <Text
-                    style={{
-                        color: 'rgba(255,255,255,0.75)',
-                        fontSize: 13,
-                        textAlign: 'center',
-                        marginBottom: 20,
-                        lineHeight: 20,
-                        paddingHorizontal: 8,
-                    }}
-                >
-                    {kutlama.mesaj}
+                    {kartBasligiAl(kutlama)}
                 </Text>
 
                 {/* Motivasyon kutusu */}
