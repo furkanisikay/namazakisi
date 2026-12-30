@@ -243,6 +243,7 @@ export const cami: Sozluk['cami'] = {
     modKapali: 'मशिदीत फोन शांत करण्यासाठी नमाज मोड सुरू असायला हवा.',
     acin: 'सुरू करा',
     camidesiniz: 'तुम्ही मशिदीत आहात · {ad}',
+    camidesinizKisa: 'तुम्ही मशिदीत आहात',
     camideDegilim: 'मी मशिदीत नाही',
     camideMisiniz: 'तुम्ही मशिदीत आहात का? · {ad}',
     hayirErisim: 'नाही, मी मशिदीत नाही',
@@ -339,5 +340,14 @@ export const cami: Sozluk['cami'] = {
     hemenCalistir: 'ऑटोमेशनमध्ये "लगेच चालवा" निवडा. तुम्ही नमाजच्या वेळेच्या सूचनेवर टॅप केल्यावर तुमचा iPhone नमाज फोकसवर जातो.',
     kisayollariAcin: 'शॉर्टकट्स उघडा',
     kisayollarAcilamadi: 'शॉर्टकट्स उघडता आले नाहीत. ॲप हटवले गेले असेल; तुम्ही ते App Store वरून इंस्टॉल करू शकता.',
+  },
+  /** iPhone camiden çıkış sorusu (Android `camigeofence_kildiniz_mi` ile aynı söz). */
+  kildinizMi: {
+    sabah: 'तुम्ही फज्र ची नमाज अदा केली का?',
+    ogle: 'तुम्ही जोहर ची नमाज अदा केली का?',
+    ikindi: 'तुम्ही असर ची नमाज अदा केली का?',
+    aksam: 'तुम्ही मगरिब ची नमाज अदा केली का?',
+    yatsi: 'तुम्ही इशा ची नमाज अदा केली का?',
+    cuma: 'तुम्ही जुमा ची नमाज अदा केली का?',
   },
 };

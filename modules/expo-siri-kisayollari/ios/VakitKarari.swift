@@ -2518,6 +2518,41 @@ public struct VakitMetinleri: Equatable {
     }
 }
 
+/// Bildirimdeki "Kildim"in (`BildirimKildimAboneligi`) saf kararlari; yalniz Foundation.
+public enum BildirimKildimKarari {
+    /// Kuyrugun kabul ettigi KAYIT vakit kodu (`imsak`...; `sabah`/`gunes` degil).
+    public static func kayitVaktiMi(_ vakit: String) -> Bool {
+        return ["imsak", "ogle", "ikindi", "aksam", "yatsi"].contains(vakit)
+    }
+
+    /// KAYIT kodu → widget kodu (metin tablosu `sabah` anahtarini kullanir).
+    public static func widgetKodu(_ kayitVakti: String) -> String {
+        return kayitVakti == "imsak" ? "sabah" : kayitVakti
+    }
+
+    private static func bicimleyici() -> DateFormatter {
+        let f = DateFormatter()
+        f.calendar = Calendar(identifier: .gregorian)
+        f.locale = Locale(identifier: "en_US_POSIX")
+        f.timeZone = TimeZone(identifier: "UTC")
+        f.dateFormat = "yyyy-MM-dd"
+        return f
+    }
+
+    /// 'YYYY-MM-DD' gecerli bir takvim gunu mu?
+    public static func gunMu(_ tarih: String) -> Bool {
+        guard tarih.count == 10, let d = bicimleyici().date(from: tarih) else { return false }
+        return bicimleyici().string(from: d) == tarih
+    }
+
+    /// Bir onceki takvim gunu (UTC'de hesaplanir: saat dilimi ve yaz saati gunu kaydirmaz).
+    public static func oncekiGun(_ tarih: String) -> String? {
+        let f = bicimleyici()
+        guard gunMu(tarih), let d = f.date(from: tarih) else { return nil }
+        return f.string(from: d.addingTimeInterval(-86_400))
+    }
+}
+
 public enum VakitKarari {
     /// Isaretlenebilir vakitler (gunes bir namaz degildir).
     public static let kilinabilir: [String] = ["sabah", "ogle", "ikindi", "aksam", "yatsi"]

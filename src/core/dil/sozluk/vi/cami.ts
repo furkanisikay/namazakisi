@@ -244,6 +244,7 @@ export const cami: Sozluk['cami'] = {
     modKapali: 'Cần bật Chế độ Salah để tắt tiếng điện thoại tại Masjid.',
     acin: 'Bật',
     camidesiniz: 'Bạn đang ở Masjid · {ad}',
+    camidesinizKisa: 'Bạn đang ở Masjid',
     camideDegilim: 'Tôi không ở Masjid',
     camideMisiniz: 'Bạn đang ở Masjid? · {ad}',
     hayirErisim: 'Không, tôi không ở Masjid',
@@ -340,5 +341,14 @@ export const cami: Sozluk['cami'] = {
     hemenCalistir: 'Chọn Chạy ngay lập tức trong mục tự động hóa. Khi bạn chạm vào thông báo giờ Salah, iPhone sẽ chuyển sang chế độ Tập trung Salah.',
     kisayollariAcin: 'Mở Phím tắt',
     kisayollarAcilamadi: 'Không thể mở Phím tắt. Có thể ứng dụng đã bị xóa; bạn có thể cài từ App Store.',
+  },
+  /** iPhone camiden çıkış sorusu (Android `camigeofence_kildiniz_mi` ile aynı söz). */
+  kildinizMi: {
+    sabah: 'Bạn đã hành lễ Fajr chưa?',
+    ogle: 'Bạn đã hành lễ Zhuhr chưa?',
+    ikindi: 'Bạn đã hành lễ ‘Asr chưa?',
+    aksam: 'Bạn đã hành lễ Maghrib chưa?',
+    yatsi: 'Bạn đã hành lễ ‘Isha’ chưa?',
+    cuma: 'Bạn đã hành lễ Jumu’ah chưa?',
   },
 };

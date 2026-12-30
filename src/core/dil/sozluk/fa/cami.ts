@@ -248,6 +248,7 @@ export const cami: Sozluk['cami'] = {
     modKapali: 'برای بی‌صدا کردن تلفن در مسجد، حالت نماز باید روشن باشد.',
     acin: 'روشن کردن',
     camidesiniz: 'در مسجد هستید · {ad}',
+    camidesinizKisa: 'در مسجد هستید',
     camideDegilim: 'در مسجد نیستم',
     camideMisiniz: 'در مسجد هستید؟ · {ad}',
     hayirErisim: 'نه، در مسجد نیستم',
@@ -344,5 +345,14 @@ export const cami: Sozluk['cami'] = {
     hemenCalistir: 'در خودکارسازی «اجرای فوری» را انتخاب کنید. وقتی روی اعلان وقت نماز ضربه بزنید، آیفون شما به تمرکز «نماز» می‌رود.',
     kisayollariAcin: 'باز کردن میانبرها',
     kisayollarAcilamadi: 'میانبرها باز نشد. شاید برنامه حذف شده باشد؛ می‌توانید آن را از App Store نصب کنید.',
+  },
+  /** iPhone camiden çıkış sorusu (Android `camigeofence_kildiniz_mi` ile aynı söz). */
+  kildinizMi: {
+    sabah: 'نماز صبح را خواندید؟',
+    ogle: 'نماز ظهر را خواندید؟',
+    ikindi: 'نماز عصر را خواندید؟',
+    aksam: 'نماز مغرب را خواندید؟',
+    yatsi: 'نماز عشا را خواندید؟',
+    cuma: 'نماز جمعه را خواندید؟',
   },
 };

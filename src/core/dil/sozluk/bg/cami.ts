@@ -243,6 +243,7 @@ export const cami: Sozluk['cami'] = {
     modKapali: 'Режимът „Намаз“ трябва да е включен, за да се заглушава телефонът в джамията.',
     acin: 'Включете',
     camidesiniz: 'В джамията сте · {ad}',
+    camidesinizKisa: 'В джамията сте',
     camideDegilim: 'Не съм в джамията',
     camideMisiniz: 'В джамията ли сте? · {ad}',
     hayirErisim: 'Не, не съм в джамията',
@@ -339,5 +340,14 @@ export const cami: Sozluk['cami'] = {
     hemenCalistir: 'В автоматизацията изберете „Изпълнявай незабавно“. Когато докоснете известие за време за намаз, iPhone превключва на Фокус „Намаз“.',
     kisayollariAcin: 'Отворете „Бързи команди“',
     kisayollarAcilamadi: '„Бързи команди“ не можаха да се отворят. Приложението може да е изтрито; можете да го инсталирате от App Store.',
+  },
+  /** iPhone camiden çıkış sorusu (Android `camigeofence_kildiniz_mi` ile aynı söz). */
+  kildinizMi: {
+    sabah: 'Изпълнихте ли Зора?',
+    ogle: 'Изпълнихте ли Обяд?',
+    ikindi: 'Изпълнихте ли Следобяд?',
+    aksam: 'Изпълнихте ли Залез?',
+    yatsi: 'Изпълнихте ли Нощ?',
+    cuma: 'Изпълнихте ли Джума?',
   },
 };

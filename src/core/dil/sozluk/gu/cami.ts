@@ -244,6 +244,7 @@ export const cami: Sozluk['cami'] = {
     modKapali: 'મસ્જિદમાં ફોન શાંત કરવા નમાઝ મોડ ચાલુ હોવો જોઈએ.',
     acin: 'ચાલુ કરો',
     camidesiniz: 'તમે મસ્જિદમાં છો · {ad}',
+    camidesinizKisa: 'તમે મસ્જિદમાં છો',
     camideDegilim: 'હું મસ્જિદમાં નથી',
     camideMisiniz: 'શું તમે મસ્જિદમાં છો? · {ad}',
     hayirErisim: 'ના, હું મસ્જિદમાં નથી',
@@ -340,5 +341,14 @@ export const cami: Sozluk['cami'] = {
     hemenCalistir: 'ઑટોમેશનમાં "તરત ચલાવો" પસંદ કરો. તમે નમાઝના સમયના નોટિફિકેશન પર ટૅપ કરો ત્યારે તમારો iPhone નમાઝ ફોકસ પર જાય છે.',
     kisayollariAcin: 'Shortcuts ખોલો',
     kisayollarAcilamadi: 'Shortcuts ખૂલી શક્યું નહીં. ઍપ ડિલીટ થઈ હોઈ શકે; તમે તેને App Storeમાંથી ઇન્સ્ટૉલ કરી શકો છો.',
+  },
+  /** iPhone camiden çıkış sorusu (Android `camigeofence_kildiniz_mi` ile aynı söz). */
+  kildinizMi: {
+    sabah: 'શું તમે ફજર પઢી લીધી?',
+    ogle: 'શું તમે ઝોહર પઢી લીધી?',
+    ikindi: 'શું તમે અસર પઢી લીધી?',
+    aksam: 'શું તમે મગરિબ પઢી લીધી?',
+    yatsi: 'શું તમે ઈશા પઢી લીધી?',
+    cuma: 'શું તમે જુમ્મા પઢી લીધી?',
   },
 };

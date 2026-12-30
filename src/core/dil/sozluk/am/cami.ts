@@ -244,6 +244,7 @@ export const cami: Sozluk['cami'] = {
     modKapali: 'በመስጂድ ውስጥ ስልኩን ጸጥ ለማድረግ የሶላት ሁነታ መብራት አለበት።',
     acin: 'አብራ',
     camidesiniz: 'መስጂድ ውስጥ ነዎት · {ad}',
+    camidesinizKisa: 'መስጂድ ውስጥ ነዎት',
     camideDegilim: 'መስጂድ ውስጥ አይደለሁም',
     camideMisiniz: 'መስጂድ ውስጥ ነዎት? · {ad}',
     hayirErisim: 'አይ፣ መስጂድ ውስጥ አይደለሁም',
@@ -340,5 +341,14 @@ export const cami: Sozluk['cami'] = {
     hemenCalistir: 'በራስ-ሰሩ ውስጥ “ወዲያውኑ አሂድ”ን ይምረጡ። የሶላት ሰዓት ማሳወቂያን ሲነኩ iPhoneዎ ወደ የሶላት ትኩረት ይቀየራል።',
     kisayollariAcin: 'አቋራጮችን ክፈት',
     kisayollarAcilamadi: 'አቋራጮች ሊከፈቱ አልቻሉም። መተግበሪያው ተሰርዞ ሊሆን ይችላል፤ ከApp Store መጫን ይችላሉ።',
+  },
+  /** iPhone camiden çıkış sorusu (Android `camigeofence_kildiniz_mi` ile aynı söz). */
+  kildinizMi: {
+    sabah: 'ፈጅርን ሰግደዋል?',
+    ogle: 'ዙህርን ሰግደዋል?',
+    ikindi: 'አስርን ሰግደዋል?',
+    aksam: 'መግሪብን ሰግደዋል?',
+    yatsi: 'ኢሻን ሰግደዋል?',
+    cuma: 'ጁሙዓን ሰግደዋል?',
   },
 };

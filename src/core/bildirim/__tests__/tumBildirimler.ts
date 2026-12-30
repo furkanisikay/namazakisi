@@ -23,6 +23,7 @@ import {
   geceSorusuKarti,
   gunSonuKarti,
   iftarGirdiKarti,
+  camiKarti,
   iosGovdesi,
   kartResmi,
   kocKarti,
@@ -46,6 +47,8 @@ export interface OrnekBildirim {
   resim: string;
   iosGovde: string;
   kildim: string;
+  /** "Kıldım"ın yanındaki ikinci düğme (iPhone cami bildiriminde "Cami değil"). */
+  ikinciDugme?: string;
 }
 
 const t = (saat: number, dk = 0, gun = 25) => new Date(2026, 11, gun, saat, dk);
@@ -135,6 +138,14 @@ export function tumBildirimler(): OrnekBildirim[] {
   const fark = `${bicim(metin().anlar.erken, { vakit: metin().vakit.adlar.imsak, sure: dakikaKisa(50) })} · 05:58`;
   ekle('konum', konum.baslik, fark, konumKarti('Palandöken, Erzurum', fark));
   ekle('sahur-teheccud', NAFILE_ADLARI.teheccud, metin().anlar.teheccudVar, sahurTeheccuduKarti());
+  // iPhone camiye giriş/çıkış (`IosCamiBildirimServisi`): aynı kart ve düğmeler.
+  const camiAdi = 'Mihrimah Sultan Camii';
+  const camiGovde = metin().cami.sessiz.kildimSorAciklama;
+  const camiDegil = metin().cami.yer.camiDegilDugme;
+  const camidesiniz = metin().cami.sessiz.camidesinizKisa;
+  ekle('ios-cami-giris', camidesiniz, camiGovde, camiKarti(camiAdi, camidesiniz));
+  ekle('ios-cami-cikis', metin().cami.kildinizMi.ikindi, camiGovde, camiKarti(camiAdi, metin().cami.kildinizMi.ikindi));
+  for (const o of cikti) if (o.ad.includes('-ios-cami-')) o.ikinciDugme = camiDegil;
   const sabahGirdi = bicim(metin().otomasyon.vakitGirdiBasligi, { ad: metin().vakit.adlar.imsak });
   ekle('sahur-sabah', sabahGirdi, metin().anlar.yatmadan, vakitGirdiKarti('imsak', t(6, 48), { baslik: metin().anlar.yatmadan, cumle: sabahGirdi }));
   return cikti;

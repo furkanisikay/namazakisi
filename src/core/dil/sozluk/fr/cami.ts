@@ -261,6 +261,7 @@ export const cami: Sozluk['cami'] = {
     modKapali: 'Pour passer en silencieux à la mosquée, le mode prière doit être activé.',
     acin: 'Activer',
     camidesiniz: 'Vous êtes à la mosquée · {ad}',
+    camidesinizKisa: 'Vous êtes à la mosquée',
     camideDegilim: 'Je ne suis pas à la mosquée',
     camideMisiniz: 'Êtes-vous à la mosquée ? · {ad}',
     hayirErisim: 'Non, je ne suis pas à la mosquée',
@@ -357,5 +358,14 @@ export const cami: Sozluk['cami'] = {
     hemenCalistir: 'Dans l’automatisation, choisissez « Exécuter immédiatement ». Quand vous touchez la notification de l’heure de prière, l’iPhone passe en concentration Prière.',
     kisayollariAcin: 'Ouvrir Raccourcis',
     kisayollarAcilamadi: 'Impossible d’ouvrir Raccourcis. L’app a peut-être été supprimée ; vous pouvez l’installer depuis l’App Store.',
+  },
+  /** iPhone camiden çıkış sorusu (Android `camigeofence_kildiniz_mi` ile aynı söz). */
+  kildinizMi: {
+    sabah: 'Avez-vous prié Fajr ?',
+    ogle: 'Avez-vous prié Dhuhr ?',
+    ikindi: 'Avez-vous prié Asr ?',
+    aksam: 'Avez-vous prié Maghrib ?',
+    yatsi: 'Avez-vous prié Isha ?',
+    cuma: 'Avez-vous prié Joumoua ?',
   },
 };
