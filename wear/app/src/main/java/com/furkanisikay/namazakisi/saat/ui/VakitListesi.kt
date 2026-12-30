@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
@@ -18,8 +19,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.res.stringResource
@@ -36,8 +35,8 @@ import com.furkanisikay.namazakisi.saat.cekirdek.SaatPaleti
 import com.furkanisikay.namazakisi.saat.cekirdek.VakitHesabi
 
 /**
- * Günün vakitleri listesinin satırı. Göz yukarıdan aşağı saatleri tarar: saat solda
- * sabit genişlikte, ad ortada, durum sağda. Dokunulabilirlik biçimden okunur ("dokunarak
+ * Günün vakitleri listesinin satırı. Solda vaktin renk şeridi, sonra ad; saat sağda
+ * sabit genişlikte, durum en sağda (Apple Watch listesiyle aynı düzen). Dokunulabilirlik biçimden okunur ("dokunarak
  * işaretleyin" talimatı yok); satıra dokunmak işaretler, bir daha dokunmak geri alır.
  *
  * @param kalanMetni yalnız şu anki vakitte ("1 sa 58 dk kaldı")
@@ -73,18 +72,12 @@ fun VakitSatiri(
     val sekil = RoundedCornerShape(24.dp)
     Row(
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(10.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
         modifier = modifier
             .fillMaxWidth()
-            .heightIn(min = 52.dp)
+            .heightIn(min = 48.dp)
             .clip(sekil)
             .background(zemin, sekil)
-            .then(
-                // Şu anki vakit: solda vakit tonunda şerit.
-                if (aktif) Modifier.drawBehind {
-                    drawRect(vakitRengi, Offset.Zero, Size(4.dp.toPx(), size.height))
-                } else Modifier
-            )
             .clickable(
                 enabled = satir.isaretlenebilir || geriAlinabilir,
                 role = Role.Button,
@@ -94,14 +87,9 @@ fun VakitSatiri(
             .semantics(mergeDescendants = true) { contentDescription = "$ad, $saat, $durum" }
             .padding(start = 14.dp, end = 12.dp, top = 6.dp, bottom = 6.dp),
     ) {
-        Text(
-            yerelRakam(saat),
-            style = RAKAM,
-            fontSize = MaterialTheme.typography.titleSmall.fontSize,
-            fontWeight = FontWeight.SemiBold,
-            color = yazi,
-            maxLines = 1,
-            modifier = Modifier.width(46.dp).clearAndSetSemantics { },
+        Box(
+            Modifier.size(width = 5.dp, height = 22.dp)
+                .background(vakitRengi.copy(alpha = if (satir.girdi || satir.kilindi) 1f else 0.5f), CircleShape),
         )
         Column(Modifier.weight(1f).clearAndSetSemantics { }) {
             // Ad KESİLMEZ, sütuna sığana dek küçülür: kare saatte "La'asar" "La'asa"ya, "Adhuhuri"
@@ -136,7 +124,18 @@ fun VakitSatiri(
                 )
             }
         }
-        DurumDairesi(satir.kilindi, if (aktif) vakitRengi else renk(SaatPaleti.IZ))
+        Text(
+            yerelRakam(saat),
+            style = RAKAM,
+            fontSize = MaterialTheme.typography.titleSmall.fontSize,
+            fontWeight = FontWeight.SemiBold,
+            color = yazi,
+            maxLines = 1,
+            modifier = Modifier.width(46.dp).clearAndSetSemantics { },
+        )
+        // Girmemiş vakitte halka çizilmez (işaretlenemez), yeri korunur: saatler alt alta kalır.
+        if (satir.girdi || satir.kilindi) DurumDairesi(satir.kilindi, if (aktif) vakitRengi else renk(SaatPaleti.METIN2))
+        else Spacer(Modifier.size(22.dp))
     }
 }
 
