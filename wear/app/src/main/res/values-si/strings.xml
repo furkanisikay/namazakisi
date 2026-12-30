@@ -66,7 +66,7 @@
     <string name="kildim_onayi">ඉටු කළ බව තහවුරු කරන්න</string>
     <string name="vazgecin">අවලංගු කරන්න</string>
     <string name="vazgec">අවලංගු කරන්න</string>
-    <string name="kerahat_vaktindesiniz">දැන් තහනම් වේලාවයි.</string>
+    <string name="gurub_namaza_dur">හිරු බැසීමට පෙර සලාතය සඳහා නැගිටින්න</string>
     <string name="kilindi_dua">ඉටු කළා. %1$s</string>
     <!-- Namaz modu (ui/CamiSatirlari) -->
     <string name="namaz_modu_acik_aciklama">සලාත් ප්‍රකාරය ක්‍රියාත්මකයි, %1$sට අවසන්. අක්‍රිය කිරීමට තට්ටු කරන්න</string>

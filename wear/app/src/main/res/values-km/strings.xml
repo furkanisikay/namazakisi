@@ -65,7 +65,7 @@
     <string name="kildim_onayi">បញ្ជាក់ បានសឡាតហើយ</string>
     <string name="vazgecin">បោះបង់</string>
     <string name="vazgec">បោះបង់</string>
-    <string name="kerahat_vaktindesiniz">ឥឡូវជាពេលហាមសឡាត។</string>
+    <string name="gurub_namaza_dur">ក្រោកសឡាតមុនថ្ងៃលិច</string>
     <string name="kilindi_dua">បានសឡាត។ %1$s</string>
     <!-- Namaz modu (ui/CamiSatirlari) -->
     <string name="namaz_modu_acik_aciklama">មុខងារសឡាតបើក ចប់ %1$s។ ប៉ះដើម្បីបិទ</string>

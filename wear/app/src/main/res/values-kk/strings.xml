@@ -66,7 +66,7 @@
     <string name="kildim_onayi">«Оқыдым» деп растау</string>
     <string name="vazgecin">Бас тарту</string>
     <string name="vazgec">Бас тарту</string>
-    <string name="kerahat_vaktindesiniz">Қазір мәкрүһ уақыт.</string>
+    <string name="gurub_namaza_dur">Күн батпай тұрып намазға тұр</string>
     <string name="kilindi_dua">Оқылды. %1$s</string>
     <!-- Namaz modu (ui/CamiSatirlari) -->
     <string name="namaz_modu_acik_aciklama">Намаз режимі қосулы, аяқталуы %1$s. Өшіру үшін түртіңіз</string>

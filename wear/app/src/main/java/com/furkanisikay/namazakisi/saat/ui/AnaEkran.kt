@@ -333,7 +333,7 @@ private fun BoxScope.AnIcerigi(
 @Composable
 private fun altMetni(a: SahneKarari.Alt): String? = when (a) {
     is SahneKarari.Alt.Metin -> a.yazi
-    SahneKarari.Alt.Kerahat -> stringResource(R.string.kerahat_vaktindesiniz)
+    SahneKarari.Alt.Kerahat -> stringResource(R.string.gurub_namaza_dur)
     is SahneKarari.Alt.KerahatSuresi -> "${stringResource(R.string.komplikasyon_kerahat)} ${a.sure}"
     SahneKarari.Alt.Kilindi -> stringResource(R.string.kilindi_isareti)
     is SahneKarari.Alt.Sonra -> stringResource(R.string.tile_sonra, a.sure)

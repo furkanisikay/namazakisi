@@ -65,7 +65,7 @@
     <string name="kildim_onayi">„Gebetet“ bestätigen</string>
     <string name="vazgecin">Abbrechen</string>
     <string name="vazgec">Abbrechen</string>
-    <string name="kerahat_vaktindesiniz">Jetzt ist Makruh-Zeit.</string>
+    <string name="gurub_namaza_dur">Beten Sie, bevor die Sonne untergeht</string>
     <string name="kilindi_dua">Gebetet. %1$s</string>
     <!-- Namaz modu (ui/CamiSatirlari) -->
     <string name="namaz_modu_acik_aciklama">Gebetsmodus an, endet um %1$s. Zum Ausschalten tippen</string>

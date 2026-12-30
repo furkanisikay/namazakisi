@@ -65,7 +65,7 @@
     <string name="kildim_onayi">Confermare Ho pregato</string>
     <string name="vazgecin">Annullare</string>
     <string name="vazgec">Annullare</string>
-    <string name="kerahat_vaktindesiniz">Ora è tempo makruh.</string>
+    <string name="gurub_namaza_dur">Si alzi per la preghiera prima del tramonto</string>
     <string name="kilindi_dua">Compiuta. %1$s</string>
     <!-- Namaz modu (ui/CamiSatirlari) -->
     <string name="namaz_modu_acik_aciklama">Modalità preghiera attiva, fino alle %1$s. Tocchi per disattivarla</string>

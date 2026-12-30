@@ -65,7 +65,7 @@
     <string name="kildim_onayi">نماز پڑھ لئی دی تصدیق کرو</string>
     <string name="vazgecin">منسوخ کرو</string>
     <string name="vazgec">منسوخ کرو</string>
-    <string name="kerahat_vaktindesiniz">ایس ویلے مکروہ وقت اے۔</string>
+    <string name="gurub_namaza_dur">سورج ڈُبن توں پہلاں نماز لئی کھڑے ہو جاؤ</string>
     <string name="kilindi_dua">ادا ہو گئی۔ %1$s</string>
     <!-- Namaz modu (ui/CamiSatirlari) -->
     <string name="namaz_modu_acik_aciklama">نماز موڈ چالو، اختتام %1$s۔ بند کرن لئی ٹیپ کرو</string>

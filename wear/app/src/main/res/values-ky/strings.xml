@@ -65,7 +65,7 @@
     <string name="kildim_onayi">«Окудум» дегенди ырастоо</string>
     <string name="vazgecin">Жокко чыгаруу</string>
     <string name="vazgec">Жокко чыгаруу</string>
-    <string name="kerahat_vaktindesiniz">Азыр макрух убакыт.</string>
+    <string name="gurub_namaza_dur">Күн батканча намазга тур</string>
     <string name="kilindi_dua">Окулду. %1$s</string>
     <!-- Namaz modu (ui/CamiSatirlari) -->
     <string name="namaz_modu_acik_aciklama">Намаз режими күйүк, %1$s бүтөт. Өчүрүү үчүн басыңыз</string>

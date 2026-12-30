@@ -66,7 +66,7 @@
     <string name="kildim_onayi">\"પઢી લીધી\"ની ખાતરી કરો</string>
     <string name="vazgecin">રદ કરો</string>
     <string name="vazgec">રદ કરો</string>
-    <string name="kerahat_vaktindesiniz">અત્યારે મકરૂહ સમય છે.</string>
+    <string name="gurub_namaza_dur">સૂર્ય આથમે તે પહેલાં નમાઝ માટે ઊભા થાઓ</string>
     <string name="kilindi_dua">પઢી લીધી. %1$s</string>
     <!-- Namaz modu (ui/CamiSatirlari) -->
     <string name="namaz_modu_acik_aciklama">નમાઝ મોડ ચાલુ, અંત %1$s. બંધ કરવા ટૅપ કરો</string>

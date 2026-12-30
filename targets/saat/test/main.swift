@@ -713,7 +713,7 @@ do {
     esitMi(sahne(temiz([]), gunes12 + 60 * dk).ust, "Öğleye", "sahne: gunes vaktinde ogleye")
     esitMi(sahne(temiz(["imsak"]), imsak12 + 10 * dk).ust, "Öğleye", "sahne: sabah kilindiysa gunese degil ogleye")
     let gurub = sahne(temiz([]), aksam12 - 20 * dk)
-    esitMi([gurub.alt, gurub.kerahat ? "k" : ""], ["Kerahat vaktindesiniz.", "k"], "sahne: kerahat soylenir")
+    esitMi([gurub.alt, gurub.kerahat ? "k" : ""], ["Güneş batmadan namaza dur", "k"], "sahne: kerahat soylenir")
     esitMi(gurub.tus, .kildim, "sahne: kerahatte dugme kalir")
     esitMi([gurub.acil, sahne(temiz([]), aksam12 - 10 * dk).acil], [false, true], "sahne: son 15 dk")
     let an = ikindi12 + 10 * dk

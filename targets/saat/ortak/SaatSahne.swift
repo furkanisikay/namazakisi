@@ -160,10 +160,10 @@ public enum SaatSahne {
             let cikis = m.bicim(m.cikisSaat, ["saat": saat(bitis)])
             return SaatSahneEkrani(
                 gokyuzu: vakit, ust: vm.ad(aktif.vakit), hedefMs: bitis, saat: "",
-                alt: kerahat ? sm.kerahatVakti : cikis, kerahat: kerahat, renk: vakit,
+                alt: kerahat ? sm.gurubNamaza : cikis, kerahat: kerahat, renk: vakit,
                 acil: bitis - simdiMs <= acilEsikDk * dk, tus: .kildim, satir: satirlar.first { $0.vakit == vakit },
                 halka: halka, nokta: nokta, fener: false,
-                aciklama: "\(vm.ad(aktif.vakit)), \(cikis). \(kerahat ? sm.kerahatVakti : m.cikisaKalan)"
+                aciklama: "\(vm.ad(aktif.vakit)), \(cikis). \(kerahat ? sm.gurubNamaza : m.cikisaKalan)"
             )
         }
         // Oruc gununde aksama dogru soru iftardir; ikindi kilinmadiysa vakit yukarida one gecti.

@@ -65,7 +65,7 @@
     <string name="kildim_onayi">“ሰገድኩ”ን አረጋግጥ</string>
     <string name="vazgecin">ሰርዝ</string>
     <string name="vazgec">ሰርዝ</string>
-    <string name="kerahat_vaktindesiniz">አሁን ሶላት ክልክል የሆነበት ወቅት ነው።</string>
+    <string name="gurub_namaza_dur">ፀሐይ ከመግባቷ በፊት ለሶላት ቁም</string>
     <string name="kilindi_dua">ተሰግዷል። %1$s</string>
     <!-- Namaz modu (ui/CamiSatirlari) -->
     <string name="namaz_modu_acik_aciklama">የሶላት ሁነታ በርቷል፣ በ%1$s ያበቃል። ለማጥፋት ይንኩ</string>

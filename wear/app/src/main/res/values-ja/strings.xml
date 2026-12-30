@@ -65,7 +65,7 @@
     <string name="kildim_onayi">「礼拝しました」を確認</string>
     <string name="vazgecin">キャンセル</string>
     <string name="vazgec">キャンセル</string>
-    <string name="kerahat_vaktindesiniz">今は礼拝が禁じられた時間です。</string>
+    <string name="gurub_namaza_dur">日没前に礼拝に立ってください</string>
     <string name="kilindi_dua">礼拝済み。%1$s</string>
     <!-- Namaz modu (ui/CamiSatirlari) -->
     <string name="namaz_modu_acik_aciklama">礼拝モードオン、%1$sに終了。タップでオフ</string>

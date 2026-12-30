@@ -65,7 +65,7 @@
     <string name="kildim_onayi">Επιβεβαίωση «Προσευχήθηκα»</string>
     <string name="vazgecin">Άκυρο</string>
     <string name="vazgec">Άκυρο</string>
-    <string name="kerahat_vaktindesiniz">Είναι αποδοκιμαστέα ώρα.</string>
+    <string name="gurub_namaza_dur">Προσευχηθείτε πριν δύσει ο ήλιος</string>
     <string name="kilindi_dua">Τελέστηκε. %1$s</string>
     <!-- Namaz modu (ui/CamiSatirlari) -->
     <string name="namaz_modu_acik_aciklama">Λειτουργία προσευχής ενεργή, λήγει %1$s. Πατήστε για απενεργοποίηση</string>

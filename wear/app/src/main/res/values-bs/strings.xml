@@ -65,7 +65,7 @@
     <string name="kildim_onayi">Potvrda „Klanjano”</string>
     <string name="vazgecin">Odustanite</string>
     <string name="vazgec">Odustanite</string>
-    <string name="kerahat_vaktindesiniz">Sada je mekruh vrijeme.</string>
+    <string name="gurub_namaza_dur">Stanite na namaz prije zalaska sunca</string>
     <string name="kilindi_dua">Klanjano. %1$s</string>
     <!-- Namaz modu (ui/CamiSatirlari) -->
     <string name="namaz_modu_acik_aciklama">Režim namaza uključen, do %1$s. Dodirnite da ga isključite</string>

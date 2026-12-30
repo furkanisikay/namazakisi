@@ -391,7 +391,7 @@ kare 24-tile-geri-al 1 || true
 adb shell input keyevent KEYCODE_BACK
 an_karesi 16-kusluk 10:20 --kilindi || true
 an_karesi 25-ogle 14:20 || true
-an_karesi 17-kerahat 17:30 || true
+an_karesi 17-kerahat 17:40 || true
 an_karesi 18-aksam 18:10 --kilindi || true
 an_karesi 19-yatsi 21:30 || true
 # Camideyim sorusu ve "camidesiniz": telefonun gonderdigi durumun aynisi.

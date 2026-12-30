@@ -65,7 +65,7 @@
     <string name="kildim_onayi">Потврдете Клањав</string>
     <string name="vazgecin">Откажете</string>
     <string name="vazgec">Откажете</string>
-    <string name="kerahat_vaktindesiniz">Сега е мекрух време.</string>
+    <string name="gurub_namaza_dur">Станете на намаз пред зајдисонце</string>
     <string name="kilindi_dua">Клањано. %1$s</string>
     <!-- Namaz modu (ui/CamiSatirlari) -->
     <string name="namaz_modu_acik_aciklama">Режимот за намаз е вклучен, до %1$s. Допрете за да го исклучите</string>

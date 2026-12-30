@@ -65,7 +65,7 @@
     <string name="kildim_onayi">Konfirmoni \"E fala\"</string>
     <string name="vazgecin">Anuloni</string>
     <string name="vazgec">Anulo</string>
-    <string name="kerahat_vaktindesiniz">Tani është koha mekruh.</string>
+    <string name="gurub_namaza_dur">Ngrihuni për namaz para se të perëndojë dielli</string>
     <string name="kilindi_dua">U fal. %1$s</string>
     <!-- Namaz modu (ui/CamiSatirlari) -->
     <string name="namaz_modu_acik_aciklama">Modaliteti i namazit aktiv, deri %1$s. Prekni për ta çaktivizuar</string>

@@ -65,7 +65,7 @@
     <string name="kildim_onayi">தொழுதேன் என உறுதிப்படுத்துக</string>
     <string name="vazgecin">ரத்துசெய்க</string>
     <string name="vazgec">ரத்துசெய்க</string>
-    <string name="kerahat_vaktindesiniz">இப்போது தொழக் கூடாத நேரம்.</string>
+    <string name="gurub_namaza_dur">சூரியன் மறையும் முன் தொழுகைக்கு நில்லுங்கள்</string>
     <string name="kilindi_dua">தொழுதாகிவிட்டது. %1$s</string>
     <!-- Namaz modu (ui/CamiSatirlari) -->
     <string name="namaz_modu_acik_aciklama">தொழுகைப் பயன்முறை இயக்கத்தில், முடிவு %1$s. முடக்கத் தட்டவும்</string>

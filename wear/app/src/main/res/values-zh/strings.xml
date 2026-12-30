@@ -65,7 +65,7 @@
     <string name="kildim_onayi">确认“我礼了”</string>
     <string name="vazgecin">取消</string>
     <string name="vazgec">取消</string>
-    <string name="kerahat_vaktindesiniz">现在是禁止礼拜的时间。</string>
+    <string name="gurub_namaza_dur">日落前起身礼拜</string>
     <string name="kilindi_dua">已礼拜。%1$s</string>
     <!-- Namaz modu (ui/CamiSatirlari) -->
     <string name="namaz_modu_acik_aciklama">礼拜模式已开启，%1$s结束。点按可关闭</string>

@@ -65,7 +65,7 @@
     <string name="kildim_onayi">\"ഞാൻ നമസ്കരിച്ചു\" സ്ഥിരീകരിക്കുക</string>
     <string name="vazgecin">റദ്ദാക്കുക</string>
     <string name="vazgec">റദ്ദാക്കുക</string>
-    <string name="kerahat_vaktindesiniz">ഇപ്പോൾ കറാഹത്ത് സമയമാണ്.</string>
+    <string name="gurub_namaza_dur">സൂര്യൻ അസ്തമിക്കും മുമ്പ് നമസ്കരിക്കുക</string>
     <string name="kilindi_dua">നമസ്കരിച്ചു. %1$s</string>
     <!-- Namaz modu (ui/CamiSatirlari) -->
     <string name="namaz_modu_acik_aciklama">നമസ്കാര മോഡ് ഓൺ, %1$s-ന് തീരും. ഓഫാക്കാൻ ടാപ്പ് ചെയ്യുക</string>

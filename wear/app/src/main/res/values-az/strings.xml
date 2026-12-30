@@ -65,7 +65,7 @@
     <string name="kildim_onayi">Qıldım təsdiqi</string>
     <string name="vazgecin">Ləğv edin</string>
     <string name="vazgec">Ləğv et</string>
-    <string name="kerahat_vaktindesiniz">Hazırda məkruh vaxtdır.</string>
+    <string name="gurub_namaza_dur">Günəş batmadan namaza dur</string>
     <string name="kilindi_dua">Qılındı. %1$s</string>
     <!-- Namaz modu (ui/CamiSatirlari) -->
     <string name="namaz_modu_acik_aciklama">Namaz rejimi açıqdır, bitmə %1$s. Bağlamaq üçün toxunun</string>

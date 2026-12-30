@@ -65,7 +65,7 @@
     <string name="kildim_onayi">"ನಮಾಝ್ ಮಾಡಿದೆ" ದೃಢೀಕರಿಸಿ</string>
     <string name="vazgecin">ರದ್ದುಮಾಡಿ</string>
     <string name="vazgec">ರದ್ದುಮಾಡಿ</string>
-    <string name="kerahat_vaktindesiniz">ಈಗ ಮಕ್ರೂಹ್ ಸಮಯ.</string>
+    <string name="gurub_namaza_dur">ಸೂರ್ಯ ಮುಳುಗುವ ಮೊದಲು ನಮಾಝಿಗೆ ನಿಲ್ಲಿರಿ</string>
     <string name="kilindi_dua">ನಿರ್ವಹಿಸಲಾಗಿದೆ. %1$s</string>
     <!-- Namaz modu (ui/CamiSatirlari) -->
     <string name="namaz_modu_acik_aciklama">ನಮಾಝ್ ಮೋಡ್ ಆನ್, ಮುಕ್ತಾಯ %1$s. ಆಫ್ ಮಾಡಲು ಟ್ಯಾಪ್ ಮಾಡಿ</string>

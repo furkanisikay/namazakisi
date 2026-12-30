@@ -66,7 +66,7 @@
     <string name="kildim_onayi">Sahkan Sudah solat</string>
     <string name="vazgecin">Batal</string>
     <string name="vazgec">Batal</string>
-    <string name="kerahat_vaktindesiniz">Sekarang waktu makruh.</string>
+    <string name="gurub_namaza_dur">Dirikan solat sebelum matahari terbenam</string>
     <string name="kilindi_dua">Ditunaikan. %1$s</string>
     <!-- Namaz modu (ui/CamiSatirlari) -->
     <string name="namaz_modu_acik_aciklama">Mod Solat hidup, tamat %1$s. Ketik untuk mematikannya</string>

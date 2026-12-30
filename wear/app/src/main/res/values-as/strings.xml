@@ -65,7 +65,7 @@
     <string name="kildim_onayi">নামাজ পঢ়িছোঁ নিশ্চিত কৰক</string>
     <string name="vazgecin">বাতিল কৰক</string>
     <string name="vazgec">বাতিল কৰক</string>
-    <string name="kerahat_vaktindesiniz">এতিয়া মাকৰূহ সময়।</string>
+    <string name="gurub_namaza_dur">সূৰ্য ডুব যোৱাৰ আগতে নামাজত থিয় হওক</string>
     <string name="kilindi_dua">পঢ়া হ’ল। %1$s</string>
     <!-- Namaz modu (ui/CamiSatirlari) -->
     <string name="namaz_modu_acik_aciklama">নামাজ ম’ড অন, %1$s বজাত শেষ। অফ কৰিবলৈ টিপক</string>

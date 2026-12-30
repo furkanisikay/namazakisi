@@ -66,7 +66,7 @@
     <string name="kildim_onayi">«Oʻqidim»ni tasdiqlash</string>
     <string name="vazgecin">Bekor qilish</string>
     <string name="vazgec">Bekor qilish</string>
-    <string name="kerahat_vaktindesiniz">Hozir makruh vaqt.</string>
+    <string name="gurub_namaza_dur">Қуёш ботмасдан намозга тур</string>
     <string name="kilindi_dua">Oʻqildi. %1$s</string>
     <!-- Namaz modu (ui/CamiSatirlari) -->
     <string name="namaz_modu_acik_aciklama">Namoz rejimi yoniq, tugashi %1$s. Oʻchirish uchun bosing</string>

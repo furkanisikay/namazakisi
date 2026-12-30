@@ -65,7 +65,7 @@
     <string name="kildim_onayi">אישור \"התפללתי\"</string>
     <string name="vazgecin">ביטול</string>
     <string name="vazgec">ביטול</string>
-    <string name="kerahat_vaktindesiniz">עכשיו זמן מכרוה.</string>
+    <string name="gurub_namaza_dur">עמדו לתפילה לפני השקיעה</string>
     <string name="kilindi_dua">בוצעה. %1$s</string>
     <!-- Namaz modu (ui/CamiSatirlari) -->
     <string name="namaz_modu_acik_aciklama">מצב תפילה פעיל, מסתיים ב-%1$s. הקישו כדי לכבות</string>

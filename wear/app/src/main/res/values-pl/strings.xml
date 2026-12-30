@@ -65,7 +65,7 @@
     <string name="kildim_onayi">Potwierdź „Odprawiono”</string>
     <string name="vazgecin">Anuluj</string>
     <string name="vazgec">Anuluj</string>
-    <string name="kerahat_vaktindesiniz">Teraz jest czas niezalecany.</string>
+    <string name="gurub_namaza_dur">Stań do modlitwy przed zachodem słońca</string>
     <string name="kilindi_dua">Odprawiona. %1$s</string>
     <!-- Namaz modu (ui/CamiSatirlari) -->
     <string name="namaz_modu_acik_aciklama">Tryb modlitwy wł., koniec %1$s. Dotknij, aby wyłączyć</string>
