@@ -11,6 +11,7 @@ import { SECDE_AYETLERI } from '../../../../core/rehber/namazlar';
 import { useAktifDil, useMetin } from '../../../hooks/useMetin';
 import { YonluIkon } from '../../common/YonluIkon';
 import { surumuKoru } from '../../metin/surumuKoru';
+import { ArapcaMetin } from '../ArapcaMetin';
 
 const ARAPCA = 36;
 const MEAL = 21;
@@ -74,11 +75,10 @@ export const OkunanAyet: React.FC<Props> = ({ ayet, genislik, yukseklik, renk, p
       {/* Anahtar: aynı yükseklikte kalan adımda da onLayout gelsin. */}
       <View key={`${anahtar}#${adim}`} testID="gunun-ayeti-kart" onLayout={olc} style={{ paddingHorizontal: 30, alignItems: 'center', opacity: boy ? 1 : 0 }}>
         {perde ? <View pointerEvents="none" style={{ position: 'absolute', top: 0, bottom: 0, left: 14, right: 14, borderRadius: 22, backgroundColor: perde.renk, opacity: perde.opaklik }} /> : null}
-        {/* rakamKoru: Tanzil metni birebir; metin kapısı (rakam, Urduca yazı tipi) dokunmaz.
-            key: Android'de rengi güncellenen Text taşan kesrayı yeniden kesiyor; yeniden kurulur. */}
-        <Text key={renk} rakamKoru style={{ fontFamily: arapcaTipi, fontSize: arapca, lineHeight: arapca * 1.9, overflow: 'visible', textAlign: 'center', writingDirection: 'rtl', color: renk }}>
+        {/* rakamKoru: Tanzil metni birebir; metin kapısı (rakam, Urduca yazı tipi) dokunmaz. */}
+        <ArapcaMetin rakamKoru style={{ fontFamily: arapcaTipi, fontSize: arapca, lineHeight: arapca * 1.9, textAlign: 'center', color: renk }}>
           {ayet.ar}
-        </Text>
+        </ArapcaMetin>
         <Text style={{ marginTop: 14, fontFamily: ayet.meal ? mealTipi : undefined, fontSize: ayet.meal ? meal : 14, lineHeight: ayet.meal ? meal * 1.45 : 20, textAlign: 'center', color: renk }}>
           {ayet.meal ?? m.sayfa.mealYok}
         </Text>
