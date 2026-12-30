@@ -278,6 +278,7 @@ class BugunTileServisi : TileService() {
                     .setMaxLines(2)
                     .setMultilineAlignment(LayoutElementBuilders.TEXT_ALIGN_CENTER)
                     .setFontStyle(TileOrtak.yaziStili(13f, renk, false))
+                    .setModifiers(TileOrtak.koyuZemin())
                     .build()
             )
             .build()

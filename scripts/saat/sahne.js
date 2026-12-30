@@ -69,7 +69,7 @@ return t};
 function gokyuzu(v,en=200,o1={}){const L=V[v],m=en/2;D='';let t=r(0,0,en,200,lg(L.s.map(([a,c])=>[a*.92,c])));
 if(L.yl){tohum=33;for(let i=0;i<38;i++)t+=o(R()*en,R()*110,.25+R()*.55,'#fff',undefined,`opacity="${f((.3+R()*.7)*L.yl)}"`)}
 if(L.ay)t+=ayFaz(en-38,58,7,.67);
-if(L.gu){const x={gunes:28,ogle:en===200?m+34:32,ikindi:en-27}[v],y={gunes:134,ogle:en===200?30:24,ikindi:131}[v];t+=hale(x,y,58,L.h,L.ha)+o(x,y,6.5,'#fffdf0')}
+if(L.gu){const x={gunes:28,ogle:en===200?m+34:32,ikindi:en-27}[v],y={gunes:134,ogle:en===200?30:24,ikindi:131}[v];t+=hale(x,y,58,L.h,L.ha)+(v==='ogle'?'':o(x,y,6.5,'#fffdf0'))}// öğlede disk yok: yazı örtüsü onu gri lekeye çeviriyordu, güneşi halkadaki nokta gösterir
 if(L.bat)t+=hale(en-20,148,90,L.h,.9)+o(en-20,151,8,'#ffe2ae');
 t+=hale(m,150,100,L.h,L.ha*.5)+[[18,96,.42,1],[en-8,84,.5,.8],[m+10,118,.34,.6]].map(([x,y,s,a])=>bulut(x,y,s,L.bu[0],L.bu[1]*a)).join('');
 t+=p(`M0 146C30 132 60 138 ${m} 142C${m+30} 132 ${en-20} 134 ${en} 140V200H0Z`,L.t[0])+p(`M0 156C24 146 50 150 ${m} 152C${m+34} 144 ${en-16} 146 ${en} 150V200H0Z`,L.t[1]);

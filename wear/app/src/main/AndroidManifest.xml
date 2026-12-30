@@ -150,7 +150,7 @@
                 android:resource="@drawable/tile_onizleme" />
         </service>
 
-        <!-- "Bugün" tile'ı (issue #281): beş vakit + iki dokunuşla "Kıldım". -->
+        <!-- "Bugün" tile'ı (issue #281): beş vakit + tek dokunuşla "Kıldım". -->
         <service
             android:name=".tile.BugunTileServisi"
             android:exported="true"

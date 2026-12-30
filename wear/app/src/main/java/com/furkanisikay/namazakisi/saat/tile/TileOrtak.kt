@@ -154,6 +154,22 @@ object TileOrtak {
     const val ALT_YAZI = 0xFFE6EAF2L
     private const val ORTU = 0x66050916
 
+    /** Alt satırların zemini: caminin ışıklı pencereleri tam bu yazıların arkasına denk gelir. */
+    fun koyuZemin(): ModifiersBuilders.Modifiers =
+        ModifiersBuilders.Modifiers.Builder()
+            .setBackground(
+                ModifiersBuilders.Background.Builder()
+                    .setColor(renk(0xD9101624))
+                    .setCorner(ModifiersBuilders.Corner.Builder().setRadius(dp(14f)).build())
+                    .build(),
+            )
+            .setPadding(
+                ModifiersBuilders.Padding.Builder()
+                    .setStart(dp(12f)).setEnd(dp(12f)).setTop(dp(4f)).setBottom(dp(4f))
+                    .build(),
+            )
+            .build()
+
     fun renk(argbDegeri: Long) = argb(SaatPaleti.int(argbDegeri))
 
     fun yaziStili(boyut: Float, renk: Long, kalin: Boolean): LayoutElementBuilders.FontStyle =

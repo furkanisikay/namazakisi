@@ -129,24 +129,9 @@ class VakitTileServisi : TileService() {
             )
         if (sonrakiler.isNotEmpty()) {
             sutun.addContent(LayoutElementBuilders.Spacer.Builder().setHeight(dp(8f)).build())
-            // Koyu zemin: caminin ışıklı pencereleri bu iki satırın arkasına denk gelir.
             sutun.addContent(
                 LayoutElementBuilders.Column.Builder()
-                    .setModifiers(
-                        ModifiersBuilders.Modifiers.Builder()
-                            .setBackground(
-                                ModifiersBuilders.Background.Builder()
-                                    .setColor(TileOrtak.renk(0xD9101624))
-                                    .setCorner(ModifiersBuilders.Corner.Builder().setRadius(dp(14f)).build())
-                                    .build()
-                            )
-                            .setPadding(
-                                ModifiersBuilders.Padding.Builder()
-                                    .setStart(dp(14f)).setEnd(dp(14f)).setTop(dp(5f)).setBottom(dp(5f))
-                                    .build()
-                            )
-                            .build()
-                    )
+                    .setModifiers(TileOrtak.koyuZemin())
                     .apply { for (v in sonrakiler) addContent(sonrakiSatiri(v, dil)) }
                     .build()
             )

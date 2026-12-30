@@ -356,7 +356,8 @@ elif hazir_bekle 'Kıldım|Kapat'; then
   for _ in 1 2 3; do
     adb shell date "${DUN:0:4}0651${DUN:4:4}.00" >/dev/null 2>&1 || true
     sleep 3
-    [ "$(adb shell date +%H:%M | tr -d '\r')" = "06:51" ] && break
+    dump_al
+    grep -q '06:51' /tmp/saat-ui.xml && break
   done
   echo "cekim ani saat: $(adb shell date +%H:%M | tr -d '\r')"
   kare 10-uyandirma 0 || true
@@ -389,6 +390,7 @@ adb shell input tap $((G / 2)) $((Y * 59 / 100))
 kare 24-tile-geri-al 1 || true
 adb shell input keyevent KEYCODE_BACK
 an_karesi 16-kusluk 10:20 --kilindi || true
+an_karesi 25-ogle 14:20 || true
 an_karesi 17-kerahat 17:30 || true
 an_karesi 18-aksam 18:10 --kilindi || true
 an_karesi 19-yatsi 21:30 || true
