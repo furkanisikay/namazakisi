@@ -94,12 +94,13 @@ function tohumYuku(simdiMs = Date.now(), simdikiKilindi = false) {
         // Sessiz uyandirma ekrani (`UyandirmaAktivite`) karesi icin TEK kayit. Ani ve son
         // ani DUNDE: zincir onu hic calmaz (pencere gecmis); ekran kaydi kimlikle bulup
         // cizer. Metin uygulamanin gercek muhafiz bicimi (basligiOlustur +
-        // muhafizMetinYardimcisi). Kare hatti saati 06:26'ya alip ekrani acar.
+        // muhafizMetinYardimcisi). Kare hatti saati dunun 06:51'ine alip ekrani acar;
+        // bitis 07:16 → "Güneşe 25 dk" (telefonun alarm karesiyle ayni an).
         uyandirma: [
             {
                 id: UYANDIRMA_KARE_KIMLIGI,
-                ms: gunler[0].vakitler.imsak + 5 * 60_000,
-                sonMs: gunler[0].vakitler.gunes,
+                ms: Date.parse(`${dun}T06:16:00+03:00`),
+                sonMs: Date.parse(`${dun}T07:16:30+03:00`),
                 tarih: gunler[0].tarih,
                 tur: 'imsak',
                 baslik: 'Sabah · 25 dk kaldı ⏰',

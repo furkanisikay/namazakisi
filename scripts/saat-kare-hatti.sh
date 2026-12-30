@@ -342,7 +342,8 @@ adb shell am force-stop "$PAKET"
 adb shell settings put global auto_time 0 || true
 adb shell settings put global auto_time_zone 0 || true
 GUN="$(adb shell date +%m%d%Y | tr -d '\r')"
-if [ ${#GUN} -eq 8 ] && adb shell date "${GUN:0:4}0651${GUN:4:4}.00" >/dev/null 2>&1; then
+DUN="$(date -d "${GUN:4:4}-${GUN:0:2}-${GUN:2:2} -1 day" +%m%d%Y)"
+if [ ${#GUN} -eq 8 ] && adb shell date "${DUN:0:4}0651${DUN:4:4}.00" >/dev/null 2>&1; then
   echo "saat: $(adb shell date +%H:%M | tr -d '\r')"
 else
   echo "UYARI: saat 06:51'e alinamadi (root yok?)"
@@ -353,7 +354,7 @@ elif hazir_bekle 'Kıldım|Kapat'; then
   # Emulator saati ana makineyle yeniden esitleyebiliyor (bir kosuda kare 21:56 gosterdi):
   # cekimden hemen once saati yeniden kur, ekrandaki saat guncellensin, sonra cek.
   for _ in 1 2 3; do
-    adb shell date "${GUN:0:4}0651${GUN:4:4}.00" >/dev/null 2>&1 || true
+    adb shell date "${DUN:0:4}0651${DUN:4:4}.00" >/dev/null 2>&1 || true
     sleep 3
     [ "$(adb shell date +%H:%M | tr -d '\r')" = "06:51" ] && break
   done
@@ -378,6 +379,15 @@ an_karesi() {
   kare "$ad" 1
 }
 an_karesi 15-sabah 07:40 || true
+# Kilinmamis vakitte "Bugün" karti ve karttaki "Kıldım" dokunusundan sonraki "Geri al".
+# Kart kaldirilip yeniden eklenir: eski girdileri yeni saate ait degildir.
+adb shell am force-stop "$PAKET"
+adb shell am broadcast -a com.google.android.wearable.app.DEBUG_SURFACE \
+  --es operation remove-tile --ecn component "$PAKET/$SINIF.tile.BugunTileServisi" || true
+tile_goster BugunTileServisi 23-tile-kildim || true
+adb shell input tap $((G / 2)) $((Y * 59 / 100))
+kare 24-tile-geri-al 1 || true
+adb shell input keyevent KEYCODE_BACK
 an_karesi 16-kusluk 10:20 --kilindi || true
 an_karesi 17-kerahat 17:30 || true
 an_karesi 18-aksam 18:10 --kilindi || true
