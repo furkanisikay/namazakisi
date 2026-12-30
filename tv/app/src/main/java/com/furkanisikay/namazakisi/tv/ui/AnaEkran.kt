@@ -294,7 +294,8 @@ private fun OlaganYazi(g: PanoGirdisi, p: PanoAni, gezilen: Vakit?, menuOrani: F
 @Composable
 fun SaatVeKalan(saat: String, kalan: String?, ek: String?, modifier: Modifier = Modifier, saatBoyu: TextUnit = 146.sp) {
     Column(modifier.padding(start = 56.dp, top = 72.dp, end = 56.dp)) {
-        SahneYazisi(saat.yerelRakam(), saatBoyu, Modifier.graphicsLayer { translationX = -4.dp.toPx() }, enKucuk = .5f)
+        // Saat esnektir: yüksek satırlı yazıda (Arapça) alttaki cümle kesilmesin.
+        SahneYazisi(saat.yerelRakam(), saatBoyu, Modifier.weight(1f, fill = false).graphicsLayer { translationX = -4.dp.toPx() }, enKucuk = .5f)
         if (kalan != null) SahneYazisi(kalan.yerelRakam(), 38.sp, Modifier.widthIn(max = 520.dp))
         if (ek != null) {
             Spacer(Modifier.height(6.dp))
