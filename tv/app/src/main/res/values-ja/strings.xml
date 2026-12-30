@@ -25,7 +25,6 @@
     <string name="pano_siradaki_vakit">次の礼拝時間</string>
     <!-- Eşleştirme (ui/EslemeEkrani). Etiketler telefondaki JS rehberiyle birebir: 「スマートフォンを追加」「コードを入力」「都市を自分で選ぶ」「追加」. -->
     <string name="kodla_girin">コードを入力</string>
-    <string name="ili_kendim_secin">都市を自分で選ぶ</string>
     <string name="yeniden_deneyin">再試行</string>
     <string name="telefon_varsayilan">スマートフォン</string>
     <string name="esleme_ekleniyor">%1$sを追加中</string>
@@ -58,7 +57,6 @@
     <string name="ayar_konum">場所：%1$s</string>
     <string name="ayar_konum_yok">場所が選ばれていません</string>
     <string name="ayar_telefon_ekleyin">スマートフォンを追加</string>
-    <string name="ayar_konumu_kodla">コードで場所を入力</string>
     <string name="ayar_bagli_telefonlar">このテレビに接続したスマートフォン</string>
     <string name="ayar_telefon_yok">まだスマートフォンが追加されていません。左の「%1$s」を使って、表示されたコードを読み取ってください。</string>
     <string name="kaldirin">削除</string>

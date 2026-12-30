@@ -25,7 +25,6 @@
     <string name="pano_siradaki_vakit">wakati wa Swala unaofuata</string>
     <!-- Eşleştirme (ui/EslemeEkrani). Etiketler telefondaki JS rehberiyle birebir: "Ongeza simu yako", "Weka msimbo", "Nitachagua mji mwenyewe", "Ongeza". -->
     <string name="kodla_girin">Weka msimbo</string>
-    <string name="ili_kendim_secin">Nitachagua mji mwenyewe</string>
     <string name="yeniden_deneyin">Jaribu tena</string>
     <string name="telefon_varsayilan">Simu</string>
     <string name="esleme_ekleniyor">Inaongeza %1$s</string>
@@ -58,7 +57,6 @@
     <string name="ayar_konum">Mahali: %1$s</string>
     <string name="ayar_konum_yok">Hakuna mahali palipochaguliwa</string>
     <string name="ayar_telefon_ekleyin">Ongeza simu</string>
-    <string name="ayar_konumu_kodla">Weka mahali kwa msimbo</string>
     <string name="ayar_bagli_telefonlar">Simu zilizounganishwa na TV hii</string>
     <string name="ayar_telefon_yok">Bado hakuna simu iliyoongezwa. Tumia “%1$s” upande wa kushoto na uchanganue msimbo unaoonekana.</string>
     <string name="kaldirin">Ondoa</string>

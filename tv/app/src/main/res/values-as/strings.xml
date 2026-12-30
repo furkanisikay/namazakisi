@@ -25,7 +25,6 @@
     <string name="pano_siradaki_vakit">পৰৱৰ্তী নামাজৰ সময়</string>
     <!-- Eşleştirme (ui/EslemeEkrani). Etiketler telefondaki JS rehberiyle birebir: "আপোনাৰ ফ’ন যোগ কৰক", "ক’ড লিখক", "মই নিজে চহৰ বাছনি কৰিম", "যোগ কৰক". -->
     <string name="kodla_girin">ক’ড লিখক</string>
-    <string name="ili_kendim_secin">মই নিজে চহৰ বাছনি কৰিম</string>
     <string name="yeniden_deneyin">পুনৰ চেষ্টা কৰক</string>
     <string name="telefon_varsayilan">ফ’ন</string>
     <string name="esleme_ekleniyor">%1$s যোগ কৰা হৈছে</string>
@@ -58,7 +57,6 @@
     <string name="ayar_konum">অৱস্থান: %1$s</string>
     <string name="ayar_konum_yok">কোনো অৱস্থান বাছনি কৰা হোৱা নাই</string>
     <string name="ayar_telefon_ekleyin">ফ’ন যোগ কৰক</string>
-    <string name="ayar_konumu_kodla">ক’ডেৰে অৱস্থান লিখক</string>
     <string name="ayar_bagli_telefonlar">এই TV-ৰ সৈতে সংযুক্ত ফ’ন</string>
     <string name="ayar_telefon_yok">এতিয়াও কোনো ফ’ন যোগ কৰা হোৱা নাই। বাওঁফালৰ “%1$s” ব্যৱহাৰ কৰি দেখা যোৱা ক’ডটো স্কেন কৰক।</string>
     <string name="kaldirin">আঁতৰাওক</string>

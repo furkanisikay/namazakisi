@@ -67,7 +67,6 @@ import androidx.compose.ui.unit.LayoutDirection
 import com.furkanisikay.namazakisi.tv.cekirdek.Sigdirma
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.tv.material3.Border
 import androidx.tv.material3.LocalContentColor
 import androidx.tv.material3.ClickableSurfaceDefaults
 import androidx.tv.material3.Surface
@@ -82,6 +81,11 @@ import kotlinx.coroutines.launch
 private const val KUTU_EN = 54
 private const val KUTU_ARA = 10
 private const val GRUP_ARA = 24
+
+private const val IGNE_BOYU = 150
+
+/** Satırın merkezinden, başa yaslı iğnenin merkezine (dp). */
+private const val IGNE_PAYI = (7 * KUTU_EN + 5 * KUTU_ARA + GRUP_ARA - IGNE_BOYU) / 2f
 
 /** Kutunun satır merkezine göre yatay konumu (dp): katlanma sahnesi kutuları buraya çeker. */
 private fun kutuMerkezi(i: Int): Float {
@@ -202,7 +206,7 @@ fun KodGirisEkrani(
                 YaziyiSigdir {
                     Column {
                         if (il == null) {
-                            Text(stringResource(R.string.kod_baslik), color = Renkler.metin, fontSize = 36.sp, lineHeight = 44.sp, fontWeight = FontWeight.SemiBold)
+                            Text(stringResource(R.string.kod_baslik), color = Renkler.metin, fontFamily = BuyukYazi, fontSize = 36.sp, lineHeight = 44.sp, fontWeight = FontWeight.SemiBold)
                             Spacer(Modifier.height(10.dp))
                             Text(
                                 stringResource(R.string.kod_yol),
@@ -211,7 +215,7 @@ fun KodGirisEkrani(
                         } else {
                             Text(stringResource(R.string.konumunuz_geldi), color = Renkler.metinIkincil, fontSize = 30.sp)
                             Spacer(Modifier.height(8.dp))
-                            Text(il.ad, color = Renkler.metin, fontSize = 60.sp, fontWeight = FontWeight.SemiBold)
+                            Text(il.ad, color = Renkler.metin, fontFamily = BuyukYazi, fontSize = 60.sp, fontWeight = FontWeight.SemiBold)
                         }
                     }
                 }
@@ -220,8 +224,10 @@ fun KodGirisEkrani(
 
             // Kutular → katlanınca iğne. Kod her dilde soldan sağa dolar (sağdan sola arayüzde de;
             // telefondaki kodla aynı sıra), katlanma kaydırması da soldan sağa sıraya göre hesaplanır.
+            // İğne yazının hizasında, satırın başında durur; kutular oraya katlanır.
+            val basa = if (LocalLayoutDirection.current == LayoutDirection.Rtl) IGNE_PAYI else -IGNE_PAYI
+            Box(Modifier.fillMaxWidth().height(150.dp), contentAlignment = Alignment.CenterStart) {
             CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
-            Box(Modifier.fillMaxWidth().height(150.dp), contentAlignment = Alignment.Center) {
                 Row(
                     Modifier.graphicsLayer {
                         translationX = with(yogunluk) { (titreme(titre.value) * 20).dp.toPx() }
@@ -239,7 +245,7 @@ fun KodGirisEkrani(
                             aktif = gelen == null && i == haneler.length,
                             hatali = hatali,
                             modifier = Modifier.graphicsLayer {
-                                translationX = with(yogunluk) { (-kutuMerkezi(i) * yerel).dp.toPx() }
+                                translationX = with(yogunluk) { ((basa - kutuMerkezi(i)) * yerel).dp.toPx() }
                                 val o = 1f - yerel
                                 scaleX = o; scaleY = o
                                 alpha = o
@@ -248,7 +254,7 @@ fun KodGirisEkrani(
                     }
                 }
                 if (igne.value > 0f || halka.value > 0f) {
-                    Canvas(Modifier.size(150.dp)) { igneCiz(igne.value, halka.value, Renkler.birincil, Renkler.birincil) }
+                    Canvas(Modifier.size(IGNE_BOYU.dp)) { igneCiz(igne.value, halka.value, Renkler.birincil, Renkler.birincil) }
                 }
             }
             }
@@ -387,11 +393,10 @@ private fun Tus(
             containerColor = Renkler.geceKart,
             contentColor = Renkler.metin,
             focusedContainerColor = Renkler.metin,
-            focusedContentColor = Renkler.arkaplan,
+            focusedContentColor = ODAK_YAZISI,
             disabledContainerColor = Renkler.geceKart.copy(alpha = 0.5f),
             disabledContentColor = Renkler.metinIkincil,
         ),
-        border = ClickableSurfaceDefaults.border(focusedBorder = Border(BorderStroke(2.dp, Renkler.birincil))),
         scale = ClickableSurfaceDefaults.scale(focusedScale = 1.08f),
     ) {
         Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {

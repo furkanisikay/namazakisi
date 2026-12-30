@@ -244,7 +244,7 @@ fun EslemeEkrani(
                 Spacer(Modifier.height(22.dp))
                 Row(Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(29.dp)) {
                     QrKarti(qr.metin, katlanma.value, igne.value, halka.value, gelen != null)
-                    Column(Modifier.widthIn(max = 260.dp).padding(top = 8.dp)) {
+                    Column(Modifier.widthIn(max = 200.dp).padding(top = 8.dp)) {
                         gelen?.let { SahneYazisi(it.ad, 40.sp, Modifier.belir()) }
                         SahneYazisi(
                             stringResource(

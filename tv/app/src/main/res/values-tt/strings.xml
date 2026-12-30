@@ -26,7 +26,6 @@
     <string name="pano_siradaki_vakit">чираттагы намаз вакыты</string>
     <!-- Eşleştirme (ui/EslemeEkrani). Etiketler telefondaki JS rehberiyle birebir: «Телефоныгызны өстәгез», «Код белән кертү», «Шәһәремне үзем сайлыйм», «Өстәү». -->
     <string name="kodla_girin">Код белән кертү</string>
-    <string name="ili_kendim_secin">Шәһәремне үзем сайлыйм</string>
     <string name="yeniden_deneyin">Кабатлап карау</string>
     <string name="telefon_varsayilan">Телефон</string>
     <string name="esleme_ekleniyor">%1$s өстәлә</string>
@@ -59,7 +58,6 @@
     <string name="ayar_konum">Урын: %1$s</string>
     <string name="ayar_konum_yok">Урын сайланмаган</string>
     <string name="ayar_telefon_ekleyin">Телефон өстәү</string>
-    <string name="ayar_konumu_kodla">Урынны код белән кертү</string>
     <string name="ayar_bagli_telefonlar">Бу телевизорга тоташкан телефоннар</string>
     <string name="ayar_telefon_yok">Әлегә телефон өстәлмәгән. Сулдагы “%1$s” белән чыккан кодны сканерлагыз.</string>
     <string name="kaldirin">Бетерү</string>

@@ -26,7 +26,6 @@
     <string name="pano_siradaki_vakit">следующее время намаза</string>
     <!-- Eşleştirme (ui/EslemeEkrani). Etiketler telefondaki JS rehberiyle birebir: «Добавьте телефон», «Ввести код», «Выбрать провинцию самостоятельно», «Добавить». -->
     <string name="kodla_girin">Ввести код</string>
-    <string name="ili_kendim_secin">Выбрать провинцию самостоятельно</string>
     <string name="yeniden_deneyin">Повторить</string>
     <string name="telefon_varsayilan">Телефон</string>
     <string name="esleme_ekleniyor">Добавляется %1$s</string>
@@ -59,7 +58,6 @@
     <string name="ayar_konum">Местоположение: %1$s</string>
     <string name="ayar_konum_yok">Местоположение не выбрано</string>
     <string name="ayar_telefon_ekleyin">Добавить телефон</string>
-    <string name="ayar_konumu_kodla">Ввести местоположение кодом</string>
     <string name="ayar_bagli_telefonlar">Телефоны, подключённые к этому телевизору</string>
     <string name="ayar_telefon_yok">Телефоны ещё не добавлены. Нажмите «%1$s» слева и отсканируйте появившийся код.</string>
     <string name="kaldirin">Удалить</string>

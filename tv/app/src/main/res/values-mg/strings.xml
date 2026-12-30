@@ -25,7 +25,6 @@
     <string name="pano_siradaki_vakit">fotoanan\'ny soalat manaraka</string>
     <!-- Eşleştirme (ui/EslemeEkrani). Etiketler telefondaki JS rehberiyle birebir: "Ampio ny findainao", "Ampidiro ny kaody", "Hifidy ny tanàna aho", "Ampio". -->
     <string name="kodla_girin">Ampidiro ny kaody</string>
-    <string name="ili_kendim_secin">Hifidy ny tanàna aho</string>
     <string name="yeniden_deneyin">Andramo indray</string>
     <string name="telefon_varsayilan">Finday</string>
     <string name="esleme_ekleniyor">Ampidirina ny %1$s</string>
@@ -58,7 +57,6 @@
     <string name="ayar_konum">Toerana: %1$s</string>
     <string name="ayar_konum_yok">Tsy misy toerana voafidy</string>
     <string name="ayar_telefon_ekleyin">Hanampy finday</string>
-    <string name="ayar_konumu_kodla">Ampidiro amin\'ny kaody ny toerana</string>
     <string name="ayar_bagli_telefonlar">Finday mifandray amin\'ity fahitalavitra ity</string>
     <string name="ayar_telefon_yok">Mbola tsy misy finday nampidirina. Ampiasao ny « %1$s » eo ankavia ary vakio ny kaody miseho.</string>
     <string name="kaldirin">Esory</string>

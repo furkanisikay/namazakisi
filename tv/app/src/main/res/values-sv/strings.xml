@@ -25,7 +25,6 @@
     <string name="pano_siradaki_vakit">nästa bönetid</string>
     <!-- Eşleştirme (ui/EslemeEkrani). Etiketler telefondaki JS rehberiyle birebir: "Add your phone", "Enter code", "I'll choose the city myself", "Add". -->
     <string name="kodla_girin">Ange kod</string>
-    <string name="ili_kendim_secin">Jag väljer staden själv</string>
     <string name="yeniden_deneyin">Försök igen</string>
     <string name="telefon_varsayilan">Telefon</string>
     <string name="esleme_ekleniyor">Lägger till %1$s</string>
@@ -58,7 +57,6 @@
     <string name="ayar_konum">Plats: %1$s</string>
     <string name="ayar_konum_yok">Ingen plats vald</string>
     <string name="ayar_telefon_ekleyin">Lägg till en telefon</string>
-    <string name="ayar_konumu_kodla">Ange plats med en kod</string>
     <string name="ayar_bagli_telefonlar">Telefoner anslutna till den här tv:n</string>
     <string name="ayar_telefon_yok">Ingen telefon har lagts till än. Använd ”%1$s” till vänster och skanna koden som visas.</string>
     <string name="kaldirin">Ta bort</string>

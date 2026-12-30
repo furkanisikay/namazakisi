@@ -58,13 +58,14 @@ import com.furkanisikay.namazakisi.tv.cekirdek.AnlikSahne
 import com.furkanisikay.namazakisi.tv.cekirdek.Bicim
 import com.furkanisikay.namazakisi.tv.cekirdek.EvDurumu
 import com.furkanisikay.namazakisi.tv.cekirdek.Kaydirma
+import com.furkanisikay.namazakisi.tv.cekirdek.PanoDurumu
 import com.furkanisikay.namazakisi.tv.cekirdek.Vakit
 import com.furkanisikay.namazakisi.tv.veri.Gorunum
 import kotlinx.coroutines.delay
 
 /** Menüdeki yollar; [kose] null ise televizyon köşe penceresini desteklemez, düğme çizilmez. */
 class AnaEkranYollari(
-    val birlikte: (Vakit) -> Unit,
+    val birlikte: (Vakit, bitisMs: Long) -> Unit,
     val kose: (() -> Unit)?,
     val rehber: () -> Unit,
     val gorunum: () -> Unit,
@@ -175,7 +176,8 @@ fun AnaEkran(g: PanoGirdisi, yollar: AnaEkranYollari?) {
         Box(
             Modifier
                 .fillMaxSize()
-                .yaziPerdesi(menuOrani, sagdanSola)
+                // Dünya ve ayet görünümünde şeridin arkası menü kapalıyken de koyulur: kum rengi ve ışıklı pencereler yazıyı yutar.
+                .yaziPerdesi(if (an == null && g.ayar.gorunum in PERDELI) maxOf(menuOrani, .7f) else menuOrani, sagdanSola)
                 .graphicsLayer {
                     alpha = 1f - .38f * gece
                     translationX = dx.dp.toPx() * .7f
@@ -196,7 +198,7 @@ fun AnaEkran(g: PanoGirdisi, yollar: AnaEkranYollari?) {
         }
         if (yollar != null && menuOrani > 0f) {
             Menu(
-                yollar, p.durum.aktif, menuOdagi, acik = kumanda == Kumanda.MENU,
+                yollar, p.durum, menuOdagi, acik = kumanda == Kumanda.MENU,
                 Modifier.align(Alignment.BottomCenter).graphicsLayer {
                     alpha = menuOrani
                     translationY = 60.dp.toPx() * (1 - menuOrani)
@@ -207,6 +209,7 @@ fun AnaEkran(g: PanoGirdisi, yollar: AnaEkranYollari?) {
 }
 
 private const val SAAT_MS = 3_600_000L
+private val PERDELI = setOf(Gorunum.DUNYA, Gorunum.AYET)
 private val GEZINME = setOf(
     Key.DirectionCenter, Key.Enter, Key.NumPadEnter, Key.DirectionUp, Key.DirectionDown,
     Key.DirectionLeft, Key.DirectionRight, Key.Menu, Key.Spacebar,
@@ -256,11 +259,11 @@ private fun OlaganYazi(g: PanoGirdisi, p: PanoAni, gezilen: Vakit?, menuOrani: F
     val alt = 128.dp + if (menuOrani > 0f) 70.dp else 0.dp
     when {
         gezilen != null -> {
-            UstSatir(g.il.ad, tarih, stringResource(R.string.ana_simdi, saat))
+            UstSatir(g.il.ad, stringResource(R.string.ana_simdi, saat))
             Column(Modifier.padding(start = 56.dp, top = 84.dp, end = 56.dp, bottom = alt)) {
                 SahneYazisi(p.durum.gorunenAd(gezilen, dil), 105.sp, Modifier.widthIn(max = 640.dp))
                 val fark = p.durum.vakitler.saat(gezilen) - p.simdi
-                val sure = Bicim.kalanDakika(kotlin.math.abs(fark), dil)
+                val sure = Bicim.kalanDakika(if (fark > 0) fark else -fark / 60_000 * 60_000, dil)
                 SahneYazisi(
                     stringResource(if (fark > 0) R.string.ana_sonra else R.string.ana_once, sure).yerelRakam(),
                     38.sp, Modifier.widthIn(max = 520.dp),
@@ -310,7 +313,7 @@ private fun AnYazisi(an: An, p: PanoAni, g: PanoGirdisi, yollar: AnaEkranYollari
     val tarih = Bicim.tarih(p.durum.tarih, dil)
     val sol = Modifier.padding(start = 56.dp, end = 56.dp)
     when (an) {
-        is An.VakitGirdi -> VakitGirdiYazisi(an, g, yollar)
+        is An.VakitGirdi -> VakitGirdiYazisi(an, p, g, yollar)
         is An.Iftar -> {
             UstSatir(g.il.ad, tarih)
             Column(sol.padding(top = 84.dp)) {
@@ -323,7 +326,7 @@ private fun AnYazisi(an: An, p: PanoAni, g: PanoGirdisi, yollar: AnaEkranYollari
             UstSatir(g.il.ad, Bicim.saat(p.simdi, p.bolge))
             // Sayı birimiyle aynı satırda kalır.
             val sure = Bicim.kalanDakika(p.durum.kalanMs, dil)
-            SahneYazisi(kalanMetni(p.durum).replace(sure, sure.replace(' ', '\u00A0')).yerelRakam(), 85.sp, sol.padding(top = 80.dp).widthIn(max = 480.dp), satir = 2)
+            SahneYazisi(kalanMetni(p.durum).replace(sure, sure.replace(' ', '\u00A0')).yerelRakam(), 85.sp, sol.padding(top = 80.dp).widthIn(max = 380.dp), satir = 2)
         }
         is An.Cuma -> {
             UstSatir(g.il.ad, tarih)
@@ -350,7 +353,7 @@ private fun AnYazisi(an: An, p: PanoAni, g: PanoGirdisi, yollar: AnaEkranYollari
 }
 
 @Composable
-private fun VakitGirdiYazisi(an: An.VakitGirdi, g: PanoGirdisi, yollar: AnaEkranYollari?) {
+private fun VakitGirdiYazisi(an: An.VakitGirdi, p: PanoAni, g: PanoGirdisi, yollar: AnaEkranYollari?) {
     val dil = stringResource(R.string.dil_kodu)
     UstSatir(g.il.ad)
     Column(Modifier.fillMaxSize().padding(start = 56.dp, top = 84.dp, end = 56.dp, bottom = 35.dp)) {
@@ -370,7 +373,7 @@ private fun VakitGirdiYazisi(an: An.VakitGirdi, g: PanoGirdisi, yollar: AnaEkran
             Row(Modifier.belir(1000), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
                 SahneDugmesi(stringResource(R.string.birlikte_kilalim), R.drawable.ic_birlikte, {
                     g.ayar.kapatilanMs = an.girisMs
-                    yollar.birlikte(an.vakit)
+                    yollar.birlikte(an.vakit, p.durum.siradakiMs)
                 }, Modifier.focusRequester(odak), ana = true)
                 SahneDugmesi(stringResource(R.string.tamam), R.drawable.ic_tamam, { g.ayar.kapatilanMs = an.girisMs })
             }
@@ -438,10 +441,11 @@ private fun Serit(p: PanoAni, gezilen: Vakit?, odaklar: List<FocusRequester>, mo
 }
 
 @Composable
-private fun Menu(yollar: AnaEkranYollari, aktif: Vakit, odak: FocusRequester, acik: Boolean, modifier: Modifier) {
+private fun Menu(yollar: AnaEkranYollari, durum: PanoDurumu, odak: FocusRequester, acik: Boolean, modifier: Modifier) {
+    val aktif = durum.aktif
     val dugmeler = buildList {
         // Güneş doğduktan sonra öğleye dek kılınacak vakit namazı yoktur.
-        if (aktif != Vakit.GUNES) add(Triple(stringResource(R.string.birlikte_kilalim), R.drawable.ic_birlikte) { yollar.birlikte(aktif) })
+        if (aktif != Vakit.GUNES) add(Triple(stringResource(R.string.birlikte_kilalim), R.drawable.ic_birlikte) { yollar.birlikte(aktif, durum.siradakiMs) })
         yollar.kose?.let { add(Triple(stringResource(R.string.kosede_dursun), R.drawable.ic_kose, it)) }
         add(Triple(stringResource(R.string.rehber_baslik), R.drawable.ic_rehber, yollar.rehber))
         add(Triple(stringResource(R.string.gorunum), R.drawable.ic_gorunum, yollar.gorunum))

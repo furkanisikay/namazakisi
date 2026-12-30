@@ -25,7 +25,6 @@
     <string name="pano_siradaki_vakit">следећи намаз</string>
     <!-- Eşleştirme (ui/EslemeEkrani). Etiketler telefondaki JS rehberiyle birebir: "Додајте телефон", "Унесите код", "Град ћу изабрати сам", "Додајте". -->
     <string name="kodla_girin">Унесите код</string>
-    <string name="ili_kendim_secin">Град ћу изабрати сам</string>
     <string name="yeniden_deneyin">Покушајте поново</string>
     <string name="telefon_varsayilan">Телефон</string>
     <string name="esleme_ekleniyor">Додаје се %1$s</string>
@@ -58,7 +57,6 @@
     <string name="ayar_konum">Локација: %1$s</string>
     <string name="ayar_konum_yok">Локација није изабрана</string>
     <string name="ayar_telefon_ekleyin">Додајте телефон</string>
-    <string name="ayar_konumu_kodla">Унесите локацију кодом</string>
     <string name="ayar_bagli_telefonlar">Телефони повезани са овим ТВ-ом</string>
     <string name="ayar_telefon_yok">Још није додат ниједан телефон. Изаберите „%1$s” лево и скенирајте код који се појави.</string>
     <string name="kaldirin">Уклоните</string>

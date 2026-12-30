@@ -26,7 +26,6 @@
     <string name="pano_siradaki_vakit">كېيىنكى ۋاقىت</string>
     <!-- Eşleştirme (ui/EslemeEkrani). Etiketler telefondaki JS rehberiyle birebir: «تېلېفونىڭىزنى قوشۇڭ»، «كود بىلەن كىرگۈزۈڭ»، «شەھەرنى ئۆزۈم تاللايمەن»، «قوشۇڭ». -->
     <string name="kodla_girin">كود بىلەن كىرگۈزۈڭ</string>
-    <string name="ili_kendim_secin">شەھەرنى ئۆزۈم تاللايمەن</string>
     <string name="yeniden_deneyin">قايتا سىناڭ</string>
     <string name="telefon_varsayilan">تېلېفون</string>
     <string name="esleme_ekleniyor">%1$s قوشۇلۇۋاتىدۇ</string>
@@ -59,7 +58,6 @@
     <string name="ayar_konum">ئورۇن: %1$s</string>
     <string name="ayar_konum_yok">ئورۇن تاللانمىدى</string>
     <string name="ayar_telefon_ekleyin">تېلېفون قوشۇڭ</string>
-    <string name="ayar_konumu_kodla">ئورۇننى كود بىلەن كىرگۈزۈڭ</string>
     <string name="ayar_bagli_telefonlar">بۇ تېلېۋىزورغا ئۇلانغان تېلېفونلار</string>
     <string name="ayar_telefon_yok">تېخى تېلېفون قوشۇلمىدى. سولدىكى «%1$s» نى ئىشلىتىپ، كۆرۈنگەن كودنى سىكانىرلاڭ.</string>
     <string name="kaldirin">چىقىرىۋېتىڭ</string>

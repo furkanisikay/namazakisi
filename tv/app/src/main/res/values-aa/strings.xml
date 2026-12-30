@@ -25,7 +25,6 @@
     <string name="pano_siradaki_vakit">lakal tan salat wakti</string>
     <!-- Eşleştirme (ui/EslemeEkrani). Etiketler telefondaki JS rehberiyle birebir: "Sinni telefoon ossa", "Kood uktuba", "Magaala inni doorta", "Ossa". -->
     <string name="kodla_girin">Kood uktuba</string>
-    <string name="ili_kendim_secin">Magaala inni doorta</string>
     <string name="yeniden_deneyin">Kaadu mokkora</string>
     <string name="telefon_varsayilan">Telefoon</string>
     <string name="esleme_ekleniyor">%1$s osimta</string>
@@ -58,7 +57,6 @@
     <string name="ayar_konum">Arac: %1$s</string>
     <string name="ayar_konum_yok">Arac doorime wee</string>
     <string name="ayar_telefon_ekleyin">Telefoon ossa</string>
-    <string name="ayar_konumu_kodla">Arac koodat uktuba</string>
     <string name="ayar_bagli_telefonlar">Ama TV luk xagime telefoon</string>
     <string name="ayar_telefon_yok">Hanna telefoon osime wee. Gura le gambil tan “%1$s” taamitaay ubbulta kood ikriya.</string>
     <string name="kaldirin">Kala</string>

@@ -26,7 +26,6 @@
     <string name="pano_siradaki_vakit">পরবর্তী ওয়াক্ত</string>
     <!-- Eşleştirme (ui/EslemeEkrani). Etiketler telefondaki JS rehberiyle birebir: "আপনার ফোন যোগ করুন", "কোড লিখুন", "আমি নিজেই শহর বেছে নেব", "যোগ করুন". -->
     <string name="kodla_girin">কোড লিখুন</string>
-    <string name="ili_kendim_secin">আমি নিজেই শহর বেছে নেব</string>
     <string name="yeniden_deneyin">আবার চেষ্টা করুন</string>
     <string name="telefon_varsayilan">ফোন</string>
     <string name="esleme_ekleniyor">%1$s যোগ হচ্ছে</string>
@@ -59,7 +58,6 @@
     <string name="ayar_konum">অবস্থান: %1$s</string>
     <string name="ayar_konum_yok">কোনো অবস্থান বেছে নেওয়া হয়নি</string>
     <string name="ayar_telefon_ekleyin">ফোন যোগ করুন</string>
-    <string name="ayar_konumu_kodla">কোড দিয়ে অবস্থান লিখুন</string>
     <string name="ayar_bagli_telefonlar">এই টিভিতে সংযুক্ত ফোন</string>
     <string name="ayar_telefon_yok">এখনো কোনো ফোন যোগ করা হয়নি। বাঁ দিকের “%1$s” ব্যবহার করে দেখানো কোডটি স্ক্যান করুন।</string>
     <string name="kaldirin">সরান</string>

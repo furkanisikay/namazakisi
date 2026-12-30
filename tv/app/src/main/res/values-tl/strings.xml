@@ -25,7 +25,6 @@
     <string name="pano_siradaki_vakit">susunod na oras ng dasal</string>
     <!-- Eşleştirme (ui/EslemeEkrani). Etiketler telefondaki JS rehberiyle birebir: "Idagdag ang telepono", "Ilagay ang code", "Ako ang pipili ng lungsod", "Idagdag". -->
     <string name="kodla_girin">Ilagay ang code</string>
-    <string name="ili_kendim_secin">Ako ang pipili ng lungsod</string>
     <string name="yeniden_deneyin">Subukang muli</string>
     <string name="telefon_varsayilan">Telepono</string>
     <string name="esleme_ekleniyor">Idinadagdag ang %1$s</string>
@@ -58,7 +57,6 @@
     <string name="ayar_konum">Lokasyon: %1$s</string>
     <string name="ayar_konum_yok">Walang napiling lokasyon</string>
     <string name="ayar_telefon_ekleyin">Magdagdag ng telepono</string>
-    <string name="ayar_konumu_kodla">Ilagay ang lokasyon gamit ang code</string>
     <string name="ayar_bagli_telefonlar">Mga teleponong nakakonekta sa TV na ito</string>
     <string name="ayar_telefon_yok">Wala pang idinagdag na telepono. Gamitin ang “%1$s” sa kaliwa at i-scan ang lalabas na code.</string>
     <string name="kaldirin">Alisin</string>

@@ -25,7 +25,6 @@
     <string name="pano_siradaki_vakit">ايندڙ نماز جو وقت</string>
     <!-- Eşleştirme (ui/EslemeEkrani). Etiketler telefondaki JS rehberiyle birebir. -->
     <string name="kodla_girin">ڪوڊ داخل ڪريو</string>
-    <string name="ili_kendim_secin">شهر پاڻ چونڊيو</string>
     <string name="yeniden_deneyin">ٻيهر ڪوشش ڪريو</string>
     <string name="telefon_varsayilan">فون</string>
     <string name="esleme_ekleniyor">%1$s شامل ٿي رهيو آهي</string>
@@ -58,7 +57,6 @@
     <string name="ayar_konum">جڳهه: %1$s</string>
     <string name="ayar_konum_yok">ڪا جڳهه نه چونڊي وئي</string>
     <string name="ayar_telefon_ekleyin">فون شامل ڪريو</string>
-    <string name="ayar_konumu_kodla">ڪوڊ سان جڳهه داخل ڪريو</string>
     <string name="ayar_bagli_telefonlar">هن ٽي وي سان ڳنڍيل فون</string>
     <string name="ayar_telefon_yok">اڃا ڪو فون شامل ناهي. کاٻي پاسي “%1$s” استعمال ڪريو ۽ ظاهر ٿيندڙ ڪوڊ اسڪين ڪريو.</string>
     <string name="kaldirin">هٽايو</string>

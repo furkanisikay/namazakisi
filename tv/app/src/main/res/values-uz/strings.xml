@@ -26,7 +26,6 @@
     <string name="pano_siradaki_vakit">keyingi namoz vaqti</string>
     <!-- Eşleştirme (ui/EslemeEkrani). Etiketler telefondaki JS rehberiyle birebir: «Telefoningizni qoʻshing», «Kodni kiritish», «Shaharni oʻzim tanlayman», «Qoʻshish». -->
     <string name="kodla_girin">Kodni kiritish</string>
-    <string name="ili_kendim_secin">Shaharni oʻzim tanlayman</string>
     <string name="yeniden_deneyin">Qayta urinish</string>
     <string name="telefon_varsayilan">Telefon</string>
     <string name="esleme_ekleniyor">%1$s qoʻshilmoqda</string>
@@ -59,7 +58,6 @@
     <string name="ayar_konum">Joylashuv: %1$s</string>
     <string name="ayar_konum_yok">Joylashuv tanlanmagan</string>
     <string name="ayar_telefon_ekleyin">Telefon qoʻshish</string>
-    <string name="ayar_konumu_kodla">Joylashuvni kod bilan kiritish</string>
     <string name="ayar_bagli_telefonlar">Shu televizorga ulangan telefonlar</string>
     <string name="ayar_telefon_yok">Hali telefon qoʻshilmagan. Chapdagi «%1$s» bandidan foydalaning va paydo boʻlgan kodni skanerlang.</string>
     <string name="kaldirin">Olib tashlash</string>

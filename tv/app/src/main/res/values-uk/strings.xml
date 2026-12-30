@@ -25,7 +25,6 @@
     <string name="pano_siradaki_vakit">наступний час молитви</string>
     <!-- Eşleştirme (ui/EslemeEkrani). Etiketler telefondaki JS rehberiyle birebir: «Додати телефон», «Ввести код», «Вибрати місто вручну», «Додати». -->
     <string name="kodla_girin">Ввести код</string>
-    <string name="ili_kendim_secin">Вибрати місто вручну</string>
     <string name="yeniden_deneyin">Спробувати ще раз</string>
     <string name="telefon_varsayilan">Телефон</string>
     <string name="esleme_ekleniyor">Додаємо %1$s</string>
@@ -58,7 +57,6 @@
     <string name="ayar_konum">Місцезнаходження: %1$s</string>
     <string name="ayar_konum_yok">Місце не вибрано</string>
     <string name="ayar_telefon_ekleyin">Додати телефон</string>
-    <string name="ayar_konumu_kodla">Ввести місцезнаходження кодом</string>
     <string name="ayar_bagli_telefonlar">Телефони, під’єднані до цього телевізора</string>
     <string name="ayar_telefon_yok">Телефон ще не додано. Скористайтеся «%1$s» ліворуч і скануйте код, що з’явиться.</string>
     <string name="kaldirin">Видалити</string>

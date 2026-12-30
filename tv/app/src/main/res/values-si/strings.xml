@@ -26,7 +26,6 @@
     <string name="pano_siradaki_vakit">ඊළඟ සලාත් වේලාව</string>
     <!-- Eşleştirme (ui/EslemeEkrani). Etiketler telefondaki JS rehberiyle birebir: "ඔබගේ දුරකථනය එක් කරන්න", "කේතය ඇතුළත් කරන්න", "මම නගරය තෝරමි", "එක් කරන්න". -->
     <string name="kodla_girin">කේතය ඇතුළත් කරන්න</string>
-    <string name="ili_kendim_secin">මම නගරය තෝරමි</string>
     <string name="yeniden_deneyin">නැවත උත්සාහ කරන්න</string>
     <string name="telefon_varsayilan">දුරකථනය</string>
     <string name="esleme_ekleniyor">%1$s එක් කරමින්</string>
@@ -59,7 +58,6 @@
     <string name="ayar_konum">ස්ථානය: %1$s</string>
     <string name="ayar_konum_yok">ස්ථානයක් තෝරා නැත</string>
     <string name="ayar_telefon_ekleyin">දුරකථනයක් එක් කරන්න</string>
-    <string name="ayar_konumu_kodla">කේතයකින් ස්ථානය ඇතුළත් කරන්න</string>
     <string name="ayar_bagli_telefonlar">මෙම TV එකට සම්බන්ධ දුරකථන</string>
     <string name="ayar_telefon_yok">තවම දුරකථනයක් එක් කර නැත. වම් පසින් “%1$s” භාවිත කර දිස් වන කේතය පරිලෝකනය කරන්න.</string>
     <string name="kaldirin">ඉවත් කරන්න</string>

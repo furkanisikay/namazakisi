@@ -11,6 +11,12 @@ import java.time.ZoneId
  */
 object Bicim {
 
+    /**
+     * Saniyesiz sürede başlayan dakika sayılır: saat 16.12, akşam 17.51 iken "1 sa 39 dk" yazar.
+     * Aşağı yuvarlansaydı ekrandaki iki saatin farkı yazılan süreyi hep bir dakika aşardı.
+     */
+    private fun dakikaYukari(ms: Long): Long = (ms + 59_999) / 60_000
+
     private fun iki(n: Int): String = n.toString().padStart(2, '0')
 
     /** "05:42" */
@@ -38,7 +44,7 @@ object Bicim {
      *  - bir saat ve üstü: "1 sa 16 dk" (saniye yok; saatlerce saniye saymak gürültü)
      *  - bir saatin altı: "18 dk 05 sn" (saniye iki haneli → satır oynamaz)
      *  - bir dakikanın altı: "42 sn"
-     * Saniye AŞAĞI yuvarlanır (kalan 59,9 sn → "59 sn"); sıfırda "0 sn".
+     * Saniye AŞAĞI yuvarlanır (kalan 59,9 sn → "59 sn"); sıfırda "0 sn". Saatli biçimde dakika [dakikaYukari].
      */
     fun kalanParcalari(kalanMs: Long, dil: String = "tr"): List<SureParcasi> {
         val d = tvDili(dil)
@@ -47,7 +53,7 @@ object Bicim {
         val dk = (toplamSn % 3600) / 60
         val sn = toplamSn % 60
         return when {
-            sa > 0 -> listOf(SureParcasi("$sa", d.birimSa), SureParcasi("$dk", d.birimDk))
+            sa > 0 -> dakikaYukari(kalanMs).let { listOf(SureParcasi("${it / 60}", d.birimSa), SureParcasi("${it % 60}", d.birimDk)) }
             dk > 0 -> listOf(SureParcasi("$dk", d.birimDk), SureParcasi(iki(sn), d.birimSn))
             else -> listOf(SureParcasi("$sn", d.birimSn))
         }
@@ -64,7 +70,7 @@ object Bicim {
     fun kalanDakika(kalanMs: Long, dil: String = "tr"): String {
         if (kalanMs < 60_000) return kalanKisa(kalanMs, dil)
         val d = tvDili(dil)
-        val dk = kalanMs / 60_000
+        val dk = dakikaYukari(kalanMs)
         val parcalar = listOf(dk / 60 to d.birimSa, dk % 60 to d.birimDk).filter { it.first > 0 }
         return parcalar.joinToString(d.parcaAyirici) { "${it.first}${d.birimAyirici}${it.second}" }
     }
@@ -82,7 +88,7 @@ object Bicim {
     /** Ekran okuyucu metni, DAKİKA çözünürlüklü: "1 saat 16 dakika", "18 dakika", "1 dakikadan az". */
     fun kalanSesli(kalanMs: Long, dil: String = "tr"): String {
         val d = tvDili(dil)
-        val toplamDk = (kalanMs.coerceAtLeast(0) / 60_000).toInt()
+        val toplamDk = if (kalanMs < 60_000) 0 else dakikaYukari(kalanMs).toInt()
         val sa = toplamDk / 60
         val dk = toplamDk % 60
         return when {

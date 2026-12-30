@@ -26,7 +26,6 @@
     <string name="pano_siradaki_vakit">kasunud a waktu nu sambayang</string>
     <!-- Eşleştirme (ui/EslemeEkrani). Etiketler telefondaki JS rehberiyle birebir: "Isama su telepono", "Isulat su code", "Pamili ako sa inged", "Isama". -->
     <string name="kodla_girin">Isulat su code</string>
-    <string name="ili_kendim_secin">Pamili ako sa inged</string>
     <string name="yeniden_deneyin">Ulit manem</string>
     <string name="telefon_varsayilan">Telepono</string>
     <string name="esleme_ekleniyor">Pedisama su %1$s</string>
@@ -59,7 +58,6 @@
     <string name="ayar_konum">Lokasyun: %1$s</string>
     <string name="ayar_konum_yok">Da lokasyun a napili</string>
     <string name="ayar_telefon_ekleyin">Isama su telepono</string>
-    <string name="ayar_konumu_kodla">Isulat su lokasyun sa code</string>
     <string name="ayar_bagli_telefonlar">Manga telepono a nakakonekta sa TV ini</string>
     <string name="ayar_telefon_yok">Da pan telepono a inisama. Gamiten su “%1$s” sa biwang endu ilayn su code a mailay.</string>
     <string name="kaldirin">Kwaan</string>

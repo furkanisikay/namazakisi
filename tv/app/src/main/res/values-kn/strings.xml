@@ -25,7 +25,6 @@
     <string name="pano_siradaki_vakit">ಮುಂದಿನ ನಮಾಝ್ ಸಮಯ</string>
     <!-- Eşleştirme (ui/EslemeEkrani). Etiketler telefondaki JS rehberiyle birebir: "ನಿಮ್ಮ ಫೋನ್ ಸೇರಿಸಿ", "ಕೋಡ್ ಮೂಲಕ ನಮೂದಿಸಿ", "ಪ್ರಾಂತ್ಯವನ್ನು ನಾನೇ ಆಯ್ಕೆಮಾಡುತ್ತೇನೆ", "ಸೇರಿಸಿ". -->
     <string name="kodla_girin">ಕೋಡ್ ಮೂಲಕ ನಮೂದಿಸಿ</string>
-    <string name="ili_kendim_secin">ಪ್ರಾಂತ್ಯವನ್ನು ನಾನೇ ಆಯ್ಕೆಮಾಡುತ್ತೇನೆ</string>
     <string name="yeniden_deneyin">ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ</string>
     <string name="telefon_varsayilan">ಫೋನ್</string>
     <string name="esleme_ekleniyor">%1$s ಸೇರಿಸಲಾಗುತ್ತಿದೆ</string>
@@ -58,7 +57,6 @@
     <string name="ayar_konum">ಸ್ಥಳ: %1$s</string>
     <string name="ayar_konum_yok">ಸ್ಥಳ ಆಯ್ಕೆಮಾಡಿಲ್ಲ</string>
     <string name="ayar_telefon_ekleyin">ಫೋನ್ ಸೇರಿಸಿ</string>
-    <string name="ayar_konumu_kodla">ಕೋಡ್ ಮೂಲಕ ಸ್ಥಳ ನಮೂದಿಸಿ</string>
     <string name="ayar_bagli_telefonlar">ಈ TV ಗೆ ಸಂಪರ್ಕಿತ ಫೋನ್‌ಗಳು</string>
     <string name="ayar_telefon_yok">ಇನ್ನೂ ಯಾವುದೇ ಫೋನ್ ಸೇರಿಸಿಲ್ಲ. ಎಡಭಾಗದಲ್ಲಿರುವ “%1$s” ಬಳಸಿ ಕಾಣಿಸುವ ಕೋಡ್ ಸ್ಕ್ಯಾನ್ ಮಾಡಿ.</string>
     <string name="kaldirin">ತೆಗೆದುಹಾಕಿ</string>

@@ -25,7 +25,6 @@
     <string name="pano_siradaki_vakit">àkókò ìrun tó kàn</string>
     <!-- Eşleştirme (ui/EslemeEkrani). Etiketler telefondaki JS rehberiyle birebir: "Fi fóònù yín kún un", "Tẹ kóòdù", "Màá yan ìlú fúnra mi", "Fi kún un". -->
     <string name="kodla_girin">Tẹ kóòdù</string>
-    <string name="ili_kendim_secin">Màá yan ìlú fúnra mi</string>
     <string name="yeniden_deneyin">Gbìyànjú lẹ́ẹ̀kan sí i</string>
     <string name="telefon_varsayilan">Fóònù</string>
     <string name="esleme_ekleniyor">À ń fi %1$s kún un</string>
@@ -58,7 +57,6 @@
     <string name="ayar_konum">Ibùdó: %1$s</string>
     <string name="ayar_konum_yok">A kò yan ibùdó kankan</string>
     <string name="ayar_telefon_ekleyin">Fi fóònù kún un</string>
-    <string name="ayar_konumu_kodla">Tẹ ibùdó pẹ̀lú kóòdù</string>
     <string name="ayar_bagli_telefonlar">Àwọn fóònù tí ó so pọ̀ mọ́ tẹlifíṣọ̀n yìí</string>
     <string name="ayar_telefon_yok">A kò tíì fi fóònù kankan kún un. Ẹ lo “%1$s” ní òsì, kí ẹ sì ṣàyẹ̀wò kóòdù tí yóò hàn.</string>
     <string name="kaldirin">Yọ ọ́ kúrò</string>

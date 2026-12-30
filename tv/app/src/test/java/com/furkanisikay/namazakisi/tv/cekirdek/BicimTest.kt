@@ -11,7 +11,7 @@ class BicimTest {
 
     @Test
     fun saatVeUstuSaatDakikaGosterir() {
-        assertEquals(listOf(SureParcasi("1", "sa"), SureParcasi("16", "dk")), Bicim.kalanParcalari(sa + 16 * dk + 59 * sn))
+        assertEquals(listOf(SureParcasi("1", "sa"), SureParcasi("16", "dk")), Bicim.kalanParcalari(sa + 15 * dk + 59 * sn))
         assertEquals(listOf(SureParcasi("2", "sa"), SureParcasi("0", "dk")), Bicim.kalanParcalari(2 * sa))
     }
 
@@ -30,10 +30,19 @@ class BicimTest {
 
     @Test
     fun sesliMetinDakikaCozunurluklu() {
-        assertEquals("1 saat 16 dakika", Bicim.kalanSesli(sa + 16 * dk + 40 * sn))
-        assertEquals("2 saat", Bicim.kalanSesli(2 * sa + 30 * sn))
-        assertEquals("18 dakika", Bicim.kalanSesli(18 * dk + 25 * sn))
+        assertEquals("1 saat 16 dakika", Bicim.kalanSesli(sa + 15 * dk + 40 * sn))
+        assertEquals("2 saat", Bicim.kalanSesli(2 * sa - 30 * sn))
+        assertEquals("18 dakika", Bicim.kalanSesli(17 * dk + 25 * sn))
         assertEquals("1 dakikadan az", Bicim.kalanSesli(42 * sn))
+    }
+
+    /** Ekranda 07.15 ve bayram namazı 07.58 yan yana durur: aradaki süre 43 dk okunur. */
+    @Test
+    fun saniyesizSureEkrandakiSaatlerleTutar() {
+        assertEquals("43 dk", Bicim.kalanDakika(43 * dk - 7 * sn))
+        assertEquals("1 sa 39 dk", Bicim.kalanDakika(99 * dk - 7 * sn))
+        assertEquals("1 sa", Bicim.kalanDakika(60 * dk - 1))
+        assertEquals("42 sn", Bicim.kalanDakika(42 * sn))
     }
 
     @Test
@@ -46,7 +55,7 @@ class BicimTest {
 
     @Test
     fun kisaBirimliSatirBuyukSayaclaAyniBicim() {
-        assertEquals("5 sa 2 dk", Bicim.kalanKisa(5 * sa + 2 * dk + 59 * sn))
+        assertEquals("5 sa 2 dk", Bicim.kalanKisa(5 * sa + 1 * dk + 59 * sn))
         assertEquals("18 dk 05 sn", Bicim.kalanKisa(18 * dk + 5 * sn))
         assertEquals("42 sn", Bicim.kalanKisa(42 * sn))
     }

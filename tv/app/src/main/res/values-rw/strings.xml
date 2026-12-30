@@ -25,7 +25,6 @@
     <string name="pano_siradaki_vakit">igihe cy’iswala gikurikira</string>
     <!-- Eşleştirme (ui/EslemeEkrani). Etiketler telefondaki JS rehberiyle birebir: "Kongeramo telefoni yanyu", "Kwandika kode", "Nzihitiramo umujyi", "Kongeramo". -->
     <string name="kodla_girin">Kwandika kode</string>
-    <string name="ili_kendim_secin">Nzihitiramo umujyi</string>
     <string name="yeniden_deneyin">Kongera kugerageza</string>
     <string name="telefon_varsayilan">Telefoni</string>
     <string name="esleme_ekleniyor">%1$s irongerwamo</string>
@@ -58,7 +57,6 @@
     <string name="ayar_konum">Aho muherereye: %1$s</string>
     <string name="ayar_konum_yok">Nta ho muherereye hahiswemo</string>
     <string name="ayar_telefon_ekleyin">Kongeramo telefoni</string>
-    <string name="ayar_konumu_kodla">Kwandika aho muherereye mukoresheje kode</string>
     <string name="ayar_bagli_telefonlar">Telefoni zihujwe n’iyi televiziyo</string>
     <string name="ayar_telefon_yok">Nta telefoni iraongerwamo. Mukoreshe «%1$s» iri ibumoso maze musome kode igaragara.</string>
     <string name="kaldirin">Gukuraho</string>

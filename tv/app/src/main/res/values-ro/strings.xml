@@ -25,7 +25,6 @@
     <string name="pano_siradaki_vakit">timpul rugăciunii următoare</string>
     <!-- Eşleştirme (ui/EslemeEkrani). Etiketler telefondaki JS rehberiyle birebir: "Adăugați telefonul", "Introduceți codul", "Aleg orașul", "Adăugați". -->
     <string name="kodla_girin">Introduceți codul</string>
-    <string name="ili_kendim_secin">Aleg orașul</string>
     <string name="yeniden_deneyin">Încercați din nou</string>
     <string name="telefon_varsayilan">Telefon</string>
     <string name="esleme_ekleniyor">Se adaugă %1$s</string>
@@ -58,7 +57,6 @@
     <string name="ayar_konum">Locație: %1$s</string>
     <string name="ayar_konum_yok">Nicio locație aleasă</string>
     <string name="ayar_telefon_ekleyin">Adăugați un telefon</string>
-    <string name="ayar_konumu_kodla">Introduceți locația cu un cod</string>
     <string name="ayar_bagli_telefonlar">Telefoane conectate la acest televizor</string>
     <string name="ayar_telefon_yok">Încă nu a fost adăugat niciun telefon. Folosiți „%1$s” din stânga și scanați codul care apare.</string>
     <string name="kaldirin">Eliminați</string>

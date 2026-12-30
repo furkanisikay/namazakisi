@@ -25,7 +25,6 @@
     <string name="pano_siradaki_vakit">waqutu juulde garoowo</string>
     <!-- Eşleştirme (ui/EslemeEkrani). Etiketler telefondaki JS rehberiyle birebir: "Ɓeydee talifon mon", "Naatnee kod", "Mi suɓay saare am e hoore am", "Ɓeydee". -->
     <string name="kodla_girin">Naatnee kod</string>
-    <string name="ili_kendim_secin">Mi suɓay saare am e hoore am</string>
     <string name="yeniden_deneyin">Etee kadi</string>
     <string name="telefon_varsayilan">Talifon</string>
     <string name="esleme_ekleniyor">%1$s hino ɓeydee</string>
@@ -58,7 +57,6 @@
     <string name="ayar_konum">Nokkuure: %1$s</string>
     <string name="ayar_konum_yok">Alaa nokkuure suɓaande</string>
     <string name="ayar_telefon_ekleyin">Ɓeydee talifon</string>
-    <string name="ayar_konumu_kodla">Naatnee nokkuure e kod</string>
     <string name="ayar_bagli_telefonlar">Talifonji jokkondiraaɗi e telewisiyon ngon</string>
     <string name="ayar_telefon_yok">Alaa talifon ɓeydaaɗo haa jooni. Huutoree “%1$s” e nano, janngon kod ɓanngoowo ngo.</string>
     <string name="kaldirin">Ittee</string>

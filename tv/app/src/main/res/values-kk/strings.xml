@@ -26,7 +26,6 @@
     <string name="pano_siradaki_vakit">келесі намаз уақыты</string>
     <!-- Eşleştirme (ui/EslemeEkrani). Etiketler telefondaki JS rehberiyle birebir: «Телефоныңызды қосыңыз», «Кодпен енгізу», «Қаланы өзім таңдаймын», «Қосу». -->
     <string name="kodla_girin">Кодпен енгізу</string>
-    <string name="ili_kendim_secin">Қаланы өзім таңдаймын</string>
     <string name="yeniden_deneyin">Қайталап көріңіз</string>
     <string name="telefon_varsayilan">Телефон</string>
     <string name="esleme_ekleniyor">%1$s қосылуда</string>
@@ -59,7 +58,6 @@
     <string name="ayar_konum">Орын: %1$s</string>
     <string name="ayar_konum_yok">Орын таңдалмаған</string>
     <string name="ayar_telefon_ekleyin">Телефон қосу</string>
-    <string name="ayar_konumu_kodla">Орынды кодпен енгізу</string>
     <string name="ayar_bagli_telefonlar">Осы теледидарға қосылған телефондар</string>
     <string name="ayar_telefon_yok">Әзірге телефон қосылмаған. Сол жақтағы «%1$s» тармағын пайдаланып, пайда болған кодты сканерлеңіз.</string>
     <string name="kaldirin">Жою</string>

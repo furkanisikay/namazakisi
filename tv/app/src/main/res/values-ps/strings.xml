@@ -25,7 +25,6 @@
     <string name="pano_siradaki_vakit">بل وخت</string>
     <!-- Eşleştirme (ui/EslemeEkrani). Etiketler telefondaki JS rehberiyle birebir: "خپل موبایل اضافه کړئ", "په کوډ ننوځئ", "ولایت به پخپله وټاکم", "اضافه کړئ". -->
     <string name="kodla_girin">په کوډ ننوځئ</string>
-    <string name="ili_kendim_secin">ولایت به پخپله وټاکم</string>
     <string name="yeniden_deneyin">بیا هڅه وکړئ</string>
     <string name="telefon_varsayilan">موبایل</string>
     <string name="esleme_ekleniyor">%1$s اضافه کېږي</string>
@@ -58,7 +57,6 @@
     <string name="ayar_konum">موقعیت: %1$s</string>
     <string name="ayar_konum_yok">موقعیت نه دی ټاکل شوی</string>
     <string name="ayar_telefon_ekleyin">موبایل اضافه کړئ</string>
-    <string name="ayar_konumu_kodla">موقعیت په کوډ ولیکئ</string>
     <string name="ayar_bagli_telefonlar">له دې TV سره وصل موبایلونه</string>
     <string name="ayar_telefon_yok">لا کوم موبایل نه دی اضافه شوی. په کیڼ لوري «%1$s» وکاروئ او ښکاره شوی کوډ سکن کړئ.</string>
     <string name="kaldirin">لرې یې کړئ</string>

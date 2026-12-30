@@ -25,7 +25,6 @@
     <string name="pano_siradaki_vakit">ntango ya losambo elandi</string>
     <!-- Eşleştirme (ui/EslemeEkrani). Etiketler telefondaki JS rehberiyle birebir: "Bobakisa telefone na bino", "Bokoma code", "Nakopona engumba ngai moko", "Bobakisa". -->
     <string name="kodla_girin">Bokoma code</string>
-    <string name="ili_kendim_secin">Nakopona engumba ngai moko</string>
     <string name="yeniden_deneyin">Bomeka lisusu</string>
     <string name="telefon_varsayilan">Telefone</string>
     <string name="esleme_ekleniyor">Ezali kobakisa %1$s</string>
@@ -58,7 +57,6 @@
     <string name="ayar_konum">Esika: %1$s</string>
     <string name="ayar_konum_yok">Esika eponami te</string>
     <string name="ayar_telefon_ekleyin">Bobakisa telefone</string>
-    <string name="ayar_konumu_kodla">Bokoma esika na code</string>
     <string name="ayar_bagli_telefonlar">Ba telefone ekangani na TV oyo</string>
     <string name="ayar_telefon_yok">Telefone mɔkɔ te ebakisami naino. Bosalela “%1$s” na loboko ya mwasi mpe botanga code oyo ekomonana.</string>
     <string name="kaldirin">Bolongola</string>

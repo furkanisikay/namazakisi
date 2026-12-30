@@ -25,7 +25,6 @@
     <string name="pano_siradaki_vakit">पुढील नमाजची वेळ</string>
     <!-- Eşleştirme (ui/EslemeEkrani). Etiketler telefondaki JS rehberiyle birebir: "तुमचा फोन जोडा", "कोड टाका", "मी शहर स्वतः निवडेन", "जोडा". -->
     <string name="kodla_girin">कोड टाका</string>
-    <string name="ili_kendim_secin">मी शहर स्वतः निवडेन</string>
     <string name="yeniden_deneyin">पुन्हा प्रयत्न करा</string>
     <string name="telefon_varsayilan">फोन</string>
     <string name="esleme_ekleniyor">%1$s जोडत आहे</string>
@@ -58,7 +57,6 @@
     <string name="ayar_konum">स्थान: %1$s</string>
     <string name="ayar_konum_yok">स्थान निवडलेले नाही</string>
     <string name="ayar_telefon_ekleyin">फोन जोडा</string>
-    <string name="ayar_konumu_kodla">कोडने स्थान टाका</string>
     <string name="ayar_bagli_telefonlar">या टीव्हीशी कनेक्ट केलेले फोन</string>
     <string name="ayar_telefon_yok">अजून कोणताही फोन जोडलेला नाही. डावीकडील “%1$s” वापरा आणि दिसणारा कोड स्कॅन करा.</string>
     <string name="kaldirin">काढा</string>

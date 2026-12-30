@@ -26,7 +26,6 @@
     <string name="pano_siradaki_vakit">کاتی نوێژی داھاتوو</string>
     <!-- Eşleştirme (ui/EslemeEkrani). Etiketler telefondaki JS rehberiyle birebir: «مۆبایلەکەتان زیاد بکەن», «نووسینی کۆد», «شارەکە خۆم ھەڵدەبژێرم», «زیادکردن». -->
     <string name="kodla_girin">نووسینی کۆد</string>
-    <string name="ili_kendim_secin">شارەکە خۆم ھەڵدەبژێرم</string>
     <string name="yeniden_deneyin">دووبارە ھەوڵ بدەنەوە</string>
     <string name="telefon_varsayilan">مۆبایل</string>
     <string name="esleme_ekleniyor">%1$s زیاد دەکرێت</string>
@@ -59,7 +58,6 @@
     <string name="ayar_konum">شوێن: %1$s</string>
     <string name="ayar_konum_yok">ھیچ شوێنێک ھەڵنەبژێردراوە</string>
     <string name="ayar_telefon_ekleyin">زیادکردنی مۆبایل</string>
-    <string name="ayar_konumu_kodla">نووسینی شوێن بە کۆد</string>
     <string name="ayar_bagli_telefonlar">ئەو مۆبایلانەی بەم تەلەڤزیۆنەوە پەیوەستن</string>
     <string name="ayar_telefon_yok">ھێشتا ھیچ مۆبایلێک زیاد نەکراوە. «%1$s» لە لای چەپ بەکاربھێنن و ئەو کۆدەی دەردەکەوێت بخوێننەوە.</string>
     <string name="kaldirin">لابردن</string>

@@ -23,6 +23,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableLongStateOf
+import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -73,10 +74,12 @@ class PanoActivity : ComponentActivity() {
         niyetiAl(intent)
     }
 
+    private val deneme get() = applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE != 0
+
     private fun niyetiAl(i: Intent) {
         kendiliginden = i.getBooleanExtra(KENDILIGINDEN, false)
         // Deneme derlemesinde ekran görüntüsü hattı istediği anı çekebilsin (emülatörün saati değişmez).
-        if (applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE != 0) i.getStringExtra("an")?.let {
+        if (deneme) i.getStringExtra("an")?.let {
             kosede = i.getBooleanExtra("kose", false)
             Saat.kayma = java.time.LocalDateTime.parse(it).atZone(java.time.ZoneId.systemDefault()).toInstant().toEpochMilli() - System.currentTimeMillis()
         }
@@ -135,6 +138,7 @@ class PanoActivity : ComponentActivity() {
         var konum by remember { mutableStateOf<Il?>(depo.seciliIl()) }
         var ekran by remember { mutableStateOf(if (konum == null) Ekran.ESLEME else Ekran.ANA) }
         var birlikteVakti by remember { mutableStateOf(Vakit.OGLE) }
+        var birlikteBitisMs by remember { mutableLongStateOf(0L) }
         var uyeler by remember { mutableStateOf<List<UyeHali>>(sunucu.depo.uyeHalleri()) }
         var uyeOzetleri by remember { mutableStateOf(sunucu.depo.ozetler()) }
         DisposableEffect(Unit) {
@@ -194,7 +198,7 @@ class PanoActivity : ComponentActivity() {
                     ),
                 )
                 ekran == Ekran.IZIN -> IzinEkrani(ayar) { ekran = Ekran.ANA }
-                ekran == Ekran.BIRLIKTE -> BirlikteEkrani(birlikteVakti, g.il.ad) { ekran = Ekran.ANA }
+                ekran == Ekran.BIRLIKTE -> BirlikteEkrani(birlikteVakti, birlikteBitisMs, g.il.ad) { ekran = Ekran.ANA }
                 ekran == Ekran.REHBER -> RehberEkrani(ayar) { ekran = Ekran.ANA }
                 ekran == Ekran.GORUNUM -> GorunumEkrani(g) { ekran = Ekran.ANA }
                 ekran == Ekran.TELEFONLAR -> KoyuSahne {
@@ -220,8 +224,9 @@ class PanoActivity : ComponentActivity() {
                         g,
                         remember {
                             AnaEkranYollari(
-                                birlikte = { birlikteVakti = it; kendiliginden = false; ekran = Ekran.BIRLIKTE },
-                                kose = if (packageManager.hasSystemFeature(PackageManager.FEATURE_PICTURE_IN_PICTURE)) ::koseyeAl else null,
+                                birlikte = { vakit, bitisMs -> birlikteVakti = vakit; birlikteBitisMs = bitisMs; kendiliginden = false; ekran = Ekran.BIRLIKTE },
+                                // Deneme derlemesinde hep görünür: emülatörün penceresi yok, düğme karede yine görülsün.
+                                kose = if (deneme || packageManager.hasSystemFeature(PackageManager.FEATURE_PICTURE_IN_PICTURE)) ::koseyeAl else null,
                                 rehber = { ekran = Ekran.REHBER },
                                 gorunum = { ekran = Ekran.GORUNUM },
                                 ayarlar = { ekran = Ekran.AYARLAR },

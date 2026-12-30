@@ -25,7 +25,6 @@
     <string name="pano_siradaki_vakit">next prayer time</string>
     <!-- Eşleştirme (ui/EslemeEkrani). Etiketler telefondaki JS rehberiyle birebir: "Add your phone", "Enter code", "I'll choose the city myself", "Add". -->
     <string name="kodla_girin">Enter code</string>
-    <string name="ili_kendim_secin">I\'ll choose the city myself</string>
     <string name="yeniden_deneyin">Try again</string>
     <string name="telefon_varsayilan">Phone</string>
     <string name="esleme_ekleniyor">Adding %1$s</string>
@@ -58,7 +57,6 @@
     <string name="ayar_konum">Location: %1$s</string>
     <string name="ayar_konum_yok">No location chosen</string>
     <string name="ayar_telefon_ekleyin">Add a phone</string>
-    <string name="ayar_konumu_kodla">Enter location with a code</string>
     <string name="ayar_bagli_telefonlar">Phones connected to this TV</string>
     <string name="ayar_telefon_yok">No phone added yet. Use “%1$s” on the left and scan the code that appears.</string>
     <string name="kaldirin">Remove</string>

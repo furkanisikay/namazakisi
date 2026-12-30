@@ -25,7 +25,6 @@
     <string name="pano_siradaki_vakit">waktu salat berikutnya</string>
     <!-- Eşleştirme (ui/EslemeEkrani). Etiketler telefondaki JS rehberiyle birebir: "Tambahkan ponsel Anda", "Masukkan dengan kode", "Tambahkan". -->
     <string name="kodla_girin">Masukkan dengan kode</string>
-    <string name="ili_kendim_secin">Saya pilih kota sendiri</string>
     <string name="yeniden_deneyin">Coba lagi</string>
     <string name="telefon_varsayilan">Ponsel</string>
     <string name="esleme_ekleniyor">Menambahkan %1$s</string>
@@ -58,7 +57,6 @@
     <string name="ayar_konum">Lokasi: %1$s</string>
     <string name="ayar_konum_yok">Belum ada lokasi yang dipilih</string>
     <string name="ayar_telefon_ekleyin">Tambahkan ponsel</string>
-    <string name="ayar_konumu_kodla">Masukkan lokasi dengan kode</string>
     <string name="ayar_bagli_telefonlar">Ponsel yang terhubung ke TV ini</string>
     <string name="ayar_telefon_yok">Belum ada ponsel yang ditambahkan. Gunakan “%1$s” di sebelah kiri dan pindai kode yang muncul.</string>
     <string name="kaldirin">Hapus</string>

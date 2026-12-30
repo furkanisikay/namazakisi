@@ -84,7 +84,7 @@ fun TvAyarlarEkrani(
                         // ortasından kırılıyordu ("அமைப்புக / ள்", "ക്രമീകരണ / ങ്ങൾ").
                         BasicText(
                             stringResource(R.string.ayar_telefonunuz),
-                            style = TextStyle(fontSize = 48.sp, fontWeight = FontWeight.SemiBold),
+                            style = TextStyle(fontFamily = BuyukYazi, fontSize = 48.sp, fontWeight = FontWeight.SemiBold),
                             color = { Renkler.metin },
                             maxLines = 1,
                             autoSize = TextAutoSize.StepBased(minFontSize = 26.sp, maxFontSize = 48.sp, stepSize = 2.sp),
@@ -106,8 +106,8 @@ fun TvAyarlarEkrani(
                         Modifier.focusRequester(ilkOdak).fillMaxWidth(),
                         birincil = true,
                     )
-                    EslemeDugmesi(stringResource(R.string.ayar_konumu_kodla), onKodla, Modifier.fillMaxWidth())
-                    EslemeDugmesi(stringResource(R.string.ili_kendim_secin), onIlSec, Modifier.fillMaxWidth())
+                    EslemeDugmesi(stringResource(R.string.kodla_girin), onKodla, Modifier.fillMaxWidth())
+                    EslemeDugmesi(stringResource(R.string.sehir_secin), onIlSec, Modifier.fillMaxWidth())
                 }
             }
             Column(Modifier.weight(1.4f)) {
@@ -115,7 +115,7 @@ fun TvAyarlarEkrani(
                 // "…ტელეფ…" diye kesiliyordu (dalga 13).
                 BasicText(
                     stringResource(R.string.ayar_bagli_telefonlar),
-                    style = TextStyle(fontSize = 32.sp, fontWeight = FontWeight.SemiBold),
+                    style = TextStyle(fontFamily = BuyukYazi, fontSize = 32.sp, fontWeight = FontWeight.SemiBold),
                     color = { Renkler.metin },
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
@@ -252,7 +252,7 @@ private fun KaldirOnayi(ad: String, onEvet: () -> Unit, onHayir: () -> Unit) {
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 Text(
                     stringResource(R.string.kaldir_soru, ad),
-                    color = Renkler.metin, fontSize = 40.sp, fontWeight = FontWeight.SemiBold, textAlign = TextAlign.Center,
+                    color = Renkler.metin, fontFamily = BuyukYazi, fontSize = 40.sp, fontWeight = FontWeight.SemiBold, textAlign = TextAlign.Center,
                 )
                 Spacer(Modifier.height(12.dp))
                 Text(

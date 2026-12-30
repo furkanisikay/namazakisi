@@ -25,7 +25,6 @@
     <string name="pano_siradaki_vakit">pʋʋsg wakat sẽn pʋgdẽ</string>
     <!-- Eşleştirme (ui/EslemeEkrani). Etiketler telefondaki JS rehberiyle birebir: "Paas-y y telefõnã", "Gʋls-y kood", "M na n tũus tẽngã m meng", "Paas-y". -->
     <string name="kodla_girin">Gʋls-y kood</string>
-    <string name="ili_kendim_secin">M na n tũus tẽngã m meng</string>
     <string name="yeniden_deneyin">Leb-y n maan</string>
     <string name="telefon_varsayilan">Telefõne</string>
     <string name="esleme_ekleniyor">D paasda %1$s</string>
@@ -58,7 +57,6 @@
     <string name="ayar_konum">Zĩiga: %1$s</string>
     <string name="ayar_konum_yok">B pa tũus zĩig ye</string>
     <string name="ayar_telefon_ekleyin">Paas-y telefõne</string>
-    <string name="ayar_konumu_kodla">Gʋls-y zĩigã ne kood</string>
     <string name="ayar_bagli_telefonlar">Telefõn sẽn lagem ne TV-kãnga</string>
     <string name="ayar_telefon_yok">B nan ka paas telefõn ye. Tũ-y “%1$s” goabgã la y karem kood ning sẽn pukã.</string>
     <string name="kaldirin">Yik-y</string>

@@ -25,7 +25,6 @@
     <string name="pano_siradaki_vakit">giờ Salah tiếp theo</string>
     <!-- Eşleştirme (ui/EslemeEkrani). Etiketler telefondaki JS rehberiyle birebir: "Thêm điện thoại", "Nhập mã", "Tôi sẽ tự chọn thành phố", "Thêm". -->
     <string name="kodla_girin">Nhập mã</string>
-    <string name="ili_kendim_secin">Tôi sẽ tự chọn thành phố</string>
     <string name="yeniden_deneyin">Thử lại</string>
     <string name="telefon_varsayilan">Điện thoại</string>
     <string name="esleme_ekleniyor">Đang thêm %1$s</string>
@@ -58,7 +57,6 @@
     <string name="ayar_konum">Vị trí: %1$s</string>
     <string name="ayar_konum_yok">Chưa chọn vị trí</string>
     <string name="ayar_telefon_ekleyin">Thêm điện thoại</string>
-    <string name="ayar_konumu_kodla">Nhập vị trí bằng mã</string>
     <string name="ayar_bagli_telefonlar">Điện thoại đã kết nối với TV này</string>
     <string name="ayar_telefon_yok">Chưa thêm điện thoại nào. Dùng “%1$s” ở bên trái và quét mã hiện ra.</string>
     <string name="kaldirin">Gỡ</string>

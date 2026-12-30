@@ -25,7 +25,6 @@
     <string name="pano_siradaki_vakit">ቀጣዩ የሶላት ሰዓት</string>
     <!-- Eşleştirme (ui/EslemeEkrani). Etiketler telefondaki JS rehberiyle birebir: "ስልክዎን ያክሉ", "ኮድ አስገባ", "ከተማውን ራሴ እመርጣለሁ", "አክል". -->
     <string name="kodla_girin">ኮድ አስገባ</string>
-    <string name="ili_kendim_secin">ከተማውን ራሴ እመርጣለሁ</string>
     <string name="yeniden_deneyin">እንደገና ሞክር</string>
     <string name="telefon_varsayilan">ስልክ</string>
     <string name="esleme_ekleniyor">%1$s በመጨመር ላይ</string>
@@ -58,7 +57,6 @@
     <string name="ayar_konum">አካባቢ፦ %1$s</string>
     <string name="ayar_konum_yok">ምንም አካባቢ አልተመረጠም</string>
     <string name="ayar_telefon_ekleyin">ስልክ አክል</string>
-    <string name="ayar_konumu_kodla">አካባቢን በኮድ አስገባ</string>
     <string name="ayar_bagli_telefonlar">ከዚህ ቴሌቪዥን ጋር የተገናኙ ስልኮች</string>
     <string name="ayar_telefon_yok">ገና ምንም ስልክ አልተጨመረም። በግራ በኩል ያለውን “%1$s” ይጠቀሙና የሚታየውን ኮድ ይቃኙ።</string>
     <string name="kaldirin">አስወግድ</string>

@@ -152,13 +152,14 @@ fun gununAyeti(gun: LocalDate): Ayet? {
 fun AyetYazisi(ayet: Ayet, ozel: OzelGunler, boy: TextUnit, modifier: Modifier = Modifier) {
     val dil = stringResource(R.string.dil_kodu)
     val sure = if (dil == "tr") ozel.sureAdi(ayet.sure) else null
+    val kunye = if (sure != null) "$sure sûresi, ${ayet.ref.substringAfter(':')}. ayet" else "${stringResource(R.string.ayet_kuran)} ${ayet.ref}"
     Column(modifier) {
         SahneYazisi(
             ayet.meal ?: ayet.ar, boy, Modifier.weight(1f, fill = false), satir = 8,
             agirlik = if (ayet.meal == null) FontWeight.Normal else FontWeight.SemiBold, buyuk = ayet.meal != null, enKucuk = .3f,
         )
         Spacer(Modifier.height(12.dp))
-        SahneYazisi("${sure ?: stringResource(R.string.ayet_kuran)} ${ayet.ref}".yerelRakam(), 22.sp, agirlik = FontWeight.Medium, buyuk = false)
+        SahneYazisi(kunye.yerelRakam(), 22.sp, agirlik = FontWeight.Medium, buyuk = false)
         // Kaynağın gösterilmesi mealin kullanım şartıdır.
         ayet.kaynak?.let { SahneYazisi(it, 15.sp, renk = Color.White.copy(alpha = .7f), agirlik = FontWeight.Normal, buyuk = false) }
     }

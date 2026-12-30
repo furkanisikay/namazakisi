@@ -25,7 +25,6 @@
     <string name="pano_siradaki_vakit">다음 예배 시간</string>
     <!-- Eşleştirme (ui/EslemeEkrani). Etiketler telefondaki JS rehberiyle birebir: "휴대전화 추가", "코드 입력", "도시를 직접 선택", "추가". -->
     <string name="kodla_girin">코드 입력</string>
-    <string name="ili_kendim_secin">도시를 직접 선택</string>
     <string name="yeniden_deneyin">다시 시도</string>
     <string name="telefon_varsayilan">휴대전화</string>
     <string name="esleme_ekleniyor">%1$s 추가하는 중</string>
@@ -58,7 +57,6 @@
     <string name="ayar_konum">위치: %1$s</string>
     <string name="ayar_konum_yok">선택한 위치 없음</string>
     <string name="ayar_telefon_ekleyin">휴대전화 추가</string>
-    <string name="ayar_konumu_kodla">코드로 위치 입력</string>
     <string name="ayar_bagli_telefonlar">이 TV에 연결된 휴대전화</string>
     <string name="ayar_telefon_yok">아직 추가한 휴대전화가 없습니다. 왼쪽의 “%1$s”를 사용해 나타나는 코드를 스캔하세요.</string>
     <string name="kaldirin">삭제</string>

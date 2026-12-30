@@ -25,7 +25,6 @@
     <string name="pano_siradaki_vakit">вақти навбатӣ</string>
     <!-- Eşleştirme (ui/EslemeEkrani). Etiketler telefondaki JS rehberiyle birebir: «Телефонатонро илова кунед», «Бо рамз ворид кунед», «Шаҳрро худам интихоб мекунам», «Илова кунед». -->
     <string name="kodla_girin">Бо рамз ворид кунед</string>
-    <string name="ili_kendim_secin">Шаҳрро худам интихоб мекунам</string>
     <string name="yeniden_deneyin">Боз кӯшиш кунед</string>
     <string name="telefon_varsayilan">Телефон</string>
     <string name="esleme_ekleniyor">%1$s илова мешавад</string>
@@ -58,7 +57,6 @@
     <string name="ayar_konum">Макон: %1$s</string>
     <string name="ayar_konum_yok">Макон интихоб нашудааст</string>
     <string name="ayar_telefon_ekleyin">Телефон илова кунед</string>
-    <string name="ayar_konumu_kodla">Маконро бо рамз ворид кунед</string>
     <string name="ayar_bagli_telefonlar">Телефонҳои ба ин телевизор пайваст</string>
     <string name="ayar_telefon_yok">Ҳанӯз телефон илова нашудааст. Аз чап «%1$s»-ро интихоб кунед ва рамзи пайдошударо скан кунед.</string>
     <string name="kaldirin">Хориҷ кунед</string>

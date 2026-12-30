@@ -25,7 +25,6 @@
     <string name="pano_siradaki_vakit">növbəti vaxt</string>
     <!-- Eşleştirme (ui/EslemeEkrani). Etiketler telefondaki JS rehberiyle birebir: "Telefonunuzu əlavə edin", "Kodla daxil edin", "Şəhəri özüm seçim", "Əlavə edin". -->
     <string name="kodla_girin">Kodla daxil edin</string>
-    <string name="ili_kendim_secin">Şəhəri özüm seçim</string>
     <string name="yeniden_deneyin">Yenidən cəhd edin</string>
     <string name="telefon_varsayilan">Telefon</string>
     <string name="esleme_ekleniyor">%1$s əlavə olunur</string>
@@ -58,7 +57,6 @@
     <string name="ayar_konum">Məkan: %1$s</string>
     <string name="ayar_konum_yok">Məkan seçilməyib</string>
     <string name="ayar_telefon_ekleyin">Telefon əlavə edin</string>
-    <string name="ayar_konumu_kodla">Məkanı kodla daxil edin</string>
     <string name="ayar_bagli_telefonlar">Bu TV-yə qoşulmuş telefonlar</string>
     <string name="ayar_telefon_yok">Hələ telefon əlavə olunmayıb. Soldakı “%1$s” ilə ekranda çıxan kodu oxudun.</string>
     <string name="kaldirin">Silin</string>

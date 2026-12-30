@@ -25,7 +25,6 @@
     <string name="pano_siradaki_vakit">เวลาละหมาดถัดไป</string>
     <!-- Eşleştirme (ui/EslemeEkrani). Etiketler telefondaki JS rehberiyle birebir: "เพิ่มโทรศัพท์ของคุณ", "ป้อนรหัส", "ฉันจะเลือกเมืองเอง", "เพิ่ม". -->
     <string name="kodla_girin">ป้อนรหัส</string>
-    <string name="ili_kendim_secin">ฉันจะเลือกเมืองเอง</string>
     <string name="yeniden_deneyin">ลองอีกครั้ง</string>
     <string name="telefon_varsayilan">โทรศัพท์</string>
     <string name="esleme_ekleniyor">กำลังเพิ่ม %1$s</string>
@@ -58,7 +57,6 @@
     <string name="ayar_konum">ตำแหน่ง: %1$s</string>
     <string name="ayar_konum_yok">ยังไม่ได้เลือกตำแหน่ง</string>
     <string name="ayar_telefon_ekleyin">เพิ่มโทรศัพท์</string>
-    <string name="ayar_konumu_kodla">ป้อนตำแหน่งด้วยรหัส</string>
     <string name="ayar_bagli_telefonlar">โทรศัพท์ที่เชื่อมต่อกับทีวีนี้</string>
     <string name="ayar_telefon_yok">ยังไม่ได้เพิ่มโทรศัพท์ ใช้ “%1$s” ทางซ้ายแล้วสแกนรหัสที่ปรากฏ</string>
     <string name="kaldirin">ลบ</string>

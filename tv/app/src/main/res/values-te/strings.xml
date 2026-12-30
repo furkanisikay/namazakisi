@@ -25,7 +25,6 @@
     <string name="pano_siradaki_vakit">తదుపరి నమాజ్ సమయం</string>
     <!-- Eşleştirme (ui/EslemeEkrani). Etiketler telefondaki JS rehberiyle birebir: "మీ ఫోన్‌ను జోడించండి", "కోడ్ నమోదు చేయండి", "నగరాన్ని నేనే ఎంచుకుంటాను", "జోడించండి". -->
     <string name="kodla_girin">కోడ్ నమోదు చేయండి</string>
-    <string name="ili_kendim_secin">నగరాన్ని నేనే ఎంచుకుంటాను</string>
     <string name="yeniden_deneyin">మళ్లీ ప్రయత్నించండి</string>
     <string name="telefon_varsayilan">ఫోన్</string>
     <string name="esleme_ekleniyor">%1$s జోడిస్తోంది</string>
@@ -58,7 +57,6 @@
     <string name="ayar_konum">లొకేషన్: %1$s</string>
     <string name="ayar_konum_yok">లొకేషన్ ఎంచుకోలేదు</string>
     <string name="ayar_telefon_ekleyin">ఫోన్‌ను జోడించండి</string>
-    <string name="ayar_konumu_kodla">కోడ్‌తో లొకేషన్ నమోదు చేయండి</string>
     <string name="ayar_bagli_telefonlar">ఈ టీవీకి కనెక్ట్ అయిన ఫోన్‌లు</string>
     <string name="ayar_telefon_yok">ఇంకా ఫోన్ జోడించలేదు. ఎడమవైపున ఉన్న “%1$s” ఉపయోగించి, కనిపించే కోడ్‌ను స్కాన్ చేయండి.</string>
     <string name="kaldirin">తీసివేయండి</string>

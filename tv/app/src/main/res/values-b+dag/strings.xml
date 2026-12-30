@@ -25,7 +25,6 @@
     <string name="pano_siradaki_vakit">jiŋli saha din doli</string>
     <!-- Eşleştirme (ui/EslemeEkrani). Etiketler telefondaki JS rehberiyle birebir: "Pahimi ya yi tilifoŋ", "Kpɛhimi ya kood", "N ni piri tiŋa n maŋ", "Pahimi ya". -->
     <string name="kodla_girin">Kpɛhimi ya kood</string>
-    <string name="ili_kendim_secin">N ni piri tiŋa n maŋ</string>
     <string name="yeniden_deneyin">Lahi niŋmi ya</string>
     <string name="telefon_varsayilan">Tilifoŋ</string>
     <string name="esleme_ekleniyor">%1$s pahibu</string>
@@ -58,7 +57,6 @@
     <string name="ayar_konum">Luɣili: %1$s</string>
     <string name="ayar_konum_yok">Bɛ bi piri luɣili</string>
     <string name="ayar_telefon_ekleyin">Pahimi ya tilifoŋ</string>
-    <string name="ayar_konumu_kodla">Kpɛhimi ya luɣili ni kood</string>
     <string name="ayar_bagli_telefonlar">Tilifoŋ shɛŋa laɣim ni TV ŋɔ</string>
     <string name="ayar_telefon_yok">Bɛ na bi pahi tilifoŋ. Zaŋmi ya “%1$s” din be nuzaa polo ka karim kood shɛli din yi.</string>
     <string name="kaldirin">Yihimi ya</string>

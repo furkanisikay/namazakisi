@@ -55,7 +55,7 @@ fun SoruSahnesi(sahne: SahneTarifi, baslik: String, alt: String?, dugmeler: List
                 SahneYazisi(baslik, 66.sp, Modifier.weight(1f, fill = false).widthIn(max = 540.dp), satir = 3)
                 if (alt != null) {
                     Spacer(Modifier.height(14.dp))
-                    SahneYazisi(alt, 28.sp, Modifier.widthIn(max = 500.dp), satir = 4, agirlik = FontWeight.Medium, buyuk = false, enKucuk = .7f)
+                    SahneYazisi(alt, 28.sp, Modifier.widthIn(max = 440.dp), satir = 5, agirlik = FontWeight.Medium, buyuk = false, enKucuk = .7f)
                 }
             }
             FlowRow(horizontalArrangement = Arrangement.spacedBy(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {

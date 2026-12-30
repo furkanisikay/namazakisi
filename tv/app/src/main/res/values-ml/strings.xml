@@ -25,7 +25,6 @@
     <string name="pano_siradaki_vakit">അടുത്ത നമസ്കാര സമയം</string>
     <!-- Eşleştirme (ui/EslemeEkrani). Etiketler telefondaki JS rehberiyle birebir: "നിങ്ങളുടെ ഫോൺ ചേർക്കുക", "കോഡ് നൽകുക", "നഗരം തിരഞ്ഞെടുക്കുക", "ചേർക്കുക". -->
     <string name="kodla_girin">കോഡ് നൽകുക</string>
-    <string name="ili_kendim_secin">നഗരം തിരഞ്ഞെടുക്കുക</string>
     <string name="yeniden_deneyin">വീണ്ടും ശ്രമിക്കുക</string>
     <string name="telefon_varsayilan">ഫോൺ</string>
     <string name="esleme_ekleniyor">%1$s ചേർക്കുന്നു</string>
@@ -58,7 +57,6 @@
     <string name="ayar_konum">ലൊക്കേഷൻ: %1$s</string>
     <string name="ayar_konum_yok">ലൊക്കേഷൻ തിരഞ്ഞെടുത്തിട്ടില്ല</string>
     <string name="ayar_telefon_ekleyin">ഫോൺ ചേർക്കുക</string>
-    <string name="ayar_konumu_kodla">കോഡ് ഉപയോഗിച്ച് ലൊക്കേഷൻ നൽകുക</string>
     <string name="ayar_bagli_telefonlar">ഈ ടിവിയുമായി ബന്ധിപ്പിച്ച ഫോണുകൾ</string>
     <string name="ayar_telefon_yok">ഇതുവരെ ഫോൺ ചേർത്തിട്ടില്ല. ഇടതുവശത്തുള്ള “%1$s” ഉപയോഗിച്ച് കാണുന്ന കോഡ് സ്കാൻ ചെയ്യുക.</string>
     <string name="kaldirin">നീക്കം ചെയ്യുക</string>

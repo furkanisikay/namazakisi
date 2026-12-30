@@ -25,7 +25,6 @@
     <string name="pano_siradaki_vakit">अगली नमाज़ का वक़्त</string>
     <!-- Eşleştirme (ui/EslemeEkrani). Etiketler telefondaki JS rehberiyle birebir: "अपना फ़ोन जोड़ें", "कोड से दर्ज करें", "शहर ख़ुद चुनें", "जोड़ें". -->
     <string name="kodla_girin">कोड से दर्ज करें</string>
-    <string name="ili_kendim_secin">शहर ख़ुद चुनें</string>
     <string name="yeniden_deneyin">फिर से कोशिश करें</string>
     <string name="telefon_varsayilan">फ़ोन</string>
     <string name="esleme_ekleniyor">%1$s जोड़ा जा रहा है</string>
@@ -58,7 +57,6 @@
     <string name="ayar_konum">लोकेशन: %1$s</string>
     <string name="ayar_konum_yok">कोई लोकेशन नहीं चुनी गई</string>
     <string name="ayar_telefon_ekleyin">फ़ोन जोड़ें</string>
-    <string name="ayar_konumu_kodla">लोकेशन कोड से दर्ज करें</string>
     <string name="ayar_bagli_telefonlar">इस टीवी से जुड़े फ़ोन</string>
     <string name="ayar_telefon_yok">अभी कोई फ़ोन नहीं जोड़ा गया। “%1$s” इस्तेमाल करें और दिखने वाला कोड स्कैन करें।</string>
     <string name="kaldirin">हटाएं</string>

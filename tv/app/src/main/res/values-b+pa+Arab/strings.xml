@@ -25,7 +25,6 @@
     <string name="pano_siradaki_vakit">اگلی نماز دا وقت</string>
     <!-- Eşleştirme (ui/EslemeEkrani). Etiketler telefondaki JS rehberiyle birebir: "اپنا فون شامل کرو", "کوڈ نال لکھو", "شہر آپ چُنو", "شامل کرو". -->
     <string name="kodla_girin">کوڈ نال لکھو</string>
-    <string name="ili_kendim_secin">شہر آپ چُنو</string>
     <string name="yeniden_deneyin">فیر کوشش کرو</string>
     <string name="telefon_varsayilan">فون</string>
     <string name="esleme_ekleniyor">%1$s شامل ہو رہیا اے</string>
@@ -58,7 +57,6 @@
     <string name="ayar_konum">مقام: %1$s</string>
     <string name="ayar_konum_yok">کوئی مقام نہیں چُنیا</string>
     <string name="ayar_telefon_ekleyin">فون شامل کرو</string>
-    <string name="ayar_konumu_kodla">مقام کوڈ نال لکھو</string>
     <string name="ayar_bagli_telefonlar">ایس ٹی وی نال جُڑے فون</string>
     <string name="ayar_telefon_yok">اجے کوئی فون شامل نہیں کیتا گیا۔ کھبے پاسے “%1$s” ورتو تے نظر آؤن والا کوڈ سکین کرو۔</string>
     <string name="kaldirin">ہٹاؤ</string>

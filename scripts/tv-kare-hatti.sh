@@ -93,6 +93,7 @@ tus "$ILERI"
 kare 12-vakit-gezme 1 || true
 ac "$IKINDI" AYET && tus KEYCODE_BACK && { kare 13-gorunum-ayet 1 || true; }
 ac "$IKINDI" DUNYA && tus KEYCODE_BACK && { kare 14a-gorunum-dunya-taslak 0 || true; kare 14-gorunum-dunya 40 || true; }
+ac 2026-11-24T11:30:00 && { kare 14b-kasim-gun 0 || true; }
 ac "$IKINDI" SADE && tus KEYCODE_BACK && { kare 15-gorunum-sade 1 || true; }
 ac 2026-12-29T17:52:00 && { kare 16-vakit-girdi 0 || true; }
 ac 2027-02-20T18:30:00 && { kare 17-iftar 0 || true; }
@@ -111,7 +112,7 @@ adb shell run-as "$PAKET" cp /data/local/tmp/namazakisi_tv.xml shared_prefs/nama
 adb shell am start -W -n "$PAKET/$SINIF.ui.PanoActivity" --es an "$IKINDI" >/dev/null
 kare 23-vakit-olusmuyor 4 || true
 
-# --- Menuden acilan ekranlar. Kose dugmesi yalniz kucuk pencere destegi olan cihazda var. ---
+# --- Menuden acilan ekranlar. Deneme derlemesinde kose dugmesi hep var; pencere yalniz destekleyen cihazda acilir. ---
 KOSE=$(adb shell pm list features | grep -c picture_in_picture || true)
 menu() { # menu <kacinci dugme, 0 = Birlikte kilalim>
   ac "$IKINDI"
@@ -132,13 +133,18 @@ else
   adb shell am start -W -n "$PAKET/$SINIF.ui.PanoActivity" --es an "$IKINDI" --ez kose true >/dev/null
   kare 32-kose-icerigi 4 || true
 fi
-menu $((1 + (KOSE > 0)))
+menu 2
 kare 33-rehber 0 || true
 tus KEYCODE_DPAD_CENTER 8
 kare 34-rehber-oynuyor 0 || true
-menu $((2 + (KOSE > 0)))
+tus KEYCODE_DPAD_CENTER
+tus KEYCODE_DPAD_UP
+tus "$ILERI"
+tus KEYCODE_DPAD_CENTER 2
+kare 34b-rehber-kadin 0 || true
+menu 3
 kare 35-gorunum-secimi 40 || true
-AYAR_SIRASI=$((3 + (KOSE > 0)))
+AYAR_SIRASI=4
 menu "$AYAR_SIRASI"
 kare 36-ayarlar 0 || true
 
@@ -249,6 +255,21 @@ adb shell screenrecord --time-limit 30 /sdcard/birlikte.mp4 || true
 sleep 1
 adb pull /sdcard/birlikte.mp4 "$VIDEO/tv-birlikte.mp4" >/dev/null 2>&1 || echo "UYARI: birlikte videosu alinamadi"
 kare 31b-birlikte-namaz 1 || true
+# Ikinci kayit: gorunum secimi ve ayarlar.
+ac "$IKINDI"
+adb shell rm -f /sdcard/menu.mp4 || true
+adb shell screenrecord --time-limit 25 /sdcard/menu.mp4 &
+KAYIT=$!
+sleep 1.5
+for _ in 1 2 3; do tus "$ILERI" 0.8; done
+tus KEYCODE_DPAD_CENTER 3
+for _ in 1 2; do tus "$ILERI" 2; done
+tus KEYCODE_BACK 2
+tus "$ILERI" 1
+tus KEYCODE_DPAD_CENTER 4
+wait "$KAYIT" || true
+sleep 1
+adb pull /sdcard/menu.mp4 "$VIDEO/tv-menu.mp4" >/dev/null 2>&1 || echo "UYARI: menu videosu alinamadi"
 adb shell settings put global animator_duration_scale 0 || true
 
 ls -la "$CIKIS"

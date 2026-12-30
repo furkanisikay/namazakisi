@@ -26,7 +26,6 @@
     <string name="pano_siradaki_vakit">نماز بعدی</string>
     <!-- Eşleştirme (ui/EslemeEkrani). Etiketler telefondaki JS rehberiyle birebir: «تلفن خود را اضافه کنید»، «ورود با کد»، «شهر را خودم انتخاب می‌کنم»، «افزودن». -->
     <string name="kodla_girin">ورود با کد</string>
-    <string name="ili_kendim_secin">شهر را خودم انتخاب می‌کنم</string>
     <string name="yeniden_deneyin">دوباره امتحان کنید</string>
     <string name="telefon_varsayilan">تلفن</string>
     <string name="esleme_ekleniyor">در حال افزودن %1$s</string>
@@ -59,7 +58,6 @@
     <string name="ayar_konum">موقعیت: %1$s</string>
     <string name="ayar_konum_yok">موقعیتی انتخاب نشده</string>
     <string name="ayar_telefon_ekleyin">افزودن تلفن</string>
-    <string name="ayar_konumu_kodla">وارد کردن موقعیت با کد</string>
     <string name="ayar_bagli_telefonlar">تلفن‌های متصل به این تلویزیون</string>
     <string name="ayar_telefon_yok">هنوز تلفنی افزوده نشده است. «%1$s» را در سمت چپ بزنید و کدی را که نمایش داده می‌شود اسکن کنید.</string>
     <string name="kaldirin">حذف</string>

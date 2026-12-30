@@ -49,6 +49,7 @@ import androidx.tv.material3.Surface
 import androidx.tv.material3.Text
 import com.furkanisikay.namazakisi.tv.R
 import com.furkanisikay.namazakisi.tv.cekirdek.Bicim
+import com.furkanisikay.namazakisi.tv.cekirdek.Birlikte
 import com.furkanisikay.namazakisi.tv.cekirdek.EvDurumu
 import com.furkanisikay.namazakisi.tv.cekirdek.Kaydirma
 import com.furkanisikay.namazakisi.tv.cekirdek.Vakit
@@ -58,16 +59,14 @@ import java.time.ZoneId
 
 private enum class BirlikteAsamasi { SOR, SAY, HAYDI, NAMAZ, DUA }
 
-private val DAKIKALAR = listOf(5, 10, 15)
-private const val NAMAZ_MS = 10 * 60_000L
-
 /**
  * "Birlikte kılalım": ev halkı için geri sayım. Süre ilerledikçe seccadeler sırayla serilir,
  * bitince ekran "Haydi namaza" deyip kararır; namaz boyunca yalnız loş saat durur. Kim kıldı
- * sorulmaz, bir kayıt tutulmaz.
+ * sorulmaz, bir kayıt tutulmaz. [vakitBitisMs]: vakte sığmayan süre sunulmaz, hiçbiri sığmazsa
+ * sormadan "Haydi namaza" denir.
  */
 @Composable
-fun BirlikteEkrani(vakit: Vakit, sehir: String, onBitti: () -> Unit) {
+fun BirlikteEkrani(vakit: Vakit, vakitBitisMs: Long, sehir: String, onBitti: () -> Unit) {
     BackHandler(onBack = onBitti)
     val dil = stringResource(R.string.dil_kodu)
     val simdi by simdiyiIzle()
@@ -75,6 +74,9 @@ fun BirlikteEkrani(vakit: Vakit, sehir: String, onBitti: () -> Unit) {
     var baslangic by remember { mutableLongStateOf(0L) }
     var hedef by remember { mutableLongStateOf(0L) }
     val kok = remember { FocusRequester() }
+
+    val sureler = Birlikte.sureler(simdi, vakitBitisMs)
+    LaunchedEffect(sureler.isEmpty()) { if (sureler.isEmpty() && asama == BirlikteAsamasi.SOR) asama = BirlikteAsamasi.HAYDI }
 
     LaunchedEffect(asama) {
         if (asama != BirlikteAsamasi.SOR) kok.dene()
@@ -84,7 +86,7 @@ fun BirlikteEkrani(vakit: Vakit, sehir: String, onBitti: () -> Unit) {
                 asama = BirlikteAsamasi.HAYDI
             }
             BirlikteAsamasi.HAYDI -> { delay(3200); asama = BirlikteAsamasi.NAMAZ }
-            BirlikteAsamasi.NAMAZ -> { delay(NAMAZ_MS); asama = BirlikteAsamasi.DUA }
+            BirlikteAsamasi.NAMAZ -> { delay(Birlikte.NAMAZ_MS); asama = BirlikteAsamasi.DUA }
             BirlikteAsamasi.DUA -> { delay(5000); onBitti() }
             BirlikteAsamasi.SOR -> Unit
         }
@@ -133,7 +135,7 @@ fun BirlikteEkrani(vakit: Vakit, sehir: String, onBitti: () -> Unit) {
                         SahneYazisi(stringResource(R.string.birlikte_kilalim), 56.sp, Modifier.widthIn(max = 560.dp))
                         SahneYazisi(stringResource(R.string.birlikte_kac_dakika), 28.sp, Modifier.widthIn(max = 480.dp), agirlik = FontWeight.Medium, buyuk = false)
                         Spacer(Modifier.height(20.dp))
-                        DakikaSecimi(dil) { dk ->
+                        DakikaSecimi(sureler, dil) { dk ->
                             baslangic = Saat.simdi()
                             hedef = baslangic + dk * 60_000L
                             asama = BirlikteAsamasi.SAY
@@ -164,11 +166,11 @@ fun BirlikteEkrani(vakit: Vakit, sehir: String, onBitti: () -> Unit) {
 }
 
 @Composable
-private fun DakikaSecimi(dil: String, onSec: (Int) -> Unit) {
+private fun DakikaSecimi(sureler: List<Int>, dil: String, onSec: (Int) -> Unit) {
     val odak = remember { FocusRequester() }
     IlkOdak(odak)
     Row(horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-        DAKIKALAR.forEachIndexed { i, dk ->
+        sureler.forEachIndexed { i, dk ->
             val sesli = tvDili(dil).dakikaSesli(dk)
             Surface(
                 onClick = { onSec(dk) },

@@ -25,7 +25,6 @@
     <string name="pano_siradaki_vakit">下一个礼拜时间</string>
     <!-- Eşleştirme (ui/EslemeEkrani). Etiketler telefondaki JS rehberiyle birebir: "添加您的手机", "输入代码", "我自己选择城市", "添加". -->
     <string name="kodla_girin">输入代码</string>
-    <string name="ili_kendim_secin">我自己选择城市</string>
     <string name="yeniden_deneyin">重试</string>
     <string name="telefon_varsayilan">手机</string>
     <string name="esleme_ekleniyor">正在添加%1$s</string>
@@ -58,7 +57,6 @@
     <string name="ayar_konum">位置: %1$s</string>
     <string name="ayar_konum_yok">未选择位置</string>
     <string name="ayar_telefon_ekleyin">添加手机</string>
-    <string name="ayar_konumu_kodla">用代码输入位置</string>
     <string name="ayar_bagli_telefonlar">连接到这台电视的手机</string>
     <string name="ayar_telefon_yok">尚未添加手机。使用左侧的“%1$s”并扫描出现的代码。</string>
     <string name="kaldirin">移除</string>

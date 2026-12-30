@@ -25,7 +25,6 @@
     <string name="pano_siradaki_vakit">waqtiga salaadda xigta</string>
     <!-- Eşleştirme (ui/EslemeEkrani). Etiketler telefondaki JS rehberiyle birebir: "Ku dar taleefankaaga", "Geli koodhka", "Magaalada anigu ayaa dooranaya", "Ku dar". -->
     <string name="kodla_girin">Geli koodhka</string>
-    <string name="ili_kendim_secin">Magaalada anigu ayaa dooranaya</string>
     <string name="yeniden_deneyin">Isku day mar kale</string>
     <string name="telefon_varsayilan">Taleefan</string>
     <string name="esleme_ekleniyor">%1$s waa la darayaa</string>
@@ -58,7 +57,6 @@
     <string name="ayar_konum">Goobta: %1$s</string>
     <string name="ayar_konum_yok">Goob lama dooran</string>
     <string name="ayar_telefon_ekleyin">Ku dar taleefan</string>
-    <string name="ayar_konumu_kodla">Ku geli goobta koodh</string>
     <string name="ayar_bagli_telefonlar">Taleefannada ku xiran telefishankan</string>
     <string name="ayar_telefon_yok">Weli taleefan lama darin. Isticmaal “%1$s” ee bidixda oo akhri koodhka soo baxa.</string>
     <string name="kaldirin">Ka saar</string>

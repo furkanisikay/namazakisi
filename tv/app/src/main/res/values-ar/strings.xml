@@ -26,7 +26,6 @@
     <string name="pano_siradaki_vakit">الوقت التالي</string>
     <!-- Eşleştirme (ui/EslemeEkrani). Etiketler telefondaki JS rehberiyle birebir: «إضافة هاتفك»، «الإدخال بالرمز»، «اختيار المدينة يدويًا»، «إضافة». -->
     <string name="kodla_girin">الإدخال بالرمز</string>
-    <string name="ili_kendim_secin">اختيار المدينة يدويًا</string>
     <string name="yeniden_deneyin">إعادة المحاولة</string>
     <string name="telefon_varsayilan">الهاتف</string>
     <string name="esleme_ekleniyor">جارٍ إضافة %1$s</string>
@@ -59,7 +58,6 @@
     <string name="ayar_konum">الموقع: %1$s</string>
     <string name="ayar_konum_yok">لم يُختر موقع</string>
     <string name="ayar_telefon_ekleyin">إضافة هاتف</string>
-    <string name="ayar_konumu_kodla">إدخال الموقع بالرمز</string>
     <string name="ayar_bagli_telefonlar">الهواتف المتصلة بهذا التلفاز</string>
     <string name="ayar_telefon_yok">لم يُضف أي هاتف بعد. يكفي اختيار «%1$s» ومسح الرمز الذي يظهر.</string>
     <string name="kaldirin">إزالة</string>

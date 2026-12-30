@@ -25,7 +25,6 @@
     <string name="pano_siradaki_vakit">ពេលសឡាតបន្ទាប់</string>
     <!-- Eşleştirme (ui/EslemeEkrani). Etiketler telefondaki JS rehberiyle birebir: «បន្ថែមទូរសព្ទរបស់អ្នក», «បញ្ចូលកូដ», «ខ្ញុំនឹងជ្រើសទីក្រុងដោយខ្លួនឯង», «បន្ថែម». -->
     <string name="kodla_girin">បញ្ចូលកូដ</string>
-    <string name="ili_kendim_secin">ខ្ញុំនឹងជ្រើសទីក្រុងដោយខ្លួនឯង</string>
     <string name="yeniden_deneyin">ព្យាយាមម្ដងទៀត</string>
     <string name="telefon_varsayilan">ទូរសព្ទ</string>
     <string name="esleme_ekleniyor">កំពុងបន្ថែម %1$s</string>
@@ -58,7 +57,6 @@
     <string name="ayar_konum">ទីតាំង៖ %1$s</string>
     <string name="ayar_konum_yok">មិនបានជ្រើសទីតាំង</string>
     <string name="ayar_telefon_ekleyin">បន្ថែមទូរសព្ទ</string>
-    <string name="ayar_konumu_kodla">បញ្ចូលទីតាំងដោយកូដ</string>
     <string name="ayar_bagli_telefonlar">ទូរសព្ទដែលភ្ជាប់ទៅទូរទស្សន៍នេះ</string>
     <string name="ayar_telefon_yok">មិនទាន់បានបន្ថែមទូរសព្ទណាទេ។ ប្រើ «%1$s» នៅខាងឆ្វេង ហើយស្កេនកូដដែលបង្ហាញ។</string>
     <string name="kaldirin">ដកចេញ</string>

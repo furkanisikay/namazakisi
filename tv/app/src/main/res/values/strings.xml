@@ -25,7 +25,6 @@
     <string name="pano_siradaki_vakit">sıradaki vakit</string>
     <!-- Eşleştirme (ui/EslemeEkrani). -->
     <string name="kodla_girin">Kodla girin</string>
-    <string name="ili_kendim_secin">İli kendim seçeyim</string>
     <string name="yeniden_deneyin">Yeniden deneyin</string>
     <string name="telefon_varsayilan">Telefon</string>
     <string name="esleme_ekleniyor">%1$s ekleniyor</string>
@@ -58,7 +57,6 @@
     <string name="ayar_konum">Konum: %1$s</string>
     <string name="ayar_konum_yok">Konum seçilmedi</string>
     <string name="ayar_telefon_ekleyin">Telefon ekleyin</string>
-    <string name="ayar_konumu_kodla">Konumu kodla girin</string>
     <string name="ayar_bagli_telefonlar">Bu TV\'ye bağlı telefonlar</string>
     <string name="ayar_telefon_yok">Henüz telefon eklenmedi. Soldaki “%1$s” ile ekranda çıkan kodu okutun.</string>
     <string name="kaldirin">Kaldırın</string>
@@ -112,7 +110,7 @@
     <!-- Ayarlar (ui/AyarlarEkrani) -->
     <string name="ayar_telefonunuz">Telefonunuz</string>
     <string name="ayar_bagli">Bağlı</string>
-    <string name="ayar_baglanin">Bağlanın</string>
+    <string name="ayar_baglanin">Bağlayın</string>
     <string name="ayar_sehir">Şehir</string>
     <string name="ayar_vakit_girince">Vakit girince</string>
     <string name="ayar_sahne_acilsin">Sahne açılsın</string>
