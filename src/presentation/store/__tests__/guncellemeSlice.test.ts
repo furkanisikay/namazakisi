@@ -118,6 +118,25 @@ describe('guncellemeSlice', () => {
   });
 
   describe('guncellemeKontrolEt thunk', () => {
+    const bilgi = { yeniVersiyon: '99.0.0' };
+
+    it('ertelenen surum soguk acilista karti yeniden acmaz ama surum bilinir', async () => {
+      __mockKontrolEt.mockResolvedValue({ guncellemeMevcut: true, bilgi, ertelendi: true });
+      const store = storeOlustur();
+      await store.dispatch(guncellemeKontrolEt(false));
+      expect(store.getState().guncelleme).toMatchObject({ bildirimiKapatti: true, guncellemeMevcut: true });
+    });
+
+    it('basarisiz denetim hata olarak isaretlenir, sonraki basarili denetim temizler', async () => {
+      const store = storeOlustur();
+      __mockKontrolEt.mockResolvedValue({ guncellemeMevcut: false, bilgi: null, basarisiz: true });
+      await store.dispatch(guncellemeKontrolEt(true));
+      expect(store.getState().guncelleme.hata).toBeTruthy();
+      __mockKontrolEt.mockResolvedValue({ guncellemeMevcut: false, bilgi: null });
+      await store.dispatch(guncellemeKontrolEt(true));
+      expect(store.getState().guncelleme.hata).toBeNull();
+    });
+
     it('pending durumunda kontrolEdiliyor true olur', () => {
       __mockKontrolEt.mockReturnValue(new Promise(() => {})); // Beklemede kal
 

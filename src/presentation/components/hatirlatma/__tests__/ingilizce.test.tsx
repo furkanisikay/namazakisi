@@ -35,7 +35,7 @@ jest.mock('../../../../../modules/expo-countdown-notification/src', () => ({ ses
 jest.mock('../../../../domain/services/OnizlemeSesServisi', () => ({
     OnizlemeSesServisi: { temizle: jest.fn(), bildirimSesiniCal: jest.fn() },
 }));
-jest.mock('../../../../domain/services/AnonsOnizlemeServisi', () => ({ adimiOnizle: jest.fn() }));
+jest.mock('../../../../domain/services/AnonsOnizlemeServisi', () => ({ adimiOnizle: jest.fn(), onizlemeyiBitir: jest.fn() }));
 
 import { PencereKarti } from '../PencereKarti';
 import { AkisOnizlemeModal } from '../AkisOnizlemeModal';

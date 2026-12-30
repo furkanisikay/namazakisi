@@ -45,6 +45,7 @@ import {
   etkinSiklikHesapla,
   kardeslerdenButce,
 } from './planButcesi';
+import { adimPencereyeSigarMi } from './pencereUzunlugu';
 import { VARSAYILAN_PENCERE_YONU, type PencereYonu } from './pencereTipleri';
 
 /** Kademe'nin sayisal karsiligi (1..4) — baslik/oncelik/icerik havuzu bunu kullanir. */
@@ -255,6 +256,8 @@ export function seviyeTetiklenirMi(
       : seviye.esikDk;
   } else {
     if (olcuDk > seviye.esikDk) return false;
+    // Pencereden uzun esik vakit GIRMEDEN calardi (ekran "bugun calismayacak" der).
+    if (!adimPencereyeSigarMi(olcuDk, secenekler?.pencereUzunluguDk)) return false;
     span = kardesler ? cikisSegmentiHesapla(kardesler, seviye) : seviye.esikDk;
   }
 

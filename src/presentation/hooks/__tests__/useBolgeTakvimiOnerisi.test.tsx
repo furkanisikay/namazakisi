@@ -8,6 +8,8 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 jest.mock('../../../domain/services/KonumDegisikligiServisi', () => ({ konumDegistiUygula: jest.fn(async () => undefined) }));
 jest.mock('../../../data/local/dunyaSehirVerisi', () => ({ dunyaSehirVerisiniAl: jest.fn(async () => null) }));
 
+import konumReducer, { konumAyarlariniYukle } from '../../store/konumSlice';
+import { dunyaSehirVerisiniAl } from '../../../data/local/dunyaSehirVerisi';
 import hesapReducer, { hesapAyariniYukle } from '../../store/hesapSlice';
 import { useBolgeTakvimiOnerisi } from '../useBolgeTakvimiOnerisi';
 import { HesapAyariServisi } from '../../../domain/services/HesapAyariServisi';
@@ -27,6 +29,28 @@ beforeEach(async () => {
 });
 
 describe('useBolgeTakvimiOnerisi', () => {
+  it('GPS kaydında ülke yoksa bulunan ülke KAYDA yazılır; sonraki açılışta şehir verisi okunmaz', async () => {
+    const ANAHTAR = '@namaz_akisi/konum_ayarlari';
+    await AsyncStorage.setItem(ANAHTAR, JSON.stringify({ konumModu: 'oto', koordinatlar: { lat: 52.52, lng: 13.4 } }));
+    const berlin = { ad: 'Berlin', ascii: 'Berlin', lat: 52.52, lng: 13.4, ulke: 'DE', bolge: '', saatDilimi: 'Europe/Berlin', nufusBin: 1 };
+    const veriAl = jest.mocked(dunyaSehirVerisiniAl).mockResolvedValue({ sehirler: [berlin], anahtarlar: ['berlin'], ulkeler: ['DE'] });
+    const ac = async () => {
+      const store = configureStore({ reducer: { hesap: hesapReducer, konum: konumReducer } });
+      await store.dispatch(konumAyarlariniYukle());
+      const sarmal = ({ children }: { children: React.ReactNode }) => <Provider store={store}>{children}</Provider>;
+      return { store, ...renderHook(() => useBolgeTakvimiOnerisi(), { wrapper: sarmal }) };
+    };
+    const ilk = await ac();
+    await waitFor(() => expect(ilk.store.getState().konum.ulkeKodu).toBe('DE'));
+    expect(JSON.parse((await AsyncStorage.getItem(ANAHTAR))!).ulkeKodu).toBe('DE');
+    ilk.unmount();
+
+    veriAl.mockClear();
+    await ac();
+    await act(async () => { await new Promise((r) => setTimeout(r, 20)); });
+    expect(veriAl).not.toHaveBeenCalled();
+  });
+
   it("Türkiye'deki kullanıcıya hiçbir şey önerilmez", async () => {
     const { result } = await kur({ konumModu: 'manuel', seciliIlId: 34, koordinatlar: { lat: 41, lng: 29 } });
     expect(result.current).toBeNull();

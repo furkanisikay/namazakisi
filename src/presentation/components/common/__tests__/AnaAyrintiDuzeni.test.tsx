@@ -105,6 +105,29 @@ describe('AnaAyrintiDuzeni', () => {
         expect(alt.getByText('secili:Muhafiz')).toBeTruthy();
     });
 
+    it.each([['Kok'], ['Muhafiz']])('NÖBETÇİ: pencere eşiği geçince açık sayfa (%s) yeniden bağlanmaz', (rota) => {
+        const baglandi = jest.fn();
+        const Sayfa = () => {
+            React.useEffect(() => baglandi(), []);
+            return <Text>acik-sayfa</Text>;
+        };
+        const nav = navKur(rota === 'Kok' ? ['Kok'] : ['Kok', rota]);
+        const agac = () => (
+            <Yerlesim route={{ name: rota }} navigation={nav}>
+                <Sayfa />
+            </Yerlesim>
+        );
+        const boyut = (width: number) => pencere.mockReturnValue({ width, height: 1024, scale: 2, fontScale: 1 });
+        boyut(700);
+        const e = render(agac());
+        for (const w of [1280, 500, 1280, 700]) {
+            boyut(w);
+            e.rerender(agac());
+            expect(e.queryByTestId('ana-ayrinti') !== null).toBe(w === 1280);
+        }
+        expect(baglandi).toHaveBeenCalledTimes(1);
+    });
+
     it('dar pencerede (telefon, Split View) ana-ayrıntı yok: yalnız ekran', () => {
         pencere.mockReturnValue({ width: 700, height: 1024, scale: 2, fontScale: 1 });
         const e = render(

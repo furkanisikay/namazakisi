@@ -4,7 +4,7 @@
  */
 
 import React, { createContext, useState, useEffect, useCallback, useMemo, ReactNode } from 'react';
-import { useColorScheme } from 'react-native';
+import { Appearance, Platform, useColorScheme } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import {
   Tema,
@@ -98,6 +98,13 @@ export const TemaProvider: React.FC<TemaProviderProps> = ({ children }) => {
       Logger.error('TemaContext', 'Tema tercihleri kaydedilirken hata:', hata);
     }
   }, []);
+
+  // iOS: klavye, tarih seçici ve sistem pencereleri uygulamanın seçtiği temaya uysun.
+  // "Sistem"de geçersiz kılma kalkar; app.json userInterfaceStyle "automatic" olmalı, yoksa iOS hep açıkta kalır.
+  useEffect(() => {
+    if (Platform.OS !== 'ios' || yukleniyor) return;
+    Appearance.setColorScheme(tercihler.mod === 'sistem' ? 'unspecified' : tercihler.mod === 'koyu' ? 'dark' : 'light');
+  }, [tercihler.mod, yukleniyor]);
 
   // Koyu tema aktif mi hesapla
   const koyuMu = useMemo(() => {

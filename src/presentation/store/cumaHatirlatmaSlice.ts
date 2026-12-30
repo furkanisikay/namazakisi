@@ -8,6 +8,7 @@ import {
 import { CumaHatirlatmaServisi } from '../../domain/services/CumaHatirlatmaServisi';
 import { CamiyeGitHatirlatmaServisi } from '../../domain/services/CamiyeGitHatirlatmaServisi';
 import type { RootState } from './store';
+import { ayarKaydedici } from './ayarKaydedici';
 import { metin } from '../../core/dil/aktifDil';
 
 interface CumaHatirlatmaState {
@@ -24,6 +25,8 @@ const initialState: CumaHatirlatmaState = {
     hata: null,
 };
 
+const { kaydedildi, kaydet } = ayarKaydedici<CumaHatirlatmaAyarlari>('cumaHatirlatma');
+
 export const cumaHatirlatmaAyarlariniYukle = createAsyncThunk(
     'cumaHatirlatma/yukle',
     async () => LocalCumaHatirlatmaServisi.getAyarlar()
@@ -37,20 +40,18 @@ export const cumaHatirlatmaAyarlariniYukle = createAsyncThunk(
  */
 export const cumaHatirlatmaAyariniGuncelle = createAsyncThunk(
     'cumaHatirlatma/guncelle',
-    async (degisiklik: Partial<CumaHatirlatmaAyarlari>, { getState }) => {
+    async (degisiklik: Partial<CumaHatirlatmaAyarlari>, { getState, dispatch }) => {
         const state = getState() as RootState;
         // Kısmi değişiklik (adımlar, rızalar ya da eski `oncedenDk`/`siklik`) birleştirilip
         // NORMALIZE edilir — türev alanlar adımlardan yeniden yazılır. Rıza alanları
         // (`sesliOnayi`, `alarmOnayi`) yalnız ekranın açıkça geçtiği değerle değişir.
-        const yeniAyarlar: CumaHatirlatmaAyarlari = cumaAyarlariniBirlestir(
-            state.cumaHatirlatma.ayarlar,
-            degisiklik
-        );
-
-        // Disk yazimi sessizce basarisiz olabilir; planlamaya devam etmek
-        // kullaniciya "kaydedildi" hissi verip ayari kaybettirirdi.
-        const kaydedildi = await LocalCumaHatirlatmaServisi.saveAyarlar(yeniAyarlar);
-        if (!kaydedildi) throw new Error('Cuma hatırlatma ayarı kaydedilemedi');
+        await kaydet(dispatch, async () => {
+            const yeni = cumaAyarlariniBirlestir((getState() as RootState).cumaHatirlatma.ayarlar, degisiklik);
+            // Disk yazimi sessizce basarisiz olabilir; planlamaya devam etmek
+            // kullaniciya "kaydedildi" hissi verip ayari kaybettirirdi.
+            if (!(await LocalCumaHatirlatmaServisi.saveAyarlar(yeni))) throw new Error('Cuma hatırlatma ayarı kaydedilemedi');
+            return yeni;
+        });
 
         await CumaHatirlatmaServisi.getInstance().hatirlatmalariGuncelle(
             state.konum.koordinatlar ?? null
@@ -90,6 +91,9 @@ const cumaHatirlatmaSlice = createSlice({
             .addCase(cumaHatirlatmaAyarlariniYukle.rejected, (state, action) => {
                 state.yukleniyor = false;
                 state.hata = action.error.message || metin().muhafizAyar.hata.yuklenemedi;
+            })
+            .addCase(kaydedildi, (state, action) => {
+                state.ayarlar = action.payload;
             })
             .addCase(cumaHatirlatmaAyariniGuncelle.fulfilled, (state, action) => {
                 state.ayarlar = action.payload;

@@ -100,13 +100,14 @@ const BilgiSatiri: React.FC<BilgiSatiriProps> = ({ etiket, deger, ikonAdi, onPre
  */
 export const HakkindaSayfasi: React.FC = () => {
   const renkler = useRenkler();
-  const m = useMetin().genel.hakkinda;
+  const { ortak, genel: { hakkinda: m } } = useMetin();
   const dispatch = useAppDispatch();
 
   // Guncelleme durumu
   const kontrolEdiliyor = useAppSelector((state) => state.guncelleme.kontrolEdiliyor);
   const guncellemeMevcut = useAppSelector((state) => state.guncelleme.guncellemeMevcut);
   const bilgi = useAppSelector((state) => state.guncelleme.bilgi);
+  const denetlenemedi = useAppSelector((state) => !!state.guncelleme.hata);
 
   // Guncel yil
   const guncelYil = new Date().getFullYear();
@@ -175,11 +176,15 @@ export const HakkindaSayfasi: React.FC = () => {
     ? m.kontrolEdiliyor
     : guncellemeMevcut && bilgi
       ? bicim(m.mevcut, { surum: bilgi.yeniVersiyonEtiketi ?? `v${bilgi.yeniVersiyon}` })
-      : m.guncel;
+      : denetlenemedi
+        ? ortak.tekrarDeneyin
+        : m.guncel;
 
   const guncellemeDurumRengi = guncellemeMevcut && bilgi
     ? renkler.bilgi
-    : renkler.basarili;
+    : denetlenemedi
+      ? renkler.metinIkincil
+      : renkler.basarili;
 
   return (
     <ScrollView

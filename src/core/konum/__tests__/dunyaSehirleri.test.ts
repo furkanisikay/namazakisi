@@ -1,13 +1,27 @@
 import * as fs from 'fs';
 import * as path from 'path';
-import { aramaAnahtari, dunyaVerisiniCoz, enYakinSehir, sehirAra } from '../dunyaSehirleri';
+import { aramaAnahtari, dunyaVerisiniCoz, enYakinSehir, sehirAra, type DunyaSehirVerisi } from '../dunyaSehirleri';
 import { koordinatinUlkesi } from '../ulkeTespiti';
 import { ulkeAdi } from '../ulkeAdlari';
 import { ULKE_ADLARI } from '../ulkeAdlariVerisi';
 import { DILLER } from '../../dil/diller';
 import { ulkeVarsayilani } from '../../vakit/ulkeProfilleri';
 
-const veri = dunyaVerisiniCoz(fs.readFileSync(path.join(__dirname, '../../../../assets/konum/dunya.bin'), 'utf8'));
+const metin = fs.readFileSync(path.join(__dirname, '../../../../assets/konum/dunya.bin'), 'utf8');
+let veri: DunyaSehirVerisi;
+beforeAll(async () => {
+  veri = await dunyaVerisiniCoz(metin);
+});
+
+it('çözüm sürerken iş parçacığını bırakır: araya giren dokunuş beklemez', async () => {
+  let bitti = false;
+  const is = dunyaVerisiniCoz(metin).then(() => {
+    bitti = true;
+  });
+  await new Promise((r) => setTimeout(r, 0));
+  expect(bitti).toBe(false);
+  await is;
+});
 
 describe('dünya şehirleri verisi (GeoNames)', () => {
   it('çözülür; Türkiye bu veride YOK (il/ilçe seçici OSM tablosunu kullanır)', () => {
@@ -69,8 +83,8 @@ describe('dünya şehirleri verisi (GeoNames)', () => {
     expect(ulkeAdi('MY', 'ar')).toBe('ماليزيا');
   });
 
-  it('bozuk satırlar atlanır, fırlatmaz', () => {
-    const v = dunyaVerisiniCoz('#S Europe/Berlin\n#B DE.16\tBerlin\nBerlin\t\t52.5\t13.4\tDE\t16\t0\t3426\nbozuk\nX\t\tabc\t1\tDE\t\t0\t1\n');
+  it('bozuk satırlar atlanır, fırlatmaz', async () => {
+    const v = await dunyaVerisiniCoz('#S Europe/Berlin\n#B DE.16\tBerlin\nBerlin\t\t52.5\t13.4\tDE\t16\t0\t3426\nbozuk\nX\t\tabc\t1\tDE\t\t0\t1\n');
     expect(v.sehirler).toHaveLength(1);
     expect(v.sehirler[0]).toMatchObject({ bolge: 'Berlin', saatDilimi: 'Europe/Berlin' });
   });

@@ -220,6 +220,16 @@ const yerelTopla = async (): Promise<YedekPayload> => {
   return mevcutVeriyiTopla();
 };
 
+let diskYazildiDinleyicisi: (() => Promise<void>) | null = null;
+
+/**
+ * Arka plan turu diske yazınca haber verilir: aynı JS süreci (ve açık ekranın store'u)
+ * yaşıyor olabilir; bayat store sonraki işaretlemede yeni kaydı ezerdi. Headless'ta kayıt yoktur.
+ */
+export const diskYazildiDinleyicisiKur = (dinleyici: (() => Promise<void>) | null): void => {
+  diskYazildiDinleyicisi = dinleyici;
+};
+
 /**
  * Store'suz uygulama (arka plan): içe aktarmanın DİSK adımının aynısı. Store açılışta
  * diskten yüklenir; seviye/istatistik reconcile ile türetilir.
@@ -228,7 +238,8 @@ export const diskeUygula = async (gelen: YedekPayload): Promise<void> => {
   const { mevcutVeriyiTopla, planiDiskeYaz } = require('./YedeklemeServisi') as typeof import('./YedeklemeServisi');
   const { birlestirmePlaniOlustur, AKILLI_SECIMLER } = require('./YedekBirlestirmeServisi') as typeof import('./YedekBirlestirmeServisi');
   const mevcut = await mevcutVeriyiTopla();
-  await planiDiskeYaz(birlestirmePlaniOlustur(mevcut, gelen, AKILLI_SECIMLER));
+  await planiDiskeYaz(birlestirmePlaniOlustur(mevcut, gelen, AKILLI_SECIMLER), { gelen, secimler: AKILLI_SECIMLER });
+  await diskYazildiDinleyicisi?.();
 };
 
 export interface EsitleSecenekleri {

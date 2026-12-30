@@ -1,6 +1,6 @@
 /**
  * Ek hatırlatma yüzeylerinin "plan değişmediyse kurma" kapısı (cuma, camiye gitme, oruç,
- * nafile, gün sonu, yatış, takvim çakışması). Muhafızın kapısıyla AYNI karar fonksiyonu
+ * nafile, gün sonu, yatış, takvim çakışması, vakit bildirimi). Muhafızın kapısıyla AYNI karar fonksiyonu
  * (`core/muhafiz/planParmakIzi`), fark parmak izinde: bu yüzeylerin planı ucuz ve saf
  * olduğu için girdiler değil ÜRETİLEN PLANIN KENDİSİ özetlenir → unutulan girdi olamaz
  * (plana girmeyip teslimde üretilen kart metni için dil ve saat dilimi ayrıca eklenir).
@@ -25,7 +25,7 @@ import { Depolama } from '../../data/local/Depolama';
 import type { MuhafizTeslimcisi, TeslimSonucu } from './MuhafizTeslimcisi';
 import type { PlanliBildirimOkuyucu } from './planliBildirimOkuyucu';
 
-export type HatirlatmaYuzeyi = 'cuma' | 'camiyeGit' | 'oruc' | 'nafile' | 'gunSonu' | 'yatis' | 'takvim';
+export type HatirlatmaYuzeyi = 'cuma' | 'camiyeGit' | 'oruc' | 'nafile' | 'gunSonu' | 'yatis' | 'takvim' | 'vakitBildirim';
 
 export interface PlanKaydedici {
     /** `sonuc` yoksa (hata ya da bildirmeyen teslim) kayıt eksik sayılır → sonraki tur kurar. */
@@ -65,7 +65,7 @@ export async function hatirlatmaPlanKapisi(g: {
     plan: unknown;
     kimlikBizimMi: (id: string) => boolean;
     okuyucu: PlanliBildirimOkuyucu;
-    /** Doğrudan expo'ya yazan yüzeyde (gün sonu) yoktur. */
+    /** Doğrudan expo'ya yazan yüzeyde (gün sonu, vakit bildirimi) yoktur. */
     teslimci?: MuhafizTeslimcisi;
 }): Promise<PlanKaydedici | null> {
     const { yuzey, teslimci } = g;

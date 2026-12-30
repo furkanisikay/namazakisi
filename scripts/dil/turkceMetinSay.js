@@ -33,7 +33,8 @@ const HARIC = new Set([
     'src/core/konum/ulkeAdlariVerisi.ts', // CLDR'den dil başına üretilmiş ülke adları
     'src/domain/services/TurkiyeKonumServisi.ts', // 81 il adı + koordinat
     'src/core/samimiyet/ozelGunler.ts', // Diyanet listesiyle eşleme etiketi; ekranda görünmez (selam `tur`dan)
-    'src/core/constants/YeniOzellikler.ts', // Türkçe kaynak kayıt; başka dilde yalnız `ceviri`si olan öğe görünür
+    'src/core/constants/YeniOzellikler.ts', // Türkçe kaynak kayıt; başka dilde yalnız çevirisi olan öğe görünür
+    'src/core/constants/yeniOzellikCevirileri.ts', // o kayıtların çevirileri (metin sözlük dışıdır)
     // Türkçe NASS havuzları: Türkçe dışında hadis gösterilmez, ayet QuranEnc'ten, kendi sözlerimiz sözlükten
     'src/core/data/SeytanlaMucadeleIcerigi.ts',
     'src/core/data/VakitBildirimIcerikleri.ts',

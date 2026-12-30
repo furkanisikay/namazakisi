@@ -13,8 +13,7 @@ import { bicim, sayili } from '../../../core/dil/aktifDil';
 import { dakikaKisa } from '../../../core/dil/sure';
 import type { KocOneriId } from '../../../core/koc/oneriHafizasi';
 import { cikisParcalari, saatYaz } from '../../../core/koc/oneriMetni';
-import { ERKEN_YATSI_ONCE_DK, girisYonluMu, hatirlatmayiOneAl, ilkSesliOkuma, type KocOneriEki, sesliAcikMi, sesliOkumayiAc, sesliOkumayiKapat, siradakiPlan } from '../../../core/koc/oneriler';
-import { ekAdim } from '../../../core/hatirlatma/adimDizisi';
+import { ERKEN_YATSI_ONCE_DK, girisYonluMu, hatirlatmayiOneAl, ilkSesliOkuma, type KocOneriEki, sesliAcikMi, sesliOkumayiAc, sesliOkumayiKapat, siradakiPlan, yatsiyiErkeneAl } from '../../../core/koc/oneriler';
 import type { YatisAyarlari } from '../../../core/yatis/yatisAyarlari';
 import { ilkSabahAlarmi } from '../../../core/koc/sabahAlarmiOnerisi';
 import { sabahAlarminiAc, sabahAlarminiKapat, vaktinYonunuDegistir } from '../../../core/muhafiz/matrisIslemleri';
@@ -106,9 +105,8 @@ export const KocPenceresi: React.FC<{ oneri: KocPenceresiOnerisi; onKapat: () =>
     const muhafiz = useAppSelector((d) => d.muhafiz);
     const nafile = useAppSelector((d) => d.nafile);
     const koordinatlar = useAppSelector((d) => d.konum.koordinatlar);
-    const sayacAyarlari = useAppSelector((d) => d.vakitSayac.ayarlar);
     const matris = React.useMemo(() => muhafizMatrisiniCoz(muhafiz), [muhafiz]);
-    const { planlamayiKuyrugaAl } = useMuhafizPlanlama({ aktif: muhafiz.aktif, matris, koordinatlar, sayacAyarlari });
+    const { planlamayiKuyrugaAl } = useMuhafizPlanlama();
     const izinler = useAlarmIzinleri(alarmMi(oneri), Platform.OS === 'ios' ? 'ios' : 'android');
     const riza = useGenelRiza();
     const [izinYok, setIzinYok] = React.useState(false);
@@ -156,25 +154,11 @@ export const KocPenceresi: React.FC<{ oneri: KocPenceresiOnerisi; onKapat: () =>
             return;
         }
         if (yatsi) {
-            const esikDk = oneri.ek?.esikDk ?? 0;
-            void dispatch(
-                yatisHatirlatmaAyariniGuncelle(
-                    ac
-                        ? {
-                              aktif: true,
-                              saat: Math.floor(esikDk / 60) % 24,
-                              dakika: esikDk % 60,
-                              yatsiHatirlatmasi: true,
-                              muhasebe: false,
-                              adimlar: [ekAdim(ERKEN_YATSI_ONCE_DK)],
-                          }
-                        : (oncekiYatis as YatisAyarlari)
-                )
-            );
+            const onceki = oncekiYatis as YatisAyarlari;
+            void dispatch(yatisHatirlatmaAyariniGuncelle(ac ? yatsiyiErkeneAl(onceki, oneri.ek?.esikDk ?? 0) : onceki));
             return;
         }
         dispatch(matrisiGuncelle(matrisiCevir(oneri, matris, ac, muhafiz.yogunluk)));
-        // Kapatınca pencere açık kalır: aynı anda sökülse planlayıcı yeni matrisi görmez, eski plan çalardı.
         planlamayiKuyrugaAl();
     };
     const kur = async () => {

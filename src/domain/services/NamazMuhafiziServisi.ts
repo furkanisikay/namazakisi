@@ -165,23 +165,20 @@ export class NamazMuhafiziServisi {
         this.matris = matris;
     }
 
-    public namazKilindiIsaretle(vakit: string) {
-        // Bugünün tarihiyle vakti işaretle (basit implementation)
-        // Gerçekte tarih kontrolü yapılmalı
-        const bugun = new Date().toDateString();
-        this.kilinanVakitler[`${bugun}_${vakit}`] = true;
+    /** `gun` NAMAZ günüdür (ISO): gece yarısından sonra işaretlenen yatsı düne yazılır. */
+    public namazKilindiIsaretle(vakit: string, gun: string = bugunuAl()) {
+        this.kilinanVakitler[`${gun}_${vakit}`] = true;
         Logger.info('NamazMuhafiziServisi', `${vakit} namazı kılındı olarak işaretlendi. Muhafız bu vakit için dinlenmeye çekiliyor.`);
     }
 
     /**
      * Namaz "kılınmadı" işaretlenince bellek-içi kılınmışlık kaydını temizler; aksi
      * halde muhafız o vakit için bir daha uyarı vermez (#101 review). `namazKilindiIsaretle`
-     * ile birebir aynı anahtar formatı: `${Date.toDateString()}_${vakit}` (küçük harf vakit).
+     * ile birebir aynı anahtar: `${namaz günü ISO}_${vakit}` (küçük harf vakit).
      */
-    public namazKilindiTemizle(vakit: string) {
-        const bugun = new Date().toDateString();
-        delete this.kilinanVakitler[`${bugun}_${vakit}`];
-        delete this.temizlenenVakitler[`${bugun}_${vakit}`];
+    public namazKilindiTemizle(vakit: string, gun: string = bugunuAl()) {
+        delete this.kilinanVakitler[`${gun}_${vakit}`];
+        delete this.temizlenenVakitler[`${gun}_${vakit}`];
         Logger.info('NamazMuhafiziServisi', `${vakit} namazı kılınmadı olarak işaretlendi; muhafız yeniden devrede.`);
     }
 
@@ -194,7 +191,7 @@ export class NamazMuhafiziServisi {
      *
      * Bugün VE dün okunur: imsak öncesi gece yarısı geçişinde dünün yatsısı hâlâ aktiftir.
      * Map anahtarı kontrolEt()/namazKilindiIsaretle() ile birebir aynı format olmalı:
-     * `${Date.toDateString()}_${vakit}`.
+     * `${namaz günü ISO}_${vakit}`.
      */
     public async acilistaKilinanlariYukle(): Promise<void> {
         // Özel gün kapısı da açılışta diskten hydrate edilmeli — aksi halde ilk
@@ -206,27 +203,11 @@ export class NamazMuhafiziServisi {
         // Gece sessizliği de: ilk `kontrolEt` gece yarısı açılışta konuşmasın.
         await this.geceSessizliginiYukle();
         try {
-            const bugunTarih = new Date();
-            const dunTarih = new Date();
-            dunTarih.setDate(dunTarih.getDate() - 1);
-
-            const [kilinanBugun, kilinanDun] = await Promise.all([
-                kilinanVakitleriAl(bugunuAl()),
-                kilinanVakitleriAl(dunuAl()),
-            ]);
-
-            for (const vakit of kilinanBugun) {
-                this.kilinanVakitler[`${bugunTarih.toDateString()}_${vakit}`] = true;
-            }
-            for (const vakit of kilinanDun) {
-                this.kilinanVakitler[`${dunTarih.toDateString()}_${vakit}`] = true;
-                // Gece yarısı geçişi: imsak öncesinde dünün yatsısı hâlâ aktiftir ve
-                // kontrolEt() onu BUGÜNÜN tarih anahtarıyla kontrol eder. Bu yüzden dünün
-                // yatsısını bugünün anahtarıyla da işaretle (gündüz zararsız: vakit aktif değil).
-                if (vakit === 'yatsi') {
-                    this.kilinanVakitler[`${bugunTarih.toDateString()}_${vakit}`] = true;
-                }
-            }
+            await Promise.all(
+                [bugunuAl(), dunuAl()].map(async (gun) => {
+                    for (const vakit of await kilinanVakitleriAl(gun)) this.kilinanVakitler[`${gun}_${vakit}`] = true;
+                })
+            );
         } catch (error) {
             // Disk okunamazsa sessizce devam et (muhafız çalışmaya devam etsin)
             Logger.error('NamazMuhafiziServisi', 'Açılışta kılınan vakitler yüklenemedi:', error);
@@ -267,16 +248,13 @@ export class NamazMuhafiziServisi {
 
         const { vakit, giris } = vakitBilgisi;
 
-        // Eğer bu vakit zaten kılındıysa banner'ı temizle (sadece bir kez) ve rahatsız etme
-        const bugun = new Date().toDateString();
-        const vakitAnahtari = `${bugun}_${vakit}`;
-
         // ÖZEL GÜN (issue #272): banner, ses, titreşim ve sesli anons YOK.
         // Kapı vaktin GÜNÜNE bakar — gece yarısından sonraki yatsı DÜNE aittir
         // (arka planla aynı tarih kuralı: `muhafizVaktiTarihiniSec`).
         const simdi = new Date();
         const cikisAni = vakitBilgisi.saat ?? new Date(simdi.getTime() + vakitBilgisi.kalanSureMs);
         const vakitGunu = muhafizVaktiTarihiniSec(vakit, simdi, cikisAni, bugunuAl(), dunuAl());
+        const vakitAnahtari = `${vakitGunu}_${vakit}`;
         // YATSI ÇAPASI (gece sessizliği): etkin çıkış = min(çıkış, sessizlik başlangıcı); yatsı
         // sessizlikten sonra giriyorsa o gece uyarı yok. Arka planla AYNI saf fonksiyon →
         // kalanDk (ve dolayısıyla bildirim/anons kimliği) iki tarafta aynı.
@@ -292,6 +270,7 @@ export class NamazMuhafiziServisi {
             }
             return;
         }
+        // Eğer bu vakit zaten kılındıysa banner'ı temizle (sadece bir kez) ve rahatsız etme
         if (this.kilinanVakitler[vakitAnahtari]) {
             // Temizleme bildirimi henüz gönderilmediyse gönder
             if (!this.temizlenenVakitler[vakitAnahtari] && this.onBildirim) {

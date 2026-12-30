@@ -18,7 +18,7 @@ import { AppState } from 'react-native';
 import { etkilesimSonrasi } from '../ortak/etkilesimSonrasi';
 import { useAppDispatch } from '../../store/hooks';
 import { kullanilabilirSaglayicilar } from '../../../domain/services/esitlemeSaglayicilari';
-import { onPlandaOtomatikEsitle } from '../../hooks/useEsitleme';
+import { diskYazildiDinle, onPlandaOtomatikEsitle } from '../../hooks/useEsitleme';
 import { DEGISIKLIK_BEKLEMESI_MS, EsitlemeTetigi } from '../../../core/esitleme/esitlemePolitikasi';
 import { kayitDegistiDinleyicisiEkle } from '../../../data/local/LocalNamazServisi';
 import { sistemKosullarinaAbone, sonSistemKosullari } from '../../../domain/services/SistemKosullariServisi';
@@ -41,6 +41,7 @@ export const EsitlemeTetikleyici: React.FC = () => {
       onPlandaOtomatikEsitle(dispatch, tetik).catch(() => undefined);
     };
 
+    const diskDinlemeyiBirak = diskYazildiDinle(dispatch);
     const etkilesim = etkilesimSonrasi(() => kos('acilis'));
     const abonelik = AppState.addEventListener('change', (yeni) => {
       if (yeni === 'active') kos('oneGelis');
@@ -63,6 +64,7 @@ export const EsitlemeTetikleyici: React.FC = () => {
     });
 
     return () => {
+      diskDinlemeyiBirak();
       etkilesim.cancel();
       abonelik.remove();
       kosulAboneligi();

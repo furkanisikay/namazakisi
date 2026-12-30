@@ -18,7 +18,8 @@
  * `remove()` ile birakilir (bellek sizintisi yok).
  */
 import { Platform } from 'react-native';
-import { createAudioPlayer, setAudioModeAsync, type AudioPlayer } from 'expo-audio';
+import { createAudioPlayer, type AudioPlayer } from 'expo-audio';
+import { icerikSesKipiniKur } from '../../core/feedback/sesKipi';
 import {
     sesDosyasiniCoz,
     ozelSesOnizlemesiMi,
@@ -52,21 +53,10 @@ type CalarKaynagi = SesKaynagi | { uri: string };
 
 let aktifCalar: AudioPlayer | null = null;
 let aktifKaynak: string | null = null;
-let sesModuHazirlandi = false;
-
-/**
- * Sessiz modda da duyulsun diye ses modunu bir kez ayarlar.
- * `FeedbackContext` acilista zaten ayni ayari yapar; burasi ekran dogrudan
- * acildiginda (feedback hazirlanmamissa) guvenlik agidir. Beklenmez — butonun
- * anlik hissi bozulmasin.
- */
-function sesModunuHazirla(): void {
-    if (sesModuHazirlandi) return;
-    sesModuHazirlandi = true;
-    setAudioModeAsync({ playsInSilentMode: true, shouldPlayInBackground: false }).catch((error) => {
-        Logger.debug('OnizlemeSes', 'Ses modu ayarlanamadi:', error);
-    });
-}
+/** Calarin `playing` bildirmesine kadar gecen hazirlik payi (ses kipi bu arada degismesin). */
+const HAZIRLIK_PAYI_MS = 1500;
+let hazirlikSonu = 0;
+const onizlemeSuruyorMu = (): boolean => Date.now() < hazirlikSonu || !!aktifCalar?.playing;
 
 /** Mevcut calari serbest birakir (idempotent). */
 function calariBirak(): void {
@@ -126,11 +116,14 @@ export const OnizlemeSesServisi = {
         }
 
         try {
-            sesModunuHazirla();
+            // Sessiz modda da duyulsun; kip ortak oldugu icin HER calista kurulur.
+            hazirlikSonu = Date.now() + HAZIRLIK_PAYI_MS;
+            await icerikSesKipiniKur(onizlemeSuruyorMu);
 
             const ios = Platform.OS === 'ios';
             const dosya = ios ? kullaniciSesDosyasi(sesId) : null;
             const uri = dosya ? await sesDosyasiUri(dosya) : null;
+            if (hazirlikSonu === 0) return; // beklerken ekran kapandi (`temizle`)
             const calar = calariAl(uri ? { uri } : sesDosyasiniCoz(sesId, ios ? 'ios' : 'android'));
             if (!calar) return;
 
@@ -180,6 +173,7 @@ export const OnizlemeSesServisi = {
 
     /** Ekran kapanirken cagrilir — her iki yolun da calan sesini birakir. */
     temizle: (): void => {
+        hazirlikSonu = 0;
         calariBirak();
         try {
             // Native tarafta artik `AsyncFunction` → promise doner. Temizlik

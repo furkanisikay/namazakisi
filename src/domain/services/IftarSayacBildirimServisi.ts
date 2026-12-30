@@ -61,7 +61,11 @@ export class IftarSayacBildirimServisi extends SayacBildirimTemeli {
   /**
    * Servisi yapılandır ve bildirimleri planla
    */
-  public async yapilandirVePlanla(ayarlar: IftarSayacAyarlari): Promise<void> {
+  public yapilandirVePlanla(ayarlar: IftarSayacAyarlari): Promise<void> {
+    return this.sirala(() => this.planla(ayarlar));
+  }
+
+  private async planla(ayarlar: IftarSayacAyarlari): Promise<void> {
     this.ayarlar = ayarlar;
 
     // Önce tüm iftar sayaç bildirimlerini temizle
@@ -112,8 +116,12 @@ export class IftarSayacBildirimServisi extends SayacBildirimTemeli {
         ? [this.canliAdayi('iftar', bildirimId, sabahVakti.getTime(), aksamVakti.getTime(), iftarCanli)]
         : []
     );
-    // iOS (#249): bildirim kurulmaz ama pencere canlı etkinlik için planlayıcıya bildirilir.
-    if (Platform.OS !== 'android') return;
+    // iOS (#249): sayaç canlı etkinliktir, yalnız "iftar vakti girdi" bildirimi kurulur.
+    // Geçmiş vakit yeniden çaldırılmaz: her tur aynı kimliği yeniden gösterirdi.
+    if (Platform.OS !== 'android') {
+      if (simdi < aksamVakti) await this.vakitGirdiBildirimiPlanla(vakitGirdiId, aksamVakti.getTime());
+      return;
+    }
 
     if (simdi < sabahVakti) {
       // Sabah namazindan once: aksam vaktinde "vakit girdi" goster, aksam+10dk'da temizle

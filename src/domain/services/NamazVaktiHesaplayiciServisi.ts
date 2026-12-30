@@ -1,6 +1,5 @@
 import { Coordinates, CalculationMethod, PrayerTimes, SunnahTimes } from 'adhan';
 import { aktifHesapSurumu, aktifPrayerTimes } from '../../core/vakit/aktifHesap';
-import * as Location from 'expo-location';
 import { Logger } from '../../core/utils/Logger';
 import { TURKIYE_ILLERI_OFFLINE } from './TurkiyeKonumServisi';
 
@@ -78,30 +77,6 @@ export class NamazVaktiHesaplayiciServisi {
     }
 
     /**
-     * Cihazın anlık konumunu kullanarak yapılandırır
-     */
-    public async guncelleKonumOto(): Promise<{ lat: number, lng: number } | null> {
-        try {
-            const { status } = await Location.requestForegroundPermissionsAsync();
-            if (status !== 'granted') {
-                throw new Error('Konum izni reddedildi');
-            }
-
-            const location = await Location.getCurrentPositionAsync({});
-            this.yapilandir({
-                latitude: location.coords.latitude,
-                longitude: location.coords.longitude,
-                method: this.config?.method || 'Turkey'
-            });
-
-            return { lat: location.coords.latitude, lng: location.coords.longitude };
-        } catch (e) {
-            Logger.error('NamazVaktiHesaplayiciServisi', 'GPS Alınamadı:', e);
-            return null;
-        }
-    }
-
-    /**
      * Plaka kodu veya koordinatlar ile konumu ayarlar
      * @param plakaKoduVeyaKoordinat - Plaka kodu (ornegin '34') veya { lat, lng } objesi
      */
@@ -172,10 +147,6 @@ export class NamazVaktiHesaplayiciServisi {
             nextTime = tomorrowPrayerTimes.fajr;
         }
 
-        if (!nextTime) {
-            return null;
-        }
-
         // Adhan kütüphanesi 'fajr', 'sunrise', 'dhuhr', 'asr', 'maghrib', 'isha' döner.
         // Türkçeleştirme:
         const vakitMapping: Record<string, VakitBilgisi['vakit']> = {
@@ -193,9 +164,6 @@ export class NamazVaktiHesaplayiciServisi {
         // Ancak biz "Vakit Çıkıyor" uyarısı için "Bir sonraki vaktin girmesine ne kadar kaldı?" sorusuna bakmalıyız.
         // Yani: Current=Ogle ise, Next=Ikindi dir. Kalan sure Ikindi'nin girmesinedir.
 
-        const now = new Date();
-        const kalanMs = nextTime.getTime() - now.getTime();
-
         // Şu an hangi vakitteyiz?
         // Adhan currentPrayer fonksiyonu "previous" prayerı döner. Yani saat 14:00 ise ve öğle 13:00 ise current 'dhuhr' dur.
         const icindeBulunulanVakitRaw = prayerTimes.currentPrayer();
@@ -205,17 +173,33 @@ export class NamazVaktiHesaplayiciServisi {
         // DUNUN yatsisidir, girisi de dunden okunur. Aksi halde pencere uzunlugu
         // (cikis - giris) absurt cikar ve giris yonu yanlis dakikalarda konusur.
         let girisZamani = prayerTimes.timeForPrayer(icindeBulunulanVakitRaw);
+        let vakit = vakitMapping[icindeBulunulanVakitRaw] || 'yatsi';
         if (!girisZamani) {
             const dun = new Date(date);
             dun.setDate(dun.getDate() - 1);
-            girisZamani = this.prayerTimesAl(dun).isha;
+            const dunVakitleri = this.prayerTimesAl(dun);
+            girisZamani = dunVakitleri.isha;
+            // Yüksek enlemde yaz yatsısı gece yarısını aşar: o ana dek dünün akşamı sürer.
+            if (dunVakitleri.isha > date) {
+                vakit = 'aksam';
+                girisZamani = dunVakitleri.maghrib;
+                if (!nextTime || dunVakitleri.isha < nextTime) {
+                    next = 'isha';
+                    nextTime = dunVakitleri.isha;
+                }
+            }
+        }
+
+        // Kutup dairesinin ötesinde güneş doğmaz ya da batmaz: adhan Invalid Date döndürür.
+        if (!nextTime || !Number.isFinite(nextTime.getTime()) || !Number.isFinite(girisZamani.getTime())) {
+            return null;
         }
 
         return {
-            vakit: vakitMapping[icindeBulunulanVakitRaw] || 'yatsi',
+            vakit,
             saat: nextTime, // Vaktin ÇIKACAĞI saat (bir sonraki vaktin girdiği saat)
             giris: girisZamani,
-            kalanSureMs: kalanMs,
+            kalanSureMs: nextTime.getTime() - date.getTime(),
             // Ek alanlar - UI için
             sonrakiVakitAdi: vakitMapping[next] || 'imsak',
             sonrakiVakitGiris: nextTime.toISOString()
