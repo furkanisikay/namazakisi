@@ -31,6 +31,19 @@ appId: com.furkanisikay.namazakisi
           retryTapIfNoChange: false
       - waitForAnimationToEnd:
           timeout: 20000
+      # ana ekrandaki satır tesbihatta açtıysa önce bir vakit seçilir (pencere kapanır), sonra liste yine açılır
+      - runFlow:
+          when:
+            notVisible: "(Farz|Fard)"
+          commands:
+            - tapOn: "(Yatsı|Isha).*"
+            - waitForAnimationToEnd:
+                timeout: 20000
+            - tapOn:
+                text: "(Tesbihat|Tasbih|Sabah|Öğle|İkindi|Akşam|Yatsı|Cuma|Fajr|Dhuhr|Asr|Maghrib|Isha|Jumu.*)( .*)?"
+                retryTapIfNoChange: false
+            - waitForAnimationToEnd:
+                timeout: 20000
       - tapOn: "(Farz|Fard)"
       - waitForAnimationToEnd:
           timeout: 20000
