@@ -25,6 +25,7 @@ jest.mock('../KildimKuyruguServisi', () => ({
     KildimKuyruguServisi: { getInstance: () => ({ bekleyenleriIsle: () => mockKuyrukIsle() }) },
 }));
 
+import { aktifDiliKur, aktifDilSifirla } from '../../../core/dil/aktifDil';
 import { WearSenkronServisi } from '../WearSenkronServisi';
 import { muhafizPlaniDegistiBildir, muhafizPlaniDinleyicisiniAyarla } from '../muhafizPlaniGozlemcisi';
 import { muhafizMatrisiniCoz } from '../../../core/muhafiz/motorAdaptoru';
@@ -203,6 +204,19 @@ describe('gonder', () => {
             await servis.gonder();
             await servis.gonder();
             await servis.gonder();
+            expect(saat.durumGonder).toHaveBeenCalledTimes(2);
+        });
+
+        it('arayüz dili değişince yük aynı olsa da yeniden gönderir (dil yükün kardeşi olarak gider)', async () => {
+            konumKur();
+            await servis.gonder();
+            aktifDiliKur('en');
+            try {
+                await servis.gonder();
+                await servis.gonder();
+            } finally {
+                aktifDilSifirla();
+            }
             expect(saat.durumGonder).toHaveBeenCalledTimes(2);
         });
 

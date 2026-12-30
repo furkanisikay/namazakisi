@@ -1,5 +1,6 @@
 package com.furkanisikay.namazakisi.saat.komplikasyon
 
+import android.app.PendingIntent
 import android.util.Log
 import androidx.wear.watchface.complications.data.ComplicationData
 import androidx.wear.watchface.complications.data.ComplicationType
@@ -18,6 +19,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import java.time.Instant
 
 /**
@@ -42,6 +44,9 @@ abstract class GuvenliKomplikasyonServisi : ComplicationDataSourceService() {
     /** Çizelge aralıkları: (başlangıç, bitiş, o aralığın verisi — tür desteklenmiyorsa null). */
     protected abstract fun araliklar(tur: ComplicationType): List<Triple<Long, Long, ComplicationData?>>
 
+    /** Dokununca uygulama açılır; çizelgenin her girdisi AYNI niyeti kullanır (girdi başına sistem çağrısı yok). */
+    protected val dokunus: PendingIntent by lazy { KomplikasyonOrtak.uygulamayiAc(this) }
+
     /** Metin dili: kaynak sisteminin seçtiği values-xx (cihaz dili; her istekte okunur). */
     protected val dil: String get() = getString(R.string.dil_kodu)
 
@@ -53,21 +58,19 @@ abstract class GuvenliKomplikasyonServisi : ComplicationDataSourceService() {
 
     final override fun onComplicationRequest(request: ComplicationRequest, listener: ComplicationRequestListener) {
         kapsam.launch {
-            val plan = try {
-                KomplikasyonCizelgesi.kur(
-                    varsayilan(request.complicationType),
-                    araliklar(request.complicationType),
-                ) { it.type }
-            } catch (e: Exception) {
-                Log.e(TAG, "Komplikasyon verisi kurulamadi: ${javaClass.simpleName}", e)
-                KomplikasyonCizelgesi.Plan(
-                    runCatching { varsayilan(request.complicationType) }.getOrNull(),
-                    emptyList(),
-                )
-            }
+            // Çizelge yükün 31 gününü kurar: ana iş parçacığında kurulursa ekran takılır.
+            val plan = withContext(Dispatchers.Default) { planKur(request.complicationType) }
             teslimEt(listener, plan)
         }
     }
+
+    private fun planKur(tur: ComplicationType): KomplikasyonCizelgesi.Plan<ComplicationData> =
+        try {
+            KomplikasyonCizelgesi.kur(varsayilan(tur), araliklar(tur)) { it.type }
+        } catch (e: Exception) {
+            Log.e(TAG, "Komplikasyon verisi kurulamadi: ${javaClass.simpleName}", e)
+            KomplikasyonCizelgesi.Plan(runCatching { varsayilan(tur) }.getOrNull(), emptyList())
+        }
 
     private fun teslimEt(
         listener: ComplicationRequestListener,

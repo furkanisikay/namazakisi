@@ -513,6 +513,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
             'İsterseniz TV’yi telefonunuza da bağlayın: kıldığınız namazları bilir, vakit daralırken kılmadıysanız ekranın altında sessiz bir bant gösterir. Telefon ile TV, ilk eşleştirmede birbirini onaylar: telefonunuzda TV’nin adını görür, TV’de kumandayla “Ekleyin”e basarsınız. Sonrası şifrelidir ve yalnız evinizin Wi-Fi ağında gider. TV’de durumunuzun sayılması varsayılan olarak kapalıdır; açmazsanız TV yalnız vakitleri gösterir. Ramazan’da iftar ve sahur sayacı, cuma günü cuma kartı da büyük ekranda görünür.',
         detaylar: [
             'Namaz rehberi, köşede duran küçük vakit penceresi ve dört farklı görünüm',
+            'Film açmadan önce bitince vakte ne kalacağını görün, Ramazan imsakiyesine ve kıble yönüne ekrandan bakın',
             'TV’deki kare kodu okutun, vakitler şehrinize göre görünsün; Wi-Fi ya da kamera yoksa 7 haneli kodu girin',
             'Telefonda ve TV’de çift onaylı eşleştirme',
             'Bilgiler şifreli, yalnız ev ağınızda',

@@ -40,6 +40,7 @@ import {
     type WearCanli,
     type WearYukGirdisi,
 } from '../../core/wear/wearYuku';
+import { aktifDil } from '../../core/dil/aktifDil';
 import type { VakitAdi } from '../../core/types';
 import {
     kayitDegistiDinleyicisiniAyarla,
@@ -326,13 +327,16 @@ export class WearSenkronServisi {
                 await h.modul.tvAdiYaz?.(tv?.aliciAdi ?? null).catch(() => undefined);
                 await h.modul.camiDurumunuTazele?.().catch(() => undefined);
             }
-            if (await this.ayniYukGonderildiMi(json, wear)) return;
+            // Apple Watch köprüsü arayüz dilini yükün KARDEŞİ olarak gönderir; plan boşken dil
+            // değişimi yükü değiştirmez → dil karşılaştırmaya girmezse saat eski dilde kalır.
+            const gonderilen = wear ? json : `${aktifDil()}|${json}`;
+            if (await this.ayniYukGonderildiMi(gonderilen, wear)) return;
             if (wear && typeof h.modul.durumGonderSecenekli === 'function') {
                 await h.modul.durumGonderSecenekli(json, acil);
             } else {
                 await h.modul.durumGonder(json);
             }
-            this.sonGonderilen = json;
+            this.sonGonderilen = gonderilen;
             if (wear) {
                 try {
                     await AsyncStorage.setItem(

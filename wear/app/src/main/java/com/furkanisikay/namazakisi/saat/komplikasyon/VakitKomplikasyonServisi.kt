@@ -66,7 +66,6 @@ class VakitKomplikasyonServisi : GuvenliKomplikasyonServisi() {
     override fun varsayilan(tur: ComplicationType): ComplicationData? {
         val aciklama = duz(getString(R.string.komplikasyon_bekleniyor_aciklama))
         val ikon = KomplikasyonOrtak.monokrom(this, R.drawable.ic_vakit)
-        val dokunus = KomplikasyonOrtak.uygulamayiAc(this)
         return when (tur) {
             ComplicationType.SHORT_TEXT ->
                 ShortTextComplicationData.Builder(duz("—"), aciklama)
@@ -97,7 +96,6 @@ class VakitKomplikasyonServisi : GuvenliKomplikasyonServisi() {
         // Sayılan an ana ekran ve tile ile AYNI kuraldan (tek kaynak).
         val sayilan = VakitHesabi.sayilanAn(a.onceki, a.siradaki)
         val aciklama = duz(g.aciklama)
-        val dokunus = KomplikasyonOrtak.uygulamayiAc(this)
         // İkon: sayılan şeyin vakti (çıkışta şu anki vakit, girişte gelecek vakit) — güneş olamaz.
         val ikon = KomplikasyonOrtak.vakitIkonu(sayilan.vakit)
         return when (tur) {

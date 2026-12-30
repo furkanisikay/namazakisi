@@ -77,8 +77,26 @@ class YukDeposu(context: Context) {
     fun bekleyenler(): Set<String> = prefs.getStringSet(BEKLEYEN, emptySet())?.toSet() ?: emptySet()
 
     fun bekleyenEkle(kimlik: String) = synchronized(KILIT) {
+        zincirPrefs.edit { putStringSet(GONDERILMEDI, gonderilmediOku() + kimlik) }
         prefs.edit().putStringSet(BEKLEYEN, bekleyenler() + kimlik).apply()
     }
+
+    /**
+     * Data Layer'a henüz YAZILAMAMIŞ "Kıldım"lar (Play Hizmetleri hatası, yarıda kapanan süreç).
+     * Yazılabilen yeniden gönderilmez: telefonda sonradan geri alınan vakit yeniden işaretlenirdi.
+     */
+    fun gonderilmeyenler(): Set<String> = synchronized(KILIT) {
+        val hepsi = gonderilmediOku()
+        val gecerli = hepsi intersect bekleyenler()
+        if (gecerli != hepsi) zincirPrefs.edit { putStringSet(GONDERILMEDI, gecerli) }
+        gecerli
+    }
+
+    fun gonderildi(kimlik: String) = synchronized(KILIT) {
+        zincirPrefs.edit { putStringSet(GONDERILMEDI, gonderilmediOku() - kimlik) }
+    }
+
+    private fun gonderilmediOku(): Set<String> = zincirPrefs.getStringSet(GONDERILMEDI, emptySet())?.toSet() ?: emptySet()
 
     /** Zincirin en son GÖSTERDİĞİ uyarının anı — aynı uyarı iki kez çalınmasın. */
     var sonGosterilenMs: Long
@@ -115,6 +133,7 @@ class YukDeposu(context: Context) {
         private const val ZINCIR_PREFS = "saat_zincir"
         private const val YUK = "yuk"
         private const val BEKLEYEN = "bekleyen"
+        private const val GONDERILMEDI = "kildim_gonderilmedi"
         private const val GUNCELLEME_GEREKLI = "guncelleme_gerekli"
         private const val SON_GOSTERILEN = "son_gosterilen_ms"
     }

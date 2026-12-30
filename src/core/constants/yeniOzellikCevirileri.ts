@@ -6675,7 +6675,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
             'On first pairing, the phone and TV approve each other: you see the TV\'s name on your phone and press "Add" with the remote on the TV. After that everything is encrypted and stays on your home Wi-Fi. Counting your status on the TV is off by default; unless you turn it on, the TV only shows prayer times. In Ramadan the iftar and suhoor countdowns, and on Fridays the Jumu\'ah card, appear on the big screen too.',
         ctaEtiketi: 'Open My devices',
         detaylar: [
-            'Prayer guide',
+            'Prayer guide, Ramadan timetable, Before you watch, Qibla',
             'Pairing approved on both the phone and the TV',
             'Encrypted, only on your home network',
             'A quiet reminder band on the TV when time runs short',
@@ -6689,7 +6689,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         detayAciklama: 'Pada pemasangan pertama, ponsel dan TV saling menyetujui: Anda melihat nama TV di ponsel dan menekan "Tambahkan" di TV dengan remote. Setelah itu semuanya terenkripsi dan tetap di Wi-Fi rumah Anda. Penghitungan status Anda di TV awalnya nonaktif; jika tidak Anda aktifkan, TV hanya menampilkan waktu salat. Saat Ramadan, hitung mundur berbuka dan sahur, serta kartu Jumat pada hari Jumat, juga tampil di layar besar.',
         ctaEtiketi: 'Buka Perangkat saya',
         detaylar: [
-            'Panduan salat',
+            'Panduan salat, Jadwal imsakiah, Sebelum menonton, Kiblat',
             'Pemasangan disetujui di ponsel dan di TV',
             'Terenkripsi, hanya di jaringan rumah Anda',
             'Pita pengingat senyap di TV saat waktu makin sempit',
@@ -6703,7 +6703,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         detayAciklama: 'Beim ersten Koppeln bestätigen sich Telefon und Fernseher gegenseitig: Sie sehen den Namen des Fernsehers auf Ihrem Telefon und drücken am Fernseher mit der Fernbedienung auf „Hinzufügen“. Danach ist alles verschlüsselt und bleibt in Ihrem WLAN zu Hause. Ihren Stand auf dem Fernseher zu berücksichtigen, ist anfangs aus; solange Sie es nicht einschalten, zeigt der Fernseher nur die Gebetszeiten. Im Ramadan erscheinen auch die Countdowns für Iftar und Suhur und freitags die Karte zum Freitagsgebet auf dem großen Bildschirm.',
         ctaEtiketi: 'Meine Geräte öffnen',
         detaylar: [
-            'Gebetsanleitung',
+            'Gebetsanleitung, Ramadankalender, Vor dem Fernsehen, Qibla',
             'Kopplung, auf Telefon und Fernseher bestätigt',
             'Verschlüsselt, nur in Ihrem Heimnetz',
             'Ein stilles Erinnerungsband auf dem Fernseher, wenn die Zeit knapp wird',
@@ -6717,7 +6717,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         detayAciklama: 'Lors de la première association, le téléphone et le téléviseur se confirment l’un l’autre : vous voyez le nom du téléviseur sur votre téléphone et appuyez sur « Ajouter » avec la télécommande. Ensuite, tout est chiffré et reste sur le Wi-Fi de votre maison. La prise en compte de vos prières sur le téléviseur est désactivée par défaut ; si vous ne l’activez pas, le téléviseur affiche seulement les heures de prière. Pendant le Ramadan, les comptes à rebours de l’iftar et du souhour, et le vendredi la carte de Joumoua, apparaissent aussi sur le grand écran.',
         ctaEtiketi: 'Ouvrir Mes appareils',
         detaylar: [
-            'Guide de la prière',
+            'Guide de la prière, Calendrier du Ramadan, Avant de regarder, Qibla',
             'Association confirmée sur le téléphone et sur le téléviseur',
             'Informations chiffrées, uniquement sur le réseau de votre maison',
             'Un bandeau de rappel discret sur le téléviseur quand l’heure se termine',
@@ -6731,7 +6731,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         detayAciklama: 'Pri prvom uparivanju telefon i TV potvrđuju jedno drugo: na telefonu vidite naziv TV-a, a na TV-u daljinskim upravljačem pritisnete „Dodajte”. Nakon toga je sve šifrirano i ostaje na Vašoj kućnoj Wi-Fi mreži. Računanje Vašeg stanja na TV-u je po zadanom isključeno; dok ga ne uključite, TV samo prikazuje vremena. U ramazanu se na velikom ekranu prikazuju i odbrojavanja do iftara i sehura, a petkom kartica za džumu.',
         ctaEtiketi: 'Otvorite Moji uređaji',
         detaylar: [
-            'Vodič za namaz',
+            'Vodič za namaz, Ramazanski kalendar, Prije gledanja, Kibla',
             'Uparivanje potvrđeno i na telefonu i na TV-u',
             'Šifrirano, samo na Vašoj kućnoj mreži',
             'Tiha traka-podsjetnik na TV-u kada vakat ističe',
@@ -6745,7 +6745,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         detayAciklama: 'При первом подключении телефон и телевизор подтверждают друг друга: на телефоне вы видите название телевизора, а на телевизоре нажимаете пультом «Добавить». После этого всё зашифровано и остаётся в вашей домашней сети Wi-Fi. Учёт вашего состояния на телевизоре по умолчанию выключен; пока вы его не включите, телевизор только показывает время намазов. В Рамадан на большом экране также видны отсчёты до ифтара и до конца сухура, а по пятницам — карточка джума-намаза.',
         ctaEtiketi: 'Открыть «Мои устройства»',
         detaylar: [
-            'Как совершать намаз',
+            'Как совершать намаз, Расписание Рамадана, Перед просмотром, Кибла',
             'Подключение с подтверждением и на телефоне, и на телевизоре',
             'Шифрование, только в вашей домашней сети',
             'Тихая полоса-напоминание на телевизоре, когда время уходит',
@@ -6759,7 +6759,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         detayAciklama: 'Pada gandingan pertama, telefon dan TV saling mengesahkan: anda melihat nama TV pada telefon dan menekan "Tambah" dengan alat kawalan jauh pada TV. Selepas itu semuanya disulitkan dan kekal dalam Wi-Fi rumah anda. Pengiraan status anda di TV dimatikan secara lalai; selagi anda tidak menghidupkannya, TV hanya memaparkan waktu solat. Pada bulan Ramadan, kiraan detik berbuka dan sahur, dan pada hari Jumaat, kad Jumaat, turut dipaparkan pada skrin besar.',
         ctaEtiketi: 'Buka Peranti saya',
         detaylar: [
-            'Panduan solat',
+            'Panduan solat, Jadual imsak, Sebelum menonton, Kiblat',
             'Gandingan yang disahkan pada telefon dan TV',
             'Tersulit, hanya dalam rangkaian rumah anda',
             'Jalur peringatan senyap di TV apabila waktu semakin suntuk',
@@ -6773,7 +6773,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         detayAciklama: 'عند الاقتران الأول يوافق الهاتف والتلفاز أحدهما على الآخر: يظهر اسم التلفاز على هاتفك، ويُضغط «إضافة» بجهاز التحكم على التلفاز. وبعدها يكون كل شيء مشفّرًا ويبقى على شبكة Wi-Fi في منزلك. احتساب حالتك على التلفاز معطّل افتراضيًا؛ وما لم يُفعَّل يعرض التلفاز المواقيت فقط. وفي رمضان يظهر عدّادا الإفطار والسحور، وفي الجمعة بطاقة الجمعة، على الشاشة الكبيرة أيضًا.',
         ctaEtiketi: 'فتح أجهزتي',
         detaylar: [
-            'دليل الصلاة',
+            'دليل الصلاة، إمساكية رمضان، قبل المشاهدة، القبلة',
             'اقتران بموافقة الهاتف والتلفاز معًا',
             'مشفّر، وعلى شبكة منزلك فقط',
             'شريط تذكير هادئ على التلفاز حين يضيق الوقت',
@@ -6787,7 +6787,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         detayAciklama: 'پہلی بار جوڑنے پر فون اور ٹی وی ایک دوسرے کی منظوری دیتے ہیں: فون پر ٹی وی کا نام نظر آتا ہے اور ٹی وی پر ریموٹ سے “شامل کریں” دبایا جاتا ہے۔ اس کے بعد سب کچھ خفیہ رہتا ہے اور آپ کے گھر کے Wi-Fi پر ہی رہتا ہے۔ ٹی وی پر آپ کی نمازوں کا شمار طے شدہ طور پر بند ہے؛ آن نہ کرنے تک ٹی وی صرف نماز کے اوقات دکھاتا ہے۔ رمضان میں افطار اور سحری کی الٹی گنتی، اور جمعہ کو جمعہ کا کارڈ بھی بڑی اسکرین پر نظر آتا ہے۔',
         ctaEtiketi: 'میرے آلات کھولیں',
         detaylar: [
-            'نماز رہنما',
+            'نماز رہنما، رمضان کا نظام الاوقات، دیکھنے سے پہلے، قبلہ',
             'فون اور ٹی وی دونوں پر منظوری کے ساتھ جوڑ',
             'خفیہ، صرف آپ کے گھر کے نیٹ ورک پر',
             'وقت تنگ ہونے پر ٹی وی پر خاموش یاد دہانی کی پٹی',
@@ -6801,7 +6801,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         detayAciklama: 'En la primera vinculación, el teléfono y el televisor se aprueban mutuamente: ve el nombre del televisor en su teléfono y pulsa «Añadir» con el mando en el televisor. Después, todo va cifrado y se queda en la red Wi-Fi de su casa. Tener en cuenta sus rezos en el televisor está desactivado de forma predeterminada; si no lo activa, el televisor solo muestra las horas de rezo. En Ramadán, las cuentas atrás del iftar y del suhur, y los viernes la tarjeta de Yumu’a, también aparecen en la pantalla grande.',
         ctaEtiketi: 'Abrir Mis dispositivos',
         detaylar: [
-            'Guía del rezo',
+            'Guía del rezo, Calendario de Ramadán, Antes de ver la tele, Alquibla',
             'Vinculación aprobada en el teléfono y en el televisor',
             'Cifrado, solo en la red de su casa',
             'Una franja de recordatorio discreta en el televisor cuando el tiempo se acaba',
@@ -6815,7 +6815,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         detayAciklama: 'Bij de eerste koppeling bevestigen telefoon en tv elkaar: u ziet de naam van de tv op uw telefoon en drukt op de tv met de afstandsbediening op "Toevoegen". Daarna is alles versleuteld en blijft het op uw wifi thuis. Uw gebeden meetellen op de tv staat standaard uit; zolang u het niet aanzet, toont de tv alleen de gebedstijden. Tijdens ramadan verschijnen de aftellingen voor iftar en suhoor, en op vrijdag de kaart voor Djoemoe\'a, ook op het grote scherm.',
         ctaEtiketi: 'Mijn apparaten openen',
         detaylar: [
-            'Gebedsgids',
+            'Gebedsgids, Ramadankalender, Voor het kijken, Qibla',
             'Koppeling bevestigd op zowel de telefoon als de tv',
             'Versleuteld, alleen op uw thuisnetwerk',
             'Een stille herinneringsbalk op de tv als de tijd krap wordt',
@@ -6829,7 +6829,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         detayAciklama: 'Në çiftimin e parë, telefoni dhe televizori miratojnë njëri-tjetrin: emrin e televizorit e shihni në telefon dhe në televizor shtypni "Shtoni" me telekomandë. Pas kësaj gjithçka është e enkriptuar dhe mbetet në Wi-Fi-në e shtëpisë. Llogaritja e gjendjes suaj në televizor është fillimisht joaktive; derisa ta aktivizoni, televizori tregon vetëm kohët e namazit. Në Ramazan numërimet e iftarit dhe syfyrit, dhe të premteve karta e xhumasë, shfaqen edhe në ekranin e madh.',
         ctaEtiketi: 'Hapni Pajisjet e mia',
         detaylar: [
-            'Udhëzues i namazit',
+            'Udhëzues i namazit, Kalendari i Ramazanit, Para se të shihni, Kibla',
             'Çiftim i miratuar edhe në telefon, edhe në televizor',
             'I enkriptuar, vetëm në rrjetin e shtëpisë',
             'Një shirit i qetë kujtese në televizor kur koha ngushtohet',
@@ -6843,7 +6843,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         detayAciklama: 'पहली बार जोड़ने पर फ़ोन और टीवी एक-दूसरे को मंज़ूरी देते हैं: फ़ोन पर टीवी का नाम दिखता है और टीवी पर रिमोट से "जोड़ें" दबाया जाता है। उसके बाद सब कुछ एन्क्रिप्टेड रहता है और आपके घर के Wi-Fi पर ही रहता है। टीवी पर आपकी हालत गिनना शुरू में बंद रहता है; जब तक आप इसे चालू न करें, टीवी सिर्फ़ नमाज़ के वक़्त दिखाता है। रमज़ान में इफ़्तार और सहरी की उल्टी गिनती, और जुमा को जुमा का कार्ड भी बड़ी स्क्रीन पर दिखता है।',
         ctaEtiketi: 'मेरे डिवाइस खोलें',
         detaylar: [
-            'नमाज़ गाइड',
+            'नमाज़ गाइड, रमज़ान समय सारणी, देखने से पहले, क़िबला',
             'फ़ोन और टीवी दोनों पर मंज़ूर की गई जोड़ी',
             'एन्क्रिप्टेड, सिर्फ़ आपके घर के नेटवर्क पर',
             'वक़्त तंग होने पर टीवी पर एक ख़ामोश रिमाइंडर पट्टी',
@@ -6857,7 +6857,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         detayAciklama: 'প্রথম জোড়া লাগানোর সময় ফোন ও টিভি একে অপরকে অনুমোদন দেয়: ফোনে টিভির নাম দেখতে পান এবং টিভিতে রিমোট দিয়ে "যোগ করুন" চাপেন। এরপর সবকিছু এনক্রিপ্টেড থাকে এবং আপনার বাড়ির Wi-Fi-তেই থাকে। টিভিতে আপনার অবস্থা গণনা ডিফল্টভাবে বন্ধ; চালু না করলে টিভি শুধু নামাজের সময় দেখায়। রমজানে ইফতার ও সাহরির কাউন্টডাউন এবং শুক্রবারে জুমার কার্ডও বড় স্ক্রিনে দেখা যায়।',
         ctaEtiketi: 'আমার ডিভাইস খুলুন',
         detaylar: [
-            'নামাজ শিক্ষা',
+            'নামাজ শিক্ষা, রমজানের সময়সূচি, দেখার আগে, কিবলা',
             'ফোন ও টিভি দুটিতেই অনুমোদিত জোড়া',
             'এনক্রিপ্টেড, শুধু আপনার বাড়ির নেটওয়ার্কে',
             'সময় কমে এলে টিভিতে একটি নীরব রিমাইন্ডার ব্যানার',
@@ -6871,7 +6871,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         detayAciklama: 'در نخستین جفت شدن، تلفن و تلویزیون یکدیگر را تأیید می‌کنند: نام تلویزیون را روی تلفن می‌بینید و در تلویزیون با کنترل از راه دور «افزودن» را می‌زنید. پس از آن همه چیز رمزگذاری‌شده است و در Wi-Fi خانهٔ شما می‌ماند. حساب شدن وضعیت شما در تلویزیون به‌طور پیش‌فرض خاموش است؛ تا روشنش نکنید، تلویزیون فقط اوقات نماز را نشان می‌دهد. در رمضان شمارش معکوس افطار و سحر و روزهای جمعه کارت جمعه هم روی صفحهٔ بزرگ نمایش داده می‌شود.',
         ctaEtiketi: 'باز کردن دستگاه‌های من',
         detaylar: [
-            'راهنمای نماز',
+            'راهنمای نماز، جدول رمضان، پیش از تماشا، قبله',
             'جفت شدن با تأیید هم در تلفن و هم در تلویزیون',
             'رمزگذاری‌شده، فقط در شبکهٔ خانهٔ شما',
             'نوار یادآوری آرام در تلویزیون وقتی وقت تنگ می‌شود',
@@ -6885,7 +6885,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         detayAciklama: 'په لومړي ځل جوړه کولو کې موبایل او TV یو بل تاییدوي: د TV نوم په خپل موبایل کې ګورئ او په TV کې په ریموټ «اضافه کړئ» کېکاږئ. له هغه وروسته هر څه کوډ شوي دي او ستاسو د کور په Wi-Fi کې پاتې کېږي. په TV کې د ستاسو د حالت حسابول په پیل کې بند دي؛ تر هغه چې یې فعال نه کړئ، TV یوازې د لمانځه وختونه ښيي. په رمضان کې د افطار او پېشمني شمېرنې، او د جمعې په ورځ د جمعې کارت هم په لوی سکرین کې ښکاري.',
         ctaEtiketi: 'زما وسیلې پرانیزئ',
         detaylar: [
-            'د لمانځه لارښود',
+            'د لمانځه لارښود، د رمضان مهالوېش، له کتلو مخکې، قبله',
             'جوړه کول چې په موبایل او TV دواړو کې تایید کېږي',
             'کوډ شوي، یوازې ستاسو د کور په شبکه کې',
             'کله چې وخت تنګ شي، په TV کې د یادونې چوپه پټه',
@@ -6899,7 +6899,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         detayAciklama: 'لە یەکەم جووتکردندا، مۆبایل و تەلەڤزیۆن یەکتر پەسەند دەکەن: ناوی تەلەڤزیۆنەکە لەسەر مۆبایلەکەتان دەبینن و لەسەر تەلەڤزیۆنەکە بە ڕیمۆت دەست لە «زیادکردن» دەدەن. دوای ئەوە ھەموو شتێک کۆدکراوە و لەسەر Wi-Fi ی ماڵەوەتان دەمێنێتەوە. حیسابکردنی دۆخەکەتان لەسەر تەلەڤزیۆن لە بنەڕەتدا ناچالاکە؛ تا چالاکی نەکەن، تەلەڤزیۆنەکە تەنیا کاتەکانی نوێژ پیشان دەدات. لە ڕەمەزاندا ژماردنی بەربانگ و پارشێو، و ڕۆژانی ھەینی کارتی نوێژی ھەینی، لەسەر شاشە گەورەکەش دەردەکەون.',
         ctaEtiketi: 'کردنەوەی ئامێرەکانم',
         detaylar: [
-            'ڕێبەری نوێژ',
+            'ڕێبەری نوێژ، خشتەی ڕەمەزان، پێش سەیرکردن، قیبلە',
             'جووتکردن کە لەسەر مۆبایل و تەلەڤزیۆن پەسەند دەکرێت',
             'کۆدکراو، تەنیا لەسەر تۆڕی ماڵەوەتان',
             'شریتێکی بێدەنگی بیرخستنەوە لەسەر تەلەڤزیۆن کاتێک کات کەم دەبێتەوە',
@@ -6913,7 +6913,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         detayAciklama: 'تۇنجى جۈپلەشتە تېلېفون بىلەن تېلېۋىزور بىر-بىرىنى جەزملەيدۇ: تېلېفونىڭىزدا تېلېۋىزورنىڭ نامىنى كۆرىسىز، تېلېۋىزوردا يىراقتىن كونترول قىلغۇچ بىلەن «قوشۇڭ» نى باسىسىز. ئۇنىڭدىن كېيىن ھەممىسى شىفىرلىنىدۇ ۋە پەقەت ئۆيىڭىزنىڭ Wi-Fi تورىدا قالىدۇ. تېلېۋىزوردا ھالىتىڭىزنىڭ ھېسابلىنىشى سۈكۈتتىكى ھالەتتە تاقاق؛ ئاچمىسىڭىز تېلېۋىزور پەقەت ناماز ۋاقىتلىرىنىلا كۆرسىتىدۇ. رامىزاندا ئىپتار ۋە سەھەرلىك ساناقلىرى، جۈمە كۈنى جۈمە كارتىسىمۇ چوڭ ئېكراندا كۆرۈنىدۇ.',
         ctaEtiketi: 'ئۈسكۈنىلىرىمنى ئېچىڭ',
         detaylar: [
-            'ناماز قوللانمىسى',
+            'ناماز قوللانمىسى، رامىزان ۋاقىت جەدۋىلى، كۆرۈشتىن بۇرۇن، قىبلە',
             'تېلېفون ۋە تېلېۋىزوردا ئىككى تەرەپلىمە جەزملەنگەن جۈپلەش',
             'شىفىرلانغان، پەقەت ئۆي تورىڭىزدا',
             'ۋاقىت تارايغاندا تېلېۋىزوردا ئۈنسىز ئەسكەرتىش بەلۋېغى',
@@ -6927,7 +6927,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         detayAciklama: 'İlk cütləşdirmədə telefon və TV bir-birini təsdiqləyir: TV-nin adını telefonunuzda görürsünüz, TV-də isə pultla "Əlavə edin" düyməsinə basırsınız. Bundan sonra hər şey şifrələnir və evinizin Wi-Fi şəbəkəsində qalır. TV-də vəziyyətinizin nəzərə alınması standart olaraq bağlıdır; açmasanız, TV yalnız vaxtları göstərir. Ramazanda iftar və sahur sayğacları, cümə günləri isə cümə kartı da böyük ekranda görünür.',
         ctaEtiketi: 'Cihazlarım bölməsini açın',
         detaylar: [
-            'Namaz bələdçisi',
+            'Namaz bələdçisi, Ramazan təqvimi, İzləməzdən əvvəl, Qiblə',
             'Həm telefonda, həm də TV-də təsdiqlənən cütləşdirmə',
             'Şifrəli, yalnız evinizin şəbəkəsində',
             'Vaxt daralanda TV-də səssiz xatırlatma zolağı',
@@ -6941,7 +6941,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         detayAciklama: 'Биринчи жуфтлашда телефон ва телевизор бир-бирини тасдиқлайди: телефонингизда телевизор номини кўрасиз, телевизорда пульт билан «Қўшиш»ни босасиз. Ундан кейин ҳаммаси шифрланган ва фақат уйингиздаги Wi-Fi тармоғида қолади. Ҳолатингизни телевизорда ҳисобга олиш одатда ўчиқ; уни ёқмасангиз, телевизор фақат намоз вақтларини кўрсатади. Рамазонда ифтор ва саҳарлик тескари саноғи, жума куни эса жума карточкаси ҳам катта экранда кўринади.',
         ctaEtiketi: 'Қурилмаларимни очиш',
         detaylar: [
-            'Намоз қўлланмаси',
+            'Намоз қўлланмаси, Рамазон тақвими, Кўришдан олдин, Қибла',
             'Телефонда ва телевизорда тасдиқланадиган жуфтлаш',
             'Шифрланган, фақат уй тармоғингизда',
             'Вақт оз қолганда телевизорда жимгина эслатма лавҳаси',
@@ -6955,7 +6955,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         detayAciklama: 'Алғашқы жұптастыруда телефон мен теледидар бірін-бірі растайды: телефоныңызда теледидардың атауын көресіз, ал теледидарда пультпен «Қосу» түймесін басасыз. Одан кейін бәрі шифрланады және тек үйіңіздің Wi-Fi желісінде жүреді. Теледидарда күйіңіздің ескерілуі әдепкі бойынша өшірулі; қоспасаңыз, теледидар тек намаз уақыттарын көрсетеді. Рамазанда ауызашар мен сәресі санағышы, жұма күні жұма картасы да үлкен экранда көрінеді.',
         ctaEtiketi: 'Менің құрылғыларымды ашу',
         detaylar: [
-            'Намаз нұсқаулығы',
+            'Намаз нұсқаулығы, Рамазан кестесі, Көрер алдында, Құбыла',
             'Телефонда да, теледидарда да расталатын жұптастыру',
             'Ақпарат шифрланған, тек үйіңіздің желісінде',
             'Уақыт тарылғанда теледидарда үнсіз еске салу жолағы',
@@ -6969,7 +6969,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         detayAciklama: 'Биринчи жупташтырууда телефон менен сыналгы бири-бирин ырасташат: телефонуңузда сыналгынын атын көрүп, сыналгыда пульт менен «Кошуу» дегенди басасыз. Андан кийин баары шифрленип, үйүңүздөгү Wi-Fi ичинде калат. Абалыңыздын сыналгыда эсептелиши демейки боюнча өчүк; аны күйгүзмөйүнчө сыналгы намаз убактыларын гана көрсөтөт. Рамазанда ооз ачар жана саарлык артка санактары, жума күнү жума карточкасы чоң экранда да көрүнөт.',
         ctaEtiketi: 'Түзмөктөрүмдү ачуу',
         detaylar: [
-            'Намаз колдонмосу',
+            'Намаз колдонмосу, Рамазан жадыбалы, Көрөр алдында, Кыбыла',
             'Телефондо да, сыналгыда да ырасталган жупташтыруу',
             'Шифрленген, үй тармагыңызда гана',
             'Убакыт тарыганда сыналгыда тынч эскертүү тилкеси',
@@ -6983,7 +6983,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         detayAciklama: 'Ҳангоми ҷуфтсозии аввал телефон ва телевизор якдигарро тасдиқ мекунанд: номи телевизорро дар телефонатон мебинед ва дар телевизор бо пулти идора «Илова кунед»-ро пахш мекунед. Баъд аз он ҳама чиз рамзгузорӣ шуда, дар Wi-Fi-и хонаатон мемонад. Ба ҳисоб гирифтани ҳолати Шумо дар телевизор бо пешфарз хомӯш аст; то онро фаъол накунед, телевизор танҳо вақтҳоро нишон медиҳад. Дар Рамазон ҳисобкунакҳои ифтор ва саҳарӣ ва дар рӯзҳои ҷумъа корти ҷумъа низ дар экрани калон пайдо мешаванд.',
         ctaEtiketi: 'Дастгоҳҳои манро кушоед',
         detaylar: [
-            'Дастури намоз',
+            'Дастури намоз, Тақвими Рамазон, Пеш аз тамошо, Қибла',
             'Ҷуфтсозӣ бо тасдиқ ҳам дар телефон ва ҳам дар телевизор',
             'Рамзгузоришуда, танҳо дар шабакаи хонаи Шумо',
             'Тасмаи бесадои ёдоварӣ дар телевизор ҳангоми танг шудани вақт',
@@ -6997,7 +6997,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         detayAciklama: 'Mara ya kwanza mnapounganisha, simu na TV zinaidhinishana: unaona jina la TV kwenye simu yako na kubonyeza "Ongeza" kwa rimoti kwenye TV. Baada ya hapo kila kitu kinasimbwa na kinabaki kwenye Wi-Fi ya nyumbani kwako. Kuhesabu hali yako kwenye TV kumezimwa kwa chaguo-msingi; usipokuwasha, TV inaonyesha nyakati za Swala tu. Katika Ramadhani muda uliobaki wa futari na daku, na siku ya Ijumaa kadi ya Ijumaa, huonekana pia kwenye skrini kubwa.',
         ctaEtiketi: 'Fungua Vifaa vyangu',
         detaylar: [
-            'Mwongozo wa Swala',
+            'Mwongozo wa Swala, Ratiba ya Ramadhani, Kabla ya kutazama, Kibla',
             'Kuunganisha kunakoidhinishwa kwenye simu na kwenye TV',
             'Kumesimbwa, kwenye mtandao wako wa nyumbani tu',
             'Bango tulivu la kukumbusha kwenye TV muda unapopungua',
@@ -7011,7 +7011,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         detayAciklama: 'A haɗawa ta farko, waya da talabijin suna amincewa da juna: kuna ganin sunan talabijin a wayarku kuma kuna danna "Ƙara" da rimot a talabijin. Bayan haka komai a ɓoye yake kuma yana zama a Wi-Fi na gidanku. Ƙidaya halinku a talabijin a kashe take da farko; sai idan kun kunna ta, talabijin tana nuna lokutan salla kaɗai. A Ramadan ƙidayar buɗa baki da sahur, a ranar Jummaʼa kuma katin Jumuʼa, suna bayyana a babban allo ma.',
         ctaEtiketi: 'Buɗe Naʼurorina',
         detaylar: [
-            'Jagorar salla',
+            'Jagorar salla, Jadawalin Ramadan, Kafin kallo, Alƙibla',
             'Haɗawa da aka amince da ita a waya da talabijin',
             'A ɓoye, a hanyar sadarwar gidanku kaɗai',
             'Tutar tunatarwa ta shiru a talabijin idan lokaci ya ƙure',
@@ -7025,7 +7025,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         detayAciklama: 'በመጀመሪያው ማጣመር ስልኩ እና ቴሌቪዥኑ እርስ በርሳቸው ያረጋግጣሉ፦ የቴሌቪዥኑን ስም በስልክዎ ላይ ያያሉ፤ በቴሌቪዥኑ ላይ በሪሞቱ “አክል”ን ይጫናሉ። ከዚያ በኋላ ሁሉም ነገር የተመሰጠረ ሲሆን በቤትዎ Wi-Fi ላይ ይቆያል። ሁኔታዎን በቴሌቪዥኑ ላይ መቁጠር በነባሪነት ጠፍቷል፤ ካላበሩት ቴሌቪዥኑ የሶላት ሰዓቶችን ብቻ ያሳያል። በረመዳን የኢፍጣር እና የሱሑር ቆጠራዎች፣ በዓርብ ደግሞ የጁሙዓ ካርድ በትልቁ ገጽ ላይም ይታያሉ።',
         ctaEtiketi: 'መሣሪያዎቼን ክፈት',
         detaylar: [
-            'የሶላት መመሪያ',
+            'የሶላት መመሪያ፣ የረመዳን የጊዜ ሰሌዳ፣ ከማየትዎ በፊት፣ ቂብላ',
             'በስልኩም በቴሌቪዥኑም የሚረጋገጥ ማጣመር',
             'የተመሰጠረ፣ በቤትዎ አውታረ መረብ ላይ ብቻ',
             'ጊዜው ሲያጥር በቴሌቪዥኑ ላይ ጸጥ ያለ የአስታዋሽ ሰንደቅ',
@@ -7039,7 +7039,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         detayAciklama: "Yeroo jalqabaaf walqabsiiftan, bilbilliifi TV-n wal mirkaneessu: maqaa TV bilbila keessan irratti argitanii TV irratti rimootiin \"Dabalaa\" dhiibdu. Sana booda wanti hundi iccitiin eegamee Wi-Fi mana keessanii irra hafa. Haala keessan TV irratti lakkaa'uun akka durtiitti cufaa dha; yoo hin bantan, TV-n yeroo salaataa qofa agarsiisa. Ramadaana keessa lakkoofsi duubaa afursaafi suhuuraa, Jimaata immoo kaardiin Jimaataa fuula guddaa irrattis mul'atu.",
         ctaEtiketi: 'Meeshaalee koo banaa',
         detaylar: [
-            'Qajeelfama salaataa',
+            'Qajeelfama salaataa, Sagantaa Ramadaanaa, Ilaaluu dura, Qiblaa',
             "Walqabsiisa bilbilaafi TV lamaanuu irratti mirkanaa'u",
             'Iccitiin eegame, neetworkii mana keessanii qofa irratti',
             'Yeroo yeroon gabaabbatu TV irratti baanarii yaadachiisaa callisaa',
@@ -7053,7 +7053,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         detayAciklama: 'Isku xirka koowaad, taleefanka iyo telefishanku way is oggolaadaan: waxaad taleefankaaga ku aragtaa magaca telefishanka waxaadna telefishanka kontaroolka ku riixdaa "Ku dar". Intaas kadib wax walba waa sir oo waxay ku haraan Wi-Fi-ga gurigaaga. Ku tirinta xaaladdaada telefishanka si caadi ah waa dansan tahay; ilaa aad shiddo, telefishanku wuxuu muujiyaa oo kaliya waqtiyada salaadda. Ramadaanka tirinta afurka iyo suxuurta, maalmaha Jimcahana kaarka Jimce, waxay sidoo kale ka muuqdaan shaashadda weyn.',
         ctaEtiketi: 'Fur Qalabkayga',
         detaylar: [
-            'Hagaha salaadda',
+            'Hagaha salaadda, Jadwalka Ramadaanka, Ka hor daawashada, Qibla',
             'Isku xir lagu oggolaaday taleefanka iyo telefishanka labadaba',
             'Sir ah, oo kaliya shabakadda gurigaaga',
             'Xarig xusuusin aamusan oo telefishanka ah marka waqtigu yaraado',
@@ -7067,7 +7067,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         detayAciklama: 'E jokkondirgol arangol, talifon e telewisiyon hino jaɓondira: hiɗon njiya innde telewisiyon ngon e talifon mon, dobon “Ɓeydee” e telekomaand e telewisiyon. Caggal ɗuum huunde kala ko sirlinaande, hino heddoo e Wi-Fi galle mon. Limgol ngonka mon e telewisiyon ñifaama ko woowaa; si on huɓɓinaali ɗum, telewisiyon ngon hollata saa’iiji juulɗe tan. E Suumayee saa’i heddiiɗo huntaari e suhuur, e aljuma kaartal Juma, hino ɓanngoo e yaynirde mawnde kadi.',
         ctaEtiketi: 'Udditee Kaɓirɗe am',
         detaylar: [
-            'Tinndinirde juulde',
+            'Tinndinirde juulde, Doggol Suumayee, Hade maa ndaarde, Qibla',
             'Jokkondirgol jaɓaangol e talifon e telewisiyon fow',
             'Sirlinaaɗo, e laylaytol galle mon tan',
             'Banndeer siftinoore deƴƴunde e telewisiyon so waqutu hino raɓɓina',
@@ -7081,7 +7081,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         detayAciklama: 'Ní ìsopọ̀ àkọ́kọ́, fóònù àti tẹlifíṣọ̀n ń fọwọ́ sí ara wọn: ẹ ó rí orúkọ tẹlifíṣọ̀n lórí fóònù yín, ẹ ó sì tẹ "Fi kún un" pẹ̀lú rìmóòtù lórí tẹlifíṣọ̀n. Lẹ́yìn náà ohun gbogbo wà ní ìpamọ́, ó sì ń wà lórí Wi-Fi ilé yín. Kíka ipò yín lórí tẹlifíṣọ̀n wà ní pípa ní ìbẹ̀rẹ̀; àfi tí ẹ bá tàn án, tẹlifíṣọ̀n ń fi àwọn àkókò ìrun nìkan hàn. Ní Rọmọdọ̄n, ìkàsẹ̀yìn ìsinu àti sààrì, àti ní Ọjọ́ Ẹtì káàdì Jum‘ah, ń hàn lórí ojú-ìbòjú ńlá pẹ̀lú.',
         ctaEtiketi: 'Ṣí Àwọn ẹ̀rọ mi',
         detaylar: [
-            'Ìtọ́sọ́nà ìrun',
+            'Ìtọ́sọ́nà ìrun, Àkókò Rọmọdọ̄n, Kí ẹ tó wò ó, Ƙiblah',
             'Ìsopọ̀ tí a fọwọ́ sí lórí fóònù àti tẹlifíṣọ̀n',
             'Ní ìpamọ́, lórí nẹ́tíwọ́ọ̀kì ilé yín nìkan',
             'Àsíá ìránnilétí aláìláriwo lórí tẹlifíṣọ̀n nígbà tí àkókò bá ń tán',
@@ -7095,7 +7095,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         detayAciklama: '首次配对时，手机和电视会互相确认: 您会在手机上看到电视的名称，并用遥控器在电视上按“添加”。之后一切都经过加密，并只在您家里的 Wi-Fi 中传输。在电视上计入您的礼拜默认关闭；除非您开启，电视只显示礼拜时间。斋月期间的开斋和封斋倒计时，以及周五的主麻卡片，也会出现在大屏幕上。',
         ctaEtiketi: '打开我的设备',
         detaylar: [
-            '礼拜指南',
+            '礼拜指南、斋月时间表、观看之前、朝向',
             '经手机和电视双方确认的配对',
             '加密，仅在您的家庭网络中',
             '时间紧迫时电视上的安静提醒横幅',
@@ -7109,7 +7109,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         detayAciklama: 'முதல் இணைப்பில் ஃபோனும் டிவியும் ஒன்றையொன்று ஒப்புக்கொள்கின்றன: டிவியின் பெயரை உங்கள் ஃபோனில் பார்த்து, டிவியில் ரிமோட் மூலம் "சேர்க்க" என்பதை அழுத்துவீர்கள். அதன் பின் அனைத்தும் மறையாக்கப்பட்டு உங்கள் வீட்டு Wi-Fi-க்குள்ளேயே இருக்கும். உங்கள் நிலையை டிவியில் கணக்கிடுவது இயல்பாக முடக்கத்தில் இருக்கும்; நீங்கள் இயக்காவிட்டால் டிவி தொழுகை நேரங்களை மட்டுமே காட்டும். ரமழானில் இஃப்தார், ஸஹர் கவுண்ட்டவுன்களும், வெள்ளிக்கிழமைகளில் ஜுமுஆ அட்டையும் பெரிய திரையில் தோன்றும்.',
         ctaEtiketi: 'என் சாதனங்களைத் திறக்க',
         detaylar: [
-            'தொழுகை வழிகாட்டி',
+            'தொழுகை வழிகாட்டி, ரமழான் நேர அட்டவணை, பார்க்கும் முன், கிப்லா',
             'ஃபோனிலும் டிவியிலும் ஒப்புதல் பெற்ற இணைப்பு',
             'மறையாக்கப்பட்டது, உங்கள் வீட்டு நெட்வொர்க்கில் மட்டும்',
             'நேரம் குறையும்போது டிவியில் அமைதியான நினைவூட்டல் பட்டை',
@@ -7123,7 +7123,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         detayAciklama: 'ആദ്യ ജോടിയാക്കലിൽ ഫോണും ടിവിയും പരസ്പരം അംഗീകരിക്കും: ഫോണിൽ ടിവിയുടെ പേര് കാണാം, ടിവിയിൽ റിമോട്ട് ഉപയോഗിച്ച് “ചേർക്കുക” അമർത്തുക. തുടർന്ന് എല്ലാം എൻക്രിപ്റ്റ് ചെയ്ത് വീട്ടിലെ Wi-Fi-ൽ മാത്രം നിലനിൽക്കും. ടിവിയിൽ നിങ്ങളുടെ നമസ്കാരങ്ങൾ കണക്കാക്കുന്നത് സാധാരണ ഓഫാണ്; ഓണാക്കാതിരുന്നാൽ ടിവി നമസ്കാര സമയങ്ങൾ മാത്രം കാണിക്കും. റമദാനിൽ നോമ്പുതുറ, അത്താഴ കൗണ്ട്ഡൗണുകളും വെള്ളിയാഴ്ചകളിൽ ജുമുഅ കാർഡും വലിയ സ്ക്രീനിലും കാണാം.',
         ctaEtiketi: 'എന്റെ ഉപകരണങ്ങൾ തുറക്കുക',
         detaylar: [
-            'നമസ്കാര സഹായി',
+            'നമസ്കാര സഹായി, റമദാൻ സമയപ്പട്ടിക, കാണുന്നതിന് മുമ്പ്, ഖിബ്‌ല',
             'ഫോണിലും ടിവിയിലും അംഗീകരിക്കുന്ന ജോടിയാക്കൽ',
             'എൻക്രിപ്റ്റ് ചെയ്തത്, വീട്ടിലെ നെറ്റ്‌വർക്കിൽ മാത്രം',
             'സമയം കുറയുമ്പോൾ ടിവിയിൽ ശാന്തമായ ഓർമ്മപ്പെടുത്തൽ ബാനർ',
@@ -7137,7 +7137,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         detayAciklama: 'ในการจับคู่ครั้งแรก โทรศัพท์และทีวีจะยืนยันกันและกัน คุณจะเห็นชื่อทีวีบนโทรศัพท์และกด "เพิ่ม" ด้วยรีโมตบนทีวี หลังจากนั้นทุกอย่างจะถูกเข้ารหัสและอยู่บน Wi-Fi ในบ้านของคุณ การนับสถานะของคุณบนทีวีปิดไว้ตั้งแต่ต้น หากคุณไม่เปิด ทีวีจะแสดงเฉพาะเวลาละหมาด ในเดือนเราะมะฎอน การนับถอยหลังละศีลอดและซะฮูร และในวันศุกร์ การ์ดญุมอัตก็จะปรากฏบนจอใหญ่ด้วย',
         ctaEtiketi: 'เปิดอุปกรณ์ของฉัน',
         detaylar: [
-            'คู่มือละหมาด',
+            'คู่มือละหมาด, ตารางเราะมะฎอน, ก่อนรับชม, กิบลัต',
             'การจับคู่ที่ยืนยันทั้งบนโทรศัพท์และทีวี',
             'เข้ารหัส อยู่ในเครือข่ายในบ้านเท่านั้น',
             'แถบเตือนเงียบ ๆ บนทีวีเมื่อใกล้หมดเวลา',
@@ -7151,7 +7151,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         detayAciklama: '처음 페어링할 때 휴대전화와 TV가 서로 승인합니다. 휴대전화에서 TV 이름을 확인하고 TV에서는 리모컨으로 "추가"를 누르세요. 그 뒤로는 모든 것이 암호화되어 집의 Wi-Fi 안에만 머뭅니다. TV에 내 예배 반영은 처음에 꺼져 있으며, 켜지 않으면 TV는 예배 시간만 보여 줍니다. 라마단에는 이프타르와 수후르 카운트다운이, 금요일에는 금요예배 카드가 큰 화면에도 나타납니다.',
         ctaEtiketi: '내 기기 열기',
         detaylar: [
-            '예배 안내',
+            '예배 안내, 라마단 시간표, 보기 전에, 예배 방향',
             '휴대전화와 TV 모두에서 승인하는 페어링',
             '암호화, 집의 네트워크에서만',
             '시간이 얼마 남지 않으면 TV에 조용한 알림 배너',
@@ -7165,7 +7165,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         detayAciklama: 'Ở lần ghép nối đầu tiên, điện thoại và TV xác nhận lẫn nhau: bạn thấy tên TV trên điện thoại và nhấn “Thêm” bằng điều khiển trên TV. Sau đó mọi thứ được mã hóa và chỉ đi qua Wi-Fi gia đình. Việc tính trạng thái của bạn trên TV mặc định tắt; nếu bạn không bật, TV chỉ hiển thị giờ Salah. Trong Ramadan, đếm ngược xả chay và Suhur, và vào thứ Sáu là thẻ Jumu’ah, cũng hiện trên màn hình lớn.',
         ctaEtiketi: 'Mở Thiết bị của tôi',
         detaylar: [
-            'Hướng dẫn Salah',
+            'Hướng dẫn Salah, Lịch Ramadan, Trước khi xem, Qiblah',
             'Ghép nối được xác nhận trên cả điện thoại và TV',
             'Mã hóa, chỉ trong mạng gia đình',
             'Dải nhắc nhẹ trên TV khi sắp hết giờ',
@@ -7179,7 +7179,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         detayAciklama: 'No primeiro emparelhamento, o telemóvel e a TV aprovam-se um ao outro: vê o nome da TV no telemóvel e prime «Adicionar» com o comando na TV. Depois, tudo é encriptado e fica na rede Wi-Fi de casa. Contar as suas orações na TV está desativado por predefinição; se não o ativar, a TV só mostra os horários. No Ramadão, as contagens do iftar e do suhur e, às sextas-feiras, o cartão do Jumu’ah também aparecem no ecrã grande.',
         ctaEtiketi: 'Abrir Os meus dispositivos',
         detaylar: [
-            'Guia da oração',
+            'Guia da oração, Calendário do Ramadão, Antes de ver TV, Quibla',
             'Emparelhamento aprovado no telemóvel e na TV',
             'Encriptado, só na rede da sua casa',
             'Uma faixa discreta de lembrete na TV quando o tempo está a acabar',
@@ -7193,7 +7193,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         detayAciklama: 'Al primo abbinamento telefono e TV si confermano a vicenda: vede il nome della TV sul telefono e preme «Aggiungere» sulla TV con il telecomando. Dopo, tutto è cifrato e resta sul Wi-Fi di casa. Il conteggio del suo stato sulla TV è disattivato all’inizio; finché non lo attiva, la TV mostra solo gli orari di preghiera. Nel Ramadan i conti alla rovescia di iftar e suhur, e il venerdì la scheda della Jumu’ah, compaiono anche sul grande schermo.',
         ctaEtiketi: 'Aprire I miei dispositivi',
         detaylar: [
-            'Guida alla preghiera',
+            'Guida alla preghiera, Calendario del Ramadan, Prima di guardare, Qibla',
             'Abbinamento confermato sia sul telefono sia sulla TV',
             'Cifrato, solo sulla rete di casa',
             'Un banner discreto sulla TV quando il tempo stringe',
@@ -7207,7 +7207,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         detayAciklama: 'Vid första parkopplingen godkänner telefonen och tv:n varandra: du ser tv:ns namn på telefonen och trycker på ”Lägg till” med fjärrkontrollen på tv:n. Därefter är allt krypterat och stannar i ditt wifi hemma. Att räkna din status på tv:n är avstängt som standard; om du inte slår på det visar tv:n bara bönetider. Under ramadan visas även nedräkningarna till iftar och för suhur, och på fredagar kortet för fredagsbönen, på den stora skärmen.',
         ctaEtiketi: 'Öppna Mina enheter',
         detaylar: [
-            'Böneguide',
+            'Böneguide, Ramadankalender, Innan du tittar, Qibla',
             'Parkoppling som godkänns på både telefonen och tv:n',
             'Krypterat, bara i ditt hemnätverk',
             'En diskret påminnelsebanderoll på tv:n när tiden börjar ta slut',
@@ -7221,7 +7221,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         detayAciklama: 'Під час першого з’єднання телефон і телевізор підтверджують одне одного: ви бачите назву телевізора на телефоні й натискаєте «Додати» пультом на телевізорі. Після цього все зашифровано і лишається у вашій домашній мережі Wi-Fi. Урахування вашого стану на телевізорі типово вимкнено; доки ви його не ввімкнете, телевізор лише показує час молитов. У Рамадан на великому екрані з’являються також відліки до іфтару і кінця сухуру, а в п’ятницю — картка Джума.',
         ctaEtiketi: 'Відкрити «Мої пристрої»',
         detaylar: [
-            'Як звершувати молитву',
+            'Як звершувати молитву, Розклад Рамадану, Перед переглядом, Кибла',
             'З’єднання, підтверджене і на телефоні, і на телевізорі',
             'Зашифровано, лише в домашній мережі',
             'Тихий банер-нагадування на телевізорі, коли час спливає',
@@ -7235,7 +7235,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         detayAciklama: 'La prima asociere, telefonul și televizorul se aprobă reciproc: vedeți numele televizorului pe telefon și apăsați „Adăugați” cu telecomanda pe televizor. După aceea totul este criptat și rămâne în rețeaua Wi-Fi de acasă. Luarea în calcul a rugăciunilor pe televizor este dezactivată implicit; până nu o activați, televizorul arată doar orele de rugăciune. În Ramadan, numărătorile pentru iftar și suhur, iar vinerea cardul de Jumu’ah, apar și pe ecranul mare.',
         ctaEtiketi: 'Deschideți Dispozitivele mele',
         detaylar: [
-            'Ghid de rugăciune',
+            'Ghid de rugăciune, Calendarul de Ramadan, Înainte să vă uitați, Qibla',
             'Asociere aprobată atât pe telefon, cât și pe televizor',
             'Criptat, doar în rețeaua de acasă',
             'Un banner discret de memento pe televizor când timpul se scurtează',
@@ -7249,7 +7249,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         detayAciklama: 'Pri prvom uparivanju telefon i televizor međusobno se odobravaju: na telefonu vidite naziv televizora, a na televizoru daljinskim upravljačem pritisnete „Dodajte“. Nakon toga sve je šifrirano i ostaje u vašoj kućnoj Wi-Fi mreži. Računanje vašeg stanja na televizoru prema zadanim je postavkama isključeno; dok ga ne uključite, televizor prikazuje samo vremena namaza. U ramazanu se na velikom zaslonu pojavljuju i odbrojavanja do iftara i sehura, a petkom kartica za džumu.',
         ctaEtiketi: 'Otvorite Moji uređaji',
         detaylar: [
-            'Vodič za namaz',
+            'Vodič za namaz, Ramazanski kalendar, Prije gledanja, Kibla',
             'Uparivanje odobreno i na telefonu i na televizoru',
             'Šifrirano, samo u vašoj kućnoj mreži',
             'Tihi natpis podsjetnika na televizoru kad vrijeme istječe',
@@ -7263,7 +7263,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         detayAciklama: 'При првом упаривању телефон и ТВ потврђују једно друго: на телефону видите назив ТВ-а, а на ТВ-у даљинским управљачем притиснете „Додајте”. После тога је све шифровано и остаје на вашој кућној Wi-Fi мрежи. Рачунање вашег стања на ТВ-у је подразумевано искључено; док га не укључите, ТВ само приказује времена. У рамазану се на великом екрану приказују и одбројавања до ифтара и сехура, а петком картица за џуму.',
         ctaEtiketi: 'Отворите Моји уређаји',
         detaylar: [
-            'Водич за намаз',
+            'Водич за намаз, Рамазански календар, Пре гледања, Кибла',
             'Упаривање потврђено и на телефону и на ТВ-у',
             'Шифровано, само у мрежи вашег дома',
             'Тиха трака-подсетник на ТВ-у када време намаза истиче',
@@ -7277,7 +7277,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         detayAciklama: 'Στην πρώτη σύζευξη, το τηλέφωνο και η τηλεόραση εγκρίνουν το ένα το άλλο: βλέπετε το όνομα της τηλεόρασης στο τηλέφωνο και πατάτε «Προσθήκη» με το τηλεχειριστήριο στην τηλεόραση. Μετά όλα είναι κρυπτογραφημένα και μένουν στο Wi-Fi του σπιτιού σας. Η μέτρηση της κατάστασής σας στην τηλεόραση είναι αρχικά ανενεργή· αν δεν την ενεργοποιήσετε, η τηλεόραση δείχνει μόνο τις ώρες προσευχής. Το Ραμαζάνι οι αντίστροφες μετρήσεις ιφτάρ και σαχούρ, και την Παρασκευή η κάρτα της προσευχής της Παρασκευής, εμφανίζονται και στη μεγάλη οθόνη.',
         ctaEtiketi: 'Άνοιγμα του Οι συσκευές μου',
         detaylar: [
-            'Οδηγός προσευχής',
+            'Οδηγός προσευχής, Ημερολόγιο Ραμαζανιού, Πριν δείτε τηλεόραση, Κίμπλα',
             'Σύζευξη με έγκριση και στο τηλέφωνο και στην τηλεόραση',
             'Κρυπτογραφημένα, μόνο στο οικιακό σας δίκτυο',
             'Μια διακριτική λωρίδα υπενθύμισης στην τηλεόραση όταν ο χρόνος στενεύει',
@@ -7291,7 +7291,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         detayAciklama: 'Di cotkirina yekem de telefon û TV hevdu dipejirînin: hûn navê TV li ser telefona xwe dibînin û bi kumandayê li ser TV “Zêde bikin” bitikînin. Piştî wê her tişt bi şîfrekirî ye û li ser Wi-Fi ya malê dimîne. Hesibandina rewşa we li ser TV di destpêkê de girtî ye; heta ku hûn wê vekin, TV tenê demên nimêjê nîşan dide. Di Remezanê de jimartinên fitar û paşîvê, û rojên înê karta înê jî li ser dîmena mezin xuya dibin.',
         ctaEtiketi: 'Cîhazên min vekin',
         detaylar: [
-            'Rêbera nimêjê',
+            'Rêbera nimêjê, Salnameya Remezanê, Berî temaşekirinê, Qible',
             'Cotkirina ku hem li ser telefonê û hem li ser TV tê pejirandin',
             'Bi şîfrekirî, tenê li ser tora malê',
             'Gava dem kurt dibe li ser TV bandeke bîranînê ya bêdeng',
@@ -7305,7 +7305,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         detayAciklama: 'Ilkinji jübütlemede telefon we telewizor biri-birini tassyklaýar: telewizoryň adyny telefonyňyzda görýärsiňiz we telewizorda pult bilen “Goşmak” düwmesine basýarsyňyz. Şondan soň hemme zat şifrlenýär we öý Wi-Fi-yňyzda galýar. Ýagdaýyňyzy telewizorda hasaba almak adatça öçük; ony açmasaňyz, telewizor diňe namaz wagtlaryny görkezýär. Oraza aýynda agzyaçar we selällik sanawlary, anna günleri bolsa juma kartasy uly ekranda hem görünýär.',
         ctaEtiketi: 'Enjamlarymy açyň',
         detaylar: [
-            'Namaz gollanmasy',
+            'Namaz gollanmasy, Oraza senenamasy, Görmezden öň, Kybla',
             'Telefonda we telewizorda tassyklanýan jübütleme',
             'Şifrlenen, diňe öý toruňyzda',
             'Wagt daralanda telewizorda sessiz ýatlatma zolagy',
@@ -7319,7 +7319,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         detayAciklama: 'Беренче парлауда телефон һәм телевизор бер-берсен раслый: телефоныгызда телевизорның исемен күрәсез, телевизорда пульт белән «Өстәү»гә басасыз. Аннары барысы да шифрлана һәм өегездәге Wi-Fi’да кала. Телевизорда халәтегезне исәпкә алу гадәттә сүндерелгән; кабызмасагыз, телевизор бары намаз вакытларын гына күрсәтә. Рамазанда авыз ачу һәм сәхәр кире санаулары, җомгада Җомга карточкасы да зур экранда күренә.',
         ctaEtiketi: 'Минем җайланмаларымны ачу',
         detaylar: [
-            'Намаз кулланмасы',
+            'Намаз кулланмасы, Рамазан тәкъвиме, Карар алдыннан, Кыйбла',
             'Телефонда да, телевизорда да расланган парлау',
             'Шифрланган, бары өй челтәрегездә',
             'Вакыт тарайганда телевизорда тавышсыз искәртү юлагы',
@@ -7333,7 +7333,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         detayAciklama: 'پهرين ڀيري ڳنڍڻ تي فون ۽ ٽي وي هڪ ٻئي کي منظور ڪن ٿا: فون تي ٽي وي جو نالو ڏسو ٿا ۽ ريموٽ سان ٽي وي تي “شامل ڪريو” دٻايو ٿا. ان کان پوءِ سڀ ڪجهه انڪرپٽ ٿيل ۽ گهر جي Wi-Fi تي ئي رهي ٿو. ٽي وي تي اوهان جي حالت شمار ڪرڻ شروع ۾ بند آهي؛ جيستائين چالو نه ڪريو، ٽي وي صرف نماز جا وقت ڏيکاري ٿو. رمضان ۾ افطاري ۽ سحريءَ جون ڳڻپون، ۽ جمعي ڏينهن جمعي جو ڪارڊ به وڏي اسڪرين تي ظاهر ٿين ٿا.',
         ctaEtiketi: 'منهنجون ڊوائيسون کوليو',
         detaylar: [
-            'نماز جي رهنمائي',
+            'نماز جي رهنمائي، رمضان جو وقت نامو، ڏسڻ کان اڳ، قبلو',
             'فون ۽ ٽي وي ٻنهي تي منظور ٿيل ڳنڍڻ',
             'انڪرپٽ ٿيل، صرف گهر جي نيٽ ورڪ تي',
             'وقت گهٽ هجي ته ٽي وي تي خاموش ياددهانيءَ واري پٽي',
@@ -7347,7 +7347,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         detayAciklama: 'Przy pierwszym parowaniu telefon i telewizor zatwierdzają się nawzajem: na telefonie widzisz nazwę telewizora, a na telewizorze naciskasz pilotem „Dodaj”. Potem wszystko jest szyfrowane i zostaje w domowej sieci Wi-Fi. Uwzględnianie Twoich modlitw na telewizorze jest domyślnie wyłączone; dopóki go nie włączysz, telewizor pokazuje tylko czasy modlitw. W ramadanie na dużym ekranie pojawiają się też odliczania do iftaru i suhur, a w piątki karta modlitwy piątkowej.',
         ctaEtiketi: 'Otwórz Moje urządzenia',
         detaylar: [
-            'Przewodnik modlitwy',
+            'Przewodnik modlitwy, Kalendarz ramadanowy, Zanim zaczniesz oglądać, Kibla',
             'Parowanie zatwierdzane na telefonie i na telewizorze',
             'Szyfrowane, tylko w sieci domowej',
             'Cichy pasek przypomnienia na telewizorze, gdy czasu jest mało',
@@ -7361,7 +7361,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         detayAciklama: '最初のペアリングでは、スマートフォンとテレビが互いに確認します。スマートフォンにテレビの名前が表示され、テレビではリモコンで「追加」を押します。その後はすべて暗号化され、自宅のWi-Fi内にとどまります。テレビで自分の礼拝を反映する設定は初期設定ではオフで、オンにしない限りテレビは礼拝時間だけを表示します。ラマダーンにはイフタールとサフールのカウントダウン、金曜日には金曜礼拝のカードも大きな画面に表示されます。',
         ctaEtiketi: 'マイデバイスを開く',
         detaylar: [
-            '礼拝ガイド',
+            '礼拝ガイド、ラマダーン時刻表、見る前に、キブラ',
             'スマートフォンとテレビの両方で確認するペアリング',
             '暗号化され、自宅のネットワーク内のみ',
             '時間が迫ったときにテレビに表示される控えめなバナー',
@@ -7375,7 +7375,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         detayAciklama: 'પહેલી વાર જોડતી વખતે ફોન અને ટીવી એકબીજાને મંજૂરી આપે છે: તમે તમારા ફોન પર ટીવીનું નામ જુઓ છો અને ટીવી પર રિમોટથી "ઉમેરો" દબાવો છો. પછી બધું એન્ક્રિપ્ટ થાય છે અને તમારા ઘરના Wi-Fi પર જ રહે છે. ટીવી પર તમારી સ્થિતિ ગણવાનું મૂળભૂત રીતે બંધ છે; તમે ચાલુ ન કરો, ત્યાં સુધી ટીવી ફક્ત નમાઝના સમય બતાવે છે. રમઝાનમાં ઇફતારી અને સહરીનાં કાઉન્ટડાઉન, અને શુક્રવારે જુમ્માનું કાર્ડ પણ મોટી સ્ક્રીન પર દેખાય છે.',
         ctaEtiketi: 'મારાં ડિવાઇસ ખોલો',
         detaylar: [
-            'નમાઝ માર્ગદર્શિકા',
+            'નમાઝ માર્ગદર્શિકા, રમઝાન સમયપત્રક, જોતા પહેલાં, કિબ્લા',
             'ફોન અને ટીવી બંને પર મંજૂર થતું જોડાણ',
             'એન્ક્રિપ્ટ, ફક્ત તમારા ઘરના નેટવર્ક પર',
             'સમય ઓછો હોય ત્યારે ટીવી પર શાંત રિમાઇન્ડર પટ્ટી',
@@ -7389,7 +7389,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         detayAciklama: 'При първото сдвояване телефонът и телевизорът се одобряват взаимно: виждате името на телевизора на телефона си и натискате „Добавете“ с дистанционното на телевизора. След това всичко е криптирано и остава в домашната ви Wi-Fi мрежа. Отчитането на състоянието ви на телевизора е изключено по подразбиране; докато не го включите, телевизорът показва само времената за намаз. През Рамазан отброяванията до ифтар и за сахур, а в петък картата за Джума също се появяват на големия екран.',
         ctaEtiketi: 'Отворете Моите устройства',
         detaylar: [
-            'Ръководство за намаз',
+            'Ръководство за намаз, Рамазански календар, Преди да гледате, Кибля',
             'Сдвояване, одобрено и на телефона, и на телевизора',
             'Криптирано, само в домашната ви мрежа',
             'Тиха лента с напомняне на телевизора, когато времето намалява',
@@ -7403,7 +7403,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         detayAciklama: 'При првото спарување телефонот и ТВ меѓусебно се одобруваат: на телефонот го гледате името на ТВ, а на ТВ со далечинскиот управувач притискате „Додајте“. Потоа сѐ е шифрирано и останува во вашата домашна Wi-Fi мрежа. Сметањето на вашата состојба на ТВ стандардно е исклучено; додека не го вклучите, ТВ само ги прикажува времињата за намаз. Во рамазан одбројувањата до ифтар и сехур, а во петок картичката за џума, се појавуваат и на големиот екран.',
         ctaEtiketi: 'Отворете ги Мои уреди',
         detaylar: [
-            'Водич за намаз',
+            'Водич за намаз, Рамазански календар, Пред гледање, Кибла',
             'Спарување одобрено и на телефонот и на ТВ',
             'Шифрирано, само во вашата домашна мрежа',
             'Тивка лента за потсетување на ТВ кога времето се стеснува',
@@ -7417,7 +7417,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         detayAciklama: "Sa unang pagpapares, inaaprubahan ng telepono at TV ang isa't isa: makikita ninyo ang pangalan ng TV sa telepono at pipindutin ang \"Idagdag\" gamit ang remote sa TV. Pagkatapos noon, naka-encrypt ang lahat at nananatili sa Wi-Fi ng inyong bahay. Naka-off bilang default ang pagbilang ng inyong status sa TV; hangga't hindi ninyo ito ino-on, mga oras ng dasal lang ang ipinapakita ng TV. Sa Ramadan, lumalabas din sa malaking screen ang countdown sa iftar at sahur, at tuwing Biyernes ang card ng Jumu'ah.",
         ctaEtiketi: 'Buksan ang Mga device ko',
         detaylar: [
-            'Gabay sa dasal',
+            'Gabay sa dasal, Iskedyul ng Ramadan, Bago manood, Qiblah',
             'Pagpapares na inaprubahan sa telepono at sa TV',
             'Naka-encrypt, sa network lang ng inyong bahay',
             'Tahimik na banner ng paalala sa TV kapag kumikitid ang oras',
@@ -7431,7 +7431,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         detayAciklama: 'మొదటి జత సమయంలో ఫోన్, టీవీ ఒకదానినొకటి ఆమోదిస్తాయి: మీ ఫోన్‌లో టీవీ పేరు చూసి, టీవీలో రిమోట్‌తో "జోడించండి" నొక్కండి. ఆ తర్వాత అంతా ఎన్‌క్రిప్ట్ చేయబడి మీ ఇంటి Wi-Fiలోనే ఉంటుంది. టీవీలో మీ స్థితిని లెక్కించడం డిఫాల్ట్‌గా ఆఫ్‌లో ఉంటుంది; మీరు ఆన్ చేయకపోతే, టీవీ నమాజ్ సమయాలను మాత్రమే చూపిస్తుంది. రమదాన్‌లో ఇఫ్తార్, సహరీ కౌంట్‌డౌన్‌లు, శుక్రవారాల్లో జుమా కార్డు కూడా పెద్ద స్క్రీన్‌పై కనిపిస్తాయి.',
         ctaEtiketi: 'నా పరికరాలను తెరవండి',
         detaylar: [
-            'నమాజ్ మార్గదర్శి',
+            'నమాజ్ మార్గదర్శి, రమదాన్ సమయ పట్టిక, చూసే ముందు, ఖిబ్లా',
             'ఫోన్‌లో, టీవీలో రెండింటిలో ఆమోదించిన జత',
             'ఎన్‌క్రిప్ట్ చేయబడి, మీ ఇంటి నెట్‌వర్క్‌లో మాత్రమే',
             'సమయం తగ్గినప్పుడు టీవీలో నిశ్శబ్ద రిమైండర్ బ్యానర్',
@@ -7445,7 +7445,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         detayAciklama: 'ಮೊದಲ ಜೋಡಣೆಯಲ್ಲಿ ಫೋನ್ ಮತ್ತು TV ಪರಸ್ಪರ ಅನುಮೋದಿಸುತ್ತವೆ: ನಿಮ್ಮ ಫೋನ್‌ನಲ್ಲಿ TV ಯ ಹೆಸರು ಕಾಣಿಸುತ್ತದೆ ಮತ್ತು TV ಯಲ್ಲಿ ರಿಮೋಟ್‌ನಿಂದ "ಸೇರಿಸಿ" ಒತ್ತುತ್ತೀರಿ. ಅದರ ನಂತರ ಎಲ್ಲವೂ ಎನ್‌ಕ್ರಿಪ್ಟ್ ಆಗಿರುತ್ತದೆ ಮತ್ತು ನಿಮ್ಮ ಮನೆಯ Wi-Fi ನಲ್ಲೇ ಉಳಿಯುತ್ತದೆ. TV ಯಲ್ಲಿ ನಿಮ್ಮ ಸ್ಥಿತಿಯನ್ನು ಎಣಿಸುವುದು ಡೀಫಾಲ್ಟ್ ಆಗಿ ಆಫ್ ಆಗಿರುತ್ತದೆ; ನೀವು ಆನ್ ಮಾಡದ ಹೊರತು TV ನಮಾಝ್ ಸಮಯಗಳನ್ನು ಮಾತ್ರ ತೋರಿಸುತ್ತದೆ. ರಮದಾನ್‌ನಲ್ಲಿ ಇಫ್ತಾರ್ ಮತ್ತು ಸಹರಿ ಕೌಂಟ್‌ಡೌನ್‌ಗಳು, ಶುಕ್ರವಾರ ಜುಮಾ ಕಾರ್ಡ್ ಕೂಡ ದೊಡ್ಡ ಪರದೆಯಲ್ಲಿ ಕಾಣಿಸುತ್ತವೆ.',
         ctaEtiketi: 'ನನ್ನ ಸಾಧನಗಳು ತೆರೆಯಿರಿ',
         detaylar: [
-            'ನಮಾಝ್ ಮಾರ್ಗದರ್ಶಿ',
+            'ನಮಾಝ್ ಮಾರ್ಗದರ್ಶಿ, ರಮದಾನ್ ವೇಳಾಪಟ್ಟಿ, ನೋಡುವ ಮೊದಲು, ಕಿಬ್ಲಾ',
             'ಫೋನ್ ಮತ್ತು TV ಎರಡರಲ್ಲೂ ಅನುಮೋದಿಸಿದ ಜೋಡಣೆ',
             'ಎನ್‌ಕ್ರಿಪ್ಟ್ ಆಗಿದೆ, ನಿಮ್ಮ ಮನೆಯ ನೆಟ್‌ವರ್ಕ್‌ನಲ್ಲಿ ಮಾತ್ರ',
             'ಸಮಯ ಕಡಿಮೆಯಾದಾಗ TV ಯಲ್ಲಿ ಶಾಂತವಾದ ಜ್ಞಾಪನೆ ಪಟ್ಟಿ',
@@ -7459,7 +7459,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         detayAciklama: 'पहिल्यांदा जोडताना फोन आणि टीव्ही एकमेकांना पुष्टी देतात: फोनवर टीव्हीचे नाव दिसते आणि टीव्हीवर रिमोटने "जोडा" दाबले जाते. त्यानंतर सर्व काही एन्क्रिप्टेड राहते आणि तुमच्या घरच्या Wi-Fi वरच राहते. टीव्हीवर तुमची स्थिती मोजणे सुरुवातीला बंद असते; तुम्ही ते सुरू करेपर्यंत टीव्ही फक्त नमाजच्या वेळा दाखवतो. रमजानमध्ये इफ्तार आणि सहरीची उलटगणती, आणि शुक्रवारी जुमाचे कार्डही मोठ्या स्क्रीनवर दिसते.',
         ctaEtiketi: 'माझी डिव्हाइस उघडा',
         detaylar: [
-            'नमाज मार्गदर्शक',
+            'नमाज मार्गदर्शक, रमजान वेळापत्रक, पाहण्यापूर्वी, किब्ला',
             'फोन आणि टीव्ही दोन्हीवर पुष्टी केलेली जोडणी',
             'एन्क्रिप्टेड, फक्त तुमच्या घरच्या नेटवर्कवर',
             'वेळ कमी उरल्यावर टीव्हीवर एक शांत आठवण पट्टी',
@@ -7473,7 +7473,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         detayAciklama: 'پہلی وار جوڑن تے فون تے ٹی وی اک دوجے دی منظوری دیندے نیں: فون تے ٹی وی دا ناں نظر آؤندا اے تے ٹی وی تے ریموٹ نال “شامل کرو” دبایا جاندا اے۔ اوہدے بعد سب کجھ خفیہ رہندا اے تے تہاڈے گھر دے Wi-Fi تے ای رہندا اے۔ ٹی وی تے تہاڈیاں نمازاں دی گنتی طے شدہ طور تے بند اے؛ چالو نہ کرن تک ٹی وی صرف نماز دے وقت وکھاندا اے۔ رمضان وچ افطار تے سحری دی اُلٹی گنتی، تے جمعہ نوں جمعہ دا کارڈ وی وڈی سکرین تے نظر آؤندا اے۔',
         ctaEtiketi: 'میریاں ڈیوائساں کھولو',
         detaylar: [
-            'نماز رہنما',
+            'نماز رہنما، رمضان دا ویلا نامہ، ویکھن توں پہلاں، قبلہ',
             'فون تے ٹی وی دونواں تے منظوری نال جوڑ',
             'خفیہ، صرف تہاڈے گھر دے نیٹ ورک تے',
             'وقت تنگ ہون تے ٹی وی تے چُپ یاد دہانی دی پٹی',
@@ -7487,7 +7487,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         detayAciklama: 'প্ৰথমবাৰ পেয়াৰ কৰোঁতে ফ’ন আৰু TV-য়ে ইটোৱে সিটোক অনুমোদন দিয়ে: আপোনাৰ ফ’নত TV-ৰ নাম দেখা পায় আৰু TV-ত ৰিম’টেৰে “যোগ কৰক” টিপে। তাৰ পিছত সকলো এনক্ৰিপ্ট কৰা থাকে আৰু আপোনাৰ ঘৰৰ Wi-Fi-তে থাকে। TV-ত আপোনাৰ অৱস্থা গণনা কৰা ডিফল্ট হিচাপে অফ থাকে; অন নকৰালৈকে TV-য়ে কেৱল নামাজৰ সময় দেখুৱায়। ৰমজানত ইফতাৰ আৰু ছাহৰীৰ কাউণ্টডাউন, আৰু শুক্ৰবাৰে জুমুআৰ কাৰ্ড ডাঙৰ স্ক্ৰীনতো দেখা যায়।',
         ctaEtiketi: 'মোৰ ডিভাইচ খোলক',
         detaylar: [
-            'নামাজ শিক্ষা',
+            'নামাজ শিক্ষা, ৰমজানৰ সময়সূচী, চোৱাৰ আগতে, কিবলা',
             'ফ’ন আৰু TV দুয়োটাতে অনুমোদিত পেয়াৰিং',
             'এনক্ৰিপ্ট কৰা, কেৱল আপোনাৰ ঘৰৰ নেটৱৰ্কত',
             'সময় কমি আহিলে TV-ত এটা নীৰৱ সোঁৱৰণী বেনাৰ',
@@ -7501,7 +7501,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         detayAciklama: 'पहिलो पटक जोड्दा फोन र टिभीले एकअर्कालाई स्वीकृत गर्छन्: फोनमा टिभीको नाम देख्नुहुन्छ र टिभीमा रिमोटले "थप्नुहोस्" थिच्नुहुन्छ। त्यसपछि सबै इन्क्रिप्ट गरिन्छ र घरको Wi-Fi मै रहन्छ। टिभीमा तपाईंको अवस्था गन्ने सुविधा सुरुमा निष्क्रिय हुन्छ; सक्रिय नगरेसम्म टिभीले नमाजका समय मात्र देखाउँछ। रमजानमा इफ्तार र सेहरीको काउन्टडाउन, र शुक्रबार जुमाको कार्ड पनि ठूलो स्क्रिनमा देखिन्छन्।',
         ctaEtiketi: 'मेरा डिभाइस खोल्नुहोस्',
         detaylar: [
-            'नमाज मार्गदर्शक',
+            'नमाज मार्गदर्शक, रमजान समयतालिका, हेर्नुअघि, किब्ला',
             'फोन र टिभी दुवैमा स्वीकृत जोडाइ',
             'इन्क्रिप्ट गरिएको, घरको नेटवर्कमा मात्र',
             'समय कम हुँदा टिभीमा शान्त रिमाइन्डर पट्टी',
@@ -7515,7 +7515,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         detayAciklama: 'පළමු යුගල කිරීමේදී, දුරකථනය සහ TV එක එකිනෙක අනුමත කරයි: ඔබගේ දුරකථනයේ TV එකේ නම දකින අතර TV එකේ දුරස්ථ පාලකයෙන් "එක් කරන්න" ඔබයි. ඉන්පසු සියල්ල සංකේතනය වී ඔබගේ නිවසේ Wi-Fi තුළම රැඳේ. TV එකේ ඔබගේ තත්ත්වය ගණන් කිරීම පෙරනිමියෙන් අක්‍රියයි; ඔබ එය ක්‍රියාත්මක නොකරන්නේ නම්, TV එක සලාත් වේලාවන් පමණක් පෙන්වයි. රමළාන් කාලයේ ඉෆ්තාර් සහ සහර් ගණන් කිරීම් ද, සිකුරාදා දිනවල ජුමුආ කාඩ්පත ද විශාල තිරයේ දිස් වේ.',
         ctaEtiketi: 'මගේ උපාංග විවෘත කරන්න',
         detaylar: [
-            'සලාත් මාර්ගෝපදේශය',
+            'සලාත් මාර්ගෝපදේශය, රමළාන් කාලසටහන, නැරඹීමට පෙර, කිබ්ලාව',
             'දුරකථනයේ සහ TV එකේ දෙකෙහිම අනුමත කළ යුගල කිරීම',
             'සංකේතනය කර, ඔබගේ නිවසේ ජාලයේ පමණක්',
             'වේලාව අඩු වන විට TV එකේ නිහඬ සිහිකැඳවීම් තීරුවක්',
@@ -7529,7 +7529,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         detayAciklama: 'នៅការផ្គូផ្គងលើកដំបូង ទូរសព្ទ និងទូរទស្សន៍យល់ព្រមគ្នាទៅវិញទៅមក៖ អ្នកឃើញឈ្មោះទូរទស្សន៍នៅលើទូរសព្ទ ហើយចុច «បន្ថែម» ដោយតេឡេបញ្ជានៅលើទូរទស្សន៍។ បន្ទាប់មកអ្វីៗទាំងអស់ត្រូវបានអ៊ិនគ្រីប ហើយនៅលើ Wi-Fi នៅផ្ទះរបស់អ្នក។ ការរាប់ស្ថានភាពរបស់អ្នកនៅលើទូរទស្សន៍បិទតាមលំនាំដើម បើអ្នកមិនបើកវាទេ ទូរទស្សន៍គ្រាន់តែបង្ហាញពេលសឡាត។ ក្នុងខែរ៉ម៉ាហ្ទន ការរាប់ថយក្រោយស្រាយបួស និងសាហួរ ហើយនៅថ្ងៃសុក្រ កាតជុមអាត់ ក៏បង្ហាញនៅលើអេក្រង់ធំដែរ។',
         ctaEtiketi: 'បើក ឧបករណ៍របស់ខ្ញុំ',
         detaylar: [
-            'មគ្គុទ្ទេសក៍សឡាត់',
+            'មគ្គុទ្ទេសក៍សឡាត់, តារាងរ៉ម៉ាហ្ទន, មុនពេលមើល, គិបឡាត់',
             'ការផ្គូផ្គងដែលយល់ព្រមនៅលើទូរសព្ទ និងទូរទស្សន៍',
             'បានអ៊ិនគ្រីប តែនៅលើបណ្ដាញផ្ទះរបស់អ្នក',
             'ផ្ទាំងរំលឹកស្ងាត់នៅលើទូរទស្សន៍ ពេលពេលវេលាជិតផុត',
@@ -7543,7 +7543,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         detayAciklama: "בצימוד הראשון הטלפון והטלוויזיה מאשרים זה את זה: בטלפון רואים את שם הטלוויזיה, ובטלוויזיה לוחצים בשלט על \"הוספה\". מאותו רגע הכול מוצפן ונשאר ב-Wi-Fi הביתי. כברירת מחדל הטלוויזיה לא מתחשבת בתפילות שסימנתם; כל עוד לא מפעילים את זה, היא מציגה רק את זמני התפילה. ברמדאן הספירה לאחור לאפטאר ולסחור, וביום שישי כרטיס הג'ומעה, מופיעים גם על המסך הגדול.",
         ctaEtiketi: 'פתיחת המכשירים שלי',
         detaylar: [
-            'מדריך תפילה',
+            'מדריך תפילה, לוח הרמדאן, לפני הצפייה, קיבלה',
             'צימוד באישור גם בטלפון וגם בטלוויזיה',
             'מוצפן, רק ברשת הביתית',
             'פס תזכורת שקט בטלוויזיה כשהזמן אוזל',
@@ -7557,7 +7557,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         detayAciklama: 'პირველი დაწყვილებისას ტელეფონი და ტელევიზორი ერთმანეთს ადასტურებს: ტელეფონზე ტელევიზორის სახელს ხედავთ, ტელევიზორზე კი პულტით „დამატებას“ აჭერთ. ამის შემდეგ ყველაფერი დაშიფრულია და სახლის Wi-Fi-ში რჩება. ტელევიზორზე თქვენი შესრულებული ლოცვების გათვალისწინება თავიდან გამორთულია; სანამ არ ჩართავთ, ტელევიზორი მხოლოდ ლოცვის დროებს აჩვენებს. რამადანში იფთარისა და სუჰურის უკუთვლა, პარასკევს კი პარასკევის ლოცვის ბარათი დიდ ეკრანზეც ჩანს.',
         ctaEtiketi: 'ჩემი მოწყობილობების გახსნა',
         detaylar: [
-            'ლოცვის გზამკვლევი',
+            'ლოცვის გზამკვლევი, რამადანის კალენდარი, ყურებამდე, ყიბლა',
             'დაწყვილება, დადასტურებული ტელეფონზეც და ტელევიზორზეც',
             'დაშიფრული, მხოლოდ სახლის ქსელში',
             'მშვიდი შეხსენების ზოლი ტელევიზორზე, როცა დრო იწურება',
@@ -7571,7 +7571,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         detayAciklama: 'Pirmą kartą susiejant telefonas ir televizorius patvirtina vienas kitą: telefone matote televizoriaus pavadinimą, o televizoriuje nuotolinio valdymo pulteliu paspaudžiate „Pridėti“. Po to viskas šifruojama ir lieka jūsų namų „Wi-Fi“ tinkle. Iš pradžių televizorius jūsų atliktų maldų neskaičiuoja; kol to neįjungsite, jis rodo tik maldų laikus. Per Ramadaną iftaro ir sahuro skaitikliai, o penktadieniais – Džumua kortelė rodomi ir dideliame ekrane.',
         ctaEtiketi: 'Atidaryti „Mano įrenginiai“',
         detaylar: [
-            'Maldos vadovas',
+            'Maldos vadovas, Ramadano kalendorius, Prieš žiūrint, Kibla',
             'Susiejimas patvirtinamas ir telefone, ir televizoriuje',
             'Šifruota, tik jūsų namų tinkle',
             'Tyli priminimo juosta televizoriuje, kai laikas senka',
@@ -7585,7 +7585,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         detayAciklama: "Amin'ny fampifandraisana voalohany, mifanaiky ny finday sy ny fahitalavitra: hitanao eo amin'ny findainao ny anaran'ny fahitalavitra ary tsindrio amin'ny fanaraha-davitra ny « Ampio » eo amin'ny fahitalavitra. Aorian'izay, voaaro amin'ny kaody miafina ny zava-drehetra ary mijanona ao amin'ny Wi-Fi ao an-tranonao. Maty amin'ny voalohany ny fanisana ny soalatrao eo amin'ny fahitalavitra; raha tsy alefanao izy, ny fotoanan'ny soalat ihany no asehon'ny fahitalavitra. Amin'ny Ramadany, miseho eo amin'ny efijery lehibe koa ny fanisana mihemotra ho an'ny iftar sy Sohor, ary isaky ny Zoma, ny karatra Zoma.",
         ctaEtiketi: 'Sokafy ny Ireo fitaovako',
         detaylar: [
-            'Torolalana soalat',
+            'Torolalana soalat, Fandaharam-potoan\'ny Ramadany, Alohan\'ny hijerena, Kibla',
             "Fampifandraisana neken'ny finday sy ny fahitalavitra",
             "Voaaro amin'ny kaody miafina, ao amin'ny tambajotra ao an-tranonao ihany",
             "Tsipika fampahatsiahivana mangina eo amin'ny fahitalavitra rehefa efa ho lany ny fotoana",
@@ -7599,7 +7599,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         detayAciklama: 'Ku kugatta okusooka, essimu ne TV bikakasagana: olaba erinnya lya TV ku ssimu yo n’onyiga “Gattako” ne rimooti ku TV. Oluvannyuma byonna bikuumibwa n’ekyama era bisigala ku Wi-Fi y’awaka. Okubala embeera yo ku TV kuggyiddwako okuva ku ntandikwa; bw’otokuteekako, TV eraga ebiseera by’esswala byokka. Mu Lamanzaane okubala ekiseera kya iftar ne sahur, ne ku Lwakutaano kaadi y’Ejjuma, nabyo birabika ku lutimbe olunene.',
         ctaEtiketi: 'Ggulawo Ebyuma byange',
         detaylar: [
-            'Endagiriro y’esswala',
+            'Endagiriro y’esswala, Enteekateeka ya Lamanzaane, Nga tonnalaba, Kibula',
             'Okugatta okukakasibwa ku ssimu ne ku TV',
             'Bikuumiddwa n’ekyama, ku mukutu gw’awaka gwokka',
             'Bbandi y’okujjukiza esirifu ku TV ng’ekiseera kinaatera okuggwaako',
@@ -7613,7 +7613,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         detayAciklama: 'Ku nshuro ya mbere muhuza, telefoni na televiziyo byemezanya: mubona izina rya televiziyo kuri telefoni maze mugakanda «Kongeramo» kuri televiziyo mukoresheje telekomande. Nyuma y’aho byose bifungwa mu ibanga kandi bigaguma kuri Wi-Fi yo mu rugo. Mu ntangiriro televiziyo ntiyita ku iswala mwasali; mutabifunguye, igaragaza ibihe by’iswala gusa. Muri Ramadhani igihe gisigaye cyo gusiburuka n’icya daku, no ku wa gatanu ikarita y’Ijuma, na byo bigaragara kuri ekarani nini.',
         ctaEtiketi: 'Gufungura Ibikoresho byanjye',
         detaylar: [
-            'Ubuyobozi bw’iswala',
+            'Ubuyobozi bw’iswala, Ingengabihe ya Ramadhani, Mbere yo kureba, Qibla',
             'Guhuza kwemejwe kuri telefoni no kuri televiziyo',
             'Bifunze mu ibanga, ku muyoboro wo mu rugo gusa',
             'Akamenyetso k’urwibutso gatuje kuri televiziyo iyo igihe kigiye gushira',
@@ -7627,7 +7627,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         detayAciklama: 'Ku ncuro ya mbere muhuza, terefone na televiziyo biremezanya: mubona izina rya televiziyo kuri terefone, mugakanda ”Mwongere” kuri televiziyo mukoresheje telekomande. Inyuma y’aho vyose biba bifise ibanga kandi bikaguma kuri Wi-Fi yo muhira. Mu ntango televiziyo ntiraba amasengesho mwasenze; mutabifunguye, yerekana ibihe vy’isengesho gusa. Muri Ramadhani igihe gisigaye c’ifutari n’ica suhuri, no ku wa gatanu ikarata y’Ijuma, na vyo biboneka kuri ecran nini.',
         ctaEtiketi: 'Mwugurure Ibikoresho vyanje',
         detaylar: [
-            'Ubuyobozi bw’amasengesho',
+            'Ubuyobozi bw’amasengesho, Urutonde rw’ibihe vya Ramadhani, Imbere yo kuraba, Ubutumbero',
             'Uguhuza kwemejwe kuri terefone no kuri televiziyo',
             'Bifise ibanga, ku murongo w’i muhira gusa',
             'Umurongo w’inyibutsa w’ituze kuri televiziyo iyo igihe gisigaye ari gito',
@@ -7641,7 +7641,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         detayAciklama: "Na bokangani ya liboso, telefone mpe TV bandimanaka: bomonaka nkombo ya TV na telefone na bino mpe bofinaka “Bobakisa” na télécommande na TV. Nsima na yango nyɔnsɔ ezali na sekrɛ mpe etikalaka na Wi-Fi ya ndako na bino. Kotanga ezalela na bino na TV ekangami na ebandeli; soki bofungoli yango te, TV elakisaka kaka bangonga ya losambo. Na Ramadan kotanga ntango ya iftar mpe ya suhur, mpe na mokɔlɔ ya Jumu'a kalati ya Jumu'a, emonanaka mpe na ekran monene.",
         ctaEtiketi: 'Bofungola Bisaleli na ngai',
         detaylar: [
-            'Buku ya losambo',
+            'Buku ya losambo, Manaka ya Ramadan, Liboso ya kotala, Qibla',
             'Bokangani oyo endimami na telefone mpe na TV',
             'Na sekrɛ, kaka na réseau ya ndako na bino',
             'Bandeau ya kimia ya bokundoli na TV ntango ntango ezali kosila',
@@ -7655,7 +7655,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         detayAciklama: 'Laɣimbu din daŋ ni, tilifoŋ mini TV saɣiri taba: yi nyari TV maa yuli yi tilifoŋ zuɣu ka ŋmɛ “Pahimi ya” ni rimɔt TV zuɣu. Di nyaaŋa binshɛɣu kam sɔɣi ka kpalimdi yi yiŋa Wi-Fi ni. Yi yɛla kalibu TV zuɣu kpariya piligu ni; yi yi bi yooi li, TV maa wuhiri jiŋli saha koŋko. Nolɔri goli ni iftar mini Saɣila saha kalibu, ka Alizumma dabsili Alizumma kaati gba yiri yaɣili kpeeni zuɣu.',
         ctaEtiketi: 'Yoomi ya N kpatuɣa',
         detaylar: [
-            'Jiŋli wuhibu',
+            'Jiŋli wuhibu, Nolɔri goli saha gbaŋ, Pɔi ka yi lihi, Alichibla',
             'Laɣimbu shɛli tilifoŋ mini TV zaa ni saɣi',
             'Di sɔɣi, yi yiŋa intanɛt ni koŋko',
             'Teebu kuligu din ka kukoli TV zuɣu saha yi kpalim biɛla',
@@ -7669,7 +7669,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         detayAciklama: 'Lagm sẽn deng pĩndã pʋgẽ, telefõnã la TV wã sakda taaba: y yãta TV wã yʋʋr y telefõnã zugu la y dig "Paas-y" ne telekomandã TV wã zugu. Rẽ poorẽ bũmb fãa solgame la a kelgda y zak Wi-Fi pʋgẽ. Y yɛlã sõdg TV wã zugu pagame sɩngrẽ; y sã n pa pak-a ye, TV wã wilgda pʋʋsg wakatã bala. Ramadaan pʋgẽ noor-lokr la Sahuur sõdgã, la Arzũm rasem Arzũma kaartã pukda ekraan kãsengã zug me.',
         ctaEtiketi: 'Pak-y M masĩni',
         detaylar: [
-            'Pʋʋsgã wilgri',
+            'Pʋʋsgã wilgri, Ramadaan wakat sebre, Nand n yaool n ges, Kiblã',
             'Lagm sẽn sak telefõnã la TV wã zugu',
             'Sẽn solge, y zak-lagmã pʋgẽ bala',
             'Tẽegr gʋlsg sẽn ka tar koɛɛg TV wã zugu wakatã sã n kʋɩɩ',
@@ -7683,7 +7683,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         detayAciklama: 'Naharsi xagissal, telefoon kee TV ittat oggolan: TVh migaq sinni telefoonal ubtaanaah TVl remote luk "Ossa" xagisa. Toh lakal inkih qellisimtaah sinni buxah Wi-Fil raaqta. Sinni salat TVl loowa isih alifime; fakinnaanik, TV salat wakti sa ubulta. Ramadaanal iftaar kee sahuur loowiyya, Gumqatal Jumqatta kaarda kaadu kaxxa foocal ubbulta.',
         ctaEtiketi: 'Yi aalat faka',
         detaylar: [
-            'Salat gital-iyyoota',
+            'Salat gital-iyyoota, Ramadaan saaku, Wagittaanamak naharal, Kiblat',
             'Telefoon kee TV nammayal oggolime xagissa',
             'Qellisime, sinni buxah networkal sa',
             'Wakti dagoowek TVl xongolo mali kassisiyya qadaabi',
@@ -7697,7 +7697,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         detayAciklama: "Sa paganay a kapagkonekta, pedbenalen nu telepono endu TV su isa endu isa: mailay nu su ingalan nu TV sa telepono nu endu pindutin nu su \"Isama\" sa remote sa TV. Mawli, naka-encrypt su langun endu matagak sa Wi-Fi sa walay nu. Naka-off sa kapamula su kapagisap sa kalagayan nu sa TV; amayka di nu i-on, su manga waktu nu sambayang bu i ipailay nu TV. Sa Ramadhan, su countdown nu iftar endu sahur, endu sa manga Jum'at su card nu Jum'at, na mailay bun sa masla a screen.",
         ctaEtiketi: 'Bukatan su Manga device ku',
         detaylar: [
-            'Tulo sa sambayang',
+            'Tulo sa sambayang, Jadwal nu Ramadhan, Sa di pan mantaw, Qiblat',
             'Kapagkonekta a pinangimbenal sa telepono endu sa TV',
             'Naka-encrypt, sa network bu sa walay nu',
             'Banner a patadem a da suara sa TV amayka pedpaydu su timpu',
@@ -7711,7 +7711,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         detayAciklama: 'Wɔ nkitahodie a edi kan no mu no, fon ne TV pene wɔn ho wɔn ho so: wohunu TV no din wɔ wo fon so na wode kumandeɛ mia "Fa ka ho" so wɔ TV no so. Ɛno akyi no, biribiara ahintaw na ɛtena wo fie Wi-Fi so. Kan wo Nyamefrɛ wɔ TV no so ato mu daa no; sɛ wommue a, TV no kyerɛ Nyamefrɛ mmerɛ nko ara. Wɔ Ramadan mu no, Iftar ne Suhur berɛ a aka, na wɔ Efiada no, Efiada kaad no da adi wɔ skrin kɛseɛ no so nso.',
         ctaEtiketi: 'Bue Me afidie',
         detaylar: [
-            'Nyamefrɛ kwankyerɛ',
+            'Nyamefrɛ kwankyerɛ, Ramadan mmerɛ nhyehyɛe, Ansa na woahwɛ, Qibla',
             'Nkitahodie a wɔpene so wɔ fon ne TV no so',
             'Ahintaw, wo fie ntam nkitahodie so nko ara',
             'Nkaeɛ nkra komm wɔ TV no so sɛ berɛ resa a',
@@ -7725,7 +7725,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         detayAciklama: "Sa unang pag-pair, mag-uyonay ang telepono ug TV: makita ninyo ang ngalan sa TV sa inyong telepono ug pindota ang \"Idugang\" gamit ang remote sa TV. Human niana, naka-encrypt ang tanan ug magpabilin sa Wi-Fi sa inyong balay. Naka-off sa default ang pag-ihap sa inyong kahimtang sa TV; gawas kon i-on ninyo kini, ang mga oras sa Salah lang ang ipakita sa TV. Sa Ramadan ang countdown sa iftar ug suhur, ug sa Biyernes ang card sa Jum'ah, makita usab sa dakong screen.",
         ctaEtiketi: 'Ablihi ang Akong mga device',
         detaylar: [
-            'Giya sa Salah',
+            'Giya sa Salah, Iskedyul sa Ramadan, Sa dili pa motan-aw, Qibla',
             'Pag-pair nga giuyonan sa telepono ug sa TV',
             'Naka-encrypt, sa network lang sa inyong balay',
             'Hilom nga banner sa pahinumdom sa TV kon hapit na mahurot ang oras',
@@ -7739,7 +7739,7 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         detayAciklama: 'ߛߌߙߌߟߌ ߝߟߐ ߟߊ߫߸ ߕߋߟߋߝߐߣߌ ߣߌ߫ TV ߓߍ߫ ߢߐߜߐ߲ ߟߊߛߙߋߦߊ߫: ߊߟߎ߫ ߓߍ߫ TV ߕߐ߮ ߦߋ߫ ߊߟߎ߫ ߟߊ߫ ߕߋߟߋߝߐߣߌ ߞߊ߲ ߞߊ߬ "ߊ߬ ߟߊ߫" ߘߌߜߌ TV ߞߊ߲ ߣߌ߫ ߕߋߟߋߞߏߡߊ߲ߘߌ ߦߋ߫. ߏ߬ ߞߐߝߍ߬ ߝߍ߲ ߓߍ߯ ߘߏߜߏߟߋ߲ ߘߏ߲߬߸ ߊ߬ ߓߍ߫ ߕߏ߫ ߊߟߎ߫ ߟߊ߫ ߛߏ Wi-Fi ߞߊ߲. ߊߟߎ߫ ߟߊ߫ ߗߏߜߏߦߊ ߖߊ߬ߕߋ߬ߟߌ߫ TV ߞߊ߲ ߘߊߕߎߜߎ߲ߠߍ߲ ߘߏ߲߬ ߊ߬ ߘߊߡߌ߬ߣߊ߬ ߣߊ߬; ߣߌ߫ ߊߟߎ߫ ߡߊ߬ ߊ߬ ߘߊߦߟߍ߬߸ TV ߓߍ߫ ߛߊߟߌ ߥߊ߯ߕߌ߫ ߟߎ߬ ߘߐߙߐ߲߫ ߦߌ߬ߘߊ߬. ߛߎ߲ߞߊߙߏ ߞߐ߬ߣߐ ߛߎ߲ߘߊߓߐ ߣߌ߫ ߛߎߝߎߙߍ ߥߊ߯ߕߌ߫ ߖߊ߬ߕߋ߬ߓߐ ߟߎ߬߸ ߊߣߌ ߛߌ߬ߣߌ߲߬ߟߏ߲ ߣߊ߬ ߛߌ߬ߣߌ߲߬ߟߏ߲ ߞߊߙߑߕߌ ߝߣߊ߫ ߓߍ߫ ߓߐ߫ ߢߍ߫ ߓߊ߯ ߞߊ߲.',
         ctaEtiketi: 'ߒ ߟߊ߫ ߡߌߣߍ߲ ߟߎ߬ ߘߊߦߟߍ߬',
         detaylar: [
-            'ߛߊߟߌ ߢߍߥߟߊ',
+            'ߛߊߟߌ ߢߍߥߟߊ, ߛߎ߲ߞߊߙߏ ߕߎߡߊ ߥߟߊ߬ߘߊ, ߝߟߍߟߌ ߢߍ߫, ߞߌߓߌߟߊ',
             'ߛߌߙߌߟߌ ߡߌ߲߬ ߟߊߛߍߙߍߦߊߙߊ ߕߋߟߋߝߐߣߌ ߣߌ߫ TV ߝߌ߬ߟߊ ߓߍ߯ ߞߊ߲',
             'ߊ߬ ߘߏߜߏߟߋ߲߸ ߊߟߎ߫ ߟߊ߫ ߛߏ ߖߍ߲ߛߍ߲߫ ߘߐߙߐ߲߫ ߞߊ߲',
             'ߤߊߞߌߟߌߖߌߜߌ߲ ߛߓߍ߫ ߡߊߞߎ߲߬ TV ߞߊ߲ ߣߌ߫ ߥߊ߯ߕߌ߫ ߓߍ߫ ߘߐߜߐߦߊ',

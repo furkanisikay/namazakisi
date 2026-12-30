@@ -55,7 +55,6 @@ abstract class SaatEtiketiKomplikasyonu : GuvenliKomplikasyonServisi() {
     override fun varsayilan(tur: ComplicationType): ComplicationData? {
         val aciklama = duz(getString(R.string.komplikasyon_bekleniyor_aciklama))
         val ikon = KomplikasyonOrtak.monokrom(this, R.drawable.ic_vakit)
-        val dokunus = KomplikasyonOrtak.uygulamayiAc(this)
         return when (tur) {
             ComplicationType.SHORT_TEXT ->
                 ShortTextComplicationData.Builder(duz("—"), aciklama)
@@ -71,7 +70,6 @@ abstract class SaatEtiketiKomplikasyonu : GuvenliKomplikasyonServisi() {
         val e = etiket(a, dil)
         val aciklama = duz(e.aciklama)
         val ikon = KomplikasyonOrtak.monokrom(this, KomplikasyonOrtak.vakitIkonu(ikonVakti(a)))
-        val dokunus = KomplikasyonOrtak.uygulamayiAc(this)
         return when (tur) {
             ComplicationType.SHORT_TEXT ->
                 ShortTextComplicationData.Builder(duz(e.kisaMetin), aciklama)
