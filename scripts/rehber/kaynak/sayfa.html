@@ -73,7 +73,7 @@ section:has(>.yap) .okuma,.niyet,.ikili{margin-top:8px!important}
 
 /* film şeridi: resimler iğnenin altından geçer */
 .yer2{position:relative;height:var(--film);margin:0 calc(0px - var(--yan))}
-#serit{position:absolute;inset:0;overflow:clip;touch-action:pan-y;cursor:grab;-webkit-mask:linear-gradient(90deg,#0000,#000 7%,#000 93%,#0000);mask:linear-gradient(90deg,#0000,#000 7%,#000 93%,#0000)}#serit:active{cursor:grabbing}
+#serit{position:absolute;inset:0;overflow:clip;touch-action:pan-y;cursor:grab;}#serit::before,#serit::after{content:"";position:absolute;z-index:1;inset:0 auto 0 0;width:7%;background:linear-gradient(90deg,var(--zemin),#0000);pointer-events:none}#serit::after{inset:0 0 0 auto;transform:scaleX(-1)}#serit:active{cursor:grabbing}
 #film{position:absolute;top:0;inset-inline-start:0;display:flex;width:max-content;will-change:transform}#film div{display:flex;gap:4px}#film section+section{margin-inline-start:10px}
 .kare{flex:none;width:var(--kare);height:var(--film)}.res{display:block;width:var(--res);height:var(--res);margin:2px auto 0;border-radius:13px;background-color:var(--cinid);background-size:1700% 100%;transition:opacity .2s}.kare:not(.secili) .res{opacity:.78}
 .ad{height:29px;overflow:hidden;padding:0 2px;display:grid;grid-template-columns:minmax(0,1fr);align-items:safe center;font-size:12.5px;line-height:1.15;text-align:center;text-wrap:balance;color:var(--soluk)}.secili .ad{color:var(--yazi)}:is(.secili,.olcum) .ad{font-weight:600}
@@ -133,7 +133,7 @@ summary{display:flex;min-height:52px;align-items:center;justify-content:space-be
 :root{--yan:16px;--dip:62px}
 dialog{width:100%;max-width:none;margin:auto 0 0;border-radius:22px 22px 0 0;max-height:88vh;--ic:18px;padding-bottom:24px}
 /* panel sahnenin altına yumuşakça biner */
-#panel{position:relative;z-index:1;height:clamp(306px,54vh,max(430px,42vh));margin-top:-56px;padding-top:42px;background:linear-gradient(transparent,var(--cam) 34px,var(--zemin) 56px);pointer-events:none}#panel>*{pointer-events:auto}body:has(#halka) #panel{height:clamp(330px,53vh,450px)}
+#panel{position:relative;z-index:1;height:clamp(306px,54vh,max(430px,42vh));margin-top:-56px;padding-top:42px;background:linear-gradient(transparent,var(--zemin) 46px);pointer-events:none}#panel>*{pointer-events:auto}body:has(#halka) #panel{height:clamp(330px,53vh,450px)}
 .sorar #panel{height:auto;max-height:calc(100% - 190px)}.sorar #panel>#oku{flex:0 1 auto}.sorar:has([data-yetis]) #panel{max-height:calc(100% - 130px)}.sorar:has([data-yetis]) .yer2{display:none}
 .buyuk #panel{height:calc(100% - 210px)}.buyuk .yer2{display:none}}
 @media(min-width:860px),(min-width:600px) and (max-height:500px){

@@ -27,7 +27,7 @@ appId: com.furkanisikay.namazakisi
       notVisible: "(Farz|Fard)"
     commands:
       - tapOn:
-          text: "(Sabah|Öğle|İkindi|Akşam|Yatsı|Cuma|Fajr|Dhuhr|Asr|Maghrib|Isha|Jumu.*)"
+          text: "(Sabah|Öğle|İkindi|Akşam|Yatsı|Cuma|Fajr|Dhuhr|Asr|Maghrib|Isha|Jumu.*)( .*)?"
           retryTapIfNoChange: false
       - waitForAnimationToEnd:
           timeout: 20000
@@ -100,7 +100,7 @@ appId: com.furkanisikay.namazakisi
     timeout: 20000
 - takeScreenshot: ozk/93-rehber-kadin
 # namaz listesi: açan düğmenin adı seçili namazdır (sıradaki vakit)
-- tapOn: "(Sabah|Öğle|İkindi|Akşam|Yatsı|Cuma|Fajr|Dhuhr|Asr|Maghrib|Isha|Jumu.*)"
+- tapOn: "(Sabah|Öğle|İkindi|Akşam|Yatsı|Cuma|Fajr|Dhuhr|Asr|Maghrib|Isha|Jumu.*)( .*)?"
 - extendedWaitUntil:
     visible: "(Merak edilenler|Good to know)"
     timeout: 60000
@@ -125,7 +125,7 @@ appId: com.furkanisikay.namazakisi
 - takeScreenshot: ozk/94c-rehber-imamla
 # sahne kalabalıkken liste yeniden açılır ve bir süre açık kalır
 - tapOn:
-    text: "(Sabah|Öğle|İkindi|Akşam|Yatsı|Cuma|Fajr|Dhuhr|Asr|Maghrib|Isha|Jumu.*)"
+    text: "(Sabah|Öğle|İkindi|Akşam|Yatsı|Cuma|Fajr|Dhuhr|Asr|Maghrib|Isha|Jumu.*)( .*)?"
     retryTapIfNoChange: false
 - extendedWaitUntil:
     visible: "(Merak edilenler|Good to know)"
