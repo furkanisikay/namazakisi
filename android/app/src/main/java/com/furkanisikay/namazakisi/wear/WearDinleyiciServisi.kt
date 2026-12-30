@@ -18,6 +18,7 @@ import com.google.android.gms.wearable.WearableListenerService
  * Saat `/namazakisi/kildim/<tarih>_<vakit>` DataItem'ı yazar; burada:
  * 1. öğe doğrulanıp KALICI kuyruğa alınır ([KildimKuyrugu], kaynak `wear` — widget,
  *    hızlı ayarlar ve kısayolla ORTAK kuyruk, issue #275/#276) ve DataItem silinir,
+ *    `geri` işaretliyse işaret kaldırılır (saatteki "Geri al"),
  * 2. widget "işaretleniyor" çizilir, JS uyandırılır ([KildimKuyrugu.jsUyandir]:
  *    ön plandaysa olay, değilse headless görev).
  *
@@ -54,13 +55,18 @@ class WearDinleyiciServisi : WearableListenerService() {
             if (!yol.startsWith(KILDIM_YOLU_ONEKI)) continue
             try {
                 val harita = DataMapItem.fromDataItem(oge).dataMap
-                if (KildimKuyrugu.ekle(
-                        this,
-                        harita.getString("tarih"),
-                        harita.getString("vakit"),
-                        KildimKuyruguKurallari.KAYNAK_WEAR,
-                    )
-                ) {
+                val tarih = harita.getString("tarih")
+                val vakit = harita.getString("vakit")
+                val simdi = System.currentTimeMillis()
+                // Basış anı saatten gelir: bağlantı geç kurulsa da işaretin anı ve sırası doğru kalır.
+                val ms = harita.getLong("zamanMs", simdi).takeIf { it in 1..simdi } ?: simdi
+                val kaynak = KildimKuyruguKurallari.KAYNAK_WEAR
+                val eklendi = if (harita.getBoolean("geri", false)) {
+                    KildimKuyrugu.geriEkle(this, tarih, vakit, kaynak, ms)
+                } else {
+                    KildimKuyrugu.ekle(this, tarih, vakit, kaynak, ms)
+                }
+                if (eklendi) {
                     yeniOge = true
                 } else {
                     Log.w(TAG, "Gecersiz kildim istegi atlandi: $yol")

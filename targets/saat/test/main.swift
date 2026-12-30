@@ -188,7 +188,10 @@ do {
 
 do {
     let ileti = SaatIletisi.kildimIletisi(tarih: "2026-10-12", vakit: "ikindi", ms: ikindi12)
-    esitMi(SaatIletisi.kildimCoz(ileti), SaatIletisi.Kildim(tarih: "2026-10-12", vakit: "ikindi"), "kildim gidis-donus")
+    esitMi(SaatIletisi.kildimCoz(ileti), SaatIletisi.Kildim(tarih: "2026-10-12", vakit: "ikindi", ms: ikindi12), "kildim gidis-donus")
+    let geri = SaatIletisi.kildimIletisi(tarih: "2026-10-12", vakit: "ikindi", ms: ikindi12, geri: true)
+    esitMi(SaatIletisi.kildimCoz(geri), SaatIletisi.Kildim(tarih: "2026-10-12", vakit: "ikindi", ms: ikindi12, geri: true), "geri al gidis-donus")
+    esitMi(geri["tur"] as? String == "kildim", false, "eski telefon geri almayi Kildim sanmaz")
     esitMi(SaatIletisi.kildimCoz(SaatIletisi.kildimIletisi(tarih: "2026-10-12", vakit: "sabah", ms: 0)), nil, "sabah reddedilir (kayit kodu imsak)")
     esitMi(SaatIletisi.kildimCoz(SaatIletisi.kildimIletisi(tarih: "2026-10-12", vakit: "gunes", ms: 0)), nil, "gunes reddedilir")
     esitMi(SaatIletisi.kildimCoz(SaatIletisi.kildimIletisi(tarih: "12.10.2026", vakit: "ogle", ms: 0)), nil, "bozuk tarih reddedilir")

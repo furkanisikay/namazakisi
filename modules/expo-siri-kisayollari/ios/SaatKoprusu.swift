@@ -88,11 +88,14 @@ public final class SaatKoprusu: NSObject, WCSessionDelegate, @unchecked Sendable
             return
         }
         guard let kildim = SaatIletisi.kildimCoz(ileti) else { return }
+        // Basis ani saatten gelir: ileti gec ulassa da isaretin ani ve sirasi dogru kalir.
+        let simdi = SiriDeposu.simdiMs()
         SiriDeposu.varsayilan.kildimEkle(
             tarih: kildim.tarih,
             vakit: kildim.vakit,
             kaynak: SaatIletisi.kaynak,
-            simdiMs: SiriDeposu.simdiMs()
+            simdiMs: min(kildim.ms ?? simdi, simdi),
+            geri: kildim.geri
         )
     }
 
