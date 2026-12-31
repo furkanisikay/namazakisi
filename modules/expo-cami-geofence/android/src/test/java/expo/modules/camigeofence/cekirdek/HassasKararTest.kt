@@ -56,6 +56,15 @@ class HassasKararTest {
     }
 
     @Test
+    fun ayniKattakiYerdeVakitBasinaBirKezSorar() {
+        val ayniKat = ogrenmis.copy(katFarki = null)
+        assertEquals(HassasEylem.SOR, karar(hPa = ofisHPa, bilgi = ayniKat))
+        assertEquals(HassasEylem.BEKLE, karar(hPa = ofisHPa, bilgi = ayniKat, soruldu = true))
+        assertEquals("oda uymuyor", HassasEylem.BEKLE, karar(hPa = ofisHPa, bilgi = ayniKat, benzerlik = 0.70))
+        assertEquals(HassasEylem.BEKLE, karar(hPa = ofisHPa, bilgi = ayniKat, wifi = false))
+    }
+
+    @Test
     fun ayniKattaBaskaOdaVeTersYonAcmaz() {
         assertEquals(HassasEylem.BEKLE, karar(benzerlik = 0.40))
         // Yukarı çıktı: kat tutmuyor, wifi çok benziyorsa en fazla sorulur.
@@ -134,7 +143,9 @@ class HassasKararTest {
         assertFalse("bir kat daha inmek (abdesthane) çıkış değil", HassasKarar.ciktiMi(simdi, giris, 1011.1, icerde, 0.74, emptyList()))
         assertTrue(HassasKarar.ciktiMi(simdi, giris, null, emptyList(), null, listOf(0.9, 0.3, 0.2)))
         assertFalse(HassasKarar.ciktiMi(simdi, giris, null, emptyList(), null, listOf(0.3, 0.8)))
-        assertFalse(HassasKarar.ciktiMi(simdi, giris, mescitHPa, icerde, 0.74, listOf(0.1, 0.1)))
+        assertTrue("ara katta duran da çıkmıştır", HassasKarar.ciktiMi(simdi, giris, mescitHPa - 0.37, icerde, 1.2, emptyList()))
+        assertTrue("aynı kattaki odasına döndü", HassasKarar.ciktiMi(simdi, giris, mescitHPa, icerde, 0.74, listOf(0.1, 0.1)))
+        assertFalse(HassasKarar.ciktiMi(simdi, giris, mescitHPa, icerde, 0.74, listOf(0.9, 0.1)))
     }
 
     @Test

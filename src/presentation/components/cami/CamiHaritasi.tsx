@@ -131,6 +131,8 @@ export const CamiHaritasi: React.FC<Props> = ({ c, ilkYerId }) => {
     const { height: pencereBoyu } = useWindowDimensions();
     /** Yer eklenirken seçilen hassas algılama (kayıt henüz yok). */
     const [eklemeHassas, setEklemeHassas] = useState<HassasSecimi | undefined>(undefined);
+    /** Yazılmayı bekleyen seçim: art arda dokunuşlar kayıttaki eski seçimin üstüne kurulmasın. */
+    const [bekleyenHassas, setBekleyenHassas] = useState<{ id: string; secim: HassasSecimi | undefined } | null>(null);
     const [bina, setBina] = useState(false);
     const [oynat, setOynat] = useState(0);
     const [riza, setRiza] = useState(false);
@@ -228,7 +230,8 @@ export const CamiHaritasi: React.FC<Props> = ({ c, ilkYerId }) => {
     const katmanlar = useMemo(() => haritaKatmanlariOlustur(yerler, ekleme ? null : seciliId), [yerler, seciliId, ekleme]);
     const secili = ekleme ? undefined : yerler.find((y) => y.id === seciliId);
 
-    const seciliHassas = secili?.tur === 'kendi' && c.hassas ? c.ayarlar.yerler[secili.id]?.hassas : undefined;
+    const seciliHassas =
+        secili?.tur !== 'kendi' || !c.hassas ? undefined : bekleyenHassas?.id === secili.id ? bekleyenHassas.secim : c.ayarlar.yerler[secili.id]?.hassas;
     const hassas = ekleme ? eklemeHassas : seciliHassas;
     const binaAcik = bina && !!hassas;
 
@@ -265,7 +268,11 @@ export const CamiHaritasi: React.FC<Props> = ({ c, ilkYerId }) => {
                 setEklemeHassas(yeni);
                 if (yeni) donusZamanlayici.current = setTimeout(() => setBina(false), BINA_DONUS_MS);
             } else if (secili) {
-                c.yerGuncelle(secili.id, { hassas: yeni }).catch(() => undefined);
+                const bekleyen = { id: secili.id, secim: yeni };
+                setBekleyenHassas(bekleyen);
+                c.yerGuncelle(secili.id, { hassas: yeni })
+                    .catch(() => undefined)
+                    .finally(() => setBekleyenHassas((b) => (b === bekleyen ? null : b)));
             }
         },
         [c, ekleme, hassas, secili, donusuDurdur]

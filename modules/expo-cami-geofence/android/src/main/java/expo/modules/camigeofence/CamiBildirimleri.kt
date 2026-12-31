@@ -187,10 +187,11 @@ object CamiBildirimleri {
     }
 
     /** Hassas yer henüz tanıtılmadı: içindeyken tek dokunuş odayı öğretir. */
-    fun hassasTanit(ctx: Context, yer: IzlenenYer) {
+    fun hassasTanit(ctx: Context, yer: IzlenenYer, sureMs: Long) {
         val m = ctx.dildeBaglam()
         val baslik = yer.ad.ifBlank { m.getString(R.string.camigeofence_varsayilan_ad) }
         hassasGonder(ctx, baslik, m.getString(R.string.camigeofence_tanit_govde)) {
+            it.setTimeoutAfter(sureMs)
             it.addAction(0, m.getString(R.string.camigeofence_eylem_icindeyim), eylem(ctx, CamiEylemAlicisi.HASSAS_TANIT, 7417, mapOf(CamiEylemAlicisi.EK_YER to yer.id, CamiEylemAlicisi.EK_AD to yer.ad)))
         }
     }

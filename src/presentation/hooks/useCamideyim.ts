@@ -155,7 +155,11 @@ export function useCamideyim(): CamideyimDurumu {
 
     const yerGuncelle = useCallback(
         async (id: string, d: Partial<YerKaydi>) => {
-            await yaz((a) => hassasIcinIzle({ ...a, yerler: yerDurumunuAyarla(a.yerler, id, d) }, d.hassas));
+            await yaz((a) => {
+                const yeni = { ...a, yerler: yerDurumunuAyarla(a.yerler, id, d) };
+                // Silinen yerin geri alınması izlemeyi açmaz: kişi onu ayrıca kapatmış olabilir.
+                return a.yerler[id] ? hassasIcinIzle(yeni, d.hassas) : yeni;
+            });
         },
         [yaz]
     );

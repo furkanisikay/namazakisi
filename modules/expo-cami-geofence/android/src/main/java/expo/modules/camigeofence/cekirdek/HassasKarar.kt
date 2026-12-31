@@ -112,8 +112,10 @@ object HassasKarar {
 
     fun karar(g: HassasGirdi): HassasSonuc {
         val fark = katDegisimi(g.simdiMs, g.hPa, g.halka)
-        // Az önce de ölçüldü ve basınç aynı: kişi kat değiştirmedi, yani yeni gelmedi.
-        if (g.hPa != null && fark == null && g.halka.any { g.simdiMs - it.zamanMs in 1..KAT_BAKIS_MS }) return HassasSonuc(HassasEylem.BEKLE)
+        // Az önce de ölçüldü ve basınç aynı: kişi kat değiştirmedi, yani yeni gelmedi. Kat farkı hiç
+        // görülmemiş yer aynı katta olabilir: orada vakit başına bir kez odaya bakılır.
+        val ayniKatOlabilir = g.wifiAcik && g.bilgi.izler.isNotEmpty() && g.bilgi.katFarki == null && !g.sorulduMu
+        if (g.hPa != null && fark == null && !ayniKatOlabilir && g.halka.any { g.simdiMs - it.zamanMs in 1..KAT_BAKIS_MS }) return HassasSonuc(HassasEylem.BEKLE)
         val kat = fark != null && yonUyuyor(fark, g.bilgi.katFarki)
         fun sor() = if (g.sorulduMu) HassasSonuc(HassasEylem.BEKLE) else HassasSonuc(HassasEylem.SOR, fark)
 
@@ -136,19 +138,19 @@ object HassasKarar {
         adayHPa == null || simdikiHPa == null || abs(simdikiHPa - adayHPa) <= YERLESME_HPA
 
     /**
-     * Mescitteyken: çıktı mı? Basınç varsa girişin tersi yönde kat değişimi, yoksa art arda iki
-     * taze taramanın uzak çıkması. [girisMs]'den önceki basınçlar girişin kendisidir; yalnız
+     * Mescitteyken: çıktı mı? Girişin tersi yönde kat değişimi (ara katta duran da çıkmıştır) ya da
+     * art arda iki taze taramanın uzak çıkması (aynı kattaki odasına dönen). [girisMs]'den önceki basınçlar girişin kendisidir; yalnız
      * yerleştikten sonrakiler ([GIRIS_PAYI_MS]) sayılır.
      */
     fun ciktiMi(simdiMs: Long, girisMs: Long, hPa: Double?, halka: List<BasincOrnegi>, katFarki: Double?, benzerlikler: List<Double>): Boolean {
         val fark = katDegisimi(simdiMs, hPa, halka.filter { it.zamanMs >= girisMs - GIRIS_PAYI_MS })
-        if (fark != null) return katFarki == null || yonUyuyor(-fark, katFarki)
-        return hPa == null && benzerlikler.size >= 2 && benzerlikler.takeLast(2).all { it < UZAK_ESIK }
+        if (fark != null && (katFarki == null || fark > 0 != katFarki > 0)) return true
+        return benzerlikler.size >= 2 && benzerlikler.takeLast(2).all { it < UZAK_ESIK }
     }
 
     /**
      * Kapı pencerelerinden yoklama pencereleri: kişi vaktin sonunda da kılabilir, bu yüzden
-     * sonraki vaktin kapısına dek (en çok [PENCERE_AZAMI_MS]) uzar. İmsakta gün doğumunda biter.
+     * sonraki vaktin kapısına dek (en çok [PENCERE_AZAMI_MS]) uzar. İmsakta kapıyla biter (gün doğumuna taşmasın).
      */
     fun pencereler(kapilar: List<KapiPenceresi>): List<HassasPencere> {
         val sirali = kapilar.sortedBy { it.bas }

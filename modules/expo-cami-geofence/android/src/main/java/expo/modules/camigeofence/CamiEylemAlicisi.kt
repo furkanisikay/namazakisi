@@ -65,8 +65,8 @@ class CamiEylemAlicisi : BroadcastReceiver() {
                     val ad = intent.getStringExtra(EK_AD).orEmpty()
                     CamiBildirimleri.kapat(ctx, CamiBildirimleri.ID_HASSAS)
                     val sonuc = goAsync()
-                    HassasIzleyici.tanit(ctx, yerId) {
-                        CamiBildirimleri.hassasSonuc(ctx, ad, it)
+                    HassasIzleyici.tanit(ctx, yerId, bildirimden = true) {
+                        if (it == "tamam" || it == "wifiYok") CamiBildirimleri.hassasSonuc(ctx, ad, it)
                         CamiOlaylari.yay("hassas")
                         try { sonuc.finish() } catch (_: Exception) { /* yok */ }
                     }

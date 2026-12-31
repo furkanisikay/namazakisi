@@ -111,6 +111,8 @@ object HassasIzleyici {
     }
 
     fun cevredenCikti(ctx: Context, idler: List<String>) {
+        // "Şu an içindeyim" uzakta basılırsa başka bir yer mescit diye öğrenilirdi.
+        if (HassasDepo.icerideler(ctx).any { it in idler }) CamiBildirimleri.kapat(ctx, CamiBildirimleri.ID_HASSAS)
         HassasDepo.iceriYaz(ctx, idler, false)
         kur(ctx)
     }
@@ -122,17 +124,22 @@ object HassasIzleyici {
         HassasDepo.buda(ctx, idler)
         // İzleme kapalıysa çıkış olayı gelmez: "çevrede" bilgisi de geçersizdir.
         HassasDepo.iceriYaz(ctx, HassasDepo.icerideler(ctx).filter { !ayarlar.aktif || it !in idler }, false)
+        // Silinen yerin çıkış olayı gelmez: açık kalan mod üst süreyi beklemesin.
+        CamiDepo.camide(ctx)?.let { if (it.yerId.startsWith("kendi:") && it.yerId !in ayarlar.yerler) CamiDurumu.bitir(ctx, "kapatildi") }
         kur(ctx)
     }
 
     /** Alarm geldi. [bitti] tam bir kez çağrılır. */
     fun yokla(ctx: Context, bitti: () -> Unit) = isci.execute {
         try {
+            // Ölçüm yayın penceresini aşıp süreç durdurulursa zincir kopmasın; sonda gerçek zamanı yazılır.
+            PlanliAlarm.kur(ctx, System.currentTimeMillis() + HassasKarar.YOKLAMA_SIK_MS, niyet(ctx))
             val camide = CamiDepo.camide(ctx)
             if (camide != null) cikisYokla(ctx, camide) else girisYokla(ctx)
         } catch (e: Exception) {
             Log.e(ETIKET, "Yoklama yapilamadi: ${e.message}")
         } finally {
+            HassasDepo.siradaYaz(ctx, 0)
             kur(ctx)
             bitti()
         }
@@ -143,15 +150,17 @@ object HassasIzleyici {
         val simdi = System.currentTimeMillis()
         val p = HassasKarar.simdikiPencere(simdi, HassasKarar.pencereler(CamiDepo.pencereler(ctx)))
         val basincVar = HassasOlcer.basincVarMi(ctx)
-        val acik = if (p == null || CamiDepo.soru(ctx) != null) emptyList() else yerler(ctx, ayarlar).filter { acikMi(ctx, it, p, ayarlar, basincVar) }
+        val hepsi = if (p == null || CamiDepo.soru(ctx) != null) emptyList() else yerler(ctx, ayarlar).filter { acikMi(ctx, it, p, ayarlar, basincVar) }
         val aday = HassasDepo.aday(ctx)
         HassasDepo.adayYaz(ctx, null)
-        if (p == null || acik.isEmpty()) return
+        if (p == null || hepsi.isEmpty()) return
+        // Hatırlatma yalnız kişi gerçekten oradayken: kaçan bir çıkış olayı evde hatırlatmasın.
+        val acik = hepsi.filter { it.bilgi.tanitildi || simdi < p.girisMs || cevredeMi(ctx, it.yer) }
 
         acik.filter { !it.bilgi.tanitildi && simdi >= p.girisMs }.forEach { y ->
             HassasDepo.bilgiYaz(ctx, y.yer.id, y.bilgi.copy(sorulanTur = tur(ctx, p, y.yer.id)))
             CamiGunluk.ekle(ctx, "hassasHatirlatildi", mapOf("yer" to y.yer.ad))
-            CamiBildirimleri.hassasTanit(ctx, y.yer)
+            CamiBildirimleri.hassasTanit(ctx, y.yer, p.son - simdi)
         }
         val adaylar = acik.filter { it.bilgi.tanitildi }
         if (adaylar.isEmpty()) return
@@ -162,7 +171,7 @@ object HassasIzleyici {
 
         val dogrulanan = aday?.let { a -> adaylar.firstOrNull { it.yer.id == a.yerId } }
         if (aday != null && dogrulanan != null && HassasKarar.yerlestiMi(aday.hPa, hPa)) {
-            if (cevredeMi(ctx, dogrulanan.yer)) giris(ctx, dogrulanan, aday, p) else cevredenCikti(ctx, listOf(dogrulanan.yer.id))
+            if (cevredeMi(ctx, dogrulanan.yer) && gecerliMi(ctx, dogrulanan)) giris(ctx, dogrulanan, aday, p)
             return
         }
 
@@ -181,10 +190,8 @@ object HassasIzleyici {
             if (s.eylem == HassasEylem.TARA) {
                 // Arka planda kendi taramamız yarım saatte birdir. Konum isteği sistemin taramasını
                 // tetikler ve sonucu bize de açar; hak yalnız o da boş dönerse harcanır.
-                if (!cevredeMi(ctx, y.yer)) {
-                    cevredenCikti(ctx, listOf(y.yer.id))
-                    continue
-                }
+                // Tek sapmış konum günün algılamasını bitirmesin: yalnız bu yoklama atlanır.
+                if (!cevredeMi(ctx, y.yer)) continue
                 tarama = HassasOlcer.aglar(ctx) ?: HassasOlcer.tara(ctx)
                 tarandi = true
                 s = karar()
@@ -213,17 +220,21 @@ object HassasIzleyici {
         val halka = HassasDepo.halka(ctx)
         if (hPa != null) HassasDepo.halkayaEkle(ctx, BasincOrnegi(simdi, hPa))
         var l = HassasDepo.benzerlikler(ctx)
-        if (hPa == null && secim.wifi && b.izler.isNotEmpty()) {
+        if (secim.wifi && b.izler.isNotEmpty()) {
             (HassasOlcer.aglar(ctx) ?: HassasOlcer.tara(ctx))?.let { l = (l + HassasKarar.enIyiBenzerlik(b.izler, it)).takeLast(2) }
             HassasDepo.benzerlikleriYaz(ctx, l)
         }
         if (HassasKarar.ciktiMi(simdi, camide.girisMs, hPa, halka, b.katFarki, l)) CamiDurumu.bitir(ctx, "cikis")
     }
 
-    /** Kişi yerin çevresinde mi (konum + doğruluğu)? Konum alınamazsa geofence'e güvenilir. */
+    /** Ölçüm sürerken yer silinmiş, kapatılmış ya da unutulmuş olabilir. */
+    private fun gecerliMi(ctx: Context, y: Yer): Boolean =
+        CamiDepo.ayarlar(ctx).let { it.aktif && hassasMi(it, y.yer.id) } && HassasDepo.bilgi(ctx, y.yer.id).tanitildiMs == y.bilgi.tanitildiMs
+
+    /** Kişi yerin çevresinde mi (konum + doğruluğu)? Konum alınamazsa, kaydı ayaktaysa geofence'e güvenilir. */
     private fun cevredeMi(ctx: Context, yer: IzlenenYer): Boolean {
         val kilit = CountDownLatch(1)
-        var icinde = true
+        var icinde = CamiKonumOlcer.izinVarMi(ctx) && CamiDepo.kayitBasarili(ctx)
         CamiKonumOlcer.olc(ctx, OlcumAmaci.CEVRE) { k ->
             if (k != null) {
                 val pay = if (k.hasAccuracy()) k.accuracy.toDouble() else 0.0
@@ -235,23 +246,30 @@ object HassasIzleyici {
         return icinde
     }
 
-    /** Mescitteki tek dokunuş: odayı öğrenir. [bitti] "tamam" | "wifiYok" | "hata". */
-    fun tanit(ctx: Context, yerId: String, bitti: (String) -> Unit) = isci.execute {
-        val sonuc = try { tanitSimdi(ctx, yerId) } catch (e: Exception) {
+    /** Mescitteki tek dokunuş: odayı öğrenir. [bitti] "tamam" | "wifiYok" | "uzak" (yalnız [bildirimden]) | "hata". */
+    fun tanit(ctx: Context, yerId: String, bildirimden: Boolean = false, bitti: (String) -> Unit) = isci.execute {
+        val sonuc = try { tanitSimdi(ctx, yerId, bildirimden) } catch (e: Exception) {
             Log.e(ETIKET, "Yer tanitilamadi: ${e.message}")
             "hata"
         }
         bitti(sonuc)
     }
 
-    private fun tanitSimdi(ctx: Context, yerId: String): String {
+    private fun tanitSimdi(ctx: Context, yerId: String, bildirimden: Boolean): String {
         val ayarlar = CamiDepo.ayarlar(ctx)
         if (!hassasMi(ayarlar, yerId)) return "hata"
         val secim = ayarlar.yerler.getValue(yerId).hassas!!
         val y = yer(ayarlar, yerId) ?: return "hata"
+        // Ekrandaki düğme uzakta zaten çizilmez; bildirim ise saatler sonra basılabilir.
+        if (bildirimden && !cevredeMi(ctx, y)) {
+            CamiBildirimleri.hassasTanit(ctx, y, CamiSabitleri.SORU_AZAMI_DK * CamiSabitleri.DAKIKA_MS)
+            return "uzak"
+        }
         val iz = if (secim.wifi) HassasOlcer.tara(ctx) ?: HassasOlcer.aglar(ctx) ?: return "wifiYok" else null
         val simdi = System.currentTimeMillis()
         if (secim.kat) HassasOlcer.basinc(ctx)?.let { HassasDepo.halkayaEkle(ctx, BasincOrnegi(simdi, it)) }
+        // Ölçüm sürerken yer silindiyse iz yazılmaz.
+        if (!hassasMi(CamiDepo.ayarlar(ctx), yerId)) return "hata"
         val p = HassasKarar.simdikiPencere(simdi, HassasKarar.pencereler(CamiDepo.pencereler(ctx)))
         HassasDepo.bilgiYaz(ctx, yerId, HassasBilgi(simdi, listOfNotNull(iz), sorulanTur = p?.let { tur(ctx, it, yerId) }))
         HassasDepo.iceriYaz(ctx, listOf(yerId), true)
