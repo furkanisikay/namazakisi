@@ -5,6 +5,12 @@ Bu dosyada projenin tüm önemli değişiklikleri belgelenmiştir.
 Format [Keep a Changelog](https://keepachangelog.com/tr/1.0.0/) standardına dayanmaktadır.
 [Semantik Sürümleme](https://semver.org/lang/tr/) kullanılmaktadır.
 
+## [0.99.2] - 2026-12-31
+
+### Düzeltildi
+- [seri] seri, rozet ve kutlama ekranlarındaki görünen bozukluklar (#483)
+- [rehber] rükûda eller dizi kavrar, kıyamda sağ el solun üstüne oturur (#486) [skip ci]
+
 ## [0.99.1] - 2026-12-31
 
 ### Düzeltildi

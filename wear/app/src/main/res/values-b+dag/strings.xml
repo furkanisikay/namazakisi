@@ -72,6 +72,7 @@
     <string name="namaz_modu_ac_aciklama">Yoomi ya Jiŋli soli yi tilifoŋ zuɣu</string>
     <string name="namaz_modu_kapatin">Kparimi ya Jiŋli soli</string>
     <string name="namaz_modu_acin">Yoomi ya Jiŋli soli</string>
+    <string name="birlikte_kilalim">Ti laɣim jiŋ jiŋli</string>
     <string name="namaz_modu_acik_bitis">Yooya, di naai %1$s</string>
     <!-- Kıble (ui/KibleEkrani). kible_sensor_yok kare hattı sözleşmesidir ("sensörü bulunmuyor"): Türkçesi değişmez. -->
     <string name="kible_olculuyor">Soli maa bɔri…</string>

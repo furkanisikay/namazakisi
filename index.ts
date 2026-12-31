@@ -99,6 +99,23 @@ if (Platform.OS === 'android') {
         .catch(() => undefined);
 }
 
+// Saatten televizyonda "Birlikte kılalım": ad `TvIstekServisi.kt` ile AYNI, cevap saatte gösterilir.
+if (Platform.OS === 'android') {
+    try {
+        AppRegistry.registerHeadlessTask('TvBirlikte', () => async (istek: { id: string; dk: number }) => {
+            try {
+                await baglamHazirBekle();
+                const { saattenBirlikte } = await import('./src/domain/services/TvSenkronServisi');
+                await saattenBirlikte(istek);
+            } catch {
+                // Cevap gitmezse native taraf süre dolunca "ulaşılamadı" der.
+            }
+        });
+    } catch {
+        // Kayıt başarısızsa saat "ulaşılamadı" gösterir.
+    }
+}
+
 // Camiden çıkış sorusundaki "Kıldım" (Camideyim #297) — headless görev. Ad
 // `CamiKildimGorevServisi.kt` ile AYNI. Kuyruk native'de kalıcıdır; açılış ve
 // 15 dk görevi de boşaltır (Wear deseni).

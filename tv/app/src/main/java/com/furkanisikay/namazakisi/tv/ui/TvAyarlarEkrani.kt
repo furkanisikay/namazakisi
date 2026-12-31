@@ -70,7 +70,7 @@ fun TvAyarlarEkrani(
     }
     val simdi = System.currentTimeMillis()
 
-    Box(Modifier.fillMaxSize().background(Renkler.arkaplan)) {
+    Box(Modifier.fillMaxSize()) {
         // 10-foot: iki dengeli sütun; sol eylemler, sağ bağlı telefonlar + ne gönderdikleri.
         // Dikey pay 32 dp (TV taşma güvenli alanı ~%5 = 27 dp); sağ sütun daha geniş: uzun dilde
         // (Amharca, Yoruba) başlık ve bilgi kartı satır kırdıkça kart ekranın altından kesiliyordu.
@@ -83,8 +83,8 @@ fun TvAyarlarEkrani(
                         // Tek sözcüklük başlık TEK satır, sığmazsa küçülür: dar sütunda sözcüğün
                         // ortasından kırılıyordu ("அமைப்புக / ள்", "ക്രമീകരണ / ങ്ങൾ").
                         BasicText(
-                            stringResource(R.string.ayarlar),
-                            style = TextStyle(fontSize = 48.sp, fontWeight = FontWeight.SemiBold),
+                            stringResource(R.string.ayar_telefonunuz),
+                            style = TextStyle(fontFamily = BuyukYazi, fontSize = 48.sp, fontWeight = FontWeight.SemiBold),
                             color = { Renkler.metin },
                             maxLines = 1,
                             autoSize = TextAutoSize.StepBased(minFontSize = 26.sp, maxFontSize = 48.sp, stepSize = 2.sp),
@@ -106,8 +106,8 @@ fun TvAyarlarEkrani(
                         Modifier.focusRequester(ilkOdak).fillMaxWidth(),
                         birincil = true,
                     )
-                    EslemeDugmesi(stringResource(R.string.ayar_konumu_kodla), onKodla, Modifier.fillMaxWidth())
-                    EslemeDugmesi(stringResource(R.string.ili_kendim_secin), onIlSec, Modifier.fillMaxWidth())
+                    EslemeDugmesi(stringResource(R.string.kodla_girin), onKodla, Modifier.fillMaxWidth())
+                    EslemeDugmesi(stringResource(R.string.sehir_secin), onIlSec, Modifier.fillMaxWidth())
                 }
             }
             Column(Modifier.weight(1.4f)) {
@@ -115,7 +115,7 @@ fun TvAyarlarEkrani(
                 // "…ტელეფ…" diye kesiliyordu (dalga 13).
                 BasicText(
                     stringResource(R.string.ayar_bagli_telefonlar),
-                    style = TextStyle(fontSize = 32.sp, fontWeight = FontWeight.SemiBold),
+                    style = TextStyle(fontFamily = BuyukYazi, fontSize = 32.sp, fontWeight = FontWeight.SemiBold),
                     color = { Renkler.metin },
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
@@ -132,7 +132,7 @@ fun TvAyarlarEkrani(
                         items(uyeler, key = { it.uye }) { u ->
                             // Ad TAM genişlikte (düğmenin yanında "Ahmet'i…" diye kesiliyordu); durum + "Kaldırın"
                             // ikinci satırda — kart alçak kalır, altındaki bilgi kartı sığar.
-                            Column(Modifier.fillMaxWidth().background(Renkler.kart, RoundedCornerShape(28.dp)).padding(horizontal = 28.dp, vertical = 20.dp)) {
+                            Column(Modifier.fillMaxWidth().background(Renkler.geceKart, RoundedCornerShape(28.dp)).padding(horizontal = 28.dp, vertical = 20.dp)) {
                                 Row(verticalAlignment = Alignment.CenterVertically) {
                                     Box(Modifier.size(56.dp).background(Renkler.birincil.copy(alpha = 0.16f), CircleShape), contentAlignment = Alignment.Center) {
                                         TelefonSimgesi(Renkler.birincil, Modifier.size(32.dp))
@@ -184,7 +184,7 @@ fun TvAyarlarEkrani(
 @Composable
 private fun GonderilenlerKarti() {
     Column(
-        Modifier.fillMaxWidth().border(1.dp, Renkler.sinir, RoundedCornerShape(28.dp)).padding(horizontal = 22.dp, vertical = 14.dp),
+        Modifier.fillMaxWidth().border(1.dp, Renkler.geceSinir, RoundedCornerShape(28.dp)).padding(horizontal = 22.dp, vertical = 14.dp),
         verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
         Text(stringResource(R.string.ayar_ne_gonderir), color = Renkler.metin, fontSize = 22.sp, fontWeight = FontWeight.SemiBold)
@@ -252,7 +252,7 @@ private fun KaldirOnayi(ad: String, onEvet: () -> Unit, onHayir: () -> Unit) {
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 Text(
                     stringResource(R.string.kaldir_soru, ad),
-                    color = Renkler.metin, fontSize = 40.sp, fontWeight = FontWeight.SemiBold, textAlign = TextAlign.Center,
+                    color = Renkler.metin, fontFamily = BuyukYazi, fontSize = 40.sp, fontWeight = FontWeight.SemiBold, textAlign = TextAlign.Center,
                 )
                 Spacer(Modifier.height(12.dp))
                 Text(

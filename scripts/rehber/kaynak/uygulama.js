@@ -233,7 +233,7 @@ function adimYaz(a, g) {
 const okuSigdir = () => { for (const d of hepsi('#oku :is([data-tesbihat],.yol small,.sonuc span,.kart>span:last-child,.neyle span)')) sikistir(d); };
 function grupYaz() { const g = H.g[H.a[H.no].g]; yazilan = H.a[H.no].g; $('ad').textContent = g.ad; $('oku').innerHTML = g.a.map(a => adimYaz(a, g)).join(''); $('oku').scrollTop = 0; H.vurgu = null; okuSigdir(); if (document.body.classList.contains('sorar')) filmOlc(); duzeyYeri(); }
 function yaz() {
-  if (H.hazir) gonder({ tur: 'yer', yer: { namaz: H.namaz, sira: H.sira, no: H.no, tur: H.tur, imam: S.imam, yetisme: S.yetisme } });
+  if (H.hazir) gonder({ tur: 'yer', durus: H.a[H.no].durus, yer: { namaz: H.namaz, sira: H.sira, no: H.no, tur: H.tur, imam: S.imam, yetisme: S.yetisme } });
   const a = H.a[H.no];
   if (a.g !== yazilan) { grupYaz(); isaretle(); if (!sakin && H.hazir) $('oku').animate([{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 240, easing: 'cubic-bezier(.2,.8,.2,1)' }); }
   $('yanildim').hidden = !H.b.rekat || H.namaz === 'cenaze' || a.durus === 'niyet';

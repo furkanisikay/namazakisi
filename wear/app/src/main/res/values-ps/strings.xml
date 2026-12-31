@@ -72,6 +72,7 @@
     <string name="namaz_modu_ac_aciklama">په موبایل کې د لمانځه حالت فعال کړئ</string>
     <string name="namaz_modu_kapatin">د لمانځه حالت بند کړئ</string>
     <string name="namaz_modu_acin">د لمانځه حالت فعال کړئ</string>
+    <string name="birlikte_kilalim">راځئ یوځای لمونځ وکړو</string>
     <string name="namaz_modu_acik_bitis">فعال، پای %1$s</string>
     <!-- Kıble (ui/KibleEkrani). kible_sensor_yok kare hattı sözleşmesidir ("sensörü bulunmuyor"): Türkçesi değişmez. -->
     <string name="kible_olculuyor">لوری موندل کېږي…</string>

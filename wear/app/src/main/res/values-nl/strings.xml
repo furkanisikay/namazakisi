@@ -72,6 +72,7 @@
     <string name="namaz_modu_ac_aciklama">De gebedsmodus op uw telefoon aanzetten</string>
     <string name="namaz_modu_kapatin">Gebedsmodus uitzetten</string>
     <string name="namaz_modu_acin">Gebedsmodus aanzetten</string>
+    <string name="birlikte_kilalim">Samen bidden</string>
     <string name="namaz_modu_acik_bitis">Aan, eindigt %1$s</string>
     <!-- Kıble (ui/KibleEkrani). kible_sensor_yok kare hattı sözleşmesidir ("sensörü bulunmuyor"): Türkçesi değişmez. -->
     <string name="kible_olculuyor">Richting wordt bepaald…</string>

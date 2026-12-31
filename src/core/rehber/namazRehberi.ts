@@ -43,6 +43,6 @@ export type RehberMesaji =
   | { tur: 'soyle'; no: number; metin: string; yavas: boolean; kulaklik?: boolean }
   | { tur: 'cal'; no: number; ses: string; kulaklik?: boolean }
   | { tur: 'hazirla'; ayetler: string[] }
-  | { tur: 'yer'; yer: RehberYeri }
+  | { tur: 'yer'; durus: string; yer: RehberYeri }
   | { tur: 'titre'; son: boolean }
   | { tur: 'oyna' | 'bilgi'; acik: boolean };

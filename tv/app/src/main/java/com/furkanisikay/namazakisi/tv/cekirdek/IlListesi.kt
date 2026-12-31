@@ -19,8 +19,7 @@ data class Il(
 /**
  * `assets/iller.json` çözücüsü. Dosya TEK KAYNAKTAN üretilir
  * (`scripts/tv/tv-verisi-uret.js` ← `TurkiyeKonumServisi.ts`); jest testi eşitliği kilitler.
- * TV'de konum donanımı yoktur → il elle seçilir. İlçe verisi repoda çevrimdışı YOK
- * (telefon ilçeleri turkiyeapi.dev'den çeker); pano il merkeziyle hesaplar.
+ * İlçeler ve dünya şehirleri [SehirArama]'dadır.
  */
 object IlListesi {
     fun coz(json: String): List<Il> {

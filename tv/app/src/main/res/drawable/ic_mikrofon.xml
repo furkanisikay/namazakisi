@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Mikrofon: şehri sesle arama. Tek renk (Compose boyar). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp" android:height="24dp"
+    android:viewportWidth="24" android:viewportHeight="24">
+    <path android:fillColor="#FFFFFFFF"
+        android:pathData="M12,2.5a3.25,3.25 0,0 0,-3.25 3.25v5.5a3.25,3.25 0,0 0,6.5 0v-5.5A3.25,3.25 0,0 0,12 2.5z" />
+    <path android:strokeColor="#FFFFFFFF" android:strokeWidth="2" android:strokeLineCap="round" android:strokeLineJoin="round"
+        android:pathData="M5.5,11.5a6.5,6.5 0,0 0,13 0M12,18v3.5" />
+</vector>

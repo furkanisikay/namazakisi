@@ -25,7 +25,8 @@ data class TvHesap(
     val yuksekEnlem: HighLatitudeRule,
     /** Vakit başına toplam dk düzeltmesi: imsak, güneş, öğle, ikindi, akşam, yatsı. */
     val ofset: List<Int>,
-    val ramazan: RamazanEki?,
+    /** Telefon yalnız sıradaki aralığı yollar; elle seçilen şehirde (`ulke-hesap.json`) yılların hepsi vardır. */
+    val ramazan: List<RamazanEki>,
     /** Dakikaya yukarı yuvarlama (MUIS); false = en yakın. */
     val yukari: Boolean = false,
 )
@@ -57,8 +58,10 @@ object TvHesapCozucu {
             if (dizi.length() != 6) return null
             val ofset = (0 until 6).map { dizi.getInt(it) }
             if (ofset.any { it !in -90..90 }) return null
-            val ramazan = o.optJSONObject("rmz")?.let { r ->
-                val dk = r.getInt("dk").takeIf { it in 0..120 } ?: return null
+            val ekler = o.optJSONArray("rmz") ?: JSONArray(listOfNotNull(o.optJSONObject("rmz")))
+            val ramazan = (0 until ekler.length()).map {
+                val r = ekler.getJSONObject(it)
+                val dk = r.getInt("dk").takeIf { dk -> dk in 0..120 } ?: return null
                 RamazanEki(LocalDate.parse(r.getString("b")), LocalDate.parse(r.getString("s")), dk)
             }
             val r = if (o.has("r")) o.getString("r") else null
@@ -81,8 +84,8 @@ object TvHesapCozucu {
         o.put("k", YUKSEK_ENLEM.entries.first { it.value == h.yuksekEnlem }.key)
         o.put("o", JSONArray(h.ofset))
         if (h.yukari) o.put("r", "yukari")
-        h.ramazan?.let { r ->
-            o.put("rmz", JSONObject().put("b", r.bas.toString()).put("s", r.son.toString()).put("dk", r.dk))
+        if (h.ramazan.isNotEmpty()) {
+            o.put("rmz", JSONArray(h.ramazan.map { r -> JSONObject().put("b", r.bas.toString()).put("s", r.son.toString()).put("dk", r.dk) }))
         }
         return o.toString()
     }

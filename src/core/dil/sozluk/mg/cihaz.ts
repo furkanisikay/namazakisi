@@ -198,6 +198,12 @@ export const cihaz: Sozluk['cihaz'] = {
     vazgecin: 'Foano',
     tamam: "Nampidirina ny {ad}. Mampiseho ny fotoanan'ny soalat ho an'i {konum} izao ny fahitalavitra.",
     tvVarsayilan: 'Fahitalavitra',
+    birlikte: {
+      baslat: 'Aoka isika hiara-hivavaka',
+      soru: 'Nivavaka ny {vakit} ve ianao?',
+      soruAlt: 'Azonao marihina amin\'ny fikitihana iray izy.',
+      namaz: { imsak: 'Fajr', ogle: 'Zohr', ikindi: 'Asr', aksam: 'Maghrib', yatsi: 'Isha' },
+    },
     kumandaylaEkleyin: "Tsindrio amin'ny fanaraha-davitra ny « Ampio » eo amin'ny fahitalavitra…",
     gonderiliyor: "Alefa any amin'ny fahitalavitra…",
     hazir: "Vonona. Vakio ny kaody QR eo amin'ny efijery fahitalavitra.",

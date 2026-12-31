@@ -73,6 +73,7 @@
     <string name="namaz_modu_ac_aciklama">Telefoningizda Namoz rejimini yoqish</string>
     <string name="namaz_modu_kapatin">Namoz rejimini oʻchirish</string>
     <string name="namaz_modu_acin">Namoz rejimini yoqish</string>
+    <string name="birlikte_kilalim">Birga oʻqiylik</string>
     <string name="namaz_modu_acik_bitis">Yoniq, tugashi %1$s</string>
     <!-- Kıble (ui/KibleEkrani). kible_sensor_yok kare hattı sözleşmesidir ("sensörü bulunmuyor"): Türkçesi değişmez. -->
     <string name="kible_olculuyor">Yoʻnalish aniqlanmoqda…</string>
