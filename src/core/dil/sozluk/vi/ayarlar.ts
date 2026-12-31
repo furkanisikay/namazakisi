@@ -39,7 +39,7 @@ export const ayarlar: Sozluk['ayarlar'] = {
     'sayfa-televizyon': { baslik: 'Thêm TV', kelimeler: 'tv, tivi, truyền hình, android tv, google tv, ghép nối, qr, mã qr, màn hình lớn' },
     'sayfa-yedekleme': { baslik: 'Sao lưu và đồng bộ', kelimeler: 'sao lưu, xuất, nhập, khôi phục, đồng bộ' },
     'sayfa-yardim': { baslik: 'Trợ giúp', kelimeler: 'trợ giúp, thiết lập, trình hướng dẫn, thiết lập lại' },
-    'sayfa-tani': { baslik: 'Báo cáo sự cố', kelimeler: 'chẩn đoán, báo cáo sự cố, phản hồi, lỗi' },
+    'sayfa-tani': { baslik: 'Viết cho chúng tôi', kelimeler: 'Tôi có yêu cầu, chẩn đoán, báo cáo sự cố, phản hồi, lỗi' },
     'sayfa-nelerYeni': { baslik: 'Có gì mới', kelimeler: 'tính năng mới, cập nhật, có gì mới' },
     'sayfa-hakkinda': { baslik: 'Giới thiệu', kelimeler: 'giới thiệu, phiên bản, liên hệ' },
     konumModu: { baslik: 'Chế độ vị trí', kelimeler: 'tự động, thủ công, chế độ vị trí, gps' },

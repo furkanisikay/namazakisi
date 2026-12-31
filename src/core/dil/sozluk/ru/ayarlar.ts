@@ -39,7 +39,7 @@ export const ayarlar: Sozluk['ayarlar'] = {
     'sayfa-televizyon': { baslik: 'Добавить телевизор', kelimeler: 'тв, телевизор, android tv, google tv, связать, qr, qr-код, большой экран' },
     'sayfa-yedekleme': { baslik: 'Резервная копия и синхронизация', kelimeler: 'резервная копия, экспорт, импорт, бэкап, синхронизация' },
     'sayfa-yardim': { baslik: 'Помощь', kelimeler: 'помощь, настройка, мастер, начать заново' },
-    'sayfa-tani': { baslik: 'Сообщить о проблеме', kelimeler: 'диагностика, сообщить о проблеме, обратная связь, ошибка, баг' },
+    'sayfa-tani': { baslik: 'Напишите нам', kelimeler: 'У меня пожелание, диагностика, сообщить о проблеме, обратная связь, ошибка, баг' },
     'sayfa-nelerYeni': { baslik: 'Что нового', kelimeler: 'новая функция, обновление, что нового' },
     'sayfa-hakkinda': { baslik: 'О приложении', kelimeler: 'о приложении, версия, контакты' },
     konumModu: { baslik: 'Режим местоположения', kelimeler: 'автоматически, вручную, режим местоположения, gps' },

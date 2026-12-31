@@ -1,46 +1,53 @@
+/**
+ * "Bize yazın" mektubunu kişinin KENDİ e-posta uygulamasına (yoksa paylaşım sayfasına) verir.
+ * Uygulama hiçbir şeyi kendisi göndermez; gönder düğmesine kişi basar.
+ */
+import { Share } from 'react-native';
 import * as MailComposer from 'expo-mail-composer';
 import * as Sharing from 'expo-sharing';
 import { File, Paths } from 'expo-file-system';
 import { UYGULAMA } from '../../core/constants/UygulamaSabitleri';
+import { mektupGovdesi, mektupKonusu, type Mektup } from '../../core/tani/mektup';
 import { Logger } from '../../core/utils/Logger';
-import { taniRaporuOlustur } from './TaniRaporuServisi';
 
-export async function taniEpostasiniAc(opts: {
-  baglam?: string;
-  konumDahil: boolean;
-  neOldu?: string;
-}): Promise<'gonderildi' | 'iptal' | 'paylasildi' | 'hata'> {
+export type GonderimSonucu = 'acildi' | 'iptal' | 'postaYok';
+
+async function kayitDosyasi(icerik: string): Promise<string> {
+  const dosya = new File(Paths.cache, 'namaz-akisi-kayit.txt');
+  try { dosya.create(); } catch { /* zaten varsa yoksay */ }
+  // SDK 58: File.write() Promise döner — eki yazılmadan e-postaya bağlama.
+  await dosya.write(icerik);
+  return dosya.uri;
+}
+
+export async function mektubuGonder(mektup: Mektup, kayit: string | null): Promise<GonderimSonucu> {
   try {
-    const rapor = taniRaporuOlustur(opts);
-    const dosya = new File(Paths.cache, `namaz-akisi-tani.txt`);
-    try { dosya.create(); } catch { /* zaten varsa yoksay */ }
-    // SDK 58: File.write() Promise döner — eki yazılmadan e-postaya bağlama.
-    await dosya.write(rapor.logMetni);
-
-    if (await MailComposer.isAvailableAsync()) {
-      const sonuc = await MailComposer.composeAsync({
-        recipients: [UYGULAMA.DESTEK_EPOSTA],
-        subject: rapor.konu,
-        body: rapor.govde,
-        attachments: [dosya.uri],
-      });
-      // composeAsync status: sent | saved | cancelled | undetermined.
-      // Android'de OS intent gönder/iptal'i bildirmez → sonuç neredeyse her zaman
-      // 'undetermined'; bunu iptal saymak başarılı gönderimi yutar. Yalnız 'cancelled'
-      // iptaldir; gerisi (sent/saved/undetermined) kullanıcının devam ettiği kabul edilir.
-      return sonuc.status === 'cancelled' ? 'iptal' : 'gonderildi';
-    }
-
-    if (await Sharing.isAvailableAsync()) {
-      await Sharing.shareAsync(dosya.uri, { mimeType: 'text/plain', dialogTitle: rapor.konu });
-      return 'paylasildi';
-    }
-    Logger.error('TaniGonderServisi', 'Ne e-posta ne paylaşım kullanılabilir', {});
-    return 'hata';
-  } catch (error) {
-    Logger.error('TaniGonderServisi', 'Tanı e-postası açılamadı', {
-      hata: error instanceof Error ? error.message : 'bilinmeyen',
+    if (!(await MailComposer.isAvailableAsync())) return 'postaYok';
+    const sonuc = await MailComposer.composeAsync({
+      recipients: [UYGULAMA.DESTEK_EPOSTA],
+      subject: mektupKonusu(mektup),
+      body: mektupGovdesi(mektup),
+      attachments: kayit ? [await kayitDosyasi(kayit)] : [],
     });
-    return 'hata';
+    // Android gönder/iptal'i bildirmez, sonuç neredeyse her zaman 'undetermined'dır; bu yüzden
+    // ekran "gitti" demez, "yola çıktıysa" der. Yalnız 'cancelled' iptaldir.
+    return sonuc.status === 'cancelled' ? 'iptal' : 'acildi';
+  } catch (error) {
+    Logger.error('TaniGonderServisi', 'E-posta acilamadi', error);
+    return 'postaYok';
+  }
+}
+
+/** E-posta uygulaması yoksa: mektup + adres (kayıt varsa aynı dosyada) paylaşım sayfasına verilir. */
+export async function mektubuPaylas(mektup: Mektup, kayit: string | null): Promise<void> {
+  const metin = `${UYGULAMA.DESTEK_EPOSTA}\n${mektupKonusu(mektup)}\n\n${mektupGovdesi(mektup)}`;
+  try {
+    if (kayit && (await Sharing.isAvailableAsync())) {
+      await Sharing.shareAsync(await kayitDosyasi(`${metin}\n\n${kayit}`), { mimeType: 'text/plain', dialogTitle: mektupKonusu(mektup) });
+      return;
+    }
+    await Share.share({ message: metin, title: mektupKonusu(mektup) });
+  } catch (error) {
+    Logger.error('TaniGonderServisi', 'Mektup paylasilamadi', error);
   }
 }

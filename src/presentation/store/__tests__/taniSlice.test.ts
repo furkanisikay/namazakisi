@@ -9,6 +9,7 @@ import { configureStore } from '@reduxjs/toolkit';
 import { DEPOLAMA_ANAHTARLARI } from '../../../core/constants/UygulamaSabitleri';
 import reducer, {
   sorunBildirildi,
+  kapanmaAlgilandi,
   taniModaliKapat,
   hatirlatmaAyariniYukle,
   hatirlatmayiGuncelle,
@@ -22,7 +23,7 @@ function testStoruKur() {
 
 describe('taniSlice', () => {
   test('başlangıç durumu', () => {
-    expect(ilk).toEqual({ sorunAlgilandi: false, baglam: null, hatirlatmaAcik: true, oturumdaGosterildi: false });
+    expect(ilk).toEqual({ sorunAlgilandi: false, baglam: null, tur: 'sorun', hatirlatmaAcik: true, oturumdaGosterildi: false });
   });
 
   test('sorunBildirildi → flag + bağlam set', () => {
@@ -36,6 +37,11 @@ describe('taniSlice', () => {
     const s = reducer(acik, taniModaliKapat());
     expect(s.sorunAlgilandi).toBe(false);
     expect(s.oturumdaGosterildi).toBe(true);
+  });
+
+  test('ekrandaki kapanma sorusunun yerini başka sorun almaz', () => {
+    const s = reducer(reducer(ilk, kapanmaAlgilandi()), sorunBildirildi('Kaza yüklenemedi'));
+    expect(s).toMatchObject({ sorunAlgilandi: true, tur: 'kapanma', baglam: null });
   });
 
   test('oturumda ikinci kez gösterilmez', () => {

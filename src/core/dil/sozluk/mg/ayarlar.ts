@@ -38,7 +38,7 @@ export const ayarlar: Sozluk['ayarlar'] = {
     'sayfa-televizyon': { baslik: 'Hanampy fahitalavitra', kelimeler: 'fahitalavitra, tv, android tv, google tv, ampifandraiso, qr, kaody qr, efijery lehibe' },
     'sayfa-yedekleme': { baslik: 'Tahiry sy fampifanarahana', kelimeler: 'tahiry, fanondranana, fampidirana, tehirizo, fampifanarahana' },
     'sayfa-yardim': { baslik: 'Fanampiana', kelimeler: 'fanampiana, fametrahana, mpanampy, averina ny fametrahana' },
-    'sayfa-tani': { baslik: 'Ampahafantaro olana', kelimeler: 'diagnostika, olana, hevitra, hadisoana, bug' },
+    'sayfa-tani': { baslik: 'Manorata aminay', kelimeler: 'Manana fangatahana aho, diagnostika, olana, hevitra, hadisoana, bug' },
     'sayfa-nelerYeni': { baslik: 'Inona no vaovao', kelimeler: 'zavatra vaovao, fanavaozana, inona no vaovao' },
     'sayfa-hakkinda': { baslik: 'Mombamomba', kelimeler: 'mombamomba, dikan-teny, fifandraisana' },
     konumModu: { baslik: 'Fomba toerana', kelimeler: 'ho azy, amin\'ny tanana, fomba toerana, gps' },

@@ -39,7 +39,7 @@ export const ayarlar: Sozluk['ayarlar'] = {
     'sayfa-televizyon': { baslik: 'Tambahkan TV', kelimeler: 'tv, televisi, android tv, google tv, pasangkan, qr, kode qr, layar besar' },
     'sayfa-yedekleme': { baslik: 'Cadangan dan sinkronisasi', kelimeler: 'cadangan, ekspor, impor, pencadangan, sinkronisasi, backup' },
     'sayfa-yardim': { baslik: 'Bantuan', kelimeler: 'bantuan, penyiapan, panduan, mulai ulang' },
-    'sayfa-tani': { baslik: 'Laporkan masalah', kelimeler: 'diagnostik, laporkan masalah, masukan, kesalahan, bug' },
+    'sayfa-tani': { baslik: 'Tulis kepada kami', kelimeler: 'Saya punya permintaan, diagnostik, laporkan masalah, masukan, kesalahan, bug' },
     'sayfa-nelerYeni': { baslik: 'Apa yang baru', kelimeler: 'fitur baru, pembaruan, apa yang baru' },
     'sayfa-hakkinda': { baslik: 'Tentang', kelimeler: 'tentang, versi, kontak' },
     konumModu: { baslik: 'Mode lokasi', kelimeler: 'otomatis, manual, mode lokasi, gps' },

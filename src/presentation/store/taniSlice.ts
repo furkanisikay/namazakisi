@@ -6,6 +6,7 @@ import { Logger } from '../../core/utils/Logger';
 interface TaniState {
   sorunAlgilandi: boolean;
   baglam: string | null;
+  tur: 'sorun' | 'kapanma';
   hatirlatmaAcik: boolean;
   oturumdaGosterildi: boolean;
 }
@@ -13,6 +14,7 @@ interface TaniState {
 const baslangic: TaniState = {
   sorunAlgilandi: false,
   baglam: null,
+  tur: 'sorun',
   hatirlatmaAcik: true,
   oturumdaGosterildi: false,
 };
@@ -46,9 +48,16 @@ const taniSlice = createSlice({
   initialState: baslangic,
   reducers: {
     sorunBildirildi: (state, action: PayloadAction<string>) => {
+      if (state.sorunAlgilandi) return; // ekrandaki soru değişmesin
       state.baglam = action.payload;
+      state.tur = 'sorun';
       // Yalnız bu oturumda henüz gösterilmediyse modalı uyandır
       if (!state.oturumdaGosterildi) state.sorunAlgilandi = true;
+    },
+    /** Önceki açılış kendiliğinden kapandı (`cokmeleriTopla` aynı hatayı bir kez döndürür). */
+    kapanmaAlgilandi: (state) => {
+      state.tur = 'kapanma';
+      state.sorunAlgilandi = true;
     },
     taniModaliKapat: (state) => {
       state.sorunAlgilandi = false;
@@ -64,5 +73,5 @@ const taniSlice = createSlice({
   },
 });
 
-export const { sorunBildirildi, taniModaliKapat } = taniSlice.actions;
+export const { sorunBildirildi, kapanmaAlgilandi, taniModaliKapat } = taniSlice.actions;
 export default taniSlice.reducer;

@@ -38,7 +38,7 @@ export const ayarlar: Sozluk['ayarlar'] = {
     'sayfa-televizyon': { baslik: 'Paas-y TV', kelimeler: 'tv, televizõ, android tv, google tv, lagmgo, qr, qr kood, ekraan kãsenga' },
     'sayfa-yedekleme': { baslik: 'Kopi la lagem-n-taare', kelimeler: 'kopi, yiisgo, kẽesgo, lagem-n-taare, backup' },
     'sayfa-yardim': { baslik: 'Sõngre', kelimeler: 'sõngre, seglgo, kãndgre, leb n segl, help' },
-    'sayfa-tani': { baslik: 'Togs-y yell sẽn tudge', kelimeler: 'gesgo, togs yell, tagsg wilgri, tudgri, bug' },
+    'sayfa-tani': { baslik: 'Gʋls-y n tʋm tõnd', kelimeler: 'M tara kosgo, gesgo, togs yell, tagsg wilgri, tudgri, bug' },
     'sayfa-nelerYeni': { baslik: 'Bũmb paalse', kelimeler: 'tʋʋm paalga, teekre, bũmb paalse, new' },
     'sayfa-hakkinda': { baslik: 'Aplikaasõ wã yell', kelimeler: 'aplikaasõ yell, versiõ, lagmgo, about' },
     konumModu: { baslik: 'Zĩig sore', kelimeler: 'a meng, ne nugu, zĩig sore, gps' },
