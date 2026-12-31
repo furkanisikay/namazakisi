@@ -44,6 +44,11 @@ class WearDinleyiciServisi : WearableListenerService() {
      * filtresinde (`REQUEST_RECEIVED`) AYRICA listelidir; kurallar `SaatKomutKurallari`'nda.
      */
     override fun onRequest(nodeId: String, path: String, request: ByteArray): Task<ByteArray>? {
+        if (path == SaatKomutKurallari.TV_BIRLIKTE_YOLU) {
+            val dk = SaatKomutKurallari.tvBirlikteDk(request.toString(Charsets.UTF_8))
+                ?: return Tasks.forResult(SaatKomutKurallari.cevap("gecersiz").toByteArray(Charsets.UTF_8))
+            return TvIstekServisi.gonder(this, dk)
+        }
         val cevap = SaatKomutIsleyici.isle(this, path, request)
         // Durum değiştiyse saatteki çip hemen tazelensin (modül yayını da gelir; içerik aynıysa yazılmaz).
         SaatDurumu.gonder(this)

@@ -91,12 +91,41 @@ android {
         }
     }
     sourceSets {
+        getByName("main") {
+            assets.srcDir(layout.buildDirectory.dir("generated/paylasilan/assets"))
+            java.srcDir(layout.buildDirectory.dir("generated/paylasilan/kotlin"))
+        }
         // Il listesi ve vakit fiksturu JVM testinde de okunur (tek kaynak: assets).
         getByName("test") {
             resources.srcDir("src/main/assets")
+            resources.srcDir(layout.buildDirectory.dir("generated/paylasilan/assets"))
         }
     }
 }
+
+/**
+ * Telefonla paylasilan kaynaklar KOPYALANMAZ, derlemede alinir: gunun ayeti paketleri, dunya
+ * dosemesi ve dunyayi cizen saf cekirdek. Bu dosyalar degisince tv-build.yml de calismali (paths).
+ */
+val telefonKoku = rootProject.file("..")
+val paylasilan = layout.buildDirectory.dir("generated/paylasilan")
+val paylasilanAsset = tasks.register<Sync>("paylasilanAsset") {
+    from(telefonKoku.resolve("src/core/data/ayetPaketi")) {
+        include("*.ts")
+        exclude("index.ts")
+        into("ayet")
+    }
+    from(telefonKoku.resolve("android/app/src/main/res/raw/dunya_karolari.bin"))
+    from(telefonKoku.resolve("assets/konum")) { include("dunya.bin") }
+    into(paylasilan.map { it.dir("assets") })
+}
+val paylasilanKotlin = tasks.register<Sync>("paylasilanKotlin") {
+    from(telefonKoku.resolve("android/app/src/main/java/com/furkanisikay/namazakisi/cekirdek")) {
+        include("DunyaKutusu.kt", "VakitCizelgesi.kt", "VakitAdlari.kt", "MetinDili.kt", "CekirdekMetinleri.kt")
+    }
+    into(paylasilan.map { it.dir("kotlin") })
+}
+tasks.named("preBuild") { dependsOn(paylasilanAsset, paylasilanKotlin) }
 
 kotlin {
     compilerOptions {

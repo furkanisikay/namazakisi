@@ -25,6 +25,10 @@ object TelefonKomutu {
     /** Telefona ulaşılamadıysa uyandırma cevabı kalıcı öğe olarak bekler (telefon `UYANDIRMA_CEVAP_ONEKI`). */
     const val UYANDIRMA_CEVAP_ONEKI = "/namazakisi/uyandirma/cevap/"
     const val CAMI_DURUM_YOLU = "/namazakisi/camidurum"
+    const val TV_BIRLIKTE_YOLU = "/namazakisi/tv/birlikte"
+
+    /** Televizyondaki "Birlikte kılalım"ın süreleri. */
+    val TV_DAKIKALARI = listOf(5, 10, 15)
 
     /** Bilekten açılan mod en fazla bu kadar sürer (telefon da aynı tavanla kenetler). */
     const val SAAT_MODU_AZAMI_MS = 30 * 60_000L
@@ -50,6 +54,8 @@ object TelefonKomutu {
 
     fun namazModuKapat(): String = JSONObject().put("islem", "kapat").toString()
 
+    fun tvBirlikte(dk: Int): String = JSONObject().put("dk", dk).toString()
+
     fun camiCevap(cevap: String, yerId: String): String = JSONObject().put("cevap", cevap).put("yerId", yerId).toString()
 
     /**
@@ -63,11 +69,12 @@ object TelefonKomutu {
     fun saatHali(sarjda: Boolean, pil: Int?): String =
         JSONObject().put("sarjda", sarjda).apply { if (pil != null) put("pil", pil) }.toString()
 
-    data class Sonuc(val sonuc: String, val bitisMs: Long? = null)
+    /** `metin`: telefonun hazır cümlesi (televizyon isteği); varsa olduğu gibi yazılır. */
+    data class Sonuc(val sonuc: String, val bitisMs: Long? = null, val metin: String? = null)
 
     fun sonucCoz(json: String?): Sonuc = try {
         val o = JSONObject(json ?: "")
-        Sonuc(o.getString("sonuc"), if (o.has("bitisMs")) o.getLong("bitisMs") else null)
+        Sonuc(o.getString("sonuc"), if (o.has("bitisMs")) o.getLong("bitisMs") else null, o.optString("metin").ifEmpty { null })
     } catch (_: Exception) {
         Sonuc(ULASILAMADI)
     }
@@ -110,6 +117,8 @@ object TelefonKomutu {
         val soru: Yer?,
         /** Namaz modunun bitişi; mod kapalıysa null. */
         val modBitisMs: Long?,
+        /** Eşleşik televizyonun adı; yoksa null. */
+        val tv: String? = null,
     ) {
         data class Yer(val yerId: String, val ad: String, val bitisMs: Long)
 
@@ -118,9 +127,10 @@ object TelefonKomutu {
             camide = camide?.takeIf { it.bitisMs > simdi },
             soru = soru?.takeIf { it.bitisMs > simdi },
             modBitisMs = modBitisMs?.takeIf { it > simdi },
+            tv = tv,
         )
 
-        val bos: Boolean get() = camide == null && soru == null && modBitisMs == null
+        val bos: Boolean get() = camide == null && soru == null && modBitisMs == null && tv == null
     }
 
     fun durumCoz(json: String?): CamiDurumu? = try {
@@ -128,7 +138,7 @@ object TelefonKomutu {
         fun yer(ad: String): CamiDurumu.Yer? = o.optJSONObject(ad)?.let {
             CamiDurumu.Yer(it.getString("yerId"), it.optString("ad", ""), it.getLong("bitisMs"))
         }
-        CamiDurumu(yer("camide"), yer("soru"), if (o.isNull("modBitisMs")) null else o.getLong("modBitisMs"))
+        CamiDurumu(yer("camide"), yer("soru"), if (o.isNull("modBitisMs")) null else o.getLong("modBitisMs"), if (o.isNull("tv")) null else o.getString("tv"))
     } catch (_: Exception) {
         null
     }

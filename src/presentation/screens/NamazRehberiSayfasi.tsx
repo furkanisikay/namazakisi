@@ -32,6 +32,7 @@ import { siradakiNamaziBul } from '../../domain/services/SiradakiNamazServisi';
 import { useEkranCanli } from '../components/hareket/dongu';
 import { useDonanimGeriTusu } from '../hooks/useDonanimGeriTusu';
 import { useMetin } from '../hooks/useMetin';
+import { useRehberTv } from '../hooks/useRehberTv';
 
 /** Sayfa bu sürede "açıldı" demezse hata gösterilir. */
 const ACILIS_SINIRI_MS = 12000;
@@ -54,6 +55,7 @@ type Ozellikler = {
   navigation?: {
     addListener: (olay: 'beforeRemove', cagri: (e: { data: { action: { type: string } } }) => void) => () => void;
     getParent: () => { navigate: (ad: string) => void } | undefined;
+    setOptions?: (o: { headerRight?: () => React.ReactNode }) => void;
   };
 };
 
@@ -71,6 +73,7 @@ export const NamazRehberiSayfasi: React.FC<Ozellikler> = ({ route, navigation })
   const [oynuyor, setOynuyor] = useState(false);
   const [bilgiAcik, setBilgiAcik] = useState(false);
   const { namaz, konu } = route?.params ?? {};
+  const tvyeYaz = useRehberTv(navigation);
   const acilisSuresi = useRef<ReturnType<typeof setTimeout>>(undefined);
 
   const tema = {
@@ -148,6 +151,7 @@ export const NamazRehberiSayfasi: React.FC<Ozellikler> = ({ route, navigation })
     Promise.all([rehberVarliklariniAl(), tercih, siradaki, camide])
       .then(([varlik, saklanan, s, cemaat]) => {
         if (iptal) return;
+        tvyeYaz({ kadin: saklanan?.cins === 'kadin' });
         const ayar = {
           ...yazilarRef.current,
           veri: varlik.veri,
@@ -213,6 +217,7 @@ export const NamazRehberiSayfasi: React.FC<Ozellikler> = ({ route, navigation })
       case 'hazir': // yavaş cihaz şikâyetinde tanı raporundan okunur: oda, figür, derleme, ilk kare (ms)
         return Logger.info('NamazRehberi', `Sahne açıldı: ${mesaj.sureler.join(', ')} ms`);
       case 'sakla':
+        if (mesaj.anahtar === 'cins') tvyeYaz({ kadin: mesaj.deger === 'kadin' });
         return void Depolama.guncelle<RehberTercihi>(DEPOLAMA_ANAHTARLARI.NAMAZ_REHBERI_TERCIHI, (t) => ({
           ...t,
           [mesaj.anahtar]: mesaj.deger,
@@ -228,6 +233,7 @@ export const NamazRehberiSayfasi: React.FC<Ozellikler> = ({ route, navigation })
       case 'titre':
         return void titret(mesaj.son ? 'basari' : 'hafif');
       case 'yer':
+        tvyeYaz({ durus: mesaj.durus });
         return void (kalinan = { yer: mesaj.yer, an: Date.now() });
       case 'oyna':
         return setOynuyor(mesaj.acik);

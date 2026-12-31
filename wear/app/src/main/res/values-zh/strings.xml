@@ -72,6 +72,7 @@
     <string name="namaz_modu_ac_aciklama">在手机上开启礼拜模式</string>
     <string name="namaz_modu_kapatin">关闭礼拜模式</string>
     <string name="namaz_modu_acin">开启礼拜模式</string>
+    <string name="birlikte_kilalim">一起礼拜</string>
     <string name="namaz_modu_acik_bitis">已开启，%1$s结束</string>
     <!-- Kıble (ui/KibleEkrani). kible_sensor_yok kare hattı sözleşmesidir ("sensörü bulunmuyor"): Türkçesi değişmez. -->
     <string name="kible_olculuyor">正在寻找方向…</string>

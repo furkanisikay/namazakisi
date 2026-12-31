@@ -72,6 +72,7 @@
     <string name="namaz_modu_ac_aciklama">Activați Modul rugăciune pe telefon</string>
     <string name="namaz_modu_kapatin">Dezactivați Modul rugăciune</string>
     <string name="namaz_modu_acin">Activați Modul rugăciune</string>
+    <string name="birlikte_kilalim">Să ne rugăm împreună</string>
     <string name="namaz_modu_acik_bitis">Activat, până la %1$s</string>
     <!-- Kıble (ui/KibleEkrani). kible_sensor_yok kare hattı sözleşmesidir ("sensörü bulunmuyor"): Türkçesi değişmez. -->
     <string name="kible_olculuyor">Se caută direcția…</string>

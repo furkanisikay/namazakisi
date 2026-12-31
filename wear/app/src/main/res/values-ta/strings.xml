@@ -72,6 +72,7 @@
     <string name="namaz_modu_ac_aciklama">உங்கள் ஃபோனில் தொழுகைப் பயன்முறையை இயக்குக</string>
     <string name="namaz_modu_kapatin">தொழுகைப் பயன்முறையை முடக்குக</string>
     <string name="namaz_modu_acin">தொழுகைப் பயன்முறையை இயக்குக</string>
+    <string name="birlikte_kilalim">சேர்ந்து தொழுவோம்</string>
     <string name="namaz_modu_acik_bitis">இயக்கத்தில், முடிவு %1$s</string>
     <!-- Kıble (ui/KibleEkrani). kible_sensor_yok kare hattı sözleşmesidir ("sensörü bulunmuyor"): Türkçesi değişmez. -->
     <string name="kible_olculuyor">திசை கண்டறியப்படுகிறது…</string>

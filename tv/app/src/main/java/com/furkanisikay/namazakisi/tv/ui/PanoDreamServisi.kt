@@ -7,6 +7,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.ComposeView
@@ -23,10 +24,11 @@ import androidx.savedstate.SavedStateRegistryOwner
 import androidx.savedstate.setViewTreeSavedStateRegistryOwner
 import androidx.tv.material3.Text
 import com.furkanisikay.namazakisi.tv.veri.KonumDeposu
+import com.furkanisikay.namazakisi.tv.veri.PanoAyarlari
 import com.furkanisikay.namazakisi.tv.veri.UyeDeposu
 
 /**
- * Ekran koruyucu (Daydream) — panonun etkileşimsiz hâli. İsteğe bağlıdır; kullanıcı
+ * Ekran koruyucu (Daydream): ana ekranın tuşsuz hâli, seçili görünümle. İsteğe bağlıdır; kullanıcı
  * sistem ayarlarından seçer. Google TV'nin ÜÇÜNCÜ TARAF ekran koruyucuyu listeleyip
  * listelemediği cihazda DOĞRULANMADI (bazı Google TV sürümleri yalnız Ambient Mode
  * gösterir); klasik Android TV'de "Ekran koruyucu" listesinde görünür.
@@ -64,8 +66,10 @@ class PanoDreamServisi : DreamService(), LifecycleOwner, SavedStateRegistryOwner
             setContent {
                 PanoTemasi {
                     RakamSaglayici(il) {
-                        if (il != null) {
-                            PanoEkrani(il = il, ekraniAcikTut = false, uyeler = uyeler, onAyarlar = null)
+                        if (il != null && !vakitOlusuyor(il)) {
+                            VakitYokEkrani(il, emptyList())
+                        } else if (il != null) {
+                            AnaEkran(remember { PanoGirdisi(il, uyeler, ozelGunler(this@PanoDreamServisi), PanoAyarlari(this@PanoDreamServisi)) }, yollar = null)
                         } else {
                             Box(
                                 Modifier.fillMaxSize().background(Renkler.arkaplan).padding(48.dp),

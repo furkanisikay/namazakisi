@@ -40,6 +40,7 @@ import com.furkanisikay.namazakisi.ortak.rekat.RekatPlani
 import com.furkanisikay.namazakisi.ortak.rekat.RekatServisi
 import com.furkanisikay.namazakisi.saat.hatirlatma.SaatAnonsu
 import com.furkanisikay.namazakisi.saat.cekirdek.VakitHesabi
+import com.furkanisikay.namazakisi.saat.cekirdek.saatDili
 import com.furkanisikay.namazakisi.saat.hatirlatma.Hatirlatici
 import com.furkanisikay.namazakisi.saat.hatirlatma.MuhafizBildirimci
 import com.furkanisikay.namazakisi.saat.veri.Senkron
@@ -338,6 +339,21 @@ class AnaAktivite : ComponentActivity() {
                         RekatServisi.elleBaslat(this@AnaAktivite, SaatRekat)
                         if (isTaskRoot) startActivity(Intent(this@AnaAktivite, AnaAktivite::class.java).putExtra(EKRAN_GORUNTUSU, dondur))
                         finish()
+                    },
+                    onTvBirlikte = { dk ->
+                        if (!istekSuruyor) {
+                            istekSuruyor = true
+                            kapsam.launch {
+                                val s = TelefonIstemcisi.gonder(
+                                    this@AnaAktivite,
+                                    TelefonKomutu.TV_BIRLIKTE_YOLU,
+                                    TelefonKomutu.tvBirlikte(dk),
+                                    TelefonIstemcisi.TV_ZAMAN_ASIMI_MS,
+                                )
+                                istekSuruyor = false
+                                TelefondaAc.onay(this@AnaAktivite, s.sonuc == "tamam", s.metin ?: saatDili(dil).telefonaUlasilamadi)
+                            }
+                        }
                     },
                 )
             }

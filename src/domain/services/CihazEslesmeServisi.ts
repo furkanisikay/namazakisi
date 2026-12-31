@@ -14,6 +14,7 @@ import { eslesmeYanitiniCoz, type EslesmeQr } from '../../core/cihazAgi/eslesme'
 import { CihazAgiDeposu } from '../../data/local/CihazAgiDeposu';
 import { Logger } from '../../core/utils/Logger';
 import { rastgeleBaytlar, yereleGonder } from './CihazAgiTasima';
+import { saateTvyiBildir } from './TvSenkronServisi';
 // Döngü yok: CihazEsServisi bu modülü yalnız çağrı anında `require` eder.
 import { buCihazinTuru } from './CihazEsServisi';
 
@@ -103,6 +104,7 @@ export async function esles(
             durum: 'tamam',
         }).then(() => true, () => false);
         // Güvenli depo şu an okunamıyor/yazılamıyor: ekran "yeniden deneyin" desin.
+        if (kaydedildi && qr.tur === 'tv') saateTvyiBildir();
         return kaydedildi ? 'onay' : 'ulasilamadi';
     }
     return 'zamanAsimi';

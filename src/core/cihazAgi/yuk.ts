@@ -48,11 +48,35 @@ export interface DurumAnlikGoruntusu {
 /** Olay günlüğünün tel biçimi (`olayGunlugu.ts`; TV yalnız `kildim`i okur, gerisini atlar). */
 export type CihazOlayi = GunlukOlayi;
 
+/** Telefonun (ya da onun üzerinden saatin) televizyona söylediği iş. İkizi: TV `TvKomut`. */
+export type TvKomutu =
+    | { tur: 'birlikte'; dk: 5 | 10 | 15 }
+    /** `durus`: televizyon rehberindeki sekiz duruştan biri (`tvDurusu`). */
+    | { tur: 'rehber'; durus: number; kadin: boolean }
+    | { tur: 'rehberKapat' };
+
+export interface BirlikteKilinan {
+    gun: string;
+    vakit: Exclude<VakitAdi, 'gunes'>;
+}
+
+/** Televizyonun şifreli cevabı. `komut` yoksa o sürüm işi tanımıyor; `false` = şu an yapamıyor. */
+export interface TvYaniti {
+    komut?: false | { gun?: string; vakit?: BirlikteKilinan['vakit']; dk?: number };
+    /** Az önce televizyonla birlikte kılınan vakit; kimin kıldığı bilinmez, telefon sahibine sorar. */
+    birlikte?: BirlikteKilinan;
+}
+
+const DURUS_SIRASI: Record<string, number> = { niyet: 0, tekbir: 1, kiyam: 2, ayaktaSelamSag: 2, ayaktaSelamSol: 2, ruku: 3, kavme: 4, secde: 5, secde2: 5, celse: 6, kalkis: 6 };
+/** 3B rehberin duruşu → televizyondaki resmin sırası; oturarak yapılan her şey son oturuştur. */
+export const tvDurusu = (durus: string): number => DURUS_SIRASI[durus] ?? 7;
+
 export interface CihazAgiYuku {
     v: number;
     durum?: DurumAnlikGoruntusu;
     olaylar?: CihazOlayi[];
     sil?: true;
+    komut?: TvKomutu;
     /** Çift yönlü cihaz: gönderenin olay günlüğünde bildiği aralık (karşı taraf eksiğini yollar). */
     bilinen?: Record<string, number>;
     /** Çift yönlü cihaz: gönderenin günlüğünde cihaz başına duran en küçük seq (`gunlukTabani`). Eski sürüm yollamaz, atlar. */
@@ -84,7 +108,25 @@ export function yukCoz(duz: string | null): { olaylar: unknown[]; bilinen: Recor
     }
 }
 
-const VAKITLER: readonly VakitAdi[] = ['imsak', 'ogle', 'ikindi', 'aksam', 'yatsi'];
+const VAKITLER: readonly BirlikteKilinan['vakit'][] = ['imsak', 'ogle', 'ikindi', 'aksam', 'yatsi'];
+
+const vakitGunu = (o: { gun?: unknown; vakit?: unknown } | null | undefined): BirlikteKilinan | null =>
+    o && typeof o.gun === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(o.gun) && VAKITLER.includes(o.vakit as BirlikteKilinan['vakit']) ? { gun: o.gun, vakit: o.vakit as BirlikteKilinan['vakit'] } : null;
+
+/** Televizyonun çözülmüş cevabını süzer; bozuk alan yok sayılır. */
+export function tvYanitiCoz(duz: string | null): TvYaniti {
+    try {
+        const o = JSON.parse(duz ?? '{}') as { komut?: false | { gun?: unknown; vakit?: unknown; dk?: unknown }; birlikte?: { gun?: unknown; vakit?: unknown } };
+        const birlikte = vakitGunu(o.birlikte);
+        const k = o.komut;
+        return {
+            ...(k === false ? { komut: false as const } : k ? { komut: { ...vakitGunu(k), ...(typeof k.dk === 'number' ? { dk: k.dk } : {}) } } : {}),
+            ...(birlikte ? { birlikte } : {}),
+        };
+    } catch {
+        return {};
+    }
+}
 
 /** Yükü kararlı (anahtar sırası sabit) JSON'a çevirir — tekilleştirme bu dizeyle yapılır. */
 export function yukuYaz(yuk: CihazAgiYuku): string {
@@ -112,6 +154,7 @@ export function yukuYaz(yuk: CihazAgiYuku): string {
         ...(durum ? { durum } : {}),
         ...(yuk.olaylar && yuk.olaylar.length > 0 ? { olaylar: yuk.olaylar } : {}),
         ...(yuk.sil ? { sil: true } : {}),
+        ...(yuk.komut ? { komut: yuk.komut } : {}),
         ...(yuk.port ? { port: yuk.port } : {}),
         ...(yuk.taban && Object.keys(yuk.taban).length > 0 ? { taban: yuk.taban } : {}),
         ...(yuk.bilinen ? { bilinen: Object.fromEntries(Object.keys(yuk.bilinen).sort().map((k) => [k, yuk.bilinen![k]])) } : {}),

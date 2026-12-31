@@ -72,6 +72,7 @@
     <string name="namaz_modu_ac_aciklama">আপোনাৰ ফ’নত নামাজ ম’ড অন কৰক</string>
     <string name="namaz_modu_kapatin">নামাজ ম’ড অফ কৰক</string>
     <string name="namaz_modu_acin">নামাজ ম’ড অন কৰক</string>
+    <string name="birlikte_kilalim">আহক একেলগে নামাজ পঢ়োঁ</string>
     <string name="namaz_modu_acik_bitis">অন, %1$s বজাত শেষ</string>
     <!-- Kıble (ui/KibleEkrani). kible_sensor_yok kare hattı sözleşmesidir ("sensörü bulunmuyor"): Türkçesi değişmez. -->
     <string name="kible_olculuyor">দিশ বিচৰা হৈছে…</string>

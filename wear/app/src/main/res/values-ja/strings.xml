@@ -72,6 +72,7 @@
     <string name="namaz_modu_ac_aciklama">スマートフォンの礼拝モードをオンにする</string>
     <string name="namaz_modu_kapatin">礼拝モードをオフ</string>
     <string name="namaz_modu_acin">礼拝モードをオン</string>
+    <string name="birlikte_kilalim">一緒に礼拝しましょう</string>
     <string name="namaz_modu_acik_bitis">オン、%1$sに終了</string>
     <!-- Kıble (ui/KibleEkrani). kible_sensor_yok kare hattı sözleşmesidir ("sensörü bulunmuyor"): Türkçesi değişmez. -->
     <string name="kible_olculuyor">方向を調べています…</string>

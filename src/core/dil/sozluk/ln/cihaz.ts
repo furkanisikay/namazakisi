@@ -193,6 +193,12 @@ export const cihaz: Sozluk['cihaz'] = {
     vazgecin: 'Botika',
     tamam: '{ad} ebakisami. Sikoyo TV elakisaka bangonga ya losambo mpɔ na {konum}.',
     tvVarsayilan: 'TV',
+    birlikte: {
+      baslat: 'Tosambela elongo',
+      soru: 'Bosambeli {vakit}?',
+      soruAlt: 'Bokoki kotia elembo na kofina mbala mɔkɔ.',
+      namaz: { imsak: 'Fajr', ogle: 'Dhuhr', ikindi: 'Asr', aksam: 'Maghrib', yatsi: 'Isha' },
+    },
     kumandaylaEkleyin: 'Bofina “Bobakisa” na TV na télécommande…',
     gonderiliyor: 'Ezali kotinda na TV…',
     hazir: 'Ebongi. Botanga code QR oyo ezali na ekran ya TV.',
