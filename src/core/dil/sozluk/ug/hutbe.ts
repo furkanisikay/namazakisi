@@ -28,6 +28,7 @@ export const hutbe: Sozluk['hutbe'] = {
     dil: 'خۇتبە تىلى',
     telefon: 'خۇتبىدە تېلېفوننى قويۇش',
     telefonOzeti: 'پەقەت مەسچىتتە، تېلېفون قولىڭىزدا قالسا',
+    soruOzeti: 'پەقەت سوئالى بار ھەپتىلەردە',
   },
   bildirim: {
     konu: 'بۈگۈن خۇتبىدە: {konu}',

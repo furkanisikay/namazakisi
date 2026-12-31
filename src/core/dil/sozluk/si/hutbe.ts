@@ -28,6 +28,7 @@ export const hutbe: Sozluk['hutbe'] = {
     dil: 'කුත්බාවේ භාෂාව',
     telefon: 'කුත්බාව අතරතුර දුරකථනය තැබීම',
     telefonOzeti: 'පල්ලියේ පමණක්, දුරකථනය අතේම තිබේ නම්',
+    soruOzeti: 'ප්‍රශ්නයක් ඇති සතිවල පමණක්',
   },
   bildirim: {
     konu: 'අද කුත්බාවේ: {konu}',

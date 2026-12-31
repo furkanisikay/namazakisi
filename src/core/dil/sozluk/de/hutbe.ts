@@ -28,6 +28,7 @@ export const hutbe: Sozluk['hutbe'] = {
     dil: 'Sprache der Predigt',
     telefon: 'Handy weglegen während der Predigt',
     telefonOzeti: 'Nur in der Moschee, wenn das Handy in der Hand bleibt',
+    soruOzeti: 'Nur in Wochen mit einer Frage',
   },
   bildirim: {
     konu: 'Heute in der Predigt: {konu}',

@@ -110,13 +110,13 @@ function beklenenCuma(simdi: Date): string {
   return persembe ? gunEkle(tarihiISOFormatinaCevir(simdi), 1) : sonCuma(simdi);
 }
 
-/** Ağa çıkılsın mı? Beklenen hutbe yoksa saatte bir, yalnız özü bekleniyorsa 12 saatte bir. */
+/** Ağa çıkılsın mı? Beklenen hutbe yoksa saatte bir; varsa günde bir (düzeltilen ya da kaldırılan söz aynı hafta ulaşsın). */
 export function hutbeIndirilsinMi(arsiv: HutbeArsivi, simdi: Date): boolean {
   const gecen = simdi.getTime() - arsiv.sonDeneme;
   if (gecen < 0) return true; // saat geri alınmış
   const [yeni] = arsiv.hutbeler;
   if (!yeni || yeni.tarih < beklenenCuma(simdi)) return gecen >= SAAT;
-  return !yeni.oz && gecen >= 12 * SAAT;
+  return gecen >= 24 * SAAT;
 }
 
 /** Hutbe kabaca bu aralıkta okunur (öğleden sonra; camiye göre değişir). */

@@ -28,6 +28,7 @@ export const hutbe: Sozluk['hutbe'] = {
     dil: 'ߥߊߖߎߟߌ ߞߊ߲',
     telefon: 'ߕߋߟߋߝߐߣ ߘߏ߬ߝߊ߬ ߥߊߖߎߟߌ ߕߎߡߊ',
     telefonOzeti: 'ߡߌ߬ߛߌ߬ߙߌ ߟߋ߬ ߘߐ߫، ߣߌ߫ ߕߋߟߋߝߐߣ ߕߏ߫ ߘߊ߫ ߌ ߓߟߏ߫',
+    soruOzeti: 'ߞߎ߲߬ߢߐ߰ ߡߍ߲ ߠߎ߬ ߢߌ߬ߣߌ߲߬ߞߊ߬ߟߌ ߦߋ߫ ߊ߬ߟߎ߬ ߟߊ߫ ߘߐ߫',
   },
   bildirim: {
     konu: 'ߓߌ߬ ߥߊߖߎߟߌ ߘߐ߫: {konu}',

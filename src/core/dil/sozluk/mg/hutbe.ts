@@ -28,6 +28,7 @@ export const hutbe: Sozluk['hutbe'] = {
     dil: 'Fitenin’ny khotba',
     telefon: 'Fametrahana ny finday mandritra ny khotba',
     telefonOzeti: 'Ao amin’ny moskea ihany, raha mbola eny an-tanana ny finday',
+    soruOzeti: 'Amin’ny herinandro misy fanontaniana ihany',
   },
   bildirim: {
     konu: 'Ao amin’ny khotba androany: {konu}',

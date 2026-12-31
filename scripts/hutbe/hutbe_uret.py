@@ -59,7 +59,7 @@ def liste_coz(sayfa):
         ses = s.get('Ses') or ''
         sonuc.append({
             'tarih': datetime.strptime(s['Tarih'], '%d.%m.%Y').strftime('%Y-%m-%d'),
-            'baslik': re.sub(r'\s+', ' ', html.unescape(s['Title'])).strip(),
+            'baslik': re.sub(r'\s+', ' ', re.sub(r' - Eng$', '', html.unescape(s['Title']).strip())),
             'belge': yol,
             'ses': ses if ses.startswith('/') and not ses.startswith('//') else None,
         })
@@ -158,29 +158,40 @@ OGUT = re.compile(r'(\w[ae]l[ıi]m|m[ae]l[ıi]y[ıi]z)\.$|^(Mümin|Müslüman|Ö
 YASLANAN = re.compile(
     r'^(o hâlde|öyleyse|zira|çünkü|nitekim|üstelik|oysa|dolayısıyla|kaldı ki|ancak|fakat|ama|ne var ki|neredeyse|hâl|peki|yoksa|yeter ki|ayrıca|aynı|bilakis|aksine|yine|hatta|so|but|or|and|then|thus|however|yet|therefore|also|instead|rather)\b'
     r'|\b(bu|şu|o|ona|onu|onun|onlar\w*|buna|bunu|bunun|bunlar\w*|böyle\w*|öyle\w*|şöyle\w*|hutbe\w*|this|that is|these|those|he|him|his|she|her|they|them|it|its|such|sermon|khutbah|likewise|also)\b', re.I)
-# Gelecek zamanlı soru hutbede söz sanatıdır; haftanın sorusu kişinin kendine soracağıdır.
-GELECEK = re.compile(r'[ae]c[ae][kğ]|\b(will|shall|going to)\b', re.I)
+# Haftanın sorusu kişinin kendine soracağıdır: gelecek zamanlı soru yalnız "biz" diye sorarsa alınır.
+GELECEK = re.compile(r'[ae]c[ae]([kğ])(?!ız|iz)|\b(will (?!we\b)|shall|going to)\b', re.I)
+
+# Bağlamından ayrılınca yanlış anlaşılan ya da çocuğa gönderilemeyecek söz: savaş, zina, azap, güncel siyaset,
+# tek kişiye söylenmiş ya da hutbedeki bir şeyi gösteren söz.
+UYGUNSUZ = re.compile(
+    r'^\W*(Bunlar|Onlar|These|They|And—)|cihad|savaş|çarpış|düşman karşı|\bzina|iffet|\bateş|cehennem|\bazap|vay hal|saptır|bozguncu|boykot|kavmi|böyle|senin (kalb|için)'
+    r'|jihad|\bfight|strive with|\bwar\b|adulter|chast|\bfire\b|\bhell|torment|\bwoe\b|astray|misled|corrupt|boycott|people of|like this|for you if', re.I)
+PEYGAMBER = re.compile(r'Peygamber|Resûl|Elçi|nebev|hadis|Prophet|Messenger|hadith|s\.a\.s|pbuh', re.I)
 
 
 def aday_oz(h):
     """Öz: tırnaklı ve dipnotlu sözden ayet ile hadis, tek başına anlaşılan en çok üç öğüt cümlesi, bir soru."""
     metin = ' '.join(h['metin'])
-    ayet = hadis = None
+    adaylar = []
     for m in re.finditer(f'“([^“”]{{20,420}})”\\s*([{USTLER}]+)', metin):
         no = int(m[2].translate({ord(u): str(i) for i, u in enumerate(USTLER)}))
-        if no > len(h['dipnot']) or re.match(r'\W*(Bunlar|Onlar|These|They)\b', m[1]):
+        if no > len(h['dipnot']) or UYGUNSUZ.search(m[1]):
             continue
         kunye = h['dipnot'][no - 1].rstrip('. ')
-        soz = {'metin': re.sub(f'[{USTLER}]', '', m[0]).strip(), 'kunye': kunye}
-        if re.search(r'\d+/\d+', kunye):
-            ayet = ayet or soz
-        else:
-            hadis = hadis or soz
+        ayet_mi = bool(re.search(r'\d+/\d+', kunye)) and not re.search(r'Müstedrek|Mustadrak', kunye)
+        once = metin[max(0, m.start() - 160):m.start()]
+        # Künye söyleyeni göstermez: Peygamberimize ait olduğu hutbede yazmayan söz hadis diye çıkmaz.
+        if not ayet_mi and (re.search(r'\bHz\.', once) or not PEYGAMBER.search(once + metin[m.end():m.end() + 60])):
+            continue
+        adaylar.append((ayet_mi, not metin[m.end():].strip(), {'metin': re.sub(f'[{USTLER}]', '', m[0][:m[0].index('”') + 1]).strip(), 'kunye': kunye}))
+    # Hutbenin kapanışında okunan söz önce gelir: tek başına durması için seçilmiştir. Virgülle biten en sona.
+    adaylar.sort(key=lambda a: (a[2]['metin'].endswith(',”'), not a[1]))
+    ayet, hadis = (next((soz for tur, _, soz in adaylar if tur == t), None) for t in (True, False))
     duz = re.sub(r'“[^”]*”', ' ⟂ ', yalin(h['metin']))
     cumleler = [c.strip() for c in re.split(r'(?<=[.!?…])\s+', duz) if '⟂' not in c]
     # "Şu soruları soralım: En son ... mı?": tek başına okunan kısmı alınır.
     sorular = [s for c in cumleler if c.endswith('?') and 25 <= len(s := c.split(': ')[-1]) <= 110 and not YASLANAN.search(s) and not GELECEK.search(s)]
-    uygun = [c for c in cumleler if 45 <= len(c) <= 170 and OGUT.search(c) and c.endswith('.') and not YASLANAN.search(c)]
+    uygun = [c for c in cumleler if 45 <= len(c) <= 170 and OGUT.search(c) and c.endswith('.') and not YASLANAN.search(c) and not UYGUNSUZ.search(c)]
     secilen = sorted(uygun, key=lambda c: abs(len(c) - 95))[:3]
     oz = {'sozler': sorted(secilen, key=metin.find), 'ayet': ayet, 'hadis': hadis, 'soru': sorular[0] if sorular else None}
     return oz if oz['sozler'] or ayet or hadis else None

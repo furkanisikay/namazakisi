@@ -28,6 +28,7 @@ export const hutbe: Sozluk['hutbe'] = {
     dil: '演讲语言',
     telefon: '演讲时放下手机',
     telefonOzeti: '仅在清真寺内手机一直拿在手中时',
+    soruOzeti: '仅在有问题的那几周',
   },
   bildirim: {
     konu: '今日演讲：{konu}',
