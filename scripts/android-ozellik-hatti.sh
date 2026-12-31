@@ -266,10 +266,6 @@ kapali_acik() {
 # scripts/kible-emulator-pozu.js'ten — cekirdek fonksiyonlarimizla tutarli poz.
 hazirlik_uygula() {
   case "$1" in
-    konum-akisi)
-      # Emulator konumu yalniz gonderildigi an verir: "Otomatik" beklerken taze okuma gelsin.
-      ( for _ in $(seq 60); do adb emu geo fix 28.9784 41.0082; sleep 2; done ) >/dev/null 2>&1 &
-      ;;
     masaustu)
       # Masaustu postur: mentese YATAY + yari acik. Fold'un ic ekraninda mentese dikeydir →
       # ekran dondurulur; Flip'te mentese zaten yatay. Yari acik = mentese acisi ~90.
