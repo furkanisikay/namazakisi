@@ -156,7 +156,7 @@ export const PaylasimModal: React.FC<PaylasimModalProps> = ({
           </View>
 
           {/* Butonlar */}
-          <View className="w-full flex-row space-x-4 mb-4">
+          <View className="w-full flex-row gap-3 mb-4">
             <TouchableOpacity
               className="flex-1 py-4 rounded-xl flex-row items-center justify-center space-x-2"
               style={{ backgroundColor: renkler.kartArkaplan, borderWidth: 1, borderColor: renkler.sinir }}
