@@ -24,6 +24,7 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     paylasilamadi: 'Bu enjamda paýlaşmak elýeter däl.',
     gorselPaylasin: 'Surat hökmünde paýlaşyň',
     logoGoster: 'Logotip',
+    arapcaSigmiyor: 'Arapça tekst bu surata sygmaýar.',
     hikayeNotu: 'Instagram, WhatsApp we Facebook hekaýalaryna doly gabat gelýär.',
     dun: 'Düýn',
     mealYok: 'Aýat arapça teksti bilen görkezilýär.',

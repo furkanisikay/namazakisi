@@ -141,7 +141,7 @@ describe('GununAyetiSayfasi', () => {
             fireEvent.press(e.getByTestId('gunun-ayeti-metin-paylas'));
             expect(paylas).toHaveBeenCalledWith({ message: ayetPaylasimMetni(dunku) });
             fireEvent.press(e.getByTestId('gunun-ayeti-baska-arka'));
-            expect(mockNavigate).toHaveBeenCalledWith('AyetPaylas', { ayetRef: dunku.ref });
+            expect(mockNavigate).toHaveBeenCalledWith('AyetPaylas', expect.objectContaining({ ayetRef: dunku.ref, gorunum: expect.objectContaining({ arka: expect.any(String), foto: null }) }));
             fireEvent.press(e.getByTestId('gunun-ayeti-geri'));
             expect(mockGoBack).not.toHaveBeenCalled();
             fireEvent.press(e.getByTestId('gunun-ayeti-zaman'));
@@ -211,6 +211,7 @@ describe('GununAyetiSayfasi', () => {
             fireEvent.press(e.getByTestId('onay-birincil'));
             await waitFor(() => expect(mockServis.duvarKagidiniSimdiUygula).toHaveBeenCalled());
             expect(mockServis.duvarAyariKaydet).toHaveBeenCalledWith({ ...VARSAYILAN_DUVAR_AYARI, acik: true });
+            expect(e.queryByTestId('gunun-ayeti-onizleme-kapat')).toBeNull();
             fireEvent.press(e.getByTestId('gunun-ayeti-onizleme'));
             expect(e.queryByTestId('gunun-ayeti-onizleme')).toBeNull();
         });
@@ -291,6 +292,16 @@ describe('GununAyetiSayfasi', () => {
             expect(mockNavigate).toHaveBeenCalledWith('DuvarDuzenleyici');
             fireEvent.press(e.getByTestId('gunun-ayeti-tamam'));
             await waitFor(() => expect(mockServis.duvarKagidiniSimdiUygula).toHaveBeenCalledTimes(1));
+        });
+
+        it('yer yalnız ana ekranken anahtar ve kalem kilit ekranı demez', async () => {
+            ayarla({ acik: true, yer: 'ana' });
+            const e = await ac();
+            expect(e.queryByText(/Kilit ekran/)).toBeNull();
+            expect(e.getByText(/^Ana ekran \|/)).toBeTruthy();
+            fireEvent.press(e.getByTestId('gunun-ayeti-kalem'));
+            expect(e.getByText('Ana ekran')).toBeTruthy();
+            expect(e.queryByText('Kilit ekranı')).toBeNull();
         });
 
         it('kalemde çarpı yazıyı eski hâline döndürür', async () => {
@@ -432,10 +443,13 @@ describe('GununAyetiSayfasi', () => {
             const e = await ac();
             expect(e.queryByTestId('gunun-ayeti-duvar-anahtar')).toBeNull();
             fireEvent.press(e.getByTestId('gunun-ayeti-kur'));
+            expect(e.getByText(/Bazı âlimler/)).toBeTruthy();
             fireEvent.press(e.getByTestId('gunun-ayeti-kisayollar'));
             expect(baglanti).toHaveBeenCalledWith('shortcuts://');
             fireEvent.press(e.getByTestId('gunun-ayeti-nasil-duracak'));
             expect(e.getByTestId('gunun-ayeti-onizleme')).toBeTruthy();
+            // Kişi istediği için açıldı: kendiliğinden kapanmaz, kapatma düğmesi görünür.
+            expect(e.getByTestId('gunun-ayeti-onizleme-kapat')).toBeTruthy();
             expect(mockServis.duvarKagidiDurumu).not.toHaveBeenCalled();
         });
 

@@ -19,6 +19,7 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     paylasilamadi: 'ఈ పరికరంలో షేర్ చేయడం అందుబాటులో లేదు.',
     gorselPaylasin: 'చిత్రంగా షేర్ చేయండి',
     logoGoster: 'లోగో',
+    arapcaSigmiyor: 'అరబిక్ వచనం ఈ చిత్రంలో సరిపోదు.',
     hikayeNotu: 'Instagram, WhatsApp, Facebook స్టోరీలకు సరిగ్గా సరిపోతుంది.',
     dun: 'నిన్న',
     mealYok: 'ఈ భాషలో ఇంకా అనువాదం లేదు; అరబిక్ పాఠం చూపబడుతుంది.',

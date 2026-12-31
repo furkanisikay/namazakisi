@@ -10,8 +10,9 @@ import { Depolama } from '../../../../data/local/Depolama';
 import { useMetin } from '../../../hooks/useMetin';
 import { Anahtar } from '../../common/Anahtar';
 import { kisaBildirimGoster } from '../../common/KisaBildirim';
+import { NotSatiri } from '../../ortak/NotSatiri';
 import { ayetGorseliniPaylas } from '../AyetGorseli';
-import type { DuvarOnizlemeProps } from '../duvar/DuvarOnizleme';
+import type { DuvarOnizlemeProps, DuvarYerlesimi } from '../duvar/DuvarOnizleme';
 import { HIKAYE_ORANI, HIKAYE_YAZI_MERKEZI, HikayeGorseli, hikayeTamGenisligi } from '../HikayeGorseli';
 import { PanelBasligi, PanelDugmesi } from './PanelParcalari';
 
@@ -42,13 +43,13 @@ export const PaylasPaneli: React.FC<Props> = ({ ayet, ayar, foto, yaziTipleri, o
   const m = s.gununAyeti;
   const gorselRef = React.useRef<ViewInstance>(null);
   const [mesgul, setMesgul] = React.useState(false);
-  const [logo, setLogo] = React.useState(true);
+  const [secim, setSecim] = React.useState({ logo: true, arapcali: true });
 
   React.useEffect(() => {
     let iptal = false;
-    Depolama.oku<{ logo?: unknown }>(DEPOLAMA_ANAHTARLARI.GUNUN_AYETI_PAYLASIM)
+    Depolama.oku<{ logo?: unknown; arapcali?: unknown }>(DEPOLAMA_ANAHTARLARI.GUNUN_AYETI_PAYLASIM)
       .then((k) => {
-        if (!iptal) setLogo(k?.logo !== false);
+        if (!iptal) setSecim({ logo: k?.logo !== false, arapcali: k?.arapcali !== false });
       })
       .catch(() => undefined);
     return () => {
@@ -56,14 +57,17 @@ export const PaylasPaneli: React.FC<Props> = ({ ayet, ayar, foto, yaziTipleri, o
     };
   }, []);
 
-  const logoDegistir = (acik: boolean) => {
-    setLogo(acik);
-    Depolama.guncelle<{ logo?: boolean }>(DEPOLAMA_ANAHTARLARI.GUNUN_AYETI_PAYLASIM, (eski) => ({ ...eski, logo: acik })).catch(() => undefined);
+  /** Uzun ayette Arapça sığmayıp düşebilir; anahtar açıkken sessiz kalmasın. */
+  const [arapcaDustu, setArapcaDustu] = React.useState(false);
+  const yerlesti = React.useCallback((y: DuvarYerlesimi) => setArapcaDustu(y.arapcaDustu), []);
+  const degistir = (degisen: Partial<typeof secim>) => {
+    setSecim((o) => ({ ...o, ...degisen }));
+    Depolama.guncelle<Partial<typeof secim>>(DEPOLAMA_ANAHTARLARI.GUNUN_AYETI_PAYLASIM, (eski) => ({ ...eski, ...degisen })).catch(() => undefined);
   };
 
   // Yazı hikâyenin ortasında ve düzenleyicideki boydan bağımsızdır (küçük boy hikâyede okunmaz).
-  const hikayeAyari = React.useMemo<DuvarKagidiAyari>(() => ({ ...ayar, yazi: { ...ayar.yazi, anaY: HIKAYE_YAZI_MERKEZI, olcek: 1, hiza: 'orta' } }), [ayar]);
-  const ortak = { ayar: hikayeAyari, ayet, foto, yaziTipleri, logo };
+  const hikayeAyari = React.useMemo<DuvarKagidiAyari>(() => ({ ...ayar, arapca: secim.arapcali, yazi: { ...ayar.yazi, anaY: HIKAYE_YAZI_MERKEZI, olcek: 1, hiza: 'orta' } }), [ayar, secim.arapcali]);
+  const ortak = { ayar: hikayeAyari, ayet, foto, yaziTipleri, logo: secim.logo };
 
   const gorseliPaylas = async () => {
     setMesgul(true);
@@ -79,6 +83,13 @@ export const PaylasPaneli: React.FC<Props> = ({ ayet, ayar, foto, yaziTipleri, o
   const metniPaylas = () => {
     Share.share({ message: ayetPaylasimMetni(ayet) }).catch(() => kisaBildirimGoster(m.sayfa.paylasilamadi));
   };
+
+  const anahtar = (testID: string, metin: string, acik: boolean, onDegistir: (acik: boolean) => void) => (
+    <View style={{ minHeight: 48, flexDirection: 'row', alignItems: 'center' }}>
+      <Text style={{ flex: 1, marginEnd: 8, fontSize: 14, fontWeight: '600', color: renkler.metin }}>{metin}</Text>
+      <Anahtar testID={testID} value={acik} onValueChange={onDegistir} trackColor={{ false: renkler.sinir, true: `${renkler.birincil}60` }} thumbColor={acik ? renkler.birincil : undefined} accessibilityLabel={metin} />
+    </View>
+  );
 
   return (
     <View>
@@ -98,14 +109,15 @@ export const PaylasPaneli: React.FC<Props> = ({ ayet, ayar, foto, yaziTipleri, o
           activeOpacity={0.85}
           style={{ width: ONIZLEME_G, height: ONIZLEME_G * HIKAYE_ORANI, borderRadius: 14, overflow: 'hidden' }}
         >
-          <HikayeGorseli {...ortak} genislik={ONIZLEME_G} kimlik="ayet-hikaye-kucuk" />
+          <HikayeGorseli {...ortak} genislik={ONIZLEME_G} kimlik="ayet-hikaye-kucuk" onYerlesim={yerlesti} />
         </TouchableOpacity>
         <View style={{ flex: 1, marginStart: 16, gap: 10 }}>
           <PanelDugmesi testID="gunun-ayeti-gorsel-paylas" genis ana ikon="image" metin={m.ekran.hikayede} mesgul={mesgul} onPress={() => void gorseliPaylas()} />
           <PanelDugmesi testID="gunun-ayeti-metin-paylas" genis ikon="align-left" metin={m.sayfa.metniPaylasin} onPress={metniPaylas} />
-          <View style={{ minHeight: 48, flexDirection: 'row', alignItems: 'center' }}>
-            <Text style={{ flex: 1, marginEnd: 8, fontSize: 14, fontWeight: '600', color: renkler.metin }}>{m.sayfa.logoGoster}</Text>
-            <Anahtar testID="gunun-ayeti-logo" value={logo} onValueChange={logoDegistir} trackColor={{ false: renkler.sinir, true: `${renkler.birincil}60` }} thumbColor={logo ? renkler.birincil : undefined} accessibilityLabel={m.sayfa.logoGoster} />
+          <View>
+            {ayet.meal && ayet.ar ? anahtar('gunun-ayeti-paylas-arapca', s.rehber.sayfa.secim.arapca, secim.arapcali, (arapcali) => degistir({ arapcali })) : null}
+            {arapcaDustu ? <NotSatiri testID="gunun-ayeti-paylas-arapca-not" metin={m.sayfa.arapcaSigmiyor} /> : null}
+            {anahtar('gunun-ayeti-logo', m.sayfa.logoGoster, secim.logo, (logo) => degistir({ logo }))}
           </View>
         </View>
       </View>
