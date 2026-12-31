@@ -1,0 +1,88 @@
+# tohum: yatsieksik
+# Rozet kutlamalari (yatsi vaktinde "Kıldım" gunu tamamlayinca siraya girer), kazanilmis rozet listesi, ates dugmesinin ekrani.
+appId: com.furkanisikay.namazakisi
+---
+- launchApp:
+    stopApp: true
+- extendedWaitUntil:
+    visible: "((Seri|Toparlanma modu|Streak|Recovery mode): .*|Devam edin|Continue)"
+    timeout: 90000
+- runFlow:
+    when:
+      visible:
+        id: "vakit-karti-kildim"
+    commands:
+      - tapOn:
+          id: "vakit-karti-kildim"
+          waitToSettleTimeoutMs: 400
+      - runFlow:
+          when:
+            visible: "(Yine de işaretleyin|Mark anyway)"
+          commands:
+            - tapOn: "(Yine de işaretleyin|Mark anyway)"
+- extendedWaitUntil:
+    visible:
+      id: "kutlama-devam"
+    timeout: 20000
+    optional: true
+- takeScreenshot: ozk/40-kutlama-1
+- tapOn:
+    id: "kutlama-paylas"
+    optional: true
+- waitForAnimationToEnd:
+    timeout: 2000
+- takeScreenshot: ozk/40-kutlama-paylas
+- back
+- waitForAnimationToEnd:
+    timeout: 1500
+- tapOn:
+    id: "kutlama-devam"
+    optional: true
+- waitForAnimationToEnd:
+    timeout: 1500
+- takeScreenshot: ozk/40-kutlama-2
+- tapOn:
+    id: "kutlama-devam"
+    optional: true
+- waitForAnimationToEnd:
+    timeout: 1500
+- takeScreenshot: ozk/40-kutlama-3
+- runFlow: _acilis.yaml
+- tapOn: "(Seri|Streak): .*"
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: ozk/40-seri-ekrani
+- tapOn:
+    id: "seri-karti-paylas"
+    optional: true
+- waitForAnimationToEnd:
+    timeout: 2000
+- takeScreenshot: ozk/40-seri-paylas
+- runFlow: _acilis.yaml
+- tapOn: "(İlerleme|Progress)"
+- extendedWaitUntil:
+    visible:
+      id: "gok-paneli-govde"
+    timeout: 60000
+- waitForAnimationToEnd:
+    timeout: 5000
+- takeScreenshot: ozk/40-ilerleme
+- scrollUntilVisible:
+    element:
+      id: "rozetler-bolumu"
+    direction: DOWN
+    timeout: 40000
+    visibilityPercentage: 60
+    optional: true
+- takeScreenshot: ozk/40-rozetler-ust
+- scroll
+- scroll
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: ozk/40-rozetler-alt
+- tapOn:
+    text: "(İlk Adım rozeti|First Step badge), .*"
+    optional: true
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: ozk/40-rozet-dokununca

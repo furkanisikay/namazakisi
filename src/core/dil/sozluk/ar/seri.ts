@@ -13,7 +13,6 @@ export const seri: Sozluk['seri'] = {
     kalanGun: cogul({ zero: 'بقي {n} يوم', one: 'بقي يوم واحد', two: 'بقي يومان', few: 'بقيت {n} أيام', many: 'بقي {n} يومًا', other: 'بقي {n} يوم' }),
     tamamlandi: 'اكتمل',
     paylasErisim: 'مشاركة تقدّمك',
-    paylasBuyuk: 'مشاركة تقدّمك',
   },
 
   hedefler: {
