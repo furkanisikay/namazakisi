@@ -38,7 +38,7 @@ export const ayarlar: Sozluk['ayarlar'] = {
     'sayfa-televizyon': { baslik: 'Ku dar telefishan', kelimeler: 'tv, telefishan, android tv, google tv, isku xir, qr, koodhka qr, shaashad weyn' },
     'sayfa-yedekleme': { baslik: 'Kaydka iyo isku-waafajinta', kelimeler: 'kayd, dhoofin, soo dejin, kaydi, isku-waafajin, backup' },
     'sayfa-yardim': { baslik: 'Caawimo', kelimeler: 'caawimo, dejin, hage, dib u bilow dejinta' },
-    'sayfa-tani': { baslik: 'Soo sheeg dhibaato', kelimeler: 'baaritaan, soo sheeg dhibaato, jawaab celin, khalad, cillad' },
+    'sayfa-tani': { baslik: 'Noo soo qor', kelimeler: 'Codsi baan qabaa, baaritaan, soo sheeg dhibaato, jawaab celin, khalad, cillad' },
     'sayfa-nelerYeni': { baslik: 'Waxa cusub', kelimeler: 'astaan cusub, cusboonaysiin, waxa cusub' },
     'sayfa-hakkinda': { baslik: 'Ku saabsan', kelimeler: 'ku saabsan, nooc, xiriir' },
     konumModu: { baslik: 'Qaabka goobta', kelimeler: 'toos, gacan, qaabka goobta, gps' },

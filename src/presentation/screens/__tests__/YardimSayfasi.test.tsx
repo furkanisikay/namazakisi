@@ -52,7 +52,7 @@ describe('YardimSayfasi', () => {
   // AyarSatiri dokunuşu önce geri bildirimi bekler (async) → gezinme bir mikro görev sonra.
   it('satırlar kendi sayfalarına gider', async () => {
     const { getByText } = render(<YardimSayfasi />);
-    fireEvent.press(getByText('Sorun bildirin'));
+    fireEvent.press(getByText('Bize yazın'));
     await waitFor(() => expect(mockNavigate).toHaveBeenLastCalledWith('TaniGeriBildirim'));
     fireEvent.press(getByText('Neler yeni'));
     await waitFor(() => expect(mockNavigate).toHaveBeenLastCalledWith('NelerYeni'));

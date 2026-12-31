@@ -39,7 +39,7 @@ export const ayarlar: Sozluk['ayarlar'] = {
     'sayfa-televizyon': { baslik: 'Isama su TV', kelimeler: 'tv, telebisyun, android tv, google tv, ikunekta, qr, qr code, masla a screen' },
     'sayfa-yedekleme': { baslik: 'Backup endu sync', kelimeler: 'backup, export, import, sync' },
     'sayfa-yardim': { baslik: 'Tabang', kelimeler: 'tabang, setup, wizard, ulitin su setup, help' },
-    'sayfa-tani': { baslik: 'Ipakatawan su problema', kelimeler: 'diagnostics, problema, feedback, sala, bug' },
+    'sayfa-tani': { baslik: 'Isulatan kami nu', kelimeler: 'Aden pangni ku, diagnostics, problema, feedback, sala, bug' },
     'sayfa-nelerYeni': { baslik: 'Ngin i bagu', kelimeler: "bagu a feature, update, ngin i bagu, what's new" },
     'sayfa-hakkinda': { baslik: 'Pantag sa app', kelimeler: 'pantag sa app, bersyun, about, contact' },
     konumModu: { baslik: 'Mode nu lokasyun', kelimeler: 'otomatik, sa lima, mode nu lokasyun, gps' },

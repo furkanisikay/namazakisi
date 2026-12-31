@@ -38,7 +38,7 @@ export const ayarlar: Sozluk['ayarlar'] = {
     'sayfa-televizyon': { baslik: 'Añadir un televisor', kelimeler: 'tv, televisor, televisión, android tv, google tv, vincular, qr, código qr, pantalla grande' },
     'sayfa-yedekleme': { baslik: 'Copia de seguridad y sincronización', kelimeler: 'copia de seguridad, exportar, importar, respaldo, sincronización' },
     'sayfa-yardim': { baslik: 'Ayuda', kelimeler: 'ayuda, configuración, asistente, volver a configurar' },
-    'sayfa-tani': { baslik: 'Informar de un problema', kelimeler: 'diagnóstico, informar de un problema, comentarios, error, fallo' },
+    'sayfa-tani': { baslik: 'Escríbanos', kelimeler: 'Tengo una petición, diagnóstico, informar de un problema, comentarios, error, fallo' },
     'sayfa-nelerYeni': { baslik: 'Novedades', kelimeler: 'nueva función, actualización, novedades' },
     'sayfa-hakkinda': { baslik: 'Acerca de', kelimeler: 'acerca de, versión, contacto' },
     konumModu: { baslik: 'Modo de ubicación', kelimeler: 'automático, manual, modo de ubicación, gps' },

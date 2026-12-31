@@ -223,6 +223,23 @@ describe('Logger', () => {
     });
   });
 
+  it('NOBETCI: teknik kayit kapaliyken de HATALAR saklanir, Error metne dokulur', async () => {
+    await Logger.setEnabled(false);
+    Logger.error('T', 'okunamadi', new Error('bozuk veri'));
+    expect(Logger.getLogs()).toHaveLength(1);
+    expect(Logger.exportLogs()).toContain('bozuk veri');
+  });
+
+  it('NOBETCI: arka plan baglaminda (initialize cagrilmadan) yazilan hata diskteki kaydi ezmez', async () => {
+    (Logger as unknown as { initialized: boolean }).initialized = false;
+    const eski: LogEntry = { timestamp: Date.now(), level: LogLevel.ERROR, tag: 'T', message: 'diskteki' };
+    (AsyncStorage.getItem as jest.Mock).mockImplementation((a: string) =>
+      Promise.resolve(a === LOGLAR_ANAHTARI ? JSON.stringify([eski]) : null));
+    Logger.error('T', 'yeni');
+    await Logger.initialize();
+    expect(Logger.getLogs().map((l) => l.message)).toEqual(['yeni', 'diskteki']);
+  });
+
   describe('getLogsByLevel', () => {
     beforeEach(async () => {
       await Logger.setEnabled(true);

@@ -39,7 +39,7 @@ export const ayarlar: Sozluk['ayarlar'] = {
     'sayfa-televizyon': { baslik: 'டிவியைச் சேர்க்க', kelimeler: 'டிவி, தொலைக்காட்சி, android tv, google tv, இணை, qr, qr குறியீடு, பெரிய திரை' },
     'sayfa-yedekleme': { baslik: 'காப்புப் பிரதி மற்றும் ஒத்திசைவு', kelimeler: 'காப்புப் பிரதி, ஏற்றுமதி, இறக்குமதி, மீட்டெடு, ஒத்திசைவு' },
     'sayfa-yardim': { baslik: 'உதவி', kelimeler: 'உதவி, அமைவு, வழிகாட்டி, அமைவை மீண்டும் தொடங்கு' },
-    'sayfa-tani': { baslik: 'சிக்கலைத் தெரிவிக்க', kelimeler: 'கண்டறிதல், சிக்கலைத் தெரிவி, கருத்து, பிழை' },
+    'sayfa-tani': { baslik: 'எங்களுக்கு எழுதுக', kelimeler: 'ஒரு கோரிக்கை உள்ளது, கண்டறிதல், சிக்கலைத் தெரிவி, கருத்து, பிழை' },
     'sayfa-nelerYeni': { baslik: 'புதியவை', kelimeler: 'புதிய அம்சம், புதுப்பிப்பு, புதியவை' },
     'sayfa-hakkinda': { baslik: 'அறிமுகம்', kelimeler: 'அறிமுகம், பதிப்பு, தொடர்பு' },
     konumModu: { baslik: 'இருப்பிடப் பயன்முறை', kelimeler: 'தானியங்கி, கைமுறை, இருப்பிடப் பயன்முறை, gps' },

@@ -387,6 +387,8 @@ export const DEPOLAMA_ANAHTARLARI = {
   SERI_ONARILDI: '@namaz_akisi/seri_onarildi',
   // Tanı/sorun bildir sistemi
   TANI_HATIRLATMA_ACIK: '@namaz_akisi/tani_hatirlatma_acik',
+  /** Yakalanan kapanmalar ve sorulmuş olanlar. Cihaza özgü → YEDEĞE GİRMEZ. */
+  COKME_DEFTERI: '@namaz_akisi/cokme_defteri',
   /** Son dışa aktarma zamanı (ISO). Cihaza özgü eylem geçmişi — YEDEĞE GİRMEZ. */
   SON_DISA_AKTARMA: '@namaz_akisi/son_disa_aktarma',
   /**

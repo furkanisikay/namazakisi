@@ -38,7 +38,7 @@ export const ayarlar: Sozluk['ayarlar'] = {
     'sayfa-televizyon': { baslik: 'Προσθήκη τηλεόρασης', kelimeler: 'tv, τηλεόραση, android tv, google tv, σύζευξη, qr, κωδικός qr, μεγάλη οθόνη' },
     'sayfa-yedekleme': { baslik: 'Αντίγραφα και συγχρονισμός', kelimeler: 'αντίγραφο ασφαλείας, εξαγωγή, εισαγωγή, δημιουργία αντιγράφου, συγχρονισμός' },
     'sayfa-yardim': { baslik: 'Βοήθεια', kelimeler: 'βοήθεια, ρύθμιση, οδηγός, επανάληψη ρύθμισης' },
-    'sayfa-tani': { baslik: 'Αναφορά προβλήματος', kelimeler: 'διάγνωση, αναφορά προβλήματος, σχόλια, σφάλμα, πρόβλημα' },
+    'sayfa-tani': { baslik: 'Γράψτε μας', kelimeler: 'Έχω ένα αίτημα, διάγνωση, αναφορά προβλήματος, σχόλια, σφάλμα, πρόβλημα' },
     'sayfa-nelerYeni': { baslik: 'Τι νέο υπάρχει', kelimeler: 'νέα λειτουργία, ενημέρωση, τι νέο υπάρχει' },
     'sayfa-hakkinda': { baslik: 'Πληροφορίες', kelimeler: 'πληροφορίες, έκδοση, επικοινωνία' },
     konumModu: { baslik: 'Λειτουργία τοποθεσίας', kelimeler: 'αυτόματα, χειροκίνητα, λειτουργία τοποθεσίας, gps' },

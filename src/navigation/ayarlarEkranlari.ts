@@ -12,6 +12,7 @@
 import type { GunlukIcerik } from '../core/icerik/gununAyeti';
 import type { DuvarKagidiAyari } from '../core/icerik/gununAyetiYuku';
 import type { NamazId } from '../core/rehber/namazlar';
+import type { SorunKonusu } from '../core/tani/mektup';
 export const AYARLAR_EKRANLARI = [
   'AyarlarAna',
   // Sade tasarım (Dalga 3): görev bazlı yeni sayfalar
@@ -101,6 +102,8 @@ export type AyarlarStackParamList = Record<AyarlarEkranAdi, OrtakAyarParametrele
   CumaHutbesi: (OrtakAyarParametreleri & { tarih?: string }) | undefined;
   /** `vurgu`: özdeki sözün sırası; metin ona kaydırılır. */
   HutbeMetni: OrtakAyarParametreleri & { tarih: string; vurgu?: number };
+  /** `konu`: sorun bu konu seçili açılır (kapanma kartı, açılmayan ekran). */
+  TaniGeriBildirim: (OrtakAyarParametreleri & { konu?: SorunKonusu }) | undefined;
   /** `bilgi`: seçim ne olursa olsun bilgiler okunur; `cevap`: sorunun cevabı açık gelir (widget dokunuşunda sorgudan "1"). */
   GununAyeti: (OrtakAyarParametreleri & { anaEkrandan?: boolean; icerik?: GunlukIcerik; cevap?: boolean | string }) | undefined;
   /** `ayetRef`: paylaşılacak ayet ("62:9"); yoksa şu anki ayet. `bilgi`: liste bilgilerden kurulur. */

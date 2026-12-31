@@ -38,7 +38,7 @@ export const ayarlar: Sozluk['ayarlar'] = {
     'sayfa-televizyon': { baslik: 'Fi tẹlifíṣọ̀n kún un', kelimeler: 'tẹlifíṣọ̀n, tv, android tv, google tv, so pọ̀, qr, kóòdù qr, ojú-ìbòjú ńlá' },
     'sayfa-yedekleme': { baslik: 'Ẹ̀dà ìpamọ́ àti ìbámu', kelimeler: 'ẹ̀dà ìpamọ́, gbé jáde, gbé wọlé, ìbámu' },
     'sayfa-yardim': { baslik: 'Ìrànlọ́wọ́', kelimeler: 'ìrànlọ́wọ́, ìṣètò, olùtọ́sọ́nà, tún ìṣètò bẹ̀rẹ̀' },
-    'sayfa-tani': { baslik: 'Fi ìṣòro tó wa létí', kelimeler: 'àyẹ̀wò, fi ìṣòro tó wa létí, èsì, àṣìṣe, kòkòrò' },
+    'sayfa-tani': { baslik: 'Ẹ kọ̀wé sí wa', kelimeler: 'Mo ní ìbéèrè, àyẹ̀wò, fi ìṣòro tó wa létí, èsì, àṣìṣe, kòkòrò' },
     'sayfa-nelerYeni': { baslik: 'Kí ló jẹ́ tuntun', kelimeler: 'ẹ̀yà tuntun, àfikún, kí ló jẹ́ tuntun' },
     'sayfa-hakkinda': { baslik: 'Nípa', kelimeler: 'nípa, ẹ̀dà, ìbánisọ̀rọ̀' },
     konumModu: { baslik: 'Ipò ibùdó', kelimeler: 'aládàáṣe, pẹ̀lú ọwọ́, ipò ibùdó, gps' },

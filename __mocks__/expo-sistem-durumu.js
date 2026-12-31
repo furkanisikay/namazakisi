@@ -12,5 +12,6 @@
 const sistemModuluVarMi = jest.fn().mockReturnValue(false);
 const hamSistemDurumuAl = jest.fn().mockResolvedValue(null);
 const sistemDurumunuDinle = jest.fn().mockImplementation(() => ({ remove: jest.fn() }));
+const hamCokmeleriAl = jest.fn().mockResolvedValue([]);
 
-module.exports = { sistemModuluVarMi, hamSistemDurumuAl, sistemDurumunuDinle };
+module.exports = { hamCokmeleriAl, sistemModuluVarMi, hamSistemDurumuAl, sistemDurumunuDinle };
