@@ -65,7 +65,7 @@
     <string name="kildim_onayi">"ನಮಾಝ್ ಮಾಡಿದೆ" ದೃಢೀಕರಿಸಿ</string>
     <string name="vazgecin">ರದ್ದುಮಾಡಿ</string>
     <string name="vazgec">ರದ್ದುಮಾಡಿ</string>
-    <string name="kerahat_vaktindesiniz">ಈಗ ಮಕ್ರೂಹ್ ಸಮಯ.</string>
+    <string name="gurub_namaza_dur">ಸೂರ್ಯ ಮುಳುಗುವ ಮೊದಲು ನಮಾಝಿಗೆ ನಿಲ್ಲಿರಿ</string>
     <string name="kilindi_dua">ನಿರ್ವಹಿಸಲಾಗಿದೆ. %1$s</string>
     <!-- Namaz modu (ui/CamiSatirlari) -->
     <string name="namaz_modu_acik_aciklama">ನಮಾಝ್ ಮೋಡ್ ಆನ್, ಮುಕ್ತಾಯ %1$s. ಆಫ್ ಮಾಡಲು ಟ್ಯಾಪ್ ಮಾಡಿ</string>
@@ -156,4 +156,5 @@
     <string name="cami_erisim">%1$s: %2$s. %3$s</string>
     <string name="telefonda_acildi">ಫೋನ್‌ನಲ್ಲಿ ತೆರೆಯಲಾಗಿದೆ</string>
     <string name="telefona_ulasilamadi">ನಿಮ್ಮ ಫೋನ್ ತಲುಪಲಾಗುತ್ತಿಲ್ಲ</string>
+    <string name="pil_vakte_yetmeyebilir">ವಾಚ್‌ನ ಬ್ಯಾಟರಿ ಕಡಿಮೆಯಾಗುತ್ತಿದೆ. ಫೋನ್ ಜೊತೆಯಲ್ಲಿಡಿ.</string>
 </resources>

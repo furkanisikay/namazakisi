@@ -65,7 +65,7 @@
     <string name="kildim_onayi">ยืนยันว่าละหมาดแล้ว</string>
     <string name="vazgecin">ยกเลิก</string>
     <string name="vazgec">ยกเลิก</string>
-    <string name="kerahat_vaktindesiniz">ขณะนี้เป็นเวลาที่ห้ามละหมาด</string>
+    <string name="gurub_namaza_dur">จงละหมาดก่อนดวงอาทิตย์ตก</string>
     <string name="kilindi_dua">ละหมาดแล้ว %1$s</string>
     <!-- Namaz modu (ui/CamiSatirlari) -->
     <string name="namaz_modu_acik_aciklama">โหมดละหมาดเปิดอยู่ สิ้นสุด %1$s แตะเพื่อปิด</string>
@@ -156,4 +156,5 @@
     <string name="cami_erisim">%1$s: %2$s %3$s</string>
     <string name="telefonda_acildi">เปิดบนโทรศัพท์แล้ว</string>
     <string name="telefona_ulasilamadi">เชื่อมต่อโทรศัพท์ไม่ได้</string>
+    <string name="pil_vakte_yetmeyebilir">แบตเตอรี่นาฬิกาใกล้หมด โปรดพกโทรศัพท์ไว้กับตัว</string>
 </resources>

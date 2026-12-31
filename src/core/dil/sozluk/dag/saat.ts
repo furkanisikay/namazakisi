@@ -10,6 +10,7 @@ export const saat: Sozluk['saat'] = {
       'Yi nuu koŋko n-nyɛɣisiri, dinzuɣu ŋun gbihiri yi sani bi yiɣisiri. Yi yi bi kpihi li wɔɔchi zuɣu, yi tilifoŋ ni kum minti {dk} nyaaŋa. Namaz Akışı yi ka yi wɔɔchi zuɣu bee di bi palli, yi tilifoŋ ni kum minti {dk} nyaaŋa asiba kam.',
     saatAciklamaIos:
       'Yi nuu koŋko n-nyɛɣisiri, dinzuɣu ŋun gbihiri yi sani bi yiɣisiri. Yi yi bi kpihi li wɔɔchi zuɣu, yi iPhone ni kum minti {dk} nyaaŋa.',
+    yedekAciklama: 'Yi yi bi kpihi li wɔɔchi zuɣu, yi tilifoŋ ni kum minti {dk} nyaaŋa.',
     ikisiBaslik: 'Di ayi zaa zuɣu',
     ikisiAciklama: 'Wɔɔchi mini tilifoŋ kumdi taba; yi yi kpihi li wɔɔchi zuɣu, tilifoŋ gba ni kpihi.',
     ikisiAciklamaIos: 'Wɔɔchi mini iPhone kumdi taba; yi yi kpihi li wɔɔchi zuɣu, iPhone gba ni kpihi.',

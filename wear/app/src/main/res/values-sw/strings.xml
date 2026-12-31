@@ -65,7 +65,7 @@
     <string name="kildim_onayi">Thibitisha Nimeswali</string>
     <string name="vazgecin">Ghairi</string>
     <string name="vazgec">Ghairi</string>
-    <string name="kerahat_vaktindesiniz">Sasa ni wakati wa makruhu.</string>
+    <string name="gurub_namaza_dur">Simamisha Swala kabla jua halijazama</string>
     <string name="kilindi_dua">Imeswaliwa. %1$s</string>
     <!-- Namaz modu (ui/CamiSatirlari) -->
     <string name="namaz_modu_acik_aciklama">Hali ya Swala imewashwa, inaisha %1$s. Gusa ili kuizima</string>
@@ -156,4 +156,5 @@
     <string name="cami_erisim">%1$s: %2$s. %3$s</string>
     <string name="telefonda_acildi">Imefunguliwa kwenye simu yako</string>
     <string name="telefona_ulasilamadi">Simu yako haifikiki</string>
+    <string name="pil_vakte_yetmeyebilir">Betri ya saa inakaribia kuisha. Beba simu yako.</string>
 </resources>

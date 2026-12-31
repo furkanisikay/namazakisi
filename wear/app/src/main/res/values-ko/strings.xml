@@ -65,7 +65,7 @@
     <string name="kildim_onayi">예배 드렸어요 확인</string>
     <string name="vazgecin">취소</string>
     <string name="vazgec">취소</string>
-    <string name="kerahat_vaktindesiniz">지금은 예배를 삼가는 시간입니다.</string>
+    <string name="gurub_namaza_dur">해가 지기 전에 예배하러 일어서세요</string>
     <string name="kilindi_dua">예배 완료. %1$s</string>
     <!-- Namaz modu (ui/CamiSatirlari) -->
     <string name="namaz_modu_acik_aciklama">예배 모드 켜짐, %1$s 종료. 탭하면 끕니다</string>
@@ -156,4 +156,5 @@
     <string name="cami_erisim">%1$s: %2$s. %3$s</string>
     <string name="telefonda_acildi">휴대전화에서 열었습니다</string>
     <string name="telefona_ulasilamadi">휴대전화에 연결할 수 없습니다</string>
+    <string name="pil_vakte_yetmeyebilir">시계 배터리가 얼마 남지 않았습니다. 휴대전화를 챙기세요.</string>
 </resources>

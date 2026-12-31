@@ -65,7 +65,7 @@
     <string name="kildim_onayi">Bekräfta Jag har bett</string>
     <string name="vazgecin">Avbryt</string>
     <string name="vazgec">Avbryt</string>
-    <string name="kerahat_vaktindesiniz">Det är makruh-tid nu.</string>
+    <string name="gurub_namaza_dur">Förrätta bönen innan solen går ner</string>
     <string name="kilindi_dua">Förrättad. %1$s</string>
     <!-- Namaz modu (ui/CamiSatirlari) -->
     <string name="namaz_modu_acik_aciklama">Böneläge på, slutar %1$s. Tryck för att stänga av</string>
@@ -156,4 +156,5 @@
     <string name="cami_erisim">%1$s: %2$s. %3$s</string>
     <string name="telefonda_acildi">Öppnades på telefonen</string>
     <string name="telefona_ulasilamadi">Telefonen kan inte nås</string>
+    <string name="pil_vakte_yetmeyebilir">Klockans batteri börjar ta slut. Ta med dig telefonen.</string>
 </resources>

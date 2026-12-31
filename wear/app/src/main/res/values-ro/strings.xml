@@ -65,7 +65,7 @@
     <string name="kildim_onayi">Confirmați M-am rugat</string>
     <string name="vazgecin">Anulați</string>
     <string name="vazgec">Anulați</string>
-    <string name="kerahat_vaktindesiniz">Acum este timp makruh.</string>
+    <string name="gurub_namaza_dur">Rugați-vă înainte de apusul soarelui</string>
     <string name="kilindi_dua">Efectuată. %1$s</string>
     <!-- Namaz modu (ui/CamiSatirlari) -->
     <string name="namaz_modu_acik_aciklama">Modul rugăciune activat, se încheie la %1$s. Atingeți pentru a-l dezactiva</string>
@@ -156,4 +156,5 @@
     <string name="cami_erisim">%1$s: %2$s. %3$s</string>
     <string name="telefonda_acildi">Deschis pe telefon</string>
     <string name="telefona_ulasilamadi">Telefonul nu poate fi accesat</string>
+    <string name="pil_vakte_yetmeyebilir">Bateria ceasului este pe terminate. Luați telefonul cu dvs.</string>
 </resources>

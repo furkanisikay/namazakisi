@@ -65,7 +65,7 @@
     <string name="kildim_onayi">Потвърдете „Изпълних“</string>
     <string name="vazgecin">Отказ</string>
     <string name="vazgec">Отказ</string>
-    <string name="kerahat_vaktindesiniz">Сега е нежелано време.</string>
+    <string name="gurub_namaza_dur">Застанете за намаз преди залеза</string>
     <string name="kilindi_dua">Изпълнен. %1$s</string>
     <!-- Namaz modu (ui/CamiSatirlari) -->
     <string name="namaz_modu_acik_aciklama">Режим „Намаз“ е вкл., до %1$s. Докоснете, за да го изключите</string>
@@ -156,4 +156,5 @@
     <string name="cami_erisim">%1$s: %2$s. %3$s</string>
     <string name="telefonda_acildi">Отворено на телефона</string>
     <string name="telefona_ulasilamadi">Телефонът ви е недостъпен</string>
+    <string name="pil_vakte_yetmeyebilir">Батерията на часовника е на изчерпване. Вземете телефона със себе си.</string>
 </resources>

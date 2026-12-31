@@ -94,4 +94,6 @@
   <string name="asistan_vakit_okunamadi">Ba a iya karanta bayanan lokacin salla ba.</string>
   <string name="asistan_isaretleme_yapilamadi">Ba a iya yin alamar salla ba.</string>
   <string name="asistan_aciklama">Kuna iya tambayar lokutan salla, yin alamar an yi sallar yanzu da buɗe shafin Alƙibla.</string>
+  <string name="saatiniz_doldu">Agogonku ma ya cika caji</string>
+  <string name="saat_sarjda_telefon_calar">Agogonku ba ya ƙara lokacin da yake caji; wayarku ce za ta ƙara maimakon haka.</string>
 </resources>

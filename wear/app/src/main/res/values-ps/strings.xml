@@ -65,7 +65,7 @@
     <string name="kildim_onayi">«لمونځ مې وکړ» تایید کړئ</string>
     <string name="vazgecin">لغوه یې کړئ</string>
     <string name="vazgec">لغوه</string>
-    <string name="kerahat_vaktindesiniz">اوس مکروه وخت دی.</string>
+    <string name="gurub_namaza_dur">د لمر له لوېدو مخکې لمانځه ته ودرېږه</string>
     <string name="kilindi_dua">ادا شو. %1$s</string>
     <!-- Namaz modu (ui/CamiSatirlari) -->
     <string name="namaz_modu_acik_aciklama">د لمانځه حالت فعال دی، پای %1$s. د بندولو لپاره یې کېکاږئ</string>
@@ -156,4 +156,5 @@
     <string name="cami_erisim">%1$s: %2$s. %3$s</string>
     <string name="telefonda_acildi">په موبایل کې پرانیستل شو</string>
     <string name="telefona_ulasilamadi">موبایل ته لاسرسی نشته</string>
+    <string name="pil_vakte_yetmeyebilir">د ساعت بټرۍ کمېږي. موبایل له ځان سره وساتئ.</string>
 </resources>

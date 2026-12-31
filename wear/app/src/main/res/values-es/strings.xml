@@ -65,7 +65,7 @@
     <string name="kildim_onayi">Confirmar «Ya recé»</string>
     <string name="vazgecin">Cancelar</string>
     <string name="vazgec">Cancelar</string>
-    <string name="kerahat_vaktindesiniz">Ahora es tiempo makruh.</string>
+    <string name="gurub_namaza_dur">Rece antes de la puesta del sol</string>
     <string name="kilindi_dua">Rezado. %1$s</string>
     <!-- Namaz modu (ui/CamiSatirlari) -->
     <string name="namaz_modu_acik_aciklama">Modo rezo activado, termina %1$s. Toque para desactivarlo</string>
@@ -156,4 +156,5 @@
     <string name="cami_erisim">%1$s: %2$s. %3$s</string>
     <string name="telefonda_acildi">Abierto en su teléfono</string>
     <string name="telefona_ulasilamadi">No se puede conectar con su teléfono</string>
+    <string name="pil_vakte_yetmeyebilir">La batería del reloj se está agotando. Lleve el teléfono con usted.</string>
 </resources>

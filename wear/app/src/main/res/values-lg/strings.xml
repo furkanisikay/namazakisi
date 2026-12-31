@@ -65,7 +65,7 @@
     <string name="kildim_onayi">Kakasa Nsaaze</string>
     <string name="vazgecin">Sazaamu</string>
     <string name="vazgec">Sazaamu</string>
-    <string name="kerahat_vaktindesiniz">Kati kiseera ekikyayibwa.</string>
+    <string name="gurub_namaza_dur">Yimirira osaale ng’enjuba tennagwa</string>
     <string name="kilindi_dua">Esaaliddwa. %1$s</string>
     <!-- Namaz modu (ui/CamiSatirlari) -->
     <string name="namaz_modu_acik_aciklama">Engeri y’esswala eri ku, eggwaako %1$s. Nyiga ogiggyeko</string>
@@ -156,4 +156,5 @@
     <string name="cami_erisim">%1$s: %2$s. %3$s</string>
     <string name="telefonda_acildi">Egguddwa ku ssimu yo</string>
     <string name="telefona_ulasilamadi">Essimu yo tetuukika</string>
+    <string name="pil_vakte_yetmeyebilir">Bbaatule y’essaawa eggwaawo. Twala essimu yo.</string>
 </resources>

@@ -65,7 +65,7 @@
     <string name="kildim_onayi">\"Ani salaateera\" mirkaneessaa</string>
     <string name="vazgecin">Dhiisaa</string>
     <string name="vazgec">Dhiisaa</string>
-    <string name="kerahat_vaktindesiniz">Amma yeroo jibbamaa dha.</string>
+    <string name="gurub_namaza_dur">Osoo aduun hin lixin salaataaf dhaabadhu</string>
     <string name="kilindi_dua">Salaatameera. %1$s</string>
     <!-- Namaz modu (ui/CamiSatirlari) -->
     <string name="namaz_modu_acik_aciklama">Haalli salaataa banaa dha, %1$s xumurama. Cufuuf tuqaa</string>
@@ -156,4 +156,5 @@
     <string name="cami_erisim">%1$s: %2$s. %3$s</string>
     <string name="telefonda_acildi">Bilbila keessan irratti baneera</string>
     <string name="telefona_ulasilamadi">Bilbilli keessan hin argamu</string>
+    <string name="pil_vakte_yetmeyebilir">Baatiriin sa\'aatii dhumaa jira. Bilbila keessan of biratti qabadhaa.</string>
 </resources>

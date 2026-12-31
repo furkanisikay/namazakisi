@@ -65,7 +65,7 @@
     <string name="kildim_onayi">“ሰገድኩ”ን አረጋግጥ</string>
     <string name="vazgecin">ሰርዝ</string>
     <string name="vazgec">ሰርዝ</string>
-    <string name="kerahat_vaktindesiniz">አሁን ሶላት ክልክል የሆነበት ወቅት ነው።</string>
+    <string name="gurub_namaza_dur">ፀሐይ ከመግባቷ በፊት ለሶላት ቁም</string>
     <string name="kilindi_dua">ተሰግዷል። %1$s</string>
     <!-- Namaz modu (ui/CamiSatirlari) -->
     <string name="namaz_modu_acik_aciklama">የሶላት ሁነታ በርቷል፣ በ%1$s ያበቃል። ለማጥፋት ይንኩ</string>
@@ -156,4 +156,5 @@
     <string name="cami_erisim">%1$s፦ %2$s። %3$s</string>
     <string name="telefonda_acildi">በስልክዎ ላይ ተከፍቷል</string>
     <string name="telefona_ulasilamadi">ስልክዎ ሊደረስበት አልቻለም</string>
+    <string name="pil_vakte_yetmeyebilir">የሰዓቱ ባትሪ እያለቀ ነው። ስልክዎን ይዘው ይቆዩ።</string>
 </resources>

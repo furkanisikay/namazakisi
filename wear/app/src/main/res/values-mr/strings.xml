@@ -65,7 +65,7 @@
     <string name="kildim_onayi">"नमाज पढली" ची पुष्टी करा</string>
     <string name="vazgecin">रद्द करा</string>
     <string name="vazgec">रद्द करा</string>
-    <string name="kerahat_vaktindesiniz">आता मकरूह वेळ आहे.</string>
+    <string name="gurub_namaza_dur">सूर्य मावळण्यापूर्वी नमाजसाठी उभे राहा</string>
     <string name="kilindi_dua">अदा झाली. %1$s</string>
     <!-- Namaz modu (ui/CamiSatirlari) -->
     <string name="namaz_modu_acik_aciklama">नमाज मोड सुरू, %1$s ला संपेल. बंद करण्यासाठी टॅप करा</string>
@@ -156,4 +156,5 @@
     <string name="cami_erisim">%1$s: %2$s. %3$s</string>
     <string name="telefonda_acildi">तुमच्या फोनवर उघडले</string>
     <string name="telefona_ulasilamadi">तुमच्या फोनशी संपर्क होऊ शकत नाही</string>
+    <string name="pil_vakte_yetmeyebilir">घड्याळाची बॅटरी कमी होत आहे. फोन सोबत ठेवा.</string>
 </resources>

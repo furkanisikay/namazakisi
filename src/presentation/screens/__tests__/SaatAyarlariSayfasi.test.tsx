@@ -4,7 +4,7 @@
  * sabah 3 dk geç çaldırır; "yalnız saatte" anons, saat şarjda/bağlantısızken hiç duyulmaz.
  */
 import React from 'react';
-import { act, render } from '@testing-library/react-native';
+import { act, fireEvent, render } from '@testing-library/react-native';
 import { Platform } from 'react-native';
 import { SaatAyarlariSayfasi } from '../SaatAyarlariSayfasi';
 import { useRenkler } from '../../../core/theme';
@@ -13,8 +13,9 @@ import { ingilizceyeGec, turkceKalanlar } from '../../../__tests__/yardimci/ingi
 
 jest.mock('../../../core/theme', () => ({ useRenkler: jest.fn() }));
 jest.mock('@react-navigation/native', () => ({ useNavigation: () => ({ navigate: jest.fn() }) }));
+const mockGuncelle = jest.fn();
 jest.mock('../../hooks/useSaatAyarlari', () => ({
-    useSaatAyarlari: () => ({ ayarlar: { uyandirmaYeri: 'saat', anonsYeri: 'saat' }, guncelle: jest.fn() }),
+    useSaatAyarlari: () => ({ ayarlar: { uyandirmaYeri: 'saat', anonsYeri: 'saat' }, guncelle: mockGuncelle }),
 }));
 jest.mock('@expo/vector-icons/FontAwesome5', () => {
     const { Text } = require('react-native');
@@ -52,6 +53,17 @@ describe('SaatAyarlariSayfasi', () => {
         const { getByText } = render(<SaatAyarlariSayfasi />);
         expect(getByText(/Camideyken ya\s+da Namaz modu açıkken saatiniz de konuşmaz/)).toBeTruthy();
         expect(VARSAYILAN_SAAT_AYARLARI.anonsYeri).toBe('otomatik');
+    });
+
+    it('hatırlatmalarda "önce bilek" seçilir ve geri alınır; kapalı gelir', () => {
+        const { getAllByRole } = render(<SaatAyarlariSayfasi />);
+        // Uyandırma üç seçenek, ardından hatırlatmalar iki seçenek.
+        const [ikisi, bilek] = getAllByRole('radio').slice(3, 5);
+        expect(ikisi.props.accessibilityState.checked).toBe(true);
+        fireEvent.press(bilek);
+        expect(mockGuncelle).toHaveBeenLastCalledWith({ onceBilek: true });
+        fireEvent.press(ikisi);
+        expect(mockGuncelle).toHaveBeenLastCalledWith({ onceBilek: undefined });
     });
 
     describe('iOS — Apple Watch (#285 cilası)', () => {

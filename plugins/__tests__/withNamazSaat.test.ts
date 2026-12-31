@@ -165,6 +165,14 @@ describe('withNamazSaat — kaynak kopyalama', () => {
                 expect(adlar.filter((ad: string) => !ad.endsWith('.swift'))).toEqual([]);
                 expect(fs.readFileSync(path.join(gecici, hedef, 'NotoSansNKo-Regular.ttf'))).toEqual(font);
             }
+            // Ekranların çizdiği her sahne resmi pakette olmalı (eksik resim boş zemin demek).
+            for (const ad of ['imsak', 'gunes', 'ogle', 'ikindi', 'aksam', 'yatsi'].map((v) => `sahne_${v}.jpg`)
+                .concat(['sahne_seccade.png', 'sahne_kabe.png', 'sahne_fener.png'])) {
+                expect(eklenti.SAHNE_RESIMLERI).toContain(ad);
+                expect(fs.existsSync(path.join(gecici, 'NamazSaat', ad))).toBe(true);
+            }
+            expect(eklenti.DESTE_RESIMLERI).toHaveLength(6);
+            for (const ad of eklenti.DESTE_RESIMLERI) expect(fs.existsSync(path.join(gecici, 'NamazSaatWidget', ad))).toBe(true);
             // `ortak/` saf kalır (CI'da çıplak swiftc derler): SwiftUI kapısı orada DEĞİL.
             expect(fs.existsSync(path.join(KOK, 'targets/saat/ortak/SaatYaziTipi.swift'))).toBe(false);
             expect(eklenti.SAAT_FONTLARI).toEqual(['NotoSansNKo-Regular.ttf']);
@@ -206,6 +214,7 @@ describe('withNamazSaat — Xcode hedefleri (Expo şablonu üzerinde)', () => {
         expect(kaynak.files.map((f: { comment: string }) => f.comment)).toEqual([
             'Assets.xcassets in Resources',
             'NotoSansNKo-Regular.ttf in Resources',
+            ...eklenti.SAHNE_RESIMLERI.map((ad: string) => `${ad} in Resources`),
         ]);
     });
 
@@ -226,7 +235,9 @@ describe('withNamazSaat — Xcode hedefleri (Expo şablonu üzerinde)', () => {
         expect(nesneler(proje).PBXNativeTarget[bag.target].name).toBe('NamazSaatWidget');
         // Komplikasyon da N'Ko metni çizer: yazı tipi uzantının KENDİ Resources fazında.
         const kaynak = nesneler(proje).PBXResourcesBuildPhase[uzanti.buildPhases[2].value];
-        expect(kaynak.files.map((f: { comment: string }) => f.comment)).toEqual(['NotoSansNKo-Regular.ttf in Resources']);
+        expect(kaynak.files.map((f: { comment: string }) => f.comment)).toEqual(
+            ['NotoSansNKo-Regular.ttf', ...eklenti.DESTE_RESIMLERI].map((ad: string) => `${ad} in Resources`)
+        );
     });
 
     it('ana uygulama saati Watch klasörüne, betik fazlarından ÖNCE gömer; ana hedef hâlâ İLK application', () => {

@@ -11,6 +11,7 @@ import com.furkanisikay.namazakisi.saat.R
 import com.furkanisikay.namazakisi.saat.cekirdek.CanliIkon
 import com.furkanisikay.namazakisi.saat.cekirdek.PlanKaydi
 import com.furkanisikay.namazakisi.saat.cekirdek.SaatPaleti
+import com.furkanisikay.namazakisi.saat.cekirdek.VakitHesabi
 import com.furkanisikay.namazakisi.saat.komplikasyon.KomplikasyonOrtak
 import com.furkanisikay.namazakisi.saat.ui.AnaAktivite
 import com.furkanisikay.namazakisi.saat.ui.yerelRakamla
@@ -67,6 +68,35 @@ object MuhafizBildirimci {
                 vibrationPattern = k.desen
             }
         )
+    }
+
+    /** Vakte bağlı kısa bilgi ("Akşam 17:51" + tek cümle); düğmesi yok, dokununca uygulama açılır. */
+    fun bilgiGoster(context: Context, vakit: String, ms: Long, metin: String) {
+        if (!bildirimIzniVar(context)) return
+        val k = kanal(acil = false, titresim = false)
+        kanaliGarantile(context, k)
+        val ac = PendingIntent.getActivity(
+            context,
+            0,
+            Intent(context, AnaAktivite::class.java),
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+        )
+        val baslik = "${VakitHesabi.ad(vakit, context.getString(R.string.dil_kodu))} ${VakitHesabi.saat(ms)}"
+        val bildirim = NotificationCompat.Builder(context, k.id)
+            .setSmallIcon(KomplikasyonOrtak.canliIkonu(CanliIkon.muhafiz(vakit, false)))
+            .setColor(SaatPaleti.int(SaatPaleti.vakitRengi(vakit)))
+            .setContentTitle(context.yerelRakamla(baslik))
+            .setContentText(metin)
+            .setStyle(NotificationCompat.BigTextStyle().bigText(metin))
+            .setAutoCancel(true)
+            .setLocalOnly(true)
+            .setContentIntent(ac)
+            .build()
+        try {
+            NotificationManagerCompat.from(context).notify("bilgi", BILDIRIM_NO, bildirim)
+        } catch (_: SecurityException) {
+            // İzin geri alındı.
+        }
     }
 
     fun goster(context: Context, kayit: PlanKaydi) {

@@ -22,6 +22,8 @@ final class SaatBaglantisi: NSObject, ObservableObject, WCSessionDelegate, @unch
 
     /// Gorunumleri yeniden cizdirmek icin sayac (degeri anlamsiz).
     @Published private(set) var yenileme = 0
+    /// Telefon ulasilabilir degil: isaret saatte bekler, ana ekrandaki kucuk simge bunu soyler.
+    @Published private(set) var telefonUzakta = SaatSimulatorTohumu.telefonUzakta
 
     private let depo = SaatDeposu.varsayilan
     private let kilit = NSLock()
@@ -70,18 +72,32 @@ final class SaatBaglantisi: NSObject, ObservableObject, WCSessionDelegate, @unch
         if let yuk = depo.yuk(), SaatHatirlatmaPlani.kilinmisMi(yuk, depo.bekleyenler(), tarih: tarih, vakit: vakit) {
             return false
         }
-        let ms = SaatDeposu.simdiMs()
-        depo.bekleyenEkle(SaatBekleyen(tarih: tarih, vakit: vakit, ms: ms))
-        // Oturum hazir degilse kayit depoda isaretli durur, etkinlesince gonderilir.
-        if WCSession.default.activationState == .activated {
-            kildimYolla(SaatBekleyen(tarih: tarih, vakit: vakit, ms: ms))
-        } else {
-            baslat()
-        }
+        isle(SaatBekleyen(tarih: tarih, vakit: vakit, ms: SaatDeposu.simdiMs()))
         SaatHatirlatici.paylasilan.vaktiSustur(tarih: tarih, vakit: vakit)
-        WidgetCenter.shared.reloadAllTimelines()
-        degisti()
         return true
+    }
+
+    /**
+     * Kilindi isaretini geri alir (vakit KAYIT kodu). Telefon bu istegi taniyorsa calisir
+     * (`SaatYuku.geriAlinir`): eski telefon onu yeni bir "Kildim" sanardi.
+     */
+    @discardableResult
+    func geriAl(tarih: String, vakit: String) -> Bool {
+        guard SaatIletisi.kayitVakitleri.contains(vakit), SaatIletisi.isoTarihMi(tarih),
+              let yuk = depo.yuk(), yuk.geriAlinir,
+              SaatHatirlatmaPlani.kilinmisMi(yuk, depo.bekleyenler(), tarih: tarih, vakit: vakit) else { return false }
+        isle(SaatBekleyen(tarih: tarih, vakit: vakit, ms: SaatDeposu.simdiMs(), geri: true))
+        // Susturulan hatirlatmalar geri kurulur.
+        SaatHatirlatici.paylasilan.tazele()
+        return true
+    }
+
+    private func isle(_ b: SaatBekleyen) {
+        depo.bekleyenEkle(b)
+        // Oturum hazir degilse kayit depoda isaretli durur, etkinlesince gonderilir.
+        if WCSession.default.activationState == .activated { kildimYolla(b) } else { baslat() }
+        yuzeyleriTazele()
+        degisti()
     }
 
     /// Sessiz uyandirma kapatildi / Kildim: telefon YEDEGINI iptal etsin (kalici kayit).
@@ -95,8 +111,8 @@ final class SaatBaglantisi: NSObject, ObservableObject, WCSessionDelegate, @unch
     // MARK: - Ic
 
     private func kildimYolla(_ b: SaatBekleyen) {
-        gonder(SaatIletisi.kildimIletisi(tarih: b.tarih, vakit: b.vakit, ms: b.ms)) {
-            self.depo.teslimEdildi(tarih: b.tarih, vakit: b.vakit)
+        gonder(SaatIletisi.kildimIletisi(tarih: b.tarih, vakit: b.vakit, ms: b.ms, geri: b.geri == true)) {
+            self.depo.teslimEdildi(b)
         }
     }
 
@@ -126,19 +142,25 @@ final class SaatBaglantisi: NSObject, ObservableObject, WCSessionDelegate, @unch
         // Arayuz dili (W5) yukun kardesidir: yuk ayni kalsa da dil degismis olabilir →
         // gorunumler, komplikasyonlar ve bildirim eylemi yeni dille yeniden cizilir.
         if let dil = SaatIletisi.dil(baglam), depo.diliYaz(dil) {
-            WidgetCenter.shared.reloadAllTimelines()
+            yuzeyleriTazele()
             SaatHatirlatici.paylasilan.kategorileriKur()
             degisti()
         }
         guard let json = SaatIletisi.yukJson(baglam) else { return }
         if depo.yeniYukuIsle(json, simdiMs: SaatDeposu.simdiMs()) {
-            WidgetCenter.shared.reloadAllTimelines()
+            yuzeyleriTazele()
             // Telefonun hazir plani degisti: bilekteki yerel hatirlatmalar esitlenir; uygulama
             // etkinse siradaki sessiz uyandirma da yeniden kurulur (arka planda kurulamaz).
             SaatHatirlatici.paylasilan.tazele()
             SaatUyandirici.paylasilan.kur()
             degisti()
         }
+    }
+
+    /// Kadran yuvalari, akilli deste ve Denetim Merkezi.
+    private func yuzeyleriTazele() {
+        WidgetCenter.shared.reloadAllTimelines()
+        if #available(watchOS 26.0, *) { ControlCenter.shared.reloadAllControls() }
     }
 
     private func degisti() {
@@ -149,6 +171,7 @@ final class SaatBaglantisi: NSObject, ObservableObject, WCSessionDelegate, @unch
 
     func session(_ session: WCSession, activationDidCompleteWith activationState: WCSessionActivationState, error: Error?) {
         guard activationState == .activated else { return }
+        yakinligiOku(session)
         // Uygulama kapaliyken gelmis son yuk.
         yukuIsle(session.receivedApplicationContext)
         kilit.lock()
@@ -157,6 +180,14 @@ final class SaatBaglantisi: NSObject, ObservableObject, WCSessionDelegate, @unch
         kilit.unlock()
         for ileti in iletiler { gonder(ileti) }
         for b in depo.teslimBekleyenler() { kildimYolla(b) }
+    }
+
+    func sessionReachabilityDidChange(_ session: WCSession) { yakinligiOku(session) }
+
+    private func yakinligiOku(_ session: WCSession) {
+        guard SaatSimulatorTohumu.acilisEkrani == nil else { return }
+        let uzakta = session.activationState == .activated && !session.isReachable
+        DispatchQueue.main.async { self.telefonUzakta = uzakta }
     }
 
     func session(_ session: WCSession, didReceiveApplicationContext applicationContext: [String: Any]) {

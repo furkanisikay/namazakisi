@@ -65,7 +65,7 @@
     <string name="kildim_onayi">Konfirmasi Sudah salat</string>
     <string name="vazgecin">Batal</string>
     <string name="vazgec">Batal</string>
-    <string name="kerahat_vaktindesiniz">Sekarang waktu makruh.</string>
+    <string name="gurub_namaza_dur">Tunaikan salat sebelum matahari terbenam</string>
     <string name="kilindi_dua">Ditunaikan. %1$s</string>
     <!-- Namaz modu (ui/CamiSatirlari) -->
     <string name="namaz_modu_acik_aciklama">Mode salat aktif, berakhir %1$s. Ketuk untuk menonaktifkan</string>
@@ -156,4 +156,5 @@
     <string name="cami_erisim">%1$s: %2$s. %3$s</string>
     <string name="telefonda_acildi">Dibuka di ponsel Anda</string>
     <string name="telefona_ulasilamadi">Ponsel Anda tidak dapat dijangkau</string>
+    <string name="pil_vakte_yetmeyebilir">Baterai jam tangan hampir habis. Bawa ponsel Anda.</string>
 </resources>

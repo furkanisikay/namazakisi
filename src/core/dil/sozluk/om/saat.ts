@@ -9,6 +9,7 @@ export const saat: Sozluk['saat'] = {
       "Harki keessan qofti raafama, kanaaf namni cinaa keessan rafu hin dammaqu. Yoo sa'aatii irratti hin cufne, bilbilli keessan akka kaa'imaatti daqiiqaa {dk} booda bilbila. Yoo Namaz Akışı sa'aatii keessan irra hin jirre ykn haaromfamaa hin taane, bilbilli keessan ganama ganama daqiiqaa {dk} turee bilbila.",
     saatAciklamaIos:
       "Harki keessan qofti raafama, kanaaf namni cinaa keessan rafu hin dammaqu. Yoo sa'aatii irratti hin cufne, iPhone-n keessan akka kaa'imaatti daqiiqaa {dk} booda bilbila.",
+    yedekAciklama: 'Yoo sa\'aatii irratti hin cufne, bilbilli keessan akka kaa\'imaatti daqiiqaa {dk} booda bilbila.',
     ikisiBaslik: 'Lachuu irratti',
     ikisiAciklama: "Sa'aatiinifi bilbilli wajjin bilbilu; sa'aatii irratti cufuun bilbilas ni callisa.",
     ikisiAciklamaIos: "Sa'aatiinifi iPhone-n wajjin bilbilu; sa'aatii irratti cufuun iPhone-s ni callisa.",

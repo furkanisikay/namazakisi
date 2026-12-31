@@ -90,6 +90,16 @@ class TelefonKomutuTest {
         assertTrue(yeni > 0)
     }
 
+    @Test
+    fun saatHaliVeYollarFiksturleAyni() {
+        assertEquals(fikstur.getString("saatHaliYolu"), TelefonKomutu.SAAT_HALI_YOLU)
+        assertEquals(fikstur.getString("uyandirmaSarjdaYolu"), TelefonKomutu.UYANDIRMA_SARJDA_YOLU)
+        assertEquals(fikstur.getString("uyandirmaCevapOneki"), TelefonKomutu.UYANDIRMA_CEVAP_ONEKI)
+        val dizi = fikstur.getJSONArray("saatHali")
+        assertTrue(ayni(JSONObject(TelefonKomutu.saatHali(true, 98)), dizi.getJSONObject(0)))
+        assertTrue(ayni(JSONObject(TelefonKomutu.saatHali(false, null)), dizi.getJSONObject(1)))
+    }
+
     /** NÖBETÇİ (inceleme bulgusu 7): telefonda susturulan uyandırma yolu iki tarafta aynı; yalnız uyandırma kimliği. */
     @Test
     fun telefondaKapandiYoluVeKimlikKapisi() {

@@ -95,4 +95,6 @@
   <string name="asistan_vakit_okunamadi">নামাজের সময়ের তথ্য পড়া যায়নি।</string>
   <string name="asistan_isaretleme_yapilamadi">নামাজ চিহ্নিত করা যায়নি।</string>
   <string name="asistan_aciklama">নামাজের সময় জিজ্ঞেস করতে, বর্তমান নামাজ পড়া হয়েছে হিসেবে চিহ্নিত করতে এবং কিবলা স্ক্রিন খুলতে পারেন।</string>
+  <string name="saatiniz_doldu">আপনার ঘড়িও চার্জ হয়ে গেছে</string>
+  <string name="saat_sarjda_telefon_calar">চার্জে থাকার সময় ঘড়ি বাজে না; তার বদলে আপনার ফোন বাজে।</string>
 </resources>

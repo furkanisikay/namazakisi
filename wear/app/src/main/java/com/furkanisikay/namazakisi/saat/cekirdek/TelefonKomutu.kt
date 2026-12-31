@@ -18,6 +18,12 @@ object TelefonKomutu {
     const val NAMAZ_MODU_YOLU = "/namazakisi/namazmodu"
     const val CAMI_CEVAP_YOLU = "/namazakisi/cami/cevap"
     const val UYANDIRMA_KAPANDI_YOLU = "/namazakisi/uyandirma/kapandi"
+    /** Telefon → saat sorusu (RPC): hatırlatma anında "şarjda mısın?" (telefon `SaatSorgusu`). */
+    const val SAAT_HALI_YOLU = "/namazakisi/saathali"
+    /** Saat → telefon: uyandırmaya az kala saat şarja takıldı (gövde uyandırma kimliği). */
+    const val UYANDIRMA_SARJDA_YOLU = "/namazakisi/uyandirma/saatsarjda"
+    /** Telefona ulaşılamadıysa uyandırma cevabı kalıcı öğe olarak bekler (telefon `UYANDIRMA_CEVAP_ONEKI`). */
+    const val UYANDIRMA_CEVAP_ONEKI = "/namazakisi/uyandirma/cevap/"
     const val CAMI_DURUM_YOLU = "/namazakisi/camidurum"
     const val TV_BIRLIKTE_YOLU = "/namazakisi/tv/birlikte"
 
@@ -59,6 +65,9 @@ object TelefonKomutu {
      */
     fun uyandirmaKapandi(id: String, islem: String, sonMs: Long): String =
         JSONObject().put("id", id).put("islem", islem).put("sonMs", sonMs).toString()
+
+    fun saatHali(sarjda: Boolean, pil: Int?): String =
+        JSONObject().put("sarjda", sarjda).apply { if (pil != null) put("pil", pil) }.toString()
 
     /** `metin`: telefonun hazır cümlesi (televizyon isteği); varsa olduğu gibi yazılır. */
     data class Sonuc(val sonuc: String, val bitisMs: Long? = null, val metin: String? = null)

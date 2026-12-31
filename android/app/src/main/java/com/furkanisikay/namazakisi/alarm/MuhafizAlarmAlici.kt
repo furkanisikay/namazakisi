@@ -11,9 +11,12 @@ import android.util.Log
 import com.furkanisikay.namazakisi.cekirdek.MuhafizAlarmKurallari
 import com.furkanisikay.namazakisi.cekirdek.MuhafizAlarmKurallari.Karar
 import com.furkanisikay.namazakisi.cekirdek.NafileKildimKurallari
+import com.furkanisikay.namazakisi.cekirdek.SaatKomutKurallari
 import com.furkanisikay.namazakisi.kildim.KildimKuyrugu
 import com.furkanisikay.namazakisi.kildim.NafileKildimKuyrugu
 import com.furkanisikay.namazakisi.otomasyon.OtomasyonOlaylari
+import com.furkanisikay.namazakisi.wear.SaatSorgusu
+import com.furkanisikay.namazakisi.wear.SaatUyandirmaDeposu
 import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors
 
@@ -22,6 +25,7 @@ import java.util.concurrent.Executors
  * çağrılır. Olaylar:
  *  - TETIK   : `setAlarmClock` çaldı → karar ([MuhafizAlarmKurallari.tetikKarari]) →
  *              çalan alarm ya da normal bildirim; çalıyorsa süre sonunda SUSTUR kurulur.
+ *  - YOKLA   : saat uyandırırken yedeğin özgün anı → saate sorulur, yanıt yoksa yedek hemen çalar.
  *  - SUSTUR  : çalma süresi doldu → bildirim hâlâ duruyorsa sessiz NORMAL bildirime çevrilir.
  *  - KILDIM / KAPAT : bildirim düğmeleri (tam ekran etkinliği aynı gövdeyi çağırır).
  *    ESKI_ERTELE yalnız göç içindir: güncelleme öncesi gösterilmiş alarm bildiriminin
@@ -74,6 +78,7 @@ class MuhafizAlarmAlici : BroadcastReceiver() {
         try {
             when (intent.action) {
                 MuhafizAlarmZamanlayici.EYLEM_TETIK -> tetik(context, intent)
+                MuhafizAlarmZamanlayici.EYLEM_YOKLA -> yokla(context, intent)
                 EYLEM_SUSTUR -> sustur(context, intent)
                 EYLEM_KILDIM, ESKI_EYLEM_ERTELE, EYLEM_KAPAT -> {
                     val ham = intent.getStringExtra(EK_YUK) ?: return
@@ -90,10 +95,32 @@ class MuhafizAlarmAlici : BroadcastReceiver() {
         }
     }
 
+    /**
+     * Saat uyandıracaktı. Saate ulaşılamıyorsa ya da saat şarjdaysa yedek üç dakikayı beklemez.
+     * Cevap depoya yazılır: planlama turu yedeği özgün andan üç dakika sonrasına yeniden kurmasın.
+     */
+    private fun yokla(context: Context, intent: Intent) {
+        val kimlik = intent.data?.lastPathSegment ?: return
+        if (SaatKomutKurallari.telefonBeklerMi(SaatSorgusu.sor(context))) return
+        // Sorgu saniyeler sürebilir: bu arada saatten "Kapat" geldiyse kayıt silinmiştir.
+        val ham = MuhafizAlarmZamanlayici.yukAl(context, kimlik) ?: return
+        val erken = MuhafizAlarmKurallari.erkeneCevir(ham, System.currentTimeMillis()) ?: return
+        MuhafizAlarmZamanlayici.iptal(context, kimlik)
+        SaatUyandirmaDeposu.yaz(
+            context,
+            SaatKomutKurallari.UyandirmaIstegi(kimlik, "kapat", MuhafizAlarmKurallari.yukCoz(erken)?.cikisMs?.takeIf { it > 0L }),
+        )
+        cal(context, kimlik, erken)
+    }
+
     private fun tetik(context: Context, intent: Intent) {
         val kimlik = intent.data?.lastPathSegment ?: return
         val ham = MuhafizAlarmZamanlayici.yukAl(context, kimlik) ?: return
         MuhafizAlarmZamanlayici.kayittanCikar(context, kimlik)
+        cal(context, kimlik, ham)
+    }
+
+    private fun cal(context: Context, kimlik: String, ham: String) {
         val yuk = MuhafizAlarmKurallari.yukCoz(ham) ?: return
         val simdi = System.currentTimeMillis()
         // M1: saat/widget/kutu/kısayol/otomasyon "Kıldım"ı kuyrukta bekliyor ama JS henüz

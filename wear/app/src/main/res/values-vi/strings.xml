@@ -65,7 +65,7 @@
     <string name="kildim_onayi">Xác nhận Tôi đã hành lễ</string>
     <string name="vazgecin">Hủy</string>
     <string name="vazgec">Hủy</string>
-    <string name="kerahat_vaktindesiniz">Bây giờ là thời điểm cấm.</string>
+    <string name="gurub_namaza_dur">Hãy hành lễ trước khi mặt trời lặn</string>
     <string name="kilindi_dua">Đã hành lễ. %1$s</string>
     <!-- Namaz modu (ui/CamiSatirlari) -->
     <string name="namaz_modu_acik_aciklama">Chế độ Salah đang bật, kết thúc %1$s. Chạm để tắt</string>
@@ -156,4 +156,5 @@
     <string name="cami_erisim">%1$s: %2$s. %3$s</string>
     <string name="telefonda_acildi">Đã mở trên điện thoại</string>
     <string name="telefona_ulasilamadi">Không thể kết nối với điện thoại</string>
+    <string name="pil_vakte_yetmeyebilir">Pin đồng hồ sắp hết. Hãy mang theo điện thoại.</string>
 </resources>

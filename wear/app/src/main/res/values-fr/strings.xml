@@ -65,7 +65,7 @@
     <string name="kildim_onayi">Confirmer « J’ai prié »</string>
     <string name="vazgecin">Annuler</string>
     <string name="vazgec">Annuler</string>
-    <string name="kerahat_vaktindesiniz">C’est un moment makrouh.</string>
+    <string name="gurub_namaza_dur">Priez avant le coucher du soleil</string>
     <string name="kilindi_dua">Accomplie. %1$s</string>
     <!-- Namaz modu (ui/CamiSatirlari) -->
     <string name="namaz_modu_acik_aciklama">Mode prière activé, fin à %1$s. Touchez pour le désactiver</string>
@@ -156,4 +156,5 @@
     <string name="cami_erisim">%1$s : %2$s. %3$s</string>
     <string name="telefonda_acildi">Ouvert sur votre téléphone</string>
     <string name="telefona_ulasilamadi">Impossible de joindre votre téléphone</string>
+    <string name="pil_vakte_yetmeyebilir">La batterie de la montre faiblit. Gardez votre téléphone avec vous.</string>
 </resources>

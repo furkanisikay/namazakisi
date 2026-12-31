@@ -9,6 +9,7 @@ export const saat: Sozluk['saat'] = {
     saatAciklama:
       'Vibruoja tik jūsų riešas, šalia miegantis nepabunda. Jei neišjungsite laikrodyje, po {dk} min. atsarginis signalas suskambės telefone. Jei laikrodyje nėra „Namaz Akışı“ arba ji pasenusi, telefonas kiekvieną rytą suskambės {dk} min. vėliau.',
     saatAciklamaIos: 'Vibruoja tik jūsų riešas, šalia miegantis nepabunda. Jei neišjungsite laikrodyje, po {dk} min. atsarginis signalas suskambės iPhone.',
+    yedekAciklama: 'Jei neišjungsite laikrodyje, po {dk} min. atsarginis signalas suskambės telefone.',
     ikisiBaslik: 'Abiejuose',
     ikisiAciklama: 'Laikrodis ir telefonas skamba kartu; išjungus laikrodyje nutyla ir telefonas.',
     ikisiAciklamaIos: 'Laikrodis ir iPhone skamba kartu; išjungus laikrodyje nutyla ir iPhone.',

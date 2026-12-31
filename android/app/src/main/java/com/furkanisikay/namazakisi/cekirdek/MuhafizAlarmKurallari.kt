@@ -181,7 +181,30 @@ object MuhafizAlarmKurallari {
         val kanalId: String,
         /** Muhafız bildiriminin `data` nesnesi (normal bildirime düşüşün gövdesi). */
         val veri: JSONObject,
+        /** Saat yedeği: telefonun saate soracağı özgün an ([MuhafizAlarmAlici.yokla]); yoksa null. */
+        val erkenMs: Long? = null,
     )
+
+    /**
+     * Saat yanıtsızsa ya da şarjdaysa yedek özgün anında çalar: yük o anın metnine çevrilir.
+     * `null` = erken an yok, henüz gelmedi ya da yedeğin kendi anı zaten geldi.
+     */
+    fun erkeneCevir(ham: String, simdiMs: Long): String? = try {
+        val o = JSONObject(ham)
+        val e = o.optJSONObject("erken")
+        val ms = e?.optLong("ms", 0L) ?: 0L
+        if (e == null || ms <= 0L || simdiMs < ms || simdiMs >= o.getLong("tetikMs")) {
+            null
+        } else {
+            o.remove("erken")
+            o.put("tetikMs", ms)
+                .put("baslik", e.optString("baslik").ifBlank { o.optString("baslik") })
+                .put("metin", e.optString("metin").ifBlank { o.optString("metin") })
+                .toString()
+        }
+    } catch (_: Exception) {
+        null
+    }
 
     /** JS yükünü çözer; sözleşme dışı (eski/bozuk) yükte `null` → alarm ÇALMAZ. */
     fun yukCoz(ham: String?): Yuk? {
@@ -240,6 +263,7 @@ object MuhafizAlarmKurallari {
                 sesUri = sesUri?.takeIf { it.startsWith("content://") },
                 kanalId = o.optString("kanalId", "").ifBlank { "muhafiz" },
                 veri = o.optJSONObject("veri") ?: JSONObject(),
+                erkenMs = o.optJSONObject("erken")?.optLong("ms", 0L)?.takeIf { it > 0L },
             )
         } catch (_: Exception) {
             null

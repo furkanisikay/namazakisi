@@ -338,6 +338,7 @@ export class NafileHatirlatmaServisi {
                 yon: plan.yon,
                 // Pencere sonu: gerçek alarm geç tetiklenirse (vakit bittiyse) çalmaz.
                 cikis: plan.son,
+                ...(plan.erken ? { erken: { zaman: plan.erken.zaman, baslik: plan.erken.baslik, mesaj: plan.erken.govde } } : {}),
                 ozel: {
                     veri: { ...veri },
                     // Gerçek alarm ekranında görünen ad (Kıldım native'de NAFİLE yoluna gider).

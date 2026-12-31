@@ -65,7 +65,7 @@
     <string name="kildim_onayi">Gebeden bevestigen</string>
     <string name="vazgecin">Annuleren</string>
     <string name="vazgec">Annuleren</string>
-    <string name="kerahat_vaktindesiniz">Het is nu makruh-tijd.</string>
+    <string name="gurub_namaza_dur">Bid voordat de zon ondergaat</string>
     <string name="kilindi_dua">Gebeden. %1$s</string>
     <!-- Namaz modu (ui/CamiSatirlari) -->
     <string name="namaz_modu_acik_aciklama">Gebedsmodus aan, eindigt %1$s. Tik om uit te zetten</string>
@@ -156,4 +156,5 @@
     <string name="cami_erisim">%1$s: %2$s. %3$s</string>
     <string name="telefonda_acildi">Geopend op uw telefoon</string>
     <string name="telefona_ulasilamadi">Uw telefoon is niet bereikbaar</string>
+    <string name="pil_vakte_yetmeyebilir">De batterij van het horloge raakt leeg. Neem uw telefoon mee.</string>
 </resources>

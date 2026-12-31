@@ -65,7 +65,7 @@
     <string name="kildim_onayi">“نماز پڙهي ورتي” جي تصديق ڪريو</string>
     <string name="vazgecin">منسوخ ڪريو</string>
     <string name="vazgec">منسوخ ڪريو</string>
-    <string name="kerahat_vaktindesiniz">هاڻي مڪروه وقت آهي.</string>
+    <string name="gurub_namaza_dur">سج لهڻ کان اڳ نماز لاءِ بيهو</string>
     <string name="kilindi_dua">پڙهي وئي. %1$s</string>
     <!-- Namaz modu (ui/CamiSatirlari) -->
     <string name="namaz_modu_acik_aciklama">نماز موڊ چالو، پڄاڻي %1$s. بند ڪرڻ لاءِ ٽيپ ڪريو</string>
@@ -156,4 +156,5 @@
     <string name="cami_erisim">%1$s: %2$s. %3$s</string>
     <string name="telefonda_acildi">فون تي کليو</string>
     <string name="telefona_ulasilamadi">اوهان جي فون سان رابطو نه ٿي سگهيو</string>
+    <string name="pil_vakte_yetmeyebilir">واچ جي بيٽري گهٽجي رهي آهي. فون پاڻ سان رکو.</string>
 </resources>
