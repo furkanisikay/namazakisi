@@ -28,6 +28,7 @@ export const hutbe: Sozluk['hutbe'] = {
     dil: 'زمانی وتار',
     telefon: 'دانانی مۆبایل لە کاتی وتاردا',
     telefonOzeti: 'تەنیا لە مزگەوت، ئەگەر مۆبایل لە دەستتدا بمێنێت',
+    soruOzeti: 'تەنیا لەو هەفتانەی پرسیاریان هەیە',
   },
   bildirim: {
     konu: 'لە وتاری ئەمڕۆدا: {konu}',

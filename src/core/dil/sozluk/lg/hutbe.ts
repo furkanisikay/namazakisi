@@ -28,6 +28,7 @@ export const hutbe: Sozluk['hutbe'] = {
     dil: 'Olulimi lwa khutuba',
     telefon: 'Okuteeka essimu wansi mu khutuba',
     telefonOzeti: 'Mu muzikiti mwokka, essimu bw’esigala mu ngalo',
+    soruOzeti: 'Mu wiiki ezirimu ekibuuzo zokka',
   },
   bildirim: {
     konu: 'Mu khutuba ya leero: {konu}',

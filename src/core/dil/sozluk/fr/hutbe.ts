@@ -28,6 +28,7 @@ export const hutbe: Sozluk['hutbe'] = {
     dil: 'Langue du prêche',
     telefon: 'Poser le téléphone pendant le prêche',
     telefonOzeti: 'Seulement à la mosquée, si le téléphone reste en main',
+    soruOzeti: 'Seulement les semaines avec une question',
   },
   bildirim: {
     konu: 'Au prêche aujourd’hui : {konu}',

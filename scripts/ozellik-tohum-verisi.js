@@ -443,7 +443,8 @@ function ozellikTohumVerisi({ varyant = 'ozellik', tema = 'acik', boylam } = {})
     }
 
     // Hutbe agdan iner; kareler agsiz ve gunu belli olsun diye birikim elle konur (yalniz Turkce: `en` bos hâldir).
-    depo.hutbe_arsivi_tr = JSON.stringify({ ...require('./ornek-hutbe.json'), sonDeneme: 0 });
+    // Son bakis akisin saatinden (25 Aralik ikindi) az once: gunluk tazeleme gercek hutbeyi indirmesin.
+    depo.hutbe_arsivi_tr = JSON.stringify({ ...require('./ornek-hutbe.json'), sonDeneme: Date.UTC(2026, 11, 25, 10) });
 
     const kocMu = KOC_VARYANTLARI.includes(varyant);
     if (varyant === 'sahur' || varyant === 'sehir' || kocMu) {

@@ -28,6 +28,7 @@ export const hutbe: Sozluk['hutbe'] = {
     dil: 'خطبے دی زبان',
     telefon: 'خطبے ویلے فون رکھ دینا',
     telefonOzeti: 'صرف مسیت وچ، جے فون ہتھ وچ رہوے',
+    soruOzeti: 'صرف اوہناں ہفتیاں وچ جنہاں وچ سوال ہووے',
   },
   bildirim: {
     konu: 'اج دے خطبے وچ: {konu}',
