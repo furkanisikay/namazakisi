@@ -448,14 +448,16 @@ gun_ac() {
 aksam_kur
 gun_ac
 # Once yarim kalan namaz: sekiz dakika kipirtisiz kalinca saat ekranda sorar.
-# `ana_ac` sureci oldurur: sorunun kalici oldugu da burada gorulur.
+# `am start -S` sureci oldurur: sorunun kalici oldugu da burada gorulur.
 aksam_kur
 if bul_ve_dokun 'Rekât say'; then
   node scripts/rekat-emulator-besle.js bilek-3-2 /tmp/yarim --son 45 || echo "UYARI: rekat kaydi oynatilamadi"
   sleep 530
-  ana_ac
+  adb shell am start -S -W -n "$PAKET/$SINIF.ui.AnaAktivite" --ez ekran_goruntusu true
+  hazir_bekle 'Kapat' || true
   kare 11-rekat-soru 2 || true
-  bul_ve_dokun 'Kapat' || echo "UYARI: rekat sorusu acilmadi"
+  # Kaydirma ana ekranda vakit gezdirir, soruyu gizler: yerinde dokunulur.
+  dokun_desen 'Kapat' || echo "UYARI: rekat sorusu acilmadi"
 fi
 gun_ac
 aksam_kur
