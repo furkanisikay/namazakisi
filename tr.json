@@ -25,7 +25,23 @@
     "Tirmizî, Vitr, 10."
    ],
    "belge": "https://dinhizmetleri.diyanet.gov.tr/Documents/%C4%B0slam%20Nimeti.pdf",
-   "ses": "https://dinhizmetleri.diyanet.gov.tr/Documents/Sesli%20Hutbe%20(%C4%B0slam%20Nimeti).mp3"
+   "ses": "https://dinhizmetleri.diyanet.gov.tr/Documents/Sesli%20Hutbe%20(%C4%B0slam%20Nimeti).mp3",
+   "oz": {
+    "sozler": [
+     "Ne var ki günümüzde Müslümanlar, problemlerinin çözümünde İslam’ın evrensel mesajlarını göz ardı edebilmektedir.",
+     "Neredeyse yaratılış hakikatinden uzaklaşmış, nereden gelip nereye gideceğini unutmuş durumdadır.",
+     "Ecdadımızdan aldığımız miras gereği, bizim sorumluluk alanımız bütün bir cihandır."
+    ],
+    "ayet": {
+     "metin": "“Allah’a çağıran, salih amel işleyen ve ‘Kuşkusuz ben Müslümanlardanım’ diyenden daha güzel sözlü kimdir?”",
+     "kunye": "Fussilet, 41/33"
+    },
+    "hadis": {
+     "metin": "“Allah’ım! Hidayete erdirdiklerinle beraber beni de hidayete erdir. Sıhhat ve afiyet verdiklerinle beraber bana da afiyet ver. Himaye ettiğin kimseler gibi beni de himaye et. Bana verdiğin nimetleri bereketlendir…”",
+     "kunye": "Tirmizî, Vitr, 10"
+    },
+    "soru": "Hâl böyleyken biz ne yapacağız?"
+   }
   },
   {
    "tarih": "2026-12-25",
