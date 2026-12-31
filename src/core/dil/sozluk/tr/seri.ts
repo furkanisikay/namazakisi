@@ -10,14 +10,13 @@ export const seri = {
     kalanGun: cogul({ one: '{n} gün kaldı', other: '{n} gün kaldı' }),
     tamamlandi: 'Tamamlandı!',
     paylasErisim: 'Başarınızı paylaşın',
-    paylasBuyuk: 'BAŞARINIZI PAYLAŞIN',
   },
 
   /** Seri hedefleri (`SERI_HEDEFLERI`, rozet kimliğiyle). `cumle`: Tesbih'teki sentence case ad. */
   hedefler: {
-    ilk_adim: { ad: 'İlk Hafta', aciklama: '7 gün kesintisiz namaz kıl', cumle: 'İlk hafta' },
-    aliskanlik_ustasi: { ad: 'Alışkanlık Ustası', aciklama: '21 gun - alışkanlık oluşturma süresi', cumle: 'Alışkanlık ustası' },
-    kararlilik: { ad: 'Kararlılık', aciklama: '60 gün kesintisiz devam', cumle: 'Kararlılık' },
+    ilk_adim: { ad: 'İlk Hafta', aciklama: '7 gün kesintisiz namaz kıl', cumle: 'İlk adım' },
+    aliskanlik_ustasi: { ad: 'Alışkanlık Ustası', aciklama: '21 gün - alışkanlık oluşturma süresi', cumle: 'Alışkanlık ustası' },
+    kararlilik: { ad: 'Kararlılık', aciklama: '60 gün kesintisiz devam', cumle: 'Kararlı' },
     efsane: { ad: 'Efsane', aciklama: '90 gün - üstün kararlılık', cumle: 'Efsane' },
   },
 
@@ -45,7 +44,7 @@ export const seri = {
   },
 
   /** Rozet nadirlik etiketi (büyük harf sabit). */
-  rozetSeviyeleri: { bronz: 'BRONZ', gumus: 'GUMUS', altin: 'ALTIN', elmas: 'ELMAS' },
+  rozetSeviyeleri: { bronz: 'BRONZ', gumus: 'GÜMÜŞ', altin: 'ALTIN', elmas: 'ELMAS' },
 
   /** Gün bitiş saati seçeneklerinin açıklaması (`GUN_BITIS_SAATI_SECENEKLERI`). */
   gunBitis: {
@@ -63,7 +62,7 @@ export const seri = {
     hedefBaslik: cogul({ one: '{n} gün', other: '{n} gün' }),
     hedefMesaj: '"{ad}" hedefini tamamladınız. Allah daim etsin.',
     seviyeBaslik: 'Yeni seviyeniz',
-    yeniRank: 'Yeni rank: {rank}',
+    yeniRank: 'Yeni seviye: {rank}',
     seviyeMesaj: 'Artık bir "{rank}" olarak devam ediyorsunuz. Allah daim etsin.',
     toparlanmaBaslik: 'Serinize yeniden kavuştunuz',
     toparlanmaMesaj: cogul({
@@ -161,7 +160,7 @@ export const seri = {
    */
   paylasim: {
     marka: 'Namaz Akışı',
-    modalBaslik: 'Başarını Paylaş',
+    modalBaslik: 'Paylaşın',
     hazirDegilBaslik: 'Görsel hazır değil',
     hazirDegilMesaj: 'Görsel henüz hazır değil. Lütfen birkaç saniye sonra tekrar deneyin.',
     olusturulamadiBaslik: 'Görsel oluşturulamadı',
@@ -185,11 +184,11 @@ export const seri = {
     ],
     etiketler: {
       rozet_kazanildi: 'YENİ ROZET KAZANDIM!',
-      hedef_tamamlandi: 'HEDEFE ULASTIM!',
-      seviye_atlandi: 'SEVIYE ATLADI!',
+      hedef_tamamlandi: 'HEDEFE ULAŞTIM!',
+      seviye_atlandi: 'SEVİYE ATLADIM!',
       toparlanma_tamamlandi: 'TOPARLANDIM!',
       en_uzun_seri: 'YENİ REKOR!',
-      varsayilan: 'BASARI!',
+      varsayilan: 'BAŞARI!',
     },
     kutlamaSozleri: {
       rozet_kazanildi: ['Rabbim daim etsin. 🤲', 'Küçük adımlar, büyük huzur getirir. 🍃', 'Allah hepimize sebat versin. 🌱'],
