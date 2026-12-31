@@ -39,7 +39,7 @@ export const ayarlar: Sozluk['ayarlar'] = {
     'sayfa-televizyon': { baslik: 'تەلەڤزیۆنێک زیاد بکەن', kelimeler: 'تی ڤی, تەلەڤزیۆن, android tv, google tv, جووتکردن, qr, کۆدی qr, شاشەی گەورە' },
     'sayfa-yedekleme': { baslik: 'یەدەگ و ھاوکاتکردن', kelimeler: 'یەدەگ, ناردنەدەرەوە, ھێنانەناوەوە, پاشەکەوت, ھاوکاتکردن' },
     'sayfa-yardim': { baslik: 'یارمەتی', kelimeler: 'یارمەتی, ڕێکخستنی سەرەتایی, ڕێبەر, دەستپێکردنەوەی ڕێکخستن' },
-    'sayfa-tani': { baslik: 'ڕاپۆرتکردنی کێشە', kelimeler: 'دەستنیشانکردن, ڕاپۆرتکردنی کێشە, ڕاوبۆچوون, ھەڵە, کێشە' },
+    'sayfa-tani': { baslik: 'بۆمان بنووسن', kelimeler: 'داواکارییەکم ھەیە, دەستنیشانکردن, ڕاپۆرتکردنی کێشە, ڕاوبۆچوون, ھەڵە, کێشە' },
     'sayfa-nelerYeni': { baslik: 'چی نوێیە', kelimeler: 'تایبەتمەندیی نوێ, نوێکردنەوە, چی نوێیە' },
     'sayfa-hakkinda': { baslik: 'دەربارە', kelimeler: 'دەربارە, وەشان, پەیوەندی' },
     konumModu: { baslik: 'دۆخی شوێن', kelimeler: 'خۆکار, دەستی, دۆخی شوێن, gps' },

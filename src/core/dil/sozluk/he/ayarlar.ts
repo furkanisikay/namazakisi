@@ -38,7 +38,7 @@ export const ayarlar: Sozluk['ayarlar'] = {
     'sayfa-televizyon': { baslik: 'הוספת טלוויזיה', kelimeler: 'tv, טלוויזיה, android tv, google tv, צימוד, qr, קוד QR, מסך גדול' },
     'sayfa-yedekleme': { baslik: 'גיבוי וסנכרון', kelimeler: 'גיבוי, ייצוא, ייבוא, שחזור, סנכרון' },
     'sayfa-yardim': { baslik: 'עזרה', kelimeler: 'עזרה, הגדרה ראשונית, אשף, הפעלה מחדש' },
-    'sayfa-tani': { baslik: 'דיווח על בעיה', kelimeler: 'אבחון, דיווח על בעיה, משוב, שגיאה, באג' },
+    'sayfa-tani': { baslik: 'כתבו לנו', kelimeler: 'יש לי בקשה, אבחון, דיווח על בעיה, משוב, שגיאה, באג' },
     'sayfa-nelerYeni': { baslik: 'מה חדש', kelimeler: 'תכונה חדשה, עדכון, מה חדש' },
     'sayfa-hakkinda': { baslik: 'אודות', kelimeler: 'אודות, גרסה, יצירת קשר' },
     konumModu: { baslik: 'מצב מיקום', kelimeler: 'אוטומטי, ידני, מצב מיקום, gps' },

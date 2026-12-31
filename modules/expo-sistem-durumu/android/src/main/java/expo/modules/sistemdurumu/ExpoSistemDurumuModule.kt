@@ -57,7 +57,11 @@ class ExpoSistemDurumuModule : Module() {
 
         Events(OLAY)
 
+        OnCreate { baglam()?.let { CokmeYakalayici.kur(it) } }
+
         AsyncFunction("durumAl") { durum() }
+
+        AsyncFunction("cokmeleriAl") { baglam()?.let { CokmeYakalayici.al(it) } ?: emptyList<Map<String, Any?>>() }
 
         AsyncFunction("yenidenBaslat") { yenidenBaslat() }
 

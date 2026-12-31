@@ -38,7 +38,7 @@ export const ayarlar: Sozluk['ayarlar'] = {
     'sayfa-televizyon': { baslik: 'TV dabalaa', kelimeler: 'tv, televiziyoona, android tv, google tv, walqabsiisuu, qr, koodii qr, fuula guddaa' },
     'sayfa-yedekleme': { baslik: 'Garagalcha eegumsaafi walsimsiisuu', kelimeler: 'garagalcha eegumsaa, baasuu, galchuu, kuusuu, walsimsiisuu' },
     'sayfa-yardim': { baslik: 'Gargaarsa', kelimeler: "gargaarsa, qopheessuu, qajeelcha, qopheessuu irra deebi'i" },
-    'sayfa-tani': { baslik: 'Rakkoo gabaasaa', kelimeler: 'qorannoo, rakkoo gabaasuu, yaada, dogoggora, rakkoo' },
+    'sayfa-tani': { baslik: 'Nuuf barreessaa', kelimeler: 'Gaaffii qaba, qorannoo, rakkoo gabaasuu, yaada, dogoggora, rakkoo' },
     'sayfa-nelerYeni': { baslik: 'Maaltu haaraa dha', kelimeler: 'amala haaraa, haaromsa, maaltu haaraa' },
     'sayfa-hakkinda': { baslik: "Waa'ee", kelimeler: "waa'ee, gulaala, quunnamtii" },
     konumModu: { baslik: 'Haala bakkaa', kelimeler: 'ofumaan, harkaan, haala bakkaa, gps' },

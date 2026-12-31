@@ -39,7 +39,7 @@ export const ayarlar: Sozluk['ayarlar'] = {
     'sayfa-televizyon': { baslik: 'Fa TV ka ho', kelimeler: 'tv, television, android tv, google tv, bɔ mu, qr, qr kood, skrin kɛseɛ' },
     'sayfa-yedekleme': { baslik: 'Korabea ne nhyiamu', kelimeler: 'korabea, backup, export, import, kora, nhyiamu, sync' },
     'sayfa-yardim': { baslik: 'Mmoa', kelimeler: 'mmoa, help, nhyehyɛe, wizard, san hyehyɛ' },
-    'sayfa-tani': { baslik: 'Bɔ ɔhaw ho amaneɛ', kelimeler: 'nhwehwɛmu, ɔhaw, amaneɛbɔ, mfomsoɔ, bug, feedback' },
+    'sayfa-tani': { baslik: 'Twerɛ kɔma yɛn', kelimeler: 'Mewɔ abisadeɛ, nhwehwɛmu, ɔhaw, amaneɛbɔ, mfomsoɔ, bug, feedback' },
     'sayfa-nelerYeni': { baslik: 'Deɛ ɛyɛ foforo', kelimeler: 'adeɛ foforo, nsakraeɛ, deɛ ɛyɛ foforo, what’s new, update' },
     'sayfa-hakkinda': { baslik: 'Ɛfa ho', kelimeler: 'ɛfa ho, about, version, nkitahodie, contact' },
     konumModu: { baslik: 'Beaeɛ tebea', kelimeler: 'ankasa, wo nsa so, beaeɛ tebea, gps' },

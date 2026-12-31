@@ -5,6 +5,17 @@ Bu dosyada projenin tüm önemli değişiklikleri belgelenmiştir.
 Format [Keep a Changelog](https://keepachangelog.com/tr/1.0.0/) standardına dayanmaktadır.
 [Semantik Sürümleme](https://semver.org/lang/tr/) kullanılmaktadır.
 
+## [0.101.0] - 2026-12-31
+
+### Eklendi
+- [tani] "Bize yazın" ile istek, sorun ve kapanma tek sayfadan iletilsin (#484)
+- [tv] televizyon uygulaması sahne sahne yeniden kuruldu (#473)
+
+## [0.100.0] - 2026-12-31
+
+### Eklendi
+- [saat] saat ekranları yeni tasarımla (#481)
+
 ## [0.99.2] - 2026-12-31
 
 ### Düzeltildi

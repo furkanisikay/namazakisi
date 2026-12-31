@@ -178,16 +178,23 @@ eşitleme hizmeti etkinse görünür. Siz açarsanız:
 
 ## Sorun bildirme
 
-Uygulamada bir sorunla karşılaşırsanız tanı raporu göndermeyi seçebilirsiniz.
-Bu tümüyle isteğe bağlıdır ve şöyle çalışır:
+**Yardım > Bize yazın** sayfasından istek ya da sorun iletebilirsiniz. Bu tümüyle
+isteğe bağlıdır ve şöyle çalışır:
 
-- Gönderilecek metin, göndermeden **önce ekranda size gösterilir**.
-- Rapor; uygulama sürümü, cihaz modeli, işletim sistemi sürümü ve teknik kayıtları
-  içerir. **Namaz kayıtlarınız ve kişisel verileriniz yer almaz.**
-- Konum bilgisi **varsayılan olarak gizlenir**; açmayı seçerseniz yalnızca şehir
-  düzeyinde (yaklaşık 11 km) yuvarlanarak eklenir.
-- Rapor, telefonunuzun kendi e-posta uygulaması açılarak gönderilir. Otomatik
-  gönderim yoktur.
+- Gönderilecek her parça **önce ekranda size gösterilir**; istemediğinizi çıkarırsınız.
+- Mektupta yazdıklarınız, uygulama sürümü ve telefonunuzun modeli bulunur. Sorun
+  bildirirken teknik kayıt da eklenir. **Namaz, kaza ve puan kayıtlarınız yer almaz.**
+- Konumunuz teknik kayıtta gizlenir. Şehriniz yalnızca vakit sorunu bildirirken ve siz
+  eklerseniz yazılır.
+- Mektup, telefonunuzun kendi e-posta uygulamasıyla gider. Otomatik gönderim yoktur.
+- Mektubunuzu isteğinizi karşılamak ve size cevap yazmak için kullanırız. İstek ya da
+  sorunun özeti; adınız, e-posta adresiniz ve teknik kaydınız çıkarılarak GitHub'daki
+  iş listemize yazılır.
+- GitHub'da yazmayı seçerseniz orada yazdığınızı herkes görür.
+
+Uygulama kendiliğinden kapanırsa nedeni **yalnızca telefonunuzda** tutulur (son beş
+kayıt). Sonraki açılışta iletmek isteyip istemediğiniz sorulur; siz göndermedikçe
+telefonunuzdan çıkmaz.
 
 ## Çocuklar
 

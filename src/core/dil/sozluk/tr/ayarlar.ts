@@ -42,7 +42,7 @@ export const ayarlar = {
     'sayfa-televizyon': { baslik: 'TV ekleyin', kelimeler: 'tv, televizyon, android tv, google tv, eşleştir, qr, kare kod, büyük ekran' },
     'sayfa-yedekleme': { baslik: 'Yedek ve eşitleme', kelimeler: 'yedek, dışa aktar, içe aktar, yedekleme, eşitleme' },
     'sayfa-yardim': { baslik: 'Yardım', kelimeler: 'yardım, kurulum, sihirbaz, yeniden başlat' },
-    'sayfa-tani': { baslik: 'Sorun bildirin', kelimeler: 'tanı, sorun bildir, geri bildirim, hata' },
+    'sayfa-tani': { baslik: 'Bize yazın', kelimeler: 'istek, öneri, sorun bildirin, geri bildirim, hata, tanı' },
     'sayfa-nelerYeni': { baslik: 'Neler yeni', kelimeler: 'yeni özellik, güncelleme, neler yeni' },
     'sayfa-hakkinda': { baslik: 'Hakkında', kelimeler: 'hakkında, sürüm, versiyon, iletişim' },
     konumModu: { baslik: 'Konum modu', kelimeler: 'otomatik, manuel, konum modu, gps' },
