@@ -4,8 +4,6 @@ import { LinearGradient } from 'expo-linear-gradient';
 import FontAwesome5 from '@expo/vector-icons/FontAwesome5';
 import MaterialIcons from '@expo/vector-icons/MaterialIcons';
 import { yonluIkonStili } from '../common/yon';
-import { BlurView } from 'expo-blur';
-import { useTema } from '../../../core/theme';
 import { PaylasimModal } from '../Sharing/PaylasimModal';
 import { PaylasilabilirSeri } from '../Sharing/PaylasilabilirSeri';
 import { bicim, sayili } from '../../../core/dil/aktifDil';
@@ -25,19 +23,22 @@ export const SeriKartiModal: React.FC<SeriKartiModalProps> = ({
     mevcutSeri,
     enUzunSeri
 }) => {
-    const { koyuMu } = useTema();
-    const metinler = useMetin().seri;
+    const sozluk = useMetin();
+    const metinler = sozluk.seri;
     const m = metinler.kart;
     const [paylasimModalGorunur, setPaylasimModalGorunur] = useState(false);
     // Paylaşım modalı açıkken geri tuşu önce onu kapatsın, değilse ana modalı
     useDonanimGeriTusu(gorunur && !paylasimModalGorunur, onKapat);
 
     // Hedef hesaplama (basit mantık: sonraki eşiği bul)
-    const hedefler = [7, 21, 60];
-    const sonrakiHedef = hedefler.find(h => h > mevcutSeri) || 60;
+    const hedefler = [7, 21, 60, 90];
+    const sonrakiHedef = hedefler.find(h => h > mevcutSeri) || 90;
     const kalanGun = sonrakiHedef - mevcutSeri;
 
-    const HedefCircle = ({ target, icon, color, label }: { target: number, icon: string, color: string, label?: string }) => {
+    // Oklar halkanın ortasında dursun: alttaki sayının yüksekliği kadar yukarı
+    const okHizasi = { marginBottom: 20 };
+
+    const HedefCircle = ({ target, icon, color }: { target: number, icon: string, color: string }) => {
         // Renk mapping
         const colorMap: Record<string, string> = {
             'green-300': '#86efac',
@@ -49,17 +50,17 @@ export const SeriKartiModal: React.FC<SeriKartiModalProps> = ({
 
         return (
             <View className="flex-col items-center">
-                <View className={`w-12 h-12 rounded-full border-2 flex items-center justify-center bg-white/10 backdrop-blur-sm ${isReached ? 'border-white' : 'border-white/40'}`}>
+                <View className={`w-12 h-12 rounded-full border-2 flex items-center justify-center bg-white/10 backdrop-blur-sm ${isReached ? 'border-white' : 'border-white/40'}`} style={{ opacity: isReached ? 1 : 0.7 }}>
                     <Text>
                         {/* MaterialIcons is not directly compatible with string name for all without mapping, but user asked for design replication */}
                         {/* Using FontAwesome5/MaterialIcons mapping based on look */}
                         {icon === 'eco' && <MaterialIcons name="eco" size={24} color={hexColor} />}
                         {icon === 'local_fire_department' && <MaterialIcons name="local-fire-department" size={24} color={hexColor} />}
                         {icon === 'diamond' && <FontAwesome5 name="gem" size={20} color={hexColor} />}
+                        {icon === 'crown' && <FontAwesome5 name="crown" size={18} color={hexColor} />}
                     </Text>
                 </View>
                 <Text className="text-xs mt-1 font-medium text-white">{target}</Text>
-                {/* {label && <Text className="text-[10px] text-white/70">{label}</Text>} */}
             </View>
         );
     };
@@ -88,23 +89,33 @@ export const SeriKartiModal: React.FC<SeriKartiModalProps> = ({
                         colors={['#fb923c', '#ea580c']} // orange-400 to orange-600
                         start={{ x: 0, y: 0 }}
                         end={{ x: 1, y: 1 }}
-                        className="rounded-3xl p-6 overflow-hidden shadow-lg relative"
-                        style={{ elevation: 10, shadowColor: '#fb923c', shadowOpacity: 0.5, shadowRadius: 20 }}
+                        // NativeWind className'i LinearGradient'e uygulamaz: biçim burada verilir
+                        style={{ borderRadius: 24, padding: 24, overflow: 'hidden', elevation: 10, shadowColor: '#fb923c', shadowOpacity: 0.5, shadowRadius: 20 }}
                     >
                         {/* Background Decor */}
                         <View className="absolute -top-10 -right-10 w-32 h-32 bg-white/10 rounded-full" style={{ transform: [{ scale: 1.5 }] }} />
 
                         {/* Header */}
                         <View className="flex-row justify-between items-start mb-2">
-                            <View>
-                                <Text className="font-bold text-lg leading-tight uppercase tracking-wide text-white opacity-90">
-                                    {mevcutSeri > 0 ? m.baslik : metinler.sekme.gunlukSeri}
+                            <View className="flex-1">
+                                <Text className="font-bold text-lg leading-tight text-white">
+                                    {mevcutSeri > 0 ? m.baslik : sayili(sozluk.anaEkran.baslik.seriErisim, 0)}
                                 </Text>
                                 <Text className="text-sm text-orange-100 mt-1">
                                     {sayili(m.enUzun, enUzunSeri)}
                                 </Text>
                             </View>
                             <MaterialIcons name="local-fire-department" size={40} color={mevcutSeri > 0 ? '#fde047' : 'rgba(255,255,255,0.4)'} />
+                            <TouchableOpacity
+                                onPress={onKapat}
+                                className="items-center justify-center -mt-2 -mr-3 ml-1"
+                                style={{ width: 44, height: 44 }}
+                                accessibilityRole="button"
+                                accessibilityLabel={metinler.paylasim.kapat}
+                                testID="seri-karti-kapat"
+                            >
+                                <FontAwesome5 name="times" size={18} color="white" />
+                            </TouchableOpacity>
                         </View>
 
                         {/* Main Count */}
@@ -112,18 +123,20 @@ export const SeriKartiModal: React.FC<SeriKartiModalProps> = ({
                             <Text className="text-6xl font-bold text-white drop-shadow-sm">
                                 {mevcutSeri}
                             </Text>
-                            <Text className="text-xl font-medium tracking-widest uppercase text-white opacity-90 mt-1">
+                            <Text className="text-xl font-medium tracking-widest text-white opacity-90 mt-1">
                                 {sayili(m.gunBuyuk, mevcutSeri)}
                             </Text>
                         </View>
 
                         {/* Milestones */}
-                        <View className="flex-row justify-center items-center gap-2 mb-6">
+                        <View className="flex-row justify-center items-center gap-1 mb-6">
                             <HedefCircle target={7} icon="eco" color="green-300" />
-                            <MaterialIcons name="arrow-forward" size={16} color="rgba(255,255,255,0.4)" style={yonluIkonStili('arrow-forward')} />
+                            <MaterialIcons name="arrow-forward" size={16} color="rgba(255,255,255,0.4)" style={[yonluIkonStili('arrow-forward'), okHizasi]} />
                             <HedefCircle target={21} icon="local_fire_department" color="yellow-300" />
-                            <MaterialIcons name="arrow-forward" size={16} color="rgba(255,255,255,0.4)" style={yonluIkonStili('arrow-forward')} />
+                            <MaterialIcons name="arrow-forward" size={16} color="rgba(255,255,255,0.4)" style={[yonluIkonStili('arrow-forward'), okHizasi]} />
                             <HedefCircle target={60} icon="diamond" color="blue-300" />
+                            <MaterialIcons name="arrow-forward" size={16} color="rgba(255,255,255,0.4)" style={[yonluIkonStili('arrow-forward'), okHizasi]} />
+                            <HedefCircle target={90} icon="crown" color="white" />
                         </View>
 
                         {/* Footer Pill */}
@@ -146,10 +159,10 @@ export const SeriKartiModal: React.FC<SeriKartiModalProps> = ({
                                 activeOpacity={0.8}
                                 accessibilityRole="button"
                                 accessibilityLabel={m.paylasErisim}
+                                testID="seri-karti-paylas"
                             >
                                 <FontAwesome5 name="share-alt" size={16} color="white" style={{ marginRight: 8 }} />
-                                {/* Sabit büyük harf: toUpperCase() Türkçe İ/ı'yı bozar (AGENTS.md) */}
-                                <Text className="text-white font-bold text-sm">{m.paylasBuyuk}</Text>
+                                <Text className="text-white font-bold text-sm">{metinler.kutlama.paylasin}</Text>
                             </TouchableOpacity>
                         )}
 
