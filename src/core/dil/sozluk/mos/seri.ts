@@ -10,7 +10,6 @@ export const seri: Sozluk['seri'] = {
     kalanGun: cogul({ one: '{n} raar n kell', other: '{n} rasem n kell' }),
     tamamlandi: 'A pida',
     paylasErisim: 'Tʋm-y y taoor-kẽndrã',
-    paylasBuyuk: 'TƲM-Y Y TAOOR-KẼNDRÃ',
   },
 
   hedefler: {
