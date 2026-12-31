@@ -566,7 +566,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
         id: 'cihaz-agi-tv-esitleme',
         oncekiIdler: ['televizyona-konum-aktarma'],
         platformlar: ['android', 'ios'],
-        surum: '0.100.0',
+        surum: '0.101.0',
         tarih: '2026-12-31',
         baslik: 'TV: Birlikte kılalım',
         aciklama:
