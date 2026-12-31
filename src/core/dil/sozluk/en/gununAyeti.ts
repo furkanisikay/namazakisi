@@ -19,6 +19,7 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     paylasilamadi: "Sharing isn't available on this device.",
     gorselPaylasin: 'Share as image',
     logoGoster: 'Namaz Akışı logo',
+    arapcaSigmiyor: "The Arabic text doesn't fit this image.",
     hikayeNotu: 'Fits Instagram, WhatsApp and Facebook stories exactly.',
     dun: 'Yesterday',
     mealYok: 'No translation in this language yet; the Arabic text is shown.',
@@ -152,7 +153,7 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     acin: 'Turn on',
   },
   ios: {
-    adim1: 'In Shortcuts, add the "Verse of the day image" action and, below it, the action that sets the wallpaper',
+    adim1: 'In Shortcuts, add the "Verse of the day image" action and, below it, the action that sets the wallpaper (search for "Wallpaper")',
     kisayollariAcin: 'Open Shortcuts',
     adim2: 'Set the automation to a time after Fajr',
     adim3: 'Choose "Run Immediately"; the rest happens by itself',

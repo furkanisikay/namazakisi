@@ -3,9 +3,7 @@
  * KOPYALANMAZ ve SAKLANMAZ: yalnız native ölçüm okur; seçicinin uygulama önbelleğine koyduğu
  * geçici kopya ölçümden sonra silinir. Native modüller tembel `require` ile yüklenir.
  */
-import { Logger } from '../../../../core/utils/Logger';
-
-type DosyaSistemi = typeof import('expo-file-system/legacy');
+import { seciciKopyasiniSil } from './duvarFotografi';
 
 /** Görüntü seçtirir; vazgeçilirse `null`. */
 export async function kilitEkraniGoruntusuSec(): Promise<string | null> {
@@ -15,12 +13,4 @@ export async function kilitEkraniGoruntusuSec(): Promise<string | null> {
   return varlik?.uri ?? null;
 }
 
-/** Seçicinin önbellekteki geçici kopyasını siler (yalnız uygulamanın önbelleğindeyse; yoksa sessiz). */
-export async function kilitEkraniGoruntusunuBirak(uri: string): Promise<void> {
-  try {
-    const fs = require('expo-file-system/legacy') as DosyaSistemi;
-    if (fs.cacheDirectory && uri.startsWith(fs.cacheDirectory)) await fs.deleteAsync(uri, { idempotent: true });
-  } catch (e) {
-    Logger.warn('KilitEkraniGoruntusu', 'Geçici görüntü silinemedi', e);
-  }
-}
+export { seciciKopyasiniSil as kilitEkraniGoruntusunuBirak };

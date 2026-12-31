@@ -567,7 +567,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
         oncekiIdler: ['televizyona-konum-aktarma'],
         platformlar: ['android', 'ios'],
         surum: '0.100.0',
-        tarih: '2026-12-30',
+        tarih: '2026-12-31',
         baslik: 'TV: Birlikte kılalım',
         aciklama:
             'TV’de şehrinizi telefonsuz seçin, vakitler gökyüzüyle birlikte görünsün. Evdekileri namaza çağırmak için “Birlikte kılalım” geri sayımını başlatın, namaz rehberini büyük ekranda açın.',

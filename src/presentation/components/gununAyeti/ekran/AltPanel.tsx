@@ -6,10 +6,14 @@ import * as React from 'react';
 import { Animated, Easing, PanResponder, ScrollView, StyleSheet, TouchableOpacity, View, type LayoutChangeEvent, type ViewInstance } from 'react-native';
 import { useRenkler } from '../../../../core/theme';
 import { useHareketAzalt } from '../../../hooks/useHareketAzalt';
+import { PanelCekme } from './PanelParcalari';
 
 export const CEKMECE = Easing.bezier(0.32, 0.72, 0, 1);
 export const PANEL_SURESI = 380;
 const ALT_PAY = 420;
+/** Bu kadar çekilince ya da bu hızla bırakılınca (dp/ms) panel açılır, kapanır; azında yerine döner. */
+const CEKME_ESIGI = 48;
+const CEKME_HIZI = 0.4;
 
 interface Props {
   /** İçeriğin adı; değişince içerik belirerek gelir. */
@@ -30,9 +34,10 @@ export const AltPanel: React.FC<Props> = ({ icerik, gizli, enCokYukseklik, altBo
   const kayma = React.useRef(new Animated.Value(0)).current;
   const belirme = React.useRef(new Animated.Value(1)).current;
   const cikis = React.useRef(new Animated.Value(0)).current;
+  const cekilen = React.useRef(new Animated.Value(0)).current;
   const boy = React.useRef(0);
-  const tutamakRef = React.useRef(onTutamak);
-  tutamakRef.current = onTutamak;
+  const anlik = React.useRef({ onTutamak, acik, azalt });
+  anlik.current = { onTutamak, acik, azalt };
 
   const kap = React.useRef<ViewInstance>(null);
 
@@ -65,16 +70,23 @@ export const AltPanel: React.FC<Props> = ({ icerik, gizli, enCokYukseklik, altBo
     else Animated.timing(cikis, { toValue: hedef, duration: PANEL_SURESI, easing: CEKMECE, useNativeDriver: true }).start();
   }, [gizli, azalt, cikis]);
 
-  const cek = React.useMemo(
-    () =>
-      PanResponder.create({
-        onMoveShouldSetPanResponderCapture: (_e, g) => Math.abs(g.dy) > 8,
-        onPanResponderRelease: (_e, g) => {
-          if (Math.abs(g.dy) > 20) tutamakRef.current(g.dy < 0 ? 'yukari' : 'asagi');
-        },
-      }),
-    []
-  );
+  // Panel parmağı izler: açık panel aşağı birebir iner, gidecek yeri olmayan yönde direnir.
+  const cek = React.useMemo(() => {
+    const yerineDon = () => {
+      if (anlik.current.azalt) cekilen.setValue(0);
+      else Animated.timing(cekilen, { toValue: 0, duration: PANEL_SURESI, easing: CEKMECE, useNativeDriver: true }).start();
+    };
+    return PanResponder.create({
+      onMoveShouldSetPanResponderCapture: (_e, g) => Math.abs(g.dy) > 8 && Math.abs(g.dy) > Math.abs(g.dx),
+      onPanResponderTerminationRequest: () => false,
+      onPanResponderMove: (_e, g) => cekilen.setValue(g.dy > 0 && anlik.current.acik ? g.dy : Math.max(-ALT_PAY, g.dy * 0.35)),
+      onPanResponderRelease: (_e, g) => {
+        if (Math.abs(g.dy) > CEKME_ESIGI || (Math.abs(g.vy) > CEKME_HIZI && g.vy * g.dy > 0)) anlik.current.onTutamak(g.dy < 0 ? 'yukari' : 'asagi');
+        yerineDon();
+      },
+      onPanResponderTerminate: yerineDon,
+    });
+  }, [cekilen]);
 
   return (
     <Animated.View
@@ -82,7 +94,7 @@ export const AltPanel: React.FC<Props> = ({ icerik, gizli, enCokYukseklik, altBo
       onLayout={(e: LayoutChangeEvent) => boylandi(e.nativeEvent.layout.height)}
       accessibilityElementsHidden={gizli}
       importantForAccessibility={gizli ? 'no-hide-descendants' : 'auto'}
-      style={{ position: 'absolute', left: 0, right: 0, bottom: 0, transform: [{ translateY: Animated.add(kayma, cikis) }] }}
+      style={{ position: 'absolute', left: 0, right: 0, bottom: 0, transform: [{ translateY: Animated.add(Animated.add(kayma, cikis), cekilen) }] }}
     >
       <View style={[StyleSheet.absoluteFill, { bottom: -ALT_PAY, borderTopLeftRadius: 28, borderTopRightRadius: 28, backgroundColor: renkler.kartArkaplan }]} />
       <View {...cek.panHandlers}>
@@ -109,7 +121,7 @@ export const AltPanel: React.FC<Props> = ({ icerik, gizli, enCokYukseklik, altBo
             transform: [{ translateY: belirme.interpolate({ inputRange: [0, 1], outputRange: [8, 0] }) }],
           }}
         >
-          {children}
+          <PanelCekme.Provider value={cek.panHandlers}>{children}</PanelCekme.Provider>
         </Animated.View>
       </ScrollView>
     </Animated.View>

@@ -19,6 +19,7 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     paylasilamadi: '此设备不支持分享。',
     gorselPaylasin: '以图片分享',
     logoGoster: '徽标',
+    arapcaSigmiyor: '阿拉伯语经文放不下此图片。',
     hikayeNotu: '尺寸正好适合 Instagram、WhatsApp 和 Facebook 快拍。',
     dun: '昨天',
     mealYok: '暂无该语言的译文；显示阿拉伯语原文。',

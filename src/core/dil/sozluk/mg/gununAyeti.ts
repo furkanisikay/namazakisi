@@ -19,6 +19,7 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     paylasilamadi: "Tsy azo atao amin'ity fitaovana ity ny fizarana.",
     gorselPaylasin: 'Zarao ho sary',
     logoGoster: 'Sary famantarana',
+    arapcaSigmiyor: "Tsy omby amin'ity sary ity ny soratra arabo.",
     hikayeNotu: "Mifanaraka tsara amin'ny tantara ao amin'ny Instagram, WhatsApp ary Facebook.",
     dun: 'Omaly',
     mealYok: "Mbola tsy misy dikan-teny amin'ity fiteny ity; ny soratra arabo no aseho.",
