@@ -116,9 +116,6 @@
   "expo": {
     "autolinking": {
       "android": {
-        "exclude": [
-          "expo-splash-screen"
-        ],
         "buildFromSource": [
           "expo-camera"
         ]
