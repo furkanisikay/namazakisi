@@ -124,9 +124,10 @@ durumlarda ve yalnızca bilgi **indirmek** için kullanılır:
    iOS'ta güncellemeler App Store üzerinden gelir; uygulama böyle bir istek yapmaz.
 2. **Cami haritası:** Camideyim'deki haritayı açtığınızda harita görselleri, açık
    kaynaklı harita hizmeti OpenFreeMap'ten (`tiles.openfreemap.org`) indirilir. Her
-   harita uygulamasında olduğu gibi yalnızca ekranda baktığınız bölgenin görselleri
-   istenir; konumunuz, cami bilgileriniz ya da başka bir bilginiz gönderilmez.
-   Haritayı açmazsanız bu indirme de olmaz.
+   harita uygulamasında olduğu gibi ekranda baktığınız bölgenin görselleri istenir.
+   Harita ayarlı konumunuzda açıldığı için hizmet, hangi mahalleye bakıldığını
+   görebilir. Tam konumunuz, adınız ve cami bilgileriniz gönderilmez. Haritayı
+   açmazsanız bu indirme de olmaz.
 3. **Kur'an kaydı:** Namaz rehberinde "Sesli" açıkken okunan âyetlerin hafız kaydı
    `cdn.islamic.network` adresinden bir kez indirilir, sonra telefonunuzdan çalar.
    İstekte yalnızca kaydın numarası yer alır; size ait hiçbir bilgi gönderilmez.

@@ -511,7 +511,7 @@ const KonumAyarlariIcerik: React.FC = () => {
                     accessibilityLabel={konumAyarlari.konumModu === 'oto' ? m.otoSecili : m.otoSec}
                 >
                     <View
-                        className="w-5.5 h-5.5 rounded-full border-2 items-center justify-center mr-3"
+                        className="w-6 h-6 rounded-full border-2 items-center justify-center mr-3"
                         style={{ borderColor: konumAyarlari.konumModu === 'oto' ? renkler.birincil : renkler.sinir }}
                     >
                         {konumAyarlari.konumModu === 'oto' && (
@@ -545,7 +545,7 @@ const KonumAyarlariIcerik: React.FC = () => {
                     accessibilityLabel={konumAyarlari.konumModu === 'manuel' ? m.manuelSecili : m.manuelSec}
                 >
                     <View
-                        className="w-5.5 h-5.5 rounded-full border-2 items-center justify-center mr-3"
+                        className="w-6 h-6 rounded-full border-2 items-center justify-center mr-3"
                         style={{ borderColor: konumAyarlari.konumModu === 'manuel' ? renkler.birincil : renkler.sinir }}
                     >
                         {konumAyarlari.konumModu === 'manuel' && (

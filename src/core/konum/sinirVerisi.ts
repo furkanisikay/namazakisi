@@ -6,7 +6,7 @@
  * sorulmadan bulunur: konum izni metni "yalnızca cihazınızda işlenir" der.
  *
  * İlçe merkezine yakınlık bunun yerine GEÇMEZ: ölçümde (12.000 nokta) en yakın merkez
- * %71, sınır verisi %99,7 doğru ilçeyi verdi.
+ * %71, sınır verisi %99,8 doğru ilçeyi verdi.
  */
 
 export interface SinirSonucu {

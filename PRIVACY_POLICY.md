@@ -17,7 +17,7 @@ Namaz Akışı uygulamasını kullandığınız için teşekkür ederiz. Bu gizl
 ### Toplanan Veriler
 
 **Konum Bilgisi**
-Uygulama, namaz vakitlerini doğru hesaplayabilmek için cihazınızın konum bilgisine ihtiyaç duymaktadır. Konum verisi yalnızca namaz vakti hesaplaması amacıyla kullanılır, cihazınızda yerel olarak işlenir ve geliştiriciye ya da geliştiricinin bir sunucusuna aktarılmaz. Bulunduğunuz yerin adı (ilçe ve şehir) uygulamayla gelen haritadan telefonunuzun içinde bulunur; bunun için internet kullanılmaz. Güncellenmemiş eski sürümler bu adı telefonun konum hizmetinden alır (Android'de Google, iPhone'da Apple); uygulamayı güncellediğinizde bu adım kalkar.
+Uygulama, namaz vakitlerini doğru hesaplayabilmek için cihazınızın konum bilgisine ihtiyaç duymaktadır. Konum verisi yalnızca namaz vakti hesaplaması amacıyla kullanılır, cihazınızda yerel olarak işlenir ve geliştiriciye ya da geliştiricinin bir sunucusuna aktarılmaz. Bulunduğunuz yerin adı (ilçe ve şehir) uygulamayla gelen haritadan telefonunuzun içinde bulunur; bunun için internet kullanılmaz. Güncellenmemiş eski sürümler bu adı telefonun konum hizmetinden alır (Android'de Google, iPhone'da Apple); uygulamayı güncellediğinizde bu adım kalkar. Cami haritasını açarsanız harita görselleri OpenFreeMap'ten indirilir; hizmet hangi mahalleye bakıldığını görebilir, tam konumunuz gönderilmez.
 
 **Arka Plan Konum Erişimi**
 Hareket halindeyken namaz vakitlerini otomatik olarak güncelleyebilmek için arka plan konum iznine ihtiyaç duyulabilir. Bu izin, yalnızca vakitlerin güncellenmesi amacıyla kullanılır.
@@ -88,7 +88,7 @@ Thank you for using Namaz Akışı. This privacy policy explains how the applica
 ### Data Collected
 
 **Location Data**
-The app requires access to your device's location to accurately calculate prayer times. Location data is used solely for prayer time calculation, is processed locally on your device, and is not transmitted to the developer or to any server of the developer. The name of the place (district and city) is found on your phone, from a map that ships with the app; no internet is used for this. Older versions that have not been updated get this name from the phone's location service (Google on Android, Apple on iPhone); this step goes away when you update the app.
+The app requires access to your device's location to accurately calculate prayer times. Location data is used solely for prayer time calculation, is processed locally on your device, and is not transmitted to the developer or to any server of the developer. The name of the place (district and city) is found on your phone, from a map that ships with the app; no internet is used for this. Older versions that have not been updated get this name from the phone's location service (Google on Android, Apple on iPhone); this step goes away when you update the app. If you open the mosque map, map images are downloaded from OpenFreeMap; the service can see which neighbourhood is being viewed, but your exact location is not sent.
 
 **Background Location Access**
 Background location access may be required to automatically update prayer times while you are moving. This permission is used solely for updating prayer times.
