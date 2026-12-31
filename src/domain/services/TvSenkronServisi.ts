@@ -14,14 +14,16 @@
  * ekleyin" der). Ağ yoksa (Wi-Fi/Ethernet değil) hiç denenmez.
  */
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { Platform } from 'react-native';
+import { NativeModules, Platform } from 'react-native';
 import { DEPOLAMA_ANAHTARLARI, NamazAdi } from '../../core/constants/UygulamaSabitleri';
 import { bugunuAl, gunEkle } from '../../core/utils/TarihYardimcisi';
 import { koordinatGecerliMi } from '../../core/nafile/gunVakitleri';
 import { konumMetniHesapla, type KonumMetniGirdisi } from '../../core/ayarlar/konumMetni';
-import { base64Coz, zarfla } from '../../core/cihazAgi/kanal';
-import { yukuYaz, type DurumAnlikGoruntusu } from '../../core/cihazAgi/yuk';
+import { base64Coz, coz, kanalYanitAad, zarfla } from '../../core/cihazAgi/kanal';
+import { tvYanitiCoz, yukuYaz, type DurumAnlikGoruntusu, type TvKomutu, type TvYaniti } from '../../core/cihazAgi/yuk';
 import { camiyeGitOncedenDk } from '../../core/camiyeGit/camiyeGitAyarlari';
+import { tvKomutMetni } from '../../core/cihazAgi/cihazlarimMetni';
+import { metin } from '../../core/dil/aktifDil';
 import { tvHesapOzeti } from '../../core/vakit/tvHesapOzeti';
 import { tvRakamOzeti } from '../../core/dil/rakam';
 import { kayitliUlkeKodu } from '../../core/konum/ulkeTespiti';
@@ -40,6 +42,7 @@ import { LocalCamiyeGitServisi } from '../../data/local/LocalCamiyeGitServisi';
 import { CihazAgiDeposu, type CihazUyeligi } from '../../data/local/CihazAgiDeposu';
 import { alicilariBul } from '../../../modules/expo-tv-esleme/src';
 import { rastgeleBaytlar, yereleGonder } from './CihazAgiTasima';
+import { birlikteSorusunuKur } from './TvBirlikteServisi';
 
 export const TV_DINLEYICI_ADI = 'tv';
 const BEKLEME_MS = 1500;
@@ -63,6 +66,15 @@ const NAMAZ_VAKIT: Partial<Record<string, VakitAdi>> = {
 
 /** TV 12 saat haber almadığı üyeyi bayat sayar: yük değişmese de bu aralıkta bir yinelenir. */
 const YINELEME_MS = 6 * 3_600_000;
+/**
+ * Yakın zamanda ulaşılan TV'ye yük değişmese de 15 dakikalık görevde sorulur: kumandayla başlatılan
+ * "Birlikte kılalım"ı telefon başka yoldan öğrenemez (TV yalnız dinler). Kapanan TV'nin peşinden koşulmaz.
+ */
+const SORMA_ARALIGI_MS = 10 * 60_000;
+const SORMA_SINIRI_MS = 3 * 3_600_000;
+const susulsunMu = (gecenMs: number): boolean =>
+    gecenMs < YINELEME_MS && (gecenMs < SORMA_ARALIGI_MS || gecenMs > SORMA_SINIRI_MS);
+
 /** "Reddedildi" yanıtı imzasızdır (geçici iç hata ya da ağdaki başka bir cihaz olabilir): günde bir yeniden denenir. */
 const RET_BEKLEME_MS = 24 * 3_600_000;
 
@@ -71,6 +83,12 @@ export const denenebilirMi = (u: Pick<CihazUyeligi, 'durum' | 'sonHataMs'>, zorl
     u.durum !== 'reddedildi' || zorla || Date.now() - (u.sonHataMs ?? 0) >= RET_BEKLEME_MS;
 
 type GonderimSonucu = 'tamam' | 'ayni' | 'ulasilamadi' | 'reddedildi' | 'atlandi';
+
+/** `eskiTv`: televizyondaki sürüm bu işi tanımıyor. `yapilamadi`: köşe penceresinde ya da vakit arasında. */
+export type KomutSonucu = { sonuc: 'tamam' | 'eskiTv' | 'yapilamadi' | 'ulasilamadi'; tv?: Pick<CihazUyeligi, 'aliciKimlik' | 'aliciAdi'> };
+
+/** Televizyon "Haydi namaza"dan sonra bu kadar bekler (TV `Birlikte.NAMAZ_MS`). */
+const NAMAZ_MS = 10 * 60_000;
 
 export class TvSenkronServisi {
     private static ornek: TvSenkronServisi;
@@ -108,6 +126,47 @@ export class TvSenkronServisi {
         return tur;
     }
 
+    /** Eşleşik (ve bu telefonu reddetmemiş) televizyon var mı? */
+    async tvVarMi(): Promise<boolean> {
+        return (await CihazAgiDeposu.liste().catch(() => [])).some((u) => u.tur === 'tv' && u.durum !== 'reddedildi');
+    }
+
+    /** İşi televizyona yaptırır. `alici` yoksa en son ulaşılandan başlayıp ilk kabul edeni bulur. ASLA reddetmez. */
+    komutGonder(komut: TvKomutu, alici?: string): Promise<KomutSonucu> {
+        const tur = this.zincir.then(() => this.komutTuru(komut, alici)).catch((e): KomutSonucu => {
+            Logger.warn('TvSenkron', 'TV komutu gönderilemedi', { hata: String(e) });
+            return { sonuc: 'ulasilamadi' };
+        });
+        this.zincir = tur;
+        return tur;
+    }
+
+    private async komutTuru(komut: TvKomutu, alici?: string): Promise<KomutSonucu> {
+        const tvler = (await CihazAgiDeposu.liste())
+            .filter((u) => u.tur === 'tv' && (alici ? u.aliciKimlik === alici : u.durum !== 'reddedildi'))
+            .sort((a, b) => b.sonEsitlemeMs - a.sonEsitlemeMs);
+        let sonuc: KomutSonucu = { sonuc: 'ulasilamadi' };
+        if (tvler.length === 0 || !(await yerelAgVarMi())) return sonuc;
+        const ortak = await this.ortakDurumuOku();
+        for (const u of tvler) {
+            // Durum da gider: komutu tanımayan eski TV yükün tamamını son durum sayar.
+            const { sonuc: s, yanit } = await this.zarfGonder(
+                u,
+                yukuYaz({ v: 2, durum: { ...ortak, durumumSayilsin: u.durumumSayilsin, tvHatirlat: u.tvHatirlat }, komut }),
+                false,
+            );
+            if (s !== 'tamam') continue;
+            const k = yanit?.komut;
+            sonuc = { sonuc: k ? 'tamam' : k === false ? 'yapilamadi' : 'eskiTv', tv: { aliciKimlik: u.aliciKimlik, aliciAdi: u.aliciAdi } };
+            if (!k) continue;
+            if (komut.tur === 'birlikte' && k.gun && k.vakit) {
+                await birlikteSorusunuKur({ gun: k.gun, vakit: k.vakit }, u.aliciAdi, new Date(Date.now() + (k.dk ?? komut.dk) * 60_000 + NAMAZ_MS));
+            }
+            return sonuc;
+        }
+        return sonuc;
+    }
+
     /** Eşleşmeyi kaldır: önce TV'ye `sil` (anahtar orada da silinsin), sonra yerelde. */
     async kaldir(aliciKimlik: string): Promise<void> {
         const u = (await CihazAgiDeposu.liste()).find((x) => x.aliciKimlik === aliciKimlik);
@@ -120,6 +179,7 @@ export class TvSenkronServisi {
         }
         await this.ozetYaz(aliciKimlik, null);
         await CihazAgiDeposu.sil(aliciKimlik);
+        saateTvyiBildir();
     }
 
     private async gonderTuru(zorla: boolean): Promise<Record<string, GonderimSonucu>> {
@@ -147,12 +207,12 @@ export class TvSenkronServisi {
                 durum: { ...ortak, durumumSayilsin: u.durumumSayilsin, tvHatirlat: u.tvHatirlat },
             });
             const ozet = fnv1aHex(duz);
-            if (!zorla && ozetler.get(u.aliciKimlik) === ozet && Date.now() - u.sonEsitlemeMs < YINELEME_MS) {
+            if (!zorla && ozetler.get(u.aliciKimlik) === ozet && susulsunMu(Date.now() - u.sonEsitlemeMs)) {
                 sonuc[u.aliciKimlik] = 'ayni';
                 continue;
             }
             try {
-                sonuc[u.aliciKimlik] = await this.zarfGonder(u, duz, !zorla);
+                sonuc[u.aliciKimlik] = (await this.zarfGonder(u, duz, !zorla)).sonuc;
                 if (sonuc[u.aliciKimlik] === 'tamam') await this.ozetYaz(u.aliciKimlik, ozet);
             } catch (e) {
                 Logger.warn('TvSenkron', 'TV durumu gönderilemedi', { hata: String(e) });
@@ -182,13 +242,17 @@ export class TvSenkronServisi {
     }
 
     /** `geriCekilmeyiArtir: false` (zorla deneme): başarısızlık geri çekilmeyi uzatmaz, yalnız zamanı yazar. */
-    private async zarfGonder(u: CihazUyeligi, duz: string, geriCekilmeyiArtir = true): Promise<GonderimSonucu> {
+    private async zarfGonder(u: CihazUyeligi, duz: string, geriCekilmeyiArtir = true): Promise<{ sonuc: GonderimSonucu; yanit?: TvYaniti }> {
+        let yanit: TvYaniti | undefined;
         const dene = async (adres: string, port: number): Promise<GonderimSonucu> => {
             const n = await CihazAgiDeposu.sonrakiN(u.aliciKimlik);
             if (n == null) return 'reddedildi';
             const zarf = zarfla(base64Coz(u.anahtar), rastgeleBaytlar(12), u.aliciKimlik, u.uye, n, duz);
             const y = await yereleGonder(adres, port, '/esitle', JSON.stringify(zarf));
-            if (y.kod === 200) return 'tamam';
+            if (y.kod === 200) {
+                yanit = this.yanitiOku(u, n, y.govde);
+                return 'tamam';
+            }
             if (y.kod === 403) return 'reddedildi';
             return 'ulasilamadi';
         };
@@ -221,7 +285,17 @@ export class TvSenkronServisi {
             ...(sonuc === 'tamam' ? { sonEsitlemeMs: simdi, sonHataMs: 0, hataSayisi: 0 } : {}),
             ...(sonuc === 'ulasilamadi' ? { sonHataMs: simdi, hataSayisi: (u.hataSayisi ?? 0) + (geriCekilmeyiArtir ? 1 : 0) } : {}),
         });
-        return sonuc;
+        if (yanit?.birlikte) await birlikteSorusunuKur(yanit.birlikte, u.aliciAdi);
+        return { sonuc, yanit };
+    }
+
+    private yanitiOku(u: CihazUyeligi, n: number, govde: string): TvYaniti {
+        try {
+            const z = JSON.parse(govde) as { iv?: string; ct?: string };
+            return z.iv && z.ct ? tvYanitiCoz(coz(base64Coz(u.anahtar), z.iv, kanalYanitAad(u.aliciKimlik, u.uye, n), z.ct)) : {};
+        } catch {
+            return {};
+        }
     }
 
     /** Tüm TV'lere ortak kısım (üyeye özel iki anahtar sonra eklenir). */
@@ -332,4 +406,21 @@ async function ramazanMi(): Promise<boolean> {
         }
     }
     return false;
+}
+
+/** Saatteki "Birlikte kılalım" (headless): televizyona iletir, saatte yazılacak cümleyi döndürür. */
+export async function saattenBirlikte({ id, dk }: { id: string; dk: number }): Promise<void> {
+    const s = await TvSenkronServisi.getInstance().komutGonder({ tur: 'birlikte', dk: dk as 5 | 10 | 15 });
+    const m = metin().cihaz;
+    const cumle =
+        s.sonuc === 'tamam' ? `${s.tv?.aliciAdi}: ${m.tv.birlikte.baslat}`
+        : s.sonuc === 'ulasilamadi' ? `${m.tv.tvVarsayilan}: ${m.uyelik.rozetUlasilamiyor}` // saat ekranına sığan kısa hâl
+        : tvKomutMetni(s);
+    await NativeModules.WearSenkron?.tvCevabi?.(id, s.sonuc, cumle);
+}
+
+/** Televizyon eklenince ya da kaldırılınca saatteki düğme hemen gelsin/gitsin (15 dakikalık tur beklenmez). */
+export function saateTvyiBildir(): void {
+    const { WearSenkronServisi } = require('./WearSenkronServisi') as typeof import('./WearSenkronServisi');
+    WearSenkronServisi.getInstance().gonder().catch(() => undefined);
 }

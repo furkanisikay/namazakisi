@@ -24,9 +24,10 @@ import { AZAMI_DUGUM } from '../../core/cihazAgi/bagHaritasi';
 import { CihazAgiDeposu, type CihazUyeligi, type GolgeKaydi } from '../../data/local/CihazAgiDeposu';
 import { TvSenkronServisi } from '../../domain/services/TvSenkronServisi';
 import { CihazEsServisi, buCihazinTuru, cihazAgiDinleyicisiVarMi } from '../../domain/services/CihazEsServisi';
-import { esitlemeVaadi, haritaRozeti, saatDurumMetni, uyelikDurumMetni, type SaatDurumu } from '../../core/cihazAgi/cihazlarimMetni';
+import { esitlemeVaadi, haritaRozeti, saatDurumMetni, tvKomutMetni, uyelikDurumMetni, type SaatDurumu } from '../../core/cihazAgi/cihazlarimMetni';
 import { bicim } from '../../core/dil/aktifDil';
 import { useMetin } from '../hooks/useMetin';
+import { useRakamCevir } from '../components/metin/useRakamCevir';
 
 type Renkler = ReturnType<typeof useRenkler>;
 
@@ -402,6 +403,7 @@ const TvKarti: React.FC<{
                 </TouchableOpacity>
             ) : (
                 <View className="mt-3" style={{ gap: 4 }}>
+                    <BirlikteSatiri u={u} renkler={renkler} />
                     <AnahtarSatiri
                         testID={`cihaz-sayilsin-${u.aliciKimlik}`}
                         baslik={mt.durumumSayilsin}
@@ -438,6 +440,54 @@ const TvKarti: React.FC<{
                     {mt.kaldirin}
                 </Text>
             </TouchableOpacity>
+        </View>
+    );
+};
+
+/** Televizyonda "Birlikte kılalım"ı başlatır: süre burada seçilir, televizyon doğrudan geri sayar. */
+const BirlikteSatiri: React.FC<{ u: CihazUyeligi; renkler: Renkler }> = ({ u, renkler }) => {
+    const metinler = useMetin();
+    const baslik = metinler.cihaz.tv.birlikte.baslat;
+    const { birimli, kisa } = metinler.sure;
+    const rakam = useRakamCevir();
+    const [giden, setGiden] = React.useState<number | null>(null);
+    const baslat = async (dk: 5 | 10 | 15) => {
+        setGiden(dk);
+        const s = await TvSenkronServisi.getInstance().komutGonder({ tur: 'birlikte', dk }, u.aliciKimlik);
+        setGiden(null);
+        kisaBildirimGoster(s.sonuc === 'tamam' ? `${u.aliciAdi}: ${baslik}` : tvKomutMetni(s), true);
+    };
+    return (
+        <View className="py-2">
+            <Text className="text-sm font-semibold mb-2" style={{ color: renkler.metin }}>
+                {baslik}
+            </Text>
+            <View className="flex-row" style={{ gap: 8 }}>
+                {([5, 10, 15] as const).map((dk) => {
+                    const yazi = rakam(bicim(birimli, { n: dk, birim: kisa.dk }));
+                    return (
+                        <TouchableOpacity
+                            key={dk}
+                            testID={`cihaz-birlikte-${dk}`}
+                            className="flex-1 rounded-xl items-center justify-center"
+                            style={{
+                                minHeight: 44,
+                                backgroundColor: giden === dk ? renkler.birincil : renkler.birincil + '14',
+                                opacity: giden != null && giden !== dk ? 0.5 : 1,
+                            }}
+                            disabled={giden != null}
+                            onPress={() => void baslat(dk)}
+                            accessibilityRole="button"
+                            accessibilityState={{ busy: giden === dk, disabled: giden != null }}
+                            accessibilityLabel={`${baslik}, ${yazi}`}
+                        >
+                            <Text className="text-sm font-bold" style={{ color: giden === dk ? renkler.birincilMetin : renkler.birincil }}>
+                                {yazi}
+                            </Text>
+                        </TouchableOpacity>
+                    );
+                })}
+            </View>
         </View>
     );
 };

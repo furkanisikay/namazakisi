@@ -14,6 +14,7 @@ import com.google.android.gms.wearable.Wearable
 import com.furkanisikay.namazakisi.kildim.KildimKuyrugu
 import com.furkanisikay.namazakisi.cekirdek.CihazDurumKurallari
 import com.furkanisikay.namazakisi.cekirdek.KildimKuyruguKurallari
+import com.furkanisikay.namazakisi.cekirdek.SaatKomutKurallari
 
 /**
  * JS ↔ Wear OS köprüsü (issue #269). JS adı: `NativeModules.WearSenkron`.
@@ -99,6 +100,20 @@ class WearSenkronModulu(reactContext: ReactApplicationContext) : ReactContextBas
     @ReactMethod
     fun camiDurumunuTazele(promise: Promise) {
         SaatDurumu.gonder(reactApplicationContext) { promise.resolve(null) }
+    }
+
+    /** Eşleşik televizyonun adı (yoksa null); saate `camiDurumunuTazele` ile gider. */
+    @ReactMethod
+    fun tvAdiYaz(ad: String?, promise: Promise) {
+        SaatDurumu.tvAdiYaz(reactApplicationContext, ad)
+        promise.resolve(null)
+    }
+
+    /** Saatten gelen televizyon isteğinin cevabı ([TvIstekServisi]). */
+    @ReactMethod
+    fun tvCevabi(id: String, sonuc: String, metin: String, promise: Promise) {
+        TvIstekServisi.bitti(id, SaatKomutKurallari.cevap(sonuc, metin = metin))
+        promise.resolve(null)
     }
 
     /**

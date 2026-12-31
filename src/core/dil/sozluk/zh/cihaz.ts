@@ -183,6 +183,12 @@ export const cihaz: Sozluk['cihaz'] = {
     vazgecin: '取消',
     tamam: '已添加{ad}。电视现在显示{konum}的礼拜时间。',
     tvVarsayilan: '电视',
+    birlikte: {
+      baslat: '一起礼拜',
+      soru: '您礼了{vakit}吗？',
+      soruAlt: '点按一下即可标记。',
+      namaz: { imsak: '晨礼', ogle: '晌礼', ikindi: '晡礼', aksam: '昏礼', yatsi: '宵礼' },
+    },
     kumandaylaEkleyin: '用遥控器在电视上按“添加”…',
     gonderiliyor: '正在发送到电视…',
     hazir: '准备就绪。扫描电视屏幕上的二维码。',

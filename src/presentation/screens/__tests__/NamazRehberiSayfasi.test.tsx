@@ -36,6 +36,13 @@ jest.mock('../../../domain/services/RehberSesServisi', () => ({
   rehberKaydiHazirla: (...a: unknown[]) => mockHazirla(...a),
   rehberKaydiSus: () => mockKayitSus(),
 }));
+jest.mock('@expo/vector-icons/FontAwesome5', () => 'Ikon');
+const mockTvVar = jest.fn();
+const mockKomut = jest.fn();
+jest.mock('../../../domain/services/TvSenkronServisi', () => ({
+  TvSenkronServisi: { getInstance: () => ({ tvVarMi: () => mockTvVar(), komutGonder: (...a: unknown[]) => mockKomut(...a) }) },
+}));
+jest.mock('../../components/common/KisaBildirim', () => ({ kisaBildirimGoster: jest.fn() }));
 const mockSiradaki = jest.fn();
 jest.mock('../../../domain/services/SiradakiNamazServisi', () => ({ siradakiNamaziBul: (...a: unknown[]) => mockSiradaki(...a) }));
 
@@ -54,6 +61,8 @@ beforeEach(async () => {
   mockCal.mockResolvedValue('bitti');
   mockKulaklik.mockResolvedValue(true);
   mockCami.mockResolvedValue(null);
+  mockTvVar.mockResolvedValue(false);
+  mockKomut.mockResolvedValue({ sonuc: 'tamam', tv: { aliciKimlik: 'tv1', aliciAdi: 'Salon TV' } });
   mockSiradaki.mockResolvedValue({ id: 'ikindi', gun: '2026-12-24', saat: '15:27', saatler: { sabah: '06:48' } });
   await Depolama.sil(ANAHTAR);
 });
@@ -161,6 +170,35 @@ describe('NamazRehberiSayfasi', () => {
     const simdi = jest.spyOn(Date, 'now').mockReturnValue(Date.now() + 16 * 60_000);
     expect(await acilan()).toBeUndefined();
     simdi.mockRestore();
+  });
+
+  it('televizyon varsa başlıktan açılır; duruş değişince televizyon da değişir, çıkınca kapanır', async () => {
+    mockTvVar.mockResolvedValue(true);
+    let sag: (() => React.ReactElement<{ onPress: () => void; accessibilityState: object }>) | undefined;
+    const navigation = { addListener: () => jest.fn(), getParent: () => undefined, setOptions: (o: { headerRight?: () => unknown }) => (sag = o.headerRight as never) };
+    const ekran = await render(<NamazRehberiSayfasi navigation={navigation} />);
+    const web = await waitFor(() => ekran.getByTestId('rehber-web'));
+    const yer = (durus: string) =>
+      act(async () => web.props.onMessage({ nativeEvent: { data: JSON.stringify({ tur: 'yer', durus, yer: { namaz: 'ogle', sira: 0, no: 0, tur: 1 } }) } }));
+    await yer('kiyam');
+    expect(mockKomut).not.toHaveBeenCalled();
+    await waitFor(() => expect(sag).toBeDefined());
+    await act(async () => sag!().props.onPress());
+    expect(mockKomut).toHaveBeenLastCalledWith({ tur: 'rehber', durus: 2, kadin: false });
+    expect(sag!().props.accessibilityState).toEqual({ checked: true });
+    await yer('ruku');
+    expect(mockKomut).toHaveBeenLastCalledWith({ tur: 'rehber', durus: 3, kadin: false }, 'tv1');
+    await yer('ruku');
+    expect(mockKomut).toHaveBeenCalledTimes(2);
+    await ekran.unmount();
+    expect(mockKomut).toHaveBeenLastCalledWith({ tur: 'rehberKapat' }, 'tv1');
+  });
+
+  it('televizyon yoksa başlıkta düğme yok', async () => {
+    const setOptions = jest.fn();
+    const ekran = await render(<NamazRehberiSayfasi navigation={{ addListener: () => jest.fn(), getParent: () => undefined, setOptions }} />);
+    await waitFor(() => ekran.getByTestId('rehber-web'));
+    expect(setOptions).not.toHaveBeenCalled();
   });
 
   it('tercihleri birleştirerek saklar', async () => {

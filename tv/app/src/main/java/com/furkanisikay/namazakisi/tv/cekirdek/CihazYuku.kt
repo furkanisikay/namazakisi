@@ -26,7 +26,16 @@ data class DurumGoruntusu(
 
 data class CihazOlayi(val id: String, val tur: String, val tarih: String, val vakit: String)
 
-data class CihazYuku(val durum: DurumGoruntusu?, val olaylar: List<CihazOlayi>, val sil: Boolean)
+/** Telefonun (ya da onun üzerinden saatin) televizyona söylediği iş. */
+sealed interface TvKomut {
+    data class Birlikte(val dk: Int) : TvKomut
+
+    /** [durus]: rehberdeki sekiz duruştan biri; [kadin] null ise televizyondaki seçim kalır. */
+    data class Rehber(val durus: Int, val kadin: Boolean?) : TvKomut
+    data object RehberKapat : TvKomut
+}
+
+data class CihazYuku(val durum: DurumGoruntusu?, val olaylar: List<CihazOlayi>, val sil: Boolean, val komut: TvKomut? = null)
 
 object CihazYukuCozucu {
     private val VAKITLER = setOf("imsak", "ogle", "ikindi", "aksam", "yatsi")
@@ -53,7 +62,14 @@ object CihazYukuCozucu {
                 }
             }
         }
-        return CihazYuku(durum, olaylar, o.optBoolean("sil", false))
+        return CihazYuku(durum, olaylar, o.optBoolean("sil", false), o.optJSONObject("komut")?.let { komutCoz(it) })
+    }
+
+    private fun komutCoz(k: JSONObject): TvKomut? = when (k.optString("tur")) {
+        "birlikte" -> k.optInt("dk", -1).takeIf { it in Birlikte.DAKIKALAR }?.let { TvKomut.Birlikte(it) }
+        "rehber" -> k.optInt("durus", -1).takeIf { it in 0..7 }?.let { TvKomut.Rehber(it, if (k.has("kadin")) k.optBoolean("kadin") else null) }
+        "rehberKapat" -> TvKomut.RehberKapat
+        else -> null
     }
 
     private fun durumCoz(d: JSONObject): DurumGoruntusu {

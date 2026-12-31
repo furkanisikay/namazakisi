@@ -73,6 +73,7 @@
     <string name="namaz_modu_ac_aciklama">ඔබගේ දුරකථනයේ සලාත් ප්‍රකාරය ක්‍රියාත්මක කරන්න</string>
     <string name="namaz_modu_kapatin">සලාත් ප්‍රකාරය අක්‍රිය කරන්න</string>
     <string name="namaz_modu_acin">සලාත් ප්‍රකාරය ක්‍රියාත්මක කරන්න</string>
+    <string name="birlikte_kilalim">එකට සලාත් කරමු</string>
     <string name="namaz_modu_acik_bitis">ක්‍රියාත්මකයි, %1$sට අවසන්</string>
     <!-- Kıble (ui/KibleEkrani). kible_sensor_yok kare hattı sözleşmesidir ("sensörü bulunmuyor"): Türkçesi değişmez. -->
     <string name="kible_olculuyor">දිශාව සොයමින්…</string>

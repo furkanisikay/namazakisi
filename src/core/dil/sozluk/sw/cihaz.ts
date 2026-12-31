@@ -193,6 +193,12 @@ export const cihaz: Sozluk['cihaz'] = {
     vazgecin: 'Ghairi',
     tamam: '{ad} imeongezwa. Sasa TV inaonyesha nyakati za Swala za {konum}.',
     tvVarsayilan: 'TV',
+    birlikte: {
+      baslat: 'Tuswali pamoja',
+      soru: 'Umeswali {vakit}?',
+      soruAlt: 'Unaweza kuiwekea alama kwa kugusa mara moja.',
+      namaz: { imsak: 'Alfajiri', ogle: 'Adhuhuri', ikindi: 'Alasiri', aksam: 'Magharibi', yatsi: 'Isha' },
+    },
     kumandaylaEkleyin: 'Bonyeza “Ongeza” kwenye TV kwa rimoti…',
     gonderiliyor: 'Inatuma kwenye TV…',
     hazir: 'Tayari. Changanua msimbo wa QR ulio kwenye skrini ya TV.',

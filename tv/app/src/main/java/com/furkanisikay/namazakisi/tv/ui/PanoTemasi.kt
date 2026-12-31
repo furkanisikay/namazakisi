@@ -23,6 +23,9 @@ import androidx.tv.material3.darkColorScheme
 object Renkler {
     val arkaplan = Color(0xFF121212)
     val kart = Color(0xFF1E1E1E)
+    /** Gece sahnesinin üstündeki kart ve kenar (yönetim ekranları). */
+    val geceKart = Color(0xFF18223C)
+    val geceSinir = Color(0xFF2E3B5E)
     val metin = Color(0xFFFFFFFF)
     val metinIkincil = Color(0xFFB0B0B0)
     val sinir = Color(0xFF333333)

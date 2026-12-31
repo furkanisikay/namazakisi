@@ -73,6 +73,7 @@
     <string name="namaz_modu_ac_aciklama">روشن کردن حالت نماز روی تلفن</string>
     <string name="namaz_modu_kapatin">خاموش کردن حالت نماز</string>
     <string name="namaz_modu_acin">روشن کردن حالت نماز</string>
+    <string name="birlikte_kilalim">با هم نماز بخوانیم</string>
     <string name="namaz_modu_acik_bitis">روشن، پایان %1$s</string>
     <!-- Kıble (ui/KibleEkrani). kible_sensor_yok kare hattı sözleşmesidir ("sensörü bulunmuyor"): Türkçesi değişmez. -->
     <string name="kible_olculuyor">در حال پیدا کردن جهت…</string>

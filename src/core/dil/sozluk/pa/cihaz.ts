@@ -193,6 +193,12 @@ export const cihaz: Sozluk['cihaz'] = {
     vazgecin: 'منسوخ کرو',
     tamam: '{ad} شامل ہو گیا۔ ٹی وی ہن {konum} دے نماز دے وقت وکھا رہیا اے۔',
     tvVarsayilan: 'ٹی وی',
+    birlikte: {
+      baslat: 'آؤ رل کے نماز پڑھیے',
+      soru: 'کیہ تسیں {vakit} دی نماز پڑھ لئی؟',
+      soruAlt: 'اک ٹچ نال نشان لایا جا سکدا اے۔',
+      namaz: { imsak: 'فجر', ogle: 'ظہر', ikindi: 'عصر', aksam: 'مغرب', yatsi: 'عشاء' },
+    },
     kumandaylaEkleyin: 'ٹی وی تے ریموٹ نال “شامل کرو” دباؤ…',
     gonderiliyor: 'ٹی وی نوں گھلیا جا رہیا اے…',
     hazir: 'تیار۔ ٹی وی دی سکرین تے موجود QR کوڈ سکین کرو۔',

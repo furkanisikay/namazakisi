@@ -73,6 +73,7 @@
     <string name="namaz_modu_ac_aciklama">ফোনে নামাজ মোড চালু করুন</string>
     <string name="namaz_modu_kapatin">নামাজ মোড বন্ধ করুন</string>
     <string name="namaz_modu_acin">নামাজ মোড চালু করুন</string>
+    <string name="birlikte_kilalim">চলুন একসঙ্গে নামাজ পড়ি</string>
     <string name="namaz_modu_acik_bitis">চালু, শেষ %1$s</string>
     <!-- Kıble (ui/KibleEkrani). kible_sensor_yok kare hattı sözleşmesidir ("sensörü bulunmuyor"): Türkçesi değişmez. -->
     <string name="kible_olculuyor">দিক খোঁজা হচ্ছে…</string>
