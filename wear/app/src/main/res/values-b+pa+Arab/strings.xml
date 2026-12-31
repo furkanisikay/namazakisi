@@ -65,13 +65,14 @@
     <string name="kildim_onayi">نماز پڑھ لئی دی تصدیق کرو</string>
     <string name="vazgecin">منسوخ کرو</string>
     <string name="vazgec">منسوخ کرو</string>
-    <string name="kerahat_vaktindesiniz">ایس ویلے مکروہ وقت اے۔</string>
+    <string name="gurub_namaza_dur">سورج ڈُبن توں پہلاں نماز لئی کھڑے ہو جاؤ</string>
     <string name="kilindi_dua">ادا ہو گئی۔ %1$s</string>
     <!-- Namaz modu (ui/CamiSatirlari) -->
     <string name="namaz_modu_acik_aciklama">نماز موڈ چالو، اختتام %1$s۔ بند کرن لئی ٹیپ کرو</string>
     <string name="namaz_modu_ac_aciklama">اپنے فون تے نماز موڈ چالو کرو</string>
     <string name="namaz_modu_kapatin">نماز موڈ بند کرو</string>
     <string name="namaz_modu_acin">نماز موڈ چالو کرو</string>
+    <string name="birlikte_kilalim">آؤ رل کے نماز پڑھیے</string>
     <string name="namaz_modu_acik_bitis">چالو، اختتام %1$s</string>
     <!-- Kıble (ui/KibleEkrani). kible_sensor_yok kare hattı sözleşmesidir ("sensörü bulunmuyor"): Türkçesi değişmez. -->
     <string name="kible_olculuyor">سمت لبھی جا رہی اے…</string>
@@ -155,4 +156,5 @@
     <string name="cami_erisim">%1$s: %2$s۔ %3$s</string>
     <string name="telefonda_acildi">فون تے کھل گیا</string>
     <string name="telefona_ulasilamadi">تہاڈے فون نال رابطہ نہیں ہو سکیا</string>
+    <string name="pil_vakte_yetmeyebilir">گھڑی دی بیٹری گھٹ رہی اے۔ فون نال رکھو۔</string>
 </resources>

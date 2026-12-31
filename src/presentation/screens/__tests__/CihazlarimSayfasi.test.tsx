@@ -35,10 +35,11 @@ jest.mock('../../../data/local/CihazAgiDeposu', () => ({
     },
 }));
 jest.mock('../../../domain/services/TvSenkronServisi', () => ({
-    TvSenkronServisi: { getInstance: () => ({ gonder: () => mockGonder(), kaldir: (k: string) => mockKaldir(k) }) },
+    TvSenkronServisi: { getInstance: () => ({ gonder: () => mockGonder(), kaldir: (k: string) => mockKaldir(k), komutGonder: (...a: unknown[]) => mockKomut(...a) }) },
 }));
 jest.mock('../../components/common/KisaBildirim', () => ({ kisaBildirimGoster: jest.fn() }));
 const mockSaatDurumu = jest.fn();
+const mockKomut = jest.fn();
 jest.mock('../../../domain/services/CihazDurumOkuyucu', () => ({ alaniOku: () => mockSaatDurumu() }));
 jest.mock('react-native-svg', () => ({ __esModule: true, default: 'Svg', Path: 'Path' }));
 jest.mock('@expo/vector-icons', () => {
@@ -94,6 +95,20 @@ describe('CihazlarimSayfasi', () => {
         expect(getAllByText('Salon TV').length).toBeGreaterThan(0);
         expect(getByTestId('cihazlarim-vaat').props.children).toMatch(/15 dakikalık kontrolde/);
         expect(mockGonder).toHaveBeenCalled();
+    });
+
+    it('"Birlikte kılalım" süresine basınca televizyon başlar; olmazsa nedeni söylenir', async () => {
+        const { kisaBildirimGoster } = require('../../components/common/KisaBildirim');
+        mockKomut.mockResolvedValueOnce({ sonuc: 'tamam', tv: { aliciKimlik: 'x', aliciAdi: 'Salon TV' } });
+        const { findByTestId } = render(<CihazlarimSayfasi />);
+        const on = await findByTestId('cihaz-birlikte-10');
+        expect(on.props.accessibilityLabel).toBe('Birlikte kılalım, 10 dk');
+        fireEvent.press(on);
+        await waitFor(() => expect(kisaBildirimGoster).toHaveBeenLastCalledWith('Salon TV: Birlikte kılalım', true));
+        expect(mockKomut).toHaveBeenCalledWith({ tur: 'birlikte', dk: 10 }, '0123456789abcdef');
+        mockKomut.mockResolvedValueOnce({ sonuc: 'ulasilamadi' });
+        fireEvent.press(await findByTestId('cihaz-birlikte-5'));
+        await waitFor(() => expect(kisaBildirimGoster).toHaveBeenLastCalledWith(expect.stringContaining('ulaşılamadı'), true));
     });
 
     it('"durumum sayılsın" kapalıyken hatırlatma anahtarı pasiftir; açınca kaydedilip gönderilir', async () => {

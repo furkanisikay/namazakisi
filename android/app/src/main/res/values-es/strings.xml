@@ -94,4 +94,6 @@
   <string name="asistan_vakit_okunamadi">No se pudieron leer las horas de rezo.</string>
   <string name="asistan_isaretleme_yapilamadi">No se pudo marcar el rezo.</string>
   <string name="asistan_aciklama">Puede preguntar las horas de rezo, marcar el rezo actual como rezado y abrir la pantalla de la alquibla.</string>
+  <string name="saatiniz_doldu">Su reloj también está cargado</string>
+  <string name="saat_sarjda_telefon_calar">Su reloj no suena mientras se carga; entonces suena su teléfono.</string>
 </resources>

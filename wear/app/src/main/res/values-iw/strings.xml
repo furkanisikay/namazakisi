@@ -65,13 +65,14 @@
     <string name="kildim_onayi">אישור \"התפללתי\"</string>
     <string name="vazgecin">ביטול</string>
     <string name="vazgec">ביטול</string>
-    <string name="kerahat_vaktindesiniz">עכשיו זמן מכרוה.</string>
+    <string name="gurub_namaza_dur">עמדו לתפילה לפני השקיעה</string>
     <string name="kilindi_dua">בוצעה. %1$s</string>
     <!-- Namaz modu (ui/CamiSatirlari) -->
     <string name="namaz_modu_acik_aciklama">מצב תפילה פעיל, מסתיים ב-%1$s. הקישו כדי לכבות</string>
     <string name="namaz_modu_ac_aciklama">הפעלת מצב תפילה בטלפון</string>
     <string name="namaz_modu_kapatin">כיבוי מצב תפילה</string>
     <string name="namaz_modu_acin">הפעלת מצב תפילה</string>
+    <string name="birlikte_kilalim">נתפלל יחד</string>
     <string name="namaz_modu_acik_bitis">פעיל, מסתיים ב-%1$s</string>
     <!-- Kıble (ui/KibleEkrani). kible_sensor_yok kare hattı sözleşmesidir ("sensörü bulunmuyor"): Türkçesi değişmez. -->
     <string name="kible_olculuyor">מאתר את הכיוון…</string>
@@ -155,4 +156,5 @@
     <string name="cami_erisim">%1$s: %2$s. %3$s</string>
     <string name="telefonda_acildi">נפתח בטלפון</string>
     <string name="telefona_ulasilamadi">אין גישה לטלפון</string>
+    <string name="pil_vakte_yetmeyebilir">סוללת השעון עומדת להיגמר. קחו את הטלפון אתכם.</string>
 </resources>

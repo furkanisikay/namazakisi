@@ -65,13 +65,14 @@
     <string name="kildim_onayi">Tabbatar Na yi salla</string>
     <string name="vazgecin">Soke</string>
     <string name="vazgec">Soke</string>
-    <string name="kerahat_vaktindesiniz">Yanzu lokacin makaruhi ne.</string>
+    <string name="gurub_namaza_dur">Ka tsayar da salla kafin rana ta faɗi</string>
     <string name="kilindi_dua">An yi salla. %1$s</string>
     <!-- Namaz modu (ui/CamiSatirlari) -->
     <string name="namaz_modu_acik_aciklama">Yanayin salla a kunne, zai ƙare %1$s. Ku taɓa don kashe shi</string>
     <string name="namaz_modu_ac_aciklama">Kunna Yanayin salla a wayarku</string>
     <string name="namaz_modu_kapatin">Kashe Yanayin salla</string>
     <string name="namaz_modu_acin">Kunna Yanayin salla</string>
+    <string name="birlikte_kilalim">Mu yi salla tare</string>
     <string name="namaz_modu_acik_bitis">A kunne, zai ƙare %1$s</string>
     <!-- Kıble (ui/KibleEkrani). kible_sensor_yok kare hattı sözleşmesidir ("sensörü bulunmuyor"): Türkçesi değişmez. -->
     <string name="kible_olculuyor">Ana gano hanya…</string>
@@ -155,4 +156,5 @@
     <string name="cami_erisim">%1$s: %2$s. %3$s</string>
     <string name="telefonda_acildi">An buɗe a wayarku</string>
     <string name="telefona_ulasilamadi">Ba a iya kaiwa ga wayarku ba</string>
+    <string name="pil_vakte_yetmeyebilir">Batirin agogo yana ƙarewa. Ku ɗauki wayarku tare da ku.</string>
 </resources>

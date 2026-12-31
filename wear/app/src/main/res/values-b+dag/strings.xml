@@ -65,13 +65,14 @@
     <string name="kildim_onayi">Dihimi ya tabili ni yi puhi jiŋli</string>
     <string name="vazgecin">Nyahimi ya</string>
     <string name="vazgec">Nyahimi ya</string>
-    <string name="kerahat_vaktindesiniz">Pumpɔŋɔ nyɛla makruhi saha.</string>
+    <string name="gurub_namaza_dur">Zanimi puhi jiŋli pɔi ka wuntaŋ lu</string>
     <string name="kilindi_dua">Puhiya. %1$s</string>
     <!-- Namaz modu (ui/CamiSatirlari) -->
     <string name="namaz_modu_acik_aciklama">Jiŋli soli yooya, di naai %1$s. Dihimi ya ka kpari li</string>
     <string name="namaz_modu_ac_aciklama">Yoomi ya Jiŋli soli yi tilifoŋ zuɣu</string>
     <string name="namaz_modu_kapatin">Kparimi ya Jiŋli soli</string>
     <string name="namaz_modu_acin">Yoomi ya Jiŋli soli</string>
+    <string name="birlikte_kilalim">Ti laɣim jiŋ jiŋli</string>
     <string name="namaz_modu_acik_bitis">Yooya, di naai %1$s</string>
     <!-- Kıble (ui/KibleEkrani). kible_sensor_yok kare hattı sözleşmesidir ("sensörü bulunmuyor"): Türkçesi değişmez. -->
     <string name="kible_olculuyor">Soli maa bɔri…</string>
@@ -155,4 +156,5 @@
     <string name="cami_erisim">%1$s: %2$s. %3$s</string>
     <string name="telefonda_acildi">Di yooya yi tilifoŋ zuɣu</string>
     <string name="telefona_ulasilamadi">Yi tilifoŋ bi paai</string>
+    <string name="pil_vakte_yetmeyebilir">Wɔɔchi batiri chɛ biɛla. Gbibimi ya yi tilifoŋ.</string>
 </resources>

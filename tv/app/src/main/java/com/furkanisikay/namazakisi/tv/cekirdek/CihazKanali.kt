@@ -17,6 +17,7 @@ object CihazKanali {
     private const val ETIKET_BIT = 128
 
     fun kanalAad(alici: String, uye: String, n: Long) = "$SURUM|$alici|$uye|$n"
+    fun kanalYanitAad(alici: String, uye: String, n: Long) = "$SURUM|$alici|$uye|$n|yanit"
     fun esleIstekAad(alici: String) = "esle|$SURUM|$alici|istek"
     fun esleYanitAad(alici: String, istek: String) = "esle|$SURUM|$alici|yanit|$istek"
 

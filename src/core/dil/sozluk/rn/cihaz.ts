@@ -193,6 +193,12 @@ export const cihaz: Sozluk['cihaz'] = {
     vazgecin: 'Mureke',
     tamam: '{ad} yongewemwo. Televiziyo ubu yerekana ibihe vy’isengesho vya {konum}.',
     tvVarsayilan: 'Televiziyo',
+    birlikte: {
+      baslat: 'Dusengere hamwe',
+      soru: 'Mwasenze {vakit}?',
+      soruAlt: 'Murashobora kuryemeza mu gukanda rimwe.',
+      namaz: { imsak: 'Fajri', ogle: 'Adhuhuri', ikindi: 'Asr', aksam: 'Maghrib', yatsi: 'Isha' },
+    },
     kumandaylaEkleyin: 'Mukande ”Mwongere” kuri televiziyo mukoresheje telekomande…',
     gonderiliyor: 'Biriko birungikwa kuri televiziyo…',
     hazir: 'Biteguye. Musome kode QR iri kuri ecran ya televiziyo.',

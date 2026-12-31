@@ -9,6 +9,7 @@ export const saat: Sozluk['saat'] = {
       "Ny tananao ihany no mihetsiketsika, ka tsy mifoha izay matory eo akaikinao. Raha tsy vonoinao eo amin'ny famantaranandro, dia maneno ho fiarovana ny findainao {dk} minitra aty aoriana. Raha tsy ao amin'ny famantaranandronao ny Namaz Akışı na tsy nohavaozina, dia maneno tara {dk} minitra isa-maraina ny findainao.",
     saatAciklamaIos:
       "Ny tananao ihany no mihetsiketsika, ka tsy mifoha izay matory eo akaikinao. Raha tsy vonoinao eo amin'ny famantaranandro, dia maneno ho fiarovana ny iPhone-nao {dk} minitra aty aoriana.",
+    yedekAciklama: 'Raha tsy vonoinao eo amin\'ny famantaranandro, dia maneno ho fiarovana ny findainao {dk} minitra aty aoriana.',
     ikisiBaslik: "Amin'izy roa",
     ikisiAciklama: "Miara-maneno ny famantaranandro sy ny finday; ny famonoana eo amin'ny famantaranandro dia mampangina ny finday koa.",
     ikisiAciklamaIos: "Miara-maneno ny famantaranandro sy ny iPhone; ny famonoana eo amin'ny famantaranandro dia mampangina ny iPhone koa.",

@@ -65,13 +65,14 @@
     <string name="kildim_onayi">Підтвердити «Молитву здійснено»</string>
     <string name="vazgecin">Скасувати</string>
     <string name="vazgec">Скасувати</string>
-    <string name="kerahat_vaktindesiniz">Зараз небажаний час.</string>
+    <string name="gurub_namaza_dur">Станьте до молитви до заходу сонця</string>
     <string name="kilindi_dua">Здійснено. %1$s</string>
     <!-- Namaz modu (ui/CamiSatirlari) -->
     <string name="namaz_modu_acik_aciklama">Режим молитви ввімкнено до %1$s. Торкніться, щоб вимкнути</string>
     <string name="namaz_modu_ac_aciklama">Увімкнути Режим молитви на телефоні</string>
     <string name="namaz_modu_kapatin">Вимкнути Режим молитви</string>
     <string name="namaz_modu_acin">Увімкнути Режим молитви</string>
+    <string name="birlikte_kilalim">Помолімося разом</string>
     <string name="namaz_modu_acik_bitis">Увімкнено до %1$s</string>
     <!-- Kıble (ui/KibleEkrani). kible_sensor_yok kare hattı sözleşmesidir ("sensörü bulunmuyor"): Türkçesi değişmez. -->
     <string name="kible_olculuyor">Визначаємо напрямок…</string>
@@ -155,4 +156,5 @@
     <string name="cami_erisim">%1$s: %2$s. %3$s</string>
     <string name="telefonda_acildi">Відкрито на телефоні</string>
     <string name="telefona_ulasilamadi">Телефон недоступний</string>
+    <string name="pil_vakte_yetmeyebilir">Батарея годинника сідає. Візьміть телефон із собою.</string>
 </resources>

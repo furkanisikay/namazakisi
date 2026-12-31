@@ -94,4 +94,6 @@
   <string name="asistan_vakit_okunamadi">నమాజ్ సమయాల డేటాను చదవడం సాధ్యం కాలేదు.</string>
   <string name="asistan_isaretleme_yapilamadi">నమాజ్‌ను గుర్తించడం సాధ్యం కాలేదు.</string>
   <string name="asistan_aciklama">మీరు నమాజ్ సమయాలను అడగవచ్చు, ప్రస్తుత నమాజ్‌ను ఆచరించినట్లు గుర్తించవచ్చు, ఖిబ్లా స్క్రీన్‌ను తెరవవచ్చు.</string>
+  <string name="saatiniz_doldu">మీ వాచ్ కూడా ఛార్జ్ అయింది</string>
+  <string name="saat_sarjda_telefon_calar">ఛార్జ్ అవుతున్నప్పుడు మీ వాచ్ మోగదు; బదులుగా మీ ఫోన్ మోగుతుంది.</string>
 </resources>

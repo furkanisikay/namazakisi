@@ -65,13 +65,14 @@
     <string name="kildim_onayi">Konfirmoni \"E fala\"</string>
     <string name="vazgecin">Anuloni</string>
     <string name="vazgec">Anulo</string>
-    <string name="kerahat_vaktindesiniz">Tani është koha mekruh.</string>
+    <string name="gurub_namaza_dur">Ngrihuni për namaz para se të perëndojë dielli</string>
     <string name="kilindi_dua">U fal. %1$s</string>
     <!-- Namaz modu (ui/CamiSatirlari) -->
     <string name="namaz_modu_acik_aciklama">Modaliteti i namazit aktiv, deri %1$s. Prekni për ta çaktivizuar</string>
     <string name="namaz_modu_ac_aciklama">Aktivizoni Modalitetin e namazit në telefon</string>
     <string name="namaz_modu_kapatin">Çaktivizoni Modalitetin e namazit</string>
     <string name="namaz_modu_acin">Aktivizoni Modalitetin e namazit</string>
+    <string name="birlikte_kilalim">Të falemi bashkë</string>
     <string name="namaz_modu_acik_bitis">Aktiv, deri %1$s</string>
     <!-- Kıble (ui/KibleEkrani). kible_sensor_yok kare hattı sözleşmesidir ("sensörü bulunmuyor"): Türkçesi değişmez. -->
     <string name="kible_olculuyor">Po gjendet drejtimi…</string>
@@ -155,4 +156,5 @@
     <string name="cami_erisim">%1$s: %2$s. %3$s</string>
     <string name="telefonda_acildi">U hap në telefon</string>
     <string name="telefona_ulasilamadi">Telefoni juaj nuk arrihet</string>
+    <string name="pil_vakte_yetmeyebilir">Bateria e orës po mbaron. Merreni telefonin me vete.</string>
 </resources>

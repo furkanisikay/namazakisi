@@ -94,4 +94,6 @@
   <string name="asistan_vakit_okunamadi">Bönetiderna kunde inte läsas.</string>
   <string name="asistan_isaretleme_yapilamadi">Bönen kunde inte markeras.</string>
   <string name="asistan_aciklama">Du kan fråga efter bönetider, markera den aktuella bönen som förrättad och öppna Qibla-skärmen.</string>
+  <string name="saatiniz_doldu">Klockan är också laddad</string>
+  <string name="saat_sarjda_telefon_calar">Klockan ringer inte medan den laddas; telefonen ringer i stället.</string>
 </resources>

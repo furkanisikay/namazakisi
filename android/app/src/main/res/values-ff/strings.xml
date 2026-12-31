@@ -94,4 +94,6 @@
   <string name="asistan_vakit_okunamadi">Keɓe saa’iiji juulɗe njanngaaka.</string>
   <string name="asistan_isaretleme_yapilamadi">Juulde ndee maandinaaka.</string>
   <string name="asistan_aciklama">Hiɗon mbaawi naamnaade saa’iiji juulɗe, maandinde juulde jooni ndee ko juulaama e udditde yaynirde qibla.</string>
+  <string name="saatiniz_doldu">Montoro mon kadi sarsii haa heewi</string>
+  <string name="saat_sarjda_telefon_calar">Montoro mon sowtotaako so hino sarsee; talifon mon sowtoto e nokku mum.</string>
 </resources>

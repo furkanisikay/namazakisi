@@ -2,7 +2,6 @@ package com.furkanisikay.namazakisi.tv.ui
 
 import android.content.Context
 import android.provider.Settings
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
@@ -25,7 +24,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
-import androidx.tv.material3.Border
 import androidx.tv.material3.ClickableSurfaceDefaults
 import androidx.tv.material3.Surface
 import androidx.tv.material3.Text
@@ -155,40 +153,28 @@ fun EslemeDugmesi(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     birincil: Boolean = false,
-    ikon: (@Composable () -> Unit)? = null,
     buyuk: Boolean = false,
 ) {
     Surface(
         onClick = onClick,
         modifier = modifier,
-        shape = ClickableSurfaceDefaults.shape(RoundedCornerShape(if (buyuk) 32.dp else 24.dp)),
+        shape = ClickableSurfaceDefaults.shape(RoundedCornerShape(if (buyuk) 34.dp else 28.dp)),
         colors = ClickableSurfaceDefaults.colors(
-            containerColor = if (birincil) Renkler.birincilKoyu else Renkler.kart,
+            containerColor = if (birincil) Color(0xFF2F8F4E) else Renkler.geceKart,
             contentColor = Renkler.metin,
             focusedContainerColor = Renkler.metin,
-            focusedContentColor = Renkler.arkaplan,
+            focusedContentColor = ODAK_YAZISI,
         ),
-        border = ClickableSurfaceDefaults.border(
-            border = Border(BorderStroke(1.dp, Renkler.sinir)),
-            // Odak halkası dışa taşar: kanepeden (3 m) hangi düğmede olduğunuz görünsün.
-            // inset VERİLMEZ: negatif inset, belirip büyüyen (onay penceresi) yüzeyin ilk karesinde
-            // SurfaceBorderNode'u "Width and height must be ≥ 0" ile çökertti (kare hattında görüldü).
-            focusedBorder = Border(BorderStroke(3.dp, Renkler.birincil)),
-        ),
-        scale = ClickableSurfaceDefaults.scale(focusedScale = 1.06f),
+        scale = ClickableSurfaceDefaults.scale(focusedScale = 1.04f),
     ) {
         Row(
             Modifier.padding(horizontal = if (buyuk) 40.dp else 28.dp, vertical = if (buyuk) 18.dp else 14.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            if (ikon != null) {
-                ikon()
-                androidx.compose.foundation.layout.Spacer(Modifier.padding(start = 10.dp))
-            }
             // İki satıra kırılan etiket sıkı satır aralığıyla (1,15 em; temanın `Mode.Minimum`'u
             // yazı tipinin kendi satır boyunun altına inmez → Ge'ez/Yoruba işaretleri kesilmez):
             // temanın 1,3 em'i düğmeyi uzatıp eşleme ekranında adım listesini kesiyordu (Somalice).
-            Text(metin, fontSize = if (buyuk) 30.sp else 24.sp, fontWeight = FontWeight.Medium, lineHeight = 1.15.em)
+            Text(metin, fontSize = if (buyuk) 30.sp else 24.sp, fontWeight = FontWeight.SemiBold, lineHeight = 1.15.em)
         }
     }
 }

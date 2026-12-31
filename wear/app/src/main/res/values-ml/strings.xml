@@ -65,13 +65,14 @@
     <string name="kildim_onayi">\"ഞാൻ നമസ്കരിച്ചു\" സ്ഥിരീകരിക്കുക</string>
     <string name="vazgecin">റദ്ദാക്കുക</string>
     <string name="vazgec">റദ്ദാക്കുക</string>
-    <string name="kerahat_vaktindesiniz">ഇപ്പോൾ കറാഹത്ത് സമയമാണ്.</string>
+    <string name="gurub_namaza_dur">സൂര്യൻ അസ്തമിക്കും മുമ്പ് നമസ്കരിക്കുക</string>
     <string name="kilindi_dua">നമസ്കരിച്ചു. %1$s</string>
     <!-- Namaz modu (ui/CamiSatirlari) -->
     <string name="namaz_modu_acik_aciklama">നമസ്കാര മോഡ് ഓൺ, %1$s-ന് തീരും. ഓഫാക്കാൻ ടാപ്പ് ചെയ്യുക</string>
     <string name="namaz_modu_ac_aciklama">ഫോണിൽ നമസ്കാര മോഡ് ഓണാക്കുക</string>
     <string name="namaz_modu_kapatin">നമസ്കാര മോഡ് ഓഫാക്കുക</string>
     <string name="namaz_modu_acin">നമസ്കാര മോഡ് ഓണാക്കുക</string>
+    <string name="birlikte_kilalim">ഒരുമിച്ച് നമസ്കരിക്കാം</string>
     <string name="namaz_modu_acik_bitis">ഓൺ, %1$s-ന് തീരും</string>
     <!-- Kıble (ui/KibleEkrani). kible_sensor_yok kare hattı sözleşmesidir ("sensörü bulunmuyor"): Türkçesi değişmez. -->
     <string name="kible_olculuyor">ദിശ കണ്ടെത്തുന്നു…</string>
@@ -155,4 +156,5 @@
     <string name="cami_erisim">%1$s: %2$s. %3$s</string>
     <string name="telefonda_acildi">ഫോണിൽ തുറന്നു</string>
     <string name="telefona_ulasilamadi">ഫോണുമായി ബന്ധപ്പെടാനാവുന്നില്ല</string>
+    <string name="pil_vakte_yetmeyebilir">വാച്ചിലെ ബാറ്ററി തീരാറായി. ഫോൺ കൂടെ കരുതുക.</string>
 </resources>

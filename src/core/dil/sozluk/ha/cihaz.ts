@@ -193,6 +193,12 @@ export const cihaz: Sozluk['cihaz'] = {
     vazgecin: 'Soke',
     tamam: 'An ƙara {ad}. Yanzu talabijin tana nuna lokutan salla na {konum}.',
     tvVarsayilan: 'Talabijin',
+    birlikte: {
+      baslat: 'Mu yi salla tare',
+      soru: 'Kun yi sallar {vakit}?',
+      soruAlt: 'Kuna iya yin alama da taɓawa ɗaya.',
+      namaz: { imsak: 'Asuba', ogle: 'Azahar', ikindi: 'Laʼasar', aksam: 'Magariba', yatsi: 'Isha' },
+    },
     kumandaylaEkleyin: 'Ku danna “Ƙara” a talabijin da rimot…',
     gonderiliyor: 'Ana aikawa zuwa talabijin…',
     hazir: 'A shirye. Ku karanta lambar QR da ke kan allon talabijin.',

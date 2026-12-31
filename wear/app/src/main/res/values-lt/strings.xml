@@ -65,13 +65,14 @@
     <string name="kildim_onayi">Patvirtinti, kad atlikau maldą</string>
     <string name="vazgecin">Atšaukti</string>
     <string name="vazgec">Atšaukti</string>
-    <string name="kerahat_vaktindesiniz">Dabar nepageidautinas laikas.</string>
+    <string name="gurub_namaza_dur">Stokite maldai iki saulėlydžio</string>
     <string name="kilindi_dua">Atlikta. %1$s</string>
     <!-- Namaz modu (ui/CamiSatirlari) -->
     <string name="namaz_modu_acik_aciklama">Maldos režimas įjungtas, baigiasi %1$s. Palieskite, kad išjungtumėte</string>
     <string name="namaz_modu_ac_aciklama">Įjungti Maldos režimą telefone</string>
     <string name="namaz_modu_kapatin">Išjungti Maldos režimą</string>
     <string name="namaz_modu_acin">Įjungti Maldos režimą</string>
+    <string name="birlikte_kilalim">Melskimės kartu</string>
     <string name="namaz_modu_acik_bitis">Įjungtas, baigiasi %1$s</string>
     <!-- Kıble (ui/KibleEkrani). kible_sensor_yok kare hattı sözleşmesidir ("sensörü bulunmuyor"): Türkçesi değişmez. -->
     <string name="kible_olculuyor">Nustatoma kryptis…</string>
@@ -155,4 +156,5 @@
     <string name="cami_erisim">%1$s: %2$s. %3$s</string>
     <string name="telefonda_acildi">Atidaryta telefone</string>
     <string name="telefona_ulasilamadi">Nepavyksta pasiekti telefono</string>
+    <string name="pil_vakte_yetmeyebilir">Laikrodžio baterija senka. Pasiimkite telefoną.</string>
 </resources>

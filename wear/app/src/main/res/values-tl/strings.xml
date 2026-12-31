@@ -65,13 +65,14 @@
     <string name="kildim_onayi">Kumpirmahin ang Nagdasal ako</string>
     <string name="vazgecin">Kanselahin</string>
     <string name="vazgec">Kanselahin</string>
-    <string name="kerahat_vaktindesiniz">Makruh na oras ngayon.</string>
+    <string name="gurub_namaza_dur">Magdasal bago lumubog ang araw</string>
     <string name="kilindi_dua">Naidasal na. %1$s</string>
     <!-- Namaz modu (ui/CamiSatirlari) -->
     <string name="namaz_modu_acik_aciklama">Naka-on ang Mode ng dasal, matatapos %1$s. I-tap para i-off</string>
     <string name="namaz_modu_ac_aciklama">I-on ang Mode ng dasal sa telepono</string>
     <string name="namaz_modu_kapatin">I-off ang Mode ng dasal</string>
     <string name="namaz_modu_acin">I-on ang Mode ng dasal</string>
+    <string name="birlikte_kilalim">Sabay tayong magdasal</string>
     <string name="namaz_modu_acik_bitis">Naka-on, matatapos %1$s</string>
     <!-- Kıble (ui/KibleEkrani). kible_sensor_yok kare hattı sözleşmesidir ("sensörü bulunmuyor"): Türkçesi değişmez. -->
     <string name="kible_olculuyor">Hinahanap ang direksyon…</string>
@@ -155,4 +156,5 @@
     <string name="cami_erisim">%1$s: %2$s. %3$s</string>
     <string name="telefonda_acildi">Nabuksan sa telepono</string>
     <string name="telefona_ulasilamadi">Hindi maabot ang telepono</string>
+    <string name="pil_vakte_yetmeyebilir">Paubos na ang baterya ng relo. Dalhin ang inyong telepono.</string>
 </resources>

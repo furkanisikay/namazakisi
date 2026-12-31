@@ -66,13 +66,14 @@
     <string name="kildim_onayi">تأكيد «صلّيتُ»</string>
     <string name="vazgecin">إلغاء</string>
     <string name="vazgec">إلغاء</string>
-    <string name="kerahat_vaktindesiniz">الآن وقت كراهة.</string>
+    <string name="gurub_namaza_dur">القيام إلى الصلاة قبل غروب الشمس</string>
     <string name="kilindi_dua">تمّت. %1$s</string>
     <!-- Namaz modu (ui/CamiSatirlari) -->
     <string name="namaz_modu_acik_aciklama">وضع الصلاة مفعّل، ينتهي %1$s. النقر لإيقافه</string>
     <string name="namaz_modu_ac_aciklama">تفعيل وضع الصلاة على هاتفك</string>
     <string name="namaz_modu_kapatin">إيقاف وضع الصلاة</string>
     <string name="namaz_modu_acin">تفعيل وضع الصلاة</string>
+    <string name="birlikte_kilalim">لنصلِّ معًا</string>
     <string name="namaz_modu_acik_bitis">مفعّل، ينتهي %1$s</string>
     <!-- Kıble (ui/KibleEkrani). kible_sensor_yok kare hattı sözleşmesidir ("sensörü bulunmuyor"): Türkçesi değişmez. -->
     <string name="kible_olculuyor">جارٍ تحديد الاتجاه…</string>
@@ -156,4 +157,5 @@
     <string name="cami_erisim">%1$s: %2$s. %3$s</string>
     <string name="telefonda_acildi">فُتح على هاتفك</string>
     <string name="telefona_ulasilamadi">يتعذّر الوصول إلى هاتفك</string>
+    <string name="pil_vakte_yetmeyebilir">بطارية الساعة توشك على النفاد. أبقِ هاتفك معك.</string>
 </resources>

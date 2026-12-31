@@ -65,13 +65,14 @@
     <string name="kildim_onayi">「礼拝しました」を確認</string>
     <string name="vazgecin">キャンセル</string>
     <string name="vazgec">キャンセル</string>
-    <string name="kerahat_vaktindesiniz">今は礼拝が禁じられた時間です。</string>
+    <string name="gurub_namaza_dur">日没前に礼拝に立ってください</string>
     <string name="kilindi_dua">礼拝済み。%1$s</string>
     <!-- Namaz modu (ui/CamiSatirlari) -->
     <string name="namaz_modu_acik_aciklama">礼拝モードオン、%1$sに終了。タップでオフ</string>
     <string name="namaz_modu_ac_aciklama">スマートフォンの礼拝モードをオンにする</string>
     <string name="namaz_modu_kapatin">礼拝モードをオフ</string>
     <string name="namaz_modu_acin">礼拝モードをオン</string>
+    <string name="birlikte_kilalim">一緒に礼拝しましょう</string>
     <string name="namaz_modu_acik_bitis">オン、%1$sに終了</string>
     <!-- Kıble (ui/KibleEkrani). kible_sensor_yok kare hattı sözleşmesidir ("sensörü bulunmuyor"): Türkçesi değişmez. -->
     <string name="kible_olculuyor">方向を調べています…</string>
@@ -155,4 +156,5 @@
     <string name="cami_erisim">%1$s：%2$s。%3$s</string>
     <string name="telefonda_acildi">スマートフォンで開きました</string>
     <string name="telefona_ulasilamadi">スマートフォンに接続できません</string>
+    <string name="pil_vakte_yetmeyebilir">ウォッチの電池が残りわずかです。スマートフォンをお持ちください。</string>
 </resources>

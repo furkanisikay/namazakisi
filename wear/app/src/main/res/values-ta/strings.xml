@@ -65,13 +65,14 @@
     <string name="kildim_onayi">தொழுதேன் என உறுதிப்படுத்துக</string>
     <string name="vazgecin">ரத்துசெய்க</string>
     <string name="vazgec">ரத்துசெய்க</string>
-    <string name="kerahat_vaktindesiniz">இப்போது தொழக் கூடாத நேரம்.</string>
+    <string name="gurub_namaza_dur">சூரியன் மறையும் முன் தொழுகைக்கு நில்லுங்கள்</string>
     <string name="kilindi_dua">தொழுதாகிவிட்டது. %1$s</string>
     <!-- Namaz modu (ui/CamiSatirlari) -->
     <string name="namaz_modu_acik_aciklama">தொழுகைப் பயன்முறை இயக்கத்தில், முடிவு %1$s. முடக்கத் தட்டவும்</string>
     <string name="namaz_modu_ac_aciklama">உங்கள் ஃபோனில் தொழுகைப் பயன்முறையை இயக்குக</string>
     <string name="namaz_modu_kapatin">தொழுகைப் பயன்முறையை முடக்குக</string>
     <string name="namaz_modu_acin">தொழுகைப் பயன்முறையை இயக்குக</string>
+    <string name="birlikte_kilalim">சேர்ந்து தொழுவோம்</string>
     <string name="namaz_modu_acik_bitis">இயக்கத்தில், முடிவு %1$s</string>
     <!-- Kıble (ui/KibleEkrani). kible_sensor_yok kare hattı sözleşmesidir ("sensörü bulunmuyor"): Türkçesi değişmez. -->
     <string name="kible_olculuyor">திசை கண்டறியப்படுகிறது…</string>
@@ -155,4 +156,5 @@
     <string name="cami_erisim">%1$s: %2$s. %3$s</string>
     <string name="telefonda_acildi">உங்கள் ஃபோனில் திறக்கப்பட்டது</string>
     <string name="telefona_ulasilamadi">உங்கள் ஃபோனை அடைய முடியவில்லை</string>
+    <string name="pil_vakte_yetmeyebilir">வாட்ச்சின் பேட்டரி குறைகிறது. ஃபோனை உடன் வைத்திருங்கள்.</string>
 </resources>

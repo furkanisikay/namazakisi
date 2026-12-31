@@ -12,6 +12,13 @@
     { "istek": { "islem": "sil" }, "gecersiz": true }
   ],
   "telefondaKapandiYolu": "/namazakisi/uyandirma/telefondaKapandi",
+  "saatHaliYolu": "/namazakisi/saathali",
+  "uyandirmaSarjdaYolu": "/namazakisi/uyandirma/saatsarjda",
+  "uyandirmaCevapOneki": "/namazakisi/uyandirma/cevap/",
+  "saatHali": [
+    { "sarjda": true, "pil": 98 },
+    { "sarjda": false }
+  ],
   "yedekGecikmesiDk": 3,
   "yedekSonPayiMs": 30000,
   "uyandirma": [
@@ -22,6 +29,8 @@
   "durum": {
     "camide": { "yerId": "osm:n123", "ad": "Fatih Camii", "bitisMs": 1791805000000 },
     "soru": null,
-    "modBitisMs": 1791805000000
-  }
+    "modBitisMs": 1791805000000,
+    "tv": "Salon TV"
+  },
+  "tvBirlikte": { "yol": "/namazakisi/tv/birlikte", "istek": { "dk": 10 }, "dk": 10 }
 }

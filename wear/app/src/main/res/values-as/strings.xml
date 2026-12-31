@@ -65,13 +65,14 @@
     <string name="kildim_onayi">নামাজ পঢ়িছোঁ নিশ্চিত কৰক</string>
     <string name="vazgecin">বাতিল কৰক</string>
     <string name="vazgec">বাতিল কৰক</string>
-    <string name="kerahat_vaktindesiniz">এতিয়া মাকৰূহ সময়।</string>
+    <string name="gurub_namaza_dur">সূৰ্য ডুব যোৱাৰ আগতে নামাজত থিয় হওক</string>
     <string name="kilindi_dua">পঢ়া হ’ল। %1$s</string>
     <!-- Namaz modu (ui/CamiSatirlari) -->
     <string name="namaz_modu_acik_aciklama">নামাজ ম’ড অন, %1$s বজাত শেষ। অফ কৰিবলৈ টিপক</string>
     <string name="namaz_modu_ac_aciklama">আপোনাৰ ফ’নত নামাজ ম’ড অন কৰক</string>
     <string name="namaz_modu_kapatin">নামাজ ম’ড অফ কৰক</string>
     <string name="namaz_modu_acin">নামাজ ম’ড অন কৰক</string>
+    <string name="birlikte_kilalim">আহক একেলগে নামাজ পঢ়োঁ</string>
     <string name="namaz_modu_acik_bitis">অন, %1$s বজাত শেষ</string>
     <!-- Kıble (ui/KibleEkrani). kible_sensor_yok kare hattı sözleşmesidir ("sensörü bulunmuyor"): Türkçesi değişmez. -->
     <string name="kible_olculuyor">দিশ বিচৰা হৈছে…</string>
@@ -155,4 +156,5 @@
     <string name="cami_erisim">%1$s: %2$s। %3$s</string>
     <string name="telefonda_acildi">আপোনাৰ ফ’নত খোলা হ’ল</string>
     <string name="telefona_ulasilamadi">আপোনাৰ ফ’নৰ সৈতে সংযোগ কৰিব পৰা নাই</string>
+    <string name="pil_vakte_yetmeyebilir">ঘড়ীৰ বেটাৰী কমি আহিছে। ফ’নটো লগত ৰাখক।</string>
 </resources>

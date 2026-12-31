@@ -9,6 +9,7 @@ export const saat: Sozluk['saat'] = {
       'Seul votre poignet vibre, la personne qui dort à côté de vous n’est pas réveillée. Si vous n’arrêtez pas l’alarme sur la montre, votre téléphone sonne en secours {dk} minutes plus tard. Si Namaz Akışı n’est pas installé sur votre montre ou n’est pas à jour, votre téléphone sonne chaque matin avec {dk} minutes de retard.',
     saatAciklamaIos:
       'Seul votre poignet vibre, la personne qui dort à côté de vous n’est pas réveillée. Si vous n’arrêtez pas l’alarme sur la montre, votre iPhone sonne en secours {dk} minutes plus tard.',
+    yedekAciklama: 'Si vous n’arrêtez pas l’alarme sur la montre, votre téléphone sonne en secours {dk} minutes plus tard.',
     ikisiBaslik: 'Sur les deux',
     ikisiAciklama: 'La montre et le téléphone sonnent en même temps ; l’arrêter sur la montre fait aussi taire le téléphone.',
     ikisiAciklamaIos: 'La montre et l’iPhone sonnent en même temps ; l’arrêter sur la montre fait aussi taire l’iPhone.',

@@ -194,6 +194,12 @@ export const cihaz: Sozluk['cihaz'] = {
     vazgecin: 'انصراف',
     tamam: '{ad} افزوده شد. تلویزیون اکنون اوقات نماز {konum} را نشان می‌دهد.',
     tvVarsayilan: 'تلویزیون',
+    birlikte: {
+      baslat: 'با هم نماز بخوانیم',
+      soru: 'نماز {vakit} را خواندید؟',
+      soruAlt: 'می‌توانید با یک ضربه علامت بزنید.',
+      namaz: { imsak: 'صبح', ogle: 'ظهر', ikindi: 'عصر', aksam: 'مغرب', yatsi: 'عشا' },
+    },
     kumandaylaEkleyin: 'در تلویزیون با کنترل از راه دور «افزودن» را بزنید…',
     gonderiliyor: 'در حال فرستادن به تلویزیون…',
     hazir: 'آماده است. کد QR روی صفحهٔ تلویزیون را اسکن کنید.',

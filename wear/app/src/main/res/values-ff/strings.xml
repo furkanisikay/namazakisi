@@ -65,13 +65,14 @@
     <string name="kildim_onayi">Gooŋɗinee Mi juulii</string>
     <string name="vazgecin">Haaytee</string>
     <string name="vazgec">Haaytee</string>
-    <string name="kerahat_vaktindesiniz">Jooni ko waqutu makruuhu.</string>
+    <string name="gurub_namaza_dur">Ñiiɓu juulde hade naange mutude</string>
     <string name="kilindi_dua">Juulaama. %1$s</string>
     <!-- Namaz modu (ui/CamiSatirlari) -->
     <string name="namaz_modu_acik_aciklama">Mode juulde huɓɓinaa, gasay %1$s. Dobee ngam ñifde</string>
     <string name="namaz_modu_ac_aciklama">Huɓɓinee Mode juulde e talifon mon</string>
     <string name="namaz_modu_kapatin">Ñifee Mode juulde</string>
     <string name="namaz_modu_acin">Huɓɓinee Mode juulde</string>
+    <string name="birlikte_kilalim">Njuulen denndude</string>
     <string name="namaz_modu_acik_bitis">Huɓɓinaa, gasay %1$s</string>
     <!-- Kıble (ui/KibleEkrani). kible_sensor_yok kare hattı sözleşmesidir ("sensörü bulunmuyor"): Türkçesi değişmez. -->
     <string name="kible_olculuyor">Baŋŋe ngal hino yiylee…</string>
@@ -155,4 +156,5 @@
     <string name="cami_erisim">%1$s: %2$s. %3$s</string>
     <string name="telefonda_acildi">Udditaama e talifon mon</string>
     <string name="telefona_ulasilamadi">Talifon mon hewtaaka</string>
+    <string name="pil_vakte_yetmeyebilir">Batiri montoro ngoo ɗon gasa. Njogee talifon mon.</string>
 </resources>

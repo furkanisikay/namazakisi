@@ -193,6 +193,12 @@ export const cihaz: Sozluk['cihaz'] = {
     vazgecin: 'Одустаните',
     tamam: '{ad} је додат. ТВ сада приказује времена за: {konum}.',
     tvVarsayilan: 'ТВ',
+    birlikte: {
+      baslat: 'Клањајмо заједно',
+      soru: '{vakit}: да ли сте клањали?',
+      soruAlt: 'Можете означити једним додиром.',
+      namaz: { imsak: 'Сабах', ogle: 'Подне', ikindi: 'Икиндија', aksam: 'Акшам', yatsi: 'Јација' },
+    },
     kumandaylaEkleyin: 'На ТВ-у даљинским управљачем притисните „Додајте”…',
     gonderiliyor: 'Шаље се на ТВ…',
     hazir: 'Спремно. Скенирајте QR код на екрану ТВ-а.',

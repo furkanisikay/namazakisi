@@ -66,13 +66,14 @@
     <string name="kildim_onayi">پشتڕاستکردنەوەی «نوێژم کرد»</string>
     <string name="vazgecin">پاشگەزبوونەوە</string>
     <string name="vazgec">پاشگەزبوونەوە</string>
-    <string name="kerahat_vaktindesiniz">ئێستا کاتی مەکروھە.</string>
+    <string name="gurub_namaza_dur">پێش ئاوابوونی خۆر ھەستە بۆ نوێژ</string>
     <string name="kilindi_dua">کرا. %1$s</string>
     <!-- Namaz modu (ui/CamiSatirlari) -->
     <string name="namaz_modu_acik_aciklama">دۆخی نوێژ چالاکە، لە %1$s کۆتایی دێت. بۆ کوژاندنەوە دەستی لێ بدەن</string>
     <string name="namaz_modu_ac_aciklama">دۆخی نوێژ لەسەر مۆبایلەکەتان چالاک بکەن</string>
     <string name="namaz_modu_kapatin">دۆخی نوێژ بکوژێننەوە</string>
     <string name="namaz_modu_acin">دۆخی نوێژ چالاک بکەن</string>
+    <string name="birlikte_kilalim">با پێکەوە نوێژ بکەین</string>
     <string name="namaz_modu_acik_bitis">چالاکە، کۆتایی %1$s</string>
     <!-- Kıble (ui/KibleEkrani). kible_sensor_yok kare hattı sözleşmesidir ("sensörü bulunmuyor"): Türkçesi değişmez. -->
     <string name="kible_olculuyor">ئاراستە دەدۆزرێتەوە…</string>
@@ -156,4 +157,5 @@
     <string name="cami_erisim">%1$s: %2$s. %3$s</string>
     <string name="telefonda_acildi">لەسەر مۆبایلەکەتان کرایەوە</string>
     <string name="telefona_ulasilamadi">ناتوانرێت بگاتە مۆبایلەکەتان</string>
+    <string name="pil_vakte_yetmeyebilir">باتریی کاتژمێرەکە کەم دەبێتەوە. مۆبایلەکەتان لەگەڵ خۆتان هەڵبگرن.</string>
 </resources>

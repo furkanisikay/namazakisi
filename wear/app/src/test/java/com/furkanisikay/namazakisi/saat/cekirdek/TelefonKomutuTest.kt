@@ -43,8 +43,20 @@ class TelefonKomutuTest {
         assertEquals("Fatih Camii", d.camide!!.ad)
         assertNull(d.soru)
         assertEquals(1791805000000L, d.modBitisMs)
-        assertTrue(d.gecerli(1791805000001L).bos)
+        assertEquals("Salon TV", d.tv)
+        assertTrue(d.copy(tv = null).gecerli(1791805000001L).bos)
+        // Eski telefon alanı göndermez.
+        assertNull(TelefonKomutu.durumCoz("""{"camide":null,"soru":null,"modBitisMs":null}""")!!.tv)
         assertNull(TelefonKomutu.durumCoz("bozuk"))
+    }
+
+    @Test
+    fun televizyonIstegiFiksturleAyniVeTelefonunCumlesiOkunur() {
+        val o = fikstur.getJSONObject("tvBirlikte")
+        assertEquals(o.getString("yol"), TelefonKomutu.TV_BIRLIKTE_YOLU)
+        assertTrue(o.getInt("dk") in TelefonKomutu.TV_DAKIKALARI)
+        assertTrue(ayni(JSONObject(TelefonKomutu.tvBirlikte(o.getInt("dk"))), o.getJSONObject("istek")))
+        assertEquals("Salon TV: Birlikte kılalım", TelefonKomutu.sonucCoz("""{"sonuc":"tamam","metin":"Salon TV: Birlikte kılalım"}""").metin)
     }
 
     @Test
@@ -76,6 +88,16 @@ class TelefonKomutuTest {
             yeni++
         }
         assertTrue(yeni > 0)
+    }
+
+    @Test
+    fun saatHaliVeYollarFiksturleAyni() {
+        assertEquals(fikstur.getString("saatHaliYolu"), TelefonKomutu.SAAT_HALI_YOLU)
+        assertEquals(fikstur.getString("uyandirmaSarjdaYolu"), TelefonKomutu.UYANDIRMA_SARJDA_YOLU)
+        assertEquals(fikstur.getString("uyandirmaCevapOneki"), TelefonKomutu.UYANDIRMA_CEVAP_ONEKI)
+        val dizi = fikstur.getJSONArray("saatHali")
+        assertTrue(ayni(JSONObject(TelefonKomutu.saatHali(true, 98)), dizi.getJSONObject(0)))
+        assertTrue(ayni(JSONObject(TelefonKomutu.saatHali(false, null)), dizi.getJSONObject(1)))
     }
 
     /** NÖBETÇİ (inceleme bulgusu 7): telefonda susturulan uyandırma yolu iki tarafta aynı; yalnız uyandırma kimliği. */

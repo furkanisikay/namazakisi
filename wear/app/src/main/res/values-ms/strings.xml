@@ -66,13 +66,14 @@
     <string name="kildim_onayi">Sahkan Sudah solat</string>
     <string name="vazgecin">Batal</string>
     <string name="vazgec">Batal</string>
-    <string name="kerahat_vaktindesiniz">Sekarang waktu makruh.</string>
+    <string name="gurub_namaza_dur">Dirikan solat sebelum matahari terbenam</string>
     <string name="kilindi_dua">Ditunaikan. %1$s</string>
     <!-- Namaz modu (ui/CamiSatirlari) -->
     <string name="namaz_modu_acik_aciklama">Mod Solat hidup, tamat %1$s. Ketik untuk mematikannya</string>
     <string name="namaz_modu_ac_aciklama">Hidupkan mod Solat di telefon anda</string>
     <string name="namaz_modu_kapatin">Matikan mod Solat</string>
     <string name="namaz_modu_acin">Hidupkan mod Solat</string>
+    <string name="birlikte_kilalim">Mari solat bersama</string>
     <string name="namaz_modu_acik_bitis">Hidup, tamat %1$s</string>
     <!-- Kıble (ui/KibleEkrani). kible_sensor_yok kare hattı sözleşmesidir ("sensörü bulunmuyor"): Türkçesi değişmez. -->
     <string name="kible_olculuyor">Mencari arah…</string>
@@ -156,4 +157,5 @@
     <string name="cami_erisim">%1$s: %2$s. %3$s</string>
     <string name="telefonda_acildi">Dibuka di telefon anda</string>
     <string name="telefona_ulasilamadi">Telefon anda tidak dapat dihubungi</string>
+    <string name="pil_vakte_yetmeyebilir">Bateri jam tangan hampir habis. Bawa telefon anda.</string>
 </resources>

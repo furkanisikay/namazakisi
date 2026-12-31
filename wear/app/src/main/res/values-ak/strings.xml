@@ -65,13 +65,14 @@
     <string name="kildim_onayi">Pene Mayɛ Nyamefrɛ so</string>
     <string name="vazgecin">Gyae</string>
     <string name="vazgec">Gyae</string>
-    <string name="kerahat_vaktindesiniz">Seesei yɛ Makruh berɛ.</string>
+    <string name="gurub_namaza_dur">Hyɛ Nyamefrɛ ase ansa na awia akɔtɔ</string>
     <string name="kilindi_dua">Wɔayɛ. %1$s</string>
     <!-- Namaz modu (ui/CamiSatirlari) -->
     <string name="namaz_modu_acik_aciklama">Nyamefrɛ tebea abue, ɛba awieɛ %1$s. Mia so na dum</string>
     <string name="namaz_modu_ac_aciklama">Bue Nyamefrɛ tebea wɔ wo fon so</string>
     <string name="namaz_modu_kapatin">Dum Nyamefrɛ tebea</string>
     <string name="namaz_modu_acin">Bue Nyamefrɛ tebea</string>
+    <string name="birlikte_kilalim">Momma yɛmmɔ mpae bom</string>
     <string name="namaz_modu_acik_bitis">Abue, ɛba awieɛ %1$s</string>
     <!-- Kıble (ui/KibleEkrani). kible_sensor_yok kare hattı sözleşmesidir ("sensörü bulunmuyor"): Türkçesi değişmez. -->
     <string name="kible_olculuyor">Ɛrehwehwɛ fam no…</string>
@@ -155,4 +156,5 @@
     <string name="cami_erisim">%1$s: %2$s. %3$s</string>
     <string name="telefonda_acildi">Ebue wɔ wo fon so</string>
     <string name="telefona_ulasilamadi">Wɔntumi nnu wo fon ho</string>
+    <string name="pil_vakte_yetmeyebilir">Wɔɔkye no batere resa. Fa wo fon ka wo ho.</string>
 </resources>

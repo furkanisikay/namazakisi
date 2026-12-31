@@ -66,13 +66,14 @@
     <string name="kildim_onayi">«ناماز ئوقۇدۇم» نى جەزملەڭ</string>
     <string name="vazgecin">ۋاز كېچىڭ</string>
     <string name="vazgec">ۋاز كېچىڭ</string>
-    <string name="kerahat_vaktindesiniz">ھازىر مەكرۇھ ۋاقىت.</string>
+    <string name="gurub_namaza_dur">قۇياش پېتىشتىن بۇرۇن نامازغا تۇر</string>
     <string name="kilindi_dua">ئوقۇلدى. %1$s</string>
     <!-- Namaz modu (ui/CamiSatirlari) -->
     <string name="namaz_modu_acik_aciklama">ناماز ھالىتى ئوچۇق، ئاخىرلىشىشى %1$s. تاقاش ئۈچۈن چېكىڭ</string>
     <string name="namaz_modu_ac_aciklama">تېلېفونىڭىزدا ناماز ھالىتىنى ئېچىڭ</string>
     <string name="namaz_modu_kapatin">ناماز ھالىتىنى تاقاڭ</string>
     <string name="namaz_modu_acin">ناماز ھالىتىنى ئېچىڭ</string>
+    <string name="birlikte_kilalim">بىرگە ئوقۇيلى</string>
     <string name="namaz_modu_acik_bitis">ئوچۇق، ئاخىرلىشىشى %1$s</string>
     <!-- Kıble (ui/KibleEkrani). kible_sensor_yok kare hattı sözleşmesidir ("sensörü bulunmuyor"): Türkçesi değişmez. -->
     <string name="kible_olculuyor">يۆنىلىش ھېسابلىنىۋاتىدۇ…</string>
@@ -156,4 +157,5 @@
     <string name="cami_erisim">%1$s: %2$s. %3$s</string>
     <string name="telefonda_acildi">تېلېفونىڭىزدا ئېچىلدى</string>
     <string name="telefona_ulasilamadi">تېلېفونىڭىزغا ئۇلىنالمىدى</string>
+    <string name="pil_vakte_yetmeyebilir">سائەتنىڭ باتارېيەسى ئازلاۋاتىدۇ. تېلېفونىڭىزنى يېنىڭىزغا ئېلىڭ.</string>
 </resources>

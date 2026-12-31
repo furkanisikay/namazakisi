@@ -193,6 +193,12 @@ export const cihaz: Sozluk['cihaz'] = {
     vazgecin: 'إلغاء',
     tamam: 'أُضيف {ad}. يعرض التلفاز الآن مواقيت {konum}.',
     tvVarsayilan: 'التلفاز',
+    birlikte: {
+      baslat: 'لنصلِّ معًا',
+      soru: 'هل أُدّيت {vakit}؟',
+      soruAlt: 'يمكن وضع العلامة بنقرة واحدة.',
+      namaz: { imsak: 'صلاة الفجر', ogle: 'صلاة الظهر', ikindi: 'صلاة العصر', aksam: 'صلاة المغرب', yatsi: 'صلاة العشاء' },
+    },
     kumandaylaEkleyin: 'الضغط على «إضافة» على التلفاز بجهاز التحكم…',
     gonderiliyor: 'جارٍ الإرسال إلى التلفاز…',
     hazir: 'جاهز. يُمسح رمز QR الظاهر على شاشة التلفاز.',

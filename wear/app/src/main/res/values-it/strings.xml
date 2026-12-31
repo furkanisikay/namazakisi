@@ -65,13 +65,14 @@
     <string name="kildim_onayi">Confermare Ho pregato</string>
     <string name="vazgecin">Annullare</string>
     <string name="vazgec">Annullare</string>
-    <string name="kerahat_vaktindesiniz">Ora è tempo makruh.</string>
+    <string name="gurub_namaza_dur">Si alzi per la preghiera prima del tramonto</string>
     <string name="kilindi_dua">Compiuta. %1$s</string>
     <!-- Namaz modu (ui/CamiSatirlari) -->
     <string name="namaz_modu_acik_aciklama">Modalità preghiera attiva, fino alle %1$s. Tocchi per disattivarla</string>
     <string name="namaz_modu_ac_aciklama">Attivare la modalità preghiera sul telefono</string>
     <string name="namaz_modu_kapatin">Disattivare la modalità preghiera</string>
     <string name="namaz_modu_acin">Attivare la modalità preghiera</string>
+    <string name="birlikte_kilalim">Preghiamo insieme</string>
     <string name="namaz_modu_acik_bitis">Attiva, fino alle %1$s</string>
     <!-- Kıble (ui/KibleEkrani). kible_sensor_yok kare hattı sözleşmesidir ("sensörü bulunmuyor"): Türkçesi değişmez. -->
     <string name="kible_olculuyor">Ricerca della direzione…</string>
@@ -155,4 +156,5 @@
     <string name="cami_erisim">%1$s: %2$s. %3$s</string>
     <string name="telefonda_acildi">Aperto sul telefono</string>
     <string name="telefona_ulasilamadi">Il telefono non è raggiungibile</string>
+    <string name="pil_vakte_yetmeyebilir">La batteria dell’orologio si sta esaurendo. Porti il telefono con sé.</string>
 </resources>

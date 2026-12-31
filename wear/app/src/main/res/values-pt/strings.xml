@@ -65,13 +65,14 @@
     <string name="kildim_onayi">Confirmar Rezei</string>
     <string name="vazgecin">Cancelar</string>
     <string name="vazgec">Cancelar</string>
-    <string name="kerahat_vaktindesiniz">Agora é horário proibido.</string>
+    <string name="gurub_namaza_dur">Reze antes do pôr do sol</string>
     <string name="kilindi_dua">Rezada. %1$s</string>
     <!-- Namaz modu (ui/CamiSatirlari) -->
     <string name="namaz_modu_acik_aciklama">Modo oração ativado, termina às %1$s. Toque para o desativar</string>
     <string name="namaz_modu_ac_aciklama">Ativar o Modo oração no telemóvel</string>
     <string name="namaz_modu_kapatin">Desativar o Modo oração</string>
     <string name="namaz_modu_acin">Ativar o Modo oração</string>
+    <string name="birlikte_kilalim">Rezemos juntos</string>
     <string name="namaz_modu_acik_bitis">Ativado, termina às %1$s</string>
     <!-- Kıble (ui/KibleEkrani). kible_sensor_yok kare hattı sözleşmesidir ("sensörü bulunmuyor"): Türkçesi değişmez. -->
     <string name="kible_olculuyor">A calcular a direção…</string>
@@ -155,4 +156,5 @@
     <string name="cami_erisim">%1$s: %2$s. %3$s</string>
     <string name="telefonda_acildi">Aberto no telemóvel</string>
     <string name="telefona_ulasilamadi">Não é possível contactar o telemóvel</string>
+    <string name="pil_vakte_yetmeyebilir">A bateria do relógio está a acabar. Leve o telemóvel consigo.</string>
 </resources>

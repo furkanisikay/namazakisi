@@ -9,6 +9,7 @@ export const saat: Sozluk['saat'] = {
       'Diňe bilegiňiz titreýär, şonuň üçin ýanyňyzda ýatan adam oýanmaýar. Sagatda öçürmeseňiz, telefonyňyz {dk} minutdan ätiýaç hökmünde jyňňyrdaýar. Namaz Akışı sagadyňyzda ýok bolsa ýa-da täzelenmedik bolsa, telefonyňyz her irden {dk} minut gijä galyp jyňňyrdaýar.',
     saatAciklamaIos:
       'Diňe bilegiňiz titreýär, şonuň üçin ýanyňyzda ýatan adam oýanmaýar. Sagatda öçürmeseňiz, iPhone-yňyz {dk} minutdan ätiýaç hökmünde jyňňyrdaýar.',
+    yedekAciklama: 'Sagatda öçürmeseňiz, telefonyňyz {dk} minutdan ätiýaç hökmünde jyňňyrdaýar.',
     ikisiBaslik: 'Ikisinde hem',
     ikisiAciklama: 'Sagat we telefon bilelikde jyňňyrdaýar; sagatda öçürmek telefony hem sessizleşdirýär.',
     ikisiAciklamaIos: 'Sagat we iPhone bilelikde jyňňyrdaýar; sagatda öçürmek iPhone-y hem sessizleşdirýär.',

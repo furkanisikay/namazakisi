@@ -193,6 +193,12 @@ export const cihaz: Sozluk['cihaz'] = {
     vazgecin: 'キャンセル',
     tamam: '{ad}を追加しました。テレビに{konum}の礼拝時間が表示されます。',
     tvVarsayilan: 'テレビ',
+    birlikte: {
+      baslat: '一緒に礼拝しましょう',
+      soru: '{vakit}を礼拝しましたか？',
+      soruAlt: 'ワンタップで記録できます。',
+      namaz: { imsak: 'ファジュル', ogle: 'ズフル', ikindi: 'アスル', aksam: 'マグリブ', yatsi: 'イシャー' },
+    },
     kumandaylaEkleyin: 'リモコンでテレビの「追加」を押してください…',
     gonderiliyor: 'テレビに送信中…',
     hazir: '準備ができました。テレビ画面のQRコードを読み取ってください。',

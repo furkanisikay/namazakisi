@@ -28,6 +28,12 @@ import expo.modules.camigeofence.NamazModu
 object SaatDurumu {
     private const val TAG = "SaatDurumu"
 
+    /** Eşleşik televizyonun adı (JS yazar): saatteki "Birlikte kılalım" yalnız televizyon varken çizilir. */
+    fun tvAdiYaz(context: Context, ad: String?) = prefs(context).edit().putString(TV_ADI, ad).apply()
+
+    private fun prefs(context: Context) = context.getSharedPreferences("saat_durumu", Context.MODE_PRIVATE)
+    private const val TV_ADI = "tvAdi"
+
     @Volatile
     private var sonYazilan: String? = null
 
@@ -45,6 +51,7 @@ object SaatDurumu {
                 camide?.let { SaatKomutKurallari.CamideBilgisi(it.yerId, it.ad, it.bitisMs) },
                 soru?.let { SaatKomutKurallari.SoruBilgisi(it.yer.id, it.yer.ad, it.bitisMs) },
                 NamazModu.aktifBitisMs(ctx),
+                prefs(ctx).getString(TV_ADI, null),
             )
             if (json == sonYazilan) {
                 bitti()

@@ -9,6 +9,7 @@ export const saat: Sozluk['saat'] = {
       '손목만 진동하므로 옆에서 자는 사람을 깨우지 않습니다. 시계에서 끄지 않으면 {dk}분 뒤에 휴대전화가 대신 울립니다. 시계에 Namaz Akışı가 없거나 최신 버전이 아니면 매일 아침 휴대전화가 {dk}분 늦게 울립니다.',
     saatAciklamaIos:
       '손목만 진동하므로 옆에서 자는 사람을 깨우지 않습니다. 시계에서 끄지 않으면 {dk}분 뒤에 iPhone이 대신 울립니다.',
+    yedekAciklama: '시계에서 끄지 않으면 {dk}분 뒤에 휴대전화가 대신 울립니다.',
     ikisiBaslik: '둘 다에서',
     ikisiAciklama: '시계와 휴대전화가 함께 울리며, 시계에서 끄면 휴대전화도 조용해집니다.',
     ikisiAciklamaIos: '시계와 iPhone이 함께 울리며, 시계에서 끄면 iPhone도 조용해집니다.',
