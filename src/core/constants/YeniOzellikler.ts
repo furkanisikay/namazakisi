@@ -80,6 +80,64 @@ export interface YeniOzellik {
 export type YeniOzellikCevirisi = Pick<YeniOzellik, 'baslik' | 'aciklama' | 'detayAciklama' | 'ctaEtiketi' | 'detaylar'>;
 
 export const YENI_OZELLIKLER: YeniOzellik[] = [
+    // iPhone: camiye giriş/çıkış bildirimi + bildirimden açmadan "Kıldım" (Android Camideyim bildirimlerinin karşılığı).
+    {
+        id: 'ios-cami-giris-cikis',
+        platformlar: ['ios'],
+        surum: '0.96.0',
+        tarih: '2026-12-30',
+        baslik: 'Camiden çıkınca "Kıldınız mı?" diye sorar',
+        aciklama:
+            'Vakit yakınında bir camide birkaç dakika kalınca sessiz bir bildirim gelir, çıkınca kılıp kılmadığınızı sorar. "Kıldım"a basmanız yeter, uygulama açılmaz.',
+        detaylar: [
+            'Önünden geçmek ya da vakit dışında uğramak sayılmaz',
+            'Yanından sık geçtiğiniz bir yere "Cami değil" diyebilirsiniz, orada bir daha sorulmaz',
+            'İş yerinizin mescidi gibi kendi yerlerinizi Camilerim haritasından ekleyebilirsiniz',
+            'Bildirimdeki "Kıldım" uygulamayı açmadan işaretler ve kısa bir dua gösterir',
+        ],
+        ikon: 'mosque',
+        hedefSayfa: 'CamideyimAyarlari',
+        ctaEtiketi: 'Açın',
+        kartGoster: true,
+    },
+    {
+        id: 'cuma-hutbesi',
+        platformlar: ['android', 'ios'],
+        surum: '0.96.0',
+        tarih: '2026-12-30',
+        baslik: 'Cuma hutbesi telefonunuzda',
+        aciklama: 'Diyanet’in haftalık hutbesi gelir, internetsiz okunur. Öne çıkan sözlerini kart kart görürsünüz.',
+        ikon: 'book-open',
+        hedefSayfa: 'CumaHutbesi',
+        ctaEtiketi: 'Hutbeyi açın',
+        kartGoster: true,
+        sozlukten: (s) => ({ baslik: s.hutbe.baslik, aciklama: s.hutbe.kaynak, detaylar: [s.hutbe.hazir, s.hutbe.ayar.ozet] }),
+        detaylar: [
+            'Cuma hatırlatması o haftanın konusunu söyler',
+            'Sözün altındaki düğme sizi metindeki yerine götürür',
+            'İsterseniz çarşamba akşamı hutbenin sorusu bir kez sorulur',
+            'Bir sözü resim olarak evdekilere gönderebilir, hutbeyi sesli dinleyebilirsiniz',
+            'Açmak, kapatmak ve dilini seçmek için Hatırlatmalar sayfasından cumaya girin',
+        ],
+    },
+    {
+        id: 'hutbede-telefon',
+        platformlar: ['android'],
+        surum: '0.96.0',
+        tarih: '2026-12-30',
+        baslik: 'Hutbede telefona dalarsanız sessizce hatırlatır',
+        aciklama: 'Cuma günü camideyken telefon birkaç dakika elinizde kalırsa ekranda tek bir uyarı görürsünüz. Ses ve titreşim yoktur.',
+        ikon: 'mobile-alt',
+        hedefSayfa: 'CumaHatirlatmaAyarlari',
+        ctaEtiketi: 'Ayarını görün',
+        kartGoster: false,
+        sozlukten: (s) => ({ baslik: s.hutbe.ayar.telefon, aciklama: s.hutbe.ayar.telefonOzeti }),
+        detaylar: [
+            'Telefon cebinizde, yerde ya da ekranı kapalıysa hiç gelmez',
+            'Hangi uygulamayı kullandığınıza bakılmaz',
+            'Camide olduğunuzu Camideyim özelliği bilir; o kapalıysa çalışmaz',
+        ],
+    },
     {
         id: 'koc-onerileri',
         platformlar: ['android', 'ios'],
@@ -350,8 +408,8 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
     {
         id: 'gunun-ayeti-android',
         platformlar: ['android'],
-        surum: '0.91.0',
-        tarih: '2026-12-28',
+        surum: '0.98.0',
+        tarih: '2026-12-30',
         baslik: 'Günün ayeti ana ekranınızda',
         aciklama:
             'Her gün imsakta değişen bir ayeti ve mealini ana ekranınıza widget olarak ekleyebilir, isterseniz kilit ekranınızın duvar kâğıdı yapabilirsiniz.',
@@ -362,6 +420,8 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
         ctaEtiketi: 'Günün ayetini açın',
         detaylar: [
             'Ayetin ne sıklıkta değişeceğini siz seçersiniz: günde bir, her vakitte ya da birkaç saatte bir.',
+            'Ayetin yanında ya da yerine kısa, kaynaklı bir bilgi de gösterebilirsiniz: ayet, bilgi, ikisi birden ya da sırayla. "Bunu biliyor muydunuz?" satırı ana sayfada da durur.',
+            'Ana ekranınıza üç ayrı widget ekleyebilirsiniz: yalnız ayet, yalnız "Bunu biliyor muydunuz?" ya da ikisi bir arada.',
             'Namazda, camide, cuma vaktinde, iftarda ve bayramda duvar kâğıdı o ana uygun bir sahneye ve ayete geçer.',
             'Meal hiçbir boyutta kesilmez; sığmadığı gün widget okumak için dokunmanızı ister.',
             'Duvar kâğıdının görünümünü siz seçersiniz: vakte göre değişen gökyüzü, kendi fotoğrafınız, yazı tipi ve süs. Duvar kâğıdında Arapça metin isteğe bağlıdır ve başta kapalıdır.',
@@ -373,8 +433,8 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
         id: 'gunun-ayeti-ios',
         platformlar: ['ios'],
         yetenek: 'iosWidget',
-        surum: '0.91.0',
-        tarih: '2026-12-28',
+        surum: '0.98.0',
+        tarih: '2026-12-30',
         baslik: 'Günün ayeti ana ekranınızda',
         aciklama:
             'Her gün imsakta değişen bir ayeti ve mealini ana ekranınıza ve kilit ekranınıza widget olarak ekleyebilirsiniz.',
@@ -385,6 +445,8 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
         ctaEtiketi: 'Günün ayetini açın',
         detaylar: [
             'Ayetin ne sıklıkta değişeceğini siz seçersiniz: günde bir, her vakitte ya da birkaç saatte bir.',
+            'Ayetin yanında ya da yerine kısa, kaynaklı bir bilgi de gösterebilirsiniz: ayet, bilgi, ikisi birden ya da sırayla. "Bunu biliyor muydunuz?" satırı ana sayfada da durur.',
+            'Ana ekranınıza üç ayrı widget ekleyebilirsiniz: yalnız ayet, yalnız "Bunu biliyor muydunuz?" ya da ikisi bir arada.',
             'Meal hiçbir boyutta kesilmez; sığmadığı gün widget okumak için dokunmanızı ister.',
             'Kısayollar uygulamasıyla günün ayetini her sabah duvar kâğıdınız yapabilirsiniz; adımlar uygulamada anlatılır. Duvar kâğıdının görünümünü siz seçersiniz: vakte göre değişen gökyüzü, kendi fotoğrafınız, yazı tipi ve süs.',
             'Kilit ekranınızdaki saatin yerini ölçüp ayetin ve süslerin saatin altında kalmamasını sağlayabilirsiniz.',

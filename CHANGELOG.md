@@ -5,6 +5,46 @@ Bu dosyada projenin tüm önemli değişiklikleri belgelenmiştir.
 Format [Keep a Changelog](https://keepachangelog.com/tr/1.0.0/) standardına dayanmaktadır.
 [Semantik Sürümleme](https://semver.org/lang/tr/) kullanılmaktadır.
 
+## [0.99.0] - 2026-12-30
+
+### Eklendi
+- [ios] bildirimden Kıldım, cami bildirimi ve Camilerim haritası, temalı simge (#479)
+
+## [0.98.0] - 2026-12-30
+
+### Eklendi
+- [gunun-ayeti] günün bilgisi ve üç ayrı widget (#476)
+
+## [0.97.1] - 2026-12-30
+
+### Düzeltildi
+- [android] Camideyim, Kıldım susturması ve sürüm hattı düzeltmeleri (#478)
+
+## [0.97.0] - 2026-12-30
+
+### Eklendi
+- [gunun-ayeti] tek ekranda oku, görünümü değiştir, kilit ekranına kur ve paylaş (#468)
+
+## [0.96.0] - 2026-12-30
+
+### Eklendi
+- [hutbe] haftanın cuma hutbesi internetsiz okunur (#475)
+
+## [0.95.2] - 2026-12-30
+
+### Düzeltildi
+- [saat] Apple Watch ve Wear OS hatırlatma, uyandırma, kıble ve Kıldım düzeltmeleri (#471)
+
+## [0.95.1] - 2026-12-30
+
+## [0.95.1] - 2026-12-30
+
+### Düzeltildi
+- [ios] iftar/sahur geri sayımı, iftar ve imsak girdi bildirimi, Sistem teması iPhone'da (#470)
+
+### Değiştirildi
+- açılışta yalnız gereken ekranlar yüklenir, kayıt ve plan yarışları giderildi (#474)
+
 ## [0.95.0] - 2026-12-29
 
 ### Eklendi

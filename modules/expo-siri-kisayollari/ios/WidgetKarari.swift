@@ -169,6 +169,38 @@ public struct GununAyetiMetinleri: Codable, Equatable, Sendable {
     public let acin: String
     /// Arapca cizildiginde kaynak ("Arapça: Tanzil").
     public let arapcaKaynagi: String
+    public var bilgiEtiketi: String? = nil
+    public var bilgiIpucu: String? = nil
+}
+
+/// "Ikisi": ayetin altindaki bilgi. Widget `soru`yu, duvar kagidi `cumle`yi gosterir. Kotlin `BilgiEki` ikizi.
+public struct BilgiEki: Codable, Equatable, Sendable {
+    public let soru: String
+    public let cumle: String
+    public let kunye: String
+}
+
+public struct KutuAyeti: Codable, Equatable, Sendable {
+    public let ref: String
+    public let ar: String
+    public let meal: String?
+    public let kisaKunye: String
+    public let mealKaynagi: String?
+}
+
+/// Ayet ailesinin widget'lari: icerigi tur belirler, uygulamadaki secim yalniz ekrani ve kilit ekranini
+/// yonetir. Ham deger derin baglantinin `icerik` alanidir. Kotlin `AyetWidgetTuru` ikizi.
+public enum AyetWidgetTuru: String, CaseIterable, Sendable {
+    case ayet, bilgi, ikisi
+
+    /// WidgetKit `kind`; yayimlandiktan sonra DEGISTIRILMEZ (ana ekrandaki widget'lar duser).
+    public var kind: String {
+        switch self {
+        case .ayet: return "GununAyetiWidget"
+        case .bilgi: return "GununBilgisiWidget"
+        case .ikisi: return "AyetVeBilgiWidget"
+        }
+    }
 }
 
 public struct GununAyetiKaydi: Codable, Equatable, Sendable {
@@ -185,8 +217,18 @@ public struct GununAyetiKaydi: Codable, Equatable, Sendable {
     public let kisaKunye: String
     /// "Rowwad Translation Center, QuranEnc 1.0.4"; meal yoksa nil.
     public let mealKaynagi: String?
+    /// Doluysa kayit bir bilgidir: `ar` bos, `meal` cevaptir.
+    public let soru: String?
+    public let ek: BilgiEki?
+    /// Bilgi widget'larinin sorusu.
+    public let kutuSoru: String?
+    /// Ayet widget'inin ayeti; yalniz kaydin kendisi gunun ayeti degilse.
+    public let kutuAyet: KutuAyeti?
 
-    public init(gun: String, baslangicMs: Int64, ref: String, ar: String, meal: String?, kisaKunye: String, mealKaynagi: String?) {
+    public init(
+        gun: String, baslangicMs: Int64, ref: String, ar: String, meal: String?, kisaKunye: String, mealKaynagi: String?,
+        soru: String? = nil, ek: BilgiEki? = nil, kutuSoru: String? = nil, kutuAyet: KutuAyeti? = nil
+    ) {
         self.gun = gun
         self.baslangicMs = baslangicMs
         self.ref = ref
@@ -194,6 +236,10 @@ public struct GununAyetiKaydi: Codable, Equatable, Sendable {
         self.meal = meal
         self.kisaKunye = kisaKunye
         self.mealKaynagi = mealKaynagi
+        self.soru = soru
+        self.ek = ek
+        self.kutuSoru = kutuSoru
+        self.kutuAyet = kutuAyet
     }
 }
 
@@ -211,8 +257,6 @@ public struct GununAyetiGirdisi: Equatable, Sendable {
 }
 
 public enum GununAyetiKarari {
-    /// Widget turu (`kind`). Kopru YALNIZ bu turu tazeler (`reloadTimelines(ofKind:)`).
-    public static let widgetTuru = "GununAyetiWidget"
     /// Desteklenen yuk surumu; baska surum okunmaz (bos durum cizilir).
     public static let surum = 1
 
@@ -289,6 +333,29 @@ public enum GununAyetiKarari {
         kayit.meal ?? kayit.ar
     }
 
+    /// Kaydin bu widget turundeki hali; tur icin icerik yoksa (eski yuk) nil → "uygulamayi acin". Bilgide yalniz
+    /// soru gorunur, cevap dokununca acilir (duvar kagidina dokunulamaz: orada cevap yazar).
+    /// Kotlin `widgetKaydi` / `widgetMetni` ikizi.
+    public static func widgetKaydi(_ k: GununAyetiKaydi, tur: AyetWidgetTuru, metin: GununAyetiMetinleri) -> GununAyetiKaydi? {
+        if tur == .bilgi {
+            guard let soru = k.kutuSoru else { return nil }
+            return GununAyetiKaydi(
+                gun: k.gun, baslangicMs: k.baslangicMs, ref: k.ref, ar: "", meal: soru, kisaKunye: metin.bilgiIpucu ?? "", mealKaynagi: nil, soru: soru
+            )
+        }
+        if k.kutuAyet == nil, k.soru != nil { return nil }
+        let a = k.kutuAyet ?? KutuAyeti(ref: k.ref, ar: k.ar, meal: k.meal, kisaKunye: k.kisaKunye, mealKaynagi: k.mealKaynagi)
+        let ek = tur == .ikisi ? k.kutuSoru.map { BilgiEki(soru: $0, cumle: "", kunye: "") } : nil
+        return GununAyetiKaydi(
+            gun: k.gun, baslangicMs: k.baslangicMs, ref: a.ref, ar: a.ar, meal: a.meal, kisaKunye: a.kisaKunye, mealKaynagi: a.mealKaynagi, ek: ek
+        )
+    }
+
+    public static func widgetMetni(_ tur: AyetWidgetTuru, metin: GununAyetiMetinleri) -> GununAyetiMetinleri {
+        guard tur == .bilgi, let etiket = metin.bilgiEtiketi else { return metin }
+        return GununAyetiMetinleri(etiket: etiket, sigmiyor: metin.sigmiyor, acin: metin.acin, arapcaKaynagi: metin.arapcaKaynagi)
+    }
+
     /// Kunye satiri: "kisaKunye · mealKaynagi" (+ Arapca cizildiyse " · Arapça: Tanzil").
     /// Meal kaynagi gosterildigi her yuzeyde ZORUNLU (QuranEnc kosulu).
     public static func kunyeSatiri(_ kayit: GununAyetiKaydi, metin: GununAyetiMetinleri, arapcaVar: Bool) -> String {
@@ -300,7 +367,7 @@ public enum GununAyetiKarari {
 
     /// Duvar kagidinda Arapca cizilir mi? Ayar acik ya da meal yok (Kotlin `duvardaArapca` ikizi).
     public static func duvardaArapca(_ kayit: GununAyetiKaydi, ayar: DuvarAyari) -> Bool {
-        ayar.arapca || kayit.meal == nil
+        (ayar.arapca || kayit.meal == nil) && !kayit.ar.isEmpty
     }
 
     /// Duvar kagidinin ATIF satiri (kunyenin altinda, her gorselde): meal kaynagi + Arapca
@@ -833,6 +900,9 @@ public enum DuvarTasarimi {
 
     /// Yazi kutusunun cisimle kesisme denetiminde kenar payi (genislik kesri).
     public static let cisimPayi = 0.04
+    /// Saatten kacan cismin (pay dahil) dikey sinirlari: durum cubugu, fener ve kamera dugmesi. JS `CISIM_SINIRI`.
+    static let cisimUstSinir = 0.06
+    static let cisimAltSinir = 0.9
 
     /// Cisim diski (+ pay, `r`) yazi kutusuna degiyor mu? (y kesri `oran` ile genislik birimine.) JS `kutuyaDeger`.
     private static func kutuyaDeger(_ k: [Double], r: Double, kutu: [Double]?, oran: Double) -> Bool {
@@ -847,8 +917,8 @@ public enum DuvarTasarimi {
     /// Gok cisminin yeri. JS `cisimKonumuSec` ikizi: (1) yazi kutusuna (x1,y1,x2,y2 kesir; nil = yazi
     /// yok) ve saat alanina (nil = yok, or. ana ekran) degmeyen ilk aday; (2) yoksa kutuya degmeyen ilk
     /// adayin x'inde saat alaninin hemen USTUNE (sigmazsa hemen altina) kaydirilmis konum (4 haneye
-    /// yuvarlanir; kutuya degmemeli, ekrandan tasmamali); (3) hicbiri olmazsa nil (cisim, isimasi ve
-    /// huzmeleri cizilmez). `oran` = yukseklik/genislik.
+    /// yuvarlanir); (3) yoksa en soldaki adayin x'inde yazinin hemen alti. (2) ve (3) kutuya ve saate
+    /// degmez, sinirlarda kalir; hicbiri olmazsa nil (cisim, isimasi ve huzmeleri cizilmez). `oran` = yukseklik/genislik.
     public static func cisimKonumuSec(_ cisim: DuvarGokCismi, kutu: [Double]?, oran: Double, saatAlani: DuvarBandi? = nil) -> [Double]? {
         let r = cisim.r + cisimPayi
         let ry = r / oran
@@ -860,12 +930,18 @@ public enum DuvarTasarimi {
         for k in adaylar where !kutuyaDeger(k, r: r, kutu: kutu, oran: oran) && !saateDeger(k[1]) {
             return k
         }
-        guard let s = saatAlani, let temel = adaylar.first(where: { !kutuyaDeger($0, r: r, kutu: kutu, oran: oran) }) else {
-            return nil
+        guard let s = saatAlani else { return nil }
+        var yerler: [(x: Double, y: Double)] = []
+        if let temel = adaylar.first(where: { !kutuyaDeger($0, r: r, kutu: kutu, oran: oran) }) {
+            yerler = [(temel[0], s.ust - ry), (temel[0], s.alt + ry)]
         }
-        for y in [s.ust - ry, s.alt + ry] {
-            let aday = [temel[0], dortHane(y)]
-            if y - ry >= 0 && y + ry <= 1 && !kutuyaDeger(aday, r: r, kutu: kutu, oran: oran) { return aday }
+        if let kutu = kutu, let sol = adaylar.map({ $0[0] }).min() {
+            yerler.append((sol, kutu[3] + ry + 0.005))
+        }
+        for (x, y) in yerler {
+            let aday = [x, dortHane(y)]
+            let saatte = y + ry > s.ust + 1e-9 && y - ry < s.alt - 1e-9
+            if !saatte && y - ry >= cisimUstSinir && y + ry <= cisimAltSinir && !kutuyaDeger(aday, r: r, kutu: kutu, oran: oran) { return aday }
         }
         return nil
     }
@@ -1293,6 +1369,9 @@ public enum DuvarCizim {
     public static let kunyeUst = 18.0
     public static let atifUst = 6.0
     public static let atifEnAzOlcek = 0.9
+    /// "Ikisi": ayetin altindaki bilgi.
+    public static let ek = 15.0
+    public static let ekUst = 20.0
 
     // --- Sus --------------------------------------------------------------------------------
     public static let mihrapYaziYanPayi = 84.0 / tuval

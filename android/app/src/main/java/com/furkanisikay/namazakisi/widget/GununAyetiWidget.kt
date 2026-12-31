@@ -11,7 +11,7 @@ import android.os.Bundle
  * [GununAyetiGuncelleyici]. Sınıf adı yayımlandıktan sonra DEĞİŞTİRİLMEZ (ana ekrandaki
  * widget'lar düşer).
  */
-class GununAyetiWidget : AppWidgetProvider() {
+open class GununAyetiWidget : AppWidgetProvider() {
 
     override fun onUpdate(context: Context, appWidgetManager: AppWidgetManager, appWidgetIds: IntArray) {
         GununAyetiGuncelleyici.tumunuGuncelle(context)
@@ -24,7 +24,8 @@ class GununAyetiWidget : AppWidgetProvider() {
         appWidgetId: Int,
         newOptions: Bundle,
     ) {
-        GununAyetiGuncelleyici.guncelle(context, appWidgetManager, appWidgetId)
+        val tur = GununAyetiGuncelleyici.tur(appWidgetManager, appWidgetId) ?: return
+        GununAyetiGuncelleyici.guncelle(context, appWidgetManager, appWidgetId, tur)
     }
 
     override fun onDeleted(context: Context, appWidgetIds: IntArray) {
@@ -39,9 +40,13 @@ class GununAyetiWidget : AppWidgetProvider() {
     }
 
     override fun onDisabled(context: Context) {
-        // Son ayet widget'ı kalktı: duvar kâğıdı açık değilse alarm gereksiz (açıksa zincir sürer).
-        if (GununAyetiDeposu.yuk(context)?.duvar?.acik != true) {
-            GununAyetiGuncelleyici.sinirAlarminiIptalEt(context)
-        }
+        // Kardeş widget ya da duvar kâğıdı kalmadıysa alarmı da iptal eder.
+        GununAyetiGuncelleyici.tumunuGuncelle(context)
     }
 }
+
+/** "Bunu biliyor muydunuz?": yalnız soru, cevap dokununca uygulamada açılır. Sınıf adı DEĞİŞTİRİLMEZ. */
+class GununBilgisiWidget : GununAyetiWidget()
+
+/** Ayet, altında bilginin sorusu. Sınıf adı DEĞİŞTİRİLMEZ. */
+class AyetVeBilgiWidget : GununAyetiWidget()

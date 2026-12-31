@@ -248,6 +248,7 @@ export const cami: Sozluk['cami'] = {
     modKapali: 'មុខងារសឡាតត្រូវតែបើក ដើម្បីបិទសំឡេងទូរសព្ទនៅម៉ាស្ជិត។',
     acin: 'បើក',
     camidesiniz: 'អ្នកនៅម៉ាស្ជិត · {ad}',
+    camidesinizKisa: 'អ្នកនៅម៉ាស្ជិត',
     camideDegilim: 'ខ្ញុំមិននៅម៉ាស្ជិតទេ',
     camideMisiniz: 'អ្នកនៅម៉ាស្ជិតឬ? · {ad}',
     hayirErisim: 'ទេ ខ្ញុំមិននៅម៉ាស្ជិតទេ',
@@ -344,5 +345,14 @@ export const cami: Sozluk['cami'] = {
     hemenCalistir: 'ជ្រើស Run Immediately ក្នុងស្វ័យប្រវត្តិកម្ម។ នៅពេលអ្នកប៉ះការជូនដំណឹងពេលសឡាត iPhone របស់អ្នកប្ដូរទៅ Focus សឡាត។',
     kisayollariAcin: 'បើក Shortcuts',
     kisayollarAcilamadi: 'មិនអាចបើក Shortcuts បានទេ។ កម្មវិធីប្រហែលត្រូវបានលុប អ្នកអាចដំឡើងវាពី App Store។',
+  },
+  /** iPhone camiden çıkış sorusu (Android `camigeofence_kildiniz_mi` ile aynı söz). */
+  kildinizMi: {
+    sabah: 'អ្នកបានសឡាតស៊ូពុសហើយឬ?',
+    ogle: 'អ្នកបានសឡាតហ្ស៊ូហូរហើយឬ?',
+    ikindi: 'អ្នកបានសឡាតអាសើរហើយឬ?',
+    aksam: 'អ្នកបានសឡាតម៉ាហ្គ្រិបហើយឬ?',
+    yatsi: 'អ្នកបានសឡាតអ៊ីស្ហាហើយឬ?',
+    cuma: 'អ្នកបានសឡាតជុមអាត់ហើយឬ?',
   },
 };

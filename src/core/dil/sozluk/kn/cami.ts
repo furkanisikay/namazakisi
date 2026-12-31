@@ -249,6 +249,7 @@ export const cami: Sozluk['cami'] = {
     modKapali: 'ಮಸೀದಿಯಲ್ಲಿ ಸೈಲೆಂಟ್ ಮಾಡಲು ನಮಾಝ್ ಮೋಡ್ ಆನ್ ಆಗಿರಬೇಕು.',
     acin: 'ಆನ್ ಮಾಡಿ',
     camidesiniz: 'ನೀವು ಮಸೀದಿಯಲ್ಲಿದ್ದೀರಿ · {ad}',
+    camidesinizKisa: 'ನೀವು ಮಸೀದಿಯಲ್ಲಿದ್ದೀರಿ',
     camideDegilim: 'ನಾನು ಮಸೀದಿಯಲ್ಲಿಲ್ಲ',
     camideMisiniz: 'ನೀವು ಮಸೀದಿಯಲ್ಲಿದ್ದೀರಾ? · {ad}',
     hayirErisim: 'ಇಲ್ಲ, ನಾನು ಮಸೀದಿಯಲ್ಲಿಲ್ಲ',
@@ -345,5 +346,14 @@ export const cami: Sozluk['cami'] = {
     hemenCalistir: 'ಆಟೋಮೇಷನ್‌ನಲ್ಲಿ "ತಕ್ಷಣ ರನ್ ಮಾಡಿ" ಆಯ್ಕೆಮಾಡಿ. ನಮಾಝ್ ಸಮಯದ ಅಧಿಸೂಚನೆಯನ್ನು ಟ್ಯಾಪ್ ಮಾಡಿದಾಗ iPhone ನಮಾಝ್ ಫೋಕಸ್‌ಗೆ ಬದಲಾಗುತ್ತದೆ.',
     kisayollariAcin: 'ಶಾರ್ಟ್‌ಕಟ್‌ಗಳನ್ನು ತೆರೆಯಿರಿ',
     kisayollarAcilamadi: 'ಶಾರ್ಟ್‌ಕಟ್‌ಗಳನ್ನು ತೆರೆಯಲಾಗಲಿಲ್ಲ. ಆ್ಯಪ್ ಅಳಿಸಲ್ಪಟ್ಟಿರಬಹುದು; App Store ನಿಂದ ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಬಹುದು.',
+  },
+  /** iPhone camiden çıkış sorusu (Android `camigeofence_kildiniz_mi` ile aynı söz). */
+  kildinizMi: {
+    sabah: 'ಫಜ್ರ್ ನಮಾಝ್ ನಿರ್ವಹಿಸಿದಿರಾ?',
+    ogle: 'ಝುಹರ್ ನಮಾಝ್ ನಿರ್ವಹಿಸಿದಿರಾ?',
+    ikindi: 'ಅಸರ್ ನಮಾಝ್ ನಿರ್ವಹಿಸಿದಿರಾ?',
+    aksam: 'ಮಗ್ರಿಬ್ ನಮಾಝ್ ನಿರ್ವಹಿಸಿದಿರಾ?',
+    yatsi: 'ಇಶಾ ನಮಾಝ್ ನಿರ್ವಹಿಸಿದಿರಾ?',
+    cuma: 'ಜುಮಾ ನಮಾಝ್ ನಿರ್ವಹಿಸಿದಿರಾ?',
   },
 };

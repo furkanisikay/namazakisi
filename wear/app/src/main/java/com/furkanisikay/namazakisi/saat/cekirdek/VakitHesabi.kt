@@ -179,13 +179,17 @@ object VakitHesabi {
         }
     }
 
-    /** Telefon onaylayınca ya da gün geçince bekleyen kimlikleri ayıkla. */
+    /**
+     * Telefon onaylayınca ya da gün yükten çıkınca bekleyen kimlikleri ayıkla. Günün yükteki
+     * SIRASINA bakılmaz: telefon birkaç gün susunca bugün 2., 3. sıraya kayar ve yeni işaret
+     * silinirdi.
+     */
     fun bekleyeniAyikla(yuk: Yuk, bekleyen: Set<String>): Set<String> =
         bekleyen.filter { id ->
             val tarih = id.substringBefore('_')
             val vakit = id.substringAfter('_')
             val gun = yuk.gunler.firstOrNull { it.tarih == tarih }
-            gun != null && vakit !in gun.kilinan && yuk.gunler.indexOf(gun) <= 1
+            gun != null && vakit !in gun.kilinan
         }.toSet()
 
     fun saat(ms: Long, bolge: ZoneId = ZoneId.systemDefault()): String =

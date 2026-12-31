@@ -10,6 +10,8 @@ import com.furkanisikay.namazakisi.saat.cekirdek.UyandirmaZinciri
 import com.furkanisikay.namazakisi.saat.hatirlatma.Hatirlatici
 import com.furkanisikay.namazakisi.saat.hatirlatma.UyandirmaBildirimi
 import com.furkanisikay.namazakisi.saat.hatirlatma.UyandirmaDeposu
+import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withTimeoutOrNull
 
 /**
  * Telefon → saat: `/namazakisi/durum` değişince yükü kaydet, yüzeyleri ve hatırlatma
@@ -17,6 +19,7 @@ import com.furkanisikay.namazakisi.saat.hatirlatma.UyandirmaDeposu
  */
 class TelefonDinleyiciServisi : WearableListenerService() {
     override fun onDataChanged(dataEvents: DataEventBuffer) {
+        var yukGeldi = false
         for (olay in dataEvents) {
             if (olay.type != DataEvent.TYPE_CHANGED) continue
             // Camideyim / Namaz modu gösterimi (saat W3) — ana yükten AYRI küçük öğe.
@@ -28,7 +31,10 @@ class TelefonDinleyiciServisi : WearableListenerService() {
             if (olay.dataItem.uri.path != Senkron.DURUM_YOLU) continue
             val json = DataMapItem.fromDataItem(olay.dataItem).dataMap.getString("yuk") ?: continue
             if (YukDeposu(this).kaydet(json)) Senkron.yerelVeriDegisti(this)
+            yukGeldi = true
         }
+        // Dinleyici zaten arka plan iş parçacığında çağrılır; süre sınırı sistemi bekletmez.
+        if (yukGeldi) runBlocking { withTimeoutOrNull(5_000L) { Senkron.gonderilmeyenleriYolla(this@TelefonDinleyiciServisi) } }
     }
 
     /**

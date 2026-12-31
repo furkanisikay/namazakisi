@@ -227,6 +227,10 @@ object DuvarTasarimi {
     /** Yazı kutusunun cisimle kesişme denetiminde kenar payı (genişlik kesri). */
     const val CISIM_PAYI = 0.04
 
+    /** Saatten kaçan cismin (pay dahil) dikey sınırları: durum çubuğu, fener ve kamera düğmesi. JS `CISIM_SINIRI`. */
+    const val CISIM_UST_SINIR = 0.06
+    const val CISIM_ALT_SINIR = 0.9
+
     const val ACIK_METIN: Int = 0xFFFFFFFF.toInt()
     const val KOYU_METIN: Int = 0xFF1F2A22.toInt()
 
@@ -286,9 +290,9 @@ object DuvarTasarimi {
     /**
      * Gök cisminin yeri. Sırayla: (1) yazı kutusuna ve saat alanına (tam genişlik dikey aralık;
      * `null` = yok, ör. ana ekran) değmeyen ilk aday; (2) yoksa kutuya değmeyen ilk adayın x'inde,
-     * saat alanının hemen ÜSTÜNE (sığmazsa hemen altına) kaydırılmış konum (y 4 haneye yuvarlanır;
-     * kutuya değmemeli, ekrandan taşmamalı); (3) hiçbiri olmazsa `null` (cisim, ışıması ve huzmeleri
-     * çizilmez). Kesişme: ışımasız disk + [CISIM_PAYI]. [oran] = yükseklik/genişlik. JS `cisimKonumuSec`.
+     * saat alanının hemen ÜSTÜNE (sığmazsa hemen altına) kaydırılmış konum (y 4 haneye yuvarlanır);
+     * (3) yoksa en soldaki adayın x'inde yazının hemen altı. (2) ve (3) kutuya ve saate değmez, sınırlarda
+     * kalır; hiçbiri olmazsa `null` (cisim, ışıması ve huzmeleri çizilmez). Kesişme: ışımasız disk + [CISIM_PAYI]. [oran] = yükseklik/genişlik. JS `cisimKonumuSec`.
      */
     fun cisimKonumuSec(cisim: GokCismi, kutu: Kutu?, oran: Double, saatAlani: SaatAlani? = null): Nokta? {
         val r = cisim.r + CISIM_PAYI
@@ -298,10 +302,17 @@ object DuvarTasarimi {
             if (!kutuyaDeger(k, r, kutu, oran) && !saateDeger(k.y)) return k
         }
         if (saatAlani == null) return null
-        val temel = cisim.konumlar.firstOrNull { !kutuyaDeger(it, r, kutu, oran) } ?: return null
-        for (y in listOf(saatAlani.ust - ry, saatAlani.alt + ry)) {
-            val aday = Nokta(temel.x, dort(y))
-            if (y - ry >= 0 && y + ry <= 1 && !kutuyaDeger(aday, r, kutu, oran)) return aday
+        val temel = cisim.konumlar.firstOrNull { !kutuyaDeger(it, r, kutu, oran) }
+        val yerler = mutableListOf<Pair<Double, Double>>()
+        if (temel != null) {
+            yerler += temel.x to saatAlani.ust - ry
+            yerler += temel.x to saatAlani.alt + ry
+        }
+        if (kutu != null) yerler += cisim.konumlar.minOf { it.x } to kutu.y2 + ry + 0.005
+        for ((x, y) in yerler) {
+            val aday = Nokta(x, dort(y))
+            val saatte = y + ry > saatAlani.ust + 1e-9 && y - ry < saatAlani.alt - 1e-9
+            if (!saatte && y - ry >= CISIM_UST_SINIR && y + ry <= CISIM_ALT_SINIR && !kutuyaDeger(aday, r, kutu, oran)) return aday
         }
         return null
     }
@@ -530,6 +541,9 @@ object DuvarCizim {
     const val KUNYE_UST = 18.0
     const val ATIF_UST = 6.0
     const val ATIF_EN_AZ_OLCEK = 0.9
+    /** "İkisi": ayetin altındaki bilgi. */
+    const val EK = 15.0
+    const val EK_UST = 20.0
 
     // --- Süs ------------------------------------------------------------------------------
     val MIHRAP_YAZI_YAN_PAYI = 84.0 / TUVAL
@@ -594,6 +608,20 @@ object DuvarCizim {
             noktalar += Nokta(x, y)
         }
         return noktalar
+    }
+
+    /** Çözülen fotoğrafın en çok pikseli (ARGB_8888'de ~64 MB; EXIF döndürmesi ikinci kopya ister). */
+    const val FOTO_EN_COK_PIKSEL = 16_000_000L
+
+    /**
+     * Fotoğraf çözülürken kaçta bir örneklenir (2'nin kuvveti): ekrana yetecek en küçük boy; yakınlaştırma
+     * bunu 1'e indirse de [FOTO_EN_COK_PIKSEL] aşılmaz.
+     */
+    fun fotoOrnegi(gorselG: Int, gorselY: Int, hedefG: Int, hedefY: Int, yakinlik: Double): Int {
+        val olcek = maxOf(hedefG.toDouble() / gorselG, hedefY.toDouble() / gorselY) * yakinlik
+        var ornek = 1
+        while (ornek * 2 <= 1.0 / olcek || (gorselG / ornek).toLong() * (gorselY / ornek) > FOTO_EN_COK_PIKSEL) ornek *= 2
+        return ornek
     }
 
     /**

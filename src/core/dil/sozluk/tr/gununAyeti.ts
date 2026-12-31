@@ -18,6 +18,8 @@ export const gununAyeti = {
   sigmiyor: 'Bugünün ayeti bu boyuta sığmıyor. Okumak için dokunun.',
   acin: 'Açın',
   sayfa: {
+    onceki: 'Önceki',
+    sonraki: 'Sonraki',
     /** Başlık tarihi: "Cumartesi, 24 Ekim". */
     tarih: '{gunAdi}, {gun} {ay}',
     /** Önceki günler listesi: "22 Eki". */
@@ -27,32 +29,34 @@ export const gununAyeti = {
     gorselPaylasin: 'Görsel paylaşın',
     /** Paylaşım görselindeki küçük logo (anahtar). */
     logoGoster: 'Namaz Akışı logosu',
+    arapcaSigmiyor: 'Arapçası bu görsele sığmıyor.',
     hikayeNotu: 'Instagram, WhatsApp ve Facebook hikâyelerine tam oturur.',
-    widgetVeDuvar: 'Widget ve duvar kâğıdı',
-    widgetVeDuvarAciklama: 'Ana ekrana ekleyin, kilit ekranında görün',
-    oncekiGunler: 'Önceki günler',
     dun: 'Dün',
-    kaynakNotu: "Mealler QuranEnc'ten değiştirilmeden alınır ve yeni sürüm çıktıkça güncellenir.",
     mealYok: 'Bu dilde meal henüz yok; Arapça metin gösteriliyor.',
     tanzilBaglanti: 'Arapça metin: Tanzil Projesi (tanzil.net)',
   },
   /** Ayetin değişme sıklığı (`core/icerik/gununAyeti.ts`); saatler `sure.saat`, vakitler `cami.herVakitBaslik`. */
   siklik: {
-    baslik: 'Ayet ne sıklıkta değişsin',
     gunluk: 'Günde bir',
-    oncekiler: 'Önceki ayetler',
     iosNot:
       'Widget kendiliğinden değişir. Duvar kâğıdı da gün içinde değişsin isterseniz Kısayollar\'a istediğiniz saatlerde ek otomasyonlar ekleyebilirsiniz.',
   },
+  /** Ayetin yanında bilgi (`core/icerik/gununBilgisi.ts`): seçim adları, soru kalıbı, widget ve ana sayfa. */
+  bilgi: {
+    baslik: 'Bunu biliyor muydunuz?',
+    /** `{soz}` = namazda söylenen ("Semiallâhü limen hamideh"). */
+    neDemek: '“{soz}” ne demek?',
+    cevap: 'Cevabı görün',
+    ayet: 'Ayet',
+    bilgi: 'Bilgi',
+    ikisi: 'İkisi',
+    sirayla: 'Sırayla',
+  },
   ayar: {
-    widgetBolum: 'Widget',
     widgetEkleyin: 'Ana ekrana widget ekleyin',
     widgetEkleyinAciklama: 'Ana ekranda boş bir yere uzun basın, Widget’lar, Namaz Akışı, Günün ayeti',
     widgetEkleyinAciklamaIos: 'Ana ekranda boş bir yere uzun basın, Düzenle, Widget ekle, Namaz Akışı',
     widgetEkleDugme: 'Ana ekrana ekleyin',
-    duvarBolum: 'Duvar kâğıdı',
-    duvarAnahtar: 'Kendiliğinden değişsin',
-    duvarAcikOzet: 'Açık · her gün imsakta yenilenir',
     duvarKapaliOzet: 'Kapalı',
     yer: 'Nerede',
     yerler: { kilit: 'Kilit ekranı', ana: 'Ana ekran', ikisi: 'İkisi' },
@@ -67,13 +71,9 @@ export const gununAyeti = {
     yerlestirildi: 'Duvar kâğıdı yerleştirildi',
     onizlemeErisim: 'Bugünün duvar kâğıdı önizlemesi',
   },
-  /** Duvar kâğıdı görünümü: ayar kartı, hazır görünümler ve düzenleyici (taslak 2). */
+  /** Duvar kâğıdı görünümü: ayet ekranı ve düzenleyici. */
   duvar: {
-    kartAciklama: 'Her gün imsakta yeni ayet.',
-    kartVakteUyar: 'Zemin gün boyu vakte uyar.',
     duzenleyin: 'Görünümü düzenleyin',
-    hazirBaslik: 'Hazır görünümler',
-    hazirAciklama: 'Bir dokunuşla başlayın, sonra düzenleyin.',
     uygulayin: 'Uygulayın',
     kaydedildi: 'Görünüm kaydedildi',
     sekmeler: { yazi: 'Yazı', sus: 'Süs' },
@@ -82,7 +82,7 @@ export const gununAyeti = {
     vakteUysunAciklama: 'Zemin gün içinde o anki vaktin göğüne geçer.',
     vakteUysunAndroid: 'Her vakit girdiğinde yeniden çizilir.',
     vakteUysunIos:
-      '"Vakte uysun" açıksa Kısayollar\'a gün doğumu ve gün batımı gibi saatlerde ek otomasyonlar ekleyebilirsiniz; zemin gün içinde değişir.',
+      'Gök gün içinde de değişsin isterseniz gün doğumu ve gün batımına birer otomasyon daha ekleyin.',
     fotografiniz: 'Fotoğrafınız',
     fotoIpucu: 'Kaydırıp iki parmakla yaklaştırın',
     degistirin: 'Değiştirin',
@@ -131,6 +131,34 @@ export const gununAyeti = {
       },
     },
   },
+  /** "Günün ayeti" ekranı: ayet duvar kâğıdının üstünde okunur, her şey alttaki paneldedir. */
+  ekran: {
+    /** Okuma künyesi: "İsrâ suresi, 30. ayet". Türkçe dışında `kisaKunye` ile aynı biçim ("Quran 17:30"). */
+    uzunKunye: '{sure} suresi, {ref}. ayet',
+    vakteUyar: 'Vakte uyar',
+    kilitte: 'Kilit ekranında da dursun',
+    herGunImsakta: 'Her gün imsakta yenilenir',
+    yenilenir: 'Kendiliğinden yenilenir',
+    birKezKurulur: 'Kısayollar ile bir kez kurulur',
+    digerleri: 'Widget ve diğerleri',
+    siklikBaslik: 'Ne gelsin, ne zaman gelsin',
+    saatBasi: 'Saat başı',
+    /** `{sure}` = `sure.saat` ("3 saat"). */
+    arayla: '{sure} arayla',
+    /** `{an}` = "İmsak 06:48" ya da "18:00". */
+    siradaki: 'Sıradaki: {an}',
+    seyrek: 'Seyrek',
+    sik: 'Sık',
+    paylasBaslik: 'Ayeti paylaşın',
+    hikayede: 'Hikâyede paylaşın',
+    baskaArkaPlan: 'Başka arka plan seçin',
+    degisti: 'Duvar kâğıdınız değişti',
+    durdu: 'Duvar kâğıdı artık yenilenmeyecek',
+    surukleyin: 'Yazıyı sürükleyin',
+    tumAyarlar: 'Tüm ayarlar',
+    kurun: 'Kilit ekranına kurun',
+    nasilDuracak: 'Nasıl duracak',
+  },
   /** Duvar kâğıdı anları (`core/icerik/duvarAnlari.ts`). `namazda` ve `camide` kilit ekranındaki durum yazısıdır ("sen"). */
   an: {
     namazda: 'Namazdasın',
@@ -144,18 +172,12 @@ export const gununAyeti = {
       'Her gün imsakta kilit ekranınıza günün ayeti gelir. Şu anki duvar kâğıdınızı uygulama saklayamaz: kapatırsanız onu galeriden kendiniz seçersiniz.',
     acin: 'Açın',
   },
+  /** iPhone: uygulama duvar kâğıdını kendisi değiştiremez, Kısayollar otomasyonu değiştirir. */
   ios: {
-    aciklama:
-      "iPhone'da uygulamalar duvar kâğıdını kendisi değiştiremez. Kısayollar uygulaması bunu her sabah sizin yerinize yapabilir; kurulumu bir kez yaparsınız.",
-    ucAdim: 'Üç adım',
-    adim1:
-      'Kısayollar uygulamasında yeni bir kısayol oluşturun. Önce "Günün ayeti görseli" eylemini, ardından duvar kâğıdı fotoğrafını ayarlayan eylemi ekleyin ("Duvar kâğıdı" diye aratın).',
+    adim1: 'Kısayollar\'da "Günün ayeti görseli" eylemini, altına da duvar kâğıdını ayarlayan eylemi ekleyin ("Duvar kâğıdı" diye aratın)',
+    adim2: 'Otomasyonu imsaktan sonraki bir saate kurun',
+    adim3: '"Hemen Çalıştır" seçin, gerisi kendiliğinden olur',
     kisayollariAcin: "Kısayollar'ı açın",
-    adim2: "Kısayollar'da Otomasyon sekmesinde yeni bir Günün Saati otomasyonu açın ve imsaktan sonraki bir saat seçin (örneğin 07:30).",
-    adim3: "Hemen Çalıştır'ı seçin ve eklediğiniz kısayolu bağlayın.",
-    elle: 'Ya da elle',
     gorseliKaydedin: 'Bugünün görselini kaydedin',
-    kaydetIpucu: "Açılan paylaşım menüsünden görseli Fotoğraflar'a kaydedebilirsiniz.",
-    not: 'Otomasyon seçtiğiniz sabit saatte çalışır, imsak saatini izleyemez; imsaktan önce çalışırsa dünün ayetini koyar.',
   },
 } as const;

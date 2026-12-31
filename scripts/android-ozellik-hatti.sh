@@ -378,7 +378,7 @@ hazirlik_uygula() {
       saat_kur "$(TZ=Europe/Istanbul node -e 'const g=require("./scripts/ozellik-tohum-verisi").kocGunu(process.argv[1]),i=(n)=>String(n).padStart(2,"0");console.log(i(g.getMonth()+1)+i(g.getDate())+"0830"+g.getFullYear())' "$varyant")"
       ;;
     sahur-ani|sehir-ani) ;;
-    gunun-ayeti-cihaz)
+    gunun-ayeti-cihaz|ayet-ikisi|ayet-bilgi)
       # Kilit ekrani karesi icin tus kilidi (kaydirma) acik olmali; emulator imajinda kapali olabilir.
       adb shell locksettings set-disabled false >/dev/null 2>&1 || true
       ;;
@@ -491,6 +491,9 @@ hazirlik_bitir() {
           adb exec-out screencap -p > "$CIKIS/${PROFIL}-$2/102-bildirim-${an%%:*}.png" || true
           adb shell cmd statusbar collapse || true
         done
+      fi
+      if [ "$1" = "tarih-122513142026" ] && [ "$2" != koyu ]; then
+        bash scripts/android-hutbe-telefon.sh "$PAKET" "$CIKIS/${PROFIL}-$2" || echo "UYARI: hutbede telefon hatirlatmasi beklendigi gibi degil"
       fi
       for a in window_animation_scale transition_animation_scale animator_duration_scale; do
         adb shell settings put global "$a" 0
@@ -654,6 +657,8 @@ for s in sqlite3.connect("/tmp/rk.db").execute("select key,value from catalystLo
       adb shell ime enable "$ESKI_KLAVYE" >/dev/null 2>&1 || true
       adb shell ime set "$ESKI_KLAVYE" >/dev/null 2>&1 || true
       ;;
+    ayet-ikisi) kilit_karesi "$CIKIS/${PROFIL}-$2/79a-ikisi-kilit.png" ;;
+    ayet-bilgi) kilit_karesi "$CIKIS/${PROFIL}-$2/82-bilgi-kilit.png" ;;
     gunun-ayeti-cihaz)
       kilit_karesi "$CIKIS/${PROFIL}-$2/66-gunun-ayeti-kilit.png"
       duvar_an_kareleri "$CIKIS/${PROFIL}-$2"

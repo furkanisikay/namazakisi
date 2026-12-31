@@ -12,6 +12,11 @@
   <string name="widget_klasik_genis_aciklama">Κλασική πράσινη εμφάνιση: αντίστροφη μέτρηση και οι σημερινές ώρες προσευχής</string>
   <string name="widget_ayet_adi">Εδάφιο της ημέρας</string>
   <string name="widget_ayet_aciklama">Ένα εδάφιο με τη μετάφρασή του, που ανανεώνεται κάθε μέρα στη Φατζρ</string>
+  <string name="widget_bilgi_adi">Το γνωρίζατε;</string>
+  <string name="widget_bilgi_aciklama">Δείτε την απάντηση</string>
+  <string name="widget_bilgi_ornek">Τι σημαίνει «Allahu akbar»;</string>
+  <string name="widget_ikisi_adi">Εδάφιο · Γνώση</string>
+  <string name="widget_ikisi_aciklama">Εδάφιο της ημέρας · Το γνωρίζατε;</string>
   <string name="widget_ayar_zemin_palet">Χρώμα εφαρμογής (ανοιχτός τόνος)</string>
   <string name="widget_ayar_ayet_icerik">Σε τετράγωνο μέγεθος, εμφάνιση</string>
   <string name="widget_ayar_ayet_icerik_meal">Μετάφραση</string>

@@ -12,6 +12,11 @@
   <string name="widget_klasik_genis_aciklama">ক্লাছিক সেউজীয়া ৰূপ: কাউণ্টডাউন আৰু আজিৰ নামাজৰ সময়</string>
   <string name="widget_ayet_adi">আজিৰ আয়াত</string>
   <string name="widget_ayet_aciklama">এটা আয়াত আৰু ইয়াৰ অৰ্থানুবাদ, প্ৰতিদিনে ফজৰত নতুন</string>
+  <string name="widget_bilgi_adi">আপুনি জানিছিলনে?</string>
+  <string name="widget_bilgi_aciklama">উত্তৰ চাওক</string>
+  <string name="widget_bilgi_ornek">“Allahu akbar”-ৰ অৰ্থ কি?</string>
+  <string name="widget_ikisi_adi">আয়াত · তথ্য</string>
+  <string name="widget_ikisi_aciklama">আজিৰ আয়াত · আপুনি জানিছিলনে?</string>
   <string name="widget_ayar_zemin_palet">এপৰ ৰং (পাতল)</string>
   <string name="widget_ayar_ayet_icerik">বৰ্গ আকাৰত দেখুৱাওক</string>
   <string name="widget_ayar_ayet_icerik_meal">অৰ্থানুবাদ</string>

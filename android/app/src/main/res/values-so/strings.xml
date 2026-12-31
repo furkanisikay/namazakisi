@@ -12,6 +12,11 @@
   <string name="widget_klasik_genis_aciklama">Muuqaal cagaar caadi ah: tirin iyo waqtiyada salaadda maanta</string>
   <string name="widget_ayet_adi">Aayadda maanta</string>
   <string name="widget_ayet_aciklama">Aayad iyo tarjumaaddeeda, oo la cusboonaysiiyo maalin kasta waqtiga Subax</string>
+  <string name="widget_bilgi_adi">Ma ogayd tan?</string>
+  <string name="widget_bilgi_aciklama">Arag jawaabta</string>
+  <string name="widget_bilgi_ornek">“Allahu akbar” maxay ka dhigan tahay?</string>
+  <string name="widget_ikisi_adi">Aayad · Aqoon</string>
+  <string name="widget_ikisi_aciklama">Aayadda maanta · Ma ogayd tan?</string>
   <string name="widget_ayar_zemin_palet">Midabka barnaamijka (midab khafiif ah)</string>
   <string name="widget_ayar_ayet_icerik">Cabbirka afargeesoodka, muuji</string>
   <string name="widget_ayar_ayet_icerik_meal">Tarjumaadda</string>

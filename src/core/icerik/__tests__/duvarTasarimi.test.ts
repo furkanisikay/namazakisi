@@ -98,6 +98,18 @@ describe('duvar tasarım sözleşmesi', () => {
     expect(y + (gunes.r + 0.04) / 2.1667).toBeLessThanOrEqual(0.26 + 1e-4);
   });
 
+  it('iPhone saati üstte: gök cismi durum çubuğuna çıkmaz, uzun yazıda yazının altına iner', () => {
+    for (const gok of ['kusluk', 'ikindi', 'yatsi'] as const) {
+      const c = GOK_SAHNELERI[gok].cisim!;
+      const ry = (c.r + 0.04) / 2.1667;
+      for (const kutu of [null, [0.1, 0.42, 0.9, 0.7], [0.1, 0.66, 0.9, 0.82]] as const) {
+        const yer = cisimKonumuSec(c, kutu, 2.1667, [0.08, 0.34]);
+        if (yer) expect(yer[1] - ry).toBeGreaterThanOrEqual(0.06);
+      }
+      expect(cisimKonumuSec(c, [0.1, 0.36, 0.9, 0.7], 2.1667, [0.08, 0.34])![1]).toBeGreaterThan(0.7);
+    }
+  });
+
   it('mihrap saat alanına girerken solar, dışarıda tam görünür', () => {
     expect(saatSolmasi(0.45, [0.26, 0.64])).toBe(0);
     expect(saatSolmasi(0.7, [0.26, 0.64])).toBe(1);

@@ -50,6 +50,8 @@ export interface NamazModuDurumu {
     destek: 'kural' | 'filtre';
     erisim: boolean;
     kuralVar: boolean;
+    /** Kural telefonun kendi ayarından devre dışı bırakılmış: mod açılamaz (eski native'de alan yok). */
+    kuralKapali?: boolean;
     aktif: boolean;
     ayarlar: NamazModuNativeAyarlari;
 }
@@ -102,6 +104,7 @@ interface CamiNativeModulu {
     ayarlariAl(): Promise<string>;
     ayarlariYaz(json: string, lat: number | null, lng: number | null): Promise<string>;
     pencereleriYaz(json: string): Promise<void>;
+    hutbeTelefonunuYaz?(json: string): Promise<void>;
     izlemeyiTazele(lat: number, lng: number): Promise<string>;
     suresiGecenleriTemizle?(): Promise<void>;
     yakinCamiler(lat: number, lng: number, k: number): Promise<string>;
@@ -172,6 +175,18 @@ export const ayarlariYaz = (ayarlar: object, merkez: { lat: number; lng: number 
 export const pencereleriYaz = (pencereler: readonly object[]): Promise<void> =>
     guvenli((m) => m.pencereleriYaz(JSON.stringify(pencereler)), undefined);
 
+/** Hutbede telefon hatırlatması; yalnız verilen alanlar değişir. */
+export const hutbeTelefonunuYaz = (ayar: {
+    acik?: boolean;
+    baslik?: string;
+    govde?: string;
+    kanal?: string;
+    pencereler?: readonly { bas: number; son: number }[];
+}): Promise<void> =>
+    guvenli(async (m) => {
+        await m.hutbeTelefonunuYaz?.(JSON.stringify(ayar));
+    }, undefined);
+
 /**
  * Merkez native'de BAYAT sayılır: canlı taze merkezi ezmez, değişiklik yoksa kayda dokunmaz.
  * @returns 'kuruldu' | 'degismedi' | 'kapali' | 'izinYok' | 'hata' | 'yok'
@@ -214,7 +229,7 @@ export const kildimBasarisiz = (id: string): Promise<void> => guvenli((m) => m.k
 export const namazModuDurumu = (): Promise<NamazModuDurumu | null> =>
     guvenli(async (m) => jsonCoz<NamazModuDurumu | null>(await m.namazModuDurumu(), null), null);
 
-/** @returns 'tamam' | 'erisimYok' | 'hata' | 'yok' */
+/** @returns 'tamam' | 'kuralKapali' | 'erisimYok' | 'hata' | 'yok' */
 export const namazModuAyarlariniYaz = (ayarlar: NamazModuNativeAyarlari): Promise<string> =>
     guvenli((m) => m.namazModuAyarlariniYaz(JSON.stringify(ayarlar)), 'yok');
 

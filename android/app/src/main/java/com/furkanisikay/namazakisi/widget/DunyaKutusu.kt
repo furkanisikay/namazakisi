@@ -151,10 +151,14 @@ object DunyaKutusuGuncelleyici {
         // Kuyruktaki dokunuş kutuda bitmiştir (iPhone gibi).
         DunyaKarari.hal(a.vakitler, a.simdiMs, veri) { a.kildim == KildimDurumu.KILINDI || a.kildim == KildimDurumu.BEKLIYOR }
 
-    /** Resmin göründüğü alan (dp). */
+    /**
+     * Resmin göründüğü alan (dp). Telefonda DAİMA dikey ölçü: yenileme telefon yan çevrikken
+     * (video, oyun) gelirse yatay çizilen resim dik ana ekranda yanlardan kırpılırdı.
+     */
     private fun olcu(context: Context, yonetici: AppWidgetManager, id: Int, boy: Boy): Pair<Float, Float> {
         val s = yonetici.getAppWidgetOptions(id)
-        val yatay = context.resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
+        val ekran = context.resources.configuration
+        val yatay = ekran.smallestScreenWidthDp >= 600 && ekran.orientation == Configuration.ORIENTATION_LANDSCAPE
         val en = s.getInt(if (yatay) AppWidgetManager.OPTION_APPWIDGET_MAX_WIDTH else AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH)
         val yukseklik = s.getInt(if (yatay) AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT else AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT)
         if (en <= 0 || yukseklik <= boy.altSeritDp) {

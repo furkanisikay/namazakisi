@@ -12,6 +12,11 @@
   <string name="widget_klasik_genis_aciklama">கிளாசிக் பச்சைத் தோற்றம்: கவுண்ட்டவுனும் இன்றைய தொழுகை நேரங்களும்</string>
   <string name="widget_ayet_adi">இன்றைய வசனம்</string>
   <string name="widget_ayet_aciklama">ஒரு வசனமும் அதன் மொழிபெயர்ப்பும், தினமும் ஃபஜ்ர் நேரத்தில் புதுப்பிக்கப்படும்</string>
+  <string name="widget_bilgi_adi">இது உங்களுக்குத் தெரியுமா?</string>
+  <string name="widget_bilgi_aciklama">பதிலைக் காண்க</string>
+  <string name="widget_bilgi_ornek">“Allahu akbar” என்பதன் பொருள் என்ன?</string>
+  <string name="widget_ikisi_adi">வசனம் · தகவல்</string>
+  <string name="widget_ikisi_aciklama">இன்றைய வசனம் · இது உங்களுக்குத் தெரியுமா?</string>
   <string name="widget_ayar_zemin_palet">ஆப்ஸ் நிறம் (வெளிர் சாயல்)</string>
   <string name="widget_ayar_ayet_icerik">சதுர அளவில் காட்டுவது</string>
   <string name="widget_ayar_ayet_icerik_meal">மொழிபெயர்ப்பு</string>

@@ -65,6 +65,9 @@ export const YAZI_OLCULERI = {
   atifUst: 6,
   /** Atıf zorunlu ve okunur: kullanıcının yazı ölçeği bunun altına indirmez. */
   atifEnAzOlcek: 0.9,
+  /** "İkisi": ayetin altındaki bilgi; satırı `mealSatir`, kaynağı atıf boyunda. */
+  ek: 15,
+  ekUst: 20,
 } as const;
 
 // --- Süs geometrisi (taslak 2, sahip onaylı) ---------------------------------------------
@@ -369,30 +372,6 @@ export function yasakBolgeler(platform: DuvarPlatformu, ekran: DuvarEkrani, saat
   }
   if (onceki < 1) sonuc.push([onceki, 1]);
   return sonuc;
-}
-
-// --- Hazır görünümler --------------------------------------------------------------------
-
-export type DuvarHazirAdi = 'sade' | 'mihrap' | 'gece' | 'foto';
-export const DUVAR_HAZIRLARI: readonly DuvarHazirAdi[] = ['sade', 'mihrap', 'gece', 'foto'];
-
-/**
- * Hazır görünüm yalnız zemin, yazı tipi ve süsü değiştirir ("Gece" ayrıca vakte uymayı kapatır);
- * yer, Arapça, yazının konumu ve boyutu ve fotoğraf ayarı kalır. `foto` fotoğraf seçilmişse zemini fotoğrafa
- * çevirir (seçimi düzenleyici yapar).
- */
-export function hazirUygula(ayar: DuvarKagidiAyari, ad: DuvarHazirAdi): DuvarKagidiAyari {
-  switch (ad) {
-    case 'sade':
-      return { ...ayar, zemin: 'kagit', yazi: { ...ayar.yazi, tip: 'sade' }, sus: { ...ayar.sus, tur: 'yok' } };
-    case 'mihrap':
-      return { ...ayar, zemin: 'ikindi', yazi: { ...ayar.yazi, tip: 'klasik' }, sus: { ...ayar.sus, tur: 'mihrap' } };
-    case 'gece':
-      // Adı gece: gün içinde vakte göre başka göğe dönmesin.
-      return { ...ayar, zemin: 'yatsi', vakteUysun: false, sus: { ...ayar.sus, tur: 'girih' } };
-    case 'foto':
-      return ayar.foto.dosya ? { ...ayar, zemin: 'foto' } : ayar;
-  }
 }
 
 /** Uygulamanın kendi fotoğraf kopyasının adı: `duvar-foto-<özet>.jpg` (normalize kuralına uyar). */

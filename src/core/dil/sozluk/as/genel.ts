@@ -141,7 +141,6 @@ export const genel: Sozluk['genel'] = {
     NamazVakitleriAyarlari: 'নামাজৰ সময়',
     SaatVeWidgetAyarlari: 'ঘড়ী আৰু ৱিজেট',
     GununAyeti: 'আজিৰ আয়াত',
-    GununAyetiAyarlari: 'ৱিজেট আৰু ৱালপেপাৰ',
     Yardim: 'সহায়',
     Camilerim: 'মোৰ মছজিদ',
     KonumAyarlari: 'অৱস্থান',

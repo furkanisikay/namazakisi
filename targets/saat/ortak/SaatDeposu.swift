@@ -103,12 +103,30 @@ public final class SaatDeposu: @unchecked Sendable {
         return kilitli { bekleyenleriOku() }
     }
 
+    /// Sisteme henuz verilmemis "Kildim"lar (`SaatBaglantisi` baglaninca gonderir).
+    public func teslimBekleyenler() -> [SaatBekleyen] {
+        return kilitli { bekleyenleriOku().filter { $0.teslimBekliyor == true } }
+    }
+
+    /// Sistem kuyruguna girdi ya da telefon aldi: yeniden GONDERILMEZ (telefonda sonradan geri
+    /// alinan vakit yeniden isaretlenmesin); iyimser gosterim yuk gelene dek surer.
+    public func teslimEdildi(tarih: String, vakit: String) {
+        kilitli {
+            var liste = bekleyenleriOku()
+            guard let i = liste.firstIndex(where: { $0.tarih == tarih && $0.vakit == vakit }) else { return }
+            liste[i].teslimBekliyor = nil
+            bekleyenleriYaz(liste)
+        }
+    }
+
     /// Ayni tarih + vakit zaten bekliyorsa ikinci kez eklenmez.
     public func bekleyenEkle(_ b: SaatBekleyen) {
         kilitli {
             var liste = bekleyenleriOku()
             if liste.contains(where: { $0.tarih == b.tarih && $0.vakit == b.vakit }) { return }
-            liste.append(b)
+            var yeni = b
+            yeni.teslimBekliyor = true
+            liste.append(yeni)
             bekleyenleriYaz(liste)
         }
     }

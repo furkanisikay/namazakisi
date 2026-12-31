@@ -244,6 +244,7 @@ export const cami: Sozluk['cami'] = {
     modKapali: 'Per silenziare il telefono in moschea deve essere attiva la modalità preghiera.',
     acin: 'Attivare',
     camidesiniz: 'È in moschea · {ad}',
+    camidesinizKisa: 'È in moschea',
     camideDegilim: 'Non sono in moschea',
     camideMisiniz: 'È in moschea? · {ad}',
     hayirErisim: 'No, non sono in moschea',
@@ -340,5 +341,14 @@ export const cami: Sozluk['cami'] = {
     hemenCalistir: 'Nell’automazione scelga Esegui immediatamente. Quando tocca una notifica di orario, l’iPhone passa alla Full immersion Preghiera.',
     kisayollariAcin: 'Aprire Comandi',
     kisayollarAcilamadi: 'Impossibile aprire Comandi. L’app potrebbe essere stata eliminata; può installarla dall’App Store.',
+  },
+  /** iPhone camiden çıkış sorusu (Android `camigeofence_kildiniz_mi` ile aynı söz). */
+  kildinizMi: {
+    sabah: 'Ha compiuto Fajr?',
+    ogle: 'Ha compiuto Zuhr?',
+    ikindi: 'Ha compiuto Asr?',
+    aksam: 'Ha compiuto Maghrib?',
+    yatsi: 'Ha compiuto Isha?',
+    cuma: 'Ha compiuto Jumu’ah?',
   },
 };

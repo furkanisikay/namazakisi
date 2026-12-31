@@ -13,6 +13,11 @@
   <string name="widget_klasik_genis_aciklama">ظاهر سبز کلاسیک: شمارش معکوس و اوقات نماز امروز</string>
   <string name="widget_ayet_adi">آیهٔ روز</string>
   <string name="widget_ayet_aciklama">آیه‌ای همراه با ترجمه‌اش که هر روز هنگام صبح تازه می‌شود</string>
+  <string name="widget_bilgi_adi">آیا می‌دانستید؟</string>
+  <string name="widget_bilgi_aciklama">دیدن پاسخ</string>
+  <string name="widget_bilgi_ornek">«اَللَّهُ أَكْبَرُ» یعنی چه؟</string>
+  <string name="widget_ikisi_adi">آیه · دانستنی</string>
+  <string name="widget_ikisi_aciklama">آیهٔ روز · آیا می‌دانستید؟</string>
   <string name="widget_ayar_zemin_palet">رنگ برنامه (رنگ روشن)</string>
   <string name="widget_ayar_ayet_icerik">در اندازهٔ مربعی نشان داده شود</string>
   <string name="widget_ayar_ayet_icerik_meal">ترجمه</string>

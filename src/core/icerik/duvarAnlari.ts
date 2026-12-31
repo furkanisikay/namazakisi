@@ -124,7 +124,7 @@ export function sonrakiAnSiniri(simdiMs: number, pencereler: readonly AnPenceres
 // --- İçerik ------------------------------------------------------------------------------
 
 /** Plan kaydıyla aynı biçim (`gun` = anın adı, `baslangicMs` = 0): native aynı ayrıştırıcıyla okur. */
-export interface AnIcerigi extends GununAyetiPlanKaydi {
+export interface AnIcerigi extends Omit<GununAyetiPlanKaydi, 'kutuSoru' | 'kutuAyet'> {
   durum: string;
 }
 

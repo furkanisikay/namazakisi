@@ -248,6 +248,7 @@ export const cami: Sozluk['cami'] = {
     modKapali: "Masjiida keessatti bilbila callisuuf Haalli salaataa banaa ta'uu qaba.",
     acin: 'Banaa',
     camidesiniz: 'Masjiida keessa jirtu · {ad}',
+    camidesinizKisa: 'Masjiida keessa jirtu',
     camideDegilim: 'Ani masjiida keessa hin jiru',
     camideMisiniz: 'Masjiida keessa jirtuu? · {ad}',
     hayirErisim: 'Lakki, ani masjiida keessa hin jiru',
@@ -344,5 +345,14 @@ export const cami: Sozluk['cami'] = {
     hemenCalistir: 'Automation keessatti Run Immediately filadhaa. Yeroo beeksisa yeroo salaataa tuqxan, iPhone-n keessan gara Focus Salaataatti jijjiirama.',
     kisayollariAcin: 'Shortcuts banaa',
     kisayollarAcilamadi: "Shortcuts banamuu hin dandeenye. Appichi haqamee ta'uu danda'a; App Store irraa fe'uu dandeessu.",
+  },
+  /** iPhone camiden çıkış sorusu (Android `camigeofence_kildiniz_mi` ile aynı söz). */
+  kildinizMi: {
+    sabah: 'Subhii salaattaniittuu?',
+    ogle: 'Zuhrii salaattaniittuu?',
+    ikindi: 'Asrii salaattaniittuu?',
+    aksam: 'Maghriba salaattaniittuu?',
+    yatsi: "Ishaa'ii salaattaniittuu?",
+    cuma: 'Jimaata salaattaniittuu?',
   },
 };

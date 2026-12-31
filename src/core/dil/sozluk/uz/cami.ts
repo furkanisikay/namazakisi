@@ -248,6 +248,7 @@ export const cami: Sozluk['cami'] = {
     modKapali: 'Масжидда телефонни жим қилиш учун Намоз режими ёниқ бўлиши керак.',
     acin: 'Ёқиш',
     camidesiniz: 'Масжиддасиз · {ad}',
+    camidesinizKisa: 'Масжиддасиз',
     camideDegilim: 'Мен масжидда эмасман',
     camideMisiniz: 'Масжиддамисиз? · {ad}',
     hayirErisim: 'Йўқ, мен масжидда эмасман',
@@ -344,5 +345,14 @@ export const cami: Sozluk['cami'] = {
     hemenCalistir: 'Автоматлаштиришда Run Immediately бандини танланг. Намоз вақти билдиришномасини босганингизда iPhone «Намоз» фокусига ўтади.',
     kisayollariAcin: 'Shortcuts иловасини очиш',
     kisayollarAcilamadi: 'Shortcuts иловасини очиб бўлмади. Илова ўчирилган бўлиши мумкин; уни App Store’дан ўрнатишингиз мумкин.',
+  },
+  /** iPhone camiden çıkış sorusu (Android `camigeofence_kildiniz_mi` ile aynı söz). */
+  kildinizMi: {
+    sabah: 'Bomdod namozini oʻqidingizmi?',
+    ogle: 'Peshin namozini oʻqidingizmi?',
+    ikindi: 'Asr namozini oʻqidingizmi?',
+    aksam: 'Shom namozini oʻqidingizmi?',
+    yatsi: 'Xufton namozini oʻqidingizmi?',
+    cuma: 'Juma namozini oʻqidingizmi?',
   },
 };

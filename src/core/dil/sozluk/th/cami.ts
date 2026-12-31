@@ -240,6 +240,7 @@ export const cami: Sozluk['cami'] = {
     modKapali: 'ต้องเปิดโหมดละหมาดเพื่อให้โทรศัพท์เงียบที่มัสยิด',
     acin: 'เปิด',
     camidesiniz: 'คุณอยู่ที่มัสยิด · {ad}',
+    camidesinizKisa: 'คุณอยู่ที่มัสยิด',
     camideDegilim: 'ฉันไม่ได้อยู่ที่มัสยิด',
     camideMisiniz: 'คุณอยู่ที่มัสยิดหรือไม่ · {ad}',
     hayirErisim: 'ไม่ ฉันไม่ได้อยู่ที่มัสยิด',
@@ -336,5 +337,14 @@ export const cami: Sozluk['cami'] = {
     hemenCalistir: 'เลือก "เรียกใช้ทันที" ในระบบอัตโนมัติ เมื่อคุณแตะการแจ้งเตือนเวลาละหมาด iPhone จะเปลี่ยนเป็นโฟกัสละหมาด',
     kisayollariAcin: 'เปิดคำสั่งลัด',
     kisayollarAcilamadi: 'เปิดคำสั่งลัดไม่ได้ แอปอาจถูกลบไปแล้ว คุณติดตั้งได้จาก App Store',
+  },
+  /** iPhone camiden çıkış sorusu (Android `camigeofence_kildiniz_mi` ile aynı söz). */
+  kildinizMi: {
+    sabah: 'คุณละหมาดซุบฮ์แล้วหรือยัง',
+    ogle: 'คุณละหมาดดุฮ์ริแล้วหรือยัง',
+    ikindi: 'คุณละหมาดอัสร์แล้วหรือยัง',
+    aksam: 'คุณละหมาดมักริบแล้วหรือยัง',
+    yatsi: 'คุณละหมาดอีซาแล้วหรือยัง',
+    cuma: 'คุณละหมาดญุมอัตแล้วหรือยัง',
   },
 };

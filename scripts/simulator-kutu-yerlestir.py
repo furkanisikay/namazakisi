@@ -3,7 +3,8 @@
 
 Kullanim: simulator-kutu-yerlestir.py <IconState.plist> <uygulama kimligi> <eklenti kimligi> <kutu turu>
 Simulator KAPALIYKEN calistirilir (acikken SpringBoard dosyayi kendi haliyle ezer).
-Ilk sayfa: buyuk + orta, ikinci sayfa: kucuk. Kayit bicimi sistemin kendi kutusundan kopyalanir.
+Tek tur verilirse ilk sayfa buyuk + orta, ikinci sayfa kucuk; `boy:tur,boy:tur/boy:tur` ile sayfalar acikca
+yazilir. Kayit bicimi sistemin kendi kutusundan kopyalanir.
 """
 import copy
 import plistlib
@@ -40,7 +41,8 @@ def yerlestir(durum, uygulama, eklenti, tur):
     ornek = ornek_bul(durum["iconLists"])
     if not ornek:
         raise SystemExit("ornek kutu yok")
-    yeni = [[kutu(ornek, b, uygulama, eklenti, tur) for b in sayfa] for sayfa in (("large", "medium"), ("small",))]
+    duzen = tur if ":" in tur else f"large:{tur},medium:{tur}/small:{tur}"
+    yeni = [[kutu(ornek, b, uygulama, eklenti, t) for b, t in (k.split(":") for k in sayfa.split(","))] for sayfa in duzen.split("/")]
     durum["iconLists"] = yeni + durum["iconLists"]
     # Sayfa kimlikleri sayfa sayisiyla ayni olmali.
     if "listUniqueIdentifiers" in durum:

@@ -105,6 +105,23 @@ async function ayrintiyaGit(testId, etiket) {
     return kaydirarakDokun(new RegExp(testId), `${etiket} satiri`, etiket, { bekle: 3000 });
 }
 
+/** Kutulari ana ekran kaydina yazar ve simulatoru yeniden acar (ilk sayfa buyuk + orta, ikinci sayfa kucuk). */
+async function kutulariKoy(tur) {
+    const uygulama = s.simctl('get_app_container', UDID, BUNDLE, 'app').trim();
+    const eklentiler = path.join(uygulama, 'PlugIns');
+    const eklenti = fs.readdirSync(eklentiler).find((x) => /^NamazWidget.*\.appex$/.test(x));
+    const kimlik = execFileSync('plutil', ['-extract', 'CFBundleIdentifier', 'raw', path.join(eklentiler, eklenti, 'Info.plist')], { encoding: 'utf8' }).trim();
+    s.simctl('shutdown', UDID);
+    const kayit = path.join(os.homedir(), 'Library/Developer/CoreSimulator/Devices', UDID, 'data/Library/SpringBoard/IconState.plist');
+    execFileSync('python3', [path.join(__dirname, 'simulator-kutu-yerlestir.py'), kayit, BUNDLE, kimlik, tur], { stdio: 'inherit' });
+    s.simctl('boot', UDID);
+    s.simctl('bootstatus', UDID, '-b');
+    s.simctl('status_bar', UDID, 'override', '--time', '09:41', '--batteryState', 'charged', '--batteryLevel', '100', '--cellularBars', '4', '--wifiBars', '3');
+    // Yeniden acilan simulatore eski baglanti gecmez.
+    execFileSync('idb', ['kill'], { stdio: 'inherit' });
+    execFileSync('idb', ['connect', UDID], { stdio: 'inherit' });
+}
+
 /** Bolumu calistirir; hata digerlerini durdurmaz. */
 async function bolum(ad, fn) {
     if (BOLUM && BOLUM !== ad && ad !== 'yazi bulucu') return;
@@ -491,6 +508,82 @@ async function sahurdaAc(dk) {
         cek('22-seferilik');
     });
 
+    await bolum('gunun ayeti', async () => {
+        await temizAcilis('ozellik');
+        if (!(await ayarlaraGit())) return;
+        cek('58-ayarlar-ayet-karti');
+        const bas = async (kimlik, sure = 2500) => dokun(await agac(kimlik), new RegExp(kimlik), kimlik, { bekle: sure });
+        if (!(await bas('ayarlar-gunun-ayeti', 4000))) return;
+        // Yavas makinede ekran 4 sn'de gelmeyebiliyor; kare acilmadan cekilmesin.
+        for (let i = 0; i < 10 && !bul(await agac(`gunun-ayeti-acilis-${i}`), /gunun-ayeti-siklik-ac/); i++) await bekle(1000);
+        cek('59-gunun-ayeti');
+        await bas('gunun-ayeti-siklik-ac');
+        cek('61-gunun-ayeti-siklik');
+        await bas('gunun-ayeti-geri');
+        await bas('gunun-ayeti-paylas-ac');
+        cek('59g-gunun-ayeti-paylas');
+        await bas('gunun-ayeti-geri');
+        await bas('gunun-ayeti-kalem');
+        cek('61d-gunun-ayeti-kalem');
+        await bas('gunun-ayeti-tamam');
+        await bas('gunun-ayeti-kur');
+        cek('62a-gunun-ayeti-kurulum');
+        await bas('gunun-ayeti-nasil-duracak');
+        cek('62b-gunun-ayeti-nasil-duracak');
+    });
+
+    await bolum('ayet ve bilgi', async () => {
+        await temizAcilis('ozellik');
+        cek('76-ana-bilgi-satiri');
+        const bas = async (kimlik, sure = 2500) => dokun(await agac(kimlik), new RegExp(kimlik), kimlik, { bekle: sure });
+        await bas('ana-bilgi-satiri', 6000);
+        cek('76a-ana-bilgi-cevap');
+        await temizAcilis('ozellik');
+        if (!(await ayarlaraGit())) return;
+        if (!(await bas('ayarlar-gunun-ayeti', 4000))) return;
+        for (let i = 0; i < 10 && !bul(await agac(`ayet-bilgi-acilis-${i}`), /gunun-ayeti-siklik-ac/); i++) await bekle(1000);
+        await bas('gunun-ayeti-siklik-ac');
+        cek('77-icerik-secimi');
+        await bas('gunun-ayeti-icerik-ikisi');
+        await bas('gunun-ayeti-geri');
+        cek('78-ikisi');
+        await bas('gunun-ayeti-kur');
+        await bas('gunun-ayeti-nasil-duracak', 900);
+        cek('79-ikisi-kilit-onizleme');
+        await bekle(5000);
+        s.idb('ui', 'button', 'HOME');
+        // Ucu de sabit icerik gosterir: ikisi (buyuk), bilgi (orta); ikinci sayfada ayet ve bilgi (kucuk), ikisi (orta).
+        await kutulariKoy('large:AyetVeBilgiWidget,medium:GununBilgisiWidget/small:GununAyetiWidget,small:GununBilgisiWidget,medium:AyetVeBilgiWidget');
+        for (let i = 0; i < 8 && !yaziBul(/GÜNÜN AYETİ/i); i++) await bekle(15000);
+        cek('80-ikisi-kutu-buyuk-orta');
+        // Kutu satirinin altindaki bosluktan kaydirilir: kutudan baslayan kaydirma yutuluyor.
+        s.idb('ui', 'swipe', '340', '690', '60', '690', '--duration', '0.4');
+        await bekle(6000);
+        cek('80a-ikisi-kutu-kucuk');
+        s.simctl('launch', UDID, BUNDLE);
+        await bekle(12000);
+        if (!(await ayarlaraGit())) return;
+        await bas('ayarlar-gunun-ayeti', 6000);
+        await bas('gunun-ayeti-siklik-ac');
+        await bas('gunun-ayeti-icerik-bilgi');
+        await bas('gunun-ayeti-geri');
+        cek('81-bilgi');
+        s.idb('ui', 'button', 'HOME');
+        await bekle(15000);
+        // Uygulamadan cikis uygulamanin sayfasina doner; ikinci HOME ilk sayfaya (buyuk + orta) gider.
+        s.idb('ui', 'button', 'HOME');
+        await bekle(6000);
+        cek('82a-bilgi-kutu-buyuk-orta');
+        s.idb('ui', 'swipe', '340', '690', '60', '690', '--duration', '0.4');
+        await bekle(6000);
+        cek('82-bilgi-kutu-kucuk');
+        const soru = yaziBul(/Bunu biliyor/i);
+        if (!soru) return;
+        s.idb('ui', 'tap', ...soru);
+        await bekle(10000);
+        cek('83-kutudan-cevap');
+    });
+
     await bolum('namazda sessiz', async () => {
         // iPhone: Odak + Kisayollar kurulum rehberi (Android'deki Camideyim'in karsiligi).
         await temizAcilis('ozellik');
@@ -503,6 +596,20 @@ async function sahurdaAc(dk) {
         }
         if (await getir(/cami-osm:|Haritalar’da görün/i, 'camiler', { ust: 0.15, alt: 0.6 })) cek('24-namazda-sessiz-camiler');
         if (await getir(/kisayollari-ac|Kısayollar'ı açın/i, 'kisayollar', { ust: 0.4, alt: 0.85 })) cek('25-namazda-sessiz-vakit');
+
+        // Cami bildirimi acik, konum izni "Her zaman" degil: neden + "Acin"; "Cami degil" denen yer + "Geri alin".
+        try {
+            s.simctl('privacy', UDID || 'booted', 'revoke', 'location', BUNDLE);
+        } catch {
+            /* izin zaten yok */
+        }
+        await temizAcilis('cami');
+        if (!(await ayarlaraGit())) return;
+        if (!(await kaydirarakDokun(new RegExp(`^${m('Namazda sessiz')}\\.`, 'i'), 'namazda sessiz satiri', 'namazda-sessiz-cami', { bekle: 4000 }))) return;
+        cek('23b-namazda-sessiz-cami-izin');
+        // iPhone'da da Camilerim haritasi: kendi yer ekleme, favori, "Cami degil".
+        const satir = await getir(/^camilerim$|Camilerim, yakındaki camilerin haritası/i, 'camilerim-satiri', { ust: 0.2, alt: 0.8 });
+        if (satir && (await dokun(satir.ogeler, /^camilerim$|Camilerim, yakındaki camilerin haritası/i, 'camilerim', { bekle: 8000 }))) cek('23c-camilerim-harita');
     });
 
     await bolum('oruc', async () => {
@@ -532,19 +639,7 @@ async function sahurdaAc(dk) {
         saat('date', `${gun}1630`);
         await temizAcilis('kildim');
         await bekle(20000);
-        const uygulama = s.simctl('get_app_container', UDID, BUNDLE, 'app').trim();
-        const eklentiler = path.join(uygulama, 'PlugIns');
-        const eklenti = fs.readdirSync(eklentiler).find((x) => /^NamazWidget.*\.appex$/.test(x));
-        const kimlik = execFileSync('plutil', ['-extract', 'CFBundleIdentifier', 'raw', path.join(eklentiler, eklenti, 'Info.plist')], { encoding: 'utf8' }).trim();
-        s.simctl('shutdown', UDID);
-        const kayit = path.join(os.homedir(), 'Library/Developer/CoreSimulator/Devices', UDID, 'data/Library/SpringBoard/IconState.plist');
-        execFileSync('python3', [path.join(__dirname, 'simulator-kutu-yerlestir.py'), kayit, BUNDLE, kimlik, 'NamazDunyaWidget'], { stdio: 'inherit' });
-        s.simctl('boot', UDID);
-        s.simctl('bootstatus', UDID, '-b');
-        s.simctl('status_bar', UDID, 'override', '--time', '09:41', '--batteryState', 'charged', '--batteryLevel', '100', '--cellularBars', '4', '--wifiBars', '3');
-        // Yeniden acilan simulatore eski baglanti gecmez.
-        execFileSync('idb', ['kill'], { stdio: 'inherit' });
-        execFileSync('idb', ['connect', UDID], { stdio: 'inherit' });
+        await kutulariKoy('NamazDunyaWidget');
         // Acilistan sonra kutu ilk kez cizilir; yuk dusene kadar bos durabilir.
         for (let i = 0; i < 12 && !yaziBul(/kıldım/i); i++) await bekle(15000);
         cek('71-dunya-buyuk-orta');

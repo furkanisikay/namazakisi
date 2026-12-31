@@ -248,6 +248,7 @@ export const cami: Sozluk['cami'] = {
     modKapali: 'بۆ بێدەنگکردنی مۆبایلەکە لە مزگەوت دەبێت دۆخی نوێژ چالاک بێت.',
     acin: 'چالاککردن',
     camidesiniz: 'لە مزگەوتن · {ad}',
+    camidesinizKisa: 'لە مزگەوتن',
     camideDegilim: 'لە مزگەوت نیم',
     camideMisiniz: 'لە مزگەوتن؟ · {ad}',
     hayirErisim: 'نەخێر، لە مزگەوت نیم',
@@ -344,5 +345,14 @@ export const cami: Sozluk['cami'] = {
     hemenCalistir: 'لە ئۆتۆماتیکەکەدا Run Immediately ھەڵبژێرن. کاتێک دەست لە ئاگادارکردنەوەی کاتی نوێژ دەدەن، iPhone دەچێتە سەر Focus ی «نوێژ».',
     kisayollariAcin: 'Shortcuts بکەنەوە',
     kisayollarAcilamadi: 'Shortcuts نەکرایەوە. لەوانەیە ئەپەکە سڕابێتەوە؛ دەتوانن لە App Store دایبمەزرێننەوە.',
+  },
+  /** iPhone camiden çıkış sorusu (Android `camigeofence_kildiniz_mi` ile aynı söz). */
+  kildinizMi: {
+    sabah: 'نوێژی بەیانیتان کرد؟',
+    ogle: 'نوێژی نیوەڕۆتان کرد؟',
+    ikindi: 'نوێژی عەسرتان کرد؟',
+    aksam: 'نوێژی ئێوارەتان کرد؟',
+    yatsi: 'نوێژی خەوتنانتان کرد؟',
+    cuma: 'نوێژی ھەینیتان کرد؟',
   },
 };

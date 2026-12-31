@@ -243,6 +243,7 @@ export const cami: Sozluk['cami'] = {
     modKapali: 'Ndɛngɛ ya losambo esengeli kofungwama mpɔ na kotia telefone na kimia na moskeye.',
     acin: 'Bofungola',
     camidesiniz: 'Bozali na moskeye · {ad}',
+    camidesinizKisa: 'Bozali na moskeye',
     camideDegilim: 'Nazali na moskeye te',
     camideMisiniz: 'Bozali na moskeye? · {ad}',
     hayirErisim: 'Te, nazali na moskeye te',
@@ -339,5 +340,14 @@ export const cami: Sozluk['cami'] = {
     hemenCalistir: 'Bopona Run Immediately na automation. Ntango bofini liyebisi ya ntango ya losambo, iPhone na bino ekendaka na Focus Losambo.',
     kisayollariAcin: 'Bofungola Shortcuts',
     kisayollarAcilamadi: 'Shortcuts ekoki kofungwama te. Mbala mosusu aplikasiɔ elongwamaki; bokoki kotia yango na App Store.',
+  },
+  /** iPhone camiden çıkış sorusu (Android `camigeofence_kildiniz_mi` ile aynı söz). */
+  kildinizMi: {
+    sabah: 'Bosambeli Fajr?',
+    ogle: 'Bosambeli Dhuhr?',
+    ikindi: 'Bosambeli Asr?',
+    aksam: 'Bosambeli Maghrib?',
+    yatsi: 'Bosambeli Isha?',
+    cuma: "Bosambeli Jumu'a?",
   },
 };

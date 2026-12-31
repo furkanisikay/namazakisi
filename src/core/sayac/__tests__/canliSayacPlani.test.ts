@@ -219,6 +219,19 @@ describe('canliZamanCizelgesiOlustur — tek öne çıkan', () => {
     const iftar = sayacAdayi('iftar', 'i', an('2026-10-16', '05:30'), an('2026-10-16', '18:20'));
     expect(canliZamanCizelgesiOlustur([iftar], VARSAYILAN_NOW_BAR_AYARLARI, an('2026-10-16', '19:00'))).toEqual([]);
   });
+
+  test('hiç görünmeyecek Now Bar adayı planda yine geçer (native "kapatıldı" kaydını unutmasın)', () => {
+    const simdi = an('2026-10-16', '16:00');
+    const bitis = an('2026-10-16', '18:20');
+    const a = ayarla({ cuma: { acik: true } });
+    const iftar = sayacAdayi('iftar', 'i', simdi, bitis);
+    const cuma: CanliAday = { ...sayacAdayi('cuma', 'c', simdi, bitis), kaynak: 'nowBar' };
+    const olaylar = canliZamanCizelgesiOlustur([iftar, cuma], a, simdi);
+    expect(olaylar.map((o) => [o.anMs, o.id, o.eylem])).toEqual([
+      [simdi, 'c', 'gizle'],
+      [simdi, 'i', 'oneCikar'],
+    ]);
+  });
 });
 
 describe('native sözleşmesi', () => {
