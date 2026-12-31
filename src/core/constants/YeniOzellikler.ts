@@ -84,7 +84,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
     {
         id: 'rekat-sayma',
         platformlar: ['android', 'ios'],
-        surum: '0.101.0',
+        surum: '0.102.0',
         tarih: '2027-01-01',
         baslik: 'Kaçıncı rekâttasınız, telefonunuz titreşimle söylesin',
         aciklama: 'Telefon cebinizdeyken her rekâtta o rekâtın sayısı kadar titrer. Namaz bitince kapanır, vaktiniz kılındı olarak işaretlenir.',
