@@ -9,6 +9,7 @@ export const saat: Sozluk['saat'] = {
       'Yalnız biləyiniz titrəyir, yanınızda yatan oyanmır. Saatda söndürməsəniz, telefonunuz {dk} dəqiqə sonra ehtiyat olaraq çalır. Saatınızda Namaz Akışı yoxdursa və ya yenilənməyibsə, telefonunuz hər səhər {dk} dəqiqə gec çalır.',
     saatAciklamaIos:
       'Yalnız biləyiniz titrəyir, yanınızda yatan oyanmır. Saatda söndürməsəniz, iPhone-unuz {dk} dəqiqə sonra ehtiyat olaraq çalır.',
+    yedekAciklama: 'Saatda söndürməsəniz, telefonunuz {dk} dəqiqə sonra ehtiyat olaraq çalır.',
     ikisiBaslik: 'Hər ikisində',
     ikisiAciklama: 'Saat və telefon eyni anda çalır; saatda söndürmək telefonu da susdurur.',
     ikisiAciklamaIos: 'Saat və iPhone eyni anda çalır; saatda söndürmək iPhone-u da susdurur.',

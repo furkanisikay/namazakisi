@@ -18,8 +18,8 @@ package com.furkanisikay.namazakisi.saat.cekirdek
  */
 object SaatPaleti {
     const val ZEMIN = 0xFF000000L
-    const val YUZEY = 0xFF111813L
-    const val YUZEY2 = 0xFF1B241DL
+    const val YUZEY = 0xFF141A24L
+    const val YUZEY2 = 0xFF1C2633L
     const val METIN = 0xFFF2F5F2L
     const val METIN2 = 0xFFA9B5ACL
 

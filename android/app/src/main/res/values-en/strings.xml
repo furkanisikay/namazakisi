@@ -94,4 +94,6 @@
   <string name="asistan_vakit_okunamadi">Couldn\'t read prayer time data.</string>
   <string name="asistan_isaretleme_yapilamadi">Couldn\'t mark the prayer.</string>
   <string name="asistan_aciklama">You can ask for prayer times, mark the current prayer as prayed and open the Qibla screen.</string>
+  <string name="saatiniz_doldu">Your watch is charged too</string>
+  <string name="saat_sarjda_telefon_calar">Your watch doesn\'t ring while charging; your phone rings instead.</string>
 </resources>

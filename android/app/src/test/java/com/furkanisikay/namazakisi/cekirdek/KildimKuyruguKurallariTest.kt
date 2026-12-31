@@ -72,6 +72,17 @@ class KildimKuyruguKurallariTest {
     }
 
     @Test
+    fun geriAlmaVeKildimBirlikteDurmaz() {
+        val kildim = k.ekle(emptyList(), "2026-10-13", "ogle", k.KAYNAK_WEAR, 1000)!!
+        val geri = k.geriEkle(kildim, "2026-10-13", "ogle", k.KAYNAK_WEAR, 2000)!!
+        assertEquals(listOf(KuyrukOgesi("geri_2026-10-13_ogle", "2026-10-13", "ogle", "wear", 0, 2000, geri = true)), geri)
+        // Widget ve alarm geri almayı "kılındı bekliyor" saymaz.
+        assertFalse("2026-10-13_ogle" in k.bekleyenKimlikler(geri))
+        assertEquals(kildim.map { it.copy(ms = 3000) }, k.ekle(geri, "2026-10-13", "ogle", k.KAYNAK_WEAR, 3000))
+        assertNull(k.geriEkle(emptyList(), "2026-10-13", "gunes", k.KAYNAK_WEAR))
+    }
+
+    @Test
     fun zehirliOgeBesDenemedeDuser() {
         var l = k.ekle(emptyList(), "2026-10-13", "aksam", k.KAYNAK_KUTU)!!
         repeat(KildimKuyruguKurallari.MAKS_DENEME - 1) { l = k.basarisiz(l, "2026-10-13_aksam") }

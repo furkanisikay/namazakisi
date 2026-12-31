@@ -9,6 +9,7 @@ export const saat: Sozluk['saat'] = {
       'Hannunku kaɗai ke girgiza, don haka wanda ke barci kusa da ku ba zai farka ba. Idan ba ku kashe shi a agogo ba, wayarku za ta ƙara a matsayin madadi bayan minti {dk}. Idan Namaz Akışı ba ta kan agogonku ko ba a sabunta ta ba, wayarku za ta ƙara da jinkirin minti {dk} kowace safiya.',
     saatAciklamaIos:
       'Hannunku kaɗai ke girgiza, don haka wanda ke barci kusa da ku ba zai farka ba. Idan ba ku kashe shi a agogo ba, iPhone ɗinku zai ƙara a matsayin madadi bayan minti {dk}.',
+    yedekAciklama: 'Idan ba ku kashe shi a agogo ba, wayarku za ta ƙara a matsayin madadi bayan minti {dk}.',
     ikisiBaslik: 'A duka biyun',
     ikisiAciklama: 'Agogo da waya suna ƙara tare; kashe shi a agogo yana kuma kashe wayar.',
     ikisiAciklamaIos: 'Agogo da iPhone suna ƙara tare; kashe shi a agogo yana kuma kashe iPhone.',

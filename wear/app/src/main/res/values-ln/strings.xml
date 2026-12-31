@@ -65,7 +65,7 @@
     <string name="kildim_onayi">Bondima Nasambeli</string>
     <string name="vazgecin">Botika</string>
     <string name="vazgec">Botika</string>
-    <string name="kerahat_vaktindesiniz">Sikoyo ezali ntango ya makruh.</string>
+    <string name="gurub_namaza_dur">Botelema mpɔ na losambo liboso moi elala</string>
     <string name="kilindi_dua">Esambelami. %1$s</string>
     <!-- Namaz modu (ui/CamiSatirlari) -->
     <string name="namaz_modu_acik_aciklama">Ndɛngɛ ya losambo efungwami, ekosila %1$s. Bofina mpɔ na kokanga yango</string>
@@ -155,4 +155,5 @@
     <string name="cami_erisim">%1$s: %2$s. %3$s</string>
     <string name="telefonda_acildi">Efungwami na telefone na bino</string>
     <string name="telefona_ulasilamadi">Telefone na bino ekoki kozwama te</string>
+    <string name="pil_vakte_yetmeyebilir">Batri ya montre ezali kosila. Bómema telefone na bino.</string>
 </resources>

@@ -94,4 +94,6 @@
   <string name="asistan_vakit_okunamadi">Dili mabasa ang datos sa oras sa Salah.</string>
   <string name="asistan_isaretleme_yapilamadi">Dili mamarkahan ang Salah.</string>
   <string name="asistan_aciklama">Makapangutana kamo sa mga oras sa Salah, makamarka sa karon nga Salah nga nakaampo na ug makaabli sa screen sa Qibla.</string>
+  <string name="saatiniz_doldu">Puno na usab ang inyong relo</string>
+  <string name="saat_sarjda_telefon_calar">Dili motingog ang relo samtang gi-charge; ang telepono ang motingog.</string>
 </resources>

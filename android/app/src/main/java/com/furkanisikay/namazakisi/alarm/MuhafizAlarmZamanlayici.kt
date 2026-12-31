@@ -32,6 +32,7 @@ object MuhafizAlarmZamanlayici {
     private const val ANAHTAR = "kayit"
 
     const val EYLEM_TETIK = "com.furkanisikay.namazakisi.MUHAFIZ_ALARM_TETIK"
+    const val EYLEM_YOKLA = "com.furkanisikay.namazakisi.MUHAFIZ_ALARM_YOKLA"
     private const val SEMA = "namazakisi-alarm"
 
     private val kilit = Any()
@@ -62,6 +63,15 @@ object MuhafizAlarmZamanlayici {
         )
     }
 
+    /** Saat yedeğinin özgün anındaki sessiz yoklama. İptal edilmez: kayıt silindiyse kendisi hiçbir şey yapmaz. */
+    private fun yoklamayiKur(context: Context, am: AlarmManager, kimlik: String, ms: Long) {
+        val intent = Intent(context, MuhafizAlarmAlici::class.java)
+            .setAction(EYLEM_YOKLA)
+            .setData(Uri.Builder().scheme(SEMA).authority("yokla").appendPath(kimlik).build())
+        val pi = PendingIntent.getBroadcast(context, 0, intent, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
+        am.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, ms, pi)
+    }
+
     /** Durum çubuğundaki alarm simgesine dokununca açılacak ekran (uygulama). */
     private fun gosterIntenti(context: Context): PendingIntent? {
         val acilis = context.packageManager.getLaunchIntentForPackage(context.packageName) ?: return null
@@ -85,7 +95,7 @@ object MuhafizAlarmZamanlayici {
      */
     fun planla(context: Context, kimlik: String, tetikMs: Long, yuk: String): Boolean {
         if (tetikMs <= System.currentTimeMillis()) return false
-        if (MuhafizAlarmKurallari.yukCoz(yuk)?.kimlik != kimlik) return false
+        val cozulen = MuhafizAlarmKurallari.yukCoz(yuk)?.takeIf { it.kimlik == kimlik } ?: return false
         val am = context.getSystemService(Context.ALARM_SERVICE) as? AlarmManager ?: return false
         if (!kurulabilirMi(context)) return false
         return try {
@@ -94,6 +104,14 @@ object MuhafizAlarmZamanlayici {
                 val kayit = kayitOku(context)
                 kayit.put(kimlik, JSONObject().put("t", tetikMs).put("y", yuk))
                 kayitYaz(context, kayit)
+            }
+            cozulen.erkenMs?.takeIf { it > System.currentTimeMillis() }?.let { ms ->
+                // Yoklama kurulamazsa yedek kendi anında yine çalar.
+                try {
+                    yoklamayiKur(context, am, kimlik, ms)
+                } catch (e: Exception) {
+                    Log.w(TAG, "Yoklama kurulamadi: $kimlik", e)
+                }
             }
             true
         } catch (e: Exception) {

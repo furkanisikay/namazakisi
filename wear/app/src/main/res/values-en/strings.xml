@@ -65,7 +65,7 @@
     <string name="kildim_onayi">Confirm I\'ve prayed</string>
     <string name="vazgecin">Cancel</string>
     <string name="vazgec">Cancel</string>
-    <string name="kerahat_vaktindesiniz">It\'s makruh time now.</string>
+    <string name="gurub_namaza_dur">Pray before the sun sets</string>
     <string name="kilindi_dua">Prayed. %1$s</string>
     <!-- Namaz modu (ui/CamiSatirlari) -->
     <string name="namaz_modu_acik_aciklama">Prayer mode on, ends %1$s. Tap to turn it off</string>
@@ -155,4 +155,5 @@
     <string name="cami_erisim">%1$s: %2$s. %3$s</string>
     <string name="telefonda_acildi">Opened on your phone</string>
     <string name="telefona_ulasilamadi">Your phone can\'t be reached</string>
+    <string name="pil_vakte_yetmeyebilir">Watch battery is running low. Keep your phone with you.</string>
 </resources>

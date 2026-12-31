@@ -65,7 +65,7 @@
     <string name="kildim_onayi">Потврдите „Клањано”</string>
     <string name="vazgecin">Одустаните</string>
     <string name="vazgec">Одустаните</string>
-    <string name="kerahat_vaktindesiniz">Сада је мекрух време.</string>
+    <string name="gurub_namaza_dur">Станите на намаз пре заласка сунца</string>
     <string name="kilindi_dua">Клањано. %1$s</string>
     <!-- Namaz modu (ui/CamiSatirlari) -->
     <string name="namaz_modu_acik_aciklama">Режим намаза укључен, до %1$s. Додирните да га искључите</string>
@@ -155,4 +155,5 @@
     <string name="cami_erisim">%1$s: %2$s. %3$s</string>
     <string name="telefonda_acildi">Отворено на телефону</string>
     <string name="telefona_ulasilamadi">Ваш телефон није доступан</string>
+    <string name="pil_vakte_yetmeyebilir">Батерија сата је при крају. Понесите телефон са собом.</string>
 </resources>

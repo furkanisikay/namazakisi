@@ -36,6 +36,24 @@ class MuhafizAlarmKurallariTest {
         assertEquals("muhafiz", yuk.veri.getString("tip"))
     }
 
+    /** Saat yanıtsızsa yedek özgün anında, o anın metniyle çalar. */
+    @Test
+    fun yedekErkeneCevrilir() {
+        val o = JSONObject(ornek.getJSONObject("yuk").toString())
+        val yedekMs = o.getLong("tetikMs")
+        val ozgunMs = yedekMs - 180_000L
+        assertNull(MuhafizAlarmKurallari.erkeneCevir(o.toString(), ozgunMs))
+        o.put("erken", JSONObject().put("ms", ozgunMs).put("baslik", "Son 25 dakika").put("metin", "Kalk"))
+        val ham = o.toString()
+        assertEquals(ozgunMs, MuhafizAlarmKurallari.yukCoz(ham)!!.erkenMs)
+        assertNull(MuhafizAlarmKurallari.erkeneCevir(ham, ozgunMs - 1))
+        assertNull(MuhafizAlarmKurallari.erkeneCevir(ham, yedekMs))
+        val erken = MuhafizAlarmKurallari.yukCoz(MuhafizAlarmKurallari.erkeneCevir(ham, ozgunMs))!!
+        assertEquals(ozgunMs, erken.tetikMs)
+        assertNull(erken.erkenMs)
+        assertEquals("Son 25 dakika", JSONObject(MuhafizAlarmKurallari.erkeneCevir(ham, ozgunMs)!!).getString("baslik"))
+    }
+
     @Test
     fun nafileYukuNafileYolunaGider() {
         // Sahip kararı: gerçek alarm nafilede de standart yetenektir. Kimlik YOLU belirler:

@@ -94,4 +94,6 @@
   <string name="asistan_vakit_okunamadi">नमाजको समयको डेटा पढ्न सकिएन।</string>
   <string name="asistan_isaretleme_yapilamadi">नमाजमा चिन्ह लगाउन सकिएन।</string>
   <string name="asistan_aciklama">नमाजका समय सोध्न, हालको नमाजमा \"पढियो\" चिन्ह लगाउन र किब्ला स्क्रिन खोल्न सक्नुहुन्छ।</string>
+  <string name="saatiniz_doldu">तपाईंको घडी पनि चार्ज भयो</string>
+  <string name="saat_sarjda_telefon_calar">चार्ज हुँदै गर्दा घडी बज्दैन; त्यसबेला फोन बज्छ।</string>
 </resources>

@@ -95,4 +95,6 @@
   <string name="asistan_vakit_okunamadi">Маълумоти вақтҳои намоз хонда нашуд.</string>
   <string name="asistan_isaretleme_yapilamadi">Намоз қайд карда нашуд.</string>
   <string name="asistan_aciklama">Метавонед вақтҳои намозро пурсед, вақти ҷориро ҳамчун хондашуда қайд кунед ва экрани қибларо кушоед.</string>
+  <string name="saatiniz_doldu">Соататон ҳам пур шуд</string>
+  <string name="saat_sarjda_telefon_calar">Соататон ҳангоми пуршавӣ садо намедиҳад; он вақт телефонатон садо медиҳад.</string>
 </resources>

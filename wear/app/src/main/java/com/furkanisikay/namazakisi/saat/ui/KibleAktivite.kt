@@ -125,11 +125,12 @@ class KibleAktivite : ComponentActivity() {
         }
         val yon = suzgec.ekle(KibleKarari.gercekYon(o.manyetikAzimut, sapma))
         val hedef = KibleKarari.hedefAcisi(kibleAcisi, yon)
-        val hiza = KibleKarari.hiza(hizali, hedef)
+        // Pusula güvenilmezken hiza verilmez: yanlış yön yeşil yanmasın, saat titremesin.
+        val hiza = if (o.kalibrasyon) KibleKarari.Hiza(false, titret = false) else KibleKarari.hiza(hizali, hedef)
         hizali = hiza.hizali
         if (hiza.titret) titret()
         // Yalnız ekran açık ve RESUMED iken buraya gelinir (sensör onPause'da bırakılır).
-        if (yonlendirme) {
+        if (yonlendirme && !o.kalibrasyon) {
             val aralik = KibleKarari.yonlendirmeAraligiMs(hedef, hiza.hizali)
             val simdi = SystemClock.elapsedRealtime()
             if (aralik != null && simdi - sonTikMs >= aralik) {
@@ -141,14 +142,14 @@ class KibleAktivite : ComponentActivity() {
         ekran = KibleGorunumu.Pusula(
             kibleAcisi = kibleAcisi,
             konumAdi = konumAdi,
-            // Çizim açıları sarılmaz: 359 → 1 geçişinde ok geri dolaşmasın.
-            yonCizim = onceki?.let { KibleKarari.enKisaYol(it.yonCizim, yon) } ?: yon,
+            // Çizim açısı sarılmaz: 359 → 1 geçişinde ok geri dolaşmasın.
             hedefCizim = onceki?.let { KibleKarari.enKisaYol(it.hedefCizim, hedef) } ?: hedef,
             hizali = hiza.hizali,
             erisim = KibleKarari.erisimMetni(hedef, hiza.hizali, dil),
             donus = KibleKarari.donusMetni(hedef, dil),
             egimIpucu = KibleKarari.egimIpucu(o.egim),
             kalibrasyon = o.kalibrasyon,
+            uzaklikKm = konum?.let { Kible.uzaklikKm(it.lat, it.lng) } ?: 0,
         )
     }
 

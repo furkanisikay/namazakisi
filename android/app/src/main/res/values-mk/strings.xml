@@ -94,4 +94,6 @@
   <string name="asistan_vakit_okunamadi">Податоците за времињата не можеа да се прочитаат.</string>
   <string name="asistan_isaretleme_yapilamadi">Намазот не можеше да се означи.</string>
   <string name="asistan_aciklama">Можете да прашате за времињата за намаз, да го означите тековниот намаз како клањан и да го отворите екранот за кибла.</string>
+  <string name="saatiniz_doldu">И часовникот ви е наполнет</string>
+  <string name="saat_sarjda_telefon_calar">Часовникот не ѕвони додека се полни; тогаш ѕвони телефонот.</string>
 </resources>

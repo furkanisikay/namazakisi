@@ -77,8 +77,11 @@ class YukDeposu(context: Context) {
     fun bekleyenler(): Set<String> = prefs.getStringSet(BEKLEYEN, emptySet())?.toSet() ?: emptySet()
 
     fun bekleyenEkle(kimlik: String) = synchronized(KILIT) {
-        zincirPrefs.edit { putStringSet(GONDERILMEDI, gonderilmediOku() + kimlik) }
-        prefs.edit().putStringSet(BEKLEYEN, bekleyenler() + kimlik).apply()
+        // Kıldım ile geri alma birbirinin yerine geçer: aynı vaktin eski isteği düşer.
+        val (tarih, vakit) = VakitHesabi.coz(kimlik)
+        val eski = setOf(VakitHesabi.kimlik(tarih, vakit), VakitHesabi.geriKimligi(tarih, vakit))
+        zincirPrefs.edit { putStringSet(GONDERILMEDI, gonderilmediOku() - eski + kimlik) }
+        prefs.edit().putStringSet(BEKLEYEN, bekleyenler() - eski + kimlik).apply()
     }
 
     /**

@@ -27,6 +27,12 @@ object MuhafizPlanKimligi {
     fun kimliktenKalanDk(kimlik: String): Long? =
         PLAN_DESENI.matchEntire(kimlik)?.groupValues?.get(1)?.toLongOrNull()
 
+    /** `muhafiz_<tarih>_vakit_<vakit>` — aynı vaktin bütün hatırlatmalarında ortak; plan değilse null. */
+    fun vakitOneki(kimlik: String): String? = if (planKimligiMi(kimlik)) kimlik.substringBefore("_seviye_") else null
+
+    /** Plan kimliğindeki namaz günü (YYYY-MM-DD); plan değilse null. */
+    fun gun(kimlik: String): String? = vakitOneki(kimlik)?.removePrefix("muhafiz_")?.substringBefore("_vakit_")
+
     /** Kaldırılan Ertele'nin artığı (`muhafiz_<tarih>_vakit_<vakit>_ertele`) mı? */
     fun eskiErtelemeKimligiMi(kimlik: String): Boolean = ESKI_ERTELEME_DESENI.matches(kimlik)
 

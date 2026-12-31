@@ -65,7 +65,7 @@
     <string name="kildim_onayi">Kwemeza Nasali</string>
     <string name="vazgecin">Kureka</string>
     <string name="vazgec">Kureka</string>
-    <string name="kerahat_vaktindesiniz">Ubu ni igihe kidakwiye.</string>
+    <string name="gurub_namaza_dur">Hagurukira iswala mbere y’uko izuba rirenga</string>
     <string name="kilindi_dua">Yasaliwe. %1$s</string>
     <!-- Namaz modu (ui/CamiSatirlari) -->
     <string name="namaz_modu_acik_aciklama">Uburyo bw’iswala burafunguye, burangira %1$s. Mukande kugira ngo mubufunge</string>
@@ -155,4 +155,5 @@
     <string name="cami_erisim">%1$s: %2$s. %3$s</string>
     <string name="telefonda_acildi">Byafunguwe kuri telefoni yanyu</string>
     <string name="telefona_ulasilamadi">Telefoni yanyu ntishobora kugerwaho</string>
+    <string name="pil_vakte_yetmeyebilir">Bateri y’isaha igiye gushira. Mujyane telefoni yanyu.</string>
 </resources>
