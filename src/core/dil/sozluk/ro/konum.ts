@@ -104,7 +104,6 @@ export const konum: Sozluk['konum'] = {
     ilceAra: 'Căutați districte...',
     ilSayisi: cogul({ one: '{n} provincie listată', few: '{n} provincii listate', other: '{n} de provincii listate' }),
     ilceSayisi: cogul({ one: '{n} district listat', few: '{n} districte listate', other: '{n} de districte listate' }),
-    ilcelerYukleniyor: 'Se încarcă districtele...',
     sonucYok: 'Niciun rezultat pentru „{arama}”',
     ilceVerisiYok: 'Nu există date despre districte pentru această provincie',
   },
@@ -125,6 +124,7 @@ export const konum: Sozluk['konum'] = {
       reddetButonMetni: 'Nu acum',
     },
     kapatIos: "Puteți dezactiva această funcție în aplicație sau puteți schimba permisiunea de localizare din Configurări iPhone → Namaz Akışı → Localizare.",
+    yedekIos: "Dacă faceți backup telefonului, ele se află și în propriul backup.",
     arkaPlan: {
       baslik: 'Folosirea locației în fundal',
       altBaslik: 'Înainte de activarea actualizărilor automate în călătorie, verificați cum vor fi folosite datele de locație în fundal.',

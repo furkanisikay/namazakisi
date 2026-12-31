@@ -5,7 +5,7 @@ Uygulamanın veri taşıdığı ve sakladığı her yolun envanteri, bugünkü k
 ## Kurallar
 - **Uydurma kripto yazma; yeni algoritma ekleme.** Mevcut ilkeller yeterli: simetrik AES-256-GCM (`@noble/ciphers`), XSalsa20-Poly1305 (`tweetnacl`), scrypt (`@noble/hashes`), rastgelelik yalnız `expo-crypto` CSPRNG. 256 bit simetrik anahtar kuantum sonrası da güvenlidir (Grover etkisi 128 bit güvenliğe iner).
 - **Anahtarı açık anahtarlı değişimle değil, bant dışı dağıt.** Cihaz ağı anahtarı QR'daki geçici sırla, eşitleme anahtarı kullanıcı parolasıyla gelir; bu yüzden "şimdi kaydet, sonra çöz" saldırısına açık bir ECDH/RSA adımı yoktur. İleride açık anahtarlı değişim gerekirse yalnız hibrit (X25519 + ML-KEM-768) kullan, tek başına X25519/ECDH ekleme.
-- **Ağdaki gizliliği TLS'e değil, uygulama katmanı şifrelemesine bağla.** Kullanıcıya ait veri (eşitleme, cihaz ağı) TLS kırılsa bile şifreli kalmalı. TLS'in yalnız koruduğu şey, isteğin kendisinden çıkan bilgidir (harita karesinden yaklaşık konum, seçilen il/ilçe).
+- **Ağdaki gizliliği TLS'e değil, uygulama katmanı şifrelemesine bağla.** Kullanıcıya ait veri (eşitleme, cihaz ağı) TLS kırılsa bile şifreli kalmalı. TLS'in yalnız koruduğu şey, isteğin kendisinden çıkan bilgidir (harita karesinden yaklaşık konum).
 - **Yeni sunucu envantere girer:** servis koduna yazılan her `https://` ana bilgisayarı aşağıdaki tabloda geçmeli. Nöbetçi: `veriYollariEnvanteri.test.ts`.
 - **Yeni sunucu eklerken PQ desteğini ölç:** `curl "https://api.cloudflare.com/client/v4/radar/post_quantum/tls/support?host=<host>"` → `kexName`. Bulut oturumundaki `openssl s_client` vekil sunucunun TLS'ini gösterir, sonucu yanıltır.
 
@@ -21,8 +21,7 @@ Uygulamanın veri taşıdığı ve sakladığı her yolun envanteri, bugünkü k
 | Cihaz ağı (telefon → TV, telefon ↔ tablet) | Durum, konum | AES-256-GCM, anahtar QR'la bant dışı | Yok |
 | Wear OS / Apple Watch | Vakitler, "Kıldım" | Wear OS Data Layer: Bluetooth yoksa Google bulutu üzerinden, Google'a göre uçtan uca şifreli; Apple Watch: WatchConnectivity | Platformun elinde, uygulama müdahale edemez |
 | Harita (`tiles.openfreemap.org`) | Bakılan bölgenin kareleri = yaklaşık konum | TLS | Sunucu X25519MLKEM768 destekliyor; iOS 26+ ve Android (paketli Conscrypt) PQ |
-| Yer adı sorgusu (`reverseGeocodeAsync`: Android'de Google, iPhone'da Apple) | ~1 km'ye yuvarlanmış koordinat; her çağrı `core/konum/adresSorgusu.ts`'ten geçer (tam nokta cihazda kalır), nöbetçi `adresSorgusu.test.ts` | Telefonun kendi hizmeti | Platformun elinde |
-| İl/ilçe listesi (`api.turkiyeapi.dev`) | Seçilen il/ilçe | TLS | Sunucu destekliyor; iki platformda PQ |
+| Bulunulan yerin adı, il/ilçe listesi (`yerBilgisi.ts`) | Hiçbir şey: ad telefonun içindeki sınır verisinden bulunur | Ağ yok; nöbetçi `yerBilgisi.test.ts` (`reverseGeocodeAsync` Google'a/Apple'a gönderir, EKLEME) | Yok |
 | Google oturum ve Drive (`oauth2.googleapis.com`, `www.googleapis.com`) | Belirteç, şifreli eşitleme verisi | TLS + uçtan uca | Sunucu destekliyor; içerik zaten şifreli |
 | Hafız kaydı (`cdn.islamic.network`, namaz rehberi) | Yalnız dinlenen âyetin numarası | TLS | Sunucu yalnız X25519 (2026-12-24); taşınan veri herkese açık, risk yok |
 | Cuma hutbesi metni (`cdn.jsdelivr.net`, `HutbeServisi.ts`) | Yalnız dil dosyasının adı (`tr.json` / `en.json`) | TLS | Sunucu destekliyor; veri herkese açık |

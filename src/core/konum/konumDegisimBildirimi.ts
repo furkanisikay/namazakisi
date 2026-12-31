@@ -31,7 +31,7 @@ const adVarMi = (adres: KonumAdiGirdisi | null | undefined): adres is KonumAdiGi
  * - Ayar açıkça kapatılmışsa (`false`) hayır; alan hiç yoksa (eski kayıt) açık sayılır.
  * - Eski ad bilinmiyorsa hayır: ilk konum alımı bir "değişiklik" değildir ve
  *   karşılaştıracak bir şey yoktur.
- * - Yeni ad çözülemediyse (ters coğrafi kodlama başarısız) hayır: kullanıcıya
+ * - Yeni ad çözülemediyse (sınır verisinde yok) hayır: kullanıcıya
  *   "… vakitlerine geçildi" deyip yer adı veremeyiz.
  * - İlçe ya da il değiştiyse evet.
  */

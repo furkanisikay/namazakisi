@@ -104,7 +104,6 @@ export const konum: Sozluk['konum'] = {
     ilceAra: 'Buscar un distrito...',
     ilSayisi: cogul({ one: '{n} provincia en la lista', other: '{n} provincias en la lista', many: '{n} de provincias en la lista' }),
     ilceSayisi: cogul({ one: '{n} distrito en la lista', other: '{n} distritos en la lista', many: '{n} de distritos en la lista' }),
-    ilcelerYukleniyor: 'Cargando distritos...',
     sonucYok: 'No hay resultados para «{arama}»',
     ilceVerisiYok: 'No hay datos de distritos para esta provincia',
   },
@@ -122,6 +121,7 @@ export const konum: Sozluk['konum'] = {
       reddetButonMetni: 'Ahora no',
     },
     kapatIos: "Puede desactivar esta función en la aplicación o cambiar el permiso de ubicación en Ajustes del iPhone → Namaz Akışı → Ubicación.",
+    yedekIos: "Si hace una copia de seguridad del teléfono, también estarán en su propia copia.",
     arkaPlan: {
       baslik: 'Ubicación en segundo plano',
       altBaslik: 'Antes de activar la actualización automática en viajes, revise cómo se usarán los datos de ubicación en segundo plano.',

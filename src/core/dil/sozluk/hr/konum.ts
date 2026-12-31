@@ -105,7 +105,6 @@ export const konum: Sozluk['konum'] = {
     ilceAra: 'Pretražite okruge…',
     ilSayisi: cogul({ one: 'Navedena je {n} pokrajina', few: 'Navedene su {n} pokrajine', other: 'Navedeno je {n} pokrajina' }),
     ilceSayisi: cogul({ one: 'Naveden je {n} okrug', few: 'Navedena su {n} okruga', other: 'Navedeno je {n} okruga' }),
-    ilcelerYukleniyor: 'Učitavanje okruga…',
     sonucYok: 'Nema rezultata za „{arama}“',
     ilceVerisiYok: 'Za ovu pokrajinu nema podataka o okruzima',
   },
@@ -123,6 +122,7 @@ export const konum: Sozluk['konum'] = {
       reddetButonMetni: 'Ne sada',
     },
     kapatIos: "Ovu značajku možete isključiti u aplikaciji ili promijeniti dopuštenje za lokaciju u iPhone Postavke → Namaz Akışı → Lokacija.",
+    yedekIos: "Ako izrađujete sigurnosnu kopiju telefona, nalaze se i u vašoj vlastitoj kopiji.",
     arkaPlan: {
       baslik: 'Korištenje lokacije u pozadini',
       altBaslik: 'Prije uključivanja automatskih ažuriranja na putovanju pogledajte kako će se koristiti podaci o lokaciji u pozadini.',

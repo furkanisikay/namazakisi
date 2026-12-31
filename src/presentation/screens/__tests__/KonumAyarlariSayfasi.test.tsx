@@ -10,6 +10,9 @@ import * as Location from 'expo-location';
 import { konumAyarlariniGuncelle } from '../../store/konumSlice';
 import { metin } from '../../../core/dil/aktifDil';
 import { ingilizceyeGec, turkceKalanlar } from '../../../__tests__/yardimci/ingilizceDenetimi';
+import { yerBilgisiniBul } from '../../../data/local/yerBilgisi';
+
+jest.mock('../../../data/local/yerBilgisi', () => ({ yerBilgisiniBul: jest.fn(async () => ({ gpsAdres: null })) }));
 
 const tr = metin();
 const sozluk = tr.konum.ayarlar;
@@ -38,7 +41,6 @@ jest.mock('expo-location', () => ({
   getForegroundPermissionsAsync: jest.fn(async () => ({ status: 'granted' })),
   requestForegroundPermissionsAsync: jest.fn(async () => ({ status: 'granted' })),
   getCurrentPositionAsync: jest.fn(),
-  reverseGeocodeAsync: jest.fn(async () => []),
   Accuracy: { Balanced: 3 },
 }));
 jest.mock('../../../domain/services/KonumTakipServisi', () => ({
@@ -398,13 +400,17 @@ describe('KonumAyarlariSayfasi — GPS turu ve yayma', () => {
     expect(mockGuncelleKonumManuel).toHaveBeenCalledTimes(1);
   });
 
-  it('adres sorgusuna yuvarlanmış, kayda tam koordinat gider', async () => {
+  it('bulunan yerin adı ve tam koordinatı kaydedilir', async () => {
     (Location.getCurrentPositionAsync as jest.Mock).mockResolvedValue({ coords: { latitude: 52.51987, longitude: 13.40453 } });
+    jest.mocked(yerBilgisiniBul).mockResolvedValueOnce({ gpsAdres: { semt: '', ilce: '', il: 'Berlin' }, ulkeKodu: 'DE' });
     const e = await ac();
     fireEvent.press(e.getByLabelText(sozluk.otoSec));
     await waitFor(() => expect(konumAyarlariniGuncelle).toHaveBeenCalled());
-    expect(Location.reverseGeocodeAsync).toHaveBeenCalledWith({ latitude: 52.52, longitude: 13.4 });
-    expect(jest.mocked(konumAyarlariniGuncelle).mock.calls[0][0].koordinatlar).toEqual({ lat: 52.51987, lng: 13.40453 });
+    expect(jest.mocked(konumAyarlariniGuncelle).mock.calls[0][0]).toMatchObject({
+      koordinatlar: { lat: 52.51987, lng: 13.40453 },
+      gpsAdres: { ilce: '', il: 'Berlin' },
+      ulkeKodu: 'DE',
+    });
   });
 
   it.each([

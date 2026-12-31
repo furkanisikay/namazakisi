@@ -63,6 +63,9 @@ jest.mock('../../store/cumaHatirlatmaSlice', () => ({ cumaHatirlatmaAyariniGunce
 
 import { KurulumSihirbaziSayfasi } from '../KurulumSihirbaziSayfasi';
 import { zamanAsimiyla, GPS_ZAMAN_ASIMI_MS } from '../../../core/utils/zamanAsimi';
+import { yerBilgisiniBul } from '../../../data/local/yerBilgisi';
+
+jest.mock('../../../data/local/yerBilgisi', () => ({ yerBilgisiniBul: jest.fn(async () => ({ gpsAdres: null })) }));
 
 const izinler: Record<string, string | null> = {};
 const navigation = { replace: jest.fn() };
@@ -105,7 +108,7 @@ beforeEach(() => {
     mockAlaniOku.mockImplementation(async (a: string) => izinler[a] ?? null);
     mockDispatch.mockImplementation(() => ({ unwrap: () => Promise.resolve() }));
     (Location.getCurrentPositionAsync as jest.Mock).mockResolvedValue({ coords: { latitude: 40.99, longitude: 29.03 } });
-    (Location.reverseGeocodeAsync as jest.Mock).mockResolvedValue([{ city: 'İstanbul', district: 'Kadıköy' }]);
+    (yerBilgisiniBul as jest.Mock).mockResolvedValue({ gpsAdres: { semt: '', ilce: 'Kadıköy', il: 'İstanbul' } });
     (Location.requestForegroundPermissionsAsync as jest.Mock).mockResolvedValue({ status: 'granted' });
     (AsyncStorage.setItem as jest.Mock).mockResolvedValue(undefined);
 });

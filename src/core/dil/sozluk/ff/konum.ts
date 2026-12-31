@@ -105,7 +105,6 @@ export const konum: Sozluk['konum'] = {
     ilceAra: 'Yiylee diiwaancele...',
     ilSayisi: cogul({ one: '{n} diiwaan limtaama', other: '{n} diiwaanuuji limtaama' }),
     ilceSayisi: cogul({ one: '{n} diiwaancel limtaama', other: '{n} diiwaancele limtaama' }),
-    ilcelerYukleniyor: 'Diiwaancele hino loowee...',
     sonucYok: 'Alaa njaltudi ngam "{arama}"',
     ilceVerisiYok: 'Alaa keɓe diiwaancele ngam diiwaan ngoo',
   },
@@ -123,6 +122,7 @@ export const konum: Sozluk['konum'] = {
       reddetButonMetni: 'Wonaa jooni',
     },
     kapatIos: "Hiɗon mbaawi ñifde ɗum e jaaɓngal ngal walla waylude jamirol nokku e Teelte iPhone → Namaz Akışı → Nokku.",
+    yedekIos: "So on tafii kopi danndugol telefoŋ mon, eɗe ngoodi kadi e kopi mon.",
     arkaPlan: {
       baslik: 'Huutoragol nokkuure e caggal',
       altBaslik: 'Adii hesɗitine e hoore mum e safaru huɓɓineede, ndaaree no keɓe nokkuure e caggal huutortee.',

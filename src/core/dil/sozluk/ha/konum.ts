@@ -104,7 +104,6 @@ export const konum: Sozluk['konum'] = {
     ilceAra: 'Nemi gundumomi...',
     ilSayisi: cogul({ one: 'An jera lardi {n}', other: 'An jera larduna {n}' }),
     ilceSayisi: cogul({ one: 'An jera gunduma {n}', other: 'An jera gundumomi {n}' }),
-    ilcelerYukleniyor: 'Ana loda gundumomi...',
     sonucYok: 'Babu sakamako ga "{arama}"',
     ilceVerisiYok: 'Babu bayanan gundumomi na wannan lardi',
   },
@@ -122,6 +121,7 @@ export const konum: Sozluk['konum'] = {
       reddetButonMetni: 'Ba yanzu ba',
     },
     kapatIos: "Kuna iya kashe wannan fasali a manhajar ko ku canza izinin wuri a iPhone Settings → Namaz Akışı → Location.",
+    yedekIos: "Idan kun yi ajiyar madadin wayarku, za su kasance a ajiyarku ta kanku ma.",
     arkaPlan: {
       baslik: 'Amfani da wuri a bango',
       altBaslik: 'Kafin a kunna sabuntawa kai tsaye yayin tafiya, ku duba yadda za a yi amfani da bayanan wuri a bango.',

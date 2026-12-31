@@ -79,8 +79,7 @@ import { dilSeciciGorunur } from '../../core/dil/diller';
 import { useAlarmIzinleri } from '../hooks/useAlarmIzinleri';
 import { usePlatformYetenekleri } from '../hooks/usePlatformYetenekleri';
 import { yatayIsaret } from '../components/common/yon';
-import { yerAdi } from '../../core/konum/yerAdi';
-import { adresSorguKoordinati } from '../../core/konum/adresSorgusu';
+import { yerBilgisiniBul } from '../../data/local/yerBilgisi';
 import { GPS_ZAMAN_ASIMI_MS, zamanAsimiyla } from '../../core/utils/zamanAsimi';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'KurulumSihirbazi'>;
@@ -263,16 +262,7 @@ export const KurulumSihirbaziSayfasi: React.FC<Props> = ({ navigation }) => {
             );
             if (tur !== konumTuru.current) return; // Kullanıcı vazgeçti.
             const { latitude: lat, longitude: lng } = konum.coords;
-            let gpsAdres = { il: '', ilce: '', semt: '' };
-            let ulkeKodu: string | undefined;
-            try {
-                const g = (await Location.reverseGeocodeAsync(adresSorguKoordinati(lat, lng)))[0];
-                if (g) gpsAdres = { semt: '', ...yerAdi(g) };
-                ulkeKodu = g?.isoCountryCode || undefined;
-            } catch (error) {
-                // Ters geocode isteğe bağlı; koordinat yine kullanılır.
-                Logger.warn('KurulumSihirbazi', 'Ters geocode başarısız', error);
-            }
+            const { gpsAdres, ulkeKodu } = await yerBilgisiniBul(lat, lng);
             if (tur !== konumTuru.current) return;
             dispatch(
                 konumAyarlariniGuncelle({
@@ -285,7 +275,7 @@ export const KurulumSihirbaziSayfasi: React.FC<Props> = ({ navigation }) => {
                 }),
             );
             if (ulkeKodu) ulkeHesabiniKur(ulkeKodu);
-            setKonumBilgi(gpsAdres.ilce || gpsAdres.il || metin().kurulum.konum.bulunduguYer);
+            setKonumBilgi(gpsAdres?.ilce || gpsAdres?.il || metin().kurulum.konum.bulunduguYer);
             setKonumDurumu('alindi');
         } catch (error) {
             if (tur !== konumTuru.current) return;

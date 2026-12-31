@@ -104,7 +104,6 @@ export const konum: Sozluk['konum'] = {
     ilceAra: 'Mitadiava distrika...',
     ilSayisi: cogul({ one: 'Faritany {n} voatanisa', other: 'Faritany {n} voatanisa' }),
     ilceSayisi: cogul({ one: 'Distrika {n} voatanisa', other: 'Distrika {n} voatanisa' }),
-    ilcelerYukleniyor: 'Ampidirina ny distrika...',
     sonucYok: 'Tsy misy valiny ho an\'ny « {arama} »',
     ilceVerisiYok: "Tsy misy angon-drakitra momba ny distrika ho an'ity faritany ity",
   },
@@ -122,6 +121,7 @@ export const konum: Sozluk['konum'] = {
       reddetButonMetni: 'Tsy izao',
     },
     kapatIos: "Azonao vonoina ao amin'ny fampiharana ity asa ity na ovaina ny alalana momba ny toerana ao amin'ny Fikirana iPhone → Namaz Akışı → Toerana.",
+    yedekIos: "Raha manao tahirin'ny findainao ianao, dia ao amin'ny tahirinao manokana koa izy.",
     arkaPlan: {
       baslik: 'Fampiasana ny toerana any ambadika',
       altBaslik: "Alohan'ny handefasana ny fanavaozana ho azy mandritra ny dia, jereo ny fomba hampiasana ny angon-drakitra momba ny toerana any ambadika.",

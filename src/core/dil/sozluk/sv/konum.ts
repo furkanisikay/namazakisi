@@ -104,7 +104,6 @@ export const konum: Sozluk['konum'] = {
     ilceAra: 'Sök distrikt...',
     ilSayisi: cogul({ one: '{n} provins listad', other: '{n} provinser listade' }),
     ilceSayisi: cogul({ one: '{n} distrikt listat', other: '{n} distrikt listade' }),
-    ilcelerYukleniyor: 'Läser in distrikt...',
     sonucYok: 'Inga resultat för ”{arama}”',
     ilceVerisiYok: 'Inga distriktsdata för den här provinsen',
   },
@@ -122,6 +121,7 @@ export const konum: Sozluk['konum'] = {
       reddetButonMetni: 'Inte nu',
     },
     kapatIos: "Du kan stänga av funktionen i appen eller ändra platsbehörigheten i iPhone Inställningar → Namaz Akışı → Plats.",
+    yedekIos: "Om du säkerhetskopierar telefonen finns de även i din egen säkerhetskopia.",
     arkaPlan: {
       baslik: 'Användning av plats i bakgrunden',
       altBaslik: 'Innan automatiska uppdateringar på resa slås på, läs hur platsdata i bakgrunden används.',
