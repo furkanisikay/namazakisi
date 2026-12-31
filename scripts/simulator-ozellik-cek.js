@@ -612,6 +612,29 @@ async function sahurdaAc(dk) {
         if (satir && (await dokun(satir.ogeler, /^camilerim$|Camilerim, yakındaki camilerin haritası/i, 'camilerim', { bekle: 8000 }))) cek('23c-camilerim-harita');
     });
 
+    await bolum('konum', async () => {
+        const konumaGit = async (etiket) => {
+            await temizAcilis('ozellik');
+            if (!(await ayarlaraGit())) return false;
+            if (!(await kaydirarakDokun(new RegExp(`^${m('Namaz vakitleri')}\\.`, 'i'), 'namaz vakitleri satiri', etiket, { bekle: 3000 }))) return false;
+            return kaydirarakDokun(new RegExp(`^${m('Konum')}\\.`, 'i'), 'konum satiri', etiket, { bekle: 3000 });
+        };
+        const OTO = new RegExp(`^${m('Otomatik konum seç')}`, 'i');
+        // Izin varken: ilce adi telefonun icindeki sinir verisinden gelir (simulator Istanbul Fatih'te).
+        if (await konumaGit('konum')) {
+            await dokun(await agac('konum-yontem'), OTO, 'otomatik konum', { bekle: 12000 });
+            cek('28-konum-otomatik');
+        }
+        // Izin yokken: sistem sorusundan onceki aciklama.
+        s.simctl('privacy', UDID || 'booted', 'reset', 'location', BUNDLE);
+        if (!(await konumaGit('konum-izin'))) return;
+        await dokun(await agac('konum-izin-yontem'), OTO, 'otomatik konum (izinsiz)', { bekle: 3000 });
+        cek('29-konum-izni');
+        s.idb('ui', 'swipe', '200', '650', '200', '300', '--duration', '0.4');
+        await bekle(1500);
+        cek('29b-konum-izni-alt');
+    });
+
     await bolum('oruc', async () => {
         // iPhone'da iftar/sahur geri sayimi canli etkinliktir; anahtarlar bu sayfadadir.
         if (!(await ayrintiyaGit('satir-oruc', 'oruc'))) return;
