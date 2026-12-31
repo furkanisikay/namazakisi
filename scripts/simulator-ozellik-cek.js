@@ -17,7 +17,7 @@
  * (beklenen liste bu dosyadaki `cek('…')` cagrilarindan cikarilir — kare adini
  * degisken/sablonla YAZMA, ozet onu goremez).
  */
-const { execFileSync } = require('child_process');
+const { execFileSync, spawn } = require('child_process');
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
@@ -610,6 +610,51 @@ async function sahurdaAc(dk) {
         // iPhone'da da Camilerim haritasi: kendi yer ekleme, favori, "Cami degil".
         const satir = await getir(/^camilerim$|Camilerim, yakındaki camilerin haritası/i, 'camilerim-satiri', { ust: 0.2, alt: 0.8 });
         if (satir && (await dokun(satir.ogeler, /^camilerim$|Camilerim, yakındaki camilerin haritası/i, 'camilerim', { bekle: 8000 }))) cek('23c-camilerim-harita');
+    });
+
+    // Uygulama KAPALIYKEN camiye giris: bolge olayi uygulamayi arka planda uyandirmali, 3 dk sonra
+    // "Camidesiniz" gelmeli; bildirimden "Kıldım" uygulamayi acmadan islenmeli. Kayit videoyla saklanir.
+    await bolum('cami ani', async () => {
+        const MESCIT = '40.9900,28.9900'; // denizde: gercek camilerin bolgelerinden uzak
+        s.simctl('privacy', UDID || 'booted', 'grant', 'location-always', BUNDLE);
+        s.simctl('location', UDID || 'booted', 'set', '40.9950,28.9750');
+        const video = spawn('xcrun', ['simctl', 'io', UDID || 'booted', 'recordVideo', '--codec=h264', '--force', path.join(cikis, 'cami-ani.mp4')], { stdio: 'ignore' });
+        try {
+            await temizAcilis('cami', ['--kendi-yer', MESCIT]);
+            if (!(await ayarlaraGit())) return;
+            if (!(await kaydirarakDokun(new RegExp(`^${m('Namazda sessiz')}\\.`, 'i'), 'namazda sessiz satiri', 'cami-ani', { bekle: 4000 }))) return;
+            // Tohumda anahtar acik ama bolge kurulmamis: kapatip acmak gercek kullanicinin dokunusudur.
+            for (const ad of ['kapat', 'ac']) {
+                const a = await agac(`cami-ani-anahtar-${ad}`);
+                await dokun(a, /cami-bildirimi-anahtar|Çıkınca/i, `cami anahtari ${ad}`, { bekle: 3000 });
+            }
+            cek('90-cami-ani-anahtar');
+            // Kurulumdan sonraki ilk dakikanin olaylari bilerek sayilmaz.
+            await bekle(75000);
+            s.simctl('terminate', UDID || 'booted', BUNDLE);
+            s.idb('ui', 'button', 'HOME');
+            await bekle(3000);
+            s.simctl('location', UDID || 'booted', 'set', MESCIT);
+            const yer = await bildirimiBekle(/Camidesiniz/i, 6 * 60000, 'cami girisi (uygulama kapali)', '91-cami-ani-giris');
+            if (!yer) return;
+            if (!(await merkezdeAc(/Camidesiniz/i))) return;
+            cek('92-cami-ani-dugmeler');
+            const kildim = yaziBul(new RegExp(`^${m('Kıldım')}$`, 'i'));
+            if (!kildim) return;
+            s.idb('ui', 'tap', ...kildim);
+            await bildirimiBekle(/kabul etsin/i, 20000, 'kildim onayi', '93-cami-ani-kildim-onayi');
+            await bekle(4000);
+            cek('94-cami-ani-sonrasi');
+        } finally {
+            video.kill('SIGINT');
+            await bekle(3000);
+            const kap = s.simctl('get_app_container', UDID || 'booted', BUNDLE, 'data').trim();
+            const tani = path.join(cikis, 'tani-cami');
+            fs.cpSync(path.join(kap, 'Library/Application Support', BUNDLE), path.join(tani, 'depo'), { recursive: true });
+            fs.writeFileSync(path.join(tani, 'sistem.log'), execFileSync('xcrun', ['simctl', 'spawn', UDID || 'booted', 'log', 'show', '--last', '15m', '--style', 'compact', '--predicate',
+                `eventMessage CONTAINS "${BUNDLE}" OR process == "locationd" OR subsystem == "com.apple.locationd.Core"`], { maxBuffer: 1 << 28 }));
+            s.simctl('location', UDID || 'booted', 'set', '41.0082,28.9784');
+        }
     });
 
     await bolum('oruc', async () => {

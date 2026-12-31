@@ -247,7 +247,7 @@ function yogunMuhafizMatrisi() {
 
 /**
  * AsyncStorage anahtar -> ham string deger.
- * @param {{ varyant?: string, tema?: string }} [secenek]
+ * @param {{ varyant?: string, tema?: string, boylam?: number, kendiYer?: string }} [secenek]
  */
 /** Istanbul tohumunda su anki farz vaktinin kayit adi ('Sabah'…'Yatsı'); gunes vaktinde null. */
 function suankiVakitAdi(simdi = new Date()) {
@@ -356,7 +356,7 @@ function kocTohumu(depo, varyant, boylam) {
     depo['@namaz_akisi/guncelleme_durumu'] = JSON.stringify({ ...JSON.parse(depo['@namaz_akisi/guncelleme_durumu']), sonKontrolZamani: kontrol.setHours(22, 0) });
 }
 
-function ozellikTohumVerisi({ varyant = 'ozellik', tema = 'acik', boylam } = {}) {
+function ozellikTohumVerisi({ varyant = 'ozellik', tema = 'acik', boylam, kendiYer } = {}) {
     if (!VARYANTLAR.includes(varyant)) throw new Error(`Bilinmeyen tohum varyanti: ${varyant}`);
     if (!TEMALAR.includes(tema)) throw new Error(`Bilinmeyen tema: ${tema}`);
     const yogun = varyant === 'butce';
@@ -427,7 +427,7 @@ function ozellikTohumVerisi({ varyant = 'ozellik', tema = 'acik', boylam } = {})
         });
     }
 
-    if (varyant === 'kildim' || varyant === 'bildirim' || varyant === 'ikindi') {
+    if (varyant === 'kildim' || varyant === 'bildirim' || varyant === 'ikindi' || (varyant === 'cami' && kendiYer)) {
         // Samimiyet karesi: o anki vakit KILINMAMIS olsun ki akis "Kıldım"a basip duayi
         // ("Allah kabul etsin") ve gerekiyorsa gun tamam kartini cekebilsin.
         // `ikindi`: cihaz saati sonradan ikindiye alinir (dunya kutusu).
@@ -591,7 +591,13 @@ function ozellikTohumVerisi({ varyant = 'ozellik', tema = 'acik', boylam } = {})
     if (varyant === 'cami') {
         // iPhone camiye giris/cikis bildirimi ACIK + bir yer "Cami degil" isaretli (kartin geri alma satiri).
         depo['@namaz_akisi/ios_cami_bildirimi'] = JSON.stringify({ aktif: true });
-        depo['@namaz_akisi/ios_cami_yerleri'] = JSON.stringify({ 'osm:n1': { durum: 'haric', ad: 'Sitenin mescidi' } });
+        const yerler = { 'osm:n1': { durum: 'haric', ad: 'Sitenin mescidi' } };
+        // `kendiYer` ("enlem,boylam"): uygulama kapaliyken camiye giris denemesinin hedefi.
+        if (kendiYer) {
+            const [lat, lng] = kendiYer.split(',').map(Number);
+            yerler['kullanici:deneme'] = { durum: 'normal', ad: 'Deneme mescidi', lat, lng, kendi: true };
+        }
+        depo['@namaz_akisi/ios_cami_yerleri'] = JSON.stringify(yerler);
     }
 
     if (varyant === 'bildirim') {
