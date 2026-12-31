@@ -8,6 +8,7 @@ export const saat: Sozluk['saat'] = {
     saatAciklama:
       '只有手腕振动，不会吵醒睡在您身边的人。如果您没有在手表上关闭，{dk}分钟后手机会作为备用响铃。如果您的手表上没有 Namaz Akışı 或版本不是最新，手机每天早上会晚{dk}分钟响铃。',
     saatAciklamaIos: '只有手腕振动，不会吵醒睡在您身边的人。如果您没有在手表上关闭，{dk}分钟后 iPhone 会作为备用响铃。',
+    yedekAciklama: '如果您没有在手表上关闭，{dk}分钟后手机会作为备用响铃。',
     ikisiBaslik: '两者都响',
     ikisiAciklama: '手表和手机一起响铃；在手表上关闭也会让手机静音。',
     ikisiAciklamaIos: '手表和 iPhone 一起响铃；在手表上关闭也会让 iPhone 静音。',

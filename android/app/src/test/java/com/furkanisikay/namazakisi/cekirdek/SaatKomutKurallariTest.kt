@@ -83,6 +83,35 @@ class SaatKomutKurallariTest {
         }
     }
 
+    /** Ayrı düşme: uyarıyı kişinin yanındaki cihaz verir, belli değilse telefon SUSMAZ. */
+    @Test
+    fun saatHaliSozlesmesiVeKimUyarir() {
+        assertEquals(fikstur.getString("saatHaliYolu"), SaatKomutKurallari.SAAT_HALI_YOLU)
+        assertEquals(fikstur.getString("uyandirmaSarjdaYolu"), SaatKomutKurallari.UYANDIRMA_SARJDA_YOLU)
+        assertEquals(fikstur.getString("uyandirmaCevapOneki"), SaatKomutKurallari.UYANDIRMA_CEVAP_ONEKI)
+        val dizi = fikstur.getJSONArray("saatHali")
+        val sarjda = SaatKomutKurallari.saatHaliCoz(dizi.getJSONObject(0).toString(), yakin = true)
+        assertEquals(SaatKomutKurallari.SaatHali(true, true, 98), sarjda)
+        val bilekte = SaatKomutKurallari.saatHaliCoz(dizi.getJSONObject(1).toString(), yakin = true)
+        val uzakta = bilekte.copy(yakin = false)
+        val cevapsiz = SaatKomutKurallari.saatHaliCoz(null, yakin = false)
+        assertNull(cevapsiz.sarjda)
+
+        // Yedek: saat yoksa ya da şarjdaysa beklenmez; cevap vermeyen (eski) saatte beklenir.
+        assertEquals(listOf(false, false, true, true), listOf(null, sarjda, bilekte, cevapsiz).map(SaatKomutKurallari::telefonBeklerMi))
+        // Susma: yalnız telefon şarjda VE saat çalışır halde menzil dışında.
+        assertEquals(
+            listOf(false, false, false, true, false),
+            listOf(null, sarjda, bilekte, uzakta, cevapsiz).map { SaatKomutKurallari.telefonSusarMi(it, telefonSarjda = true) },
+        )
+        assertEquals(false, SaatKomutKurallari.telefonSusarMi(uzakta, telefonSarjda = false))
+        // "Saatiniz doldu": yalnız şarjda, dolu ve takmaya vakit varken.
+        assertTrue(SaatKomutKurallari.saatDolduSoylenirMi(sarjda, 20))
+        assertEquals(false, SaatKomutKurallari.saatDolduSoylenirMi(sarjda, 10))
+        assertEquals(false, SaatKomutKurallari.saatDolduSoylenirMi(sarjda.copy(pil = 60), 20))
+        assertEquals(false, SaatKomutKurallari.saatDolduSoylenirMi(bilekte.copy(pil = 100), 20))
+    }
+
     /**
      * NÖBETÇİ — GÖÇ (ertele YOK, 2026-10-19): eski saatin `ertele`'si (hedefli ya da hedefsiz)
      * reddedilmez ama depoya YAZILMAZ → JS turu yedeği özgün anında kurar; güncelleme

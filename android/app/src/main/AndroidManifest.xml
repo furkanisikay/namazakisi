@@ -363,6 +363,7 @@
       <intent-filter>
         <action android:name="com.google.android.gms.wearable.DATA_CHANGED"/>
         <data android:scheme="wear" android:host="*" android:pathPrefix="/namazakisi/kildim"/>
+        <data android:scheme="wear" android:host="*" android:pathPrefix="/namazakisi/uyandirma/cevap"/>
       </intent-filter>
       <!-- Saat W3: saattan RPC komutları (Namaz modu, Camideyim cevabı, uyandırma kapandı).
            Yollar SaatKomutKurallari ile AYNI; filtrede olmayan yol servisi uyandırmaz. -->
@@ -371,6 +372,7 @@
         <data android:scheme="wear" android:host="*" android:pathPrefix="/namazakisi/namazmodu"/>
         <data android:scheme="wear" android:host="*" android:pathPrefix="/namazakisi/cami/cevap"/>
         <data android:scheme="wear" android:host="*" android:pathPrefix="/namazakisi/uyandirma/kapandi"/>
+        <data android:scheme="wear" android:host="*" android:pathPrefix="/namazakisi/uyandirma/saatsarjda"/>
       </intent-filter>
     </service>
     <!-- Saat W3: Camideyim modülünün paket-kapsamlı "durum değişti" yayını → saate durum. Dışa kapalı. -->
@@ -387,6 +389,8 @@
         <action android:name="android.intent.action.MY_PACKAGE_REPLACED"/>
       </intent-filter>
     </receiver>
+    <!-- "Önce bilek": telefonun sessiz hatırlatması üç dakika sonra çalar (AyriDusme.kt). -->
+    <receiver android:name=".wear.OnceBilekAlicisi" android:exported="false"/>
     <!-- Tam ekran alarm: kilit ekranının üstünde, ayrı görev (son uygulamalarda görünmez). -->
     <activity
         android:name=".alarm.MuhafizAlarmActivity"

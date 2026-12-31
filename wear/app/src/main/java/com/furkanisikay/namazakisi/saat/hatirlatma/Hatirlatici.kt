@@ -51,6 +51,7 @@ object Hatirlatici {
             val uyandirma = UyandirmaDeposu(app)
             uyandirma.ayikla(yuk)
             ZincirYoneticisi(AndroidAlarmKurucu(app)).yenidenKur(yuk, bekleyen, simdi, ekSinir(yuk, bekleyen, uyandirma, simdi))
+            SarjIsi.kur(app, UyandirmaZinciri.siradaki(yuk, bekleyen, uyandirma.durum(yuk), simdi), simdi)
             // Kapatılan / kılınan uyandırmanın titreşen bildirimi de kalksın.
             val gecerli = UyandirmaZinciri.adaylar(yuk, bekleyen, uyandirma.durum(yuk)).mapTo(HashSet()) { it.kayit.id }
             yuk?.uyandirma?.filter { it.id !in gecerli }?.forEach { UyandirmaBildirimi.kaldir(app, it.id) }
@@ -70,16 +71,16 @@ object Hatirlatici {
 
     /**
      * Zincirdeki alarm çaldı: gerekiyorsa göster, sonrakini kur.
+     * @param sarjda saat şarjda VE telefon bağlı (telefon yoksa şarjdaki saat uyarır)
      * @return gösterilen kayıt (sesli anons kararı için) ya da null
      */
-    fun tetiklendi(context: Context): PlanKaydi? {
+    fun tetiklendi(context: Context, sarjda: Boolean): PlanKaydi? {
         val app = context.applicationContext
         var gosterilen: PlanKaydi? = null
         try {
             val depo = YukDeposu(app)
             // Şarjdayken (saat W3) saat çalmaz; köprü de o anki duruma göre güncellenir —
             // takma anı ayrıca duyulmadığı için karar her tetikte yeniden okunur.
-            val sarjda = SarjDurumu.sarjdaMi(app)
             KopruAyari.uygula(
                 app,
                 KopruKarari.muhafizKoprusuDislansinMi(depo.yuk(), MuhafizBildirimci.bildirimIzniVar(app), sarjda),
@@ -109,6 +110,7 @@ object Hatirlatici {
                 } catch (e: Exception) {
                     Log.w(TAG, "Uyandirma calinamadi", e)
                 }
+                SarjIsi.kur(app, UyandirmaZinciri.siradaki(yuk, bekleyen, uyandirma.durum(yuk), simdi), simdi)
                 ZincirYoneticisi(AndroidAlarmKurucu(app)).kur(karar.sonraki, ekSinir(yuk, bekleyen, uyandirma, simdi))
                 // Son dakikalar penceresi daima bir plan kaydının anında açılır (bkz.
                 // `SonDakikalar`) → sayaç tam bu tetikte kadrana çıkar.
@@ -192,7 +194,29 @@ class AndroidAlarmKurucu(private val context: Context) : AlarmKurucu {
  */
 class MuhafizAlarmAlicisi : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
-        val metin = Hatirlatici.tetiklendi(context)?.anons ?: return
+        val sarjda = SarjDurumu.sarjdaMi(context)
+        val pilVakti = if (sarjda) null else PilUyarisi.olc(context)
+        if (!sarjda && pilVakti == null) {
+            anonsGerekiyorsa(context, Hatirlatici.tetiklendi(context, sarjda = false)) { goAsync() }
+            return
+        }
+        // Şarjdaki saat telefona bırakır; telefon kapalı ya da uzaktaysa bırakacağı kimse yoktur.
+        val app = context.applicationContext
+        val sonuc = goAsync()
+        CoroutineScope(SupervisorJob() + Dispatchers.IO).launch {
+            var devredildi = false
+            try {
+                val gosterilen = Hatirlatici.tetiklendi(app, sarjda = sarjda && TelefonIstemcisi.telefonBagliMi(app))
+                if (pilVakti != null && !TelefonIstemcisi.yakindaTelefonVarMi(app)) PilUyarisi.goster(app, pilVakti)
+                anonsGerekiyorsa(app, gosterilen) { devredildi = true; sonuc }
+            } finally {
+                if (!devredildi) sonuc.finish()
+            }
+        }
+    }
+
+    private fun anonsGerekiyorsa(context: Context, gosterilen: PlanKaydi?, bekle: () -> PendingResult) {
+        val metin = gosterilen?.anons ?: return
         val yuk = YukDeposu(context).yuk()
         val yer = yuk?.anonsYeri
         // Anons metni telefonun dilindedir; ses de o dilde seçilir (yoksa Türkçe).
@@ -207,7 +231,7 @@ class MuhafizAlarmAlicisi : BroadcastReceiver() {
         // Konuşma ihtimali yoksa (telefon seçili / eski telefon / camide) hiç bekletme.
         if (!sorulmali && !AnonsKarari.saatKonusurMu(yer, metin, yakindaTelefon = false, hoparlor = true, sessiz = sessiz)) return
         val app = context.applicationContext
-        val sonuc = goAsync()
+        val sonuc = bekle()
         CoroutineScope(SupervisorJob() + Dispatchers.IO).launch {
             try {
                 val yakinda = sorulmali && TelefonIstemcisi.yakindaTelefonVarMi(app)

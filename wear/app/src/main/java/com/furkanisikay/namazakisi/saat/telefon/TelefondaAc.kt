@@ -19,12 +19,13 @@ import java.util.concurrent.Executors
  * Sonuç sistem onay animasyonuyla gösterilir (başarı: "telefonda aç" animasyonu).
  */
 object TelefondaAc {
+    const val ANA = "namazakisi://ana"
     const val KAZA = "namazakisi://kaza"
     const val KIBLE = "namazakisi://kible"
     const val CAMIDEYIM = "namazakisi://camideyim"
     const val AYARLAR = "namazakisi://ayarlar"
 
-    private val IZINLI = setOf(KAZA, KIBLE, CAMIDEYIM, AYARLAR)
+    private val IZINLI = setOf(ANA, KAZA, KIBLE, CAMIDEYIM, AYARLAR)
     private val yurutucu = Executors.newSingleThreadExecutor()
 
     fun ac(activity: Activity, baglanti: String) {

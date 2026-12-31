@@ -9,6 +9,7 @@ export const saat: Sozluk['saat'] = {
       "Only your wrist vibrates, so whoever sleeps beside you isn't woken. If you don't dismiss it on the watch, your phone rings as a backup {dk} minutes later. If Namaz Akışı isn't on your watch or isn't up to date, your phone rings {dk} minutes late every morning.",
     saatAciklamaIos:
       "Only your wrist vibrates, so whoever sleeps beside you isn't woken. If you don't dismiss it on the watch, your iPhone rings as a backup {dk} minutes later.",
+    yedekAciklama: 'If you don\'t dismiss it on the watch, your phone rings as a backup {dk} minutes later.',
     ikisiBaslik: 'On both',
     ikisiAciklama: 'The watch and phone ring together; dismissing it on the watch also silences the phone.',
     ikisiAciklamaIos: 'The watch and iPhone ring together; dismissing it on the watch also silences the iPhone.',

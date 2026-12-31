@@ -94,4 +94,6 @@
   <string name="asistan_vakit_okunamadi">ನಮಾಝ್ ಸಮಯದ ಮಾಹಿತಿ ಓದಲಾಗಲಿಲ್ಲ.</string>
   <string name="asistan_isaretleme_yapilamadi">ನಮಾಝ್ ಗುರುತಿಸಲಾಗಲಿಲ್ಲ.</string>
   <string name="asistan_aciklama">ನಮಾಝ್ ಸಮಯಗಳನ್ನು ಕೇಳಬಹುದು, ಪ್ರಸ್ತುತ ನಮಾಝನ್ನು ನಿರ್ವಹಿಸಲಾಗಿದೆ ಎಂದು ಗುರುತಿಸಬಹುದು ಮತ್ತು ಕಿಬ್ಲಾ ಪರದೆ ತೆರೆಯಬಹುದು.</string>
+  <string name="saatiniz_doldu">ನಿಮ್ಮ ವಾಚ್ ಕೂಡ ಚಾರ್ಜ್ ಆಗಿದೆ</string>
+  <string name="saat_sarjda_telefon_calar">ಚಾರ್ಜ್ ಆಗುತ್ತಿರುವಾಗ ನಿಮ್ಮ ವಾಚ್ ರಿಂಗ್ ಆಗುವುದಿಲ್ಲ; ಆಗ ನಿಮ್ಮ ಫೋನ್ ರಿಂಗ್ ಆಗುತ್ತದೆ.</string>
 </resources>

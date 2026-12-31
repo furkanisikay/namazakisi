@@ -20,7 +20,7 @@ object AlarmZinciri {
     /** Telefonda kılınmış ya da saatte işaretlenip onay bekleyen vakit uyarı ÜRETMEZ. */
     fun kilinmisMi(yuk: Yuk, bekleyen: Set<String>, tarih: String, vakit: String): Boolean {
         val gun = yuk.gunler.firstOrNull { it.tarih == tarih }
-        return (gun != null && vakit in gun.kilinan) || VakitHesabi.kimlik(tarih, vakit) in bekleyen
+        return (gun != null && vakit in gun.kilinan && VakitHesabi.geriKimligi(tarih, vakit) !in bekleyen) || VakitHesabi.kimlik(tarih, vakit) in bekleyen
     }
 
     /** Kurulacak sıradaki kayıt: `simdi`den SONRA ve kılınmamış vakte ait en erken uyarı. */

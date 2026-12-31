@@ -94,4 +94,6 @@
   <string name="asistan_vakit_okunamadi">Të dhënat e kohëve nuk u lexuan.</string>
   <string name="asistan_isaretleme_yapilamadi">Namazi nuk u shënua.</string>
   <string name="asistan_aciklama">Mund të pyesni për kohët e namazit, ta shënoni vaktin aktual si të falur dhe të hapni ekranin e kibles.</string>
+  <string name="saatiniz_doldu">Edhe ora juaj u karikua</string>
+  <string name="saat_sarjda_telefon_calar">Ora nuk bie kur karikohet; atëherë bie telefoni.</string>
 </resources>

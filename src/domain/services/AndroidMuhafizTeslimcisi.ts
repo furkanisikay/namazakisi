@@ -29,6 +29,7 @@ import {
 import { Logger } from '../../core/utils/Logger';
 import type { MuhafizMatrisi } from '../../core/muhafiz/matrisTipleri';
 import { alarmGerekliMi, muhafizKanaliSec, titresimGerekliMi } from '../../core/muhafiz/motorAdaptoru';
+import { SAAT_YEDEK_GECIKMESI_DK } from '../../core/saat/saatAyarlari';
 import { alarmKanallariniCikar, alarmYukuOlustur } from '../../core/muhafiz/alarmYuku';
 import { titresimDeseniAl } from '../../core/muhafiz/titresimDeseni';
 import { anonsMetniniCoz } from '../../core/muhafiz/anonsMetni';
@@ -112,6 +113,16 @@ function kartAlani(teslim: UyariTeslimi): { kart?: BildirimKarti } {
         Logger.warn('ArkaplanMuhafiz', 'Resimli kart uretilemedi', error);
         return {};
     }
+}
+
+const gecZamani = (zaman: Date): Date => new Date(zaman.getTime() + SAAT_YEDEK_GECIKMESI_DK * 60 * 1000);
+
+/** "Önce bilek" açıkken telefonun geç çalacağı bildirimin başlığı ve kartı. */
+function gecAlani(teslim: UyariTeslimi): { gec?: { baslik: string; kart?: BildirimKarti } } {
+    const { gec, zaman, uyari } = teslim;
+    if (!gec) return {};
+    const sonraki = { ...teslim, baslik: gec.baslik, zaman: gecZamani(zaman), uyari: { ...uyari, olcuDk: gec.olcuDk } };
+    return { gec: { baslik: gec.baslik, ...kartAlani(sonraki) } };
 }
 
 export interface AndroidTeslimciSecenekleri {
@@ -334,7 +345,7 @@ export class AndroidMuhafizTeslimcisi implements MuhafizTeslimcisi {
      * kendi `data`sıdır — muhafız yükü ASLA (Kıldım FARZ yazardı).
      */
     private async alarmPlanla(teslim: UyariTeslimi): Promise<boolean> {
-        const { id, baslik, mesaj, zaman, uyari, vakit, tarih, ozel, cikis } = teslim;
+        const { id, baslik, mesaj, zaman, uyari, vakit, tarih, ozel, cikis, erken } = teslim;
         if (!this.alarmDestegi || uyari.alarm !== true || !alarmGerekliMi(uyari.kanallar)) return false;
         if (ozel && !ozel.alarmAdi) return false;
         if (zaman.getTime() <= Date.now()) return false;
@@ -379,6 +390,7 @@ export class AndroidMuhafizTeslimcisi implements MuhafizTeslimcisi {
                     sesliAnons: uyari.sesliAnons,
                     anonsMetni: uyari.anonsMetni,
                 },
+                ...(erken ? { erken: { ms: erken.zaman.getTime(), baslik: erken.baslik, metin: erken.mesaj } } : {}),
                 ...(ozel?.alarmTuru ? { tur: ozel.alarmTuru } : {}),
                 ...(ozel?.alarmKilinmisligaBagli === true ? { kilinmisligaBagli: true } : {}),
             })
@@ -487,6 +499,7 @@ export class AndroidMuhafizTeslimcisi implements MuhafizTeslimcisi {
                     ...(kategori !== null ? { categoryIdentifier: kategori } : {}),
                     data: ozel ? { ...ozel.veri, ...kartAlani(teslim) } : {
                         ...kartAlani(teslim),
+                        ...gecAlani(teslim),
                         tip: 'muhafiz',
                         seviye: uyari.seviye,
                         vakit: vakit,
@@ -525,7 +538,9 @@ export class AndroidMuhafizTeslimcisi implements MuhafizTeslimcisi {
      * Native cagri asla planlamayi durdurmamali -> hata yutulup loglanir.
      */
     private anonsPlanla(teslim: UyariTeslimi): 'kuruldu' | 'atlandi' | 'hata' {
-        const { id, zaman, uyari, muhafizVakti, yon } = teslim;
+        const { id, uyari, muhafizVakti, yon, gec } = teslim;
+        // "Önce bilek": telefon okumayı da bildirimin sesiyle birlikte üç dakika sonra yapar.
+        const zaman = gec ? gecZamani(teslim.zaman) : teslim.zaman;
         if (!uyari.sesliAnons) return 'atlandi';
         if (!uyari.anonsMetni || uyari.anonsMetni.trim().length === 0) return 'atlandi';
         if (zaman.getTime() <= Date.now()) return 'atlandi';
@@ -537,7 +552,7 @@ export class AndroidMuhafizTeslimcisi implements MuhafizTeslimcisi {
             // esittir (bugune kadar zararsizdi); giris yonunde `kalanDk` "son 25
             // dakika" gibi ters bir cumle okutur. Parametre opsiyonel
             // varsayilanli oldugu icin typecheck bunu YAKALAMAZ.
-            const metin = anonsMetniniCoz(uyari.anonsMetni, muhafizVakti, uyari.olcuDk, yon);
+            const metin = anonsMetniniCoz(uyari.anonsMetni, muhafizVakti, gec?.olcuDk ?? uyari.olcuDk, yon);
             planlaAnons(id, zaman.getTime(), metin);
             return 'kuruldu';
         } catch (error) {

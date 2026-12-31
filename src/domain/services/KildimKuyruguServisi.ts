@@ -69,6 +69,8 @@ interface KuyrukOgesi {
     kaynak?: string;
     /** Basış anı (epoch ms); eski öğelerde yoktur. */
     ms?: number;
+    /** Saatteki "Geri al": işaret kaldırılır. */
+    geri?: boolean;
 }
 
 interface NafileKuyrukOgesi {
@@ -210,6 +212,12 @@ export class KildimKuyruguServisi {
         const { BildirimServisi } = require('./BildirimServisi') as typeof import('./BildirimServisi');
         for (const oge of ogeler) {
             try {
+                if (oge.geri) {
+                    await BildirimServisi.getInstance().kuyruktanGeriAl(oge.vakit, oge.tarih, oge.ms);
+                    await m.tamamlandi(oge.id);
+                    Logger.info('KildimKuyrugu', `Geri alindi: ${oge.id}`);
+                    continue;
+                }
                 await BildirimServisi.getInstance().kuyruktanKildimIsle(
                     oge.vakit,
                     oge.tarih,

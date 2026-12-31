@@ -94,4 +94,6 @@
   <string name="asistan_vakit_okunamadi">Tsy voavaky ny fotoanan\'ny soalat.</string>
   <string name="asistan_isaretleme_yapilamadi">Tsy voamarika ny soalat.</string>
   <string name="asistan_aciklama">Azonao anontaniana ny fotoanan\'ny soalat, marihina ho vita ny soalat ankehitriny ary sokafana ny efijery Kibla.</string>
+  <string name="saatiniz_doldu">Feno koa ny famantaranandronao</string>
+  <string name="saat_sarjda_telefon_calar">Tsy maneno ny famantaranandronao raha sarihina; ny findainao no maneno ho solony.</string>
 </resources>
