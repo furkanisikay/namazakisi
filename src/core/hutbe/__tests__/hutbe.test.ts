@@ -23,6 +23,13 @@ describe('paket', () => {
     ]);
   });
 
+  it('sözü olmayan öz ayet ya da hadisle durur, yalnız sorusu olan öz sayılmaz', () => {
+    const oku = (o: unknown) => hutbePaketiniCoz({ surum: 1, hutbeler: [{ tarih: '2026-12-25', baslik: 'x', metin: ['a'], oz: o }] })?.hutbeler[0].oz;
+    const ayet = { metin: 'b', kunye: 'Haşr, 59/18' };
+    expect(oku({ sozler: [], ayet })).toEqual({ sozler: [], ayet, hadis: null, soru: null });
+    expect(oku({ sozler: [], soru: 'Ne yaptın?' })).toBeNull();
+  });
+
   it('eski haftalar kalır, aynı hafta yenilenir', () => {
     const eski = { ...BOS_ARSIV, hutbeler: [hutbe('2026-12-18'), hutbe('2026-12-11')] };
     const y = arsiveKat(eski, { kapali: false, hutbeler: [hutbe('2026-12-18', { oz }), hutbe('2026-12-25')] }, an(25));

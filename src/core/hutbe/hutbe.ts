@@ -2,7 +2,7 @@
  * Cuma hutbesi — SAF çekirdek: paket doğrulama, telefondaki birikim, hafta ve hutbe saati kuralları.
  *
  * Paketi `.github/workflows/hutbe.yml` üretir (`scripts/hutbe/hutbe_uret.py`), uygulama jsDelivr'dan
- * okur. Öz hutbenin KENDİ cümleleridir ve onaylanmadan pakete girmez; yoksa yalnız tam metin gösterilir.
+ * okur. Öz hutbenin KENDİ ayeti, hadisi ve cümleleridir; yoksa yalnız tam metin gösterilir.
  */
 import { gunEkle, ISOTarihiDateNesnesiNeCevir, tarihiISOFormatinaCevir } from '../utils/TarihYardimcisi';
 
@@ -69,7 +69,7 @@ function hutbeyiCoz(d: unknown): Hutbe | null {
   const h = d as Record<string, unknown> | null;
   if (!h || typeof h !== 'object' || !metinMi(h.baslik) || !/^\d{4}-\d{2}-\d{2}$/.test(String(h.tarih))) return null;
   const o = h.oz as Record<string, unknown> | null | undefined;
-  const sozler = metinler(o?.sozler).slice(0, 3);
+  const oz: HutbeOzu = { sozler: metinler(o?.sozler).slice(0, 3), ayet: kunyeli(o?.ayet), hadis: kunyeli(o?.hadis), soru: metinMi(o?.soru) ? o.soru : null };
   return {
     tarih: String(h.tarih),
     baslik: h.baslik,
@@ -77,7 +77,7 @@ function hutbeyiCoz(d: unknown): Hutbe | null {
     dipnot: metinler(h.dipnot),
     belge: adres(h.belge),
     ses: adres(h.ses),
-    oz: sozler.length ? { sozler, ayet: kunyeli(o?.ayet), hadis: kunyeli(o?.hadis), soru: metinMi(o?.soru) ? o.soru : null } : null,
+    oz: ozKartlari(oz).length ? oz : null,
   };
 }
 

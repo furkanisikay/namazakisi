@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
 """Diyanet cuma hutbelerinden uygulamanın okuduğu JSON'u üretir (yalnız stdlib + poppler `pdftohtml`).
 
-  hutbe_uret.py uret <veri-dizini>   Diyanet'ten son hutbeleri alır, <dil>.json yazar (onaylı özü korur)
-  hutbe_uret.py aday <veri-dizini>   özü olmayan hutbelere aday öz ekler (PR ile onaya sunulur)
+  hutbe_uret.py uret <veri-dizini>   Diyanet'ten son hutbeleri alır, özleriyle <dil>.json yazar (duran özü korur)
   hutbe_uret.py denetle <veri-dizini> özdeki her söz hutbede harfi harfine var mı
   hutbe_uret.py sina                 ağsız öz denetim
 
@@ -153,13 +152,23 @@ def oz_gecerli(h):
     return bool(sozler) and all(s.strip() and s in metin for s in sozler)
 
 
+# Onaysız yayımlandığı için yalnız tek başına anlaşılan, öğüt veren cümle alınır; yoksa ayet ve hadis yeter.
+OGUT = re.compile(r'(\w[ae]l[ıi]m|m[ae]l[ıi]y[ıi]z)\.$|^(Mümin|Müslüman|Önceliğimiz|Görevimiz)\b.*m[ae]l[ıi]d[ıi]r\.$|^(Let us|We must|We should|A (believer|Muslim) (must|should)|Believers (must|should)|Muslims (must|should))\b')
+# Önceki cümleye yaslanan bağlaç ya da işaret sözü.
+YASLANAN = re.compile(
+    r'^(o hâlde|öyleyse|zira|çünkü|nitekim|üstelik|oysa|dolayısıyla|kaldı ki|ancak|fakat|ama|ne var ki|neredeyse|hâl|peki|yoksa|yeter ki|ayrıca|aynı|bilakis|aksine|yine|hatta|so|but|or|and|then|thus|however|yet|therefore|also|instead|rather)\b'
+    r'|\b(bu|şu|o|ona|onu|onun|onlar\w*|buna|bunu|bunun|bunlar\w*|böyle\w*|öyle\w*|şöyle\w*|hutbe\w*|this|that is|these|those|he|him|his|she|her|they|them|it|its|such|sermon|khutbah|likewise|also)\b', re.I)
+# Gelecek zamanlı soru hutbede söz sanatıdır; haftanın sorusu kişinin kendine soracağıdır.
+GELECEK = re.compile(r'[ae]c[ae][kğ]|\b(will|shall|going to)\b', re.I)
+
+
 def aday_oz(h):
-    """Öz için aday: tırnaklı ve dipnotlu sözden ayet ile hadis, hitaplardan arınmış kısa cümleler, bir soru."""
+    """Öz: tırnaklı ve dipnotlu sözden ayet ile hadis, tek başına anlaşılan en çok üç öğüt cümlesi, bir soru."""
     metin = ' '.join(h['metin'])
     ayet = hadis = None
     for m in re.finditer(f'“([^“”]{{20,420}})”\\s*([{USTLER}]+)', metin):
         no = int(m[2].translate({ord(u): str(i) for i, u in enumerate(USTLER)}))
-        if no > len(h['dipnot']):
+        if no > len(h['dipnot']) or re.match(r'\W*(Bunlar|Onlar|These|They)\b', m[1]):
             continue
         kunye = h['dipnot'][no - 1].rstrip('. ')
         soz = {'metin': re.sub(f'[{USTLER}]', '', m[0]).strip(), 'kunye': kunye}
@@ -170,12 +179,10 @@ def aday_oz(h):
     duz = re.sub(r'“[^”]*”', ' ⟂ ', yalin(h['metin']))
     cumleler = [c.strip() for c in re.split(r'(?<=[.!?…])\s+', duz) if '⟂' not in c]
     # "Şu soruları soralım: En son ... mı?": tek başına okunan kısmı alınır.
-    sorular = [c for c in cumleler if c.endswith('?') and 25 <= len(c.split(': ')[-1]) <= 110]
-    bag = r'(Bu|O|Zira|Çünkü|Nitekim|Üstelik|Oysa|Dolayısıyla|Kaldı ki|Bununla|Ancak|Hutbe\w*|This|These|It|They|However|Indeed|Thus|We conclude)\b'
-    uygun = [c for c in cumleler if c.endswith('.') and 45 <= len(c) <= 170 and not re.match(bag, c)]
-    puan = lambda c: (bool(re.search(r'(lım|lim|malıdır|melidir|yoktur|vardır|değildir)\.$', c)), -abs(len(c) - 95))
-    secilen = sorted(uygun, key=puan, reverse=True)[:3]
-    oz = {'sozler': sorted(secilen, key=metin.find), 'ayet': ayet, 'hadis': hadis, 'soru': sorular[0].split(': ')[-1] if sorular else None}
+    sorular = [s for c in cumleler if c.endswith('?') and 25 <= len(s := c.split(': ')[-1]) <= 110 and not YASLANAN.search(s) and not GELECEK.search(s)]
+    uygun = [c for c in cumleler if 45 <= len(c) <= 170 and OGUT.search(c) and c.endswith('.') and not YASLANAN.search(c)]
+    secilen = sorted(uygun, key=lambda c: abs(len(c) - 95))[:3]
+    oz = {'sozler': sorted(secilen, key=metin.find), 'ayet': ayet, 'hadis': hadis, 'soru': sorular[0] if sorular else None}
     return oz if oz['sozler'] or ayet or hadis else None
 
 
@@ -212,27 +219,20 @@ def uret(dizin):
             h = {'tarih': s['tarih'], 'baslik': s['baslik'], 'metin': metin, 'dipnot': dipnot,
                  'belge': TABAN + urllib.parse.quote(urllib.parse.unquote(s['belge']), safe="/()'-"),
                  'ses': TABAN + urllib.parse.quote(urllib.parse.unquote(s['ses']), safe="/()'-") if s['ses'] else None}
-            onayli = eski.get(s['tarih'], {}).get('oz')
-            if onayli and oz_gecerli({**h, 'oz': onayli}):
-                h['oz'] = onayli
+            duran = eski.get(s['tarih'], {}).get('oz')
+            if duran and oz_gecerli({**h, 'oz': duran}):
+                h['oz'] = duran
             hutbeler.append(h)
             print(dil, s['tarih'], s['baslik'], sozcuk, 'sözcük', len(metin), 'paragraf', len(dipnot), 'dipnot')
         # Hak sahibi itiraz ederse veri dalına KAPALI adlı dosya konur: tam metin ve ses kalkar,
-        # uygulama telefondaki eski metinleri de gizler; konu, kaynak bağlantısı ve onaylı öz kalır.
+        # uygulama telefondaki eski metinleri de gizler; konu, kaynak bağlantısı ve duran öz kalır, yenisi çıkmaz.
         kapali = (dizin / 'KAPALI').exists()
         if kapali:
             hutbeler = [{**h, 'metin': [], 'dipnot': [], 'ses': None} for h in hutbeler]
-        yaz(dosya, {'surum': SURUM, 'kapali': kapali, 'hutbeler': hutbeler})
-
-
-def aday(dizin):
-    for dil in DILLER:
-        dosya = dizin / f'{dil}.json'
-        veri = oku(dosya)
-        for h in veri['hutbeler'][:1]:
-            if h['metin'] and not h.get('oz') and (oz := aday_oz(h)):
+        for h in hutbeler:
+            if h['metin'] and not h.get('oz') and (oz := aday_oz(h)) and oz_gecerli({**h, 'oz': oz}):
                 h['oz'] = oz
-        yaz(dosya, veri)
+        yaz(dosya, {'surum': SURUM, 'kapali': kapali, 'hutbeler': hutbeler})
 
 
 def denetle(dizin):
@@ -248,16 +248,16 @@ def sina():
            + t(10, 55, '<b>Tarih: 01.01.2027</b>') + t(40, 51, 'بسم الله') + t(70, 98, '<b>BAŞLIK</b>')
            + t(100, 98, '<b>Muhterem Müslümanlar! </b>') + t(130, 98, 'Zaman  akıp gidi-') + t(157, 55, 'yor. Şöyle buyrulur: <b>“Yarın için ne</b>')
            + t(184, 55, '<b>gönderdiğinize bakın.”</b>') + t(183, 200, '1', 2, 11) + t(184, 210, ' Bu bir', g=40) + t(184, 260, 'uyarıdır.')
-           + t(100, 510, 'Birbirimizin kapısını çalalım, hâl hatır soralım artık.') + t(127, 468, 'Şunu soralım: En son kimin kapısını çaldık acaba?')
+           + t(100, 510, 'Birbirimizin kapısını çalalım, hâl hatır soralım.') + t(127, 468, 'Şunu soralım: En son kimin kapısını çaldık acaba?')
            + t(200, 468, '1', 2, 9) + t(201, 473, 'Haşr, 59/18.', 3, 13) + '</page></pdf2xml>')
     metin, dipnot = pdf_coz(xml)
     assert metin == ['Muhterem Müslümanlar!', 'Zaman akıp gidiyor. Şöyle buyrulur: “Yarın için ne gönderdiğinize bakın.”¹ Bu bir uyarıdır.',
-                     'Birbirimizin kapısını çalalım, hâl hatır soralım artık. Şunu soralım: En son kimin kapısını çaldık acaba?'], metin
+                     'Birbirimizin kapısını çalalım, hâl hatır soralım. Şunu soralım: En son kimin kapısını çaldık acaba?'], metin
     assert dipnot == ['Haşr, 59/18.'], dipnot
     h = {'metin': metin, 'dipnot': dipnot}
     h['oz'] = aday_oz(h)
     assert h['oz']['ayet'] == {'metin': '“Yarın için ne gönderdiğinize bakın.”', 'kunye': 'Haşr, 59/18'}
-    assert h['oz']['sozler'] == ['Birbirimizin kapısını çalalım, hâl hatır soralım artık.'] and h['oz']['soru'].startswith('En son')
+    assert h['oz']['sozler'] == ['Birbirimizin kapısını çalalım, hâl hatır soralım.'] and h['oz']['soru'].startswith('En son')
     assert oz_gecerli(h)
     h['oz']['sozler'][0] = h['oz']['sozler'][0].replace('kapısını', 'gönlünü')
     assert not oz_gecerli(h)
@@ -267,7 +267,7 @@ def sina():
 
 
 if __name__ == '__main__':
-    komutlar = {'uret': uret, 'aday': aday, 'denetle': denetle}
+    komutlar = {'uret': uret, 'denetle': denetle}
     if sys.argv[1:] == ['sina']:
         sina()
     elif len(sys.argv) == 3 and sys.argv[1] in komutlar:

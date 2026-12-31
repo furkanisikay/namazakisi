@@ -4,7 +4,7 @@ Ne zaman okunur: `src/core/hutbe`, `HutbeServisi`, `HutbeSesServisi`, `CumaHutbe
 
 ## Veri
 - **Tek kaynak Diyanet; metne ve sözlere bizden cümle GİRMEZ.** `scripts/hutbe/hutbe_uret.py` hutbe listesini ve belgeyi okur, `hutbe-verisi` dalına `tr.json` / `en.json` yazar; uygulama jsDelivr'dan okur. Betik özdeki her sözün hutbede harfi harfine geçtiğini denetler (`denetle`).
-- **Öz (öne çıkan sözler) insan onayından geçer:** aday sözler `otomatik/hutbe-ozu` dalından veri dalına açılan PR'dır; birleşmezse o hafta yalnız tam metin görünür. Uygulama özü olmayan hutbede 12 saatte bir yeniden bakar.
+- **Öz kendiliğinden yayımlanır, haftalık insan onayı YOK (sahip kararı, 2027-01-01).** Bu yüzden seçim dar tutulur (`aday_oz`): ayet, hadis ve yalnız tek başına anlaşılan öğüt cümlesi (`OGUT`, `YASLANAN`); emin olunamayan cümle atlanır, sözsüz hafta normaldir. Kuralı gevşetmeden önce listedeki bütün hutbelerde dene (30 hafta × 2 dil: her hutbede en az ayet ya da hadis çıkıyor). Seçimi elle değiştirmek için veri dalındaki `oz` düzenlenir, sonraki turlar korur.
 - **Hak sahibi itiraz ederse:** veri dalına `KAPALI` adlı dosya konur ve iş akışı elle çalıştırılır; uygulamalar bir sonraki okumada tam metni ve sesi siler, kaynak bağlantısı kalır.
 - Belge tasarımı değişirse iş akışı kırmızı olur, eski veri durur; uygulama "Bu haftanınki henüz gelmedi" der.
 
@@ -23,7 +23,7 @@ Ne zaman okunur: `src/core/hutbe`, `HutbeServisi`, `HutbeSesServisi`, `CumaHutbe
 - Kıpırtı eşiği gerçek telefonlarda ölçülmedi.
 - **iPhone'da yok:** Ekran Süresi API'si Apple onayı ister. Yol: Kısayollar'da "uygulama açılınca" otomasyonu + Namaz odağı koşulu + hutbe vaktini söyleyen App Intent.
 
-## Ses ve onaysız öz
+## Ses ve özsüz hutbe
 - **Ses sayfadan bırakılınca `sustu` mutlaka çağrılır** (`hutbeSesiniBirak`), inerken vazgeçilen çalma `null` döner: aynı sayfa üst üste açılabilir, üstteki kapanınca alttakinin düğmesi "Durdur"da kalırdı. Nöbetçi: `HutbeSesServisi.test.ts`.
 - **Hutbe vakti girince ses kesilir**: ses sessiz modda da çalar, camide duyulurdu.
-- **Öz onaylanmadıysa** kartta metnin ilk beş satırı durur; paylaşma ve soru çıkmaz. Kare: `110-hutbe-11-sozler-onaysiz`.
+- **Özü olmayan hutbede** kartta metnin ilk beş satırı durur; paylaşma ve soru çıkmaz. Kare: `110-hutbe-11-sozler-onaysiz`.
