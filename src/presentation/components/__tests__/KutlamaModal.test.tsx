@@ -29,4 +29,15 @@ describe('KutlamaModal', () => {
     expect(giris).toHaveBeenCalledTimes(2);
     await e.unmount();
   });
+
+  it('"Devam edin"e çift dokunuş sıradaki kutlamayı yutmaz', async () => {
+    const onKapat = jest.fn();
+    const e = await render(<KutlamaModal kutlama={kutlama('Bir')} gorunur onKapat={onKapat} />);
+    await fireEvent.press(e.getByTestId('kutlama-devam'));
+    await fireEvent.press(e.getByTestId('kutlama-devam'));
+    await waitFor(() => expect(onKapat).toHaveBeenCalled());
+    await act(async () => e.rerender(<KutlamaModal kutlama={kutlama('İki')} gorunur onKapat={onKapat} />));
+    expect(onKapat).toHaveBeenCalledTimes(1);
+    await e.unmount();
+  });
 });

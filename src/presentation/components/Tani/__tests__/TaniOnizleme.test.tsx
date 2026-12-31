@@ -36,13 +36,16 @@ describe('TaniOnizleme', () => {
     await waitFor(() => expect(mockAc).toHaveBeenCalledWith(expect.objectContaining({ konumDahil: false })));
   });
 
-  test('sonuç "gonderildi" → teyit (başarı) modalı görünür + onKapat çağrılır', async () => {
+  test('sonuç "gonderildi" → teyit görünür, teyit kapanınca onKapat çağrılır', async () => {
     mockAc.mockResolvedValueOnce('gonderildi');
     const onKapat = jest.fn();
     const { getByText } = render(<TaniOnizleme gorunur baglam="x" onKapat={onKapat} onLoglariGor={() => {}} />);
     fireEvent.press(getByText('E-postayı aç'));
     await waitFor(() => expect(getByText('Teşekkürler')).toBeTruthy());
-    expect(onKapat).toHaveBeenCalled();
+    // Önizleme teyit okunana kadar açık kalır
+    expect(onKapat).not.toHaveBeenCalled();
+    fireEvent.press(getByText('Kapat'));
+    expect(onKapat).toHaveBeenCalledTimes(1);
   });
 
   test('sonuç "hata" → hata modalı görünür + önizleme açık kalır (onKapat çağrılmaz)', async () => {

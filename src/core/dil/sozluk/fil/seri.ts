@@ -11,7 +11,6 @@ export const seri: Sozluk['seri'] = {
     kalanGun: cogul({ one: '{n} araw pa', other: '{n} araw pa' }),
     tamamlandi: 'Natapos!',
     paylasErisim: 'Ibahagi ang inyong pag-unlad',
-    paylasBuyuk: 'IBAHAGI ANG INYONG PAG-UNLAD',
   },
 
   hedefler: {

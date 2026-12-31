@@ -11,7 +11,6 @@ export const seri: Sozluk['seri'] = {
     kalanGun: cogul({ one: 'දින {n}ක් ඉතිරියි', other: 'දින {n}ක් ඉතිරියි' }),
     tamamlandi: 'සම්පූර්ණයි',
     paylasErisim: 'ඔබගේ ප්‍රගතිය බෙදාගන්න',
-    paylasBuyuk: 'ඔබගේ ප්‍රගතිය බෙදාගන්න',
   },
 
   hedefler: {

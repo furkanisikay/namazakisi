@@ -57,6 +57,13 @@ Katmanlar: depolama `src/data/local/Depolama.ts` + `LocalNamazServisi` · puan/s
 - **Chronometer hedefte DURMAZ → `CountdownConfig.autoDismissAtTarget` native `setTimeoutAfter` kurar (varsayılan `false`, diğer sayaçlar etkilenmez).**
 - **`ArkaplanGorevServisi` tazelemesi ZORUNLU ve muhafız erken dönüşlerinden ÖNCE.** `startCountdown` yalnız JS'ten çağrılabilir; pencere (imsak−2 sa) kullanıcının uygulamayı açmadığı saattir. Girdiler ham depolamadan hazırlanır (`SeriSayacHazirlayici`, arka planda Redux yok), servis store'suzdur. Gün zaten tamsa sayaç çıkmaz; "gün" = `namazGunuHesapla` seri günü.
 
+## Seri kartı, rozet ve kutlama
+
+- **`expo-linear-gradient`'in `LinearGradient`'ine `className` YAZMA, biçimi `style` ile ver.** NativeWind onu eşlemez: köşe yuvarlaklığı ve iç boşluk sessizce düşer (tip ve lint hatası vermez). Nöbetçi: `LinearGradientBicimi.test.ts`.
+- **Bir pencereden açılan ikinci pencere (`PaylasimModal`, `BildirimModali`) ilk `<Modal>`'ın İÇİNE konur.** iOS iki kardeş modalı birlikte sunamaz: düğmeye basılır, hiçbir şey açılmaz.
+- **Kapanışı hareketli pencerede (`KutlamaModal`, `KonumIzniDisclosureModali`) ikinci dokunuş `kapaniyor` ref'iyle yutulur.** Kutlamalar sıradadır; ikinci çağrı görülmemiş olan sıradakini siler. Nöbetçi: `KutlamaModal.test.tsx`.
+- **Rozet seviyesi rengi (altın, gümüş, elmas) ve `durum.uyari` yazıda kullanılmaz;** yazı `metin`/`metinIkincil`, renk çerçeve ve zeminde.
+
 ## Seri sekmesi (react-native-svg)
 
 - **`jest.mock` fabrikasında `React.createElement` ÇAĞIRMA; bileşenleri düz string'e indir (`Svg: 'Svg'`).** nativewind `jsxImportSource` cssInterop yardımcısını kapsam dışı değişken yapar, jest-hoist reddeder ("module factory ... out-of-scope variables"); her `jest.mock` için geçerli. Örnek: `screens/Seri/__tests__/GokPaneli.test.tsx`.
