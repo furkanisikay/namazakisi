@@ -25,7 +25,19 @@
     "Tirmidhi, Witr, 10."
    ],
    "belge": "https://dinhizmetleri.diyanet.gov.tr/Documents/The%20Blessing%20of%20Islam.pdf",
-   "ses": null
+   "ses": null,
+   "oz": {
+    "sozler": [],
+    "ayet": {
+     "metin": "“And whose words are better than someone who calls ˹others˺ to Allah, does good, and says, ‘I am truly one of those who submit.’?”",
+     "kunye": "Fussilat, 41/33"
+    },
+    "hadis": {
+     "metin": "“O Allah! Guide me among those You have guided. Grant me well-being among those You have granted well-being. Protect me among those You have protected. Bless me in what You have bestowed upon me…”",
+     "kunye": "Tirmidhi, Witr, 10"
+    },
+    "soru": "Will we retreat into our homes and remain mere spectators to what is happening in the world?"
+   }
   },
   {
    "tarih": "2026-12-25",
@@ -90,7 +102,19 @@
     "Hadid, 57/4."
    ],
    "belge": "https://dinhizmetleri.diyanet.gov.tr/Documents/The%20Responsibility%20of%20Words.pdf",
-   "ses": null
+   "ses": null,
+   "oz": {
+    "sozler": [],
+    "ayet": {
+     "metin": "“…He is with you wherever you are. For Allah is All-Seeing of what you do.”",
+     "kunye": "Hadid, 57/4"
+    },
+    "hadis": {
+     "metin": "“It is enough of a sin for a person to repeat everything he hears!”",
+     "kunye": "Abu Dawud, Adab, 80"
+    },
+    "soru": null
+   }
   },
   {
    "tarih": "2026-12-11",
@@ -117,7 +141,19 @@
     "Tirmidhi, Da’awat, 72."
    ],
    "belge": "https://dinhizmetleri.diyanet.gov.tr/Documents/At%20the%20Dawn%20of%20Aspiration.pdf",
-   "ses": null
+   "ses": null,
+   "oz": {
+    "sozler": [],
+    "ayet": {
+     "metin": "“So once you have fulfilled ˹your duty˺, strive ˹in devotion˺, turning to your Lord ˹alone˺ with hope.”",
+     "kunye": "Sharh, 94/7-8"
+    },
+    "hadis": {
+     "metin": "“…O Allah! I ask You for Your love, the love of those who love You, and the deeds that will lead me to Your love…”",
+     "kunye": "Tirmidhi, Da’awat, 72"
+    },
+    "soru": "Is there a heart we have broken, a right we have neglected, or an act of kindness we have postponed?"
+   }
   },
   {
    "tarih": "2026-12-04",
@@ -141,7 +177,23 @@
     "Tirmidhi, Tafsir al-Qur’an, 39; Ibn Hanbal, V, 243."
    ],
    "belge": "https://dinhizmetleri.diyanet.gov.tr/Documents/The%20Three%20Sacred%20Months.pdf",
-   "ses": null
+   "ses": null,
+   "oz": {
+    "sozler": [
+     "Let us make truthfulness prevail in our words, compassion in our hearts, and goodness in our lives.",
+     "Let us devote more time to our families and strive to instill our national and spiritual values in our children.",
+     "Let us show care and concern for our elders, nurture our ties of kinship, and warm the hearts of our neighbors."
+    ],
+    "ayet": {
+     "metin": "“O believers! Turn to Allah in sincere repentance, so your Lord may absolve you of your sins and admit you into Gardens, under which rivers flow...”",
+     "kunye": "Tahrim, 66/8"
+    },
+    "hadis": {
+     "metin": "“O Allah! I ask You to enable me to do good deeds and refrain from evil deeds...”",
+     "kunye": "Tirmidhi, Tafsir al-Qur’an, 39; Ibn Hanbal, V, 243"
+    },
+    "soru": "Will we be able to gather around the same table once more with our spouses, children, and loved ones?"
+   }
   },
   {
    "tarih": "2026-11-27",
@@ -167,7 +219,19 @@
     "Tirmidhi, Birr, 14."
    ],
    "belge": "https://dinhizmetleri.diyanet.gov.tr/Documents/Orphans.pdf",
-   "ses": null
+   "ses": null,
+   "oz": {
+    "sozler": [],
+    "ayet": {
+     "metin": "“…And they ask you ˹O Prophet˺ concerning orphans. Say, ‘Improving their condition is best’…”",
+     "kunye": "Baqarah, 2/220"
+    },
+    "hadis": {
+     "metin": "“Whoever among the Muslims takes an orphan into their care and provides them with food and drink, Allah will surely admit them into Paradise…”",
+     "kunye": "Tirmidhi, Birr, 14"
+    },
+    "soru": null
+   }
   },
   {
    "tarih": "2026-11-20",
@@ -191,7 +255,16 @@
     "Balad 90/17."
    ],
    "belge": "https://dinhizmetleri.diyanet.gov.tr/Documents/Compassion.pdf",
-   "ses": null
+   "ses": null,
+   "oz": {
+    "sozler": [],
+    "ayet": null,
+    "hadis": {
+     "metin": "“Allah does not show mercy to those who do not show mercy to people.”",
+     "kunye": "Muslim, Fadha’il, 66"
+    },
+    "soru": null
+   }
   },
   {
    "tarih": "2026-11-13",
@@ -214,7 +287,21 @@
     "Mu’minun, 23/3."
    ],
    "belge": "https://dinhizmetleri.diyanet.gov.tr/Documents/Morality%20in%20the%20Digital%20Sphere.pdf",
-   "ses": null
+   "ses": null,
+   "oz": {
+    "sozler": [
+     "We must strive to make digital platforms a means of spreading sincerity, brotherhood, truth, and good morals."
+    ],
+    "ayet": {
+     "metin": "“Successful indeed are the believers:...those who avoid idle talk...”",
+     "kunye": "Mu’minun, 23/3"
+    },
+    "hadis": {
+     "metin": "“It is sufficient sin for a person to repeat everything he hears.”",
+     "kunye": "Abu Dawud, Adab, 80"
+    },
+    "soru": null
+   }
   }
  ]
 }

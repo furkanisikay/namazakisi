@@ -25,7 +25,19 @@
     "Tirmizî, Vitr, 10."
    ],
    "belge": "https://dinhizmetleri.diyanet.gov.tr/Documents/%C4%B0slam%20Nimeti.pdf",
-   "ses": "https://dinhizmetleri.diyanet.gov.tr/Documents/Sesli%20Hutbe%20(%C4%B0slam%20Nimeti).mp3"
+   "ses": "https://dinhizmetleri.diyanet.gov.tr/Documents/Sesli%20Hutbe%20(%C4%B0slam%20Nimeti).mp3",
+   "oz": {
+    "sozler": [],
+    "ayet": {
+     "metin": "“Allah’a çağıran, salih amel işleyen ve ‘Kuşkusuz ben Müslümanlardanım’ diyenden daha güzel sözlü kimdir?”",
+     "kunye": "Fussilet, 41/33"
+    },
+    "hadis": {
+     "metin": "“Allah’ım! Hidayete erdirdiklerinle beraber beni de hidayete erdir. Sıhhat ve afiyet verdiklerinle beraber bana da afiyet ver. Himaye ettiğin kimseler gibi beni de himaye et. Bana verdiğin nimetleri bereketlendir…”",
+     "kunye": "Tirmizî, Vitr, 10"
+    },
+    "soru": "Hanemize çekilip dünyada yaşananlara seyirci mi kalacağız?"
+   }
   },
   {
    "tarih": "2026-12-25",
@@ -89,7 +101,19 @@
     "Hadîd, 57/4."
    ],
    "belge": "https://dinhizmetleri.diyanet.gov.tr/Documents/S%C3%B6z%20Sorumlulu%C4%9Fu.pdf",
-   "ses": "https://dinhizmetleri.diyanet.gov.tr/Documents/Sesli%20Hutbe%20(S%C3%B6z%20Sorumlulu%C4%9Fu).mp3"
+   "ses": "https://dinhizmetleri.diyanet.gov.tr/Documents/Sesli%20Hutbe%20(S%C3%B6z%20Sorumlulu%C4%9Fu).mp3",
+   "oz": {
+    "sozler": [],
+    "ayet": {
+     "metin": "“…Nerede olursanız olun, Allah sizinle beraberdir. Ve Allah, yaptıklarınızı hakkıyla görendir.”",
+     "kunye": "Hadîd, 57/4"
+    },
+    "hadis": {
+     "metin": "“Her duyduğunu söylemesi kişiye günah olarak yeter!”",
+     "kunye": "Ebû Dâvûd, Edeb, 80"
+    },
+    "soru": null
+   }
   },
   {
    "tarih": "2026-12-11",
@@ -116,7 +140,19 @@
     "Tirmizî, Deavât, 72."
    ],
    "belge": "https://dinhizmetleri.diyanet.gov.tr/Documents/Ra%C4%9Fbetin%20Sabah%C4%B1nda.pdf",
-   "ses": "https://dinhizmetleri.diyanet.gov.tr/Documents/Sesli%20Hutbe%20(Ra%C4%9Fbetin%20Sabah%C4%B1nda).mp3"
+   "ses": "https://dinhizmetleri.diyanet.gov.tr/Documents/Sesli%20Hutbe%20(Ra%C4%9Fbetin%20Sabah%C4%B1nda).mp3",
+   "oz": {
+    "sozler": [],
+    "ayet": {
+     "metin": "“Bir işi bitirince hemen diğerine koyul. Ve yalnız Rabbine rağbet et”",
+     "kunye": "İnşirâh, 94/7-8"
+    },
+    "hadis": {
+     "metin": "“…Allah’ım! Senden; Senin sevgini, Seni sevenlerin sevgisini ve beni Senin sevgine ulaştıracak ameli isterim…”",
+     "kunye": "Tirmizî, Deavât, 72"
+    },
+    "soru": "Kırdığımız bir kalp, ihmal ettiğimiz bir hak, ertelediğimiz bir iyilik var mı?"
+   }
   },
   {
    "tarih": "2026-12-04",
@@ -140,7 +176,23 @@
     "Tirmizî, Tefsîru’l-Kur’ân, 39; İbn Hanbel, V, 243."
    ],
    "belge": "https://dinhizmetleri.diyanet.gov.tr/Documents/U%CC%88c%CC%A7%20Aylar.pdf",
-   "ses": "https://dinhizmetleri.diyanet.gov.tr/Documents/Sesli%20Hutbe%20(U%CC%88c%CC%A7%20Aylar).mp3"
+   "ses": "https://dinhizmetleri.diyanet.gov.tr/Documents/Sesli%20Hutbe%20(U%CC%88c%CC%A7%20Aylar).mp3",
+   "oz": {
+    "sozler": [
+     "Rabbimize olan ahdimize sadık kalalım, ibadet ve güzel ahlakla bezenmiş bir ömür sürmenin gayretinde olalım.",
+     "Ailemize daha fazla vakit ayıralım, evlatlarımızı milli ve manevi değerlerimizle buluşturmak için çabalayalım.",
+     "Büyüklerimizin hâlini hatırını soralım, akrabalık bağlarımızı canlı tutalım, komşularımızın gönlünü alalım."
+    ],
+    "ayet": {
+     "metin": "“Ey iman edenler! İçtenlikle Allah’a tövbe edin. Umulur ki Rabbiniz kötülüklerinizi örter ve sizi altından ırmaklar akan cennetlerine koyar...”",
+     "kunye": "Tahrîm, 66/8"
+    },
+    "hadis": {
+     "metin": "“Allah’ım! Senden hayırlı işler yapmayı, kötülükleri terk etmeyi diliyorum...”",
+     "kunye": "Tirmizî, Tefsîru’l-Kur’ân, 39; İbn Hanbel, V, 243"
+    },
+    "soru": null
+   }
   },
   {
    "tarih": "2026-11-27",
@@ -168,7 +220,19 @@
     "Tirmizî, Birr, 14."
    ],
    "belge": "https://dinhizmetleri.diyanet.gov.tr/Documents/Yetim.pdf",
-   "ses": "https://dinhizmetleri.diyanet.gov.tr/Documents/Sesli%20Hutbe%20(Yetim).mp3"
+   "ses": "https://dinhizmetleri.diyanet.gov.tr/Documents/Sesli%20Hutbe%20(Yetim).mp3",
+   "oz": {
+    "sozler": [],
+    "ayet": {
+     "metin": "“…Sana yetimler hakkında soruyorlar. De ki: Onların durumlarını iyileştirmek hayırlı bir iştir...”",
+     "kunye": "Bakara, 2/220"
+    },
+    "hadis": {
+     "metin": "“Müslümanlar arasında kim bir yetimi, yiyecek ve içeceğini üstlenecek şekilde himaye ederse Allah onu mutlaka cennete koyar…”",
+     "kunye": "Tirmizî, Birr, 14"
+    },
+    "soru": null
+   }
   },
   {
    "tarih": "2026-11-20",
@@ -194,7 +258,19 @@
     "Beled, 90/17-18."
    ],
    "belge": "https://dinhizmetleri.diyanet.gov.tr/Documents/Merhamet.pdf",
-   "ses": "https://dinhizmetleri.diyanet.gov.tr/Documents/Sesli%20Hutbe%20(Merhamet).mp3"
+   "ses": "https://dinhizmetleri.diyanet.gov.tr/Documents/Sesli%20Hutbe%20(Merhamet).mp3",
+   "oz": {
+    "sozler": [],
+    "ayet": {
+     "metin": "“İman edenlerden birbirine sabrı ve merhameti tavsiye edenler var ya, işte onlar ahiret mutluluğuna erenlerdir.”",
+     "kunye": "Beled, 90/17-18"
+    },
+    "hadis": {
+     "metin": "“İnsanlara merhamet etmeyen kimseye Allah da merhamet etmez.”",
+     "kunye": "Müslim, Fedâil, 66"
+    },
+    "soru": null
+   }
   },
   {
    "tarih": "2026-11-13",
@@ -219,7 +295,21 @@
     "Mü’minûn, 23/3."
    ],
    "belge": "https://dinhizmetleri.diyanet.gov.tr/Documents/Dijital%20Mecrada%20Ahlak.pdf",
-   "ses": "https://dinhizmetleri.diyanet.gov.tr/Documents/Sesli%20Hutbe%20(Dijital%20Mecrada%20Ahlak).mp3"
+   "ses": "https://dinhizmetleri.diyanet.gov.tr/Documents/Sesli%20Hutbe%20(Dijital%20Mecrada%20Ahlak).mp3",
+   "oz": {
+    "sozler": [
+     "Mümin, gerçek hayatta olduğu gibi sosyal medyada da ilkeli, tutarlı ve kontrollü hareket etmelidir."
+    ],
+    "ayet": {
+     "metin": "“Kurtuluşa eren müminler, faydasız işlerden ve boş sözlerden yüz çevirirler.”",
+     "kunye": "Mü’minûn, 23/3"
+    },
+    "hadis": {
+     "metin": "“Her duyduğunu söylemesi kişiye günah olarak yeter”",
+     "kunye": "Ebû Dâvûd, Edeb, 80"
+    },
+    "soru": null
+   }
   }
  ]
 }
