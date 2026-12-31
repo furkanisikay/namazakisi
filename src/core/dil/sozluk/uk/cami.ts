@@ -269,6 +269,7 @@ export const cami: Sozluk['cami'] = {
     modKapali: 'Щоб приглушувати телефон у мечеті, має бути ввімкнено Режим молитви.',
     acin: 'Увімкнути',
     camidesiniz: 'Ви в мечеті · {ad}',
+    camidesinizKisa: 'Ви в мечеті',
     camideDegilim: 'Я не в мечеті',
     camideMisiniz: 'Ви в мечеті? · {ad}',
     hayirErisim: 'Ні, я не в мечеті',
@@ -365,5 +366,14 @@ export const cami: Sozluk['cami'] = {
     hemenCalistir: 'В автоматизації виберіть «Запускати одразу». Коли ви торкаєтеся сповіщення про час молитви, iPhone перемикається на фокусування «Молитва».',
     kisayollariAcin: 'Відкрити «Швидкі команди»',
     kisayollarAcilamadi: 'Не вдалося відкрити «Швидкі команди». Можливо, програму видалено; її можна встановити з App Store.',
+  },
+  /** iPhone camiden çıkış sorusu (Android `camigeofence_kildiniz_mi` ile aynı söz). */
+  kildinizMi: {
+    sabah: 'Ви здійснили молитву Фаджр?',
+    ogle: 'Ви здійснили молитву Зугр?',
+    ikindi: 'Ви здійснили молитву Аср?',
+    aksam: 'Ви здійснили молитву Магріб?',
+    yatsi: 'Ви здійснили молитву Іша?',
+    cuma: 'Ви здійснили молитву Джума?',
   },
 };

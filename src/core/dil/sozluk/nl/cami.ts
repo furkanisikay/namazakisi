@@ -244,6 +244,7 @@ export const cami: Sozluk['cami'] = {
     modKapali: 'De gebedsmodus moet aanstaan om de telefoon in de moskee op stil te zetten.',
     acin: 'Aanzetten',
     camidesiniz: 'U bent in de moskee · {ad}',
+    camidesinizKisa: 'U bent in de moskee',
     camideDegilim: 'Ik ben niet in de moskee',
     camideMisiniz: 'Bent u in de moskee? · {ad}',
     hayirErisim: 'Nee, ik ben niet in de moskee',
@@ -340,5 +341,14 @@ export const cami: Sozluk['cami'] = {
     hemenCalistir: 'Kies in de automatisering "Voer direct uit". Wanneer u op een melding van een gebedstijd tikt, schakelt uw iPhone over op de focus Gebed.',
     kisayollariAcin: 'Opdrachten openen',
     kisayollarAcilamadi: 'Opdrachten kon niet worden geopend. De app is misschien verwijderd; u kunt hem installeren via de App Store.',
+  },
+  /** iPhone camiden çıkış sorusu (Android `camigeofence_kildiniz_mi` ile aynı söz). */
+  kildinizMi: {
+    sabah: 'Hebt u Fajr gebeden?',
+    ogle: 'Hebt u Dhuhr gebeden?',
+    ikindi: 'Hebt u Asr gebeden?',
+    aksam: 'Hebt u Maghrib gebeden?',
+    yatsi: 'Hebt u Isha gebeden?',
+    cuma: "Hebt u Djoemoe'a gebeden?",
   },
 };

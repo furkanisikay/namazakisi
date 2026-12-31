@@ -12,6 +12,11 @@
   <string name="widget_klasik_genis_aciklama">Pamje klasike e gjelbër: numërimi mbrapsht dhe kohët e sotme</string>
   <string name="widget_ayet_adi">Ajeti i ditës</string>
   <string name="widget_ayet_aciklama">Një ajet me përkthimin e tij, i ri çdo ditë në sabah</string>
+  <string name="widget_bilgi_adi">A e dinit këtë?</string>
+  <string name="widget_bilgi_aciklama">Shihni përgjigjen</string>
+  <string name="widget_bilgi_ornek">Çfarë do të thotë „Allahu akbar“?</string>
+  <string name="widget_ikisi_adi">Ajet · Dije</string>
+  <string name="widget_ikisi_aciklama">Ajeti i ditës · A e dinit këtë?</string>
   <string name="widget_ayar_zemin_palet">Ngjyra e aplikacionit (ton i çelët)</string>
   <string name="widget_ayar_ayet_icerik">Në madhësinë katrore, shfaqni</string>
   <string name="widget_ayar_ayet_icerik_meal">Përkthimin</string>

@@ -243,6 +243,7 @@ export const cami: Sozluk['cami'] = {
     modKapali: 'মছজিদত ফ’ন নীৰৱ কৰিবলৈ নামাজ ম’ড অন থাকিব লাগিব।',
     acin: 'অন কৰক',
     camidesiniz: 'আপুনি মছজিদত আছে · {ad}',
+    camidesinizKisa: 'আপুনি মছজিদত আছে',
     camideDegilim: 'মই মছজিদত নাই',
     camideMisiniz: 'আপুনি মছজিদত আছেনে? · {ad}',
     hayirErisim: 'নহয়, মই মছজিদত নাই',
@@ -339,5 +340,14 @@ export const cami: Sozluk['cami'] = {
     hemenCalistir: 'অট’মেশ্বনত Run Immediately বাছনি কৰক। নামাজৰ সময়ৰ জাননীত টিপিলে আপোনাৰ iPhone নামাজ ফ’কাছলৈ যায়।',
     kisayollariAcin: 'Shortcuts খোলক',
     kisayollarAcilamadi: 'Shortcuts খুলিব পৰা নগ’ল। এপটো মচা হ’ব পাৰে; App Store-ৰ পৰা ইনষ্টল কৰিব পাৰে।',
+  },
+  /** iPhone camiden çıkış sorusu (Android `camigeofence_kildiniz_mi` ile aynı söz). */
+  kildinizMi: {
+    sabah: 'আপুনি ফজৰৰ নামাজ পঢ়িলেনে?',
+    ogle: 'আপুনি জোহৰৰ নামাজ পঢ়িলেনে?',
+    ikindi: 'আপুনি আছৰৰ নামাজ পঢ়িলেনে?',
+    aksam: 'আপুনি মাগৰিবৰ নামাজ পঢ়িলেনে?',
+    yatsi: 'আপুনি ঈশ্বাৰ নামাজ পঢ়িলেনে?',
+    cuma: 'আপুনি জুমুআৰ নামাজ পঢ়িলেনে?',
   },
 };

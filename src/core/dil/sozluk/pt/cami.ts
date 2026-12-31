@@ -244,6 +244,7 @@ export const cami: Sozluk['cami'] = {
     modKapali: 'Para silenciar o telemóvel na mesquita, o Modo oração tem de estar ativado.',
     acin: 'Ativar',
     camidesiniz: 'Está na mesquita · {ad}',
+    camidesinizKisa: 'Está na mesquita',
     camideDegilim: 'Não estou na mesquita',
     camideMisiniz: 'Está na mesquita? · {ad}',
     hayirErisim: 'Não, não estou na mesquita',
@@ -340,5 +341,14 @@ export const cami: Sozluk['cami'] = {
     hemenCalistir: 'Na automatização, escolha Executar imediatamente. Quando tocar na notificação da hora da oração, o iPhone passa para o Foco Oração.',
     kisayollariAcin: 'Abrir Atalhos',
     kisayollarAcilamadi: 'Não foi possível abrir os Atalhos. A aplicação pode ter sido eliminada; pode instalá-la a partir da App Store.',
+  },
+  /** iPhone camiden çıkış sorusu (Android `camigeofence_kildiniz_mi` ile aynı söz). */
+  kildinizMi: {
+    sabah: 'Já rezou a oração de Fajr?',
+    ogle: 'Já rezou a oração de Zuhr?',
+    ikindi: 'Já rezou a oração de Assr?',
+    aksam: 'Já rezou a oração de Magrib?',
+    yatsi: 'Já rezou a oração de Ishá?',
+    cuma: 'Já rezou a oração de Jumu’ah?',
   },
 };

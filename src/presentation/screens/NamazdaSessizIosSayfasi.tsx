@@ -19,6 +19,7 @@
 import * as React from 'react';
 import { useEffect, useMemo, useState } from 'react';
 import { Linking, ScrollView, Text, TouchableOpacity, View } from 'react-native';
+import { useNavigation } from '@react-navigation/native';
 import FontAwesome5 from '@expo/vector-icons/FontAwesome5';
 import { useRenkler } from '../../core/theme';
 import { useAppSelector } from '../store/hooks';
@@ -34,6 +35,9 @@ import { KisayolBlogu, KurulumAdimi, OdakSemasi, YolCipleri } from '../component
 import { mesafeKmYaz } from '../../core/cami/geometri';
 import { bicim } from '../../core/dil/aktifDil';
 import { useMetin } from '../hooks/useMetin';
+import { useIosCamiBildirimi } from '../hooks/useIosCamiBildirimi';
+import { Anahtar } from '../components/common/Anahtar';
+import { YonluIkon } from '../components/common/YonluIkon';
 
 const CAMI_SAYISI = 4;
 
@@ -54,7 +58,11 @@ async function ac(url: string, hata: string) {
 
 export const NamazdaSessizIosSayfasi: React.FC = () => {
     const renkler = useRenkler();
-    const m = useMetin().cami.ios;
+    const metinler = useMetin();
+    const m = metinler.cami.ios;
+    const ms = metinler.cami.sessiz;
+    const camiBildirimi = useIosCamiBildirimi();
+    const navigation = useNavigation() as unknown as { navigate: (ekran: 'Camilerim') => void };
     const koordinat = useAppSelector((s) => s.konum.koordinatlar);
     const { kurulum, adimiDegistir, dakikaYaz } = useIosSessizKurulum();
     const [camiler, setCamiler] = useState<YakinCamiOzeti[] | null>(null);
@@ -114,6 +122,82 @@ export const NamazdaSessizIosSayfasi: React.FC = () => {
                 <Text className="text-sm leading-5 mt-4 mb-6 px-1" style={{ color: renkler.metinIkincil }}>
                     {m.giris}
                 </Text>
+
+                <View className="p-5 mb-4" style={kart} testID="cami-bildirimi">
+                    <View className="flex-row items-center">
+                        <View className="w-11 h-11 rounded-xl items-center justify-center" style={{ backgroundColor: `${renkler.birincil}20` }}>
+                            <FontAwesome5 name="mosque" size={16} color={renkler.birincil} solid />
+                        </View>
+                        <View className="flex-1 mx-3">
+                            <Text className="text-base font-semibold" style={{ color: renkler.metin }}>
+                                {ms.kildimSor}
+                            </Text>
+                            <Text className="text-xs leading-4 mt-0.5" style={{ color: renkler.metinIkincil }}>
+                                {ms.kildimSorAciklama}
+                            </Text>
+                        </View>
+                        <Anahtar
+                            testID="cami-bildirimi-anahtar"
+                            accessibilityLabel={ms.kildimSor}
+                            value={camiBildirimi.acik}
+                            onValueChange={camiBildirimi.degistir}
+                            trackColor={{ false: renkler.sinir, true: renkler.birincil }}
+                        />
+                    </View>
+                    {camiBildirimi.sorun && (
+                        <View testID="cami-bildirimi-izin" className="flex-row items-center mt-4">
+                            <FontAwesome5 name="map-marker-alt" size={13} color={renkler.durum.dikkat} solid />
+                            <Text className="text-xs leading-4 ml-2 flex-1" style={{ color: renkler.metin }}>
+                                {camiBildirimi.sorun === 'izin' ? ms.izinArkaPlan : ms.yerEklenemedi}
+                            </Text>
+                            <TouchableOpacity
+                                testID="cami-bildirimi-izin-ac"
+                                onPress={() => Linking.openSettings().catch(() => kisaBildirimGoster(m.ayarlarAcilamadi))}
+                                accessibilityRole="button"
+                                className="rounded-xl px-4 ml-3 items-center justify-center"
+                                style={{ minHeight: 44, backgroundColor: renkler.arkaplan, borderWidth: 1, borderColor: renkler.sinir }}
+                            >
+                                <Text className="text-sm font-semibold" style={{ color: renkler.metin }}>
+                                    {ms.acin}
+                                </Text>
+                            </TouchableOpacity>
+                        </View>
+                    )}
+                    {camiBildirimi.haricler.map((h) => (
+                        <View key={h.id} testID={`cami-haric-${h.id}`} className="flex-row items-center mt-3">
+                            <FontAwesome5 name="ban" size={12} color={renkler.metinIkincil} solid />
+                            <Text className="text-sm ml-2 flex-1" style={{ color: renkler.metin }} numberOfLines={2}>
+                                {`${h.ad || metinler.cami.camiVarsayilan} · ${metinler.cami.yer.camiDegil}`}
+                            </Text>
+                            <TouchableOpacity
+                                testID={`cami-haric-geri-${h.id}`}
+                                onPress={() => camiBildirimi.geriAl(h.id)}
+                                accessibilityRole="button"
+                                accessibilityLabel={bicim(metinler.cami.yer.geriAlErisim, { ad: h.ad || metinler.cami.camiVarsayilan })}
+                                className="rounded-xl px-4 ml-3 items-center justify-center"
+                                style={{ minHeight: 44, backgroundColor: renkler.arkaplan, borderWidth: 1, borderColor: renkler.sinir }}
+                            >
+                                <Text className="text-sm font-semibold" style={{ color: renkler.metin }}>
+                                    {metinler.cami.yer.geriAlin}
+                                </Text>
+                            </TouchableOpacity>
+                        </View>
+                    ))}
+                    <TouchableOpacity
+                        testID="camilerim"
+                        onPress={() => navigation.navigate('Camilerim')}
+                        accessibilityRole="button"
+                        accessibilityLabel={ms.camilerimErisimBos}
+                        className="flex-row items-center mt-4 pt-4"
+                        style={{ minHeight: 44, borderTopWidth: 1, borderTopColor: renkler.sinir }}
+                    >
+                        <FontAwesome5 name="map-marked-alt" size={14} color={renkler.birincil} solid />
+                        <Text className="text-sm font-semibold ml-3 flex-1" style={{ color: renkler.metin }}>
+                            {ms.camilerim}
+                        </Text>
+                        <YonluIkon name="chevron-right" size={12} color={renkler.metinIkincil} />
+                    </TouchableOpacity>
+                </View>
 
                 <View className="p-5" style={kart}>
                     <KurulumAdimi
@@ -261,6 +345,7 @@ export const NamazdaSessizIosSayfasi: React.FC = () => {
                         )}
                     </KurulumAdimi>
                 </View>
+
             </ScrollView>
         </View>
     );

@@ -12,6 +12,11 @@
   <string name="widget_klasik_genis_aciklama">Aspect verde clasic: numărătoare inversă și orele de rugăciune de azi</string>
   <string name="widget_ayet_adi">Versetul zilei</string>
   <string name="widget_ayet_aciklama">Un verset și traducerea lui, reînnoite zilnic la Fajr</string>
+  <string name="widget_bilgi_adi">Știați asta?</string>
+  <string name="widget_bilgi_aciklama">Vedeți răspunsul</string>
+  <string name="widget_bilgi_ornek">Ce înseamnă „Allahu akbar”?</string>
+  <string name="widget_ikisi_adi">Verset · Informație</string>
+  <string name="widget_ikisi_aciklama">Versetul zilei · Știați asta?</string>
   <string name="widget_ayar_zemin_palet">Culoarea aplicației (ton deschis)</string>
   <string name="widget_ayar_ayet_icerik">La dimensiunea pătrată, afișați</string>
   <string name="widget_ayar_ayet_icerik_meal">Traducerea</string>

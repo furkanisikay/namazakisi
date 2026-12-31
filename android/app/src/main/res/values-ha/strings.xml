@@ -12,6 +12,11 @@
   <string name="widget_klasik_genis_aciklama">Kallon kore na gargajiya: ƙidaya da lokutan sallar yau</string>
   <string name="widget_ayet_adi">Ayar yau</string>
   <string name="widget_ayet_aciklama">Aya da fassararta, ana sabunta su kowace rana a Asuba</string>
+  <string name="widget_bilgi_adi">Kun san wannan?</string>
+  <string name="widget_bilgi_aciklama">Duba amsar</string>
+  <string name="widget_bilgi_ornek">Me “Allahu akbar” ke nufi?</string>
+  <string name="widget_ikisi_adi">Aya · Ilimi</string>
+  <string name="widget_ikisi_aciklama">Ayar yau · Kun san wannan?</string>
   <string name="widget_ayar_zemin_palet">Launin manhaja (haske)</string>
   <string name="widget_ayar_ayet_icerik">A girman murabbaʼi, nuna</string>
   <string name="widget_ayar_ayet_icerik_meal">Fassara</string>

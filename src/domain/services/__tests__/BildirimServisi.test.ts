@@ -796,7 +796,9 @@ describe('BildirimServisi', () => {
   });
 
   describe('Bildirim kategorisi ayarlari', () => {
-    it('opensAppToForeground true olmali (killed state icin)', async () => {
+    it('iPhone\'da da "Kıldım" uygulamayı açmaz (yanıtı native BildirimKildimAboneligi kuyruğa yazar)', async () => {
+      const { Platform } = require('react-native');
+      jest.replaceProperty(Platform, 'OS', 'ios');
       await servis.baslatBildirimDinleyicisi();
 
       expect(Notifications.setNotificationCategoryAsync).toHaveBeenCalledWith(
@@ -805,11 +807,12 @@ describe('BildirimServisi', () => {
           expect.objectContaining({
             identifier: BILDIRIM_SABITLERI.AKSIYONLAR.KILDIM,
             options: expect.objectContaining({
-              opensAppToForeground: true,
+              opensAppToForeground: false,
             }),
           }),
         ])
       );
+      jest.restoreAllMocks();
     });
   });
 

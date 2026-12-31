@@ -32,12 +32,11 @@ export async function bildirimKategorileriniKaydet(): Promise<void> {
       identifier: BILDIRIM_SABITLERI.AKSIYONLAR.KILDIM,
       buttonTitle: e.kildim,
       options: {
-        // ANDROID: false → "Kıldım" telefonu açmaz. Bu, saate köprülenen
-        // bildirimde özellikle önemli: saatten basınca cepteki telefonda uygulama
-        // öne çıkıyordu. Uygulama kapalıyken yanıt arka plan görevine
-        // (`index.ts > MUHAFIZ_YANIT_GOREVI` → `arkaplanYanitiniIsle`) düşer.
-        // iOS: bildirim yanıtı için arka plan görevi YOKTUR → açık kalır.
-        opensAppToForeground: Platform.OS === 'ios',
+        // false → "Kıldım" uygulamayı açmaz. Android: saate köprülenen bildirimde
+        // saatten basınca cepteki telefonda uygulama öne çıkıyordu; uygulama kapalıyken
+        // yanıt arka plan görevine (`index.ts > MUHAFIZ_YANIT_GOREVI`) düşer. iOS: JS arka
+        // plan görevi yok, yanıtı native `BildirimKildimAboneligi` ortak kuyruğa yazar.
+        opensAppToForeground: false,
       },
     },
   ]);
@@ -45,7 +44,7 @@ export async function bildirimKategorileriniKaydet(): Promise<void> {
   const kildim = {
     identifier: BILDIRIM_SABITLERI.AKSIYONLAR.KILDIM,
     buttonTitle: e.kildim,
-    options: { opensAppToForeground: Platform.OS === 'ios' },
+    options: { opensAppToForeground: false },
   };
 
   // ERTELE YOK (sahip kararı 2026-10-19, eski #289): güncelleme ÖNCESİ planlanmış
@@ -54,6 +53,19 @@ export async function bildirimKategorileriniKaydet(): Promise<void> {
   // planlama turuna kadar düşen eski bildirim de ertele düğmesi göstermez.
   for (const eskiKategori of ESKI_ERTELE_KATEGORILERI) {
     await Notifications.setNotificationCategoryAsync(eskiKategori, [kildim]);
+  }
+
+  // iPhone camiye giriş/çıkış: "Cami değil" uygulamayı açar, yer işaretlenir ve geri alma
+  // satırı görünür (`useBildirimGezinmesi`); iOS'ta JS arka planda güvenilir koşmaz.
+  if (Platform.OS === 'ios') {
+    await Notifications.setNotificationCategoryAsync(BILDIRIM_SABITLERI.KATEGORI.IOS_CAMI, [
+      kildim,
+      {
+        identifier: BILDIRIM_SABITLERI.AKSIYONLAR.CAMI_DEGIL,
+        buttonTitle: metin().cami.yer.camiDegilDugme,
+        options: { opensAppToForeground: true },
+      },
+    ]);
   }
 
   // Gün sonu muhasebesi (issue #290).

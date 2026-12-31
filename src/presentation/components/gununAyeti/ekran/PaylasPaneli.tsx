@@ -17,12 +17,13 @@ import { PanelBasligi, PanelDugmesi } from './PanelParcalari';
 
 const ONIZLEME_G = 104;
 
-/** Paylaşılan düz metin: Arapça, meal ve künye (atıf her zaman metinle gider). */
+/** Paylaşılan düz metin: Arapça (bilgide soru), meal, künye ve varsa ayetin yanındaki bilgi (atıf her zaman metinle gider). */
 export function ayetPaylasimMetni(a: GununAyetiGorunumu): string {
-  const satirlar = [a.ar];
+  const satirlar = [a.soru ?? a.ar];
   if (a.meal) satirlar.push('', a.meal);
   satirlar.push('', a.kisaKunye);
   if (a.mealKaynagi) satirlar.push(a.mealKaynagi);
+  if (a.ek) satirlar.push('', a.ek.cumle, a.ek.kunye);
   return satirlar.join('\n');
 }
 
@@ -37,7 +38,8 @@ interface Props {
 
 export const PaylasPaneli: React.FC<Props> = ({ ayet, ayar, foto, yaziTipleri, onKapat, onBaskaArkaPlan }) => {
   const renkler = useRenkler();
-  const m = useMetin().gununAyeti;
+  const s = useMetin();
+  const m = s.gununAyeti;
   const gorselRef = React.useRef<ViewInstance>(null);
   const [mesgul, setMesgul] = React.useState(false);
   const [logo, setLogo] = React.useState(true);
@@ -86,7 +88,7 @@ export const PaylasPaneli: React.FC<Props> = ({ ayet, ayar, foto, yaziTipleri, o
           <HikayeGorseli {...ortak} genislik={hikayeTamGenisligi()} kimlik="ayet-hikaye-tam" />
         </View>
       </View>
-      <PanelBasligi metin={m.ekran.paylasBaslik} onKapat={onKapat} />
+      <PanelBasligi metin={ayet.soru ? s.seri.kutlama.paylasin : m.ekran.paylasBaslik} onKapat={onKapat} />
       <View style={{ flexDirection: 'row', alignItems: 'center', paddingHorizontal: 18, paddingTop: 4, paddingBottom: 8 }}>
         <TouchableOpacity
           testID="gunun-ayeti-paylas-onizleme"

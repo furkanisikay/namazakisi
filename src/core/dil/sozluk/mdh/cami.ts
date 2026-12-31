@@ -247,6 +247,7 @@ export const cami: Sozluk['cami'] = {
     modKapali: 'Kailangan a naka-on su Mode a sambayang para mapasang su telepono sa masjid.',
     acin: 'I-on',
     camidesiniz: 'Lu kanu sa masjid · {ad}',
+    camidesinizKisa: 'Lu kanu sa masjid',
     camideDegilim: 'Da ako sa masjid',
     camideMisiniz: 'Lu kanu ba sa masjid? · {ad}',
     hayirErisim: 'Di, da ako sa masjid',
@@ -343,5 +344,14 @@ export const cami: Sozluk['cami'] = {
     hemenCalistir: 'Pamili su Run Immediately sa automation. Amayka i-tap nu su notification nu waktu nu sambayang, mailisan su iPhone nu sa Focus a Sambayang.',
     kisayollariAcin: 'Bukatan su Shortcuts',
     kisayollarAcilamadi: 'Di nabukatan su Shortcuts. Maaden a nakwa su app; ma-install nu sya ebpun sa App Store.',
+  },
+  /** iPhone camiden çıkış sorusu (Android `camigeofence_kildiniz_mi` ile aynı söz). */
+  kildinizMi: {
+    sabah: 'Midsambayang kanu ba sa Subuh?',
+    ogle: 'Midsambayang kanu ba sa Dhuhur?',
+    ikindi: 'Midsambayang kanu ba sa Asr?',
+    aksam: 'Midsambayang kanu ba sa Maghrib?',
+    yatsi: 'Midsambayang kanu ba sa Isha?',
+    cuma: "Midsambayang kanu ba sa Jum'at?",
   },
 };

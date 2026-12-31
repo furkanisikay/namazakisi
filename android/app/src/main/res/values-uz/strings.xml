@@ -13,6 +13,11 @@
   <string name="widget_klasik_genis_aciklama">Klassik yashil koʻrinish: teskari sanoq va bugungi namoz vaqtlari</string>
   <string name="widget_ayet_adi">Kun oyati</string>
   <string name="widget_ayet_aciklama">Har kuni bomdodda yangilanadigan oyat va uning tarjimasi</string>
+  <string name="widget_bilgi_adi">Buni bilarmidingiz?</string>
+  <string name="widget_bilgi_aciklama">Javobini koʻrish</string>
+  <string name="widget_bilgi_ornek">“Allahu akbar” nima degani?</string>
+  <string name="widget_ikisi_adi">Oyat · Bilim</string>
+  <string name="widget_ikisi_aciklama">Kun oyati · Buni bilarmidingiz?</string>
   <string name="widget_ayar_zemin_palet">Ilova rangi (och tus)</string>
   <string name="widget_ayar_ayet_icerik">Kvadrat oʻlchamda koʻrsatish</string>
   <string name="widget_ayar_ayet_icerik_meal">Tarjima</string>

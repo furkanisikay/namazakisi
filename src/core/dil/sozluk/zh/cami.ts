@@ -239,6 +239,7 @@ export const cami: Sozluk['cami'] = {
     modKapali: '要在清真寺让手机静音，必须开启礼拜模式。',
     acin: '开启',
     camidesiniz: '您在清真寺 · {ad}',
+    camidesinizKisa: '您在清真寺',
     camideDegilim: '我不在清真寺',
     camideMisiniz: '您在清真寺吗？ · {ad}',
     hayirErisim: '否，我不在清真寺',
@@ -333,5 +334,14 @@ export const cami: Sozluk['cami'] = {
     hemenCalistir: '在自动化中选择“立即运行”。点按礼拜时间通知时，iPhone 会切换到“礼拜”专注模式。',
     kisayollariAcin: '打开快捷指令',
     kisayollarAcilamadi: '无法打开快捷指令。该应用可能已被删除；可以从 App Store 安装。',
+  },
+  /** iPhone camiden çıkış sorusu (Android `camigeofence_kildiniz_mi` ile aynı söz). */
+  kildinizMi: {
+    sabah: '您礼了晨礼吗？',
+    ogle: '您礼了晌礼吗？',
+    ikindi: '您礼了晡礼吗？',
+    aksam: '您礼了昏礼吗？',
+    yatsi: '您礼了宵礼吗？',
+    cuma: '您礼了主麻吗？',
   },
 };

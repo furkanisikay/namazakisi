@@ -4,7 +4,7 @@
  * izinli banda (`izinliBantlar`: kilit ekranında ayardaki saat alanına göre) oturur; sığmazsa
  * yazı boyu `KUCULTME_ADIMLARI` ile küçültülüp satırlar YENİDEN kırılır,
  * en küçükte de sığmazsa Arapça düşer ve küçültme baştan denenir; yine sığmazsa son blok en geniş
- * bandın üstüne yaslanır. Ölçüm görünmeyen bir kopyada yapılır (görünen yazı denemeler sırasında
+ * bandın üstüne yaslanır. "İkisi"nde bilgi önce ayetle denenir, sığmazsa düşer. Ölçüm görünmeyen bir kopyada yapılır (görünen yazı denemeler sırasında
  * yanıp sönmez). Ayar sayfasındaki küçük önizlemeler ve düzenleyicinin tuvali aynı bileşendir.
  */
 import * as React from 'react';
@@ -50,10 +50,11 @@ export interface DuvarYerlesimi {
 interface Aday {
   carpan: number;
   arapca: boolean;
+  ek?: boolean;
   merkez: number;
   bantlar: readonly (readonly [number, number])[];
 }
-const adayAdi = (a: Aday, durum: boolean) => `${a.carpan}|${a.arapca ? 1 : 0}|${durum ? 1 : 0}`;
+const adayAdi = (a: Aday, durum: boolean) => `${a.carpan}|${a.arapca ? 1 : 0}|${durum ? 1 : 0}|${a.ek ? 1 : 0}`;
 /** Ayrı durum yazısının ölçü anahtarı. */
 const DURUM = 'durum';
 const AN_RENKLERI = duvarRenkleri({ ...VARSAYILAN_DUVAR_AYARI, zemin: 'yatsi' });
@@ -98,18 +99,20 @@ export const DuvarOnizleme: React.FC<DuvarOnizlemeProps> = ({
   const saatAlani = etkinSaatAlani(an ? { ...ayar, saatAlani: anSaatAlani(platform, ekran, ayar.saatAlani, telefonSaatiUstte()) } : ayar, ekran, platform);
 
   // Native sırası (`yerlesimAsamalari`).
-  const adaylar: Aday[] = yerlesimAsamalari({
-    arapca: ayar.arapca,
+  const ayetAdaylari: Aday[] = yerlesimAsamalari({
+    arapca: ayar.arapca && !!ayet.ar,
     mealVar: !!ayet.meal,
     merkez,
     bantlar,
     adimlar: KUCULTME_ADIMLARI,
     darBantlar: an && !ayetTasindi && g > 0 && y > 0 ? konuUstuBantlar(bantlar, konuUstu(g, y)) : [],
   }).flatMap((a) => a.adimlar.map((carpan) => ({ carpan, arapca: a.arapca, merkez: a.merkez, bantlar: a.bantlar })));
+  // Bilgi, meal okunur kaldıkça denenir: ×0,7 (17 birim); Arapçalı meal zaten küçüktür, ×0,94 (native ile aynı).
+  const adaylar = !an && ayet.ek ? [...ayetAdaylari.slice(0, ayetAdaylari[0].arapca ? 2 : 6).map((a) => ({ ...a, ek: true })), ...ayetAdaylari] : ayetAdaylari;
 
   // Blok yüksekliği yalnız yazının kırılışına bağlıdır (merkez/ekran/yükseklik DEĞİL): ölçüler bu
   // anahtarla saklanır, yerleşim her çizimde ölçülerden hesaplanır (sürüklemede yeniden ölçüm yok).
-  const metinAnahtari = [g, ayar.yazi.olcek, ayar.yazi.tip, etkin.sus.tur, ayet.ar, ayet.meal, ayet.kisaKunye, durumMetni, yaziTipleri.arapca, yaziTipleri.klasik, yaziTipleri.zarif].join('|');
+  const metinAnahtari = [g, ayar.yazi.olcek, ayar.yazi.tip, etkin.sus.tur, ayet.ar, ayet.meal, ayet.kisaKunye, ayet.ek?.cumle, durumMetni, yaziTipleri.arapca, yaziTipleri.klasik, yaziTipleri.zarif].join('|');
   const [olcumler, setOlcumler] = React.useState<{ anahtar: string; h: Record<string, number> }>({ anahtar: metinAnahtari, h: {} });
   const olculen = olcumler.anahtar === metinAnahtari ? olcumler.h : {};
 
@@ -193,6 +196,7 @@ export const DuvarOnizleme: React.FC<DuvarOnizlemeProps> = ({
               {...yaziOrtak}
               carpan={olculecek.carpan}
               arapca={olculecek.arapca}
+              ek={olculecek.ek}
               durum={olculenBlokta ? durumMetni : null}
               onLayout={olc(olculecekAd, metinAnahtari)}
               testID="duvar-yazi-olcum"
@@ -202,7 +206,7 @@ export const DuvarOnizleme: React.FC<DuvarOnizlemeProps> = ({
       ) : null}
       {gorunen ? (
         <View pointerEvents="none" style={{ position: 'absolute', left: pay * g, top: gorunen.ust * y }}>
-          <DuvarYazisi {...yaziOrtak} carpan={gorunen.aday.carpan} arapca={gorunen.aday.arapca} durum={gorunen.blokta ? durumMetni : null} />
+          <DuvarYazisi {...yaziOrtak} carpan={gorunen.aday.carpan} arapca={gorunen.aday.arapca} ek={gorunen.aday.ek} durum={gorunen.blokta ? durumMetni : null} />
         </View>
       ) : null}
       {gorunen?.durum && durumMetni ? (

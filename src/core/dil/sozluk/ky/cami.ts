@@ -244,6 +244,7 @@ export const cami: Sozluk['cami'] = {
     modKapali: 'Мечитте телефонду үнсүз кылуу үчүн Намаз режими күйүк болушу керек.',
     acin: 'Күйгүзүү',
     camidesiniz: 'Сиз мечиттесиз · {ad}',
+    camidesinizKisa: 'Сиз мечиттесиз',
     camideDegilim: 'Мен мечитте эмесмин',
     camideMisiniz: 'Мечиттесизби? · {ad}',
     hayirErisim: 'Жок, мен мечитте эмесмин',
@@ -340,5 +341,14 @@ export const cami: Sozluk['cami'] = {
     hemenCalistir: 'Автоматташтырууда «Дароо иштетүү» дегенди тандаңыз. Намаз убактысынын билдирмесин басканыңызда iPhone «Намаз» фокусуна өтөт.',
     kisayollariAcin: 'Командаларды ачуу',
     kisayollarAcilamadi: 'Командалар ачылган жок. Колдонмо өчүрүлгөн болушу мүмкүн; аны App Store аркылуу орното аласыз.',
+  },
+  /** iPhone camiden çıkış sorusu (Android `camigeofence_kildiniz_mi` ile aynı söz). */
+  kildinizMi: {
+    sabah: 'Багымдат намазын окудуңузбу?',
+    ogle: 'Бешим намазын окудуңузбу?',
+    ikindi: 'Аср намазын окудуңузбу?',
+    aksam: 'Шам намазын окудуңузбу?',
+    yatsi: 'Куптан намазын окудуңузбу?',
+    cuma: 'Жума намазын окудуңузбу?',
   },
 };
