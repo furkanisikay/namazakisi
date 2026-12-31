@@ -41,7 +41,7 @@ Telefon cepte ya da saat bilekte: her rekâtta sayı kadar titreşim, namaz biti
 Son başlayan sayar, öbürü sessizce bırakır ve "Kıldım" yazmaz. Yalnız **anlık** ileti kullanılır (Android `MessageClient` `/namazakisi/rekat/basladi|bitti`, Apple `sendMessage`): kuyruklu teslim bayat gelip sonraki sayımı durdururdu.
 
 ## Android
-- Uygulamanın TEK ön plan servisi (`health` türü + `HIGH_SAMPLING_RATE_SENSORS`). Kilitliyken kesintisiz ölçümün başka izinli yolu yok. Play Console'da ön plan servisi beyanı ve kısa ekran videosu ister; beyan verilmeden production'a çıkmaz.
+- Uygulamanın TEK ön plan servisi (`health` türü + `HIGH_SAMPLING_RATE_SENSORS`). Kilitliyken kesintisiz ölçümün başka izinli yolu yok. Play, ön plan servisi beyanı verilmeden bu izni taşıyan paketi API'den İÇ TESTE bile almaz (403 `You must let us know whether your app uses any Foreground Service permissions`; telefon ve saat paketi aynı) → beyan verilmeden master'a birleşirse bütün sürümlerin Play yüklemesi durur. Beyanın API'si yoktur: AAB konsolda bir kez elle yüklenir, form Uygulama içeriği'nde doldurulur. Videosu `docs/app-store/play-beyan/rekat-sayma.mp4`.
 - Başlatma: sayfa, hızlı ayar kutusu (`RekatKutusuServisi`), alışkanlık penceresi. Bildirimde yalnız "Durdur" ve soruda "Kıldım".
 - Wear OS: "Rekât say" gün ekranında, süren vaktin hemen altındadır (onaylı ana ekran ve kıble düğmesi değişmez); dokununca ana ekrana döner, sayım ve soru orada ayrı katmandır. Kendiliğinden bekleyen izleme ekranı kaplamaz.
 
