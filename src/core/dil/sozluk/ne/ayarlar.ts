@@ -38,7 +38,7 @@ export const ayarlar: Sozluk['ayarlar'] = {
     'sayfa-televizyon': { baslik: 'टिभी थप्नुहोस्', kelimeler: 'टिभी, tv, टेलिभिजन, android tv, google tv, जोड्ने, qr, qr कोड, ठूलो स्क्रिन' },
     'sayfa-yedekleme': { baslik: 'ब्याकअप र सिंक', kelimeler: 'ब्याकअप, निर्यात, आयात, जगेडा, सिंक' },
     'sayfa-yardim': { baslik: 'सहायता', kelimeler: 'सहायता, सेटअप, विजार्ड, सेटअप फेरि सुरु' },
-    'sayfa-tani': { baslik: 'समस्या रिपोर्ट गर्नुहोस्', kelimeler: 'निदान, समस्या रिपोर्ट, प्रतिक्रिया, त्रुटि, बग' },
+    'sayfa-tani': { baslik: 'हामीलाई लेख्नुहोस्', kelimeler: 'मेरो एउटा अनुरोध छ, निदान, समस्या रिपोर्ट, प्रतिक्रिया, त्रुटि, बग' },
     'sayfa-nelerYeni': { baslik: 'नयाँ के छ', kelimeler: 'नयाँ सुविधा, अपडेट, नयाँ के छ' },
     'sayfa-hakkinda': { baslik: 'बारेमा', kelimeler: 'बारेमा, संस्करण, सम्पर्क' },
     konumModu: { baslik: 'लोकेसन मोड', kelimeler: 'स्वचालित, म्यानुअल, लोकेसन मोड, gps' },

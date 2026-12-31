@@ -38,7 +38,7 @@ export const ayarlar: Sozluk['ayarlar'] = {
     'sayfa-televizyon': { baslik: 'Bobakisa TV', kelimeler: 'tv, televizyo, android tv, google tv, kokangisa, qr, code qr, ekran monene' },
     'sayfa-yedekleme': { baslik: 'Sauvegarde mpe boyokani', kelimeler: 'sauvegarde, kobimisa, kozwa, kobomba, boyokani, backup' },
     'sayfa-yardim': { baslik: 'Lisungi', kelimeler: 'lisungi, kobongisa, wizard, kobanda lisusu' },
-    'sayfa-tani': { baslik: 'Boyebisa likambo', kelimeler: 'bosekeli, boyebisa likambo, likanisi, libunga, bug' },
+    'sayfa-tani': { baslik: 'Bokomela biso', kelimeler: 'Nazali na bosenga, bosekeli, boyebisa likambo, likanisi, libunga, bug' },
     'sayfa-nelerYeni': { baslik: 'Nini ya sika', kelimeler: 'elɔkɔ ya sika, mbongwana, nini ya sika' },
     'sayfa-hakkinda': { baslik: 'Mpɔ na aplikasiɔ', kelimeler: 'mpɔ na, version, kokutana' },
     konumModu: { baslik: 'Ndɛngɛ ya esika', kelimeler: 'yango mɔkɔ, na loboko, ndɛngɛ ya esika, gps' },

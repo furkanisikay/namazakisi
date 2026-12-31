@@ -58,9 +58,11 @@ class LoggerClass {
           const allLogs: LogEntry[] = JSON.parse(logsStr);
           // Eski loglari temizle
           const now = Date.now();
+          // Diskten okunurken bellege dusen kayitlar (erken acilis hatalari) korunur.
+          const erken = this.logs;
           this.logs = allLogs.filter(
             (log) => now - log.timestamp < MAX_LOG_AGE_MS
-          );
+          ).concat(erken);
 
           // Fazla loglari temizle
           if (this.logs.length > MAX_LOGS) {
@@ -69,7 +71,7 @@ class LoggerClass {
 
           // Yalnız budama bir şey sildiyse yaz (denetim D-07): her açılışta 500 kaydı
           // yeniden yazmak açılış zincirini ve tek iş parçacıklı AsyncStorage kuyruğunu bekletiyordu.
-          if (this.logs.length !== allLogs.length) {
+          if (this.logs.length !== allLogs.length + erken.length) {
             await this.saveLogs();
           }
         }
@@ -129,15 +131,16 @@ class LoggerClass {
         break;
     }
 
-    // Debug modu kapaliysa storage'a kaydetme
-    if (!this.enabled) return;
+    // Debug modu kapaliysa yalniz HATALAR kalir: "Bize yazin" kaydi bos gitmesin.
+    if (!this.enabled && level !== LogLevel.ERROR) return;
 
     const entry: LogEntry = {
       timestamp: Date.now(),
       level,
       tag,
       message,
-      data,
+      // Error'in alanlari sayilabilir degil; JSON'a `{}` dokulmesin.
+      data: data instanceof Error ? { name: data.name, message: data.message, stack: data.stack?.slice(0, 2000) } : data,
     };
 
     this.logs.push(entry);
@@ -158,7 +161,9 @@ class LoggerClass {
     if (this.saveTimer) clearTimeout(this.saveTimer);
     this.saveTimer = setTimeout(() => {
       this.saveTimer = null;
-      this.saveLogs(); // ic metod, kendi try-catch'i var
+      // Arka plan baglaminda initialize() cagrilmaz: once diski oku ki eski kayitlar ezilmesin.
+      if (this.initialized) this.saveLogs(); // ic metod, kendi try-catch'i var
+      else this.initialize().then(() => this.saveLogs());
     }, SAVE_DEBOUNCE_MS);
   }
 
@@ -223,9 +228,11 @@ class LoggerClass {
    *   cikacak metin icin maskeleyici verilir (`TaniRaporuServisi.maskeliLogMetni`): alan adina
    *   gore maskeleme ancak veri uzerinde guvenilirdir, metin deseni JSON bicimini kacirir.
    *   Donusturucu ya da JSON dokumu firlatirsa veri HAM yazilmaz, yer tutucu yazilir.
+   * @param yalnizHata yalniz ERROR kayitlari (bilgi satirlari kilinan vakti yazar)
    */
-  exportLogs(veriDonustur?: (veri: unknown) => unknown): string {
-    if (this.logs.length === 0) {
+  exportLogs(veriDonustur?: (veri: unknown) => unknown, yalnizHata = false): string {
+    const kayitlar = yalnizHata ? this.logs.filter((log) => log.level === LogLevel.ERROR) : this.logs;
+    if (kayitlar.length === 0) {
       return 'Log bulunamadi';
     }
 
@@ -237,7 +244,7 @@ class LoggerClass {
       }
     };
 
-    const lines = this.logs.map((log) => {
+    const lines = kayitlar.map((log) => {
       const date = new Date(log.timestamp).toISOString();
       const dataStr = log.data ? `\nData: ${veriMetni(log.data)}` : '';
       return `[${date}] [${log.level}] [${log.tag}] ${log.message}${dataStr}`;

@@ -18,6 +18,7 @@
  *   ile işaretler; bu yol iOS ve elle açılan bağlantı içindir.
  */
 import type { LinkingOptions, NavigatorScreenParams, PathConfig } from '@react-navigation/native';
+import type { SorunKonusu } from '../core/tani/mektup';
 import type { NamazId } from '../core/rehber/namazlar';
 import type { KazaStackParamList } from './kazaEkranlari';
 
@@ -47,6 +48,8 @@ type AyarlarDerinParamList = {
     NamazRehberi: { namaz?: NamazId } | undefined;
     /** Bağlantısı yok; koçun "Takvimime göre ayarlayın" düğmesi açar. */
     TakvimCakismaAyarlari: undefined;
+    /** Bağlantısı yok; kapanma kartı ve açılmayan ekran açar (`SorunKarti`). */
+    TaniGeriBildirim: { konu?: SorunKonusu } | undefined;
 };
 
 /** Derin bağlantının ihtiyaç duyduğu kök yığın şekli (`RootStackParamList` ile uyumlu). */

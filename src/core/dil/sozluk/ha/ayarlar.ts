@@ -38,7 +38,7 @@ export const ayarlar: Sozluk['ayarlar'] = {
     'sayfa-televizyon': { baslik: 'Ƙara talabijin', kelimeler: 'talabijin, tv, android tv, google tv, haɗa, qr, lambar qr, babban allo' },
     'sayfa-yedekleme': { baslik: 'Ajiyar madadi da daidaitawa', kelimeler: 'ajiyar madadi, fitarwa, shigowa, madadi, daidaitawa' },
     'sayfa-yardim': { baslik: 'Taimako', kelimeler: 'taimako, saiti, jagora, sake saitawa' },
-    'sayfa-tani': { baslik: 'Ba da rahoton matsala', kelimeler: 'bincike, rahoton matsala, raʼayi, kuskure, matsala' },
+    'sayfa-tani': { baslik: 'Ku rubuto mana', kelimeler: 'Ina da buƙata, bincike, rahoton matsala, raʼayi, kuskure, matsala' },
     'sayfa-nelerYeni': { baslik: 'Sabbin abubuwa', kelimeler: 'sabon fasali, sabuntawa, sabbin abubuwa' },
     'sayfa-hakkinda': { baslik: 'Game da manhaja', kelimeler: 'game da, siga, tuntuɓa' },
     konumModu: { baslik: 'Yanayin wuri', kelimeler: 'kai tsaye, da hannu, yanayin wuri, gps' },

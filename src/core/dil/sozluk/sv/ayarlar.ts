@@ -38,7 +38,7 @@ export const ayarlar: Sozluk['ayarlar'] = {
     'sayfa-televizyon': { baslik: 'Lägg till en tv', kelimeler: 'tv, television, android tv, google tv, parkoppla, qr, qr-kod, stor skärm' },
     'sayfa-yedekleme': { baslik: 'Säkerhetskopia och synk', kelimeler: 'säkerhetskopia, exportera, importera, säkerhetskopiera, synk' },
     'sayfa-yardim': { baslik: 'Hjälp', kelimeler: 'hjälp, konfiguration, guide, starta om konfigurationen' },
-    'sayfa-tani': { baslik: 'Rapportera ett problem', kelimeler: 'diagnostik, rapportera ett problem, feedback, fel, bugg' },
+    'sayfa-tani': { baslik: 'Skriv till oss', kelimeler: 'Jag har ett önskemål, diagnostik, rapportera ett problem, feedback, fel, bugg' },
     'sayfa-nelerYeni': { baslik: 'Nyheter', kelimeler: 'ny funktion, uppdatering, nyheter' },
     'sayfa-hakkinda': { baslik: 'Om appen', kelimeler: 'om, version, kontakt' },
     konumModu: { baslik: 'Platsläge', kelimeler: 'automatisk, manuell, platsläge, gps' },

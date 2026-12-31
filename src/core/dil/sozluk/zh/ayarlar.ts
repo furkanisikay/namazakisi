@@ -39,7 +39,7 @@ export const ayarlar: Sozluk['ayarlar'] = {
     'sayfa-televizyon': { baslik: '添加电视', kelimeler: '电视,android tv,google tv,配对,qr,二维码,大屏幕' },
     'sayfa-yedekleme': { baslik: '备份与同步', kelimeler: '备份,导出,导入,同步' },
     'sayfa-yardim': { baslik: '帮助', kelimeler: '帮助,设置向导,向导,重新设置' },
-    'sayfa-tani': { baslik: '报告问题', kelimeler: '诊断,报告问题,反馈,错误,故障' },
+    'sayfa-tani': { baslik: '写信给我们', kelimeler: '我有建议, 诊断,报告问题,反馈,错误,故障' },
     'sayfa-nelerYeni': { baslik: '新功能', kelimeler: '新功能,更新,有什么新内容' },
     'sayfa-hakkinda': { baslik: '关于', kelimeler: '关于,版本,联系' },
     konumModu: { baslik: '位置模式', kelimeler: '自动,手动,位置模式,gps' },

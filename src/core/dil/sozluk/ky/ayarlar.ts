@@ -38,7 +38,7 @@ export const ayarlar: Sozluk['ayarlar'] = {
     'sayfa-televizyon': { baslik: 'Сыналгы кошуу', kelimeler: 'сыналгы, телевизор, tv, android tv, google tv, жупташтыруу, qr, qr код, чоң экран' },
     'sayfa-yedekleme': { baslik: 'Камдык көчүрмө жана шайкештирүү', kelimeler: 'камдык көчүрмө, экспорт, импорт, сактоо, шайкештирүү' },
     'sayfa-yardim': { baslik: 'Жардам', kelimeler: 'жардам, орнотуу, устат, орнотууну кайра баштоо' },
-    'sayfa-tani': { baslik: 'Көйгөй тууралуу кабарлоо', kelimeler: 'диагностика, көйгөй тууралуу кабарлоо, пикир, ката, мүчүлүштүк' },
+    'sayfa-tani': { baslik: 'Бизге жазыңыз', kelimeler: 'Каалоом бар, диагностика, көйгөй тууралуу кабарлоо, пикир, ката, мүчүлүштүк' },
     'sayfa-nelerYeni': { baslik: 'Эмне жаңы', kelimeler: 'жаңы мүмкүнчүлүк, жаңыртуу, эмне жаңы' },
     'sayfa-hakkinda': { baslik: 'Колдонмо жөнүндө', kelimeler: 'жөнүндө, версия, байланыш' },
     konumModu: { baslik: 'Жайгашкан жер режими', kelimeler: 'автоматтык, кол менен, жайгашкан жер режими, gps' },

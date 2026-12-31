@@ -60,7 +60,7 @@ export const gecAnahtari = (namazAdi: string): string => `${namazAdi}#gec`;
 // Uygulama meta verileri
 export const UYGULAMA = {
   ADI: 'Namaz Akışı', // dil-haric: marka adı (her dilde aynı)
-  VERSIYON: '0.100.0',
+  VERSIYON: '0.101.0',
   /** Etkin dilde (getter). */
   get ACIKLAMA(): string {
     return metin().genel.hakkinda.uygulamaAciklamasi;
@@ -385,6 +385,8 @@ export const DEPOLAMA_ANAHTARLARI = {
   SERI_ONARILDI: '@namaz_akisi/seri_onarildi',
   // Tanı/sorun bildir sistemi
   TANI_HATIRLATMA_ACIK: '@namaz_akisi/tani_hatirlatma_acik',
+  /** Yakalanan kapanmalar ve sorulmuş olanlar. Cihaza özgü → YEDEĞE GİRMEZ. */
+  COKME_DEFTERI: '@namaz_akisi/cokme_defteri',
   /** Son dışa aktarma zamanı (ISO). Cihaza özgü eylem geçmişi — YEDEĞE GİRMEZ. */
   SON_DISA_AKTARMA: '@namaz_akisi/son_disa_aktarma',
   /**
