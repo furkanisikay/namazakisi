@@ -72,6 +72,7 @@
     <string name="namaz_modu_ac_aciklama">Реҷаи намозро дар телефонатон фаъол кунед</string>
     <string name="namaz_modu_kapatin">Реҷаи намозро хомӯш кунед</string>
     <string name="namaz_modu_acin">Реҷаи намозро фаъол кунед</string>
+    <string name="birlikte_kilalim">Якҷоя мехонем</string>
     <string name="namaz_modu_acik_bitis">Фаъол, анҷом %1$s</string>
     <!-- Kıble (ui/KibleEkrani). kible_sensor_yok kare hattı sözleşmesidir ("sensörü bulunmuyor"): Türkçesi değişmez. -->
     <string name="kible_olculuyor">Самт муайян мешавад…</string>

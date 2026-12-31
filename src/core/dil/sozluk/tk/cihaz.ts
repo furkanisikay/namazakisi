@@ -193,6 +193,12 @@ export const cihaz: Sozluk['cihaz'] = {
     vazgecin: 'Ýatyryň',
     tamam: '{ad} goşuldy. Telewizor indi {konum} üçin namaz wagtlaryny görkezýär.',
     tvVarsayilan: 'Telewizor',
+    birlikte: {
+      baslat: 'Bile okalyň',
+      soru: '{vakit} namazyny okadyňyzmy?',
+      soruAlt: 'Ony bir basyş bilen belläp bilersiňiz.',
+      namaz: { imsak: 'Ertir', ogle: 'Öýle', ikindi: 'Ikindi', aksam: 'Agşam', yatsi: 'Ýassy' },
+    },
     kumandaylaEkleyin: 'Pult bilen telewizorda “Goşmak” düwmesine basyň…',
     gonderiliyor: 'Telewizora iberilýär…',
     hazir: 'Taýýar. Telewizor ekranyndaky QR kody skanirläň.',

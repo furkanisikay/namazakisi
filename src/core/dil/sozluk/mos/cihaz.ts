@@ -193,6 +193,12 @@ export const cihaz: Sozluk['cihaz'] = {
     vazgecin: 'Bas-y',
     tamam: 'B paasa {ad}. TV wã wilgda {konum} pʋʋsg wakatã masã.',
     tvVarsayilan: 'TV',
+    birlikte: {
+      baslat: 'D pʋʋs ne taaba',
+      soru: 'Y pʋʋsa {vakit}?',
+      soruAlt: 'Y tõe n gʋls-a ne digr a ye.',
+      namaz: { imsak: 'Fagir', ogle: 'Zafar', ikindi: 'Laansar', aksam: 'Magrib', yatsi: 'Sãanfo' },
+    },
     kumandaylaEkleyin: 'Dig-y “Paas-y” TV wã zugu ne telekomandã…',
     gonderiliyor: 'D tʋmda TV wã zugu…',
     hazir: 'A seglame. Karem-y QR kood ning sẽn be TV ekraanẽ wã.',

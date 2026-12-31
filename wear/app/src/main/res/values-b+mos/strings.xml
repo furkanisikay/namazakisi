@@ -72,6 +72,7 @@
     <string name="namaz_modu_ac_aciklama">Pak-y Pʋʋsg mood y telefõnã zugu</string>
     <string name="namaz_modu_kapatin">Pag-y Pʋʋsg mood</string>
     <string name="namaz_modu_acin">Pak-y Pʋʋsg mood</string>
+    <string name="birlikte_kilalim">D pʋʋs ne taaba</string>
     <string name="namaz_modu_acik_bitis">Pakame, a saada %1$s</string>
     <!-- Kıble (ui/KibleEkrani). kible_sensor_yok kare hattı sözleşmesidir ("sensörü bulunmuyor"): Türkçesi değişmez. -->
     <string name="kible_olculuyor">D baoda wɛɛngã…</string>

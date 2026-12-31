@@ -193,6 +193,12 @@ export const cihaz: Sozluk['cihaz'] = {
     vazgecin: 'Ka noqo',
     tamam: '{ad} waa lagu daray. Telefishanku hadda wuxuu muujinayaa waqtiyada salaadda {konum}.',
     tvVarsayilan: 'Telefishan',
+    birlikte: {
+      baslat: 'Aan wada tukanno',
+      soru: 'Ma tukatay {vakit}?',
+      soruAlt: 'Waxaad ku calaamadeyn kartaa hal taabasho.',
+      namaz: { imsak: 'Subax', ogle: 'Duhur', ikindi: 'Casar', aksam: 'Maghrib', yatsi: 'Cishe' },
+    },
     kumandaylaEkleyin: 'Ku riix “Ku dar” telefishanka kontaroolka…',
     gonderiliyor: 'Telefishanka ayaa loo dirayaa…',
     hazir: 'Diyaar. Akhri koodhka QR ee shaashadda telefishanka.',

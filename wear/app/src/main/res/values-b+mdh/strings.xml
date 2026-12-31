@@ -73,6 +73,7 @@
     <string name="namaz_modu_ac_aciklama">I-on su Mode a sambayang sa telepono nu</string>
     <string name="namaz_modu_kapatin">I-off su Mode a sambayang</string>
     <string name="namaz_modu_acin">I-on su Mode a sambayang</string>
+    <string name="birlikte_kilalim">Sambayang tanu a magisa</string>
     <string name="namaz_modu_acik_bitis">Naka-on, malipus %1$s</string>
     <!-- Kıble (ui/KibleEkrani). kible_sensor_yok kare hattı sözleşmesidir ("sensörü bulunmuyor"): Türkçesi değişmez. -->
     <string name="kible_olculuyor">Pedtuntayen su tampal…</string>

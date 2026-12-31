@@ -72,6 +72,7 @@
     <string name="namaz_modu_ac_aciklama">በስልክዎ ላይ የሶላት ሁነታን አብራ</string>
     <string name="namaz_modu_kapatin">የሶላት ሁነታን አጥፋ</string>
     <string name="namaz_modu_acin">የሶላት ሁነታን አብራ</string>
+    <string name="birlikte_kilalim">አብረን እንስገድ</string>
     <string name="namaz_modu_acik_bitis">በርቷል፣ በ%1$s ያበቃል</string>
     <!-- Kıble (ui/KibleEkrani). kible_sensor_yok kare hattı sözleşmesidir ("sensörü bulunmuyor"): Türkçesi değişmez. -->
     <string name="kible_olculuyor">አቅጣጫውን በማግኘት ላይ…</string>

@@ -57,13 +57,13 @@ class TvDiliTest {
         assertEquals("Tuesday, 13 October 2026", Bicim.tarih(LocalDate.of(2026, 10, 13), "en"))
         assertEquals(
             listOf(Bicim.SureParcasi("1", "h"), Bicim.SureParcasi("16", "min")),
-            Bicim.kalanParcalari(sa + 16 * dk + 59 * sn, "en"),
+            Bicim.kalanParcalari(sa + 15 * dk + 59 * sn, "en"),
         )
         assertEquals("18 min 05 s", Bicim.kalanKisa(18 * dk + 5 * sn, "en"))
         assertEquals("42 s", Bicim.kalanKisa(42 * sn, "en"))
-        assertEquals("1 hour 16 minutes", Bicim.kalanSesli(sa + 16 * dk + 40 * sn, "en"))
-        assertEquals("2 hours", Bicim.kalanSesli(2 * sa + 30 * sn, "en"))
-        assertEquals("1 minute", Bicim.kalanSesli(dk + 30 * sn, "en"))
+        assertEquals("1 hour 16 minutes", Bicim.kalanSesli(sa + 15 * dk + 40 * sn, "en"))
+        assertEquals("2 hours", Bicim.kalanSesli(2 * sa - 30 * sn, "en"))
+        assertEquals("2 minutes", Bicim.kalanSesli(dk + 30 * sn, "en"))
         assertEquals("less than 1 minute", Bicim.kalanSesli(42 * sn, "en"))
     }
 

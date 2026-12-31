@@ -73,6 +73,7 @@
     <string name="namaz_modu_ac_aciklama">تېلېفونىڭىزدا ناماز ھالىتىنى ئېچىڭ</string>
     <string name="namaz_modu_kapatin">ناماز ھالىتىنى تاقاڭ</string>
     <string name="namaz_modu_acin">ناماز ھالىتىنى ئېچىڭ</string>
+    <string name="birlikte_kilalim">بىرگە ئوقۇيلى</string>
     <string name="namaz_modu_acik_bitis">ئوچۇق، ئاخىرلىشىشى %1$s</string>
     <!-- Kıble (ui/KibleEkrani). kible_sensor_yok kare hattı sözleşmesidir ("sensörü bulunmuyor"): Türkçesi değişmez. -->
     <string name="kible_olculuyor">يۆنىلىش ھېسابلىنىۋاتىدۇ…</string>

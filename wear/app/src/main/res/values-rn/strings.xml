@@ -72,6 +72,7 @@
     <string name="namaz_modu_ac_aciklama">Mufungure Uburyo bw’isengesho kuri terefone yanyu</string>
     <string name="namaz_modu_kapatin">Muzimye Uburyo bw’isengesho</string>
     <string name="namaz_modu_acin">Mufungure Uburyo bw’isengesho</string>
+    <string name="birlikte_kilalim">Dusengere hamwe</string>
     <string name="namaz_modu_acik_bitis">Burakora, burangira %1$s</string>
     <!-- Kıble (ui/KibleEkrani). kible_sensor_yok kare hattı sözleşmesidir ("sensörü bulunmuyor"): Türkçesi değişmez. -->
     <string name="kible_olculuyor">Ubutumbero buriko buraronderwa…</string>

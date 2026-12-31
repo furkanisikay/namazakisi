@@ -4,6 +4,7 @@ import org.json.JSONObject
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.time.LocalDate
@@ -109,5 +110,15 @@ class VakitHesabiTest {
         assertEquals("İstanbul", istanbul.ad)
         assertEquals(null, IlListesi.bul(iller, null))
         assertEquals(null, IlListesi.bul(iller, "99"))
+    }
+
+    /** Kutup gecesi ve gece yarısı güneşinde istisna yerine "oluşmuyor" (Tromsø). */
+    @Test
+    fun kutuptaVakitOlusmuyor() {
+        val tromso = Il("", "Tromsø", 69.6492, 18.9553)
+        assertFalse(VakitHesabi.olusuyor(tromso, LocalDate.parse("2026-12-29")))
+        assertFalse(VakitHesabi.olusuyor(tromso, LocalDate.parse("2026-06-21")))
+        assertTrue(VakitHesabi.olusuyor(tromso, LocalDate.parse("2026-10-01")))
+        assertTrue(VakitHesabi.olusuyor(Il("34", "İstanbul", 41.0082, 28.9784), LocalDate.parse("2026-12-29")))
     }
 }

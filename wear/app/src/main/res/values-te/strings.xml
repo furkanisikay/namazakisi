@@ -72,6 +72,7 @@
     <string name="namaz_modu_ac_aciklama">మీ ఫోన్‌లో నమాజ్ మోడ్‌ను ఆన్ చేయండి</string>
     <string name="namaz_modu_kapatin">నమాజ్ మోడ్ ఆఫ్ చేయండి</string>
     <string name="namaz_modu_acin">నమాజ్ మోడ్ ఆన్ చేయండి</string>
+    <string name="birlikte_kilalim">కలిసి నమాజ్ చేద్దాం</string>
     <string name="namaz_modu_acik_bitis">ఆన్, ముగింపు %1$s</string>
     <!-- Kıble (ui/KibleEkrani). kible_sensor_yok kare hattı sözleşmesidir ("sensörü bulunmuyor"): Türkçesi değişmez. -->
     <string name="kible_olculuyor">దిశను కనుగొంటోంది…</string>

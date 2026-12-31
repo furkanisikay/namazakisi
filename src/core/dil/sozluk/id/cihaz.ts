@@ -193,6 +193,12 @@ export const cihaz: Sozluk['cihaz'] = {
     vazgecin: 'Batal',
     tamam: '{ad} ditambahkan. TV kini menampilkan waktu salat untuk {konum}.',
     tvVarsayilan: 'TV',
+    birlikte: {
+      baslat: 'Mari salat bersama',
+      soru: 'Apakah Anda sudah salat {vakit}?',
+      soruAlt: 'Anda dapat menandainya dengan satu ketukan.',
+      namaz: { imsak: 'Subuh', ogle: 'Dzuhur', ikindi: 'Ashar', aksam: 'Maghrib', yatsi: 'Isya' },
+    },
     kumandaylaEkleyin: 'Tekan "Tambahkan" di TV dengan remote…',
     gonderiliyor: 'Mengirim ke TV…',
     hazir: 'Siap. Pindai kode QR di layar TV.',
