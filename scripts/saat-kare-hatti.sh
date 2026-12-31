@@ -415,7 +415,7 @@ cami_karesi 21-camide "{\"camide\":$YER,\"modBitisMs\":4102444800000}" || true
 cami_karesi 27-ana-televizyonlu '{"modBitisMs":null,"tv":"Salon"}' || true
 dokun_merkez
 sleep 2
-for i in 1 2 3; do yukari_kaydir; done
+yukari_kaydir; yukari_kaydir
 kare 28-gun-televizyon 1 || true
 # Telefondan hic veri gelmemis ilk acilis.
 adb shell am force-stop "$PAKET"
