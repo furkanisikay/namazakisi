@@ -1,7 +1,7 @@
 # tohum: ozellik
 # hazirlik: ilk-acilis
-# Yeni kuran kisinin yolu: kurulum sihirbazi hicbir ayara dokunmadan bastan sona.
-# Hazirlik uygulama verisini siler (izinler dahil); bitiste yayimdaki APK ile acilis kaydi alinir.
+# Yeni kuran kisinin yolu: iki soru (nerede, haber verelim mi), sonra seccadeden ana ekrana.
+# Hazirlik uygulama verisini siler (izinler dahil); bitiste bu dalin yayin derlemesiyle kurulum ve acilis kaydedilir.
 appId: com.furkanisikay.namazakisi
 ---
 - launchApp:
@@ -10,77 +10,34 @@ appId: com.furkanisikay.namazakisi
       all: unset
 - extendedWaitUntil:
     visible:
-      id: "basla"
-    timeout: 120000
-- takeScreenshot: ozk/99-kurulum-1-hosgeldiniz
-- tapOn:
-    id: "basla"
-- extendedWaitUntil:
-    visible:
       id: "konum-bul"
-    timeout: 15000
-- takeScreenshot: ozk/99-kurulum-2-konum
+    timeout: 120000
+- waitForAnimationToEnd:
+    timeout: 4000
+- takeScreenshot: ozk/99-kurulum-1-konum
 - tapOn:
     id: "konum-manuel"
 - extendedWaitUntil:
-    visible:
-      id: "manuel-devam"
+    visible: "Ankara"
     timeout: 15000
-- takeScreenshot: ozk/99-kurulum-2b-sehir
+- takeScreenshot: ozk/99-kurulum-1b-sehir
 - tapOn:
     text: "Ankara"
-- tapOn:
-    id: "manuel-devam"
 - extendedWaitUntil:
     visible:
-      id: "bildirim-izin"
+      id: "haber-verin"
     timeout: 15000
-- takeScreenshot: ozk/99-kurulum-3-bildirim
-- tapOn:
-    id: "bildirim-izin"
 - waitForAnimationToEnd:
     timeout: 4000
-- takeScreenshot: ozk/99-kurulum-3b-izin
+- takeScreenshot: ozk/99-kurulum-2-haber
+- tapOn:
+    id: "haber-verin"
+- extendedWaitUntil:
+    visible: "(Allow|İzin ver)"
+    timeout: 15000
+- takeScreenshot: ozk/99-kurulum-2b-izin
 - tapOn: "(Allow|İzin ver)"
-- extendedWaitUntil:
-    visible:
-      id: "devam"
-    timeout: 15000
-- tapOn:
-    id: "devam"
-- extendedWaitUntil:
-    visible:
-      id: "kart-isaretler"
-    timeout: 15000
-- takeScreenshot: ozk/99-kurulum-4a-duzey
-- swipe:
-    start: 50%, 78%
-    end: 50%, 25%
-- waitForAnimationToEnd:
-    timeout: 3000
-- takeScreenshot: ozk/99-kurulum-4b-duzey
-- swipe:
-    start: 50%, 78%
-    end: 50%, 25%
-- waitForAnimationToEnd:
-    timeout: 3000
-- takeScreenshot: ozk/99-kurulum-4c-duzey
-- swipe:
-    start: 50%, 78%
-    end: 50%, 25%
-- waitForAnimationToEnd:
-    timeout: 3000
-- takeScreenshot: ozk/99-kurulum-4d-duzey
-- tapOn:
-    id: "devam"
-- extendedWaitUntil:
-    visible:
-      id: "tamamla"
-    timeout: 15000
-- takeScreenshot: ozk/99-kurulum-5-hazir
-- tapOn:
-    id: "tamamla"
 - extendedWaitUntil:
     visible: "((Seri|Toparlanma modu): .*|Devam edin)"
     timeout: 90000
-- takeScreenshot: ozk/99-kurulum-6-ilk-ana-ekran
+- takeScreenshot: ozk/99-kurulum-3-ilk-ana-ekran

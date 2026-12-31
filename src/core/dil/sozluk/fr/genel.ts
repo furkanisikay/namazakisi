@@ -186,7 +186,6 @@ export const genel: Sozluk['genel'] = {
     kapat: 'Fermer',
     iptal: 'Annuler',
     yukleniyor: 'Chargement',
-    yukleniyorUc: 'Chargement...',
     azaltAciklamali: 'Diminuer : {ad}',
     artirAciklamali: 'Augmenter : {ad}',
     basiliTut: 'Maintenez appuyé pour changer rapidement',

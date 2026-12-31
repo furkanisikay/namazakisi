@@ -22,7 +22,6 @@ export const kaza: Sozluk['kaza'] = {
     kaydedilemedi: "Tsy voatahiry ny fanefana. Azonao marihina ao amin'ny Bokin'ny fanefana.",
   },
 
-  yukleniyor: 'Ampidirina...',
   gunAy: '{gun} {ay}',
   sonGun: cogul({ one: '{n} andro farany', other: '{n} andro farany' }),
   kalanKazaOk: 'Fanefana sisa {eski} → {yeni}',

@@ -21,7 +21,6 @@ export const kaza: Sozluk['kaza'] = {
     kaydedilemedi: 'Qeza nehate tomarkirin. Hûn dikarin wê di Deftera qezayê de nîşan bikin.',
   },
 
-  yukleniyor: 'Tê barkirin...',
   gunAy: '{gun}ê {ay}',
   sonGun: cogul({ one: '{n} roja dawî', other: '{n} rojên dawî' }),
   kalanKazaOk: 'Qezaya mayî {eski} → {yeni}',

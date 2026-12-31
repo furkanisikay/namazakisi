@@ -25,7 +25,6 @@ export const kaza: Sozluk['kaza'] = {
     kaydedilemedi: 'Bɛ bi tooi zali labi puhibu maa. Yi ni tooi dalim li Labi puhibu gbaŋ ni.',
   },
 
-  yukleniyor: 'Di kpɛri...',
   gunAy: '{gun} {ay}',
   sonGun: cogul({ one: 'Dabsa {n} din bahi', other: 'Dabsa {n} din bahi' }),
   kalanKazaOk: 'Labi puhibu din kpalim {eski} → {yeni}',

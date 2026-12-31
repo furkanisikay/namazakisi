@@ -15,6 +15,10 @@ export const koc = {
     baslik: 'Wummi {vakit} ni kukoli',
     satir: '{gun} {saat}, {sure} pɔi ka saha naai.',
   },
+  hafifDuzey: {
+    bildirimBaslik: 'Teebu yini?',
+    bildirimGovde: 'Teebu daraja: Biɛla',
+  },
   erkenHatirlatma: {
     bildirimBaslik: 'N yɛli a {vakit} yoma?',
     bildirimGovde: 'Di ni be soochi tuma sunsuuni.',

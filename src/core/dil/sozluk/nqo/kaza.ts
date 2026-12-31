@@ -21,7 +21,6 @@ export const kaza: Sozluk['kaza'] = {
     kaydedilemedi: 'ߞߊߘߊ ߡߊ߬ ߛߋ߫ ߞߊ߬ ߡߙߊ߬. ߊߟߎ߫ ߓߍ߫ ߛߋ߫ ߞߊ߬ ߊ߬ ߛߓߍ߫ ߞߊߘߊ ߛߓߍߟߌ ߞߐ߬ߣߐ.',
   },
 
-  yukleniyor: 'ߊ߬ ߓߍ߫ ߟߊߘߏ߲߬...',
   gunAy: '{ay} {gun}',
   sonGun: cogul({ other: 'ߟߏ߲ {n} ߟߊߓߊ߲' }),
   kalanKazaOk: 'ߞߊߘߊ ߡߌ߲߬ ߕߏߙߊ {eski} → {yeni}',

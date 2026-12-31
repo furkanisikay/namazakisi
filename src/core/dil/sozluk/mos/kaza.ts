@@ -21,7 +21,6 @@ export const kaza: Sozluk['kaza'] = {
     kaydedilemedi: 'B pa tõog n bĩng rolbã ye. Y tõe n gʋls-a Rolb sebrẽ wã.',
   },
 
-  yukleniyor: 'A wata...',
   gunAy: '{gun} {ay}',
   sonGun: cogul({ one: '{n} raar sẽn kõnsã', other: '{n} rasem sẽn kõnsã' }),
   kalanKazaOk: 'Rolb sẽn kell {eski} → {yeni}',

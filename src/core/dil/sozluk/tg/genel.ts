@@ -180,7 +180,6 @@ export const genel: Sozluk['genel'] = {
     kapat: 'Пӯшидан',
     iptal: 'Бекор кардан',
     yukleniyor: 'Бор мешавад',
-    yukleniyorUc: 'Бор мешавад...',
     azaltAciklamali: '{ad}-ро кам кунед',
     artirAciklamali: '{ad}-ро зиёд кунед',
     basiliTut: 'Пахш карда нигоҳ доред, то зуд иваз кунед',

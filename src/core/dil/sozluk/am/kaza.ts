@@ -21,7 +21,6 @@ export const kaza: Sozluk['kaza'] = {
     kaydedilemedi: 'ቀዷኡ ሊቀመጥ አልቻለም። በቀዷእ መዝገብ ውስጥ ምልክት ማድረግ ይችላሉ።',
   },
 
-  yukleniyor: 'በመጫን ላይ...',
   gunAy: '{gun} {ay}',
   sonGun: cogul({ one: 'የመጨረሻው {n} ቀን', other: 'የመጨረሻዎቹ {n} ቀናት' }),
   kalanKazaOk: 'የቀረ ቀዷእ {eski} → {yeni}',

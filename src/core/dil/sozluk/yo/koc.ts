@@ -15,6 +15,10 @@ export const koc = {
     baslik: 'Ẹ gbọ́ {vakit} sókè',
     satir: '{gun} {saat}, {sure} kí àkókò tó parí.',
   },
+  hafifDuzey: {
+    bildirimBaslik: 'Ṣé kí n dín ìránnilétí kù?',
+    bildirimGovde: 'Ẹ̀ẹ̀kan péré fún ìrun kọ̀ọ̀kan.',
+  },
   erkenHatirlatma: {
     bildirimBaslik: 'Ṣé kí n sọ {vakit} fún ọ ṣáájú?',
     bildirimGovde: 'Yóò rọrùn láti fi sáàárín iṣẹ́.',

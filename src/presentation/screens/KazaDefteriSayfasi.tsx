@@ -28,6 +28,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import FontAwesome5 from '@expo/vector-icons/FontAwesome5';
+import { Yukleniyor } from '../components/ortak/BosDurum';
 import { useAppDispatch, useAppSelector } from '../store/hooks';
 import { useHesapSurumu } from '../hooks/useHesapSurumu';
 import {
@@ -343,11 +344,7 @@ export const KazaDefteriSayfasi: React.FC = () => {
   if (!kazaDurumu) {
     return (
       <SafeAreaView style={[styles.container, { backgroundColor: renkler.arkaplan }]}>
-        <View style={styles.yukleniyorKonteyner}>
-          <Text style={[styles.yukleniyorMetin, { color: renkler.metinIkincil }]}>
-            {sozluk.yukleniyor}
-          </Text>
-        </View>
+        <Yukleniyor style={{ flex: 1 }} />
       </SafeAreaView>
     );
   }
@@ -1057,15 +1054,6 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
   },
-  yukleniyorKonteyner: {
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  yukleniyorMetin: {
-    fontSize: 16,
-  },
-
   // BAŞLIK
   baslik: {
     flexDirection: 'row',

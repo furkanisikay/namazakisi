@@ -20,7 +20,6 @@ export const kaza: Sozluk['kaza'] = {
     kaydedilemedi: 'Qadha haikuweza kuhifadhiwa. Unaweza kuiwekea alama katika Daftari la Qadha.',
   },
 
-  yukleniyor: 'Inapakia...',
   gunAy: '{gun} {ay}',
   sonGun: cogul({ one: 'Siku {n} iliyopita', other: 'Siku {n} zilizopita' }),
   kalanKazaOk: 'Qadha iliyobaki {eski} → {yeni}',

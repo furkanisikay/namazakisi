@@ -21,7 +21,6 @@ export const kaza: Sozluk['kaza'] = {
     kaydedilemedi: 'Não foi possível guardar a reposição. Pode marcá-la no Registo de reposições.',
   },
 
-  yukleniyor: 'A carregar...',
   gunAy: '{gun} de {ay}',
   sonGun: cogul({ one: 'Último {n} dia', many: 'Últimos {n} de dias', other: 'Últimos {n} dias' }),
   kalanKazaOk: 'Reposições por fazer {eski} → {yeni}',

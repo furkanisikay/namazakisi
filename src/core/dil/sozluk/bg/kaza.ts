@@ -21,7 +21,6 @@ export const kaza: Sozluk['kaza'] = {
     kaydedilemedi: 'Каза намазът не можа да бъде запазен. Можете да го отбележите в дневника за каза.',
   },
 
-  yukleniyor: 'Зарежда се...',
   gunAy: '{gun} {ay}',
   sonGun: cogul({ one: 'Последният {n} ден', other: 'Последните {n} дни' }),
   kalanKazaOk: 'Оставащи каза {eski} → {yeni}',

@@ -21,7 +21,6 @@ export const kaza: Sozluk['kaza'] = {
     kaydedilemedi: 'Qadha ntiyashoboye kubikwa. Murashobora kuyemeza mu Gitabo ca Qadha.',
   },
 
-  yukleniyor: 'Biriko biraza...',
   gunAy: '{gun} {ay}',
   sonGun: cogul({ one: 'Umusi {n} wa nyuma', other: 'Imisi {n} ya nyuma' }),
   kalanKazaOk: 'Qadha isigaye {eski} → {yeni}',

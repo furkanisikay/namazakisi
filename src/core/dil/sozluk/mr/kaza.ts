@@ -20,7 +20,6 @@ export const kaza: Sozluk['kaza'] = {
     kaydedilemedi: 'कजा सेव्ह करता आली नाही. तुम्ही कजा नोंदवहीत तिची नोंद करू शकता.',
   },
 
-  yukleniyor: 'लोड होत आहे...',
   gunAy: '{gun} {ay}',
   sonGun: cogul({ one: 'शेवटचा {n} दिवस', other: 'शेवटचे {n} दिवस' }),
   kalanKazaOk: 'बाकी कजा {eski} → {yeni}',

@@ -15,6 +15,10 @@ export const koc = {
     baslik: 'მოისმინეთ {vakit} ხმამაღლა',
     satir: '{gun} {saat}, დროის გასვლამდე {sure}.',
   },
+  hafifDuzey: {
+    bildirimBaslik: 'უფრო იშვიათად შეგახსენო?',
+    bildirimGovde: 'თითო ნამაზზე ერთხელ.',
+  },
   erkenHatirlatma: {
     bildirimBaslik: '{vakit} უფრო ადრე შეგახსენო?',
     bildirimGovde: 'საქმეებს შორის ჩასმა გაგიადვილდება.',

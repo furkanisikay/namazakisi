@@ -2,6 +2,7 @@ import * as React from 'react';
 import { act, fireEvent, render, waitFor } from '@testing-library/react-native';
 import { Linking } from 'react-native';
 
+jest.mock('@expo/vector-icons/FontAwesome5', () => () => null);
 const mockCagir = jest.fn();
 jest.mock('@expo/dom-webview', () => {
   const R = jest.requireActual('react');

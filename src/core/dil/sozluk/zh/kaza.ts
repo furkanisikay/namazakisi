@@ -20,7 +20,6 @@ export const kaza: Sozluk['kaza'] = {
     kaydedilemedi: '无法保存还补。可以在还补记录中标记。',
   },
 
-  yukleniyor: '正在加载...',
   gunAy: '{ay}{gun}日',
   sonGun: cogul({ other: '最近{n}天' }),
   kalanKazaOk: '剩余还补 {eski} → {yeni}',

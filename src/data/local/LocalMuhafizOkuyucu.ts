@@ -9,7 +9,7 @@ import type { MuhafizMatrisi } from '../../core/muhafiz/matrisTipleri';
 import { muhafizMatrisiniCoz } from '../../core/muhafiz/motorAdaptoru';
 import { Logger } from '../../core/utils/Logger';
 
-export async function muhafizDurumunuOku(): Promise<{ aktif: boolean; matris: MuhafizMatrisi } | null> {
+export async function muhafizDurumunuOku(): Promise<{ aktif: boolean; yogunluk?: string; matris: MuhafizMatrisi } | null> {
     try {
         const ham = await AsyncStorage.getItem(DEPOLAMA_ANAHTARLARI.MUHAFIZ_AYARLARI);
         if (!ham) return null;
@@ -19,6 +19,7 @@ export async function muhafizDurumunuOku(): Promise<{ aktif: boolean; matris: Mu
         const sikliklar = (a.sikliklar ?? {}) as Partial<Record<'seviye1' | 'seviye2' | 'seviye3' | 'seviye4', number>>;
         return {
             aktif: a.aktif === true,
+            ...(typeof a.yogunluk === 'string' && { yogunluk: a.yogunluk }),
             matris: muhafizMatrisiniCoz({
                 matris: a.matris as Parameters<typeof muhafizMatrisiniCoz>[0]['matris'],
                 yogunluk: a.yogunluk,

@@ -21,7 +21,6 @@ export const kaza: Sozluk['kaza'] = {
     kaydedilemedi: 'Kazaja nuk u ruajt. Mund ta shënoni te Regjistri i kazave.',
   },
 
-  yukleniyor: 'Po ngarkohet...',
   gunAy: '{gun} {ay}',
   sonGun: cogul({ one: '{n} ditën e fundit', other: '{n} ditët e fundit' }),
   kalanKazaOk: 'Kaza të mbetura {eski} → {yeni}',

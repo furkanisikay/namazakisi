@@ -12,6 +12,17 @@ import type { DilKodu } from '../dil/diller';
 import type { YeniOzellikCevirisi } from './YeniOzellikler';
 
 export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilKodu, 'tr'>, YeniOzellikCevirisi>>> = {
+  'seccadeli-acilis': {
+    en: {
+        baslik: 'Enter the app from a prayer rug',
+        aciklama: 'Each time you open the app, a rug in the colours of the current prayer unrolls, shows the time left in its niche and lets you in.',
+        detaylar: [
+            'Five prayers, five different rugs',
+            'The end-of-day reminder makes no sound during quiet hours',
+            'If reminders keep arriving and nothing is marked for a few days, the app offers to remind you less',
+        ],
+    },
+  },
   'ios-cami-giris-cikis': {
     en: {
         baslik: 'Asks "Have you prayed?" as you leave the mosque',

@@ -15,6 +15,10 @@ export const koc = {
     baslik: '{vakit} wagtyny sesli eşidiň',
     satir: '{gun} {saat}, wagtyň çykmagyna {sure} galanda aýdar.',
   },
+  hafifDuzey: {
+    bildirimBaslik: 'Saňa azrak ýatladaýynmy?',
+    bildirimGovde: 'Her namaz üçin diňe bir gezek.',
+  },
   erkenHatirlatma: {
     bildirimBaslik: '{vakit} wagtyny irräk aýdaýynmy?',
     bildirimGovde: 'Işiň arasyna sygdyrmak aňsatlaşar.',

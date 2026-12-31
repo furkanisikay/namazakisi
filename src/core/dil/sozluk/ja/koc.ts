@@ -15,6 +15,10 @@ export const koc = {
     baslik: '{vakit}の時刻を声で聞く',
     satir: '{gun}{saat}、終わりの{sure}前に知らせます。',
   },
+  hafifDuzey: {
+    bildirimBaslik: 'お知らせを減らそうか？',
+    bildirimGovde: '礼拝ごとに1回だけ。',
+  },
   erkenHatirlatma: {
     bildirimBaslik: '{vakit}を早めに知らせようか？',
     bildirimGovde: '仕事の合間に入れやすくなるよ。',

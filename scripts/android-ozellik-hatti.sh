@@ -410,26 +410,29 @@ hazirlik_uygula() {
 hazirlik_bitir() {
   case "$1" in
     ilk-acilis)
-      # Acilisin gercek hali yayimdaki APK'da gorulur (debug JS'i Metro'dan bekler, zamanlama yaniltir).
-      local surum a
-      surum="v$(node -p "require('./package.json').version")"
-      curl -fsSL -o /tmp/yayin.apk "https://github.com/furkanisikay/namazakisi/releases/download/$surum/NamazAkisi-$surum.apk" || { echo "UYARI: yayin APK'si inmedi"; return 0; }
+      # Acilisin gercek hali yayin derlemesinde gorulur (debug JS'i Metro'dan bekler, zamanlama yaniltir).
+      # Bu dal bir kez derlenir; yalniz x86_64 (yayimdaki APK arm tasir, emulatorde acilmaz).
+      local yayin=/tmp/dal-yayin.apk k="$CIKIS/${PROFIL}-$2" a olcek
+      if [ ! -f "$yayin" ]; then
+        (cd android && timeout 45m ./gradlew assembleRelease -PreactNativeArchitectures=x86_64 --no-daemon -q \
+          "-Dorg.gradle.jvmargs=-Xmx4g -XX:MaxMetaspaceSize=1g" -Dkotlin.daemon.jvmargs=-Xmx2g) || { echo "UYARI: yayin derlemesi olmadi"; return 0; }
+        cp "$(find android/app/build/outputs/apk/release -name '*.apk' | head -1)" "$yayin"
+      fi
       for a in window_animation_scale transition_animation_scale animator_duration_scale; do adb shell settings put global "$a" 1; done
-      acilis_kaydi "$CIKIS/${PROFIL}-$2/99-acilis-debug.mp4"
       adb uninstall "$PAKET" >/dev/null || true
-      adb install /tmp/yayin.apk
-      # Yayin APK'si yalniz arm64 tasir ve .so'lari APK icinden acar; ceviri katmanli x86_64
-      # emulatorde SoLoader onlari bulamaz → kurulum dizinine elle konur (imaj root'a acik).
-      rm -rf /tmp/yayin-so && unzip -qoj /tmp/yayin.apk 'lib/arm64-v8a/*.so' -d /tmp/yayin-so
-      adb root >/dev/null; adb wait-for-device; adb shell setenforce 0 || true
-      a="$(adb shell pm path "$PAKET" | sed -n 's/^package://;1p' | tr -d '\r')"; a="${a%/base.apk}/lib/arm64"
-      adb shell mkdir -p "$a" && adb push /tmp/yayin-so/. "$a/" >/dev/null && adb shell chmod -R 755 "$a"
-      acilis_kaydi "$CIKIS/${PROFIL}-$2/99-acilis-ilk.mp4"
-      # Kurulumu ayni akisla bitir, sonra siradan acilis.
-      adb shell pm clear "$PAKET" >/dev/null || true
-      maestro test scripts/maestro/ozellik/99-kurulum.yaml || echo "UYARI: yayin APK'sinda kurulum bitmedi"
-      acilis_kaydi "$CIKIS/${PROFIL}-$2/99-acilis-sonraki.mp4"
-      acilis_kaydi "$CIKIS/${PROFIL}-$2/99-acilis-sonraki-2.mp4"
+      adb install "$yayin"
+      # Buyuk yaziyla ve normal yaziyla kurulum bastan sona kaydedilir, sonra siradan acilislar.
+      for olcek in 2.0 1.0; do
+        adb shell settings put system font_scale "$olcek"
+        adb shell pm clear "$PAKET" >/dev/null || true
+        adb shell screenrecord --time-limit 120 --bit-rate 8000000 /sdcard/kurulum.mp4 &
+        a=$!
+        maestro test scripts/maestro/ozellik/99-kurulum.yaml || echo "UYARI: yayin derlemesinde kurulum bitmedi ($olcek)"
+        sleep 3; adb shell pkill -INT screenrecord || true; wait "$a" || true
+        adb pull /sdcard/kurulum.mp4 "$k/99-kurulum-yazi-$olcek.mp4" || true
+      done
+      acilis_kaydi "$k/99-acilis-sonraki.mp4"
+      acilis_kaydi "$k/99-acilis-sonraki-2.mp4"
       for a in window_animation_scale transition_animation_scale animator_duration_scale; do adb shell settings put global "$a" 0; done
       # Debug surumu geri kur ki sonraki tema/akis yeniden tohumlanabilsin.
       adb uninstall "$PAKET" >/dev/null || true

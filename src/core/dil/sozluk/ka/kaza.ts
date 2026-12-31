@@ -25,7 +25,6 @@ export const kaza: Sozluk['kaza'] = {
     kaydedilemedi: 'ყადა ვერ შეინახა. მონიშვნა ყადა ლოცვების ჟურნალში შეგიძლიათ.',
   },
 
-  yukleniyor: 'იტვირთება...',
   gunAy: '{gun} {ay}',
   sonGun: cogul({ one: 'ბოლო {n} დღე', other: 'ბოლო {n} დღე' }),
   kalanKazaOk: 'დარჩენილი ყადა {eski} → {yeni}',

@@ -5,7 +5,7 @@
  */
 
 import React, { useEffect, useState } from 'react';
-import { StatusBar, View, ActivityIndicator, StyleSheet, Text, AppState, AppStateStatus, Platform, DeviceEventEmitter } from 'react-native';
+import { StatusBar, View, StyleSheet, AppState, AppStateStatus, Platform, DeviceEventEmitter } from 'react-native';
 import { WearSenkronServisi } from './src/domain/services/WearSenkronServisi';
 import { TvSenkronServisi } from './src/domain/services/TvSenkronServisi';
 import { CihazEsServisi } from './src/domain/services/CihazEsServisi';
@@ -14,6 +14,7 @@ import { CamideyimServisi } from './src/domain/services/CamideyimServisi';
 import { camiOlayiniDinle } from './modules/expo-cami-geofence/src';
 import { siriDegisikliginiDinle } from './modules/expo-siri-kisayollari/src';
 import { alarmDegisikliginiDinle } from './modules/expo-muhafiz-alarmkit/src';
+import * as SplashScreen from 'expo-splash-screen';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import notifee, { EventType } from '@notifee/react-native';
 import { Provider } from 'react-redux';
@@ -73,6 +74,8 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { DEPOLAMA_ANAHTARLARI } from './src/core/constants/UygulamaSabitleri';
 import { Logger } from './src/core/utils/Logger';
 import { TaniBildirModali } from './src/presentation/components/Tani/TaniBildirModali';
+import { acilisKonumuHazir } from './src/presentation/components/acilis/acilisDurumu';
+import { AcilisKatmani } from './src/presentation/components/acilis/AcilisKatmani';
 import { KisaBildirimKatmani } from './src/presentation/components/common/KisaBildirim';
 import { GeriAlBandiKatmani } from './src/presentation/components/ortak/GeriAlBandi';
 import { EsitlemeTetikleyici } from './src/presentation/components/esitleme/EsitlemeTetikleyici';
@@ -86,6 +89,12 @@ import { eklenmisSesleriAyarla } from './src/core/muhafiz/sesKimligi';
 
 // Metin kapısı (rakam sistemi + Urduca Nestalik): RN `Text`'in çizim katmanı, ilk çizimden önce.
 metinKapisiniKur();
+
+// İşletim sisteminin açılış ekranı ilk seccade karesine kadar durur (arada boş kare kalmaz). Bir
+// aksilikte de sonsuza dek kalmasın.
+SplashScreen.preventAutoHideAsync().catch(() => undefined);
+SplashScreen.setOptions({ duration: 180, fade: true });
+setTimeout(SplashScreen.hide, 5000);
 
 // Bildirim aksiyonu callback'ini ayarla (domain → presentation koprusu)
 // Kullanici bildirimden "Kildim" yaptiginda Redux store'u gunceller
@@ -115,24 +124,10 @@ try {
   // BildirimServisi başlatılamazsa uygulama çalışmaya devam etsin
 }
 
-/**
- * Yukleme ekrani
- */
-const YuklemeEkrani: React.FC = () => {
-  const renkler = useRenkler();
+/** Açılış katmanının (`AcilisKatmani`) altında kısa süre duran düz zemin. */
+const DuzZemin: React.FC = () => <View style={[styles.container, { backgroundColor: useRenkler().arkaplan }]} />;
 
-  return (
-    <View style={[styles.yuklemeContainer, { backgroundColor: renkler.arkaplan }]}>
-      <Text style={styles.yuklemeIkon}>🕌</Text>
-      <ActivityIndicator size="large" color={renkler.birincil} />
-      <Text style={[styles.yuklemeMetin, { color: renkler.metinIkincil }]}>
-        Yukleniyor...
-      </Text>
-    </View>
-  );
-};
-
-/** Yeniden başlatma isteği bu sürede sonuçlanmazsa açılış sürer (yükleme ekranında takılı kalma yok). */
+/** Yeniden başlatma isteği bu sürede sonuçlanmazsa açılış sürer (açılışta takılı kalma yok). */
 const YON_YENIDEN_BASLATMA_ZAMAN_ASIMI_MS = 4000;
 
 /**
@@ -170,7 +165,7 @@ const YonKapisi: React.FC<{ children: React.ReactNode }> = ({ children }) => {
       if (zamanAsimi) clearTimeout(zamanAsimi);
     };
   }, []);
-  if (!hazir) return <YuklemeEkrani />;
+  if (!hazir) return <DuzZemin />;
   return <>{children}</>;
 };
 
@@ -178,13 +173,12 @@ const YonKapisi: React.FC<{ children: React.ReactNode }> = ({ children }) => {
  * Konum takibini yeniden baslat ve Redux state'ini senkronize et
  * Uygulama basladiginda ve on plana geldiginde cagrilir
  */
-// iPhone yedeği: "Her zaman" izni yoksa şehir değişimi açılışta ve öne gelişte yakalanır (#249).
-const iosKonumunuTazele = async () => {
-  if (Platform.OS !== 'ios') return;
+// Arka planda konum izni yoksa ("Her zaman") şehir değişimi açılışta ve öne gelişte yakalanır (#249).
+const konumuSessizTazele = async () => {
   try {
     if (await onPlandaKonumuTazele()) await store.dispatch(konumAyarlariniYukle());
   } catch (e) {
-    Logger.warn('App', 'iOS konum tazeleme hatasi', e);
+    Logger.warn('App', 'Konum tazeleme hatasi', e);
   }
 };
 
@@ -249,7 +243,7 @@ const arkaplanMuhafiziBildirimleriniPlanla = async () => {
     store.dispatch(diliYukle());
 
     // 1. Konum en basta yuklenmeli (muhafiz, vakit sayaci ve iftar sayaci konuma bagimli)
-    await store.dispatch(konumAyarlariniYukle()).unwrap();
+    await store.dispatch(konumAyarlariniYukle()).unwrap().finally(acilisKonumuHazir);
     const konumState = store.getState().konum;
 
     // Telefon ayarlarındaki uygulama dili değiştiyse (Android 13+, iOS) bir kez benimsenir; konumdan
@@ -391,7 +385,7 @@ const arkaplanMuhafiziBildirimleriniPlanla = async () => {
  * Uygulama icerik - Theme destekli
  */
 const AppIcerik: React.FC = () => {
-  const { yukleniyor, koyuMu } = useTema();
+  const { yukleniyor } = useTema();
   const dil = useAktifDil();
 
   useEffect(() => {
@@ -503,7 +497,7 @@ const AppIcerik: React.FC = () => {
     const interactionHandle = etkilesimSonrasi(() => {
       // Konum takibini senkronize et ve yeniden baslat
       konumTakibiniSenkronizeEt();
-      iosKonumunuTazele();
+      konumuSessizTazele();
 
       // Guncelleme kontrolu (sessiz, arka planda)
       store.dispatch(guncellemeKontrolEt(false));
@@ -554,7 +548,7 @@ const AppIcerik: React.FC = () => {
         BildirimServisi.getInstance().sunulanEskiMuhafizBildirimleriniTemizle();
         // Konum takibini senkronize et ve yeniden baslat
         konumTakibiniSenkronizeEt();
-        iosKonumunuTazele();
+        konumuSessizTazele();
         // Guncelleme kontrolu (onbellek gecerlilik surecine uyar)
         store.dispatch(guncellemeKontrolEt(false));
         // Play Store: arka planda indirilen bekleyen guncelleme varsa kullaniciya
@@ -617,7 +611,7 @@ const AppIcerik: React.FC = () => {
 
   // Tema yuklenirken bekle
   if (yukleniyor) {
-    return <YuklemeEkrani />;
+    return <DuzZemin />;
   }
 
   return (
@@ -670,6 +664,7 @@ export default function App() {
             <YonKapisi>
               <AppIcerik />
             </YonKapisi>
+            <AcilisKatmani />
           </ProviderWrapper>
         </Provider>
       </View>
@@ -680,18 +675,5 @@ export default function App() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-  },
-  yuklemeContainer: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  yuklemeIkon: {
-    fontSize: 72,
-    marginBottom: 24,
-  },
-  yuklemeMetin: {
-    marginTop: 16,
-    fontSize: 16,
   },
 });

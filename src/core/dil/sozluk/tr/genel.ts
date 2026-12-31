@@ -179,7 +179,6 @@ export const genel = {
     kapat: 'Kapat',
     iptal: 'İptal',
     yukleniyor: 'Yükleniyor',
-    yukleniyorUc: 'Yükleniyor...',
     azaltAciklamali: '{ad} azalt',
     artirAciklamali: '{ad} artır',
     basiliTut: 'Basılı tutarak hızlıca değiştirebilirsiniz',

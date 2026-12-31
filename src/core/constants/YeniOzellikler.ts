@@ -80,6 +80,20 @@ export interface YeniOzellik {
 export type YeniOzellikCevirisi = Pick<YeniOzellik, 'baslik' | 'aciklama' | 'detayAciklama' | 'ctaEtiketi' | 'detaylar'>;
 
 export const YENI_OZELLIKLER: YeniOzellik[] = [
+    {
+        id: 'seccadeli-acilis',
+        platformlar: ['android', 'ios'],
+        surum: '0.100.0',
+        tarih: '2026-12-31',
+        baslik: 'Uygulamaya seccadeden girilir',
+        aciklama: 'Her açılışta vaktin renginde bir seccade serilir, mihrabında kalan süre yazar ve içeri girersiniz.',
+        detaylar: [
+            'Beş vaktin beş ayrı seccadesi vardır',
+            'Günü tamamlama hatırlatması gece sessizliğinde ses çıkarmaz',
+            'Hatırlatmalar geldiği hâlde birkaç gün hiç işaretlemezseniz daha az hatırlatmayı önerir',
+        ],
+        ikon: 'mosque',
+    },
     // iPhone: camiye giriş/çıkış bildirimi + bildirimden açmadan "Kıldım" (Android Camideyim bildirimlerinin karşılığı).
     {
         id: 'ios-cami-giris-cikis',

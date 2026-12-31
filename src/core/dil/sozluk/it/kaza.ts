@@ -24,7 +24,6 @@ export const kaza: Sozluk['kaza'] = {
     kaydedilemedi: 'Non è stato possibile salvare il recupero. Può segnarlo nel registro dei recuperi.',
   },
 
-  yukleniyor: 'Caricamento...',
   gunAy: '{gun} {ay}',
   sonGun: cogul({ one: 'Ultimo {n} giorno', many: 'Ultimi {n} di giorni', other: 'Ultimi {n} giorni' }),
   kalanKazaOk: 'Recuperi rimasti {eski} → {yeni}',
