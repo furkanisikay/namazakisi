@@ -3,7 +3,28 @@ mkdir -p cikti/agac
 exec > >(tee cikti/gunluk.txt) 2>&1
 sw_vers; xcodebuild -version
 python3 deneme/uret.py "cikti/ayet.shortcut"
-echo "== IMZA"; for mod in anyone people-who-know-me; do perl -e 'alarm 60; exec @ARGV' shortcuts sign --mode $mod --input cikti/ayet.shortcut --output cikti/ayet-$mod.shortcut; echo "cikis $mod: $?"; done; ls -la cikti
+echo "== IMZA"; true
+python3 - <<'D'
+import subprocess,json,glob,plistlib,os
+kok=[r for r in json.loads(subprocess.check_output(['xcrun','simctl','list','runtimes','-j']))['runtimes'] if r['platform']=='iOS' and r['isAvailable']][-1]['runtimeRoot']
+def oku(p):
+  try: return plistlib.load(open(p,'rb'))
+  except Exception: return {}
+for app in glob.glob(kok+'/Applications/Shortcuts*.app')+glob.glob(kok+'/private/var/staged_system_apps/Shortcuts*.app'):
+  print('KLASOR',app,os.listdir(app)[:15])
+  for p in glob.glob(app+'/InfoPlist.loctable'): print('AD',json.dumps({k:(v.get('CFBundleDisplayName') if isinstance(v,dict) else None) for k,v in oku(p).items()},ensure_ascii=False))
+  print('AD',json.dumps({p.split('/')[-2]:oku(p).get('CFBundleDisplayName') for p in glob.glob(app+'/*.lproj/InfoPlist.strings')},ensure_ascii=False))
+W=kok+'/System/Library/PrivateFrameworks/'
+ANA=['Set Wallpaper Photo (Action Name)','Time of Day','Run Immediately','Automation','Shortcuts','Allow Running When Locked']
+for f in ('WorkflowKit','WorkflowUI','ActionKit'):
+  d={}
+  for p in glob.glob(W+f+'.framework/*.lproj/Localizable.strings'):
+    v=oku(p); d[p.split('/')[-2][:-6]]={a:v[a] for a in ANA if a in v}
+  for p in glob.glob(W+f+'.framework/Localizable.loctable'):
+    for l,v in oku(p).items():
+      if isinstance(v,dict): d.setdefault(l,{}).update({a:v[a] for a in ANA if a in v})
+  print('DIL',f,json.dumps(d,ensure_ascii=False))
+D
 echo "== SIMULATOR"
 UDID=$(xcrun simctl list devices available -j | python3 -c 'import json,sys;d=json.load(sys.stdin)["devices"];print([c["udid"] for k in sorted(d) if "iOS" in k for c in d[k] if c["name"].endswith("Pro Max")][-1])')
 xcrun simctl boot $UDID; xcrun simctl bootstatus $UDID -b >/dev/null
@@ -16,7 +37,7 @@ xcrun simctl listapps $UDID | grep -iE 'CFBundleIdentifier.*(shortcut|workflow)'
 tar xzf uygulama.tgz; APP=$(find . -name 'Namaz*.app' -path '*iphonesimulator*' -not -path '*/Watch/*' | head -1); [ -z "$APP" ] && APP=$(find . -maxdepth 7 -name '*.app' -not -path '*/Watch/*' | head -1); echo "APP $APP"
 B=com.furkanisikay.namazakisi
 xcrun simctl install $UDID "$APP"; xcrun simctl launch $UDID $B; sleep 12; xcrun simctl terminate $UDID $B
-node scripts/simulator-tohumla.js "$(xcrun simctl get_app_container $UDID $B data)" $B; xcrun simctl launch $UDID $B; sleep 20
+node scripts/simulator-tohumla.js "$(xcrun simctl get_app_container $UDID $B data)" $B; xcrun simctl launch $UDID $B; sleep 25
 xcrun swiftc -O -o /tmp/metin-bul scripts/simulator-metin-bul.swift
 idb connect $UDID
 (cd cikti && python3 -m http.server 8123 >/dev/null 2>&1 &)
