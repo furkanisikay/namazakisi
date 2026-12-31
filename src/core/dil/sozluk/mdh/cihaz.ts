@@ -193,6 +193,12 @@ export const cihaz: Sozluk['cihaz'] = {
     vazgecin: 'Ibatal',
     tamam: 'Inisama su {ad}. Pedpailay den su TV sa manga waktu nu sambayang para sa {konum}.',
     tvVarsayilan: 'TV',
+    birlikte: {
+      baslat: 'Sambayang tanu a magisa',
+      soru: 'Midsambayang kanu ba sa {vakit}?',
+      soruAlt: 'Matandaan nu sa isa a tap.',
+      namaz: { imsak: 'Subuh', ogle: 'Dhuhur', ikindi: 'Asr', aksam: 'Maghrib', yatsi: 'Isha' },
+    },
     kumandaylaEkleyin: 'Pindutin su “Isama” sa TV sa remote…',
     gonderiliyor: 'Pedsugu sa TV…',
     hazir: 'Nahanda den. Ilayn su QR code sa screen nu TV.',

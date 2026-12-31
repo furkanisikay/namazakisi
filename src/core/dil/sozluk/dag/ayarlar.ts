@@ -39,7 +39,7 @@ export const ayarlar: Sozluk['ayarlar'] = {
     'sayfa-televizyon': { baslik: 'Pahimi ya TV', kelimeler: 'tv, television, android tv, google tv, laɣimbu, qr, qr kood, yaɣili kpeeni' },
     'sayfa-yedekleme': { baslik: 'Gubu mini laɣimbu', kelimeler: 'gubu, yihibu, kpɛhibu, laɣimbu, backup, export, import, sync' },
     'sayfa-yardim': { baslik: 'Sɔŋsim', kelimeler: 'sɔŋsim, zaligu, labi pilimi zaligu, help, setup' },
-    'sayfa-tani': { baslik: 'Wuhimi ya chirimbu', kelimeler: 'lihibu, chirimbu, yɛltɔɣa, gadama, diagnostics, error, bug, feedback' },
+    'sayfa-tani': { baslik: 'Sabimi ya tumi ti', kelimeler: 'Mani mali suhigu, lihibu, chirimbu, yɛltɔɣa, gadama, diagnostics, error, bug, feedback' },
     'sayfa-nelerYeni': { baslik: 'Din pala', kelimeler: 'nahingbaŋ palli, malibu palli, din pala, new feature, update' },
     'sayfa-hakkinda': { baslik: 'Din jɛndili', kelimeler: 'din jɛndili, vɛɛshin, about, version, contact' },
     konumModu: { baslik: 'Luɣili soli', kelimeler: 'di maŋ, ni nuu, luɣili soli, gps, automatic, manual' },

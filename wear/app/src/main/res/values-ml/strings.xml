@@ -72,6 +72,7 @@
     <string name="namaz_modu_ac_aciklama">ഫോണിൽ നമസ്കാര മോഡ് ഓണാക്കുക</string>
     <string name="namaz_modu_kapatin">നമസ്കാര മോഡ് ഓഫാക്കുക</string>
     <string name="namaz_modu_acin">നമസ്കാര മോഡ് ഓണാക്കുക</string>
+    <string name="birlikte_kilalim">ഒരുമിച്ച് നമസ്കരിക്കാം</string>
     <string name="namaz_modu_acik_bitis">ഓൺ, %1$s-ന് തീരും</string>
     <!-- Kıble (ui/KibleEkrani). kible_sensor_yok kare hattı sözleşmesidir ("sensörü bulunmuyor"): Türkçesi değişmez. -->
     <string name="kible_olculuyor">ദിശ കണ്ടെത്തുന്നു…</string>

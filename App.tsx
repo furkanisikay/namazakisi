@@ -72,12 +72,12 @@ import { CanliSayacPlanlayici } from './src/domain/services/CanliSayacPlanlayici
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { DEPOLAMA_ANAHTARLARI } from './src/core/constants/UygulamaSabitleri';
 import { Logger } from './src/core/utils/Logger';
-import { TaniBildirModali } from './src/presentation/components/Tani/TaniBildirModali';
 import { KisaBildirimKatmani } from './src/presentation/components/common/KisaBildirim';
 import { GeriAlBandiKatmani } from './src/presentation/components/ortak/GeriAlBandi';
 import { EsitlemeTetikleyici } from './src/presentation/components/esitleme/EsitlemeTetikleyici';
 import { etkilesimSonrasi } from './src/presentation/components/ortak/etkilesimSonrasi';
-import { hatirlatmaAyariniYukle } from './src/presentation/store/taniSlice';
+import { hatirlatmaAyariniYukle, kapanmaAlgilandi } from './src/presentation/store/taniSlice';
+import { cokmeleriTopla } from './src/domain/services/CokmeKaydiServisi';
 import { nowBarDegistiUygula } from './src/domain/services/NowBarDegisikligiServisi';
 import { metinKapisiniKur, NastalikYukleyici, NkoYukleyici } from './src/presentation/components/metin/MetinKapisi';
 import { useAktifDil } from './src/presentation/hooks/useMetin';
@@ -403,8 +403,15 @@ const AppIcerik: React.FC = () => {
         Logger.info('App', 'Uygulama basladi');
         // Sadece yerel/misafir modu kullanildigi icin direkt giris yapmis sayiyoruz
 
-        // Tanı hatırlatma ayarını diskten yükle (TaniBildirModali açılışta doğru durumu okusun)
-        store.dispatch(hatirlatmaAyariniYukle());
+        // Önceki açılış kendiliğinden kapandıysa bir kez sorulur (`SorunKarti`); soru kapalıysa
+        // kayıt yine telefonda birikir ("Bize yazın" zarfına girer).
+        store
+          .dispatch(hatirlatmaAyariniYukle())
+          .then(() => cokmeleriTopla(store.getState().tani.hatirlatmaAcik))
+          .then((kayit) => {
+            if (kayit) store.dispatch(kapanmaAlgilandi());
+          })
+          .catch(() => {});
 
         // Arkaplan muhafiz bildirimlerini planla (Logger hazir olduktan sonra)
         arkaplanMuhafiziBildirimleriniPlanla();
@@ -626,8 +633,6 @@ const AppIcerik: React.FC = () => {
       <ErrorBoundary name="AppRoot">
         <AppNavigator />
       </ErrorBoundary>
-      {/* Tanı/sorun bildirme otomatik uyarı modalı — kök seviyede host edilir */}
-      <TaniBildirModali />
       {/* Dil değişimi yazı yönünü değiştirdiyse "şimdi yeniden başlatılsın mı?" sorusu. */}
       <YonDegisimiModali />
       {/* Kısa bilgi mesajları (iOS). Android sistem toastını kullanır. */}

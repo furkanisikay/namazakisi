@@ -72,6 +72,7 @@
     <string name="namaz_modu_ac_aciklama">Телефонуңузда Намаз режимин күйгүзүү</string>
     <string name="namaz_modu_kapatin">Намаз режимин өчүрүү</string>
     <string name="namaz_modu_acin">Намаз режимин күйгүзүү</string>
+    <string name="birlikte_kilalim">Бирге окуйлу</string>
     <string name="namaz_modu_acik_bitis">Күйүк, %1$s бүтөт</string>
     <!-- Kıble (ui/KibleEkrani). kible_sensor_yok kare hattı sözleşmesidir ("sensörü bulunmuyor"): Türkçesi değişmez. -->
     <string name="kible_olculuyor">Багыт аныкталууда…</string>

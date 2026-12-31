@@ -411,6 +411,12 @@ cami_karesi() {
 YER='{"yerId":"a","ad":"Fatih Camii","bitisMs":4102444800000}'
 cami_karesi 20-cami-sorusu "{\"soru\":$YER,\"modBitisMs\":null}" || true
 cami_karesi 21-camide "{\"camide\":$YER,\"modBitisMs\":4102444800000}" || true
+# Eslesik televizyon varken gun ekranindaki "Birlikte kılalım".
+cami_karesi 27-ana-televizyonlu '{"modBitisMs":null,"tv":"Salon"}' || true
+dokun_merkez
+sleep 2
+yukari_kaydir; yukari_kaydir
+kare 28-gun-televizyon 1 || true
 # Telefondan hic veri gelmemis ilk acilis.
 adb shell am force-stop "$PAKET"
 adb shell run-as "$PAKET" rm -f shared_prefs/saat_veri.xml shared_prefs/saat_cami.xml

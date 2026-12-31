@@ -38,7 +38,7 @@ export const ayarlar: Sozluk['ayarlar'] = {
     'sayfa-televizyon': { baslik: 'Shtoni një televizor', kelimeler: 'tv, televizor, android tv, google tv, çifto, qr, kod qr, ekran i madh' },
     'sayfa-yedekleme': { baslik: 'Kopja rezervë dhe sinkronizimi', kelimeler: 'kopje rezervë, eksporto, importo, ruaj, sinkronizim' },
     'sayfa-yardim': { baslik: 'Ndihmë', kelimeler: 'ndihmë, konfigurim, udhëzues, rinis konfigurimin' },
-    'sayfa-tani': { baslik: 'Raportoni një problem', kelimeler: 'diagnostikim, raporto problem, koment, gabim, defekt' },
+    'sayfa-tani': { baslik: 'Na shkruani', kelimeler: 'Kam një kërkesë, diagnostikim, raporto problem, koment, gabim, defekt' },
     'sayfa-nelerYeni': { baslik: 'Çfarë ka të re', kelimeler: 'veçori e re, përditësim, çfarë ka të re' },
     'sayfa-hakkinda': { baslik: 'Rreth aplikacionit', kelimeler: 'rreth, version, kontakt' },
     konumModu: { baslik: 'Mënyra e vendndodhjes', kelimeler: 'automatike, me dorë, mënyra e vendndodhjes, gps' },

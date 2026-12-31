@@ -193,6 +193,12 @@ export const cihaz: Sozluk['cihaz'] = {
     vazgecin: 'Betal bikin',
     tamam: '{ad} hate zêdekirin. TV êdî demên nimêjê yên {konum} nîşan dide.',
     tvVarsayilan: 'TV',
+    birlikte: {
+      baslat: 'Em bi hev re nimêj bikin',
+      soru: 'We nimêja {vakit} kir?',
+      soruAlt: 'Hûn dikarin bi tikandinekê nîşan bikin.',
+      namaz: { imsak: 'Sibe', ogle: 'Nîvro', ikindi: 'Esir', aksam: 'Êvar', yatsi: 'Eşa' },
+    },
     kumandaylaEkleyin: 'Bi kumandayê li ser TV “Zêde bikin” bitikînin…',
     gonderiliyor: 'Ji TV re tê şandin…',
     hazir: 'Amade ye. Koda QR ya li ser dîmena TV skan bikin.',

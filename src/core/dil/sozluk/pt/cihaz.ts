@@ -193,6 +193,12 @@ export const cihaz: Sozluk['cihaz'] = {
     vazgecin: 'Cancelar',
     tamam: '{ad} adicionada. A TV mostra agora os horários de {konum}.',
     tvVarsayilan: 'TV',
+    birlikte: {
+      baslat: 'Rezemos juntos',
+      soru: 'Já rezou a oração de {vakit}?',
+      soruAlt: 'Pode marcá-la com um só toque.',
+      namaz: { imsak: 'Fajr', ogle: 'Zuhr', ikindi: 'Assr', aksam: 'Magrib', yatsi: 'Ishá' },
+    },
     kumandaylaEkleyin: 'Prima “Adicionar” na TV com o comando…',
     gonderiliyor: 'A enviar para a TV…',
     hazir: 'Pronto. Leia o código QR do ecrã da TV.',

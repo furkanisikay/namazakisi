@@ -72,6 +72,7 @@
     <string name="namaz_modu_ac_aciklama">Увімкнути Режим молитви на телефоні</string>
     <string name="namaz_modu_kapatin">Вимкнути Режим молитви</string>
     <string name="namaz_modu_acin">Увімкнути Режим молитви</string>
+    <string name="birlikte_kilalim">Помолімося разом</string>
     <string name="namaz_modu_acik_bitis">Увімкнено до %1$s</string>
     <!-- Kıble (ui/KibleEkrani). kible_sensor_yok kare hattı sözleşmesidir ("sensörü bulunmuyor"): Türkçesi değişmez. -->
     <string name="kible_olculuyor">Визначаємо напрямок…</string>

@@ -19,6 +19,9 @@ import kotlinx.coroutines.withTimeoutOrNull
 object TelefonIstemcisi {
     private const val ZAMAN_ASIMI_MS = 8_000L
 
+    /** Televizyon isteğinde telefon önce uygulamayı uyandırır, sonra televizyonu arar. */
+    const val TV_ZAMAN_ASIMI_MS = 20_000L
+
     suspend fun gonder(context: Context, yol: String, govde: String, sureMs: Long = ZAMAN_ASIMI_MS): TelefonKomutu.Sonuc {
         val app = context.applicationContext
         return try {

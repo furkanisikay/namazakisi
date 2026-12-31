@@ -193,6 +193,12 @@ export const cihaz: Sozluk['cihaz'] = {
     vazgecin: 'Fagilé',
     tamam: 'A ti fi {ad} kún un. Tẹlifíṣọ̀n ń fi àwọn àkókò ìrun fún {konum} hàn báyìí.',
     tvVarsayilan: 'Tẹlifíṣọ̀n',
+    birlikte: {
+      baslat: 'Ẹ jẹ́ ká kírun papọ̀',
+      soru: 'Ṣé ẹ ti kí {vakit}?',
+      soruAlt: 'Ẹ lè sàmì sí i pẹ̀lú ìtẹ̀ kan ṣoṣo.',
+      namaz: { imsak: 'Subh', ogle: 'Ṭḥuhr', ikindi: '‘Asr', aksam: 'Mọgrib', yatsi: '‘Iṣā’' },
+    },
     kumandaylaEkleyin: 'Ẹ tẹ “Fi kún un” lórí tẹlifíṣọ̀n pẹ̀lú rìmóòtù…',
     gonderiliyor: 'À ń fi ránṣẹ́ sí tẹlifíṣọ̀n…',
     hazir: 'Ó ti ṣetán. Ẹ ṣàyẹ̀wò kóòdù QR tó wà lójú ìbòjú tẹlifíṣọ̀n.',

@@ -72,6 +72,7 @@
     <string name="namaz_modu_ac_aciklama">Įjungti Maldos režimą telefone</string>
     <string name="namaz_modu_kapatin">Išjungti Maldos režimą</string>
     <string name="namaz_modu_acin">Įjungti Maldos režimą</string>
+    <string name="birlikte_kilalim">Melskimės kartu</string>
     <string name="namaz_modu_acik_bitis">Įjungtas, baigiasi %1$s</string>
     <!-- Kıble (ui/KibleEkrani). kible_sensor_yok kare hattı sözleşmesidir ("sensörü bulunmuyor"): Türkçesi değişmez. -->
     <string name="kible_olculuyor">Nustatoma kryptis…</string>

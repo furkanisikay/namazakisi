@@ -15,6 +15,11 @@ import { mekruhVakitKontrolEt } from '../KazaHesaplayiciServisi';
 import { KAZA_SABITLERI } from '../../../core/constants/UygulamaSabitleri';
 import { aktifHesapAyariniKur, aktifHesapSifirla } from '../../../core/vakit/aktifHesap';
 import { tvHesapOzeti } from '../../../core/vakit/tvHesapOzeti';
+import { OZEL_GUNLER, RAMAZAN_ARALIKLARI } from '../../../core/samimiyet/ozelGunler';
+import { bayramNamaziGunuMu, bayramNamaziSaati } from '../../../core/ozelGun/bayramNamazi';
+import { SURE_ADLARI_TR } from '../../../core/data/sureAdlari';
+import { ayetMealiOku, gununAyetiKaydi } from '../../../core/icerik/gununAyeti';
+import type { DilKodu } from '../../../core/dil/diller';
 import type { HesapAyari } from '../../../core/vakit/hesapProfilleri';
 
 const KOK = path.resolve(__dirname, '../../../..');
@@ -142,5 +147,31 @@ describe('Android TV panosu — telefonla vakit paritesi', () => {
     expect(tvIller).toEqual(
       TURKIYE_ILLERI_OFFLINE.map((i) => ({ plaka: i.plakaKodu, ad: i.ad, lat: i.lat, lng: i.lng })),
     );
+  });
+
+  it('TV ilçe listesi ve ülke hesapları telefonla aynı (tv-verisi-uret.js yeniden koşulmalı)', () => {
+    const { ilceMetni, ulkeHesaplari } = require('../../../../scripts/tv/tv-verisi-uret.js');
+    expect(fs.readFileSync(path.join(KOK, 'tv/app/src/main/assets/ilceler.txt'), 'utf8')).toBe(ilceMetni());
+    expect(JSON.parse(fs.readFileSync(path.join(KOK, 'tv/app/src/main/assets/ulke-hesap.json'), 'utf8'))).toEqual(
+      JSON.parse(JSON.stringify(ulkeHesaplari())),
+    );
+  });
+
+  it('Ramazan, bayram, bayram namazı ve günün ayeti telefonla aynı (tv-verisi-uret.js yeniden koşulmalı)', () => {
+    const oku = (yol: string) => JSON.parse(fs.readFileSync(path.join(KOK, yol), 'utf8'));
+    expect(oku('tv/app/src/main/assets/tv-tablo.json')).toEqual({
+      ramazanlar: RAMAZAN_ARALIKLARI.map((r) => [r.baslangic, r.bitis]),
+      bayramlar: OZEL_GUNLER.map((g) => g.tarih).filter(bayramNamaziGunuMu),
+      sureler: SURE_ADLARI_TR,
+    });
+    const f: {
+      ayetler: { gun: string; dil: DilKodu; ref: string; meal: string }[];
+      bayram: { gun: string; lat: number; lng: number; ms: number }[];
+    } = oku('tv/app/src/test/resources/tv-ayet-fiksturu.json');
+    for (const o of f.ayetler) {
+      const k = gununAyetiKaydi(o.gun, o.dil);
+      expect({ ref: k.ref, meal: ayetMealiOku(k, o.dil) }).toEqual({ ref: o.ref, meal: o.meal });
+    }
+    for (const o of f.bayram) expect(bayramNamaziSaati(o, o.gun)?.getTime()).toBe(o.ms);
   });
 });

@@ -38,7 +38,7 @@ export const ayarlar: Sozluk['ayarlar'] = {
     'sayfa-televizyon': { baslik: 'Телевизор қўшиш', kelimeler: 'tv, телевизор, android tv, google tv, жуфтлаш, qr, qr код, катта экран' },
     'sayfa-yedekleme': { baslik: 'Заҳира ва синхронлаш', kelimeler: 'заҳира, экспорт, импорт, заҳиралаш, синхронлаш' },
     'sayfa-yardim': { baslik: 'Ёрдам', kelimeler: 'ёрдам, созлаш, ёрдамчи, созлашни қайта бошлаш' },
-    'sayfa-tani': { baslik: 'Муаммо ҳақида хабар бериш', kelimeler: 'ташхис, муаммо ҳақида хабар бериш, фикр-мулоҳаза, хато, носозлик' },
+    'sayfa-tani': { baslik: 'Бизга ёзинг', kelimeler: 'Истагим бор, ташхис, муаммо ҳақида хабар бериш, фикр-мулоҳаза, хато, носозлик' },
     'sayfa-nelerYeni': { baslik: 'Янгиликлар', kelimeler: 'янги имконият, янгиланиш, янгиликлар' },
     'sayfa-hakkinda': { baslik: 'Илова ҳақида', kelimeler: 'ҳақида, версия, алоқа' },
     konumModu: { baslik: 'Жойлашув режими', kelimeler: 'автоматик, қўлда, жойлашув режими, gps' },

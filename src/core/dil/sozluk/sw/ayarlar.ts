@@ -38,7 +38,7 @@ export const ayarlar: Sozluk['ayarlar'] = {
     'sayfa-televizyon': { baslik: 'Ongeza TV', kelimeler: 'tv, televisheni, runinga, android tv, google tv, unganisha, qr, msimbo wa qr, skrini kubwa' },
     'sayfa-yedekleme': { baslik: 'Nakala na usawazishaji', kelimeler: 'nakala, hamisha, leta, hifadhi nakala, sawazisha' },
     'sayfa-yardim': { baslik: 'Msaada', kelimeler: 'msaada, usanidi, mchawi, anzisha upya usanidi' },
-    'sayfa-tani': { baslik: 'Ripoti tatizo', kelimeler: 'uchunguzi, ripoti tatizo, maoni, hitilafu, kasoro' },
+    'sayfa-tani': { baslik: 'Tuandikie', kelimeler: 'Nina ombi, uchunguzi, ripoti tatizo, maoni, hitilafu, kasoro' },
     'sayfa-nelerYeni': { baslik: 'Mapya', kelimeler: 'kipengele kipya, sasisho, mapya' },
     'sayfa-hakkinda': { baslik: 'Kuhusu', kelimeler: 'kuhusu, toleo, mawasiliano' },
     konumModu: { baslik: 'Hali ya mahali', kelimeler: 'kiotomatiki, kwa mkono, hali ya mahali, gps' },

@@ -38,7 +38,7 @@ export const ayarlar: Sozluk['ayarlar'] = {
     'sayfa-televizyon': { baslik: 'Telewizor goşuň', kelimeler: 'tv, telewizor, android tv, google tv, jübütle, qr, qr kod, uly ekran' },
     'sayfa-yedekleme': { baslik: 'Ätiýaçlyk we sinhronlamak', kelimeler: 'ätiýaçlyk, eksport, import, ätiýaçlandyr, sinhronlamak' },
     'sayfa-yardim': { baslik: 'Kömek', kelimeler: 'kömek, ilkinji sazlama, ussat, sazlamany täzeden başla' },
-    'sayfa-tani': { baslik: 'Mesele barada habar beriň', kelimeler: 'diagnostika, mesele habar ber, pikir, ýalňyşlyk, näsazlyk' },
+    'sayfa-tani': { baslik: 'Bize ýazyň', kelimeler: 'Islegim bar, diagnostika, mesele habar ber, pikir, ýalňyşlyk, näsazlyk' },
     'sayfa-nelerYeni': { baslik: 'Näme täzelik', kelimeler: 'täze aýratynlyk, täzelenme, näme täzelik' },
     'sayfa-hakkinda': { baslik: 'Programma barada', kelimeler: 'barada, wersiýa, habarlaşmak' },
     konumModu: { baslik: 'Ýerleşiş tertibi', kelimeler: 'awtomatik, el bilen, ýerleşiş tertibi, gps' },
