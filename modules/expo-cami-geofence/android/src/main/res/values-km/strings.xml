@@ -31,4 +31,12 @@
 
     <string name="camigeofence_mod_kural_adi">សឡាត</string>
     <string name="camigeofence_mod_tetik_aciklama">Namaz Akışı បើកវាក្នុងពេលខុតហ្ពះជុមអាត់ នៅម៉ាស្ជិត ឬនៅពេលចូលពេលសឡាត</string>
+
+    <string name="camigeofence_tanit_govde">ប៉ះម្ដងនៅពេលអ្នកនៅខាងក្នុង ដើម្បីឱ្យទូរសព្ទរៀនស្គាល់បន្ទប់។</string>
+    <string name="camigeofence_eylem_icindeyim">ខ្ញុំនៅខាងក្នុងឥឡូវនេះ</string>
+    <string name="camigeofence_eylem_icinde_degilim">ខ្ញុំមិននៅខាងក្នុងទេ</string>
+    <string name="camigeofence_tanindi_baslik">បានសម្គាល់ %1$s</string>
+    <string name="camigeofence_tanindi_govde">អ្នកអាចដាក់ទូរសព្ទក្នុងហោប៉ៅបាន។</string>
+    <string name="camigeofence_taninmadi_baslik">មិនអាចសម្គាល់ %1$s</string>
+    <string name="camigeofence_taninmadi_govde">បើក Wi-Fi រួចព្យាយាមម្ដងទៀត។</string>
 </resources>

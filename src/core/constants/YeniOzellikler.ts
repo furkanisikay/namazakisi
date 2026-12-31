@@ -80,6 +80,25 @@ export interface YeniOzellik {
 export type YeniOzellikCevirisi = Pick<YeniOzellik, 'baslik' | 'aciklama' | 'detayAciklama' | 'ctaEtiketi' | 'detaylar'>;
 
 export const YENI_OZELLIKLER: YeniOzellik[] = [
+    {
+        id: 'hassas-algilama',
+        platformlar: ['android'],
+        surum: '0.101.0',
+        tarih: '2027-01-01',
+        baslik: 'Alt kattaki mescidi telefonunuz tanır',
+        aciklama: 'Aynı binada mescide indiğinizi ofisinizden ayırt eder. Haritada yerinizi ekleyin, içindeyken bir kez dokunun.',
+        ikon: 'layer-group',
+        hedefSayfa: 'Camilerim',
+        ctaEtiketi: 'Yerinizi ekleyin',
+        kartGoster: true,
+        sozlukten: (s) => ({ baslik: s.cami.hassas.baslik, aciklama: s.cami.hassas.aciklama, detaylar: [s.cami.hassas.dokunun, s.cami.hassas.ilkUc] }),
+        detaylar: [
+            'Bulunduğunuz katı hava basıncından, odayı çevredeki Wi-Fi ağlarından bulur; hiçbirine bağlanmanız gerekmez',
+            'İlk üç girişte sorar, sonra kendiliğinden açılır',
+            'Bazı telefonlar hava basıncını ölçemez. O telefonda yalnız Wi-Fi’ye bakar ve sormadan açılmaz',
+            'Öğrendikleri telefonunuzda kalır, yeri silince silinir',
+        ],
+    },
     // iPhone: camiye giriş/çıkış bildirimi + bildirimden açmadan "Kıldım" (Android Camideyim bildirimlerinin karşılığı).
     {
         id: 'ios-cami-giris-cikis',

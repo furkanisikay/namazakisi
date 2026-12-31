@@ -31,4 +31,12 @@
 
     <string name="camigeofence_mod_kural_adi">Salat</string>
     <string name="camigeofence_mod_tetik_aciklama">Namaz Akışı tet Jumqatta xutbal, masgidil hinnay salat wakti culek fakta</string>
+
+    <string name="camigeofence_tanit_govde">Addal tanin waqdi inkiti xagisa, silki roob barittah.</string>
+    <string name="camigeofence_eylem_icindeyim">Away addal an</string>
+    <string name="camigeofence_eylem_icinde_degilim">Addal maanyu</string>
+    <string name="camigeofence_tanindi_baslik">%1$s yumxixxige</string>
+    <string name="camigeofence_tanindi_govde">Silki kiisat haytaanam duddan.</string>
+    <string name="camigeofence_taninmadi_baslik">%1$s maamixxiginna</string>
+    <string name="camigeofence_taninmadi_govde">Wi-Fi faka, tohuk lakal gabbata.</string>
 </resources>

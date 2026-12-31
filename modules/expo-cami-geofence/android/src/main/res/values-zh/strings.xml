@@ -31,4 +31,12 @@
 
     <string name="camigeofence_mod_kural_adi">礼拜</string>
     <string name="camigeofence_mod_tetik_aciklama">Namaz Akışı 会在主麻演讲期间、在清真寺时或礼拜时间开始时开启</string>
+
+    <string name="camigeofence_tanit_govde">您在里面时点按一次，手机就会记住这个房间。</string>
+    <string name="camigeofence_eylem_icindeyim">我现在在里面</string>
+    <string name="camigeofence_eylem_icinde_degilim">我不在里面</string>
+    <string name="camigeofence_tanindi_baslik">已识别%1$s</string>
+    <string name="camigeofence_tanindi_govde">您可以把手机放进口袋。</string>
+    <string name="camigeofence_taninmadi_baslik">未能识别%1$s</string>
+    <string name="camigeofence_taninmadi_govde">请打开 Wi-Fi，然后重试。</string>
 </resources>

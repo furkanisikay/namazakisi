@@ -31,4 +31,12 @@
 
     <string name="camigeofence_mod_kural_adi">தொழுகை</string>
     <string name="camigeofence_mod_tetik_aciklama">ஜுமுஆ குத்பாவின்போதும், பள்ளிவாசலிலும், தொழுகை நேரம் தொடங்கும்போதும் Namaz Akışı இதை இயக்கும்</string>
+
+    <string name="camigeofence_tanit_govde">உள்ளே இருக்கும்போது ஒரு முறை தட்டவும், உங்கள் ஃபோன் அறையைக் கற்றுக்கொள்ளும்.</string>
+    <string name="camigeofence_eylem_icindeyim">நான் இப்போது உள்ளே இருக்கிறேன்</string>
+    <string name="camigeofence_eylem_icinde_degilim">நான் உள்ளே இல்லை</string>
+    <string name="camigeofence_tanindi_baslik">%1$s அடையாளம் காணப்பட்டது</string>
+    <string name="camigeofence_tanindi_govde">ஃபோனை உங்கள் பையில் வைத்துக்கொள்ளலாம்.</string>
+    <string name="camigeofence_taninmadi_baslik">%1$s அடையாளம் காணப்படவில்லை</string>
+    <string name="camigeofence_taninmadi_govde">Wi-Fi-ஐ இயக்கி மீண்டும் முயலவும்.</string>
 </resources>

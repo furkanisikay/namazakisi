@@ -31,4 +31,12 @@
 
     <string name="camigeofence_mod_kural_adi">Rugăciune</string>
     <string name="camigeofence_mod_tetik_aciklama">Namaz Akışı îl activează în timpul predicii de vineri, la moschee sau când începe timpul unei rugăciuni</string>
+
+    <string name="camigeofence_tanit_govde">Atingeți o dată când sunteți înăuntru, ca telefonul să învețe camera.</string>
+    <string name="camigeofence_eylem_icindeyim">Sunt înăuntru acum</string>
+    <string name="camigeofence_eylem_icinde_degilim">Nu sunt înăuntru</string>
+    <string name="camigeofence_tanindi_baslik">%1$s: loc recunoscut</string>
+    <string name="camigeofence_tanindi_govde">Puteți pune telefonul în buzunar.</string>
+    <string name="camigeofence_taninmadi_baslik">%1$s: loc nerecunoscut</string>
+    <string name="camigeofence_taninmadi_govde">Porniți Wi-Fi, apoi încercați din nou.</string>
 </resources>

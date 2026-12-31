@@ -17,7 +17,7 @@ import {
     yerDurumunuAyarla,
     type CamideyimAyarlari,
 } from '../../core/cami/camideyimAyarlari';
-import { KULLANICI_YERI_ALAN_M, type YerKaydi } from '../../core/cami/camiTipleri';
+import { KULLANICI_YERI_ALAN_M, type HassasSecimi, type YerKaydi } from '../../core/cami/camiTipleri';
 import { zamanCizelgesiOlustur, type OlaySatiri } from '../../core/cami/olayMetinleri';
 import { bicim, metin } from '../../core/dil/aktifDil';
 import { useMetin } from './useMetin';
@@ -44,7 +44,7 @@ export interface CamideyimDurumu {
     /** Bulunduğunuz noktayı kullanıcı yeri olarak ekler. @returns eklendi mi */
     bulundugumYeriEkle: () => Promise<boolean>;
     /** Verilen noktayı (haritadaki iğne) kullanıcı yeri olarak ekler; ad boşsa sıralı ad verilir. @returns yeni kimlik */
-    yerEkle: (yer: { lat: number; lng: number; ad?: string }) => Promise<string>;
+    yerEkle: (yer: { lat: number; lng: number; ad?: string; hassas?: HassasSecimi }) => Promise<string>;
     /** Bekleyen "Camide misiniz?" sorusunu cevaplar (true = Namaz modunu aç). */
     soruyuCevapla: (evet: boolean) => Promise<void>;
     gunluguTemizle: () => Promise<void>;
@@ -52,7 +52,16 @@ export interface CamideyimDurumu {
     yakinAra: (lat: number, lng: number, k: number) => Promise<kopru.YakinCami[]>;
     /** Algılama alanı ayarlanabilir mi? iPhone bölge izlemesi bina ölçeğinde değil (~100 m), ayar gösterilmez. */
     sinirAyari: boolean;
+    /** Hassas algılama (kat ve oda); `null` → bu telefonda yok (iPhone, eski yapı). */
+    hassas: kopru.HassasDurumu | null;
 }
+
+/**
+ * Kaydedilen yerde hassas algılama varsa izleme de açık olmalı, yoksa seçenek sessizce işe yaramaz.
+ * İzleme kapalıyken açılırsa yalnız kişinin kendi seçtiği yerler izlenir: camiler istenmedi.
+ */
+const hassasIcinIzle = (a: CamideyimAyarlari, hassas: HassasSecimi | undefined): CamideyimAyarlari =>
+    hassas && !a.aktif ? { ...a, aktif: true, izlemeKapsami: 'secilenler' } : a;
 
 export function useCamideyim(): CamideyimDurumu {
     const kullanilabilir = kopru.camiModuluVarMi();
@@ -65,6 +74,7 @@ export function useCamideyim(): CamideyimDurumu {
     const sozluk = useMetin();
     // eslint-disable-next-line react-hooks/exhaustive-deps
     const olaylar = useMemo<OlaySatiri[]>(() => zamanCizelgesiOlustur(hamOlaylar), [hamOlaylar, sozluk]);
+    const [hassas, setHassas] = useState<kopru.HassasDurumu | null>(null);
     const [yuklendi, setYuklendi] = useState(false);
     const ayarlarRef = useRef(ayarlar);
     ayarlarRef.current = ayarlar;
@@ -79,10 +89,11 @@ export function useCamideyim(): CamideyimDurumu {
             setYuklendi(true);
             return;
         }
-        const [ham, d, g] = await Promise.all([kopru.ayarlariAl(), kopru.durumAl(), kopru.gunlukAl()]);
+        const [ham, d, g, h] = await Promise.all([kopru.ayarlariAl(), kopru.durumAl(), kopru.gunlukAl(), kopru.hassasDurumu()]);
         setAyarlar(camideyimAyarlariniNormalize(ham));
         setDurum(d);
         setHamOlaylar(g);
+        setHassas(h ?? null);
         if (merkez) setYakinlar(await kopru.yakinCamiler(merkez.lat, merkez.lng, LISTE_CAMI_SAYISI));
         setYuklendi(true);
     }, [kullanilabilir, merkez]);
@@ -144,7 +155,7 @@ export function useCamideyim(): CamideyimDurumu {
 
     const yerGuncelle = useCallback(
         async (id: string, d: Partial<YerKaydi>) => {
-            await yaz((a) => ({ ...a, yerler: yerDurumunuAyarla(a.yerler, id, d) }));
+            await yaz((a) => hassasIcinIzle({ ...a, yerler: yerDurumunuAyarla(a.yerler, id, d) }, d.hassas));
         },
         [yaz]
     );
@@ -161,18 +172,14 @@ export function useCamideyim(): CamideyimDurumu {
     );
 
     const yerEkle = useCallback(
-        async (yer: { lat: number; lng: number; ad?: string }): Promise<string> => {
+        async (yer: { lat: number; lng: number; ad?: string; hassas?: HassasSecimi }): Promise<string> => {
             const id = kullaniciYeriKimligi(Date.now());
             await yaz((a) => {
                 const sayi = Object.values(a.yerler).filter((y) => y.kendi).length + 1;
                 const ad = yer.ad?.trim() || (sayi === 1 ? metin().cami.eklenenYer : bicim(metin().cami.eklenenYerSirali, { n: sayi }));
-                return {
-                    ...a,
-                    yerler: {
-                        ...a.yerler,
-                        [id]: { durum: 'normal', kendi: true, ad, lat: yer.lat, lng: yer.lng, alanM: KULLANICI_YERI_ALAN_M },
-                    },
-                };
+                const kayit: YerKaydi = { durum: 'normal', kendi: true, ad, lat: yer.lat, lng: yer.lng, alanM: KULLANICI_YERI_ALAN_M };
+                if (yer.hassas) kayit.hassas = yer.hassas;
+                return hassasIcinIzle({ ...a, yerler: { ...a.yerler, [id]: kayit } }, yer.hassas);
             });
             return id;
         },
@@ -226,5 +233,6 @@ export function useCamideyim(): CamideyimDurumu {
         gunluguTemizle,
         yakinAra: kopru.yakinCamiler,
         sinirAyari: true,
+        hassas,
     };
 }

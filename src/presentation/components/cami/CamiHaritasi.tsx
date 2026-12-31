@@ -19,7 +19,7 @@
  */
 import * as React from 'react';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Keyboard, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import { Animated, Keyboard, Linking, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View, useWindowDimensions } from 'react-native';
 import FontAwesome5 from '@expo/vector-icons/FontAwesome5';
 import * as Location from 'expo-location';
 import {
@@ -37,7 +37,13 @@ import type { NativeSyntheticEvent } from 'react-native';
 import { useRenkler, useTema } from '../../../core/theme';
 import { kisaBildirimGoster } from '../common/KisaBildirim';
 import { SOLDAN_SAGA } from '../common/yon';
+import { KonumIzniDisclosureModali } from '../KonumIzniDisclosureModali';
+import { DurumSatiri } from '../ortak/DurumSatiri';
+import { geriAlBandiGoster } from '../ortak/GeriAlBandi';
+import { EGRI } from '../hareket/sureler';
 import { SinirAyari } from './SinirAyari';
+import { BinaSahnesi } from './BinaSahnesi';
+import { HassasSecici, HassasTanitma } from './HassasYer';
 import { useHareketAzalt } from '../../hooks/useHareketAzalt';
 import {
     HARITA_ALAN_ASGARI_YAKINLIK,
@@ -53,7 +59,7 @@ import {
     type HaritaKaynakCami,
     type HaritaYeri,
 } from '../../../core/cami/haritaVerisi';
-import type { YerKaydi } from '../../../core/cami/camiTipleri';
+import type { HassasSecimi, YerKaydi } from '../../../core/cami/camiTipleri';
 import { yerDurumunuAyarla } from '../../../core/cami/camideyimAyarlari';
 import { mesafeKmYaz, mesafeM } from '../../../core/cami/geometri';
 import { bicim } from '../../../core/dil/aktifDil';
@@ -69,6 +75,13 @@ const ALAN_YAZIM_GECIKMESI_MS = 700;
 const ANINDA_YAZIM_MS = 0;
 /** Sınır değişince alanın kısa süre solup yeniden belirmesi (MapLibre özellik geçişi). */
 const SINIR_GECIS_MS = 220;
+/** Harita ile örnek bina arasındaki geçiş; harita yere yaklaşırken bina öne gelir. */
+const BINA_GECIS_MS = 420;
+const BINA_YAKINLASMA = 2;
+/** Yer eklerken bina kendiliğinden haritaya döner: iğne yeniden yerleştirilebilsin. */
+const BINA_DONUS_MS = 3600;
+/** Bu kadar uzaktaki yer için "Şu an içindeyim" önerilmez. */
+const UZAK_M = 300;
 /** Harita cami ikonu (beyaz siluet; renkli dairenin üstüne çizilir — `scripts/harita/cami-ikonu-uret.js`). */
 const CAMI_IKONU = require('../../../../assets/harita/cami-ikonu.png');
 /** Küme yazısı: OpenFreeMap stillerinin glif yığını (liberty + dark aynı yazı ailesini taşır). */
@@ -83,11 +96,14 @@ interface Nokta {
 
 interface Props {
     c: CamideyimDurumu;
+    /** Açılışta seçili gelecek yer (Namazda sessiz listesinden). */
+    ilkYerId?: string;
 }
 
-export const CamiHaritasi: React.FC<Props> = ({ c }) => {
+export const CamiHaritasi: React.FC<Props> = ({ c, ilkYerId }) => {
     const renkler = useRenkler();
     const metinler = useMetin().cami;
+    const izniAcin = useMetin().anaEkran.onarim.izniAcin;
     const mh = metinler.harita;
     const my = metinler.yer;
     const { koyuMu } = useTema();
@@ -112,6 +128,15 @@ export const CamiHaritasi: React.FC<Props> = ({ c }) => {
     const gorunumMerkezi = useRef<Nokta | null>(c.merkez);
     const sorguZamanlayici = useRef<ReturnType<typeof setTimeout> | null>(null);
     const alanZamanlayici = useRef<ReturnType<typeof setTimeout> | null>(null);
+    const { height: pencereBoyu } = useWindowDimensions();
+    /** Yer eklenirken seçilen hassas algılama (kayıt henüz yok). */
+    const [eklemeHassas, setEklemeHassas] = useState<HassasSecimi | undefined>(undefined);
+    const [bina, setBina] = useState(false);
+    const [oynat, setOynat] = useState(0);
+    const [riza, setRiza] = useState(false);
+    const binaGecisi = useRef(new Animated.Value(0)).current;
+    const donusZamanlayici = useRef<ReturnType<typeof setTimeout> | null>(null);
+    const oncekiYakinlik = useRef<number | null>(null);
     const ilkMerkez = useRef<Nokta | null>(c.merkez);
 
     // Kullanıcının noktası — izin İSTENMEZ (yalnız verilmişse çizilir).
@@ -160,6 +185,7 @@ export const CamiHaritasi: React.FC<Props> = ({ c }) => {
         () => () => {
             if (sorguZamanlayici.current) clearTimeout(sorguZamanlayici.current);
             if (gecisZamanlayici.current) clearTimeout(gecisZamanlayici.current);
+            if (donusZamanlayici.current) clearTimeout(donusZamanlayici.current);
         },
         []
     );
@@ -185,13 +211,83 @@ export const CamiHaritasi: React.FC<Props> = ({ c }) => {
         return haritaYerleriniBirlestir(yakinlar, ayarlar);
     }, [yakinlar, c.ayarlar.yerler, taslak]);
 
+    /** Yer seçimi: hassas yer doğrudan örnek binasıyla açılır. */
+    const sec = useCallback((id: string | null) => {
+        setSeciliId(id);
+        setBina(id != null && !!cRef.current.ayarlar.yerler[id]?.hassas);
+    }, []);
+
+    const ilkSecildi = useRef(false);
+    const { yuklendi } = c;
+    useEffect(() => {
+        if (!yuklendi || ilkSecildi.current) return;
+        ilkSecildi.current = true;
+        if (ilkYerId) sec(ilkYerId);
+    }, [yuklendi, ilkYerId, sec]);
+
     const katmanlar = useMemo(() => haritaKatmanlariOlustur(yerler, ekleme ? null : seciliId), [yerler, seciliId, ekleme]);
     const secili = ekleme ? undefined : yerler.find((y) => y.id === seciliId);
 
+    const seciliHassas = secili?.tur === 'kendi' && c.hassas ? c.ayarlar.yerler[secili.id]?.hassas : undefined;
+    const hassas = ekleme ? eklemeHassas : seciliHassas;
+    const binaAcik = bina && !!hassas;
+
+    // Bina açılırken harita yere yaklaşır, kapanınca eski yakınlığına döner.
+    const seciliLat = secili?.lat;
+    const seciliLng = secili?.lng;
+    useEffect(() => {
+        Animated.timing(binaGecisi, { toValue: binaAcik ? 1 : 0, duration: hareketAzalt ? 0 : BINA_GECIS_MS, easing: EGRI.giris, useNativeDriver: true }).start();
+        const sure = hareketAzalt ? 0 : BINA_GECIS_MS;
+        if (binaAcik) {
+            const merkez = seciliLat != null && seciliLng != null ? { lat: seciliLat, lng: seciliLng } : gorunumMerkezi.current;
+            if (oncekiYakinlik.current == null) oncekiYakinlik.current = yakinlik.current;
+            if (merkez) kamera.current?.flyTo({ center: [merkez.lng, merkez.lat], zoom: oncekiYakinlik.current + BINA_YAKINLASMA, duration: sure });
+        } else if (oncekiYakinlik.current != null) {
+            const merkez = seciliLat != null && seciliLng != null ? { lat: seciliLat, lng: seciliLng } : gorunumMerkezi.current;
+            if (merkez) kamera.current?.flyTo({ center: [merkez.lng, merkez.lat], zoom: oncekiYakinlik.current, duration: sure });
+            oncekiYakinlik.current = null;
+        }
+    }, [binaAcik, seciliLat, seciliLng, hareketAzalt, binaGecisi]);
+
+    const donusuDurdur = useCallback(() => {
+        if (donusZamanlayici.current) clearTimeout(donusZamanlayici.current);
+        donusZamanlayici.current = null;
+    }, []);
+
+    const hassasSec = useCallback(
+        (yeni: HassasSecimi | undefined) => {
+            Keyboard.dismiss();
+            donusuDurdur();
+            const yeniAcildi = !!yeni && !hassas;
+            setBina(!!yeni);
+            if (yeniAcildi) setOynat((o) => o + 1);
+            if (ekleme) {
+                setEklemeHassas(yeni);
+                if (yeni) donusZamanlayici.current = setTimeout(() => setBina(false), BINA_DONUS_MS);
+            } else if (secili) {
+                c.yerGuncelle(secili.id, { hassas: yeni }).catch(() => undefined);
+            }
+        },
+        [c, ekleme, hassas, secili, donusuDurdur]
+    );
+
+    const izniIste = useCallback(async () => {
+        setRiza(false);
+        try {
+            const on = await Location.requestForegroundPermissionsAsync();
+            const arka = on?.status === 'granted' ? await Location.requestBackgroundPermissionsAsync() : null;
+            if (arka?.status !== 'granted') await Linking.openSettings();
+            // İzleme izinle birlikte yeniden kurulur; ekran da güncel durumu okur.
+            else await c.guncelle({ aktif: true });
+        } catch {
+            // Uyarı satırı ekranda kalır, yeniden denenebilir.
+        }
+    }, [c]);
+
     const kaynakBasildi = useCallback((e: NativeSyntheticEvent<{ features: { properties?: unknown }[] }>) => {
         const id = basilanYerKimligi(e?.nativeEvent?.features);
-        if (id) setSeciliId(id);
-    }, []);
+        if (id) sec(id);
+    }, [sec]);
 
     // Kümeye dokunuş: kümenin açıldığı yakınlığa uç; tek camiye dokunuş seçer.
     const kumeBasildi = useCallback(
@@ -199,7 +295,7 @@ export const CamiHaritasi: React.FC<Props> = ({ c }) => {
             const kume = basilanKume(e?.nativeEvent?.features);
             if (!kume) {
                 const id = basilanYerKimligi(e?.nativeEvent?.features);
-                if (id) setSeciliId(id);
+                if (id) sec(id);
                 return;
             }
             let hedef = Math.min(HARITA_KUME_AZAMI_YAKINLIK + 1, yakinlik.current + 2);
@@ -211,7 +307,7 @@ export const CamiHaritasi: React.FC<Props> = ({ c }) => {
             }
             kamera.current?.flyTo({ center: [kume.lng, kume.lat], zoom: hedef, duration: hareketAzalt ? 0 : 500 });
         },
-        [hareketAzalt]
+        [hareketAzalt, sec]
     );
 
     // Tema rengi ifadeleri (dekoratif dolgu/çizgi; metin daima tema token'ı).
@@ -298,10 +394,18 @@ export const CamiHaritasi: React.FC<Props> = ({ c }) => {
 
     const sil = useCallback(
         (y: HaritaYeri) => {
-            setSeciliId(null);
+            const eski = c.ayarlar.yerler[y.id];
+            sec(null);
             c.yerSil(y.id).catch(() => undefined);
+            if (eski) {
+                geriAlBandiGoster({
+                    mesaj: bicim(metinler.hassas.silindi, { ad: y.ad || metinler.eklenenYer }),
+                    ikon: 'trash-alt',
+                    geriAl: () => cRef.current.yerGuncelle(y.id, eski),
+                });
+            }
         },
-        [c]
+        [c, sec, metinler]
     );
 
     const eklemeyiOnayla = useCallback(async () => {
@@ -313,9 +417,12 @@ export const CamiHaritasi: React.FC<Props> = ({ c }) => {
         Keyboard.dismiss();
         setEkleniyor(true);
         try {
-            const id = await c.yerEkle({ lat: merkez.lat, lng: merkez.lng, ad: eklemeAdi });
+            const id = await c.yerEkle({ lat: merkez.lat, lng: merkez.lng, ad: eklemeAdi, ...(eklemeHassas ? { hassas: eklemeHassas } : {}) });
+            donusuDurdur();
             setEkleme(false);
             setEklemeAdi('');
+            setEklemeHassas(undefined);
+            setBina(!!eklemeHassas);
             setSeciliId(id);
             kisaBildirimGoster(mh.yerEklendi);
         } catch {
@@ -323,7 +430,7 @@ export const CamiHaritasi: React.FC<Props> = ({ c }) => {
         } finally {
             setEkleniyor(false);
         }
-    }, [c, eklemeAdi, mh]);
+    }, [c, eklemeAdi, eklemeHassas, donusuDurdur, mh]);
 
     const konumumaGit = useCallback(() => {
         const hedef = kullanici ?? c.merkez;
@@ -371,11 +478,17 @@ export const CamiHaritasi: React.FC<Props> = ({ c }) => {
                         className="rounded-xl px-3 mb-2"
                         style={{ minHeight: 44, borderWidth: 1, borderColor: renkler.sinir, color: renkler.metin, backgroundColor: renkler.arkaplan }}
                     />
-                    <View className="flex-row gap-2">
+                    {c.hassas ? <HassasSecici secim={eklemeHassas} basincVar={c.hassas.basincVar} onDegistir={hassasSec} /> : null}
+                    <View className="flex-row gap-2" style={{ marginTop: eklemeHassas ? 12 : 0 }}>
                         <TouchableOpacity
                             className="flex-1 items-center justify-center rounded-2xl"
                             style={ikincilButon}
-                            onPress={() => setEkleme(false)}
+                            onPress={() => {
+                                donusuDurdur();
+                                setEkleme(false);
+                                setEklemeHassas(undefined);
+                                setBina(false);
+                            }}
                             accessibilityRole="button"
                             accessibilityLabel={mh.vazgecin}
                         >
@@ -448,7 +561,7 @@ export const CamiHaritasi: React.FC<Props> = ({ c }) => {
                     </View>
                     <TouchableOpacity
                         className="w-11 h-11 items-center justify-center"
-                        onPress={() => setSeciliId(null)}
+                        onPress={() => sec(null)}
                         accessibilityRole="button"
                         accessibilityLabel={mh.paneliKapatin}
                     >
@@ -459,8 +572,32 @@ export const CamiHaritasi: React.FC<Props> = ({ c }) => {
                     <Text className="text-xs mb-2" style={{ color: renkler.metinIkincil }}>
                         {my.hicbirZaman}
                     </Text>
+                ) : seciliHassas && c.hassas ? (
+                    <View className="mb-2">
+                        <HassasSecici secim={seciliHassas} basincVar={c.hassas.basincVar} onDegistir={hassasSec} />
+                        {c.durum != null && c.durum.izin !== 'tamam' ? (
+                            <DurumSatiri
+                                testID="hassas-izin"
+                                style={{ marginTop: 10 }}
+                                durum={{ tip: 'uyari', metin: metinler.sessiz.izinArkaPlan, eylem: 'uygulamaAyarlari', eylemEtiketi: izniAcin }}
+                                onEylem={() => setRiza(true)}
+                            />
+                        ) : (
+                            <HassasTanitma
+                                key={secili.id}
+                                yerId={secili.id}
+                                ad={ad}
+                                secim={seciliHassas}
+                                basincVar={c.hassas.basincVar}
+                                durum={c.hassas.yerler[secili.id]}
+                                uzak={!!kullanici && !c.hassas.yerler[secili.id]?.cevrede && mesafeM(kullanici.lat, kullanici.lng, secili.lat, secili.lng) > UZAK_M}
+                                onDegisti={c.yenile}
+                            />
+                        )}
+                    </View>
                 ) : !c.sinirAyari ? null : (
                     <View className="mb-2">
+                        {kendi && c.hassas ? <HassasSecici secim={undefined} basincVar={c.hassas.basincVar} onDegistir={hassasSec} /> : null}
                         <SinirAyari
                             girdi={{
                                 poligonVar: !!secili.poligon,
@@ -701,7 +838,7 @@ export const CamiHaritasi: React.FC<Props> = ({ c }) => {
                 </Harita>
 
                 {/* Lejant: varsayılan KAPALI ("?" düğmesi) — açık hâli haritanın çeyreğini kaplıyordu. */}
-                <TouchableOpacity
+                {hassas ? null : <TouchableOpacity
                     testID="harita-lejant-dugmesi"
                     className="absolute left-3 top-3 w-11 h-11 rounded-full items-center justify-center"
                     style={{ backgroundColor: renkler.kartArkaplan }}
@@ -711,8 +848,8 @@ export const CamiHaritasi: React.FC<Props> = ({ c }) => {
                     accessibilityLabel={lejantAcik ? mh.lejantKapat : mh.lejantGoster}
                 >
                     <FontAwesome5 name={lejantAcik ? 'times' : 'question'} size={14} color={renkler.metin} />
-                </TouchableOpacity>
-                {lejantAcik && (
+                </TouchableOpacity>}
+                {lejantAcik && !hassas && (
                     <View testID="harita-lejant" className="absolute left-3 px-2.5 py-2" style={[etiketKutusu, { top: 64 }]} pointerEvents="none">
                         {[
                             { etiket: mh.lejantCami, renk: renkler.birincil },
@@ -747,15 +884,50 @@ export const CamiHaritasi: React.FC<Props> = ({ c }) => {
                     </View>
                 )}
 
+                {/* Örnek bina: hassas algılama seçiminin sonucu. Haritanın üstünü örter, düğmeyle geri dönülür. */}
+                {hassas ? (
+                    <Animated.View
+                        style={[
+                            StyleSheet.absoluteFill,
+                            { opacity: binaGecisi, transform: [{ scale: binaGecisi.interpolate({ inputRange: [0, 1], outputRange: [hareketAzalt ? 1 : 0.4, 1] }) }] },
+                        ]}
+                        pointerEvents={binaAcik ? 'auto' : 'none'}
+                        importantForAccessibility={binaAcik ? 'auto' : 'no-hide-descendants'}
+                    >
+                        <BinaSahnesi
+                            wifi={hassas.wifi}
+                            kat={hassas.kat && !!c.hassas?.basincVar}
+                            tanindi={!ekleme && !!secili && !!c.hassas?.yerler[secili.id]?.tanitildi}
+                            oynat={oynat}
+                        />
+                    </Animated.View>
+                ) : null}
+                {hassas ? (
+                    <TouchableOpacity
+                        testID="harita-bina-dugmesi"
+                        className="absolute top-3 rounded-full items-center justify-center"
+                        style={{ width: 44, height: 44, left: 12, backgroundColor: renkler.kartArkaplan, borderWidth: 1, borderColor: renkler.sinir }}
+                        onPress={() => {
+                            donusuDurdur();
+                            setBina((b) => !b);
+                        }}
+                        accessibilityRole="switch"
+                        accessibilityState={{ checked: binaAcik }}
+                        accessibilityLabel={metinler.hassas.binaErisim}
+                    >
+                        <FontAwesome5 name={binaAcik ? 'map-marked-alt' : 'building'} size={16} color={renkler.birincil} solid />
+                    </TouchableOpacity>
+                ) : null}
+
                 {/* Eylemler */}
-                <View className="absolute right-3 top-3 items-end">
+                {binaAcik ? null : <View className="absolute right-3 top-3 items-end">
                     {!ekleme && (
                         <TouchableOpacity
                             testID="harita-yer-ekle"
                             className="flex-row items-center px-3.5 rounded-full mb-2"
                             style={{ backgroundColor: renkler.birincil, minHeight: 44 }}
                             onPress={() => {
-                                setSeciliId(null);
+                                sec(null);
                                 setEkleme(true);
                             }}
                             accessibilityRole="button"
@@ -776,10 +948,10 @@ export const CamiHaritasi: React.FC<Props> = ({ c }) => {
                     >
                         <FontAwesome5 name="location-arrow" size={14} color={renkler.birincil} />
                     </TouchableOpacity>
-                </View>
+                </View>}
 
                 {/* Ekleme iğnesi: haritanın tam ortası */}
-                {ekleme && (
+                {ekleme && !binaAcik && (
                     <View style={StyleSheet.absoluteFill} className="items-center justify-center" pointerEvents="none">
                         <View style={{ marginBottom: 30 }}>
                             <FontAwesome5 name="map-marker-alt" size={32} color={renkler.durum.bilgi} solid />
@@ -799,8 +971,12 @@ export const CamiHaritasi: React.FC<Props> = ({ c }) => {
             </View>
 
             <View className="p-4" style={{ backgroundColor: renkler.kartArkaplan, borderTopLeftRadius: 24, borderTopRightRadius: 24 }}>
-                {panel()}
+                {/* Hassas algılama açıkken panel uzar; harita küçük telefonda da görünür kalsın diye kendi içinde kayar. */}
+                <ScrollView style={{ maxHeight: pencereBoyu * 0.55 }} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
+                    {panel()}
+                </ScrollView>
             </View>
+            <KonumIzniDisclosureModali gorunur={riza} tip="camideyim" onKabul={() => void izniIste()} onReddet={() => setRiza(false)} />
         </View>
     );
 };

@@ -125,6 +125,15 @@ export interface IzlenenYer {
 export type YerDurumu = 'normal' | 'favori' | 'haric';
 
 /**
+ * Hassas algılama (kişinin eklediği yerde, yalnız Android): konuma ek olarak neye bakılsın?
+ * `wifi` odayı çevredeki ağlardan, `kat` katı hava basıncından ayırt eder. Karar Kotlin'de (`HassasKarar`).
+ */
+export interface HassasSecimi {
+    wifi: boolean;
+    kat: boolean;
+}
+
+/**
  * Kullanıcının bir yere dair ayarı. Favori ve kendi yerler mesafeden bağımsız
  * izlendiği için konum/ad anlık görüntüsü de saklanır.
  */
@@ -139,6 +148,8 @@ export interface YerKaydi {
     lng?: number;
     /** Kullanıcının eklediği yer (mescit, iş yeri…) */
     kendi?: boolean;
+    /** Varsa hassas algılama açık. */
+    hassas?: HassasSecimi;
 }
 
 /** Vakit kapısı penceresi (ms). */

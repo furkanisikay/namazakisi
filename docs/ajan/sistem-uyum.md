@@ -20,6 +20,7 @@ Katmanlar: native köprü `modules/expo-sistem-durumu` (Android Kotlin + iOS Swi
 | Android "Kısıtlı" kullanım (`isBackgroundRestricted`) ya da RESTRICTED bekleme kovası (`getAppStandbyBucket` = 45: günde tek alarm, ağ kapalı) | Değişiklik yok (planlar aynı kurulur) | Kurulum sağlığı `arkaPlanKisiti` (pil rehberi; `pilKisiti`'nin güçlü hâli, ikisi birden gösterilmez) |
 | iOS Arka Planda Uygulama Yenileme kapalı/kısıtlı (`backgroundRefreshStatus`) | Değişiklik yok | Kurulum sağlığı `arkaPlanYenileme` (bilgi; Düşük Güç Modu açıkken tekrarlanmaz) |
 | Canlı sayaç tazelemesi | Değişiklik yok: zaten UYANDIRMAYAN `RTC` + `setWindow` (ekran kapalıyken çalışmaz); güç tasarrufunda seyreltmek ekranda bayat dakika gösterirdi | — |
+| Hassas algılama yoklaması (`HassasIzleyici`) | Değişiklik yok: yalnız kişi yerin çevresindeyken ve vakit penceresinde, 3–5 dakikada bir ~3 sn'lik ölçüm; vakit kılınınca ya da cevaplanınca o vakit biter | — |
 | Wear/TV gönderimi | Değişiklik yok: Wear zaten birleştiriliyor ve arka plan gönderimi `acil: false` (D-08); TV yalnız ev ağında, düz metinle tekilleştirilmiş | — |
 
 ## Eşitleme kapısı (`esitlemePolitikasi.esitlemeKarari`)

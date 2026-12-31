@@ -31,4 +31,12 @@
 
     <string name="camigeofence_mod_kural_adi">Modlitwa</string>
     <string name="camigeofence_mod_tetik_aciklama">Namaz Akışı włącza go podczas chutby piątkowej, w meczecie lub na początku czasu modlitwy</string>
+
+    <string name="camigeofence_tanit_govde">Dotknij raz, gdy będziesz w środku, a telefon nauczy się pomieszczenia.</string>
+    <string name="camigeofence_eylem_icindeyim">Jestem teraz w środku</string>
+    <string name="camigeofence_eylem_icinde_degilim">Nie jestem w środku</string>
+    <string name="camigeofence_tanindi_baslik">%1$s: rozpoznano</string>
+    <string name="camigeofence_tanindi_govde">Możesz schować telefon do kieszeni.</string>
+    <string name="camigeofence_taninmadi_baslik">%1$s: nie rozpoznano</string>
+    <string name="camigeofence_taninmadi_govde">Włącz Wi-Fi, a potem spróbuj ponownie.</string>
 </resources>

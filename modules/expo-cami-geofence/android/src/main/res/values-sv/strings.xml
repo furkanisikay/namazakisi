@@ -31,4 +31,12 @@
 
     <string name="camigeofence_mod_kural_adi">Bön</string>
     <string name="camigeofence_mod_tetik_aciklama">Namaz Akışı slår på det under khutban på fredagen, i moskén eller när en bönetid börjar</string>
+
+    <string name="camigeofence_tanit_govde">Tryck en gång när du är där inne så lär sig telefonen rummet.</string>
+    <string name="camigeofence_eylem_icindeyim">Jag är där inne nu</string>
+    <string name="camigeofence_eylem_icinde_degilim">Jag är inte där inne</string>
+    <string name="camigeofence_tanindi_baslik">%1$s känns igen</string>
+    <string name="camigeofence_tanindi_govde">Du kan stoppa telefonen i fickan.</string>
+    <string name="camigeofence_taninmadi_baslik">%1$s kändes inte igen</string>
+    <string name="camigeofence_taninmadi_govde">Slå på wifi och försök igen.</string>
 </resources>
