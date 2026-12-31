@@ -4,7 +4,6 @@
  */
 
 import { Platform } from 'react-native';
-import { UYGULAMA } from '../../core/constants/UygulamaSabitleri';
 import { Logger } from '../../core/utils/Logger';
 import { aktifHesapAyari } from '../../core/vakit/aktifHesap';
 import { hamSistemDurumuAl } from '../../../modules/expo-sistem-durumu/src';
@@ -209,8 +208,8 @@ export function loglariMaskele(metin: string, secenek: { konumDahil: boolean }):
  * adına göre maskelenir, ardından bütün metin desen yedek ağından geçer. Logu dışarı
  * veren her yer bunu kullanır; `Logger.exportLogs()` çıktısını çıplak paylaşma.
  */
-export function maskeliLogMetni(secenek: { konumDahil: boolean }): string {
-  return loglariMaskele(Logger.exportLogs((veri) => veriyiMaskele(veri, secenek)), secenek);
+export function maskeliLogMetni(secenek: { konumDahil: boolean; yalnizHata?: boolean }): string {
+  return loglariMaskele(Logger.exportLogs((veri) => veriyiMaskele(veri, secenek), secenek.yalnizHata), secenek);
 }
 
 /** Zarftaki telefon satırı: "Pixel 8, Android 16" / "iPhone, iOS 26.1". */
@@ -222,6 +221,8 @@ export function telefonSatiri(): string {
 
 /**
  * Zarfa konan teknik kayıt; kişi göndermeden önce BUNUN AYNISINI okur. Konum her zaman gizlidir.
+ * Sürüm ve telefon burada YAZMAZ: zarfta ayrı parçadır, çıkarılınca gitmemelidir. Günlükten yalnız
+ * hatalar girer: bilgi satırları kılınan vakti yazar, sayfa "namaz kayıtlarınız gitmez" der.
  * Metin destek içindir (arayüz dili değil), o yüzden sözlüğe girmez.
  */
 export async function teknikKayitMetni(simdi: Date = new Date()): Promise<string> {
@@ -231,7 +232,6 @@ export async function teknikKayitMetni(simdi: Date = new Date()): Promise<string
   const bolumler = [
     [
       simdi.toISOString(),
-      `${UYGULAMA.VERSIYON}, ${telefonSatiri()}`,
       `Bildirim izni: ${izin}`,
       `Hesap: ${hesap.profil}, ikindi: ${hesap.ikindi ?? 'profil'}`,
       ...(sistem ? [`Sistem: ${JSON.stringify(sistem)}`] : []),
@@ -242,7 +242,7 @@ export async function teknikKayitMetni(simdi: Date = new Date()): Promise<string
         secenek,
       ),
     ),
-    maskeliLogMetni(secenek),
+    maskeliLogMetni({ ...secenek, yalnizHata: true }),
   ];
   return bolumler.join('\n\n');
 }

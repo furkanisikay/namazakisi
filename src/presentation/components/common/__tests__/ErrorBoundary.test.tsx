@@ -21,7 +21,7 @@ jest.mock('../../../../domain/services/TaniGonderServisi', () => ({
   mektubuGonder: (...a: unknown[]) => mockGonder(...a),
   mektubuPaylas: (...a: unknown[]) => mockPaylas(...a),
 }));
-jest.mock('../../../../domain/services/TaniRaporuServisi', () => ({ teknikKayitMetni: async () => 'KAYIT' }));
+jest.mock('../../../../domain/services/TaniRaporuServisi', () => ({ teknikKayitMetni: async () => 'KAYIT', telefonSatiri: () => 'Pixel 8, Android 16' }));
 
 const Firlatan: React.FC = () => {
   throw new Error('Deneme hatası');
@@ -89,7 +89,7 @@ describe('ErrorBoundary yedek ekranı', () => {
     mockGonder.mockResolvedValue('postaYok');
     render(<ErrorBoundary><Firlatan /></ErrorBoundary>);
     fireEvent.press(screen.getByText('Bize yazın'));
-    await waitFor(() => expect(mockPaylas).toHaveBeenCalledWith(expect.objectContaining({ baslik: 'Ekran takıldı' }), 'KAYIT'));
+    await waitFor(() => expect(mockPaylas).toHaveBeenCalledWith(expect.objectContaining({ baslik: 'Ekran takıldı', ekler: [expect.any(String), 'Pixel 8, Android 16'] }), 'KAYIT'));
   });
 
   it('Provider olmadan da yedek ekran varsayılan (açık) temayla çizilir', () => {

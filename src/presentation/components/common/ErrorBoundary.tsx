@@ -6,7 +6,8 @@
 
 import React from 'react';
 import { Logger } from '../../../core/utils/Logger';
-import { metin } from '../../../core/dil/aktifDil';
+import { UYGULAMA } from '../../../core/constants/UygulamaSabitleri';
+import { bicim, metin } from '../../../core/dil/aktifDil';
 
 /** Yeniden denemeden sonra bu süre içinde dönen hata "yine açılamadı" sayılır. */
 const YINE_MS = 10_000;
@@ -15,10 +16,10 @@ const YINE_MS = 10_000;
 async function dogrudanYaz(): Promise<void> {
     // Tembel: sınır açılışta yüklenir, e-posta ve dosya modülleri yalnız burada gerekir.
     const { mektubuGonder, mektubuPaylas } = require('../../../domain/services/TaniGonderServisi') as typeof import('../../../domain/services/TaniGonderServisi');
-    const { teknikKayitMetni } = require('../../../domain/services/TaniRaporuServisi') as typeof import('../../../domain/services/TaniRaporuServisi');
+    const { teknikKayitMetni, telefonSatiri } = require('../../../domain/services/TaniRaporuServisi') as typeof import('../../../domain/services/TaniRaporuServisi');
     const m = metin().genel.tani.sayfa;
-    const mektup = { baslik: m.konular.takildi, selam: m.selam, yazi: '', ekler: [] };
-    const kayit = await teknikKayitMetni();
+    const mektup = { baslik: m.konular.takildi, selam: m.selam, yazi: '', ekler: [bicim(m.surum, { surum: UYGULAMA.VERSIYON }), telefonSatiri()] };
+    const kayit = await teknikKayitMetni().catch(() => null);
     if ((await mektubuGonder(mektup, kayit)) === 'postaYok') await mektubuPaylas(mektup, kayit);
 }
 

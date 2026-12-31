@@ -228,9 +228,11 @@ class LoggerClass {
    *   cikacak metin icin maskeleyici verilir (`TaniRaporuServisi.maskeliLogMetni`): alan adina
    *   gore maskeleme ancak veri uzerinde guvenilirdir, metin deseni JSON bicimini kacirir.
    *   Donusturucu ya da JSON dokumu firlatirsa veri HAM yazilmaz, yer tutucu yazilir.
+   * @param yalnizHata yalniz ERROR kayitlari (bilgi satirlari kilinan vakti yazar)
    */
-  exportLogs(veriDonustur?: (veri: unknown) => unknown): string {
-    if (this.logs.length === 0) {
+  exportLogs(veriDonustur?: (veri: unknown) => unknown, yalnizHata = false): string {
+    const kayitlar = yalnizHata ? this.logs.filter((log) => log.level === LogLevel.ERROR) : this.logs;
+    if (kayitlar.length === 0) {
       return 'Log bulunamadi';
     }
 
@@ -242,7 +244,7 @@ class LoggerClass {
       }
     };
 
-    const lines = this.logs.map((log) => {
+    const lines = kayitlar.map((log) => {
       const date = new Date(log.timestamp).toISOString();
       const dataStr = log.data ? `\nData: ${veriMetni(log.data)}` : '';
       return `[${date}] [${log.level}] [${log.tag}] ${log.message}${dataStr}`;
