@@ -31,6 +31,8 @@ cikti=0; bekle camide 0 420 && cikti=1
 echo "halka: $(dosya namazakisi_cami_hassas | grep -o 'name="halka">[^<]*' || true)"
 
 echo "2) ikindi, ofiste 8 dk"
+# Sanal telefonda her katta ayni tek ag gorunur; ofisin aglari farkli olsun diye bu surede Wi-Fi kapali.
+adb shell svc wifi disable || true
 adb shell "su 0 date $IKINDI" >/dev/null 2>&1 || adb shell "date $IKINDI" >/dev/null
 sleep 480
 sakin=$(kayit soru)
@@ -38,6 +40,8 @@ echo "halka: $(dosya namazakisi_cami_hassas | grep -o 'name="halka">[^<]*' || tr
 
 echo "3) bir kat asagi"
 adb shell settings put global heads_up_notifications_enabled 1
+adb shell svc wifi enable || true
+sleep 10
 basinc 1013.25
 sordu=0; bekle soru 1 480 && sordu=1
 sleep 2
