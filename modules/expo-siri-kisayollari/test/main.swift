@@ -218,6 +218,10 @@ esitMi(depo.bekleyenler().count, 1, "esik altinda basarisiz oge kuyrukta kalir")
 depo.basarisiz(ilkId)
 esitMi(depo.bekleyenler().count, 0, "zehirli oge esikte duser")
 
+depo.kildimEkle(tarih: "2026-06-21", vakit: "ikindi", kaynak: "saat", simdiMs: 2)
+depo.kildimEkle(tarih: "2026-06-21", vakit: "ikindi", kaynak: "saat", simdiMs: 3, geri: true)
+esitMi(depo.bekleyenler().contains { $0.vakit == "ikindi" }, false, "geri al bekleyen Kildim'in yerine gecer")
+esitMi(depo.bekleyenleriJson().contains("\"geri\":true"), true, "JS geri almayi gorur")
 depo.kildimEkle(tarih: "2026-06-21", vakit: "ikindi", kaynak: "siri", simdiMs: 3)
 let ikinciId = try! JSONDecoder().decode([JsOgesi].self, from: depo.bekleyenleriJson().data(using: .utf8)!).first!.id
 depo.tamamlandi(ikinciId)
@@ -615,6 +619,27 @@ if let ayet = GununAyetiKarari.coz(ayetHam) {
     )
 } else {
     hatalar.append("ayet: sozlesme ornegi cozulemedi")
+}
+// Bilgi: duvarda cevap (Arapca yok), widget'ta soru + ipucu. "Ikisi": ayet aynen, bilgi ek.
+let bilgiHam = """
+{"v":1,"dil":"tr","metin":{"etiket":"AYET","sigmiyor":"x","acin":"x","arapcaKaynagi":"Arapça: Tanzil","bilgiEtiketi":"Bunu biliyor muydunuz?","bilgiIpucu":"Cevabı görün"},
+ "plan":[{"gun":"g","baslangicMs":1,"ref":"bilgi:x","ar":"","meal":"Kabul eyle.","kisaKunye":"Âmin","mealKaynagi":null,"soru":"Âmin ne demek?","kutuSoru":"Rükû ne demek?","kutuAyet":{"ref":"94:6","ar":"ا","meal":"a","kisaKunye":"k","mealKaynagi":"q"}},
+         {"gun":"g","baslangicMs":2,"ref":"94:6","ar":"ا","meal":"m","kisaKunye":"k","mealKaynagi":"q","ek":{"soru":"s?","cumle":"c","kunye":"r"}}]}
+"""
+if let b = GununAyetiKarari.coz(bilgiHam) {
+    let k = b.plan[0]
+    esitMi(GununAyetiKarari.duvardaArapca(k, ayar: duvarAyariCoz(#"{"arapca":true}"#)), false, "bilgi: duvarda Arapca yok")
+    esitMi(GununAyetiKarari.atifSatiri(k, metin: b.metin, arapcaGorunuyor: false), "", "bilgi: atif satiri yok")
+    let w = GununAyetiKarari.widgetKaydi(k, tur: .bilgi, metin: b.metin)
+    esitMi([w?.meal ?? "-", w?.kisaKunye ?? "-", GununAyetiKarari.widgetMetni(.bilgi, metin: b.metin).etiket], ["Rükû ne demek?", "Cevabı görün", "Bunu biliyor muydunuz?"], "bilgi: widget soruyu gosterir")
+    esitMi(b.plan[1].ek, BilgiEki(soru: "s?", cumle: "c", kunye: "r"), "ikisi: ek cozulur")
+    let a = GununAyetiKarari.widgetKaydi(k, tur: .ayet, metin: b.metin)
+    esitMi([a?.meal, a?.soru, a?.ek?.soru], ["a", nil, nil], "secim bilgi: ayet widget'i yine ayet gosterir")
+    esitMi(GununAyetiKarari.widgetKaydi(k, tur: .ikisi, metin: b.metin)?.ek?.soru, "Rükû ne demek?", "ikili widget: ayet ve soru")
+    esitMi(GununAyetiKarari.widgetKaydi(b.plan[1], tur: .ayet, metin: b.metin)?.ek, nil, "ayet widget'i secim ikisi iken de yalniz ayettir")
+    esitMi(GununAyetiKarari.widgetKaydi(b.plan[1], tur: .bilgi, metin: b.metin) == nil, true, "eski yuk: bilgi widget'i bos karta duser")
+} else {
+    hatalar.append("bilgi: yuk cozulemedi")
 }
 esitMi(GununAyetiKarari.coz(ayetHam.replacingOccurrences(of: "\"v\":1", with: "\"v\":2")) == nil, true, "ayet: baska surum okunmaz")
 esitMi(GununAyetiKarari.coz("{bozuk") == nil, true, "ayet: bozuk JSON → nil")
@@ -1622,7 +1647,7 @@ let yaziSabitleri: [String: Double] = [
     "arapcaSatir": DuvarCizim.arapcaSatir, "mealSatir": DuvarCizim.mealSatir, "kunyeHarfAraligi": DuvarCizim.kunyeHarfAraligi,
     "mealUstArapcali": DuvarCizim.mealUstArapcali, "mealUstYildizli": DuvarCizim.mealUstYildizli,
     "kunyeUstArapcali": DuvarCizim.kunyeUstArapcali, "kunyeUst": DuvarCizim.kunyeUst, "atifUst": DuvarCizim.atifUst,
-    "atifEnAzOlcek": DuvarCizim.atifEnAzOlcek,
+    "atifEnAzOlcek": DuvarCizim.atifEnAzOlcek, "ek": DuvarCizim.ek, "ekUst": DuvarCizim.ekUst,
 ]
 // Ornekteki her yazi olcusu native'de de var (yeni olcu eklenirse bu kontrol duser).
 esitMi(Set(yaziSabitleri.keys), Set(cz.yazi.keys), "cizim: yazi olcusu adlari")
@@ -1806,6 +1831,20 @@ for c in dunyaOrnek.cizimler {
         esitMi(yakin, true, "dunya: \(c.boy) renk \(n) (\(String(renk, radix: 16)))")
     }
 }
+
+// MARK: - 16) Bildirimdeki "Kildim" (BildirimKildimAboneligi) — saf kararlar
+
+esitMi(BildirimKildimKarari.kayitVaktiMi("imsak"), true, "bildirim kildim: imsak kayit kodu")
+esitMi(BildirimKildimKarari.kayitVaktiMi("sabah"), false, "bildirim kildim: sabah kuyruga girmez")
+esitMi(BildirimKildimKarari.kayitVaktiMi("gunes"), false, "bildirim kildim: gunes namaz degil")
+esitMi(BildirimKildimKarari.widgetKodu("imsak"), "sabah", "bildirim kildim: imsak → sabah")
+esitMi(BildirimKildimKarari.widgetKodu("ogle"), "ogle", "bildirim kildim: ogle aynen")
+esitMi(BildirimKildimKarari.gunMu("2026-03-01"), true, "bildirim kildim: gecerli gun")
+esitMi(BildirimKildimKarari.gunMu("2026-02-30"), false, "bildirim kildim: olmayan gun")
+esitMi(BildirimKildimKarari.gunMu("2026-3-1"), false, "bildirim kildim: bicimsiz gun")
+esitMi(BildirimKildimKarari.oncekiGun("2026-03-01"), "2026-02-28", "bildirim kildim: ay donumu")
+esitMi(BildirimKildimKarari.oncekiGun("2027-01-01"), "2026-12-31", "bildirim kildim: yil donumu")
+esitMi(BildirimKildimKarari.oncekiGun("2026-03-30"), "2026-03-29", "bildirim kildim: yaz saati gunu kaymaz")
 
 // MARK: - Sonuc
 

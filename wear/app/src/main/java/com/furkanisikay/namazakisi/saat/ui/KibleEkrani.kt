@@ -1,64 +1,71 @@
 package com.furkanisikay.namazakisi.saat.ui
 
-import androidx.compose.animation.Crossfade
+import android.icu.text.MeasureFormat
+import android.icu.text.NumberFormat
+import android.icu.util.Measure
+import android.icu.util.MeasureUnit
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.AnimationSpec
+import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.spring
-import androidx.compose.runtime.getValue
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.drawText
-import androidx.compose.ui.text.rememberTextMeasurer
-import androidx.compose.ui.text.style.TextOverflow
-import com.furkanisikay.namazakisi.saat.cekirdek.Kible
-import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.PathMeasure
 import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.rotate
-import androidx.compose.ui.semantics.clearAndSetSemantics
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.semantics.semantics
-import androidx.wear.compose.material3.AppScaffold
-import androidx.wear.compose.material3.ButtonDefaults
-import androidx.wear.compose.material3.CompactButton
-import androidx.wear.compose.material3.FilledTonalIconButton
-import androidx.wear.compose.material3.Icon
-import androidx.wear.compose.material3.IconButtonDefaults
-import androidx.compose.foundation.layout.size
+import androidx.compose.ui.graphics.drawscope.scale
+import androidx.compose.ui.graphics.drawscope.withTransform
+import androidx.compose.ui.graphics.painter.Painter
+import androidx.compose.ui.graphics.vector.PathParser
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.util.lerp
+import androidx.wear.compose.material3.Icon
 import com.furkanisikay.namazakisi.saat.R
-import androidx.wear.compose.material3.Text
-import androidx.wear.compose.material3.TimeText
-import com.furkanisikay.namazakisi.saat.cekirdek.SaatPaleti
+import com.furkanisikay.namazakisi.saat.cekirdek.KibleKarari
+import kotlin.math.abs
 import kotlin.math.cos
-import kotlin.math.min
 import kotlin.math.roundToInt
 import kotlin.math.sin
+import kotlinx.coroutines.delay
 
 /** Kıble ekranının durumları — her biri tek bir net mesaj ya da pusula. */
 sealed interface KibleGorunumu {
@@ -73,8 +80,6 @@ sealed interface KibleGorunumu {
     data class Pusula(
         val kibleAcisi: Double,
         val konumAdi: String,
-        /** Saatin baktığı gerçek yön (çizim için sarılmamış). */
-        val yonCizim: Double,
         /** Kıblenin saate göre açısı (çizim için sarılmamış). */
         val hedefCizim: Double,
         val hizali: Boolean,
@@ -84,6 +89,7 @@ sealed interface KibleGorunumu {
         val donus: String,
         val egimIpucu: Boolean,
         val kalibrasyon: Boolean,
+        val uzaklikKm: Int,
     ) : KibleGorunumu
 }
 
@@ -94,11 +100,12 @@ sealed interface KibleGorunumu {
  */
 
 /**
- * Kıble pusulası: kenarda dönen kadran (5°'lik çentikler, K/D/G/B), üstte saatin baktığı
- * yönü gösteren sabit işaret, halkada Kâbe ve baktığınız yönden Kâbe'ye en kısa yolu
- * gösteren altın yay; ortada "Sağa 35°". Kâbe işarete gelince (hizada) halka yeşile döner,
- * hâle yayılır, Kâbe bir kez oturur ve ortada "Kıble yönündesiniz" yazar (titreşim aynı
- * an, bir kez). Açılar yumuşak süzülür (uyarlamalı süzgeç + kısa yay). Kibar "siz".
+ * Kıble: ortadaki seccade altın bir okun gövdesidir ve Kâbe'yi gösterir. Tepedeki mihrap baktığınız
+ * yöndür; aradaki sarı yol ne kadar ve hangi yöne döneceğinizi gösterir. Kâbe mihraba gelince
+ * ekran bir kez yeşile döner, seccade büyür, saat bir kez titrer.
+ *
+ * Hareket yalnız bilekle ve olayla olur; bilek dururken hiçbir şey kıpırdamaz. Pusula güvenilmezken
+ * ok yerine geniş alan çizilir ve yeşil yanmaz (kesin olmayan yön kesin gösterilmez).
  */
 @Composable
 fun KibleEkrani(
@@ -110,402 +117,319 @@ fun KibleEkrani(
     onTelefondaAc: (() -> Unit)? = null,
 ) {
     SaatTemasi {
-        AppScaffold(timeText = { TimeText() }) {
-            Box(contentAlignment = Alignment.Center, modifier = Modifier.fillMaxSize()) {
-                when (g) {
-                    KibleGorunumu.Bekleniyor -> Mesaj(stringResource(R.string.kible_olculuyor))
-                    KibleGorunumu.YukYok -> Mesaj(stringResource(R.string.kible_yuk_yok))
-                    KibleGorunumu.KonumYok -> Mesaj(stringResource(R.string.kible_konum_yok))
-                    is KibleGorunumu.SensorYok -> Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                        Mesaj(
-                            stringResource(R.string.kible_sensor_yok),
-                            alt = stringResource(R.string.kible_kuzeyden, derece(g.kibleAcisi)) + "\n" + g.konumAdi,
-                        )
-                        if (onTelefondaAc != null) {
-                            val aciklama = stringResource(R.string.kible_telefonda_ac)
-                            CompactButton(
-                                onClick = onTelefondaAc,
-                                colors = ButtonDefaults.filledTonalButtonColors(),
-                                modifier = Modifier.padding(top = 6.dp).semantics { contentDescription = aciklama },
-                                label = { Text(stringResource(R.string.telefonda_acin)) },
-                            )
-                        }
+        Box(Modifier.fillMaxSize().background(ZEMIN)) {
+            when (g) {
+                KibleGorunumu.Bekleniyor, is KibleGorunumu.Olculuyor -> {
+                    val metin = stringResource(R.string.kible_olculuyor)
+                    KibleSahnesi { b, seccade, _ ->
+                        yuva(b)
+                        drawArc(ALTIN, -90f, 80f, false, Offset(-YARICAP * b, -YARICAP * b), Size(2 * YARICAP * b, 2 * YARICAP * b), style = Stroke(7 * b, cap = StrokeCap.Round))
+                        seccadeCiz(seccade, b, 0.2f, 5f, 0.9f)
                     }
-                    is KibleGorunumu.Olculuyor -> {
-                        Halka(yonCizim = 0.0, hedefCizim = null, hizali = false)
-                        Mesaj(
-                            stringResource(R.string.kible_olculuyor),
-                            alt = stringResource(R.string.kible_derece, derece(g.kibleAcisi)) + "\n" + g.konumAdi,
-                        )
-                    }
-                    is KibleGorunumu.Pusula -> PusulaIcerigi(g, yonlendirme, onYonlendirme)
+                    KibleYazisi(0.72f, metin) { SigdirilanMetin(metin, sinirliBoyut(0.09f), Color.White, agirlik = FontWeight.SemiBold) }
                 }
+                KibleGorunumu.YukYok -> Engel(stringResource(R.string.kible_yuk_yok), konum = false, onTelefondaAc = onTelefondaAc)
+                KibleGorunumu.KonumYok -> Engel(stringResource(R.string.kible_komplikasyon_konum_yok), konum = true, onTelefondaAc = onTelefondaAc)
+                is KibleGorunumu.SensorYok -> Engel(
+                    stringResource(R.string.kible_sensor_yok), konum = false, onTelefondaAc = onTelefondaAc,
+                    alt = stringResource(R.string.kible_kuzeyden, derece(g.kibleAcisi)),
+                )
+                is KibleGorunumu.Pusula -> PusulaIcerigi(g, yonlendirme, onYonlendirme, onTelefondaAc)
             }
         }
     }
 }
 
 @Composable
-private fun PusulaIcerigi(g: KibleGorunumu.Pusula, yonlendirme: Boolean, onYonlendirme: (() -> Unit)?) {
+private fun BoxScope.PusulaIcerigi(g: KibleGorunumu.Pusula, yonlendirme: Boolean, onYonlendirme: (() -> Unit)?, onTelefondaAc: (() -> Unit)?) {
     val azalt = hareketAzaltilmis()
-    // Sensör ≈ 15 Hz gelir; her örnekte açı sıçramasın diye çizim açıları kısa, aşmasız bir
-    // yayla hedefe süzülür (uyarlamalı süzgecin ÜSTÜNE ≈ 100 ms). Değerler sarılmamış
-    // (`enKisaYol`) olduğu için 359 → 1 geçişinde yay dolaşmaz. Azaltılmış harekette anında.
+    // Sensör ≈ 15 Hz gelir; her örnekte açı sıçramasın diye çizim açısı kısa, aşmasız bir yayla
+    // hedefe süzülür. Değer sarılmamış (`enKisaYol`) olduğu için 359 → 1 geçişinde dolaşmaz.
     val yay: AnimationSpec<Float> = if (azalt) snap() else spring(dampingRatio = Spring.DampingRatioNoBouncy, stiffness = Spring.StiffnessMediumLow)
-    val yon by animateFloatAsState(g.yonCizim.toFloat(), yay, label = "kibleYon")
-    val hedef by animateFloatAsState(g.hedefCizim.toFloat(), yay, label = "kibleHedef")
-    // Hizada iç zemine yeşil hâle yumuşakça gelir/gider (olay tetikli, 300 ms; sonra durağan).
-    val hale by animateFloatAsState(if (g.hizali) 1f else 0f, if (azalt) snap() else tween(300), label = "kibleHale")
-    val aciklama = stringResource(R.string.kible_erisim, g.erisim, derece(g.kibleAcisi), g.konumAdi)
-    val hizaliMetni = stringResource(R.string.kible_hizali)
-    Box(
-        contentAlignment = Alignment.Center,
-        modifier = Modifier.fillMaxSize(),
-    ) {
-        Halka(
-            yonCizim = yon.toDouble(),
-            hedefCizim = hedef.toDouble(),
-            hizali = g.hizali,
-            vurgu = hizaVurgusu(g.hizali),
-            kabeOturma = kabeOturmasi(g.hizali),
-            hale = hale,
-        )
-        Column(
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.Center,
-            modifier = Modifier.fillMaxWidth(guvenliGenislikOrani(yuvarlakOran = 0.58f, kareOran = 0.64f)),
-        ) {
-            // Metinler TEK düğüm; açıklama yalnız 10°'lik adımda değişir (liveRegion YOK). Titreşim
-            // düğmesi bu düğümün DIŞINDA kalır (ekran okuyucu onu ayrıca bulup dokunabilsin).
-            Column(
-                horizontalAlignment = Alignment.CenterHorizontally,
-                modifier = Modifier.fillMaxWidth().clearAndSetSemantics {
-                    contentDescription = aciklama
-                },
-            ) {
-                // Tek satır, sığmazsa küçülür: iki satıra düşen yön ("მარჯვნივ 145°", "Na mobali
-                // 145°") bloğu büyütüp kuzey harfinin üstüne bindiriyor, sensör simgesini güney
-                // harfinin üstüne itiyordu (dalga 13, kare saat).
-                Crossfade(targetState = g.hizali, animationSpec = tween(if (azalt) 0 else 250), label = "kibleBaslik") { hizali ->
-                    SigdirilanMetin(
-                        metin = if (hizali) hizaliMetni else g.donus,
-                        enFazla = sinirliBoyut(if (hizali) 0.068f else 0.095f),
-                        renk = renk(if (hizali) SaatPaleti.EYLEM else SaatPaleti.METIN),
-                        agirlik = FontWeight.SemiBold,
-                        stil = RAKAM,
-                        // "Kıbleye döndünüz" gibi hizalı metin eskisi gibi iki satıra sarılabilir.
-                        enCokSatir = if (hizali) 2 else 1,
-                        modifier = Modifier.fillMaxWidth(),
-                    )
-                }
-                Text(
-                    yerelRakam(stringResource(R.string.kible_derece, derece(g.kibleAcisi))),
-                    fontSize = sinirliBoyut(0.05f),
-                    color = renk(SaatPaleti.METIN),
-                    textAlign = TextAlign.Center,
-                    maxLines = 1,
-                )
-                Text(
-                    yerelRakam(g.konumAdi),
-                    fontSize = sinirliBoyut(0.042f),
-                    color = renk(SaatPaleti.METIN2),
-                    textAlign = TextAlign.Center,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
-                // Uyarılar tek satırda, öncelik sırasıyla: kalibrasyon yönü bozar, eğim azaltır.
-                val ipucu = when {
-                    g.kalibrasyon -> stringResource(R.string.kible_kalibrasyon)
-                    g.egimIpucu -> stringResource(R.string.kible_egim)
-                    else -> null
-                }
-                if (ipucu != null) {
-                    Text(
-                        ipucu,
-                        fontSize = sinirliBoyut(0.044f),
-                        color = renk(SaatPaleti.KERAHAT),
-                        textAlign = TextAlign.Center,
-                        maxLines = 2,
-                        overflow = TextOverflow.Ellipsis,
-                        modifier = Modifier.padding(top = 2.dp),
-                    )
-                }
-            }
-            if (onYonlendirme != null) TitresimDugmesi(yonlendirme, onYonlendirme)
+    // `State` olarak kalır: değer yalnız çizimde okunur → her karede metinler değil çizim yenilenir.
+    val hedef = animateFloatAsState(g.hedefCizim.toFloat(), yay, label = "kibleHedef")
+    val hiza = animateFloatAsState(if (g.hizali) 1f else 0f, if (azalt) snap() else tween(300, easing = SAHNE_YAVASLAMA), label = "kibleHiza")
+    val sekiz = remember { PathParser().parsePathString("M0 0C-7 -13 -26 -13 -26 0C-26 13 -7 13 0 0C7 -13 26 -13 26 0C26 13 7 13 0 0Z").toPath() }
+    val tur = remember { Animatable(0f) }
+    var uzadi by remember { mutableStateOf(false) }
+    LaunchedEffect(g.kalibrasyon) {
+        uzadi = false
+        tur.snapTo(0f)
+        if (g.kalibrasyon) {
+            // Bilek hareketini üç kez gösterir, sonra durur; düzelmediyse telefonu önerir.
+            if (azalt) delay(KALIBRASYON_MS) else tur.animateTo(3f, tween(KALIBRASYON_MS.toInt(), easing = LinearEasing))
+            uzadi = true
         }
     }
+
+    KibleSahnesi(hiza = { hiza.value }) { b, seccade, kabe ->
+        val isaretli = isaretli(hedef.value)
+        if (g.kalibrasyon) {
+            yuva(b)
+            genisAlan(b, isaretli)
+            kabeCiz(kabe, b, isaretli, 0f)
+            sekizCiz(b, sekiz, tur.value % 1f)
+        } else {
+            val h = hiza.value
+            if (h < 1f) {
+                yuva(b, 1f - h)
+                yolCiz(b, isaretli, 1f - h)
+            }
+            rotate(isaretli * (1f - h), Offset.Zero) {
+                if (h < 1f) okCiz(b, 1f - h)
+                seccadeCiz(seccade, b, lerp(0.25f, 0.42f, h), lerp(10.5f, 15f, h), 1f)
+            }
+            kabeCiz(kabe, b, isaretli * (1f - h), h)
+        }
+    }
+
+    val aciklama = stringResource(R.string.kible_erisim, g.erisim, derece(g.kibleAcisi), g.konumAdi)
+    when {
+        g.kalibrasyon -> {
+            val metin = stringResource(R.string.kible_kalibrasyon)
+            if (uzadi && onTelefondaAc != null) {
+                TelefondaAcin(onTelefondaAc, metin)
+            } else {
+                KibleYazisi(0.72f, metin) {
+                    SigdirilanMetin(metin, sinirliBoyut(0.08f), Color.White, agirlik = FontWeight.SemiBold, enCokSatir = 2, enAz = sabitBoyut(0.05f))
+                }
+            }
+        }
+        g.hizali -> KibleYazisi(0.71f, aciklama, genislik = 0.64f) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(yuzde(1f))) {
+                Icon(painterResource(R.drawable.ic_tamam), null, Modifier.size(yuzde(9f)), tint = Color.White)
+                SigdirilanMetin(stringResource(R.string.kible_hizali), sinirliBoyut(0.09f), Color.White, agirlik = FontWeight.SemiBold)
+            }
+            SigdirilanMetin(kmMetni(g.uzaklikKm), sinirliBoyut(0.07f), Color.White, agirlik = FontWeight.Medium)
+        }
+        else -> {
+            val metin = if (g.egimIpucu) stringResource(R.string.kible_egim) else g.donus
+            KibleYazisi(0.745f, if (g.egimIpucu) "$metin. $aciklama" else aciklama, genislik = 0.62f) {
+                SigdirilanMetin(
+                    metin, sinirliBoyut(if (g.egimIpucu) 0.07f else 0.115f), Color.White, agirlik = FontWeight.SemiBold, stil = RAKAM,
+                    enAz = sabitBoyut(0.045f), enCokSatir = if (g.egimIpucu) 2 else 1,
+                )
+            }
+            if (onYonlendirme != null && !g.egimIpucu) TitresimDugmesi(yonlendirme, onYonlendirme)
+        }
+    }
+}
+
+/** Yazı tek düğümdür; açıklama yalnız 10°'lik adımda değişir (`liveRegion` yok). */
+@Composable
+private fun BoxScope.KibleYazisi(ust: Float, aciklama: String, genislik: Float = 0.74f, icerik: @Composable () -> Unit) {
+    Column(
+        horizontalAlignment = Alignment.CenterHorizontally,
+        modifier = Modifier
+            .align(Alignment.TopCenter)
+            .padding(top = LocalConfiguration.current.screenHeightDp.dp * ust)
+            .fillMaxWidth(genislik)
+            .clearAndSetSemantics { contentDescription = aciklama },
+    ) { icerik() }
+}
+
+/** Yön gösterilemiyor: nedeni resim ve tek cümleyle, çözümü düğmeyle. */
+@Composable
+private fun BoxScope.Engel(metin: String, konum: Boolean, onTelefondaAc: (() -> Unit)?, alt: String? = null) {
+    val igne = remember { PathParser().parsePathString("M0 26C-16 6 -20 -2 -20 -10A20 20 0 0 1 20 -10C20 -2 16 6 0 26Z").toPath() }
+    KibleSahnesi(y0 = 44f) { b, seccade, _ ->
+        if (konum) {
+            scale(b, b, Offset.Zero) {
+                drawPath(igne, ALTIN)
+                drawCircle(ZEMIN, 7.5f, Offset(0f, -10f))
+            }
+        } else {
+            rotate(-16f, Offset.Zero) { seccadeCiz(seccade, b, 0.3f, 0f, 1f) }
+        }
+    }
+    KibleYazisi(0.375f, listOfNotNull(metin, alt).joinToString(". "), genislik = 0.78f) {
+        SigdirilanMetin(metin, sinirliBoyut(0.075f), Color.White, agirlik = FontWeight.SemiBold, enCokSatir = 4, enAz = sabitBoyut(0.05f), tekSatirTabani = sabitBoyut(0.065f))
+        if (alt != null) SigdirilanMetin(alt, sinirliBoyut(0.06f), Color(0xFFCFD5DE), Modifier.padding(top = yuzde(1.5f)))
+    }
+    if (onTelefondaAc != null) TelefondaAcin(onTelefondaAc, stringResource(R.string.kible_telefonda_ac))
+}
+
+@Composable
+private fun BoxScope.TelefondaAcin(onClick: () -> Unit, aciklama: String) {
+    AltSira { SahneDugmesi(onClick, aciklama, etiket = stringResource(R.string.telefonda_acin), tur = DugmeTuru.ANA) }
 }
 
 /**
- * Titreşimle yönlendirme: kalıcı metin hapı DEĞİL (alt kenarda Kâbe işaretinin üstüne
- * biniyordu), orta sütunda küçük ikon düğmesi. Açık/kapalı simgeden (dalgalı / çizili)
- * ve ekran okuyucu açıklamasından okunur.
+ * Titreşimle yönlendirme: yönün altında küçük simge, dokunma alanı 48 dp. Açık/kapalı simgeden
+ * (dalgalı / çizili) ve ekran okuyucu açıklamasından okunur.
  */
 @Composable
-private fun TitresimDugmesi(acik: Boolean, onDokun: () -> Unit) {
+private fun BoxScope.TitresimDugmesi(acik: Boolean, onDokun: () -> Unit) {
     val aciklama = stringResource(if (acik) R.string.kible_titresim_acik else R.string.kible_titresim_kapali)
-    FilledTonalIconButton(
-        onClick = onDokun,
+    Box(
+        contentAlignment = Alignment.BottomCenter,
         modifier = Modifier
-            .padding(top = 4.dp)
-            .size(IconButtonDefaults.SmallButtonSize)
+            .align(Alignment.BottomCenter)
+            .size(48.dp)
+            .clickable(null, null, role = Role.Button, onClick = onDokun)
             .semantics { contentDescription = aciklama },
     ) {
         Icon(
             painterResource(if (acik) R.drawable.ic_titresim else R.drawable.ic_titresim_kapali),
             contentDescription = null,
-            modifier = Modifier.size(IconButtonDefaults.SmallIconSize),
+            modifier = Modifier.padding(bottom = yuzde(1f)).size(yuzde(9f)),
+            tint = if (acik) ALTIN else Color(0xFFC3CAD6),
         )
     }
 }
 
-@Composable
-private fun Mesaj(metin: String, alt: String? = null) {
-    Column(
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center,
-        modifier = Modifier.fillMaxWidth(guvenliGenislikOrani()),
-    ) {
-        Text(
-            yerelRakam(metin),
-            fontSize = sinirliBoyut(0.058f),
-            color = renk(SaatPaleti.METIN),
-            textAlign = TextAlign.Center,
-            maxLines = 5,
-            overflow = TextOverflow.Ellipsis,
-        )
-        if (alt != null) {
-            Text(
-                yerelRakam(alt),
-                fontSize = sinirliBoyut(0.046f),
-                color = renk(SaatPaleti.METIN2),
-                textAlign = TextAlign.Center,
-                maxLines = 3,
-                overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.padding(top = 6.dp),
-            )
-        }
-    }
-}
+// --- Çizim. Birim: ekranın 200'de biri; başlangıç noktası seccadenin ortası. ---
 
-/**
- * Pusula kadranı (dekoratif — anlam `PusulaIcerigi`'nin tek erişim düğümünde):
- *  - Dünya sabit katman `-yon` kadar döner: 5°'de bir çentik, 30°'de uzun çentik, ana
- *    yönlerde K/D/G/B harfleri (harfler dik kalır), kuzeyde üçgen.
- *  - Üstte sabit "baktığınız yön" işareti (aşağı bakan üçgen).
- *  - Halka izinde, baktığınız yönden Kâbe'ye EN KISA yoldan altın bir yay: hangi yöne ve ne
- *    kadar döneceğiniz bakışta okunur; hizaya geldikçe kısalır, hizada halka yeşile döner.
- *  - Kâbe işareti: siyah küp, altın kenar ve kuşak (kiswe); hizada yeşil olur ve bir kez
- *    yaylanarak "oturur".
- * Yuvarlak ve kare ekranda çember ekranın kısa kenarına sığar (kenar payı sabit).
- */
+private val ZEMIN = Color(0xFF060A14)
+private val ALTIN = Color(0xFFFFD257)
+private const val Y0 = 82f
+private const val YARICAP = 60f
+private const val KR = 17f
+private const val KALIBRASYON_MS = 6_000L
+
 @Composable
-private fun Halka(
-    yonCizim: Double,
-    hedefCizim: Double?,
-    hizali: Boolean,
-    vurgu: Float = 0f,
-    kabeOturma: Float = 1f,
-    hale: Float = 0f,
+private fun KibleSahnesi(
+    y0: Float = Y0,
+    hiza: () -> Float = { 0f },
+    ciz: DrawScope.(birim: Float, seccade: Painter, kabe: Painter) -> Unit,
 ) {
-    val ikincil = renk(SaatPaleti.METIN2)
-    val metin = renk(SaatPaleti.METIN)
-    val eylem = renk(SaatPaleti.EYLEM)
-    val altin = renk(SaatPaleti.KERAHAT)
-    val kabeGovde = renk(SaatPaleti.KABE)
-    val olcucu = rememberTextMeasurer()
-    val harfStili = TextStyle(fontSize = sabitBoyut(0.045f), fontWeight = FontWeight.SemiBold)
-    // Yön harfleri sözlükten (JS `kible.harf`: K/D/G/B ↔ N/E/S/W); dil değişince yeniden ölçülür.
-    val yonHarfleri = listOf(
-        stringResource(R.string.kible_harf_kuzey),
-        stringResource(R.string.kible_harf_dogu),
-        stringResource(R.string.kible_harf_guney),
-        stringResource(R.string.kible_harf_bati),
+    val seccade = painterResource(R.drawable.sahne_seccade)
+    val kabe = painterResource(R.drawable.sahne_kabe)
+    val yuvarlak = LocalConfiguration.current.isScreenRound
+    Canvas(Modifier.fillMaxSize()) {
+        val b = size.minDimension / 200f
+        val h = hiza()
+        if (h > 0f) {
+            drawRect(Brush.radialGradient(listOf(Color(0xFF2F9A5B), Color(0xFF0B4A28)), center, size.maxDimension * 0.6f), alpha = h)
+            val halka = Stroke(8 * b)
+            if (yuvarlak) drawCircle(Color(0xFFB9F7CB), 96 * b, alpha = h, style = halka)
+            else drawRect(Color(0xFFB9F7CB), Offset(4 * b, 4 * b), Size(size.width - 8 * b, size.height - 8 * b), alpha = h, style = halka)
+        }
+        withTransform({ translate(size.width / 2, y0 * b) }) { ciz(b, seccade, kabe) }
+    }
+}
+
+/** Halka izi ve tepedeki mihrap: baktığınız yer, Kâbe'nin oturacağı yuva. */
+private fun DrawScope.yuva(b: Float, alfa: Float = 1f) {
+    drawCircle(Color.White, YARICAP * b, Offset.Zero, alpha = 0.14f * alfa, style = Stroke(3 * b))
+    scale(b, b, Offset.Zero) {
+        drawCircle(ZEMIN, 18f, Offset(0f, 1f - YARICAP), alpha = alfa)
+        drawPath(MIHRAP_DIS, Color.White, alpha = alfa)
+        drawPath(MIHRAP_IC, ZEMIN, alpha = alfa)
+        drawPath(MIHRAP_CIZGI, Color.White, alpha = alfa, style = Stroke(1.4f))
+        drawPath(MIHRAP_UC, Color.White, alpha = alfa)
+    }
+}
+
+/** Mihraptan Kâbe'ye en kısa yol: kalın sarı yay, üstünde dönüş yönünü gösteren ok başları. */
+private fun DrawScope.yolCiz(b: Float, isaretli: Float, alfa: Float) {
+    val son = abs(isaretli) - 19f
+    val yon = if (isaretli >= 0) 1f else -1f
+    if (son <= 18f) return
+    drawArc(
+        ALTIN, -90f + yon * 15f, yon * (son - 15f), false, Offset(-YARICAP * b, -YARICAP * b), Size(2 * YARICAP * b, 2 * YARICAP * b),
+        alpha = alfa, style = Stroke(9.5f * b, cap = StrokeCap.Round),
     )
-    val harfler = remember(harfStili, yonHarfleri) { yonHarfleri.map { olcucu.measure(it, harfStili) } }
-    Canvas(Modifier.fillMaxSize().padding(4.dp)) {
-        val r = min(size.width, size.height) / 2f
-        val merkez = center
-        val kalinlik = 6.dp.toPx()
-        val izYaricap = r - kalinlik / 2f
-
-        // Hizada iç zemine yumuşak yeşil hâle (radyal; dekoratif, metin rengi değişmez).
-        if (hale > 0f) {
-            drawCircle(
-                Brush.radialGradient(
-                    listOf(eylem.copy(alpha = 0.28f * hale), eylem.copy(alpha = 0f)),
-                    center = merkez,
-                    radius = r,
-                ),
-                radius = r - kalinlik,
-                center = merkez,
-            )
-        }
-        // İz: hizadayken yeşile yakın ton.
-        // İz koyu yeşil-siyah (`IZ`) idi ve siyah zeminde neredeyse görünmüyordu: ikincil metin
-        // tonunun yarı saydamı daha okunur, altın yay ve Kâbe yine öne çıkar.
-        drawCircle(if (hizali) eylem.copy(alpha = 0.5f) else ikincil.copy(alpha = 0.32f), radius = izYaricap, style = Stroke(kalinlik))
-        // Hizaya giriş vurgusu: yeşil halka bir kez dolup içe doğru söner (0 ve 1'de çizim yok).
-        if (vurgu > 0f && vurgu < 1f) {
-            val kalin = kalinlik * (1f + 2f * (1f - vurgu))
-            drawCircle(eylem.copy(alpha = 1f - vurgu), radius = r - kalin / 2f, style = Stroke(kalin))
-        }
-
-        // Baktığınız yönden Kâbe'ye en kısa yol (işaretli derece: + sağ, − sol).
-        if (hedefCizim != null && !hizali) {
-            val h = Kible.dereceSar(hedefCizim)
-            val isaretli = if (h > 180.0) h - 360.0 else h
-            drawArc(
-                altin.copy(alpha = 0.9f),
-                startAngle = -90f,
-                sweepAngle = isaretli.toFloat(),
-                useCenter = false,
-                topLeft = Offset(merkez.x - izYaricap, merkez.y - izYaricap),
-                size = Size(izYaricap * 2, izYaricap * 2),
-                style = Stroke(kalinlik * 0.55f, cap = StrokeCap.Round),
-            )
-        }
-
-        // Dünya sabit işaretler (kadran). Çentikler `rotate` ile, harfler dik çizilir.
-        val icKenar = r - kalinlik - 2.dp.toPx()
-        rotate(-yonCizim.toFloat(), merkez) {
-            for (i in 0 until 72) {
-                val aci = Math.toRadians(i * 5.0)
-                val uzun = i % 6 == 0
-                val boy = if (uzun) 7.dp.toPx() else 3.dp.toPx()
-                drawLine(
-                    if (uzun) metin.copy(alpha = 0.85f) else ikincil.copy(alpha = 0.8f),
-                    nokta(merkez, icKenar - boy, aci),
-                    nokta(merkez, icKenar, aci),
-                    strokeWidth = (if (uzun) 1.5.dp else 1.dp).toPx(),
-                    cap = StrokeCap.Round,
-                )
-            }
-            ucgen(merkez, icKenar - 8.dp.toPx(), 0.0, 5.dp.toPx(), metin)
-        }
-        val harfYaricap = icKenar - 21.dp.toPx()
-        harfler.forEachIndexed { i, sonuc ->
-            if (i == 0) return@forEachIndexed // Kuzey zaten üçgenle işaretli; "K" üçgenin altında.
-            val aci = Math.toRadians(i * 90.0 - yonCizim)
-            val yer = nokta(merkez, harfYaricap, aci)
-            drawText(
-                sonuc,
-                color = ikincil,
-                topLeft = Offset(yer.x - sonuc.size.width / 2f, yer.y - sonuc.size.height / 2f),
-            )
-        }
-        val kAci = Math.toRadians(-yonCizim)
-        val kYer = nokta(merkez, harfYaricap - 2.dp.toPx(), kAci)
-        drawText(
-            harfler[0],
-            color = metin,
-            topLeft = Offset(kYer.x - harfler[0].size.width / 2f, kYer.y - harfler[0].size.height / 2f),
-        )
-
-        // Baktığınız yön: üstte sabit, aşağı bakan üçgen (halkanın dışına taşmaz).
-        val ust = Offset(merkez.x, merkez.y - r + kalinlik + 1.dp.toPx())
-        val yari = 6.dp.toPx()
-        drawPath(
-            Path().apply {
-                moveTo(ust.x - yari, merkez.y - r)
-                lineTo(ust.x + yari, merkez.y - r)
-                lineTo(ust.x, ust.y + 4.dp.toPx())
-                close()
-            },
-            if (hizali) eylem else metin,
-        )
-
-        if (hedefCizim != null) {
-            // Kâbe: antrasit dolu küp + ince açık kenar + dolu altın kuşak + küçük kapı;
-            // halkanın içinde, kıble açısında.
-            val aci = Math.toRadians(hedefCizim)
-            val vurguRengi = if (hizali) eylem else altin
-            val kenar = 10.dp.toPx() * kabeOturma
-            // Merkez halkanın içinde: küp dönse de (köşegen = kenar·√2) ekran kenarına değmez.
-            val yer = nokta(merkez, r - kalinlik - 2.dp.toPx() - 10.dp.toPx() * 1.45f, aci)
-            rotate(hedefCizim.toFloat(), yer) {
-                val sol = Offset(yer.x - kenar, yer.y - kenar)
-                val boyut = Size(kenar * 2, kenar * 2)
-                drawRect(kabeGovde, topLeft = sol, size = boyut)
-                drawRect(
-                    if (hizali) eylem else metin.copy(alpha = 0.6f),
-                    topLeft = sol,
-                    size = boyut,
-                    style = Stroke(1.dp.toPx()),
-                )
-                // Kuşak (kiswe şeridi): üst üçte birde, DOLU bant.
-                drawRect(
-                    vurguRengi,
-                    topLeft = Offset(sol.x, yer.y - kenar * 0.52f),
-                    size = Size(kenar * 2, kenar * 0.32f),
-                )
-                // Kapı: alt kenarda, ortanın biraz sağında küçük altın dikdörtgen.
-                drawRect(
-                    vurguRengi,
-                    topLeft = Offset(yer.x + kenar * 0.12f, yer.y + kenar * 0.28f),
-                    size = Size(kenar * 0.42f, kenar * 0.72f),
-                )
+    var q = 20f
+    while (q < son - 1f) {
+        rotate(yon * q, Offset.Zero) {
+            val uc = Offset(yon * 1.5f * b, -YARICAP * b)
+            for (d in listOf(-3f, 3f)) {
+                drawLine(Color(0xFF3A2600), Offset(-yon * 2f * b, (d - YARICAP) * b), uc, 2.2f * b, StrokeCap.Round, alpha = alfa)
             }
         }
+        q += 12f
     }
 }
 
-/**
- * Hizaya GİRİŞTE tek seferlik vurgu (titreşimle aynı an): 0→1, 700 ms, sonra sus.
- * Hizadan çıkışta hiçbir şey oynamaz; azaltılmış harekette hiç oynamaz (metin + renk
- * zaten "Kıble yönündesiniz" der — bilgi yalnız hareketle verilmez).
- */
-@Composable
-private fun hizaVurgusu(hizali: Boolean): Float {
-    val azalt = hareketAzaltilmis()
-    val vurgu = remember { Animatable(0f) }
-    LaunchedEffect(hizali) {
-        if (hizali && !azalt) {
-            vurgu.snapTo(0f)
-            vurgu.animateTo(1f, tween(HIZA_VURGU_MS, easing = FastOutSlowInEasing))
-        } else {
-            vurgu.snapTo(0f)
-        }
-    }
-    return vurgu.value
+private fun DrawScope.okCiz(b: Float, alfa: Float) = scale(b, b, Offset.Zero) {
+    drawPath(OK, ALTIN, alpha = alfa)
+    drawPath(OK, ALTIN, alpha = alfa, style = Stroke(3f, join = StrokeJoin.Round))
 }
 
-/** Hizaya girişte Kâbe işareti bir kez büyüyüp yaylanarak oturur (ölçek 1,35 → 1); çıkışta yok. */
-@Composable
-private fun kabeOturmasi(hizali: Boolean): Float {
-    val azalt = hareketAzaltilmis()
-    val olcek = remember { Animatable(1f) }
-    LaunchedEffect(hizali) {
-        if (hizali && !azalt) {
-            olcek.snapTo(KABE_OTURMA_OLCEGI)
-            olcek.animateTo(1f, spring(dampingRatio = Spring.DampingRatioMediumBouncy, stiffness = Spring.StiffnessMediumLow))
-        } else {
-            olcek.snapTo(1f)
-        }
-    }
-    return olcek.value
+private fun DrawScope.seccadeCiz(p: Painter, b: Float, olcek: Float, y: Float, alfa: Float) {
+    val s = Size(116f * olcek * b, 176f * olcek * b)
+    resimCiz(p, Offset(-s.width / 2, y * b - s.height / 2), s, alfa)
 }
 
-private const val HIZA_VURGU_MS = 700
-private const val KABE_OTURMA_OLCEGI = 1.35f
+private fun DrawScope.kabeCiz(p: Painter, b: Float, aci: Float, hale: Float) {
+    val z = Math.toRadians(aci.toDouble())
+    val m = Offset((YARICAP * sin(z)).toFloat() * b, -(YARICAP * cos(z)).toFloat() * b)
+    if (hale > 0f) {
+        val r = 46f * b
+        val c = Color(0xFFFFF2B8)
+        drawCircle(Brush.radialGradient(0f to c.copy(alpha = 0.9f * hale), 0.45f to c.copy(alpha = 0.315f * hale), 1f to c.copy(alpha = 0f), center = m, radius = r), r, m)
+    }
+    drawCircle(ZEMIN, (KR + 2.5f) * b, m, alpha = 1f - hale)
+    drawCircle(Color(0xFFFFF3D2), KR * b, m)
+    resimCiz(p, m + Offset(-15.3f * b, -12.6f * b), Size(30.6f * b, 27f * b))
+}
 
-/** Merkezden `yaricap` uzaklıkta, kuzeyden saat yönünde `aci` (radyan) noktası. */
-private fun nokta(merkez: Offset, yaricap: Float, aci: Double): Offset =
-    Offset(merkez.x + yaricap * sin(aci).toFloat(), merkez.y - yaricap * cos(aci).toFloat())
+/** Pusula güvenilmezken kıble tek çizgi değil geniş bir alandır. */
+private fun DrawScope.genisAlan(b: Float, aci: Float) {
+    val r = (YARICAP + 7f) * b
+    drawArc(
+        Brush.radialGradient(0f to ALTIN.copy(alpha = 0.1f), 0.45f to ALTIN.copy(alpha = 0.35f), 1f to ALTIN.copy(alpha = 0.95f), center = Offset.Zero, radius = r),
+        aci - 90f - 32f, 64f, true, Offset(-r, -r), Size(2 * r, 2 * r),
+    )
+}
 
-/** Dışa bakan üçgen: tepe `yaricap`'ta, `aciDerece` yönünde. */
-private fun DrawScope.ucgen(merkez: Offset, yaricap: Float, aciDerece: Double, boy: Float, renk: Color) {
-    val a = Math.toRadians(aciDerece)
-    val tepe = nokta(merkez, yaricap, a)
-    val tabanMerkez = nokta(merkez, yaricap - boy * 1.4f, a)
-    val dik = Offset(cos(a).toFloat(), sin(a).toFloat())
-    val yol = Path().apply {
-        moveTo(tepe.x, tepe.y)
-        lineTo(tabanMerkez.x + dik.x * boy, tabanMerkez.y + dik.y * boy)
-        lineTo(tabanMerkez.x - dik.x * boy, tabanMerkez.y - dik.y * boy)
+/** Havada çizilecek 8 ve üstünde ilerleyen küçük saat. */
+private fun DrawScope.sekizCiz(b: Float, yol: Path, oran: Float) = scale(b * 0.85f, b * 0.85f, Offset.Zero) {
+    drawCircle(ZEMIN, 34f, Offset.Zero, alpha = 0.9f)
+    drawPath(yol, Color.White, alpha = 0.45f, style = Stroke(3f))
+    val olcu = PathMeasure().apply { setPath(yol, false) }
+    val n = olcu.getPosition(olcu.length * oran)
+    drawRoundRect(Color.White, n + Offset(-7f, -8f), Size(14f, 16f), CornerRadius(4.5f))
+    drawRoundRect(ZEMIN, n + Offset(-4.5f, -5.5f), Size(9f, 11f), CornerRadius(2.5f))
+}
+
+/** Sivri kemer (mihrap): alt orta (0, [y]), yarı en [w], boy [h]. */
+private fun kemer(y: Float, w: Float, h: Float): Path {
+    val t = y - h
+    val u = t + w * 1.15f
+    return Path().apply {
+        moveTo(-w, y)
+        lineTo(-w, u)
+        cubicTo(-w, u - w * 0.62f, -w * 0.42f, u - w * 0.92f, 0f, t)
+        cubicTo(w * 0.42f, u - w * 0.92f, w, u - w * 0.62f, w, u)
+        lineTo(w, y)
         close()
     }
-    drawPath(yol, renk)
 }
 
+private const val KW = 13f
+private val MIHRAP_DIS = kemer(-YARICAP + KW, KW, KW * 2.1f)
+private val MIHRAP_IC = kemer(-YARICAP + KW + 0.5f, KW - 3.4f, KW * 1.62f)
+private val MIHRAP_CIZGI = kemer(-YARICAP + KW + 0.5f, KW - 6.6f, KW * 1.16f)
+private val MIHRAP_UC = Path().apply {
+    moveTo(-6f, -YARICAP - KW - 8.5f)
+    lineTo(6f, -YARICAP - KW - 8.5f)
+    lineTo(0f, -YARICAP - KW - 2f)
+    close()
+}
+private val OK = Path().apply {
+    moveTo(-18f, 33.5f)
+    lineTo(-18f, -12.5f)
+    lineTo(-31f, -12.5f)
+    lineTo(0f, -38.5f)
+    lineTo(31f, -12.5f)
+    lineTo(18f, -12.5f)
+    lineTo(18f, 33.5f)
+    close()
+}
+
+/** Sarılmamış açı → en kısa yol: + sağ, − sol, [-180, 180). */
+private fun isaretli(aci: Float): Float = Math.floorMod((aci * 100).roundToInt() + 18_000, 36_000) / 100f - 180f
+
 private fun derece(aci: Double): Int = aci.roundToInt() % 360
+
+/** "2.400 km": birim ve ayraç cihaz dilinden. */
+@Composable
+private fun kmMetni(km: Int): String {
+    val yerel = LocalConfiguration.current.locales[0]
+    return remember(km, yerel) {
+        MeasureFormat.getInstance(yerel, MeasureFormat.FormatWidth.SHORT, NumberFormat.getIntegerInstance(yerel))
+            .format(Measure(km, MeasureUnit.KILOMETER))
+    }
+}

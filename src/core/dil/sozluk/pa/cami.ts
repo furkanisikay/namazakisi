@@ -250,6 +250,7 @@ export const cami: Sozluk['cami'] = {
     modKapali: 'مسجد وچ چُپ کرن لئی نماز موڈ چالو ہونا چاہیدا اے۔',
     acin: 'چالو کرو',
     camidesiniz: 'تسیں مسجد وچ او · {ad}',
+    camidesinizKisa: 'تسیں مسجد وچ او',
     camideDegilim: 'میں مسجد وچ نہیں آں',
     camideMisiniz: 'کیہ تسیں مسجد وچ او؟ · {ad}',
     hayirErisim: 'نہیں، میں مسجد وچ نہیں آں',
@@ -346,5 +347,14 @@ export const cami: Sozluk['cami'] = {
     hemenCalistir: 'آٹومیشن وچ Run Immediately چُنو۔ نماز دے وقت دی اطلاع تے ٹیپ کرن نال iPhone نماز فوکس تے چلا جاندا اے۔',
     kisayollariAcin: 'Shortcuts کھولو',
     kisayollarAcilamadi: 'Shortcuts نہیں کھل سکی۔ ہو سکدا اے ایپ مٹ گئی ہووے؛ اینوں App Store توں انسٹال کیتا جا سکدا اے۔',
+  },
+  /** iPhone camiden çıkış sorusu (Android `camigeofence_kildiniz_mi` ile aynı söz). */
+  kildinizMi: {
+    sabah: 'کیہ تسیں فجر دی نماز پڑھ لئی؟',
+    ogle: 'کیہ تسیں ظہر دی نماز پڑھ لئی؟',
+    ikindi: 'کیہ تسیں عصر دی نماز پڑھ لئی؟',
+    aksam: 'کیہ تسیں مغرب دی نماز پڑھ لئی؟',
+    yatsi: 'کیہ تسیں عشاء دی نماز پڑھ لئی؟',
+    cuma: 'کیہ تسیں جمعہ دی نماز پڑھ لئی؟',
   },
 };

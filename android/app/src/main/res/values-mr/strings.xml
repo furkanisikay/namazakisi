@@ -12,6 +12,11 @@
   <string name="widget_klasik_genis_aciklama">क्लासिक हिरवे स्वरूप: उलटगणती आणि आजच्या नमाजच्या वेळा</string>
   <string name="widget_ayet_adi">आजची आयत</string>
   <string name="widget_ayet_aciklama">एक आयत आणि तिचे भाषांतर, दररोज फज्रला नवीन</string>
+  <string name="widget_bilgi_adi">तुम्हाला हे माहीत होते का?</string>
+  <string name="widget_bilgi_aciklama">उत्तर पाहा</string>
+  <string name="widget_bilgi_ornek">“Allahu akbar” चा अर्थ काय?</string>
+  <string name="widget_ikisi_adi">आयत · माहिती</string>
+  <string name="widget_ikisi_aciklama">आजची आयत · तुम्हाला हे माहीत होते का?</string>
   <string name="widget_ayar_zemin_palet">ॲपचा रंग (हलकी छटा)</string>
   <string name="widget_ayar_ayet_icerik">चौकोनी आकारात दाखवा</string>
   <string name="widget_ayar_ayet_icerik_meal">भाषांतर</string>
@@ -90,4 +95,6 @@
   <string name="asistan_vakit_okunamadi">नमाजच्या वेळांचा डेटा वाचता आला नाही.</string>
   <string name="asistan_isaretleme_yapilamadi">नमाजची नोंद करता आली नाही.</string>
   <string name="asistan_aciklama">तुम्ही नमाजच्या वेळा विचारू शकता, सध्याची नमाज \"अदा झाली\" म्हणून नोंदवू शकता आणि किब्लाची स्क्रीन उघडू शकता.</string>
+  <string name="saatiniz_doldu">तुमचे घड्याळही चार्ज झाले</string>
+  <string name="saat_sarjda_telefon_calar">चार्ज होत असताना तुमचे घड्याळ वाजत नाही; त्याऐवजी तुमचा फोन वाजतो.</string>
 </resources>

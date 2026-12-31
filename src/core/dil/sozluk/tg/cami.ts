@@ -248,6 +248,7 @@ export const cami: Sozluk['cami'] = {
     modKapali: 'Барои дар масҷид бесадо кардан «Реҷаи намоз» бояд фаъол бошад.',
     acin: 'Фаъол кунед',
     camidesiniz: 'Шумо дар масҷид ҳастед · {ad}',
+    camidesinizKisa: 'Шумо дар масҷид ҳастед',
     camideDegilim: 'Ман дар масҷид нестам',
     camideMisiniz: 'Шумо дар масҷидед? · {ad}',
     hayirErisim: 'Не, ман дар масҷид нестам',
@@ -344,5 +345,14 @@ export const cami: Sozluk['cami'] = {
     hemenCalistir: 'Дар автоматикунонӣ «Фавран иҷро кардан» (Run Immediately)-ро интихоб кунед. Вақте ки огоҳиномаи вақтро пахш мекунед, iPhone ба «Тамаркуз»-и Намоз мегузарад.',
     kisayollariAcin: '«Фармонҳои зуд»-ро кушоед',
     kisayollarAcilamadi: '«Фармонҳои зуд» (Shortcuts) кушода нашуд. Шояд барнома нест карда шуда бошад; онро аз App Store насб карда метавонед.',
+  },
+  /** iPhone camiden çıkış sorusu (Android `camigeofence_kildiniz_mi` ile aynı söz). */
+  kildinizMi: {
+    sabah: 'Намози бомдодро хондед?',
+    ogle: 'Намози пешинро хондед?',
+    ikindi: 'Намози асрро хондед?',
+    aksam: 'Намози шомро хондед?',
+    yatsi: 'Намози хуфтанро хондед?',
+    cuma: 'Намози ҷумъаро хондед?',
   },
 };

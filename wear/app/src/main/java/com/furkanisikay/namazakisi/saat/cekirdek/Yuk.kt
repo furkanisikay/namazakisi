@@ -142,6 +142,8 @@ data class Yuk(
     val ttsDili: String? = null,
     /** Rekât sayma planı (ham JSON, opsiyonel): `ortak/rekat/RekatPlani` çözer. Yoksa saat saymaz. */
     val rekat: String? = null,
+    /** Telefon saatten "Geri al" isteğini işleyebiliyor mu? (opsiyonel; eski telefonda düğme çizilmez) */
+    val geriAlinir: Boolean = false,
 )
 
 sealed class CozumSonucu {
@@ -183,7 +185,7 @@ object YukCozucu {
             // Bozuk dil etiketi yükü geçersiz kılmaz; yalnız bu alan düşer (varsayılan Türkçe ses).
             val ttsDili = o.optString("ttsDili", "").takeIf { TTS_DILI.matches(it) }
             CozumSonucu.Basarili(
-                Yuk(surum, o.getString("konumAdi"), kerahat, gunler, plan, canli, konumCoz(o.opt("konum")), uyandirma, anonsYeri, ttsDili, o.optJSONObject("rekat")?.toString()),
+                Yuk(surum, o.getString("konumAdi"), kerahat, gunler, plan, canli, konumCoz(o.opt("konum")), uyandirma, anonsYeri, ttsDili, o.optJSONObject("rekat")?.toString(), o.opt("geriAlinir") == true),
             )
         } catch (_: Exception) {
             CozumSonucu.Gecersiz

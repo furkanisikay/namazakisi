@@ -135,7 +135,7 @@ it('kuşluğu günlük akışa ve hatırlatmaya ekler', async () => {
 });
 
 it('yatsıyı alışılan saatten önce hatırlatır, geri alınca eski ayar döner', async () => {
-    const eski = { ...varsayilanYatisAyarlari(), saat: 0, dakika: 30 };
+    const eski = varsayilanYatisAyarlari();
     mockYatis = eski;
     await ac({ id: 'erkenYatsi', vakit: 'yatsi', ek: { esikDk: 22 * 60, gece: 9, sabah: 8, gecGece: 7, gecSabah: 2 } });
     await waitFor(() => expect(screen.getByText('Erken kıldığınız 9 gecenin sabahında 8 kez kalktınız. Geç kıldığınız 7 gecede 2 kez.')).toBeTruthy());
@@ -149,6 +149,22 @@ it('yatsıyı alışılan saatten önce hatırlatır, geri alınca eski ayar dö
     await fireEvent.press(screen.getByTestId('koc-ikincil'));
     await waitFor(() => expect((mockYatis as YatisAyarlari).aktif).toBe(false));
     expect(mockYatis).toEqual(eski);
+});
+
+it('NÖBETÇİ: kapalı duran kişisel yatış düzeni silinmez; yalnız saat ve yatağa en yakın adım değişir', async () => {
+    const v = varsayilanYatisAyarlari();
+    const [adim] = v.adimlar;
+    const uzak = { ...adim, esikDk: 60, kanallar: { bildirim: true, titresim: true } };
+    mockYatis = { ...v, saat: 0, dakika: 30, adimlar: [uzak, { ...adim, kanallar: { sesli: true } }] };
+    await ac({ id: 'erkenYatsi', vakit: 'yatsi', ek: { esikDk: 22 * 60, gece: 9, sabah: 8, gecGece: 7, gecSabah: 2 } });
+    await fireEvent.press(await screen.findByTestId('koc-birincil'));
+    await waitFor(() => expect((mockYatis as YatisAyarlari).aktif).toBe(true));
+    const { saat, dakika, muhasebe, adimlar } = mockYatis as YatisAyarlari;
+    expect([saat, dakika, muhasebe]).toEqual([22, 0, true]);
+    expect(adimlar.map((a) => a.esikDk)).toEqual([60, 15]);
+    expect(adimlar[0].kanallar).toMatchObject({ bildirim: true, titresim: true });
+    expect(adimlar[1].kanallar.sesli).toBe(true);
+    expect(adimlar[1].kanallar.bildirim).not.toBe(true);
 });
 
 it('vaktin erken bittiği günü yazar, hatırlatmayı öne alır', async () => {

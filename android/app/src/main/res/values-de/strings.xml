@@ -12,6 +12,11 @@
   <string name="widget_klasik_genis_aciklama">Klassischer grüner Look: Countdown und die heutigen Gebetszeiten</string>
   <string name="widget_ayet_adi">Vers des Tages</string>
   <string name="widget_ayet_aciklama">Ein Vers mit Übersetzung, täglich zu Fajr erneuert</string>
+  <string name="widget_bilgi_adi">Wussten Sie schon?</string>
+  <string name="widget_bilgi_aciklama">Antwort anzeigen</string>
+  <string name="widget_bilgi_ornek">Was bedeutet „Allahu akbar“?</string>
+  <string name="widget_ikisi_adi">Vers · Wissen</string>
+  <string name="widget_ikisi_aciklama">Vers des Tages · Wussten Sie schon?</string>
   <string name="widget_ayar_zemin_palet">App-Farbe (heller Ton)</string>
   <string name="widget_ayar_ayet_icerik">In quadratischer Größe anzeigen</string>
   <string name="widget_ayar_ayet_icerik_meal">Übersetzung</string>
@@ -90,4 +95,6 @@
   <string name="asistan_vakit_okunamadi">Die Gebetszeiten konnten nicht gelesen werden.</string>
   <string name="asistan_isaretleme_yapilamadi">Das Gebet konnte nicht markiert werden.</string>
   <string name="asistan_aciklama">Sie können nach den Gebetszeiten fragen, das aktuelle Gebet als gebetet markieren und den Qibla-Bildschirm öffnen.</string>
+  <string name="saatiniz_doldu">Ihre Uhr ist auch geladen</string>
+  <string name="saat_sarjda_telefon_calar">Ihre Uhr klingelt nicht, während sie lädt; dann klingelt Ihr Telefon.</string>
 </resources>

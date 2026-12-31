@@ -12,6 +12,11 @@
   <string name="widget_klasik_genis_aciklama">Giao diện xanh cổ điển: đếm ngược và giờ Salah hôm nay</string>
   <string name="widget_ayet_adi">Câu Kinh hôm nay</string>
   <string name="widget_ayet_aciklama">Một câu Kinh kèm bản dịch, đổi mới mỗi ngày vào giờ Fajr</string>
+  <string name="widget_bilgi_adi">Bạn có biết?</string>
+  <string name="widget_bilgi_aciklama">Xem câu trả lời</string>
+  <string name="widget_bilgi_ornek">“Allahu akbar” nghĩa là gì?</string>
+  <string name="widget_ikisi_adi">Câu Kinh · Kiến thức</string>
+  <string name="widget_ikisi_aciklama">Câu Kinh hôm nay · Bạn có biết?</string>
   <string name="widget_ayar_zemin_palet">Màu ứng dụng (tông sáng)</string>
   <string name="widget_ayar_ayet_icerik">Ở kích thước vuông, hiển thị</string>
   <string name="widget_ayar_ayet_icerik_meal">Bản dịch</string>
@@ -90,4 +95,6 @@
   <string name="asistan_vakit_okunamadi">Không đọc được dữ liệu giờ Salah.</string>
   <string name="asistan_isaretleme_yapilamadi">Không thể đánh dấu Salah.</string>
   <string name="asistan_aciklama">Bạn có thể hỏi giờ Salah, đánh dấu Salah hiện tại là đã hành lễ và mở màn hình Qiblah.</string>
+  <string name="saatiniz_doldu">Đồng hồ của bạn cũng đã sạc đầy</string>
+  <string name="saat_sarjda_telefon_calar">Đồng hồ không đổ chuông khi đang sạc; điện thoại sẽ đổ chuông thay.</string>
 </resources>

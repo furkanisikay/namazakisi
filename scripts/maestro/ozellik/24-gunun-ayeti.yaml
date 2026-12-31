@@ -1,16 +1,13 @@
 # tohum: ozellik
-# Günün ayeti (#380, #381): Ayarlar satırından sayfa (Arapça + meal + künye, önceki günler),
-# ardından "Widget ve duvar kâğıdı" ayarı. Duvar kâğıdı anahtarı yalnız onay penceresine kadar
-# götürülür ("Vazgeçin"): emülatörün duvar kâğıdı değiştirilmez.
+# Günün ayeti: Ayarlar'ın üstündeki karttan ekran; önceki ayet, görünüm, sıklık, paylaşma, kalem ve
+# "Widget ve diğerleri". Duvar kâğıdı anahtarı yalnız onay penceresine kadar götürülür ("Vazgeçin"):
+# emülatörün duvar kâğıdı değiştirilmez.
 appId: com.furkanisikay.namazakisi
 ---
 - runFlow: _ayarlar.yaml
-- runFlow:
-    file: _liste-kaydir.yaml
-    env:
-      HEDEF: "(Günün ayeti|Verse of the day)\\..*"
+- takeScreenshot: ozk/58-ayarlar-ayet-karti
 - tapOn:
-    text: "(Günün ayeti|Verse of the day)\\..*"
+    id: "ayarlar-gunun-ayeti"
 - waitForAnimationToEnd:
     timeout: 3000
 - extendedWaitUntil:
@@ -23,13 +20,13 @@ appId: com.furkanisikay.namazakisi
     when:
       platform: Android
     commands:
-      - scrollUntilVisible:
-          element:
-            id: "gunun-ayeti-gorsel-paylas"
-          direction: DOWN
-          timeout: 30000
       - tapOn:
-          id: "gunun-ayeti-gorsel-paylas"
+          id: "gunun-ayeti-paylas-ac"
+      - waitForAnimationToEnd:
+          timeout: 3000
+      - takeScreenshot: ozk/59g-gunun-ayeti-paylas
+      - tapOn:
+          id: "gunun-ayeti-baska-arka"
       - extendedWaitUntil:
           visible:
             id: "ayet-paylas-onizleme"
@@ -44,6 +41,13 @@ appId: com.furkanisikay.namazakisi
       - takeScreenshot: ozk/59b-ayet-paylas-logosuz
       - tapOn:
           id: "ayet-paylas-logo-anahtar"
+      - tapOn:
+          id: "ayet-paylas-arapca"
+      - waitForAnimationToEnd:
+          timeout: 3000
+      - takeScreenshot: ozk/59h-ayet-paylas-arapcasiz
+      - tapOn:
+          id: "ayet-paylas-arapca"
       # Önizleme sabittir, ortadan kaydırma işlemez: ayar listesinin üstünden kaydırılır.
       - swipe:
           start: "50%, 74%"
@@ -88,52 +92,99 @@ appId: com.furkanisikay.namazakisi
       - takeScreenshot: ozk/59d-ayet-paylas-menu
       - pressKey: Back
       - pressKey: Back
-- scrollUntilVisible:
-    element:
-      id: "gunun-ayeti-tanzil"
-    direction: DOWN
-    timeout: 30000
-    waitToSettleTimeoutMs: 1500
-- takeScreenshot: ozk/60-gunun-ayeti-onceki
-- scrollUntilVisible:
-    element:
-      text: "(Widget ve duvar kâğıdı|Widget and wallpaper)\\..*"
-    direction: UP
-    timeout: 30000
-    waitToSettleTimeoutMs: 1500
-- tapOn:
-    text: "(Widget ve duvar kâğıdı|Widget and wallpaper)\\..*"
-- waitForAnimationToEnd:
-    timeout: 3000
-- takeScreenshot: ozk/61-gunun-ayeti-ayar
-# Sıklık: saatte bir seçilir, sayfa o saatin ayetini ve saatleriyle önceki ayetleri gösterir; sonra geri alınır.
-- tapOn:
-    text: "(1 saat|1 hour)"
-- waitForAnimationToEnd:
-    timeout: 3000
-- takeScreenshot: ozk/61a-gunun-ayeti-siklik
-- runFlow:
-    when:
-      platform: Android
-    commands:
-      - pressKey: Back
-      - scrollUntilVisible:
-          element:
-            id: "gunun-ayeti-tanzil"
-          direction: DOWN
-          timeout: 30000
-          waitToSettleTimeoutMs: 1500
-      - takeScreenshot: ozk/61b-gunun-ayeti-onceki-ayetler
-      - scrollUntilVisible:
-          element:
-            text: "(Widget ve duvar kâğıdı|Widget and wallpaper)\\..*"
-          direction: UP
-          timeout: 30000
-          waitToSettleTimeoutMs: 1500
       - tapOn:
-          text: "(Widget ve duvar kâğıdı|Widget and wallpaper)\\..*"
+          id: "gunun-ayeti-geri"
       - waitForAnimationToEnd:
           timeout: 3000
+- tapOn:
+    id: "gunun-ayeti-onceki"
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: ozk/60-gunun-ayeti-onceki
+- tapOn:
+    id: "gunun-ayeti-zaman"
+- waitForAnimationToEnd:
+    timeout: 3000
+# Sıklık: kaydırıcı en sığa çekilir, ekran o saatin ayetini gösterir; sonra geri alınır.
+- tapOn:
+    id: "gunun-ayeti-siklik-ac"
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: ozk/61-gunun-ayeti-siklik
+- swipe:
+    from:
+      id: "gunun-ayeti-siklik-kaydirici"
+    direction: RIGHT
+    duration: 800
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: ozk/61a-gunun-ayeti-siklik-saatlik
+- tapOn:
+    id: "gunun-ayeti-geri"
+- waitForAnimationToEnd:
+    timeout: 3000
+- tapOn:
+    id: "gunun-ayeti-onceki"
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: ozk/61b-gunun-ayeti-onceki-saat
+- tapOn:
+    id: "gunun-ayeti-siklik-ac"
+- waitForAnimationToEnd:
+    timeout: 3000
+- swipe:
+    from:
+      id: "gunun-ayeti-siklik-kaydirici"
+    direction: LEFT
+    duration: 800
+- waitForAnimationToEnd:
+    timeout: 3000
+- tapOn:
+    id: "gunun-ayeti-geri"
+- waitForAnimationToEnd:
+    timeout: 3000
+# Görünüm: açık bir gök ve düz zemin; varsayılana dönülür.
+- tapOn:
+    id: "gorunum-kusluk"
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: ozk/61c-gunun-ayeti-kusluk
+- tapOn:
+    id: "gorunum-vakit"
+- waitForAnimationToEnd:
+    timeout: 3000
+- tapOn:
+    id: "gunun-ayeti-kalem"
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: ozk/61d-gunun-ayeti-kalem
+- tapOn:
+    id: "gunun-ayeti-tamam"
+- waitForAnimationToEnd:
+    timeout: 3000
+- tapOn:
+    id: "gunun-ayeti-digerleri"
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: ozk/61e-gunun-ayeti-digerleri
+- tapOn:
+    id: "gunun-ayeti-geri"
+- waitForAnimationToEnd:
+    timeout: 3000
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - tapOn:
+          id: "gunun-ayeti-kur"
+      - waitForAnimationToEnd:
+          timeout: 3000
+      - takeScreenshot: ozk/62a-gunun-ayeti-kurulum
+      - tapOn:
+          id: "gunun-ayeti-nasil-duracak"
+      - waitForAnimationToEnd:
+          timeout: 1000
+      - takeScreenshot: ozk/62b-gunun-ayeti-nasil-duracak
 - runFlow:
     when:
       platform: Android
@@ -145,5 +196,3 @@ appId: com.furkanisikay.namazakisi
       - takeScreenshot: ozk/62-gunun-ayeti-duvar-onay
       - tapOn:
           text: "(Vazgeçin|Cancel)"
-- tapOn:
-    text: "(Günde bir|Once a day)"

@@ -12,6 +12,11 @@
   <string name="widget_klasik_genis_aciklama">کلاسیک ہری شکل: اُلٹی گنتی تے اج دے نماز دے وقت</string>
   <string name="widget_ayet_adi">اج دی آیت</string>
   <string name="widget_ayet_aciklama">اک آیت، ہر روز فجر ویلے نویں</string>
+  <string name="widget_bilgi_adi">کیہ تہانوں پتا سی؟</string>
+  <string name="widget_bilgi_aciklama">جواب ویکھو</string>
+  <string name="widget_bilgi_ornek">”اَللَّهُ أَكْبَرُ“ دا مطلب کیہ اے؟</string>
+  <string name="widget_ikisi_adi">آیت · جانکاری</string>
+  <string name="widget_ikisi_aciklama">اج دی آیت · کیہ تہانوں پتا سی؟</string>
   <string name="widget_ayar_zemin_palet">ایپ دا رنگ (ہلکا رنگ)</string>
   <string name="widget_ayar_ayet_icerik">چورس سائز وچ وکھاؤ</string>
   <string name="widget_ayar_ayet_icerik_meal">ترجمہ</string>
@@ -90,4 +95,6 @@
   <string name="asistan_vakit_okunamadi">نماز دے وقتاں دی معلومات پڑھی نہیں جا سکی۔</string>
   <string name="asistan_isaretleme_yapilamadi">نماز تے نشان نہیں لگ سکیا۔</string>
   <string name="asistan_aciklama">نماز دے وقت پچھے جا سکدے نیں، موجودہ نماز تے ادا ہو گئی دا نشان لایا جا سکدا اے تے قبلہ والی سکرین کھولی جا سکدی اے۔</string>
+  <string name="saatiniz_doldu">تہاڈی گھڑی وی چارج ہو گئی</string>
+  <string name="saat_sarjda_telefon_calar">گھڑی چارج ہوندیاں نہیں وجدی؛ ایس صورت وچ فون وجدا اے۔</string>
 </resources>

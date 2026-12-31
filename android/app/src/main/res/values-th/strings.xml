@@ -12,6 +12,11 @@
   <string name="widget_klasik_genis_aciklama">รูปลักษณ์สีเขียวแบบคลาสสิก: การนับถอยหลังและเวลาละหมาดของวันนี้</string>
   <string name="widget_ayet_adi">อายะฮ์ประจำวัน</string>
   <string name="widget_ayet_aciklama">อายะฮ์และคำแปลที่เปลี่ยนใหม่ทุกวันตอนซุบฮ์</string>
+  <string name="widget_bilgi_adi">ทราบหรือไม่</string>
+  <string name="widget_bilgi_aciklama">ดูคำตอบ</string>
+  <string name="widget_bilgi_ornek">“Allahu akbar” แปลว่าอะไร</string>
+  <string name="widget_ikisi_adi">อายะฮ์ · เกร็ดความรู้</string>
+  <string name="widget_ikisi_aciklama">อายะฮ์ประจำวัน · ทราบหรือไม่</string>
   <string name="widget_ayar_zemin_palet">สีของแอป (โทนสว่าง)</string>
   <string name="widget_ayar_ayet_icerik">ที่ขนาดสี่เหลี่ยมจัตุรัส ให้แสดง</string>
   <string name="widget_ayar_ayet_icerik_meal">คำแปล</string>
@@ -90,4 +95,6 @@
   <string name="asistan_vakit_okunamadi">อ่านข้อมูลเวลาละหมาดไม่ได้</string>
   <string name="asistan_isaretleme_yapilamadi">ทำเครื่องหมายละหมาดไม่สำเร็จ</string>
   <string name="asistan_aciklama">คุณถามเวลาละหมาด ทำเครื่องหมายว่าละหมาดเวลาปัจจุบันแล้ว และเปิดหน้าจอกิบลัตได้</string>
+  <string name="saatiniz_doldu">นาฬิกาของคุณก็ชาร์จเต็มแล้ว</string>
+  <string name="saat_sarjda_telefon_calar">นาฬิกาจะไม่ดังขณะชาร์จ โทรศัพท์จะดังแทน</string>
 </resources>

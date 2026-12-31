@@ -13,24 +13,28 @@ Uygulamanın veri taşıdığı ve sakladığı her yolun envanteri, bugünkü k
 | Yol | Ne taşır | Bugünkü koruma | PQ riski |
 |---|---|---|---|
 | Cihaz içi depolama (AsyncStorage, `Depolama.ts`) | Kayıtlar, ayarlar, konum | Uygulama sanal alanı; Android `allowBackup="false"` | Yok (ağdan geçmez) |
-| İşaretleme ve hatırlatma izi (`kildimIzi.ts`, `KILDIM_IZI`, `HATIRLATMA_IZI`) | Kıldım'ın anı ve nereden basıldığı, hatırlatmanın bildirim merkezinde durduğu süre; son 90 gün | Uygulama sanal alanı; yedeğe, eşitlemeye ve tanı raporuna GİRMEZ | Yok (ağdan geçmez) |
+| İşaretleme ve hatırlatma izi (`kildimIzi.ts`, `KILDIM_IZI`, `HATIRLATMA_IZI`) | Kıldım'ın anı ve nereden basıldığı, hatırlatmanın bildirim merkezinde durduğu süre; son 90 gün | Uygulama sanal alanı; uygulamanın yedeğine, eşitlemeye ve tanı raporuna GİRMEZ (iPhone'un kendi yedeği ayrı satırda) | Yok (ağdan geçmez) |
 | Rekât sayma (hareket algılayıcısı) | Ham ölçüm yalnız bellekte, sayıldığı an atılır; kalıcı tek iz namazın başlangıç anı (`KILDIM_IZI`) | Yazılmaz, gönderilmez | Yok |
 | Güvenli depo (`expo-secure-store`) | Eşitleme anahtarı, Drive belirteci | Keystore / Keychain | Yok |
+| iPhone'un kendi yedeği (iCloud/Finder) | AsyncStorage'ın tamamı: kayıtlar, ayarlar, konum, işaretleme izi (güvenli depo anahtarları girmez) | Apple hesabının yedek şifrelemesi; sahip kararıyla açık (`app.json > RCTAsyncStorageExcludeFromBackup: false`, kitaplık varsayılanı dışlar): başka kurtarma yolu yok. Nöbetçi: `iosYedekKapsami.test.ts` | Apple'a bağlı |
 | Yerel yedek dosyası (`yedekSifreleme.ts`) | Ayarlar (konum dahil), kayıtlar | secretbox, ama anahtar kaynak kodda herkese açık: dosyayı alan herkes açar | PQ değil, bugünkü sorun (bkz. Açık işler) |
 | Cihazlar arası eşitleme (Drive `appDataFolder`, iCloud) | Kayıtlar, ayarlar | Paroladan scrypt + secretbox, uçtan uca | Yok: TLS kırılsa da şifreli metin görünür |
 | Cihaz ağı (telefon → TV, telefon ↔ tablet) | Durum, konum | AES-256-GCM, anahtar QR'la bant dışı | Yok |
 | Wear OS / Apple Watch | Vakitler, "Kıldım" | Wear OS Data Layer: Bluetooth yoksa Google bulutu üzerinden, Google'a göre uçtan uca şifreli; Apple Watch: WatchConnectivity | Platformun elinde, uygulama müdahale edemez |
 | Harita (`tiles.openfreemap.org`) | Bakılan bölgenin kareleri = yaklaşık konum | TLS | Sunucu X25519MLKEM768 destekliyor; iOS 26+ ve Android (paketli Conscrypt) PQ |
+| Yer adı sorgusu (`reverseGeocodeAsync`: Android'de Google, iPhone'da Apple) | ~1 km'ye yuvarlanmış koordinat; her çağrı `core/konum/adresSorgusu.ts`'ten geçer (tam nokta cihazda kalır), nöbetçi `adresSorgusu.test.ts` | Telefonun kendi hizmeti | Platformun elinde |
 | İl/ilçe listesi (`api.turkiyeapi.dev`) | Seçilen il/ilçe | TLS | Sunucu destekliyor; iki platformda PQ |
 | Google oturum ve Drive (`oauth2.googleapis.com`, `www.googleapis.com`) | Belirteç, şifreli eşitleme verisi | TLS + uçtan uca | Sunucu destekliyor; içerik zaten şifreli |
 | Hafız kaydı (`cdn.islamic.network`, namaz rehberi) | Yalnız dinlenen âyetin numarası | TLS | Sunucu yalnız X25519 (2026-12-24); taşınan veri herkese açık, risk yok |
+| Cuma hutbesi metni (`cdn.jsdelivr.net`, `HutbeServisi.ts`) | Yalnız dil dosyasının adı (`tr.json` / `en.json`) | TLS | Sunucu destekliyor; veri herkese açık |
+| Hutbenin sesi (`dinhizmetleri.diyanet.gov.tr`, yalnız "Dinleyin"e basınca) | Yalnız ses dosyasının adı | TLS | Sunucu yalnız X25519 (2026-12-30); veri herkese açık, risk yok |
 | Güncelleme denetimi (`api.github.com`) | Yalnız depo adı (herkese açık) | TLS | Sunucu yalnız X25519; taşınan veri herkese açık, risk yok |
 | Güncelleme indirme (`github.com` → `release-assets.githubusercontent.com`) | Herkese açık APK | TLS + Android imza denetimi | Yönlendirme yalnız X25519, dosya sunucusu PQ; veri herkese açık |
 | CI gizli anahtarları, APK/IPA imzası | İmza anahtarları | GitHub şifreli sırları, platform imza şemaları | İmza "sonra çöz" tehdidine girmez; Android/Apple PQ imza şeması sunmuyor |
 
 ## İstemci tarafı TLS
 - **iOS 26 ve sonrası:** `URLSession` X25519MLKEM768'i kendiliğinden önerir (Apple, "Prepare your network for quantum-secure encryption in TLS"); uygulamada iş yok.
-- **Android:** platform Conscrypt'te PQ varsayılanı bir aconfig bayrağının arkasında, AOSP'de açık değil (2026-12). Bu yüzden uygulama paketli `org.conscrypt:conscrypt-android` (≥ 2.7.0, Apache-2.0; `Platform.pqcDefaultEnabled` statik olarak `true`) taşır ve `KuantumSonrasiTls.kur` onu RN `OkHttpClientProvider`'a ve MapLibre `HttpRequestUtil`'e (yansıma: kütüphane `implementation` bağımlılığı, derleme yolunda görünmez) verir. Maliyet Play'de cihaz başına ~2,8 MB.
+- **Android:** platform Conscrypt'te PQ varsayılanı bir aconfig bayrağının arkasında, AOSP'de açık değil (2026-12). Bu yüzden uygulama paketli `org.conscrypt:conscrypt-android` (≥ 2.7.0, Apache-2.0; `Platform.pqcDefaultEnabled` statik olarak `true`) taşır ve `KuantumSonrasiTls.kur` onu RN `OkHttpClientProvider`'a ve MapLibre `HttpRequestUtil`'e (yansıma: kütüphane `implementation` bağımlılığı, derleme yolunda görünmez) verir. Açılışta yalnız iki kanca takılır, Conscrypt ilk istemci istenince kurulur (alarm/widget için uyanan süreç ağ kullanmaz). MapLibre'de kanca `ModuleProvider.createHttpRequest`'tir: her istek oradan geçer, yani ilk istek de korunur; istemciyi `Application.onCreate`'te verme, `HttpRequestImpl` `MapLibre.getInstance`'tan önce yüklenirse sınıf süreç boyunca bozulur. Maliyet Play'de cihaz başına ~2,8 MB.
 - **Yeni bir OkHttp istemcisi kuran kütüphane eklenirse** (ya da MapLibre `transformRequest` kullanılırsa, `MLRNTransformRequestModule` kendi istemcisini kurar) o istemci platform TLS'ine döner: aynı fabrikayı ona da ver.
 - **Sistem geneline `Security.insertProviderAt(Conscrypt…)` KOYMA:** Keystore anahtarlarıyla şifre sağlayıcı seçimini değiştirir (`expo-secure-store`); fabrika yalnız OkHttp istemcilerine verilir. Conscrypt kurulamazsa platform TLS'ine düşülür (bağlantı kopmasın).
 

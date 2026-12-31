@@ -12,6 +12,11 @@
   <string name="widget_klasik_genis_aciklama">Xuyanga kesk a klasîk: jimartin û demên nimêjê yên îro</string>
   <string name="widget_ayet_adi">Ayeta rojê</string>
   <string name="widget_ayet_aciklama">Ayetek bi nivîsa Erebî, her roj di dema Sibê de nû dibe</string>
+  <string name="widget_bilgi_adi">We ev dizanî?</string>
+  <string name="widget_bilgi_aciklama">Bersivê bibînin</string>
+  <string name="widget_bilgi_ornek">“Allahu akbar” tê çi wateyê?</string>
+  <string name="widget_ikisi_adi">Ayet · Zanîn</string>
+  <string name="widget_ikisi_aciklama">Ayeta rojê · We ev dizanî?</string>
   <string name="widget_ayar_zemin_palet">Rengê sepanê (tonê ronî)</string>
   <string name="widget_ayar_ayet_icerik">Di mezinahiya çargoşe de nîşan bidin</string>
   <string name="widget_ayar_ayet_icerik_meal">Werger</string>
@@ -90,4 +95,6 @@
   <string name="asistan_vakit_okunamadi">Daneyên demên nimêjê nehatin xwendin.</string>
   <string name="asistan_isaretleme_yapilamadi">Nimêj nehate nîşankirin.</string>
   <string name="asistan_aciklama">Hûn dikarin demên nimêjê bipirsin, nimêja niha wekî kirî nîşan bikin û dîmena Qibleyê vekin.</string>
+  <string name="saatiniz_doldu">Saeta we jî tije bû</string>
+  <string name="saat_sarjda_telefon_calar">Dema ku saeta we tê barkirin lê nade; li şûna wê telefona we lê dide.</string>
 </resources>

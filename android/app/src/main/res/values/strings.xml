@@ -13,6 +13,11 @@
   <!-- Günün ayeti widget'ı (#380); ayet metinleri yükle gelir (JS), burada yalnız seçici ve ayar -->
   <string name="widget_ayet_adi">Günün ayeti</string>
   <string name="widget_ayet_aciklama">Her gün imsakta yenilenen bir ayet ve meali</string>
+  <string name="widget_bilgi_adi">Bunu biliyor muydunuz?</string>
+  <string name="widget_bilgi_aciklama">Her gün yeni bir soru; cevabı dokununca açılır</string>
+  <string name="widget_bilgi_ornek">“Allâhü ekber” ne demek?</string>
+  <string name="widget_ikisi_adi">Ayet ve bilgi</string>
+  <string name="widget_ikisi_aciklama">Her gün bir ayet, altında kısa bir soru</string>
   <string name="widget_ayar_zemin_palet">Uygulama rengi (açık ton)</string>
   <string name="widget_ayar_ayet_icerik">Kare boyutta gösterilsin</string>
   <string name="widget_ayar_ayet_icerik_meal">Meal</string>
@@ -100,4 +105,6 @@
   <string name="asistan_vakit_okunamadi">Vakit bilgisi okunamadı.</string>
   <string name="asistan_isaretleme_yapilamadi">İşaretleme yapılamadı.</string>
   <string name="asistan_aciklama">Namaz vakitlerini sorabilir, şu anki vakti kılındı olarak işaretleyebilir ve Kıble ekranını açabilirsiniz.</string>
+  <string name="saatiniz_doldu">Saatiniz de doldu</string>
+  <string name="saat_sarjda_telefon_calar">Saatiniz şarjdayken çalmaz; o zaman telefonunuz çalar.</string>
 </resources>

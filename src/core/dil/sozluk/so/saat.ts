@@ -9,6 +9,7 @@ export const saat: Sozluk['saat'] = {
       'Kaliya curcurkaaga ayaa gariira, sidaas darteed qofka kuu dhow jiifa ma toosayo. Haddii aadan ka damin saacadda, taleefankaagu wuxuu u dhawaaqayaa kayd ahaan {dk} daqiiqo kadib. Haddii Namaz Akışı uusan ku jirin saacaddaada ama uusan cusbayn, taleefankaagu subax kasta wuxuu dhawaaqayaa {dk} daqiiqo daahid ah.',
     saatAciklamaIos:
       'Kaliya curcurkaaga ayaa gariira, sidaas darteed qofka kuu dhow jiifa ma toosayo. Haddii aadan ka damin saacadda, iPhone-kaagu wuxuu u dhawaaqayaa kayd ahaan {dk} daqiiqo kadib.',
+    yedekAciklama: 'Haddii aadan ka damin saacadda, taleefankaagu wuxuu u dhawaaqayaa kayd ahaan {dk} daqiiqo kadib.',
     ikisiBaslik: 'Labadaba',
     ikisiAciklama: 'Saacadda iyo taleefanku way wada dhawaaqaan; ka damintiisa saacadda waxay sidoo kale aamusisaa taleefanka.',
     ikisiAciklamaIos: 'Saacadda iyo iPhone-ku way wada dhawaaqaan; ka damintiisa saacadda waxay sidoo kale aamusisaa iPhone-ka.',

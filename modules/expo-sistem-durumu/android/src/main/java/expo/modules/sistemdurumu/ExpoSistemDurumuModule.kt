@@ -164,6 +164,9 @@ class ExpoSistemDurumuModule : Module() {
                 addAction(PowerManager.ACTION_POWER_SAVE_MODE_CHANGED)
                 addAction(Intent.ACTION_POWER_CONNECTED)
                 addAction(Intent.ACTION_POWER_DISCONNECTED)
+                // `isCharging` fişe takılma anında değil, bu iki yayınla değişir.
+                addAction(BatteryManager.ACTION_CHARGING)
+                addAction(BatteryManager.ACTION_DISCHARGING)
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
                     addAction(ConnectivityManager.ACTION_RESTRICT_BACKGROUND_CHANGED)
                 }

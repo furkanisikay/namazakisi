@@ -17,7 +17,7 @@ async function oku(): Promise<DunyaSehirVerisi | null> {
     await varlik.downloadAsync();
     const uri = varlik.localUri ?? varlik.uri;
     if (!uri) return null;
-    const veri = dunyaVerisiniCoz(await new File(uri).text());
+    const veri = await dunyaVerisiniCoz(await new File(uri).text());
     return veri.sehirler.length ? veri : null;
   } catch (e) {
     Logger.warn('DunyaSehirVerisi', 'Şehir listesi okunamadı', e);

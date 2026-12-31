@@ -13,6 +13,11 @@
   <string name="widget_klasik_genis_aciklama">Rupa hijau klasik: kiraan detik dan waktu solat hari ini</string>
   <string name="widget_ayet_adi">Ayat hari ini</string>
   <string name="widget_ayet_aciklama">Satu ayat dan terjemahannya, diperbaharui setiap hari pada waktu Subuh</string>
+  <string name="widget_bilgi_adi">Tahukah anda?</string>
+  <string name="widget_bilgi_aciklama">Lihat jawapan</string>
+  <string name="widget_bilgi_ornek">Apakah maksud “Allahu akbar”?</string>
+  <string name="widget_ikisi_adi">Ayat · Info</string>
+  <string name="widget_ikisi_aciklama">Ayat hari ini · Tahukah anda?</string>
   <string name="widget_ayar_zemin_palet">Warna aplikasi (ton cerah)</string>
   <string name="widget_ayar_ayet_icerik">Pada saiz segi empat, paparkan</string>
   <string name="widget_ayar_ayet_icerik_meal">Terjemahan</string>
@@ -91,4 +96,6 @@
   <string name="asistan_vakit_okunamadi">Maklumat waktu solat tidak dapat dibaca.</string>
   <string name="asistan_isaretleme_yapilamadi">Solat tidak dapat ditandakan.</string>
   <string name="asistan_aciklama">Anda boleh bertanya tentang waktu solat, menandakan solat semasa sebagai ditunaikan dan membuka skrin kiblat.</string>
+  <string name="saatiniz_doldu">Jam tangan anda juga sudah penuh</string>
+  <string name="saat_sarjda_telefon_calar">Jam tangan anda tidak berbunyi ketika dicas; telefon anda yang berbunyi.</string>
 </resources>

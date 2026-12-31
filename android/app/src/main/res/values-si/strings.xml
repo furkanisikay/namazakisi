@@ -13,6 +13,11 @@
   <string name="widget_klasik_genis_aciklama">සම්භාව්‍ය කොළ පෙනුම: ගණන් කිරීම සහ අද සලාත් වේලාවන්</string>
   <string name="widget_ayet_adi">දවසේ ආයතය</string>
   <string name="widget_ayet_aciklama">ආයතයක් සහ එහි පරිවර්තනය, දිනපතා ෆජ්ර් වේලාවේ අලුත් වේ</string>
+  <string name="widget_bilgi_adi">ඔබ මෙය දැන සිටියාද?</string>
+  <string name="widget_bilgi_aciklama">පිළිතුර බලන්න</string>
+  <string name="widget_bilgi_ornek">“Allahu akbar” යන්නෙහි තේරුම කුමක්ද?</string>
+  <string name="widget_ikisi_adi">ආයතය · දැනුම</string>
+  <string name="widget_ikisi_aciklama">දවසේ ආයතය · ඔබ මෙය දැන සිටියාද?</string>
   <string name="widget_ayar_zemin_palet">යෙදුමේ වර්ණය (ලා පැහැය)</string>
   <string name="widget_ayar_ayet_icerik">සමචතුරස්‍ර ප්‍රමාණයේදී පෙන්වන්න</string>
   <string name="widget_ayar_ayet_icerik_meal">පරිවර්තනය</string>
@@ -91,4 +96,6 @@
   <string name="asistan_vakit_okunamadi">සලාත් වේලා දත්ත කියවිය නොහැකි විය.</string>
   <string name="asistan_isaretleme_yapilamadi">සලාතය සලකුණු කළ නොහැකි විය.</string>
   <string name="asistan_aciklama">ඔබට සලාත් වේලාවන් විමසීමට, වත්මන් සලාතය ඉටු කළ බව සලකුණු කිරීමට සහ කිබ්ලා තිරය විවෘත කිරීමට හැක.</string>
+  <string name="saatiniz_doldu">ඔබගේ ඔරලෝසුවත් ආරෝපණය වී ඇත</string>
+  <string name="saat_sarjda_telefon_calar">ආරෝපණය වන විට ඔබගේ ඔරලෝසුව නාද නොවේ; ඒ වෙනුවට ඔබගේ දුරකථනය නාද වේ.</string>
 </resources>

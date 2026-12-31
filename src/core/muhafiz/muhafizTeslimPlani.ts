@@ -24,6 +24,7 @@ import { kibleSonrasiDuzenle, kibleSonrasiSuruyorMu } from './kibleSonrasi';
 import { yoklamayiUygula, type Yoklama } from './yoklama';
 import { muhafizBildirimIdOlustur } from './anonsKimligi';
 import {
+    SAAT_YEDEK_GECIKMESI_DK,
     saatUyandiriyorMu,
     telefonAnonsuKonusurMu,
     uyandirmaTelefonMs,
@@ -66,6 +67,11 @@ export interface MuhafizTeslimAdayi {
     yon: PencereYonu;
     /** Kıble sonrası: ses ve titreşim yok, metin "kıldıysan işaretle" der (`kibleSonrasi.ts`). */
     sessiz?: true;
+    /**
+     * Saat yedeğinin ÖZGÜN anı ve o ana ait ölçü. Telefon bu anda saate sorar; ulaşamazsa ya da
+     * saat şarjdaysa yedeği beklemeden çalar (Android, `MuhafizAlarmAlici.yokla`).
+     */
+    erken?: { zaman: Date; olcuDk: number };
     /** Yoklama: hatırlatma alışılan saatin arkasına çekildi, metin bu saati söyler (`yoklama.ts`). */
     alisilan?: Date;
 }
@@ -137,8 +143,8 @@ export const butceArtigiMi = (vakit: Pick<MuhafizVakitZamani, 'yarininImsagi'>, 
 /**
  * Bugünün (ve gerekiyorsa dünün sürmekte olan yatsısının) vakit pencereleri.
  *
- * Gece yarısını aşan yatsı: şu an imsaktan önceyse dünün yatsısı hâlâ aktiftir
- * ve listeye BAŞA eklenir → liste KRONOLOJİKTİR (iOS bütçesi buna dayanır).
+ * Gece yarısını aşan yatsı: şu an imsaktan önceyse dünün yatsısı (henüz girmediyse
+ * önünde dünün akşamı) hâlâ aktiftir ve listeye BAŞA eklenir → liste KRONOLOJİKTİR (iOS bütçesi buna dayanır).
  * `yarininImsagi` açıkken yarının imsağı SONA eklenir.
  */
 export function muhafizVakitleriniHesapla(
@@ -163,6 +169,10 @@ export function muhafizVakitleriniHesapla(
 
     const vakitler: MuhafizVakitZamani[] = [];
     if (simdi < bugun.fajr) {
+        // Yüksek enlemde yaz yatsısı gece yarısını aşar: o ana dek dünün akşamı sürer.
+        if (simdi < dun.isha) {
+            vakitler.push({ vakit: 'aksam', giris: dun.maghrib, cikis: dun.isha < bugun.fajr ? dun.isha : bugun.fajr, tarih: dunStr });
+        }
         vakitler.push({ vakit: 'yatsi', giris: dun.isha, cikis: bugun.fajr, tarih: dunStr });
     }
     vakitler.push(
@@ -242,7 +252,7 @@ export function vakitTeslimAdaylari(
     return kibleSonrasiDuzenle(adaylar, kibleKapanisiMs, (a, zaman) => {
         if (geceSessizligiSusturuyorMu(geceSessizligi, vakit.tarih, zaman.getTime(), false)) return null;
         const olcuDk = yedekOlcuDk(a.yon, a.uyari.olcuDk, a.zaman.getTime(), zaman.getTime(), vakit.cikis.getTime());
-        return { ...a, zaman, uyari: { ...a.uyari, olcuDk, sesliAnons: false }, sessiz: true as const, alisilan: undefined };
+        return { ...a, zaman, uyari: { ...a.uyari, olcuDk, sesliAnons: false }, sessiz: true as const, alisilan: undefined, erken: undefined };
     }).filter((a) => a.zaman.getTime() > simdi.getTime());
 }
 
@@ -307,9 +317,22 @@ function hamAdaylar(
             vakit,
             muhafizVakti,
             yon,
+            ...(zamanMs > ozgunMs && ozgunMs > simdi.getTime() ? { erken: { zaman: new Date(ozgunMs), olcuDk: ham.olcuDk } } : {}),
         });
     }
     return adaylar;
+}
+
+/**
+ * "Önce bilek" (saat ayarı): telefonun sessiz gösterdiği hatırlatma üç dakika sonra çalar; o anın
+ * metin ölçüsü. `null` = beklenmez: gerçek alarm, zaten sessiz soru ya da vaktin son on dakikası.
+ */
+export function onceBilekOlcuDk(aday: MuhafizTeslimAdayi, saat?: SaatTeslimBaglami): number | null {
+    const zamanMs = aday.zaman.getTime();
+    const cikisMs = aday.vakit.cikis.getTime();
+    if (!saat?.onceBilek || aday.uyari.alarm || aday.sessiz || aday.alisilan || aday.vakit.geceCapasi) return null;
+    if (cikisMs - zamanMs <= 10 * 60 * 1000) return null;
+    return yedekOlcuDk(aday.yon, aday.uyari.olcuDk, zamanMs, zamanMs + SAAT_YEDEK_GECIKMESI_DK * 60 * 1000, cikisMs);
 }
 
 /** Bütün turun teslim adayları, teslimcinin göreceği SIRAYLA. */

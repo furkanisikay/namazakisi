@@ -12,6 +12,11 @@
   <string name="widget_klasik_genis_aciklama">ಕ್ಲಾಸಿಕ್ ಹಸಿರು ನೋಟ: ಕೌಂಟ್‌ಡೌನ್ ಮತ್ತು ಇಂದಿನ ನಮಾಝ್ ಸಮಯಗಳು</string>
   <string name="widget_ayet_adi">ದಿನದ ವಚನ</string>
   <string name="widget_ayet_aciklama">ಒಂದು ವಚನ ಮತ್ತು ಅದರ ಅರ್ಥಾನುವಾದ, ಪ್ರತಿದಿನ ಫಜ್ರ್ ಸಮಯದಲ್ಲಿ ನವೀಕರಣ</string>
+  <string name="widget_bilgi_adi">ಇದು ನಿಮಗೆ ತಿಳಿದಿತ್ತೇ?</string>
+  <string name="widget_bilgi_aciklama">ಉತ್ತರ ನೋಡಿ</string>
+  <string name="widget_bilgi_ornek">“Allahu akbar” ಅರ್ಥವೇನು?</string>
+  <string name="widget_ikisi_adi">ಆಯತ್ · ಮಾಹಿತಿ</string>
+  <string name="widget_ikisi_aciklama">ದಿನದ ವಚನ · ಇದು ನಿಮಗೆ ತಿಳಿದಿತ್ತೇ?</string>
   <string name="widget_ayar_zemin_palet">ಆ್ಯಪ್ ಬಣ್ಣ (ತಿಳಿ ಛಾಯೆ)</string>
   <string name="widget_ayar_ayet_icerik">ಚೌಕ ಗಾತ್ರದಲ್ಲಿ ತೋರಿಸಿ</string>
   <string name="widget_ayar_ayet_icerik_meal">ಅರ್ಥಾನುವಾದ</string>
@@ -90,4 +95,6 @@
   <string name="asistan_vakit_okunamadi">ನಮಾಝ್ ಸಮಯದ ಮಾಹಿತಿ ಓದಲಾಗಲಿಲ್ಲ.</string>
   <string name="asistan_isaretleme_yapilamadi">ನಮಾಝ್ ಗುರುತಿಸಲಾಗಲಿಲ್ಲ.</string>
   <string name="asistan_aciklama">ನಮಾಝ್ ಸಮಯಗಳನ್ನು ಕೇಳಬಹುದು, ಪ್ರಸ್ತುತ ನಮಾಝನ್ನು ನಿರ್ವಹಿಸಲಾಗಿದೆ ಎಂದು ಗುರುತಿಸಬಹುದು ಮತ್ತು ಕಿಬ್ಲಾ ಪರದೆ ತೆರೆಯಬಹುದು.</string>
+  <string name="saatiniz_doldu">ನಿಮ್ಮ ವಾಚ್ ಕೂಡ ಚಾರ್ಜ್ ಆಗಿದೆ</string>
+  <string name="saat_sarjda_telefon_calar">ಚಾರ್ಜ್ ಆಗುತ್ತಿರುವಾಗ ನಿಮ್ಮ ವಾಚ್ ರಿಂಗ್ ಆಗುವುದಿಲ್ಲ; ಆಗ ನಿಮ್ಮ ಫೋನ್ ರಿಂಗ್ ಆಗುತ್ತದೆ.</string>
 </resources>

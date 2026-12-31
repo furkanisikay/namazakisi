@@ -1,6 +1,6 @@
 import * as Notifications from 'expo-notifications';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { NamazAdi, BILDIRIM_SABITLERI } from '../../../core/constants/UygulamaSabitleri';
+import { NamazAdi, BILDIRIM_SABITLERI, DEPOLAMA_ANAHTARLARI } from '../../../core/constants/UygulamaSabitleri';
 import * as LocalNamazServisi from '../../../data/local/LocalNamazServisi';
 import { ArkaplanMuhafizServisi } from '../ArkaplanMuhafizServisi';
 import { VakitSayacBildirimServisi } from '../VakitSayacBildirimServisi';
@@ -46,6 +46,7 @@ jest.mock('../VakitSayacBildirimServisi', () => ({
         getInstance: jest.fn().mockReturnValue({
             vakitSayaciniIptalEt: jest.fn().mockResolvedValue(undefined),
             yapilandirVePlanla: jest.fn().mockResolvedValue(undefined),
+            yenidenPlanla: jest.fn().mockResolvedValue(undefined),
             tumSayacBildirimleriniTemizle: jest.fn().mockResolvedValue(undefined),
         }),
     },
@@ -66,8 +67,10 @@ jest.mock('../../../data/local/LocalKazaServisi', () => ({
 
 // ArkaplanMuhafizServisi mock singleton
 const mockVakitBildirimleriniIptalEt = jest.fn().mockResolvedValue(undefined);
+const mockVakitKilindisiniGeriAl = jest.fn().mockResolvedValue(undefined);
 (ArkaplanMuhafizServisi.getInstance as jest.Mock).mockReturnValue({
   vakitBildirimleriniIptalEt: mockVakitBildirimleriniIptalEt,
+  vakitKilindisiniGeriAl: mockVakitKilindisiniGeriAl,
 });
 
 import { BildirimServisi } from '../BildirimServisi';
@@ -128,6 +131,31 @@ function sunulanBildirimOlustur(id: string) {
     date: Date.now(),
   };
 }
+
+describe('kuyruktanGeriAl (saatteki "Geri al")', () => {
+  const TARIH = '2026-10-13';
+  const izYaz = (an: number) =>
+    AsyncStorage.setItem(DEPOLAMA_ANAHTARLARI.KILDIM_IZI, JSON.stringify({ [TARIH]: { [NamazAdi.Ogle]: { an, kaynak: 'wear' } } }));
+  beforeEach(() => jest.clearAllMocks());
+
+  it('işareti kaldırır, hatırlatmayı yeniden kurar ve açık ekranı tazeler', async () => {
+    await izYaz(1000);
+    const callback = jest.fn();
+    const servis = BildirimServisi.getInstance();
+    servis.setOnKildimCallback(callback);
+    await servis.kuyruktanGeriAl('ogle', TARIH, 2000);
+    expect(LocalNamazServisi.localNamazDurumunuGuncelle).toHaveBeenCalledWith(TARIH, NamazAdi.Ogle, false);
+    expect(mockVakitKilindisiniGeriAl).toHaveBeenCalledWith('ogle', TARIH);
+    expect(callback).toHaveBeenCalledWith(TARIH, NamazAdi.Ogle);
+  });
+
+  it('telefonda SONRADAN konmuş işarete dokunmaz (geç ulaşan geri alma)', async () => {
+    await izYaz(3000);
+    await BildirimServisi.getInstance().kuyruktanGeriAl('ogle', TARIH, 2000);
+    expect(LocalNamazServisi.localNamazDurumunuGuncelle).not.toHaveBeenCalled();
+    expect(mockVakitKilindisiniGeriAl).not.toHaveBeenCalled();
+  });
+});
 
 // ==================== TEST SUITE ====================
 
@@ -796,7 +824,9 @@ describe('BildirimServisi', () => {
   });
 
   describe('Bildirim kategorisi ayarlari', () => {
-    it('opensAppToForeground true olmali (killed state icin)', async () => {
+    it('iPhone\'da da "Kıldım" uygulamayı açmaz (yanıtı native BildirimKildimAboneligi kuyruğa yazar)', async () => {
+      const { Platform } = require('react-native');
+      jest.replaceProperty(Platform, 'OS', 'ios');
       await servis.baslatBildirimDinleyicisi();
 
       expect(Notifications.setNotificationCategoryAsync).toHaveBeenCalledWith(
@@ -805,11 +835,12 @@ describe('BildirimServisi', () => {
           expect.objectContaining({
             identifier: BILDIRIM_SABITLERI.AKSIYONLAR.KILDIM,
             options: expect.objectContaining({
-              opensAppToForeground: true,
+              opensAppToForeground: false,
             }),
           }),
         ])
       );
+      jest.restoreAllMocks();
     });
   });
 

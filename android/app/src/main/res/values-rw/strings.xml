@@ -12,6 +12,11 @@
   <string name="widget_klasik_genis_aciklama">Isura isanzwe y’icyatsi: kubara igihe gisigaye n’ibihe by’iswala by’uyu munsi</string>
   <string name="widget_ayet_adi">Umurongo w’umunsi</string>
   <string name="widget_ayet_aciklama">Umurongo wa Qur’an n’ibisobanuro byawo, bivugururwa buri munsi kuri Fajri</string>
+  <string name="widget_bilgi_adi">Mwari mubizi?</string>
+  <string name="widget_bilgi_aciklama">Kureba igisubizo</string>
+  <string name="widget_bilgi_ornek">“Allahu akbar” bisobanura iki?</string>
+  <string name="widget_ikisi_adi">Umurongo · Ubumenyi</string>
+  <string name="widget_ikisi_aciklama">Umurongo w’umunsi · Mwari mubizi?</string>
   <string name="widget_ayar_zemin_palet">Ibara rya porogaramu (ibara ryoroheje)</string>
   <string name="widget_ayar_ayet_icerik">Mu ngano ya kare, kugaragaza</string>
   <string name="widget_ayar_ayet_icerik_meal">Ibisobanuro</string>
@@ -90,4 +95,6 @@
   <string name="asistan_vakit_okunamadi">Amakuru y’ibihe by’iswala ntiyashoboye gusomwa.</string>
   <string name="asistan_isaretleme_yapilamadi">Iswala ntiyashoboye kwemezwa.</string>
   <string name="asistan_aciklama">Mushobora kubaza ibihe by’iswala, kwemeza ko iswala y’iki gihe yasaliwe no gufungura urupapuro rwa Qibla.</string>
+  <string name="saatiniz_doldu">Isaha yanyu na yo yuzuye</string>
+  <string name="saat_sarjda_telefon_calar">Isaha yanyu ntisona iri ku muriro; telefoni yanyu ni yo isona mu mwanya wayo.</string>
 </resources>

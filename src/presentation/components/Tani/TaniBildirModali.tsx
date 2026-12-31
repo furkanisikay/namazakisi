@@ -196,15 +196,15 @@ export const TaniBildirModali: React.FC = () => {
                         </View>
                     </View>
                 </View>
-            </Modal>
 
-            {/* TaniOnizleme — "Bildir" basılınca açılır; kapanınca taniModaliKapat dispatch'ler.
-                onLoglariGor verilmez → kök-modal bağlamında "Tam kaydı görüntüle" gizlenir. */}
-            <TaniOnizleme
-                gorunur={onizleme}
-                baglam={baglam}
-                onKapat={onizlemeKapat}
-            />
+                {/* TaniOnizleme — "Bildir" basılınca açılır; kapanınca taniModaliKapat dispatch'ler.
+                    onLoglariGor verilmez → kök-modal bağlamında "Tam kaydı görüntüle" gizlenir. */}
+                <TaniOnizleme
+                    gorunur={onizleme}
+                    baglam={baglam}
+                    onKapat={onizlemeKapat}
+                />
+            </Modal>
         </>
     );
 };

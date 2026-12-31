@@ -60,7 +60,7 @@ export const gecAnahtari = (namazAdi: string): string => `${namazAdi}#gec`;
 // Uygulama meta verileri
 export const UYGULAMA = {
   ADI: 'Namaz Akışı', // dil-haric: marka adı (her dilde aynı)
-  VERSIYON: '0.95.0',
+  VERSIYON: '0.99.2',
   /** Etkin dilde (getter). */
   get ACIKLAMA(): string {
     return metin().genel.hakkinda.uygulamaAciklamasi;
@@ -187,6 +187,9 @@ export const DEPOLAMA_ANAHTARLARI = {
   MUHAFIZ_PLAN_KAYDI: '@namaz_akisi/muhafiz_plan_kaydi',
   // Ek hatirlatma yuzeylerinin ayni kaydi; sonuna `_<yuzey>` eklenir (`hatirlatmaPlanKapisi`).
   HATIRLATMA_PLAN_KAYDI: '@namaz_akisi/hatirlatma_plan_kaydi',
+  // Ana ekran kutularina son yazilan yukun ozeti; sonuna `_<yuk>` eklenir (`sonYazimKaydi`).
+  // Cihaza ozgu → yedeklemeye GIRMEZ.
+  WIDGET_SON_YAZIM: '@namaz_akisi/widget_son_yazim',
   // iOS anons kliplerinin son kullanim gunleri (GC icin). CIHAZA OZGUDUR — dosyalar
   // bu cihazin Library/Sounds'unda yasar; yedekleme beyaz listesine GIRMEZ.
   IOS_ANONS_KLIP_KULLANIMI: '@namaz_akisi/ios_anons_klip_kullanimi',
@@ -301,11 +304,17 @@ export const DEPOLAMA_ANAHTARLARI = {
   // Ayetin değişme sıklığı ('gun' | 'vakit' | saat sayısı; `core/icerik/gununAyeti.ts`). Widget ve duvar
   // kâğıdının ekran davranışıdır: CİHAZA ÖZGÜ, YEDEKLENMEZ.
   GUNUN_AYETI_SIKLIK: '@namaz_akisi/gunun_ayeti_siklik',
+  /** Ayet, bilgi, ikisi, sırayla (`GunlukIcerik`); cihaza özgü, yedeklenmez. */
+  GUNUN_AYETI_ICERIK: '@namaz_akisi/gunun_ayeti_icerik',
   // Ayet görseli paylaşırken yapılan son seçim (arka plan, Arapça, logo; `AyetPaylasSayfasi`). YEDEKLENMEZ.
   GUNUN_AYETI_PAYLASIM: '@namaz_akisi/gunun_ayeti_paylasim',
   // Kilit ekranı saat alanının kaynağı ('olcum' | 'elle'; yoksa alan tahminidir). Yalnız düzenleyicinin
   // durum satırı içindir, yüke/`DuvarKagidiAyari`'na girmez. CİHAZA ÖZGÜ, YEDEKLENMEZ.
   GUNUN_AYETI_SAAT_KAYNAGI: '@namaz_akisi/gunun_ayeti_saat_kaynagi',
+  // Cuma hutbesi: ayar CİHAZA ÖZGÜ, YEDEKLENMEZ (ülke ve dilden kendiliğinden gelir). Arşiv dil başınadır
+  // (`<anahtar>_<tr|en>`) ve yeniden indirilir, yedeğe girmez (`HutbeServisi`).
+  HUTBE_AYARLARI: 'hutbe_ayarlari',
+  HUTBE_ARSIVI: 'hutbe_arsivi',
   // "Her farzla bir kaza" önerisi (issue #294) — ayar YEDEKLENİR (beyaz listenin
   // ÜÇ yerinde); sorulma hafızası cihaza özgü, tek günlük → yedeklemeye GİRMEZ.
   KAZA_ONERI_AYARLARI: 'kaza_oneri_ayarlari',
@@ -315,6 +324,11 @@ export const DEPOLAMA_ANAHTARLARI = {
   // iPhone "Namazda sessiz" kurulum rehberinde tamamlandı işaretli adımlar. Yalnız ekran
   // kolaylığıdır (Odak'ın gerçek durumu okunamaz); cihaza özgü → yedeklemeye GİRMEZ.
   IOS_SESSIZ_KURULUM: '@namaz_akisi/ios_sessiz_kurulum',
+  // iPhone camiye giriş/çıkış bildirimi açık mı + izlenen camilerin adları ve camide kaydı. Cihaza özgü → yedeklenmez.
+  IOS_CAMI_BILDIRIMI: '@namaz_akisi/ios_cami_bildirimi',
+  IOS_CAMI_DURUMU: '@namaz_akisi/ios_cami_durumu',
+  /** iPhone'da kullanıcının yerleri (kendi eklediği, favori, "cami değil"); Android'de native `CamiDepo`. */
+  IOS_CAMI_YERLERI: '@namaz_akisi/ios_cami_yerleri',
   // "Basılı tutun: cemaatle" ipucu ilk cemaat işaretinden sonra kaybolur; ekran kolaylığı → yedeklenmez.
   CEMAAT_IPUCU_KULLANILDI: '@namaz_akisi/cemaat_ipucu_kullanildi',
   // 3B namaz rehberi: seçili figür, açık yön işaretleri, ipucu görüldü mü. Ekran kolaylığı → yedeklenmez.
@@ -498,6 +512,8 @@ export const BILDIRIM_SABITLERI = {
     INCELE: 'incele_action',
     /** 3B rehberi teheccüdde açar (sahur bildirimi). */
     NASIL_KILINIR: 'nasil_kilinir_action',
+    /** iPhone cami bildirimi: "Cami değil" → yer bir daha izlenmez. */
+    CAMI_DEGIL: 'cami_degil_action',
   },
   // Kategoriler
   KATEGORI: {
@@ -505,6 +521,8 @@ export const BILDIRIM_SABITLERI = {
     SAHUR_TEHECCUD: 'sahur_teheccud_category',
     /** Düğmesiz iPhone bildirimi: kart uzantısı (`plugins/withBildirimKarti.js`) yalnız kategorili bildirimi çizer. */
     RESIMLI: 'resimli_category',
+    /** iPhone camiye giriş/çıkış: "Kıldım" + "Cami değil". */
+    IOS_CAMI: 'ios_cami_category',
   },
   // Bildirim ID Onekleri
   ONEKLEME: {

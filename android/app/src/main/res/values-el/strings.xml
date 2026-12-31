@@ -12,6 +12,11 @@
   <string name="widget_klasik_genis_aciklama">Κλασική πράσινη εμφάνιση: αντίστροφη μέτρηση και οι σημερινές ώρες προσευχής</string>
   <string name="widget_ayet_adi">Εδάφιο της ημέρας</string>
   <string name="widget_ayet_aciklama">Ένα εδάφιο με τη μετάφρασή του, που ανανεώνεται κάθε μέρα στη Φατζρ</string>
+  <string name="widget_bilgi_adi">Το γνωρίζατε;</string>
+  <string name="widget_bilgi_aciklama">Δείτε την απάντηση</string>
+  <string name="widget_bilgi_ornek">Τι σημαίνει «Allahu akbar»;</string>
+  <string name="widget_ikisi_adi">Εδάφιο · Γνώση</string>
+  <string name="widget_ikisi_aciklama">Εδάφιο της ημέρας · Το γνωρίζατε;</string>
   <string name="widget_ayar_zemin_palet">Χρώμα εφαρμογής (ανοιχτός τόνος)</string>
   <string name="widget_ayar_ayet_icerik">Σε τετράγωνο μέγεθος, εμφάνιση</string>
   <string name="widget_ayar_ayet_icerik_meal">Μετάφραση</string>
@@ -90,4 +95,6 @@
   <string name="asistan_vakit_okunamadi">Δεν ήταν δυνατή η ανάγνωση των ωρών προσευχής.</string>
   <string name="asistan_isaretleme_yapilamadi">Δεν ήταν δυνατή η σήμανση της προσευχής.</string>
   <string name="asistan_aciklama">Μπορείτε να ζητήσετε τις ώρες προσευχής, να σημειώσετε την τρέχουσα προσευχή ως τελεσμένη και να ανοίξετε την οθόνη Κίμπλα.</string>
+  <string name="saatiniz_doldu">Και το ρολόι σας φορτίστηκε</string>
+  <string name="saat_sarjda_telefon_calar">Το ρολόι δεν χτυπά όσο φορτίζει· χτυπά το τηλέφωνο στη θέση του.</string>
 </resources>

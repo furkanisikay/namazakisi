@@ -12,6 +12,11 @@
   <string name="widget_klasik_genis_aciklama">클래식 녹색 디자인: 카운트다운과 오늘의 예배 시간</string>
   <string name="widget_ayet_adi">오늘의 구절</string>
   <string name="widget_ayet_aciklama">매일 새벽 예배 시간에 바뀌는 구절과 번역</string>
+  <string name="widget_bilgi_adi">알고 계셨나요?</string>
+  <string name="widget_bilgi_aciklama">답 보기</string>
+  <string name="widget_bilgi_ornek">“Allahu akbar”의 뜻은 무엇일까요?</string>
+  <string name="widget_ikisi_adi">구절 · 상식</string>
+  <string name="widget_ikisi_aciklama">오늘의 구절 · 알고 계셨나요?</string>
   <string name="widget_ayar_zemin_palet">앱 색상(밝은 톤)</string>
   <string name="widget_ayar_ayet_icerik">정사각형 크기에서 표시</string>
   <string name="widget_ayar_ayet_icerik_meal">번역</string>
@@ -90,4 +95,6 @@
   <string name="asistan_vakit_okunamadi">예배 시간 데이터를 읽을 수 없습니다.</string>
   <string name="asistan_isaretleme_yapilamadi">예배를 표시할 수 없습니다.</string>
   <string name="asistan_aciklama">예배 시간을 묻고, 현재 예배를 완료로 표시하고, 예배 방향 화면을 열 수 있습니다.</string>
+  <string name="saatiniz_doldu">시계도 충전이 끝났습니다</string>
+  <string name="saat_sarjda_telefon_calar">시계는 충전 중에는 울리지 않으며, 대신 휴대전화가 울립니다.</string>
 </resources>

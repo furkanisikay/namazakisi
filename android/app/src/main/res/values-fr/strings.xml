@@ -12,6 +12,11 @@
   <string name="widget_klasik_genis_aciklama">Aspect vert classique : compte à rebours et heures de prière du jour</string>
   <string name="widget_ayet_adi">Verset du jour</string>
   <string name="widget_ayet_aciklama">Un verset et sa traduction, renouvelés chaque jour à l’Imsak</string>
+  <string name="widget_bilgi_adi">Le saviez-vous ?</string>
+  <string name="widget_bilgi_aciklama">Voir la réponse</string>
+  <string name="widget_bilgi_ornek">Que signifie « Allahu akbar » ?</string>
+  <string name="widget_ikisi_adi">Verset · Savoir</string>
+  <string name="widget_ikisi_aciklama">Verset du jour · Le saviez-vous ?</string>
   <string name="widget_ayar_zemin_palet">Couleur de l’application (ton clair)</string>
   <string name="widget_ayar_ayet_icerik">En format carré, afficher</string>
   <string name="widget_ayar_ayet_icerik_meal">La traduction</string>
@@ -90,4 +95,6 @@
   <string name="asistan_vakit_okunamadi">Impossible de lire les heures de prière.</string>
   <string name="asistan_isaretleme_yapilamadi">Impossible de marquer la prière.</string>
   <string name="asistan_aciklama">Vous pouvez demander les heures de prière, marquer la prière en cours comme accomplie et ouvrir l’écran de la Qibla.</string>
+  <string name="saatiniz_doldu">Votre montre est chargée aussi</string>
+  <string name="saat_sarjda_telefon_calar">Votre montre ne sonne pas pendant la charge ; c’est alors votre téléphone qui sonne.</string>
 </resources>

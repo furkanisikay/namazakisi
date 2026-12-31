@@ -26,6 +26,7 @@ import { PaylasimModal } from './Sharing/PaylasimModal';
 import { PaylasilabilirKutlama } from './Sharing/PaylasilabilirKutlama';
 import { useDonanimGeriTusu } from '../hooks/useDonanimGeriTusu';
 import { useMetin } from '../hooks/useMetin';
+import { useHareketAzalt } from '../hooks/useHareketAzalt';
 import { bicim } from '../../core/dil/aktifDil';
 import { seviyeAdi } from '../../core/types/SeriTipleri';
 
@@ -95,7 +96,13 @@ export const KutlamaModal: React.FC<KutlamaModalProps> = ({
   const rotateAnim = useRef(new Animated.Value(0)).current;
   const konfettiAnim = useRef(new Animated.Value(0)).current;
 
+  const hareketAzalt = useHareketAzalt();
+  // Kapanış sürerken ikinci dokunuş sıradaki kutlamayı da kapatırdı
+  const kapaniyor = useRef(false);
+
   const handleKapat = useCallback(() => {
+    if (kapaniyor.current) return;
+    kapaniyor.current = true;
     // Cikis animasyonu
     Animated.timing(scaleAnim, {
       toValue: 0,
@@ -110,6 +117,7 @@ export const KutlamaModal: React.FC<KutlamaModalProps> = ({
   useDonanimGeriTusu(gorunur && !!kutlama && !paylasimGorunur, handleKapat);
 
   useEffect(() => {
+    kapaniyor.current = false;
     if (gorunur) {
       // Sırada ikinci kutlama varsa kart yeniden girer: kapanış onu 0 ölçekte bırakır, ekran karanlık kalırdı
       scaleAnim.setValue(0);
@@ -130,15 +138,15 @@ export const KutlamaModal: React.FC<KutlamaModalProps> = ({
         }),
       ]).start();
 
-      // Ikon donme animasyonu
-      Animated.loop(
+      // Ikon girerken bir kez döner ve durur
+      if (!hareketAzalt) {
         Animated.timing(rotateAnim, {
           toValue: 1,
-          duration: 3000,
-          easing: Easing.linear,
+          duration: 900,
+          easing: Easing.out(Easing.cubic),
           useNativeDriver: true,
-        })
-      ).start();
+        }).start();
+      }
     } else {
       // Modal kapaninca paylasim da kapansin
       setPaylasimGorunur(false);
@@ -146,7 +154,7 @@ export const KutlamaModal: React.FC<KutlamaModalProps> = ({
       konfettiAnim.setValue(0);
       rotateAnim.setValue(0);
     }
-  }, [gorunur, kutlama, scaleAnim, konfettiAnim, rotateAnim]);
+  }, [gorunur, kutlama, scaleAnim, konfettiAnim, rotateAnim, hareketAzalt]);
 
   if (!kutlama) return null;
 
@@ -208,151 +216,149 @@ export const KutlamaModal: React.FC<KutlamaModalProps> = ({
   });
 
   return (
-    <>
-      <Modal
-        visible={gorunur}
-        transparent
-        animationType="fade"
-        onRequestClose={handleKapat}
-      >
-        <View style={styles.overlay}>
-          {/* Konfetti */}
-          <View style={styles.konfettiContainer}>{konfettiParcalari}</View>
+    <Modal
+      visible={gorunur}
+      transparent
+      statusBarTranslucent
+      animationType="fade"
+      onRequestClose={handleKapat}
+    >
+      <View style={styles.overlay}>
+        {/* Konfetti */}
+        <View style={styles.konfettiContainer}>{konfettiParcalari}</View>
 
-          {/* Ana kart - tema karti arkaplan rengiyle */}
+        {/* Ana kart - tema karti arkaplan rengiyle */}
+        <Animated.View
+          style={[
+            styles.kartContainer,
+            {
+              backgroundColor: renkler.kartArkaplan,
+              borderColor: vurguRengi,
+              transform: [{ scale: scaleAnim }],
+            },
+          ]}
+        >
+          {/* Lottie animasyon */}
+          <View style={styles.animasyonContainer}>
+            <LottieAnimasyon
+              tip={kutlamaBilgisi.tip === 'rozet_kazanildi' ? 'basari' : 'kutlama'}
+              otomatikOynat
+              dongu={false}
+              stil={styles.lottieAnimasyon}
+            />
+          </View>
+
+          {/* Ikon - vurgu rengi arkaplanla */}
           <Animated.View
             style={[
-              styles.kartContainer,
+              styles.ikonContainer,
               {
-                backgroundColor: renkler.kartArkaplan,
+                backgroundColor: `${vurguRengi}25`,
                 borderColor: vurguRengi,
-                transform: [{ scale: scaleAnim }],
+                transform: [
+                  {
+                    rotate: rotateAnim.interpolate({
+                      inputRange: [0, 1],
+                      outputRange: ['0deg', '360deg'],
+                    }),
+                  },
+                ],
               },
             ]}
           >
-            {/* Lottie animasyon */}
-            <View style={styles.animasyonContainer}>
-              <LottieAnimasyon
-                tip={kutlamaBilgisi.tip === 'rozet_kazanildi' ? 'basari' : 'kutlama'}
-                otomatikOynat
-                dongu={false}
-                stil={styles.lottieAnimasyon}
-              />
-            </View>
+            <Text style={styles.ikon}>{kutlamaBilgisi.ikon}</Text>
+          </Animated.View>
 
-            {/* Ikon - vurgu rengi arkaplanla */}
-            <Animated.View
+          {/* Vurgu rengi (sarı) yazıda okunmaz: yalnız çerçeve ve zeminde */}
+          <Text style={[styles.baslik, { color: renkler.metin }]}>
+            {`${kutlamaBilgisi.baslik}`}
+          </Text>
+
+          {/* Mesaj - tema metin rengiyle */}
+          <Text style={[styles.mesaj, { color: renkler.metin }]}>
+            {`${kutlamaBilgisi.mesaj}`}
+          </Text>
+
+          {/* Ekstra bilgi (rozet varsa) */}
+          {kutlamaBilgisi.ekstraVeri?.rozet && (
+            <View
               style={[
-                styles.ikonContainer,
+                styles.ekstraBilgi,
                 {
-                  backgroundColor: `${vurguRengi}25`,
-                  borderColor: vurguRengi,
-                  transform: [
-                    {
-                      rotate: rotateAnim.interpolate({
-                        inputRange: [0, 1],
-                        outputRange: ['0deg', '360deg'],
-                      }),
-                    },
-                  ],
+                  backgroundColor: `${vurguRengi}18`,
+                  borderColor: `${vurguRengi}40`,
                 },
               ]}
             >
-              <Text style={styles.ikon}>{kutlamaBilgisi.ikon}</Text>
-            </Animated.View>
-
-            {/* Baslik - vurgu rengiyle */}
-            <Text style={[styles.baslik, { color: vurguRengi }]}>
-              {`${kutlamaBilgisi.baslik}`}
-            </Text>
-
-            {/* Mesaj - tema metin rengiyle */}
-            <Text style={[styles.mesaj, { color: renkler.metin }]}>
-              {`${kutlamaBilgisi.mesaj}`}
-            </Text>
-
-            {/* Ekstra bilgi (rozet varsa) */}
-            {kutlamaBilgisi.ekstraVeri?.rozet && (
-              <View
-                style={[
-                  styles.ekstraBilgi,
-                  {
-                    backgroundColor: `${vurguRengi}18`,
-                    borderColor: `${vurguRengi}40`,
-                  },
-                ]}
-              >
-                <Text style={[styles.ekstraBilgiMetin, { color: vurguRengi }]}>
-                  {metinSozlugu.seri.kutlama.rozetEklendi}
-                </Text>
-              </View>
-            )}
-
-            {/* Ekstra bilgi (seviye varsa) */}
-            {kutlamaBilgisi.ekstraVeri?.seviye && (
-              <View
-                style={[
-                  styles.ekstraBilgi,
-                  {
-                    backgroundColor: `${vurguRengi}18`,
-                    borderColor: `${vurguRengi}40`,
-                  },
-                ]}
-              >
-                <Text style={[styles.ekstraBilgiMetin, { color: vurguRengi }]}>
-                  ⭐ {bicim(metinSozlugu.seri.kutlama.yeniRank, { rank: seviyeRankAdi(kutlamaBilgisi.ekstraVeri.seviye) })}
-                </Text>
-              </View>
-            )}
-
-            {/* Eylem butonlari: Paylaşın + Devam edin */}
-            <View style={styles.butonSatiri}>
-              {/* Paylas butonu */}
-              <TouchableOpacity
-                style={[
-                  styles.paylasButon,
-                  {
-                    borderColor: vurguRengi,
-                    backgroundColor: `${vurguRengi}15`,
-                  },
-                ]}
-                onPress={handlePaylasimAc}
-                activeOpacity={0.7}
-              >
-                <FontAwesome5
-                  name="share-alt"
-                  size={15}
-                  color={vurguRengi}
-                  style={styles.paylasIkon}
-                />
-                <Text style={[styles.paylasButonMetin, { color: vurguRengi }]}>
-                  {metinSozlugu.seri.kutlama.paylasin}
-                </Text>
-              </TouchableOpacity>
-
-              {/* Devam edin butonu (Maestro: id kutlama-devam) */}
-              <TouchableOpacity
-                style={[styles.devamButon, { backgroundColor: vurguRengi }]}
-                onPress={handleKapat}
-                activeOpacity={0.8}
-                accessibilityRole="button"
-                testID="kutlama-devam"
-              >
-                <Text style={styles.devamButonMetin}>{metinSozlugu.ortak.devamEdin}</Text>
-              </TouchableOpacity>
+              <Text style={[styles.ekstraBilgiMetin, { color: renkler.metin }]}>
+                {metinSozlugu.seri.kutlama.rozetEklendi}
+              </Text>
             </View>
-          </Animated.View>
-        </View>
-      </Modal>
+          )}
 
-      {/* Paylasim Modal - KutlamaModal'in ustunde acilir */}
-      <PaylasimModal
-        gorunur={paylasimGorunur}
-        onKapat={handlePaylasimKapat}
-      >
+          {/* Ekstra bilgi (seviye varsa) */}
+          {kutlamaBilgisi.ekstraVeri?.seviye && (
+            <View
+              style={[
+                styles.ekstraBilgi,
+                {
+                  backgroundColor: `${vurguRengi}18`,
+                  borderColor: `${vurguRengi}40`,
+                },
+              ]}
+            >
+              <Text style={[styles.ekstraBilgiMetin, { color: renkler.metin }]}>
+                ⭐ {bicim(metinSozlugu.seri.kutlama.yeniRank, { rank: seviyeRankAdi(kutlamaBilgisi.ekstraVeri.seviye) })}
+              </Text>
+            </View>
+          )}
+
+          {/* Eylem butonlari: Paylaşın + Devam edin */}
+          <View style={styles.butonSatiri}>
+            {/* Paylas butonu */}
+            <TouchableOpacity
+              style={[
+                styles.paylasButon,
+                {
+                  borderColor: vurguRengi,
+                  backgroundColor: `${vurguRengi}15`,
+                },
+              ]}
+              onPress={handlePaylasimAc}
+              activeOpacity={0.7}
+              accessibilityRole="button"
+              testID="kutlama-paylas"
+            >
+              <FontAwesome5
+                name="share-alt"
+                size={15}
+                color={renkler.metin}
+                style={styles.paylasIkon}
+              />
+              <Text style={[styles.paylasButonMetin, { color: renkler.metin }]}>
+                {metinSozlugu.seri.kutlama.paylasin}
+              </Text>
+            </TouchableOpacity>
+
+            {/* Devam edin butonu (Maestro: id kutlama-devam) */}
+            <TouchableOpacity
+              style={[styles.devamButon, { backgroundColor: renkler.birincil }]}
+              onPress={handleKapat}
+              activeOpacity={0.8}
+              accessibilityRole="button"
+              testID="kutlama-devam"
+            >
+              <Text style={[styles.devamButonMetin, { color: renkler.birincilMetin }]}>{metinSozlugu.ortak.devamEdin}</Text>
+            </TouchableOpacity>
+          </View>
+        </Animated.View>
+      </View>
+
+      {/* İç içe: iOS iki kardeş modalı birlikte sunamaz */}
+      <PaylasimModal gorunur={paylasimGorunur} onKapat={handlePaylasimKapat}>
         <PaylasilabilirKutlama kutlama={kutlama} />
       </PaylasimModal>
-    </>
+    </Modal>
   );
 };
 
@@ -391,7 +397,7 @@ const styles = StyleSheet.create({
   },
   animasyonContainer: {
     position: 'absolute',
-    top: -60,
+    top: -40,
     width: 200,
     height: 200,
   },
@@ -407,7 +413,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     borderWidth: 4,
     marginBottom: BOYUTLAR.MARGIN_BUYUK,
-    marginTop: 60,
+    marginTop: 80,
   },
   ikon: {
     fontSize: 48,
@@ -460,14 +466,13 @@ const styles = StyleSheet.create({
     fontWeight: '700',
   },
   devamButon: {
-    flex: 2,
+    flex: 1.3,
     paddingVertical: BOYUTLAR.PADDING_ORTA,
     borderRadius: BOYUTLAR.YUVARLATMA_BUYUK,
     alignItems: 'center',
     justifyContent: 'center',
   },
   devamButonMetin: {
-    color: '#FFFFFF',
     fontSize: BOYUTLAR.FONT_ORTA,
     fontWeight: 'bold',
   },

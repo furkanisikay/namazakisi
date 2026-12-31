@@ -96,6 +96,7 @@ import { gunSonuHatirlatmalariniGuncelle } from '../GunSonuHatirlaticiServisi';
 import { NafileHatirlatmaServisi } from '../NafileHatirlatmaServisi';
 import { OrucHatirlatmaServisi } from '../OrucHatirlatmaServisi';
 import { TakvimCakismaServisi } from '../TakvimCakismaServisi';
+import { VakitBildirimYoneticiServisi } from '../VakitBildirimYoneticiServisi';
 import { YatisHatirlatmaServisi } from '../YatisHatirlatmaServisi';
 import { tazePlanliBildirimOkuyucu, turIciPlanliBildirimOkuyucu, type PlanliBildirimOkuyucu } from '../planliBildirimOkuyucu';
 
@@ -126,6 +127,7 @@ const YUZEYLER: [ad: string, tur: (o: PlanliBildirimOkuyucu) => Promise<unknown>
     ['gunSonu', (o) => gunSonuHatirlatmalariniGuncelle(YER, gunSonuAyari, undefined, o)],
     ['yatis', (o) => YatisHatirlatmaServisi.getInstance().hatirlatmalariGuncelle(YER, undefined, undefined, o)],
     ['takvim', (o) => TakvimCakismaServisi.getInstance().hatirlatmalariGuncelle(YER, undefined, o)],
+    ['vakitBildirim', (o) => VakitBildirimYoneticiServisi.getInstance().bildirimleriGuncelle(YER, o)],
 ];
 
 const yaz = (anahtar: string, deger: unknown) => AsyncStorage.setItem(anahtar, JSON.stringify(deger));
@@ -168,6 +170,7 @@ beforeEach(async () => {
     await yaz(A.NAFILE_AYARLARI, nafileAyari);
     await yaz(A.YATIS_HATIRLATMA_AYARLARI, { ...varsayilanYatisAyarlari(), aktif: true });
     await yaz(A.TAKVIM_CAKISMA_AYARLARI, { aktif: true, oncedenDk: 30, rizaZamani: '2026-10-01T10:00:00.000Z' });
+    await yaz(A.VAKIT_BILDIRIM_AYARLARI, { imsak: true, ogle: true, ikindi: true, aksam: true, yatsi: true });
 });
 
 afterEach(() => {
@@ -230,6 +233,7 @@ it.each(YUZEYLER)('%s KAPALIYKEN: ilk tur temizler, ikinci tur hiçbir şey yapm
         A.NAFILE_AYARLARI,
         A.YATIS_HATIRLATMA_AYARLARI,
         A.TAKVIM_CAKISMA_AYARLARI,
+        A.VAKIT_BILDIRIM_AYARLARI,
     ]);
     await olc(kapali);
     expect(mockPlanli.size).toBe(0);
@@ -264,6 +268,14 @@ it('plan değişince eskisi silinir, yenisi kurulur (ayar) ve kapatınca hiçbir
     expect(mockPlanli.size).toBe(0);
 });
 
+it('vakit bildirimi: süren tur, araya giren kapatmayı geri açamaz', async () => {
+    const [, vakit] = YUZEYLER[7];
+    const suren = vakit(tazePlanliBildirimOkuyucu);
+    await yaz(A.VAKIT_BILDIRIM_AYARLARI, {});
+    await Promise.all([suren, vakit(tazePlanliBildirimOkuyucu)]);
+    expect(mockPlanli.size).toBe(0);
+});
+
 it('takvime yeni toplantı gelirse yakalanır', async () => {
     const takvim = YUZEYLER[6][1];
     await olc(takvim);
@@ -272,7 +284,7 @@ it('takvime yeni toplantı gelirse yakalanır', async () => {
     expect(mockPlanli.size).toBe(0);
 });
 
-it('ÖLÇÜM: 24 saat (96 tur), yedi yüzey açık — cihaza yazma en az onda bire iner', async () => {
+it('ÖLÇÜM: 24 saat (96 tur), sekiz yüzey açık — cihaza yazma en az onda bire iner', async () => {
     const sonuc = { once: 0, sonra: 0 };
     for (const [ad, tur] of YUZEYLER) {
         for (const yol of ['once', 'sonra'] as const) {

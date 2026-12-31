@@ -371,7 +371,16 @@ describe('yedeklemeSlice', () => {
       expect(sonuc.payload).toEqual({ yazilanAnahtarSayisi: 2 });
     });
 
-    it('namazlariYukle bugünün tarihiyle çağrılır; seriKontrolet state\'ten bugünün namazını alır', async () => {
+    it('ekranda açık olan gün yüklenir, takvim gününe geçilmez', async () => {
+      (birlestirmePlaniOlustur as jest.Mock).mockReturnValue({});
+      const { namazlariYukle } = jest.requireMock('../namazSlice');
+
+      await calistir(dispatchYap([]), (() => ({ namaz: { mevcutTarih: '2026-06-13' } })) as never);
+
+      expect(namazlariYukle).toHaveBeenCalledWith({ tarih: '2026-06-13' });
+    });
+
+    it('açık gün bilinmiyorsa bugün yüklenir; seriKontrolet aktif günü diskten okur', async () => {
       const cagriSirasi: string[] = [];
       const dispatch = dispatchYap(cagriSirasi);
       (birlestirmePlaniOlustur as jest.Mock).mockReturnValue({});
@@ -383,9 +392,7 @@ describe('yedeklemeSlice', () => {
 
       expect(bugunuAl).toHaveBeenCalled();
       expect(namazlariYukle).toHaveBeenCalledWith({ tarih: '2026-06-14' });
-      expect(seriKontrolet).toHaveBeenCalledWith({
-        bugunNamazlar: { tarih: '2026-06-14', namazlar: [] },
-      });
+      expect(seriKontrolet).toHaveBeenCalledWith({});
     });
 
     it('boş plan: hiçbir Depolama.yaz çağrılmaz ama göç bayrağı yine de set edilir', async () => {

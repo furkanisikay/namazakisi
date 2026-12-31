@@ -12,6 +12,11 @@
   <string name="widget_klasik_genis_aciklama">Класичен зелен изглед: одбројување и денешните времиња за намаз</string>
   <string name="widget_ayet_adi">Ајет на денот</string>
   <string name="widget_ayet_aciklama">Ајет и превод на неговото значење, нов секој ден по сабах</string>
+  <string name="widget_bilgi_adi">Дали знаевте?</string>
+  <string name="widget_bilgi_aciklama">Погледнете го одговорот</string>
+  <string name="widget_bilgi_ornek">Што значи „Аллаху акбар“?</string>
+  <string name="widget_ikisi_adi">Ајет · Знаење</string>
+  <string name="widget_ikisi_aciklama">Ајет на денот · Дали знаевте?</string>
   <string name="widget_ayar_zemin_palet">Боја на апликацијата (светол тон)</string>
   <string name="widget_ayar_ayet_icerik">Во квадратна големина прикажете</string>
   <string name="widget_ayar_ayet_icerik_meal">Превод</string>
@@ -90,4 +95,6 @@
   <string name="asistan_vakit_okunamadi">Податоците за времињата не можеа да се прочитаат.</string>
   <string name="asistan_isaretleme_yapilamadi">Намазот не можеше да се означи.</string>
   <string name="asistan_aciklama">Можете да прашате за времињата за намаз, да го означите тековниот намаз како клањан и да го отворите екранот за кибла.</string>
+  <string name="saatiniz_doldu">И часовникот ви е наполнет</string>
+  <string name="saat_sarjda_telefon_calar">Часовникот не ѕвони додека се полни; тогаш ѕвони телефонот.</string>
 </resources>

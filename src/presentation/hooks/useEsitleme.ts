@@ -28,8 +28,11 @@ import { kullanilabilirSaglayicilar } from '../../domain/services/esitlemeSaglay
 import { AKILLI_SECIMLER } from '../../domain/services/YedekBirlestirmeServisi';
 import type { EsitlemeSonucu, KurulumModu } from '../../domain/services/EsitlemeServisi';
 import { iceAktarmayiUygula } from '../store/yedeklemeSlice';
+import { kazaVerileriniYukle } from '../store/kazaSlice';
+import { namazlariYukle } from '../store/namazSlice';
+import { seriVerileriniYukle } from '../store/seriSlice';
 import { useAppDispatch } from '../store/hooks';
-import type { AppDispatch } from '../store/store';
+import type { AppDispatch, RootState } from '../store/store';
 
 type EsitlemeServisiTipi = typeof import('../../domain/services/EsitlemeServisi')['EsitlemeServisi'];
 
@@ -64,6 +67,24 @@ export async function onPlandaOtomatikEsitle(dispatch: AppDispatch, tetik: Esitl
     return { tur: 'hata', kod: 'bilinmiyor' };
   }
 }
+
+/**
+ * Arka plan turu diske yazdığında açık store'u diskten tazeler. Seri/bonus İLK yüklenir:
+ * bayat store'dan yazılan bir sonraki seri kaydı birleşmiş rekoru ve bonusu ezerdi. Sonraki
+ * denetim (reconcile) ana ekranındır; açık gün ve ekran değişmez.
+ */
+export const diskYazildiDinle = (dispatch: AppDispatch): (() => void) => {
+  const { diskYazildiDinleyicisiKur } =
+    require('../../domain/services/EsitlemeServisi') as typeof import('../../domain/services/EsitlemeServisi');
+  diskYazildiDinleyicisiKur(() =>
+    dispatch(async (d: AppDispatch, durumAl: () => RootState) => {
+      await d(seriVerileriniYukle());
+      await d(namazlariYukle({ tarih: durumAl().namaz.mevcutTarih }));
+      if (durumAl().kaza.kazaDurumu) await d(kazaVerileriniYukle());
+    })
+  );
+  return () => diskYazildiDinleyicisiKur(null);
+};
 
 /** Otomatik turun beklediği koşulun kısa açıklaması (tek kaynak). */
 export function esitlemeBeklemeMetni(neden: BeklemeNedeni): string {

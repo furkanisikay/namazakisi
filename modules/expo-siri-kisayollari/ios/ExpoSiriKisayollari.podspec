@@ -11,6 +11,10 @@ Pod::Spec.new do |s|
   s.static_framework = true
 
   s.dependency 'ExpoModulesCore'
+  # Bildirimdeki "Kildim" (`BildirimKildimAboneligi`): yanit delegesi expo-notifications'in
+  # `NotificationCenterManager`'ina eklenir; vaktin AlarmKit kayitlari `AlarmDeposu`'ndan okunur.
+  s.dependency 'ExpoNotifications'
+  s.dependency 'ExpoMuhafizAlarmKit'
 
   # Canli etkinlik (#295): ActivityKit iOS 16.1'dedir, dagitim hedefi 15.1 → ZAYIF bag.
   # Guclu bag (Swift otomatik baglama) iOS 15'te acilista "Library not loaded" ile cokertirdi.

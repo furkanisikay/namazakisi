@@ -98,11 +98,14 @@ public final class SaatKoprusu: NSObject, WCSessionDelegate, @unchecked Sendable
             return
         }
         guard let kildim = SaatIletisi.kildimCoz(ileti) else { return }
+        // Basis ani saatten gelir: ileti gec ulassa da isaretin ani ve sirasi dogru kalir.
+        let simdi = SiriDeposu.simdiMs()
         SiriDeposu.varsayilan.kildimEkle(
             tarih: kildim.tarih,
             vakit: kildim.vakit,
             kaynak: kildim.baslangic == nil ? SaatIletisi.kaynak : SiriDeposu.rekatSaatKaynagi,
-            simdiMs: SiriDeposu.simdiMs(),
+            simdiMs: min(kildim.ms ?? simdi, simdi),
+            geri: kildim.geri,
             baslangic: kildim.baslangic
         )
     }
@@ -132,14 +135,19 @@ public final class SaatKoprusu: NSObject, WCSessionDelegate, @unchecked Sendable
      * kaydi okuyup alarmi yine kaldirir.
      */
     static func alarmKitYedeginiIptalEt(_ id: String) {
-        guard let sinif = NSClassFromString("NamazAlarmPlanlayici") as? NSObject.Type else { return }
+        alarmKitYedekleriniIptalEt([id])
+    }
+
+    /// Bildirimdeki "Kildim" (`BildirimKildimAboneligi`): vaktin tum AlarmKit alarmlari.
+    static func alarmKitYedekleriniIptalEt(_ kimlikler: [String]) {
+        guard !kimlikler.isEmpty, let sinif = NSClassFromString("NamazAlarmPlanlayici") as? NSObject.Type else { return }
         let nesne = sinif.init()
         let secici = NSSelectorFromString("iptalEt:::")
         guard nesne.responds(to: secici), let imp = nesne.method(for: secici) else { return }
         typealias Iptal = @convention(c) (AnyObject, Selector, NSArray, Bool, @escaping @convention(block) () -> Void) -> Void
         let cagri = unsafeBitCast(imp, to: Iptal.self)
         // calaniDurdur = true: saatte kapatilan uyandirmanin telefon alarmi CALIYORSA da sussun.
-        cagri(nesne, secici, [id] as NSArray, true, {})
+        cagri(nesne, secici, kimlikler as NSArray, true, {})
     }
 
     // MARK: - WCSessionDelegate

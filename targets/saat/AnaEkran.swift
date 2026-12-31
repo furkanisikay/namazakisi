@@ -1,75 +1,18 @@
 import SwiftUI
 import WatchKit
 
-// APPLE WATCH ANA EKRANI (#285 yeniden tasarim — watchOS 10 dili).
+// APPLE WATCH ANA EKRANI (Wear `ui/AnaEkran.kt` ikizi): gunun gokyuzu, kenarda bes vaktin
+// halkasi, ortada tek bilgi, altta tek is. Karar saf `SaatSahne`'dedir.
 //
-// Dikey sayfali `TabView` (Digital Crown sayfalar arasinda gezer):
-//   1. Simdi    — vakte gore renk tonu, geri sayimi ceviren ilerleme HALKASI, buyuk "Kildim".
-//                 Kilinca halka kapanir + tik cizilir + tek haptik (tek olay, tek sahne).
-//   2. Bugun    — 24 saatlik gun KADRANI: bes vakit penceresi yay, girisleri nokta,
-//                 kilinan dolu; taçla vakte odaklanma (saat + durum ortada).
-//   3. Kible    — Kabe isareti, ±5° yesil hiza.
-//   4. Tesbihat — Digital Crown ile sayim.
+//  - "Kildim" tek dokunustur; ardindan bes saniye "Geri al" durur (onay sorusu yok).
+//  - Digital Crown ve dikey kaydirma gunun alti vaktini gezdirir; birakinca simdiye doner.
+//  - Ortaya dokununca gun ekrani acilir (`GunEkrani`). Kible ve tesbihat kisayolla acilir.
 //
-// Gorsel dil: her vakit TEK renk tonu (dekoratif; metin daima sistem rengi), SF Symbols
-// hiyerarsik, sayilar SF Rounded. Sayfa zemini vaktin tonuyla hafif boyanir
-// (`containerBackground(for: .tabView)`). Her zaman acik ekranda (`isLuminanceReduced`)
-// sonuk varyant: dugme yok, renkler kisik, saniye yok. Hareket YALNIZ olayla baslar.
-//
-// Karar iPhone widget'iyla AYNI saf koddan (`SaatKarari` → `WidgetKarari`/`VakitKarari`);
-// geri sayim BIRIMLI ("1 sa 9 dk", saatin altinda "9 dk 05 sn"; telefon/TV/Wear ile ayni,
-// saf `SaatSure`). Arayuz metni kibar "siz"; dil telefondan gelir ve CIZIM aninda okunur
-// (`SaatDili`, `SaatMetinleri` — W5).
-
-enum SaatGorunum {
-    /// Uygulamanin birincil yesili (#4CAF50) — "kilindi" durumunun rengi. Dekoratif.
-    static let yesil = Color(red: 0x4C / 255.0, green: 0xAF / 255.0, blue: 0x50 / 255.0)
-
-    /// Vaktin renk tonu (gunun isigi): sabah safak moru, ogle gunes altini, ikindi kehribar,
-    /// aksam gun batimi mercani, yatsi gece mavisi. YALNIZ dekoratif (halka, ikon, zemin).
-    static func renk(_ kod: String) -> Color {
-        switch kod {
-        case "sabah": return Color(red: 0.62, green: 0.56, blue: 1.00)
-        case "ogle": return Color(red: 1.00, green: 0.78, blue: 0.27)
-        case "ikindi": return Color(red: 1.00, green: 0.62, blue: 0.27)
-        case "aksam": return Color(red: 1.00, green: 0.44, blue: 0.38)
-        case "yatsi": return Color(red: 0.42, green: 0.55, blue: 1.00)
-        default: return Color(red: 1.00, green: 0.82, blue: 0.48)
-        }
-    }
-
-    static func ikon(_ kod: String) -> String {
-        switch kod {
-        case "sabah": return "sunrise.fill"
-        case "ogle": return "sun.max.fill"
-        case "ikindi": return "sun.haze.fill"
-        case "aksam": return "sunset.fill"
-        case "yatsi": return "moon.stars.fill"
-        default: return "sun.horizon.fill"
-        }
-    }
-
-    static func tarih(_ ms: Int64) -> Date {
-        SaatDeposu.tarih(ms)
-    }
-
-    /// `Text(timerInterval:)` icin GUVENLI aralik: alt sinir ust siniri gecerse (saat
-    /// ileri alindi, bayat girdi) `ClosedRange` cokertirdi.
-    static func aralik(_ simdi: Date, _ hedefMs: Int64) -> ClosedRange<Date> {
-        let hedef = tarih(hedefMs)
-        return min(simdi, hedef)...hedef
-    }
-
-    /// Gecen kesir [0, 1] (bas → bitis); bozuk aralikta 0.
-    static func gecen(_ basMs: Int64, _ bitisMs: Int64, simdi: Date) -> Double {
-        guard bitisMs > basMs else { return 0 }
-        let k = Double(SaatDeposu.simdiMs(simdi) - basMs) / Double(bitisMs - basMs)
-        return min(max(k, 0), 1)
-    }
-}
+// Her zaman acik ekranda (`isLuminanceReduced`) siyah zemin, ince gri halka ve yazi kalir.
+// Dil telefondan gelir ve CIZIM aninda okunur (`SaatDili`).
 
 enum SaatSayfa: Hashable {
-    case simdi, bugun, kible, tesbihat
+    case gun, kible, tesbihat
     #if NAMAZ_SAAT_REKAT
     case rekat
     #endif
@@ -78,8 +21,9 @@ enum SaatSayfa: Hashable {
 struct AnaEkran: View {
     @EnvironmentObject private var baglanti: SaatBaglantisi
     @EnvironmentObject private var uyandirici: SaatUyandirici
-    @Environment(\.scenePhase) private var sahne
-    @State private var sayfa: SaatSayfa = SaatSimulatorTohumu.acilisSayfasi
+    @Environment(\.scenePhase) private var evre
+    @ObservedObject private var yonlendirici = SaatYonlendirici.paylasilan
+    @State private var yol: [SaatSayfa] = SaatSimulatorTohumu.acilisYolu
 
     var body: some View {
         Group {
@@ -88,13 +32,25 @@ struct AnaEkran: View {
             // 06-uyandirma cogu denemede acilis simgesi, ardindan gelen kareleri de takiyordu);
             // gecikmeli sunum ise gecis sirasinda sistemin kapatma dugmesini kareye katiyordu.
             // Cihazda `uyandirmaKaydi()` daima nil → bu dal hic secilmez.
-            if uyandirici.calan == nil, let kayit = SaatSimulatorTohumu.uyandirmaKaydi() {
+            if SaatSimulatorTohumu.acilisEkrani == .kart {
+                SaatVerisi { KartOnizleme(veri: $0, simdi: $1) }
+            } else if uyandirici.calan == nil, let kayit = SaatSimulatorTohumu.uyandirmaKaydi() {
                 UyandirmaEkrani(kayit: kayit)
                     .environmentObject(uyandirici)
             } else {
-                NavigationStack {
-                    TimelineView(.everyMinute) { baglam in
-                        sayfalar(simdi: baglam.date, yenileme: baglanti.yenileme)
+                NavigationStack(path: $yol) {
+                    SaatVerisi { veri, simdi in
+                        SimdiEkrani(veri: veri, simdi: simdi) { yol.append($0) }
+                    }
+                    .navigationDestination(for: SaatSayfa.self) { sayfa in
+                        switch sayfa {
+                        case .gun: SaatVerisi { GunEkrani(veri: $0, simdi: $1) }
+                        case .kible: SaatVerisi { veri, _ in KibleEkrani(konum: veri?.yuk.konum) }
+                        case .tesbihat: TesbihatEkrani()
+                        #if NAMAZ_SAAT_REKAT
+                        case .rekat: RekatEkrani()
+                        #endif
+                        }
                     }
                 }
             }
@@ -107,7 +63,18 @@ struct AnaEkran: View {
                     .nkoVarsayilanYaziTipi()
             }
         }
-        .onChange(of: sahne) { _, yeni in
+        // Kadrandan, akilli desteden ya da Denetim Merkezi'nden gelen istek.
+        .onOpenURL { yonlendirici.istek = SaatIstek($0.absoluteString) }
+        .onChange(of: yonlendirici.istek, initial: true) { _, istek in
+            switch istek {
+            case .kible: yol = [.kible]
+            case .tesbihat: yol = [.tesbihat]
+            case .kildim: yol = [] // `SimdiEkrani` isaretler
+            case nil: return
+            }
+            if yol != [] { yonlendirici.istek = nil }
+        }
+        .onChange(of: evre) { _, yeni in
             guard yeni == .active else { return }
             baglanti.baslat()
             SaatHatirlatici.paylasilan.izinIste()
@@ -123,311 +90,289 @@ struct AnaEkran: View {
             set: { _ in }
         )
     }
-
-    @ViewBuilder
-    private func sayfalar(simdi: Date, yenileme: Int) -> some View {
-        let depo = SaatDeposu.varsayilan
-        if let yuk = depo.yuk() {
-            let durum = SaatKarari.ekranDurumu(
-                yuk: yuk, bekleyenler: depo.bekleyenler(), simdiMs: SaatDeposu.simdiMs(simdi), dil: SaatDili.kod
-            )
-            TabView(selection: $sayfa) {
-                SimdiSayfasi(durum: durum, simdi: simdi, surumYeni: depo.surumYeniMi(), kuruluUyandirma: uyandirici.kurulu)
-                    .tag(SaatSayfa.simdi)
-                BugunSayfasi(yuk: yuk, durum: durum, simdi: simdi)
-                    .tag(SaatSayfa.bugun)
-                KibleEkrani(konum: yuk.konum)
-                    .tag(SaatSayfa.kible)
-                #if NAMAZ_SAAT_REKAT
-                RekatEkrani()
-                    .tag(SaatSayfa.rekat)
-                #endif
-                TesbihatEkrani()
-                    .tag(SaatSayfa.tesbihat)
-            }
-            .tabViewStyle(.verticalPage)
-        } else {
-            BosDurum(surumYeni: depo.surumYeniMi())
-        }
-    }
 }
 
-// MARK: - Veri yok
+/// Saatteki son yuk ve o andaki durum.
+struct SaatVeri {
+    let yuk: SaatYuku
+    let durum: SaatEkranDurumu
+}
 
-private struct BosDurum: View {
-    let surumYeni: Bool
+/// Dakikada bir ve her degisiklikte (telefon, "Kildim") yeniden okunur.
+struct SaatVerisi<Icerik: View>: View {
+    @EnvironmentObject private var baglanti: SaatBaglantisi
+    @ViewBuilder let icerik: (SaatVeri?, Date) -> Icerik
 
     var body: some View {
-        let m = SaatDili.metin
-        ScrollView {
-            BilgiKarti(
-                ikon: surumYeni ? "arrow.down.app" : "iphone",
-                metin: surumYeni ? m.saatiGuncelleyin : m.iphonedaBirKezAcin
-            )
-            .padding(.vertical, 8)
+        let yenileme = baglanti.yenileme
+        TimelineView(.everyMinute) { baglam in
+            icerik(Self.oku(baglam.date, yenileme), baglam.date)
         }
-        .navigationTitle("Namaz Akışı")
+    }
+
+    private static func oku(_ simdi: Date, _: Int) -> SaatVeri? {
+        if SaatSimulatorTohumu.acilisEkrani == .bos { return nil }
+        let depo = SaatDeposu.varsayilan
+        return depo.yuk().map {
+            SaatVeri(yuk: $0, durum: SaatKarari.ekranDurumu(
+                yuk: $0, bekleyenler: depo.bekleyenler(), simdiMs: SaatDeposu.simdiMs(simdi), dil: SaatDili.kod
+            ))
+        }
     }
 }
 
 // MARK: - Simdi
 
-/// Halkanin tik isareti (cizilerek gelir).
-struct TikSekli: Shape {
-    func path(in r: CGRect) -> Path {
-        var p = Path()
-        p.move(to: CGPoint(x: r.minX + r.width * 0.12, y: r.minY + r.height * 0.55))
-        p.addLine(to: CGPoint(x: r.minX + r.width * 0.40, y: r.minY + r.height * 0.82))
-        p.addLine(to: CGPoint(x: r.minX + r.width * 0.90, y: r.minY + r.height * 0.20))
-        return p
-    }
-}
-
-struct SimdiSayfasi: View {
-    let durum: SaatEkranDurumu
+private struct SimdiEkrani: View {
+    let veri: SaatVeri?
     let simdi: Date
-    let surumYeni: Bool
-    let kuruluUyandirma: SaatUyandirmaKaydi?
+    let ac: (SaatSayfa) -> Void
     @EnvironmentObject private var baglanti: SaatBaglantisi
+    @ObservedObject private var yonlendirici = SaatYonlendirici.paylasilan
     @Environment(\.isLuminanceReduced) private var sistemSonuk
     @Environment(\.accessibilityReduceMotion) private var hareketAzalt
-    @State private var onayAcik = false
-    /// Tik cizimi (0 → 1). Sayfa zaten kilinmis acilirsa 1 (animasyonsuz).
-    @State private var tik: CGFloat = 1
-    /// Kildim sonrasi kisa dua satiri (Samimiyet.kabulGosterimSaniye).
-    @State private var kabulGoster = false
+    /// Tacla gezilen vaktin sirasi; nil = simdi
+    @State private var secim: Int?
+    /// Az once isaretlenen vakit: dua ve "Geri al" bu surede durur
+    @State private var kabul: SaatSahneSatiri?
+    @State private var tac = 0.0
+    @State private var biriktirici = TacBiriktirici(esik: 1)
+
+    private static let secimSaniye = 9.0, kabulSaniye = 5.0
 
     private var sonuk: Bool { sistemSonuk || SaatSimulatorTohumu.sonuk }
-
-    /// Simdi gosterilen vakit: suren (aktif) ya da yoksa siradaki.
-    private var odakKodu: String {
-        durum.gorunum.aktif?.vakit ?? durum.gorunum.sonraki?.vakit ?? "ogle"
-    }
-
-    private var ton: Color {
-        kilindiMi ? SaatGorunum.yesil : SaatGorunum.renk(odakKodu)
-    }
-
-    private var kilindiMi: Bool { durum.gorunum.aktif != nil && durum.gorunum.kilindi }
-
-    private var aday: (vakit: SiriVakitAni, ad: String)? {
-        if case .aday(let vakit, _, let ad) = durum.kildim { return (vakit, ad) }
-        return nil
-    }
-
-    /// Cizim anindaki dil (telefondan gelir; `SaatDili`).
     private var dil: String { SaatDili.kod }
     private var m: SaatMetinleri { SaatMetinleri.dil(dil) }
     private var vm: VakitMetinleri { VakitMetinleri.dil(dil) }
+    private var sm: SaatSahneMetinleri { SaatSahneMetinleri.dil(dil) }
+
+    private var ekran: SaatSahneEkrani? {
+        veri.flatMap { SaatSahne.kur(yuk: $0.yuk, durum: $0.durum, simdiMs: SaatDeposu.simdiMs(simdi), secim: sonuk ? nil : secim, dil: dil) }
+    }
 
     var body: some View {
-        VStack(spacing: 6) {
-            if durum.veriEski {
-                BilgiKarti(ikon: "arrow.clockwise", metin: m.veriEski)
+        let e = ekran
+        TamEkran {
+            if sonuk {
+                Color.black
+                if let e { GunHalkasi(dilimler: e.halka, nokta: e.nokta, sonuk: true) }
+                if let e { SonukYazi(e: e, dil: dil) }
             } else {
-                // Halka kalan alanin tamamini alir; sure punto boyu halka capina gore
-                // (`Text(timerInterval:)` `minimumScaleFactor` ile kuculmez, tasardi).
-                GeometryReader { geo in
-                    halka(cap: min(geo.size.width, geo.size.height))
-                        .frame(maxWidth: .infinity, maxHeight: .infinity)
-                }
-                altSatir
-            }
-        }
-        .padding(.horizontal, 4)
-        .navigationTitle(baslik)
-        .containerBackground(ton.opacity(sonuk ? 0.08 : 0.28).gradient, for: .tabView)
-        .confirmationDialog(VakitKarari.onayMetni(aday?.ad ?? "", dil: dil), isPresented: $onayAcik, titleVisibility: .visible) {
-            Button(m.isaretle) { isaretle() }
-            Button(m.vazgec, role: .cancel) {}
-        }
-        .onAppear {
-            // Yalniz simulator kare cekimi (cihazda acilisEkrani daima nil).
-            switch SaatSimulatorTohumu.acilisEkrani {
-            case .onay where aday != nil:
-                DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) { onayAcik = true }
-            case .kildimDemo where aday != nil:
-                DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { isaretle() }
-            default:
-                break
-            }
-        }
-    }
-
-    private var baslik: String {
-        if let a = durum.gorunum.aktif { return vm.ad(a.vakit) }
-        if let s = durum.gorunum.sonraki { return vm.ad(s.vakit) }
-        return "Namaz Akışı"
-    }
-
-    // MARK: Halka
-
-    private func halka(cap: CGFloat) -> some View {
-        let kesir: Double
-        let hedefMs: Int64?
-        if let a = durum.gorunum.aktif, let b = durum.gorunum.bitisMs {
-            kesir = kilindiMi ? 1 : SaatGorunum.gecen(a.ms, b, simdi: simdi)
-            hedefMs = kilindiMi ? durum.gorunum.sonraki?.ms : b
-        } else {
-            kesir = 0
-            hedefMs = durum.gorunum.sonraki?.ms
-        }
-        let kalinlik: CGFloat = sonuk ? 5 : max(8, cap * 0.075)
-        return ZStack {
-            Circle()
-                .stroke(ton.opacity(sonuk ? 0.18 : 0.25), lineWidth: kalinlik)
-            Circle()
-                .trim(from: 0, to: kesir)
-                .stroke(ton.opacity(sonuk ? 0.6 : 1), style: StrokeStyle(lineWidth: kalinlik, lineCap: .round))
-                .rotationEffect(.degrees(-90))
-            if kilindiMi {
-                TikSekli()
-                    .trim(from: 0, to: tik)
-                    .stroke(SaatGorunum.yesil.opacity(sonuk ? 0.6 : 1), style: StrokeStyle(lineWidth: 7, lineCap: .round, lineJoin: .round))
-                    .frame(width: cap * 0.34, height: cap * 0.28)
-                    .accessibilityLabel(m.bicim(m.kilindiErisim, ["ad": baslik, "dua": vm.kabulDuasi]))
-            } else {
-                VStack(spacing: 0) {
-                    Image(systemName: SaatGorunum.ikon(odakKodu))
-                        .symbolRenderingMode(.hierarchical)
-                        .foregroundStyle(ton)
-                        .font(.system(size: cap * 0.14, weight: .semibold))
-                        .accessibilityHidden(true)
-                    if let hedefMs {
-                        BirimliSure(hedefMs: hedefMs, cap: cap, sonuk: sonuk, dil: dil)
-                            .accessibilityLabel(durum.gorunum.aktif != nil ? m.cikisaKalan : m.giriseKalan)
-                        Label {
-                            Text(SaatDeposu.saatMetni(hedefMs)).monospacedDigit()
-                        } icon: {
-                            Image(systemName: durum.gorunum.aktif != nil ? "hourglass.bottomhalf.filled" : "arrow.right.circle.fill")
+                SahneZemini(
+                    gokyuzu: kabul?.vakit ?? e?.gokyuzu ?? "yatsi", kandil: kabul != nil || e == nil, fener: kabul == nil && e?.fener == true
+                )
+                if let e {
+                    GunHalkasi(dilimler: e.halka, nokta: e.nokta)
+                    if kabul == nil {
+                        Color.clear
+                            .contentShape(Rectangle())
+                            .onTapGesture { ac(.gun) }
+                            .accessibilityHidden(true)
+                        if baglanti.telefonUzakta {
+                            Image(systemName: "iphone.slash")
+                                .font(.system(size: Olcu.en(7.5)))
+                                .foregroundStyle(SahneRengi.alt)
+                                .accessibilityLabel(sm.telefonUzakta)
+                                .padding(.leading, Olcu.en(12))
+                                .padding(.top, Olcu.en(9))
+                                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+                                .allowsHitTesting(false)
                         }
-                        .font(SaatYaziTipi.stil(.caption2))
-                        .foregroundStyle(.secondary)
-                        .accessibilityElement(children: .ignore)
-                        .accessibilityLabel(m.bicim(durum.gorunum.aktif != nil ? m.cikisSaat : m.girisSaat, ["saat": SaatDeposu.saatMetni(hedefMs)]))
+                    }
+                }
+                Group {
+                    if let kabul {
+                        kabulIcerigi(kabul)
+                    } else if let e {
+                        anIcerigi(e)
+                    } else {
+                        bilgi
+                    }
+                }
+                .transition(.opacity)
+            }
+        }
+        .focusable(!sonuk)
+        .digitalCrownRotation(
+            $tac, from: -1_000_000, through: 1_000_000, by: 1, sensitivity: .low, isContinuous: true, isHapticFeedbackEnabled: false
+        )
+        .onChange(of: tac) { eski, yeni in
+            switch biriktirici.olay(yeni - eski, zamanMs: SaatDeposu.simdiMs()) {
+            case .say: gez(1)
+            case .geriAl: gez(-1)
+            case .yok: break
+            }
+        }
+        .simultaneousGesture(
+            DragGesture(minimumDistance: 20).onEnded { g in
+                let d = g.translation
+                if abs(d.height) > abs(d.width) { gez(d.height < 0 ? 1 : -1) }
+            }
+        )
+        .animation(hareketAzalt ? nil : .easeOut(duration: 0.22), value: kabul)
+        .onChange(of: yonlendirici.istek, initial: true) { _, istek in
+            guard case let .kildim(tarih, vakit) = istek else { return }
+            yonlendirici.istek = nil
+            let satir = veri.flatMap { v in
+                SaatSahne.satirlar(v.durum, simdiMs: SaatDeposu.simdiMs()).first { $0.tarih == tarih && $0.vakit == vakit }
+            }
+            if let satir, satir.isaretlenebilir { isaretle(satir) } else { WKInterfaceDevice.current().play(.failure) }
+        }
+        .task(id: secim) {
+            guard secim != nil, await bekle(Self.secimSaniye) else { return }
+            secim = nil
+        }
+        .task(id: kabul) {
+            guard kabul != nil, SaatSimulatorTohumu.acilisEkrani != .onay, await bekle(Self.kabulSaniye) else { return }
+            kabul = nil
+        }
+        // Yalniz simulator kare cekimi (cihazda acilisEkrani daima nil).
+        .task {
+            guard let bekleme = SaatSimulatorTohumu.kildimBeklemesi, await bekle(bekleme), let s = ekran?.satir else { return }
+            isaretle(s)
+        }
+    }
+
+    /// Iptal edildiyse false (secim o arada degisti).
+    private func bekle(_ saniye: Double) async -> Bool {
+        try? await Task.sleep(nanoseconds: UInt64(saniye * 1_000_000_000))
+        return !Task.isCancelled
+    }
+
+    private func gez(_ yon: Int) {
+        guard let veri, !veri.durum.veriEski else { return }
+        let sira = SaatSahne.simdikiSira(veri.yuk, simdiMs: SaatDeposu.simdiMs())
+        let yeni = SaatSahne.gez(secim: secim, simdikiSira: sira, yon: yon)
+        if yeni != secim ?? sira { WKInterfaceDevice.current().play(.click) }
+        kabul = nil
+        secim = yeni
+    }
+
+    private func isaretle(_ s: SaatSahneSatiri) {
+        // Dokunus aninda yeniden dogrulanir: arada telefon isaretlediyse yazilmaz, ekran yeni hali gosterir.
+        guard baglanti.kildimKayit(tarih: s.tarih, vakit: s.vakit) else {
+            WKInterfaceDevice.current().play(.failure)
+            secim = nil
+            return
+        }
+        WKInterfaceDevice.current().play(.success)
+        secim = nil
+        kabul = s
+    }
+
+    private func geriAl(_ s: SaatSahneSatiri) {
+        WKInterfaceDevice.current().play(baglanti.geriAl(tarih: s.tarih, vakit: s.vakit) ? .click : .failure)
+        kabul = nil
+        secim = nil
+    }
+
+    // MARK: Icerik
+
+    @ViewBuilder
+    private func anIcerigi(_ e: SaatSahneEkrani) -> some View {
+        let renk = e.acil ? SahneRengi.acil : SahneRengi.vakit(e.renk)
+        YaziBlogu(
+            aciklama: e.aciklama,
+            deger: e.hedefMs.map { SaatSure.sesli(kalanMs: $0 - SaatDeposu.simdiMs(simdi), saniyesiz: true, dil: dil) } ?? ""
+        ) {
+            SahneYazisi(metin: e.ust, boy: 9.8, renk: renk)
+            if let hedef = e.hedefMs {
+                BirimliSure(hedefMs: hedef, saniyeRengi: e.acil ? SahneRengi.acil : .white, dil: dil)
+            } else {
+                SahneYazisi(metin: e.saat, boy: 23).monospacedDigit()
+            }
+            if let alt = e.alt {
+                SahneYazisi(metin: alt, boy: 8.4, renk: SahneRengi.alt, agirlik: .medium, satir: e.kerahat ? 2 : 1)
+            }
+        }
+        // Dokunma alttaki alana gecer; ekran okuyucu gun ekranini bu dugumden acar.
+        .allowsHitTesting(false)
+        .accessibilityAddTraits(.isButton)
+        .accessibilityHint(m.bugun)
+        .accessibilityAction { ac(.gun) }
+
+        switch e.tus {
+        case .kildim:
+            if let s = e.satir {
+                AltSira {
+                    SahneDugmesi(
+                        simge: "checkmark", etiket: vm.kildim, tur: .ana, aciklama: m.bicim(m.kildimErisim, ["ad": s.ad])
+                    ) { isaretle(s) }
+                    // Gezilen vakitte tek is isaretlemektir; simdiki vakitte yaninda kible durur.
+                    if e.hedefMs != nil {
+                        SahneDugmesi(simge: "location.north.fill", aciklama: m.kible) { ac(.kible) }
                     }
                 }
             }
+        case .geriAl:
+            if let s = e.satir { geriAlSirasi(s) }
+        case .kisayollar:
+            AltSira {
+                SahneDugmesi(simge: "circle.dotted", altEtiket: m.tesbihat, aciklama: m.tesbihat) { ac(.tesbihat) }
+                SahneDugmesi(simge: "location.north.fill", altEtiket: m.kible, aciklama: m.kible) { ac(.kible) }
+            }
+        case .yok:
+            EmptyView()
         }
-        .frame(width: cap - kalinlik, height: cap - kalinlik)
-        .animation(hareketAzalt ? nil : .easeInOut(duration: 0.6), value: kilindiMi)
-
     }
-
-    // MARK: Alt satir
 
     @ViewBuilder
-    private var altSatir: some View {
-        if kilindiMi && kabulGoster {
-            // Kildim ANI: birkac saniye dua, sonra siradaki vakit (sahip istegi).
-            Text(vm.kabulDuasi)
-                .font(SaatYaziTipi.stil(.footnote).weight(.semibold))
-                .foregroundStyle(SaatGorunum.yesil)
-                .lineLimit(1)
-                .minimumScaleFactor(0.7)
-        } else if kilindiMi {
-            // Sonraki vakit, tek satirda: ikon + ad + saat.
-            if let s = durum.gorunum.sonraki {
-                Label {
-                    Text("\(vm.ad(s.vakit)) \(SaatDeposu.saatMetni(s.ms))")
-                        .lineLimit(1)
-                        .minimumScaleFactor(0.7)
-                } icon: {
-                    Image(systemName: SaatGorunum.ikon(s.vakit))
-                        .symbolRenderingMode(.hierarchical)
-                        .foregroundStyle(SaatGorunum.renk(s.vakit))
-                }
-                .font(SaatYaziTipi.stil(.footnote).weight(.semibold))
-                .accessibilityLabel(m.bicim(m.siradakiErisim, ["ad": vm.ad(s.vakit), "saat": SaatDeposu.saatMetni(s.ms)]))
-            }
-        } else if let aday, !sonuk {
-            Button {
-                onayAcik = true
-            } label: {
-                Label(vm.kildim, systemImage: "checkmark")
-                    .font(SaatYaziTipi.stil(.headline))
-                    .foregroundStyle(.black)
-                    .frame(maxWidth: .infinity, minHeight: 40)
-                    .background(Capsule().fill(ton))
-            }
-            .buttonStyle(.plain)
-            .accessibilityLabel(m.bicim(m.kildimErisim, ["ad": aday.ad]))
-        } else if let u = kuruluUyandirma, !sonuk {
-            Label {
-                Text(SaatDeposu.saatMetni(u.ms)).monospacedDigit()
-            } icon: {
-                Image(systemName: u.nafile ? "moon.zzz.fill" : "alarm.fill")
-                    .symbolRenderingMode(.hierarchical)
-                    .foregroundStyle(ton)
-            }
-            .font(SaatYaziTipi.stil(.footnote))
-            .accessibilityLabel(m.bicim(m.sessizUyandirma, ["saat": SaatDeposu.saatMetni(u.ms)]))
-        } else if surumYeni, !sonuk {
-            Label(m.guncelleyin, systemImage: "arrow.down.app")
-                .font(SaatYaziTipi.stil(.footnote))
-                .foregroundStyle(.secondary)
+    private func kabulIcerigi(_ s: SaatSahneSatiri) -> some View {
+        YaziBlogu(aciklama: m.bicim(m.kilindiErisim, ["ad": s.ad, "dua": vm.kabulDuasi])) {
+            SahneYazisi(metin: s.ad, boy: 9.8, renk: SahneRengi.vakit(s.vakit))
+            SahneYazisi(metin: vm.kabulDuasi, boy: 12, satir: 2).padding(.top, Olcu.en(1.5))
+        }
+        if veri?.yuk.geriAlinir == true { geriAlSirasi(s) }
+    }
+
+    private func geriAlSirasi(_ s: SaatSahneSatiri) -> some View {
+        AltSira {
+            SahneDugmesi(simge: "arrow.uturn.backward", etiket: sm.geriAl, aciklama: sm.geriAl) { geriAl(s) }
+                .frame(width: Olcu.en(60))
         }
     }
 
-    private func isaretle() {
-        guard let aday else { return }
-        // Kilinma ANI: tik gizli baslar (halka kapanirken), sonra cizilir. Baska yoldan
-        // (telefon, bildirim) kilinan vakitte tik dogrudan tam gorunur.
-        if !hareketAzalt { tik = 0 }
-        if baglanti.kildim(beklenen: aday.vakit) {
-            WKInterfaceDevice.current().play(.success)
-            // Animasyonsuz degisim: alt satirdaki iki metin ayni yerde capraz solarsa ust uste
-            // biniyordu (kildim-sahnesi videosunda "Allah kabul etsin" + "İkindi 15:50").
-            // Hareketi halkanin tik cizimi tasir; metin yalniz yer degistirir.
-            kabulGoster = true
-            DispatchQueue.main.asyncAfter(deadline: .now() + Samimiyet.kabulGosterimSaniye) {
-                kabulGoster = false
-            }
-            if !hareketAzalt {
-                // Durum DEGISIMI gecikir (tik gorunumu kilinma yayinindan sonra eklenir; ayni
-                // turda tik = 1 yazilirsa animasyonsuz tam gorunurdu).
-                DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
-                    withAnimation(.easeOut(duration: 0.45)) { tik = 1 }
-                }
-            }
-        } else {
-            tik = 1
-            // Onay acikken vakit degisti: yanlis vakit isaretlenmez.
-            WKInterfaceDevice.current().play(.failure)
+    /// Veri yok ya da bitti: ne yapilacagi tek cumle.
+    private var bilgi: some View {
+        let metin = veri != nil ? m.veriEski : (SaatDeposu.varsayilan.surumYeniMi() ? m.saatiGuncelleyin : m.iphonedaBirKezAcin)
+        return YaziBlogu(aciklama: metin) { SahneYazisi(metin: metin, boy: 9.4, satir: 5) }
+    }
+}
+
+/// Yalniz simulator karesi: akilli destedeki kart, kendi gorunumuyle.
+private struct KartOnizleme: View {
+    let veri: SaatVeri?
+    let simdi: Date
+
+    var body: some View {
+        if let veri, let aktif = veri.durum.gorunum.aktif, let bitis = veri.durum.gorunum.bitisMs {
+            let m = SaatDili.metin, ad = SaatDili.vakit.vakitAdi(aktif.vakit), vakit = SaatSahne.kayitKodu(aktif.vakit)
+            DesteKarti(
+                ad: ad, simge: "sun.haze.fill", renk: SahneRengi.vakit(vakit), simdi: simdi, bitis: SaatDeposu.tarih(bitis),
+                alt: m.bicim(m.cikisSaat, ["saat": SaatDeposu.saatMetni(bitis)]),
+                kildim: .kildim(tarih: aktif.tarih, vakit: vakit), kildimAciklama: ad, dugme: true
+            )
+            .padding(.horizontal, 12)
+            .frame(width: Olcu.en(94), height: Olcu.en(42))
+            .background(DesteZemini(gokyuzu: vakit))
+            .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
         }
     }
 }
 
-/// Birimli geri sayim: buyuk rakam + ince birim ("1 sa 9 dk", "9 dk 05 sn"). Saniye
-/// yalniz bir saatin altinda ve yalniz ekran tam parlakken tazelenir (saniyede bir);
-/// aksi halde dakikada bir. Sonuk (her zaman acik) ekranda saniye yazilmaz.
-struct BirimliSure: View {
-    let hedefMs: Int64
-    let cap: CGFloat
-    let sonuk: Bool
-    var dil: String = ArayuzDili.varsayilan
+/// Her zaman acik ekran: yalniz yazi, saniye ve dugme yok.
+private struct SonukYazi: View {
+    let e: SaatSahneEkrani
+    let dil: String
 
     var body: some View {
-        let saniyeli = !sonuk && hedefMs - SaatDeposu.simdiMs() < 3_600_000
-        TimelineView(saniyeli ? .periodic(from: Date(), by: 1) : .periodic(from: Date(), by: 60)) { baglam in
-            let kalan = hedefMs - SaatDeposu.simdiMs(baglam.date)
-            // Bosluksuz dilde (Cince) sayi-birim ve parca arasi gorsel bosluk cizilmez.
-            let bosluk = SaatSureMetinleri.dil(dil)
-            HStack(alignment: .firstTextBaseline, spacing: bosluk.birimAyirici.isEmpty ? 0 : 2) {
-                ForEach(Array(SaatSure.parcalar(kalanMs: kalan, saniyesiz: sonuk, dil: dil).enumerated()), id: \.offset) { i, p in
-                    Text(p.sayi)
-                        .font(SaatYaziTipi.boy(cap * 0.2, agirlik: .semibold, tasarim: .rounded))
-                        .monospacedDigit()
-                    Text(p.birim)
-                        .font(SaatYaziTipi.boy(cap * 0.085, agirlik: .medium, tasarim: .rounded))
-                        .foregroundStyle(.secondary)
-                        .padding(.trailing, i == 0 && !bosluk.parcaAyirici.isEmpty ? 4 : 0)
-                }
+        let gri = Color(hex: 0xC6CBD2)
+        YaziBlogu(aciklama: e.aciklama) {
+            SahneYazisi(metin: e.ust, boy: 9.8, renk: gri, agirlik: .medium)
+            if let hedef = e.hedefMs {
+                BirimliSure(hedefMs: hedef, sonuk: true, renk: gri, saniyeRengi: gri, dil: dil)
             }
-            .lineLimit(1)
-            .fixedSize()
-            .accessibilityElement(children: .ignore)
-            .accessibilityValue(SaatSure.sesli(kalanMs: kalan, saniyesiz: sonuk, dil: dil))
+            if let alt = e.alt { SahneYazisi(metin: alt, boy: 8.4, renk: Color(hex: 0x8F959C), agirlik: .regular) }
         }
     }
 }

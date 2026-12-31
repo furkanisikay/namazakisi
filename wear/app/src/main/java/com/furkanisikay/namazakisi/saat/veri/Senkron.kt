@@ -92,6 +92,11 @@ object Senkron {
      * kapalıyken gelen değişikliği kaçırmış olabilir; DataItem kalıcıdır.
      */
     suspend fun sonYukuCek(context: Context) {
+        sonDurumuOku(context)
+        gonderilmeyenleriYolla(context)
+    }
+
+    private suspend fun sonDurumuOku(context: Context) {
         try {
             val tampon = Wearable.getDataClient(context)
                 .getDataItems(Uri.parse("wear://*$DURUM_YOLU"))
@@ -136,6 +141,29 @@ object Senkron {
         // kimlik zinciri o vakti atlatır, ekrandaki bildirim kaldırılır.
         MuhafizBildirimci.vakitBildiriminiKaldir(context, tarih, vakit)
         yerelVeriDegisti(context)
+        kildimYaz(context, VakitHesabi.kimlik(tarih, vakit), kaynak, baslangicMs)
+    }
+
+    /**
+     * Saatten "Geri al": AYNI öğe yoluna yazılır, böylece henüz gitmemiş "Kıldım"ın yerine geçer.
+     * Vaktin kalan uyarıları yeniden kurulur ([yerelVeriDegisti]).
+     */
+    suspend fun kildimGeriAl(context: Context, tarih: String, vakit: String) {
+        val kimlik = VakitHesabi.geriKimligi(tarih, vakit)
+        YukDeposu(context).bekleyenEkle(kimlik)
+        yerelVeriDegisti(context)
+        kildimYaz(context, kimlik)
+    }
+
+    /** Yazılamamış "Kıldım"ları yeniden dener (uygulama açılışı ve telefondan her yeni yük). */
+    suspend fun gonderilmeyenleriYolla(context: Context) {
+        for (kimlik in YukDeposu(context).gonderilmeyenler()) {
+            kildimYaz(context, kimlik)
+        }
+    }
+
+    private suspend fun kildimYaz(context: Context, kimlik: String, kaynak: String? = null, baslangicMs: Long = 0) {
+        val (tarih, vakit) = VakitHesabi.coz(kimlik)
         try {
             val istek = PutDataMapRequest.create("$KILDIM_YOLU_ONEKI${tarih}_$vakit").apply {
                 dataMap.putString("tarih", tarih)
@@ -144,11 +172,13 @@ object Senkron {
                 // Rekât sayma: telefon Kıldım'ın kaynağını ve namazın başladığı anı bilsin.
                 if (kaynak != null) dataMap.putString("kaynak", kaynak)
                 if (baslangicMs > 0) dataMap.putLong("baslangic", baslangicMs)
+                if (VakitHesabi.geriMi(kimlik)) dataMap.putBoolean("geri", true)
             }.asPutDataRequest().setUrgent()
             Wearable.getDataClient(context).putDataItem(istek).await()
+            YukDeposu(context).gonderildi(kimlik)
         } catch (e: Exception) {
-            // Yerel kuyrukta kalır; Data Layer bağlanınca iletir.
-            Log.w(TAG, "Kildim istegi yazilamadi", e)
+            // Öğe YAZILMADI (Data Layer'ın kuyruğunda değil) → `gonderilmeyenler`de kalır.
+            Log.w(TAG, "Kildim istegi yazilamadi, yeniden denenecek", e)
         }
     }
 }

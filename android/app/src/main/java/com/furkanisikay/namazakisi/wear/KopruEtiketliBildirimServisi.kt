@@ -77,10 +77,9 @@ class KopruEtiketliBildirimServisi : NotificationsService() {
      */
     override fun onReceiveNotificationResponse(context: Context, intent: Intent) {
         val islendi = try {
-            val zamanlama = getSchedulingDelegate(context)
-            BildirimKildimIsleyici.isle(context, intent, zamanlama) ||
+            BildirimKildimIsleyici.isle(context, intent) ||
                 // Nafile "Kıldım" (issue #273): ayrı kuyruk — farz kaydı ASLA yazılmaz.
-                NafileKildimIsleyici.isle(context, intent, zamanlama) ||
+                NafileKildimIsleyici.isle(context, intent, getSchedulingDelegate(context)) ||
                 // ERTELE YOK (sahip kararı 2026-10-19): güncelleme öncesi bildirimdeki
                 // eski "Ertele" basışı yalnız bildirimi kapatır (göç).
                 EskiErteleYaniti.isle(context, intent)
@@ -123,6 +122,7 @@ class KopruEtiketliBildirimServisi : NotificationsService() {
             // aynı `muhafiz_` uzayında ama saatte YOK → köprüyle gelmeleri gerekir,
             // etiket basılırsa bilekte hiç görünmezlerdi.
             if (MuhafizPlanKimligi.planKimligiMi(kimlik)) {
+                bildirim = AyriDusme.uygula(context, kimlik, bildirim, notification.notificationRequest?.content?.body)
                 try {
                     koprulemeEtiketiEkle(context, bildirim)
                 } catch (_: Exception) {

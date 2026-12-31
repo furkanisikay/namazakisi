@@ -12,6 +12,11 @@
   <string name="widget_klasik_genis_aciklama">Ìrísí ewé àtijọ́: ìkàsẹ̀yìn àti àwọn àkókò ìrun òní</string>
   <string name="widget_ayet_adi">Āyah ti òní</string>
   <string name="widget_ayet_aciklama">Āyah kan àti ìtumọ̀ rẹ̀, tí a ń tún ṣe lójoojúmọ́ ní Subh</string>
+  <string name="widget_bilgi_adi">Ṣé ẹ mọ̀ èyí?</string>
+  <string name="widget_bilgi_aciklama">Wo ìdáhùn</string>
+  <string name="widget_bilgi_ornek">Kí ni ìtumọ̀ “Allahu akbar”?</string>
+  <string name="widget_ikisi_adi">Āyah · Ìmọ̀</string>
+  <string name="widget_ikisi_aciklama">Āyah ti òní · Ṣé ẹ mọ̀ èyí?</string>
   <string name="widget_ayar_zemin_palet">Àwọ̀ ìṣàfilọ́lẹ̀ (àwọ̀ ìmọ́lẹ̀)</string>
   <string name="widget_ayar_ayet_icerik">Ní ìwọ̀n onígun mẹ́rin, fi hàn</string>
   <string name="widget_ayar_ayet_icerik_meal">Ìtumọ̀</string>
@@ -90,4 +95,6 @@
   <string name="asistan_vakit_okunamadi">A kò lè ka dátà àkókò ìrun.</string>
   <string name="asistan_isaretleme_yapilamadi">A kò lè sàmì sí ìrun náà.</string>
   <string name="asistan_aciklama">Ẹ lè béèrè àwọn àkókò ìrun, sàmì sí ìrun lọ́wọ́lọ́wọ́ pé ẹ ti kí i, kí ẹ sì ṣí ojú-ìwé Ƙiblah.</string>
+  <string name="saatiniz_doldu">Aago ọwọ́ yín náà ti kún</string>
+  <string name="saat_sarjda_telefon_calar">Aago ọwọ́ yín kì í dún nígbà tí ó bá ń gba agbára; fóònù yín ni yóò dún dípò rẹ̀.</string>
 </resources>

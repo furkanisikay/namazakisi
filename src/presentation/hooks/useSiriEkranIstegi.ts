@@ -17,7 +17,7 @@ import {
     siriDegisikliginiDinle,
     siriEkranIstegiAl,
 } from '../../../modules/expo-siri-kisayollari/src';
-import { rekatSaymayiAc } from './useNasilKilinirIstegi';
+import { rekatSaymayiAc } from './useBildirimGezinmesi';
 import type { RootStackParamList } from '../../navigation/AppNavigator';
 import { Logger } from '../../core/utils/Logger';
 

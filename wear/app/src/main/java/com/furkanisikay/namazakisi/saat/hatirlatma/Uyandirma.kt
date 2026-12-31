@@ -159,7 +159,8 @@ object UyandirmaBildirimi {
  * Uyandırma düğmeleri: Kapat / Kıldım (ERTELE YOK, 2026-10-19). Saat-yerel durumu yazar, zinciri
  * tazeler ve telefona "kapandı" der (telefon yedeğini iptal eder; teheccüdde "Kıldım"ı
  * nafile yolundan işler — FARZ YAZMAZ). Sabahın "Kıldım"ı olağan farz kuyruğundan gider.
- * Telefona ulaşılamazsa yedek çalar (bilinçli: kimse uyanmadan kalmasın).
+ * Telefona ulaşılamazsa cevap kalıcı bırakılır; telefon o ana kadar bağlanmadıysa yedeği çalar
+ * (bilinçli: kimse uyanmadan kalmasın).
  */
 class UyandirmaAlicisi : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
@@ -193,6 +194,7 @@ class UyandirmaAlicisi : BroadcastReceiver() {
         }
         val simdi = System.currentTimeMillis()
         val sonMs = kayit?.sonMs ?: (simdi + 60 * 60_000L)
+        var tekrarlar = emptySet<String>()
         val telefonIslemi = when (islem) {
             KILDIM -> {
                 // Teheccüd: o gecenin TÜM teheccüd uyandırmaları (tekrarlar dahil) susar.
@@ -201,10 +203,7 @@ class UyandirmaAlicisi : BroadcastReceiver() {
                 // Sabah = FARZ: olağan kalıcı kuyruk (telefon uzaktaysa bağlanınca iletir).
                 if (kayit != null && !kayit.nafile) Senkron.kildimGonder(app, kayit.tarih, "imsak")
                 if (kayit?.nafile == true) {
-                    // Telefon nafileyi BİR KEZ kılınmış sayar; diğer tekrarların yedekleri de gitsin.
-                    kapsam.filter { it != id }.forEach {
-                        TelefonIstemcisi.gonder(app, TelefonKomutu.UYANDIRMA_KAPANDI_YOLU, TelefonKomutu.uyandirmaKapandi(it, "kapat", sonMs))
-                    }
+                    tekrarlar = kapsam - id
                     "kildim"
                 } else {
                     "kapat"
@@ -216,11 +215,17 @@ class UyandirmaAlicisi : BroadcastReceiver() {
             }
         }
         Hatirlatici.tazele(app)
-        TelefonIstemcisi.gonder(
-            app,
-            TelefonKomutu.UYANDIRMA_KAPANDI_YOLU,
-            TelefonKomutu.uyandirmaKapandi(id, telefonIslemi, sonMs),
-        )
+        cevapla(app, id, telefonIslemi, sonMs)
+        // Telefon nafileyi BİR KEZ kılınmış sayar; diğer tekrarların yedekleri de gitsin. Asıl
+        // cevaptan SONRA: toplam süre 9 sn, telefon yavaşsa "Kıldım" sırada kaybolmasın.
+        tekrarlar.forEach { cevapla(app, it, "kapat", sonMs) }
+    }
+
+    /** Telefona hemen ulaşılamazsa cevap kaybolmaz, bağlanınca okunmak üzere bekler. */
+    private suspend fun cevapla(app: Context, id: String, islem: String, sonMs: Long) {
+        val govde = TelefonKomutu.uyandirmaKapandi(id, islem, sonMs)
+        val sonuc = TelefonIstemcisi.gonder(app, TelefonKomutu.UYANDIRMA_KAPANDI_YOLU, govde, sureMs = 5_000L)
+        if (sonuc.sonuc == TelefonKomutu.ULASILAMADI) TelefonIstemcisi.cevapBirak(app, id, govde)
     }
 
     companion object {

@@ -12,6 +12,11 @@
   <string name="widget_klasik_genis_aciklama">Caadat cakaaru ubla: loowiyya kee asaakuh salat wakti</string>
   <string name="widget_ayet_adi">Ayroh aayat</string>
   <string name="widget_ayet_aciklama">Ayro ayro Subcil qusbisimta aayat kee kay korissa</string>
+  <string name="widget_bilgi_adi">Tah taaxigee?</string>
+  <string name="widget_bilgi_aciklama">Gacsa wagit</string>
+  <string name="widget_bilgi_ornek">“Allahu akbar” macaay?</string>
+  <string name="widget_ikisi_adi">Aayat · Ixxiga</string>
+  <string name="widget_ikisi_aciklama">Ayroh aayat · Tah taaxigee?</string>
   <string name="widget_ayar_zemin_palet">App bisu (ifo)</string>
   <string name="widget_ayar_ayet_icerik">Qunxa caddol ubulsa</string>
   <string name="widget_ayar_ayet_icerik_meal">Korissa</string>
@@ -90,4 +95,6 @@
   <string name="asistan_vakit_okunamadi">Salat waktih maxco ikriyime wee.</string>
   <string name="asistan_isaretleme_yapilamadi">Salat calaamisime wee.</string>
   <string name="asistan_aciklama">Salat wakti essertaanam, asaakuh salat abime calaamisaanam kee kiblat fooca fakaanam duddan.</string>
+  <string name="saatiniz_doldu">Sinni saaqat battarih kinnim gufte</string>
+  <string name="saat_sarjda_telefon_calar">Sinni gaba saaqat baatri beytek xongolo ma yacee; sinni telefoon xongolo yacee.</string>
 </resources>

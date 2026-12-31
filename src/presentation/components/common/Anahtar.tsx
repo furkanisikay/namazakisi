@@ -12,7 +12,8 @@
  *   - Android: props DOKUNULMADAN gecer → gorunum birebir aynı kalir.
  *   - iOS: `thumbColor` atilir (yerel beyaz basparmak), iz rengi OPAK yapilir,
  *     kapali iz `ios_backgroundColor` ile verilir (iOS `trackColor.false`'u
- *     yalniz kismen uygular).
+ *     yalniz kismen uygular). RN iOS'ta anahtari hep uste yaslar
+ *     (`alignSelf: 'flex-start'`); `auto` satirin kendi hizasina birakir.
  *
  * Yeni anahtar eklerken react-native `Switch`'i DOGRUDAN kullanma.
  */
@@ -46,12 +47,12 @@ export function iosIzRengi(renk: ColorValue | null | undefined): ColorValue | nu
 export const Anahtar: React.FC<SwitchProps> = (props) => {
     if (Platform.OS !== 'ios') return <Switch {...props} />;
 
-    const { thumbColor: _androidBasparmak, trackColor, ios_backgroundColor, ...kalan } = props;
+    const { thumbColor: _androidBasparmak, trackColor, ios_backgroundColor, style, ...kalan } = props;
     return (
         <Switch
             {...kalan}
             // RN iOS'ta anahtarı `flex-start` ile satırın üstüne yaslar; `auto` satırın hizasını izler (Android gibi).
-            style={[{ alignSelf: 'auto' }, kalan.style]}
+            style={[{ alignSelf: 'auto' }, style]}
             trackColor={{ false: trackColor?.false, true: iosIzRengi(trackColor?.true) }}
             ios_backgroundColor={
                 ios_backgroundColor ?? (typeof trackColor?.false === 'string' ? trackColor.false : undefined)

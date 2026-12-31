@@ -12,6 +12,11 @@
   <string name="widget_klasik_genis_aciklama">Klassyky ýaşyl görnüş: yza sanaw we şu günki namaz wagtlary</string>
   <string name="widget_ayet_adi">Günüň aýaty</string>
   <string name="widget_ayet_aciklama">Her gün ertir wagtynda täzelenýän aýat</string>
+  <string name="widget_bilgi_adi">Muny bilýärdiňizmi?</string>
+  <string name="widget_bilgi_aciklama">Jogabyny görüň</string>
+  <string name="widget_bilgi_ornek">“Allahu akbar” näme diýmek?</string>
+  <string name="widget_ikisi_adi">Aýat · Bilgi</string>
+  <string name="widget_ikisi_aciklama">Günüň aýaty · Muny bilýärdiňizmi?</string>
   <string name="widget_ayar_zemin_palet">Programmanyň reňki (açyk öwüşgin)</string>
   <string name="widget_ayar_ayet_icerik">Inedördül ölçegde görkez</string>
   <string name="widget_ayar_ayet_icerik_meal">Terjime</string>
@@ -90,4 +95,6 @@
   <string name="asistan_vakit_okunamadi">Namaz wagtlary barada maglumat okalmady.</string>
   <string name="asistan_isaretleme_yapilamadi">Namaz bellenmedi.</string>
   <string name="asistan_aciklama">Namaz wagtlaryny sorap, häzirki namazy okaldy diýip belläp we Kybla ekranyny açyp bilersiňiz.</string>
+  <string name="saatiniz_doldu">Sagadyňyz hem doldy</string>
+  <string name="saat_sarjda_telefon_calar">Sagadyňyz zarýad alýarka jyňňyrdamaýar; onuň ýerine telefonyňyz jyňňyrdaýar.</string>
 </resources>

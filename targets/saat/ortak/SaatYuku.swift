@@ -74,17 +74,46 @@ public struct SaatKonum: Equatable {
     public let lng: Double
 }
 
+/// Kerahat sureleri (dk): gunesten sonra, ogleden once, aksamdan once.
+public struct SaatKerahat: Equatable {
+    public let suruk: Int
+    public let istiva: Int
+    public let gurub: Int
+}
+
+/// Oruc gununun iftar penceresi (`canli.pencereler`, adi telefonun dilinde hazir gelir).
+public struct SaatIftar: Equatable {
+    public let ad: String
+    public let bas: Int64
+    public let bitis: Int64
+}
+
 public struct SaatYuku: Equatable {
     public let surum: Int
     public let konumAdi: String
     /// Tarihe gore sirali.
-    public let gunler: [SaatGunu]
+    public var gunler: [SaatGunu]
     /// Kronolojik hazir muhafiz plani (muhafiz kapaliysa bos).
     public var plan: [SaatPlanKaydi] = []
     /// Kronolojik sessiz uyandirmalar (kullanici "saatte"/"ikisi" secmediyse bos).
     public var uyandirma: [SaatUyandirmaKaydi] = []
     /// Kible (yoksa ya da bozuksa nil — yuk yine gecerli).
     public var konum: SaatKonum? = nil
+    public var kerahat = SaatKerahat(suruk: 0, istiva: 0, gurub: 0)
+    public var iftar: [SaatIftar] = []
+    /// Telefon "Geri al" iletisini isleyebiliyor mu? (eski telefonda dugme cizilmez)
+    public var geriAlinir = false
+
+    /// Saatte geri alinan ama telefonun henuz islemedigi vakitler kilinmamis gorunur.
+    public func geriAlinanlarsiz(_ geriler: [SaatBekleyen]) -> SaatYuku {
+        if geriler.isEmpty { return self }
+        var y = self
+        y.gunler = gunler.map { g in
+            let cikan = geriler.filter { $0.geri == true && $0.tarih == g.tarih }.map { $0.vakit }
+            return SaatGunu(tarih: g.tarih, vakitler: g.vakitler, kilinan: g.kilinan.subtracting(cikan))
+        }
+        return y
+    }
 }
 
 public enum SaatYukSonucu: Equatable {
@@ -100,8 +129,18 @@ public struct SaatBekleyen: Codable, Equatable {
     /// KAYIT kodu (`imsak`...).
     public let vakit: String
     public let ms: Int64
+    /// Henuz sisteme verilmedi (uygulama o arada kapanirsa sonraki acilista yeniden gonderilir).
+    /// nil: verildi ya da bu alandan once yazilmis kayit.
+    public var teslimBekliyor: Bool?
+    /// true: "Geri al" (isaret kaldirilacak); nil: "Kildim".
+    public var geri: Bool?
 
-    public init(tarih: String, vakit: String, ms: Int64) {
+    /// Namazin gercek baslangici; yalniz rekat sayimi yazar.
+    public var baslangic: Int64?
+
+    public init(tarih: String, vakit: String, ms: Int64, geri: Bool? = nil, baslangic: Int64? = nil) {
+        self.baslangic = baslangic
+        self.geri = geri
         self.tarih = tarih
         self.vakit = vakit
         self.ms = ms
@@ -157,6 +196,24 @@ public enum SaatYukCozucu {
         }
     }
 
+    /// GEVSEK: bozuk pencere yuku reddettirmez, yalniz iftar sayaci duser.
+    private struct GevsekCanli: Decodable {
+        private struct Pencere: Decodable {
+            let oge: String
+            let ad: String
+            let bas: Int64
+            let bitis: Int64
+        }
+        private enum Anahtar: String, CodingKey { case pencereler }
+        let iftar: [SaatIftar]
+
+        init(from decoder: Decoder) throws {
+            let c = try? decoder.container(keyedBy: Anahtar.self)
+            let liste = (try? c?.decode([Pencere].self, forKey: .pencereler)) ?? []
+            iftar = liste.filter { $0.oge == "iftar" && $0.bitis > $0.bas }.map { SaatIftar(ad: $0.ad, bas: $0.bas, bitis: $0.bitis) }
+        }
+    }
+
     private struct HamGun: Decodable {
         let tarih: String
         let vakitler: [String: Int64]
@@ -177,6 +234,8 @@ public enum SaatYukCozucu {
         let muhafiz: [HamPlan]?
         let uyandirma: [HamUyandirma]?
         let konum: GevsekKonum?
+        let canli: GevsekCanli?
+        let geriAlinir: Bool?
     }
 
     /// Kotlin `MAKS_ADIM` (JS `MUHAFIZ_MAKS_ADIM`).
@@ -232,7 +291,10 @@ public enum SaatYukCozucu {
             gunler: gunler.sorted { $0.tarih < $1.tarih },
             plan: plan.sorted { $0.ms < $1.ms },
             uyandirma: uyandirma.sorted { $0.ms < $1.ms },
-            konum: ham.konum?.deger
+            konum: ham.konum?.deger,
+            kerahat: SaatKerahat(suruk: ham.kerahatDk.suruk, istiva: ham.kerahatDk.istiva, gurub: ham.kerahatDk.gurub),
+            iftar: ham.canli?.iftar ?? [],
+            geriAlinir: ham.geriAlinir == true
         ))
     }
 
@@ -323,7 +385,8 @@ public enum SaatKarari {
         var sonuc: [SaatBekleyen] = []
         for b in liste {
             if simdiMs - b.ms > SaatSabitleri.bekleyenOmruMs { continue }
-            if let yuk, yuk.gunler.contains(where: { $0.tarih == b.tarih && $0.kilinan.contains(b.vakit) }) { continue }
+            // Kildim: yuk onu artik tasiyorsa; Geri al: yuk artik tasimiyorsa telefon islemistir.
+            if let yuk, yuk.gunler.contains(where: { $0.tarih == b.tarih && $0.kilinan.contains(b.vakit) }) != (b.geri == true) { continue }
             if sonuc.contains(where: { $0.tarih == b.tarih && $0.vakit == b.vakit }) { continue }
             sonuc.append(b)
         }

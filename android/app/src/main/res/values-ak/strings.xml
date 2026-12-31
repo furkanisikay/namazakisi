@@ -12,6 +12,11 @@
   <string name="widget_klasik_genis_aciklama">Ahabammono dada nhwɛbea: berɛ a aka ne ɛnnɛ Nyamefrɛ mmerɛ</string>
   <string name="widget_ayet_adi">Ɛnnɛ Aaya</string>
   <string name="widget_ayet_aciklama">Aaya ne ne nkyerɛaseɛ, ɛyɛ foforo da biara wɔ Fajr</string>
+  <string name="widget_bilgi_adi">Na wunim eyi?</string>
+  <string name="widget_bilgi_aciklama">Hwɛ mmuaeɛ no</string>
+  <string name="widget_bilgi_ornek">“Allahu akbar” ase ne sɛn?</string>
+  <string name="widget_ikisi_adi">Aaya · Nimdeɛ</string>
+  <string name="widget_ikisi_aciklama">Ɛnnɛ Aaya · Na wunim eyi?</string>
   <string name="widget_ayar_zemin_palet">App ahosu (hann)</string>
   <string name="widget_ayar_ayet_icerik">Wɔ ahinanan kɛseɛ so, kyerɛ</string>
   <string name="widget_ayar_ayet_icerik_meal">Nkyerɛaseɛ</string>
@@ -90,4 +95,6 @@
   <string name="asistan_vakit_okunamadi">Wɔantumi ankenkan Nyamefrɛ berɛ nsɛm.</string>
   <string name="asistan_isaretleme_yapilamadi">Wɔantumi ankyerɛ Nyamefrɛ no.</string>
   <string name="asistan_aciklama">Wobɛtumi abisa Nyamefrɛ mmerɛ, akyerɛ Nyamefrɛ a ɛkɔ so no sɛ wɔayɛ na woabue Qibla skrin.</string>
+  <string name="saatiniz_doldu">Wo wɔɔkye nso ahyɛ ma</string>
+  <string name="saat_sarjda_telefon_calar">Wo wɔɔkye mmɔ berɛ a ɛregye ahoɔden; wo fon na ɛbɔ.</string>
 </resources>

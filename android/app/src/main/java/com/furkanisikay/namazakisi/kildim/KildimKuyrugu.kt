@@ -40,25 +40,38 @@ object KildimKuyrugu {
     /**
      * @return öğe geçerliyse (yeni ya da zaten kuyrukta) true.
      *
-     * Başarılı eklemede o vaktin GERÇEK ALARMLARI (issue #74) da hemen susturulur — bekleyenler
-     * iptal, çalan alarm kapatılır. JS'in kuyruğu işlemesi Samsung uyku kısıtında dakikalar
+     * Başarılı eklemede o vaktin GERÇEK ALARMLARI (issue #74; bekleyenler iptal, çalan kapatılır),
+     * bekleyen muhafız bildirimleri, sesli okumaları ve gösterilen uyarıları da hemen kalkar
+     * ([BildirimKildimIsleyici.uyarilariSustur]). JS'in kuyruğu işlemesi Samsung uyku kısıtında dakikalar
      * sürebilir; bu arada saatten "Kıldım" diyen kişiye DND delen alarm çalmamalı (Fable M1).
      * Kaynaktan bağımsızdır: yeni bir kuyruk kaynağı eklendiğinde de kendiliğinden geçerli.
      */
-    fun ekle(context: Context, tarih: String?, vakit: String?, kaynak: String, baslangic: Long = 0): Boolean {
-        if (!kayitEkle(context, tarih, vakit, kaynak, baslangic)) return false
+    fun ekle(
+        context: Context,
+        tarih: String?,
+        vakit: String?,
+        kaynak: String,
+        ms: Long = System.currentTimeMillis(),
+        baslangic: Long = 0,
+    ): Boolean {
+        if (!kayitEkle(context) { KildimKuyruguKurallari.ekle(it, tarih, vakit, kaynak, ms, baslangic) }) return false
         try {
             MuhafizAlarmTemizligi.vaktiSustur(context, BildirimKildimKurallari.Vakit(tarih!!, vakit!!))
         } catch (e: Exception) {
             Log.w(TAG, "Vaktin alarmlari susturulamadi; JS kuyrugu tamamlayacak", e)
         }
+        BildirimKildimIsleyici.uyarilariSustur(context, BildirimKildimKurallari.Vakit(tarih!!, vakit!!))
         return true
     }
 
+    /** Saatten "Geri al". Susturulan alarmları JS, işareti kaldırdıktan sonra yeniden kurar. */
+    fun geriEkle(context: Context, tarih: String?, vakit: String?, kaynak: String, ms: Long): Boolean =
+        kayitEkle(context) { KildimKuyruguKurallari.geriEkle(it, tarih, vakit, kaynak, ms) }
+
     @Synchronized
-    private fun kayitEkle(context: Context, tarih: String?, vakit: String?, kaynak: String, baslangic: Long): Boolean {
+    private fun kayitEkle(context: Context, kural: (List<KuyrukOgesi>) -> List<KuyrukOgesi>?): Boolean {
         val mevcut = oku(context)
-        val yeni = KildimKuyruguKurallari.ekle(mevcut, tarih, vakit, kaynak, System.currentTimeMillis(), baslangic) ?: return false
+        val yeni = kural(mevcut) ?: return false
         if (yeni !== mevcut) yaz(context, yeni)
         return true
     }
@@ -125,6 +138,7 @@ object KildimKuyrugu {
                 deneme = o.optInt("deneme", 0),
                 ms = o.optLong("ms", 0),
                 baslangic = o.optLong("baslangic", 0),
+                geri = o.optBoolean("geri", false),
             )
         }
     } catch (_: Exception) {
@@ -142,6 +156,7 @@ object KildimKuyrugu {
                     .put("deneme", it.deneme)
                     .put("ms", it.ms)
                     .apply { if (it.baslangic > 0) put("baslangic", it.baslangic) }
+                    .apply { if (it.geri) put("geri", true) }
             )
         }
     }

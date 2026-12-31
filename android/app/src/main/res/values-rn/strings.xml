@@ -12,6 +12,11 @@
   <string name="widget_klasik_genis_aciklama">Indabo y’icatsi ya kera: igihe gisigaye n’ibihe vy’isengesho vy’uyu musi</string>
   <string name="widget_ayet_adi">Umurongo w’umusi</string>
   <string name="widget_ayet_aciklama">Umurongo n’ubusobanuro bwawo, bihindurwa buri musi kuri Fajri</string>
+  <string name="widget_bilgi_adi">Mwari mubizi?</string>
+  <string name="widget_bilgi_aciklama">Raba inyishu</string>
+  <string name="widget_bilgi_ornek">“Allahu akbar” bisobanura iki?</string>
+  <string name="widget_ikisi_adi">Umurongo · Ubumenyi</string>
+  <string name="widget_ikisi_aciklama">Umurongo w’umusi · Mwari mubizi?</string>
   <string name="widget_ayar_zemin_palet">Ibara rya porogarama (ryoroshe)</string>
   <string name="widget_ayar_ayet_icerik">Ku rugero rw’impande zingana, mwerekane</string>
   <string name="widget_ayar_ayet_icerik_meal">Ubusobanuro</string>
@@ -90,4 +95,6 @@
   <string name="asistan_vakit_okunamadi">Amakuru y’ibihe vy’isengesho ntiyashoboye gusomwa.</string>
   <string name="asistan_isaretleme_yapilamadi">Isengesho ntiryashoboye kwemezwa.</string>
   <string name="asistan_aciklama">Murashobora kubaza ibihe vy’isengesho, kwemeza ko isengesho ry’ubu ryasenzwe no kwugurura urupapuro rw’ubutumbero.</string>
+  <string name="saatiniz_doldu">Isaha yanyu na yo yuzuye</string>
+  <string name="saat_sarjda_telefon_calar">Isaha yanyu ntisona igihe iriko irashirwamwo umuyagankuba; terefone yanyu ni yo isona.</string>
 </resources>

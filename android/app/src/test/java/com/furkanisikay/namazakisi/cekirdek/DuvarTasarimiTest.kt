@@ -381,6 +381,7 @@ class DuvarTasarimiTest {
             "kunyeHarfAraligi" to DuvarCizim.KUNYE_HARF_ARALIGI, "mealUstArapcali" to DuvarCizim.MEAL_UST_ARAPCALI,
             "mealUstYildizli" to DuvarCizim.MEAL_UST_YILDIZLI, "kunyeUstArapcali" to DuvarCizim.KUNYE_UST_ARAPCALI,
             "kunyeUst" to DuvarCizim.KUNYE_UST, "atifUst" to DuvarCizim.ATIF_UST, "atifEnAzOlcek" to DuvarCizim.ATIF_EN_AZ_OLCEK,
+            "ek" to DuvarCizim.EK, "ekUst" to DuvarCizim.EK_UST,
         )
         // Örnekteki her yazı ölçüsü native'de de var (yeni ölçü eklenirse bu test düşer).
         assertEquals(y.anahtarlar(), yazi.keys)
@@ -481,6 +482,16 @@ class DuvarTasarimiTest {
     }
 
     @Test
+    fun fotoOrnegiEkranaYeterVeBellekTavaniniAsmaz() {
+        // 12 MP: yarı boy ekrana yetmez; 48 MP: yarı boy yeter.
+        assertEquals(1, DuvarCizim.fotoOrnegi(3024, 4032, 1080, 2400, 1.0))
+        assertEquals(2, DuvarCizim.fotoOrnegi(6048, 8064, 1080, 2400, 1.0))
+        // 48 ve 200 MP, 3 kat yakınlaştırma: tavan olmasa tam boy çözülürdü.
+        assertEquals(2, DuvarCizim.fotoOrnegi(6048, 8064, 1080, 2400, 3.0))
+        assertEquals(4, DuvarCizim.fotoOrnegi(12240, 16320, 1080, 2400, 3.0))
+    }
+
+    @Test
     fun fotoKirpmasiOrnekle() {
         val dizi = cizim.getJSONArray("foto")
         assertTrue(dizi.length() >= 4)
@@ -539,7 +550,7 @@ class DuvarTasarimiTest {
     @Test
     fun saatCisimOrnekleri() {
         val dizi = saat.getJSONArray("cisim")
-        assertEquals(45, dizi.length())
+        assertEquals(60, dizi.length())
         var kaydirilan = 0
         for (i in 0 until dizi.length()) {
             val o = dizi.getJSONObject(i)

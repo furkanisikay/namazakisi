@@ -4,36 +4,28 @@ import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.BoxWithConstraints
-import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableLongStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.dp
-import androidx.wear.compose.material3.AppScaffold
-import androidx.wear.compose.material3.ButtonDefaults
-import androidx.wear.compose.material3.CompactButton
-import androidx.wear.compose.material3.MaterialTheme
-import androidx.wear.compose.material3.ScreenScaffold
-import androidx.wear.compose.material3.Text
-import androidx.wear.compose.foundation.rememberActiveFocusRequester
-import androidx.wear.compose.foundation.rotary.RotaryScrollableDefaults
-import androidx.wear.compose.foundation.rotary.rotaryScrollable
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.wear.compose.material3.Text
 import com.furkanisikay.namazakisi.saat.R
+import com.furkanisikay.namazakisi.saat.cekirdek.saatDili
 import com.furkanisikay.namazakisi.saat.cekirdek.SaatPaleti
+import com.furkanisikay.namazakisi.saat.cekirdek.UyandirmaKaydi
+import com.furkanisikay.namazakisi.saat.cekirdek.VakitHesabi
 import com.furkanisikay.namazakisi.saat.hatirlatma.UyandirmaAlicisi
 import com.furkanisikay.namazakisi.saat.veri.YukDeposu
+import kotlinx.coroutines.delay
 
 /**
  * Sessiz uyandırma ekranı (saat W3, fikir 2) — bildirime dokununca açılır, kilit
@@ -59,71 +51,52 @@ class UyandirmaAktivite : ComponentActivity() {
         }
         setContent {
             SaatTemasi {
-                // Sistem saati (AppScaffold'un TimeText'i) tepede: içerik ekrana sığmazsa (kare
-                // saat, 384 px) ortalanmış başlık saatin ALTINA biniyordu. Kural: içerik
-                // ScreenScaffold'un dikey payı içinde ortalanır (sığan ekranda görünüm aynı);
-                // sığmazsa saatin altından başlar ve kaydırılır (taç ya da parmak), saat de
-                // kaydırınca çekilir.
-                val kaydirma = rememberScrollState()
-                AppScaffold {
-                    ScreenScaffold(scrollState = kaydirma) { icBosluk ->
-                        BoxWithConstraints(Modifier.fillMaxSize()) {
-                            UyandirmaIcerigi(
-                                kayit.baslik,
-                                kayit.govde,
-                                onKildim = { gonder(UyandirmaAlicisi.KILDIM) },
-                                onKapat = { gonder(UyandirmaAlicisi.KAPAT) },
-                                // Yalnız DİKEY pay (üst = alt → sığan ekranda merkez aynı); yan pay eskisi gibi 20 dp.
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .rotaryScrollable(RotaryScrollableDefaults.behavior(kaydirma), rememberActiveFocusRequester())
-                                    .verticalScroll(kaydirma)
-                                    .heightIn(min = maxHeight)
-                                    .padding(top = icBosluk.calculateTopPadding(), bottom = icBosluk.calculateBottomPadding())
-                                    .padding(horizontal = 20.dp),
-                            )
-                        }
-                    }
-                }
+                UyandirmaIcerigi(
+                    kayit,
+                    onKildim = { gonder(UyandirmaAlicisi.KILDIM) },
+                    onKapat = { gonder(UyandirmaAlicisi.KAPAT) },
+                )
             }
         }
+    }
+
+    /** singleTop: ekran açıkken gelen yeni uyandırma eskisinin düğmelerine düşmesin. */
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        recreate()
     }
 }
 
 @Composable
-private fun UyandirmaIcerigi(
-    baslik: String,
-    govde: String,
-    onKildim: () -> Unit,
-    onKapat: () -> Unit,
-    modifier: Modifier,
-) {
-    Column(
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterVertically),
-        modifier = modifier,
-    ) {
-        Text(yerelRakam(baslik), style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center, maxLines = 2)
-        Text(
-            yerelRakam(govde),
-            style = MaterialTheme.typography.bodySmall,
-            color = renk(SaatPaleti.METIN2),
-            textAlign = TextAlign.Center,
-            maxLines = 3,
-        )
-        val kildimAciklama = stringResource(R.string.uyandirma_kildim_aciklama)
-        val kapatAciklama = stringResource(R.string.uyandirma_kapat_aciklama)
-        CompactButton(
-            onClick = onKildim,
-            colors = ButtonDefaults.buttonColors(),
-            modifier = Modifier.semantics { contentDescription = kildimAciklama },
-            label = { Text(stringResource(R.string.kildim)) },
-        )
-        CompactButton(
-            onClick = onKapat,
-            colors = ButtonDefaults.filledTonalButtonColors(),
-            modifier = Modifier.semantics { contentDescription = kapatAciklama },
-            label = { Text(stringResource(R.string.kapat)) },
-        )
+private fun UyandirmaIcerigi(kayit: UyandirmaKaydi, onKildim: () -> Unit, onKapat: () -> Unit) {
+    val dil = stringResource(R.string.dil_kodu)
+    val vakit = if (kayit.nafile) "yatsi" else "imsak"
+    val ad = if (kayit.nafile) kayit.baslik else VakitHesabi.ad("imsak", dil)
+    var simdi by remember { mutableLongStateOf(System.currentTimeMillis()) }
+    LaunchedEffect(Unit) {
+        while (true) {
+            delay(60_000 - System.currentTimeMillis() % 60_000)
+            simdi = System.currentTimeMillis()
+        }
+    }
+    val saat = VakitHesabi.saat(simdi)
+    // Sabahın sonu güneş, teheccüdün sonu imsaktır.
+    val kalan = "${saatDili(dil).giriseUzun(if (kayit.nafile) "imsak" else "gunes")} " +
+        VakitHesabi.kalanMetni((kayit.sonMs - simdi).coerceAtLeast(0), dil)
+    Box(Modifier.fillMaxSize().background(Color.Black)) {
+        SahneZemini(vakit, kandil = true, fener = false)
+        YaziBlogu(aciklama = "$ad, $saat. $kalan") {
+            AdSatiri(ad, renk(SaatPaleti.vakitRengi(vakit)))
+            Text(yerelRakam(saat), style = RAKAM, fontSize = sabitBoyut(0.20f), fontWeight = FontWeight.SemiBold, color = Color.White, maxLines = 1)
+            AltYazi(kalan)
+        }
+        AltSira {
+            SahneDugmesi(
+                onKildim, stringResource(R.string.uyandirma_kildim_aciklama),
+                simge = R.drawable.ic_tamam, etiket = stringResource(R.string.kildim), tur = DugmeTuru.ANA, enCokGenislik = yuzde(42f),
+            )
+            SahneDugmesi(onKapat, stringResource(R.string.uyandirma_kapat_aciklama), simge = R.drawable.ic_kapat)
+        }
     }
 }

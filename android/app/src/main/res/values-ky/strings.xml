@@ -12,6 +12,11 @@
   <string name="widget_klasik_genis_aciklama">Классикалык жашыл көрүнүш: артка санак жана бүгүнкү намаз убактылары</string>
   <string name="widget_ayet_adi">Күндүн аяты</string>
   <string name="widget_ayet_aciklama">Аят жана анын котормосу, күн сайын багымдатта жаңыланат</string>
+  <string name="widget_bilgi_adi">Муну билчү белеңиз?</string>
+  <string name="widget_bilgi_aciklama">Жообун көрүү</string>
+  <string name="widget_bilgi_ornek">«Аллаху акбар» деген эмне?</string>
+  <string name="widget_ikisi_adi">Аят · Билим</string>
+  <string name="widget_ikisi_aciklama">Күндүн аяты · Муну билчү белеңиз?</string>
   <string name="widget_ayar_zemin_palet">Колдонмонун түсү (ачык тон)</string>
   <string name="widget_ayar_ayet_icerik">Чарчы өлчөмдө көрсөтүү</string>
   <string name="widget_ayar_ayet_icerik_meal">Котормо</string>
@@ -90,4 +95,6 @@
   <string name="asistan_vakit_okunamadi">Намаз убактысы тууралуу маалымат окулган жок.</string>
   <string name="asistan_isaretleme_yapilamadi">Намаз белгиленген жок.</string>
   <string name="asistan_aciklama">Намаз убактыларын сурап, азыркы намазды окулду деп белгилеп жана Кыбыла экранын ача аласыз.</string>
+  <string name="saatiniz_doldu">Саатыңыз да толду</string>
+  <string name="saat_sarjda_telefon_calar">Саатыңыз кубатталып жатканда шыңгырабайт; анын ордуна телефонуңуз шыңгырайт.</string>
 </resources>

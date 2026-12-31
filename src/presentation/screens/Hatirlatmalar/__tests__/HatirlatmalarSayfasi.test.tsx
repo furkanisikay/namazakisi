@@ -72,7 +72,7 @@ jest.mock('../../../components/bildirim/BildirimButceKarti', () => ({ BildirimBu
 const mockIftar = jest.fn();
 const mockSahur = jest.fn();
 jest.mock('../../../hooks/useRamazanSayaclari', () => ({
-    useRamazanSayaclari: () => ({ iftar: true, sahur: false, iftarDegistir: mockIftar, sahurDegistir: mockSahur }),
+    useRamazanSayaclari: () => ({ kullanilabilir: true, iftar: true, sahur: false, iftarDegistir: mockIftar, sahurDegistir: mockSahur }),
 }));
 const mockGeriAl = jest.fn();
 jest.mock('../../../components/ortak/GeriAlBandi', () => ({ geriAlBandiGoster: (...a: unknown[]) => mockGeriAl(...a) }));

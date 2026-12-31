@@ -10,6 +10,8 @@ package com.furkanisikay.namazakisi.cekirdek
  *
  * - Kimlik "<tarih>_<vakit>": aynı vakit farklı kaynaklardan gelse de TEK öğe
  *   kalır (saatten ve widget'tan aynı anda basılması çift işlem üretmez).
+ * - "Geri al" ayrı kimlik taşır ([geriKimligi]); aynı vaktin "Kıldım"ı ile birlikte durmaz, son
+ *   basılan kalır. Kimlik ayrı olduğu için widget ve alarm onu "kılındı bekliyor" sanmaz.
  * - Zehirli öğe: [MAKS_DENEME] başarısız denemede düşer, kuyruğu kilitlemez.
  */
 data class KuyrukOgesi(
@@ -22,6 +24,8 @@ data class KuyrukOgesi(
     val ms: Long = 0,
     /** Namazın gerçek başlangıcı (epoch ms); yalnız rekât sayan kaynak bilir, 0 = bilinmiyor. */
     val baslangic: Long = 0,
+    /** Saatten "Geri al": JS işareti kaldırır. */
+    val geri: Boolean = false,
 )
 
 object KildimKuyruguKurallari {
@@ -84,7 +88,17 @@ object KildimKuyruguKurallari {
         if (!gecerliMi(tarih, vakit) || kaynak !in KAYNAKLAR) return null
         val id = kildimKimligi(tarih!!, vakit!!)
         if (liste.any { it.id == id }) return liste
-        return liste + KuyrukOgesi(id, tarih, vakit, kaynak, 0, simdiMs, baslangic)
+        return liste.filter { it.id != geriKimligi(tarih, vakit) } + KuyrukOgesi(id, tarih, vakit, kaynak, 0, simdiMs, baslangic)
+    }
+
+    fun geriKimligi(tarih: String, vakit: String): String = "geri_${kildimKimligi(tarih, vakit)}"
+
+    /** [ekle]'nin karşıtı: bekleyen "Kıldım" düşer, geri alma kuyruğa girer (işaret telefona işlenmiş olabilir). */
+    fun geriEkle(liste: List<KuyrukOgesi>, tarih: String?, vakit: String?, kaynak: String, simdiMs: Long = 0): List<KuyrukOgesi>? {
+        if (!gecerliMi(tarih, vakit) || kaynak !in KAYNAKLAR) return null
+        val id = geriKimligi(tarih!!, vakit!!)
+        return liste.filter { it.id != id && it.id != kildimKimligi(tarih, vakit) } +
+            KuyrukOgesi(id, tarih, vakit, kaynak, 0, simdiMs, geri = true)
     }
 
     fun tamamlandi(liste: List<KuyrukOgesi>, id: String): List<KuyrukOgesi> = liste.filter { it.id != id }

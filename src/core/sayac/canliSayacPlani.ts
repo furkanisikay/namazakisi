@@ -213,7 +213,7 @@ export function nowBarAdaylariniOlustur(g: NowBarAdayGirdisi): CanliAday[] {
     }
 
     // Cuma: güneş doğuşu → öğle girişi (hutbe öğle vaktinde okunur).
-    if (acikVeKendi('cuma') && tarihGunu(gun.tarih) === 5) {
+    if (acikVeKendi('cuma') && tarihGunu(gun.tarih) === 5 && !g.ozelGundeMi(gun.tarih)) {
       const bas = gun.vakitler.gunes.getTime();
       const hedef = gun.vakitler.ogle.getTime();
       if (hedef > bas && pencereIcindeMi(simdiMs, bas, hedef)) {
@@ -332,7 +332,11 @@ export function canliZamanCizelgesiOlustur(
     });
     olaylar.push(...gizlemeler, ...gosterimler);
   }
-  return olaylar;
+  // Hiç gösterilmeyecek aday da planda geçer: native taraf plandan çıkan kimliğin
+  // "kullanıcı kapattı" kaydını unutur, yarışı kaybeden öğe unutulmasın.
+  const gecen = new Set(olaylar.map((o) => o.id));
+  const hicGorunmeyen = etkinler.filter((e) => !gecen.has(e.aday.id));
+  return [...hicGorunmeyen.map((e): CanliOlay => ({ anMs: simdiMs, id: e.aday.id, eylem: 'gizle' })), ...olaylar];
 }
 
 // ---------------------------------------------------------------------------

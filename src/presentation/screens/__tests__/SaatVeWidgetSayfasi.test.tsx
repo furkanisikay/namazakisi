@@ -47,7 +47,9 @@ describe('SaatVeWidgetSayfasi — İngilizce', () => {
         const e = render(<SaatVeWidgetSayfasi />);
         fireEvent.press(e.getByTestId('saat-gelismis'));
         expect(turkceKalanlar(e.toJSON() as never, YASAKLI)).toEqual([]);
-        expect(e.getByText('Countdown')).toBeTruthy();
+        // iPhone'da geri sayım canlı etkinlikler satırındadır, ölü "bu telefonda yok" bölümü çizilmez.
+        if (os === 'android') expect(e.getByText('Countdown')).toBeTruthy();
+        else expect(e.queryByText('Countdown')).toBeNull();
         expect(e.UNSAFE_getAllByType(Text).length).toBeGreaterThan(0);
         e.unmount();
     });

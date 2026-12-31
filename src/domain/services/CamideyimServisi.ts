@@ -6,6 +6,7 @@
  * native'in ihtiyaç duyduğu ve JS'te hesaplanan şeyleri gönderir:
  *  - vakit kapısı pencereleri (giriş −20/+60, cuma −90/+90; 8 gün),
  *  - Namaz modunun zamana bağlı pencereleri (cuma hutbesi, vakit girişi),
+ *  - cumanın hutbe pencereleri ve hutbede telefon hatırlatmasının metni,
  *  - izleme merkezi (konum değişince),
  * ve native'in biriktirdiklerini işler ("Kıldım" kuyruğu).
  *
@@ -28,6 +29,9 @@ import {
     kayitDegistiDinleyicisiEkle,
     localTarihAraligindakiNamazlariGetir,
 } from '../../data/local/LocalNamazServisi';
+import { hutbeTelefonPencereleri } from '../../core/hutbe/hutbe';
+import { metin } from '../../core/dil/aktifDil';
+import { hutbeDurumunuOku } from './HutbeServisi';
 import * as kopru from '../../../modules/expo-cami-geofence/src';
 
 const VAKIT_NAMAZ: Record<FarzVakit, NamazAdi> = {
@@ -97,6 +101,14 @@ export class CamideyimServisi {
             const durum = await kopru.namazModuDurumu();
             const ayarlar = namazModuAyarlariniNormalize(durum?.ayarlar);
             await kopru.namazModuPlaniniYaz(namazModuPlaniOlustur(gunler, ayarlar, Date.now()));
+            const { hutbe } = metin();
+            await kopru.hutbeTelefonunuYaz({
+                acik: (await hutbeDurumunuOku()).ayarlar.telefon !== false,
+                kanal: hutbe.baslik,
+                baslik: hutbe.bildirim.telefonBaslik,
+                govde: hutbe.bildirim.telefonGovde,
+                pencereler: hutbeTelefonPencereleri(gunler),
+            });
         } catch (e) {
             Logger.warn('Camideyim', 'Planlar gonderilemedi', e);
         }

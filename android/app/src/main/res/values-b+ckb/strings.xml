@@ -13,6 +13,11 @@
   <string name="widget_klasik_genis_aciklama">ڕووکاری سەوزی کلاسیک: ژماردنی پێچەوانە و کاتەکانی نوێژی ئەمڕۆ</string>
   <string name="widget_ayet_adi">ئایەتی ڕۆژ</string>
   <string name="widget_ayet_aciklama">ئایەتێک و وەرگێڕانەکەی، ھەموو ڕۆژێک لە کاتی بەیانیدا نوێ دەبێتەوە</string>
+  <string name="widget_bilgi_adi">ئایا ئەمەت دەزانی؟</string>
+  <string name="widget_bilgi_aciklama">بینینی وەڵام</string>
+  <string name="widget_bilgi_ornek">«اَللَّهُ أَكْبَرُ» واتای چییە؟</string>
+  <string name="widget_ikisi_adi">ئایەت · زانیاری</string>
+  <string name="widget_ikisi_aciklama">ئایەتی ڕۆژ · ئایا ئەمەت دەزانی؟</string>
   <string name="widget_ayar_zemin_palet">ڕەنگی ئەپ (ڕەنگی کاڵ)</string>
   <string name="widget_ayar_ayet_icerik">لە قەبارەی چوارگۆشەدا پیشان بدرێت</string>
   <string name="widget_ayar_ayet_icerik_meal">وەرگێڕان</string>
@@ -91,4 +96,6 @@
   <string name="asistan_vakit_okunamadi">زانیاریی کاتی نوێژ نەخوێندرایەوە.</string>
   <string name="asistan_isaretleme_yapilamadi">نوێژەکە نیشانە نەکرا.</string>
   <string name="asistan_aciklama">دەتوانن داوای کاتەکانی نوێژ بکەن، نوێژی ئێستا وەک کراو نیشانە بکەن و شاشەی قیبلە بکەنەوە.</string>
+  <string name="saatiniz_doldu">کاتژمێرەکەشتان پڕ بووەوە</string>
+  <string name="saat_sarjda_telefon_calar">کاتژمێرەکەتان لە کاتی بارگەکردندا زەنگ لێنادات؛ لەبری ئەوە مۆبایلەکەتان زەنگ لێدەدات.</string>
 </resources>

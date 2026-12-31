@@ -48,6 +48,10 @@ export interface CamideyimDurumu {
     /** Bekleyen "Camide misiniz?" sorusunu cevaplar (true = Namaz modunu aç). */
     soruyuCevapla: (evet: boolean) => Promise<void>;
     gunluguTemizle: () => Promise<void>;
+    /** Harita merkezine en yakın camiler (Android native sorgu, iPhone paketlenmiş veri). */
+    yakinAra: (lat: number, lng: number, k: number) => Promise<kopru.YakinCami[]>;
+    /** Algılama alanı ayarlanabilir mi? iPhone bölge izlemesi bina ölçeğinde değil (~100 m), ayar gösterilmez. */
+    sinirAyari: boolean;
 }
 
 export function useCamideyim(): CamideyimDurumu {
@@ -220,5 +224,7 @@ export function useCamideyim(): CamideyimDurumu {
         yerEkle,
         soruyuCevapla,
         gunluguTemizle,
+        yakinAra: kopru.yakinCamiler,
+        sinirAyari: true,
     };
 }

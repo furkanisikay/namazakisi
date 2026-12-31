@@ -38,6 +38,8 @@ const DISA_ACIK = [
   '.widget.NamazKlasikWidget',
   '.widget.NamazKlasikGenisWidget',
   '.widget.GununAyetiWidget',
+  '.widget.GununBilgisiWidget',
+  '.widget.AyetVeBilgiWidget',
   '.widget.WidgetYapilandirmaActivity',
   // Sistem BIND_QUICK_SETTINGS_TILE izniyle bağlanır.
   '.kildim.KildimKutusuServisi',

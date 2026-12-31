@@ -60,7 +60,7 @@ object RekatTelefon : RekatUygulamasi {
             VakitKodlari.widgetKodu(vakit) in WidgetVeriDeposu.kilinanlar(c)[tarih].orEmpty()
 
     override fun kildim(c: Context, tarih: String, vakit: String, baslangicMs: Long) {
-        if (!KildimKuyrugu.ekle(c, tarih, vakit, KildimKuyruguKurallari.KAYNAK_REKAT_TELEFON, baslangicMs)) return
+        if (!KildimKuyrugu.ekle(c, tarih, vakit, KildimKuyruguKurallari.KAYNAK_REKAT_TELEFON, baslangic = baslangicMs)) return
         kabul = Triple(System.currentTimeMillis(), tarih, vakit)
         WidgetGuncelleyici.tumunuGuncelle(c)
         KildimOnayBildirimi.goster(c, BildirimKildimKurallari.Vakit(tarih, vakit))

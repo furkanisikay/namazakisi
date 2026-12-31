@@ -11,7 +11,7 @@ Telefon cepte ya da saat bilekte: her rekâtta sayı kadar titreşim, namaz biti
 ## Sayma kuralları
 - Ölçülen, iki durgun an arasındaki **yükseklik farkıdır** (dikey ivmenin çift integrali), telefonun açısı değil: cepte açı her pantolonda farklıdır. Açı yalnız iki secdeyi ve son oturuşu ayırmaya yarar.
 - Bitiş: son oturuşun ilk oturuşa göre uzunluğu + kalkış, ya da telefonun cepten çıkması. **Sabit süreli "fazla rekât" eşiği KOYMA:** hızlı kılanda yanlış uyarı verdi.
-- Eksik ya da fazla sayılan namaz ASLA kendiliğinden işaretlenmez, sorulur: iki telefonda sayfanın sahne kartı (`yuk().soru`), saatte ana ekran satırı (`SaatRekat.soru`), Android'de ve saatte ayrıca sessiz bildirim. Soru kalıcı yazılır (`RekatDeposu.soru`, iOS `rekat_soru`, üç saatte eskir): bellekte tutulursa süreç ölünce bildirime dokunan kişi hiçbir şey bulamaz. Vakit başka yerden işaretlenirse soru kalkar.
+- Eksik ya da fazla sayılan namaz ASLA kendiliğinden işaretlenmez, sorulur: iki telefonda sayfanın sahne kartı (`yuk().soru`), saatte ana ekran katmanı (`SaatRekat.soru`, `Katman.Rekat`), Android'de ve saatte ayrıca sessiz bildirim. Soru kalıcı yazılır (`RekatDeposu.soru`, iOS `rekat_soru`, üç saatte eskir): bellekte tutulursa süreç ölünce bildirime dokunan kişi hiçbir şey bulamaz. Vakit başka yerden işaretlenirse soru kalkar.
 - Sayılıp işaretlenen vakit yarım saat boyunca sayfada duasıyla görünür (`yuk().kabul`, iki platformda da native bellekte): telefonu cepten çıkaran kişi sonucu bildirim aramadan görsün.
 - Varsayılan yalnız farzdır; bu seçimde sünnetini de kılan kişinin ilk namazı farz sanılır → "Sünnetler de sayılsın" anahtarı.
 - Sünnetler de sayılıyorken gelinen rekâtın yanında hangi namaz olduğu yazar (`sayimMetni`: Farz, Sünnet; farz dışında üç rekâtlı tek namaz vitirdir, vacip olduğu için "Sünnet" denmez).
@@ -43,6 +43,7 @@ Son başlayan sayar, öbürü sessizce bırakır ve "Kıldım" yazmaz. Yalnız *
 ## Android
 - Uygulamanın TEK ön plan servisi (`health` türü + `HIGH_SAMPLING_RATE_SENSORS`). Kilitliyken kesintisiz ölçümün başka izinli yolu yok. Play Console'da ön plan servisi beyanı ve kısa ekran videosu ister; beyan verilmeden production'a çıkmaz.
 - Başlatma: sayfa, hızlı ayar kutusu (`RekatKutusuServisi`), alışkanlık penceresi. Bildirimde yalnız "Durdur" ve soruda "Kıldım".
+- Wear OS: "Rekât say" gün ekranında, süren vaktin hemen altındadır (onaylı ana ekran ve kıble düğmesi değişmez); dokununca ana ekrana döner, sayım ve soru orada ayrı katmandır. Kendiliğinden bekleyen izleme ekranı kaplamaz.
 
 ## iPhone
 - iOS kilitli/arka plandaki uygulamaya hareket ölçümü vermez → uygulama önde kalır, yakınlık algılayıcısı cepte ekranı karartır. Kilitlenirse sayma DURUR ve bildirimle söylenir (sessiz eksik sayım yok).

@@ -13,13 +13,13 @@ appId: com.furkanisikay.namazakisi
 # süren vakit kılındıysa bağlantı "Tesbihat"tır ve rehber tesbihatta açılır
 - tapOn: "(Namaz rehberi|Prayer guide|Tesbihat|Tasbih)"
 - extendedWaitUntil:
-    visible: "(Oynat|Play)"
+    visible: "(Başla|Start|Oynat|Play)"
     timeout: 60000
 - extendedWaitUntil:
     notVisible: "(Sahne hazırlanıyor|Preparing the scene)"
     timeout: 180000
 - tapOn:
-    text: "(Tesbihat|Tasbih|Sabah|Öğle|İkindi|Akşam|Yatsı|Cuma|Fajr|Dhuhr|Asr|Maghrib|Isha|Jumu.*)"
+    text: "(Tesbihat|Tasbih|Sabah|Öğle|İkindi|Akşam|Yatsı|Cuma|Fajr|Dhuhr|Asr|Maghrib|Isha|Jumu.*)( .*)?"
     retryTapIfNoChange: false
 - scrollUntilVisible:
     element:
@@ -34,7 +34,7 @@ appId: com.furkanisikay.namazakisi
 - waitForAnimationToEnd:
     timeout: 20000
 - tapOn:
-    text: "(Tesbihat|Tasbih|Sabah|Öğle|İkindi|Akşam|Yatsı|Cuma|Fajr|Dhuhr|Asr|Maghrib|Isha|Jumu.*)"
+    text: "(Tesbihat|Tasbih|Sabah|Öğle|İkindi|Akşam|Yatsı|Cuma|Fajr|Dhuhr|Asr|Maghrib|Isha|Jumu.*)( .*)?"
     retryTapIfNoChange: false
 - scrollUntilVisible:
     element:
@@ -64,7 +64,7 @@ appId: com.furkanisikay.namazakisi
 - waitForAnimationToEnd:
     timeout: 20000
 - takeScreenshot: ozk/96b-rehber-tesbihat-buyuk
-- tapOn: "(Oynat|Play)"
+- tapOn: "(Başla|Start|Oynat|Play)"
 - waitForAnimationToEnd:
     timeout: 20000
 - takeScreenshot: ozk/96-rehber-tesbihat-sesli
@@ -77,13 +77,13 @@ appId: com.furkanisikay.namazakisi
     timeout: 20000
 # listedeki arama: klavye açıkken de sonuç görünür
 - tapOn:
-    text: "(Tesbihat|Tasbih)"
+    text: "(Tesbihat|Tasbih)( .*)?"
     retryTapIfNoChange: false
 - waitForAnimationToEnd:
     timeout: 20000
 # WebView arama kutusunun ipucu yazısını ağaca koymuyor: yerine dokunulur
 - tapOn:
-    point: 50%, 32%
+    point: 50%, 24%
 - inputText: "sehiv"
 - waitForAnimationToEnd:
     timeout: 20000

@@ -7,7 +7,7 @@
 import React from 'react';
 import { render, fireEvent, act } from '@testing-library/react-native';
 import { useNavigation } from '@react-navigation/native';
-import { useAppDispatch, useAppSelector } from '../../store/hooks';
+import { useAppDispatch, useAppSelector, useAppStore } from '../../store/hooks';
 import { useRenkler } from '../../../core/theme';
 import { useFeedback } from '../../../core/feedback';
 import {
@@ -243,6 +243,7 @@ describe('MuhafizAyarlariSayfasi', () => {
       butonTiklandiFeedback: jest.fn().mockResolvedValue(undefined),
     });
     (useAppDispatch as unknown as jest.Mock).mockReturnValue(dispatchMock);
+    (useAppStore as unknown as jest.Mock).mockReturnValue({ getState: () => (useAppSelector as jest.Mock)((s: unknown) => s) });
   });
 
   afterEach(() => {
@@ -1665,6 +1666,7 @@ describe('MuhafizAyarlariSayfasi — İngilizce', () => {
     (useRenkler as jest.Mock).mockReturnValue(mockRenkler);
     (useFeedback as jest.Mock).mockReturnValue({ butonTiklandiFeedback: jest.fn().mockResolvedValue(undefined) });
     (useAppDispatch as unknown as jest.Mock).mockReturnValue(jest.fn());
+    (useAppStore as unknown as jest.Mock).mockReturnValue({ getState: () => (useAppSelector as jest.Mock)((s: unknown) => s) });
     geriAl = ingilizceyeGec();
   });
   afterEach(() => act(() => geriAl()));

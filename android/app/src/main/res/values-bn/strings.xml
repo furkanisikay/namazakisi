@@ -13,6 +13,11 @@
   <string name="widget_klasik_genis_aciklama">ক্লাসিক সবুজ চেহারা: কাউন্টডাউন ও আজকের নামাজের সময়</string>
   <string name="widget_ayet_adi">দিনের আয়াত</string>
   <string name="widget_ayet_aciklama">একটি আয়াত ও তার অনুবাদ, প্রতিদিন ফজরে নতুন হয়</string>
+  <string name="widget_bilgi_adi">আপনি কি জানতেন?</string>
+  <string name="widget_bilgi_aciklama">উত্তর দেখুন</string>
+  <string name="widget_bilgi_ornek">“Allahu akbar” অর্থ কী?</string>
+  <string name="widget_ikisi_adi">আয়াত · তথ্য</string>
+  <string name="widget_ikisi_aciklama">দিনের আয়াত · আপনি কি জানতেন?</string>
   <string name="widget_ayar_zemin_palet">অ্যাপের রং (হালকা আভা)</string>
   <string name="widget_ayar_ayet_icerik">বর্গাকার আকারে দেখান</string>
   <string name="widget_ayar_ayet_icerik_meal">অনুবাদ</string>
@@ -91,4 +96,6 @@
   <string name="asistan_vakit_okunamadi">নামাজের সময়ের তথ্য পড়া যায়নি।</string>
   <string name="asistan_isaretleme_yapilamadi">নামাজ চিহ্নিত করা যায়নি।</string>
   <string name="asistan_aciklama">নামাজের সময় জিজ্ঞেস করতে, বর্তমান নামাজ পড়া হয়েছে হিসেবে চিহ্নিত করতে এবং কিবলা স্ক্রিন খুলতে পারেন।</string>
+  <string name="saatiniz_doldu">আপনার ঘড়িও চার্জ হয়ে গেছে</string>
+  <string name="saat_sarjda_telefon_calar">চার্জে থাকার সময় ঘড়ি বাজে না; তার বদলে আপনার ফোন বাজে।</string>
 </resources>

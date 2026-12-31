@@ -41,7 +41,9 @@ type AyarlarDerinParamList = {
     CamideyimAyarlari: undefined;
     TelevizyonAyarlari: undefined;
     GununAyeti: undefined;
-    /** Bağlantısı yok; sahur bildirimindeki "Nasıl kılınır" açar (`useNasilKilinirIstegi`). */
+    /** Bağlantısı yok; cuma hatırlatması ve hutbe sorusu açar (`useBildirimGezinmesi`). */
+    CumaHutbesi: { tarih?: string } | undefined;
+    /** Bağlantısı yok; sahur bildirimindeki "Nasıl kılınır" açar (`useBildirimGezinmesi`). */
     NamazRehberi: { namaz?: NamazId } | undefined;
     /** `basla` bağlantıdan alınmaz (dışarıdan açılan adres sayma başlatmasın); yalnız içeriden verilir. */
     RekatAyarlari: { basla?: boolean } | undefined;
@@ -83,7 +85,8 @@ export const derinBaglantiYapilandirmasi: LinkingOptions<DerinBaglantiKokParamLi
                 screens: {
                     AnaSayfa: 'ana',
                     Kible: 'kible',
-                    KazaDefteri: 'kaza',
+                    // İç yığın olarak tanımlı: düz dize olsaydı bağlantıdaki `?screen=` ekran seçerdi.
+                    KazaDefteri: { screens: { KazaDefteriAna: 'kaza' } },
                     Ilerleme: { path: 'ilerleme', alias: ['seri', 'istatistik', 'rozetler'] },
                     // Tip bilinçli olarak AYRI sabitte kontrol edilir: iç içe `NavigatorScreenParams`
                     // birleşiminden TS ParamList'i `{}` çıkarıyor ve `initialRouteName`'i reddediyor.

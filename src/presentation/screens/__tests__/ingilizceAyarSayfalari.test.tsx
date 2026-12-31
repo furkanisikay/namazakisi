@@ -42,11 +42,13 @@ jest.mock('../../../core/constants/YeniOzellikler', () => ({
     {
       id: 'ornek', surum: '1.0.0', tarih: '2026-03-05', baslik: 'Feature', aciklama: 'Details', ikon: 'star',
       platformlar: ['android', 'ios'], hedefSayfa: 'Hatirlatmalar',
-      ceviri: { en: { baslik: 'Feature', aciklama: 'Details' } },
     },
     // Çevirisi olmayan duyuru İngilizcede GÖSTERİLMEZ (yarım çeviri yok).
     { id: 'cevirisiz', surum: '1.0.0', tarih: '2026-04-01', baslik: 'Yalnız Türkçe duyuru', aciklama: 'Ayrıntı', ikon: 'star', platformlar: ['android', 'ios'] },
   ],
+}));
+jest.mock('../../../core/constants/yeniOzellikCevirileri', () => ({
+  YENI_OZELLIK_CEVIRILERI: { ornek: { en: { baslik: 'Feature', aciklama: 'Details' } } },
 }));
 
 import { ingilizceyeGec, turkceKalanlar } from '../../../__tests__/yardimci/ingilizceDenetimi';

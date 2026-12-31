@@ -12,6 +12,11 @@
   <string name="widget_klasik_genis_aciklama">Ndɛngɛ ya kala ya langi ya mai ya pondu: kotanga ntango mpe bangonga ya losambo ya lɛlɔ</string>
   <string name="widget_ayet_adi">Molɔngɔ ya mokɔlɔ</string>
   <string name="widget_ayet_aciklama">Molɔngɔ mɔkɔ mpe libongoli na yango, ebongwanaka mokɔlɔ nyɔnsɔ na Fajr</string>
+  <string name="widget_bilgi_adi">Oyebaki yango?</string>
+  <string name="widget_bilgi_aciklama">Kotala eyano</string>
+  <string name="widget_bilgi_ornek">“Allahu akbar” elimboli nini?</string>
+  <string name="widget_ikisi_adi">Molɔngɔ · Boyebi</string>
+  <string name="widget_ikisi_aciklama">Molɔngɔ ya mokɔlɔ · Oyebaki yango?</string>
   <string name="widget_ayar_zemin_palet">Langi ya aplikasiɔ (pole)</string>
   <string name="widget_ayar_ayet_icerik">Na monene ya kare, bolakisa</string>
   <string name="widget_ayar_ayet_icerik_meal">Libongoli</string>
@@ -90,4 +95,6 @@
   <string name="asistan_vakit_okunamadi">Sango ya ntango ya losambo ekoki kotangama te.</string>
   <string name="asistan_isaretleme_yapilamadi">Elembo ekoki kotiama na losambo te.</string>
   <string name="asistan_aciklama">Bokoki kotuna bangonga ya losambo, kotia elembo ete losambo ya sikoyo esambelami mpe kofungola ekran ya Qibla.</string>
+  <string name="saatiniz_doldu">Montre na bino mpe etondi</string>
+  <string name="saat_sarjda_telefon_calar">Montre na bino ebɛtaka te ntango ezali kozwa kura; telefone na bino nde ebɛtaka.</string>
 </resources>

@@ -13,6 +13,11 @@
   <string name="widget_klasik_genis_aciklama">क्लासिक हरा रूप: उल्टी गिनती और आज के नमाज़ के वक़्त</string>
   <string name="widget_ayet_adi">आज की आयत</string>
   <string name="widget_ayet_aciklama">एक आयत और उसका तर्जुमा, हर दिन फ़ज्र के वक़्त नया</string>
+  <string name="widget_bilgi_adi">क्या आप जानते थे?</string>
+  <string name="widget_bilgi_aciklama">उत्तर देखें</string>
+  <string name="widget_bilgi_ornek">“Allahu akbar” का अर्थ क्या है?</string>
+  <string name="widget_ikisi_adi">आयत · जानकारी</string>
+  <string name="widget_ikisi_aciklama">आज की आयत · क्या आप जानते थे?</string>
   <string name="widget_ayar_zemin_palet">ऐप का रंग (हल्का शेड)</string>
   <string name="widget_ayar_ayet_icerik">चौकोर साइज़ में दिखाएं</string>
   <string name="widget_ayar_ayet_icerik_meal">तर्जुमा</string>
@@ -91,4 +96,6 @@
   <string name="asistan_vakit_okunamadi">नमाज़ के वक़्त की जानकारी पढ़ी नहीं जा सकी।</string>
   <string name="asistan_isaretleme_yapilamadi">नमाज़ पर निशान नहीं लग सका।</string>
   <string name="asistan_aciklama">नमाज़ के वक़्त पूछे जा सकते हैं, मौजूदा नमाज़ पर \"पढ़ ली गई\" का निशान लगाया जा सकता है और क़िबले की स्क्रीन खोली जा सकती है।</string>
+  <string name="saatiniz_doldu">आपकी घड़ी भी चार्ज हो गई</string>
+  <string name="saat_sarjda_telefon_calar">घड़ी चार्ज होते समय नहीं बजती; उस हालत में फ़ोन बजता है।</string>
 </resources>

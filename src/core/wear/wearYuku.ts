@@ -136,6 +136,11 @@ export interface WearYuku {
      * kapatır, yük geçerli kalır. EKLEMELİ OPSİYONEL.
      */
     rekat?: RekatPlani;
+    /**
+     * Bu telefon saatten "Geri al"ı işler. Alan YOKSA (eski telefon) saat düğmeyi hiç göstermez:
+     * eski sürüm geri almayı "Kıldım" sanırdı. EKLEMELİ OPSİYONEL.
+     */
+    geriAlinir?: boolean;
 }
 
 /**
@@ -247,6 +252,7 @@ export function wearYukuOlustur(g: WearYukGirdisi): WearYuku {
         kerahatDk: { ...WEAR_KERAHAT_DK },
         gunler,
         muhafiz: [],
+        geriAlinir: true,
         ...(g.canli ? { canli: g.canli } : {}),
         ...(g.uyandirma ? { uyandirma: g.uyandirma } : {}),
         ...(g.anonsYeri ? { anonsYeri: g.anonsYeri } : {}),
@@ -315,7 +321,8 @@ export function wearYukuGecerliMi(y: unknown): y is WearYuku {
         muhafizPlaniGecerliMi(o.surum, o.muhafiz) &&
         canliGecerliMi(o.canli) &&
         wearUyandirmaGecerliMi(o.uyandirma) &&
-        (o.anonsYeri === undefined || ANONS_YERLERI.includes(o.anonsYeri as AnonsYeri));
+        (o.anonsYeri === undefined || ANONS_YERLERI.includes(o.anonsYeri as AnonsYeri)) &&
+        (o.geriAlinir === undefined || typeof o.geriAlinir === 'boolean');
 }
 
 const CANLI_VAKITLERI = ['imsak', 'ogle', 'ikindi', 'aksam', 'yatsi'] as const;

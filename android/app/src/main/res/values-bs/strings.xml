@@ -12,6 +12,11 @@
   <string name="widget_klasik_genis_aciklama">Klasični zeleni izgled: odbrojavanje i današnja vremena</string>
   <string name="widget_ayet_adi">Ajet dana</string>
   <string name="widget_ayet_aciklama">Ajet i prijevod njegovog značenja, svaki dan novi u zoru</string>
+  <string name="widget_bilgi_adi">Jeste li znali?</string>
+  <string name="widget_bilgi_aciklama">Pogledajte odgovor</string>
+  <string name="widget_bilgi_ornek">Šta znači „Allahu akbar“?</string>
+  <string name="widget_ikisi_adi">Ajet · Znanje</string>
+  <string name="widget_ikisi_aciklama">Ajet dana · Jeste li znali?</string>
   <string name="widget_ayar_zemin_palet">Boja aplikacije (svijetla nijansa)</string>
   <string name="widget_ayar_ayet_icerik">Prikaz u kvadratnoj veličini</string>
   <string name="widget_ayar_ayet_icerik_meal">Prijevod značenja</string>
@@ -90,4 +95,6 @@
   <string name="asistan_vakit_okunamadi">Podaci o vremenima nisu se mogli pročitati.</string>
   <string name="asistan_isaretleme_yapilamadi">Označavanje nije uspjelo.</string>
   <string name="asistan_aciklama">Možete pitati za namaska vremena, označiti trenutni vakat kao klanjan i otvoriti ekran kible.</string>
+  <string name="saatiniz_doldu">I sat vam je napunjen</string>
+  <string name="saat_sarjda_telefon_calar">Sat ne zvoni dok se puni; tada zvoni telefon.</string>
 </resources>

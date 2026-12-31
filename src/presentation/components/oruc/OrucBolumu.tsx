@@ -7,7 +7,7 @@
  */
 import * as React from 'react';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Platform, Text, TouchableOpacity, View } from 'react-native';
+import { Text, TouchableOpacity, View } from 'react-native';
 import FontAwesome5 from '@expo/vector-icons/FontAwesome5';
 import { useNavigation } from '@react-navigation/native';
 import { Coordinates } from 'adhan';
@@ -392,8 +392,8 @@ export const OrucBolumu: React.FC = () => {
                 )}
             </View>
 
-            {/* ── Geri sayım (yalnız Android bildirimi; oruç günlerine bağlı, #427) ── */}
-            {Platform.OS === 'android' && (
+            {/* ── Geri sayım (Android bildirimi, iPhone canlı etkinliği; oruç günlerine bağlı, #427) ── */}
+            {sayaclar.kullanilabilir && (
                 <>
                     <Text className="text-xs font-bold tracking-wider mt-6 mb-3" style={{ color: renkler.metinIkincil }}>
                         {m.sayacBaslik}

@@ -17,6 +17,7 @@
  *   - `sahur`  : her gun oruc, imsaktan 60 dk once kaldirir; muhafiz kapali (panelde yalniz sahur).
  *   - `sehir`  : ev Istanbul, otomatik konum takibi acik.
  *   - `guncelleme`: ozellik + onbellekte bekleyen yeni surum (guncelleme penceresi).
+ *   - `cami`   : ozellik + iPhone cami bildirimi acik, bir yer "Cami degil" isaretli.
  *   - `bildirim`: kildim + vakit girdikten 5 dk sonra HER DAKIKA hatirlatma (gunun her saatinde
  *                gercek bildirim gelsin).
  *   - `rekat`  : bugun aksam kilinmamis, son 14 gunun izi aksami girisinden 45 dk sonra kilmis gosterir;
@@ -53,7 +54,7 @@ const BUTUN_ROZETLER = JSON.stringify(
 /** Kocun onerileri (`koc<oneri>`): her biri kendi sebebinin gecmisini tasir. */
 const KOC_VARYANTLARI = ['kocsabah', 'kocsesli', 'kocerken', 'kockildim', 'kockusluk', 'kockutu', 'kocgun', 'kocyatsi', 'kocbayram', 'kocyoklama'];
 
-const VARYANTLAR = [...KOC_VARYANTLARI, 'ozellik', 'sade', 'butce', 'ses', 'esitleme', 'kildim', 'dunya', 'jakim', 'baku', 'gecmis', 'duneksik', 'yatsieksik', 'sahur', 'sehir', 'guncelleme', 'bildirim', 'ikindi', 'rekat'];
+const VARYANTLAR = [...KOC_VARYANTLARI, 'ozellik', 'sade', 'butce', 'ses', 'esitleme', 'kildim', 'dunya', 'jakim', 'baku', 'gecmis', 'duneksik', 'yatsieksik', 'sahur', 'sehir', 'guncelleme', 'bildirim', 'ikindi', 'cami', 'rekat'];
 
 /**
  * `ses` varyantinda sabaha secilmis sesin adi. Bu UYGULAMA METNI DEGIL: kullanicinin sectigi
@@ -443,6 +444,9 @@ function ozellikTohumVerisi({ varyant = 'ozellik', tema = 'acik', boylam } = {})
         depo.kaza_oneri_ayarlari = JSON.stringify({ farzSonrasiOner: false });
     }
 
+    // Hutbe agdan iner; kareler agsiz ve gunu belli olsun diye birikim elle konur (yalniz Turkce: `en` bos hâldir).
+    depo.hutbe_arsivi_tr = JSON.stringify({ ...require('./ornek-hutbe.json'), sonDeneme: 0 });
+
     const kocMu = KOC_VARYANTLARI.includes(varyant);
     if (varyant === 'sahur' || varyant === 'sehir' || kocMu) {
         const kapali = (anahtar) => { depo[anahtar] = JSON.stringify({ ...JSON.parse(depo[anahtar]), aktif: false }); };
@@ -602,6 +606,12 @@ function ozellikTohumVerisi({ varyant = 'ozellik', tema = 'acik', boylam } = {})
             sesliOnayi: true,
             matris: yogunMuhafizMatrisi(),
         });
+    }
+
+    if (varyant === 'cami') {
+        // iPhone camiye giris/cikis bildirimi ACIK + bir yer "Cami degil" isaretli (kartin geri alma satiri).
+        depo['@namaz_akisi/ios_cami_bildirimi'] = JSON.stringify({ aktif: true });
+        depo['@namaz_akisi/ios_cami_yerleri'] = JSON.stringify({ 'osm:n1': { durum: 'haric', ad: 'Sitenin mescidi' } });
     }
 
     if (varyant === 'bildirim') {

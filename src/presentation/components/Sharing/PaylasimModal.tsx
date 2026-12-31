@@ -103,7 +103,6 @@ export const PaylasimModal: React.FC<PaylasimModalProps> = ({
   };
 
   return (
-    <>
     <Modal
       animationType="slide"
       transparent={true}
@@ -157,7 +156,7 @@ export const PaylasimModal: React.FC<PaylasimModalProps> = ({
           </View>
 
           {/* Butonlar */}
-          <View className="w-full flex-row space-x-4 mb-4">
+          <View className="w-full flex-row gap-3 mb-4">
             <TouchableOpacity
               className="flex-1 py-4 rounded-xl flex-row items-center justify-center space-x-2"
               style={{ backgroundColor: renkler.kartArkaplan, borderWidth: 1, borderColor: renkler.sinir }}
@@ -193,20 +192,19 @@ export const PaylasimModal: React.FC<PaylasimModalProps> = ({
           </Text>
 
         </View>
+
+        {/* Hata/bilgi bildirimi — modalın İÇİNDE: iOS iki kardeş modalı birlikte sunamaz */}
+        <BildirimModali
+          gorunur={bildirim.gorunur}
+          tip={bildirim.tip}
+          baslik={bildirim.baslik}
+          mesaj={bildirim.mesaj}
+          birincilEtiket={m.tamam}
+          birincilIkon="check"
+          onBirincil={bildirimKapat}
+          onKapat={bildirimKapat}
+        />
       </View>
     </Modal>
-
-    {/* Hata/bilgi bildirimi — Alert.alert yerine tema-uyumlu modal */}
-    <BildirimModali
-      gorunur={bildirim.gorunur}
-      tip={bildirim.tip}
-      baslik={bildirim.baslik}
-      mesaj={bildirim.mesaj}
-      birincilEtiket={m.tamam}
-      birincilIkon="check"
-      onBirincil={bildirimKapat}
-      onKapat={bildirimKapat}
-    />
-    </>
   );
 };

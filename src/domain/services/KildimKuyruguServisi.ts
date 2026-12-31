@@ -71,6 +71,8 @@ interface KuyrukOgesi {
     ms?: number;
     /** Namazın gerçek başlangıcı (epoch ms); yalnız rekât sayımı yazar. */
     baslangic?: number;
+    /** Saatteki "Geri al": işaret kaldırılır. */
+    geri?: boolean;
 }
 
 interface NafileKuyrukOgesi {
@@ -124,6 +126,7 @@ const modul = (): KildimKuyruguModulu | null => {
 export class KildimKuyruguServisi {
     private static instance: KildimKuyruguServisi;
     private surenIsleme: Promise<void> | null = null;
+    private yenidenBak = false;
 
     private constructor() { }
 
@@ -136,16 +139,25 @@ export class KildimKuyruguServisi {
 
     /**
      * Kuyruğu boşaltır. Eşzamanlı çağrılar aynı turu paylaşır (headless + ön plan
-     * olayı aynı anda gelebilir → çift işleme yok).
+     * olayı aynı anda gelebilir → çift işleme yok); tur sürerken gelen çağrı kuyruğa
+     * bir kez daha baktırır (native her öğede yalnız bir kez uyandırır).
      */
     public bekleyenleriIsle(): Promise<void> {
         if (!modul()) return Promise.resolve();
-        if (!this.surenIsleme) {
-            this.surenIsleme = this.isle().finally(() => {
-                this.surenIsleme = null;
-            });
-        }
+        this.yenidenBak = true;
+        this.surenIsleme ??= this.turlariKos();
         return this.surenIsleme;
+    }
+
+    private async turlariKos(): Promise<void> {
+        try {
+            while (this.yenidenBak) {
+                this.yenidenBak = false;
+                await this.isle();
+            }
+        } finally {
+            this.surenIsleme = null;
+        }
     }
 
     private async isle(): Promise<void> {
@@ -202,6 +214,12 @@ export class KildimKuyruguServisi {
         const { BildirimServisi } = require('./BildirimServisi') as typeof import('./BildirimServisi');
         for (const oge of ogeler) {
             try {
+                if (oge.geri) {
+                    await BildirimServisi.getInstance().kuyruktanGeriAl(oge.vakit, oge.tarih, oge.ms);
+                    await m.tamamlandi(oge.id);
+                    Logger.info('KildimKuyrugu', `Geri alindi: ${oge.id}`);
+                    continue;
+                }
                 await BildirimServisi.getInstance().kuyruktanKildimIsle(
                     oge.vakit,
                     oge.tarih,
@@ -289,5 +307,6 @@ export class KildimKuyruguServisi {
     /** Yalnız testler için. */
     public __testIcinSifirla(): void {
         this.surenIsleme = null;
+        this.yenidenBak = false;
     }
 }

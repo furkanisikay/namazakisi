@@ -12,6 +12,11 @@
   <string name="widget_klasik_genis_aciklama">Vakaha nyabu kurili: saha kalibu mini zuŋɔ jiŋli saha</string>
   <string name="widget_ayet_adi">Dabsili aaya</string>
   <string name="widget_ayet_aciklama">Aaya mini di gbinni, bɛ taɣiri li dabsili kam Subaahi</string>
+  <string name="widget_bilgi_adi">A daa mi ŋɔ?</string>
+  <string name="widget_bilgi_aciklama">Nyamma labisibu</string>
+  <string name="widget_bilgi_ornek">“Allahu akbar” gbunni nyɛla bo?</string>
+  <string name="widget_ikisi_adi">Aaya · Baŋsim</string>
+  <string name="widget_ikisi_aciklama">Dabsili aaya · A daa mi ŋɔ?</string>
   <string name="widget_ayar_zemin_palet">App nyabu (din neei)</string>
   <string name="widget_ayar_ayet_icerik">Shee din mali gbana anahi ni, wuhimi ya</string>
   <string name="widget_ayar_ayet_icerik_meal">Gbinni</string>
@@ -90,4 +95,6 @@
   <string name="asistan_vakit_okunamadi">Bɛ bi tooi karim jiŋli saha lahabali.</string>
   <string name="asistan_isaretleme_yapilamadi">Bɛ bi tooi dalim jiŋli maa.</string>
   <string name="asistan_aciklama">Yi ni tooi bɔ jiŋli saha, dalim pumpɔŋɔ jiŋli ni yi puhi ka yooi Alichibla yaɣili.</string>
+  <string name="saatiniz_doldu">Yi wɔɔchi gba chaaji pali ya</string>
+  <string name="saat_sarjda_telefon_calar">Yi wɔɔchi bi kumdi di yi deeri chaaji; yi tilifoŋ n-ni kum.</string>
 </resources>

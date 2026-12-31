@@ -54,7 +54,7 @@ export const PaylasilabilirRozet: React.FC<PaylasilabilirRozetProps> = ({ rozet 
             '👑': 'crown',
             '🔄': 'sync-alt',
             '⭐': 'star',
-            '💯': 'percent',
+            '💯': 'mosque',
             '🏅': 'medal',
         };
         return ROZET_IKONLARI[emojiIkon] || 'award';
@@ -64,8 +64,7 @@ export const PaylasilabilirRozet: React.FC<PaylasilabilirRozetProps> = ({ rozet 
         <LinearGradient
             colors={['#1a1a1a', '#2d3748']} // [AYAR] Kart arka plan renkleri
             // [AYAR] Kart boyutu ve köşe yuvarlaklıği
-            style={{ width: CARD_WIDTH, height: CARD_WIDTH * 1.5, borderRadius: 24, padding: 32 }}
-            className="items-center justify-center"
+            style={{ width: CARD_WIDTH, height: CARD_WIDTH * 1.5, borderRadius: 24, padding: 32, alignItems: 'center', justifyContent: 'center' }}
         >
             {/* [BOLUM] Üst Başlık */}
             <View className="absolute top-8 flex-row items-center">
@@ -80,7 +79,7 @@ export const PaylasilabilirRozet: React.FC<PaylasilabilirRozetProps> = ({ rozet 
                         color={gradientColors[0]}
                         style={{ marginRight: 6 }}
                     />
-                    <Text className="text-xs font-bold uppercase tracking-wider" style={{ color: gradientColors[0] }}>
+                    <Text className="text-xs font-bold tracking-wider" style={{ color: gradientColors[0] }}>
                         {m.rozetYeni}
                     </Text>
                 </View>
@@ -155,7 +154,7 @@ export const PaylasilabilirRozet: React.FC<PaylasilabilirRozetProps> = ({ rozet 
             {/* Alt Logo */}
             <View className="absolute bottom-8 flex-row items-center opacity-90">
                 <FontAwesome5 name="mosque" size={16} color="white" style={{ marginRight: 8 }} />
-                <Text className="text-white font-bold tracking-widest uppercase text-xs">{m.marka}</Text>
+                <Text className="text-white font-bold tracking-widest text-xs">{m.marka}</Text>
             </View>
 
         </LinearGradient>

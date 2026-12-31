@@ -81,17 +81,24 @@
     },
     "name": "Namaz Akisi",
     "slug": "namazakisi",
-    "version": "0.95.0",
+    "version": "0.99.2",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
-    "userInterfaceStyle": "light",
+    "userInterfaceStyle": "automatic",
     "scheme": "namazakisi",
     "ios": {
+      "icon": {
+        "light": "./assets/ios-simge-acik.png",
+        "dark": "./assets/ios-simge-koyu.png",
+        "tinted": "./assets/ios-simge-renkli.png"
+      },
       "supportsTablet": true,
       "bundleIdentifier": "com.furkanisikay.namazakisi",
       "infoPlist": {
         "CFBundleDisplayName": "Namaz Akışı",
         "UIDesignRequiresCompatibility": true,
+        "UIViewControllerBasedStatusBarAppearance": true,
+        "RCTAsyncStorageExcludeFromBackup": false,
         "UIApplicationShortcutItems": [
           {
             "UIApplicationShortcutItemType": "com.furkanisikay.namazakisi.kildim",
@@ -141,7 +148,7 @@
         "android.permission.MODIFY_AUDIO_SETTINGS",
         "android.permission.WAKE_LOCK"
       ],
-      "versionCode": 192
+      "versionCode": 202
     },
     "web": {
       "favicon": "./assets/favicon.png"

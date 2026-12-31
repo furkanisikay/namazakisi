@@ -91,6 +91,17 @@ class AracKarariTest {
     }
 
     @Test
+    fun listeYalnizTazeVeUzakKonumdaYenilenir() {
+        val eski = AracKarari.KonumAdayi(41.0, 29.0, 1_000)
+        val yeni = AracKarari.KonumAdayi(41.1, 29.0, 2_000)
+        assertTrue(AracKarari.listeEskidiMi(eski, yeni, AracKarari.LISTE_YENILEME_M))
+        assertFalse(AracKarari.listeEskidiMi(eski, yeni, 999.0))
+        // Daha yeni olmayan aday listeyi geri götürmez.
+        assertFalse(AracKarari.listeEskidiMi(yeni, eski, 11_000.0))
+        assertFalse(AracKarari.listeEskidiMi(eski, eski, 0.0))
+    }
+
+    @Test
     fun tazelemeBirSonrakiDakikaBasinda() {
         val simdi = 1_782_036_660_000L + 12_345
         val t = AracKarari.sonrakiTazelemeMs(simdi)

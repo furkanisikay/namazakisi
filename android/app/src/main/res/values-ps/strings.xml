@@ -12,6 +12,11 @@
   <string name="widget_klasik_genis_aciklama">کلاسیکه شنه بڼه: شاته شمېرنه او د نن د لمانځه وختونه</string>
   <string name="widget_ayet_adi">د ورځې آیت</string>
   <string name="widget_ayet_aciklama">یو آیت او د هغه ژباړه، هره ورځ د سهار په وخت نوي کېږي</string>
+  <string name="widget_bilgi_adi">ایا تاسو پوهېدئ؟</string>
+  <string name="widget_bilgi_aciklama">ځواب وګورئ</string>
+  <string name="widget_bilgi_ornek">د «اَللَّهُ أَكْبَرُ» معنا څه ده؟</string>
+  <string name="widget_ikisi_adi">آیت · معلومات</string>
+  <string name="widget_ikisi_aciklama">د ورځې آیت · ایا تاسو پوهېدئ؟</string>
   <string name="widget_ayar_zemin_palet">د اپ رنګ (روښانه رنګ)</string>
   <string name="widget_ayar_ayet_icerik">په مربع اندازه کې وښیئ</string>
   <string name="widget_ayar_ayet_icerik_meal">ژباړه</string>
@@ -90,4 +95,6 @@
   <string name="asistan_vakit_okunamadi">د لمانځه د وختونو معلومات ونه لوستل شول.</string>
   <string name="asistan_isaretleme_yapilamadi">لمونځ نښه نه شو.</string>
   <string name="asistan_aciklama">کولای شئ د لمانځه وختونه وپوښتئ، اوسنی لمونځ د ادا شوي په توګه نښه کړئ او د قبلې سکرین پرانیزئ.</string>
+  <string name="saatiniz_doldu">ستاسو ساعت هم چارج شو</string>
+  <string name="saat_sarjda_telefon_calar">کله چې ساعت چارج کېږي زنګ نه وهي؛ هغه وخت موبایل زنګ وهي.</string>
 </resources>

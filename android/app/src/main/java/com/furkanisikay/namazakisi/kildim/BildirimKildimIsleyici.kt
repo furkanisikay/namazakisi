@@ -10,7 +10,7 @@ import com.furkanisikay.namazakisi.wear.KopruEtiketliBildirimServisi
 import com.furkanisikay.namazakisi.widget.WidgetGuncelleyici
 import expo.modules.countdownnotification.AnonsZamanlayici
 import expo.modules.notifications.service.NotificationsService
-import expo.modules.notifications.service.interfaces.SchedulingDelegate
+import expo.modules.notifications.service.delegates.ExpoSchedulingDelegate
 
 /**
  * Muhafız bildirimindeki "Kıldım" — NATIVE ilk adım (issue #299).
@@ -37,7 +37,7 @@ object BildirimKildimIsleyici {
     private const val TAG = "BildirimKildim"
 
     /** @return yanıt burada işlendiyse true (expo'nun olağan yanıt yolu ÇAĞRILMAMALI). */
-    fun isle(context: Context, intent: Intent, zamanlama: SchedulingDelegate): Boolean {
+    fun isle(context: Context, intent: Intent): Boolean {
         val vakit = try {
             val yanit = NotificationsService.getNotificationResponseFromBroadcastIntent(intent)
             BildirimKildimKurallari.kildimYaniti(
@@ -47,7 +47,7 @@ object BildirimKildimIsleyici {
         } catch (_: Exception) {
             null
         } ?: return false
-        if (!vakitIsle(context, vakit, zamanlama)) return false
+        if (!vakitIsle(context, vakit)) return false
         // Dokunulan uyarının yerine 5 sn'lik sessiz teşekkür ("Öğle · Allah kabul etsin").
         // Yalnız BİLDİRİM yolunda: gerçek alarm ekranı kendi onayını gösterir.
         KildimOnayBildirimi.goster(context, vakit)
@@ -64,17 +64,12 @@ object BildirimKildimIsleyici {
     fun vakitIsle(
         context: Context,
         vakit: BildirimKildimKurallari.Vakit,
-        zamanlama: SchedulingDelegate,
         kaynak: String = KildimKuyruguKurallari.KAYNAK_BILDIRIM,
     ): Boolean {
         if (!KildimKuyrugu.ekle(context, vakit.tarih, vakit.vakit, kaynak)) {
             return false
         }
-        // Gerçek alarmlar (issue #74, bekleyen + çalan) `KildimKuyrugu.ekle` içinde
-        // susturuldu (`MuhafizAlarmTemizligi.vaktiSustur`) — her kuyruk kaynağı aynı yoldan.
-        tetikleriIptalEt(context, vakit, zamanlama)
-        anonslariIptalEt(context, vakit)
-        gosterilenleriKaldir(context, vakit)
+        // Vaktin bütün uyarıları `KildimKuyrugu.ekle` içinde susturuldu — her kuyruk kaynağı aynı yoldan.
         try {
             WidgetGuncelleyici.tumunuGuncelle(context)
         } catch (e: Exception) {
@@ -84,8 +79,21 @@ object BildirimKildimIsleyici {
         return true
     }
 
-    private fun tetikleriIptalEt(context: Context, v: BildirimKildimKurallari.Vakit, zamanlama: SchedulingDelegate) {
+    /**
+     * Vaktin bekleyen muhafız tetikleri + sesli okumaları + gösterilen uyarıları. Çağıran
+     * [KildimKuyrugu.ekle]'dir: saat, widget, kutu, kısayol, otomasyon ve sayaç da JS'i
+     * beklemeden susar. Adımlar birbirinden bağımsızdır, hiçbiri fırlatmaz.
+     */
+    fun uyarilariSustur(context: Context, v: BildirimKildimKurallari.Vakit) {
+        tetikleriIptalEt(context, v)
+        anonslariIptalEt(context, v)
+        gosterilenleriKaldir(context, v)
+    }
+
+    private fun tetikleriIptalEt(context: Context, v: BildirimKildimKurallari.Vakit) {
         try {
+            // `NotificationsService` dışında da aynı mağaza ve aynı alarm intent'i.
+            val zamanlama = ExpoSchedulingDelegate(context)
             val kimlikler = BildirimKildimKurallari.iptalEdilecekler(
                 zamanlama.getAllScheduledNotifications().map { it.identifier },
                 v,

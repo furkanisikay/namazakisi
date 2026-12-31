@@ -12,6 +12,11 @@
   <string name="widget_klasik_genis_aciklama">Класически зелен вид: обратно отброяване и днешните времена за намаз</string>
   <string name="widget_ayet_adi">Аят на деня</string>
   <string name="widget_ayet_aciklama">Аят и неговият превод, обновявани всеки ден при Зора</string>
+  <string name="widget_bilgi_adi">Знаехте ли това?</string>
+  <string name="widget_bilgi_aciklama">Вижте отговора</string>
+  <string name="widget_bilgi_ornek">Какво означава „Аллаху акбар“?</string>
+  <string name="widget_ikisi_adi">Аят · Знание</string>
+  <string name="widget_ikisi_aciklama">Аят на деня · Знаехте ли това?</string>
   <string name="widget_ayar_zemin_palet">Цвят на приложението (светъл тон)</string>
   <string name="widget_ayar_ayet_icerik">При квадратен размер показвайте</string>
   <string name="widget_ayar_ayet_icerik_meal">Превод</string>
@@ -90,4 +95,6 @@
   <string name="asistan_vakit_okunamadi">Данните за времената за намаз не можаха да бъдат прочетени.</string>
   <string name="asistan_isaretleme_yapilamadi">Намазът не можа да бъде отбелязан.</string>
   <string name="asistan_aciklama">Можете да питате за времената за намаз, да отбележите текущия намаз като изпълнен и да отворите екрана за киблята.</string>
+  <string name="saatiniz_doldu">Часовникът ви също е зареден</string>
+  <string name="saat_sarjda_telefon_calar">Часовникът не звъни, докато се зарежда; вместо него звъни телефонът.</string>
 </resources>

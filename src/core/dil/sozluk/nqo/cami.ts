@@ -244,6 +244,7 @@ export const cami: Sozluk['cami'] = {
     modKapali: 'ߛߊߟߌ ߗߏߜߏ ߞߊ߬ ߞߊ߲ ߞߊ߬ ߘߊߦߟߍ߬ ߥߊߟߊߛߊ ߞߊ߬ ߕߋߟߋߝߐߣߌ ߡߊߞߎ߲߬ ߕߌ߲ߓߌߘߌ߲ߘߊ ߟߊ߫.',
     acin: 'ߊ߬ ߘߊߦߟߍ߬',
     camidesiniz: 'ߊߟߎ߫ ߓߍ߫ ߕߌ߲ߓߌߘߌ߲ߘߊ ߟߊ߫ · {ad}',
+    camidesinizKisa: 'ߊߟߎ߫ ߓߍ߫ ߕߌ߲ߓߌߘߌ߲ߘߊ ߟߊ߫',
     camideDegilim: 'ߒ ߕߍ߫ ߕߌ߲ߓߌߘߌ߲ߘߊ ߟߊ߫',
     camideMisiniz: 'ߊߟߎ߫ ߓߍ߫ ߕߌ߲ߓߌߘߌ߲ߘߊ ߟߊ߫ ߥߊ߫؟ · {ad}',
     hayirErisim: 'ߊ߬ߦߌ߫߸ ߒ ߕߍ߫ ߕߌ߲ߓߌߘߌ߲ߘߊ ߟߊ߫',
@@ -340,5 +341,14 @@ export const cami: Sozluk['cami'] = {
     hemenCalistir: 'ߊߟߎ߫ ߦߋ߫ Run Immediately ߛߎߥߊ߲ߘߌ߫ Automation ߞߐ߬ߣߐ. ߣߌ߫ ߊߟߎ߫ ߦߋ߫ ߛߊߟߌ ߥߊ߯ߕߌ߫ ߞߌ߬ߓߊ߬ߙߏ߬ ߘߌߜߌ߸ ߊߟߎ߫ ߟߊ߫ iPhone ߓߍ߫ ߕߊ߯ ߛߊߟߌ Focus ߟߊ߫.',
     kisayollariAcin: 'Shortcuts ߘߊߦߟߍ߬',
     kisayollarAcilamadi: 'Shortcuts ߡߊ߬ ߛߋ߫ ߞߊ߬ ߘߊߦߟߍ߬. ߔߏߙߏߜߊߙߊߡߎ ߓߍ߫ ߛߋ߫ ߞߊ߬ ߞߍ߫ ߊ߬ ߖߏߛߌߙߊ; ߊߟߎ߫ ߓߍ߫ ߛߋ߫ ߞߊ߬ ߊ߬ ߟߊ߫ App Store ߟߊ߫.',
+  },
+  /** iPhone camiden çıkış sorusu (Android `camigeofence_kildiniz_mi` ile aynı söz). */
+  kildinizMi: {
+    sabah: 'ߊߟߎ߫ ߓߘߊ߫ ߖߍߡߎߙߍ߲ ߞߍ߫ ߥߊ߫؟',
+    ogle: 'ߊߟߎ߫ ߓߘߊ߫ ߖ߭ߎߤߎߙߌ ߞߍ߫ ߥߊ߫؟',
+    ikindi: 'ߊߟߎ߫ ߓߘߊ߫ ߟߊ߲ߛߊߙߊ ߞߍ߫ ߥߊ߫؟',
+    aksam: 'ߊߟߎ߫ ߓߘߊ߫ ߝߌߕߌߙߌ ߞߍ߫ ߥߊ߫؟',
+    yatsi: 'ߊߟߎ߫ ߓߘߊ߫ ߛߊߝߏ߫ ߞߍ߫ ߥߊ߫؟',
+    cuma: 'ߊߟߎ߫ ߓߘߊ߫ ߛߌ߬ߣߌ߲߬ߟߏ߲ ߛߊߟߌ ߞߍ߫ ߥߊ߫؟',
   },
 };

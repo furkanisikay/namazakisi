@@ -17,6 +17,7 @@ import { VARSAYILAN_SES } from '../../muhafiz/matrisTipleri';
 import { cumaAyarlariniNormalize } from '../../cuma/cumaAyarlari';
 import { ekAdim } from '../../hatirlatma/adimDizisi';
 import { cumaPlaniOlustur, CUMA_ID_ONEKI, PLANLANACAK_CUMA_SAYISI } from '../cumaPlani';
+import { aktifDiliKur, aktifDilSifirla } from '../../dil/aktifDil';
 import { ekAlarmKurarMi, ekAnonsAlarmiKurarMi } from '../../hatirlatma/ekPlan';
 
 /** DONDURULMUŞ eski pencere (refactor öncesi `cumaYardimcisi.cumaPenceresiOlustur`). */
@@ -129,7 +130,30 @@ describe('cumaPlaniOlustur — çok adım, metin, alarm/anons, pay', () => {
         expect(plan.map((k) => k.tarih)).toEqual(['2026-08-07', '2026-08-21', '2026-08-28']);
     });
 
+    it('hutbe konusu yalnız o cumanın ilk tetiğinde söylenir; hutbesi inmemiş cuma eskisi gibidir', () => {
+        const ayar = { aktif: true, adimlar: [ekAdim(60, { herDk: 30 })] };
+        const yalin = cumaPlaniOlustur(ISTANBUL, ayar, SIMDI);
+        const plan = cumaPlaniOlustur(ISTANBUL, ayar, SIMDI, () => false, { konuBul: (iso) => (iso === '2026-08-07' ? 'Muhasebe' : null) });
+        const [ilk, tekrar] = plan;
+        expect(ilk.govde).toContain('Muhasebe');
+        expect(ilk.govde.endsWith(yalin[0].govde)).toBe(true);
+        expect([ilk.hutbe, tekrar.hutbe]).toEqual([true, true]);
+        expect(tekrar.govde).toBe(yalin[1].govde);
+        expect(plan.slice(2)).toEqual(yalin.slice(2));
+    });
+
     it('tüm adımlar kapalıysa plan boş', () => {
         expect(cumaPlaniOlustur(ISTANBUL, { aktif: true, adimlar: [ekAdim(60, 'birkez', {})] }, SIMDI)).toEqual([]);
     });
+});
+
+it('kendi sesli okuma metnindeki {vakit} etkin dilin cuma adıyla okunur', () => {
+    aktifDiliKur('en');
+    try {
+        const ayar = cumaAyarlariniNormalize({ aktif: true, adimlar: [{ ...ekAdim(30, 'birkez', { sesli: true }), anonsMetni: '{vakit}!' }] });
+        const [ilk] = cumaPlaniOlustur({ lat: 41, lng: 29 }, ayar, new Date(2026, 9, 12, 9, 0));
+        expect(ilk.uyari.anonsMetni).toBe("Jumu'ah!");
+    } finally {
+        aktifDilSifirla();
+    }
 });

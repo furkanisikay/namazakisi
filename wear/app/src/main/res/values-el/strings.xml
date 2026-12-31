@@ -65,7 +65,7 @@
     <string name="kildim_onayi">Επιβεβαίωση «Προσευχήθηκα»</string>
     <string name="vazgecin">Άκυρο</string>
     <string name="vazgec">Άκυρο</string>
-    <string name="kerahat_vaktindesiniz">Είναι αποδοκιμαστέα ώρα.</string>
+    <string name="gurub_namaza_dur">Προσευχηθείτε πριν δύσει ο ήλιος</string>
     <string name="kilindi_dua">Τελέστηκε. %1$s</string>
     <!-- Namaz modu (ui/CamiSatirlari) -->
     <string name="namaz_modu_acik_aciklama">Λειτουργία προσευχής ενεργή, λήγει %1$s. Πατήστε για απενεργοποίηση</string>
@@ -155,4 +155,5 @@
     <string name="cami_erisim">%1$s: %2$s. %3$s</string>
     <string name="telefonda_acildi">Άνοιξε στο τηλέφωνο</string>
     <string name="telefona_ulasilamadi">Το τηλέφωνό σας δεν είναι προσβάσιμο</string>
+    <string name="pil_vakte_yetmeyebilir">Η μπαταρία του ρολογιού εξαντλείται. Πάρτε το τηλέφωνο μαζί σας.</string>
 </resources>

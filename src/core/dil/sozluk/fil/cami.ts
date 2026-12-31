@@ -248,6 +248,7 @@ export const cami: Sozluk['cami'] = {
     modKapali: 'Dapat naka-on ang Mode ng dasal para mapatahimik ang telepono sa masjid.',
     acin: 'I-on',
     camidesiniz: 'Nasa masjid kayo · {ad}',
+    camidesinizKisa: 'Nasa masjid kayo',
     camideDegilim: 'Wala ako sa masjid',
     camideMisiniz: 'Nasa masjid ba kayo? · {ad}',
     hayirErisim: 'Hindi, wala ako sa masjid',
@@ -344,5 +345,14 @@ export const cami: Sozluk['cami'] = {
     hemenCalistir: 'Piliin ang Run Immediately sa automation. Kapag in-tap ninyo ang notification ng oras ng dasal, lilipat ang inyong iPhone sa Focus na Dasal.',
     kisayollariAcin: 'Buksan ang Shortcuts',
     kisayollarAcilamadi: 'Hindi mabuksan ang Shortcuts. Maaaring nabura ang app; mai-install ninyo ito mula sa App Store.',
+  },
+  /** iPhone camiden çıkış sorusu (Android `camigeofence_kildiniz_mi` ile aynı söz). */
+  kildinizMi: {
+    sabah: 'Naidasal na ba ninyo ang Fajr?',
+    ogle: 'Naidasal na ba ninyo ang Dhuhr?',
+    ikindi: 'Naidasal na ba ninyo ang Asr?',
+    aksam: 'Naidasal na ba ninyo ang Maghrib?',
+    yatsi: 'Naidasal na ba ninyo ang Isha?',
+    cuma: "Naidasal na ba ninyo ang Jumu'ah?",
   },
 };

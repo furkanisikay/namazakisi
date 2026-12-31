@@ -32,6 +32,8 @@ interface NamazState {
   yukleniyor: boolean;
   guncelleniyor: boolean;
   hata: string | null;
+  /** Son gün okuması: hızlı gün gezerken geride kalan okuma ekranı eski güne çekmesin. */
+  sonYuklemeIstegi?: string;
 }
 
 const baslangicDurumu: NamazState = {
@@ -255,11 +257,13 @@ const namazSlice = createSlice({
   extraReducers: (builder) => {
     // Namazlari yukle
     builder
-      .addCase(namazlariYukle.pending, (state) => {
+      .addCase(namazlariYukle.pending, (state, action) => {
+        state.sonYuklemeIstegi = action.meta?.requestId;
         state.yukleniyor = true;
         state.hata = null;
       })
       .addCase(namazlariYukle.fulfilled, (state, action) => {
+        if (state.sonYuklemeIstegi && state.sonYuklemeIstegi !== action.meta?.requestId) return;
         state.yukleniyor = false;
         state.gunlukNamazlar = action.payload;
         state.mevcutTarih = action.payload.tarih;

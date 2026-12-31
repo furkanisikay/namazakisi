@@ -5,7 +5,7 @@
  *  - anons "yalnız saatte": telefon TTS planlamaz (`sesliAnons` üreticide kapanır).
  * Bildirim defteri aynı üreticileri koşar → SAYI değişmez (yalnız zaman kayar).
  */
-import { muhafizVakitleriniHesapla, vakitTeslimAdaylari, anonsAlarmiKurarMi } from '../../muhafiz/muhafizTeslimPlani';
+import { muhafizVakitleriniHesapla, vakitTeslimAdaylari, anonsAlarmiKurarMi, onceBilekOlcuDk } from '../../muhafiz/muhafizTeslimPlani';
 import { muhafizMatrisiniCoz } from '../../muhafiz/motorAdaptoru';
 import type { MuhafizMatrisi } from '../../muhafiz/matrisTipleri';
 import { nafilePlaniOlustur } from '../../nafile/nafilePlani';
@@ -94,6 +94,30 @@ describe('muhafız üreticisi — saat iş bölümü', () => {
         for (const [j, a] of ham.entries()) if (j !== i) expect(kayik[j].uyari).toEqual(a.uyari);
     });
 
+    it('yedek özgün anını ve o anın ölçüsünü taşır (telefon saate o anda sorar); kaymayan tetik taşımaz', () => {
+        const ham = vakitTeslimAdaylari(matris(), imsak, an);
+        const kayik = vakitTeslimAdaylari(matris(), imsak, an, SAATTE);
+        for (const [i, a] of ham.entries()) {
+            expect(kayik[i].erken).toEqual(
+                a.uyari.alarm === true ? { zaman: a.zaman, olcuDk: a.uyari.olcuDk } : undefined
+            );
+        }
+        expect(ham.some((a) => a.erken)).toBe(false);
+    });
+
+    it('önce bilek: yalnız seçiliyken, üç dakika sonraki ölçü; gerçek alarmda ve son on dakikada beklenmez', () => {
+        const adaylar = vakitTeslimAdaylari(matris(), ogle, an);
+        const onceBilek: SaatAyarlari = { ...VARSAYILAN_SAAT_AYARLARI, onceBilek: true };
+        expect(adaylar.every((a) => onceBilekOlcuDk(a, VARSAYILAN_SAAT_AYARLARI) === null)).toBe(true);
+        const bekleyen = adaylar.filter((a) => onceBilekOlcuDk(a, onceBilek) !== null);
+        expect(bekleyen.length).toBeGreaterThan(0);
+        for (const a of adaylar) {
+            const kalanMs = ogle.cikis.getTime() - a.zaman.getTime();
+            const beklenir = !a.uyari.alarm && kalanMs > 10 * DK;
+            expect(onceBilekOlcuDk(a, onceBilek)).toBe(beklenir ? a.uyari.olcuDk - SAAT_YEDEK_GECIKMESI_DK : null);
+        }
+    });
+
     it('anons yalnız saatte: telefon TTS kurmaz; otomatik/telefon seçiminde kurar', () => {
         const kurulan = (saat?: SaatAyarlari) => vakitTeslimAdaylari(matris(), ogle, an, saat).filter(anonsAlarmiKurarMi).length;
         expect(kurulan()).toBeGreaterThan(0);
@@ -147,6 +171,7 @@ describe('nafile üreticisi — teheccüd uyandırması yedeği', () => {
                 yedekOlcuDk(p.yon, p.uyari.olcuDk, p.zaman.getTime(), kayik[i].zaman.getTime(), p.son.getTime())
             );
             expect(kayik[i].uyari.olcuDk).not.toBe(p.uyari.olcuDk);
+            expect(kayik[i].erken).toEqual({ zaman: p.zaman, baslik: p.baslik, govde: p.govde });
         }
     });
 });

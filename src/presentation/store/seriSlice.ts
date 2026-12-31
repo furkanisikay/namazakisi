@@ -4,6 +4,7 @@
  */
 
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
+import { ayarKaydedici } from './ayarKaydedici';
 import {
   SeriDurumu,
   SeriAyarlari,
@@ -168,16 +169,20 @@ export const seriVerileriniYukle = createAsyncThunk(
   }
 );
 
+const ayarSirasi = ayarKaydedici<SeriAyarlari>('seri/ayarlar');
+
 /**
  * Seri ayarlarini gunceller
  */
 export const seriAyarlariniGuncelle = createAsyncThunk(
   'seri/seriAyarlariniGuncelle',
-  async ({ ayarlar }: { ayarlar: Partial<SeriAyarlari> }, { getState }) => {
-    const state = getState() as { seri: SeriState };
-    const yeniAyarlar = { ...state.seri.ayarlar, ...ayarlar };
-
-    await LocalSeriServisi.localSeriAyarlariniKaydet(yeniAyarlar);
+  async ({ ayarlar }: { ayarlar: Partial<SeriAyarlari> }, { getState, dispatch }) => {
+    const guncelAyarlar = () => (getState() as { seri: SeriState }).seri.ayarlar;
+    const yeniAyarlar = await ayarSirasi.kaydet(dispatch, async () => {
+      const yeni = { ...guncelAyarlar(), ...ayarlar };
+      await LocalSeriServisi.localSeriAyarlariniKaydet(yeni);
+      return yeni;
+    });
 
     // Gun sonu hatirlatmasini planla veya iptal et (issue #272 devami).
     //
@@ -190,7 +195,8 @@ export const seriAyarlariniGuncelle = createAsyncThunk(
     // (`uygulamaImsakSaglayici`).
     await gunSonuHatirlatmalariniGuncelle(uygulamaImsakSaglayici, yeniAyarlar);
 
-    return yeniAyarlar;
+    // Planlama surerken baska bir ayar degismis olabilir.
+    return guncelAyarlar();
   }
 );
 
@@ -533,6 +539,9 @@ const seriSlice = createSlice({
 
     // Seri ayarlarini guncelle
     builder
+      .addCase(ayarSirasi.kaydedildi, (state, action) => {
+        state.ayarlar = action.payload;
+      })
       .addCase(seriAyarlariniGuncelle.fulfilled, (state, action) => {
         state.ayarlar = action.payload;
       });

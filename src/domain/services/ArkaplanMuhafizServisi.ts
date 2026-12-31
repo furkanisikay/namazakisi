@@ -26,6 +26,7 @@ import {
     muhafizVakitleriniHesapla,
     yarininImsagiPlanlanirMi,
     butceArtigiMi,
+    onceBilekOlcuDk,
     planlanacakMuhafizVakitleri,
     vakitTeslimAdaylari,
 } from '../../core/muhafiz/muhafizTeslimPlani';
@@ -41,6 +42,7 @@ import {
 } from '../../core/muhafiz/planParmakIzi';
 import { eskiErtelemeKimligiMi, muhafizPlanKimligiMi } from '../../core/muhafiz/planKimligi';
 import { muhafizPlaniDegistiBildir } from './muhafizPlaniGozlemcisi';
+import { siraliCalistirici } from '../../core/utils/siraliCalistirici';
 import { bildirimleriTopluIptalEt } from './planliBildirimOkuyucu';
 import { bildirimKategorileriniKaydet } from './bildirimKategorileri';
 import { LocalSaatAyarlariServisi } from '../../data/local/LocalSaatAyarlariServisi';
@@ -99,6 +101,9 @@ export class ArkaplanMuhafizServisi {
     private kibleKapanisiMs: number | null = null;
     /** Bu turun yoklama anları (`yoklama.ts`). */
     private yoklamalar: Record<string, Yoklama> = {};
+    /** Turlar sıraya girer: her tur önceki kurulumu siler, ortak tur alanlarını yazar. */
+    private readonly sirala = siraliCalistirici();
+    private bekleyenTur = 0;
 
     private constructor() { }
 
@@ -120,6 +125,22 @@ export class ArkaplanMuhafizServisi {
      *   kılınmışlık ve konum yolları her zaman tam kurar (ve kaydı tazeler).
      */
     public async yapilandirVePlanla(
+        ayarlar: ArkaplanMuhafizAyarlari,
+        secenekler: { degismediyseAtla?: boolean } = {}
+    ): Promise<void> {
+        await this.siradakiTur(() => this.turuCalistir(ayarlar, secenekler));
+    }
+
+    private async siradakiTur(tur: () => Promise<void>): Promise<void> {
+        this.bekleyenTur++;
+        try {
+            await this.sirala(tur);
+        } finally {
+            this.bekleyenTur--;
+        }
+    }
+
+    private async turuCalistir(
         ayarlar: ArkaplanMuhafizAyarlari,
         secenekler: { degismediyseAtla?: boolean } = {}
     ): Promise<void> {
@@ -150,7 +171,10 @@ export class ArkaplanMuhafizServisi {
      * acilis zinciri zaten planlayacak.
      */
     public async yenidenPlanla(): Promise<void> {
-        if (this.ayarlar) await this.yapilandirVePlanla(this.ayarlar);
+        // Ayar SIRASI GELİNCE okunur: önündeki tur muhafızı kapattıysa geri açılmasın.
+        await this.siradakiTur(async () => {
+            if (this.ayarlar) await this.turuCalistir(this.ayarlar);
+        });
     }
 
     private async planla(ayarlar: ArkaplanMuhafizAyarlari, degismediyseAtla: boolean): Promise<void> {
@@ -429,6 +453,7 @@ export class ArkaplanMuhafizServisi {
             // iOS: kesinti seviyesi + paket sesi). Id paylasilan yardimcidan gelir
             // (`muhafizBildirimIdOlustur`) — on plan ayni anonsu ayni id ile
             // yeniden planlar; format sapmasi cift konusma uretir.
+            const gecOlcuDk = onceBilekOlcuDk(aday, this.saatAyarlari);
             const sonuc = await muhafizTeslimcisiniAl().uyariPlanla({
                 id: aday.id,
                 baslik,
@@ -442,6 +467,12 @@ export class ArkaplanMuhafizServisi {
                 cikis: vakit.cikis,
                 ...(aday.sessiz ? { sessiz: true as const } : {}),
                 giris: vakit.giris,
+                ...(aday.erken
+                    ? { erken: { zaman: aday.erken.zaman, baslik: basligiOlustur(vakit.vakit, seviye, aday.erken.olcuDk, yon), mesaj } }
+                    : {}),
+                ...(gecOlcuDk !== null
+                    ? { gec: { olcuDk: gecOlcuDk, baslik: basligiOlustur(vakit.vakit, seviye, gecOlcuDk, yon) } }
+                    : {}),
                 ...(butceArtigiMi(vakit, muhafizTeslimcisiniAl().ad) ? { butceArtigi: true as const } : {}),
             });
             if (this.turKaydi) {
@@ -502,6 +533,15 @@ export class ArkaplanMuhafizServisi {
         // Tarih yoksa hem bugun hem de dun icin iptal et (gece yarisi gecisleri icin)
         const tarihler = tarih ? [tarih, gunEkle(tarih, -1)] : [bugunuAl(), dunuAl()];
 
+        // ÖNCE kayıt: bundan sonra başlayan tur bu vakti hiç kurmaz. Verilen namaz günü, yoksa tahmin.
+        await this.kilinanVaktiKaydetTarihli(vakit, tarih ?? this.vakitIcinDogruTarihiAl(vakit, new Date()));
+
+        await this.vaktinPlaniniSil(vakit, tarihler);
+        // Kaydı eski hâliyle okumuş bir tur sürüyorsa sildiğimizi yeniden kurar → ardından bir kez daha.
+        if (this.bekleyenTur > 0) await this.sirala(() => this.vaktinPlaniniSil(vakit, tarihler));
+    }
+
+    private async vaktinPlaniniSil(vakit: VakitAdi, tarihler: string[]): Promise<void> {
         // Gerçek alarmlar (issue #74) expo listesinde yoktur (alarm o tetiğin bildiriminin
         // YERİNE geçer) → önekle native kayıttan iptal edilir.
         for (const tarih of tarihler) {
@@ -522,10 +562,6 @@ export class ArkaplanMuhafizServisi {
         // icin native tarafta no-op). Iptaller PARALEL (D-15); hata digerlerini durdurmaz.
         for (const id of silinecekler) muhafizTeslimcisiniAl().yanKanaliIptalEt(id);
         await bildirimleriTopluIptalEt(silinecekler, 'ArkaplanMuhafiz');
-
-        // Iptal edilen vakti dogru tarihe kaydet: verilen namaz gunu, yoksa tahmin.
-        const kayitTarihi = tarih ?? this.vakitIcinDogruTarihiAl(vakit, new Date());
-        await this.kilinanVaktiKaydetTarihli(vakit, kayitTarihi);
     }
 
     /**
@@ -630,9 +666,7 @@ export class ArkaplanMuhafizServisi {
             Logger.info('ArkaplanMuhafiz', `Vakit kilindisi geri alindi: ${vakit} (${tarih})`);
 
             // Eger ayarlar varsa bildirimleri yeniden planla
-            if (this.ayarlar) {
-                await this.yapilandirVePlanla(this.ayarlar);
-            }
+            await this.yenidenPlanla();
         } catch (error) {
             Logger.error('ArkaplanMuhafiz', 'Vakit kilindisi geri alinamadi:', error);
         }

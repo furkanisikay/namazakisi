@@ -12,6 +12,11 @@
   <string name="widget_klasik_genis_aciklama">Jiytol haako klasik: saa’i heddiiɗo e saa’iiji juulɗe hannde</string>
   <string name="widget_ayet_adi">Aaya ñalawma</string>
   <string name="widget_ayet_aciklama">Aaya e firo mum, hesɗitinee ñalawma kala e subaka</string>
+  <string name="widget_bilgi_adi">Aɗa anndunoo ɗum?</string>
+  <string name="widget_bilgi_aciklama">Yiy jaabawol</string>
+  <string name="widget_bilgi_ornek">“Allahu akbar” ko ɗum woni maanaa mum?</string>
+  <string name="widget_ikisi_adi">Aaya · Anndal</string>
+  <string name="widget_ikisi_aciklama">Aaya ñalawma · Aɗa anndunoo ɗum?</string>
   <string name="widget_ayar_zemin_palet">Nooro jaaɓngal (ndaygu)</string>
   <string name="widget_ayar_ayet_icerik">E ɓetol ngol, hollee</string>
   <string name="widget_ayar_ayet_icerik_meal">Firo</string>
@@ -90,4 +95,6 @@
   <string name="asistan_vakit_okunamadi">Keɓe saa’iiji juulɗe njanngaaka.</string>
   <string name="asistan_isaretleme_yapilamadi">Juulde ndee maandinaaka.</string>
   <string name="asistan_aciklama">Hiɗon mbaawi naamnaade saa’iiji juulɗe, maandinde juulde jooni ndee ko juulaama e udditde yaynirde qibla.</string>
+  <string name="saatiniz_doldu">Montoro mon kadi sarsii haa heewi</string>
+  <string name="saat_sarjda_telefon_calar">Montoro mon sowtotaako so hino sarsee; talifon mon sowtoto e nokku mum.</string>
 </resources>

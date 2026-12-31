@@ -157,7 +157,7 @@ struct RekatEkrani: View {
         }
         .padding(.horizontal, 6)
         .navigationTitle(r.plan?.metin("say") ?? "")
-        .containerBackground(SaatGorunum.yesil.opacity(0.22).gradient, for: .tabView)
+        .containerBackground(SaatGorunum.yesil.opacity(0.22).gradient, for: .navigation)
         .onAppear { r.planiOku(); r.objectWillChange.send() }
     }
 }

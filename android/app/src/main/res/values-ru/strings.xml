@@ -13,6 +13,11 @@
   <string name="widget_klasik_genis_aciklama">Классический зелёный вид: отсчёт и время намазов на сегодня</string>
   <string name="widget_ayet_adi">Аят дня</string>
   <string name="widget_ayet_aciklama">Аят и перевод его смыслов, обновляется каждый день в имсак</string>
+  <string name="widget_bilgi_adi">А вы знали?</string>
+  <string name="widget_bilgi_aciklama">Посмотреть ответ</string>
+  <string name="widget_bilgi_ornek">Что значит «Аллаху акбар»?</string>
+  <string name="widget_ikisi_adi">Аят · Факт</string>
+  <string name="widget_ikisi_aciklama">Аят дня · А вы знали?</string>
   <string name="widget_ayar_zemin_palet">Цвет приложения (светлый тон)</string>
   <string name="widget_ayar_ayet_icerik">В квадратном размере показывать</string>
   <string name="widget_ayar_ayet_icerik_meal">Перевод смыслов</string>
@@ -91,4 +96,6 @@
   <string name="asistan_vakit_okunamadi">Не удалось прочитать данные о времени намазов.</string>
   <string name="asistan_isaretleme_yapilamadi">Не удалось отметить намаз.</string>
   <string name="asistan_aciklama">Можно узнать время намазов, отметить текущий намаз как совершённый и открыть экран киблы.</string>
+  <string name="saatiniz_doldu">Часы тоже заряжены</string>
+  <string name="saat_sarjda_telefon_calar">Во время зарядки часы не звонят; тогда звонит телефон.</string>
 </resources>

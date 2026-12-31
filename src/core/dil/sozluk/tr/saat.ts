@@ -7,6 +7,7 @@ export const saat = {
     saatAciklama:
       'Yalnız bileğiniz titrer, yanınızda uyuyan uyanmaz. Saatte kapatmazsanız telefonunuz {dk} dakika sonra yedek olarak çalar. Saatinizde Namaz Akışı yoksa ya da güncel değilse telefonunuz her sabah {dk} dakika geç çalar.',
     saatAciklamaIos: "Yalnız bileğiniz titrer, yanınızda uyuyan uyanmaz. Saatte kapatmazsanız iPhone'unuz {dk} dakika sonra yedek olarak çalar.",
+    yedekAciklama: 'Saatte kapatmazsanız telefonunuz {dk} dakika sonra yedek olarak çalar.',
     ikisiBaslik: 'İkisinde birden',
     ikisiAciklama: 'Saat ve telefon aynı anda çalar; saatte kapatmanız telefonu da susturur.',
     ikisiAciklamaIos: "Saat ve iPhone aynı anda çalar; saatte kapatmanız iPhone'u da susturur.",

@@ -12,6 +12,11 @@
   <string name="widget_klasik_genis_aciklama">Klasikong berdeng itsura: countdown at mga oras ng dasal ngayon</string>
   <string name="widget_ayet_adi">Talata ng araw</string>
   <string name="widget_ayet_aciklama">Isang talata at ang salin nito, binabago araw-araw sa Fajr</string>
+  <string name="widget_bilgi_adi">Alam ba ninyo ito?</string>
+  <string name="widget_bilgi_aciklama">Tingnan ang sagot</string>
+  <string name="widget_bilgi_ornek">Ano ang kahulugan ng “Allahu akbar”?</string>
+  <string name="widget_ikisi_adi">Talata · Kaalaman</string>
+  <string name="widget_ikisi_aciklama">Talata ng araw · Alam ba ninyo ito?</string>
   <string name="widget_ayar_zemin_palet">Kulay ng app (maliwanag na tono)</string>
   <string name="widget_ayar_ayet_icerik">Sa parisukat na laki, ipakita ang</string>
   <string name="widget_ayar_ayet_icerik_meal">Salin</string>
@@ -90,4 +95,6 @@
   <string name="asistan_vakit_okunamadi">Hindi mabasa ang datos ng oras ng dasal.</string>
   <string name="asistan_isaretleme_yapilamadi">Hindi mamarkahan ang dasal.</string>
   <string name="asistan_aciklama">Maaari kayong magtanong ng mga oras ng dasal, markahang naidasal na ang kasalukuyang dasal at buksan ang screen ng Qiblah.</string>
+  <string name="saatiniz_doldu">Puno na rin ang inyong relo</string>
+  <string name="saat_sarjda_telefon_calar">Hindi tumutunog ang relo habang nagcha-charge; ang telepono ang tutunog.</string>
 </resources>

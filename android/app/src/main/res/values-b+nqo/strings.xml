@@ -12,6 +12,11 @@
   <string name="widget_klasik_genis_aciklama">ߓߌ߲ߞߍߣߍ ߗߏߜߏ ߞߐ߬ߙߐ: ߥߊ߯ߕߌ߫ ߖߊ߬ߕߋ߬ߓߐ ߊߣߌ ߓߌ߬ ߛߊߟߌ ߥߊ߯ߕߌ߫ ߟߎ߬</string>
   <string name="widget_ayet_adi">ߓߌ߬ ߊߦߊ</string>
   <string name="widget_ayet_aciklama">ߊߦߊ ߣߌ߫ ߊ߬ ߓߊߦߍߟߍߡߊ߲ߠߌ߸ ߊ߬ ߓߍ߫ ߞߎߘߊ ߟߏ߲ ߏ߬ ߟߏ߲ ߖߍߡߎߙߍ߲ ߣߊ߬</string>
+  <string name="widget_bilgi_adi">ߌ ߕߘߍ߬ ߣߌ߲߬ ߟߐ߲߫ ߓߊ߬؟</string>
+  <string name="widget_bilgi_aciklama">ߖߋ߬ߓߌ ߦߋ߫</string>
+  <string name="widget_bilgi_ornek">«Allahu akbar» ߞߘߐ ߦߋ߫ ߡߎ߲߬ ߘߌ߫؟</string>
+  <string name="widget_ikisi_adi">ߊߦߊ · ߟߐ߲ߠߌ߲</string>
+  <string name="widget_ikisi_aciklama">ߓߌ߬ ߊߦߊ · ߌ ߕߘߍ߬ ߣߌ߲߬ ߟߐ߲߫ ߓߊ߬؟</string>
   <string name="widget_ayar_zemin_palet">ߔߏߙߏߜߊߙߊߡߎ ߢߍߜߍ߲ (ߦߋߟߋ߲)</string>
   <string name="widget_ayar_ayet_icerik">ߓߏ߲߬ߧߊ߬ ߣߊߣߌߞߍߣߍ߲ ߣߊ߬߸ ߡߌ߲߬ ߦߌ߬ߘߊ߬</string>
   <string name="widget_ayar_ayet_icerik_meal">ߓߊߦߍߟߍߡߊ߲ߠߌ</string>
@@ -90,4 +95,6 @@
   <string name="asistan_vakit_okunamadi">ߛߊߟߌ ߥߊ߯ߕߌ߫ ߞߎ߲߬ߠߊ߬ߝߏߣߌ߲ ߡߊ߬ ߛߋ߫ ߞߊ߬ ߞߊߟߊ߲.</string>
   <string name="asistan_isaretleme_yapilamadi">ߛߊߟߌ ߡߊ߬ ߛߋ߫ ߞߊ߬ ߛߓߍ߫.</string>
   <string name="asistan_aciklama">ߊߟߎ߫ ߓߍ߫ ߛߋ߫ ߞߊ߬ ߛߊߟߌ ߥߊ߯ߕߌ߫ ߟߎ߬ ߢߌ߬ߣߌ߲߬ߞߊ߬߸ ߞߊ߬ ߛߊߟߌ ߛߌߛߍ߲߬ ߕߊ ߛߓߍ߫ ߞߏ߫ ߊ߬ ߞߍߣߍ߲ ߊߣߌ ߞߊ߬ ߞߌߓߌߟߊ ߢߍ߫ ߘߊߦߟߍ߬.</string>
+  <string name="saatiniz_doldu">ߊߟߎ߫ ߟߊ߫ ߡߐ߲ߕߎߙߎ ߝߣߊ߫ ߓߘߊ߫ ߝߊ߫</string>
+  <string name="saat_sarjda_telefon_calar">ߊߟߎ߫ ߟߊ߫ ߡߐ߲ߕߎߙߎ ߕߍ߫ ߡߊ߲߬ߞߊ߲ ߓߐ߫ ߣߌ߫ ߊ߬ ߓߍ߫ ߛߊߙߐ ߟߊ߫; ߊߟߎ߫ ߟߊ߫ ߕߋߟߋߝߐߣߌ ߓߍ߫ ߡߊ߲߬ߞߊ߲ ߓߐ߫ ߊ߬ ߣߐ߬ ߣߊ߬.</string>
 </resources>

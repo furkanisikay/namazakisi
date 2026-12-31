@@ -12,6 +12,11 @@
   <string name="widget_klasik_genis_aciklama">Pamje klasike e gjelbër: numërimi mbrapsht dhe kohët e sotme</string>
   <string name="widget_ayet_adi">Ajeti i ditës</string>
   <string name="widget_ayet_aciklama">Një ajet me përkthimin e tij, i ri çdo ditë në sabah</string>
+  <string name="widget_bilgi_adi">A e dinit këtë?</string>
+  <string name="widget_bilgi_aciklama">Shihni përgjigjen</string>
+  <string name="widget_bilgi_ornek">Çfarë do të thotë „Allahu akbar“?</string>
+  <string name="widget_ikisi_adi">Ajet · Dije</string>
+  <string name="widget_ikisi_aciklama">Ajeti i ditës · A e dinit këtë?</string>
   <string name="widget_ayar_zemin_palet">Ngjyra e aplikacionit (ton i çelët)</string>
   <string name="widget_ayar_ayet_icerik">Në madhësinë katrore, shfaqni</string>
   <string name="widget_ayar_ayet_icerik_meal">Përkthimin</string>
@@ -90,4 +95,6 @@
   <string name="asistan_vakit_okunamadi">Të dhënat e kohëve nuk u lexuan.</string>
   <string name="asistan_isaretleme_yapilamadi">Namazi nuk u shënua.</string>
   <string name="asistan_aciklama">Mund të pyesni për kohët e namazit, ta shënoni vaktin aktual si të falur dhe të hapni ekranin e kibles.</string>
+  <string name="saatiniz_doldu">Edhe ora juaj u karikua</string>
+  <string name="saat_sarjda_telefon_calar">Ora nuk bie kur karikohet; atëherë bie telefoni.</string>
 </resources>

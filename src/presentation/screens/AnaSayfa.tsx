@@ -23,6 +23,7 @@ import { kisaBildirimGoster } from '../components/common/KisaBildirim';
 import { okunurMetinRengi } from '../../core/sade/sadeGorunum';
 import { KOYU_METIN_ADAYI } from '../../core/anaEkran/kildimDugmesiRenkleri';
 import { GununKartlari } from '../components/home/GununKartlari';
+import { BilgiSatiri } from '../components/home/BilgiSatiri';
 import { gununKartlari, teravihGecesiMi } from '../../core/ozelGun/gununKartlari';
 import { ozelGunAktifMi } from '../../core/seri/ozelGunKapisi';
 import { VakitAkisi } from '../components/home/VakitAkisi';
@@ -205,6 +206,13 @@ export const AnaSayfa: React.FC = () => {
       screen: 'HesapYontemiAyarlari',
     });
   }, [navigation]);
+  const bilgiyiAc = useCallback(() => {
+    (navigation as unknown as { navigate?: (ad: string, p?: object) => void } | undefined)?.navigate?.('Ayarlar', {
+      screen: 'GununAyeti',
+      params: { anaEkrandan: true, icerik: 'bilgi', cevap: true },
+      initial: false,
+    });
+  }, [navigation]);
   const rehberiAc = useCallback((namaz?: 'tesbihat' | 'bayram' | 'teravih') => {
     // `initial: false`: Ayarlar yığını köksüz kalmaz; `anaEkrandan`: geri dönüş yine bu ekrana gelir.
     (navigation as unknown as { navigate?: (ad: string, p?: object) => void } | undefined)?.navigate?.('Ayarlar', {
@@ -271,17 +279,21 @@ export const AnaSayfa: React.FC = () => {
     'yatsi': NamazAdi.Yatsi
   }), []);
 
+  // Başlangıç sayfasının günü. Çizim anındaki `bugunuAl()` OLMAZ: yatsı sürerken takvim
+  // günü döner, indeks sabit kalır ve sayfa yarına kayardı. Aktif gün değişince yenilenir.
+  const tabanGunRef = useRef(bugunuAl());
+
   // Tarih dönüşümleri
   const sayfaIndeksiniTariheCevir = useCallback((sayfaIndeksi: number): string => {
     const gunFarki = sayfaIndeksi - BASLANGIC_SAYFA_INDEKSI;
-    return gunEkle(bugunuAl(), gunFarki);
+    return gunEkle(tabanGunRef.current, gunFarki);
   }, []);
 
   const tarihiSayfaIndeksineCevir = useCallback((tarih: string): number => {
     // YEREL-gün aritmetiği (ISOTarihiDateNesnesiNeCevir) ile hesapla — sayfaIndeksiniTariheCevir
     // (gunEkle) ile TUTARLI olmalı. Önceden `new Date(isoString)` UTC gece yarısı üretip
     // negatif timezone'larda ±1 gün kayma riski taşıyordu (#13 kırılganlık kaynağı).
-    const bugun = ISOTarihiDateNesnesiNeCevir(bugunuAl());
+    const bugun = ISOTarihiDateNesnesiNeCevir(tabanGunRef.current);
     const hedefTarih = ISOTarihiDateNesnesiNeCevir(tarih);
     const gunFarki = Math.round((hedefTarih.getTime() - bugun.getTime()) / (1000 * 60 * 60 * 24));
     return BASLANGIC_SAYFA_INDEKSI + gunFarki;
@@ -303,6 +315,7 @@ export const AnaSayfa: React.FC = () => {
     const prayerTimes = new PrayerTimes(coordinates, date, hesapParametreleriOlustur(hesapAyari, { tarih: date, enlem: coordinates.latitude }));
 
     const zamanFormatla = (d: Date) => {
+      if (Number.isNaN(d.getTime())) return ''; // kutup dairesinin ötesinde vakit hesaplanamayabilir
       return `${d.getHours().toString().padStart(2, '0')}:${d.getMinutes().toString().padStart(2, '0')}`;
     };
 
@@ -315,8 +328,11 @@ export const AnaSayfa: React.FC = () => {
       [NamazAdi.Yatsi]: zamanFormatla(prayerTimes.isha),
     };
 
+    // Gün değişirken kayıt bir an önceki güne aittir: işaretleri bu güne taşınmaz.
+    const buGunun = gunlukNamazlar.tarih === mevcutTarih;
     return gunlukNamazlar.namazlar.map(namaz => ({
       ...namaz,
+      ...(buGunun ? null : { tamamlandi: false, cemaatle: undefined, gec: undefined }),
       saat: vakitSaatleri[namaz.namazAdi] || ''
     }));
   }, [gunlukNamazlar, konumAyarlari.koordinatlar, mevcutTarih, hesapAyari]);
@@ -468,6 +484,7 @@ export const AnaSayfa: React.FC = () => {
     // programatikGecisRef set edilerek onPageSelected'ın "gelecek gün" toast'ı bastırılır
     // (pager initialPage=bugün iken aktif gün dün olunca yanlış toast çıkıyordu).
     if (aktifGun !== mevcutTarih) {
+      tabanGunRef.current = bugunuAl();
       const yeniIndeks = tarihiSayfaIndeksineCevir(aktifGun);
       dispatch(tarihiDegistir(aktifGun));
       setMevcutSayfaIndeksi(yeniIndeks);
@@ -530,6 +547,8 @@ export const AnaSayfa: React.FC = () => {
   const aktifGunKaydi = gunlukNamazlar?.tarih === aktifGun ? gunlukNamazlar : null;
   const { kayit: dunKaydi, kapandi: dunKapandi } = dunEksik;
   const sonSenkronDunRef = useRef<typeof dunKaydi>(null);
+  // Süren denetim ikinci çağrıyı düşürür (thunk koşulu): art arda işaretlemeler sıraya girer.
+  const seriSirasiRef = useRef<Promise<unknown>>(Promise.resolve());
   useEffect(() => {
     // Baska bir gune bakarken yalniz dunun kaydi degistiyse kos (gun gezmek reconcile'i tetiklemesin).
     const dunDegisti = sonSenkronDunRef.current !== dunKaydi;
@@ -539,11 +558,12 @@ export const AnaSayfa: React.FC = () => {
       // Migrasyon yoksa ilk senkron da seviye atlamayi kutlar -> arka planda kazanilan seviye yutulmaz.
       const sessiz = seriIlkSenkronRef.current && migreEdildi;
       seriIlkSenkronRef.current = false;
-      (async () => {
+      const denetle = async () => {
         // Aktif gun ekranda degilse kaydi thunk diskten okur.
         await dispatch(seriKontrolet({ bugunNamazlar: aktifGunKaydi ?? undefined }));
-        dispatch(puanlamayiYenidenHesapla({ sessiz }));
-      })();
+        await dispatch(puanlamayiYenidenHesapla({ sessiz }));
+      };
+      seriSirasiRef.current = seriSirasiRef.current.then(denetle, denetle);
     }
     // Ozel gun degisince de kos: araliga alinan gun artik kacmis sayilmaz.
   }, [aktifGunKaydi, gunlukNamazVar, dunKaydi, dunKapandi, aktifGun, dispatch, seriYuklendiMi, migreEdildi, ozelGunAyarlari]);
@@ -705,9 +725,18 @@ export const AnaSayfa: React.FC = () => {
     }
   }, [gunlukNamazlar, tumNamazlarTamamlandiFeedback]);
 
+  const kayitHatasiBildir = () => kisaBildirimGoster(metinler.kaza.ayrinti.hata);
+
   // Namaz İşlemleri — gerçek işaretleme (kerahat onayından geçtikten sonra çağrılır)
   const namazIsaretle = async (namazAdi: NamazAdi, tamamlandi: boolean, cemaatle?: boolean) => {
-    const yazim = dispatch(namazDurumunuDegistir({ tarih: mevcutTarih, namazAdi: namazAdi, tamamlandi, cemaatle }));
+    // Kaydedilemeyen işaret için dua gösterilmez, hatırlatmalar susturulmaz.
+    const yazilan = await dispatch(namazDurumunuDegistir({ tarih: mevcutTarih, namazAdi: namazAdi, tamamlandi, cemaatle }))
+      .unwrap()
+      .catch(() => null);
+    if (!yazilan) {
+      kayitHatasiBildir();
+      return;
+    }
     if (cemaatle) cemaatIpucu.kullanildi();
     if (tamamlandi) {
       // Samimiyet anı: kısa onay dokusu (titreşim ayarına uyar). Vakit kartı/sade görünüm
@@ -720,7 +749,7 @@ export const AnaSayfa: React.FC = () => {
         !!gunlukNamazlar &&
         gunlukNamazlar.namazlar.every((n) => n.tamamlandi || n.namazAdi === namazAdi);
       // Suresi gecmis gun: kayit duzelir ama seri degismez; nedeni soylenir.
-      const gecMi = mevcutTarih < aktifGun && !!(await yazim.unwrap().catch(() => null))?.gec;
+      const gecMi = mevcutTarih < aktifGun && yazilan.gec;
       if (gecMi) {
         gecIsaretBildir(namazAdi);
       } else if (kartVakti !== namazAdi && !gunuTamamlar) {
@@ -754,7 +783,7 @@ export const AnaSayfa: React.FC = () => {
       // On plan muhafizinin bellek-ici haritasi YALNIZ aktif gunu tutar: gecmis bir gunu
       // isaretlemek bugunun uyarisini susturmamali.
       if (mevcutTarih === aktifGun) {
-        try { if (vakitAdi) NamazMuhafiziServisi.getInstance().namazKilindiIsaretle(vakitAdi); setMuhafizDurumu({ mesaj: '', seviye: 0 }); } catch (e) { }
+        try { if (vakitAdi) NamazMuhafiziServisi.getInstance().namazKilindiIsaretle(vakitAdi, mevcutTarih); setMuhafizDurumu({ mesaj: '', seviye: 0 }); } catch (e) { }
       }
 
       // Zamanlanmış/aktif tüm vakit bildirimlerini temizle
@@ -765,7 +794,7 @@ export const AnaSayfa: React.FC = () => {
       // Namaz kilmadim - bildirimleri yeniden aktif et
       if (vakitAdi) {
         if (mevcutTarih === aktifGun) {
-          try { NamazMuhafiziServisi.getInstance().namazKilindiTemizle(vakitAdi); } catch (e) { }
+          try { NamazMuhafiziServisi.getInstance().namazKilindiTemizle(vakitAdi, mevcutTarih); } catch (e) { }
         }
         // Gosterilen gunun kilinmisligi geri alinir (bugununki DEGIL).
         try { await ArkaplanMuhafizServisi.getInstance().vakitKilindisiniGeriAl(vakitAdi, mevcutTarih); } catch (e) { }
@@ -800,6 +829,8 @@ export const AnaSayfa: React.FC = () => {
   const namazToggle = async (namazAdi: NamazAdi, tamamlandi: boolean, cemaatle?: boolean) => {
     // İleriki günün vakti girmemiştir: işaretlenemez (satırlar da dokunulmazdır).
     if (gelecekGuneGecisMi(mevcutTarih, aktifGun)) return;
+    // Gösterilen günün kaydı henüz okunmadıysa dokunuş önceki günün işaretine göre çevrilirdi.
+    if (gunlukNamazlar?.tarih !== mevcutTarih) return;
     if (tamamlandi && mekruhBilgi.mekruhMu && mevcutTarih === aktifGun) {
       kerahatCemaatRef.current = cemaatle;
       setKerahatOnayBekleyen(namazAdi);
@@ -861,11 +892,13 @@ export const AnaSayfa: React.FC = () => {
   // yalnız cemaat işaretini değiştirir (bildirim/muhafız zaten kılındı durumunda).
   const suankiVakitCemaat = () => {
     const namazAdi = vakitBilgisi?.vakit ? servisToNamazAdi[vakitBilgisi.vakit] : undefined;
-    if (!namazAdi || !gunlukNamazlar) return;
+    if (!namazAdi || gunlukNamazlar?.tarih !== mevcutTarih) return;
     const kayit = gunlukNamazlar.namazlar.find((n) => n.namazAdi === namazAdi);
     if (kayit?.tamamlandi) {
       const yeni = !kayit.cemaatle;
-      dispatch(namazDurumunuDegistir({ tarih: mevcutTarih, namazAdi, tamamlandi: true, cemaatle: yeni }));
+      dispatch(namazDurumunuDegistir({ tarih: mevcutTarih, namazAdi, tamamlandi: true, cemaatle: yeni }))
+        .unwrap()
+        .catch(kayitHatasiBildir);
       if (yeni) cemaatIpucu.kullanildi();
     } else {
       namazToggle(namazAdi, true, true);
@@ -876,8 +909,8 @@ export const AnaSayfa: React.FC = () => {
   const handleSuankiCemaat = useCallback(() => suankiVakitCemaatRef.current(), []);
 
   // Toplu islemler gunlukNamazlar'i degistirir -> useEffect (seriKontrolet -> reconcile) otomatik kosar
-  const tumunuTamamla = () => dispatch(tumNamazlariTamamla({ tarih: mevcutTarih }));
-  const tumunuSifirla = () => dispatch(tumNamazlariSifirla({ tarih: mevcutTarih }));
+  const tumunuTamamla = () => dispatch(tumNamazlariTamamla({ tarih: mevcutTarih })).unwrap().catch(kayitHatasiBildir);
+  const tumunuSifirla = () => dispatch(tumNamazlariSifirla({ tarih: mevcutTarih })).unwrap().catch(kayitHatasiBildir);
 
   // Tek durum alanının adayları (öncelik sırasını DurumAlani verir). Kerahat, muhafız ve
   // seferîlik yalnız aktif günde anlamlıdır; toparlanma her günde.
@@ -1057,7 +1090,7 @@ export const AnaSayfa: React.FC = () => {
 
     if (!mevcutSayfaMi || !gunlukNamazlar) return <View key={sayfaIndeksi} className="flex-1" />;
 
-    const tamamlanan = gunlukNamazlar.namazlar.filter(n => n.tamamlandi).length;
+    const tamamlanan = gunlukNamazlar.tarih === sayfaTarihi ? gunlukNamazlar.namazlar.filter(n => n.tamamlandi).length : 0;
     const toplam = gunlukNamazlar.namazlar.length;
     const aktifGunKontrol = sayfaTarihi === aktifGun;
     // Gosterilen gunun tarihi (Date) — cuma etiketi BU gune gore hesaplanir;
@@ -1168,6 +1201,7 @@ export const AnaSayfa: React.FC = () => {
           gecmisGunKarti
         )}
         {aktifGunKontrol ? gununKartiAlt : null}
+        {aktifGunKontrol ? <BilgiSatiri onAc={bilgiyiAc} /> : null}
       </>
     );
 

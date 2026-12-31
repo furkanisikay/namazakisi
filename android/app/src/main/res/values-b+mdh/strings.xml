@@ -13,6 +13,11 @@
   <string name="widget_klasik_genis_aciklama">Klasik a gadung: countdown endu manga waktu nu sambayang saguna a gay</string>
   <string name="widget_ayet_adi">Ayat nu gay</string>
   <string name="widget_ayet_aciklama">Isa a ayat endu su salin nin, bagu uman gay sa Subuh</string>
+  <string name="widget_bilgi_adi">Katawan nengka i?</string>
+  <string name="widget_bilgi_aciklama">Ilay su sawal</string>
+  <string name="widget_bilgi_ornek">Ngin i ma’na nu “Allahu akbar”?</string>
+  <string name="widget_ikisi_adi">Ayat · Katawan</string>
+  <string name="widget_ikisi_aciklama">Ayat nu gay · Katawan nengka i?</string>
   <string name="widget_ayar_zemin_palet">Kulay nu app (malayag)</string>
   <string name="widget_ayar_ayet_icerik">Sa kadakel a kwadradu, ipailay</string>
   <string name="widget_ayar_ayet_icerik_meal">Salin</string>
@@ -91,4 +96,6 @@
   <string name="asistan_vakit_okunamadi">Di nabasa su datos nu waktu nu sambayang.</string>
   <string name="asistan_isaretleme_yapilamadi">Di natandaan su sambayang.</string>
   <string name="asistan_aciklama">Mapangeni nu su manga waktu nu sambayang, matandaan a midsambayang su sambayang saguna endu mabukatan su screen nu Qiblat.</string>
+  <string name="saatiniz_doldu">Napenu den su relo nu</string>
+  <string name="saat_sarjda_telefon_calar">Di pedtunog su relo nu amayka pedcharge; su telepono nu i pedtunog.</string>
 </resources>

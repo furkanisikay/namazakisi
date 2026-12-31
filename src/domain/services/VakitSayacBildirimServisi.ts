@@ -12,6 +12,7 @@ import { zamanTetigiOlustur } from './notifeeTetik';
 import { bugunuAl, dunuAl, gunEkle } from '../../core/utils/TarihYardimcisi';
 import { Platform } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { siraliCalistirici } from '../../core/utils/siraliCalistirici';
 import { Logger } from '../../core/utils/Logger';
 import { DEPOLAMA_ANAHTARLARI, BILDIRIM_SABITLERI } from '../../core/constants/UygulamaSabitleri';
 import { startCountdown, stopCountdown } from '../../../modules/expo-countdown-notification/src';
@@ -73,6 +74,8 @@ export class VakitSayacBildirimServisi {
   private static instance: VakitSayacBildirimServisi;
   private ayarlar: SayacAyarlari | null = null;
   private kanalOlusturuldu: boolean = false;
+  /** Turlar ve iptaller sıraya girer: iptal, süren turun kurduğu sayacı da siler. */
+  private readonly sirala = siraliCalistirici();
 
   private constructor() { }
 
@@ -86,7 +89,19 @@ export class VakitSayacBildirimServisi {
   /**
    * Servisi yapılandır ve bildirimleri planla
    */
-  public async yapilandirVePlanla(ayarlar: SayacAyarlari): Promise<void> {
+  public yapilandirVePlanla(ayarlar: SayacAyarlari): Promise<void> {
+    return this.sirala(() => this.planla(ayarlar));
+  }
+
+  /**
+   * Son ayarlarla yeniden planlar (saatten geri alınan vaktin sayacı dönsün).
+   * shortcut: uygulama kapalıyken ayar bellekte yoktur, sayaç uygulama açılınca kurulur; ayarı diskten okuyan ortak hazırlayıcı yazılırsa kalkar.
+   */
+  public async yenidenPlanla(): Promise<void> {
+    if (this.ayarlar) await this.yapilandirVePlanla(this.ayarlar);
+  }
+
+  private async planla(ayarlar: SayacAyarlari): Promise<void> {
     this.ayarlar = ayarlar;
 
     // Önce tüm sayaç bildirimlerini temizle
@@ -413,6 +428,10 @@ export class VakitSayacBildirimServisi {
     // sayacini kapatmasin. Verilmezse eski davranis (bugun + dun).
     const tarihler = gunTarihi ? [gunTarihi, gunEkle(gunTarihi, -1)] : [bugunuAl(), dunuAl()];
 
+    await this.sirala(() => this.sayaclariSil(vakit, tarihler));
+  }
+
+  private async sayaclariSil(vakit: VakitAdi, tarihler: string[]): Promise<void> {
     for (const tarih of tarihler) {
       const bildirimId = `${BILDIRIM_SABITLERI.ONEKLEME.SAYAC}${tarih}_${vakit}`;
       try {

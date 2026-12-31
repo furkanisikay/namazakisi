@@ -244,6 +244,7 @@ export const cami: Sozluk['cami'] = {
     modKapali: 'Ipò ìrun gbọ́dọ̀ wà ní títàn láti pa fóònù lẹ́nu mọ́ ní mọ́sálásí.',
     acin: 'Tàn án',
     camidesiniz: 'Ẹ wà ní mọ́sálásí · {ad}',
+    camidesinizKisa: 'Ẹ wà ní mọ́sálásí',
     camideDegilim: 'Èmi kò sí ní mọ́sálásí',
     camideMisiniz: 'Ṣé ẹ wà ní mọ́sálásí? · {ad}',
     hayirErisim: 'Bẹ́ẹ̀ kọ́, èmi kò sí ní mọ́sálásí',
@@ -340,5 +341,14 @@ export const cami: Sozluk['cami'] = {
     hemenCalistir: 'Ẹ yan Run Immediately nínú automation náà. Nígbà tí ẹ bá tẹ ìfitónilétí àkókò ìrun, iPhone yín yóò yí padà sí Focus Ìrun.',
     kisayollariAcin: 'Ṣí Shortcuts',
     kisayollarAcilamadi: 'Shortcuts kò lè ṣí. Ó lè jẹ́ pé a ti pa ìṣàfilọ́lẹ̀ náà rẹ́; ẹ lè fi sórí ẹ̀rọ láti App Store.',
+  },
+  /** iPhone camiden çıkış sorusu (Android `camigeofence_kildiniz_mi` ile aynı söz). */
+  kildinizMi: {
+    sabah: 'Ṣé ẹ ti kí Subh?',
+    ogle: 'Ṣé ẹ ti kí Ṭḥuhr?',
+    ikindi: 'Ṣé ẹ ti kí ‘Asr?',
+    aksam: 'Ṣé ẹ ti kí Mọgrib?',
+    yatsi: 'Ṣé ẹ ti kí ‘Iṣā’?',
+    cuma: 'Ṣé ẹ ti kí Jum‘ah?',
   },
 };

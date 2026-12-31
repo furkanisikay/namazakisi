@@ -244,6 +244,7 @@ export const cami: Sozluk['cami'] = {
     modKapali: 'მეჩეთში ტელეფონის დასადუმებლად ლოცვის რეჟიმი ჩართული უნდა იყოს.',
     acin: 'ჩართვა',
     camidesiniz: 'მეჩეთში ხართ · {ad}',
+    camidesinizKisa: 'მეჩეთში ხართ',
     camideDegilim: 'მეჩეთში არ ვარ',
     camideMisiniz: 'მეჩეთში ხართ? · {ad}',
     hayirErisim: 'არა, მეჩეთში არ ვარ',
@@ -340,5 +341,14 @@ export const cami: Sozluk['cami'] = {
     hemenCalistir: 'ავტომატიზაციაში აირჩიეთ Run Immediately. ლოცვის დროის შეტყობინებაზე შეხებისას iPhone ლოცვის Focus-ზე გადადის.',
     kisayollariAcin: 'Shortcuts-ის გახსნა',
     kisayollarAcilamadi: 'Shortcuts ვერ გაიხსნა. შესაძლოა აპი წაშლილია; მისი დაყენება App Store-დან შეგიძლიათ.',
+  },
+  /** iPhone camiden çıkış sorusu (Android `camigeofence_kildiniz_mi` ile aynı söz). */
+  kildinizMi: {
+    sabah: 'შეასრულეთ ფაჯრი?',
+    ogle: 'შეასრულეთ ზუჰრი?',
+    ikindi: 'შეასრულეთ ასრი?',
+    aksam: 'შეასრულეთ მაღრიბი?',
+    yatsi: 'შეასრულეთ იშა?',
+    cuma: 'შეასრულეთ პარასკევის ლოცვა?',
   },
 };

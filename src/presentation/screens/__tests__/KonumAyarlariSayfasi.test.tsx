@@ -1,13 +1,18 @@
 import React from 'react';
 import { Switch, Linking, Platform } from 'react-native';
 import { useRoute } from '@react-navigation/native';
-import { render, fireEvent, waitFor } from '@testing-library/react-native';
+import { act, render, fireEvent, waitFor } from '@testing-library/react-native';
 import { useAppDispatch, useAppSelector } from '../../store/hooks';
 import { useRenkler } from '../../../core/theme';
 import { useFeedback } from '../../../core/feedback';
 import { KonumTakipServisi } from '../../../domain/services/KonumTakipServisi';
+import * as Location from 'expo-location';
 import { konumAyarlariniGuncelle } from '../../store/konumSlice';
+import { metin } from '../../../core/dil/aktifDil';
 import { ingilizceyeGec, turkceKalanlar } from '../../../__tests__/yardimci/ingilizceDenetimi';
+
+const tr = metin();
+const sozluk = tr.konum.ayarlar;
 
 // Mocklar
 // Navigasyon mock'u ZORUNLU: sayfa arama vurgusu için `useVurguKurulumu`
@@ -26,6 +31,15 @@ jest.mock('../../../core/theme', () => ({ useRenkler: jest.fn() }));
 jest.mock('../../../core/feedback', () => ({ useFeedback: jest.fn() }));
 jest.mock('../../store/konumSlice', () => ({
   konumAyarlariniGuncelle: jest.fn((arg) => ({ type: 'konum/guncelle', payload: arg })),
+  konumAyarlariniYukle: jest.fn(() => ({ type: 'konum/yukle' })),
+}));
+jest.mock('../../store/konumYayma', () => ({ konumuYay: () => ({ type: 'test/yay' }) }));
+jest.mock('expo-location', () => ({
+  getForegroundPermissionsAsync: jest.fn(async () => ({ status: 'granted' })),
+  requestForegroundPermissionsAsync: jest.fn(async () => ({ status: 'granted' })),
+  getCurrentPositionAsync: jest.fn(),
+  reverseGeocodeAsync: jest.fn(async () => []),
+  Accuracy: { Balanced: 3 },
 }));
 jest.mock('../../../domain/services/KonumTakipServisi', () => ({
   KonumTakipServisi: { getInstance: jest.fn() },
@@ -339,6 +353,69 @@ describe('KonumAyarlariSayfasi — manuel ilçe seçimi', () => {
 
     const yuk = (konumAyarlariniGuncelle as unknown as jest.Mock).mock.calls[0][0];
     expect(yuk.koordinatlar).toEqual({ lat: 39.9334, lng: 32.8597 });
+  });
+});
+
+describe('KonumAyarlariSayfasi — GPS turu ve yayma', () => {
+  const dispatchMock = jest.fn();
+  const tipler = () => dispatchMock.mock.calls.map(([a]) => a.type);
+  const ANKARA = { id: 6, ad: 'Ankara', plakaKodu: '06', lat: 39.9334, lng: 32.8597 };
+  const ac = async () => {
+    const { KonumAyarlariSayfasi } = require('../KonumAyarlariSayfasi');
+    const e = render(<KonumAyarlariSayfasi />);
+    await waitFor(() => expect(mockSecici.onKonumSec).toBeDefined());
+    return e;
+  };
+
+  beforeEach(() => {
+    jest.clearAllMocks();
+    jest.mocked(useRenkler).mockReturnValue(mockRenkler as never);
+    jest.mocked(useFeedback).mockReturnValue({ butonTiklandiFeedback: jest.fn().mockResolvedValue(undefined) } as never);
+    (useAppDispatch as unknown as jest.Mock).mockReturnValue(dispatchMock);
+    (KonumTakipServisi.getInstance as jest.Mock).mockReturnValue({ aktifMi: jest.fn().mockResolvedValue(false), durdur: jest.fn() });
+    (useAppSelector as unknown as jest.Mock).mockImplementation((sec: (d: { konum: unknown }) => unknown) =>
+      sec({ konum: { ...konumState, konumModu: 'manuel' } })
+    );
+    (Location.requestForegroundPermissionsAsync as jest.Mock).mockResolvedValue({ status: 'granted' });
+  });
+
+  it('seçilen şehir kaydın ardından bütün tüketicilere yayılır', async () => {
+    await ac();
+    await act(async () => mockSecici.onKonumSec!(ANKARA));
+    expect(tipler()).toEqual(['konum/guncelle', 'test/yay']);
+  });
+
+  it('GPS beklerken elle seçilen şehri geç gelen GPS sonucu ezmez', async () => {
+    let coz: (v: unknown) => void = () => undefined;
+    (Location.getCurrentPositionAsync as jest.Mock).mockReturnValue(new Promise((r) => (coz = r)));
+    const e = await ac();
+    fireEvent.press(e.getByLabelText(sozluk.otoSec));
+    await waitFor(() => expect(Location.getCurrentPositionAsync).toHaveBeenCalled());
+    await act(async () => mockSecici.onKonumSec!(ANKARA));
+    await act(async () => coz({ coords: { latitude: 52.5, longitude: 13.4 } }));
+    const modlar = jest.mocked(konumAyarlariniGuncelle).mock.calls.map(([a]) => a.konumModu);
+    expect(modlar).toEqual(['manuel']);
+    expect(mockGuncelleKonumManuel).toHaveBeenCalledTimes(1);
+  });
+
+  it('adres sorgusuna yuvarlanmış, kayda tam koordinat gider', async () => {
+    (Location.getCurrentPositionAsync as jest.Mock).mockResolvedValue({ coords: { latitude: 52.51987, longitude: 13.40453 } });
+    const e = await ac();
+    fireEvent.press(e.getByLabelText(sozluk.otoSec));
+    await waitFor(() => expect(konumAyarlariniGuncelle).toHaveBeenCalled());
+    expect(Location.reverseGeocodeAsync).toHaveBeenCalledWith({ latitude: 52.52, longitude: 13.4 });
+    expect(jest.mocked(konumAyarlariniGuncelle).mock.calls[0][0].koordinatlar).toEqual({ lat: 52.51987, lng: 13.40453 });
+  });
+
+  it.each([
+    ['izin yok', () => (Location.requestForegroundPermissionsAsync as jest.Mock).mockResolvedValue({ status: 'denied' }), tr.konum.yenile.izinYok],
+    ['ölçüm yok', () => (Location.getCurrentPositionAsync as jest.Mock).mockRejectedValue(new Error('kapalı')), tr.kurulum.konum.bulunamadi],
+  ])('konum alınamazsa nedeni söylenir (%s)', async (_ad, hazirla, mesaj) => {
+    hazirla();
+    const e = await ac();
+    fireEvent.press(e.getByLabelText(sozluk.otoSec));
+    expect(await e.findByText(mesaj)).toBeTruthy();
+    expect(konumAyarlariniGuncelle).not.toHaveBeenCalled();
   });
 });
 

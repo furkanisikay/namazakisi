@@ -9,6 +9,7 @@ export const saat: Sozluk['saat'] = {
       'Wo nsa nko ara na ɛwosow, enti obi a ɔda wo nkyɛn no nnyane. Sɛ wonnum no wɔ wɔɔkye no so a, wo fon bɛbɔ sima {dk} akyi sɛ ɔboafoɔ. Sɛ Namaz Akışı nni wo wɔɔkye so anaa ɛnyɛ foforo a, wo fon bɛbɔ sima {dk} akyi anɔpa biara.',
     saatAciklamaIos:
       'Wo nsa nko ara na ɛwosow, enti obi a ɔda wo nkyɛn no nnyane. Sɛ wonnum no wɔ wɔɔkye no so a, wo iPhone bɛbɔ sima {dk} akyi sɛ ɔboafoɔ.',
+    yedekAciklama: 'Sɛ wonnum no wɔ wɔɔkye no so a, wo fon bɛbɔ sima {dk} akyi sɛ ɔboafoɔ.',
     ikisiBaslik: 'Mmienu no nyinaa so',
     ikisiAciklama: 'Wɔɔkye ne fon bɔ bom; sɛ wodum no wɔ wɔɔkye no so a, fon no nso yɛ komm.',
     ikisiAciklamaIos: 'Wɔɔkye ne iPhone bɔ bom; sɛ wodum no wɔ wɔɔkye no so a, iPhone no nso yɛ komm.',

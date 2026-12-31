@@ -12,6 +12,11 @@
   <string name="widget_klasik_genis_aciklama">Класичний зелений вигляд: відлік і сьогоднішній час молитов</string>
   <string name="widget_ayet_adi">Аят дня</string>
   <string name="widget_ayet_aciklama">Аят і його переклад, щодня оновлюються у час Фаджр</string>
+  <string name="widget_bilgi_adi">А ви знали?</string>
+  <string name="widget_bilgi_aciklama">Переглянути відповідь</string>
+  <string name="widget_bilgi_ornek">Що означає «Аллаху акбар»?</string>
+  <string name="widget_ikisi_adi">Аят · Факт</string>
+  <string name="widget_ikisi_aciklama">Аят дня · А ви знали?</string>
   <string name="widget_ayar_zemin_palet">Колір застосунку (світлий тон)</string>
   <string name="widget_ayar_ayet_icerik">У квадратному розмірі показувати</string>
   <string name="widget_ayar_ayet_icerik_meal">Переклад</string>
@@ -90,4 +95,6 @@
   <string name="asistan_vakit_okunamadi">Не вдалося прочитати дані про час молитов.</string>
   <string name="asistan_isaretleme_yapilamadi">Не вдалося позначити молитву.</string>
   <string name="asistan_aciklama">Можна запитати час молитов, позначити поточну молитву як здійснену і відкрити екран Кибли.</string>
+  <string name="saatiniz_doldu">Годинник теж заряджено</string>
+  <string name="saat_sarjda_telefon_calar">Під час заряджання годинник не дзвонить; замість нього дзвонить телефон.</string>
 </resources>

@@ -22,6 +22,11 @@ export type AnonsYeri = 'otomatik' | 'telefon' | 'saat';
 export interface SaatAyarlari {
     uyandirmaYeri: UyandirmaYeri;
     anonsYeri: AnonsYeri;
+    /**
+     * Öteki hatırlatmalarda önce yalnız bilek titresin, telefon üç dakika sonra çalsın (Android).
+     * Kapalı gelir; yalnız açıkken yazılır.
+     */
+    onceBilek?: true;
 }
 
 export const VARSAYILAN_SAAT_AYARLARI: SaatAyarlari = { uyandirmaYeri: 'telefon', anonsYeri: 'otomatik' };
@@ -110,6 +115,7 @@ export function saatAyarlariniNormalize(ham: unknown): SaatAyarlari {
         anonsYeri: ANONS_YERLERI.includes(o.anonsYeri as AnonsYeri)
             ? (o.anonsYeri as AnonsYeri)
             : VARSAYILAN_SAAT_AYARLARI.anonsYeri,
+        ...(o.onceBilek === true ? { onceBilek: true as const } : {}),
     };
 }
 

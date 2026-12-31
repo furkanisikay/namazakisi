@@ -12,6 +12,11 @@
   <string name="widget_klasik_genis_aciklama">מראה ירוק קלאסי: ספירה לאחור וזמני התפילה של היום</string>
   <string name="widget_ayet_adi">פסוק היום</string>
   <string name="widget_ayet_aciklama">פסוק ותרגומו, מתחדש בכל יום בפג\'ר</string>
+  <string name="widget_bilgi_adi">הידעתם?</string>
+  <string name="widget_bilgi_aciklama">הצגת התשובה</string>
+  <string name="widget_bilgi_ornek">מה פירוש „Allahu akbar”?</string>
+  <string name="widget_ikisi_adi">פסוק · ידע</string>
+  <string name="widget_ikisi_aciklama">פסוק היום · הידעתם?</string>
   <string name="widget_ayar_zemin_palet">צבע האפליקציה (גוון בהיר)</string>
   <string name="widget_ayar_ayet_icerik">בגודל ריבועי, הצגה של</string>
   <string name="widget_ayar_ayet_icerik_meal">תרגום</string>
@@ -90,4 +95,6 @@
   <string name="asistan_vakit_okunamadi">לא ניתן היה לקרוא את נתוני זמני התפילה.</string>
   <string name="asistan_isaretleme_yapilamadi">לא ניתן היה לסמן את התפילה.</string>
   <string name="asistan_aciklama">אפשר לשאול על זמני התפילה, לסמן את התפילה הנוכחית כבוצעה ולפתוח את מסך הקיבלה.</string>
+  <string name="saatiniz_doldu">גם השעון שלכם טעון</string>
+  <string name="saat_sarjda_telefon_calar">השעון לא מצלצל בזמן טעינה; במקרה כזה הטלפון מצלצל.</string>
 </resources>

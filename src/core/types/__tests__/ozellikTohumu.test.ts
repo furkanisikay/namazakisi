@@ -170,6 +170,12 @@ describe('ozellik turu tohumu', () => {
         expect(esitlemeTercihleriniNormalizeEt(tercih)).toEqual(tercih);
     });
 
+    it('cami varyanti: iPhone cami bildirimi anahtarlari uygulamanin kiyle ayni, hariç yer okunur', async () => {
+        const depo = ozellikTohumVerisi({ varyant: 'cami' });
+        expect(JSON.parse(depo[DEPOLAMA_ANAHTARLARI.IOS_CAMI_BILDIRIMI])).toEqual({ aktif: true });
+        expect(JSON.parse(depo[DEPOLAMA_ANAHTARLARI.IOS_CAMI_YERLERI])).toEqual({ 'osm:n1': { durum: 'haric', ad: 'Sitenin mescidi' } });
+    });
+
     it('tema tercihi acikca yazilir', () => {
         expect(JSON.parse(ozellikTohumVerisi({ tema: 'koyu' }).tema_tercihleri).mod).toBe('koyu');
         expect(JSON.parse(ozellikTohumVerisi().tema_tercihleri).mod).toBe('acik');

@@ -218,7 +218,8 @@
           android:resource="@xml/widget_klasik_genis_bilgisi" />
     </receiver>
 
-    <!-- Günün ayeti widget'ı (#380): AYRI sağlayıcı ve AYRI çizici/alarm (GununAyetiGuncelleyici);
+    <!-- Günün ayeti widget'ı (#380): tek başına bilgi ve ikisi bir arada kardeşleriyle
+         AYRI sağlayıcı ve AYRI çizici/alarm (GununAyetiGuncelleyici);
          namaz widget'larının sağlayıcı listesine girmez. -->
     <receiver
         android:name=".widget.GununAyetiWidget"
@@ -230,6 +231,28 @@
       <meta-data
           android:name="android.appwidget.provider"
           android:resource="@xml/gunun_ayeti_widget_info" />
+    </receiver>
+    <receiver
+        android:name=".widget.GununBilgisiWidget"
+        android:label="@string/widget_bilgi_adi"
+        android:exported="true">
+      <intent-filter>
+        <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+      </intent-filter>
+      <meta-data
+          android:name="android.appwidget.provider"
+          android:resource="@xml/gunun_bilgisi_widget_info" />
+    </receiver>
+    <receiver
+        android:name=".widget.AyetVeBilgiWidget"
+        android:label="@string/widget_ikisi_adi"
+        android:exported="true">
+      <intent-filter>
+        <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+      </intent-filter>
+      <meta-data
+          android:name="android.appwidget.provider"
+          android:resource="@xml/ayet_ve_bilgi_widget_info" />
     </receiver>
     <!-- Günün ayeti sınır alarmı (planın bir sonraki imsakı) ve NamazWidgetAlarmAlici'nin
          ilettiği sistem olayları; duvar kâğıdı burada goAsync ile yazılır. Yalnız açık niyet. -->
@@ -366,6 +389,7 @@
       <intent-filter>
         <action android:name="com.google.android.gms.wearable.DATA_CHANGED"/>
         <data android:scheme="wear" android:host="*" android:pathPrefix="/namazakisi/kildim"/>
+        <data android:scheme="wear" android:host="*" android:pathPrefix="/namazakisi/uyandirma/cevap"/>
       </intent-filter>
       <!-- Saat W3: saattan RPC komutları (Namaz modu, Camideyim cevabı, uyandırma kapandı).
            Yollar SaatKomutKurallari ile AYNI; filtrede olmayan yol servisi uyandırmaz. -->
@@ -374,6 +398,7 @@
         <data android:scheme="wear" android:host="*" android:pathPrefix="/namazakisi/namazmodu"/>
         <data android:scheme="wear" android:host="*" android:pathPrefix="/namazakisi/cami/cevap"/>
         <data android:scheme="wear" android:host="*" android:pathPrefix="/namazakisi/uyandirma/kapandi"/>
+        <data android:scheme="wear" android:host="*" android:pathPrefix="/namazakisi/uyandirma/saatsarjda"/>
       </intent-filter>
       <!-- Saat rekât saymaya başladı / bitirdi (RekatEsi). -->
       <intent-filter>
@@ -395,6 +420,8 @@
         <action android:name="android.intent.action.MY_PACKAGE_REPLACED"/>
       </intent-filter>
     </receiver>
+    <!-- "Önce bilek": telefonun sessiz hatırlatması üç dakika sonra çalar (AyriDusme.kt). -->
+    <receiver android:name=".wear.OnceBilekAlicisi" android:exported="false"/>
     <!-- Tam ekran alarm: kilit ekranının üstünde, ayrı görev (son uygulamalarda görünmez). -->
     <activity
         android:name=".alarm.MuhafizAlarmActivity"

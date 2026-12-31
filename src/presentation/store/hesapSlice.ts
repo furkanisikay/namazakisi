@@ -12,6 +12,8 @@ export interface HesapState {
     ayar: HesapAyari;
     yuklendi: boolean;
     yukleniyor: boolean;
+    /** Son kayıt isteği: yayması geç biten eski istek yeni değişikliği geri almasın. */
+    sonIstek?: string;
 }
 
 const initialState: HesapState = { ayar: { ...VARSAYILAN_HESAP_AYARI }, yuklendi: false, yukleniyor: false };
@@ -30,27 +32,52 @@ export const hesapAyariniYukle = createAsyncThunk<HesapAyari, { zorla?: boolean 
     }
 );
 
+let surenYayma: Promise<void> | null = null;
+let yenidenYay = false;
+
+/** Tek uçuş: yayma sürerken gelen değişiklikler, bitince TEK bir turla yayılır. */
+function hesabiYay(getState: () => unknown): Promise<void> {
+    if (surenYayma) {
+        yenidenYay = true;
+        return surenYayma;
+    }
+    surenYayma = (async () => {
+        // Konum yokken gövde eşzamanlı bitmesin: atama sıfırlamadan sonra gelir, kilit kalıcı olurdu.
+        await null;
+        do {
+            yenidenYay = false;
+            const k = (getState() as DurumKaynagi).konum?.koordinatlar;
+            if (!k || (k.lat === 0 && k.lng === 0)) continue;
+            try {
+                // Tembel require: servis native modüller içerir (ekran testleri, AGENTS.md).
+                const { konumDegistiUygula } = require('../../domain/services/KonumDegisikligiServisi') as typeof import('../../domain/services/KonumDegisikligiServisi');
+                await konumDegistiUygula(k);
+            } catch (e) {
+                Logger.warn('hesapSlice', 'Hesap ayarı yayılamadı', e);
+            }
+        } while (yenidenYay);
+        surenYayma = null;
+    })();
+    return surenYayma;
+}
+
 /**
  * Kaydeder; vakitler değiştiyse konum değişimiyle AYNI yoldan yayar (bildirim planları,
  * sayaçlar, widget, saat, TV hepsi yeni vakitleri alsın).
  */
 export const hesapAyariniKaydet = createAsyncThunk<HesapAyari, HesapAyari>(
     'hesap/kaydet',
-    async (ayar, { getState }) => {
-        const degisti = await HesapAyariServisi.kaydet(ayar);
-        const kayitli = await HesapAyariServisi.yukle();
-        if (degisti) {
-            const k = (getState() as DurumKaynagi).konum?.koordinatlar;
-            if (k && !(k.lat === 0 && k.lng === 0)) {
-                try {
-                    // Tembel require: servis native modüller içerir (ekran testleri, AGENTS.md).
-                    const { konumDegistiUygula } = require('../../domain/services/KonumDegisikligiServisi') as typeof import('../../domain/services/KonumDegisikligiServisi');
-                    await konumDegistiUygula(k);
-                } catch (e) {
-                    Logger.warn('hesapSlice', 'Hesap ayarı yayılamadı', e);
-                }
-            }
+    async (ayar, { getState, dispatch }) => {
+        let degisti: boolean;
+        try {
+            degisti = await HesapAyariServisi.kaydet(ayar);
+        } catch (e) {
+            // Ekran iyimser değeri gösteriyor: diskteki gerçeğe dön.
+            await dispatch(hesapAyariniYukle({ zorla: true }));
+            throw e;
         }
+        const kayitli = await HesapAyariServisi.yukle();
+        if (degisti) await hesabiYay(getState);
         return kayitli;
     }
 );
@@ -73,7 +100,13 @@ const hesapSlice = createSlice({
                 state.yuklendi = true;
                 state.yukleniyor = false;
             })
+            // İyimser: yayma saniyeler sürer; art arda dokunuş güncel ayarın üstüne kurulsun.
+            .addCase(hesapAyariniKaydet.pending, (state, action) => {
+                state.ayar = action.meta.arg;
+                state.sonIstek = action.meta.requestId;
+            })
             .addCase(hesapAyariniKaydet.fulfilled, (state, action) => {
+                if (state.sonIstek !== action.meta.requestId) return;
                 state.ayar = action.payload;
                 state.yuklendi = true;
             });

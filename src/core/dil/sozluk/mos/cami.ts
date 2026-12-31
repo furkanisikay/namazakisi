@@ -243,6 +243,7 @@ export const cami: Sozluk['cami'] = {
     modKapali: 'Pʋʋsg mood segd n pak tɩ b pag telefõnã koɛɛg miisrẽ.',
     acin: 'Pak-y',
     camidesiniz: 'Y bee miisrẽ · {ad}',
+    camidesinizKisa: 'Y bee miisrẽ',
     camideDegilim: 'M pa be miisrẽ ye',
     camideMisiniz: 'Y bee miisrẽ? · {ad}',
     hayirErisim: 'Ayo, m pa be miisrẽ ye',
@@ -339,5 +340,14 @@ export const cami: Sozluk['cami'] = {
     hemenCalistir: 'Tũus-y Run Immediately automation wã pʋgẽ. Y sã n dig pʋʋsg wakat kibare, y iPhone wã kẽnda Pʋʋsg Focus pʋgẽ.',
     kisayollariAcin: 'Pak-y Shortcuts',
     kisayollarAcilamadi: 'Shortcuts pa tõog n pak ye. B tõe n yik aplikaasõ wã; y tõe n ning-a App Store pʋgẽ.',
+  },
+  /** iPhone camiden çıkış sorusu (Android `camigeofence_kildiniz_mi` ile aynı söz). */
+  kildinizMi: {
+    sabah: 'Y pʋʋsa Fagir?',
+    ogle: 'Y pʋʋsa Zafar?',
+    ikindi: 'Y pʋʋsa Laansar?',
+    aksam: 'Y pʋʋsa Magrib?',
+    yatsi: 'Y pʋʋsa Sãanfo?',
+    cuma: 'Y pʋʋsa Arzũma?',
   },
 };

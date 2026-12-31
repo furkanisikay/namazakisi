@@ -218,7 +218,7 @@ async function duzenlenebilirSurum(sv) {
 }
 
 async function surumHazirla(a) {
-    const not = surumNotu(a.surum);
+    const dilNotu = yerelNotlari(surumNotu(a.surum), a.surum); // magazaya dokunmadan once denetlenir
     const sv = await surumler();
     const onceki = sv.find((s) => !DUZENLENEBILIR.includes(s.attributes.appStoreState));
     let hedef = await duzenlenebilirSurum(sv);
@@ -249,7 +249,6 @@ async function surumHazirla(a) {
 
     // "Yenilikler": Turkce surum-notlari.md'den, digerleri kayit dosyasindan (diller islemi).
     const locs = await yerellestirmeler(hedef.id);
-    const dilNotu = yerelNotlari(not);
     for (const l of locs) {
         const not = dilNotu[l.attributes.locale];
         if (!not) throw new Error(l.attributes.locale + ' yerellestirmesi icin not metni yok (surum-notlari.md ya da app-store-kayitlari).');
@@ -447,7 +446,7 @@ async function incelemeyeGonder(a) {
 // Dil kayitlari, birincil dil, ulke erisimi
 // ---------------------------------------------------------------------------
 const { ASC_DILLERI, KAYNAK_YEREL, BIRINCIL_YEREL } = require('./app-store-dilleri');
-const { kayitOku, kayitDenetle } = require('./app-store-kayit-denetle');
+const { kayitOku, kayitDenetle, notSurumunuDenetle } = require('./app-store-kayit-denetle');
 
 /** magaza-metinleri.md > #### App Store — <alan> kod blogu. */
 function kaynakAlan(baslik) {
@@ -459,7 +458,8 @@ function kaynakAlan(baslik) {
 }
 
 /** Yerel -> kayit (Turkce kaynak dahil). whatsNew Turkcede surum notundan gelir. */
-function butunKayitlar(turkceNot) {
+function butunKayitlar(turkceNot, surum) {
+    notSurumunuDenetle(surum);
     const kayitlar = {
         [KAYNAK_YEREL]: {
             name: kaynakAlan('ad'),
@@ -483,9 +483,9 @@ function butunKayitlar(turkceNot) {
     return kayitlar;
 }
 
-function yerelNotlari(turkceNot) {
+function yerelNotlari(turkceNot, surum) {
     const sonuc = {};
-    for (const [y, k] of Object.entries(butunKayitlar(turkceNot))) sonuc[y] = k.whatsNew;
+    for (const [y, k] of Object.entries(butunKayitlar(turkceNot, surum))) sonuc[y] = k.whatsNew;
     return sonuc;
 }
 
@@ -504,7 +504,7 @@ async function duzenlenebilirAppInfo() {
 }
 
 async function diller(a) {
-    const kayitlar = butunKayitlar(surumNotu(a.surum));
+    const kayitlar = butunKayitlar(surumNotu(a.surum), a.surum);
     const hedef = await duzenlenebilirSurum(await surumler());
     if (!hedef || hedef.attributes.versionString !== a.surum) throw new Error('Duzenlenebilir ' + a.surum + ' surumu yok; once surum-hazirla.');
     const info = await duzenlenebilirAppInfo();

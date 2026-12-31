@@ -73,6 +73,7 @@ jest.mock('../../../store/seriSlice', () => ({
         { fulfilled: { match: (x: { type?: string }) => x?.type === 'seri/ozelBaslat/fulfilled' } }
     ),
     ozelGunModuDurumunuGuncelle: jest.fn((a) => ({ type: 'seri/ozelMod', payload: a })),
+    seriAyarlariniGuncelle: (a: unknown) => ({ type: 'seri/ayar', payload: a }),
 }));
 
 const mockDispatch = jest.fn();
@@ -84,7 +85,7 @@ jest.mock('../../../store/hooks', () => ({
 
 import { VakitGirinceBolumu } from '../VakitGirinceBolumu';
 import { OzelGunBolumu } from '../OzelGunBolumu';
-import { gunSonuSinirVakitleri } from '../GunSonuBolumu';
+import { gunSonuSaatAraligi, gunSonuSinirVakitleri, GunSonuBolumu } from '../GunSonuBolumu';
 import { NamazVaktiHesaplayiciServisi } from '../../../../domain/services/NamazVaktiHesaplayiciServisi';
 
 beforeEach(() => {
@@ -399,6 +400,30 @@ describe('OzelGunBolumu', () => {
 });
 
 describe('GunSonuBolumu — saat sınırları', () => {
+    it.each([
+        ['ertesiGun', 4, 'Aynı gün', 'ayniGun', 18],
+        ['ayniGun', 23, 'Ertesi gün', 'ertesiGun', 6],
+    ])('gün %s → saat da yeni günün aralığına taşınır', (secili, saat, etiket, yeni, beklenen) => {
+        NamazVaktiHesaplayiciServisi.getInstance().yapilandir({ latitude: 0, longitude: 0 });
+        mockState = {
+            seri: {
+                ayarlar: {
+                    gunSonuBildirimAktif: true, gunSonuBildirimModu: 'sabit',
+                    bildirimGunSecimi: secili, bildirimSaati: saat, bildirimDakikasi: 0,
+                },
+            },
+        };
+        const e = render(<GunSonuBolumu />);
+        fireEvent.press(e.getByText(etiket));
+        expect(mockDispatch).toHaveBeenCalledWith(
+            expect.objectContaining({ payload: { ayarlar: { bildirimGunSecimi: yeni, bildirimSaati: beklenen } } })
+        );
+    });
+
+    it('yatsı gece yarısından sonra giriyorsa aynı günde yalnız 23 kalır', () => {
+        expect(gunSonuSaatAraligi('ayniGun', { yatsi: new Date(2026, 5, 22, 1, 8), imsak: null })).toEqual({ min: 23, max: 23 });
+    });
+
     it('vakitler NamazVaktiHesaplayiciServisi\'nden gelir', () => {
         NamazVaktiHesaplayiciServisi.getInstance().yapilandir({ latitude: 41.01, longitude: 28.97 });
         const simdi = new Date(2026, 5, 15, 12, 0);

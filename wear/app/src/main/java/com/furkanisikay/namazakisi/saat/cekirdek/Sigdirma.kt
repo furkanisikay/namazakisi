@@ -19,7 +19,7 @@ object Sigdirma {
 
     /**
      * Önce TEK satır [enFazla]'dan [tekSatirTabani]'na [adim] adımla; sığmazsa 2..[enCokSatir]
-     * satırda [enFazla]'dan [enAz]'a. [sigar] (boy, satır) o yerleşimin taşmadan sığıp
+     * satırda aynı tabana, o da yetmezse [enAz]'a. [sigar] (boy, satır) o yerleşimin taşmadan sığıp
      * sığmadığını söyler (ölçüm tarafı; sözcük ortasından kırılmayı da "sığmaz" saymalı).
      * Hiçbiri sığmazsa en küçük boy + en çok satır, `sigdi = false` (kalan taşma üç noktayla
      * kesilir).
@@ -40,8 +40,9 @@ object Sigdirma {
         for (b in boylar(enFazla, tekTaban, adim)) {
             if (sigar(b, 1)) return Karar(b, 1)
         }
-        for (satir in 2..enCokSatir) {
-            for (b in boylar(enFazla, enAz, adim)) {
+        // Önce okunur boyda satır eklenir, ancak hiçbirinde sığmazsa [enAz]'a kadar küçülünür.
+        for (taban in listOf(tekTaban, enAz).distinct()) for (satir in 2..enCokSatir) {
+            for (b in boylar(enFazla, taban, adim)) {
                 if (sigar(b, satir)) return Karar(b, satir)
             }
         }

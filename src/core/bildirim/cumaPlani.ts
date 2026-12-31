@@ -15,7 +15,9 @@
  * üretir; diğerleri `_<kalanDk>` ekiyle ayrışır (bir dakikada tek tetik → tekil).
  */
 import { Coordinates } from 'adhan';
+import { bicim, metin } from '../dil/aktifDil';
 import { aktifPrayerTimes } from '../vakit/aktifHesap';
+import { metin as sozlukMetni } from '../dil/aktifDil';
 import type { SeviyeAyari } from '../muhafiz/matrisTipleri';
 import { vakitUyariPlaniOlustur, type UyariPlani } from '../muhafiz/motorAdaptoru';
 import { tarihiISOFormatinaCevir } from '../utils/TarihYardimcisi';
@@ -43,6 +45,8 @@ export interface CumaPlanAyarlari {
 export interface CumaPlanSecenekleri {
     /** Android alarm payı (bildirim + anons alarmı, kronolojik). Verilmezse kesilmez. */
     alarmButcesi?: number;
+    /** O cumanın hutbe konusu; varsa cumanın İLK tetiği gövdeye onunla başlar. */
+    konuBul?: (iso: string) => string | null;
 }
 
 export interface CumaPlanKaydi {
@@ -58,6 +62,8 @@ export interface CumaPlanKaydi {
     ogle: Date;
     baslik: string;
     govde: string;
+    /** Hutbesi telefonda: bildirime dokununca hutbe açılır. */
+    hutbe?: true;
     /** Motorun uyarısı — kanallar, gerçek alarm anı; `anonsMetni` ÇÖZÜLMÜŞ cuma cümlesidir. */
     uyari: UyariPlani;
 }
@@ -90,9 +96,10 @@ export function cumaPlaniOlustur(
         // Motor çıktısı kalanDk'ya göre AZALAN = kronolojik; ilk = cumanın ilk tetiği.
         for (const [sira, uyari] of adimPlani.entries()) {
             const zaman = hatirlatmaZamaniHesapla(ogle, uyari.kalanDk);
-            if (zaman.getTime() <= simdi.getTime()) continue;
+            if (!(zaman.getTime() > simdi.getTime())) continue; // NaN (kutup dairesi) da elenir
             const ilkMi = sira === 0;
-            const metin = cumaBildirimMetni(uyari.kalanDk, ilkMi, cuma);
+            const { baslik, govde } = cumaBildirimMetni(uyari.kalanDk, ilkMi, cuma);
+            const konu = secenekler.konuBul?.(iso);
             plan.push({
                 id: ilkMi ? cumaKimlikOneki(iso) : `${cumaKimlikOneki(iso)}_${uyari.kalanDk}`,
                 zaman,
@@ -100,12 +107,14 @@ export function cumaPlaniOlustur(
                 ilkMi,
                 tarih: iso,
                 ogle,
-                ...metin,
+                baslik,
+                govde: konu && ilkMi ? `${bicim(metin().hutbe.bildirim.konu, { konu })}\n${govde}` : govde,
+                ...(konu && { hutbe: true }),
                 // Kullanıcının sesli okuma metni (yer tutucuları cumaya göre çözülür); boşsa
                 // bugünkü otomatik cuma cümlesi (eski kayıtlar birebir).
                 uyari: {
                     ...uyari,
-                    anonsMetni: adimAnonsMetni(uyari.anonsMetni, { vakit: 'Cuma', sureDk: uyari.kalanDk }, () =>
+                    anonsMetni: adimAnonsMetni(uyari.anonsMetni, { vakit: sozlukMetni().vakit.cuma, sureDk: uyari.kalanDk }, () =>
                         cumaAnonsMetni(uyari.kalanDk)
                     ),
                 },

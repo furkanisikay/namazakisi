@@ -12,6 +12,11 @@
   <string name="widget_klasik_genis_aciklama">ক্লাছিক সেউজীয়া ৰূপ: কাউণ্টডাউন আৰু আজিৰ নামাজৰ সময়</string>
   <string name="widget_ayet_adi">আজিৰ আয়াত</string>
   <string name="widget_ayet_aciklama">এটা আয়াত আৰু ইয়াৰ অৰ্থানুবাদ, প্ৰতিদিনে ফজৰত নতুন</string>
+  <string name="widget_bilgi_adi">আপুনি জানিছিলনে?</string>
+  <string name="widget_bilgi_aciklama">উত্তৰ চাওক</string>
+  <string name="widget_bilgi_ornek">“Allahu akbar”-ৰ অৰ্থ কি?</string>
+  <string name="widget_ikisi_adi">আয়াত · তথ্য</string>
+  <string name="widget_ikisi_aciklama">আজিৰ আয়াত · আপুনি জানিছিলনে?</string>
   <string name="widget_ayar_zemin_palet">এপৰ ৰং (পাতল)</string>
   <string name="widget_ayar_ayet_icerik">বৰ্গ আকাৰত দেখুৱাওক</string>
   <string name="widget_ayar_ayet_icerik_meal">অৰ্থানুবাদ</string>
@@ -90,4 +95,6 @@
   <string name="asistan_vakit_okunamadi">নামাজৰ সময়ৰ তথ্য পঢ়িব পৰা নগ’ল।</string>
   <string name="asistan_isaretleme_yapilamadi">নামাজ চিহ্নিত কৰিব পৰা নগ’ল।</string>
   <string name="asistan_aciklama">আপুনি নামাজৰ সময় সুধিব, বৰ্তমানৰ নামাজ পঢ়া হ’ল বুলি চিহ্নিত কৰিব আৰু কিবলাৰ স্ক্ৰীন খুলিব পাৰে।</string>
+  <string name="saatiniz_doldu">আপোনাৰ ঘড়ীও চাৰ্জ হ’ল</string>
+  <string name="saat_sarjda_telefon_calar">চাৰ্জ হৈ থাকোঁতে আপোনাৰ ঘড়ী নাবাজে; তাৰ সলনি ফ’ন বাজে।</string>
 </resources>

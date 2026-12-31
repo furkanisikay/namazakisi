@@ -157,14 +157,14 @@ object VakitHesabi {
 
     /**
      * Aktif günün BEŞ NAMAZ satırı (güneş namaz değildir, listede yok). `bekleyen` = saatte işaretlenip telefonda henüz
-     * onaylanmamış "<tarih>_<vakit>" kimlikleri (iyimser gösterim).
+     * onaylanmamış "<tarih>_<vakit>" kimlikleri ve geri alınanların [geriKimligi]'leri (iyimser gösterim).
      */
     fun satirlar(yuk: Yuk, simdi: Long, bugun: String, bekleyen: Set<String>): List<Satir> {
         val tarih = aktifGun(yuk, simdi, bugun)
         val gun = yuk.gunler.firstOrNull { it.tarih == tarih } ?: return emptyList()
         return VAKITLER.filter { namazMi(it) }.map { v ->
             val ms = gun.vakitler.getValue(v)
-            val kilindiTelefonda = v in gun.kilinan
+            val kilindiTelefonda = v in gun.kilinan && geriKimligi(tarih, v) !in bekleyen
             val bekliyor = !kilindiTelefonda && "${tarih}_$v" in bekleyen
             Satir(
                 tarih = tarih,
@@ -179,13 +179,18 @@ object VakitHesabi {
         }
     }
 
-    /** Telefon onaylayınca ya da gün geçince bekleyen kimlikleri ayıkla. */
+    /**
+     * Telefon onaylayınca ya da gün yükten çıkınca bekleyen kimlikleri ayıkla. Günün yükteki
+     * SIRASINA bakılmaz: telefon birkaç gün susunca bugün 2., 3. sıraya kayar ve yeni işaret
+     * silinirdi.
+     */
     fun bekleyeniAyikla(yuk: Yuk, bekleyen: Set<String>): Set<String> =
         bekleyen.filter { id ->
-            val tarih = id.substringBefore('_')
-            val vakit = id.substringAfter('_')
+            val geri = geriMi(id)
+            val (tarih, vakit) = coz(id)
             val gun = yuk.gunler.firstOrNull { it.tarih == tarih }
-            gun != null && vakit !in gun.kilinan && yuk.gunler.indexOf(gun) <= 1
+            // Kıldım telefonda görününce, geri alma telefondan silinince onaylanmıştır.
+            gun != null && (vakit in gun.kilinan) == geri
         }.toSet()
 
     fun saat(ms: Long, bolge: ZoneId = ZoneId.systemDefault()): String =
@@ -229,4 +234,15 @@ object VakitHesabi {
 
     /** Bekleyen kimlik ("<tarih>_<vakit>") */
     fun kimlik(tarih: String, vakit: String) = "${tarih}_$vakit"
+
+    /** Saatte GERİ ALINAN işaretin bekleyen kimliği; aynı vaktin [kimlik]'iyle birlikte durmaz. */
+    fun geriKimligi(tarih: String, vakit: String) = "$GERI_ONEKI${kimlik(tarih, vakit)}"
+
+    fun geriMi(id: String): Boolean = id.startsWith(GERI_ONEKI)
+
+    /** Bekleyen kimlik → (tarih, vakit); geri alma öneki atılır. */
+    fun coz(id: String): Pair<String, String> =
+        id.removePrefix(GERI_ONEKI).let { it.substringBefore('_') to it.substringAfter('_') }
+
+    private const val GERI_ONEKI = "-"
 }

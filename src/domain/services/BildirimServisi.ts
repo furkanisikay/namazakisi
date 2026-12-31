@@ -3,7 +3,9 @@ import { Platform } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { NamazAdi, BILDIRIM_SABITLERI, DEPOLAMA_ANAHTARLARI } from '../../core/constants/UygulamaSabitleri';
 import * as LocalNamazServisi from '../../data/local/LocalNamazServisi';
+import { kildimIzleriniOku } from '../../data/local/LocalKildimIziServisi';
 import { ArkaplanMuhafizServisi } from './ArkaplanMuhafizServisi';
+import { NamazMuhafiziServisi } from './NamazMuhafiziServisi';
 import type { VakitAdi } from '../../core/types';
 import { VakitSayacBildirimServisi } from './VakitSayacBildirimServisi';
 import { gunEkle } from '../../core/utils/TarihYardimcisi';
@@ -285,7 +287,7 @@ export class BildirimServisi {
     }
 
     // Sahur bildirimindeki "Teheccüdü kıldım": nafile kaydıdır, farz sabaha ve seriye dokunmaz.
-    // "Nasıl kılınır" gezinmedir, `useNasilKilinirIstegi` işler.
+    // "Nasıl kılınır" gezinmedir, `useBildirimGezinmesi` işler.
     if (data?.tip === 'oruc_sahur') {
       if (actionIdentifier !== BILDIRIM_SABITLERI.AKSIYONLAR.KILDIM || typeof data.tarih !== 'string') return;
       try {
@@ -432,6 +434,27 @@ export class BildirimServisi {
    */
   public async kuyruktanKildimIsle(vakit: string, tarih: string, kaynak: string, an?: Date, baslangic?: number): Promise<void> {
     await this.kildimAksiyonunuIsle(vakit, tarih, kaynak, an, baslangic);
+  }
+
+  /**
+   * Saatteki "Geri al": isareti kaldirir, susturulan hatirlatmalari yeniden kurar. Telefonda
+   * `ms`'ten SONRA konmus isarete dokunmaz (saat uzaktayken basilan geri alma gec ulasabilir).
+   * Hata FIRLATIR: cagiran ogeyi kuyrukta tutup yeniden dener.
+   */
+  public async kuyruktanGeriAl(vakit: string, tarih: string, ms?: number): Promise<void> {
+    const namazAdi = vakitAdiToNamazAdi[vakit];
+    if (!namazAdi || !isVakitAdi(vakit)) return;
+    const iz = (await kildimIzleriniOku())[tarih]?.[namazAdi];
+    if (ms && iz && iz.an > ms) return;
+    await LocalNamazServisi.localNamazDurumunuGuncelle(tarih, namazAdi, false);
+    NamazMuhafiziServisi.getInstance().namazKilindiTemizle(vakit, tarih);
+    await ArkaplanMuhafizServisi.getInstance().vakitKilindisiniGeriAl(vakit, tarih);
+    await VakitSayacBildirimServisi.getInstance().yenidenPlanla();
+    try {
+      this.onKildimCallback?.(tarih, namazAdi);
+    } catch (e) {
+      Logger.warn('BildirimServisi', 'Geri alma callback hatasi:', e);
+    }
   }
 
   /**

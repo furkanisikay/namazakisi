@@ -12,6 +12,11 @@
   <string name="widget_klasik_genis_aciklama">Mul\'ata magariisa durii: lakkoofsa duubaafi yeroo salaataa har\'aa</string>
   <string name="widget_ayet_adi">Aayata guyyaa</string>
   <string name="widget_ayet_aciklama">Aayataafi hiikkaa isaa, guyyaa guyyaan Subhiitti haaromfamu</string>
+  <string name="widget_bilgi_adi">Kana beektuu?</string>
+  <string name="widget_bilgi_aciklama">Deebii ilaali</string>
+  <string name="widget_bilgi_ornek">“Allahu akbar” jechuun maal jechuudha?</string>
+  <string name="widget_ikisi_adi">Aayata · Beekumsa</string>
+  <string name="widget_ikisi_aciklama">Aayata guyyaa · Kana beektuu?</string>
   <string name="widget_ayar_zemin_palet">Halluu appichaa (ifaa)</string>
   <string name="widget_ayar_ayet_icerik">Hanga iskuweerii irratti agarsiisi</string>
   <string name="widget_ayar_ayet_icerik_meal">Hiikkaa</string>
@@ -90,4 +95,6 @@
   <string name="asistan_vakit_okunamadi">Odeeffannoo yeroo salaataa dubbisuu hin dandeenye.</string>
   <string name="asistan_isaretleme_yapilamadi">Salaata mallatteessuu hin dandeenye.</string>
   <string name="asistan_aciklama">Yeroo salaataa gaafachuu, salaata ammaa akka salaatameetti mallatteessuufi fuula qiblaa banuu dandeessu.</string>
+  <string name="saatiniz_doldu">Sa\'aatiin keessanis guuteera</string>
+  <string name="saat_sarjda_telefon_calar">Sa\'aatiin keessan yeroo chaarjii irra jiru hin bilbilu; bakka isaa bilbilli keessan bilbila.</string>
 </resources>

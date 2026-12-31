@@ -14,6 +14,7 @@ import {
     yeniKonumuUygula,
 } from '../KonumTakipServisi';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { Platform } from 'react-native';
 import * as Location from 'expo-location';
 import * as TaskManager from 'expo-task-manager';
 import { konumDegistiUygula } from '../KonumDegisikligiServisi';
@@ -168,6 +169,24 @@ describe('KonumTakipServisi', () => {
             );
         });
 
+        it.each([
+            ['baska sehirde: konum yazilir ve yayilir', 39.9208, 32.8541, true],
+            ['ayni sehirde: yalniz nabiz yazilir', 41.0085, 28.979, false],
+        ])('bolge taze noktaya kurulunca konum da islenir (%s)', async (_ad, lat, lng, yayilir) => {
+            (Location.requestForegroundPermissionsAsync as jest.Mock).mockResolvedValue({ status: 'granted' });
+            (Location.requestBackgroundPermissionsAsync as jest.Mock).mockResolvedValue({ status: 'granted' });
+            (TaskManager.isTaskRegisteredAsync as jest.Mock).mockResolvedValue(false);
+            (Location.reverseGeocodeAsync as jest.Mock).mockResolvedValue([]);
+            (AsyncStorage.getItem as jest.Mock).mockImplementation((key: string) =>
+                Promise.resolve(key === '@namaz_akisi/konum_ayarlari' ? JSON.stringify({ konumModu: 'oto', koordinatlar: { lat: 41.0082, lng: 28.9784 } }) : null));
+            (Location.getCurrentPositionAsync as jest.Mock).mockResolvedValue(konumNesnesiUret(lat, lng));
+
+            expect(await servis.baslat()).toBe(true);
+
+            expect((konumDegistiUygula as jest.Mock).mock.calls).toEqual(yayilir ? [[{ lat, lng }]] : []);
+            (AsyncStorage.getItem as jest.Mock).mockResolvedValue(null);
+        });
+
         it('KALICI BILDIRIM: eski foreground service li gorev kayitliysa DURDURULMALI (surum gecisi)', async () => {
             // Yukseltme yapan kullanicida eski gorev diskte kayitli kalir ve kalici
             // bildirimi ekranda tutar. baslat() onu acikca durdurmali.
@@ -249,6 +268,18 @@ describe('KonumTakipServisi', () => {
             await servis.durdur();
 
             expect(Location.stopGeofencingAsync).toHaveBeenCalledWith(KONUM_GEOFENCE_GOREVI);
+        });
+
+        it('iPhone cami bildirimi aciksa bolgeler KALIR (camiler sessizce dusmez), takip yine kapanir', async () => {
+            (TaskManager.isTaskRegisteredAsync as jest.Mock).mockResolvedValue(true);
+            (AsyncStorage.getItem as jest.Mock).mockImplementation((k: string) =>
+                Promise.resolve(k === '@namaz_akisi/ios_cami_bildirimi' ? JSON.stringify({ aktif: true }) : null),
+            );
+
+            await servis.durdur();
+
+            expect(Location.stopGeofencingAsync).not.toHaveBeenCalled();
+            expect(AsyncStorage.setItem).toHaveBeenCalledWith('@namaz_akisi/konum_takip_ayarlari', expect.stringContaining('"aktif":false'));
         });
 
         it('bolge kayitli degilse stopGeofencingAsync cagirmamali', async () => {
@@ -609,6 +640,8 @@ function cikisOlayi() {
 }
 
 describe('Arka Plan Bolge Gorevi (defineTask callback)', () => {
+    // Takip ayarını yalnız iPhone sorar (cami bölgeleri takipsiz kurulabilir); Android yolu.
+    beforeEach(() => jest.replaceProperty(Platform, 'OS', 'android'));
     // Celisen olcumde yeniden deneme beklemesi testte beklenmez.
     beforeEach(() => {
         jest.spyOn(global, 'setTimeout').mockImplementation(((fn: () => void) => { fn(); return 0; }) as never);
@@ -842,8 +875,8 @@ describe('Arka Plan Bolge Gorevi (defineTask callback)', () => {
         await bolgeGorevi(cikisOlayi());
 
         expect(Location.reverseGeocodeAsync).toHaveBeenCalledWith({
-            latitude: 39.9208,
-            longitude: 32.8541,
+            latitude: 39.92,
+            longitude: 32.85,
         });
 
         const sonYazma = (AsyncStorage.setItem as jest.Mock).mock.calls.find(
@@ -1031,6 +1064,8 @@ describe('Arka Plan Bolge Gorevi (defineTask callback)', () => {
 });
 
 describe('Otomatik konum degisikligi bildirimi', () => {
+    // Takip ayarını yalnız iPhone sorar (cami bölgeleri takipsiz kurulabilir); Android yolu.
+    beforeEach(() => jest.replaceProperty(Platform, 'OS', 'android'));
     // Celisen olcumde yeniden deneme beklemesi testte beklenmez.
     beforeEach(() => {
         jest.spyOn(global, 'setTimeout').mockImplementation(((fn: () => void) => { fn(); return 0; }) as never);
@@ -1108,5 +1143,62 @@ describe('Otomatik konum degisikligi bildirimi', () => {
 
         expect(uygulandi).toBe(false);
         expect(konumDegisimBildirimiGonder).not.toHaveBeenCalled();
+    });
+});
+
+describe('iPhone: cami bildirimi takipten bagimsiz', () => {
+    beforeEach(() => {
+        jest.spyOn(global, 'setTimeout').mockImplementation(((fn: () => void) => { fn(); return 0; }) as never);
+        jest.clearAllMocks();
+        jest.replaceProperty(Platform, 'OS', 'ios');
+        (Location.startGeofencingAsync as jest.Mock).mockResolvedValue(undefined);
+        (Location.getCurrentPositionAsync as jest.Mock).mockResolvedValue(konumNesnesiUret(39.9208, 32.8541));
+    });
+    afterEach(() => jest.mocked(setTimeout).mockRestore());
+
+    const depo = (takipAktif: boolean, camiAcik: boolean) =>
+        (AsyncStorage.getItem as jest.Mock).mockImplementation((k: string) => {
+            if (k === '@namaz_akisi/konum_takip_ayarlari') return Promise.resolve(JSON.stringify({ aktif: takipAktif }));
+            if (k === '@namaz_akisi/ios_cami_bildirimi') return Promise.resolve(JSON.stringify({ aktif: camiAcik }));
+            if (k === '@namaz_akisi/ios_cami_durumu') return Promise.resolve(null);
+            return Promise.resolve(JSON.stringify({ konumModu: 'oto', koordinatlar: { lat: 41.0, lng: 29.0 } }));
+        });
+
+    it('takip kapali, GPS modu: cikista konum YAZILMAZ, yalniz bolgeler tasinir', async () => {
+        depo(false, true);
+
+        await bolgeGorevi(cikisOlayi());
+
+        expect(Location.startGeofencingAsync).toHaveBeenCalled();
+        expect(konumDegistiUygula).not.toHaveBeenCalled();
+        const yazilanlar = (AsyncStorage.setItem as jest.Mock).mock.calls.map((c) => c[0]);
+        expect(yazilanlar).not.toContain('@namaz_akisi/konum_ayarlari');
+    });
+
+    it('takip ve cami kapali: cikis hicbir sey yapmaz', async () => {
+        depo(false, false);
+
+        await bolgeGorevi(cikisOlayi());
+
+        expect(Location.getCurrentPositionAsync).not.toHaveBeenCalled();
+        expect(Location.startGeofencingAsync).not.toHaveBeenCalled();
+    });
+
+    it('camiIzlemesiniKur takip ayarina dokunmaz; konum yoksa nedenini soyler', async () => {
+        depo(false, true);
+        (Location.getForegroundPermissionsAsync as jest.Mock).mockResolvedValue({ status: 'granted' });
+        (Location.getBackgroundPermissionsAsync as jest.Mock).mockResolvedValue({ status: 'granted', canAskAgain: true });
+        const servis = KonumTakipServisi.getInstance();
+
+        expect(await servis.camiIzlemesiniKur()).toBe('tamam');
+        expect(AsyncStorage.setItem).not.toHaveBeenCalledWith('@namaz_akisi/konum_takip_ayarlari', expect.anything());
+
+        (Location.getCurrentPositionAsync as jest.Mock).mockRejectedValue(new Error('yok'));
+        (AsyncStorage.getItem as jest.Mock).mockResolvedValue(null);
+        expect(await servis.camiIzlemesiniKur()).toBe('konumYok');
+
+        (Location.getBackgroundPermissionsAsync as jest.Mock).mockResolvedValue({ status: 'denied', canAskAgain: false });
+        (Location.requestBackgroundPermissionsAsync as jest.Mock).mockResolvedValue({ status: 'denied' });
+        expect(await servis.camiIzlemesiniKur()).toBe('izinYok');
     });
 });
