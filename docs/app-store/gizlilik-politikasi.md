@@ -4,7 +4,7 @@ title: Gizlilik Politikası — Namaz Akışı
 
 # Gizlilik Politikası — Namaz Akışı
 
-**Son güncelleme:** 30 Aralık 2026
+**Son güncelleme:** 1 Ocak 2027
 
 Namaz Akışı, hiçbir kişisel verinizi toplamaz, saklamaz veya üçüncü taraflarla
 paylaşmaz. Uygulamayı kullanmak için hesap açmanız gerekmez.
@@ -86,6 +86,12 @@ kullanılmaz.
 
 Kıble pusulası (telefonda ve Wear OS saatte), yönü göstermek için cihazın pusula
 ve hareket sensörlerini kullanır. Bu veri anlık olarak ekranda kullanılır, kaydedilmez.
+
+Rekât sayma (telefonda ve Wear OS saatte), kıyam, rükû ve secdeyi ayırt etmek için
+hareket sensörünü kullanır. Siz başlattığınızda, isteğe bağlı kendiliğinden başlama
+açıksa alıştığınız namaz saatinde çalışır; çalıştığı sürece bildirimi durur ve namaz
+bitince kapanır. Ölçümler cihazınızın belleğinde işlenip silinir. Kayıtta yalnız namazın
+başlangıç saati kalır.
 
 ### Kamera
 
