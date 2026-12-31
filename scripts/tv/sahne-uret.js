@@ -24,8 +24,8 @@ const afis = () =>
   `<svg viewBox="0 0 320 180"><defs>${YESIL}<radialGradient id="h"><stop offset="0" stop-color="#ffe9a0" stop-opacity=".42"/><stop offset="1" stop-color="#ffe9a0" stop-opacity="0"/></radialGradient></defs><rect width="320" height="180" fill="url(#y)"/><circle cx="238" cy="96" r="112" fill="url(#h)"/>${alev(172, 14, 166)}<g font-family="Saat" font-size="46" letter-spacing="-1.38" fill="#fff"><text x="24" y="86">Namaz</text><text x="24" y="133">Akışı</text></g></svg>`;
 const simge = () => `<svg viewBox="0 0 100 100"><defs>${YESIL}</defs><rect width="100" height="100" fill="url(#y)"/>${alev(24.5, 17, 65)}</svg>`;
 
-async function kaydet(sayfa, dosya, { kalite, saydam } = {}) {
-  const png = await sayfa.screenshot({ omitBackground: !!saydam });
+async function kaydet(sayfa, dosya, { kalite, saydam, kirp } = {}) {
+  const png = await sayfa.screenshot({ omitBackground: !!saydam, clip: kirp });
   fs.mkdirSync(path.dirname(dosya), { recursive: true });
   if (dosya.endsWith('.png')) return fs.writeFileSync(dosya, png);
   const veri = await sayfa.evaluate(
@@ -90,7 +90,7 @@ async function rehber(tarayici) {
       tema: { koyu: false, zemin: '#FFFFFF', yazi: '#212121', soluk: '#757575', cizgi: '#E0E0E0' },
       saklanan: { ipucu: true, sesli: true, cins, isaret: false },
     };
-    const sayfa = await tarayici.newPage({ viewport: { width: 1280, height: 720 } });
+    const sayfa = await tarayici.newPage({ viewport: { width: 1408, height: 792 } });
     await sayfa.addInitScript((n) => {
       window.ReactNativeWebView = { postMessage: () => {}, injectedObjectJson: () => JSON.stringify(n) };
     }, ayar);
@@ -106,7 +106,7 @@ async function rehber(tarayici) {
         r.H.t = 7; r.H.oyna = false; r.H.ani = true;
         for (let k = 0; k < 4; k++) r.kare(0, k);
       }, durus);
-      await kaydet(sayfa, path.join(RES, `drawable-nodpi/rehber_${cins}_${durus}.webp`), { kalite: 0.86 });
+      await kaydet(sayfa, path.join(RES, `drawable-nodpi/rehber_${cins}_${durus}.webp`), { kalite: 0.86, kirp: { x: 79, y: 34, width: 1280, height: 720 } }); // soldaki pencere kenarı dışarıda kalır
     }
     await sayfa.close();
   }
