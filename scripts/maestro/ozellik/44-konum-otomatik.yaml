@@ -1,4 +1,5 @@
 # tohum: ozellik
+# hazirlik: konum-akisi
 # profil: telefon
 # Konum > Otomatik: ilce adi telefonun icindeki sinir verisinden gelir (hat konumu Istanbul Fatih).
 appId: com.furkanisikay.namazakisi
