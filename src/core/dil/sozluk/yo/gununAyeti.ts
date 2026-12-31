@@ -19,6 +19,7 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     paylasilamadi: 'Pínpín kò sí lórí ẹ̀rọ yìí.',
     gorselPaylasin: 'Pín in gẹ́gẹ́ bí àwòrán',
     logoGoster: 'Àmì ìdánimọ̀',
+    arapcaSigmiyor: 'Ọ̀rọ̀ Lárúbáwá kò bá àwòrán yìí mu.',
     hikayeNotu: 'A lè pín in lórí Instagram, WhatsApp àti àwọn mìíràn.',
     dun: 'Àná',
     mealYok: 'Kò sí ìtumọ̀ ní èdè yìí síbẹ̀; ọ̀rọ̀ Lárúbáwá ni a ń fi hàn.',

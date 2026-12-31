@@ -20,6 +20,7 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     paylasilamadi: 'এই ডিভাইচত শ্বেয়াৰ কৰাৰ সুবিধা নাই।',
     gorselPaylasin: 'ছবি হিচাপে শ্বেয়াৰ কৰক',
     logoGoster: "ল'গ'",
+    arapcaSigmiyor: 'আৰবী পাঠ এই ছবিত নধৰে।',
     hikayeNotu: "Instagram, WhatsApp আৰু Facebook ষ্ট'ৰীৰ বাবে একেবাৰে উপযুক্ত।",
     dun: 'কালি',
     mealYok: 'এই ভাষাত এতিয়াও অৰ্থানুবাদ নাই; আৰবী পাঠ দেখুওৱা হৈছে।',

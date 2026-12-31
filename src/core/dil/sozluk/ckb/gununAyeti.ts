@@ -24,6 +24,7 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     paylasilamadi: 'ھاوبەشکردن لەم ئامێرەدا بەردەست نییە.',
     gorselPaylasin: 'ھاوبەشکردن وەک وێنە',
     logoGoster: 'لۆگۆ',
+    arapcaSigmiyor: 'دەقی عەرەبی لەم وێنەیەدا جێی نابێتەوە.',
     hikayeNotu: 'بەتەواوی گونجاوە بۆ ستۆری Instagram، WhatsApp و Facebook.',
     dun: 'دوێنێ',
     mealYok: 'ھێشتا وەرگێڕان بەم زمانە نییە؛ دەقی عەرەبی پیشان دەدرێت.',

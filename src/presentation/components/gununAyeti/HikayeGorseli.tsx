@@ -25,7 +25,7 @@ export const HIKAYE_YAZI_MERKEZI = 0.44;
 /** Güneşin ve hilalin kendi konumları yazıya değerse buraya, yazının üstüne çizilir (küçük karede görünen görselde de olsun). */
 const CISIM_YERI = [0.76, 0.17] as const;
 
-type Props = Pick<DuvarOnizlemeProps, 'genislik' | 'ayar' | 'ayet' | 'foto' | 'yaziTipleri' | 'kimlik' | 'an'> & { logo: boolean };
+type Props = Pick<DuvarOnizlemeProps, 'genislik' | 'ayar' | 'ayet' | 'foto' | 'yaziTipleri' | 'kimlik' | 'an' | 'onYerlesim'> & { logo: boolean };
 
 /** Küçük marka satırı; fotoğrafın üstünde koyu zeminli. */
 const Logo: React.FC<{ genislik: number; merkez: number; renk: string; zeminli: boolean }> = ({ genislik, merkez, renk, zeminli }) => {

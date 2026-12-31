@@ -20,6 +20,7 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     paylasilamadi: 'Ndarja nuk mund të hapet në këtë pajisje.',
     gorselPaylasin: 'Ndani si figurë',
     logoGoster: 'Logoja',
+    arapcaSigmiyor: 'Teksti arabisht nuk nxë në këtë figurë.',
     hikayeNotu: 'I përshtatet plotësisht historive në Instagram, WhatsApp dhe Facebook.',
     dun: 'Dje',
     mealYok: 'Ende nuk ka përkthim në këtë gjuhë; shfaqet teksti arab.',

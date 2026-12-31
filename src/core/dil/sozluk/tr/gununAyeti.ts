@@ -29,6 +29,7 @@ export const gununAyeti = {
     gorselPaylasin: 'Görsel paylaşın',
     /** Paylaşım görselindeki küçük logo (anahtar). */
     logoGoster: 'Namaz Akışı logosu',
+    arapcaSigmiyor: 'Arapçası bu görsele sığmıyor.',
     hikayeNotu: 'Instagram, WhatsApp ve Facebook hikâyelerine tam oturur.',
     dun: 'Dün',
     mealYok: 'Bu dilde meal henüz yok; Arapça metin gösteriliyor.',
@@ -173,7 +174,7 @@ export const gununAyeti = {
   },
   /** iPhone: uygulama duvar kâğıdını kendisi değiştiremez, Kısayollar otomasyonu değiştirir. */
   ios: {
-    adim1: 'Kısayollar\'da "Günün ayeti görseli" eylemini, altına da duvar kâğıdını ayarlayan eylemi ekleyin',
+    adim1: 'Kısayollar\'da "Günün ayeti görseli" eylemini, altına da duvar kâğıdını ayarlayan eylemi ekleyin ("Duvar kâğıdı" diye aratın)',
     adim2: 'Otomasyonu imsaktan sonraki bir saate kurun',
     adim3: '"Hemen Çalıştır" seçin, gerisi kendiliğinden olur',
     kisayollariAcin: "Kısayollar'ı açın",

@@ -19,6 +19,7 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     paylasilamadi: 'Мубодила дар ин дастгоҳ дастрас нест.',
     gorselPaylasin: 'Ҳамчун тасвир мубодила кунед',
     logoGoster: 'Логотип',
+    arapcaSigmiyor: 'Матни арабӣ ба ин тасвир намеғунҷад.',
     hikayeNotu: 'Барои сторисҳои Instagram, WhatsApp ва Facebook комилан мувофиқ аст.',
     dun: 'Дирӯз',
     mealYok: 'Дар ин забон ҳанӯз тарҷума нест; матни арабӣ нишон дода мешавад.',

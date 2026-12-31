@@ -20,6 +20,7 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     paylasilamadi: 'Ama aalatal acuwaanam mali.',
     gorselPaylasin: 'Suurat acuwa',
     logoGoster: 'Logo',
+    arapcaSigmiyor: 'Qarab ayat ta suuratal ma gexxa.',
     hikayeNotu: 'Instagram, WhatsApp kee akah acuwimta.',
     dun: 'Kimal',
     mealYok: 'Ama afal hanna korissa mali; Qarab maxco ubbulta.',

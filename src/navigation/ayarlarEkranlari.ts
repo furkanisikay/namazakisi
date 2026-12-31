@@ -10,6 +10,7 @@
  * tipi `import type` ile kullanır (runtime bağ kurmaz, `src/core/` saf kalır).
  */
 import type { GunlukIcerik } from '../core/icerik/gununAyeti';
+import type { DuvarKagidiAyari } from '../core/icerik/gununAyetiYuku';
 import type { NamazId } from '../core/rehber/namazlar';
 import type { SorunKonusu } from '../core/tani/mektup';
 export const AYARLAR_EKRANLARI = [
@@ -100,5 +101,5 @@ export type AyarlarStackParamList = Record<AyarlarEkranAdi, OrtakAyarParametrele
   /** `bilgi`: seçim ne olursa olsun bilgiler okunur; `cevap`: sorunun cevabı açık gelir (widget dokunuşunda sorgudan "1"). */
   GununAyeti: (OrtakAyarParametreleri & { anaEkrandan?: boolean; icerik?: GunlukIcerik; cevap?: boolean | string }) | undefined;
   /** `ayetRef`: paylaşılacak ayet ("62:9"); yoksa şu anki ayet. `bilgi`: liste bilgilerden kurulur. */
-  AyetPaylas: (OrtakAyarParametreleri & { ayetRef?: string; icerik?: GunlukIcerik }) | undefined;
+  AyetPaylas: (OrtakAyarParametreleri & { ayetRef?: string; icerik?: GunlukIcerik; gorunum?: { arka: DuvarKagidiAyari['zemin']; foto: { uri: string; genislik: number; yukseklik: number } | null; fotoAyari: DuvarKagidiAyari['foto'] } }) | undefined;
 };
