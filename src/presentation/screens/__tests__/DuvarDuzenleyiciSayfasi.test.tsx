@@ -426,6 +426,22 @@ describe('DuvarDuzenleyiciSayfasi', () => {
             expect(mockSil).not.toHaveBeenCalledWith(`file:///belge/duvar/${YENI_DOSYA}`, expect.anything());
         });
 
+        it('kayıt sürerken çıkılamaz; ekran kapansa da yeni fotoğraf silinmez', async () => {
+            mockSec.mockResolvedValue(secim);
+            const e = await ac();
+            fireEvent.press(e.getByTestId('duvar-zemin-foto'));
+            expect(await e.findByText('Fotoğrafınız')).toBeTruthy();
+            let bitir: () => void = () => undefined;
+            mockServis.duvarAyariKaydet.mockImplementation(() => new Promise<void>((r) => { bitir = r; }));
+            fireEvent.press(e.getByTestId('duvar-uygula'));
+            await waitFor(() => expect(mockServis.duvarAyariKaydet).toHaveBeenCalled());
+            fireEvent.press(e.getByTestId('duvar-vazgec'));
+            expect(mockGoBack).not.toHaveBeenCalled();
+            e.unmount();
+            await act(async () => bitir());
+            expect(mockSil).not.toHaveBeenCalledWith(`file:///belge/duvar/${YENI_DOSYA}`, expect.anything());
+        });
+
         it('vazgeçilirse bu oturumda kopyalanan fotoğraf silinir, kayıtlı olana dokunulmaz', async () => {
             mockSec.mockResolvedValue(secim);
             const e = await ac({ zemin: 'foto', foto: { ...VARSAYILAN_DUVAR_AYARI.foto, dosya: 'duvar-foto-eskieski1.jpg' } });

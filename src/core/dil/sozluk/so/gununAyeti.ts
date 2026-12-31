@@ -19,6 +19,7 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     paylasilamadi: 'La wadaagistu lagama heli karo qalabkan.',
     gorselPaylasin: 'U wadaag sawir ahaan',
     logoGoster: 'Astaanta',
+    arapcaSigmiyor: 'Qoraalka Carabiga kuma filna sawirkan.',
     hikayeNotu: 'Waxaa lagu wadaagi karaa Instagram, WhatsApp iyo kuwo kale.',
     dun: 'Shalay',
     mealYok: 'Weli tarjumaad kuma jirto luqaddan; qoraalka Carabiga ayaa la tusayaa.',

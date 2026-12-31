@@ -610,6 +610,20 @@ object DuvarCizim {
         return noktalar
     }
 
+    /** Çözülen fotoğrafın en çok pikseli (ARGB_8888'de ~64 MB; EXIF döndürmesi ikinci kopya ister). */
+    const val FOTO_EN_COK_PIKSEL = 16_000_000L
+
+    /**
+     * Fotoğraf çözülürken kaçta bir örneklenir (2'nin kuvveti): ekrana yetecek en küçük boy; yakınlaştırma
+     * bunu 1'e indirse de [FOTO_EN_COK_PIKSEL] aşılmaz.
+     */
+    fun fotoOrnegi(gorselG: Int, gorselY: Int, hedefG: Int, hedefY: Int, yakinlik: Double): Int {
+        val olcek = maxOf(hedefG.toDouble() / gorselG, hedefY.toDouble() / gorselY) * yakinlik
+        var ornek = 1
+        while (ornek * 2 <= 1.0 / olcek || (gorselG / ornek).toLong() * (gorselY / ornek) > FOTO_EN_COK_PIKSEL) ornek *= 2
+        return ornek
+    }
+
     /**
      * Fotoğrafın ekranı KAPLAYAN kırpması (görsel pikseli, sol üst köken): ölçek = max(G/g, Y/y) ×
      * yakınlık, merkez (x·g, y·y), görselin içinde kalacak şekilde kaydırılır. JS `fotoYerlesimi`'nin

@@ -45,7 +45,7 @@ appId: com.furkanisikay.namazakisi
           id: "ayet-paylas-arapca"
       - waitForAnimationToEnd:
           timeout: 3000
-      - takeScreenshot: ozk/59h-ayet-paylas-arapca
+      - takeScreenshot: ozk/59h-ayet-paylas-arapcasiz
       - tapOn:
           id: "ayet-paylas-arapca"
       # Önizleme sabittir, ortadan kaydırma işlemez: ayar listesinin üstünden kaydırılır.

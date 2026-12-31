@@ -20,6 +20,7 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     paylasilamadi: 'Wɔntumi nkyɛ wɔ afidie yi so.',
     gorselPaylasin: 'Kyɛ sɛ mfoni',
     logoGoster: 'Logo',
+    arapcaSigmiyor: 'Arabeke no mfata mfonini yi so.',
     hikayeNotu: 'Wobɛtumi akyɛ wɔ Instagram, WhatsApp ne afoforo so.',
     dun: 'Ɛnnora',
     mealYok: 'Nkyerɛaseɛ nni kasa yi mu mprempren; Arabeke nsɛm no na ɛda adi.',

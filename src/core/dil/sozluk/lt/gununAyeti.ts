@@ -20,6 +20,7 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     paylasilamadi: 'Šiame įrenginyje bendrinti nepavyko.',
     gorselPaylasin: 'Bendrinti kaip vaizdą',
     logoGoster: 'Logotipas',
+    arapcaSigmiyor: 'Arabiškas tekstas netelpa į šį paveikslėlį.',
     hikayeNotu: 'Puikiai tinka „Instagram“, „WhatsApp“ ir „Facebook“ istorijoms.',
     dun: 'Vakar',
     mealYok: 'Šia kalba vertimo dar nėra; rodomas arabiškas tekstas.',

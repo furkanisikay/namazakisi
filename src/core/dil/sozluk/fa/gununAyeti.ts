@@ -20,6 +20,7 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     paylasilamadi: 'اشتراک‌گذاری روی این دستگاه در دسترس نیست.',
     gorselPaylasin: 'اشتراک‌گذاری تصویر',
     logoGoster: 'نشان برنامه',
+    arapcaSigmiyor: 'متن عربی در این تصویر جا نمی‌شود.',
     hikayeNotu: 'مناسب استوری‌های Instagram، WhatsApp و Facebook.',
     dun: 'دیروز',
     mealYok: 'هنوز ترجمه‌ای به این زبان نیست؛ متن عربی نشان داده می‌شود.',

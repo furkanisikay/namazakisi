@@ -19,6 +19,7 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     paylasilamadi: 'Ba a iya rabawa a wannan naʼura.',
     gorselPaylasin: 'Raba a matsayin hoto',
     logoGoster: 'Tambari',
+    arapcaSigmiyor: 'Rubutun Larabci bai dace da wannan hoton ba.',
     hikayeNotu: 'Ya dace sosai da labaran Instagram, WhatsApp da Facebook.',
     dun: 'Jiya',
     mealYok: 'Babu fassara a wannan harshe tukuna; ana nuna rubutun Larabci.',

@@ -61,22 +61,36 @@ export async function fotografSec(): Promise<{ uri: string; genislik: number; yu
   return varlik ? { uri: varlik.uri, genislik: varlik.width, yukseklik: varlik.height } : null;
 }
 
+/** Seçicinin önbellekteki geçici kopyasını siler (yalnız uygulamanın önbelleğindeyse; yoksa sessiz). */
+export async function seciciKopyasiniSil(uri: string): Promise<void> {
+  try {
+    const fs = dosyaSistemi();
+    if (fs.cacheDirectory && uri.startsWith(fs.cacheDirectory)) await fs.deleteAsync(uri, { idempotent: true });
+  } catch (e) {
+    Logger.warn('DuvarFotografi', 'Seçicinin geçici kopyası silinemedi', e);
+  }
+}
+
 /**
  * Fotoğraf seçtirir ve kopyalar. Vazgeçilirse `null`; kopyalanamazsa hata fırlatır.
  */
 export async function fotografSecVeKopyala(): Promise<SecilenFoto | null> {
   const varlik = await fotografSec();
   if (!varlik) return null;
-  const Crypto = require('expo-crypto') as typeof import('expo-crypto');
-  const dosya = fotoDosyaAdi(Crypto.randomUUID().replace(/-/g, '').slice(0, 16));
-  const dizin = duvarDizini();
-  if (!dizin) throw new Error('belge dizini yok');
-  const fs = dosyaSistemi();
-  await fs.makeDirectoryAsync(dizin, { intermediates: true }).catch(() => undefined);
-  const hedef = dizin + dosya;
-  await fs.copyAsync({ from: varlik.uri, to: hedef });
-  const iosAktarilamadi = Platform.OS === 'ios' ? !(await iosKopyala(hedef, dosya)) : false;
-  return { dosya, uri: hedef, genislik: varlik.genislik, yukseklik: varlik.yukseklik, iosAktarilamadi };
+  try {
+    const Crypto = require('expo-crypto') as typeof import('expo-crypto');
+    const dosya = fotoDosyaAdi(Crypto.randomUUID().replace(/-/g, '').slice(0, 16));
+    const dizin = duvarDizini();
+    if (!dizin) throw new Error('belge dizini yok');
+    const fs = dosyaSistemi();
+    await fs.makeDirectoryAsync(dizin, { intermediates: true }).catch(() => undefined);
+    const hedef = dizin + dosya;
+    await fs.copyAsync({ from: varlik.uri, to: hedef });
+    const iosAktarilamadi = Platform.OS === 'ios' ? !(await iosKopyala(hedef, dosya)) : false;
+    return { dosya, uri: hedef, genislik: varlik.genislik, yukseklik: varlik.yukseklik, iosAktarilamadi };
+  } finally {
+    await seciciKopyasiniSil(varlik.uri);
+  }
 }
 
 /** Uygulama kopyasını (iPhone'da ayrıca App Group kopyasını) siler; yoksa sessiz. */

@@ -19,6 +19,7 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     paylasilamadi: 'Бул түзмөктө бөлүшүү мүмкүн эмес.',
     gorselPaylasin: 'Сүрөт катары бөлүшүү',
     logoGoster: 'Логотип',
+    arapcaSigmiyor: 'Арабча текст бул сүрөткө батпайт.',
     hikayeNotu: 'Instagram, WhatsApp жана Facebook сторилерине так келет.',
     dun: 'Кечээ',
     mealYok: 'Бул тилде азырынча котормо жок; арабча текст көрсөтүлөт.',

@@ -59,6 +59,7 @@ import { DUVAR_ANLARI, DURUM_OLCULERI, anDurumYazisi, anSaatAlani, type DuvarAni
 import { VARSAYILAN_DUVAR_AYARI, type DuvarKagidiAyari, type DuvarZemini } from '../../core/icerik/gununAyetiYuku';
 import type { GununAyetiServisi as ServisTipi } from '../../domain/services/GununAyetiServisi';
 import type { AyarlarStackParamList } from '../../navigation/ayarlarEkranlari';
+import { useDonanimGeriTusu } from '../hooks/useDonanimGeriTusu';
 import { Logger } from '../../core/utils/Logger';
 import { useAktifDil, useMetin } from '../hooks/useMetin';
 import { SecenekListesi } from '../components/ortak/SecenekListesi';
@@ -68,7 +69,7 @@ import { NotSatiri } from '../components/ortak/NotSatiri';
 import { kisaBildirimGoster } from '../components/common/KisaBildirim';
 import { sagdanSolaCiziliyor } from '../components/common/yon';
 import { DuvarOnizleme, type DuvarYerlesimi } from '../components/gununAyeti/duvar/DuvarOnizleme';
-import { DuvarSahnesi, type FotoKaynagi } from '../components/gununAyeti/duvar/DuvarSahnesi';
+import { ZeminKaresi, type FotoKaynagi } from '../components/gununAyeti/duvar/DuvarSahnesi';
 import { DuvarHayaleti } from '../components/gununAyeti/duvar/DuvarHayaleti';
 import { Kaydirici } from '../components/gununAyeti/duvar/Kaydirici';
 import { fizikselHiza, useDuvarYaziTipleri, yaziTipiAdi } from '../components/gununAyeti/duvar/DuvarYazisi';
@@ -141,6 +142,8 @@ const mesafe = (e: GestureResponderEvent): number | null => {
   if (!t || t.length < 2) return null;
   return Math.hypot(t[0].pageX - t[1].pageX, t[0].pageY - t[1].pageY);
 };
+
+const bosIs = () => undefined;
 
 export const DuvarDuzenleyiciSayfasi: React.FC = () => {
   const renkler = useRenkler();
@@ -319,7 +322,9 @@ export const DuvarDuzenleyiciSayfasi: React.FC = () => {
         const hiza = hizaSec(b.kayma + g.dx / Math.max(1, a.tuvalG), sagdanSolaCiziliyor());
         const alanAdi = a.ekran === 'kilit' ? 'kilitY' : 'anaY';
         setTaslak((t) => (t ? { ...t, yazi: { ...t.yazi, [alanAdi]: merkez, hiza } } : t));
-        setKilavuz({ dikey: hiza === 'orta', yatay: oturdu ? VARSAYILAN_MERKEZ[a.platform][a.ekran] : null });
+        const dikey = hiza === 'orta';
+        const yatay = oturdu ? VARSAYILAN_MERKEZ[a.platform][a.ekran] : null;
+        setKilavuz((k) => (k && k.dikey === dikey && k.yatay === yatay ? k : { dikey, yatay }));
       },
       onPanResponderRelease: () => {
         const a = anlik.current;
@@ -360,7 +365,11 @@ export const DuvarDuzenleyiciSayfasi: React.FC = () => {
     guncelle((t) => ({ ...t, zemin, paletRenk: zemin === 'palet' ? renkler.birincil : t.paletRenk }));
   };
 
-  const vazgec = () => navigation.goBack();
+  // Kayıt sürerken çıkılmaz: bitince ekran kendisi kapanır, ikinci `goBack` alttaki sayfayı da kapatırdı.
+  const vazgec = () => {
+    if (!kaydediliyorRef.current) navigation.goBack();
+  };
+  useDonanimGeriTusu(kaydediliyor, bosIs);
 
   /**
    * Kilit ekranı görüntüsünü seçtirir, son uygulanan görselle ölçtürür; görüntü saklanmaz.
@@ -403,10 +412,13 @@ export const DuvarDuzenleyiciSayfasi: React.FC = () => {
     if (!taslak || !kayitli || kaydediliyorRef.current) return;
     kaydediliyorRef.current = true;
     setKaydediliyor(true);
+    let kaydedildi = false;
     try {
       const sv = servis();
-      await sv.duvarAyariKaydet(taslak);
+      // Kayıttan ÖNCE işaretlenir: kayıt sürerken ekran kapanırsa temizlik yeni fotoğrafı silmesin.
       uygulandi.current = true;
+      await sv.duvarAyariKaydet(taslak);
+      kaydedildi = true;
       // Kaynak yalnız durum satırı içindir: yazılamazsa kayıt yine başarılıdır.
       await sv.saatAlaniKaynagiKaydet(taslak.saatAlani ? saatKaynagi : null).catch((e: unknown) => {
         Logger.warn('DuvarDuzenleyici', 'Saat alanı kaynağı kaydedilemedi', e);
@@ -424,6 +436,7 @@ export const DuvarDuzenleyiciSayfasi: React.FC = () => {
       navigation.goBack();
     } catch (e) {
       Logger.warn('DuvarDuzenleyici', 'Görünüm kaydedilemedi', e);
+      if (!kaydedildi) uygulandi.current = false;
       kaydediliyorRef.current = false;
       setKaydediliyor(false);
     }
@@ -458,8 +471,10 @@ export const DuvarDuzenleyiciSayfasi: React.FC = () => {
         <TouchableOpacity
           testID="duvar-vazgec"
           onPress={vazgec}
+          disabled={kaydediliyor}
           accessibilityRole="button"
-          style={{ minHeight: 44, minWidth: 44, justifyContent: 'center', paddingHorizontal: 8 }}
+          accessibilityState={{ disabled: kaydediliyor }}
+          style={{ opacity: kaydediliyor ? 0.5 : 1, minHeight: 44, minWidth: 44, justifyContent: 'center', paddingHorizontal: 8 }}
         >
           <Text style={{ fontSize: 15, fontWeight: '600', color: renkler.metin }}>{s.ortak.vazgecin}</Text>
         </TouchableOpacity>
@@ -740,13 +755,13 @@ const ZeminSekmesi: React.FC<{
                 {z === 'foto' && !foto ? (
                   <FontAwesome5 name="image" size={18} color={renkler.birincil} />
                 ) : (
-                  <DuvarSahnesi
+                  <ZeminKaresi
+                    zemin={z}
+                    paletRenk={z === 'palet' && taslak.zemin !== 'palet' ? renkler.birincil : taslak.paletRenk}
                     genislik={50}
                     yukseklik={78}
-                    ayar={{ ...taslak, zemin: z, paletRenk: z === 'palet' ? (taslak.zemin === 'palet' ? taslak.paletRenk : renkler.birincil) : taslak.paletRenk }}
-                    kutu={null}
-                    foto={foto}
-                    susGoster={false}
+                    fotoAyari={z === 'foto' ? taslak.foto : undefined}
+                    foto={z === 'foto' ? foto : null}
                     kimlik={`kare-${z}`}
                   />
                 )}
@@ -765,7 +780,7 @@ const ZeminSekmesi: React.FC<{
         <View style={{ marginTop: 14 }}>
           <View style={{ flexDirection: 'row', alignItems: 'center' }}>
             <View style={{ width: 44, height: 58, borderRadius: 10, overflow: 'hidden', borderWidth: 2, borderColor: renkler.birincil }}>
-              <DuvarSahnesi genislik={40} yukseklik={54} ayar={taslak} kutu={null} foto={foto} susGoster={false} kimlik="foto-kucuk" />
+              <ZeminKaresi zemin="foto" paletRenk={taslak.paletRenk} fotoAyari={taslak.foto} foto={foto} genislik={40} yukseklik={54} kimlik="foto-kucuk" />
             </View>
             <View style={{ flex: 1, marginStart: 12 }}>
               <Text style={{ fontSize: 14, fontWeight: '600', color: renkler.metin }}>{d.fotografiniz}</Text>
@@ -1197,7 +1212,7 @@ const SusSekmesi: React.FC<{ taslak: DuvarKagidiAyari; foto: FotoKaynagi | null;
                 }}
               >
                 <View style={{ position: 'absolute', left: 0, top: 0 }}>
-                  <DuvarSahnesi genislik={90} yukseklik={60} ayar={taslak} kutu={null} foto={foto} susGoster={false} kimlik={`sus-${tur}`} />
+                  <ZeminKaresi zemin={taslak.zemin} paletRenk={taslak.paletRenk} fotoAyari={taslak.foto} foto={foto} genislik={90} yukseklik={60} kimlik={`sus-${tur}`} />
                 </View>
                 <SusIkonu tur={tur} renk={renk.metin} />
               </View>

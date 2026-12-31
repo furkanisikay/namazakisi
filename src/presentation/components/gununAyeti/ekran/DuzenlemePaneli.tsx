@@ -2,7 +2,7 @@
 import * as React from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
 import { useRenkler } from '../../../../core/theme';
-import type { YaziTipi } from '../../../../core/icerik/duvarTasarimi';
+import type { DuvarEkrani, YaziTipi } from '../../../../core/icerik/duvarTasarimi';
 import type { DuvarKagidiAyari } from '../../../../core/icerik/gununAyetiYuku';
 import { useMetin } from '../../../hooks/useMetin';
 import { Kaydirici } from '../duvar/Kaydirici';
@@ -12,6 +12,8 @@ import { PanelBasligi, PanelDugmesi } from './PanelParcalari';
 const TIPLER: readonly YaziTipi[] = ['klasik', 'zarif', 'sade'];
 
 interface Props {
+  /** Yazısı düzenlenen ekran (önizlemedeki). */
+  ekran: DuvarEkrani;
   yazi: DuvarKagidiAyari['yazi'];
   yaziTipleri: { klasik?: string; zarif?: string };
   onYazi: (yazi: Partial<DuvarKagidiAyari['yazi']>, bitti: boolean) => void;
@@ -21,13 +23,13 @@ interface Props {
   onVazgec: () => void;
 }
 
-export const DuzenlemePaneli: React.FC<Props> = ({ yazi, yaziTipleri, onYazi, onTumAyarlar, onTamam, onVazgec }) => {
+export const DuzenlemePaneli: React.FC<Props> = ({ ekran, yazi, yaziTipleri, onYazi, onTumAyarlar, onTamam, onVazgec }) => {
   const renkler = useRenkler();
   const s = useMetin();
   const m = s.gununAyeti;
   return (
     <View>
-      <PanelBasligi metin={m.ekran.surukleyin} onKapat={onVazgec} />
+      <PanelBasligi metin={m.ayar.yerler[ekran]} altMetin={m.ekran.surukleyin} onKapat={onVazgec} />
       <View style={{ paddingHorizontal: 18, paddingBottom: 6, gap: 12 }}>
         <Kaydirici testID="gunun-ayeti-boyut" etiket={m.duvar.boyut} deger={yazi.olcek} min={0.7} max={1.6} onDegistir={(olcek) => onYazi({ olcek }, false)} onBirak={(olcek) => onYazi({ olcek }, true)} />
         <View accessibilityRole="radiogroup" style={{ flexDirection: 'row', gap: 8 }}>

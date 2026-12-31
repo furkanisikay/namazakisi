@@ -23,7 +23,7 @@ import {
   type DuvarRenkleri,
 } from '../../../../core/icerik/duvarCizimi';
 import { AN_PERDESI, anResmi, anResmiYerlesimi, konuUstu, konuyaDegiyor, type AnResmi, type DuvarAni } from '../../../../core/icerik/duvarAnlari';
-import type { DuvarKagidiAyari } from '../../../../core/icerik/gununAyetiYuku';
+import { VARSAYILAN_DUVAR_AYARI, type DuvarKagidiAyari } from '../../../../core/icerik/gununAyetiYuku';
 import { SOLDAN_SAGA } from '../../common/yon';
 
 /** Yazı kutusu (ekran kesri): x1, y1, x2, y2. */
@@ -286,7 +286,8 @@ export const DuvarSahnesi: React.FC<Props> = React.memo(({ genislik: g, yuksekli
           <View style={{ position: 'absolute', left: 0, top: 0, right: 0, bottom: 0, backgroundColor: '#000000', opacity: etkin.foto.karartma }} />
         </>
       ) : null}
-      <Svg width={g} height={y} style={{ position: 'absolute', left: 0, top: 0 }}>
+      {/* Bir dp taşar (kap keser): küsuratlı ölçüde son piksele arkadaki siyah karışmasın. */}
+      <Svg width={g + 1} height={y + 1} viewBox={`0 0 ${g} ${y}`} preserveAspectRatio="none" style={{ position: 'absolute', left: 0, top: 0 }}>
         {gokMu(etkin.zemin) ? <GokKatmani sahne={GOK_SAHNELERI[etkin.zemin]} g={g} y={y} kutu={kutu} kimlik={kimlik} saatAlani={saatAlani} cisimYeri={cisimYeri} yildizsiz={yildizsiz} /> : null}
         {susGoster ? <SusKatmani ayar={etkin} renk={renk} g={g} y={y} kutu={kutu} kimlik={kimlik} saatAlani={saatAlani} /> : null}
         {renk.perde && kutu ? perde(kutu, renk.perde.renk, renk.perde.opaklik) : null}
@@ -295,3 +296,25 @@ export const DuvarSahnesi: React.FC<Props> = React.memo(({ genislik: g, yuksekli
   );
 });
 DuvarSahnesi.displayName = 'DuvarSahnesi';
+
+/** Seçim şeridindeki küçük zemin karesi: yalnız göründüğü değerleri alır, yazı sürüklenirken yeniden çizilmez. */
+export const ZeminKaresi: React.FC<{
+  zemin: DuvarKagidiAyari['zemin'];
+  paletRenk: string;
+  genislik: number;
+  yukseklik: number;
+  kimlik: string;
+  fotoAyari?: DuvarKagidiAyari['foto'];
+  foto?: FotoKaynagi | null;
+}> = React.memo(({ zemin, paletRenk, genislik, yukseklik, kimlik, fotoAyari, foto = null }) => (
+  <DuvarSahnesi
+    genislik={genislik}
+    yukseklik={yukseklik}
+    ayar={{ ...VARSAYILAN_DUVAR_AYARI, zemin, paletRenk, foto: fotoAyari ?? VARSAYILAN_DUVAR_AYARI.foto }}
+    kutu={null}
+    foto={foto}
+    susGoster={false}
+    kimlik={kimlik}
+  />
+));
+ZeminKaresi.displayName = 'ZeminKaresi';
