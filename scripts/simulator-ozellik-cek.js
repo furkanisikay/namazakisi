@@ -628,6 +628,7 @@ async function sahurdaAc(dk) {
                 const a = await agac(`cami-ani-anahtar-${ad}`);
                 await dokun(a, /cami-bildirimi-anahtar|Çıkınca/i, `cami anahtari ${ad}`, { bekle: 3000 });
             }
+            await bekle(8000);
             cek('90-cami-ani-anahtar');
             // Kurulumdan sonraki ilk dakikanin olaylari bilerek sayilmaz.
             await bekle(75000);

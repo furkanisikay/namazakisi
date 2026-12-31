@@ -596,6 +596,8 @@ function ozellikTohumVerisi({ varyant = 'ozellik', tema = 'acik', boylam, kendiY
         if (kendiYer) {
             const [lat, lng] = kendiYer.split(',').map(Number);
             yerler['kullanici:deneme'] = { durum: 'normal', ad: 'Deneme mescidi', lat, lng, kendi: true };
+            // Deneme gunlugu tani klasorune duser (bolge kuruldu mu, olay geldi mi).
+            depo['@namazakisi:debug_enabled'] = 'true';
         }
         depo['@namaz_akisi/ios_cami_yerleri'] = JSON.stringify(yerler);
     }
