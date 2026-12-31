@@ -28,6 +28,45 @@ object SaatKomutKurallari {
      */
     const val TELEFONDA_KAPANDI_YOLU = "/namazakisi/uyandirma/telefondaKapandi"
 
+    /** Telefon → saat sorusu (RPC): "şarjda mısın?" Cevap `{"sarjda":bool,"pil":0-100}`. */
+    const val SAAT_HALI_YOLU = "/namazakisi/saathali"
+
+    /** Saat → telefon: uyandırmaya az kala saat şarja takıldı (gövde uyandırma kimliği). */
+    const val UYANDIRMA_SARJDA_YOLU = "/namazakisi/uyandirma/saatsarjda"
+
+    /** Telefon uzaktayken verilen uyandırma cevabı kalıcı öğe olarak bekler; gövde `kapandi` ile aynı. */
+    const val UYANDIRMA_CEVAP_ONEKI = "/namazakisi/uyandirma/cevap/"
+
+    /**
+     * Bağlı saatin hâli. `sarjda == null` = saat bağlı ama cevap vermedi (eski saat uygulaması
+     * ya da zaman aşımı); `yakin` = Bluetooth menzilinde.
+     */
+    data class SaatHali(val yakin: Boolean, val sarjda: Boolean?, val pil: Int? = null)
+
+    fun saatHaliCoz(json: String?, yakin: Boolean): SaatHali {
+        val o = nesne(json)
+        return SaatHali(
+            yakin,
+            if (o?.has("sarjda") == true) o.optBoolean("sarjda") else null,
+            o?.optInt("pil", -1)?.takeIf { it in 0..100 },
+        )
+    }
+
+    /** Telefon saatin cevabını beklesin mi? Saat yoksa ya da şarjdaysa beklemez; bilinmiyorsa eskisi gibi bekler. */
+    fun telefonBeklerMi(hal: SaatHali?): Boolean = hal != null && hal.sarjda != true
+
+    /**
+     * Telefon sesini kesebilir mi? Yalnız saatin KİŞİYLE BİRLİKTE uzakta olduğu kesinse: saat
+     * çalışıyor (cevap verdi), şarjda değil, menzil dışında; telefon da şarjda duruyor. Saat
+     * kapalıysa ya da cevap vermiyorsa kişinin nerede olduğu bilinmez, telefon susmaz.
+     */
+    fun telefonSusarMi(hal: SaatHali?, telefonSarjda: Boolean): Boolean =
+        telefonSarjda && hal != null && !hal.yakin && hal.sarjda == false
+
+    /** Şarjda dolmuş saat hatırlatmada söylensin mi? Takmaya vakit varken; son dakikalarda dikkat dağıtmaz. */
+    fun saatDolduSoylenirMi(hal: SaatHali?, kalanDk: Long?): Boolean =
+        hal?.sarjda == true && (hal.pil ?: 0) >= 95 && (kalanDk ?: 0L) >= 15L
+
     /** Bilekten açılan Namaz modu en fazla bu kadar sürer (vaktin sonu daha erkense o). */
     const val SAAT_MODU_AZAMI_MS = 30 * 60_000L
 

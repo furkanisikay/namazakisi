@@ -24,7 +24,7 @@ import androidx.compose.ui.res.stringResource
 import com.furkanisikay.namazakisi.saat.BuildConfig
 import com.furkanisikay.namazakisi.saat.R
 import android.view.KeyEvent
-import com.furkanisikay.namazakisi.saat.cekirdek.AnaEkranKarari
+import com.furkanisikay.namazakisi.saat.cekirdek.SahneKarari
 import com.furkanisikay.namazakisi.saat.cekirdek.BilekJesti
 import com.furkanisikay.namazakisi.saat.telefon.TelefondaAc
 import com.furkanisikay.namazakisi.saat.telefon.CamiDurumDeposu
@@ -42,7 +42,7 @@ import kotlinx.coroutines.launch
 import java.time.LocalDate
 
 /**
- * Saat uygulamasının ana ekranı: vakit yayı + sayaç + "Kıldım" + günün vakitleri.
+ * Saat uygulamasının ana ekranı ([AnaEkran]) ve gün ekranı ([GunEkrani], [GUN] ekstrası).
  *
  * Zaman (`simdi`) üç kaynaktan ilerler, hepsi açıkça duruma bağlı:
  *  - Etkileşimli + ön planda (RESUMED): saniye sınırına hizalı döngü.
@@ -66,6 +66,8 @@ class AnaAktivite : ComponentActivity() {
      */
     private val ekranGoruntusuKipi: Boolean
         get() = BuildConfig.DEBUG && intent?.getBooleanExtra(EKRAN_GORUNTUSU, false) == true
+
+    private val gunEkrani: Boolean get() = intent?.getBooleanExtra(GUN, false) == true
 
     private val ambientGeriCagrisi = object : AmbientLifecycleObserver.AmbientLifecycleCallback {
         override fun onEnterAmbient(ambientDetails: AmbientLifecycleObserver.AmbientDetails) {
@@ -160,6 +162,15 @@ class AnaAktivite : ComponentActivity() {
                 onDispose { camiDepo.birak(dinleyici) }
             }
             val cami = remember(camiSurum, simdi / 30_000) { camiDepo.durum(simdi) }
+            // Telefon yakında mı: yalnız ekran açıkken, dakikada bir sorulur.
+            var telefonUzakta by remember { mutableStateOf(false) }
+            LaunchedEffect(saniyeli, dondur) {
+                if (dondur) telefonUzakta = intent.getBooleanExtra(TELEFON_UZAKTA, false)
+                while (saniyeli && !dondur) {
+                    telefonUzakta = !TelefonIstemcisi.yakindaTelefonVarMi(this@AnaAktivite)
+                    delay(60_000)
+                }
+            }
             var istekSuruyor by remember { mutableStateOf(false) }
             // Sesli okuma denemesi (saat W3): sonuç diske yazılır, bilgi satırı yeniden okunur.
             var sesSurum by remember { mutableIntStateOf(0) }
@@ -177,25 +188,87 @@ class AnaAktivite : ComponentActivity() {
             if (ambientDurumu != null) {
                 // Etkileşimli ağaç ambient'te tümden çıkar; dönüşte yeniden kurulur.
                 AnaAmbientEkrani(
-                    g = yuk?.let { AnaEkranKarari.kur(it, simdi, bugun, bekleyen, dil) },
+                    e = yuk?.let { SahneKarari.kur(it, simdi, bugun, bekleyen, null, dil) },
                     bilgi = stringResource(R.string.yuk_yok),
+                    simdi = simdi,
                     ambient = ambientDurumu,
                 )
-            } else {
+                return@setContent
+            }
+            val kildim = { s: VakitHesabi.Satir ->
+                kapsam.launch { Senkron.kildimGonder(this@AnaAktivite, s.tarih, s.vakit) }
+                Unit
+            }
+            val geriAl = { s: VakitHesabi.Satir ->
+                kapsam.launch { Senkron.kildimGeriAl(this@AnaAktivite, s.tarih, s.vakit) }
+                Unit
+            }
+            val namazModu = {
+                if (!istekSuruyor) {
+                    istekSuruyor = true
+                    val acik = cami?.modBitisMs != null
+                    val govde = if (acik) TelefonKomutu.namazModuKapat() else TelefonKomutu.namazModuAc(yuk, System.currentTimeMillis())
+                    kapsam.launch {
+                        val s = TelefonIstemcisi.gonder(this@AnaAktivite, TelefonKomutu.NAMAZ_MODU_YOLU, govde)
+                        istekSuruyor = false
+                        TelefondaAc.onay(
+                            this@AnaAktivite,
+                            s.sonuc == "acildi" || s.sonuc == "kapandi",
+                            TelefonKomutu.modMetni(s.sonuc, s.bitisMs?.let { VakitHesabi.saat(it) }, dil),
+                        )
+                    }
+                }
+            }
+            val camiCevap = { cevap: String, yerId: String ->
+                if (!istekSuruyor) {
+                    istekSuruyor = true
+                    kapsam.launch {
+                        val s = TelefonIstemcisi.gonder(
+                            this@AnaAktivite,
+                            TelefonKomutu.CAMI_CEVAP_YOLU,
+                            TelefonKomutu.camiCevap(cevap, yerId),
+                        )
+                        istekSuruyor = false
+                        TelefondaAc.onay(
+                            this@AnaAktivite,
+                            s.sonuc == "tamam",
+                            TelefonKomutu.camiMetni(cevap, s.sonuc, dil),
+                        )
+                    }
+                }
+            }
+            if (!gunEkrani) {
                 AnaEkran(
+                    yuk = yuk,
+                    bekleyen = bekleyen,
+                    guncellemeGerekli = guncellemeGerekli,
+                    simdi = simdi,
+                    bugun = bugun,
+                    saniyeGoster = !dondur,
+                    jest = jest,
+                    onKildim = kildim,
+                    onGeriAl = geriAl,
+                    onGun = { startActivity(Intent(this@AnaAktivite, AnaAktivite::class.java).putExtra(GUN, true).putExtra(EKRAN_GORUNTUSU, dondur)) },
+                    onTesbihat = { startActivity(Intent(this@AnaAktivite, TesbihatAktivite::class.java)) },
+                    onKible = { startActivity(Intent(this@AnaAktivite, KibleAktivite::class.java)) },
+                    onTelefondaAc = { TelefondaAc.ac(this@AnaAktivite, it) },
+                    cami = cami,
+                    onNamazModu = namazModu,
+                    onCamiCevap = camiCevap,
+                    istekSuruyor = istekSuruyor,
+                    telefonUzakta = telefonUzakta,
+                )
+            } else {
+                GunEkrani(
                     yuk = yuk,
                     bekleyen = bekleyen,
                     guncellemeGerekli = guncellemeGerekli,
                     bildirimIzni = bildirimIzni,
                     simdi = simdi,
                     bugun = bugun,
-                    saniyeGoster = !dondur,
                     jest = jest,
-                    onKildim = { tarih, vakit ->
-                        kapsam.launch { Senkron.kildimGonder(this@AnaAktivite, tarih, vakit) }
-                    },
-                    onTesbihat = { startActivity(Intent(this@AnaAktivite, TesbihatAktivite::class.java)) },
-                    onKible = { startActivity(Intent(this@AnaAktivite, KibleAktivite::class.java)) },
+                    onKildim = kildim,
+                    onGeriAl = geriAl,
                     onTelefondaAc = { TelefondaAc.ac(this@AnaAktivite, it) },
                     cami = cami,
                     sesBilgisi = remember(surum, sesSurum, dil) {
@@ -221,40 +294,8 @@ class AnaAktivite : ComponentActivity() {
                         null
                     },
                     istekSuruyor = istekSuruyor,
-                    onNamazModu = {
-                        if (!istekSuruyor) {
-                            istekSuruyor = true
-                            val acik = cami?.modBitisMs != null
-                            val govde = if (acik) TelefonKomutu.namazModuKapat() else TelefonKomutu.namazModuAc(yuk, System.currentTimeMillis())
-                            kapsam.launch {
-                                val s = TelefonIstemcisi.gonder(this@AnaAktivite, TelefonKomutu.NAMAZ_MODU_YOLU, govde)
-                                istekSuruyor = false
-                                TelefondaAc.onay(
-                                    this@AnaAktivite,
-                                    s.sonuc == "acildi" || s.sonuc == "kapandi",
-                                    TelefonKomutu.modMetni(s.sonuc, s.bitisMs?.let { VakitHesabi.saat(it) }, dil),
-                                )
-                            }
-                        }
-                    },
-                    onCamiCevap = { cevap, yerId ->
-                        if (!istekSuruyor) {
-                            istekSuruyor = true
-                            kapsam.launch {
-                                val s = TelefonIstemcisi.gonder(
-                                    this@AnaAktivite,
-                                    TelefonKomutu.CAMI_CEVAP_YOLU,
-                                    TelefonKomutu.camiCevap(cevap, yerId),
-                                )
-                                istekSuruyor = false
-                                TelefondaAc.onay(
-                                    this@AnaAktivite,
-                                    s.sonuc == "tamam",
-                                    TelefonKomutu.camiMetni(cevap, s.sonuc, dil),
-                                )
-                            }
-                        }
-                    },
+                    onNamazModu = namazModu,
+                    onCamiCevap = camiCevap,
                 )
             }
         }
@@ -267,5 +308,10 @@ class AnaAktivite : ComponentActivity() {
 
         /** Yalnız debug derlemede okunur (bkz. `ekranGoruntusuKipi`); hat `--ez` ile verir. */
         const val EKRAN_GORUNTUSU = "ekran_goruntusu"
+        /** Yalnız ekran görüntüsü kipinde okunur. */
+        const val TELEFON_UZAKTA = "telefon_uzakta"
+
+        /** Aynı aktivite gün ekranını çizer: sistemin sağa kaydırması onu kapatıp ana ekrana döner. */
+        const val GUN = "gun"
     }
 }

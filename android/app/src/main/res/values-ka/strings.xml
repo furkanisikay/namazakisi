@@ -94,4 +94,6 @@
   <string name="asistan_vakit_okunamadi">ლოცვის დროის მონაცემები ვერ წავიკითხეთ.</string>
   <string name="asistan_isaretleme_yapilamadi">ლოცვა ვერ მოინიშნა.</string>
   <string name="asistan_aciklama">შეგიძლიათ იკითხოთ ლოცვის დროები, მიმდინარე ლოცვა შესრულებულად მონიშნოთ და ყიბლის ეკრანი გახსნათ.</string>
+  <string name="saatiniz_doldu">საათიც დაიმუხტა</string>
+  <string name="saat_sarjda_telefon_calar">დამუხტვისას საათი არ რეკავს; მის ნაცვლად ტელეფონი რეკავს.</string>
 </resources>

@@ -9,6 +9,7 @@ export const saat: Sozluk['saat'] = {
       'Sinni gaba sa ruqrusta, toysa sin cakkil xiinaa num ma ugutta. Gaba saaqatal ma alifinnaanik, sinni telefoon {dk} daqiiqa lakal xongolo yacee. Namaz Akışı sinni gaba saaqatal mali hinnay qusbisime wee tekkek, sinni telefoon saaku saaku {dk} daqiiqa raaqak xongolo yacee.',
     saatAciklamaIos:
       'Sinni gaba sa ruqrusta, toysa sin cakkil xiinaa num ma ugutta. Gaba saaqatal ma alifinnaanik, sinni iPhone {dk} daqiiqa lakal xongolo yacee.',
+    yedekAciklama: 'Gaba saaqatal ma alifinnaanik, sinni telefoon {dk} daqiiqa lakal xongolo yacee.',
     ikisiBaslik: 'Nammayal',
     ikisiAciklama: 'Gaba saaqat kee telefoon ittal xongolo yacen; gaba saaqatal alifteenik telefoon kaadu xiqta.',
     ikisiAciklamaIos: 'Gaba saaqat kee iPhone ittal xongolo yacen; gaba saaqatal alifteenik iPhone kaadu xiqta.',

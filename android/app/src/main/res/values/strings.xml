@@ -104,4 +104,6 @@
   <string name="asistan_vakit_okunamadi">Vakit bilgisi okunamadı.</string>
   <string name="asistan_isaretleme_yapilamadi">İşaretleme yapılamadı.</string>
   <string name="asistan_aciklama">Namaz vakitlerini sorabilir, şu anki vakti kılındı olarak işaretleyebilir ve Kıble ekranını açabilirsiniz.</string>
+  <string name="saatiniz_doldu">Saatiniz de doldu</string>
+  <string name="saat_sarjda_telefon_calar">Saatiniz şarjdayken çalmaz; o zaman telefonunuz çalar.</string>
 </resources>

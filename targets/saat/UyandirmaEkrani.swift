@@ -1,106 +1,53 @@
 import SwiftUI
 import WatchKit
 
-// SESSIZ UYANDIRMA EKRANI (#285 yeniden tasarim). Bilek titrerken uygulama acilinca
-// (sistem alarm uyarisindaki "Ac") ya da uygulama zaten acikken gosterilir. Iki dugme:
-// "Kildim" ve "Kapat". ERTELE YOK (sahip karari 2026-10-19).
-//
-// Dil ana ekranla AYNI: vaktin tonu (sabah safak moru, teheccud gece mavisi) zemine
-// ustten dogan isik olarak dusar; ikon ton daireli, saat SF Rounded. Hareket yalniz olayla:
-// ekran acilinca ikonun etrafindan TEK bir halka dalgasi yayilir (titresimle ayni an) ve
-// ikon bir kez seker; "Animasyonlari azalt" acikken hic oynamaz. 41 mm'de kaydirmadan sigar.
+// SESSIZ UYANDIRMA EKRANI (Wear `ui/UyandirmaAktivite.kt` ikizi). Bilek titrerken uygulama
+// acilinca (sistem alarm uyarisindaki "Ac") ya da uygulama zaten acikken gosterilir: vaktin
+// gokyuzu, iri saat, vaktin sonuna kalan. Iki dugme: "Kildim" ve kapat. ERTELE YOK (sahip
+// karari 2026-10-19).
 struct UyandirmaEkrani: View {
     let kayit: SaatUyandirmaKaydi
     @EnvironmentObject private var uyandirici: SaatUyandirici
-    @Environment(\.accessibilityReduceMotion) private var hareketAzalt
-    @State private var seke = 0
-    @State private var dalga = false
 
-    private var ikon: String { kayit.nafile ? "moon.stars.fill" : "sunrise.fill" }
-    /// Cizim anindaki dil (W5, telefondan gelir).
-    private var m: SaatMetinleri { SaatDili.metin }
-    private var vm: VakitMetinleri { SaatDili.vakit }
+    /// Cizim anindaki dil (telefondan gelir).
+    private var dil: String { SaatDili.kod }
+    private var m: SaatMetinleri { SaatMetinleri.dil(dil) }
+    private var vm: VakitMetinleri { VakitMetinleri.dil(dil) }
     private var ad: String { kayit.nafile ? m.teheccud : vm.ad("sabah") }
-    private var ton: Color { SaatGorunum.renk(kayit.nafile ? "yatsi" : "sabah") }
+    private var vakit: String { kayit.nafile ? "yatsi" : "imsak" }
 
     var body: some View {
-        ScrollView {
-            VStack(spacing: 4) {
-                // Ikon + ad TEK satir (41 mm'de iki dugme de kaydirmadan gorunsun — kanitlandi).
-                HStack(spacing: 6) {
-                    ZStack {
-                        Circle()
-                            .stroke(ton.opacity(dalga ? 0 : 0.7), lineWidth: 2)
-                            .scaleEffect(dalga ? 1.9 : 1)
-                        Circle()
-                            .fill(ton.opacity(0.25))
-                        Image(systemName: ikon)
-                            .symbolRenderingMode(.hierarchical)
-                            .foregroundStyle(ton)
-                            .font(.system(size: 15, weight: .semibold))
-                            .symbolEffect(.bounce, value: seke)
-                    }
-                    .frame(width: 30, height: 30)
-                    .accessibilityHidden(true)
-                    Text(ad)
-                        .font(SaatYaziTipi.stil(.headline))
-                        .lineLimit(1)
+        TamEkran {
+            SahneZemini(gokyuzu: vakit, kandil: true)
+            TimelineView(.everyMinute) { baglam in
+                let simdi = SaatDeposu.simdiMs(baglam.date)
+                let saat = SaatDeposu.saatMetni(simdi)
+                let kalan = kalanMetni(simdi)
+                YaziBlogu(aciklama: "\(ad), \(saat). \(kalan)") {
+                    SahneYazisi(metin: ad, boy: 9.8, renk: SahneRengi.vakit(vakit))
+                    SahneYazisi(metin: saat, boy: 23).monospacedDigit()
+                    SahneYazisi(metin: kalan, boy: 8.4, renk: SahneRengi.alt, agirlik: .medium)
                 }
-                Text(Date(), style: .time)
-                    .font(SaatYaziTipi.boy(30, agirlik: .semibold, tasarim: .rounded))
-                    .monospacedDigit()
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.6)
-                Label {
-                    Text(SaatDeposu.saatMetni(kayit.sonMs)).monospacedDigit()
-                } icon: {
-                    Image(systemName: kayit.nafile ? "sun.horizon.fill" : "hourglass.bottomhalf.filled")
-                }
-                .font(SaatYaziTipi.stil(.footnote))
-                .foregroundStyle(.secondary)
-                .accessibilityElement(children: .ignore)
-                .accessibilityLabel(m.bicim(kayit.nafile ? m.imsakSaat : m.vaktinSonu, ["saat": SaatDeposu.saatMetni(kayit.sonMs)]))
-                HStack(spacing: 6) {
-                    Button {
-                        uyandirici.kildim()
-                    } label: {
-                        Label(vm.kildim, systemImage: "checkmark")
-                            .font(SaatYaziTipi.stil(.headline))
-                            .lineLimit(1)
-                            .minimumScaleFactor(0.7)
-                            .frame(maxWidth: .infinity)
-                    }
-                    .tint(ton)
-                    .buttonStyle(.borderedProminent)
-                    .accessibilityLabel(m.bicim(m.kildimErisim, ["ad": ad]))
-                    Button {
-                        uyandirici.kapat()
-                    } label: {
-                        Image(systemName: "xmark")
-                            .font(.body.weight(.semibold))
-                    }
-                    .frame(width: 52)
-                    .accessibilityLabel(m.uyandirmayiKapatin)
-                }
-                .padding(.top, 4)
             }
-            .padding(.horizontal, 2)
+            AltSira {
+                SahneDugmesi(simge: "checkmark", etiket: vm.kildim, tur: .ana, aciklama: m.bicim(m.kildimErisim, ["ad": ad])) {
+                    uyandirici.kildim()
+                }
+                SahneDugmesi(simge: "xmark", aciklama: m.uyandirmayiKapatin) { uyandirici.kapat() }
+            }
         }
         // Tam ekran kapagin sistem "X"i uyandirmayi cevapsiz kapatirdi: kapatmanin tek yolu
-        // "Kapat" (telefonun yedegini de susturur). Zemin: vaktin isigi ustten.
-        .background(
-            ZStack {
-                Color.black
-                RadialGradient(colors: [ton.opacity(0.45), .clear], center: .top, startRadius: 0, endRadius: 220)
-            }
-            .ignoresSafeArea()
-        )
+        // buradaki dugme (telefonun yedegini de susturur).
         .toolbar(.hidden, for: .navigationBar)
         .interactiveDismissDisabled()
-        .onAppear {
-            guard !hareketAzalt else { return }
-            seke += 1
-            withAnimation(.easeOut(duration: 1.2)) { dalga = true }
-        }
+    }
+
+    /// "Güneşe 25 dk": sabahin sonu gunes, teheccudun sonu imsaktir.
+    private func kalanMetni(_ simdi: Int64) -> String {
+        let ara = SaatSureMetinleri.dil(dil)
+        let sure = SaatSure.parcalar(kalanMs: kayit.sonMs - simdi, saniyesiz: true, dil: dil)
+            .map { $0.sayi + ara.birimAyirici + $0.birim }
+            .joined(separator: ara.parcaAyirici)
+        return SaatSahneMetinleri.dil(dil).girise(kayit.nafile ? "imsak" : "gunes") + " " + sure
     }
 }

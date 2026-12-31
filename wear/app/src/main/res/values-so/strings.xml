@@ -65,7 +65,7 @@
     <string name="kildim_onayi">Xaqiiji Waan tukaday</string>
     <string name="vazgecin">Ka noqo</string>
     <string name="vazgec">Ka noqo</string>
-    <string name="kerahat_vaktindesiniz">Hadda waa waqti makruuh ah.</string>
+    <string name="gurub_namaza_dur">Salaadda oog intaan qorraxdu dhicin</string>
     <string name="kilindi_dua">La tukaday. %1$s</string>
     <!-- Namaz modu (ui/CamiSatirlari) -->
     <string name="namaz_modu_acik_aciklama">Qaabka Salaadda waa shidan yahay, wuxuu dhammaanayaa %1$s. Taabo si aad u damiso</string>
@@ -155,4 +155,5 @@
     <string name="cami_erisim">%1$s: %2$s. %3$s</string>
     <string name="telefonda_acildi">Waxaa laga furay taleefankaaga</string>
     <string name="telefona_ulasilamadi">Taleefankaaga lama gaari karo</string>
+    <string name="pil_vakte_yetmeyebilir">Batariga saacaddu wuu sii dhammaanayaa. Taleefankaaga qaado.</string>
 </resources>

@@ -217,6 +217,10 @@ esitMi(depo.bekleyenler().count, 1, "esik altinda basarisiz oge kuyrukta kalir")
 depo.basarisiz(ilkId)
 esitMi(depo.bekleyenler().count, 0, "zehirli oge esikte duser")
 
+depo.kildimEkle(tarih: "2026-06-21", vakit: "ikindi", kaynak: "saat", simdiMs: 2)
+depo.kildimEkle(tarih: "2026-06-21", vakit: "ikindi", kaynak: "saat", simdiMs: 3, geri: true)
+esitMi(depo.bekleyenler().contains { $0.vakit == "ikindi" }, false, "geri al bekleyen Kildim'in yerine gecer")
+esitMi(depo.bekleyenleriJson().contains("\"geri\":true"), true, "JS geri almayi gorur")
 depo.kildimEkle(tarih: "2026-06-21", vakit: "ikindi", kaynak: "siri", simdiMs: 3)
 let ikinciId = try! JSONDecoder().decode([JsOgesi].self, from: depo.bekleyenleriJson().data(using: .utf8)!).first!.id
 depo.tamamlandi(ikinciId)

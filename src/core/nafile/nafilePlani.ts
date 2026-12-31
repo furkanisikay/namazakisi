@@ -119,6 +119,8 @@ export interface NafileBildirimPlani {
      * `anonsMetni` ÇÖZÜLMÜŞ nafile anons cümlesidir (yer tutucu içermez).
      */
     uyari: UyariPlani;
+    /** Saat yedeği: telefonun saate soracağı özgün an ve o anın metni. */
+    erken?: { zaman: Date; baslik: string; govde: string };
 }
 
 /**
@@ -248,6 +250,9 @@ export function nafilePlaniOlustur(
                     tarih: iso,
                     zaman: new Date(zamanMs),
                     ...nafileBildirimMetni(girdi),
+                    ...(zamanMs > ozgunMs && ozgunMs > simdi.getTime()
+                        ? { erken: { zaman: t.zaman, ...nafileBildirimMetni({ ...girdi, kalanDk: t.uyari.kalanDk }) } }
+                        : {}),
                     uyandirma,
                     yon: ayar.yon,
                     son: p.bitis,

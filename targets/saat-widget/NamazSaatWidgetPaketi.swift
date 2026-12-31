@@ -10,5 +10,12 @@ import WidgetKit
 struct NamazSaatWidgetPaketi: WidgetBundle {
     var body: some Widget {
         NamazSaatKomplikasyonu()
+        NamazSaatIlerleme()
+        NamazSaatKible()
+        NamazSaatTesbihat()
+        if #available(watchOS 26.0, *) {
+            NamazSaatKildimKontrolu()
+            NamazSaatKibleKontrolu()
+        }
     }
 }

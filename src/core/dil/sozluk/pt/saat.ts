@@ -9,6 +9,7 @@ export const saat: Sozluk['saat'] = {
       'Só o pulso vibra, por isso quem dorme ao seu lado não acorda. Se não o desligar no relógio, o telemóvel toca como reserva {dk} minutos depois. Se o Namaz Akışı não estiver no relógio ou não estiver atualizado, o telemóvel toca {dk} minutos mais tarde todas as manhãs.',
     saatAciklamaIos:
       'Só o pulso vibra, por isso quem dorme ao seu lado não acorda. Se não o desligar no relógio, o iPhone toca como reserva {dk} minutos depois.',
+    yedekAciklama: 'Se não o desligar no relógio, o telemóvel toca como reserva {dk} minutos depois.',
     ikisiBaslik: 'Em ambos',
     ikisiAciklama: 'O relógio e o telemóvel tocam ao mesmo tempo; desligar no relógio também silencia o telemóvel.',
     ikisiAciklamaIos: 'O relógio e o iPhone tocam ao mesmo tempo; desligar no relógio também silencia o iPhone.',

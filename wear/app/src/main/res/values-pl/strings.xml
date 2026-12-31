@@ -65,7 +65,7 @@
     <string name="kildim_onayi">Potwierdź „Odprawiono”</string>
     <string name="vazgecin">Anuluj</string>
     <string name="vazgec">Anuluj</string>
-    <string name="kerahat_vaktindesiniz">Teraz jest czas niezalecany.</string>
+    <string name="gurub_namaza_dur">Stań do modlitwy przed zachodem słońca</string>
     <string name="kilindi_dua">Odprawiona. %1$s</string>
     <!-- Namaz modu (ui/CamiSatirlari) -->
     <string name="namaz_modu_acik_aciklama">Tryb modlitwy wł., koniec %1$s. Dotknij, aby wyłączyć</string>
@@ -155,4 +155,5 @@
     <string name="cami_erisim">%1$s: %2$s. %3$s</string>
     <string name="telefonda_acildi">Otwarto na telefonie</string>
     <string name="telefona_ulasilamadi">Telefon jest nieosiągalny</string>
+    <string name="pil_vakte_yetmeyebilir">Bateria zegarka się wyczerpuje. Proszę zabrać telefon ze sobą.</string>
 </resources>
