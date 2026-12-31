@@ -28,11 +28,13 @@ interface Props extends Pick<DuvarOnizlemeProps, 'ayar' | 'ayet' | 'foto' | 'yaz
   ustPay: number;
   altPay: number;
   onKapat: () => void;
+  /** Kendiliğinden kapanmayan önizlemede kapatma düğmesi görünür (dokunuş yine her yerde kapatır). */
+  kapatmaGoster?: boolean;
   /** Sürüklenen yazının yeni yeri; `bitti` parmak kalkınca. */
   onYazi: (yazi: Partial<DuvarKagidiAyari['yazi']>, bitti: boolean) => void;
 }
 
-export const KilitOnizleme: React.FC<Props> = ({ kip, platform, genislik, yukseklik, ustPay, altPay, onKapat, onYazi, ...cizim }) => {
+export const KilitOnizleme: React.FC<Props> = ({ kip, platform, genislik, yukseklik, ustPay, altPay, onKapat, kapatmaGoster = false, onYazi, ...cizim }) => {
   const renkler = useRenkler();
   const s = useMetin();
   const azalt = useHareketAzalt();
@@ -163,6 +165,11 @@ export const KilitOnizleme: React.FC<Props> = ({ kip, platform, genislik, yuksek
             ) : null}
           </DuvarOnizleme>
         </Animated.View>
+        {kapatmaGoster && kip === 'tam' ? (
+          <View testID="gunun-ayeti-onizleme-kapat" pointerEvents="none" style={{ position: 'absolute', end: 14, top: ustPay, width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center', backgroundColor: `${renk}24` }}>
+            <FontAwesome5 name="times" size={17} color={renk} />
+          </View>
+        ) : null}
       </Pressable>
     </Animated.View>
   );

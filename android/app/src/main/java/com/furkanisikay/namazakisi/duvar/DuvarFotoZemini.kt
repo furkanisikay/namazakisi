@@ -67,10 +67,7 @@ object DuvarFotoZemini {
             yon == ExifInterface.ORIENTATION_TRANSPOSE || yon == ExifInterface.ORIENTATION_TRANSVERSE
         val gw = if (yanYatik) sinir.outHeight else sinir.outWidth
         val gh = if (yanYatik) sinir.outWidth else sinir.outHeight
-        // Kaynak pikseli başına ekran pikseli; kırpılan bölge ekrana bu oranla büyür.
-        val olcek = maxOf(w.toDouble() / gw, h.toDouble() / gh) * a.yakinlik
-        var ornek = 1
-        while (ornek * 2 <= 1.0 / olcek) ornek *= 2
+        val ornek = DuvarCizim.fotoOrnegi(gw, gh, w, h, a.yakinlik)
         val ham = BitmapFactory.decodeFile(
             dosya.path,
             BitmapFactory.Options().apply {

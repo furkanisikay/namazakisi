@@ -72,6 +72,8 @@ export const KilitKurulumPaneli: React.FC<Props> = ({ onKapat, onNasilDuracak, .
         ))}
         {/* Vakte uyan gök, Kısayollar'ın çalıştığı andaki göktür: gün içinde ek otomasyon gerekir. */}
         {gunluk && ayar.vakteUysun && gokMu(ayar.zemin) ? <NotSatiri testID="gunun-ayeti-vakte-uysun-ios" metin={m.duvar.vakteUysunIos} style={{ marginTop: 12 }} /> : null}
+        {/* Android'de onay penceresindeki notun karşılığı. */}
+        <NotSatiri metin={m.ayar.arapcaNot} style={{ marginTop: 12 }} />
         <View style={{ flexDirection: 'row', gap: 10, marginTop: 16 }}>
           <PanelDugmesi testID="gunun-ayeti-nasil-duracak" ikon="eye" metin={m.ekran.nasilDuracak} onPress={onNasilDuracak} />
           <PanelDugmesi testID="gunun-ayeti-kisayollar" ana ikon="external-link-alt" metin={m.ios.kisayollariAcin} onPress={() => void Linking.openURL(KISAYOLLAR_ADRESI).catch(() => undefined)} />

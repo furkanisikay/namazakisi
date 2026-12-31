@@ -20,6 +20,7 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     paylasilamadi: 'Di makapag-share sa device ini.',
     gorselPaylasin: 'I-share sa ladawan',
     logoGoster: 'Logo',
+    arapcaSigmiyor: 'Di masulud su Arab sa larawan ini.',
     hikayeNotu: 'Ma-share sa Instagram, WhatsApp endu salakaw pan.',
     dun: 'Kagay',
     mealYok: 'Da pan salin sa basa ini; su sulat a Arab i ipailay.',

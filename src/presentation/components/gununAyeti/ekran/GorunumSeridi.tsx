@@ -6,10 +6,10 @@ import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
 import { useRenkler } from '../../../../core/theme';
 import { gokMu } from '../../../../core/icerik/duvarCizimi';
 import { DUVAR_GOKLERI, GOK_SAHNELERI } from '../../../../core/icerik/duvarTasarimi';
-import { VARSAYILAN_DUVAR_AYARI, type DuvarKagidiAyari, type DuvarZemini } from '../../../../core/icerik/gununAyetiYuku';
+import { type DuvarKagidiAyari, type DuvarZemini } from '../../../../core/icerik/gununAyetiYuku';
 import { useHareketAzalt } from '../../../hooks/useHareketAzalt';
 import { useMetin } from '../../../hooks/useMetin';
-import { DuvarSahnesi, type FotoKaynagi } from '../duvar/DuvarSahnesi';
+import { ZeminKaresi, type FotoKaynagi } from '../duvar/DuvarSahnesi';
 import { zeminEtiketi } from '../duvar/duvarEtiketleri';
 
 export type Gorunum = 'vakit' | DuvarZemini;
@@ -37,7 +37,7 @@ const VakitlerKaresi: React.FC = () => {
         ))}
       </Defs>
       {DUVAR_GOKLERI.map((g, i) => (
-        <Rect key={g} x={i * dilim} y={0} width={dilim + 0.5} height={Y} fill={`url(#serit-${g})`} />
+        <Rect key={g} x={i * dilim} y={0} width={dilim + 0.5} height={Y + 1} fill={`url(#serit-${g})`} />
       ))}
     </Svg>
   );
@@ -69,7 +69,7 @@ export const GorunumSeridi: React.FC<Props> = React.memo(({ secili, foto, onSec 
     if (g === 'vakit') return <VakitlerKaresi />;
     if (g === 'foto')
       return foto ? <Image source={{ uri: foto.uri }} resizeMethod="resize" style={{ width: G, height: Y }} /> : <FontAwesome5 name="image" size={20} color={renkler.birincil} />;
-    return <DuvarSahnesi genislik={G} yukseklik={Y} ayar={{ ...VARSAYILAN_DUVAR_AYARI, zemin: g, paletRenk: renkler.birincil }} kutu={null} susGoster={false} kimlik={`serit-${g}`} />;
+    return <ZeminKaresi zemin={g} paletRenk={renkler.birincil} genislik={G} yukseklik={Y} kimlik={`serit-${g}`} />;
   };
 
   return (
