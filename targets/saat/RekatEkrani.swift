@@ -140,7 +140,7 @@ struct RekatEkrani: View {
         VStack(spacing: 10) {
             if let soru = r.soru {
                 Text(soru).font(SaatYaziTipi.stil(.headline)).multilineTextAlignment(.center).minimumScaleFactor(0.6)
-                Button(r.plan?.metin("kildim") ?? "") { r.soruKildim() }.tint(SaatGorunum.yesil)
+                Button(r.plan?.metin("kildim") ?? "") { r.soruKildim() }.tint(SahneRengi.eylem)
                 Button(role: .cancel) { r.soruyuKapat() } label: { Image(systemName: "xmark") }
             } else if r.oturum != nil {
                 Text(r.sayiyor ? r.plan?.metin("rekat", n: r.rekat) ?? "" : r.plan?.metin("tekbir") ?? "")
@@ -149,15 +149,15 @@ struct RekatEkrani: View {
                     .minimumScaleFactor(0.5)
                 Button(r.plan?.metin("durdur") ?? "") { r.durdur() }
             } else {
-                Image(systemName: "figure.mind.and.body").font(.system(size: 40)).foregroundStyle(SaatGorunum.yesil)
+                Image(systemName: "figure.mind.and.body").font(.system(size: 40)).foregroundStyle(SahneRengi.eylem)
                 Button(r.plan?.metin("say") ?? "") { r.basla() }
-                    .tint(SaatGorunum.yesil)
+                    .tint(SahneRengi.eylem)
                     .disabled(!r.sayar || r.plan == nil)
             }
         }
         .padding(.horizontal, 6)
         .navigationTitle(r.plan?.metin("say") ?? "")
-        .containerBackground(SaatGorunum.yesil.opacity(0.22).gradient, for: .navigation)
+        .containerBackground(SahneRengi.eylem.opacity(0.22).gradient, for: .navigation)
         .onAppear { r.planiOku(); r.objectWillChange.send() }
     }
 }
