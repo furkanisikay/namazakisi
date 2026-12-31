@@ -1831,6 +1831,20 @@ for c in dunyaOrnek.cizimler {
     }
 }
 
+// MARK: - 16) Bildirimdeki "Kildim" (BildirimKildimAboneligi) — saf kararlar
+
+esitMi(BildirimKildimKarari.kayitVaktiMi("imsak"), true, "bildirim kildim: imsak kayit kodu")
+esitMi(BildirimKildimKarari.kayitVaktiMi("sabah"), false, "bildirim kildim: sabah kuyruga girmez")
+esitMi(BildirimKildimKarari.kayitVaktiMi("gunes"), false, "bildirim kildim: gunes namaz degil")
+esitMi(BildirimKildimKarari.widgetKodu("imsak"), "sabah", "bildirim kildim: imsak → sabah")
+esitMi(BildirimKildimKarari.widgetKodu("ogle"), "ogle", "bildirim kildim: ogle aynen")
+esitMi(BildirimKildimKarari.gunMu("2026-03-01"), true, "bildirim kildim: gecerli gun")
+esitMi(BildirimKildimKarari.gunMu("2026-02-30"), false, "bildirim kildim: olmayan gun")
+esitMi(BildirimKildimKarari.gunMu("2026-3-1"), false, "bildirim kildim: bicimsiz gun")
+esitMi(BildirimKildimKarari.oncekiGun("2026-03-01"), "2026-02-28", "bildirim kildim: ay donumu")
+esitMi(BildirimKildimKarari.oncekiGun("2027-01-01"), "2026-12-31", "bildirim kildim: yil donumu")
+esitMi(BildirimKildimKarari.oncekiGun("2026-03-30"), "2026-03-29", "bildirim kildim: yaz saati gunu kaymaz")
+
 // MARK: - Sonuc
 
 if hatalar.isEmpty {

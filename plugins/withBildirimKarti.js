@@ -29,6 +29,7 @@ const SAHNELER = path.join(KAYNAK, 'sahneler');
 const KATEGORILER = [
   'resimli_category',
   'muhafiz_category',
+  'ios_cami_category',
   'muhasebe_tek_category',
   'muhasebe_coklu_category',
   'vakit_bildirim',

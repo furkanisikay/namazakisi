@@ -248,6 +248,7 @@ export const cami: Sozluk['cami'] = {
     modKapali: 'Mode juulde hino haani huɓɓineede ngam deƴƴinde talifon e juulirde.',
     acin: 'Huɓɓinee',
     camidesiniz: 'Hiɗon e juulirde · {ad}',
+    camidesinizKisa: 'Hiɗon e juulirde',
     camideDegilim: 'Mi alaa e juulirde',
     camideMisiniz: 'Hiɗon e juulirde? · {ad}',
     hayirErisim: 'Aa’a, mi alaa e juulirde',
@@ -344,5 +345,14 @@ export const cami: Sozluk['cami'] = {
     hemenCalistir: 'Suɓee Run Immediately e automation ndee. So on dobii tintinal waqutu juulde, iPhone mon hino waylo e Focus Juulde.',
     kisayollariAcin: 'Udditee Shortcuts',
     kisayollarAcilamadi: 'Shortcuts udditaaki. Jaaɓngal ngal hino waawi momteede; hiɗon mbaawi aafde ngal iwrude e App Store.',
+  },
+  /** iPhone camiden çıkış sorusu (Android `camigeofence_kildiniz_mi` ile aynı söz). */
+  kildinizMi: {
+    sabah: 'On juulii Subaka?',
+    ogle: 'On juulii Fanaa?',
+    ikindi: 'On juulii Alansaraa?',
+    aksam: 'On juulii Futuroo?',
+    yatsi: 'On juulii Geeƴe?',
+    cuma: 'On juulii Juma?',
   },
 };

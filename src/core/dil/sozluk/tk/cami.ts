@@ -244,6 +244,7 @@ export const cami: Sozluk['cami'] = {
     modKapali: 'Metjitde telefony sessizleşdirmek üçin Namaz tertibi açyk bolmaly.',
     acin: 'Açyň',
     camidesiniz: 'Metjitdesiňiz · {ad}',
+    camidesinizKisa: 'Metjitdesiňiz',
     camideDegilim: 'Men metjitde däl',
     camideMisiniz: 'Metjitdemisiňiz? · {ad}',
     hayirErisim: 'Ýok, men metjitde däl',
@@ -340,5 +341,14 @@ export const cami: Sozluk['cami'] = {
     hemenCalistir: 'Awtomatlaşdyrmada Run Immediately saýlaň. Namaz wagty habarnamasyna basanyňyzda iPhone-yňyz Namaz Fokusyna geçýär.',
     kisayollariAcin: 'Gysga ýollary açyň',
     kisayollarAcilamadi: 'Gysga ýollar açylmady. Programma pozulan bolmagy mümkin; ony App Store-dan gurup bilersiňiz.',
+  },
+  /** iPhone camiden çıkış sorusu (Android `camigeofence_kildiniz_mi` ile aynı söz). */
+  kildinizMi: {
+    sabah: 'Ertir namazyny okadyňyzmy?',
+    ogle: 'Öýle namazyny okadyňyzmy?',
+    ikindi: 'Ikindi namazyny okadyňyzmy?',
+    aksam: 'Agşam namazyny okadyňyzmy?',
+    yatsi: 'Ýassy namazyny okadyňyzmy?',
+    cuma: 'Juma namazyny okadyňyzmy?',
   },
 };

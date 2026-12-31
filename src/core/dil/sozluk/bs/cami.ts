@@ -253,6 +253,7 @@ export const cami: Sozluk['cami'] = {
     modKapali: 'Za utišavanje u džamiji mora biti uključen Režim namaza.',
     acin: 'Uključite',
     camidesiniz: 'U džamiji ste · {ad}',
+    camidesinizKisa: 'U džamiji ste',
     camideDegilim: 'Nisam u džamiji',
     camideMisiniz: 'Jeste li u džamiji? · {ad}',
     hayirErisim: 'Ne, nisam u džamiji',
@@ -349,5 +350,14 @@ export const cami: Sozluk['cami'] = {
     hemenCalistir: 'U automatizaciji odaberite Pokreni odmah. Kada dodirnete obavještenje o vaktu, iPhone prelazi u Fokus Namaz.',
     kisayollariAcin: 'Otvorite Prečice',
     kisayollarAcilamadi: 'Prečice se nisu mogle otvoriti. Aplikacija je možda izbrisana; možete je instalirati s App Storea.',
+  },
+  /** iPhone camiden çıkış sorusu (Android `camigeofence_kildiniz_mi` ile aynı söz). */
+  kildinizMi: {
+    sabah: 'Jeste li klanjali sabah-namaz?',
+    ogle: 'Jeste li klanjali podne-namaz?',
+    ikindi: 'Jeste li klanjali ikindija-namaz?',
+    aksam: 'Jeste li klanjali akšam-namaz?',
+    yatsi: 'Jeste li klanjali jacija-namaz?',
+    cuma: 'Jeste li klanjali džuma-namaz?',
   },
 };

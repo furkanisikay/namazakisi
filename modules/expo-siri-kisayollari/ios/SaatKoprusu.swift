@@ -124,14 +124,19 @@ public final class SaatKoprusu: NSObject, WCSessionDelegate, @unchecked Sendable
      * kaydi okuyup alarmi yine kaldirir.
      */
     static func alarmKitYedeginiIptalEt(_ id: String) {
-        guard let sinif = NSClassFromString("NamazAlarmPlanlayici") as? NSObject.Type else { return }
+        alarmKitYedekleriniIptalEt([id])
+    }
+
+    /// Bildirimdeki "Kildim" (`BildirimKildimAboneligi`): vaktin tum AlarmKit alarmlari.
+    static func alarmKitYedekleriniIptalEt(_ kimlikler: [String]) {
+        guard !kimlikler.isEmpty, let sinif = NSClassFromString("NamazAlarmPlanlayici") as? NSObject.Type else { return }
         let nesne = sinif.init()
         let secici = NSSelectorFromString("iptalEt:::")
         guard nesne.responds(to: secici), let imp = nesne.method(for: secici) else { return }
         typealias Iptal = @convention(c) (AnyObject, Selector, NSArray, Bool, @escaping @convention(block) () -> Void) -> Void
         let cagri = unsafeBitCast(imp, to: Iptal.self)
         // calaniDurdur = true: saatte kapatilan uyandirmanin telefon alarmi CALIYORSA da sussun.
-        cagri(nesne, secici, [id] as NSArray, true, {})
+        cagri(nesne, secici, kimlikler as NSArray, true, {})
     }
 
     // MARK: - WCSessionDelegate

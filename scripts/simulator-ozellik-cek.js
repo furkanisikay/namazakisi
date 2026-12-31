@@ -597,6 +597,20 @@ async function sahurdaAc(dk) {
         }
         if (await getir(/cami-osm:|Haritalar’da görün/i, 'camiler', { ust: 0.15, alt: 0.6 })) cek('24-namazda-sessiz-camiler');
         if (await getir(/kisayollari-ac|Kısayollar'ı açın/i, 'kisayollar', { ust: 0.4, alt: 0.85 })) cek('25-namazda-sessiz-vakit');
+
+        // Cami bildirimi acik, konum izni "Her zaman" degil: neden + "Acin"; "Cami degil" denen yer + "Geri alin".
+        try {
+            s.simctl('privacy', UDID || 'booted', 'revoke', 'location', BUNDLE);
+        } catch {
+            /* izin zaten yok */
+        }
+        await temizAcilis('cami');
+        if (!(await ayarlaraGit())) return;
+        if (!(await kaydirarakDokun(new RegExp(`^${m('Namazda sessiz')}\\.`, 'i'), 'namazda sessiz satiri', 'namazda-sessiz-cami', { bekle: 4000 }))) return;
+        cek('23b-namazda-sessiz-cami-izin');
+        // iPhone'da da Camilerim haritasi: kendi yer ekleme, favori, "Cami degil".
+        const satir = await getir(/^camilerim$|Camilerim, yakındaki camilerin haritası/i, 'camilerim-satiri', { ust: 0.2, alt: 0.8 });
+        if (satir && (await dokun(satir.ogeler, /^camilerim$|Camilerim, yakındaki camilerin haritası/i, 'camilerim', { bekle: 8000 }))) cek('23c-camilerim-harita');
     });
 
     await bolum('oruc', async () => {

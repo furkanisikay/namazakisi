@@ -30,6 +30,7 @@
 import { konumDegisimBildirimiGerekliMi } from '../../core/konum/konumDegisimBildirimi';
 import { konumYaymasiGerekliMi } from '../../core/konum/konumYaymaKarari';
 import { konumDegisimBildirimiGonder } from './KonumBildirimServisi';
+import { Platform } from 'react-native';
 import * as Location from 'expo-location';
 import * as TaskManager from 'expo-task-manager';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -37,6 +38,8 @@ import { otoKonumKaydiniYamala } from '../../data/local/LocalKonumServisi';
 import { mesafeHesapla } from '../../core/utils/MesafeHesaplayici';
 import { Logger } from '../../core/utils/Logger';
 import { baglamHazir } from './baglamHazir';
+import { iosCamiBildirimiAcikMi, iosCamiBolgeleriniHazirla, iosCamiOlayiniIsle } from './IosCamiBildirimServisi';
+import { iosCamiBolgesiMi } from '../../core/cami/iosCamiKarari';
 import { konumTazeMi, olayIslenebilirMi } from '../../core/utils/geofenceKararYardimcisi';
 import { konumDegistiUygula } from './KonumDegisikligiServisi';
 import { BILINMEYEN_SISTEM_DURUMU, konumDogrulugunuSinirla } from '../../core/sistem/sistemDurumu';
@@ -110,7 +113,11 @@ async function aktifProfilGetir(): Promise<TakipProfilKonfigurasyonu> {
  * olay yolunda ise `konumTazeMi` ile engellenir.
  */
 export async function bolgeyiKaydet(lat: number, lng: number, yaricap: number): Promise<void> {
+    // iPhone cami bölgeleri AYNI listeye girer: iOS bölgeleri uygulama genelinde ortaktır,
+    // ayrı görev expo'nun yeniden kurulumunda (hepsini siler) birbirini düşürürdü.
+    const camiBolgeleri = Platform.OS === 'ios' ? await iosCamiBolgeleriniHazirla(lat, lng) : [];
     await Location.startGeofencingAsync(KONUM_GEOFENCE_GOREVI, [
+        ...camiBolgeleri,
         {
             identifier: AKTIF_BOLGE_KIMLIGI,
             latitude: lat,
@@ -121,6 +128,15 @@ export async function bolgeyiKaydet(lat: number, lng: number, yaricap: number): 
             notifyOnExit: true,
         },
     ]);
+}
+
+async function takipAyariAcikMi(): Promise<boolean> {
+    try {
+        const ham = await AsyncStorage.getItem(KONUM_TAKIP_AYARLARI_ANAHTAR);
+        return ham ? JSON.parse(ham).aktif === true : false;
+    } catch {
+        return false;
+    }
 }
 
 /**
@@ -188,6 +204,12 @@ TaskManager.defineTask(KONUM_GEOFENCE_GOREVI, async ({ data, error }: TaskManage
         return;
     }
 
+    if (data && iosCamiBolgesiMi(data.region?.identifier)) {
+        await baglamHazir();
+        await iosCamiOlayiniIsle(data.eventType === Location.LocationGeofencingEventType.Enter, data.region.identifier as string);
+        return;
+    }
+
     if (!data || data.eventType !== Location.LocationGeofencingEventType.Exit) {
         // Giriş olayı beklenmiyor (notifyOnEnter:false) — gelirse yok say.
         return;
@@ -206,8 +228,11 @@ TaskManager.defineTask(KONUM_GEOFENCE_GOREVI, async ({ data, error }: TaskManage
 
         const konumAyarlari = JSON.parse(konumAyarlariJson);
 
-        // GPS modu degilse cik
-        if (konumAyarlari.konumModu !== 'oto') {
+        // GPS modu ya da takip kapalıysa konum yazılmaz. iPhone cami bildirimi bölgeleri takipten
+        // bağımsız kurabildiği için orada takip ayarı ayrıca sorulur; açıksa yalnız bölgeler taşınır.
+        const takipAcik = konumAyarlari.konumModu === 'oto' && (Platform.OS !== 'ios' || (await takipAyariAcikMi()));
+        const yalnizBolgeTasi = !takipAcik && (await iosCamiBildirimiAcikMi());
+        if (!takipAcik && !yalnizBolgeTasi) {
             Logger.info('KonumTakip', 'GPS modu aktif degil');
             return;
         }
@@ -266,6 +291,8 @@ TaskManager.defineTask(KONUM_GEOFENCE_GOREVI, async ({ data, error }: TaskManage
         } catch (kayitHatasi) {
             Logger.error('KonumTakip', 'Bolge yeniden kurulamadi:', kayitHatasi);
         }
+
+        if (yalnizBolgeTasi) return;
 
         await yeniKonumuUygula(yeniLat, yeniLng, profil.mesafe, {
             sonGeofenceOlayi: new Date(simdi).toISOString(),
@@ -453,33 +480,7 @@ export class KonumTakipServisi {
      */
     public async baslat(): Promise<boolean> {
         try {
-            // 1. Once foreground izni kontrol et ve iste
-            const { status: mevcutOnPlanIzni } = await Location.getForegroundPermissionsAsync();
-            Logger.info('KonumTakip', 'Mevcut on plan izni:', mevcutOnPlanIzni);
-
-            if (mevcutOnPlanIzni !== 'granted') {
-                const { status: onPlanIzni } = await Location.requestForegroundPermissionsAsync();
-                if (onPlanIzni !== 'granted') {
-                    Logger.info('KonumTakip', 'On plan izni reddedildi');
-                    return false;
-                }
-            }
-
-            // 2. Arka plan izni kontrol et
-            const { status: mevcutArkaPlanIzni, canAskAgain } = await Location.getBackgroundPermissionsAsync();
-            Logger.info('KonumTakip', 'Mevcut arka plan izni:', { izin: mevcutArkaPlanIzni, tekrarSorulabilir: canAskAgain });
-
-            if (mevcutArkaPlanIzni !== 'granted') {
-                // Android 11+ icin requestBackgroundPermissionsAsync() sistem ayarlarini acar
-                Logger.info('KonumTakip', 'Arka plan izni isteniyor (Android 11+ icin ayarlar sayfasi acilacak)...');
-                const { status: arkaPlanIzni } = await Location.requestBackgroundPermissionsAsync();
-                Logger.info('KonumTakip', 'Arka plan izni sonucu:', arkaPlanIzni);
-
-                if (arkaPlanIzni !== 'granted') {
-                    Logger.info('KonumTakip', 'Arka plan izni reddedildi veya beklemede');
-                    return false;
-                }
-            }
+            if (!(await this.izinleriIste())) return false;
 
             // 3. Surum gecisi: eski foreground service'li gorev varsa durdur.
             await eskiTakipGoreviniTemizle();
@@ -516,6 +517,70 @@ export class KonumTakipServisi {
             Logger.error('KonumTakip', 'Baslama hatasi:', e);
             return false;
         }
+    }
+
+    /**
+     * iPhone cami bildirimi için bölgeleri kurar; konum takibi ayarına DOKUNMAZ (takip kapalıysa
+     * kapalı kalır, konum yazılmaz). Takip açıksa aynı liste yeniden kurulur, zararı yok.
+     */
+    public async camiIzlemesiniKur(): Promise<'tamam' | 'izinYok' | 'konumYok'> {
+        try {
+            if (!(await this.izinleriIste())) return 'izinYok';
+            const profil = await aktifProfilGetir();
+            const merkez = await this.bolgeMerkeziniBelirle(profil);
+            if (!merkez) return 'konumYok';
+            await bolgeyiKaydet(merkez.lat, merkez.lng, profil.mesafe);
+            return 'tamam';
+        } catch (e) {
+            Logger.error('KonumTakip', 'Cami izlemesi kurulamadi:', e);
+            return 'konumYok';
+        }
+    }
+
+    /** Cami bildirimi kapanınca: takip açıksa bölgeler camisiz yeniden kurulur, değilse izleme biter. */
+    public async camiIzlemesiniKapat(): Promise<void> {
+        try {
+            if ((await this.ayarlariGetir()).aktif) {
+                await this.yenidenBaslat();
+                return;
+            }
+            if (await TaskManager.isTaskRegisteredAsync(KONUM_GEOFENCE_GOREVI)) await Location.stopGeofencingAsync(KONUM_GEOFENCE_GOREVI);
+        } catch (e) {
+            Logger.error('KonumTakip', 'Cami izlemesi kapatilamadi:', e);
+        }
+    }
+
+    /** Ön plan ve "Her zaman" konum iznini ister; ikisi de verildiyse true. */
+    private async izinleriIste(): Promise<boolean> {
+        // 1. Once foreground izni kontrol et ve iste
+        const { status: mevcutOnPlanIzni } = await Location.getForegroundPermissionsAsync();
+        Logger.info('KonumTakip', 'Mevcut on plan izni:', mevcutOnPlanIzni);
+
+        if (mevcutOnPlanIzni !== 'granted') {
+            const { status: onPlanIzni } = await Location.requestForegroundPermissionsAsync();
+            if (onPlanIzni !== 'granted') {
+                Logger.info('KonumTakip', 'On plan izni reddedildi');
+                return false;
+            }
+        }
+
+        // 2. Arka plan izni kontrol et
+        const { status: mevcutArkaPlanIzni, canAskAgain } = await Location.getBackgroundPermissionsAsync();
+        Logger.info('KonumTakip', 'Mevcut arka plan izni:', { izin: mevcutArkaPlanIzni, tekrarSorulabilir: canAskAgain });
+
+        if (mevcutArkaPlanIzni !== 'granted') {
+            // Android 11+ icin requestBackgroundPermissionsAsync() sistem ayarlarini acar
+            Logger.info('KonumTakip', 'Arka plan izni isteniyor (Android 11+ icin ayarlar sayfasi acilacak)...');
+            const { status: arkaPlanIzni } = await Location.requestBackgroundPermissionsAsync();
+            Logger.info('KonumTakip', 'Arka plan izni sonucu:', arkaPlanIzni);
+
+            if (arkaPlanIzni !== 'granted') {
+                Logger.info('KonumTakip', 'Arka plan izni reddedildi veya beklemede');
+                return false;
+            }
+        }
+
+        return true;
     }
 
     /**
@@ -564,7 +629,11 @@ export class KonumTakipServisi {
     public async durdur(): Promise<void> {
         try {
             const kayitliMi = await TaskManager.isTaskRegisteredAsync(KONUM_GEOFENCE_GOREVI);
-            if (kayitliMi) {
+            // iPhone cami bildirimi açıksa bölgeler kalır: takip kapanınca camiler sessizce düşmesin.
+            // Konum yine yazılmaz (görev takip ayarına bakar).
+            if (kayitliMi && (await iosCamiBildirimiAcikMi())) {
+                Logger.info('KonumTakip', 'Takip kapandi; cami bolgeleri korunuyor');
+            } else if (kayitliMi) {
                 await Location.stopGeofencingAsync(KONUM_GEOFENCE_GOREVI);
                 Logger.info('KonumTakip', 'Bolge izleme durduruldu');
             }

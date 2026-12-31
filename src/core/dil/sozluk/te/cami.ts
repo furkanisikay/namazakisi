@@ -243,6 +243,7 @@ export const cami: Sozluk['cami'] = {
     modKapali: 'మస్జిద్‌లో ఫోన్‌ను నిశ్శబ్దం చేయడానికి నమాజ్ మోడ్ ఆన్‌లో ఉండాలి.',
     acin: 'ఆన్ చేయండి',
     camidesiniz: 'మీరు మస్జిద్‌లో ఉన్నారు · {ad}',
+    camidesinizKisa: 'మీరు మస్జిద్‌లో ఉన్నారు',
     camideDegilim: 'నేను మస్జిద్‌లో లేను',
     camideMisiniz: 'మీరు మస్జిద్‌లో ఉన్నారా? · {ad}',
     hayirErisim: 'కాదు, నేను మస్జిద్‌లో లేను',
@@ -339,5 +340,14 @@ export const cami: Sozluk['cami'] = {
     hemenCalistir: 'ఆటోమేషన్‌లో "వెంటనే రన్ చేయి" ఎంచుకోండి. మీరు నమాజ్ సమయ నోటిఫికేషన్‌ను నొక్కినప్పుడు, మీ iPhone నమాజ్ ఫోకస్‌కు మారుతుంది.',
     kisayollariAcin: 'షార్ట్‌కట్‌లను తెరవండి',
     kisayollarAcilamadi: 'షార్ట్‌కట్‌లు తెరుచుకోలేదు. యాప్ తొలగించబడి ఉండవచ్చు; App Store నుండి దాన్ని ఇన్‌స్టాల్ చేయవచ్చు.',
+  },
+  /** iPhone camiden çıkış sorusu (Android `camigeofence_kildiniz_mi` ile aynı söz). */
+  kildinizMi: {
+    sabah: 'మీరు ఫజ్ర్ ఆచరించారా?',
+    ogle: 'మీరు జుహ్ర్ ఆచరించారా?',
+    ikindi: 'మీరు అస్ర్ ఆచరించారా?',
+    aksam: 'మీరు మగ్రిబ్ ఆచరించారా?',
+    yatsi: 'మీరు ఇషా ఆచరించారా?',
+    cuma: 'మీరు జుమా ఆచరించారా?',
   },
 };

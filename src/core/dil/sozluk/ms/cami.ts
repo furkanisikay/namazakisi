@@ -244,6 +244,7 @@ export const cami: Sozluk['cami'] = {
     modKapali: 'Mod Solat mesti dihidupkan untuk menyenyapkan telefon di masjid.',
     acin: 'Hidupkan',
     camidesiniz: 'Anda di masjid · {ad}',
+    camidesinizKisa: 'Anda di masjid',
     camideDegilim: 'Saya tidak di masjid',
     camideMisiniz: 'Adakah anda di masjid? · {ad}',
     hayirErisim: 'Tidak, saya tidak di masjid',
@@ -340,5 +341,14 @@ export const cami: Sozluk['cami'] = {
     hemenCalistir: 'Pilih Jalankan Serta-merta dalam automasi. Apabila anda mengetik pemberitahuan waktu solat, iPhone anda bertukar ke Fokus Solat.',
     kisayollariAcin: 'Buka Pintasan',
     kisayollarAcilamadi: 'Pintasan tidak dapat dibuka. Aplikasi itu mungkin telah dipadam; anda boleh memasangnya dari App Store.',
+  },
+  /** iPhone camiden çıkış sorusu (Android `camigeofence_kildiniz_mi` ile aynı söz). */
+  kildinizMi: {
+    sabah: 'Sudahkah anda solat Subuh?',
+    ogle: 'Sudahkah anda solat Zohor?',
+    ikindi: 'Sudahkah anda solat Asar?',
+    aksam: 'Sudahkah anda solat Maghrib?',
+    yatsi: 'Sudahkah anda solat Isyak?',
+    cuma: 'Sudahkah anda solat Jumaat?',
   },
 };

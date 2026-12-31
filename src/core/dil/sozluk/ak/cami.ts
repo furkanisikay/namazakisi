@@ -247,6 +247,7 @@ export const cami: Sozluk['cami'] = {
     modKapali: 'Ɛsɛ sɛ Nyamefrɛ tebea abue ansa na fon no ayɛ komm wɔ masjid.',
     acin: 'Bue',
     camidesiniz: 'Wowɔ masjid · {ad}',
+    camidesinizKisa: 'Wowɔ masjid',
     camideDegilim: 'Menni masjid',
     camideMisiniz: 'Wowɔ masjid? · {ad}',
     hayirErisim: 'Daabi, menni masjid',
@@ -343,5 +344,14 @@ export const cami: Sozluk['cami'] = {
     hemenCalistir: 'Paw Run Immediately wɔ automation no mu. Sɛ womia Nyamefrɛ berɛ amaneɛbɔ so a, wo iPhone kɔ Nyamefrɛ Focus mu.',
     kisayollariAcin: 'Bue Shortcuts',
     kisayollarAcilamadi: 'Shortcuts anbue. Ebia wɔapopa app no; wobɛtumi afa afiri App Store.',
+  },
+  /** iPhone camiden çıkış sorusu (Android `camigeofence_kildiniz_mi` ile aynı söz). */
+  kildinizMi: {
+    sabah: 'Woayɛ Fajr?',
+    ogle: 'Woayɛ Dhuhr?',
+    ikindi: 'Woayɛ Asr?',
+    aksam: 'Woayɛ Maghrib?',
+    yatsi: 'Woayɛ Isha?',
+    cuma: 'Woayɛ Efiada?',
   },
 };

@@ -80,6 +80,26 @@ export interface YeniOzellik {
 export type YeniOzellikCevirisi = Pick<YeniOzellik, 'baslik' | 'aciklama' | 'detayAciklama' | 'ctaEtiketi' | 'detaylar'>;
 
 export const YENI_OZELLIKLER: YeniOzellik[] = [
+    // iPhone: camiye giriş/çıkış bildirimi + bildirimden açmadan "Kıldım" (Android Camideyim bildirimlerinin karşılığı).
+    {
+        id: 'ios-cami-giris-cikis',
+        platformlar: ['ios'],
+        surum: '0.96.0',
+        tarih: '2026-12-30',
+        baslik: 'Camiden çıkınca "Kıldınız mı?" diye sorar',
+        aciklama:
+            'Vakit yakınında bir camide birkaç dakika kalınca sessiz bir bildirim gelir, çıkınca kılıp kılmadığınızı sorar. "Kıldım"a basmanız yeter, uygulama açılmaz.',
+        detaylar: [
+            'Önünden geçmek ya da vakit dışında uğramak sayılmaz',
+            'Yanından sık geçtiğiniz bir yere "Cami değil" diyebilirsiniz, orada bir daha sorulmaz',
+            'İş yerinizin mescidi gibi kendi yerlerinizi Camilerim haritasından ekleyebilirsiniz',
+            'Bildirimdeki "Kıldım" uygulamayı açmadan işaretler ve kısa bir dua gösterir',
+        ],
+        ikon: 'mosque',
+        hedefSayfa: 'CamideyimAyarlari',
+        ctaEtiketi: 'Açın',
+        kartGoster: true,
+    },
     {
         id: 'cuma-hutbesi',
         platformlar: ['android', 'ios'],
@@ -663,8 +683,8 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
         id: 'wear-kadran-yuzeyleri',
         oncekiIdler: ['wear-tesbihat', 'saat-is-bolumu'],
         platformlar: ['android'],
-        surum: '0.98.0',
-        tarih: '2026-12-30',
+        surum: '0.100.0',
+        tarih: '2026-12-31',
         baslik: 'Wear OS saatinizde Namaz Akışı',
         aciklama:
             'Galaxy Watch gibi Wear OS saatiniz vaktin gökyüzünü gösterir; bir dokunuşla "Kıldım" der, yanlışsa hemen geri alırsınız. Kıblede seccade yönü gösterir, tesbihatı bilekten sayarsınız.',
@@ -852,8 +872,8 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
     {
         id: 'apple-watch-uygulamasi',
         platformlar: ['ios'],
-        surum: '0.98.0',
-        tarih: '2026-12-30',
+        surum: '0.100.0',
+        tarih: '2026-12-31',
         baslik: 'Namaz Akışı Apple Watch\'ta',
         aciklama:
             'Saatiniz vaktin gökyüzünü ve çıkışına kalan süreyi gösterir; bir dokunuşla "Kıldım" der, yanlışsa hemen geri alırsınız.',

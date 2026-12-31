@@ -243,6 +243,7 @@ export const cami: Sozluk['cami'] = {
     modKapali: 'Ji bo bêdengkirina telefonê li mizgeftê, divê moda nimêjê vekirî be.',
     acin: 'Vekin',
     camidesiniz: 'Hûn li mizgeftê ne · {ad}',
+    camidesinizKisa: 'Hûn li mizgeftê ne',
     camideDegilim: 'Ez ne li mizgeftê me',
     camideMisiniz: 'Hûn li mizgeftê ne? · {ad}',
     hayirErisim: 'Na, ez ne li mizgeftê me',
@@ -339,5 +340,14 @@ export const cami: Sozluk['cami'] = {
     hemenCalistir: 'Di otomasyonê de Run Immediately hilbijêrin. Gava hûn li agahdariya dema nimêjê bitikînin, iPhone a we derbasî Focus a Nimêjê dibe.',
     kisayollariAcin: 'Shortcuts vekin',
     kisayollarAcilamadi: 'Shortcuts venebû. Dibe ku sepan hatibe jêbirin; hûn dikarin wê ji App Store saz bikin.',
+  },
+  /** iPhone camiden çıkış sorusu (Android `camigeofence_kildiniz_mi` ile aynı söz). */
+  kildinizMi: {
+    sabah: 'We nimêja Sibe kir?',
+    ogle: 'We nimêja Nîvro kir?',
+    ikindi: 'We nimêja Esir kir?',
+    aksam: 'We nimêja Êvar kir?',
+    yatsi: 'We nimêja Eşa kir?',
+    cuma: 'We nimêja Înî kir?',
   },
 };

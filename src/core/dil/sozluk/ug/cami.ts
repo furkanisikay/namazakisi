@@ -248,6 +248,7 @@ export const cami: Sozluk['cami'] = {
     modKapali: 'مەسچىتتە ئۈنسىز قىلىش ئۈچۈن ناماز ھالىتى ئوچۇق بولۇشى كېرەك.',
     acin: 'ئېچىڭ',
     camidesiniz: 'مەسچىتتىسىز · {ad}',
+    camidesinizKisa: 'مەسچىتتىسىز',
     camideDegilim: 'مەسچىتتە ئەمەسمەن',
     camideMisiniz: 'مەسچىتتىمۇسىز؟ · {ad}',
     hayirErisim: 'ياق، مەسچىتتە ئەمەسمەن',
@@ -344,5 +345,14 @@ export const cami: Sozluk['cami'] = {
     hemenCalistir: 'ئاپتوماتلاشتۇرۇشتا «دەرھال ئىجرا قىلىش» (Run Immediately) نى تاللاڭ. ۋاقىت ئۇقتۇرۇشىنى چەكسىڭىز iPhone ناماز دىققەت ھالىتىگە ئۆتىدۇ.',
     kisayollariAcin: 'تېزلەتمىلەرنى ئېچىڭ',
     kisayollarAcilamadi: 'تېزلەتمىلەر ئەپى ئېچىلمىدى. ئەپ ئۆچۈرۈلگەن بولۇشى مۇمكىن؛ App Store دىن قاچىلىيالايسىز.',
+  },
+  /** iPhone camiden çıkış sorusu (Android `camigeofence_kildiniz_mi` ile aynı söz). */
+  kildinizMi: {
+    sabah: 'بامدات نامىزىنى ئوقۇدىڭىزمۇ؟',
+    ogle: 'پېشىن نامىزىنى ئوقۇدىڭىزمۇ؟',
+    ikindi: 'ئەسىر نامىزىنى ئوقۇدىڭىزمۇ؟',
+    aksam: 'شام نامىزىنى ئوقۇدىڭىزمۇ؟',
+    yatsi: 'خۇپتەن نامىزىنى ئوقۇدىڭىزمۇ؟',
+    cuma: 'جۈمە نامىزىنى ئوقۇدىڭىزمۇ؟',
   },
 };

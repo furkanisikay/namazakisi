@@ -228,14 +228,15 @@ export class NafileHatirlatmaServisi {
         } catch (e) {
             Logger.warn('NafileHatirlatma', 'Alarm Kildim kuyrugu okunamadi', e);
         }
-        // Apple Watch'ın sessiz uyandırmasında basılan teheccüd "Kıldım"ı (#285 cilası):
-        // farz kuyruğuna değil buraya düşer; aynı susturma hafızası.
+        // Apple Watch'ın sessiz uyandırmasındaki teheccüd "Kıldım"ı (#285 cilası) ve iPhone
+        // nafile bildirimindeki "Kıldım" (`BildirimKildimAboneligi`): farz kuyruğuna değil
+        // buraya düşer; aynı susturma hafızası.
         try {
             const { saatNafileKildimleriniAl } =
                 require('../../../modules/expo-siri-kisayollari/src') as typeof import('../../../modules/expo-siri-kisayollari/src');
             for (const k of await saatNafileKildimleriniAl()) {
-                if (k.tur !== 'teheccud' || !/^\d{4}-\d{2}-\d{2}$/.test(k.tarih)) continue;
-                await LocalNafileServisi.kilindiIsaretle(k.tarih, 'teheccud', bugunuAl());
+                if (!(k.tur === 'kusluk' || k.tur === 'evvabin' || k.tur === 'teheccud') || !/^\d{4}-\d{2}-\d{2}$/.test(k.tarih)) continue;
+                await LocalNafileServisi.kilindiIsaretle(k.tarih, k.tur, bugunuAl());
             }
         } catch (e) {
             Logger.warn('NafileHatirlatma', 'Saat Kildim kuyrugu okunamadi', e);

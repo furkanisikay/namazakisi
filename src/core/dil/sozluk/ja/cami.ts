@@ -244,6 +244,7 @@ export const cami: Sozluk['cami'] = {
     modKapali: 'モスクでスマートフォンを消音にするには、礼拝モードをオンにする必要があります。',
     acin: 'オンにする',
     camidesiniz: 'モスクにいます・{ad}',
+    camidesinizKisa: 'モスクにいます',
     camideDegilim: 'モスクにはいません',
     camideMisiniz: 'モスクにいますか？・{ad}',
     hayirErisim: 'いいえ、モスクにはいません',
@@ -340,5 +341,14 @@ export const cami: Sozluk['cami'] = {
     hemenCalistir: 'オートメーションで「すぐに実行」を選んでください。礼拝時間の通知をタップすると、iPhoneが「礼拝」集中モードに切り替わります。',
     kisayollariAcin: 'ショートカットを開く',
     kisayollarAcilamadi: 'ショートカットを開けませんでした。アプリが削除されている可能性があります。App Storeからインストールできます。',
+  },
+  /** iPhone camiden çıkış sorusu (Android `camigeofence_kildiniz_mi` ile aynı söz). */
+  kildinizMi: {
+    sabah: 'ファジュルを礼拝しましたか？',
+    ogle: 'ズフルを礼拝しましたか？',
+    ikindi: 'アスルを礼拝しましたか？',
+    aksam: 'マグリブを礼拝しましたか？',
+    yatsi: 'イシャーを礼拝しましたか？',
+    cuma: '金曜礼拝を礼拝しましたか？',
   },
 };

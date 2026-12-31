@@ -258,6 +258,7 @@ export const cami: Sozluk['cami'] = {
     modKapali: 'Modul rugăciune trebuie să fie activat pentru a trece telefonul pe silențios la moschee.',
     acin: 'Activați',
     camidesiniz: 'Sunteți la moschee · {ad}',
+    camidesinizKisa: 'Sunteți la moschee',
     camideDegilim: 'Nu sunt la moschee',
     camideMisiniz: 'Sunteți la moschee? · {ad}',
     hayirErisim: 'Nu, nu sunt la moschee',
@@ -356,5 +357,14 @@ export const cami: Sozluk['cami'] = {
       'Alegeți Rulează imediat în automatizare. Când atingeți o notificare de oră de rugăciune, iPhone-ul trece în Concentrarea Rugăciune.',
     kisayollariAcin: 'Deschideți Scurtături',
     kisayollarAcilamadi: 'Scurtături nu s-a putut deschide. Aplicația poate fi ștearsă; o puteți instala din App Store.',
+  },
+  /** iPhone camiden çıkış sorusu (Android `camigeofence_kildiniz_mi` ile aynı söz). */
+  kildinizMi: {
+    sabah: 'Ați efectuat Fajr?',
+    ogle: 'Ați efectuat Dhuhr?',
+    ikindi: 'Ați efectuat Asr?',
+    aksam: 'Ați efectuat Maghrib?',
+    yatsi: 'Ați efectuat Ișa?',
+    cuma: 'Ați efectuat Jumu’ah?',
   },
 };
