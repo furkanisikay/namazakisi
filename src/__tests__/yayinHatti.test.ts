@@ -16,6 +16,10 @@ const { notSurumunuDenetle } = require('../../scripts/app-store-kayit-denetle.js
 };
 const { NOT_SURUMU } = require('../../scripts/app-store-dilleri.js') as { NOT_SURUMU: string };
 
+const { editSilinirseYenile } = require('../../scripts/play-tekrar.js') as {
+  editSilinirseYenile: (is: () => Promise<unknown>, secenek?: { deneme?: number; bekleMs?: number }) => Promise<unknown>;
+};
+
 const KOK = path.resolve(__dirname, '../..');
 const isAkisi = (ad: string) => fs.readFileSync(path.join(KOK, '.github/workflows', ad), 'utf8').replace(/\r\n/g, '\n');
 
@@ -163,7 +167,33 @@ kabukta('iOS teslim kapısı', () => {
   ])('durum "%s" → çıkış %i', (durum, kod) => expect(kapi(durum)).toBe(kod));
 });
 
+describe('Play edit yarışı', () => {
+  const silindi = new Error('commit basarisiz: 400 {"message":"This Edit has been deleted."}');
+
+  test('silinen edit yeni edit ile yeniden denenir', async () => {
+    const is = jest.fn().mockRejectedValueOnce(silindi).mockResolvedValueOnce('tamam');
+    await expect(editSilinirseYenile(is, { bekleMs: 0 })).resolves.toBe('tamam');
+    expect(is).toHaveBeenCalledTimes(2);
+  });
+
+  test('sınırlı dener; başka hata yinelenmez', async () => {
+    const hep = jest.fn().mockRejectedValue(silindi);
+    await expect(editSilinirseYenile(hep, { bekleMs: 0 })).rejects.toThrow('deleted');
+    expect(hep).toHaveBeenCalledTimes(3);
+    const baska = jest.fn().mockRejectedValue(new Error('403 PERMISSION_DENIED'));
+    await expect(editSilinirseYenile(baska, { bekleMs: 0 })).rejects.toThrow('403');
+    expect(baska).toHaveBeenCalledTimes(1);
+  });
+});
+
 describe('iş akışı ayarları', () => {
+  test('Play paketi dalın ucundan değil sürüm etiketinden derlenir, etiketler tek sıradadır', () => {
+    expect(isAkisi('android-build.yml')).toMatch(
+      /workflow_id: 'expo-build\.yml',\n(?: *\/\/.*\n)* *ref: '\$\{\{ steps\.version\.outputs\.version_tag \}\}'/,
+    );
+    expect(isAkisi('expo-build.yml')).toContain("eas-build-${{ github.ref_type == 'tag' && 'master' || github.ref_name }}");
+  });
+
   test('bekleyen EAS koşusu yenisi gelince iptal edilmez', () => {
     expect(isAkisi('expo-build.yml')).toMatch(/\n {2}cancel-in-progress: false\n(?: {2}#.*\n)* {2}queue: max\n/);
   });
