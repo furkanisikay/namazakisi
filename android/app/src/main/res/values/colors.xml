@@ -1,5 +1,6 @@
 <resources>
-  <color name="splashscreen_background">#4CAF50</color>
+  <!-- Açılış zemini = uygulamanın zemini (temalar.ts arkaplan): seccade renk sıçramadan gelir. -->
+  <color name="splashscreen_background">#FAFAFA</color>
   <color name="iconBackground">#4CAF50</color>
   <color name="colorPrimary">#023c69</color>
   <color name="colorPrimaryDark">#4CAF50</color>

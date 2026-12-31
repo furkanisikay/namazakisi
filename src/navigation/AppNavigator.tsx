@@ -572,7 +572,8 @@ export const AppNavigator: React.FC = () => {
         </RootStack.Navigator>
       </ErrorBoundary>
       <ErrorBoundary name="GuncellemeBoundary">
-        <GuncellemeBildirimi />
+        {/* Kurulum açılışında çıkmaz: kart sihirbazın ana düğmesini örter. */}
+        {ilkKurulum ? null : <GuncellemeBildirimi />}
       </ErrorBoundary>
       <KildimIzinModali
         vakitAdi={kildimOnayi.onayAdayi?.vakitAdi ?? null}
