@@ -72,6 +72,7 @@
     <string name="namaz_modu_ac_aciklama">Washa Hali ya Swala kwenye simu yako</string>
     <string name="namaz_modu_kapatin">Zima Hali ya Swala</string>
     <string name="namaz_modu_acin">Washa Hali ya Swala</string>
+    <string name="birlikte_kilalim">Tuswali pamoja</string>
     <string name="namaz_modu_acik_bitis">Imewashwa, inaisha %1$s</string>
     <!-- Kıble (ui/KibleEkrani). kible_sensor_yok kare hattı sözleşmesidir ("sensörü bulunmuyor"): Türkçesi değişmez. -->
     <string name="kible_olculuyor">Inatafuta mwelekeo…</string>

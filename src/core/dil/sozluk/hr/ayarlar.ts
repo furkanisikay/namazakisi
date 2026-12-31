@@ -38,7 +38,7 @@ export const ayarlar: Sozluk['ayarlar'] = {
     'sayfa-televizyon': { baslik: 'Dodajte televizor', kelimeler: 'tv, televizor, android tv, google tv, uparivanje, qr, qr kod, veliki zaslon' },
     'sayfa-yedekleme': { baslik: 'Kopija i sinkronizacija', kelimeler: 'sigurnosna kopija, izvoz, uvoz, kopiranje, sinkronizacija' },
     'sayfa-yardim': { baslik: 'Pomoć', kelimeler: 'pomoć, postavljanje, čarobnjak, ponovno postavljanje' },
-    'sayfa-tani': { baslik: 'Prijavite problem', kelimeler: 'dijagnostika, prijava problema, povratne informacije, pogreška, greška' },
+    'sayfa-tani': { baslik: 'Pišite nam', kelimeler: 'Imam želju, dijagnostika, prijava problema, povratne informacije, pogreška, greška' },
     'sayfa-nelerYeni': { baslik: 'Novosti', kelimeler: 'nova značajka, ažuriranje, novosti' },
     'sayfa-hakkinda': { baslik: 'O aplikaciji', kelimeler: 'o aplikaciji, verzija, kontakt' },
     konumModu: { baslik: 'Način određivanja lokacije', kelimeler: 'automatski, ručno, način lokacije, gps' },

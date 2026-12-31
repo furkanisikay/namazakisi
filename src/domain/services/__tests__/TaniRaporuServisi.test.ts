@@ -5,13 +5,17 @@ jest.mock('react-native', () => ({
 // uçtan uca testler gerçek `Logger.exportLogs(veriDonustur)` sözleşmesini taklit eder.
 const mockDisaAktar = jest.fn();
 jest.mock('../../../core/utils/Logger', () => ({
-  Logger: { exportLogs: (veriDonustur?: (veri: unknown) => unknown) => mockDisaAktar(veriDonustur) },
+  Logger: { exportLogs: (...a: unknown[]) => mockDisaAktar(...a) },
 }));
 
-import { loglariMaskele, maskeliLogMetni, taniRaporuOlustur, veriyiMaskele } from '../TaniRaporuServisi';
+const mockKapanmalar = jest.fn();
+jest.mock('../CokmeKaydiServisi', () => ({ cokmeKayitlari: () => mockKapanmalar() }));
+
+import { loglariMaskele, maskeliLogMetni, teknikKayitMetni, veriyiMaskele } from '../TaniRaporuServisi';
 import { UYGULAMA } from '../../../core/constants/UygulamaSabitleri';
 
 beforeEach(() => {
+  mockKapanmalar.mockResolvedValue([]);
   mockDisaAktar.mockReset();
   mockDisaAktar.mockReturnValue('konum 41.0082, 28.9784\nKaza render error');
 });
@@ -143,20 +147,39 @@ describe('loglariMaskele', () => {
   });
 });
 
-describe('taniRaporuOlustur', () => {
-  test('konu sürümü içerir, gövde ortam+bağlam taşır, log maskeli (konum kapalı)', () => {
-    const r = taniRaporuOlustur({ baglam: 'Kaza sayfası yüklenemedi', konumDahil: false, neOldu: 'açılmadı' });
-    expect(r.konu).toContain(UYGULAMA.VERSIYON);
-    expect(r.govde).toContain('Kaza sayfası yüklenemedi');
-    expect(r.govde).toContain('SM-S721B');
-    expect(r.govde).toContain('açılmadı');
-    expect(r.logMetni).toContain('[konum gizlendi]');
-    expect(r.logMetni).not.toContain('41.0082');
+describe('teknikKayitMetni', () => {
+  test('izin, hesap ve hatalar yazar; konum gizlidir, zarfın ayrı parçası olan sürüm ve telefon yazmaz', async () => {
+    const m = await teknikKayitMetni(new Date('2026-12-30T10:16:00Z'));
+    expect(m).not.toContain(UYGULAMA.VERSIYON);
+    expect(m).not.toContain('SM-S721B');
+    expect(m).toContain('Bildirim izni:');
+    expect(m).toContain('Hesap: diyanet');
+    expect(m).toContain('Kaza render error');
+    expect(m).not.toContain('41.0082');
   });
 
-  test('konumDahil=true → log şehir düzeyi konum içerir', () => {
-    const r = taniRaporuOlustur({ konumDahil: true });
-    expect(r.logMetni).toContain('41.0');
+  test('NÖBETÇİ: günlükten yalnız hatalar girer, "Namaz kilindi" gibi bilgi satırları mektuba düşmez', async () => {
+    const { Logger: gercek } = jest.requireActual('../../../core/utils/Logger') as typeof import('../../../core/utils/Logger');
+    gercek.setEnabled(true);
+    gercek.info('BildirimServisi', 'Namaz kilindi: ogle (2026-12-30)');
+    gercek.error('Konum', 'Bolge kurulamadi');
+    mockDisaAktar.mockImplementation((...a: Parameters<typeof gercek.exportLogs>) => gercek.exportLogs(...a));
+    expect(maskeliLogMetni({ konumDahil: false })).toContain('Namaz kilindi');
+    const m = await teknikKayitMetni();
+    expect(m).toContain('Bolge kurulamadi');
+    expect(m).not.toContain('Namaz kilindi');
+  });
+
+  test('yakalanmış kapanmalar en yeni önce ve MASKELİ eklenir', async () => {
+    mockKapanmalar.mockResolvedValue([
+      { tur: 'kapanma', zaman: 1000, mesaj: 'eski', yigin: '', onPlanda: false },
+      { tur: 'donma', zaman: 2000, mesaj: 'lat=41.008237 token=abc123XYZ', yigin: 'at liste', onPlanda: true, surum: '0.97.0' },
+    ]);
+    const m = await teknikKayitMetni();
+    expect(m).toContain('at liste');
+    expect(m.indexOf('donma')).toBeLessThan(m.indexOf('eski'));
+    expect(m).not.toContain('41.008237');
+    expect(m).not.toContain('abc123XYZ');
   });
 });
 
@@ -412,7 +435,7 @@ describe('NÖBETÇİ B-4: maskeliLogMetni uçtan uca (veri + metin)', () => {
     expect(m).toContain('"surum": "0.31.0"');
     expect(m).toContain('Kaydediliyor');
     // Maskeleme VERİ üzerinde yapıldı: Logger'a dönüştürücü verildi.
-    expect(mockDisaAktar).toHaveBeenCalledWith(expect.any(Function));
+    expect(mockDisaAktar).toHaveBeenCalledWith(expect.any(Function), undefined);
   });
 
   test('konumDahil=true → kaba konum (1 ondalık, yer adı) kalır; sırlar yine gizli', () => {
@@ -427,11 +450,11 @@ describe('NÖBETÇİ B-4: maskeliLogMetni uçtan uca (veri + metin)', () => {
     for (const sir of ['0123456789abcdef', 'ya29.abc', 'rt-1', 'b-1', 'p-1', 's-1']) expect(m).not.toContain(sir);
   });
 
-  test('taniRaporuOlustur log metnini aynı yoldan (veri dönüştürücüyle) üretir', () => {
+  test('teknikKayitMetni log metnini aynı yoldan (veri dönüştürücüyle) üretir', async () => {
     loglariKur(KAYITLAR);
-    const r = taniRaporuOlustur({ konumDahil: false });
+    const r = await teknikKayitMetni();
 
-    for (const sizinti of SIZINTILAR) expect(r.logMetni).not.toContain(sizinti);
-    expect(mockDisaAktar).toHaveBeenCalledWith(expect.any(Function));
+    for (const sizinti of SIZINTILAR) expect(r).not.toContain(sizinti);
+    expect(mockDisaAktar).toHaveBeenCalledWith(expect.any(Function), true);
   });
 });

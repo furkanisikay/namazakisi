@@ -72,6 +72,7 @@
     <string name="namaz_modu_ac_aciklama">Teekako Engeri y’esswala ku ssimu yo</string>
     <string name="namaz_modu_kapatin">Ggyako Engeri y’esswala</string>
     <string name="namaz_modu_acin">Teekako Engeri y’esswala</string>
+    <string name="birlikte_kilalim">Tusaalire wamu</string>
     <string name="namaz_modu_acik_bitis">Eri ku, eggwaako %1$s</string>
     <!-- Kıble (ui/KibleEkrani). kible_sensor_yok kare hattı sözleşmesidir ("sensörü bulunmuyor"): Türkçesi değişmez. -->
     <string name="kible_olculuyor">Oluuyi luzuulibwa…</string>

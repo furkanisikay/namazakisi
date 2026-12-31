@@ -38,7 +38,7 @@ export const ayarlar: Sozluk['ayarlar'] = {
     'sayfa-televizyon': { baslik: 'Gattako TV', kelimeler: 'tv, ttivi, android tv, google tv, okugatta, qr, koodi ya qr, olutimbe olunene' },
     'sayfa-yedekleme': { baslik: 'Okutereka n’okukwataganya', kelimeler: 'okutereka, okufulumya, okuyingiza, kopi, okukwataganya' },
     'sayfa-yardim': { baslik: 'Obuyambi', kelimeler: 'obuyambi, okuteekateeka, ddamu otandike okuteekateeka' },
-    'sayfa-tani': { baslik: 'Tegeeza obuzibu', kelimeler: 'okukebera, tegeeza obuzibu, endowooza, ensobi' },
+    'sayfa-tani': { baslik: 'Tuwandiikire', kelimeler: 'Nnina kye nsaba, okukebera, tegeeza obuzibu, endowooza, ensobi' },
     'sayfa-nelerYeni': { baslik: 'Ebipya', kelimeler: 'kipya, okulongoosa, ebipya' },
     'sayfa-hakkinda': { baslik: 'Ebikwata ku app', kelimeler: 'ebikwata ku app, enkyusa, okutuukirira' },
     konumModu: { baslik: 'Engeri y’ekifo', kelimeler: 'kyokka, n’omukono, engeri y’ekifo, gps' },

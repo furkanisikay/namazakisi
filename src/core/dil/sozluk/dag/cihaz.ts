@@ -194,6 +194,12 @@ export const cihaz: Sozluk['cihaz'] = {
     vazgecin: 'Nyahimi ya',
     tamam: 'Bɛ pahi {ad}. TV maa wuhiri {konum} jiŋli saha pumpɔŋɔ.',
     tvVarsayilan: 'TV',
+    birlikte: {
+      baslat: 'Ti laɣim jiŋ jiŋli',
+      soru: 'Yi puhi {vakit}?',
+      soruAlt: 'Yi ni tooi dalim li ni dihibu yini.',
+      namaz: { imsak: 'Subaahi', ogle: 'Azafari', ikindi: 'Lahisari', aksam: 'Magarbi', yatsi: 'Isha’i' },
+    },
     kumandaylaEkleyin: 'Ŋmɛmi ya “Pahimi ya” TV zuɣu ni rimɔt…',
     gonderiliyor: 'Di chaŋdi TV zuɣu…',
     hazir: 'Di naaya. Karimmi ya QR kood din be TV yaɣili zuɣu.',

@@ -380,6 +380,13 @@ hazirlik_uygula() {
       ;;
     # Ikindi suruyor, aksam doguda: kutunun asil ani. Is hazirlik_bitir'de.
     dunya-kutu) saat_kur "$(TZ=Europe/Istanbul date +%m%d)1640$(TZ=Europe/Istanbul date +%Y)" ;;
+    kapanma)
+      # Gercek kapanma: uygulama acikken coker; sonraki acilista soru karti cikar.
+      adb shell monkey -p "$PAKET" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1 || true
+      sleep 45
+      adb shell am crash "$PAKET" || true
+      sleep 5
+      ;;
     bildirim-kartlari) ;; # is hazirlik_bitir'de: uygulama bir kez acildiktan sonra
     *) echo "UYARI: bilinmeyen hazirlik $1" ;;
   esac

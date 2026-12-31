@@ -1,0 +1,43 @@
+# tohum: ozellik
+# hazirlik: kapanma
+# Bize yazın: hazırlık uygulamayı gerçekten çökertir; sonraki açılışta soru kartı, zarfı hazır sayfa,
+# teknik kayıt, vakit sorunu, istek ve gönderim (Gmail açılır; hesap olmadığı için karşılama ekranı).
+appId: com.furkanisikay.namazakisi
+---
+- launchApp:
+    stopApp: true
+- runFlow:
+    when:
+      visible: ".*(isn't responding|yanıt vermiyor).*"
+    commands:
+      - tapOn: "(Wait|Bekle)"
+- extendedWaitUntil:
+    visible: "(Görüp gönderin|See what will be sent)"
+    timeout: 90000
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: ozk/110-kapanma-karti
+- tapOn: "(Görüp gönderin|See what will be sent)"
+- extendedWaitUntil:
+    visible: "(Teknik kayıt|Technical logs)"
+    timeout: 10000
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: ozk/111-bize-yazin-kapandi
+- tapOn: "(Teknik kayıt|Technical logs)"
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: ozk/112-teknik-kayit
+- tapOn: "(Tamam|OK)"
+- tapOn: "(Vakit yanlış|Wrong prayer time)"
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: ozk/113-bize-yazin-vakit
+- tapOn: "(İsteğim var|I have a request)"
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: ozk/114-bize-yazin-istek
+- tapOn: "(E-postayla gönderin|Open email)"
+- waitForAnimationToEnd:
+    timeout: 5000
+- takeScreenshot: ozk/115-bize-yazin-gonderim

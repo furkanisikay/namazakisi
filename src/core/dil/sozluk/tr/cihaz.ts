@@ -198,6 +198,13 @@ export const cihaz = {
     vazgecin: 'Vazgeçin',
     tamam: '{ad} eklendi. TV artık {konum} vakitlerini gösteriyor.',
     tvVarsayilan: 'TV',
+    /** Birlikte kılınan vaktin sorusu; metinler cami çıkışındaki soruyla aynıdır (`camigeofence_kildiniz_mi`). */
+    birlikte: {
+      baslat: 'Birlikte kılalım',
+      soru: '{vakit} kıldınız mı?',
+      soruAlt: 'Tek dokunuşla işaretleyebilirsiniz.',
+      namaz: { imsak: 'Sabah namazını', ogle: 'Öğle namazını', ikindi: 'İkindi namazını', aksam: 'Akşam namazını', yatsi: 'Yatsı namazını' },
+    },
     kumandaylaEkleyin: "TV'de kumandayla “Ekleyin”e basın…",
     gonderiliyor: "TV'ye gönderiliyor…",
     hazir: 'Hazır. TV ekranındaki kare kodu okutun.',

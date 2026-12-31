@@ -194,6 +194,12 @@ export const cihaz: Sozluk['cihaz'] = {
     vazgecin: 'Haaytee',
     tamam: '{ad} ɓeydaama. Telewisiyon ngon jooni hino holla saa’iiji juulɗe {konum}.',
     tvVarsayilan: 'Telewisiyon',
+    birlikte: {
+      baslat: 'Njuulen denndude',
+      soru: 'On juulii {vakit}?',
+      soruAlt: 'Hiɗon mbaawi maandinde ɗum e dobol gootol.',
+      namaz: { imsak: 'Subaka', ogle: 'Fanaa', ikindi: 'Alansaraa', aksam: 'Futuroo', yatsi: 'Geeƴe' },
+    },
     kumandaylaEkleyin: 'Dobee “Ɓeydee” e telewisiyon e telekomaand…',
     gonderiliyor: 'Hino neldee e telewisiyon…',
     hazir: 'Moƴƴii. Janngee kod QR yaynirde telewisiyon.',

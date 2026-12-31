@@ -39,7 +39,7 @@ export const ayarlar: Sozluk['ayarlar'] = {
     'sayfa-televizyon': { baslik: 'ٽي وي شامل ڪريو', kelimeler: 'ٽي وي, ٽيليويزن, android tv, google tv, ڳنڍيو, qr, qr ڪوڊ, وڏي اسڪرين' },
     'sayfa-yedekleme': { baslik: 'بيڪ اپ ۽ هم وقت سازي', kelimeler: 'بيڪ اپ, برآمد, درآمد, محفوظ, هم وقت سازي, backup' },
     'sayfa-yardim': { baslik: 'مدد', kelimeler: 'مدد, سيٽ اپ, رهنما, سيٽ اپ ٻيهر شروع' },
-    'sayfa-tani': { baslik: 'مسئلي جي خبر ڏيو', kelimeler: 'تشخيص, مسئلو, راءِ, غلطي, خرابي' },
+    'sayfa-tani': { baslik: 'اسان کي لکو', kelimeler: 'منهنجي هڪ گذارش آهي, تشخيص, مسئلو, راءِ, غلطي, خرابي' },
     'sayfa-nelerYeni': { baslik: 'نئون ڇا آهي', kelimeler: 'نئين خاصيت, اپڊيٽ, نئون ڇا آهي' },
     'sayfa-hakkinda': { baslik: 'بابت', kelimeler: 'بابت, نسخو, رابطو' },
     konumModu: { baslik: 'جڳهه جو موڊ', kelimeler: 'پاڻمرادو, هٿ سان, جڳهه جو موڊ, gps' },

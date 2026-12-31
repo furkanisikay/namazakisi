@@ -193,6 +193,12 @@ export const cihaz: Sozluk['cihaz'] = {
     vazgecin: 'Gyae',
     tamam: 'Wɔde {ad} aka ho. Seesei TV no kyerɛ Nyamefrɛ mmerɛ ma {konum}.',
     tvVarsayilan: 'TV',
+    birlikte: {
+      baslat: 'Momma yɛmmɔ mpae bom',
+      soru: 'Woayɛ {vakit}?',
+      soruAlt: 'Wobɛtumi de mia baako akyerɛ.',
+      namaz: { imsak: 'Fajr', ogle: 'Dhuhr', ikindi: 'Asr', aksam: 'Maghrib', yatsi: 'Isha' },
+    },
     kumandaylaEkleyin: 'Fa kumandeɛ mia “Fa ka ho” so wɔ TV no so…',
     gonderiliyor: 'Ɛde rekɔ TV no so…',
     hazir: 'Ayɛ krado. Hwɛ QR kood a ɛwɔ TV skrin no so.',

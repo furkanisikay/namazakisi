@@ -72,6 +72,7 @@
     <string name="namaz_modu_ac_aciklama">휴대전화에서 예배 모드 켜기</string>
     <string name="namaz_modu_kapatin">예배 모드 끄기</string>
     <string name="namaz_modu_acin">예배 모드 켜기</string>
+    <string name="birlikte_kilalim">함께 예배해요</string>
     <string name="namaz_modu_acik_bitis">켜짐, %1$s 종료</string>
     <!-- Kıble (ui/KibleEkrani). kible_sensor_yok kare hattı sözleşmesidir ("sensörü bulunmuyor"): Türkçesi değişmez. -->
     <string name="kible_olculuyor">방향을 찾는 중…</string>

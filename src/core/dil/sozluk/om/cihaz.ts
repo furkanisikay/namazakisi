@@ -193,6 +193,12 @@ export const cihaz: Sozluk['cihaz'] = {
     vazgecin: 'Dhiisaa',
     tamam: '{ad} dabalameera. TV-n amma yeroo salaataa {konum} agarsiisa.',
     tvVarsayilan: 'TV',
+    birlikte: {
+      baslat: 'Waliin haa salaannu',
+      soru: '{vakit} salaattaniittuu?',
+      soruAlt: 'Tuqaa tokkoon mallatteessuu dandeessu.',
+      namaz: { imsak: 'Subhii', ogle: 'Zuhrii', ikindi: 'Asrii', aksam: 'Maghriba', yatsi: 'Ishaa\'ii' },
+    },
     kumandaylaEkleyin: 'TV irratti rimootiin “Dabalaa” dhiibaa…',
     gonderiliyor: 'Gara TV-tti ergamaa jira…',
     hazir: "Qophaa'eera. Koodii QR fuula TV irra jiru sakatta'aa.",

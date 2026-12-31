@@ -43,8 +43,20 @@ class TelefonKomutuTest {
         assertEquals("Fatih Camii", d.camide!!.ad)
         assertNull(d.soru)
         assertEquals(1791805000000L, d.modBitisMs)
-        assertTrue(d.gecerli(1791805000001L).bos)
+        assertEquals("Salon TV", d.tv)
+        assertTrue(d.copy(tv = null).gecerli(1791805000001L).bos)
+        // Eski telefon alanı göndermez.
+        assertNull(TelefonKomutu.durumCoz("""{"camide":null,"soru":null,"modBitisMs":null}""")!!.tv)
         assertNull(TelefonKomutu.durumCoz("bozuk"))
+    }
+
+    @Test
+    fun televizyonIstegiFiksturleAyniVeTelefonunCumlesiOkunur() {
+        val o = fikstur.getJSONObject("tvBirlikte")
+        assertEquals(o.getString("yol"), TelefonKomutu.TV_BIRLIKTE_YOLU)
+        assertTrue(o.getInt("dk") in TelefonKomutu.TV_DAKIKALARI)
+        assertTrue(ayni(JSONObject(TelefonKomutu.tvBirlikte(o.getInt("dk"))), o.getJSONObject("istek")))
+        assertEquals("Salon TV: Birlikte kılalım", TelefonKomutu.sonucCoz("""{"sonuc":"tamam","metin":"Salon TV: Birlikte kılalım"}""").metin)
     }
 
     @Test

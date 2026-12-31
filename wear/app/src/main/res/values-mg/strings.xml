@@ -72,6 +72,7 @@
     <string name="namaz_modu_ac_aciklama">Alefaso ao amin\'ny findainao ny Fomba soalat</string>
     <string name="namaz_modu_kapatin">Vonoy ny Fomba soalat</string>
     <string name="namaz_modu_acin">Alefaso ny Fomba soalat</string>
+    <string name="birlikte_kilalim">Aoka isika hiara-hivavaka</string>
     <string name="namaz_modu_acik_bitis">Mandeha, tapitra %1$s</string>
     <!-- Kıble (ui/KibleEkrani). kible_sensor_yok kare hattı sözleşmesidir ("sensörü bulunmuyor"): Türkçesi değişmez. -->
     <string name="kible_olculuyor">Tadiavina ny lalana…</string>

@@ -193,6 +193,12 @@ export const cihaz: Sozluk['cihaz'] = {
     vazgecin: 'გაუქმება',
     tamam: '{ad} დაემატა. ტელევიზორი ახლა აჩვენებს ლოცვის დროებს ადგილისთვის: {konum}.',
     tvVarsayilan: 'ტელევიზორი',
+    birlikte: {
+      baslat: 'ვილოცოთ ერთად',
+      soru: 'შეასრულეთ {vakit}?',
+      soruAlt: 'მონიშვნა ერთი შეხებით შეგიძლიათ.',
+      namaz: { imsak: 'ფაჯრი', ogle: 'ზუჰრი', ikindi: 'ასრი', aksam: 'მაღრიბი', yatsi: 'იშა' },
+    },
     kumandaylaEkleyin: 'ტელევიზორზე პულტით დააჭირეთ „დამატებას“…',
     gonderiliyor: 'იგზავნება ტელევიზორზე…',
     hazir: 'მზადაა. დაასკანერეთ QR კოდი ტელევიზორის ეკრანზე.',

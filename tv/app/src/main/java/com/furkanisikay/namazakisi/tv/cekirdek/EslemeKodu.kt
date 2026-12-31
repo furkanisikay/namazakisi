@@ -64,8 +64,8 @@ object EslemeKodu {
     }
 
     /**
-     * Koddan gelen konumun adı: TV'de ilçe verisi yok → en yakın il (75 km içinde), yoksa
-     * genel ad. Uydurma ilçe adı YAZILMAZ.
+     * Koddan gelen konumun adı: kod ızgarası ilçe ayıracak kadar ince değil → en yakın il
+     * (75 km içinde), yoksa genel ad. Uydurma ilçe adı YAZILMAZ.
      */
     fun konumAdi(iller: List<Il>, lat: Double, lng: Double): String {
         val enYakin = iller.minByOrNull { mesafeKm(lat, lng, it.lat, it.lng) } ?: return GENEL_AD

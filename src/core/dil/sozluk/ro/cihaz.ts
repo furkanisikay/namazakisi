@@ -198,6 +198,12 @@ export const cihaz: Sozluk['cihaz'] = {
     vazgecin: 'Anulați',
     tamam: '{ad} a fost adăugat. Televizorul arată acum orele de rugăciune pentru {konum}.',
     tvVarsayilan: 'Televizor',
+    birlikte: {
+      baslat: 'Să ne rugăm împreună',
+      soru: 'Ați efectuat {vakit}?',
+      soruAlt: 'O puteți marca cu o singură atingere.',
+      namaz: { imsak: 'Fajr', ogle: 'Dhuhr', ikindi: 'Asr', aksam: 'Maghrib', yatsi: 'Ișa' },
+    },
     kumandaylaEkleyin: 'Apăsați „Adăugați” pe televizor cu telecomanda…',
     gonderiliyor: 'Se trimite la televizor…',
     hazir: 'Gata. Scanați codul QR de pe ecranul televizorului.',

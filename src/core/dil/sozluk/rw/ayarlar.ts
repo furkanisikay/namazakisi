@@ -38,7 +38,7 @@ export const ayarlar: Sozluk['ayarlar'] = {
     'sayfa-televizyon': { baslik: 'Kongeramo televiziyo', kelimeler: 'tv, televiziyo, android tv, google tv, guhuza, qr, kode ya qr, ekarani nini' },
     'sayfa-yedekleme': { baslik: 'Kopi no guhuza', kelimeler: 'kopi, kohereza, kwinjiza, kubika kopi, guhuza' },
     'sayfa-yardim': { baslik: 'Ubufasha', kelimeler: 'ubufasha, itunganya, kongera gutangira itunganya' },
-    'sayfa-tani': { baslik: 'Kumenyesha ikibazo', kelimeler: 'isuzuma, kumenyesha ikibazo, ibitekerezo, ikosa, ikibazo' },
+    'sayfa-tani': { baslik: 'Twandikire', kelimeler: 'Mfite icyifuzo, isuzuma, kumenyesha ikibazo, ibitekerezo, ikosa, ikibazo' },
     'sayfa-nelerYeni': { baslik: 'Ibishya', kelimeler: 'ibishya, ivugurura, ibyongewemo' },
     'sayfa-hakkinda': { baslik: 'Ibyerekeye', kelimeler: 'ibyerekeye, verisiyo, kuvugana' },
     konumModu: { baslik: 'Uburyo bw’aho muherereye', kelimeler: 'byikora, n’intoki, uburyo bw’aho muherereye, gps' },

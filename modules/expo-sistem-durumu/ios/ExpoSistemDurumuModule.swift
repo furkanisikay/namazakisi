@@ -27,6 +27,7 @@ public class ExpoSistemDurumuModule: Module {
     Events("onSistemDurumuDegisti")
 
     OnCreate {
+      CokmeYakalayici.ortak.kur()
       self.izleyici.pathUpdateHandler = { [weak self] yeni in
         guard let self = self else { return }
         self.kilit.lock()
@@ -41,6 +42,10 @@ public class ExpoSistemDurumuModule: Module {
     AsyncFunction("durumAl") { () -> [String: Any] in
       return self.durum()
     }.runOnQueue(.main)
+
+    AsyncFunction("cokmeleriAl") { () -> [[String: Any]] in
+      return CokmeYakalayici.ortak.al()
+    }
 
     /// JS paketini yeniden yükler (yazı yönü değişince; `RCTI18nUtil` yönü yalnız başlangıçta
     /// okunur). `AppContext.reloadAppAsync` → `RCTTriggerReloadCommandListeners`: RCTHost kayıtlı

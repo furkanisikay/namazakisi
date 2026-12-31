@@ -38,7 +38,7 @@ export const ayarlar: Sozluk['ayarlar'] = {
     'sayfa-televizyon': { baslik: 'ტელევიზორის დამატება', kelimeler: 'tv, ტელევიზორი, android tv, google tv, დაწყვილება, qr, qr კოდი, დიდი ეკრანი' },
     'sayfa-yedekleme': { baslik: 'სარეზერვო ასლი და სინქრონიზაცია', kelimeler: 'სარეზერვო ასლი, ექსპორტი, იმპორტი, შენახვა, სინქრონიზაცია' },
     'sayfa-yardim': { baslik: 'დახმარება', kelimeler: 'დახმარება, დაყენება, ოსტატი, დაყენების თავიდან დაწყება' },
-    'sayfa-tani': { baslik: 'პრობლემის შეტყობინება', kelimeler: 'დიაგნოსტიკა, პრობლემის შეტყობინება, გამოხმაურება, შეცდომა, ხარვეზი' },
+    'sayfa-tani': { baslik: 'მოგვწერეთ', kelimeler: 'მაქვს სურვილი, დიაგნოსტიკა, პრობლემის შეტყობინება, გამოხმაურება, შეცდომა, ხარვეზი' },
     'sayfa-nelerYeni': { baslik: 'რა არის ახალი', kelimeler: 'ახალი ფუნქცია, განახლება, რა არის ახალი' },
     'sayfa-hakkinda': { baslik: 'შესახებ', kelimeler: 'შესახებ, ვერსია, კონტაქტი' },
     konumModu: { baslik: 'მდებარეობის რეჟიმი', kelimeler: 'ავტომატური, ხელით, მდებარეობის რეჟიმი, gps' },
