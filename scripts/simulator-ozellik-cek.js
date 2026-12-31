@@ -630,9 +630,6 @@ async function sahurdaAc(dk) {
         if (!(await konumaGit('konum-izin'))) return;
         await dokun(await agac('konum-izin-yontem'), OTO, 'otomatik konum (izinsiz)', { bekle: 3000 });
         cek('29-konum-izni');
-        s.idb('ui', 'swipe', '200', '650', '200', '300', '--duration', '0.4');
-        await bekle(1500);
-        cek('29b-konum-izni-alt');
     });
 
     await bolum('oruc', async () => {
