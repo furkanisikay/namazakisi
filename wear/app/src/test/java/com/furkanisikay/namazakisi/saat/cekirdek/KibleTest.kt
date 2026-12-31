@@ -37,4 +37,11 @@ class KibleTest {
         assertEquals(10.0, Kible.dereceSar(730.0), 1e-12)
         assertEquals(180.0, Kible.dereceSar(180.0), 0.0)
     }
+
+    @Test
+    fun uzaklikOnKilometreyeYuvarlanir() {
+        // İstanbul: yaklaşık 2.400 km.
+        assertEquals(2400.0, Kible.uzaklikKm(41.0, 29.0).toDouble(), 20.0)
+        assertEquals(0, Kible.uzaklikKm(Kible.KABE_ENLEM, Kible.KABE_BOYLAM))
+    }
 }

@@ -64,9 +64,12 @@ public final class SaatDeposu: @unchecked Sendable {
         }
     }
 
+    /// Son gecerli yuk; saatte geri alinan vakitler dusulmus (telefon isleyene kadar).
     public func yuk() -> SaatYuku? {
-        let ham: String? = kilitli { defaults.string(forKey: Anahtar.yuk) }
-        if case .basarili(let y) = SaatYukCozucu.coz(ham) { return y }
+        let (ham, geriler): (String?, [SaatBekleyen]) = kilitli {
+            (defaults.string(forKey: Anahtar.yuk), bekleyenleriOku().filter { $0.geri == true })
+        }
+        if case .basarili(let y) = SaatYukCozucu.coz(ham) { return y.geriAlinanlarsiz(geriler) }
         return nil
     }
 
@@ -99,8 +102,9 @@ public final class SaatDeposu: @unchecked Sendable {
 
     // MARK: - Iyimser "Kildim"
 
+    /// Yalniz "Kildim"lar; geri almalar `yuk()` icinde uygulanir.
     public func bekleyenler() -> [SaatBekleyen] {
-        return kilitli { bekleyenleriOku() }
+        return kilitli { bekleyenleriOku().filter { $0.geri != true } }
     }
 
     /// Sisteme henuz verilmemis "Kildim"lar (`SaatBaglantisi` baglaninca gonderir).
@@ -110,20 +114,23 @@ public final class SaatDeposu: @unchecked Sendable {
 
     /// Sistem kuyruguna girdi ya da telefon aldi: yeniden GONDERILMEZ (telefonda sonradan geri
     /// alinan vakit yeniden isaretlenmesin); iyimser gosterim yuk gelene dek surer.
-    public func teslimEdildi(tarih: String, vakit: String) {
+    public func teslimEdildi(_ b: SaatBekleyen) {
         kilitli {
             var liste = bekleyenleriOku()
-            guard let i = liste.firstIndex(where: { $0.tarih == tarih && $0.vakit == vakit }) else { return }
+            guard let i = liste.firstIndex(where: { $0.tarih == b.tarih && $0.vakit == b.vakit && $0.ms == b.ms }) else { return }
             liste[i].teslimBekliyor = nil
             bekleyenleriYaz(liste)
         }
     }
 
-    /// Ayni tarih + vakit zaten bekliyorsa ikinci kez eklenmez.
+    /// Ayni tarih + vakit zaten bekliyorsa ikinci kez eklenmez; "Kildim" ile "Geri al" birlikte
+    /// durmaz, son basilan kalir.
     public func bekleyenEkle(_ b: SaatBekleyen) {
         kilitli {
             var liste = bekleyenleriOku()
-            if liste.contains(where: { $0.tarih == b.tarih && $0.vakit == b.vakit }) { return }
+            let ayni = { (x: SaatBekleyen) in x.tarih == b.tarih && x.vakit == b.vakit }
+            if liste.contains(where: { ayni($0) && $0.geri == b.geri }) { return }
+            liste.removeAll(where: ayni)
             var yeni = b
             yeni.teslimBekliyor = true
             liste.append(yeni)

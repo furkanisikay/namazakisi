@@ -2,12 +2,14 @@ package com.furkanisikay.namazakisi.wear
 
 import android.util.Log
 import com.furkanisikay.namazakisi.cekirdek.KildimKuyruguKurallari
+import com.furkanisikay.namazakisi.cekirdek.SaatKomutKurallari
 import com.furkanisikay.namazakisi.kildim.KildimKuyrugu
 import com.furkanisikay.namazakisi.widget.WidgetGuncelleyici
 import com.google.android.gms.tasks.Task
 import com.google.android.gms.tasks.Tasks
 import com.google.android.gms.wearable.DataEvent
 import com.google.android.gms.wearable.DataEventBuffer
+import com.google.android.gms.wearable.DataItem
 import com.google.android.gms.wearable.DataMapItem
 import com.google.android.gms.wearable.Wearable
 import com.google.android.gms.wearable.WearableListenerService
@@ -18,6 +20,7 @@ import com.google.android.gms.wearable.WearableListenerService
  * Saat `/namazakisi/kildim/<tarih>_<vakit>` DataItem'ı yazar; burada:
  * 1. öğe doğrulanıp KALICI kuyruğa alınır ([KildimKuyrugu], kaynak `wear` — widget,
  *    hızlı ayarlar ve kısayolla ORTAK kuyruk, issue #275/#276) ve DataItem silinir,
+ *    `geri` işaretliyse işaret kaldırılır (saatteki "Geri al"),
  * 2. widget "işaretleniyor" çizilir, JS uyandırılır ([KildimKuyrugu.jsUyandir]:
  *    ön plandaysa olay, değilse headless görev).
  *
@@ -45,22 +48,43 @@ class WearDinleyiciServisi : WearableListenerService() {
         return Tasks.forResult(cevap.toByteArray(Charsets.UTF_8))
     }
 
+    /** Telefon uzaktayken verilen uyandırma cevabı: anlık komutla AYNI gövdeden işlenir. */
+    private fun uyandirmaCevabi(oge: DataItem) {
+        try {
+            val govde = DataMapItem.fromDataItem(oge).dataMap.getString("govde")
+            SaatKomutIsleyici.isle(this, SaatKomutKurallari.UYANDIRMA_KAPANDI_YOLU, govde?.toByteArray(Charsets.UTF_8))
+        } catch (e: Exception) {
+            Log.w(TAG, "Uyandirma cevabi okunamadi", e)
+        } finally {
+            Wearable.getDataClient(this).deleteDataItems(oge.uri)
+        }
+    }
+
     override fun onDataChanged(dataEvents: DataEventBuffer) {
         var yeniOge = false
         for (olay in dataEvents) {
             if (olay.type != DataEvent.TYPE_CHANGED) continue
             val oge = olay.dataItem
             val yol = oge.uri.path ?: continue
+            if (yol.startsWith(SaatKomutKurallari.UYANDIRMA_CEVAP_ONEKI)) {
+                uyandirmaCevabi(oge)
+                continue
+            }
             if (!yol.startsWith(KILDIM_YOLU_ONEKI)) continue
             try {
                 val harita = DataMapItem.fromDataItem(oge).dataMap
-                if (KildimKuyrugu.ekle(
-                        this,
-                        harita.getString("tarih"),
-                        harita.getString("vakit"),
-                        KildimKuyruguKurallari.KAYNAK_WEAR,
-                    )
-                ) {
+                val tarih = harita.getString("tarih")
+                val vakit = harita.getString("vakit")
+                val simdi = System.currentTimeMillis()
+                // Basış anı saatten gelir: bağlantı geç kurulsa da işaretin anı ve sırası doğru kalır.
+                val ms = harita.getLong("zamanMs", simdi).takeIf { it in 1..simdi } ?: simdi
+                val kaynak = KildimKuyruguKurallari.KAYNAK_WEAR
+                val eklendi = if (harita.getBoolean("geri", false)) {
+                    KildimKuyrugu.geriEkle(this, tarih, vakit, kaynak, ms)
+                } else {
+                    KildimKuyrugu.ekle(this, tarih, vakit, kaynak, ms)
+                }
+                if (eklendi) {
                     yeniOge = true
                 } else {
                     Log.w(TAG, "Gecersiz kildim istegi atlandi: $yol")

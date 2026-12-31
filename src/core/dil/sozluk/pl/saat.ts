@@ -9,6 +9,7 @@ export const saat: Sozluk['saat'] = {
       'Wibruje tylko nadgarstek, więc osoba śpiąca obok się nie budzi. Jeśli nie wyłączysz alarmu na zegarku, telefon zadzwoni zapasowo {dk} minut później. Jeśli Namaz Akışı nie ma na zegarku lub nie jest aktualna, telefon będzie dzwonić co rano {dk} minut później.',
     saatAciklamaIos:
       'Wibruje tylko nadgarstek, więc osoba śpiąca obok się nie budzi. Jeśli nie wyłączysz alarmu na zegarku, iPhone zadzwoni zapasowo {dk} minut później.',
+    yedekAciklama: 'Jeśli nie wyłączysz alarmu na zegarku, telefon zadzwoni zapasowo {dk} minut później.',
     ikisiBaslik: 'Na obu',
     ikisiAciklama: 'Zegarek i telefon dzwonią razem; wyłączenie na zegarku wycisza też telefon.',
     ikisiAciklamaIos: 'Zegarek i iPhone dzwonią razem; wyłączenie na zegarku wycisza też iPhone’a.',

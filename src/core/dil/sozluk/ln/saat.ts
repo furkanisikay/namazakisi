@@ -9,6 +9,7 @@ export const saat: Sozluk['saat'] = {
       'Kaka loboko na bino nde eningani, yango wana moto oyo alali pembeni na bino alamuki te. Soki bokangi yango te na montre, telefone na bino ekobɛta lokola lisungi nsima ya miniti {dk}. Soki Namaz Akışı ezali te na montre na bino to ezali ya sika te, telefone na bino ekobɛta na retare ya miniti {dk} ntɔngɔ nyɔnsɔ.',
     saatAciklamaIos:
       'Kaka loboko na bino nde eningani, yango wana moto oyo alali pembeni na bino alamuki te. Soki bokangi yango te na montre, iPhone na bino ekobɛta lokola lisungi nsima ya miniti {dk}.',
+    yedekAciklama: 'Soki bokangi yango te na montre, telefone na bino ekobɛta lokola lisungi nsima ya miniti {dk}.',
     ikisiBaslik: 'Na nyɔnsɔ mibale',
     ikisiAciklama: 'Montre mpe telefone ebɛtaka elongo; kokanga yango na montre ekangaka mpe telefone.',
     ikisiAciklamaIos: 'Montre mpe iPhone ebɛtaka elongo; kokanga yango na montre ekangaka mpe iPhone.',

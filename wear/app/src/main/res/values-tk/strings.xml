@@ -65,7 +65,7 @@
     <string name="kildim_onayi">Okadym diýip tassyklaň</string>
     <string name="vazgecin">Ýatyryň</string>
     <string name="vazgec">Ýatyryň</string>
-    <string name="kerahat_vaktindesiniz">Häzir mekruh wagt.</string>
+    <string name="gurub_namaza_dur">Gün ýaşmanka namaza dur</string>
     <string name="kilindi_dua">Okaldy. %1$s</string>
     <!-- Namaz modu (ui/CamiSatirlari) -->
     <string name="namaz_modu_acik_aciklama">Namaz tertibi açyk, %1$s gutarýar. Öçürmek üçin basyň</string>
@@ -155,4 +155,5 @@
     <string name="cami_erisim">%1$s: %2$s. %3$s</string>
     <string name="telefonda_acildi">Telefonyňyzda açyldy</string>
     <string name="telefona_ulasilamadi">Telefonyňyza ýetip bolmaýar</string>
+    <string name="pil_vakte_yetmeyebilir">Sagadyň batareýasy azalýar. Telefonyňyzy ýanyňyza alyň.</string>
 </resources>

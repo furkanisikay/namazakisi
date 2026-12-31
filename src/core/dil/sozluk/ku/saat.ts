@@ -9,6 +9,7 @@ export const saat: Sozluk['saat'] = {
       'Tenê zenda we dilerize, ji ber vê kesê ku li tenişta we radizê şiyar nabe. Heke hûn wê li ser saetê negirin, telefona we wekî piştgir piştî {dk} deqîqeyan lê dide. Heke Namaz Akışı li ser saeta we tune be an ne nûkirî be, telefona we her sibe {dk} deqîqe dereng lê dide.',
     saatAciklamaIos:
       'Tenê zenda we dilerize, ji ber vê kesê ku li tenişta we radizê şiyar nabe. Heke hûn wê li ser saetê negirin, iPhone a we wekî piştgir piştî {dk} deqîqeyan lê dide.',
+    yedekAciklama: 'Heke hûn wê li ser saetê negirin, telefona we wekî piştgir piştî {dk} deqîqeyan lê dide.',
     ikisiBaslik: 'Li ser herduyan',
     ikisiAciklama: 'Saet û telefon bi hev re lê didin; girtina wê li ser saetê telefonê jî bêdeng dike.',
     ikisiAciklamaIos: 'Saet û iPhone bi hev re lê didin; girtina wê li ser saetê iPhone jî bêdeng dike.',

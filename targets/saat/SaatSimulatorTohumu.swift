@@ -16,10 +16,14 @@ import Foundation
 // Kod YALNIZ simulator derlemesinde vardir (`targetEnvironment(simulator)`): cihaz
 // ikilisinde ortam okunmaz, `acilisEkrani` daima nil → uretim davranisi degismez.
 enum SaatAcilisEkrani: String {
-    /// `ana` = Simdi sayfasi, `vakitler` = Bugun kadrani, `kilindi` = Simdi'de suren vakit
-    /// kilinmis, `kildimDemo` = Simdi acilir ve 1,5 sn sonra "Kildim" sahnesi kendiliginden
-    /// oynar (video icin; onay penceresi atlanir).
+    /// `ana` = ana ekran, `vakitler` = gun ekrani, `kilindi` = ana ekranda suren vakit
+    /// kilinmis, `onay` = az once "Kildim" denmis hal (dua ve "Geri al") sabit durur,
+    /// `kildimDemo` = ana ekran acilir ve 1,5 sn sonra "Kildim" kendiliginden islenir (video).
     case ana, vakitler, onay, kilindi, kildimDemo, tesbihat, kible, uyandirma
+    /// Telefondan henuz veri gelmemis ilk acilis.
+    case bos
+    /// Akilli destedeki kart.
+    case kart
 }
 
 enum SaatSimulatorTohumu {
@@ -33,13 +37,22 @@ enum SaatSimulatorTohumu {
         #endif
     }()
 
-    /// Acilista secilecek dikey sayfa (cihazda daima Simdi).
-    static var acilisSayfasi: SaatSayfa {
+    /// Acilista ana ekranin ustune acilacak ekran (cihazda daima bos).
+    static var acilisYolu: [SaatSayfa] {
         switch acilisEkrani {
-        case .vakitler: return .bugun
-        case .kible: return .kible
-        case .tesbihat: return .tesbihat
-        default: return .simdi
+        case .vakitler: return [.gun]
+        case .kible: return [.kible]
+        case .tesbihat: return [.tesbihat]
+        default: return []
+        }
+    }
+
+    /// "Kildim"in kendiliginden islenecegi an (saniye; cihazda daima nil).
+    static var kildimBeklemesi: Double? {
+        switch acilisEkrani {
+        case .onay: return 0.6
+        case .kildimDemo: return 1.5
+        default: return nil
         }
     }
 
@@ -48,6 +61,15 @@ enum SaatSimulatorTohumu {
     static let sonuk: Bool = {
         #if targetEnvironment(simulator)
         return ProcessInfo.processInfo.environment["NAMAZ_SAAT_SONUK"] == "1"
+        #else
+        return false
+        #endif
+    }()
+
+    /// "Telefon uzakta" isaretinin karesi: `NAMAZ_SAAT_UZAKTA=1` (cihazda daima false).
+    static let telefonUzakta: Bool = {
+        #if targetEnvironment(simulator)
+        return ProcessInfo.processInfo.environment["NAMAZ_SAAT_UZAKTA"] == "1"
         #else
         return false
         #endif
@@ -67,7 +89,12 @@ enum SaatSimulatorTohumu {
     static func uyandirmaKaydi() -> SaatUyandirmaKaydi? {
         #if targetEnvironment(simulator)
         guard acilisEkrani == .uyandirma else { return nil }
-        return SaatDeposu.varsayilan.yuk()?.uyandirma.first
+        // Kayit yarinindir; karede "Güneşe 34 dk" yazsin diye bitisi su ana gore kurulur.
+        return SaatDeposu.varsayilan.yuk()?.uyandirma.first.map {
+            SaatUyandirmaKaydi(
+                id: $0.id, ms: $0.ms, sonMs: SaatDeposu.simdiMs() + 34 * 60_000 + 30_000, tarih: $0.tarih, tur: $0.tur, baslik: $0.baslik, govde: $0.govde
+            )
+        }
         #else
         return nil
         #endif

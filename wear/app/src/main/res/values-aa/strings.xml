@@ -65,7 +65,7 @@
     <string name="kildim_onayi">«Salat abe» oggola</string>
     <string name="vazgecin">Caba</string>
     <string name="vazgec">Caba</string>
-    <string name="kerahat_vaktindesiniz">Asaaku karaaha le wakti.</string>
+    <string name="gurub_namaza_dur">Ayro korteh naharal salaatah sool</string>
     <string name="kilindi_dua">Abime. %1$s</string>
     <!-- Namaz modu (ui/CamiSatirlari) -->
     <string name="namaz_modu_acik_aciklama">Salat caala faka, %1$s gexa. Alifaanamah xagisa</string>
@@ -155,4 +155,5 @@
     <string name="cami_erisim">%1$s: %2$s. %3$s</string>
     <string name="telefonda_acildi">Sinni telefoonal fakime</string>
     <string name="telefona_ulasilamadi">Sinni telefoon ma geyimta</string>
+    <string name="pil_vakte_yetmeyebilir">Saaqatih battari ceeltam geytima. Sinni telefoon siinih luk gexa.</string>
 </resources>

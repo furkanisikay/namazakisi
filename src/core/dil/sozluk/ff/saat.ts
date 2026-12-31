@@ -10,6 +10,7 @@ export const saat: Sozluk['saat'] = {
       'Jungo mon tan dillata, ɗum noon mo ɗaanii takko mon finnataa. So on ñifaali ɗum e montoro, talifon mon sowtoto wa ballal caggal {dk} hojomaaji. So Namaz Akışı alaa e montoro mon walla hesɗitinaaka, talifon mon sowtoto {dk} hojomaaji caggal bimmbi kala.',
     saatAciklamaIos:
       'Jungo mon tan dillata, ɗum noon mo ɗaanii takko mon finnataa. So on ñifaali ɗum e montoro, iPhone mon sowtoto wa ballal caggal {dk} hojomaaji.',
+    yedekAciklama: 'So on ñifaali ɗum e montoro, talifon mon sowtoto wa ballal caggal {dk} hojomaaji.',
     ikisiBaslik: 'E ɗiɗi ɗin fow',
     ikisiAciklama: 'Montoro e talifon hino sowtoo e nder sahaa gooto; ñifde ɗum e montoro hino deƴƴina talifon kadi.',
     ikisiAciklamaIos: 'Montoro e iPhone hino sowtoo e nder sahaa gooto; ñifde ɗum e montoro hino deƴƴina iPhone kadi.',

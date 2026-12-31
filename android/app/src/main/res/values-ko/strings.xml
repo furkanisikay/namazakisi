@@ -94,4 +94,6 @@
   <string name="asistan_vakit_okunamadi">예배 시간 데이터를 읽을 수 없습니다.</string>
   <string name="asistan_isaretleme_yapilamadi">예배를 표시할 수 없습니다.</string>
   <string name="asistan_aciklama">예배 시간을 묻고, 현재 예배를 완료로 표시하고, 예배 방향 화면을 열 수 있습니다.</string>
+  <string name="saatiniz_doldu">시계도 충전이 끝났습니다</string>
+  <string name="saat_sarjda_telefon_calar">시계는 충전 중에는 울리지 않으며, 대신 휴대전화가 울립니다.</string>
 </resources>

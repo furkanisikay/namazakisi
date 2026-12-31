@@ -16,7 +16,8 @@
  * Nobetci: src/core/wear/__tests__/saatTohumYuku.test.ts — `wearYukuGecerliMi`
  * ve `gunVakitleriniHesapla` ile birebir.
  *
- * Kullanim: node scripts/saat/saat-tohum-yuku.js <cikis-xml>
+ * Kullanim: node scripts/saat/saat-tohum-yuku.js <cikis-xml> [HH:MM] [--kilindi]
+ *   HH:MM = bugunun o saati (Istanbul); --kilindi = su anki vakit de kilinmis.
  */
 'use strict';
 
@@ -65,7 +66,7 @@ function gunVakitleri(iso) {
  * (yatsi suruyor). Aktif gunde vakti girmis namazlar kilinmis, en son giren
  * (su anki) vakit kilinmamis; aktif gunden onceki gun tamamen kilinmis.
  */
-function tohumYuku(simdiMs = Date.now()) {
+function tohumYuku(simdiMs = Date.now(), simdikiKilindi = false) {
     const bugun = istanbulGunu(simdiMs);
     const dun = gunEkle(bugun, -1);
     const gunler = [];
@@ -76,11 +77,12 @@ function tohumYuku(simdiMs = Date.now()) {
     const aktifIndeks = simdiMs < gunler[1].vakitler.imsak ? 0 : 1;
     const farzlar = VAKITLER.filter((v) => v !== 'gunes');
     const girmis = farzlar.filter((v) => gunler[aktifIndeks].vakitler[v] <= simdiMs);
-    gunler[aktifIndeks].kilinan = girmis.slice(0, -1);
+    gunler[aktifIndeks].kilinan = simdikiKilindi ? girmis : girmis.slice(0, -1);
     if (aktifIndeks === 1) gunler[0].kilinan = [...farzlar];
 
     return {
         surum: 2,
+        geriAlinir: true,
         konumAdi: KONUM_ADI,
         // Kible (saat W2): telefonla ayni kural — 1 ondaliga yuvarlanmis yaklasik konum
         // (`wearKonumuOlustur`; testte karsilastirilir).
@@ -92,12 +94,13 @@ function tohumYuku(simdiMs = Date.now()) {
         // Sessiz uyandirma ekrani (`UyandirmaAktivite`) karesi icin TEK kayit. Ani ve son
         // ani DUNDE: zincir onu hic calmaz (pencere gecmis); ekran kaydi kimlikle bulup
         // cizer. Metin uygulamanin gercek muhafiz bicimi (basligiOlustur +
-        // muhafizMetinYardimcisi). Kare hatti saati 06:26'ya alip ekrani acar.
+        // muhafizMetinYardimcisi). Kare hatti saati dunun 06:51'ine alip ekrani acar;
+        // bitis 07:16 → "Güneşe 25 dk" (telefonun alarm karesiyle ayni an).
         uyandirma: [
             {
                 id: UYANDIRMA_KARE_KIMLIGI,
-                ms: gunler[0].vakitler.imsak + 5 * 60_000,
-                sonMs: gunler[0].vakitler.gunes,
+                ms: Date.parse(`${dun}T06:16:00+03:00`),
+                sonMs: Date.parse(`${dun}T07:16:30+03:00`),
                 tarih: gunler[0].tarih,
                 tur: 'imsak',
                 baslik: 'Sabah · 25 dk kaldı ⏰',
@@ -139,7 +142,10 @@ if (require.main === module) {
         console.error('Kullanim: saat-tohum-yuku.js <cikis-xml>');
         process.exit(1);
     }
-    const yuk = tohumYuku();
+    const saat = process.argv.slice(3).find((a) => /^\d\d:\d\d$/.test(a));
+    // Istanbul yil boyu UTC+3.
+    const an = saat ? Date.parse(`${istanbulGunu(Date.now())}T${saat}:00+03:00`) : Date.now();
+    const yuk = tohumYuku(an, process.argv.includes('--kilindi'));
     fs.writeFileSync(cikis, tercihXml(yuk), 'utf8');
     const [dun, bugun] = yuk.gunler;
     console.log(

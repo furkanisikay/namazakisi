@@ -65,7 +65,7 @@
     <string name="kildim_onayi">ߒ ߓߘߊ߫ ߛߊߟߌ ߞߍ߫ ߟߊߛߙߋߦߊ߫</string>
     <string name="vazgecin">ߊ߬ ߘߐߛߊ߬</string>
     <string name="vazgec">ߊ߬ ߘߐߛߊ߬</string>
-    <string name="kerahat_vaktindesiniz">ߡߊߞߎߙߎ ߥߊ߯ߕߌ߫ ߟߏ ߛߌߛߍ߲߬.</string>
+    <string name="gurub_namaza_dur">ߊߟߎ߫ ߦߋ߫ ߛߊߟߌ ߟߐ߬ ߕߟߋߓߌ߲ ߢߍ߫</string>
     <string name="kilindi_dua">ߞߍߣߍ߲. %1$s</string>
     <!-- Namaz modu (ui/CamiSatirlari) -->
     <string name="namaz_modu_acik_aciklama">ߛߊߟߌ ߗߏߜߏ ߘߊߦߍߟߍߣߍ߲߸ ߊ߬ ߓߍ߫ ߓߊ߲߫ %1$s. ߊ߬ ߘߌߜߌ ߞߊ߬ ߊ߬ ߘߊߕߎߜߎ</string>
@@ -155,4 +155,5 @@
     <string name="cami_erisim">%1$s: %2$s. %3$s</string>
     <string name="telefonda_acildi">ߊ߬ ߘߊߦߍߟߍߣߊ ߊߟߎ߫ ߟߊ߫ ߕߋߟߋߝߐߣߌ ߞߊ߲</string>
     <string name="telefona_ulasilamadi">ߊߟߎ߫ ߟߊ߫ ߕߋߟߋߝߐߣߌ ߕߍ߫ ߛߋ߫ ߞߊ߬ ߛߐ߬ߘߐ߲߬</string>
+    <string name="pil_vakte_yetmeyebilir">ߡߐ߲ߕߎߙߎ ߟߊ߫ ߓߊߕߙߌ ߦߋ߫ ߓߊ߲ߠߊ߫. ߊߟߎ߫ ߟߊ߫ ߕߋߟߋߝߐߣߌ ߕߊ߬.</string>
 </resources>
