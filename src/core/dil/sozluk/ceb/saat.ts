@@ -9,6 +9,7 @@ export const saat: Sozluk['saat'] = {
       'Ang inyong pulso lang ang mokurog, busa dili mapukaw ang natulog tupad ninyo. Kon dili ninyo kini isira sa relo, motingog ang inyong telepono isip reserba {dk} ka minuto human. Kon wala ang Namaz Akışı sa inyong relo o dili kini updated, motingog ang inyong telepono nga {dk} ka minuto nga ulahi matag buntag.',
     saatAciklamaIos:
       'Ang inyong pulso lang ang mokurog, busa dili mapukaw ang natulog tupad ninyo. Kon dili ninyo kini isira sa relo, motingog ang inyong iPhone isip reserba {dk} ka minuto human.',
+    yedekAciklama: 'Kon dili ninyo kini isira sa relo, motingog ang inyong telepono isip reserba {dk} ka minuto human.',
     ikisiBaslik: 'Sa duha',
     ikisiAciklama: 'Dungan nga motingog ang relo ug telepono; ang pagsira sa relo mopahilom usab sa telepono.',
     ikisiAciklamaIos: 'Dungan nga motingog ang relo ug iPhone; ang pagsira sa relo mopahilom usab sa iPhone.',

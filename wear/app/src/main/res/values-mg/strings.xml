@@ -65,7 +65,7 @@
     <string name="kildim_onayi">Hamafiso ny « Nivavaka aho »</string>
     <string name="vazgecin">Foano</string>
     <string name="vazgec">Foano</string>
-    <string name="kerahat_vaktindesiniz">Fotoana tsy tokony hivavahana izao.</string>
+    <string name="gurub_namaza_dur">Mitsangàna hivavaka alohan\'ny filentehan\'ny masoandro</string>
     <string name="kilindi_dua">Vita. %1$s</string>
     <!-- Namaz modu (ui/CamiSatirlari) -->
     <string name="namaz_modu_acik_aciklama">Mandeha ny Fomba soalat, tapitra %1$s. Kitiho raha hamono azy</string>
@@ -155,4 +155,5 @@
     <string name="cami_erisim">%1$s: %2$s. %3$s</string>
     <string name="telefonda_acildi">Nosokafana tao amin\'ny findainao</string>
     <string name="telefona_ulasilamadi">Tsy azo tratrarina ny findainao</string>
+    <string name="pil_vakte_yetmeyebilir">Efa ho lany ny baterin\'ny famantaranandro. Ento miaraka aminao ny findainao.</string>
 </resources>

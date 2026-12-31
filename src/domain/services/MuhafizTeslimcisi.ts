@@ -74,6 +74,10 @@ export interface UyariTeslimi {
      * planıdır → Android teslimi ve kayıt-oynat birebir aynı kalır).
      */
     butceArtigi?: true;
+    /** Saat yedeği: özgün an ve metni. Yalnız Android gerçek alarmı kullanır (saat yanıtsızsa erken çalar). */
+    erken?: { zaman: Date; baslik: string; mesaj: string };
+    /** "Önce bilek": telefon üç dakika sonra bu metinle çalar (yalnız Android, `AyriDusme.kt`). */
+    gec?: { olcuDk: number; baslik: string };
     /** Ses ve titreşim yok (Android `sessiz_soru` kanalı, iOS `passive`). Kanalı çağıran kurar (`sessizKanaliKur`). */
     sessiz?: true;
     /**

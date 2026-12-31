@@ -4,7 +4,10 @@ import android.app.NotificationManager
 import android.content.Context
 import android.content.Intent
 import android.util.Log
+import com.furkanisikay.namazakisi.alarm.MuhafizAlarmBildirimi
 import com.furkanisikay.namazakisi.alarm.MuhafizAlarmTemizligi
+import com.furkanisikay.namazakisi.alarm.MuhafizAlarmZamanlayici
+import com.furkanisikay.namazakisi.cekirdek.MuhafizAlarmKurallari
 import com.furkanisikay.namazakisi.cekirdek.NafileKildimKurallari
 import com.furkanisikay.namazakisi.cekirdek.SaatKomutKurallari
 import com.furkanisikay.namazakisi.kildim.NafileKildimIsleyici
@@ -45,6 +48,7 @@ object SaatKomutIsleyici {
                 SaatKomutKurallari.NAMAZ_MODU_YOLU -> namazModu(ctx, metin)
                 SaatKomutKurallari.CAMI_CEVAP_YOLU -> camiCevabi(ctx, metin)
                 SaatKomutKurallari.UYANDIRMA_KAPANDI_YOLU -> uyandirmaKapandi(ctx, metin)
+                SaatKomutKurallari.UYANDIRMA_SARJDA_YOLU -> saatSarjda(ctx, metin)
                 else -> SaatKomutKurallari.cevap("gecersiz")
             }
         } catch (e: Exception) {
@@ -110,6 +114,15 @@ object SaatKomutIsleyici {
             NafileKildimKurallari.nafileCoz(u.id)?.let { NafileKildimIsleyici.nafileIsle(ctx, it, ExpoSchedulingDelegate(ctx)) }
         }
         yedegiIptalEt(ctx, u.id)
+        return tamam()
+    }
+
+    /** Yalnız telefonda gerçekten kurulu bir yedek alarm varsa söylenir: söz tutulmayacaksa verilmez. */
+    private fun saatSarjda(ctx: Context, id: String?): String {
+        if (id == null || !SaatKomutKurallari.uyandirmaKimligiMi(id)) return gecersiz()
+        val ms = MuhafizAlarmZamanlayici.yukAl(ctx, id)?.let { MuhafizAlarmKurallari.yukCoz(it) }?.erkenMs ?: return gecersiz()
+        val kalan = ms - System.currentTimeMillis()
+        if (kalan > 0) MuhafizAlarmBildirimi.saatSarjdaGoster(ctx, ms, kalan)
         return tamam()
     }
 

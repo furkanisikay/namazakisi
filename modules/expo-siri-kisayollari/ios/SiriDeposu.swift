@@ -103,6 +103,8 @@ public final class SiriDeposu: @unchecked Sendable {
         public let kaynak: String
         public let ms: Int64
         public var deneme: Int
+        /// Saatten "Geri al" (JS isareti kaldirir). nil: "Kildim".
+        public var geri: Bool?
     }
 
     private let defaults: UserDefaults
@@ -242,7 +244,7 @@ public final class SiriDeposu: @unchecked Sendable {
     }
 
     public func bekleyenler() -> [SiriBekleyenKildim] {
-        return kilitli { kuyrukOku().map { SiriBekleyenKildim(tarih: $0.tarih, vakit: $0.vakit) } }
+        return kilitli { kuyrukOku().filter { $0.geri != true }.map { SiriBekleyenKildim(tarih: $0.tarih, vakit: $0.vakit) } }
     }
 
     /// Cihaz agindan (tablet <-> telefon) gelen "Kildim"in kaynagi. Android
@@ -251,12 +253,16 @@ public final class SiriDeposu: @unchecked Sendable {
     public static let cihazKaynagi = "cihaz"
 
     /// Intent: "Kildim" ekler. Ayni tarih + vakit zaten bekliyorsa ikinci kez eklemez.
+    /// `geri` (saatteki "Geri al") ile "Kildim" birlikte durmaz: son basilan kalir.
     @discardableResult
-    public func kildimEkle(tarih: String, vakit: String, kaynak: String, simdiMs: Int64) -> Bool {
+    public func kildimEkle(tarih: String, vakit: String, kaynak: String, simdiMs: Int64, geri: Bool = false) -> Bool {
         let eklendi: Bool = kilitli {
             var liste = kuyrukOku()
-            if liste.contains(where: { $0.tarih == tarih && $0.vakit == vakit }) { return false }
-            liste.append(KuyrukOgesi(id: UUID().uuidString, tarih: tarih, vakit: vakit, kaynak: kaynak, ms: simdiMs, deneme: 0))
+            if liste.contains(where: { $0.tarih == tarih && $0.vakit == vakit && ($0.geri == true) == geri }) { return false }
+            liste.removeAll { $0.tarih == tarih && $0.vakit == vakit }
+            liste.append(KuyrukOgesi(
+                id: UUID().uuidString, tarih: tarih, vakit: vakit, kaynak: kaynak, ms: simdiMs, deneme: 0, geri: geri ? true : nil
+            ))
             if liste.count > Self.azamiKuyruk { liste.removeFirst(liste.count - Self.azamiKuyruk) }
             kuyrukYaz(liste)
             return true

@@ -93,6 +93,14 @@ export class VakitSayacBildirimServisi {
     return this.sirala(() => this.planla(ayarlar));
   }
 
+  /**
+   * Son ayarlarla yeniden planlar (saatten geri alınan vaktin sayacı dönsün).
+   * shortcut: uygulama kapalıyken ayar bellekte yoktur, sayaç uygulama açılınca kurulur; ayarı diskten okuyan ortak hazırlayıcı yazılırsa kalkar.
+   */
+  public async yenidenPlanla(): Promise<void> {
+    if (this.ayarlar) await this.yapilandirVePlanla(this.ayarlar);
+  }
+
   private async planla(ayarlar: SayacAyarlari): Promise<void> {
     this.ayarlar = ayarlar;
 

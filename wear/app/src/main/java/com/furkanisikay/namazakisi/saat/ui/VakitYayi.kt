@@ -1,35 +1,18 @@
 package com.furkanisikay.namazakisi.saat.ui
 
-import androidx.compose.animation.Crossfade
-import androidx.compose.animation.animateColorAsState
-import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.Spring
-import androidx.compose.animation.core.spring
-import androidx.compose.animation.core.tween
-import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
@@ -37,15 +20,10 @@ import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInWindow
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.clearAndSetSemantics
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
@@ -54,15 +32,9 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.wear.compose.material3.ButtonDefaults
 import androidx.wear.compose.material3.CompactButton
-import androidx.wear.compose.material3.LocalTextStyle
-import androidx.wear.compose.material3.MaterialTheme
 import androidx.wear.compose.material3.Text
-import com.furkanisikay.namazakisi.saat.R
 import com.furkanisikay.namazakisi.saat.cekirdek.AnaEkranKarari
-import com.furkanisikay.namazakisi.saat.cekirdek.GunDurumu
-import com.furkanisikay.namazakisi.saat.cekirdek.SaatPaleti
 import com.furkanisikay.namazakisi.saat.cekirdek.Sigdirma
 import com.furkanisikay.namazakisi.saat.cekirdek.rakamlariYerellestir
 import kotlin.math.abs
@@ -153,24 +125,6 @@ fun sinirliBoyut(oran: Float, enFazlaOlcek: Float = YAZI_OLCEGI_TAVANI): android
 const val YAZI_OLCEGI_TAVANI = 1.15f
 
 /**
- * Vakit yayının İÇİNDE, pencerede dikey [ust]..[alt] px aralığını kaplayan satırın yaya ve uç
- * düğmesine değmeden alabileceği genişlik (dp). Yay kare saatte de dairedir.
- */
-@Composable
-private fun rememberYayIci(): (Float, Float) -> Dp {
-    val konf = LocalConfiguration.current
-    val y = LocalDensity.current
-    return remember(konf.screenWidthDp, konf.screenHeightDp, y) {
-        val en = konf.screenWidthDp * y.density
-        val boy = konf.screenHeightDp * y.density
-        val r = with(y) { Sigdirma.halkaIcYaricapi(min(en, boy), YAY_KALINLIGI.toPx(), YAY_KENAR_PAYI.toPx()) }
-        val pay = with(y) { YAY_METIN_PAYI.toPx() }
-        val hesap: (Float, Float) -> Dp = { ust, alt -> with(y) { Sigdirma.guvenliGenislik(r, boy / 2f, ust, alt, pay).toDp() } }
-        hesap
-    }
-}
-
-/**
  * Öğenin penceredeki dikey aralığını (üst, alt px) [durum]'a yazar; 2 px'ten küçük oynama
  * yazılmaz (genişlik → boy → konum geri beslemesi salınmasın).
  */
@@ -192,122 +146,6 @@ fun guvenliGenislikOrani(yuvarlakOran: Float = 0.70f, kareOran: Float = 0.84f): 
 
 /** Rakamlar sabit genişlikli (saniye değişince satır oynamasın). */
 val RAKAM = TextStyle(fontFeatureSettings = "tnum")
-
-/** Yay çizgisinin kalınlığı ve ekran kenarından payı (`vakitYayiCiz` ile metin kirişi AYNI geometriyi kullanır). */
-private val YAY_KALINLIGI = 5.dp
-private val YAY_KENAR_PAYI = 5.dp
-
-/**
- * Halkanın iç kenarından metne bırakılan pay: uç düğmesi yay çizgisinin üstünde 1,2 × kalınlık
- * yarıçaplıdır, iç kenardan 0,7 × kalınlık (3,5 dp) içeri taşar.
- */
-private val YAY_METIN_PAYI = 4.dp
-
-/** "Kıldım" etiketi için düğmenin iç yatay payı (CompactButton içerik payı + kenar). */
-private val KILDIM_YATAY_PAYI = 32.dp
-
-/**
- * Ana ekranın ilk, tam ekran öğesi: vakit yayı + sayaç + "Kıldım" + gün noktaları.
- *
- * Erişilebilirlik: metin kümesi TEK düğümdür (`Gorunum.aciklama`, dakika çözünürlüklü);
- * saniye ayrı düğüm değildir, `liveRegion` YOK → TalkBack her saniye okumaz. Yay
- * dekoratiftir. "Kıldım" kendi açıklamasıyla ayrı düğümdür.
- */
-@Composable
-fun VakitSayaci(
-    g: AnaEkranKarari.Gorunum,
-    saniyeGoster: Boolean,
-    onKildim: () -> Unit,
-    modifier: Modifier = Modifier,
-    /** Üstünde "Kıldım" onay katmanı açık mı? (nokta dolma vuruşu katman kapanınca oynar) */
-    ortuluMu: Boolean = false,
-) {
-    val azalt = hareketAzaltilmis()
-    // Açılışta 600 ms, vakit değişince 450 ms yeniden çizim (olay tetikli; boşta hareket yok).
-    val ilkAcilis = remember { booleanArrayOf(true) }
-    val cizim = remember(g.sayilan.hedef) { Animatable(if (azalt) 1f else 0f) }
-    LaunchedEffect(g.sayilan.hedef) {
-        if (!azalt) cizim.animateTo(1f, tween(if (ilkAcilis[0]) 600 else 450))
-        ilkAcilis[0] = false
-    }
-    val renk by animateColorAsState(renk(g.renk), tween(if (azalt) 0 else 450), label = "vakitRengi")
-    val kerahat = renk(SaatPaleti.KERAHAT)
-    val iz = renk(SaatPaleti.IZ)
-
-    val yayIci = rememberYayIci()
-    val adAraligi = remember { mutableStateOf<Pair<Float, Float>?>(null) }
-    val adSiniri = adAraligi.value?.let { (ust, alt) -> yayIci(ust, alt) }
-
-    Box(contentAlignment = Alignment.Center, modifier = modifier) {
-        Canvas(Modifier.fillMaxSize()) {
-            vakitYayiCiz(
-                kalanOran = g.kalanOran * cizim.value,
-                renk = renk,
-                iz = iz,
-                kalinlik = YAY_KALINLIGI,
-                kenarPay = YAY_KENAR_PAYI,
-                bant = g.kerahatBandi,
-                bantRengi = kerahat,
-            )
-        }
-        Column(
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.Center,
-            modifier = Modifier.padding(horizontal = 28.dp),
-        ) {
-            Column(
-                horizontalAlignment = Alignment.CenterHorizontally,
-                modifier = Modifier.clearAndSetSemantics { contentDescription = g.aciklama },
-            ) {
-                // Vakit değişince (ya da son dakikalar başlayınca) ad yumuşakça yer değiştirir;
-                // olay tetikli, 300 ms, boşta hareket yok. Azaltılmış harekette anında.
-                // Son dakikalar satırı ("Asr · son 15 dk") Kannada, Nepalce, Sinhala ve Khmercede
-                // tek satıra sığmıyor: sabit boy sonu sessizce keserdi, kendini sığdıran metin küçülür.
-                Crossfade(targetState = g.adSatiri, animationSpec = tween(if (azalt) 0 else 300), label = "vakitAdi") { ad ->
-                    val baslik = MaterialTheme.typography.titleMedium
-                    // Ad satırı ekranın üst bölgesinde durur; orada yayın kirişi sütundan dardır.
-                    // Uzun satır yaya uzanınca uç düğmesi ilk harfleri örtüyordu ("Lahisari", "Qasri",
-                    // dalga 13). Genişlik satırın EKRANDAKİ dikey konumundan, yayın o yükseklikteki
-                    // kirişiyle hesaplanır (Tesbihat zikir adıyla aynı kural); ilk karede sütun.
-                    SigdirilanMetin(
-                        metin = ad,
-                        modifier = (if (adSiniri != null) Modifier.widthIn(max = adSiniri) else Modifier)
-                            .dikeyAraligiIzle(adAraligi),
-                        enFazla = baslik.fontSize,
-                        // Kare saatte (384 px) tepedeki kiriş uzun son dakika satırına ~0,55× yer
-                        // bırakır; taban 0,6× olsaydı üç noktayla kesilirdi.
-                        enAz = (baslik.fontSize.value * 0.5f).sp,
-                        renk = renk,
-                        agirlik = FontWeight.SemiBold,
-                        stil = baslik,
-                    )
-                }
-                SureGosterimi(
-                    sayac = g.sayac,
-                    saniyeGoster = saniyeGoster,
-                    rakamRengi = renk(SaatPaleti.METIN),
-                    birimRengi = renk(SaatPaleti.METIN2),
-                    saniyeRengi = if (g.acil) renk else renk(SaatPaleti.METIN2),
-                )
-                Text(
-                    yerelRakam(g.altYazi),
-                    style = MaterialTheme.typography.labelSmall,
-                    color = renk(SaatPaleti.METIN2),
-                    maxLines = 1,
-                )
-            }
-            Spacer(Modifier.height(4.dp))
-            // "Kıldım" → "✓ Kılındı" dönüşümü de aynı yumuşak geçişle (onay katmanı kapanınca).
-            Crossfade(targetState = g.dugme, animationSpec = tween(if (azalt) 0 else 300), label = "kildimDugmesi") { d ->
-                KildimDugmesi(d, g, onKildim)
-            }
-            if (g.noktalar.isNotEmpty()) {
-                Spacer(Modifier.height(4.dp))
-                GunNoktalari(g.noktalar, g.aktifNokta, renk, ortuluMu)
-            }
-        }
-    }
-}
 
 /**
  * Birimli iri süre: "1 sa 16 dk" / "16 dk 42 sn". Rakam iri, birim küçük ve ikincil;
@@ -380,100 +218,6 @@ fun GenisligeSigdir(modifier: Modifier = Modifier, icerik: @Composable () -> Uni
         }
     }
 }
-
-@Composable
-private fun KildimDugmesi(dugme: AnaEkranKarari.Dugme, g: AnaEkranKarari.Gorunum, onKildim: () -> Unit) {
-    val dil = stringResource(R.string.dil_kodu)
-    val aciklama = AnaEkranKarari.dugmeAciklamasi(g.sayilan.ad(dil), dil)
-    when (dugme) {
-        // Uzun dilde ("Midsambayang ako") etiket kesilmesin, küçülsün. Genişlik düğme yuvasının
-        // DIŞINDA alınır: etiket yuvası iç ölçüm ister, SigdirilanMetin orada çöker (sigdirilanBoy).
-        AnaEkranKarari.Dugme.ISARETLE -> BoxWithConstraints(contentAlignment = Alignment.Center) {
-            val etiketGenisligi = constraints.maxWidth - with(LocalDensity.current) { KILDIM_YATAY_PAYI.roundToPx() }
-            CompactButton(
-                onClick = onKildim,
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = renk(SaatPaleti.EYLEM),
-                    contentColor = renk(SaatPaleti.EYLEM_USTU),
-                ),
-                modifier = Modifier.semantics { contentDescription = aciklama },
-                label = {
-                    val stil = LocalTextStyle.current
-                    val yazi = stringResource(R.string.kildim)
-                    val olcer = rememberTextMeasurer()
-                    val boy = remember(yazi, etiketGenisligi, stil) {
-                        sigdirilanBoy(olcer, yazi, etiketGenisligi, stil.fontSize, stil, FontWeight.Bold)
-                    }
-                    Text(yazi, style = stil, fontSize = boy, fontWeight = FontWeight.Bold, maxLines = 1, softWrap = false, overflow = TextOverflow.Ellipsis)
-                },
-            )
-        }
-        AnaEkranKarari.Dugme.KILINDI, AnaEkranKarari.Dugme.ESITLENIYOR -> Box(
-            contentAlignment = Alignment.Center,
-            modifier = Modifier
-                .height(32.dp)
-                .background(renk(SaatPaleti.YUZEY2), RoundedCornerShape(16.dp))
-                .padding(horizontal = 12.dp)
-                // Durum zaten sayaç açıklamasında ("kılındı") okunur; ikinci kez okunmasın.
-                .clearAndSetSemantics { },
-        ) {
-            // Telefon onayı beklenirken metin AYNI, yalnız soluk: "✓ Kılındı · eşitleniyor"
-            // yuvarlak ekranda kenara taşıp "Kılındı ·" diye kesiliyordu (kayıtta görüldü).
-            Text(
-                stringResource(R.string.kilindi_isareti),
-                color = renk(SaatPaleti.EYLEM).copy(alpha = if (dugme == AnaEkranKarari.Dugme.ESITLENIYOR) 0.6f else 1f),
-                style = MaterialTheme.typography.labelMedium,
-                maxLines = 1,
-            )
-        }
-        AnaEkranKarari.Dugme.YOK -> Unit
-    }
-}
-
-/**
- * Beş farz: kılınan dolu yeşil, şu anki vakit tonunda halka, diğerleri sönük.
- * Bir nokta KILINDI'ya geçince bir kez yaylanarak dolar (ölçek 1,7 → 1, olay tetikli;
- * ekran açılışında zaten kılınmış noktalar oynamaz, boşta hareket yok). Kılınmışlık
- * "Kıldım" onay katmanının ALTINDA yazılır → vuruş katman kapanana kadar bekletilir,
- * yoksa kimse görmeden oynayıp biterdi.
- */
-@Composable
-private fun GunNoktalari(haller: List<GunDurumu.Hal>, aktif: Int?, aktifRenk: Color, ortuluMu: Boolean) {
-    val azalt = hareketAzaltilmis()
-    Row(horizontalArrangement = Arrangement.spacedBy(5.dp), modifier = Modifier.clearAndSetSemantics { }) {
-        haller.forEachIndexed { i, hal ->
-            val dolu = hal == GunDurumu.Hal.KILINDI
-            val olcek = remember(i) { Animatable(1f) }
-            // [0] önceki dolu hali, [1] oynatılmayı bekleyen vuruş var mı
-            val iz = remember(i) { booleanArrayOf(dolu, false) }
-            if (dolu && !iz[0]) iz[1] = true
-            if (!dolu) iz[1] = false
-            iz[0] = dolu
-            LaunchedEffect(dolu, ortuluMu) {
-                if (!iz[1] || ortuluMu) return@LaunchedEffect
-                iz[1] = false
-                if (azalt) return@LaunchedEffect
-                olcek.snapTo(NOKTA_DOLMA_OLCEGI)
-                olcek.animateTo(1f, spring(dampingRatio = Spring.DampingRatioMediumBouncy, stiffness = Spring.StiffnessMediumLow))
-            }
-            val m = Modifier.size(7.dp).graphicsLayer {
-                scaleX = olcek.value
-                scaleY = olcek.value
-            }
-            when {
-                hal == GunDurumu.Hal.KILINDI -> Box(m.background(renk(SaatPaleti.EYLEM), CircleShape))
-                i == aktif -> Box(
-                    m.drawBehind {
-                        drawCircle(aktifRenk, radius = size.minDimension / 2 - 1.dp.toPx(), style = Stroke(1.5.dp.toPx()))
-                    }
-                )
-                else -> Box(m.background(renk(SaatPaleti.IZ), CircleShape))
-            }
-        }
-    }
-}
-
-private const val NOKTA_DOLMA_OLCEGI = 1.7f
 
 /**
  * Tek satır, KENDİNİ SIĞDIRAN metin: verilen genişliğe sığana dek [enFazla]'dan [enAz]'a

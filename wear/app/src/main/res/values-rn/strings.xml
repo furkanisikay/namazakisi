@@ -65,7 +65,7 @@
     <string name="kildim_onayi">Mwemeze ko mwasenze</string>
     <string name="vazgecin">Mureke</string>
     <string name="vazgec">Mureke</string>
-    <string name="kerahat_vaktindesiniz">Ubu ni igihe ca makruhu.</string>
+    <string name="gurub_namaza_dur">Muhagarare musenge imbere y’uko izuba rirenga</string>
     <string name="kilindi_dua">Ryasenzwe. %1$s</string>
     <!-- Namaz modu (ui/CamiSatirlari) -->
     <string name="namaz_modu_acik_aciklama">Uburyo bw’isengesho burakora, burangira %1$s. Mukande kugira mubuzimye</string>
@@ -155,4 +155,5 @@
     <string name="cami_erisim">%1$s: %2$s. %3$s</string>
     <string name="telefonda_acildi">Vyuguruwe kuri terefone yanyu</string>
     <string name="telefona_ulasilamadi">Terefone yanyu ntishikirwa</string>
+    <string name="pil_vakte_yetmeyebilir">Bateri y’isaha iriko irahera. Mujane terefone yanyu.</string>
 </resources>

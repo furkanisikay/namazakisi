@@ -94,4 +94,6 @@
   <string name="asistan_vakit_okunamadi">നമസ്കാര സമയ വിവരങ്ങൾ വായിക്കാനായില്ല.</string>
   <string name="asistan_isaretleme_yapilamadi">നമസ്കാരം അടയാളപ്പെടുത്താനായില്ല.</string>
   <string name="asistan_aciklama">നമസ്കാര സമയങ്ങൾ ചോദിക്കാനും ഇപ്പോഴത്തെ നമസ്കാരം നമസ്കരിച്ചതായി അടയാളപ്പെടുത്താനും ഖിബ്‌ല സ്ക്രീൻ തുറക്കാനും കഴിയും.</string>
+  <string name="saatiniz_doldu">വാച്ചും ചാർജായി</string>
+  <string name="saat_sarjda_telefon_calar">ചാർജ് ചെയ്യുമ്പോൾ വാച്ച് മുഴങ്ങില്ല; പകരം ഫോൺ മുഴങ്ങും.</string>
 </resources>

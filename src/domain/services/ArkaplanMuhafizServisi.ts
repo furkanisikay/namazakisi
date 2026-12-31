@@ -26,6 +26,7 @@ import {
     muhafizVakitleriniHesapla,
     yarininImsagiPlanlanirMi,
     butceArtigiMi,
+    onceBilekOlcuDk,
     planlanacakMuhafizVakitleri,
     vakitTeslimAdaylari,
 } from '../../core/muhafiz/muhafizTeslimPlani';
@@ -452,6 +453,7 @@ export class ArkaplanMuhafizServisi {
             // iOS: kesinti seviyesi + paket sesi). Id paylasilan yardimcidan gelir
             // (`muhafizBildirimIdOlustur`) — on plan ayni anonsu ayni id ile
             // yeniden planlar; format sapmasi cift konusma uretir.
+            const gecOlcuDk = onceBilekOlcuDk(aday, this.saatAyarlari);
             const sonuc = await muhafizTeslimcisiniAl().uyariPlanla({
                 id: aday.id,
                 baslik,
@@ -465,6 +467,12 @@ export class ArkaplanMuhafizServisi {
                 cikis: vakit.cikis,
                 ...(aday.sessiz ? { sessiz: true as const } : {}),
                 giris: vakit.giris,
+                ...(aday.erken
+                    ? { erken: { zaman: aday.erken.zaman, baslik: basligiOlustur(vakit.vakit, seviye, aday.erken.olcuDk, yon), mesaj } }
+                    : {}),
+                ...(gecOlcuDk !== null
+                    ? { gec: { olcuDk: gecOlcuDk, baslik: basligiOlustur(vakit.vakit, seviye, gecOlcuDk, yon) } }
+                    : {}),
                 ...(butceArtigiMi(vakit, muhafizTeslimcisiniAl().ad) ? { butceArtigi: true as const } : {}),
             });
             if (this.turKaydi) {

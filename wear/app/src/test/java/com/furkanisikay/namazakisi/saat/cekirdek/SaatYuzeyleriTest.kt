@@ -209,8 +209,20 @@ class SaatYuzeyleriTest {
     private val hep: (String) -> Boolean = { true }
 
     @Test
+    fun telefonGeriAliyorsaTekDokunusIsaretlerVeGeriAlinir() {
+        val sec = BugunTileKarari.secKimligi(kimlik, 100)
+        assertEquals(BugunTileKarari.Karar.Isaretle(kimlik), BugunTileKarari.karar(sec, null, 1_000, true, hep))
+        val geri = BugunTileKarari.geriKimligi(kimlik, 1_000)
+        assertEquals(BugunTileKarari.Karar.GeriAl(kimlik), BugunTileKarari.karar(geri, sec, 9_000, true) { false })
+        assertEquals("sure doldu", BugunTileKarari.Karar.Yok, BugunTileKarari.karar(geri, sec, 9_001, true) { false })
+        assertEquals("tekrar", BugunTileKarari.Karar.Yok, BugunTileKarari.karar(geri, geri, 2_000, true) { false })
+        assertEquals("zaten isaretsiz", BugunTileKarari.Karar.Yok, BugunTileKarari.karar(geri, sec, 2_000, true, hep))
+        assertEquals("eski telefon", BugunTileKarari.Karar.Yok, BugunTileKarari.karar(geri, sec, 2_000) { false })
+    }
+
+    @Test
     fun ilkDokunusOnayBekletir() {
-        val k = BugunTileKarari.karar(BugunTileKarari.secKimligi(kimlik, 100), null, 1_000, hep)
+        val k = BugunTileKarari.karar(BugunTileKarari.secKimligi(kimlik, 100), null, 1_000, isaretlenebilir = hep)
         assertEquals(BugunTileKarari.Karar.OnayBekle(kimlik, 1_000, 1_000 + BugunTileKarari.ONAY_SURESI_MS), k)
     }
 
@@ -218,27 +230,27 @@ class SaatYuzeyleriTest {
     fun sekizSaniyeIcindekiIkinciDokunusIsaretler() {
         val secim = 5_000L
         val id = BugunTileKarari.onayKimligi(kimlik, secim)
-        assertEquals(BugunTileKarari.Karar.Isaretle(kimlik), BugunTileKarari.karar(id, null, secim + 7_999, hep))
-        assertEquals(BugunTileKarari.Karar.Isaretle(kimlik), BugunTileKarari.karar(id, null, secim + 8_000, hep))
-        assertEquals(BugunTileKarari.Karar.Yok, BugunTileKarari.karar(id, null, secim + 8_001, hep))
+        assertEquals(BugunTileKarari.Karar.Isaretle(kimlik), BugunTileKarari.karar(id, null, secim + 7_999, isaretlenebilir = hep))
+        assertEquals(BugunTileKarari.Karar.Isaretle(kimlik), BugunTileKarari.karar(id, null, secim + 8_000, isaretlenebilir = hep))
+        assertEquals(BugunTileKarari.Karar.Yok, BugunTileKarari.karar(id, null, secim + 8_001, isaretlenebilir = hep))
     }
 
     @Test
     fun ayniKimlikIkinciKezIslenmez() {
         val id = BugunTileKarari.onayKimligi(kimlik, 5_000)
-        assertEquals(BugunTileKarari.Karar.Yok, BugunTileKarari.karar(id, id, 6_000, hep))
+        assertEquals(BugunTileKarari.Karar.Yok, BugunTileKarari.karar(id, id, 6_000, isaretlenebilir = hep))
         val sec = BugunTileKarari.secKimligi(kimlik, 5_000)
-        assertEquals(BugunTileKarari.Karar.Yok, BugunTileKarari.karar(sec, sec, 6_000, hep))
+        assertEquals(BugunTileKarari.Karar.Yok, BugunTileKarari.karar(sec, sec, 6_000, isaretlenebilir = hep))
     }
 
     @Test
     fun isaretlenemeyenVakitVeBozukKimlikYok() {
         val id = BugunTileKarari.onayKimligi(kimlik, 5_000)
         assertEquals(BugunTileKarari.Karar.Yok, BugunTileKarari.karar(id, null, 6_000) { false })
-        assertEquals(BugunTileKarari.Karar.Yok, BugunTileKarari.karar("uygulamayi_ac", null, 6_000, hep))
-        assertEquals(BugunTileKarari.Karar.Yok, BugunTileKarari.karar("", null, 6_000, hep))
-        assertEquals(BugunTileKarari.Karar.Yok, BugunTileKarari.karar(null, null, 6_000, hep))
-        assertEquals(BugunTileKarari.Karar.Yok, BugunTileKarari.karar("sil|$kimlik|1", null, 6_000, hep))
+        assertEquals(BugunTileKarari.Karar.Yok, BugunTileKarari.karar("uygulamayi_ac", null, 6_000, isaretlenebilir = hep))
+        assertEquals(BugunTileKarari.Karar.Yok, BugunTileKarari.karar("", null, 6_000, isaretlenebilir = hep))
+        assertEquals(BugunTileKarari.Karar.Yok, BugunTileKarari.karar(null, null, 6_000, isaretlenebilir = hep))
+        assertEquals(BugunTileKarari.Karar.Yok, BugunTileKarari.karar("sil|$kimlik|1", null, 6_000, isaretlenebilir = hep))
     }
 
     @Test
@@ -254,6 +266,6 @@ class SaatYuzeyleriTest {
     @Test
     fun saatGeriAlinincaOnayGecersiz() {
         val id = BugunTileKarari.onayKimligi(kimlik, 10_000)
-        assertEquals(BugunTileKarari.Karar.Yok, BugunTileKarari.karar(id, null, 9_000, hep))
+        assertEquals(BugunTileKarari.Karar.Yok, BugunTileKarari.karar(id, null, 9_000, isaretlenebilir = hep))
     }
 }

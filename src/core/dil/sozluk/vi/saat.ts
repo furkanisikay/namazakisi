@@ -9,6 +9,7 @@ export const saat: Sozluk['saat'] = {
       'Chỉ cổ tay bạn rung, nên người ngủ bên cạnh không bị đánh thức. Nếu bạn không tắt trên đồng hồ, điện thoại sẽ đổ chuông dự phòng sau {dk} phút. Nếu đồng hồ chưa có Namaz Akışı hoặc chưa được cập nhật, điện thoại sẽ đổ chuông trễ {dk} phút mỗi sáng.',
     saatAciklamaIos:
       'Chỉ cổ tay bạn rung, nên người ngủ bên cạnh không bị đánh thức. Nếu bạn không tắt trên đồng hồ, iPhone sẽ đổ chuông dự phòng sau {dk} phút.',
+    yedekAciklama: 'Nếu bạn không tắt trên đồng hồ, điện thoại sẽ đổ chuông dự phòng sau {dk} phút.',
     ikisiBaslik: 'Trên cả hai',
     ikisiAciklama: 'Đồng hồ và điện thoại đổ chuông cùng lúc; tắt trên đồng hồ cũng tắt tiếng điện thoại.',
     ikisiAciklamaIos: 'Đồng hồ và iPhone đổ chuông cùng lúc; tắt trên đồng hồ cũng tắt tiếng iPhone.',

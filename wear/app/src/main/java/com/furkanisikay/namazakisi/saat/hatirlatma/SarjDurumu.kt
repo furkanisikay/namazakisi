@@ -14,10 +14,18 @@ import android.os.BatteryManager
  * Okunamazsa "şarjda değil" (güvenli taraf: saat çalmaya devam eder).
  */
 object SarjDurumu {
-    fun sarjdaMi(context: Context): Boolean = try {
-        val durum = context.registerReceiver(null, IntentFilter(Intent.ACTION_BATTERY_CHANGED))
-        (durum?.getIntExtra(BatteryManager.EXTRA_PLUGGED, 0) ?: 0) != 0
+    fun sarjdaMi(context: Context): Boolean = (oku(context)?.getIntExtra(BatteryManager.EXTRA_PLUGGED, 0) ?: 0) != 0
+
+    /** Pil yüzdesi; okunamazsa null. */
+    fun pil(context: Context): Int? = oku(context)?.let {
+        val olcek = it.getIntExtra(BatteryManager.EXTRA_SCALE, 0)
+        val seviye = it.getIntExtra(BatteryManager.EXTRA_LEVEL, -1)
+        if (olcek > 0 && seviye >= 0) seviye * 100 / olcek else null
+    }
+
+    private fun oku(context: Context): Intent? = try {
+        context.registerReceiver(null, IntentFilter(Intent.ACTION_BATTERY_CHANGED))
     } catch (_: Exception) {
-        false
+        null
     }
 }
