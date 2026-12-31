@@ -95,4 +95,6 @@
   <string name="asistan_vakit_okunamadi">تعذّرت قراءة بيانات المواقيت.</string>
   <string name="asistan_isaretleme_yapilamadi">تعذّر وضع العلامة.</string>
   <string name="asistan_aciklama">يمكن السؤال عن مواقيت الصلاة، ووضع علامة «تمّت» على الصلاة الحالية، وفتح شاشة القبلة.</string>
+  <string name="saatiniz_doldu">ساعتك مشحونة أيضًا</string>
+  <string name="saat_sarjda_telefon_calar">لا ترنّ ساعتك أثناء الشحن؛ يرنّ هاتفك بدلًا منها.</string>
 </resources>

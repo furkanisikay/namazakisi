@@ -9,6 +9,7 @@ export const saat: Sozluk['saat'] = {
       'Ang pulso lang ninyo ang nagba-vibrate, kaya hindi nagigising ang katabi ninyong natutulog. Kung hindi ninyo ito i-dismiss sa relo, tutunog ang inyong telepono bilang reserba pagkalipas ng {dk} minuto. Kung wala sa relo ang Namaz Akışı o hindi ito updated, tutunog ang inyong telepono nang {dk} minutong huli tuwing umaga.',
     saatAciklamaIos:
       'Ang pulso lang ninyo ang nagba-vibrate, kaya hindi nagigising ang katabi ninyong natutulog. Kung hindi ninyo ito i-dismiss sa relo, tutunog ang inyong iPhone bilang reserba pagkalipas ng {dk} minuto.',
+    yedekAciklama: 'Kung hindi ninyo ito i-dismiss sa relo, tutunog ang inyong telepono bilang reserba pagkalipas ng {dk} minuto.',
     ikisiBaslik: 'Sa dalawa',
     ikisiAciklama: 'Sabay na tumutunog ang relo at telepono; kapag dinismiss sa relo, tatahimik din ang telepono.',
     ikisiAciklamaIos: 'Sabay na tumutunog ang relo at iPhone; kapag dinismiss sa relo, tatahimik din ang iPhone.',

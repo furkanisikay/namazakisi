@@ -94,4 +94,6 @@
   <string name="asistan_vakit_okunamadi">نماز جي وقتن جي معلومات پڙهي نه سگهياسين.</string>
   <string name="asistan_isaretleme_yapilamadi">نماز تي نشان نه لڳي سگهيو.</string>
   <string name="asistan_aciklama">نماز جا وقت پڇي سگهو ٿا، موجوده نماز تي پڙهي وئي جو نشان لڳائي سگهو ٿا ۽ قبلي واري اسڪرين کولي سگهو ٿا.</string>
+  <string name="saatiniz_doldu">اوهان جي واچ به چارج ٿي وئي</string>
+  <string name="saat_sarjda_telefon_calar">چارج ٿيڻ دوران اوهان جي واچ نٿي وڄي؛ ان بدران فون وڄي ٿو.</string>
 </resources>

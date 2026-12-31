@@ -51,6 +51,15 @@ function uyandirmaSecenekleri(m: SaatMetinleri, ios: boolean): Secenek<Uyandirma
     ];
 }
 
+/** Vakit hatırlatmaları: ikisi birden (varsayılan) ya da önce yalnız bilek, telefon yedek (Android). */
+function hatirlatmaSecenekleri(m: SaatMetinleri): Secenek<'ikisi' | 'saat'>[] {
+    const dk = SAAT_YEDEK_GECIKMESI_DK;
+    return [
+        { deger: 'ikisi', ikon: 'clone', baslik: m.uyandirma.ikisiBaslik, aciklama: m.uyandirma.ikisiAciklama },
+        { deger: 'saat', ikon: 'clock', baslik: m.uyandirma.saatBaslik, aciklama: bicim(m.uyandirma.yedekAciklama, { dk }) },
+    ];
+}
+
 function anonsSecenekleri(m: SaatMetinleri): Secenek<AnonsYeri>[] {
     return [
         { deger: 'otomatik', ikon: 'exchange-alt', baslik: m.anons.otomatikBaslik, aciklama: m.anons.otomatikAciklama },
@@ -62,7 +71,7 @@ function anonsSecenekleri(m: SaatMetinleri): Secenek<AnonsYeri>[] {
 export const SaatAyarlariSayfasi: React.FC = () => {
     const renkler = useRenkler();
     const navigation = useNavigation() as unknown as AyarNavigasyonu | undefined;
-    const metinler = useMetin().saat;
+    const { saat: metinler, genel } = useMetin();
     const m = metinler.ayarlar;
     const { ayarlar, guncelle } = useSaatAyarlari();
     if (!ayarlar) return null;
@@ -156,6 +165,13 @@ export const SaatAyarlariSayfasi: React.FC = () => {
                 ) : (
                     <>
                 <View className="h-6" />
+                <AyarGrubu baslik={genel.ekranlar.Hatirlatmalar}>
+                    {hatirlatmaSecenekleri(metinler).map((s) =>
+                        secenekSatiri(s, (ayarlar.onceBilek ? 'saat' : 'ikisi') === s.deger, () => {
+                            void guncelle({ onceBilek: s.deger === 'saat' ? true : undefined });
+                        })
+                    )}
+                </AyarGrubu>
                 <AyarGrubu baslik={m.anonsBaslik}>
                     {anonsSecenekleri(metinler).map((s) =>
                         secenekSatiri(s, ayarlar.anonsYeri === s.deger, () => {

@@ -130,6 +130,7 @@ class KopruEtiketliBildirimServisi : NotificationsService() {
             // aynı `muhafiz_` uzayında ama saatte YOK → köprüyle gelmeleri gerekir,
             // etiket basılırsa bilekte hiç görünmezlerdi.
             if (MuhafizPlanKimligi.planKimligiMi(kimlik)) {
+                bildirim = AyriDusme.uygula(context, kimlik, bildirim, notification.notificationRequest?.content?.body)
                 try {
                     koprulemeEtiketiEkle(context, bildirim)
                 } catch (_: Exception) {

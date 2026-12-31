@@ -9,6 +9,7 @@ export const saat: Sozluk['saat'] = {
       'Ọrùn ọwọ́ yín nìkan ni yóò gbọ̀n, kí ẹni tó sùn lẹ́gbẹ̀ẹ́ yín má baà jí. Tí ẹ kò bá pa á lórí aago ọwọ́, fóònù yín yóò dún gẹ́gẹ́ bí àfidípò lẹ́yìn ìṣẹ́jú {dk}. Tí Namaz Akışı kò bá sí lórí aago ọwọ́ yín tàbí tí kò bá jẹ́ ẹ̀dà tuntun, fóònù yín yóò máa pẹ́ ní ìṣẹ́jú {dk} ní àràárọ̀.',
     saatAciklamaIos:
       'Ọrùn ọwọ́ yín nìkan ni yóò gbọ̀n, kí ẹni tó sùn lẹ́gbẹ̀ẹ́ yín má baà jí. Tí ẹ kò bá pa á lórí aago ọwọ́, iPhone yín yóò dún gẹ́gẹ́ bí àfidípò lẹ́yìn ìṣẹ́jú {dk}.',
+    yedekAciklama: 'Tí ẹ kò bá pa á lórí aago ọwọ́, fóònù yín yóò dún gẹ́gẹ́ bí àfidípò lẹ́yìn ìṣẹ́jú {dk}.',
     ikisiBaslik: 'Lórí méjèèjì',
     ikisiAciklama: 'Aago ọwọ́ àti fóònù ń dún pọ̀; pípa á lórí aago ọwọ́ yóò pa fóònù lẹ́nu mọ́ pẹ̀lú.',
     ikisiAciklamaIos: 'Aago ọwọ́ àti iPhone ń dún pọ̀; pípa á lórí aago ọwọ́ yóò pa iPhone lẹ́nu mọ́ pẹ̀lú.',

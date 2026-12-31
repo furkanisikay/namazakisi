@@ -3,6 +3,8 @@ package com.furkanisikay.namazakisi.saat.telefon
 import android.content.Context
 import android.util.Log
 import com.furkanisikay.namazakisi.saat.cekirdek.TelefonKomutu
+import com.google.android.gms.wearable.Node
+import com.google.android.gms.wearable.PutDataMapRequest
 import com.google.android.gms.wearable.Wearable
 import kotlinx.coroutines.tasks.await
 import kotlinx.coroutines.withTimeoutOrNull
@@ -17,10 +19,10 @@ import kotlinx.coroutines.withTimeoutOrNull
 object TelefonIstemcisi {
     private const val ZAMAN_ASIMI_MS = 8_000L
 
-    suspend fun gonder(context: Context, yol: String, govde: String): TelefonKomutu.Sonuc {
+    suspend fun gonder(context: Context, yol: String, govde: String, sureMs: Long = ZAMAN_ASIMI_MS): TelefonKomutu.Sonuc {
         val app = context.applicationContext
         return try {
-            withTimeoutOrNull(ZAMAN_ASIMI_MS) {
+            withTimeoutOrNull(sureMs) {
                 val dugumler = Wearable.getNodeClient(app).connectedNodes.await()
                 val hedef = dugumler.firstOrNull { it.isNearby } ?: dugumler.firstOrNull()
                     ?: return@withTimeoutOrNull TelefonKomutu.Sonuc(TelefonKomutu.ULASILAMADI)
@@ -33,10 +35,28 @@ object TelefonIstemcisi {
         }
     }
 
+    /** Uyandırma cevabını kalıcı bırakır: telefon bağlanınca okur, uygular ve öğeyi siler. */
+    suspend fun cevapBirak(context: Context, id: String, govde: String) {
+        try {
+            val istek = PutDataMapRequest.create(TelefonKomutu.UYANDIRMA_CEVAP_ONEKI + id).apply { dataMap.putString("govde", govde) }
+            Wearable.getDataClient(context.applicationContext).putDataItem(istek.asPutDataRequest().setUrgent()).await()
+        } catch (e: Exception) {
+            Log.w("TelefonIstemcisi", "Uyandirma cevabi birakilamadi", e)
+        }
+    }
+
     /** Yakında (Bluetooth ile) bağlı bir telefon var mı? Anons yeri kararı için (fikir 9). */
-    suspend fun yakindaTelefonVarMi(context: Context): Boolean = try {
+    suspend fun yakindaTelefonVarMi(context: Context): Boolean = bagliDugum(context) { it.isNearby }
+
+    /**
+     * Herhangi bir yoldan bağlı telefon var mı? Yoksa (kapalı, uzakta) şarjdaki saat susmaz.
+     * Okunamazsa "yok": fazladan titreşim, hiç uyarı gelmemesinden iyidir.
+     */
+    suspend fun telefonBagliMi(context: Context): Boolean = bagliDugum(context) { true }
+
+    private suspend fun bagliDugum(context: Context, uyar: (Node) -> Boolean): Boolean = try {
         withTimeoutOrNull(3_000L) {
-            Wearable.getNodeClient(context.applicationContext).connectedNodes.await().any { it.isNearby }
+            Wearable.getNodeClient(context.applicationContext).connectedNodes.await().any(uyar)
         } ?: false
     } catch (_: Exception) {
         false

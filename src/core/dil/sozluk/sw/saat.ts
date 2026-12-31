@@ -9,6 +9,7 @@ export const saat: Sozluk['saat'] = {
       'Kifundo chako tu ndicho kinachotetemeka, kwa hivyo anayelala kando yako haamshwi. Usipoizima kwenye saa, simu yako inalia kama akiba baada ya dakika {dk}. Ikiwa Namaz Akışı haipo kwenye saa yako au haijasasishwa, simu yako inalia dakika {dk} kwa kuchelewa kila asubuhi.',
     saatAciklamaIos:
       'Kifundo chako tu ndicho kinachotetemeka, kwa hivyo anayelala kando yako haamshwi. Usipoizima kwenye saa, iPhone yako inalia kama akiba baada ya dakika {dk}.',
+    yedekAciklama: 'Usipoizima kwenye saa, simu yako inalia kama akiba baada ya dakika {dk}.',
     ikisiBaslik: 'Kwenye zote mbili',
     ikisiAciklama: 'Saa na simu hulia pamoja; ukiizima kwenye saa, simu pia inanyamaza.',
     ikisiAciklamaIos: 'Saa na iPhone hulia pamoja; ukiizima kwenye saa, iPhone pia inanyamaza.',

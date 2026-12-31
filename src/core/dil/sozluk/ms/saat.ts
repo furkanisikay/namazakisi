@@ -9,6 +9,7 @@ export const saat: Sozluk['saat'] = {
       'Hanya pergelangan tangan anda bergetar, jadi orang yang tidur di sebelah anda tidak terjaga. Jika anda tidak mematikannya di jam tangan, telefon anda berbunyi sebagai sandaran {dk} minit kemudian. Jika Namaz Akışı tiada di jam tangan anda atau belum dikemas kini, telefon anda berbunyi {dk} minit lewat setiap pagi.',
     saatAciklamaIos:
       'Hanya pergelangan tangan anda bergetar, jadi orang yang tidur di sebelah anda tidak terjaga. Jika anda tidak mematikannya di jam tangan, iPhone anda berbunyi sebagai sandaran {dk} minit kemudian.',
+    yedekAciklama: 'Jika anda tidak mematikannya di jam tangan, telefon anda berbunyi sebagai sandaran {dk} minit kemudian.',
     ikisiBaslik: 'Di kedua-duanya',
     ikisiAciklama: 'Jam tangan dan telefon berbunyi serentak; mematikannya di jam tangan turut mendiamkan telefon.',
     ikisiAciklamaIos: 'Jam tangan dan iPhone berbunyi serentak; mematikannya di jam tangan turut mendiamkan iPhone.',

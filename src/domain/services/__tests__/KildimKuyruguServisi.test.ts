@@ -20,8 +20,14 @@ jest.mock('../../../data/local/LocalNamazServisi', () => ({
 }));
 const mockKuyruktanKildim = jest.fn();
 jest.mock('../BildirimServisi', () => ({
-    BildirimServisi: { getInstance: () => ({ kuyruktanKildimIsle: (...a: unknown[]) => mockKuyruktanKildim(...a) }) },
+    BildirimServisi: {
+        getInstance: () => ({
+            kuyruktanKildimIsle: (...a: unknown[]) => mockKuyruktanKildim(...a),
+            kuyruktanGeriAl: (...a: unknown[]) => mockGeriAl(...a),
+        }),
+    },
 }));
+const mockGeriAl = jest.fn();
 const mockNafileKildim = jest.fn();
 jest.mock('../NafileHatirlatmaServisi', () => ({
     NafileHatirlatmaServisi: { getInstance: () => ({ kildimIsle: (...a: unknown[]) => mockNafileKildim(...a) }) },
@@ -79,6 +85,17 @@ describe('bekleyenleriIsle', () => {
         expect(modul.tamamlandi).toHaveBeenCalledTimes(3);
         // Headless bağlamda dinleyici kurulmamış olabilir → AÇIKÇA tazelenir.
         expect(mockKilinanlariYaz).toHaveBeenCalledTimes(1);
+        expect(mockWearGonder).toHaveBeenCalledTimes(1);
+    });
+
+    it('saatteki "Geri al" Kıldım gövdesine GİTMEZ, işaret kaldırılıp saat tazelenir', async () => {
+        modul.bekleyenleriAl.mockResolvedValue(
+            JSON.stringify([{ id: 'geri_x', tarih: bugunuAl(), vakit: 'ogle', kaynak: 'wear', ms: 5, geri: true }])
+        );
+        await servis.bekleyenleriIsle();
+        expect(mockGeriAl).toHaveBeenCalledWith('ogle', bugunuAl(), 5);
+        expect(mockKuyruktanKildim).not.toHaveBeenCalled();
+        expect(modul.tamamlandi).toHaveBeenCalledWith('geri_x');
         expect(mockWearGonder).toHaveBeenCalledTimes(1);
     });
 

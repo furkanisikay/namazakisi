@@ -24,7 +24,10 @@ class KildimAlicisi : BroadcastReceiver() {
         CoroutineScope(SupervisorJob() + Dispatchers.IO).launch {
             try {
                 // Data Layer yazımı yerelde biter, yine de goAsync penceresini (~10 sn) aşma.
-                withTimeoutOrNull(8_000L) { Senkron.kildimGonder(context.applicationContext, tarih, vakit) }
+                withTimeoutOrNull(8_000L) {
+                    if (intent.getBooleanExtra(GERI, false)) Senkron.kildimGeriAl(context.applicationContext, tarih, vakit)
+                    else Senkron.kildimGonder(context.applicationContext, tarih, vakit)
+                }
             } finally {
                 sonuc.finish()
             }
@@ -34,5 +37,7 @@ class KildimAlicisi : BroadcastReceiver() {
     companion object {
         const val TARIH = "tarih"
         const val VAKIT = "vakit"
+        /** Karttaki "Geri al". */
+        const val GERI = "geri"
     }
 }

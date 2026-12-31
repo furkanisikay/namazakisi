@@ -21,6 +21,7 @@ import com.furkanisikay.namazakisi.saat.cekirdek.BugunTileKarari
 import com.furkanisikay.namazakisi.saat.cekirdek.GunDurumu
 import com.furkanisikay.namazakisi.saat.cekirdek.KalanSure
 import com.furkanisikay.namazakisi.saat.cekirdek.SaatPaleti
+import com.furkanisikay.namazakisi.saat.cekirdek.SahneKarari
 import com.furkanisikay.namazakisi.saat.cekirdek.VakitHesabi
 import com.furkanisikay.namazakisi.saat.cekirdek.Yuk
 import com.furkanisikay.namazakisi.saat.cekirdek.rakamlariYerellestir
@@ -32,20 +33,16 @@ import com.furkanisikay.namazakisi.saat.veri.YukDeposu
 import com.google.common.util.concurrent.ListenableFuture
 
 /**
- * "Bugün" tile'ı (issue #281; yeniden tasarım W1): aktif günün beş vakti + iki
- * dokunuşla "Kıldım".
- *
- * Halkanın tamamına beş dilimli yay (kılınan eylem yeşili, şu anki vakit kendi tonunda
- * ve KALAN kısmı kadar dolu, vakti geçmiş kılınmamış vaktin tonunda, gelecek koyu);
- * ortada şu anki vakit (`VakitHesabi.sayilanAn` — ana ekranla aynı kural), dakikalık
- * kalan süre ve tek "Kıldım". Kalan süre ve dilim doluluğu çizicide dinamik (bkz.
- * `TileOrtak`); renkler `SaatPaleti`'nden. Renk tek başına durumu taşımaz: düğme metni
+ * "Bugün" tile'ı (issue #281): ana ekranın kart hâli. Vaktin gökyüzü, kenarda günün halkası
+ * (kılınan vaktin yayı parlak, nokta şu an; `SahneKarari.halka`), ortada şu anki vakit
+ * (`VakitHesabi.sayilanAn`), dakikalık kalan süre ve tek dokunuşla "Kıldım". Kalan süre ve
+ * nokta çizicide dinamik (bkz. `TileOrtak`). Renk tek başına durumu taşımaz: düğme metni
  * ("✓ Kılındı") ve ekran okuyucu açıklaması aynı bilgiyi verir.
  *
- * Dokunuş `LoadAction`'dır; karar `BugunTileKarari`'nda (saf, testli). İlk dokunuş
- * 8 sn geçerli bir "Tekrar" girdisi üretir — zaman çizelgesinde en KISA geçerlilikli
+ * Dokunuş `LoadAction`'dır; karar `BugunTileKarari`'nda (saf, testli). Dokunuştan sonra
+ * 8 sn geçerli bir "Geri al" (eski telefonda "Tekrar") girdisi üretilir — zaman çizelgesinde en KISA geçerlilikli
  * girdi kazandığı için normal girdilerin üstüne biner ve süre bitince tile kendiliğinden
- * normal görünüme döner (uyandırma yok). Yalnız işaretleme vardır, geri alma telefonda.
+ * normal görünüme döner (uyandırma yok).
  *
  * "Kıldım" uygulamadaki/bildirimdeki ile AYNI yoldan geçer: iyimser bekleyen kimlik
  * hemen yazılır (tile anında ✓ gösterir), gerisi `KildimAlicisi` → `Senkron.kildimGonder`
@@ -63,7 +60,7 @@ class BugunTileServisi : TileService() {
         requestParams: RequestBuilders.ResourcesRequest,
     ): ListenableFuture<ResourceBuilders.Resources> =
         CallbackToFutureAdapter.getFuture { tamamlayici ->
-            tamamlayici.set(ResourceBuilders.Resources.Builder().setVersion(KAYNAK_SURUMU).build())
+            tamamlayici.set(TileOrtak.kaynaklar())
             "BugunTileKaynak"
         }
 
@@ -78,13 +75,14 @@ class BugunTileServisi : TileService() {
         val yuk = depo.yuk()
         val simdi = System.currentTimeMillis()
         var onay: BugunTileKarari.Karar.OnayBekle? = null
+        var geri: BugunTileKarari.Karar.OnayBekle? = null
         if (yuk != null) {
             val prefs = getSharedPreferences(PREFS, MODE_PRIVATE)
             val sonIslenen = prefs.getString(SON_ISLENEN, null)
             val satirlar = VakitHesabi.satirlar(yuk, simdi, VakitHesabi.tarih(simdi), depo.bekleyenler())
                 .associateBy { VakitHesabi.kimlik(it.tarih, it.vakit) }
             val isaretlenebilir = { k: String -> satirlar[k]?.isaretlenebilir == true }
-            val karar = BugunTileKarari.karar(tiklanan, sonIslenen, simdi, isaretlenebilir)
+            val karar = BugunTileKarari.karar(tiklanan, sonIslenen, simdi, yuk.geriAlinir, isaretlenebilir)
             prefs.edit {
                 if (!tiklanan.isNullOrEmpty()) putString(SON_ISLENEN, tiklanan)
                 when (karar) {
@@ -92,28 +90,41 @@ class BugunTileServisi : TileService() {
                         putString(ONAY_KIMLIK, karar.kimlik)
                         putLong(ONAY_SECIM, karar.secimMs)
                     }
-                    is BugunTileKarari.Karar.Isaretle -> remove(ONAY_KIMLIK)
+                    is BugunTileKarari.Karar.Isaretle -> {
+                        remove(ONAY_KIMLIK)
+                        putString(GERI_KIMLIK, karar.kimlik)
+                        putLong(GERI_ISARET, simdi)
+                    }
+                    is BugunTileKarari.Karar.GeriAl -> remove(GERI_KIMLIK)
                     BugunTileKarari.Karar.Yok -> Unit
                 }
             }
             when (karar) {
                 is BugunTileKarari.Karar.OnayBekle -> onay = karar
-                is BugunTileKarari.Karar.Isaretle -> kildim(depo, karar.kimlik)
+                is BugunTileKarari.Karar.Isaretle -> kildim(depo, karar.kimlik, geri = false)
+                is BugunTileKarari.Karar.GeriAl -> kildim(depo, karar.kimlik, geri = true)
                 BugunTileKarari.Karar.Yok -> onay = BugunTileKarari.etkinOnay(
                     prefs.getString(ONAY_KIMLIK, null), prefs.getLong(ONAY_SECIM, 0L), simdi, isaretlenebilir,
                 )
             }
+            if (yuk.geriAlinir) {
+                val kilinan = VakitHesabi.satirlar(yuk, simdi, VakitHesabi.tarih(simdi), depo.bekleyenler())
+                    .filter { it.kilindi }.map { VakitHesabi.kimlik(it.tarih, it.vakit) }
+                geri = BugunTileKarari.etkinOnay(prefs.getString(GERI_KIMLIK, null), prefs.getLong(GERI_ISARET, 0L), simdi) { it in kilinan }
+            }
         }
-        return tileOlustur(yuk, depo.bekleyenler(), simdi, onay)
+        return tileOlustur(yuk, depo.bekleyenler(), simdi, onay, geri)
     }
 
-    private fun kildim(depo: YukDeposu, kimlik: String) {
+    private fun kildim(depo: YukDeposu, kimlik: String, geri: Boolean) {
         // İyimser işaret senkron: bu istekle dönen tile zaten ✓ göstersin.
-        depo.bekleyenEkle(kimlik)
+        val (tarih, vakit) = VakitHesabi.coz(kimlik)
+        depo.bekleyenEkle(if (geri) VakitHesabi.geriKimligi(tarih, vakit) else kimlik)
         sendBroadcast(
             Intent(this, KildimAlicisi::class.java)
-                .putExtra(KildimAlicisi.TARIH, kimlik.substringBefore('_'))
-                .putExtra(KildimAlicisi.VAKIT, kimlik.substringAfter('_'))
+                .putExtra(KildimAlicisi.TARIH, tarih)
+                .putExtra(KildimAlicisi.VAKIT, vakit)
+                .putExtra(KildimAlicisi.GERI, geri)
         )
     }
 
@@ -122,6 +133,7 @@ class BugunTileServisi : TileService() {
         bekleyen: Set<String>,
         simdi: Long,
         onay: BugunTileKarari.Karar.OnayBekle?,
+        geri: BugunTileKarari.Karar.OnayBekle?,
     ): TileBuilders.Tile {
         val cizelge = TimelineBuilders.Timeline.Builder()
         // Geçerliliksiz yedek girdi: yük yoksa ya da çizelge tükendiyse tile boş kalmaz.
@@ -130,14 +142,14 @@ class BugunTileServisi : TileService() {
             for (a in GunDurumu.cizelge(yuk, simdi, bekleyen, { VakitHesabi.tarih(it) }, MAKS_GIRDI)) {
                 cizelge.addTimelineEntry(girdi(duzen(yuk, a.ozet, a.baslangic, simdi, null), a.baslangic, a.bitis))
             }
-            if (onay != null) {
+            (onay ?: geri)?.let { gecici ->
                 GunDurumu.ozet(yuk, simdi, VakitHesabi.tarih(simdi), bekleyen)?.let { ozet ->
-                    cizelge.addTimelineEntry(girdi(duzen(yuk, ozet, simdi, simdi, onay), simdi, onay.bitisMs))
+                    cizelge.addTimelineEntry(girdi(duzen(yuk, ozet, simdi, simdi, onay, geri), simdi, gecici.bitisMs))
                 }
             }
         }
         return TileBuilders.Tile.Builder()
-            .setResourcesVersion(KAYNAK_SURUMU)
+            .setResourcesVersion(TileOrtak.KAYNAK_SURUMU)
             .setTileTimeline(cizelge.build())
             .setFreshnessIntervalMillis(TAZELIK_MS)
             .build()
@@ -154,23 +166,21 @@ class BugunTileServisi : TileService() {
     // --- Düzen ------------------------------------------------------------------
 
     private fun bosDuzen(): LayoutElementBuilders.LayoutElement =
-        LayoutElementBuilders.Box.Builder()
-            .setWidth(expand()).setHeight(expand())
+        TileOrtak.sahne("yatsi")
             .setModifiers(tiklanabilir(UYGULAMAYI_AC, uygulamayiAc(), getString(R.string.uygulamayi_acin)))
             .addContent(
                 LayoutElementBuilders.Column.Builder()
                     .setHorizontalAlignment(LayoutElementBuilders.HORIZONTAL_ALIGN_CENTER)
                     .addContent(TileOrtak.metin(getString(R.string.bugun_tile_adi), 16f, SaatPaleti.METIN, true, sifir = sifir))
                     .addContent(bosluk(6f))
-                    .addContent(TileOrtak.metin(getString(R.string.bugun_bos_satir1), 13f, SaatPaleti.METIN2, sifir = sifir))
-                    .addContent(TileOrtak.metin(getString(R.string.bugun_bos_satir2), 13f, SaatPaleti.METIN2, sifir = sifir))
+                    .addContent(TileOrtak.metin(getString(R.string.bugun_bos_satir1), 14f, TileOrtak.ALT_YAZI, sifir = sifir))
+                    .addContent(TileOrtak.metin(getString(R.string.bugun_bos_satir2), 14f, TileOrtak.ALT_YAZI, sifir = sifir))
                     .build()
             )
             .build()
 
     /**
-     * Halkanın tamamına beş dilim (kılınan yeşil, şu anki vakit tonunda ve KALAN kısmı
-     * kadar dolu, gelecek koyu); ortada şu anki vakit + dakikalık kalan + tek "Kıldım".
+     * Gökyüzü, günün halkası, ortada şu anki vakit + dakikalık kalan + tek "Kıldım".
      *
      * @param an bu girdinin başladığı an (sayılan an ve statik yedekler ona göre)
      * @param uretim kimlik nonce'u: her çizimde değişir (tekrar koruması, bkz. `BugunTileKarari`)
@@ -181,6 +191,7 @@ class BugunTileServisi : TileService() {
         an: Long,
         uretim: Long,
         onay: BugunTileKarari.Karar.OnayBekle?,
+        geri: BugunTileKarari.Karar.OnayBekle? = null,
     ): LayoutElementBuilders.LayoutElement {
         val sayilan = VakitHesabi.sayilanAn(yuk, an)
         val aktif = sayilan?.takeIf { it.mod == KalanSure.Mod.CIKIS }?.let { s ->
@@ -189,8 +200,8 @@ class BugunTileServisi : TileService() {
         val aktifSatir = aktif?.let { ozet.satirlar[it] }
         val kalanVar = ozet.haller.contains(GunDurumu.Hal.KALAN)
 
-        // "Bugün 2/5" yazısı KALDIRILDI: çevredeki beş dilim aynı şeyi metinsiz söylüyor
-        // (kılınan yeşil). Sayı ekran okuyucuda kalır; uygulamayı açma dokunuşu vakit adına geçti.
+        // "Bugün 2/5" yazısı KALDIRILDI: çevredeki beş yay aynı şeyi metinsiz söylüyor
+        // (kılınan parlak). Sayı ekran okuyucuda kalır; uygulamayı açma dokunuşu vakit adına geçti.
         val sutun = LayoutElementBuilders.Column.Builder()
             .setHorizontalAlignment(LayoutElementBuilders.HORIZONTAL_ALIGN_CENTER)
         val dil = this.dil
@@ -211,13 +222,13 @@ class BugunTileServisi : TileService() {
                         dil,
                         sifir = sifir,
                     ),
-                    15f, SaatPaleti.METIN, true,
+                    22f, SaatPaleti.METIN, true,
                     // En geniş kalıp ("23 sa 59 dk sonra") — Türkçede eski sabitle aynı genişlik.
                     kalip = TileOrtak.kalanKalibi(dil, getString(R.string.tile_sonra, TileOrtak.YER_TUTUCU)),
                     sifir = sifir,
                 )
             )
-            sutun.addContent(TileOrtak.metin(AnaEkranKarari.altYazi(sayilan.mod, dil), 11f, SaatPaleti.METIN2, sifir = sifir))
+            sutun.addContent(TileOrtak.metin(AnaEkranKarari.altYazi(sayilan.mod, dil), 13f, TileOrtak.ALT_YAZI, sifir = sifir))
         } else {
             sutun.addContent(
                 LayoutElementBuilders.Box.Builder()
@@ -235,7 +246,8 @@ class BugunTileServisi : TileService() {
         }
         sutun.addContent(bosluk(6f))
         val dugme = aktifSatir?.let { s ->
-            kildimDugmesi(s, uretim, onay?.takeIf { it.kimlik == VakitHesabi.kimlik(s.tarih, s.vakit) }, dil)
+            val benim = { k: BugunTileKarari.Karar.OnayBekle -> k.kimlik == VakitHesabi.kimlik(s.tarih, s.vakit) }
+            kildimDugmesi(s, uretim, onay?.takeIf(benim), geri?.takeIf(benim), dil)
         }
         if (dugme != null) {
             sutun.addContent(dugme)
@@ -246,14 +258,11 @@ class BugunTileServisi : TileService() {
             if (BugunTileKarari.tesbihatKisayoluGoster(onay != null, kalanVar)) {
                 tesbihatKisayolu()
             } else {
-                ipucuSatiri(ipucu(yuk, ozet, an, onay, aktif, dil), if (onay != null) SaatPaleti.KERAHAT else SaatPaleti.METIN2)
+                ipucuSatiri(ipucu(yuk, ozet, an, onay, aktif, dil), if (onay != null) SaatPaleti.KERAHAT else TileOrtak.ALT_YAZI)
             }
         )
-        val kutu = LayoutElementBuilders.Box.Builder()
-            .setWidth(expand()).setHeight(expand())
-            .addContent(dilimler(ozet, aktif))
-        if (aktif != null) kutu.addContent(aktifDolgu(sayilan, aktif, an))
-        return kutu.addContent(sutun.build()).build()
+        val gokyuzu = VakitHesabi.simdiki(yuk, an)?.vakit ?: "yatsi"
+        return TileOrtak.sahne(gokyuzu, *halka(yuk, ozet, an), sutun.build()).build()
     }
 
     /**
@@ -262,13 +271,14 @@ class BugunTileServisi : TileService() {
      */
     private fun ipucuSatiri(yazi: String, renk: Long): LayoutElementBuilders.LayoutElement =
         LayoutElementBuilders.Box.Builder()
-            .setWidth(dp(resources.configuration.screenWidthDp * IPUCU_GENISLIK_ORANI))
+            .setWidth(dp(resources.configuration.screenWidthDp * IPUCU_GENISLIK_ORANI + 2 * TileOrtak.ZEMIN_PAYI))
             .addContent(
                 LayoutElementBuilders.Text.Builder()
                     .setText(rakamlariYerellestir(yazi, sifir))
                     .setMaxLines(2)
                     .setMultilineAlignment(LayoutElementBuilders.TEXT_ALIGN_CENTER)
-                    .setFontStyle(TileOrtak.yaziStili(11f, renk, false))
+                    .setFontStyle(TileOrtak.yaziStili(13f, renk, false))
+                    .setModifiers(TileOrtak.koyuZemin())
                     .build()
             )
             .build()
@@ -298,6 +308,7 @@ class BugunTileServisi : TileService() {
         s: VakitHesabi.Satir,
         uretim: Long,
         onay: BugunTileKarari.Karar.OnayBekle?,
+        geri: BugunTileKarari.Karar.OnayBekle?,
         dil: String,
     ): LayoutElementBuilders.LayoutElement? {
         val hal = GunDurumu.halBul(s)
@@ -308,13 +319,16 @@ class BugunTileServisi : TileService() {
                 SaatPaleti.KERAHAT, SaatPaleti.ZEMIN,
                 getString(R.string.bugun_tekrar_dokunun), getString(R.string.bugun_onay_tekrar),
             )
+            geri != null -> Gorunum(
+                CAM, SaatPaleti.METIN, getString(R.string.tesbihat_geri_al), getString(R.string.tesbihat_geri_al), TileOrtak.GERI,
+            )
             hal == GunDurumu.Hal.KILINDI -> Gorunum(
-                SaatPaleti.YUZEY2, SaatPaleti.EYLEM, getString(R.string.kilindi_isareti),
+                CAM, SaatPaleti.EYLEM, getString(R.string.kilindi_isareti),
                 getString(if (s.esitleniyor) R.string.bugun_kilindi_esitleniyor else R.string.bugun_kilindi, ad),
             )
             s.isaretlenebilir -> Gorunum(
                 SaatPaleti.EYLEM, SaatPaleti.EYLEM_USTU,
-                getString(R.string.kildim), AnaEkranKarari.dugmeAciklamasi(ad, dil),
+                getString(R.string.kildim), AnaEkranKarari.dugmeAciklamasi(ad, dil), TileOrtak.TAMAM,
             )
             else -> return null
         }
@@ -333,9 +347,12 @@ class BugunTileServisi : TileService() {
                     .build()
             )
         // Yalnız işaretlenebilir vakit tıklanabilir; yükleme eylemi tile'ı yeniden ister.
-        if (onay != null || (hal != GunDurumu.Hal.KILINDI && s.isaretlenebilir)) {
-            val id = if (onay != null) BugunTileKarari.onayKimligi(kimlik, onay.secimMs)
-            else BugunTileKarari.secKimligi(kimlik, uretim)
+        if (onay != null || geri != null || (hal != GunDurumu.Hal.KILINDI && s.isaretlenebilir)) {
+            val id = when {
+                onay != null -> BugunTileKarari.onayKimligi(kimlik, onay.secimMs)
+                geri != null -> BugunTileKarari.geriKimligi(kimlik, geri.secimMs)
+                else -> BugunTileKarari.secKimligi(kimlik, uretim)
+            }
             belirtec.setClickable(
                 ModifiersBuilders.Clickable.Builder()
                     .setId(id)
@@ -346,69 +363,40 @@ class BugunTileServisi : TileService() {
         return LayoutElementBuilders.Box.Builder()
             .setHeight(dp(DUGME_YUKSEKLIK_DP))
             .setModifiers(belirtec.build())
-            .addContent(TileOrtak.metin(g.etiket, 14f, g.yazi, true, sifir = sifir))
-            .build()
-    }
-
-    private data class Gorunum(val zemin: Long, val yazi: Long, val etiket: String, val aciklama: String)
-
-    private fun dilimRengi(s: VakitHesabi.Satir, hal: GunDurumu.Hal, aktifMi: Boolean): Long = when {
-        hal == GunDurumu.Hal.KILINDI -> SaatPaleti.EYLEM
-        // Şu anki dilimin zemini iz; kalan kısmı üstteki dinamik yayla dolar.
-        aktifMi -> SaatPaleti.IZ
-        // Vakti geçmiş, kılınmamış: vaktin tonunda (gelecekten ayrışır).
-        hal == GunDurumu.Hal.KALAN -> SaatPaleti.vakitRengi(s.vakit)
-        else -> SaatPaleti.IZ
-    }
-
-    /** İmza öğesi: halkanın tamamına beş dilim — günün özeti tek bakışta. */
-    private fun dilimler(ozet: GunDurumu.Ozet, aktif: Int?): LayoutElementBuilders.LayoutElement {
-        val yay = yayKurucu()
-        ozet.satirlar.forEachIndexed { i, s ->
-            if (i > 0) yay.addContent(LayoutElementBuilders.ArcSpacer.Builder().setLength(degrees(DILIM_ARASI)).build())
-            yay.addContent(
-                LayoutElementBuilders.ArcLine.Builder()
-                    .setLength(degrees(DILIM))
-                    .setThickness(dp(YAY_KALINLIK_DP))
-                    .setColor(TileOrtak.renk(dilimRengi(s, GunDurumu.halBul(s), i == aktif)))
-                    .build()
+            .addContent(
+                LayoutElementBuilders.Row.Builder().setVerticalAlignment(LayoutElementBuilders.VERTICAL_ALIGN_CENTER).apply {
+                    g.simge?.let {
+                        addContent(TileOrtak.simge(it, 20f, g.yazi))
+                        addContent(LayoutElementBuilders.Spacer.Builder().setWidth(dp(4f)).build())
+                    }
+                    addContent(TileOrtak.metin(g.etiket, 17f, g.yazi, true, sifir = sifir))
+                }.build(),
             )
-        }
-        return yayKutusu(yay.build())
-    }
-
-    /**
-     * Şu anki dilimin KALAN kısmı (ana ekran yayı gibi saat yönünde boşalır): dilimin
-     * sonuna yaslı, uzunluğu çizicide dinamik. Eski çizici statik değeri (girdinin
-     * başındaki oran) çizer.
-     */
-    private fun aktifDolgu(sayilan: VakitHesabi.SayilanAn, aktif: Int, an: Long): LayoutElementBuilders.LayoutElement {
-        val toplam = sayilan.hedef - (sayilan.baslangic ?: an)
-        val uzunluk = DimensionBuilders.DegreesProp.Builder(DILIM * sayilan.kalanOran(an))
-            .setDynamicValue(TileOrtak.kalanDerece(sayilan.hedef, toplam, DILIM))
             .build()
-        val yay = yayKurucu()
-        if (aktif > 0) {
-            yay.addContent(LayoutElementBuilders.ArcSpacer.Builder().setLength(degrees(aktif * (DILIM + DILIM_ARASI))).build())
-        }
-        yay.addContent(
-            LayoutElementBuilders.ArcLine.Builder()
-                .setLength(uzunluk)
-                .setLayoutConstraintsForDynamicLength(
-                    DimensionBuilders.AngularLayoutConstraint.Builder(DILIM)
-                        .setAngularAlignment(LayoutElementBuilders.ANGULAR_ALIGNMENT_END)
-                        .build()
-                )
-                .setThickness(dp(YAY_KALINLIK_DP))
-                .setColor(TileOrtak.renk(SaatPaleti.vakitRengi(sayilan.vakit)))
-                .build()
-        )
-        return yayKutusu(yay.build())
     }
 
-    private fun yayKurucu() = LayoutElementBuilders.Arc.Builder()
-        .setAnchorAngle(degrees(DILIM_ARASI / 2))
-        .setAnchorType(LayoutElementBuilders.ARC_ANCHOR_START)
+    private data class Gorunum(val zemin: Long, val yazi: Long, val etiket: String, val aciklama: String, val simge: String? = null)
+
+    /** Günün halkası: ana ekranla aynı açılar (protolayout'ta 0° saat 12'dir, Compose'da saat 3). */
+    private fun halka(yuk: Yuk, ozet: GunDurumu.Ozet, an: Long): Array<LayoutElementBuilders.LayoutElement> {
+        val yaylar = SahneKarari.halka(yuk, ozet.tarih, ozet.satirlar).map { d ->
+            val ton = SaatPaleti.vakitRengi(d.vakit)
+            yay(degrees(d.basAci + 90f), LayoutElementBuilders.ARC_ANCHOR_START, d.tarama, YAY_KALINLIK_DP, if (d.kilindi) ton else ton and SONUK)
+        }
+        val nokta = yay(
+            TileOrtak.yuruyenAci(SahneKarari.aci(an) + 90f, an), LayoutElementBuilders.ARC_ANCHOR_CENTER, 0.5f, NOKTA_DP, NOKTA_RENGI,
+        )
+        return (yaylar + nokta).toTypedArray()
+    }
+
+    private fun yay(aci: DimensionBuilders.DegreesProp, capa: Int, uzunluk: Float, kalinlik: Float, renk: Long) = yayKutusu(
+        LayoutElementBuilders.Arc.Builder().setAnchorAngle(aci).setAnchorType(capa)
+            .addContent(
+                LayoutElementBuilders.ArcLine.Builder()
+                    .setLength(degrees(uzunluk)).setThickness(dp(kalinlik)).setColor(TileOrtak.renk(renk)).build(),
+            )
+            .build(),
+    )
 
     private fun yayKutusu(yay: LayoutElementBuilders.Arc): LayoutElementBuilders.LayoutElement =
         LayoutElementBuilders.Box.Builder()
@@ -456,7 +444,7 @@ class BugunTileServisi : TileService() {
                     )
                     .setBackground(
                         ModifiersBuilders.Background.Builder()
-                            .setColor(TileOrtak.renk(SaatPaleti.YUZEY2))
+                            .setColor(TileOrtak.renk(CAM))
                             .setCorner(ModifiersBuilders.Corner.Builder().setRadius(dp(KISAYOL_YUKSEKLIK_DP / 2)).build())
                             .build()
                     )
@@ -465,7 +453,7 @@ class BugunTileServisi : TileService() {
                     )
                     .build()
             )
-            .addContent(TileOrtak.metin(getString(R.string.tesbihat_adi), 11f, SaatPaleti.METIN, sifir = sifir))
+            .addContent(TileOrtak.metin(getString(R.string.tesbihat_adi), 13f, SaatPaleti.METIN, sifir = sifir))
             .build()
 
     private fun uygulamayiAc(): ActionBuilders.Action =
@@ -481,11 +469,14 @@ class BugunTileServisi : TileService() {
     private fun bosluk(yukseklik: Float) = LayoutElementBuilders.Spacer.Builder().setHeight(dp(yukseklik)).build()
 
     companion object {
-        private const val KAYNAK_SURUMU = "1"
         private const val PREFS = "saat_bugun_tile"
         private const val SON_ISLENEN = "son_islenen_tik"
         private const val ONAY_KIMLIK = "onay_kimlik"
         private const val ONAY_SECIM = "onay_secim_ms"
+        private const val GERI_KIMLIK = "geri_kimlik"
+        private const val GERI_ISARET = "geri_isaret_ms"
+        /** Sahne düğmesinin koyu camı (`DugmeTuru.CAM`). */
+        private const val CAM = 0xD1121A2AL
         private const val UYGULAMAYI_AC = "uygulamayi_ac"
         private const val TESBIHAT_AC = "tesbihat_ac"
 
@@ -494,7 +485,7 @@ class BugunTileServisi : TileService() {
          * yuvarlak ekranda düzen kenara itilmesin. Dokunma hedefi 48 dp'nin altındadır —
          * tile'ın birincil eylemi değil, uygulamada da aynı giriş var.
          */
-        private const val KISAYOL_YUKSEKLIK_DP = 22f
+        private const val KISAYOL_YUKSEKLIK_DP = 26f
 
         /** "Kıldım" hapı: tile'ın birincil eylemi, dokunma hedefi 48 dp (Wear yönergesi). */
         private const val DUGME_YUKSEKLIK_DP = 48f
@@ -507,10 +498,11 @@ class BugunTileServisi : TileService() {
         private const val MAKS_GIRDI = 60
         private const val TAZELIK_MS = 6L * 60 * 60 * 1000
 
-        // Halka: beş dilim + beş ara (son dilimle ilki arasında da boşluk) = 360°.
-        private const val DILIM_ARASI = 4f
-        private const val DILIM = (360f - GunDurumu.FARZ_SAYISI * DILIM_ARASI) / GunDurumu.FARZ_SAYISI
         private const val YAY_KALINLIK_DP = 5f
+        private const val NOKTA_DP = 9f
+        private const val NOKTA_RENGI = 0xFFFFF3CFL
+        /** Kılınmamış vaktin yayı %30 görünür (`GunHalkasi` ile aynı). */
+        private const val SONUK = 0x4DFFFFFFL
 
         /**
          * İpucu kutusunun ekran genişliğine oranı: satır dairenin alt kirişinde durur (192 dp

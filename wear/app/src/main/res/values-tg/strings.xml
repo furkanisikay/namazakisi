@@ -65,7 +65,7 @@
     <string name="kildim_onayi">«Хондам»-ро тасдиқ кунед</string>
     <string name="vazgecin">Бекор кардан</string>
     <string name="vazgec">Бекор кардан</string>
-    <string name="kerahat_vaktindesiniz">Ҳозир вақти макрӯҳ аст.</string>
+    <string name="gurub_namaza_dur">Пеш аз ғуруби офтоб ба намоз биист</string>
     <string name="kilindi_dua">Хонда шуд. %1$s</string>
     <!-- Namaz modu (ui/CamiSatirlari) -->
     <string name="namaz_modu_acik_aciklama">Реҷаи намоз фаъол, анҷом %1$s. Барои хомӯш кардан пахш кунед</string>
@@ -155,4 +155,5 @@
     <string name="cami_erisim">%1$s: %2$s. %3$s</string>
     <string name="telefonda_acildi">Дар телефонатон кушода шуд</string>
     <string name="telefona_ulasilamadi">Ба телефонатон дастрасӣ нашуд</string>
+    <string name="pil_vakte_yetmeyebilir">Батареяи соат кам мешавад. Телефонатонро бо худ гиред.</string>
 </resources>

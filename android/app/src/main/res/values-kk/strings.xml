@@ -95,4 +95,6 @@
   <string name="asistan_vakit_okunamadi">Намаз уақыты деректері оқылмады.</string>
   <string name="asistan_isaretleme_yapilamadi">Намаз белгіленбеді.</string>
   <string name="asistan_aciklama">Намаз уақыттарын сұрауға, қазіргі намазды оқылды деп белгілеуге және Құбыла экранын ашуға болады.</string>
+  <string name="saatiniz_doldu">Сағатыңыз да толды</string>
+  <string name="saat_sarjda_telefon_calar">Сағатыңыз зарядталып жатқанда шырылдамайды; ол кезде телефоныңыз шырылдайды.</string>
 </resources>

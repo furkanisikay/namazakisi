@@ -3,6 +3,8 @@ package expo.modules.countdownnotification
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
+import android.content.IntentFilter
+import android.os.BatteryManager
 import android.util.Log
 
 /**
@@ -28,6 +30,22 @@ class AnonsReceiver : BroadcastReceiver() {
         false
     }
 
+    /**
+     * Ofiste şarjda kalan telefon bir kez konuştu, kişi saatiyle uzakta: aynı vaktin sonraki
+     * hatırlatmalarını okumaz. Ad/anahtar uygulamadaki `AyriDusme` ile AYNI olmalı.
+     * shortcut: bir dakikadan yeni kayıt yok sayılır, çünkü aynı anın bildirimi onu yeni yazmıştır;
+     * kişi döndüyse bu bilgi bir hatırlatma geç kalır, bildirimin sesi yine çalar.
+     */
+    private fun saatleUzaktaMi(context: Context, id: String): Boolean = try {
+        val p = context.getSharedPreferences("namazakisi_saat_uzak", Context.MODE_PRIVATE)
+        val vakit = p.getString("vakit_oneki", null)
+        val sarjda = (context.applicationContext.registerReceiver(null, IntentFilter(Intent.ACTION_BATTERY_CHANGED))
+            ?.getIntExtra(BatteryManager.EXTRA_PLUGGED, 0) ?: 0) != 0
+        sarjda && vakit != null && id.startsWith(vakit + "_") && System.currentTimeMillis() - p.getLong("ms", 0L) > 60_000L
+    } catch (_: Exception) {
+        false
+    }
+
     override fun onReceive(context: Context, intent: Intent) {
         if (intent.action != ACTION_ANONS) return
 
@@ -45,7 +63,7 @@ class AnonsReceiver : BroadcastReceiver() {
         // Rahatsız Etmeyin'i deler → namazdaki kişinin yanında anons olurdu. Bayrağı
         // `expo-cami-geofence` (CamiDepo.SESSIZ_DOSYA) yazar; alarm KURULU kalır ama
         // konuşmaz — çıkışta yeniden planlamaya gerek kalmaz, bildirim yine gelir.
-        if (camidenSessizMi(context)) return
+        if (camidenSessizMi(context) || saatleUzaktaMi(context, id)) return
 
         val sonuc = goAsync()
         var kapatildi = false

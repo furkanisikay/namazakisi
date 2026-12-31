@@ -9,6 +9,7 @@ export const saat: Sozluk['saat'] = {
       'Nur Ihr Handgelenk vibriert, wer neben Ihnen schläft, wird nicht geweckt. Wenn Sie es auf der Uhr nicht beenden, klingelt Ihr Telefon {dk} Minuten später als Absicherung. Ist Namaz Akışı nicht auf Ihrer Uhr oder nicht aktuell, klingelt Ihr Telefon jeden Morgen {dk} Minuten später.',
     saatAciklamaIos:
       'Nur Ihr Handgelenk vibriert, wer neben Ihnen schläft, wird nicht geweckt. Wenn Sie es auf der Uhr nicht beenden, klingelt Ihr iPhone {dk} Minuten später als Absicherung.',
+    yedekAciklama: 'Wenn Sie es auf der Uhr nicht beenden, klingelt Ihr Telefon {dk} Minuten später als Absicherung.',
     ikisiBaslik: 'Auf beiden',
     ikisiAciklama: 'Uhr und Telefon klingeln gleichzeitig; wenn Sie es auf der Uhr beenden, verstummt auch das Telefon.',
     ikisiAciklamaIos: 'Uhr und iPhone klingeln gleichzeitig; wenn Sie es auf der Uhr beenden, verstummt auch das iPhone.',

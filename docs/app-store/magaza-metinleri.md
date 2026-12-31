@@ -229,7 +229,7 @@ KENDİ DİLİNİZDE
 Uygulama 78 dilde kullanılabilir. Ekranlar, bildirimler ve sesli okuma seçtiğiniz dilde çalışır. Arapça, Urduca ve Farsça gibi dillerde arayüz sağdan sola döner.
 
 SAAT, TABLET VE TELEVİZYON
-• Wear OS saatinizin kadranına eklediğiniz komplikasyonlar vakti ve kalan süreyi gösterir, bilekten "Kıldım" dersiniz.
+• Wear OS saatinizin kadranına kalan süre, vakit çıkış saati, sıradaki namaz, günlük ilerleme, gün dağılımı, kerahat, kıble ve tesbihat komplikasyonlarını eklersiniz. "Bugün" ve "Sıradaki vakit" kutucuklarına kaydırarak bakar, bilekten "Kıldım" dersiniz.
 • Evdeki Android TV'de vakitler büyük ekranda sizin şehrinize göre görünür.
 • Kayıtlarınızı kendi Google Drive alanınızda, sizin parolanızla şifreleyerek tabletinizle eşitleyebilirsiniz.
 

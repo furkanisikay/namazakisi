@@ -1,16 +1,24 @@
 package com.furkanisikay.namazakisi.saat.tile
 
 import androidx.wear.protolayout.ColorBuilders.argb
+import androidx.wear.protolayout.DimensionBuilders
+import androidx.wear.protolayout.DimensionBuilders.dp
+import androidx.wear.protolayout.DimensionBuilders.expand
 import androidx.wear.protolayout.DimensionBuilders.sp
 import androidx.wear.protolayout.LayoutElementBuilders
+import androidx.wear.protolayout.ModifiersBuilders
+import androidx.wear.protolayout.ResourceBuilders
 import androidx.wear.protolayout.TypeBuilders
-import androidx.wear.protolayout.expression.DynamicBuilders.DynamicFloat
 import androidx.wear.protolayout.expression.DynamicBuilders.DynamicInstant
 import androidx.wear.protolayout.expression.DynamicBuilders.DynamicInt32
 import androidx.wear.protolayout.expression.DynamicBuilders.DynamicString
+import com.furkanisikay.namazakisi.saat.R
 import com.furkanisikay.namazakisi.saat.cekirdek.SaatPaleti
+import com.furkanisikay.namazakisi.saat.cekirdek.SahneKarari
+import com.furkanisikay.namazakisi.saat.cekirdek.VAKITLER
 import com.furkanisikay.namazakisi.saat.cekirdek.rakamlariYerellestir
 import com.furkanisikay.namazakisi.saat.cekirdek.saatDili
+import com.furkanisikay.namazakisi.saat.ui.gokyuzuResmi
 import java.time.Instant
 
 /**
@@ -88,19 +96,81 @@ object TileOrtak {
         return TypeBuilders.StringProp.Builder(rakamlariYerellestir(statikYedek, sifir)).setDynamicValue(metin).build()
     }
 
-    /**
-     * Yayın kalan kısmı (derece): [tamDerece] × kalan / toplam, çizicide her saniye.
-     * Statik yedek: girdinin başındaki oran.
-     */
-    fun kalanDerece(hedefMs: Long, toplamMs: Long, tamDerece: Float): DynamicFloat {
-        val toplamSn = (toplamMs / 1000f).coerceAtLeast(1f)
-        return DynamicInstant.platformTimeWithSecondsPrecision()
-            .durationUntil(DynamicInstant.withSecondsPrecision(Instant.ofEpochMilli(hedefMs)))
-            .toIntSeconds()
-            .asFloat()
-            .div(toplamSn)
-            .times(tamDerece)
+    /** Günün saatini gösteren nokta girdi içinde de yürür: [basMs]'den beri geçen dakika × 0,25°. */
+    fun yuruyenAci(basAcisi: Float, basMs: Long): DimensionBuilders.DegreesProp =
+        DimensionBuilders.DegreesProp.Builder(basAcisi)
+            .setDynamicValue(
+                DynamicInstant.withSecondsPrecision(Instant.ofEpochMilli(basMs))
+                    .durationUntil(DynamicInstant.platformTimeWithSecondsPrecision())
+                    .toIntMinutes().asFloat().times(SahneKarari.DK_ACI).plus(basAcisi),
+            )
+            .build()
+
+    fun kaynaklar(): ResourceBuilders.Resources =
+        ResourceBuilders.Resources.Builder().setVersion(KAYNAK_SURUMU).apply {
+            for (v in VAKITLER) addIdToImageMapping(v, resim(gokyuzuResmi(v)))
+            addIdToImageMapping(TAMAM, resim(R.drawable.ic_tamam))
+            addIdToImageMapping(GERI, resim(R.drawable.ic_geri))
+        }.build()
+
+    private fun resim(id: Int) = ResourceBuilders.ImageResource.Builder()
+        .setAndroidResourceByResId(ResourceBuilders.AndroidImageResourceByResId.Builder().setResourceId(id).build())
+        .build()
+
+    /** Vaktin gökyüzü ve camisi bütün kartı kaplar; yazı okunsun diye üstüne koyu örtü gelir. */
+    fun sahne(vakit: String, vararg katmanlar: LayoutElementBuilders.LayoutElement): LayoutElementBuilders.Box.Builder {
+        val kutu = LayoutElementBuilders.Box.Builder().setWidth(expand()).setHeight(expand())
+            .addContent(
+                LayoutElementBuilders.Image.Builder()
+                    .setResourceId(vakit)
+                    .setWidth(expand()).setHeight(expand())
+                    .setContentScaleMode(LayoutElementBuilders.CONTENT_SCALE_MODE_CROP)
+                    .build(),
+            )
+            .addContent(
+                LayoutElementBuilders.Box.Builder().setWidth(expand()).setHeight(expand())
+                    .setModifiers(
+                        ModifiersBuilders.Modifiers.Builder()
+                            .setBackground(ModifiersBuilders.Background.Builder().setColor(argb(ORTU)).build())
+                            .build(),
+                    )
+                    .build(),
+            )
+        katmanlar.forEach { kutu.addContent(it) }
+        return kutu
     }
+
+    fun simge(id: String, boyDp: Float, renk: Long): LayoutElementBuilders.LayoutElement =
+        LayoutElementBuilders.Image.Builder()
+            .setResourceId(id)
+            .setWidth(dp(boyDp)).setHeight(dp(boyDp))
+            .setColorFilter(LayoutElementBuilders.ColorFilter.Builder().setTint(renk(renk)).build())
+            .build()
+
+    const val KAYNAK_SURUMU = "2"
+    const val TAMAM = "tamam"
+    const val GERI = "geri"
+    /** İkincil yazı: gökyüzünün üstünde soluk gri okunmaz. */
+    const val ALT_YAZI = 0xFFE6EAF2L
+    private const val ORTU = 0x66050916
+
+    const val ZEMIN_PAYI = 9f
+
+    /** Alt satırların zemini: caminin ışıklı pencereleri tam bu yazıların arkasına denk gelir. */
+    fun koyuZemin(): ModifiersBuilders.Modifiers =
+        ModifiersBuilders.Modifiers.Builder()
+            .setBackground(
+                ModifiersBuilders.Background.Builder()
+                    .setColor(renk(0xD9101624))
+                    .setCorner(ModifiersBuilders.Corner.Builder().setRadius(dp(14f)).build())
+                    .build(),
+            )
+            .setPadding(
+                ModifiersBuilders.Padding.Builder()
+                    .setStart(dp(ZEMIN_PAYI)).setEnd(dp(ZEMIN_PAYI)).setTop(dp(4f)).setBottom(dp(4f))
+                    .build(),
+            )
+            .build()
 
     fun renk(argbDegeri: Long) = argb(SaatPaleti.int(argbDegeri))
 

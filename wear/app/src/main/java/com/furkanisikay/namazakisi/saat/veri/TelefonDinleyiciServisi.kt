@@ -1,6 +1,8 @@
 package com.furkanisikay.namazakisi.saat.veri
 
 import com.furkanisikay.namazakisi.saat.cekirdek.TelefonKomutu
+import com.google.android.gms.tasks.Task
+import com.google.android.gms.tasks.Tasks
 import com.google.android.gms.wearable.DataEvent
 import com.google.android.gms.wearable.DataEventBuffer
 import com.google.android.gms.wearable.DataMapItem
@@ -8,6 +10,7 @@ import com.google.android.gms.wearable.MessageEvent
 import com.google.android.gms.wearable.WearableListenerService
 import com.furkanisikay.namazakisi.saat.cekirdek.UyandirmaZinciri
 import com.furkanisikay.namazakisi.saat.hatirlatma.Hatirlatici
+import com.furkanisikay.namazakisi.saat.hatirlatma.SarjDurumu
 import com.furkanisikay.namazakisi.saat.hatirlatma.UyandirmaBildirimi
 import com.furkanisikay.namazakisi.saat.hatirlatma.UyandirmaDeposu
 import kotlinx.coroutines.runBlocking
@@ -35,6 +38,12 @@ class TelefonDinleyiciServisi : WearableListenerService() {
         }
         // Dinleyici zaten arka plan iş parçacığında çağrılır; süre sınırı sistemi bekletmez.
         if (yukGeldi) runBlocking { withTimeoutOrNull(5_000L) { Senkron.gonderilmeyenleriYolla(this@TelefonDinleyiciServisi) } }
+    }
+
+    /** Telefon, uyaracağı anda saatin hâlini sorar: şarjdaki saat uyandırmaz, telefon beklemeden çalar. */
+    override fun onRequest(nodeId: String, path: String, request: ByteArray): Task<ByteArray>? {
+        if (path != TelefonKomutu.SAAT_HALI_YOLU) return null
+        return Tasks.forResult(TelefonKomutu.saatHali(SarjDurumu.sarjdaMi(this), SarjDurumu.pil(this)).toByteArray(Charsets.UTF_8))
     }
 
     /**

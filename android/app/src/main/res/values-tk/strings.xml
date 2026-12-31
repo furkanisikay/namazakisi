@@ -94,4 +94,6 @@
   <string name="asistan_vakit_okunamadi">Namaz wagtlary barada maglumat okalmady.</string>
   <string name="asistan_isaretleme_yapilamadi">Namaz bellenmedi.</string>
   <string name="asistan_aciklama">Namaz wagtlaryny sorap, häzirki namazy okaldy diýip belläp we Kybla ekranyny açyp bilersiňiz.</string>
+  <string name="saatiniz_doldu">Sagadyňyz hem doldy</string>
+  <string name="saat_sarjda_telefon_calar">Sagadyňyz zarýad alýarka jyňňyrdamaýar; onuň ýerine telefonyňyz jyňňyrdaýar.</string>
 </resources>

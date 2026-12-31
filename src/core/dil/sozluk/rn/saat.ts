@@ -9,6 +9,7 @@ export const saat: Sozluk['saat'] = {
       'Ukuboko kwanyu konyene ni ko gutigita, ku buryo uwo muryamanye atavyuka. Nimutayihagarika ku isaha, terefone yanyu irasona haciye iminota {dk} nk’ingoboka. Nimba Namaz Akışı itari ku isaha yanyu canke itavuguruwe, terefone yanyu irasona itevye iminota {dk} buri gitondo.',
     saatAciklamaIos:
       'Ukuboko kwanyu konyene ni ko gutigita, ku buryo uwo muryamanye atavyuka. Nimutayihagarika ku isaha, iPhone yanyu irasona haciye iminota {dk} nk’ingoboka.',
+    yedekAciklama: 'Nimutayihagarika ku isaha, terefone yanyu irasona haciye iminota {dk} nk’ingoboka.',
     ikisiBaslik: 'Kuri vyompi',
     ikisiAciklama: 'Isaha na terefone bisona hamwe; kuyihagarika ku isaha bicecekesha na terefone.',
     ikisiAciklamaIos: 'Isaha na iPhone bisona hamwe; kuyihagarika ku isaha bicecekesha na iPhone.',

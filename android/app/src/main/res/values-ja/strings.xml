@@ -94,4 +94,6 @@
   <string name="asistan_vakit_okunamadi">礼拝時間のデータを読み取れませんでした。</string>
   <string name="asistan_isaretleme_yapilamadi">礼拝を記録できませんでした。</string>
   <string name="asistan_aciklama">礼拝時間を尋ねたり、現在の礼拝を礼拝済みにしたり、キブラの画面を開いたりできます。</string>
+  <string name="saatiniz_doldu">ウォッチの充電も完了しました</string>
+  <string name="saat_sarjda_telefon_calar">充電中のウォッチは鳴りません。代わりにスマートフォンが鳴ります。</string>
 </resources>
