@@ -72,6 +72,7 @@
     <string name="namaz_modu_ac_aciklama">Telefonunuzda Namaz modunu açın</string>
     <string name="namaz_modu_kapatin">Namaz modunu kapatın</string>
     <string name="namaz_modu_acin">Namaz modunu açın</string>
+    <string name="birlikte_kilalim">Birlikte kılalım</string>
     <string name="namaz_modu_acik_bitis">Açık, bitiş %1$s</string>
     <!-- Kıble (ui/KibleEkrani). kible_sensor_yok kare hattı sözleşmesidir ("sensörü bulunmuyor"): Türkçesi değişmez. -->
     <string name="kible_olculuyor">Yön ölçülüyor…</string>

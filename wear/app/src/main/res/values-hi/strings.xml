@@ -72,6 +72,7 @@
     <string name="namaz_modu_ac_aciklama">अपने फ़ोन पर नमाज़ मोड चालू करें</string>
     <string name="namaz_modu_kapatin">नमाज़ मोड बंद करें</string>
     <string name="namaz_modu_acin">नमाज़ मोड चालू करें</string>
+    <string name="birlikte_kilalim">आइए साथ नमाज़ पढ़ें</string>
     <string name="namaz_modu_acik_bitis">चालू, ख़त्म %1$s</string>
     <!-- Kıble (ui/KibleEkrani). kible_sensor_yok kare hattı sözleşmesidir ("sensörü bulunmuyor"): Türkçesi değişmez. -->
     <string name="kible_olculuyor">दिशा निकाली जा रही है…</string>

@@ -82,6 +82,18 @@ object VakitHesabi {
 
     private const val DK_MS = 60_000L
 
+    /**
+     * Kutup dairesinin ötesinde güneşin doğmadığı ya da batmadığı günlerde vakit oluşmaz ve
+     * adhan2 istisna atar. Ekranlar vakit çizmeden önce bunu sorar; vakit uydurulmaz.
+     * Aralık, panonun ve sıradaki alarmın baktığı günleri (dün … öbür gün) kapsar.
+     */
+    fun olusuyor(il: Il, bugun: LocalDate): Boolean = try {
+        for (g in -1L..2L) hesapla(il.lat, il.lng, bugun.plusDays(g), il.hesap)
+        true
+    } catch (_: IllegalStateException) {
+        false
+    }
+
     fun hesapla(lat: Double, lng: Double, tarih: LocalDate, hesap: TvHesap? = null): GunlukVakitler {
         val koordinat = Coordinates(lat, lng)
         val gun = DateComponents(tarih.year, tarih.monthValue, tarih.dayOfMonth)
@@ -116,11 +128,24 @@ object VakitHesabi {
         )
     }
 
+    /**
+     * Bayram namazının vakti: güneşin 5° yükseldiği an (telefon ikizi `core/ozelGun/bayramNamazi.ts`).
+     * Yalnız Türkiye konumunda sorulur; güneşin 5°'ye çıkmadığı yerde `null`.
+     */
+    fun bayramNamazi(lat: Double, lng: Double, tarih: LocalDate): Long? {
+        val pt = PrayerTimes(
+            Coordinates(lat, lng),
+            DateComponents(tarih.year, tarih.monthValue, tarih.dayOfMonth),
+            // Negatif "imsak açısı" güneşin ufkun üstündeki yüksekliğidir.
+            PARAMETRELER.copy(fajrAngle = -5.0, method = CalculationMethod.OTHER, methodAdjustments = PARAMETRELER.methodAdjustments.copy(fajr = 0)),
+        )
+        val ms = pt.fajr.toEpochMilliseconds()
+        return ms.takeIf { it > pt.sunrise.toEpochMilliseconds() && it < pt.dhuhr.toEpochMilliseconds() }
+    }
+
     /** Telefonun `hesapParametreleriOlustur` çıktısının adhan2 karşılığı (düzeltmeler toplam). */
     private fun parametreler(h: TvHesap, tarih: LocalDate): CalculationParameters {
-        val ramazanEki = h.ramazan
-            ?.takeIf { h.yatsiAraligi > 0 && !tarih.isBefore(it.bas) && !tarih.isAfter(it.son) }
-            ?.dk ?: 0
+        val ramazanEki = h.ramazan.firstOrNull { h.yatsiAraligi > 0 && tarih in it.bas..it.son }?.dk ?: 0
         return CalculationParameters(
             fajrAngle = h.fecrAcisi,
             ishaAngle = h.yatsiAcisi,

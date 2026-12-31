@@ -5,7 +5,7 @@
  */
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Platform } from 'react-native';
-import { base64Coz, base64UrlCoz, base64Yaz, coz, esleIstekAad, esleYanitAad, kanalAad, sifrele } from '../../../core/cihazAgi/kanal';
+import { base64Coz, base64UrlCoz, base64Yaz, coz, esleIstekAad, esleYanitAad, kanalAad, kanalYanitAad, sifrele } from '../../../core/cihazAgi/kanal';
 import { eslesmeQrCoz } from '../../../core/cihazAgi/eslesme';
 import { CihazAgiDeposu } from '../../../data/local/CihazAgiDeposu';
 
@@ -39,7 +39,7 @@ const QR = `namazakisi://tv?v=2&a=192.168.1.23&p=47123&i=${TV}&s=${SIR}&d=Salon%
 const ANAHTAR = new Uint8Array(32).fill(7);
 
 /** TV'nin davranışını taklit eder (protokol: core/cihazAgi + AliciMantigi.kt). */
-function sahteTv(onayaKadarYoklama = 2) {
+function sahteTv(onayaKadarYoklama = 2, cevap?: (yuk: { komut?: unknown }) => object | null) {
     let ist = '';
     let yoklama = 0;
     let sonN = 0;
@@ -65,7 +65,10 @@ function sahteTv(onayaKadarYoklama = 2) {
         if (!duz) return { kod: 403, govde: '' };
         sonN = g.n;
         alinan.push(duz);
-        return { kod: 200, govde: '{}' };
+        const ic = cevap?.(JSON.parse(duz));
+        if (!ic) return { kod: 200, govde: '{}' };
+        const iv = new Uint8Array(12).fill(g.n);
+        return { kod: 200, govde: JSON.stringify({ iv: base64Yaz(iv), ct: sifrele(ANAHTAR, iv, kanalYanitAad(TV, g.u, g.n), JSON.stringify(ic)) }) };
     });
     return { alinan };
 }
@@ -241,6 +244,86 @@ describe('TV durum gönderimi', () => {
         ni.fetch.mockResolvedValueOnce({ isConnected: true, type: 'cellular' });
         expect(await TvSenkronServisi.getInstance().gonder(true)).toEqual({ [TV]: 'atlandi' });
         expect(mockGonder).not.toHaveBeenCalled();
+    });
+
+    describe('televizyona iş', () => {
+        const Bildirim = require('expo-notifications');
+        const kilinan = require('../../../data/local/LocalNamazServisi').kilinanVakitleriAl as jest.Mock;
+        const gonder = (komut: object) => require('../TvSenkronServisi').TvSenkronServisi.getInstance().komutGonder(komut);
+        beforeEach(() => Bildirim.scheduleNotificationAsync.mockClear());
+
+        it('"Birlikte kılalım" gider; namaz bitince vaktin Kıldım düğmeli sorusu gelir', async () => {
+            const tv = sahteTv(2, (y) => (y.komut ? { komut: { gun: '2026-12-30', vakit: 'ikindi', dk: 5 } } : null));
+            await eslesmisKur();
+            const once = Date.now();
+            expect(await gonder({ tur: 'birlikte', dk: 10 })).toEqual({ sonuc: 'tamam', tv: { aliciKimlik: TV, aliciAdi: 'Salon TV' } });
+            const yuk = JSON.parse(tv.alinan[0]);
+            expect(yuk.komut).toEqual({ tur: 'birlikte', dk: 10 });
+            expect(yuk.durum.konum).toBeDefined(); // eski TV yükü son durum sayar
+            const [b] = Bildirim.scheduleNotificationAsync.mock.calls[0];
+            expect(b).toMatchObject({
+                identifier: 'muhafiz_2026-12-30_vakit_ikindi_tv',
+                content: { title: 'İkindi namazını kıldınız mı?', data: { tip: 'gunSonu', tarih: '2026-12-30', vakit: 'ikindi' } },
+            });
+            // Süreyi televizyon belirler (vakte sığmayan süre kısalır): 5 + 10 dakika.
+            const dk = (b.trigger.date.getTime() - once) / 60_000;
+            expect(dk).toBeGreaterThanOrEqual(15);
+            expect(dk).toBeLessThan(15.5);
+        });
+
+        it('eski TV boş, yapamayan TV `false` döner; ulaşılamayan TV söylenir', async () => {
+            await eslesmisKur();
+            sahteTv();
+            expect((await gonder({ tur: 'birlikte', dk: 5 })).sonuc).toBe('eskiTv');
+            sahteTv(2, () => ({ komut: false }));
+            expect((await gonder({ tur: 'birlikte', dk: 5 })).sonuc).toBe('yapilamadi');
+            mockGonder.mockRejectedValue(new Error('ağ'));
+            expect((await gonder({ tur: 'birlikte', dk: 5 })).sonuc).toBe('ulasilamadi');
+            expect(Bildirim.scheduleNotificationAsync).not.toHaveBeenCalled();
+        });
+
+        it('saatten istenince televizyon başlar, saate yazılacak cümle döner', async () => {
+            const { NativeModules } = require('react-native');
+            const tvCevabi = jest.fn();
+            NativeModules.WearSenkron = { tvCevabi };
+            const { saattenBirlikte } = require('../TvSenkronServisi');
+            sahteTv(2, () => ({ komut: { gun: '2026-12-30', vakit: 'ikindi', dk: 10 } }));
+            await eslesmisKur();
+            await saattenBirlikte({ id: '1', dk: 10 });
+            expect(tvCevabi).toHaveBeenLastCalledWith('1', 'tamam', 'Salon TV: Birlikte kılalım');
+            mockGonder.mockRejectedValue(new Error('ağ'));
+            await saattenBirlikte({ id: '2', dk: 10 });
+            expect(tvCevabi).toHaveBeenLastCalledWith('2', 'ulasilamadi', expect.stringContaining('ulaşılamıyor'));
+            delete NativeModules.WearSenkron;
+        });
+
+        it('kumandayla kılınan vakit eşitleme cevabından öğrenilir, bir kez sorulur; işaretli vakit sorulmaz', async () => {
+            const birlikte = { gun: '2026-12-30', vakit: 'aksam' };
+            sahteTv(2, () => ({ birlikte }));
+            await eslesmisKur();
+            const s = require('../TvSenkronServisi').TvSenkronServisi.getInstance();
+            kilinan.mockResolvedValueOnce([]).mockResolvedValueOnce([]).mockResolvedValueOnce(['aksam']);
+            await s.gonder(true);
+            expect(Bildirim.scheduleNotificationAsync).not.toHaveBeenCalled();
+            await s.gonder(true);
+            await s.gonder(true);
+            expect(Bildirim.scheduleNotificationAsync).toHaveBeenCalledTimes(1);
+            expect(Bildirim.scheduleNotificationAsync.mock.calls[0][0].trigger).toBeNull();
+        });
+
+        it('yük aynı kalsa da yakında ulaşılan TV\'ye on dakikadan sonra yeniden sorulur', async () => {
+            const tv = sahteTv();
+            await eslesmisKur();
+            const s = require('../TvSenkronServisi').TvSenkronServisi.getInstance();
+            await s.gonder();
+            const simdi = Date.now();
+            const saat = jest.spyOn(Date, 'now');
+            saat.mockReturnValue(simdi + 9 * 60_000);
+            expect(await s.gonder()).toEqual({ [TV]: 'ayni' });
+            saat.mockReturnValue(simdi + 15 * 60_000);
+            expect(await s.gonder()).toEqual({ [TV]: 'tamam' });
+            expect(tv.alinan).toHaveLength(2);
+        });
     });
 
     it('kılınmışlık değişince (yuva "tv") kısa beklemeyle tek gönderim', async () => {

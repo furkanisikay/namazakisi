@@ -72,6 +72,7 @@
     <string name="namaz_modu_ac_aciklama">Tan Ipò ìrun lórí fóònù yín</string>
     <string name="namaz_modu_kapatin">Pa Ipò ìrun</string>
     <string name="namaz_modu_acin">Tan Ipò ìrun</string>
+    <string name="birlikte_kilalim">Ẹ jẹ́ ká kírun papọ̀</string>
     <string name="namaz_modu_acik_bitis">Ó wà ní títàn, yóò parí %1$s</string>
     <!-- Kıble (ui/KibleEkrani). kible_sensor_yok kare hattı sözleşmesidir ("sensörü bulunmuyor"): Türkçesi değişmez. -->
     <string name="kible_olculuyor">À ń wá ìhà náà…</string>

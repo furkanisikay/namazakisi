@@ -193,6 +193,12 @@ export const cihaz: Sozluk['cihaz'] = {
     vazgecin: 'ሰርዝ',
     tamam: '{ad} ተጨምሯል። ቴሌቪዥኑ አሁን የ{konum} የሶላት ሰዓቶችን ያሳያል።',
     tvVarsayilan: 'ቴሌቪዥን',
+    birlikte: {
+      baslat: 'አብረን እንስገድ',
+      soru: '{vakit}ን ሰግደዋል?',
+      soruAlt: 'በአንድ ንክኪ ምልክት ማድረግ ይችላሉ።',
+      namaz: { imsak: 'ፈጅር', ogle: 'ዙህር', ikindi: 'አስር', aksam: 'መግሪብ', yatsi: 'ኢሻ' },
+    },
     kumandaylaEkleyin: 'በቴሌቪዥኑ ላይ በሪሞቱ “አክል”ን ይጫኑ…',
     gonderiliyor: 'ወደ ቴሌቪዥኑ በመላክ ላይ…',
     hazir: 'ዝግጁ። በቴሌቪዥኑ ገጽ ላይ ያለውን የQR ኮድ ይቃኙ።',

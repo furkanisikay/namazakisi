@@ -193,6 +193,12 @@ export const cihaz: Sozluk['cihaz'] = {
     vazgecin: 'منسوخ کریں',
     tamam: '{ad} شامل ہو گیا۔ ٹی وی اب {konum} کے نماز کے اوقات دکھا رہا ہے۔',
     tvVarsayilan: 'ٹی وی',
+    birlikte: {
+      baslat: 'آئیں مل کر نماز پڑھیں',
+      soru: 'کیا آپ نے {vakit} کی نماز پڑھ لی؟',
+      soruAlt: 'ایک ٹچ سے نشان لگایا جا سکتا ہے۔',
+      namaz: { imsak: 'فجر', ogle: 'ظہر', ikindi: 'عصر', aksam: 'مغرب', yatsi: 'عشاء' },
+    },
     kumandaylaEkleyin: 'ٹی وی پر ریموٹ سے “شامل کریں” دبائیں…',
     gonderiliyor: 'ٹی وی کو بھیجا جا رہا ہے…',
     hazir: 'تیار۔ ٹی وی کی اسکرین پر موجود QR کوڈ اسکین کریں۔',

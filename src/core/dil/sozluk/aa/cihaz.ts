@@ -193,6 +193,12 @@ export const cihaz: Sozluk['cihaz'] = {
     vazgecin: 'Caba',
     tamam: '{ad} osime. TV asaaku salat wakti ubulta: {konum}.',
     tvVarsayilan: 'TV',
+    birlikte: {
+      baslat: 'Ittaluk salatnay',
+      soru: '{vakit} salat abteenaa?',
+      soruAlt: 'Inki xagissot calaamisaanam duddan.',
+      namaz: { imsak: 'Subci', ogle: 'Dohori', ikindi: 'Qasri', aksam: 'Magrib', yatsi: 'Qisha' },
+    },
     kumandaylaEkleyin: 'TVl remote luk “Ossa” xagisa…',
     gonderiliyor: 'TV fan rubimta…',
     hazir: 'Massoowe. TV foocal tan QR kood ikriya.',

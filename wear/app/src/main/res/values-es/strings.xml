@@ -72,6 +72,7 @@
     <string name="namaz_modu_ac_aciklama">Activar el modo rezo en su teléfono</string>
     <string name="namaz_modu_kapatin">Desactivar el modo rezo</string>
     <string name="namaz_modu_acin">Activar el modo rezo</string>
+    <string name="birlikte_kilalim">Recemos juntos</string>
     <string name="namaz_modu_acik_bitis">Activado, termina %1$s</string>
     <!-- Kıble (ui/KibleEkrani). kible_sensor_yok kare hattı sözleşmesidir ("sensörü bulunmuyor"): Türkçesi değişmez. -->
     <string name="kible_olculuyor">Buscando la dirección…</string>

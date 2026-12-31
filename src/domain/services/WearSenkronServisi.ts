@@ -51,6 +51,7 @@ import { ozelGunSuzgeciniOku } from '../../data/local/LocalOzelGunOkuyucu';
 import { muhafizPlaniDinleyicisiniAyarla, type MuhafizPlaniDurumu } from './muhafizPlaniGozlemcisi';
 import { canliSaatDinleyicisiniAyarla } from './canliSaatGozlemcisi';
 import { saatKoprusu } from '../../../modules/expo-siri-kisayollari/src';
+import { CihazAgiDeposu } from '../../data/local/CihazAgiDeposu';
 import { LocalSaatAyarlariServisi } from '../../data/local/LocalSaatAyarlariServisi';
 import { LocalNafileServisi } from '../../data/local/LocalNafileServisi';
 import { saatUyandiriyorMu, type SaatTeslimBaglami } from '../../core/saat/saatAyarlari';
@@ -68,6 +69,10 @@ interface WearSenkronModulu {
     esliSaatDurumu?(): Promise<unknown>;
     /** Camideyim / Namaz modu durumunu saate yeniden yaz (saat W3; yalnız Wear OS, eski ikilide yok). */
     camiDurumunuTazele?(): Promise<void>;
+    /** Eşleşik televizyonun adı; saatteki "Birlikte kılalım" bununla görünür (yalnız Wear OS). */
+    tvAdiYaz?(ad: string | null): Promise<void>;
+    /** Saatten gelen televizyon isteğinin cevabı. */
+    tvCevabi?(id: string, sonuc: string, metin: string): Promise<void>;
 }
 
 const NAMAZ_VAKIT: Partial<Record<string, VakitAdi>> = {
@@ -317,7 +322,11 @@ export class WearSenkronServisi {
             );
             // Camideyim/Namaz modu durumu AYRI küçük DataItem'dır (native yazar, içerik
             // aynıysa yazmaz) — ana yükün tekilleştirmesinden ÖNCE: durum yük değişmeden de değişir.
-            if (wear) await h.modul.camiDurumunuTazele?.().catch(() => undefined);
+            if (wear) {
+                const tv = (await CihazAgiDeposu.liste().catch(() => [])).find((u) => u.tur === 'tv' && u.durum !== 'reddedildi');
+                await h.modul.tvAdiYaz?.(tv?.aliciAdi ?? null).catch(() => undefined);
+                await h.modul.camiDurumunuTazele?.().catch(() => undefined);
+            }
             // Apple Watch köprüsü arayüz dilini yükün KARDEŞİ olarak gönderir; plan boşken dil
             // değişimi yükü değiştirmez → dil karşılaştırmaya girmezse saat eski dilde kalır.
             const gonderilen = wear ? json : `${aktifDil()}|${json}`;

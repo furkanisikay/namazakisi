@@ -193,6 +193,12 @@ export const cihaz: Sozluk['cihaz'] = {
     vazgecin: 'Жокко чыгаруу',
     tamam: '{ad} кошулду. Сыналгы эми {konum} үчүн намаз убактыларын көрсөтөт.',
     tvVarsayilan: 'Сыналгы',
+    birlikte: {
+      baslat: 'Бирге окуйлу',
+      soru: '{vakit} намазын окудуңузбу?',
+      soruAlt: 'Аны бир басуу менен белгилей аласыз.',
+      namaz: { imsak: 'Багымдат', ogle: 'Бешим', ikindi: 'Аср', aksam: 'Шам', yatsi: 'Куптан' },
+    },
     kumandaylaEkleyin: 'Сыналгыда пульт менен «Кошуу» дегенди басыңыз…',
     gonderiliyor: 'Сыналгыга жөнөтүлүүдө…',
     hazir: 'Даяр. Сыналгынын экранындагы QR кодду скандаңыз.',

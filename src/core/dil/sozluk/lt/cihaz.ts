@@ -194,6 +194,12 @@ export const cihaz: Sozluk['cihaz'] = {
     vazgecin: 'Atšaukti',
     tamam: '{ad} pridėtas. Dabar televizorius rodo vietovės {konum} maldų laikus.',
     tvVarsayilan: 'Televizorius',
+    birlikte: {
+      baslat: 'Melskimės kartu',
+      soru: 'Ar atlikote {vakit} maldą?',
+      soruAlt: 'Galite pažymėti vienu palietimu.',
+      namaz: { imsak: 'Fajr', ogle: 'Dhuhr', ikindi: 'Asr', aksam: 'Maghrib', yatsi: 'Isha' },
+    },
     kumandaylaEkleyin: 'Televizoriuje nuotolinio valdymo pulteliu paspauskite „Pridėti“…',
     gonderiliyor: 'Siunčiama į televizorių…',
     hazir: 'Paruošta. Nuskaitykite televizoriaus ekrane rodomą QR kodą.',
