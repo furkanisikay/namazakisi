@@ -34,6 +34,8 @@ export interface KanalZarfi {
 export const kararliPort = (kimlik: string): number => 40000 + ((parseInt(kimlik.slice(0, 4), 16) || 0) % 20000);
 
 export const kanalAad = (aliciKimlik: string, uye: string, n: number): string => `${KANAL_SURUMU}|${aliciKimlik}|${uye}|${n}`;
+/** Alıcının üye isteğine şifreli cevabı: aynı sayaca bağlıdır, istek zarfı yanıt yerine geri oynatılamaz. */
+export const kanalYanitAad = (aliciKimlik: string, uye: string, n: number): string => `${kanalAad(aliciKimlik, uye, n)}|yanit`;
 export const esleIstekAad = (aliciKimlik: string): string => `esle|${KANAL_SURUMU}|${aliciKimlik}|istek`;
 export const esleYanitAad = (aliciKimlik: string, istek: string): string => `esle|${KANAL_SURUMU}|${aliciKimlik}|yanit|${istek}`;
 

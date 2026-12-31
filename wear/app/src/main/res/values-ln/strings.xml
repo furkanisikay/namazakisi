@@ -72,6 +72,7 @@
     <string name="namaz_modu_ac_aciklama">Bofungola Ndɛngɛ ya losambo na telefone na bino</string>
     <string name="namaz_modu_kapatin">Bokanga Ndɛngɛ ya losambo</string>
     <string name="namaz_modu_acin">Bofungola Ndɛngɛ ya losambo</string>
+    <string name="birlikte_kilalim">Tosambela elongo</string>
     <string name="namaz_modu_acik_bitis">Efungwami, ekosila %1$s</string>
     <!-- Kıble (ui/KibleEkrani). kible_sensor_yok kare hattı sözleşmesidir ("sensörü bulunmuyor"): Türkçesi değişmez. -->
     <string name="kible_olculuyor">Ezali koluka ngambo…</string>

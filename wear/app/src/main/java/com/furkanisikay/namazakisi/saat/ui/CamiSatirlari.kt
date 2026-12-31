@@ -2,7 +2,7 @@ package com.furkanisikay.namazakisi.saat.ui
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -51,7 +51,8 @@ fun CamiSatiri(
         if (alt.isNotEmpty()) {
             Text(yerelRakam(alt), style = MaterialTheme.typography.labelSmall, color = renk(SaatPaleti.METIN2), textAlign = TextAlign.Center, maxLines = 2)
         }
-        Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.padding(top = 4.dp)) {
+        // Dar ekranda ve uzun birimli dillerde sığmayan düğme alt satıra iner, kesilmez.
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally), modifier = Modifier.padding(top = 4.dp)) {
             for ((etiket, aciklama, eylem) in dugmeler) {
                 CompactButton(
                     onClick = eylem,

@@ -193,6 +193,12 @@ export const cihaz: Sozluk['cihaz'] = {
     vazgecin: 'ߊ߬ ߘߐߛߊ߬',
     tamam: '{ad} ߟߊߙߊ. TV ߓߍ߫ {konum} ߛߊߟߌ ߥߊ߯ߕߌ߫ ߟߎ߬ ߦߌ߬ߘߊ߬ ߛߌߛߍ߲߬.',
     tvVarsayilan: 'TV',
+    birlikte: {
+      baslat: 'ߊ߬ߟߎ߫ ߦߋ߫ ߊ߲ ߧߋ߫ ߛߊߟߌ߫ ߢߐ߲߰ ߝߍ߬',
+      soru: 'ߊߟߎ߫ ߓߘߊ߫ {vakit} ߞߍ߫ ߥߊ߫؟',
+      soruAlt: 'ߊߟߎ߫ ߓߍ߫ ߛߋ߫ ߞߊ߬ ߊ߬ ߛߓߍ߫ ߘߌߜߌ ߞߋߟߋ߲߫ ߣߊ߬.',
+      namaz: { imsak: 'ߖߍߡߎߙߍ߲', ogle: 'ߖ߭ߎߤߎߙߌ', ikindi: 'ߟߊ߲ߛߊߙߊ', aksam: 'ߝߌߕߌߙߌ', yatsi: 'ߛߊߝߏ߫' },
+    },
     kumandaylaEkleyin: 'ߊߟߎ߫ ߦߋ߫ “ߊ߬ ߟߊ߫” ߘߌߜߌ TV ߞߊ߲ ߣߌ߫ ߕߋߟߋߞߏߡߊ߲ߘߌ ߦߋ߫…',
     gonderiliyor: 'ߊ߬ ߓߍ߫ ߗߌ TV ߡߊ߬…',
     hazir: 'ߊ߬ ߟߊߓߍ߲ߠߍ߲ ߘߏ߲߬. ߊߟߎ߫ ߦߋ߫ QR ߞߏߘߋ ߡߌ߲߬ ߓߍ߫ TV ߢߍ߫ ߞߊ߲߸ ߏ߬ ߟߊߖߍ.',

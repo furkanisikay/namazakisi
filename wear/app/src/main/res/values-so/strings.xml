@@ -72,6 +72,7 @@
     <string name="namaz_modu_ac_aciklama">Ka shid qaabka Salaadda taleefankaaga</string>
     <string name="namaz_modu_kapatin">Dami qaabka Salaadda</string>
     <string name="namaz_modu_acin">Shid qaabka Salaadda</string>
+    <string name="birlikte_kilalim">Aan wada tukanno</string>
     <string name="namaz_modu_acik_bitis">Shidan, wuxuu dhammaanayaa %1$s</string>
     <!-- Kıble (ui/KibleEkrani). kible_sensor_yok kare hattı sözleşmesidir ("sensörü bulunmuyor"): Türkçesi değişmez. -->
     <string name="kible_olculuyor">Jihada waa la raadinayaa…</string>

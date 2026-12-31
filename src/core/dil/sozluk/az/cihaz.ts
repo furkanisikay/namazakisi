@@ -194,6 +194,12 @@ export const cihaz: Sozluk['cihaz'] = {
     vazgecin: 'Ləğv edin',
     tamam: '{ad} əlavə olundu. TV artıq {konum} vaxtlarını göstərir.',
     tvVarsayilan: 'TV',
+    birlikte: {
+      baslat: 'Birlikdə qılaq',
+      soru: '{vakit} qıldınızmı?',
+      soruAlt: 'Bir toxunuşla qeyd edə bilərsiniz.',
+      namaz: { imsak: 'Sübh namazını', ogle: 'Zöhr namazını', ikindi: 'Əsr namazını', aksam: 'Məğrib namazını', yatsi: 'İşa namazını' },
+    },
     kumandaylaEkleyin: 'TV-də pultla “Əlavə edin” düyməsinə basın…',
     gonderiliyor: 'TV-yə göndərilir…',
     hazir: 'Hazırdır. TV ekranındakı QR kodu oxudun.',

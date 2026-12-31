@@ -401,6 +401,13 @@ hazirlik_uygula() {
       adb shell run-as "$PAKET" mkdir -p shared_prefs
       adb shell run-as "$PAKET" cp /data/local/tmp/tercihler.xml "shared_prefs/${PAKET}_preferences.xml"
       ;;
+    kapanma)
+      # Gercek kapanma: uygulama acikken coker; sonraki acilista soru karti cikar.
+      adb shell monkey -p "$PAKET" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1 || true
+      sleep 45
+      adb shell am crash "$PAKET" || true
+      sleep 5
+      ;;
     bildirim-kartlari) ;; # is hazirlik_bitir'de: uygulama bir kez acildiktan sonra
     *) echo "UYARI: bilinmeyen hazirlik $1" ;;
   esac

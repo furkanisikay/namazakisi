@@ -38,7 +38,7 @@ export const ayarlar: Sozluk['ayarlar'] = {
     'sayfa-televizyon': { baslik: 'TV ߟߊ߫', kelimeler: 'TV, ߕߋߟߋߥߌߖ߭ߐ߲, Android TV, Google TV, ߛߌߙߌ, QR, QR ߞߏߘߋ, ߢߍ߫ ߓߊ߯' },
     'sayfa-yedekleme': { baslik: 'ߟߊߡߊߙߊߟߌ ߣߌ߫ ߓߍ߲ߠߌ', kelimeler: 'ߟߊߡߊߙߊߟߌ, ߓߐߟߌ, ߘߏ߲ߠߌ, ߟߊߛߋߜߌ߲, ߓߍ߲ߠߌ' },
     'sayfa-yardim': { baslik: 'ߘߍߡߍ', kelimeler: 'ߘߍߡߍ, ߟߊߓߍ߲ߠߌ, ߟߊߘߌߟߌߞߊ߲, ߟߊߓߍ߲ߠߌ ߘߊߡߌ߬ߣߊ߬ ߞߏߞߎߙߊ' },
-    'sayfa-tani': { baslik: 'ߜߟߍ߬ߦߊ ߘߐ߫ ߝߐ߫', kelimeler: 'ߟߊߖߍߟߌ, ߜߟߍ߬ߦߊ ߝߐ߫, ߡߙߌ߫, ߝߟߌ߬, ߕߌߢߍߣߌ' },
+    'sayfa-tani': { baslik: 'ߊߟߎ߫ ߦߋ߫ ߛߓߍߟߌ ߞߍ߫ ߊ߲ ߡߊ߬', kelimeler: 'ߡߊ߬ߢߌ߬ߣߌ߲߬ߞߊ ߓߍ߫ ߒ ߓߟߏ߫, ߟߊߖߍߟߌ, ߜߟߍ߬ߦߊ ߝߐ߫, ߡߙߌ߫, ߝߟߌ߬, ߕߌߢߍߣߌ' },
     'sayfa-nelerYeni': { baslik: 'ߡߎ߲߬ ߦߋ߫ ߞߎߘߊ ߦߋ߫', kelimeler: 'ߝߍ߲ ߞߎߘߊ, ߞߎߙߊߟߌ, ߡߎ߲߬ ߦߋ߫ ߞߎߘߊ ߦߋ߫' },
     'sayfa-hakkinda': { baslik: 'ߊ߬ ߞߏ߫', kelimeler: 'ߊ߬ ߞߏ߫, ߦߌߙߌߥߊߟߌ, ߢߐߜߐ߲ ߛߐ߬ߘߐ߲߬' },
     konumModu: { baslik: 'ߦߙߐ߫ ߗߏߜߏ', kelimeler: 'ߊ߬ ߦߍߙߍ߫ ߡߊ߬, ߓߟߏ߫ ߟߊ߫, ߦߙߐ߫ ߗߏߜߏ, GPS' },

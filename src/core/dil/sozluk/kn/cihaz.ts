@@ -194,6 +194,12 @@ export const cihaz: Sozluk['cihaz'] = {
     vazgecin: 'ರದ್ದುಮಾಡಿ',
     tamam: '{ad} ಸೇರಿಸಲಾಗಿದೆ. TV ಈಗ {konum} ನಮಾಝ್ ಸಮಯಗಳನ್ನು ತೋರಿಸುತ್ತಿದೆ.',
     tvVarsayilan: 'TV',
+    birlikte: {
+      baslat: 'ಒಟ್ಟಿಗೆ ನಮಾಝ್ ಮಾಡೋಣ',
+      soru: '{vakit} ನಮಾಝ್ ನಿರ್ವಹಿಸಿದಿರಾ?',
+      soruAlt: 'ಒಂದೇ ಟ್ಯಾಪ್‌ನಲ್ಲಿ ಗುರುತಿಸಬಹುದು.',
+      namaz: { imsak: 'ಫಜ್ರ್', ogle: 'ಝುಹರ್', ikindi: 'ಅಸರ್', aksam: 'ಮಗ್ರಿಬ್', yatsi: 'ಇಶಾ' },
+    },
     kumandaylaEkleyin: 'TV ಯಲ್ಲಿ ರಿಮೋಟ್‌ನಿಂದ “ಸೇರಿಸಿ” ಒತ್ತಿ…',
     gonderiliyor: 'TV ಗೆ ಕಳುಹಿಸಲಾಗುತ್ತಿದೆ…',
     hazir: 'ಸಿದ್ಧವಾಗಿದೆ. TV ಪರದೆಯಲ್ಲಿನ QR ಕೋಡ್ ಸ್ಕ್ಯಾನ್ ಮಾಡಿ.',

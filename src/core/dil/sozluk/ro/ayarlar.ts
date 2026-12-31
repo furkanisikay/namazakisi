@@ -65,7 +65,7 @@ export const ayarlar: Sozluk['ayarlar'] = {
     },
     'sayfa-yedekleme': { baslik: 'Backup și sincronizare', kelimeler: 'backup, copie de rezervă, export, import, sincronizare' },
     'sayfa-yardim': { baslik: 'Ajutor', kelimeler: 'ajutor, configurare, asistent, reporniți configurarea' },
-    'sayfa-tani': { baslik: 'Raportați o problemă', kelimeler: 'diagnosticare, raportați o problemă, feedback, eroare, defect' },
+    'sayfa-tani': { baslik: 'Scrieți-ne', kelimeler: 'Am o dorință, diagnosticare, raportați o problemă, feedback, eroare, defect' },
     'sayfa-nelerYeni': { baslik: 'Ce este nou', kelimeler: 'funcție nouă, actualizare, noutăți, ce este nou' },
     'sayfa-hakkinda': { baslik: 'Despre', kelimeler: 'despre, versiune, contact' },
     konumModu: { baslik: 'Modul locației', kelimeler: 'automat, manual, modul locației, gps' },

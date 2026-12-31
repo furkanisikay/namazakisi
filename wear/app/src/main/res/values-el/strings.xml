@@ -72,6 +72,7 @@
     <string name="namaz_modu_ac_aciklama">Ενεργοποίηση της Λειτουργίας προσευχής στο τηλέφωνο</string>
     <string name="namaz_modu_kapatin">Απενεργοποίηση Λειτουργίας προσευχής</string>
     <string name="namaz_modu_acin">Ενεργοποίηση Λειτουργίας προσευχής</string>
+    <string name="birlikte_kilalim">Ας προσευχηθούμε μαζί</string>
     <string name="namaz_modu_acik_bitis">Ενεργή, λήγει %1$s</string>
     <!-- Kıble (ui/KibleEkrani). kible_sensor_yok kare hattı sözleşmesidir ("sensörü bulunmuyor"): Türkçesi değişmez. -->
     <string name="kible_olculuyor">Εύρεση κατεύθυνσης…</string>

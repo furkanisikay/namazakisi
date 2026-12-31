@@ -73,6 +73,7 @@
     <string name="namaz_modu_ac_aciklama">تفعيل وضع الصلاة على هاتفك</string>
     <string name="namaz_modu_kapatin">إيقاف وضع الصلاة</string>
     <string name="namaz_modu_acin">تفعيل وضع الصلاة</string>
+    <string name="birlikte_kilalim">لنصلِّ معًا</string>
     <string name="namaz_modu_acik_bitis">مفعّل، ينتهي %1$s</string>
     <!-- Kıble (ui/KibleEkrani). kible_sensor_yok kare hattı sözleşmesidir ("sensörü bulunmuyor"): Türkçesi değişmez. -->
     <string name="kible_olculuyor">جارٍ تحديد الاتجاه…</string>

@@ -193,6 +193,12 @@ export const cihaz: Sozluk['cihaz'] = {
     vazgecin: 'Бекор кардан',
     tamam: '{ad} илова шуд. Телевизор акнун вақтҳои {konum}-ро нишон медиҳад.',
     tvVarsayilan: 'Телевизор',
+    birlikte: {
+      baslat: 'Якҷоя мехонем',
+      soru: 'Намози {vakit}ро хондед?',
+      soruAlt: 'Бо як ламс қайд карда метавонед.',
+      namaz: { imsak: 'бомдод', ogle: 'пешин', ikindi: 'аср', aksam: 'шом', yatsi: 'хуфтан' },
+    },
     kumandaylaEkleyin: 'Дар телевизор бо пулти идора «Илова кунед»-ро пахш кунед…',
     gonderiliyor: 'Ба телевизор фиристода мешавад…',
     hazir: 'Тайёр. Рамзи QR-и экрани телевизорро скан кунед.',

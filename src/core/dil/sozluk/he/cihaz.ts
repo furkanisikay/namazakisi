@@ -193,6 +193,12 @@ export const cihaz: Sozluk['cihaz'] = {
     vazgecin: 'ביטול',
     tamam: '{ad} נוספה. הטלוויזיה מציגה עכשיו את זמני התפילה של {konum}.',
     tvVarsayilan: 'טלוויזיה',
+    birlikte: {
+      baslat: 'נתפלל יחד',
+      soru: 'התפללתם את תפילת {vakit}?',
+      soruAlt: 'אפשר לסמן בהקשה אחת.',
+      namaz: { imsak: 'פג\'ר', ogle: 'זוהר', ikindi: 'עצר', aksam: 'מגרב', yatsi: 'עשאא' },
+    },
     kumandaylaEkleyin: 'לחצו בשלט על ”הוספה” בטלוויזיה…',
     gonderiliyor: 'נשלח לטלוויזיה…',
     hazir: 'מוכן. סרקו את קוד ה-QR שעל מסך הטלוויזיה.',

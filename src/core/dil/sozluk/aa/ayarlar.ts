@@ -39,7 +39,7 @@ export const ayarlar: Sozluk['ayarlar'] = {
     'sayfa-televizyon': { baslik: 'TV ossa', kelimeler: 'tv, televizyon, android tv, google tv, xaga, qr, qr kood, kaxxa fooca' },
     'sayfa-yedekleme': { baslik: 'Kooppiya kee ittal hayissa', kelimeler: 'kooppiya, yawqa, culsa, backup, ittal hayissa' },
     'sayfa-yardim': { baslik: 'Cato', kelimeler: 'cato, massossa, qimbiso, qagitak qimbisa' },
-    'sayfa-tani': { baslik: 'Caagid warisa', kelimeler: 'ubla, caagid warisa, yab, hoxa' },
+    'sayfa-tani': { baslik: 'Neh uktuba', kelimeler: 'Faxannaane liyo, ubla, caagid warisa, yab, hoxa' },
     'sayfa-nelerYeni': { baslik: 'Qusba tu', kelimeler: 'qusba taama, qusbisa, qusba tu' },
     'sayfa-hakkinda': { baslik: 'App baxxaqqa', kelimeler: 'baxxaqqa, versiyon, xagissa' },
     konumModu: { baslik: 'Arac caala', kelimeler: 'isih, gabat, arac caala, gps' },

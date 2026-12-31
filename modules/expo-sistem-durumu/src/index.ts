@@ -20,6 +20,7 @@ interface Abonelik {
 interface SistemNativeModulu {
     durumAl?(): Promise<HamSistemDurumu>;
     yenidenBaslat?(): Promise<boolean>;
+    cokmeleriAl?(): Promise<unknown[]>;
     addListener?(olay: string, dinleyici: (veri: HamSistemDurumu) => void): Abonelik;
 }
 
@@ -65,5 +66,18 @@ export async function yenidenBaslat(): Promise<boolean> {
         return (await modul.yenidenBaslat()) === true;
     } catch {
         return false;
+    }
+}
+
+/**
+ * Son okumadan bu yana sistemin yazdığı kapanma kayıtları; okunan kayıt native tarafta silinir.
+ * Android: çıkış nedenleri + Java hata yığını, iOS: MetricKit. Modül yoksa boş dizi.
+ */
+export async function hamCokmeleriAl(): Promise<unknown[]> {
+    try {
+        const d = await modul?.cokmeleriAl?.();
+        return Array.isArray(d) ? d : [];
+    } catch {
+        return [];
     }
 }

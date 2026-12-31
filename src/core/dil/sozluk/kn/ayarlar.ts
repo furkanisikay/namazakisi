@@ -39,7 +39,7 @@ export const ayarlar: Sozluk['ayarlar'] = {
     'sayfa-televizyon': { baslik: 'TV ಸೇರಿಸಿ', kelimeler: 'tv, ಟೆಲಿವಿಷನ್, android tv, google tv, ಜೋಡಿಸಿ, qr, qr ಕೋಡ್, ದೊಡ್ಡ ಪರದೆ' },
     'sayfa-yedekleme': { baslik: 'ಬ್ಯಾಕಪ್ ಮತ್ತು ಸಿಂಕ್', kelimeler: 'ಬ್ಯಾಕಪ್, ರಫ್ತು, ಆಮದು, ಮರುಸ್ಥಾಪನೆ, ಸಿಂಕ್, backup' },
     'sayfa-yardim': { baslik: 'ಸಹಾಯ', kelimeler: 'ಸಹಾಯ, ಸೆಟಪ್, ಮಾರ್ಗದರ್ಶಿ, ಮರುಪ್ರಾರಂಭಿಸಿ, help' },
-    'sayfa-tani': { baslik: 'ಸಮಸ್ಯೆ ವರದಿ ಮಾಡಿ', kelimeler: 'ಡಯಾಗ್ನೋಸ್ಟಿಕ್ಸ್, ಸಮಸ್ಯೆ ವರದಿ, ಪ್ರತಿಕ್ರಿಯೆ, ದೋಷ, bug' },
+    'sayfa-tani': { baslik: 'ನಮಗೆ ಬರೆಯಿರಿ', kelimeler: 'ನನ್ನದೊಂದು ವಿನಂತಿ ಇದೆ, ಡಯಾಗ್ನೋಸ್ಟಿಕ್ಸ್, ಸಮಸ್ಯೆ ವರದಿ, ಪ್ರತಿಕ್ರಿಯೆ, ದೋಷ, bug' },
     'sayfa-nelerYeni': { baslik: 'ಹೊಸತೇನು', kelimeler: 'ಹೊಸ ವೈಶಿಷ್ಟ್ಯ, ಅಪ್‌ಡೇಟ್, ಹೊಸತೇನು, what\'s new' },
     'sayfa-hakkinda': { baslik: 'ಕುರಿತು', kelimeler: 'ಕುರಿತು, ಆವೃತ್ತಿ, ಸಂಪರ್ಕ, about' },
     konumModu: { baslik: 'ಸ್ಥಳ ಮೋಡ್', kelimeler: 'ಸ್ವಯಂಚಾಲಿತ, ಕೈಯಾರೆ, ಸ್ಥಳ ಮೋಡ್, gps' },

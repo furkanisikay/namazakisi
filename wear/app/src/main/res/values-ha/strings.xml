@@ -72,6 +72,7 @@
     <string name="namaz_modu_ac_aciklama">Kunna Yanayin salla a wayarku</string>
     <string name="namaz_modu_kapatin">Kashe Yanayin salla</string>
     <string name="namaz_modu_acin">Kunna Yanayin salla</string>
+    <string name="birlikte_kilalim">Mu yi salla tare</string>
     <string name="namaz_modu_acik_bitis">A kunne, zai ƙare %1$s</string>
     <!-- Kıble (ui/KibleEkrani). kible_sensor_yok kare hattı sözleşmesidir ("sensörü bulunmuyor"): Türkçesi değişmez. -->
     <string name="kible_olculuyor">Ana gano hanya…</string>

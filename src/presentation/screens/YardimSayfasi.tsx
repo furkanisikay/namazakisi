@@ -50,9 +50,9 @@ export const YardimSayfasi: React.FC = () => {
             <View style={{ borderRadius: 24, overflow: 'hidden', backgroundColor: renkler.kartArkaplan }}>
                 <AyarSatiri
                     varyant="navigasyon"
-                    ikon={<FontAwesome5 name="comment-dots" size={20} color={ikon} solid />}
-                    baslik={m.sorunBildirin}
-                    ozet={m.sorunBildirinOzet}
+                    ikon={<FontAwesome5 name="envelope" size={20} color={ikon} solid />}
+                    baslik={s.genel.ekranlar.TaniGeriBildirim}
+                    ozet={m.bizeYazinOzet}
                     onPress={() => navigation.navigate('TaniGeriBildirim')}
                 />
                 <View style={ayrac}>

@@ -52,6 +52,7 @@ import { KildimIzinModali } from '../presentation/components/kildim/KildimIzinMo
 import { useSiriEkranIstegi } from '../presentation/hooks/useSiriEkranIstegi';
 import { useBildirimGezinmesi } from '../presentation/hooks/useBildirimGezinmesi';
 import { useKocOnerisiIstegi } from '../presentation/hooks/useKocOnerisiIstegi';
+import { SorunKarti } from '../presentation/components/Tani/SorunKarti';
 import { KocPenceresi } from '../presentation/components/koc/KocPenceresi';
 import { derinBaglantiYapilandirmasi, type AnaSekmeParamList } from './derinBaglantilar';
 import { anaAyrintiYerlesimiOlustur } from '../presentation/components/common/AnaAyrintiDuzeni';
@@ -176,6 +177,25 @@ const ayarEkraniYerlesimi = ({ children }: { children: React.ReactElement }) => 
   <OkunabilirGenislik>{children}</OkunabilirGenislik>
 );
 
+/**
+ * Her ekranın kendi hata sınırı: çizilemeyen ekran başlığı ve sekmeleri götürmez, "Bize yazın"
+ * bu konu seçili açılır. Bize yazın sayfasının kendisi açılmıyorsa mektup doğrudan e-postada açılır.
+ */
+type EkranYerlesimi = React.ComponentProps<typeof Tab.Navigator>['screenLayout'];
+type YerlesimProps = Parameters<NonNullable<EkranYerlesimi>>[0];
+const ekranSiniri = ({ children, route, navigation }: { children: React.ReactElement; route: { name: string }; navigation: unknown }) => (
+  <ErrorBoundary
+    name={route.name}
+    onBizeYazin={
+      route.name === 'TaniGeriBildirim'
+        ? undefined
+        : () => (navigation as YerlesimProps['navigation']).navigate('Ayarlar', { screen: 'TaniGeriBildirim', params: { konu: 'takildi' }, initial: false })
+    }
+  >
+    {children}
+  </ErrorBoundary>
+);
+
 const ayarlarYerlesimi = anaAyrintiYerlesimiOlustur(
   {
     anaRota: 'AyarlarAna',
@@ -249,7 +269,7 @@ const AyarlarStack: React.FC = () => {
       }}
       // Katlanabilir/tablet (issue #283): orta pencerede okunabilir sütun, geniş
       // pencerede ana-ayrıntı; telefonda etkisizdir.
-      screenLayout={ayarlarYerlesimi}
+      screenLayout={(p) => ekranSiniri({ ...p, children: ayarlarYerlesimi(p) })}
     >
       {(Object.entries(AYARLAR_EKRAN_TANIMLARI) as Array<
         [AyarlarEkranAdi, (typeof AYARLAR_EKRAN_TANIMLARI)[AyarlarEkranAdi]]
@@ -290,7 +310,7 @@ const KazaStack: React.FC = () => {
         // Yeşil başlığın üstünde saat hep beyaz; başlıksız ekranda temaya uyar.
         ...iosDurumCubugu(koyuMu || !anaAyrinti),
       }}
-      screenLayout={kazaYerlesimi}
+      screenLayout={(p) => ekranSiniri({ ...p, children: kazaYerlesimi(p) })}
     >
       <KazaStackNav.Screen
         name="KazaDefteriAna"
@@ -381,6 +401,7 @@ const MainTabs: React.FC = () => {
       initialRouteName="AnaSayfa"
       detachInactiveScreens={false}
       tabBar={kenarCubugu}
+      screenLayout={ekranSiniri}
       screenOptions={{
         tabBarPosition: gezinme === 'alt' ? 'bottom' : 'left',
         // Yan gezinmede alt çubuk yok → alttaki sistem çubuğu (Android tablet görev çubuğu,
@@ -592,6 +613,10 @@ export const AppNavigator: React.FC = () => {
           onTakvim={() => navRef.navigate('MainTabs', { screen: 'Ayarlar', params: { screen: 'TakvimCakismaAyarlari', initial: false } })}
         />
       ) : null}
+      <SorunKarti
+        etkin={!ilkKurulum && !kocOnerisi.oneri}
+        onGoster={(konu) => navRef.navigate('MainTabs', { screen: 'Ayarlar', params: { screen: 'TaniGeriBildirim', params: { konu }, initial: false } })}
+      />
     </NavigationContainer>
   );
 };

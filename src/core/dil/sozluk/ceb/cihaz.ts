@@ -193,6 +193,12 @@ export const cihaz: Sozluk['cihaz'] = {
     vazgecin: 'Kanselaha',
     tamam: 'Gidugang ang {ad}. Gipakita na sa TV ang mga oras sa Salah alang sa {konum}.',
     tvVarsayilan: 'TV',
+    birlikte: {
+      baslat: 'Mag-ampo ta nga dungan',
+      soru: 'Nakaampo na ba kamo sa {vakit}?',
+      soruAlt: 'Mamarkahan ninyo kini sa usa ka tap.',
+      namaz: { imsak: 'Fajr', ogle: 'Dhuhr', ikindi: 'Asr', aksam: 'Maghrib', yatsi: 'Isha' },
+    },
     kumandaylaEkleyin: 'Pindota ang “Idugang” sa TV gamit ang remote…',
     gonderiliyor: 'Gipadala sa TV…',
     hazir: 'Andam na. I-scan ang QR code sa screen sa TV.',

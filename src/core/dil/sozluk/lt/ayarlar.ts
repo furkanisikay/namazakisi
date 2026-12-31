@@ -39,7 +39,7 @@ export const ayarlar: Sozluk['ayarlar'] = {
     'sayfa-televizyon': { baslik: 'Pridėti televizorių', kelimeler: 'tv, televizorius, android tv, google tv, susieti, qr, qr kodas, didelis ekranas' },
     'sayfa-yedekleme': { baslik: 'Atsarginė kopija', kelimeler: 'atsarginė kopija, eksportuoti, importuoti, kopijavimas, sinchronizavimas' },
     'sayfa-yardim': { baslik: 'Pagalba', kelimeler: 'pagalba, sąranka, vedlys, paleisti iš naujo' },
-    'sayfa-tani': { baslik: 'Pranešti apie problemą', kelimeler: 'diagnostika, pranešti apie problemą, atsiliepimai, klaida' },
+    'sayfa-tani': { baslik: 'Parašykite mums', kelimeler: 'Turiu pageidavimą, diagnostika, pranešti apie problemą, atsiliepimai, klaida' },
     'sayfa-nelerYeni': { baslik: 'Kas naujo', kelimeler: 'nauja funkcija, naujinys, kas naujo' },
     'sayfa-hakkinda': { baslik: 'Apie programą', kelimeler: 'apie, versija, leidimas, kontaktai' },
     konumModu: { baslik: 'Vietovės režimas', kelimeler: 'automatiškai, rankiniu būdu, vietovės režimas, gps' },

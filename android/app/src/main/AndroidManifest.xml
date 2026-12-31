@@ -372,6 +372,7 @@
         <data android:scheme="wear" android:host="*" android:pathPrefix="/namazakisi/namazmodu"/>
         <data android:scheme="wear" android:host="*" android:pathPrefix="/namazakisi/cami/cevap"/>
         <data android:scheme="wear" android:host="*" android:pathPrefix="/namazakisi/uyandirma/kapandi"/>
+        <data android:scheme="wear" android:host="*" android:pathPrefix="/namazakisi/tv/birlikte"/>
         <data android:scheme="wear" android:host="*" android:pathPrefix="/namazakisi/uyandirma/saatsarjda"/>
       </intent-filter>
     </service>
@@ -401,6 +402,8 @@
         android:theme="@android:style/Theme.Material.NoActionBar"/>
     <!-- Ortak "Kıldım" kuyruğunun headless JS görevi (saat, widget, kutu, kısayol) -->
     <service android:name=".kildim.KildimGorevServisi" android:exported="false"/>
+    <!-- Saatten televizyonda "Birlikte kılalım" -->
+    <service android:name=".wear.TvIstekServisi" android:exported="false"/>
     <!-- Wear OS (issue #280): muhafız bildirimlerine köprü etiketi basar; saat kendi
          planını kurunca yalnız bu etiketi dışlar (çift bildirim olmasın). expo-notifications
          olayları EN YÜKSEK öncelikli alıcıya gönderir (kendi alıcısı -1). -->

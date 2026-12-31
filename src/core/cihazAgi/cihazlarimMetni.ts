@@ -56,6 +56,16 @@ export function esitlemeVaadi(platform: string): string {
     return platform === 'android' ? m.vaatAndroid : m.vaatIos;
 }
 
+/** Televizyona verilen iş olmadıysa nedeni; `tamam` için çağıran kendi sözünü söyler. */
+export function tvKomutMetni(s: { sonuc: string; tv?: { aliciAdi: string } }): string {
+    const m = metin();
+    const tv = s.tv?.aliciAdi ?? m.cihaz.tv.tvVarsayilan;
+    if (s.sonuc === 'eskiTv') return `${tv}: ${m.cihaz.ekle.guncelleyin}`;
+    // Güneş doğduktan öğleye kadar birlikte kılınacak vakit yoktur.
+    if (s.sonuc === 'yapilamadi') return `${tv}: ${m.cami.ozet.vakitGirince}`;
+    return m.cihaz.ekle.ulasilamadi;
+}
+
 /** Bağ haritası kart rozeti: "bağlı · 2 dk önce", "ulaşılamıyor", "yeniden ekleyin". */
 export function haritaRozeti(durum: UyelikDurumu, sonEsitlemeMs: number, simdiMs: number): string {
     const m = metin().cihaz.uyelik;
