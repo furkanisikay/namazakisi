@@ -1,0 +1,50 @@
+# tohum: ozellik
+# hazirlik: kolay-yollar
+# Sabah alarmi satiri, Saat ve widget'taki hizli ayar + ekran koruyucu satirlari, sistemin "ekle" penceresi.
+# Bildirim, ekran koruyucu ve yeni telefona tasima: scripts/android-kolay-yollar.sh.
+appId: com.furkanisikay.namazakisi
+---
+- runFlow: _ayarlar.yaml
+- runFlow:
+    file: _liste-kaydir.yaml
+    env:
+      HEDEF: "(Hatırlatmalar|Reminders)\\..*"
+- tapOn:
+    text: "(Hatırlatmalar|Reminders)\\..*"
+- scrollUntilVisible:
+    element:
+      id: "satir-sabah-alarmi"
+    direction: DOWN
+    centerElement: true
+    timeout: 300000
+    waitToSettleTimeoutMs: 1500
+- takeScreenshot: ozk/110-sabah-alarmi-satiri
+- back
+- runFlow:
+    file: _liste-kaydir.yaml
+    env:
+      HEDEF: "(Saat ve widget|Watch and widgets)\\..*"
+- tapOn:
+    text: "(Saat ve widget|Watch and widgets)\\..*"
+- scrollUntilVisible:
+    element:
+      text: "(Ekran koruyucu|Screen saver)\\..*"
+    direction: DOWN
+    centerElement: true
+    timeout: 300000
+    waitToSettleTimeoutMs: 1500
+- takeScreenshot: ozk/111-saat-ve-widget
+- tapOn:
+    id: "hizli-ayar-dugme"
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: ozk/112-hizli-ayar-penceresi
+- tapOn: "(Kart ekle|Karo ekle|Kutu ekle|Kutuyu ekle|Add tile|Ekle|Add)"
+- waitForAnimationToEnd:
+    timeout: 1500
+- takeScreenshot: ozk/113-hizli-ayar-eklendi
+- tapOn:
+    text: "(Ekran koruyucu|Screen saver)\\..*"
+- waitForAnimationToEnd:
+    timeout: 4000
+- takeScreenshot: ozk/114-ekran-koruyucu-secimi

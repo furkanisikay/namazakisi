@@ -56,6 +56,9 @@ export const saat: Sozluk['saat'] = {
     namazModuAyarlari: 'Open Prayer mode settings',
   },
   sayfa: {
+    ekranKoruyucu: 'Screen saver',
+    ekranKoruyucuOzet: 'Shows the prayer times while charging',
+    hizliAyarlar: 'Add to Quick Settings',
     akilliSaat: 'Smartwatch',
     appleWatchOzet: 'Where the wake-up rings',
     saatOzet: 'Where the wake-up rings and reads aloud',

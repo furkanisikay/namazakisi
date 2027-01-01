@@ -56,6 +56,9 @@ export const saat: Sozluk['saat'] = {
     namazModuAyarlari: 'Otvorite postavke Režima namaza',
   },
   sayfa: {
+    ekranKoruyucu: 'Čuvar ekrana',
+    ekranKoruyucuOzet: 'Prikazuje namaska vremena tokom punjenja',
+    hizliAyarlar: 'Dodajte u brze postavke',
     akilliSaat: 'Pametni sat',
     appleWatchOzet: 'Gdje zvoni buđenje',
     saatOzet: 'Gdje zvoni buđenje i gdje se čita naglas',

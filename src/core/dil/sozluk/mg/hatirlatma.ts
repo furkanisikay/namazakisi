@@ -52,6 +52,12 @@ export const hatirlatma: Sozluk['hatirlatma'] = {
     hatirlatmaYok: 'Tsy misy fampahatsiahivana',
     dk: '{dk} min',
   },
+  sabahAlarmi: {
+    baslik: 'Fanairana Fajr',
+    ozet: "Mampandre anao ny hariva raha aorian'ny fiposahan'ny masoandro ny fanairanao",
+    uyari: "Aorian'ny fiposahan'ny masoandro no haneno ny fanairana",
+    kur: 'Hametraka fanairana',
+  },
   ozet: {
     kapali: 'Maty',
     acik: 'Mandeha',

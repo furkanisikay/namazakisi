@@ -47,6 +47,12 @@ export const hatirlatma: Sozluk['hatirlatma'] = {
     hatirlatmaYok: 'ߤߊߞߌߟߌߖߌߜߌ߲ ߛߌ߫ ߕߍ߫',
     dk: 'ߡߌ߬ߛ {dk}',
   },
+  sabahAlarmi: {
+    baslik: 'ߖߍߡߎߙߍ߲ ߠߊߥߎߟߌ',
+    ozet: 'ߣߴߊߟߎ߫ ߟߊ߫ ߟߊߥߎߟߌ ߦߋ߫ ߕߟߋ߬ߓߐ ߞߐ߫، ߊ߬ ߓߴߊ߬ ߝߐ߫ ߊߟߎ߫ ߦߋ߫ ߥߎ߬ߙߊ ߝߍ߬',
+    uyari: 'ߟߊߥߎߟߌ ߓߍ߫ ߡߊ߲߬ߞߊ߲ ߓߐ߫ ߕߟߋ߬ߓߐ ߞߐ߫',
+    kur: 'ߟߊߥߎߟߌ ߟߊߓߍ߲߬',
+  },
   ozet: {
     kapali: 'ߊ߬ ߘߊߕߎߜߎ߲ߠߍ߲',
     acik: 'ߊ߬ ߘߊߦߍߟߍߣߍ߲',

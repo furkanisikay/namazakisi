@@ -56,6 +56,9 @@ export const saat: Sozluk['saat'] = {
     namazModuAyarlari: '예배 모드 설정 열기',
   },
   sayfa: {
+    ekranKoruyucu: '화면 보호기',
+    ekranKoruyucuOzet: '충전 중에 예배 시간을 보여 줍니다',
+    hizliAyarlar: '빠른 설정에 추가',
     akilliSaat: '스마트워치',
     appleWatchOzet: '깨우기가 울리는 곳',
     saatOzet: '깨우기가 울리고 소리 내어 읽는 곳',

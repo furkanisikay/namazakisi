@@ -56,6 +56,9 @@ export const saat: Sozluk['saat'] = {
     namazModuAyarlari: 'Sokafy ny fikirana Fomba soalat',
   },
   sayfa: {
+    ekranKoruyucu: 'Screen saver',
+    ekranKoruyucuOzet: 'Mampiseho ny oram-bavaka rehefa mameno bateria',
+    hizliAyarlar: "Ampio amin'ny Quick Settings",
     akilliSaat: 'Famantaranandro marani-tsaina',
     appleWatchOzet: "Izay hanenoan'ny fanairana",
     saatOzet: "Izay hanenoan'ny fanairana sy hamakiana mafy",

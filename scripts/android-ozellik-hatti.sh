@@ -386,7 +386,7 @@ hazirlik_uygula() {
       # Koc tohumlari (`koc*`) kendi oneri gunune gore yazilir (`kocGunu`); uygulama plani o sabah kurar.
       saat_kur "$(TZ=Europe/Istanbul node -e 'const g=require("./scripts/ozellik-tohum-verisi").kocGunu(process.argv[1]),i=(n)=>String(n).padStart(2,"0");console.log(i(g.getMonth()+1)+i(g.getDate())+"0830"+g.getFullYear())' "$varyant")"
       ;;
-    sahur-ani|sehir-ani|yedek-dosyasi) ;;
+    sahur-ani|sehir-ani|yedek-dosyasi|kolay-yollar) ;;
     rekat-ani)
       adb emu sensor set proximity 1 || true
       saat_kur "$(aksam_ani 0 3)"
@@ -591,6 +591,12 @@ hazirlik_bitir() {
         maestro test -e ADIM="$adim" scripts/maestro/yedek-dosyasi.yaml || echo "UYARI: yedek dosyasi acilmadi ($adim)"
       done
       adb shell rm -f "/sdcard/Download/$yedek" || true
+      ;;
+    kolay-yollar)
+      if [ "$2" != koyu ]; then
+        bash scripts/android-kolay-yollar.sh "$PAKET" "$CIKIS/${PROFIL}-$2" "$APK" || echo "UYARI: kolay yollar beklendigi gibi degil"
+      fi
+      saati_geri_al
       ;;
     rekat-ani)
       # Uygulamanin kendi ekrani onde, sayma "cebe" bekliyor. 1) Iki rekatta cepten cikar: yarim, sorulur.

@@ -56,6 +56,9 @@ export const saat: Sozluk['saat'] = {
     namazModuAyarlari: 'Namaz tertibi sazlamalaryny açyň',
   },
   sayfa: {
+    ekranKoruyucu: 'Ekran goragçysy',
+    ekranKoruyucuOzet: 'Zarýad wagty namaz wagtlaryny görkezýär',
+    hizliAyarlar: 'Çalt sazlamalara goşuň',
     akilliSaat: 'Akylly sagat',
     appleWatchOzet: 'Oýarmanyň jyňňyrdaýan ýeri',
     saatOzet: 'Oýarmanyň jyňňyrdaýan we sesli okaýan ýeri',

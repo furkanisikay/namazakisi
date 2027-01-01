@@ -50,6 +50,12 @@ export const hatirlatma: Sozluk['hatirlatma'] = {
     hatirlatmaYok: 'Xatırlatma yoxdur',
     dk: '{dk} dəq',
   },
+  sabahAlarmi: {
+    baslik: 'Sübh siqnalı',
+    ozet: 'Siqnalınız gün doğandan sonradırsa, axşamdan xəbər verir',
+    uyari: 'Siqnalın gün doğandan sonra çalır',
+    kur: 'Siqnal qur',
+  },
   ozet: {
     kapali: 'Bağlı',
     acik: 'Açıq',

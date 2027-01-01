@@ -56,6 +56,9 @@ export const saat: Sozluk['saat'] = {
     namazModuAyarlari: 'Танзимоти «Реҷаи намоз»-ро кушоед',
   },
   sayfa: {
+    ekranKoruyucu: 'Муҳофизи экран',
+    ekranKoruyucuOzet: 'Ҳангоми барқгирӣ вақтҳои намозро нишон медиҳад',
+    hizliAyarlar: 'Ба танзимоти зуд илова кунед',
     akilliSaat: 'Соати ҳушманд',
     appleWatchOzet: 'Бедоркунӣ дар куҷо садо медиҳад',
     saatOzet: 'Бедоркунӣ ва хониши овозӣ дар куҷо',

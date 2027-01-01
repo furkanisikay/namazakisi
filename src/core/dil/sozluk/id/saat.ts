@@ -56,6 +56,9 @@ export const saat: Sozluk['saat'] = {
     namazModuAyarlari: 'Buka pengaturan Mode salat',
   },
   sayfa: {
+    ekranKoruyucu: 'Screensaver',
+    ekranKoruyucuOzet: 'Menampilkan waktu salat saat mengisi daya',
+    hizliAyarlar: 'Tambahkan ke Setelan cepat',
     akilliSaat: 'Jam tangan pintar',
     appleWatchOzet: 'Di mana pembangun berbunyi',
     saatOzet: 'Di mana pembangun berbunyi dan pembacaan suara',

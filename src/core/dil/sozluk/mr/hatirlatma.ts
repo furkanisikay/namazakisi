@@ -46,6 +46,12 @@ export const hatirlatma: Sozluk['hatirlatma'] = {
     hatirlatmaYok: 'आठवणी नाहीत',
     dk: '{dk} मि',
   },
+  sabahAlarmi: {
+    baslik: 'फज्रचा अलार्म',
+    ozet: 'तुमचा अलार्म सूर्योदयानंतर असेल तर आदल्या संध्याकाळी सांगतो',
+    uyari: 'अलार्म सूर्योदयानंतर वाजेल',
+    kur: 'अलार्म सेट करा',
+  },
   ozet: {
     kapali: 'बंद',
     acik: 'सुरू',

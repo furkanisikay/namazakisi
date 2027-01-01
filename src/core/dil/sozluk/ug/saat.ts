@@ -56,6 +56,9 @@ export const saat: Sozluk['saat'] = {
     namazModuAyarlari: 'ناماز ھالىتى تەڭشەكلىرىنى ئېچىڭ',
   },
   sayfa: {
+    ekranKoruyucu: 'ئېكران قوغدىغۇچ',
+    ekranKoruyucuOzet: 'توك قاچىلاۋاتقاندا ناماز ۋاقىتلىرىنى كۆرسىتىدۇ',
+    hizliAyarlar: 'تېز تەڭشەكلەرگە قوشۇڭ',
     akilliSaat: 'ئەقىللىق سائەت',
     appleWatchOzet: 'ئويغىتىشنىڭ جىرىڭلايدىغان يېرى',
     saatOzet: 'ئويغىتىشنىڭ جىرىڭلايدىغان ۋە ئاۋازلىق ئوقۇلىدىغان يېرى',

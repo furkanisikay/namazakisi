@@ -4,8 +4,10 @@ import android.app.StatusBarManager
 import android.appwidget.AppWidgetManager
 import android.content.ComponentName
 import android.content.Context
+import android.content.Intent
 import android.graphics.drawable.Icon
 import android.os.Build
+import android.provider.Settings
 import android.util.Log
 import com.facebook.react.bridge.Promise
 import com.facebook.react.bridge.ReactApplicationContext
@@ -16,6 +18,7 @@ import com.furkanisikay.namazakisi.duvar.DuvarKagidiUygulayici
 import com.furkanisikay.namazakisi.kildim.KildimKutusuServisi
 import com.furkanisikay.namazakisi.widget.GununAyetiDeposu
 import com.furkanisikay.namazakisi.widget.GununAyetiGuncelleyici
+import com.furkanisikay.namazakisi.widget.SabahAlarmiUyarisi
 import com.furkanisikay.namazakisi.widget.WidgetGuncelleyici
 import com.furkanisikay.namazakisi.widget.WidgetVeriDeposu
 
@@ -41,6 +44,7 @@ class WidgetVeriModulu(reactContext: ReactApplicationContext) :
     @ReactMethod
     fun vakitlerKaydet(dataJson: String) {
         yazVeTazele(WidgetVeriDeposu.KEY_DATA, dataJson)
+        SabahAlarmiUyarisi.tazele(reactApplicationContext, alarmDegisti = false)
     }
 
     /** tarih → kılınan widget kodları. */
@@ -176,6 +180,18 @@ class WidgetVeriModulu(reactContext: ReactApplicationContext) :
             Log.w(TAG, "Hizli ayar penceresi acilamadi", e)
             promise.resolve(false)
         }
+    }
+
+    /** Sistemin ekran koruyucu seçimini açar (kullanıcı listeden uygulamayı seçer); yoksa ekran ayarlarını. */
+    @ReactMethod
+    fun ekranKoruyucuAyariniAc(promise: Promise) {
+        for (ekran in listOf(Settings.ACTION_DREAM_SETTINGS, Settings.ACTION_DISPLAY_SETTINGS)) try {
+            reactApplicationContext.startActivity(Intent(ekran).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+            return promise.resolve(true)
+        } catch (e: Throwable) {
+            Log.w(TAG, "Ekran koruyucu ayari acilamadi: $ekran", e)
+        }
+        promise.resolve(false)
     }
 
     private fun sabitle(widget: Class<*>, promise: Promise) {

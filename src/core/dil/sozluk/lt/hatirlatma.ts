@@ -51,6 +51,12 @@ export const hatirlatma: Sozluk['hatirlatma'] = {
     hatirlatmaYok: 'Priminimų nėra',
     dk: '{dk} min.',
   },
+  sabahAlarmi: {
+    baslik: 'Fajr žadintuvas',
+    ozet: 'Praneša iš vakaro, jei žadintuvas skambės po saulėtekio',
+    uyari: 'Žadintuvas skambės po saulėtekio',
+    kur: 'Nustatyti žadintuvą',
+  },
   ozet: {
     kapali: 'Išjungta',
     acik: 'Įjungta',

@@ -51,6 +51,12 @@ export const hatirlatma: Sozluk['hatirlatma'] = {
     hatirlatmaYok: 'Nessun promemoria',
     dk: '{dk} min',
   },
+  sabahAlarmi: {
+    baslik: 'Sveglia del Fajr',
+    ozet: 'Avvisa già la sera se la sveglia suona dopo il sorgere del sole',
+    uyari: 'La sveglia suona dopo il sorgere del sole',
+    kur: 'Imposta sveglia',
+  },
   ozet: {
     kapali: 'Disattivato',
     acik: 'Attivo',

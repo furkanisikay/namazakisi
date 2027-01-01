@@ -27,7 +27,7 @@ import { BolumBasligi } from '../components/ortak/BolumBasligi';
 import { VakitSayaciBolumu } from '../components/hatirlatmalar/VakitSayaciBolumu';
 import { AnaEkranaEkleKarti } from '../components/widget/AnaEkranaEkleKarti';
 import { EylemSatiri } from '../components/widget/EylemSatiri';
-import { hizliAyarDurumu, hizliAyaraEkle, type HizliAyarDurumu } from '../../domain/services/namazKutusu';
+import { ekranKoruyucuAyariniAc, hizliAyarDurumu, hizliAyaraEkle, type HizliAyarDurumu } from '../../domain/services/namazKutusu';
 import { saatteMagazayiAc, saatteUygulamaEksikMi } from '../../domain/services/saatteYukleme';
 import { BileklikRehberKarti } from '../components/bildirim/BileklikRehberKarti';
 import { saatUygulamasiDestekli } from '../../../modules/expo-siri-kisayollari/src';
@@ -131,6 +131,18 @@ const SaatVeWidgetIcerik: React.FC = () => {
                         .then((eklendi) => eklendi && setHizliAyar('ekli'))
                         .catch(() => undefined);
                 }}
+            />
+        );
+    }
+    if (Platform.OS === 'android') {
+        satirlar.push(
+            <AyarSatiri
+                key="ekran-koruyucu"
+                varyant="navigasyon"
+                ikon={<FontAwesome5 name="tablet-alt" size={20} color={ikon} solid />}
+                baslik={m.ekranKoruyucu}
+                ozet={m.ekranKoruyucuOzet}
+                onPress={() => void ekranKoruyucuAyariniAc()}
             />
         );
     }

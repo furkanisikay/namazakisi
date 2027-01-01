@@ -50,6 +50,12 @@ export const hatirlatma: Sozluk['hatirlatma'] = {
     hatirlatmaYok: 'یادونه نشته',
     dk: '{dk} دقیقې',
   },
+  sabahAlarmi: {
+    baslik: 'د سهار الارم',
+    ozet: 'که ستاسو الارم له لمر ختو وروسته وي، له ماښامه خبر درکوي',
+    uyari: 'الارم له لمر ختو وروسته زنګ وهي',
+    kur: 'الارم کېږده',
+  },
   ozet: {
     kapali: 'بند',
     acik: 'فعال',

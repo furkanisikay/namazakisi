@@ -56,6 +56,9 @@ export const saat: Sozluk['saat'] = {
     namazModuAyarlari: 'Otwórz ustawienia Trybu modlitwy',
   },
   sayfa: {
+    ekranKoruyucu: 'Wygaszacz ekranu',
+    ekranKoruyucuOzet: 'Pokazuje godziny modlitw podczas ładowania',
+    hizliAyarlar: 'Dodaj do Szybkich ustawień',
     akilliSaat: 'Smartwatch',
     appleWatchOzet: 'Gdzie dzwoni pobudka',
     saatOzet: 'Gdzie dzwoni pobudka i odczyt na głos',

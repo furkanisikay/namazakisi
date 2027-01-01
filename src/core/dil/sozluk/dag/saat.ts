@@ -57,6 +57,9 @@ export const saat: Sozluk['saat'] = {
     namazModuAyarlari: 'Yoomi ya Jiŋli soli malizali',
   },
   sayfa: {
+    ekranKoruyucu: 'Screen saver',
+    ekranKoruyucuOzet: "Wuhiri jiŋli saha saha shɛli di ni cha'jiri",
+    hizliAyarlar: 'Pahimi ya Quick Settings ni',
     akilliSaat: 'Wɔɔchi',
     appleWatchOzet: 'Luɣ’ shɛli yiɣisibu kumdi',
     saatOzet: 'Luɣ’ shɛli yiɣisibu kumdi ka karindi ni kukoli',

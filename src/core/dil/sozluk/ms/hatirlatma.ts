@@ -46,6 +46,12 @@ export const hatirlatma: Sozluk['hatirlatma'] = {
     hatirlatmaYok: 'Tiada peringatan',
     dk: '{dk} min',
   },
+  sabahAlarmi: {
+    baslik: 'Penggera Subuh',
+    ozet: 'Memberitahu sejak malam jika penggera anda selepas matahari terbit',
+    uyari: 'Penggera berbunyi selepas matahari terbit',
+    kur: 'Tetapkan penggera',
+  },
   ozet: {
     kapali: 'Mati',
     acik: 'Hidup',

@@ -46,6 +46,12 @@ export const hatirlatma: Sozluk['hatirlatma'] = {
     hatirlatmaYok: 'Xusuusin ma jirto',
     dk: '{dk} daq',
   },
+  sabahAlarmi: {
+    baslik: 'Alaarmiga Subax',
+    ozet: 'Haddii alaarmigaagu ka dambeeyo qorrax soo baxa, fiidkii ayay kuu sheegaysaa',
+    uyari: 'Alaarmigu wuxuu dhawaaqayaa qorrax soo baxa kadib',
+    kur: 'Deji alaarm',
+  },
   ozet: {
     kapali: 'Dansan',
     acik: 'Shidan',

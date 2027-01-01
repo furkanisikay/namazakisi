@@ -46,6 +46,12 @@ export const hatirlatma: Sozluk['hatirlatma'] = {
     hatirlatmaYok: '不提醒',
     dk: '{dk}分钟',
   },
+  sabahAlarmi: {
+    baslik: '晨礼闹钟',
+    ozet: '如果您的闹钟在日出之后，会在前一晚告诉您',
+    uyari: '闹钟在日出之后才响',
+    kur: '设置闹钟',
+  },
   ozet: {
     kapali: '关闭',
     acik: '开启',

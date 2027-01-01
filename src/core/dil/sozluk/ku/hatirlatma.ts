@@ -46,6 +46,12 @@ export const hatirlatma: Sozluk['hatirlatma'] = {
     hatirlatmaYok: 'Bîranîn tune',
     dk: '{dk} deq',
   },
+  sabahAlarmi: {
+    baslik: 'Alarma Sibê',
+    ozet: 'Heke alarma we piştî rojhilatê be, ji êvarê ve dibêje',
+    uyari: 'Alarm piştî rojhilatê lê dide',
+    kur: 'Alarm saz bike',
+  },
   ozet: {
     kapali: 'Girtî',
     acik: 'Vekirî',

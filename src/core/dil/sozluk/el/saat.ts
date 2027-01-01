@@ -57,6 +57,9 @@ export const saat: Sozluk['saat'] = {
     namazModuAyarlari: 'Άνοιγμα ρυθμίσεων Λειτουργίας προσευχής',
   },
   sayfa: {
+    ekranKoruyucu: 'Προφύλαξη οθόνης',
+    ekranKoruyucuOzet: 'Δείχνει τις ώρες προσευχής κατά τη φόρτιση',
+    hizliAyarlar: 'Προσθήκη στις Γρήγορες ρυθμίσεις',
     akilliSaat: 'Έξυπνο ρολόι',
     appleWatchOzet: 'Πού χτυπά η αφύπνιση',
     saatOzet: 'Πού χτυπά η αφύπνιση και πού γίνεται η εκφώνηση',

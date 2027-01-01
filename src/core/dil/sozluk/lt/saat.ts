@@ -56,6 +56,9 @@ export const saat: Sozluk['saat'] = {
     namazModuAyarlari: 'Atidaryti Maldos režimo nustatymus',
   },
   sayfa: {
+    ekranKoruyucu: 'Ekrano užsklanda',
+    ekranKoruyucuOzet: 'Įkraunant rodo maldų laikus',
+    hizliAyarlar: 'Pridėkite prie sparčiųjų nustatymų',
     akilliSaat: 'Išmanusis laikrodis',
     appleWatchOzet: 'Kur skambės žadinimas',
     saatOzet: 'Kur skambės žadinimas ir skaitymas garsiai',

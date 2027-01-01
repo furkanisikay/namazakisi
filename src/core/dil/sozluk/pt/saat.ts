@@ -56,6 +56,9 @@ export const saat: Sozluk['saat'] = {
     namazModuAyarlari: 'Abrir as definições do Modo oração',
   },
   sayfa: {
+    ekranKoruyucu: 'Proteção de ecrã',
+    ekranKoruyucuOzet: 'Mostra os horários de oração durante o carregamento',
+    hizliAyarlar: 'Adicionar às Definições rápidas',
     akilliSaat: 'Relógio inteligente',
     appleWatchOzet: 'Onde toca o despertar',
     saatOzet: 'Onde tocam o despertar e a leitura em voz alta',

@@ -1,4 +1,4 @@
-/** Ana ekran kutularını ve hızlı ayarlardaki "Kıldım"ı uygulamadan ekleme, yalnız Android. */
+/** Ana ekran kutuları, hızlı ayarlardaki "Kıldım" ve ekran koruyucuyu uygulamadan ekleme, yalnız Android. */
 import { NativeModules, Platform } from 'react-native';
 import { Logger } from '../../core/utils/Logger';
 
@@ -10,6 +10,7 @@ interface KutuKoprusu {
   kutuOnizlemesi?(ad: KutuAdi): Promise<string | null>;
   hizliAyarDurumu?(): Promise<HizliAyarDurumu>;
   hizliAyaraEkle?(): Promise<boolean>;
+  ekranKoruyucuAyariniAc?(): Promise<boolean>;
 }
 /** "Ana ekranınıza ekleyin" kartındaki kutular (native `WidgetVeriModulu.kartKutulari`). */
 export type KutuAdi = 'genis' | 'kucuk' | 'ayet';
@@ -49,3 +50,6 @@ export const hizliAyarDurumu = async (): Promise<HizliAyarDurumu> => (await kopr
 
 /** Telefonun "hızlı ayarlara eklensin mi" penceresi; eklendiyse `true`. */
 export const hizliAyaraEkle = async (): Promise<boolean> => (await kopru()?.hizliAyaraEkle?.()) === true;
+
+/** Sistemin ekran koruyucu listesini açar; o sayfa yoksa ekran ayarlarını. */
+export const ekranKoruyucuAyariniAc = async (): Promise<boolean> => (await kopru()?.ekranKoruyucuAyariniAc?.()) === true;

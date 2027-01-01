@@ -52,6 +52,12 @@ export const hatirlatma: Sozluk['hatirlatma'] = {
     hatirlatmaYok: 'Нема потсетници',
     dk: '{dk} мин',
   },
+  sabahAlarmi: {
+    baslik: 'Аларм за сабах',
+    ozet: 'Ако алармот ви е по изгрејсонце, ве известува уште вечерта',
+    uyari: 'Алармот ѕвони по изгрејсонце',
+    kur: 'Постави аларм',
+  },
   ozet: {
     kapali: 'Исклучено',
     acik: 'Вклучено',

@@ -46,6 +46,12 @@ export const hatirlatma: Sozluk['hatirlatma'] = {
     hatirlatmaYok: 'គ្មានការរំលឹក',
     dk: '{dk} នាទី',
   },
+  sabahAlarmi: {
+    baslik: 'ម៉ោងរោទ៍ស៊ូពុស',
+    ozet: 'ប្រាប់អ្នកតាំងពីល្ងាច បើម៉ោងរោទ៍របស់អ្នកក្រោយថ្ងៃរះ',
+    uyari: 'ម៉ោងរោទ៍នឹងរោទ៍ក្រោយថ្ងៃរះ',
+    kur: 'កំណត់ម៉ោងរោទ៍',
+  },
   ozet: {
     kapali: 'បិទ',
     acik: 'បើក',

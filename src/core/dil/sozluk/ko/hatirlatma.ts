@@ -46,6 +46,12 @@ export const hatirlatma: Sozluk['hatirlatma'] = {
     hatirlatmaYok: '알림 없음',
     dk: '{dk}분',
   },
+  sabahAlarmi: {
+    baslik: '새벽 예배 알람',
+    ozet: '알람이 일출 이후이면 전날 저녁에 알려 드립니다',
+    uyari: '알람이 일출 후에 울립니다',
+    kur: '알람 설정',
+  },
   ozet: {
     kapali: '꺼짐',
     acik: '켜짐',

@@ -56,6 +56,9 @@ export const saat: Sozluk['saat'] = {
     namazModuAyarlari: 'Mở cài đặt Chế độ Salah',
   },
   sayfa: {
+    ekranKoruyucu: 'Trình bảo vệ màn hình',
+    ekranKoruyucuOzet: 'Hiển thị giờ lễ Salah khi đang sạc',
+    hizliAyarlar: 'Thêm vào Cài đặt nhanh',
     akilliSaat: 'Đồng hồ thông minh',
     appleWatchOzet: 'Nơi đổ chuông đánh thức',
     saatOzet: 'Nơi đổ chuông đánh thức và đọc to',

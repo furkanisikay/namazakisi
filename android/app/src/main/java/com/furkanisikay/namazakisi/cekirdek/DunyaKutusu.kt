@@ -341,6 +341,10 @@ class DunyaCizimi(
     }
 
     companion object {
+        /** Güneşin ufuktan yüksekliği (derece; ufkun altında eksi). */
+        fun gunesYuksekligi(ms: Long, enlem: Double, boylam: Double): Double =
+            asin(Gunes(ms).yon.nokta(yon(enlem, boylam)).coerceIn(-1.0, 1.0)) / RD
+
         const val KARO_SAYISI = 16
         const val KARO_EN = 258
         const val KARO_BOY = 4096

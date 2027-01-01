@@ -30,6 +30,36 @@ export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilK
         ctaEtiketi: 'Open backup',
     },
   },
+  'sabah-alarmi': {
+    en: {
+        baslik: 'Tells you in the evening if your alarm would miss Fajr',
+        aciklama: 'If your phone’s alarm is set for after sunrise, a notification arrives at Isha. Tap its button to set an alarm in time for the prayer.',
+        ctaEtiketi: 'See the setting',
+        detaylar: [
+            'Your own alarm stays; a second one is added next to it',
+            'It doesn’t repeat every night for the same alarm time',
+            'You can turn it off on the Reminders page',
+        ],
+    },
+  },
+  'ekran-koruyucu': {
+    en: {
+        baslik: 'Prayer times on your phone or tablet while it charges',
+        aciklama: 'When your device is idle on the charger, it shows the time, the time left until the next prayer and where the sun is in the sky. The screen dims at night.',
+        ctaEtiketi: 'Choose',
+        detaylar: [
+            'Open the screen saver setting from the Watch and widgets page and choose this app once',
+            'You can add the "I’ve prayed" button to Quick Settings from the same page',
+        ],
+    },
+  },
+  'telefona-gecis': {
+    en: {
+        baslik: 'Move to your new phone with your records',
+        aciklama: 'While setting up your new Android phone, choose to copy from your old one. Your prayer records, streak and settings arrive with the app.',
+        detaylar: ['Records pass between the two phones and are not backed up to the cloud'],
+    },
+  },
   'seccadeli-acilis': {
     en: {
         baslik: 'Enter the app from a prayer rug',

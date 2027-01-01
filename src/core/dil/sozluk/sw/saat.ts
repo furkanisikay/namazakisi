@@ -56,6 +56,9 @@ export const saat: Sozluk['saat'] = {
     namazModuAyarlari: 'Fungua mipangilio ya Hali ya Swala',
   },
   sayfa: {
+    ekranKoruyucu: 'Taswira ya skrini',
+    ekranKoruyucuOzet: 'Huonyesha nyakati za swala wakati wa kuchaji',
+    hizliAyarlar: 'Ongeza kwenye mipangilio ya haraka',
     akilliSaat: 'Saa janja',
     appleWatchOzet: 'Mahali kengele ya kuamsha inapolia',
     saatOzet: 'Mahali kengele ya kuamsha inapolia na kusoma kwa sauti',

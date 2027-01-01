@@ -64,6 +64,7 @@ describe('SaatVeWidgetSayfasi — İngilizce', () => {
         // iPhone'da geri sayım canlı etkinlikler satırındadır, ölü "bu telefonda yok" bölümü çizilmez.
         if (os === 'android') expect(e.getByText('Countdown')).toBeTruthy();
         else expect(e.queryByText('Countdown')).toBeNull();
+        expect(e.queryByText('Screen saver | Shows the prayer times while charging') !== null).toBe(os === 'android');
         expect(e.UNSAFE_getAllByType(Text).length).toBeGreaterThan(0);
         e.unmount();
     });

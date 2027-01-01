@@ -56,6 +56,9 @@ export const saat: Sozluk['saat'] = {
     namazModuAyarlari: 'ߛߊߟߌ ߗߏߜߏ ߟߊ߬ߓߍ߲߬ߢߐ߲߰ߡߊ ߘߊߦߟߍ߬',
   },
   sayfa: {
+    ekranKoruyucu: 'Screen saver',
+    ekranKoruyucuOzet: 'ߛߊߟߌ ߥߊ߯ߕߌ ߟߎ߬ ߦߌ߬ߘߊ߬ ߟߊ߫ ߗߊߖߌ ߕߎߡߊ',
+    hizliAyarlar: 'ߊߟߎ߫ ߦߋ߫ ߊ߬ ߟߊ߫ Quick Settings ߘߐ߫',
     akilliSaat: 'ߡߐ߲ߕߎߙߎ ߤߊߞߟߌߡߊ',
     appleWatchOzet: 'ߟߊߥߎߟߌ ߓߍ߫ ߡߊ߲߬ߞߊ߲ ߓߐ߫ ߦߙߐ߫ ߡߌ߲߬',
     saatOzet: 'ߟߊߥߎߟߌ ߓߍ߫ ߡߊ߲߬ߞߊ߲ ߓߐ߫ ߊߣߌ ߞߊߟߊ߲ ߓߍ߫ ߞߍ߫ ߦߙߐ߫ ߡߌ߲߬',

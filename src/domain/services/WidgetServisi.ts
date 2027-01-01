@@ -24,7 +24,11 @@ import { Logger } from '../../core/utils/Logger';
 import { bugunuAl, gunEkle, ISOTarihiDateNesnesiNeCevir } from '../../core/utils/TarihYardimcisi';
 import { koordinatGecerliMi } from '../../core/nafile/gunVakitleri';
 import { dunyaYukuOlustur, type DunyaYuku } from '../../core/dunyaKutusu/dunyaYuku';
-import { widgetKilinanlariOlustur, widgetVerisiOlustur } from '../../core/widget/widgetYuku';
+import { widgetKilinanlariOlustur, widgetVerisiOlustur, type SabahAlarmiYuku, type WidgetVerisi } from '../../core/widget/widgetYuku';
+import { metin } from '../../core/dil/aktifDil';
+import { hatirlatmaKurulabilirMi } from '../../data/local/LocalCihazRoluServisi';
+import { ozelGunSuzgeciniOku } from '../../data/local/LocalOzelGunOkuyucu';
+import { LocalVakitBildirimServisi } from '../../data/local/LocalVakitBildirimServisi';
 import {
   kayitDegistiDinleyicisiEkle,
   localTarihAraligindakiNamazlariGetir,
@@ -44,6 +48,11 @@ const modul = (): WidgetVeriModulu | null => {
   if (Platform.OS === 'ios') return siriVeriYazici();
   if (Platform.OS !== 'android') return null;
   return (NativeModules.WidgetVeri as WidgetVeriModulu | undefined) ?? null;
+};
+
+const metinYuku = () => {
+  const { baslik, uyari, kur } = metin().hatirlatma.sabahAlarmi;
+  return { baslik, uyari, kur };
 };
 
 export class WidgetServisi {
@@ -90,9 +99,11 @@ export class WidgetServisi {
     if (!m || !koordinatGecerliMi(koordinatlar)) return;
     try {
       const bugun = bugunuAl();
+      const veri = widgetVerisiOlustur(koordinatlar, bugun);
       const json = JSON.stringify({
-        ...widgetVerisiOlustur(koordinatlar, bugun),
+        ...veri,
         dunya: this.dunya(koordinatlar, bugun),
+        sabahAlarmi: await this.sabahAlarmi(veri),
       });
       const ozet = yukOzeti(json);
       if (ozet === this.sonVakit?.ozet && !this.onarimZamaniMi()) return;
@@ -101,6 +112,24 @@ export class WidgetServisi {
       await sonYazimKaydet('vakit', this.sonVakit);
     } catch (e) {
       Logger.error('WidgetServisi', 'Widget verisi kaydedilemedi', e);
+    }
+  }
+
+  /** Sabah alarmı uyarısı (yalnız Android: iPhone başka uygulamanın alarmını göstermez). */
+  private async sabahAlarmi(veri: WidgetVerisi): Promise<SabahAlarmiYuku | undefined> {
+    if (Platform.OS !== 'android') return undefined;
+    try {
+      const [ayarlar, kurulabilir, ozelGundeMi] = await Promise.all([
+        LocalVakitBildirimServisi.getAyarlar(),
+        hatirlatmaKurulabilirMi(),
+        ozelGunSuzgeciniOku(),
+      ]);
+      if (ayarlar.sabahAlarmi === false || !kurulabilir) return undefined;
+      const gunler = [...new Set(veri.vakitler.map((v) => v.tarih))].filter((g) => !ozelGundeMi(g));
+      return { gunler, ...metinYuku() };
+    } catch (e) {
+      Logger.warn('WidgetServisi', 'Sabah alarmi yuku kurulamadi', e);
+      return undefined;
     }
   }
 

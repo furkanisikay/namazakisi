@@ -51,6 +51,9 @@ export const saat: Sozluk['saat'] = {
     namazModuAyarlari: '打开礼拜模式设置',
   },
   sayfa: {
+    ekranKoruyucu: '屏保',
+    ekranKoruyucuOzet: '充电时显示礼拜时间',
+    hizliAyarlar: '添加到快捷设置',
     akilliSaat: '智能手表',
     appleWatchOzet: '唤醒在哪里响铃',
     saatOzet: '唤醒在哪里响铃和朗读',
