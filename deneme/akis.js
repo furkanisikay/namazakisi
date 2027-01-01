@@ -40,7 +40,11 @@ const AYET = /ayeti g.rseli/i, DUVAR = /Foto.raf.n. Ayarla/i, ARA = /lem Aray/i;
     await adim('panel', /Kilit ekran/i, /^Ekleyin/, { sn: 20 }); kare('PANEL');
     await adim('paylasim', /^Ekleyin/, /Kestirmeler|AirDrop|Kopyala/i); await bekle(4); const o = kare('PAYLASIM');
     const k = o.filter((q) => /^Kestirmeler$/.test(q.m) && q.y > 500).pop(); console.log('PAYLASIMDA KESTIRMELER', !!k, k && [k.x | 0, k.y | 0]);
-    tap(k ? k.x : 74, k ? k.y - 40 : 710); await dene('uygulamadan');
+const EKRAN = () => { sim('io', U, 'screenshot', '/tmp/k.png'); const p = PNG.sync.read(fs.readFileSync('/tmp/k.png')); const q = (Math.round(710 * 3) * p.width + 74 * 3) * 4; return [p.data[q], p.data[q + 1], p.data[q + 2]].join(); };
+    const ilk = EKRAN(); const T = (x, y, sn) => kosul('idb', ['ui', 'tap', String(x), String(y), '--duration', String(sn), '--udid', U]);
+    for (const [ad, x, y, sn] of [['kisa', 74, 712, 0.05], ['orta', 74, 712, 0.15], ['yazi', 74, 760, 0.15], ['uzunca', 74, 712, 0.35]]) { T(x, y, sn); for (const t of [3, 8, 15]) { await bekle(t); kare('pay-' + ad + '-' + t); } const son = EKRAN(); console.log('PAYLAS', ad, ilk, '->', son); if (son !== ilk) break; }
+    console.log('SURECLER', kosul('sh', ['-c', `xcrun simctl spawn ${U} launchctl list | grep -i "shortcut\\|workflow" || true`]));
+    await dene('uygulamadan');
   });
   if (!eklendi) await blok('yedek-yol', async () => { const h = `${process.env.HOME}/Library/Developer/CoreSimulator/Devices/${U}/data/tmp/Ayet.shortcut`; fs.copyFileSync('deneme/dosya/ayet.shortcut', h); sim('openurl', U, 'file://' + h); await dene('dosya'); });
   await blok('otomasyon', async () => {
