@@ -185,10 +185,11 @@ async function girisIsle(yer: string, simdiMs: number): Promise<void> {
     if (await kilindiMi(v.tarih, v.vakit)) return;
     const cuma = v.vakit === 'ogle' && cumaMi(ISOTarihiDateNesnesiNeCevir(v.tarih));
     const kayit: IosCamideKaydi = { yer, ad: durum.adlar[yer] ?? '', vakit: v.vakit, tarih: v.tarih, cuma, girisMs: simdiMs };
-    await Depolama.guncelle<IosCamiDurumu>(DURUM, (d) => ({ ...(d ?? BOS_DURUM), camide: kayit }));
+    // Önce bildirim: kapalı uygulama arka planda uyandığında iOS kısa süre verir, kayıttan önce kurulsun.
     // Kalma eşiği dolunca görünür; önünden geçen eşik dolmadan çıkar ve bildirim iptal olur.
     // Caminin adı kartın üst satırında (alt başlık): büyük satırda yinelenmez.
     await gonder(GIRIS_ID, metin().cami.sessiz.camidesinizKisa, kayit, false, IOS_EN_AZ_KALMA_MS / 1000);
+    await Depolama.guncelle<IosCamiDurumu>(DURUM, (d) => ({ ...(d ?? BOS_DURUM), camide: kayit }));
     Logger.info('IosCami', `Camide: ${v.vakit}`);
 }
 
