@@ -138,14 +138,15 @@ object CamiBildirimleri {
         val soz = if (c.modAcildi && turkceMi(ctx)) SessizSozleri.sec(SessizSozleri.CAMIDE, "${c.yerId}${c.girisMs}") else null
         val kart = KartVerisi(
             ust = c.ad.ifBlank { m.getString(R.string.camigeofence_varsayilan_ad) },
-            buyuk = soz?.first ?: m.getString(
+            // Kapalı kart yalnız bu satırı gösterir: sayacın beklediği orada okunsun.
+            buyuk = soz?.first ?: (rekat?.cumle ?: m.getString(
                 when {
                     c.modAcildi -> R.string.camigeofence_govde_mod
                     sessiz -> R.string.camigeofence_govde_sessiz
                     else -> R.string.camigeofence_govde_normal
                 }
-            ).trimEnd('.', '。', '।', '۔', '።', '།', '។'),
-            cumle = soz?.second ?: rekat?.cumle ?: if (c.modAcildi && sessiz) m.getString(R.string.camigeofence_govde_sessiz) else "",
+            )).trimEnd('.', '。', '।', '۔', '።', '།', '។'),
+            cumle = soz?.second ?: if (rekat != null) durum else if (c.modAcildi && sessiz) m.getString(R.string.camigeofence_govde_sessiz) else "",
             kunye = if (soz != null) govde else "",
             gok = "yesil",
             sekil = if (c.modAcildi) "camide" else "cami",

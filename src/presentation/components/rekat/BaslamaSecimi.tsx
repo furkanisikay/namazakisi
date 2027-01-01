@@ -69,12 +69,13 @@ export const BaslamaSecimi: React.FC<Ozellikler> = ({ ayarlar, vakitler, onDegis
             accessibilityState={{ checked: secili }}
             style={[styles.cip, { borderColor: secili ? renkler.birincil : renkler.sinir, backgroundColor: secili ? renkler.birincil + '1A' : renkler.kartArkaplan }]}
         >
-            <FontAwesome5 name={ikon} size={15} color={secili ? renkler.birincil : renkler.metinIkincil} solid />
+            <FontAwesome5 name={ikon} size={14} color={secili ? renkler.birincil : renkler.metinIkincil} solid />
             <View style={{ flex: 1 }}>
-                <Text style={{ fontSize: 14, fontWeight: '600', color: renkler.metin }}>{ad}</Text>
-                {alt ? <Text style={{ fontSize: 13, color: renkler.metinIkincil }}>{alt}</Text> : null}
+                <Text style={{ fontSize: 13, fontWeight: '600', color: renkler.metin }}>{ad}</Text>
+                {alt ? <Text style={{ fontSize: 12, color: renkler.metinIkincil }}>{alt}</Text> : null}
             </View>
-            {secili ? <FontAwesome5 name="check" size={11} color={renkler.birincil} solid style={{ alignSelf: 'flex-start', marginTop: 4 }} /> : null}
+            {/* Yer tutmaz: seçilince yazı alt satıra kaymasın. */}
+            {secili ? <FontAwesome5 name="check" size={9} color={renkler.birincil} solid style={{ position: 'absolute', top: 6, end: 7 }} /> : null}
         </TouchableOpacity>
     );
 
@@ -149,7 +150,7 @@ const Tanitim: React.FC<{ onKabul: () => void; onKapat: () => void }> = ({ onKab
 };
 
 const styles = StyleSheet.create({
-    cip: { flexGrow: 1, flexBasis: '45%', minHeight: 52, flexDirection: 'row', alignItems: 'center', gap: 9, borderWidth: 1.5, borderRadius: 16, paddingVertical: 8, paddingHorizontal: 10 },
+    cip: { flexGrow: 1, flexBasis: '45%', minHeight: 52, flexDirection: 'row', alignItems: 'center', gap: 7, borderWidth: 1.5, borderRadius: 16, paddingVertical: 8, paddingHorizontal: 9 },
     pencere: { width: '100%', maxWidth: OKUNABILIR_MAKS_GENISLIK_DP, alignSelf: 'center', alignItems: 'center', borderTopLeftRadius: 28, borderTopRightRadius: 28, paddingTop: 24, paddingHorizontal: 22 },
     baslik: { fontSize: 20, fontWeight: '700', textAlign: 'center', marginTop: 14 },
     aciklama: { fontSize: 15, lineHeight: 21, textAlign: 'center', marginTop: 8 },

@@ -399,6 +399,7 @@ hazirlik_uygula() {
       adb shell run-as "$PAKET" cp /data/local/tmp/cami-kapali.xml shared_prefs/namazakisi_cami.xml
       adb emu sensor set proximity 1 || true
       adb emu sensor set pressure 1013.25
+      adb shell cmd notification allow_dnd "$PAKET" || true
       saat_kur "$(aksam_ani 0 3)"
       ;;
     mescit-ani)

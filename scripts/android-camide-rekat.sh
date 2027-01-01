@@ -31,11 +31,19 @@ bas() {
   echo "UYARI: dugme yok ($1)"
 }
 panel() { adb shell cmd statusbar expand-notifications || true; sleep 4; }
+# Yerin karti kapaliysa acar (metne en yakin "Genislet").
+ac() {
+  local yer
+  adb shell uiautomator dump /sdcard/p.xml >/dev/null 2>&1 || true
+  yer=$(adb exec-out cat /sdcard/p.xml | node -e 'const s=require("fs").readFileSync(0,"utf8");const o=(r)=>(s.match(/<node [^>]*>/g)||[]).filter(x=>r.test(x)).map(x=>x.match(/bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/)).map(b=>[(+b[1]+ +b[3])/2|0,(+b[2]+ +b[4])/2|0]);const k=o(/text="[^"]*(Eklediğim yer|Camidesiniz|Camide misiniz)/)[0];const g=k&&o(/content-desc="Genişlet"/).sort((a,b)=>Math.abs(a[1]-k[1])-Math.abs(b[1]-k[1]))[0];if(g)console.log(g.join(" "))' || true)
+  if [ -n "$yer" ]; then adb shell input tap $yer; sleep 2; fi
+}
 kapat() { adb shell cmd statusbar collapse || true; sleep 1; }
 
 basladi=$(kayit camide); temizle; sleep 2
 bekliyor=$(servis)
-panel; kare "$R-5-bekliyor.png"; bildirimler; kapat
+panel; kare "$R-5-bekliyor.png"; ac; kare "$R-5-bekliyor-acik.png"; bildirimler; kapat
+echo "rahatsiz etmeyin: $(adb shell settings get global zen_mode)"
 
 echo "1) aksam, bastan sona"
 node scripts/rekat-emulator-besle.js cep-3-2 "/tmp/camide-tam" --cep || echo "UYARI: rekat kaydi oynatilamadi"
@@ -60,17 +68,18 @@ adb shell svc wifi disable || true
 sleep 75
 adb shell "su 0 date $YATSI" >/dev/null 2>&1 || adb shell "date $YATSI" >/dev/null
 sleep 200
+temizle # saat atlayinca biriken hatirlatmalar soruyu asagi iter
 adb shell svc wifi enable || true
 sleep 10
 basinc 1013.25
 sordu=0; bekle soru 1 480 && sordu=1
-panel; bas "Evet, camideyim|Namaz modunu aç"; sleep 6
-panel; kare "$R-9-yatsi.png"; kapat
+panel; ac; kare "$R-9-soru.png"; bas "Evet, camideyim|Namaz modunu aç"; sleep 6
+temizle; panel; ac; kare "$R-9-yatsi.png"; kapat
 yeniden=$(servis)
 node scripts/rekat-emulator-besle.js cep-3-2 "/tmp/camide-yarim" --son 45 --cep || echo "UYARI: rekat kaydi oynatilamadi"
 sleep 8
 echo "sonuc: $(dosya namazakisi_rekat | grep -o 'cami_sonuc">[^<]*' || true)"
-panel; bas "Saymayı kapat"; sleep 3; kare "$R-10-kapatildi.png"; kapat
+panel; ac; bas "Saymayı kapat"; sleep 3; kare "$R-10-kapatildi.png"; kapat
 kapandi=$(servis)
 sleep 150
 basinc 1012.85
