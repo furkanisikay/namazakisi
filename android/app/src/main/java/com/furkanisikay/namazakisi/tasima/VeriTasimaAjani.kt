@@ -58,6 +58,7 @@ class VeriTasimaAjani : BackupAgent() {
             "@namaz_akisi/islenmis_bildirim_yaniti",
             "@namaz_akisi/cihaz_kimligi",
             "@namaz_akisi/yon_denemesi",
+            "@namaz_akisi/yerel_ag_anlatildi",
             "@namaz_akisi/uygulama_dili_izi",
             "@namaz_akisi/kare_turu",
             "gunun_ayeti_duvar",
