@@ -22,15 +22,20 @@ node scripts/arac-tohum.js "$(adb shell date +%s | tr -d '\r')" > /tmp/arac-widg
 adb push /tmp/arac-widget.xml /data/local/tmp/arac-widget.xml >/dev/null
 adb shell "run-as $PAKET --user $KUL sh -c 'mkdir -p shared_prefs && cat /data/local/tmp/arac-widget.xml > shared_prefs/namazakisi_widget.xml'"
 
-# Dilovasi (boylam, enlem).
-konum() { for _ in 1 2 3; do adb emu geo fix "$1" "$2" >/dev/null || true; sleep 1; done; }
-konum 29.5350 40.7800
+# Dilovasi. Arac ekrani konum ISTEMEZ, son bilineni okur; `geo fix` dinleyen yoksa kayit birakmaz,
+# deneme saglayicisi birakir.
 adb shell cmd location set-location-enabled true --user "$KUL" || true
+adb shell appops set --user "$KUL" com.android.shell android:mock_location allow || true
+adb shell appops set com.android.shell android:mock_location allow || true
+adb shell cmd location providers add-test-provider gps || true
+adb shell cmd location providers set-test-provider-enabled gps true || true
+konum() { adb shell cmd location providers set-test-provider-location gps --location "$1,$2" --accuracy 10 || true; }
+konum 40.7800 29.5350
 adb shell am start --user "$KUL" -n "$PAKET/androidx.car.app.activity.CarAppActivity"
-kare() { adb exec-out screencap -p > "$CIKIS/$1.png"; echo "kare $1: $(stat -c %s "$CIKIS/$1.png")"; }
+EKRAN=$(adb shell dumpsys SurfaceFlinger --display-id | grep -oE '^Display [0-9]+' | head -1 | cut -d' ' -f2)
+kare() { adb shell screencap -d "$EKRAN" -p /data/local/tmp/k.png && adb pull /data/local/tmp/k.png "$CIKIS/$1.png" >/dev/null; echo "kare $1"; }
 sleep 15; kare 01-acilis
-konum 29.5350 40.7800
-sleep 15; kare 02-camiler
+sleep 10; kare 02-camiler
 adb shell dumpsys activity activities | grep -m3 -i resumed || true
 adb logcat -d | grep -iE "NamazArac|CarApp|FATAL|AndroidRuntime" | tail -80 > "$CIKIS/gunluk.txt" || true
 adb shell dumpsys location | head -60 > "$CIKIS/konum.txt" || true
