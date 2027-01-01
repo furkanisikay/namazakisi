@@ -1,0 +1,31 @@
+diff --git a/node_modules/expo-location/ios/TaskConsumers/EXGeofencingTaskConsumer.m b/node_modules/expo-location/ios/TaskConsumers/EXGeofencingTaskConsumer.m
+index 5aa66c1..75aee8f 100644
+--- a/node_modules/expo-location/ios/TaskConsumers/EXGeofencingTaskConsumer.m
++++ b/node_modules/expo-location/ios/TaskConsumers/EXGeofencingTaskConsumer.m
+@@ -3,6 +3,7 @@
+ #import <CoreLocation/CLCircularRegion.h>
+ #import <CoreLocation/CLLocationManager.h>
+ #import <CoreLocation/CLErrorDomain.h>
++#import <UIKit/UIKit.h>
+ 
+ #import <ExpoModulesCore/EXUtilities.h>
+ #import <ExpoModulesCore/EXTaskInterface.h>
+@@ -115,7 +116,18 @@ static const NSUInteger EXMaxMonitoredRegions = 20;
+                            @"region": [[self class] exportRegion:circularRegion withState:regionState],
+                            };
+ 
++    // Namaz Akisi: iOS bolge olayi icin kapali uygulamayi uyandirinca ~10 sn verir; soguk acilis
++    // bunu yiyor ve JS gorevi bitmeden uygulama askiya aliniyor. Ek sure iste (iOS ~30 sn verir).
++    __block UIBackgroundTaskIdentifier ekSure = UIBackgroundTaskInvalid;
++    void (^bitir)(void) = ^{
++      if (ekSure != UIBackgroundTaskInvalid) {
++        [[UIApplication sharedApplication] endBackgroundTask:ekSure];
++        ekSure = UIBackgroundTaskInvalid;
++      }
++    };
++    ekSure = [[UIApplication sharedApplication] beginBackgroundTaskWithName:@"expo-geofencing" expirationHandler:bitir];
+     [_task executeWithData:data withError:nil];
++    dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(25 * NSEC_PER_SEC)), dispatch_get_main_queue(), bitir);
+   }
+ }
+ 
