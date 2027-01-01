@@ -29,6 +29,9 @@ module.exports = {
   testPathIgnorePatterns: ["/node_modules/", "<rootDir>/.claude/"],
   modulePathIgnorePatterns: ["<rootDir>/.claude/"],
   moduleNameMapper: {
+    // Haste varsayılan platformu iOS'tur: eşleme olmasa jest `*.ios.ts` şifrelemesini (Apple
+    // köprüsü) yüklerdi. iPhone dosyaları `sifrePariteleri.test.ts`'te açıkça yüklenir.
+    "^(.*/sifre/(aesGcm|eskiKutu|paroladanAnahtar))$": "$1.ts",
     "^expo-notifications$": "<rootDir>/__mocks__/expo-notifications.js",
     "^expo-location$": "<rootDir>/__mocks__/expo-location.js",
     // Kamera (kıble kamera görünümü) native köprüdür.

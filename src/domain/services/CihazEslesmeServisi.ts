@@ -56,7 +56,7 @@ export async function esles(
     const govde = JSON.stringify({
         v: 2,
         iv: base64Yaz(iv),
-        ct: sifrele(qr.sir, iv, esleIstekAad(qr.aliciKimlik), JSON.stringify({ cihaz: telefonAdi(), ist, ...(secenek.kendi ?? {}) })),
+        ct: await sifrele(qr.sir, iv, esleIstekAad(qr.aliciKimlik), JSON.stringify({ cihaz: telefonAdi(), ist, ...(secenek.kendi ?? {}) })),
     });
     try {
         const y = await yereleGonder(qr.adres, qr.port, '/esle', govde);
@@ -84,7 +84,7 @@ export async function esles(
         } catch {
             return 'gecersiz';
         }
-        const durum = eslesmeYanitiniCoz(coz(qr.sir, zarf.iv ?? '', esleYanitAad(qr.aliciKimlik, ist), zarf.ct ?? ''));
+        const durum = eslesmeYanitiniCoz(await coz(qr.sir, zarf.iv ?? '', esleYanitAad(qr.aliciKimlik, ist), zarf.ct ?? ''));
         if (!durum) return 'gecersiz';
         if (durum.durum === 'bekliyor') continue;
         if (durum.durum === 'red') return 'red';

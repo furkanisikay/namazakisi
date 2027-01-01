@@ -112,6 +112,7 @@ export const yedekleme: Sozluk['yedekleme'] = {
       parola: 'Čini se da je lozinka za sinhronizaciju promijenjena na drugom uređaju. Unesite novu lozinku da nastavite.',
       bozukVeri: 'Zapis sinhronizacije u oblaku se nije mogao očitati. Da bi se Vaši podaci zaštitili, nije prepisan.',
       surumYeni: 'Zapis u oblaku napravljen je novijom verzijom aplikacije. Ažurirajte aplikaciju.',
+      surumEski: 'Ova kopija napravljena je starijom verzijom aplikacije. Ažurirajte aplikaciju na starom telefonu i ponovo napravite kopiju.',
       boyutAsimi: 'U Vašem prostoru u oblaku nema mjesta ili zapis prelazi ograničenje usluge.',
       bilinmiyor: 'Tokom sinhronizacije došlo je do neočekivanog problema. Pokušajte ponovo kasnije.',
     },

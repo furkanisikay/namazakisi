@@ -96,6 +96,7 @@ const kapaliDurum = (): EsitlemeDurumu => ({
   saglayici: null,
   sonEtiket: null,
   sonOzet: null,
+  sonZarfSurumu: 1,
   sonEsitleme: null,
   sonHata: null,
   sonDeneme: null,

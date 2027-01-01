@@ -114,6 +114,7 @@ export const yedekleme: Sozluk['yedekleme'] = {
       parola: 'Hasło synchronizacji zostało chyba zmienione na innym urządzeniu. Wpisz nowe hasło, aby kontynuować.',
       bozukVeri: 'Nie udało się odczytać zapisu synchronizacji w chmurze. Aby chronić dane, nie został nadpisany.',
       surumYeni: 'Zapis w chmurze utworzyła nowsza wersja aplikacji. Zaktualizuj aplikację.',
+      surumEski: 'Tę kopię utworzyła starsza wersja aplikacji. Zaktualizuj aplikację na starym telefonie i ponownie utwórz kopię.',
       boyutAsimi: 'Miejsce w chmurze jest zapełnione albo zapis przekracza limit usługi.',
       bilinmiyor: 'Podczas synchronizacji wystąpił nieoczekiwany problem. Spróbuj ponownie później.',
     },

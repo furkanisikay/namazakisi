@@ -107,6 +107,7 @@ export const yedekleme: Sozluk['yedekleme'] = {
       parola: 'Uw synchronisatiewachtwoord lijkt op een ander apparaat te zijn gewijzigd. Voer het nieuwe wachtwoord in om door te gaan.',
       bozukVeri: 'Het synchronisatiebestand in de cloud kon niet worden gelezen. Om uw gegevens te beschermen, is het niet overschreven.',
       surumYeni: 'Het bestand in de cloud is gemaakt met een nieuwere versie van de app. Werk de app bij.',
+      surumEski: 'Deze back-up is gemaakt met een oudere versie van de app. Werk de app bij op uw oude telefoon en maak opnieuw een back-up.',
       boyutAsimi: 'Uw cloudopslag is vol of het bestand overschrijdt de limiet van de dienst.',
       bilinmiyor: 'Er is een onverwacht probleem opgetreden bij het synchroniseren. Probeer het later opnieuw.',
     },

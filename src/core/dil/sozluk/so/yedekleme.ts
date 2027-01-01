@@ -107,6 +107,7 @@ export const yedekleme: Sozluk['yedekleme'] = {
       parola: 'Furaha sirta ah ee isku-waafajintaada waxay u egtahay in laga beddelay qalab kale. Geli furaha cusub si aad u sii wado.',
       bozukVeri: 'Diiwaanka isku-waafajinta ee daruurta lama akhrin karin. Laguma qorin dushiisa, si xogtaada loo ilaaliyo.',
       surumYeni: 'Diiwaanka daruurta waxaa sameeyay nooc ka cusub oo barnaamijka ah. Cusboonaysii barnaamijka.',
+      surumEski: 'Kaydkan waxaa sameeyay nooc hore oo barnaamijka ah. Ku cusboonaysii barnaamijka taleefankaaga hore, kaddibna mar kale kaydi.',
       boyutAsimi: 'Kaydinta daruurtaadu waa buuxdaa ama diiwaanku wuu dhaafay xadka adeegga.',
       bilinmiyor: 'Dhibaato aan la filayn ayaa dhacday intii la isku waafajinayay. Isku day goor dambe.',
     },

@@ -112,6 +112,7 @@ export const yedekleme: Sozluk['yedekleme'] = {
       parola: 'Votre mot de passe de synchronisation semble avoir été modifié sur un autre appareil. Saisissez le nouveau mot de passe pour continuer.',
       bozukVeri: 'L’enregistrement de synchronisation dans le cloud est illisible. Il n’a pas été remplacé, afin de protéger vos données.',
       surumYeni: 'L’enregistrement dans le cloud a été créé par une version plus récente de l’application. Mettez l’application à jour.',
+      surumEski: 'Cette sauvegarde a été créée par une ancienne version de l’application. Mettez l’application à jour sur votre ancien téléphone, puis refaites une sauvegarde.',
       boyutAsimi: 'Votre espace cloud est plein ou l’enregistrement dépasse la limite du service.',
       bilinmiyor: 'Un problème inattendu est survenu pendant la synchronisation. Réessayez plus tard.',
     },

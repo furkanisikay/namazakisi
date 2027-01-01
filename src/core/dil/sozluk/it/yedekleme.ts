@@ -108,6 +108,7 @@ export const yedekleme: Sozluk['yedekleme'] = {
       parola: 'Sembra che la password di sincronizzazione sia stata cambiata su un altro dispositivo. Inserisca la nuova password per continuare.',
       bozukVeri: 'Impossibile leggere il dato di sincronizzazione nel cloud. Non è stato sovrascritto, per proteggere i suoi dati.',
       surumYeni: 'Il dato nel cloud è stato creato da una versione più recente dell’app. Aggiorni l’app.',
+      surumEski: 'Questo backup è stato creato da una versione precedente dell’app. Aggiorni l’app sul vecchio telefono ed esegua un nuovo backup.',
       boyutAsimi: 'Lo spazio cloud è pieno o il dato supera il limite del servizio.',
       bilinmiyor: 'Si è verificato un problema imprevisto durante la sincronizzazione. Riprovi più tardi.',
     },

@@ -107,6 +107,7 @@ export const yedekleme: Sozluk['yedekleme'] = {
       parola: 'Ekigambo kyo eky’ekyama eky’okukwataganya kirabika nga kyakyusiddwa ku kyuma ekirala. Wandiika ekigambo eky’ekyama ekipya ogende mu maaso.',
       bozukVeri: 'Ekiwandiiko ky’okukwataganya mu kalaawudi tekisobodde kusomebwa. Tekiwandiikiddwako kungulu, okukuuma ebikukwatako.',
       surumYeni: 'Ekiwandiiko mu kalaawudi kyakolebwa enkyusa ya app empya. Longoosa app.',
+      surumEski: 'Backup eno yakolebwa enkyusa ya app enkadde. Longoosa app ku ssimu yo enkadde oddemu okole backup.',
       boyutAsimi: 'Ettereke lyo erya kalaawudi lijjudde oba ekiwandiiko kisukka ekkomo ly’empeereza.',
       bilinmiyor: 'Wabaddewo obuzibu obutasuubirwa nga kikwataganya. Ddamu ogezeeko oluvannyuma.',
     },

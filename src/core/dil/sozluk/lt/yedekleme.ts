@@ -109,6 +109,7 @@ export const yedekleme: Sozluk['yedekleme'] = {
       parola: 'Panašu, kad sinchronizavimo slaptažodis buvo pakeistas kitame įrenginyje. Įveskite naują slaptažodį ir tęskite.',
       bozukVeri: 'Nepavyko nuskaityti debesyje esančio sinchronizavimo įrašo. Kad apsaugotume jūsų duomenis, jis nebuvo perrašytas.',
       surumYeni: 'Debesyje esantis įrašas sukurtas naujesne programos versija. Atnaujinkite programą.',
+      surumEski: 'Ši kopija sukurta senesne programos versija. Atnaujinkite programą senajame telefone ir sukurkite kopiją iš naujo.',
       boyutAsimi: 'Jūsų debesies saugykloje neliko vietos arba įrašas viršija paslaugos ribą.',
       bilinmiyor: 'Sinchronizuojant kilo netikėta problema. Bandykite vėliau.',
     },

@@ -107,6 +107,7 @@ export const yedekleme: Sozluk['yedekleme'] = {
       parola: "Toa novaina tamin'ny fitaovana hafa ny tenimiafinao fampifanarahana. Ampidiro ny tenimiafina vaovao raha hanohy.",
       bozukVeri: "Tsy voavaky ny firaketana fampifanarahana any amin'ny rahona. Tsy nosoloina izy, mba hiarovana ny angon-drakitrao.",
       surumYeni: "Dikan'ny fampiharana vaovao kokoa no namorona ny firaketana any amin'ny rahona. Havaozy ny fampiharana.",
+      surumEski: "Dikan'ny fampiharana taloha no namorona ity tahiry ity. Havaozy amin'ny findainao taloha ny fampiharana, dia manaova tahiry indray.",
       boyutAsimi: "Feno ny toerana fitehirizanao any amin'ny rahona na mihoatra ny fetran'ny serivisy ny firaketana.",
       bilinmiyor: 'Nisy olana tsy nampoizina nitranga nandritra ny fampifanarahana. Andramo indray any aoriana.',
     },

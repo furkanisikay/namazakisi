@@ -112,6 +112,7 @@ export const yedekleme: Sozluk['yedekleme'] = {
       parola: 'Parola de sincronizare pare să fi fost schimbată pe alt dispozitiv. Introduceți noua parolă pentru a continua.',
       bozukVeri: 'Înregistrarea de sincronizare din cloud nu a putut fi citită. Nu a fost suprascrisă, pentru a vă proteja datele.',
       surumYeni: 'Înregistrarea din cloud a fost creată de o versiune mai nouă a aplicației. Actualizați aplicația.',
+      surumEski: 'Această copie a fost creată de o versiune mai veche a aplicației. Actualizați aplicația pe telefonul vechi și faceți din nou o copie.',
       boyutAsimi: 'Spațiul de stocare în cloud este plin sau înregistrarea depășește limita serviciului.',
       bilinmiyor: 'A apărut o problemă neașteptată la sincronizare. Încercați din nou mai târziu.',
     },

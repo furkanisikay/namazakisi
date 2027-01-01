@@ -105,6 +105,7 @@ export const yedekleme: Sozluk['yedekleme'] = {
       parola: 'Kamani bɛ taɣi yi laɣimbu paswɛdi kpatuɣili shɛli zuɣu. Kpɛhimi ya paswɛdi palli maa ka chaŋ tooni.',
       bozukVeri: 'Bɛ bi tooi karim laɣimbu sabbu din be cloud ni. Bɛ bi sabi di zuɣu, n-ti gu yi lahabali.',
       surumYeni: 'App vɛɛshin din pala n-nam sabbu din be cloud ni. Malimi ya app maa palli.',
+      surumEski: 'App vɛɛshin kurli n-nam backup ŋɔ. Malimi ya app maa palli yi foonkurli ni ka lahi niŋ backup.',
       boyutAsimi: 'Yi cloud luɣili paliya bee sabbu maa gari laɣinsi maa ni saɣi shɛli.',
       bilinmiyor: 'Chirimbu shɛli bɛ ni bi tɛhi niŋ laɣimbu ni. Lahi niŋmi ya nyaaŋa.',
     },

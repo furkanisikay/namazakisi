@@ -108,6 +108,7 @@ export const yedekleme: Sozluk['yedekleme'] = {
       parola: 'Sinni ittal hayissa sirri yab aka aalatal korsime yaybulle. Gexxaanamkeh qusba sirri yab uktuba.',
       bozukVeri: 'Klawudil tan ittal hayissa maxco ikriyime wee. Sinni maxco dacrisamkeh bagul uktubime wee.',
       surumYeni: 'Klawudil tan maxco app qusba versiyon abte. App qusbisa.',
+      surumEski: 'Ta backup app duma versiyon abte. Ku duma telefonul app qusbisaay qagitaak backup aba.',
       boyutAsimi: 'Sinni klawud kaxxa tekke hinnay maxco caagiidih caddo gexe.',
       bilinmiyor: 'Ittal hayissa waqdi aaxigimte wee caagid tekke. Lakal kaadu mokkora.',
     },

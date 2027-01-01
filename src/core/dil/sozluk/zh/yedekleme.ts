@@ -106,6 +106,7 @@ export const yedekleme: Sozluk['yedekleme'] = {
       parola: '您的同步密码似乎已在另一台设备上更改。输入新密码以继续。',
       bozukVeri: '无法读取云端的同步记录。为保护您的数据，未将其覆盖。',
       surumYeni: '云端的记录由更新版本的应用创建。更新应用。',
+      surumEski: '此备份由旧版本的应用创建。请在旧手机上更新应用，然后重新备份。',
       boyutAsimi: '您的云存储已满，或记录超出了服务的限制。',
       bilinmiyor: '同步时出现意外问题。稍后再试。',
     },

@@ -104,6 +104,7 @@ export const yedekleme: Sozluk['yedekleme'] = {
       parola: 'Kata laluan penyegerakan anda nampaknya telah ditukar pada peranti lain. Masukkan kata laluan baharu untuk meneruskan.',
       bozukVeri: 'Rekod penyegerakan dalam awan tidak dapat dibaca. Ia tidak ditulis ganti, untuk melindungi data anda.',
       surumYeni: 'Rekod dalam awan dicipta oleh versi aplikasi yang lebih baharu. Kemas kini aplikasi.',
+      surumEski: 'Sandaran ini dicipta oleh versi aplikasi yang lama. Kemas kini aplikasi pada telefon lama anda dan buat sandaran semula.',
       boyutAsimi: 'Storan awan anda penuh atau rekod melebihi had perkhidmatan.',
       bilinmiyor: 'Masalah yang tidak dijangka berlaku semasa penyegerakan. Cuba lagi kemudian.',
     },

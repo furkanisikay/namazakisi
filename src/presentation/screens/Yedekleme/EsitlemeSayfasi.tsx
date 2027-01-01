@@ -60,7 +60,7 @@ export function siklikAciklamasi(siklik: EsitlemeSikligi): string {
 }
 
 /** Akışta kalıp kullanıcıya gösterilen (eşitlemeyi AÇMAYAN) hatalar. */
-const AKISTA_KALAN_HATALAR = new Set(['parolaYanlis', 'bozukVeri', 'surumYeni', 'yapilandirilmamis']);
+const AKISTA_KALAN_HATALAR = new Set(['parolaYanlis', 'bozukVeri', 'surumYeni', 'surumEski', 'yapilandirilmamis']);
 
 export const EsitlemeSayfasi: React.FC = () => {
   const renkler = useRenkler();

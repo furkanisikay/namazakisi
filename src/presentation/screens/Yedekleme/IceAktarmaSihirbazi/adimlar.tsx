@@ -143,8 +143,9 @@ export const CozumleniyorAdimi: React.FC<{ renkler: Renkler }> = ({ renkler }) =
 
 // ─── Hata ekranı (çözme hatası) ──────────────────────────────────────────────
 
-export const CozmeHatasiAdimi: React.FC<{ renkler: Renkler }> = ({ renkler }) => {
-  const m = useMetin().yedekleme.sihirbaz;
+export const CozmeHatasiAdimi: React.FC<{ renkler: Renkler; eskiSurum?: boolean }> = ({ renkler, eskiSurum }) => {
+  const sozluk = useMetin().yedekleme;
+  const m = sozluk.sihirbaz;
   return (
   <View style={styles.merkezliIcerik}>
     <View style={[styles.buyukIkonCember, { backgroundColor: `${renkler.hata}18` }]}>
@@ -152,7 +153,7 @@ export const CozmeHatasiAdimi: React.FC<{ renkler: Renkler }> = ({ renkler }) =>
     </View>
     <Text style={[styles.adimBaslik, { color: renkler.metin }]}>{m.okunamadi}</Text>
     <Text style={[styles.adimAltBaslik, { color: renkler.metinIkincil }]}>
-      {m.okunamadiAlt}
+      {eskiSurum ? sozluk.esitleme.hata.surumEski : m.okunamadiAlt}
     </Text>
     <View style={[styles.hataKutu, { backgroundColor: `${renkler.bilgi}12`, borderColor: `${renkler.bilgi}40` }]}>
       <FontAwesome5 name="info-circle" size={14} color={renkler.bilgi} />

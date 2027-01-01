@@ -107,6 +107,7 @@ export const yedekleme: Sozluk['yedekleme'] = {
       parola: 'Ditt synklösenord verkar ha ändrats på en annan enhet. Ange det nya lösenordet för att fortsätta.',
       bozukVeri: 'Synkposten i molnet kunde inte läsas. Den skrevs inte över, för att skydda dina data.',
       surumYeni: 'Posten i molnet skapades av en nyare version av appen. Uppdatera appen.',
+      surumEski: 'Säkerhetskopian skapades av en äldre version av appen. Uppdatera appen på din gamla telefon och säkerhetskopiera igen.',
       boyutAsimi: 'Ditt molnlagringsutrymme är fullt eller så överskrider posten tjänstens gräns.',
       bilinmiyor: 'Ett oväntat problem uppstod vid synk. Försök igen senare.',
     },

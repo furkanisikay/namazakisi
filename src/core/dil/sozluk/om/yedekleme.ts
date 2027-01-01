@@ -107,6 +107,7 @@ export const yedekleme: Sozluk['yedekleme'] = {
       parola: 'Jechi darbii walsimsiisaa keessanii meeshaa biraa irratti kan jijjiirame fakkaata. Itti fufuuf jecha darbii haaraa galchaa.',
       bozukVeri: 'Galmeen walsimsiisaa duumessa keessa jiru dubbifamuu hin dandeenye. Odeeffannoo keessan eeguuf irra hin barreeffamne.',
       surumYeni: 'Galmeen duumessa keessa jiru gulaala appichaa haaraadhaan uumameera. Appicha haaromsaa.',
+      surumEski: 'Kuusaan kun gulaala appichaa durii irraa uumame. Bilbila keessan isa durii irratti appicha haaromsaatii ammas kuusaa qabadhaa.',
       boyutAsimi: 'Kuusaan duumessaa keessanii guuteera ykn galmeen daangaa tajaajilichaa darbeera.',
       bilinmiyor: "Yeroo walsimsiifamu rakkoon hin eegamne uumameera. Booda irra deebi'aa yaalaa.",
     },

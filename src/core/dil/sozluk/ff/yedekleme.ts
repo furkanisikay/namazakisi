@@ -108,6 +108,7 @@ export const yedekleme: Sozluk['yedekleme'] = {
       parola: 'Hino wa no finnde fotondirde mon waylaama e kaɓirgal goɗngal. Naatnee finnde hesere ndee ngam jokkude.',
       bozukVeri: 'Winndannde fotondirde e duulere janngaaka. Winndetaake dow, ngam reenude keɓe mon.',
       surumYeni: 'Winndannde e duulere tafaa ko e yamre jaaɓngal ɓurnde hesɗude. Hesɗitinee jaaɓngal ngal.',
+      surumEski: 'Ndee danndere tafaa ko e yamre jaaɓngal ɓooynde. Hesɗitinee jaaɓngal ngal e telefoŋ mon kiiɗɗo, ndannditon kadi.',
       boyutAsimi: 'Nokku duulere mon heewii walla winndannde ndee ɓurii keerol carwol ngol.',
       bilinmiyor: 'Caɗeele ɗe sabbinaaka ngartii tuma fotondirde. Etee kadi caggal.',
     },

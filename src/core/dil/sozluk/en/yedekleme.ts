@@ -107,6 +107,7 @@ export const yedekleme: Sozluk['yedekleme'] = {
       parola: 'Your sync password seems to have been changed on another device. Enter the new password to continue.',
       bozukVeri: "The sync record in the cloud couldn't be read. It wasn't overwritten, to protect your data.",
       surumYeni: 'The record in the cloud was created by a newer version of the app. Update the app.',
+      surumEski: 'This backup was created by an older version of the app. Update the app on your old phone and back up again.',
       boyutAsimi: "Your cloud storage is full or the record exceeds the service's limit.",
       bilinmiyor: 'An unexpected problem occurred while syncing. Try again later.',
     },

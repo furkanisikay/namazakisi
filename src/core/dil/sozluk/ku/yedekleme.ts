@@ -107,6 +107,7 @@ export const yedekleme: Sozluk['yedekleme'] = {
       parola: 'Xuya ye ku şîfreya hevdemkirina we li ser cîhazeke din hatiye guhertin. Ji bo domandinê şîfreya nû binivîsin.',
       bozukVeri: 'Tomara hevdemkirinê ya di ewr de nehate xwendin. Ji bo parastina daneyên we, li ser nehate nivîsîn.',
       surumYeni: 'Tomara di ewr de ji aliyê guhertoyeke nûtir a sepanê ve hatiye çêkirin. Sepanê nû bikin.',
+      surumEski: 'Ev kopî ji aliyê guhertoyeke kevn a sepanê ve hatiye çêkirin. Sepanê li ser telefona xwe ya kevn nû bikin û dîsa kopî bikin.',
       boyutAsimi: 'Embara ewr a we tije ye an tomar ji sînorê xizmetê derbas dibe.',
       bilinmiyor: 'Di dema hevdemkirinê de pirsgirêkeke nediyar çêbû. Paşê dîsa biceribînin.',
     },

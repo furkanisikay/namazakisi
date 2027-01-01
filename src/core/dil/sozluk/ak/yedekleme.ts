@@ -108,6 +108,7 @@ export const yedekleme: Sozluk['yedekleme'] = {
       parola: 'Ɛte sɛ wɔasesa wo nhyiamu ahintasɛmfua wɔ afidie foforo so. Kyerɛw ahintasɛmfua foforo no na toa so.',
       bozukVeri: 'Wɔantumi ankenkan nhyiamu nsɛm a ɛwɔ cloud mu no. Wɔamfa biribi anhyɛ ananmu, sɛdeɛ wɔbɛbɔ wo nsɛm ho ban.',
       surumYeni: 'App foforo na ɛyɛɛ nsɛm a ɛwɔ cloud mu no. Yɛ app no foforo.',
+      surumEski: 'App dedaw na ɛyɛɛ backup yi. Yɛ app no foforo wɔ wo fon dedaw no so na san yɛ backup.',
       boyutAsimi: 'Wo cloud korabea ayɛ ma anaa nsɛm no boro dwumadie no anohyeto.',
       bilinmiyor: 'Ɔhaw bi a wɔnhwɛ kwan baeɛ berɛ a wɔrehyia. San bɔ mmɔden akyire yi.',
     },

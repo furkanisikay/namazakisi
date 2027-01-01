@@ -108,6 +108,7 @@ export const yedekleme: Sozluk['yedekleme'] = {
       parola: 'A sua palavra-passe de sincronização parece ter sido alterada noutro dispositivo. Introduza a nova palavra-passe para continuar.',
       bozukVeri: 'Não foi possível ler o registo de sincronização na nuvem. Não foi substituído, para proteger os seus dados.',
       surumYeni: 'O registo na nuvem foi criado por uma versão mais recente da aplicação. Atualize a aplicação.',
+      surumEski: 'Esta cópia foi criada por uma versão antiga da aplicação. Atualize a aplicação no seu telemóvel antigo e faça uma nova cópia.',
       boyutAsimi: 'O seu espaço na nuvem está cheio ou o registo ultrapassa o limite do serviço.',
       bilinmiyor: 'Ocorreu um problema inesperado durante a sincronização. Tente novamente mais tarde.',
     },

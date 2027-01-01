@@ -107,6 +107,7 @@ export const yedekleme: Sozluk['yedekleme'] = {
       parola: 'Morag giusab sa laing device ang inyong password sa sync. Isulod ang bag-ong password aron mopadayon.',
       bozukVeri: 'Dili mabasa ang rekord sa sync sa cloud. Wala kini ilisi, aron mapanalipdan ang inyong datos.',
       surumYeni: 'Ang rekord sa cloud gihimo sa mas bag-ong bersyon sa app. I-update ang app.',
+      surumEski: 'Kini nga backup gihimo sa daan nga bersyon sa app. I-update ang app sa imong daan nga telepono ug pag-backup pag-usab.',
       boyutAsimi: 'Puno na ang inyong cloud storage o milapas ang rekord sa limitasyon sa serbisyo.',
       bilinmiyor: 'Adunay wala damhang problema samtang nag-sync. Sulayi pag-usab unya.',
     },

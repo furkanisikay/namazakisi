@@ -104,6 +104,7 @@ export const yedekleme: Sozluk['yedekleme'] = {
       parola: 'Kata sandi sinkronisasi Anda tampaknya diubah di perangkat lain. Masukkan kata sandi baru untuk melanjutkan.',
       bozukVeri: 'Catatan sinkronisasi di cloud tidak dapat dibaca. Untuk menjaga data Anda, catatan tersebut tidak ditimpa.',
       surumYeni: 'Catatan di cloud dibuat dengan versi aplikasi yang lebih baru. Perbarui aplikasi.',
+      surumEski: 'Cadangan ini dibuat dengan versi aplikasi yang lama. Perbarui aplikasi di ponsel lama Anda, lalu cadangkan lagi.',
       boyutAsimi: 'Ruang cloud Anda penuh atau catatan melebihi batas layanan.',
       bilinmiyor: 'Terjadi masalah tak terduga saat sinkronisasi. Coba lagi nanti.',
     },

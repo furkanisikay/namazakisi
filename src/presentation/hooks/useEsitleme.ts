@@ -124,6 +124,8 @@ export function esitlemeHataMetni(kod: EsitlemeHataKodu): string {
       return m.bozukVeri;
     case 'surumYeni':
       return m.surumYeni;
+    case 'surumEski':
+      return m.surumEski;
     case 'boyutAsimi':
       return m.boyutAsimi;
     default:

@@ -8,15 +8,17 @@
 
 import { Depolama } from '../../../data/local/Depolama';
 import {
+  eskiYedegiCoz,
   sifrele as sifreleGercek,
   coz as cozGercek,
   kontrolHesapla as kontrolHesaplaGercek,
 } from '../../../core/utils/yedekSifreleme';
+import * as eskiKutu from '../../../core/sifre/eskiKutu';
 import { yedekZarfiOlustur, zarfiCoz, yedeginiPaylas, mevcutVeriyiTopla } from '../YedeklemeServisi';
 import { YEDEK_AYAR_ALANLARI } from '../YedekBirlestirmeServisi';
 import { AZAMI_YEDEK_DOSYASI_BAYT } from '../../../core/yedek/yedekPayloadDogrula';
 import { ROZET_TANIMLARI } from '../../../core/types/SeriTipleri';
-import { YEDEK_BICIMI, YEDEK_SURUMU, YedekZarfi } from '../../../core/types';
+import { YEDEK_BICIMI, YEDEK_ZARF_SURUMU, YedekPayload, YedekZarfi } from '../../../core/types';
 import { DEPOLAMA_ANAHTARLARI } from '../../../core/constants/UygulamaSabitleri';
 
 // expo-file-system/legacy: klasik writeAsStringAsync + cacheDirectory mock'u.
@@ -107,6 +109,7 @@ jest.mock('../../../core/utils/yedekSifreleme', () => ({
       return null;
     }
   }),
+  eskiYedegiCoz: jest.fn((_n: string, v: string) => 'eski:' + v),
   kontrolHesapla: jest.fn(async (m: string) => 'sum-' + m.length),
 }));
 
@@ -196,7 +199,7 @@ describe('YedeklemeServisi — yedekZarfiOlustur', () => {
     const zarf = JSON.parse(zarfStr) as YedekZarfi;
 
     expect(zarf.bicim).toBe(YEDEK_BICIMI);
-    expect(zarf.surum).toBe(YEDEK_SURUMU);
+    expect(zarf.surum).toBe(YEDEK_ZARF_SURUMU);
     expect(zarf.sifreli).toBe(true);
     expect(typeof zarf.olusturulma).toBe('string');
     expect(typeof zarf.uygulamaSurumu).toBe('string');
@@ -292,7 +295,7 @@ describe('YedeklemeServisi — zarfiCoz', () => {
 
   it('geçerli zarfı tur-turu payload olarak çözer (namazGunleri tanımlı)', async () => {
     const zarfStr = await yedekZarfiOlustur();
-    const payload = await zarfiCoz(zarfStr);
+    const payload = (await zarfiCoz(zarfStr)) as YedekPayload | null;
 
     expect(payload).not.toBeNull();
     expect(payload!.namazGunleri['2026-06-14']).toEqual({ Sabah: true, 'Öğle': false });
@@ -318,10 +321,10 @@ describe('YedeklemeServisi — zarfiCoz', () => {
     expect(await zarfiCoz(JSON.stringify(zarf))).toBeNull();
   });
 
-  it('sürüm uygulamadan yeni ise (surum > YEDEK_SURUMU) null döner', async () => {
+  it('sürüm uygulamadan yeni ise (surum > YEDEK_ZARF_SURUMU) null döner', async () => {
     const zarfStr = await yedekZarfiOlustur();
     const zarf = JSON.parse(zarfStr) as YedekZarfi;
-    zarf.surum = YEDEK_SURUMU + 1;
+    zarf.surum = YEDEK_ZARF_SURUMU + 1;
     expect(await zarfiCoz(JSON.stringify(zarf))).toBeNull();
   });
 
@@ -396,6 +399,23 @@ describe('YedeklemeServisi — yedeginiPaylas', () => {
   });
 });
 
+describe('YedeklemeServisi — zarf sürümü 1 (eski şifreleme)', () => {
+  const eski = () => JSON.stringify({ ...JSON.parse(zarfla({ namazGunleri: {} })), surum: 1, veri: 'V', kontrol: 'sum-6' });
+
+  it('Android eski yedeği eski çözücüyle açmayı dener', async () => {
+    expect(await zarfiCoz(eski())).toBeNull(); // sahte çözücü JSON olmayan 'eski:V' döndürür
+    expect(eskiYedegiCoz).toHaveBeenCalledWith('N', 'V');
+  });
+
+  it('iPhone eskiSurum döner, çözmeyi denemez', async () => {
+    (eskiYedegiCoz as jest.Mock).mockClear();
+    const yerine = jest.replaceProperty(eskiKutu, 'ESKI_KUTU_VAR', false);
+    expect(await zarfiCoz(eski())).toBe('eskiSurum');
+    yerine.restore();
+    expect(eskiYedegiCoz).not.toHaveBeenCalled();
+  });
+});
+
 // ─── Denetim B-2 / B-3: zarf anahtarı sır değil → içerik daraltılır ─────────
 
 /** Kaynak koddaki açık anahtarla herkesin üretebileceği "geçerli" zarf (mock şifrelemeyle). */
@@ -403,7 +423,7 @@ const zarfla = (icerik: unknown): string => {
   const duzMetin = JSON.stringify(icerik);
   return JSON.stringify({
     bicim: YEDEK_BICIMI,
-    surum: YEDEK_SURUMU,
+    surum: YEDEK_ZARF_SURUMU,
     olusturulma: '2026-06-14T08:00:00.000Z',
     uygulamaSurumu: '0.0.0',
     sifreli: true,
@@ -481,7 +501,7 @@ describe('YedeklemeServisi — zarfiCoz içeriği daraltır (B-2 / B-3)', () => 
 
   it('NÖBETÇİ: uygulamanın ürettiği yedek çözülünce toplanan içerikle DERİN EŞİT (hiçbir alan kaybolmaz)', async () => {
     const toplanan = JSON.parse(JSON.stringify(await mevcutVeriyiTopla()));
-    const cozulen = await zarfiCoz(await yedekZarfiOlustur());
+    const cozulen = (await zarfiCoz(await yedekZarfiOlustur())) as YedekPayload | null;
     expect(cozulen).toEqual(toplanan);
     // Fikstür gerçekten dolu: boş içerik eşitliği hiçbir şey kanıtlamaz.
     expect(Object.keys(cozulen!.namazGunleri)).toHaveLength(2);
@@ -493,7 +513,7 @@ describe('YedeklemeServisi — zarfiCoz içeriği daraltır (B-2 / B-3)', () => 
   it('NÖBETÇİ: yedeğe yazılan her ayar alanı daraltıcının beyaz listesindedir (liste ayrışırsa ayar sessizce kaybolur)', async () => {
     const toplanan = await mevcutVeriyiTopla();
     expect(Object.keys(toplanan.ayarlar).sort()).toEqual([...YEDEK_AYAR_ALANLARI].sort());
-    const cozulen = await zarfiCoz(await yedekZarfiOlustur());
+    const cozulen = (await zarfiCoz(await yedekZarfiOlustur())) as YedekPayload | null;
     for (const alan of YEDEK_AYAR_ALANLARI) expect(cozulen!.ayarlar[alan]).toEqual(toplanan.ayarlar[alan]);
   });
 

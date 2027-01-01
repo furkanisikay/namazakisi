@@ -107,6 +107,7 @@ export const yedekleme: Sozluk['yedekleme'] = {
       parola: 'Inaonekana nenosiri lako la usawazishaji limebadilishwa kwenye kifaa kingine. Weka nenosiri jipya ili kuendelea.',
       bozukVeri: 'Kumbukumbu ya usawazishaji kwenye wingu haikuweza kusomwa. Haikuandikwa juu, ili kulinda data yako.',
       surumYeni: 'Kumbukumbu kwenye wingu iliundwa na toleo jipya zaidi la programu. Sasisha programu.',
+      surumEski: 'Nakala hii iliundwa na toleo la zamani la programu. Sasisha programu kwenye simu yako ya zamani kisha uhifadhi nakala tena.',
       boyutAsimi: 'Hifadhi yako ya wingu imejaa au kumbukumbu inazidi kikomo cha huduma.',
       bilinmiyor: 'Tatizo lisilotarajiwa limetokea wakati wa kusawazisha. Jaribu tena baadaye.',
     },

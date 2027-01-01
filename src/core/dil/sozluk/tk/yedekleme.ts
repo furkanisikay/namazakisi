@@ -107,6 +107,7 @@ export const yedekleme: Sozluk['yedekleme'] = {
       parola: 'Sinhronlamak parolyňyz başga enjamda üýtgedilen ýaly. Dowam etmek üçin täze paroly giriziň.',
       bozukVeri: 'Bulutdaky sinhronlamak ýazgysy okalmady. Maglumatlaryňyzy goramak üçin onuň üstünden ýazylmady.',
       surumYeni: 'Bulutdaky ýazgy programmanyň has täze wersiýasy tarapyndan döredildi. Programmany täzeläň.',
+      surumEski: 'Bu nusga programmanyň köne wersiýasy tarapyndan döredildi. Köne telefonyňyzda programmany täzeläp, gaýtadan nusga alyň.',
       boyutAsimi: 'Bulut ammaryňyz doly ýa-da ýazgy hyzmatyň çäginden geçýär.',
       bilinmiyor: 'Sinhronlananda garaşylmadyk mesele ýüze çykdy. Soňra gaýtadan synanyşyň.',
     },

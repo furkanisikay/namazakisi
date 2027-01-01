@@ -107,6 +107,7 @@ export const yedekleme: Sozluk['yedekleme'] = {
       parola: 'Duket se fjalëkalimi i sinkronizimit është ndryshuar në një pajisje tjetër. Shkruani fjalëkalimin e ri për të vazhduar.',
       bozukVeri: 'Regjistri i sinkronizimit në re nuk u lexua. Nuk u mbishkrua, për të mbrojtur të dhënat tuaja.',
       surumYeni: 'Regjistri në re është krijuar nga një version më i ri i aplikacionit. Përditësoni aplikacionin.',
+      surumEski: 'Kjo kopje është krijuar nga një version më i vjetër i aplikacionit. Përditësoni aplikacionin në telefonin tuaj të vjetër dhe bëni përsëri një kopje.',
       boyutAsimi: 'Hapësira juaj në re është plot ose regjistri e tejkalon kufirin e shërbimit.',
       bilinmiyor: 'Ndodhi një problem i papritur gjatë sinkronizimit. Provoni sërish më vonë.',
     },

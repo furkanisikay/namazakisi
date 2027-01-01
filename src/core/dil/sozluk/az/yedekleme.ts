@@ -108,6 +108,7 @@ export const yedekleme: Sozluk['yedekleme'] = {
       parola: 'Sinxronlaşma parolunuz başqa cihazda dəyişdirilmiş kimi görünür. Yeni parolu daxil edərək davam edə bilərsiniz.',
       bozukVeri: 'Buluddakı sinxronlaşma qeydi oxunmadı. Məlumatlarınızı qorumaq üçün üzərinə yazılmadı.',
       surumYeni: 'Buluddakı qeyd tətbiqin daha yeni versiyası ilə yaradılıb. Tətbiqi yeniləyin.',
+      surumEski: 'Bu nüsxə tətbiqin köhnə versiyası ilə yaradılıb. Köhnə telefonunuzda tətbiqi yeniləyib yenidən ehtiyat nüsxə çıxarın.',
       boyutAsimi: 'Bulud yaddaşınızda yer qalmayıb və ya qeyd xidmətin limitini aşır.',
       bilinmiyor: 'Sinxronlaşma zamanı gözlənilməz problem yarandı. Bir az sonra yenidən cəhd edin.',
     },

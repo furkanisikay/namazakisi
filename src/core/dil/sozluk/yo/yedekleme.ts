@@ -106,6 +106,7 @@ export const yedekleme: Sozluk['yedekleme'] = {
       parola: 'Ó dà bí ẹni pé a ti yí ọ̀rọ̀ aṣínà ìbámu yín padà lórí ẹ̀rọ mìíràn. Ẹ tẹ ọ̀rọ̀ aṣínà tuntun láti tẹ̀síwájú.',
       bozukVeri: 'A kò lè ka àkọsílẹ̀ ìbámu nínú àwọsánmà. A kò kọ lé e lórí, láti dáàbò bo dátà yín.',
       surumYeni: 'Ẹ̀dà ìṣàfilọ́lẹ̀ tuntun ló ṣẹ̀dá àkọsílẹ̀ nínú àwọsánmà. Ẹ ṣe àfikún ìṣàfilọ́lẹ̀.',
+      surumEski: 'Ẹ̀dà ìṣàfilọ́lẹ̀ àtijọ́ ló ṣẹ̀dá àfipamọ́ yìí. Ẹ ṣe àfikún ìṣàfilọ́lẹ̀ lórí fóònù àtijọ́ yín, kí ẹ sì tún ṣe àfipamọ́.',
       boyutAsimi: 'Ibi ìpamọ́ àwọsánmà yín ti kún tàbí àkọsílẹ̀ náà ti kọjá òdiwọ̀n iṣẹ́ náà.',
       bilinmiyor: 'Ìṣòro àìròtẹ́lẹ̀ kan wáyé nígbà ìbámu. Ẹ gbìyànjú lẹ́yìn náà.',
     },

@@ -110,6 +110,7 @@ export const yedekleme = {
       parola: 'Eşitleme parolanız başka bir cihazda değiştirilmiş görünüyor. Yeni parolayı girerek sürdürebilirsiniz.',
       bozukVeri: 'Buluttaki eşitleme kaydı okunamadı. Verilerinizi korumak için üzerine yazılmadı.',
       surumYeni: 'Buluttaki kayıt uygulamanın daha yeni bir sürümüyle oluşturulmuş. Uygulamayı güncelleyin.',
+      surumEski: 'Bu yedek uygulamanın eski bir sürümüyle oluşturulmuş. Eski telefonunuzda uygulamayı güncelleyip yeniden yedekleyin.',
       boyutAsimi: 'Bulut alanınızda yer kalmadı ya da kayıt hizmetin sınırını aşıyor.',
       bilinmiyor: 'Eşitleme sırasında beklenmeyen bir sorun oluştu. Daha sonra yeniden deneyin.',
     },

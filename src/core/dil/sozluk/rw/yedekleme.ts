@@ -107,6 +107,7 @@ export const yedekleme: Sozluk['yedekleme'] = {
       parola: 'Bigaragara ko ijambobanga ryanyu ryo guhuza ryahinduriwe ku kindi gikoresho. Mwandike ijambobanga rishya kugira ngo mukomeze.',
       bozukVeri: 'Inyandiko yo guhuza iri mu bicu ntiyashoboye gusomwa. Ntiyasimbujwe, kugira ngo amakuru yanyu arindwe.',
       surumYeni: 'Inyandiko iri mu bicu yakozwe na verisiyo nshya ya porogaramu. Muvugurure porogaramu.',
+      surumEski: 'Iyi kopi yakozwe na verisiyo ishaje ya porogaramu. Muvugurure porogaramu kuri telefone yanyu ishaje, mwongere mukore kopi.',
       boyutAsimi: 'Ububiko bwanyu bwo mu bicu bwuzuye cyangwa inyandiko irenze urugero rwa serivisi.',
       bilinmiyor: 'Habaye ikibazo kitari kitezwe mu guhuza. Mwongere mugerageze nyuma.',
     },

@@ -107,6 +107,7 @@ export const yedekleme: Sozluk['yedekleme'] = {
       parola: 'Mukhang pinalitan sa ibang device ang inyong sync password. Ilagay ang bagong password para magpatuloy.',
       bozukVeri: 'Hindi mabasa ang tala ng sync sa cloud. Hindi ito pinalitan, para maprotektahan ang inyong datos.',
       surumYeni: 'Ginawa ng mas bagong bersyon ng app ang tala sa cloud. I-update ang app.',
+      surumEski: 'Ginawa ang backup na ito ng lumang bersyon ng app. I-update ang app sa luma ninyong telepono at mag-backup muli.',
       boyutAsimi: 'Puno na ang inyong cloud storage o lumampas ang tala sa limitasyon ng serbisyo.',
       bilinmiyor: 'Nagkaroon ng hindi inaasahang problema habang nagsi-sync. Subukang muli mamaya.',
     },

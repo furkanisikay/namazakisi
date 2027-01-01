@@ -30,7 +30,7 @@ import {
   esitlemeDurumunuNormalizeEt,
   hataKodunaCevir,
 } from '../../core/esitleme/esitlemeTipleri';
-import { zarfiAc, zarfiAyristir, zarfOlustur } from '../../core/esitleme/esitlemeZarfi';
+import { ESITLEME_ZARF_SURUMU, zarfiAc, zarfiAyristir, zarfOlustur } from '../../core/esitleme/esitlemeZarfi';
 import {
   esitlemeIcerigineIndir,
   eskiSurumeYuklemeGerekliMi,
@@ -105,7 +105,7 @@ const yukle = async (
   kdf: KdfParametreleri
 ): Promise<string> => {
   const duzMetin = JSON.stringify(esitlemeIcerigineIndir(yerel));
-  const meta = await o.saglayici.yaz(zarfOlustur(duzMetin, anahtar, kdf, o.simdi()));
+  const meta = await o.saglayici.yaz(await zarfOlustur(duzMetin, anahtar, kdf, o.simdi()));
   return meta.etiket;
 };
 
@@ -115,7 +115,7 @@ const yukle = async (
  */
 export async function esitlemeTuru(
   o: EsitlemeOrtami,
-  durum: Pick<EsitlemeDurumu, 'sonEtiket' | 'sonOzet'>
+  durum: Pick<EsitlemeDurumu, 'sonEtiket' | 'sonOzet' | 'sonZarfSurumu'>
 ): Promise<TurSonucu> {
   try {
     const meta = await o.saglayici.meta();
@@ -132,7 +132,9 @@ export async function esitlemeTuru(
 
     // Uzak, son eşitlemeden beri DEĞİŞMEDİ: indirmeye gerek yok.
     if (durum.sonEtiket !== null && meta.etiket === durum.sonEtiket && durum.sonOzet) {
-      if (yerelOzet === durum.sonOzet) return { sonuc: { tur: 'guncel' } };
+      // Zarf biçimi yenilendiyse (iPhone) aynı içerik de yeniden yazılır: uzaktaki kayıt bu
+      // cihazda zaten birleşmiştir, eskisini açmak gerekmez.
+      if (yerelOzet === durum.sonOzet && durum.sonZarfSurumu === ESITLEME_ZARF_SURUMU) return { sonuc: { tur: 'guncel' } };
       const a = await o.anahtarAl(null);
       if (a.tur !== 'hazir') return a.tur === 'ertelendi' ? { sonuc: { tur: 'ertelendi' } } : hata('parolaGerekli');
       const etiket = await yukle(o, yerel, a.anahtar, a.kdf);
@@ -150,13 +152,13 @@ export async function esitlemeTuru(
 
     const ayr = zarfiAyristir(kayit.icerik);
     if (ayr.tur === 'bozuk') return hata('bozukVeri');
-    if (ayr.tur === 'surumYeni') return hata('surumYeni');
+    if (ayr.tur !== 'gecerli') return hata(ayr.tur);
 
     const a = await o.anahtarAl(ayr.zarf.kdf);
     if (a.tur === 'ertelendi') return { sonuc: { tur: 'ertelendi' } };
     if (a.tur !== 'hazir') return hata('parolaGerekli');
 
-    const duzMetin = zarfiAc(ayr.zarf, a.anahtar);
+    const duzMetin = await zarfiAc(ayr.zarf, a.anahtar);
     if (duzMetin === null) return hata('parolaYanlis');
     let ham: unknown;
     try {
@@ -285,6 +287,7 @@ const turuKos = async (secenek: EsitleSecenekleri): Promise<EsitlemeSonucu> => {
       ...guncel,
       sonEtiket: sonuc.etiket ?? guncel.sonEtiket,
       sonOzet: sonuc.ozet ?? guncel.sonOzet,
+      sonZarfSurumu: ESITLEME_ZARF_SURUMU,
       sonEsitleme: sonDeneme,
       sonDeneme,
       sonHata: null,
@@ -454,10 +457,10 @@ export const EsitlemeServisi = {
       if (kayit) {
         const ayr = zarfiAyristir(kayit.icerik);
         if (ayr.tur === 'bozuk') return { tur: 'hata', kod: 'bozukVeri' };
-        if (ayr.tur === 'surumYeni') return { tur: 'hata', kod: 'surumYeni' };
+        if (ayr.tur !== 'gecerli') return { tur: 'hata', kod: ayr.tur };
         kdf = ayr.zarf.kdf;
         anahtar = await anahtarTuret(arg.parola, kdf);
-        if (zarfiAc(ayr.zarf, anahtar) === null) return { tur: 'hata', kod: 'parolaYanlis' };
+        if ((await zarfiAc(ayr.zarf, anahtar)) === null) return { tur: 'hata', kod: 'parolaYanlis' };
       } else {
         kdf = yeniKdfParametreleri(rastgeleBaytlar);
         anahtar = await anahtarTuret(arg.parola, kdf);

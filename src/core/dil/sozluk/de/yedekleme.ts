@@ -107,6 +107,7 @@ export const yedekleme: Sozluk['yedekleme'] = {
       parola: 'Ihr Synchronisierungspasswort wurde offenbar auf einem anderen Gerät geändert. Geben Sie das neue Passwort ein, um fortzufahren.',
       bozukVeri: 'Der Synchronisierungseintrag in der Cloud konnte nicht gelesen werden. Zum Schutz Ihrer Daten wurde er nicht überschrieben.',
       surumYeni: 'Der Eintrag in der Cloud wurde mit einer neueren App-Version erstellt. Aktualisieren Sie die App.',
+      surumEski: 'Diese Sicherung wurde mit einer älteren App-Version erstellt. Aktualisieren Sie die App auf Ihrem alten Telefon und sichern Sie erneut.',
       boyutAsimi: 'Ihr Cloud-Speicher ist voll oder der Eintrag überschreitet das Limit des Dienstes.',
       bilinmiyor: 'Beim Synchronisieren ist ein unerwartetes Problem aufgetreten. Versuchen Sie es später erneut.',
     },

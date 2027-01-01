@@ -107,6 +107,7 @@ export const yedekleme: Sozluk['yedekleme'] = {
       parola: 'Da alama an canja kalmar sirrin daidaitawa a wata naʼura. Ku shigar da sabuwar kalmar sirri don ci gaba.',
       bozukVeri: 'Ba a iya karanta bayanin daidaitawa da ke gajimare ba. Ba a rubuta a kai ba, don kare bayananku.',
       surumYeni: 'Wata sabuwar sigar manhaja ce ta ƙirƙiri bayanin da ke gajimare. Ku sabunta manhajar.',
+      surumEski: 'Tsohuwar sigar manhaja ce ta ƙirƙiri wannan ajiyar. Ku sabunta manhajar a tsohuwar wayarku, sannan ku sake yin ajiya.',
       boyutAsimi: 'Maʼajiyar gajimarenku ta cika ko bayanin ya wuce iyakar sabis ɗin.',
       bilinmiyor: 'An sami matsalar da ba a zata ba yayin daidaitawa. Ku sake gwadawa daga baya.',
     },
