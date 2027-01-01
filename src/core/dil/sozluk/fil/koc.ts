@@ -15,6 +15,10 @@ export const koc = {
     baslik: 'Marinig nang malakas ang {vakit}',
     satir: '{gun} {saat}, {sure} bago matapos ang oras.',
   },
+  hafifDuzey: {
+    bildirimBaslik: 'Babawasan ko ba ang paalala?',
+    bildirimGovde: 'Isang beses lang bawat salah.',
+  },
   erkenHatirlatma: {
     bildirimBaslik: 'Sabihan ba kita nang mas maaga sa {vakit}?',
     bildirimGovde: 'Mas madaling isingit sa trabaho.',

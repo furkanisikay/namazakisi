@@ -246,10 +246,10 @@ describe('KibleSayfasi', () => {
     expect(getByTestId('kible-izin-satiri')).toBeTruthy();
   });
 
-  it('yükleniyor ve genel hata', () => {
+  it('yükleniyor ve genel hata', async () => {
     (useKible as jest.Mock).mockReturnValue(kibleDurumu({ yukleniyor: true }));
     const a = render(<KibleSayfasi />);
-    expect(a.getByText('Pusula başlatılıyor…')).toBeTruthy();
+    expect(await a.findByText('Pusula başlatılıyor…')).toBeTruthy();
     a.unmount();
     (useKible as jest.Mock).mockReturnValue(kibleDurumu({ hata: 'Kıble servisi başlatılamadı.' }));
     const b = render(<KibleSayfasi />);

@@ -1,0 +1,48 @@
+# tohum: ozellik
+# hazirlik: ilk-acilis
+# Yeni kuran kisinin yolu: iki soru (nerede, haber verelim mi), sonra seccadeden ana ekrana.
+# Hazirlik uygulama verisini siler (izinler dahil); bitiste bu dalin yayin derlemesiyle kurulum ve acilis kaydedilir.
+appId: com.furkanisikay.namazakisi
+---
+# Kayitta uygulama simgeden acilir gibi baslatilir (ACIK=1): maestro acarsa sistem logoyu gostermez.
+- runFlow:
+    when:
+      true: ${typeof ACIK === 'undefined'}
+    commands:
+      - launchApp:
+          stopApp: false
+          permissions:
+            all: unset
+- extendedWaitUntil:
+    visible:
+      id: "konum-bul"
+    timeout: 120000
+- waitForAnimationToEnd:
+    timeout: 4000
+- takeScreenshot: ozk/99-kurulum-1-konum
+- tapOn:
+    id: "konum-manuel"
+- extendedWaitUntil:
+    visible: "Ankara"
+    timeout: 15000
+- takeScreenshot: ozk/99-kurulum-1b-sehir
+- tapOn:
+    text: "Ankara"
+- extendedWaitUntil:
+    visible:
+      id: "haber-verin"
+    timeout: 15000
+- waitForAnimationToEnd:
+    timeout: 4000
+- takeScreenshot: ozk/99-kurulum-2-haber
+- tapOn:
+    id: "haber-verin"
+- extendedWaitUntil:
+    visible: "(Allow|İzin ver)"
+    timeout: 15000
+- takeScreenshot: ozk/99-kurulum-2b-izin
+- tapOn: "(Allow|İzin ver)"
+- extendedWaitUntil:
+    visible: "((Seri|Toparlanma modu): .*|Devam edin)"
+    timeout: 90000
+- takeScreenshot: ozk/99-kurulum-3-ilk-ana-ekran

@@ -168,7 +168,6 @@ export const genel: Sozluk['genel'] = {
     kapat: 'Xir',
     iptal: 'Ka noqo',
     yukleniyor: 'Waa la soo rarayaa',
-    yukleniyorUc: 'Waa la soo rarayaa...',
     azaltAciklamali: 'Yaree {ad}',
     artirAciklamali: 'Kordhi {ad}',
     basiliTut: 'Taabo oo hay si aad si dhakhso ah u beddesho',

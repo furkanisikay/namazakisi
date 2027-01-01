@@ -168,7 +168,6 @@ export const genel: Sozluk['genel'] = {
     kapat: 'Cufaa',
     iptal: 'Dhiisaa',
     yukleniyor: "Fe'amaa jira",
-    yukleniyorUc: "Fe'amaa jira...",
     azaltAciklamali: "{ad} hir'isaa",
     artirAciklamali: '{ad} dabalaa',
     basiliTut: 'Saffisaan jijjiiruuf dheeressaa tuqaa',

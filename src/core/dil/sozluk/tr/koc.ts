@@ -21,6 +21,10 @@ export const koc = {
     baslik: '{vakit} vaktini sesli duyun',
     satir: '{gun} {saat}, vaktin çıkmasına {sure} kala söyler.',
   },
+  hafifDuzey: {
+    bildirimBaslik: 'Daha az hatırlatayım mı?',
+    bildirimGovde: 'Her vakitte bir kez söylerim.',
+  },
   erkenHatirlatma: {
     bildirimBaslik: '{vakit} vaktini erkenden söyleyeyim mi?',
     bildirimGovde: 'İşin arasına sığdırmak kolaylaşır.',

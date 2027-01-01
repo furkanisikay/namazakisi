@@ -21,7 +21,6 @@ export const kaza: Sozluk['kaza'] = {
     kaydedilemedi: 'Qada-bönen kunde inte sparas. Du kan markera den i Qada-loggen.',
   },
 
-  yukleniyor: 'Läser in...',
   gunAy: '{gun} {ay}',
   sonGun: cogul({ one: 'Senaste {n} dagen', other: 'Senaste {n} dagarna' }),
   kalanKazaOk: 'Qada kvar {eski} → {yeni}',

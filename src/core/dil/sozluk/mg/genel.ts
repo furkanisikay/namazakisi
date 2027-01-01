@@ -168,7 +168,6 @@ export const genel: Sozluk['genel'] = {
     kapat: 'Hidio',
     iptal: 'Foano',
     yukleniyor: 'Ampidirina',
-    yukleniyorUc: 'Ampidirina...',
     azaltAciklamali: 'Ahena ny {ad}',
     artirAciklamali: 'Ampitomboy ny {ad}',
     basiliTut: 'Tsindrio ela raha hanova haingana',

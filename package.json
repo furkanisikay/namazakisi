@@ -1,6 +1,6 @@
 {
   "name": "namazakisi",
-  "version": "0.101.1",
+  "version": "0.102.0",
   "description": "Free & Open Source Prayer App (Sadaqah Jariyah)",
   "license": "GPL-3.0",
   "main": "index.ts",
@@ -116,9 +116,6 @@
   "expo": {
     "autolinking": {
       "android": {
-        "exclude": [
-          "expo-splash-screen"
-        ],
         "buildFromSource": [
           "expo-camera"
         ]

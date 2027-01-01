@@ -193,3 +193,17 @@ it.each([[360, 328 / 1.5], [440, 260], [800, 260]])('%i genişlikte resim düğm
     await screen.unmount();
     Dimensions.set({ window: eski });
 });
+
+it('daha az hatırlatma: tek dokunuşla Hafif düzeye geçer, geri alınca eski düzen birebir döner', async () => {
+    const { store } = await ac({ id: 'hafifDuzey', vakit: 'ogle' });
+    const once = store.getState().muhafiz;
+    expect(screen.getByText('Hatırlatma düzeyi: Hafif')).toBeTruthy();
+    await fireEvent.press(screen.getByTestId('koc-birincil'));
+    await waitFor(() => expect(screen.getByText('Ayarlandı')).toBeTruthy());
+    expect(store.getState().muhafiz.yogunluk).toBe('hafif');
+    expect(store.getState().muhafiz.matris!.ogle.seviyeler).toHaveLength(HATIRLATMA_PRESETLERI.hafif.seviyeler.length);
+    expect(mockKabul).toHaveBeenCalledWith('hafifDuzey', expect.any(String));
+    await fireEvent.press(screen.getByTestId('koc-ikincil'));
+    await waitFor(() => expect(store.getState().muhafiz.yogunluk).toBe(once.yogunluk));
+    expect(store.getState().muhafiz.matris).toEqual(once.matris);
+});

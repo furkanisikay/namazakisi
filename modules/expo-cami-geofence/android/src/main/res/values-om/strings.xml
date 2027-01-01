@@ -31,4 +31,12 @@
 
     <string name="camigeofence_mod_kural_adi">Salaata</string>
     <string name="camigeofence_mod_tetik_aciklama">Namaz Akışı yeroo khutbaa Jimaataa, masjiida keessatti ykn yeroo yeroon salaataa gahu bana</string>
+
+    <string name="camigeofence_tanit_govde">Yeroo keessa jirtan al tokko tuqaa, bilbilli keessan kutaa sana ni barata.</string>
+    <string name="camigeofence_eylem_icindeyim">Amma keessa jira</string>
+    <string name="camigeofence_eylem_icinde_degilim">Keessa hin jiru</string>
+    <string name="camigeofence_tanindi_baslik">%1$s beekameera</string>
+    <string name="camigeofence_tanindi_govde">Bilbila keessan kiisii keessa kaa’uu dandeessu.</string>
+    <string name="camigeofence_taninmadi_baslik">%1$s hin beekamne</string>
+    <string name="camigeofence_taninmadi_govde">Wi-Fi banaa, sana booda irra deebi’aa yaalaa.</string>
 </resources>

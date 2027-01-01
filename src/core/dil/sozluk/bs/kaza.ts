@@ -21,7 +21,6 @@ export const kaza: Sozluk['kaza'] = {
     kaydedilemedi: 'Kada-namaz nije sačuvan. Možete ga označiti u evidenciji kada-namaza.',
   },
 
-  yukleniyor: 'Učitavanje...',
   gunAy: '{gun}. {ay}',
   sonGun: cogul({ one: 'Posljednji {n} dan', few: 'Posljednja {n} dana', other: 'Posljednjih {n} dana' }),
   kalanKazaOk: 'Preostalo kada-namaza {eski} → {yeni}',

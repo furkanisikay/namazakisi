@@ -81,7 +81,7 @@
     },
     "name": "Namaz Akisi",
     "slug": "namazakisi",
-    "version": "0.101.1",
+    "version": "0.102.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
@@ -148,7 +148,7 @@
         "android.permission.MODIFY_AUDIO_SETTINGS",
         "android.permission.WAKE_LOCK"
       ],
-      "versionCode": 205
+      "versionCode": 207
     },
     "web": {
       "favicon": "./assets/favicon.png"
@@ -334,8 +334,13 @@
         "expo-splash-screen",
         {
           "image": "./assets/splash-icon.png",
+          "imageWidth": 120,
           "resizeMode": "contain",
-          "backgroundColor": "#4CAF50"
+          "backgroundColor": "#FAFAFA",
+          "dark": {
+            "image": "./assets/splash-icon.png",
+            "backgroundColor": "#121212"
+          }
         }
       ]
     ],

@@ -15,6 +15,10 @@ export const koc = {
     baslik: '{vakit} sagaleen dhagahaa',
     satir: '{gun} {saat}, {sure} dura osoo yeroon hin dhumin.',
   },
+  hafifDuzey: {
+    bildirimBaslik: 'Yaadachiisa siif xiqqeessuu?',
+    bildirimGovde: 'Salaata hundaaf al tokko qofa.',
+  },
   erkenHatirlatma: {
     bildirimBaslik: '{vakit} dursee siif himuu?',
     bildirimGovde: 'Hojii gidduutti galchuun ni salphata.',

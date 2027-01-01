@@ -1,6 +1,7 @@
 package com.furkanisikay.namazakisi.wear
 
 import android.app.AlarmManager
+import android.app.NotificationManager
 import android.app.PendingIntent
 import android.content.BroadcastReceiver
 import android.content.ComponentName
@@ -10,6 +11,7 @@ import android.net.Uri
 import android.os.Build
 import androidx.core.app.NotificationCompat
 import com.furkanisikay.namazakisi.cekirdek.MuhafizPlanKimligi
+import com.furkanisikay.namazakisi.cekirdek.TeslimSahipligi
 import com.furkanisikay.namazakisi.kildim.BildirimKildimIsleyici
 import com.furkanisikay.namazakisi.kildim.EskiErteleYaniti
 import com.furkanisikay.namazakisi.kildim.NafileKildimIsleyici
@@ -115,6 +117,12 @@ class KopruEtiketliBildirimServisi : NotificationsService() {
             // Resimli kart: JS planlarken `data.kart` yazdıysa giydirilir; yoksa düz kalır.
             bildirim = BildirimKarti.giydir(context, bildirim, notification.notificationRequest?.content?.body)
             val kimlik = notification.notificationRequest?.identifier ?: return bildirim
+            // Uygulama kapalıyken de aynı vaktin hatırlatmaları üst üste birikmesin.
+            try {
+                eskiGrubuKaldir(context, kimlik)
+            } catch (_: Exception) {
+                // Kaldırılamazsa yeni bildirim yine gösterilir.
+            }
             // Otomasyon "vakit çıkıyor" olayı (issue #278): muhafızın ≤45 dk kala ilk
             // plan bildirimi. Ayrı alarm yok; koşul paketi yoksa hiçbir şey yapmaz.
             OtomasyonOlaylari.muhafizUyarisi(context, kimlik)
@@ -203,6 +211,16 @@ class KopruEtiketliBildirimServisi : NotificationsService() {
                 ekler.putCharSequence(anahtar, metin.rakamla(sifir))
             }
             bildirim.tickerText = bildirim.tickerText?.rakamla(sifir)
+        }
+
+        /** Aynı gösterim grubundan duran eski bildirimleri kaldırır (expo bildirimi kimliğiyle etiketler). */
+        fun eskiGrubuKaldir(context: Context, kimlik: String) {
+            val grup = TeslimSahipligi.gosterimGrubu(kimlik) ?: return
+            val yonetici = context.getSystemService(Context.NOTIFICATION_SERVICE) as? NotificationManager ?: return
+            for (duran in yonetici.activeNotifications) {
+                val etiket = duran.tag ?: continue
+                if (etiket != kimlik && TeslimSahipligi.gosterimGrubu(etiket) == grup) yonetici.cancel(etiket, duran.id)
+            }
         }
 
         fun koprulemeEtiketiEkle(context: Context, bildirim: android.app.Notification) {

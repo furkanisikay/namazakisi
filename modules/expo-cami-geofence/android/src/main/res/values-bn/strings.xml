@@ -32,4 +32,12 @@
 
     <string name="camigeofence_mod_kural_adi">নামাজ</string>
     <string name="camigeofence_mod_tetik_aciklama">জুমার খুতবার সময়, মসজিদে থাকলে বা নামাজের ওয়াক্ত শুরু হলে Namaz Akışı এটি চালু করে</string>
+
+    <string name="camigeofence_tanit_govde">ভেতরে থাকা অবস্থায় একবার ট্যাপ করুন, আপনার ফোন ঘরটি শিখে নেবে।</string>
+    <string name="camigeofence_eylem_icindeyim">আমি এখন ভেতরে আছি</string>
+    <string name="camigeofence_eylem_icinde_degilim">আমি ভেতরে নেই</string>
+    <string name="camigeofence_tanindi_baslik">%1$s চেনা হয়েছে</string>
+    <string name="camigeofence_tanindi_govde">আপনি ফোন পকেটে রাখতে পারেন।</string>
+    <string name="camigeofence_taninmadi_baslik">%1$s চেনা যায়নি</string>
+    <string name="camigeofence_taninmadi_govde">Wi-Fi চালু করুন, তারপর আবার চেষ্টা করুন।</string>
 </resources>

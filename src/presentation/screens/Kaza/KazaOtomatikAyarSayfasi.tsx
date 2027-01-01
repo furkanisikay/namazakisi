@@ -17,6 +17,7 @@ import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { View, Text, ScrollView, TouchableOpacity, StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useNavigation } from '@react-navigation/native';
+import { Yukleniyor } from '../../components/ortak/BosDurum';
 import { YonluIkon } from '../../components/common/YonluIkon';
 import { useRenkler } from '../../../core/theme';
 import { useAppDispatch, useAppSelector } from '../../store/hooks';
@@ -133,7 +134,7 @@ export const KazaOtomatikAyarSayfasi: React.FC = () => {
   if (!kazaDurumu || !oto) {
     return (
       <SafeAreaView style={[stiller.kap, { backgroundColor: renkler.arkaplan }]} edges={['bottom', 'left', 'right']}>
-        <Text style={[stiller.yukleniyor, { color: renkler.metinIkincil }]}>{sozluk.yukleniyor}</Text>
+        <Yukleniyor style={{ flex: 1 }} />
       </SafeAreaView>
     );
   }
@@ -310,7 +311,6 @@ export const KazaOtomatikAyarSayfasi: React.FC = () => {
 const stiller = StyleSheet.create({
   kap: { flex: 1 },
   icerik: { padding: 16, paddingBottom: 32 },
-  yukleniyor: { textAlign: 'center', marginTop: 32, fontSize: 15 },
   ozet: { fontSize: 14, lineHeight: 20, marginBottom: 12, marginHorizontal: 4 },
   anahtarSatiri: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   esnek: { flex: 1 },

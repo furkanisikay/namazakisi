@@ -15,6 +15,10 @@ export const koc = {
     baslik: 'Dëgjoni {vakit} me zë',
     satir: '{gun} në {saat}, {sure} para se të dalë koha.',
   },
+  hafifDuzey: {
+    bildirimBaslik: 'Të të kujtoj më rrallë?',
+    bildirimGovde: 'Vetëm një herë për çdo namaz.',
+  },
   erkenHatirlatma: {
     bildirimBaslik: 'Të të kujtoj më herët për {vakit}?',
     bildirimGovde: 'Më lehtë gjen vend mes punës.',

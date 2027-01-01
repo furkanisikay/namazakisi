@@ -32,4 +32,12 @@
 
     <string name="camigeofence_mod_kural_adi">Gebet</string>
     <string name="camigeofence_mod_tetik_aciklama">Namaz Akışı schaltet ihn während der Freitagspredigt, in der Moschee oder zu Beginn einer Gebetszeit ein</string>
+
+    <string name="camigeofence_tanit_govde">Tippen Sie einmal, wenn Sie drinnen sind, damit Ihr Telefon den Raum lernt.</string>
+    <string name="camigeofence_eylem_icindeyim">Ich bin jetzt drinnen</string>
+    <string name="camigeofence_eylem_icinde_degilim">Ich bin nicht drinnen</string>
+    <string name="camigeofence_tanindi_baslik">%1$s erkannt</string>
+    <string name="camigeofence_tanindi_govde">Sie können Ihr Telefon in die Tasche stecken.</string>
+    <string name="camigeofence_taninmadi_baslik">%1$s nicht erkannt</string>
+    <string name="camigeofence_taninmadi_govde">Schalten Sie WLAN ein und versuchen Sie es dann erneut.</string>
 </resources>

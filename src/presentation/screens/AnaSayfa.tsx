@@ -1,3 +1,4 @@
+import { Yukleniyor } from '../components/ortak/BosDurum';
 import { useHatirlatmaKapisi } from '../hooks/useHatirlatmaKapisi';
 import * as React from 'react';
 import { useEffect, useCallback, useRef, useState, useMemo } from 'react';
@@ -12,7 +13,8 @@ import { namazlariYukle, namazDurumunuDegistir, tumNamazlariTamamla, tumNamazlar
 import { seriVerileriniYukle, seriKontrolet, puanlamayiYenidenHesapla, kutlamayiKaldir, seriOzetiSelector, ilkKutlamaSelector } from '../store/seriSlice';
 import { useKonumYenile } from '../hooks/useKonumYenile';
 import { useCemaatIpucu } from '../hooks/useCemaatIpucu';
-import { YuklemeGostergesi, KutlamaAnimasyonu, KutlamaModal, AnimasyonluButon, ToparlanmaModal } from '../components';
+import { acilisEkraniHazir } from '../components/acilis/acilisDurumu';
+import { KutlamaAnimasyonu, KutlamaModal, AnimasyonluButon, ToparlanmaModal } from '../components';
 import { HomeHeader } from '../components/home/HomeHeader';
 import { DunEksikKarti } from '../components/home/DunEksikKarti';
 import { GunTamamMesaji } from '../components/home/GunTamamMesaji';
@@ -1284,9 +1286,17 @@ export const AnaSayfa: React.FC = () => {
     );
   };
 
+  // Açılıştaki seccadeden ana ekrana, gösterilecek bir şey varken girilir.
+  const ekranHazir = sade.yuklendi && (!!gunlukNamazlar || !!hata);
+  useEffect(() => {
+    if (!ekranHazir) return;
+    const kare = requestAnimationFrame(acilisEkraniHazir);
+    return () => cancelAnimationFrame(kare);
+  }, [ekranHazir]);
+
   // Sade görünüm ayarı diskten okunmadan karar verilmez (normal ekran bir an görünüp
   // sade görünüme zıplamasın).
-  if (!sade.yuklendi) return <View className="flex-1 justify-center items-center" style={{ backgroundColor: renkler.arkaplan }}><YuklemeGostergesi mesaj={ma.sayfa.yukleniyor} /></View>;
+  if (!sade.yuklendi) return <View className="flex-1 justify-center items-center" style={{ backgroundColor: renkler.arkaplan }}><Yukleniyor /></View>;
 
   // ---- Sade görünüm (issue #295): tek ekran; işaretleme ve modallar ana ekranla AYNI ----
   // Günün selamı (cuma, kandil, Ramazan…) — saf ve ucuz; değer dizeyle karşılaştırılır,
@@ -1356,7 +1366,7 @@ export const AnaSayfa: React.FC = () => {
     );
   }
 
-  if (yukleniyor && !gunlukNamazlar) return <View className="flex-1 justify-center items-center" style={{ backgroundColor: renkler.arkaplan }}><YuklemeGostergesi mesaj={ma.sayfa.yukleniyor} /></View>;
+  if (yukleniyor && !gunlukNamazlar) return <View className="flex-1 justify-center items-center" style={{ backgroundColor: renkler.arkaplan }}><Yukleniyor /></View>;
   if (hata && !gunlukNamazlar) return <View className="flex-1 justify-center items-center p-6" style={{ backgroundColor: renkler.arkaplan }}><Text className="text-red-500 mb-4">{hata}</Text><AnimasyonluButon metin={ma.sayfa.tekrarDene} ikon="🔄" onPress={() => namazlariGetir(mevcutTarih)} tip="birincil" /></View>;
 
   return (

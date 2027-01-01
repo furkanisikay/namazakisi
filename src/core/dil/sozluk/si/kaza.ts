@@ -25,7 +25,6 @@ export const kaza: Sozluk['kaza'] = {
     kaydedilemedi: 'අතපසු සලාතය සුරැකිය නොහැකි විය. එය අතපසු සලාත් ලේඛනයේ සලකුණු කළ හැක.',
   },
 
-  yukleniyor: 'පූරණය වෙමින්...',
   gunAy: '{ay} {gun}',
   sonGun: cogul({ one: 'අවසන් දින {n}', other: 'අවසන් දින {n}' }),
   kalanKazaOk: 'ඉතිරි අතපසු සලාත් {eski} → {yeni}',

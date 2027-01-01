@@ -4,14 +4,17 @@
  * `BosDurum`: büyük tonlu ikon + bir cümle NEDEN + (varsa) tek düğme NE YAPMALI.
  * Nedeni yanlış söylemeyin (izin yoksa "veri yok" demeyin — `DurumSatiri` kullanın).
  *
- * `Yukleniyor`: gerçek bekleme sırasında dönen gösterge + fiil ("Konum alınıyor").
+ * `Yukleniyor`: gerçek bekleme sırasında dokunan seccade şeridi + (varsa) fiil ("Konum alınıyor").
+ * Uygulamadaki tek sayfa bekleme görüntüsü budur (düğme içindeki küçük çember ayrı).
  * Kısa işlerde FLAŞ etmesin diye `gecikmeMs` (400) dolmadan HİÇBİR ŞEY çizmez; sonsuz
  * döngü yalnız iş sürerken vardır (dürüst bekleme), iş bitince bileşen kalkar.
  */
 import * as React from 'react';
-import { ActivityIndicator, Text, TouchableOpacity, View, type StyleProp, type ViewStyle } from 'react-native';
+import { Animated, Image, Text, TouchableOpacity, View, type ImageSourcePropType, type StyleProp, type ViewStyle } from 'react-native';
 import FontAwesome5 from '@expo/vector-icons/FontAwesome5';
 import { useRenkler } from '../../../core/theme';
+import { useDonguAcik, useDonguAnimasyonu } from '../hareket/dongu';
+import { EGRI } from '../hareket/sureler';
 import { IkonCipi } from './IkonCipi';
 import { useMetin } from '../../hooks/useMetin';
 
@@ -85,10 +88,40 @@ export const Yukleniyor: React.FC<YukleniyorProps> = ({ metin, gecikmeMs = YUKLE
             accessibilityRole="progressbar"
             accessibilityLabel={metin ?? varsayilanMetin}
             accessibilityState={{ busy: true }}
-            style={[{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center', paddingVertical: 24 }, style]}
+            style={[{ alignItems: 'center', justifyContent: 'center', paddingVertical: 24 }, style]}
         >
-            <ActivityIndicator color={renkler.birincil} />
-            {metin ? <Text style={{ marginLeft: 10, fontSize: 14, color: renkler.metinIkincil }}>{metin}</Text> : null}
+            <Dokuma />
+            {metin ? <Text style={{ marginTop: 12, fontSize: 14, textAlign: 'center', color: renkler.metinIkincil }}>{metin}</Text> : null}
         </View>
     );
 };
+
+const DOKUMA_ENI = 170;
+const DOKUMA_BOYU = 60;
+const ILMEK = 6;
+
+/** Bekleme görüntüsü: seccade şeridi motif motif dokunur. Azaltılmış harekette şerit bütün durur. */
+const Dokuma: React.FC = () => {
+    const ilerleme = React.useRef(new Animated.Value(1)).current;
+    useDonguAnimasyonu(
+        useDonguAcik(),
+        () => {
+            ilerleme.setValue(1 / ILMEK);
+            const adimlar = Array.from({ length: ILMEK - 1 }, (_, i) =>
+                Animated.timing(ilerleme, { toValue: (i + 2) / ILMEK, duration: 170, delay: 170, easing: EGRI.giris, useNativeDriver: true }),
+            );
+            return Animated.sequence([Animated.timing(ilerleme, { toValue: 1 / ILMEK, duration: 0, useNativeDriver: true }), ...adimlar, Animated.delay(700)]);
+        },
+        () => ilerleme.setValue(1),
+    );
+    const kayma = (yon: 1 | -1) => ilerleme.interpolate({ inputRange: [0, 1], outputRange: [-DOKUMA_ENI * yon, 0] });
+    return (
+        <Animated.View style={{ width: DOKUMA_ENI, height: DOKUMA_BOYU, overflow: 'hidden', transform: [{ translateX: kayma(1) }] }}>
+            <Animated.View style={{ transform: [{ translateX: kayma(-1) }] }}>
+                <Image source={DOKUMA} style={{ width: DOKUMA_ENI, height: DOKUMA_BOYU }} fadeDuration={0} />
+            </Animated.View>
+        </Animated.View>
+    );
+};
+
+const DOKUMA: ImageSourcePropType = require('../../../../assets/seccade/dokuma.webp');

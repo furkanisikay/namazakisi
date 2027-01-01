@@ -32,4 +32,12 @@
 
     <string name="camigeofence_mod_kural_adi">Namoz</string>
     <string name="camigeofence_mod_tetik_aciklama">Namaz Akışı uni juma xutbasi paytida, masjidda yoki namoz vaqti kirganda yoqadi</string>
+
+    <string name="camigeofence_tanit_govde">Ичкарида бўлганингизда бир марта босинг, телефонингиз хонани ўргансин.</string>
+    <string name="camigeofence_eylem_icindeyim">Ҳозир ичкаридаман</string>
+    <string name="camigeofence_eylem_icinde_degilim">Ичкарида эмасман</string>
+    <string name="camigeofence_tanindi_baslik">%1$s танилди</string>
+    <string name="camigeofence_tanindi_govde">Телефонингизни чўнтагингизга солишингиз мумкин.</string>
+    <string name="camigeofence_taninmadi_baslik">%1$s танилмади</string>
+    <string name="camigeofence_taninmadi_govde">Wi-Fi’ни ёқинг, кейин қайта уриниб кўринг.</string>
 </resources>

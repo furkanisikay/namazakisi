@@ -32,4 +32,12 @@
 
     <string name="camigeofence_mod_kural_adi">Iswala</string>
     <string name="camigeofence_mod_tetik_aciklama">Namaz Akışı ibifungura mu nyigisho ya Ijuma, ku musigiti cyangwa igihe cy’iswala gitangiye</string>
+
+    <string name="camigeofence_tanit_govde">Mukande rimwe muri imbere kugira ngo telefoni yige icyumba.</string>
+    <string name="camigeofence_eylem_icindeyim">Ndi imbere ubu</string>
+    <string name="camigeofence_eylem_icinde_degilim">Sindi imbere</string>
+    <string name="camigeofence_tanindi_baslik">%1$s: hamenyekanye</string>
+    <string name="camigeofence_tanindi_govde">Mushobora gushyira telefoni mu mufuka.</string>
+    <string name="camigeofence_taninmadi_baslik">%1$s: ntihamenyekanye</string>
+    <string name="camigeofence_taninmadi_govde">Mufungure Wi-Fi, hanyuma mwongere mugerageze.</string>
 </resources>

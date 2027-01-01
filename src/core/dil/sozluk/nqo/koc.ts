@@ -15,6 +15,10 @@ export const koc = {
     baslik: '{vakit} ߠߊߡߍ߲߫ ߞߊ߲ ߠߊ߫',
     satir: '{gun} {saat}߸ {sure} ߕߎߡߊ ߓߊ߲ ߢߍ߫߹',
   },
+  hafifDuzey: {
+    bildirimBaslik: 'ߤߊߞߌߟߌߖߌߜߌ߲ ߞߋߟߋ߲߫؟',
+    bildirimGovde: 'ߤߊߞߌߟߌߖߌߜߌ߲ ߘߊߞߎ߲: ߣߐߜߐߡߊ߲',
+  },
   erkenHatirlatma: {
     bildirimBaslik: 'ߒ ߦߋ߫ {vakit} ߝߐ߫ ߖߏߣߊ߫؟',
     bildirimGovde: 'ߊ߬ ߟߊߘߏ߲߬ ߣߐ߭ ߓߊ߯ߙߊ ߕߍߡߊ߫߹',

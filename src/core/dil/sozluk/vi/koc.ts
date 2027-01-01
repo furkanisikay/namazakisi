@@ -15,6 +15,10 @@ export const koc = {
     baslik: 'Nghe đọc to giờ {vakit}',
     satir: '{gun} {saat}, trước khi hết giờ {sure}.',
   },
+  hafifDuzey: {
+    bildirimBaslik: 'Tôi nhắc bạn ít hơn nhé?',
+    bildirimGovde: 'Mỗi lễ cầu nguyện chỉ một lần.',
+  },
   erkenHatirlatma: {
     bildirimBaslik: 'Để tôi nhắc {vakit} sớm hơn nhé?',
     bildirimGovde: 'Dễ sắp xếp giữa công việc hơn.',

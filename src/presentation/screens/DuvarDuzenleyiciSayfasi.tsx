@@ -26,6 +26,7 @@ import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Circle, Path, Polygon, Rect } from 'react-native-svg';
+import { Yukleniyor } from '../components/ortak/BosDurum';
 import { useRenkler } from '../../core/theme';
 import { bicim } from '../../core/dil/aktifDil';
 import {
@@ -449,7 +450,7 @@ export const DuvarDuzenleyiciSayfasi: React.FC = () => {
   if (!taslak) {
     return (
       <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: renkler.arkaplan }}>
-        <ActivityIndicator color={renkler.birincil} />
+        <Yukleniyor />
       </View>
     );
   }

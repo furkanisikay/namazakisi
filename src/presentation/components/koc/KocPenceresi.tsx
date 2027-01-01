@@ -16,7 +16,7 @@ import { cikisParcalari, saatYaz } from '../../../core/koc/oneriMetni';
 import { ERKEN_YATSI_ONCE_DK, girisYonluMu, hatirlatmayiOneAl, ilkSesliOkuma, type KocOneriEki, sesliAcikMi, sesliOkumayiAc, sesliOkumayiKapat, siradakiPlan, yatsiyiErkeneAl } from '../../../core/koc/oneriler';
 import type { YatisAyarlari } from '../../../core/yatis/yatisAyarlari';
 import { ilkSabahAlarmi } from '../../../core/koc/sabahAlarmiOnerisi';
-import { sabahAlarminiAc, sabahAlarminiKapat, vaktinYonunuDegistir } from '../../../core/muhafiz/matrisIslemleri';
+import { presetUygula, sabahAlarminiAc, sabahAlarminiKapat, vaktinYonunuDegistir } from '../../../core/muhafiz/matrisIslemleri';
 import type { MuhafizMatrisi, MuhafizVakti } from '../../../core/muhafiz/matrisTipleri';
 import { muhafizMatrisiniCoz } from '../../../core/muhafiz/motorAdaptoru';
 import { NAFILE_ADLARI } from '../../../core/nafile/nafileTipleri';
@@ -30,7 +30,7 @@ import { useHareketAzalt } from '../../hooks/useHareketAzalt';
 import { useMetin } from '../../hooks/useMetin';
 import { useMuhafizPlanlama } from '../../hooks/useMuhafizPlanlama';
 import { useAppDispatch, useAppSelector } from '../../store/hooks';
-import { HATIRLATMA_PRESETLERI, matrisiGuncelle } from '../../store/muhafizSlice';
+import { HATIRLATMA_PRESETLERI, matrisiGuncelle, muhafizAyarlariniGuncelle } from '../../store/muhafizSlice';
 import { nafileAyariniGuncelle } from '../../store/nafileSlice';
 import { yatisHatirlatmaAyariniGuncelle, yatisHatirlatmaAyarlariniYukle } from '../../store/yatisHatirlatmaSlice';
 
@@ -50,7 +50,7 @@ const RESIMLER = {
     aksam: require('../../../../assets/bildirim/aksam.jpg'),
     yatsi: require('../../../../assets/bildirim/yatsi.jpg'),
 } as const;
-const IKONLAR = { bayramSonrasi: 'bell', gunKisaliyor: 'clock', erkenYatsi: 'moon', sabahAlarmi: 'bell', sesliOkuma: 'volume-up', erkenHatirlatma: 'clock', kusluk: 'sun' } as const;
+const IKONLAR = { bayramSonrasi: 'bell', hafifDuzey: 'bell-slash', gunKisaliyor: 'clock', erkenYatsi: 'moon', sabahAlarmi: 'bell', sesliOkuma: 'volume-up', erkenHatirlatma: 'clock', kusluk: 'sun' } as const;
 
 /** Bildirimin resmi; simge bir kez çalar gibi sallanır. */
 const Sahne: React.FC<{ kuruldu: boolean; resim: number; ikon: string }> = ({ kuruldu, resim, ikon }) => {
@@ -114,6 +114,9 @@ export const KocPenceresi: React.FC<{ oneri: KocPenceresiOnerisi; onKapat: () =>
     // Bildirimden soğuk açılışta ayarlar henüz okunmamıştır (`aktif: false` başlangıç hâli): varsayılan
     // matris üzerine yazılırsa kişinin ayarı silinir. Öneri zaten yalnız muhafız açıkken gelir.
     const kusluk = oneri.id === 'kusluk';
+    const hafif = oneri.id === 'hafifDuzey';
+    /** Geri alınca dönülecek düzey. */
+    const oncekiDuzey = React.useRef<Pick<typeof muhafiz, 'yogunluk' | 'matris'> | null>(null);
     const yatsi = oneri.id === 'erkenYatsi';
     const yatis = useAppSelector((d) => d.yatisHatirlatma.ayarlar);
     /** Geri alınca dönülecek ayar; diskten okunana kadar pencere çizilmez. */
@@ -125,7 +128,7 @@ export const KocPenceresi: React.FC<{ oneri: KocPenceresiOnerisi; onKapat: () =>
     const hazir = kusluk ? nafile.yuklendi : yatsi ? oncekiYatis !== null : muhafiz.aktif;
     useDonanimGeriTusu(hazir, onKapat);
 
-    const kuruldu = kusluk ? nafile.ayarlar.hatirlatmalar.kusluk.aktif : yatsi ? yatis.aktif : matrisAcik(oneri, matris);
+    const kuruldu = kusluk ? nafile.ayarlar.hatirlatmalar.kusluk.aktif : yatsi ? yatis.aktif : hafif ? muhafiz.yogunluk === 'hafif' : matrisAcik(oneri, matris);
 
     /** İlk çalacağı ya da söyleyeceği an; kapalı hâli açılmış gibi hesaplanır. */
     const ilk = React.useMemo(() => {
@@ -158,6 +161,15 @@ export const KocPenceresi: React.FC<{ oneri: KocPenceresiOnerisi; onKapat: () =>
             void dispatch(yatisHatirlatmaAyariniGuncelle(ac ? yatsiyiErkeneAl(onceki, oneri.ek?.esikDk ?? 0) : onceki));
             return;
         }
+        if (hafif) {
+            if (ac) oncekiDuzey.current = { yogunluk: muhafiz.yogunluk, matris };
+            const hedef = ac ? { yogunluk: 'hafif' as const, matris: presetUygula(matris, HATIRLATMA_PRESETLERI.hafif.seviyeler, riza.sesli, 'hafif') } : oncekiDuzey.current;
+            // Pencere yeniden açıldıysa eski düzey bilinmez: varsayılana dönülür.
+            dispatch(matrisiGuncelle(hedef?.matris ?? presetUygula(matris, HATIRLATMA_PRESETLERI.normal.seviyeler, riza.sesli, 'normal')));
+            dispatch(muhafizAyarlariniGuncelle({ yogunluk: hedef?.yogunluk ?? 'normal' }));
+            planlamayiKuyrugaAl();
+            return;
+        }
         dispatch(matrisiGuncelle(matrisiCevir(oneri, matris, ac, muhafiz.yogunluk)));
         planlamayiKuyrugaAl();
     };
@@ -182,7 +194,9 @@ export const KocPenceresi: React.FC<{ oneri: KocPenceresiOnerisi; onKapat: () =>
           ? { ...k.erkenHatirlatma, satir: `${bicim(k.gunKisaliyor.alisilan, { saat: saatYaz(new Date(alisilan)) })} ${k.gunKisaliyor.bildirimGovde}` }
           : oneri.id === 'erkenYatsi'
             ? { baslik: k.erkenYatsi.bildirimBaslik, satir: `${k.erkenYatsi.satir} ${k.erkenYatsi.gec}`, kur: metinler.gununAyeti.acin }
-            : k[oneri.id as 'sesliOkuma' | 'erkenHatirlatma' | 'kusluk'];
+            : hafif
+              ? { baslik: k.hafifDuzey.bildirimBaslik, satir: k.hafifDuzey.bildirimGovde, kur: metinler.ortak.evet }
+              : k[oneri.id as 'sesliOkuma' | 'erkenHatirlatma' | 'kusluk'];
     const izinAc = () => void (Platform.OS === 'ios' ? izinler.ayariAc() : izinler.tamAlarmAyariAc()).then(() => setIzinYok(false));
     const kurEtiketi = m.kur ?? metinler.muhafizAyar.sesliOnay.acin;
     const [etiket, eylem] = kuruldu
@@ -218,7 +232,9 @@ export const KocPenceresi: React.FC<{ oneri: KocPenceresiOnerisi; onKapat: () =>
                 ? bicim(k.erkenYatsi.ek, { saat: saatYaz(new Date(2000, 0, 1, 0, esikDk - ERKEN_YATSI_ONCE_DK)) })
                 : oneri.id === 'gunKisaliyor'
                   ? (planCumlesi ?? k.erkenHatirlatma.satir)
-                  : null;
+                  : hafif
+                    ? `${metinler.hatirlatma.secici.erisimEtiketi}: ${metinler.hatirlatma.duzeyAdlari.hafif}`
+                    : null;
     const ikincil = (testID: string, metin: string, onPress: () => void) => (
         <TouchableOpacity
             testID={testID}

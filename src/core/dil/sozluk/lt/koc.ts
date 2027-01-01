@@ -15,6 +15,10 @@ export const koc = {
     baslik: '{vakit} balsu',
     satir: '{gun} {saat}, {sure} iki laiko pabaigos.',
   },
+  hafifDuzey: {
+    bildirimBaslik: 'Priminti tau rečiau?',
+    bildirimGovde: 'Po kartą kiekvienai maldai.',
+  },
   erkenHatirlatma: {
     bildirimBaslik: 'Priminti {vakit} anksčiau?',
     bildirimGovde: 'Lengviau įterpti tarp darbų.',

@@ -15,6 +15,10 @@ export const koc = {
     baslik: 'Kelg-y {vakit} ne koɛɛga',
     satir: '{gun} {saat}, {sure} sẽn deng wakatã saab.',
   },
+  hafifDuzey: {
+    bildirimBaslik: 'Tẽegr a ye?',
+    bildirimGovde: 'Tẽegr zĩiga: Bilfu',
+  },
   erkenHatirlatma: {
     bildirimBaslik: 'M togs-f {vakit} tao-tao?',
     bildirimGovde: 'Yaa nana ne f kẽes-a tʋʋmdã sʋka.',

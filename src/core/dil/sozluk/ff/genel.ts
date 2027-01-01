@@ -169,7 +169,6 @@ export const genel: Sozluk['genel'] = {
     kapat: 'Uddee',
     iptal: 'Haaytee',
     yukleniyor: 'Hino loowee',
-    yukleniyorUc: 'Hino loowee...',
     azaltAciklamali: 'Ustee {ad}',
     artirAciklamali: 'Ɓeydee {ad}',
     basiliTut: 'Ñoƴƴee ɓooyde ngam waylude ɗum e yaawre',

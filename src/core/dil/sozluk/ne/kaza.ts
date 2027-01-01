@@ -21,7 +21,6 @@ export const kaza: Sozluk['kaza'] = {
     kaydedilemedi: 'कजा सेभ गर्न सकिएन। कजा रेकर्डमा चिन्ह लगाउन सक्नुहुन्छ।',
   },
 
-  yukleniyor: 'लोड हुँदै छ...',
   gunAy: '{ay} {gun}',
   sonGun: cogul({ one: 'पछिल्लो {n} दिन', other: 'पछिल्ला {n} दिन' }),
   kalanKazaOk: 'बाँकी कजा {eski} → {yeni}',

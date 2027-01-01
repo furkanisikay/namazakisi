@@ -69,6 +69,24 @@ export interface CamiNativeDurumu {
     namazModu: NamazModuDurumu;
 }
 
+/** Hassas algılama durumu; ağ izleri burada YOKTUR, native'den hiç çıkmaz. */
+export interface HassasDurumu {
+    /** Telefonda hava basıncı ölçer var mı (kat ayırt etme)? */
+    basincVar: boolean;
+    yerler: Record<string, HassasYerDurumu>;
+}
+
+export interface HassasYerDurumu {
+    tanitildi: boolean;
+    /** "Evet" denen giriş sayısı; üçten sonra sormadan açılır. */
+    girisSayisi: number;
+    hatirlat: boolean;
+    /** Kişi şu an yerin çevresinde mi? */
+    cevrede: boolean;
+}
+
+export type HassasTanitmaSonucu = 'tamam' | 'wifiYok' | 'hata';
+
 export interface YakinCami {
     id: string;
     ad: string;
@@ -109,6 +127,10 @@ interface CamiNativeModulu {
     suresiGecenleriTemizle?(): Promise<void>;
     yakinCamiler(lat: number, lng: number, k: number): Promise<string>;
     soruyuCevapla?(evet: boolean): Promise<void>;
+    hassasDurumu?(): Promise<string>;
+    hassasTanit?(yerId: string): Promise<string>;
+    hassasUnut?(yerId: string): Promise<void>;
+    hassasHatirlat?(yerId: string, acik: boolean): Promise<void>;
     gunlukAl(): Promise<string>;
     gunluguTemizle(): Promise<void>;
     camidenCik(): Promise<void>;
@@ -212,6 +234,32 @@ export const soruyuCevapla = (evet: boolean): Promise<void> =>
         await m.soruyuCevapla?.(evet);
     }, undefined);
 
+/** `null` → bu telefonda hassas algılama yok (iPhone ya da eski yapı). */
+export const hassasDurumu = (): Promise<HassasDurumu | null> =>
+    guvenli(async (m) => {
+        const d = m.hassasDurumu ? jsonCoz<Partial<HassasDurumu> | null>(await m.hassasDurumu(), null) : null;
+        return d?.yerler ? { basincVar: d.basincVar === true, yerler: d.yerler } : null;
+    }, null);
+
+/** "Şu an içindeyim": odayı öğrenir (birkaç saniye sürer). */
+export const hassasTanit = (yerId: string): Promise<HassasTanitmaSonucu> =>
+    guvenli(async (m) => {
+        const s = await m.hassasTanit?.(yerId);
+        return s === 'tamam' || s === 'wifiYok' ? s : 'hata';
+    }, 'hata' as HassasTanitmaSonucu);
+
+/** Öğrenileni siler; yer yeniden tanıtılmayı bekler. */
+export const hassasUnut = (yerId: string): Promise<void> =>
+    guvenli(async (m) => {
+        await m.hassasUnut?.(yerId);
+    }, undefined);
+
+/** Yere gidince "Şu an içindeyim" düğmeli bildirim gelsin mi? */
+export const hassasHatirlat = (yerId: string, acik: boolean): Promise<void> =>
+    guvenli(async (m) => {
+        await m.hassasHatirlat?.(yerId, acik);
+    }, undefined);
+
 export const gunlukAl = (): Promise<CamiGunlukOlayi[]> =>
     guvenli(async (m) => jsonCoz<CamiGunlukOlayi[]>(await m.gunlukAl(), []), []);
 
@@ -257,7 +305,7 @@ export const erisimAyariniAc = (): Promise<ErisimEkraniSonucu> =>
 
 export const modAyarlariniAc = (): Promise<boolean> => guvenli((m) => m.modAyarlariniAc(), false);
 
-/** Native olay (camide / cikis / kildim / namazModu). Modül yoksa no-op abonelik. */
+/** Native olay (camide / cikis / kildim / namazModu / hassas). Modül yoksa no-op abonelik. */
 export function camiOlayiniDinle(dinleyici: (tur: string) => void): Abonelik {
     const m = kullanilabilir();
     if (!m?.addListener) return { remove: () => undefined };

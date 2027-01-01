@@ -41,6 +41,16 @@ class TeslimSahipligiTest {
     }
 
     @Test
+    fun gosterimGrubuJsIleAyni() {
+        val yatsi = "muhafiz_2026-10-13_vakit_yatsi"
+        assertEquals(yatsi, TeslimSahipligi.gosterimGrubu("${yatsi}_seviye_1_dk_45"))
+        assertEquals(yatsi, TeslimSahipligi.gosterimGrubu("${yatsi}_seviye_3_dk_10"))
+        assertEquals("yatis:${yatsi}_yatis", TeslimSahipligi.gosterimGrubu("${yatsi}_yatis_20"))
+        assertEquals("yatis:muhasebe_2026-10-13", TeslimSahipligi.gosterimGrubu("muhasebe_2026-10-13_10"))
+        assertEquals(null, TeslimSahipligi.gosterimGrubu("cuma_hatirlatma_2026-10-16"))
+    }
+
+    @Test
     fun muhafizTuruYatisiSilmez() {
         // §4.6 nöbetçisi: plan kimliği yüklemi yatış kimliğini plan SAYMAZ.
         assertFalse(MuhafizPlanKimligi.planKimligiMi("muhafiz_2026-10-13_vakit_yatsi_yatis"))

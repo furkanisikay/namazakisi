@@ -78,6 +78,7 @@ Yeni ekranların karelerini çeker; `tur: magaza` varsayılanı eski çıktıyı
 - **Tohumdaki KULLANICI verisi de kare dilinde olmalı:** Türkçe olmayan karede Türkçe görünen ad uygulama hatası sanılır (D16 G2: `ses` tohumunun sabah sesi adı "Sabah ezanı" beş dilde öyle raporlandı; uygulama `sesAdi`'ni olduğu gibi gösterir). Görünen demo adını `TOHUM_DIL`'e göre tablodan seç (`ozellik-tohum-verisi.js > SABAH_SESI_ADLARI`, nöbetçi `ozellikTohumu.test.ts` her dili ister). Bilinen kalan: TV/cihaz akışlarındaki "Ahmet'in telefonu" (G9).
 - **`# tohum:` adı yalnız küçük harf** (`[a-z]*` ile okunur): `dunyaYontem` gibi bir ad sessizce `dunya`'ya düşer ve yanlış tohumla çeker.
 - **`_` ile başlayan akış (`_acilis.yaml`, `_ayarlar.yaml`) `runFlow` parçasıdır,** hat onu tek başına koşmaz.
+- **Açılış kaydı (`99-kurulum`, hazırlık `ilk-acilis`):** dalın yayın derlemesini x86_64 olarak kendisi yapar (yayımdaki APK yalnız arm64, emülatörde açılmaz) ve kaydeder: kurulum (iki yazı boyu; konumla, telefon dönerken), sıradan açılış, beş vaktin seccadesi. Uygulama `am start` ile simgeden gibi açılır; maestro açarsa sistem logoyu göstermez. Süre gerçek telefonu temsil etmez.
 
 ## Wear OS saat + Android TV kareleri — `tur: saat|tv|cihazlar`
 

@@ -32,4 +32,12 @@
 
     <string name="camigeofence_mod_kural_adi">Sambayang</string>
     <string name="camigeofence_mod_tetik_aciklama">Pedonen nu Namaz Akışı sa khutbah sa Jum\'at, sa masjid atawka amayka makawma su waktu nu sambayang</string>
+
+    <string name="camigeofence_tanit_govde">I-tap sa makaisa amaika sya kanu sa lusud, endu makilala na telepono nu su bilik.</string>
+    <string name="camigeofence_eylem_icindeyim">Sya aku sa lusud saguna</string>
+    <string name="camigeofence_eylem_icinde_degilim">Da aku sa lusud</string>
+    <string name="camigeofence_tanindi_baslik">Nakilala su %1$s</string>
+    <string name="camigeofence_tanindi_govde">Mapakay nu den ibulsa su telepono nu.</string>
+    <string name="camigeofence_taninmadi_baslik">Da makilala su %1$s</string>
+    <string name="camigeofence_taninmadi_govde">Ulugi su Wi-Fi, endu tepengi pelum.</string>
 </resources>

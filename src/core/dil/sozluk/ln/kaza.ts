@@ -20,7 +20,6 @@ export const kaza: Sozluk['kaza'] = {
     kaydedilemedi: 'Qada ekoki kobombama te. Bokoki kotia yango elembo na Buku ya qada.',
   },
 
-  yukleniyor: 'Ezali kozwa...',
   gunAy: '{gun} {ay}',
   sonGun: cogul({ one: 'Mokɔlɔ {n} ya suka', other: 'Mikɔlɔ {n} ya suka' }),
   kalanKazaOk: 'Qada etikali {eski} → {yeni}',

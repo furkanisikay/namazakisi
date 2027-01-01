@@ -24,7 +24,6 @@ export const kaza: Sozluk['kaza'] = {
     kaydedilemedi: '보충 예배를 저장할 수 없습니다. 보충 예배 기록에서 표시할 수 있습니다.',
   },
 
-  yukleniyor: '불러오는 중...',
   gunAy: '{ay} {gun}일',
   sonGun: cogul({ other: '최근 {n}일' }),
   kalanKazaOk: '남은 보충 예배 {eski} → {yeni}',

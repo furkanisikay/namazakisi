@@ -32,6 +32,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Shadow
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.input.rotary.onRotaryScrollEvent
@@ -45,6 +46,7 @@ import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.coerceAtLeast
@@ -381,6 +383,8 @@ fun AltYazi(metin: String, satir: Int = 1) {
         metin, enFazla = boy, renk = ALT_RENGI, agirlik = FontWeight.Medium, enAz = enAz,
         // Cümle küçülmez, ikinci satıra geçer.
         enCokSatir = satir, tekSatirTabani = if (satir > 1) boy else enAz,
+        // Yazı minare ve kubbenin önüne gelir: harfin çevresi koyu kalır.
+        stil = TextStyle(shadow = Shadow(Color(0xE6050916), blurRadius = with(LocalDensity.current) { 5.dp.toPx() })),
     )
 }
 

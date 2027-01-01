@@ -24,7 +24,6 @@ export const kaza: Sozluk['kaza'] = {
     kaydedilemedi: 'Không thể lưu Salah bù. Bạn có thể đánh dấu trong Sổ Salah bù.',
   },
 
-  yukleniyor: 'Đang tải...',
   gunAy: '{gun} {ay}',
   sonGun: cogul({ other: '{n} ngày gần nhất' }),
   kalanKazaOk: 'Salah bù còn lại {eski} → {yeni}',
