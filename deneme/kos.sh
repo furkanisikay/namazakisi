@@ -35,7 +35,16 @@ for f in ('WorkflowKit','WorkflowUI','ActionKit'):
 D
 K=$(xcrun simctl list runtimes -j | python3 -c 'import json,sys;print([r for r in json.load(sys.stdin)["runtimes"] if r["platform"]=="iOS" and r["isAvailable"]][-1]["runtimeRoot"])')
 find "$K/System/Library" "$K/../../../.." "$HOME/Library/Developer/CoreSimulator/Caches" /Library/Developer/CoreSimulator/Caches -name '*shared_cache*' -type f 2>/dev/null | sort -u | tee cikti/onbellek.txt
-while read c; do LC_ALL=C grep -aoE '[ -~]{0,60}(WFWorkflow[A-Za-z]*(Trigger|Automation)|[Ii]mported ?[Tt]rigger|WF[A-Za-z]*Trigger[A-Za-z]*(Serializ|Record|File|Import)|TriggerClass|WFTrigger[A-Z])[ -~]{0,80}' "$c"; done < cikti/onbellek.txt | sort -u | head -3000 > cikti/dize.txt
+python3 - <<'D' > cikti/dize.txt &
+import re,mmap
+g=set()
+for c in open('cikti/onbellek.txt').read().split('\n'):
+  if not c: continue
+  with open(c,'rb') as f:
+    m=mmap.mmap(f.fileno(),0,access=mmap.ACCESS_READ)
+    for k in (rb'WFWorkflow\w{0,40}(?:Trigger|Automation)\w{0,40}',rb'WFTrigger\w{0,40}',rb'WFTimeOfDay\w{0,40}',rb'WF\w{0,40}TriggerRecord\w{0,30}',rb'[\x20-\x7e]{0,80}imported trigger[\x20-\x7e]{0,80}'): g.update(x.decode() for x in re.findall(k,m))
+print('\n'.join(sorted(g)))
+D
 python3 - "$K" <<'D' > cikti/tr.txt
 import plistlib,sys,glob
 for f in ('WorkflowKit','WorkflowUI','ActionKit'):
