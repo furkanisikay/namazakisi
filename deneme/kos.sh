@@ -15,7 +15,7 @@ for app in glob.glob(kok+'/Applications/Shortcuts*.app')+glob.glob(kok+'/private
   for p in glob.glob(app+'/InfoPlist.loctable'): print('AD',json.dumps({k:(v.get('CFBundleDisplayName') if isinstance(v,dict) else None) for k,v in oku(p).items()},ensure_ascii=False))
   print('AD',json.dumps({p.split('/')[-2]:oku(p).get('CFBundleDisplayName') for p in glob.glob(app+'/*.lproj/InfoPlist.strings')},ensure_ascii=False))
 W=kok+'/System/Library/PrivateFrameworks/'
-ANA=['Add Shortcut','ADD_SHORTCUT_BUTTON','My Shortcuts','New Automation','Allow','Every Day','Daily','Set Wallpaper Photo (Action Name)','Time of Day','Run Immediately','Automation','Shortcuts','Allow Running When Locked']
+ANA=['Always Allow','Allow Once','Add Shortcut','ADD_SHORTCUT_BUTTON','My Shortcuts','New Automation','Allow','Every Day','Daily','Set Wallpaper Photo (Action Name)','Time of Day','Run Immediately','Automation','Shortcuts','Allow Running When Locked']
 for f in ('WorkflowKit','WorkflowUI','ActionKit'):
   d={}
   for p in glob.glob(W+f+'.framework/*.lproj/Localizable.strings'):
@@ -55,6 +55,7 @@ for f in ('WorkflowKit','WorkflowUI','ActionKit'):
     for k,v in d.items():
       if isinstance(v,str): print(f,'|',k,'=>',v.replace('\n',' '))
 D
+[ -n "$SADECE_AD" ] && exit 0
 echo "== SIMULATOR"
 UDID=$(xcrun simctl list devices available -j | python3 -c 'import json,sys;d=json.load(sys.stdin)["devices"];print([c["udid"] for k in sorted(d) if "iOS" in k for c in d[k] if c["name"].endswith("Pro Max")][-1])')
 xcrun simctl boot $UDID; xcrun simctl bootstatus $UDID -b >/dev/null

@@ -5,7 +5,7 @@ jobs:
   dene:
     strategy: { fail-fast: false, matrix: { include: [{ kosucu: macos-26, surum: '26' }, { kosucu: xcode-27, surum: '27' }] } }
     runs-on: ${{ matrix.kosucu }}
-    env: { SURUM: '${{ matrix.surum }}' }
+    env: { SADECE_AD: '1', SURUM: '${{ matrix.surum }}' }
     timeout-minutes: 70
     steps:
       - uses: actions/checkout@v7
