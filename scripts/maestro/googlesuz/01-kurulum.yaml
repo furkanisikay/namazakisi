@@ -9,12 +9,15 @@ appId: com.furkanisikay.namazakisi
     visible:
       id: "konum-bul"
     timeout: 180000
-# Yavas emulatorde ilk dokunus yutulabiliyor: izin sorusu gelene kadar yeniden dokunulur.
+# Gelistirme derlemesinin uyari bandi (LogBox) gorunmeyen alaniyla dugmeyi orter ve dokunusu yutar:
+# once carpisindan kapatilir (pixel_6 olcusu). Yeni uyari bandi geri getirebildigi icin dongude.
 - repeat:
     times: 6
     while:
       notVisible: "(While using the app|Uygulamayı kullanırken)"
     commands:
+      - tapOn:
+          point: "1043,2145"
       - tapOn:
           id: "konum-bul"
           optional: true
