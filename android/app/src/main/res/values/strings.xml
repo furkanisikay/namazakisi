@@ -27,6 +27,7 @@
 
   <!-- Hızlı ayarlar kutusu ve kısayollar (issue #276) -->
   <string name="kutu_kildim_etiket">Kıldım</string>
+  <string name="kutu_rekat_etiket">Rekât say</string>
   <string name="kisayol_kildim_kisa">Kıldım</string>
   <string name="kisayol_kildim_uzun">Şu anki vakti kıldım</string>
   <string name="kisayol_kible_kisa">Kıble</string>

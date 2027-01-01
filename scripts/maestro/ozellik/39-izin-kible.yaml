@@ -10,6 +10,30 @@ env:
 - waitForAnimationToEnd:
     timeout: 5000
 - takeScreenshot: ozk/39-kible-0-acilis
+# Önce konum: kart, telefonun penceresi, pusula. Konum yokken kamera izni sorulmaz.
+- tapOn: "(İzin verin|Allow)"
+- extendedWaitUntil:
+    visible:
+      id: "izin-karti-konum"
+    timeout: 10000
+- waitForAnimationToEnd:
+    timeout: 5000
+- takeScreenshot: ozk/39-kible-0b-konum-karti
+- tapOn:
+    id: "izin-devam"
+- extendedWaitUntil:
+    visible:
+      id: "com.android.permissioncontroller:id/permission_allow_foreground_only_button"
+    timeout: 10000
+- takeScreenshot: ozk/39-kible-0c-konum-penceresi
+- tapOn:
+    id: "com.android.permissioncontroller:id/permission_allow_foreground_only_button"
+- extendedWaitUntil:
+    notVisible:
+      id: "izin-karti-konum"
+    timeout: 20000
+- waitForAnimationToEnd:
+    timeout: 8000
 - tapOn: "(Kamera modu|Camera mode)"
 - extendedWaitUntil:
     visible:

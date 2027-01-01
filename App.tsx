@@ -8,6 +8,7 @@ import React, { useEffect, useState } from 'react';
 import { StatusBar, View, StyleSheet, AppState, AppStateStatus, Platform, DeviceEventEmitter } from 'react-native';
 import { IzinKartiKatmani } from './src/presentation/components/izin';
 import { WearSenkronServisi } from './src/domain/services/WearSenkronServisi';
+import { rekatPlaniniTazele } from './src/domain/services/RekatServisi';
 import { TvSenkronServisi } from './src/domain/services/TvSenkronServisi';
 import { CihazEsServisi } from './src/domain/services/CihazEsServisi';
 import { KildimKuyruguServisi, KILDIM_KUYRUGU_OLAYI } from './src/domain/services/KildimKuyruguServisi';
@@ -265,6 +266,8 @@ const arkaplanMuhafiziBildirimleriniPlanla = async () => {
       // Wear OS saati (issue #269): 8 günlük vakit + kılınmışlık. Konuma bağlı
       // tüketicidir → `KonumDegisikligiServisi` listesinde de var (ikiz liste).
       WearSenkronServisi.getInstance().gonder().catch(() => {});
+      // Rekât sayma planı. Konuma bağlı → `KonumDegisikligiServisi` listesinde de var (ikiz liste).
+      void rekatPlaniniTazele(konumState.koordinatlar);
       // Eşleşik TV'ler (cihaz ağı): konum + kılınmışlık. Konuma bağlı → `KonumDegisikligiServisi`
       // listesinde de var (ikiz liste).
       TvSenkronServisi.getInstance().gonder().catch(() => {});

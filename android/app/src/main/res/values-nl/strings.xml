@@ -22,6 +22,7 @@
   <string name="widget_ayar_ayet_icerik_meal">Vertaling</string>
   <string name="widget_ayar_ayet_icerik_hat">Arabische tekst (kalligrafie)</string>
   <string name="kutu_kildim_etiket">Gebeden</string>
+  <string name="kutu_rekat_etiket">Rak\'a tellen</string>
   <string name="kisayol_kildim_kisa">Gebeden</string>
   <string name="kisayol_kildim_uzun">Het huidige gebed is gebeden</string>
   <string name="kisayol_kible_kisa">Qibla</string>

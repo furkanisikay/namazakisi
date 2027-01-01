@@ -235,7 +235,7 @@ export const IzinSahnesi: React.FC<{ tur: IzinTuru; en: number; verildi: boolean
             importantForAccessibility="no-hide-descendants"
             pointerEvents="none"
         >
-            {RESIMLER[tur] ? <Image source={RESIMLER[tur]} style={st.resim} resizeMode="cover" /> : null}
+            {RESIMLER[tur] ? <Image source={RESIMLER[tur]} style={tur === 'dnd' ? st.dikResim : st.resim} resizeMode="cover" /> : null}
             {katmanlar[tur]()}
             <Animated.View
                 style={{
@@ -251,6 +251,8 @@ export const IzinSahnesi: React.FC<{ tur: IzinTuru; en: number; verildi: boolean
 
 const st = StyleSheet.create({
     resim: { position: 'absolute', width: '100%', height: '100%' },
+    // Dik duvar kâğıdı: pencere ve seccade alt uçtadır, ortadan kırpılınca sahne boş kalır.
+    dikResim: { position: 'absolute', bottom: 0, width: '100%', height: undefined, aspectRatio: 1080 / 2400 },
     sira: { flexDirection: 'row', alignItems: 'center' },
     hap: { position: 'absolute', flexDirection: 'row', alignItems: 'center', backgroundColor: '#fff' },
     golge: { elevation: 6, shadowColor: '#000', shadowOpacity: 0.25, shadowRadius: 8, shadowOffset: { width: 0, height: 4 } },

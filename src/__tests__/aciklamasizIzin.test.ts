@@ -19,6 +19,9 @@ const ACIKLAMALI: Record<string, [number, string]> = {
     'modules/expo-muhafiz-alarmkit/src/index.ts': [1, 'köprü; çağıran `IzinServisi`'],
     'targets/muhafiz-alarmkit/NamazAlarmPlanlayici.swift': [1, 'aynı köprünün arkası'],
     'targets/saat/SaatHatirlatici.swift': [1, 'saatin açıklama ekranı (`AnaEkran.izinIcerigi`)'],
+    // İkisi yalnız deneme derlemesinde (NAMAZ_KILITLI_SAYIM, NAMAZ_SAAT_REKAT); mağazaya açılmadan açıklama ister.
+    'modules/expo-siri-kisayollari/ios/RekatTelefon.swift': [1, 'mağazadaki uygulamada yok'],
+    'targets/saat/RekatEkrani.swift': [1, 'mağazadaki uygulamada yok'],
     'wear/app/src/main/java/com/furkanisikay/namazakisi/saat/ui/AnaAktivite.kt': [1, 'saatin açıklama ekranı (`Katman.Izin`)'],
     'tv/app/src/main/java/com/furkanisikay/namazakisi/tv/ui/IlkAcilisEkrani.kt': [1, 'televizyonun açıklama ekranı (`Adim.Izin`)'],
 };

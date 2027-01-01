@@ -1,9 +1,12 @@
 package com.furkanisikay.namazakisi.saat.ui
 
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import com.furkanisikay.namazakisi.saat.R
 import androidx.compose.runtime.Composable
@@ -11,6 +14,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
@@ -26,6 +30,7 @@ import androidx.wear.compose.foundation.lazy.rememberTransformingLazyColumnState
 import androidx.wear.compose.material3.AppScaffold
 import androidx.wear.compose.material3.ButtonDefaults
 import androidx.wear.compose.material3.CompactButton
+import androidx.wear.compose.material3.Icon
 import androidx.wear.compose.material3.ScreenScaffold
 import androidx.wear.compose.material3.Text
 import androidx.wear.compose.material3.TimeText
@@ -83,6 +88,9 @@ fun GunEkrani(
     sesAciklamasi: String? = null,
     /** Saat bu ayarla konuşabiliyorsa deneme (null = düğme yok). */
     onSesDene: (() -> Unit)? = null,
+    /** Süren vaktin altındaki "Rekât say"; null = düğme yok (eski telefon, algılayıcı yok, sayım sürüyor). */
+    rekatSay: String? = null,
+    onRekatSay: () -> Unit = {},
 ) {
     val liste = rememberTransformingLazyColumnState()
     val donusum = rememberTransformationSpec()
@@ -178,20 +186,33 @@ fun GunEkrani(
                     items(satirlar, key = { "${it.tarih}_${it.vakit}" }) { satir ->
                         val aktif = sayilan?.mod == KalanSure.Mod.CIKIS &&
                             sayilan.tarih == satir.tarih && sayilan.vakit == satir.vakit
-                        VakitSatiri(
-                            satir = satir,
-                            aktif = aktif,
-                            kalanMetni = if (aktif) VakitHesabi.kalanMetni(sayilan.kalanMs(simdi), dil) else null,
-                            onSec = {
-                                titresim.performHapticFeedback(HapticFeedbackType.Confirm)
-                                if (satir.kilindi) onGeriAl(satir) else onKildim(satir)
-                            },
-                            geriAlinabilir = yuk != null && SahneKarari.geriAlinabilirMi(yuk, satir),
+                        Column(
+                            horizontalAlignment = Alignment.CenterHorizontally,
                             modifier = Modifier
                                 .padding(horizontal = yanBosluk)
                                 .transformedHeight(this, donusum)
                                 .graphicsLayer { with(donusum) { applyContainerTransformation(scrollProgress) } },
-                        )
+                        ) {
+                            VakitSatiri(
+                                satir = satir,
+                                aktif = aktif,
+                                kalanMetni = if (aktif) VakitHesabi.kalanMetni(sayilan.kalanMs(simdi), dil) else null,
+                                onSec = {
+                                    titresim.performHapticFeedback(HapticFeedbackType.Confirm)
+                                    if (satir.kilindi) onGeriAl(satir) else onKildim(satir)
+                                },
+                                geriAlinabilir = yuk != null && SahneKarari.geriAlinabilirMi(yuk, satir),
+                                modifier = Modifier,
+                            )
+                            if (aktif && rekatSay != null) {
+                                CompactButton(
+                                    onClick = onRekatSay,
+                                    colors = ButtonDefaults.filledTonalButtonColors(),
+                                    icon = { Icon(painterResource(R.drawable.ic_rekat), contentDescription = null, modifier = Modifier.size(18.dp)) },
+                                    label = { Text(rekatSay) },
+                                )
+                            }
+                        }
                     }
                     // Namaz modu bilekten (saat W3, fikir 1). Durum telefondan gelir; telefon yoksa
                     // düğme yine çizilir, basınca "Telefonunuza ulaşılamadı" denir. Vakit

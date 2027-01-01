@@ -13,6 +13,7 @@ import { Logger } from '../../core/utils/Logger';
 import { eskiErteleEylemiMi } from '../../core/muhafiz/planKimligi';
 import { GECE_SORUSU_ID_ONEKI, GUN_SONU_ID_ONEKI } from '../../core/seri/gunSonuPlani';
 import { gosterimGrubu } from '../../core/muhafiz/teslimSahipligi';
+import { rekatHatirlatmaKimligi } from '../../core/rekat/rekatPlani';
 import { bildirimKategorileriniKaydet } from './bildirimKategorileri';
 import { VAKIT_ADINDAN_KAZAYA, isoGunMu, type KazaVakti } from '../../core/kaza/kazaHareketi';
 import { metin } from '../../core/dil/aktifDil';
@@ -431,8 +432,8 @@ export class BildirimServisi {
    * öğeyi bırakıp deneme sayacını artırır). `an`: basış anı; kuyruk dakikalar sonra
    * boşalabilir, geç işaret ve iz kararı ona göre verilir.
    */
-  public async kuyruktanKildimIsle(vakit: string, tarih: string, kaynak: string, an?: Date): Promise<void> {
-    await this.kildimAksiyonunuIsle(vakit, tarih, kaynak, an);
+  public async kuyruktanKildimIsle(vakit: string, tarih: string, kaynak: string, an?: Date, baslangic?: number): Promise<void> {
+    await this.kildimAksiyonunuIsle(vakit, tarih, kaynak, an, baslangic);
   }
 
   /**
@@ -464,7 +465,8 @@ export class BildirimServisi {
     vakit: string | undefined,
     tarih: string | undefined,
     kaynak: string,
-    an?: Date
+    an?: Date,
+    baslangic?: number
   ): Promise<void> {
     if (!vakit || !tarih) {
       Logger.error('BildirimServisi', 'Vakit veya tarih eksik');
@@ -480,7 +482,7 @@ export class BildirimServisi {
       }
 
       // Namaz durumunu guncelle
-      await LocalNamazServisi.localNamazDurumunuGuncelle(tarih, namazAdi, true, undefined, an, kaynak);
+      await LocalNamazServisi.localNamazDurumunuGuncelle(tarih, namazAdi, true, undefined, an, kaynak, baslangic);
       Logger.info('BildirimServisi', `Namaz kilindi: ${namazAdi} (${tarih})`);
 
       // Presentation katmanini bilgilendir (UI guncellemesi icin)
@@ -517,7 +519,13 @@ export class BildirimServisi {
       gorevler.push(ArkaplanMuhafizServisi.getInstance().vakitBildirimleriniIptalEt(vakit, tarih));
       gorevler.push(VakitSayacBildirimServisi.getInstance().vakitSayaciniIptalEt(vakit, tarih));
     }
+    // Rekât sayma hatırlatması yalnız iPhone'da kurulur.
+    if (Platform.OS === 'ios') gorevler.push(this.zamanlanmisiIptalEt(rekatHatirlatmaKimligi(tarih, vakit)));
     await Promise.allSettled(gorevler);
+  }
+
+  private async zamanlanmisiIptalEt(kimlik: string): Promise<void> {
+    await Notifications.cancelScheduledNotificationAsync(kimlik);
   }
 
   /**
@@ -542,6 +550,7 @@ export class BildirimServisi {
             id.startsWith(bugunOneki) ||
             id.startsWith(dunOneki) ||
             id === `${GUN_SONU_ID_ONEKI}${tarih}` ||
+            id === rekatHatirlatmaKimligi(tarih, vakit) ||
             (vakit === 'yatsi' && id === `${GECE_SORUSU_ID_ONEKI}${tarih}`)
         );
 

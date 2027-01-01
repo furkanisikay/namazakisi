@@ -136,6 +136,11 @@ yarinin_imsagi() {
   TZ=Europe/Istanbul node -e 'const a=require("adhan");const t=new Date(Date.now()+864e5);const v=new a.PrayerTimes(new a.Coordinates(41.0082,28.9784),t,a.CalculationMethod.Turkey()).fajr;const d=new Date(v.getTime()-process.argv[1]*6e4);const p=n=>String(n).padStart(2,"0");console.log(p(d.getMonth()+1)+p(d.getDate())+p(d.getHours())+p(d.getMinutes())+d.getFullYear())' -- "$1"
 }
 
+# Tohumun bugununden $1 gun sonraki aksamin girisinden $2 dk sonra (AAGGssddYYYY, Istanbul).
+aksam_ani() {
+  TZ=Europe/Istanbul node -e 'const a=require("adhan");const[y,m,g]=process.argv[1].split("-").map(Number);const v=new a.PrayerTimes(new a.Coordinates(41.0082,28.9784),new Date(y,m-1,g+ +process.argv[2]),a.CalculationMethod.Turkey()).maghrib;const d=new Date(v.getTime()+process.argv[3]*6e4);const p=n=>String(n).padStart(2,"0");console.log(p(d.getMonth()+1)+p(d.getDate())+p(d.getHours())+p(d.getMinutes())+d.getFullYear())' -- "$(date +%F)" "$1" "$2"
+}
+
 # Cihaz saatini kurar (AAGGssddYYYY, Istanbul). google_apis imaji `adb root` verir; adbd yeniden
 # basladigi icin Metro'nun `reverse` kapisi yeniden kurulur.
 saat_kur() {
@@ -393,6 +398,11 @@ hazirlik_uygula() {
       saat_kur "$(TZ=Europe/Istanbul node -e 'const g=require("./scripts/ozellik-tohum-verisi").kocGunu(process.argv[1]),i=(n)=>String(n).padStart(2,"0");console.log(i(g.getMonth()+1)+i(g.getDate())+"0830"+g.getFullYear())' "$varyant")"
       ;;
     sahur-ani|sehir-ani) ;;
+    rekat-ani)
+      adb emu sensor set proximity 1 || true
+      saat_kur "$(aksam_ani 0 3)"
+      for a in window_animation_scale transition_animation_scale animator_duration_scale; do adb shell settings put global "$a" 1; done
+      ;;
     mescit-ani)
       # Hafta ici ogle vakti: tanitilan yerde durum hemen acilir.
       saat_kur 010613252027
@@ -578,6 +588,74 @@ hazirlik_bitir() {
         || adb shell service call alarm 3 s16 Europe/Istanbul >/dev/null 2>&1 || true
       ;;
     sabah) saati_geri_al ;;
+    rekat-ani)
+      # Uygulamanin kendi ekrani onde, sayma "cebe" bekliyor. 1) Iki rekatta cepten cikar: yarim, sorulur.
+      local r="$CIKIS/${PROFIL}-$2/39-rekat"
+      node scripts/rekat-emulator-besle.js cep-3-2 "$r-yarim" --son 45 --cep || echo "UYARI: rekat kaydi oynatilamadi"
+      kare "$r-yarim-sayfa.png"
+      adb shell cmd statusbar expand-notifications || true
+      sleep 4
+      kare "$r-yarim-soru.png"
+      adb shell cmd statusbar collapse || true
+      adb shell service call notification 1 >/dev/null 2>&1 || true
+      sleep 2
+      dugum_dokun '/(text|content-desc)="(Kapat|Close)"/'
+      sleep 2
+      # Sahnenin ornegi: titresim secildikce bir kez oynar.
+      adb shell screenrecord --time-limit 14 --bit-rate 6000000 /sdcard/rekat-ornek.mp4 &
+      local ornek=$!
+      sleep 1
+      dugum_dokun '/(text|content-desc)="(Yalnız fazla rekâtta|Only for an extra rakat)"/'
+      sleep 5
+      dugum_dokun '/(text|content-desc)="(Her rekâtta|In every rakat)"/'
+      wait "$ornek" 2>/dev/null || true
+      adb pull /sdcard/rekat-ornek.mp4 "$CIKIS/rekat-ornek-$2.mp4" >/dev/null 2>&1 || echo "UYARI: ornek videosu alinamadi"
+      # 2) Aksamin farzi ve sunneti bastan sona, ekran kaydiyla.
+      dugum_dokun '/(text|content-desc)="(Rekât say|Count rakats)"/'
+      adb shell screenrecord --time-limit 170 --bit-rate 3000000 /sdcard/rekat.mp4 &
+      local kayit=$!
+      node scripts/rekat-emulator-besle.js cep-3-2 "$r-tam" --cep || echo "UYARI: rekat kaydi oynatilamadi"
+      sleep 4
+      adb shell pkill -INT screenrecord || true
+      wait "$kayit" 2>/dev/null || true
+      adb pull /sdcard/rekat.mp4 "$CIKIS/rekat-$2.mp4" >/dev/null 2>&1 || echo "UYARI: rekat videosu alinamadi"
+      kare "$r-tam-sayfa.png"
+      adb shell cmd statusbar expand-notifications || true
+      sleep 4
+      kare "$r-tam-bildirim.png"
+      adb shell cmd statusbar collapse || true
+      adb shell service call notification 1 >/dev/null 2>&1 || true
+      # Dar telefon (320 dp); ekran bundan sonra kapatildigi icin gezinme kaybi onemsiz.
+      adb shell wm density 540 || true
+      sleep 5
+      kare "$r-dar.png"
+      adb shell wm density reset || true
+      # 3) Ertesi aksam: uygulama kapali, alisilan saat gelir; kisi hicbir seye dokunmaz.
+      adb shell input keyevent KEYCODE_HOME || true
+      sleep 3
+      adb shell am kill "$PAKET" || true
+      echo "rekat: kapali surec=[$(adb shell pidof "$PAKET" | tr -d '\r' || true)]"
+      saat_kur "$(aksam_ani 1 34)"
+      sleep 20
+      adb shell service call notification 1 >/dev/null 2>&1 || true
+      adb shell dumpsys activity services "$PAKET" | grep -iE "Rekat|isForeground" | head -6 || true
+      adb shell cmd statusbar expand-notifications || true
+      sleep 3
+      kare "$r-oto-bekliyor.png"
+      node scripts/rekat-emulator-besle.js cep-3-2 "$r-oto" --cep || echo "UYARI: rekat kaydi oynatilamadi"
+      kare "$r-oto-bitti.png"
+      adb shell cmd statusbar collapse || true
+      # Kanit: titresim gecmisi ve isaretlenen kayitlar.
+      adb shell dumpsys vibrator_manager | grep -iE "namazakisi" | tail -60 > "$r-titresim.txt" || true
+      sleep 20
+      for ek in "" -wal -shm; do adb exec-out run-as "$PAKET" cat "databases/RKStorage$ek" > "/tmp/rekat.db$ek" 2>/dev/null || true; done
+      python3 -c 'import sqlite3
+for s in sqlite3.connect("/tmp/rekat.db").execute("select key,substr(value,-700) from catalystLocalStorage where key like \"namaz_gun_%\" and key in (select key from catalystLocalStorage where key like \"namaz_gun_%\" order by key desc limit 2) or key=\"@namaz_akisi/kildim_izi\""): print(*s)' > "$r-kayit.txt" 2>&1 || true
+      cat "$r-kayit.txt" "$r-titresim.txt"
+      adb logcat -d 2>/dev/null | grep -E " Rekat *:|FATAL|ForegroundService" | tail -20 || true
+      for a in window_animation_scale transition_animation_scale animator_duration_scale; do adb shell settings put global "$a" 0; done
+      saati_geri_al
+      ;;
     dunya-kutu)
       [ "$2" = koyu ] || bash scripts/android-dunya-kutu.sh "$CIKIS/${PROFIL}-$2" || echo "UYARI: dunya kutulari cekilemedi"
       saati_geri_al

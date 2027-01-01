@@ -31,7 +31,7 @@ env:
       id: "izin-karti-cami"
     timeout: 10000
 - tapOn:
-    text: "(Açın|Turn on)"
+    text: "(Açın|Turn on|Erişim verin|Grant access)"
 - extendedWaitUntil:
     visible:
       id: "izin-karti-dnd"

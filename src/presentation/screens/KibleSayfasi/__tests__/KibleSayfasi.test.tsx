@@ -320,6 +320,13 @@ describe('KibleSayfasi', () => {
       expect(getByLabelText('Pusula modu').props.accessibilityState).toEqual({ selected: true });
     });
 
+    it('konum izni yokken kamera izni sorulmaz: önce konum gerekir', async () => {
+      (useKible as jest.Mock).mockReturnValue(kibleDurumu({ izinVerildi: false, hata: 'Konum izni gerekiyor.', izinTekrarSorulabilir: true }));
+      const { getByLabelText } = render(<KibleSayfasi />);
+      await act(async () => fireEvent.press(getByLabelText('Kamera modu')));
+      expect(mockIzinAl).not.toHaveBeenCalled();
+    });
+
     it('izin varken kamera önizlemesi + Kâbe işareti; dik değilse "dik tutun"', async () => {
       kamera.__izinAyarla({ granted: true, canAskAgain: true, status: 'granted' });
       const { getByLabelText, getByTestId, UNSAFE_root } = render(<KibleSayfasi />);

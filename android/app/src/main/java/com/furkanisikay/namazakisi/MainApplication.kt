@@ -29,6 +29,7 @@ class MainApplication : Application(), ReactApplication {
           add(WidgetVeriPackage())
           add(com.furkanisikay.namazakisi.wear.WearSenkronPackage())
           add(com.furkanisikay.namazakisi.alarm.MuhafizAlarmPackage())
+          add(com.furkanisikay.namazakisi.rekat.RekatPackage())
         }
     )
   }

@@ -18,13 +18,11 @@ env:
     timeout: 60000
 - tapOn:
     text: "(Vakitleri takvime ekleyin|Add prayer times to your calendar)\\..*"
-- extendedWaitUntil:
-    visible:
-      id: "takvim-izin-satiri"
-    timeout: 20000
+- waitForAnimationToEnd:
+    timeout: 4000
 - startRecording: ozk/39-izin-takvim
 - tapOn:
-    text: "(İzin verin|Allow)"
+    text: "(Takvime ekleme|Add to calendar)"
 - extendedWaitUntil:
     visible:
       id: "izin-devam"
@@ -41,7 +39,7 @@ env:
 - takeScreenshot: ozk/39-izin-2-telefonun-penceresi
 - tapOn:
     id: "com.android.permissioncontroller:id/permission_deny.*"
-# Ret: kart sessizce kapanır, satır yerinde durur.
+# Ret: kart sessizce kapanır, anahtar kapalı kalır.
 - extendedWaitUntil:
     notVisible:
       id: "izin-devam"
@@ -49,7 +47,7 @@ env:
 - stopRecording
 - takeScreenshot: ozk/39-izin-3-ret
 - tapOn:
-    text: "(İzin verin|Allow)"
+    text: "(Takvime ekleme|Add to calendar)"
 - tapOn:
     id: "izin-devam"
 - tapOn:
@@ -60,7 +58,7 @@ env:
     timeout: 10000
 # Telefon artık soramıyor: kart dokunulacak satırı gösterir, düğme ayarları açar.
 - tapOn:
-    text: "(İzin verin|Allow)"
+    text: "(Takvime ekleme|Add to calendar)"
 - extendedWaitUntil:
     visible:
       id: "izin-devam"

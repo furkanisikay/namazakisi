@@ -62,6 +62,7 @@ import com.furkanisikay.namazakisi.saat.cekirdek.TelefonKomutu
 import com.furkanisikay.namazakisi.saat.cekirdek.VakitHesabi
 import com.furkanisikay.namazakisi.saat.cekirdek.Yuk
 import com.furkanisikay.namazakisi.saat.telefon.TelefondaAc
+import java.text.BreakIterator
 import java.util.Date
 import kotlinx.coroutines.delay
 
@@ -102,6 +103,10 @@ fun AnaEkran(
     izinSor: Boolean = false,
     onIzin: () -> Unit = {},
     onIzinVazgec: () -> Unit = {},
+    /** Süren rekât sayımı ya da yarım kalanın sorusu; metinler telefonun dilinde gelir. */
+    rekat: RekatGosterimi? = null,
+    onRekatDurdur: () -> Unit = {},
+    onRekatCevap: (kildi: Boolean) -> Unit = {},
 ) {
     val dil = stringResource(R.string.dil_kodu)
     val titresim = LocalHapticFeedback.current
@@ -161,9 +166,10 @@ fun AnaEkran(
     val camide = cami?.camide?.takeIf { secim == null && kabul == null && soru == null }
     val katman = when {
         e == null -> Katman.Bilgi
-        izinSor -> Katman.Izin
+        izinSor && rekat == null -> Katman.Izin
         reddedildi -> Katman.Red
         kabul != null -> Katman.Kabul(kabul!!)
+        rekat != null && secim == null -> Katman.Rekat(rekat)
         soru != null -> Katman.Soru(soru)
         else -> Katman.An(e, camide, cami?.modBitisMs)
     }
@@ -248,6 +254,7 @@ fun AnaEkran(
                                 SahneDugmesi(onIzinVazgec, stringResource(R.string.kapat), simge = R.drawable.ic_kapat)
                             }
                         }
+                        is Katman.Rekat -> RekatIcerigi(k.r, onRekatDurdur, onRekatCevap)
                         Katman.Red -> YaziBlogu(aciklama = AnaEkranKarari.vakitDegisti(dil), canli = true) {
                             SahneCumlesi(AnaEkranKarari.vakitDegisti(dil), boy = 0.1f)
                         }
@@ -286,10 +293,39 @@ private sealed interface Katman {
     data class Soru(val yer: TelefonKomutu.CamiDurumu.Yer) : Katman {
         override val anahtar: Any get() = "soru_${yer.yerId}"
     }
+    data class Rekat(val r: RekatGosterimi) : Katman {
+        override val anahtar: Any get() = r
+    }
     data object Red : Katman { override val anahtar: Any get() = "red" }
     data object Izin : Katman { override val anahtar: Any get() = "izin" }
     data object Bilgi : Katman { override val anahtar: Any get() = "bilgi" }
 }
+
+/** [soru] doluysa sayım bitmiştir ve vakit sorulur; boşsa sayım sürüyordur. */
+data class RekatGosterimi(val metin: String, val durdur: String = "", val soru: String? = null)
+
+@Composable
+private fun BoxScope.RekatIcerigi(r: RekatGosterimi, onDurdur: () -> Unit, onCevap: (kildi: Boolean) -> Unit) {
+    val metin = yerelRakam(r.metin)
+    YaziBlogu(aciklama = listOfNotNull(metin, r.soru).joinToString(". "), canli = true) {
+        SahneCumlesi(metin, boy = if (r.soru == null) 0.12f else 0.09f)
+        r.soru?.let { AltYazi(ilkCumle(it), satir = 2) }
+    }
+    AltSira {
+        if (r.soru == null) {
+            SahneDugmesi(onDurdur, r.durdur, etiket = r.durdur)
+        } else {
+            val kildim = stringResource(R.string.kildim)
+            val kapat = stringResource(R.string.kapat)
+            SahneDugmesi({ onCevap(true) }, kildim, etiket = kildim, tur = DugmeTuru.ANA, enCokGenislik = yuzde(36f))
+            SahneDugmesi({ onCevap(false) }, kapat, etiket = kapat, enCokGenislik = yuzde(36f))
+        }
+    }
+}
+
+/** Bileğe sığan kısım: gerisi zaten düğmelerin adıdır, bildirimde tamamı durur. */
+private fun ilkCumle(metin: String): String =
+    metin.take(BreakIterator.getSentenceInstance().apply { setText(metin) }.next().coerceAtLeast(0)).trim()
 
 @Composable
 private fun BoxScope.AnIcerigi(

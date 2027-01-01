@@ -369,6 +369,8 @@ export const DEPOLAMA_ANAHTARLARI = {
   // Saat (Wear OS) iş bölümü (saat W3): uyandırma ve sesli anons NEREDE — saat
   // eşleşmesine bağlı, cihaza özgü → yedeklemeye GİRMEZ (Camideyim gibi).
   SAAT_AYARLARI: '@namaz_akisi/saat_ayarlari',
+  /** Rekât sayma seçimleri; algılayıcıya ve eşli saate bağlı, cihaza özgü → yedeklenmez. */
+  REKAT_AYARLARI: '@namaz_akisi/rekat_ayarlari',
   // Kurulum sihirbazi
   ILK_KURULUM_TAMAMLANDI: '@namaz_akisi/ilk_kurulum_tamamlandi',
   // Takvim entegrasyonu
@@ -557,3 +559,8 @@ export const BILDIRIM_SABITLERI = {
   },
 } as const;
 
+/** 3B rehber ve rekât sahnesindeki hareketin kaynağı (CC BY 4.0, atıf zorunlu). */
+export const HAREKET_KAYDI = {
+  AD: 'İzmir Yüksek Teknoloji Enstitüsü Biyomekanik Laboratuvarı, TÜBİTAK Aperta (CC BY 4.0)', // dil-haric: kaynağın özel adı
+  ADRES: 'https://doi.org/10.48623/APERTA.252060',
+} as const;

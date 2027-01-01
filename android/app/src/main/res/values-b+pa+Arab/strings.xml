@@ -22,6 +22,7 @@
   <string name="widget_ayar_ayet_icerik_meal">ترجمہ</string>
   <string name="widget_ayar_ayet_icerik_hat">عربی متن (خطاطی)</string>
   <string name="kutu_kildim_etiket">نماز پڑھ لئی</string>
+  <string name="kutu_rekat_etiket">رکعتاں گنو</string>
   <string name="kisayol_kildim_kisa">نماز پڑھ لئی</string>
   <string name="kisayol_kildim_uzun">موجودہ نماز پڑھ لئی</string>
   <string name="kisayol_kible_kisa">قبلہ</string>

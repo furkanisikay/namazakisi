@@ -14,6 +14,7 @@ import androidx.core.app.ActivityCompat
 import androidx.wear.ambient.AmbientLifecycleObserver
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableLongStateOf
@@ -32,6 +33,12 @@ import com.furkanisikay.namazakisi.saat.telefon.CamiDurumDeposu
 import com.furkanisikay.namazakisi.saat.telefon.TelefonIstemcisi
 import com.furkanisikay.namazakisi.saat.cekirdek.TelefonKomutu
 import com.furkanisikay.namazakisi.saat.cekirdek.AnonsKarari
+import com.furkanisikay.namazakisi.saat.cekirdek.KalanSure
+import com.furkanisikay.namazakisi.saat.rekat.SaatRekat
+import com.furkanisikay.namazakisi.ortak.rekat.RekatDeposu
+import com.furkanisikay.namazakisi.ortak.rekat.RekatOlcer
+import com.furkanisikay.namazakisi.ortak.rekat.RekatPlani
+import com.furkanisikay.namazakisi.ortak.rekat.RekatServisi
 import com.furkanisikay.namazakisi.saat.hatirlatma.SaatAnonsu
 import com.furkanisikay.namazakisi.saat.cekirdek.VakitHesabi
 import com.furkanisikay.namazakisi.saat.cekirdek.saatDili
@@ -157,8 +164,9 @@ class AnaAktivite : ComponentActivity() {
         super.onCreate(savedInstanceState)
         val depo = YukDeposu(this)
         val camiDepo = CamiDurumDeposu(this)
+        // Süreç yeniden başladıysa bekleyen soru depodan gelir.
+        SaatRekat.durumDegisti(this)
         lifecycle.addObserver(AmbientLifecycleObserver(this, ambientGeriCagrisi))
-        // Ekran görüntüsü hattı açıklama ekranına takılmasın.
         izinAnlatildi = izinTercihi.getBoolean(ANLATILDI, false)
         setContent {
             var surum by remember { mutableIntStateOf(0) }
@@ -211,6 +219,26 @@ class AnaAktivite : ComponentActivity() {
             // `surum` değişince depo yeniden okunur (her saniye değil — yalnız veri değişince).
             val yuk = remember(surum) { depo.yuk() }
             val bekleyen = remember(surum) { depo.bekleyenler() }
+            val rekatDurumu by SaatRekat.durum.collectAsState()
+            val rekatSorusu by SaatRekat.soru.collectAsState()
+            // Vakit başka yerden işaretlendiyse ya da eskidiyse soru kalkar.
+            val soru = remember(rekatSorusu, surum, simdi / 60_000) {
+                rekatSorusu?.takeIf { it == RekatDeposu.soru(this@AnaAktivite) && !SaatRekat.kilindiMi(this@AnaAktivite, it.tarih, it.vakit) }
+            }
+            // Metinler telefonun dilinde ve planın içindedir; vakit yokken düğme de yoktur.
+            val rekatPlani = remember(surum, yuk) { yuk?.rekat?.takeIf { RekatOlcer.destekleniyorMu(this@AnaAktivite) }?.let { RekatPlani.coz(it) } }
+            // Kendiliğinden bekleyen izleme ekranı kaplamaz: dokunuş "şimdi başla" demektir.
+            val sayim = rekatDurumu?.takeIf { !it.otomatik || it.sayiyor }
+            val rekatSay = rekatPlani?.metin("say")
+                ?.takeIf { sayim == null && it.isNotEmpty() && yuk?.let { y -> VakitHesabi.sayilanAn(y, simdi) }?.mod == KalanSure.Mod.CIKIS }
+            val rekat = rekatPlani?.let { p ->
+                if (sayim != null) {
+                    val metin = if (sayim.sayiyor) p.sayimMetni(sayim.vakit, sayim.rekat, sayim.beklenen, sayim.farz) else p.metin("tekbir", sayim.vakit)
+                    RekatGosterimi(metin, durdur = p.metin("durdur"))
+                } else {
+                    soru?.let { RekatGosterimi(p.metin("soru", it.vakit, it.rekat), soru = p.metin(if (it.tam) "sorTamam" else "sor")) }
+                }
+            }
             val guncellemeGerekli = remember(surum) { depo.guncellemeGerekli }
             val bugun = LocalDate.now().toString()
             // Çekirdek metinlerinin dili: kaynak sisteminin seçtiği values-xx (cihaz dili).
@@ -291,6 +319,13 @@ class AnaAktivite : ComponentActivity() {
                     izinSor = !bildirimIzni && !izinAnlatildi,
                     onIzin = ::izinIste,
                     onIzinVazgec = ::izniAnlat,
+                    rekat = rekat,
+                    onRekatDurdur = { RekatServisi.etkin?.durdur() },
+                    onRekatCevap = { kildi ->
+                        RekatServisi.soruyuKapat(this@AnaAktivite)
+                        SaatRekat.durumDegisti(this@AnaAktivite)
+                        if (kildi && soru != null) SaatRekat.kildim(this@AnaAktivite, soru.tarih, soru.vakit, 0)
+                    },
                 )
             } else {
                 GunEkrani(
@@ -331,6 +366,13 @@ class AnaAktivite : ComponentActivity() {
                     istekSuruyor = istekSuruyor,
                     onNamazModu = namazModu,
                     onCamiCevap = camiCevap,
+                    rekatSay = rekatSay,
+                    // Sayım ana ekranda görünür.
+                    onRekatSay = {
+                        RekatServisi.elleBaslat(this@AnaAktivite, SaatRekat)
+                        if (isTaskRoot) startActivity(Intent(this@AnaAktivite, AnaAktivite::class.java).putExtra(EKRAN_GORUNTUSU, dondur))
+                        finish()
+                    },
                     onTvBirlikte = { dk ->
                         if (!istekSuruyor) {
                             istekSuruyor = true

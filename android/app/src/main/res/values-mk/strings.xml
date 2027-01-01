@@ -22,6 +22,7 @@
   <string name="widget_ayar_ayet_icerik_meal">Превод</string>
   <string name="widget_ayar_ayet_icerik_hat">Арапски текст (калиграфија)</string>
   <string name="kutu_kildim_etiket">Клањав</string>
+  <string name="kutu_rekat_etiket">Број рекати</string>
   <string name="kisayol_kildim_kisa">Клањав</string>
   <string name="kisayol_kildim_uzun">Го клањав тековниот намаз</string>
   <string name="kisayol_kible_kisa">Кибла</string>

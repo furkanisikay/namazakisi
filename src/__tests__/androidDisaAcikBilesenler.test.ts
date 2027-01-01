@@ -43,6 +43,7 @@ const DISA_ACIK = [
   '.widget.WidgetYapilandirmaActivity',
   // Sistem BIND_QUICK_SETTINGS_TILE izniyle bağlanır.
   '.kildim.KildimKutusuServisi',
+  '.rekat.RekatKutusuServisi',
   // Güven listesi (KildimGuvenKurallari) çağıranı sınıflandırır.
   '.kildim.KildimKisayolActivity',
   // Locale/Tasker eklentisi: callingPackage + paket başına belirteç.

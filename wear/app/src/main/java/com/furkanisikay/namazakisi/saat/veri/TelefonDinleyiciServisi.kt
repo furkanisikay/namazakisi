@@ -1,6 +1,7 @@
 package com.furkanisikay.namazakisi.saat.veri
 
 import com.furkanisikay.namazakisi.saat.cekirdek.TelefonKomutu
+import com.furkanisikay.namazakisi.ortak.rekat.RekatEsi
 import com.google.android.gms.tasks.Task
 import com.google.android.gms.tasks.Tasks
 import com.google.android.gms.wearable.DataEvent
@@ -52,6 +53,7 @@ class TelefonDinleyiciServisi : WearableListenerService() {
      * susturamaz).
      */
     override fun onMessageReceived(olay: MessageEvent) {
+        if (RekatEsi.geldi(this, olay.path)) return
         if (olay.path != TelefonKomutu.TELEFONDA_KAPANDI_YOLU) return
         val id = olay.data?.toString(Charsets.UTF_8) ?: return
         if (!UyandirmaZinciri.uyandirmaKimligiMi(id)) return

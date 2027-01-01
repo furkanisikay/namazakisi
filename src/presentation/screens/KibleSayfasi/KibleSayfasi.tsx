@@ -92,13 +92,13 @@ export const KibleSayfasi = () => {
     setModHam(yeni);
     void Depolama.hamYaz(DEPOLAMA_ANAHTARLARI.KIBLE_MODU, yeni).catch(() => undefined);
   }, []);
-  /** Kamera izni sekmeye dokununca, ortak karttan alınır; verilmezse pusulada kalınır. */
+  /** Kamera izni sekmeye dokununca, ortak karttan alınır; verilmezse pusulada kalınır. Konum yokken sorulmaz: önce o gerekir. */
   const moduSec = useCallback(
     async (yeni: Mod) => {
-      if (yeni === 'kamera' && !kameraKullanilmaz && !(await izinAl('kible'))) return;
+      if (yeni === 'kamera' && !kible.hata && !kameraKullanilmaz && !(await izinAl('kible'))) return;
       setMod(yeni);
     },
-    [kameraKullanilmaz, setMod],
+    [kible.hata, kameraKullanilmaz, setMod],
   );
   useEffect(() => {
     let iptal = false;

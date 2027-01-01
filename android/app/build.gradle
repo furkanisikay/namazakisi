@@ -139,7 +139,13 @@ android {
         }
     }
     sourceSets {
+        // Rekat sayma: saatle (wear/) ortak Kotlin ve ortak testler.
+        test {
+            java.srcDirs += ['../ortak-test/java']
+            resources.srcDirs += ['../ortak-test/resources']
+        }
         main {
+            java.srcDirs += ['../ortak']
             assets.srcDirs += [duvarAnlariHedefi]
         }
     }
