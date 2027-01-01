@@ -33,6 +33,7 @@ echo "halka: $(dosya namazakisi_cami_hassas | grep -o 'name="halka">[^<]*' || tr
 echo "2) ikindi, ofiste 8 dk"
 # Sanal telefonda her katta ayni tek ag gorunur; ofisin aglari farkli olsun diye bu surede Wi-Fi kapali.
 adb shell svc wifi disable || true
+sleep 75 # mescitteki son tarama bayatlasin
 adb shell "su 0 date $IKINDI" >/dev/null 2>&1 || adb shell "date $IKINDI" >/dev/null
 sleep 480
 sakin=$(kayit soru)
@@ -48,6 +49,9 @@ sleep 2
 adb exec-out screencap -p > "$CIKIS/112-hassas-6-soru.png" || true
 adb shell cmd statusbar expand-notifications || true
 sleep 3
+# Soru sessiz kanalda, listenin altinda.
+adb shell input swipe 540 1900 540 500 400 || true
+sleep 2
 adb exec-out screencap -p > "$CIKIS/112-hassas-7-soru-panel.png" || true
 adb shell cmd statusbar collapse || true
 adb shell settings put global heads_up_notifications_enabled 0
