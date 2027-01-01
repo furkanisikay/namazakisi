@@ -7,8 +7,6 @@ set -euo pipefail
 APK="$1"; CIKIS="$2"; PAKET=com.furkanisikay.namazakisi
 mkdir -p "$CIKIS"
 adb wait-for-device
-adb unroot >/dev/null 2>&1 || true # deneme konumu iznini kabuk kullanıcısı alabilir, root alamaz
-sleep 3; adb wait-for-device
 KUL=$(adb shell am get-current-user | tr -d '\r')
 echo "kullanici: $KUL"
 adb shell pm list packages | grep -i templates || echo "UYARI: sablon cizici yok"
@@ -22,15 +20,14 @@ node scripts/arac-tohum.js "$(adb shell date +%s | tr -d '\r')" > /tmp/arac-widg
 adb push /tmp/arac-widget.xml /data/local/tmp/arac-widget.xml >/dev/null
 adb shell "run-as $PAKET --user $KUL sh -c 'mkdir -p shared_prefs && cat /data/local/tmp/arac-widget.xml > shared_prefs/namazakisi_widget.xml'"
 
-# Dilovasi. Arac ekrani konum ISTEMEZ, son bilineni okur; `geo fix` dinleyen yoksa kayit birakmaz,
-# deneme saglayicisi birakir.
-adb shell cmd location set-location-enabled true --user "$KUL" || true
-adb shell appops set --user "$KUL" com.android.shell android:mock_location allow || true
-adb shell appops set com.android.shell android:mock_location allow || true
-adb shell cmd location providers add-test-provider gps || true
-adb shell cmd location providers set-test-provider-enabled gps true || true
-konum() { adb shell cmd location providers set-test-provider-location gps --location "$1,$2" --accuracy 10 || true; }
-konum 40.7800 29.5350
+# Arac ekrani konum ISTEMEZ: Camideyim'in son merkezi ya da son bilinen konum okunur. Emulatorde
+# dinleyen olmadigindan `geo fix` kayit birakmaz, deneme saglayicisi da kabuga kapalidir -> merkez yazilir (Dilovasi).
+cat > /tmp/arac-cami.xml <<XML
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map><string name="yenileme">{&quot;lat&quot;:40.78,&quot;lng&quot;:29.535,&quot;yaricapM&quot;:500,&quot;sonMs&quot;:$(adb shell date +%s | tr -d '\r')000}</string></map>
+XML
+adb push /tmp/arac-cami.xml /data/local/tmp/arac-cami.xml >/dev/null
+adb shell "run-as $PAKET --user $KUL sh -c 'cat /data/local/tmp/arac-cami.xml > shared_prefs/namazakisi_cami.xml'"
 adb shell am start --user "$KUL" -n "$PAKET/androidx.car.app.activity.CarAppActivity"
 EKRAN=$(adb shell dumpsys SurfaceFlinger --display-id | grep -oE '^Display [0-9]+' | head -1 | cut -d' ' -f2)
 kare() { adb shell screencap -d "$EKRAN" -p /data/local/tmp/k.png && adb pull /data/local/tmp/k.png "$CIKIS/$1.png" >/dev/null; echo "kare $1"; }
