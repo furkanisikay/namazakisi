@@ -32,4 +32,12 @@
 
     <string name="camigeofence_mod_kural_adi">Salla</string>
     <string name="camigeofence_mod_tetik_aciklama">Namaz Akışı tana kunna shi lokacin huɗubar Jumuʼa, a masallaci ko idan lokacin salla ya yi</string>
+
+    <string name="camigeofence_tanit_govde">Taɓa sau ɗaya idan kuna ciki, wayarku za ta koyi ɗakin.</string>
+    <string name="camigeofence_eylem_icindeyim">Ina ciki yanzu</string>
+    <string name="camigeofence_eylem_icinde_degilim">Ba na ciki</string>
+    <string name="camigeofence_tanindi_baslik">An gane %1$s</string>
+    <string name="camigeofence_tanindi_govde">Kuna iya saka wayar a aljihu.</string>
+    <string name="camigeofence_taninmadi_baslik">Ba a gane %1$s ba</string>
+    <string name="camigeofence_taninmadi_govde">Kunna Wi-Fi, sannan a sake gwadawa.</string>
 </resources>

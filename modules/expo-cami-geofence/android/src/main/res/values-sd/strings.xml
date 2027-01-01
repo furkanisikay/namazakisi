@@ -31,4 +31,12 @@
 
     <string name="camigeofence_mod_kural_adi">نماز</string>
     <string name="camigeofence_mod_tetik_aciklama">Namaz Akışı ان کي جمعي جي خطبي دوران، مسجد ۾ يا نماز جو وقت ٿيڻ تي چالو ڪري ٿو</string>
+
+    <string name="camigeofence_tanit_govde">اندر هجو ته هڪ ڀيرو ٽيپ ڪريو ته جيئن اوهان جو فون ڪمرو سکي وٺي.</string>
+    <string name="camigeofence_eylem_icindeyim">مان هاڻي اندر آهيان</string>
+    <string name="camigeofence_eylem_icinde_degilim">مان اندر ناهيان</string>
+    <string name="camigeofence_tanindi_baslik">%1$s جي سڃاڻپ ٿي وئي</string>
+    <string name="camigeofence_tanindi_govde">اوهان فون کيسي ۾ رکي سگهو ٿا.</string>
+    <string name="camigeofence_taninmadi_baslik">%1$s جي سڃاڻپ نه ٿي سگهي</string>
+    <string name="camigeofence_taninmadi_govde">Wi-Fi کوليو، پوءِ ٻيهر ڪوشش ڪريو.</string>
 </resources>

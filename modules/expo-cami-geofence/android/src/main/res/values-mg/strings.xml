@@ -31,4 +31,12 @@
 
     <string name="camigeofence_mod_kural_adi">Soalat</string>
     <string name="camigeofence_mod_tetik_aciklama">Alefan\'ny Namaz Akışı mandritra ny khotba Zoma, ao amin\'ny moske na rehefa manomboka ny fotoanan\'ny soalat</string>
+
+    <string name="camigeofence_tanit_govde">Kitiho indray mandeha rehefa ao anatiny ianao mba hianaran’ny finday ny efitra.</string>
+    <string name="camigeofence_eylem_icindeyim">Ao anatiny aho izao</string>
+    <string name="camigeofence_eylem_icinde_degilim">Tsy ao anatiny aho</string>
+    <string name="camigeofence_tanindi_baslik">Fantatra i %1$s</string>
+    <string name="camigeofence_tanindi_govde">Azonao atao anaty paosy ny finday.</string>
+    <string name="camigeofence_taninmadi_baslik">Tsy fantatra i %1$s</string>
+    <string name="camigeofence_taninmadi_govde">Alefaso ny Wi-Fi, avy eo andramo indray.</string>
 </resources>

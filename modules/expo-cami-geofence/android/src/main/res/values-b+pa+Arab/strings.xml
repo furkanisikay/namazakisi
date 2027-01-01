@@ -32,4 +32,12 @@
 
     <string name="camigeofence_mod_kural_adi">نماز</string>
     <string name="camigeofence_mod_tetik_aciklama">جمعہ دے خطبے دوران، مسجد وچ ہون تے یا نماز دا وقت شروع ہون تے Namaz Akışı اینوں چالو کردی اے</string>
+
+    <string name="camigeofence_tanit_govde">اندر ہوو تے اک وار ٹیپ کرو تاں جے تہاڈا فون کمرہ سکھ لوے۔</string>
+    <string name="camigeofence_eylem_icindeyim">میں ہن اندر آں</string>
+    <string name="camigeofence_eylem_icinde_degilim">میں اندر نہیں</string>
+    <string name="camigeofence_tanindi_baslik">%1$s دی پچھان ہو گئی</string>
+    <string name="camigeofence_tanindi_govde">تسی فون جیب وچ رکھ سکدے او۔</string>
+    <string name="camigeofence_taninmadi_baslik">%1$s دی پچھان نہیں ہوئی</string>
+    <string name="camigeofence_taninmadi_govde">Wi-Fi چلاؤ، فیر دوبارہ کوشش کرو۔</string>
 </resources>

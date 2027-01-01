@@ -32,4 +32,12 @@
 
     <string name="camigeofence_mod_kural_adi">Namaz</string>
     <string name="camigeofence_mod_tetik_aciklama">Cümə xütbəsində, məsciddə olanda və ya vaxt daxil olanda Namaz Akışı açır</string>
+
+    <string name="camigeofence_tanit_govde">İçəridə olanda bir dəfə toxunun, telefonunuz otağı öyrənsin.</string>
+    <string name="camigeofence_eylem_icindeyim">Hazırda içərideyəm</string>
+    <string name="camigeofence_eylem_icinde_degilim">İçəridə deyiləm</string>
+    <string name="camigeofence_tanindi_baslik">%1$s tanındı</string>
+    <string name="camigeofence_tanindi_govde">Telefonunuzu cibinizə qoya bilərsiniz.</string>
+    <string name="camigeofence_taninmadi_baslik">%1$s tanınmadı</string>
+    <string name="camigeofence_taninmadi_govde">Wi-Fi-ı açın, sonra yenidən cəhd edin.</string>
 </resources>

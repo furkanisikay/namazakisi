@@ -133,6 +133,9 @@ object CamiDepo {
                     temiz.put("lat", lat).put("lng", lng)
                 }
                 if (y.optBoolean("kendi", false)) temiz.put("kendi", true)
+                y.optJSONObject("hassas")?.let { h ->
+                    temiz.put("hassas", JSONObject().put("wifi", h.optBoolean("wifi", true)).put("kat", h.optBoolean("kat", true)))
+                }
                 yerler.put(id, temiz)
             }
         }
@@ -226,10 +229,13 @@ object CamiDepo {
         val tur: String,
         val zamanMs: Long,
         val bitisMs: Long,
+        /** Hassas yerde giriş sırasında görülen kat farkı (hPa); "Evet" denirse öğrenilir. */
+        val katFarki: Double? = null,
     ) {
         fun json(): JSONObject = JSONObject().put("yer", yer.json())
             .put("vakit", vakit ?: JSONObject.NULL).put("tarih", tarih ?: JSONObject.NULL)
             .put("cuma", cuma).put("tur", tur).put("zamanMs", zamanMs).put("bitisMs", bitisMs)
+            .also { o -> katFarki?.let { o.put("katFarki", it) } }
     }
 
     fun soruYaz(ctx: Context, s: Soru?) {
@@ -248,6 +254,7 @@ object CamiDepo {
                     if (it.isNull("vakit")) null else it.getString("vakit"),
                     if (it.isNull("tarih")) null else it.getString("tarih"),
                     it.optBoolean("cuma", false), it.getString("tur"), it.getLong("zamanMs"), it.getLong("bitisMs"),
+                    if (it.has("katFarki")) it.getDouble("katFarki") else null,
                 )
             } catch (_: Exception) {
                 null

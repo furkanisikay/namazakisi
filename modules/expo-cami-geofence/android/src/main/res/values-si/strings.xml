@@ -32,4 +32,12 @@
 
     <string name="camigeofence_mod_kural_adi">සලාතය</string>
     <string name="camigeofence_mod_tetik_aciklama">ජුමුආ කුත්බාව අතරතුර, මස්ජිදයේදී හෝ සලාත් වේලාවක් ආරම්භ වූ විට Namaz Akışı එය ක්‍රියාත්මක කරයි</string>
+
+    <string name="camigeofence_tanit_govde">ඇතුළත සිටින විට එක් වරක් තට්ටු කරන්න, ඔබගේ දුරකථනය කාමරය ඉගෙන ගනී.</string>
+    <string name="camigeofence_eylem_icindeyim">මම දැන් ඇතුළත</string>
+    <string name="camigeofence_eylem_icinde_degilim">මම ඇතුළත නැත</string>
+    <string name="camigeofence_tanindi_baslik">%1$s හඳුනා ගත්තා</string>
+    <string name="camigeofence_tanindi_govde">දුරකථනය සාක්කුවේ දමා ගත හැක.</string>
+    <string name="camigeofence_taninmadi_baslik">%1$s හඳුනා ගත නොහැකි විය</string>
+    <string name="camigeofence_taninmadi_govde">Wi-Fi ක්‍රියාත්මක කර නැවත උත්සාහ කරන්න.</string>
 </resources>

@@ -430,6 +430,111 @@ describe('NamazdaSessizSayfasi — Camiye girince', () => {
     });
 });
 
+describe('Hassas algılama (kendi yer)', () => {
+    const OFIS = { durum: 'normal', kendi: true, ad: 'Ofis mescidi', lat: 41.0101, lng: 28.9702, alanM: 20 };
+    const bilgi = (ek: object = {}) => ({ tanitildi: false, girisSayisi: 0, hatirlat: false, cevrede: true, ...ek });
+    const son = () => (k.ayarlariYaz.mock.calls.at(-1)![0] as unknown as { yerler: Record<string, Record<string, unknown>> }).yerler;
+
+    beforeEach(() => {
+        jest.replaceProperty(Platform, 'OS', 'android');
+        L.getForegroundPermissionsAsync.mockResolvedValue({ status: 'denied' } as never);
+        L.getBackgroundPermissionsAsync.mockResolvedValue({ status: 'granted' } as never);
+        k.hassasDurumu.mockResolvedValue({ basincVar: true, yerler: {} });
+        k.hassasTanit.mockResolvedValue('tamam');
+        k.ayarlariAl.mockResolvedValue({ aktif: true });
+    });
+    afterEach(() => jest.restoreAllMocks());
+
+    const yeriAc = async (yer: object, durum: object) => {
+        k.ayarlariAl.mockResolvedValue({ aktif: true, yerler: { 'kendi:a': yer } });
+        k.hassasDurumu.mockResolvedValue(durum as never);
+        const e = render(<CamilerimSayfasi route={{ params: { yerId: 'kendi:a' } }} />);
+        await waitFor(() => expect(e.getByTestId('harita-yer-paneli')).toBeTruthy());
+        await waitFor(() => expect(e.getByTestId('hassas-anahtar')).toBeTruthy());
+        return e;
+    };
+
+    it('yer eklerken açılır: üç kutu, sonuç cümlesi, bina; kayda yazılır', async () => {
+        const e = render(<CamilerimSayfasi />);
+        await waitFor(() => expect(e.getByTestId('cami-haritasi')).toBeTruthy());
+        await bosalt();
+        fireEvent.press(e.getByTestId('harita-yer-ekle'));
+        expect(e.queryByTestId('hassas-wifi')).toBeNull();
+        fireEvent(e.getByTestId('hassas-anahtar'), 'valueChange', true);
+        expect(e.getByTestId('bina-sahnesi')).toBeTruthy();
+        expect(e.getByTestId('hassas-sonuc').props.children).toBe('Yalnız bu odayı tanır.');
+        fireEvent.press(e.getByTestId('hassas-kat'));
+        expect(e.getByTestId('hassas-sonuc').props.children).toBe('Öbür katlarla karışabilir. Vakit başına en çok bir kez sorar.');
+        fireEvent.press(e.getByTestId('harita-yeri-ekle-onay'));
+        await waitFor(() => expect(k.ayarlariYaz).toHaveBeenCalled());
+        expect(Object.values(son())[0]).toMatchObject({ kendi: true, hassas: { wifi: true, kat: false } });
+    });
+
+    it('basınç ölçeri olmayan telefonda kat kutusu kapalı ve bunu söyler', async () => {
+        const e = await yeriAc({ ...OFIS, hassas: { wifi: true, kat: true } }, { basincVar: false, yerler: { 'kendi:a': bilgi() } });
+        expect(e.getByText('Bu telefonda yok')).toBeTruthy();
+        expect(e.getByTestId('hassas-kat').props.accessibilityState).toMatchObject({ checked: false, disabled: true });
+        expect(e.getByTestId('hassas-sonuc').props.children).toContain('Öbür katlarla karışabilir.');
+    });
+
+    it('"Şu an içindeyim" tanıtır; "İçinde değilim" geri alır', async () => {
+        const e = await yeriAc({ ...OFIS, hassas: { wifi: true, kat: true } }, { basincVar: true, yerler: { 'kendi:a': bilgi() } });
+        k.hassasDurumu.mockResolvedValue({ basincVar: true, yerler: { 'kendi:a': bilgi({ tanitildi: true }) } });
+        fireEvent.press(e.getByTestId('hassas-icindeyim'));
+        await waitFor(() => expect(e.getByTestId('hassas-tanindi')).toBeTruthy());
+        expect(k.hassasTanit).toHaveBeenCalledWith('kendi:a');
+        expect(e.getByText('Ofis mescidi tanındı')).toBeTruthy();
+        k.hassasDurumu.mockResolvedValue({ basincVar: true, yerler: { 'kendi:a': bilgi() } });
+        fireEvent.press(e.getByTestId('hassas-degildim'));
+        await waitFor(() => expect(k.hassasUnut).toHaveBeenCalledWith('kendi:a'));
+        await waitFor(() => expect(e.getByTestId('hassas-icindeyim')).toBeTruthy());
+    });
+
+    it('Wi-Fi kapalıysa ne yapılacağını söyler, tanındı demez', async () => {
+        const e = await yeriAc({ ...OFIS, hassas: { wifi: true, kat: true } }, { basincVar: true, yerler: { 'kendi:a': bilgi() } });
+        k.hassasTanit.mockResolvedValue('wifiYok');
+        fireEvent.press(e.getByTestId('hassas-icindeyim'));
+        await waitFor(() => expect(e.getByTestId('hassas-wifi-yok')).toBeTruthy());
+        expect(e.queryByTestId('hassas-tanindi')).toBeNull();
+    });
+
+    it('tanınmış yer: "Yeniden tanıtın" eski bilgiyi silmez, vazgeçilebilir', async () => {
+        const e = await yeriAc({ ...OFIS, hassas: { wifi: true, kat: true } }, { basincVar: true, yerler: { 'kendi:a': bilgi({ tanitildi: true, girisSayisi: 1 }) } });
+        expect(e.getByText('İlk üç girişte sorar, sonra sormaz.')).toBeTruthy();
+        fireEvent.press(e.getByTestId('hassas-yeniden'));
+        fireEvent.press(e.getByTestId('hassas-yeniden-vazgec'));
+        expect(e.getByTestId('hassas-yeniden')).toBeTruthy();
+        expect(k.hassasUnut).not.toHaveBeenCalled();
+    });
+
+    it('gidince hatırlatma kurulur', async () => {
+        const e = await yeriAc({ ...OFIS, hassas: { wifi: true, kat: true } }, { basincVar: true, yerler: { 'kendi:a': bilgi() } });
+        k.hassasDurumu.mockResolvedValue({ basincVar: true, yerler: { 'kendi:a': bilgi({ hatirlat: true }) } });
+        fireEvent.press(e.getByTestId('hassas-hatirlat'));
+        await waitFor(() => expect(e.getByTestId('hassas-hatirlatacak')).toBeTruthy());
+        expect(k.hassasHatirlat).toHaveBeenCalledWith('kendi:a', true);
+    });
+
+    it('eski yapıda (köprü bilmiyor) seçenek hiç çizilmez', async () => {
+        k.hassasDurumu.mockResolvedValue(null);
+        const e = render(<CamilerimSayfasi />);
+        await waitFor(() => expect(e.getByTestId('cami-haritasi')).toBeTruthy());
+        await bosalt();
+        fireEvent.press(e.getByTestId('harita-yer-ekle'));
+        expect(e.queryByTestId('hassas-anahtar')).toBeNull();
+    });
+
+    it('listede hassas yer haritadaki kendi paneline gider', async () => {
+        k.ayarlariAl.mockResolvedValue({ aktif: true, yerler: { 'kendi:a': { ...OFIS, hassas: { wifi: true, kat: true } } } });
+        const e = render(<NamazdaSessizSayfasi />);
+        await ayrintilariAc(e);
+        await waitFor(() => expect(e.getByTestId('cami-kendi:a')).toBeTruthy());
+        fireEvent.press(e.getByTestId('cami-kendi:a'));
+        fireEvent.press(e.getByTestId('hassas-haritada-kendi:a'));
+        expect(mockNavigate).toHaveBeenCalledWith('Camilerim', { yerId: 'kendi:a' });
+    });
+});
+
 describe('NamazdaSessizSayfasi — Namaz vakitlerinde', () => {
     it('etkinken tetikler (ayrıntılar katında) görünür; cuma kapatılınca native\'e yazılır', async () => {
         const e = render(<NamazdaSessizSayfasi />);
@@ -649,6 +754,15 @@ describe('NamazdaSessizSayfasi — İngilizce', () => {
         fireEvent.press(e.getByLabelText('Close the panel'));
         fireEvent.press(e.getByTestId('harita-yer-ekle'));
         expect(e.getByTestId('harita-ekleme-paneli')).toBeTruthy();
+        expect(kalan(e.toJSON())).toEqual([]);
+    });
+
+    it('hassas algılama paneli İngilizce', async () => {
+        k.hassasDurumu.mockResolvedValue({ basincVar: true, yerler: { 'kendi:a': { tanitildi: true, girisSayisi: 1, hatirlat: false, cevrede: true } } });
+        k.ayarlariAl.mockResolvedValue({ aktif: true, yerler: { 'kendi:a': { durum: 'normal', kendi: true, ad: 'Office', lat: 41.01, lng: 28.97, hassas: { wifi: true, kat: true } } } });
+        L.getForegroundPermissionsAsync.mockResolvedValue({ status: 'denied' } as never);
+        const e = render(<CamilerimSayfasi route={{ params: { yerId: 'kendi:a' } }} />);
+        await waitFor(() => expect(e.getByTestId('hassas-yeniden')).toBeTruthy());
         expect(kalan(e.toJSON())).toEqual([]);
     });
 });

@@ -29,6 +29,15 @@
     <string name="camigeofence_eylem_evet_camideyim">Evet, camideyim</string>
     <string name="camigeofence_eylem_hayir">Hayır</string>
 
+    <!-- Hassas algılama: aynı binada katı ve odayı ayırt eden yer (metinler `cami.hassas` ile aynı) -->
+    <string name="camigeofence_tanit_govde">İçindeyken bir kez dokunun, telefonunuz odayı öğrensin.</string>
+    <string name="camigeofence_eylem_icindeyim">Şu an içindeyim</string>
+    <string name="camigeofence_eylem_icinde_degilim">İçinde değilim</string>
+    <string name="camigeofence_tanindi_baslik">%1$s tanındı</string>
+    <string name="camigeofence_tanindi_govde">Telefonunuzu cebinize koyabilirsiniz.</string>
+    <string name="camigeofence_taninmadi_baslik">%1$s tanınamadı</string>
+    <string name="camigeofence_taninmadi_govde">Wi-Fi’yi açın, sonra yeniden deneyin.</string>
+
     <!-- Camiden çıkınca "kıldınız mı?" -->
     <string name="camigeofence_kildiniz_mi">%1$s kıldınız mı?</string>
     <string name="camigeofence_kildiniz_mi_govde">Tek dokunuşla işaretleyebilirsiniz.</string>

@@ -32,4 +32,12 @@
 
     <string name="camigeofence_mod_kural_adi">نماز</string>
     <string name="camigeofence_mod_tetik_aciklama">جمعہ کے خطبے کے دوران، مسجد میں ہونے پر یا نماز کا وقت شروع ہونے پر Namaz Akışı اسے آن کرتی ہے</string>
+
+    <string name="camigeofence_tanit_govde">اندر ہوں تو ایک بار تھپتھپائیں تاکہ آپ کا فون کمرہ سیکھ لے۔</string>
+    <string name="camigeofence_eylem_icindeyim">میں ابھی اندر ہوں</string>
+    <string name="camigeofence_eylem_icinde_degilim">میں اندر نہیں ہوں</string>
+    <string name="camigeofence_tanindi_baslik">%1$s کی پہچان ہو گئی</string>
+    <string name="camigeofence_tanindi_govde">آپ فون جیب میں رکھ سکتے ہیں۔</string>
+    <string name="camigeofence_taninmadi_baslik">%1$s کی پہچان نہیں ہو سکی</string>
+    <string name="camigeofence_taninmadi_govde">Wi-Fi آن کریں، پھر دوبارہ کوشش کریں۔</string>
 </resources>

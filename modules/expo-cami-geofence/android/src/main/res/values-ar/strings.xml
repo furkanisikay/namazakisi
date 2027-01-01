@@ -32,4 +32,12 @@
 
     <string name="camigeofence_mod_kural_adi">الصلاة</string>
     <string name="camigeofence_mod_tetik_aciklama">يفعّله Namaz Akışı أثناء خطبة الجمعة، أو في المسجد، أو عند دخول وقت الصلاة</string>
+
+    <string name="camigeofence_tanit_govde">انقر مرة واحدة وأنت في الداخل ليتعلّم هاتفك الغرفة.</string>
+    <string name="camigeofence_eylem_icindeyim">أنا في الداخل الآن</string>
+    <string name="camigeofence_eylem_icinde_degilim">لست في الداخل</string>
+    <string name="camigeofence_tanindi_baslik">تم التعرّف على %1$s</string>
+    <string name="camigeofence_tanindi_govde">يمكنك وضع هاتفك في جيبك.</string>
+    <string name="camigeofence_taninmadi_baslik">تعذّر التعرّف على %1$s</string>
+    <string name="camigeofence_taninmadi_govde">شغّل Wi-Fi ثم أعد المحاولة.</string>
 </resources>

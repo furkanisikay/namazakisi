@@ -270,6 +270,12 @@ export function olaySatiriOlustur(o: HamOlay): OlaySatiri | null {
                 aciklama: m.modElleKapatildiAciklama,
                 ton: 'notr',
             };
+        case 'hassasAday':
+            return { zamanMs: t, ikon: 'crosshairs', baslik: bicim(m.olcumCamide, { yer }), ton: 'iyi' };
+        case 'hassasTanitildi':
+            return { zamanMs: t, ikon: 'mosque', baslik: bicim(s.hassas.tanindi, { ad: yer }), ton: 'iyi' };
+        case 'yanlis':
+            return { zamanMs: t, ikon: 'ban', baslik: m.kapatildi, ton: 'notr' };
         case 'kildim': {
             const vakit = parca(metin().vakit.adlar, o.vakit);
             return { zamanMs: t, ikon: 'check-circle', baslik: bicim(m.kildim, { vakit: vakit ?? m.namaz }), ton: 'iyi' };

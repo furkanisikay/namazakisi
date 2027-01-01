@@ -9,6 +9,7 @@ import android.os.Build
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import expo.modules.camigeofence.cekirdek.CamiSabitleri
+import expo.modules.camigeofence.cekirdek.IzlenenYer
 import expo.modules.camigeofence.cekirdek.SessizSozleri
 import expo.modules.countdownnotification.ArayuzDili
 import expo.modules.countdownnotification.BildirimKarti
@@ -33,6 +34,8 @@ object CamiBildirimleri {
     const val ID_CAMIDE = 7401
     const val ID_SORU = 7402
     const val ID_NAMAZDA = 7404
+    /** Hassas yerin "Şu an içindeyim" hatırlatması ve sonucu. */
+    const val ID_HASSAS = 7406
     private const val KANAL_HUTBE = "hutbe_telefon"
     private const val ID_HUTBE = 7405
 
@@ -117,7 +120,8 @@ object CamiBildirimleri {
             .setContentIntent(acilis(ctx))
             .setCategory(NotificationCompat.CATEGORY_STATUS)
         if (c.modAcildi) b.addAction(0, m.getString(R.string.camigeofence_eylem_modu_kapat), eylem(ctx, CamiEylemAlicisi.MODU_KAPAT, 7410))
-        b.addAction(0, m.getString(R.string.camigeofence_eylem_cami_degil), eylem(ctx, CamiEylemAlicisi.CAMI_DEGIL, 7411, mapOf(CamiEylemAlicisi.EK_YER to c.yerId, CamiEylemAlicisi.EK_AD to c.ad)))
+        val degil = if (HassasIzleyici.hassasMi(CamiDepo.ayarlar(ctx), c.yerId)) R.string.camigeofence_eylem_icinde_degilim else R.string.camigeofence_eylem_cami_degil
+        b.addAction(0, m.getString(degil), eylem(ctx, CamiEylemAlicisi.CAMI_DEGIL, 7411, mapOf(CamiEylemAlicisi.EK_YER to c.yerId, CamiEylemAlicisi.EK_AD to c.ad)))
         // Mod açıksa kart sözü söyler, durumu künye taşır; "Camidesiniz" başlığı (Rutinler anahtarı) standart alanda kalır.
         val soz = if (c.modAcildi && turkceMi(ctx)) SessizSozleri.sec(SessizSozleri.CAMIDE, "${c.yerId}${c.girisMs}") else null
         val kart = KartVerisi(
@@ -145,6 +149,7 @@ object CamiBildirimleri {
         kanallariGarantile(ctx)
         val m = ctx.dildeBaglam()
         val ad = soru.yer.ad.ifBlank { m.getString(R.string.camigeofence_varsayilan_ad) }
+        val hassas = HassasIzleyici.hassasMi(CamiDepo.ayarlar(ctx), soru.yer.id)
         val b = NotificationCompat.Builder(ctx, KANAL_DURUM)
             .setSmallIcon(R.drawable.ic_namaz_modu)
             .setContentTitle(m.getString(R.string.camigeofence_soru_baslik))
@@ -161,11 +166,14 @@ object CamiBildirimleri {
                 eylem(ctx, CamiEylemAlicisi.SORU_EVET, 7413),
             )
             .addAction(0, m.getString(R.string.camigeofence_eylem_hayir), eylem(ctx, CamiEylemAlicisi.SORU_HAYIR, 7414))
-            .addAction(
+        // Kişinin kendi eklediği hassas yer "cami değil" diye işaretlenemez; "Hayır" yeter.
+        if (!hassas) {
+            b.addAction(
                 0,
                 m.getString(R.string.camigeofence_eylem_cami_degil),
                 eylem(ctx, CamiEylemAlicisi.CAMI_DEGIL, 7415, mapOf(CamiEylemAlicisi.EK_YER to soru.yer.id, CamiEylemAlicisi.EK_AD to soru.yer.ad)),
             )
+        }
         val kalan = soru.bitisMs - System.currentTimeMillis()
         if (kalan > 0) b.setTimeoutAfter(kalan)
         val kart = KartVerisi(
@@ -176,6 +184,37 @@ object CamiBildirimleri {
             sekil = "cami",
         )
         gonder(ctx, ID_CAMI_SORU, b, kart)
+    }
+
+    /** Hassas yer henüz tanıtılmadı: içindeyken tek dokunuş odayı öğretir. */
+    fun hassasTanit(ctx: Context, yer: IzlenenYer, sureMs: Long) {
+        val m = ctx.dildeBaglam()
+        val baslik = yer.ad.ifBlank { m.getString(R.string.camigeofence_varsayilan_ad) }
+        hassasGonder(ctx, baslik, m.getString(R.string.camigeofence_tanit_govde)) {
+            it.setTimeoutAfter(sureMs)
+            it.addAction(0, m.getString(R.string.camigeofence_eylem_icindeyim), eylem(ctx, CamiEylemAlicisi.HASSAS_TANIT, 7417, mapOf(CamiEylemAlicisi.EK_YER to yer.id, CamiEylemAlicisi.EK_AD to yer.ad)))
+        }
+    }
+
+    /** Bildirimden tanıtmanın sonucu. Tanındıysa "Camidesiniz" bildirimi zaten ayrıca çıkar. */
+    fun hassasSonuc(ctx: Context, ad: String, sonuc: String) {
+        val m = ctx.dildeBaglam()
+        val yer = ad.ifBlank { m.getString(R.string.camigeofence_varsayilan_ad) }
+        if (sonuc == "tamam") hassasGonder(ctx, m.getString(R.string.camigeofence_tanindi_baslik, yer), m.getString(R.string.camigeofence_tanindi_govde)) {}
+        else hassasGonder(ctx, m.getString(R.string.camigeofence_taninmadi_baslik, yer), m.getString(R.string.camigeofence_taninmadi_govde)) {}
+    }
+
+    private fun hassasGonder(ctx: Context, baslik: String, govde: String, ekle: (NotificationCompat.Builder) -> Unit) {
+        kanallariGarantile(ctx)
+        val b = NotificationCompat.Builder(ctx, KANAL_SORU)
+            .setSmallIcon(R.drawable.ic_namaz_modu)
+            .setContentTitle(baslik)
+            .setContentText(govde)
+            .setAutoCancel(true)
+            .setOnlyAlertOnce(true)
+            .setContentIntent(acilis(ctx))
+        ekle(b)
+        gonder(ctx, ID_HASSAS, b, KartVerisi(ust = ctx.dildeBaglam().getString(R.string.camigeofence_kanal_durum_ad), buyuk = baslik, cumle = govde, gok = "yesil", sekil = "cami"))
     }
 
     fun kildinizMi(ctx: Context, vakit: String, tarih: String, cuma: Boolean) {

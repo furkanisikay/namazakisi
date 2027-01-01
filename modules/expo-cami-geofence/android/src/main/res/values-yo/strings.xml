@@ -31,4 +31,12 @@
 
     <string name="camigeofence_mod_kural_adi">Ìrun</string>
     <string name="camigeofence_mod_tetik_aciklama">Namaz Akışı ń tàn án nígbà khuṭbah Jum‘ah, ní mọ́sálásí tàbí nígbà tí àkókò ìrun bá wọlé</string>
+
+    <string name="camigeofence_tanit_govde">Ẹ tẹ ẹ́ lẹ́ẹ̀kan nígbà tí ẹ bá wà nínú, kí fóònù yín lè mọ yàrá náà.</string>
+    <string name="camigeofence_eylem_icindeyim">Mo wà nínú báyìí</string>
+    <string name="camigeofence_eylem_icinde_degilim">Mi ò sí nínú</string>
+    <string name="camigeofence_tanindi_baslik">A ti dá %1$s mọ̀</string>
+    <string name="camigeofence_tanindi_govde">Ẹ lè fi fóònù sínú àpò yín.</string>
+    <string name="camigeofence_taninmadi_baslik">A kò dá %1$s mọ̀</string>
+    <string name="camigeofence_taninmadi_govde">Ẹ tan Wi-Fi, lẹ́yìn náà ẹ tún gbìyànjú.</string>
 </resources>

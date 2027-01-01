@@ -31,4 +31,12 @@
 
     <string name="camigeofence_mod_kural_adi">నమాజ్</string>
     <string name="camigeofence_mod_tetik_aciklama">జుమా ఖుత్బా సమయంలో, మస్జిద్‌లో లేదా నమాజ్ సమయం ప్రారంభమైనప్పుడు Namaz Akışı దీన్ని ఆన్ చేస్తుంది</string>
+
+    <string name="camigeofence_tanit_govde">లోపల ఉన్నప్పుడు ఒకసారి నొక్కండి, మీ ఫోన్ గదిని నేర్చుకుంటుంది.</string>
+    <string name="camigeofence_eylem_icindeyim">నేను ఇప్పుడు లోపల ఉన్నాను</string>
+    <string name="camigeofence_eylem_icinde_degilim">నేను లోపల లేను</string>
+    <string name="camigeofence_tanindi_baslik">%1$s గుర్తించబడింది</string>
+    <string name="camigeofence_tanindi_govde">మీరు ఫోన్‌ను జేబులో పెట్టుకోవచ్చు.</string>
+    <string name="camigeofence_taninmadi_baslik">%1$s గుర్తించబడలేదు</string>
+    <string name="camigeofence_taninmadi_govde">Wi-Fi ఆన్ చేసి, మళ్లీ ప్రయత్నించండి.</string>
 </resources>

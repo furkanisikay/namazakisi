@@ -32,4 +32,12 @@
 
     <string name="camigeofence_mod_kural_adi">نماز</string>
     <string name="camigeofence_mod_tetik_aciklama">Namaz Akışı آن را هنگام خطبهٔ جمعه، در مسجد یا هنگام رسیدن وقت نماز روشن می‌کند</string>
+
+    <string name="camigeofence_tanit_govde">وقتی داخل هستید یک بار ضربه بزنید تا تلفن اتاق را یاد بگیرد.</string>
+    <string name="camigeofence_eylem_icindeyim">الان داخل هستم</string>
+    <string name="camigeofence_eylem_icinde_degilim">داخل نیستم</string>
+    <string name="camigeofence_tanindi_baslik">%1$s شناسایی شد</string>
+    <string name="camigeofence_tanindi_govde">می‌توانید تلفن را در جیبتان بگذارید.</string>
+    <string name="camigeofence_taninmadi_baslik">%1$s شناسایی نشد</string>
+    <string name="camigeofence_taninmadi_govde">Wi-Fi را روشن کنید و دوباره امتحان کنید.</string>
 </resources>

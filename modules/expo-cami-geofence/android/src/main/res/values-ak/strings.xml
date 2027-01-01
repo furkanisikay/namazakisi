@@ -31,4 +31,12 @@
 
     <string name="camigeofence_mod_kural_adi">Nyamefrɛ</string>
     <string name="camigeofence_mod_tetik_aciklama">Namaz Akışı bue no wɔ Efiada khutbah mu, wɔ masjid anaa sɛ Nyamefrɛ berɛ du a</string>
+
+    <string name="camigeofence_tanit_govde">Mia so pɛnkoro bere a mowɔ mu, na mo fon asua dan no.</string>
+    <string name="camigeofence_eylem_icindeyim">Mewɔ mu seesei</string>
+    <string name="camigeofence_eylem_icinde_degilim">Menni mu</string>
+    <string name="camigeofence_tanindi_baslik">Wɔahu %1$s</string>
+    <string name="camigeofence_tanindi_govde">Mubetumi de fon ahyɛ mo kotoku mu.</string>
+    <string name="camigeofence_taninmadi_baslik">Wɔanhu %1$s</string>
+    <string name="camigeofence_taninmadi_govde">Sɔ Wi-Fi, na afei san sɔ hwɛ.</string>
 </resources>
