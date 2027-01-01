@@ -4,10 +4,15 @@
 # Hazirlik uygulama verisini siler (izinler dahil); bitiste bu dalin yayin derlemesiyle kurulum ve acilis kaydedilir.
 appId: com.furkanisikay.namazakisi
 ---
-- launchApp:
-    stopApp: false
-    permissions:
-      all: unset
+# Kayitta uygulama simgeden acilir gibi baslatilir (ACIK=1): maestro acarsa sistem logoyu gostermez.
+- runFlow:
+    when:
+      true: ${typeof ACIK === 'undefined'}
+    commands:
+      - launchApp:
+          stopApp: false
+          permissions:
+            all: unset
 - extendedWaitUntil:
     visible:
       id: "konum-bul"

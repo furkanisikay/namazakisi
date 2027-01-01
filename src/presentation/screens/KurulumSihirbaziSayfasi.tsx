@@ -69,8 +69,14 @@ const VAKITLER = [
     ['aksam', 'maghrib'],
     ['yatsi', 'isha'],
 ] as const;
+/** Ana ekrandaki kartla aynı vakit işaretlenir; güneş doğduktan sonra o da öğleyi gösterir. */
+export function isaretliVakit(v: Record<(typeof VAKITLER)[number][1] | 'sunrise', Date>, simdi: Date): (typeof VAKITLER)[number][0] {
+    const giren = VAKITLER.filter(([, alan]) => v[alan] <= simdi).pop()?.[0] ?? 'yatsi';
+    return giren === 'imsak' && v.sunrise <= simdi ? 'ogle' : giren;
+}
 /** Bant, ana ekrana giriş bittikten sonra görünsün. */
 const BANT_GECIKMESI_MS = 900;
+const SECCADE_BEKLEME_MS = 500;
 const konumIzniOku = () => alaniOku('konumIzni');
 const konumIzniIste = () => Location.requestForegroundPermissionsAsync();
 const bildirimIzniOku = () => alaniOku('bildirimIzni');
@@ -146,7 +152,11 @@ export const KurulumSihirbaziSayfasi: React.FC<Props> = ({ navigation }) => {
     const kurulanUlkeler = useRef(new Set<string>());
 
     // Açılış sahnesi oynamaz: ilk açılışta seccadeyi kullanıcı serer.
-    useEffect(() => acilisiGec(), []);
+    // Logo, seccade resmi hazır olunca kalkar: ekran parça parça belirmez (haber gelmezse de beklenmez).
+    useEffect(() => {
+        const yedek = setTimeout(acilisiGec, SECCADE_BEKLEME_MS);
+        return () => clearTimeout(yedek);
+    }, []);
 
     // Dil bağlantısı: cihaz dili Türkçe değilse ve seçilebilir birden çok dil varsa (sahip kararı).
     const yerel = useMemo(() => cihazYerelAyari(), []);
@@ -162,8 +172,11 @@ export const KurulumSihirbaziSayfasi: React.FC<Props> = ({ navigation }) => {
 
     // Soru bölümü değişince yumuşakça gelir.
     const gorunum = useRef(new Animated.Value(1)).current;
+    const ilkAsama = useRef(asama);
     useEffect(() => {
-        if (azalt) return;
+        // İlk soru zaten görünürdür: söndürüp yeniden getirmek titreme olur.
+        if (azalt || ilkAsama.current === asama) return;
+        ilkAsama.current = asama;
         gorunum.setValue(0);
         Animated.timing(gorunum, { toValue: 1, duration: SURE.giris, easing: EGRI.giris, useNativeDriver: true }).start();
     }, [asama, azalt, gorunum]);
@@ -333,8 +346,8 @@ export const KurulumSihirbaziSayfasi: React.FC<Props> = ({ navigation }) => {
         if (!yer) return [];
         const simdi = new Date();
         const v = aktifPrayerTimes(new Coordinates(yer.lat, yer.lng), simdi);
-        const siradaki = VAKITLER.find(([, alan]) => v[alan] > simdi)?.[0] ?? 'imsak';
-        return VAKITLER.map(([ad, alan]) => ({ ad, saat: saatMetni(v[alan]), siradaki: ad === siradaki }));
+        const suanki = isaretliVakit(v, simdi);
+        return VAKITLER.map(([ad, alan]) => ({ ad, saat: saatMetni(v[alan]), suanki: ad === suanki }));
         // Ülkenin yöntemi kurulunca saatler yeniden hesaplanır.
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [yer, hesapAyari]);
@@ -423,7 +436,7 @@ export const KurulumSihirbaziSayfasi: React.FC<Props> = ({ navigation }) => {
     return (
         <View style={{ flex: 1, backgroundColor: renkler.arkaplan }}>
             <StatusBar barStyle={koyuMu ? 'light-content' : 'dark-content'} />
-            <SeccadeSahnesi ref={seccade} ust={kenar.top + (dilBaglantisi ? 48 : 12)} alt={soruUstu} kible={kible} pusula={konumIzin.durum === 'verildi'} />
+            <SeccadeSahnesi ref={seccade} ust={kenar.top + (dilBaglantisi ? 48 : 12)} alt={soruUstu} kible={kible} pusula={konumIzin.durum === 'verildi'} onYuklendi={acilisiGec} />
 
             {dilBaglantisi && asama === 'konum' ? (
                 <TouchableOpacity
@@ -480,9 +493,9 @@ export const KurulumSihirbaziSayfasi: React.FC<Props> = ({ navigation }) => {
                                         key={v.ad}
                                         accessible
                                         testID={`vakit-${v.ad}`}
-                                        style={{ flexGrow: 1, minWidth: 58, alignItems: 'center', paddingVertical: 8, paddingHorizontal: 4, borderRadius: 12, backgroundColor: v.siradaki ? renkler.birincil + '20' : 'transparent' }}
+                                        style={{ flexGrow: 1, minWidth: 58, alignItems: 'center', paddingVertical: 8, paddingHorizontal: 4, borderRadius: 12, backgroundColor: v.suanki ? renkler.birincil + '20' : 'transparent' }}
                                     >
-                                        <Text maxFontSizeMultiplier={1.6} style={{ fontSize: 13, color: v.siradaki ? renkler.metin : renkler.metinIkincil }}>{m.vakit.adlar[v.ad]}</Text>
+                                        <Text maxFontSizeMultiplier={1.6} style={{ fontSize: 13, color: v.suanki ? renkler.metin : renkler.metinIkincil }}>{m.vakit.adlar[v.ad]}</Text>
                                         <Text maxFontSizeMultiplier={1.6} style={{ marginTop: 2, fontSize: 16, fontWeight: '700', fontVariant: ['tabular-nums'], color: renkler.metin }}>{v.saat}</Text>
                                     </View>
                                 ))}

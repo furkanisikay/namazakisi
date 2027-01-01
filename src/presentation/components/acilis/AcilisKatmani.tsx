@@ -6,10 +6,13 @@
  *   tamamlanır; hiç haber gelmezse `EN_UZUN_MS` sonra yine girilir (kimse kapıda kalmaz).
  * - İlk kurulumda sahne oynamaz (`acilisiGec`): sihirbaz kendi seccadesini serer, bitince
  *   `seccadedenGir` ile aynı seccade buradan tam ekrana büyür.
+ * - Dokunan beklemez: sahne hemen solar (alttaki ekran hazırsa).
+ * - Sistem açılış ekranının logosu aynı ölçüyle burada da durur: Android kendi ekranını kaldırırken
+ *   logoyu bir kare söküp geri koyabiliyor, altında aynısı olduğu için göz bunu görmez.
  * - "Animasyonları azalt"ta seccade serili durur, yalnız solar.
  */
 import * as React from 'react';
-import { AccessibilityInfo, Animated, Easing, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
+import { AccessibilityInfo, Animated, Easing, Platform, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import * as SplashScreen from 'expo-splash-screen';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { DEPOLAMA_ANAHTARLARI } from '../../../core/constants/UygulamaSabitleri';
@@ -40,6 +43,9 @@ const LOGO_SOLMA_MS = 180;
 const SAKIN_KARE_MS = 50;
 const SAKIN_SINIR_MS = 600;
 const RESIM_YEDEK_MS = 400;
+const GECIS_MS = 150;
+/** Sistem açılış ekranındaki logonun çapı: Android'de simge dairesi 192 dp, iOS'ta app.json `imageWidth`. */
+const LOGO = Platform.OS === 'android' ? 192 : 120;
 
 const EGRI_GIRIS = Easing.bezier(0.6, 0, 0.2, 1);
 const EGRI_YERLES = Easing.bezier(0.45, 0, 0.55, 1);
@@ -100,11 +106,12 @@ export const AcilisKatmani: React.FC = () => {
     const tam = React.useRef(new Animated.Value(1)).current;
     const giris = React.useRef(new Animated.Value(0)).current;
     const opaklik = React.useRef(new Animated.Value(1)).current;
+    const logo = React.useRef(new Animated.Value(1)).current;
 
     const azaltRef = React.useRef(azalt);
     azaltRef.current = azaltRef.current || azalt;
     /** Oynayan sahnenin durumu; her yeni sahnede baştan kurulur. */
-    const akis = React.useRef({ hazir: false, basladi: 0, serimBasi: 0, serili: false, tamamlandi: false, saat: undefined as ReturnType<typeof setTimeout> | undefined }).current;
+    const akis = React.useRef({ hazir: false, basladi: 0, serimBasi: 0, serili: false, tamamlandi: false, atla: false, saat: undefined as ReturnType<typeof setTimeout> | undefined }).current;
 
     const kapat = React.useCallback(() => {
         clearTimeout(akis.saat);
@@ -114,14 +121,21 @@ export const AcilisKatmani: React.FC = () => {
         SplashScreen.hide();
     }, [akis]);
 
+    const sol = React.useCallback(
+        (ms: number) => {
+            setGiriyor(true);
+            Animated.timing(opaklik, { toValue: 0, duration: ms, useNativeDriver: true }).start(kapat);
+        },
+        [kapat, opaklik],
+    );
+
     /** Alttaki ekran hazır: seccade tamamlanır ve mihraptan içeri girilir. */
     const iceriGir = React.useCallback(() => {
         if (!akis.serimBasi || akis.tamamlandi) return;
         akis.tamamlandi = true;
         clearTimeout(akis.saat);
-        if (azaltRef.current) {
-            setGiriyor(true);
-            Animated.timing(opaklik, { toValue: 0, duration: 200, useNativeDriver: true }).start(kapat);
+        if (azaltRef.current || akis.atla) {
+            sol(akis.atla ? GECIS_MS : 200);
             return;
         }
         kareAkinca(() => {
@@ -141,7 +155,15 @@ export const AcilisKatmani: React.FC = () => {
                 }),
             ]).start(kapat);
         });
-    }, [akis, giris, kapat, opaklik, serim]);
+    }, [akis, giris, kapat, serim, sol]);
+
+    /** Dokunan beklemez; alttaki ekran hazır değilse hazır olur olmaz girilir. */
+    const atla = React.useCallback(() => {
+        if (akis.atla) return;
+        akis.atla = true;
+        if (akis.tamamlandi) sol(GECIS_MS);
+        else if (akis.hazir) iceriGir();
+    }, [akis, iceriGir, sol]);
 
     const basla = React.useCallback(
         (s: Sahne) => {
@@ -164,6 +186,7 @@ export const AcilisKatmani: React.FC = () => {
                 () =>
                     kareAkinca(() => {
                         akis.serimBasi = Date.now();
+                        Animated.timing(logo, { toValue: 0, duration: LOGO_SOLMA_MS, useNativeDriver: true }).start();
                         if (akis.hazir) iceriGir();
                         else if (!azaltRef.current)
                             Animated.timing(serim, { toValue: 0.9, duration: AGIR_SERIM_MS, easing: Easing.out(Easing.cubic), useNativeDriver: true }).start();
@@ -171,7 +194,7 @@ export const AcilisKatmani: React.FC = () => {
                 LOGO_SOLMA_MS,
             );
         },
-        [akis, iceriGir, serim, tam],
+        [akis, iceriGir, logo, serim, tam],
     );
 
     React.useEffect(
@@ -183,7 +206,8 @@ export const AcilisKatmani: React.FC = () => {
                 } else if (olay.tur === 'gec') {
                     kapat();
                 } else {
-                    Object.assign(akis, { hazir: false, basladi: 0, serimBasi: 0, serili: false, tamamlandi: false });
+                    Object.assign(akis, { hazir: false, basladi: 0, serimBasi: 0, serili: false, tamamlandi: false, atla: false });
+                    logo.setValue(0);
                     serim.setValue(1);
                     tam.setValue(0);
                     giris.setValue(0);
@@ -193,7 +217,7 @@ export const AcilisKatmani: React.FC = () => {
                     setSahne({ vakit: olay.poz.vakit, kurulum: { poz: olay.poz, kaplandi: olay.kaplandi } });
                 }
             }),
-        [akis, giris, iceriGir, kapat, opaklik, serim, tam],
+        [akis, giris, iceriGir, kapat, logo, opaklik, serim, tam],
     );
 
     React.useEffect(() => {
@@ -224,7 +248,16 @@ export const AcilisKatmani: React.FC = () => {
     }, [basla, sahne]);
 
     if (bitti) return null;
-    if (!sahne) return <View style={[StyleSheet.absoluteFill, stil.ust, { backgroundColor: renkler.arkaplan }]} />;
+    const logoResmi = (
+        <Animated.Image
+            source={require('../../../../assets/seccade/logo.webp')}
+            fadeDuration={0}
+            accessibilityElementsHidden
+            importantForAccessibility="no"
+            style={{ position: 'absolute', top: (height - LOGO) / 2, left: (width - LOGO) / 2, width: LOGO, height: LOGO, opacity: logo }}
+        />
+    );
+    if (!sahne) return <View style={[StyleSheet.absoluteFill, stil.ust, { backgroundColor: renkler.arkaplan }]}>{logoResmi}</View>;
 
     // Yatay tablette kilim gerilip bozulmasın: ortada durur, içeri girerken yine ekranı kaplar.
     const en = Math.min(width, height * 0.8);
@@ -244,38 +277,41 @@ export const AcilisKatmani: React.FC = () => {
     const ad = sahne.sure && (sahne.sure.ad === 'ogle' && cumaEtiketi && cumaMi(new Date()) ? m.vakit.cuma : m.vakit.adlar[sahne.sure.ad]);
 
     return (
-        <Animated.View testID="acilis-katmani" pointerEvents={giriyor ? 'none' : 'auto'} style={[StyleSheet.absoluteFill, stil.ust, stil.kok, { opacity: opaklik }]}>
+        <Animated.View testID="acilis-katmani" onTouchStart={poz ? undefined : atla} pointerEvents={giriyor ? 'none' : 'auto'} style={[StyleSheet.absoluteFill, stil.ust, stil.kok, { opacity: opaklik }]}>
             <Animated.View style={[StyleSheet.absoluteFill, { backgroundColor: renkler.arkaplan, opacity: zemin }]} />
-            {sahne.sure ? (
-                <Animated.View style={[stil.yazi, { width: icGenislik, top: height * 0.4, opacity: yaziOpakligi }]}>
-                    <Text numberOfLines={1} adjustsFontSizeToFit style={[stil.ad, { color: renkler.metin }]}>
-                        {ad}
-                    </Text>
-                    <GeriSayimBirimli
-                        hedefIso={sahne.sure.bitisIso}
-                        rakamBoyu={30}
-                        birimRengi={renkler.metinIkincil}
-                        adjustsFontSizeToFit
-                        style={{ color: renkler.metin, fontWeight: '800', textAlign: 'center' }}
-                    />
-                </Animated.View>
-            ) : null}
-            <Seccade
-                vakit={sahne.vakit}
-                genislik={en}
-                yukseklik={height}
-                serim={serim}
-                dolguOpakligi={poz ? acil : undefined}
-                onYuklendi={() => basla(sahne)}
-                donusum={[
-                    { translateY: ara(poz?.y ?? 0, 0) },
-                    { rotate: tam.interpolate({ inputRange: [0, 1], outputRange: [`${poz?.aci ?? 0}deg`, '0deg'] }) },
-                    { scaleX: ara(poz?.olcekX ?? 1, 1) },
-                    { scaleY: ara(poz?.olcekY ?? 1, 1) },
-                    { scale: olcek },
-                ]}
-                style={{ position: 'absolute', top: 0, left: (width - en) / 2 }}
-            />
+            {logoResmi}
+            <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, { opacity: Animated.subtract(1, logo) }]}>
+                {sahne.sure ? (
+                    <Animated.View style={[stil.yazi, { width: icGenislik, top: height * 0.4, opacity: yaziOpakligi }]}>
+                        <Text numberOfLines={1} adjustsFontSizeToFit style={[stil.ad, { color: renkler.metin }]}>
+                            {ad}
+                        </Text>
+                        <GeriSayimBirimli
+                            hedefIso={sahne.sure.bitisIso}
+                            rakamBoyu={30}
+                            birimRengi={renkler.metinIkincil}
+                            adjustsFontSizeToFit
+                            style={{ color: renkler.metin, fontWeight: '800', textAlign: 'center' }}
+                        />
+                    </Animated.View>
+                ) : null}
+                <Seccade
+                    vakit={sahne.vakit}
+                    genislik={en}
+                    yukseklik={height}
+                    serim={serim}
+                    dolguOpakligi={poz ? acil : undefined}
+                    onYuklendi={() => basla(sahne)}
+                    donusum={[
+                        { translateY: ara(poz?.y ?? 0, 0) },
+                        { rotate: tam.interpolate({ inputRange: [0, 1], outputRange: [`${poz?.aci ?? 0}deg`, '0deg'] }) },
+                        { scaleX: ara(poz?.olcekX ?? 1, 1) },
+                        { scaleY: ara(poz?.olcekY ?? 1, 1) },
+                        { scale: olcek },
+                    ]}
+                    style={{ position: 'absolute', top: 0, left: (width - en) / 2 }}
+                />
+            </Animated.View>
         </Animated.View>
     );
 };

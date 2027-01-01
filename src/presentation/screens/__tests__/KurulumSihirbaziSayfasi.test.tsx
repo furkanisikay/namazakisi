@@ -70,7 +70,7 @@ const mockGir = jest.fn(async (_poz: unknown) => undefined);
 jest.mock('../../components/acilis/acilisDurumu', () => ({ acilisiGec: jest.fn(), seccadedenGir: (p: unknown) => mockGir(p) }));
 jest.mock('../../hooks/useKible', () => ({ useKible: () => ({ abone: () => () => undefined }) }));
 
-import { KurulumSihirbaziSayfasi } from '../KurulumSihirbaziSayfasi';
+import { isaretliVakit, KurulumSihirbaziSayfasi } from '../KurulumSihirbaziSayfasi';
 import { cekmeAcikligi, seccadeBoyu } from '../KurulumSihirbazi/SeccadeSahnesi';
 
 const izinler: Record<string, string | null> = {};
@@ -133,7 +133,7 @@ describe('KurulumSihirbaziSayfasi', () => {
         expect(Location.requestForegroundPermissionsAsync).not.toHaveBeenCalled();
         expect(e.getByText('Kadıköy')).toBeTruthy();
         for (const v of ['imsak', 'ogle', 'ikindi', 'aksam', 'yatsi']) expect(e.getByTestId(`vakit-${v}`)).toBeTruthy();
-        expect(e.getByText('Kıble, telefonunuz güneye bakarken')).toBeTruthy();
+        expect(e.getByText('Telefonunuzu güneye çevirince kıble bu yönde')).toBeTruthy();
         // Cevap verilmeden hiçbir hatırlatma ayarı yazılmaz.
         expect(AsyncStorage.setItem).not.toHaveBeenCalled();
         expect(muhafizEylemi()).toBeUndefined();
@@ -298,6 +298,12 @@ describe('KurulumSihirbaziSayfasi', () => {
         await bas(e, 'haber-verin');
         await waitFor(() => expect(navigation.replace).toHaveBeenCalledWith('MainTabs'));
     });
+});
+
+it('işaretli vakit ana ekrandakiyle aynıdır (gece yatsı, güneşten sonra öğle)', () => {
+    const s = (saat: number) => new Date(2027, 0, 1, saat);
+    const v = { fajr: s(6), sunrise: s(8), dhuhr: s(13), asr: s(15), maghrib: s(18), isha: s(19) };
+    expect([2, 7, 9, 14, 20].map((saat) => isaretliVakit(v, s(saat)))).toEqual(['yatsi', 'imsak', 'ogle', 'ogle', 'yatsi']);
 });
 
 describe('seccade ölçüleri', () => {

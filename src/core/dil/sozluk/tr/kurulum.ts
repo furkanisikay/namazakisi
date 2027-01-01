@@ -18,7 +18,7 @@ export const kurulum = {
   seccade: {
     serin: 'Seccadenizi serin',
     /** Pusula yokken (şehir listeden seçildiyse, sensör yoksa) çizimin neye göre olduğunu söyler. */
-    kible: 'Kıble, telefonunuz güneye bakarken',
+    kible: 'Telefonunuzu güneye çevirince kıble bu yönde',
   },
   haber: {
     soru: 'Vakit girince ve çıkmadan önce haber verelim mi?',

@@ -46,6 +46,8 @@ interface SeccadeSahnesiProps {
     kible: number | null;
     /** Konum izni var: pusula okunabilir. */
     pusula: boolean;
+    /** Rulo resmi çizilmeye hazır. */
+    onYuklendi?: () => void;
 }
 
 const CanliYon: React.FC<{ onYon: (baslik: number) => void }> = ({ onYon }) => {
@@ -54,7 +56,7 @@ const CanliYon: React.FC<{ onYon: (baslik: number) => void }> = ({ onYon }) => {
     return null;
 };
 
-export const SeccadeSahnesi = React.forwardRef<SeccadeSahnesiKolu, SeccadeSahnesiProps>(({ ust, alt, kible, pusula }, kol) => {
+export const SeccadeSahnesi = React.forwardRef<SeccadeSahnesiKolu, SeccadeSahnesiProps>(({ ust, alt, kible, pusula, onYuklendi }, kol) => {
     const renkler = useRenkler();
     const metin = useMetin();
     const azalt = useHareketAzalt();
@@ -186,6 +188,7 @@ export const SeccadeSahnesi = React.forwardRef<SeccadeSahnesiKolu, SeccadeSahnes
                 yukseklik={height}
                 serim={serim}
                 dolguOpakligi={DOLU}
+                onYuklendi={onYuklendi}
                 donusum={[{ translateY: y }, { rotate: derece(1) }, { scaleX: olcekX }, { scaleY: olcekY }]}
                 style={{ position: 'absolute', top: 0, left: (width - en) / 2 }}
             />
@@ -220,7 +223,7 @@ export const SeccadeSahnesi = React.forwardRef<SeccadeSahnesiKolu, SeccadeSahnes
                                 transform: [{ rotate: derece(-1) }],
                             }}
                         >
-                            <KabeSimgesi boyut={36} kontur={renkler.sinir} />
+                            <KabeSimgesi boyut={36} kontur={renkler.metinIkincil} />
                         </Animated.View>
                     </Animated.View>
                     <Text
