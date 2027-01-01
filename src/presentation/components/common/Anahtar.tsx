@@ -51,6 +51,7 @@ export const Anahtar: React.FC<SwitchProps> = (props) => {
     return (
         <Switch
             {...kalan}
+            // RN iOS'ta anahtarı `flex-start` ile satırın üstüne yaslar; `auto` satırın hizasını izler (Android gibi).
             style={[{ alignSelf: 'auto' }, style]}
             trackColor={{ false: trackColor?.false, true: iosIzRengi(trackColor?.true) }}
             ios_backgroundColor={

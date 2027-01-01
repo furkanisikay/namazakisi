@@ -13,13 +13,15 @@ Uygulamanın veri taşıdığı ve sakladığı her yolun envanteri, bugünkü k
 ## Envanter (2026-12 ölçümü)
 | Yol | Ne taşır | Bugünkü koruma | PQ riski |
 |---|---|---|---|
-| Cihaz içi depolama (AsyncStorage, `Depolama.ts`) | Kayıtlar, ayarlar, konum | Uygulama sanal alanı; Android `allowBackup="false"` | Yok (ağdan geçmez) |
+| Cihaz içi depolama (AsyncStorage, `Depolama.ts`) | Kayıtlar, ayarlar, konum | Uygulama sanal alanı; Android bulut ve adb yedeği kurallarla kapalı | Yok (ağdan geçmez) |
 | İşaretleme ve hatırlatma izi (`kildimIzi.ts`, `KILDIM_IZI`, `HATIRLATMA_IZI`) | Kıldım'ın anı ve nereden basıldığı, hatırlatmanın bildirim merkezinde durduğu süre; son 90 gün | Uygulama sanal alanı; uygulamanın yedeğine, eşitlemeye ve tanı raporuna GİRMEZ (iPhone'un kendi yedeği ayrı satırda) | Yok (ağdan geçmez) |
+| Rekât sayma (hareket algılayıcısı) | Ham ölçüm yalnız bellekte, sayıldığı an atılır; kalıcı tek iz namazın başlangıç anı (`KILDIM_IZI`) | Yazılmaz, gönderilmez | Yok |
 | Hassas yerin izi (`HassasDepo.kt`, `namazakisi_cami_hassas`, yalnız Android) | Kişinin tanıttığı yerin çevresindeki Wi-Fi ağlarının özetlenmiş kimliği ve sinyali, son dakikaların hava basıncı | Uygulama sanal alanı; kimlik kuruluma özel tuzla SHA-256 + 6 bayta kısaltma, ağ adı yazılmaz; yedeğe, eşitlemeye ve tanı raporuna GİRMEZ; yer silinince silinir | Yok (ağdan geçmez) |
 | Kapanma kaydı (`CokmeKaydiServisi`, `COKME_DEFTERI` + geçici dosya) | Son 5 kapanmanın zamanı, hata metni ve yığını | Uygulama sanal alanı; uygulamanın yedeğine ve eşitlemeye GİRMEZ, yalnız kişi "Bize yazın"dan gönderirse maskeli çıkar | Yok (ağdan geçmez) |
 | "Bize yazın" mektubu (kişinin e-posta uygulaması) | Kişinin yazdığı, sürüm, telefon modeli, isterse şehir ve maskeli teknik kayıt | E-posta sağlayıcısının TLS'i; gitmeden önce ekranda okunur, parça parça çıkarılır | E-posta sağlayıcısına bağlı |
 | Güvenli depo (`expo-secure-store`) | Eşitleme anahtarı, Drive belirteci | Keystore / Keychain; tarayıcıda IndexedDB + dışarı çıkmayan AES-GCM anahtarı | Yok |
 | iPhone'un kendi yedeği (iCloud/Finder) | AsyncStorage'ın tamamı: kayıtlar, ayarlar, konum, işaretleme izi (güvenli depo anahtarları girmez) | Apple hesabının yedek şifrelemesi; sahip kararıyla açık (`app.json > RCTAsyncStorageExcludeFromBackup: false`, kitaplık varsayılanı dışlar): başka kurtarma yolu yok. Nöbetçi: `iosYedekKapsami.test.ts` | Apple'a bağlı |
+| Yeni Android telefona geçiş (telefonun aktarım adımı) | AsyncStorage: kayıtlar, ayarlar, konum (cihaz kimliği ve ağ anahtarları girmez) | İki telefon arasında işletim sisteminin aktarımı; kullanıcı başlatır. Nöbetçi: `androidVeriTasima.test.ts` | Google'a/üreticiye bağlı |
 | Yerel yedek dosyası (`yedekSifreleme.ts`) | Ayarlar (konum dahil), kayıtlar | AES-256-GCM, ama anahtar kaynak kodda herkese açık: dosyayı alan herkes açar | PQ değil, bugünkü sorun (bkz. Açık işler) |
 | Cihazlar arası eşitleme (Drive `appDataFolder`, iCloud) | Kayıtlar, ayarlar | Uçtan uca; Android scrypt + secretbox, iPhone PBKDF2 + AES-256-GCM | Yok: TLS kırılsa da şifreli metin görünür |
 | Cihaz ağı (telefon → TV, telefon ↔ tablet) | Durum, konum | AES-256-GCM, anahtar QR'la bant dışı | Yok |

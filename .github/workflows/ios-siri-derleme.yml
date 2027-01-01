@@ -38,6 +38,8 @@ on:
       - 'android/app/src/test/resources/muhafiz-plan-kimligi-ornekleri.json'
       - 'plugins/withNamazWidget.js'
       - 'plugins/withNamazSaat.js'
+      - 'plugins/withRekatDenemesi.js'
+      - 'android/ortak-test/resources/rekat-ornekleri.json'
       - 'plugins/withNamazTV.js'
       - 'tv/app/src/test/resources/vakit-fiksturu.json'
       - 'tv/app/src/main/assets/iller.json'
@@ -112,6 +114,15 @@ jobs:
             targets/saat/test/main.swift
           "$RUNNER_TEMP/saat-test" wear/app/src/test/resources/ornek-yuk.json wear/app/src/test/resources/kible-ornekleri.json
 
+      # Rekât sayma: telefon ve saatle (Kotlin) AYNI hareket kayıtları, aynı sayım.
+      - name: 🧪 Rekât sayacı (ortak hareket fikstürü)
+        run: |
+          set -eo pipefail
+          swiftc -swift-version 5 -O -o "$RUNNER_TEMP/rekat-test" \
+            modules/expo-siri-kisayollari/ios/RekatSayaci.swift \
+            modules/expo-siri-kisayollari/test-rekat/main.swift
+          "$RUNNER_TEMP/rekat-test" android/ortak-test/resources/rekat-ornekleri.json
+
       # Apple TV panosu: adhan JS'in Swift taşıması — telefonun fikstürüyle epoch ms BİREBİR.
       - name: 🧪 TV çekirdeği (telefonun adhan fikstürü)
         run: |
@@ -172,6 +183,7 @@ jobs:
           grep -q 'ActivityKit.framework in Frameworks .*ATTRIBUTES = (Weak' "$PBX" || { echo "ActivityKit zayıf bağlı değil (iOS 15'te açılış çöker)"; exit 1; }
           grep -q 'KildimDugmesiIntent.swift in Sources' "$PBX" || { echo "Kıldım düğmesi intent'i ana hedefte yok"; exit 1; }
           grep -q 'KildimKontrolu.swift in Sources' "$PBX" || { echo "Kontrol Merkezi kontrolü uzantıya bağlanmadı"; exit 1; }
+          grep -q 'RekatSayIntent.swift in Sources' "$PBX" || { echo "Rekât say intent'i ana hedefte yok"; exit 1; }
 
       - name: 🧩 CocoaPods
         working-directory: ios
@@ -243,6 +255,8 @@ jobs:
           EXPO_NO_TELEMETRY: '1'
           # Bayrağı yalnız bu imzasız derleme için açar (EAS'te tanımlı değil).
           NAMAZ_IOS_SAAT: '1'
+          # Rekât sayma denemesi (kilitli iPhone + bilek) yalnız burada ve deneme derlemesinde derlenir.
+          NAMAZ_IOS_REKAT_DENEME: '1'
 
       - name: 🔎 Saat hedefleri bağlandı mı?
         run: |
@@ -258,6 +272,8 @@ jobs:
       - name: 🧩 CocoaPods
         working-directory: ios
         run: pod install --repo-update
+        env:
+          NAMAZ_IOS_REKAT_DENEME: '1'
 
       - name: 🔨 Simülatör için derle (iOS + gömülü watchOS)
         working-directory: ios

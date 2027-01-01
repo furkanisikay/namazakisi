@@ -179,6 +179,10 @@ function uret(secenek) {
                 o.uretilen.push('one-cikan');
             } else o.eksik.push('one-cikan');
         }
+        // Yukleyici bu dosyayi gorunce sete dokunmaz: yarim set magazadaki tam seti silerdi.
+        const isaret = path.join(hedefKlasor, 'eksik.txt');
+        if (o.eksik.length && fs.existsSync(hedefKlasor)) fs.writeFileSync(isaret, o.eksik.join('\n') + '\n');
+        else fs.rmSync(isaret, { force: true });
         ozet[setAdi] = o;
     }
     return ozet;

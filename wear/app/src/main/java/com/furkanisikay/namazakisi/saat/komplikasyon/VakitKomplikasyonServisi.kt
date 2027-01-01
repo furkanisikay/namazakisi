@@ -51,16 +51,8 @@ class VakitKomplikasyonServisi : GuvenliKomplikasyonServisi() {
             .map { a -> Triple(a.baslangic, a.bitis, veri(tur, a)) }
     }
 
-    override fun onizleme(type: ComplicationType): ComplicationData? {
-        val simdi = System.currentTimeMillis()
-        val ornek = ZamanCizelgesi.Aralik(
-            simdi,
-            simdi + 72 * 60_000L,
-            VakitHesabi.VakitAni("", "ikindi", simdi + 72 * 60_000L),
-            VakitHesabi.VakitAni("", "ogle", simdi - 60 * 60_000L),
-        )
-        return veri(type, ornek)
-    }
+    override fun onizleme(type: ComplicationType): ComplicationData? =
+        veri(type, KomplikasyonOrtak.ornekAralik(), sabitKalan = duz(KomplikasyonOrtak.ORNEK_KALAN))
 
     /** Telefon henüz veri göndermediyse ya da çizelge tükendiyse: "—", geri sayım YOK. */
     override fun varsayilan(tur: ComplicationType): ComplicationData? {
@@ -90,7 +82,7 @@ class VakitKomplikasyonServisi : GuvenliKomplikasyonServisi() {
             .setMinimumTimeUnit(TimeUnit.MINUTES)
             .build()
 
-    private fun veri(tur: ComplicationType, a: ZamanCizelgesi.Aralik): ComplicationData? {
+    private fun veri(tur: ComplicationType, a: ZamanCizelgesi.Aralik, sabitKalan: ComplicationText? = null): ComplicationData? {
         val bitis = a.siradaki.ms
         val g = KalanSure.gosterim(a.onceki?.vakit, a.siradaki.vakit, dil)
         // Sayılan an ana ekran ve tile ile AYNI kuraldan (tek kaynak).
@@ -100,13 +92,13 @@ class VakitKomplikasyonServisi : GuvenliKomplikasyonServisi() {
         val ikon = KomplikasyonOrtak.vakitIkonu(sayilan.vakit)
         return when (tur) {
             ComplicationType.SHORT_TEXT ->
-                ShortTextComplicationData.Builder(sayac(bitis, TimeDifferenceStyle.STOPWATCH), aciklama)
+                ShortTextComplicationData.Builder(sabitKalan ?: sayac(bitis, TimeDifferenceStyle.STOPWATCH), aciklama)
                     .setTitle(duz(g.kisaBaslik))
                     .setMonochromaticImage(KomplikasyonOrtak.monokrom(this, ikon))
                     .setTapAction(dokunus)
                     .build()
             ComplicationType.LONG_TEXT ->
-                LongTextComplicationData.Builder(sayac(bitis, TimeDifferenceStyle.SHORT_DUAL_UNIT), aciklama)
+                LongTextComplicationData.Builder(sabitKalan ?: sayac(bitis, TimeDifferenceStyle.SHORT_DUAL_UNIT), aciklama)
                     .setTitle(duz(g.uzunBaslik))
                     .setMonochromaticImage(KomplikasyonOrtak.monokrom(this, ikon))
                     .setTapAction(dokunus)

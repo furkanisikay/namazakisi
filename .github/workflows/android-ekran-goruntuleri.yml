@@ -121,7 +121,7 @@ on:
           - ceb
           - nqo
       tur:
-        description: 'Hangi kareler: magaza (Play kareleri) | ozellik (yeni ekranlar turu) | ikisi | tablet (yalnız tablet özellik turu) | katlanabilir (Pixel Fold: açık + masaüstü postürü) | saat (Wear OS) | tv (Android TV) | cihazlar (saat + tv)'
+        description: 'Hangi kareler: magaza (Play kareleri) | ozellik (yeni ekranlar turu) | ikisi | tablet (yalnız tablet özellik turu) | katlanabilir (Pixel Fold: açık + masaüstü postürü) | googlesuz (Google hizmeti olmayan telefon: konum, şehir takibi, cami) | saat (Wear OS) | tv (Android TV) | cihazlar (saat + tv)'
         type: choice
         required: false
         default: 'magaza'
@@ -131,6 +131,7 @@ on:
           - ikisi
           - tablet
           - katlanabilir
+          - googlesuz
           - saat
           - tv
           - cihazlar
@@ -173,7 +174,7 @@ jobs:
   kareler:
     name: 📸 Emülatörde kare çek
     # Telefon kareleri yalniz telefon turlarinda (saat/tv kendi islerinde).
-    if: ${{ inputs.tur == 'magaza' || inputs.tur == 'ozellik' || inputs.tur == 'ikisi' || inputs.tur == 'tablet' || inputs.tur == 'katlanabilir' }}
+    if: ${{ inputs.tur == 'magaza' || inputs.tur == 'ozellik' || inputs.tur == 'ikisi' || inputs.tur == 'tablet' || inputs.tur == 'katlanabilir' || inputs.tur == 'googlesuz' }}
     runs-on: ubuntu-latest
     # 90 dk magaza turu icin yetiyordu; ozellik turu (iki tema + istege bagli
     # tablet, her akistan once yeniden tohumlama) ayni isin icinde kosar.
@@ -255,7 +256,7 @@ jobs:
           echo "Metro hazır"
 
       - name: 📱 Emülatörde kareleri çek
-        if: ${{ inputs.tur != 'ozellik' && inputs.tur != 'tablet' && inputs.tur != 'katlanabilir' }}
+        if: ${{ inputs.tur != 'ozellik' && inputs.tur != 'tablet' && inputs.tur != 'katlanabilir' && inputs.tur != 'googlesuz' }}
         uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
         with:
           api-level: ${{ inputs.api }}
@@ -270,14 +271,14 @@ jobs:
           script: bash scripts/android-kare-hatti.sh
 
       - name: 🧾 Kare boyutları
-        if: ${{ always() && inputs.tur != 'ozellik' && inputs.tur != 'tablet' && inputs.tur != 'katlanabilir' }}
+        if: ${{ always() && inputs.tur != 'ozellik' && inputs.tur != 'tablet' && inputs.tur != 'katlanabilir' && inputs.tur != 'googlesuz' }}
         run: |
           for f in kareler/*.png; do
             node -e 'const b=require("fs").readFileSync(process.argv[1]);console.log(process.argv[1], b.readUInt32BE(16)+"x"+b.readUInt32BE(20))' "$f"
           done || true
 
       - name: ⬆️ Kareleri yükle
-        if: ${{ always() && inputs.tur != 'ozellik' && inputs.tur != 'tablet' && inputs.tur != 'katlanabilir' }}
+        if: ${{ always() && inputs.tur != 'ozellik' && inputs.tur != 'tablet' && inputs.tur != 'katlanabilir' && inputs.tur != 'googlesuz' }}
         uses: actions/upload-artifact@v7
         with:
           name: android-ekran-goruntuleri${{ (inputs.dil && inputs.dil != 'tr') && format('-{0}', inputs.dil) || '' }}
@@ -290,7 +291,7 @@ jobs:
       # --- OZELLIK TURU (magaza turuna dokunmaz; ayri klasor + ayri artifact) ---
       # Magaza adimi dustuyse de kossun (`!cancelled()`): iki tur birbirinden bagimsiz.
       - name: 🧭 Özellik turu — telefon (açık + koyu)
-        if: ${{ !cancelled() && inputs.tur != 'magaza' && inputs.tur != 'tablet' && inputs.tur != 'katlanabilir' }}
+        if: ${{ !cancelled() && inputs.tur != 'magaza' && inputs.tur != 'tablet' && inputs.tur != 'katlanabilir' && inputs.tur != 'googlesuz' }}
         uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
         with:
           api-level: ${{ inputs.api }}
@@ -357,6 +358,20 @@ jobs:
           pre-emulator-launch-script: bash scripts/android-flip-avd.sh flip
           emulator-options: -no-snapshot -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -timezone Europe/Istanbul
           script: bash scripts/android-ozellik-hatti.sh flip acik
+
+      # Huawei gibi telefonlar: `default` imajinda Google Play hizmetleri yoktur.
+      - name: 📵 Google hizmeti olmayan telefon
+        if: ${{ !cancelled() && inputs.tur == 'googlesuz' }}
+        uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
+        with:
+          api-level: ${{ inputs.api }}
+          target: default
+          arch: x86_64
+          profile: pixel_6
+          ram-size: 4096M
+          disable-animations: true
+          emulator-options: -no-snapshot -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -timezone Europe/Istanbul
+          script: bash scripts/android-googlesuz-hatti.sh
 
       - name: 🧾 Özellik kareleri özeti
         if: ${{ always() && inputs.tur != 'magaza' }}

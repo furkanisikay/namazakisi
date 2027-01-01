@@ -1,9 +1,10 @@
 /**
  * Play'de bir edit kaydedilince ayni uygulamanin acik butun edit'leri silinir: telefon ve saat
- * paketi ayni anda yuklenirse sonra kalan "This Edit has been deleted" ile duser. Is yeni edit'le
+ * paketi ayni anda yuklenirse sonra kalan "This Edit has been deleted" ya da "This edit has
+ * expired" ile duser. Is yeni edit'le
  * bastan denenir; baska hata oldugu gibi firlatilir.
  */
-const EDIT_SILINDI = /edit has been deleted/i;
+const EDIT_SILINDI = /edit has (been deleted|expired)/i;
 
 async function editSilinirseYenile(is, { deneme = 3, bekleMs = 20000 } = {}) {
     for (let i = 1; ; i++) {

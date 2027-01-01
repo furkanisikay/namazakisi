@@ -55,6 +55,9 @@ export const saat: Sozluk['saat'] = {
     namazModuAyarlari: 'เปิดการตั้งค่าโหมดละหมาด',
   },
   sayfa: {
+    ekranKoruyucu: 'ภาพพักหน้าจอ',
+    ekranKoruyucuOzet: 'แสดงเวลาละหมาดขณะชาร์จ',
+    hizliAyarlar: 'เพิ่มในการตั้งค่าด่วน',
     akilliSaat: 'สมาร์ทวอทช์',
     appleWatchOzet: 'ที่ที่การปลุกดัง',
     saatOzet: 'ที่ที่การปลุกดังและอ่านออกเสียง',

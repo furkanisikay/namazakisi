@@ -177,7 +177,7 @@ describe('BildirimServisi', () => {
     it('arka plan gorevi yukunu isler: namaz isaretlenir', async () => {
       (Notifications.getPresentedNotificationsAsync as jest.Mock).mockResolvedValue([]);
       await servis.arkaplanYanitiniIsle(muhafizYanitiOlustur('ogle', '2026-02-13'));
-      expect(LocalNamazServisi.localNamazDurumunuGuncelle).toHaveBeenCalledWith('2026-02-13', NamazAdi.Ogle, true, undefined, undefined, 'bildirim');
+      expect(LocalNamazServisi.localNamazDurumunuGuncelle).toHaveBeenCalledWith('2026-02-13', NamazAdi.Ogle, true, undefined, undefined, 'bildirim', undefined);
     });
 
     it('veri JSON dizesi (dataString) olarak gelirse de cozulur', async () => {
@@ -189,7 +189,7 @@ describe('BildirimServisi', () => {
         notification: { request: { identifier: yanit.notification.request.identifier, content: { dataString: JSON.stringify(data) } } },
       };
       await servis.arkaplanYanitiniIsle(yuk);
-      expect(LocalNamazServisi.localNamazDurumunuGuncelle).toHaveBeenCalledWith('2026-02-13', NamazAdi.Ikindi, true, undefined, undefined, 'bildirim');
+      expect(LocalNamazServisi.localNamazDurumunuGuncelle).toHaveBeenCalledWith('2026-02-13', NamazAdi.Ikindi, true, undefined, undefined, 'bildirim', undefined);
     });
 
     it('NÖBETÇİ: arka planda islenen yanit acilista (yeni surec) TEKRAR islenmez — tekillestirme diskte', async () => {
@@ -244,7 +244,7 @@ describe('BildirimServisi', () => {
       expect(LocalNamazServisi.localNamazDurumunuGuncelle).toHaveBeenCalledWith(
         '2026-02-13',
         NamazAdi.Ikindi,
-        true, undefined, undefined, 'bildirim'
+        true, undefined, undefined, 'bildirim', undefined
       );
     });
 
@@ -329,10 +329,10 @@ describe('BildirimServisi', () => {
 
       expect(LocalNamazServisi.localNamazDurumunuGuncelle).toHaveBeenCalledTimes(2);
       expect(LocalNamazServisi.localNamazDurumunuGuncelle).toHaveBeenCalledWith(
-        '2026-02-13', NamazAdi.Ogle, true, undefined, undefined, 'bildirim'
+        '2026-02-13', NamazAdi.Ogle, true, undefined, undefined, 'bildirim', undefined
       );
       expect(LocalNamazServisi.localNamazDurumunuGuncelle).toHaveBeenCalledWith(
-        '2026-02-13', NamazAdi.Ikindi, true, undefined, undefined, 'bildirim'
+        '2026-02-13', NamazAdi.Ikindi, true, undefined, undefined, 'bildirim', undefined
       );
     });
 
@@ -519,7 +519,7 @@ describe('BildirimServisi', () => {
 
       // LocalNamazServisi yine de guncellenmeli
       expect(LocalNamazServisi.localNamazDurumunuGuncelle).toHaveBeenCalledWith(
-        '2026-02-13', NamazAdi.Ogle, true, undefined, undefined, 'bildirim'
+        '2026-02-13', NamazAdi.Ogle, true, undefined, undefined, 'bildirim', undefined
       );
     });
 
@@ -850,7 +850,7 @@ describe('BildirimServisi', () => {
       expect(LocalNamazServisi.localNamazDurumunuGuncelle).toHaveBeenCalledWith(
         '2026-02-15',
         NamazAdi.Ogle,
-        true, undefined, undefined, 'sayac'
+        true, undefined, undefined, 'sayac', undefined
       );
     });
 
@@ -1133,7 +1133,7 @@ describe('BildirimServisi — eski Ertele ve muhasebe eylemleri', () => {
     await servis.arkaplanYanitiniIsle(
       yuk('muhafiz_2026-10-13_vakit_yatsi_yatis', BILDIRIM_SABITLERI.AKSIYONLAR.KILDIM, { tip: 'yatis', vakit: 'yatsi', tarih: '2026-10-13' })
     );
-    expect(LocalNamazServisi.localNamazDurumunuGuncelle).toHaveBeenCalledWith('2026-10-13', NamazAdi.Yatsi, true, undefined, undefined, 'bildirim');
+    expect(LocalNamazServisi.localNamazDurumunuGuncelle).toHaveBeenCalledWith('2026-10-13', NamazAdi.Yatsi, true, undefined, undefined, 'bildirim', undefined);
   });
 
   it('gün sonu ve gece sorusundaki "Kıldım" vakti KENDİ gününe işaretler ve o günün sorularını kapatır', async () => {
@@ -1144,7 +1144,7 @@ describe('BildirimServisi — eski Ertele ve muhasebe eylemleri', () => {
     await servis.arkaplanYanitiniIsle(
       yuk(sorular[0], BILDIRIM_SABITLERI.AKSIYONLAR.KILDIM, { tip: 'gunSonu', vakit: 'yatsi', tarih: '2026-10-13' })
     );
-    expect(LocalNamazServisi.localNamazDurumunuGuncelle).toHaveBeenCalledWith('2026-10-13', NamazAdi.Yatsi, true, undefined, undefined, 'bildirim');
+    expect(LocalNamazServisi.localNamazDurumunuGuncelle).toHaveBeenCalledWith('2026-10-13', NamazAdi.Yatsi, true, undefined, undefined, 'bildirim', undefined);
     const kapanan = (Notifications.dismissNotificationAsync as jest.Mock).mock.calls.map((c) => c[0]);
     expect(kapanan).toEqual(expect.arrayContaining(sorular.slice(0, 2)));
     expect(kapanan).not.toContain(sorular[2]);

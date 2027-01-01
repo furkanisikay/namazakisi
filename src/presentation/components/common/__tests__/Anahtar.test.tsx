@@ -37,6 +37,7 @@ describe('Anahtar', () => {
     expect(props.thumbColor).toBeUndefined();
     expect(props.trackColor).toEqual({ false: '#E0E0E0', true: '#4CAF50' });
     expect(props.ios_backgroundColor).toBe('#E0E0E0');
+    // RN'in `flex-start`'ı ezilmezse anahtar satırın üstüne yaslanır.
     expect(StyleSheet.flatten(props.style).alignSelf).toBe('auto');
   });
 

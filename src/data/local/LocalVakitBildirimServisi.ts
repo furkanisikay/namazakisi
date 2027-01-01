@@ -15,6 +15,8 @@ export interface VakitBildirimAyarlari {
     yatsi: boolean;
     /** Bayram namazı ve teşrik tekbiri bildirimi: yoksa AÇIK. `true` yazılmaz, beş vaktin "en az biri açık" sayımı bozulmasın. */
     bayramTesrik?: false;
+    /** Güneşten sonraya kurulu telefon alarmını akşamdan söyleme (Android): yoksa AÇIK. */
+    sabahAlarmi?: false;
 }
 
 const VARSAYILAN_AYARLAR: VakitBildirimAyarlari = {

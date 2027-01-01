@@ -22,6 +22,7 @@
   <string name="widget_ayar_ayet_icerik_meal">Traducerea</string>
   <string name="widget_ayar_ayet_icerik_hat">Textul arab (caligrafie)</string>
   <string name="kutu_kildim_etiket">M-am rugat</string>
+  <string name="kutu_rekat_etiket">Numără rak’ah</string>
   <string name="kisayol_kildim_kisa">M-am rugat</string>
   <string name="kisayol_kildim_uzun">Am efectuat rugăciunea curentă</string>
   <string name="kisayol_kible_kisa">Qibla</string>

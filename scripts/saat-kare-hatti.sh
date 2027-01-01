@@ -117,13 +117,14 @@ hazir_bekle() {
 # Desene uyan dugumu bulana kadar listeyi kaydirir ve ona dokunur.
 bul_ve_dokun() {
   local desen="$1" xy yy
-  for _ in 1 2 3 4 5 6 7 8; do
+  for _ in $(seq 1 14); do
     dump_al
     if xy=$(node scripts/saat/ui-merkez.js /tmp/saat-ui.xml "$desen"); then
       yy=${xy#* }
       # Yuvarlak ekranda alt kenardaki satir kirpiktir; ortaya gelsin.
       if [ "$yy" -gt $((Y * 3 / 4)) ]; then yukari_kaydir; continue; fi
       echo "dokunma ($desen): $xy"
+      [ -z "${2:-}" ] || kare "$2" 0 || true
       adb shell input tap $xy
       return 0
     fi
@@ -423,8 +424,60 @@ adb shell run-as "$PAKET" rm -f shared_prefs/saat_veri.xml shared_prefs/saat_cam
 ana_ac
 kare 22-ilk-acilis 1 || true
 
+# --- 11 (en sonda, saati degistirir): rekat sayma, bastan sona ---
+# Aksam yeni girmis; gercek namazin bilek hareketi emulatorun algilayicilarina oynatilir.
+adb shell am force-stop "$PAKET"
+AKSAM=$(node scripts/saat/saat-tohum-yuku.js /tmp/saat_veri.xml aksam | tail -1)
+adb push /tmp/saat_veri.xml /data/local/tmp/saat_veri.xml >/dev/null
+adb shell run-as "$PAKET" cp /data/local/tmp/saat_veri.xml shared_prefs/saat_veri.xml
+# Emulator saati ana makineyle yeniden esitleyebiliyor: her sayimdan once, tutana kadar kur.
+aksam_kur() {
+  for _ in 1 2 3 4 5; do
+    fark=$(($(adb shell date +%s | tr -d '\r') - AKSAM))
+    if [ "$fark" -ge -5 ] && [ "$fark" -lt 2400 ]; then break; fi
+    adb shell date "$(TZ=Europe/Istanbul date -d "@$AKSAM" +%m%d%H%M%Y.%S)" >/dev/null 2>&1 || true
+    sleep 5
+  done
+  echo "rekat saati: $(adb shell date +%H:%M | tr -d '\r')"
+}
+# "Rekât say" gun ekraninda, suren vaktin altindadir; sayim ana ekranda gorunur.
+gun_ac() {
+  adb shell am start -S -W -n "$PAKET/$SINIF.ui.AnaAktivite" --ez ekran_goruntusu true --ez gun true
+  hazir_bekle 'Rekât say' || true
+}
+aksam_kur
+gun_ac
+# Once yarim kalan namaz: sekiz dakika kipirtisiz kalinca saat ekranda sorar.
+# `am start -S` sureci oldurur: sorunun kalici oldugu da burada gorulur.
+aksam_kur
+if bul_ve_dokun 'Rekât say'; then
+  node scripts/rekat-emulator-besle.js bilek-3-2 /tmp/yarim --son 45 || echo "UYARI: rekat kaydi oynatilamadi"
+  sleep 530
+  adb shell am start -S -W -n "$PAKET/$SINIF.ui.AnaAktivite" --ez ekran_goruntusu true
+  hazir_bekle 'Kapat' || true
+  kare 11-rekat-soru 2 || true
+  # Kaydirma ana ekranda vakit gezdirir, soruyu gizler: yerinde dokunulur.
+  dokun_desen 'Kapat' || echo "UYARI: rekat sorusu acilmadi"
+fi
+gun_ac
+aksam_kur
+if bul_ve_dokun 'Rekât say' 11-rekat-say; then
+  kare 11-rekat-bekliyor 3 || true
+  node scripts/rekat-emulator-besle.js bilek-3-2 "$CIKIS/11-rekat" || echo "UYARI: rekat kaydi oynatilamadi"
+  kare 11-rekat-bitti 1 || true
+  adb shell dumpsys vibrator_manager 2>/dev/null | grep namazakisi | grep -v 'usage: TOUCH' | tail -20 || true
+  adb exec-out run-as "$PAKET" cat shared_prefs/saat_veri.xml 2>/dev/null | grep -A3 bekleyen || echo "UYARI: aksam isaretlenmedi"
+  ana_ac
+  kare 11-rekat-ana 2 || true
+fi
+
 adb shell am force-stop "$PAKET"
 adb shell settings put global auto_time 1 || true
 adb shell settings put global auto_time_zone 1 || true
+
+# Hazir kadran ikinci (Wear OS 6) emulatorde denenir; kareler onun sonucundan ETKILENMEZ.
+if [ "$ETIKET" = yuvarlak ]; then
+  bash scripts/saat-kadran-dene.sh || echo "UYARI: hazir kadran denemesi tamamlanamadi"
+fi
 
 ls -la "$CIKIS"

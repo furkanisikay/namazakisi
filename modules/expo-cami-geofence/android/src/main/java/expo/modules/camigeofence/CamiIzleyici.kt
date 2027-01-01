@@ -41,6 +41,8 @@ import expo.modules.camigeofence.cekirdek.YenilemeMerkezi
  * 15 dk'lık görev (PERİYODİK) bayat şehir koordinatı gönderir: kayıt canlıyken
  * taze merkezi EZMEZ, değişiklik yoksa hiç dokunmaz, kurarsa başlangıç DWELL'i
  * vermez (`IzlemeKarari`).
+ *
+ * Google konum hizmeti olmayan telefonda (Huawei) geofence yerine [CamiYoklayici] çalışır.
  */
 object CamiIzleyici {
     const val ACTION_GEOFENCE = "expo.modules.camigeofence.GEOFENCE"
@@ -79,6 +81,7 @@ object CamiIzleyici {
      */
     private fun kayitCanliMi(ctx: Context): Boolean {
         if (!CamiDepo.kayitBasarili(ctx)) return false
+        if (!GoogleKonum.varMi(ctx)) return true
         val bayrak = PendingIntent.FLAG_NO_CREATE or
             (if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) PendingIntent.FLAG_MUTABLE else 0)
         return try {
@@ -147,6 +150,8 @@ object CamiIzleyici {
             val (izlenenler, kinci) = CamiKarar.izlenecekleriSec(mLat, mLng, osm, ayarlar.yerler)
             val yenilemeKinci = if (yalnizSecilenler) null else kinci
             if (IzlemeKarari.dokunmaMi(kip, kayitCanli, secim, IzlemeKarari.imza(CamiDepo.izlenenler(ctx)), IzlemeKarari.imza(izlenenler))) {
+                // Zorla durdurma alarmı siler; Google'sız telefonda zincir her turda yeniden doğrulanır.
+                if (!GoogleKonum.varMi(ctx)) CamiYoklayici.kur(ctx)
                 bitti("degismedi")
                 return
             }
@@ -179,6 +184,13 @@ object CamiIzleyici {
                 CamiDepo.Yenileme(mLat, mLng, yaricap, if (olay) System.currentTimeMillis() else (onceki?.sonMs ?: 0L), secim.taze),
             )
 
+            if (!GoogleKonum.varMi(ctx)) {
+                CamiDepo.kayitBasariliYaz(ctx, true)
+                CamiYoklayici.bastanKur(ctx)
+                CamiGunluk.ekle(ctx, "izlemeKuruldu", mapOf("sayi" to izlenenler.size, "yaricapM" to yaricap.toInt()))
+                bitti("kuruldu")
+                return
+            }
             val client = LocationServices.getGeofencingClient(ctx)
             val pi = pendingIntent(ctx)
             client.removeGeofences(pi).addOnCompleteListener {
@@ -237,6 +249,7 @@ object CamiIzleyici {
         } catch (_: Exception) {
             // GMS yoksa zaten kayıt da yoktur.
         }
+        CamiYoklayici.kaldir(ctx)
         CamiDepo.kayitBasariliYaz(ctx, false)
         CamiDepo.izlenenleriYaz(ctx, emptyList())
     }

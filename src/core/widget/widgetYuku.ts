@@ -48,6 +48,16 @@ export interface WidgetVerisi {
     vakitler: WidgetVakitAni[];
     /** Dünya kutuları (`dunyaYukuOlustur`); eski native okuyucu yok sayar. */
     dunya?: DunyaYuku;
+    sabahAlarmi?: SabahAlarmiYuku;
+}
+
+/** Telefonun alarmı güneşten sonraysa native'in akşam söyleyeceği (`SabahAlarmiKarari.kt`); ayar kapalıysa yoktur. */
+export interface SabahAlarmiYuku {
+    /** Uyarılabilecek namaz günleri (özel günler çıkarılmış). */
+    gunler: string[];
+    baslik: string;
+    uyari: string;
+    kur: string;
 }
 
 /** Widget kodu ↔ kayıt katmanının `VakitAdi`'sı (widget tarihsel olarak 'sabah' der). */

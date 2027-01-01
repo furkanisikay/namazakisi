@@ -21,11 +21,12 @@ import {
 import FontAwesome5 from '@expo/vector-icons/FontAwesome5';
 import MaterialIcons from '@expo/vector-icons/MaterialIcons';
 import { useRenkler } from '../../core/theme';
-import { UYGULAMA } from '../../core/constants/UygulamaSabitleri';
+import { HAREKET_KAYDI, UYGULAMA } from '../../core/constants/UygulamaSabitleri';
 import { useAppSelector, useAppDispatch } from '../store/hooks';
 import { guncellemeKontrolEt } from '../store/guncellemeSlice';
 import { Logger } from '../../core/utils/Logger';
 import { guvenilirSurumBaglantisiMi } from '../../domain/services/GuncellemeServisi';
+import { useBaskaMagazadan } from '../hooks/useBaskaMagazadan';
 import { useMetin } from '../hooks/useMetin';
 import { bicim } from '../../core/dil/aktifDil';
 
@@ -100,8 +101,10 @@ const BilgiSatiri: React.FC<BilgiSatiriProps> = ({ etiket, deger, ikonAdi, onPre
  */
 export const HakkindaSayfasi: React.FC = () => {
   const renkler = useRenkler();
-  const { ortak, genel: { hakkinda: m } } = useMetin();
+  const s = useMetin();
+  const { ortak, genel: { hakkinda: m } } = s;
   const dispatch = useAppDispatch();
+  const baskaMagazadan = useBaskaMagazadan();
 
   // Guncelleme durumu
   const kontrolEdiliyor = useAppSelector((state) => state.guncelleme.kontrolEdiliyor);
@@ -257,8 +260,8 @@ export const HakkindaSayfasi: React.FC = () => {
           </View>
         </View>
 
-        {/* Guncelleme Kontrolu */}
-        <View className="mb-6">
+        {/* Guncelleme Kontrolu — öbür mağazalarda güncellemeyi mağaza getirir, satır gösterilmez. */}
+        {!baskaMagazadan && <View className="mb-6">
           <Text
             className="text-xs font-bold tracking-wider mb-3"
             style={{ color: renkler.metinIkincil }}
@@ -334,7 +337,7 @@ export const HakkindaSayfasi: React.FC = () => {
               </TouchableOpacity>
             )}
           </View>
-        </View>
+        </View>}
 
         {/* Telif Hakki */}
         <View className="items-center mt-4">
@@ -366,6 +369,17 @@ export const HakkindaSayfasi: React.FC = () => {
           >
             <Text className="text-xs text-center" style={{ color: renkler.metinIkincil }}>
               {m.geonames}
+            </Text>
+          </TouchableOpacity>
+          {/* Rekât sahnesinin hareketi (CC BY 4.0): sayfanın kendisinde atıf yok, burada zorunlu. */}
+          <TouchableOpacity
+            className="justify-center"
+            style={{ minHeight: 44 }}
+            onPress={() => Linking.openURL(HAREKET_KAYDI.ADRES).catch(() => undefined)}
+            accessibilityRole="link"
+          >
+            <Text className="text-xs text-center" style={{ color: renkler.metinIkincil }}>
+              {s.rehber.sayfa.bilgi.hareket} {HAREKET_KAYDI.AD}
             </Text>
           </TouchableOpacity>
         </View>
