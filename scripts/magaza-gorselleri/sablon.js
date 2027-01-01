@@ -691,12 +691,12 @@ function dikey(kareHam, b, gorseller, ikonUrl) {
         const ust = cihazUst;
         // Katman sirasi (arkadan one): TV, tablet, telefon, saat. Saat kayissiz ve
         // tabletin ALTINDA durur: kayis tabletin ustune binmesin.
-        if (tv) alan += `<div style="position:absolute;left:${104 * k}px;top:${ust}px">${cerceve('tv', tv.url, 960 * k, k, z, { boyut: tv.boyut })}</div>`;
+        if (tv) alan += `<div style="position:absolute;left:${104 * k}px;top:${ust}px">${cerceve('tv', tv.url, 900 * k, k, z, { boyut: tv.boyut })}</div>`;
         if (tablet) {
             // Saat tabletin ARKASINDA ve altinda: kayisi tabletin altina girer, tableti ortmez.
-            if (saat) alan += `<div style="position:absolute;right:${110 * k}px;top:${ust + 1160 * k}px">${saatCiz(saat, 400 * k, z, 0.55)}</div>`;
-            alan += `<div style="position:absolute;right:${-80 * k}px;top:${ust + 470 * k}px">${cerceve(tablet.cihaz, tablet.url, 860 * k, k, z, { boyut: tablet.boyut, kirpAlt: tablet.cihaz === 'tablet' ? 0.075 : 0 })}</div>`;
-            if (tel) alan += `<div style="position:absolute;left:${80 * k}px;top:${ust + 640 * k}px">${cerceve('telefon', tel.url, 500 * k, k, z, { boyut: tel.boyut, yaricap: telYaricap })}</div>`;
+            if (saat) alan += `<div style="position:absolute;right:${110 * k}px;top:${ust + 1245 * k}px">${saatCiz(saat, 380 * k, z, 0.55)}</div>`;
+            alan += `<div style="position:absolute;right:${-80 * k}px;top:${ust + 560 * k}px">${cerceve(tablet.cihaz, tablet.url, 860 * k, k, z, { boyut: tablet.boyut, kirpAlt: tablet.cihaz === 'tablet' ? 0.075 : 0 })}</div>`;
+            if (tel) alan += `<div style="position:absolute;left:${80 * k}px;top:${ust + 700 * k}px">${cerceve('telefon', tel.url, 500 * k, k, z, { boyut: tel.boyut, yaricap: telYaricap })}</div>`;
         } else {
             // Guncel tablet karesi yoksa tablet CIZILMEZ (eski arayuz konmaz).
             if (tel) alan += `<div style="position:absolute;left:${110 * k}px;top:${ust + 520 * k}px">${cerceve('telefon', tel.url, 580 * k, k, z, { boyut: tel.boyut, yaricap: telYaricap })}</div>`;
@@ -725,10 +725,10 @@ function dikey(kareHam, b, gorseller, ikonUrl) {
             };
             titresim += yayYol(0) + yayYol(2);
         });
-        // Telefon uzakta (komodinde, ekrani kararmis): uyandirma yalniz bilekte.
+        // Telefon uzakta (komodinde, ekrani KAPALI: ikindi karesi sabah sahnesine girmesin).
         const tel = gorseller.find((g) => g.cihaz === 'androidTelefon' || g.cihaz === 'iphone');
         const telHtml = tel
-            ? `<div style="position:absolute;left:${-150 * k}px;top:${ust - 140 * k}px;opacity:0.55;filter:brightness(0.4) saturate(0.6);transform:rotate(-8deg)">${cerceve('telefon', tel.url, 500 * k, k, z, { boyut: tel.boyut })}</div>`
+            ? `<div style="position:absolute;left:${-150 * k}px;top:${ust - 140 * k}px;opacity:0.55;filter:brightness(0.4) saturate(0.6);transform:rotate(-8deg)">${cerceve('telefon', { html: '<div style="position:absolute;inset:0;background:linear-gradient(160deg,#2A3A30,#0B120E 60%)"></div>' }, 500 * k, k, z, { boyut: tel.boyut })}</div>`
             : '';
         alan =
             telHtml +
@@ -799,7 +799,7 @@ function yakinKutusu(y, g, cihazGen, sol, ust, gen, yuk, k) {
     const imgYuk = imgGen * (g.boyut.yuk / g.boyut.gen);
     const kartYuk = imgYuk * y.h;
     const kenar = 10 * k;
-    const x = y.yer === 'sol' ? sol - kartGen * 0.18 : sol + cihazGen - kartGen * 0.82;
+    const x = y.yer === 'sol' ? sol - kartGen * 0.18 + gen * (y.kay || 0) : sol + cihazGen - kartGen * 0.82;
     const top = Math.min(yuk - kartYuk - 40 * k, ust + (yuk - ust) * (y.ust ?? 0.45));
     return (
         `<div style="position:absolute;left:${x}px;top:${top}px;width:${kartGen + kenar * 2}px;padding:${kenar}px;border-radius:${36 * k}px;background:#FFFFFF;` +

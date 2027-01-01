@@ -259,7 +259,7 @@ VIDEO_DIZINI="${3:-}"
 BEKLENEN=0
 KUCUK_BEKLENEN=0
 KUCUK_CEKILEN=0
-if [ -n "$MAGAZA_TURU" ]; then while [ "$(date +%H%M)" -lt 1612 ]; do sleep 2; done; fi
+if [ -n "$MAGAZA_TURU" ]; then while [ "$(date +%H%M%S)" -lt 161105 ]; do sleep 2; done; fi
 for k in $KARELER; do
   IFS=: read -r AD EKRAN BEKLE <<<"$k"
   BEKLENEN=$((BEKLENEN + 1))

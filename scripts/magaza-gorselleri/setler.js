@@ -28,7 +28,7 @@
  * takvim, telefonSaat, ikiTelefon) | rozet / bildirim (uygulamanin GERCEK metni) |
  * kosul (gelecek ozellik: `--kosul` verilmeden uretilmez) | magazaDisi (galeri siniri).
  */
-const { MAGAZA_GUNU } = require('../mac-saati');
+const { SABAH_GUNU } = require('../mac-saati');
 
 /** Ham ekran goruntusu cihaz turleri: hangi boyutlar hangi cihaza aittir. */
 const CIHAZ_TURLERI = {
@@ -76,10 +76,10 @@ const ANDROID_OZEL_IDDIALAR = [
 const APPLE_WATCH_IDDIALARI = ['apple-watch-gosterim', 'apple-watch-hatirlatma', 'apple-watch-uyandirma'];
 
 /**
- * Kilit ekranindaki tarih, yanindaki cihaz kareleriyle ayni gundur (mac-saati.js > MAGAZA_GUNU).
+ * Kilit ekranindaki tarih, alarmin saatlerinin gercek gunudur (mac-saati.js > SABAH_GUNU).
  * Istanbul (UTC+3, yaz saati yok) takvim gunu; ay/gun adlari sabit tablodan (Intl'e baglanma).
  */
-function magazaGunuMetni(simdi = new Date(`${MAGAZA_GUNU}T12:00:00+03:00`)) {
+function sabahGunuMetni(simdi = new Date(`${SABAH_GUNU}T12:00:00+03:00`)) {
     const GUNLER = ['Pazar', 'Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi'];
     const AYLAR = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
     const d = new Date(simdi.getTime() + 3 * 3600 * 1000);
@@ -89,7 +89,7 @@ function magazaGunuMetni(simdi = new Date(`${MAGAZA_GUNU}T12:00:00+03:00`)) {
 /** Sabah alarmi ornegi: saat ve vaktin sonu Wear ve Apple Watch uyandirma kareleriyle AYNI (06:51 / 07:16). */
 const SABAH_ALARMI = {
     saat: '06:51',
-    tarih: magazaGunuMetni(),
+    tarih: sabahGunuMetni(),
     vakitAdi: 'Sabah',
     vaktinSonu: '07:16',
     baslik: 'Sabah · 25 dk kaldı ⏰',
@@ -267,7 +267,8 @@ const SETLER = {
             kare('08-kaza', ORTAK.kaza),
             kare('09-cihazlar', {
                 baslik: 'Her cihazınızda',
-                alt: 'iPhone, iPad, saat ve televizyon kıldığınızı birbirine söyler.',
+                // Televizyon yalniz GOSTERIR (docs/ajan/wear-tv.md): "birbirine soyler" denmez.
+                alt: 'iPhone\'da, iPad\'de ya da saatte işaretleyin; televizyonda da görünür.',
                 zemin: 'acik',
                 vakit: 1,
                 yerlesim: 'kolaj',
@@ -313,7 +314,7 @@ const SETLER = {
                 zemin: 'acik',
                 vakit: 2,
                 kaynak: ['yatay-01-bugun.png'],
-                yakin: { x: 0.172, y: 0.402, w: 0.266, h: 0.35, genislik: 0.23, ust: 0.3, yer: 'sol' },
+                yakin: { x: 0.172, y: 0.402, w: 0.266, h: 0.358, genislik: 0.24, ust: 0.395, yer: 'sol', kay: 0.155 },
                 iddialar: ['ipad'],
             }),
             kare('02-muhafiz', {
@@ -440,8 +441,8 @@ const SETLER = {
             }),
             kare('08-cihazlar', {
                 baslik: 'Her cihazınızda',
-                alt: 'Telefon, tablet, saat ve televizyon kıldığınızı birbirine söyler.',
-                altTabletsiz: 'Telefon, saat ve televizyon kıldığınızı birbirine söyler.',
+                alt: 'Telefonda, tablette ya da saatte işaretleyin; televizyonda da görünür.',
+                altTabletsiz: 'Telefonda ya da saatte işaretleyin; televizyonda da görünür.',
                 zemin: 'acik',
                 vakit: 1,
                 yerlesim: 'kolaj',
@@ -684,7 +685,7 @@ const IPUCLARI = {
     iphone: {
         '01-muhafiz': { metin: 'Vakit daraldıkça sıklaşır', hedef: { x: 0.762, y: 0.553 }, dilHedef: { en: { x: 0.762, y: 0.578 } }, yon: 'sol' },
         '02-sabah': { metin: 'Her sabah\nvakte göre kayar', hedef: { x: 0.585, y: 0.43 }, yon: 'sag' },
-        '03-takvim': { metin: 'Toplantı vakti yutuyor', hedef: { x: 0.52, y: 0.775 }, yon: 'ust' },
+        '03-takvim': { metin: 'Toplantı vakti yutuyor', hedef: { x: 0.36, y: 0.775 }, yon: 'ust' },
         '05-saat': { metin: 'Bilekten işaretleyin', hedef: { x: 0.735, y: 0.739 }, yon: 'alt' },
         '07-kible': { metin: 'Yöne dönünce söyler', hedef: { x: 0.618, y: 0.705 }, yon: 'sol' },
         '08-kaza': { metin: 'Kıldıkça düşer', hedef: { x: 0.345, y: 0.43 }, yon: 'sag' },
@@ -693,19 +694,18 @@ const IPUCLARI = {
         '09-cihazlar': {
             metin: 'Birinde işaretleyin, hepsi bilir',
             x: 0.5,
-            y: 0.905,
+            y: 0.93,
             orta: true,
-            // Telefondaki Kildim'dan uc cihaza uc ince cizgi, cihazlarin ARKASINDAN.
+            // Telefondaki Kildim'dan tablete ve saate ince cizgi, cihazlarin ARKASINDAN.
             kesik: [
-                [0.25, 0.667, 0.4, 0.3],
-                [0.25, 0.667, 0.66, 0.52],
-                [0.25, 0.667, 0.77, 0.72],
+                [0.25, 0.667, 0.66, 0.55],
+                [0.25, 0.667, 0.77, 0.74],
             ],
         },
     },
     ipad: {
         '02-muhafiz': { metin: 'Vakit daraldıkça sıklaşır', hedef: { x: 0.75, y: 0.775 }, yon: 'alt' },
-        '03-camide': { metin: 'Bir kez kurulur', hedef: { x: 0.74, y: 0.775 }, yon: 'alt' },
+        '03-camide': { metin: 'Bir kez kurulur', hedef: { x: 0.74, y: 0.744 }, yon: 'alt' },
         '04-kaza': { metin: 'Kıldıkça düşer', hedef: { x: 0.2, y: 0.69 }, yon: 'alt' },
         '05-seri': { metin: 'Her tam gün bir yıldız', hedef: { x: 0.7, y: 0.55 }, yon: 'sag' },
     },
@@ -761,4 +761,4 @@ SETLER['iphone-orta'] = { ...SETLER.iphone, boyut: { gen: 1206, yuk: 2622 } };
 /** Magaza mockup'larinin eski `--platform` adlari -> set. */
 const PLATFORM_SETI = { ios: 'iphone', ipad: 'ipad', android: 'play-telefon' };
 
-module.exports = { magazaGunuMetni, SETLER, CIHAZ_TURLERI, ANDROID_OZEL_IDDIALAR, APPLE_WATCH_IDDIALARI, PLATFORM_SETI, SABAH_ALARMI };
+module.exports = { sabahGunuMetni, SETLER, CIHAZ_TURLERI, ANDROID_OZEL_IDDIALAR, APPLE_WATCH_IDDIALARI, PLATFORM_SETI, SABAH_ALARMI };

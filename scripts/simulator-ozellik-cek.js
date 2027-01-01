@@ -153,8 +153,8 @@ async function bolum(ad, fn) {
     let fark = 0;
     try {
         if (magaza) {
-            // Acilis ~1 dk surer: kare 16:12'de cekilsin.
-            fark = macSaati.kur('16:11:10');
+            // Acilis 1-2 dk surer: erken baslanir, ana kare 16:12'yi bekler.
+            fark = macSaati.kur('16:10:00');
             s.simctl('status_bar', UDID || 'booted', 'override', '--time', macSaati.MAGAZA_SAATI);
         }
         await fn();
@@ -354,6 +354,8 @@ async function sahurdaAc(dk) {
 
     await bolum('ana ekran', async () => {
         await temizAcilis('ozellik');
+        // Kalan sure iPad, saat ve televizyonla ayni dakika olsun.
+        while (BOLUM === 'magaza' && Date.now() < Date.parse(`${macSaati.MAGAZA_GUNU}T${macSaati.MAGAZA_SAATI}:05+03:00`)) await bekle(1000);
         cek('01-ana-ekran');
         // Nafile zincir satirlari (kusluk sabahin, evvabin aksamin ardinda).
         if (await getir(/nafile-satir-(kusluk|evvabin)|, nafile,/, 'nafile-satiri', { ust: 0.15, alt: 0.85 })) cek('02-ana-nafile-zinciri');

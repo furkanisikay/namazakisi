@@ -174,12 +174,12 @@ describe('magaza pazarlama gorselleri — DOGRULUK (platform suzgeci)', () => {
         expect(sabah.dipnot).toMatch(/iOS 26/);
     });
 
-    it('alarm kilit ekrani tarihi kare hatlarinin ortak gunudur (Istanbul takvim gunu, Turkce adlar)', () => {
-        const { magazaGunuMetni } = require(path.join(KOK, 'scripts/magaza-gorselleri/setler'));
-        expect(magazaGunuMetni(new Date('2026-10-24T09:00:00Z'))).toBe('Cumartesi, 24 Ekim');
+    it('alarm kilit ekrani tarihi gunesin 07.16 dogdugu gundur (Istanbul takvim gunu, Turkce adlar)', () => {
+        const { sabahGunuMetni } = require(path.join(KOK, 'scripts/magaza-gorselleri/setler'));
+        expect(sabahGunuMetni(new Date('2026-10-24T09:00:00Z'))).toBe('Cumartesi, 24 Ekim');
         // 23:30 UTC = ertesi gun 02:30 Istanbul.
-        expect(magazaGunuMetni(new Date('2026-10-22T23:30:00Z'))).toBe('Cuma, 23 Ekim');
-        expect(magazaGunuMetni()).toBe('Salı, 29 Aralık');
+        expect(sabahGunuMetni(new Date('2026-10-22T23:30:00Z'))).toBe('Cuma, 23 Ekim');
+        expect(sabahGunuMetni()).toBe('Perşembe, 22 Ekim');
     });
 
     it('Play Wear OS seti magazaya yuklenmez (cerceve/metin yasak)', () => {

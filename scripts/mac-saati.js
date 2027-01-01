@@ -11,6 +11,8 @@ const { execFileSync } = require('child_process');
 
 const MAGAZA_GUNU = '2026-12-29';
 const MAGAZA_SAATI = '16:12';
+/** Sabah alarmi ornegi 06:51 / 07:16 der: Istanbul'da gunesin 07:16'da dogdugu gun. */
+const SABAH_GUNU = '2026-10-22';
 
 /** BSD `date -u` bicimi: aaggSSddYYYY.ss */
 function macTarihi(ms) {
@@ -35,7 +37,7 @@ function geriAl(farkSn) {
     if (farkSn) ayarla(Date.now() + farkSn * 1000);
 }
 
-module.exports = { kur, geriAl, macTarihi, MAGAZA_GUNU, MAGAZA_SAATI };
+module.exports = { kur, geriAl, macTarihi, MAGAZA_GUNU, MAGAZA_SAATI, SABAH_GUNU };
 
 if (require.main === module) {
     const [is, deger] = process.argv.slice(2);
