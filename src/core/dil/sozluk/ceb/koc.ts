@@ -15,6 +15,10 @@ export const koc = {
     baslik: 'Paminawa ang {vakit} og kusog',
     satir: '{gun} {saat}, {sure} sa wala pa mahuman ang oras.',
   },
+  hafifDuzey: {
+    bildirimBaslik: 'Pahinumdoman ba tika og mas talagsa?',
+    bildirimGovde: 'Kausa lang matag salah.',
+  },
   erkenHatirlatma: {
     bildirimBaslik: 'Pahibaloon ba tika og sayo sa {vakit}?',
     bildirimGovde: 'Mas sayon isal-ot sa trabaho.',

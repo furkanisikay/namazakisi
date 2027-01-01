@@ -21,7 +21,6 @@ export const kaza: Sozluk['kaza'] = {
     kaydedilemedi: 'क़ज़ा सेव नहीं हो सकी। क़ज़ा रिकॉर्ड से निशान लगाया जा सकता है।',
   },
 
-  yukleniyor: 'लोड हो रहा है...',
   gunAy: '{gun} {ay}',
   sonGun: cogul({ one: 'आख़िरी {n} दिन', other: 'आख़िरी {n} दिन' }),
   kalanKazaOk: 'बाक़ी क़ज़ा {eski} → {yeni}',

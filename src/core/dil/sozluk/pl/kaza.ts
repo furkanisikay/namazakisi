@@ -25,7 +25,6 @@ export const kaza: Sozluk['kaza'] = {
     kaydedilemedi: 'Nie udało się zapisać zaległej modlitwy. Możesz ją oznaczyć w rejestrze zaległych modlitw.',
   },
 
-  yukleniyor: 'Wczytywanie...',
   gunAy: '{gun} {ay}',
   sonGun: cogul({ one: 'Ostatni {n} dzień', few: 'Ostatnie {n} dni', many: 'Ostatnie {n} dni', other: 'Ostatnie {n} dnia' }),
   kalanKazaOk: 'Pozostałe zaległe {eski} → {yeni}',

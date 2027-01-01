@@ -21,7 +21,6 @@ export const kaza: Sozluk['kaza'] = {
     kaydedilemedi: 'Het inhaalgebed kon niet worden opgeslagen. U kunt het markeren in het inhaallogboek.',
   },
 
-  yukleniyor: 'Laden...',
   gunAy: '{gun} {ay}',
   sonGun: cogul({ one: 'Laatste {n} dag', other: 'Laatste {n} dagen' }),
   kalanKazaOk: 'Resterend qada {eski} → {yeni}',

@@ -15,6 +15,10 @@ export const koc = {
     baslik: '{vakit} bi deng bibihîzin',
     satir: '{gun} {saat}, {sure} berî derketina demê.',
   },
+  hafifDuzey: {
+    bildirimBaslik: 'Ez te kêmtir bi bîr bînim?',
+    bildirimGovde: 'Ji bo her nimêjê tenê carekê.',
+  },
   erkenHatirlatma: {
     bildirimBaslik: '{vakit} zûtir bibêjim?',
     bildirimGovde: 'Di nav kar de hêsantir cih digire.',

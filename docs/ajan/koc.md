@@ -8,6 +8,7 @@ Koç, vaktin neden kaçtığını kişiye sormaz; uygulamanın kendi izlerinden 
 - **An, basış anıdır:** kuyruk dakikalar sonra boşalabildiği için öğe `ms` taşır (Android `KildimKuyruguKurallari`, iPhone `SiriDeposu`); geç işaret kararı da ona göre verilir. Güncelleme öncesi öğede `ms` 0'dır, o zaman işleme anı kullanılır.
 - **Gerçek alarmdaki Kıldım `alarm`, bildirimdeki `bildirim` kaynağıdır:** alarmın işe yarayıp yaramadığı buradan okunur.
 - **`toplu`, `dun`, `kaza` işaretleri ve vakit çıktıktan sonraki anlar öğrenmeye girmez:** işaretin anı namazın anı değildir. İşaretsiz vakit "kılınmamış" demek değildir.
+- **Hiç işaretlemeyene Hafif düzey önerilir (`hafifDuzey`), düzey kendiliğinden İNMEZ:** üç tam gün ve bugün boş, pencereden eski bir hatırlatma izi var, düzey hazır Normal/Yoğun. İz şartı yeni kurulumu ayırır. Sesli okuma önerisinden önce gelir: hiç basmayana daha çok ses önerilmez.
 - **Hatırlatma izi (`HATIRLATMA_IZI`):** `ilk` = ilk hatırlatmanın geliş anı, `son` = hatırlatmanın bildirim merkezinde son görüldüğü an. Örneklemedir (15 dk görevi, öne geliş, işaretleme): `son` eskiyse bildirim kaldırılmıştır, vaktin çıkışına yakınsa duruyordur. iPhone'da arka plan görevi seyrek koştuğundan örnek azdır; iz yoksa hüküm verme. `Notification.date` iPhone'da saniye, Android'de milisaniyedir.
 
 ## Özellik önerileri

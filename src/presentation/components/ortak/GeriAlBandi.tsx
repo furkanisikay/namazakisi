@@ -34,6 +34,8 @@ export interface GeriAlIstegi {
     mesaj: string;
     geriAl: () => void | Promise<unknown>;
     ikon?: string;
+    /** Düğme "Geri al" değilse (ör. "Açın"). */
+    dugme?: string;
     /** Varsayılan 6 sn. */
     sureMs?: number;
 }
@@ -78,7 +80,7 @@ export const GeriAlBandiKatmani: React.FC<GeriAlBandiKatmaniProps> = ({ altBoslu
                 return;
             }
             setIstek(yeni);
-            AccessibilityInfo.announceForAccessibility?.(bicim(metin().genel.ortak.geriAlDuyuru, { mesaj: yeni.mesaj }));
+            AccessibilityInfo.announceForAccessibility?.(yeni.dugme ? yeni.mesaj : bicim(metin().genel.ortak.geriAlDuyuru, { mesaj: yeni.mesaj }));
             if (azaltRef.current) gorunum.setValue(1);
             else {
                 gorunum.setValue(0);
@@ -102,7 +104,7 @@ export const GeriAlBandiKatmani: React.FC<GeriAlBandiKatmaniProps> = ({ altBoslu
         setIstek(null);
         void Promise.resolve()
             .then(yapilacak)
-            .then(() => AccessibilityInfo.announceForAccessibility?.(metin().genel.ortak.geriAlindi))
+            .then(() => (istek.dugme ? undefined : AccessibilityInfo.announceForAccessibility?.(metin().genel.ortak.geriAlindi)))
             .catch(() => undefined);
     };
 
@@ -124,10 +126,10 @@ export const GeriAlBandiKatmani: React.FC<GeriAlBandiKatmaniProps> = ({ altBoslu
                 <TouchableOpacity
                     onPress={geriAl}
                     accessibilityRole="button"
-                    accessibilityLabel={m.geriAl}
+                    accessibilityLabel={istek.dugme ?? m.geriAl}
                     style={{ minHeight: 44, minWidth: 44, paddingHorizontal: 12, justifyContent: 'center' }}
                 >
-                    <Text style={{ fontSize: 14, fontWeight: '800', color: renkler.arkaplan, textDecorationLine: 'underline' }}>{m.geriAl}</Text>
+                    <Text style={{ fontSize: 14, fontWeight: '800', color: renkler.arkaplan, textDecorationLine: 'underline' }}>{istek.dugme ?? m.geriAl}</Text>
                 </TouchableOpacity>
             </View>
         </Animated.View>

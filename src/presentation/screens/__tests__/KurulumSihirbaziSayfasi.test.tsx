@@ -1,10 +1,10 @@
 /**
- * Kurulum sihirbazı (5 adım) — davranış sözleşmesi:
- *  - izin ÖNCE okunur; zaten verilmişse sistem diyaloğu HİÇ açılmaz,
- *  - otomatik ilerleme yok (izin/konum sonrası aynı adımda kalınır),
- *  - kayıt yalnız son düğmede; bayrak en son; hata ekranda,
- *  - sesli okuma KAPALI başlar; rıza yalnız kartı AÇIKÇA açılırsa yazılır (persona 2026-10-19),
- *  - gece sessizliği yeni kurulumda AÇIK yazılır; sabah alarmı rıza modalıyla açılır.
+ * İlk kurulum (iki soru, seccadeli): davranış sözleşmesi
+ *  - izin ÖNCE okunur; zaten verilmişse sistem sorusu HİÇ açılmaz,
+ *  - konum bulununca / şehre dokununca ikinci soruya geçilir, saatler o yere göre yazılır,
+ *  - ayarlar son cevapta yazılır, bayrak en son; hata ekranda,
+ *  - sesli okuma ve alarm rızası burada YAZILMAZ; gece sessizliği açık yazılır,
+ *  - "Şimdi değil" ana ekranda "Açın" bandıyla söylenir.
  */
 import React from 'react';
 import { act, fireEvent, render, waitFor } from '@testing-library/react-native';
@@ -18,7 +18,7 @@ jest.mock('@expo/vector-icons/FontAwesome5', () => {
 });
 jest.mock('react-native-safe-area-context', () => {
     const { View } = require('react-native');
-    return { SafeAreaView: (p: { children?: React.ReactNode }) => <View>{p.children}</View> };
+    return { SafeAreaView: (p: { children?: React.ReactNode }) => <View>{p.children}</View>, useSafeAreaInsets: () => ({ top: 24, bottom: 0, left: 0, right: 0 }) };
 });
 const RENKLER = {
     arkaplan: '#FAFAFA',
@@ -61,8 +61,17 @@ jest.mock('../../store/sadeGorunumSlice', () => ({ sadeGorunumuAyarla: (a: boole
 jest.mock('../../store/hatirlatmaRizaSlice', () => ({ hatirlatmaRizasiVer: (a: unknown) => ({ type: 'test/riza', payload: a }) }));
 jest.mock('../../store/cumaHatirlatmaSlice', () => ({ cumaHatirlatmaAyariniGuncelle: (a: unknown) => ({ type: 'test/cuma', payload: a }) }));
 
-import { KurulumSihirbaziSayfasi } from '../KurulumSihirbaziSayfasi';
-import { zamanAsimiyla, GPS_ZAMAN_ASIMI_MS } from '../../../core/utils/zamanAsimi';
+const mockBant = jest.fn();
+jest.mock('../../components/ortak', () => ({
+    ...jest.requireActual('../../components/ortak/useIzinAkisi'),
+    geriAlBandiGoster: (i: unknown) => mockBant(i),
+}));
+const mockGir = jest.fn(async (_poz: unknown) => undefined);
+jest.mock('../../components/acilis/acilisDurumu', () => ({ acilisiGec: jest.fn(), seccadedenGir: (p: unknown) => mockGir(p) }));
+jest.mock('../../hooks/useKible', () => ({ useKible: () => ({ abone: () => () => undefined }) }));
+
+import { isaretliVakit, KurulumSihirbaziSayfasi } from '../KurulumSihirbaziSayfasi';
+import { cekmeAcikligi, seccadeBoyu } from '../KurulumSihirbazi/SeccadeSahnesi';
 
 const izinler: Record<string, string | null> = {};
 const navigation = { replace: jest.fn() };
@@ -86,17 +95,19 @@ const muhafizEylemi = () =>
         .map((c) => c[0] as { type?: string; payload?: Record<string, unknown> })
         .find((a) => a?.type === 'muhafiz/muhafizAyarlariniGuncelle');
 
-/** Hoş geldiniz → konum (izin var) → bildirim → düzey. */
-const duzeyeGit = async (e: Awaited<ReturnType<typeof kur>>) => {
-    fireEvent.press(e.getByTestId('basla'));
-    await waitFor(() => e.getByText('Konumumu kullanın'));
-    fireEvent.press(e.getByTestId('konum-bul'));
-    await waitFor(() => e.getByTestId('konum-alindi'));
-    fireEvent.press(e.getByTestId('devam'));
-    await waitFor(() => e.getByTestId('bildirim-izin-var'));
-    fireEvent.press(e.getByTestId('devam'));
-    await waitFor(() => e.getByTestId('duzey-secici'));
+const eylemler = () => mockDispatch.mock.calls.map((c) => c[0] as { type?: string; payload?: Record<string, unknown> });
+
+/** Konum (izin var) → haber sorusu. */
+const haberSorusunaGit = async (e: Awaited<ReturnType<typeof kur>>) => {
+    await act(async () => {
+        fireEvent.press(e.getByTestId('konum-bul'));
+    });
+    await waitFor(() => e.getByTestId('haber-verin'));
 };
+const bas = async (e: Awaited<ReturnType<typeof kur>>, id: string) =>
+    act(async () => {
+        fireEvent.press(e.getByTestId(id));
+    });
 
 beforeEach(() => {
     jest.clearAllMocks();
@@ -110,145 +121,38 @@ beforeEach(() => {
     (AsyncStorage.setItem as jest.Mock).mockResolvedValue(undefined);
 });
 
+// Giriş sonrası gecikmeli işler (yayma, bant) sonraki teste sızmasın.
+afterEach(async () => {
+    if (navigation.replace.mock.calls.length) await new Promise((r) => setTimeout(r, 950));
+});
+
 describe('KurulumSihirbaziSayfasi', () => {
-    it('beş adımı "Adım N / 5" ile söyler', async () => {
+    it('konum izni varken tek dokunuşla konum bulunur, sistem sorusu açılmaz, beş vaktin saati yazılır', async () => {
         const e = await kur();
-        expect(e.getByLabelText('Adım 1 / 5')).toBeTruthy();
-        fireEvent.press(e.getByTestId('basla'));
-        await waitFor(() => e.getByLabelText('Adım 2 / 5'));
-    });
-
-    it('izinler zaten verilmişse sistem diyaloğu açılmaz ve kendiliğinden ilerlenmez', async () => {
-        const e = await kur();
-        fireEvent.press(e.getByTestId('basla'));
-        await waitFor(() => e.getByTestId('konum-izin-var'));
-        fireEvent.press(e.getByTestId('konum-bul'));
-        await waitFor(() => e.getByText('Konum alındı · Kadıköy'));
-        // Konum alındıktan sonra adımda KALINIR.
-        expect(e.getByLabelText('Adım 2 / 5')).toBeTruthy();
+        await haberSorusunaGit(e);
         expect(Location.requestForegroundPermissionsAsync).not.toHaveBeenCalled();
-        fireEvent.press(e.getByTestId('devam'));
-        await waitFor(() => e.getByTestId('bildirim-izin-var'));
-        expect(Notifications.requestPermissionsAsync).not.toHaveBeenCalled();
-        expect(e.getByLabelText('Adım 3 / 5')).toBeTruthy();
-    });
-
-    it('bildirim izni istenince sonuç YENİDEN okunur; verildiyse adımda kalınır', async () => {
-        izinler.bildirimIzni = 'sorulabilir';
-        (Notifications.requestPermissionsAsync as jest.Mock).mockImplementation(async () => {
-            izinler.bildirimIzni = 'verildi';
-            return { status: 'granted' };
-        });
-        const e = await kur();
-        fireEvent.press(e.getByTestId('basla'));
-        await waitFor(() => e.getByTestId('konum-bul'));
-        fireEvent.press(e.getByTestId('konum-bul'));
-        await waitFor(() => e.getByTestId('devam'));
-        fireEvent.press(e.getByTestId('devam'));
-        await waitFor(() => e.getByTestId('bildirim-izin'));
-        fireEvent.press(e.getByTestId('bildirim-izin'));
-        await waitFor(() => e.getByTestId('bildirim-izin-var'));
-        expect(Notifications.requestPermissionsAsync).toHaveBeenCalledTimes(1);
-        expect(e.getByLabelText('Adım 3 / 5')).toBeTruthy();
-    });
-
-    it('kalıcı redde "Ayarları açın" ve "Şimdilik geçin" sunulur', async () => {
-        izinler.bildirimIzni = 'reddedildi';
-        const e = await kur();
-        fireEvent.press(e.getByTestId('basla'));
-        await waitFor(() => e.getByTestId('konum-bul'));
-        fireEvent.press(e.getByTestId('konum-bul'));
-        await waitFor(() => e.getByTestId('devam'));
-        fireEvent.press(e.getByTestId('devam'));
-        await waitFor(() => e.getByTestId('bildirim-ayarlar'));
-        expect(e.getByTestId('bildirim-kalici-red')).toBeTruthy();
-        expect(e.getByTestId('bildirim-gec')).toBeTruthy();
-    });
-
-    it('GPS başarısızsa nedeni yazar ve şehir listesine düşer', async () => {
-        (Location.getCurrentPositionAsync as jest.Mock).mockRejectedValue(new Error('gps'));
-        const e = await kur();
-        fireEvent.press(e.getByTestId('basla'));
-        await waitFor(() => e.getByTestId('konum-bul'));
-        fireEvent.press(e.getByTestId('konum-bul'));
-        await waitFor(() => e.getByTestId('konum-hata'));
-        fireEvent.changeText(e.getByLabelText('Şehir arayın'), 'izmir');
-        fireEvent.press(e.getByLabelText('İzmir'));
-        fireEvent.press(e.getByText('İzmir ile devam edin'));
-        await waitFor(() => e.getByLabelText('Adım 3 / 5'));
-        const konum = mockDispatch.mock.calls.map((c) => c[0] as { type?: string; payload?: { konumModu?: string } }).find((a) => a?.payload?.konumModu === 'manuel');
-        expect(konum).toBeTruthy();
-    });
-
-    it('NÖBETÇİ: eşit iki takvimli ülkede (Azerbaycan) yöntem KURULMAZ, karar ana ekrandaki soruya kalır', async () => {
-        mockSecilen.sehir = mockBaku;
-        try {
-            const e = await kur();
-            fireEvent.press(e.getByTestId('basla'));
-            await waitFor(() => e.getByTestId('konum-manuel'));
-            fireEvent.press(e.getByTestId('konum-manuel'));
-            fireEvent.press(e.getByTestId('kurulum-bolge-dunya'));
-            fireEvent.press(e.getByTestId('dunya-sehir-sec'));
-            fireEvent.press(e.getByText('Baku ile devam edin'));
-            await waitFor(() => e.getByLabelText('Adım 3 / 5'));
-            const eylemler = mockDispatch.mock.calls.map((c) => c[0] as { type?: string; payload?: Record<string, unknown> });
-            expect(eylemler.find((a) => a?.type === 'konum/konumAyarlariniGuncelle')?.payload).toMatchObject({ ulkeKodu: 'AZ' });
-            expect(eylemler.find((a) => a?.type === 'test/hesap')).toBeUndefined();
-        } finally {
-            mockSecilen.sehir = mockKualaLumpur;
-        }
-    });
-
-    it('başka bir ülkeden şehir seçilince konum ülkesiyle yazılır, o ülkenin yöntemi kurulur ve özette söylenir', async () => {
-        const e = await kur();
-        fireEvent.press(e.getByTestId('basla'));
-        await waitFor(() => e.getByTestId('konum-manuel'));
-        fireEvent.press(e.getByTestId('konum-manuel'));
-        fireEvent.press(e.getByTestId('kurulum-bolge-dunya'));
-        fireEvent.press(e.getByTestId('dunya-sehir-sec'));
-        fireEvent.press(e.getByText('Kuala Lumpur ile devam edin'));
-        await waitFor(() => e.getByLabelText('Adım 3 / 5'));
-        const eylemler = mockDispatch.mock.calls.map((c) => c[0] as { type?: string; payload?: Record<string, unknown> });
-        expect(eylemler.find((a) => a?.type === 'konum/konumAyarlariniGuncelle')?.payload).toMatchObject({
-            konumModu: 'manuel',
-            seciliIlId: null,
-            ulkeKodu: 'MY',
-            koordinatlar: { lat: 3.139, lng: 101.687 },
-            dunyaSehri: { ad: 'Kuala Lumpur', ulke: 'MY' },
-        });
-        expect(eylemler.find((a) => a?.type === 'test/hesap')?.payload).toMatchObject({ profil: 'jakim', sorulanUlkeler: ['MY'] });
-        fireEvent.press(e.getByTestId('devam'));
-        await waitFor(() => e.getByTestId('duzey-secici'));
-        fireEvent.press(e.getByTestId('devam'));
-        await waitFor(() => e.getByText('Hesap yöntemi: JAKIM · Asr-ı evvel'));
-    });
-
-    it('Türkiye ili seçilince hesap yöntemine dokunulmaz', async () => {
-        (Location.getCurrentPositionAsync as jest.Mock).mockRejectedValue(new Error('gps'));
-        const e = await kur();
-        fireEvent.press(e.getByTestId('basla'));
-        await waitFor(() => e.getByTestId('konum-bul'));
-        fireEvent.press(e.getByTestId('konum-bul'));
-        await waitFor(() => e.getByTestId('konum-hata'));
-        fireEvent.press(e.getByLabelText('Ankara'));
-        fireEvent.press(e.getByText('Ankara ile devam edin'));
-        await waitFor(() => e.getByLabelText('Adım 3 / 5'));
-        const eylemler = mockDispatch.mock.calls.map((c) => c[0] as { type?: string; payload?: Record<string, unknown> });
-        expect(eylemler.find((a) => a?.type === 'konum/konumAyarlariniGuncelle')?.payload).toMatchObject({ ulkeKodu: 'TR', dunyaSehri: null });
-        expect(eylemler.find((a) => a?.type === 'test/hesap')).toBeUndefined();
-    });
-
-    it('Normal düzey: sesli okuma VARSAYILAN KAPALI → rıza yazılmaz; gece sessiz açık; bayrak EN SON', async () => {
-        const e = await kur();
-        await duzeyeGit(e);
-        // Düzey seçicinin altındaki eski "bilgi maddesi = rıza" yolu kalktı.
-        expect(e.queryByTestId('duzey-sesli-bilgi')).toBeNull();
-        expect(e.getByTestId('kart-sesli-bilgi')).toBeTruthy();
-        fireEvent.press(e.getByTestId('devam'));
-        await waitFor(() => e.getByTestId('tamamla'));
+        expect(e.getByText('Kadıköy')).toBeTruthy();
+        for (const v of ['imsak', 'ogle', 'ikindi', 'aksam', 'yatsi']) expect(e.getByTestId(`vakit-${v}`)).toBeTruthy();
+        expect(e.getByText('Telefonunuzu güneye çevirince kıble bu yönde')).toBeTruthy();
+        // Cevap verilmeden hiçbir hatırlatma ayarı yazılmaz.
         expect(AsyncStorage.setItem).not.toHaveBeenCalled();
-        fireEvent.press(e.getByTestId('tamamla'));
+        expect(muhafizEylemi()).toBeUndefined();
+    });
+
+    it('adres sorgusu hiç yanıt vermezse kurulum beklemez, konum adsız kurulur', async () => {
+        (Location.reverseGeocodeAsync as jest.Mock).mockReturnValue(new Promise(() => undefined));
+        const e = await kur();
+        await bas(e, 'konum-bul');
+        await waitFor(() => e.getByTestId('haber-verin'), { timeout: 8000 });
+        expect(e.getByTestId('vakit-ogle')).toBeTruthy();
+    }, 15000);
+
+    it('"Haber verin": Normal düzey, gece sessiz, sesli rıza YOK; bayrak en son; seccadeden girilir', async () => {
+        const e = await kur();
+        await haberSorusunaGit(e);
+        await bas(e, 'haber-verin');
         await waitFor(() => expect(navigation.replace).toHaveBeenCalledWith('MainTabs'));
+        expect(Notifications.requestPermissionsAsync).not.toHaveBeenCalled();
         const m = muhafizEylemi();
         expect(m?.payload).toMatchObject({
             aktif: true,
@@ -262,215 +166,167 @@ describe('KurulumSihirbaziSayfasi', () => {
         expect(matris.ogle.seviyeler.some((a) => a.kanallar.sesli)).toBe(false);
         expect(rizaEylemleri()).toEqual([]);
         expect(AsyncStorage.setItem).toHaveBeenCalledWith('@namaz_akisi/ilk_kurulum_tamamlandi', 'true');
-        // Bayrak yazımının sırası (jest ekranı 750 dp → tek beyin rol yazımı da setItem'dır).
-        const setItem = AsyncStorage.setItem as jest.Mock;
-        const bayrakSirasi =
-            setItem.mock.invocationCallOrder[setItem.mock.calls.findIndex((c) => c[0] === '@namaz_akisi/ilk_kurulum_tamamlandi')];
         // Bütün ayarlar bayraktan önce yazılır; konumun yayılması en sonda gelir.
+        await waitFor(() => expect(mockDispatch.mock.calls.at(-1)).toEqual([{ type: 'test/yay' }]), { timeout: 3000 });
         const sira = mockDispatch.mock.invocationCallOrder;
-        expect(Math.max(...sira.slice(0, -1))).toBeLessThan(bayrakSirasi);
-        expect(mockDispatch.mock.calls.at(-1)).toEqual([{ type: 'test/yay' }]);
+        expect(Math.max(...sira.slice(0, -1))).toBeLessThan((AsyncStorage.setItem as jest.Mock).mock.invocationCallOrder[0]);
+        expect(mockGir).toHaveBeenCalledWith(expect.objectContaining({ aci: expect.any(Number), olcekX: expect.any(Number) }));
+        expect(mockBant).not.toHaveBeenCalled();
     });
 
-    it('Hafif ve Kapalı düzeyde sesli bilgi görünmez → rıza YAZILMAZ', async () => {
+    it('bildirim izni sorulur; verilmezse ayar açık kalır ve bant "Açın" der', async () => {
+        izinler.bildirimIzni = 'sorulabilir';
         const e = await kur();
-        await duzeyeGit(e);
-        fireEvent.press(e.getByLabelText(/^Hafif\./));
-        expect(e.queryByTestId('duzey-sesli-bilgi')).toBeNull();
-        fireEvent.press(e.getByLabelText(/^Kapalı\./));
-        expect(e.queryByTestId('duzey-sesli-bilgi')).toBeNull();
-        fireEvent.press(e.getByTestId('devam'));
-        await waitFor(() => e.getByTestId('tamamla'));
-        fireEvent.press(e.getByTestId('tamamla'));
+        await haberSorusunaGit(e);
+        await bas(e, 'haber-verin');
         await waitFor(() => expect(navigation.replace).toHaveBeenCalled());
-        const m = muhafizEylemi();
-        expect(m?.payload?.aktif).toBe(false);
-        expect(m?.payload?.sesliOnayi).toBeUndefined();
+        expect(Notifications.requestPermissionsAsync).toHaveBeenCalledTimes(1);
+        expect(muhafizEylemi()?.payload?.aktif).toBe(true);
+        await waitFor(() => expect(mockBant).toHaveBeenCalledWith(expect.objectContaining({ mesaj: 'Haber vermeyeceğiz.', dugme: 'Açın' })), { timeout: 3000 });
     });
 
-    it('sade görünüm anahtarı açılırsa ayar yazılır', async () => {
+    it('"Şimdi değil" + izin zaten varken (eski Android) hatırlatma KAPALI yazılır; "Açın" geri açar', async () => {
         const e = await kur();
-        await duzeyeGit(e);
-        fireEvent(e.getByTestId('sade-anahtari'), 'valueChange', true);
-        fireEvent.press(e.getByTestId('devam'));
-        await waitFor(() => e.getByText('Sade görünüm açık'));
-        fireEvent.press(e.getByTestId('tamamla'));
+        await haberSorusunaGit(e);
+        await bas(e, 'simdi-degil');
         await waitFor(() => expect(navigation.replace).toHaveBeenCalled());
-        expect(mockDispatch).toHaveBeenCalledWith({ type: 'test/sade', payload: true });
+        expect(Notifications.requestPermissionsAsync).not.toHaveBeenCalled();
+        expect(muhafizEylemi()?.payload?.aktif).toBe(false);
+        expect(AsyncStorage.setItem).toHaveBeenCalledWith('@namaz_akisi/kurulum_onarim_erteleme', expect.stringContaining('bildirimIzni'));
+        await waitFor(() => expect(mockBant).toHaveBeenCalled(), { timeout: 3000 });
+        mockDispatch.mockClear();
+        await act(async () => {
+            await (mockBant.mock.calls[0][0] as { geriAl: () => Promise<void> }).geriAl();
+        });
+        expect(muhafizEylemi()?.payload?.aktif).toBe(true);
+        await waitFor(() => expect(mockDispatch.mock.calls.at(-1)).toEqual([{ type: 'test/yay' }]), { timeout: 3000 });
     });
 
-    it('sade görünüm kapalı bırakılırsa ayarına hiç dokunulmaz', async () => {
+    it('kalıcı konum reddinde sistem sorusu denenmez: şehir listesi ve "Ayarları açın"', async () => {
+        izinler.konumIzni = 'reddedildi';
         const e = await kur();
-        await duzeyeGit(e);
-        fireEvent.press(e.getByTestId('devam'));
-        await waitFor(() => e.getByTestId('tamamla'));
-        fireEvent.press(e.getByTestId('tamamla'));
-        await waitFor(() => expect(navigation.replace).toHaveBeenCalled());
-        expect(mockDispatch).not.toHaveBeenCalledWith(expect.objectContaining({ type: 'test/sade' }));
-        // Cuma varsayılan KAPALI: kaydına dokunulmaz.
-        expect(mockDispatch).not.toHaveBeenCalledWith(expect.objectContaining({ type: 'test/cuma' }));
+        await bas(e, 'konum-bul');
+        await waitFor(() => e.getByTestId('konum-ayarlar'));
+        expect(Location.requestForegroundPermissionsAsync).not.toHaveBeenCalled();
+        expect(e.getAllByText('Konum izni kapalı. Ayarlardan açabilir ya da şehir seçebilirsiniz.').length).toBeGreaterThan(0);
     });
 
-    it('kayıt hatası ekranda yazılır, ana ekrana geçilmez', async () => {
+    it('GPS başarısızsa nedeni yazar; şehre dokunmak yeter, hesap yöntemine dokunulmaz', async () => {
+        (Location.getCurrentPositionAsync as jest.Mock).mockRejectedValue(new Error('gps'));
+        const e = await kur();
+        await bas(e, 'konum-bul');
+        await waitFor(() => e.getAllByText('Konumunuz bulunamadı. Şehrinizi seçin.'));
+        fireEvent.changeText(e.getByLabelText('Şehir arayın'), 'izmir');
+        fireEvent.press(e.getByLabelText('İzmir'));
+        await waitFor(() => e.getByTestId('haber-verin'));
+        expect(e.getByText('İzmir')).toBeTruthy();
+        expect(eylemler().find((a) => a?.type === 'konum/konumAyarlariniGuncelle')?.payload).toMatchObject({ konumModu: 'manuel', ulkeKodu: 'TR', dunyaSehri: null });
+        expect(eylemler().find((a) => a?.type === 'test/hesap')).toBeUndefined();
+    });
+
+    const dunyaSehriSec = async (e: Awaited<ReturnType<typeof kur>>) => {
+        fireEvent.press(e.getByTestId('konum-manuel'));
+        fireEvent.press(e.getByTestId('kurulum-bolge-dunya'));
+        fireEvent.press(e.getByTestId('dunya-sehir-sec'));
+        await waitFor(() => e.getByTestId('haber-verin'));
+    };
+
+    it('başka ülkeden şehir seçilince konum ülkesiyle yazılır ve o ülkenin yöntemi kurulur', async () => {
+        const e = await kur();
+        await dunyaSehriSec(e);
+        expect(eylemler().find((a) => a?.type === 'konum/konumAyarlariniGuncelle')?.payload).toMatchObject({
+            konumModu: 'manuel',
+            seciliIlId: null,
+            ulkeKodu: 'MY',
+            koordinatlar: { lat: 3.139, lng: 101.687 },
+            dunyaSehri: { ad: 'Kuala Lumpur', ulke: 'MY' },
+        });
+        expect(eylemler().find((a) => a?.type === 'test/hesap')?.payload).toMatchObject({ profil: 'jakim', sorulanUlkeler: ['MY'] });
+    });
+
+    it('NÖBETÇİ: ülke değiştirip geri dönünce yöntem yeniden kurulur, ülke iki kez yazılmaz', async () => {
+        const e = await kur();
+        await dunyaSehriSec(e);
+        mockDurum.hesap.ayar = { profil: 'diyanet', sorulanUlkeler: ['MY'] } as never;
+        mockDispatch.mockClear();
+        fireEvent.press(e.getByTestId('yer'));
+        fireEvent.press(e.getByTestId('kurulum-bolge-dunya'));
+        fireEvent.press(e.getByTestId('dunya-sehir-sec'));
+        mockDurum.hesap.ayar = { profil: 'diyanet' };
+        expect(eylemler().find((a) => a?.type === 'test/hesap')?.payload).toMatchObject({ profil: 'jakim', sorulanUlkeler: ['MY'] });
+    });
+
+    it('kurulan yöntem saatlerin altında söylenir', async () => {
+        mockDurum.hesap.ayar = { profil: 'jakim' };
+        const e = await kur();
+        await dunyaSehriSec(e);
+        mockDurum.hesap.ayar = { profil: 'diyanet' };
+        expect(e.getByText('Hesap yöntemi: JAKIM · Asr-ı evvel')).toBeTruthy();
+    });
+
+    it('NÖBETÇİ: eşit iki takvimli ülkede (Azerbaycan) yöntem KURULMAZ, karar ana ekrandaki soruya kalır', async () => {
+        mockSecilen.sehir = mockBaku;
+        try {
+            const e = await kur();
+            await dunyaSehriSec(e);
+            expect(eylemler().find((a) => a?.type === 'konum/konumAyarlariniGuncelle')?.payload).toMatchObject({ ulkeKodu: 'AZ' });
+            expect(eylemler().find((a) => a?.type === 'test/hesap')).toBeUndefined();
+        } finally {
+            mockSecilen.sehir = mockKualaLumpur;
+        }
+    });
+
+    it('konum alınırken şehir listesine geçilirse geç gelen konum seçimi ezmez', async () => {
+        let bitir: (v: unknown) => void = () => undefined;
+        (Location.getCurrentPositionAsync as jest.Mock).mockReturnValue(new Promise((c) => (bitir = c)));
+        const e = await kur();
+        await bas(e, 'konum-bul');
+        fireEvent.press(e.getByTestId('konum-manuel'));
+        fireEvent.press(e.getByLabelText('Ankara'));
+        await act(async () => bitir({ coords: { latitude: 1, longitude: 1 } }));
+        expect(e.getByText('Ankara')).toBeTruthy();
+        expect(eylemler().filter((a) => a?.type === 'konum/konumAyarlariniGuncelle')).toHaveLength(1);
+    });
+
+    it('kayıt hatası ekranda yazılır, ana ekrana geçilmez, yeniden denenebilir', async () => {
         (AsyncStorage.setItem as jest.Mock).mockRejectedValue(new Error('disk'));
         const e = await kur();
-        await duzeyeGit(e);
-        fireEvent.press(e.getByTestId('devam'));
-        await waitFor(() => e.getByTestId('tamamla'));
-        fireEvent.press(e.getByTestId('tamamla'));
+        await haberSorusunaGit(e);
+        await bas(e, 'haber-verin');
         await waitFor(() => e.getByTestId('kurulum-hata'));
         expect(navigation.replace).not.toHaveBeenCalled();
-        expect(e.getByText('Tekrar deneyin')).toBeTruthy();
+        expect(e.getByTestId('haber-verin')).toBeEnabled();
     });
 
     it('NÖBETÇİ: vakit bildirimi yazımı başarısızsa kurulum yine TAMAMLANIR (döngü yok)', async () => {
+        const e = await kur();
+        await haberSorusunaGit(e);
         mockDispatch.mockImplementation((a: unknown) => ({
             unwrap: () => (typeof a === 'function' ? Promise.reject(new Error('disk')) : Promise.resolve()),
         }));
-        const e = await kur();
-        await duzeyeGit(e);
-        fireEvent.press(e.getByTestId('devam'));
-        await waitFor(() => e.getByTestId('tamamla'));
-        fireEvent.press(e.getByTestId('tamamla'));
+        await bas(e, 'haber-verin');
         await waitFor(() => expect(navigation.replace).toHaveBeenCalledWith('MainTabs'));
-        expect(AsyncStorage.setItem).toHaveBeenCalledWith('@namaz_akisi/ilk_kurulum_tamamlandi', 'true');
-    });
-
-    it('NÖBETÇİ: sade görünüm yazımı başarısızsa kurulum yine TAMAMLANIR', async () => {
-        mockDispatch.mockImplementation((a: unknown) => ({
-            unwrap: () =>
-                (a as { type?: string })?.type === 'test/sade' ? Promise.reject(new Error('disk')) : Promise.resolve(),
-        }));
-        const e = await kur();
-        await duzeyeGit(e);
-        fireEvent(e.getByTestId('sade-anahtari'), 'valueChange', true);
-        fireEvent.press(e.getByTestId('devam'));
-        await waitFor(() => e.getByTestId('tamamla'));
-        fireEvent.press(e.getByTestId('tamamla'));
-        await waitFor(() => expect(navigation.replace).toHaveBeenCalledWith('MainTabs'));
-    });
-
-    it('konum alınırken "Vazgeçin" şehir listesine geçer; geç gelen GPS sonucu yok sayılır', async () => {
-        let coz: (v: unknown) => void = () => undefined;
-        (Location.getCurrentPositionAsync as jest.Mock).mockReturnValue(new Promise((c) => (coz = c)));
-        const e = await kur();
-        fireEvent.press(e.getByTestId('basla'));
-        await waitFor(() => e.getByTestId('konum-bul'));
-        fireEvent.press(e.getByTestId('konum-bul'));
-        await waitFor(() => e.getByTestId('konum-vazgec'));
-        fireEvent.press(e.getByTestId('konum-vazgec'));
-        await waitFor(() => e.getByLabelText('Şehir arayın'));
-        await act(async () => {
-            coz({ coords: { latitude: 1, longitude: 2 } });
-            await Promise.resolve();
-        });
-        expect(e.getByLabelText('Şehir arayın')).toBeTruthy();
-        const oto = mockDispatch.mock.calls.map((c) => c[0] as { payload?: { konumModu?: string } }).find((a) => a?.payload?.konumModu === 'oto');
-        expect(oto).toBeUndefined();
-    });
-
-    it('konum izni kalıcı reddedilmişse boş istek turu yapılmaz, liste + nedeni gösterilir', async () => {
-        izinler.konumIzni = 'reddedildi';
-        const e = await kur();
-        fireEvent.press(e.getByTestId('basla'));
-        await waitFor(() => e.getByTestId('konum-bul'));
-        fireEvent.press(e.getByTestId('konum-bul'));
-        await waitFor(() => e.getByLabelText('Şehir arayın'));
-        expect(Location.requestForegroundPermissionsAsync).not.toHaveBeenCalled();
-        expect(e.getByText('Konum izni kapalı. Ayarlardan açabilir ya da şehir seçebilirsiniz.')).toBeTruthy();
-        expect(e.getByTestId('konum-ayarlar')).toBeTruthy();
-    });
-
-    it('konum izni okunamazsa (null) kullanıcıya söylenir ve listeye geçilir', async () => {
-        izinler.konumIzni = null;
-        const e = await kur();
-        fireEvent.press(e.getByTestId('basla'));
-        await waitFor(() => e.getByTestId('konum-bul'));
-        fireEvent.press(e.getByTestId('konum-bul'));
-        await waitFor(() => e.getByText('Konum izni okunamadı. Şehrinizi seçin.'));
-    });
-
-    it('konum açıklaması yanlış vaat vermez ("hiçbir yere gönderilmez" DEMEZ)', async () => {
-        const e = await kur();
-        fireEvent.press(e.getByTestId('basla'));
-        await waitFor(() => e.getByText('Konumunuz sunucularımıza gönderilmez, üçüncü taraflarla paylaşılmaz.'));
-        expect(e.queryByText(/hiçbir yere gönderilmez/)).toBeNull();
     });
 });
 
-describe('zamanAsimiyla (GPS)', () => {
-    afterEach(() => jest.useRealTimers());
-    it(`${GPS_ZAMAN_ASIMI_MS} ms içinde yanıt yoksa reddeder`, async () => {
-        jest.useFakeTimers();
-        const p = zamanAsimiyla(new Promise(() => undefined), GPS_ZAMAN_ASIMI_MS);
-        jest.advanceTimersByTime(GPS_ZAMAN_ASIMI_MS);
-        await expect(p).rejects.toThrow('zaman aşımı');
-    });
-    it('zamanında gelen sonucu geçirir', async () => {
-        await expect(zamanAsimiyla(Promise.resolve(5), 1000)).resolves.toBe(5);
-    });
+it('işaretli vakit ana ekrandakiyle aynıdır (gece yatsı, güneşten sonra öğle)', () => {
+    const s = (saat: number) => new Date(2027, 0, 1, saat);
+    const v = { fajr: s(6), sunrise: s(8), dhuhr: s(13), asr: s(15), maghrib: s(18), isha: s(19) };
+    expect([2, 7, 9, 14, 20].map((saat) => isaretliVakit(v, s(saat)))).toEqual(['yatsi', 'imsak', 'ogle', 'ogle', 'yatsi']);
 });
 
-describe('KurulumSihirbaziSayfasi — düzey adımı kartları (persona 2026-10-19)', () => {
-    const tamamla = async (e: Awaited<ReturnType<typeof kur>>) => {
-        fireEvent.press(e.getByTestId('devam'));
-        await waitFor(() => e.getByTestId('tamamla'));
-        fireEvent.press(e.getByTestId('tamamla'));
-        await waitFor(() => expect(navigation.replace).toHaveBeenCalledWith('MainTabs'));
-    };
-
-    it('sesli okuma kartı AÇIKÇA açılırsa rıza yazılır ve sesli adım kurulur', async () => {
-        const e = await kur();
-        await duzeyeGit(e);
-        fireEvent(e.getByTestId('kart-sesli'), 'valueChange', true);
-        await tamamla(e);
-        const m = muhafizEylemi();
-        expect(m?.payload?.sesliOnayi).toBe(true);
-        const matris = m?.payload?.matris as { ogle: { seviyeler: { kanallar: Record<string, boolean> }[] } };
-        expect(matris.ogle.seviyeler[2].kanallar.sesli).toBe(true);
-        expect(rizaEylemleri()).toEqual([{ sesliOnayi: true }]);
+describe('seccade ölçüleri', () => {
+    it('Kâbe ile birlikte her açıda ekranda kalır, küçük alanda okunur kalır', () => {
+        for (const [alan, en] of [[520, 360], [330, 320], [900, 800], [150, 360]]) {
+            const boy = seccadeBoyu(alan, en);
+            expect(boy).toBeGreaterThanOrEqual(90);
+            expect(boy).toBeLessThanOrEqual(Math.max(90, en - 104));
+        }
     });
-
-    it('"Kıldığınızı işaretler misiniz? Hayır" → Hafif düzey + açıklama', async () => {
-        const e = await kur();
-        await duzeyeGit(e);
-        fireEvent.press(e.getByTestId('kart-isaretler-hayir'));
-        expect(e.getByTestId('kart-isaretler-not')).toBeTruthy();
-        expect(e.getByLabelText(/^Hafif\./).props.accessibilityState).toMatchObject({ selected: true });
-        await tamamla(e);
-        expect(muhafizEylemi()?.payload).toMatchObject({ aktif: true, yogunluk: 'hafif' });
-    });
-
-    it('gece sessizliği kapatılırsa kaydı kapalı yazılır', async () => {
-        const e = await kur();
-        await duzeyeGit(e);
-        fireEvent(e.getByTestId('kart-gece'), 'valueChange', false);
-        await tamamla(e);
-        expect(muhafizEylemi()?.payload?.geceSessizligi).toMatchObject({ aktif: false });
-    });
-
-    it('sabah alarmı rıza modalı ONAYLANMADAN açılmaz; onaylanınca sabahın ilk adımı alarm olur', async () => {
-        const e = await kur();
-        await duzeyeGit(e);
-        fireEvent(e.getByTestId('kart-sabah-alarm'), 'valueChange', true);
-        // Vazgeç → hiçbir şey yazılmaz
-        fireEvent.press(e.getByLabelText('Vazgeç'));
-        expect(e.getByTestId('kart-sabah-alarm').props.value).toBe(false);
-        fireEvent(e.getByTestId('kart-sabah-alarm'), 'valueChange', true);
-        fireEvent.press(e.getByLabelText('Alarmı açın'));
-        await waitFor(() => expect(e.getByTestId('kart-sabah-alarm').props.value).toBe(true));
-        await tamamla(e);
-        const matris = muhafizEylemi()?.payload?.matris as { imsak: { seviyeler: { kanallar: Record<string, boolean> }[] } };
-        expect(matris.imsak.seviyeler[0].kanallar.alarm).toBe(true);
-        expect(matris.imsak.seviyeler.slice(1).some((a) => a.kanallar.alarm)).toBe(false);
-        expect(rizaEylemleri()).toEqual([{ alarmOnayi: true }]);
-    });
-
-    it('cuma kartı açılırsa cuma hatırlatması yazılır', async () => {
-        const e = await kur();
-        await duzeyeGit(e);
-        fireEvent(e.getByTestId('kart-cuma'), 'valueChange', true);
-        await tamamla(e);
-        expect(mockDispatch).toHaveBeenCalledWith({ type: 'test/cuma', payload: { aktif: true } });
+    it('çekme ilk anda direnir, sonra açılır, sona parmakla varılmaz', () => {
+        expect(cekmeAcikligi(0)).toBeCloseTo(0.03);
+        expect(cekmeAcikligi(0.1)).toBeLessThan(0.1);
+        expect(cekmeAcikligi(0.5)).toBeGreaterThan(0.45);
+        expect(cekmeAcikligi(3)).toBe(0.97);
     });
 });

@@ -15,6 +15,10 @@ export const koc = {
     baslik: 'Makineg su {vakit} sa mabagel',
     satir: '{gun} {saat}, {sure} bago mapasad su wagtu.',
   },
+  hafifDuzey: {
+    bildirimBaslik: 'Isa a patadem?',
+    bildirimGovde: 'Level nu patadem: Paydu',
+  },
   erkenHatirlatma: {
     bildirimBaslik: 'Edtalun ko su {vakit} sa masau?',
     bildirimGovde: 'Malemu ipasuled sa galebek.',

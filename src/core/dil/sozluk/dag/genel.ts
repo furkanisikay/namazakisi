@@ -173,7 +173,6 @@ export const genel: Sozluk['genel'] = {
     kapat: 'Kpihimi ya',
     iptal: 'Nyahimi ya',
     yukleniyor: 'Di kpɛri',
-    yukleniyorUc: 'Di kpɛri...',
     azaltAciklamali: 'Bɔrigimi ya {ad}',
     artirAciklamali: 'Pahimi ya {ad}',
     basiliTut: 'Ŋmɛmi ya ka yuui ka di taɣi yomyom',

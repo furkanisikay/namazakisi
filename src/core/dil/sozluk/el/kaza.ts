@@ -25,7 +25,6 @@ export const kaza: Sozluk['kaza'] = {
     kaydedilemedi: 'Δεν ήταν δυνατή η αποθήκευση της αναπλήρωσης. Μπορείτε να τη σημειώσετε στο αρχείο αναπληρώσεων.',
   },
 
-  yukleniyor: 'Φόρτωση...',
   gunAy: '{gun} {ay}',
   sonGun: cogul({ one: 'Τελευταία {n} ημέρα', other: 'Τελευταίες {n} ημέρες' }),
   kalanKazaOk: 'Υπολειπόμενες αναπληρώσεις {eski} → {yeni}',

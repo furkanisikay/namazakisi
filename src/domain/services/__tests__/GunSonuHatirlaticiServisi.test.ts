@@ -79,6 +79,23 @@ describe('gunSonuHatirlatmalariniGuncelle', () => {
     });
   });
 
+  test('gece sessizligi acikken imsaktan onceki hatirlatma ses cikarmaz; kisinin sectigi sabit saat calar', async () => {
+    const kur = async (aktif: boolean, ayar: GunSonuAyarlari) => {
+      zamanla.mockClear();
+      await AsyncStorage.clear();
+      await AsyncStorage.setItem(
+        DEPOLAMA_ANAHTARLARI.MUHAFIZ_AYARLARI,
+        JSON.stringify({ aktif: true, geceSessizligi: { aktif, baslangicSaat: 23, baslangicDakika: 0 } })
+      );
+      await gunSonuHatirlatmalariniGuncelle(imsak, ayar, ogle());
+      const ilk = kurulanlar()[0] as unknown as { content: { sound: boolean; interruptionLevel?: string }; trigger: { channelId?: string } };
+      return [ilk.content.sound, ilk.content.interruptionLevel, ilk.trigger.channelId];
+    };
+    expect(await kur(true, AYAR)).toEqual([false, 'passive', 'sessiz_soru']);
+    expect(await kur(false, AYAR)).toEqual([true, undefined, undefined]);
+    expect(await kur(true, { ...AYAR, gunSonuBildirimModu: 'sabit' })).toEqual([true, undefined, undefined]);
+  });
+
   test('iOS: 3 gun (64 bekleyen bildirim butcesi muhafizla paylasilir)', async () => {
     jest.replaceProperty(Platform, 'OS', 'ios');
     await gunSonuHatirlatmalariniGuncelle(imsak, AYAR, ogle());

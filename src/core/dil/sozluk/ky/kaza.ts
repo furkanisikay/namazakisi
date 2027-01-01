@@ -21,7 +21,6 @@ export const kaza: Sozluk['kaza'] = {
     kaydedilemedi: 'Каза сакталган жок. Аны Каза дептеринен белгилесеңиз болот.',
   },
 
-  yukleniyor: 'Жүктөлүүдө...',
   gunAy: '{gun}-{ay}',
   sonGun: cogul({ one: 'Акыркы {n} күн', other: 'Акыркы {n} күн' }),
   kalanKazaOk: 'Калган каза {eski} → {yeni}',

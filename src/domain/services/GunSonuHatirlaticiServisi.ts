@@ -52,6 +52,7 @@ import {
   type GunSonuPlanAyarlari,
   type GunSonuTetigi,
 } from '../../core/seri/gunSonuPlani';
+import { geceSessizligiSusturuyorMu } from '../../core/muhafiz/geceSessizligi';
 import { geceSorusuPlaniOlustur, type GeceSorusu } from '../../core/seri/geceSorusuPlani';
 import { metin } from '../../core/dil/aktifDil';
 import type { ImsakSaglayici } from '../../core/seri/seriGunSonu';
@@ -213,14 +214,16 @@ async function iptalEt(kimlikler: string[]): Promise<void> {
 async function tetikPlanla(
   tetik: GunSonuTetigi,
   { baslik, govde, vakit }: ReturnType<typeof gunSonuIcerigi>,
-  seriSayisi: number
+  seriSayisi: number,
+  sessiz: boolean
 ): Promise<TeslimSonucu> {
   try {
     await Notifications.scheduleNotificationAsync({
       identifier: tetik.kimlik,
       content: {
         ...(Platform.OS === 'ios' ? iosGorunusu(baslik, govde, () => gunSonuKarti(baslik, seriSayisi)) : { title: baslik, body: govde }),
-        sound: true,
+        sound: !sessiz,
+        ...(sessiz && { interruptionLevel: 'passive' as const }),
         // Tek vakit eksikse "Kildim" dugmesi: isaret `tarih`e yazilir, imsaktan sonra basilsa da.
         ...(vakit && { categoryIdentifier: BILDIRIM_SABITLERI.KATEGORI.MUHAFIZ }),
         data: {
@@ -231,6 +234,7 @@ async function tetikPlanla(
       trigger: {
         type: Notifications.SchedulableTriggerInputTypes.DATE,
         date: tetik.an,
+        ...(sessiz && { channelId: BILDIRIM_SABITLERI.KANALLAR.SESSIZ_SORU }),
       },
     });
     return { bildirim: true };
@@ -354,13 +358,14 @@ async function planlamayiCalistir(
         gunTamMi: tamMi,
       })
     : [];
+  const geceSessizligi = await geceSessizliginiOku();
   const koordinat = geceAcik ? await hamKoordinatOku() : null;
   const sorular = koordinat
     ? geceSorusuPlaniOlustur({
         koordinat,
         simdi,
         muhafiz: await muhafizDurumunuOku(),
-        geceSessizligi: await geceSessizliginiOku(),
+        geceSessizligi,
         yatsiKilindiMi: (gun) => !!kilinanlar[gun]?.includes('yatsi'),
         gunAtlanirMi: ozelGundeMi,
       })
@@ -370,6 +375,8 @@ async function planlamayiCalistir(
   const tetikler = plan.map((tetik) => ({
     tetik,
     icerik: gunSonuIcerigi(tetik.seriGunu, kilinanlar[tetik.seriGunu]),
+    // Sabit saati kişi seçti; yalnız imsaktan geri sayılan saat gece sessizliğine uyar.
+    sessiz: ayarlar.gunSonuBildirimModu !== 'sabit' && geceSessizligiSusturuyorMu(geceSessizligi, tetik.seriGunu, tetik.an.getTime()),
     // Sayı yalnız seri bir önceki günde duruyorsa söylenir: kırılmış ya da ileri güne ait seri yazılmaz.
     seriSayisi: seri?.sonTamGun === gunEkle(tetik.seriGunu, -1) ? seri.mevcutSeri : 0,
   }));
@@ -384,10 +391,10 @@ async function planlamayiCalistir(
 
   await iptalEt(bekleyenler ?? []);
   if (plan.length + sorular.length > 0) await bildirimKategorileriniGarantile();
-  for (const { tetik, icerik, seriSayisi } of tetikler) {
-    kapi.ekle(tetik.kimlik, tetik.an, await tetikPlanla(tetik, icerik, seriSayisi));
+  if (sorular.length > 0 || tetikler.some((t) => t.sessiz)) await sessizKanaliKur();
+  for (const { tetik, icerik, seriSayisi, sessiz } of tetikler) {
+    kapi.ekle(tetik.kimlik, tetik.an, await tetikPlanla(tetik, icerik, seriSayisi, sessiz));
   }
-  if (sorular.length > 0) await sessizKanaliKur();
   for (const soru of sorular) {
     kapi.ekle(soru.kimlik, soru.an, await geceSorusunuPlanla(soru));
   }

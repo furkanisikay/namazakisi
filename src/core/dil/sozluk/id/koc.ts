@@ -15,6 +15,10 @@ export const koc = {
     baslik: 'Dengar waktu {vakit} dengan suara',
     satir: '{gun} {saat}, {sure} sebelum waktu habis.',
   },
+  hafifDuzey: {
+    bildirimBaslik: 'Mau aku ingatkan lebih jarang?',
+    bildirimGovde: 'Cukup sekali tiap salat.',
+  },
   erkenHatirlatma: {
     bildirimBaslik: 'Mau aku ingatkan {vakit} lebih awal?',
     bildirimGovde: 'Lebih mudah diselipkan di sela kerja.',

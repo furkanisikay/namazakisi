@@ -15,6 +15,10 @@ export const koc = {
     baslik: '{vakit} cod ku maqal',
     satir: '{gun} {saat}, {sure} ka hor dhammaadka waqtiga.',
   },
+  hafifDuzey: {
+    bildirimBaslik: 'Ma ku xusuusiyaa in ka yar?',
+    bildirimGovde: 'Salaad kasta hal mar oo keliya.',
+  },
   erkenHatirlatma: {
     bildirimBaslik: '{vakit} goor hore ma kuu sheegaa?',
     bildirimGovde: 'Way fududdahay inaad shaqada dhexdeeda geliso.',

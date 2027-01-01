@@ -1,3 +1,4 @@
+import { Yukleniyor } from '../../components/ortak/BosDurum';
 import { useKibleSonrasi } from '../../hooks/useKibleSonrasi';
 import React, { useCallback, useEffect, useState } from 'react';
 import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
@@ -114,7 +115,7 @@ export const KibleSayfasi = () => {
   } else if (kible.yukleniyor) {
     govde = (
       <View style={styles.orta}>
-        <Text style={[styles.bilgiMetni, { color: renkler.metinIkincil }]}>{m.sayfa.baslatiliyor}</Text>
+        <Yukleniyor metin={m.sayfa.baslatiliyor} />
       </View>
     );
   } else if (kible.hata) {
@@ -238,6 +239,5 @@ const styles = StyleSheet.create({
   modAciklama: { fontSize: 14, lineHeight: 20, marginTop: 10 },
   content: { flex: 1 },
   orta: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 20 },
-  bilgiMetni: { textAlign: 'center', fontSize: 14, marginTop: 6 },
   hataMetni: { textAlign: 'center', fontSize: 14, marginBottom: 10 },
 });

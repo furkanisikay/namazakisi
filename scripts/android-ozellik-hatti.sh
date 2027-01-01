@@ -262,6 +262,23 @@ kapali_acik() {
   kare "$1-acik.png"
 }
 
+# Soguk acilisi kaydeder ve sistemin olctugu acilis suresini yazar.
+simgeden_ac() {
+  sleep 2
+  adb shell am start -W -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -n "$PAKET/.MainActivity" | tr '\n' ' ' || true
+}
+
+acilis_kaydi() {
+  adb shell am force-stop "$PAKET"
+  adb shell input keyevent KEYCODE_HOME
+  sleep 4
+  adb shell screenrecord --time-limit 15 --bit-rate 8000000 /sdcard/acilis.mp4 &
+  local kayit=$!
+  simgeden_ac
+  wait "$kayit" || true
+  adb pull /sdcard/acilis.mp4 "$1" || true
+}
+
 # Akis oncesi cihaz hazirligi (`# hazirlik:` satiri). Sensor degerleri
 # scripts/kible-emulator-pozu.js'ten — cekirdek fonksiyonlarimizla tutarli poz.
 hazirlik_uygula() {
@@ -385,6 +402,14 @@ hazirlik_uygula() {
       ;;
     # Ikindi suruyor, aksam doguda: kutunun asil ani. Is hazirlik_bitir'de.
     dunya-kutu) saat_kur "$(TZ=Europe/Istanbul date +%m%d)1640$(TZ=Europe/Istanbul date +%Y)" ;;
+    ilk-acilis)
+      # Kurulumda tema secimi yoktur, telefonunki gecerlidir.
+      adb shell cmd uimode night "$([ "${tema:-}" = koyu ] && echo yes || echo no)" >/dev/null || true
+      # Tertemiz kurulum: veri + izinler silinir, JS dev mode tercihi yeniden yazilir.
+      adb shell pm clear "$PAKET" >/dev/null || true
+      adb shell run-as "$PAKET" mkdir -p shared_prefs
+      adb shell run-as "$PAKET" cp /data/local/tmp/tercihler.xml "shared_prefs/${PAKET}_preferences.xml"
+      ;;
     kapanma)
       # Gercek kapanma: uygulama acikken coker; sonraki acilista soru karti cikar.
       adb shell monkey -p "$PAKET" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1 || true
@@ -400,6 +425,72 @@ hazirlik_uygula() {
 # Akis sonrasi: hazirligin actigi seyleri geri al (animasyon olcegi, ekran kaydi).
 hazirlik_bitir() {
   case "$1" in
+    ilk-acilis)
+      # Acilisin gercek hali yayin derlemesinde gorulur (debug JS'i Metro'dan bekler, zamanlama yaniltir).
+      # Bu dal bir kez derlenir; yalniz x86_64 (yayimdaki APK arm tasir, emulatorde acilmaz).
+      local yayin=/tmp/dal-yayin.apk k="$CIKIS/${PROFIL}-$2" a olcek
+      if [ ! -f "$yayin" ]; then
+        (cd android && timeout 45m ./gradlew assembleRelease -PreactNativeArchitectures=x86_64 --no-daemon -q \
+          "-Dorg.gradle.jvmargs=-Xmx4g -XX:MaxMetaspaceSize=1g" -Dkotlin.daemon.jvmargs=-Xmx2g) || { echo "UYARI: yayin derlemesi olmadi"; return 0; }
+        cp "$(find android/app/build/outputs/apk/release -name '*.apk' | head -1)" "$yayin"
+      fi
+      for a in window_animation_scale transition_animation_scale animator_duration_scale; do adb shell settings put global "$a" 1; done
+      adb uninstall "$PAKET" >/dev/null || true
+      adb install "$yayin"
+      # Buyuk yaziyla ve normal yaziyla kurulum bastan sona kaydedilir, sonra siradan acilislar.
+      for olcek in 2.0 1.0; do
+        adb shell settings put system font_scale "$olcek"
+        adb shell pm clear "$PAKET" >/dev/null || true
+        adb shell screenrecord --time-limit 120 --bit-rate 8000000 /sdcard/kurulum.mp4 &
+        a=$!
+        simgeden_ac
+        maestro test -e ACIK=1 scripts/maestro/ozellik/99-kurulum.yaml || echo "UYARI: yayin derlemesinde kurulum bitmedi ($olcek)"
+        sleep 3; adb shell pkill -INT screenrecord || true; wait "$a" || true
+        adb pull /sdcard/kurulum.mp4 "$k/99-kurulum-yazi-$olcek.mp4" || true
+      done
+      acilis_kaydi "$k/99-acilis-sonraki.mp4"
+      acilis_kaydi "$k/99-acilis-sonraki-2.mp4"
+      # Her vaktin seccadesi ayri renktedir (yarin: gun icinde geri gidilmez).
+      for a in imsak:0700 ogle:1315 ikindi:1540 aksam:1800 yatsi:2000; do
+        saat_kur "$(TZ=Europe/Istanbul date -d tomorrow +%m%d)${a#*:}$(TZ=Europe/Istanbul date -d tomorrow +%Y)"
+        acilis_kaydi "$k/99-vakit-${a%%:*}.mp4"
+      done
+      saati_geri_al
+      # Konumla kurulum: izin once reddedilir, sonra verilir; seccade elle serilir, telefon donerken kiblede kalir.
+      adb shell pm clear "$PAKET" >/dev/null || true
+      adb emu sensor set acceleration 0:0:9.81 || true
+      # Uygulamanin istedigi ag konumu emulatorde gelmez: sahte saglayici Ankara'yi verir.
+      adb shell appops set com.android.shell android:mock_location allow || true
+      for a in gps network; do
+        adb shell su 2000 cmd location providers add-test-provider "$a" || true
+        adb shell su 2000 cmd location providers set-test-provider-enabled "$a" true || true
+      done
+      ( while :; do for s in gps network; do adb shell su 2000 cmd location providers set-test-provider-location "$s" --location 39.92,32.85 --accuracy 20 >/dev/null 2>&1 || true; done; sleep 1; done ) &
+      local konum=$!
+      adb shell screenrecord --time-limit 170 --bit-rate 8000000 /sdcard/kurulum.mp4 &
+      a=$!
+      simgeden_ac
+      maestro test -e ADIM=1 scripts/maestro/kurulum-konum.yaml || echo "UYARI: konumla kurulum bitmedi (1)"
+      for olcek in $(seq 0 12 180) $(seq 168 -12 120); do
+        adb emu sensor set magnetic-field "$(node -p "const h=$olcek*Math.PI/180;[-26*Math.sin(h),26*Math.cos(h),-39].map(s=>s.toFixed(2)).join(':')")" || true
+      done
+      sleep 2
+      adb exec-out screencap -p > "$k/99-kurulum-4b-kible-donunce.png" || true
+      maestro test -e ADIM=2 scripts/maestro/kurulum-konum.yaml || echo "UYARI: konumla kurulum bitmedi (2)"
+      adb exec-out screencap -p > "$k/99-kurulum-5-simdi-degil.png" || true
+      kill "$konum" || true
+      adb shell pkill -INT screenrecord || true; wait "$a" || true
+      adb pull /sdcard/kurulum.mp4 "$k/99-kurulum-konumla.mp4" || true
+      for a in gps network; do adb shell su 2000 cmd location providers remove-test-provider "$a" || true; done
+      for a in window_animation_scale transition_animation_scale animator_duration_scale; do adb shell settings put global "$a" 0; done
+      # Debug surumu geri kur ki sonraki tema/akis yeniden tohumlanabilsin.
+      adb uninstall "$PAKET" >/dev/null || true
+      adb install -r "$APK"
+      adb shell run-as "$PAKET" mkdir -p shared_prefs databases
+      adb shell run-as "$PAKET" cp /data/local/tmp/tercihler.xml "shared_prefs/${PAKET}_preferences.xml"
+      adb shell monkey -p "$PAKET" -c android.intent.category.LAUNCHER 1 >/dev/null
+      sleep 30
+      ;;
     masaustu)
       adb emu sensor set hinge-angle0 90 || adb emu posture 2 || true
       sleep 6

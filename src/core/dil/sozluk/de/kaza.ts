@@ -21,7 +21,6 @@ export const kaza: Sozluk['kaza'] = {
     kaydedilemedi: 'Das Nachholgebet konnte nicht gespeichert werden. Sie können es im Nachholbuch markieren.',
   },
 
-  yukleniyor: 'Wird geladen...',
   gunAy: '{gun}. {ay}',
   sonGun: cogul({ one: 'Letzter {n} Tag', other: 'Letzte {n} Tage' }),
   kalanKazaOk: 'Offene Nachholgebete {eski} → {yeni}',

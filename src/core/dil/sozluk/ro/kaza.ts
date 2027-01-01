@@ -25,7 +25,6 @@ export const kaza: Sozluk['kaza'] = {
     kaydedilemedi: 'Recuperarea nu a putut fi salvată. O puteți marca în Registrul de recuperare.',
   },
 
-  yukleniyor: 'Se încarcă...',
   gunAy: '{gun} {ay}',
   sonGun: cogul({ one: 'Ultima {n} zi', few: 'Ultimele {n} zile', other: 'Ultimele {n} de zile' }),
   kalanKazaOk: 'De recuperat {eski} → {yeni}',

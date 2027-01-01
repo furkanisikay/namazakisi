@@ -142,9 +142,8 @@ jest.mock('../../store/store', () => ({ store: { getState: jest.fn(() => ({})) }
 
 // ── Alt bileşenler: hafif taklitler ──────────────────────────────────────────
 jest.mock('../../components', () => {
-  const { View, Text } = require('react-native');
+  const { View } = require('react-native');
   return {
-    YuklemeGostergesi: () => <Text>yukleniyor</Text>,
     KutlamaAnimasyonu: () => <View />,
     KutlamaModal: () => <View />,
     AnimasyonluButon: () => <View />,
@@ -1085,7 +1084,7 @@ describe('AnaSayfa', () => {
       gunduzSenaryosu();
       sadeAcik({ yuklendi: false, ayarlar: { aktif: false } });
       const ekran = await kur(bugunuAl());
-      expect(ekran.getByText('yukleniyor')).toBeTruthy();
+      expect(await ekran.findByRole('progressbar')).toBeTruthy();
       expect(mockPagerProplari.length).toBe(0);
     });
 

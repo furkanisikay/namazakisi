@@ -15,6 +15,10 @@ export const koc = {
     baslik: 'ស្ដាប់ម៉ោង {vakit} ឮៗ',
     satir: '{gun} {saat} មុនអស់ម៉ោង {sure}។',
   },
+  hafifDuzey: {
+    bildirimBaslik: 'ឱ្យខ្ញុំរំលឹកអ្នកតិចជាងមុនទេ?',
+    bildirimGovde: 'ម្ដងគត់សម្រាប់សឡាតនីមួយៗ។',
+  },
   erkenHatirlatma: {
     bildirimBaslik: 'ឱ្យខ្ញុំប្រាប់ {vakit} មុនបន្តិចទេ?',
     bildirimGovde: 'ងាយរៀបចំក្នុងចន្លោះការងារ។',

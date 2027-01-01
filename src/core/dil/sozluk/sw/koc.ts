@@ -15,6 +15,10 @@ export const koc = {
     baslik: 'Sikia {vakit} kwa sauti',
     satir: '{gun} {saat}, {sure} kabla ya wakati kuisha.',
   },
+  hafifDuzey: {
+    bildirimBaslik: 'Nikukumbushe mara chache zaidi?',
+    bildirimGovde: 'Mara moja tu kwa kila swala.',
+  },
   erkenHatirlatma: {
     bildirimBaslik: 'Nikukumbushe {vakit} mapema?',
     bildirimGovde: 'Ni rahisi kuipanga katikati ya kazi.',
