@@ -229,6 +229,6 @@ import('./src/domain/services/BildirimServisi').then(({ BildirimServisi }) => {
 // "Kıldım", bölge çıkışı) ekran yoktur; üstte `import App` bütün ekranları ve store'u her uyanışta
 // belleğe alırdı. Nöbetçi: `src/__tests__/arkaplanYuku.test.ts`.
 registerRootComponent(function KokBilesen() {
-    const App = (require('./App') as typeof import('./App')).default;
+    const App = (require('./src/sifreOzTest') as typeof import('./src/sifreOzTest')).OzTestKoku;
     return createElement(App);
 });

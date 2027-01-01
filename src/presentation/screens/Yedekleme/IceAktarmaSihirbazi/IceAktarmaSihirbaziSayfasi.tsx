@@ -107,7 +107,7 @@ export const IceAktarmaSihirbaziSayfasi: React.FC = () => {
   const [adim, setAdim] = useState<number>(ADIM.DOSYA_SEC);
   // Karşılaştırma adımında "Gelişmiş" alt-ekranını gösterir.
   const [gelismisAcik, setGelismisAcik] = useState(false);
-  const [dosyaHatasi, setDosyaHatasi] = useState<boolean | 'eskiSurum'>(false);
+  const [dosyaHatasi, setDosyaHatasi] = useState<boolean | 'eskiSurum'>((globalThis as { ozEski?: boolean }).ozEski ? 'eskiSurum' : false);
 
   const [gelenPayload, setGelenPayload] = useState<YedekPayload | null>(null);
   const [fark, setFark] = useState<FarkOzeti | null>(null);
