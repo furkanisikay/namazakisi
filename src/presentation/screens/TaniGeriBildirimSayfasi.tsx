@@ -24,6 +24,7 @@ import { SecenekListesi } from '../components/ortak/SecenekListesi';
 import { Dugme } from '../components/Tani/Dugme';
 import { KayitSayfasi } from '../components/Tani/KayitSayfasi';
 import { ZarfResmi } from '../components/Tani/Resimler';
+import { useBaskaMagazadan } from '../hooks/useBaskaMagazadan';
 import { useHareketAzalt } from '../hooks/useHareketAzalt';
 import { useMetin } from '../hooks/useMetin';
 import { useAppSelector } from '../store/hooks';
@@ -32,6 +33,8 @@ const MAGAZA =
     Platform.OS === 'ios'
         ? 'https://apps.apple.com/app/id6813061360?action=write-review'
         : 'https://play.google.com/store/apps/details?id=com.furkanisikay.namazakisi';
+/** Huawei, Samsung gibi mağazaların hepsi bu adresi kendi sayfasında açar. */
+const BASKA_MAGAZA = 'market://details?id=com.furkanisikay.namazakisi';
 
 type Parca = 'surum' | 'telefon' | 'kayit' | 'sehir';
 
@@ -86,6 +89,7 @@ export const TaniGeriBildirimSayfasi: React.FC = () => {
     const m = s.genel.tani.sayfa;
     const sonucM = s.genel.tani.sonuc;
     const azalt = useHareketAzalt();
+    const baskaMagazadan = useBaskaMagazadan();
     const navigation = useNavigation<NativeStackNavigationProp<AyarlarStackParamList>>();
     const gelenKonu = useRoute<RouteProp<AyarlarStackParamList, 'TaniGeriBildirim'>>().params?.konu;
     const sehir = useAppSelector((d) => (d.konum.konumModu === 'oto' ? d.konum.gpsAdres?.il : d.konum.seciliIlAdi)) || '';
@@ -306,7 +310,7 @@ export const TaniGeriBildirimSayfasi: React.FC = () => {
                 <Animated.View style={gerisi}>
                     <Dugme etiket={m.gonder} ikon="envelope" kapali={gidiyor || (sorun && kayit === null)} onPress={gonder} />
                     <View className="mt-4" style={{ borderRadius: 24, overflow: 'hidden', borderWidth: 1, borderColor: renkler.sinir, backgroundColor: renkler.kartArkaplan }}>
-                        {satir(<FontAwesome5 name="star" size={15} color={renkler.birincil} solid />, m.yorum, null, () => MAGAZA)}
+                        {satir(<FontAwesome5 name="star" size={15} color={renkler.birincil} solid />, m.yorum, null, () => (baskaMagazadan ? BASKA_MAGAZA : MAGAZA))}
                         <View style={{ height: StyleSheet.hairlineWidth, backgroundColor: renkler.sinir }} />
                         {satir(<FontAwesome5 name="github" size={17} color={renkler.birincil} brand />, m.github, m.githubOzet, () => githubAdresi(mektup, surumSatiri))}
                     </View>
