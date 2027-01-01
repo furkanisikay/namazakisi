@@ -73,6 +73,8 @@ function yerellestir(nesne) {
                 if (k === 'tarih' && typeof v === 'string') yeni[k] = gunMetni(new Date(`${MAGAZA_GUNU}T12:00:00+03:00`));
                 else yeni[k] = gez(v, k);
             }
+            // Ekranin o dildeki hâli daha uzunsa isaret noktasi kayar.
+            if (o.dilHedef?.[etkin]) yeni.hedef = o.dilHedef[etkin];
             return yeni;
         }
         if (typeof o === 'string' && METIN_ALANLARI.has(anahtar)) return t(o);

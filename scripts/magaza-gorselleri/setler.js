@@ -682,12 +682,12 @@ const SETLER = {
  */
 const IPUCLARI = {
     iphone: {
-        '01-muhafiz': { metin: 'Vakit daraldıkça sıklaşır', hedef: { x: 0.762, y: 0.553 }, yon: 'sol' },
+        '01-muhafiz': { metin: 'Vakit daraldıkça sıklaşır', hedef: { x: 0.762, y: 0.553 }, dilHedef: { en: { x: 0.762, y: 0.578 } }, yon: 'sol' },
         '02-sabah': { metin: 'Her sabah\nvakte göre kayar', hedef: { x: 0.585, y: 0.43 }, yon: 'sag' },
         '03-takvim': { metin: 'Toplantı vakti yutuyor', hedef: { x: 0.52, y: 0.775 }, yon: 'ust' },
         '05-saat': { metin: 'Bilekten işaretleyin', hedef: { x: 0.735, y: 0.739 }, yon: 'alt' },
         '07-kible': { metin: 'Yöne dönünce söyler', hedef: { x: 0.618, y: 0.705 }, yon: 'sol' },
-        '08-kaza': { metin: 'Kıldıkça düşer', hedef: { x: 0.73, y: 0.562 }, yon: 'ust' },
+        '08-kaza': { metin: 'Kıldıkça düşer', hedef: { x: 0.345, y: 0.43 }, yon: 'sag' },
         // Samimiyet (#373): Kildim sonrasi dugme dua eder.
         '10-gizlilik': { metin: 'Kılınca\ndua eder', hedef: { x: 0.268, y: 0.717 }, yon: 'sol' },
         '09-cihazlar': {

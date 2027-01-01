@@ -265,8 +265,13 @@ for k in $KARELER; do
   BEKLENEN=$((BEKLENEN + 1))
   HAM="$CIKTI/$AD.ham.png"
   if [ "$EKRAN" = "uyandirma" ]; then
-    sabahaGec 1
-    kareCek "$AD" "$EKRAN" "$HAM" "$BEKLE" || true
+    # Ekran 06:51'de cekilmeli (alarm cizimiyle ayni dakika); soguk acilis uzarsa bastan alinir.
+    for _ in 1 2 3; do
+      sabahaGec 1
+      kareCek "$AD" "$EKRAN" "$HAM" "$BEKLE" || true
+      if [ -z "$MAGAZA_TURU" ] || [ "$(date +%H%M)" = "0651" ]; then break; fi
+      echo "UYARI: uyandırma karesi $(date +%H:%M) anında çekildi, yineleniyor"
+    done
     macSaatiniGeriAl
     TOHUM=$(node scripts/saat-tohum-yuku.js)
     tohumuUygula

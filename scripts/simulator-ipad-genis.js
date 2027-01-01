@@ -20,6 +20,7 @@
  */
 const { execFileSync } = require('child_process');
 const fs = require('fs');
+const os = require('os');
 const path = require('path');
 const macSaati = require('./mac-saati');
 
@@ -262,6 +263,19 @@ function plistIleYatay() {
     simctl('install', UDID, APP);
 }
 
+/** Durum cubugundaki tarih kare diliyle yazilsin (is akisi Turkce bolge kurar); tercih simulator KAPALIYKEN yazilir. */
+async function bolgeyiDileAl() {
+    const dil = process.env.TOHUM_DIL || 'tr';
+    if (dil === 'tr') return;
+    const tercih = path.join(os.homedir(), 'Library/Developer/CoreSimulator/Devices', UDID, 'data/Library/Preferences/.GlobalPreferences.plist');
+    simctl('shutdown', UDID);
+    calistir('/usr/libexec/PlistBuddy', ['-c', `Set :AppleLanguages:0 ${dil}`, '-c', `Set :AppleLocale ${dil}`, tercih]);
+    simctl('boot', UDID);
+    simctl('bootstatus', UDID, '-b');
+    calistir('idb', ['kill']);
+    calistir('idb', ['connect', UDID]);
+}
+
 function boyut(f) {
     const c = calistir('sips', ['-g', 'pixelWidth', '-g', 'pixelHeight', f], { sessiz: true }) || '';
     const w = Number((c.match(/pixelWidth: (\d+)/) || [])[1] || 0);
@@ -270,6 +284,7 @@ function boyut(f) {
 }
 
 (async () => {
+    await bolgeyiDileAl();
     evEkraniniAc(false);
     await turCek('dikey');
     await rolKareleri();
@@ -287,7 +302,7 @@ function boyut(f) {
     try {
         const kap = (simctl('get_app_container', UDID, BUNDLE, 'data') || '').trim();
         calistir('node', [path.join(__dirname, 'simulator-tohumla.js'), kap, BUNDLE]);
-        simctl('status_bar', UDID, 'override', '--time', macSaati.MAGAZA_SAATI);
+        simctl('status_bar', UDID, 'override', '--time', macSaati.MAGAZA_SAATI, '--batteryState', 'charged', '--batteryLevel', '100', '--wifiBars', '3');
         evEkraniniAc(false);
         await turCek('yatay');
         if (evEkraniniAc(true)) {
