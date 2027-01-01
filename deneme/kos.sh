@@ -54,6 +54,7 @@ DB=$(find "$HOME/Library/Developer/CoreSimulator/Devices/$UDID/data" -iname 'Sho
 python3 - "$DB" <<'P'
 import sqlite3,sys,plistlib,json
 c=sqlite3.connect(sys.argv[1])
+for (n,) in c.execute("select name from sqlite_master where type='table'").fetchall(): print('SAYI',n,c.execute('select count(*) from '+n).fetchone()[0])
 for r in c.execute('select ZDATA from ZSHORTCUTACTIONS'):
   try: print('VERI',json.dumps(plistlib.loads(r[0]),default=str,ensure_ascii=False))
   except Exception as e: print('VERI?',e)
@@ -62,6 +63,6 @@ for t in ('ZTRIGGEREVENT','ZTRIGGER','ZSHORTCUTRUNEVENT'):
     for r in c.execute('select * from '+t): print(t,r)
   except Exception as e: print(e)
 P
-mkdir -p cikti/poster; PB="$HOME/Library/Developer/CoreSimulator/Devices/$UDID/data"; find "$PB" -ipath '*poster*' -type f -size +20k \( -iname '*.heic' -o -iname '*.png' -o -iname '*.jp*g' -o -iname '*.plist' -o -iname '*.layerStack*' \) -mmin -40 | tee cikti/poster/liste.txt | head -40 | nl | while read i f; do cp "$f" "cikti/poster/$i-$(basename "$f")"; done; for f in cikti/poster/*.[hH][eE][iI][cC]; do sips -s format png "$f" --out "$f.png" >/dev/null 2>&1; done
-xcrun simctl spawn $UDID log show --last 25m --style compact --predicate 'subsystem BEGINSWITH "com.apple.shortcuts" OR process == "siriactionsd" OR process == "BackgroundShortcutRunner"' 2>/dev/null | grep -iE 'trigger|wallpaper|poster|error|fail' | tail -400 > cikti/kestirme-gunluk.txt
+mkdir -p cikti/poster; PB="$HOME/Library/Developer/CoreSimulator/Devices/$UDID/data"; find "$PB" -ipath '*poster*' -type f -size +20k \( -iname '*.heic' -o -iname '*.png' -o -iname '*.jp*g' -o -iname '*.plist' -o -iname '*.layerStack*' \) -mmin -40 | tee cikti/poster/liste.txt | head -60 | nl | while read i f; do cp "$f" "cikti/poster/$i-$(basename "$f")"; done; for f in cikti/poster/*.[hH][eE][iI][cC]; do sips -s format png "$f" --out "$f.png" >/dev/null 2>&1; done
+xcrun simctl spawn $UDID log show --last 25m --style compact --predicate 'subsystem BEGINSWITH "com.apple.shortcuts" OR process == "siriactionsd" OR process == "BackgroundShortcutRunner"' 2>/dev/null | gzip > cikti/kestirme-gunluk.txt.gz
 exit 0
