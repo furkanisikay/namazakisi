@@ -1,0 +1,88 @@
+import * as React from 'react';
+import { Text } from 'react-native';
+import { act, render } from '@testing-library/react-native';
+
+const depo = new Map<string, string>();
+const bildirim = jest.fn();
+Object.assign(globalThis, {
+  localStorage: { getItem: (a: string) => depo.get(a) ?? null, setItem: (a: string, d: string) => void depo.set(a, d) },
+  Notification: Object.assign(bildirim, { permission: 'granted' }),
+});
+
+jest.mock('expo-notifications', () => ({}));
+type Modul = {
+  tetikAni: (t: object | null, simdi: Date) => number;
+  scheduleNotificationAsync: (i: object) => Promise<string>;
+  getAllScheduledNotificationsAsync: () => Promise<{ identifier: string }[]>;
+  cancelScheduledNotificationAsync: (id: string) => Promise<void>;
+};
+const yukle = (): Modul => {
+  let modul!: Modul;
+  jest.isolateModules(() => {
+    modul = require('../bildirimler');
+  });
+  return modul;
+};
+
+describe('tarayıcı bildirimleri', () => {
+  beforeEach(() => {
+    jest.useFakeTimers();
+    depo.clear();
+    bildirim.mockClear();
+  });
+  afterEach(() => jest.useRealTimers());
+
+  it('sayfa açıkken zamanında gösterir, iptal edileni göstermez', async () => {
+    const b = yukle();
+    await b.scheduleNotificationAsync({ identifier: 'a', content: { title: 'İkindi' }, trigger: { date: Date.now() + 60_000 } });
+    await b.scheduleNotificationAsync({ identifier: 'b', content: { title: 'Akşam' }, trigger: { date: Date.now() + 60_000 } });
+    await b.cancelScheduledNotificationAsync('b');
+    jest.advanceTimersByTime(59_000);
+    expect(bildirim).not.toHaveBeenCalled();
+    jest.advanceTimersByTime(1_000);
+    expect(bildirim).toHaveBeenCalledTimes(1);
+    expect(bildirim.mock.calls[0][0]).toBe('İkindi');
+    expect(await b.getAllScheduledNotificationsAsync()).toEqual([]);
+  });
+
+  it('plan sayfa yenilenince geri kurulur, 24 günden uzak bildirim hemen patlamaz', async () => {
+    await yukle().scheduleNotificationAsync({ identifier: 'uzak', content: {}, trigger: { date: Date.now() + 40 * 86_400_000 } });
+    jest.clearAllTimers();
+    expect(await yukle().getAllScheduledNotificationsAsync()).toHaveLength(1);
+    jest.advanceTimersByTime(39 * 86_400_000);
+    expect(bildirim).not.toHaveBeenCalled();
+    jest.advanceTimersByTime(86_400_000);
+    expect(bildirim).toHaveBeenCalledTimes(1);
+  });
+
+  it('günlük tetik geçmişse ertesi güne düşer', () => {
+    const simdi = new Date(2027, 0, 1, 22, 0);
+    expect(yukle().tetikAni({ hour: 21, minute: 30 }, simdi)).toBe(new Date(2027, 0, 2, 21, 30).getTime());
+  });
+});
+
+it('rehber sayfasının güvenlik kuralı tanınıyor ve siteye çevriliyor', () => {
+  const html = jest.requireActual<typeof import('fs')>('fs').readFileSync('assets/rehber/sayfa.html', 'utf8');
+  const { sayfayiUyarla } = jest.requireActual<typeof import('../gomuluSayfa')>('../gomuluSayfa');
+  const kural = /Content-Security-Policy" content="([^"]*)"/.exec(sayfayiUyarla(html, 'https://ornek.test'));
+  expect(kural?.[1]).toContain('script-src https://ornek.test');
+  expect(kural?.[1]).not.toContain('file:');
+  expect(sayfayiUyarla(html, 'x')).toContain('window.ReactNativeWebView=');
+});
+
+it('gün sayfaları: setPage seçili sayfayı değiştirir ve bildirir, sınırı aşmaz', () => {
+  const GunSayfalari = jest.requireActual<typeof import('../gunSayfalari')>('../gunSayfalari').default;
+  Object.assign(globalThis, { window: Object.assign(globalThis.window ?? {}, { addEventListener: jest.fn(), removeEventListener: jest.fn() }) });
+  const ref = React.createRef<{ setPage: (n: number) => void }>();
+  const secildi = jest.fn();
+  render(
+    <GunSayfalari ref={ref} initialPage={1} onPageSelected={secildi}>
+      <Text>dün</Text>
+      <Text>bugün</Text>
+    </GunSayfalari>
+  );
+  act(() => ref.current?.setPage(5));
+  expect(secildi).not.toHaveBeenCalled();
+  act(() => ref.current?.setPage(0));
+  expect(secildi).toHaveBeenCalledWith({ nativeEvent: { position: 0 } });
+});
