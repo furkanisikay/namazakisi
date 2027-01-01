@@ -157,11 +157,6 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     acin: 'چالو ڪريو',
   },
   ios: {
-    eylemAdi: 'ڏينهن جي آيت جي تصوير',
-    adim1: 'فجر کان پوءِ جو وقت چونڊيو (مثال طور 07:30)',
-    adim2: 'پهرين “ڏينهن جي آيت جي تصوير” وارو عمل شامل ڪريو، پوءِ وال پيپر جو فوٽو لڳائيندڙ عمل (“Wallpaper” ڳوليو)',
-    adim3: 'Show Preview: بند',
-    kisayollariAcin: 'Shortcuts کوليو',
     gorseliKaydedin: 'اڄ جي تصوير محفوظ ڪريو',
   },
 };

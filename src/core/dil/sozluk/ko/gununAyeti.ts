@@ -152,11 +152,6 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     acin: '켜기',
   },
   ios: {
-    eylemAdi: '오늘의 구절 이미지',
-    adim1: '새벽 예배 이후의 시간(예: 07:30)을 고르세요',
-    adim2: '이 두 동작을 순서대로 추가하세요',
-    adim3: '배경화면 동작의 화살표를 탭하고 이 옵션을 끈 다음 저장하세요',
-    kisayollariAcin: '단축어 열기',
     gorseliKaydedin: '오늘의 이미지 저장',
   },
 };

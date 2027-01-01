@@ -158,11 +158,6 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     acin: 'چالو کرو',
   },
   ios: {
-    eylemAdi: 'اج دی آیت دی تصویر',
-    adim1: 'فجر توں بعد دا کوئی وقت چُنو (جیویں 07:30)',
-    adim2: 'پہلاں “اج دی آیت دی تصویر” والا ایکشن، فیر وال پیپر دی تصویر لاون والا ایکشن شامل کرو (“Wallpaper” لبھو)',
-    adim3: 'Show Preview: بند',
-    kisayollariAcin: 'Shortcuts کھولو',
     gorseliKaydedin: 'اج دی تصویر محفوظ کرو',
   },
 };

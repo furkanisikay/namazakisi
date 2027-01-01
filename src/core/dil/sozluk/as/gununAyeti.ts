@@ -154,11 +154,6 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     acin: 'অন কৰক',
   },
   ios: {
-    eylemAdi: 'আজিৰ আয়াতৰ ছবি',
-    adim1: 'ফজৰৰ পিছৰ এটা সময় বাছনি কৰক (যেনে 07:30)',
-    adim2: 'এই দুটা কাৰ্য ক্ৰমানুসৰি যোগ কৰক',
-    adim3: 'ৱালপেপাৰৰ কাৰ্যত থকা কাঁড়চিহ্নটোত টেপ কৰক, এই বিকল্পটো বন্ধ কৰক আৰু ছেভ কৰক',
-    kisayollariAcin: 'Shortcuts খোলক',
     gorseliKaydedin: 'আজিৰ ছবিখন ছেভ কৰক',
   },
 };

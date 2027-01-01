@@ -153,11 +153,6 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     acin: 'הפעלה',
   },
   ios: {
-    eylemAdi: 'תמונת פסוק היום',
-    adim1: 'בחרו שעה אחרי פג\'ר (למשל 07:30)',
-    adim2: 'הוסיפו את שתי הפעולות האלה לפי הסדר',
-    adim3: 'הקישו על החץ בפעולת תמונת הרקע, כבו את האפשרות הזו ושמרו',
-    kisayollariAcin: 'פתיחת קיצורים',
     gorseliKaydedin: 'שמירת התמונה של היום',
   },
 };

@@ -154,11 +154,6 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     acin: 'Açın',
   },
   ios: {
-    eylemAdi: 'Günün ayəsi şəkli',
-    adim1: 'Sübhdən sonrakı bir saatı seçin (məsələn, 07:30)',
-    adim2: 'Bu iki əməliyyatı ardıcıl əlavə edin',
-    adim3: 'Divar kağızı əməliyyatındakı oxa toxunun, bu seçimi söndürün və yadda saxlayın',
-    kisayollariAcin: 'Shortcuts tətbiqini açın',
     gorseliKaydedin: 'Bu günün şəklini yadda saxlayın',
   },
 };

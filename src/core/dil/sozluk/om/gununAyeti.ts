@@ -154,11 +154,6 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     acin: 'Banaa',
   },
   ios: {
-    eylemAdi: 'Suuraa aayata guyyaa',
-    adim1: 'Yeroo Subhii booda jiru filadhaa (fakkeenyaaf 07:30)',
-    adim2: 'Gochoota lamaan kana tartiibaan dabalaa',
-    adim3: 'Gocha suuraa duubaa keessatti xiyya tuqaa, filannoo kana cufaatii olkaa\'aa',
-    kisayollariAcin: 'Shortcuts banaa',
     gorseliKaydedin: "Suuraa har'aa olkaa'aa",
   },
 };

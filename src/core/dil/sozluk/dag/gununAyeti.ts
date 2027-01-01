@@ -154,11 +154,6 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     acin: 'Yoomi ya',
   },
   ios: {
-    eylemAdi: 'Dabsili aaya foto',
-    adim1: 'Piri saha Subaahi nyaaŋa (kamani 07:30)',
-    adim2: 'Pahimi ya “Dabsili aaya foto” tuma tooni, ka naan pahi tuma shɛli din zaliri yaɣili foto (vihimi ya “Wallpaper”)',
-    adim3: 'Show Preview: Kpariya',
-    kisayollariAcin: 'Yoomi ya Shortcuts',
     gorseliKaydedin: 'Zalimi ya zuŋɔ foto',
   },
 };

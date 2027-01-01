@@ -154,11 +154,6 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     acin: 'Įjungti',
   },
   ios: {
-    eylemAdi: 'Dienos ajato paveikslėlis',
-    adim1: 'Pasirinkite laiką po Fajr (pavyzdžiui, 07:30)',
-    adim2: 'Pridėkite šiuos du veiksmus iš eilės',
-    adim3: 'Ekrano fono veiksme palieskite rodyklę, išjunkite šią parinktį ir išsaugokite',
-    kisayollariAcin: 'Atidaryti „Komandos“',
     gorseliKaydedin: 'Išsaugoti šiandienos vaizdą',
   },
 };

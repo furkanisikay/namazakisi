@@ -154,11 +154,6 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     acin: 'Aktivizojeni',
   },
   ios: {
-    eylemAdi: 'Figura e ajetit të ditës',
-    adim1: 'Zgjidhni një orë pas sabahut (për shembull 07:30)',
-    adim2: 'Shtoni këto dy veprime me radhë',
-    adim3: 'Prekni shigjetën te veprimi i sfondit, fikeni këtë opsion dhe ruajeni',
-    kisayollariAcin: 'Hapni Shortcuts',
     gorseliKaydedin: 'Ruani figurën e sotme',
   },
 };

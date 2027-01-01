@@ -153,11 +153,6 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     acin: 'オンにする',
   },
   ios: {
-    eylemAdi: '今日のアーヤの画像',
-    adim1: 'ファジュルより後の時刻（例：07:30）を選びます',
-    adim2: 'この2つのアクションを順番に追加します',
-    adim3: '壁紙のアクションの矢印をタップし、この項目をオフにして保存します',
-    kisayollariAcin: 'ショートカットを開く',
     gorseliKaydedin: '今日の画像を保存',
   },
 };

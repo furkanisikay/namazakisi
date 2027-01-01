@@ -154,11 +154,6 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     acin: 'Vekin',
   },
   ios: {
-    eylemAdi: 'Wêneyê ayeta rojê',
-    adim1: 'Demekê piştî Sibê hilbijêrin (wekî mînak 07:30)',
-    adim2: 'Van her du çalakiyan bi rêzê zêde bikin',
-    adim3: 'Di çalakiya wêneya dîwêr de li tîrê bitikînin, vê vebijêrkê bigirin û tomar bikin',
-    kisayollariAcin: 'Shortcuts vekin',
     gorseliKaydedin: 'Wêneyê îro tomar bikin',
   },
 };

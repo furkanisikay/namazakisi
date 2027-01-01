@@ -11,8 +11,6 @@ import { ayetPaylasimMetni } from '../../components/gununAyeti/ekran/PaylasPanel
 import * as gununAyeti from '../../../core/icerik/gununAyeti';
 import { VARSAYILAN_DUVAR_AYARI } from '../../../core/icerik/gununAyetiYuku';
 import { kisaBildirimGoster } from '../../components/common/KisaBildirim';
-import { kestirmeAdlari } from '../../../core/siri/kestirmeAdlari';
-import { cihazYerelAyari } from '../../../domain/services/DilServisi';
 import { ingilizceyeGec, turkceKalanlar } from '../../../__tests__/yardimci/ingilizceDenetimi';
 import { aktifDiliKur, aktifDilSifirla, sozluk } from '../../../core/dil/aktifDil';
 import { DILLER } from '../../../core/dil/diller';
@@ -55,6 +53,8 @@ jest.mock('../../hooks/useHareketAzalt', () => ({ useHareketAzalt: () => true })
 jest.mock('../../store/hooks', () => ({
     useAppSelector: (sec: (s: unknown) => unknown) => sec({ konum: { koordinatlar: mockKoordinat } }),
 }));
+const mockKestirmePaylas = jest.fn(() => Promise.resolve(true));
+jest.mock('../../components/gununAyeti/ekran/hazirKestirme', () => ({ KESTIRME_ADI: 'Ayet', hazirKestirmeyiPaylas: () => mockKestirmePaylas() }));
 jest.mock('../../components/common/KisaBildirim', () => ({ kisaBildirimGoster: jest.fn() }));
 jest.mock('../../components/gununAyeti/duvar/duvarFotografi', () => ({ fotografSecVeKopyala: jest.fn(), fotografiSil: jest.fn(() => Promise.resolve()) }));
 jest.mock('../../components/ortak/AnahtarSatiri', () => {
@@ -441,17 +441,25 @@ describe('GununAyetiSayfasi', () => {
             expect(mockSetOptions).toHaveBeenLastCalledWith({ statusBarStyle: 'dark' });
         });
 
-        it('kurulum yeni otomasyon listesini açar, önizlemeyi kapattırır ve görünümü gösterir; Android köprüsüne dokunmaz', async () => {
+        it.each([
+            ['26.5', 'shortcuts://create-automation'],
+            ['27.2', 'shortcuts://automations'],
+        ])('iOS %s: hazır kestirme paylaşılır, otomasyon ve ilk çalıştırma kendi yerinde açılır; Android köprüsüne dokunmaz', async (surum, otomasyon) => {
+            jest.spyOn(Platform, 'Version', 'get').mockReturnValue(surum as never);
             const baglanti = jest.spyOn(Linking, 'openURL').mockResolvedValue(undefined);
             const e = await ac();
             expect(e.queryByTestId('gunun-ayeti-duvar-anahtar')).toBeNull();
             fireEvent.press(e.getByTestId('gunun-ayeti-kur'));
             expect(e.getByText(/Bazı âlimler/)).toBeTruthy();
-            fireEvent.press(e.getByTestId('gunun-ayeti-kisayollar'));
-            expect(baglanti).toHaveBeenCalledWith('shortcuts://create-automation');
-            // Önizleme açık kalırsa otomasyon onay bekler; rehber kapatmayı söylemek zorundadır.
-            const kapali = e.getByTestId('gunun-ayeti-onizleme-kapali').props;
-            expect([kapali.accessibilityLabel, kapali.accessibilityState.checked]).toEqual([kestirmeAdlari(cihazYerelAyari()).onizleme, false]);
+            await act(async () => void fireEvent.press(e.getByTestId('gunun-ayeti-adim-ekle')));
+            expect(mockKestirmePaylas).toHaveBeenCalledTimes(1);
+            fireEvent.press(e.getByTestId('gunun-ayeti-adim-otomasyon'));
+            expect(baglanti).toHaveBeenLastCalledWith(otomasyon);
+            // iOS 27'de saat hazırdır, yalnız anahtar açılır; öncesinde saat kişiye seçtirilir.
+            expect(e.queryByTestId('gunun-ayeti-otomasyon-acik') !== null).toBe(surum === '27.2');
+            expect(e.queryByTestId('gunun-ayeti-yol-otomasyon') !== null).toBe(surum === '26.5');
+            fireEvent.press(e.getByTestId('gunun-ayeti-adim-dene'));
+            expect(baglanti).toHaveBeenLastCalledWith('shortcuts://run-shortcut?name=Ayet');
             fireEvent.press(e.getByTestId('gunun-ayeti-nasil-duracak'));
             expect(e.getByTestId('gunun-ayeti-onizleme')).toBeTruthy();
             // Kişi istediği için açıldı: kendiliğinden kapanmaz, kapatma düğmesi görünür.
@@ -459,19 +467,15 @@ describe('GununAyetiSayfasi', () => {
             expect(mockServis.duvarKagidiDurumu).not.toHaveBeenCalled();
         });
 
-        it('yalnız kilit ekranını seçene Ana Ekran işaretini kaldırtır; Kestirmeler açılmazsa söyler', async () => {
+        it('kestirme paylaşılamaz ya da Kestirmeler açılmazsa söyler', async () => {
             jest.spyOn(Linking, 'openURL').mockRejectedValue(new Error('yok'));
-            ayarla({ yer: 'kilit' });
+            mockKestirmePaylas.mockRejectedValueOnce(new Error('dosya yok'));
             const e = await ac();
             fireEvent.press(e.getByTestId('gunun-ayeti-kur'));
-            expect(e.getByTestId('gunun-ayeti-ekran-secimi')).toBeTruthy();
-            fireEvent.press(e.getByTestId('gunun-ayeti-kisayollar'));
+            fireEvent.press(e.getByTestId('gunun-ayeti-adim-ekle'));
+            await waitFor(() => expect(kisaBildirimGoster).toHaveBeenCalledWith(expect.stringContaining('Paylaşım bu cihazda')));
+            fireEvent.press(e.getByTestId('gunun-ayeti-adim-otomasyon'));
             await waitFor(() => expect(kisaBildirimGoster).toHaveBeenCalledWith(expect.stringContaining('Kestirmeler açılamadı'), true));
-            e.unmount();
-            ayarla({ yer: 'ikisi' });
-            const d = await ac();
-            fireEvent.press(d.getByTestId('gunun-ayeti-kur'));
-            expect(d.queryByTestId('gunun-ayeti-ekran-secimi')).toBeNull();
         });
 
         it('vakte uyan gökte ek otomasyon satırı görünür, düz zeminde görünmez', async () => {

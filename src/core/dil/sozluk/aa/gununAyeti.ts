@@ -153,11 +153,6 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     acin: 'Faka',
   },
   ios: {
-    eylemAdi: 'Ayroh aayat suura',
-    adim1: 'Subci lakal saaqat doorita (tamsiil 07:30)',
-    adim2: 'Naharat "Ayroh aayat suura" taama ossaay, lakat fooca suura hayisa taama ossa ("Wallpaper" gurrusa)',
-    adim3: 'Show Preview: Alifime',
-    kisayollariAcin: 'Shortcuts faka',
     gorseliKaydedin: 'Asaakuh suura dacrisa',
   },
 };

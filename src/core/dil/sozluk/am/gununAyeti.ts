@@ -152,11 +152,6 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     acin: 'አብራ',
   },
   ios: {
-    eylemAdi: 'የዕለቱ አንቀጽ ምስል',
-    adim1: 'ከፈጅር በኋላ ያለ ሰዓት ይምረጡ (ለምሳሌ 07:30)',
-    adim2: 'መጀመሪያ “የዕለቱ አንቀጽ ምስል” የሚለውን ተግባር፣ ከዚያ የግድግዳ ፎቶውን የሚያዘጋጀውን ተግባር ያክሉ (“Wallpaper” ብለው ይፈልጉ)',
-    adim3: 'Show Preview፦ ጠፍቷል',
-    kisayollariAcin: 'አቋራጮችን ክፈት',
     gorseliKaydedin: 'የዛሬውን ምስል አስቀምጥ',
   },
 };

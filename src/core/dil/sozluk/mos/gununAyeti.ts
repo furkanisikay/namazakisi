@@ -153,11 +153,6 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     acin: 'Pak-y',
   },
   ios: {
-    eylemAdi: 'Raarã aaya foto',
-    adim1: 'Tũus-y wakat Fagir poorẽ (wala 07:30)',
-    adim2: 'Paas-y "Raarã aaya foto" tʋʋmdã pĩnda, rẽ poorẽ tʋʋmd ning sẽn ningd ekraan-foto wã (bao-y "Wallpaper")',
-    adim3: 'Show Preview: Pagame',
-    kisayollariAcin: 'Pak-y Shortcuts',
     gorseliKaydedin: 'Bĩng-y rũndã foto wã',
   },
 };

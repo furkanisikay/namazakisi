@@ -153,11 +153,6 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     acin: 'Uključite',
   },
   ios: {
-    eylemAdi: 'Slika ajeta dana',
-    adim1: 'Odaberite vrijeme nakon zore (na primjer 07:30)',
-    adim2: 'Dodajte ove dvije radnje redom',
-    adim3: 'Dodirnite strelicu u radnji za pozadinu, isključite ovu opciju i spremite',
-    kisayollariAcin: 'Otvorite Prečice',
     gorseliKaydedin: 'Sačuvajte današnju sliku',
   },
 };

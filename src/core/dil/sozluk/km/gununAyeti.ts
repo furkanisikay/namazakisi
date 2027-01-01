@@ -154,11 +154,6 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     acin: 'បើក',
   },
   ios: {
-    eylemAdi: 'រូបភាពអាយ៉ាត់ប្រចាំថ្ងៃ',
-    adim1: 'ជ្រើសម៉ោងក្រោយស៊ូពុស (ឧទាហរណ៍ 07:30)',
-    adim2: 'បន្ថែមសកម្មភាព «រូបភាពអាយ៉ាត់ប្រចាំថ្ងៃ» មុន បន្ទាប់មកសកម្មភាពដែលដាក់រូបថតផ្ទាំងរូបភាព (ស្វែងរក «Wallpaper»)',
-    adim3: 'Show Preview៖ បិទ',
-    kisayollariAcin: 'បើក Shortcuts',
     gorseliKaydedin: 'រក្សាទុករូបភាពថ្ងៃនេះ',
   },
 };

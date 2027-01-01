@@ -154,11 +154,6 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     acin: 'Ёқиш',
   },
   ios: {
-    eylemAdi: 'Kun oyati rasmi',
-    adim1: 'Бомдоддан кейинги вақтни танланг (масалан, 07:30)',
-    adim2: 'Бу икки амални тартиб билан қўшинг',
-    adim3: 'Фон расми амалидаги ўқчани босинг, бу параметрни ўчириб, сақланг',
-    kisayollariAcin: 'Shortcuts иловасини очиш',
     gorseliKaydedin: 'Бугунги расмни сақлаш',
   },
 };

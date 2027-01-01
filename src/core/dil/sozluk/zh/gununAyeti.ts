@@ -151,11 +151,6 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     acin: '开启',
   },
   ios: {
-    eylemAdi: '每日经文图片',
-    adim1: '选择晨礼之后的时间（例如 07:30）',
-    adim2: '按顺序添加这两个操作',
-    adim3: '轻点墙纸操作中的箭头，关闭此选项，然后存储',
-    kisayollariAcin: '打开快捷指令',
     gorseliKaydedin: '保存今天的图片',
   },
 };

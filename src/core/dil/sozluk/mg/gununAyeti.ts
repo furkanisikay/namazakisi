@@ -153,11 +153,6 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     acin: 'Alefaso',
   },
   ios: {
-    eylemAdi: 'Sarin\'ny andininy anio',
-    adim1: 'Fidio ny ora aorian\'ny Fajr (ohatra 07:30)',
-    adim2: 'Ampio araka ny filaharany ireto asa roa ireto',
-    adim3: 'Tsindrio ny zana-tsipìka eo amin\'ny asan\'ny sary ambadika, vonoy ity safidy ity ary tehirizo',
-    kisayollariAcin: 'Sokafy ny Shortcuts',
     gorseliKaydedin: "Tehirizo ny sarin'androany",
   },
 };

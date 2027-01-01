@@ -155,11 +155,6 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     acin: 'Einschalten',
   },
   ios: {
-    eylemAdi: 'Bild zum Vers des Tages',
-    adim1: 'Wählen Sie eine Uhrzeit nach Fajr (zum Beispiel 07:30)',
-    adim2: 'Fügen Sie diese beiden Aktionen der Reihe nach hinzu',
-    adim3: 'Tippen Sie in der Hintergrundbild-Aktion auf den Pfeil, schalten Sie diese Option aus und sichern Sie',
-    kisayollariAcin: 'Kurzbefehle öffnen',
     gorseliKaydedin: 'Heutiges Bild speichern',
   },
 };

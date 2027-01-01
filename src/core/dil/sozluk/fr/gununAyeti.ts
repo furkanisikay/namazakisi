@@ -154,11 +154,6 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     acin: 'Activer',
   },
   ios: {
-    eylemAdi: 'Image du verset du jour',
-    adim1: 'Choisissez une heure après l’Imsak (par exemple 07:30)',
-    adim2: 'Ajoutez ces deux actions dans l’ordre',
-    adim3: 'Touchez la flèche dans l’action du fond d’écran, désactivez cette option, puis enregistrez',
-    kisayollariAcin: 'Ouvrir Raccourcis',
     gorseliKaydedin: 'Enregistrer l’image du jour',
   },
 };

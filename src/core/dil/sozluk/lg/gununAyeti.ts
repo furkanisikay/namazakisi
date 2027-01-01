@@ -153,11 +153,6 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     acin: 'Kiteekeko',
   },
   ios: {
-    eylemAdi: 'Ekifaananyi ky’aaya y’olwaleero',
-    adim1: 'Londa essaawa oluvannyuma lwa Subuhi (okugeza 07:30)',
-    adim2: 'Sooka ogatteko ekikolwa “Ekifaananyi ky’aaya y’olwaleero”, oluvannyuma ekikolwa ekiteekawo ekifaananyi ky’emabega (noonya “Wallpaper”)',
-    adim3: 'Show Preview: Kiggyiddwako',
-    kisayollariAcin: 'Ggulawo Shortcuts',
     gorseliKaydedin: 'Tereka ekifaananyi kya leero',
   },
 };

@@ -153,11 +153,6 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     acin: 'Aktifkan',
   },
   ios: {
-    eylemAdi: 'Gambar ayat hari ini',
-    adim1: 'Pilih jam setelah Subuh (misalnya 07.30)',
-    adim2: 'Tambahkan kedua tindakan ini secara berurutan',
-    adim3: 'Ketuk panah pada tindakan wallpaper, matikan opsi ini, lalu simpan',
-    kisayollariAcin: 'Buka Pintasan',
     gorseliKaydedin: 'Simpan gambar hari ini',
   },
 };

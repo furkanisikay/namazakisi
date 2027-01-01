@@ -154,11 +154,6 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     acin: 'I-on',
   },
   ios: {
-    eylemAdi: 'Hulagway sa bersikulo sa adlaw',
-    adim1: 'Pagpili og oras human sa Fajr (pananglitan 07:30)',
-    adim2: 'Idugang kining duha ka aksyon sa han-ay',
-    adim3: 'I-tap ang arrow sa aksyon sa wallpaper, i-off kini nga kapilian ug i-save',
-    kisayollariAcin: 'Ablihi ang Shortcuts',
     gorseliKaydedin: 'I-save ang hulagway karon',
   },
 };

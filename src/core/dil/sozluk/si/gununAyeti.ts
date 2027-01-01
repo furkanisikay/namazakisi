@@ -153,11 +153,6 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     acin: 'ක්‍රියාත්මක කරන්න',
   },
   ios: {
-    eylemAdi: 'දවසේ ආයත රූපය',
-    adim1: 'ෆජ්ර්ට පසු වේලාවක් තෝරන්න (උදා: 07:30)',
-    adim2: 'පළමුව "දවසේ ආයත රූපය" ක්‍රියාව එක් කරන්න, ඉන්පසු බිතුපත් ඡායාරූපය සකසන ක්‍රියාව එක් කරන්න ("Wallpaper" සොයන්න)',
-    adim3: 'Show Preview: අක්‍රියයි',
-    kisayollariAcin: 'Shortcuts විවෘත කරන්න',
     gorseliKaydedin: 'අද රූපය සුරකින්න',
   },
 };

@@ -152,11 +152,6 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     acin: 'Tan',
   },
   ios: {
-    eylemAdi: 'Àwòrán āyah ti òní',
-    adim1: 'Ẹ yan àkókò kan lẹ́yìn Subh (fún àpẹẹrẹ 07:30)',
-    adim2: 'Ẹ kọ́kọ́ fi ìṣe "Àwòrán āyah ti òní" kún un, lẹ́yìn náà ìṣe tí ó ń fi fọ́tò sí àwòrán ìbòjú (ẹ wá "Wallpaper")',
-    adim3: 'Show Preview: Ó wà ní pípa',
-    kisayollariAcin: 'Ṣí Shortcuts',
     gorseliKaydedin: 'Fi àwòrán òní pamọ́',
   },
 };

@@ -153,11 +153,6 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     acin: 'ߊ߬ ߘߊߦߟߍ߬',
   },
   ios: {
-    eylemAdi: 'ߓߌ߬ ߊߦߊ ߖߊ߭',
-    adim1: 'ߊߟߎ߫ ߦߋ߫ ߥߊ߯ߕߌ߫ ߘߐ߫ ߛߎߥߊ߲ߘߌ߫ ߖߍߡߎߙߍ߲ ߞߐߝߍ߬ (ߡߌߛߊߟߌ ߟߊ߫ 07:30)',
-    adim2: 'ߊߟߎ߫ ߦߋ߫ "ߓߌ߬ ߊߦߊ ߖߊ߭" ߓߊ߯ߙߊ ߟߊ߫ ߝߟߐ߸ ߏ߬ ߞߐߝߍ߬ ߓߊ߯ߙߊ ߡߌ߲߬ ߓߍ߫ ߞߐߜߐߖߊ ߖߊ߭ ߟߊ߫ (ߊߟߎ߫ ߦߋ߫ "Wallpaper" ߢߌߣߌ)',
-    adim3: 'Show Preview: ߊ߬ ߘߊߕߎߜߎ߲ߠߍ߲',
-    kisayollariAcin: 'Shortcuts ߘߊߦߟߍ߬',
     gorseliKaydedin: 'ߓߌ߬ ߖߊ߭ ߡߙߊ߬',
   },
 };

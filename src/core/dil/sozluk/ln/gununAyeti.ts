@@ -153,11 +153,6 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     acin: 'Bofungola',
   },
   ios: {
-    eylemAdi: 'Elilingi ya molɔngɔ ya mokɔlɔ',
-    adim1: 'Bopona ngonga nsima ya Fajr (ndakisa 07:30)',
-    adim2: 'Bobakisa misala oyo mibale na molɔngɔ',
-    adim3: 'Bofina likonga na mosala ya wallpaper, bokanga option oyo mpe bobomba',
-    kisayollariAcin: 'Bofungola Shortcuts',
     gorseliKaydedin: 'Bobomba elilingi ya lɛlɔ',
   },
 };

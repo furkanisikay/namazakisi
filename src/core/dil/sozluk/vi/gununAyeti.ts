@@ -154,11 +154,6 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     acin: 'Bật',
   },
   ios: {
-    eylemAdi: 'Ảnh câu Kinh hôm nay',
-    adim1: 'Chọn một giờ sau Fajr (ví dụ 07:30)',
-    adim2: 'Thêm hai tác vụ này theo thứ tự',
-    adim3: 'Chạm vào mũi tên trong tác vụ hình nền, tắt tùy chọn này rồi lưu',
-    kisayollariAcin: 'Mở Phím tắt',
     gorseliKaydedin: 'Lưu ảnh hôm nay',
   },
 };

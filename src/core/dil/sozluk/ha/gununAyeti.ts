@@ -153,11 +153,6 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     acin: 'Kunna',
   },
   ios: {
-    eylemAdi: 'Hoton ayar yau',
-    adim1: 'Ku zaɓi lokaci bayan Asuba (misali 07:30)',
-    adim2: 'Ku ƙara waɗannan ayyuka biyu a jere',
-    adim3: 'Ku taɓa kibiyar da ke aikin fuskar bango, ku kashe wannan zaɓi sannan ku adana',
-    kisayollariAcin: 'Buɗe Shortcuts',
     gorseliKaydedin: 'Ajiye hoton yau',
   },
 };

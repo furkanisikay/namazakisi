@@ -158,11 +158,6 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     acin: 'Açyň',
   },
   ios: {
-    eylemAdi: 'Günüň aýatynyň suraty',
-    adim1: 'Ertir namazyndan soňky bir wagty saýlaň (meselem, 07:30)',
-    adim2: 'Bu iki hereketi tertip bilen goşuň',
-    adim3: 'Diwar kagyzy hereketindäki oka basyň, bu opsiýany öçüriň we ýatda saklaň',
-    kisayollariAcin: 'Gysga ýollary açyň',
     gorseliKaydedin: 'Şu günki suraty ýatda saklaň',
   },
 };

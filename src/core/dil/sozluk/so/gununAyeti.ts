@@ -153,11 +153,6 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     acin: 'Shid',
   },
   ios: {
-    eylemAdi: 'Sawirka aayadda maanta',
-    adim1: 'Dooro waqti ka dambeeya Subax (tusaale 07:30)',
-    adim2: 'Marka hore ku dar ficilka "Sawirka aayadda maanta", kadib ficilka dejinaya sawirka asalka (raadi "Wallpaper")',
-    adim3: 'Show Preview: Dansan',
-    kisayollariAcin: 'Fur "Shortcuts"',
     gorseliKaydedin: 'Kaydi sawirka maanta',
   },
 };

@@ -154,11 +154,6 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     acin: 'ચાલુ કરો',
   },
   ios: {
-    eylemAdi: 'આજની આયતની છબી',
-    adim1: 'ફજર પછીનો સમય પસંદ કરો (ઉદાહરણ તરીકે 07:30)',
-    adim2: 'આ બંને ઍક્શન ક્રમમાં ઉમેરો',
-    adim3: 'વૉલપેપર ઍક્શનમાં તીર પર ટૅપ કરો, આ વિકલ્પ બંધ કરો અને સાચવો',
-    kisayollariAcin: 'Shortcuts ખોલો',
     gorseliKaydedin: 'આજની છબી સાચવો',
   },
 };

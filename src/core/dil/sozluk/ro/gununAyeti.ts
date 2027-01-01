@@ -154,11 +154,6 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     acin: 'Activați',
   },
   ios: {
-    eylemAdi: 'Imaginea versetului zilei',
-    adim1: 'Alegeți o oră după Fajr (de exemplu 07:30)',
-    adim2: 'Adăugați aceste două acțiuni în ordine',
-    adim3: 'Atingeți săgeata din acțiunea pentru fundal, dezactivați această opțiune și salvați',
-    kisayollariAcin: 'Deschideți Scurtături',
     gorseliKaydedin: 'Salvați imaginea de azi',
   },
 };

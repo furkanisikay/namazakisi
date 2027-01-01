@@ -153,11 +153,6 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     acin: 'Bue',
   },
   ios: {
-    eylemAdi: 'Ɛnnɛ Aaya mfoni',
-    adim1: 'Paw berɛ bi wɔ Fajr akyi (sɛ nhwɛsoɔ 07:30)',
-    adim2: 'Di kan fa "Ɛnnɛ Aaya mfoni" dwumadie no ka ho, na afei dwumadie a ɛde skrin mfoni to hɔ no (hwehwɛ "Wallpaper")',
-    adim3: 'Show Preview: Ato mu',
-    kisayollariAcin: 'Bue Shortcuts',
     gorseliKaydedin: 'Sie ɛnnɛ mfoni no',
   },
 };

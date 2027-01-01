@@ -154,11 +154,6 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     acin: 'I-on',
   },
   ios: {
-    eylemAdi: 'Larawan ng talata ng araw',
-    adim1: 'Pumili ng oras pagkatapos ng Fajr (halimbawa 07:30)',
-    adim2: 'Idagdag ang dalawang action na ito nang sunod-sunod',
-    adim3: 'I-tap ang arrow sa action ng wallpaper, i-off ang opsyong ito, at i-save',
-    kisayollariAcin: 'Buksan ang Shortcuts',
     gorseliKaydedin: 'I-save ang larawan ngayon',
   },
 };

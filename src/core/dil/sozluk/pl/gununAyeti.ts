@@ -156,11 +156,6 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     acin: 'Włącz',
   },
   ios: {
-    eylemAdi: 'Obraz wersetu dnia',
-    adim1: 'Wybierz godzinę po Fadżr (np. 07:30)',
-    adim2: 'Dodaj te dwie czynności po kolei',
-    adim3: 'Stuknij strzałkę w czynności tapety, wyłącz tę opcję i zapisz',
-    kisayollariAcin: 'Otwórz Skróty',
     gorseliKaydedin: 'Zapisz dzisiejszy obraz',
   },
 };

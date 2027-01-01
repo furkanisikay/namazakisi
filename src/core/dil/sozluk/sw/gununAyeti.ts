@@ -153,11 +153,6 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     acin: 'Washa',
   },
   ios: {
-    eylemAdi: 'Picha ya aya ya siku',
-    adim1: 'Chagua saa baada ya Alfajiri (kwa mfano 07:30)',
-    adim2: 'Ongeza vitendo hivi viwili kwa mpangilio',
-    adim3: 'Gusa mshale katika kitendo cha mandhari, zima chaguo hili kisha uhifadhi',
-    kisayollariAcin: 'Fungua Shortcuts',
     gorseliKaydedin: 'Hifadhi picha ya leo',
   },
 };

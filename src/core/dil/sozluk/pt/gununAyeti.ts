@@ -153,11 +153,6 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     acin: 'Ativar',
   },
   ios: {
-    eylemAdi: 'Imagem do versículo do dia',
-    adim1: 'Escolha uma hora depois do Fajr (por exemplo, 07:30)',
-    adim2: 'Adicione estas duas ações por ordem',
-    adim3: 'Toque na seta na ação do papel de parede, desative esta opção e guarde',
-    kisayollariAcin: 'Abrir Atalhos',
     gorseliKaydedin: 'Guardar a imagem de hoje',
   },
 };

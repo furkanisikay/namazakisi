@@ -153,11 +153,6 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     acin: 'Gufungura',
   },
   ios: {
-    eylemAdi: 'Ishusho y’umurongo w’umunsi',
-    adim1: 'Muhitemo isaha iri nyuma ya Fajri (urugero 07:30)',
-    adim2: 'Mubanze mwongeremo igikorwa «Ishusho y’umurongo w’umunsi», hanyuma igikorwa gishyiraho ifoto y’inyuma (mushakishe «Wallpaper»)',
-    adim3: 'Show Preview: Bifunze',
-    kisayollariAcin: 'Gufungura Shortcuts',
     gorseliKaydedin: 'Kubika ishusho y’uyu munsi',
   },
 };

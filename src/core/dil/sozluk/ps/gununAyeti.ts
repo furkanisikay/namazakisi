@@ -158,11 +158,6 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     acin: 'فعال یې کړئ',
   },
   ios: {
-    eylemAdi: 'د ورځې د آیت انځور',
-    adim1: 'له سهار وروسته یو وخت وټاکئ (د بېلګې په توګه 07:30)',
-    adim2: 'دا دوه کړنې په ترتیب سره اضافه کړئ',
-    adim3: 'د شالید په کړنه کې پر غشي ټپ کړئ، دا اختیار بند کړئ او خوندي یې کړئ',
-    kisayollariAcin: 'Shortcuts پرانیزئ',
     gorseliKaydedin: 'د نن انځور خوندي کړئ',
   },
 };

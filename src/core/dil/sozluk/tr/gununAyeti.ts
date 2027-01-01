@@ -174,12 +174,6 @@ export const gununAyeti = {
   },
   /** iPhone: uygulama duvar kâğıdını kendisi değiştiremez, Kestirmeler otomasyonu değiştirir. */
   ios: {
-    /** Uygulamanın Kestirmeler'deki işlem adı (lproj ile aynı; nöbetçi `kestirmeAdlari.test.ts`). */
-    eylemAdi: 'Günün ayeti görseli',
-    adim1: 'İmsaktan sonraki bir saati seçin (örneğin 07:30)',
-    adim2: 'Bu iki işlemi sırayla ekleyin',
-    adim3: 'Duvar kâğıdı işlemindeki oka dokunun, bu seçeneği kapatıp onaylayın',
-    kisayollariAcin: "Kestirmeler'i açın",
     gorseliKaydedin: 'Bugünün görselini kaydedin',
   },
 } as const;

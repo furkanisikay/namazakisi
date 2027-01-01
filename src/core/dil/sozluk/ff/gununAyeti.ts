@@ -154,11 +154,6 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     acin: 'Huɓɓinee',
   },
   ios: {
-    eylemAdi: 'Natal aaya ñalawma',
-    adim1: 'Suɓee saa’i caggal subaka (misal 07:30)',
-    adim2: 'Ɓeydee gollal "Natal aaya ñalawma" adii, refti gollal teeltowal foto natal yaynirde (yiylee "Wallpaper")',
-    adim3: 'Show Preview: Ñifaa',
-    kisayollariAcin: 'Udditee Shortcuts',
     gorseliKaydedin: 'Mooftee natal hannde',
   },
 };
