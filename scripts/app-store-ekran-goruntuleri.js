@@ -78,20 +78,41 @@ function parcaGonder(islem, tampon) {
         process.exit(1);
     }
 
-    // Yalniz bir cihaz uretildiyse oburlerinin klasoru olmaz ya da yarimdir (eksik.txt): magazadakiler yerinde kalir.
-    if (!yalnizDurum && (!fs.existsSync(klasor) || fs.existsSync(path.join(klasor, 'eksik.txt')))) {
-        console.log('::warning::' + klasor + ' yok ya da eksik, ' + TIP + ' seti degismedi.');
-        return;
-    }
-
     // Magazaya dokunmadan ONCE okunur: --degistir eskileri siler, yuklenecek kare yoksa set bos kalirdi.
-    const dosyalar = yalnizDurum
+    let dosyalar = yalnizDurum
         ? []
         : fs
               .readdirSync(klasor)
               .filter((f) => /\.png$/i.test(f))
               .sort();
     if (!yalnizDurum && !dosyalar.length) throw new Error(klasor + ' icinde .png bulunamadi.');
+
+    // GECICI: iPhone setleri yayindaki surumun ozgun gorsellerinden geri yuklenir.
+    if (!TIP.startsWith('APP_IPHONE')) return;
+    fs.rmSync(klasor, { recursive: true, force: true });
+    fs.mkdirSync(klasor, { recursive: true });
+    const yv = await api('GET', '/v1/apps/' + APP + '/appStoreVersions?limit=10');
+    const yayin = yv.j.data.find((x) => x.attributes.appStoreState === 'READY_FOR_SALE');
+    const yl = await api('GET', '/v1/appStoreVersions/' + yayin.id + '/appStoreVersionLocalizations?limit=50');
+    const yloc = yl.j.data.find((x) => x.attributes.locale === DIL);
+    if (!yloc) throw new Error('yayinda ' + DIL + ' yok');
+    const ys = await api('GET', '/v1/appStoreVersionLocalizations/' + yloc.id + '/appScreenshotSets');
+    const yset = ys.j.data.find((x) => x.attributes.screenshotDisplayType === TIP);
+    if (!yset) throw new Error('yayinda ' + DIL + ' ' + TIP + ' seti yok');
+    const yg = await api('GET', '/v1/appScreenshotSets/' + yset.id + '/appScreenshots');
+    console.log('YAYINDAN ' + yayin.attributes.versionString + ' ' + DIL + ' ' + TIP + ': ' + yg.j.data.length);
+    for (const x of yg.j.data) {
+        const im = x.attributes.imageAsset;
+        const u = im.templateUrl.replace('{w}', im.width).replace('{h}', im.height).replace('{c}', 'bb').replace('{f}', 'png');
+        const c = await fetch(u);
+        const b = Buffer.from(await c.arrayBuffer());
+        if (!c.ok || b.readUInt32BE(16) !== im.width || b.readUInt32BE(20) !== im.height)
+            throw new Error(x.attributes.fileName + ' alinamadi: ' + c.status);
+        console.log('  ' + x.attributes.fileName + ' ' + im.width + 'x' + im.height + ' ozgun=' + x.attributes.fileSize + ' inen=' + b.length);
+        fs.writeFileSync(path.join(klasor, x.attributes.fileName), b);
+    }
+    if (yg.j.data.length !== 10) throw new Error('10 gorsel bekleniyordu');
+    dosyalar = yg.j.data.map((x) => x.attributes.fileName);
 
     const sv = await api('GET', '/v1/apps/' + APP + '/appStoreVersions?limit=10');
     if (sv.kod >= 300) hata('surumler okunamadi', sv);
