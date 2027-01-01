@@ -9,15 +9,19 @@ appId: com.furkanisikay.namazakisi
     visible:
       id: "konum-bul"
     timeout: 180000
-# Dugme gorundugunde acilis ortusu hala dokunusu yutabiliyor.
-- waitForAnimationToEnd:
-    timeout: 8000
-- tapOn:
-    id: "konum-bul"
-    retryTapIfNoChange: true
-- extendedWaitUntil:
-    visible: "(While using the app|Uygulamayı kullanırken)"
-    timeout: 15000
+# Yavas emulatorde ilk dokunus yutulabiliyor: izin sorusu gelene kadar yeniden dokunulur.
+- repeat:
+    times: 6
+    while:
+      notVisible: "(While using the app|Uygulamayı kullanırken)"
+    commands:
+      - tapOn:
+          id: "konum-bul"
+          optional: true
+      - extendedWaitUntil:
+          visible: "(While using the app|Uygulamayı kullanırken)"
+          timeout: 15000
+          optional: true
 - tapOn: "(While using the app|Uygulamayı kullanırken)"
 - extendedWaitUntil:
     visible:
