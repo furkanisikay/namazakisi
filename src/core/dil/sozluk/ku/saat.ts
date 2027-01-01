@@ -56,6 +56,9 @@ export const saat: Sozluk['saat'] = {
     namazModuAyarlari: 'Mîhengên moda nimêjê vekin',
   },
   sayfa: {
+    ekranKoruyucu: 'Parastina dîmenê',
+    ekranKoruyucuOzet: 'Di dema şarjê de wextên nimêjê nîşan dide',
+    hizliAyarlar: 'Li mîhengên bilez zêde bikin',
     akilliSaat: 'Saeta aqilmend',
     appleWatchOzet: 'Şiyarkirin li ku lê dide',
     saatOzet: 'Şiyarkirin li ku lê dide û li ku bi deng dixwîne',

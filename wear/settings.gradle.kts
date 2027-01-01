@@ -19,3 +19,4 @@ dependencyResolutionManagement {
 }
 rootProject.name = "namazakisi-wear"
 include(":app")
+include(":kadran")

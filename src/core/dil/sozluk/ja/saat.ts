@@ -56,6 +56,9 @@ export const saat: Sozluk['saat'] = {
     namazModuAyarlari: '礼拝モードの設定を開く',
   },
   sayfa: {
+    ekranKoruyucu: 'スクリーン セーバー',
+    ekranKoruyucuOzet: '充電中に礼拝時刻を表示します',
+    hizliAyarlar: 'クイック設定に追加',
     akilliSaat: 'スマートウォッチ',
     appleWatchOzet: '目覚ましを鳴らす場所',
     saatOzet: '目覚ましと読み上げの場所',

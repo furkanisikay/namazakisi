@@ -137,8 +137,8 @@ object WidgetGuncelleyici {
                 }
             }
             // Otomasyon eklentisi (issue #278) "vakit girdi" olayını AYNI alarmdan alır:
-            // widget yoksa da bir koşul paketi varken alarm kurulur (yeni alarm YOK).
-            if (widgetVar || OtomasyonDeposu.kosulKullaniliyor(uygulama)) {
+            // widget yoksa da bir koşul paketi ya da sabah alarmı uyarısı varken kurulur (yeni alarm YOK).
+            if (widgetVar || OtomasyonDeposu.kosulKullaniliyor(uygulama) || WidgetVeriDeposu.sabahAlarmi(uygulama) != null) {
                 sinirAlarminiKur(uygulama, anlik)
             } else {
                 sinirAlarminiIptalEt(uygulama)

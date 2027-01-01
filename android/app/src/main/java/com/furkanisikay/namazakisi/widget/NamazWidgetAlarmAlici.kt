@@ -1,5 +1,6 @@
 package com.furkanisikay.namazakisi.widget
 
+import android.app.AlarmManager
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
@@ -13,13 +14,18 @@ import com.furkanisikay.namazakisi.otomasyon.OtomasyonOlaylari
  * - saat / saat dilimi / tarih değişimi: kalan süre `Chronometer` tabanı ve sınır
  *   alarmı duvar saatine göre kurulduğu için elle saat değişince yeniden kurulmalı.
  *
- * Her durumda tek iş: [WidgetGuncelleyici.tumunuGuncelle] (çiz + tek alarm + kutu).
+ * Bunların hepsinde iş: [WidgetGuncelleyici.tumunuGuncelle] (çiz + tek alarm + kutu). Vakit sınırı ve
+ * telefonun sıradaki alarmının değişmesi ayrıca sabah alarmı uyarısını tazeler ([SabahAlarmiUyarisi]).
  */
 class NamazWidgetAlarmAlici : BroadcastReceiver() {
 
     override fun onReceive(context: Context, intent: Intent) {
         if (intent.action == null || intent.action in EYLEMLER) {
             WidgetGuncelleyici.tumunuGuncelle(context)
+        }
+        when (intent.action) {
+            WidgetGuncelleyici.SINIR_EYLEMI -> SabahAlarmiUyarisi.tazele(context, alarmDegisti = false)
+            AlarmManager.ACTION_NEXT_ALARM_CLOCK_CHANGED -> SabahAlarmiUyarisi.tazele(context, alarmDegisti = true)
         }
         // Otomasyon "vakit girdi" olayı (issue #278): yalnız sınır alarmında; koşul paketi
         // yoksa hiçbir şey yapmaz, aynı vakit için ikinci kez olay üretmez.

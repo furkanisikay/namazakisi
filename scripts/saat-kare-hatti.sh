@@ -475,4 +475,9 @@ adb shell am force-stop "$PAKET"
 adb shell settings put global auto_time 1 || true
 adb shell settings put global auto_time_zone 1 || true
 
+# Hazir kadran ikinci (Wear OS 6) emulatorde denenir; kareler onun sonucundan ETKILENMEZ.
+if [ "$ETIKET" = yuvarlak ]; then
+  bash scripts/saat-kadran-dene.sh || echo "UYARI: hazir kadran denemesi tamamlanamadi"
+fi
+
 ls -la "$CIKIS"

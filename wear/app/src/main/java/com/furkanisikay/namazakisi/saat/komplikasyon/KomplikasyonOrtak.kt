@@ -10,8 +10,12 @@ import androidx.wear.watchface.complications.data.PlainComplicationText
 import androidx.wear.watchface.complications.data.SmallImage
 import androidx.wear.watchface.complications.data.SmallImageType
 import com.furkanisikay.namazakisi.saat.R
+import com.furkanisikay.namazakisi.saat.cekirdek.VakitHesabi
+import com.furkanisikay.namazakisi.saat.cekirdek.ZamanCizelgesi
 import com.furkanisikay.namazakisi.saat.ui.AnaAktivite
 import com.furkanisikay.namazakisi.saat.ui.yerelRakamla
+import java.time.LocalDate
+import java.time.ZoneId
 
 /**
  * Komplikasyon servislerinin ortak parçaları (issue #281).
@@ -61,6 +65,21 @@ object KomplikasyonOrtak {
      * (yerel ayarla) çizilir, buradan geçmez.
      */
     fun Context.duz(metin: String): ComplicationText = PlainComplicationText.Builder(yerelRakamla(metin)).build()
+
+    /**
+     * Önizleme örneği, saat 15:10: öğle sürüyor, ikindi 15:32. Kadran seçicisi yuvaları bu saatte çizer;
+     * "şimdi"den türetilen örnek orada anlamsız bir ikindi saati gösterirdi. Kalan süre sabit metindir ([ORNEK_KALAN]):
+     * seçicinin tarihi bugün değildir, canlı sayaç "Now" yazar.
+     */
+    fun ornekAralik(): ZamanCizelgesi.Aralik {
+        val an = { saat: Int, dk: Int ->
+            LocalDate.now().atTime(saat, dk).atZone(ZoneId.systemDefault()).toInstant().toEpochMilli()
+        }
+        val ikindi = VakitHesabi.VakitAni("", "ikindi", an(15, 32))
+        return ZamanCizelgesi.Aralik(an(15, 10), ikindi.ms, ikindi, VakitHesabi.VakitAni("", "ogle", an(13, 13)))
+    }
+
+    const val ORNEK_KALAN = "0:22"
 
     /** Dokunuş uygulamayı açar (kıldım işaretleme orada / Bugün tile'ında). */
     fun uygulamayiAc(context: Context): PendingIntent = PendingIntent.getActivity(

@@ -38,18 +38,7 @@ abstract class SaatEtiketiKomplikasyonu : GuvenliKomplikasyonServisi() {
             .map { a -> Triple(a.baslangic, a.bitis, veri(tur, a)) }
     }
 
-    override fun onizleme(type: ComplicationType): ComplicationData? {
-        val simdi = System.currentTimeMillis()
-        return veri(
-            type,
-            ZamanCizelgesi.Aralik(
-                simdi,
-                simdi + 72 * 60_000L,
-                VakitHesabi.VakitAni("", "ikindi", simdi + 72 * 60_000L),
-                VakitHesabi.VakitAni("", "ogle", simdi - 60 * 60_000L),
-            ),
-        )
-    }
+    override fun onizleme(type: ComplicationType): ComplicationData? = veri(type, KomplikasyonOrtak.ornekAralik())
 
     /** Telefon henüz veri göndermediyse ya da çizelge tükendiyse: "—". */
     override fun varsayilan(tur: ComplicationType): ComplicationData? {

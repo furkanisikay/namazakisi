@@ -56,6 +56,9 @@ export const saat: Sozluk['saat'] = {
     namazModuAyarlari: 'ლოცვის რეჟიმის პარამეტრების გახსნა',
   },
   sayfa: {
+    ekranKoruyucu: 'ეკრანმზოგი',
+    ekranKoruyucuOzet: 'დატენვისას აჩვენებს ლოცვის დროებს',
+    hizliAyarlar: 'დაამატეთ სწრაფ პარამეტრებში',
     akilliSaat: 'ჭკვიანი საათი',
     appleWatchOzet: 'სად რეკავს გაღვიძება',
     saatOzet: 'სად რეკავს გაღვიძება და სად იკითხება ხმამაღლა',

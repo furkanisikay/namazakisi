@@ -56,6 +56,9 @@ export const saat: Sozluk['saat'] = {
     namazModuAyarlari: 'Mwugurure amahitamwo y’Uburyo bw’isengesho',
   },
   sayfa: {
+    ekranKoruyucu: 'Screen saver',
+    ekranKoruyucuOzet: 'Yerekana ibihe vy’amasengesho iyo terefone iriko irashiramwo umuriro',
+    hizliAyarlar: 'Mwongere muri Quick Settings',
     akilliSaat: 'Isaha y’ubwenge',
     appleWatchOzet: 'Aho ukuvyura gusona',
     saatOzet: 'Aho ukuvyura gusona n’aho gusoma n’ijwi biba',

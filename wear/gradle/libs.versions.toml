@@ -26,6 +26,8 @@ playServicesWearable = "20.0.1"
 activityCompose = "1.12.0"
 concurrentFutures = "1.2.0"
 coroutines = "1.10.2"
+# Hazir kadran (Watch Face Push) dogrulayicisi. Yalniz DERLEMEDE calisir, pakete girmez. Apache-2.0.
+kadranDogrulayici = "1.0.0-alpha09"
 junit = "4.13.2"
 orgJson = "20240303"
 
@@ -46,6 +48,7 @@ concurrent-futures = { group = "androidx.concurrent", name = "concurrent-futures
 coroutines-play-services = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-play-services", version.ref = "coroutines" }
 junit = { group = "junit", name = "junit", version.ref = "junit" }
 org-json = { group = "org.json", name = "json", version.ref = "orgJson" }
+kadran-dogrulayici = { group = "com.google.android.wearable.watchface.validator", name = "validator-push-cli", version.ref = "kadranDogrulayici" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }

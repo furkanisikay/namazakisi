@@ -56,6 +56,9 @@ export const saat: Sozluk['saat'] = {
     namazModuAyarlari: 'Öppna inställningarna för Böneläge',
   },
   sayfa: {
+    ekranKoruyucu: 'Skärmsläckare',
+    ekranKoruyucuOzet: 'Visar bönetiderna under laddning',
+    hizliAyarlar: 'Lägg till i Snabbinställningar',
     akilliSaat: 'Smartklocka',
     appleWatchOzet: 'Var väckningen ringer',
     saatOzet: 'Var väckningen ringer och uppläsningen sker',

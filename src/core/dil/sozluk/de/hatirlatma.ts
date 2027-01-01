@@ -46,6 +46,12 @@ export const hatirlatma: Sozluk['hatirlatma'] = {
     hatirlatmaYok: 'Keine Erinnerung',
     dk: '{dk} Min.',
   },
+  sabahAlarmi: {
+    baslik: 'Fajr-Wecker',
+    ozet: 'Meldet sich am Abend, wenn Ihr Wecker nach Sonnenaufgang klingelt',
+    uyari: 'Der Wecker klingelt erst nach Sonnenaufgang',
+    kur: 'Wecker stellen',
+  },
   ozet: {
     kapali: 'Aus',
     acik: 'An',
