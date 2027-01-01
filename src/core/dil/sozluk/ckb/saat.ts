@@ -56,6 +56,9 @@ export const saat: Sozluk['saat'] = {
     namazModuAyarlari: 'ڕێکخستنەکانی دۆخی نوێژ بکەنەوە',
   },
   sayfa: {
+    ekranKoruyucu: 'پارێزەری شاشە',
+    ekranKoruyucuOzet: 'لە کاتی بارگاویکردندا کاتەکانی نوێژ پیشان دەدات',
+    hizliAyarlar: 'زیادی بکەن بۆ ڕێکخستنە خێراکان',
     akilliSaat: 'کاتژمێری زیرەک',
     appleWatchOzet: 'ھەستاندن لە کوێ زەنگ لێدەدات',
     saatOzet: 'ھەستاندن لە کوێ زەنگ لێدەدات و بە دەنگ دەخوێنێتەوە',

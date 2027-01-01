@@ -56,6 +56,9 @@ export const saat: Sozluk['saat'] = {
     namazModuAyarlari: 'Salat caalah massossiyya faka',
   },
   sayfa: {
+    ekranKoruyucu: 'Screen saver',
+    ekranKoruyucuOzet: 'Carji way salat waktitte yascassa',
+    hizliAyarlar: 'Quick Settings-l ossa',
     akilliSaat: 'Gaba saaqat',
     appleWatchOzet: 'Ugussa xongolo yaceem arac',
     saatOzet: 'Ugussa xongolo yaceem kee afak kawsiyya yan arac',

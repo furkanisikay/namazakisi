@@ -47,6 +47,12 @@ export const hatirlatma: Sozluk['hatirlatma'] = {
     hatirlatmaYok: 'Ёдоварӣ нест',
     dk: '{dk} дақ',
   },
+  sabahAlarmi: {
+    baslik: 'Ҳушдори бомдод',
+    ozet: 'Агар ҳушдоратон баъди тулӯи офтоб бошад, аз шом хабар медиҳад',
+    uyari: 'Ҳушдор баъди тулӯи офтоб садо медиҳад',
+    kur: 'Гузоштани ҳушдор',
+  },
   ozet: {
     kapali: 'Хомӯш',
     acik: 'Фаъол',

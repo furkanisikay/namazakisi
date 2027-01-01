@@ -11,7 +11,7 @@ paylaşmaz. Uygulamayı kullanmak için hesap açmanız gerekmez.
 
 ## Kısaca
 
-- Verileriniz **yalnızca telefonunuzda** tutulur (iPhone'unuzu yedeklerseniz kendi yedeğinizde, isteğe bağlı cihazlar arası eşitlemeyi açarsanız şifreli olarak kendi bulut hesabınızda da durur).
+- Verileriniz **yalnızca telefonunuzda** tutulur (iPhone'unuzu yedeklerseniz kendi yedeğinizde, yeni Android telefonunuza aktarırsanız orada, isteğe bağlı cihazlar arası eşitlemeyi açarsanız şifreli olarak kendi bulut hesabınızda da durur).
 - Reklam, izleme (tracking) ve analitik **yoktur**.
 - Uygulama namaz vakitlerini **internetsiz** hesaplar.
 - Kaynak kodları herkese açıktır; bu politikada yazanları kodda doğrulayabilirsiniz:
@@ -154,6 +154,11 @@ uygulamadaki kayıtlarınız ve ayarlarınız da (seçtiğiniz konum dahil) bu y
 girer; telefon değiştirince geri gelirler. Yedek sizin Apple hesabınızda ya da
 bilgisayarınızda durur, geliştirici göremez. İstemiyorsanız iPhone'unuzun iCloud
 yedekleme ayarlarından Namaz Akışı'nı kapatabilirsiniz.
+
+**Yeni Android telefona geçiş:** Yeni telefonunuzu kurarken "verileri aktar" adımını
+seçerseniz uygulamadaki kayıtlarınız ve ayarlarınız da (seçtiğiniz konum dahil) eski
+telefonunuzdan yenisine geçer. Aktarımı telefonunuz yapar; uygulamanın verileri
+Android'in bulut yedeğine girmez.
 
 **Yedekleme:** Verilerinizi bir yedek dosyasına aktarıp başka bir cihaza
 taşıyabilirsiniz. Bu dosya siz nereye kaydederseniz oraya gider; uygulama onu

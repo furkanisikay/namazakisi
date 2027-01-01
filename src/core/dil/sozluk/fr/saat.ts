@@ -56,6 +56,9 @@ export const saat: Sozluk['saat'] = {
     namazModuAyarlari: 'Ouvrir les réglages du mode prière',
   },
   sayfa: {
+    ekranKoruyucu: 'Économiseur d’écran',
+    ekranKoruyucuOzet: 'Affiche les heures de prière pendant la charge',
+    hizliAyarlar: 'Ajouter aux réglages rapides',
     akilliSaat: 'Montre connectée',
     appleWatchOzet: 'Où sonne le réveil',
     saatOzet: 'Où sonnent le réveil et la lecture à voix haute',

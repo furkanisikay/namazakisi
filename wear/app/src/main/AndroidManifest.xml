@@ -27,6 +27,11 @@
          eski sistem bilinmeyen izni yok sayar. -->
     <uses-permission android:name="android.permission.POST_PROMOTED_NOTIFICATIONS" />
 
+    <!-- Hazır kadran (Watch Face Push, Wear OS 6+): uygulama kurulurken sistem
+         assets/default_watchface.apk'yı kadran seçicisine ekler. NORMAL izin; kadranı kendiliğinden
+         etkinleştirme izni (SET_PUSHED_WATCH_FACE_AS_ACTIVE) bilinçli olarak İSTENMEZ. -->
+    <uses-permission android:name="com.google.wear.permission.PUSH_WATCH_FACES" />
+
     <!--
       Saat anonsu (TextToSpeech): Android 11+ paket görünürlüğünde metin okuma motorları
       ancak bu sorgu bildirilirse görünür (TextToSpeech belgesi). Yoksa onInit hata döner,
@@ -56,6 +61,10 @@
           Bilinçli bedel: telefonsuz (untethered) saatlerde Play listesinde görünmez.
         -->
         <meta-data android:name="com.google.android.wearable.standalone" android:value="false" />
+
+        <meta-data
+            android:name="com.google.android.wearable.marketplace.DEFAULT_WATCHFACE_VALIDATION_TOKEN"
+            android:value="@string/default_wf_token" />
 
         <activity
             android:name=".ui.AnaAktivite"

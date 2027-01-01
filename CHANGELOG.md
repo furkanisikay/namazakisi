@@ -5,6 +5,11 @@ Bu dosyada projenin tüm önemli değişiklikleri belgelenmiştir.
 Format [Keep a Changelog](https://keepachangelog.com/tr/1.0.0/) standardına dayanmaktadır.
 [Semantik Sürümleme](https://semver.org/lang/tr/) kullanılmaktadır.
 
+## [0.106.0] - 2027-01-01
+
+### Eklendi
+- [android] yeni telefona geçiş, sabah alarmı uyarısı, vakit ekran koruyucusu ve hazır saat kadranı (#505)
+
 ## [0.105.0] - 2027-01-01
 
 ### Eklendi

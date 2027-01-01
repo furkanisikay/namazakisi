@@ -56,6 +56,9 @@ export const saat: Sozluk['saat'] = {
     namazModuAyarlari: "Qindaa'ina Haala salaataa banaa",
   },
   sayfa: {
+    ekranKoruyucu: 'Screen saver',
+    ekranKoruyucuOzet: 'Yeroo chaarjii yeroowwan salaataa agarsiisa',
+    hizliAyarlar: 'Quick Settings irratti dabalaa',
     akilliSaat: "Sa'aatii ismaartii",
     appleWatchOzet: 'Dammaqsi eessatti akka bilbilu',
     saatOzet: 'Dammaqsi eessatti akka bilbiluufi sagaleen akka dubbisu',

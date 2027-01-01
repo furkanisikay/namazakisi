@@ -5,6 +5,7 @@ import android.util.Log
 import com.furkanisikay.namazakisi.cekirdek.DunyaVerisi
 import com.furkanisikay.namazakisi.cekirdek.KildimDurumKarari
 import com.furkanisikay.namazakisi.cekirdek.KildimDurumu
+import com.furkanisikay.namazakisi.cekirdek.SabahAlarmiYuku
 import com.furkanisikay.namazakisi.cekirdek.VakitAni
 import com.furkanisikay.namazakisi.cekirdek.VakitCizelgesi
 import com.furkanisikay.namazakisi.cekirdek.VakitDurumu
@@ -68,6 +69,20 @@ object WidgetVeriDeposu {
         prefs(context).getString(KEY_DATA, null)?.let { JSONObject(it).optJSONObject("dunya") }?.let(DunyaVerisi::coz)
     } catch (e: Exception) {
         Log.w(TAG, "Dunya kutusu verisi okunamadi", e)
+        null
+    }
+
+    /** Sabah alarmı uyarısının yükü (`WidgetServisi.sabahAlarmi`); ayar kapalıysa alan yoktur → `null`. */
+    fun sabahAlarmi(context: Context): SabahAlarmiYuku? = try {
+        prefs(context).getString(KEY_DATA, null)?.let { JSONObject(it).optJSONObject("sabahAlarmi") }?.let { o ->
+            val gunler = o.getJSONArray("gunler")
+            SabahAlarmiYuku(
+                (0 until gunler.length()).map(gunler::getString).toSet(),
+                o.getString("baslik"), o.getString("uyari"), o.getString("kur"),
+            )
+        }
+    } catch (e: Exception) {
+        Log.w(TAG, "Sabah alarmi yuku okunamadi", e)
         null
     }
 

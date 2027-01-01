@@ -1,8 +1,13 @@
 package com.furkanisikay.namazakisi
 
+import android.app.StatusBarManager
 import android.appwidget.AppWidgetManager
 import android.content.ComponentName
 import android.content.Context
+import android.content.Intent
+import android.graphics.drawable.Icon
+import android.os.Build
+import android.provider.Settings
 import android.util.Log
 import com.facebook.react.bridge.Promise
 import com.facebook.react.bridge.ReactApplicationContext
@@ -10,8 +15,10 @@ import com.facebook.react.bridge.ReactContextBaseJavaModule
 import com.facebook.react.bridge.ReactMethod
 import com.furkanisikay.namazakisi.cekirdek.CihazDurumKurallari
 import com.furkanisikay.namazakisi.duvar.DuvarKagidiUygulayici
+import com.furkanisikay.namazakisi.kildim.KildimKutusuServisi
 import com.furkanisikay.namazakisi.widget.GununAyetiDeposu
 import com.furkanisikay.namazakisi.widget.GununAyetiGuncelleyici
+import com.furkanisikay.namazakisi.widget.SabahAlarmiUyarisi
 import com.furkanisikay.namazakisi.widget.WidgetGuncelleyici
 import com.furkanisikay.namazakisi.widget.WidgetVeriDeposu
 
@@ -37,6 +44,7 @@ class WidgetVeriModulu(reactContext: ReactApplicationContext) :
     @ReactMethod
     fun vakitlerKaydet(dataJson: String) {
         yazVeTazele(WidgetVeriDeposu.KEY_DATA, dataJson)
+        SabahAlarmiUyarisi.tazele(reactApplicationContext, alarmDegisti = false)
     }
 
     /** tarih → kılınan widget kodları. */
@@ -119,6 +127,41 @@ class WidgetVeriModulu(reactContext: ReactApplicationContext) :
     @ReactMethod
     fun namazWidgetiniSabitle(promise: Promise) =
         sabitle(com.furkanisikay.namazakisi.widget.NamazGenisBoyutWidget::class.java, promise)
+
+    /** "Kıldım" kutusunu hızlı ayarlara eklemek için sistemin onay penceresini açar (API 33+). */
+    @ReactMethod
+    fun kildimKutusunuEkle(promise: Promise) {
+        try {
+            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return promise.resolve(false)
+            val context = reactApplicationContext
+            context.getSystemService(StatusBarManager::class.java).requestAddTileService(
+                ComponentName(context, KildimKutusuServisi::class.java),
+                context.dildeBaglam().getString(R.string.kutu_kildim_etiket),
+                Icon.createWithResource(context, R.drawable.ic_qs_kildim),
+                context.mainExecutor,
+            ) { sonuc ->
+                promise.resolve(
+                    sonuc == StatusBarManager.TILE_ADD_REQUEST_RESULT_TILE_ADDED ||
+                        sonuc == StatusBarManager.TILE_ADD_REQUEST_RESULT_TILE_ALREADY_ADDED,
+                )
+            }
+        } catch (e: Throwable) {
+            Log.w(TAG, "Hizli ayar kutusu eklenemedi", e)
+            promise.resolve(false)
+        }
+    }
+
+    /** Sistemin ekran koruyucu seçimini açar (kullanıcı listeden uygulamayı seçer); yoksa ekran ayarlarını. */
+    @ReactMethod
+    fun ekranKoruyucuAyariniAc(promise: Promise) {
+        for (ekran in listOf(Settings.ACTION_DREAM_SETTINGS, Settings.ACTION_DISPLAY_SETTINGS)) try {
+            reactApplicationContext.startActivity(Intent(ekran).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+            return promise.resolve(true)
+        } catch (e: Throwable) {
+            Log.w(TAG, "Ekran koruyucu ayari acilamadi: $ekran", e)
+        }
+        promise.resolve(false)
+    }
 
     private fun sabitle(widget: Class<*>, promise: Promise) {
         try {
