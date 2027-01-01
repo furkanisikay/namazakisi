@@ -462,10 +462,10 @@ hazirlik_bitir() {
       # Uygulamanin istedigi ag konumu emulatorde gelmez: sahte saglayici Ankara'yi verir.
       adb shell appops set com.android.shell android:mock_location allow || true
       for a in gps network; do
-        adb shell cmd location providers add-test-provider "$a" || true
-        adb shell cmd location providers set-test-provider-enabled "$a" true || true
+        adb shell su 2000 cmd location providers add-test-provider "$a" || true
+        adb shell su 2000 cmd location providers set-test-provider-enabled "$a" true || true
       done
-      ( while :; do for s in gps network; do adb shell cmd location providers set-test-provider-location "$s" --location 39.92,32.85 --accuracy 20 >/dev/null 2>&1 || true; done; sleep 1; done ) &
+      ( while :; do for s in gps network; do adb shell su 2000 cmd location providers set-test-provider-location "$s" --location 39.92,32.85 --accuracy 20 >/dev/null 2>&1 || true; done; sleep 1; done ) &
       local konum=$!
       adb shell screenrecord --time-limit 170 --bit-rate 8000000 /sdcard/kurulum.mp4 &
       a=$!
@@ -481,7 +481,7 @@ hazirlik_bitir() {
       kill "$konum" || true
       adb shell pkill -INT screenrecord || true; wait "$a" || true
       adb pull /sdcard/kurulum.mp4 "$k/99-kurulum-konumla.mp4" || true
-      for a in gps network; do adb shell cmd location providers remove-test-provider "$a" || true; done
+      for a in gps network; do adb shell su 2000 cmd location providers remove-test-provider "$a" || true; done
       for a in window_animation_scale transition_animation_scale animator_duration_scale; do adb shell settings put global "$a" 0; done
       # Debug surumu geri kur ki sonraki tema/akis yeniden tohumlanabilsin.
       adb uninstall "$PAKET" >/dev/null || true
