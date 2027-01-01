@@ -49,6 +49,7 @@ export const yedekleme = {
     inceleniyorAlt: 'Yedeğiniz çözülüyor ve doğrulanıyor, lütfen bekleyin',
     okunamadi: 'Dosya Okunamadı',
     okunamadiAlt: 'Bu dosya bir Namaz Akışı yedeği değil veya bozulmuş. Lütfen doğru yedek dosyasını seçtiğinizden emin olun.',
+    eskiSurum: 'Bu yedek uygulamanın eski bir sürümüyle oluşturulmuş. Eski telefonunuzda uygulamayı güncelleyip yeniden yedekleyin.',
     dosyaBicimi: 'Yedek dosyaları "namaz-yedek-…json" biçimindedir ve yalnızca bu uygulama ile oluşturulur.',
     mevcutGun: cogul({
       one: 'Cihazınızda şu an {n} günlük namaz kaydı var.',
@@ -110,6 +111,7 @@ export const yedekleme = {
       parola: 'Eşitleme parolanız başka bir cihazda değiştirilmiş görünüyor. Yeni parolayı girerek sürdürebilirsiniz.',
       bozukVeri: 'Buluttaki eşitleme kaydı okunamadı. Verilerinizi korumak için üzerine yazılmadı.',
       surumYeni: 'Buluttaki kayıt uygulamanın daha yeni bir sürümüyle oluşturulmuş. Uygulamayı güncelleyin.',
+      surumEski: 'Buluttaki kayıt uygulamanın eski bir sürümüyle oluşturulmuş. Diğer cihazınızda uygulamayı güncelleyip bir kez açın.',
       boyutAsimi: 'Bulut alanınızda yer kalmadı ya da kayıt hizmetin sınırını aşıyor.',
       bilinmiyor: 'Eşitleme sırasında beklenmeyen bir sorun oluştu. Daha sonra yeniden deneyin.',
     },

@@ -3,8 +3,8 @@
  *
  * Dünya verisinde Türkiye yoktur (il/ilçe seçici OSM tablosunu kullanır); bu yüzden en
  * yakın nokta Türkiye ilçe merkezleri ile dünya şehirleri arasında aranır, hangisi daha
- * yakınsa onun ülkesi seçilir. Sınıra çok yakın noktalarda yanılabilir; GPS'in ters
- * kodlamasından gelen ülke kodu varsa o önceliklidir (çağıran verir).
+ * yakınsa onun ülkesi seçilir. Sınıra çok yakın noktalarda yanılabilir; ülke
+ * sınırı verisi (`data/local/yerBilgisi.ts`) bir ülke verdiyse o önceliklidir.
  */
 import { ILCE_MERKEZLERI } from './ilceMerkezleriVerisi';
 import { enYakinSehir, type DunyaSehirVerisi } from './dunyaSehirleri';

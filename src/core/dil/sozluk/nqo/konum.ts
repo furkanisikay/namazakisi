@@ -104,7 +104,6 @@ export const konum: Sozluk['konum'] = {
     ilceAra: 'ߡߙߊ߬ ߝߌߕߌߣߌ ߢߌߣߌ...',
     ilSayisi: cogul({ other: 'ߡߙߊ߬ {n} ߛߓߍߣߍ߲߫' }),
     ilceSayisi: cogul({ other: 'ߡߙߊ߬ ߝߌߕߌߣߌ {n} ߛߓߍߣߍ߲߫' }),
-    ilcelerYukleniyor: 'ߡߙߊ߬ ߝߌߕߌߣߌ ߟߎ߬ ߓߍ߫ ߟߊߘߏ߲߬...',
     sonucYok: 'ߖߊ߯ߓߌ ߛߌ߫ ߕߍ߫ "{arama}" ߞߊߡߊ߬',
     ilceVerisiYok: 'ߡߙߊ߬ ߝߌߕߌߣߌ ߞߎ߲߬ߠߊ߬ߝߏߣߌ߲ ߛߌ߫ ߕߍ߫ ߣߌ߲߬ ߡߙߊ߬ ߞߊߡߊ߬',
   },
@@ -122,6 +121,7 @@ export const konum: Sozluk['konum'] = {
       reddetButonMetni: 'ߛߌߛߍ߲߬ ߕߍ߫',
     },
     kapatIos: "ߊߟߎ߫ ߓߍ߫ ߛߋ߫ ߞߊ߬ ߣߌ߲߬ ߘߊߕߎߜߎ ߔߏߙߏߜߊߙߊߡߎ ߞߐ߬ߣߐ ߥߟߊ߫ ߞߊ߬ Location ߘߊߢߍ ߡߊߝߊ߬ߟߋ߲߬ iPhone Settings → Namaz Akışı → Location ߞߐ߬ߣߐ.",
+    yedekIos: "ߣߴߊߟߎ߫ ߞߊ߬ ߊߟߎ߫ ߟߊ߫ ߜߋ߲߬ߞߎߘߎ߲ ߠߊߡߊߙߊ߫߸ ߎ߯ ߓߍ߫ ߊߟߎ߫ ߖߘߍ߬ߘߍ ߟߊ߫ ߟߊߡߊߙߊߟߌ ߘߐ߫ ߝߣߊ߫.",
     arkaPlan: {
       baslik: 'ߞߐߝߍ߬ ߦߙߐ߫ ߞߍߗߏߜߏ',
       altBaslik: 'ߛߊߣߌ߬ ߞߎߘߊ ߊ߬ ߦߍߙߍ߫ ߡߊ߬ ߕߊ߯ߡߊ ߥߊ߯ߕߌ߫ ߞߊ߬ ߘߊߦߟߍ߬߸ ߊߟߎ߫ ߦߋ߫ ߞߐߝߍ߬ ߦߙߐ߫ ߞߎ߲߬ߠߊ߬ߝߏߣߌ߲ ߞߍߗߏߜߏ ߟߊߖߍ.',

@@ -105,7 +105,6 @@ export const konum: Sozluk['konum'] = {
     ilceAra: 'Murondere uturere...',
     ilSayisi: cogul({ one: 'Intara {n} iri ku rutonde', other: 'Intara {n} ziri ku rutonde' }),
     ilceSayisi: cogul({ one: 'Akarere {n} kari ku rutonde', other: 'Uturere {n} turi ku rutonde' }),
-    ilcelerYukleniyor: 'Uturere turiko turaza...',
     sonucYok: 'Nta nyishu kuri ”{arama}”',
     ilceVerisiYok: 'Nta makuru y’uturere y’iyi ntara',
   },
@@ -123,6 +122,7 @@ export const konum: Sozluk['konum'] = {
       reddetButonMetni: 'Si ubu',
     },
     kapatIos: "Murashobora kuzimya iki gikorwa muri porogarama canke mugahindura uruhusha rw’ikibanza muri iPhone Settings → Namaz Akışı → Location.",
+    yedekIos: "Mugize ingoboka ya telefone yanyu, aba ari no mu ngoboka yanyu bwite.",
     arkaPlan: {
       baslik: 'Ikoreshwa ry’ikibanza inyuma',
       altBaslik: 'Imbere y’uko amavugurura yikora mu rugendo afungurwa, murabe uko amakuru y’ikibanza akoreshwa inyuma azokoreshwa.',

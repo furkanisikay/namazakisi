@@ -72,27 +72,27 @@ async function eslesmisKur() {
     const govde = JSON.stringify({
         v: 2,
         iv: base64Yaz(iv),
-        ct: sifrele(qr.sir, iv, esleIstekAad(qr.aliciKimlik), JSON.stringify({ cihaz: "Ahmet'in telefonu", ist, kimlik: TEL, adres: '192.168.1.60', port: 47600, tur: 'telefon' })),
+        ct: await sifrele(qr.sir, iv, esleIstekAad(qr.aliciKimlik), JSON.stringify({ cihaz: "Ahmet'in telefonu", ist, kimlik: TEL, adres: '192.168.1.60', port: 47600, tur: 'telefon' })),
     });
     expect((await s.istegeYanit('/esle', govde)).kod).toBe(202);
     expect(sorulan).toEqual(["Ahmet'in telefonu"]);
     // Onay gelmeden durum "bekliyor".
     const bekle = await s.istegeYanit('/esle-durum', JSON.stringify({ ist }));
     const bz = JSON.parse(bekle.govde);
-    expect(JSON.parse(coz(qr.sir, bz.iv, esleYanitAad(qr.aliciKimlik, ist), bz.ct)!).durum).toBe('bekliyor');
+    expect(JSON.parse((await coz(qr.sir, bz.iv, esleYanitAad(qr.aliciKimlik, ist), bz.ct))!).durum).toBe('bekliyor');
     await s.eslesmeyiYanitla(true);
     const onay = await s.istegeYanit('/esle-durum', JSON.stringify({ ist }));
     const oz = JSON.parse(onay.govde);
-    const sonuc = JSON.parse(coz(qr.sir, oz.iv, esleYanitAad(qr.aliciKimlik, ist), oz.ct)!);
+    const sonuc = JSON.parse((await coz(qr.sir, oz.iv, esleYanitAad(qr.aliciKimlik, ist), oz.ct))!);
     expect(sonuc).toMatchObject({ durum: 'onay', u: TEL });
     // Teslimden sonra sır tükenir: ikinci istek sessiz 403.
     expect((await s.istegeYanit('/esle', govde)).kod).toBe(403);
     return { tablet: oturum.kimlik, anahtar: base64Coz(sonuc.k) };
 }
 
-function telefonZarfi(tablet: string, anahtar: Uint8Array, n: number, duz: string) {
+async function telefonZarfi(tablet: string, anahtar: Uint8Array, n: number, duz: string) {
     const iv = new Uint8Array(12).fill(n);
-    return JSON.stringify({ v: 2, u: TEL, n, iv: base64Yaz(iv), ct: sifrele(anahtar, iv, kanalAad(tablet, TEL, n), duz) });
+    return JSON.stringify({ v: 2, u: TEL, n, iv: base64Yaz(iv), ct: await sifrele(anahtar, iv, kanalAad(tablet, TEL, n), duz) });
 }
 
 describe('telefon ↔ tablet', () => {
@@ -107,10 +107,10 @@ describe('telefon ↔ tablet', () => {
         const o = (await s.eslesmeOturumuAc())!;
         const iv = new Uint8Array(12).fill(3);
         const ist = 'fedcba9876543210';
-        await s.istegeYanit('/esle', JSON.stringify({ v: 2, iv: base64Yaz(iv), ct: sifrele(o.sir, iv, esleIstekAad(o.kimlik), JSON.stringify({ cihaz: 'X', ist, kimlik: TEL })) }));
+        await s.istegeYanit('/esle', JSON.stringify({ v: 2, iv: base64Yaz(iv), ct: await sifrele(o.sir, iv, esleIstekAad(o.kimlik), JSON.stringify({ cihaz: 'X', ist, kimlik: TEL })) }));
         await s.eslesmeyiYanitla(false);
         const y = JSON.parse((await s.istegeYanit('/esle-durum', JSON.stringify({ ist }))).govde);
-        expect(JSON.parse(coz(o.sir, y.iv, esleYanitAad(o.kimlik, ist), y.ct)!).durum).toBe('red');
+        expect(JSON.parse((await coz(o.sir, y.iv, esleYanitAad(o.kimlik, ist), y.ct))!).durum).toBe('red');
         expect(await CihazAgiDeposu.liste()).toEqual([]);
     });
 
@@ -121,18 +121,18 @@ describe('telefon ↔ tablet', () => {
         const telGunluk = olayOlustur(bosGunluk(TEL), { tur: 'kildim', tarih: '2026-10-21', vakit: 'ogle' }, Date.now());
         const duz = yukuYaz({ v: 2, olaylar: [telGunluk.olay!], bilinen: telGunluk.gunluk.bilinen });
         const s = CihazEsServisi.getInstance();
-        const y = await s.istegeYanit('/esitle', telefonZarfi(tablet, anahtar, 1, duz));
+        const y = await s.istegeYanit('/esitle', await telefonZarfi(tablet, anahtar, 1, duz));
         expect(y.kod).toBe(200);
         expect(kildimler).toEqual(['2026-10-21_ogle']);
         const z = JSON.parse(y.govde);
-        const yanit = yukCoz(coz(anahtar, z.iv, yanitAad(TEL, tablet, 1), z.ct))!;
+        const yanit = yukCoz(await coz(anahtar, z.iv, yanitAad(TEL, tablet, 1), z.ct))!;
         expect(yanit.olaylar).toEqual([expect.objectContaining({ tur: 'kildim', tarih: '2026-10-21', vakit: 'imsak', cihaz: tablet })]);
         expect(yanit.bilinen[TEL]).toBe(1);
         // Aynı n tekrar: 403; aynı olay yeni n ile: 200 ama ikinci kez uygulanmaz.
-        expect((await s.istegeYanit('/esitle', telefonZarfi(tablet, anahtar, 1, duz))).kod).toBe(403);
-        expect((await s.istegeYanit('/esitle', telefonZarfi(tablet, anahtar, 2, duz))).kod).toBe(200);
+        expect((await s.istegeYanit('/esitle', await telefonZarfi(tablet, anahtar, 1, duz))).kod).toBe(403);
+        expect((await s.istegeYanit('/esitle', await telefonZarfi(tablet, anahtar, 2, duz))).kod).toBe(200);
         expect(kildimler).toEqual(['2026-10-21_ogle']);
-        expect((await s.istegeYanit('/esitle', telefonZarfi(tablet, new Uint8Array(32).fill(9), 3, duz))).kod).toBe(403);
+        expect((await s.istegeYanit('/esitle', await telefonZarfi(tablet, new Uint8Array(32).fill(9), 3, duz))).kod).toBe(403);
     });
 
     it('eşe gönderim: eksik aralık gider, yanıttaki olaylar uygulanır, karşının bildiği kaydedilir', async () => {
@@ -143,11 +143,11 @@ describe('telefon ↔ tablet', () => {
         mockGonder.mockImplementation(async (_a: string, _p: number, yol: string, govde: string) => {
             const g = JSON.parse(govde);
             expect(yol).toBe('/esitle');
-            const icerik = yukCoz(coz(anahtar, g.iv, kanalAad(TEL, tablet, g.n), g.ct))!;
+            const icerik = yukCoz(await coz(anahtar, g.iv, kanalAad(TEL, tablet, g.n), g.ct))!;
             giden = icerik.olaylar;
             const iv = new Uint8Array(12).fill(5);
             const dz = yukuYaz({ v: 2, olaylar: [telGunluk.olay!], bilinen: { [tablet]: 1, [TEL]: 1 } });
-            return { kod: 200, govde: JSON.stringify({ iv: base64Yaz(iv), ct: sifrele(anahtar, iv, yanitAad(tablet, TEL, g.n), dz) }) };
+            return { kod: 200, govde: JSON.stringify({ iv: base64Yaz(iv), ct: await sifrele(anahtar, iv, yanitAad(tablet, TEL, g.n), dz) }) };
         });
         expect(await CihazEsServisi.getInstance().esitle()).toEqual({ [TEL]: 'tamam' });
         expect(giden).toEqual([expect.objectContaining({ vakit: 'aksam', cihaz: tablet })]);
@@ -163,10 +163,10 @@ describe('telefon ↔ tablet', () => {
         const { tablet, anahtar } = await eslesmisKur();
         const duz = yukuYaz({ v: 2, olaylar: [], bilinen: {}, port: 48001 });
         const s = CihazEsServisi.getInstance();
-        expect((await s.istegeYanit('/esitle', telefonZarfi(tablet, anahtar, 1, duz), '192.168.1.77')).kod).toBe(200);
+        expect((await s.istegeYanit('/esitle', await telefonZarfi(tablet, anahtar, 1, duz), '192.168.1.77')).kod).toBe(200);
         expect((await CihazAgiDeposu.liste())[0]).toMatchObject({ adres: '192.168.1.77', port: 48001 });
         // Yerel olmayan ip ile adres DEĞİŞMEZ.
-        await s.istegeYanit('/esitle', telefonZarfi(tablet, anahtar, 2, duz), '8.8.8.8');
+        await s.istegeYanit('/esitle', await telefonZarfi(tablet, anahtar, 2, duz), '8.8.8.8');
         expect((await CihazAgiDeposu.liste())[0].adres).toBe('192.168.1.77');
     });
 
@@ -196,16 +196,16 @@ describe('telefon ↔ tablet', () => {
             kazaHareketleri: async () => undefined,
             ayar: async () => undefined,
         });
-        await s.istegeYanit('/esitle', telefonZarfi(tablet, anahtar, 1, duz));
+        await s.istegeYanit('/esitle', await telefonZarfi(tablet, anahtar, 1, duz));
         expect((await s.gunlukOku()).bilinen[TEL] ?? 0).toBe(0);
         bozuk = false;
-        await s.istegeYanit('/esitle', telefonZarfi(tablet, anahtar, 2, duz));
+        await s.istegeYanit('/esitle', await telefonZarfi(tablet, anahtar, 2, duz));
         expect(kildimler).toEqual(['2026-10-21_ikindi', '2026-10-21_ogle']);
         expect((await s.gunlukOku()).bilinen[TEL]).toBe(2);
 
         await AsyncStorage.clear();
         bozuk = true;
-        for (let n = 3; n < 8; n++) await s.istegeYanit('/esitle', telefonZarfi(tablet, anahtar, n, duz));
+        for (let n = 3; n < 8; n++) await s.istegeYanit('/esitle', await telefonZarfi(tablet, anahtar, n, duz));
         expect((await s.gunlukOku()).bilinen[TEL]).toBe(2);
     });
 
@@ -214,9 +214,9 @@ describe('telefon ↔ tablet', () => {
         mockKilinanlar.mockResolvedValue({ '2026-10-21': ['imsak'] });
         const s = CihazEsServisi.getInstance();
         await s.olaylariUret();
-        const y = await s.istegeYanit('/esitle', telefonZarfi(tablet, anahtar, 1, yukuYaz({ v: 2, olaylar: [], bilinen: { [tablet]: 300 } })));
+        const y = await s.istegeYanit('/esitle', await telefonZarfi(tablet, anahtar, 1, yukuYaz({ v: 2, olaylar: [], bilinen: { [tablet]: 300 } })));
         const z = JSON.parse(y.govde);
-        const yanit = yukCoz(coz(anahtar, z.iv, yanitAad(TEL, tablet, 1), z.ct))!;
+        const yanit = yukCoz(await coz(anahtar, z.iv, yanitAad(TEL, tablet, 1), z.ct))!;
         expect(yanit.olaylar).toEqual([expect.objectContaining({ vakit: 'imsak', id: `${tablet}:301` })]);
         expect(yanit.taban).toEqual({ [tablet]: 301 });
     });
@@ -227,7 +227,7 @@ describe('telefon ↔ tablet', () => {
         const oku = secure.getItemAsync.getMockImplementation();
         const s = CihazEsServisi.getInstance();
         const yanitla = jest.fn(async () => undefined);
-        const istek = telefonZarfi(tablet, anahtar, 1, yukuYaz({ v: 2, olaylar: [], bilinen: {} }));
+        const istek = await telefonZarfi(tablet, anahtar, 1, yukuYaz({ v: 2, olaylar: [], bilinen: {} }));
         try {
             secure.getItemAsync.mockRejectedValue(new Error('keystore'));
             await expect(cihazKimligi()).rejects.toThrow();
@@ -328,14 +328,14 @@ describe('telefon ↔ tablet', () => {
         const s = CihazEsServisi.getInstance();
         expect((await s.istegeYanit('/esle', '{}')).kod).toBe(403);
         const o = (await s.eslesmeOturumuAc())!;
-        const istek = (ist: string, kimlik = TEL) => {
+        const istek = async (ist: string, kimlik = TEL) => {
             const iv = new Uint8Array(12).fill(2);
-            return JSON.stringify({ v: 2, iv: base64Yaz(iv), ct: sifrele(o.sir, iv, esleIstekAad(o.kimlik), JSON.stringify({ cihaz: 'X', ist, kimlik, adres: '8.8.8.8', port: 80 })) });
+            return JSON.stringify({ v: 2, iv: base64Yaz(iv), ct: await sifrele(o.sir, iv, esleIstekAad(o.kimlik), JSON.stringify({ cihaz: 'X', ist, kimlik, adres: '8.8.8.8', port: 80 })) });
         };
-        expect((await s.istegeYanit('/esle', istek('1111111111111111'))).kod).toBe(202);
-        expect((await s.istegeYanit('/esle', istek('2222222222222222'))).kod).toBe(409);
+        expect((await s.istegeYanit('/esle', await istek('1111111111111111'))).kod).toBe(202);
+        expect((await s.istegeYanit('/esle', await istek('2222222222222222'))).kod).toBe(409);
         // Geçersiz kimlik biçimi: sessiz 403.
-        expect((await s.istegeYanit('/esle', istek('1111111111111111', 'kisa'))).kod).toBe(403);
+        expect((await s.istegeYanit('/esle', await istek('1111111111111111', 'kisa'))).kod).toBe(403);
         // D-06: yerel olmayan adres kaydedilmez.
         await s.eslesmeyiYanitla(true);
         expect((await CihazAgiDeposu.liste())[0]).toMatchObject({ adres: '', port: 0 });
@@ -349,7 +349,7 @@ describe('telefon ↔ tablet', () => {
         let giden = '';
         mockGonder.mockImplementation(async (_a: string, _p: number, _y: string, govde: string) => {
             const g = JSON.parse(govde);
-            giden = coz(anahtar, g.iv, kanalAad(TEL, tablet, g.n), g.ct) ?? '';
+            giden = (await coz(anahtar, g.iv, kanalAad(TEL, tablet, g.n), g.ct)) ?? '';
             return { kod: 200, govde: '' };
         });
         const s = CihazEsServisi.getInstance();
@@ -358,7 +358,7 @@ describe('telefon ↔ tablet', () => {
         expect(await CihazAgiDeposu.liste()).toEqual([]);
 
         const ikinci = await eslesmisKur();
-        expect((await s.istegeYanit('/esitle', telefonZarfi(ikinci.tablet, ikinci.anahtar, 1, yukuYaz({ v: 2, sil: true })))).kod).toBe(200);
+        expect((await s.istegeYanit('/esitle', await telefonZarfi(ikinci.tablet, ikinci.anahtar, 1, yukuYaz({ v: 2, sil: true })))).kod).toBe(200);
         expect(await CihazAgiDeposu.liste()).toEqual([]);
     });
 

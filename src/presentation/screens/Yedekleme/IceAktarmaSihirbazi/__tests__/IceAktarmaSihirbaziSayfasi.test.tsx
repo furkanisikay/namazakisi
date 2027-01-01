@@ -203,9 +203,24 @@ describe('IceAktarmaSihirbaziSayfasi', () => {
     await waitFor(() => {
       expect(getByText('Dosya Okunamadı')).toBeTruthy();
     });
-    expect(getByText('Tekrar Deneyin')).toBeTruthy();
+    expect(getByText('Dosya Seçin')).toBeTruthy();
     expect(getByText('Vazgeçin')).toBeTruthy();
     expect(iceAktarmayiUygula).not.toHaveBeenCalled();
+  });
+
+  it('eski sürümün yedeği iPhone\'da: nedeni söyler, düğme dosya seçiciyi yeniden açar', async () => {
+    const sec = DocumentPicker.getDocumentAsync as jest.Mock;
+    sec.mockResolvedValue({ canceled: false, assets: [{ uri: 'file:///eski.json' }] });
+    mockDosyaIcerik.mockResolvedValue('eski');
+    (zarfiCoz as jest.Mock).mockResolvedValue('eskiSurum');
+
+    const { getByText, queryByText } = render(<IceAktarmaSihirbaziSayfasi />);
+    fireEvent.press(getByText('Dosya Seçin'));
+    await waitFor(() => expect(getByText(/eski bir sürümüyle oluşturulmuş/)).toBeTruthy());
+    expect(queryByText(/biçimindedir/)).toBeNull();
+    const once = sec.mock.calls.length;
+    fireEvent.press(getByText('Dosya Seçin'));
+    await waitFor(() => expect(sec.mock.calls.length).toBe(once + 1));
   });
 
   it('NÖBETÇİ (B-3): sınırı aşan dosya belleğe ALINMADAN aynı hata ekranına düşer', async () => {
@@ -289,6 +304,7 @@ describe('IceAktarmaSihirbaziSayfasi', () => {
       for (const el of [
         <CozumleniyorAdimi renkler={mockRenkler as never} />,
         <CozmeHatasiAdimi renkler={mockRenkler as never} />,
+        <CozmeHatasiAdimi renkler={mockRenkler as never} eskiSurum />,
         <UygulaniyorAdimi renkler={mockRenkler as never} />,
         <UygulamaHatasiAdimi renkler={mockRenkler as never} hata={null} />,
         <OzetAdimi renkler={mockRenkler as never} yazilanAnahtarSayisi={3} />,

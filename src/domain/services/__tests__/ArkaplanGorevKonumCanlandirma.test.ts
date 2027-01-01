@@ -27,6 +27,7 @@ jest.mock('@react-native-async-storage/async-storage', () => ({
 }));
 
 // Expo Location mock
+jest.mock('../../../data/local/yerBilgisi', () => ({ yerBilgisiniBul: jest.fn(async () => ({ gpsAdres: null })) }));
 jest.mock('expo-location', () => ({
     requestForegroundPermissionsAsync: jest.fn(),
     getForegroundPermissionsAsync: jest.fn(() => Promise.resolve({ status: 'granted' })),
@@ -37,7 +38,6 @@ jest.mock('expo-location', () => ({
     getCurrentPositionAsync: jest.fn(),
     startLocationUpdatesAsync: jest.fn(() => Promise.resolve()),
     stopLocationUpdatesAsync: jest.fn(() => Promise.resolve()),
-    reverseGeocodeAsync: jest.fn(),
     Accuracy: { Lowest: 1, Low: 2, Balanced: 3, High: 4, Highest: 5 },
     ActivityType: { Other: 1 },
     LocationGeofencingEventType: { Enter: 1, Exit: 2 },
@@ -96,6 +96,7 @@ jest.mock('expo-background-fetch', () => ({
 import { arkaplandanKonumTakibiniYenidenBaslat } from '../ArkaplanGorevServisi';
 import { KONUM_TAKIP_GOREVI, KONUM_GEOFENCE_GOREVI, AKTIF_BOLGE_KIMLIGI } from '../KonumTakipServisi';
 import { konumDegistiUygula } from '../KonumDegisikligiServisi';
+import { yerBilgisiniBul } from '../../../data/local/yerBilgisi';
 
 const KONUM_TAKIP_AYARLARI_ANAHTAR = '@namaz_akisi/konum_takip_ayarlari';
 const KONUM_DEPOLAMA_ANAHTARI = '@namaz_akisi/konum_ayarlari';
@@ -482,9 +483,7 @@ describe('arkaplandanKonumTakibiniYenidenBaslat', () => {
                 gpsAdres: { semt: '', ilce: 'Beyoglu', il: 'Istanbul' },
             });
             (Location.getCurrentPositionAsync as jest.Mock).mockResolvedValue(tazeKonum(39.9208, 32.8541));
-            (Location.reverseGeocodeAsync as jest.Mock).mockResolvedValue([
-                { district: 'Cankaya', subregion: '', city: 'Ankara', region: '' },
-            ]);
+            (yerBilgisiniBul as jest.Mock).mockResolvedValue({ gpsAdres: { semt: '', ilce: 'Cankaya', il: 'Ankara' } });
 
             await arkaplandanKonumTakibiniYenidenBaslat();
 

@@ -47,6 +47,7 @@ export const yedekleme: Sozluk['yedekleme'] = {
     inceleniyorAlt: 'Paşekefta we tê vekirin û piştrastkirin, ji kerema xwe bisekinin',
     okunamadi: 'Pel nehate xwendin',
     okunamadiAlt: 'Ev pel ne paşekeftek Namaz Akışı ye an xera bûye. Piştrast bikin ku we pelê paşekeftê yê rast hilbijartiye.',
+    eskiSurum: 'Ev kopî ji aliyê guhertoyeke kevn a sepanê ve hatiye çêkirin. Sepanê li ser telefona xwe ya kevn nû bikin û dîsa kopî bikin.',
     dosyaBicimi: 'Navê pelên paşekeftê “namaz-yedek-…json” e û tenê ji aliyê vê sepanê ve têne çêkirin.',
     mevcutGun: cogul({
       one: 'Niha li ser cîhaza we tomarên nimêjê yên {n} rojê hene.',
@@ -107,6 +108,7 @@ export const yedekleme: Sozluk['yedekleme'] = {
       parola: 'Xuya ye ku şîfreya hevdemkirina we li ser cîhazeke din hatiye guhertin. Ji bo domandinê şîfreya nû binivîsin.',
       bozukVeri: 'Tomara hevdemkirinê ya di ewr de nehate xwendin. Ji bo parastina daneyên we, li ser nehate nivîsîn.',
       surumYeni: 'Tomara di ewr de ji aliyê guhertoyeke nûtir a sepanê ve hatiye çêkirin. Sepanê nû bikin.',
+      surumEski: 'Tomara di ewr de ji aliyê guhertoyeke kevn a sepanê ve hatiye çêkirin. Sepanê li ser cîhaza xwe ya din nû bikin û carekê vekin.',
       boyutAsimi: 'Embara ewr a we tije ye an tomar ji sînorê xizmetê derbas dibe.',
       bilinmiyor: 'Di dema hevdemkirinê de pirsgirêkeke nediyar çêbû. Paşê dîsa biceribînin.',
     },

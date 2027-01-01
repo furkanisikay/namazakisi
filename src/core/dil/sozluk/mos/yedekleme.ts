@@ -47,6 +47,7 @@ export const yedekleme: Sozluk['yedekleme'] = {
     inceleniyorAlt: 'D karemda la d gesd y kopi wã, gũ-y bilfu',
     okunamadi: 'B pa tõog n karem fiyẽ wã ye',
     okunamadiAlt: 'Fiyẽ-kãngã pa Namaz Akışı kopi ye maa a sãamame. Ges-y tɩ y tũusa kopi fiyẽ sɩd-sɩdã.',
+    eskiSurum: 'Aplikaasõ kʋdr n maan sauvegarde kãngã. Teeg-y aplikaasõ wã yãmb telefõn kʋdrã pʋgẽ, n leb n maan sauvegarde.',
     dosyaBicimi: 'Kopi fiyẽ-rãmbã yʋʋr yaa "namaz-yedek-…json" la aplikaasõ-kãngã bal n maand-b.',
     mevcutGun: cogul({
       one: 'Masã y masĩnã tara pʋʋsg gʋlsg {n} raar yĩnga.',
@@ -107,6 +108,7 @@ export const yedekleme: Sozluk['yedekleme'] = {
       parola: 'A wõnda tɩ b teega y lagem-n-taar solgr gomdã masĩn a to zugu. Gʋls-y solgr gomd paalgã n kell taoore.',
       bozukVeri: 'B pa tõog n karem lagem-n-taar gʋlsgã sawadgẽ ye. B pa gʋls a zug ye, n gũ y kibarã.',
       surumYeni: 'Aplikaasõ sẽn yaa paalg n yɩɩd n maan gʋlsgã sawadgẽ wã. Teeg-y aplikaasõ wã.',
+      surumEski: 'Aplikaasõ kʋdr n maan gʋlsgã sawadgẽ wã. Teeg-y aplikaasõ wã yãmb teoog a to wã pʋgẽ, n pak-a vugri.',
       boyutAsimi: 'Y sawad bĩngr zĩigã pida maa gʋlsgã yɩɩda tʋʋmdã zemsgo.',
       bilinmiyor: 'Yell ning b sẽn pa tags ye zĩnda lagem-n-taarã pʋgẽ. Leb-y n maan poorẽ.',
     },

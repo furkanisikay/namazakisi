@@ -104,7 +104,6 @@ export const konum: Sozluk['konum'] = {
     ilceAra: 'Tìm quận...',
     ilSayisi: cogul({ other: 'Có {n} tỉnh' }),
     ilceSayisi: cogul({ other: 'Có {n} quận' }),
-    ilcelerYukleniyor: 'Đang tải danh sách quận...',
     sonucYok: 'Không có kết quả cho “{arama}”',
     ilceVerisiYok: 'Không có dữ liệu quận cho tỉnh này',
   },
@@ -122,6 +121,7 @@ export const konum: Sozluk['konum'] = {
       reddetButonMetni: 'Để sau',
     },
     kapatIos: "Bạn có thể tắt tính năng này trong ứng dụng hoặc đổi quyền vị trí trong Cài đặt iPhone → Namaz Akışı → Vị trí.",
+    yedekIos: "Nếu bạn sao lưu điện thoại, dữ liệu này cũng có trong bản sao lưu của chính bạn.",
     arkaPlan: {
       baslik: 'Sử dụng vị trí nền',
       altBaslik: 'Trước khi bật tự động cập nhật khi đi xa, hãy xem cách dữ liệu vị trí nền được sử dụng.',

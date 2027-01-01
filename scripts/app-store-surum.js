@@ -8,6 +8,7 @@
  *   node scripts/app-store-surum.js surum-hazirla      [--surum X.Y.Z]
  *   node scripts/app-store-surum.js build-bagla        [--surum X.Y.Z] [--bekle 45]
  *   node scripts/app-store-surum.js incelemeye-gonder  [--surum X.Y.Z]
+ *   node scripts/app-store-surum.js geri-cek            --surum X.Y.Z
  *   node scripts/app-store-surum.js diller             [--surum X.Y.Z]
  *   node scripts/app-store-surum.js birincil-dil
  *   node scripts/app-store-surum.js ulkeler | ulkeler-ac
@@ -18,11 +19,13 @@
  *   surum acar (releaseType onceki surumden). "Yenilikler" metnini
  *   docs/app-store/surum-notlari.md > ## App Store > #### X.Y.Z kod blogundan
  *   yazar. Inceleme iletisim bilgisi yeni surume TASINMAZ; onceki surumunkini
- *   kopyalar (degerler loga YAZILMAZ — depo herkese acik).
+ *   kopyalar (degerler loga YAZILMAZ — depo herkese acik). Nota magaza-metinleri.md
+ *   > "İnceleme notu" konum izni paragrafini ekler.
  * build-bagla: o surumun en yeni build'i VALID olana kadar bekler, ihracat
  *   uyumlulugunu (usesNonExemptEncryption=false) yazar ve surume baglar.
  * incelemeye-gonder: eksik var mi denetler, sonra reviewSubmission olusturup
  *   gonderir.
+ * geri-cek: incelemede bekleyen gonderimi iptal eder; surum duzenlenebilir olur, sirasi yanar.
  *
  * diller: butun mağaza dillerinin kaydini (ad, alt baslik, gizlilik adresi; aciklama, anahtar
  *   kelime, promosyon, yenilikler) duzenlenebilir surume yazar. Turkce kaynak
@@ -48,6 +51,8 @@ const INCELEME_ALANLARI = [
     'demoAccountRequired',
     'notes',
 ];
+
+const KONUM_NOTU_BASI = 'Namaz Akışı asks for "Always" location';
 
 const bekle = (ms) => new Promise((c) => setTimeout(c, ms));
 
@@ -78,6 +83,22 @@ function surumNotu(surum) {
     const metin = m[1].trim();
     if (metin.length > 4000) throw new Error('Not 4000 karakteri asiyor (' + metin.length + ').');
     return metin;
+}
+
+/** magaza-metinleri.md > "## İnceleme notu" alintisi, tek satir paragraf. */
+function konumNotu(md = fs.readFileSync(path.join(KOK, 'docs/app-store/magaza-metinleri.md'), 'utf8')) {
+    const bolum = md.split(/^## /m).find((b) => b.startsWith('İnceleme notu'));
+    const metin = ((bolum || '').match(/^>.*$/gm) || []).map((s) => s.replace(/^> ?/, '').trim()).join(' ');
+    if (!metin.startsWith(KONUM_NOTU_BASI)) throw new Error('magaza-metinleri.md icinde konum izni inceleme notu yok.');
+    return metin;
+}
+
+/** Nottaki eski konum paragrafini gunceliyle degistirir, sahibin yazdigi gerisine dokunmaz. */
+function notaKonumEkle(not, konum) {
+    const kalan = (not || '').split(/\n{2,}/).filter((p) => p.trim() && !p.startsWith(KONUM_NOTU_BASI));
+    const yeni = [...kalan, konum].join('\n\n');
+    if (yeni.length > 4000) throw new Error('Inceleme notu 4000 karakteri asiyor (' + yeni.length + ').');
+    return yeni;
 }
 
 async function surumler() {
@@ -225,6 +246,7 @@ async function duzenlenebilirSurum(sv) {
 
 async function surumHazirla(a) {
     const dilNotu = yerelNotlari(surumNotu(a.surum), a.surum); // magazaya dokunmadan once denetlenir
+    const konum = konumNotu();
     const sv = await surumler();
     const onceki = sv.find((s) => !DUZENLENEBILIR.includes(s.attributes.appStoreState));
     let hedef = await duzenlenebilirSurum(sv);
@@ -295,6 +317,16 @@ async function surumHazirla(a) {
         );
     }
 
+    const detay = await incelemeDetayi(hedef.id);
+    const notes = notaKonumEkle(detay.attributes.notes, konum);
+    if (notes !== detay.attributes.notes) {
+        const r = await api('PATCH', '/v1/appStoreReviewDetails/' + detay.id, {
+            data: { type: 'appStoreReviewDetails', id: detay.id, attributes: { notes } },
+        });
+        if (r.kod >= 300) hata('inceleme notu yazilamadi', r);
+        console.log('  inceleme notuna konum izni paragrafi yazildi');
+    }
+
     for (const l of locs) console.log('  ' + l.attributes.locale + ' ekranlari: ' + JSON.stringify(await ekranSayilari(l.id)));
 }
 
@@ -338,6 +370,26 @@ async function buildBagla(a) {
     });
     if (r.kod >= 300) hata('build baglanamadi', r);
     console.log('  build #' + b.numara + ' surum ' + a.surum + '\'e baglandi');
+}
+
+async function geriCek(a) {
+    const s = (await surumler()).find((x) => x.attributes.versionString === a.surum);
+    const surumDurumu = s && s.attributes.appStoreState;
+    if (surumDurumu !== 'WAITING_FOR_REVIEW' && surumDurumu !== 'IN_REVIEW') {
+        throw new Error(a.surum + ' incelemede degil (' + (surumDurumu || 'yok') + ').');
+    }
+    const rs = await api(
+        'GET',
+        '/v1/reviewSubmissions?filter[app]=' + APP + '&filter[platform]=IOS&filter[state]=WAITING_FOR_REVIEW,IN_REVIEW'
+    );
+    if (rs.kod >= 300) hata('gonderimler okunamadi', rs);
+    if (rs.j.data.length !== 1) throw new Error('Tek acik gonderim beklenirken ' + rs.j.data.length + ' bulundu.');
+    const id = rs.j.data[0].id;
+    const r = await api('PATCH', '/v1/reviewSubmissions/' + id, {
+        data: { type: 'reviewSubmissions', id, attributes: { canceled: true } },
+    });
+    if (r.kod >= 300) hata('gonderim geri cekilemedi', r);
+    console.log('GERI CEKILDI: ' + a.surum + ' | gonderim ' + id + ' -> ' + r.j.data.attributes.state);
 }
 
 async function incelemeyeGonder(a) {
@@ -643,7 +695,9 @@ async function ulkelerAc() {
     await ulkeler();
 }
 
-(async () => {
+module.exports = { konumNotu, notaKonumEkle };
+
+const calistir = async () => {
     kimlikDenetle();
     const a = argumanlar();
     const islemler = {
@@ -651,6 +705,7 @@ async function ulkelerAc() {
         'surum-hazirla': surumHazirla,
         'build-bagla': buildBagla,
         'incelemeye-gonder': incelemeyeGonder,
+        'geri-cek': geriCek,
         diller,
         'birincil-dil': birincilDil,
         ulkeler,
@@ -659,7 +714,11 @@ async function ulkelerAc() {
     const f = islemler[a.islem];
     if (!f) throw new Error('Bilinmeyen islem: ' + a.islem + ' (' + Object.keys(islemler).join(', ') + ')');
     await f(a);
-})().catch((e) => {
-    console.error('HATA', e.message);
-    process.exit(1);
-});
+};
+
+if (require.main === module) {
+    calistir().catch((e) => {
+        console.error('HATA', e.message);
+        process.exit(1);
+    });
+}

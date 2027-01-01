@@ -36,7 +36,7 @@ const gecerliZarf = (ham: string) => {
 describe('esitlemeZarfi', () => {
   it('doğru parola ile tur-turu özgün metni verir; KDF parametreleri zarfta açık durur', async () => {
     const anahtar = await anahtarTuret('doğru parola 123', KDF);
-    const ham = zarfOlustur('{"merhaba":"dünya"}', anahtar, KDF, new Date('2026-10-13T10:00:00Z'));
+    const ham = await zarfOlustur('{"merhaba":"dünya"}', anahtar, KDF, new Date('2026-10-13T10:00:00Z'));
     const zarf = gecerliZarf(ham);
     expect(zarf).toMatchObject({
       bicim: ESITLEME_BICIMI,
@@ -46,28 +46,28 @@ describe('esitlemeZarfi', () => {
       olusturulma: '2026-10-13T10:00:00.000Z',
     });
     expect(ham).not.toContain('merhaba');
-    expect(zarfiAc(zarf, anahtar)).toBe('{"merhaba":"dünya"}');
+    expect(await zarfiAc(zarf, anahtar)).toBe('{"merhaba":"dünya"}');
   });
 
   it('YANLIŞ parola → null (çözülemez)', async () => {
     const dogru = await anahtarTuret('doğru parola 123', KDF);
     const yanlis = await anahtarTuret('yanlış parola 123', KDF);
-    const zarf = gecerliZarf(zarfOlustur('gizli', dogru, KDF));
-    expect(zarfiAc(zarf, yanlis)).toBeNull();
+    const zarf = gecerliZarf(await zarfOlustur('gizli', dogru, KDF));
+    expect(await zarfiAc(zarf, yanlis)).toBeNull();
   });
 
   it('kurcalanmış veri → null (Poly1305 bütünlüğü)', async () => {
     const anahtar = await anahtarTuret('doğru parola 123', KDF);
-    const zarf = gecerliZarf(zarfOlustur('gizli içerik', anahtar, KDF));
+    const zarf = gecerliZarf(await zarfOlustur('gizli içerik', anahtar, KDF));
     const bayt = naclUtil.decodeBase64(zarf.veri);
     bayt[0] ^= 1;
-    expect(zarfiAc({ ...zarf, veri: naclUtil.encodeBase64(bayt) }, anahtar)).toBeNull();
+    expect(await zarfiAc({ ...zarf, veri: naclUtil.encodeBase64(bayt) }, anahtar)).toBeNull();
   });
 
   it('her yazımda yeni nonce', async () => {
     const anahtar = await anahtarTuret('doğru parola 123', KDF);
-    const a = gecerliZarf(zarfOlustur('aynı', anahtar, KDF));
-    const b = gecerliZarf(zarfOlustur('aynı', anahtar, KDF));
+    const a = gecerliZarf(await zarfOlustur('aynı', anahtar, KDF));
+    const b = gecerliZarf(await zarfOlustur('aynı', anahtar, KDF));
     expect(a.nonce).not.toBe(b.nonce);
   });
 

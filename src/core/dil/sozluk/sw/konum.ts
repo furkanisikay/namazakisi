@@ -104,7 +104,6 @@ export const konum: Sozluk['konum'] = {
     ilceAra: 'Tafuta wilaya...',
     ilSayisi: cogul({ one: 'Mkoa {n} umeorodheshwa', other: 'Mikoa {n} imeorodheshwa' }),
     ilceSayisi: cogul({ one: 'Wilaya {n} imeorodheshwa', other: 'Wilaya {n} zimeorodheshwa' }),
-    ilcelerYukleniyor: 'Inapakia wilaya...',
     sonucYok: 'Hakuna matokeo ya "{arama}"',
     ilceVerisiYok: 'Hakuna data ya wilaya kwa mkoa huu',
   },
@@ -122,6 +121,7 @@ export const konum: Sozluk['konum'] = {
       reddetButonMetni: 'Si sasa',
     },
     kapatIos: "Unaweza kuzima kipengele hiki ndani ya programu au kubadilisha ruhusa ya mahali katika Mipangilio ya iPhone → Namaz Akışı → Mahali.",
+    yedekIos: "Ukiweka nakala ya simu yako, data hii pia huwa kwenye nakala yako mwenyewe.",
     arkaPlan: {
       baslik: 'Matumizi ya mahali chinichini',
       altBaslik: 'Kabla masasisho ya kiotomatiki ukiwa safarini hayajawashwa, kagua jinsi data ya mahali chinichini itakavyotumika.',

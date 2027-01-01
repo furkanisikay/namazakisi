@@ -104,7 +104,6 @@ export const konum: Sozluk['konum'] = {
     ilceAra: 'Search districts...',
     ilSayisi: cogul({ one: '{n} province listed', other: '{n} provinces listed' }),
     ilceSayisi: cogul({ one: '{n} district listed', other: '{n} districts listed' }),
-    ilcelerYukleniyor: 'Loading districts...',
     sonucYok: 'No results for "{arama}"',
     ilceVerisiYok: 'No district data for this province',
   },
@@ -122,6 +121,7 @@ export const konum: Sozluk['konum'] = {
       reddetButonMetni: 'Not now',
     },
     kapatIos: "You can turn this feature off in the app or change the location permission in iPhone Settings → Namaz Akışı → Location.",
+    yedekIos: "If you back up your phone, it is also kept in your own backup.",
     arkaPlan: {
       baslik: 'Background location use',
       altBaslik: 'Before automatic updates while traveling are turned on, review how background location data will be used.',

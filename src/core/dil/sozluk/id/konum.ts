@@ -104,7 +104,6 @@ export const konum: Sozluk['konum'] = {
     ilceAra: 'Cari kabupaten...',
     ilSayisi: cogul({ other: '{n} provinsi ditampilkan' }),
     ilceSayisi: cogul({ other: '{n} kabupaten ditampilkan' }),
-    ilcelerYukleniyor: 'Memuat kabupaten...',
     sonucYok: 'Tidak ada hasil untuk "{arama}"',
     ilceVerisiYok: 'Data kabupaten untuk provinsi ini tidak ditemukan',
   },
@@ -122,6 +121,7 @@ export const konum: Sozluk['konum'] = {
       reddetButonMetni: 'Nanti saja',
     },
     kapatIos: "Anda dapat menonaktifkan fitur ini di dalam aplikasi atau mengubah izin lokasi melalui Pengaturan iPhone → Namaz Akışı → Lokasi.",
+    yedekIos: "Jika Anda mencadangkan ponsel, data ini juga ada di cadangan Anda sendiri.",
     arkaPlan: {
       baslik: 'Penggunaan lokasi latar belakang',
       altBaslik: 'Sebelum pembaruan otomatis saat bepergian diaktifkan, tinjau bagaimana data lokasi latar belakang akan digunakan.',

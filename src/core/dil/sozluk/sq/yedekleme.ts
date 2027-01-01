@@ -47,6 +47,7 @@ export const yedekleme: Sozluk['yedekleme'] = {
     inceleniyorAlt: 'Kopja rezervë po deshifrohet dhe verifikohet, ju lutemi prisni',
     okunamadi: 'Skedari nuk u lexua',
     okunamadiAlt: 'Ky skedar nuk është kopje rezervë e Namaz Akışı ose është i dëmtuar. Sigurohuni që zgjodhët skedarin e duhur.',
+    eskiSurum: 'Kjo kopje është krijuar nga një version më i vjetër i aplikacionit. Përditësoni aplikacionin në telefonin tuaj të vjetër dhe bëni përsëri një kopje.',
     dosyaBicimi: 'Skedarët rezervë quhen "namaz-yedek-…json" dhe krijohen vetëm nga ky aplikacion.',
     mevcutGun: cogul({
       one: 'Pajisja juaj tani ka regjistrime namazi për {n} ditë.',
@@ -107,6 +108,7 @@ export const yedekleme: Sozluk['yedekleme'] = {
       parola: 'Duket se fjalëkalimi i sinkronizimit është ndryshuar në një pajisje tjetër. Shkruani fjalëkalimin e ri për të vazhduar.',
       bozukVeri: 'Regjistri i sinkronizimit në re nuk u lexua. Nuk u mbishkrua, për të mbrojtur të dhënat tuaja.',
       surumYeni: 'Regjistri në re është krijuar nga një version më i ri i aplikacionit. Përditësoni aplikacionin.',
+      surumEski: 'Regjistri në re është krijuar nga një version më i vjetër i aplikacionit. Përditësoni aplikacionin në pajisjen tuaj tjetër dhe hapeni një herë.',
       boyutAsimi: 'Hapësira juaj në re është plot ose regjistri e tejkalon kufirin e shërbimit.',
       bilinmiyor: 'Ndodhi një problem i papritur gjatë sinkronizimit. Provoni sërish më vonë.',
     },

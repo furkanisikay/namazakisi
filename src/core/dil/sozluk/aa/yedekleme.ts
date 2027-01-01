@@ -48,6 +48,7 @@ export const yedekleme: Sozluk['yedekleme'] = {
     inceleniyorAlt: 'Sinni kooppiya fakimaah ublimta, dago qambaala',
     okunamadi: 'Fayl ikriyime wee',
     okunamadiAlt: 'Ama fayl Namaz Akışı kooppiya hinna hinnay biyaakite. Meqe kooppiya fayl doorritteenim ubla.',
+    eskiSurum: 'Ta backup app duma versiyon abte. Ku duma telefonul app qusbisaay qagitaak backup aba.',
     dosyaBicimi: 'Kooppiya fayl "namaz-yedek-…json" migaq lehaah ama app sa tet abta.',
     mevcutGun: cogul({
       one: 'Sinni aalatal asaaku {n} ayroh salat maxco tan.',
@@ -108,6 +109,7 @@ export const yedekleme: Sozluk['yedekleme'] = {
       parola: 'Sinni ittal hayissa sirri yab aka aalatal korsime yaybulle. Gexxaanamkeh qusba sirri yab uktuba.',
       bozukVeri: 'Klawudil tan ittal hayissa maxco ikriyime wee. Sinni maxco dacrisamkeh bagul uktubime wee.',
       surumYeni: 'Klawudil tan maxco app qusba versiyon abte. App qusbisa.',
+      surumEski: 'Klawudil tan maxco app duma versiyon abte. Ku aki dibaysil app qusbisaay inkitto fakis.',
       boyutAsimi: 'Sinni klawud kaxxa tekke hinnay maxco caagiidih caddo gexe.',
       bilinmiyor: 'Ittal hayissa waqdi aaxigimte wee caagid tekke. Lakal kaadu mokkora.',
     },

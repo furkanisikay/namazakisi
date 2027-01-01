@@ -19,7 +19,7 @@ import { aktifDiliKur, aktifDilSifirla } from '../../../core/dil/aktifDil';
 
 const TR = /[çğıöşüÇĞİÖŞÜ]/;
 const NEDENLER = ['wifi', 'sarj', 'gucTasarrufu', 'veriTasarrufu', 'agYok', 'elle', 'siklik'] as const;
-const KODLAR = ['agYok', 'yetkiYok', 'yapilandirilmamis', 'parolaGerekli', 'parolaYanlis', 'bozukVeri', 'surumYeni', 'boyutAsimi', 'bilinmiyor'] as const;
+const KODLAR = ['agYok', 'yetkiYok', 'yapilandirilmamis', 'parolaGerekli', 'parolaYanlis', 'bozukVeri', 'surumYeni', 'surumEski', 'boyutAsimi', 'bilinmiyor'] as const;
 
 it('Türkçe cümleler aynı kalır', () => {
     expect(esitlemeBeklemeMetni('wifi')).toBe('Otomatik eşitleme Wi-Fi bağlantısını bekliyor.');

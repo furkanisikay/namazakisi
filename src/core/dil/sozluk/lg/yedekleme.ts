@@ -47,6 +47,7 @@ export const yedekleme: Sozluk['yedekleme'] = {
     inceleniyorAlt: 'Kopi yo esumululwa era ekakasibwa, lindako',
     okunamadi: 'Fayiro tesobodde kusomebwa',
     okunamadiAlt: 'Fayiro eno si kopi ya Namaz Akışı oba eyonoonese. Kakasa nti olonze fayiro ya kopi entuufu.',
+    eskiSurum: 'Backup eno yakolebwa enkyusa ya app enkadde. Longoosa app ku ssimu yo enkadde oddemu okole backup.',
     dosyaBicimi: 'Fayiro za kopi zituumibwa “namaz-yedek-…json” era zikolebwa app eno yokka.',
     mevcutGun: cogul({
       one: 'Ekyuma kyo kati kirina ebiwandiiko by’esswala eby’olunaku {n}.',
@@ -107,6 +108,7 @@ export const yedekleme: Sozluk['yedekleme'] = {
       parola: 'Ekigambo kyo eky’ekyama eky’okukwataganya kirabika nga kyakyusiddwa ku kyuma ekirala. Wandiika ekigambo eky’ekyama ekipya ogende mu maaso.',
       bozukVeri: 'Ekiwandiiko ky’okukwataganya mu kalaawudi tekisobodde kusomebwa. Tekiwandiikiddwako kungulu, okukuuma ebikukwatako.',
       surumYeni: 'Ekiwandiiko mu kalaawudi kyakolebwa enkyusa ya app empya. Longoosa app.',
+      surumEski: 'Ekiwandiiko mu kalaawudi kyakolebwa enkyusa ya app enkadde. Longoosa app ku kyuma kyo ekirala ogiggule omulundi gumu.',
       boyutAsimi: 'Ettereke lyo erya kalaawudi lijjudde oba ekiwandiiko kisukka ekkomo ly’empeereza.',
       bilinmiyor: 'Wabaddewo obuzibu obutasuubirwa nga kikwataganya. Ddamu ogezeeko oluvannyuma.',
     },

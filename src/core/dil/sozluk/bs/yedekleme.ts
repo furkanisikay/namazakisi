@@ -47,6 +47,7 @@ export const yedekleme: Sozluk['yedekleme'] = {
     inceleniyorAlt: 'Rezervna kopija se dešifruje i provjerava, sačekajte',
     okunamadi: 'Datoteka se ne može očitati',
     okunamadiAlt: 'Ova datoteka nije rezervna kopija aplikacije Namaz Akışı ili je oštećena. Provjerite jeste li odabrali ispravnu datoteku.',
+    eskiSurum: 'Ova kopija napravljena je starijom verzijom aplikacije. Ažurirajte aplikaciju na starom telefonu i ponovo napravite kopiju.',
     dosyaBicimi: 'Datoteke rezervne kopije imaju oblik „namaz-yedek-…json” i pravi ih samo ova aplikacija.',
     mevcutGun: cogul({
       one: 'Na Vašem uređaju trenutno postoje zapisi o namazu za {n} dan.',
@@ -112,6 +113,7 @@ export const yedekleme: Sozluk['yedekleme'] = {
       parola: 'Čini se da je lozinka za sinhronizaciju promijenjena na drugom uređaju. Unesite novu lozinku da nastavite.',
       bozukVeri: 'Zapis sinhronizacije u oblaku se nije mogao očitati. Da bi se Vaši podaci zaštitili, nije prepisan.',
       surumYeni: 'Zapis u oblaku napravljen je novijom verzijom aplikacije. Ažurirajte aplikaciju.',
+      surumEski: 'Zapis u oblaku napravljen je starijom verzijom aplikacije. Ažurirajte aplikaciju na drugom uređaju i otvorite je jednom.',
       boyutAsimi: 'U Vašem prostoru u oblaku nema mjesta ili zapis prelazi ograničenje usluge.',
       bilinmiyor: 'Tokom sinhronizacije došlo je do neočekivanog problema. Pokušajte ponovo kasnije.',
     },

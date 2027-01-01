@@ -47,6 +47,7 @@ export const yedekleme: Sozluk['yedekleme'] = {
     inceleniyorAlt: 'Kaydkaaga waa la furayaa oo la xaqiijinayaa, wax yar sug',
     okunamadi: 'Faylka lama akhrin karin',
     okunamadiAlt: 'Faylkani ma aha kayd Namaz Akışı ama wuu xumaaday. Hubi inaad dooratay faylka kaydka saxda ah.',
+    eskiSurum: 'Kaydkan waxaa sameeyay nooc hore oo barnaamijka ah. Ku cusboonaysii barnaamijka taleefankaaga hore, kaddibna mar kale kaydi.',
     dosyaBicimi: 'Faylasha kaydka waxaa lagu magacaabaa "namaz-yedek-…json" waxaana sameeya barnaamijkan oo kaliya.',
     mevcutGun: cogul({
       one: 'Qalabkaagu hadda wuxuu hayaa diiwaannada salaadda {n} maalin.',
@@ -107,6 +108,7 @@ export const yedekleme: Sozluk['yedekleme'] = {
       parola: 'Furaha sirta ah ee isku-waafajintaada waxay u egtahay in laga beddelay qalab kale. Geli furaha cusub si aad u sii wado.',
       bozukVeri: 'Diiwaanka isku-waafajinta ee daruurta lama akhrin karin. Laguma qorin dushiisa, si xogtaada loo ilaaliyo.',
       surumYeni: 'Diiwaanka daruurta waxaa sameeyay nooc ka cusub oo barnaamijka ah. Cusboonaysii barnaamijka.',
+      surumEski: 'Diiwaanka daruurta waxaa sameeyay nooc hore oo barnaamijka ah. Ku cusboonaysii barnaamijka qalabkaaga kale, kaddibna mar fur.',
       boyutAsimi: 'Kaydinta daruurtaadu waa buuxdaa ama diiwaanku wuu dhaafay xadka adeegga.',
       bilinmiyor: 'Dhibaato aan la filayn ayaa dhacday intii la isku waafajinayay. Isku day goor dambe.',
     },

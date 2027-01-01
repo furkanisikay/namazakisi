@@ -107,7 +107,7 @@ export const IceAktarmaSihirbaziSayfasi: React.FC = () => {
   const [adim, setAdim] = useState<number>(ADIM.DOSYA_SEC);
   // Karşılaştırma adımında "Gelişmiş" alt-ekranını gösterir.
   const [gelismisAcik, setGelismisAcik] = useState(false);
-  const [dosyaHatasi, setDosyaHatasi] = useState(false);
+  const [dosyaHatasi, setDosyaHatasi] = useState<boolean | 'eskiSurum'>(false);
 
   const [gelenPayload, setGelenPayload] = useState<YedekPayload | null>(null);
   const [fark, setFark] = useState<FarkOzeti | null>(null);
@@ -161,9 +161,9 @@ export const IceAktarmaSihirbaziSayfasi: React.FC = () => {
     adimaGec(ADIM.COZUMLE);
     try {
       const payload = await zarfiCoz(icerik);
-      if (!payload) {
+      if (!payload || payload === 'eskiSurum') {
         await hataFeedback();
-        gecisYap(() => setDosyaHatasi(true));
+        gecisYap(() => setDosyaHatasi(payload ?? true));
         return;
       }
       const mevcut = await mevcutVeriyiTopla();
@@ -305,7 +305,7 @@ export const IceAktarmaSihirbaziSayfasi: React.FC = () => {
   // ─── Adım render ──────────────────────────────────────────────────────────
 
   const renderAdim = () => {
-    if (dosyaHatasi) return <CozmeHatasiAdimi renkler={renkler} />;
+    if (dosyaHatasi) return <CozmeHatasiAdimi renkler={renkler} eskiSurum={dosyaHatasi === 'eskiSurum'} />;
 
     switch (adim) {
       case ADIM.DOSYA_SEC:
@@ -396,7 +396,7 @@ export const IceAktarmaSihirbaziSayfasi: React.FC = () => {
     if (dosyaHatasi) {
       return (
         <>
-          {birincilButon(ms.tekrarDeneyin, () => adimaGec(ADIM.DOSYA_SEC), 'redo')}
+          {birincilButon(ms.dosyaSecin, dosyaSec, 'folder-open')}
           {ikincilButon(ms.vazgecin, sihirbazdanCik)}
         </>
       );

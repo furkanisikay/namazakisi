@@ -2,7 +2,7 @@
 export const kurulum = {
   konum: {
     soru: 'Kıbleniz ne tarafta, vakitleriniz kaçta?',
-    gizlilik: 'Konumunuz sunucularımıza gönderilmez.',
+    gizlilik: 'Konumunuz sunucularımıza gönderilmez, üçüncü taraflarla paylaşılmaz.',
     izinYok: 'Konum izni verilmedi.',
     izinKapali: 'Konum izni kapalı. Ayarlardan açabilir ya da şehir seçebilirsiniz.',
     bulunamadi: 'Konumunuz bulunamadı. Şehrinizi seçin.',
