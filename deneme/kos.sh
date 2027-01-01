@@ -33,7 +33,19 @@ for f in ('WorkflowKit','WorkflowUI','ActionKit'):
   for k,v in H.get('tr',{}).items():
     if isinstance(v,str) and len(v)<60 and (re.search(r'WFWallpaper',k) or re.search(r'nizlemeyi G|Kestirme Yarat|lem Aray|Kilitli Ekran|Hemen Çal|^Sonraki$',v)): print('CUMLE',f,json.dumps([k,{l:x.get(k) for l,x in H.items()}],ensure_ascii=False))
 D
-for f in WorkflowKit WorkflowUI ActionKit VoiceShortcutClient; do K=$(xcrun simctl list runtimes -j | python3 -c 'import json,sys;print([r for r in json.load(sys.stdin)["runtimes"] if r["platform"]=="iOS" and r["isAvailable"]][-1]["runtimeRoot"])'); strings -a "$K/System/Library/PrivateFrameworks/$f.framework/$f" | grep -iE "trigger|automation" | sort -u > "cikti/dize-$f.txt"; find "$K/System/Library/PrivateFrameworks/$f.framework" -name 'Localizable.loctable' -exec python3 -c 'import plistlib,sys;[print(k,"=>",v) for k,v in plistlib.load(open(sys.argv[1],"rb")).get("tr",{}).items() if isinstance(v,str)]' {} \; > "cikti/tr-$f.txt"; done
+K=$(xcrun simctl list runtimes -j | python3 -c 'import json,sys;print([r for r in json.load(sys.stdin)["runtimes"] if r["platform"]=="iOS" and r["isAvailable"]][-1]["runtimeRoot"])')
+find "$K/System/Library" "$K/../../../.." "$HOME/Library/Developer/CoreSimulator/Caches" /Library/Developer/CoreSimulator/Caches -name '*shared_cache*' -type f 2>/dev/null | sort -u | tee cikti/onbellek.txt
+while read c; do LC_ALL=C grep -aoE '[ -~]{0,60}(WFWorkflow[A-Za-z]*(Trigger|Automation)|[Ii]mported ?[Tt]rigger|WF[A-Za-z]*Trigger[A-Za-z]*(Serializ|Record|File|Import)|TriggerClass|WFTrigger[A-Z])[ -~]{0,80}' "$c"; done < cikti/onbellek.txt | sort -u | head -3000 > cikti/dize.txt
+python3 - "$K" <<'D' > cikti/tr.txt
+import plistlib,sys,glob
+for f in ('WorkflowKit','WorkflowUI','ActionKit'):
+  for p in glob.glob(sys.argv[1]+'/System/Library/PrivateFrameworks/'+f+'.framework/**/*',recursive=True):
+    if p.endswith('.loctable'): d=plistlib.load(open(p,'rb')).get('tr',{})
+    elif '/tr.lproj/' in p and p.endswith('.strings'): d=plistlib.load(open(p,'rb'))
+    else: continue
+    for k,v in d.items():
+      if isinstance(v,str): print(f,'|',k,'=>',v.replace('\n',' '))
+D
 echo "== SIMULATOR"
 UDID=$(xcrun simctl list devices available -j | python3 -c 'import json,sys;d=json.load(sys.stdin)["devices"];print([c["udid"] for k in sorted(d) if "iOS" in k for c in d[k] if c["name"].endswith("Pro Max")][-1])')
 xcrun simctl boot $UDID; xcrun simctl bootstatus $UDID -b >/dev/null
@@ -47,7 +59,7 @@ tar xzf uygulama.tgz; APP=$(find . -name 'Namaz*.app' -path '*iphonesimulator*' 
 B=com.furkanisikay.namazakisi
 xcrun simctl install $UDID "$APP"; xcrun simctl launch $UDID $B; sleep 12; xcrun simctl terminate $UDID $B
 node scripts/simulator-tohumla.js "$(xcrun simctl get_app_container $UDID $B data)" $B; xcrun simctl launch $UDID $B; sleep 25
-xcrun swiftc -O -o /tmp/metin-bul scripts/simulator-metin-bul.swift
+xcrun swiftc -O -o /tmp/metin-bul scripts/simulator-metin-bul.swift; xcrun simctl io $UDID screenshot /tmp/k.png; /tmp/metin-bul /tmp/k.png | head -5; sw_vers; /tmp/metin-bul /tmp/k.png | head -3
 idb connect $UDID
 (cd cikti && python3 -m http.server 8123 >/dev/null 2>&1 &)
 xcrun simctl io $UDID recordVideo --codec h264 --force cikti/kayit.mp4 & KP=$!; node deneme/akis.js $UDID; kill -INT $KP; wait $KP
