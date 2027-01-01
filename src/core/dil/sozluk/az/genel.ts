@@ -4,6 +4,10 @@ import type { Sozluk } from '../tr';
 /** Səhifə başlıqları (`ekranlar`) qısadır: Android başlıq zolağına ~25 simvol sığır. */
 export const genel: Sozluk['genel'] = {
   paletler: { zumrut: 'Zümrüd', okyanus: 'Okean', lavanta: 'Lavanda', gunes: 'Günəş', mercan: 'Mərcan', gece: 'Gecə' },
+  tarayici: {
+    izin: 'İcazəni açmaq üçün ünvan sətrinin yanındakı işarəyə toxunun.',
+    hatirlatma: 'Xatırlatmalar yalnız bu səhifə açıq olanda gəlir.',
+  },
   hakkinda: {
     uygulamaAciklamasi: 'Gündəlik namaz izləmə tətbiqi',
     tarayicidaAcilir: 'Brauzerdə açılır',

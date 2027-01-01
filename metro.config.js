@@ -14,6 +14,9 @@ const WEB_DIZINI = path.join(__dirname, "src", "web");
 const WEB_KARSILIKLARI = {
   "expo-notifications": "bildirimler.ts",
   "expo-secure-store": "guvenliDepo.ts",
+  "expo-file-system": "dosyalar.ts",
+  "expo-file-system/legacy": "dosyalar.ts",
+  "expo-sharing": "paylasim.ts",
   "@expo/dom-webview": "gomuluSayfa.tsx",
   "react-native-pager-view": "gunSayfalari.tsx",
   "@react-native-community/datetimepicker": "tarihSecici.tsx",

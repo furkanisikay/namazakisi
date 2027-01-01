@@ -4,6 +4,10 @@ import type { Sozluk } from '../tr';
 /** Sayfa başlıkları (`ekranlar`) kısa ad: Android başlık çubuğuna ~25 Latin karakter sığar. */
 export const genel: Sozluk['genel'] = {
   paletler: { zumrut: 'Smeraldo', okyanus: 'Oceano', lavanta: 'Lavanda', gunes: 'Sole', mercan: 'Corallo', gece: 'Notte' },
+  tarayici: {
+    izin: 'Per concedere l’autorizzazione, premere l’icona accanto alla barra degli indirizzi.',
+    hatirlatma: 'I promemoria arrivano solo mentre questa pagina è aperta.',
+  },
   hakkinda: {
     uygulamaAciklamasi: 'App per seguire le preghiere quotidiane',
     tarayicidaAcilir: 'Si apre nel browser',

@@ -319,6 +319,7 @@ const HatirlatmalarIcerik: React.FC = () => {
                 contentContainerStyle={{ padding: 16, paddingBottom: 40 }}
                 showsVerticalScrollIndicator={false}
             >
+                {Platform.OS === 'web' ? <DurumSatiri durum={{ tip: 'bilgi', metin: sozluk.genel.tarayici.hatirlatma }} style={{ marginBottom: 12 }} /> : null}
                 <DurumSatiri durum={durumNotu('bildirimIzni', cihaz)} onSonra={cihazYenile} style={{ marginBottom: 12 }} />
 
                 {oneri.goster ? <VarsayilanOneriKarti onUygula={oneri.uygula} onKapat={oneri.kapat} kendiAyari={muhafiz.yogunluk === 'ozel'} /> : null}

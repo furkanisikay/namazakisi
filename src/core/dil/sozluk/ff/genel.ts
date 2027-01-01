@@ -4,6 +4,10 @@ import type { Sozluk } from '../tr';
 /** Sayfa başlıkları (`ekranlar`) kısa tutuldu (~25 karakter); ayrıntıyı sayfa metni taşır. */
 export const genel: Sozluk['genel'] = {
   paletler: { zumrut: 'Haako', okyanus: 'Geec', lavanta: 'Lawand', gunes: 'Naange', mercan: 'Korali', gece: 'Jemma' },
+  tarayici: {
+    izin: 'Ngam rokkude jamirol, ɓoɓɓee maande sera palal ñiiɓirde.',
+    hatirlatma: 'Siftinooje ngarata tan so hello ngoo ina uddii.',
+  },
   hakkinda: {
     uygulamaAciklamasi: 'Jaaɓngal rewindaade juulɗe ñalawma kala',
     tarayicidaAcilir: 'Udditoto e wanngorde',

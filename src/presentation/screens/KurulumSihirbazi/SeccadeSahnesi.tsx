@@ -5,7 +5,7 @@
  * Elle çekmek zorunlu değildir: alttaki düğmeler de aynı seccadeyi serer (`ser`).
  */
 import * as React from 'react';
-import { Animated, Easing, PanResponder, Text, useWindowDimensions, View } from 'react-native';
+import { Animated, Easing, PanResponder, Platform, Text, useWindowDimensions, View } from 'react-native';
 import FontAwesome5 from '@expo/vector-icons/FontAwesome5';
 import { aciFarki } from '../../../core/kible/acilar';
 import { useRenkler } from '../../../core/theme';
@@ -231,7 +231,8 @@ export const SeccadeSahnesi = React.forwardRef<SeccadeSahnesiKolu, SeccadeSahnes
                         maxFontSizeMultiplier={1.3}
                         style={{ position: 'absolute', left: 24, right: 24, bottom: 4, textAlign: 'center', fontSize: 13, color: renkler.metinIkincil }}
                     >
-                        {canli ? metin.kible.baslik : metin.kurulum.seccade.kible}
+                        {/* bilgisayar çevrilmez: yalnız "Kıble" */}
+                        {canli || Platform.OS === 'web' ? metin.kible.baslik : metin.kurulum.seccade.kible}
                     </Text>
                 </>
             )}

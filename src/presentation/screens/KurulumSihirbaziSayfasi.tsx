@@ -14,7 +14,8 @@
  *  - Tablette "ana cihaz mı" sorusu burada değil ana ekranda sorulur (`CihazRoluSorusu`).
  */
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { ActivityIndicator, Animated, Linking, ScrollView, StatusBar, Text, TouchableOpacity, useWindowDimensions, View } from 'react-native';
+import { ActivityIndicator, Animated, Linking, Platform, ScrollView, StatusBar, Text, TouchableOpacity, useWindowDimensions, View } from 'react-native';
+import { DurumSatiri } from '../components/ortak/DurumSatiri';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import FontAwesome5 from '@expo/vector-icons/FontAwesome5';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -496,6 +497,7 @@ export const KurulumSihirbaziSayfasi: React.FC<Props> = ({ navigation }) => {
                                 <Text style={{ marginTop: 6, fontSize: 13, textAlign: 'center', color: renkler.metinIkincil }}>{bicim(mk.konum.yontem, { yontem })}</Text>
                             ) : null}
                             <View style={{ marginTop: 14, marginBottom: 18 }}>{soru(mk.haber.soru)}</View>
+                            {Platform.OS === 'web' ? <DurumSatiri durum={{ tip: 'bilgi', metin: m.genel.tarayici.hatirlatma }} style={{ marginBottom: 12 }} /> : null}
                             {kayitHatasi ? (
                                 <Text testID="kurulum-hata" accessibilityLiveRegion="polite" style={{ marginBottom: 12, fontSize: 15, textAlign: 'center', color: renkler.metin }}>
                                     {mk.kayitHatasi}

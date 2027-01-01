@@ -10,9 +10,13 @@ Telefonun kodu react-native-web ile tarayıcıda açılır. `npm run web` ile ç
 - `tailwind.config.js > darkMode: "class"` şart: `media` iken tema seçimi tarayıcıda hata atar.
 - **Eşitleme telefonunkiyle aynı koddur** (Android zarfı, aynı Drive dosyası); tarayıcıya özgü yalnız iki parça var: güvenli depo (`guvenliDepo.ts`, IndexedDB + dışarı çıkmayan anahtar) ve yetki (`modules/expo-google-yetki/src/index.web.ts`, Google Identity Services). Telefonla AYNI Cloud projesindeki (`namazak`) "Web application" istemcisinin kimliği derlemede `EXPO_PUBLIC_GOOGLE_WEB_ISTEMCI` ile verilir, yoksa eşitleme sunulmaz; sitenin adresi o istemcinin "Authorized JavaScript origins" listesinde olmalı. Uygulama klasörünün iki istemci arasında ortak olduğu gerçek hesapla DOĞRULANMADI, akış taklit Google ve Drive ile iki tarayıcı arasında denendi. iPhone kaydı iCloud'da olduğu için tarayıcıya gelmez.
 - **Drive izni tarayıcıda yaklaşık bir saat yaşar** ve yalnız dokunuşla yenilenir (Google açılır penceresi kullanıcı hareketi ister): süre dolunca eşitleme sayfası "Yeniden bağlanın" der.
-- Tarayıcıda henüz çalışmayanlar: arka plan görevi, dosya sistemi, yerel harita, Lottie kutlaması.
+- **Dosyalar yalnız bellekte yaşar** (`dosyalar.ts`, `expo-file-system` yerine): yedek paylaşım menüsü yerine bilgisayara iner (`paylasim.ts`), âyet kaydı kendi adresinden çalar. Kalıcı dosya yazan yeni bir özellik sayfa yenilenince kaybeder.
+- **Tarayıcı izin ayarını sayfaya açtırmaz**: `Linking.openSettings` tarayıcıda yoktur, `baslangic.ts` yerine nereye basılacağını söyler. Yeni izin düğmesi aynı çağrıyı kullansın.
+- Android tarayıcıları `new Notification`'ı reddeder → bildirim `public/bildirim.js` servis çalışanından gösterilir. iPhone'da tarayıcı sayfasına bildirim yoktur.
+- Stil ya da betik inmezse sayfa dakikada en çok bir kez kendini yeniler (`public/index.html`).
+- Pusula gerektiren kamera kıblesi, titreşim ve rekât sayma tarayıcıda gizlidir.
+- Tarayıcıda henüz çalışmayanlar: arka plan görevi, yerel harita, Lottie kutlaması, görsel olarak paylaşma (`react-native-view-shot` tarayıcıda `html2canvas-pro` ister, yeni bağımlılık).
 - Bilgisayara "ana telefonunuz mu" sorulmaz; kıble konum izni yoksa seçilen şehirden hesaplanır.
-- Duyurudan önce: sayfa kapalıyken hatırlatma gelmediğini kurulum ve Hatırlatmalar ekranı söylemeli; seccade altındaki "Telefonunuzu güneye çevirince" cümlesi bilgisayara uymuyor.
 
 ## Yayın
 

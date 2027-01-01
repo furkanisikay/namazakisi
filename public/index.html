@@ -4,6 +4,14 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
     <title>Namaz Akışı</title>
+    <script>
+      // Stil ya da betik inmediyse yazılar üst üste biner: sayfa bir kez kendini yeniler.
+      addEventListener('error', function (o) {
+        if (!/^(LINK|SCRIPT)$/.test(o.target.tagName) || Date.now() - (sessionStorage.yenilendi || 0) < 60000) return;
+        sessionStorage.yenilendi = Date.now();
+        location.reload();
+      }, true);
+    </script>
     <style id="expo-reset">
       html, body { height: 100%; margin: 0; }
       body { overflow: hidden; }

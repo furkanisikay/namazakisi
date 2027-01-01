@@ -3,6 +3,10 @@ import type { Sozluk } from '../tr';
 
 export const genel: Sozluk['genel'] = {
   paletler: { zumrut: 'Emerode', okyanus: 'Mbu', lavanta: 'Lavande', gunes: 'Moi', mercan: 'Korail', gece: 'Butu' },
+  tarayici: {
+    izin: 'Mpo na kopesa ndingisa, bofina elembo oyo ezali pene ya esika ya adrɛsi.',
+    hatirlatma: 'Bokundoli ekoyaka kaka ntango lokasa oyo efungwami.',
+  },
   hakkinda: {
     uygulamaAciklamasi: 'Aplikasiɔ ya kolanda losambo mokɔlɔ na mokɔlɔ',
     tarayicidaAcilir: 'Efungwamaka na navigatɛrɛ',

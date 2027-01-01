@@ -46,11 +46,17 @@ function goster(istek: Istek) {
   if (istek.trigger?.hour !== undefined) kur(istek, tetikAni(istek.trigger, new Date()));
   yaz();
   if (typeof Notification === 'undefined' || Notification.permission !== 'granted') return;
+  const ayrinti = { body: istek.content.body ?? '', tag: istek.identifier };
   try {
-    const b = new Notification(istek.content.title ?? '', { body: istek.content.body ?? '', tag: istek.identifier });
+    const b = new Notification(istek.content.title ?? '', ayrinti);
     b.onclick = () => window.focus();
   } catch {
-    // Telefon tarayıcıları sayfadan bildirim açtırmaz.
+    // Android tarayıcıları sayfadan değil yalnız servis çalışanından gösterir.
+    void navigator.serviceWorker
+      ?.register('/bildirim.js')
+      .then(() => navigator.serviceWorker.ready)
+      .then((s) => s.showNotification(istek.content.title ?? '', ayrinti))
+      .catch(() => undefined);
   }
 }
 

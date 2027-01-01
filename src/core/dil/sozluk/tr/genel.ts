@@ -2,6 +2,11 @@ import { cogul } from '../../tipler';
 /** Genel: gezinme başlıkları, sekmeler, yardım, hakkında, güncelleme, tanı, hata ekranı, ortak bileşenler. */
 export const genel = {
   paletler: { zumrut: 'Zümrüt', okyanus: 'Okyanus', lavanta: 'Lavanta', gunes: 'Güneş', mercan: 'Mercan', gece: 'Gece' },
+  /** Yalnız tarayıcı sürümünde görünür. */
+  tarayici: {
+    izin: 'İzni açmak için adres çubuğunun yanındaki simgeye basın.',
+    hatirlatma: 'Hatırlatmalar yalnız bu sayfa açıkken gelir.',
+  },
   hakkinda: {
     uygulamaAciklamasi: 'Günlük namaz takip uygulaması',
     tarayicidaAcilir: 'Tarayıcıda açılır',

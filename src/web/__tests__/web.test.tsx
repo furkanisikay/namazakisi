@@ -103,3 +103,33 @@ it('Drive belirteci: dokunuşla alınır, süresi dolunca sessizce verilmez', as
   yanit = { error: 'access_denied' };
   expect(await yetki.googleYetkiAl(['drive'], true)).toEqual({ durum: 'iptal' });
 });
+
+describe('tarayıcı dosyaları', () => {
+  const { File, Directory, Paths, writeAsStringAsync, readAsStringAsync, cacheDirectory } = require('../dosyalar') as typeof import('../dosyalar');
+
+  it('yazılan metin geri okunur', async () => {
+    await writeAsStringAsync(`${cacheDirectory}yedek.json`, '{"a":1}');
+    expect(await readAsStringAsync(`${cacheDirectory}yedek.json`)).toBe('{"a":1}');
+    expect(new File(Paths.cache, 'yedek.json').textSync()).toBe('{"a":1}');
+    expect(new File(Paths.document, 'yok').exists).toBe(false);
+  });
+
+  it('indirilen ses asıl adresinden çalar, taşınınca da', async () => {
+    const klasor = new Directory(Paths.cache, 'ses');
+    const gecici = new File(klasor, '1.tmp');
+    const dosya = new File(klasor, '1.mp3');
+    await File.downloadFileAsync('https://ornek.test/1.mp3', gecici);
+    await gecici.move(dosya);
+    expect([gecici.exists, dosya.exists, dosya.uri]).toEqual([false, true, 'https://ornek.test/1.mp3']);
+    expect(klasor.list()).toHaveLength(1);
+  });
+});
+
+it('izin düğmesi tarayıcıda nereye basılacağını söyler', async () => {
+  const { KisaBildirimKatmani } = require('../../presentation/components/common/KisaBildirim');
+  require('../baslangic');
+  const { Linking } = require('react-native');
+  const { findByText } = await render(<KisaBildirimKatmani />);
+  await act(async () => Linking.openSettings());
+  expect(await findByText(/adres çubuğunun/)).toBeTruthy();
+});

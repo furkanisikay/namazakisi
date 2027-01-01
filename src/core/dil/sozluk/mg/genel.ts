@@ -3,6 +3,10 @@ import type { Sozluk } from '../tr';
 
 export const genel: Sozluk['genel'] = {
   paletler: { zumrut: 'Emeraoda', okyanus: 'Ranomasina', lavanta: 'Lavanda', gunes: 'Masoandro', mercan: 'Haran-dranomasina', gece: 'Alina' },
+  tarayici: {
+    izin: 'Mba hanomezana alalana, tsindrio ny kisary eo anilan\'ny bara adiresy.',
+    hatirlatma: 'Tonga ny fampahatsiahivana raha mbola misokatra ity pejy ity ihany.',
+  },
   hakkinda: {
     uygulamaAciklamasi: "Fampiharana fanarahana ny soalat isan'andro",
     tarayicidaAcilir: "Misokatra ao amin'ny mpitety tranonkala",
