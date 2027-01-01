@@ -5,6 +5,11 @@ Bu dosyada projenin tüm önemli değişiklikleri belgelenmiştir.
 Format [Keep a Changelog](https://keepachangelog.com/tr/1.0.0/) standardına dayanmaktadır.
 [Semantik Sürümleme](https://semver.org/lang/tr/) kullanılmaktadır.
 
+## [0.102.0] - 2027-01-01
+
+### Eklendi
+- [cami] eklenen yerde hassas algılama, kat ve oda (#490)
+
 ## [0.101.2] - 2027-01-01
 
 ### Düzeltildi
