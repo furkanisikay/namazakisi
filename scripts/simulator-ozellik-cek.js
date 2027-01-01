@@ -626,7 +626,8 @@ async function sahurdaAc(dk) {
             // Tohumda anahtar acik ama bolge kurulmamis: kapatip acmak gercek kullanicinin dokunusudur.
             for (const ad of ['kapat', 'ac']) {
                 const a = await agac(`cami-ani-anahtar-${ad}`);
-                await dokun(a, /cami-bildirimi-anahtar|Çıkınca/i, `cami anahtari ${ad}`, { bekle: 3000 });
+                // Yalniz anahtarin kendisi: ayni adi tasiyan yazi dokunusu anahtari cevirmiyor.
+                await dokun(a.filter((o) => o.AXUniqueId === 'cami-bildirimi-anahtar'), /./, `cami anahtari ${ad}`, { bekle: 3000 });
             }
             await bekle(8000);
             cek('90-cami-ani-anahtar');
