@@ -23,6 +23,7 @@
   <string name="widget_ayar_ayet_icerik_meal">පරිවර්තනය</string>
   <string name="widget_ayar_ayet_icerik_hat">අරාබි පාඨය (අක්ෂර කලාව)</string>
   <string name="kutu_kildim_etiket">ඉටු කළෙමි</string>
+  <string name="kutu_rekat_etiket">රකආත් ගණන් කරන්න</string>
   <string name="kisayol_kildim_kisa">ඉටු කළෙමි</string>
   <string name="kisayol_kildim_uzun">වත්මන් සලාතය ඉටු කළෙමි</string>
   <string name="kisayol_kible_kisa">කිබ්ලාව</string>

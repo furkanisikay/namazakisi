@@ -23,6 +23,7 @@
   <string name="widget_ayar_ayet_icerik_meal">तर्जुमा</string>
   <string name="widget_ayar_ayet_icerik_hat">अरबी टेक्स्ट (ख़त्ताती)</string>
   <string name="kutu_kildim_etiket">नमाज़ पढ़ ली</string>
+  <string name="kutu_rekat_etiket">रकअत गिनें</string>
   <string name="kisayol_kildim_kisa">नमाज़ पढ़ ली</string>
   <string name="kisayol_kildim_uzun">मौजूदा नमाज़ पढ़ ली</string>
   <string name="kisayol_kible_kisa">क़िबला</string>

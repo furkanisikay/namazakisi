@@ -17,6 +17,7 @@ import {
     siriDegisikliginiDinle,
     siriEkranIstegiAl,
 } from '../../../modules/expo-siri-kisayollari/src';
+import { rekatSaymayiAc } from './useBildirimGezinmesi';
 import type { RootStackParamList } from '../../navigation/AppNavigator';
 import { Logger } from '../../core/utils/Logger';
 
@@ -56,6 +57,10 @@ export function useSiriEkranIstegi(
             .then(async (ekran) => {
                 if (ekran === 'kildim') {
                     await simgedenKildim();
+                    return;
+                }
+                if (ekran === 'rekat') {
+                    if (navRef.isReady()) rekatSaymayiAc(navRef);
                     return;
                 }
                 // Kendi-özellik denetimi: düz nesnede `constructor`/`toString`/`__proto__` gibi
