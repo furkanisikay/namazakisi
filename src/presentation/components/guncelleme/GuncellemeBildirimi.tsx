@@ -44,7 +44,8 @@ import { useMetin } from '../../hooks/useMetin';
  * Guncelleme bildirimi bileseni
  * App.tsx'de NavigationContainer icine yerlestirilir
  */
-export const GuncellemeBildirimi: React.FC = () => {
+/** @param gizli Kart ekranın ana düğmesini örteceği yerde bekler; indirme dinleyicisi çalışmayı sürdürür. */
+export const GuncellemeBildirimi: React.FC<{ gizli?: boolean }> = ({ gizli = false }) => {
   const renkler = useRenkler();
   const m = useMetin().genel.guncelleme;
   const dispatch = useAppDispatch();
@@ -76,7 +77,7 @@ export const GuncellemeBildirimi: React.FC = () => {
   const yenidenBaslatGoster = indirmeTamamlandi;
 
   const gosterilsinMi =
-    (guncellemeMevcut && bilgi && !bildirimiKapatti) || yenidenBaslatGoster;
+    !gizli && ((guncellemeMevcut && bilgi && !bildirimiKapatti) || yenidenBaslatGoster);
 
   useEffect(() => {
     if (gosterilsinMi) {

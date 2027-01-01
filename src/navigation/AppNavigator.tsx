@@ -567,6 +567,7 @@ export const AppNavigator: React.FC = () => {
   const siriEkranIstegiIsle = useSiriEkranIstegi(ilkKurulum === false, navRef);
   const bildirimGezinmesiIsle = useBildirimGezinmesi(ilkKurulum === false, navRef);
   const yedekDosyasiniAc = useYedekDosyasi(navRef);
+  const [geriYukleniyor, setGeriYukleniyor] = useState(false);
   const kocOnerisi = useKocOnerisiIstegi(ilkKurulum === false);
 
   if (ilkKurulum === null) {
@@ -584,7 +585,10 @@ export const AppNavigator: React.FC = () => {
         const rota = navRef.getCurrentRoute()?.name;
         if (rota && rota !== 'AnaSayfa' && rota !== 'KurulumSihirbazi') acilisEkraniHazir();
       }}
-      onStateChange={yedekDosyasiniAc}
+      onStateChange={() => {
+        yedekDosyasiniAc();
+        setGeriYukleniyor(navRef.getCurrentRoute()?.name === 'IceAktarmaSihirbazi');
+      }}
       linking={ilkKurulum ? undefined : derinBaglantiYapilandirmasi}
     >
       <ErrorBoundary name="NavigatorBoundary">
@@ -597,8 +601,8 @@ export const AppNavigator: React.FC = () => {
         </RootStack.Navigator>
       </ErrorBoundary>
       <ErrorBoundary name="GuncellemeBoundary">
-        {/* Kurulum açılışında çıkmaz: kart sihirbazın ana düğmesini örter. */}
-        {ilkKurulum ? null : <GuncellemeBildirimi />}
+        {/* Kurulum açılışında ve geri yüklemede çıkmaz: kart sihirbazın ana düğmesini örter. */}
+        {ilkKurulum ? null : <GuncellemeBildirimi gizli={geriYukleniyor} />}
       </ErrorBoundary>
       <KildimIzinModali
         vakitAdi={kildimOnayi.onayAdayi?.vakitAdi ?? null}
