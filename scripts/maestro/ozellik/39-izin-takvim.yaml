@@ -1,0 +1,76 @@
+# tohum: ozellik
+# hazirlik: izinsiz
+# İzin kartı uçtan uca: kart → telefonun penceresi → iki kez ret → doğru ayar sayfası → izin varken kart YOK.
+appId: com.furkanisikay.namazakisi
+---
+- runFlow: _ayarlar.yaml
+- runFlow:
+    file: _liste-kaydir.yaml
+    env:
+      HEDEF: "(Vakitleri takvime ekleyin|Add prayer times to your calendar)\\..*"
+- tapOn:
+    text: "(Vakitleri takvime ekleyin|Add prayer times to your calendar)\\..*"
+- extendedWaitUntil:
+    visible:
+      id: "takvim-izin-satiri"
+    timeout: 20000
+- startRecording: ozk/39-izin-takvim
+- tapOn:
+    text: "(İzin verin|Allow)"
+- extendedWaitUntil:
+    visible:
+      id: "izin-devam"
+    timeout: 10000
+- waitForAnimationToEnd:
+    timeout: 5000
+- takeScreenshot: ozk/39-izin-1-kart
+- tapOn:
+    id: "izin-devam"
+- extendedWaitUntil:
+    visible:
+      id: "com.android.permissioncontroller:id/permission_allow_button"
+    timeout: 10000
+- takeScreenshot: ozk/39-izin-2-telefonun-penceresi
+- tapOn:
+    id: "com.android.permissioncontroller:id/permission_deny.*"
+# Ret: kart sessizce kapanır, satır yerinde durur.
+- extendedWaitUntil:
+    notVisible:
+      id: "izin-devam"
+    timeout: 10000
+- stopRecording
+- takeScreenshot: ozk/39-izin-3-ret
+- tapOn:
+    text: "(İzin verin|Allow)"
+- tapOn:
+    id: "izin-devam"
+- tapOn:
+    id: "com.android.permissioncontroller:id/permission_deny.*"
+- extendedWaitUntil:
+    notVisible:
+      id: "izin-devam"
+    timeout: 10000
+# Telefon artık soramıyor: kart dokunulacak satırı gösterir, düğme ayarları açar.
+- tapOn:
+    text: "(İzin verin|Allow)"
+- extendedWaitUntil:
+    visible:
+      id: "izin-devam"
+    timeout: 10000
+- runFlow:
+    when:
+      visible:
+        id: "izin-ayar-satiri"
+    commands:
+      - waitForAnimationToEnd:
+          timeout: 5000
+      - takeScreenshot: ozk/39-izin-4-ayar-karti
+- tapOn:
+    id: "izin-devam"
+- waitForAnimationToEnd:
+    timeout: 5000
+- takeScreenshot: ozk/39-izin-5-ayar-sayfasi
+- back
+- waitForAnimationToEnd:
+    timeout: 4000
+- takeScreenshot: ozk/39-izin-6-donus

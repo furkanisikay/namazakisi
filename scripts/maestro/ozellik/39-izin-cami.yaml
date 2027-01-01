@@ -1,0 +1,50 @@
+# tohum: ozellik
+# hazirlik: izinsiz
+# Arka plan konumu ve Rahatsız Etmeyin kartları; "Şimdi değil" yalnız kartı kapatır.
+appId: com.furkanisikay.namazakisi
+---
+- runFlow: _ayarlar.yaml
+- runFlow:
+    file: _liste-kaydir.yaml
+    env:
+      HEDEF: "(Namazda sessiz|Silent during prayer)\\..*"
+- tapOn:
+    text: "(Namazda sessiz|Silent during prayer)\\..*"
+- waitForAnimationToEnd:
+    timeout: 4000
+- takeScreenshot: ozk/39-cami-0-sayfa
+- scrollUntilVisible:
+    element: "(Erişim verin|Grant access)"
+    direction: DOWN
+    timeout: 60000
+    waitToSettleTimeoutMs: 1500
+    optional: true
+- tapOn:
+    text: "(Ayarları açın|Open settings)"
+- extendedWaitUntil:
+    visible:
+      id: "izin-karti-cami"
+    timeout: 10000
+- waitForAnimationToEnd:
+    timeout: 5000
+- takeScreenshot: ozk/39-cami-1-konum-karti
+- tapOn:
+    id: "izin-vazgec"
+- extendedWaitUntil:
+    notVisible:
+      id: "izin-karti-cami"
+    timeout: 10000
+- tapOn:
+    text: "(Erişim verin|Grant access)"
+- extendedWaitUntil:
+    visible:
+      id: "izin-karti-dnd"
+    timeout: 10000
+- waitForAnimationToEnd:
+    timeout: 5000
+- takeScreenshot: ozk/39-cami-2-sessiz-karti
+- tapOn:
+    id: "izin-devam"
+- waitForAnimationToEnd:
+    timeout: 5000
+- takeScreenshot: ozk/39-cami-3-ayar-sayfasi
