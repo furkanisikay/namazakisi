@@ -40,7 +40,7 @@ const AYET = /ayeti g.rseli/i, DUVAR = /Foto.raf.n. Ayarla/i, ARA = /lem Aray/i;
     await adim('panel', /Kilit ekran/i, /^Ekleyin/, { sn: 20 }); kare('PANEL');
     await adim('paylasim', /^Ekleyin/, /Kestirmeler|AirDrop|Kopyala/i); await bekle(4); const o = kare('PAYLASIM');
     const k = o.filter((q) => /^Kestirmeler$/.test(q.m) && q.y > 500).pop(); console.log('PAYLASIMDA KESTIRMELER', !!k, k && [k.x | 0, k.y | 0]);
-    if (k) { tap(k.x, k.y - 40); await dene('uygulamadan'); }
+    tap(k ? k.x : 74, k ? k.y - 40 : 710); await dene('uygulamadan');
   });
   if (!eklendi) await blok('yedek-yol', async () => { const h = `${process.env.HOME}/Library/Developer/CoreSimulator/Devices/${U}/data/tmp/Ayet.shortcut`; fs.copyFileSync('deneme/dosya/ayet.shortcut', h); sim('openurl', U, 'file://' + h); await dene('dosya'); });
   await blok('otomasyon', async () => {
@@ -48,7 +48,7 @@ const AYET = /ayeti g.rseli/i, DUVAR = /Foto.raf.n. Ayarla/i, ARA = /lem Aray/i;
     if (ON7) {
       const DEN = [['uzun', () => kosul('idb', ['ui', 'tap', '362', '277', '--duration', '0.15', '--udid', U])], ['kaydir', () => kosul('idb', ['ui', 'swipe', '347', '277', '382', '277', '--duration', '0.4', '--udid', U])], ['saga', () => tap(372, 277)], ['sola', () => tap(350, 277)]];
       for (const [ad, f] of DEN) { await ac('shortcuts://automations', /Otomasyon/, 'liste-' + ad); f(); await bekle(4); kare('anahtar-' + ad); await ac('shortcuts://automations', /Otomasyon/, 'sonra-' + ad); const p = PNG.sync.read(fs.readFileSync('/tmp/k.png')); const k = (Math.round(277 * 3) * p.width + 352 * 3) * 4; const g = p.data[k + 1] - p.data[k]; console.log('ANAHTAR', ad, g); if (g > 60) break; }
-    } else { await adim('saat', /Günün belirli/, null); await adim('hemen', /Hemen Çalıştır/, null); await adim('sonraki', /^Sonraki$/, null); await adim('sec', /^Ayet$/, null); kare('son'); await ac('shortcuts://automations', /Otomasyon/, 'otomasyonlar2'); }
+    } else { await adim('saat', /Günün belirli/, null); await adim('hemen', /Hemen Çalıştır/, null); await adim('sonraki', /^Sonraki$/, null); await adim('sec', /^Ayet(,|$)/, null) || (await bekle(60), await dok('sec-konum', /^Ayet/, 306, 464)); kare('son'); await ac('shortcuts://automations', /Otomasyon/, 'otomasyonlar2'); }
   });
   await blok('calistir', async () => {
     await don('panele-donus2'); if (!(await adim('calistir', /^İzin verin/, null, { son: true }))) await ac('shortcuts://run-shortcut?name=Ayet', /./, 'calis-adres');
