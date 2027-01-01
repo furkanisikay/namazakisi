@@ -2,6 +2,8 @@
 # hazirlik: izinsiz
 # Kamera izni verilince kart bir daha çıkmaz.
 appId: com.furkanisikay.namazakisi
+env:
+  IZINSIZ: "1"
 ---
 - runFlow: _acilis.yaml
 - tapOn: "(Kıble|Qibla)"

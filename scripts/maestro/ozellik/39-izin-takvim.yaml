@@ -2,12 +2,20 @@
 # hazirlik: izinsiz
 # İzin kartı uçtan uca: kart → telefonun penceresi → iki kez ret → doğru ayar sayfası → izin varken kart YOK.
 appId: com.furkanisikay.namazakisi
+env:
+  IZINSIZ: "1"
 ---
 - runFlow: _ayarlar.yaml
 - runFlow:
     file: _liste-kaydir.yaml
     env:
-      HEDEF: "(Vakitleri takvime ekleyin|Add prayer times to your calendar)\\..*"
+      HEDEF: "(Namaz vakitleri|Prayer times)\\..*"
+- tapOn:
+    text: "(Namaz vakitleri|Prayer times)\\..*"
+- scrollUntilVisible:
+    element: "(Vakitleri takvime ekleyin|Add prayer times to your calendar)\\..*"
+    direction: DOWN
+    timeout: 60000
 - tapOn:
     text: "(Vakitleri takvime ekleyin|Add prayer times to your calendar)\\..*"
 - extendedWaitUntil:

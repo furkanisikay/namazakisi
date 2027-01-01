@@ -2,6 +2,8 @@
 # hazirlik: izinsiz
 # Arka plan konumu ve Rahatsız Etmeyin kartları; "Şimdi değil" yalnız kartı kapatır.
 appId: com.furkanisikay.namazakisi
+env:
+  IZINSIZ: "1"
 ---
 - runFlow: _ayarlar.yaml
 - runFlow:
@@ -13,12 +15,6 @@ appId: com.furkanisikay.namazakisi
 - waitForAnimationToEnd:
     timeout: 4000
 - takeScreenshot: ozk/39-cami-0-sayfa
-- scrollUntilVisible:
-    element: "(Erişim verin|Grant access)"
-    direction: DOWN
-    timeout: 60000
-    waitToSettleTimeoutMs: 1500
-    optional: true
 - tapOn:
     text: "(Ayarları açın|Open settings)"
 - extendedWaitUntil:
@@ -35,7 +31,7 @@ appId: com.furkanisikay.namazakisi
       id: "izin-karti-cami"
     timeout: 10000
 - tapOn:
-    text: "(Erişim verin|Grant access)"
+    text: "(Açın|Turn on)"
 - extendedWaitUntil:
     visible:
       id: "izin-karti-dnd"
