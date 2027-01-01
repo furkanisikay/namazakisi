@@ -56,6 +56,9 @@ export const saat: Sozluk['saat'] = {
     namazModuAyarlari: 'បើកការកំណត់មុខងារសឡាត',
   },
   sayfa: {
+    ekranKoruyucu: 'ធាតុរក្សាអេក្រង់',
+    ekranKoruyucuOzet: 'បង្ហាញម៉ោងសឡាត ពេលកំពុងសាកថ្ម',
+    hizliAyarlar: 'បន្ថែមទៅការកំណត់រហ័ស',
     akilliSaat: 'នាឡិកាឆ្លាតវៃ',
     appleWatchOzet: 'កន្លែងដែលការដាស់រោទ៍',
     saatOzet: 'កន្លែងដែលការដាស់រោទ៍ និងអានឮៗ',

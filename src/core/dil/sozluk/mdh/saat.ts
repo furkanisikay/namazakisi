@@ -56,6 +56,9 @@ export const saat: Sozluk['saat'] = {
     namazModuAyarlari: 'Bukatan su setting nu Mode a sambayang',
   },
   sayfa: {
+    ekranKoruyucu: 'Screen saver',
+    ekranKoruyucuOzet: 'Pedpailay sa manga wakto a sambayang amayka ped-charge',
+    hizliAyarlar: 'Isama sa Quick Settings',
     akilliSaat: 'Smartwatch',
     appleWatchOzet: 'Endaw pedtunog su kapabangun',
     saatOzet: 'Endaw pedtunog su kapabangun endu su kabatya',

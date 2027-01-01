@@ -90,6 +90,7 @@ android/.kotlin/
 /wear/.gradle/
 /wear/build/
 /wear/app/build/
+/wear/kadran/build/
 /wear/.kotlin/
 /wear/local.properties
 # Android TV panosu (bağımsız Gradle kökü, issue #286)

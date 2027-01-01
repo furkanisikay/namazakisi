@@ -56,6 +56,9 @@ export const saat: Sozluk['saat'] = {
     namazModuAyarlari: 'සලාත් ප්‍රකාර සැකසීම් විවෘත කරන්න',
   },
   sayfa: {
+    ekranKoruyucu: 'තිර සුරැකුම',
+    ekranKoruyucuOzet: 'ආරෝපණය වන විට සලාත් වේලාවන් පෙන්වයි',
+    hizliAyarlar: 'ක්ෂණික සැකසීම් වෙත එක් කරන්න',
     akilliSaat: 'ස්මාර්ට් ඔරලෝසුව',
     appleWatchOzet: 'අවදි කිරීම නාද වන තැන',
     saatOzet: 'අවදි කිරීම නාද වන සහ හඬින් කියවන තැන',

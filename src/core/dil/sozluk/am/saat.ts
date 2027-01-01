@@ -56,6 +56,9 @@ export const saat: Sozluk['saat'] = {
     namazModuAyarlari: 'የሶላት ሁነታ ቅንብሮችን ክፈት',
   },
   sayfa: {
+    ekranKoruyucu: 'የማያ ገፅ ማቆያ',
+    ekranKoruyucuOzet: 'ስልኩ ኃይል ሲሞላ የሰላት ሰዓቶችን ያሳያል',
+    hizliAyarlar: 'ወደ ፈጣን ቅንብሮች ያክሉ',
     akilliSaat: 'ስማርት ሰዓት',
     appleWatchOzet: 'መቀስቀሻው የት እንደሚደውል',
     saatOzet: 'መቀስቀሻው የት እንደሚደውል እና የት ጮክ ብሎ እንደሚያነብ',
