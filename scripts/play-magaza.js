@@ -31,6 +31,7 @@
  */
 const crypto = require('crypto');
 const fs = require('fs');
+const { editSilinirseYenile } = require('./play-tekrar');
 const https = require('https');
 const path = require('path');
 const { surumAdiEslesir } = require('./play-surum-adi');
@@ -289,7 +290,7 @@ function gorselDiliniDenetle(klasor) {
     if (beklenen !== GORSEL_DIL) throw new Error('gorseller ' + uygulamaDili + ' dilinde uretilmis; ' + GORSEL_DIL + ' kaydina yuklenmez (--dil ' + (beklenen || '?') + ' verin)');
 }
 
-(async () => {
+async function calistir() {
     const mod = process.argv[2];
     const MODLAR = ['oku', 'yaz', 'diller', 'diller-deneme', 'surumler', 'uretime-al', 'aab-yukle', 'cihaz-kareleri', 'tv-ekle', 'gorseller'];
     if (!MODLAR.includes(mod)) {
@@ -654,7 +655,9 @@ function gorselDiliniDenetle(klasor) {
     } finally {
         if (saltOkur) await api('DELETE', '/edits/' + editId).catch(() => {});
     }
-})().catch((e) => {
+}
+
+editSilinirseYenile(calistir).catch((e) => {
     console.error('HATA', e.message);
     process.exit(1);
 });
