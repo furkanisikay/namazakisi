@@ -49,6 +49,9 @@ else
 fi
 adb logcat -d | grep -iE 'watchface|dwf|marketplace' | tail -60 > "$CIKIS/kurulum.log"
 
+# Imaj imzali, `adb root` yok → cihaz dili Ingilizce kalir; yuvalarin dili uygulamanin dilidir.
+adb shell cmd locale set-app-locales "$PAKET" --locales "${TOHUM_DIL:-tr}"
+
 # Telefonun gonderecegi yuk: kadrani secmeden ONCE, yuvalar ilk istekte dolsun.
 node scripts/saat/saat-tohum-yuku.js /tmp/saat_veri.xml
 adb push /tmp/saat_veri.xml /data/local/tmp/saat_veri.xml

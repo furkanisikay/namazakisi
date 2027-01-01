@@ -21,57 +21,6 @@
         <Font family="SYNC_TO_DEVICE" size="112" weight="THIN" color="#ffe8e8e8"/>
       </TimeText>
     </DigitalClock>
-    <ComplicationSlot x="0" y="0" width="450" height="450" slotId="0" supportedTypes="RANGED_VALUE EMPTY" isCustomizable="FALSE">
-      <DefaultProviderPolicy primaryProvider="com.furkanisikay.namazakisi/com.furkanisikay.namazakisi.saat.komplikasyon.GunlukIlerlemeKomplikasyonServisi" primaryProviderType="RANGED_VALUE" defaultSystemProvider="EMPTY" defaultSystemProviderType="EMPTY"/>
-      <BoundingArc centerX="225" centerY="225" width="426" height="426" thickness="24" startAngle="0" endAngle="360" direction="CLOCKWISE"/>
-      <Complication type="RANGED_VALUE">
-        <PartDraw x="0" y="0" width="450" height="450">
-          <Variant mode="AMBIENT" target="alpha" value="0"/>
-          <Arc centerX="225" centerY="225" width="426" height="426" startAngle="5" endAngle="67" direction="CLOCKWISE"><Stroke color="#ff1e2a21" thickness="10" cap="ROUND"/></Arc>
-        </PartDraw>
-        <PartDraw x="0" y="0" width="450" height="450">
-          <Variant mode="AMBIENT" target="alpha" value="0"/>
-          <Transform target="alpha" value="[COMPLICATION.RANGED_VALUE_VALUE] &gt;= 1 ? 255 : 0"/>
-          <Arc centerX="225" centerY="225" width="426" height="426" startAngle="5" endAngle="67" direction="CLOCKWISE"><Stroke color="#ff66bb6a" thickness="10" cap="ROUND"/></Arc>
-        </PartDraw>
-        <PartDraw x="0" y="0" width="450" height="450">
-          <Variant mode="AMBIENT" target="alpha" value="0"/>
-          <Arc centerX="225" centerY="225" width="426" height="426" startAngle="77" endAngle="139" direction="CLOCKWISE"><Stroke color="#ff1e2a21" thickness="10" cap="ROUND"/></Arc>
-        </PartDraw>
-        <PartDraw x="0" y="0" width="450" height="450">
-          <Variant mode="AMBIENT" target="alpha" value="0"/>
-          <Transform target="alpha" value="[COMPLICATION.RANGED_VALUE_VALUE] &gt;= 2 ? 255 : 0"/>
-          <Arc centerX="225" centerY="225" width="426" height="426" startAngle="77" endAngle="139" direction="CLOCKWISE"><Stroke color="#ff66bb6a" thickness="10" cap="ROUND"/></Arc>
-        </PartDraw>
-        <PartDraw x="0" y="0" width="450" height="450">
-          <Variant mode="AMBIENT" target="alpha" value="0"/>
-          <Arc centerX="225" centerY="225" width="426" height="426" startAngle="149" endAngle="211" direction="CLOCKWISE"><Stroke color="#ff1e2a21" thickness="10" cap="ROUND"/></Arc>
-        </PartDraw>
-        <PartDraw x="0" y="0" width="450" height="450">
-          <Variant mode="AMBIENT" target="alpha" value="0"/>
-          <Transform target="alpha" value="[COMPLICATION.RANGED_VALUE_VALUE] &gt;= 3 ? 255 : 0"/>
-          <Arc centerX="225" centerY="225" width="426" height="426" startAngle="149" endAngle="211" direction="CLOCKWISE"><Stroke color="#ff66bb6a" thickness="10" cap="ROUND"/></Arc>
-        </PartDraw>
-        <PartDraw x="0" y="0" width="450" height="450">
-          <Variant mode="AMBIENT" target="alpha" value="0"/>
-          <Arc centerX="225" centerY="225" width="426" height="426" startAngle="221" endAngle="283" direction="CLOCKWISE"><Stroke color="#ff1e2a21" thickness="10" cap="ROUND"/></Arc>
-        </PartDraw>
-        <PartDraw x="0" y="0" width="450" height="450">
-          <Variant mode="AMBIENT" target="alpha" value="0"/>
-          <Transform target="alpha" value="[COMPLICATION.RANGED_VALUE_VALUE] &gt;= 4 ? 255 : 0"/>
-          <Arc centerX="225" centerY="225" width="426" height="426" startAngle="221" endAngle="283" direction="CLOCKWISE"><Stroke color="#ff66bb6a" thickness="10" cap="ROUND"/></Arc>
-        </PartDraw>
-        <PartDraw x="0" y="0" width="450" height="450">
-          <Variant mode="AMBIENT" target="alpha" value="0"/>
-          <Arc centerX="225" centerY="225" width="426" height="426" startAngle="293" endAngle="355" direction="CLOCKWISE"><Stroke color="#ff1e2a21" thickness="10" cap="ROUND"/></Arc>
-        </PartDraw>
-        <PartDraw x="0" y="0" width="450" height="450">
-          <Variant mode="AMBIENT" target="alpha" value="0"/>
-          <Transform target="alpha" value="[COMPLICATION.RANGED_VALUE_VALUE] &gt;= 5 ? 255 : 0"/>
-          <Arc centerX="225" centerY="225" width="426" height="426" startAngle="293" endAngle="355" direction="CLOCKWISE"><Stroke color="#ff66bb6a" thickness="10" cap="ROUND"/></Arc>
-        </PartDraw>
-      </Complication>
-    </ComplicationSlot>
     <ComplicationSlot x="70" y="216" width="310" height="76" slotId="1" supportedTypes="LONG_TEXT SHORT_TEXT EMPTY">
       <DefaultProviderPolicy primaryProvider="com.furkanisikay.namazakisi/com.furkanisikay.namazakisi.saat.komplikasyon.VakitKomplikasyonServisi" primaryProviderType="LONG_TEXT" defaultSystemProvider="EMPTY" defaultSystemProviderType="EMPTY"/>
       <BoundingRoundBox x="0" y="0" width="310" height="76" cornerRadius="38"/>
@@ -137,6 +86,59 @@
         <PartImage x="32" y="18" width="48" height="48" tintColor="#ff66bb6a"><Variant mode="AMBIENT" target="alpha" value="150"/>
           <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]"/>
         </PartImage>
+      </Complication>
+    </ComplicationSlot>
+    <!-- Halka EN SONDA: dokunus ilk uyan yuvaya gider, icteki yuvalar once gelmeli. Sinir oval: tam daire
+         BoundingArc halkayi Wear OS 6 emulatorunde kirpti. -->
+    <ComplicationSlot x="0" y="0" width="450" height="450" slotId="0" supportedTypes="RANGED_VALUE EMPTY" isCustomizable="FALSE">
+      <DefaultProviderPolicy primaryProvider="com.furkanisikay.namazakisi/com.furkanisikay.namazakisi.saat.komplikasyon.GunlukIlerlemeKomplikasyonServisi" primaryProviderType="RANGED_VALUE" defaultSystemProvider="EMPTY" defaultSystemProviderType="EMPTY"/>
+      <BoundingOval x="0" y="0" width="450" height="450"/>
+      <Complication type="RANGED_VALUE">
+        <PartDraw x="0" y="0" width="450" height="450">
+          <Variant mode="AMBIENT" target="alpha" value="0"/>
+          <Arc centerX="225" centerY="225" width="426" height="426" startAngle="5" endAngle="67" direction="CLOCKWISE"><Stroke color="#ff2f3d33" thickness="10" cap="ROUND"/></Arc>
+        </PartDraw>
+        <PartDraw x="0" y="0" width="450" height="450">
+          <Variant mode="AMBIENT" target="alpha" value="0"/>
+          <Transform target="alpha" value="[COMPLICATION.RANGED_VALUE_VALUE] &gt;= 1 ? 255 : 0"/>
+          <Arc centerX="225" centerY="225" width="426" height="426" startAngle="5" endAngle="67" direction="CLOCKWISE"><Stroke color="#ff66bb6a" thickness="10" cap="ROUND"/></Arc>
+        </PartDraw>
+        <PartDraw x="0" y="0" width="450" height="450">
+          <Variant mode="AMBIENT" target="alpha" value="0"/>
+          <Arc centerX="225" centerY="225" width="426" height="426" startAngle="77" endAngle="139" direction="CLOCKWISE"><Stroke color="#ff2f3d33" thickness="10" cap="ROUND"/></Arc>
+        </PartDraw>
+        <PartDraw x="0" y="0" width="450" height="450">
+          <Variant mode="AMBIENT" target="alpha" value="0"/>
+          <Transform target="alpha" value="[COMPLICATION.RANGED_VALUE_VALUE] &gt;= 2 ? 255 : 0"/>
+          <Arc centerX="225" centerY="225" width="426" height="426" startAngle="77" endAngle="139" direction="CLOCKWISE"><Stroke color="#ff66bb6a" thickness="10" cap="ROUND"/></Arc>
+        </PartDraw>
+        <PartDraw x="0" y="0" width="450" height="450">
+          <Variant mode="AMBIENT" target="alpha" value="0"/>
+          <Arc centerX="225" centerY="225" width="426" height="426" startAngle="149" endAngle="211" direction="CLOCKWISE"><Stroke color="#ff2f3d33" thickness="10" cap="ROUND"/></Arc>
+        </PartDraw>
+        <PartDraw x="0" y="0" width="450" height="450">
+          <Variant mode="AMBIENT" target="alpha" value="0"/>
+          <Transform target="alpha" value="[COMPLICATION.RANGED_VALUE_VALUE] &gt;= 3 ? 255 : 0"/>
+          <Arc centerX="225" centerY="225" width="426" height="426" startAngle="149" endAngle="211" direction="CLOCKWISE"><Stroke color="#ff66bb6a" thickness="10" cap="ROUND"/></Arc>
+        </PartDraw>
+        <PartDraw x="0" y="0" width="450" height="450">
+          <Variant mode="AMBIENT" target="alpha" value="0"/>
+          <Arc centerX="225" centerY="225" width="426" height="426" startAngle="221" endAngle="283" direction="CLOCKWISE"><Stroke color="#ff2f3d33" thickness="10" cap="ROUND"/></Arc>
+        </PartDraw>
+        <PartDraw x="0" y="0" width="450" height="450">
+          <Variant mode="AMBIENT" target="alpha" value="0"/>
+          <Transform target="alpha" value="[COMPLICATION.RANGED_VALUE_VALUE] &gt;= 4 ? 255 : 0"/>
+          <Arc centerX="225" centerY="225" width="426" height="426" startAngle="221" endAngle="283" direction="CLOCKWISE"><Stroke color="#ff66bb6a" thickness="10" cap="ROUND"/></Arc>
+        </PartDraw>
+        <PartDraw x="0" y="0" width="450" height="450">
+          <Variant mode="AMBIENT" target="alpha" value="0"/>
+          <Arc centerX="225" centerY="225" width="426" height="426" startAngle="293" endAngle="355" direction="CLOCKWISE"><Stroke color="#ff2f3d33" thickness="10" cap="ROUND"/></Arc>
+        </PartDraw>
+        <PartDraw x="0" y="0" width="450" height="450">
+          <Variant mode="AMBIENT" target="alpha" value="0"/>
+          <Transform target="alpha" value="[COMPLICATION.RANGED_VALUE_VALUE] &gt;= 5 ? 255 : 0"/>
+          <Arc centerX="225" centerY="225" width="426" height="426" startAngle="293" endAngle="355" direction="CLOCKWISE"><Stroke color="#ff66bb6a" thickness="10" cap="ROUND"/></Arc>
+        </PartDraw>
       </Complication>
     </ComplicationSlot>
   </Scene>
