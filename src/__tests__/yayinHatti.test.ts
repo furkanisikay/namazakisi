@@ -176,6 +176,12 @@ describe('Play edit yarışı', () => {
     expect(is).toHaveBeenCalledTimes(2);
   });
 
+  test('süresi dolan edit de yeniden denenir', async () => {
+    const doldu = new Error('paket yuklenemedi: 400 {"message":"This edit has expired, please create a new Edit."}');
+    const is = jest.fn().mockRejectedValueOnce(doldu).mockResolvedValueOnce('tamam');
+    await expect(editSilinirseYenile(is, { bekleMs: 0 })).resolves.toBe('tamam');
+  });
+
   test('sınırlı dener; başka hata yinelenmez', async () => {
     const hep = jest.fn().mockRejectedValue(silindi);
     await expect(editSilinirseYenile(hep, { bekleMs: 0 })).rejects.toThrow('deleted');
