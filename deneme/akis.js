@@ -21,30 +21,34 @@ const blok = async (ad, f) => { console.log('==', ad); try { await f(); } catch 
 const AYET = /ayeti g.rseli/i, DUVAR = /Foto.raf.n. Ayarla/i, ARA = /lem Aray/i;
 (async () => {
   await bekle(30); if (await gorun(/^İzin Ver$/, 20)) await adim('izin', /^İzin Ver$/);
-  await blok('kestirme', async () => {
-    await ac('shortcuts://', /Kestirmeler/, 'arsiv');
-    await ac('shortcuts://create-shortcut', /Yeni Kestirme/, 'yeni');
-    await adim('arama', ARA, null); await yaz('Namaz', AYET, 'ara-ayet');
-    await adim('eylem1', AYET, null, { son: true });
-    await adim('arama2', ARA, null, { son: true }); await yaz('duvar', DUVAR, 'ara-duvar');
-    await adim('eylem2', DUVAR, null, { son: true });
-    kosul('idb', ['ui', 'swipe', '220', '560', '220', '900', '--duration', '0.5', '--udid', U]); await bekle(4); kare('hazir');
-    tap(375, 901);
-    await bekle(10); kare('calisti');
-    for (let i = 0; i < 3; i++) if (await gorun(/İzin Ver$/, 12)) await adim(`onay${i}`, /İzin Ver$/); else break;
-    await bekle(8); kare('bitti');
-    kosul('idb', ['ui', 'button', 'LOCK', '--udid', U]); await bekle(4); kosul('idb', ['ui', 'button', 'LOCK', '--udid', U]); await bekle(5); kare('kilit');
-    kosul('idb', ['ui', 'button', 'HOME', '--udid', U]); await bekle(4); kare('ana');
-  });
+  const iki = async (o) => {
+    await adim(`${o}arama`, ARA, null, { son: true }); await yaz('Namaz', AYET, `${o}ara-ayet`); await adim(`${o}eylem1`, AYET, null, { son: true });
+    await adim(`${o}arama2`, ARA, null, { son: true }); await yaz('duvar', DUVAR, `${o}ara-duvar`); await adim(`${o}eylem2`, DUVAR, null, { son: true });
+    const g = await gorun(/Olarak Ayarla/, 8); const y = g ? g[g.length - 1].y : 338; tap(376, y); await bekle(3); const a = kare(`${o}ayrinti`);
+    const t = a.find((q) => /nizleme/i.test(q.m)); if (t) { tap(392, t.y); await bekle(3); kare(`${o}onizleme-kapali`); } else console.log('ONIZLEME YOK');
+  };
   await blok('otomasyon', async () => {
+    sim('terminate', U, 'com.furkanisikay.namazakisi');
     await ac('shortcuts://create-automation', /Kişisel Otomasyon/, 'otomasyon');
-    await adim('saat', /Günün belirli/, /Hemen Çalıştır|Sonraki|Onay/); 
-    kosul('idb', ['ui', 'swipe', '246', '470', '246', '385', '--duration', '0.6', '--udid', U]); await bekle(3); kare('saat-ileri');
-    await adim('hemen', /Hemen Çalıştır/); kosul('idb', ['ui', 'swipe', '100', '800', '100', '500', '--duration', '0.6', '--udid', U]); await bekle(2);
-    const b = await gorun(/Bildir$/, 10); if (b) tap(390, b[0].y); await bekle(2); kare('bildir');
-    await adim('sonraki', /^(Sonraki|İleri)$/, /Kestirme/); await bekle(4); kare('secim');
-    await adim('son', /Yeni Kestirme/, null, { son: true });
-    kosul('idb', ['ui', 'button', 'LOCK', '--udid', U]);
-    for (let i = 0; i < 6; i++) { await bekle(45); kosul('idb', ['ui', 'button', 'HOME', '--udid', U]); await bekle(3); kare(`bekle${i}`); kosul('idb', ['ui', 'button', 'LOCK', '--udid', U]); }
+    await adim('saat', /Günün belirli/, /Hemen Çalıştır|Sonraki|Onay/);
+    for (let i = 0; i < 3; i++) { kosul('idb', ['ui', 'swipe', '246', '480', '246', '395', '--duration', '0.6', '--udid', U]); await bekle(2); } kare('saat-ileri');
+    await adim('hemen', /Hemen Çalıştır/);
+    await adim('sonraki', /^(Sonraki|İleri)$/, /Kestirme/);
+    await adim('yarat', /Kestirme Yarat/, null);
+    await iki('o-');
+    const b = (await gorun(/^(Bitti|Tamam)$/, 4)); if (b) tap(b[0].x, b[0].y); else tap(402, 84);
+    await bekle(5); kare('kaydet');
+    kosul('idb', ['ui', 'button', 'HOME', '--udid', U]); await bekle(2); kosul('idb', ['ui', 'button', 'LOCK', '--udid', U]);
+    for (let i = 0; i < 9; i++) { await bekle(60); kosul('idb', ['ui', 'button', 'LOCK', '--udid', U]); await bekle(4); kare(`bekle${i}`); kosul('idb', ['ui', 'button', 'LOCK', '--udid', U]); }
+    kosul('idb', ['ui', 'button', 'HOME', '--udid', U]); await bekle(2); kosul('idb', ['ui', 'button', 'HOME', '--udid', U]); await bekle(4);
+  });
+  await blok('kestirme', async () => {
+    await ac('shortcuts://create-shortcut', /Yeni Kestirme/, 'yeni');
+    await iki('');
+    tap(375, 901); await bekle(8); kare('calisti');
+    for (let i = 0; i < 3; i++) if (await gorun(/İzin Ver$/, 12)) await adim(`onay${i}`, /İzin Ver$/); else break;
+    await bekle(15); kare('bitti'); const v = await gorun(/^Bitti$/, 4); if (v) { tap(v[0].x, v[0].y); await bekle(6); kare('onizleme-bitti'); }
+    kosul('idb', ['ui', 'button', 'LOCK', '--udid', U]); await bekle(4); kosul('idb', ['ui', 'button', 'LOCK', '--udid', U]); await bekle(6); kare('kilit');
+    kosul('idb', ['ui', 'button', 'HOME', '--udid', U]); await bekle(4); kare('ana');
   });
 })();

@@ -24,6 +24,14 @@ for f in ('WorkflowKit','WorkflowUI','ActionKit'):
     for l,v in oku(p).items():
       if isinstance(v,dict): d.setdefault(l,{}).update({a:v[a] for a in ANA if a in v})
   print('DIL',f,json.dumps(d,ensure_ascii=False))
+  import re
+  H={}
+  for p in glob.glob(W+f+'.framework/*.lproj/Localizable.strings'): H[p.split('/')[-2][:-6]]=oku(p)
+  for p in glob.glob(W+f+'.framework/Localizable.loctable'):
+    for l,v in oku(p).items():
+      if isinstance(v,dict): H.setdefault(l,{}).update(v)
+  for k,v in H.get('tr',{}).items():
+    if isinstance(v,str) and len(v)<60 and re.search(r'nizlemeyi G|Kestirme Yarat|lem Aray|Kilitli Ekran|Hemen Çal|^Sonraki$',v): print('CUMLE',f,json.dumps([k,{l:x.get(k) for l,x in H.items()}],ensure_ascii=False))
 D
 echo "== SIMULATOR"
 UDID=$(xcrun simctl list devices available -j | python3 -c 'import json,sys;d=json.load(sys.stdin)["devices"];print([c["udid"] for k in sorted(d) if "iOS" in k for c in d[k] if c["name"].endswith("Pro Max")][-1])')
