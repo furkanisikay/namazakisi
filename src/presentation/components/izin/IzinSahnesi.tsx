@@ -52,7 +52,15 @@ const Televizyon: React.FC<{ kaydir?: number; children?: React.ReactNode }> = ({
     </G>
 );
 
-export const IzinSahnesi: React.FC<{ tur: IzinTuru; en: number; verildi: boolean }> = ({ tur, en, verildi }) => {
+export const IzinSahnesi: React.FC<{
+    tur: IzinTuru;
+    en: number;
+    verildi: boolean;
+    /** Kart yükselmeye başladı; hareket onunla başlar. */
+    basla: boolean;
+    /** Resim çizilmeye hazır (resmi olmayan sahne hemen hazırdır). */
+    onHazir: () => void;
+}> = ({ tur, en, verildi, basla, onHazir }) => {
     const m = useMetin();
     const azalt = useHareketAzalt();
     const b = (n: number) => (n * en) / EN;
@@ -60,15 +68,20 @@ export const IzinSahnesi: React.FC<{ tur: IzinTuru; en: number; verildi: boolean
     const onay = React.useRef(new Animated.Value(0)).current;
 
     React.useEffect(() => {
+        if (!RESIMLER[tur]) onHazir();
+    }, [onHazir, tur]);
+
+    React.useEffect(() => {
         if (azalt) {
             t.setValue(1);
             return;
         }
         t.setValue(0);
+        if (!basla) return;
         const a = Animated.timing(t, { toValue: 1, duration: 700, delay: 380, easing: EGRI.giris, useNativeDriver: true });
         a.start();
         return () => a.stop();
-    }, [azalt, t, tur]);
+    }, [azalt, basla, t, tur]);
 
     React.useEffect(() => {
         if (!verildi) return;
@@ -236,7 +249,7 @@ export const IzinSahnesi: React.FC<{ tur: IzinTuru; en: number; verildi: boolean
             importantForAccessibility="no-hide-descendants"
             pointerEvents="none"
         >
-            {RESIMLER[tur] ? <Image source={RESIMLER[tur]} style={tur === 'dnd' ? st.dikResim : st.resim} resizeMode="cover" fadeDuration={0} /> : null}
+            {RESIMLER[tur] ? <Image source={RESIMLER[tur]} style={tur === 'dnd' ? st.dikResim : st.resim} resizeMode="cover" fadeDuration={0} onLoadEnd={onHazir} /> : null}
             {katmanlar[tur]()}
             <Animated.View
                 style={{

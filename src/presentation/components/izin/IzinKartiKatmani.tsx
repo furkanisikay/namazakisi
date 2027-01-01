@@ -25,6 +25,8 @@ import { IzinSahnesi } from './IzinSahnesi';
 
 const GIRIS_MS = 420;
 const CIKIS_MS = 260;
+/** Kart, sahnenin resmi hazır olunca yükselir; resim gecikirse en çok bu kadar beklenir. */
+const HAZIRLIK_MS = 500;
 /** "İzin verildi" onayının görünme süresi. */
 const ONAY_MS = 1400;
 /** iOS, kapanmakta olan pencere bitmeden yenisini sunamaz (kod okuyucu kartın ardından açılır). */
@@ -89,13 +91,21 @@ const Kart: React.FC<{ istek: IzinIstegi; onKapandi: (verildi: boolean) => void 
     const azaltRef = React.useRef(azalt);
     azaltRef.current = azalt;
 
+    // Erken başlarsa yavaş telefonda kart boş sahneyle, pencere tam boyuna ulaşmadan yerine oturup zıplıyordu.
+    const [hazir, setHazir] = React.useState(false);
+    const hazirla = React.useCallback(() => setHazir(true), []);
     React.useEffect(() => {
-        if (azaltRef.current) y.setValue(1);
-        else Animated.timing(y, { toValue: 1, duration: GIRIS_MS, easing: EGRI.giris, useNativeDriver: true }).start();
+        const enGec = setTimeout(hazirla, HAZIRLIK_MS);
         return () => {
+            clearTimeout(enGec);
             if (zamanlayici.current) clearTimeout(zamanlayici.current);
         };
-    }, [y]);
+    }, [hazirla]);
+    React.useEffect(() => {
+        if (!hazir || kapaniyor.current) return;
+        if (azaltRef.current) y.setValue(1);
+        else Animated.timing(y, { toValue: 1, duration: GIRIS_MS, easing: EGRI.giris, useNativeDriver: true }).start();
+    }, [hazir, y]);
 
     const kapat = React.useCallback(
         (sonuc: boolean) => {
@@ -175,7 +185,7 @@ const Kart: React.FC<{ istek: IzinIstegi; onKapandi: (verildi: boolean) => void 
                     ]}
                 >
                     <ScrollView bounces={false} contentContainerStyle={{ paddingBottom: 16 + alt }}>
-                        <IzinSahnesi tur={tur} en={en} verildi={verildi} />
+                        <IzinSahnesi tur={tur} en={en} verildi={verildi} basla={hazir} onHazir={hazirla} />
                         <View style={{ paddingHorizontal: 24, paddingTop: 20 }}>
                             <Text accessibilityRole="header" style={[st.baslik, { color: renkler.metin }]}>{kart.baslik}</Text>
                             <Text style={[st.cumle, { color: renkler.metinIkincil }]}>{kart.cumle}</Text>

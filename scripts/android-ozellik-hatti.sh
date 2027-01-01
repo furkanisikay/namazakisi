@@ -358,6 +358,8 @@ hazirlik_uygula() {
         adb shell pm clear-permission-flags "$PAKET" "android.permission.$a" user-set user-fixed >/dev/null 2>&1 || true
       done
       adb shell cmd notification disallow_dnd "$PAKET" || true
+      # Onceki akisin actigi ayar sayfasi yiginda kalmasin ("geri" uygulamaya donsun).
+      adb shell am force-stop com.android.settings || true
       for a in window_animation_scale transition_animation_scale animator_duration_scale; do
         adb shell settings put global "$a" 1
       done

@@ -18,6 +18,20 @@ env:
     text: "(Konum|Location)\\..*"
 - waitForAnimationToEnd:
     timeout: 3000
+# Yolculuk ayari yalniz otomatik konumda gorunur; gecis konum kartini acar.
+- tapOn: "(Otomatik \\(GPS\\)|Automatic \\(GPS\\)).*"
+- extendedWaitUntil:
+    visible:
+      id: "izin-karti-konum"
+    timeout: 15000
+- tapOn:
+    id: "izin-devam"
+- tapOn:
+    id: "com.android.permissioncontroller:id/permission_allow_foreground_only_button"
+- extendedWaitUntil:
+    notVisible:
+      id: "izin-karti-konum"
+    timeout: 20000
 - scrollUntilVisible:
     element:
       text: "(Yolculukta vakitleri güncelleyin|Update prayer times when traveling)"
@@ -27,6 +41,7 @@ env:
     waitToSettleTimeoutMs: 1500
 - tapOn:
     text: "(Yolculukta vakitleri güncelleyin|Update prayer times when traveling)"
+    index: 1
 - extendedWaitUntil:
     visible:
       id: "izin-karti-yol"

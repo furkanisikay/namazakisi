@@ -32,7 +32,7 @@ env:
     commands:
       - tapOn:
           text: "(Takvim çakışması uyarısı|Calendar clash alert)"
-          index: 0
+          index: 1
 - extendedWaitUntil:
     visible:
       id: "izin-karti-takvim"
