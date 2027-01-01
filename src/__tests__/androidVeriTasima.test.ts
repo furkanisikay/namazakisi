@@ -37,8 +37,9 @@ it('kayıtlar yalnız telefondan telefona taşınır, buluta ve adb yedeğine ç
   ]);
 });
 
+// `src/web` Android paketine girmez, anahtarları taşınmaz.
 it('her anahtar için karar verilmiştir: taşınır ya da varışta silinir', () => {
-  const kaynak = execSync("grep -rhoE --include=*.ts --include=*.tsx --exclude-dir=__tests__ \"@namaz_akisi/[a-z_]+\" src App.tsx", {
+  const kaynak = execSync("grep -rhoE --include=*.ts --include=*.tsx --exclude-dir=__tests__ --exclude-dir=web \"@namaz_akisi/[a-z_]+\" src App.tsx", {
     cwd: join(__dirname, '../..'),
     encoding: 'utf8',
   });
