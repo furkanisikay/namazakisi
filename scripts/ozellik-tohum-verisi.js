@@ -598,6 +598,8 @@ function ozellikTohumVerisi({ varyant = 'ozellik', tema = 'acik', boylam, kendiY
             yerler['kullanici:deneme'] = { durum: 'normal', ad: 'Deneme mescidi', lat, lng, kendi: true };
             // Deneme gunlugu tani klasorune duser (bolge kuruldu mu, olay geldi mi).
             depo['@namazakisi:debug_enabled'] = 'true';
+            // Anahtar KAPALI baslar: deneme onu kullanici gibi acar, bolgeler o an kurulur.
+            depo['@namaz_akisi/ios_cami_bildirimi'] = JSON.stringify({ aktif: false });
         }
         depo['@namaz_akisi/ios_cami_yerleri'] = JSON.stringify(yerler);
     }

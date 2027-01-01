@@ -623,12 +623,11 @@ async function sahurdaAc(dk) {
             await temizAcilis('cami', ['--kendi-yer', MESCIT]);
             if (!(await ayarlaraGit())) return;
             if (!(await kaydirarakDokun(new RegExp(`^${m('Namazda sessiz')}\\.`, 'i'), 'namazda sessiz satiri', 'cami-ani', { bekle: 4000 }))) return;
-            // Tohumda anahtar acik ama bolge kurulmamis: kapatip acmak gercek kullanicinin dokunusudur.
-            for (const ad of ['kapat', 'ac']) {
-                const a = await agac(`cami-ani-anahtar-${ad}`);
-                // Yalniz anahtarin kendisi: ayni adi tasiyan yazi dokunusu anahtari cevirmiyor.
-                await dokun(a.filter((o) => o.AXUniqueId === 'cami-bildirimi-anahtar'), /./, `cami anahtari ${ad}`, { bekle: 3000 });
-            }
+            // Tohumda anahtar kapali: kullanici gibi acilir, bolgeler o an kurulur. idb tap UISwitch'i cevirmez.
+            const anahtar = bul(await agac('cami-ani-anahtar'), /cami-bildirimi-anahtar/);
+            if (anahtar) await s.anahtariSurukle(anahtar);
+            const sonra = bul(await agac('cami-ani-anahtar-sonra'), /cami-bildirimi-anahtar/);
+            console.log(`  cami anahtari degeri: ${sonra ? sonra.AXValue : 'bulunamadi'}`);
             await bekle(8000);
             cek('90-cami-ani-anahtar');
             // Kurulumdan sonraki ilk dakikanin olaylari bilerek sayilmaz.
