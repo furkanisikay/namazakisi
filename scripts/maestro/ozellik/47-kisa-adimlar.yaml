@@ -36,8 +36,10 @@ appId: com.furkanisikay.namazakisi
     timeout: 5000
 - takeScreenshot: ozk/142-kutu-penceresi
 - pressKey: Back
+# Ikinci temada dugme zaten eklidir, satir "Eklendi" der.
 - tapOn:
     id: "hizli-ayar-dugme"
+    optional: true
 - waitForAnimationToEnd:
     timeout: 5000
 - takeScreenshot: ozk/143-hizli-ayar-penceresi
@@ -84,12 +86,12 @@ appId: com.furkanisikay.namazakisi
     text: "(Otomasyonlarla kullanın|Use with automations)\\..*"
 - scrollUntilVisible:
     element:
-      text: "(Öğle vakti girdi|Dhuhr time has begun).*"
+      text: "%vakit\\..*"
     direction: DOWN
     timeout: 60000
     centerElement: true
 - tapOn:
-    text: "(Öğle vakti girdi|Dhuhr time has begun).*"
+    text: "%vakit\\..*"
 - takeScreenshot: ozk/148-otomasyon-kopyalandi
 - pressKey: Back
 - pressKey: Back
