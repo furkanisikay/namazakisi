@@ -78,6 +78,12 @@ function parcaGonder(islem, tampon) {
         process.exit(1);
     }
 
+    // Yalniz bir cihazin gorselleri uretildiyse oburlerinin klasoru olmaz: magazadakiler yerinde kalir.
+    if (!yalnizDurum && !fs.existsSync(klasor)) {
+        console.log('::warning::' + klasor + ' yok, ' + TIP + ' seti degismedi.');
+        return;
+    }
+
     // Magazaya dokunmadan ONCE okunur: --degistir eskileri siler, yuklenecek kare yoksa set bos kalirdi.
     const dosyalar = yalnizDurum
         ? []
