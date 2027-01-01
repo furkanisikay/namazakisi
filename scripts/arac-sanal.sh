@@ -7,8 +7,8 @@ set -euo pipefail
 APK="$1"; CIKIS="$2"; PAKET=com.furkanisikay.namazakisi
 mkdir -p "$CIKIS"
 adb wait-for-device
-adb root >/dev/null 2>&1 || true
-adb wait-for-device
+adb unroot >/dev/null 2>&1 || true # deneme konumu iznini kabuk kullanıcısı alabilir, root alamaz
+sleep 3; adb wait-for-device
 KUL=$(adb shell am get-current-user | tr -d '\r')
 echo "kullanici: $KUL"
 adb shell pm list packages | grep -i templates || echo "UYARI: sablon cizici yok"
