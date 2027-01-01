@@ -23,6 +23,13 @@ describe('paket', () => {
     ]);
   });
 
+  it('sözü olmayan öz ayet ya da hadisle durur, yalnız sorusu olan öz sayılmaz', () => {
+    const oku = (o: unknown) => hutbePaketiniCoz({ surum: 1, hutbeler: [{ tarih: '2026-12-25', baslik: 'x', metin: ['a'], oz: o }] })?.hutbeler[0].oz;
+    const ayet = { metin: 'b', kunye: 'Haşr, 59/18' };
+    expect(oku({ sozler: [], ayet })).toEqual({ sozler: [], ayet, hadis: null, soru: null });
+    expect(oku({ sozler: [], soru: 'Ne yaptın?' })).toBeNull();
+  });
+
   it('eski haftalar kalır, aynı hafta yenilenir', () => {
     const eski = { ...BOS_ARSIV, hutbeler: [hutbe('2026-12-18'), hutbe('2026-12-11')] };
     const y = arsiveKat(eski, { kapali: false, hutbeler: [hutbe('2026-12-18', { oz }), hutbe('2026-12-25')] }, an(25));
@@ -37,19 +44,17 @@ describe('paket', () => {
 
 describe('ne zaman indirilir', () => {
   const dun = (g: number, s = 12) => an(g, s).getTime();
-  it('hafta içinde ağa çıkılmaz, perşembe öğleden sonra yenisi aranır', () => {
-    const a = { ...BOS_ARSIV, hutbeler: [hutbe('2026-12-25', { oz })], sonDeneme: dun(25) };
-    expect(hutbeIndirilsinMi(a, an(30))).toBe(false);
+  it('hafta içinde günde bir bakılır, perşembe öğleden sonra yenisi aranır', () => {
+    const a = { ...BOS_ARSIV, hutbeler: [hutbe('2026-12-25', { oz })], sonDeneme: dun(31, 11) };
+    expect(hutbeIndirilsinMi({ ...a, sonDeneme: dun(28) }, an(29, 11))).toBe(false);
+    expect(hutbeIndirilsinMi({ ...a, sonDeneme: dun(28) }, an(29))).toBe(true);
     expect(hutbeIndirilsinMi(a, an(31, 13))).toBe(false);
     expect(hutbeIndirilsinMi(a, an(31, 14))).toBe(true);
   });
-  it('beklenen hutbe yoksa saatte bir, yalnız özü yoksa 12 saatte bir denenir', () => {
+  it('beklenen hutbe yoksa saatte bir denenir', () => {
     const yok = { ...BOS_ARSIV, sonDeneme: dun(25, 11) };
     expect(hutbeIndirilsinMi(yok, an(25, 11, 30))).toBe(false);
     expect(hutbeIndirilsinMi(yok, an(25, 12))).toBe(true);
-    const ozsuz = { ...yok, hutbeler: [hutbe('2026-12-25')] };
-    expect(hutbeIndirilsinMi(ozsuz, an(25, 22))).toBe(false);
-    expect(hutbeIndirilsinMi(ozsuz, an(25, 23))).toBe(true);
   });
 });
 

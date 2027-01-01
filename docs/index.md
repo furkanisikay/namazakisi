@@ -13,7 +13,7 @@ Gizlilik odaklı, tamamen çevrimdışı ibadet asistanı.
   <a href="https://apps.apple.com/tr/app/id6813061360"><img alt="App Store'dan indirin" height="40" src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/tr-tr"></a>
 </p>
 
-Kaynak koddaki sürüm: **0.99.0** · Mağazada: Google Play: **0.73.0** · App Store: **0.73.0**
+Kaynak koddaki sürüm: **0.101.1** · Mağazada: Google Play: **0.73.0** · App Store: **0.73.0**
 <!-- OTOMATIK:BITIR magaza -->
 
 ## Ekran görüntüleri
@@ -80,17 +80,18 @@ Kaynak koddaki sürüm: **0.99.0** · Mağazada: Google Play: **0.73.0** · App 
 
 <!-- OTOMATIK:BASLA yenilikler -->
 - **Camiden çıkınca "Kıldınız mı?" diye sorar** — Vakit yakınında bir camide birkaç dakika kalınca sessiz bir bildirim gelir, çıkınca kılıp kılmadığınızı sorar. "Kıldım"a basmanız yeter, uygulama açılmaz. <sub>iOS · 0.96.0</sub>
+- **Bize yazın** — İsteğinizi ya da yaşadığınız sorunu tek sayfadan iletin. Neyin gideceğini görür, istemediğinizi çıkarırsınız. <sub>Android · iOS · 0.102.0</sub>
 - **Cuma hutbesi telefonunuzda** — Diyanet’in haftalık hutbesi gelir, internetsiz okunur. Öne çıkan sözlerini kart kart görürsünüz. <sub>Android · iOS · 0.96.0</sub>
 - **Hutbede telefona dalarsanız sessizce hatırlatır** — Cuma günü camideyken telefon birkaç dakika elinizde kalırsa ekranda tek bir uyarı görürsünüz. Ses ve titreşim yoktur. <sub>Android · 0.96.0</sub>
 - **Vakit kaçınca size göre bir yol önerir** — İşaretlerinize bakar, işinize yarayacak bir özellik varsa haftada en çok bir kez önerir. <sub>Android · iOS · 0.94.0</sub>
 - **Vakit dünyayı dolaşıp size geliyor** — Telefonunuzun ana ekranına ekleyebileceğiniz yeni kutuda, vaktin dünyada nereye ulaştığını ve size ne kadar kaldığını görürsünüz. <sub>Android · iOS · 0.93.0</sub>
 - **Yolda, sahurda ve kıblede yanınızda** — Başka şehirde vaktin ne kadar değiştiğini söyler, sahurda teheccüdü hatırlatır, kıbleye baktığınızda bekler. <sub>Android · iOS · 0.88.0</sub>
 - **İşaretlemeyi unuttuğunuz vakit serinizi bozmaz** — Kıldığınız ama işaretlemediğiniz vakti ertesi gün öğle girene kadar işaretleyebilirsiniz. Seriniz o zamana kadar bekler. <sub>Android · iOS · 0.82.0</sub>
-- **Bildirimleriniz vaktin gökyüzüyle geliyor** — Bildirimin yanında o vaktin gökyüzü durur. Basılı tutunca kart açılır, asıl haber büyük yazılır. <sub>iOS · 0.87.0</sub>
 
 <details>
-<summary>Diğer 51 özellik</summary>
+<summary>Diğer 52 özellik</summary>
 
+- **Bildirimleriniz vaktin gökyüzüyle geliyor** — Bildirimin yanında o vaktin gökyüzü durur. Basılı tutunca kart açılır, asıl haber büyük yazılır. <sub>iOS · 0.87.0</sub>
 - **Bildirimleriniz vaktin gökyüzüyle geliyor** — Her bildirimde vaktin adı ve kalan süre büyük yazılır, yanında o vaktin gökyüzü durur. Ne olduğunu okumadan anlarsınız. <sub>Android · 0.84.0</sub>
 - **Bayram namazı, teravih ve teşrik tekbiri vaktinde karşınızda** — Günü gelince ana ekranda görünürler. Dokununca nasıl kılındığını ya da ne söylendiğini görürsünüz. <sub>Android · iOS · 0.82.0</sub>
 - **Namazınızı niyetten selama adım adım izleyin** — Namaz rehberi kılacağınız namazla açılır: kaç rekât, nerede ne okunur, nasıl okunur, anlamı ne. Her hareketi üç boyutlu figür gösterir. <sub>Android · iOS · 0.96.0</sub>
@@ -107,12 +108,12 @@ Kaynak koddaki sürüm: **0.99.0** · Mağazada: Google Play: **0.73.0** · App 
 - **Allah kabul etsin** — Namazı işaretlediğinizde "Allah kabul etsin" yazar. Cuma, kandil, bayram ve Ramazan günlerinde başlıkta kısa bir selam görürsünüz. <sub>Android · iOS · 0.70.0</sub>
 - **Verileriniz tüm cihazlarınızda** — Kıldığınız namazları, seri ve kaza defterinizi kendi Google Drive alanınızda saklayıp diğer telefonunuz ya da tabletinizle eşitleyebilirsiniz. Veriler sizin belirlediğiniz parolayla şifrelenir. <sub>Android · 0.69.0</sub>
 - **Telefon ve tablet birlikte** — Tabletinizi telefonunuza ekleyin: birinde işaretlediğiniz namaz öbürüne de geçer. Hesap yok, sunucu yok; yalnız evinizin Wi-Fi ağı. <sub>Android · iOS · 0.60.0</sub>
-- **TV kıldığınız namazları da bilir** — Cihazlarım sayfasından evdeki TV’leri yönetin. İsterseniz TV, kıldığınız namazları bilir; vakit daralırken kılmadıysanız ekranın altında sessiz bir bant gösterir. <sub>Android · iOS · 0.65.0</sub>
+- **TV: Birlikte kılalım** — TV’de şehrinizi telefonsuz seçin, vakitler gökyüzüyle birlikte görünsün. Evdekileri namaza çağırmak için “Birlikte kılalım” geri sayımını başlatın, namaz rehberini büyük ekranda açın. <sub>Android · iOS · 0.101.0</sub>
 - **Vakit girince kendi sesiniz çalsın** — Her vakit için bildirim sesini ayrı seçin; telefonunuzdaki bir ses dosyasını, örneğin sevdiğiniz bir ezan kaydını da ekleyebilirsiniz. <sub>Android · 0.64.0</sub>
 - **Camide telefonunuz sessize geçsin** — Namaz odağını bir kez kurun: camiye ya da kendi belirlediğiniz bir yere varınca iPhone sessize geçer, ayrılınca eski hâline döner. <sub>iOS · 0.55.0</sub>
 - **Kıbleyi kamerayla bulun** — Kıble sekmesinde telefonunuzu dik tutup kamerayla çevrenize bakın: Kâbe işareti kıble yönünde belirir, yanında Kâbe’ye uzaklığınız yazar. Pusula açılır açılmaz döner ve titremeden akar. <sub>Android · iOS · 0.52.0</sub>
 - **Daha sade uygulama** — Daha az bildirim, gece sessiz saatler ve tüm hatırlatmalar tek sayfada. Sekmeler: Bugün, Kıble, Kaza, İlerleme, Ayarlar. <sub>Android · iOS · 0.50.0</sub>
-- **Wear OS saatinizde Namaz Akışı** — Galaxy Watch gibi Wear OS saatinizde vakti ve kalan süreyi kadranda görür, bilekten "Kıldım" der, tesbihat sayarsınız. Uyandırmanın ve sesli okumanın saatte mi telefonda mı olacağını siz seçersiniz. <sub>Android · 0.47.0</sub>
+- **Wear OS saatinizde Namaz Akışı** — Galaxy Watch gibi Wear OS saatiniz vaktin gökyüzünü gösterir; bir dokunuşla "Kıldım" der, yanlışsa hemen geri alırsınız. Kıblede seccade yönü gösterir, tesbihatı bilekten sayarsınız. <sub>Android · 0.100.0</sub>
 - **Tüm hatırlatmalar aynı ekranda** — Vakit çıkmadan, nafile, cuma, camiye gitme, yatış ve takvim hatırlatmaları aynı ekranı ve aynı seçenekleri kullanır: birden çok hatırlatma, tekrar ve sesli okuma. <sub>Android · iOS · 0.40.0</sub>
 - **Cuma namazı hatırlatması** — Her cuma, öğle vaktinden istediğiniz kadar önce hatırlatalım — camiye rahatça yetişin. <sub>Android · iOS · 0.37.0</sub>
 - **Camiye zamanında yetişin** — Camide kılmak istediğiniz vakitleri seçin; ezandan, camiye yürüme süreniz kadar önce hatırlatalım. <sub>Android · iOS · 0.37.0</sub>
@@ -120,7 +121,7 @@ Kaynak koddaki sürüm: **0.99.0** · Mağazada: Google Play: **0.73.0** · App 
 - **Nafile namaz vakitleri** — Kuşluk, evvâbîn ve teheccüd vakitlerini ana ekranda görebilir, namaz hatırlatmasındaki gibi birden çok hatırlatma kurabilirsiniz. <sub>Android · iOS · 0.34.0</sub>
 - **Hatırlatmalarda gerçek alarm** — İstediğiniz hatırlatma adımında "Gerçek alarm"ı açın: o adımda telefonunuzun alarmı çalar, sessiz moddayken de duyulur. <sub>Android · iOS · 0.34.0</sub>
 - **Kaza Defteri her hareketi hatırlıyor** — Eklediğiniz, kıldığınız ve bildirimden gelen her kaza ayrı bir satır olarak saklanır; yeniden hesapladığınızda emeğiniz kaybolmaz. İsterseniz kılınmayan farzlar namaz günü bitince kendiliğinden eklenir. <sub>Android · iOS · 0.33.0</sub>
-- **Namaz Akışı Apple Watch'ta** — İçinde bulunulan vakti ve çıkışına kalan süreyi bileğinizden görebilir, namazınızı saatten "Kıldım" diyerek işaretleyebilirsiniz. <sub>iOS · 0.31.0</sub>
+- **Namaz Akışı Apple Watch'ta** — Saatiniz vaktin gökyüzünü ve çıkışına kalan süreyi gösterir; bir dokunuşla "Kıldım" der, yanlışsa hemen geri alırsınız. <sub>iOS · 0.100.0</sub>
 - **iPhone'da kilit ekranı ve Dinamik Ada** — Vakti ve çıkışına kalan süreyi kilit ekranına, StandBy'a ve ana ekrana widget olarak ekleyebilirsiniz; vakit çıkarken, iftar ve sahura doğru, seriniz bozulmadan önce geri sayım Dinamik Ada'da görünür. <sub>iOS · 0.76.0</sub>
 - **Yolculukta bilgi kartı** — İkamet yerinizden yaklaşık 90 km uzaklaştığınızda ana ekranda, Diyanet'in yolculuk (seferîlik) fetvalarını mezhebinize göre özetleyen kısa bir bilgi kartı görürsünüz. <sub>Android · iOS · 0.31.0</sub>
 - **Sade görünüm** — Ana ekranda yalnız şu anki vakit, kalan süre ve büyük bir "Kıldım" düğmesi: büyüklerimiz için tek bakışta anlaşılan, dokununca sesli okunan bir ekran. <sub>Android · iOS · 0.31.0</sub>

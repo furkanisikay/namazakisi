@@ -117,7 +117,7 @@ const OzSeridi: React.FC<{ hutbe: Hutbe; genislik: number; kayma: Animated.Value
             key={k.metin}
             style={{ width: kartG, minHeight: 200, padding: 20, borderRadius: 24, backgroundColor: renkler.kartArkaplan, shadowColor: '#000', shadowOpacity: 0.12, shadowRadius: 10, shadowOffset: { width: 0, height: 4 }, elevation: 4 }}
           >
-            {/* Özü onaylanmamış hutbede metnin başı görünür, gerisi "Tamamı"ndadır. */}
+            {/* Özü olmayan hutbede metnin başı görünür, gerisi "Tamamı"ndadır. */}
             <Text rakamKoru numberOfLines={hutbe.oz ? undefined : 5} style={[hutbeYazisi(yaziTipi), { flexGrow: 1, fontSize: k.metin.length > 150 ? 16 : 20, lineHeight: k.metin.length > 150 ? 24 : 28, color: renkler.metin }]}>{k.metin}</Text>
             <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: 8, marginBottom: -10 }}>
               <Text rakamKoru style={{ flex: 1, fontSize: 13, color: renkler.metinIkincil }}>{k.kunye ?? ''}</Text>
