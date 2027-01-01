@@ -47,6 +47,7 @@ export const yedekleme: Sozluk['yedekleme'] = {
     inceleniyorAlt: 'Sauvegarde na bino ezali kofungwama mpe kotalelama, bozela',
     okunamadi: 'Fisye ekoki kotangama te',
     okunamadiAlt: 'Fisye oyo ezali sauvegarde ya Namaz Akışı te to ebebi. Botala malamu soki boponi fisye ya sauvegarde oyo ebongi.',
+    eskiSurum: 'Backup oyo esalemaki na version ya kala ya aplikasiɔ. Bobongisa aplikasiɔ na telefone na bino ya kala mpe bosala backup lisusu.',
     dosyaBicimi: 'Bafisye ya sauvegarde ezali na nkombo "namaz-yedek-…json" mpe esalemaka kaka na aplikasiɔ oyo.',
     mevcutGun: cogul({
       one: 'Esaleli na bino ezali sikoyo na makambo ya losambo ya mokɔlɔ {n}.',
@@ -107,6 +108,7 @@ export const yedekleme: Sozluk['yedekleme'] = {
       parola: 'Emonani ete liloba na bino ya sekrɛ ya boyokani ebongwani na esaleli mosusu. Bokoma liloba ya sika mpɔ na kokoba.',
       bozukVeri: 'Elembo ya boyokani na cloud ekoki kotangama te. Ekomamaki likolo te, mpɔ na kobatela sango na bino.',
       surumYeni: 'Elembo na cloud esalemaki na version ya sika koleka ya aplikasiɔ. Bobongisa aplikasiɔ.',
+      surumEski: 'Elembo na cloud esalemaki na version ya kala ya aplikasiɔ. Bobongisa aplikasiɔ na aparɛyi na bino mosusu mpe bofungola yango mbala moko.',
       boyutAsimi: 'Esika na bino ya cloud etondi to elembo eleki ndelo ya mosala yango.',
       bilinmiyor: 'Likambo mɔkɔ oyo bazelaki te esalemi ntango ya koyokanisa. Bomeka lisusu nsima.',
     },

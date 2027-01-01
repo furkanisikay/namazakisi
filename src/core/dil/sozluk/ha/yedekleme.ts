@@ -47,6 +47,7 @@ export const yedekleme: Sozluk['yedekleme'] = {
     inceleniyorAlt: 'Ana buɗewa da tabbatar da ajiyar madadinku, ku jira',
     okunamadi: 'Ba a iya karanta fayil ba',
     okunamadiAlt: 'Wannan fayil ba ajiyar madadi ta Namaz Akışı ba ce ko ya lalace. Ku tabbata kun zaɓi fayil ɗin da ya dace.',
+    eskiSurum: 'Tsohuwar sigar manhaja ce ta ƙirƙiri wannan ajiyar. Ku sabunta manhajar a tsohuwar wayarku, sannan ku sake yin ajiya.',
     dosyaBicimi: 'Ana sanya wa fayilolin ajiyar madadi suna "namaz-yedek-…json" kuma wannan manhaja kaɗai ke ƙirƙirar su.',
     mevcutGun: cogul({
       one: 'A yanzu naʼurarku tana da bayanan salla na kwana {n}.',
@@ -107,6 +108,7 @@ export const yedekleme: Sozluk['yedekleme'] = {
       parola: 'Da alama an canja kalmar sirrin daidaitawa a wata naʼura. Ku shigar da sabuwar kalmar sirri don ci gaba.',
       bozukVeri: 'Ba a iya karanta bayanin daidaitawa da ke gajimare ba. Ba a rubuta a kai ba, don kare bayananku.',
       surumYeni: 'Wata sabuwar sigar manhaja ce ta ƙirƙiri bayanin da ke gajimare. Ku sabunta manhajar.',
+      surumEski: "Tsohuwar sigar manhaja ce ta ƙirƙiri bayanin da ke gajimare. Ku sabunta manhajar a ɗaya na'urarku, sannan ku buɗe ta sau ɗaya.",
       boyutAsimi: 'Maʼajiyar gajimarenku ta cika ko bayanin ya wuce iyakar sabis ɗin.',
       bilinmiyor: 'An sami matsalar da ba a zata ba yayin daidaitawa. Ku sake gwadawa daga baya.',
     },

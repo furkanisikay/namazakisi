@@ -563,6 +563,7 @@ function ozellikTohumVerisi({ varyant = 'ozellik', tema = 'acik', boylam, kendiY
             saglayici: 'googleDrive',
             sonEtiket: '1',
             sonOzet: 'tohum',
+            sonZarfSurumu: 1,
             sonEsitleme: iso,
             sonHata: null,
             sonDeneme: iso,

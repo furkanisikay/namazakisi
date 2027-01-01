@@ -47,6 +47,7 @@ export const yedekleme: Sozluk['yedekleme'] = {
     inceleniyorAlt: 'Säkerhetskopian avkodas och verifieras, vänta',
     okunamadi: 'Filen kunde inte läsas',
     okunamadiAlt: 'Den här filen är ingen säkerhetskopia från Namaz Akışı eller så är den skadad. Kontrollera att du valde rätt fil.',
+    eskiSurum: 'Säkerhetskopian skapades av en äldre version av appen. Uppdatera appen på din gamla telefon och säkerhetskopiera igen.',
     dosyaBicimi: 'Säkerhetskopior heter ”namaz-yedek-…json” och skapas bara av den här appen.',
     mevcutGun: cogul({
       one: 'Din enhet har för närvarande böneposter för {n} dag.',
@@ -107,6 +108,7 @@ export const yedekleme: Sozluk['yedekleme'] = {
       parola: 'Ditt synklösenord verkar ha ändrats på en annan enhet. Ange det nya lösenordet för att fortsätta.',
       bozukVeri: 'Synkposten i molnet kunde inte läsas. Den skrevs inte över, för att skydda dina data.',
       surumYeni: 'Posten i molnet skapades av en nyare version av appen. Uppdatera appen.',
+      surumEski: 'Posten i molnet skapades av en äldre version av appen. Uppdatera appen på din andra enhet och öppna den en gång.',
       boyutAsimi: 'Ditt molnlagringsutrymme är fullt eller så överskrider posten tjänstens gräns.',
       bilinmiyor: 'Ett oväntat problem uppstod vid synk. Försök igen senare.',
     },

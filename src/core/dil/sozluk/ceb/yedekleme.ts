@@ -47,6 +47,7 @@ export const yedekleme: Sozluk['yedekleme'] = {
     inceleniyorAlt: 'Gi-decode ug gisusi ang inyong backup, paghulat kadiyot',
     okunamadi: 'Dili mabasa ang file',
     okunamadiAlt: 'Kini nga file dili Namaz Akışı nga backup o nadaot kini. Siguroha nga husto ang backup nga file nga inyong gipili.',
+    eskiSurum: 'Kini nga backup gihimo sa daan nga bersyon sa app. I-update ang app sa imong daan nga telepono ug pag-backup pag-usab.',
     dosyaBicimi: 'Ang mga backup nga file ginganlan og "namaz-yedek-…json" ug kining app lang ang mohimo niini.',
     mevcutGun: cogul({
       one: 'Ang inyong device karon adunay rekord sa Salah sulod sa {n} ka adlaw.',
@@ -107,6 +108,7 @@ export const yedekleme: Sozluk['yedekleme'] = {
       parola: 'Morag giusab sa laing device ang inyong password sa sync. Isulod ang bag-ong password aron mopadayon.',
       bozukVeri: 'Dili mabasa ang rekord sa sync sa cloud. Wala kini ilisi, aron mapanalipdan ang inyong datos.',
       surumYeni: 'Ang rekord sa cloud gihimo sa mas bag-ong bersyon sa app. I-update ang app.',
+      surumEski: 'Ang rekord sa cloud gihimo sa daan nga bersyon sa app. I-update ang app sa imong laing device ug ablihi kini kausa.',
       boyutAsimi: 'Puno na ang inyong cloud storage o milapas ang rekord sa limitasyon sa serbisyo.',
       bilinmiyor: 'Adunay wala damhang problema samtang nag-sync. Sulayi pag-usab unya.',
     },

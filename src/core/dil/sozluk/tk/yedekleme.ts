@@ -47,6 +47,7 @@ export const yedekleme: Sozluk['yedekleme'] = {
     inceleniyorAlt: 'Ätiýaçlyk nusgaňyz açylýar we barlanýar, garaşyň',
     okunamadi: 'Faýl okalmady',
     okunamadiAlt: 'Bu faýl Namaz Akışı ätiýaçlyk nusgasy däl ýa-da zaýalanan. Dogry ätiýaçlyk faýlyny saýlandygyňyzy barlaň.',
+    eskiSurum: 'Bu nusga programmanyň köne wersiýasy tarapyndan döredildi. Köne telefonyňyzda programmany täzeläp, gaýtadan nusga alyň.',
     dosyaBicimi: 'Ätiýaçlyk faýllarynyň ady "namaz-yedek-…json" bolýar we olar diňe şu programma tarapyndan döredilýär.',
     mevcutGun: cogul({
       one: 'Häzir enjamyňyzda {n} günüň namaz ýazgylary bar.',
@@ -107,6 +108,7 @@ export const yedekleme: Sozluk['yedekleme'] = {
       parola: 'Sinhronlamak parolyňyz başga enjamda üýtgedilen ýaly. Dowam etmek üçin täze paroly giriziň.',
       bozukVeri: 'Bulutdaky sinhronlamak ýazgysy okalmady. Maglumatlaryňyzy goramak üçin onuň üstünden ýazylmady.',
       surumYeni: 'Bulutdaky ýazgy programmanyň has täze wersiýasy tarapyndan döredildi. Programmany täzeläň.',
+      surumEski: 'Bulutdaky ýazgy programmanyň köne wersiýasy tarapyndan döredildi. Beýleki enjamyňyzda programmany täzeläp, bir gezek açyň.',
       boyutAsimi: 'Bulut ammaryňyz doly ýa-da ýazgy hyzmatyň çäginden geçýär.',
       bilinmiyor: 'Sinhronlananda garaşylmadyk mesele ýüze çykdy. Soňra gaýtadan synanyşyň.',
     },

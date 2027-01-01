@@ -47,6 +47,7 @@ export const yedekleme: Sozluk['yedekleme'] = {
     inceleniyorAlt: '正在解码和验证您的备份，稍候',
     okunamadi: '无法读取文件',
     okunamadiAlt: '此文件不是 Namaz Akışı 备份或已损坏。确认您选择了正确的备份文件。',
+    eskiSurum: '此备份由旧版本的应用创建。请在旧手机上更新应用，然后重新备份。',
     dosyaBicimi: '备份文件名为“namaz-yedek-…json”，只由本应用创建。',
     mevcutGun: cogul({
       other: '您的设备目前有{n}天的礼拜记录。',
@@ -106,6 +107,7 @@ export const yedekleme: Sozluk['yedekleme'] = {
       parola: '您的同步密码似乎已在另一台设备上更改。输入新密码以继续。',
       bozukVeri: '无法读取云端的同步记录。为保护您的数据，未将其覆盖。',
       surumYeni: '云端的记录由更新版本的应用创建。更新应用。',
+      surumEski: '云端的记录由旧版本的应用创建。请在您的另一台设备上更新应用，然后打开一次。',
       boyutAsimi: '您的云存储已满，或记录超出了服务的限制。',
       bilinmiyor: '同步时出现意外问题。稍后再试。',
     },

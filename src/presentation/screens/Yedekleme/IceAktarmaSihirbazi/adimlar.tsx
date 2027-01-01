@@ -143,7 +143,7 @@ export const CozumleniyorAdimi: React.FC<{ renkler: Renkler }> = ({ renkler }) =
 
 // ─── Hata ekranı (çözme hatası) ──────────────────────────────────────────────
 
-export const CozmeHatasiAdimi: React.FC<{ renkler: Renkler }> = ({ renkler }) => {
+export const CozmeHatasiAdimi: React.FC<{ renkler: Renkler; eskiSurum?: boolean }> = ({ renkler, eskiSurum }) => {
   const m = useMetin().yedekleme.sihirbaz;
   return (
   <View style={styles.merkezliIcerik}>
@@ -152,14 +152,16 @@ export const CozmeHatasiAdimi: React.FC<{ renkler: Renkler }> = ({ renkler }) =>
     </View>
     <Text style={[styles.adimBaslik, { color: renkler.metin }]}>{m.okunamadi}</Text>
     <Text style={[styles.adimAltBaslik, { color: renkler.metinIkincil }]}>
-      {m.okunamadiAlt}
+      {eskiSurum ? m.eskiSurum : m.okunamadiAlt}
     </Text>
-    <View style={[styles.hataKutu, { backgroundColor: `${renkler.bilgi}12`, borderColor: `${renkler.bilgi}40` }]}>
-      <FontAwesome5 name="info-circle" size={14} color={renkler.bilgi} />
-      <Text style={[styles.hataKutuMetin, { color: renkler.metinIkincil }]}>
-        {m.dosyaBicimi}
-      </Text>
-    </View>
+    {!eskiSurum && (
+      <View style={[styles.hataKutu, { backgroundColor: `${renkler.bilgi}12`, borderColor: `${renkler.bilgi}40` }]}>
+        <FontAwesome5 name="info-circle" size={14} color={renkler.bilgi} />
+        <Text style={[styles.hataKutuMetin, { color: renkler.metinIkincil }]}>
+          {m.dosyaBicimi}
+        </Text>
+      </View>
+    )}
   </View>
   );
 };

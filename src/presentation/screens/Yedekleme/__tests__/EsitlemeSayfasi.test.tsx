@@ -96,6 +96,7 @@ const kapaliDurum = (): EsitlemeDurumu => ({
   saglayici: null,
   sonEtiket: null,
   sonOzet: null,
+  sonZarfSurumu: 1,
   sonEsitleme: null,
   sonHata: null,
   sonDeneme: null,
@@ -241,6 +242,19 @@ describe('EsitlemeSayfasi', () => {
     });
     expect(mockKanca.baglan).toHaveBeenCalledWith('googleDrive', true);
     expect(mockKanca.esitle).toHaveBeenCalled();
+  });
+
+  it('buluttaki eski kayıt açılamıyorsa düğme yeni parola ister, parola girilmeden hiçbir şey silinmez', async () => {
+    mockKanca.durum = { ...kapaliDurum(), aktif: true, saglayici: 'googleDrive', sonHata: 'surumEski' };
+    const { getByLabelText, getAllByLabelText } = render(<EsitlemeSayfasi />);
+    fireEvent.press(getByLabelText('Buluttakini silin ve yeniden başlayın'));
+    expect(mockKanca.kur).not.toHaveBeenCalled();
+    fireEvent.changeText(getByLabelText('Parola'), 'yepyeni parola 1');
+    fireEvent.changeText(getByLabelText('Parola (tekrar)'), 'yepyeni parola 1');
+    await act(async () => {
+      fireEvent.press(getAllByLabelText('Parolayı kaydedin')[0]);
+    });
+    expect(mockKanca.kur).toHaveBeenCalledWith('googleDrive', 'yepyeni parola 1', 'sifirla');
   });
 
   it('açıkken otomatik eşitleme ayarları: sıklık ve Wi-Fi/şarj anahtarları tercihleri yazar', async () => {

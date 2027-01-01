@@ -247,10 +247,10 @@ export class TvSenkronServisi {
         const dene = async (adres: string, port: number): Promise<GonderimSonucu> => {
             const n = await CihazAgiDeposu.sonrakiN(u.aliciKimlik);
             if (n == null) return 'reddedildi';
-            const zarf = zarfla(base64Coz(u.anahtar), rastgeleBaytlar(12), u.aliciKimlik, u.uye, n, duz);
+            const zarf = await zarfla(base64Coz(u.anahtar), rastgeleBaytlar(12), u.aliciKimlik, u.uye, n, duz);
             const y = await yereleGonder(adres, port, '/esitle', JSON.stringify(zarf));
             if (y.kod === 200) {
-                yanit = this.yanitiOku(u, n, y.govde);
+                yanit = await this.yanitiOku(u, n, y.govde);
                 return 'tamam';
             }
             if (y.kod === 403) return 'reddedildi';
@@ -289,10 +289,10 @@ export class TvSenkronServisi {
         return { sonuc, yanit };
     }
 
-    private yanitiOku(u: CihazUyeligi, n: number, govde: string): TvYaniti {
+    private async yanitiOku(u: CihazUyeligi, n: number, govde: string): Promise<TvYaniti> {
         try {
             const z = JSON.parse(govde) as { iv?: string; ct?: string };
-            return z.iv && z.ct ? tvYanitiCoz(coz(base64Coz(u.anahtar), z.iv, kanalYanitAad(u.aliciKimlik, u.uye, n), z.ct)) : {};
+            return z.iv && z.ct ? tvYanitiCoz(await coz(base64Coz(u.anahtar), z.iv, kanalYanitAad(u.aliciKimlik, u.uye, n), z.ct)) : {};
         } catch {
             return {};
         }

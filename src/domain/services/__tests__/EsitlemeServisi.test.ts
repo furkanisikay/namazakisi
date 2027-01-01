@@ -27,7 +27,7 @@ import {
   UzakMeta,
 } from '../../../core/esitleme/esitlemeTipleri';
 import { KdfParametreleri, anahtarTuret } from '../../../core/esitleme/anahtarTuretme';
-import { zarfiAyristir, zarfiAc, zarfOlustur } from '../../../core/esitleme/esitlemeZarfi';
+import { ESITLEME_ZARF_SURUMU, zarfiAyristir, zarfiAc, zarfOlustur } from '../../../core/esitleme/esitlemeZarfi';
 import { icerikOzeti } from '../../../core/esitleme/esitlemeIcerigi';
 import { birlestirNamazGunleri } from '../YedekBirlestirmeServisi';
 import { EsitlemeOrtami, EsitlemeServisi, diskeUygula,
@@ -131,10 +131,10 @@ const ortam = (s: EsitlemeSaglayicisi, c: ReturnType<typeof cihaz>, a?: Uint8Arr
   simdi: () => new Date('2026-10-13T10:00:00Z'),
 });
 
-const uzaktakiIcerik = (s: SahteSaglayici, a = anahtar): YedekPayload => {
+const uzaktakiIcerik = async (s: SahteSaglayici, a = anahtar): Promise<YedekPayload> => {
   const ayr = zarfiAyristir(s.icerik as string);
   if (ayr.tur !== 'gecerli') throw new Error('zarf yok');
-  return JSON.parse(zarfiAc(ayr.zarf, a) as string);
+  return JSON.parse(await zarfiAc(ayr.zarf, a) as string);
 };
 
 describe('esitlemeTuru (motor)', () => {
@@ -144,27 +144,27 @@ describe('esitlemeTuru (motor)', () => {
       namazGunleri: { '2026-10-01': { Sabah: true } },
       ayarlar: { konum: { lat: 41 } },
     });
-    const sonuc = await esitlemeTuru(ortam(s, c), { sonEtiket: null, sonOzet: null });
+    const sonuc = await esitlemeTuru(ortam(s, c), { sonEtiket: null, sonOzet: null, sonZarfSurumu: ESITLEME_ZARF_SURUMU });
     expect(sonuc.sonuc).toEqual({ tur: 'yuklendi' });
     expect(sonuc.etiket).toBe('1');
     expect(s.icerik).not.toContain('Sabah');
-    expect(uzaktakiIcerik(s).namazGunleri).toEqual({ '2026-10-01': { Sabah: true } });
-    expect(uzaktakiIcerik(s).ayarlar).toEqual({});
+    expect((await uzaktakiIcerik(s)).namazGunleri).toEqual({ '2026-10-01': { Sabah: true } });
+    expect((await uzaktakiIcerik(s)).ayarlar).toEqual({});
   });
 
   it('UNION: iki cihaz birbirinin namazlarını alır, hiçbiri geri alınmaz; sonra iki taraf da güncel', async () => {
     const s = new SahteSaglayici();
     const telefon = cihaz({ namazGunleri: { '2026-10-01': { Sabah: true, Öğle: false } } });
     const tablet = cihaz({ namazGunleri: { '2026-10-01': { Öğle: true }, '2026-10-02': { Yatsı: true } } });
-    const telefonDurumu = { sonEtiket: null as string | null, sonOzet: null as string | null };
-    const tabletDurumu = { sonEtiket: null as string | null, sonOzet: null as string | null };
+    const telefonDurumu = { sonEtiket: null as string | null, sonOzet: null as string | null, sonZarfSurumu: ESITLEME_ZARF_SURUMU };
+    const tabletDurumu = { sonEtiket: null as string | null, sonOzet: null as string | null, sonZarfSurumu: ESITLEME_ZARF_SURUMU };
 
     const t1 = await esitlemeTuru(ortam(s, telefon), telefonDurumu);
-    Object.assign(telefonDurumu, { sonEtiket: t1.etiket, sonOzet: t1.ozet });
+    Object.assign(telefonDurumu, { sonEtiket: t1.etiket, sonOzet: t1.ozet, sonZarfSurumu: ESITLEME_ZARF_SURUMU });
 
     const t2 = await esitlemeTuru(ortam(s, tablet), tabletDurumu);
     expect(t2.sonuc).toEqual({ tur: 'indirildiVeYuklendi' });
-    Object.assign(tabletDurumu, { sonEtiket: t2.etiket, sonOzet: t2.ozet });
+    Object.assign(tabletDurumu, { sonEtiket: t2.etiket, sonOzet: t2.ozet, sonZarfSurumu: ESITLEME_ZARF_SURUMU });
     expect(tablet.al().namazGunleri).toEqual({
       '2026-10-01': { Sabah: true, Öğle: true },
       '2026-10-02': { Yatsı: true },
@@ -172,7 +172,7 @@ describe('esitlemeTuru (motor)', () => {
 
     const t3 = await esitlemeTuru(ortam(s, telefon), telefonDurumu);
     expect(t3.sonuc).toEqual({ tur: 'indirildi' });
-    Object.assign(telefonDurumu, { sonEtiket: t3.etiket, sonOzet: t3.ozet });
+    Object.assign(telefonDurumu, { sonEtiket: t3.etiket, sonOzet: t3.ozet, sonZarfSurumu: ESITLEME_ZARF_SURUMU });
     expect(telefon.al().namazGunleri['2026-10-01']).toEqual({ Sabah: true, Öğle: true });
 
     // Yakınsadı: iki taraf da artık hiçbir şey yüklemez.
@@ -185,10 +185,10 @@ describe('esitlemeTuru (motor)', () => {
   it('uzak ve yerel DEĞİŞMEDİYSE içerik indirilmez, yüklenmez', async () => {
     const s = new SahteSaglayici();
     const c = cihaz({ namazGunleri: { '2026-10-01': { Sabah: true } } });
-    const ilk = await esitlemeTuru(ortam(s, c), { sonEtiket: null, sonOzet: null });
+    const ilk = await esitlemeTuru(ortam(s, c), { sonEtiket: null, sonOzet: null, sonZarfSurumu: ESITLEME_ZARF_SURUMU });
     const okuma = s.okumaSayisi;
     const yazma = s.yazmaSayisi;
-    const sonuc = await esitlemeTuru(ortam(s, c), { sonEtiket: ilk.etiket!, sonOzet: ilk.ozet! });
+    const sonuc = await esitlemeTuru(ortam(s, c), { sonEtiket: ilk.etiket!, sonOzet: ilk.ozet!, sonZarfSurumu: ESITLEME_ZARF_SURUMU });
     expect(sonuc.sonuc).toEqual({ tur: 'guncel' });
     expect(s.okumaSayisi).toBe(okuma);
     expect(s.yazmaSayisi).toBe(yazma);
@@ -197,19 +197,19 @@ describe('esitlemeTuru (motor)', () => {
   it('uzak değişmedi ama yerel değişti: indirmeden yükler', async () => {
     const s = new SahteSaglayici();
     const c = cihaz({ namazGunleri: { '2026-10-01': { Sabah: true } } });
-    const ilk = await esitlemeTuru(ortam(s, c), { sonEtiket: null, sonOzet: null });
+    const ilk = await esitlemeTuru(ortam(s, c), { sonEtiket: null, sonOzet: null, sonZarfSurumu: ESITLEME_ZARF_SURUMU });
     await c.uygula({ ...bos(), namazGunleri: { '2026-10-01': { Öğle: true } } });
     const okuma = s.okumaSayisi;
-    const sonuc = await esitlemeTuru(ortam(s, c), { sonEtiket: ilk.etiket!, sonOzet: ilk.ozet! });
+    const sonuc = await esitlemeTuru(ortam(s, c), { sonEtiket: ilk.etiket!, sonOzet: ilk.ozet!, sonZarfSurumu: ESITLEME_ZARF_SURUMU });
     expect(sonuc.sonuc).toEqual({ tur: 'yuklendi' });
     expect(s.okumaSayisi).toBe(okuma);
-    expect(uzaktakiIcerik(s).namazGunleri['2026-10-01']).toEqual({ Sabah: true, Öğle: true });
+    expect((await uzaktakiIcerik(s)).namazGunleri['2026-10-01']).toEqual({ Sabah: true, Öğle: true });
   });
 
   it('NÖBETÇİ (B-2): uzaktan gelen bozuk içerik (null rozet, dev bonus, yabancı ad) DARALTILMIŞ uygulanır', async () => {
     const s = new SahteSaglayici();
     // Parolayı bilen ama eski/bozuk sürüm çalıştıran cihazın yükü.
-    s.icerik = zarfOlustur(
+    s.icerik = await zarfOlustur(
       JSON.stringify({
         namazGunleri: { '2026-10-01': { Sabah: true, Teheccud: true } },
         kilinanVakitler: { '2026-10-01': ['imsak', 'cop'] },
@@ -224,7 +224,7 @@ describe('esitlemeTuru (motor)', () => {
     );
     s.surum = 1;
     const c = cihaz({});
-    await esitlemeTuru(ortam(s, c), { sonEtiket: null, sonOzet: null });
+    await esitlemeTuru(ortam(s, c), { sonEtiket: null, sonOzet: null, sonZarfSurumu: ESITLEME_ZARF_SURUMU });
     expect(c.uygula).toHaveBeenCalledTimes(1);
     const gelen = c.uygula.mock.calls[0][0];
     expect(gelen.namazGunleri).toEqual({ '2026-10-01': { Sabah: true } });
@@ -240,18 +240,18 @@ describe('esitlemeTuru (motor)', () => {
     const s = new SahteSaglayici();
     const telefon = cihaz({ namazGunleri: { '2026-10-01': { Sabah: true, CopA: true } } });
     const tablet = cihaz({ namazGunleri: { '2026-10-01': { Öğle: true, CopB: true } } });
-    const telefonDurumu = { sonEtiket: null as string | null, sonOzet: null as string | null };
-    const tabletDurumu = { sonEtiket: null as string | null, sonOzet: null as string | null };
+    const telefonDurumu = { sonEtiket: null as string | null, sonOzet: null as string | null, sonZarfSurumu: ESITLEME_ZARF_SURUMU };
+    const tabletDurumu = { sonEtiket: null as string | null, sonOzet: null as string | null, sonZarfSurumu: ESITLEME_ZARF_SURUMU };
     const tur = async (c: ReturnType<typeof cihaz>, durum: typeof telefonDurumu) => {
       const t = await esitlemeTuru(ortam(s, c), durum);
-      if (t.etiket) Object.assign(durum, { sonEtiket: t.etiket, sonOzet: t.ozet });
+      if (t.etiket) Object.assign(durum, { sonEtiket: t.etiket, sonOzet: t.ozet, sonZarfSurumu: ESITLEME_ZARF_SURUMU });
       return t.sonuc;
     };
     await tur(telefon, telefonDurumu);
     await tur(tablet, tabletDurumu);
     await tur(telefon, telefonDurumu);
     // Yabancı ad buluta hiç çıkmaz.
-    expect(uzaktakiIcerik(s).namazGunleri).toEqual({ '2026-10-01': { Sabah: true, Öğle: true } });
+    expect((await uzaktakiIcerik(s)).namazGunleri).toEqual({ '2026-10-01': { Sabah: true, Öğle: true } });
     const yazmaOncesi = s.yazmaSayisi;
     for (let i = 0; i < 3; i++) {
       expect(await tur(tablet, tabletDurumu)).toEqual({ tur: 'guncel' });
@@ -264,19 +264,19 @@ describe('esitlemeTuru (motor)', () => {
     const s = new SahteSaglayici();
     s.agYok = true;
     const c = cihaz({});
-    const sonuc = await esitlemeTuru(ortam(s, c), { sonEtiket: null, sonOzet: null });
+    const sonuc = await esitlemeTuru(ortam(s, c), { sonEtiket: null, sonOzet: null, sonZarfSurumu: ESITLEME_ZARF_SURUMU });
     expect(sonuc.sonuc).toEqual({ tur: 'hata', kod: 'agYok' });
     expect(c.uygula).not.toHaveBeenCalled();
   });
 
   it('YANLIŞ parola (başka cihazda değişmiş): parolaYanlis, uzak EZİLMEZ', async () => {
     const s = new SahteSaglayici();
-    s.icerik = zarfOlustur(JSON.stringify({ ...bos(), bonusPuan: 5 }), anahtar, KDF);
+    s.icerik = await zarfOlustur(JSON.stringify({ ...bos(), bonusPuan: 5 }), anahtar, KDF);
     s.surum = 1;
     const once = s.icerik;
     const yanlis = await anahtarTuret('başka parola 999', KDF);
     const c = cihaz({});
-    const sonuc = await esitlemeTuru(ortam(s, c, yanlis), { sonEtiket: null, sonOzet: null });
+    const sonuc = await esitlemeTuru(ortam(s, c, yanlis), { sonEtiket: null, sonOzet: null, sonZarfSurumu: ESITLEME_ZARF_SURUMU });
     expect(sonuc.sonuc).toEqual({ tur: 'hata', kod: 'parolaYanlis' });
     expect(s.icerik).toBe(once);
     expect(c.uygula).not.toHaveBeenCalled();
@@ -286,34 +286,34 @@ describe('esitlemeTuru (motor)', () => {
     const s = new SahteSaglayici();
     s.icerik = 'çöp';
     s.surum = 3;
-    const sonuc = await esitlemeTuru(ortam(s, cihaz({})), { sonEtiket: null, sonOzet: null });
+    const sonuc = await esitlemeTuru(ortam(s, cihaz({})), { sonEtiket: null, sonOzet: null, sonZarfSurumu: ESITLEME_ZARF_SURUMU });
     expect(sonuc.sonuc).toEqual({ tur: 'hata', kod: 'bozukVeri' });
     expect(s.icerik).toBe('çöp');
   });
 
   it('daha YENİ sürüm uzak kayıt: surumYeni, üzerine YAZILMAZ', async () => {
     const s = new SahteSaglayici();
-    const yeni = JSON.parse(zarfOlustur('{}', anahtar, KDF));
+    const yeni = JSON.parse(await zarfOlustur('{}', anahtar, KDF));
     s.icerik = JSON.stringify({ ...yeni, surum: 99 });
     s.surum = 1;
     const once = s.icerik;
-    const sonuc = await esitlemeTuru(ortam(s, cihaz({})), { sonEtiket: null, sonOzet: null });
+    const sonuc = await esitlemeTuru(ortam(s, cihaz({})), { sonEtiket: null, sonOzet: null, sonZarfSurumu: ESITLEME_ZARF_SURUMU });
     expect(sonuc.sonuc).toEqual({ tur: 'hata', kod: 'surumYeni' });
     expect(s.icerik).toBe(once);
   });
 
   it('anahtar arka planda türetilemiyorsa ertelendi (hata değil)', async () => {
     const s = new SahteSaglayici();
-    s.icerik = zarfOlustur('{}', anahtar, KDF);
+    s.icerik = await zarfOlustur('{}', anahtar, KDF);
     s.surum = 1;
     const o = { ...ortam(s, cihaz({})), anahtarAl: async () => ({ tur: 'ertelendi' as const }) };
-    expect((await esitlemeTuru(o, { sonEtiket: null, sonOzet: null })).sonuc).toEqual({ tur: 'ertelendi' });
+    expect((await esitlemeTuru(o, { sonEtiket: null, sonOzet: null, sonZarfSurumu: ESITLEME_ZARF_SURUMU })).sonuc).toEqual({ tur: 'ertelendi' });
   });
 
   it('parola cihazda yoksa parolaGerekli', async () => {
     const s = new SahteSaglayici();
     const o = { ...ortam(s, cihaz({})), anahtarAl: async () => ({ tur: 'parolaYok' as const }) };
-    expect((await esitlemeTuru(o, { sonEtiket: null, sonOzet: null })).sonuc).toEqual({
+    expect((await esitlemeTuru(o, { sonEtiket: null, sonOzet: null, sonZarfSurumu: ESITLEME_ZARF_SURUMU })).sonuc).toEqual({
       tur: 'hata',
       kod: 'parolaGerekli',
     });
@@ -402,7 +402,7 @@ describe('EsitlemeServisi (kurulum, tur, kapatma)', () => {
     const sonuc = await EsitlemeServisi.kur({ kimlik: 'googleDrive', parola: 'yepyeni parola 1', mod: 'sifirla', uygula: jest.fn() });
     expect(sonuc).toEqual({ tur: 'yuklendi' });
     const yeniAnahtar = await anahtarTuret('yepyeni parola 1', (zarfiAyristir(s.icerik!) as { zarf: { kdf: KdfParametreleri } }).zarf.kdf);
-    expect(uzaktakiIcerik(s, yeniAnahtar).namazGunleri).toEqual({ '2026-10-01': { Sabah: true } });
+    expect((await uzaktakiIcerik(s, yeniAnahtar)).namazGunleri).toEqual({ '2026-10-01': { Sabah: true } });
   });
 
   it('ağ yokken tur sessiz hata kaydeder; arka plan fırlatmaz', async () => {
@@ -562,7 +562,7 @@ describe('karışık sürüm eşitlemesi — sonsuz karşılıklı yükleme YOK'
         if (meta && meta.etiket === son.etiket && ozet(yerel()) === son.ozet) return;
         let uzakOzet: string | null = null;
         if (meta) {
-          const gelen = uzaktakiIcerik(s);
+          const gelen = (await uzaktakiIcerik(s));
           uzakOzet = ozet(gelen);
           if (uzakOzet !== ozet(yerel())) {
             namazGunleri = birlestirNamazGunleri('akilli', namazGunleri, gelen.namazGunleri);
@@ -572,7 +572,7 @@ describe('karışık sürüm eşitlemesi — sonsuz karşılıklı yükleme YOK'
         if (uzakOzet !== ozet(yerel())) {
           // Eski yük: hareket alanı YOK.
           const yuk = { ...bos(), namazGunleri, kaza };
-          const m = await s.yaz(zarfOlustur(JSON.stringify(yuk), anahtar, KDF, new Date('2026-10-13T10:00:00Z')));
+          const m = await s.yaz(await zarfOlustur(JSON.stringify(yuk), anahtar, KDF, new Date('2026-10-13T10:00:00Z')));
           son.etiket = m.etiket;
         } else {
           son.etiket = meta?.etiket ?? null;
@@ -587,13 +587,13 @@ describe('karışık sürüm eşitlemesi — sonsuz karşılıklı yükleme YOK'
     const yeni = yeniCihaz();
     const eski = eskiCihaz();
     expect((yeni.durum().kaza as { toplamTamamlanan: number }).toplamTamamlanan).toBe(2); // gizlenen eski görüntü sayılmıyor
-    const yeniDurum = { sonEtiket: null as string | null, sonOzet: null as string | null };
+    const yeniDurum = { sonEtiket: null as string | null, sonOzet: null as string | null, sonZarfSurumu: ESITLEME_ZARF_SURUMU };
     const yeniTur = async () => {
       const t = await esitlemeTuru(
         { saglayici: s, yerelTopla: yeni.yerelTopla, uygula: yeni.uygula, anahtarAl: async () => ({ tur: 'hazir', anahtar, kdf: KDF }), simdi: () => new Date('2026-10-13T10:00:00Z') },
         yeniDurum
       );
-      if (t.etiket) Object.assign(yeniDurum, { sonEtiket: t.etiket, sonOzet: t.ozet });
+      if (t.etiket) Object.assign(yeniDurum, { sonEtiket: t.etiket, sonOzet: t.ozet, sonZarfSurumu: ESITLEME_ZARF_SURUMU });
       return t.sonuc;
     };
 
@@ -621,10 +621,10 @@ describe('karışık sürüm eşitlemesi — sonsuz karşılıklı yükleme YOK'
     await yeni.uygula({ ...bos(), namazGunleri: { '2026-10-05': { Öğle: true } } });
     const t = await esitlemeTuru(
       { saglayici: s, yerelTopla: yeni.yerelTopla, uygula: yeni.uygula, anahtarAl: async () => ({ tur: 'hazir', anahtar, kdf: KDF }), simdi: () => new Date('2026-10-13T10:00:00Z') },
-      { sonEtiket: null, sonOzet: null }
+      { sonEtiket: null, sonOzet: null, sonZarfSurumu: ESITLEME_ZARF_SURUMU }
     );
     expect(t.sonuc.tur).toBe('indirildiVeYuklendi');
-    expect(Object.keys(uzaktakiIcerik(s).namazGunleri)).toContain('2026-10-05');
+    expect(Object.keys((await uzaktakiIcerik(s)).namazGunleri)).toContain('2026-10-05');
   });
 });
 
