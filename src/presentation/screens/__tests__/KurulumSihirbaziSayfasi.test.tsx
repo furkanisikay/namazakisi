@@ -72,7 +72,6 @@ jest.mock('../../hooks/useKible', () => ({ useKible: () => ({ abone: () => () =>
 
 import { KurulumSihirbaziSayfasi } from '../KurulumSihirbaziSayfasi';
 import { cekmeAcikligi, seccadeBoyu } from '../KurulumSihirbazi/SeccadeSahnesi';
-import { zamanAsimiyla, GPS_ZAMAN_ASIMI_MS } from '../../../core/utils/zamanAsimi';
 
 const izinler: Record<string, string | null> = {};
 const navigation = { replace: jest.fn() };
@@ -122,6 +121,11 @@ beforeEach(() => {
     (AsyncStorage.setItem as jest.Mock).mockResolvedValue(undefined);
 });
 
+// Giriş sonrası gecikmeli işler (yayma, bant) sonraki teste sızmasın.
+afterEach(async () => {
+    if (navigation.replace.mock.calls.length) await new Promise((r) => setTimeout(r, 950));
+});
+
 describe('KurulumSihirbaziSayfasi', () => {
     it('konum izni varken tek dokunuşla konum bulunur, sistem sorusu açılmaz, beş vaktin saati yazılır', async () => {
         const e = await kur();
@@ -155,9 +159,9 @@ describe('KurulumSihirbaziSayfasi', () => {
         expect(rizaEylemleri()).toEqual([]);
         expect(AsyncStorage.setItem).toHaveBeenCalledWith('@namaz_akisi/ilk_kurulum_tamamlandi', 'true');
         // Bütün ayarlar bayraktan önce yazılır; konumun yayılması en sonda gelir.
+        await waitFor(() => expect(mockDispatch.mock.calls.at(-1)).toEqual([{ type: 'test/yay' }]), { timeout: 3000 });
         const sira = mockDispatch.mock.invocationCallOrder;
         expect(Math.max(...sira.slice(0, -1))).toBeLessThan((AsyncStorage.setItem as jest.Mock).mock.invocationCallOrder[0]);
-        expect(mockDispatch.mock.calls.at(-1)).toEqual([{ type: 'test/yay' }]);
         expect(mockGir).toHaveBeenCalledWith(expect.objectContaining({ aci: expect.any(Number), olcekX: expect.any(Number) }));
         expect(mockBant).not.toHaveBeenCalled();
     });
@@ -186,7 +190,7 @@ describe('KurulumSihirbaziSayfasi', () => {
             await (mockBant.mock.calls[0][0] as { geriAl: () => Promise<void> }).geriAl();
         });
         expect(muhafizEylemi()?.payload?.aktif).toBe(true);
-        expect(mockDispatch.mock.calls.at(-1)).toEqual([{ type: 'test/yay' }]);
+        await waitFor(() => expect(mockDispatch.mock.calls.at(-1)).toEqual([{ type: 'test/yay' }]), { timeout: 3000 });
     });
 
     it('kalıcı konum reddinde sistem sorusu denenmez: şehir listesi ve "Ayarları açın"', async () => {

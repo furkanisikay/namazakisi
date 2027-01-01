@@ -32,6 +32,7 @@ import { tumVakitBildirimAyarlariniGuncelle } from '../store/vakitBildirimSlice'
 import { muhafizAyarlariniGuncelle, presetAyarlariniOlustur } from '../store/muhafizSlice';
 import { konumAyarlariniGuncelle } from '../store/konumSlice';
 import { konumuYay } from '../store/konumYayma';
+import { NamazVaktiHesaplayiciServisi } from '../../domain/services/NamazVaktiHesaplayiciServisi';
 import { hesapAyariniKaydet } from '../store/hesapSlice';
 import { aktifPrayerTimes } from '../../core/vakit/aktifHesap';
 import { bolgeOnerisi } from '../../core/vakit/ulkeProfilleri';
@@ -358,10 +359,13 @@ export const KurulumSihirbaziSayfasi: React.FC<Props> = ({ navigation }) => {
                 );
                 // Bayrak EN SON: yarıda kalan kurulum bir sonraki açılışta yeniden sorulsun.
                 await AsyncStorage.setItem(DEPOLAMA_ANAHTARLARI.ILK_KURULUM_TAMAMLANDI, 'true');
-                // Açılış planlaması sihirbazdan önce varsayılan konumla koştu; geçiş beklemez.
-                void dispatch(konumuYay());
                 if (seccade.current) await seccadedenGir(seccade.current.poz());
+                // Ana ekran seçilen yerin saatleriyle açılsın; bildirimlerin planı aşağıda yenilenir.
+                if (yer) NamazVaktiHesaplayiciServisi.getInstance().yapilandir({ latitude: yer.lat, longitude: yer.lng });
                 navigation.replace('MainTabs');
+                // Açılış planlaması sihirbazdan önce varsayılan konumla koştu. Ana ekran çizildikten
+                // sonra yenilenir: aynı anda koşarsa seccade ekranda saniyelerce bekler.
+                setTimeout(() => void dispatch(konumuYay()), BANT_GECIKMESI_MS);
                 if (!istedi || !izinli) setTimeout(() => vazgecisBandi(dispatch), BANT_GECIKMESI_MS);
             } catch (error) {
                 Logger.error('KurulumSihirbazi', 'Kurulum tamamlanamadı', error);
@@ -369,7 +373,7 @@ export const KurulumSihirbaziSayfasi: React.FC<Props> = ({ navigation }) => {
                 setMesgul(false);
             }
         },
-        [bildirimIstekBaslat, bildirimIzinDurumu, dispatch, navigation],
+        [bildirimIstekBaslat, bildirimIzinDurumu, dispatch, navigation, yer],
     );
 
     // ─── Görünüm ─────────────────────────────────────────────────────────────

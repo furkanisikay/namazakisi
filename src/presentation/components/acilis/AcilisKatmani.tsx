@@ -33,10 +33,29 @@ const EN_KISA_SERIM_MS = 600;
 const AGIR_SERIM_MS = 2400;
 const EN_UZUN_MS = 7000;
 const GIRIS_MS = 430;
+/** Serili seccade bu kadar görünür, sonra içeri girilir. */
+const DURUS_MS = 120;
+/** Sistem açılış ekranının solması (App.tsx `SplashScreen.setOptions`). */
+const LOGO_SOLMA_MS = 180;
+const SAKIN_KARE_MS = 50;
+const SAKIN_SINIR_MS = 600;
 const RESIM_YEDEK_MS = 400;
 
 const EGRI_GIRIS = Easing.bezier(0.6, 0, 0.2, 1);
 const EGRI_YERLES = Easing.bezier(0.45, 0, 0.55, 1);
+
+/**
+ * Native animasyon zamana bağlıdır: ana iş parçacığı meşgulken başlarsa kareler atlanır, seccade
+ * serilmeden serili görünür. Kareler akmaya başlayınca (en geç sınırda) başlatılır.
+ */
+function kareAkinca(is: () => void, once = Date.now(), ilk = once, akan = 0): void {
+    requestAnimationFrame(() => {
+        const simdi = Date.now();
+        const sayi = simdi - once <= SAKIN_KARE_MS ? akan + 1 : 0;
+        if (sayi >= 2 || simdi - ilk >= SAKIN_SINIR_MS) is();
+        else kareAkinca(is, simdi, ilk, sayi);
+    });
+}
 
 interface Sahne {
     vakit: SeccadeVakti;
@@ -85,7 +104,7 @@ export const AcilisKatmani: React.FC = () => {
     const azaltRef = React.useRef(azalt);
     azaltRef.current = azaltRef.current || azalt;
     /** Oynayan sahnenin durumu; her yeni sahnede baştan kurulur. */
-    const akis = React.useRef({ hazir: false, basladi: 0, tamamlandi: false, saat: undefined as ReturnType<typeof setTimeout> | undefined }).current;
+    const akis = React.useRef({ hazir: false, basladi: 0, serimBasi: 0, serili: false, tamamlandi: false, saat: undefined as ReturnType<typeof setTimeout> | undefined }).current;
 
     const kapat = React.useCallback(() => {
         clearTimeout(akis.saat);
@@ -97,7 +116,7 @@ export const AcilisKatmani: React.FC = () => {
 
     /** Alttaki ekran hazır: seccade tamamlanır ve mihraptan içeri girilir. */
     const iceriGir = React.useCallback(() => {
-        if (!akis.basladi || akis.tamamlandi) return;
+        if (!akis.serimBasi || akis.tamamlandi) return;
         akis.tamamlandi = true;
         clearTimeout(akis.saat);
         if (azaltRef.current) {
@@ -105,10 +124,22 @@ export const AcilisKatmani: React.FC = () => {
             Animated.timing(opaklik, { toValue: 0, duration: 200, useNativeDriver: true }).start(kapat);
             return;
         }
-        const kalan = Math.max(220, EN_KISA_SERIM_MS - (Date.now() - akis.basladi));
-        Animated.timing(serim, { toValue: 1, duration: kalan, easing: Easing.out(Easing.quad), useNativeDriver: true }).start(() => {
-            setGiriyor(true);
-            Animated.timing(giris, { toValue: 1, duration: GIRIS_MS, delay: 80, easing: EGRI_GIRIS, useNativeDriver: true }).start(kapat);
+        kareAkinca(() => {
+            const serimMs = akis.serili ? 0 : Math.max(220, EN_KISA_SERIM_MS - (Date.now() - akis.serimBasi));
+            const toplam = serimMs + DURUS_MS + GIRIS_MS;
+            // İkisi birlikte başlar (giriş kendi süresinin başında bekler): arada JS'e dönülmez, meşgulse seccade donmaz.
+            const bekleme = (toplam - GIRIS_MS) / toplam;
+            // Dokunma ancak mihrap açılırken geçer: örtülü düğmeye kazara basılmasın.
+            setTimeout(() => setGiriyor(true), toplam - GIRIS_MS);
+            Animated.parallel([
+                Animated.timing(serim, { toValue: 1, duration: serimMs, easing: Easing.out(Easing.quad), useNativeDriver: true }),
+                Animated.timing(giris, {
+                    toValue: 1,
+                    duration: toplam,
+                    easing: (t) => (t <= bekleme ? 0 : EGRI_GIRIS((t - bekleme) / (1 - bekleme))),
+                    useNativeDriver: true,
+                }),
+            ]).start(kapat);
         });
     }, [akis, giris, kapat, opaklik, serim]);
 
@@ -116,16 +147,29 @@ export const AcilisKatmani: React.FC = () => {
         (s: Sahne) => {
             if (akis.basladi) return;
             akis.basladi = Date.now();
-            akis.saat = setTimeout(iceriGir, EN_UZUN_MS);
+            akis.saat = setTimeout(() => {
+                akis.hazir = true;
+                iceriGir();
+            }, EN_UZUN_MS);
             SplashScreen.hide();
             if (s.kurulum) {
+                akis.serimBasi = akis.basladi;
+                akis.serili = true;
                 const kaplandi = s.kurulum.kaplandi;
                 Animated.timing(tam, { toValue: 1, duration: azaltRef.current ? 0 : GIRIS_MS, easing: EGRI_YERLES, useNativeDriver: true }).start(kaplandi);
                 return;
             }
             if (azaltRef.current) serim.setValue(1);
-            else Animated.timing(serim, { toValue: 0.9, duration: AGIR_SERIM_MS, easing: Easing.out(Easing.cubic), useNativeDriver: true }).start();
-            if (akis.hazir) iceriGir();
+            setTimeout(
+                () =>
+                    kareAkinca(() => {
+                        akis.serimBasi = Date.now();
+                        if (akis.hazir) iceriGir();
+                        else if (!azaltRef.current)
+                            Animated.timing(serim, { toValue: 0.9, duration: AGIR_SERIM_MS, easing: Easing.out(Easing.cubic), useNativeDriver: true }).start();
+                    }),
+                LOGO_SOLMA_MS,
+            );
         },
         [akis, iceriGir, serim, tam],
     );
@@ -139,7 +183,7 @@ export const AcilisKatmani: React.FC = () => {
                 } else if (olay.tur === 'gec') {
                     kapat();
                 } else {
-                    Object.assign(akis, { hazir: false, basladi: 0, tamamlandi: false });
+                    Object.assign(akis, { hazir: false, basladi: 0, serimBasi: 0, serili: false, tamamlandi: false });
                     serim.setValue(1);
                     tam.setValue(0);
                     giris.setValue(0);
@@ -186,7 +230,9 @@ export const AcilisKatmani: React.FC = () => {
     const en = Math.min(width, height * 0.8);
     const buyut = Math.max(4.7, (2 * width) / en);
     const poz = sahne.kurulum?.poz;
-    const acil = giris.interpolate({ inputRange: [0, 0.35], outputRange: [1, 0], extrapolate: 'clamp' });
+    // Yazı önce söner, sonra zemin: ana ekrandaki aynı vakit ve süreyle üst üste binmez.
+    const yaziOpakligi = giris.interpolate({ inputRange: [0, 0.08], outputRange: [1, 0], extrapolate: 'clamp' });
+    const acil = giris.interpolate({ inputRange: [0.08, 0.4], outputRange: [1, 0], extrapolate: 'clamp' });
     const zemin = poz ? Animated.multiply(tam, acil) : acil;
     const ara = (kucuk: number, buyuk: number) => tam.interpolate({ inputRange: [0, 1], outputRange: [kucuk, buyuk] });
     const olcek = giris.interpolate({ inputRange: [0, 0.92, 1], outputRange: [1, buyut, buyut * 1.08] });
@@ -197,7 +243,7 @@ export const AcilisKatmani: React.FC = () => {
         <Animated.View testID="acilis-katmani" pointerEvents={giriyor ? 'none' : 'auto'} style={[StyleSheet.absoluteFill, stil.kok, { opacity: opaklik }]}>
             <Animated.View style={[StyleSheet.absoluteFill, { backgroundColor: renkler.arkaplan, opacity: zemin }]} />
             {sahne.sure ? (
-                <Animated.View style={[stil.yazi, { width: icGenislik, top: height * 0.4, opacity: acil }]}>
+                <Animated.View style={[stil.yazi, { width: icGenislik, top: height * 0.4, opacity: yaziOpakligi }]}>
                     <Text numberOfLines={1} adjustsFontSizeToFit style={[stil.ad, { color: renkler.metin }]}>
                         {ad}
                     </Text>
