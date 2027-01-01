@@ -211,7 +211,7 @@ function surumNotunuOku(surum, ek = '') {
 }
 
 /**
- * Yeni surum ic test kanalindaki eskisinin yerini alir; paket Play'de durur ama kanalda gorunmez.
+ * Yeni surum ic test kanalindaki eskisinin yerini alir; eski paket Play'de birkac gun daha yazilabilir kalir.
  * O zaman kodlar notun ustundeki "Play kodu: 123,456" satirindan okunur.
  */
 function nottakiKodlar(surum, ek = '') {
@@ -363,6 +363,9 @@ function gorselDiliniDenetle(klasor) {
         }
 
         if (mod === 'surumler') {
+            // Yalniz bu listedeki kodlar bir kanala yazilabilir (`uretime-al`).
+            const b = await api('GET', '/edits/' + editId + '/bundles');
+            console.log('YAZILABILIR PAKETLER: ' + ((b.j && b.j.bundles) || []).map((x) => x.versionCode).join(','));
             const t = await api('GET', '/edits/' + editId + '/tracks');
             for (const kanal of (t.j && t.j.tracks) || []) {
                 console.log('=== KANAL: ' + kanal.track + ' ===');

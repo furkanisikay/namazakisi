@@ -20,6 +20,54 @@ sonraki sürümde üslup kayar.
 
 Dil başına not: Türkçe `#### X.Y.Z`, İngilizce `#### X.Y.Z [en-US]` (saat için `#### X.Y.Z (saat) [en-US]`). İngilizce not, varsayılan kayıt dili İngilizce olduğundan kendi notu olmayan dillerde gösterilir; yazılmazsa betik yalnız Türkçeyi gönderir.
 
+#### 0.102.0
+
+Üretimdeki önceki sürüm 0.73.0; not 0.74.0 ile 0.102.0 arasını kapsar. iPhone'a özgü bildirimler girmez. Alt kattaki mescidi tanıma (0.102.0), dünya kutuları (0.93.0) ve Bize yazın sınıra sığmadığı için girmedi.
+
+Play kodu: 1798768385,1798769006
+
+```
+- Sık kaçan vakit için yol önerir: sabah alarmı, sesli okuma.
+- Namaz rehberi: bütün namazlar sesli ve üç boyutlu.
+- Haftanın cuma hutbesi telefonunuzda, internetsiz okunur.
+- Oruç günlerinizi seçin, sizi sahura kaldıralım.
+- İşaretlemeyi unuttuğunuz vakti ertesi gün öğleye kadar işaretleyin.
+- Cemaatle kıldıysanız "Kıldım"ı basılı tutun.
+- Kaza Defteri kazaların biteceği günü gösterir.
+- Günün ayeti ve kısa bilgiler için üç widget.
+- Televizyon ekranları yenilendi.
+```
+
+#### 0.102.0 [en-US]
+
+```
+- Often miss a prayer? Get a suggestion, such as a Fajr alarm.
+- Prayer guide: every prayer in 3D with audio.
+- Read the weekly Friday sermon offline.
+- Pick your fasting days and we wake you for suhoor.
+- Forgot to mark a prayer? You have until Dhuhr the next day.
+- Prayed in congregation? Hold "I've prayed".
+- The Qada log shows the day you will finish.
+- Three widgets for the verse of the day and short facts.
+- The TV app has a new look.
+```
+
+#### 0.102.0 (saat)
+
+Play kodu: 1798768384
+
+```
+- Saat ekranları yeni tasarımıyla geldi.
+- Hatırlatma, uyandırma, kıble ve "Kıldım" düzeltildi.
+```
+
+#### 0.102.0 (saat) [en-US]
+
+```
+- New design for the watch screens.
+- Fixes for reminders, wake-up, qibla and "I've prayed".
+```
+
 #### 0.95.0
 
 Üretimdeki önceki sürüm 0.73.0; not 0.74.0 ile 0.95.0 arasını kapsar. iPhone'a özgü geri sayımlar girmez. Saat uygulamasının kodu bu arada değişmedi. Bayram, teravih, teşrik (0.82.0) ve geçmiş aylar (0.75.0) sınıra sığmadığı için girmedi.
