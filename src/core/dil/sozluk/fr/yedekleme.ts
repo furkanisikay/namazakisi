@@ -47,6 +47,7 @@ export const yedekleme: Sozluk['yedekleme'] = {
     inceleniyorAlt: 'Votre sauvegarde est en cours de décodage et de vérification, veuillez patienter',
     okunamadi: 'Fichier illisible',
     okunamadiAlt: 'Ce fichier n’est pas une sauvegarde Namaz Akışı ou il est endommagé. Vérifiez que vous avez choisi le bon fichier de sauvegarde.',
+    eskiSurum: 'Cette sauvegarde a été créée par une ancienne version de l’application. Mettez l’application à jour sur votre ancien téléphone, puis refaites une sauvegarde.',
     dosyaBicimi: 'Les fichiers de sauvegarde sont nommés « namaz-yedek-…json » et ne sont créés que par cette application.',
     mevcutGun: cogul({
       one: 'Votre appareil contient actuellement des prières enregistrées sur {n} jour.',
@@ -112,7 +113,7 @@ export const yedekleme: Sozluk['yedekleme'] = {
       parola: 'Votre mot de passe de synchronisation semble avoir été modifié sur un autre appareil. Saisissez le nouveau mot de passe pour continuer.',
       bozukVeri: 'L’enregistrement de synchronisation dans le cloud est illisible. Il n’a pas été remplacé, afin de protéger vos données.',
       surumYeni: 'L’enregistrement dans le cloud a été créé par une version plus récente de l’application. Mettez l’application à jour.',
-      surumEski: 'Cette sauvegarde a été créée par une ancienne version de l’application. Mettez l’application à jour sur votre ancien téléphone, puis refaites une sauvegarde.',
+      surumEski: 'L’enregistrement dans le cloud a été créé par une ancienne version de l’application. Mettez l’application à jour sur votre autre appareil et ouvrez-la une fois.',
       boyutAsimi: 'Votre espace cloud est plein ou l’enregistrement dépasse la limite du service.',
       bilinmiyor: 'Un problème inattendu est survenu pendant la synchronisation. Réessayez plus tard.',
     },

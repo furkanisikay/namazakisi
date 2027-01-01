@@ -451,11 +451,19 @@ export const EsitlemeServisi = {
     if (!saglayici || !saglayici.yapilandirildiMi()) return { tur: 'hata', kod: 'yapilandirilmamis' };
     try {
       if (arg.mod === 'sifirla') await saglayici.sil();
+      const onceki = await durumuOku();
       const kayit = await saglayici.oku();
       let kdf: KdfParametreleri;
       let anahtar: Uint8Array;
-      if (kayit) {
-        const ayr = zarfiAyristir(kayit.icerik);
+      const ayr = kayit ? zarfiAyristir(kayit.icerik) : null;
+      // iPhone, telefon yedeğinden kurulunca parola gelmez ama son tur bilgisi gelir: eski
+      // biçimli kaydı en son bu cihaz bıraktıysa içeriği yereldedir, tur yeniden yazar.
+      const birlesmisEski =
+        ayr?.tur === 'surumEski' &&
+        onceki.saglayici === arg.kimlik &&
+        onceki.sonOzet !== null &&
+        onceki.sonEtiket === kayit?.etiket;
+      if (ayr && !birlesmisEski) {
         if (ayr.tur === 'bozuk') return { tur: 'hata', kod: 'bozukVeri' };
         if (ayr.tur !== 'gecerli') return { tur: 'hata', kod: ayr.tur };
         kdf = ayr.zarf.kdf;
@@ -466,14 +474,13 @@ export const EsitlemeServisi = {
         anahtar = await anahtarTuret(arg.parola, kdf);
       }
       await EsitlemeAnahtarDeposu.kaydet(arg.parola, kdf, anahtar);
-      const onceki = await durumuOku();
       await durumuYaz({
         ...onceki,
         aktif: true,
         saglayici: arg.kimlik,
         // Yeni kurulum ya da yeni parola: önceki tur bilgisi geçersiz.
-        sonEtiket: null,
-        sonOzet: null,
+        sonEtiket: birlesmisEski ? onceki.sonEtiket : null,
+        sonOzet: birlesmisEski ? onceki.sonOzet : null,
         sonHata: null,
       });
     } catch (e) {

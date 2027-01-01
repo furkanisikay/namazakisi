@@ -47,6 +47,7 @@ export const yedekleme: Sozluk['yedekleme'] = {
     inceleniyorAlt: 'Vahana sy hamarinina ny tahirinao, miandrasa kely',
     okunamadi: 'Tsy voavaky ny rakitra',
     okunamadiAlt: "Tsy tahiry Namaz Akışı ity rakitra ity na simba izy. Hamarino fa ny rakitra tahiry marina no nofidinao.",
+    eskiSurum: "Dikan'ny fampiharana taloha no namorona ity tahiry ity. Havaozy amin'ny findainao taloha ny fampiharana, dia manaova tahiry indray.",
     dosyaBicimi: 'Ny rakitra tahiry dia atao hoe « namaz-yedek-…json » ary ity fampiharana ity ihany no mamorona azy.',
     mevcutGun: cogul({
       one: "Misy firaketana soalat ho an'ny andro {n} ao amin'ny fitaovanao amin'izao.",
@@ -107,7 +108,7 @@ export const yedekleme: Sozluk['yedekleme'] = {
       parola: "Toa novaina tamin'ny fitaovana hafa ny tenimiafinao fampifanarahana. Ampidiro ny tenimiafina vaovao raha hanohy.",
       bozukVeri: "Tsy voavaky ny firaketana fampifanarahana any amin'ny rahona. Tsy nosoloina izy, mba hiarovana ny angon-drakitrao.",
       surumYeni: "Dikan'ny fampiharana vaovao kokoa no namorona ny firaketana any amin'ny rahona. Havaozy ny fampiharana.",
-      surumEski: "Dikan'ny fampiharana taloha no namorona ity tahiry ity. Havaozy amin'ny findainao taloha ny fampiharana, dia manaova tahiry indray.",
+      surumEski: "Dikan'ny fampiharana taloha no namorona ny firaketana any amin'ny rahona. Havaozy amin'ny fitaovanao hafa ny fampiharana, dia sokafy indray mandeha.",
       boyutAsimi: "Feno ny toerana fitehirizanao any amin'ny rahona na mihoatra ny fetran'ny serivisy ny firaketana.",
       bilinmiyor: 'Nisy olana tsy nampoizina nitranga nandritra ny fampifanarahana. Andramo indray any aoriana.',
     },

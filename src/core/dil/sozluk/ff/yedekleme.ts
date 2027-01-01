@@ -48,6 +48,7 @@ export const yedekleme: Sozluk['yedekleme'] = {
     inceleniyorAlt: 'Kopi danndugol mon hino firtee e gooŋɗinee, sabbee',
     okunamadi: 'Fiilde ndee janngaaka',
     okunamadiAlt: 'Fiilde ndee wonaa kopi danndugol Namaz Akışı walla ndee bonii. Ƴeewee so on suɓii fiilde danndugol moƴƴere.',
+    eskiSurum: 'Ndee danndere tafaa ko e yamre jaaɓngal ɓooynde. Hesɗitinee jaaɓngal ngal e telefoŋ mon kiiɗɗo, ndannditon kadi.',
     dosyaBicimi: 'Fiilde danndugol hino inniree "namaz-yedek-…json", ɗe tafetee ko e jaaɓngal ngal tan.',
     mevcutGun: cogul({
       one: 'Kaɓirgal mon jooni hino jogii winndannde juulɗe {n} ñalawma.',
@@ -108,7 +109,7 @@ export const yedekleme: Sozluk['yedekleme'] = {
       parola: 'Hino wa no finnde fotondirde mon waylaama e kaɓirgal goɗngal. Naatnee finnde hesere ndee ngam jokkude.',
       bozukVeri: 'Winndannde fotondirde e duulere janngaaka. Winndetaake dow, ngam reenude keɓe mon.',
       surumYeni: 'Winndannde e duulere tafaa ko e yamre jaaɓngal ɓurnde hesɗude. Hesɗitinee jaaɓngal ngal.',
-      surumEski: 'Ndee danndere tafaa ko e yamre jaaɓngal ɓooynde. Hesɗitinee jaaɓngal ngal e telefoŋ mon kiiɗɗo, ndannditon kadi.',
+      surumEski: 'Winndannde e duulere tafaa ko e yamre jaaɓngal ɓooynde. Hesɗitinee jaaɓngal ngal e kaɓirgal mon goɗngal, udditee ngal laawol gootol.',
       boyutAsimi: 'Nokku duulere mon heewii walla winndannde ndee ɓurii keerol carwol ngol.',
       bilinmiyor: 'Caɗeele ɗe sabbinaaka ngartii tuma fotondirde. Etee kadi caggal.',
     },

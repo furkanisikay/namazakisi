@@ -47,6 +47,7 @@ export const yedekleme: Sozluk['yedekleme'] = {
     inceleniyorAlt: 'Bản sao lưu đang được giải mã và xác minh, hãy chờ',
     okunamadi: 'Không đọc được tệp',
     okunamadiAlt: 'Tệp này không phải bản sao lưu Namaz Akışı hoặc đã bị hỏng. Hãy chắc chắn bạn đã chọn đúng tệp sao lưu.',
+    eskiSurum: 'Bản sao lưu này được tạo bởi phiên bản ứng dụng cũ. Hãy cập nhật ứng dụng trên điện thoại cũ rồi sao lưu lại.',
     dosyaBicimi: 'Tệp sao lưu có tên “namaz-yedek-…json” và chỉ được tạo bởi ứng dụng này.',
     mevcutGun: cogul({
       other: 'Thiết bị của bạn hiện có dữ liệu Salah của {n} ngày.',
@@ -106,7 +107,7 @@ export const yedekleme: Sozluk['yedekleme'] = {
       parola: 'Mật khẩu đồng bộ có vẻ đã được đổi trên thiết bị khác. Hãy nhập mật khẩu mới để tiếp tục.',
       bozukVeri: 'Không đọc được dữ liệu đồng bộ trên đám mây. Dữ liệu không bị ghi đè, để bảo vệ dữ liệu của bạn.',
       surumYeni: 'Dữ liệu trên đám mây được tạo bởi phiên bản ứng dụng mới hơn. Hãy cập nhật ứng dụng.',
-      surumEski: 'Bản sao lưu này được tạo bởi phiên bản ứng dụng cũ. Hãy cập nhật ứng dụng trên điện thoại cũ rồi sao lưu lại.',
+      surumEski: 'Dữ liệu trên đám mây được tạo bởi phiên bản ứng dụng cũ. Hãy cập nhật ứng dụng trên thiết bị khác của bạn rồi mở một lần.',
       boyutAsimi: 'Bộ nhớ đám mây đã đầy hoặc dữ liệu vượt quá giới hạn của dịch vụ.',
       bilinmiyor: 'Đã xảy ra sự cố ngoài dự kiến khi đồng bộ. Hãy thử lại sau.',
     },

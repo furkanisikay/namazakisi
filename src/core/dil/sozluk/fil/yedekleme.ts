@@ -47,6 +47,7 @@ export const yedekleme: Sozluk['yedekleme'] = {
     inceleniyorAlt: 'Dine-decode at bine-verify ang inyong backup, sandali lang',
     okunamadi: 'Hindi mabasa ang file',
     okunamadiAlt: 'Hindi backup ng Namaz Akışı ang file na ito o sira ito. Tiyaking tamang backup file ang napili ninyo.',
+    eskiSurum: 'Ginawa ang backup na ito ng lumang bersyon ng app. I-update ang app sa luma ninyong telepono at mag-backup muli.',
     dosyaBicimi: 'Pinangangalanang "namaz-yedek-…json" ang mga backup file at ang app na ito lang ang gumagawa nito.',
     mevcutGun: cogul({
       one: 'May tala ng dasal para sa {n} araw ang inyong device ngayon.',
@@ -107,7 +108,7 @@ export const yedekleme: Sozluk['yedekleme'] = {
       parola: 'Mukhang pinalitan sa ibang device ang inyong sync password. Ilagay ang bagong password para magpatuloy.',
       bozukVeri: 'Hindi mabasa ang tala ng sync sa cloud. Hindi ito pinalitan, para maprotektahan ang inyong datos.',
       surumYeni: 'Ginawa ng mas bagong bersyon ng app ang tala sa cloud. I-update ang app.',
-      surumEski: 'Ginawa ang backup na ito ng lumang bersyon ng app. I-update ang app sa luma ninyong telepono at mag-backup muli.',
+      surumEski: 'Ginawa ng lumang bersyon ng app ang tala sa cloud. I-update ang app sa isa pa ninyong device at buksan ito nang isang beses.',
       boyutAsimi: 'Puno na ang inyong cloud storage o lumampas ang tala sa limitasyon ng serbisyo.',
       bilinmiyor: 'Nagkaroon ng hindi inaasahang problema habang nagsi-sync. Subukang muli mamaya.',
     },

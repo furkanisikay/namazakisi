@@ -47,6 +47,7 @@ export const yedekleme: Sozluk['yedekleme'] = {
     inceleniyorAlt: 'Backupul este decodat și verificat, așteptați',
     okunamadi: 'Fișierul nu a putut fi citit',
     okunamadiAlt: 'Acest fișier nu este un backup Namaz Akışı sau este deteriorat. Verificați că ați ales fișierul de backup corect.',
+    eskiSurum: 'Această copie a fost creată de o versiune mai veche a aplicației. Actualizați aplicația pe telefonul vechi și faceți din nou o copie.',
     dosyaBicimi: 'Fișierele de backup se numesc „namaz-yedek-…json” și sunt create doar de această aplicație.',
     mevcutGun: cogul({
       one: 'Dispozitivul are acum înregistrări de rugăciune pentru {n} zi.',
@@ -112,7 +113,7 @@ export const yedekleme: Sozluk['yedekleme'] = {
       parola: 'Parola de sincronizare pare să fi fost schimbată pe alt dispozitiv. Introduceți noua parolă pentru a continua.',
       bozukVeri: 'Înregistrarea de sincronizare din cloud nu a putut fi citită. Nu a fost suprascrisă, pentru a vă proteja datele.',
       surumYeni: 'Înregistrarea din cloud a fost creată de o versiune mai nouă a aplicației. Actualizați aplicația.',
-      surumEski: 'Această copie a fost creată de o versiune mai veche a aplicației. Actualizați aplicația pe telefonul vechi și faceți din nou o copie.',
+      surumEski: 'Înregistrarea din cloud a fost creată de o versiune mai veche a aplicației. Actualizați aplicația pe celălalt dispozitiv și deschideți-o o dată.',
       boyutAsimi: 'Spațiul de stocare în cloud este plin sau înregistrarea depășește limita serviciului.',
       bilinmiyor: 'A apărut o problemă neașteptată la sincronizare. Încercați din nou mai târziu.',
     },

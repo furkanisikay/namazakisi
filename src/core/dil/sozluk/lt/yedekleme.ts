@@ -47,6 +47,7 @@ export const yedekleme: Sozluk['yedekleme'] = {
     inceleniyorAlt: 'Atsarginė kopija iššifruojama ir tikrinama, palaukite',
     okunamadi: 'Nepavyko nuskaityti failo',
     okunamadiAlt: 'Šis failas nėra „Namaz Akışı“ atsarginė kopija arba jis sugadintas. Įsitikinkite, kad pasirinkote tinkamą atsarginės kopijos failą.',
+    eskiSurum: 'Ši kopija sukurta senesne programos versija. Atnaujinkite programą senajame telefone ir sukurkite kopiją iš naujo.',
     dosyaBicimi: 'Atsarginės kopijos failai yra formato „namaz-yedek-…json“ ir kuriami tik šia programa.',
     mevcutGun: cogul({
       one: 'Jūsų įrenginyje šiuo metu yra {n} dienos maldų įrašai.',
@@ -109,7 +110,7 @@ export const yedekleme: Sozluk['yedekleme'] = {
       parola: 'Panašu, kad sinchronizavimo slaptažodis buvo pakeistas kitame įrenginyje. Įveskite naują slaptažodį ir tęskite.',
       bozukVeri: 'Nepavyko nuskaityti debesyje esančio sinchronizavimo įrašo. Kad apsaugotume jūsų duomenis, jis nebuvo perrašytas.',
       surumYeni: 'Debesyje esantis įrašas sukurtas naujesne programos versija. Atnaujinkite programą.',
-      surumEski: 'Ši kopija sukurta senesne programos versija. Atnaujinkite programą senajame telefone ir sukurkite kopiją iš naujo.',
+      surumEski: 'Debesyje esantis įrašas sukurtas senesne programos versija. Atnaujinkite programą kitame savo įrenginyje ir vieną kartą ją atidarykite.',
       boyutAsimi: 'Jūsų debesies saugykloje neliko vietos arba įrašas viršija paslaugos ribą.',
       bilinmiyor: 'Sinchronizuojant kilo netikėta problema. Bandykite vėliau.',
     },

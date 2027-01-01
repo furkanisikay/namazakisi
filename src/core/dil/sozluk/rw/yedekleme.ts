@@ -47,6 +47,7 @@ export const yedekleme: Sozluk['yedekleme'] = {
     inceleniyorAlt: 'Kopi yanyu iri gufungurwa no kugenzurwa, mutegereze',
     okunamadi: 'Dosiye ntiyashoboye gusomwa',
     okunamadiAlt: 'Iyi dosiye si kopi ya Namaz Akışı cyangwa yangiritse. Murebe ko mwahisemo dosiye ya kopi nyayo.',
+    eskiSurum: 'Iyi kopi yakozwe na verisiyo ishaje ya porogaramu. Muvugurure porogaramu kuri telefone yanyu ishaje, mwongere mukore kopi.',
     dosyaBicimi: 'Dosiye za kopi zitwa «namaz-yedek-…json» kandi zikorwa n’iyi porogaramu yonyine.',
     mevcutGun: cogul({
       one: 'Ubu igikoresho cyanyu gifite inyandiko z’iswala z’iminsi {n}.',
@@ -107,7 +108,7 @@ export const yedekleme: Sozluk['yedekleme'] = {
       parola: 'Bigaragara ko ijambobanga ryanyu ryo guhuza ryahinduriwe ku kindi gikoresho. Mwandike ijambobanga rishya kugira ngo mukomeze.',
       bozukVeri: 'Inyandiko yo guhuza iri mu bicu ntiyashoboye gusomwa. Ntiyasimbujwe, kugira ngo amakuru yanyu arindwe.',
       surumYeni: 'Inyandiko iri mu bicu yakozwe na verisiyo nshya ya porogaramu. Muvugurure porogaramu.',
-      surumEski: 'Iyi kopi yakozwe na verisiyo ishaje ya porogaramu. Muvugurure porogaramu kuri telefone yanyu ishaje, mwongere mukore kopi.',
+      surumEski: 'Inyandiko iri mu bicu yakozwe na verisiyo ishaje ya porogaramu. Muvugurure porogaramu ku kindi gikoresho cyanyu, muyifungure rimwe.',
       boyutAsimi: 'Ububiko bwanyu bwo mu bicu bwuzuye cyangwa inyandiko irenze urugero rwa serivisi.',
       bilinmiyor: 'Habaye ikibazo kitari kitezwe mu guhuza. Mwongere mugerageze nyuma.',
     },

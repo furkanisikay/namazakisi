@@ -47,6 +47,7 @@ export const yedekleme: Sozluk['yedekleme'] = {
     inceleniyorAlt: 'A cópia de segurança está a ser descodificada e verificada; aguarde',
     okunamadi: 'Não foi possível ler o ficheiro',
     okunamadiAlt: 'Este ficheiro não é uma cópia de segurança do Namaz Akışı ou está danificado. Confirme que escolheu o ficheiro de cópia certo.',
+    eskiSurum: 'Esta cópia foi criada por uma versão antiga da aplicação. Atualize a aplicação no seu telemóvel antigo e faça uma nova cópia.',
     dosyaBicimi: 'Os ficheiros de cópia de segurança chamam-se "namaz-yedek-…json" e só são criados por esta aplicação.',
     mevcutGun: cogul({
       one: 'O seu dispositivo tem neste momento registos de orações de {n} dia.',
@@ -108,7 +109,7 @@ export const yedekleme: Sozluk['yedekleme'] = {
       parola: 'A sua palavra-passe de sincronização parece ter sido alterada noutro dispositivo. Introduza a nova palavra-passe para continuar.',
       bozukVeri: 'Não foi possível ler o registo de sincronização na nuvem. Não foi substituído, para proteger os seus dados.',
       surumYeni: 'O registo na nuvem foi criado por uma versão mais recente da aplicação. Atualize a aplicação.',
-      surumEski: 'Esta cópia foi criada por uma versão antiga da aplicação. Atualize a aplicação no seu telemóvel antigo e faça uma nova cópia.',
+      surumEski: 'O registo na nuvem foi criado por uma versão antiga da aplicação. Atualize a aplicação no seu outro dispositivo e abra-a uma vez.',
       boyutAsimi: 'O seu espaço na nuvem está cheio ou o registo ultrapassa o limite do serviço.',
       bilinmiyor: 'Ocorreu um problema inesperado durante a sincronização. Tente novamente mais tarde.',
     },

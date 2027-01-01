@@ -47,6 +47,7 @@ export const yedekleme: Sozluk['yedekleme'] = {
     inceleniyorAlt: 'Pedbasaen endu pedtidtuen su backup nu, tagad pan',
     okunamadi: 'Di nabasa su file',
     okunamadiAlt: 'Kena backup nu Namaz Akışı su file ini atawka nadaut. Tidtuen i benal su file a backup a napili nu.',
+    eskiSurum: 'Su backup a niya na nabaluy nu matuwa a bersyun nu app. I-update su app sa matuwa a telepono nengka taman ka mag-backup pamun.',
     dosyaBicimi: 'Su manga file a backup na aden ingalan a "namaz-yedek-…json" endu app ini bu i pedbaluy lun.',
     mevcutGun: cogul({
       one: 'Saguna, aden sa device nu su rekord nu sambayang sa {n} gay.',
@@ -107,7 +108,7 @@ export const yedekleme: Sozluk['yedekleme'] = {
       parola: 'Mailay a nailisan su password nu sync sa salakaw a device. Isulat su bagu a password para ituluy.',
       bozukVeri: 'Di nabasa su rekord nu sync sa cloud. Di sya inilisan, para mabantayan su datos nu.',
       surumYeni: 'Su rekord sa cloud na nabaluy nu bagu a bersyun nu app. I-update su app.',
-      surumEski: 'Su backup a niya na nabaluy nu matuwa a bersyun nu app. I-update su app sa matuwa a telepono nengka taman ka mag-backup pamun.',
+      surumEski: 'Su rekord sa cloud na nabaluy nu matuwa a bersyun nu app. I-update su app sa isa a device nengka taman ka lukati sa makaisa.',
       boyutAsimi: 'Napenu su cloud storage nu atawka masla su rekord kanu limit nu serbisyu.',
       bilinmiyor: 'Aden problema a di pedtagad sa kapag-sync. Ulit manem sa ulyan.',
     },

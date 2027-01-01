@@ -396,7 +396,7 @@ export const IceAktarmaSihirbaziSayfasi: React.FC = () => {
     if (dosyaHatasi) {
       return (
         <>
-          {birincilButon(ms.tekrarDeneyin, () => adimaGec(ADIM.DOSYA_SEC), 'redo')}
+          {birincilButon(ms.dosyaSecin, dosyaSec, 'folder-open')}
           {ikincilButon(ms.vazgecin, sihirbazdanCik)}
         </>
       );

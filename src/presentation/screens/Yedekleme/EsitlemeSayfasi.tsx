@@ -64,7 +64,8 @@ const AKISTA_KALAN_HATALAR = new Set(['parolaYanlis', 'bozukVeri', 'surumYeni', 
 
 export const EsitlemeSayfasi: React.FC = () => {
   const renkler = useRenkler();
-  const m = useMetin().yedekleme.esitleme;
+  const yedekleme = useMetin().yedekleme;
+  const m = yedekleme.esitleme;
   const e = useEsitleme();
   const { yenile } = e;
   const [adim, setAdim] = useState<EsitlemeAkisAdimi | null>(null);
@@ -209,6 +210,17 @@ export const EsitlemeSayfasi: React.FC = () => {
         onPress: () => {
           setSecili(kimlik);
           adimaGec({ tur: 'parola', kip: 'katil' });
+        },
+      };
+    }
+    if (kod === 'surumEski') {
+      // Öteki cihaz yoksa tek çıkış: parola adımı onay yerine geçer, girilmeden silinmez.
+      return {
+        etiket: yedekleme.akis.silVeBasla,
+        ikon: 'redo',
+        onPress: () => {
+          setSecili(kimlik);
+          adimaGec({ tur: 'parola', kip: 'sifirla' });
         },
       };
     }

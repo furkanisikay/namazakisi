@@ -47,6 +47,7 @@ export const yedekleme: Sozluk['yedekleme'] = {
     inceleniyorAlt: '백업을 해독하고 확인하고 있습니다. 잠시 기다리세요',
     okunamadi: '파일을 읽을 수 없습니다',
     okunamadiAlt: '이 파일은 Namaz Akışı 백업이 아니거나 손상되었습니다. 올바른 백업 파일을 선택했는지 확인하세요.',
+    eskiSurum: '이 백업은 이전 버전의 앱에서 만들어졌습니다. 이전 휴대폰에서 앱을 업데이트한 후 다시 백업하세요.',
     dosyaBicimi: '백업 파일 이름은 "namaz-yedek-…json"이며 이 앱에서만 만들어집니다.',
     mevcutGun: cogul({
       other: '현재 기기에 {n}일 치 예배 기록이 있습니다.',
@@ -106,7 +107,7 @@ export const yedekleme: Sozluk['yedekleme'] = {
       parola: '다른 기기에서 동기화 비밀번호가 바뀐 것 같습니다. 계속하려면 새 비밀번호를 입력하세요.',
       bozukVeri: '클라우드의 동기화 기록을 읽을 수 없습니다. 데이터를 보호하기 위해 덮어쓰지 않았습니다.',
       surumYeni: '클라우드의 기록은 더 새로운 버전의 앱에서 만들어졌습니다. 앱을 업데이트하세요.',
-      surumEski: '이 백업은 이전 버전의 앱에서 만들어졌습니다. 이전 휴대폰에서 앱을 업데이트한 후 다시 백업하세요.',
+      surumEski: '클라우드의 기록은 이전 버전의 앱에서 만들어졌습니다. 다른 기기에서 앱을 업데이트한 후 한 번 열어 주세요.',
       boyutAsimi: '클라우드 저장 공간이 가득 찼거나 기록이 서비스 한도를 넘었습니다.',
       bilinmiyor: '동기화 중 예기치 않은 문제가 발생했습니다. 나중에 다시 시도하세요.',
     },

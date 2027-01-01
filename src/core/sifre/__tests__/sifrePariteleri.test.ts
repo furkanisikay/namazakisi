@@ -28,10 +28,14 @@ jest.mock('expo-crypto', () => {
   };
 });
 
-jest.mock('../../../domain/services/YedeklemeServisi', () => ({}));
+const mockYerel = { namazGunleri: { '2026-10-01': { Sabah: true } }, kilinanVakitler: {}, seri: null, rozetler: [], seviye: null, bonusPuan: 0, istatistik: { toplamKilinan: 0, mukemmelGun: 0, toparlanma: 0 }, kaza: null, kazaTempo: {}, ayarlar: {} };
+jest.mock('../../../domain/services/YedeklemeServisi', () => ({ mevcutVeriyiTopla: async () => mockYerel }));
 
 import naclUtil from 'tweetnacl-util';
-import { esitlemeTuru } from '../../../domain/services/EsitlemeServisi';
+import { EsitlemeServisi, esitlemeTuru } from '../../../domain/services/EsitlemeServisi';
+import { saglayicilariAyarla } from '../../../domain/services/esitlemeSaglayicilari';
+import { Depolama } from '../../../data/local/Depolama';
+import { DEPOLAMA_ANAHTARLARI } from '../../constants/UygulamaSabitleri';
 import { esitlemeIcerigineIndir, icerikOzeti } from '../../esitleme/esitlemeIcerigi';
 import * as kdf from '../../esitleme/anahtarTuretme';
 import * as zarf from '../../esitleme/esitlemeZarfi';
@@ -84,7 +88,7 @@ describe('iPhone eşitleme zarfı', () => {
     const p = kdf.yeniKdfParametreleri((n) => new Uint8Array(n).fill(1));
     const anahtar = new Uint8Array(32).fill(8);
     const eskiIcerik = JSON.stringify({ bicim: zarf.ESITLEME_BICIMI, surum: 1, yedekSurumu: 1, kdf: { ad: 'scrypt', N: 2 ** 15, r: 8, p: 1, tuz: naclUtil.encodeBase64(new Uint8Array(16)) }, nonce: 'a', veri: eskiKutuYaz(anahtar, new Uint8Array(24), '{}') });
-    const yerel = { namazGunleri: { '2026-10-01': { Sabah: true } }, kilinanVakitler: {}, seri: null, rozetler: [], seviye: null, bonusPuan: 0, istatistik: { toplamKilinan: 0, mukemmelGun: 0, toparlanma: 0 }, kaza: null, kazaTempo: {}, ayarlar: {} };
+    const yerel = mockYerel;
     const kos = async (sonEtiket: string) => {
       const bulut = { icerik: eskiIcerik, yaz: 0 };
       const sonuc = await esitlemeTuru(
@@ -111,6 +115,30 @@ describe('iPhone eşitleme zarfı', () => {
     const baskasi = await kos('0');
     expect(baskasi.sonuc).toEqual({ tur: 'hata', kod: 'surumEski' });
     expect(baskasi.bulut).toEqual({ icerik: eskiIcerik, yaz: 0 });
+  });
+
+  it('GÖÇ: yedekten kurulan iPhone parolayı girince kendi eski kaydını yeniler; başkasınınkine dokunmaz', async () => {
+    const eski = JSON.stringify({ bicim: zarf.ESITLEME_BICIMI, surum: 1, yedekSurumu: 1, kdf: { ad: 'scrypt', N: 2 ** 15, r: 8, p: 1, tuz: naclUtil.encodeBase64(new Uint8Array(16)) }, nonce: 'a', veri: 'b' });
+    const kur = async (sonEtiket: string) => {
+      const bulut = { icerik: eski, etiket: '1' };
+      saglayicilariAyarla([{
+        kimlik: 'icloud', ad: 'Sahte', yapilandirildiMi: () => true, oturumVarMi: async () => true, baglan: async () => true,
+        baglantiyiKes: async () => undefined, sil: async () => undefined,
+        meta: async () => ({ etiket: bulut.etiket }), oku: async () => ({ ...bulut }),
+        yaz: async (icerik: string) => { Object.assign(bulut, { icerik, etiket: '2' }); return { etiket: '2' }; },
+      }]);
+      await Depolama.yaz(DEPOLAMA_ANAHTARLARI.ESITLEME_DURUMU, { aktif: true, saglayici: 'icloud', sonEtiket, sonOzet: icerikOzeti(esitlemeIcerigineIndir(mockYerel as never)), sonHata: 'parolaGerekli' });
+      const sonuc = await EsitlemeServisi.kur({ kimlik: 'icloud', parola: 'uzun bir parola', mod: 'baslat', uygula: async () => undefined });
+      return { sonuc, bulut };
+    };
+    const kendi = await kur('1');
+    expect(kendi.sonuc).toEqual({ tur: 'yuklendi' });
+    const ayr = zarf.zarfiAyristir(kendi.bulut.icerik);
+    if (ayr.tur !== 'gecerli') throw new Error(ayr.tur);
+    expect(await zarf.zarfiAc(ayr.zarf, await kdf.anahtarTuret('uzun bir parola', ayr.zarf.kdf))).toContain('2026-10-01');
+    const baskasi = await kur('0');
+    expect(baskasi).toEqual({ sonuc: { tur: 'hata', kod: 'surumEski' }, bulut: { icerik: eski, etiket: '1' } });
+    saglayicilariAyarla(null);
   });
 });
 
