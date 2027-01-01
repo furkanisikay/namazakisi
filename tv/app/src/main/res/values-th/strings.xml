@@ -195,7 +195,7 @@
     <string name="tesbih_subhanallah">ซุบฮานัลลอฮ์</string>
     <string name="tesbih_elhamdulillah">อัลฮัมดุลิลลาฮ์</string>
     <string name="tesbih_allahuekber">อัลลอฮุอักบัร</string>
-    <string name="izin_baslik">เวลาละหมาดตามที่ที่คุณอยู่</string>
+    <string name="konum_izni_baslik">เวลาละหมาดตามที่ที่คุณอยู่</string>
     <string name="izin_cumle">ใช้ตำแหน่งของคุณเพื่อหาเวลาละหมาดและทิศกิบลัต</string>
     <string name="izin_devam">ดำเนินการต่อ</string>
 </resources>

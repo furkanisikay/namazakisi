@@ -204,7 +204,7 @@
     <string name="tesbih_subhanallah">סובחאן אללה</string>
     <string name="tesbih_elhamdulillah">אלחמדוללה</string>
     <string name="tesbih_allahuekber">אללהו אכבר</string>
-    <string name="izin_baslik">זמנים לפי המקום שבו אתם נמצאים</string>
+    <string name="konum_izni_baslik">זמנים לפי המקום שבו אתם נמצאים</string>
     <string name="izin_cumle">המיקום שלכם משמש לחישוב זמני התפילה והקיבלה.</string>
     <string name="izin_devam">המשך</string>
 </resources>

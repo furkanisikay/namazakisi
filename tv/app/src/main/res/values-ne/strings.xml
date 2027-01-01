@@ -198,7 +198,7 @@
     <string name="tesbih_subhanallah">सुब्हानल्लाह</string>
     <string name="tesbih_elhamdulillah">अल्हम्दुलिल्लाह</string>
     <string name="tesbih_allahuekber">अल्लाहु अकबर</string>
-    <string name="izin_baslik">तपाईं रहेको ठाउँको समय</string>
+    <string name="konum_izni_baslik">तपाईं रहेको ठाउँको समय</string>
     <string name="izin_cumle">नमाजको समय र किब्ला पत्ता लगाउन तपाईंको स्थान प्रयोग हुन्छ।</string>
     <string name="izin_devam">जारी राख्नुहोस्</string>
 </resources>

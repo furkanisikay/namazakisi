@@ -198,7 +198,7 @@
     <string name="tesbih_subhanallah">Subhanallah</string>
     <string name="tesbih_elhamdulillah">Alhamdulillah</string>
     <string name="tesbih_allahuekber">Allahu akbar</string>
-    <string name="izin_baslik">Lokutan inda kuke</string>
+    <string name="konum_izni_baslik">Lokutan inda kuke</string>
     <string name="izin_cumle">Ana amfani da wurinku don gano lokutan salla da Alƙibla.</string>
     <string name="izin_devam">Ci gaba</string>
 </resources>

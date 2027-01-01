@@ -199,7 +199,7 @@
     <string name="tesbih_subhanallah">Subhanalloh</string>
     <string name="tesbih_elhamdulillah">Alhamdulillah</string>
     <string name="tesbih_allahuekber">Allohu akbar</string>
-    <string name="izin_baslik">Вақтлар турган жойингизга қараб</string>
+    <string name="konum_izni_baslik">Вақтлар турган жойингизга қараб</string>
     <string name="izin_cumle">Жойлашувингиз намоз вақтлари ва қиблани топиш учун ишлатилади.</string>
     <string name="izin_devam">Давом этиш</string>
 </resources>

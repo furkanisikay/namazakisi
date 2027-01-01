@@ -198,7 +198,7 @@
     <string name="tesbih_subhanallah">Subhanallah</string>
     <string name="tesbih_elhamdulillah">Alhamdulillah</string>
     <string name="tesbih_allahuekber">Allahu akbar</string>
-    <string name="izin_baslik">Waqutuuji nokku ɗo ngonɗon</string>
+    <string name="konum_izni_baslik">Waqutuuji nokku ɗo ngonɗon</string>
     <string name="izin_cumle">Nokkuure mon huutortee ngam yiytude waqutuuji juulde e qibla.</string>
     <string name="izin_devam">Jokkitee</string>
 </resources>

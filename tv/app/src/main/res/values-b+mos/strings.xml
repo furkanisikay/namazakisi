@@ -195,7 +195,7 @@
     <string name="tesbih_subhanallah">Subhanallah</string>
     <string name="tesbih_elhamdulillah">Alhamdulillah</string>
     <string name="tesbih_allahuekber">Allahu akbar</string>
-    <string name="izin_baslik">Wakat sẽn zems y zĩigã</string>
+    <string name="konum_izni_baslik">Wakat sẽn zems y zĩigã</string>
     <string name="izin_cumle">B tũuda y zĩigã n bãngd pʋʋsg wakatã la Kiblã.</string>
     <string name="izin_devam">Kell-y taoore</string>
 </resources>

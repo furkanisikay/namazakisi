@@ -198,7 +198,7 @@
     <string name="tesbih_subhanallah">سبحان اللہ</string>
     <string name="tesbih_elhamdulillah">الحمد للہ</string>
     <string name="tesbih_allahuekber">اللہ اکبر</string>
-    <string name="izin_baslik">وقت تہاڈی تھاں موجب</string>
+    <string name="konum_izni_baslik">وقت تہاڈی تھاں موجب</string>
     <string name="izin_cumle">نماز دے وقت تے قبلہ لبھن لئی تہاڈی تھاں ورتی جاندی اے۔</string>
     <string name="izin_devam">جاری رکھو</string>
 </resources>

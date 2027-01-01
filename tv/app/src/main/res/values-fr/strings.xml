@@ -201,7 +201,7 @@
     <string name="tesbih_subhanallah">Subhanallah</string>
     <string name="tesbih_elhamdulillah">Alhamdulillah</string>
     <string name="tesbih_allahuekber">Allahu akbar</string>
-    <string name="izin_baslik">Les horaires de l’endroit où vous êtes</string>
+    <string name="konum_izni_baslik">Les horaires de l’endroit où vous êtes</string>
     <string name="izin_cumle">Votre position sert à trouver les heures de prière et la qibla.</string>
     <string name="izin_devam">Continuer</string>
 </resources>

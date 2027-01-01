@@ -195,7 +195,7 @@
     <string name="tesbih_subhanallah">Subhanallah</string>
     <string name="tesbih_elhamdulillah">Alhamdulillah</string>
     <string name="tesbih_allahuekber">Allahu akbar</string>
-    <string name="izin_baslik">Giờ Salah theo nơi bạn ở</string>
+    <string name="konum_izni_baslik">Giờ Salah theo nơi bạn ở</string>
     <string name="izin_cumle">Vị trí của bạn được dùng để tìm giờ Salah và hướng Qiblah.</string>
     <string name="izin_devam">Tiếp tục</string>
 </resources>

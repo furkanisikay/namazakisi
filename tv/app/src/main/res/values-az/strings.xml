@@ -198,7 +198,7 @@
     <string name="tesbih_subhanallah">Sübhanəllah</string>
     <string name="tesbih_elhamdulillah">Əlhəmdülillah</string>
     <string name="tesbih_allahuekber">Allahu əkbər</string>
-    <string name="izin_baslik">Vaxtlar olduğunuz yerə görə</string>
+    <string name="konum_izni_baslik">Vaxtlar olduğunuz yerə görə</string>
     <string name="izin_cumle">Məkanınız namaz vaxtlarını və qibləni tapmaq üçün istifadə olunur.</string>
     <string name="izin_devam">Davam edin</string>
 </resources>

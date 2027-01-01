@@ -198,7 +198,7 @@
     <string name="tesbih_subhanallah">Subhanallah</string>
     <string name="tesbih_elhamdulillah">Alhamdulillah</string>
     <string name="tesbih_allahuekber">Allahu akbar</string>
-    <string name="izin_baslik">Bönetider för platsen där ni är</string>
+    <string name="konum_izni_baslik">Bönetider för platsen där ni är</string>
     <string name="izin_cumle">Er plats används för att hitta bönetiderna och qibla.</string>
     <string name="izin_devam">Fortsätt</string>
 </resources>

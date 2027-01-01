@@ -199,7 +199,7 @@
     <string name="tesbih_subhanallah">সুবহানাল্লাহ</string>
     <string name="tesbih_elhamdulillah">আলহামদুলিল্লাহ</string>
     <string name="tesbih_allahuekber">আল্লাহু আকবার</string>
-    <string name="izin_baslik">আপনি যেখানে, সেখানকার সময়</string>
+    <string name="konum_izni_baslik">আপনি যেখানে, সেখানকার সময়</string>
     <string name="izin_cumle">নামাজের সময় ও কিবলা জানতে আপনার লোকেশন ব্যবহার করা হয়।</string>
     <string name="izin_devam">চালিয়ে যান</string>
 </resources>

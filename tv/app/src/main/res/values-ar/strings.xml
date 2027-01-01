@@ -211,7 +211,7 @@
     <string name="tesbih_subhanallah">سُبحانَ اللّٰه</string>
     <string name="tesbih_elhamdulillah">الحَمدُ لِلّٰه</string>
     <string name="tesbih_allahuekber">اللّٰهُ أكبَر</string>
-    <string name="izin_baslik">المواقيت بحسب مكانكم</string>
+    <string name="konum_izni_baslik">المواقيت بحسب مكانكم</string>
     <string name="izin_cumle">نستخدم موقعكم لمعرفة أوقات الصلاة واتجاه القبلة.</string>
     <string name="izin_devam">متابعة</string>
 </resources>

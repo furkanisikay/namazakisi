@@ -124,7 +124,7 @@ fun IlkAcilisEkrani(
         when {
             a is Adim.Bulundu -> Oneri(a.sehir, hesapla(a.sehir), dil, onSec, listOf(baska), onGeri)
             a == Adim.Izin -> SoruSahnesi(
-                vakitSahnesi(Vakit.IKINDI), stringResource(R.string.izin_baslik), stringResource(R.string.izin_cumle),
+                vakitSahnesi(Vakit.IKINDI), stringResource(R.string.konum_izni_baslik), stringResource(R.string.izin_cumle),
                 listOf(Dugme(stringResource(R.string.izin_devam), R.drawable.ic_konum) { izin.launch(Manifest.permission.ACCESS_COARSE_LOCATION) }, baska),
                 onGeri = if (hemenBul) onGeri else ({ adim = Adim.Tahmin }),
             )

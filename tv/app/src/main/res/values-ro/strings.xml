@@ -201,7 +201,7 @@
     <string name="tesbih_subhanallah">Subhanallah</string>
     <string name="tesbih_elhamdulillah">Alhamdulillah</string>
     <string name="tesbih_allahuekber">Allahu akbar</string>
-    <string name="izin_baslik">Orele pentru locul unde sunteți</string>
+    <string name="konum_izni_baslik">Orele pentru locul unde sunteți</string>
     <string name="izin_cumle">Locația dvs. este folosită pentru orele de rugăciune și qibla.</string>
     <string name="izin_devam">Continuați</string>
 </resources>

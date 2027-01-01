@@ -195,7 +195,7 @@
     <string name="tesbih_subhanallah">Subhanallah</string>
     <string name="tesbih_elhamdulillah">Alhamdulillah</string>
     <string name="tesbih_allahuekber">Allahu akbar</string>
-    <string name="izin_baslik">Waktittem sin aracah</string>
+    <string name="konum_izni_baslik">Waktittem sin aracah</string>
     <string name="izin_cumle">Sin araca salat wakti kee kiblat geytonuh taamitimta.</string>
     <string name="izin_devam">Gexa</string>
 </resources>

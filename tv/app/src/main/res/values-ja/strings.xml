@@ -195,7 +195,7 @@
     <string name="tesbih_subhanallah">スブハーナッラー</string>
     <string name="tesbih_elhamdulillah">アルハムドゥリッラー</string>
     <string name="tesbih_allahuekber">アッラーフ・アクバル</string>
-    <string name="izin_baslik">今いる場所の礼拝時刻</string>
+    <string name="konum_izni_baslik">今いる場所の礼拝時刻</string>
     <string name="izin_cumle">礼拝時刻とキブラを求めるために位置情報を使います。</string>
     <string name="izin_devam">続行</string>
 </resources>

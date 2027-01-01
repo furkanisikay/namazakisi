@@ -196,7 +196,7 @@
     <string name="tesbih_subhanallah">Сөбханаллаһ</string>
     <string name="tesbih_elhamdulillah">Әлхәмдүлилләһ</string>
     <string name="tesbih_allahuekber">Аллаһу әкбәр</string>
-    <string name="izin_baslik">Вакытлар сез булган урынга карап</string>
+    <string name="konum_izni_baslik">Вакытлар сез булган урынга карап</string>
     <string name="izin_cumle">Урнашу урыныгыз намаз вакытларын һәм кыйбланы табу өчен кулланыла.</string>
     <string name="izin_devam">Дәвам итү</string>
 </resources>
