@@ -8,7 +8,7 @@ k = {
   {'WFWorkflowActionIdentifier': 'is.workflow.actions.wallpaper.set', 'WFWorkflowActionParameters': {
     'WFInput': {'Value': {'OutputUUID': U, 'Type': 'ActionOutput', 'OutputName': 'Günün ayeti görseli'}, 'WFSerializationType': 'WFTextTokenAttachment'},
     'WFWallpaperLocation': 'Lock Screen', 'WFWallpaperShowPreview': False, 'UUID': str(uuid.uuid4()).upper()}}],
- 'WFWorkflowTriggers': [{'WFTriggerUUID': str(uuid.uuid4()).upper(), 'WFTriggerIdentifier': 'WFTimeOfDayTrigger', 'WFTriggerSerializedParameters': {}}],
+ 'WFWorkflowTriggers': [{'WFTriggerUUID': str(uuid.uuid4()).upper(), 'WFTriggerIdentifier': 'WFTimeOfDayTrigger', 'WFTriggerSerializedParameters': {'WFTimeComponents': {'hour': 7, 'minute': 0}}, 'WFTriggerMinimumClientVersion': '5114'}],
  'WFWorkflowClientVersion': '2607.1.3', 'WFWorkflowMinimumClientVersion': 900, 'WFWorkflowMinimumClientVersionString': '900',
  'WFWorkflowIcon': {'WFWorkflowIconStartColor': 4292093695, 'WFWorkflowIconGlyphNumber': 59511},
  'WFWorkflowImportQuestions': [], 'WFWorkflowInputContentItemClasses': [], 'WFWorkflowOutputContentItemClasses': [], 'WFWorkflowTypes': [], 'WFQuickActionSurfaces': [], 'WFWorkflowHasOutputFallback': False, 'WFWorkflowHasShortcutInputVariables': False}

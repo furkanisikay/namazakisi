@@ -28,12 +28,16 @@ const AYET = /ayeti g.rseli/i, DUVAR = /Foto.raf.n. Ayarla/i, ARA = /lem Aray/i;
   const sur = (y1, y2) => kosul('idb', ['ui', 'swipe', '220', String(y1), '220', String(y2), '--duration', '0.5', '--udid', U]);
   const uzun = (x, y) => kosul('idb', ['ui', 'tap', String(x), String(y), '--duration', '1.8', '--udid', U]);
   const dok = async (ad, re, x, y) => { const o = oku().filter((q) => re && re.test(q.m))[0]; tap(o ? o.x : x, o ? o.y : y); console.log('dok', ad, o ? o.m : 'konumla', o ? o.x | 0 : x, o ? o.y | 0 : y); await bekle(6); kare(ad); return !!o; };
-  await blok('elle27', async () => {
+  const dur = async () => { sim('terminate', U, 'com.apple.shortcuts'); await bekle(3); for (const b of ['siriactionsd', 'BackgroundShortcutRunner']) { try { kosul('xcrun', ['simctl', 'spawn', U, 'killall', '-9', b]); } catch { try { kosul('pkill', ['-9', '-f', `RuntimeRoot.*${b}`]); } catch { console.log('durmadi', b); } } } await bekle(4); };
+  await blok('hazir', async () => {
     await ac('shortcuts://', /Kestirmeler|Sürdür/, 'arsiv'); await dok('surdur', /Sürdür/, 220, 890);
     await ac('shortcuts://create-automation', /Kestirme|Otomasyon/, 'otomasyon'); await dok('duzenle', /^Düzenle$/, 372, 84); await bekle(2);
-    await dok('oto', /tomasyon$/, 92, 606); await dok('saatli', /belirli bir saat/, 220, 214); await dok('saat-alani', /^Saat$/, 189, 219); await bekle(2); kare('saat-secici'); kosul('idb', ['ui', 'swipe', '170', '352', '170', '450', '--duration', '0.4', '--udid', U]); await bekle(2); kare('saat-cevrildi'); tap(220, 600); await bekle(3); kare('saat-kapandi');
-    for (const [t, re] of [['Namaz', AYET], ['Duvar', DUVAR]]) { await dok('ara-' + t, /^.{0,3}Aray.n/, 200, 850); await bekle(2); kosul('idb', ['ui', 'text', t, '--udid', U]); await bekle(5); if (oku().some((q) => /İzin Verme/.test(q.m))) { await dok('izin-' + t, /İzin Verme/, 145, 604); await bekle(2); } kare('bulunan-' + t); await dok('ekle-' + t, re, 130, 166); await bekle(3); }
-    kare('islemler'); await dok('ok', /Ayarla/, 400, 330); kare('islemler2');
-    await dok('ayrinti', /^[>›]$/, 400, 330); await ac('shortcuts://automations', /Otomasyon/, 'otomasyonlar'); });
-  await blok('imzasiz', async () => { await ac('shortcuts://import-shortcut?url=http://localhost:8123/ayet.shortcut&name=Ayet', /Ekle|açılam|içe|hata/i, 'imzasiz'); });
+    await dok('oto', /tomasyon$/, 92, 606); await dok('saatli', /belirli bir saat/, 220, 214); await dok('kapat', null, 40, 84); await bekle(3);
+    await dur(); console.log(execFileSync('python3', ['deneme/tohum.py', U, 't'], { encoding: 'utf8' }));
+    await ac('shortcuts://', /Kestirme/, 'hazir-arsiv'); await ac('shortcuts://open-shortcut?name=Yeni%20Kestirme', /Kestirme/, 'hazir-ac'); await dok('hazir-duzenle', /^Düzenle$/, 372, 84); await bekle(3); kare('hazir-islemler');
+    await ac('shortcuts://automations', /Otomasyon/, 'hazir-otomasyonlar');
+    await ac('shortcuts://run-shortcut?name=Yeni%20Kestirme', /./, 'hazir-calis'); for (let i = 0; i < 4; i++) { await bekle(6); kare('hazir-calis' + i); }
+    for (const re of [/^(İzin Ver|Her Zaman İzin Ver|Sürdür)$/]) if (oku().some((q) => re.test(q.m))) { await dok('hazir-izin', re, 294, 604); await bekle(8); kare('hazir-izin2'); }
+    dugme('HOME'); await bekle(3); dugme('LOCK'); await bekle(3); dugme('LOCK'); await bekle(4); kare('hazir-kilit');
+  });
 })();

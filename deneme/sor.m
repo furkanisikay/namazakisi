@@ -14,7 +14,7 @@ int main(int c,char**v){@autoreleasepool{
     if([F instancesRespondToSelector:s1]) f=((id(*)(id,SEL,id,id))objc_msgSend)([F alloc],s1,d,@"Ayet"); else if([F instancesRespondToSelector:s2]) f=((id(*)(id,SEL,id,id,BOOL))objc_msgSend)([F alloc],s2,d,@"Ayet",YES);
     printf("DOSYA %s\n",[[f description] UTF8String]); SEL r=NSSelectorFromString(@"recordRepresentationWithError:");
     if([f respondsToSelector:r]){ NSError*e=nil; id k=((id(*)(id,SEL,NSError**))objc_msgSend)(f,r,&e); printf("KAYIT %s %s\n",[[k description] UTF8String],[[e description] UTF8String]);
-      for(NSString*a in @[@"triggers",@"newTriggers",@"unifiedTriggers",@"actions"]) @try{ printf("ALAN %s = %s\n",a.UTF8String,[[[k valueForKey:a] description] UTF8String]); }@catch(id x){ printf("ALAN %s yok\n",a.UTF8String);} 
+      for(NSString*a in @[@"triggers",@"newTriggers",@"unifiedAutomationTriggers",@"actions"]) @try{ printf("ALAN %s = %s\n",a.UTF8String,[[[k valueForKey:a] description] UTF8String]); }@catch(id x){ printf("ALAN %s yok\n",a.UTF8String);} 
       SEL g=NSSelectorFromString(@"fileRepresentation"); if([k respondsToSelector:g]){ id y=((id(*)(id,SEL))objc_msgSend)(k,g); @try{ printf("GERI %s\n",[[[y valueForKey:@"rootObject"] description] UTF8String]); }@catch(id x){ printf("GERI? %s\n",[[x description] UTF8String]); } } }
   }@catch(id x){ printf("HATA %s\n",[[x description] UTF8String]); }
 }return 0;}
