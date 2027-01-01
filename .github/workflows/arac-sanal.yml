@@ -3,11 +3,6 @@ name: 🚗 Sanal Araç
 # Android Auto ekranlarini Android Automotive emulatorunde acar, kareleri artifact olarak verir.
 on:
   workflow_dispatch:
-    inputs:
-      apk_run_id:
-        description: 'Önceki koşunun debug-apk artifact''ını kullan (boş = yeniden derle)'
-        required: false
-        default: ''
   push:
     branches: [claude/project-thread-rssis8]
     paths: ['android/**', 'scripts/arac-*', '.github/workflows/arac-sanal.yml']
@@ -18,7 +13,6 @@ concurrency:
 
 permissions:
   contents: read
-  actions: read
 
 jobs:
   arac:
@@ -40,32 +34,30 @@ jobs:
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
-      - name: Önceki APK
-        if: ${{ inputs.apk_run_id }}
-        uses: actions/download-artifact@v8
+      # APK yalniz uygulama kodu degisince yeniden derlenir (betik denemeleri beklemesin).
+      - id: apk
+        uses: actions/cache/restore@v6
         with:
-          name: debug-apk
           path: android/app/build/outputs/apk/debug
-          run-id: ${{ inputs.apk_run_id }}
-          github-token: ${{ secrets.GITHUB_TOKEN }}
+          key: arac-apk-${{ hashFiles('android/app/src/**', 'android/**/*.gradle', 'modules/**', 'src/**', 'package-lock.json') }}
       - name: APK derle
-        if: ${{ !inputs.apk_run_id }}
+        if: steps.apk.outputs.cache-hit != 'true'
         run: |
           set -eo pipefail
           npm ci
           cd android && chmod +x gradlew
           ./gradlew :app:testDebugUnitTest --tests '*AracKarari*' assembleDebug -PreactNativeArchitectures=x86_64 --no-daemon
       - name: APK sakla
-        if: ${{ !inputs.apk_run_id }}
-        uses: actions/upload-artifact@v7
+        if: steps.apk.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v6
         with:
-          name: debug-apk
-          path: android/app/build/outputs/apk/debug/*.apk
-          retention-days: 7
+          path: android/app/build/outputs/apk/debug
+          key: ${{ steps.apk.outputs.cache-primary-key }}
       - name: Sanal araç
         run: |
           set -eo pipefail
           IMAJ='system-images;android-34-ext9;android-automotive;x86_64'
+          export ANDROID_AVD_HOME="$RUNNER_TEMP/avd"; mkdir -p "$ANDROID_AVD_HOME"
           SDK="$ANDROID_HOME/cmdline-tools/latest/bin"
           yes | "$SDK/sdkmanager" --licenses >/dev/null || true
           "$SDK/sdkmanager" "$IMAJ" emulator platform-tools >/dev/null
@@ -73,7 +65,7 @@ jobs:
           echo no | "$SDK/avdmanager" create avd -n arac -k "$IMAJ" -d automotive_1024p_landscape --force
           export PATH="$ANDROID_HOME/emulator:$ANDROID_HOME/platform-tools:$PATH"
           emulator -avd arac -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -memory 4096 -timezone Europe/Istanbul > /tmp/emulator.log 2>&1 &
-          timeout 600 bash -c 'until [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d "\r")" = 1 ]; do sleep 3; done'
+          timeout 900 bash -c 'until [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d "\r")" = 1 ]; do sleep 3; done'
           sleep 30
           bash scripts/arac-sanal.sh "$(ls android/app/build/outputs/apk/debug/*.apk | head -1)" kareler-arac
       - name: Emülatör günlüğü
