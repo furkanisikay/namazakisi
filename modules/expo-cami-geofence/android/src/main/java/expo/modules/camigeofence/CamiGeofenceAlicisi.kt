@@ -37,6 +37,8 @@ class CamiGeofenceAlicisi : BroadcastReceiver() {
         private const val ETIKET = "CamiGeofence"
         /** goAsync penceresi: ölçüm 15 sn + kayıt payı; alarm/geofence yayını arka plan kuyruğundan gelir (ANR 60 sn). */
         private const val PENCERE_MS = 25_000L
+        /** Google'sız telefonda iki ölçüm art arda yapılabilir (yoklama + karar). */
+        private const val YOKLAMA_PENCERE_MS = 40_000L
         private val isci = Executors.newSingleThreadExecutor()
     }
 
@@ -49,7 +51,7 @@ class CamiGeofenceAlicisi : BroadcastReceiver() {
                 try { sonuc.finish() } catch (_: Exception) { /* yok sayılır */ }
             }
         }
-        Handler(Looper.getMainLooper()).postDelayed({ kapat() }, PENCERE_MS)
+        Handler(Looper.getMainLooper()).postDelayed({ kapat() }, if (intent.action == CamiYoklayici.ACTION_YOKLA) YOKLAMA_PENCERE_MS else PENCERE_MS)
         isci.execute {
             try {
                 when (intent.action) {
@@ -57,10 +59,32 @@ class CamiGeofenceAlicisi : BroadcastReceiver() {
                     HutbeTelefonu.ACTION_YOKLA -> { HutbeTelefonu.yokla(ctx); kapat() }
                     HassasIzleyici.ACTION_YOKLA -> HassasIzleyici.yokla(ctx, kapat)
                     CamiIzleyici.ACTION_GEOFENCE -> geofenceOlayi(ctx, intent, kapat)
+                    CamiYoklayici.ACTION_YOKLA -> yoklamaOlayi(ctx, kapat)
                     else -> kapat()
                 }
             } catch (e: Exception) {
                 Log.e(ETIKET, "Olay islenemedi: ${e.message}")
+                kapat()
+            }
+        }
+    }
+
+    /** Google'sız telefon: yoklamanın sonucu geofence olaylarıyla aynı yollara girer. */
+    private fun yoklamaOlayi(ctx: Context, kapat: () -> Unit) = CamiYoklayici.yokla(ctx) { s ->
+        isci.execute {
+            try {
+                fun idler(l: List<String>) = l.map { CamiIzleyici.CAMI_ONEKI + it }
+                if (s == null) {
+                    kapat()
+                } else if (s.cikilan.isNotEmpty() || s.cevreDegisti) {
+                    cikis(ctx, idler(s.cikilan) + (if (s.cevreDegisti) listOf(CamiIzleyici.YENILEME_ID) else emptyList()), kapat)
+                } else if (s.beklemesiDolan.isNotEmpty()) {
+                    dwell(ctx, idler(s.beklemesiDolan), kapat)
+                } else {
+                    kapat()
+                }
+            } catch (e: Exception) {
+                Log.e(ETIKET, "Yoklama islenemedi: ${e.message}")
                 kapat()
             }
         }
@@ -78,21 +102,23 @@ class CamiGeofenceAlicisi : BroadcastReceiver() {
         val idler = olay.triggeringGeofences?.map { it.requestId } ?: emptyList()
         when (olay.geofenceTransition) {
             Geofence.GEOFENCE_TRANSITION_DWELL -> dwell(ctx, idler.filter { it.startsWith(CamiIzleyici.CAMI_ONEKI) }, kapat)
-            Geofence.GEOFENCE_TRANSITION_EXIT -> {
-                val camide = CamiDepo.camide(ctx)
-                if (camide != null && idler.contains(CamiIzleyici.CAMI_ONEKI + camide.yerId)) {
-                    CamiDurumu.bitir(ctx, "cikis")
-                }
-                // Sorulan yerden çıkıldıysa soru anlamını yitirdi.
-                CamiDepo.soru(ctx)?.takeIf { idler.contains(CamiIzleyici.CAMI_ONEKI + it.yer.id) }?.let {
-                    CamiDurumu.soruyuKapat(ctx)
-                    CamiGunluk.ekle(ctx, "soruCikis", mapOf("yer" to it.yer.ad))
-                }
-                HassasIzleyici.cevredenCikti(ctx, idler.map { it.removePrefix(CamiIzleyici.CAMI_ONEKI) })
-                if (idler.contains(CamiIzleyici.YENILEME_ID)) yenile(ctx, kapat) else kapat()
-            }
+            Geofence.GEOFENCE_TRANSITION_EXIT -> cikis(ctx, idler, kapat)
             else -> kapat()
         }
+    }
+
+    private fun cikis(ctx: Context, idler: List<String>, kapat: () -> Unit) {
+        val camide = CamiDepo.camide(ctx)
+        if (camide != null && idler.contains(CamiIzleyici.CAMI_ONEKI + camide.yerId)) {
+            CamiDurumu.bitir(ctx, "cikis")
+        }
+        // Sorulan yerden çıkıldıysa soru anlamını yitirdi.
+        CamiDepo.soru(ctx)?.takeIf { idler.contains(CamiIzleyici.CAMI_ONEKI + it.yer.id) }?.let {
+            CamiDurumu.soruyuKapat(ctx)
+            CamiGunluk.ekle(ctx, "soruCikis", mapOf("yer" to it.yer.ad))
+        }
+        HassasIzleyici.cevredenCikti(ctx, idler.map { it.removePrefix(CamiIzleyici.CAMI_ONEKI) })
+        if (idler.contains(CamiIzleyici.YENILEME_ID)) yenile(ctx, kapat) else kapat()
     }
 
     private fun dwell(ctx: Context, hepsi: List<String>, kapat: () -> Unit) {

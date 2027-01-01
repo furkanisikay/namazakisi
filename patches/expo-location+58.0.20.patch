@@ -1,3 +1,205 @@
+diff --git a/node_modules/expo-location/android/src/main/java/expo/modules/location/LocationModule.kt b/node_modules/expo-location/android/src/main/java/expo/modules/location/LocationModule.kt
+index 8088ec6..e1fc9d4 100644
+--- a/node_modules/expo-location/android/src/main/java/expo/modules/location/LocationModule.kt
++++ b/node_modules/expo-location/android/src/main/java/expo/modules/location/LocationModule.kt
+@@ -490,6 +490,12 @@ class LocationModule : Module(), SensorEventListener, ActivityEventListener {
+       promise.reject(LocationUnauthorizedException())
+       return
+     }
++    if (SystemLocation.isGoogleMissing(mContext)) {
++      SystemLocation.requestSingle(mContext) { location ->
++        if (location != null) promise.resolve(LocationResponse(location)) else promise.reject(CurrentLocationIsUnavailableException())
++      }
++      return
++    }
+     if (LocationHelpers.hasNetworkProviderEnabled(mContext) || !showUserSettingsDialog) {
+       LocationHelpers.requestSingleLocation(mLocationProvider, currentLocationRequest, promise)
+     } else {
+@@ -758,6 +764,7 @@ class LocationModule : Module(), SensorEventListener, ActivityEventListener {
+    * Gets the best most recent location found by the provider.
+    */
+   private suspend fun getLastKnownLocation(): Location? {
++    if (SystemLocation.isGoogleMissing(mContext)) return SystemLocation.lastKnown(mContext)
+     return suspendCoroutine { continuation ->
+       try {
+         mLocationProvider.lastLocation
+diff --git a/node_modules/expo-location/android/src/main/java/expo/modules/location/SystemLocation.kt b/node_modules/expo-location/android/src/main/java/expo/modules/location/SystemLocation.kt
+new file mode 100644
+index 0000000..1fc914c
+--- /dev/null
++++ b/node_modules/expo-location/android/src/main/java/expo/modules/location/SystemLocation.kt
+@@ -0,0 +1,72 @@
++package expo.modules.location
++
++import android.annotation.SuppressLint
++import android.content.Context
++import android.location.Location
++import android.location.LocationManager
++import android.os.CancellationSignal
++import android.os.Handler
++import android.os.Looper
++import androidx.core.content.ContextCompat
++import androidx.core.location.LocationManagerCompat
++import com.google.android.gms.common.ConnectionResult
++import com.google.android.gms.common.GoogleApiAvailabilityLight
++
++/**
++ * Namaz Akisi: Google Play hizmetleri olmayan telefonda (Huawei, AOSP) konumu Android'in kendi
++ * LocationManager'indan alir. Google hizmeti olan telefonda hicbir yol degismez.
++ */
++internal object SystemLocation {
++  private const val GOOD_ACCURACY_M = 100f
++  private const val MAX_WAIT_MS = 15_000L
++
++  fun isGoogleMissing(context: Context): Boolean =
++    when (GoogleApiAvailabilityLight.getInstance().isGooglePlayServicesAvailable(context)) {
++      ConnectionResult.SERVICE_MISSING, ConnectionResult.SERVICE_DISABLED, ConnectionResult.SERVICE_INVALID -> true
++      else -> false
++    }
++
++  fun manager(context: Context) = context.getSystemService(Context.LOCATION_SERVICE) as LocationManager
++
++  @SuppressLint("MissingPermission")
++  fun lastKnown(context: Context): Location? = manager(context).let { lm ->
++    lm.getProviders(true)
++      .mapNotNull { runCatching { lm.getLastKnownLocation(it) }.getOrNull() }
++      .maxByOrNull { it.elapsedRealtimeNanos }
++  }
++
++  /** Ag ve GPS birlikte sorulur: yeterince dogru ilk sonuc, yoksa sure dolunca en dogrusu. */
++  @SuppressLint("MissingPermission")
++  fun requestSingle(context: Context, onResult: (Location?) -> Unit) {
++    val lm = manager(context)
++    val providers = listOf(LocationManager.NETWORK_PROVIDER, LocationManager.GPS_PROVIDER).filter { it in lm.getProviders(true) }
++    val signal = CancellationSignal()
++    val main = Handler(Looper.getMainLooper())
++    var best: Location? = null
++    var left = providers.size
++    var done = false
++    fun finish() {
++      if (done) return
++      done = true
++      signal.cancel()
++      onResult(best)
++    }
++    main.post {
++      if (providers.isEmpty()) return@post finish()
++      main.postDelayed(::finish, MAX_WAIT_MS)
++      for (provider in providers) {
++        // Yaklasik konum izninde GPS SecurityException atar; ag saglayicisi yeter.
++        try {
++          LocationManagerCompat.getCurrentLocation(lm, provider, signal, ContextCompat.getMainExecutor(context)) { location: Location? ->
++            left--
++            if (location != null && (best == null || location.accuracy < best!!.accuracy)) best = location
++            if (left == 0 || (best?.accuracy ?: Float.MAX_VALUE) <= GOOD_ACCURACY_M) finish()
++          }
++        } catch (_: SecurityException) {
++          left--
++        }
++      }
++      if (left == 0) finish()
++    }
++  }
++}
+diff --git a/node_modules/expo-location/android/src/main/java/expo/modules/location/taskConsumers/GeofencingTaskConsumer.kt b/node_modules/expo-location/android/src/main/java/expo/modules/location/taskConsumers/GeofencingTaskConsumer.kt
+index 9deb854..9d5e74d 100644
+--- a/node_modules/expo-location/android/src/main/java/expo/modules/location/taskConsumers/GeofencingTaskConsumer.kt
++++ b/node_modules/expo-location/android/src/main/java/expo/modules/location/taskConsumers/GeofencingTaskConsumer.kt
+@@ -5,8 +5,11 @@ import android.app.job.JobParameters
+ import android.app.job.JobService
+ import android.content.Context
+ import android.content.Intent
++import android.location.Location
++import android.location.LocationManager
+ import android.os.Bundle
+ import android.os.PersistableBundle
++import android.os.SystemClock
+ import android.util.Log
+ import com.google.android.gms.location.Geofence
+ import com.google.android.gms.location.GeofenceStatusCodes
+@@ -22,6 +25,7 @@ import expo.modules.location.GeofencingException
+ import expo.modules.location.LocationHelpers
+ import expo.modules.location.records.GeofencingRegionState
+ import expo.modules.location.LocationModule
++import expo.modules.location.SystemLocation
+ import java.util.UUID
+ 
+ class GeofencingTaskConsumer(context: Context, taskManagerUtils: TaskManagerUtilsInterface?) : TaskConsumer(context, taskManagerUtils), TaskConsumerInterface {
+@@ -58,6 +62,10 @@ class GeofencingTaskConsumer(context: Context, taskManagerUtils: TaskManagerUtil
+   }
+ 
+   override fun didReceiveBroadcast(intent: Intent) {
++    if (intent.hasExtra(LocationManager.KEY_PROXIMITY_ENTERING)) {
++      didCrossSystemRegion(intent.getBooleanExtra(LocationManager.KEY_PROXIMITY_ENTERING, false))
++      return
++    }
+     val event = GeofencingEvent.fromIntent(intent) ?: run {
+       Log.w(TAG, "Received a null geofencing event. Ignoring")
+       return
+@@ -142,6 +150,10 @@ class GeofencingTaskConsumer(context: Context, taskManagerUtils: TaskManagerUtil
+ 
+     // Prepare pending intent, geofencing request and client.
+     mPendingIntent = preparePendingIntent()
++    if (SystemLocation.isGoogleMissing(context)) {
++      startSystemGeofencing(context)
++      return
++    }
+     mGeofencingRequest = prepareGeofencingRequest(mGeofencingList)
+     mGeofencingClient = LocationServices.getGeofencingClient(getContext())
+ 
+@@ -158,11 +170,44 @@ class GeofencingTaskConsumer(context: Context, taskManagerUtils: TaskManagerUtil
+ 
+   private fun stopGeofencing() {
+     mPendingIntent?.let {
++      context?.let { c -> SystemLocation.manager(c).removeProximityAlert(it) }
+       mGeofencingClient?.removeGeofences(it)
+       it.cancel()
+     }
+   }
+ 
++  // Namaz Akisi: Google hizmeti yoksa bolge LocationManager ile izlenir.
++  // shortcut: tek bolge (uygulama Android'de tek bolge kurar), birden cok bolgede bolge basina ayri PendingIntent gerekir.
++  private fun startSystemGeofencing(context: Context) {
++    val region = mRegions.values.firstOrNull() ?: return
++    val pendingIntent = mPendingIntent ?: return
++    val latitude = region.getDouble("latitude")
++    val longitude = region.getDouble("longitude")
++    val radius = region.getDouble("radius").toFloat()
++    try {
++      SystemLocation.manager(context).addProximityAlert(latitude, longitude, radius, -1, pendingIntent)
++      // Sistem, bolgenin disindayken kurulan izlemede cikis bildirmez (Google'in INITIAL_TRIGGER_EXIT karsiligi).
++      val last = SystemLocation.lastKnown(context) ?: return
++      val distance = FloatArray(1)
++      Location.distanceBetween(last.latitude, last.longitude, latitude, longitude, distance)
++      val fresh = SystemClock.elapsedRealtimeNanos() - last.elapsedRealtimeNanos < FRESH_LOCATION_NS
++      if (fresh && distance[0] - last.accuracy > radius) didCrossSystemRegion(false)
++    } catch (e: SecurityException) {
++      Log.w(TAG, "System geofencing request has been rejected.", e)
++    }
++  }
++
++  private fun didCrossSystemRegion(entering: Boolean) {
++    val region = mRegions.values.firstOrNull() ?: return
++    val options = (mTask?.options?.get("regions") as? List<*>)?.firstOrNull() as? Map<*, *>
++    if (options?.get(if (entering) "notifyOnEnter" else "notifyOnExit") == false) return
++    region.putInt("state", (if (entering) GeofencingRegionState.INSIDE else GeofencingRegionState.OUTSIDE).ordinal)
++    val data = PersistableBundle()
++    data.putInt("eventType", if (entering) LocationModule.GEOFENCING_EVENT_ENTER else LocationModule.GEOFENCING_EVENT_EXIT)
++    data.putPersistableBundle("region", region)
++    taskManagerUtils.scheduleJob(context.applicationContext, mTask, listOf(data))
++  }
++
+   private fun prepareGeofencingRequest(geofences: List<Geofence>): GeofencingRequest {
+     return GeofencingRequest.Builder()
+       .setInitialTrigger(GeofencingRequest.INITIAL_TRIGGER_ENTER or GeofencingRequest.INITIAL_TRIGGER_EXIT)
+@@ -242,6 +287,7 @@ class GeofencingTaskConsumer(context: Context, taskManagerUtils: TaskManagerUtil
+ 
+   companion object {
+     private const val TAG = "GeofencingTaskConsumer"
++    private const val FRESH_LOCATION_NS = 10 * 60 * 1_000_000_000L
+ 
+     private fun getErrorString(errorCode: Int): String {
+       return when (errorCode) {
 diff --git a/node_modules/expo-location/ios/TaskConsumers/EXGeofencingTaskConsumer.m b/node_modules/expo-location/ios/TaskConsumers/EXGeofencingTaskConsumer.m
 index 5aa66c1..75aee8f 100644
 --- a/node_modules/expo-location/ios/TaskConsumers/EXGeofencingTaskConsumer.m

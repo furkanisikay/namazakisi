@@ -389,6 +389,9 @@ export class GuncellemeServisi {
         // GitHub provider'ı kaldır, Play Store provider'ını ekle
         this.kaynaklar = [new PlayStoreGuncellemeKaynagi()];
         Logger.info('GuncellemeServisi', 'Play Store provider aktif edildi');
+      } else if (kaynak === 'baska_magaza') {
+        // Öbür mağazalar uygulamanın kendini mağaza dışından güncellemesini yasaklar.
+        this.kaynaklar = [];
       }
       // sideload veya unknown → mevcut GitHub provider korunur
     } catch (hata) {
@@ -407,6 +410,7 @@ export class GuncellemeServisi {
     try {
       // Kurulum kaynağını tespit et (ilk çalışmada Play Store/GitHub seçimi yapılır)
       await this.kurulumKaynagiTespitEt();
+      if (this.kaynaklar.length === 0) return { guncellemeMevcut: false, bilgi: null };
 
       // Onbellegi yukle
       await this.onbellegiYukle();

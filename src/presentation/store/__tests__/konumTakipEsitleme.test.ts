@@ -1,11 +1,12 @@
 import { configureStore } from '@reduxjs/toolkit';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import konumReducer from '../konumSlice';
-import { konumTakibiniEsitle } from '../konumTakipEsitleme';
+import { arkaPlanKonumunuAl, konumTakibiniEsitle } from '../konumTakipEsitleme';
 
 const mockYenidenBaslat = jest.fn();
+const mockSonKonum = jest.fn();
 jest.mock('../../../domain/services/KonumTakipServisi', () => ({
-  KonumTakipServisi: { getInstance: () => ({ yenidenBaslat: mockYenidenBaslat }) },
+  KonumTakipServisi: { getInstance: () => ({ yenidenBaslat: mockYenidenBaslat, sonKonumBilgisiniGetir: mockSonKonum }) },
 }));
 
 const ANAHTAR = '@namaz_akisi/konum_ayarlari';
@@ -54,5 +55,18 @@ it('takibin diske yazdığı yeni konum store’a gelir', async () => {
 it.each([{ konumModu: 'manuel' }, { akilliTakipAktif: false }])('takip kapalıysa dokunmaz: %o', async (ek) => {
   await AsyncStorage.setItem(ANAHTAR, kayit(ek));
   await konumTakibiniEsitle(magaza());
+  expect(mockYenidenBaslat).not.toHaveBeenCalled();
+});
+
+it('öne gelişte: arka planda yazılan şehir ağır tazeleme olmadan store’a gelir, değişmediyse yüklenmez', async () => {
+  const ankara = { gpsAdres: { semt: '', ilce: 'Çankaya', il: 'Ankara' }, sonGpsGuncellemesi: '2027-01-01T17:41:00.000Z' };
+  await AsyncStorage.setItem(ANAHTAR, kayit(ankara));
+  mockSonKonum.mockResolvedValue(ankara);
+  const store = magaza();
+  await arkaPlanKonumunuAl(store);
+  expect(store.getState().konum.gpsAdres?.il).toBe('Ankara');
+  const once = store.getState().konum;
+  await arkaPlanKonumunuAl(store);
+  expect(store.getState().konum).toBe(once);
   expect(mockYenidenBaslat).not.toHaveBeenCalled();
 });

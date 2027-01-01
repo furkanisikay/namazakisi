@@ -24,7 +24,7 @@ import com.google.android.play.core.ktx.isFlexibleUpdateAllowed
  * Play Store In-App Update native modülü.
  *
  * Exposed @ReactMethod'lar:
- * - kurulumKaynagiGetir(promise): "play_store" | "sideload" | "unknown"
+ * - kurulumKaynagiGetir(promise): "play_store" | "baska_magaza" | "sideload" | "unknown"
  * - guncellemeDurumunuKontrolEt(promise): { guncellemeMevcut, availableVersionCode }
  * - esnekGuncellemeBaslat(promise): FLEXIBLE update flow başlatır
  * - guncellemeYuklemeyiTamamla(promise): İndirme sonrası uygulamayı yeniden başlatır
@@ -40,6 +40,25 @@ class PlayStoreGuncellemeModulu(reactContext: ReactApplicationContext) :
         const val MODULE_NAME = "PlayStoreGuncelleme"
         const val REQUEST_CODE_UPDATE = 1001
         const val EVENT_INSTALL_STATE = "PlayStoreInstallStateChanged"
+
+        /** Güncellemeyi kendisi getiren öbür mağazalar: bunlarda uygulama APK önermez (mağaza kuralı). */
+        val DIGER_MAGAZALAR = setOf(
+            "com.huawei.appmarket",
+            "com.hihonor.appmarket",
+            "com.sec.android.app.samsungapps",
+            "com.xiaomi.mipicks",
+            "com.xiaomi.market",
+            "com.amazon.venezia",
+            "com.heytap.market",
+            "com.oppo.market",
+            "com.vivo.appstore",
+            "com.bbk.appstore",
+            "com.transsnet.store",
+            "cm.aptoide.pt",
+            "com.uptodown",
+            "org.fdroid.fdroid",
+            "app.accrescent.client",
+        )
     }
 
     // Nullable: AppUpdateManagerFactory.create() Play Services yoksa veya
@@ -114,6 +133,7 @@ class PlayStoreGuncellemeModulu(reactContext: ReactApplicationContext) :
             val kaynak = when (installer) {
                 "com.android.vending" -> "play_store"
                 null -> "unknown"
+                in DIGER_MAGAZALAR -> "baska_magaza"
                 else -> "sideload"
             }
             promise.resolve(kaynak)

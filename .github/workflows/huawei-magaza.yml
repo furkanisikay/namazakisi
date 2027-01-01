@@ -1,0 +1,52 @@
+name: 🏬 Huawei AppGallery
+
+# GitHub Release'teki imzalı APK'yı AppGallery kaydına yükler (scripts/huawei-gonder.js).
+# Kendiliğinden ÇALIŞMAZ: her birleştirme sürüm kestiği için hangi sürümün herkese
+# çıkacağı elle seçilir. `incelemeye` kapalıyken mağazada hiçbir şey değişmez.
+on:
+  workflow_dispatch:
+    inputs:
+      surum:
+        description: 'Gönderilecek sürüm (ör. 0.105.0); notu surum-notlari.md içinde olmalı'
+        required: true
+      incelemeye:
+        description: 'İncelemeye de gönder (onaylanınca herkese çıkar)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: huawei-magaza
+  cancel-in-progress: false
+
+jobs:
+  gonder:
+    name: 🏬 AppGallery'ye gönder
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+
+      - name: 📥 Sürüm APK'sını indir
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SURUM: ${{ inputs.surum }}
+        run: |
+          set -euo pipefail
+          [[ "$SURUM" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "::error::Geçersiz sürüm"; exit 1; }
+          gh release download "v$SURUM" --pattern "NamazAkisi-v$SURUM.apk" --dir apk
+
+      - name: ⬆️ Yükle
+        env:
+          HUAWEI_CLIENT_ID: ${{ secrets.HUAWEI_CLIENT_ID }}
+          HUAWEI_CLIENT_SECRET: ${{ secrets.HUAWEI_CLIENT_SECRET }}
+          HUAWEI_APP_ID: ${{ secrets.HUAWEI_APP_ID }}
+          SURUM: ${{ inputs.surum }}
+          INCELEMEYE: ${{ inputs.incelemeye && '--incelemeye' || '' }}
+        run: node scripts/huawei-gonder.js --dosya "apk/NamazAkisi-v$SURUM.apk" --surum "$SURUM" $INCELEMEYE

@@ -26,6 +26,7 @@ import { useAppSelector, useAppDispatch } from '../store/hooks';
 import { guncellemeKontrolEt } from '../store/guncellemeSlice';
 import { Logger } from '../../core/utils/Logger';
 import { guvenilirSurumBaglantisiMi } from '../../domain/services/GuncellemeServisi';
+import { useBaskaMagazadan } from '../hooks/useBaskaMagazadan';
 import { useMetin } from '../hooks/useMetin';
 import { bicim } from '../../core/dil/aktifDil';
 
@@ -103,6 +104,7 @@ export const HakkindaSayfasi: React.FC = () => {
   const s = useMetin();
   const { ortak, genel: { hakkinda: m } } = s;
   const dispatch = useAppDispatch();
+  const baskaMagazadan = useBaskaMagazadan();
 
   // Guncelleme durumu
   const kontrolEdiliyor = useAppSelector((state) => state.guncelleme.kontrolEdiliyor);
@@ -258,8 +260,8 @@ export const HakkindaSayfasi: React.FC = () => {
           </View>
         </View>
 
-        {/* Guncelleme Kontrolu */}
-        <View className="mb-6">
+        {/* Guncelleme Kontrolu — öbür mağazalarda güncellemeyi mağaza getirir, satır gösterilmez. */}
+        {!baskaMagazadan && <View className="mb-6">
           <Text
             className="text-xs font-bold tracking-wider mb-3"
             style={{ color: renkler.metinIkincil }}
@@ -335,7 +337,7 @@ export const HakkindaSayfasi: React.FC = () => {
               </TouchableOpacity>
             )}
           </View>
-        </View>
+        </View>}
 
         {/* Telif Hakki */}
         <View className="items-center mt-4">
