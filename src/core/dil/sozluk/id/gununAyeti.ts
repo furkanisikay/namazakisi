@@ -153,11 +153,6 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     acin: 'Aktifkan',
   },
   ios: {
-    adim1:
-      'Di aplikasi Pintasan, buat pintasan baru. Tambahkan dulu tindakan "Gambar ayat hari ini", lalu tindakan yang mengatur foto wallpaper (cari "Wallpaper").',
-    kisayollariAcin: 'Buka Pintasan',
-    adim2: 'Di Pintasan, pada tab Otomatisasi, buat otomatisasi Waktu Hari yang baru dan pilih jam setelah Subuh (misalnya 07.30).',
-    adim3: 'Pilih Jalankan Segera dan hubungkan pintasan yang Anda tambahkan.',
     gorseliKaydedin: 'Simpan gambar hari ini',
   },
 };

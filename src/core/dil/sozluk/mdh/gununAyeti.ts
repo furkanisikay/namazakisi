@@ -154,11 +154,6 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     acin: 'I-on',
   },
   ios: {
-    adim1:
-      'Sa app a Shortcuts, magbaluy sa bagu a shortcut. Isama pan su action a "Verse of the day image", mawli su action a pedbetad sa ladawan nu wallpaper (pangilayn su "Wallpaper").',
-    kisayollariAcin: 'Bukatan su Shortcuts',
-    adim2: 'Sa Shortcuts, sa tab a Automation, magbaluy sa bagu a automation a Time of Day endu pamili sa oras sa ulyan nu Subuh (lagid nu 07:30).',
-    adim3: 'Pamili su Run Immediately endu ikunekta su shortcut a inisama nu.',
     gorseliKaydedin: 'Itagu su ladawan saguna a gay',
   },
 };

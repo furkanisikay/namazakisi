@@ -154,11 +154,6 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     acin: 'Activar',
   },
   ios: {
-    adim1:
-      'En la app Atajos, cree un atajo nuevo. Añada primero la acción «Imagen de la aleya del día» y después la acción que establece la foto del fondo de pantalla (busque «Fondo de pantalla»).',
-    kisayollariAcin: 'Abrir Atajos',
-    adim2: 'En Atajos, en la pestaña Automatización, cree una automatización «Hora del día» y elija una hora posterior a Fajr (por ejemplo, 07:30).',
-    adim3: 'Elija «Ejecutar inmediatamente» y vincule el atajo que añadió.',
     gorseliKaydedin: 'Guardar la imagen de hoy',
   },
 };

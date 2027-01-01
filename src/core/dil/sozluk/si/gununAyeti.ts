@@ -153,11 +153,6 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     acin: 'ක්‍රියාත්මක කරන්න',
   },
   ios: {
-    adim1:
-      'Shortcuts යෙදුමේ නව කෙටිමඟක් සාදන්න. පළමුව "දවසේ ආයත රූපය" ක්‍රියාව එක් කරන්න, ඉන්පසු බිතුපත් ඡායාරූපය සකසන ක්‍රියාව එක් කරන්න ("Wallpaper" සොයන්න).',
-    kisayollariAcin: 'Shortcuts විවෘත කරන්න',
-    adim2: 'Shortcuts හි Automation ටැබයේ නව Time of Day ස්වයංක්‍රියකරණයක් සාදා ෆජ්ර්ට පසු වේලාවක් තෝරන්න (උදා: 07:30).',
-    adim3: 'Run Immediately තෝරා ඔබ එක් කළ කෙටිමඟ සම්බන්ධ කරන්න.',
     gorseliKaydedin: 'අද රූපය සුරකින්න',
   },
 };

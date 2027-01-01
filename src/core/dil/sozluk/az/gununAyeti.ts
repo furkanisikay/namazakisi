@@ -154,11 +154,6 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     acin: 'Açın',
   },
   ios: {
-    adim1:
-      'Shortcuts tətbiqində yeni qısayol yaradın. Əvvəlcə "Günün ayəsi şəkli" əməliyyatını, sonra divar kağızı fotoşəklini quran əməliyyatı əlavə edin ("Wallpaper" deyə axtarın).',
-    kisayollariAcin: 'Shortcuts tətbiqini açın',
-    adim2: 'Shortcuts tətbiqində Automation bölməsində yeni "Time of Day" avtomatlaşdırması yaradın və sübhdən sonrakı bir saatı seçin (məsələn, 07:30).',
-    adim3: '"Run Immediately" seçin və əlavə etdiyiniz qısayolu bağlayın.',
     gorseliKaydedin: 'Bu günün şəklini yadda saxlayın',
   },
 };

@@ -154,11 +154,6 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     acin: 'آن کریں',
   },
   ios: {
-    adim1:
-      'Shortcuts ایپ میں نیا شارٹ کٹ بنائیں۔ پہلے "آج کی آیت کی تصویر" والا ایکشن، پھر وال پیپر کی تصویر لگانے والا ایکشن شامل کریں ("Wallpaper" تلاش کریں)۔',
-    kisayollariAcin: 'Shortcuts کھولیں',
-    adim2: 'Shortcuts میں Automation ٹیب پر نئی Time of Day آٹومیشن بنائیں اور فجر کے بعد کا کوئی وقت چنیں (مثلاً 07:30)۔',
-    adim3: 'Run Immediately منتخب کریں اور اپنا شامل کردہ شارٹ کٹ جوڑیں۔',
     gorseliKaydedin: 'آج کی تصویر محفوظ کریں',
   },
 };

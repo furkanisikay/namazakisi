@@ -154,11 +154,6 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     acin: 'Activer',
   },
   ios: {
-    adim1:
-      'Dans l’app Raccourcis, créez un nouveau raccourci. Ajoutez d’abord l’action « Image du verset du jour », puis l’action qui définit la photo du fond d’écran (cherchez « Fond d’écran »).',
-    kisayollariAcin: 'Ouvrir Raccourcis',
-    adim2: 'Dans Raccourcis, onglet Automatisation, créez une automatisation « Heure de la journée » et choisissez une heure après l’Imsak (par exemple 07:30).',
-    adim3: 'Choisissez « Exécuter immédiatement » et associez le raccourci que vous avez ajouté.',
     gorseliKaydedin: 'Enregistrer l’image du jour',
   },
 };

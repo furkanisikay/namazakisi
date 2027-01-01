@@ -330,7 +330,7 @@ export const cami: Sozluk['cami'] = {
     camiErisim: '{ad}, {mesafe}. Карталардан көру.',
     baskaYer: 'Үй, жұмыс немесе басқа орын үшін де осы жолмен орын қоса аласыз.',
     adim3: 'Намаз уақыттарында қосылсын',
-    yolOtomasyon: ['Жылдам пәрмендер', 'Автоматтандыру', '+', 'Қолданба', 'Namaz Akışı', 'Ашылғанда'],
+    yolOtomasyon: ['Пәрмендер', 'Автоматтандыру', '+', 'Қолданба', 'Namaz Akışı', 'Ашылғанда'],
     eylemSessizlik: 'Намаз тыныштығы',
     eylemSessizlikAyrinti: 'Уақыт кіргеннен кейінгі {dk} минут',
     eylemEger: 'Егер',
@@ -340,8 +340,8 @@ export const cami: Sozluk['cami'] = {
     sessizlikSuresi: 'Тыныштық ұзақтығы',
     dk: 'мин',
     hemenCalistir: 'Автоматтандыруда «Бірден іске қосу» тармағын таңдаңыз. Намаз уақыты хабарландыруын түрткенде iPhone Намаз фокусына ауысады.',
-    kisayollariAcin: '«Жылдам пәрмендерді» ашу',
-    kisayollarAcilamadi: '«Жылдам пәрмендер» ашылмады. Қолданба жойылған болуы мүмкін; оны App Store арқылы орната аласыз.',
+    kisayollariAcin: '«Пәрмендерді» ашу',
+    kisayollarAcilamadi: '«Пәрмендер» ашылмады. Қолданба жойылған болуы мүмкін; оны App Store арқылы орната аласыз.',
   },
   /** iPhone camiden çıkış sorusu (Android `camigeofence_kildiniz_mi` ile aynı söz). */
   kildinizMi: {

@@ -155,11 +155,6 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     acin: 'Einschalten',
   },
   ios: {
-    adim1:
-      'Erstellen Sie in der App Kurzbefehle einen neuen Kurzbefehl. Fügen Sie zuerst die Aktion „Bild zum Vers des Tages“ hinzu, dann die Aktion, die das Hintergrundbild festlegt (suchen Sie nach „Hintergrundbild“).',
-    kisayollariAcin: 'Kurzbefehle öffnen',
-    adim2: 'Erstellen Sie in Kurzbefehle im Tab „Automation“ eine neue Automation „Tageszeit“ und wählen Sie eine Uhrzeit nach Fajr (zum Beispiel 07:30).',
-    adim3: 'Wählen Sie „Sofort ausführen“ und verbinden Sie den hinzugefügten Kurzbefehl.',
     gorseliKaydedin: 'Heutiges Bild speichern',
   },
 };

@@ -1,6 +1,6 @@
 import type { Sozluk } from '../tr';
 
-/** iOS adları Apple'ın İtalyanca arayüzünden: Comandi, Automazione, Esegui immediatamente, schermata Home. */
+/** iOS adları Apple'ın İtalyanca arayüzünden: Comandi Rapidi, Automazione, Esegui immediatamente, schermata Home. */
 export const gununAyeti: Sozluk['gununAyeti'] = {
   baslik: 'Versetto del giorno',
   etiket: 'VERSETTO DEL GIORNO',
@@ -29,7 +29,7 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
   siklik: {
     gunluk: 'Una volta al giorno',
     iosNot:
-      'Il widget cambia da solo. Per cambiare anche lo sfondo durante la giornata, potete aggiungere altre automazioni in Comandi agli orari che preferite.',
+      'Il widget cambia da solo. Per cambiare anche lo sfondo durante la giornata, potete aggiungere altre automazioni in Comandi Rapidi agli orari che preferite.',
   },
   bilgi: {
     baslik: 'Lo sapeva?',
@@ -69,7 +69,7 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     vakteUysunAciklama: 'Durante la giornata lo sfondo passa al cielo della preghiera in corso.',
     vakteUysunAndroid: 'Viene ridisegnato a ogni orario di preghiera.',
     vakteUysunIos:
-      'Con «Seguire gli orari di preghiera» attivo potete aggiungere altre automazioni in Comandi, per esempio all’alba e al tramonto, così lo sfondo cambia durante la giornata.',
+      'Con «Seguire gli orari di preghiera» attivo potete aggiungere altre automazioni in Comandi Rapidi, per esempio all’alba e al tramonto, così lo sfondo cambia durante la giornata.',
     fotografiniz: 'La vostra foto',
     fotoIpucu: 'Trascinatela e allargate due dita per ingrandire',
     degistirin: 'Cambiare',
@@ -78,7 +78,7 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     okunurluk: 'Leggibilità',
     okunurlukAciklama: 'Il colore del testo e lo scurimento si adattano alla foto.',
     fotoKaydedilemedi: 'Non è stato possibile salvare la foto. Provate con un’altra foto.',
-    fotoAktarilamadi: 'Non è stato possibile passare la foto all’immagine di Comandi. Aggiornate l’app, poi scegliete di nuovo la foto.',
+    fotoAktarilamadi: 'Non è stato possibile passare la foto all’immagine di Comandi Rapidi. Aggiornate l’app, poi scegliete di nuovo la foto.',
     yaziTipleri: { klasik: 'Classico', zarif: 'Elegante', sade: 'Semplice' },
     boyut: 'Dimensione',
     hiza: 'Allineamento',
@@ -113,7 +113,7 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
           'Questo screenshot non corrisponde all’ultimo sfondo applicato. Scegliete uno screenshot della schermata di blocco fatto dopo aver applicato lo sfondo.',
         bulunamadi: 'Nessun orologio trovato nello screenshot; potete regolare i bordi a mano.',
         referansYokAndroid: 'Prima attivate lo sfondo nelle impostazioni e applicatelo; la misura usa l’ultima immagine applicata.',
-        referansYokIos: 'Impostate prima lo sfondo una volta con Comandi.',
+        referansYokIos: 'Impostate prima lo sfondo una volta con Comandi Rapidi.',
         okunamadi: 'Impossibile leggere l’immagine. Scegliete uno screenshot completo della schermata di blocco.',
       },
     },
@@ -155,11 +155,6 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     acin: 'Attivare',
   },
   ios: {
-    adim1:
-      'Nell’app Comandi crei un nuovo comando. Aggiunga prima l’azione «Immagine del versetto del giorno», poi l’azione che imposta la foto come sfondo (cerchi «Sfondo»).',
-    kisayollariAcin: 'Aprire Comandi',
-    adim2: 'In Comandi, nella scheda Automazione, crei una nuova automazione Ora del giorno e scelga un orario dopo il Fajr (per esempio 07:30).',
-    adim3: 'Scelga Esegui immediatamente e colleghi il comando aggiunto.',
     gorseliKaydedin: 'Salvare l’immagine di oggi',
   },
 };

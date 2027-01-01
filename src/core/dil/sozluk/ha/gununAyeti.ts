@@ -153,11 +153,6 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     acin: 'Kunna',
   },
   ios: {
-    adim1:
-      'A manhajar Shortcuts, ku ƙirƙiri sabon shortcut. Ku fara ƙara aikin "Hoton ayar yau", sannan aikin da ke saka hoton fuskar bango (ku nemi "Wallpaper").',
-    kisayollariAcin: 'Buɗe Shortcuts',
-    adim2: 'A Shortcuts, a shafin Automation, ku ƙirƙiri sabon Time of Day automation ku zaɓi lokaci bayan Asuba (misali 07:30).',
-    adim3: 'Ku zaɓi Run Immediately ku haɗa shortcut ɗin da kuka ƙara.',
     gorseliKaydedin: 'Ajiye hoton yau',
   },
 };

@@ -10,6 +10,7 @@ import { GununAyetiSayfasi } from '../GununAyetiSayfasi';
 import { ayetPaylasimMetni } from '../../components/gununAyeti/ekran/PaylasPaneli';
 import * as gununAyeti from '../../../core/icerik/gununAyeti';
 import { VARSAYILAN_DUVAR_AYARI } from '../../../core/icerik/gununAyetiYuku';
+import { kisaBildirimGoster } from '../../components/common/KisaBildirim';
 import { ingilizceyeGec, turkceKalanlar } from '../../../__tests__/yardimci/ingilizceDenetimi';
 import { aktifDiliKur, aktifDilSifirla, sozluk } from '../../../core/dil/aktifDil';
 import { DILLER } from '../../../core/dil/diller';
@@ -52,6 +53,8 @@ jest.mock('../../hooks/useHareketAzalt', () => ({ useHareketAzalt: () => true })
 jest.mock('../../store/hooks', () => ({
     useAppSelector: (sec: (s: unknown) => unknown) => sec({ konum: { koordinatlar: mockKoordinat } }),
 }));
+const mockKestirmePaylas = jest.fn(() => Promise.resolve(true));
+jest.mock('../../components/gununAyeti/ekran/hazirKestirme', () => ({ KESTIRME_ADI: 'Ayet', hazirKestirmeyiPaylas: () => mockKestirmePaylas() }));
 jest.mock('../../components/common/KisaBildirim', () => ({ kisaBildirimGoster: jest.fn() }));
 jest.mock('../../components/gununAyeti/duvar/duvarFotografi', () => ({ fotografSecVeKopyala: jest.fn(), fotografiSil: jest.fn(() => Promise.resolve()) }));
 jest.mock('../../components/ortak/AnahtarSatiri', () => {
@@ -438,19 +441,41 @@ describe('GununAyetiSayfasi', () => {
             expect(mockSetOptions).toHaveBeenLastCalledWith({ statusBarStyle: 'dark' });
         });
 
-        it('kurulum Kısayollar\'ı açar ve önizler; Android köprüsüne dokunmaz', async () => {
+        it.each([
+            ['26.5', 'shortcuts://create-automation'],
+            ['27.2', 'shortcuts://automations'],
+        ])('iOS %s: hazır kestirme paylaşılır, otomasyon ve ilk çalıştırma kendi yerinde açılır; Android köprüsüne dokunmaz', async (surum, otomasyon) => {
+            jest.spyOn(Platform, 'Version', 'get').mockReturnValue(surum as never);
             const baglanti = jest.spyOn(Linking, 'openURL').mockResolvedValue(undefined);
             const e = await ac();
             expect(e.queryByTestId('gunun-ayeti-duvar-anahtar')).toBeNull();
             fireEvent.press(e.getByTestId('gunun-ayeti-kur'));
             expect(e.getByText(/Bazı âlimler/)).toBeTruthy();
-            fireEvent.press(e.getByTestId('gunun-ayeti-kisayollar'));
-            expect(baglanti).toHaveBeenCalledWith('shortcuts://');
+            await act(async () => void fireEvent.press(e.getByTestId('gunun-ayeti-adim-ekle')));
+            expect(mockKestirmePaylas).toHaveBeenCalledTimes(1);
+            fireEvent.press(e.getByTestId('gunun-ayeti-adim-otomasyon'));
+            expect(baglanti).toHaveBeenLastCalledWith(otomasyon);
+            // iOS 27'de saat hazırdır, yalnız anahtar açılır; öncesinde saat kişiye seçtirilir.
+            expect(e.queryByTestId('gunun-ayeti-otomasyon-acik') !== null).toBe(surum === '27.2');
+            expect(e.queryByTestId('gunun-ayeti-yol-otomasyon') !== null).toBe(surum === '26.5');
+            fireEvent.press(e.getByTestId('gunun-ayeti-adim-dene'));
+            expect(baglanti).toHaveBeenLastCalledWith('shortcuts://run-shortcut?name=Ayet');
             fireEvent.press(e.getByTestId('gunun-ayeti-nasil-duracak'));
             expect(e.getByTestId('gunun-ayeti-onizleme')).toBeTruthy();
             // Kişi istediği için açıldı: kendiliğinden kapanmaz, kapatma düğmesi görünür.
             expect(e.getByTestId('gunun-ayeti-onizleme-kapat')).toBeTruthy();
             expect(mockServis.duvarKagidiDurumu).not.toHaveBeenCalled();
+        });
+
+        it('kestirme paylaşılamaz ya da Kestirmeler açılmazsa söyler', async () => {
+            jest.spyOn(Linking, 'openURL').mockRejectedValue(new Error('yok'));
+            mockKestirmePaylas.mockRejectedValueOnce(new Error('dosya yok'));
+            const e = await ac();
+            fireEvent.press(e.getByTestId('gunun-ayeti-kur'));
+            fireEvent.press(e.getByTestId('gunun-ayeti-adim-ekle'));
+            await waitFor(() => expect(kisaBildirimGoster).toHaveBeenCalledWith(expect.stringContaining('Paylaşım bu cihazda')));
+            fireEvent.press(e.getByTestId('gunun-ayeti-adim-otomasyon'));
+            await waitFor(() => expect(kisaBildirimGoster).toHaveBeenCalledWith(expect.stringContaining('Kestirmeler açılamadı'), true));
         });
 
         it('vakte uyan gökte ek otomasyon satırı görünür, düz zeminde görünmez', async () => {

@@ -7,7 +7,7 @@
  *                   ✓'e dönüşür, bir sonraki adıma giden çizgi yukarıdan aşağı dolar
  *                   (tek seferlik, ~0,5 sn; "Animasyonları azalt" açıksa anında).
  * - `YolCipleri`  — iPhone'da dokunulacak yerlerin sırası (Ayarlar › Odak › …).
- * - `KisayolBlogu` — Kısayollar düzenleyicisindeki bir eylemin sade karşılığı.
+ * - `KisayolBlogu` — Kestirmeler düzenleyicisindeki bir eylemin sade karşılığı.
  */
 import * as React from 'react';
 import { useEffect, useRef } from 'react';
@@ -254,7 +254,7 @@ export const YolCipleri: React.FC<{ adimlar: readonly string[]; testID?: string 
     );
 };
 
-/** Kısayollar düzenleyicisindeki bir satırın sade karşılığı. */
+/** Kestirmeler düzenleyicisindeki bir satırın sade karşılığı. */
 export const KisayolBlogu: React.FC<{ ikon: string; baslik: string; ayrinti: string; girinti?: boolean }> = ({
     ikon,
     baslik,

@@ -157,11 +157,6 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     acin: 'چالو ڪريو',
   },
   ios: {
-    adim1:
-      'Shortcuts ايپ ۾ نئون شارٽ ڪٽ ٺاهيو. پهرين “ڏينهن جي آيت جي تصوير” وارو عمل شامل ڪريو، پوءِ وال پيپر جو فوٽو لڳائيندڙ عمل (“Wallpaper” ڳوليو).',
-    kisayollariAcin: 'Shortcuts کوليو',
-    adim2: 'Shortcuts ۾، Automation ٽيب تي، نئين Time of Day آٽوميشن ٺاهيو ۽ فجر کان پوءِ جو وقت چونڊيو (مثال طور 07:30).',
-    adim3: 'Run Immediately چونڊيو ۽ شامل ڪيل شارٽ ڪٽ ڳنڍيو.',
     gorseliKaydedin: 'اڄ جي تصوير محفوظ ڪريو',
   },
 };

@@ -330,7 +330,7 @@ export const cami: Sozluk['cami'] = {
     camiErisim: '{ad}, {mesafe}. Lihat di Peta.',
     baskaYer: 'Anda dapat menambahkan lokasi rumah, kantor, atau tempat lain dengan cara yang sama.',
     adim3: 'Aktif saat waktu salat',
-    yolOtomasyon: ['Pintasan', 'Otomatisasi', '+', 'App', 'Namaz Akışı', 'Dibuka'],
+    yolOtomasyon: ['Pintasan', 'Automasi', '+', 'App', 'Namaz Akışı', 'Dibuka'],
     eylemSessizlik: 'Senyap salat',
     eylemSessizlikAyrinti: '{dk} menit setelah masuk waktu salat',
     eylemEger: 'Jika',

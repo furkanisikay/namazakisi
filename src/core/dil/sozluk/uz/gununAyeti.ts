@@ -154,11 +154,6 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     acin: 'Ёқиш',
   },
   ios: {
-    adim1:
-      'Shortcuts иловасида янги қисқа йўл яратинг. Аввал «Кун ояти расми» амалини, сўнгра фон расмини ўрнатадиган амални қўшинг («Wallpaper» деб қидиринг).',
-    kisayollariAcin: 'Shortcuts иловасини очиш',
-    adim2: 'Shortcuts иловасидаги Automation бўлимида янги Time of Day автоматлаштиришини яратинг ва бомдоддан кейинги вақтни танланг (масалан, 07:30).',
-    adim3: 'Run Immediately бандини танланг ва қўшган қисқа йўлингизни уланг.',
     gorseliKaydedin: 'Бугунги расмни сақлаш',
   },
 };

@@ -154,11 +154,6 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     acin: 'Uključite',
   },
   ios: {
-    adim1:
-      'U aplikaciji Prečaci stvorite novi prečac. Najprije dodajte radnju „Slika ajeta dana“, a zatim radnju koja postavlja fotografiju kao pozadinu (potražite „Pozadina“).',
-    kisayollariAcin: 'Otvorite Prečace',
-    adim2: 'U Prečacima, na kartici Automatizacija, stvorite novu automatizaciju Doba dana i odaberite vrijeme nakon sabaha (na primjer 07:30).',
-    adim3: 'Odaberite Pokreni odmah i povežite prečac koji ste dodali.',
     gorseliKaydedin: 'Spremite današnju sliku',
   },
 };

@@ -29,7 +29,7 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
   siklik: {
     gunluk: 'Kartą per dieną',
     iosNot:
-      'Valdiklis keičiasi pats. Kad per dieną keistųsi ir ekrano fonas, „Sparčiuosiuose klavišuose“ galite pridėti daugiau automatizacijų norimu laiku.',
+      'Valdiklis keičiasi pats. Kad per dieną keistųsi ir ekrano fonas, „Komandose“ galite pridėti daugiau automatizacijų norimu laiku.',
   },
   bilgi: {
     baslik: 'Ar žinojote?',
@@ -69,7 +69,7 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     vakteUysunAciklama: 'Per dieną fonas pereina į dabartinio maldos laiko dangų.',
     vakteUysunAndroid: 'Jis perpiešiamas kiekvienu maldos laiku.',
     vakteUysunIos:
-      'Kai „Pagal maldos laikus“ įjungta, „Sparčiuosiuose klavišuose“ galite pridėti daugiau automatizacijų, pvz., saulėtekio ir saulėlydžio metu, kad fonas keistųsi per dieną.',
+      'Kai „Pagal maldos laikus“ įjungta, „Komandose“ galite pridėti daugiau automatizacijų, pvz., saulėtekio ir saulėlydžio metu, kad fonas keistųsi per dieną.',
     fotografiniz: 'Jūsų nuotrauka',
     fotoIpucu: 'Vilkite ir išskėskite du pirštus, kad padidintumėte',
     degistirin: 'Keisti',
@@ -78,7 +78,7 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     okunurluk: 'Įskaitomumas',
     okunurlukAciklama: 'Teksto spalva ir patamsinimas prisitaiko prie nuotraukos.',
     fotoKaydedilemedi: 'Nuotraukos išsaugoti nepavyko. Pabandykite kitą nuotrauką.',
-    fotoAktarilamadi: 'Nuotraukos nepavyko perduoti „Sparčiųjų klavišų“ vaizdui. Atnaujinkite programą ir dar kartą pasirinkite nuotrauką.',
+    fotoAktarilamadi: 'Nuotraukos nepavyko perduoti „Komandų“ vaizdui. Atnaujinkite programą ir dar kartą pasirinkite nuotrauką.',
     yaziTipleri: { klasik: 'Klasikinis', zarif: 'Elegantiškas', sade: 'Paprastas' },
     boyut: 'Dydis',
     hiza: 'Lygiuotė',
@@ -102,7 +102,7 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
       olcumBaslik: 'Išmatuoti laikrodžio padėtį',
       olcumAciklama: 'Laikrodžio padėtis nustatoma iš jūsų užrakinimo ekrano kopijos. Ekrano kopija nesaugoma.',
       adimAndroid: 'Įjunkite ekrano foną ir pritaikykite jį mygtuku „Taikyti“.',
-      adimIos: 'Vieną kartą paleiskite spartųjį klavišą, kad ekrano fonas būtų nustatytas.',
+      adimIos: 'Vieną kartą paleiskite komandą, kad ekrano fonas būtų nustatytas.',
       adimGoruntu: 'Išvalykite pranešimus, užrakinkite telefoną ir padarykite užrakinimo ekrano kopiją.',
       adimSecin: 'Grįžkite į programėlę ir pasirinkite tą ekrano kopiją.',
       goruntuSecin: 'Pasirinkti ekrano kopiją',
@@ -112,7 +112,7 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
           'Ši ekrano kopija neatitinka paskutinio pritaikyto ekrano fono. Pasirinkite užrakinimo ekrano kopiją, padarytą pritaikius foną.',
         bulunamadi: 'Ekrano kopijoje laikrodis nerastas; kraštus galite sureguliuoti rankiniu būdu.',
         referansYokAndroid: 'Pirmiausia nustatymuose įjunkite ekrano foną ir jį pritaikykite; matuojama pagal paskutinį pritaikytą vaizdą.',
-        referansYokIos: 'Pirmiausia vieną kartą nustatykite ekrano foną per „Spartieji klavišai“.',
+        referansYokIos: 'Pirmiausia vieną kartą nustatykite ekrano foną per „Komandos“.',
         okunamadi: 'Vaizdo nepavyko nuskaityti. Pasirinkite viso užrakinimo ekrano kopiją.',
       },
     },
@@ -154,11 +154,6 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     acin: 'Įjungti',
   },
   ios: {
-    adim1:
-      'Programoje „Spartieji klavišai“ sukurkite naują spartųjį klavišą. Pirmiausia pridėkite veiksmą „Dienos ajato vaizdas“, tada veiksmą, kuris nustato ekrano fono nuotrauką (ieškokite „Ekrano fonas“).',
-    kisayollariAcin: 'Atidaryti „Spartieji klavišai“',
-    adim2: 'Programos „Spartieji klavišai“ skirtuke „Automatizavimas“ sukurkite naują automatizavimą pagal paros laiką ir pasirinkite laiką po Fajr (pavyzdžiui, 07:30).',
-    adim3: 'Pasirinkite „Vykdyti iškart“ ir susiekite pridėtą spartųjį klavišą.',
     gorseliKaydedin: 'Išsaugoti šiandienos vaizdą',
   },
 };

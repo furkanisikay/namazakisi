@@ -152,11 +152,6 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     acin: 'চালু করুন',
   },
   ios: {
-    adim1:
-      'Shortcuts অ্যাপে একটি নতুন শর্টকাট তৈরি করুন। প্রথমে "দিনের আয়াতের ছবি" অ্যাকশন যোগ করুন, তারপর ওয়ালপেপার ছবি সেট করার অ্যাকশন যোগ করুন ("Wallpaper" লিখে খুঁজুন)।',
-    kisayollariAcin: 'Shortcuts খুলুন',
-    adim2: 'Shortcuts-এর Automation ট্যাবে একটি নতুন Time of Day অটোমেশন তৈরি করুন এবং ফজরের পরের একটি সময় বেছে নিন (যেমন 07:30)।',
-    adim3: 'Run Immediately বেছে নিন এবং যোগ করা শর্টকাটটি যুক্ত করুন।',
     gorseliKaydedin: 'আজকের ছবি সংরক্ষণ করুন',
   },
 };

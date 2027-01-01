@@ -20,7 +20,7 @@ export const ayarlar: Sozluk['ayarlar'] = {
   arama: {
     'sayfa-hatirlatmalar': { baslik: 'Priminimai', kelimeler: 'priminimas, pranešimas, azanas, įspėjimas, kaip dažnai priminti, lygis' },
     'sayfa-muhafiz': { baslik: 'Prieš baigiantis laikui', kelimeler: 'sargas, maldos sargas, laikas baigiasi, laikui prasidėjus, nustatyti rankiniu būdu, skaitymas garsiai' },
-    'sayfa-namazda-sessiz': { baslik: 'Tyla maldos metu', kelimeler: 'mečetė, esu mečetėje, maldykla, tyla, maldos režimas, netrukdyti, pamokslas, mano mečetės, žemėlapis, fokusavimas, spartieji klavišai' },
+    'sayfa-namazda-sessiz': { baslik: 'Tyla maldos metu', kelimeler: 'mečetė, esu mečetėje, maldykla, tyla, maldos režimas, netrukdyti, pamokslas, mano mečetės, žemėlapis, fokusavimas, komandos, spartieji klavišai' },
     'sayfa-namaz-vakitleri': { baslik: 'Maldų laikai', kelimeler: 'laikas, mazhabas, mokykla, hanafi, šafii, vitr' },
     'sayfa-konum': { baslik: 'Vietovė', kelimeler: 'vietovė, miestas, gps, vieta' },
     'sayfa-takvim': { baslik: 'Maldos į kalendorių', kelimeler: 'kalendorius, įvykis, sinchronizavimas, kalendoriaus integracija' },
@@ -33,7 +33,7 @@ export const ayarlar: Sozluk['ayarlar'] = {
     'sayfa-dil': { baslik: 'Kalba · Language', kelimeler: 'kalba, language, anglų, english, lietuvių, turkų, įrenginio kalba' },
     'sayfa-saat-widget': { baslik: 'Laikrodis ir valdiklis', kelimeler: 'laikrodis, wear, valdiklis, now bar, tiesioginis skaitiklis, tiesioginė veikla, apyrankė, automatizavimas, tasker, rutina' },
     'sayfa-gunun-ayeti': { baslik: 'Dienos ajatas', kelimeler: 'ajatas, dienos ajatas, vertimas, koranas, bendrinti, tanzil' },
-    'sayfa-gunun-ayeti-ayar': { baslik: 'Valdiklis ir ekrano fonas', kelimeler: 'valdiklis, ekrano fonas, užrakinimo ekranas, pagrindinis ekranas, ajato valdiklis, spartieji klavišai' },
+    'sayfa-gunun-ayeti-ayar': { baslik: 'Valdiklis ir ekrano fonas', kelimeler: 'valdiklis, ekrano fonas, užrakinimo ekranas, pagrindinis ekranas, ajato valdiklis, komandos, spartieji klavišai' },
     'sayfa-cihazlarim': { baslik: 'Mano įrenginiai', kelimeler: 'įrenginys, mano įrenginiai, prijungtas įrenginys, pašalinti televizorių, rodyti mano būseną, tyli juosta, sinchronizavimas' },
     'sayfa-cihaz-ekle': { baslik: 'Pridėti planšetę ar telefoną', kelimeler: 'planšetė, ipad, antrasis telefonas, pridėti įrenginį, susieti, sinchronizuoti maldas' },
     'sayfa-televizyon': { baslik: 'Pridėti televizorių', kelimeler: 'tv, televizorius, android tv, google tv, susieti, qr, qr kodas, didelis ekranas' },

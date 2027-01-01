@@ -158,11 +158,6 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     acin: 'چالاککردن',
   },
   ios: {
-    adim1:
-      'لە ئەپی Shortcuts کورتەڕێیەکی نوێ دروست بکەن. سەرەتا کرداری «وێنەی ئایەتی ڕۆژ» زیاد بکەن، پاشان ئەو کردارەی وێنەی پاشبنەما دادەنێت (بگەڕێن بۆ «Wallpaper»).',
-    kisayollariAcin: 'Shortcuts بکەنەوە',
-    adim2: 'لە Shortcuts، لە تابی Automation، ئۆتۆماتیکێکی نوێی Time of Day دروست بکەن و کاتێک دوای بەیانی ھەڵبژێرن (بۆ نموونە 07:30).',
-    adim3: 'Run Immediately ھەڵبژێرن و ئەو کورتەڕێیەی زیادتان کرد پێوەی ببەستن.',
     gorseliKaydedin: 'وێنەی ئەمڕۆ پاشەکەوت بکەن',
   },
 };

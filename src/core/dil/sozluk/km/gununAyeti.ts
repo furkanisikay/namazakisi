@@ -154,11 +154,6 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     acin: 'បើក',
   },
   ios: {
-    adim1:
-      'ក្នុងកម្មវិធី Shortcuts បង្កើតផ្លូវកាត់ថ្មី។ បន្ថែមសកម្មភាព «រូបភាពអាយ៉ាត់ប្រចាំថ្ងៃ» មុន បន្ទាប់មកសកម្មភាពដែលដាក់រូបថតផ្ទាំងរូបភាព (ស្វែងរក «Wallpaper»)។',
-    kisayollariAcin: 'បើក Shortcuts',
-    adim2: 'ក្នុង Shortcuts នៅផ្ទាំង Automation បង្កើតស្វ័យប្រវត្តិកម្ម Time of Day ថ្មី ហើយជ្រើសម៉ោងក្រោយស៊ូពុស (ឧទាហរណ៍ 07:30)។',
-    adim3: 'ជ្រើស Run Immediately ហើយភ្ជាប់ផ្លូវកាត់ដែលអ្នកបានបន្ថែម។',
     gorseliKaydedin: 'រក្សាទុករូបភាពថ្ងៃនេះ',
   },
 };

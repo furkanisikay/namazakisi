@@ -1,7 +1,7 @@
 import type { Sozluk } from '../tr';
 import { cogul } from '../../tipler';
 
-/** Özellik adları: «In moschea» (Camideyim), «Silenzioso in preghiera», «Modalità preghiera», «Le mie moschee». iOS yolları Apple İtalyancasıyla (Full immersion, Comandi). */
+/** Özellik adları: «In moschea» (Camideyim), «Silenzioso in preghiera», «Modalità preghiera», «Le mie moschee». iOS yolları Apple İtalyancasıyla (Full immersion, Comandi Rapidi). */
 export const cami: Sozluk['cami'] = {
   ondalik: ',',
   camiVarsayilan: 'Moschea',
@@ -329,7 +329,7 @@ export const cami: Sozluk['cami'] = {
     camiErisim: '{ad}, {mesafe}. Vedere in Mappe.',
     baskaYer: 'Allo stesso modo può aggiungere un luogo per casa, lavoro o qualsiasi altro posto.',
     adim3: 'Attivare agli orari di preghiera',
-    yolOtomasyon: ['Comandi', 'Automazione', '+', 'App', 'Namaz Akışı', 'È aperta'],
+    yolOtomasyon: ['Comandi Rapidi', 'Automazioni', '+', 'App', 'Namaz Akışı', 'È aperta'],
     eylemSessizlik: 'Silenzio di preghiera',
     eylemSessizlikAyrinti: 'I {dk} minuti dopo l’inizio di un orario di preghiera',
     eylemEger: 'Se',
@@ -339,8 +339,8 @@ export const cami: Sozluk['cami'] = {
     sessizlikSuresi: 'Durata del silenzio',
     dk: 'min',
     hemenCalistir: 'Nell’automazione scelga Esegui immediatamente. Quando tocca una notifica di orario, l’iPhone passa alla Full immersion Preghiera.',
-    kisayollariAcin: 'Aprire Comandi',
-    kisayollarAcilamadi: 'Impossibile aprire Comandi. L’app potrebbe essere stata eliminata; può installarla dall’App Store.',
+    kisayollariAcin: 'Aprire Comandi Rapidi',
+    kisayollarAcilamadi: 'Impossibile aprire Comandi Rapidi. L’app potrebbe essere stata eliminata; può installarla dall’App Store.',
   },
   /** iPhone camiden çıkış sorusu (Android `camigeofence_kildiniz_mi` ile aynı söz). */
   kildinizMi: {

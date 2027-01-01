@@ -23,7 +23,7 @@ export const ayarlar = {
   arama: {
     'sayfa-hatirlatmalar': { baslik: 'Hatırlatmalar', kelimeler: 'hatırlatma, bildirim, ezan, uyarı, ne kadar hatırlatalım, düzey' },
     'sayfa-muhafiz': { baslik: 'Vakit çıkmadan', kelimeler: 'muhafız, namaz muhafızı, vakit çıkarken, vakit girer girmez, kendim ayarlayayım, sesli okuma' },
-    'sayfa-namazda-sessiz': { baslik: 'Namazda sessiz', kelimeler: 'cami, camideyim, mescit, sessiz, namaz modu, rahatsız etmeyin, hutbe, camilerim, harita, odak, kısayollar' },
+    'sayfa-namazda-sessiz': { baslik: 'Namazda sessiz', kelimeler: 'cami, camideyim, mescit, sessiz, namaz modu, rahatsız etmeyin, hutbe, camilerim, harita, odak, kestirmeler, kısayollar' },
     'sayfa-namaz-vakitleri': { baslik: 'Namaz vakitleri', kelimeler: 'vakit, mezhep, hanefi, şafii, vitir' },
     'sayfa-konum': { baslik: 'Konum', kelimeler: 'konum, şehir, gps, yer' },
     'sayfa-takvim': { baslik: 'Vakitleri takvime ekleyin', kelimeler: 'takvim, etkinlik, senkronizasyon, takvim entegrasyonu' },
@@ -36,7 +36,7 @@ export const ayarlar = {
     'sayfa-dil': { baslik: 'Dil · Language', kelimeler: 'dil, language, ingilizce, english, türkçe, cihaz dili' },
     'sayfa-saat-widget': { baslik: 'Saat ve widget', kelimeler: 'saat, wear, widget, now bar, canlı sayaç, canlı etkinlik, bileklik, otomasyon, tasker, rutin' },
     'sayfa-gunun-ayeti': { baslik: 'Günün ayeti', kelimeler: 'ayet, günün ayeti, meal, kuran, paylaş, tanzil' },
-    'sayfa-gunun-ayeti-ayar': { baslik: 'Widget ve duvar kâğıdı', kelimeler: 'widget, duvar kâğıdı, kilit ekranı, ana ekran, ayet widget, kısayollar' },
+    'sayfa-gunun-ayeti-ayar': { baslik: 'Widget ve duvar kâğıdı', kelimeler: 'widget, duvar kâğıdı, kilit ekranı, ana ekran, ayet widget, kestirmeler, kısayollar' },
     'sayfa-cihazlarim': { baslik: 'Cihazlarım', kelimeler: 'cihaz, cihazlarım, bağlı cihaz, tv kaldır, durumum sayılsın, sessiz bant, eşitleme' },
     'sayfa-cihaz-ekle': { baslik: 'Tablet ya da telefon ekleyin', kelimeler: 'tablet, ipad, ikinci telefon, cihaz ekle, eşleştir, kıldım eşitle' },
     'sayfa-televizyon': { baslik: 'TV ekleyin', kelimeler: 'tv, televizyon, android tv, google tv, eşleştir, qr, kare kod, büyük ekran' },

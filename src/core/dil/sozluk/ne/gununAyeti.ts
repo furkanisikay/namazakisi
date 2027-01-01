@@ -157,11 +157,6 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     acin: 'सक्रिय गर्नुहोस्',
   },
   ios: {
-    adim1:
-      'Shortcuts एपमा नयाँ सर्टकट बनाउनुहोस्। पहिले "आजको आयतको तस्बिर" कार्य, त्यसपछि वालपेपर तस्बिर राख्ने कार्य थप्नुहोस् ("Wallpaper" खोज्नुहोस्)।',
-    kisayollariAcin: 'Shortcuts खोल्नुहोस्',
-    adim2: 'Shortcuts को Automation ट्याबमा नयाँ Time of Day अटोमेसन बनाउनुहोस् र फज्रपछिको कुनै समय छान्नुहोस् (जस्तै 07:30)।',
-    adim3: 'Run Immediately छान्नुहोस् र आफूले थपेको सर्टकट जोड्नुहोस्।',
     gorseliKaydedin: 'आजको तस्बिर सेभ गर्नुहोस्',
   },
 };

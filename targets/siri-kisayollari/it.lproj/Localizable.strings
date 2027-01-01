@@ -19,7 +19,7 @@
 
 // NamazOtomasyonIntentleri.swift
 "Sıradaki vaktin adı" = "Nome del prossimo orario";
-"Sıradaki namaz vaktinin adını verir. Kısayollarda koşul olarak kullanabilirsiniz." = "Restituisce il nome del prossimo orario di preghiera. Può usarlo come condizione in Comandi.";
+"Sıradaki namaz vaktinin adını verir. Kısayollarda koşul olarak kullanabilirsiniz." = "Restituisce il nome del prossimo orario di preghiera. Può usarlo come condizione in Comandi Rapidi.";
 "Sıradaki vakte kalan dakika" = "Minuti al prossimo orario";
 "Sıradaki namaz vaktinin girmesine kaç dakika kaldığını verir. Bilgi yoksa -1 döner." = "Restituisce quanti minuti mancano all’inizio del prossimo orario di preghiera. Se non ci sono dati, restituisce -1.";
 "Şu anki vakit kılındı mı?" = "La preghiera attuale è compiuta?";
@@ -27,7 +27,7 @@
 
 // NamazSessizlikIntentleri.swift
 "Namaz sessizliği" = "Silenzio di preghiera";
-"Bir namaz vakti girdikten sonraki ilk dakikalardaysanız doğru döner. Kısayollar'da Odak'ı açmak için kullanılır." = "Restituisce vero nei primi minuti dopo l’inizio di un orario di preghiera. Si usa in Comandi per attivare una Full immersion.";
+"Bir namaz vakti girdikten sonraki ilk dakikalardaysanız doğru döner. Kısayollar'da Odak'ı açmak için kullanılır." = "Restituisce vero nei primi minuti dopo l’inizio di un orario di preghiera. Si usa in Comandi Rapidi per attivare una Full immersion.";
 "Süre (dakika)" = "Durata (minuti)";
 "Vakit girdikten sonraki ${dakika} dakika" = "I ${dakika} minuti dopo l’inizio di un orario di preghiera";
 "Namaz sessizliğinin bitişi" = "Fine del silenzio di preghiera";
@@ -53,7 +53,7 @@
 
 // GununAyetiGorseliIntent.swift (+ NamazKisayollari.swift shortTitle)
 "Günün ayeti görseli" = "Immagine del versetto del giorno";
-"Bugünün ayetini ekranınızın boyutunda bir görsel olarak verir. Kısayollar'da Duvar Kâğıdını Ayarla adımıyla kullanabilirsiniz." = "Restituisce il versetto di oggi come immagine delle dimensioni dello schermo. Può usarlo in Comandi con l’azione Imposta sfondo.";
+"Bugünün ayetini ekranınızın boyutunda bir görsel olarak verir. Kısayollar'da Duvar Kâğıdını Ayarla adımıyla kullanabilirsiniz." = "Restituisce il versetto di oggi come immagine delle dimensioni dello schermo. Può usarlo in Comandi Rapidi con l’azione Imposta sfondo.";
 "Günün ayetini hazırlamak için uygulamayı bir kez açın." = "Apra l’app una volta per preparare il versetto del giorno.";
 "Görsel hazırlanamadı. Biraz sonra yeniden deneyin." = "Impossibile preparare l’immagine. Riprovi tra poco.";
 "Özel anlar" = "Momenti speciali";

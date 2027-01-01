@@ -329,7 +329,7 @@ export const cami: Sozluk['cami'] = {
     camiErisim: '{ad}, {mesafe}. Visa i Kartor.',
     baskaYer: 'Du kan lägga till en plats för hemmet, jobbet eller vilken annan plats som helst på samma sätt.',
     adim3: 'Slå på vid bönetiderna',
-    yolOtomasyon: ['Genvägar', 'Automation', '+', 'App', 'Namaz Akışı', 'Öppnas'],
+    yolOtomasyon: ['Genvägar', 'Automatisering', '+', 'App', 'Namaz Akışı', 'Öppnas'],
     eylemSessizlik: 'Bönetystnad',
     eylemSessizlikAyrinti: 'De {dk} minuterna efter att en bönetid börjar',
     eylemEger: 'Om',

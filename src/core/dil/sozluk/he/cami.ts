@@ -333,7 +333,7 @@ export const cami: Sozluk['cami'] = {
     camiErisim: '{ad}, {mesafe}. הצגה במפות.',
     baskaYer: 'באותה דרך אפשר להוסיף מיקום לבית, לעבודה או למקום אחר.',
     adim3: 'הפעלה בזמני התפילה',
-    yolOtomasyon: ['קיצורים', 'אוטומציה', '+', 'אפליקציה', 'Namaz Akışı', 'נפתחת'],
+    yolOtomasyon: ['קיצורים', 'פעולות אוטומטיות', '+', 'אפליקציה', 'Namaz Akışı', 'נפתחת'],
     eylemSessizlik: 'שקט לתפילה',
     eylemSessizlikAyrinti: '{dk} הדקות שאחרי תחילת זמן התפילה',
     eylemEger: 'אם',

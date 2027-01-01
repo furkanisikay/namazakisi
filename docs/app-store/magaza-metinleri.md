@@ -77,7 +77,7 @@ DÜZEN KURMAKTA ZORLANIYORSANIZ
 Tam kıldığınız her gün serinizi bir gün uzatır. Uzun bir seri bir gün koparsa iki gün tam kılarak geri alırsınız, tek bir aksak gün emeğinizi silmez. İlerleme sekmesi günlük, haftalık ve aylık dökümü gösterir. Dilerseniz teheccüd, kuşluk ve evvâbîn vakitlerini de hatırlatır.
 
 GÜNE BİR AYETLE BAŞLAYIN
-Her imsakta yenilenen bir ayet ve meali ana ekran ve kilit ekranı widget'ında durur. Kısayollar ile ayeti her sabah kilit ekranınızın duvar kâğıdı yapabilirsiniz; zemini, yazı tipini ve süsü siz seçersiniz, kendi fotoğrafınızı da kullanabilirsiniz.
+Her imsakta yenilenen bir ayet ve meali ana ekran ve kilit ekranı widget'ında durur. Kestirmeler ile ayeti her sabah kilit ekranınızın duvar kâğıdı yapabilirsiniz; zemini, yazı tipini ve süsü siz seçersiniz, kendi fotoğrafınızı da kullanabilirsiniz.
 
 KENDİ DİLİNİZDE
 Uygulama 78 dilde kullanılabilir. Ekranlar ve bildirimler seçtiğiniz dilde çalışır. Arapça, Urduca ve Farsça gibi dillerde arayüz sağdan sola döner.
@@ -175,7 +175,7 @@ Apple iki boyut istiyor: **6.9"** (iPhone 17 Pro Max vb.) ve **6.5"**.
 
 ## Kapsam dışı (bilinçli — iOS'ta yok, App Store metinlerinde GEÇMEZ)
 
-- Kendiliğinden açılan Namaz modu ve Rahatsız Etmeyin (iPhone'da yerine Odak + Kısayollar)
+- Kendiliğinden açılan Namaz modu ve Rahatsız Etmeyin (iPhone'da yerine Odak + Kestirmeler)
 - Wear OS saat, Google Drive eşitlemesi, uygulama içi güncelleme teklifi (Play Core)
 - iCloud eşitlemesi (kodda var, kullanıcıya kapalı)
 - iOS 26 öncesinde gerçek alarm (AlarmKit yok)

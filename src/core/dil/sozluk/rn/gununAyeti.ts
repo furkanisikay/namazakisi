@@ -154,11 +154,6 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     acin: 'Mufungure',
   },
   ios: {
-    adim1:
-      'Muri porogarama Shortcuts, mukore shortcut nshasha. Mubanze mushiremwo igikorwa ”Ishusho y’umurongo w’umusi”, hanyuma igikorwa gishiraho ifoto y’inyuma (murondere ”Wallpaper”).',
-    kisayollariAcin: 'Mwugurure Shortcuts',
-    adim2: 'Muri Shortcuts, ku gice Automation, mukore automation nshasha ya Time of Day, muhitemwo isaha iri inyuma ya Fajri (nk’akarorero 07:30).',
-    adim3: 'Muhitemwo Run Immediately, muhuze na shortcut mwashizemwo.',
     gorseliKaydedin: 'Mubike ishusho y’uyu musi',
   },
 };

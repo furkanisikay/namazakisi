@@ -361,7 +361,7 @@ export const cami: Sozluk['cami'] = {
     camiErisim: '{ad}، {mesafe}. العرض في الخرائط.',
     baskaYer: 'يمكن إضافة موقع للمنزل أو العمل أو أي مكان آخر بالطريقة نفسها.',
     adim3: 'التفعيل في أوقات الصلاة',
-    yolOtomasyon: ['الاختصارات', 'الأتمتة', '+', 'التطبيق', 'Namaz Akışı', 'مفتوح'],
+    yolOtomasyon: ['الاختصارات', 'التحكم التلقائي', '+', 'التطبيق', 'Namaz Akışı', 'مفتوح'],
     eylemSessizlik: 'صمت الصلاة',
     eylemSessizlikAyrinti: 'الدقائق الـ{dk} بعد دخول الوقت',
     eylemEger: 'إذا',

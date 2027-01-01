@@ -158,11 +158,6 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     acin: 'فعال یې کړئ',
   },
   ios: {
-    adim1:
-      'د Shortcuts په اپ کې یو نوی shortcut جوړ کړئ. لومړی د "د ورځې د آیت انځور" کړنه، بیا هغه کړنه اضافه کړئ چې د شالید عکس ټاکي ("Wallpaper" ولټوئ).',
-    kisayollariAcin: 'Shortcuts پرانیزئ',
-    adim2: 'په Shortcuts کې د Automation په ټب کې یو نوی Time of Day automation جوړ کړئ او له سهار وروسته یو وخت وټاکئ (د بېلګې په توګه 07:30).',
-    adim3: 'Run Immediately وټاکئ او هغه shortcut ورسره وتړئ چې اضافه کړی مو دی.',
     gorseliKaydedin: 'د نن انځور خوندي کړئ',
   },
 };

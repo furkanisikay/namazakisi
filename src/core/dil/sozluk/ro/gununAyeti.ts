@@ -154,11 +154,6 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     acin: 'Activați',
   },
   ios: {
-    adim1:
-      'În aplicația Scurtături, creați o scurtătură nouă. Adăugați mai întâi acțiunea „Imaginea versetului zilei”, apoi acțiunea care setează fotografia de fundal (căutați „Fundal”).',
-    kisayollariAcin: 'Deschideți Scurtături',
-    adim2: 'În Scurtături, în fila Automatizare, creați o automatizare nouă de tip Ora din zi și alegeți o oră după Fajr (de exemplu 07:30).',
-    adim3: 'Alegeți Rulează imediat și conectați scurtătura adăugată.',
     gorseliKaydedin: 'Salvați imaginea de azi',
   },
 };

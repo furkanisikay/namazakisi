@@ -153,11 +153,6 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     acin: 'Pak-y',
   },
   ios: {
-    adim1:
-      'Shortcuts aplikaasõ wã pʋgẽ, maan-y shortcut paalga. Paas-y "Raarã aaya foto" tʋʋmdã pĩnda, rẽ poorẽ tʋʋmd ning sẽn ningd ekraan-foto wã (bao-y "Wallpaper").',
-    kisayollariAcin: 'Pak-y Shortcuts',
-    adim2: 'Shortcuts pʋgẽ, Automation zĩigẽ wã, maan-y Time of Day automation paalga la y tũus wakat Fagir poorẽ (wala 07:30).',
-    adim3: 'Tũus-y Run Immediately la y lagem shortcut ning y sẽn paasã.',
     gorseliKaydedin: 'Bĩng-y rũndã foto wã',
   },
 };
