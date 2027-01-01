@@ -93,5 +93,5 @@ for t in ('ZUNIFIEDTRIGGER','ZTRIGGEREVENT','ZTRIGGER','ZSHORTCUTRUNEVENT'):
   except Exception as e: print(e)
 P
 mkdir -p cikti/poster; PB="$HOME/Library/Developer/CoreSimulator/Devices/$UDID/data"; find "$PB" -ipath '*poster*' -type f -size +20k \( -iname '*.heic' -o -iname '*.png' -o -iname '*.jp*g' -o -iname '*.plist' -o -iname '*.layerStack*' \) -mmin -40 | tee cikti/poster/liste.txt | head -60 | nl | while read i f; do cp "$f" "cikti/poster/$i-$(basename "$f")"; done; for f in cikti/poster/*.[hH][eE][iI][cC]; do sips -s format png "$f" --out "$f.png" >/dev/null 2>&1; done
-xcrun simctl spawn $UDID log show --last 12m --style compact --predicate 'subsystem BEGINSWITH "com.apple.shortcuts" OR process == "siriactionsd" OR process == "BackgroundShortcutRunner"' 2>/dev/null | gzip > cikti/kestirme-gunluk.txt.gz
+xcrun simctl spawn $UDID log show --last 45m --style compact --predicate 'subsystem BEGINSWITH "com.apple.shortcuts" OR process == "siriactionsd" OR (process == "NamazAkisi" AND (subsystem CONTAINS[c] "shar" OR eventMessage CONTAINS[c] "activity" OR eventMessage CONTAINS[c] "shortcut")) OR process == "BackgroundShortcutRunner"' 2>/dev/null | gzip > cikti/kestirme-gunluk.txt.gz
 exit 0
