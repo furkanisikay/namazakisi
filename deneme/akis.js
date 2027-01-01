@@ -29,6 +29,9 @@ const AYET = /ayeti g.rseli/i, DUVAR = /Foto.raf.n. Ayarla/i, ARA = /lem Aray/i;
   };
   await blok('otomasyon', async () => {
     sim('terminate', U, 'com.furkanisikay.namazakisi');
+    await ac('shortcuts://', /Kestirmeler/, 'arsiv'); await gorun(AYET, 60); await bekle(20);
+    await ac('shortcuts://create-shortcut', /Yeni Kestirme/, 'isinma'); await adim('i-arama', ARA, null, { son: true }); await yaz('Namaz', AYET, 'i-ara');
+    sim('terminate', U, 'com.apple.shortcuts'); await bekle(4);
     await ac('shortcuts://create-automation', /Kişisel Otomasyon/, 'otomasyon');
     await adim('saat', /Günün belirli/, /Hemen Çalıştır|Sonraki|Onay/);
     for (let i = 0; i < 3; i++) { kosul('idb', ['ui', 'swipe', '246', '480', '246', '395', '--duration', '0.6', '--udid', U]); await bekle(2); } kare('saat-ileri');
@@ -43,7 +46,7 @@ const AYET = /ayeti g.rseli/i, DUVAR = /Foto.raf.n. Ayarla/i, ARA = /lem Aray/i;
     kosul('idb', ['ui', 'button', 'HOME', '--udid', U]); await bekle(2); kosul('idb', ['ui', 'button', 'HOME', '--udid', U]); await bekle(4);
   });
   await blok('kestirme', async () => {
-    await ac('shortcuts://create-shortcut', /Yeni Kestirme/, 'yeni');
+    sim('terminate', U, 'com.apple.shortcuts'); await bekle(3); await ac('shortcuts://create-shortcut', /Yeni Kestirme/, 'yeni');
     await iki('');
     tap(375, 901); await bekle(8); kare('calisti');
     for (let i = 0; i < 3; i++) if (await gorun(/İzin Ver$/, 12)) await adim(`onay${i}`, /İzin Ver$/); else break;
