@@ -122,6 +122,8 @@ export const muhafizAyar: Sozluk['muhafizAyar'] = {
     sekmeEklenti: 'Tasker · MacroDroid',
     notlarBaslik: 'Bilmek peýdaly',
     adimEtiketi: 'Ädim {n}: {metin}',
+    kopyalayin: 'Göçüriň',
+    kopyalandi: 'Göçürildi',
     rutinTetikBaslik: 'Namaz wagty girende bir zat ediň',
     rutinTetikAdimlar: [
       'Telefonyňyzda Sazlamalar > Modes and Routines > Routines bölümini açyň we täze rutina goşuň.',

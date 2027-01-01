@@ -60,6 +60,8 @@ export const yedekleme: Sozluk['yedekleme'] = {
     ayarVar: 'یەدەگەکە ڕێکخستنەکانی ئەپەکەتانی تێدایە.',
     ayarYok: 'یەدەگەکە ھیچ ڕێکخستنێکی تێدا نییە.',
     hazir: 'یەدەگەکەتان ئامادەیە',
+    kaldiginizYer: 'لەو شوێنەی جێتان ھێشتبوو',
+    buguneGecin: 'بڕۆن بۆ ئەمڕۆ',
     hazirAlt: 'ھەڵبژێرن دەتانەوێت یەدەگەکەتان چۆن تێکەڵ بکەن',
     yedektekiGun: 'ڕۆژەکانی ناو یەدەگ',
     cakisanGun: 'ڕۆژە پێکدادەکان',

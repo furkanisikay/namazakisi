@@ -60,6 +60,8 @@ export const yedekleme: Sozluk['yedekleme'] = {
     ayarVar: 'बैकअप में आपकी ऐप की सेटिंग मौजूद हैं।',
     ayarYok: 'बैकअप में सेटिंग का रिकॉर्ड नहीं है।',
     hazir: 'आपका बैकअप तैयार है',
+    kaldiginizYer: 'वहीं से जहां आपने छोड़ा था',
+    buguneGecin: 'आज पर जाएं',
     hazirAlt: 'चुनें कि बैकअप को कैसे मिलाना है',
     yedektekiGun: 'बैकअप में दिन',
     cakisanGun: 'टकराव वाले दिन',

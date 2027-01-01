@@ -511,23 +511,16 @@ export const hatirlatma: Sozluk['hatirlatma'] = {
     cumaNotu: ' Los viernes, para Dhuhr llega su recordatorio de Yumu’a; este recordatorio no se envía aparte.',
   },
   bileklik: {
-    adimlar: [
+    soru: '¿Qué debe llegar a su pulsera?',
+    altBaslik: 'Para pulseras como Galaxy Fit, Mi Band o Huawei Band',
+    yalniz: 'Solo recordatorios',
+    yalnizAciklama: 'Las notificaciones de comienzo de la hora llegan en silencio al teléfono',
+    gelmiyorsa: '¿No llega ninguna notificación?',
+    uygulamaAdimi:
       'En la aplicación del teléfono de su pulsera (Galaxy Wearable, Mi Fitness, Huawei Health), abra la sección de notificaciones y active Namaz Akışı.',
-      'Estas aplicaciones eligen las notificaciones por aplicación; normalmente no se pueden separar solo los recordatorios de rezo.',
-      'Si quiere que a la pulsera solo lleguen los recordatorios del Guardián del rezo, abra las categorías de notificación con el botón de abajo; ponga en «Silencio» «{vakit}» y las categorías cuyo nombre empieza por «Cuenta atrás»; deje como están las que empiezan por «{muhafiz}» y «{acil}».',
-    ],
-    notlar: [
-      'La mayoría de las pulseras no reciben las notificaciones silenciosas; esto puede variar según la marca y el modelo.',
-      'Los títulos están pensados para pantallas pequeñas: el nombre del rezo y el tiempo restante aparecen al principio (p. ej., «Isha · 25 min restantes»).',
-      'Que el botón «Ya recé» aparezca en la pulsera depende del modelo.',
-    ],
+    sessizNotu: 'La mayoría de las pulseras no reciben las notificaciones silenciosas; esto puede variar según la marca y el modelo.',
     samsungNotu:
       'Si tiene una rutina en Rutinas de Samsung creada con «{kelime}», no silencie las notificaciones de las horas de rezo; puede que la rutina no se active.',
-    baslik: 'Envíe a su pulsera solo los recordatorios de rezo',
-    kapatir: 'Cierra la guía',
-    acar: 'Abre la guía',
-    altBaslik: 'Para pulseras como Galaxy Fit, Mi Band o Huawei Band',
-    adimEtiketi: 'Paso {n}: {metin}',
     kategoriler: 'Abrir las categorías de notificación',
   },
   butce: {

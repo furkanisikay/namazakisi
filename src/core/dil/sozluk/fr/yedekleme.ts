@@ -61,6 +61,8 @@ export const yedekleme: Sozluk['yedekleme'] = {
     ayarVar: 'La sauvegarde contient vos réglages de l’application.',
     ayarYok: 'La sauvegarde ne contient aucun réglage.',
     hazir: 'Votre sauvegarde est prête',
+    kaldiginizYer: 'Là où vous en étiez',
+    buguneGecin: 'Aller à aujourd’hui',
     hazirAlt: 'Choisissez comment fusionner votre sauvegarde',
     yedektekiGun: 'Jours dans la sauvegarde',
     cakisanGun: 'Jours en conflit',

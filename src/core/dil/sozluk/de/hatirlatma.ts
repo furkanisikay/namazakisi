@@ -474,23 +474,16 @@ export const hatirlatma: Sozluk['hatirlatma'] = {
     cumaNotu: ' Freitags kommt für Dhuhr Ihre Erinnerung ans Freitagsgebet; diese Erinnerung wird nicht zusätzlich gesendet.',
   },
   bileklik: {
-    adimlar: [
+    soru: 'Was soll ans Fitnessband gehen?',
+    altBaslik: 'Für Fitnessbänder wie Galaxy Fit, Mi Band, Huawei Band',
+    yalniz: 'Nur Erinnerungen',
+    yalnizAciklama: 'Benachrichtigungen zum Beginn der Gebetszeit kommen auf dem Telefon lautlos an',
+    gelmiyorsa: 'Kommen gar keine Benachrichtigungen an?',
+    uygulamaAdimi:
       'Öffnen Sie in der Telefon-App Ihres Fitnessbands (Galaxy Wearable, Mi Fitness, Huawei Health) den Bereich Benachrichtigungen und schalten Sie Namaz Akışı ein.',
-      'Diese Apps wählen Benachrichtigungen pro App; nur die Gebetserinnerungen auszuwählen, ist meist nicht möglich.',
-      'Wenn nur die Erinnerungen des Gebetswächters an das Band gehen sollen, öffnen Sie mit der Taste unten die Benachrichtigungskategorien; stellen Sie „{vakit}“ und die Kategorien, deren Name auf „Countdown“ endet, auf „Lautlos“; lassen Sie die Kategorien, die mit „{muhafiz}“ und „{acil}“ beginnen, unverändert.',
-    ],
-    notlar: [
-      'Lautlose Benachrichtigungen werden an die meisten Fitnessbänder nicht weitergeleitet; das kann je nach Marke und Modell abweichen.',
-      'Die Titel sind für kleine Bildschirme angepasst: Name der Gebetszeit und verbleibende Zeit stehen ganz vorn (z. B. „Isha · 25 min übrig“).',
-      'Ob die Taste „Gebetet“ auf dem Band erscheint, hängt vom Modell ab.',
-    ],
+    sessizNotu: 'Lautlose Benachrichtigungen werden an die meisten Fitnessbänder nicht weitergeleitet; das kann je nach Marke und Modell abweichen.',
     samsungNotu:
       'Wenn Sie in Samsung Routinen eine Routine mit „{kelime}“ eingerichtet haben, schalten Sie die Benachrichtigungen zu Gebetszeiten nicht stumm; sonst löst die Routine womöglich nicht aus.',
-    baslik: 'Nur Gebetserinnerungen an Ihr Fitnessband senden',
-    kapatir: 'Schließt die Anleitung',
-    acar: 'Öffnet die Anleitung',
-    altBaslik: 'Für Fitnessbänder wie Galaxy Fit, Mi Band, Huawei Band',
-    adimEtiketi: 'Schritt {n}: {metin}',
     kategoriler: 'Benachrichtigungskategorien öffnen',
   },
   butce: {

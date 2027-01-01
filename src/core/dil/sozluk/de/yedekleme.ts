@@ -60,6 +60,8 @@ export const yedekleme: Sozluk['yedekleme'] = {
     ayarVar: 'Die Sicherung enthält Ihre App-Einstellungen.',
     ayarYok: 'Die Sicherung enthält keine Einstellungen.',
     hazir: 'Ihre Sicherung ist bereit',
+    kaldiginizYer: 'Weiter, wo Sie aufgehört haben',
+    buguneGecin: 'Zu heute',
     hazirAlt: 'Wählen Sie, wie Ihre Sicherung zusammengeführt werden soll',
     yedektekiGun: 'Tage in der Sicherung',
     cakisanGun: 'Überschneidende Tage',

@@ -467,22 +467,16 @@ export const hatirlatma: Sozluk['hatirlatma'] = {
     cumaNotu: ' 每周五，您的主麻提醒会为晌礼送达；此提醒不会单独发送。',
   },
   bileklik: {
-    adimlar: [
-      '在手环的手机应用（Galaxy Wearable、Mi Fitness、Huawei Health）中，打开通知部分并开启 Namaz Akışı。',
-      '这些应用按应用选择通知；通常无法只单独分出礼拜提醒。',
-      '如果您只想在手环上收到礼拜守护提醒，用下方按钮打开通知类别；将“{vakit}”以及名称以“倒计时”结尾的类别设为“静音”；以“{muhafiz}”和“{acil}”开头的类别保持不变。',
-    ],
-    notlar: [
-      '大多数手环不会转发静音通知；这因品牌和型号而异。',
-      '标题针对小屏幕排列: 礼拜名称和剩余时间在最前面（例如“宵礼 · 剩25分钟”）。',
-      '手环上是否出现“我礼了”按钮取决于型号。',
-    ],
-    samsungNotu: '如果您在 Samsung Routines 中用“{kelime}”设置了例程，不要将礼拜时间通知设为静音；否则例程可能不会触发。',
-    baslik: '只将礼拜提醒发送到手环',
-    kapatir: '关闭指南',
-    acar: '打开指南',
+    soru: '向手环发送什么？',
     altBaslik: '适用于 Galaxy Fit、小米手环和华为手环等手环',
-    adimEtiketi: '第{n}步: {metin}',
+    yalniz: '仅提醒',
+    yalnizAciklama: '礼拜时间通知会静音送达手机',
+    gelmiyorsa: '完全收不到通知？',
+    uygulamaAdimi:
+      '在手环的手机应用（Galaxy Wearable、Mi Fitness、Huawei Health）中，打开通知部分并开启 Namaz Akışı。',
+    sessizNotu: '大多数手环不会转发静音通知；这因品牌和型号而异。',
+    samsungNotu:
+      '如果您在 Samsung Routines 中用“{kelime}”设置了例程，不要将礼拜时间通知设为静音；否则例程可能不会触发。',
     kategoriler: '打开通知类别',
   },
   butce: {

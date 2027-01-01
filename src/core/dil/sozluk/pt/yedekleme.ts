@@ -61,6 +61,8 @@ export const yedekleme: Sozluk['yedekleme'] = {
     ayarVar: 'A cópia de segurança tem as definições da aplicação.',
     ayarYok: 'A cópia de segurança não tem definições.',
     hazir: 'A sua cópia de segurança está pronta',
+    kaldiginizYer: 'De onde parou',
+    buguneGecin: 'Ir para hoje',
     hazirAlt: 'Escolha como quer juntar a cópia de segurança',
     yedektekiGun: 'Dias na cópia',
     cakisanGun: 'Dias em conflito',

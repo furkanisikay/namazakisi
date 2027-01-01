@@ -478,23 +478,16 @@ export const hatirlatma: Sozluk['hatirlatma'] = {
     cumaNotu: ' Cümə günləri zöhr üçün cümə xatırlatmanız gəlir; bu xatırlatma ayrıca göndərilmir.',
   },
   bileklik: {
-    adimlar: [
+    soru: 'Qolbağınıza nə getsin?',
+    altBaslik: 'Galaxy Fit, Mi Band, Huawei Band kimi qolbaqlar üçün',
+    yalniz: 'Yalnız xatırlatmalar',
+    yalnizAciklama: 'Vaxt daxil oldu bildirişi telefona səssiz gəlir',
+    gelmiyorsa: 'Heç bildiriş gəlmir?',
+    uygulamaAdimi:
       'Qolbağınızın telefon tətbiqində (Galaxy Wearable, Mi Fitness, Huawei Health) bildirişlər bölməsini açın və Namaz Akışı üçün bildirişləri aktiv edin.',
-      'Bu tətbiqlər bildirişləri tətbiqlər üzrə seçir; yalnız namaz xatırlatmalarını ayırmaq adətən mümkün olmur.',
-      'Qolbağa yalnız namaz qoruyucusu xatırlatmaları getsin istəyirsinizsə, aşağıdakı düymə ilə bildiriş kateqoriyalarını açın; “{vakit}” və adı “sayğacı” ilə bitən kateqoriyaları “Səssiz” edin; “{muhafiz}” və “{acil}” ilə başlayan kateqoriyaları olduğu kimi saxlayın.',
-    ],
-    notlar: [
-      'Səssiz bildirişlər əksər qolbaqlara ötürülmür; bu davranış marka və modelə görə dəyişə bilər.',
-      'Başlıqlar kiçik ekranlara görə düzənlənib: vaxtın adı və qalan müddət ən əvvəldə görünür (məs., “İşa · 25 dəq qaldı”).',
-      '“Qıldım” düyməsinin qolbaqda görünüb-görünməməsi modelə görə dəyişir.',
-    ],
+    sessizNotu: 'Səssiz bildirişlər əksər qolbaqlara ötürülmür; bu davranış marka və modelə görə dəyişə bilər.',
     samsungNotu:
       'Samsung rutinlərində “{kelime}” ilə qurduğunuz rutin varsa, vaxt bildirişlərini səssizə almayın; rutin işə düşməyə bilər.',
-    baslik: 'Qolbağınıza yalnız namaz xatırlatmalarını göndərin',
-    kapatir: 'Bələdçini bağlayır',
-    acar: 'Bələdçini açır',
-    altBaslik: 'Galaxy Fit, Mi Band, Huawei Band kimi qolbaqlar üçün',
-    adimEtiketi: 'Addım {n}: {metin}',
     kategoriler: 'Bildiriş kateqoriyalarını açın',
   },
   butce: {

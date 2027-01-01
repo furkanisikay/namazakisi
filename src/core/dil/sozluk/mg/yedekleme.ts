@@ -60,6 +60,8 @@ export const yedekleme: Sozluk['yedekleme'] = {
     ayarVar: "Ao amin'ny tahiry ny fikiran'ny fampiharana.",
     ayarYok: "Tsy misy fikirana ao amin'ny tahiry.",
     hazir: 'Vonona ny tahirinao',
+    kaldiginizYer: "Avy eo amin'ny nijanonanao",
+    buguneGecin: "Mankanesa amin'ny androany",
     hazirAlt: 'Fidio ny fomba tianao hampitambarana ny tahirinao',
     yedektekiGun: "Andro ao amin'ny tahiry",
     cakisanGun: 'Andro mifanohitra',

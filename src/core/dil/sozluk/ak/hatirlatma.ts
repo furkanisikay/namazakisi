@@ -475,23 +475,16 @@ export const hatirlatma: Sozluk['hatirlatma'] = {
     cumaNotu: ' Wɔ Efiada no, wo Efiada nkaeɛ na ɛba ma Dhuhr; wɔmmena nkaeɛ yi soronko.',
   },
   bileklik: {
-    adimlar: [
+    soru: 'Ɛdeɛn na ɛnkɔ wo nsabɔ no so?',
+    altBaslik: 'Ma nsabɔ te sɛ Galaxy Fit, Mi Band ne Huawei Band',
+    yalniz: 'Nkaeɛ nko ara',
+    yalnizAciklama: 'Nyamefrɛ berɛ amaneɛbɔ ba fon no so komm',
+    gelmiyorsa: 'Amaneɛbɔ biara mma?',
+    uygulamaAdimi:
       'Wɔ wo nsabɔ fon app (Galaxy Wearable, Mi Fitness, Huawei Health) mu no, bue amaneɛbɔ fa no na bue Namaz Akışı.',
-      'Saa app yi paw amaneɛbɔ ma app biara; mpɛn pii no, ɔkwan biara nni hɔ a wobɛyi Nyamefrɛ nkaeɛ nko ara.',
-      'Sɛ wopɛ sɛ Nyamefrɛ Wɛmfoɔ nkaeɛ nko ara ba wo nsabɔ so a, fa bɔtɔm a ɛwɔ aseɛ ha no bue amaneɛbɔ kuo no; hyɛ “{vakit}” ne kuo a wɔn din wie “berɛ a aka” no “Silent”; gyae kuo a ɛhyɛ ase “{muhafiz}” ne “{acil}” no sɛdeɛ ɛte.',
-    ],
-    notlar: [
-      'Wɔmfa amaneɛbɔ komm nkɔ nsabɔ dodoɔ no ara so; ɛsesa wɔ brand ne model biara so.',
-      'Wɔahyehyɛ asɛmti ama skrin nketewa: Nyamefrɛ din ne berɛ a aka na edi kan (sɛ nhwɛsoɔ “Isha · 25 min aka”).',
-      'Sɛ “Mayɛ Nyamefrɛ” bɔtɔm no bɛda adi wɔ nsabɔ no so anaa, ɛgyina model no so.',
-    ],
+    sessizNotu: 'Wɔmfa amaneɛbɔ komm nkɔ nsabɔ dodoɔ no ara so; ɛsesa wɔ brand ne model biara so.',
     samsungNotu:
       'Sɛ wohyehyɛ routine wɔ Samsung Routines mu ne “{kelime}” a, mma Nyamefrɛ berɛ amaneɛbɔ nnyɛ komm; routine no betumi anhyɛ ase.',
-    baslik: 'Fa Nyamefrɛ nkaeɛ nko ara kɔ wo nsabɔ so',
-    kapatir: 'Ɛto akwankyerɛ no mu',
-    acar: 'Ɛbue akwankyerɛ no',
-    altBaslik: 'Ma nsabɔ te sɛ Galaxy Fit, Mi Band ne Huawei Band',
-    adimEtiketi: 'Anammɔn {n}: {metin}',
     kategoriler: 'Bue amaneɛbɔ kuo',
   },
   butce: {

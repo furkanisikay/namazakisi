@@ -12,6 +12,9 @@
  *   3 — Uygula         (yedeklemeSlice.iceAktarmayiUygula; store.durum izlenir)
  *   4 — Özet           (başarı; "Tamam" → durumuSifirla + goBack)
  *
+ * Telefonda hiç kayıt yoksa (`telefonBosMu`) birleştirilecek bir şey de yoktur: 2. adım yöntem
+ * sormaz, tek düğmeyle geri yükler. Dosya, dokunulan yedekten (`useYedekDosyasi`) de gelebilir.
+ *
  * Tasarım: docs/superpowers/specs/2026-06-14-yerel-yedekleme-aktarim-design.md
  */
 
@@ -22,6 +25,7 @@ import {
   Text,
   TouchableOpacity,
   Animated,
+  Platform,
   StatusBar,
 } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
@@ -35,6 +39,7 @@ import {
   CozumleniyorAdimi,
   CozmeHatasiAdimi,
   KarsilastirmaAdimi,
+  GeriYukleAdimi,
   GelismisAdimi,
   UygulaniyorAdimi,
   UygulamaHatasiAdimi,
@@ -51,7 +56,7 @@ import {
   durumuSifirla,
 } from '../../../store/yedeklemeSlice';
 import { zarfiCoz, mevcutVeriyiTopla } from '../../../../domain/services/YedeklemeServisi';
-import { farkCikar } from '../../../../domain/services/YedekBirlestirmeServisi';
+import { farkCikar, telefonBosMu } from '../../../../domain/services/YedekBirlestirmeServisi';
 import { Logger } from '../../../../core/utils/Logger';
 import { AZAMI_YEDEK_DOSYASI_BAYT } from '../../../../core/yedek/yedekPayloadDogrula';
 import type {
@@ -94,12 +99,19 @@ const globalStratejiyiYay = (strateji: KategoriStratejisi): KategoriSecimleri =>
   ayarlar: strateji,
 });
 
+/** Boş telefon: kayıtlar birleşir (ezilecek bir şey yok), ayarlar yedekteki hâline gelir. */
+const BOS_TELEFON_SECIMLERI: KategoriSecimleri = { ...globalStratejiyiYay('akilli'), ayarlar: 'uzerineYaz' };
+
 // ─── Ana Bileşen ─────────────────────────────────────────────────────────────
 
-export const IceAktarmaSihirbaziSayfasi: React.FC = () => {
+interface IceAktarmaProps {
+  route?: { params?: { uri?: string; an?: number; hemenSec?: boolean } };
+}
+
+export const IceAktarmaSihirbaziSayfasi: React.FC<IceAktarmaProps> = ({ route }) => {
   const renkler = useRenkler();
-  const ms = useMetin().yedekleme.sihirbaz;
-  const navigation = useNavigation();
+  const { sihirbaz: ms, sayfa: { geriYukleyin } } = useMetin().yedekleme;
+  const navigation = useNavigation<{ goBack: () => void; getParent: () => { navigate: (ad: string) => void } | undefined }>();
   const dispatch = useAppDispatch();
   const { butonTiklandiFeedback, hataFeedback } = useFeedback();
   const { durum, hata, sonOzet } = useAppSelector((s) => s.yedekleme);
@@ -111,6 +123,7 @@ export const IceAktarmaSihirbaziSayfasi: React.FC = () => {
 
   const [gelenPayload, setGelenPayload] = useState<YedekPayload | null>(null);
   const [fark, setFark] = useState<FarkOzeti | null>(null);
+  const [telefonBos, setTelefonBos] = useState(false);
 
   const [seciliStrateji, setSeciliStrateji] = useState<BirlestirmeStratejisi>('akilli');
   const [gelismisSecimler, setGelismisSecimler] = useState<KategoriSecimDurumu>(VARSAYILAN_GELISMIS);
@@ -155,6 +168,11 @@ export const IceAktarmaSihirbaziSayfasi: React.FC = () => {
     navigation.goBack();
   }, [dispatch, navigation]);
 
+  const buguneGec = useCallback(() => {
+    sihirbazdanCik();
+    navigation.getParent()?.navigate('AnaSayfa');
+  }, [sihirbazdanCik, navigation]);
+
   // ─── Adım 0: Dosya seç + oku ─────────────────────────────────────────────
 
   const dosyayiCozumle = useCallback(async (icerik: string) => {
@@ -170,6 +188,7 @@ export const IceAktarmaSihirbaziSayfasi: React.FC = () => {
       const ozet = farkCikar(mevcut, payload);
       setGelenPayload(payload);
       setFark(ozet);
+      setTelefonBos(telefonBosMu(mevcut));
       adimaGec(ADIM.KARSILASTIR);
     } catch (error) {
       Logger.error('IceAktarmaSihirbazi', 'Yedek çözümlenemedi', error);
@@ -177,6 +196,26 @@ export const IceAktarmaSihirbaziSayfasi: React.FC = () => {
       gecisYap(() => setDosyaHatasi(true));
     }
   }, [adimaGec, gecisYap, hataFeedback]);
+
+  /** Dosyayı okur ve çözer. `boyut` bilinmiyorsa engellenmez; `zarfiCoz` okunan metni ayrıca sınar. */
+  const dosyayiOku = useCallback(async (uri: string, boyut: number | undefined) => {
+    try {
+      // Belleğe almadan önce boyut sınırı (JS iş parçacığı donmasın).
+      if (typeof boyut === 'number' && boyut > AZAMI_YEDEK_DOSYASI_BAYT) throw new Error('Yedek dosyası çok büyük');
+      // Klasik readAsStringAsync, Android'in content:// URI'lerini güvenle okur.
+      const icerik = await FileSystem.readAsStringAsync(uri, {
+        encoding: FileSystem.EncodingType.UTF8,
+      });
+      await dosyayiCozumle(icerik);
+    } catch (error) {
+      Logger.error('IceAktarmaSihirbazi', 'Dosya okunamadı', error);
+      await hataFeedback();
+      gecisYap(() => {
+        setAdim(ADIM.COZUMLE);
+        setDosyaHatasi(true);
+      });
+    }
+  }, [dosyayiCozumle, hataFeedback, gecisYap]);
 
   const dosyaSec = useCallback(async () => {
     await butonTiklandiFeedback();
@@ -189,30 +228,40 @@ export const IceAktarmaSihirbaziSayfasi: React.FC = () => {
       if (sonuc.canceled || !sonuc.assets?.[0]) return;
 
       const { uri, size: boyut } = sonuc.assets[0];
-      // Belleğe almadan önce boyut sınırı (JS iş parçacığı donmasın). Seçici boyutu
-      // vermeyebilir → o durumda engelleme; `zarfiCoz` okunan metni ayrıca sınar.
-      if (typeof boyut === 'number' && boyut > AZAMI_YEDEK_DOSYASI_BAYT) {
-        await hataFeedback();
-        gecisYap(() => {
-          setAdim(ADIM.COZUMLE);
-          setDosyaHatasi(true);
-        });
-        return;
-      }
-      // Klasik readAsStringAsync, Android'in content:// URI'lerini güvenle okur.
-      const icerik = await FileSystem.readAsStringAsync(uri, {
-        encoding: FileSystem.EncodingType.UTF8,
-      });
-      await dosyayiCozumle(icerik);
+      await dosyayiOku(uri, boyut);
     } catch (error) {
-      Logger.error('IceAktarmaSihirbazi', 'Dosya seçilemedi/okunamadı', error);
+      Logger.error('IceAktarmaSihirbazi', 'Dosya seçilemedi', error);
       await hataFeedback();
       gecisYap(() => {
         setAdim(ADIM.COZUMLE);
         setDosyaHatasi(true);
       });
     }
-  }, [butonTiklandiFeedback, dosyayiCozumle, hataFeedback, gecisYap]);
+  }, [butonTiklandiFeedback, dosyayiOku, hataFeedback, gecisYap]);
+
+  // Sayfa bir dosyayla ya da "hemen seçin" isteğiyle açıldıysa ilk dokunuş beklenmez.
+  // `an` her dokunuşta değişir; aynı dosyaya ikinci kez dokunmak da yeniden açar.
+  const { uri: gelenUri, an, hemenSec } = route?.params ?? {};
+  const mesgul = useRef(false);
+  mesgul.current = durum === 'uygulaniyor' || (adim === ADIM.COZUMLE && !dosyaHatasi);
+  useEffect(() => {
+    if (mesgul.current) return;
+    if (gelenUri) {
+      dispatch(durumuSifirla());
+      void (async () => {
+        const bilgi = await FileSystem.getInfoAsync(gelenUri).catch(() => null);
+        await dosyayiOku(gelenUri, bilgi?.exists ? bilgi.size : undefined);
+        // iPhone dosyayı uygulamanın içine kopyalar; okunan kopya yer kaplamasın.
+        if (Platform.OS === 'ios' && gelenUri.includes('/Inbox/')) {
+          await FileSystem.deleteAsync(gelenUri, { idempotent: true }).catch(() => undefined);
+        }
+      })();
+    } else if (hemenSec) {
+      void dosyaSec();
+    }
+    // Yalnız yeni bir istek gelince çalışır; geri çağrıların yenilenmesi dosyayı yeniden açmaz.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [gelenUri, an, hemenSec]);
 
   // ─── Adım 3: Uygula ──────────────────────────────────────────────────────
 
@@ -220,8 +269,9 @@ export const IceAktarmaSihirbaziSayfasi: React.FC = () => {
     if (!gelenPayload) return;
     await butonTiklandiFeedback();
 
-    const secimler: KategoriSecimleri =
-      seciliStrateji === 'gelismis'
+    const secimler: KategoriSecimleri = telefonBos
+      ? BOS_TELEFON_SECIMLERI
+      : seciliStrateji === 'gelismis'
         ? { ...gelismisSecimler }
         : globalStratejiyiYay(seciliStrateji);
 
@@ -229,6 +279,7 @@ export const IceAktarmaSihirbaziSayfasi: React.FC = () => {
     dispatch(iceAktarmayiUygula({ payload: gelenPayload, secimler, seriyiOnar: true }));
   }, [
     gelenPayload,
+    telefonBos,
     seciliStrateji,
     gelismisSecimler,
     butonTiklandiFeedback,
@@ -313,6 +364,7 @@ export const IceAktarmaSihirbaziSayfasi: React.FC = () => {
       case ADIM.COZUMLE:
         return <CozumleniyorAdimi renkler={renkler} />;
       case ADIM.KARSILASTIR:
+        if (telefonBos && fark) return <GeriYukleAdimi renkler={renkler} fark={fark} />;
         if (gelismisAcik) {
           return (
             <GelismisAdimi
@@ -349,6 +401,7 @@ export const IceAktarmaSihirbaziSayfasi: React.FC = () => {
         return (
           <OzetAdimi
             renkler={renkler}
+            sade={telefonBos}
             yazilanAnahtarSayisi={sonOzet?.yazilanAnahtarSayisi ?? 0}
           />
         );
@@ -410,6 +463,7 @@ export const IceAktarmaSihirbaziSayfasi: React.FC = () => {
         return null;
 
       case ADIM.KARSILASTIR:
+        if (telefonBos) return birincilButon(geriYukleyin, iceAktar, 'undo');
         if (gelismisAcik) {
           return birincilButon(ms.uygulayin, iceAktar, 'arrow-right', true);
         }
@@ -436,7 +490,9 @@ export const IceAktarmaSihirbaziSayfasi: React.FC = () => {
         return null;
 
       case ADIM.OZET:
-        return birincilButon(ms.tamam, sihirbazdanCik, 'check', false, renkler.basarili);
+        return telefonBos
+          ? birincilButon(ms.buguneGecin, buguneGec, 'arrow-right', true)
+          : birincilButon(ms.tamam, sihirbazdanCik, 'check', false, renkler.basarili);
 
       default:
         return null;

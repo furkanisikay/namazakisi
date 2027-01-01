@@ -60,6 +60,8 @@ export const yedekleme: Sozluk['yedekleme'] = {
     ayarVar: 'Kopi wã tara y aplikaasõ seglgã.',
     ayarYok: 'Kopi wã pa tar seglg ye.',
     hazir: 'Y kopi wã seglame',
+    kaldiginizYer: 'Zĩig ning y sẽn da yalsã',
+    buguneGecin: 'Kẽng-y rũndã',
     hazirAlt: 'Tũus-y y sẽn dat n lagem y kopi wã to-to',
     yedektekiGun: 'Rasem kopi wã pʋgẽ',
     cakisanGun: 'Rasem sẽn pa zems taab ye',

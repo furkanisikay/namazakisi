@@ -123,7 +123,6 @@ export const cihaz: Sozluk['cihaz'] = {
     eklendiErisim: '{ad} əlavə olundu',
     eklenmedi: 'Əlavə olunmadı. İstəsəniz, kodu yeniləyib yenidən cəhd edin.',
     yabanciKod: 'Bu QR kod Namaz Akışı tətbiqinə aid deyil. Digər cihazda “Bu cihazda kod göstərin” seçimini açın.',
-    tvKodu: 'Bu kod TV-yə aiddir. TV-ni Cihazlarım › TV əlavə edin səhifəsindən əlavə edin.',
     kameraIzni: 'Kodu oxumaq üçün kamera icazəsi lazımdır. Telefon parametrlərindən kameranı açın.',
     kameraYok: 'Bu cihazda kamera açılmadı.',
     agYokIkisi: 'Bu cihaz yerli şəbəkəyə qoşulmuş görünmür. Hər iki cihaz eyni Wi-Fi şəbəkəsində olmalıdır.',
@@ -161,7 +160,6 @@ export const cihaz: Sozluk['cihaz'] = {
       zamanAsimi: 'TV-dən təsdiq gəlmədi. Kodu yenidən oxudun və TV-də pultla “Əlavə edin” düyməsinə basın.',
       red: 'TV-də “Xeyr” seçildi; bu telefon əlavə olunmadı.',
       gecersizQr: 'Bu QR kod Namaz Akışı TV tətbiqinə aid deyil. TV-dəki “Telefonunuzu əlavə edin” ekranındakı kodu oxudun.',
-      cihazKodu: 'Bu kod planşetə və ya telefona aiddir. Parametrlər › Cihazlarım › Cihaz əlavə edin səhifəsindən oxudun.',
       eskiTv:
         'TV-dəki Namaz Akışı köhnədir. TV-də Google Play-dən yeniləyin; o vaxta qədər məkanı aşağıdakı 7 rəqəmli kodla ötürə bilərsiniz.',
       tarayiciYok: 'Bu telefonda kamera açılmadı. Aşağıdakı 7 rəqəmli kodu TV-yə daxil edin.',

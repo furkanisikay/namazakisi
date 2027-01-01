@@ -480,23 +480,16 @@ export const hatirlatma: Sozluk['hatirlatma'] = {
     cumaNotu: ' Il venerdì per lo Zuhr arriva il promemoria della Jumu’ah; questo promemoria non viene inviato a parte.',
   },
   bileklik: {
-    adimlar: [
+    soru: 'Cosa deve arrivare al braccialetto?',
+    altBaslik: 'Per braccialetti come Galaxy Fit, Mi Band e Huawei Band',
+    yalniz: 'Solo promemoria',
+    yalnizAciklama: 'Le notifiche degli orari arrivano in silenzio sul telefono',
+    gelmiyorsa: 'Non arriva nessuna notifica?',
+    uygulamaAdimi:
       'Nell’app per telefono del suo braccialetto (Galaxy Wearable, Mi Fitness, Huawei Health) apra la sezione delle notifiche e attivi Namaz Akışı.',
-      'Queste app scelgono le notifiche per app; di solito non c’è modo di separare solo i promemoria di preghiera.',
-      'Se sul braccialetto vuole solo i promemoria del Custode della preghiera, apra le categorie di notifica con il pulsante qui sotto; imposti su «Silenzioso» «{vakit}» e le categorie il cui nome inizia con «Conto alla rovescia»; lasci come sono le categorie che iniziano con «{muhafiz}» e «{acil}».',
-    ],
-    notlar: [
-      'Le notifiche silenziose non vengono inoltrate alla maggior parte dei braccialetti; dipende da marca e modello.',
-      'I titoli sono pensati per schermi piccoli: prima il nome della preghiera e il tempo rimasto (es. «Isha · 25 min rimasti»).',
-      'La comparsa del pulsante «Ho pregato» sul braccialetto dipende dal modello.',
-    ],
+    sessizNotu: 'Le notifiche silenziose non vengono inoltrate alla maggior parte dei braccialetti; dipende da marca e modello.',
     samsungNotu:
       'Se ha impostato una routine in Routine Samsung con «{kelime}», non silenzi le notifiche degli orari di preghiera; la routine potrebbe non attivarsi.',
-    baslik: 'Inviare al braccialetto solo i promemoria di preghiera',
-    kapatir: 'Chiude la guida',
-    acar: 'Apre la guida',
-    altBaslik: 'Per braccialetti come Galaxy Fit, Mi Band e Huawei Band',
-    adimEtiketi: 'Passaggio {n}: {metin}',
     kategoriler: 'Aprire le categorie di notifica',
   },
   butce: {

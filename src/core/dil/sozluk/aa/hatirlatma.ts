@@ -475,23 +475,16 @@ export const hatirlatma: Sozluk['hatirlatma'] = {
     cumaNotu: ' Gumqatal, sinni Jumqatta kassisiyya Dohorih yamaate; ama kassisiyya inkittoh ma rubimta.',
   },
   bileklik: {
-    adimlar: [
+    soru: 'Maca gaba qadaabi fan gacca?',
+    altBaslik: 'Galaxy Fit, Mi Band kee Huawei Band innah tan gaba qadaabih',
+    yalniz: 'Kassiisiyya dibuk',
+    yalnizAciklama: 'Salat waktih warsa telefoonul xongolo malih tamaatte',
+    gelmiyorsa: 'Warsi inkih ma yamaatita?',
+    uygulamaAdimi:
       'Sinni gaba qadaabih telefoon appil (Galaxy Wearable, Mi Fitness, Huawei Health) warsah gura fakaay Namaz Akışı faka.',
-      'Ama app ayyu apph warsa doorita; caadat salat kassisiyya sa inkittoh haysa gita mali.',
-      'Sinni gaba qadaabal Salat Dacrisiyya kassisiyya sa faxxinteenik, gubal tan butunat warsah gura faka; “{vakit}” kee migaq “loowiyya” luk duddumta gura “Silent” haysa; “{muhafiz}” kee “{acil}” luk qimbisa gura tet innal caba.',
-    ],
-    notlar: [
-      'Xongolo mali warsa maggo gaba qadaabi fan ma rubimta; ama markaa kee modeel elle korsitta.',
-      'Migaqa qunxa foocah massoysime: salat migaq kee raqte wakti naharat yamaate (tamsiil: “Qisha · 25daq raqte”).',
-      '“Salat abe” butun gaba qadaabal ubbullam modeel elle tan.',
-    ],
+    sessizNotu: 'Xongolo mali warsa maggo gaba qadaabi fan ma rubimta; ama markaa kee modeel elle korsitta.',
     samsungNotu:
       'Samsung Routines addal “{kelime}” luk routine massosseenik, salat waktih warsa xongolo malik ma haysina; routine qimbisam ma duddu.',
-    baslik: 'Sinni gaba qadaabal salat kassisiyya sa rub',
-    kapatir: 'Gita ubulsa alifta',
-    acar: 'Gita ubulsa fakta',
-    altBaslik: 'Galaxy Fit, Mi Band kee Huawei Band innah tan gaba qadaabih',
-    adimEtiketi: 'Gurra {n}: {metin}',
     kategoriler: 'Warsah gura faka',
   },
   butce: {

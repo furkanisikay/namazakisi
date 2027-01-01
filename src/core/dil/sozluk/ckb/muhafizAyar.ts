@@ -123,6 +123,8 @@ export const muhafizAyar: Sozluk['muhafizAyar'] = {
     sekmeEklenti: 'Tasker · MacroDroid',
     notlarBaslik: 'باشە بزانن',
     adimEtiketi: 'ھەنگاوی {n}: {metin}',
+    kopyalayin: 'کۆپی بکەن',
+    kopyalandi: 'کۆپی کرا',
     rutinTetikBaslik: 'کاتێک کاتی نوێژ دێت کارێک بکەن',
     rutinTetikAdimlar: [
       'لە مۆبایلەکەتاندا Settings > Modes and Routines > Routines بکەنەوە و ڕووتینێکی نوێ زیاد بکەن.',

@@ -123,6 +123,8 @@ export const muhafizAyar: Sozluk['muhafizAyar'] = {
     sekmeEklenti: 'Tasker · MacroDroid',
     notlarBaslik: 'Mabuting malaman',
     adimEtiketi: 'Hakbang {n}: {metin}',
+    kopyalayin: 'Kopyahin',
+    kopyalandi: 'Nakopya',
     rutinTetikBaslik: 'Gumawa ng aksyon kapag pumasok ang oras ng dasal',
     rutinTetikAdimlar: [
       'Buksan ang Mga setting > Mga mode at routine > Mga routine sa inyong telepono at magdagdag ng bagong routine.',

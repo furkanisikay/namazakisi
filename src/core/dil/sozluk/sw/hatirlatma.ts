@@ -474,23 +474,16 @@ export const hatirlatma: Sozluk['hatirlatma'] = {
     cumaNotu: ' Siku ya Ijumaa, kikumbusho chako cha Ijumaa kinafika kwa Adhuhuri; kikumbusho hiki hakitumwi kando.',
   },
   bileklik: {
-    adimlar: [
+    soru: 'Nini kitumwe kwenye bangili yako?',
+    altBaslik: 'Kwa bangili kama Galaxy Fit, Mi Band na Huawei Band',
+    yalniz: 'Vikumbusho tu',
+    yalnizAciklama: 'Arifa za wakati wa Swala hufika kimya kwenye simu',
+    gelmiyorsa: 'Hakuna arifa zinazofika kabisa?',
+    uygulamaAdimi:
       'Katika programu ya simu ya bangili yako (Galaxy Wearable, Mi Fitness, Huawei Health), fungua sehemu ya arifa na uwashe Namaz Akışı.',
-      'Programu hizi huchagua arifa kwa kila programu; kwa kawaida hakuna njia ya kutenganisha vikumbusho vya Swala peke yake.',
-      'Ikiwa unataka vikumbusho vya Mlinzi wa Swala tu kwenye bangili yako, fungua aina za arifa kwa kitufe kilicho hapa chini; weka “{vakit}” na aina ambazo majina yake yanaanza na “Muda uliobaki” kuwa “Kimya”; acha aina zinazoanza na “{muhafiz}” na “{acil}” zilivyo.',
-    ],
-    notlar: [
-      'Arifa za kimya hazipelekwi kwenye bangili nyingi; hili linatofautiana kulingana na chapa na modeli.',
-      'Vichwa vimepangwa kwa skrini ndogo: jina la Swala na muda uliobaki vinakuja kwanza (kwa mfano “Isha · 25dk zimebaki”).',
-      'Kama kitufe cha “Nimeswali” kinaonekana kwenye bangili inategemea modeli.',
-    ],
+    sessizNotu: 'Arifa za kimya hazipelekwi kwenye bangili nyingi; hili linatofautiana kulingana na chapa na modeli.',
     samsungNotu:
       'Ukiweka ratiba katika Samsung Routines kwa “{kelime}”, usinyamazishe arifa za wakati wa Swala; ratiba huenda isianzishwe.',
-    baslik: 'Tuma vikumbusho vya Swala tu kwenye bangili yako',
-    kapatir: 'Hufunga mwongozo',
-    acar: 'Hufungua mwongozo',
-    altBaslik: 'Kwa bangili kama Galaxy Fit, Mi Band na Huawei Band',
-    adimEtiketi: 'Hatua {n}: {metin}',
     kategoriler: 'Fungua aina za arifa',
   },
   butce: {

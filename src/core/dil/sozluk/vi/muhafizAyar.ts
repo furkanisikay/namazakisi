@@ -122,6 +122,8 @@ export const muhafizAyar: Sozluk['muhafizAyar'] = {
     sekmeEklenti: 'Tasker · MacroDroid',
     notlarBaslik: 'Cần biết',
     adimEtiketi: 'Bước {n}: {metin}',
+    kopyalayin: 'Sao chép',
+    kopyalandi: 'Đã sao chép',
     rutinTetikBaslik: 'Làm gì đó khi giờ Salah bắt đầu',
     rutinTetikAdimlar: [
       'Mở Cài đặt > Chế độ và Quy trình > Quy trình trên điện thoại và thêm quy trình mới.',

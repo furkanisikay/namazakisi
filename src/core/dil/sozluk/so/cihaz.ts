@@ -122,7 +122,6 @@ export const cihaz: Sozluk['cihaz'] = {
     eklendiErisim: '{ad} waa lagu daray',
     eklenmedi: 'Laguma darin. Waad cusboonaysiin kartaa koodhka oo isku dayi kartaa mar kale.',
     yabanciKod: 'Koodhkan QR ma aha mid Namaz Akışı. Qalabka kale, fur “Ku muuji koodh qalabkan”.',
-    tvKodu: 'Koodhkani waa mid telefishan. Ku dar telefishanka Qalabkayga › Ku dar telefishan.',
     kameraIzni: 'Oggolaanshaha kamaradda ayaa loo baahan yahay si koodhka loo akhriyo. Ka shid kamaradda dejinta taleefankaaga.',
     kameraYok: 'Kamaradda lama furi karin qalabkan.',
     agYokIkisi: 'Qalabkani uma muuqdo inuu ku jiro shabakad gudaha ah. Labada qalab waa inay ku jiraan isla Wi-Fi-ga.',
@@ -160,7 +159,6 @@ export const cihaz: Sozluk['cihaz'] = {
       zamanAsimi: 'Xaqiijin kama iman telefishanka. Mar kale akhri koodhka oo ku riix “Ku dar” telefishanka kontaroolka.',
       red: '“Maya” ayaa lagu doortay telefishanka; taleefankan laguma darin.',
       gecersizQr: 'Koodhkan QR ma aha mid Namaz Akışı TV. Akhri koodhka shaashadda “Ku dar taleefankaaga” ee telefishanka.',
-      cihazKodu: 'Koodhkani waa mid taablet ama taleefan. Ka akhri Dejinta › Qalabkayga › Ku dar qalab.',
       eskiTv:
         'Namaz Akışı ee telefishanku ma cusbayn. Ka cusboonaysii Google Play ee telefishanka; ilaa markaas waxaad goobtaada ku gudbin kartaa koodhka 7-da god ee hoose.',
       tarayiciYok: 'Kamaradda lama furi karin taleefankan. Ku geli koodhka 7-da god ee hoose telefishanka.',

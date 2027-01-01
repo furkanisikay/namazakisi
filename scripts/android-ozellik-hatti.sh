@@ -381,7 +381,7 @@ hazirlik_uygula() {
       # Koc tohumlari (`koc*`) kendi oneri gunune gore yazilir (`kocGunu`); uygulama plani o sabah kurar.
       saat_kur "$(TZ=Europe/Istanbul node -e 'const g=require("./scripts/ozellik-tohum-verisi").kocGunu(process.argv[1]),i=(n)=>String(n).padStart(2,"0");console.log(i(g.getMonth()+1)+i(g.getDate())+"0830"+g.getFullYear())' "$varyant")"
       ;;
-    sahur-ani|sehir-ani) ;;
+    sahur-ani|sehir-ani|yedek-dosyasi) ;;
     mescit-ani)
       # Hafta ici ogle vakti: tanitilan yerde durum hemen acilir.
       saat_kur 010613252027
@@ -557,6 +557,31 @@ hazirlik_bitir() {
         || adb shell service call alarm 3 s16 Europe/Istanbul >/dev/null 2>&1 || true
       ;;
     sabah) saati_geri_al ;;
+    yedek-dosyasi)
+      # Akisin olusturdugu yedek Indirilenler'e konur; once bu telefonda, sonra veri silinip kurulum
+      # bitirilince Dosyalar uygulamasindan dokunularak acilir (uygulama iki kez de kapalidir).
+      local yedek adim
+      yedek=$(adb shell run-as "$PAKET" ls cache | tr -d '\r' | grep '^namaz-yedek' | head -1 || true)
+      if [ -z "$yedek" ]; then echo "UYARI: yedek dosyasi olusmadi"; return 0; fi
+      adb exec-out run-as "$PAKET" cat "cache/$yedek" > "/tmp/$yedek"
+      adb push "/tmp/$yedek" "/sdcard/Download/$yedek" >/dev/null
+      adb shell am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d "file:///sdcard/Download/$yedek" >/dev/null || true
+      for adim in dolu bos; do
+        if [ "$adim" = bos ]; then
+          hazirlik_uygula ilk-acilis
+          maestro test scripts/maestro/ozellik/99-kurulum.yaml || echo "UYARI: yedekten once kurulum bitmedi"
+          adb shell input keyevent KEYCODE_HOME || true
+          sleep 3
+          adb shell am kill "$PAKET" || true
+        else
+          adb shell am force-stop "$PAKET"
+        fi
+        adb shell am start -a android.intent.action.VIEW_DOWNLOADS >/dev/null || true
+        sleep 4
+        maestro test -e ADIM="$adim" scripts/maestro/yedek-dosyasi.yaml || echo "UYARI: yedek dosyasi acilmadi ($adim)"
+      done
+      adb shell rm -f "/sdcard/Download/$yedek" || true
+      ;;
     dunya-kutu)
       [ "$2" = koyu ] || bash scripts/android-dunya-kutu.sh "$CIKIS/${PROFIL}-$2" || echo "UYARI: dunya kutulari cekilemedi"
       saati_geri_al

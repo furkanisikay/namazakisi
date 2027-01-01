@@ -129,6 +129,8 @@ export const muhafizAyar: Sozluk['muhafizAyar'] = {
     sekmeEklenti: 'Tasker · MacroDroid',
     notlarBaslik: 'Tsara ho fantatra',
     adimEtiketi: 'Dingana {n}: {metin}',
+    kopyalayin: 'Adikao',
+    kopyalandi: 'Voadika',
     rutinTetikBaslik: "Manaova zavatra rehefa tonga ny fotoanan'ny soalat",
     rutinTetikAdimlar: [
       "Sokafy ao amin'ny findainao ny Fikirana > Modes and Routines > Routines ary ampio routine vaovao.",

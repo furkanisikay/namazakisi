@@ -53,6 +53,8 @@ type AyarlarDerinParamList = {
     TakvimCakismaAyarlari: undefined;
     /** Bağlantısı yok; kapanma kartı ve açılmayan ekran açar (`SorunKarti`). */
     TaniGeriBildirim: { konu?: SorunKonusu } | undefined;
+    /** Bağlantısı yok; dokunulan yedek dosyası (`useYedekDosyasi`) ve Yedekleme sayfası açar. */
+    IceAktarmaSihirbazi: { uri?: string; an?: number; hemenSec?: boolean } | undefined;
 };
 
 /** Derin bağlantının ihtiyaç duyduğu kök yığın şekli (`RootStackParamList` ile uyumlu). */

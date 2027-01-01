@@ -60,6 +60,8 @@ export const yedekleme: Sozluk['yedekleme'] = {
     ayarVar: 'Ätiýaçlyk nusgada programmanyň sazlamalary bar.',
     ayarYok: 'Ätiýaçlyk nusgada sazlama ýok.',
     hazir: 'Ätiýaçlyk nusgaňyz taýýar',
+    kaldiginizYer: 'Galan ýeriňizden',
+    buguneGecin: 'Şu güne geçiň',
     hazirAlt: 'Ätiýaçlyk nusgaňyzy nähili birleşdirjekdigiňizi saýlaň',
     yedektekiGun: 'Ätiýaçlykdaky günler',
     cakisanGun: 'Gabat gelýän günler',

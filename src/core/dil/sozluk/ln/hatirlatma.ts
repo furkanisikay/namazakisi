@@ -486,23 +486,16 @@ export const hatirlatma: Sozluk['hatirlatma'] = {
     cumaNotu: " Na mokɔlɔ ya mitano, bokundoli na bino ya Jumu'a eyaka mpɔ na Dhuhr; bokundoli oyo etindamaka ndɛngɛ na yango te.",
   },
   bileklik: {
-    adimlar: [
+    soru: 'Nini etindama na bracelet na bino?',
+    altBaslik: 'Mpɔ na ba bracelet lokola Galaxy Fit, Mi Band mpe Huawei Band',
+    yalniz: 'Kaka bokundoli',
+    yalnizAciklama: 'Mayebisi ya ntango ya losambo eyaka na telefone na kimia',
+    gelmiyorsa: 'Mayebisi moko te eyaka?',
+    uygulamaAdimi:
       'Na aplikasiɔ ya telefone ya bracelet na bino (Galaxy Wearable, Mi Fitness, Huawei Health), bofungola eteni ya mayebisi mpe bofungola Namaz Akışı.',
-      'Ba aplikasiɔ oyo eponaka mayebisi na aplikasiɔ mɔkɔ na mɔkɔ; mingi nzela ezalaka te ya kokabola kaka bokundoli ya losambo.',
-      'Soki bolingi kaka bokundoli ya Mokɛngɛli ya losambo na bracelet na bino, bofungola ndɛngɛ ya mayebisi na bouton oyo ezali na nse; botia “{vakit}” mpe ndɛngɛ oyo nkombo na yango esilaka na “kotanga ntango” na “Silent”; botika ndɛngɛ oyo ebandaka na “{muhafiz}” mpe “{acil}” ndɛngɛ ezali.',
-    ],
-    notlar: [
-      'Mayebisi ya kimia etindamaka te na ba bracelet mingi; ekeseni na marque mpe na modɛli.',
-      'Mitó ebongisami mpɔ na ba ekran mike: nkombo ya losambo mpe ntango etikali eyaka liboso (ndakisa “Isha · 25m etikali”).',
-      'Soki bouton “Nasambeli” emonanaka na bracelet etaleli modɛli.',
-    ],
+    sessizNotu: 'Mayebisi ya kimia etindamaka te na ba bracelet mingi; ekeseni na marque mpe na modɛli.',
     samsungNotu:
       'Soki bobongisi routine na Samsung Routines na “{kelime}”, botia mayebisi ya ntango ya losambo na kimia te; routine ekoki kobanda te.',
-    baslik: 'Botinda kaka bokundoli ya losambo na bracelet na bino',
-    kapatir: 'Ekangaka toli',
-    acar: 'Efungolaka toli',
-    altBaslik: 'Mpɔ na ba bracelet lokola Galaxy Fit, Mi Band mpe Huawei Band',
-    adimEtiketi: 'Etape {n}: {metin}',
     kategoriler: 'Bofungola ndɛngɛ ya mayebisi',
   },
   butce: {

@@ -474,23 +474,16 @@ export const hatirlatma: Sozluk['hatirlatma'] = {
     cumaNotu: " Sa Biyernes, ang inyong pahinumdom sa Jum'ah moabot alang sa Dhuhr; kining pahinumdom dili ipadala nga bulag.",
   },
   bileklik: {
-    adimlar: [
+    soru: 'Unsa ang ipadala sa inyong band?',
+    altBaslik: 'Alang sa mga band sama sa Galaxy Fit, Mi Band ug Huawei Band',
+    yalniz: 'Mga pahinumdom lang',
+    yalnizAciklama: 'Hilom nga moabot sa telepono ang mga notification sa oras sa pag-ampo',
+    gelmiyorsa: 'Wala bay moabot nga notification?',
+    uygulamaAdimi:
       'Sa phone app sa inyong band (Galaxy Wearable, Mi Fitness, Huawei Health), ablihi ang bahin sa mga pahibalo ug i-on ang Namaz Akışı.',
-      'Kining mga app mopili og pahibalo matag app; kasagaran walay paagi nga ibulag ang mga pahinumdom sa Salah lang.',
-      'Kon gusto ninyo nga ang mga pahinumdom sa Bantay sa Salah lang ang moabot sa band, ablihi ang mga kategorya sa pahibalo gamit ang buton sa ubos; i-set ngadto sa “Silent” ang “{vakit}” ug ang mga kategorya nga ang ngalan nagtapos sa “countdown”; ibilin ang mga kategorya nga nagsugod sa “{muhafiz}” ug “{acil}” sama sa kaniadto.',
-    ],
-    notlar: [
-      'Ang hilom nga mga pahibalo dili ipasa sa kadaghanang band; nagdepende kini sa brand ug modelo.',
-      'Ang mga titulo gihan-ay alang sa gamay nga screen: una ang ngalan sa Salah ug ang nahabilin nga oras (pananglitan “Isha · 25m pa”).',
-      'Kon makita ba ang buton nga “Nag-ampo ko” sa band nagdepende sa modelo.',
-    ],
+    sessizNotu: 'Ang hilom nga mga pahibalo dili ipasa sa kadaghanang band; nagdepende kini sa brand ug modelo.',
     samsungNotu:
       'Kon nag-set up kamo og routine sa Samsung Routines gamit ang “{kelime}”, ayaw pahiloma ang mga pahibalo sa oras sa Salah; basin dili mopalihok ang routine.',
-    baslik: 'Ipadala lang ang mga pahinumdom sa Salah sa inyong band',
-    kapatir: 'Isira ang giya',
-    acar: 'Ablihi ang giya',
-    altBaslik: 'Alang sa mga band sama sa Galaxy Fit, Mi Band ug Huawei Band',
-    adimEtiketi: 'Lakang {n}: {metin}',
     kategoriler: 'Ablihi ang mga kategorya sa pahibalo',
   },
   butce: {

@@ -60,6 +60,8 @@ export const yedekleme: Sozluk['yedekleme'] = {
     ayarVar: 'The backup has your app settings.',
     ayarYok: 'The backup has no settings.',
     hazir: 'Your backup is ready',
+    kaldiginizYer: 'Right where you left off',
+    buguneGecin: 'Go to today',
     hazirAlt: 'Choose how you want to merge your backup',
     yedektekiGun: 'Days in backup',
     cakisanGun: 'Conflicting days',

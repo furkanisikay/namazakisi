@@ -120,6 +120,8 @@ export const muhafizAyar: Sozluk['muhafizAyar'] = {
     sekmeEklenti: 'Tasker · MacroDroid',
     notlarBaslik: 'ข้อควรรู้',
     adimEtiketi: 'ขั้นตอนที่ {n}: {metin}',
+    kopyalayin: 'คัดลอก',
+    kopyalandi: 'คัดลอกแล้ว',
     rutinTetikBaslik: 'ทำบางอย่างเมื่อเข้าเวลาละหมาด',
     rutinTetikAdimlar: [
       'เปิดการตั้งค่า > โหมดและรูทีน > รูทีน ในโทรศัพท์ แล้วเพิ่มรูทีนใหม่',

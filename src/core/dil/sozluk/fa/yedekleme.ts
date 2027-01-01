@@ -60,6 +60,8 @@ export const yedekleme: Sozluk['yedekleme'] = {
     ayarVar: 'پشتیبان تنظیمات برنامهٔ شما را دارد.',
     ayarYok: 'پشتیبان تنظیماتی ندارد.',
     hazir: 'پشتیبان شما آماده است',
+    kaldiginizYer: 'از همان جایی که بودید',
+    buguneGecin: 'رفتن به امروز',
     hazirAlt: 'انتخاب کنید پشتیبان چگونه ادغام شود',
     yedektekiGun: 'روزهای درون پشتیبان',
     cakisanGun: 'روزهای دارای تعارض',

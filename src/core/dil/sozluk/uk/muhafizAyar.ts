@@ -132,6 +132,8 @@ export const muhafizAyar: Sozluk['muhafizAyar'] = {
     sekmeEklenti: 'Tasker · MacroDroid',
     notlarBaslik: 'Корисно знати',
     adimEtiketi: 'Крок {n}: {metin}',
+    kopyalayin: 'Копіювати',
+    kopyalandi: 'Скопійовано',
     rutinTetikBaslik: 'Дія, коли настає час молитви',
     rutinTetikAdimlar: [
       'Відкрийте на телефоні Налаштування > Режими та процедури > Процедури і додайте нову процедуру.',

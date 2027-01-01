@@ -60,6 +60,8 @@ export const yedekleme: Sozluk['yedekleme'] = {
     ayarVar: 'Kopja rezervë ka cilësimet e aplikacionit.',
     ayarYok: 'Kopja rezervë nuk ka cilësime.',
     hazir: 'Kopja rezervë është gati',
+    kaldiginizYer: 'Aty ku e latë',
+    buguneGecin: 'Shkoni te sot',
     hazirAlt: 'Zgjidhni si doni ta bashkoni kopjen rezervë',
     yedektekiGun: 'Ditë në kopjen rezervë',
     cakisanGun: 'Ditë që përplasen',

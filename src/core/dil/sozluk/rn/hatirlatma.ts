@@ -496,23 +496,16 @@ export const hatirlatma: Sozluk['hatirlatma'] = {
     cumaNotu: ' Ku wa gatanu, inyibutsa yanyu ya Ijuma ishika kuri Adhuhuri; iyi nyibutsa ntirungikwa ukwayo.',
   },
   bileklik: {
-    adimlar: [
+    soru: 'Ni iki corungikwa ku gakingirizo?',
+    altBaslik: 'Ku bikoresho vyo ku kuboko nka Galaxy Fit, Mi Band na Huawei Band',
+    yalniz: 'Inyibutsa gusa',
+    yalnizAciklama: 'Amamenyesha y’igihe c’isengesho ashika kuri terefone ata jwi',
+    gelmiyorsa: 'Nta menyesha na rimwe rishika?',
+    uygulamaAdimi:
       'Muri porogarama ya terefone y’agakingirizo kanyu ko ku kuboko (Galaxy Wearable, Mi Fitness, Huawei Health), mwugurure igice c’amamenyesha mufungure Namaz Akışı.',
-      'Izo porogarama zihitamwo amamenyesha ku porogarama yose; akenshi nta buryo bwo gutandukanya inyibutsa z’isengesho gusa.',
-      'Nimushaka inyibutsa z’Umurinzi w’isengesho gusa ku kuboko kwanyu, mwugurure imigwi y’amamenyesha na buto iri hepfo; mushire ”{vakit}” n’imigwi amazina yayo arangira na ”igihe gisigaye” kuri ”Ituze”; mureke imigwi itangura na ”{muhafiz}” na ”{acil}” uko iri.',
-    ],
-    notlar: [
-      'Amamenyesha y’ituze ntarungikwa ku bikoresho vyinshi vyo ku kuboko; bihinduka bivanye n’ubwoko n’icitegererezo.',
-      'Imitwe itunganijwe ku ma ecran matoya: izina ry’isengesho n’igihe gisigaye biza imbere (nk’akarorero ”Isha · hasigaye 25m”).',
-      'Ukuboneka kwa buto ”Nasenze” ku kuboko bivana n’icitegererezo.',
-    ],
+    sessizNotu: 'Amamenyesha y’ituze ntarungikwa ku bikoresho vyinshi vyo ku kuboko; bihinduka bivanye n’ubwoko n’icitegererezo.',
     samsungNotu:
       'Nimwashizeho routine muri Samsung Routines na ”{kelime}”, ntimucecekeshe amamenyesha y’igihe c’isengesho; routine ishobora kudatangura.',
-    baslik: 'Murungike inyibutsa z’isengesho gusa ku kuboko',
-    kapatir: 'Yugara inyobora',
-    acar: 'Yugurura inyobora',
-    altBaslik: 'Ku bikoresho vyo ku kuboko nka Galaxy Fit, Mi Band na Huawei Band',
-    adimEtiketi: 'Intambwe {n}: {metin}',
     kategoriler: 'Mwugurure imigwi y’amamenyesha',
   },
   butce: {

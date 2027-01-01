@@ -123,6 +123,8 @@ export const muhafizAyar: Sozluk['muhafizAyar'] = {
     sekmeEklenti: 'Tasker · MacroDroid',
     notlarBaslik: 'Beekuun gaarii dha',
     adimEtiketi: 'Tarkaanfii {n}: {metin}',
+    kopyalayin: 'Garagalchaa',
+    kopyalandi: 'Garagalfameera',
     rutinTetikBaslik: 'Yeroo yeroon salaataa gahu waan tokko hojjechiisaa',
     rutinTetikAdimlar: [
       'Bilbila keessan irratti Settings > Modes and Routines > Routines banaatii rutiinii haaraa dabalaa.',

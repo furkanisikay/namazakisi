@@ -475,23 +475,16 @@ export const hatirlatma: Sozluk['hatirlatma'] = {
     cumaNotu: ' À sexta-feira, para o Zuhr chega o lembrete do Jumu’ah; este lembrete não é enviado à parte.',
   },
   bileklik: {
-    adimlar: [
+    soru: 'O que deve chegar à pulseira?',
+    altBaslik: 'Para pulseiras como a Galaxy Fit, a Mi Band ou a Huawei Band',
+    yalniz: 'Só lembretes',
+    yalnizAciklama: 'As notificações de início da hora chegam em silêncio ao telefone',
+    gelmiyorsa: 'Não chega nenhuma notificação?',
+    uygulamaAdimi:
       'Na aplicação do telemóvel da sua pulseira (Galaxy Wearable, Mi Fitness, Huawei Health), abra a secção de notificações e ative o Namaz Akışı.',
-      'Estas aplicações escolhem as notificações por aplicação; normalmente não é possível separar só os lembretes das orações.',
-      'Se quiser que só os lembretes do Guardião da Oração cheguem à pulseira, abra as categorias de notificação com o botão abaixo; ponha em "Silencioso" a categoria "{vakit}" e as que começam por "Contagem"; deixe como estão as categorias que começam por "{muhafiz}" e "{acil}".',
-    ],
-    notlar: [
-      'A maioria das pulseiras não recebe notificações silenciosas; isto pode variar conforme a marca e o modelo.',
-      'Os títulos foram pensados para ecrãs pequenos: o nome da oração e o tempo restante aparecem primeiro (ex.: "Ishá · 25 min restantes").',
-      'Se o botão "Rezei" aparece na pulseira depende do modelo.',
-    ],
+    sessizNotu: 'A maioria das pulseiras não recebe notificações silenciosas; isto pode variar conforme a marca e o modelo.',
     samsungNotu:
       'Se tiver no Samsung Rotinas uma rotina configurada com "{kelime}", não silencie as notificações das horas das orações; a rotina pode não ser acionada.',
-    baslik: 'Enviar só os lembretes das orações para a pulseira',
-    kapatir: 'Fecha o guia',
-    acar: 'Abre o guia',
-    altBaslik: 'Para pulseiras como a Galaxy Fit, a Mi Band ou a Huawei Band',
-    adimEtiketi: 'Passo {n}: {metin}',
     kategoriler: 'Abrir as categorias de notificação',
   },
   butce: {

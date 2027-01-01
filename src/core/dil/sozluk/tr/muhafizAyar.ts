@@ -137,6 +137,8 @@ export const muhafizAyar = {
     sekmeEklenti: 'Tasker · MacroDroid',
     notlarBaslik: 'Bilmeniz gerekenler',
     adimEtiketi: '{n}. adım: {metin}',
+    kopyalayin: 'Kopyalayın',
+    kopyalandi: 'Kopyalandı',
     rutinTetikBaslik: 'Vakit girince bir şey yapın',
     rutinTetikAdimlar: [
       'Telefonunuzun Ayarlar > Modlar ve Rutinler > Rutinler bölümünü açın, yeni bir rutin ekleyin.',

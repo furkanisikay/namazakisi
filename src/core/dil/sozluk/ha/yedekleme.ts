@@ -60,6 +60,8 @@ export const yedekleme: Sozluk['yedekleme'] = {
     ayarVar: 'Ajiyar madadin tana da saitunan manhajarku.',
     ayarYok: 'Ajiyar madadin ba ta da saituna.',
     hazir: 'Ajiyar madadinku ta shirya',
+    kaldiginizYer: 'Daga inda kuka tsaya',
+    buguneGecin: 'Ku je yau',
     hazirAlt: 'Ku zaɓi yadda kuke son haɗa ajiyar madadinku',
     yedektekiGun: 'Kwanaki a ajiyar madadi',
     cakisanGun: 'Kwanakin da suka ci karo',

@@ -473,23 +473,16 @@ export const hatirlatma: Sozluk['hatirlatma'] = {
     cumaNotu: ' 금요일에는 정오 예배에 금요예배 알림이 오므로 이 알림은 따로 보내지 않습니다.',
   },
   bileklik: {
-    adimlar: [
+    soru: '밴드로 무엇을 보낼까요?',
+    altBaslik: 'Galaxy Fit, Mi Band, Huawei Band 같은 밴드용',
+    yalniz: '알림만',
+    yalnizAciklama: '예배 시간 알림이 휴대전화에 소리 없이 옵니다',
+    gelmiyorsa: '알림이 전혀 오지 않나요?',
+    uygulamaAdimi:
       '밴드의 휴대전화 앱(Galaxy Wearable, Mi Fitness, Huawei Health)에서 알림 항목을 열고 Namaz Akışı를 켜세요.',
-      '이런 앱은 앱 단위로 알림을 고르므로, 보통 예배 알림만 따로 나눌 수는 없습니다.',
-      '밴드에 예배 지킴이 알림만 받고 싶다면 아래 버튼으로 알림 카테고리를 열고, "{vakit}" 카테고리와 이름이 "카운트다운"으로 끝나는 카테고리를 "무음"으로 설정하세요. 이름의 앞부분이 "{muhafiz}" 또는 "{acil}"인 카테고리는 그대로 두세요.',
-    ],
-    notlar: [
-      '무음 알림은 대부분의 밴드로 전달되지 않으며, 브랜드와 모델에 따라 다릅니다.',
-      '제목은 작은 화면에 맞게 예배 이름과 남은 시간이 먼저 옵니다(예: "밤 · 25분 남음").',
-      '"예배 드렸어요" 버튼이 밴드에 나타나는지는 모델에 따라 다릅니다.',
-    ],
+    sessizNotu: '무음 알림은 대부분의 밴드로 전달되지 않으며, 브랜드와 모델에 따라 다릅니다.',
     samsungNotu:
       '삼성 모드 및 루틴에서 "{kelime}" 키워드로 루틴을 설정했다면 예배 시간 알림을 무음으로 하지 마세요. 루틴이 실행되지 않을 수 있습니다.',
-    baslik: '예배 알림만 밴드로 보내기',
-    kapatir: '안내를 닫습니다',
-    acar: '안내를 엽니다',
-    altBaslik: 'Galaxy Fit, Mi Band, Huawei Band 같은 밴드용',
-    adimEtiketi: '{n}단계: {metin}',
     kategoriler: '알림 카테고리 열기',
   },
   butce: {

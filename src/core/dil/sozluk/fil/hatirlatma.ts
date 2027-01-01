@@ -475,23 +475,16 @@ export const hatirlatma: Sozluk['hatirlatma'] = {
     cumaNotu: " Tuwing Biyernes, ang paalala sa Jumu'ah ang dumarating para sa Dhuhr; hindi hiwalay na ipinapadala ang paalalang ito.",
   },
   bileklik: {
-    adimlar: [
+    soru: 'Ano ang ipapadala sa wristband?',
+    altBaslik: 'Para sa mga wristband tulad ng Galaxy Fit, Mi Band at Huawei Band',
+    yalniz: 'Mga paalala lang',
+    yalnizAciklama: 'Tahimik na dumarating sa telepono ang mga notification sa oras ng dasal',
+    gelmiyorsa: 'Wala bang dumarating na notification?',
+    uygulamaAdimi:
       'Sa phone app ng inyong wristband (Galaxy Wearable, Mi Fitness, Huawei Health), buksan ang bahagi ng mga notification at i-on ang Namaz Akışı.',
-      'Bawat app ang pagpili ng notification sa mga app na ito; kadalasan, walang paraan para ihiwalay ang mga paalala sa dasal lang.',
-      'Kung gusto ninyo ng mga paalala lang ng Tagabantay ng Dasal sa wristband, buksan ang mga kategorya ng notification gamit ang button sa ibaba; itakda sa "Tahimik" ang "{vakit}" at ang mga kategoryang nagsisimula sa "Countdown"; iwan ang mga kategoryang nagsisimula sa "{muhafiz}" at "{acil}".',
-    ],
-    notlar: [
-      'Hindi ipinapasa sa karamihan ng wristband ang mga tahimik na notification; nag-iiba ito ayon sa brand at modelo.',
-      'Inayos ang mga pamagat para sa maliliit na screen: nauuna ang pangalan ng dasal at natitirang oras (hal. "Isha · 25m pa").',
-      'Nakadepende sa modelo kung lalabas sa wristband ang button na "Nagdasal ako".',
-    ],
+    sessizNotu: 'Hindi ipinapasa sa karamihan ng wristband ang mga tahimik na notification; nag-iiba ito ayon sa brand at modelo.',
     samsungNotu:
       'Kung nag-set up kayo ng routine sa Samsung Routines gamit ang "{kelime}", huwag patahimikin ang mga notification sa oras ng dasal; maaaring hindi mag-trigger ang routine.',
-    baslik: 'Ipadala sa wristband ang mga paalala sa dasal lang',
-    kapatir: 'Isinasara ang gabay',
-    acar: 'Binubuksan ang gabay',
-    altBaslik: 'Para sa mga wristband tulad ng Galaxy Fit, Mi Band at Huawei Band',
-    adimEtiketi: 'Hakbang {n}: {metin}',
     kategoriler: 'Buksan ang mga kategorya ng notification',
   },
   butce: {

@@ -127,6 +127,8 @@ export const muhafizAyar: Sozluk['muhafizAyar'] = {
     sekmeEklenti: 'Tasker · MacroDroid',
     notlarBaslik: 'Dobro je znati',
     adimEtiketi: '{n}. korak: {metin}',
+    kopyalayin: 'Kopirajte',
+    kopyalandi: 'Kopirano',
     rutinTetikBaslik: 'Učinite nešto kad nastupi vrijeme namaza',
     rutinTetikAdimlar: [
       'Na telefonu otvorite Postavke > Načini rada i rutine > Rutine i dodajte novu rutinu.',

@@ -481,23 +481,16 @@ export const hatirlatma: Sozluk['hatirlatma'] = {
     cumaNotu: ' Penktadieniais vietoj Dhuhr ateina Džumua priminimas; šis priminimas atskirai nesiunčiamas.',
   },
   bileklik: {
-    adimlar: [
+    soru: 'Ką siųsti į apyrankę?',
+    altBaslik: 'Tokioms apyrankėms kaip „Galaxy Fit“, „Mi Band“, „Huawei Band“',
+    yalniz: 'Tik priminimai',
+    yalnizAciklama: 'Maldos laiko pradžios pranešimai telefone gaunami be garso',
+    gelmiyorsa: 'Negaunate jokių pranešimų?',
+    uygulamaAdimi:
       'Apyrankės telefono programoje („Galaxy Wearable“, „Mi Fitness“, „Huawei Health“) atidarykite pranešimų skiltį ir įjunkite „Namaz Akışı“.',
-      'Šios programos pranešimus parenka pagal programą; atskirti tik maldų priminimų paprastai negalima.',
-      'Jei norite, kad į apyrankę eitų tik maldos sargo priminimai, žemiau esančiu mygtuku atidarykite pranešimų kategorijas; „{vakit}“ ir kategorijas, kurių pavadinimas baigiasi žodžiu „skaitiklis“, nustatykite kaip „Tylūs“; kategorijas, prasidedančias „{muhafiz}“ ir „{acil}“, palikite kaip yra.',
-    ],
-    notlar: [
-      'Tylūs pranešimai į daugumą apyrankių neperduodami; tai gali skirtis pagal gamintoją ir modelį.',
-      'Pavadinimai pritaikyti mažiems ekranams: maldos pavadinimas ir likęs laikas matomi pačioje pradžioje (pvz., „Isha · liko 25 min.“).',
-      'Ar mygtukas „Atlikau maldą“ matomas apyrankėje, priklauso nuo modelio.',
-    ],
+    sessizNotu: 'Tylūs pranešimai į daugumą apyrankių neperduodami; tai gali skirtis pagal gamintoją ir modelį.',
     samsungNotu:
       'Jei „Samsung“ rutinose turite rutiną, sukurtą su „{kelime}“, maldos laiko pranešimų nenutildykite; rutina gali nesuveikti.',
-    baslik: 'Į apyrankę siųskite tik maldų priminimus',
-    kapatir: 'Uždaro vadovą',
-    acar: 'Atidaro vadovą',
-    altBaslik: 'Tokioms apyrankėms kaip „Galaxy Fit“, „Mi Band“, „Huawei Band“',
-    adimEtiketi: '{n} žingsnis: {metin}',
     kategoriler: 'Atidaryti pranešimų kategorijas',
   },
   butce: {

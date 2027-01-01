@@ -127,6 +127,8 @@ export const muhafizAyar: Sozluk['muhafizAyar'] = {
     sekmeEklenti: 'Tasker · MacroDroid',
     notlarBaslik: 'ತಿಳಿದಿರಬೇಕಾದವು',
     adimEtiketi: 'ಹಂತ {n}: {metin}',
+    kopyalayin: 'ನಕಲಿಸಿ',
+    kopyalandi: 'ನಕಲಿಸಲಾಗಿದೆ',
     rutinTetikBaslik: 'ನಮಾಝ್ ಸಮಯ ಆರಂಭವಾದಾಗ ಏನಾದರೂ ಮಾಡಿ',
     rutinTetikAdimlar: [
       'ನಿಮ್ಮ ಫೋನ್‌ನ ಸೆಟ್ಟಿಂಗ್‌ಗಳು > Modes and Routines > Routines ತೆರೆಯಿರಿ, ಹೊಸ ರೂಟೀನ್ ಸೇರಿಸಿ.',

@@ -475,23 +475,16 @@ export const hatirlatma: Sozluk['hatirlatma'] = {
     cumaNotu: " Sa manga Jum'at, makawma su patadem nu sa Jum'at para sa Dhuhur; di ipedsugu sa salakaw su patadem ini.",
   },
   bileklik: {
-    adimlar: [
+    soru: 'Ngin i mangay sa band nu?',
+    altBaslik: 'Para sa manga band lagid nu Galaxy Fit, Mi Band endu Huawei Band',
+    yalniz: 'Patadem bu',
+    yalnizAciklama: 'Su manga notification nu waktu nu sambayang na pakauma sa telepono a da suara',
+    gelmiyorsa: 'Da pakauma a notification?',
+    uygulamaAdimi:
       'Sa app nu band sa telepono nu (Galaxy Wearable, Mi Fitness, Huawei Health), bukatan su bagian nu notification endu i-on su Namaz Akışı.',
-      'Su manga app ini na pedpamili sa notification uman app; kadakelan na da ukit a ipagsalakaw su manga patadem nu sambayang bu.',
-      'Amayka kayugan nu su manga patadem nu Bantay nu Sambayang bu sa band nu, bukatan su manga kategori nu notification sa button sa baba; ibetad sa “Silent” su “{vakit}” endu su manga kategori a pedtamanan sa “countdown”; tagaken su manga kategori a pedpamula sa “{muhafiz}” endu “{acil}”.',
-    ],
-    notlar: [
-      'Su manga notification a da suara na di pedsugu sa kadakelan a band; pedsalakaw sya sunud sa brand endu model.',
-      'Su manga title na nabetad para sa malanggu a screen: su ingalan nu sambayang endu nasama a timpu i unaan (ulimbawa: “Isha · 25m pan”).',
-      'Su kailay nu button a “Midsambayang ako” sa band na nasabap sa model.',
-    ],
+    sessizNotu: 'Su manga notification a da suara na di pedsugu sa kadakelan a band; pedsalakaw sya sunud sa brand endu model.',
     samsungNotu:
       'Amayka inibetad nu su routine sa Samsung Routines sa “{kelime}”, di nu ipasang su manga notification nu waktu nu sambayang; maaden a di pedgalebek su routine.',
-    baslik: 'Ipedsugu bu su manga patadem nu sambayang sa band nu',
-    kapatir: 'Pedtakepen su giya',
-    acar: 'Pedbukatan su giya',
-    altBaslik: 'Para sa manga band lagid nu Galaxy Fit, Mi Band endu Huawei Band',
-    adimEtiketi: 'Hakbang {n}: {metin}',
     kategoriler: 'Bukatan su manga kategori nu notification',
   },
   butce: {

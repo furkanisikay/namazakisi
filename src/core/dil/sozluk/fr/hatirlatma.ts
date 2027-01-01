@@ -504,23 +504,16 @@ export const hatirlatma: Sozluk['hatirlatma'] = {
     cumaNotu: ' Le vendredi, c’est votre rappel de Joumoua qui arrive pour Dhuhr ; ce rappel n’est pas envoyé en plus.',
   },
   bileklik: {
-    adimlar: [
+    soru: 'Que doit recevoir votre bracelet ?',
+    altBaslik: 'Pour les bracelets comme Galaxy Fit, Mi Band, Huawei Band',
+    yalniz: 'Rappels uniquement',
+    yalnizAciklama: 'Les notifications de début de l’heure arrivent en silence sur le téléphone',
+    gelmiyorsa: 'Aucune notification n’arrive ?',
+    uygulamaAdimi:
       'Dans l’application de votre bracelet sur le téléphone (Galaxy Wearable, Mi Fitness, Huawei Health), ouvrez la section des notifications et activez Namaz Akışı.',
-      'Ces applications choisissent les notifications application par application ; il n’est généralement pas possible de ne garder que les rappels de prière.',
-      'Si vous voulez que seuls les rappels du Gardien de la prière arrivent sur le bracelet, ouvrez les catégories de notification avec le bouton ci-dessous ; réglez « {vakit} » et les catégories dont le nom commence par « Compte à rebours » sur « Silencieux » ; laissez telles quelles les catégories commençant par « {muhafiz} » et « {acil} ».',
-    ],
-    notlar: [
-      'La plupart des bracelets ne reçoivent pas les notifications silencieuses ; ce comportement peut varier selon la marque et le modèle.',
-      'Les titres sont adaptés aux petits écrans : le nom de la prière et le temps restant apparaissent en premier (par ex. « Isha · 25 min restantes »).',
-      'L’affichage du bouton « J’ai prié » sur le bracelet dépend du modèle.',
-    ],
+    sessizNotu: 'La plupart des bracelets ne reçoivent pas les notifications silencieuses ; ce comportement peut varier selon la marque et le modèle.',
     samsungNotu:
       'Si vous avez une routine Samsung Routines configurée avec « {kelime} », ne mettez pas les notifications des heures de prière en silencieux ; la routine pourrait ne pas se déclencher.',
-    baslik: 'N’envoyer que les rappels de prière à votre bracelet',
-    kapatir: 'Ferme le guide',
-    acar: 'Ouvre le guide',
-    altBaslik: 'Pour les bracelets comme Galaxy Fit, Mi Band, Huawei Band',
-    adimEtiketi: 'Étape {n} : {metin}',
     kategoriler: 'Ouvrir les catégories de notification',
   },
   butce: {

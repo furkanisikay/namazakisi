@@ -474,23 +474,16 @@ export const hatirlatma: Sozluk['hatirlatma'] = {
     cumaNotu: ' Rojên înê, bîranîna we ya înê ji bo Nîvro tê; ev bîranîn cuda nayê şandin.',
   },
   bileklik: {
-    adimlar: [
+    soru: 'Çi biçe zenda we?',
+    altBaslik: 'Ji bo zendên wekî Galaxy Fit, Mi Band û Huawei Band',
+    yalniz: 'Tenê bîranîn',
+    yalnizAciklama: 'Agahdariyên dema nimêjê bêdeng tên telefonê',
+    gelmiyorsa: 'Qet agahdarî nayên?',
+    uygulamaAdimi:
       'Di sepana telefonê ya zenda xwe de (Galaxy Wearable, Mi Fitness, Huawei Health), beşa agahdariyan vekin û Namaz Akışı vekin.',
-      'Ev sepan agahdariyan li gorî sepanê hildibijêrin; bi gelemperî rêyek tune ku tenê bîranînên nimêjê cuda bikin.',
-      'Heke hûn dixwazin tenê bîranînên Parêzvanê Nimêjê li ser zenda we bin, bi bişkoka li jêr kategoriyên agahdariyê vekin; “{vakit}” û kategoriyên ku navê wan bi “jimartin” diqede bikin “Bêdeng”; kategoriyên ku bi “{muhafiz}” û “{acil}” dest pê dikin wekî xwe bihêlin.',
-    ],
-    notlar: [
-      'Agahdariyên bêdeng ji piraniya zendan re nayên şandin; ev li gorî marke û modelê diguhere.',
-      'Sernav ji bo dîmenên biçûk hatine rêzkirin: navê nimêjê û dema mayî pêşî tên (wekî mînak “Eşa · 25d ma”).',
-      'Ka bişkoka “Min nimêj kir” li ser zendê xuya dibe an na, bi modelê ve girêdayî ye.',
-    ],
+    sessizNotu: 'Agahdariyên bêdeng ji piraniya zendan re nayên şandin; ev li gorî marke û modelê diguhere.',
     samsungNotu:
       'Heke we di Samsung Routines de bi “{kelime}” rûtînek saz kiribe, agahdariyên dema nimêjê bêdeng nekin; dibe ku rûtîn nexebite.',
-    baslik: 'Tenê bîranînên nimêjê ji zenda xwe re bişînin',
-    kapatir: 'Rêberê digire',
-    acar: 'Rêberê vedike',
-    altBaslik: 'Ji bo zendên wekî Galaxy Fit, Mi Band û Huawei Band',
-    adimEtiketi: 'Gav {n}: {metin}',
     kategoriler: 'Kategoriyên agahdariyê vekin',
   },
   butce: {

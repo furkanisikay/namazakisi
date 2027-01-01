@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Telefon bu adla saatte uygulamanın kurulu olduğunu anlar (`WearSenkronModulu.SAAT_YETENEGI`). -->
+<resources xmlns:tools="http://schemas.android.com/tools" tools:keep="@array/android_wear_capabilities">
+  <string-array name="android_wear_capabilities" translatable="false">
+    <item>namazakisi_saat</item>
+  </string-array>
+</resources>

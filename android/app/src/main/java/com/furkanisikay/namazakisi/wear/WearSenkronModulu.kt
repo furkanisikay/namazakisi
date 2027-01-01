@@ -1,6 +1,9 @@
 package com.furkanisikay.namazakisi.wear
 
+import android.content.Intent
+import android.net.Uri
 import android.util.Log
+import androidx.wear.remote.interactions.RemoteActivityHelper
 import com.facebook.react.bridge.Promise
 import com.facebook.react.bridge.ReactApplicationContext
 import com.facebook.react.bridge.ReactContextBaseJavaModule
@@ -9,12 +12,14 @@ import com.google.android.gms.common.ConnectionResult
 import com.google.android.gms.common.GoogleApiAvailability
 import com.google.android.gms.common.api.ApiException
 import com.google.android.gms.common.api.CommonStatusCodes
+import com.google.android.gms.wearable.CapabilityClient
 import com.google.android.gms.wearable.PutDataMapRequest
 import com.google.android.gms.wearable.Wearable
 import com.furkanisikay.namazakisi.kildim.KildimKuyrugu
 import com.furkanisikay.namazakisi.cekirdek.CihazDurumKurallari
 import com.furkanisikay.namazakisi.cekirdek.KildimKuyruguKurallari
 import com.furkanisikay.namazakisi.cekirdek.SaatKomutKurallari
+import java.util.concurrent.TimeUnit
 
 /**
  * JS ↔ Wear OS köprüsü (issue #269). JS adı: `NativeModules.WearSenkron`.
@@ -33,6 +38,8 @@ class WearSenkronModulu(reactContext: ReactApplicationContext) : ReactContextBas
     companion object {
         const val MODULE_NAME = "WearSenkron"
         const val DURUM_YOLU = "/namazakisi/durum"
+        /** `wear/app/src/main/res/values/wear.xml` ile AYNI ad. */
+        private const val SAAT_YETENEGI = "namazakisi_saat"
         /**
          * Cihazda Play Hizmetleri / Wearable API yok (Huawei, de-Googled cihazlar —
          * GitHub APK kitlesi). JS bu kodu görünce süreç boyunca bir daha denemez;
@@ -146,6 +153,48 @@ class WearSenkronModulu(reactContext: ReactApplicationContext) : ReactContextBas
                 }
         } catch (_: Throwable) {
             promise.resolve(null)
+        }
+    }
+
+    /**
+     * Bağlı saatlerden birinde uygulama YOK mu? Saat uygulaması kendini [SAAT_YETENEGI] ile bildirir;
+     * bildirmeyen eski sürüm de "yok" görünür, açılan mağaza sayfası orada "Güncelle" der.
+     */
+    @ReactMethod
+    fun saatteUygulamaEksikMi(promise: Promise) {
+        uygulamasizSaatler({ promise.resolve(false) }) { promise.resolve(it.isNotEmpty()) }
+    }
+
+    /** Uygulaması olmayan bağlı saatlerde mağaza sayfasını açar. */
+    @ReactMethod
+    fun saatteMagazayiAc(promise: Promise) {
+        val hata = { promise.resolve(false) }
+        uygulamasizSaatler(hata) { saatler ->
+            if (saatler.isEmpty()) return@uygulamasizSaatler hata()
+            val niyet = Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=${reactApplicationContext.packageName}"))
+                .addCategory(Intent.CATEGORY_BROWSABLE)
+            val uzak = RemoteActivityHelper(reactApplicationContext)
+            val istekler = saatler.map { uzak.startRemoteActivity(niyet, it) }
+            istekler.last().addListener({
+                promise.resolve(istekler.any { i -> runCatching { i.get(0, TimeUnit.SECONDS) }.isSuccess })
+            }, reactApplicationContext.mainExecutor)
+        }
+    }
+
+    private fun uygulamasizSaatler(hata: () -> Unit, bitti: (List<String>) -> Unit) {
+        val c = reactApplicationContext
+        if (GoogleApiAvailability.getInstance().isGooglePlayServicesAvailable(c) != ConnectionResult.SUCCESS) return hata()
+        try {
+            Wearable.getNodeClient(c).connectedNodes.addOnFailureListener { hata() }.addOnSuccessListener { bagli ->
+                Wearable.getCapabilityClient(c).getCapability(SAAT_YETENEGI, CapabilityClient.FILTER_ALL)
+                    .addOnFailureListener { hata() }
+                    .addOnSuccessListener { y ->
+                        val kurulu = y.nodes.map { it.id }
+                        bitti(bagli.map { it.id }.filter { it !in kurulu })
+                    }
+            }
+        } catch (_: Throwable) {
+            hata()
         }
     }
 

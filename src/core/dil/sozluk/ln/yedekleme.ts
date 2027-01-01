@@ -60,6 +60,8 @@ export const yedekleme: Sozluk['yedekleme'] = {
     ayarVar: 'Sauvegarde ezali na mibongiseli ya aplikasiɔ na bino.',
     ayarYok: 'Sauvegarde ezali na mibongiseli te.',
     hazir: 'Sauvegarde na bino ebongi',
+    kaldiginizYer: 'Wapi botikaki',
+    buguneGecin: 'Bokende na lɛlɔ',
     hazirAlt: 'Bopona ndɛngɛ bolingi kosangisa sauvegarde na bino',
     yedektekiGun: 'Mikɔlɔ na sauvegarde',
     cakisanGun: 'Mikɔlɔ oyo ekutani',

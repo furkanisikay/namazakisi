@@ -51,6 +51,7 @@ import {
 import { KildimIzinModali } from '../presentation/components/kildim/KildimIzinModali';
 import { useSiriEkranIstegi } from '../presentation/hooks/useSiriEkranIstegi';
 import { useBildirimGezinmesi } from '../presentation/hooks/useBildirimGezinmesi';
+import { useYedekDosyasi } from '../presentation/hooks/useYedekDosyasi';
 import { useKocOnerisiIstegi } from '../presentation/hooks/useKocOnerisiIstegi';
 import { SorunKarti } from '../presentation/components/Tani/SorunKarti';
 import { KocPenceresi } from '../presentation/components/koc/KocPenceresi';
@@ -565,6 +566,7 @@ export const AppNavigator: React.FC = () => {
   const navRef = useNavigationContainerRef<RootStackParamList>();
   const siriEkranIstegiIsle = useSiriEkranIstegi(ilkKurulum === false, navRef);
   const bildirimGezinmesiIsle = useBildirimGezinmesi(ilkKurulum === false, navRef);
+  const yedekDosyasiniAc = useYedekDosyasi(navRef);
   const kocOnerisi = useKocOnerisiIstegi(ilkKurulum === false);
 
   if (ilkKurulum === null) {
@@ -577,10 +579,12 @@ export const AppNavigator: React.FC = () => {
       onReady={() => {
         siriEkranIstegiIsle();
         bildirimGezinmesiIsle();
+        yedekDosyasiniAc();
         // Ana sayfa kendi içeriği çizilince haber verir; bağlantıyla başka ekrana açıldıysa beklenmez.
         const rota = navRef.getCurrentRoute()?.name;
         if (rota && rota !== 'AnaSayfa' && rota !== 'KurulumSihirbazi') acilisEkraniHazir();
       }}
+      onStateChange={yedekDosyasiniAc}
       linking={ilkKurulum ? undefined : derinBaglantiYapilandirmasi}
     >
       <ErrorBoundary name="NavigatorBoundary">

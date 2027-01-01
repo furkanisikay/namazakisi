@@ -61,6 +61,8 @@ export const yedekleme: Sozluk['yedekleme'] = {
     ayarVar: 'Kopi danndugol ngol hino jogii teelte jaaɓngal mon.',
     ayarYok: 'Kopi danndugol ngol alaa teelte.',
     hazir: 'Kopi danndugol mon moƴƴii',
+    kaldiginizYer: 'Ɗo ndartinoɗon ɗoo',
+    buguneGecin: 'Yahee hannde',
     hazirAlt: 'Suɓee no njiɗ-ɗon hawrinde kopi danndugol mon',
     yedektekiGun: 'Ñalɗe e kopi danndugol',
     cakisanGun: 'Ñalɗe luutondirɗe',

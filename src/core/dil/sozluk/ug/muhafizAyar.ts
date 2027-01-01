@@ -122,6 +122,8 @@ export const muhafizAyar: Sozluk['muhafizAyar'] = {
     sekmeEklenti: 'Tasker · MacroDroid',
     notlarBaslik: 'بىلىشىڭىز كېرەك بولغانلار',
     adimEtiketi: '{n}-قەدەم: {metin}',
+    kopyalayin: 'كۆچۈرۈڭ',
+    kopyalandi: 'كۆچۈرۈلدى',
     rutinTetikBaslik: 'ۋاقىت كىرگەندە بىر ئىش قىلىڭ',
     rutinTetikAdimlar: [
       'تېلېفونىڭىزنىڭ تەڭشەكلەر > ھالەتلەر ۋە رۇتىنلار > رۇتىنلار بۆلىكىنى ئېچىپ، يېڭى رۇتىن قوشۇڭ.',

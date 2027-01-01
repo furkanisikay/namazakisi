@@ -60,6 +60,8 @@ export const yedekleme: Sozluk['yedekleme'] = {
     ayarVar: 'De back-up bevat uw app-instellingen.',
     ayarYok: 'De back-up bevat geen instellingen.',
     hazir: 'Uw back-up is klaar',
+    kaldiginizYer: 'Verder waar u gebleven was',
+    buguneGecin: 'Naar vandaag',
     hazirAlt: 'Kies hoe u uw back-up wilt samenvoegen',
     yedektekiGun: 'Dagen in back-up',
     cakisanGun: 'Conflicterende dagen',

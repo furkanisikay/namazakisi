@@ -64,6 +64,8 @@ export const yedekleme: Sozluk['yedekleme'] = {
     ayarVar: 'في النسخة الاحتياطية إعدادات التطبيق.',
     ayarYok: 'لا إعدادات في النسخة الاحتياطية.',
     hazir: 'النسخة الاحتياطية جاهزة',
+    kaldiginizYer: 'من حيث توقفت',
+    buguneGecin: 'الانتقال إلى اليوم',
     hazirAlt: 'اختيار طريقة دمج النسخة الاحتياطية',
     yedektekiGun: 'الأيام في النسخة',
     cakisanGun: 'الأيام المتعارضة',

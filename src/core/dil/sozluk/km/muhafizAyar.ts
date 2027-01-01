@@ -122,6 +122,8 @@ export const muhafizAyar: Sozluk['muhafizAyar'] = {
     sekmeEklenti: 'Tasker · MacroDroid',
     notlarBaslik: 'គួរដឹង',
     adimEtiketi: 'ជំហាន {n}៖ {metin}',
+    kopyalayin: 'ចម្លង',
+    kopyalandi: 'បានចម្លង',
     rutinTetikBaslik: 'ធ្វើអ្វីមួយនៅពេលចូលពេលសឡាត',
     rutinTetikAdimlar: [
       'បើក ការកំណត់ > Modes and Routines > Routines នៅលើទូរសព្ទរបស់អ្នក ហើយបន្ថែមទម្លាប់ថ្មី។',

@@ -1,8 +1,11 @@
 package com.furkanisikay.namazakisi
 
+import android.app.StatusBarManager
 import android.appwidget.AppWidgetManager
 import android.content.ComponentName
 import android.content.Context
+import android.graphics.drawable.Icon
+import android.os.Build
 import android.util.Log
 import com.facebook.react.bridge.Promise
 import com.facebook.react.bridge.ReactApplicationContext
@@ -10,6 +13,7 @@ import com.facebook.react.bridge.ReactContextBaseJavaModule
 import com.facebook.react.bridge.ReactMethod
 import com.furkanisikay.namazakisi.cekirdek.CihazDurumKurallari
 import com.furkanisikay.namazakisi.duvar.DuvarKagidiUygulayici
+import com.furkanisikay.namazakisi.kildim.KildimKutusuServisi
 import com.furkanisikay.namazakisi.widget.GununAyetiDeposu
 import com.furkanisikay.namazakisi.widget.GununAyetiGuncelleyici
 import com.furkanisikay.namazakisi.widget.WidgetGuncelleyici
@@ -119,6 +123,60 @@ class WidgetVeriModulu(reactContext: ReactApplicationContext) :
     @ReactMethod
     fun namazWidgetiniSabitle(promise: Promise) =
         sabitle(com.furkanisikay.namazakisi.widget.NamazGenisBoyutWidget::class.java, promise)
+
+    /** "Saat ve widget" kartındaki kutular: ad → sağlayıcı. Resim ve ekleme aynı listeden. */
+    private val kartKutulari: Map<String, Class<*>> = mapOf(
+        "genis" to com.furkanisikay.namazakisi.widget.DunyaGenisWidget::class.java,
+        "kucuk" to com.furkanisikay.namazakisi.widget.DunyaKucukWidget::class.java,
+        "ayet" to com.furkanisikay.namazakisi.widget.GununAyetiWidget::class.java,
+    )
+
+    @ReactMethod
+    fun kutuSabitle(ad: String, promise: Promise) {
+        kartKutulari[ad]?.let { sabitle(it, promise) } ?: promise.resolve(false)
+    }
+
+    /** Kutunun bugünkü hâlinin resmi (dosya adresi); çizilemezse `null`. */
+    @ReactMethod
+    fun kutuOnizlemesi(ad: String, promise: Promise) {
+        val saglayici = kartKutulari[ad] ?: return promise.resolve(null)
+        com.furkanisikay.namazakisi.widget.KutuOnizleme.ciz(reactApplicationContext.applicationContext, ad, saglayici) {
+            promise.resolve(it)
+        }
+    }
+
+    /** Hızlı ayarlardaki "Kıldım": `ekli`, `eklenebilir` ya da `yok` (Android 13'ten eski). */
+    @ReactMethod
+    fun hizliAyarDurumu(promise: Promise) = promise.resolve(
+        when {
+            KildimKutusuServisi.ekliMi(reactApplicationContext) -> "ekli"
+            Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU -> "eklenebilir"
+            else -> "yok"
+        }
+    )
+
+    /** Sistemin "hızlı ayarlara eklensin mi" penceresi. Eklendiyse (ya da zaten ekliyse) `true`. */
+    @ReactMethod
+    fun hizliAyaraEkle(promise: Promise) {
+        try {
+            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return promise.resolve(false)
+            val context = reactApplicationContext
+            context.getSystemService(StatusBarManager::class.java).requestAddTileService(
+                ComponentName(context, KildimKutusuServisi::class.java),
+                context.dildeBaglam().getString(R.string.kutu_kildim_etiket),
+                Icon.createWithResource(context, R.drawable.ic_qs_kildim),
+                context.mainExecutor,
+            ) { sonuc ->
+                val ekli = sonuc == StatusBarManager.TILE_ADD_REQUEST_RESULT_TILE_ADDED ||
+                    sonuc == StatusBarManager.TILE_ADD_REQUEST_RESULT_TILE_ALREADY_ADDED
+                if (ekli) KildimKutusuServisi.ekliYaz(context, true)
+                promise.resolve(ekli)
+            }
+        } catch (e: Throwable) {
+            Log.w(TAG, "Hizli ayar penceresi acilamadi", e)
+            promise.resolve(false)
+        }
+    }
 
     private fun sabitle(widget: Class<*>, promise: Promise) {
         try {

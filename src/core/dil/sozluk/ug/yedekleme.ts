@@ -60,6 +60,8 @@ export const yedekleme: Sozluk['yedekleme'] = {
     ayarVar: 'زاپاستا ئەپ تەڭشەكلىرىڭىز بار.',
     ayarYok: 'زاپاستا تەڭشەك خاتىرىسى يوق.',
     hazir: 'زاپاسىڭىز تەييار',
+    kaldiginizYer: 'قالغان يېرىڭىزدىن',
+    buguneGecin: 'بۈگۈنگە ئۆتۈڭ',
     hazirAlt: 'زاپاسىڭىزنى قانداق بىرلەشتۈرۈشنى تاللاڭ',
     yedektekiGun: 'زاپاستىكى كۈن',
     cakisanGun: 'توقۇنۇشقان كۈن',

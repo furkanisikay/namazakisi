@@ -123,7 +123,6 @@ export const cihaz: Sozluk['cihaz'] = {
     eklendiErisim: 'Naidagdag ang {ad}',
     eklenmedi: 'Hindi naidagdag. Maaari ninyong i-refresh ang code at subukang muli.',
     yabanciKod: 'Hindi para sa Namaz Akışı ang QR code na ito. Sa kabilang device, buksan ang “Magpakita ng code sa device na ito”.',
-    tvKodu: 'Para sa TV ang code na ito. Idagdag ang TV mula sa Mga device ko › Magdagdag ng TV.',
     kameraIzni: 'Kailangan ang pahintulot sa camera para ma-scan ang code. I-on ang camera sa mga setting ng telepono.',
     kameraYok: 'Hindi mabuksan ang camera sa device na ito.',
     agYokIkisi: 'Mukhang wala sa lokal na network ang device na ito. Dapat nasa parehong Wi-Fi ang dalawang device.',
@@ -161,7 +160,6 @@ export const cihaz: Sozluk['cihaz'] = {
       zamanAsimi: 'Walang dumating na kumpirmasyon mula sa TV. I-scan muli ang code at pindutin ang “Idagdag” sa TV gamit ang remote.',
       red: 'Pinili ang “Hindi” sa TV; hindi naidagdag ang teleponong ito.',
       gecersizQr: 'Hindi para sa Namaz Akışı TV ang QR code na ito. I-scan ang code sa screen na “Idagdag ang telepono” ng TV.',
-      cihazKodu: 'Para sa tablet o telepono ang code na ito. I-scan ito mula sa Mga setting › Mga device ko › Magdagdag ng device.',
       eskiTv:
         'Luma na ang Namaz Akışı sa TV. I-update ito mula sa Google Play sa TV; hanggang doon, maililipat ninyo ang lokasyon gamit ang 7-digit na code sa ibaba.',
       tarayiciYok: 'Hindi mabuksan ang camera sa teleponong ito. Ilagay sa TV ang 7-digit na code sa ibaba.',

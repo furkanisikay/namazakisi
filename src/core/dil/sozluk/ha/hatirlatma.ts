@@ -474,23 +474,16 @@ export const hatirlatma: Sozluk['hatirlatma'] = {
     cumaNotu: ' A ranar Jummaʼa, tunatarwar Jumuʼa tana zuwa don Azahar; ba a aika wannan tunatarwa daban.',
   },
   bileklik: {
-    adimlar: [
+    soru: 'Me za a tura zuwa munduwarku?',
+    altBaslik: 'Don munduwoyi kamar Galaxy Fit, Mi Band da Huawei Band',
+    yalniz: 'Tunatarwa kaɗai',
+    yalnizAciklama: 'Sanarwar lokacin salla na zuwa waya ba tare da sauti ba',
+    gelmiyorsa: 'Babu wata sanarwa da ke zuwa?',
+    uygulamaAdimi:
       'A manhajar waya ta munduwarku (Galaxy Wearable, Mi Fitness, Huawei Health), ku buɗe sashen sanarwa ku kunna Namaz Akışı.',
-      'Waɗannan manhajoji suna zaɓar sanarwa bisa ga manhaja; yawanci babu hanyar ware tunatarwar salla kaɗai.',
-      'Idan kuna son tunatarwar Mai Tsaron Salla kaɗai a munduwarku, ku buɗe rukunan sanarwa da maɓallin da ke ƙasa; ku saita "{vakit}" da rukunan da sunayensu suka fara da "Ƙidaya" zuwa "Silent"; ku bar rukunan da ke farawa da "{muhafiz}" da "{acil}" yadda suke.',
-    ],
-    notlar: [
-      'Ba a tura sanarwa ta shiru zuwa yawancin munduwoyi; ya bambanta bisa ga kamfani da samfuri.',
-      'An tsara kanun labarai don ƙananan fuska: sunan salla da lokacin da ya rage suna zuwa farko (misali "Isha · 25m ya rage").',
-      'Ko maɓallin "Na yi salla" zai bayyana a munduwa ya dogara ga samfurin.',
-    ],
+    sessizNotu: 'Ba a tura sanarwa ta shiru zuwa yawancin munduwoyi; ya bambanta bisa ga kamfani da samfuri.',
     samsungNotu:
       'Idan kun saita routine a Samsung Routines da "{kelime}", kada ku yi shiru da sanarwar lokacin salla; routine ɗin na iya rashin farawa.',
-    baslik: 'Aika tunatarwar salla kaɗai zuwa munduwarku',
-    kapatir: 'Yana rufe jagorar',
-    acar: 'Yana buɗe jagorar',
-    altBaslik: 'Don munduwoyi kamar Galaxy Fit, Mi Band da Huawei Band',
-    adimEtiketi: 'Mataki {n}: {metin}',
     kategoriler: 'Buɗe rukunan sanarwa',
   },
   butce: {

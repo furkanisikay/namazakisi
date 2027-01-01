@@ -474,23 +474,16 @@ export const hatirlatma: Sozluk['hatirlatma'] = {
     cumaNotu: ' Të premteve kujtesa e xhumasë vjen për drekën; kjo kujtesë nuk dërgohet veçmas.',
   },
   bileklik: {
-    adimlar: [
+    soru: 'Çfarë të shkojë në byzylyk?',
+    altBaslik: 'Për byzylykë si Galaxy Fit, Mi Band dhe Huawei Band',
+    yalniz: 'Vetëm kujtesat',
+    yalnizAciklama: 'Njoftimet e kohëve të namazit vijnë pa zë në telefon',
+    gelmiyorsa: 'Nuk vjen asnjë njoftim?',
+    uygulamaAdimi:
       'Në aplikacionin e telefonit për byzylykun (Galaxy Wearable, Mi Fitness, Huawei Health), hapni pjesën e njoftimeve dhe aktivizoni Namaz Akışı.',
-      'Këto aplikacione i zgjedhin njoftimet sipas aplikacionit; zakonisht nuk ka mënyrë për të veçuar vetëm kujtesat e namazit.',
-      'Nëse doni vetëm kujtesat e Rojtarit të namazit në byzylyk, hapni kategoritë e njoftimeve me butonin më poshtë; vendosni në “E heshtur” “{vakit}” dhe kategoritë emri i të cilave fillon me “Numërimi”; lërini siç janë kategoritë që fillojnë me “{muhafiz}” dhe “{acil}”.',
-    ],
-    notlar: [
-      'Njoftimet e heshtura nuk përcillen në shumicën e byzylykëve; kjo ndryshon sipas markës dhe modelit.',
-      'Titujt janë rregulluar për ekrane të vogla: fillimisht vjen emri i vaktit dhe koha e mbetur (p.sh. “Jacia · 25 min mbeten”).',
-      'Nëse butoni “E fala” shfaqet në byzylyk varet nga modeli.',
-    ],
+    sessizNotu: 'Njoftimet e heshtura nuk përcillen në shumicën e byzylykëve; kjo ndryshon sipas markës dhe modelit.',
     samsungNotu:
       'Nëse keni krijuar një rutinë në Samsung Routines me “{kelime}”, mos i heshtni njoftimet e kohëve të namazit; rutina mund të mos aktivizohet.',
-    baslik: 'Dërgoni në byzylyk vetëm kujtesat e namazit',
-    kapatir: 'Mbyll udhëzuesin',
-    acar: 'Hap udhëzuesin',
-    altBaslik: 'Për byzylykë si Galaxy Fit, Mi Band dhe Huawei Band',
-    adimEtiketi: 'Hapi {n}: {metin}',
     kategoriler: 'Hapni kategoritë e njoftimeve',
   },
   butce: {

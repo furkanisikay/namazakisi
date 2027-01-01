@@ -58,6 +58,8 @@ export const yedekleme: Sozluk['yedekleme'] = {
     ayarVar: 'Gubu maa mali yi app malizali.',
     ayarYok: 'Gubu maa ka malizali.',
     hazir: 'Yi gubu naaya',
+    kaldiginizYer: "Luɣ'shɛli a ni daa zani",
+    buguneGecin: 'Cham zuŋɔ',
     hazirAlt: 'Piimi ya shɛm yi ni bɔri ni yi laɣim yi gubu',
     yedektekiGun: 'Dabsa din be gubu ni',
     cakisanGun: 'Dabsa din ŋmɛ taba',

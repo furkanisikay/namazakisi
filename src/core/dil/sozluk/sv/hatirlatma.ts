@@ -474,23 +474,16 @@ export const hatirlatma: Sozluk['hatirlatma'] = {
     cumaNotu: ' På fredagar kommer din påminnelse om fredagsbönen för Dhuhr; den här påminnelsen skickas inte separat.',
   },
   bileklik: {
-    adimlar: [
+    soru: 'Vad ska skickas till armbandet?',
+    altBaslik: 'För armband som Galaxy Fit, Mi Band och Huawei Band',
+    yalniz: 'Bara påminnelser',
+    yalnizAciklama: 'Aviseringar vid bönetiden kommer tyst på telefonen',
+    gelmiyorsa: 'Kommer inga aviseringar alls?',
+    uygulamaAdimi:
       'Öppna aviseringsavsnittet i armbandets telefonapp (Galaxy Wearable, Mi Fitness, Huawei Health) och slå på Namaz Akışı.',
-      'De här apparna väljer aviseringar per app; det finns oftast inget sätt att skilja ut bara bönepåminnelser.',
-      'Om du bara vill ha Bönevaktens påminnelser på armbandet, öppna aviseringskategorierna med knappen nedan; ställ ”{vakit}” och kategorierna vars namn börjar med ”Nedräkning” på ”Tyst”; låt kategorierna som börjar med ”{muhafiz}” och ”{acil}” vara som de är.',
-    ],
-    notlar: [
-      'Tysta aviseringar vidarebefordras inte till de flesta armband; det varierar mellan märken och modeller.',
-      'Rubrikerna är anpassade för små skärmar: bönens namn och återstående tid kommer först (t.ex. ”Isha · 25 min kvar”).',
-      'Om knappen ”Jag har bett” visas på armbandet beror på modellen.',
-    ],
+    sessizNotu: 'Tysta aviseringar vidarebefordras inte till de flesta armband; det varierar mellan märken och modeller.',
     samsungNotu:
       'Om du har ställt in en rutin i Samsung Rutiner med ”{kelime}”, tysta inte aviseringarna för bönetider; rutinen kanske inte utlöses.',
-    baslik: 'Skicka bara bönepåminnelser till armbandet',
-    kapatir: 'Stänger guiden',
-    acar: 'Öppnar guiden',
-    altBaslik: 'För armband som Galaxy Fit, Mi Band och Huawei Band',
-    adimEtiketi: 'Steg {n}: {metin}',
     kategoriler: 'Öppna aviseringskategorier',
   },
   butce: {

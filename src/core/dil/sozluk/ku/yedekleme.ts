@@ -60,6 +60,8 @@ export const yedekleme: Sozluk['yedekleme'] = {
     ayarVar: 'Di paşekeftê de mîhengên sepana we hene.',
     ayarYok: 'Di paşekeftê de mîheng tune.',
     hazir: 'Paşekefta we amade ye',
+    kaldiginizYer: 'Ji cihê ku we hiştibû',
+    buguneGecin: 'Biçin îro',
     hazirAlt: 'Hilbijêrin ka hûn dixwazin paşekefta xwe çawa tevlihev bikin',
     yedektekiGun: 'Rojên di paşekeftê de',
     cakisanGun: 'Rojên li hev nayên',

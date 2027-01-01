@@ -122,6 +122,8 @@ export const muhafizAyar: Sozluk['muhafizAyar'] = {
     sekmeEklenti: 'Tasker · MacroDroid',
     notlarBaslik: 'Bra att veta',
     adimEtiketi: 'Steg {n}: {metin}',
+    kopyalayin: 'Kopiera',
+    kopyalandi: 'Kopierat',
     rutinTetikBaslik: 'Gör något när en bönetid börjar',
     rutinTetikAdimlar: [
       'Öppna Inställningar > Lägen och rutiner > Rutiner på telefonen och lägg till en ny rutin.',

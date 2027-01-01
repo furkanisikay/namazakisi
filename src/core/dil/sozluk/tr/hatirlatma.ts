@@ -507,23 +507,16 @@ export const hatirlatma = {
   },
   /** Bileklik rehberi (`bildirim/BileklikRehberKarti`). Kategori adları `bildirim.kanal`dan. */
   bileklik: {
-    adimlar: [
+    soru: 'Bilekliğinize ne gitsin?',
+    altBaslik: 'Galaxy Fit, Mi Band, Huawei Band gibi bileklikler için',
+    yalniz: 'Yalnız hatırlatmalar',
+    yalnizAciklama: 'Vakit girdi bildirimi telefonda sessiz gelir',
+    gelmiyorsa: 'Hiç bildirim gelmiyor mu?',
+    uygulamaAdimi:
       'Bilekliğinizin telefon uygulamasında (Galaxy Wearable, Mi Fitness, Huawei Health) bildirimler bölümünü açın ve Namaz Akışı’nı açık hâle getirin.',
-      'Bu uygulamalar bildirimleri uygulama bazında seçer; yalnız namaz hatırlatmalarını ayırma imkânı genellikle yoktur.',
-      'Bilekliğe yalnız namaz muhafızı hatırlatmaları gitsin istiyorsanız aşağıdaki düğmeyle bildirim kategorilerini açın; “{vakit}” ile adı “Sayacı” diye biten kategorileri “Sessiz” yapın; “{muhafiz}” ve “{acil}” ile başlayan kategorileri olduğu gibi bırakın.',
-    ],
-    notlar: [
-      'Sessiz bildirimler çoğu bilekliğe aktarılmaz; bu davranış marka ve modele göre değişebilir.',
-      'Başlıklar küçük ekranlara göre düzenlendi: vakit adı ve kalan süre en başta görünür (ör. “Yatsı · 25 dk kaldı”).',
-      '“Kıldım” düğmesinin bileklikte görünüp görünmediği modele göre değişir.',
-    ],
+    sessizNotu: 'Sessiz bildirimler çoğu bilekliğe aktarılmaz; bu davranış marka ve modele göre değişebilir.',
     samsungNotu:
       'Samsung Rutinler’de “{kelime}” ile kurduğunuz bir rutin varsa vakit bildirimlerini sessize almayın; rutin tetiklenmeyebilir.',
-    baslik: 'Bilekliğinize yalnız namaz hatırlatmalarını gönderin',
-    kapatir: 'Rehberi kapatır',
-    acar: 'Rehberi açar',
-    altBaslik: 'Galaxy Fit, Mi Band, Huawei Band gibi bileklikler için',
-    adimEtiketi: '{n}. adım: {metin}',
     kategoriler: 'Bildirim kategorilerini açın',
   },
   /** Bildirim sınırı kartı (`bildirim/BildirimButceKarti`). */

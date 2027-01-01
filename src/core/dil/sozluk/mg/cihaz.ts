@@ -126,7 +126,6 @@ export const cihaz: Sozluk['cihaz'] = {
     eklendiErisim: 'Nampidirina ny {ad}',
     eklenmedi: 'Tsy nampidirina. Azonao havaozina ny kaody ary andramana indray.',
     yabanciKod: "Tsy an'ny Namaz Akışı ity kaody QR ity. Ao amin'ny fitaovana iray hafa, sokafy ny « Asehoy kaody amin'ity fitaovana ity ».",
-    tvKodu: "An'ny fahitalavitra ity kaody ity. Ampio ny fahitalavitra ao amin'ny Ireo fitaovako › Hanampy fahitalavitra.",
     kameraIzni: "Ilaina ny alalana amin'ny fakantsary mba hamakiana ny kaody. Alefaso ny fakantsary ao amin'ny fikirana ny findainao.",
     kameraYok: "Tsy nety nisokatra tamin'ity fitaovana ity ny fakantsary.",
     agYokIkisi: "Toa tsy ao amin'ny tambajotra eo an-toerana ity fitaovana ity. Tsy maintsy ao amin'ny Wi-Fi mitovy ny fitaovana roa.",
@@ -164,7 +163,6 @@ export const cihaz: Sozluk['cihaz'] = {
       zamanAsimi: "Tsy nisy fanamafisana tonga avy amin'ny fahitalavitra. Vakio indray ny kaody ary tsindrio amin'ny fanaraha-davitra ny « Ampio » eo amin'ny fahitalavitra.",
       red: "Ny « Tsia » no nofidiana tao amin'ny fahitalavitra; tsy nampidirina ity finday ity.",
       gecersizQr: "Tsy an'ny Namaz Akışı TV ity kaody QR ity. Vakio ny kaody eo amin'ny efijery « Ampio ny findainao » ao amin'ny fahitalavitra.",
-      cihazKodu: "An'ny takelaka na finday ity kaody ity. Vakio ao amin'ny Fikirana › Ireo fitaovako › Hanampy fitaovana.",
       eskiTv:
         "Efa tranainy ny Namaz Akışı ao amin'ny fahitalavitra. Havaozy avy amin'ny Google Play ao amin'ny fahitalavitra; mandritra izany, azonao afindra amin'ny kaody 7 isa etsy ambany ny toeranao.",
       tarayiciYok: "Tsy nety nisokatra tamin'ity finday ity ny fakantsary. Ampidiro ao amin'ny fahitalavitra ny kaody 7 isa etsy ambany.",

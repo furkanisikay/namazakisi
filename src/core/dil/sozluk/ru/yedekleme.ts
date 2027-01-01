@@ -62,6 +62,8 @@ export const yedekleme: Sozluk['yedekleme'] = {
     ayarVar: 'В копии есть настройки приложения.',
     ayarYok: 'В копии нет настроек.',
     hazir: 'Копия готова',
+    kaldiginizYer: 'С того же места',
+    buguneGecin: 'Перейти к сегодня',
     hazirAlt: 'Выберите, как объединить копию',
     yedektekiGun: 'Дней в копии',
     cakisanGun: 'Совпадающих дней',

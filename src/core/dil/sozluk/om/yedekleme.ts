@@ -60,6 +60,8 @@ export const yedekleme: Sozluk['yedekleme'] = {
     ayarVar: "Garagalchi eegumsaa qindaa'ina appii keessanii qaba.",
     ayarYok: "Garagalchi eegumsaa qindaa'ina hin qabu.",
     hazir: "Garagalchi eegumsaa keessan qophaa'eera",
+    kaldiginizYer: 'Bakka dhaabdan irraa',
+    buguneGecin: "Gara har'aa deemaa",
     hazirAlt: 'Garagalcha eegumsaa keessan akkamitti walitti makuu akka barbaaddan filadhaa',
     yedektekiGun: 'Guyyoota garagalcha keessa jiran',
     cakisanGun: 'Guyyoota wal dhaban',

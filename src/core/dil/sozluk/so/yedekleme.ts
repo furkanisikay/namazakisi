@@ -60,6 +60,8 @@ export const yedekleme: Sozluk['yedekleme'] = {
     ayarVar: 'Kaydku wuxuu ka kooban yahay dejinta barnaamijkaaga.',
     ayarYok: 'Kaydku kuma jirto dejin.',
     hazir: 'Kaydkaagu waa diyaar',
+    kaldiginizYer: 'Meeshii aad ka tagtay',
+    buguneGecin: 'Tag maanta',
     hazirAlt: 'Dooro sida aad rabto in kaydkaaga la isku daro',
     yedektekiGun: 'Maalmaha kaydka ku jira',
     cakisanGun: 'Maalmaha is diidaya',

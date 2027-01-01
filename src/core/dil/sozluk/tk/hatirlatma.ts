@@ -474,23 +474,16 @@ export const hatirlatma: Sozluk['hatirlatma'] = {
     cumaNotu: ' Anna günleri juma ýatlatmaňyz öýle üçin gelýär; bu ýatlatma aýratyn iberilmeýär.',
   },
   bileklik: {
-    adimlar: [
+    soru: 'Bilezigiňize näme barsyn?',
+    altBaslik: 'Galaxy Fit, Mi Band we Huawei Band ýaly bilezikler üçin',
+    yalniz: 'Diňe ýatlatmalar',
+    yalnizAciklama: 'Namaz wagty habarnamalary telefona sessiz gelýär',
+    gelmiyorsa: 'Hiç habarnama gelmeýärmi?',
+    uygulamaAdimi:
       'Bilezigiňiziň telefon programmasynda (Galaxy Wearable, Mi Fitness, Huawei Health) habarnamalar bölümini açyň we Namaz Akışı-ny açyň.',
-      'Bu programmalar habarnamalary programma boýunça saýlaýar; adatça diňe namaz ýatlatmalaryny aýyrmagyň ýoly ýok.',
-      'Bilezigiňizde diňe Namaz goragçysynyň ýatlatmalaryny isleseňiz, aşakdaky düwme bilen habarnama kategoriýalaryny açyň; “{vakit}” we ady “sanaw” bilen gutarýan kategoriýalary “Sessiz” ediň; “{muhafiz}” we “{acil}” bilen başlaýan kategoriýalary bolşy ýaly goýuň.',
-    ],
-    notlar: [
-      'Sessiz habarnamalar köp bileziklere iberilmeýär; bu marka we modele görä üýtgeýär.',
-      'Sözbaşylar kiçi ekranlar üçin düzüldi: ilki namazyň ady we galan wagt gelýär (meselem, “Ýassy · 25 min galdy”).',
-      '“Okadym” düwmesiniň bilezikde görünmegi modele bagly.',
-    ],
+    sessizNotu: 'Sessiz habarnamalar köp bileziklere iberilmeýär; bu marka we modele görä üýtgeýär.',
     samsungNotu:
       'Samsung Routines-de “{kelime}” bilen rutina sazlan bolsaňyz, namaz wagty habarnamalaryny sessizleşdirmäň; rutina işlemezligi mümkin.',
-    baslik: 'Bilezigiňize diňe namaz ýatlatmalaryny iberiň',
-    kapatir: 'Gollanmany ýapýar',
-    acar: 'Gollanmany açýar',
-    altBaslik: 'Galaxy Fit, Mi Band we Huawei Band ýaly bilezikler üçin',
-    adimEtiketi: 'Ädim {n}: {metin}',
     kategoriler: 'Habarnama kategoriýalaryny açyň',
   },
   butce: {

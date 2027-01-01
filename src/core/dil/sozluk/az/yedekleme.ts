@@ -61,6 +61,8 @@ export const yedekleme: Sozluk['yedekleme'] = {
     ayarVar: 'Ehtiyat nüsxədə tətbiq parametrləriniz var.',
     ayarYok: 'Ehtiyat nüsxədə parametr qeydi yoxdur.',
     hazir: 'Ehtiyat nüsxəniz hazırdır',
+    kaldiginizYer: 'Qaldığınız yerdən',
+    buguneGecin: 'Bu günə keçin',
     hazirAlt: 'Ehtiyat nüsxənizi necə birləşdirmək istədiyinizi seçin',
     yedektekiGun: 'Ehtiyat nüsxədəki gün',
     cakisanGun: 'Üst-üstə düşən gün',

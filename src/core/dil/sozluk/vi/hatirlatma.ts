@@ -473,23 +473,16 @@ export const hatirlatma: Sozluk['hatirlatma'] = {
     cumaNotu: ' Vào thứ Sáu, lời nhắc Jumu’ah của bạn đến cho Zhuhr; lời nhắc này không được gửi riêng.',
   },
   bileklik: {
-    adimlar: [
+    soru: 'Gửi gì đến vòng đeo tay?',
+    altBaslik: 'Cho các vòng đeo tay như Galaxy Fit, Mi Band và Huawei Band',
+    yalniz: 'Chỉ lời nhắc',
+    yalnizAciklama: 'Thông báo giờ Salah đến điện thoại mà không phát âm thanh',
+    gelmiyorsa: 'Không nhận được thông báo nào?',
+    uygulamaAdimi:
       'Trong ứng dụng điện thoại của vòng đeo tay (Galaxy Wearable, Mi Fitness, Huawei Health), mở phần thông báo và bật Namaz Akışı.',
-      'Các ứng dụng này chọn thông báo theo từng ứng dụng; thường không có cách nào chỉ tách riêng lời nhắc Salah.',
-      'Nếu chỉ muốn nhận lời nhắc Bảo vệ Salah trên vòng đeo tay, hãy mở danh mục thông báo bằng nút bên dưới; đặt “{vakit}” và các danh mục có tên bắt đầu bằng “Đếm ngược” thành “Im lặng”; giữ nguyên các danh mục bắt đầu bằng “{muhafiz}” và “{acil}”.',
-    ],
-    notlar: [
-      'Hầu hết vòng đeo tay không nhận thông báo im lặng; điều này tùy theo hãng và mẫu.',
-      'Tiêu đề được sắp xếp cho màn hình nhỏ: tên giờ Salah và thời gian còn lại đứng đầu (ví dụ: “‘Isha’ · còn 25 phút”).',
-      'Nút “Tôi đã hành lễ” có hiện trên vòng đeo tay hay không tùy theo mẫu.',
-    ],
+    sessizNotu: 'Hầu hết vòng đeo tay không nhận thông báo im lặng; điều này tùy theo hãng và mẫu.',
     samsungNotu:
       'Nếu bạn đã thiết lập quy trình trong Samsung Routines với “{kelime}”, đừng tắt tiếng thông báo giờ Salah; quy trình có thể không kích hoạt.',
-    baslik: 'Chỉ gửi lời nhắc Salah đến vòng đeo tay',
-    kapatir: 'Đóng hướng dẫn',
-    acar: 'Mở hướng dẫn',
-    altBaslik: 'Cho các vòng đeo tay như Galaxy Fit, Mi Band và Huawei Band',
-    adimEtiketi: 'Bước {n}: {metin}',
     kategoriler: 'Mở danh mục thông báo',
   },
   butce: {

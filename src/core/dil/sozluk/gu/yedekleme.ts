@@ -60,6 +60,8 @@ export const yedekleme: Sozluk['yedekleme'] = {
     ayarVar: 'બૅકઅપમાં તમારી ઍપનાં સેટિંગ છે.',
     ayarYok: 'બૅકઅપમાં સેટિંગ નથી.',
     hazir: 'તમારો બૅકઅપ તૈયાર છે',
+    kaldiginizYer: 'જ્યાં છોડ્યું હતું ત્યાંથી જ',
+    buguneGecin: 'આજ પર જાઓ',
     hazirAlt: 'તમારો બૅકઅપ કેવી રીતે ભેગો કરવો તે પસંદ કરો',
     yedektekiGun: 'બૅકઅપમાંના દિવસ',
     cakisanGun: 'ટકરાતા દિવસ',

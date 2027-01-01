@@ -59,6 +59,8 @@ export const yedekleme: Sozluk['yedekleme'] = {
     ayarVar: 'バックアップにはアプリの設定が含まれています。',
     ayarYok: 'バックアップには設定がありません。',
     hazir: 'バックアップの準備ができました',
+    kaldiginizYer: '続きからどうぞ',
+    buguneGecin: '今日へ',
     hazirAlt: 'バックアップの統合方法を選んでください',
     yedektekiGun: 'バックアップ内の日数',
     cakisanGun: '重なる日数',

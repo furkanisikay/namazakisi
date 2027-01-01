@@ -509,23 +509,16 @@ export const hatirlatma: Sozluk['hatirlatma'] = {
     cumaNotu: ' Vinerea, mementoul de Jumu’ah sosește pentru Dhuhr; acest memento nu se trimite separat.',
   },
   bileklik: {
-    adimlar: [
+    soru: 'Ce să ajungă pe brățară?',
+    altBaslik: 'Pentru brățări precum Galaxy Fit, Mi Band și Huawei Band',
+    yalniz: 'Doar mementouri',
+    yalnizAciklama: 'Notificările pentru timpul rugăciunii vin în liniște pe telefon',
+    gelmiyorsa: 'Nu vine nicio notificare?',
+    uygulamaAdimi:
       'În aplicația de telefon a brățării (Galaxy Wearable, Mi Fitness, Huawei Health), deschideți secțiunea de notificări și activați Namaz Akışı.',
-      'Aceste aplicații aleg notificările pe aplicație; de obicei nu se pot separa doar mementourile de rugăciune.',
-      'Dacă doriți pe brățară doar mementourile Gardianului rugăciunii, deschideți categoriile de notificări cu butonul de mai jos; setați „{vakit}” și categoriile al căror nume începe cu „Numărătoare” la „Silențios”; lăsați neschimbate categoriile care încep cu „{muhafiz}” și „{acil}”.',
-    ],
-    notlar: [
-      'Notificările silențioase nu sunt transmise pe majoritatea brățărilor; asta diferă după marcă și model.',
-      'Titlurile sunt aranjate pentru ecrane mici: numele rugăciunii și timpul rămas vin primele (de ex. „Ișa · 25 min rămase”).',
-      'Afișarea butonului „M-am rugat” pe brățară depinde de model.',
-    ],
+    sessizNotu: 'Notificările silențioase nu sunt transmise pe majoritatea brățărilor; asta diferă după marcă și model.',
     samsungNotu:
       'Dacă ați configurat o rutină în Samsung Routines cu „{kelime}”, nu silențiați notificările pentru timpul rugăciunii; rutina s-ar putea să nu se declanșeze.',
-    baslik: 'Trimiteți pe brățară doar mementourile de rugăciune',
-    kapatir: 'Închide ghidul',
-    acar: 'Deschide ghidul',
-    altBaslik: 'Pentru brățări precum Galaxy Fit, Mi Band și Huawei Band',
-    adimEtiketi: 'Pasul {n}: {metin}',
     kategoriler: 'Deschideți categoriile de notificări',
   },
   butce: {
