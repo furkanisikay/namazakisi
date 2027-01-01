@@ -374,7 +374,7 @@ private fun BoxScope.AnIcerigi(
             AltSira {
                 SahneDugmesi(
                     { onKildim(s) }, AnaEkranKarari.dugmeAciklamasi(VakitHesabi.ad(s.vakit, dil), dil),
-                    simge = R.drawable.ic_tamam, etiket = stringResource(R.string.kildim), tur = DugmeTuru.ANA, enCokGenislik = yuzde(42f),
+                    simge = R.drawable.ic_tamam, etiket = stringResource(R.string.kildim), tur = DugmeTuru.ANA, enCokGenislik = yuzde(48f),
                 )
                 // Gezilen vakitte tek iş işaretlemektir; şimdiki vakitte yanında kıble (camideyken namaz modu) durur.
                 if (modBitis != null) modDugmesi()

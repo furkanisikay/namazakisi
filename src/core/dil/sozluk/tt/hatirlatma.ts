@@ -47,6 +47,12 @@ export const hatirlatma: Sozluk['hatirlatma'] = {
     hatirlatmaYok: 'Искәртү юк',
     dk: '{dk} мин',
   },
+  sabahAlarmi: {
+    baslik: 'Иртәнге уяткыч',
+    ozet: 'Уяткычыгыз кояш чыкканнан соң булса, кичтән үк әйтә',
+    uyari: 'Уяткыч кояш чыкканнан соң шалтырый',
+    kur: 'Уяткыч кую',
+  },
   ozet: {
     kapali: 'Сүндерелгән',
     acik: 'Кабызылган',

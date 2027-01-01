@@ -105,6 +105,12 @@ Katmanlar: `core/yatis/{yatisAyarlari,yatisPlani}.ts` → `LocalYatisHatirlatmaS
 - **İçerik kayıttan üretilir → kayıt değişince yeniden planlanır:** `LocalNamazServisi` adlı yuva `yatis` (`YatisHatirlatmaServisi.baslat`), hem `App.tsx`'te hem `index.ts`'te (headless "Kıldım"); içe aktarma `Depolama.yaz` ile yazdığı için `yedeklemeSlice` ayrıca yeniden planlar. Kılınmışlık = namaz kaydı ∪ `kilinanVakitleriAl`. Bilinen bedel: JS uyanmadan gösterilen bildirimin içeriği bayat olabilir.
 - Pencere Android 7 / iOS 3 namaz günü (`YATIS_PLAN_GUN_SAYISI`). Defter kaynağı `yatis` (`BildirimDefteriParite`). Yedek anahtarı `YATIS_HATIRLATMA_AYARLARI`.
 
+### Sabah alarmı uyarısı (yalnız Android)
+- **Telefonun sıradaki alarmı güneş ile öğle arasındaysa yatsıda tek bildirim; karar NATIVE'dedir** (saf `cekirdek/SabahAlarmiKarari.kt`, teslim `widget/SabahAlarmiUyarisi.kt`), çünkü sıradaki alarmı yalnız o an okumak doğrudur. Yeni zamanlayıcı yok: widget sınır alarmı ve `NEXT_ALARM_CLOCK_CHANGED` tetikler; alan varken sınır alarmı widget yokken de kurulur. Nöbetçi: `SabahAlarmiKarariTest`.
+- **JS yalnız izin verir:** `WidgetServisi` yükünün `sabahAlarmi` alanı (metin + uyarılabilecek günler). Ayar kapalıysa, hatırlatma bu cihazda kurulmuyorsa alan hiç yazılmaz; özel günler listeden düşer. Ayar `vakitBildirim.sabahAlarmi: false`, varsayılan açık.
+- **Kendi alarmımız (`showIntent` paketi) sayılmaz;** o sıradayken kullanıcının alarmı bilinmiyordur, uyarı susar. Aynı saat aynı gün için ya da o sabah kılındıysa yinelenmez. İstisna: kişi uyarıdan sonra güneşten önceye alarm kurduysa (`duzeltildi`) kayıt silinir, ertesi akşam yeniden söylenir; kurulan alarm tek seferliktir, sabahı onunla kılmıştır.
+- iPhone başka uygulamanın alarmını göstermez, satır çizilmez.
+
 ## 6. Takvim çakışması uyarısı (issue #291)
 
 Katmanlar: `core/takvimCakisma/takvimCakismaAyarlari.ts` → `core/bildirim/takvimCakismaPlani.ts` (süzgeç + blok + karar + metin) → `LocalTakvimCakismaServisi` → `domain/services/{TakvimEtkinlikOkuyucu,TakvimCakismaServisi}` → `takvimCakismaSlice` → `components/takvimCakisma/TakvimCakismaBolumu`.

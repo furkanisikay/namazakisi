@@ -46,6 +46,12 @@ export const hatirlatma: Sozluk['hatirlatma'] = {
     hatirlatmaYok: 'Ýatlatma ýok',
     dk: '{dk} min',
   },
+  sabahAlarmi: {
+    baslik: 'Ertir budilnigi',
+    ozet: 'Budilnigiňiz gün dogandan soň bolsa, agşamdan habar berýär',
+    uyari: 'Budilnik gün dogandan soň jyňňyrdaýar',
+    kur: 'Budilnik gur',
+  },
   ozet: {
     kapali: 'Öçük',
     acik: 'Açyk',

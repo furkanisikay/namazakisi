@@ -185,6 +185,22 @@ describe('HatirlatmalarSayfasi', () => {
         await waitFor(() => expect(mockDispatch).toHaveBeenCalledWith({ type: 'oruc/guncelle', payload: { aktif: true } }));
     });
 
+    it('sabah alarmı uyarısı Android\'de kendiliğinden açıktır; iPhone\'da satır yoktur', () => {
+        const ios = render(<HatirlatmalarSayfasi />);
+        expect(ios.queryByLabelText('Sabah alarmı')).toBeNull();
+        ios.unmount();
+        const os = jest.replaceProperty(Platform, 'OS', 'android');
+        try {
+            const e = render(<HatirlatmalarSayfasi />);
+            // Android anahtarı değeri `on` adıyla taşır.
+            expect(e.getByLabelText('Sabah alarmı').props.on).toBe(true);
+            fireEvent(e.getByLabelText('Sabah alarmı'), 'valueChange', false);
+            expect(mockDispatch).toHaveBeenCalledWith({ type: 'vb/tum', payload: expect.objectContaining({ imsak: true, sabahAlarmi: false }) });
+        } finally {
+            os.restore();
+        }
+    });
+
     it('bayram/teşrik anahtarı kendiliğinden açıktır; kapatınca vakit seçimi korunur, "Vakit girince" onu ezmez', async () => {
         const e = render(<HatirlatmalarSayfasi />);
         const ad = 'Bayram namazı, Teşrik tekbiri';

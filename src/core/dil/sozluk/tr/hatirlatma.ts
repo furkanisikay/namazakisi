@@ -47,6 +47,12 @@ export const hatirlatma = {
     dk: '{dk} dk',
   },
   /** Hatırlatmalar sayfası ve Ayarlar kökü satır özetleri (≤ 6 kelime). */
+  sabahAlarmi: {
+    baslik: 'Sabah alarmı',
+    ozet: 'Alarmınız güneşten sonraysa akşamdan söyler',
+    uyari: 'Alarmın güneşten sonra çalıyor',
+    kur: 'Alarm kur',
+  },
   ozet: {
     kapali: 'Kapalı',
     acik: 'Açık',

@@ -53,6 +53,9 @@ export const saat: Sozluk['saat'] = {
     namazModuAyarlari: 'د لمانځه حالت ترتیبات پرانیزئ',
   },
   sayfa: {
+    ekranKoruyucu: 'سکرین سیور',
+    ekranKoruyucuOzet: 'د چارج پر مهال د لمانځه وختونه ښیي',
+    hizliAyarlar: 'چټکو ترتیباتو ته یې اضافه کړئ',
     akilliSaat: 'هوښیار ساعت',
     appleWatchOzet: 'راویښول چېرته زنګ ووهي',
     saatOzet: 'راویښول او غږیز لوستل چېرته',
