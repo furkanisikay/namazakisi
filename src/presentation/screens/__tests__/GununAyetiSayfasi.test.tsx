@@ -10,6 +10,7 @@ import { GununAyetiSayfasi } from '../GununAyetiSayfasi';
 import { ayetPaylasimMetni } from '../../components/gununAyeti/ekran/PaylasPaneli';
 import * as gununAyeti from '../../../core/icerik/gununAyeti';
 import { VARSAYILAN_DUVAR_AYARI } from '../../../core/icerik/gununAyetiYuku';
+import { kisaBildirimGoster } from '../../components/common/KisaBildirim';
 import { kestirmeAdlari } from '../../../core/siri/kestirmeAdlari';
 import { cihazYerelAyari } from '../../../domain/services/DilServisi';
 import { ingilizceyeGec, turkceKalanlar } from '../../../__tests__/yardimci/ingilizceDenetimi';
@@ -449,12 +450,28 @@ describe('GununAyetiSayfasi', () => {
             fireEvent.press(e.getByTestId('gunun-ayeti-kisayollar'));
             expect(baglanti).toHaveBeenCalledWith('shortcuts://create-automation');
             // Önizleme açık kalırsa otomasyon onay bekler; rehber kapatmayı söylemek zorundadır.
-            expect(e.getByTestId('gunun-ayeti-yol-toggle-off').props.accessibilityLabel).toBe(kestirmeAdlari(cihazYerelAyari()).onizleme);
+            const kapali = e.getByTestId('gunun-ayeti-onizleme-kapali').props;
+            expect([kapali.accessibilityLabel, kapali.accessibilityState.checked]).toEqual([kestirmeAdlari(cihazYerelAyari()).onizleme, false]);
             fireEvent.press(e.getByTestId('gunun-ayeti-nasil-duracak'));
             expect(e.getByTestId('gunun-ayeti-onizleme')).toBeTruthy();
             // Kişi istediği için açıldı: kendiliğinden kapanmaz, kapatma düğmesi görünür.
             expect(e.getByTestId('gunun-ayeti-onizleme-kapat')).toBeTruthy();
             expect(mockServis.duvarKagidiDurumu).not.toHaveBeenCalled();
+        });
+
+        it('yalnız kilit ekranını seçene Ana Ekran işaretini kaldırtır; Kestirmeler açılmazsa söyler', async () => {
+            jest.spyOn(Linking, 'openURL').mockRejectedValue(new Error('yok'));
+            ayarla({ yer: 'kilit' });
+            const e = await ac();
+            fireEvent.press(e.getByTestId('gunun-ayeti-kur'));
+            expect(e.getByTestId('gunun-ayeti-ekran-secimi')).toBeTruthy();
+            fireEvent.press(e.getByTestId('gunun-ayeti-kisayollar'));
+            await waitFor(() => expect(kisaBildirimGoster).toHaveBeenCalledWith(expect.stringContaining('Kestirmeler açılamadı'), true));
+            e.unmount();
+            ayarla({ yer: 'ikisi' });
+            const d = await ac();
+            fireEvent.press(d.getByTestId('gunun-ayeti-kur'));
+            expect(d.queryByTestId('gunun-ayeti-ekran-secimi')).toBeNull();
         });
 
         it('vakte uyan gökte ek otomasyon satırı görünür, düz zeminde görünmez', async () => {

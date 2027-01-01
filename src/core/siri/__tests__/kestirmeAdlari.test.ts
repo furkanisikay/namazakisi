@@ -8,6 +8,7 @@ describe('kestirmeAdlari', () => {
   it('telefonun dilindeki Apple adını verir', () => {
     expect(kestirmeAdlari('tr-TR').hemen).toBe('Hemen Çalıştır');
     expect(kestirmeAdlari('en_US').hemen).toBe('Run Immediately');
+    expect(kestirmeAdlari('tr-TR').ana).toBe('Ana Ekran');
   });
 
   it('bölge ve yazı ayrımını gözetir', () => {
