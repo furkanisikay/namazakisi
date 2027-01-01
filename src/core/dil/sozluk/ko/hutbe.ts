@@ -28,6 +28,7 @@ export const hutbe: Sozluk['hutbe'] = {
     dil: '설교 언어',
     telefon: '설교 중 휴대폰 내려놓기',
     telefonOzeti: '모스크에서 휴대폰을 계속 들고 있을 때만',
+    soruOzeti: '질문이 있는 주에만',
   },
   bildirim: {
     konu: '오늘의 설교: {konu}',

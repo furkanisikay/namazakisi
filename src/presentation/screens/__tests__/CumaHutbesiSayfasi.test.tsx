@@ -77,7 +77,7 @@ describe('CumaHutbesiSayfasi', () => {
     expect(mockAyarla).toHaveBeenCalledWith({ soru: true });
   });
 
-  it('özü onaylanmamış hutbede metnin yalnız başı görünür', async () => {
+  it('özü olmayan hutbede metnin yalnız başı görünür', async () => {
     const uzun = 'Zaman bir su misali akıp gidiyor. '.repeat(12);
     mockHutbeler = [hutbe(sonCuma(new Date()), { metin: ['Muhterem Müslümanlar!', uzun] })];
     const e = await ac();

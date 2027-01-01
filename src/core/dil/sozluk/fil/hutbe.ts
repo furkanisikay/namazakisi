@@ -28,6 +28,7 @@ export const hutbe: Sozluk['hutbe'] = {
     dil: 'Wika ng sermon',
     telefon: 'Pagbaba ng telepono habang may sermon',
     telefonOzeti: 'Sa mosque lang, kung hawak mo pa rin ang telepono',
+    soruOzeti: 'Sa mga linggong may tanong lang',
   },
   bildirim: {
     konu: 'Sa sermon ngayon: {konu}',

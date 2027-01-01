@@ -28,6 +28,7 @@ export const hutbe: Sozluk['hutbe'] = {
     dil: 'खुत्बाको भाषा',
     telefon: 'खुत्बामा फोन राख्ने',
     telefonOzeti: 'मस्जिदमा मात्र, फोन हातमै रहे',
+    soruOzeti: 'प्रश्न भएका हप्तामा मात्र',
   },
   bildirim: {
     konu: 'आजको खुत्बामा: {konu}',
