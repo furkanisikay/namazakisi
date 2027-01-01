@@ -13,6 +13,7 @@ config.resolver.assetExts = [...config.resolver.assetExts, "bin"];
 const WEB_DIZINI = path.join(__dirname, "src", "web");
 const WEB_KARSILIKLARI = {
   "expo-notifications": "bildirimler.ts",
+  "expo-secure-store": "guvenliDepo.ts",
   "@expo/dom-webview": "gomuluSayfa.tsx",
   "react-native-pager-view": "gunSayfalari.tsx",
   "@react-native-community/datetimepicker": "tarihSecici.tsx",

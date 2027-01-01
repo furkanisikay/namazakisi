@@ -86,3 +86,20 @@ it('gün sayfaları: setPage seçili sayfayı değiştirir ve bildirir, sınır�
   act(() => ref.current?.setPage(0));
   expect(secildi).toHaveBeenCalledWith({ nativeEvent: { position: 0 } });
 });
+
+it('Drive belirteci: dokunuşla alınır, süresi dolunca sessizce verilmez', async () => {
+  let yanit: object = { access_token: 'T', expires_in: 3600, scope: 'drive' };
+  Object.assign(globalThis, {
+    google: { accounts: { oauth2: { initTokenClient: (a: { callback: (y: object) => void }) => ({ requestAccessToken: () => a.callback(yanit) }) } } },
+  });
+  const yetki = jest.requireActual<typeof import('../../../modules/expo-google-yetki/src')>('../../../modules/expo-google-yetki/src/index.web');
+  expect(yetki.googleYetkisiKullanilabilirMi()).toBe(false); // derlemede istemci kimliği yok → eşitleme sunulmaz
+  expect(await yetki.googleYetkiAl(['drive'], false)).toEqual({ durum: 'cozumGerekli' });
+  expect(await yetki.googleYetkiAl(['drive'], true)).toEqual({ durum: 'izin', belirtec: 'T', kapsamlar: ['drive'] });
+  expect(await yetki.googleYetkiAl(['drive'], false)).toMatchObject({ durum: 'izin', belirtec: 'T' });
+  const saat = jest.spyOn(Date, 'now').mockReturnValue(Date.now() + 3_600_000);
+  expect(await yetki.googleYetkiAl(['drive'], false)).toEqual({ durum: 'cozumGerekli' });
+  saat.mockRestore();
+  yanit = { error: 'access_denied' };
+  expect(await yetki.googleYetkiAl(['drive'], true)).toEqual({ durum: 'iptal' });
+});

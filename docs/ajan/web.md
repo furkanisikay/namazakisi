@@ -8,6 +8,8 @@ Telefonun kodu react-native-web ile tarayıcıda açılır. Yayında değil; `np
 - Gün sayfaları (`gunSayfalari.tsx`) yalnız seçili günü gösterir, sol/sağ ok tuşuyla gezilir. Kıble pusulasız bilgisayarda kendiliğinden kuzeye göre yön gösterir.
 - Uygulama adresi ekrana göre değiştirir (`/ana` gibi): sunucu bilinmeyen her yola `index.html` döndürmeli, yoksa sayfayı yenileyen 404 görür.
 - `tailwind.config.js > darkMode: "class"` şart: `media` iken tema seçimi tarayıcıda hata atar.
-- Tarayıcıda henüz çalışmayanlar: güvenli depo (`expo-secure-store`; cihazlar arası eşitleme parolası ve Cihazlarım buna bağlı), arka plan görevi, dosya sistemi, yerel harita, Lottie kutlaması.
+- **Eşitleme telefonunkiyle aynı koddur** (Android zarfı, aynı Drive dosyası); tarayıcıya özgü yalnız iki parça var: güvenli depo (`guvenliDepo.ts`, IndexedDB + dışarı çıkmayan anahtar) ve yetki (`modules/expo-google-yetki/src/index.web.ts`, Google Identity Services). Telefonla AYNI Cloud projesindeki (`namazak`) "Web application" istemcisinin kimliği derlemede `EXPO_PUBLIC_GOOGLE_WEB_ISTEMCI` ile verilir, yoksa eşitleme sunulmaz; sitenin adresi o istemcinin "Authorized JavaScript origins" listesinde olmalı. Uygulama klasörünün iki istemci arasında ortak olduğu gerçek hesapla DOĞRULANMADI, akış taklit Google ve Drive ile iki tarayıcı arasında denendi. iPhone kaydı iCloud'da olduğu için tarayıcıya gelmez.
+- **Drive izni tarayıcıda yaklaşık bir saat yaşar** ve yalnız dokunuşla yenilenir (Google açılır penceresi kullanıcı hareketi ister): süre dolunca eşitleme sayfası "Yeniden bağlanın" der.
+- Tarayıcıda henüz çalışmayanlar: arka plan görevi, dosya sistemi, yerel harita, Lottie kutlaması.
 
 Nöbetçi: `src/web/__tests__/web.test.tsx`.
