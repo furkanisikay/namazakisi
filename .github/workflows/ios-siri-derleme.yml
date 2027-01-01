@@ -9,7 +9,7 @@ jobs:
     timeout-minutes: 70
     steps:
       - uses: actions/checkout@v7
-      - run: gh run download 52839420039 -n ios-simulator-uygulamasi
+      - run: gh run download 53180345431 -n ios-simulator-uygulamasi
         env: { GH_TOKEN: '${{ github.token }}' }
       - run: |
           brew tap facebook/fb; brew trust facebook/fb || true
