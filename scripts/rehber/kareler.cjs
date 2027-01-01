@@ -23,7 +23,7 @@ const ayar = (() => { // sayfanın açılması için en az girdi
   const sozluk = require('esbuild').buildSync({ entryPoints: [path.join(KOK, 'src/core/dil/sozluk/tr/index.ts')], bundle: true, write: false, format: 'cjs', loader: { '.ts': 'ts' } });
   const m = { exports: {} }; new Function('module', 'exports', 'require', sozluk.outputFiles[0].text)(m, m.exports, require);
   const s = m.exports.tr;
-  return { dil: 'tr', rtl: false, metin: s.rehber.sayfa, baslik: '', rakamlar: '0123456789', adlar: { ...s.kaza.adlar, ...s.nafile.adlar }, kucuk: s.kaza.kucuk, aciklama: {}, sesler: [], yazi: [], tv: {}, simdi: { id: 'ogle', saat: '', saatler: {} },
+  return { dil: 'tr', rtl: false, metin: s.rehber.sayfa, baslik: '', rakamlar: '0123456789', adlar: { ...s.kaza.adlar, ...s.nafile.adlar }, kucuk: s.kaza.kucuk, aciklama: {}, sesler: [], yazi: [], tv: { canli: true }, simdi: { id: 'ogle', saat: '', saatler: {} },
     veri: Object.fromEntries(['oda', 'erkek', 'kadin', 'ayetler'].map(k => [k, k + '.bin'])), tema: { koyu: false, zemin: '#fff', yazi: '#000', soluk: '#777', cizgi: '#ddd' } };
 })();
 

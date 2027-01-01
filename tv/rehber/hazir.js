@@ -1,5 +1,5 @@
 /**
- * Yavaş televizyon yolu: canlı 3B yetişemezse (`yavas` olayı) figür hazır çekilmiş karelerden oynar.
+ * Yavaş televizyon yolu: canlı 3B yetişemezse (`hazirAc`) figür hazır çekilmiş karelerden oynar.
  * Kareler `scripts/rehber/kareler.cjs` çıktısıdır; hangi karenin gösterileceğini sayfanın kendi hareket planı söyler,
  * bu yüzden ses, sıra, geri sarma ve yavaş izleme aynı kalır. Yakın bakış canlı çizilir, cemaat çizilmez.
  */
@@ -43,6 +43,5 @@
     kamera(k) { const [[yon, yuk, u], m] = veri.kamera[veri.kare[son.at(-1)[0]][1]], a = yon * Math.PI / 180, e = yuk * Math.PI / 180; k.position.set(m[0] + Math.sin(a) * Math.cos(e) * u, m[1] - Math.cos(a) * Math.cos(e) * u, m[2] + Math.sin(e) * u); k.lookAt(...m); k.updateProjectionMatrix(); k.updateMatrixWorld(); },
   };
   const ac = async () => { if (R().H.cizer) return; document.getElementById('tuval').after(t); await yukle(R().H.cins); R().H.cizer = cizer; R().planla(); ReactNativeWebView.postMessage(JSON.stringify({ tur: 'sakla', anahtar: 'hafif', deger: true })); };
-  addEventListener('yavas', ac);
-  if (AYAR.saklanan?.hafif) { const b = setInterval(() => { if (R()?.H.hazir) { clearInterval(b); ac(); } }, 60); }
+  window.hazirAc = ac;
 })();

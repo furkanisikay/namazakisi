@@ -28,6 +28,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -65,8 +67,8 @@ import org.json.JSONArray
 import org.json.JSONObject
 import java.io.ByteArrayInputStream
 
-/** Sayfa bu sürede açılmazsa resimli rehbere geçilir. */
-private const val ACILIS_SINIRI_MS = 25_000L
+/** Sayfa bu sürede açılmazsa önce hazır karelerle yeniden denenir, o da açılmazsa resimli rehbere geçilir. */
+private const val ACILIS_SINIRI_MS = 20_000L
 private const val SAYFA = "file:///android_asset/rehber/sayfa.html"
 private val ZEMIN = Color(0xFF0B1B20)
 
@@ -84,7 +86,17 @@ private val TUSLAR = mapOf(
 fun RehberEkrani(g: PanoGirdisi, hedef: RehberHedefi?, uzaktan: Int?, onGeri: () -> Unit) {
     var bozuk by remember { mutableStateOf(false) }
     if (bozuk) return if (hedef?.id == "tesbihat") TesbihatEkrani(onGeri) else RehberResimleri(g.ayar, uzaktan, onGeri)
+    var deneme by remember { mutableIntStateOf(0) }
+    key(deneme) {
+        RehberSahnesi(g, hedef, uzaktan, onGeri) {
+            if (g.ayar.rehberTercihi.optBoolean("hafif")) bozuk = true
+            else { g.ayar.rehberTercihi = g.ayar.rehberTercihi.put("hafif", true); deneme++ }
+        }
+    }
+}
 
+@Composable
+private fun RehberSahnesi(g: PanoGirdisi, hedef: RehberHedefi?, uzaktan: Int?, onGeri: () -> Unit, onBozuk: () -> Unit) {
     val baglam = LocalContext.current
     val dil = stringResource(R.string.dil_kodu)
     val sifir = LocalRakamSifiri.current
@@ -102,12 +114,12 @@ fun RehberEkrani(g: PanoGirdisi, hedef: RehberHedefi?, uzaktan: Int?, onGeri: ()
     var acik by remember { mutableStateOf(false) }
     val ses = remember { RehberSesi(baglam, dil) }
     val sayfa = remember {
-        RehberSayfasi(baglam, ayarMetni, g.ayar, ses, onAcildi = { acik = true }, onBozuk = { bozuk = true }, onCik = onGeri)
+        RehberSayfasi(baglam, ayarMetni, g.ayar, ses, onAcildi = { acik = true }, onBozuk = onBozuk, onCik = onGeri)
     }
     DisposableEffect(Unit) { onDispose { ses.kapat(); sayfa.kapat() } }
     LaunchedEffect(Unit) {
         delay(ACILIS_SINIRI_MS)
-        if (!acik) bozuk = true
+        if (!acik) onBozuk()
     }
     LaunchedEffect(acik, hedef) { if (acik && hedef != null) sayfa.cagir("ac(${JSONObject.quote(hedef.id)},${hedef.bolum},${hedef.tur?.let(JSONObject::quote)})") }
     LaunchedEffect(acik, uzaktan) { if (acik && uzaktan != null) sayfa.cagir("durus('${Rehber.DURUSLAR[uzaktan]}')") }

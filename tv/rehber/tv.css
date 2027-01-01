@@ -54,7 +54,7 @@ body:not([data-m=kil]) :is(#panel,#rekat){opacity:0}body[data-m=yanil] #golge{ba
 #perde{z-index:10}
 @media(prefers-reduced-motion:reduce){#tvk *{transition:none!important}}
 
-body:not([data-m=kil]) #isaret{opacity:0}body[data-m=sec] #golge{background:linear-gradient(var(--yon),rgba(var(--koyu),.97) 0,rgba(var(--koyu),.9) 34%,rgba(var(--koyu),.4) 50%,rgba(var(--koyu),0) 62%),linear-gradient(0deg,rgba(var(--koyu),.98) 0,rgba(var(--koyu),.9) 34%,rgba(var(--koyu),0) 52%)}
+body:not([data-m=kil]) #isaret{opacity:0}body[data-m=sec] #golge{background:linear-gradient(var(--yon),rgba(var(--koyu),.98) 0,rgba(var(--koyu),.96) 34%,rgba(var(--koyu),.5) 52%,rgba(var(--koyu),0) 62%),linear-gradient(0deg,rgba(var(--koyu),.98) 0,rgba(var(--koyu),.9) 34%,rgba(var(--koyu),0) 52%)}
 #oku .ar{width:fit-content;max-width:100%}#oku.iri .ar{font-size:50px!important}#oku.iri .ok{font-size:30px!important}#oku.iri .an{font-size:24px!important}#oku.iri .yap{font-size:24px!important}
 .oynuyor #oku section.aktif .okuma:has(.okunan)>.an{opacity:1!important}
 .serit #golge,.dugme #golge{background:linear-gradient(var(--yon),rgba(var(--koyu),.97) 0,rgba(var(--koyu),.93) 36%,rgba(var(--koyu),.5) 50%,rgba(var(--koyu),0) 62%),linear-gradient(0deg,rgba(var(--koyu),.97) 0,rgba(var(--koyu),.9) 20%,rgba(var(--koyu),0) 42%)}

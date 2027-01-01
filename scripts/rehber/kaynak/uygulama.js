@@ -72,7 +72,7 @@ async function baslat() {
     isler ||= new Isaretler($('isaret')); sahne ||= new Sahne($('tuval'), { tv: ayar.tv });
     const ayetler = ayetleriAc(ayar.veri.ayetler); if (!sahne.odaM) await sahne.oda(await oku('oda', ayar.veri.oda));
     olc(); ilerle(.35); const i = await getir(H.cins); await ayetler; $('meal').textContent = mealKunye() || ''; olc(); ilerle(.75);
-    await yaziHazir; await figur(H.cins, i); const y = ayar.yer; if (y) { H.namaz = y.namaz; S.imam = y.imam; S.yetisme = y.yetisme; } kur(H.namaz, y?.sira || 0, y?.no, y?.tur); if (ayar.tv) H.oran = EN_AZ; boyut(); await sahne.derle(); const agir = ayar.tv && hizOlc(); olc(); ilerle(1); H.hazir = true; sahne.s.background?.set?.('#a98a6e'); $('perde').className = 'kalk'; setTimeout(() => $('perde').hidden = true, 500); kamera(true); devam(); if (agir) yavasBildir(agir); konu(ayar.konu); ayar.konu = null;
+    await yaziHazir; await figur(H.cins, i); const y = ayar.yer; if (y) { H.namaz = y.namaz; S.imam = y.imam; S.yetisme = y.yetisme; } kur(H.namaz, y?.sira || 0, y?.no, y?.tur); if (ayar.tv) H.oran = EN_AZ; boyut(); const olcme = ayar.tv && !ayar.tv.canli; let agir = olcme && (saklanan.hafif || YAZILIMLA.test(kart())); if (!agir) { await sahne.derle(); agir = olcme && hizOlc(); } if (agir) await hazirAc(); olc(); ilerle(1); H.hazir = true; sahne.s.background?.set?.('#a98a6e'); $('perde').className = 'kalk'; setTimeout(() => $('perde').hidden = true, 500); kamera(true); devam(); konu(ayar.konu); ayar.konu = null;
     requestAnimationFrame(() => setTimeout(() => { olc(); gonder({ tur: 'hazir', sureler }); }));
   } catch (e) { console.error(e); $('perde').className = 'hata'; $('perdeyazi').textContent = e.message === 'eski' ? M.guncelle : ayar.hata; }
 }
@@ -430,8 +430,11 @@ function dongu(z) {
 }
 /** Kumaşı işlemci hesaplar: çözünürlük düşürmek yetişmezse televizyon hazır karelere geçer (`tv/rehber/hazir.js`). Tek takılma sayılmaz, iki ölçüm üst üste gecikmeli. */
 let gec = 0;
-function yavasla(ort) { gec = ort > .09 ? gec + 1 : 0; if (ayar.tv && !H.cizer && gec > 1) { gec = 0; yavasBildir(ort * 1000); } }
-function yavasBildir(ms) { gonder({ tur: 'yavas', ms: Math.round(ms) }); dispatchEvent(new Event('yavas')); }
+function yavasla(ort) { gec = ort > .09 ? gec + 1 : 0; if (ayar.tv && !H.cizer && gec > 1) { gec = 0; gonder({ tur: 'yavas', ms: Math.round(ort * 1000) }); hazirAc(); } }
+/** Hazır karelerin katmanı sayfa yüklendikten sonra eklenir; gelmesi beklenir. */
+const hazirAc = () => new Promise(tamam => { const b = setInterval(() => { if (window.hazirAc) { clearInterval(b); tamam(window.hazirAc()); } }, 30); });
+// canli: kare çekimi (kareler.cjs) yazılımla da 3B çizer. Ekran kartı yazılımla taklit ediliyorsa 3B hiç denenmez: tek kare bile açılış süresini doldurur
+const YAZILIMLA = /swiftshader|software|llvmpipe/i, kart = () => { const g = sahne.c.getContext(), e = g.getExtension('WEBGL_debug_renderer_info'); return String(e && g.getParameter(e.UNMASKED_RENDERER_WEBGL)); };
 /** Televizyon açılırken: küçük bir kare ölçülür, çözünürlük ona göre başlar. Küçük kare bile yetişmiyorsa süresi döner (açılış tam boy kareyi beklemesin). */
 function hizOlc() {
   const g = sahne.c.getContext(), ciz = () => { const t = performance.now(); sahne.c.render(sahne.s, sahne.kam); g.readPixels(0, 0, 1, 1, g.RGBA, g.UNSIGNED_BYTE, new Uint8Array(4)); return performance.now() - t; };

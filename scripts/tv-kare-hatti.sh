@@ -94,6 +94,8 @@ ekran() { # ekran <AD> [an] [bekleme]
   sleep "$((${3:-4} > 2 ? ${3:-4} - 2 : 0))"
 }
 IKINDI=2026-12-29T16:12:00
+# Baslaticinin tanitim penceresi uygulamanin onune geciyordu.
+adb shell pm disable-user --user 0 com.google.android.tvlauncher || true
 
 # --- Ilk acilis: sehir onerisi (saat diliminden) -> baska sehir -> arama -> onay -> izin sorusu ---
 adb shell am start -W -n "$PAKET/$SINIF.ui.PanoActivity" --es an "$IKINDI"
@@ -378,6 +380,8 @@ sleep 1.5
 tus KEYCODE_DPAD_CENTER 2
 wait "$KAYIT" || true
 adb pull /sdcard/rehber.mp4 "$VIDEO/tv-rehber.mp4" >/dev/null 2>&1 || echo "UYARI: rehber videosu alinamadi"
+adb logcat -b crash -d | tail -40 || true
+adb logcat -d | grep -E "ActivityManager|ActivityTaskManager|ANR|chromium" | tail -30 || true
 adb logcat -c || true
 EK_AYAR='<string name="ezan">YAKIN</string>'
 ac 2026-12-29T17:50:50
