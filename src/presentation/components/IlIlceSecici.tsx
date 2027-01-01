@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { useState, useEffect, useMemo, useCallback, useRef } from 'react';
+import { useState, useMemo, useCallback, useRef } from 'react';
 import {
     View,
     Text,
@@ -7,7 +7,6 @@ import {
     Modal,
     TextInput,
     FlatList,
-    ActivityIndicator,
     Animated,
     Pressable,
     Dimensions,
@@ -16,12 +15,17 @@ import FontAwesome5 from '@expo/vector-icons/FontAwesome5';
 import { YonluIkon } from './common/YonluIkon';
 import { useRenkler } from '../../core/theme';
 import { useDonanimGeriTusu } from '../hooks/useDonanimGeriTusu';
-import { TurkiyeKonumServisi, Il, Ilce, TURKIYE_ILLERI_OFFLINE } from '../../domain/services/TurkiyeKonumServisi';
-import { adAnahtari } from '../../core/konum/ilceKoordinati';
+import { Il, Ilce, TURKIYE_ILLERI_OFFLINE } from '../../domain/services/TurkiyeKonumServisi';
+import { adAnahtari, cevrimdisiIlceler } from '../../core/konum/ilceKoordinati';
 import { useMetin } from '../hooks/useMetin';
 import { bicim, sayili } from '../../core/dil/aktifDil';
 
 const { height: EKRAN_YUKSEKLIGI } = Dimensions.get('window');
+
+const adaGore = (a: { ad: string }, b: { ad: string }) => a.ad.localeCompare(b.ad, 'tr');
+/** Adı aramaya uyanlar, ada göre sıralı (harf ve aksan duyarsız). */
+const suz = <T extends { ad: string }>(liste: readonly T[], arama: string): T[] =>
+    liste.filter((o) => adAnahtari(o.ad).includes(adAnahtari(arama))).sort(adaGore);
 
 export interface IlIlceSeciciProps {
     seciliIlId: number | null;
@@ -46,39 +50,14 @@ export const IlIlceSecici: React.FC<IlIlceSeciciProps> = ({
     const [modalGorunum, setModalGorunum] = useState(false);
     const [aramaMetni, setAramaMetni] = useState('');
     const [secilenIl, setSecilenIl] = useState<Il | null>(null);
-    const [ilceler, setIlceler] = useState<Ilce[]>([]);
-    const [ilcelerYukleniyor, setIlcelerYukleniyor] = useState(false);
     const [adim, setAdim] = useState<'il' | 'ilce'>('il');
     const animDeger = useRef(new Animated.Value(0)).current;
 
-    const [iller, setIller] = useState<Il[]>(TURKIYE_ILLERI_OFFLINE);
-
-    useEffect(() => {
-        const illerYukle = async () => {
-            const illerData = await TurkiyeKonumServisi.illeriGetir();
-            setIller(illerData);
-        };
-        illerYukle();
-    }, []);
-
-    const filtreliIller = useMemo(() => {
-        if (!aramaMetni) return iller.sort((a, b) => a.ad.localeCompare(b.ad, 'tr'));
-        const aramaKucuk = adAnahtari(aramaMetni);
-        return iller
-            .filter(il => adAnahtari(il.ad).includes(aramaKucuk))
-            .sort((a, b) => a.ad.localeCompare(b.ad, 'tr'));
-    }, [iller, aramaMetni]);
-
-    const filtreliIlceler = useMemo(() => {
-        if (!aramaMetni) return ilceler.sort((a, b) => a.ad.localeCompare(b.ad, 'tr'));
-        const aramaKucuk = adAnahtari(aramaMetni);
-        return ilceler
-            .filter(ilce => adAnahtari(ilce.ad).includes(aramaKucuk))
-            .sort((a, b) => a.ad.localeCompare(b.ad, 'tr'));
-    }, [ilceler, aramaMetni]);
-
-    /** İlçe isteğinin turu: pencere kapanınca ya da başka il seçilince eski yanıt yok sayılır. */
-    const ilceTuru = useRef(0);
+    const filtreliIller = useMemo(() => suz(TURKIYE_ILLERI_OFFLINE, aramaMetni), [aramaMetni]);
+    const filtreliIlceler = useMemo(
+        () => (secilenIl ? suz(cevrimdisiIlceler(secilenIl.id).map((k): Ilce => ({ ...k, ilId: secilenIl.id })), aramaMetni) : []),
+        [secilenIl, aramaMetni],
+    );
 
     const modalAc = useCallback(() => {
         setModalGorunum(true);
@@ -94,8 +73,6 @@ export const IlIlceSecici: React.FC<IlIlceSeciciProps> = ({
     }, [animDeger]);
 
     const modalKapat = useCallback(() => {
-        ilceTuru.current += 1;
-        setIlcelerYukleniyor(false);
         Animated.timing(animDeger, {
             toValue: 0,
             duration: 200,
@@ -108,22 +85,11 @@ export const IlIlceSecici: React.FC<IlIlceSeciciProps> = ({
         });
     }, [animDeger]);
 
-    const ilSecHandler = useCallback(async (il: Il) => {
-        const tur = ++ilceTuru.current;
+    const ilSecHandler = useCallback((il: Il) => {
         setSecilenIl(il);
         setAramaMetni('');
-        setIlcelerYukleniyor(true);
-        const ilceData = await TurkiyeKonumServisi.ilceleriGetir(il.id);
-        if (tur !== ilceTuru.current) return;
-        setIlceler(ilceData);
-        setIlcelerYukleniyor(false);
-        if (ilceData.length > 0) {
-            setAdim('ilce');
-        } else {
-            onKonumSec(il);
-            modalKapat();
-        }
-    }, [onKonumSec, modalKapat]);
+        setAdim('ilce');
+    }, []);
 
     const ilceSecHandler = useCallback((ilce: Ilce) => {
         if (secilenIl) {
@@ -371,14 +337,7 @@ export const IlIlceSecici: React.FC<IlIlceSeciciProps> = ({
                             </View>
 
                             {/* Liste */}
-                            {ilcelerYukleniyor ? (
-                                <View className="flex-1 items-center justify-center py-12">
-                                    <ActivityIndicator size="large" color={renkler.birincil} />
-                                    <Text className="text-sm mt-3" style={{ color: renkler.metinIkincil }}>
-                                        {m.ilcelerYukleniyor}
-                                    </Text>
-                                </View>
-                            ) : adim === 'il' ? (
+                            {adim === 'il' ? (
                                 <FlatList
                                     data={filtreliIller}
                                     keyExtractor={(item) => String(item.id)}

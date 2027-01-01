@@ -104,7 +104,6 @@ export const konum: Sozluk['konum'] = {
     ilceAra: 'Raadi degmooyinka...',
     ilSayisi: cogul({ one: '{n} gobol ayaa liiska ku jira', other: '{n} gobol ayaa liiska ku jira' }),
     ilceSayisi: cogul({ one: '{n} degmo ayaa liiska ku jirta', other: '{n} degmo ayaa liiska ku jira' }),
-    ilcelerYukleniyor: 'Degmooyinka waa la soo rarayaa...',
     sonucYok: 'Natiijo looma helin "{arama}"',
     ilceVerisiYok: 'Xog degmo looma hayo gobolkan',
   },
@@ -122,6 +121,7 @@ export const konum: Sozluk['konum'] = {
       reddetButonMetni: 'Hadda maya',
     },
     kapatIos: "Astaantan waxaad ka damin kartaa barnaamijka ama waxaad beddeli kartaa oggolaanshaha goobta Dejinta iPhone → Namaz Akışı → Location.",
+    yedekIos: "Haddii aad taleefankaaga kayd u samayso, waxay sidoo kale ku jirtaa kaydkaaga gaarka ah.",
     arkaPlan: {
       baslik: 'Isticmaalka goobta xilliga gadaasha',
       altBaslik: 'Ka hor inta aan la shidin cusboonaysiinta tooska ah inta la safrayo, eeg sida xogta goobta gadaasha loo isticmaali doono.',

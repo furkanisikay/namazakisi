@@ -104,7 +104,6 @@ export const konum: Sozluk['konum'] = {
     ilceAra: 'Boluka commune...',
     ilSayisi: cogul({ one: 'Etuka {n} na liste', other: 'Bituka {n} na liste' }),
     ilceSayisi: cogul({ one: 'Commune {n} na liste', other: 'Bacommune {n} na liste' }),
-    ilcelerYukleniyor: 'Ezali kozwa bacommune...',
     sonucYok: 'Elɔkɔ mɔkɔ te emonani mpɔ na "{arama}"',
     ilceVerisiYok: 'Sango ya bacommune ezali te mpɔ na etuka oyo',
   },
@@ -122,6 +121,7 @@ export const konum: Sozluk['konum'] = {
       reddetButonMetni: 'Sikoyo te',
     },
     kapatIos: "Bokoki kokanga mosala oyo na aplikasiɔ to kobongola ndingisa ya esika na iPhone Settings → Namaz Akışı → Location.",
+    yedekIos: "Soki bosali sauvegarde ya telefone na bino, ezali mpe na sauvegarde na bino moko.",
     arkaPlan: {
       baslik: 'Kosalela esika na nsima',
       altBaslik: 'Liboso kobongola yango mɔkɔ na mobembo efungwama, botala ndɛngɛ sango ya esika na nsima ekosalelama.',

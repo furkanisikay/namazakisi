@@ -104,7 +104,6 @@ export const konum: Sozluk['konum'] = {
     ilceAra: 'ضلع لبھو...',
     ilSayisi: cogul({ one: '{n} صوبہ درج اے', other: '{n} صوبے درج نیں' }),
     ilceSayisi: cogul({ one: '{n} ضلع درج اے', other: '{n} ضلعے درج نیں' }),
-    ilcelerYukleniyor: 'ضلعے لوڈ ہو رہے نیں...',
     sonucYok: '“{arama}” لئی کوئی نتیجہ نہیں لبھیا',
     ilceVerisiYok: 'ایس صوبے دے ضلعیاں دا ڈیٹا نہیں لبھیا',
   },
@@ -122,6 +121,7 @@ export const konum: Sozluk['konum'] = {
       reddetButonMetni: 'ہن نہیں',
     },
     kapatIos: "ایہہ خوبی ایپ دے اندروں بند کیتی جا سکدی اے، یا iPhone ترتیباں → Namaz Akışı → ٹکانا وچ ٹکانے دی اجازت بدلی جا سکدی اے۔",
+    yedekIos: "جے تسیں فون دا بیک اپ لوو تاں ایہہ تہاڈے اپنے بیک اپ وچ وی ہوندا اے۔",
     arkaPlan: {
       baslik: 'پچھوکڑ وچ مقام دی ورتوں',
       altBaslik: 'سفر وچ آپ اپ ڈیٹ چالو ہون توں پہلاں ویکھ لوو کہ پچھوکڑ وچ مقام دا ڈیٹا کیویں ورتیا جاوے گا۔',

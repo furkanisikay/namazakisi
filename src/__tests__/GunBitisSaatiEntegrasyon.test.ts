@@ -19,7 +19,6 @@ jest.mock('expo-location', () => ({
     getForegroundPermissionsAsync: jest.fn(),
     requestForegroundPermissionsAsync: jest.fn(),
     getCurrentPositionAsync: jest.fn(),
-    reverseGeocodeAsync: jest.fn(),
 }));
 
 // Mock expo-notifications - CI ortaminda gerekli

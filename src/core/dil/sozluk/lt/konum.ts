@@ -105,7 +105,6 @@ export const konum: Sozluk['konum'] = {
     ilceAra: 'Ieškoti rajono...',
     ilSayisi: cogul({ one: 'Rodoma {n} provincija', few: 'Rodomos {n} provincijos', many: 'Rodoma {n} provincijos', other: 'Rodoma {n} provincijų' }),
     ilceSayisi: cogul({ one: 'Rodomas {n} rajonas', few: 'Rodomi {n} rajonai', many: 'Rodoma {n} rajono', other: 'Rodoma {n} rajonų' }),
-    ilcelerYukleniyor: 'Įkeliami rajonai...',
     sonucYok: 'Pagal „{arama}“ rezultatų nerasta',
     ilceVerisiYok: 'Šios provincijos rajonų duomenų nerasta',
   },
@@ -123,6 +122,7 @@ export const konum: Sozluk['konum'] = {
       reddetButonMetni: 'Ne dabar',
     },
     kapatIos: "Šią funkciją galite išjungti programoje arba pakeisti vietovės leidimą iPhone Nustatymai → Namaz Akışı → Vieta.",
+    yedekIos: "Jei kuriate telefono atsarginę kopiją, jie yra ir jūsų pačių kopijoje.",
     arkaPlan: {
       baslik: 'Vietovės naudojimas fone',
       altBaslik: 'Prieš įjungdami automatinį atnaujinimą keliaujant, peržiūrėkite, kaip bus naudojami fono vietovės duomenys.',

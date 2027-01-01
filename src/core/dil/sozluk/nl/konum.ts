@@ -104,7 +104,6 @@ export const konum: Sozluk['konum'] = {
     ilceAra: 'District zoeken...',
     ilSayisi: cogul({ one: '{n} provincie in de lijst', other: '{n} provincies in de lijst' }),
     ilceSayisi: cogul({ one: '{n} district in de lijst', other: '{n} districten in de lijst' }),
-    ilcelerYukleniyor: 'Districten laden...',
     sonucYok: 'Geen resultaten voor "{arama}"',
     ilceVerisiYok: 'Geen districtgegevens voor deze provincie',
   },
@@ -122,6 +121,7 @@ export const konum: Sozluk['konum'] = {
       reddetButonMetni: 'Niet nu',
     },
     kapatIos: "U kunt deze functie in de app uitzetten of de locatietoestemming wijzigen via iPhone-instellingen → Namaz Akışı → Locatie.",
+    yedekIos: "Als u een back-up van uw telefoon maakt, staan ze ook in uw eigen back-up.",
     arkaPlan: {
       baslik: 'Gebruik van locatie op de achtergrond',
       altBaslik: 'Bekijk voordat automatisch bijwerken op reis wordt aangezet, hoe locatiegegevens op de achtergrond worden gebruikt.',

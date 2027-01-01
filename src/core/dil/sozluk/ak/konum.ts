@@ -105,7 +105,6 @@ export const konum: Sozluk['konum'] = {
     ilceAra: 'Hwehwɛ ɔmantam...',
     ilSayisi: cogul({ one: 'Mantam {n} wɔ nsensanee no mu', other: 'Mantam {n} wɔ nsensanee no mu' }),
     ilceSayisi: cogul({ one: 'Ɔmantam {n} wɔ nsensanee no mu', other: 'Ɔmantam {n} wɔ nsensanee no mu' }),
-    ilcelerYukleniyor: 'Ɛreba ɔmantam ahodoɔ...',
     sonucYok: 'Biribiara amma "{arama}" ho',
     ilceVerisiYok: 'Ɔmantam ho nsɛm biara nni mantam yi ho',
   },
@@ -123,6 +122,7 @@ export const konum: Sozluk['konum'] = {
       reddetButonMetni: 'Ɛnnɛ deɛ, daabi',
     },
     kapatIos: "Wobɛtumi adum yei wɔ app no mu anaa wosesa Location kwan no wɔ iPhone Settings → Namaz Akışı → Location mu.",
+    yedekIos: "Sɛ wokora wo fon so nsɛm a, ɛbɛwɔ w’ankasa wo korabea mu nso.",
     arkaPlan: {
       baslik: 'Beaeɛ a wɔde di dwuma wɔ akyi',
       altBaslik: 'Ansa na wobɛbue nsakraeɛ ankasa wɔ akwantuo mu no, hwɛ sɛdeɛ wɔde beaeɛ nsɛm a ɛyɛ adwuma wɔ akyi bedi dwuma.',

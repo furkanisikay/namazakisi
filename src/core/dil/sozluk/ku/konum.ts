@@ -104,7 +104,6 @@ export const konum: Sozluk['konum'] = {
     ilceAra: 'Li navçeyan bigerin...',
     ilSayisi: cogul({ one: '{n} parêzgeh hate rêzkirin', other: '{n} parêzgeh hatin rêzkirin' }),
     ilceSayisi: cogul({ one: '{n} navçe hate rêzkirin', other: '{n} navçe hatin rêzkirin' }),
-    ilcelerYukleniyor: 'Navçe tên barkirin...',
     sonucYok: 'Ji bo “{arama}” encam tune',
     ilceVerisiYok: 'Ji bo vê parêzgehê daneyên navçeyan tune',
   },
@@ -122,6 +121,7 @@ export const konum: Sozluk['konum'] = {
       reddetButonMetni: 'Ne niha',
     },
     kapatIos: "Hûn dikarin vê taybetiyê di sepanê de bigirin an destûra cihê di iPhone Settings → Namaz Akışı → Location de biguherînin.",
+    yedekIos: "Heke hûn paşekefta telefona xwe çêkin, ew di paşekefta we bi xwe de jî hene.",
     arkaPlan: {
       baslik: 'Bikaranîna cih di paşxanê de',
       altBaslik: 'Berî ku nûkirinên otomatîk ên di rêwîtiyê de vebin, binêrin ka daneyên cihê paşxanê dê çawa bên bikaranîn.',

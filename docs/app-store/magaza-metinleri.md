@@ -119,10 +119,8 @@ gider (kullanıcının kendi cihazları arası, geliştiriciye ulaşmaz) → App
 geliştiriciye ulaşmadan" aktarımı "paylaşım/toplama" saymadığını sahibin Play Console
 yardım metniyle bir kez doğrulaması önerilir (risk, karar değil).
 
-**DİKKAT — tek ağ çağrısı:** manuel konum seçiminde il/ilçe listesi
-`turkiyeapi.dev` adresinden çekiliyor (`TurkiyeKonumServisi`). Bu istek kullanıcı
-verisi GÖNDERMEZ, yalnız şehir listesi indirir ve çevrimdışı yedeği vardır. Veri
-toplama beyanını etkilemez.
+**Konum seçimi ağ kullanmaz:** bulunulan yerin adı ve il/ilçe listesi uygulamanın
+içindeki veriden gelir (`yerBilgisi.ts`, `ilceKoordinati.ts`).
 
 **Cihazlar arası eşitleme (issue #288) — sağlayıcı ETKİNLEŞTİRİLDİĞİNDE yeniden
 değerlendirin.** Özellik isteğe bağlıdır ve varsayılan kapalıdır; veri kullanıcının
