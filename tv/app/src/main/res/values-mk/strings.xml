@@ -198,4 +198,16 @@
     <string name="tesbih_subhanallah">Субханаллах</string>
     <string name="tesbih_elhamdulillah">Елхамдулиллах</string>
     <string name="tesbih_allahuekber">Аллаху екбер</string>
+    <string name="rehber_not">Само за учење. Не клањајте зад имамот на екранот.</string>
+    <string name="ezan">Езан</string>
+    <string name="ezan_sorusu">Да се огласи езан кога ќе настапи времето?</string>
+    <string name="ezan_yazi">Само текст</string>
+    <string name="ezan_cami">Звук од џамијата</string>
+    <string name="ezan_yakin">Близок глас</string>
+    <string name="ezan_sabah_notu">На сабах нема звук, зборовите се испишуваат.</string>
+    <string name="oruc_soru">Дали утре ќе постите?</string>
+    <string name="oruc_niyet">Донесов нијет да постам заради Аллах</string>
+    <string name="ezber">Учење сури напамет</string>
+    <string name="ezber_hafiz">Хафизот учи</string>
+    <string name="ezber_sira">Ваш ред е</string>
 </resources>

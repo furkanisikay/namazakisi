@@ -28,6 +28,11 @@ describe('sözlük paketleri', () => {
     if (JSON.stringify(acilan) !== JSON.stringify(kaynak(kod))) throw new Error(`${kod}: ${YENILE}`);
   });
 
+  it('televizyonun okuduğu Türkçe paket kaynak sözlükle aynı', () => {
+    const acilan = ac((require('../paket/tr') as { veri: string }).veri);
+    if (JSON.stringify(acilan) !== JSON.stringify(kaynak('tr'))) throw new Error(`tr: ${YENILE}`);
+  });
+
   it('diller arası dizin kaynaktan yeniden kurulunca aynı', () => {
     const beklenen = dillerArasiDizinKur(kaynak);
     const acilan = ac(dillerArasiPaketi());

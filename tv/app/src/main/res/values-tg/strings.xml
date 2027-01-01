@@ -198,4 +198,16 @@
     <string name="tesbih_subhanallah">Субҳоналлоҳ</string>
     <string name="tesbih_elhamdulillah">Алҳамдулиллоҳ</string>
     <string name="tesbih_allahuekber">Аллоҳу акбар</string>
+    <string name="rehber_not">Танҳо барои омӯзиш. Аз паси имоми экран намоз нахонед.</string>
+    <string name="ezan">Азон</string>
+    <string name="ezan_sorusu">Ҳангоми даромадани вақт азон садо диҳад?</string>
+    <string name="ezan_yazi">Танҳо матн</string>
+    <string name="ezan_cami">Садои масҷид</string>
+    <string name="ezan_yakin">Овози наздик</string>
+    <string name="ezan_sabah_notu">Дар бомдод садо намебарояд, калимаҳо навишта мешаванд.</string>
+    <string name="oruc_soru">Фардо рӯза мегиред?</string>
+    <string name="oruc_niyet">Ният кардам, ки барои Аллоҳ рӯза бигирам</string>
+    <string name="ezber">Ҳифзи сура</string>
+    <string name="ezber_hafiz">Қорӣ мехонад</string>
+    <string name="ezber_sira">Навбати шумо</string>
 </resources>

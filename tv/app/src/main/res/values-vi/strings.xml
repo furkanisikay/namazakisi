@@ -195,4 +195,16 @@
     <string name="tesbih_subhanallah">Subhanallah</string>
     <string name="tesbih_elhamdulillah">Alhamdulillah</string>
     <string name="tesbih_allahuekber">Allahu akbar</string>
+    <string name="rehber_not">Chỉ để học. Đừng lễ nguyện theo imam trên màn hình.</string>
+    <string name="ezan">Azan</string>
+    <string name="ezan_sorusu">Phát Azan khi đến giờ lễ?</string>
+    <string name="ezan_yazi">Chỉ chữ</string>
+    <string name="ezan_cami">Âm thanh từ thánh đường</string>
+    <string name="ezan_yakin">Giọng gần</string>
+    <string name="ezan_sabah_notu">Giờ Fajr không có tiếng, lời Azan hiện bằng chữ.</string>
+    <string name="oruc_soru">Ngày mai bạn có nhịn chay không?</string>
+    <string name="oruc_niyet">Tôi định tâm nhịn chay vì Allah</string>
+    <string name="ezber">Học thuộc surah</string>
+    <string name="ezber_hafiz">Qari đang đọc</string>
+    <string name="ezber_sira">Đến lượt bạn</string>
 </resources>

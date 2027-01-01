@@ -4,10 +4,8 @@ import android.view.accessibility.AccessibilityManager
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.focusable
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -18,7 +16,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -29,17 +26,12 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.key.Key
@@ -57,6 +49,24 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.runtime.key
+import androidx.compose.ui.text.style.TextAlign
+import androidx.tv.material3.ClickableSurfaceDefaults
+import androidx.tv.material3.LocalContentColor
+import androidx.tv.material3.Surface
+import com.furkanisikay.namazakisi.tv.cekirdek.Bilgi
+import com.furkanisikay.namazakisi.tv.cekirdek.Ezan
+import com.furkanisikay.namazakisi.tv.cekirdek.EzanSecimi
+import com.furkanisikay.namazakisi.tv.cekirdek.GununBilgisi
+import com.furkanisikay.namazakisi.tv.cekirdek.RehberHedefi
+import com.furkanisikay.namazakisi.tv.veri.OkumaDeposu
+import com.furkanisikay.namazakisi.tv.veri.Sozluk
+import java.time.DayOfWeek
+import java.time.LocalDate
 import com.furkanisikay.namazakisi.tv.R
 import com.furkanisikay.namazakisi.tv.cekirdek.An
 import com.furkanisikay.namazakisi.tv.cekirdek.AnlikSahne
@@ -73,12 +83,11 @@ import java.time.Instant
 class AnaEkranYollari(
     val birlikte: (PanoDurumu) -> Unit,
     val kose: (() -> Unit)?,
-    val rehber: () -> Unit,
-    val izle: () -> Unit,
-    val kible: () -> Unit,
-    val imsakiye: () -> Unit,
-    val gorunum: () -> Unit,
-    val ayarlar: () -> Unit,
+    /** null: süren vaktin namazı. */
+    val rehber: (RehberHedefi?) -> Unit,
+    /** O gün tutulacak orucun niyeti. */
+    val niyet: (LocalDate) -> Unit,
+    val git: (Ekran) -> Unit,
 )
 
 /** Kumandanın o an nerede olduğu. */
@@ -106,16 +115,23 @@ fun AnaEkran(g: PanoGirdisi, yollar: AnaEkranYollari?) {
     val sagdanSola = LocalLayoutDirection.current == LayoutDirection.Rtl
     val okuyucu = LocalContext.current.getSystemService(AccessibilityManager::class.java)
 
-    val girdi = p.an as? An.VakitGirdi
+    // Ekran koruyucuda cevap verilemez, soru da sorulmaz.
+    val suAn = p.an.takeUnless { yollar == null && it is An.OrucSorusu }
+    val girdi = suAn as? An.VakitGirdi
+    /** Düğmeleri olan an: kumandayı düğmeler alır, geri tuşu anı kapatır. */
+    val dugmeli = suAn?.takeIf { yollar != null && it !is An.Iftar && (it is An.VakitGirdi || (kumanda == Kumanda.BOS && g.ayar.gorunum != Gorunum.SADE)) }
+    // Ayet görünümünde sırayla günün ayeti ve üç bilgi; sol ve sağ çevirir.
+    var icerik by remember { mutableIntStateOf(0) }
+    LaunchedEffect(icerik) { delay(ICERIK_MS); icerik++ }
     LaunchedEffect(kumanda, sonTus) {
         if (kumanda != Kumanda.BOS && okuyucu?.isTouchExplorationEnabled != true) {
             delay(MENU_SURESI_MS)
             kumanda = Kumanda.BOS
         }
     }
-    LaunchedEffect(kumanda, gezilen, girdi != null) {
+    LaunchedEffect(kumanda, gezilen, dugmeli != null) {
         if (kumanda != Kumanda.SERIT) gezilen = null
-        if (girdi != null || yollar == null) return@LaunchedEffect
+        if (dugmeli != null || yollar == null) return@LaunchedEffect
         when (kumanda) {
             Kumanda.BOS -> kokOdagi.dene()
             Kumanda.MENU -> menuOdagi.dene()
@@ -138,7 +154,8 @@ fun AnaEkran(g: PanoGirdisi, yollar: AnaEkranYollari?) {
         return when (kumanda) {
             Kumanda.BOS -> when {
                 k == Key.Back -> false
-                yatay != 0 && p.an == null && g.ayar.gorunum != Gorunum.SADE -> { gez(yatay); true }
+                yatay != 0 && suAn == null && g.ayar.gorunum == Gorunum.AYET -> { icerik += yatay; true }
+                yatay != 0 && suAn == null && g.ayar.gorunum != Gorunum.SADE -> { gez(yatay); true }
                 k in GEZINME -> { kumanda = Kumanda.MENU; true }
                 else -> false
             }
@@ -159,24 +176,30 @@ fun AnaEkran(g: PanoGirdisi, yollar: AnaEkranYollari?) {
     val menuOrani by animateFloatAsState(
         if (kumanda == Kumanda.BOS || girdi != null) 0f else 1f, tween(if (hareketAzaltilmis()) 0 else 450), label = "menu",
     )
-    val an = if (kumanda == Kumanda.BOS || girdi != null) p.an else null
+    val an = if (kumanda == Kumanda.BOS || girdi != null) suAn else null
+    if (dugmeli != null) BackHandler { g.ayar.kapat(dugmeli) }
     val sade = g.ayar.gorunum == Gorunum.SADE && girdi == null
     Box(
         Modifier
             .fillMaxSize()
             .onPreviewKeyEvent { e ->
-                if (yollar == null || girdi != null) return@onPreviewKeyEvent false
+                if (yollar == null) return@onPreviewKeyEvent false
                 if (e.type == KeyEventType.KeyUp) return@onPreviewKeyEvent (yutulan == e.key).also { yutulan = null }
+                // Düğmeler en alttadır; aşağı basan menüyü getirir.
+                if (dugmeli != null && (girdi != null || (e.key != Key.DirectionDown && e.key != Key.Menu))) return@onPreviewKeyEvent false
                 sonTus++
                 tus(e.key).also { yutulan = if (it) e.key else null }
             }
             .focusRequester(kokOdagi)
-            .focusProperties { canFocus = kumanda == Kumanda.BOS && girdi == null && yollar != null }
+            .focusProperties { canFocus = kumanda == Kumanda.BOS && dugmeli == null && yollar != null }
             .focusable(),
     ) {
         when {
             sade -> PanoEkrani(g)
-            an != null -> Sahne(anSahnesi(an), p.simdi / SAAT_MS * SAAT_MS)
+            an != null -> {
+                Sahne(anSahnesi(an), p.simdi / SAAT_MS * SAAT_MS)
+                if (an is An.Teravih) Mahya(g.ayar.teravih(an.gun))
+            }
             else -> Arkaplan(g.ayar.gorunum, g, p, gezilen)
         }
         val gece by animateFloatAsState(if (p.gece && an !is An.Sahur && kumanda == Kumanda.BOS && !sade) 1f else 0f, tween(1400), label = "gece")
@@ -186,7 +209,7 @@ fun AnaEkran(g: PanoGirdisi, yollar: AnaEkranYollari?) {
             Modifier
                 .fillMaxSize()
                 // Dünya ve ayet görünümünde şeridin arkası menü kapalıyken de koyulur: kum rengi ve ışıklı pencereler yazıyı yutar.
-                .yaziPerdesi(if (an == null && g.ayar.gorunum in PERDELI) maxOf(menuOrani, .7f) else menuOrani, sagdanSola)
+                .yaziPerdesi(if (an is An.Bayram || an == null && g.ayar.gorunum in PERDELI) maxOf(menuOrani, .7f) else menuOrani, sagdanSola)
                 .graphicsLayer {
                     alpha = 1f - .38f * gece
                     translationX = dx.dp.toPx() * .7f
@@ -197,10 +220,10 @@ fun AnaEkran(g: PanoGirdisi, yollar: AnaEkranYollari?) {
                 sade -> Unit
                 an != null -> AnYazisi(an, p, g, yollar)
                 else -> {
-                    OlaganYazi(g, p, gezilen, menuOrani)
+                    OlaganYazi(g, p, gezilen, menuOrani, icerik)
                     Serit(
                         p, gezilen, vakitOdaklari,
-                        Modifier.align(Alignment.BottomCenter).graphicsLayer { translationY = -70.dp.toPx() * menuOrani },
+                        Modifier.align(Alignment.BottomCenter).graphicsLayer { translationY = -SERIT_YUKSELIR.toPx() * menuOrani },
                     )
                 }
             }
@@ -218,6 +241,11 @@ fun AnaEkran(g: PanoGirdisi, yollar: AnaEkranYollari?) {
 }
 
 private const val SAAT_MS = 3_600_000L
+private const val ICERIK_MS = 180_000L
+
+/** Menü açılınca şeridin çekildiği yer: menü kutularının boyu ve aralığı. */
+private val SERIT_YUKSELIR = 108.dp
+private val KUTU_BOYU = 98.dp
 private val PERDELI = setOf(Gorunum.DUNYA, Gorunum.AYET)
 private val GEZINME = setOf(
     Key.DirectionCenter, Key.Enter, Key.NumPadEnter, Key.DirectionUp, Key.DirectionDown,
@@ -230,6 +258,8 @@ private fun anSahnesi(an: An): SahneTarifi = when (an) {
     is An.Sahur -> SahneTarifi(R.drawable.sahne_sahur, CanliCizim.SAHUR)
     is An.Cuma -> SahneTarifi(R.drawable.sahne_cuma, CanliCizim.CUMA)
     is An.Bayram -> SahneTarifi(R.drawable.sahne_bayram, CanliCizim.BAYRAM)
+    is An.Teravih -> SahneTarifi(R.drawable.sahne_yatsi)
+    is An.OrucSorusu -> SahneTarifi(R.drawable.sahne_sahur, CanliCizim.SAHUR)
 }
 
 /** Seçili görünümün arka planı; vakit gezilirken hepsinde o vaktin göğü. */
@@ -259,13 +289,13 @@ fun UstSatir(sehir: String?, vararg ek: String?, renk: Color = Color.White) {
 }
 
 @Composable
-private fun OlaganYazi(g: PanoGirdisi, p: PanoAni, gezilen: Vakit?, menuOrani: Float) {
+private fun OlaganYazi(g: PanoGirdisi, p: PanoAni, gezilen: Vakit?, menuOrani: Float, icerik: Int) {
     val dil = stringResource(R.string.dil_kodu)
     val saat = Bicim.saat(p.simdi, p.bolge)
     val tarih = Bicim.tarih(p.durum.tarih, dil)
-    val ayet = if (g.ayar.gorunum == Gorunum.AYET && gezilen == null) gununAyeti(p.durum.tarih) else null
+    val ayetli = g.ayar.gorunum == Gorunum.AYET && gezilen == null
     // Menü açıkken şerit yukarı çıkar, yazı ona göre daralır.
-    val alt = 128.dp + if (menuOrani > 0f) 70.dp else 0.dp
+    val alt = 128.dp + if (menuOrani > 0f) SERIT_YUKSELIR else 0.dp
     when {
         gezilen != null -> {
             UstSatir(g.il.ad, stringResource(R.string.ana_simdi, saat))
@@ -279,13 +309,41 @@ private fun OlaganYazi(g: PanoGirdisi, p: PanoAni, gezilen: Vakit?, menuOrani: F
                 )
             }
         }
-        ayet != null -> {
+        ayetli -> {
             UstSatir(g.il.ad, saat, kalanMetni(p.durum))
-            AyetYazisi(ayet, g.ozel, 44.sp, Modifier.padding(start = 56.dp, top = 92.dp, bottom = alt).widthIn(max = 460.dp))
+            val yer = Modifier.padding(start = 56.dp, top = 92.dp, bottom = alt).widthIn(max = 460.dp)
+            val sira = Math.floorMod(icerik, 1 + GUNLUK_BILGI)
+            val ayet = gununAyeti(p.durum.tarih)
+            if (sira == 0 && ayet != null) AyetYazisi(ayet, g.ozel, 44.sp, yer) else {
+                val baglam = LocalContext.current
+                val havuz = remember { GununBilgisi.havuz(OkumaDeposu.al(baglam), Sozluk.al(baglam, dil), dil) }
+                key(sira) { BilgiYazisi(havuz[(GununBilgisi.sira(p.durum.tarih, havuz.size) + sira * (havuz.size / GUNLUK_BILGI)) % havuz.size], yer) }
+            }
         }
         else -> {
             UstSatir(g.il.ad, tarih)
-            SaatVeKalan(saat, kalanMetni(p.durum), bilgiMetni(p, g), Modifier.padding(bottom = alt))
+            SaatVeKalan(saat, kalanMetni(p.durum), bilgiMetni(p, g), Modifier.padding(bottom = alt), saatBoyu = if (menuOrani > 0f) 122.sp else 146.sp)
+        }
+    }
+}
+
+private const val GUNLUK_BILGI = 3
+private const val CEVAP_MS = 7_000L
+
+/** Günün bilgisi: önce soru, düşünmeye vakit kalınca cevabı. */
+@Composable
+private fun BilgiYazisi(b: Bilgi, modifier: Modifier) {
+    var cevap by remember { mutableStateOf(false) }
+    LaunchedEffect(Unit) { delay(CEVAP_MS); cevap = true }
+    Column(modifier) {
+        SahneYazisi(soz("gununAyeti.bilgi.baslik"), 24.sp, renk = ALTIN, buyuk = false)
+        Spacer(Modifier.height(8.dp))
+        SahneYazisi(b.soru, 44.sp, Modifier.weight(1f, fill = false), satir = 4)
+        if (cevap) Column(Modifier.belir()) {
+            Spacer(Modifier.height(12.dp))
+            SahneYazisi(b.cevap, 29.sp, satir = 4, agirlik = FontWeight.Medium, buyuk = false)
+            Spacer(Modifier.height(8.dp))
+            SahneYazisi(b.kunye, 18.sp, renk = SOLUK, buyuk = false)
         }
     }
 }
@@ -322,6 +380,32 @@ private fun AnYazisi(an: An, p: PanoAni, g: PanoGirdisi, yollar: AnaEkranYollari
     val dil = stringResource(R.string.dil_kodu)
     val tarih = Bicim.tarih(p.durum.tarih, dil)
     val sol = Modifier.padding(start = 56.dp, end = 56.dp)
+    val kapat = Dugme(soz("genel.ortak.kapat"), null) { g.ayar.kapat(an) }
+    val nasil = soz("ozelGun.nasilKilinir")
+    if (yollar != null) when (an) {
+        is An.VakitGirdi, is An.Iftar -> Unit
+        is An.Sahur -> AnDugmeleri(
+            an, null,
+            Dugme(soz("rehber.sayfa.ad.niyet"), R.drawable.ic_sahur) { yollar.niyet(Instant.ofEpochMilli(an.hedefMs).atZone(p.bolge).toLocalDate()) }, kapat,
+        )
+        is An.Cuma -> AnDugmeleri(
+            an, null,
+            if (g.turkiye) Dugme(soz("hutbe.baslik"), R.drawable.ic_hutbe) { yollar.git(Ekran.HUTBE) } else null,
+            Dugme(nasil, R.drawable.ic_rehber) { yollar.rehber(RehberHedefi("cuma")) }, kapat,
+        )
+        is An.Bayram -> AnDugmeleri(an, soz("ozelGun.cemaatSaati"), Dugme(nasil, R.drawable.ic_rehber) { yollar.rehber(RehberHedefi("bayram")) }, kapat)
+        is An.Teravih -> AnDugmeleri(
+            an, null,
+            Dugme(stringResource(R.string.birlikte_kilalim), R.drawable.ic_teravih) { yollar.git(Ekran.TERAVIH) },
+            Dugme(nasil, R.drawable.ic_rehber) { yollar.rehber(RehberHedefi("teravih")) }, kapat,
+        )
+        is An.OrucSorusu -> AnDugmeleri(
+            an, null,
+            Dugme(soz("ortak.evet"), R.drawable.ic_tamam) { g.ayar.orucEkle(an.gun); g.ayar.kapat(an); yollar.niyet(an.gun) },
+            Dugme(soz("ortak.hayir"), null) { g.ayar.kapat(an) },
+            Dugme(soz("genel.tani.bildir.birDahaSorma"), null) { g.ayar.orucSor = false },
+        )
+    }
     when (an) {
         is An.VakitGirdi -> VakitGirdiYazisi(an, p, g, yollar)
         is An.Iftar -> {
@@ -359,12 +443,58 @@ private fun AnYazisi(an: An, p: PanoAni, g: PanoGirdisi, yollar: AnaEkranYollari
                 }
             }
         }
+        is An.Teravih -> {
+            UstSatir(g.il.ad, tarih)
+            Column(sol.padding(top = 90.dp)) {
+                SahneYazisi(soz("rehber.sayfa.namaz.teravih"), 92.sp, Modifier.widthIn(max = 560.dp))
+                val dortluk = g.ayar.teravih(an.gun)
+                val alt = if (dortluk > 0) soz("rehber.sayfa.rekatSayi", "n" to "${dortluk * 4}/20") else soz("rehber.sayfa.not.teravih")
+                SahneYazisi(alt.yerelRakam(), 30.sp, Modifier.widthIn(max = 440.dp), satir = 4, agirlik = FontWeight.Medium, buyuk = false, enKucuk = .7f)
+            }
+        }
+        is An.OrucSorusu -> {
+            UstSatir(g.il.ad, Bicim.saat(p.simdi, p.bolge))
+            Column(sol.padding(top = 90.dp)) {
+                SahneYazisi(stringResource(R.string.oruc_soru), 72.sp, Modifier.widthIn(max = 480.dp), satir = 2)
+                Spacer(Modifier.height(10.dp))
+                SahneYazisi(Bicim.tarih(an.gun, dil).yerelRakam(), 32.sp, Modifier.widthIn(max = 480.dp), agirlik = FontWeight.Medium, buyuk = false)
+            }
+        }
     }
 }
 
+/** Anın düğmeleri, ekranın altında; ilki önerilen. */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun AnDugmeleri(an: An, not: String?, vararg dugmeler: Dugme?) {
+    val odak = remember { FocusRequester() }
+    IlkOdak(odak, an.anahtar)
+    Column(Modifier.fillMaxSize().padding(start = 56.dp, end = 56.dp, bottom = 35.dp), verticalArrangement = Arrangement.Bottom) {
+        if (not != null) SahneYazisi(not, 22.sp, Modifier.padding(bottom = 14.dp).widthIn(max = 480.dp), satir = 2, agirlik = FontWeight.Medium, buyuk = false)
+        FlowRow(Modifier.belir(700), horizontalArrangement = Arrangement.spacedBy(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            dugmeler.filterNotNull().forEachIndexed { i, d -> SahneDugmesi(d.metin, d.ikon, d.onClick, if (i == 0) Modifier.focusRequester(odak) else Modifier, ana = i == 0) }
+        }
+    }
+}
+
+private enum class GirisAsamasi { SAHNE, OKU, DUA }
+
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun VakitGirdiYazisi(an: An.VakitGirdi, p: PanoAni, g: PanoGirdisi, yollar: AnaEkranYollari?) {
     val dil = stringResource(R.string.dil_kodu)
+    val ezan = g.ayar.ezan
+    var asama by remember(an) {
+        mutableStateOf(if (yollar != null && ezan != EzanSecimi.YOK && p.simdi - an.girisMs <= Ezan.BASLAMA_PAYI_MS) GirisAsamasi.OKU else GirisAsamasi.SAHNE)
+    }
+    val birlikte = Dugme(stringResource(R.string.birlikte_kilalim), R.drawable.ic_birlikte) { g.ayar.kapat(an); yollar?.birlikte(p.durum) }
+    val nasil = Dugme(soz("ozelGun.nasilKilinir"), R.drawable.ic_rehber) { g.ayar.kapat(an); yollar?.rehber(null) }
+    val tamam = Dugme(stringResource(R.string.tamam), R.drawable.ic_tamam) { g.ayar.kapat(an) }
+    if (asama != GirisAsamasi.SAHNE) {
+        if (asama == GirisAsamasi.OKU) EzanOkuma(ezan, an.vakit, halkali = !an.iftar) { asama = GirisAsamasi.DUA } else EzanDuasi(listOf(birlikte, nasil, tamam))
+        UstSatir(g.il.ad, stringResource(R.string.vakit_girdi, namazAdi(an.vakit)))
+        return
+    }
     UstSatir(g.il.ad)
     Column(Modifier.fillMaxSize().padding(start = 56.dp, top = 84.dp, end = 56.dp, bottom = 35.dp)) {
         SahneYazisi(
@@ -380,12 +510,12 @@ private fun VakitGirdiYazisi(an: An.VakitGirdi, p: PanoAni, g: PanoGirdisi, yoll
             val odak = remember { FocusRequester() }
             IlkOdak(odak)
             Spacer(Modifier.weight(.4f))
-            Row(Modifier.belir(1000), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-                SahneDugmesi(stringResource(R.string.birlikte_kilalim), R.drawable.ic_birlikte, {
-                    g.ayar.kapatilanMs = an.girisMs
-                    yollar.birlikte(p.durum)
-                }, Modifier.focusRequester(odak), ana = true)
-                SahneDugmesi(stringResource(R.string.tamam), R.drawable.ic_tamam, { g.ayar.kapatilanMs = an.girisMs })
+            FlowRow(Modifier.belir(1000), horizontalArrangement = Arrangement.spacedBy(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                listOfNotNull(
+                    birlikte, nasil,
+                    if (g.ayar.ezanSoruldu) null else Dugme(stringResource(R.string.ezan), R.drawable.ic_ses) { g.ayar.kapat(an); yollar.git(Ekran.EZAN) },
+                    tamam,
+                ).forEachIndexed { i, d -> SahneDugmesi(d.metin, d.ikon, d.onClick, if (i == 0) Modifier.focusRequester(odak) else Modifier, ana = i == 0) }
             }
         }
     }
@@ -450,64 +580,50 @@ private fun Serit(p: PanoAni, gezilen: Vakit?, odaklar: List<FocusRequester>, mo
     }
 }
 
+/** Alttaki eşit kutular. Başta en çok iki kutu o güne göre değişir; gerisi hep aynı yerdedir. */
 @Composable
 private fun Menu(yollar: AnaEkranYollari, p: PanoAni, g: PanoGirdisi, odak: FocusRequester, acik: Boolean, modifier: Modifier) {
-    val durum = p.durum
-    val aktif = durum.aktif
+    val d = p.durum
     val bugun = Instant.ofEpochMilli(p.simdi).atZone(p.bolge).toLocalDate()
-    val dugmeler = buildList {
+    val gunun = listOfNotNull(
+        Dugme(soz("ozelGun.tesrik"), R.drawable.ic_ses) { yollar.git(Ekran.TESRIK) }.takeIf { g.turkiye && g.ozel.tesrikSirasi(d.tarih, d.aktif) != null },
+        Dugme(soz("rehber.sayfa.namaz.teravih"), R.drawable.ic_teravih) { yollar.git(Ekran.TERAVIH) }
+            .takeIf { d.aktif == Vakit.YATSI && g.ramazanMi(d.tarih.plusDays(1), p.simdi) },
+        Dugme(soz("hutbe.baslik"), R.drawable.ic_hutbe) { yollar.git(Ekran.HUTBE) }.takeIf { g.turkiye && d.tarih.dayOfWeek == DayOfWeek.FRIDAY && d.aktif < Vakit.AKSAM },
+        Dugme(stringResource(R.string.imsakiye), R.drawable.ic_imsakiye) { yollar.git(Ekran.IMSAKIYE) }.takeIf { g.imsakiye(bugun) != null },
+    ).take(2)
+    val dugmeler = gunun + listOfNotNull(
         // Güneş doğduktan sonra öğleye dek kılınacak vakit namazı yoktur.
-        if (aktif != Vakit.GUNES) add(Triple(stringResource(R.string.birlikte_kilalim), R.drawable.ic_birlikte) { yollar.birlikte(durum) })
-        if (g.imsakiye(bugun) != null) add(Triple(stringResource(R.string.imsakiye), R.drawable.ic_imsakiye, yollar.imsakiye))
-        add(Triple(stringResource(R.string.izle_baslik), R.drawable.ic_izle, yollar.izle))
-        add(Triple(stringResource(R.string.rehber_baslik), R.drawable.ic_rehber, yollar.rehber))
-        add(Triple(stringResource(R.string.kible), R.drawable.ic_kible, yollar.kible))
-        yollar.kose?.let { add(Triple(stringResource(R.string.kosede_dursun), R.drawable.ic_kose, it)) }
-    }
-    val kaydirma = rememberScrollState()
+        Dugme(stringResource(R.string.birlikte_kilalim), R.drawable.ic_birlikte) { yollar.birlikte(d) }.takeIf { d.aktif != Vakit.GUNES },
+        Dugme(stringResource(R.string.rehber_baslik), R.drawable.ic_rehber) { yollar.rehber(null) },
+        Dugme(stringResource(R.string.ezber), R.drawable.ic_ezber) { yollar.git(Ekran.EZBER) },
+        Dugme(stringResource(R.string.izle_baslik), R.drawable.ic_izle) { yollar.git(Ekran.IZLE) },
+        yollar.kose?.let { Dugme(stringResource(R.string.kosede_dursun), R.drawable.ic_kose, it) },
+        Dugme(stringResource(R.string.gorunum), R.drawable.ic_gorunum) { yollar.git(Ekran.GORUNUM) },
+        Dugme(stringResource(R.string.ayarlar), R.drawable.ic_ayarlar) { yollar.git(Ekran.AYARLAR) },
+    )
     Row(
-        modifier.fillMaxWidth().padding(start = 44.dp, end = 48.dp, bottom = 23.dp).focusProperties { canFocus = acik },
+        modifier.fillMaxWidth().padding(start = 48.dp, end = 48.dp, bottom = 24.dp).height(KUTU_BOYU).focusProperties { canFocus = acik },
         horizontalArrangement = Arrangement.spacedBy(9.dp),
-        verticalAlignment = Alignment.CenterVertically,
     ) {
-        // Sığmayan düğmeler kaydırılır; devamı olan uç solar.
-        Row(
-            Modifier.weight(1f).ucuSolar(kaydirma, LocalLayoutDirection.current == LayoutDirection.Rtl).horizontalScroll(kaydirma).padding(4.dp),
-            horizontalArrangement = Arrangement.spacedBy(9.dp),
-        ) {
-            dugmeler.forEachIndexed { i, (metin, ikon, git) ->
-                SahneDugmesi(
-                    metin, ikon, git,
-                    (if (i == 0) Modifier.focusRequester(odak) else Modifier).focusProperties { canFocus = acik },
-                    ana = i == 0 && aktif != Vakit.GUNES,
-                )
+        dugmeler.forEachIndexed { i, dg ->
+            Surface(
+                onClick = dg.onClick,
+                shape = ClickableSurfaceDefaults.shape(RoundedCornerShape(20.dp)),
+                colors = ClickableSurfaceDefaults.colors(
+                    containerColor = Color(0x940C1426), contentColor = Color.White, focusedContainerColor = Color.White, focusedContentColor = ODAK_YAZISI,
+                ),
+                scale = ClickableSurfaceDefaults.scale(focusedScale = 1.06f),
+                modifier = (if (i == 0) Modifier.focusRequester(odak) else Modifier).weight(1f).fillMaxHeight().focusProperties { canFocus = acik },
+            ) {
+                val renk = LocalContentColor.current
+                Column(Modifier.fillMaxSize().padding(horizontal = 6.dp, vertical = 9.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                    Ikon(dg.ikon!!, renk, 32.dp)
+                    Box(Modifier.weight(1f), contentAlignment = Alignment.Center) {
+                        SahneYazisi(dg.metin, 20.sp, satir = 2, renk = renk, buyuk = false, hiza = TextAlign.Center, enKucuk = .6f)
+                    }
+                }
             }
-        }
-        for ((ad, ikon, git) in listOf(
-            Triple(R.string.gorunum, R.drawable.ic_gorunum, yollar.gorunum),
-            Triple(R.string.ayarlar, R.drawable.ic_ayarlar, yollar.ayarlar),
-        )) {
-            // Simge düğmesi, üstüne gelinince adını da yazar.
-            var odakta by remember { mutableStateOf(false) }
-            val metin = stringResource(ad)
-            SahneDugmesi(metin.takeIf { odakta }, ikon, git, Modifier.onFocusChanged { odakta = it.isFocused }.focusProperties { canFocus = acik }, aciklama = metin)
         }
     }
 }
-
-private fun Modifier.ucuSolar(k: ScrollState, sagdanSola: Boolean): Modifier =
-    graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }.drawWithContent {
-        drawContent()
-        val en = 40.dp.toPx()
-        fun soldur(renkler: List<Color>, x: Float) =
-            drawRect(Brush.horizontalGradient(renkler, x, x + en), Offset(x, 0f), Size(en, size.height), blendMode = BlendMode.DstIn)
-        if (if (sagdanSola) k.canScrollForward else k.canScrollBackward) soldur(listOf(Color.Transparent, Color.Black), 0f)
-        if (if (sagdanSola) k.canScrollBackward else k.canScrollForward) soldur(listOf(Color.Black, Color.Transparent), size.width - en)
-        // Devamı olduğu okunsun: solan uca küçük bir ok.
-        val x = if (sagdanSola) 8.dp.toPx() else size.width - 8.dp.toPx()
-        val u = 7.dp.toPx() * if (sagdanSola) -1 else 1
-        if (k.canScrollForward) {
-            drawLine(Color.White, Offset(x - u, size.height / 2 - 9.dp.toPx()), Offset(x, size.height / 2), 3.dp.toPx(), StrokeCap.Round)
-            drawLine(Color.White, Offset(x - u, size.height / 2 + 9.dp.toPx()), Offset(x, size.height / 2), 3.dp.toPx(), StrokeCap.Round)
-        }
-    }

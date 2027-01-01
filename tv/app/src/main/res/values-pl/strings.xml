@@ -204,4 +204,16 @@
     <string name="tesbih_subhanallah">Subhanallah</string>
     <string name="tesbih_elhamdulillah">Alhamdulillah</string>
     <string name="tesbih_allahuekber">Allahu akbar</string>
+    <string name="rehber_not">Tylko do nauki. Nie módl się za imamem z ekranu.</string>
+    <string name="ezan">Adhan</string>
+    <string name="ezan_sorusu">Odtwarzać adhan, gdy nadejdzie pora modlitwy?</string>
+    <string name="ezan_yazi">Tylko tekst</string>
+    <string name="ezan_cami">Dźwięk z meczetu</string>
+    <string name="ezan_yakin">Bliski głos</string>
+    <string name="ezan_sabah_notu">Na Fadżr nie ma dźwięku, słowa są wyświetlane.</string>
+    <string name="oruc_soru">Czy jutro pościsz?</string>
+    <string name="oruc_niyet">Podejmuję intencję postu dla Allaha</string>
+    <string name="ezber">Nauka sur na pamięć</string>
+    <string name="ezber_hafiz">Recytator recytuje</string>
+    <string name="ezber_sira">Twoja kolej</string>
 </resources>

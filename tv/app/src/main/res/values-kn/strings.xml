@@ -198,4 +198,16 @@
     <string name="tesbih_subhanallah">ಸುಬ್‌ಹಾನಲ್ಲಾಹ್</string>
     <string name="tesbih_elhamdulillah">ಅಲ್‌ಹಮ್ದುಲಿಲ್ಲಾಹ್</string>
     <string name="tesbih_allahuekber">ಅಲ್ಲಾಹು ಅಕ್ಬರ್</string>
+    <string name="rehber_not">ಕಲಿಯಲು ಮಾತ್ರ. ಪರದೆಯ ಮೇಲಿನ ಇಮಾಮರ ಹಿಂದೆ ನಮಾಝ್ ಮಾಡಬೇಡಿ.</string>
+    <string name="ezan">ಅಝಾನ್</string>
+    <string name="ezan_sorusu">ಸಮಯವಾದಾಗ ಅಝಾನ್ ಕೇಳಿಸಬೇಕೇ?</string>
+    <string name="ezan_yazi">ಬರಹ ಮಾತ್ರ</string>
+    <string name="ezan_cami">ಮಸೀದಿಯ ಧ್ವನಿ</string>
+    <string name="ezan_yakin">ಹತ್ತಿರದ ಧ್ವನಿ</string>
+    <string name="ezan_sabah_notu">ಫಜ್ರ್‌ನಲ್ಲಿ ಧ್ವನಿ ಇರುವುದಿಲ್ಲ, ಪದಗಳು ಬರೆದು ಕಾಣುತ್ತವೆ.</string>
+    <string name="oruc_soru">ನಾಳೆ ಉಪವಾಸ ಇರುತ್ತೀರಾ?</string>
+    <string name="oruc_niyet">ಅಲ್ಲಾಹನಿಗಾಗಿ ಉಪವಾಸ ಮಾಡಲು ನಿಯ್ಯತ್ ಮಾಡಿದೆ</string>
+    <string name="ezber">ಸೂರಾ ಕಂಠಪಾಠ</string>
+    <string name="ezber_hafiz">ಖಾರಿ ಓದುತ್ತಿದ್ದಾರೆ</string>
+    <string name="ezber_sira">ಈಗ ನಿಮ್ಮ ಸರದಿ</string>
 </resources>

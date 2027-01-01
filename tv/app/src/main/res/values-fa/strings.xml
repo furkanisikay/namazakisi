@@ -199,4 +199,16 @@
     <string name="tesbih_subhanallah">سبحان اللہ</string>
     <string name="tesbih_elhamdulillah">الحمد للہ</string>
     <string name="tesbih_allahuekber">اللہ اکبر</string>
+    <string name="rehber_not">فقط برای یادگیری است. پشت سر امام روی صفحه نماز نخوانید.</string>
+    <string name="ezan">اذان</string>
+    <string name="ezan_sorusu">هنگام داخل شدن وقت، اذان پخش شود؟</string>
+    <string name="ezan_yazi">فقط متن</string>
+    <string name="ezan_cami">صدای مسجد</string>
+    <string name="ezan_yakin">صدای نزدیک</string>
+    <string name="ezan_sabah_notu">هنگام صبح صدایی پخش نمی‌شود، کلمات نوشته می‌شود.</string>
+    <string name="oruc_soru">فردا روزه می‌گیرید؟</string>
+    <string name="oruc_niyet">نیت کردم برای خدا روزه بگیرم</string>
+    <string name="ezber">حفظ سوره</string>
+    <string name="ezber_hafiz">قاری می‌خواند</string>
+    <string name="ezber_sira">نوبت شماست</string>
 </resources>

@@ -199,4 +199,16 @@
     <string name="tesbih_subhanallah">সুবহানাল্লাহ</string>
     <string name="tesbih_elhamdulillah">আলহামদুলিল্লাহ</string>
     <string name="tesbih_allahuekber">আল্লাহু আকবার</string>
+    <string name="rehber_not">শুধু শেখার জন্য। পর্দার ইমামের পেছনে নামাজ পড়বেন না।</string>
+    <string name="ezan">আযান</string>
+    <string name="ezan_sorusu">ওয়াক্ত হলে আযান শোনানো হবে?</string>
+    <string name="ezan_yazi">শুধু লেখা</string>
+    <string name="ezan_cami">মসজিদের আওয়াজ</string>
+    <string name="ezan_yakin">কাছের আওয়াজ</string>
+    <string name="ezan_sabah_notu">ফজরে আওয়াজ হয় না, কথাগুলো লেখা থাকে।</string>
+    <string name="oruc_soru">আগামীকাল কি রোজা রাখবেন?</string>
+    <string name="oruc_niyet">আমি আল্লাহর জন্য রোজা রাখার নিয়ত করলাম</string>
+    <string name="ezber">সুরা মুখস্থ</string>
+    <string name="ezber_hafiz">কারী পড়ছেন</string>
+    <string name="ezber_sira">এবার আপনার পালা</string>
 </resources>

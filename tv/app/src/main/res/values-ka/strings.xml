@@ -198,4 +198,16 @@
     <string name="tesbih_subhanallah">სუბჰანალლაჰ</string>
     <string name="tesbih_elhamdulillah">ალჰამდულილლაჰ</string>
     <string name="tesbih_allahuekber">ალლაჰუ აქბარ</string>
+    <string name="rehber_not">მხოლოდ სასწავლად. ნუ ილოცებთ ეკრანზე ნაჩვენები იმამის უკან.</string>
+    <string name="ezan">აზანი</string>
+    <string name="ezan_sorusu">დროის დადგომისას აზანი გაისმას?</string>
+    <string name="ezan_yazi">მხოლოდ ტექსტი</string>
+    <string name="ezan_cami">მეჩეთის ხმა</string>
+    <string name="ezan_yakin">ახლო ხმა</string>
+    <string name="ezan_sabah_notu">ფაჯრზე ხმა არ ისმის, სიტყვები იწერება.</string>
+    <string name="oruc_soru">ხვალ მარხულობთ?</string>
+    <string name="oruc_niyet">განვიზრახე, ალლაჰისთვის ვიმარხულო</string>
+    <string name="ezber">სურების დაზეპირება</string>
+    <string name="ezber_hafiz">ყარი კითხულობს</string>
+    <string name="ezber_sira">თქვენი ჯერია</string>
 </resources>

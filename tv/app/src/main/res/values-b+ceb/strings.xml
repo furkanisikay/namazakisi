@@ -198,4 +198,16 @@
     <string name="tesbih_subhanallah">Subhanallah</string>
     <string name="tesbih_elhamdulillah">Alhamdulillah</string>
     <string name="tesbih_allahuekber">Allahu akbar</string>
+    <string name="rehber_not">Para lang sa pagkat-on. Ayaw pag-Salah sunod sa imam sa screen.</string>
+    <string name="ezan">Adhan</string>
+    <string name="ezan_sorusu">Patokaron ba ang adhan inig-abot sa oras?</string>
+    <string name="ezan_yazi">Teksto lang</string>
+    <string name="ezan_cami">Tingog sa moske</string>
+    <string name="ezan_yakin">Duol nga tingog</string>
+    <string name="ezan_sabah_notu">Walay tingog sa Fajr, isulat ang mga pulong.</string>
+    <string name="oruc_soru">Mag-ayuno ba kamo ugma?</string>
+    <string name="oruc_niyet">Gituyo ko nga mag-ayuno alang kang Allah</string>
+    <string name="ezber">Pagsag-ulo og surah</string>
+    <string name="ezber_hafiz">Naglitok ang qari</string>
+    <string name="ezber_sira">Kamo na</string>
 </resources>

@@ -195,4 +195,16 @@
     <string name="tesbih_subhanallah">Subhanallah</string>
     <string name="tesbih_elhamdulillah">Alhamdulillah</string>
     <string name="tesbih_allahuekber">Allahu akbar</string>
+    <string name="rehber_not">Ni ivyo kwiga gusa. Ntimusenge mukurikiye imamu ari kuri ekra.</string>
+    <string name="ezan">Adhana</string>
+    <string name="ezan_sorusu">Adhana yumvikane igihe gishitse?</string>
+    <string name="ezan_yazi">Inyandiko gusa</string>
+    <string name="ezan_cami">Ijwi ryo mu musigiti</string>
+    <string name="ezan_yakin">Ijwi ryo hafi</string>
+    <string name="ezan_sabah_notu">Kuri Fajri nta jwi ryumvikana, amajambo arandikwa.</string>
+    <string name="oruc_soru">Ejo murafunga?</string>
+    <string name="oruc_niyet">Ndagize umugambi wo gufunga kubera Allah</string>
+    <string name="ezber">Gufata isura ku mutwe</string>
+    <string name="ezber_hafiz">Umusomyi ariko arasoma</string>
+    <string name="ezber_sira">Ni mwebwe</string>
 </resources>

@@ -10,6 +10,7 @@ import com.furkanisikay.namazakisi.tv.cekirdek.AnlikSahne
 import com.furkanisikay.namazakisi.tv.cekirdek.Bicim
 import com.furkanisikay.namazakisi.tv.cekirdek.EvDurumu
 import com.furkanisikay.namazakisi.tv.cekirdek.Il
+import com.furkanisikay.namazakisi.tv.cekirdek.Nafile
 import com.furkanisikay.namazakisi.tv.cekirdek.OzelGunler
 import com.furkanisikay.namazakisi.tv.cekirdek.PanoDurumu
 import com.furkanisikay.namazakisi.tv.cekirdek.PanoHesabi
@@ -31,6 +32,11 @@ class PanoGirdisi(val il: Il, val uyeler: List<UyeHali>, val ozel: OzelGunler, v
     fun ramazanMi(gun: LocalDate, simdi: Long) =
         if (turkiye && ozel.biliyor(gun)) ozel.ramazanMi(gun) else EvDurumu.ramazan(uyeler, simdi)
 
+    /** Ramazan ya da evin "Evet" dediği oruç günü. */
+    fun orucluMu(gun: LocalDate, simdi: Long) = ramazanMi(gun, simdi) || ayar.orucluMu(gun)
+
+    fun orucSorusu(gun: LocalDate) = if (turkiye && ayar.orucSor && !ayar.orucluMu(gun)) ozel.orucTuru(gun) else null
+
     fun bayramMi(gun: LocalDate) = turkiye && ozel.bayramMi(gun)
 }
 
@@ -50,7 +56,9 @@ fun panoAni(g: PanoGirdisi): PanoAni {
         bayramNamaziMs = { VakitHesabi.bayramNamazi(g.il.lat, g.il.lng, it) },
         cumaCikisMs = EvDurumu.cumaCikisMs(durum, g.uyeler, simdi),
         vakitSahnesi = g.ayar.vakitSahnesi,
-        kapatilanMs = g.ayar.kapatilanMs,
+        kapatilanlar = g.ayar.kapatilanlar,
+        orucluMu = { g.orucluMu(it, simdi) },
+        orucSorusu = g::orucSorusu,
     )
     return PanoAni(simdi, bolge, durum, an, g.ayar.geceKisilsin && AnlikSahne.gece(durum, simdi, bolge))
 }
@@ -74,7 +82,7 @@ fun kalanMetni(durum: PanoDurumu): String {
 
 /**
  * Kalanın altındaki tek cümle; aynı anda yalnız en gereklisi: evin sessiz hatırlatması, duası,
- * kerahat, cuma, iftara kalan, günün selamı.
+ * kerahat, cuma, iftara kalan, günün selamı, şimdi kılınabilen nafile.
  */
 @Composable
 fun bilgiMetni(p: PanoAni, g: PanoGirdisi): String? {
@@ -83,14 +91,19 @@ fun bilgiMetni(p: PanoAni, g: PanoGirdisi): String? {
     val kabul = kabulGosterilsin(bant, EvDurumu.hepsiKildi(p.durum, g.uyeler, p.simdi), p.simdi)
     val kerahat = p.durum.kerahat
     val cikis = EvDurumu.cumaCikisMs(p.durum, g.uyeler, p.simdi)
-    val gunduzRamazan = p.durum.aktif in Vakit.IMSAK..Vakit.OGLE && g.ramazanMi(p.durum.tarih, p.simdi)
+    val gunduzOruc = p.durum.aktif in Vakit.IMSAK..Vakit.OGLE && g.orucluMu(p.durum.tarih, p.simdi)
     return when {
         bant != null -> bant
         kabul -> EvDurumu.kabulDuasi(dil)
         kerahat != null -> "${stringResource(R.string.pano_kerahat_vakti)}, ${stringResource(R.string.pano_bitis, Bicim.saat(kerahat.bitis, p.bolge))}"
         cikis != null -> cikisMetni(cikis, p)
-        gunduzRamazan -> "${EvDurumu.ramazanSayaci(p.durum.vakitler, 0, p.simdi, dil).baslik} ${Bicim.kalanDakika(p.durum.vakitler.aksam - p.simdi, dil)}"
-        else -> EvDurumu.selam(p.durum, g.uyeler, p.simdi, dil)
+        gunduzOruc -> "${EvDurumu.ramazanSayaci(p.durum.vakitler, 0, p.simdi, dil).baslik} ${Bicim.kalanDakika(p.durum.vakitler.aksam - p.simdi, dil)}"
+        else -> EvDurumu.selam(p.durum, g.uyeler, p.simdi, dil) ?: when (Nafile.simdi(p.durum, p.simdi)) {
+            Nafile.KUSLUK -> soz("nafile.bildirim.kuslukBaslik")
+            Nafile.EVVABIN -> soz("nafile.bildirim.evvabinBaslik")
+            Nafile.TEHECCUD -> soz("nafile.bildirim.teheccudBaslik")
+            null -> null
+        }
     }
 }
 

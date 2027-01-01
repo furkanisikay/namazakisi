@@ -26,17 +26,49 @@ import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.activity.compose.BackHandler
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import com.furkanisikay.namazakisi.tv.R
+import com.furkanisikay.namazakisi.tv.cekirdek.Vakit
+import kotlinx.coroutines.delay
 import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.sin
 
 private const val TANE = 33
+private const val TESBIH_SONU = 99
+private const val TESBIH_ARASI_MS = 1100L
+
+/** Kendi sayan bu kadar durursa sayım sürer: yanlışlıkla basılan tuş ekranı açık bırakmasın. */
+private const val ELLE_BEKLEME_MS = 20_000L
 private val ZIKIRLER = listOf(R.string.tesbih_subhanallah, R.string.tesbih_elhamdulillah, R.string.tesbih_allahuekber)
+
+/** Hareketli rehberi açamayan televizyonun tesbihatı: kendiliğinden ilerler, OK'a basan kendi sayar. */
+@Composable
+fun TesbihatEkrani(onBitti: () -> Unit) {
+    BackHandler(onBack = onBitti)
+    var n by remember { mutableIntStateOf(0) }
+    var elle by remember { mutableStateOf(false) }
+    LaunchedEffect(n) {
+        if (n == TESBIH_SONU) { delay(3000); onBitti(); return@LaunchedEffect }
+        delay(if (elle) ELLE_BEKLEME_MS else TESBIH_ARASI_MS)
+        elle = false
+        n++
+    }
+    Box(Modifier.fillMaxSize().kumanda { if (it == Yon.TAMAM && n < TESBIH_SONU) { elle = true; n++ }; true }) {
+        Oda(Vakit.YATSI, 1f)
+        Box(Modifier.fillMaxSize().background(Color(0xB802040A)))
+        Tesbihat(n)
+    }
+}
 
 /** Seccadeden okunan tesbihat: solda zikir, sağda 33'lük tesbih ve sayı. [n] 0 – 99. */
 @Composable
-fun Tesbihat(n: Int) {
+private fun Tesbihat(n: Int) {
     val sira = (n - 1).coerceAtLeast(0) / TANE
     val sayi = n - sira * TANE
     val gelen by animateFloatAsState(sayi.toFloat(), tween(if (hareketAzaltilmis() || sayi == 1) 0 else 320), label = "tane")

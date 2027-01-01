@@ -199,4 +199,16 @@
     <string name="tesbih_subhanallah">Subhanalloh</string>
     <string name="tesbih_elhamdulillah">Alhamdulillah</string>
     <string name="tesbih_allahuekber">Allohu akbar</string>
+    <string name="rehber_not">Faqat o‘rganish uchun. Ekrandagi imomga ergashib namoz o‘qilmaydi.</string>
+    <string name="ezan">Azon</string>
+    <string name="ezan_sorusu">Vaqt kirganda azon aytilsinmi?</string>
+    <string name="ezan_yazi">Faqat yozuv</string>
+    <string name="ezan_cami">Masjid ovozi</string>
+    <string name="ezan_yakin">Yaqin ovoz</string>
+    <string name="ezan_sabah_notu">Bomdodda ovoz chiqmaydi, so‘zlari yoziladi.</string>
+    <string name="oruc_soru">Ertaga ro‘za tutasizmi?</string>
+    <string name="oruc_niyet">Alloh roziligi uchun ro‘za tutishni niyat qildim</string>
+    <string name="ezber">Sura yodlash</string>
+    <string name="ezber_hafiz">Qori o‘qiyapti</string>
+    <string name="ezber_sira">Navbat sizda</string>
 </resources>

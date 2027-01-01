@@ -201,4 +201,16 @@
     <string name="tesbih_subhanallah">Subhanallah</string>
     <string name="tesbih_elhamdulillah">Alhamdulillah</string>
     <string name="tesbih_allahuekber">Allahu akbar</string>
+    <string name="rehber_not">Pour apprendre seulement. Ne priez pas derrière l’imam à l’écran.</string>
+    <string name="ezan">Adhan</string>
+    <string name="ezan_sorusu">Diffuser l’adhan quand l’heure commence ?</string>
+    <string name="ezan_yazi">Texte seul</string>
+    <string name="ezan_cami">Son de la mosquée</string>
+    <string name="ezan_yakin">Voix proche</string>
+    <string name="ezan_sabah_notu">Pas de son au Fajr, les paroles s’affichent.</string>
+    <string name="oruc_soru">Jeûnez-vous demain ?</string>
+    <string name="oruc_niyet">J’ai l’intention de jeûner pour Allah</string>
+    <string name="ezber">Mémoriser des sourates</string>
+    <string name="ezber_hafiz">Le récitateur récite</string>
+    <string name="ezber_sira">À vous</string>
 </resources>

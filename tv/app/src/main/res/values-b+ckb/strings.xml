@@ -199,4 +199,16 @@
     <string name="tesbih_subhanallah">سبحان اللہ</string>
     <string name="tesbih_elhamdulillah">الحمد للہ</string>
     <string name="tesbih_allahuekber">اللہ اکبر</string>
+    <string name="rehber_not">تەنھا بۆ فێربوونە. لە پشت ئیمامی سەر شاشەکە نوێژ مەکەن.</string>
+    <string name="ezan">بانگ</string>
+    <string name="ezan_sorusu">کاتێک کاتەکە ھات، بانگ بدرێت؟</string>
+    <string name="ezan_yazi">تەنھا نووسین</string>
+    <string name="ezan_cami">دەنگی مزگەوت</string>
+    <string name="ezan_yakin">دەنگی نزیک</string>
+    <string name="ezan_sabah_notu">بەیانیان دەنگ نییە، وشەکان دەنووسرێن.</string>
+    <string name="oruc_soru">سبەی بەڕۆژوو دەبن؟</string>
+    <string name="oruc_niyet">نییەتم ھێنا بۆ خودا ڕۆژوو بگرم</string>
+    <string name="ezber">لەبەرکردنی سوورەت</string>
+    <string name="ezber_hafiz">قاری دەخوێنێت</string>
+    <string name="ezber_sira">نۆرەی ئێوەیە</string>
 </resources>

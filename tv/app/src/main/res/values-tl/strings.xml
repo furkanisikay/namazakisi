@@ -198,4 +198,16 @@
     <string name="tesbih_subhanallah">Subhanallah</string>
     <string name="tesbih_elhamdulillah">Alhamdulillah</string>
     <string name="tesbih_allahuekber">Allahu akbar</string>
+    <string name="rehber_not">Para sa pag-aaral lamang. Huwag magdasal sa likod ng imam sa screen.</string>
+    <string name="ezan">Adhan</string>
+    <string name="ezan_sorusu">Patugtugin ang adhan pagpasok ng oras?</string>
+    <string name="ezan_yazi">Teksto lamang</string>
+    <string name="ezan_cami">Mula sa masjid</string>
+    <string name="ezan_yakin">Malapit na tinig</string>
+    <string name="ezan_sabah_notu">Walang tunog sa Fajr, ipinapakita ang mga salita.</string>
+    <string name="oruc_soru">Mag-aayuno ba kayo bukas?</string>
+    <string name="oruc_niyet">Ninanais kong mag-ayuno para kay Allah</string>
+    <string name="ezber">Pagsasaulo ng surah</string>
+    <string name="ezber_hafiz">Bumibigkas ang qari</string>
+    <string name="ezber_sira">Kayo naman</string>
 </resources>

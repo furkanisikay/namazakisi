@@ -198,4 +198,16 @@
     <string name="tesbih_subhanallah">Subhanallah</string>
     <string name="tesbih_elhamdulillah">Elhamdulilah</string>
     <string name="tesbih_allahuekber">Allahu ekber</string>
+    <string name="rehber_not">Vetëm për të mësuar. Mos falni namaz pas imamit në ekran.</string>
+    <string name="ezan">Ezan</string>
+    <string name="ezan_sorusu">Të dëgjohet ezani kur hyn koha?</string>
+    <string name="ezan_yazi">Vetëm tekst</string>
+    <string name="ezan_cami">Zë nga xhamia</string>
+    <string name="ezan_yakin">Zë i afërt</string>
+    <string name="ezan_sabah_notu">Në sabah nuk ka zë, fjalët shfaqen me shkrim.</string>
+    <string name="oruc_soru">A do të agjëroni nesër?</string>
+    <string name="oruc_niyet">Bëra nijet të agjëroj për hir të Allahut</string>
+    <string name="ezber">Mësimi i sureve përmendësh</string>
+    <string name="ezber_hafiz">Hafizi po lexon</string>
+    <string name="ezber_sira">Radha juaj</string>
 </resources>

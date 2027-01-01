@@ -198,4 +198,16 @@
     <string name="tesbih_subhanallah">Subhanallah</string>
     <string name="tesbih_elhamdulillah">Alhamdulillah</string>
     <string name="tesbih_allahuekber">Allahu akbar</string>
+    <string name="rehber_not">Alleen om te leren. Bid niet achter de imam op het scherm.</string>
+    <string name="ezan">Adhan</string>
+    <string name="ezan_sorusu">De adhan laten horen als de gebedstijd begint?</string>
+    <string name="ezan_yazi">Alleen tekst</string>
+    <string name="ezan_cami">Uit de moskee</string>
+    <string name="ezan_yakin">Stem van dichtbij</string>
+    <string name="ezan_sabah_notu">Bij Fajr geen geluid, de woorden worden getoond.</string>
+    <string name="oruc_soru">Vast u morgen?</string>
+    <string name="oruc_niyet">Ik heb de intentie om te vasten omwille van Allah</string>
+    <string name="ezber">Soera’s uit het hoofd leren</string>
+    <string name="ezber_hafiz">De reciteur reciteert</string>
+    <string name="ezber_sira">U bent aan de beurt</string>
 </resources>

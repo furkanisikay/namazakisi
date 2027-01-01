@@ -198,4 +198,16 @@
     <string name="tesbih_subhanallah">ሱብሓነላህ</string>
     <string name="tesbih_elhamdulillah">አልሐምዱሊላህ</string>
     <string name="tesbih_allahuekber">አላሁ አክበር</string>
+    <string name="rehber_not">ለመማር ብቻ ነው። በስክሪኑ ላይ ያለውን ኢማም ተከትለው አይስገዱ።</string>
+    <string name="ezan">አዛን</string>
+    <string name="ezan_sorusu">ሰዓቱ ሲገባ አዛን ይሰማ?</string>
+    <string name="ezan_yazi">ጽሑፍ ብቻ</string>
+    <string name="ezan_cami">የመስጂድ ድምፅ</string>
+    <string name="ezan_yakin">የቅርብ ድምፅ</string>
+    <string name="ezan_sabah_notu">በፈጅር ድምፅ የለም፤ ቃላቱ ይጻፋሉ።</string>
+    <string name="oruc_soru">ነገ ይጾማሉ?</string>
+    <string name="oruc_niyet">ለአላህ ብዬ ለመጾም ነይቻለሁ</string>
+    <string name="ezber">ሱራ ሒፍዝ</string>
+    <string name="ezber_hafiz">ቃሪኡ እያነበበ ነው</string>
+    <string name="ezber_sira">ተራው የእርስዎ ነው</string>
 </resources>

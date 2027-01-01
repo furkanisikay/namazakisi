@@ -198,4 +198,16 @@
     <string name="tesbih_subhanallah">सुब्हानल्लाह</string>
     <string name="tesbih_elhamdulillah">अल्हम्दुलिल्लाह</string>
     <string name="tesbih_allahuekber">अल्लाहु अकबर</string>
+    <string name="rehber_not">सिक्नका लागि मात्र। स्क्रिनका इमामको पछाडि नमाज नपढ्नुहोस्।</string>
+    <string name="ezan">अजान</string>
+    <string name="ezan_sorusu">समय भएपछि अजान सुनाउने?</string>
+    <string name="ezan_yazi">लेखाइ मात्र</string>
+    <string name="ezan_cami">मस्जिदको आवाज</string>
+    <string name="ezan_yakin">नजिकको आवाज</string>
+    <string name="ezan_sabah_notu">फज्रमा आवाज आउँदैन, शब्दहरू लेखिन्छन्।</string>
+    <string name="oruc_soru">के तपाईं भोलि रोजा बस्नुहुन्छ?</string>
+    <string name="oruc_niyet">म अल्लाहका लागि रोजा बस्ने नियत गर्छु</string>
+    <string name="ezber">सूरह कण्ठ गर्ने</string>
+    <string name="ezber_hafiz">कारी पढ्दै हुनुहुन्छ</string>
+    <string name="ezber_sira">अब तपाईंको पालो</string>
 </resources>

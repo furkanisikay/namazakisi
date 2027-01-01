@@ -198,4 +198,16 @@
     <string name="tesbih_subhanallah">Subhanallah</string>
     <string name="tesbih_elhamdulillah">Alhamdulillah</string>
     <string name="tesbih_allahuekber">Allahu akbar</string>
+    <string name="rehber_not">Mpo na koyekola kaka. Bosambela te nsima ya imam ya ekran.</string>
+    <string name="ezan">Adhan</string>
+    <string name="ezan_sorusu">Adhan eyokana ntango ngonga ekoki?</string>
+    <string name="ezan_yazi">Makomi kaka</string>
+    <string name="ezan_cami">Mongongo ya mosquée</string>
+    <string name="ezan_yakin">Mongongo ya pene</string>
+    <string name="ezan_sabah_notu">Na Fajr mongongo ezali te, maloba ekomamaka.</string>
+    <string name="oruc_soru">Bokokila bilei lobi?</string>
+    <string name="oruc_niyet">Nazwi mokano ya kokila bilei mpo na Allah</string>
+    <string name="ezber">Koyekola sura na motó</string>
+    <string name="ezber_hafiz">Motangi azali kotanga</string>
+    <string name="ezber_sira">Ngala na bino</string>
 </resources>

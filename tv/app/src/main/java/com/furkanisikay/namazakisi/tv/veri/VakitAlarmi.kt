@@ -8,7 +8,6 @@ import android.content.Intent
 import android.os.PowerManager
 import android.provider.Settings
 import com.furkanisikay.namazakisi.tv.cekirdek.Il
-import com.furkanisikay.namazakisi.tv.cekirdek.OzelGunler
 import com.furkanisikay.namazakisi.tv.cekirdek.PanoHesabi
 import com.furkanisikay.namazakisi.tv.cekirdek.Vakit
 import com.furkanisikay.namazakisi.tv.cekirdek.VakitHesabi
@@ -52,16 +51,19 @@ class VakitAlarmi : BroadcastReceiver() {
             val bolge = ZoneId.systemDefault()
             val il = KonumDeposu(context).seciliIl()?.takeIf { izinVar(context) && VakitHesabi.olusuyor(it, LocalDate.now(bolge)) }
             zamanla(context, EYLEM, il?.takeIf { ayar.vakitSahnesi }?.let { vakitAni(it, bolge) })
-            zamanla(context, SAHUR, il?.takeIf { ayar.sahur && it.turkiyede() }?.let { sahurAni(it, bolge, ozelGunler(context)) })
+            zamanla(context, SAHUR, il?.takeIf { ayar.sahur && it.turkiyede() }?.let {
+                val ozel = ozelGunler(context)
+                sahurAni(it, bolge) { gun -> ozel.ramazanMi(gun) || ayar.orucluMu(gun) }
+            })
         }
 
         /** Televizyon kapalıyken açılabiliyor mu: bir dakika sonra açmayı dener. */
         fun dene(context: Context) = zamanla(context, DENEME, System.currentTimeMillis() + 60_000)
 
-        /** Tablodaki sıradaki Ramazan gecesinin imsakından 45 dk öncesi. */
-        private fun sahurAni(il: Il, bolge: ZoneId, ozel: OzelGunler): Long? {
+        /** Sıradaki oruç gecesinin (Ramazan ya da "Evet" denen gün) imsakından 45 dk öncesi. */
+        private fun sahurAni(il: Il, bolge: ZoneId, orucluMu: (LocalDate) -> Boolean): Long? {
             val simdi = System.currentTimeMillis()
-            return generateSequence(LocalDate.now(bolge)) { it.plusDays(1) }.take(400).filter(ozel::ramazanMi)
+            return generateSequence(LocalDate.now(bolge)) { it.plusDays(1) }.take(400).filter(orucluMu)
                 .map { VakitHesabi.hesapla(il.lat, il.lng, it, il.hesap).imsak - PanoAyarlari.SAHUR_ONCESI_MS }
                 .firstOrNull { it > simdi }
         }

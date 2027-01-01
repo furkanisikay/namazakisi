@@ -198,4 +198,16 @@
     <string name="tesbih_subhanallah">Subhanallah</string>
     <string name="tesbih_elhamdulillah">Alhamdulillah</string>
     <string name="tesbih_allahuekber">Allahu akbar</string>
+    <string name="rehber_not">Nur zum Lernen. Beten Sie nicht hinter dem Imam auf dem Bildschirm.</string>
+    <string name="ezan">Adhan</string>
+    <string name="ezan_sorusu">Soll zu Beginn der Gebetszeit der Adhan erklingen?</string>
+    <string name="ezan_yazi">Nur Text</string>
+    <string name="ezan_cami">Aus der Moschee</string>
+    <string name="ezan_yakin">Nahe Stimme</string>
+    <string name="ezan_sabah_notu">Zum Fadschr kein Ton, die Worte werden angezeigt.</string>
+    <string name="oruc_soru">Fasten Sie morgen?</string>
+    <string name="oruc_niyet">Ich beabsichtige, um Allahs willen zu fasten</string>
+    <string name="ezber">Suren auswendig lernen</string>
+    <string name="ezber_hafiz">Der Rezitator trägt vor</string>
+    <string name="ezber_sira">Sie sind dran</string>
 </resources>

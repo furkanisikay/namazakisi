@@ -198,4 +198,16 @@
     <string name="tesbih_subhanallah">Subhanallah</string>
     <string name="tesbih_elhamdulillah">Alhamdulillah</string>
     <string name="tesbih_allahuekber">Allahu akbar</string>
+    <string name="rehber_not">Ni kwa ajili ya kujifunza tu. Usiswali nyuma ya imamu wa kwenye skrini.</string>
+    <string name="ezan">Adhana</string>
+    <string name="ezan_sorusu">Adhana isikike wakati unapoingia?</string>
+    <string name="ezan_yazi">Maandishi tu</string>
+    <string name="ezan_cami">Sauti ya msikitini</string>
+    <string name="ezan_yakin">Sauti ya karibu</string>
+    <string name="ezan_sabah_notu">Alfajiri hakuna sauti, maneno yanaandikwa.</string>
+    <string name="oruc_soru">Je, utafunga kesho?</string>
+    <string name="oruc_niyet">Nimenuia kufunga kwa ajili ya Allah</string>
+    <string name="ezber">Kuhifadhi sura</string>
+    <string name="ezber_hafiz">Msomaji anasoma</string>
+    <string name="ezber_sira">Zamu yako</string>
 </resources>

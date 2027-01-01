@@ -201,4 +201,16 @@
     <string name="tesbih_subhanallah">Субханаллах</string>
     <string name="tesbih_elhamdulillah">Елхамдулиллах</string>
     <string name="tesbih_allahuekber">Аллаху екбер</string>
+    <string name="rehber_not">Само за учење. Не клањајте за имамом на екрану.</string>
+    <string name="ezan">Езан</string>
+    <string name="ezan_sorusu">Да се езан огласи кад наступи време?</string>
+    <string name="ezan_yazi">Само текст</string>
+    <string name="ezan_cami">Звук из џамије</string>
+    <string name="ezan_yakin">Глас изблиза</string>
+    <string name="ezan_sabah_notu">На сабаху нема звука, речи се исписују.</string>
+    <string name="oruc_soru">Да ли сутра постите?</string>
+    <string name="oruc_niyet">Нијетим постити у име Аллаха</string>
+    <string name="ezber">Учење сура напамет</string>
+    <string name="ezber_hafiz">Хафиз учи</string>
+    <string name="ezber_sira">Ви сте на реду</string>
 </resources>

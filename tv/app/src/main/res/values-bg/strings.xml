@@ -198,4 +198,16 @@
     <string name="tesbih_subhanallah">Субханаллах</string>
     <string name="tesbih_elhamdulillah">Елхамдулиллах</string>
     <string name="tesbih_allahuekber">Аллаху екбер</string>
+    <string name="rehber_not">Само за учене. Не се молете зад имама на екрана.</string>
+    <string name="ezan">Езан</string>
+    <string name="ezan_sorusu">Да звучи ли езан, когато настъпи времето?</string>
+    <string name="ezan_yazi">Само текст</string>
+    <string name="ezan_cami">Звук от джамията</string>
+    <string name="ezan_yakin">Близък глас</string>
+    <string name="ezan_sabah_notu">При Фаджр няма звук, думите се изписват.</string>
+    <string name="oruc_soru">Ще говеете ли утре?</string>
+    <string name="oruc_niyet">Направих ният да говея заради Аллах</string>
+    <string name="ezber">Наизустяване на сури</string>
+    <string name="ezber_hafiz">Хафъзът чете</string>
+    <string name="ezber_sira">Ваш ред е</string>
 </resources>

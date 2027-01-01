@@ -195,4 +195,16 @@
     <string name="tesbih_subhanallah">Subhanallah</string>
     <string name="tesbih_elhamdulillah">Alhamdulillah</string>
     <string name="tesbih_allahuekber">Allahu akbar</string>
+    <string name="rehber_not">Yaa zãmsgã bal yĩnga. Da pʋʋs-y n tũ imaam sẽn be ekrã wã zugu ye.</string>
+    <string name="ezan">Adaan</string>
+    <string name="ezan_sorusu">Wakatã sã n ta, bɩ adaanã yi koɛɛg bɩ?</string>
+    <string name="ezan_yazi">Gʋlsg bala</string>
+    <string name="ezan_cami">Miisrã koɛɛga</string>
+    <string name="ezan_yakin">Koɛɛg sẽn pẽ</string>
+    <string name="ezan_sabah_notu">Fagir wakatẽ koɛɛg kae ye, gomdã gʋlsdame.</string>
+    <string name="oruc_soru">Y na n loeeda noor beoog bɩ?</string>
+    <string name="oruc_niyet">M maana niya n na n loe noor Wẽnd yĩnga</string>
+    <string name="ezber">Suur gãdb ne sũuri</string>
+    <string name="ezber_hafiz">Karmã karemdame</string>
+    <string name="ezber_sira">Yãmb sasa</string>
 </resources>

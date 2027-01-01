@@ -22,7 +22,7 @@ export interface GununBilgisi {
 }
 
 /** Anlamı kilit ekranına sığan sözler: [anlam anahtarı, okunan satırlar]. Ortasından başlayan ("ve …") satır girmez. */
-const SOZLER = [
+export const SOZLER = [
   ['tekbir', OKUMALAR.tekbir],
   ['subhaneke', OKUMALAR.subhaneke.slice(0, 2)],
   ['euzuBesmele', OKUMALAR.euzuBesmele],

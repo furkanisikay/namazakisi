@@ -204,4 +204,16 @@
     <string name="tesbih_subhanallah">Субханаллах</string>
     <string name="tesbih_elhamdulillah">Альхамдулілях</string>
     <string name="tesbih_allahuekber">Аллаху акбар</string>
+    <string name="rehber_not">Лише для навчання. Не моліться за імамом на екрані.</string>
+    <string name="ezan">Азан</string>
+    <string name="ezan_sorusu">Вмикати азан, коли настає час?</string>
+    <string name="ezan_yazi">Лише текст</string>
+    <string name="ezan_cami">Звук із мечеті</string>
+    <string name="ezan_yakin">Голос зблизька</string>
+    <string name="ezan_sabah_notu">На фаджр звуку немає, слова показуються на екрані.</string>
+    <string name="oruc_soru">Ви завтра постите?</string>
+    <string name="oruc_niyet">Я маю намір постити заради Аллага</string>
+    <string name="ezber">Заучування сур</string>
+    <string name="ezber_hafiz">Читець читає</string>
+    <string name="ezber_sira">Ваша черга</string>
 </resources>

@@ -12,13 +12,16 @@
  *     `hesapParametreleriOlustur` çıktısı + TV'ye giden özet (`tvHesapOzeti`). TS kaynağı
  *     `sucrase/register` ile doğrudan okunur (kopya mantık yok).
  *
- *  4. `tv/app/src/main/assets/tv-tablo.json` ← Ramazan aralıkları, bayramın ilk günleri, Türkçe
+ *  4. `tv/app/src/main/assets/tv-tablo.json` ← Ramazan aralıkları, bayramın ilk günleri, dinî günler, Türkçe
  *     sûre adları; `tv/app/src/test/resources/tv-ayet-fiksturu.json` ← günün ayeti ve bayram
  *     namazı örnekleri.
  *
  *  5. `tv/app/src/main/assets/ilceler.txt` ← ilçe merkezleri (OSM, ODbL) ve
  *     `tv/app/src/main/assets/ulke-hesap.json` ← ülke → hesap özeti: telefon bağlanmadan seçilen
  *     şehrin vakti telefonun ülke varsayılanıyla çıksın.
+ *
+ *  6. `tv/app/src/main/assets/tv-okuma.json` ← ezan, teşrik tekbiri, ezberlenen kısa sûreler, namaz
+ *     sözleri (Arapça + üç okunuş: Türkçe el yazımı, Latin, Kiril) ve Türkçe bilgi havuzu.
  *
  * İki taraf da kilitli: Kotlin `VakitHesabiTest` fikstürü kendi adhan2 hesabıyla,
  * jest `TvVakitParitesi.test.ts` aynı fikstürü telefonun servisiyle doğrular.
@@ -120,6 +123,52 @@ function main() {
   tabloVeAyet();
   fs.writeFileSync(path.join(KOK, 'tv/app/src/main/assets/ilceler.txt'), ilceMetni());
   fs.writeFileSync(path.join(KOK, 'tv/app/src/main/assets/ulke-hesap.json'), JSON.stringify(ulkeHesaplari()) + '\n');
+  fs.writeFileSync(path.join(KOK, 'tv/app/src/main/assets/tv-okuma.json'), JSON.stringify(okumalar(), null, 1) + '\n');
+}
+
+const EZAN = [
+  ['اَللَّهُ أَكْبَرُ، اَللَّهُ أَكْبَرُ', 'Allâhü ekber, Allâhü ekber'],
+  ['أَشْهَدُ أَنْ لَا إِلٰهَ إِلَّا اللَّهُ', 'Eşhedü en lâ ilâhe illallâh'],
+  ['أَشْهَدُ أَنَّ مُحَمَّدًا رَسُولُ اللَّهِ', 'Eşhedü enne Muhammeden Resûlullâh'],
+  ['حَيَّ عَلَى الصَّلَاةِ', 'Hayye ale’s-salâh'],
+  ['حَيَّ عَلَى الْفَلَاحِ', 'Hayye ale’l-felâh'],
+  ['اَلصَّلَاةُ خَيْرٌ مِنَ النَّوْمِ', 'es-Salâtü hayrun mine’n-nevm'],
+  ['لَا إِلٰهَ إِلَّا اللَّهُ', 'Lâ ilâhe illallâh'],
+];
+/** Buhârî, Ezân 8. */
+const EZAN_DUASI = [
+  'اَللَّهُمَّ رَبَّ هٰذِهِ الدَّعْوَةِ التَّامَّةِ وَالصَّلَاةِ الْقَائِمَةِ آتِ مُحَمَّدًا الْوَسِيلَةَ وَالْفَضِيلَةَ وَابْعَثْهُ مَقَامًا مَحْمُودًا الَّذِي وَعَدْتَهُ',
+  'Allâhümme Rabbe hâzihi’d-da‘veti’t-tâmme, ve’s-salâti’l-kâimeh, âti Muhammedeni’l-vesîlete ve’l-fazîleh, veb‘ashü makâmen Mahmûdeni’llezî va‘adteh',
+];
+/** Ailece ezberlenen sûreler: Fâtiha ve en kısalar. */
+const EZBER = ['fatiha', 'kevser', 'kafirun', 'ihlas', 'felak', 'nas'];
+
+/** Her metin [Arapça, Türkçe okunuş, Latin okunuş, Kiril okunuş]. */
+function okumalar() {
+  require('sucrase/register/ts');
+  const { OKUMALAR, OKUMA_ADLARI, SURE_NO } = require('../../src/core/rehber/okumalar.ts');
+  const { okunusLatin, okunusKiril } = require('../../src/core/rehber/okunus.ts');
+  const { SOZLER } = require('../../src/core/icerik/gununBilgisi.ts');
+  const { BILGI_HAVUZU } = require('../../src/core/data/bilgiHavuzu.ts');
+  const pencere = {};
+  require('vm').runInNewContext(fs.readFileSync(path.join(KOK, 'assets/rehber/ayetler.bin'), 'utf8'), { window: pencere });
+  const ayetler = JSON.parse(require('zlib').gunzipSync(Buffer.from(pencere.V3B.ayetler, 'base64'))).ar;
+  // Virgülde durulur: okunuş iki parçayı birbirine bağlamasın ("ekberullâhu" olmasın).
+  const durakli = (ar, okunus) => ar.split('، ').map(okunus).join(', ');
+  const satir = (ar, tr) => [ar, tr, durakli(ar, okunusLatin), durakli(ar, okunusKiril)];
+  const birlesik = (satirlar) => satir(satirlar.map((x) => x.ar).join(' '), satirlar.map((x) => x.tr).join(' '));
+  return {
+    ezan: EZAN.map(([ar, tr]) => satir(ar, tr)),
+    ezanDuasi: satir(...EZAN_DUASI),
+    tesrik: OKUMALAR.tesrik.map((x) => satir(x.ar, x.tr)),
+    sureler: EZBER.map((id) => ({
+      no: SURE_NO[id],
+      ad: satir(OKUMA_ADLARI[id][1], OKUMA_ADLARI[id][0]),
+      ayetler: OKUMALAR[id].map((x) => satir(ayetler[x.ayet], x.tr)),
+    })),
+    sozler: SOZLER.map(([anahtar, satirlar]) => [anahtar, ...birlesik(satirlar)]),
+    bilgiler: BILGI_HAVUZU.map((k) => [k.soru, k.cevap, k.kunye ?? 'TDV İslâm Ansiklopedisi']),
+  };
 }
 
 /** Satır: plaka, ilçe, enlem, boylam. İl merkezinin kendisi (`Merkez` ya da ille aynı ad) yazılmaz. */
@@ -172,7 +221,7 @@ function tabloVeAyet() {
   const { SURE_ADLARI_TR } = require('../../src/core/data/sureAdlari.ts');
   const { gununAyetiKaydi, ayetMealiOku } = require('../../src/core/icerik/gununAyeti.ts');
   const bayramlar = OZEL_GUNLER.map((g) => g.tarih).filter(bayramNamaziGunuMu);
-  const tablo = { ramazanlar: RAMAZAN_ARALIKLARI.map((r) => [r.baslangic, r.bitis]), bayramlar, sureler: SURE_ADLARI_TR };
+  const tablo = { ramazanlar: RAMAZAN_ARALIKLARI.map((r) => [r.baslangic, r.bitis]), bayramlar, gunler: Object.fromEntries(OZEL_GUNLER.map((g) => [g.tarih, g.tur])), sureler: SURE_ADLARI_TR };
   fs.writeFileSync(path.join(KOK, 'tv/app/src/main/assets/tv-tablo.json'), JSON.stringify(tablo, null, 1) + '\n');
 
   const ayetler = [];
@@ -263,4 +312,4 @@ function dunyaFiksturu() {
 
 if (require.main === module) main();
 
-module.exports = { ilceMetni, ulkeHesaplari };
+module.exports = { ilceMetni, ulkeHesaplari, okumalar };

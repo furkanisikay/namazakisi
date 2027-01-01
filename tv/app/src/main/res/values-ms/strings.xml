@@ -196,4 +196,16 @@
     <string name="tesbih_subhanallah">Subhanallah</string>
     <string name="tesbih_elhamdulillah">Alhamdulillah</string>
     <string name="tesbih_allahuekber">Allahu akbar</string>
+    <string name="rehber_not">Untuk belajar sahaja. Jangan solat mengikut imam di skrin.</string>
+    <string name="ezan">Azan</string>
+    <string name="ezan_sorusu">Mainkan azan apabila masuk waktu?</string>
+    <string name="ezan_yazi">Teks sahaja</string>
+    <string name="ezan_cami">Suara dari masjid</string>
+    <string name="ezan_yakin">Suara dekat</string>
+    <string name="ezan_sabah_notu">Tiada bunyi pada waktu Subuh, lafaznya dipaparkan.</string>
+    <string name="oruc_soru">Adakah anda berpuasa esok?</string>
+    <string name="oruc_niyet">Sahaja aku berpuasa kerana Allah Taala</string>
+    <string name="ezber">Hafazan surah</string>
+    <string name="ezber_hafiz">Qari sedang membaca</string>
+    <string name="ezber_sira">Giliran anda</string>
 </resources>

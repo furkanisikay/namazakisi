@@ -198,4 +198,16 @@
     <string name="tesbih_subhanallah">سبحان اللہ</string>
     <string name="tesbih_elhamdulillah">الحمد للہ</string>
     <string name="tesbih_allahuekber">اللہ اکبر</string>
+    <string name="rehber_not">صرف سکھن لئی اے۔ سکرین والے امام دے پچھے نماز نہ پڑھو۔</string>
+    <string name="ezan">اذان</string>
+    <string name="ezan_sorusu">ویلا ہون تے اذان سنائی جاوے؟</string>
+    <string name="ezan_yazi">صرف لکھت</string>
+    <string name="ezan_cami">مسجد دی آواز</string>
+    <string name="ezan_yakin">نیڑے دی آواز</string>
+    <string name="ezan_sabah_notu">فجر ویلے آواز نئیں آؤندی، لفظ لکھے جاندے نیں۔</string>
+    <string name="oruc_soru">تسیں کل روزہ رکھو گے؟</string>
+    <string name="oruc_niyet">میں اللہ لئی روزہ رکھن دی نیت کیتی</string>
+    <string name="ezber">سورت یاد کرنا</string>
+    <string name="ezber_hafiz">قاری پڑھ رہیا اے</string>
+    <string name="ezber_sira">ہن تہاڈی واری</string>
 </resources>

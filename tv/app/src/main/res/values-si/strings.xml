@@ -199,4 +199,16 @@
     <string name="tesbih_subhanallah">සුබ්හානල්ලාහ්</string>
     <string name="tesbih_elhamdulillah">අල්හම්දුලිල්ලාහ්</string>
     <string name="tesbih_allahuekber">අල්ලාහු අක්බර්</string>
+    <string name="rehber_not">ඉගෙනීම සඳහා පමණි. තිරයේ සිටින ඉමාම් පසුපස සලාත් ඉටු නොකරන්න.</string>
+    <string name="ezan">අදාන්</string>
+    <string name="ezan_sorusu">වේලාව එළඹුණු විට අදාන් වාදනය කරන්නද?</string>
+    <string name="ezan_yazi">අකුරු පමණි</string>
+    <string name="ezan_cami">මස්ජිදයේ හඬ</string>
+    <string name="ezan_yakin">ළඟ හඬ</string>
+    <string name="ezan_sabah_notu">ෆජ්ර් වේලාවේ හඬක් නැත, වචන ලියා පෙන්වයි.</string>
+    <string name="oruc_soru">ඔබ හෙට උපවාස කරනවාද?</string>
+    <string name="oruc_niyet">අල්ලාහ් වෙනුවෙන් උපවාස කිරීමට නිය්යත් කරමි</string>
+    <string name="ezber">සූරා කටපාඩම්</string>
+    <string name="ezber_hafiz">කාරිවරයා කියවයි</string>
+    <string name="ezber_sira">දැන් ඔබේ වාරය</string>
 </resources>

@@ -137,3 +137,11 @@ Kaynak bağlantısının adresi sayfadan alınmaz, ekranda sabittir. Android'de 
 - Tarayıcıda: `sayfa.html`'i `file://` ile aç, `window.ReactNativeWebView`'i (`injectedObjectJson`, `postMessage`) sahtele. Emülatör: `scripts/maestro/ozellik/29-namaz-rehberi.yaml` + `29b-…-devam.yaml` (pencere açıkken arkada duran sahne çizilmez, pil için; emülatör donarsa günlük kare klasöründeki `logcat.txt`'tedir).
 - Emülatör ekran kartını yazılımla taklit eder; hız yalnız gerçek telefonda ölçülür.
 - **Gerçek cihazda ve iPhone'da DOĞRULANMADI:** hız, ısınma, ses geçişleri.
+
+## Televizyon
+- **Televizyon aynı `sayfa.html`'i kullanır**, kumanda katmanı `tv/rehber/`'dedir ve sayfadaki öğe adlarına bağlıdır. Kaynakta öğe adı ya da `M` metin yolu değişirse televizyonu da dene (kurallar: [wear-tv](wear-tv.md)).
+- **Yavaş televizyonda figür hazır karelerden oynar (`tv/rehber/hazir.js`):** kumaşı işlemci hesaplar (sunucuda kare başına 11 ms, ucuz televizyonda tahminen bunun 6-10 katı), çözünürlük düşürmek bunu hızlandırmaz. Üst üste iki ölçüm 90 ms'yi aşarsa sayfa `yavas` olayını atar, seçim cihazda saklanır (`hafif`). Hangi karenin gösterileceğini aynı hareket planı söyler; ses, geri sarma ve işaretler değişmez. Yakın bakış canlı çizilir, yanındaki cemaat çizilmez.
+- **Televizyonda açılış küçük kareyle ölçülür (`hizOlc`):** tam boy ilk kare zayıf ekran kartında açılış sınırını (25 sn) doldurur ve rehber resimli yedeğe düşer. Küçük kare 60 ms'yi aşarsa doğrudan hazır karelere geçilir, yoksa çözünürlük ölçüme göre başlar. Yazılımla taklit edilen kartta (emülatör) ve daha önce yavaş çıkmış televizyonda 3B hiç çizilmez; sayfa 20 saniyede açılmazsa da bu yolla bir kez yeniden denenir.
+- **Figür, kıyafet, oda ya da hareket verisi değişince kareleri yeniden çek:** `node scripts/rehber/kareler.cjs` (figür başına ~9 dk) → `tv/rehber/kare-*.bin`. Eski kareler hata vermez, eski figürü gösterir.
+- **Televizyonda WebView'a `MATCH_PARENT` ölçüsü verilir:** Compose içine ölçüsüz konan WebView sayfanın yüksekliğini 0 sayar; `bottom`/`inset` ile yerleşen her şey (sahne, kartlar) kaybolur, tarayıcıdaki denemede görünmez.
+- **Büyük paketleri (`ayetler.bin`) Kotlin'de düzenli ifadeyle açma:** JVM testinde geçer, cihazda eşleşmedi; `mealAc` tırnaklara bakar.

@@ -198,4 +198,16 @@
     <string name="tesbih_subhanallah">సుబ్‌హానల్లాహ్</string>
     <string name="tesbih_elhamdulillah">అల్‌హమ్దులిల్లాహ్</string>
     <string name="tesbih_allahuekber">అల్లాహు అక్బర్</string>
+    <string name="rehber_not">నేర్చుకోవడానికి మాత్రమే. తెరపై ఉన్న ఇమామ్ వెనుక నమాజ్ చేయకండి.</string>
+    <string name="ezan">అజాన్</string>
+    <string name="ezan_sorusu">సమయం అయినప్పుడు అజాన్ వినిపించాలా?</string>
+    <string name="ezan_yazi">రాత మాత్రమే</string>
+    <string name="ezan_cami">మసీదు ధ్వని</string>
+    <string name="ezan_yakin">దగ్గరి స్వరం</string>
+    <string name="ezan_sabah_notu">ఫజ్ర్‌లో శబ్దం రాదు, మాటలు రాసి కనిపిస్తాయి.</string>
+    <string name="oruc_soru">రేపు ఉపవాసం ఉంటారా?</string>
+    <string name="oruc_niyet">అల్లాహ్ కోసం ఉపవాసం ఉండటానికి నియ్యత్ చేస్తున్నాను</string>
+    <string name="ezber">సూరా కంఠస్థం</string>
+    <string name="ezber_hafiz">ఖారీ చదువుతున్నారు</string>
+    <string name="ezber_sira">ఇప్పుడు మీ వంతు</string>
 </resources>

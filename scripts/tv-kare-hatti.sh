@@ -59,10 +59,11 @@ kare() {
 tus() { adb shell input keyevent "$1"; sleep "${2:-1}"; }
 
 # --- Tohum: Istanbul secili, izin sorusu gecilmis; $1 = gorunum (GOK|DUNYA|AYET|SADE) ---
+EK_AYAR="" # tohuma eklenecek ayar satirlari (shared_prefs XML)
 tohumla() {
   adb shell am force-stop "$PAKET"
   printf '%s' "<?xml version='1.0' encoding='utf-8' standalone='yes' ?><map><string name=\"il_plaka\">34</string></map>" > /tmp/namazakisi_tv.xml
-  printf '%s' "<?xml version='1.0' encoding='utf-8' standalone='yes' ?><map><string name=\"gorunum\">${1:-GOK}</string><boolean name=\"izin_soruldu\" value=\"true\" /></map>" > /tmp/namazakisi_tv_ayar.xml
+  printf '%s' "<?xml version='1.0' encoding='utf-8' standalone='yes' ?><map><string name=\"gorunum\">${1:-GOK}</string><boolean name=\"izin_soruldu\" value=\"true\" />$EK_AYAR</map>" > /tmp/namazakisi_tv_ayar.xml
   adb shell run-as "$PAKET" mkdir -p shared_prefs
   local d
   for d in namazakisi_tv namazakisi_tv_ayar; do
@@ -70,13 +71,31 @@ tohumla() {
     adb shell run-as "$PAKET" cp "/data/local/tmp/$d.xml" "shared_prefs/$d.xml"
   done
 }
+# Uygulama one gelmediyse nedenini yazar ve bir kez daha acar.
+baslat() {
+  adb shell am start -W -n "$PAKET/$SINIF.ui.PanoActivity" "$@" >/dev/null
+  sleep 2
+  adb shell dumpsys activity activities | grep -i "ResumedActivity" | grep -q "$PAKET" && return 0
+  echo "UYARI: uygulama one gelmedi ($*)"
+  adb logcat -b crash -d | tail -30 || true
+  adb logcat -d -s ActivityManager:I ActivityTaskManager:I | tail -25 || true
+  adb shell am start -W -n "$PAKET/$SINIF.ui.PanoActivity" "$@" >/dev/null
+}
 # Panoyu istenen anda acar: ac <yerel tarih-saat> [gorunum]
 ac() {
   tohumla "${2:-GOK}"
-  adb shell am start -W -n "$PAKET/$SINIF.ui.PanoActivity" --es an "$1" >/dev/null
-  sleep 4
+  baslat --es an "$1"
+  sleep 2
+}
+# Bir ekrani dogrudan acar (deneme derlemesine ozel `ekran` = PanoActivity.Ekran adi): menu sirasina bagli degil.
+ekran() { # ekran <AD> [an] [bekleme]
+  tohumla
+  baslat --es an "${2:-$IKINDI}" --es ekran "$1"
+  sleep "$((${3:-4} > 2 ? ${3:-4} - 2 : 0))"
 }
 IKINDI=2026-12-29T16:12:00
+# Baslaticinin tanitim penceresi uygulamanin onune geciyordu.
+adb shell pm disable-user --user 0 com.google.android.tvlauncher || true
 
 # --- Ilk acilis: sehir onerisi (saat diliminden) -> baska sehir -> arama -> onay -> izin sorusu ---
 adb shell am start -W -n "$PAKET/$SINIF.ui.PanoActivity" --es an "$IKINDI"
@@ -105,10 +124,20 @@ ac "$IKINDI" SADE && tus KEYCODE_BACK && { kare 15-gorunum-sade 1 || true; }
 ac 2027-02-20T17:30:00 SADE && tus KEYCODE_BACK && { kare 15b-sade-ramazan 1 || true; }
 ac 2027-02-20T14:00:00 && { kare 10b-ramazan-menu 1 || true; }
 ac 2026-12-29T17:52:00 && { kare 16-vakit-girdi 0 || true; }
+# Ezan yalniz vaktin girdigi anda baslar (aksam 17.51): birkac saniye oncesinden acilir.
+EK_AYAR='<string name="ezan">CAMI</string>'
+ac 2026-12-29T17:50:50 && { kare 16b-ezan-okunuyor 24 || true; kare 16c-ezan-duasi 100 || true; }
+EK_AYAR='<string name="ezan">YAZI</string>'
+ac 2026-12-30T06:48:50 && { kare 16d-sabah-ezani-yazi 66 || true; }
+EK_AYAR=""
 ac 2027-02-20T18:30:00 && { kare 17-iftar 0 || true; }
 ac 2027-02-20T05:45:00 && { kare 18-sahur 0 || true; }
 ac 2027-01-01T12:30:00 && { kare 19-cuma 0 || true; }
 ac 2027-03-09T07:15:00 && { kare 20-bayram 0 || true; }
+ac 2027-05-16T06:00:00 && { kare 20b-kurban-bayrami 0 || true; }
+ac 2027-02-20T20:25:00 && { kare 20c-teravih 0 || true; }
+ac 2026-12-30T20:30:00 && { kare 20d-oruc-sorusu 0 || true; }
+ac 2027-05-17T14:00:00 && { kare 20e-tesrik-menu 0 || true; }
 ac 2026-12-29T23:40:00 && tus KEYCODE_BACK && { kare 21-gece 3 || true; }
 ac 2026-12-29T07:10:00 && tus KEYCODE_BACK && { kare 22-sabah 1 || true; }
 
@@ -123,7 +152,7 @@ kare 23-vakit-olusmuyor 4 || true
 
 # --- Menuden acilan ekranlar. Deneme derlemesinde kose dugmesi hep var; pencere yalniz destekleyen cihazda acilir. ---
 KOSE=$(adb shell pm list features | grep -c picture_in_picture || true)
-# Sira: 0 birlikte, (Ramazan'a bir hafta kala imsakiye), 1 izleme, 2 rehber, 3 kible, 4 kose, 5 gorunum, 6 ayarlar.
+# Sira (olagan gun): 0 birlikte, 1 rehber, 2 ezber, 3 izleme, 4 kose, 5 gorunum, 6 ayarlar. Ozel gunde basa en cok iki kutu gelir.
 menu() { # menu <kacinci dugme> [an]
   ac "${2:-$IKINDI}"
   local i
@@ -143,46 +172,77 @@ else
   adb shell am start -W -n "$PAKET/$SINIF.ui.PanoActivity" --es an "$IKINDI" --ez kose true >/dev/null
   kare 32-kose-icerigi 4 || true
 fi
-menu 2
-kare 33-rehber 0 || true
-tus KEYCODE_DPAD_CENTER 8
+# Hareketli rehber (WebView). Emulator ekran karti yazilimdir: kare suresi loga yazilir, hiz olcusu sayilmaz.
+adb logcat -c || true
+adb shell dumpsys webviewupdate | grep -i "current webview" || true
+ekran REHBER "$IKINDI" 1
+kare 33a-rehber-aciliyor 0 || true
+kare 33-rehber 24 || true
+tus KEYCODE_DPAD_CENTER 12
 kare 34-rehber-oynuyor 0 || true
-tus KEYCODE_DPAD_CENTER
-tus KEYCODE_DPAD_UP
-# Yukari, resme en yakin dugmeye gider: soldan saga dilde "Erkek/Kadin", sagdan solada "Bastan sona".
-[ "$ILERI" = KEYCODE_DPAD_LEFT ] && tus "$ILERI"
-tus KEYCODE_DPAD_CENTER 2
-kare 34b-rehber-kadin 0 || true
-menu 1
+kare 34b-rehber-devam 20 || true
+adb logcat -d -s Rehber:I chromium:I AndroidRuntime:E | tail -40 || true
+menu 3
 kare 37-izleme-bir-saat 0 || true
 tus "$ILERI"
 kare 37b-izleme-iki-saat 0 || true
-menu 1 2026-12-29T16:35:00
+ekran IZLE 2026-12-29T16:35:00 3
 kare 37c-izleme-kerahat 0 || true
-menu 3
+ekran KIBLE
 kare 38-kible 0 || true
 # Yon odanin yonudur: her dilde sag tus.
 # Ilk basis yalniz oku gosterir.
 for _ in 1 2 3 4; do tus KEYCODE_DPAD_RIGHT 0.5; done
 kare 38b-kible-cevrildi 1 || true
-menu 1 2027-02-20T14:00:00
+ekran IMSAKIYE 2027-02-20T14:00:00
 kare 39-imsakiye 0 || true
+# Ezan secimi: soru, secenek, onay.
+ekran EZAN
+kare 70-ezan-secimi 0 || true
+tus "$ILERI"; tus "$ILERI"
+tus KEYCODE_DPAD_CENTER 2
+kare 70b-ezan-onay 0 || true
+ekran HUTBE 2027-01-01T12:30:00 8
+kare 71-hutbe 0 || true
+tus KEYCODE_DPAD_CENTER 8
+kare 71b-hutbe-okuma 0 || true
+ekran TERAVIH 2027-02-20T20:25:00
+tus KEYCODE_DPAD_CENTER 1; tus KEYCODE_DPAD_CENTER 1
+kare 72-teravih 1 || true
+ekran TESRIK 2027-05-17T14:00:00
+kare 73-tesrik 0 || true
+ekran NIYET 2026-12-30T20:30:00
+kare 74-oruc-niyeti 0 || true
+ekran EZBER
+kare 75-ezber-secimi 0 || true
+tus KEYCODE_DPAD_CENTER 6
+kare 75b-ezber-hafiz 0 || true
+for _ in 1 2 3 4 5 6 7 8 9; do tus KEYCODE_DPAD_RIGHT 0.5; done
+kare 75c-ezber-gizli 3 || true
+ekran YAZ
+kare 76-bize-yazin 0 || true
+ac "$IKINDI"
+tus "$ILERI"; tus "$ILERI"
+kare 10c-menu-odak 0 || true
 menu 5
 kare 35-gorunum-secimi 40 || true
 AYAR_SIRASI=6
 # Sahurda acilma: izin sorusu, sonra izin verilmis haliyle deneme ekrani.
 menu "$AYAR_SIRASI"
-for _ in 1 2 3 4 5; do tus KEYCODE_DPAD_DOWN 0.4; done
+for _ in 1 2 3 4 5 6; do tus KEYCODE_DPAD_DOWN 0.4; done
 tus KEYCODE_DPAD_CENTER 2
 kare 36b-sahur-izni 0 || true
 adb shell appops set "$PAKET" SYSTEM_ALERT_WINDOW allow || true
 menu "$AYAR_SIRASI"
-for _ in 1 2 3 4 5; do tus KEYCODE_DPAD_DOWN 0.4; done
+for _ in 1 2 3 4 5 6; do tus KEYCODE_DPAD_DOWN 0.4; done
 tus KEYCODE_DPAD_CENTER 2
 kare 36c-sahur-deneyin 0 || true
 adb shell appops set "$PAKET" SYSTEM_ALERT_WINDOW default || true
 menu "$AYAR_SIRASI"
 kare 36-ayarlar 0 || true
+for _ in 1 2 3 4 5 6 7 8 9 10; do tus KEYCODE_DPAD_DOWN 0.3; done
+kare 36d-ayarlar-son 0 || true
+for _ in 1 2 3 4 5 6 7 8 9 10; do tus KEYCODE_DPAD_UP 0.3; done
 
 # --- Cihaz agi v2 UCTAN UCA (telefonu taklit eden SIFRELI istemci, curl DEGIL).
 # Ayarlar -> "Telefonunuz" (ilk odak) -> QR. Debug derleme QR metnini loga yazar (TvSunucusu);
@@ -291,10 +351,11 @@ adb shell screenrecord --time-limit 30 /sdcard/birlikte.mp4 || true
 sleep 1
 adb pull /sdcard/birlikte.mp4 "$VIDEO/tv-birlikte.mp4" >/dev/null 2>&1 || echo "UYARI: birlikte videosu alinamadi"
 kare 31b-birlikte-namaz 1 || true
-# Namaz ekraninda bir tus duayi getirir, bes saniye sonra tesbihat baslar.
+# Namaz ekraninda bir tus duayi ve sonraki adimlari getirir.
 tus KEYCODE_DPAD_CENTER 1
 kare 31c-kabul-duasi 1 || true
-kare 31d-tesbihat 12 || true
+tus KEYCODE_DPAD_CENTER 12
+kare 31d-tesbihat 8 || true
 # Ikinci kayit: gorunum secimi ve ayarlar.
 ac "$IKINDI"
 adb shell rm -f /sdcard/menu.mp4 || true
@@ -310,6 +371,25 @@ tus KEYCODE_DPAD_CENTER 4
 wait "$KAYIT" || true
 sleep 1
 adb pull /sdcard/menu.mp4 "$VIDEO/tv-menu.mp4" >/dev/null 2>&1 || echo "UYARI: menu videosu alinamadi"
+# Ucuncu kayit: hareketli rehber; dorduncu: ezan.
+ekran REHBER "$IKINDI" 20
+adb shell rm -f /sdcard/rehber.mp4 || true
+adb shell screenrecord --time-limit 40 /sdcard/rehber.mp4 &
+KAYIT=$!
+sleep 1.5
+tus KEYCODE_DPAD_CENTER 2
+wait "$KAYIT" || true
+adb pull /sdcard/rehber.mp4 "$VIDEO/tv-rehber.mp4" >/dev/null 2>&1 || echo "UYARI: rehber videosu alinamadi"
+adb logcat -b crash -d | tail -40 || true
+adb logcat -d | grep -E "ActivityManager|ActivityTaskManager|ANR|chromium" | tail -30 || true
+adb logcat -c || true
+EK_AYAR='<string name="ezan">YAKIN</string>'
+ac 2026-12-29T17:50:50
+adb shell rm -f /sdcard/ezan.mp4 || true
+adb shell screenrecord --time-limit 30 /sdcard/ezan.mp4 || true
+adb pull /sdcard/ezan.mp4 "$VIDEO/tv-ezan.mp4" >/dev/null 2>&1 || echo "UYARI: ezan videosu alinamadi"
+adb logcat -d -s AndroidRuntime:E ActivityManager:I ActivityTaskManager:I | tail -40 || true
+EK_AYAR=""
 adb shell settings put global animator_duration_scale 0 || true
 
 ls -la "$CIKIS"

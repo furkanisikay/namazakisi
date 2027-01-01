@@ -209,4 +209,20 @@
     <string name="sahur_deneyin">Şimdi deneyin</string>
     <string name="sahur_kapatin">Televizyonu şimdi kapatın</string>
     <string name="sahur_kapatin_alt">Bir dakika sonra kendiliğinden açılması gerekir.</string>
+    <!-- Hareketli namaz rehberi; kalan yazılar telefonun sözlüğünden gelir -->
+    <string name="rehber_not">Öğrenmek içindir. Ekrandaki imama uyarak namaz kılınmaz.</string>
+    <!-- Ezan -->
+    <string name="ezan">Ezan</string>
+    <string name="ezan_sorusu">Vakit girince ezan okunsun mu?</string>
+    <string name="ezan_yazi">Yalnız yazı</string>
+    <string name="ezan_cami">Cami sesi</string>
+    <string name="ezan_yakin">Yakın ses</string>
+    <string name="ezan_sabah_notu">Sabah ses çıkmaz, sözleri yazılır.</string>
+    <!-- Oruç -->
+    <string name="oruc_soru">Yarın oruçlu musunuz?</string>
+    <string name="oruc_niyet">Niyet ettim Allah rızası için oruç tutmaya</string>
+    <!-- Sûre ezberi: hafız okur, sonra aile tekrar eder -->
+    <string name="ezber">Sûre ezberi</string>
+    <string name="ezber_hafiz">Hafız okuyor</string>
+    <string name="ezber_sira">Sıra sizde</string>
 </resources>

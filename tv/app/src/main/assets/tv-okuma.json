@@ -1,0 +1,753 @@
+{
+ "ezan": [
+  [
+   "اَللَّهُ أَكْبَرُ، اَللَّهُ أَكْبَرُ",
+   "Allâhü ekber, Allâhü ekber",
+   "Allahu akbar, Allahu akbar",
+   "Аллаху акбар, Аллаху акбар"
+  ],
+  [
+   "أَشْهَدُ أَنْ لَا إِلٰهَ إِلَّا اللَّهُ",
+   "Eşhedü en lâ ilâhe illallâh",
+   "Ashhadu an lā ilāha illa llah",
+   "Ашхаду ан ла̄ ила̄ха илла ллах"
+  ],
+  [
+   "أَشْهَدُ أَنَّ مُحَمَّدًا رَسُولُ اللَّهِ",
+   "Eşhedü enne Muhammeden Resûlullâh",
+   "Ashhadu anna muḥammadan rasūlu llah",
+   "Ашхаду анна мухаммадан расӯлу ллах"
+  ],
+  [
+   "حَيَّ عَلَى الصَّلَاةِ",
+   "Hayye ale’s-salâh",
+   "Ḥayya ʿala ṣ-ṣalāh",
+   "Хаййа ъала с-сала̄х"
+  ],
+  [
+   "حَيَّ عَلَى الْفَلَاحِ",
+   "Hayye ale’l-felâh",
+   "Ḥayya ʿala l-falāḥ",
+   "Хаййа ъала л-фала̄х"
+  ],
+  [
+   "اَلصَّلَاةُ خَيْرٌ مِنَ النَّوْمِ",
+   "es-Salâtü hayrun mine’n-nevm",
+   "Aṣ-ṣalātu khayrun mina n-nawm",
+   "Ас-сала̄ту хайрун мина н-навм"
+  ],
+  [
+   "لَا إِلٰهَ إِلَّا اللَّهُ",
+   "Lâ ilâhe illallâh",
+   "Lā ilāha illa llah",
+   "Ла̄ ила̄ха илла ллах"
+  ]
+ ],
+ "ezanDuasi": [
+  "اَللَّهُمَّ رَبَّ هٰذِهِ الدَّعْوَةِ التَّامَّةِ وَالصَّلَاةِ الْقَائِمَةِ آتِ مُحَمَّدًا الْوَسِيلَةَ وَالْفَضِيلَةَ وَابْعَثْهُ مَقَامًا مَحْمُودًا الَّذِي وَعَدْتَهُ",
+  "Allâhümme Rabbe hâzihi’d-da‘veti’t-tâmme, ve’s-salâti’l-kâimeh, âti Muhammedeni’l-vesîlete ve’l-fazîleh, veb‘ashü makâmen Mahmûdeni’llezî va‘adteh",
+  "Allahumma rabba hādhihi d-daʿwati t-tāmmati waṣ-ṣalāti l-qāʾimati āti muḥammadan al-wasīlata wal-faḍīlata wabʿathhu maqāman maḥmūdan alladhī waʿadtah",
+  "Аллахумма рабба ха̄зихи д-даъвати т-та̄ммати вас-сала̄ти л-къа̄ъимати а̄ти мухаммадан ал-васӣлата вал-фадӣлата вабъасху макъа̄ман махмӯдан аллазӣ ваъадтах"
+ ],
+ "tesrik": [
+  [
+   "اَللَّهُ أَكْبَرُ اَللَّهُ أَكْبَرُ",
+   "Allâhü ekber, Allâhü ekber",
+   "Allahu akbaru llahu akbar",
+   "Аллаху акбару ллаху акбар"
+  ],
+  [
+   "لَا إِلٰهَ إِلَّا اللَّهُ وَاللَّهُ أَكْبَرُ",
+   "lâ ilâhe illallâhü vallâhü ekber",
+   "Lā ilāha illa llahu wallahu akbar",
+   "Ла̄ ила̄ха илла ллаху валлаху акбар"
+  ],
+  [
+   "اَللَّهُ أَكْبَرُ وَلِلَّهِ الْحَمْدُ",
+   "Allâhü ekber ve lillâhi’l-hamd",
+   "Allahu akbaru walillahi l-ḥamd",
+   "Аллаху акбару валиллахи л-хамд"
+  ]
+ ],
+ "sureler": [
+  {
+   "no": 1,
+   "ad": [
+    "اَلْفَاتِحَةُ",
+    "Fâtiha",
+    "Al-fātiḥah",
+    "Ал-фа̄тихах"
+   ],
+   "ayetler": [
+    [
+     "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ",
+     "Bismillâhi’r-rahmâni’r-rahîm",
+     "Bismi llahi r-raḥmāni r-raḥīm",
+     "Бисми ллахи р-рахма̄ни р-рахӣм"
+    ],
+    [
+     "ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَٰلَمِينَ",
+     "Elhamdü lillâhi rabbi’l-âlemîn",
+     "Al-ḥamdu lillahi rabbi l-ʿālamīn",
+     "Ал-хамду лиллахи рабби л-ъа̄ламӣн"
+    ],
+    [
+     "ٱلرَّحْمَٰنِ ٱلرَّحِيمِ",
+     "Er-rahmâni’r-rahîm",
+     "Ar-raḥmāni r-raḥīm",
+     "Ар-рахма̄ни р-рахӣм"
+    ],
+    [
+     "مَٰلِكِ يَوْمِ ٱلدِّينِ",
+     "Mâliki yevmi’d-dîn",
+     "Māliki yawmi d-dīn",
+     "Ма̄лики йавми д-дӣн"
+    ],
+    [
+     "إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ",
+     "İyyâke na‘büdü ve iyyâke nesteîn",
+     "Iyyāka naʿbudu waʾiyyāka nastaʿīn",
+     "Иййа̄ка наъбуду ваъиййа̄ка настаъӣн"
+    ],
+    [
+     "ٱهْدِنَا ٱلصِّرَٰطَ ٱلْمُسْتَقِيمَ",
+     "İhdine’s-sırâta’l-müstekîm",
+     "Ihdina ṣ-ṣirāṭa l-mustaqīm",
+     "Ихдина с-сира̄та л-мустакъӣм"
+    ],
+    [
+     "صِرَٰطَ ٱلَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ ٱلْمَغْضُوبِ عَلَيْهِمْ وَلَا ٱلضَّآلِّينَ",
+     "Sırâtallezîne en‘amte aleyhim gayri’l-mağdûbi aleyhim ve le’d-dâllîn",
+     "Ṣirāṭa lladhīna anʿamta ʿalayhim ghayri l-maghḍūbi ʿalayhim wala ḍ-ḍāllīn",
+     "Сира̄та ллазӣна анъамта ъалайхим гъайри л-магъдӯби ъалайхим вала д-да̄ллӣн"
+    ]
+   ]
+  },
+  {
+   "no": 108,
+   "ad": [
+    "اَلْكَوْثَرُ",
+    "Kevser",
+    "Al-kawthar",
+    "Ал-кавсар"
+   ],
+   "ayetler": [
+    [
+     "إِنَّآ أَعْطَيْنَٰكَ ٱلْكَوْثَرَ",
+     "İnnâ a‘taynâke’l-kevser",
+     "Innā aʿṭaynāka l-kawthar",
+     "Инна̄ аътайна̄ка л-кавсар"
+    ],
+    [
+     "فَصَلِّ لِرَبِّكَ وَٱنْحَرْ",
+     "Fe salli li rabbike venhar",
+     "Faṣalli lirabbika wanḥar",
+     "Фасалли лираббика ванхар"
+    ],
+    [
+     "إِنَّ شَانِئَكَ هُوَ ٱلْأَبْتَرُ",
+     "İnne şânieke hüve’l-ebter",
+     "Inna shāniʾaka huwa l-abtar",
+     "Инна ша̄ниъака хува л-абтар"
+    ]
+   ]
+  },
+  {
+   "no": 109,
+   "ad": [
+    "اَلْكَافِرُونَ",
+    "Kâfirûn",
+    "Al-kāfirūn",
+    "Ал-ка̄фирӯн"
+   ],
+   "ayetler": [
+    [
+     "قُلْ يَٰٓأَيُّهَا ٱلْكَٰفِرُونَ",
+     "Kul yâ eyyühe’l-kâfirûn",
+     "Qul yāʾayyuha l-kāfirūn",
+     "Къул йа̄ъаййуха л-ка̄фирӯн"
+    ],
+    [
+     "لَآ أَعْبُدُ مَا تَعْبُدُونَ",
+     "Lâ a‘büdü mâ ta‘büdûn",
+     "Lā aʿbudu mā taʿbudūn",
+     "Ла̄ аъбуду ма̄ таъбудӯн"
+    ],
+    [
+     "وَلَآ أَنتُمْ عَٰبِدُونَ مَآ أَعْبُدُ",
+     "Ve lâ entüm âbidûne mâ a‘büd",
+     "Walā antum ʿābidūna mā aʿbud",
+     "Вала̄ антум ъа̄бидӯна ма̄ аъбуд"
+    ],
+    [
+     "وَلَآ أَنَا۠ عَابِدٌ مَّا عَبَدتُّمْ",
+     "Ve lâ ene âbidün mâ abedtüm",
+     "Walā anā ʿābidun mā ʿabattum",
+     "Вала̄ ана̄ ъа̄бидун ма̄ ъабаттум"
+    ],
+    [
+     "وَلَآ أَنتُمْ عَٰبِدُونَ مَآ أَعْبُدُ",
+     "Ve lâ entüm âbidûne mâ a‘büd",
+     "Walā antum ʿābidūna mā aʿbud",
+     "Вала̄ антум ъа̄бидӯна ма̄ аъбуд"
+    ],
+    [
+     "لَكُمْ دِينُكُمْ وَلِىَ دِينِ",
+     "Leküm dînüküm ve liye dîn",
+     "Lakum dīnukum waliya dīn",
+     "Лакум дӣнукум валийа дӣн"
+    ]
+   ]
+  },
+  {
+   "no": 112,
+   "ad": [
+    "اَلْإِخْلَاصُ",
+    "İhlâs",
+    "Al-ikhlāṣ",
+    "Ал-ихла̄с"
+   ],
+   "ayetler": [
+    [
+     "قُلْ هُوَ ٱللَّهُ أَحَدٌ",
+     "Kul hüvallâhü ehad",
+     "Qul huwa llahu aḥad",
+     "Къул хува ллаху ахад"
+    ],
+    [
+     "ٱللَّهُ ٱلصَّمَدُ",
+     "Allâhü’s-samed",
+     "Allahu ṣ-ṣamad",
+     "Аллаху с-самад"
+    ],
+    [
+     "لَمْ يَلِدْ وَلَمْ يُولَدْ",
+     "Lem yelid ve lem yûled",
+     "Lam yalid walam yūlad",
+     "Лам йалид валам йӯлад"
+    ],
+    [
+     "وَلَمْ يَكُن لَّهُۥ كُفُوًا أَحَدٌۢ",
+     "Ve lem yekün lehû küfüven ehad",
+     "Walam yakun lahū kufuwan aḥad",
+     "Валам йакун лахӯ куфуван ахад"
+    ]
+   ]
+  },
+  {
+   "no": 113,
+   "ad": [
+    "اَلْفَلَقُ",
+    "Felak",
+    "Al-falaq",
+    "Ал-фалакъ"
+   ],
+   "ayetler": [
+    [
+     "قُلْ أَعُوذُ بِرَبِّ ٱلْفَلَقِ",
+     "Kul eûzü bi rabbi’l-felak",
+     "Qul aʿūdhu birabbi l-falaq",
+     "Къул аъӯзу бирабби л-фалакъ"
+    ],
+    [
+     "مِن شَرِّ مَا خَلَقَ",
+     "Min şerri mâ halak",
+     "Min sharri mā khalaq",
+     "Мин шарри ма̄ халакъ"
+    ],
+    [
+     "وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ",
+     "Ve min şerri gâsikın izâ vekab",
+     "Wamin sharri ghāsiqin idhā waqab",
+     "Вамин шарри гъа̄сикъин иза̄ вакъаб"
+    ],
+    [
+     "وَمِن شَرِّ ٱلنَّفَّٰثَٰتِ فِى ٱلْعُقَدِ",
+     "Ve min şerri’n-neffâsâti fi’l-ukad",
+     "Wamin sharri n-naffāthāti fi l-ʿuqad",
+     "Вамин шарри н-наффа̄са̄ти фи л-ъукъад"
+    ],
+    [
+     "وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ",
+     "Ve min şerri hâsidin izâ hased",
+     "Wamin sharri ḥāsidin idhā ḥasad",
+     "Вамин шарри ха̄сидин иза̄ хасад"
+    ]
+   ]
+  },
+  {
+   "no": 114,
+   "ad": [
+    "اَلنَّاسُ",
+    "Nâs",
+    "An-nās",
+    "Ан-на̄с"
+   ],
+   "ayetler": [
+    [
+     "قُلْ أَعُوذُ بِرَبِّ ٱلنَّاسِ",
+     "Kul eûzü bi rabbi’n-nâs",
+     "Qul aʿūdhu birabbi n-nās",
+     "Къул аъӯзу бирабби н-на̄с"
+    ],
+    [
+     "مَلِكِ ٱلنَّاسِ",
+     "Meliki’n-nâs",
+     "Maliki n-nās",
+     "Малики н-на̄с"
+    ],
+    [
+     "إِلَٰهِ ٱلنَّاسِ",
+     "İlâhi’n-nâs",
+     "Ilāhi n-nās",
+     "Ила̄хи н-на̄с"
+    ],
+    [
+     "مِن شَرِّ ٱلْوَسْوَاسِ ٱلْخَنَّاسِ",
+     "Min şerri’l-vesvâsi’l-hannâs",
+     "Min sharri l-waswāsi l-khannās",
+     "Мин шарри л-васва̄си л-ханна̄с"
+    ],
+    [
+     "ٱلَّذِى يُوَسْوِسُ فِى صُدُورِ ٱلنَّاسِ",
+     "Ellezî yüvesvisü fî sudûri’n-nâs",
+     "Alladhī yuwaswisu fī ṣudūri n-nās",
+     "Аллазӣ йувасвису фӣ судӯри н-на̄с"
+    ],
+    [
+     "مِنَ ٱلْجِنَّةِ وَٱلنَّاسِ",
+     "Mine’l-cinneti ve’n-nâs",
+     "Mina l-jinnati wan-nās",
+     "Мина л-джиннати ван-на̄с"
+    ]
+   ]
+  }
+ ],
+ "sozler": [
+  [
+   "tekbir",
+   "اَللَّهُ أَكْبَرُ",
+   "Allâhü ekber",
+   "Allahu akbar",
+   "Аллаху акбар"
+  ],
+  [
+   "subhaneke",
+   "سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ وَتَبَارَكَ اسْمُكَ وَتَعَالَى جَدُّكَ",
+   "Sübhânekellâhümme ve bihamdik ve tebârekesmük, ve teâlâ ceddük",
+   "Subḥānaka llahumma wabiḥamdika watabāraka smuka wataʿālā jadduk",
+   "Субха̄нака ллахумма вабихамдика ватаба̄рака смука ватаъа̄ла̄ джаддук"
+  ],
+  [
+   "euzuBesmele",
+   "أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ بِسْمِ اللَّهِ الرَّحْمٰنِ الرَّحِيمِ",
+   "Eûzü billâhi mine’ş-şeytâni’r-racîm Bismillâhi’r-rahmâni’r-rahîm",
+   "Aʿūdhu billahi mina sh-shayṭāni r-rajīmi bismi llahi r-raḥmāni r-raḥīm",
+   "Аъӯзу биллахи мина ш-шайта̄ни р-раджӣми бисми ллахи р-рахма̄ни р-рахӣм"
+  ],
+  [
+   "amin",
+   "آمِينَ",
+   "Âmîn",
+   "Āmīn",
+   "А̄мӣн"
+  ],
+  [
+   "ruku",
+   "سُبْحَانَ رَبِّيَ الْعَظِيمِ",
+   "Sübhâne rabbiye’l-azîm",
+   "Subḥāna rabbiya l-ʿaẓīm",
+   "Субха̄на раббийа л-ъазӣм"
+  ],
+  [
+   "semi",
+   "سَمِعَ اللَّهُ لِمَنْ حَمِدَهُ",
+   "Semiallâhü limen hamideh",
+   "Samiʿa llahu liman ḥamidah",
+   "Самиъа ллаху лиман хамидах"
+  ],
+  [
+   "rabbena",
+   "رَبَّنَا لَكَ الْحَمْدُ",
+   "Rabbenâ leke’l-hamd",
+   "Rabbanā laka l-ḥamd",
+   "Раббана̄ лака л-хамд"
+  ],
+  [
+   "secde",
+   "سُبْحَانَ رَبِّيَ الْأَعْلَى",
+   "Sübhâne rabbiye’l-a‘lâ",
+   "Subḥāna rabbiya l-aʿlā",
+   "Субха̄на раббийа л-аъла̄"
+  ],
+  [
+   "sehadet",
+   "أَشْهَدُ أَنْ لَا إِلٰهَ إِلَّا اللَّهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ",
+   "Eşhedü en lâ ilâhe illallâh ve eşhedü enne Muhammeden abdühû ve resûlüh",
+   "Ashhadu an lā ilāha illa llahu waʾashhadu anna muḥammadan ʿabduhu warasūluh",
+   "Ашхаду ан ла̄ ила̄ха илла ллаху ваъашхаду анна мухаммадан ъабдуху варасӯлух"
+  ],
+  [
+   "salavat",
+   "اَللَّهُمَّ صَلِّ عَلَى سَيِّدِنَا مُحَمَّدٍ وَعَلَى آلِ سَيِّدِنَا مُحَمَّدٍ",
+   "Allâhümme salli alâ seyyidinâ Muhammedin ve alâ âli seyyidinâ Muhammed",
+   "Allahumma ṣalli ʿalā sayyidinā muḥammadin waʿalā āli sayyidinā muḥammad",
+   "Аллахумма салли ъала̄ саййидина̄ мухаммадин ваъала̄ а̄ли саййидина̄ мухаммад"
+  ],
+  [
+   "rabbenaAtina",
+   "رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ",
+   "Rabbenâ âtinâ fi’d-dünyâ haseneten ve fi’l-âhireti haseneten ve kınâ azâbe’n-nâr",
+   "Rabbanā ātinā fi d-dunyā ḥasanatan wafi l-ākhirati ḥasanatan waqinā ʿadhāba n-nār",
+   "Раббана̄ а̄тина̄ фи д-дунйа̄ хасанатан вафи л-а̄хирати хасанатан вакъина̄ ъаза̄ба н-на̄р"
+  ],
+  [
+   "selam",
+   "اَلسَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ",
+   "Esselâmü aleyküm ve rahmetullâh",
+   "As-salāmu ʿalaykum waraḥmatu llah",
+   "Ас-сала̄му ъалайкум варахмату ллах"
+  ],
+  [
+   "entesselam",
+   "اَللَّهُمَّ أَنْتَ السَّلَامُ وَمِنْكَ السَّلَامُ تَبَارَكْتَ يَا ذَا الْجَلَالِ وَالْإِكْرَامِ",
+   "Allâhümme ente’s-selâmü ve minke’s-selâm tebârekte yâ ze’l-celâli ve’l-ikrâm",
+   "Allahumma anta s-salāmu waminka s-salāmu tabārakta yā dha l-jalāli wal-ikrām",
+   "Аллахумма анта с-сала̄му ваминка с-сала̄му таба̄ракта йа̄ за л-джала̄ли вал-икра̄м"
+  ],
+  [
+   "subhanallah",
+   "سُبْحَانَ اللَّهِ",
+   "Sübhânallâh",
+   "Subḥāna llah",
+   "Субха̄на ллах"
+  ],
+  [
+   "elhamdulillah",
+   "اَلْحَمْدُ لِلَّهِ",
+   "Elhamdü lillâh",
+   "Al-ḥamdu lillah",
+   "Ал-хамду лиллах"
+  ],
+  [
+   "ilahYok",
+   "لَا إِلٰهَ إِلَّا اللَّهُ",
+   "Lâ ilâhe illallâh",
+   "Lā ilāha illa llah",
+   "Ла̄ ила̄ха илла ллах"
+  ],
+  [
+   "istigfar",
+   "أَسْتَغْفِرُ اللَّهَ",
+   "Estağfirullâh",
+   "Astaghfiru llah",
+   "Астагъфиру ллах"
+  ],
+  [
+   "ecirna",
+   "اَللَّهُمَّ أَجِرْنَا مِنَ النَّارِ",
+   "Allâhümme ecirnâ mine’n-nâr",
+   "Allahumma ajirnā mina n-nār",
+   "Аллахумма аджирна̄ мина н-на̄р"
+  ],
+  [
+   "cennet",
+   "اَللَّهُمَّ أَدْخِلْنَا الْجَنَّةَ مَعَ الْأَبْرَارِ",
+   "Allâhümme edhılne’l-cennete mea’l-ebrâr",
+   "Allahumma adkhilna l-jannata maʿa l-abrār",
+   "Аллахумма адхилна л-джанната маъа л-абра̄р"
+  ]
+ ],
+ "bilgiler": [
+  [
+   "“Namaz” kelimesi ne demek?",
+   "“Namaz” Farsçada “saygıyla eğilmek” demektir. Arapçası olan “salât” da “dua” anlamına gelir.",
+   "TDV İslâm Ansiklopedisi"
+  ],
+  [
+   "“Ezan” kelimesi ne demek?",
+   "“Ezan” Arapçada “bildirmek, duyurmak, çağırmak” demektir.",
+   "TDV İslâm Ansiklopedisi"
+  ],
+  [
+   "“Rükû” kelimesi ne demek?",
+   "“Rükû” kelimesi “eğilmek” demektir.",
+   "TDV İslâm Ansiklopedisi"
+  ],
+  [
+   "“Secde” kelimesi ne demek?",
+   "“Secde” kelimesi “boyun eğmek, alnı tevazuyla yere koymak” demektir.",
+   "TDV İslâm Ansiklopedisi"
+  ],
+  [
+   "“Kıyam” kelimesi ne demek?",
+   "“Kıyam” kelimesi “doğrulmak, ayakta durmak” demektir.",
+   "TDV İslâm Ansiklopedisi"
+  ],
+  [
+   "“Rekât” kelimesi nereden gelir?",
+   "“Rekât” kelimesi “rükû” ile aynı kökten gelir.",
+   "TDV İslâm Ansiklopedisi"
+  ],
+  [
+   "“Mescid” ile “secde” arasında nasıl bir bağ var?",
+   "“Mescid” ile “secde” aynı kökten gelir. Mescid, secde edilen yerdir.",
+   "TDV İslâm Ansiklopedisi"
+  ],
+  [
+   "“Cuma” adı nereden gelir?",
+   "“Cuma” adı “toplamak, bir araya getirmek” anlamındaki “cem” kökünden gelir.",
+   "TDV İslâm Ansiklopedisi"
+  ],
+  [
+   "“Teravih” adı nereden gelir?",
+   "“Teravih” “dinlendirmek” anlamındaki “tervîha”nın çoğuludur. Adını dört rekâtta bir verilen aradan alır.",
+   "TDV İslâm Ansiklopedisi"
+  ],
+  [
+   "“Vitir” kelimesi ne demek?",
+   "“Vitir” kelimesi “tek sayı” demektir.",
+   "TDV İslâm Ansiklopedisi"
+  ],
+  [
+   "“Teheccüd” hangi iki zıt anlamı taşır?",
+   "“Teheccüd” hem “uyumak” hem “uyanmak” anlamına gelen bir kelimedir.",
+   "TDV İslâm Ansiklopedisi"
+  ],
+  [
+   "“Abdest” kelimesi ne demek?",
+   "“Abdest” Farsça “âb” (su) ve “dest” (el) kelimelerinden oluşur, “el suyu” demektir.",
+   "TDV İslâm Ansiklopedisi"
+  ],
+  [
+   "Abdestin Arapçası ne demek?",
+   "Abdestin Arapçası “vudû”dur. Bu kelime “güzellik ve temizlik” anlamına gelir.",
+   "TDV İslâm Ansiklopedisi"
+  ],
+  [
+   "“Tekbir” kelimesi ne demek?",
+   "“Tekbir” kelimesi “yüceltmek, büyük olduğunu kabul etmek” demektir.",
+   "TDV İslâm Ansiklopedisi"
+  ],
+  [
+   "“Tesbih” kelimesi hangi kökten gelir?",
+   "“Tesbih” “suda hızla yüzüp mesafe almak” anlamındaki bir kökten gelir.",
+   "TDV İslâm Ansiklopedisi"
+  ],
+  [
+   "“Hutbe” kelimesi ne demek?",
+   "“Hutbe” kelimesi “bir topluluk karşısında yapılan etkileyici konuşma” demektir.",
+   "TDV İslâm Ansiklopedisi"
+  ],
+  [
+   "“Mushaf” kelimesi ne demek?",
+   "“Mushaf” kelimesi “bir araya getirilip bağlanmış yazılı sayfalar” demektir.",
+   "TDV İslâm Ansiklopedisi"
+  ],
+  [
+   "“İmam” kelimesi ne demek?",
+   "“İmam” kelimesi “kendisine uyulan kişi” demektir.",
+   "TDV İslâm Ansiklopedisi"
+  ],
+  [
+   "“Mukabele” kelimesi ne demek?",
+   "“Mukabele” kelimesi “iki şeyi birbiriyle karşılaştırmak” demektir.",
+   "TDV İslâm Ansiklopedisi"
+  ],
+  [
+   "“Miraç” kelimesi ne demek?",
+   "“Miraç” kelimesi “yükselme aracı, merdiven” demektir.",
+   "TDV İslâm Ansiklopedisi"
+  ],
+  [
+   "“Hacerülesved” ne demek?",
+   "“Hacerülesved” Arapçada “siyah taş” demektir. Tavafın başladığı yeri gösterir.",
+   "TDV İslâm Ansiklopedisi"
+  ],
+  [
+   "“Namazgâh” neresidir?",
+   "Açık havada namaz kılmaya ayrılmış yere “namazgâh” denir.",
+   "TDV İslâm Ansiklopedisi"
+  ],
+  [
+   "Müezzin hangi iki işi yapar?",
+   "Müezzin, ezan okuyan ve kamet getiren kişidir.",
+   "TDV İslâm Ansiklopedisi"
+  ],
+  [
+   "“Fâtiha” adı nereden gelir?",
+   "“Fâtiha” adı “açmak, başlamak” anlamındaki bir kökten gelir.",
+   "TDV İslâm Ansiklopedisi"
+  ],
+  [
+   "Fâtiha’ya neden “Elham” denir?",
+   "Fâtiha’nın bir adı da “Sûretü’l-hamd”dir. “Elham” bu adın Türkçede kısalmış hâlidir.",
+   "TDV İslâm Ansiklopedisi"
+  ],
+  [
+   "Hangi sureye “tekrarlanan yedi” denir?",
+   "Fâtiha yedi ayettir ve namazda tekrar tekrar okunur. Bu yüzden “tekrarlanan yedi” diye de anılır.",
+   "TDV İslâm Ansiklopedisi"
+  ],
+  [
+   "Kur’an’da kaç sure var?",
+   "Kur’an’da 114 sure vardır.",
+   "TDV İslâm Ansiklopedisi"
+  ],
+  [
+   "Kur’an’ın en uzun suresi hangisi?",
+   "Kur’an’ın en uzun suresi 286 ayetle Bakara suresidir.",
+   "TDV İslâm Ansiklopedisi"
+  ],
+  [
+   "Kur’an’ın en uzun ayeti hangisi?",
+   "Kur’an’ın en uzun ayeti Bakara suresinin 282. ayetidir.",
+   "TDV İslâm Ansiklopedisi"
+  ],
+  [
+   "Kur’an’ın en kısa sureleri hangileri?",
+   "Kur’an’ın en kısa sureleri üçer ayetlik Asr, Kevser ve Nasr sureleridir.",
+   "TDV İslâm Ansiklopedisi"
+  ],
+  [
+   "Hangi surenin başında besmele yok?",
+   "Kur’an’da başında besmele olmayan tek sure Tevbe suresidir.",
+   "TDV İslâm Ansiklopedisi"
+  ],
+  [
+   "Besmele hangi ayetin içinde geçer?",
+   "Besmele, Neml suresinin 30. ayetinin içinde de geçer.",
+   "TDV İslâm Ansiklopedisi"
+  ],
+  [
+   "Kaç sure tek tek okunan harflerle başlar?",
+   "Yirmi dokuz sure “elif lâm mîm” gibi tek tek okunan harflerle başlar.",
+   "TDV İslâm Ansiklopedisi"
+  ],
+  [
+   "Kur’an’ın ilk inen ayetleri hangileri?",
+   "Kur’an’ın ilk inen ayetleri Alak suresinin ilk beş ayetidir.",
+   "TDV İslâm Ansiklopedisi"
+  ],
+  [
+   "İlk vahiy hangi kelimeyle başladı?",
+   "İlk vahiy “oku” anlamına gelen “ikra” kelimesiyle başladı.",
+   "TDV İslâm Ansiklopedisi"
+  ],
+  [
+   "Kur’an’da adı geçen tek kadın kim?",
+   "Kur’an’da adı geçen tek kadın Hz. Meryem’dir.",
+   "TDV İslâm Ansiklopedisi"
+  ],
+  [
+   "Ramazandaki mukabele geleneği nereden gelir?",
+   "Cebrâil her ramazan Peygamberimizle Kur’an’ı karşılıklı okurdu. Mukabele geleneği buna dayanır.",
+   "TDV İslâm Ansiklopedisi"
+  ],
+  [
+   "İlk ezanı kim okudu?",
+   "İlk ezanı Medine’de, bir evin damından Bilâl-i Habeşî okudu.",
+   "TDV İslâm Ansiklopedisi"
+  ],
+  [
+   "Ezanın sözleri nasıl öğrenildi?",
+   "Ezanın sözlerini Abdullah b. Zeyd rüyasında gördü, Peygamberimiz de onayladı.",
+   "TDV İslâm Ansiklopedisi"
+  ],
+  [
+   "Kâbe’den önce kıble neresiydi?",
+   "Müslümanlar hicretten sonra on altı on yedi ay kadar Kudüs’e döndü, sonra kıble Kâbe oldu.",
+   "TDV İslâm Ansiklopedisi"
+  ],
+  [
+   "Hangi mescidin adı “iki kıbleli” demek?",
+   "Medine’deki Mescid-i Kıbleteyn’in adı “iki kıbleli mescid” demektir. Kıble orada namaz kılınırken değişti.",
+   "TDV İslâm Ansiklopedisi"
+  ],
+  [
+   "Cuma gününün eski adı neydi?",
+   "İslâm’dan önce Araplar cuma gününe “arûbe” derdi.",
+   "TDV İslâm Ansiklopedisi"
+  ],
+  [
+   "Peygamberimiz ilk cuma namazını nerede kıldırdı?",
+   "Peygamberimiz ilk cuma namazını hicret yolculuğunda, Rânûnâ vadisinde kıldırdı.",
+   "TDV İslâm Ansiklopedisi"
+  ],
+  [
+   "Beş vakit namaz ne zaman farz kılındı?",
+   "Beş vakit namaz, hicretten bir buçuk yıl kadar önce Miraç gecesinde farz kılındı.",
+   "TDV İslâm Ansiklopedisi"
+  ],
+  [
+   "Namaz ilk olarak kaç vakit farz kılındı?",
+   "Miraç hadisine göre namaz önce elli vakit farz kılındı, sonra beş vakte indirildi.",
+   "TDV İslâm Ansiklopedisi"
+  ],
+  [
+   "Hangi mescidlere “cami” denir?",
+   "Cuma namazı kılınan ve minberi olan mescidlere zamanla “cami” denmiştir.",
+   "TDV İslâm Ansiklopedisi"
+  ],
+  [
+   "Mihrap ne işe yarar?",
+   "Mihrap kıble yönünü gösterir. İmam namazda orada durur.",
+   "TDV İslâm Ansiklopedisi"
+  ],
+  [
+   "İlk minareler nerede yapıldı?",
+   "İslâm’ın ilk minareleri, 673’te Mısır’daki Amr b. Âs Camii’ne eklenen dört minare kabul edilir.",
+   "TDV İslâm Ansiklopedisi"
+  ],
+  [
+   "Minberden önce hutbe nasıl okunurdu?",
+   "Peygamberimiz, minber yapılmadan önce hutbeyi bir hurma kütüğüne dayanarak okurdu.",
+   "TDV İslâm Ansiklopedisi"
+  ],
+  [
+   "Mescid-i Nebevî ilk yapıldığında nasıldı?",
+   "Mescid-i Nebevî’nin ilk duvarları kerpiçten, çatısı hurma kütüğü ve dallarındandı.",
+   "TDV İslâm Ansiklopedisi"
+  ],
+  [
+   "Makâm-ı İbrâhim nedir?",
+   "Makâm-ı İbrâhim, Hz. İbrâhim’in Kâbe’yi yaparken üstüne çıktığı kabul edilen taştır.",
+   "TDV İslâm Ansiklopedisi"
+  ],
+  [
+   "Mahya nedir?",
+   "Mahya, ramazan gecelerinde minareler arasına ışıkla yazılan yazıdır.",
+   "TDV İslâm Ansiklopedisi"
+  ],
+  [
+   "Camilerin saatlerini eskiden kim ayarlardı?",
+   "Namaz vakti için kullanılan saatleri “muvakkit” ayarlardı. Çalıştığı yere “muvakkithâne” denirdi.",
+   "TDV İslâm Ansiklopedisi"
+  ],
+  [
+   "“Yalancı sabah” nedir?",
+   "Sabaha karşı doğuda yukarı doğru uzanan kısa süreli aydınlığa “yalancı sabah” denir.",
+   "TDV İslâm Ansiklopedisi"
+  ],
+  [
+   "Sabah namazının vakti hangi ışıkla girer?",
+   "Sabah namazının vakti, doğu ufkunda yatay olarak yayılan aydınlıkla girer.",
+   "TDV İslâm Ansiklopedisi"
+  ],
+  [
+   "“Şafak” günün hangi anıdır?",
+   "Âlimlerin çoğuna göre “şafak”, güneş battıktan sonra batı ufkunda kalan kızıllıktır.",
+   "TDV İslâm Ansiklopedisi"
+  ],
+  [
+   "“Zeval” günün hangi anıdır?",
+   "“Zeval”, güneşin tepe noktasından batıya dönmeye başladığı andır. Öğle vakti onunla girer.",
+   "TDV İslâm Ansiklopedisi"
+  ],
+  [
+   "Güneş yılda kaç kez Kâbe’nin tam üstünden geçer?",
+   "Güneş yılda iki kez, mayıs sonunda ve temmuz ortasında Kâbe’nin tam üstünden geçer.",
+   "Astronomi hesabı"
+  ]
+ ]
+}

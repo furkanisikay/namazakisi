@@ -211,4 +211,16 @@
     <string name="tesbih_subhanallah">سُبحانَ اللّٰه</string>
     <string name="tesbih_elhamdulillah">الحَمدُ لِلّٰه</string>
     <string name="tesbih_allahuekber">اللّٰهُ أكبَر</string>
+    <string name="rehber_not">للتعلّم فقط. لا تُصلِّ خلف الإمام الظاهر على الشاشة.</string>
+    <string name="ezan">الأذان</string>
+    <string name="ezan_sorusu">هل يُرفع الأذان عند دخول الوقت؟</string>
+    <string name="ezan_yazi">نص فقط</string>
+    <string name="ezan_cami">صوت من المسجد</string>
+    <string name="ezan_yakin">صوت قريب</string>
+    <string name="ezan_sabah_notu">لا صوت عند الفجر، بل تظهر الكلمات مكتوبة.</string>
+    <string name="oruc_soru">هل ستصوم غدًا؟</string>
+    <string name="oruc_niyet">نويت أن أصوم لله تعالى</string>
+    <string name="ezber">حفظ السور</string>
+    <string name="ezber_hafiz">القارئ يقرأ</string>
+    <string name="ezber_sira">دورك الآن</string>
 </resources>
