@@ -33,6 +33,7 @@ for f in ('WorkflowKit','WorkflowUI','ActionKit'):
   for k,v in H.get('tr',{}).items():
     if isinstance(v,str) and len(v)<60 and (re.search(r'WFWallpaper',k) or re.search(r'nizlemeyi G|Kestirme Yarat|lem Aray|Kilitli Ekran|Hemen Çal|^Sonraki$',v)): print('CUMLE',f,json.dumps([k,{l:x.get(k) for l,x in H.items()}],ensure_ascii=False))
 D
+for f in WorkflowKit WorkflowUI ActionKit VoiceShortcutClient; do K=$(xcrun simctl list runtimes -j | python3 -c 'import json,sys;print([r for r in json.load(sys.stdin)["runtimes"] if r["platform"]=="iOS" and r["isAvailable"]][-1]["runtimeRoot"])'); strings -a "$K/System/Library/PrivateFrameworks/$f.framework/$f" | grep -iE "trigger|automation" | sort -u > "cikti/dize-$f.txt"; find "$K/System/Library/PrivateFrameworks/$f.framework" -name 'Localizable.loctable' -exec python3 -c 'import plistlib,sys;[print(k,"=>",v) for k,v in plistlib.load(open(sys.argv[1],"rb")).get("tr",{}).items() if isinstance(v,str)]' {} \; > "cikti/tr-$f.txt"; done
 echo "== SIMULATOR"
 UDID=$(xcrun simctl list devices available -j | python3 -c 'import json,sys;d=json.load(sys.stdin)["devices"];print([c["udid"] for k in sorted(d) if "iOS" in k for c in d[k] if c["name"].endswith("Pro Max")][-1])')
 xcrun simctl boot $UDID; xcrun simctl bootstatus $UDID -b >/dev/null

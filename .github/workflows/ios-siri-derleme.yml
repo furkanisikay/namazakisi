@@ -3,7 +3,7 @@ on: { workflow_dispatch: }
 permissions: { contents: read, actions: read }
 jobs:
   dene:
-    runs-on: macos-26
+    runs-on: xcode-27
     timeout-minutes: 70
     steps:
       - uses: actions/checkout@v7
