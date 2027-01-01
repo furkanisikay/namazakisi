@@ -38,11 +38,11 @@ const AYET = /ayeti g.rseli/i, DUVAR = /Foto.raf.n. Ayarla/i, ARA = /lem Aray/i;
     await adim('arama2', ARA, null, { son: true }); await yaz('duvar', DUVAR, 'ara-duvar'); await adim('eylem2', DUVAR, null, { son: true });
     const yer = await gorun(/Ekran ve Ana/, 8);
     if (yer) { tap(yer[0].x, yer[0].y); await bekle(4); const a = kare('yer-acik').find((q) => /^.{0,3}Ana Ekran$/.test(q.m)); if (a) { tap(a.x, a.y); await bekle(3); kare('yer-secildi'); } tap(397, 114); await bekle(4); kare('yer-sonuc'); }
-    const g = await gorun(/Olarak Ayarla/, 8); const y = g ? g[g.length - 1].y : 338; tap(376, y); await bekle(3); const t = kare('ayrinti').find((q) => /nizlemeyi G/i.test(q.m));
+    const g = await gorun(/Olarak Ayarla/, 8); const y = g ? g[g.length - 1].y : 338; tap(171, y); await bekle(3); const t = kare('ayrinti').find((q) => /nizlemeyi G/i.test(q.m));
     if (t) { for (let d = 0; d < 6 && acik(t.y); d++) { kosul('idb', ['ui', 'tap', '374', String(Math.round(t.y)), '--duration', '0.12', '--udid', U]); await bekle(2); } console.log('ONIZ acik mi', acik(t.y)); } kare('onizleme-kapali');
     tap(375, 901); await bekle(15); kare('calisti'); for (let i = 0; i < 2; i++) if (await gorun(/İzin Ver$/, 6)) await adim(`onay${i}`, /İzin Ver$/); else break;
     const b = await gorun(/^(Bitti|Tamam)$/, 4); if (b) tap(b[0].x, b[0].y); else tap(402, 104); await bekle(5); kare('kaydet');
     dugme('HOME'); await bekle(2); dugme('LOCK'); await bekle(4); dugme('LOCK'); await bekle(5); kare('sonra-kilit'); dugme('HOME'); await bekle(4); kare('sonra-ana');
-    for (let i = 0; i < 4; i++) { await bekle(60); kare(`bekle${i}`); }
+    for (let i = 0; i < 1; i++) { await bekle(20); kare(`bekle${i}`); }
   });
 })();
