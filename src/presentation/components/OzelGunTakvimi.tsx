@@ -47,7 +47,7 @@ export const OzelGunTakvimi: React.FC<OzelGunTakvimiProps> = ({
     useDonanimGeriTusu(gorunur, onKapat);
 
     const handleTarihDegisimi = (_event: any, selectedDate?: Date) => {
-        if (Platform.OS === 'android') {
+        if (Platform.OS !== 'ios') {
             setSeciciModu(null);
         }
 

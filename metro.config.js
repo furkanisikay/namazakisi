@@ -15,6 +15,7 @@ const WEB_KARSILIKLARI = {
   "expo-notifications": "bildirimler.ts",
   "@expo/dom-webview": "gomuluSayfa.tsx",
   "react-native-pager-view": "gunSayfalari.tsx",
+  "@react-native-community/datetimepicker": "tarihSecici.tsx",
   "lottie-react-native": "bos.tsx",
   "@maplibre/maplibre-react-native": "bos.tsx",
 };

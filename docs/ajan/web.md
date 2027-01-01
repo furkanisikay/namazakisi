@@ -6,7 +6,8 @@ Telefonun kodu react-native-web ile tarayıcıda açılır. Yayında değil; `np
 - **Bildirim yalnız sayfa açıkken gelir** (`bildirimler.ts`): tarayıcıda sunucusuz zamanlı bildirim yoktur. Plan localStorage'da durur ve sayfa yenilenince geri kurulur. `setTimeout` 2^31 ms'den uzununu hemen çalıştırır → parça parça beklenir. Kapalıyken hatırlatma kurulan bir masaüstü uygulaması ister.
 - **3B rehber iframe'de açılır** (`gomuluSayfa.tsx`): sayfanın CSP'si betikleri `file:`'dan alır, sitenin adresine çevrilir ve köprü hemen ardına eklenir. `sayfa.html`'in CSP satırı değişirse web sürümü sessizce açılmaz. Veri dosyaları (`.bin`) betik olarak yüklendiği için sunucu onlara `X-Content-Type-Options: nosniff` göndermemeli.
 - Gün sayfaları (`gunSayfalari.tsx`) yalnız seçili günü gösterir, sol/sağ ok tuşuyla gezilir. Kıble pusulasız bilgisayarda kendiliğinden kuzeye göre yön gösterir.
+- Uygulama adresi ekrana göre değiştirir (`/ana` gibi): sunucu bilinmeyen her yola `index.html` döndürmeli, yoksa sayfayı yenileyen 404 görür.
 - `tailwind.config.js > darkMode: "class"` şart: `media` iken tema seçimi tarayıcıda hata atar.
-- Tarayıcıda henüz çalışmayanlar: güvenli depo (`expo-secure-store`; cihazlar arası eşitleme parolası ve Cihazlarım buna bağlı), tarih seçici penceresi, arka plan görevi, dosya sistemi, yerel harita, Lottie kutlaması.
+- Tarayıcıda henüz çalışmayanlar: güvenli depo (`expo-secure-store`; cihazlar arası eşitleme parolası ve Cihazlarım buna bağlı), arka plan görevi, dosya sistemi, yerel harita, Lottie kutlaması.
 
 Nöbetçi: `src/web/__tests__/web.test.tsx`.
