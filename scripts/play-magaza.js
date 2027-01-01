@@ -514,14 +514,9 @@ async function calistir() {
             const kod = y.j.versionCode;
             console.log('PAKET yuklendi: kod ' + kod + ' | sha256 ' + String(y.j.sha256 || '').slice(0, 12) + '…');
             const ad = arg('ad');
-            // GECICI: yururlukteki surum kalir, paket yanina TASLAK olarak eklenir.
-            const mevcut = await api('GET', '/edits/' + editId + '/tracks/' + encodeURIComponent(kanal));
-            if (mevcut.kod >= 300) throw new Error('kanal okunamadi: ' + mevcut.kod);
-            const yururlukte = (mevcut.j.releases || []).filter((r) => r.status !== 'draft');
-            console.log('YURURLUKTE: ' + JSON.stringify(yururlukte.map((r) => [r.name, r.versionCodes, r.status])));
             const u = await api('PUT', '/edits/' + editId + '/tracks/' + encodeURIComponent(kanal), {
                 track: kanal,
-                releases: [...yururlukte, { ...(ad ? { name: ad.slice(0, 50) } : {}), versionCodes: [String(kod)], status: 'draft' }],
+                releases: [{ ...(ad ? { name: ad.slice(0, 50) } : {}), versionCodes: [String(kod)], status: 'completed' }],
             });
             if (u.kod >= 300) throw new Error(kanal + ' kanali yazilamadi: ' + u.kod + ' ' + JSON.stringify(u.j).slice(0, 300));
             await commitEt(editId);
