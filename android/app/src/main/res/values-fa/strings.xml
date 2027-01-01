@@ -23,6 +23,7 @@
   <string name="widget_ayar_ayet_icerik_meal">ترجمه</string>
   <string name="widget_ayar_ayet_icerik_hat">متن عربی (خوشنویسی)</string>
   <string name="kutu_kildim_etiket">خواندم</string>
+  <string name="kutu_rekat_etiket">شمردن رکعت‌ها</string>
   <string name="kisayol_kildim_kisa">خواندم</string>
   <string name="kisayol_kildim_uzun">نماز کنونی را خواندم</string>
   <string name="kisayol_kible_kisa">قبله</string>

@@ -135,13 +135,13 @@ object Senkron {
      * Saatten "Kıldım": DataItem (MessageClient DEĞİL — bağlantı yokken kuyrukta
      * bekler). Telefon işleyince öğeyi siler ve güncel durumu geri gönderir.
      */
-    suspend fun kildimGonder(context: Context, tarih: String, vakit: String) {
+    suspend fun kildimGonder(context: Context, tarih: String, vakit: String, kaynak: String? = null, baslangicMs: Long = 0) {
         YukDeposu(context).bekleyenEkle(VakitHesabi.kimlik(tarih, vakit))
         // Telefon uzakta olsa da o vaktin kalan uyarıları HEMEN susar: bekleyen
         // kimlik zinciri o vakti atlatır, ekrandaki bildirim kaldırılır.
         MuhafizBildirimci.vakitBildiriminiKaldir(context, tarih, vakit)
         yerelVeriDegisti(context)
-        kildimYaz(context, VakitHesabi.kimlik(tarih, vakit))
+        kildimYaz(context, VakitHesabi.kimlik(tarih, vakit), kaynak, baslangicMs)
     }
 
     /**
@@ -162,13 +162,16 @@ object Senkron {
         }
     }
 
-    private suspend fun kildimYaz(context: Context, kimlik: String) {
+    private suspend fun kildimYaz(context: Context, kimlik: String, kaynak: String? = null, baslangicMs: Long = 0) {
         val (tarih, vakit) = VakitHesabi.coz(kimlik)
         try {
             val istek = PutDataMapRequest.create("$KILDIM_YOLU_ONEKI${tarih}_$vakit").apply {
                 dataMap.putString("tarih", tarih)
                 dataMap.putString("vakit", vakit)
                 dataMap.putLong("zamanMs", System.currentTimeMillis())
+                // Rekât sayma: telefon Kıldım'ın kaynağını ve namazın başladığı anı bilsin.
+                if (kaynak != null) dataMap.putString("kaynak", kaynak)
+                if (baslangicMs > 0) dataMap.putLong("baslangic", baslangicMs)
                 if (VakitHesabi.geriMi(kimlik)) dataMap.putBoolean("geri", true)
             }.asPutDataRequest().setUrgent()
             Wearable.getDataClient(context).putDataItem(istek).await()

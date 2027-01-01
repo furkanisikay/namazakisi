@@ -136,6 +136,18 @@ async function commitEt(editId) {
     return elle;
 }
 
+/** Yuklenecek kareler, sirali. Yarim set (uret.js > eksik.txt) bos doner: magazadaki tam seti silmesin. */
+function kareleriOku(klasor) {
+    if (fs.existsSync(path.join(klasor, 'eksik.txt'))) {
+        console.log('::warning::' + klasor + ' eksik, magazadaki set degismedi.');
+        return [];
+    }
+    return fs
+        .readdirSync(klasor)
+        .filter((f) => /^\d.*\.png$/i.test(f))
+        .sort();
+}
+
 /** Gorsel yukleme ayri bir host (upload) ve ikili govde ister. */
 function gorselYukle(editId, tur, dosya, dil = GORSEL_DIL) {
     const veri = fs.readFileSync(dosya);
@@ -441,11 +453,7 @@ async function calistir() {
             for (const [bayrak, tur] of hedefler) {
                 const klasor = arg(bayrak);
                 if (!klasor || !fs.existsSync(klasor)) continue;
-                const kareler = fs
-                    .readdirSync(klasor)
-                    .filter((f) => /^\d.*\.png$/i.test(f))
-                    .sort()
-                    .slice(0, 8);
+                const kareler = kareleriOku(klasor).slice(0, 8);
                 if (!kareler.length) continue;
                 const sil = await api('DELETE', '/edits/' + editId + '/listings/' + encodeURIComponent(GORSEL_DIL) + '/' + tur);
                 console.log('eski ' + GORSEL_DIL + ' ' + tur + ' silindi:', sil.kod);
@@ -590,10 +598,7 @@ async function calistir() {
         if (gi >= 0 && process.argv[gi + 1]) {
             const klasor = process.argv[gi + 1];
             gorselDiliniDenetle(klasor);
-            const telefon = fs
-                .readdirSync(klasor)
-                .filter((f) => /^\d.*\.png$/i.test(f))
-                .sort();
+            const telefon = kareleriOku(klasor);
             if (telefon.length) {
                 // Eskiler silinmezse yenileri ARKASINA eklenir ve magazada karisik sira olur.
                 const sil = await api('DELETE', '/edits/' + editId + '/listings/' + encodeURIComponent(GORSEL_DIL) + '/phoneScreenshots');
@@ -609,11 +614,7 @@ async function calistir() {
             const ti = process.argv.indexOf('--tablet');
             const tabletKlasor = ti >= 0 ? process.argv[ti + 1] : null;
             if (tabletKlasor && fs.existsSync(tabletKlasor)) {
-                const tablet = fs
-                    .readdirSync(tabletKlasor)
-                    .filter((f) => /^\d.*\.png$/i.test(f))
-                    .sort()
-                    .slice(0, 8);
+                const tablet = kareleriOku(tabletKlasor).slice(0, 8);
                 for (const tur of tablet.length ? ['sevenInchScreenshots', 'tenInchScreenshots'] : []) {
                     const sil = await api('DELETE', '/edits/' + editId + '/listings/' + encodeURIComponent(GORSEL_DIL) + '/' + tur);
                     console.log('eski ' + tur + ' silindi:', sil.kod);

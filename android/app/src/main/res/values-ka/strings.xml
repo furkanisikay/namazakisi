@@ -22,6 +22,7 @@
   <string name="widget_ayar_ayet_icerik_meal">თარგმანი</string>
   <string name="widget_ayar_ayet_icerik_hat">არაბული ტექსტი (კალიგრაფია)</string>
   <string name="kutu_kildim_etiket">ვილოცე</string>
+  <string name="kutu_rekat_etiket">რაქათების დათვლა</string>
   <string name="kisayol_kildim_kisa">ვილოცე</string>
   <string name="kisayol_kildim_uzun">მიმდინარე ლოცვა შევასრულე</string>
   <string name="kisayol_kible_kisa">ყიბლა</string>

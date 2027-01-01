@@ -69,6 +69,8 @@ interface KuyrukOgesi {
     kaynak?: string;
     /** Basış anı (epoch ms); eski öğelerde yoktur. */
     ms?: number;
+    /** Namazın gerçek başlangıcı (epoch ms); yalnız rekât sayımı yazar. */
+    baslangic?: number;
     /** Saatteki "Geri al": işaret kaldırılır. */
     geri?: boolean;
 }
@@ -222,7 +224,8 @@ export class KildimKuyruguServisi {
                     oge.vakit,
                     oge.tarih,
                     oge.kaynak ?? 'wear',
-                    oge.ms && oge.ms <= Date.now() ? new Date(oge.ms) : undefined
+                    oge.ms && oge.ms <= Date.now() ? new Date(oge.ms) : undefined,
+                    ...(oge.baslangic ? [oge.baslangic] : [])
                 );
                 await m.tamamlandi(oge.id);
                 Logger.info('KildimKuyrugu', `Isaretlendi: ${oge.id} (${oge.kaynak ?? 'wear'})`);

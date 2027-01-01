@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Rekât sayma simgesi (secdedeki kişi, kendi çizimimiz). Sistem yalnız alfa kullanır. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M5.4,13.6a2.3,2.3 0,1 0,0.01 0z" />
+    <path
+        android:pathData="M8.6,16.6C10.2,12.4 12.6,8.6 15.6,8.6C18.4,8.6 18.2,12.6 14.8,17H20.6"
+        android:strokeWidth="2.6"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M2.5,21H21.5"
+        android:strokeWidth="1.6"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineCap="round" />
+</vector>

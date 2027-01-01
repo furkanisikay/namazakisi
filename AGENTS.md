@@ -134,6 +134,7 @@ Setup: `npm ci` (Node 22.13+; `postinstall: patch-package` atlanmamalı) · Doğ
 | [cuma-hutbesi](docs/ajan/cuma-hutbesi.md) | Cuma hutbesi: verinin üretilmesi ve onayı, indirme, sayfa, haftanın sorusu, hutbede telefon hatırlatması (Android) |
 | [gercek-alarm](docs/ajan/gercek-alarm.md) | Gerçek alarm kanalı (Android tam ekran alarm, iOS AlarmKit), yarının imsağı |
 | [kaza-seri-puan](docs/ajan/kaza-seri-puan.md) | Puanlama, seri/toparlanma, Kaza Defteri 2.0, depolama göçü, Seri sekmesi/SVG, seri sayacı |
+| [rekat-sayma](docs/ajan/rekat-sayma.md) | Rekât sayma: sayaç çekirdeği (Kotlin/Swift ortak fikstür), ön plan servisi, alışkanlık penceresi, telefon/saat tekilliği, iOS denemesi |
 | [koc](docs/ajan/koc.md) | Koç: Kıldım'ın anı ve kaynağı, hatırlatmanın görülme izi, öğrenmeye neyin girmediği, kaçan vakte göre özellik önerileri |
 | [kible](docs/ajan/kible.md) | Kıble ekranı: gecikme/takılma kök nedenleri, sensör vektör tabanı, eksen denetimi, 3B pusula, kamera görünümü ve izni |
 | [coklu-dil](docs/ajan/coklu-dil.md) | Arayüz dili: sözlük, `useMetin`/`metin()`, çoğul, dil seçimi, hitap eşlemesi, terim sözlüğü, çıkarım cırcırı |

@@ -22,6 +22,7 @@
   <string name="widget_ayar_ayet_icerik_meal">Përkthimin</string>
   <string name="widget_ayar_ayet_icerik_hat">Tekstin arab (kaligrafi)</string>
   <string name="kutu_kildim_etiket">E fala</string>
+  <string name="kutu_rekat_etiket">Numëro rekatet</string>
   <string name="kisayol_kildim_kisa">E fala</string>
   <string name="kisayol_kildim_uzun">E fala vaktin aktual</string>
   <string name="kisayol_kible_kisa">Kibla</string>

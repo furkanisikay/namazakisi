@@ -357,8 +357,10 @@ const SETLER = {
         kareler: [
             kare('01-simdi', { baslik: 'Kalan süre\nbileğinizde', kaynak: ['01-simdi.png', '01-ana.png'], iddialar: ['apple-watch-gosterim'] }),
             kare('02-bugun', { baslik: 'Günün vakitleri\ntek bakışta', kaynak: ['02-bugun.png', '02-vakitler.png'], iddialar: ['apple-watch-gosterim'] }),
-            kare('03-kilindi', { baslik: 'Kıldığınızı\nbilekten işaretleyin', kaynak: ['03-kilindi.png', '03-kildim-onayi.png'], iddialar: ['apple-watch-gosterim'] }),
+            kare('03-kilindi', { baslik: 'Kıldığınızı\nbilekten işaretleyin', kaynak: ['07-kildim-onayi.png', '03-kildim-onayi.png'], iddialar: ['apple-watch-gosterim'] }),
+            // Simulator karesi sabah ekraninda ogle saatini gosterir, cizim eski tasarimdir: magazaya gitmez.
             kare('04-uyandirma', {
+                magazaDisi: true,
                 baslik: 'Yanınızdakini\nuyandırmadan',
                 katmanlar: [{ cihaz: 'appleWatch', kaynak: ['06-uyandirma-dolu.png'], yedekCizim: 'appleUyandirma' }],
                 iddialar: ['apple-watch-uyandirma'],

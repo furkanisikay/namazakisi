@@ -23,6 +23,7 @@
   <string name="widget_ayar_ayet_icerik_meal">Tarjima</string>
   <string name="widget_ayar_ayet_icerik_hat">Arabcha matn (xattotlik)</string>
   <string name="kutu_kildim_etiket">Oʻqidim</string>
+  <string name="kutu_rekat_etiket">Rakat sanash</string>
   <string name="kisayol_kildim_kisa">Oʻqidim</string>
   <string name="kisayol_kildim_uzun">Joriy namozni oʻqidim</string>
   <string name="kisayol_kible_kisa">Qibla</string>

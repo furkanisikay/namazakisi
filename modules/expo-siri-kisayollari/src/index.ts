@@ -450,3 +450,21 @@ export function iosDinleyici(): IosDinleyiciKoprusu | null {
         ? (m as IosDinleyiciKoprusu)
         : null;
 }
+
+/** iPhone'da rekât sayma (`ios/RekatTelefon.swift`); Android ikizi `NativeModules.RekatSayimi`. */
+interface RekatNative {
+    rekatYetenek(): Promise<{ sayar: boolean; yakinlik: boolean }>;
+    rekatPlanYaz(json: string): Promise<void>;
+    rekatBasla(): Promise<boolean>;
+    rekatDurdur(): Promise<void>;
+    rekatDurum(): Promise<unknown>;
+    rekatSoruyuKapat(): Promise<void>;
+    rekatDene(titresim: number, guc: string): Promise<void>;
+    addListener(olay: 'onRekat', fn: (y: unknown) => void): Abonelik;
+}
+
+/** Eski ikilide `null`. */
+export function iosRekat(): RekatNative | null {
+    const m = modul() as unknown as Partial<RekatNative> | null;
+    return m?.rekatBasla ? (m as RekatNative) : null;
+}

@@ -51,6 +51,7 @@ import { CamiyeGitHatirlatmaServisi } from './CamiyeGitHatirlatmaServisi';
 import { TakvimCakismaServisi } from './TakvimCakismaServisi';
 import { NafileHatirlatmaServisi } from './NafileHatirlatmaServisi';
 import { WearSenkronServisi } from './WearSenkronServisi';
+import { rekatPlaniniTazele } from './RekatServisi';
 import { TvSenkronServisi } from './TvSenkronServisi';
 import { CamideyimServisi } from './CamideyimServisi';
 import { SeferilikServisi } from './SeferilikServisi';
@@ -279,6 +280,8 @@ export async function konumDegistiUygula(koordinatlar: Koordinatlar): Promise<vo
         // Wear OS saati (issue #269): vakitler telefonda hesaplanıp saate gönderilir;
         // şehir değişince saat de yeni vakitleri ve konum adını almalı. iOS'ta AYNI
         // servis Apple Watch'ı besler (issue #285, WatchConnectivity köprüsü).
+        // Rekât sayma: izleme aralıkları vakte, yolculuk bilgisi konuma bağlı.
+        guvenliCalistir('Rekat plani', () => rekatPlaniniTazele(koordinatlar)),
         guvenliCalistir('Wear senkronu', () => WearSenkronServisi.getInstance().gonder()),
 
         // Eşleşik TV'ler (cihaz ağı, tasarım §4.5): TV konum sahibi telefonun konumunu izler;
