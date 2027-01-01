@@ -31,13 +31,18 @@ const AYET = /ayeti g.rseli/i, DUVAR = /Foto.raf.n. Ayarla/i, ARA = /lem Aray/i;
   await blok('widget', async () => {
     dugme('HOME'); await bekle(2); dugme('LOCK'); await bekle(4); dugme('LOCK'); await bekle(4); uzun(220, 560); await bekle(5); kare('kilit-uzun');
     await dok('ozellestir', /zelle.tir/, 220, 888); await dok('widget-alani', /TAKIMI/, 220, 761);
-    sur(800, 560); await bekle(3); kare('widget-alt'); await dok('uygulama', /Namaz Ak/, 220, 800); await dok('widget-sec', /yet/, 220, 760); sur(700, 500); await bekle(2); kare('widget-sec-alt');
+    sur(800, 560); await bekle(3); kare('widget-alt'); await dok('uygulama', /Namaz Ak/, 220, 800); const yana = async () => { kosul('idb', ['ui', 'swipe', '380', '760', '60', '760', '--duration', '0.3', '--udid', U]); await bekle(3); };
+    await yana(); let o = kare('widget-yana'); if (!o.some((q) => /Günün ayeti/.test(q.m) && q.x > 0 && q.x < 440)) { await yana(); kare('widget-yana2'); } tap(220, 672); await bekle(5); kare('widget-dokun'); tap(402, 448); await bekle(4); kare('widget-kapat'); tap(402, 448); await bekle(4); kare('widget-kapat2'); await dok('widget-bitti', /^Bitti$/, 356, 33); await bekle(1); kare('widget-sec-alt');
     dugme('LOCK'); await bekle(3); dugme('LOCK'); await bekle(3); kare('widget-son'); dugme('HOME'); await bekle(3);
   });
-  await blok('otomasyon27', async () => {
-    await ac('shortcuts://', /Kestirmeler|Sürdür/, 'arsiv'); await dok('surdur', /Sürdür/, 220, 890); await bekle(5); kare('arsiv2');
-    await ac('shortcuts://create-automation', /Kestirme|Otomasyon/, 'otomasyon'); await dok('duzenle', /^Düzenle$/, 372, 84); await bekle(3);
-    await dok('otomasyon-ekle', /tomasyon/, 220, 250); sur(800, 300); await bekle(3); kare('oto-alt'); sur(300, 800); await bekle(3); kare('oto-ust');
-    await dok('saat', /Günün belirli|Günün Saati|Saat/, 220, 300); sur(800, 400); await bekle(2); kare('saat-alt'); await dok('bitti', /^(Sonraki|İleri|Bitti)$/, 400, 84); await dok('geri', null, 40, 84); kare('sonra');
+  await blok('elle27', async () => {
+    await ac('shortcuts://', /Kestirmeler|Sürdür/, 'arsiv'); await dok('surdur', /Sürdür/, 220, 890);
+    await ac('shortcuts://create-automation', /Kestirme|Otomasyon/, 'otomasyon'); await dok('duzenle', /^Düzenle$/, 372, 84); await bekle(2);
+    await dok('oto', /tomasyon$/, 92, 606); await dok('saatli', /belirli bir saat/, 220, 214); await dok('saat-alani', /^Saat$/, 232, 220); sur(700, 500); await bekle(2); kare('saat-alani-alt');
+    await dok('saat-bitti', /^(Bitti|Tamam)$/, 400, 84);
+    for (const [t, re] of [['Namaz', AYET], ['Duvar', DUVAR]]) { await dok('ara-' + t, /^.{0,3}Aray.n/, 200, 850); await bekle(2); kosul('idb', ['ui', 'text', t, '--udid', U]); await bekle(5); await dok('ekle-' + t, re, 220, 250); await bekle(3); }
+    kare('islemler'); await dok('ok', /Ayarla/, 400, 330); kare('islemler2');
+    await dok('geri', null, 40, 84); await ac('shortcuts://automations', /Otomasyon/, 'otomasyonlar');
   });
+  await blok('imzasiz', async () => { await ac('shortcuts://import-shortcut?url=http://localhost:8123/ayet.shortcut&name=Ayet', /Ekle|açılam|içe|hata/i, 'imzasiz'); });
 })();

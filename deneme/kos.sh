@@ -80,7 +80,13 @@ for (n,) in c.execute("select name from sqlite_master where type='table'").fetch
 for r in c.execute('select ZDATA from ZSHORTCUTACTIONS'):
   try: print('VERI',json.dumps(plistlib.loads(r[0]),default=str,ensure_ascii=False))
   except Exception as e: print('VERI?',e)
-for t in ('ZTRIGGEREVENT','ZTRIGGER','ZSHORTCUTRUNEVENT'):
+print('SUTUN',[x[1] for x in c.execute('pragma table_info(ZUNIFIEDTRIGGER)')])
+for r in c.execute('select * from ZUNIFIEDTRIGGER'):
+  for b in r:
+    if isinstance(b,bytes):
+      try: print('TETIK',plistlib.loads(b))
+      except Exception: print('TETIK?',b[:600])
+for t in ('ZUNIFIEDTRIGGER','ZTRIGGEREVENT','ZTRIGGER','ZSHORTCUTRUNEVENT'):
   try:
     for r in c.execute('select * from '+t): print(t,r)
   except Exception as e: print(e)
