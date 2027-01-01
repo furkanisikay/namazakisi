@@ -143,7 +143,7 @@ on:
           - bildirim
           - asc
       asc_islem:
-        description: 'tur=asc için: durum | surum-hazirla | diller (bütün mağaza dilleri) | ekran-yukle | birincil-dil | build-bagla | incelemeye-gonder | geri-cek (incelemede bekleyen sürüm) | ulkeler | ulkeler-ac | icloud-durum | icloud-ac | uzanti-durum | uzanti-ac'
+        description: 'tur=asc için: durum | surum-hazirla | diller (bütün mağaza dilleri) | ekran-yukle | birincil-dil | sifreleme-cevapla (TestFlight için) | build-bagla | incelemeye-gonder | geri-cek (incelemede bekleyen sürüm) | ulkeler | ulkeler-ac | icloud-durum | icloud-ac | uzanti-durum | uzanti-ac'
         type: choice
         required: false
         default: 'durum'
@@ -151,6 +151,7 @@ on:
           - durum
           - surum-hazirla
           - ekran-yukle
+          - sifreleme-cevapla
           - build-bagla
           - incelemeye-gonder
           - geri-cek
