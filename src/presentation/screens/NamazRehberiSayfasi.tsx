@@ -7,10 +7,11 @@
  */
 import * as React from 'react';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { ActivityIndicator, Linking, StyleSheet, Text, TouchableOpacity, useWindowDimensions, View } from 'react-native';
+import { Linking, StyleSheet, Text, TouchableOpacity, useWindowDimensions, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { WebView, type DomWebViewRef } from '@expo/dom-webview';
 import { useKeepAwake } from 'expo-keep-awake';
+import { Yukleniyor } from '../components/ortak/BosDurum';
 import { useRenkler, useTema } from '../../core/theme';
 import { Logger } from '../../core/utils/Logger';
 import { gezinmeTuruSec } from '../../core/utils/ekranSinifi';
@@ -266,7 +267,7 @@ export const NamazRehberiSayfasi: React.FC<Ozellikler> = ({ route, navigation })
       ) : null}
       {durum === 'yukleniyor' ? (
         <View style={[StyleSheet.absoluteFill, { alignItems: 'center', justifyContent: 'center' }]} pointerEvents="none">
-          <ActivityIndicator size="large" color={renkler.birincil} />
+          <Yukleniyor />
         </View>
       ) : null}
       {durum === 'hata' ? (

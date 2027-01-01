@@ -31,4 +31,12 @@
 
     <string name="camigeofence_mod_kural_adi">Malda</string>
     <string name="camigeofence_mod_tetik_aciklama">„Namaz Akışı“ jį įjungia per Džumua pamokslą, mečetėje arba prasidėjus maldos laikui</string>
+
+    <string name="camigeofence_tanit_govde">Palieskite kartą būdami viduje, kad telefonas išmoktų patalpą.</string>
+    <string name="camigeofence_eylem_icindeyim">Dabar esu viduje</string>
+    <string name="camigeofence_eylem_icinde_degilim">Nesu viduje</string>
+    <string name="camigeofence_tanindi_baslik">%1$s: atpažinta</string>
+    <string name="camigeofence_tanindi_govde">Galite įsidėti telefoną į kišenę.</string>
+    <string name="camigeofence_taninmadi_baslik">%1$s: neatpažinta</string>
+    <string name="camigeofence_taninmadi_govde">Įjunkite „Wi-Fi“ ir bandykite dar kartą.</string>
 </resources>

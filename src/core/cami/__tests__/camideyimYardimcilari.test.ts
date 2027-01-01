@@ -38,6 +38,17 @@ describe('camideyimAyarlariniNormalize', () => {
 });
 
 describe('yerDurumunuAyarla', () => {
+    it('hassas seçim normalize edilir; kapatılınca alan kalkar, öbür alanlar durur', () => {
+        const a = camideyimAyarlariniNormalize({ yerler: { 'kendi:a': { durum: 'normal', kendi: true, lat: 1, lng: 2, hassas: { kat: false } } } });
+        expect(a.yerler['kendi:a'].hassas).toEqual({ wifi: true, kat: false });
+        expect(camideyimAyarlariniNormalize({ yerler: { 'kendi:a': { durum: 'normal', hassas: true } } }).yerler['kendi:a'].hassas).toBeUndefined();
+        const kapali = yerDurumunuAyarla(a.yerler, 'kendi:a', { hassas: undefined })['kendi:a'];
+        expect(kapali).toMatchObject({ kendi: true, lat: 1, lng: 2 });
+        expect(kapali.hassas).toBeUndefined();
+        // Ad değişince hassas seçim kaybolmaz.
+        expect(yerDurumunuAyarla(a.yerler, 'kendi:a', { ad: 'Mescit' })['kendi:a'].hassas).toEqual({ wifi: true, kat: false });
+    });
+
     it('normal + ek bilgisi olmayan kayıt silinir; kendi yer kalır', () => {
         const y1 = yerDurumunuAyarla({}, 'osm:n1', { durum: 'haric', ad: 'X' });
         expect(y1['osm:n1']).toEqual({ durum: 'haric', ad: 'X' });

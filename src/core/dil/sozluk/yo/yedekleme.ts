@@ -47,6 +47,7 @@ export const yedekleme: Sozluk['yedekleme'] = {
     inceleniyorAlt: 'À ń ṣí ẹ̀dà ìpamọ́ yín, a sì ń fìdí rẹ̀ múlẹ̀; ẹ dúró díẹ̀',
     okunamadi: 'A kò lè ka fáìlì náà',
     okunamadiAlt: 'Fáìlì yìí kì í ṣe ẹ̀dà ìpamọ́ Namaz Akışı tàbí ó ti bàjẹ́. Ẹ rí i dájú pé ẹ yan fáìlì ẹ̀dà ìpamọ́ tó tọ́.',
+    eskiSurum: 'Ẹ̀dà ìṣàfilọ́lẹ̀ àtijọ́ ló ṣẹ̀dá àfipamọ́ yìí. Ẹ ṣe àfikún ìṣàfilọ́lẹ̀ lórí fóònù àtijọ́ yín, kí ẹ sì tún ṣe àfipamọ́.',
     dosyaBicimi: 'Orúkọ fáìlì ẹ̀dà ìpamọ́ ni "namaz-yedek-…json", ìṣàfilọ́lẹ̀ yìí nìkan ló sì ń ṣẹ̀dá wọn.',
     mevcutGun: cogul({
       other: 'Ẹ̀rọ yín ní àkọsílẹ̀ ìrun fún ọjọ́ {n} lọ́wọ́lọ́wọ́.',
@@ -106,6 +107,7 @@ export const yedekleme: Sozluk['yedekleme'] = {
       parola: 'Ó dà bí ẹni pé a ti yí ọ̀rọ̀ aṣínà ìbámu yín padà lórí ẹ̀rọ mìíràn. Ẹ tẹ ọ̀rọ̀ aṣínà tuntun láti tẹ̀síwájú.',
       bozukVeri: 'A kò lè ka àkọsílẹ̀ ìbámu nínú àwọsánmà. A kò kọ lé e lórí, láti dáàbò bo dátà yín.',
       surumYeni: 'Ẹ̀dà ìṣàfilọ́lẹ̀ tuntun ló ṣẹ̀dá àkọsílẹ̀ nínú àwọsánmà. Ẹ ṣe àfikún ìṣàfilọ́lẹ̀.',
+      surumEski: 'Ẹ̀dà ìṣàfilọ́lẹ̀ àtijọ́ ló ṣẹ̀dá àkọsílẹ̀ nínú àwọsánmà. Ẹ ṣe àfikún ìṣàfilọ́lẹ̀ lórí ẹ̀rọ yín kejì, kí ẹ sì ṣí i lẹ́ẹ̀kan.',
       boyutAsimi: 'Ibi ìpamọ́ àwọsánmà yín ti kún tàbí àkọsílẹ̀ náà ti kọjá òdiwọ̀n iṣẹ́ náà.',
       bilinmiyor: 'Ìṣòro àìròtẹ́lẹ̀ kan wáyé nígbà ìbámu. Ẹ gbìyànjú lẹ́yìn náà.',
     },

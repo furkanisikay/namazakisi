@@ -55,10 +55,12 @@ object CamiDurumu {
         CamiBildirimleri.camidesiniz(ctx, c, ayarlar.sessiz)
         CamiOtomasyonYayini.yay(ctx, c)
         HutbeTelefonu.kur(ctx)
+        HassasDepo.benzerlikleriYaz(ctx, emptyList())
+        HassasIzleyici.kur(ctx)
         CamiOlaylari.yay("camide")
     }
 
-    /** @param sebep "cikis" | "sure" | "haric" | "kapatildi" */
+    /** @param sebep "cikis" | "sure" | "haric" | "yanlis" | "kapatildi" */
     @Synchronized
     fun bitir(ctx: Context, sebep: String) {
         val c = CamiDepo.camide(ctx) ?: return
@@ -71,11 +73,12 @@ object CamiDurumu {
         CamiOtomasyonYayini.yay(ctx, null)
         CamiGunluk.ekle(ctx, sebep, mapOf("yer" to c.ad, "dk" to ((System.currentTimeMillis() - c.girisMs) / 60_000)))
         // "Cami değil" yanlış algılamadır → soru sorulmaz. Zaten kılındı işaretli vakit de sorulmaz.
-        if (sebep != "haric" && ayarlar.kildimSor && c.vakit != null && c.tarih != null &&
+        if (sebep != "haric" && sebep != "yanlis" && ayarlar.kildimSor && c.vakit != null && c.tarih != null &&
             !CamiKarar.kilindiMi(CamiDepo.kilinanlarHam(ctx), c.tarih, c.vakit)
         ) {
             CamiBildirimleri.kildinizMi(ctx, c.vakit, c.tarih, c.cuma)
         }
+        HassasIzleyici.kur(ctx)
         CamiOlaylari.yay("cikis")
     }
 
@@ -96,6 +99,7 @@ object CamiDurumu {
             if (c.bitisMs <= System.currentTimeMillis()) bitir(ctx, "sure") else PlanliAlarm.kur(ctx, c.bitisMs, ustSureIntent(ctx))
         }
         HutbeTelefonu.kur(ctx)
+        HassasIzleyici.kur(ctx)
         NamazModu.suresiGecenleriTemizle(ctx)
     }
 
@@ -109,11 +113,11 @@ object CamiDurumu {
      * Soru en geç [CamiSabitleri.SORU_AZAMI_DK] (ya da vakit penceresinin sonu) sonra düşer.
      */
     @Synchronized
-    fun sor(ctx: Context, yer: IzlenenYer, karar: CamiKarari, pencereSonMs: Long?) {
+    fun sor(ctx: Context, yer: IzlenenYer, karar: CamiKarari, pencereSonMs: Long?, katFarki: Double? = null) {
         val simdi = System.currentTimeMillis()
         val ust = simdi + CamiSabitleri.SORU_AZAMI_DK * CamiSabitleri.DAKIKA_MS
         val bitis = if (pencereSonMs != null && pencereSonMs > simdi) minOf(ust, pencereSonMs) else ust
-        val soru = CamiDepo.Soru(yer, karar.vakit, karar.tarih, karar.cuma == true, tur(karar.tarih, karar.vakit, yer.id, simdi), simdi, bitis)
+        val soru = CamiDepo.Soru(yer, karar.vakit, karar.tarih, karar.cuma == true, tur(karar.tarih, karar.vakit, yer.id, simdi), simdi, bitis, katFarki)
         CamiDepo.soruYaz(ctx, soru)
         CamiGunluk.ekle(ctx, "soruldu", mapOf("yer" to yer.ad, "vakit" to karar.vakit))
         CamiBildirimleri.camideMisiniz(ctx, soru, CamiDepo.ayarlar(ctx).namazModu)
@@ -129,6 +133,7 @@ object CamiDurumu {
             return false
         }
         CamiGunluk.ekle(ctx, "soruKabul", mapOf("yer" to s.yer.ad))
+        HassasIzleyici.evetDendi(ctx, s.yer.id, s.katFarki)
         giris(ctx, s.yer, CamiKarari("camide", s.yer.id, s.vakit, s.tarih, s.cuma))
         return true
     }
@@ -140,8 +145,10 @@ object CamiDurumu {
         if (s != null) {
             CamiDepo.reddedilenEkle(ctx, s.tur, s.yer.id)
             CamiGunluk.ekle(ctx, "soruRet", mapOf("yer" to s.yer.ad))
+            HassasIzleyici.hayirDendi(ctx, s.yer.id)
         }
         soruyuKapat(ctx)
+        HassasIzleyici.kur(ctx)
         CamiOlaylari.yay("soru")
     }
 

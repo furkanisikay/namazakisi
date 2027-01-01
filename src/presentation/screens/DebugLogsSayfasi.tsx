@@ -10,8 +10,8 @@ import {
   Text,
   ScrollView,
   TouchableOpacity,
-  ActivityIndicator,
 } from 'react-native';
+import { Yukleniyor } from '../components/ortak/BosDurum';
 import { Anahtar } from '../components/common/Anahtar';
 import * as Sharing from 'expo-sharing';
 import { File, Paths } from 'expo-file-system';
@@ -402,7 +402,7 @@ export const DebugLogsSayfasi: React.FC = () => {
       {/* Logs List */}
       {loading ? (
         <View className="flex-1 items-center justify-center">
-          <ActivityIndicator size="large" color={renkler.birincil} />
+          <Yukleniyor />
         </View>
       ) : filteredLogs.length === 0 ? (
         <View className="flex-1 items-center justify-center p-8">

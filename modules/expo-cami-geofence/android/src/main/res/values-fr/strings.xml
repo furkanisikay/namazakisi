@@ -32,4 +32,12 @@
 
     <string name="camigeofence_mod_kural_adi">Prière</string>
     <string name="camigeofence_mod_tetik_aciklama">Namaz Akışı l’active pendant le prêche de Joumoua, à la mosquée ou au début d’une heure de prière</string>
+
+    <string name="camigeofence_tanit_govde">Touchez une fois quand vous êtes à l’intérieur, votre téléphone apprendra la pièce.</string>
+    <string name="camigeofence_eylem_icindeyim">Je suis à l’intérieur</string>
+    <string name="camigeofence_eylem_icinde_degilim">Je ne suis pas à l’intérieur</string>
+    <string name="camigeofence_tanindi_baslik">%1$s : lieu reconnu</string>
+    <string name="camigeofence_tanindi_govde">Vous pouvez mettre votre téléphone dans votre poche.</string>
+    <string name="camigeofence_taninmadi_baslik">%1$s : lieu non reconnu</string>
+    <string name="camigeofence_taninmadi_govde">Activez le Wi-Fi, puis réessayez.</string>
 </resources>

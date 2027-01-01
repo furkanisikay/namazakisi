@@ -20,7 +20,6 @@ export const kaza: Sozluk['kaza'] = {
     kaydedilemedi: 'কাজা ছেভ কৰিব পৰা নগ’ল। কাজা খাতাত চিহ্নিত কৰিব পাৰে।',
   },
 
-  yukleniyor: 'ল’ড হৈ আছে...',
   gunAy: '{gun} {ay}',
   sonGun: cogul({ one: 'শেষ {n} দিন', other: 'শেষ {n} দিন' }),
   kalanKazaOk: 'বাকী কাজা {eski} → {yeni}',

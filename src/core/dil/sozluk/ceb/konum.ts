@@ -105,7 +105,6 @@ export const konum: Sozluk['konum'] = {
     ilceAra: 'Pangitaa ang distrito...',
     ilSayisi: cogul({ one: '{n} ka probinsya ang nalista', other: '{n} ka probinsya ang nalista' }),
     ilceSayisi: cogul({ one: '{n} ka distrito ang nalista', other: '{n} ka distrito ang nalista' }),
-    ilcelerYukleniyor: 'Nag-load sa mga distrito...',
     sonucYok: 'Walay resulta alang sa "{arama}"',
     ilceVerisiYok: 'Walay datos sa distrito alang niining probinsya',
   },
@@ -123,6 +122,7 @@ export const konum: Sozluk['konum'] = {
       reddetButonMetni: 'Dili karon',
     },
     kapatIos: "Ma-off ninyo kini sa app o usbon ang pagtugot sa lokasyon sa iPhone Settings → Namaz Akışı → Location.",
+    yedekIos: "Kon mag-backup mo sa inyong telepono, naa usab kini sa inyong kaugalingong backup.",
     arkaPlan: {
       baslik: 'Paggamit sa lokasyon sa background',
       altBaslik: 'Una ma-on ang awtomatikong pag-update samtang nagbiyahe, susiha kung giunsa paggamit ang datos sa lokasyon sa background.',

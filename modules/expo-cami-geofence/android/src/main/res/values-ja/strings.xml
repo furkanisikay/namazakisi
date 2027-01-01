@@ -31,4 +31,12 @@
 
     <string name="camigeofence_mod_kural_adi">礼拝</string>
     <string name="camigeofence_mod_tetik_aciklama">金曜礼拝のフトバの間、モスクにいるとき、または礼拝時間になったときにNamaz Akışıがオンにします</string>
+
+    <string name="camigeofence_tanit_govde">中にいるときに一度タップすると、携帯が部屋を覚えます。</string>
+    <string name="camigeofence_eylem_icindeyim">今、中にいます</string>
+    <string name="camigeofence_eylem_icinde_degilim">中にいません</string>
+    <string name="camigeofence_tanindi_baslik">%1$sを認識しました</string>
+    <string name="camigeofence_tanindi_govde">携帯をポケットに入れてかまいません。</string>
+    <string name="camigeofence_taninmadi_baslik">%1$sを認識できませんでした</string>
+    <string name="camigeofence_taninmadi_govde">Wi-Fiをオンにして、もう一度お試しください。</string>
 </resources>

@@ -29,6 +29,7 @@ Genel ilke: **bu hatlardaki tuzakların hepsi SESSİZDİR** — adım "başarıl
 - **Genişleyen/alt kenardaki içerik erişilebilirlik ağacına girmez:** son kartı (Yatsı) değil ilk kartı (Sabah) aç ve açtıktan SONRA kaydır; yoksa dokunuş sekme çubuğuna düşer ve iki kare birebir aynı çıkar (md5 ile yakalandı).
 - **Simülatör saat dilimi UTC → iş düzeyi `env`'de `SIMCTL_CHILD_TZ: Europe/Istanbul`** (`simctl launch` `SIMCTL_CHILD_` önekini uygulamaya geçirir); yoksa vakitler UTC çizilir (öğle "09:55").
 - **İzinleri baştan ver:** `simctl privacy <udid> grant location <bundle>` + `simctl location <udid> set <lat>,<lng>` (Kıble konum uyarısı sayfayı bloklar).
+- **Android emülatöründe Ayarlar > Konum > "Otomatik" çekilemez:** ekran `Balanced` doğrulukla okur, emülatör `geo fix` ile (sürekli gönderilse de) bunu vermez, zaman aşımına düşer. Karesi iPhone turundan alınır (`ozellik_bolum=konum`); Android'de yer adı `37-sehir-ani` bildiriminde görünür.
 - **`simctl spawn <udid> defaults write -g AppleLanguages` KULLANMA** — cfprefsd'yi bekleyip adımı süresiz kilitler; betik izin diyaloğunun iki dilini de tanısın.
 - **iOS `🎨 Mockup üret` adımı yalnız Türkçe turda koşar** (`dil` boş ya da `tr`): mockup başlıkları Türkçedir, diğer dillerin turu kanıttır; Arapça turda macOS headless Chrome bu adımda iki kez çöktü (kareler etkilenmedi, koşu kırmızıydı).
 - **iPad 13" seti = `tur: ipad`:** aynı iş, aynı betik; cihaz `iPad Pro 13-inch (M…)` (2064×2752), mockup `--platform ipad` (3:4 tuval, dar cihaz), artifact `ios-ipad-ekran-goruntuleri`, ASC tipi `APP_IPAD_PRO_3GEN_129`. iPad'de ana ekran iki bölmelidir ve `idb ui swipe` x=220'de SOL bölmeyi kaydırır; ayar sayfaları 640 dp ortalı sütundadır (x=220 sütunun içinde kalır).
@@ -77,6 +78,7 @@ Yeni ekranların karelerini çeker; `tur: magaza` varsayılanı eski çıktıyı
 - **Tohumdaki KULLANICI verisi de kare dilinde olmalı:** Türkçe olmayan karede Türkçe görünen ad uygulama hatası sanılır (D16 G2: `ses` tohumunun sabah sesi adı "Sabah ezanı" beş dilde öyle raporlandı; uygulama `sesAdi`'ni olduğu gibi gösterir). Görünen demo adını `TOHUM_DIL`'e göre tablodan seç (`ozellik-tohum-verisi.js > SABAH_SESI_ADLARI`, nöbetçi `ozellikTohumu.test.ts` her dili ister). Bilinen kalan: TV/cihaz akışlarındaki "Ahmet'in telefonu" (G9).
 - **`# tohum:` adı yalnız küçük harf** (`[a-z]*` ile okunur): `dunyaYontem` gibi bir ad sessizce `dunya`'ya düşer ve yanlış tohumla çeker.
 - **`_` ile başlayan akış (`_acilis.yaml`, `_ayarlar.yaml`) `runFlow` parçasıdır,** hat onu tek başına koşmaz.
+- **Açılış kaydı (`99-kurulum`, hazırlık `ilk-acilis`):** dalın yayın derlemesini x86_64 olarak kendisi yapar (yayımdaki APK yalnız arm64, emülatörde açılmaz) ve kaydeder: kurulum (iki yazı boyu; konumla, telefon dönerken), sıradan açılış, beş vaktin seccadesi. Uygulama `am start` ile simgeden gibi açılır; maestro açarsa sistem logoyu göstermez. Süre gerçek telefonu temsil etmez.
 
 ## Wear OS saat + Android TV kareleri — `tur: saat|tv|cihazlar`
 

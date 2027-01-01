@@ -21,7 +21,6 @@ export const kaza: Sozluk['kaza'] = {
     kaydedilemedi: 'ഖളാഅ് സംരക്ഷിക്കാനായില്ല. ഖളാഅ് രേഖയിൽ അടയാളപ്പെടുത്താം.',
   },
 
-  yukleniyor: 'ലോഡ് ചെയ്യുന്നു...',
   gunAy: '{ay} {gun}',
   sonGun: cogul({ one: 'അവസാന {n} ദിവസം', other: 'അവസാന {n} ദിവസങ്ങൾ' }),
   kalanKazaOk: 'ബാക്കി ഖളാഅ് {eski} → {yeni}',

@@ -105,7 +105,6 @@ export const konum: Sozluk['konum'] = {
     ilceAra: 'Pangilay sa distrito...',
     ilSayisi: cogul({ one: '{n} a probinsya sa listahan', other: '{n} a probinsya sa listahan' }),
     ilceSayisi: cogul({ one: '{n} a distrito sa listahan', other: '{n} a distrito sa listahan' }),
-    ilcelerYukleniyor: 'Pedtagad su manga distrito...',
     sonucYok: 'Da nakwa para sa "{arama}"',
     ilceVerisiYok: 'Da datos nu distrito para sa probinsya ini',
   },
@@ -123,6 +122,7 @@ export const konum: Sozluk['konum'] = {
       reddetButonMetni: 'Di pan saguna',
     },
     kapatIos: "Ma-off nu ini sa app atawka saliyan su permiso sa lokasyon kanu iPhone Settings → Namaz Akışı → Location.",
+    yedekIos: "Amayka mag-backup kanu sa telepono nu, kaped bun sa backup nu.",
     arkaPlan: {
       baslik: 'Kagamit sa lokasyun sa background',
       altBaslik: 'Sa di pan ma-on su otomatik a kalalin amayka pedlakaw, ilay pan i panun su kagamit sa datos nu lokasyun sa background.',

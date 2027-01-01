@@ -104,7 +104,6 @@ export const konum: Sozluk['konum'] = {
     ilceAra: 'Kërkoni rrethin...',
     ilSayisi: cogul({ one: '{n} provincë në listë', other: '{n} provinca në listë' }),
     ilceSayisi: cogul({ one: '{n} rreth në listë', other: '{n} rrethe në listë' }),
-    ilcelerYukleniyor: 'Po ngarkohen rrethet...',
     sonucYok: 'Asnjë rezultat për "{arama}"',
     ilceVerisiYok: 'Nuk ka të dhëna për rrethet e kësaj province',
   },
@@ -122,6 +121,7 @@ export const konum: Sozluk['konum'] = {
       reddetButonMetni: 'Jo tani',
     },
     kapatIos: "Mund ta çaktivizoni këtë veçori në aplikacion ose ta ndryshoni lejen e vendndodhjes te Cilësimet e iPhone → Namaz Akışı → Vendndodhja.",
+    yedekIos: "Nëse bëni kopje rezervë të telefonit, ato gjenden edhe në kopjen tuaj.",
     arkaPlan: {
       baslik: 'Përdorimi i vendndodhjes në sfond',
       altBaslik: 'Para se të aktivizohet përditësimi automatik gjatë udhëtimit, shikoni si do të përdoren të dhënat e vendndodhjes në sfond.',

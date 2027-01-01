@@ -104,7 +104,6 @@ export const konum: Sozluk['konum'] = {
     ilceAra: 'ወረዳዎችን ፈልግ...',
     ilSayisi: cogul({ one: '{n} ክፍለ ሀገር ተዘርዝሯል', other: '{n} ክፍለ ሀገሮች ተዘርዝረዋል' }),
     ilceSayisi: cogul({ one: '{n} ወረዳ ተዘርዝሯል', other: '{n} ወረዳዎች ተዘርዝረዋል' }),
-    ilcelerYukleniyor: 'ወረዳዎችን በመጫን ላይ...',
     sonucYok: 'ለ“{arama}” ምንም ውጤት የለም',
     ilceVerisiYok: 'ለዚህ ክፍለ ሀገር የወረዳ መረጃ የለም',
   },
@@ -122,6 +121,7 @@ export const konum: Sozluk['konum'] = {
       reddetButonMetni: 'አሁን አይደለም',
     },
     kapatIos: "ይህን ባህሪ በመተግበሪያው ውስጥ ማጥፋት ወይም የአካባቢ ፈቃዱን በiPhone ቅንብሮች → Namaz Akışı → አካባቢ ውስጥ መቀየር ይችላሉ።",
+    yedekIos: "ስልክዎን ምትኬ ካስቀመጡ፣ በራስዎ ምትኬ ውስጥም ይገኛል።",
     arkaPlan: {
       baslik: 'የዳራ አካባቢ አጠቃቀም',
       altBaslik: 'በጉዞ ላይ ራስ-ሰር ዝማኔዎች ከመብራታቸው በፊት የዳራ አካባቢ መረጃ እንዴት ጥቅም ላይ እንደሚውል ይገምግሙ።',

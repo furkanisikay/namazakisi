@@ -15,6 +15,10 @@ export const koc = {
     baslik: 'Henoy mafy ny {vakit}',
     satir: '{gun} {saat}, {sure} alohan’ny hifaranan’ny fotoana.',
   },
+  hafifDuzey: {
+    bildirimBaslik: 'Hahenako ve ny fampahatsiahivana anao?',
+    bildirimGovde: 'Indray mandeha isaky ny salat.',
+  },
   erkenHatirlatma: {
     bildirimBaslik: 'Hampahafantariko aloha ve ny {vakit}?',
     bildirimGovde: 'Mora kokoa ny mampiditra azy eo anelanelan’ny asa.',

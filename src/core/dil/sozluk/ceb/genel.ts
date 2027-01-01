@@ -168,7 +168,6 @@ export const genel: Sozluk['genel'] = {
     kapat: 'Isira',
     iptal: 'Kanselaha',
     yukleniyor: 'Nag-load',
-    yukleniyorUc: 'Nag-load...',
     azaltAciklamali: 'Kunhuran ang {ad}',
     artirAciklamali: 'Dugangan ang {ad}',
     basiliTut: 'Pindota og dugay aron dali nga mausab',

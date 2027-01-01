@@ -21,7 +21,6 @@ export const kaza: Sozluk['kaza'] = {
     kaydedilemedi: 'មិនអាចរក្សាទុកសឡាតសងវិញបានទេ។ អ្នកអាចសម្គាល់វាក្នុងបញ្ជីសឡាតសងវិញ។',
   },
 
-  yukleniyor: 'កំពុងផ្ទុក...',
   gunAy: '{gun} {ay}',
   sonGun: cogul({ other: '{n} ថ្ងៃចុងក្រោយ' }),
   kalanKazaOk: 'សឡាតសងវិញនៅសល់ {eski} → {yeni}',

@@ -120,5 +120,6 @@ export function useIosCamideyim(): CamideyimDurumu {
         gunluguTemizle: bos,
         yakinAra,
         sinirAyari: false,
+        hassas: null,
     };
 }

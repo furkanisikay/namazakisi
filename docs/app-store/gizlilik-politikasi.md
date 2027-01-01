@@ -11,7 +11,7 @@ paylaşmaz. Uygulamayı kullanmak için hesap açmanız gerekmez.
 
 ## Kısaca
 
-- Verileriniz **yalnızca telefonunuzda** tutulur (isteğe bağlı cihazlar arası eşitlemeyi açarsanız, şifreli bir kopyası kendi bulut hesabınızda da durur).
+- Verileriniz **yalnızca telefonunuzda** tutulur (iPhone'unuzu yedeklerseniz kendi yedeğinizde, isteğe bağlı cihazlar arası eşitlemeyi açarsanız şifreli olarak kendi bulut hesabınızda da durur).
 - Reklam, izleme (tracking) ve analitik **yoktur**.
 - Uygulama namaz vakitlerini **internetsiz** hesaplar.
 - Kaynak kodları herkese açıktır; bu politikada yazanları kodda doğrulayabilirsiniz:
@@ -25,10 +25,10 @@ Namaz vakitleri bulunduğunuz yerin enlem ve boylamından hesaplanır. Konumunuz
 
 - yalnızca bu hesap için kullanılır,
 - telefonunuzun içinde saklanır ve **geliştiriciye ulaşmaz**; bizim bir sunucumuz yoktur,
-- "Konumumu kullan" seçeneğinde bulunduğunuz yerin adı (ilçe ve şehir), telefonunuzun
-  kendi konum hizmetinden alınır. Bu, harita ve hava durumu uygulamalarının da kullandığı,
-  telefonunuzda zaten bulunan hizmettir (Android'de Google, iPhone'da Apple) ve kendi
-  gizlilik koşullarına göre çalışır. Şehrinizi elle seçerseniz bu adım da olmaz,
+- bulunduğunuz yerin adı (ilçe ve şehir) uygulamayla gelen haritadan **telefonunuzun
+  içinde** bulunur; bunun için internet kullanılmaz. (Güncellenmemiş eski sürümler bu
+  adı telefonun konum hizmetinden alır: Android'de Google, iPhone'da Apple. Uygulamayı
+  güncellediğinizde bu adım kalkar.)
 - Wear OS saat uygulamasını kullanıyorsanız, saatteki kıble pusulası için
   **yaklaşık** konumunuz (yaklaşık 11 km hassasiyetle yuvarlanmış enlem ve boylam)
   telefonunuzdan **yalnızca kendi saatinize**, Google'ın Wear OS veri eşitlemesiyle
@@ -126,21 +126,19 @@ kullandığınız ve ekranda ne olduğu **okunmaz**; bu bilgiler saklanmaz, tele
 Uygulama namaz vakitleri için internete **ihtiyaç duymaz**. İnternet yalnızca şu
 durumlarda ve yalnızca bilgi **indirmek** için kullanılır:
 
-1. **Şehir listesi:** Konumu elle seçerken il ve ilçe listesi `turkiyeapi.dev`
-   adresinden indirilir. Bu istekte size ait hiçbir bilgi gönderilmez; liste
-   ayrıca uygulamanın içinde çevrimdışı olarak da bulunur.
-2. **Güncelleme kontrolü (yalnız Android):** Yeni sürüm olup olmadığı sorulur.
+1. **Güncelleme kontrolü (yalnız Android):** Yeni sürüm olup olmadığı sorulur.
    iOS'ta güncellemeler App Store üzerinden gelir; uygulama böyle bir istek yapmaz.
-3. **Cami haritası:** Camideyim'deki haritayı açtığınızda harita görselleri, açık
+2. **Cami haritası:** Camideyim'deki haritayı açtığınızda harita görselleri, açık
    kaynaklı harita hizmeti OpenFreeMap'ten (`tiles.openfreemap.org`) indirilir. Her
-   harita uygulamasında olduğu gibi yalnızca ekranda baktığınız bölgenin görselleri
-   istenir; konumunuz, cami bilgileriniz ya da başka bir bilginiz gönderilmez.
-   Haritayı açmazsanız bu indirme de olmaz.
-4. **Kur'an kaydı:** Namaz rehberinde "Sesli" açıkken okunan âyetlerin hafız kaydı
+   harita uygulamasında olduğu gibi ekranda baktığınız bölgenin görselleri istenir.
+   Harita ayarlı konumunuzda açıldığı için hizmet, hangi mahalleye bakıldığını
+   görebilir. Tam konumunuz, adınız ve cami bilgileriniz gönderilmez. Haritayı
+   açmazsanız bu indirme de olmaz.
+3. **Kur'an kaydı:** Namaz rehberinde "Sesli" açıkken okunan âyetlerin hafız kaydı
    `cdn.islamic.network` adresinden bir kez indirilir, sonra telefonunuzdan çalar.
    İstekte yalnızca kaydın numarası yer alır; size ait hiçbir bilgi gönderilmez.
    Sesli okumayı açmazsanız bu indirme de olmaz.
-5. **Cuma hutbesi:** Diyanet İşleri Başkanlığı'nın haftalık hutbesi `cdn.jsdelivr.net`
+4. **Cuma hutbesi:** Diyanet İşleri Başkanlığı'nın haftalık hutbesi `cdn.jsdelivr.net`
    adresinden haftada bir indirilir, sonra internetsiz okunur. "Dinleyin" düğmesine basarsanız
    ses dosyası Diyanet'in sitesinden (`dinhizmetleri.diyanet.gov.tr`) iner. İki istekte de size
    ait hiçbir bilgi gönderilmez. Hutbeyi kapatırsanız bu indirmeler olmaz.

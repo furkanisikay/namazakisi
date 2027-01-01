@@ -1,3 +1,4 @@
+import CommonCrypto
 import ExpoModulesCore
 import Foundation
 
@@ -47,6 +48,32 @@ public class ExpoIcloudEsitlemeModule: Module {
             return true
         }
 
+        /**
+         * Paroladan 32 baytlik anahtar (PBKDF2-HMAC-SHA256, Apple CommonCrypto). Girdi ve
+         * cikti base64. Tur sayisini JS sinirlar (`kdfGecerliMi`).
+         */
+        AsyncFunction("anahtarTuret") { (parolaB64: String, tuzB64: String, tur: Int) -> String in
+            guard let parola = Data(base64Encoded: parolaB64), !parola.isEmpty,
+                  let tuz = Data(base64Encoded: tuzB64), !tuz.isEmpty,
+                  let turSayisi = UInt32(exactly: tur), turSayisi > 0 else {
+                throw AnahtarTuretilemedi()
+            }
+            var anahtar = [UInt8](repeating: 0, count: 32)
+            let sonuc = parola.withUnsafeBytes { p in
+                tuz.withUnsafeBytes { t in
+                    CCKeyDerivationPBKDF(
+                        CCPBKDFAlgorithm(kCCPBKDF2),
+                        p.bindMemory(to: CChar.self).baseAddress, parola.count,
+                        t.bindMemory(to: UInt8.self).baseAddress, tuz.count,
+                        CCPseudoRandomAlgorithm(kCCPRFHmacAlgSHA256), turSayisi,
+                        &anahtar, anahtar.count
+                    )
+                }
+            }
+            guard sonuc == kCCSuccess else { throw AnahtarTuretilemedi() }
+            return Data(anahtar).base64EncodedString()
+        }
+
         /** Anahtari siler. */
         AsyncFunction("sil") { (anahtar: String) -> Bool in
             let depo = NSUbiquitousKeyValueStore.default
@@ -55,4 +82,8 @@ public class ExpoIcloudEsitlemeModule: Module {
             return true
         }
     }
+}
+
+internal final class AnahtarTuretilemedi: Exception {
+    override var reason: String { "Anahtar turetilemedi" }
 }

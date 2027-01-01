@@ -9,6 +9,7 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { View, Text, ScrollView, StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { Yukleniyor } from '../../components/ortak/BosDurum';
 import { useRenkler } from '../../../core/theme';
 import { useAppDispatch, useAppSelector } from '../../store/hooks';
 import { kazaVerileriniYukle, temizlikGeriAl, temizlikUygula } from '../../store/kazaSlice';
@@ -113,7 +114,7 @@ export const KazaTemizlikSayfasi: React.FC = () => {
   if (!kazaDurumu) {
     return (
       <SafeAreaView style={[stiller.kap, { backgroundColor: renkler.arkaplan }]} edges={['bottom', 'left', 'right']}>
-        <Text style={[stiller.alt, stiller.orta, { color: renkler.metinIkincil }]}>{sozluk.yukleniyor}</Text>
+        <Yukleniyor style={{ flex: 1 }} />
       </SafeAreaView>
     );
   }
@@ -211,7 +212,6 @@ const stiller = StyleSheet.create({
   ciplar: { flexDirection: 'row', flexWrap: 'wrap' },
   baslik: { fontSize: 16, fontWeight: '700' },
   alt: { fontSize: 13, lineHeight: 18, marginTop: 2 },
-  orta: { textAlign: 'center', marginTop: 32 },
   adaySatiri: { borderTopWidth: StyleSheet.hairlineWidth, paddingVertical: 8, marginTop: 8 },
   adayMetin: { fontSize: 14, fontWeight: '600' },
   ustBosluk: { marginTop: 8 },

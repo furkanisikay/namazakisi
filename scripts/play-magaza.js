@@ -31,6 +31,7 @@
  */
 const crypto = require('crypto');
 const fs = require('fs');
+const { editSilinirseYenile } = require('./play-tekrar');
 const https = require('https');
 const path = require('path');
 const { surumAdiEslesir } = require('./play-surum-adi');
@@ -211,7 +212,7 @@ function surumNotunuOku(surum, ek = '') {
 }
 
 /**
- * Yeni surum ic test kanalindaki eskisinin yerini alir; paket Play'de durur ama kanalda gorunmez.
+ * Yeni surum ic test kanalindaki eskisinin yerini alir; eski paket Play'de birkac gun daha yazilabilir kalir.
  * O zaman kodlar notun ustundeki "Play kodu: 123,456" satirindan okunur.
  */
 function nottakiKodlar(surum, ek = '') {
@@ -289,7 +290,7 @@ function gorselDiliniDenetle(klasor) {
     if (beklenen !== GORSEL_DIL) throw new Error('gorseller ' + uygulamaDili + ' dilinde uretilmis; ' + GORSEL_DIL + ' kaydina yuklenmez (--dil ' + (beklenen || '?') + ' verin)');
 }
 
-(async () => {
+async function calistir() {
     const mod = process.argv[2];
     const MODLAR = ['oku', 'yaz', 'diller', 'diller-deneme', 'surumler', 'uretime-al', 'aab-yukle', 'cihaz-kareleri', 'tv-ekle', 'gorseller'];
     if (!MODLAR.includes(mod)) {
@@ -363,6 +364,9 @@ function gorselDiliniDenetle(klasor) {
         }
 
         if (mod === 'surumler') {
+            // Yalniz bu listedeki kodlar bir kanala yazilabilir (`uretime-al`).
+            const b = await api('GET', '/edits/' + editId + '/bundles');
+            console.log('YAZILABILIR PAKETLER: ' + ((b.j && b.j.bundles) || []).map((x) => x.versionCode).join(','));
             const t = await api('GET', '/edits/' + editId + '/tracks');
             for (const kanal of (t.j && t.j.tracks) || []) {
                 console.log('=== KANAL: ' + kanal.track + ' ===');
@@ -651,7 +655,9 @@ function gorselDiliniDenetle(klasor) {
     } finally {
         if (saltOkur) await api('DELETE', '/edits/' + editId).catch(() => {});
     }
-})().catch((e) => {
+}
+
+editSilinirseYenile(calistir).catch((e) => {
     console.error('HATA', e.message);
     process.exit(1);
 });

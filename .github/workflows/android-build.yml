@@ -648,7 +648,8 @@ jobs:
               owner: context.repo.owner,
               repo: context.repo.repo,
               workflow_id: 'expo-build.yml',
-              ref: 'master',
+              // Dalin ucu degil etiket: araya giren birlestirme Play paketine karismasin.
+              ref: '${{ steps.version.outputs.version_tag }}',
               inputs: {
                 build_aab: 'true',
                 build_apk: 'false',

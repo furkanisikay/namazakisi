@@ -152,6 +152,7 @@ class ExpoCamiGeofenceModule : Module() {
                 promise.resolve("hata")
                 return@AsyncFunction
             }
+            HassasIzleyici.ayarDegisti(c)
             if (!yazilan.getBoolean("aktif")) {
                 CamiIzleyici.kaldir(c)
                 CamiDurumu.bitir(c, "kapatildi")
@@ -175,7 +176,7 @@ class ExpoCamiGeofenceModule : Module() {
 
         /** Vakit kapısı pencereleri (JS hesaplar: giriş −20/+60, cuma −90/+90). */
         AsyncFunction("pencereleriYaz") { json: String, promise: Promise ->
-            ctx()?.let { c -> try { CamiDepo.pencereleriYaz(c, JSONArray(json)) } catch (_: Exception) { /* bozuk yok sayılır */ } }
+            ctx()?.let { c -> try { CamiDepo.pencereleriYaz(c, JSONArray(json)); HassasIzleyici.kur(c) } catch (_: Exception) { /* bozuk yok sayılır */ } }
             promise.resolve(null)
         }
 
@@ -222,6 +223,27 @@ class ExpoCamiGeofenceModule : Module() {
         /** Uygulama içinden soruyu cevaplar: true = Namaz modunu aç, false = Hayır. */
         AsyncFunction("soruyuCevapla") { evet: Boolean, promise: Promise ->
             ctx()?.let { if (evet) CamiDurumu.soruyuKabulEt(it) else CamiDurumu.soruyuReddet(it) }
+            promise.resolve(null)
+        }
+
+        // -------------------------------------------------- hassas algılama (kat + oda)
+        AsyncFunction("hassasDurumu") { promise: Promise ->
+            promise.resolve(ctx()?.let { HassasIzleyici.durumJson(it).toString() } ?: "{}")
+        }
+
+        /** "Şu an içindeyim": birkaç saniye ölçer. @return "tamam" | "wifiYok" | "hata" */
+        AsyncFunction("hassasTanit") { yerId: String, promise: Promise ->
+            val c = ctx()
+            if (c == null) promise.resolve("hata") else HassasIzleyici.tanit(c, yerId) { promise.resolve(it) }
+        }
+
+        AsyncFunction("hassasUnut") { yerId: String, promise: Promise ->
+            ctx()?.let { HassasIzleyici.unut(it, yerId) }
+            promise.resolve(null)
+        }
+
+        AsyncFunction("hassasHatirlat") { yerId: String, acik: Boolean, promise: Promise ->
+            ctx()?.let { HassasIzleyici.hatirlat(it, yerId, acik) }
             promise.resolve(null)
         }
 

@@ -25,7 +25,6 @@ export const kaza: Sozluk['kaza'] = {
     kaydedilemedi: 'Hindi ma-save ang qada. Mamarkahan ninyo ito sa Talaan ng qada.',
   },
 
-  yukleniyor: 'Naglo-load...',
   gunAy: '{ay} {gun}',
   sonGun: cogul({ one: 'Huling {n} araw', other: 'Huling {n} araw' }),
   kalanKazaOk: 'Natitirang qada {eski} → {yeni}',

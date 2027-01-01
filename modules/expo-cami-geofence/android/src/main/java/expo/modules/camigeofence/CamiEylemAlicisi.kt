@@ -18,6 +18,7 @@ class CamiEylemAlicisi : BroadcastReceiver() {
         const val KILDIM = "expo.modules.camigeofence.KILDIM"
         const val SORU_EVET = "expo.modules.camigeofence.SORU_EVET"
         const val SORU_HAYIR = "expo.modules.camigeofence.SORU_HAYIR"
+        const val HASSAS_TANIT = "expo.modules.camigeofence.HASSAS_TANIT"
         const val EK_YER = "yerId"
         const val EK_AD = "ad"
         const val EK_VAKIT = "vakit"
@@ -42,6 +43,10 @@ class CamiEylemAlicisi : BroadcastReceiver() {
                 }
                 CAMI_DEGIL -> {
                     val yerId = intent.getStringExtra(EK_YER) ?: return
+                    if (HassasIzleyici.hassasMi(CamiDepo.ayarlar(ctx), yerId)) {
+                        HassasIzleyici.degilDendi(ctx, yerId)
+                        return
+                    }
                     val ad = intent.getStringExtra(EK_AD)
                     CamiDepo.yerGuncelle(ctx, yerId) { mevcut ->
                         JSONObject(mevcut.toString()).put("durum", "haric").apply { if (ad != null && !has("ad")) put("ad", ad) }
@@ -52,6 +57,17 @@ class CamiEylemAlicisi : BroadcastReceiver() {
                     CamiDurumu.bitir(ctx, "haric")
                     val sonuc = goAsync()
                     CamiIzleyici.sonMerkezeGoreKur(ctx) {
+                        try { sonuc.finish() } catch (_: Exception) { /* yok */ }
+                    }
+                }
+                HASSAS_TANIT -> {
+                    val yerId = intent.getStringExtra(EK_YER) ?: return
+                    val ad = intent.getStringExtra(EK_AD).orEmpty()
+                    CamiBildirimleri.kapat(ctx, CamiBildirimleri.ID_HASSAS)
+                    val sonuc = goAsync()
+                    HassasIzleyici.tanit(ctx, yerId, bildirimden = true) {
+                        if (it == "tamam" || it == "wifiYok") CamiBildirimleri.hassasSonuc(ctx, ad, it)
+                        CamiOlaylari.yay("hassas")
                         try { sonuc.finish() } catch (_: Exception) { /* yok */ }
                     }
                 }

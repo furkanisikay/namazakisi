@@ -3,7 +3,6 @@
  */
 import naclUtil from 'tweetnacl-util';
 import {
-  ANAHTAR_UZUNLUGU,
   KDF_VARSAYILAN_MALIYET,
   KdfParametreleri,
   anahtarTuret,
@@ -48,7 +47,7 @@ describe('anahtarTuret', () => {
     const a = await anahtarTuret('uzun bir parola', HIZLI);
     const b = await anahtarTuret('uzun bir parola', HIZLI);
     const c = await anahtarTuret('uzun bir parolA', HIZLI);
-    expect(a).toHaveLength(ANAHTAR_UZUNLUGU);
+    expect(a).toHaveLength(32);
     expect(Array.from(a)).toEqual(Array.from(b));
     expect(Array.from(a)).not.toEqual(Array.from(c));
   });

@@ -47,7 +47,7 @@ function sahteTv(onayaKadarYoklama = 2, cevap?: (yuk: { komut?: unknown }) => ob
     mockGonder.mockImplementation(async (_a: string, _p: number, yol: string, govde: string) => {
         const g = JSON.parse(govde);
         if (yol === '/esle') {
-            const duz = coz(base64UrlCoz(SIR), g.iv, esleIstekAad(TV), g.ct);
+            const duz = await coz(base64UrlCoz(SIR), g.iv, esleIstekAad(TV), g.ct);
             if (!duz) return { kod: 403, govde: '' };
             ist = JSON.parse(duz).ist;
             return { kod: 202, govde: '{"durum":"bekliyor"}' };
@@ -57,18 +57,18 @@ function sahteTv(onayaKadarYoklama = 2, cevap?: (yuk: { komut?: unknown }) => ob
             yoklama++;
             const ic = yoklama < onayaKadarYoklama ? { durum: 'bekliyor' } : { durum: 'onay', u: 'fedcba9876543210', k: base64Yaz(ANAHTAR), tvAdi: 'Salon TV' };
             const iv = new Uint8Array(12).fill(yoklama);
-            return { kod: 200, govde: JSON.stringify({ iv: base64Yaz(iv), ct: sifrele(base64UrlCoz(SIR), iv, esleYanitAad(TV, ist), JSON.stringify(ic)) }) };
+            return { kod: 200, govde: JSON.stringify({ iv: base64Yaz(iv), ct: await sifrele(base64UrlCoz(SIR), iv, esleYanitAad(TV, ist), JSON.stringify(ic)) }) };
         }
         // /esitle
         if (g.n <= sonN) return { kod: 403, govde: '' };
-        const duz = coz(ANAHTAR, g.iv, kanalAad(TV, g.u, g.n), g.ct);
+        const duz = await coz(ANAHTAR, g.iv, kanalAad(TV, g.u, g.n), g.ct);
         if (!duz) return { kod: 403, govde: '' };
         sonN = g.n;
         alinan.push(duz);
         const ic = cevap?.(JSON.parse(duz));
         if (!ic) return { kod: 200, govde: '{}' };
         const iv = new Uint8Array(12).fill(g.n);
-        return { kod: 200, govde: JSON.stringify({ iv: base64Yaz(iv), ct: sifrele(ANAHTAR, iv, kanalYanitAad(TV, g.u, g.n), JSON.stringify(ic)) }) };
+        return { kod: 200, govde: JSON.stringify({ iv: base64Yaz(iv), ct: await sifrele(ANAHTAR, iv, kanalYanitAad(TV, g.u, g.n), JSON.stringify(ic)) }) };
     });
     return { alinan };
 }
@@ -381,7 +381,7 @@ describe('eşleştirme v2 — kenar durumlar', () => {
             const g = JSON.parse(govde);
             if (yol === '/esle') return { kod: 202, govde: '' };
             const iv = new Uint8Array(12).fill(4);
-            return { kod: 200, govde: JSON.stringify({ iv: base64Yaz(iv), ct: sifrele(base64UrlCoz(SIR), iv, esleYanitAad(TV, g.ist), JSON.stringify({ durum: 'red' })) }) };
+            return { kod: 200, govde: JSON.stringify({ iv: base64Yaz(iv), ct: await sifrele(base64UrlCoz(SIR), iv, esleYanitAad(TV, g.ist), JSON.stringify({ durum: 'red' })) }) };
         });
         expect(await esles(eslesmeQrCoz(QR)!, hizli)).toBe('red');
     });

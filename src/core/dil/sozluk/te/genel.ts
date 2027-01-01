@@ -168,7 +168,6 @@ export const genel: Sozluk['genel'] = {
     kapat: 'మూసివేయండి',
     iptal: 'రద్దు చేయండి',
     yukleniyor: 'లోడ్ అవుతోంది',
-    yukleniyorUc: 'లోడ్ అవుతోంది...',
     azaltAciklamali: '{ad} తగ్గించండి',
     artirAciklamali: '{ad} పెంచండి',
     basiliTut: 'త్వరగా మార్చడానికి నొక్కి పట్టుకోండి',

@@ -10,7 +10,7 @@ import { createBottomTabNavigator, BottomTabBar, type BottomTabBarProps } from '
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { NavigationContainer, getFocusedRouteNameFromRoute, useNavigationContainerRef, type NavigatorScreenParams } from '@react-navigation/native';
 import type { NativeStackNavigationProp, NativeStackNavigationOptions } from '@react-navigation/native-stack';
-import { Dimensions, Platform, Text, StyleSheet, View, useWindowDimensions } from 'react-native';
+import { Dimensions, Platform, View, useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import FontAwesome5 from '@expo/vector-icons/FontAwesome5';
 import { loadAsync } from 'expo-font';
@@ -39,6 +39,8 @@ import { evEkraniGosterilsinMi } from '../core/evEkrani/evEkrani';
 import { konumMetniHesapla } from '../core/ayarlar/konumMetni';
 import { ozellikleriYukle } from '../presentation/store/ozelliklerSlice';
 import { useYeniOzellikler } from '../presentation/hooks/useYeniOzellikler';
+import { acilisEkraniHazir } from '../presentation/components/acilis/acilisDurumu';
+import { Logger } from '../core/utils/Logger';
 import { GuncellemeBildirimi } from '../presentation/components/guncelleme/GuncellemeBildirimi';
 import ErrorBoundary from '../presentation/components/common/ErrorBoundary';
 import {
@@ -542,13 +544,19 @@ const MainTabs: React.FC = () => {
 export const AppNavigator: React.FC = () => {
   const [ilkKurulum, setIlkKurulum] = useState<boolean | null>(null);
   const { koyuMu } = useTema();
+  const renkler = useRenkler();
   // Dile abone: kök düzeyindeki onay metinleri (Kıldım bağlantısı) dil değişince tazelensin.
   useMetin();
 
   useEffect(() => {
-    AsyncStorage.getItem(DEPOLAMA_ANAHTARLARI.ILK_KURULUM_TAMAMLANDI).then(deger => {
-      setIlkKurulum(deger === null);
-    });
+    AsyncStorage.getItem(DEPOLAMA_ANAHTARLARI.ILK_KURULUM_TAMAMLANDI).then(
+      (deger) => setIlkKurulum(deger === null),
+      // Okunamadıysa kurulum bitmiş sayılır: boş ekranda kalınmaz, sihirbaz kayıtlı ayarı ezmez.
+      (e: unknown) => {
+        Logger.error('AppNavigator', 'Kurulum kaydı okunamadı', e);
+        setIlkKurulum(false);
+      },
+    );
   }, []);
 
   // Kurulum sihirbazı sürerken derin bağlantı sihirbazı atlatmasın (issue #276).
@@ -562,7 +570,7 @@ export const AppNavigator: React.FC = () => {
   const kocOnerisi = useKocOnerisiIstegi(ilkKurulum === false);
 
   if (ilkKurulum === null) {
-    return <View style={{ flex: 1, backgroundColor: '#fff' }} />;
+    return <View style={{ flex: 1, backgroundColor: renkler.arkaplan }} />;
   }
 
   return (
@@ -571,6 +579,9 @@ export const AppNavigator: React.FC = () => {
       onReady={() => {
         siriEkranIstegiIsle();
         bildirimGezinmesiIsle();
+        // Ana sayfa kendi içeriği çizilince haber verir; bağlantıyla başka ekrana açıldıysa beklenmez.
+        const rota = navRef.getCurrentRoute()?.name;
+        if (rota && rota !== 'AnaSayfa' && rota !== 'KurulumSihirbazi') acilisEkraniHazir();
       }}
       linking={ilkKurulum ? undefined : derinBaglantiYapilandirmasi}
     >
@@ -584,7 +595,8 @@ export const AppNavigator: React.FC = () => {
         </RootStack.Navigator>
       </ErrorBoundary>
       <ErrorBoundary name="GuncellemeBoundary">
-        <GuncellemeBildirimi />
+        {/* Kurulum açılışında çıkmaz: kart sihirbazın ana düğmesini örter. */}
+        {ilkKurulum ? null : <GuncellemeBildirimi />}
       </ErrorBoundary>
       <KildimIzinModali
         vakitAdi={kildimOnayi.onayAdayi?.vakitAdi ?? null}

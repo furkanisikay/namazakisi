@@ -24,7 +24,6 @@ export const kaza: Sozluk['kaza'] = {
     kaydedilemedi: 'やり直しを保存できませんでした。やり直し記録で記録できます。',
   },
 
-  yukleniyor: '読み込み中…',
   gunAy: '{ay}{gun}日',
   sonGun: cogul({ other: '過去{n}日' }),
   kalanKazaOk: '残りのやり直し {eski} → {yeni}',

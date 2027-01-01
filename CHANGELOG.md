@@ -5,6 +5,32 @@ Bu dosyada projenin tüm önemli değişiklikleri belgelenmiştir.
 Format [Keep a Changelog](https://keepachangelog.com/tr/1.0.0/) standardına dayanmaktadır.
 [Semantik Sürümleme](https://semver.org/lang/tr/) kullanılmaktadır.
 
+## [0.104.0] - 2027-01-01
+
+### Eklendi
+- [sifreleme] iPhone yalnız Apple'ın sistem şifrelemesini kullanır (#495)
+
+### Düzeltildi
+- [konum] yer adı telefonun içinde bulunur, konum hiçbir hizmete sorulmaz (#489)
+
+## [0.103.1] - 2027-01-01
+
+### Düzeltildi
+- [rehber] oturuşta kıyafet bedeni örter (#491)
+
+## [0.103.0] - 2027-01-01
+
+### Eklendi
+- [acilis] açılışta seccade serilir, ilk kurulum iki soruya iner (#469)
+
+### Düzeltildi
+- [ios] kapalı uygulamada camiye giriş bildirimi süreye yetişsin (#494)
+
+## [0.102.0] - 2027-01-01
+
+### Eklendi
+- [cami] eklenen yerde hassas algılama, kat ve oda (#490)
+
 ## [0.101.2] - 2027-01-01
 
 ### Düzeltildi

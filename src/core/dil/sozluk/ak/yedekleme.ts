@@ -48,6 +48,7 @@ export const yedekleme: Sozluk['yedekleme'] = {
     inceleniyorAlt: 'Ɛrebue wo korabea no na ɛrehwɛ mu, twɛn kakra',
     okunamadi: 'Wɔantumi ankenkan fael no',
     okunamadiAlt: 'Fael yi nyɛ Namaz Akışı korabea anaa asɛe. Hwɛ sɛ woapaw korabea fael pa no.',
+    eskiSurum: 'App dedaw na ɛyɛɛ backup yi. Yɛ app no foforo wɔ wo fon dedaw no so na san yɛ backup.',
     dosyaBicimi: 'Korabea fael din yɛ "namaz-yedek-…json" na app yi nko ara na ɛyɛ.',
     mevcutGun: cogul({
       one: 'Seesei wo afidie so wɔ Nyamefrɛ nsɛm ma da {n}.',
@@ -108,6 +109,7 @@ export const yedekleme: Sozluk['yedekleme'] = {
       parola: 'Ɛte sɛ wɔasesa wo nhyiamu ahintasɛmfua wɔ afidie foforo so. Kyerɛw ahintasɛmfua foforo no na toa so.',
       bozukVeri: 'Wɔantumi ankenkan nhyiamu nsɛm a ɛwɔ cloud mu no. Wɔamfa biribi anhyɛ ananmu, sɛdeɛ wɔbɛbɔ wo nsɛm ho ban.',
       surumYeni: 'App foforo na ɛyɛɛ nsɛm a ɛwɔ cloud mu no. Yɛ app no foforo.',
+      surumEski: 'App dedaw na ɛyɛɛ nsɛm a ɛwɔ cloud mu no. Yɛ app no foforo wɔ wo mfiri foforo no so na bue no prɛko.',
       boyutAsimi: 'Wo cloud korabea ayɛ ma anaa nsɛm no boro dwumadie no anohyeto.',
       bilinmiyor: 'Ɔhaw bi a wɔnhwɛ kwan baeɛ berɛ a wɔrehyia. San bɔ mmɔden akyire yi.',
     },

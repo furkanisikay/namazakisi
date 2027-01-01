@@ -105,7 +105,6 @@ export const konum: Sozluk['konum'] = {
     ilceAra: 'Aanaa barbaadaa...',
     ilSayisi: cogul({ one: 'Kutaan bulchiinsaa {n} tarreeffameera', other: 'Kutaaleen bulchiinsaa {n} tarreeffamaniiru' }),
     ilceSayisi: cogul({ one: 'Aanaan {n} tarreeffameera', other: 'Aanaaleen {n} tarreeffamaniiru' }),
-    ilcelerYukleniyor: "Aanaaleen fe'amaa jiru...",
     sonucYok: "\"{arama}\"f bu'aan hin jiru",
     ilceVerisiYok: 'Kutaa bulchiinsaa kanaaf odeeffannoon aanaa hin jiru',
   },
@@ -123,6 +122,7 @@ export const konum: Sozluk['konum'] = {
       reddetButonMetni: 'Amma miti',
     },
     kapatIos: "Amala kana appicha keessatti cufuu ykn eeyyama bakkaa iPhone Settings → Namaz Akışı → Location keessatti jijjiiruu dandeessu.",
+    yedekIos: "Garagalcha eegumsaa bilbila keessanii yoo uumtan, garagalcha mataa keessanii keessattis ni argama.",
     arkaPlan: {
       baslik: 'Itti fayyadama bakka duubaa',
       altBaslik: 'Osoo haaromsi ofumaa yeroo imalaa hin banamin dura, odeeffannoon bakka duubaa akkamitti akka itti fayyadamu ilaalaa.',

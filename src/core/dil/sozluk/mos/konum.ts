@@ -104,7 +104,6 @@ export const konum: Sozluk['konum'] = {
     ilceAra: 'Bao-y departemã...',
     ilSayisi: cogul({ one: '{n} provẽnse sẽn be sõdgẽ', other: '{n} provẽnse sẽn be sõdgẽ' }),
     ilceSayisi: cogul({ one: '{n} departemã sẽn be sõdgẽ', other: '{n} departemã sẽn be sõdgẽ' }),
-    ilcelerYukleniyor: 'Departemã-rãmbã wata...',
     sonucYok: 'B pa yã bũmb "{arama}" yĩnga ye',
     ilceVerisiYok: 'Departemã kibar ka be provẽnse-kãngã yĩnga ye',
   },
@@ -122,6 +121,7 @@ export const konum: Sozluk['konum'] = {
       reddetButonMetni: 'Pa masã ye',
     },
     kapatIos: "Y tõe n pag tʋʋm-kãngã aplikaasõ wã pʋgẽ maa y teek zĩig sorã iPhone Seglgo → Namaz Akışı → Location pʋgẽ.",
+    yedekIos: "Yã n maan-y y telefõnã kopi, b bee y mens kopi wã pʋgẽ me.",
     arkaPlan: {
       baslik: 'Zĩig tũub poorẽ',
       altBaslik: 'B sẽn na n pak teekr a meng sor zug taoore, ges-y b sẽn na n tũ zĩig kibar poorẽ to-to.',

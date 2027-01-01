@@ -47,6 +47,7 @@ export const yedekleme: Sozluk['yedekleme'] = {
     inceleniyorAlt: "Garagalchi eegumsaa keessan hiikamee mirkanaa'aa jira, xiqqoo eegaa",
     okunamadi: 'Faayiliin dubbifamuu hin dandeenye',
     okunamadiAlt: 'Faayiliin kun garagalcha eegumsaa Namaz Akışı miti ykn miidhameera. Faayilii garagalcha eegumsaa sirrii akka filattan mirkaneeffadhaa.',
+    eskiSurum: 'Kuusaan kun gulaala appichaa durii irraa uumame. Bilbila keessan isa durii irratti appicha haaromsaatii ammas kuusaa qabadhaa.',
     dosyaBicimi: 'Faayiliin garagalcha eegumsaa "namaz-yedek-…json" jedhamee moggaafama, appii kanaan qofa uumama.',
     mevcutGun: cogul({
       one: 'Meeshaan keessan amma guyyaa {n}f galmee salaataa qaba.',
@@ -107,6 +108,7 @@ export const yedekleme: Sozluk['yedekleme'] = {
       parola: 'Jechi darbii walsimsiisaa keessanii meeshaa biraa irratti kan jijjiirame fakkaata. Itti fufuuf jecha darbii haaraa galchaa.',
       bozukVeri: 'Galmeen walsimsiisaa duumessa keessa jiru dubbifamuu hin dandeenye. Odeeffannoo keessan eeguuf irra hin barreeffamne.',
       surumYeni: 'Galmeen duumessa keessa jiru gulaala appichaa haaraadhaan uumameera. Appicha haaromsaa.',
+      surumEski: 'Galmeen duumessa keessa jiru gulaala appichaa durii irraa uumame. Meeshaa keessan isa kaan irratti appicha haaromsaatii yeroo tokko banaa.',
       boyutAsimi: 'Kuusaan duumessaa keessanii guuteera ykn galmeen daangaa tajaajilichaa darbeera.',
       bilinmiyor: "Yeroo walsimsiifamu rakkoon hin eegamne uumameera. Booda irra deebi'aa yaalaa.",
     },

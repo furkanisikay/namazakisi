@@ -15,6 +15,10 @@ export const koc = {
     baslik: 'Nanee {vakit} e hito',
     satir: '{gun} {saat}, {sure} hade waktu gasde.',
   },
+  hafifDuzey: {
+    bildirimBaslik: 'Mi ustoo siftinde maa?',
+    bildirimGovde: 'Laawol gootol e juulde fof.',
+  },
   erkenHatirlatma: {
     bildirimBaslik: 'Mi haalane {vakit} law?',
     bildirimGovde: 'Ina weeɓi naatnude hakkunde golle.',

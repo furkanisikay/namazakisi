@@ -105,7 +105,6 @@ export const konum: Sozluk['konum'] = {
     ilceAra: 'Qunxa gabla gurrusa...',
     ilSayisi: cogul({ one: '{n} gabla ubbulta', other: '{n} gabla ubbulta' }),
     ilceSayisi: cogul({ one: '{n} qunxa gabla ubbulta', other: '{n} qunxa gabla ubbulta' }),
-    ilcelerYukleniyor: 'Qunxa gabla beyimta...',
     sonucYok: '"{arama}"h tu mali',
     ilceVerisiYok: 'Ama gablah qunxa gablah maxco mali',
   },
@@ -123,6 +122,7 @@ export const konum: Sozluk['konum'] = {
       reddetButonMetni: 'Asaaku hinna',
     },
     kapatIos: "Ama taama app addal alifaanam hinnay iPhone Settings → Namaz Akışı → Location addal Location idni beddelaanam duddan.",
+    yedekIos: "Telefoon kooppiya abtaanik, sin kooppiyal kaadu geytimta.",
     arkaPlan: {
       baslik: 'Duma arac taamitto',
       altBaslik: 'Safaral isih qusbisiyya fakimam dumak, duma arac maxco elle taamitimtam ubla.',

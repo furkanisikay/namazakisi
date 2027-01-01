@@ -21,7 +21,6 @@ export const kaza: Sozluk['kaza'] = {
     kaydedilemedi: 'કઝા સાચવી શકાઈ નહીં. તમે તેને કઝા નોંધપોથીમાં નોંધી શકો છો.',
   },
 
-  yukleniyor: 'લોડ થાય છે...',
   gunAy: '{gun} {ay}',
   sonGun: cogul({ one: 'છેલ્લો {n} દિવસ', other: 'છેલ્લા {n} દિવસ' }),
   kalanKazaOk: 'બાકી કઝા {eski} → {yeni}',

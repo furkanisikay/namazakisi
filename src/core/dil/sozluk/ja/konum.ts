@@ -104,7 +104,6 @@ export const konum: Sozluk['konum'] = {
     ilceAra: '郡を検索…',
     ilSayisi: cogul({ other: '{n}件の県' }),
     ilceSayisi: cogul({ other: '{n}件の郡' }),
-    ilcelerYukleniyor: '郡を読み込み中…',
     sonucYok: '「{arama}」の検索結果はありません',
     ilceVerisiYok: 'この県の郡データはありません',
   },
@@ -122,6 +121,7 @@ export const konum: Sozluk['konum'] = {
       reddetButonMetni: '今はしない',
     },
     kapatIos: "この機能はアプリ内でオフにするか、iPhoneの設定 → Namaz Akışı → 位置情報 で位置情報の許可を変更できます。",
+    yedekIos: "電話をバックアップすると、ご自身のバックアップにも含まれます。",
     arkaPlan: {
       baslik: 'バックグラウンドでの位置情報の使い方',
       altBaslik: '旅行中の自動更新をオンにする前に、バックグラウンドの位置情報がどのように使われるかをご確認ください。',

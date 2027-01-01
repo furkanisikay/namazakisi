@@ -31,4 +31,12 @@
 
     <string name="camigeofence_mod_kural_adi">Namaz</string>
     <string name="camigeofence_mod_tetik_aciklama">Namaz Akışı e aktivizon gjatë hutbes së xhumasë, në xhami ose kur hyn koha e namazit</string>
+
+    <string name="camigeofence_tanit_govde">Prekni një herë kur jeni brenda, që telefoni ta mësojë dhomën.</string>
+    <string name="camigeofence_eylem_icindeyim">Jam brenda tani</string>
+    <string name="camigeofence_eylem_icinde_degilim">Nuk jam brenda</string>
+    <string name="camigeofence_tanindi_baslik">%1$s u njoh</string>
+    <string name="camigeofence_tanindi_govde">Mund ta fusni telefonin në xhep.</string>
+    <string name="camigeofence_taninmadi_baslik">%1$s nuk u njoh</string>
+    <string name="camigeofence_taninmadi_govde">Ndizni Wi-Fi-në, pastaj provoni përsëri.</string>
 </resources>

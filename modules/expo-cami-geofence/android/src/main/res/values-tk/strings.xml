@@ -31,4 +31,12 @@
 
     <string name="camigeofence_mod_kural_adi">Namaz</string>
     <string name="camigeofence_mod_tetik_aciklama">Namaz Akışı ony juma hutbasynda, metjitde ýa-da namaz wagty girende açýar</string>
+
+    <string name="camigeofence_tanit_govde">Içindekäňiz bir gezek basyň, telefonyňyz otagy öwrensin.</string>
+    <string name="camigeofence_eylem_icindeyim">Häzir içinde</string>
+    <string name="camigeofence_eylem_icinde_degilim">Içinde däl</string>
+    <string name="camigeofence_tanindi_baslik">%1$s tanaldy</string>
+    <string name="camigeofence_tanindi_govde">Telefonyňyzy jübiňize salyp bilersiňiz.</string>
+    <string name="camigeofence_taninmadi_baslik">%1$s tanalmady</string>
+    <string name="camigeofence_taninmadi_govde">Wi-Fi-ny açyň, soň gaýtadan synanyşyň.</string>
 </resources>

@@ -31,4 +31,12 @@
 
     <string name="camigeofence_mod_kural_adi">Dasal</string>
     <string name="camigeofence_mod_tetik_aciklama">Ino-on ito ng Namaz Akışı habang may sermon ng Jumu\'ah, sa masjid o kapag pumasok ang oras ng dasal</string>
+
+    <string name="camigeofence_tanit_govde">I-tap nang isang beses habang nasa loob kayo para matutunan ng telepono ang silid.</string>
+    <string name="camigeofence_eylem_icindeyim">Nasa loob ako ngayon</string>
+    <string name="camigeofence_eylem_icinde_degilim">Wala ako sa loob</string>
+    <string name="camigeofence_tanindi_baslik">Nakilala ang %1$s</string>
+    <string name="camigeofence_tanindi_govde">Maaari na ninyong ibulsa ang telepono.</string>
+    <string name="camigeofence_taninmadi_baslik">Hindi nakilala ang %1$s</string>
+    <string name="camigeofence_taninmadi_govde">I-on ang Wi-Fi, saka subukan ulit.</string>
 </resources>

@@ -15,6 +15,10 @@ export const koc = {
     baslik: '{vakit} بە دەنگ ببیستن',
     satir: '{gun} {saat}، {sure} پێش تەواوبوونی کات.',
   },
+  hafifDuzey: {
+    bildirimBaslik: 'کەمتر بیرت بخەمەوە؟',
+    bildirimGovde: 'بۆ هەر نوێژێک تەنها جارێک.',
+  },
   erkenHatirlatma: {
     bildirimBaslik: '{vakit} زووتر بڵێم؟',
     bildirimGovde: 'لە نێوان کاردا ئاسانتر جێی دەبێتەوە.',

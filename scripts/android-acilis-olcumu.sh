@@ -28,8 +28,7 @@ paketle() {
   (cd "$d" && node -e '
     const fs=require("fs");const iz=(f,ara,ek)=>{const s=fs.readFileSync(f,"utf8");const y=s.replace(ara,ek);if(y===s)throw new Error("iz konamadi: "+f);fs.writeFileSync(f,y);};
     iz("index.ts",/$/,"\nconsole.log(\"OLCUM_KOD_YUKLENDI\");\n");
-    iz("App.tsx","  if (!hazir) return <YuklemeEkrani />;","  if (!hazir) return <YuklemeEkrani />;\n  console.log(\"OLCUM_DIL_HAZIR\");");
-    iz("App.tsx","  // Tema yuklenirken bekle\n  if (yukleniyor) {\n    return <YuklemeEkrani />;\n  }","  if (yukleniyor) {\n    return <YuklemeEkrani />;\n  }\n  console.log(\"OLCUM_TEMA_HAZIR\");");
+    iz("App.tsx",/  if \(!hazir\) return <\w+ \/>;/,"$&\n  console.log(\"OLCUM_DIL_HAZIR\");");
     iz("src/presentation/screens/AnaSayfa.tsx",/(export const AnaSayfa\b[^\n]*=>\s*\{\n)/,"$1  React.useState(() => console.log(\"OLCUM_CIZIM_BASLADI\"));\n  React.useEffect(() => { console.log(\"OLCUM_ANA_EKRAN\"); }, []);\n");'
    npx expo export:embed --platform android --dev false --minify false --entry-file index.ts \
      --bundle-output "$IS/$ad.js" --assets-dest "$IS/$ad-res" >/dev/null)

@@ -19,7 +19,12 @@ import {
   anahtarTuret,
   kdfAyniMi,
   kdfGecerliMi,
+  yeniKdfParametreleri,
 } from '../../core/esitleme/anahtarTuretme';
+
+/** Tembel: modül yükünde native köprü (expo-crypto) çekilmesin. */
+const rastgeleBaytlar = (n: number): Uint8Array =>
+  (require('../../core/utils/yedekSifreleme') as typeof import('../../core/utils/yedekSifreleme')).rastgeleBaytlar(n);
 
 const PAROLA_ANAHTARI = 'namaz_esitleme_parola';
 const ANAHTAR_ONBELLEGI = 'namaz_esitleme_anahtar';
@@ -72,9 +77,10 @@ export const EsitlemeAnahtarDeposu = {
       return { tur: 'hazir', anahtar: naclUtil.decodeBase64(kayit.anahtar), kdf: kayit.kdf };
     }
     const parola = await GuvenliDepo.oku(PAROLA_ANAHTARI);
-    const hedef = kdf ?? kayit?.kdf ?? null;
-    if (!parola || !hedef) return { tur: 'parolaYok' };
+    if (!parola) return { tur: 'parolaYok' };
     if (!turetebilir) return { tur: 'ertelendi' };
+    // Önbellek bu platformda kullanılamıyorsa (iPhone'da eski türetme) parola yeni tuzla türetilir.
+    const hedef = kdf ?? kayit?.kdf ?? yeniKdfParametreleri(rastgeleBaytlar);
     const anahtar = await anahtarTuret(parola, hedef);
     await EsitlemeAnahtarDeposu.kaydet(parola, hedef, anahtar);
     return { tur: 'hazir', anahtar, kdf: hedef };

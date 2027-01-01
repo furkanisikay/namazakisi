@@ -26,6 +26,9 @@ enum class OlcumAmaci {
      * `CamiKarar.yenilemeOlcumKarari` ile elenir.
      */
     YENILEME,
+
+    /** Hassas yoklama: hâlâ yerin çevresinde mi? Yeni ölçüm (sistemin wifi taramasını da tazeler), GPS'siz. */
+    CEVRE,
 }
 
 /**
@@ -59,6 +62,7 @@ object CamiKonumOlcer {
             val (oncelik, azamiYas) = when (amac) {
                 OlcumAmaci.KARAR -> Priority.PRIORITY_HIGH_ACCURACY to 0L
                 OlcumAmaci.YENILEME -> Priority.PRIORITY_BALANCED_POWER_ACCURACY to CamiSabitleri.YENILEME_KONUM_AZAMI_YAS_MS
+                OlcumAmaci.CEVRE -> Priority.PRIORITY_BALANCED_POWER_ACCURACY to 0L
             }
             val istek = CurrentLocationRequest.Builder()
                 .setPriority(oncelik)

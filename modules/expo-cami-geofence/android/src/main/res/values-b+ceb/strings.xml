@@ -31,4 +31,12 @@
 
     <string name="camigeofence_mod_kural_adi">Salah</string>
     <string name="camigeofence_mod_tetik_aciklama">Gi-on kini sa Namaz Akışı samtang khutbah sa Jum\'ah, sa masjid o inig sugod sa oras sa Salah</string>
+
+    <string name="camigeofence_tanit_govde">I-tap kausa samtang naa mo sa sulod aron makat-onan sa telepono ang kwarto.</string>
+    <string name="camigeofence_eylem_icindeyim">Naa ko sa sulod karon</string>
+    <string name="camigeofence_eylem_icinde_degilim">Wala ko sa sulod</string>
+    <string name="camigeofence_tanindi_baslik">Nailhan ang %1$s</string>
+    <string name="camigeofence_tanindi_govde">Mahimo na ninyong ibulsa ang telepono.</string>
+    <string name="camigeofence_taninmadi_baslik">Wala mailhi ang %1$s</string>
+    <string name="camigeofence_taninmadi_govde">I-on ang Wi-Fi, dayon sulayi pag-usab.</string>
 </resources>

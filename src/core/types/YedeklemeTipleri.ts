@@ -14,6 +14,12 @@ export const YEDEK_BICIMI = 'namaz-akisi-yedek';
 /** Yedek payload şema sürümü. Şema değişince artırılır; içe-aktarmada göç tetikler. */
 export const YEDEK_SURUMU = 1;
 
+/**
+ * Yedek DOSYASININ zarf sürümü (şifreleme biçimi), içerik şemasından ayrıdır:
+ * 1 = XSalsa20-Poly1305 (iPhone açamaz), 2 = AES-256-GCM.
+ */
+export const YEDEK_ZARF_SURUMU = 2;
+
 /** Bir günün namaz tamamlanma haritası: { [namazAdi]: tamamlandiMi }. */
 export type GunNamazHaritasi = Record<string, boolean>;
 
@@ -32,7 +38,7 @@ export interface YedekZarfi {
   /** Yedeği oluşturan uygulama sürümü. */
   uygulamaSurumu: string;
   sifreli: boolean;
-  /** secretbox nonce (base64). */
+  /** Şifreleme iv/nonce (base64). */
   nonce: string;
   /** Şifrelenmiş payload (base64). */
   veri: string;

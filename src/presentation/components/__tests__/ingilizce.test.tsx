@@ -29,7 +29,6 @@ import { ingilizceyeGec, turkceKalanlar } from '../../../__tests__/yardimci/ingi
 import { IlIlceSecici } from '../IlIlceSecici';
 import { KonumIzniDisclosureModali } from '../KonumIzniDisclosureModali';
 import { YeniOzellikKarti } from '../YeniOzellikKarti';
-import { YuklemeGostergesi } from '../YuklemeGostergesi';
 import ErrorBoundary from '../common/ErrorBoundary';
 import { BildirimModali } from '../common/BildirimModali';
 import { SayisalSecici } from '../common/SayisalSecici';
@@ -118,7 +117,6 @@ it('ortak parçalar: modal varsayılanları, sayaç, yükleniyor, kaydedildi, r�
     ),
   ).toEqual([]);
   expect(kalan(<KonumYenileButonu onPress={bos} />)).toEqual([]);
-  expect(kalan(<YuklemeGostergesi />)).toEqual([]);
   expect(kalan(<Yukleniyor gecikmeMs={0} />)).toEqual([]);
   expect(kalan(<KaydedildiIsareti gorunur />)).toEqual([]);
   expect(

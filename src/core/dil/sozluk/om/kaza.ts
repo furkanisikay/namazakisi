@@ -21,7 +21,6 @@ export const kaza: Sozluk['kaza'] = {
     kaydedilemedi: "Qadaan olkaa'amuu hin dandeenye. Galmee qadaa keessatti mallatteessuu dandeessu.",
   },
 
-  yukleniyor: "Fe'amaa jira...",
   gunAy: '{ay} {gun}',
   sonGun: cogul({ one: 'Guyyaa {n} dhumaa', other: 'Guyyoota {n} dhumaa' }),
   kalanKazaOk: 'Qadaa hafe {eski} → {yeni}',

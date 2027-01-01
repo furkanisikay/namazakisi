@@ -388,7 +388,7 @@ export const GuncellemeBildirimi: React.FC = () => {
             >
               {m.yeniSurumMevcut}
             </Text>
-            <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: 2 }}>
+            <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', marginTop: 2 }}>
               <FontAwesome5
                 name="code-branch"
                 size={10}

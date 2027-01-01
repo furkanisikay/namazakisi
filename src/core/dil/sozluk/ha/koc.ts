@@ -15,6 +15,10 @@ export const koc = {
     baslik: 'Ku ji {vakit} da murya',
     satir: '{gun} {saat}, {sure} kafin lokaci ya ƙare.',
   },
+  hafifDuzey: {
+    bildirimBaslik: 'In rage tunatar da kai?',
+    bildirimGovde: 'Sau ɗaya kawai a kowace salla.',
+  },
   erkenHatirlatma: {
     bildirimBaslik: 'In sanar da kai {vakit} da wuri?',
     bildirimGovde: 'Zai fi sauƙin samun lokaci tsakanin aiki.',

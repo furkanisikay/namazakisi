@@ -31,4 +31,12 @@
 
     <string name="camigeofence_mod_kural_adi">Juulde</string>
     <string name="camigeofence_mod_tetik_aciklama">Namaz Akışı hino huɓɓina ɗum e hutba Juma, e juulirde walla so waqutu juulde heewii</string>
+
+    <string name="camigeofence_tanit_govde">Dobee laawol gootol so on ngoni nder, noddirde mon janngat suudu nduu.</string>
+    <string name="camigeofence_eylem_icindeyim">Mi woni nder jooni</string>
+    <string name="camigeofence_eylem_icinde_degilim">Mi wonaani nder</string>
+    <string name="camigeofence_tanindi_baslik">%1$s anndaama</string>
+    <string name="camigeofence_tanindi_govde">Oɗon mbaawi waɗde noddirde e jiiba mon.</string>
+    <string name="camigeofence_taninmadi_baslik">%1$s anndaaka</string>
+    <string name="camigeofence_taninmadi_govde">Kuɓɓee Wi-Fi, caggal ɗuum eteeɗee kadi.</string>
 </resources>

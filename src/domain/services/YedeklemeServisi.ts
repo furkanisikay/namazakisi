@@ -27,14 +27,15 @@ import {
   NamazGunleri,
   GunNamazHaritasi,
   YEDEK_BICIMI,
-  YEDEK_SURUMU,
+  YEDEK_ZARF_SURUMU,
 } from '../../core/types';
 import { DEPOLAMA_ANAHTARLARI, UYGULAMA } from '../../core/constants/UygulamaSabitleri';
 import { Depolama } from '../../data/local/Depolama';
 import { hareketleriEkle } from '../../data/local/LocalKazaServisi';
 import { defteriHesapla } from './KazaDefteriServisi';
 import { eskiAnlikGoruntuUret } from '../../core/kaza/kazaDefteriHesabi';
-import { sifrele, coz, kontrolHesapla } from '../../core/utils/yedekSifreleme';
+import { ESKI_KUTU_VAR } from '../../core/sifre/eskiKutu';
+import { sifrele, coz, eskiYedegiCoz, kontrolHesapla } from '../../core/utils/yedekSifreleme';
 import { AZAMI_YEDEK_DOSYASI_BAYT, yedekPayloadDogrula } from '../../core/yedek/yedekPayloadDogrula';
 import { YEDEK_AYAR_ALANLARI, yazimAniBirlestiricisi } from './YedekBirlestirmeServisi';
 import { bugunuAl } from '../../core/utils/TarihYardimcisi';
@@ -296,7 +297,7 @@ export const yedekZarfiOlustur = async (): Promise<string> => {
 
   const zarf: YedekZarfi = {
     bicim: YEDEK_BICIMI,
-    surum: YEDEK_SURUMU,
+    surum: YEDEK_ZARF_SURUMU,
     olusturulma: new Date().toISOString(),
     uygulamaSurumu: UYGULAMA.VERSIYON,
     sifreli: true,
@@ -342,7 +343,7 @@ export const yedeginiPaylas = async (): Promise<void> => {
  * olduğundan değişiklik yok; ileride şema değişince burada adım adım dönüştürülür.
  */
 const surumGocu = (payload: unknown, _surum: number): unknown => {
-  // surum === YEDEK_SURUMU (1): değişiklik yok.
+  // İçerik şeması tek sürümdür (`YEDEK_SURUMU` = 1): değişiklik yok.
   return payload;
 };
 
@@ -350,9 +351,9 @@ const surumGocu = (payload: unknown, _surum: number): unknown => {
  * Yedek dosyası içeriğini çözer ve doğrular. Sırasıyla: JSON ayrıştır → biçim →
  * sürüm (uygulamadan yeni ise null) → şifre çöz → bütünlük (checksum) → payload
  * ayrıştır → sürüm göçü → içerik daraltma (`yedekPayloadDogrula`). Herhangi bir adımda
- * hata/uyuşmazlık → `null` (fırlatmaz).
+ * hata/uyuşmazlık → `null` (fırlatmaz). iPhone zarf sürümü 1'i açamaz → `eskiSurum`.
  */
-export const zarfiCoz = async (dosyaIcerigi: string): Promise<YedekPayload | null> => {
+export const zarfiCoz = async (dosyaIcerigi: string): Promise<YedekPayload | 'eskiSurum' | null> => {
   // Dosya boyutu bilinmeden okunmuş olabilir (seçici `size` vermeyebilir) → burada da sına.
   if (typeof dosyaIcerigi !== 'string' || dosyaIcerigi.length > AZAMI_YEDEK_DOSYASI_BAYT) return null;
   let zarf: YedekZarfi;
@@ -366,11 +367,13 @@ export const zarfiCoz = async (dosyaIcerigi: string): Promise<YedekPayload | nul
   // Biçim doğrulama: bu bir Namaz Akışı yedeği mi?
   if (zarf.bicim !== YEDEK_BICIMI) return null;
   // İleri-uyum: dosya uygulamadan daha yeni bir şemayla oluşturulmuşsa açma.
-  if (typeof zarf.surum !== 'number' || zarf.surum > YEDEK_SURUMU) return null;
+  if (typeof zarf.surum !== 'number' || zarf.surum > YEDEK_ZARF_SURUMU) return null;
   if (typeof zarf.nonce !== 'string' || typeof zarf.veri !== 'string') return null;
 
   // Şifre çöz (yanlış nonce/bozuk veri/MAC hatası → null).
-  const duzMetin = coz(zarf.nonce, zarf.veri);
+  const eski = zarf.surum < YEDEK_ZARF_SURUMU;
+  if (eski && !ESKI_KUTU_VAR) return 'eskiSurum';
+  const duzMetin = eski ? eskiYedegiCoz(zarf.nonce, zarf.veri) : await coz(zarf.nonce, zarf.veri);
   if (duzMetin === null) return null;
 
   // Bütünlük: payload düz-metninin SHA-256'sı zarftaki kontrol ile eşleşmeli.

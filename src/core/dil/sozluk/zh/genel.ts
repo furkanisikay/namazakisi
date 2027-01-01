@@ -166,7 +166,6 @@ export const genel: Sozluk['genel'] = {
     kapat: '关闭',
     iptal: '取消',
     yukleniyor: '正在加载',
-    yukleniyorUc: '正在加载...',
     azaltAciklamali: '减少{ad}',
     artirAciklamali: '增加{ad}',
     basiliTut: '按住可快速更改',

@@ -103,7 +103,6 @@ export const konum: Sozluk['konum'] = {
     ilceAra: '搜索区县...',
     ilSayisi: cogul({ other: '已列出{n}个省份' }),
     ilceSayisi: cogul({ other: '已列出{n}个区县' }),
-    ilcelerYukleniyor: '正在加载区县...',
     sonucYok: '没有“{arama}”的结果',
     ilceVerisiYok: '该省份没有区县数据',
   },
@@ -121,6 +120,7 @@ export const konum: Sozluk['konum'] = {
       reddetButonMetni: '以后再说',
     },
     kapatIos: "可以在应用中关闭此功能，或在 iPhone 设置 → Namaz Akışı → 定位 中更改定位权限。",
+    yedekIos: "如果您备份手机，这些数据也会包含在您自己的备份中。",
     arkaPlan: {
       baslik: '后台位置的使用',
       altBaslik: '开启旅行时自动更新之前，了解后台位置数据将如何使用。',
