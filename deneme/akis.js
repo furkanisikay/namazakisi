@@ -31,8 +31,8 @@ const AYET = /ayeti g.rseli/i, DUVAR = /Foto.raf.n. Ayarla/i, ARA = /lem Aray/i;
   await blok('elle27', async () => {
     await ac('shortcuts://', /Kestirmeler|Sürdür/, 'arsiv'); await dok('surdur', /Sürdür/, 220, 890);
     await ac('shortcuts://create-automation', /Kestirme|Otomasyon/, 'otomasyon'); await dok('duzenle', /^Düzenle$/, 372, 84); await bekle(2);
-    await dok('oto', /tomasyon$/, 92, 606); await dok('saatli', /belirli bir saat/, 220, 214); await dok('saat-alani', /^Saat$/, 189, 219); await bekle(2); kare('saat-secici'); tap(220, 520); await bekle(3); kare('saat-kapandi');
-    for (const [t, re] of [['Namaz', AYET], ['Duvar', DUVAR]]) { await dok('ara-' + t, /^.{0,3}Aray.n/, 200, 850); await bekle(2); kosul('idb', ['ui', 'text', t, '--udid', U]); await bekle(5); await dok('ekle-' + t, re, 220, 250); await bekle(3); }
+    await dok('oto', /tomasyon$/, 92, 606); await dok('saatli', /belirli bir saat/, 220, 214); await dok('saat-alani', /^Saat$/, 189, 219); await bekle(2); kare('saat-secici'); kosul('idb', ['ui', 'swipe', '170', '352', '170', '450', '--duration', '0.4', '--udid', U]); await bekle(2); kare('saat-cevrildi'); tap(220, 600); await bekle(3); kare('saat-kapandi');
+    for (const [t, re] of [['Namaz', AYET], ['Duvar', DUVAR]]) { await dok('ara-' + t, /^.{0,3}Aray.n/, 200, 850); await bekle(2); kosul('idb', ['ui', 'text', t, '--udid', U]); await bekle(5); if (oku().some((q) => /İzin Verme/.test(q.m))) { await dok('izin-' + t, /İzin Verme/, 145, 604); await bekle(2); } kare('bulunan-' + t); await dok('ekle-' + t, re, 130, 166); await bekle(3); }
     kare('islemler'); await dok('ok', /Ayarla/, 400, 330); kare('islemler2');
     await dok('ayrinti', /^[>›]$/, 400, 330); await ac('shortcuts://automations', /Otomasyon/, 'otomasyonlar'); });
   await blok('imzasiz', async () => { await ac('shortcuts://import-shortcut?url=http://localhost:8123/ayet.shortcut&name=Ayet', /Ekle|açılam|içe|hata/i, 'imzasiz'); });
