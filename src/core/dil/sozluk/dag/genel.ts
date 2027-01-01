@@ -8,6 +8,10 @@ import type { Sozluk } from '../tr';
  */
 export const genel: Sozluk['genel'] = {
   paletler: { zumrut: 'Vakaha', okyanus: 'Mɔɣili', lavanta: 'Lavanda', gunes: 'Wuntaŋ', mercan: 'Marjaani', gece: 'Yuŋ' },
+  tarayici: {
+    izin: 'Yi yi bɔri ni yi ti soli, diimi ya shihirili din be adrɛsi zaa polo la.',
+    hatirlatma: 'Teebu kanda yaɣili ŋɔ yi yooya saha ko.',
+  },
   hakkinda: {
     uygulamaAciklamasi: 'Dabsili kam jiŋli dolibu app',
     tarayicidaAcilir: 'Di yooiri intanɛt ni',

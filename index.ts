@@ -8,6 +8,8 @@ import { Platform, AppRegistry } from 'react-native';
 import * as TaskManager from 'expo-task-manager';
 import * as Notifications from 'expo-notifications';
 
+if (Platform.OS === 'web') require('./src/web/baslangic');
+
 // Yakalanmayan hata süreç ölmeden telefona yazılsın; sonraki açılışta kişiye sorulur, kendiliğinden gitmez.
 cokmeYakalayiciyiKur();
 

@@ -4,6 +4,10 @@ import type { Sozluk } from '../tr';
 /** Ekran adları ayar yollarında ("ಸೆಟ್ಟಿಂಗ್‌ಗಳು › ನಮಾಝ್ ಸಮಯಗಳು") birebir alıntılanır; değişirse alıntılayan metinleri de güncelleyin. */
 export const genel: Sozluk['genel'] = {
   paletler: { zumrut: 'ಪಚ್ಚೆ', okyanus: 'ಸಾಗರ', lavanta: 'ಲ್ಯಾವೆಂಡರ್', gunes: 'ಸೂರ್ಯ', mercan: 'ಹವಳ', gece: 'ರಾತ್ರಿ' },
+  tarayici: {
+    izin: 'ಅನುಮತಿ ನೀಡಲು ವಿಳಾಸ ಪಟ್ಟಿಯ ಪಕ್ಕದ ಚಿಹ್ನೆಯನ್ನು ಒತ್ತಿರಿ.',
+    hatirlatma: 'ಈ ಪುಟ ತೆರೆದಿರುವಾಗ ಮಾತ್ರ ಜ್ಞಾಪನೆಗಳು ಬರುತ್ತವೆ.',
+  },
   hakkinda: {
     uygulamaAciklamasi: 'ದೈನಂದಿನ ನಮಾಝ್ ಟ್ರ್ಯಾಕಿಂಗ್ ಆ್ಯಪ್',
     tarayicidaAcilir: 'ಬ್ರೌಸರ್‌ನಲ್ಲಿ ತೆರೆಯುತ್ತದೆ',

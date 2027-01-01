@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <title>Namaz Akışı</title>
+    <script>
+      // Stil ya da betik inmediyse yazılar üst üste biner: sayfa bir kez kendini yeniler.
+      addEventListener('error', function (o) {
+        if (!/^(LINK|SCRIPT)$/.test(o.target.tagName) || Date.now() - (sessionStorage.yenilendi || 0) < 60000) return;
+        sessionStorage.yenilendi = Date.now();
+        location.reload();
+      }, true);
+    </script>
+    <style id="expo-reset">
+      html, body { height: 100%; margin: 0; }
+      body { overflow: hidden; }
+      #root { display: flex; height: 100%; flex: 1; }
+      .acilis { margin: auto; text-align: center; font: 500 17px system-ui, sans-serif; color: #2e7d32; }
+      .acilis img { display: block; width: 96px; height: 96px; margin: 0 auto 16px; border-radius: 22px; }
+      @media (prefers-color-scheme: dark) { body { background: #121212; } .acilis { color: #a5d6a7; } }
+    </style>
+  </head>
+  <body>
+    <!-- Uygulama yüklenince bu kutunun yerini alır. -->
+    <div id="root">
+      <div class="acilis" role="status"><img src="/acilis.png" alt="" />Namaz Akışı açılıyor<noscript><br />Açılması için tarayıcınızda JavaScript açık olmalı.</noscript></div>
+    </div>
+  </body>
+</html>

@@ -4,6 +4,10 @@ import type { Sozluk } from '../tr';
 /** Sayfa başlıkları ~25 karakteri aşmaz; sekme "Kada-namazi" (tek başına "Kada" = "kad"/"kada" ile karışır). */
 export const genel: Sozluk['genel'] = {
   paletler: { zumrut: 'Smaragd', okyanus: 'Ocean', lavanta: 'Lavanda', gunes: 'Sunce', mercan: 'Koralj', gece: 'Noć' },
+  tarayici: {
+    izin: 'Da biste dali dopuštenje, pritisnite ikonu pokraj adresne trake.',
+    hatirlatma: 'Podsjetnici stižu samo dok je ova stranica otvorena.',
+  },
   hakkinda: {
     uygulamaAciklamasi: 'Aplikacija za svakodnevno praćenje namaza',
     tarayicidaAcilir: 'Otvara se u pregledniku',

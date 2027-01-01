@@ -3,6 +3,10 @@ import type { Sozluk } from '../tr';
 
 export const genel: Sozluk['genel'] = {
   paletler: { zumrut: 'Esmeralda', okyanus: 'Dagat', lavanta: 'Lavender', gunes: 'Adlaw', mercan: 'Korales', gece: 'Gabii' },
+  tarayici: {
+    izin: 'Aron motugot, i-klik ang icon tapad sa address bar.',
+    hatirlatma: 'Moabot lang ang mga pahinumdom samtang abli kining panid.',
+  },
   hakkinda: {
     uygulamaAciklamasi: 'App sa adlaw-adlaw nga pagsubay sa Salah',
     tarayicidaAcilir: 'Maabli sa browser',

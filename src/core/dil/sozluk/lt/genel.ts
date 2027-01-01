@@ -4,6 +4,10 @@ import type { Sozluk } from '../tr';
 /** Sayfa başlıkları kısa (Android başlık çubuğu ~25 karakter); yol metinleri bu adlarla aynı. */
 export const genel: Sozluk['genel'] = {
   paletler: { zumrut: 'Smaragdas', okyanus: 'Vandenynas', lavanta: 'Levanda', gunes: 'Saulė', mercan: 'Koralas', gece: 'Naktis' },
+  tarayici: {
+    izin: 'Kad suteiktumėte leidimą, spustelėkite piktogramą šalia adreso juostos.',
+    hatirlatma: 'Priminimai ateina tik tada, kai šis puslapis atidarytas.',
+  },
   hakkinda: {
     uygulamaAciklamasi: 'Kasdienių maldų sekimo programa',
     tarayicidaAcilir: 'Atidaroma naršyklėje',

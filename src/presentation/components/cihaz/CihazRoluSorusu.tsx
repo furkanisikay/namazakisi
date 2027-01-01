@@ -7,7 +7,7 @@
  * susmasın — susturmak yalnız açık "Hayır, bu ikinci cihaz" seçimidir.
  */
 import * as React from 'react';
-import { Dimensions, Modal, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Dimensions, Modal, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import FontAwesome5 from '@expo/vector-icons/FontAwesome5';
 import { useRenkler } from '../../../core/theme';
 import { rolSorulmaliMi } from '../../../core/cihaz/cihazRolu';
@@ -22,6 +22,7 @@ export const CihazRoluSorusu: React.FC = () => {
     const [gorunur, setGorunur] = React.useState(false);
 
     React.useEffect(() => {
+        if (Platform.OS === 'web') return undefined; // bilgisayara "ana telefonunuz mu" diye sorulmaz
         let canli = true;
         const ekran = Dimensions.get('screen');
         void cihazRoluOku().then((ayar) => {

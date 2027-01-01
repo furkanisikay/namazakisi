@@ -4,6 +4,10 @@ import type { Sozluk } from '../tr';
 /** Sayfa başlıkları (`ekranlar`) tek satır, ~25 karakter: uzun başlık kısa adla verilir. */
 export const genel: Sozluk['genel'] = {
   paletler: { zumrut: 'Зумуррад', okyanus: 'Уқёнус', lavanta: 'Лаванда', gunes: 'Офтоб', mercan: 'Марҷон', gece: 'Шаб' },
+  tarayici: {
+    izin: 'Барои додани иҷозат нишонаи назди сатри суроғаро пахш кунед.',
+    hatirlatma: 'Ёдовариҳо танҳо вақте меоянд, ки ин саҳифа кушода бошад.',
+  },
   hakkinda: {
     uygulamaAciklamasi: 'Барномаи пайгирии намозҳои ҳаррӯза',
     tarayicidaAcilir: 'Дар браузер кушода мешавад',

@@ -4,6 +4,10 @@ import type { Sozluk } from '../tr';
 /** Sayfa başlıkları (`ekranlar`) tek satırdır: Tamilce uzun çıktığı için kısa ad verildi. */
 export const genel: Sozluk['genel'] = {
   paletler: { zumrut: 'மரகதம்', okyanus: 'கடல்', lavanta: 'லாவெண்டர்', gunes: 'சூரியன்', mercan: 'பவளம்', gece: 'இரவு' },
+  tarayici: {
+    izin: 'அனுமதி வழங்க, முகவரிப் பட்டையின் அருகிலுள்ள குறியை அழுத்துங்கள்.',
+    hatirlatma: 'இந்தப் பக்கம் திறந்திருக்கும்போது மட்டுமே நினைவூட்டல்கள் வரும்.',
+  },
   hakkinda: {
     uygulamaAciklamasi: 'தினசரித் தொழுகைக் கண்காணிப்பு ஆப்ஸ்',
     tarayicidaAcilir: 'உலாவியில் திறக்கும்',

@@ -141,7 +141,7 @@ export const AyarlarSayfasi: React.FC = () => {
   const sorguTemiz = sorgu.trim();
   // Dizin metinleri etkin dilden okunur (getter): dil değişince arama yeniden yapılsın.
   const sonuclar = useMemo(
-    () => (sorguTemiz ? ayarAra(AYAR_INDEKSI, sorgu).filter((k) => Platform.OS === 'android' || !YALNIZ_ANDROID.has(k.id)) : []),
+    () => (sorguTemiz ? ayarAra(AYAR_INDEKSI, sorgu).filter((k) => (Platform.OS === 'android' || !YALNIZ_ANDROID.has(k.id)) && !(Platform.OS === 'web' && k.id === 'sayfa-rekat')) : []),
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [sorgu, sorguTemiz, s]
   );
@@ -378,7 +378,7 @@ export const AyarlarSayfasi: React.FC = () => {
                   secili={seciliAyrinti === 'NamazRehberi'}
                   onPress={() => menuyeGit('NamazRehberi')}
                 />
-                <AyarSatiri
+                {Platform.OS !== 'web' && <AyarSatiri
                   varyant="navigasyon"
                   ikon={<FontAwesome5 name="mobile-alt" size={20} color={ikonRengi} solid />}
                   baslik={s.rekat.baslik}
@@ -386,7 +386,7 @@ export const AyarlarSayfasi: React.FC = () => {
                   yeniRozetGoster={sayfaOkunmamisMi('RekatAyarlari')}
                   secili={seciliAyrinti === 'RekatAyarlari'}
                   onPress={() => menuyeGit('RekatAyarlari')}
-                />
+                />}
               </AyarGrubu>
 
               <AyarGrubu baslik={s.ayarlar.aramaGruplari.ekranCihazlar}>
@@ -441,14 +441,14 @@ export const AyarlarSayfasi: React.FC = () => {
                   deger={buCihazdaKur && !evEkrani.acik}
                   onDegistir={(acik) => void cihazRoluAyarla(acik ? 'ana' : 'ikincil')}
                 />
-                <AyarSatiri
+                {Platform.OS !== 'web' && <AyarSatiri
                   varyant="toggle"
                   ikon={<MaterialIcons name="vibration" size={22} color={ikonRengi} />}
                   baslik={m.titresim}
                   ozet={m.titresimOzet}
                   deger={ayarlar.titresimAktif}
                   onDegistir={titresimDurumunuDegistir}
-                />
+                />}
                 <AyarSatiri
                   varyant="toggle"
                   ikon={<FontAwesome5 name="volume-up" size={20} color={ikonRengi} solid />}

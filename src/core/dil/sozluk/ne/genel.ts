@@ -3,6 +3,10 @@ import type { Sozluk } from '../tr';
 
 export const genel: Sozluk['genel'] = {
   paletler: { zumrut: 'पन्ना', okyanus: 'समुद्र', lavanta: 'ल्याभेन्डर', gunes: 'घाम', mercan: 'मुगा', gece: 'रात' },
+  tarayici: {
+    izin: 'अनुमति दिन ठेगाना पट्टीको छेउको चिह्नमा थिच्नुहोस्।',
+    hatirlatma: 'यो पृष्ठ खुला हुँदा मात्र सम्झाउने सूचना आउँछ।',
+  },
   hakkinda: {
     uygulamaAciklamasi: 'दैनिक नमाज ट्र्याक गर्ने एप',
     tarayicidaAcilir: 'ब्राउजरमा खुल्छ',

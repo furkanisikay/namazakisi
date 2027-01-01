@@ -4,6 +4,10 @@ import type { Sozluk } from '../tr';
 /** Sayfa başlıkları (`ekranlar`) kısa tutulur: başlık çubuğuna sığmalı. */
 export const genel: Sozluk['genel'] = {
   paletler: { zumrut: 'زمرد', okyanus: 'سمندر', lavanta: 'لونډر', gunes: 'لمر', mercan: 'مرجان', gece: 'شپه' },
+  tarayici: {
+    izin: 'د اجازې لپاره د پتې پټې ترڅنګ نښه کېکاږئ.',
+    hatirlatma: 'یادونې یوازې هغه وخت راځي چې دا پاڼه پرانیستې وي.',
+  },
   hakkinda: {
     uygulamaAciklamasi: 'د ورځني لمانځه د تعقیب اپ',
     tarayicidaAcilir: 'په براوزر کې پرانیستل کېږي',

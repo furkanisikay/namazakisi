@@ -4,6 +4,10 @@ import type { Sozluk } from '../tr';
 /** Sayfa başlıkları kısa (Android başlık çubuğu ~25 karakter). */
 export const genel: Sozluk['genel'] = {
   paletler: { zumrut: 'Esmeralda', okyanus: 'Karagatan', lavanta: 'Lavanda', gunes: 'Araw', mercan: 'Koral', gece: 'Gabi' },
+  tarayici: {
+    izin: 'Para payagan, i-click ang icon sa tabi ng address bar.',
+    hatirlatma: 'Dumarating lang ang mga paalala habang bukas ang page na ito.',
+  },
   hakkinda: {
     uygulamaAciklamasi: 'App para sa pang-araw-araw na pagdarasal',
     tarayicidaAcilir: 'Bubukas sa browser',

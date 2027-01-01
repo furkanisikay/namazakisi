@@ -147,6 +147,7 @@ Setup: `npm ci` (Node 22.13+; `postinstall: patch-package` atlanmamalı) · Doğ
 | [arac-destegi](docs/ajan/arac-destegi.md) | Android Auto (Car App Library, POI: vakit + yakındaki camiler), Play "Android Auto" form faktörü riski, CarPlay kategori analizi, CarPlay'de widget/canlı etkinlik/Siri |
 | [camideyim](docs/ajan/camideyim.md) | Camideyim, Namaz modu, cami verisi, güven puanı, harita; iPhone "Namazda sessiz" (Odak + Kısayollar rehberi) |
 | [wear-tv](docs/ajan/wear-tv.md) | Wear OS saat uygulaması, Android TV panosu, cihaz ağı v2 (telefon → TV şifreli eşitleme, telefon ↔ tablet olay günlüğü, iki uçta onaylı QR eşleştirme, Cihazlarım; 7 haneli kodla konum), saat/TV dağıtımı |
+| [web](docs/ajan/web.md) | Bilgisayar tarayıcısında açılan sürüm: native paketlerin karşılıkları, bildirim sınırı, 3B rehberin iframe köprüsü |
 | [ios](docs/ajan/ios.md) | iOS teslim katmanı, Siri/Odak, widget + canlı etkinlik, Apple Watch, App Store Connect ve TestFlight hattı |
 | [magaza-ekran-goruntuleri](docs/ajan/magaza-ekran-goruntuleri.md) | Simülatör/emülatör ekran görüntüsü hatları (iOS, Android, Watch, Wear, TV) |
 | [yedekleme-esitleme](docs/ajan/yedekleme-esitleme.md) | Yedekleme/içe aktarma, cihazlar arası eşitleme |

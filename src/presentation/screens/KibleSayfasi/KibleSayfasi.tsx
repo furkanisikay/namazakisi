@@ -1,7 +1,7 @@
 import { Yukleniyor } from '../../components/ortak/BosDurum';
 import { useKibleSonrasi } from '../../hooks/useKibleSonrasi';
 import React, { useCallback, useEffect, useState } from 'react';
-import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
+import { View, Text, TouchableOpacity, StyleSheet, Platform } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useIsFocused } from '@react-navigation/native';
 import FontAwesome5 from '@expo/vector-icons/FontAwesome5';
@@ -27,7 +27,8 @@ type Mod = 'pusula' | 'kamera';
  * betikleri "Kıble" sekmesine metinle gider; varsayılan mod Pusula — emülatörde kamera yok).
  * Metinler sözlükten (`kible.sekme`).
  */
-const MODLAR: readonly Mod[] = ['pusula', 'kamera'];
+// Tarayıcıda pusula yok, kamera yönü gösteremez.
+const MODLAR: readonly Mod[] = Platform.OS === 'web' ? ['pusula'] : ['pusula', 'kamera'];
 
 /**
  * Ekranda gösterilecek gerçek yer adı; yoksa `null` (yer tutucu metinler — "Konum seçilmedi"
@@ -177,7 +178,7 @@ export const KibleSayfasi = () => {
       </View>
 
       <View style={styles.tabWrapper}>
-        <View style={[styles.tabContainer, { backgroundColor: renkler.kartArkaplan, borderColor: renkler.sinir }]}>
+        {MODLAR.length > 1 && <View style={[styles.tabContainer, { backgroundColor: renkler.kartArkaplan, borderColor: renkler.sinir }]}>
           {sekmeler.map((tab) => (
             <TouchableOpacity
               key={tab.key}
@@ -196,7 +197,7 @@ export const KibleSayfasi = () => {
               <Text style={[styles.tabText, { color: mod === tab.key ? renkler.birincilMetin : renkler.metin }]}>{tab.label}</Text>
             </TouchableOpacity>
           ))}
-        </View>
+        </View>}
         {/* Tek satır, yalnız işe yaradığında: yükleme/hata/izin ekranında ve pusulasız cihazda
             (statik kadran kendi bilgi satırını taşır) gizli — duruma uymayan yönerge yalan olurdu. */}
         {goruldu && !kible.yukleniyor && !kible.hata && !(pusulaYok && mod === 'pusula') && (
