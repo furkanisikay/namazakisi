@@ -57,6 +57,8 @@ object YoklamaKarari {
                 kalan > dogrulukM && (giris != null || y.id in bilinen) -> cikilan.add(y.id)
             }
         }
+        // Şehir takibi listeyi yeni çevreye taşımış olabilir: listede artık olmayan yer geride kalmıştır.
+        if (!cevreDegisti) cikilan.addAll(bilinen - yerler.map { it.id }.toSet())
         return Sonuc(icerideler, dolan, cikilan, cevreDegisti, enYakin)
     }
 

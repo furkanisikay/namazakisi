@@ -40,6 +40,13 @@ class YoklamaKarariTest {
     }
 
     @Test
+    fun listesiYenilenenCamidenCikisKaybolmaz() {
+        assertEquals(listOf("eski"), bak(9_000, 41.005, bilinen = setOf("eski")).cikilan)
+        // Liste de bayatsa önce çevre yenilenir; karar bir sonraki ölçümün.
+        assertTrue(bak(9_000, 41.05, bilinen = setOf("eski")).cikilan.isEmpty())
+    }
+
+    @Test
     fun cevredenCikincaYenilenir() = assertTrue(bak(9_000, 41.05).cevreDegisti)
 
     @Test

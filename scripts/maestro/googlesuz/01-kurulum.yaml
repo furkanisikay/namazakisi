@@ -9,8 +9,12 @@ appId: com.furkanisikay.namazakisi
     visible:
       id: "konum-bul"
     timeout: 180000
+# Dugme gorundugunde acilis ortusu hala dokunusu yutabiliyor.
+- waitForAnimationToEnd:
+    timeout: 8000
 - tapOn:
     id: "konum-bul"
+    retryTapIfNoChange: true
 - extendedWaitUntil:
     visible: "(While using the app|Uygulamayı kullanırken)"
     timeout: 15000
