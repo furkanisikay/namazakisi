@@ -15,6 +15,10 @@
  * Köprünün KENDİ testi gerçek dosyayı `.../src/index` yoluyla yükler (bu eşleme
  * yalnız `.../src` ile biten yolu yakalar).
  */
+const hassasDurumu = jest.fn().mockResolvedValue(null);
+const hassasTanit = jest.fn().mockResolvedValue('hata');
+const hassasUnut = jest.fn().mockResolvedValue(undefined);
+const hassasHatirlat = jest.fn().mockResolvedValue(undefined);
 const camiModuluVarMi = jest.fn().mockReturnValue(false);
 const durumAl = jest.fn().mockResolvedValue(null);
 const sessizBitisMs = jest.fn().mockResolvedValue(0);
@@ -43,6 +47,10 @@ const camiOlayiniDinle = jest.fn().mockReturnValue({ remove: jest.fn() });
 
 module.exports = {
   camiModuluVarMi,
+  hassasDurumu,
+  hassasTanit,
+  hassasUnut,
+  hassasHatirlat,
   durumAl,
   sessizBitisMs,
   ayarlariAl,

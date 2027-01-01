@@ -32,4 +32,12 @@
 
     <string name="camigeofence_mod_kural_adi">Solat</string>
     <string name="camigeofence_mod_tetik_aciklama">Namaz Akışı menghidupkannya semasa khutbah Jumaat, ketika di masjid atau apabila masuk waktu solat</string>
+
+    <string name="camigeofence_tanit_govde">Ketik sekali semasa anda di dalam supaya telefon mengenali bilik itu.</string>
+    <string name="camigeofence_eylem_icindeyim">Saya di dalam sekarang</string>
+    <string name="camigeofence_eylem_icinde_degilim">Saya tidak di dalam</string>
+    <string name="camigeofence_tanindi_baslik">%1$s dikenali</string>
+    <string name="camigeofence_tanindi_govde">Anda boleh simpan telefon di dalam poket.</string>
+    <string name="camigeofence_taninmadi_baslik">%1$s tidak dikenali</string>
+    <string name="camigeofence_taninmadi_govde">Hidupkan Wi-Fi, kemudian cuba lagi.</string>
 </resources>

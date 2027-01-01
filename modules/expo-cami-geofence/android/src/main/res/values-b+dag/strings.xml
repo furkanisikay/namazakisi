@@ -31,4 +31,12 @@
 
     <string name="camigeofence_mod_kural_adi">Jiŋli</string>
     <string name="camigeofence_mod_tetik_aciklama">Namaz Akışı yooiri li Alizumma hutuba saha, jiŋli ni bee jiŋli saha yi paai</string>
+
+    <string name="camigeofence_tanit_govde">Dihimi ya yim yini yi yi be di ni, ka yi fon baŋ duu maa.</string>
+    <string name="camigeofence_eylem_icindeyim">N be di ni pumpɔŋɔ</string>
+    <string name="camigeofence_eylem_icinde_degilim">N ka di ni</string>
+    <string name="camigeofence_tanindi_baslik">Bɛ baŋ %1$s</string>
+    <string name="camigeofence_tanindi_govde">Yi ni tooi zaŋ fon niŋ yi jɛba ni.</string>
+    <string name="camigeofence_taninmadi_baslik">Bɛ bi baŋ %1$s</string>
+    <string name="camigeofence_taninmadi_govde">Yooi ya Wi-Fi, ka naan labi zaɣisi.</string>
 </resources>

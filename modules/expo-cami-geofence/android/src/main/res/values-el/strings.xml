@@ -32,4 +32,12 @@
 
     <string name="camigeofence_mod_kural_adi">Προσευχή</string>
     <string name="camigeofence_mod_tetik_aciklama">Το Namaz Akışı την ενεργοποιεί κατά το κήρυγμα της Παρασκευής, στο τζαμί ή όταν αρχίζει μια ώρα προσευχής</string>
+
+    <string name="camigeofence_tanit_govde">Πατήστε μία φορά όταν είστε μέσα, ώστε το τηλέφωνο να μάθει την αίθουσα.</string>
+    <string name="camigeofence_eylem_icindeyim">Είμαι μέσα τώρα</string>
+    <string name="camigeofence_eylem_icinde_degilim">Δεν είμαι μέσα</string>
+    <string name="camigeofence_tanindi_baslik">%1$s: αναγνωρίστηκε</string>
+    <string name="camigeofence_tanindi_govde">Μπορείτε να βάλετε το τηλέφωνο στην τσέπη σας.</string>
+    <string name="camigeofence_taninmadi_baslik">%1$s: δεν αναγνωρίστηκε</string>
+    <string name="camigeofence_taninmadi_govde">Ενεργοποιήστε το Wi-Fi και δοκιμάστε ξανά.</string>
 </resources>

@@ -31,4 +31,12 @@
 
     <string name="camigeofence_mod_kural_adi">നമസ്കാരം</string>
     <string name="camigeofence_mod_tetik_aciklama">ജുമുഅ ഖുതുബ സമയത്തും പള്ളിയിലും നമസ്കാര സമയം ആകുമ്പോഴും Namaz Akışı ഇത് ഓണാക്കും</string>
+
+    <string name="camigeofence_tanit_govde">അകത്തായിരിക്കുമ്പോൾ ഒരു തവണ ടാപ്പ് ചെയ്യുക, നിങ്ങളുടെ ഫോൺ മുറി പഠിക്കും.</string>
+    <string name="camigeofence_eylem_icindeyim">ഞാൻ ഇപ്പോൾ അകത്താണ്</string>
+    <string name="camigeofence_eylem_icinde_degilim">ഞാൻ അകത്തല്ല</string>
+    <string name="camigeofence_tanindi_baslik">%1$s തിരിച്ചറിഞ്ഞു</string>
+    <string name="camigeofence_tanindi_govde">നിങ്ങൾക്ക് ഫോൺ പോക്കറ്റിൽ വെക്കാം.</string>
+    <string name="camigeofence_taninmadi_baslik">%1$s തിരിച്ചറിഞ്ഞില്ല</string>
+    <string name="camigeofence_taninmadi_govde">Wi-Fi ഓണാക്കി വീണ്ടും ശ്രമിക്കുക.</string>
 </resources>

@@ -62,6 +62,9 @@ data class IzlenenYer(
     }
 }
 
+/** Aynı binadaki katı ([kat], hava basıncı) ve odayı ([wifi], ağların izi) ayırt etme seçimi. */
+data class HassasSecimi(val wifi: Boolean, val kat: Boolean)
+
 /** Kullanıcının bir yere dair ayarı (JS: `YerKaydi`). */
 data class YerKaydi(
     val durum: String,
@@ -72,6 +75,8 @@ data class YerKaydi(
     val kendi: Boolean,
     /** Bina sınırı ölçeği (JS `YerKaydi.olcek`); `alanM` varsa yok sayılır. */
     val olcek: Double? = null,
+    /** Hassas algılama (JS `YerKaydi.hassas`); varlığı açık demektir. */
+    val hassas: HassasSecimi? = null,
 ) {
     companion object {
         fun coz(o: JSONObject): YerKaydi = YerKaydi(
@@ -82,6 +87,7 @@ data class YerKaydi(
             lng = if (o.has("lng") && !o.isNull("lng")) o.optDouble("lng").takeIf { !it.isNaN() } else null,
             kendi = o.optBoolean("kendi", false),
             olcek = if (o.has("olcek") && !o.isNull("olcek")) o.optDouble("olcek").takeIf { !it.isNaN() } else null,
+            hassas = o.optJSONObject("hassas")?.let { HassasSecimi(it.optBoolean("wifi", true), it.optBoolean("kat", true)) },
         )
 
         fun haritaCoz(o: JSONObject?): Map<String, YerKaydi> {

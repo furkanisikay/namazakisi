@@ -32,4 +32,12 @@
 
     <string name="camigeofence_mod_kural_adi">Rezo</string>
     <string name="camigeofence_mod_tetik_aciklama">Namaz Akışı lo activa durante el sermón de Yumu’a, en la mezquita o al comenzar una hora de rezo</string>
+
+    <string name="camigeofence_tanit_govde">Toque una vez cuando esté dentro para que su teléfono aprenda la sala.</string>
+    <string name="camigeofence_eylem_icindeyim">Estoy dentro ahora</string>
+    <string name="camigeofence_eylem_icinde_degilim">No estoy dentro</string>
+    <string name="camigeofence_tanindi_baslik">%1$s: lugar reconocido</string>
+    <string name="camigeofence_tanindi_govde">Puede guardar el teléfono en el bolsillo.</string>
+    <string name="camigeofence_taninmadi_baslik">%1$s: lugar no reconocido</string>
+    <string name="camigeofence_taninmadi_govde">Active el Wi-Fi y vuelva a intentarlo.</string>
 </resources>

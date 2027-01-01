@@ -19,7 +19,7 @@ const useCamiDurumu = (): CamideyimDurumu =>
         ? (require('../hooks/useIosCamideyim') as typeof import('../hooks/useIosCamideyim')).useIosCamideyim
         : useCamideyim)();
 
-export const CamilerimSayfasi: React.FC = () => {
+export const CamilerimSayfasi: React.FC<{ route?: { params?: { yerId?: string } } }> = ({ route }) => {
     const renkler = useRenkler();
     const c = useCamiDurumu();
     const m = useMetin().cami.camilerim;
@@ -35,7 +35,7 @@ export const CamilerimSayfasi: React.FC = () => {
     }
     return (
         <View style={{ flex: 1, backgroundColor: renkler.arkaplan }}>
-            <CamiHaritasi c={c} />
+            <CamiHaritasi c={c} ilkYerId={route?.params?.yerId} />
         </View>
     );
 };

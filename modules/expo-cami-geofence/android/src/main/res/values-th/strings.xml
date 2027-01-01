@@ -32,4 +32,12 @@
 
     <string name="camigeofence_mod_kural_adi">ละหมาด</string>
     <string name="camigeofence_mod_tetik_aciklama">Namaz Akışı จะเปิดในช่วงคุฏบะฮ์วันศุกร์ ที่มัสยิด หรือเมื่อเข้าเวลาละหมาด</string>
+
+    <string name="camigeofence_tanit_govde">แตะหนึ่งครั้งเมื่ออยู่ข้างใน เพื่อให้โทรศัพท์จำห้อง</string>
+    <string name="camigeofence_eylem_icindeyim">ฉันอยู่ข้างในตอนนี้</string>
+    <string name="camigeofence_eylem_icinde_degilim">ฉันไม่ได้อยู่ข้างใน</string>
+    <string name="camigeofence_tanindi_baslik">จำ %1$s ได้แล้ว</string>
+    <string name="camigeofence_tanindi_govde">คุณเก็บโทรศัพท์ใส่กระเป๋าได้</string>
+    <string name="camigeofence_taninmadi_baslik">จำ %1$s ไม่ได้</string>
+    <string name="camigeofence_taninmadi_govde">เปิด Wi-Fi แล้วลองอีกครั้ง</string>
 </resources>

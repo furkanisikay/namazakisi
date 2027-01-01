@@ -21,6 +21,8 @@ class CamiYenidenKurucu : BroadcastReceiver() {
             // Önce sistemdeki mod durumunu bizim kayıtla eşitle (elle kapatılan mod
             // yeniden başlatmada geri açılmasın); plan/cami gerekirse aşağıda yeniden açar.
             NamazModu.acilistaEsitle(ctx)
+            // Kapalıyken yer değişmiş olabilir; hâlâ oradaysak kurulumun başlangıç tetiği geri yazar.
+            if (intent.action == Intent.ACTION_BOOT_COMPLETED) HassasDepo.iceriYaz(ctx, HassasDepo.icerideler(ctx), false)
             CamiDurumu.yenidenKur(ctx)
             NamazModuZamanlayici.yenidenKur(ctx)
             CamiIzleyici.sonMerkezeGoreKur(ctx) {

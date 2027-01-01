@@ -32,4 +32,12 @@
 
     <string name="camigeofence_mod_kural_adi">नमाज़</string>
     <string name="camigeofence_mod_tetik_aciklama">जुमा के ख़ुतबे के दौरान, मस्जिद में होने पर या नमाज़ का वक़्त शुरू होने पर Namaz Akışı इसे चालू करता है</string>
+
+    <string name="camigeofence_tanit_govde">अंदर हों तब एक बार टैप करें, ताकि आपका फ़ोन कमरा सीख ले।</string>
+    <string name="camigeofence_eylem_icindeyim">मैं अभी अंदर हूं</string>
+    <string name="camigeofence_eylem_icinde_degilim">मैं अंदर नहीं हूं</string>
+    <string name="camigeofence_tanindi_baslik">%1$s की पहचान हो गई</string>
+    <string name="camigeofence_tanindi_govde">आप फ़ोन जेब में रख सकते हैं।</string>
+    <string name="camigeofence_taninmadi_baslik">%1$s की पहचान नहीं हुई</string>
+    <string name="camigeofence_taninmadi_govde">Wi-Fi चालू करें, फिर दोबारा कोशिश करें।</string>
 </resources>

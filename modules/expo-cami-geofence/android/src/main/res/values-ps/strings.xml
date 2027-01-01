@@ -31,4 +31,12 @@
 
     <string name="camigeofence_mod_kural_adi">لمونځ</string>
     <string name="camigeofence_mod_tetik_aciklama">Namaz Akışı یې د جمعې د خطبې پر مهال، په جومات کې یا د لمانځه د وخت په پیل کې فعالوي</string>
+
+    <string name="camigeofence_tanit_govde">کله چې دننه یاست یو ځل یې کېکاږئ، چې ټلیفون مو خونه زده کړي.</string>
+    <string name="camigeofence_eylem_icindeyim">زه اوس دننه یم</string>
+    <string name="camigeofence_eylem_icinde_degilim">زه دننه نه یم</string>
+    <string name="camigeofence_tanindi_baslik">%1$s وپېژندل شو</string>
+    <string name="camigeofence_tanindi_govde">ټلیفون په جېب کې اېښودلای شئ.</string>
+    <string name="camigeofence_taninmadi_baslik">%1$s ونه پېژندل شو</string>
+    <string name="camigeofence_taninmadi_govde">Wi-Fi چالان کړئ، بیا هڅه وکړئ.</string>
 </resources>

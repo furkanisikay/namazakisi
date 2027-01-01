@@ -32,4 +32,12 @@
 
     <string name="camigeofence_mod_kural_adi">نوێژ</string>
     <string name="camigeofence_mod_tetik_aciklama">Namaz Akışı لە کاتی وتاری ھەینی، لە مزگەوت یان کاتێک کاتی نوێژ دێت چالاکی دەکات</string>
+
+    <string name="camigeofence_tanit_govde">کاتێک لە ژوورەوەن یەک جار دەستی لێ بدەن، با مۆبایلەکەتان ژوورەکە فێر بێت.</string>
+    <string name="camigeofence_eylem_icindeyim">ئێستا لە ژوورەوەم</string>
+    <string name="camigeofence_eylem_icinde_degilim">لە ژوورەوە نیم</string>
+    <string name="camigeofence_tanindi_baslik">%1$s ناسرایەوە</string>
+    <string name="camigeofence_tanindi_govde">دەتوانن مۆبایلەکەتان بخەنە گیرفانتان.</string>
+    <string name="camigeofence_taninmadi_baslik">%1$s نەناسرایەوە</string>
+    <string name="camigeofence_taninmadi_govde">Wi-Fi بکەنەوە، پاشان دووبارە هەوڵ بدەنەوە.</string>
 </resources>

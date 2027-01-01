@@ -64,6 +64,7 @@ import {
 import { camideyimOzetiOlustur } from '../hooks/useCamideyimOzeti';
 import { AnahtarSatiri } from '../components/ortak/AnahtarSatiri';
 import { BolumBasligi } from '../components/ortak/BolumBasligi';
+import { geriAlBandiGoster } from '../components/ortak/GeriAlBandi';
 import { DurumSatiri } from '../components/ortak/DurumSatiri';
 import { NotSatiri } from '../components/ortak/NotSatiri';
 import { IkonCipi } from '../components/ortak/IkonCipi';
@@ -77,7 +78,7 @@ interface ListeYeri {
     ayar?: YerKaydi;
 }
 
-type Navigasyon = { navigate: (ekran: string) => void };
+type Navigasyon = { navigate: (ekran: string, parametre?: { yerId: string }) => void };
 
 export const mesafeMetni = (m: number | null): string => (m == null ? metin().cami.yer.uzakta : mesafeKmYaz(m));
 
@@ -303,7 +304,8 @@ export const NamazdaSessizSayfasi: React.FC = () => {
         const favori = ayar?.durum === 'favori';
         const acik = acikYer === y.id;
         const ad = y.ad || (kendi ? metinler.eklenenYer : metinler.adsizCami);
-        const etiketler = [mesafeMetni(y.mesafe), kendi ? my.sizinYeriniz : null, favori ? my.favori : null, haric ? my.camiDegil : null]
+        const hassas = kendi && c.hassas && ayar?.hassas ? c.hassas : null;
+        const etiketler = [mesafeMetni(y.mesafe), kendi ? my.sizinYeriniz : null, favori ? my.favori : null, haric ? my.camiDegil : null, hassas ? (hassas.yerler[y.id]?.tanitildi ? metinler.hassas.baslik : metinler.hassas.bekliyor) : null]
             .filter(Boolean)
             .join(', ');
         return (
@@ -335,6 +337,19 @@ export const NamazdaSessizSayfasi: React.FC = () => {
                             <Text className="text-xs mb-2" style={{ color: renkler.metinIkincil }}>
                                 {my.hicbirZaman}
                             </Text>
+                        ) : hassas ? (
+                            // Hassas yer dairesiyle değil katı ve odasıyla tanınır; ayarı örnek binanın yanındadır.
+                            <TouchableOpacity
+                                testID={`hassas-haritada-${y.id}`}
+                                onPress={() => navigation.navigate('Camilerim', { yerId: y.id })}
+                                accessibilityRole="button"
+                                accessibilityLabel={metinler.hassas.baslik}
+                                style={{ flexDirection: 'row', alignItems: 'center', minHeight: 48 }}
+                            >
+                                <FontAwesome5 name="building" size={15} color={renkler.birincil} solid style={{ marginRight: 12 }} />
+                                <Text style={{ flex: 1, fontSize: 14, fontWeight: '600', color: renkler.metin }}>{metinler.hassas.baslik}</Text>
+                                <YonluIkon name="chevron-right" size={12} color={renkler.metinIkincil} />
+                            </TouchableOpacity>
                         ) : (
                             // Harita paneliyle AYNI bileşen: tek metre stepper'ı eskiden poligonu
                             // sessizce daireye çeviriyor, geri dönüş yolu bırakmıyordu.
@@ -358,7 +373,15 @@ export const NamazdaSessizSayfasi: React.FC = () => {
                                 <TouchableOpacity
                                     className="flex-1 flex-row items-center justify-center rounded-2xl border"
                                     style={{ borderColor: renkler.sinir, backgroundColor: renkler.kartArkaplan, minHeight: 44 }}
-                                    onPress={() => c.yerSil(y.id)}
+                                    onPress={() => {
+                                        const eski = ayar;
+                                        void c.yerSil(y.id);
+                                        geriAlBandiGoster({
+                                            mesaj: bicim(metinler.hassas.silindi, { ad }),
+                                            ikon: 'trash-alt',
+                                            geriAl: () => eski && c.yerGuncelle(y.id, eski),
+                                        });
+                                    }}
                                     accessibilityRole="button"
                                     accessibilityLabel={bicim(my.silErisim, { ad })}
                                 >

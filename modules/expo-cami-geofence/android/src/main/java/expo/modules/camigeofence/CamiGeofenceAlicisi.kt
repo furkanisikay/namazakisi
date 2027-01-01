@@ -55,6 +55,7 @@ class CamiGeofenceAlicisi : BroadcastReceiver() {
                 when (intent.action) {
                     CamiDurumu.ACTION_UST_SURE -> { CamiDurumu.bitir(ctx, "sure"); kapat() }
                     HutbeTelefonu.ACTION_YOKLA -> { HutbeTelefonu.yokla(ctx); kapat() }
+                    HassasIzleyici.ACTION_YOKLA -> HassasIzleyici.yokla(ctx, kapat)
                     CamiIzleyici.ACTION_GEOFENCE -> geofenceOlayi(ctx, intent, kapat)
                     else -> kapat()
                 }
@@ -87,14 +88,18 @@ class CamiGeofenceAlicisi : BroadcastReceiver() {
                     CamiDurumu.soruyuKapat(ctx)
                     CamiGunluk.ekle(ctx, "soruCikis", mapOf("yer" to it.yer.ad))
                 }
+                HassasIzleyici.cevredenCikti(ctx, idler.map { it.removePrefix(CamiIzleyici.CAMI_ONEKI) })
                 if (idler.contains(CamiIzleyici.YENILEME_ID)) yenile(ctx, kapat) else kapat()
             }
             else -> kapat()
         }
     }
 
-    private fun dwell(ctx: Context, idler: List<String>, kapat: () -> Unit) {
+    private fun dwell(ctx: Context, hepsi: List<String>, kapat: () -> Unit) {
         val ayarlar = CamiDepo.ayarlar(ctx)
+        // Hassas yerde konum tek başına karar vermez: yalnız yoklama başlar (HassasIzleyici).
+        val (hassas, idler) = hepsi.partition { HassasIzleyici.hassasMi(ayarlar, it.removePrefix(CamiIzleyici.CAMI_ONEKI)) }
+        if (hassas.isNotEmpty()) HassasIzleyici.cevreyeGirdi(ctx, hassas.map { it.removePrefix(CamiIzleyici.CAMI_ONEKI) })
         // Zaten camideyken ya da bir soru cevap beklerken yeniden ölçülmez.
         if (!ayarlar.aktif || idler.isEmpty() || CamiDepo.camide(ctx) != null || CamiDepo.soru(ctx) != null) {
             kapat()

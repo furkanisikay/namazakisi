@@ -31,4 +31,12 @@
 
     <string name="camigeofence_mod_kural_adi">תפילה</string>
     <string name="camigeofence_mod_tetik_aciklama">Namaz Akışı מפעילה אותו בזמן חוטבת ג\'ומעה, במסגד או כשזמן תפילה מגיע</string>
+
+    <string name="camigeofence_tanit_govde">הקישו פעם אחת כשאתם בפנים, והטלפון ילמד את החדר.</string>
+    <string name="camigeofence_eylem_icindeyim">אני בפנים עכשיו</string>
+    <string name="camigeofence_eylem_icinde_degilim">אני לא בפנים</string>
+    <string name="camigeofence_tanindi_baslik">%1$s: המקום זוהה</string>
+    <string name="camigeofence_tanindi_govde">אפשר לשים את הטלפון בכיס.</string>
+    <string name="camigeofence_taninmadi_baslik">%1$s: המקום לא זוהה</string>
+    <string name="camigeofence_taninmadi_govde">הפעילו Wi-Fi ונסו שוב.</string>
 </resources>

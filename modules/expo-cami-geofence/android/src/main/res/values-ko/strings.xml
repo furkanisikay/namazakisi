@@ -31,4 +31,12 @@
 
     <string name="camigeofence_mod_kural_adi">예배</string>
     <string name="camigeofence_mod_tetik_aciklama">금요예배 설교 중, 성원에 있을 때, 예배 시간이 시작될 때 Namaz Akışı가 켭니다</string>
+
+    <string name="camigeofence_tanit_govde">안에 계실 때 한 번 탭하면 휴대전화가 방을 익힙니다.</string>
+    <string name="camigeofence_eylem_icindeyim">지금 안에 있습니다</string>
+    <string name="camigeofence_eylem_icinde_degilim">안에 있지 않습니다</string>
+    <string name="camigeofence_tanindi_baslik">%1$s 인식됨</string>
+    <string name="camigeofence_tanindi_govde">휴대전화를 주머니에 넣으셔도 됩니다.</string>
+    <string name="camigeofence_taninmadi_baslik">%1$s 인식 실패</string>
+    <string name="camigeofence_taninmadi_govde">Wi-Fi를 켠 다음 다시 시도하세요.</string>
 </resources>
