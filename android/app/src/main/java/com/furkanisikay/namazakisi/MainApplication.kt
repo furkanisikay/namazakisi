@@ -44,6 +44,8 @@ class MainApplication : Application(), ReactApplication {
     clearStaleNativeStateOnUpgrade()
     // İlk istekten önce: fetch ve harita TLS'i kuantum sonrası anahtar değişimiyle kurulsun.
     KuantumSonrasiTls.kur(this)
+    // Camiye giriş süreç ölüyken de gelir: sayacın ucu JS'ten önce hazır olmalı.
+    expo.modules.camigeofence.CamiRekati.kanca = com.furkanisikay.namazakisi.rekat.RekatCamide
     loadReactNative(this)
     ApplicationLifecycleDispatcher.onApplicationCreate(this)
     // Arayüz dili değişince widget/kutu yeni dilde yeniden çizilsin (W5).

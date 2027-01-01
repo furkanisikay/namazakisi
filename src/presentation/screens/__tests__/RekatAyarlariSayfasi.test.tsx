@@ -26,6 +26,7 @@ jest.mock('../../components/rekat/RekatSahnesi', () => ({
 
 const mockBasla = jest.fn();
 let mockSonuc: Record<string, unknown>;
+jest.mock('../../hooks/useCamideyim', () => ({ useCamideyim: () => ({ kullanilabilir: true, ayarlar: { aktif: true }, durum: { izin: 'tamam' }, guncelle: jest.fn() }) }));
 jest.mock('../../hooks/useRekatSayma', () => ({ useRekatSayma: () => mockSonuc }));
 
 const kur = (ortam: Record<string, unknown> = {}, ust: Record<string, unknown> = {}) => {

@@ -18,6 +18,7 @@ import { IkonCipi } from '../components/ortak/IkonCipi';
 import { YonluIkon } from '../components/common/YonluIkon';
 import { kisaBildirimGoster } from '../components/common/KisaBildirim';
 import { RekatSahnesi } from '../components/rekat/RekatSahnesi';
+import { BaslamaSecimi } from '../components/rekat/BaslamaSecimi';
 import { TitresimSecimi } from '../components/rekat/TitresimSecimi';
 
 interface Ozellikler {
@@ -67,7 +68,11 @@ export const RekatAyarlariSayfasi: React.FC<Ozellikler> = ({ route, navigation }
     };
     const baslayan = adlar((v) => etkin(v).oto);
     const ayri = adlar((v) => !!vakitFarki(ayarlar, v));
-    const otoOzet = ayarlar.oto
+    /** Camide telefon sayar; algılayıcısı olmayan telefonda (ya da iPhone'da) seçilecek bir şey yok. */
+    const secimli = !ios && ortam.sayar && ayarlar.oto;
+    const otoOzet = secimli
+        ? undefined
+        : ayarlar.oto
         ? baslayan || bicim(m.otoYok, { kildim })
         : baslayan
           ? bicim(m.yalniz, { vakitler: baslayan })
@@ -176,6 +181,7 @@ export const RekatAyarlariSayfasi: React.FC<Ozellikler> = ({ route, navigation }
                                 onDegistir={(oto) => void guncelle({ oto })}
                                 testID="rekat-oto"
                             />
+                            {secimli ? <BaslamaSecimi ayarlar={ayarlar} vakitler={baslayan} onDegistir={(d) => void guncelle(d)} /> : null}
                             {yolculukta ? (
                                 <>
                                     {cizgi}

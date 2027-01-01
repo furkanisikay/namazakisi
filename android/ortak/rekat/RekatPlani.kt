@@ -47,6 +47,22 @@ class RekatPlani private constructor(private val o: JSONObject) {
         return (0 until d.length()).map { d.optInt(it) }.filter { it != 0 }.map { NamazBolumu(abs(it), it > 0) }
     }
 
+    /** Camideyken kendiliğinden başlasın mı; kişi vakti kapattıysa o vakitte başlamaz. */
+    val camide: Boolean get() = o.optBoolean("cami")
+    fun vakitKapali(vakit: String): Boolean = vakitPlani(vakit)?.optBoolean("k") ?: false
+
+    /**
+     * Cemaatte sayılacaklar. Cumada ilk sünnet hep araya girer: yalnız iki rekâtlık farz beklenirse
+     * sünnetin üçüncü rekâtı "fazla" diye uyarırdı. Yolcu imama uyunca dört kılar (`i`).
+     */
+    fun camideBolumler(tarih: String, vakit: String): List<NamazBolumu> {
+        val b = bolumler(tarih, vakit)
+        if (b.size != 1) return b
+        if (vakit == "ogle" && cumaGunuMu(tarih) && vakitPlani(vakit)?.has("c") == true) return listOf(NamazBolumu(4, false)) + b
+        val imamla = vakitPlani(vakit)?.optInt("i") ?: 0
+        return if (imamla > 0) listOf(NamazBolumu(imamla, true)) else b
+    }
+
     fun farzRekati(tarih: String, vakit: String): Int = bolumler(tarih, vakit).firstOrNull { it.farz }?.rekat ?: 0
 
     /** Metin planda yoksa boş döner; `{n}` ve `{vakit}` doldurulur. */

@@ -1,0 +1,82 @@
+# tohum: rekat
+# hazirlik: camide-ani
+# profil: telefon
+# Camide rekât sayma: kapali Camideyim'i rekât sayfasindan actirma, yerin anahtari, sahte basincla taninan yere
+# giris. Sayma, cikis, isaret ve yarim namaz uygulama kapaliyken denenir (scripts/android-camide-rekat.sh).
+appId: com.furkanisikay.namazakisi
+---
+- runFlow: _ayarlar.yaml
+- runFlow:
+    file: _liste-kaydir.yaml
+    env:
+      HEDEF: "(Rekât sayma|Rakat counter)\\..*"
+- tapOn:
+    text: "(Rekât sayma|Rakat counter)\\..*"
+- scrollUntilVisible:
+    element:
+      id: "rekat-camide"
+    direction: DOWN
+    timeout: 20000
+    centerElement: true
+- waitForAnimationToEnd:
+    timeout: 5000
+- takeScreenshot: ozk/113-camide-1-sayfa
+- tapOn:
+    id: "rekat-camide"
+- extendedWaitUntil:
+    visible:
+      id: "rekat-camideyim-ac"
+    timeout: 10000
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: ozk/113-camide-2-camideyim
+- tapOn:
+    id: "rekat-camideyim-ac"
+- waitForAnimationToEnd:
+    timeout: 5000
+- takeScreenshot: ozk/113-camide-3-secili
+- runFlow: _ayarlar.yaml
+- runFlow:
+    file: _liste-kaydir.yaml
+    env:
+      HEDEF: "(Namazda sessiz|Silent during prayer)\\..*"
+- tapOn:
+    text: "(Namazda sessiz|Silent during prayer)\\..*"
+- waitForAnimationToEnd:
+    timeout: 4000
+- tapOn:
+    id: "camilerim"
+- waitForAnimationToEnd:
+    timeout: 15000
+- tapOn:
+    id: "harita-yer-ekle"
+- waitForAnimationToEnd:
+    timeout: 4000
+- tapOn:
+    id: "hassas-anahtar"
+- waitForAnimationToEnd:
+    timeout: 2500
+- tapOn:
+    id: "harita-yeri-ekle-onay"
+- waitForAnimationToEnd:
+    timeout: 5000
+- scrollUntilVisible:
+    element:
+      id: "yer-rekat"
+    direction: DOWN
+    timeout: 20000
+    optional: true
+- takeScreenshot: ozk/113-camide-4-yer
+- scrollUntilVisible:
+    element:
+      id: "hassas-icindeyim"
+    direction: DOWN
+    timeout: 60000
+    optional: true
+- tapOn:
+    id: "hassas-icindeyim"
+- extendedWaitUntil:
+    visible:
+      id: "hassas-tanindi"
+    timeout: 40000
+- pressKey: Home

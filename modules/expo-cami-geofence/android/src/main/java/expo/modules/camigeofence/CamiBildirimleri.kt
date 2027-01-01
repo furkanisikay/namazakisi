@@ -1,5 +1,6 @@
 package expo.modules.camigeofence
 
+import android.app.Notification
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
@@ -90,9 +91,12 @@ object CamiBildirimleri {
         return PendingIntent.getBroadcast(ctx, kod, i, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
     }
 
-    private fun gonder(ctx: Context, id: Int, b: NotificationCompat.Builder, kart: KartVerisi) {
+    private fun gonder(ctx: Context, id: Int, b: NotificationCompat.Builder, kart: KartVerisi) =
+        gonder(ctx, id, BildirimKarti.giydir(ctx, b.build(), kart))
+
+    private fun gonder(ctx: Context, id: Int, n: Notification) {
         try {
-            NotificationManagerCompat.from(ctx).notify(id, BildirimKarti.giydir(ctx, b.build(), kart))
+            NotificationManagerCompat.from(ctx).notify(id, n)
         } catch (_: SecurityException) {
             // POST_NOTIFICATIONS yoksa sessizce geç; olay günlükte görünür.
         }
@@ -100,9 +104,16 @@ object CamiBildirimleri {
 
     fun camidesiniz(ctx: Context, c: CamiDepo.Camide, sessiz: Boolean) {
         kapat(ctx, ID_NAMAZDA)
+        gonder(ctx, ID_CAMIDE, camidesinizKur(ctx, c, sessiz))
+    }
+
+    /** Rekât sayımı beklerken bu bildirim aynı zamanda sayacın ön plan bildirimidir: camide tek bildirim durur. */
+    fun camidesinizKur(ctx: Context, c: CamiDepo.Camide, sessiz: Boolean): Notification {
         kanallariGarantile(ctx)
         val m = ctx.dildeBaglam()
-        val govde = m.getString(
+        val rekat = CamiRekati.kanca?.ek(ctx)
+        val durum = if (c.modAcildi) m.getString(R.string.camigeofence_govde_mod) else if (sessiz) m.getString(R.string.camigeofence_govde_sessiz) else ""
+        val govde = if (rekat != null) "$durum ${rekat.cumle}".trim() else m.getString(
             when {
                 c.modAcildi && sessiz -> R.string.camigeofence_govde_mod_sessiz
                 c.modAcildi -> R.string.camigeofence_govde_mod
@@ -122,6 +133,7 @@ object CamiBildirimleri {
         if (c.modAcildi) b.addAction(0, m.getString(R.string.camigeofence_eylem_modu_kapat), eylem(ctx, CamiEylemAlicisi.MODU_KAPAT, 7410))
         val degil = if (HassasIzleyici.hassasMi(CamiDepo.ayarlar(ctx), c.yerId)) R.string.camigeofence_eylem_icinde_degilim else R.string.camigeofence_eylem_cami_degil
         b.addAction(0, m.getString(degil), eylem(ctx, CamiEylemAlicisi.CAMI_DEGIL, 7411, mapOf(CamiEylemAlicisi.EK_YER to c.yerId, CamiEylemAlicisi.EK_AD to c.ad)))
+        if (rekat != null) b.addAction(0, rekat.kapatEtiketi, rekat.kapat)
         // Mod açıksa kart sözü söyler, durumu künye taşır; "Camidesiniz" başlığı (Rutinler anahtarı) standart alanda kalır.
         val soz = if (c.modAcildi && turkceMi(ctx)) SessizSozleri.sec(SessizSozleri.CAMIDE, "${c.yerId}${c.girisMs}") else null
         val kart = KartVerisi(
@@ -133,12 +145,12 @@ object CamiBildirimleri {
                     else -> R.string.camigeofence_govde_normal
                 }
             ).trimEnd('.', '。', '।', '۔', '።', '།', '។'),
-            cumle = soz?.second ?: if (c.modAcildi && sessiz) m.getString(R.string.camigeofence_govde_sessiz) else "",
+            cumle = soz?.second ?: rekat?.cumle ?: if (c.modAcildi && sessiz) m.getString(R.string.camigeofence_govde_sessiz) else "",
             kunye = if (soz != null) govde else "",
             gok = "yesil",
             sekil = if (c.modAcildi) "camide" else "cami",
         )
-        gonder(ctx, ID_CAMIDE, b, kart)
+        return BildirimKarti.giydir(ctx, b.build(), kart)
     }
 
     /**
@@ -217,21 +229,43 @@ object CamiBildirimleri {
         gonder(ctx, ID_HASSAS, b, KartVerisi(ust = ctx.dildeBaglam().getString(R.string.camigeofence_kanal_durum_ad), buyuk = baslik, cumle = govde, gok = "yesil", sekil = "cami"))
     }
 
-    fun kildinizMi(ctx: Context, vakit: String, tarih: String, cuma: Boolean) {
+    /** @param sayilan rekât sayıldıysa sonucu ("3 rekât sayıldı, eksik olabilir"). */
+    fun kildinizMi(ctx: Context, vakit: String, tarih: String, cuma: Boolean, sayilan: String? = null) {
         kanallariGarantile(ctx)
         val namazKaynagi = if (cuma) R.string.camigeofence_namaz_cuma else NAMAZ_ADLARI[vakit] ?: return
         val m = ctx.dildeBaglam()
+        val govde = sayilan ?: m.getString(R.string.camigeofence_kildiniz_mi_govde)
         val b = NotificationCompat.Builder(ctx, KANAL_SORU)
             .setSmallIcon(R.drawable.ic_namaz_modu)
             .setContentTitle(m.getString(R.string.camigeofence_kildiniz_mi, m.getString(namazKaynagi)))
-            .setContentText(m.getString(R.string.camigeofence_kildiniz_mi_govde))
+            .setContentText(govde)
             .setAutoCancel(true)
             .setContentIntent(acilis(ctx))
             .addAction(0, m.getString(R.string.camigeofence_eylem_kildim), eylem(ctx, CamiEylemAlicisi.KILDIM, 7412, mapOf(CamiEylemAlicisi.EK_VAKIT to vakit, CamiEylemAlicisi.EK_TARIH to tarih)))
         val kart = KartVerisi(
             ust = m.getString(R.string.camigeofence_kanal_soru_ad),
             buyuk = m.getString(R.string.camigeofence_kildiniz_mi, m.getString(namazKaynagi)),
-            cumle = m.getString(R.string.camigeofence_kildiniz_mi_govde),
+            cumle = govde,
+            gok = if (cuma) "yesil" else KartVerisi.vakitGogu(vakit),
+            sekil = "cami",
+        )
+        gonder(ctx, ID_SORU, b, kart)
+    }
+
+    /** Camide farz tam sayıldı, vakit çıkışta işaretlendi: duası, sayısı ve geri alma. */
+    fun kabulEdildi(ctx: Context, vakit: String, cuma: Boolean, dua: String, sayilan: String, geriAlEtiketi: String, geriAl: PendingIntent) {
+        kanallariGarantile(ctx)
+        val b = NotificationCompat.Builder(ctx, KANAL_SORU)
+            .setSmallIcon(R.drawable.ic_namaz_modu)
+            .setContentTitle(dua)
+            .setContentText(sayilan)
+            .setAutoCancel(true)
+            .setContentIntent(acilis(ctx))
+            .addAction(0, geriAlEtiketi, geriAl)
+        val kart = KartVerisi(
+            ust = ctx.dildeBaglam().getString(R.string.camigeofence_kanal_soru_ad),
+            buyuk = dua,
+            cumle = sayilan,
             gok = if (cuma) "yesil" else KartVerisi.vakitGogu(vakit),
             sekil = "cami",
         )

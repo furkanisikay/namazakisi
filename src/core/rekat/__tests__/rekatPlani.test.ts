@@ -112,9 +112,21 @@ describe('rekât planı', () => {
         // Genel anahtar açıkken kapatılan vakit açılmaz.
         expect(oku({ yatsi: { oto: false } }, true)).toEqual([]);
     });
+    test('camide: genel seçim, kapatılan vakit ve imama uyan yolcu plana yazılır', () => {
+        const oku = (a: object, yolculukta = false) => rekatPlaniOlustur(girdi({ ayarlar: rekatAyarlariniNormalize(a), yolculukta }));
+        expect(oku({ oto: true }).cami).toBeUndefined();
+        expect(oku({ cami: true }).cami).toBeUndefined();
+        const p = oku({ oto: true, cami: true, vakitler: { ikindi: { oto: false } } }, true);
+        expect([p.cami, p.v.ikindi, p.v.aksam]).toEqual([true, { b: [2], k: true, i: 4 }, { b: [3] }]);
+        expect(p.m.camiEksik).toBe('{n} rekât sayıldı, eksik olabilir');
+        expect(p.m.camiFarz).toBe('{vakit} farzı: {n} rekât');
+        expect(p.m.camiCuma).toContain('2 rekât');
+        // Yalnız camide başlasın denirse alışılan saatte pencere açılmaz.
+        expect(rekatPencereleri(girdi({ ayarlar: rekatAyarlariniNormalize({ oto: true, alisilan: false, cami: true }) }))).toEqual([]);
+    });
     test('native metinlerin hepsi planda (Kotlin ve Swift bu adları okur)', () => {
         const { m, vakit } = rekatPlaniOlustur(girdi());
-        for (const a of ['baslik', 'rekat', 'farz', 'sunnet', 'vitir', 'bekliyor', 'cebe', 'tekbir', 'say', 'durdur', 'soru', 'sor', 'sorTamam', 'kildim', 'kilitlendi']) {
+        for (const a of ['baslik', 'rekat', 'farz', 'sunnet', 'vitir', 'bekliyor', 'cebe', 'tekbir', 'say', 'durdur', 'soru', 'sor', 'sorTamam', 'kildim', 'kilitlendi', 'camiBekler', 'camiKapat', 'camiEksik', 'camiFarz', 'camiCuma', 'geriAl']) {
             expect(m[a]).toBeTruthy();
         }
         expect(m.sor + m.sorTamam).not.toContain('{kildim}');

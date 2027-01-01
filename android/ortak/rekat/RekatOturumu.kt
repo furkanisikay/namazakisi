@@ -51,6 +51,11 @@ class RekatOturumu(
     private val yakinlikVar: Boolean = false,
     /** Kendiliğinden izlemede en geç bu kadar saniye beklenir. */
     private val izlemeSuresi: Double = 40 * 60.0,
+    /**
+     * İzleme açıldığında kişi çoktan namaza durmuş olabilir (camiyi tanımak dakikalar sürer): kaçıncı
+     * rekât olduğu bilinemez, o namaz sayılmaz. iPhone'da karşılığı yok, Swift ikizinde bulunmaz.
+     */
+    private val baslamisOlabilir: Boolean = false,
 ) {
     private var sayac: RekatSayaci? = null
     private var t = 0.0
@@ -64,6 +69,8 @@ class RekatOturumu(
     private var fazla = false
     private var sayildi = false
     private var bitti = false
+    private var dinlemeAn = -1.0
+    private var gecKaldi = false
 
     /** Farzın ilk rekâtının başladığı an (oturum saati, sn); işaret izine yazılır. */
     var farzBaslangic = 0.0
@@ -108,9 +115,10 @@ class RekatOturumu(
         val s = sayac ?: return basla()
         if (yer == SayacYeri.CEP && hicYakin && !cepte && t - cepAn > CEPTEN_CIKTI_SN) {
             // Elde tutulan telefonun hareketi namaz hareketi değildir.
-            if (otomatik && !sayildi) { sayac = null; return sureDoldu() }
+            if (otomatik && !sayildi) { sayac = null; gecKaldi = false; return sureDoldu() }
             return bitir()
         }
+        if (gecKaldi) return gecKalan(s.ornek(dt, ax, ay, az, wx, wy, wz))
         // İzlemede uzun oturma secde değildir (sandalye, araba): baştan beklenir.
         if (otomatik && !sayildi && s.yerde && t - indiAn > SECDE_EN_UZUN_SN) { sayacKur(); return sureDoldu() }
         val e = s.ornek(dt, ax, ay, az, wx, wy, wz) ?: return zaman(s)
@@ -118,6 +126,7 @@ class RekatOturumu(
         return when (e.tur) {
             SayacOlayTuru.INDI -> {
                 indiAn = t
+                if (baslamisOlabilir && !sayildi && cepAn < CEPTE_BASLADI_SN && t - dinlemeAn < BASLAMIS_SN) { gecKaldi = true; return null }
                 if (!sayildi && e.rekat == 1 && farzda) farzBaslangic = if (otomatik) maxOf(0.0, t - ILK_KIYAM_SN) else farzBaslangic
                 null
             }
@@ -126,6 +135,14 @@ class RekatOturumu(
             SayacOlayTuru.FAZLA -> { sayildi = true; if (farzda) fazla = true; OturumCiktisi(titresim = FAZLA) }
             SayacOlayTuru.BITTI -> bolumBitti()
         }
+    }
+
+    /** Süren namaz bitene, yani uzunca bir süre yere inilmeyene dek susulur; sonra baştan beklenir. */
+    private fun gecKalan(e: SayacOlayi?): OturumCiktisi? {
+        if (e != null) indiAn = t
+        if (e?.tur == SayacOlayTuru.BITTI) sayacKur()
+        if (t - indiAn > GEC_SESSIZ_SN) { gecKaldi = false; sayacKur() }
+        return sureDoldu()
     }
 
     private fun titret(n: Int) = if (yalnizYanilinca) OturumCiktisi() else OturumCiktisi(titresim = n)
@@ -144,6 +161,7 @@ class RekatOturumu(
     private fun sayacKur() {
         sayac = RekatSayaci(bolumler[0].rekat, bolumler.drop(1).map { it.rekat }, yer, kati = otomatik)
         sonHareket = t
+        if (dinlemeAn < 0) dinlemeAn = t
     }
 
     private fun bolumBitti(): OturumCiktisi {
@@ -211,6 +229,11 @@ class RekatOturumu(
         private const val TESBIHAT_SN = 90.0
         private const val SECDE_EN_UZUN_SN = 90.0
         private const val EN_UZUN_SN = 2 * 3600.0
+        /** Dinlemeye başlayınca bu kadar sürede yere inildiyse ilk rekâtın başı görülmemiştir. */
+        private const val BASLAMIS_SN = 90.0
+        private const val GEC_SESSIZ_SN = 150.0
+        /** Telefon cebe bundan sonra konduysa kişi o an namazda değildi. */
+        private const val CEPTE_BASLADI_SN = 5.0
         /** Kendiliğinden açılmada ilk inişten geriye: kıyam ve rükûnun yaklaşık süresi. */
         private const val ILK_KIYAM_SN = 60.0
 

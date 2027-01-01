@@ -102,6 +102,25 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
         ],
     },
     {
+        // iPhone kendiliğinden başlatamaz, bu yüzden `rekat-sayma` öğesinden ayrıdır.
+        id: 'camide-rekat',
+        platformlar: ['android'],
+        surum: '0.107.0',
+        tarih: '2027-01-02',
+        baslik: 'Camide rekâtlarınız kendiliğinden sayılır',
+        aciklama: 'Telefonunuz camide ya da eklediğiniz mescitte olduğunuzu anlar, siz namaza durunca saymaya başlar.',
+        ikon: 'mosque',
+        hedefSayfa: 'RekatAyarlari',
+        ctaEtiketi: 'Seçin',
+        kartGoster: false,
+        sozlukten: (s) => ({ baslik: s.rekat.burada, aciklama: s.rekat.camideyimAcinca, ctaEtiketi: s.rekat.say }),
+        detaylar: [
+            'Farz tam sayıldıysa camiden çıkınca kılındı olarak işaretlenir, tek dokunuşla geri alınır',
+            'Namaz çoktan başladıysa o namazda titremez, çıkınca size sorar',
+            'Camilerim haritasında her yer için ayrı açıp kapatabilirsiniz',
+        ],
+    },
+    {
         id: 'sabah-alarmi',
         platformlar: ['android'],
         surum: '0.106.0',

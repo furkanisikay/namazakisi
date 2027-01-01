@@ -77,6 +77,8 @@ data class YerKaydi(
     val olcek: Double? = null,
     /** Hassas algılama (JS `YerKaydi.hassas`); varlığı açık demektir. */
     val hassas: HassasSecimi? = null,
+    /** Burada rekât sayılsın mı; null = rekât saymanın genel seçimi. */
+    val rekat: Boolean? = null,
 ) {
     companion object {
         fun coz(o: JSONObject): YerKaydi = YerKaydi(
@@ -88,6 +90,7 @@ data class YerKaydi(
             kendi = o.optBoolean("kendi", false),
             olcek = if (o.has("olcek") && !o.isNull("olcek")) o.optDouble("olcek").takeIf { !it.isNaN() } else null,
             hassas = o.optJSONObject("hassas")?.let { HassasSecimi(it.optBoolean("wifi", true), it.optBoolean("kat", true)) },
+            rekat = o.opt("rekat") as? Boolean,
         )
 
         fun haritaCoz(o: JSONObject?): Map<String, YerKaydi> {

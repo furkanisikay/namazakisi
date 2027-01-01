@@ -53,6 +53,9 @@ export const VakitPenceresi: React.FC<VakitPenceresiProps> = ({ vakit, ayarlar, 
 
     const ogrenildi = saat?.ogrenilenDk !== undefined;
     const e = etkinVakitAyari(ayarlar, vakit, ogrenildi);
+    /** Vakte dokunulmamışken kendiliğinden başlar mı? */
+    const genel = etkinVakitAyari({ ...ayarlar, vakitler: {} }, vakit, ogrenildi);
+    const genelOto = genel.oto || genel.camide;
     const dk = e.dk ?? saat?.ogrenilenDk ?? VARSAYILAN_OTO_DK;
     const rekat = (n: number) => bicim(s.rehber.sayfa.rekatSayi, { n });
     const kart = [styles.liste, { backgroundColor: renkler.kartArkaplan, borderColor: renkler.sinir }];
@@ -132,13 +135,9 @@ export const VakitPenceresi: React.FC<VakitPenceresiProps> = ({ vakit, ayarlar, 
                             <AnahtarSatiri
                                 ikon={Platform.OS === 'ios' ? 'bell' : 'clock'}
                                 baslik={Platform.OS === 'ios' ? m.otoIos : m.oto}
-                                deger={e.oto}
+                                deger={e.oto || e.camide}
                                 onDegistir={(oto) =>
-                                    onDegistir(
-                                        oto
-                                            ? { oto: ayarlar.oto && ogrenildi ? undefined : true }
-                                            : { oto: ayarlar.oto && ogrenildi ? false : undefined, dk: undefined }
-                                    )
+                                    onDegistir(oto ? { oto: genelOto ? undefined : true } : { oto: genelOto ? false : undefined, dk: undefined })
                                 }
                                 testID="rekat-vakit-oto"
                             />

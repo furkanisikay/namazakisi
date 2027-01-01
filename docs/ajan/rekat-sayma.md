@@ -37,6 +37,17 @@ Telefon cepte ya da saat bilekte: her rekâtta sayı kadar titreşim, namaz biti
 - Açılmış pencerenin kaydı (`son_acilan`) cihaz saati geri alınınca ileride kalabilir; `RekatDeposu.sonAcilan` onu siler, yoksa sonraki pencereler sessizce atlanırdı.
 - iPhone arka planda kendiliğinden başlatamaz: aynı pencereye bildirim kurulur (en çok 3; `rekat_hatirlat_…`), dokununca sayfa açılıp sayma başlar. Sayfanın `basla` parametresi yalnız boolean `true` ile çalışır (dış bağlantı dizedir, sayma başlatamaz).
 
+## Camide
+Yalnız Android (Camideyim iPhone'da yok). "Kendiliğinden başlasın"ın iki seçimi vardır, ikisi birlikte de açılabilir: `alisilan` ve `cami` (`BaslamaSecimi`). Yerin kendi kararı (`YerKaydi.rekat`, Camilerim'deki anahtar) genel seçimden önce gelir; dokunulmayan yer genel seçimi izler.
+- **Bağlantı `CamiRekati.kanca`'dır** (uygulama `RekatCamide` ile doldurur, modül uygulamayı import etmez). Camiye giren hangi yoldan girerse girsin (geofence, hassas algılama, "Evet") `CamiDurumu.giris/bitir`den geçer; başka yere bağlama.
+- Girişte saymaz, **bekler**; servis 1 sn sonraya kurulan tam alarmla açılır (arka planda ön plan servisi açma hakkı yalnız ondadır).
+- **İşaret namaz bitince değil ÇIKIŞTA verilir** (`RekatDeposu.camiSonuc`, diskte; süreç ölse de kalır): yalnız farz seçiliyken önce kılınan sünnet farz sanılıp vakti namazdan önce işaretlerdi. Bu yüzden ilk tam sayımdan sonra bir kez daha beklenir (akşam hariç), yarım kalanda en çok üç kez. Tam sayım yarımı ezer. Eksikse "kıldınız mı?" sorusu sayıyla gelir; ayrı ikinci soru açma.
+- **Camide tek bildirim vardır:** "Camidesiniz" aynı zamanda servisin ön plan bildirimidir. Sayı yazmaz, saymayı kapatınca yerinde kalır. "Saymayı kapat" o vakti kapatır, yeniden girilse de başlamaz.
+- Camiyi tanımak dakikalar sürer, kişi namaza durmuş olabilir: izlemenin ilk 90 saniyesinde yere inildiyse o namazda susulur (`RekatOturumu.baslamisOlabilir`), çünkü kaçıncı rekât olduğu bilinemez. Telefon izleme başladıktan sonra cebe konduysa bu kural işlemez. Yalnız Kotlin'dedir.
+- Cumada farzdan önce 4 rekât sünnet beklenir; yolcu imama uyduğu için plan `i` ile tam rekâtı taşır (`camideBolumler`).
+- Saat seçili olsa da camide telefon sayar; o vakitte saatin kendi penceresi varsa telefon beklemez.
+- Nöbetçiler: `RekatPlaniTest`, `RekatSayaciTest`, `BaslamaSecimi.test.tsx`. Uçtan uca: `akis_filtresi='^46-camide'`. Gerçek telefonda pil, cemaatte kılınan namazda sayı ve Rahatsız Etmeyin açıkken titreşim ÖLÇÜLMEDİ.
+
 ## Telefon ve saat aynı anda saymaz
 Son başlayan sayar, öbürü sessizce bırakır ve "Kıldım" yazmaz. Yalnız **anlık** ileti kullanılır (Android `MessageClient` `/namazakisi/rekat/basladi|bitti`, Apple `sendMessage`): kuyruklu teslim bayat gelip sonraki sayımı durdururdu.
 

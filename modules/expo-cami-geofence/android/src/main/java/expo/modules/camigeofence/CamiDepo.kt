@@ -136,6 +136,7 @@ object CamiDepo {
                 y.optJSONObject("hassas")?.let { h ->
                     temiz.put("hassas", JSONObject().put("wifi", h.optBoolean("wifi", true)).put("kat", h.optBoolean("kat", true)))
                 }
+                (y.opt("rekat") as? Boolean)?.let { temiz.put("rekat", it) }
                 yerler.put(id, temiz)
             }
         }

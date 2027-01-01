@@ -392,6 +392,15 @@ hazirlik_uygula() {
       saat_kur "$(aksam_ani 0 3)"
       for a in window_animation_scale transition_animation_scale animator_duration_scale; do adb shell settings put global "$a" 1; done
       ;;
+    camide-ani)
+      # Camideyim kapali baslar: rekat sayfasi actirir.
+      sed 's/&quot;aktif&quot;:true/\&quot;aktif\&quot;:false/' /tmp/namazakisi_cami.xml > /tmp/cami-kapali.xml
+      adb push /tmp/cami-kapali.xml /data/local/tmp/cami-kapali.xml >/dev/null
+      adb shell run-as "$PAKET" cp /data/local/tmp/cami-kapali.xml shared_prefs/namazakisi_cami.xml
+      adb emu sensor set proximity 1 || true
+      adb emu sensor set pressure 1013.25
+      saat_kur "$(aksam_ani 0 3)"
+      ;;
     mescit-ani)
       # Hafta ici ogle vakti: tanitilan yerde durum hemen acilir.
       saat_kur 010613252027
@@ -675,6 +684,12 @@ for s in sqlite3.connect("/tmp/rekat.db").execute("select key,substr(value,-700)
         sleep 3
         kare "$CIKIS/${PROFIL}-$2/38-$varyant-kuruldu.png"
         adb shell input keyevent KEYCODE_HOME || true
+      fi
+      saati_geri_al
+      ;;
+    camide-ani)
+      if [ "$2" != koyu ]; then
+        bash scripts/android-camide-rekat.sh "$PAKET" "$CIKIS/${PROFIL}-$2" "$(aksam_ani 0 100)" || echo "UYARI: camide rekat beklendigi gibi degil"
       fi
       saati_geri_al
       ;;

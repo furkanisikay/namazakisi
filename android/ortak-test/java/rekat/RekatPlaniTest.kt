@@ -24,6 +24,9 @@ class RekatPlaniTest {
         assertNull(RekatSorusu.coz(null))
         assertEquals(s.copy(tam = true), RekatSorusu.coz(s.copy(tam = true).metne()))
         assertNull(RekatSorusu.coz("2|bozuk"))
+        val c = CamiSonucu("2026-12-29", "ogle", 4, true, 1_798_000_000_000)
+        assertEquals(c, CamiSonucu.coz(c.metne()))
+        assertNull(CamiSonucu.coz("2026-12-29|ogle|x|true|0"))
     }
 
     @Test
@@ -46,6 +49,16 @@ class RekatPlaniTest {
         assertEquals(2, plan().farzRekati("2027-01-01", "ogle"))
         assertTrue(plan().bolumler("2026-12-29", "gunes").isEmpty())
         assertEquals(4, plan().bolumler("2027-01-01", "ikindi").single().rekat)
+    }
+
+    @Test
+    fun `camide cumanin ilk sunneti araya girer, yolcu imamla tam kilar, kapatilan vakit bilinir`() {
+        val p = RekatPlani.coz("""{"cami":true,"v":{"ogle":{"b":[2],"c":[2],"i":4},"ikindi":{"b":[2],"i":4,"k":true},"aksam":{"b":[3,-2]}}}""")!!
+        assertEquals(listOf(NamazBolumu(4, false), NamazBolumu(2, true)), p.camideBolumler("2027-01-01", "ogle"))
+        assertEquals(listOf(NamazBolumu(4, true)), p.camideBolumler("2026-12-29", "ogle"))
+        assertEquals(p.bolumler("2026-12-29", "aksam"), p.camideBolumler("2026-12-29", "aksam"))
+        assertEquals(listOf(true, false), listOf("ikindi", "ogle").map { p.vakitKapali(it) })
+        assertTrue(p.camide && !plan().camide)
     }
 
     @Test

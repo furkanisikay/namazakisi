@@ -44,6 +44,7 @@ import { EGRI } from '../hareket/sureler';
 import { SinirAyari } from './SinirAyari';
 import { BinaSahnesi } from './BinaSahnesi';
 import { HassasSecici, HassasTanitma } from './HassasYer';
+import { YerdeRekat } from '../rekat/YerdeRekat';
 import { useHareketAzalt } from '../../hooks/useHareketAzalt';
 import {
     HARITA_ALAN_ASGARI_YAKINLIK,
@@ -582,6 +583,7 @@ export const CamiHaritasi: React.FC<Props> = ({ c, ilkYerId }) => {
                 ) : seciliHassas && c.hassas ? (
                     <View className="mb-2">
                         <HassasSecici secim={seciliHassas} basincVar={c.hassas.basincVar} onDegistir={hassasSec} />
+                        <YerdeRekat c={c} yerId={secili.id} />
                         {c.durum != null && c.durum.izin !== 'tamam' ? (
                             <DurumSatiri
                                 testID="hassas-izin"
@@ -618,6 +620,7 @@ export const CamiHaritasi: React.FC<Props> = ({ c, ilkYerId }) => {
                             onDegistir={(d, aninda) => sinirDegis(secili, d, aninda)}
                             testIDOnEki="harita-sinir"
                         />
+                        <YerdeRekat c={c} yerId={secili.id} />
                     </View>
                 )}
                 <View className="flex-row gap-2">
