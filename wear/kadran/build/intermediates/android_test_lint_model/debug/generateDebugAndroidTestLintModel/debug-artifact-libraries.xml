@@ -1,5 +1,0 @@
-<libraries>
-  <library
-      name=":@@:kadran::debug"
-      project=":kadran"/>
-</libraries>

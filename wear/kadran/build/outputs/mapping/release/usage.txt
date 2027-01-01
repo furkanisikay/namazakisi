@@ -1,5 +1,0 @@
-com.furkanisikay.namazakisi.watchfacepush.kadran.R$drawable
-com.furkanisikay.namazakisi.watchfacepush.kadran.R$raw
-com.furkanisikay.namazakisi.watchfacepush.kadran.R$string
-com.furkanisikay.namazakisi.watchfacepush.kadran.R$xml
-com.furkanisikay.namazakisi.watchfacepush.kadran.R

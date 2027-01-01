@@ -1,4 +1,0 @@
-int drawable onizleme 0x7f010000
-int raw watchface 0x7f020000
-int string kadran_adi 0x7f030000
-int xml watch_face_info 0x7f040000

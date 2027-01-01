@@ -1,6 +1,0 @@
-R_DEF: Internal format may change without notice
-local
-drawable onizleme
-raw watchface
-string kadran_adi
-xml watch_face_info

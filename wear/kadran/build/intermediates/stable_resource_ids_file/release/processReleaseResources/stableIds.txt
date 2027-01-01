@@ -1,4 +1,0 @@
-com.furkanisikay.namazakisi.watchfacepush.kadran:string/kadran_adi = 0x7f030000
-com.furkanisikay.namazakisi.watchfacepush.kadran:raw/watchface = 0x7f020000
-com.furkanisikay.namazakisi.watchfacepush.kadran:xml/watch_face_info = 0x7f040000
-com.furkanisikay.namazakisi.watchfacepush.kadran:drawable/onizleme = 0x7f010000
