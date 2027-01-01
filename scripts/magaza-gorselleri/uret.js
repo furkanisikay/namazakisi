@@ -100,8 +100,10 @@ function gorselleriCoz(dizin, set, kare, secenek = {}) {
         else if (k.yedekCizim) bulunan.push({ cihaz: k.cihaz, cizim: k.yedekCizim });
         else eksik.push(`${k.cihaz}:${k.kaynak.join('|')}`);
     }
-    // Kolajda bir cihaz eksikse o cihaz cizilmez; tek cihazli karede eksik = atla.
-    const zorunluEksik = kare.yerlesim === 'kolaj' ? bulunan.length === 0 : eksik.length > 0;
+    // Eksik cihaz = kareyi atla (yazida gecen cihaz sessizce dusmesin). Tek istisna: tabletsiz
+    // alt metni olan kolajda tablet.
+    const gerekli = kare.altTabletsiz ? eksik.filter((e) => !e.startsWith('tablet:')) : eksik;
+    const zorunluEksik = gerekli.length > 0;
     return { gorseller: bulunan, eksik, atla: zorunluEksik };
 }
 

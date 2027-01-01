@@ -38,18 +38,24 @@ echo "iOS runtime: $IOS_RT · eş telefon: $TELEFON_TIPI"
 
 # --- Tohum (simulatorler acilmadan ONCE: saat dilimi ona gore kurulur) ---------------
 TOHUM=$(node scripts/saat-tohum-yuku.js)
-TZ_ADI=$(echo "$TOHUM" | json 'j.tz')
+tohumuUygula() {
+  TZ_ADI=$(echo "$TOHUM" | json 'j.tz')
+  YUK=$(echo "$TOHUM" | json 'j.yuk')
+}
+tohumuUygula
 SAAT_METNI=$(echo "$TOHUM" | json 'j.durumCubuguSaati')
-YUK=$(echo "$TOHUM" | json 'j.yuk')
 echo "Saat dilimi: $TZ_ADI · ekrandaki saat: $SAAT_METNI · öğleye/ikindiye kalan: $(echo "$TOHUM" | json 'j.kalanDk') dk"
 echo "İstanbul vakitleri ($(echo "$TOHUM" | json 'j.tarih')): $(echo "$TOHUM" | json 'JSON.stringify(j.istanbulVakitleri)')"
 
 # Saatin KENDI saati (sag ustteki) uygulamanin geri sayimiyla tutarli olsun: watchOS
 # simulatorunde `simctl status_bar override` CALISMAZ (olculdu) ve simulator saat
 # dilimini Mac'ten alir → yalniz CI'da (gecici makine) Mac'in saat dilimi degistirilir.
-if [ "${GITHUB_ACTIONS:-}" = "true" ] && [ -f "/usr/share/zoneinfo/$TZ_ADI" ]; then
-  sudo ln -sf "/usr/share/zoneinfo/$TZ_ADI" /etc/localtime && echo "Mac saat dilimi: $TZ_ADI ($(date '+%H:%M %Z'))"
-fi
+macDilimi() {
+  if [ "${GITHUB_ACTIONS:-}" = "true" ] && [ -f "/usr/share/zoneinfo/$TZ_ADI" ]; then
+    sudo ln -sf "/usr/share/zoneinfo/$TZ_ADI" /etc/localtime && echo "Mac saat dilimi: $TZ_ADI ($(date '+%H:%M %Z'))"
+  fi
+}
+macDilimi
 
 # Turkce bolge + 24 saat: tercih dosyasi simulator KAPALIYKEN yazilir.
 # `simctl spawn ... defaults write` KULLANMA — cfprefsd'yi bekleyip adimi kilitler
@@ -138,6 +144,27 @@ KARELER="01-simdi:ana:20 02-bugun:vakitler:14 03-kilindi:kilindi:14 04-kible:kib
 GECICI=$(mktemp -d)
 EKSIKLER=""
 
+# Uyandirma karesi SABAHI gostermeli: kendi dilimi (06.xx) ve yukuyle cekilir. Magaza turunda
+# (`SAAT_HEDEF=simdi`, yalniz CI) Mac'in saati de 06:51'e alinir: telefondaki alarm cizimi
+# 06:51 / 07:16 der. Saat simulatoru dilimi acilista okudugu icin yeniden baslatilir.
+sabahaGec() {
+  xcrun simctl shutdown "$SAAT" >/dev/null 2>&1 || true
+  TOHUM=$(node scripts/saat-tohum-yuku.js --hedef sabah)
+  tohumuUygula
+  macDilimi
+  saatiAc || true
+}
+dakikayiAyarla() {
+  if [ "${GITHUB_ACTIONS:-}" = "true" ] && [ "${SAAT_HEDEF:-}" = "simdi" ]; then
+    sudo date "$(date +%m%d)0651$(date +%Y).00" || echo "UYARI: dakika ayarlanamadı"
+  fi
+}
+dakikayiGeriAl() {
+  if [ "${GITHUB_ACTIONS:-}" = "true" ] && [ "${SAAT_HEDEF:-}" = "simdi" ]; then
+    sudo sntp -sS time.apple.com >/dev/null 2>&1 || echo "UYARI: Mac saati geri eşitlenemedi"
+  fi
+}
+
 # Uygulamayi verilen ekranla baslatir (`simctl launch` gecici hatalarina karsi 4 deneme).
 # Arayuz dili `TOHUM_DIL`'den (dil turu; telefonun gonderecegi dil, `SaatSimulatorTohumu`); yoksa Turkce.
 # $1 ekran, $2 "1" ise sonuk (her zaman acik) varyant.
@@ -219,7 +246,19 @@ for k in $KARELER; do
   IFS=: read -r AD EKRAN BEKLE <<<"$k"
   BEKLENEN=$((BEKLENEN + 1))
   HAM="$CIKTI/$AD.ham.png"
-  kareCek "$AD" "$EKRAN" "$HAM" "$BEKLE" || continue
+  if [ "$EKRAN" = "uyandirma" ]; then
+    ANA_TOHUM="$TOHUM"
+    sabahaGec
+    dakikayiAyarla
+    kareCek "$AD" "$EKRAN" "$HAM" "$BEKLE" || true
+    dakikayiGeriAl
+    TOHUM="$ANA_TOHUM"
+    tohumuUygula
+    macDilimi
+    [ -f "$HAM" ] || continue
+  else
+    kareCek "$AD" "$EKRAN" "$HAM" "$BEKLE" || continue
+  fi
   # App Store alfa kanali kabul etmez → JPEG'den gecirip alfasiz PNG yap.
   sips -s format jpeg -s formatOptions best "$HAM" --out "$CIKTI/$AD.jpg" >/dev/null
   sips -s format png "$CIKTI/$AD.jpg" --out "$CIKTI/$AD.png" >/dev/null
@@ -294,6 +333,7 @@ if [ -n "${VIDEO:-}" ]; then
     for v in "01-simdi:ana" "02-bugun:vakitler" "03-kilindi:kilindi" "04-kible:kible" "05-tesbihat:tesbihat" "07-kildim-onayi:onay" "06-uyandirma:uyandirma"; do
       IFS=: read -r AD EKRAN <<<"$v"
       KUCUK_BEKLENEN=$((KUCUK_BEKLENEN + 1))
+      if [ "$EKRAN" = "uyandirma" ]; then sabahaGec; fi # listenin sonu: dilim geri alinmaz
       if kareCek "kucuk-$AD" "$EKRAN" "$VIDEO/kucuk/$AD.png" 16; then
         KUCUK_CEKILEN=$((KUCUK_CEKILEN + 1))
         echo "küçük kare: $AD.png ($(sips -g pixelWidth "$VIDEO/kucuk/$AD.png" | awk '/pixelWidth/{print $2}') px)"

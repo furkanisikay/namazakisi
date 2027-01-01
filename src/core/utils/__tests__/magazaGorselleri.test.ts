@@ -111,6 +111,11 @@ describe('magaza pazarlama gorselleri — boyutlar', () => {
 describe('magaza pazarlama gorselleri — DOGRULUK (platform suzgeci)', () => {
     const appStore = setler.filter(([, s]) => s.magaza === 'appstore');
 
+    it('"sunucularimiza / bize gonderilmez" kalibi YOK (verinin nerede durdugu soylenir)', () => {
+        const hepsi = setler.flatMap(([, s]) => s.kareler.flatMap(metinleri));
+        expect(hepsi.filter((m) => /(sunucular[ıi]m[ıi]za|bize)[^.]*(g[öo]nderilmez|ula[şs]maz)/.test(m))).toEqual([]);
+    });
+
     it('App Store setlerinde Android-ozel iddia YOK', () => {
         for (const [ad, s] of appStore) {
             for (const k of s.kareler) {
@@ -397,13 +402,11 @@ describe('magaza pazarlama gorselleri — ham kare secimi', () => {
         fs.rmSync(eski);
     });
 
-    it('saatlerin uyandirma ekrani ham kare yoksa GERCEK metinle cizilir (Wear + Apple Watch)', () => {
+    it('saatlerin uyandirma ekrani ham kare yoksa GERCEK metinle cizilir (Wear)', () => {
         const dizin = pngleriTara([kok]);
         for (const [set, ad] of [
             ['play-telefon', '02-sabah'],
             ['play-telefon', '13-bilek'],
-            ['iphone', '06-bilek'],
-            ['apple-watch', '04-uyandirma'],
         ]) {
             const k = SETLER[set].kareler.find((x: Kare) => x.ad === ad);
             const r = gorselleriCoz(dizin, SETLER[set], k);
@@ -418,12 +421,14 @@ describe('magaza pazarlama gorselleri — ham kare secimi', () => {
         expect(kareBul(dizin, 'androidTelefon', ['02-muhafiz-zaman-seridi.png'])).toBeNull();
     });
 
-    it('kolajda eksik cihaz cizilmez; tek cihazli karede eksik = atla', () => {
+    it('eksik cihaz = atla; yalniz tabletsiz alt metni olan kolaj tabletsiz cizilir', () => {
         const dizin = pngleriTara([kok]);
         const kolaj = SETLER['play-telefon'].kareler.find((k: Kare) => k.yerlesim === 'kolaj' || k.ad.includes('cihazlar'));
         const r = gorselleriCoz(dizin, SETLER['play-telefon'], kolaj);
-        expect(r.atla).toBe(false);
-        expect(r.eksik.length).toBeGreaterThan(0);
+        expect(r.atla).toBe(r.eksik.some((e: string) => !e.startsWith('tablet:')));
+        // iPhone kolajinin yazisi televizyonu da sayar: televizyon karesi yoksa kare uretilmez.
+        const iphoneKolaj = SETLER.iphone.kareler.find((k: Kare) => k.yerlesim === 'kolaj');
+        expect(gorselleriCoz(dizin, SETLER.iphone, iphoneKolaj).atla).toBe(true);
         const kaza = SETLER['play-telefon'].kareler.find((k: Kare) => k.ad.endsWith('kaza'));
         expect(gorselleriCoz(dizin, SETLER['play-telefon'], kaza).atla).toBe(true);
         // Ham kare istemeyen takvim cizimi her zaman uretilir.

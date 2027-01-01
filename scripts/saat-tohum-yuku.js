@@ -19,6 +19,8 @@
  *   KAYDIRILMAZ, saat GERCEK Istanbul vaktini gosterir (telefon kareleriyle ayni vakit;
  *   pazarlama gorsellerinde telefon + saat birlikte). Gercek an gunes vaktindeyse (kilinamaz)
  *   ogle hilesine duser.
+ *   --hedef sabah: yalniz uyandirma karesi icin; dilim saati 06.xx'e getirir, vaktin sonu 07:16
+ *   (telefondaki alarm cizimiyle ayni ornek: `magaza-gorselleri/setler.js > SABAH_ALARMI`).
  *
  * Hesap = telefonun hesabi: adhan `CalculationMethod.Turkey()` (madhab verilmez →
  * asr-i evvel; `core/vakit/hesapParametreleri.ts > turkiyeHesapParametreleri`).
@@ -79,19 +81,21 @@ function gercekAktifVakit(simdi) {
 }
 
 function uret(simdi, secenek = {}) {
-  const aktif = secenek.hedef === 'simdi' ? gercekAktifVakit(simdi) : null;
+  const sabah = secenek.hedef === 'sabah';
+  const aktif = sabah ? { gunFark: 0, vakit: 'imsak' } : secenek.hedef === 'simdi' ? gercekAktifVakit(simdi) : null;
   // 1) Bugunun (Istanbul) ogle penceresinin ortasi, Istanbul duvar saatiyle (dk).
   const istTarih = isoTarih(simdi + ISTANBUL_OFSET_SA * SA);
   const bugun = istanbulVakitleri(istTarih);
   const orta = (bugun.ogle + bugun.ikindi) / 2;
   const ortaDk = Math.floor(((orta + ISTANBUL_OFSET_SA * SA) % GUN) / 60_000);
   const simdiDk = Math.floor((simdi % GUN) / 60_000);
+  const simdiSa = Math.floor(simdiDk / 60);
 
   // 2) Su anki gercek ani o duvar saatine getiren tam saatlik dilim.
-  let ofset = Math.round((ortaDk - simdiDk) / 60);
+  let ofset = sabah ? 6 - simdiSa : Math.round((ortaDk - simdiDk) / 60);
   ofset = ((ofset % 24) + 24) % 24;
   if (ofset > 14) ofset -= 24;
-  if (aktif) ofset = ISTANBUL_OFSET_SA;
+  if (aktif && !sabah) ofset = ISTANBUL_OFSET_SA;
 
   // 3) O dilimdeki takvim gunu ve vakitler: Istanbul duvar saatleri, dilime tasinir.
   const tarih = isoTarih(simdi + ofset * SA);
@@ -122,6 +126,8 @@ function uret(simdi, secenek = {}) {
     const d = new Date(ms + ISTANBUL_OFSET_SA * SA);
     return `${String(d.getUTCHours()).padStart(2, '0')}:${String(d.getUTCMinutes()).padStart(2, '0')}`;
   };
+  const uyandirmaGunu = sabah ? bugunGun : gunler[2];
+  const uyandirmaSonu = sabah ? Date.parse(`${tarih}T07:16:00Z`) - ofset * SA : uyandirmaGunu.vakitler.gunes;
   const yuk = {
     surum: 2,
     // Telefon gibi: dua karesinde "Geri al" görünsün.
@@ -135,10 +141,10 @@ function uret(simdi, secenek = {}) {
     // Uyandirma karesi: yarinin sabah uyandirmasi (telefonun kimlik bicimiyle).
     uyandirma: [
       {
-        id: `muhafiz_${gunler[2].tarih}_vakit_imsak_seviye_2_dk_34`,
-        ms: gunler[2].vakitler.gunes - 34 * 60_000,
-        sonMs: gunler[2].vakitler.gunes,
-        tarih: gunler[2].tarih,
+        id: `muhafiz_${uyandirmaGunu.tarih}_vakit_imsak_seviye_2_dk_34`,
+        ms: uyandirmaSonu - 34 * 60_000,
+        sonMs: uyandirmaSonu,
+        tarih: uyandirmaGunu.tarih,
         tur: 'imsak',
         baslik: 'Sabah vakti',
         govde: 'Sabah namazı vakti, kalk.',

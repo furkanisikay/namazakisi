@@ -35,6 +35,17 @@ describe('Apple Watch kare tohumu', () => {
         expect(dun.kilinan).toEqual(['imsak', 'ogle', 'ikindi', 'aksam']);
     });
 
+    it('--hedef sabah: gunun her saatinde ekran 06.xx gosterir, vaktin sonu 07:16', () => {
+        for (let sa = 0; sa < 24; sa++) {
+            const an = Date.UTC(2027, 0, 1, sa, 51, 0);
+            const g = uret(an, { hedef: 'sabah' });
+            const y = JSON.parse(g.yuk);
+            expect(wearYukuGecerliMi(y)).toBe(true);
+            expect(g.durumCubuguSaati).toBe('06:51');
+            expect(y.uyandirma[0].sonMs - an).toBe(25 * 60_000);
+        }
+    });
+
     it('--hedef simdi gunes vaktindeyse ogle hilesine duser', () => {
         // 2026-10-20 06:00 UTC = 09:00 Istanbul (gunes → ogle arasi, kilinamaz).
         const g = uret(Date.UTC(2026, 9, 20, 6, 0, 0), { hedef: 'simdi' });

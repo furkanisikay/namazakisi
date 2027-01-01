@@ -332,31 +332,6 @@ function alarmEkrani(a, platform, g) {
 }
 
 /**
- * Apple Watch sessiz uyandirma ekrani (`targets/saat/UyandirmaEkrani.swift`) — simulator
- * karesi bos geldiginden ayni duzen ve GERCEK metinlerle cizilir: sabah ikonu + "Sabah",
- * saat, kum saati + vaktin sonu, "Kıldım" (sabah tonu) ve kapatma (x) dugmesi.
- * `g`: ekran genisligi (px), 422 olcegi.
- */
-function appleUyandirmaEkrani(g) {
-    const p = g / 422;
-    const a = { saat: '06:51', vaktinSonu: '07:16' };
-    const yazi = "font-family:-apple-system,'SF Pro Rounded','SF Pro Display','Segoe UI',sans-serif";
-    const ton = '#B39DDB';
-    return (
-        `<div style="position:absolute;inset:0;${yazi};background:radial-gradient(90% 55% at 50% 0%, rgba(149,117,205,0.55) 0%, rgba(0,0,0,0) 70%), #000;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 ${26 * p}px">` +
-        `<div style="display:flex;align-items:center;gap:${12 * p}px">` +
-        `<span style="width:${60 * p}px;height:${60 * p}px;border-radius:50%;background:rgba(179,157,219,0.25);box-shadow:0 0 0 ${4 * p}px rgba(179,157,219,0.35);display:flex;align-items:center;justify-content:center">${ikon('gunes', ton, 34 * p)}</span>` +
-        `<span style="font-size:${36 * p}px;font-weight:700">${esc(cevir('Sabah'))}</span></div>` +
-        `<div style="margin-top:${10 * p}px;font-size:${64 * p}px;font-weight:600;letter-spacing:-0.01em;line-height:1">${a.saat}</div>` +
-        `<div style="margin-top:${10 * p}px;font-size:${26 * p}px;color:#9A9AA0">⌛ ${a.vaktinSonu}</div>` +
-        `<div style="margin-top:${22 * p}px;display:flex;gap:${12 * p}px;width:100%">` +
-        `<div style="flex:1;height:${76 * p}px;border-radius:999px;background:${ton};color:#1A1033;display:flex;align-items:center;justify-content:center;font-size:${30 * p}px;font-weight:700">✓ ${esc(cevir('Kıldım'))}</div>` +
-        `<div style="width:${96 * p}px;height:${76 * p}px;border-radius:999px;background:#2A2A2E;display:flex;align-items:center;justify-content:center;font-size:${30 * p}px;font-weight:700">✕</div>` +
-        `</div></div>`
-    );
-}
-
-/**
  * Kible kamera ekrani: emulatorun sanal odasi (renkli bloklar) kameranin GORDUGU yerdir,
  * uygulamanin arayuzu degil. Gorselde ust (baslik + Pusula/Kamera) ve alt (sekme cubugu)
  * GERCEK kareden kesilir; kamera alani sade, bulanik bir avlu zemini uzerine uygulamanin
@@ -439,11 +414,8 @@ function appleSaat(gorsel, ekGen, boyut, z, kordon = 0.62) {
     const kasa = ekGen * 0.075;
     const W = ekGen + kasa * 2;
     const H = ekGen * oran + kasa * 2;
-    const cizimMi = gorsel && typeof gorsel === 'object' && gorsel.cizim === 'appleUyandirma';
     const url = typeof gorsel === 'string' ? gorsel : gorsel && gorsel.url;
-    const ic = cizimMi
-        ? `<div style="position:relative;width:100%;height:100%">${appleUyandirmaEkrani(ekGen)}</div>`
-        : `<img src="${url}" style="width:100%;display:block">`;
+    const ic = `<img src="${url}" style="width:100%;display:block">`;
     const kordonGen = W * 0.78;
     let h = '';
     if (kordon) {

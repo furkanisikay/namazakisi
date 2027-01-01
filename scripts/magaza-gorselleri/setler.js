@@ -16,7 +16,8 @@
  *     -> kosullu. Android Auto kodu var ama Play form faktoru ACILMADI -> kosullu.
  *     Apple TV hedefi (withNamazTV) etkin:false -> set kosullu.
  *   - iOS gercek alarm = AlarmKit (iOS 26+) -> dipnot zorunlu.
- *   - "Hicbir veri internete cikmaz" DENMEZ: "sunucularimiza gonderilmez".
+ *   - "Hicbir veri internete cikmaz" ve "bize / sunucularimiza gonderilmez" DENMEZ (ikincisi
+ *     "baskasina gidiyor" algisi yaratir): verinin nerede DURDUGU soylenir.
  *
  * Metin: kibar "siz", sentence case, buyuk baslik + en fazla bir kisa alt satir.
  * Basliktaki `\n` satir sonudur (otomatik kirpma yok; tasma testle olculur).
@@ -84,7 +85,7 @@ function kosuGunuMetni(simdi = new Date()) {
     return `${GUNLER[d.getUTCDay()]}, ${d.getUTCDate()} ${AYLAR[d.getUTCMonth()]}`;
 }
 
-/** Sabah alarmi ornegi: saat ve vaktin sonu Wear uyandirma karesiyle AYNI (06:51 / 07:16). */
+/** Sabah alarmi ornegi: saat ve vaktin sonu Wear ve Apple Watch uyandirma kareleriyle AYNI (06:51 / 07:16). */
 const SABAH_ALARMI = {
     saat: '06:51',
     tarih: kosuGunuMetni(),
@@ -103,7 +104,8 @@ const ORTAK = {
         vakit: 2,
         kaynak: ['07-muhafiz-zaman-seridi.png', '02-muhafiz-zaman-seridi.png', '06-muhafiz.png'],
         // Uygulamanin GERCEK bildirim bicimi (basligiOlustur + muhafizMetinYardimcisi).
-        // Kareler IKINDI vaktinde cekilir (scripts/kare-hatlarini-baslat.sh, HAT_ZAMANLARI): bildirim o ana uyar.
+        // Android kareleri IKINDI vaktinde cekilir (scripts/kare-hatlarini-baslat.sh, HAT_ZAMANLARI): bildirim o
+        // ana uyar. iPhone seti yatsida cekilir, bildirimi orada ezilir.
         // Gercek metin: giris yonu, ton 2 (muhafizMetinYardimcisi > basligiOlustur + GIRIS_ICERIK_HAVUZU).
         bildirim: { baslik: 'İkindi · 45 dk oldu · namazını geciktirme ⚠️', govde: 'Erteledikçe ağırlaşır; namazı sona bırakma.', y: 0.04 },
         iddialar: ['muhafiz'],
@@ -163,7 +165,7 @@ const ORTAK = {
     },
     gizlilik: {
         baslik: 'Verileriniz sizde',
-        alt: 'Kayıtlarınız sunucularımıza gönderilmez.',
+        alt: 'Kayıtlarınız telefonunuzda tutulur.',
         zemin: 'acik',
         vakit: 1,
         yerlesim: 'liste',
@@ -203,11 +205,13 @@ const SETLER = {
         cihaz: 'iphone',
         yukleme: true,
         kareler: [
-            kare('01-muhafiz', ORTAK.muhafiz),
+            kare('01-muhafiz', ORTAK.muhafiz, {
+                bildirim: { ...ORTAK.muhafiz.bildirim, baslik: 'Yatsı · 45 dk oldu · namazını geciktirme ⚠️' },
+            }),
             // Alarm aninda saatte de "Kildim" (Apple Watch sessiz uyandirma ekrani).
             kare('02-sabah', ORTAK.sabah, {
                 dipnot: 'Gerçek alarm iOS 26 ve sonrasında çalar.',
-                katmanlar: [{ cihaz: 'appleWatch', kaynak: ['06-uyandirma-dolu.png'], yedekCizim: 'appleUyandirma' }],
+                katmanlar: [{ cihaz: 'appleWatch', kaynak: ['06-uyandirma.png'] }],
                 iddialar: ['alarm', 'apple-watch-uyandirma'],
             }),
             kare('03-takvim', ORTAK.takvim),
@@ -233,8 +237,6 @@ const SETLER = {
                 ],
                 iddialar: ['apple-watch-gosterim', 'apple-watch-hatirlatma'],
             }),
-            // Apple Watch uyandirma karesi simulatorde bos (yukleme simgesi) geliyor:
-            // ekran gercek metinlerle cizilir (sablon.js > appleUyandirmaEkrani).
             kare('06-bilek', {
                 baslik: 'Bilekte sessiz\nuyandırma',
                 alt: 'Sabah alarmı yalnız bileğinizi titretir, yanınızdakini uyandırmaz.',
@@ -243,7 +245,7 @@ const SETLER = {
                 vakit: 0,
                 yerlesim: 'saat',
                 katmanlar: [
-                    { cihaz: 'appleWatch', kaynak: ['06-uyandirma-dolu.png'], yedekCizim: 'appleUyandirma' },
+                    { cihaz: 'appleWatch', kaynak: ['06-uyandirma.png'] },
                     { cihaz: 'iphone', kaynak: ['01-ana-ekran.png'] },
                 ],
                 rozet: { ikon: 'titresim', metin: 'Yalnız titreşim', yer: 'sol', y: 0.8 },
@@ -358,11 +360,9 @@ const SETLER = {
             kare('01-simdi', { baslik: 'Kalan süre\nbileğinizde', kaynak: ['01-simdi.png', '01-ana.png'], iddialar: ['apple-watch-gosterim'] }),
             kare('02-bugun', { baslik: 'Günün vakitleri\ntek bakışta', kaynak: ['02-bugun.png', '02-vakitler.png'], iddialar: ['apple-watch-gosterim'] }),
             kare('03-kilindi', { baslik: 'Kıldığınızı\nbilekten işaretleyin', kaynak: ['07-kildim-onayi.png', '03-kildim-onayi.png'], iddialar: ['apple-watch-gosterim'] }),
-            // Simulator karesi sabah ekraninda ogle saatini gosterir, cizim eski tasarimdir: magazaya gitmez.
             kare('04-uyandirma', {
-                magazaDisi: true,
                 baslik: 'Yanınızdakini\nuyandırmadan',
-                katmanlar: [{ cihaz: 'appleWatch', kaynak: ['06-uyandirma-dolu.png'], yedekCizim: 'appleUyandirma' }],
+                katmanlar: [{ cihaz: 'appleWatch', kaynak: ['06-uyandirma.png'] }],
                 iddialar: ['apple-watch-uyandirma'],
             }),
             kare('05-kible', { baslik: 'Kıble bileğinizde', kaynak: ['04-kible.png'], iddialar: ['apple-watch-gosterim'] }),
