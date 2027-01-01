@@ -15,6 +15,10 @@ export const koc = {
     baslik: 'Mwumve {vakit} mu ijwi',
     satir: '{gun} {saat}, {sure} mbere y’uko igihe kirangira.',
   },
+  hafifDuzey: {
+    bildirimBaslik: 'Ngabanye kukwibutsa?',
+    bildirimGovde: 'Rimwe gusa kuri buri sengesho.',
+  },
   erkenHatirlatma: {
     bildirimBaslik: 'Nkubwire {vakit} hakiri kare?',
     bildirimGovde: 'Byoroha kuyishyira hagati y’akazi.',

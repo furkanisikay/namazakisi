@@ -15,6 +15,10 @@ export const koc = {
     baslik: '{vakit} دا ویلا آواز نال سنو',
     satir: '{gun} {saat}، ویلا مکن توں {sure} پہلاں۔',
   },
+  hafifDuzey: {
+    bildirimBaslik: 'تینوں گھٹ یاد کرواواں؟',
+    bildirimGovde: 'ہر نماز لئی بس اک وار۔',
+  },
   erkenHatirlatma: {
     bildirimBaslik: '{vakit} دا پہلاں دس دیاں؟',
     bildirimGovde: 'کم دے وچکار تھاں کڈھنی سوکھی ہو جاندی اے۔',

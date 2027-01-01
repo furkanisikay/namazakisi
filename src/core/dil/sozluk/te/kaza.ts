@@ -20,7 +20,6 @@ export const kaza: Sozluk['kaza'] = {
     kaydedilemedi: 'ఖజాను సేవ్ చేయడం సాధ్యం కాలేదు. ఖజా పుస్తకంలో దాన్ని గుర్తించవచ్చు.',
   },
 
-  yukleniyor: 'లోడ్ అవుతోంది...',
   gunAy: '{gun} {ay}',
   sonGun: cogul({ one: 'చివరి {n} రోజు', other: 'చివరి {n} రోజులు' }),
   kalanKazaOk: 'మిగిలిన ఖజా {eski} → {yeni}',

@@ -15,6 +15,10 @@ export const koc = {
     baslik: '{vakit} ۋاقتىنى ئاۋازلىق ئاڭلاڭ',
     satir: '{gun} {saat}، ۋاقىت چىقىشتىن {sure} بۇرۇن.',
   },
+  hafifDuzey: {
+    bildirimBaslik: 'سېنى ئازراق ئەسكەرتەيمۇ؟',
+    bildirimGovde: 'ھەر نامازغا پەقەت بىر قېتىم.',
+  },
   erkenHatirlatma: {
     bildirimBaslik: '{vakit} ۋاقتىنى بالدۇرراق ئېيتايمۇ؟',
     bildirimGovde: 'ئىش ئارىسىغا سىغدۇرۇش ئاسانلىشىدۇ.',

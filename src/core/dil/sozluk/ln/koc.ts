@@ -15,6 +15,10 @@ export const koc = {
     baslik: 'Yoka {vakit} na mongongo',
     satir: '{gun} {saat}, {sure} liboso ngonga esila.',
   },
+  hafifDuzey: {
+    bildirimBaslik: 'Nakundwelisa yo mingi te?',
+    bildirimGovde: 'Mbala mɔkɔ na losambo nyonso.',
+  },
   erkenHatirlatma: {
     bildirimBaslik: 'Nayebisa yo {vakit} noki?',
     bildirimGovde: 'Ezali pete kotya yango kati ya mosala.',

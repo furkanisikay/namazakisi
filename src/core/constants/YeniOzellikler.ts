@@ -81,6 +81,20 @@ export type YeniOzellikCevirisi = Pick<YeniOzellik, 'baslik' | 'aciklama' | 'det
 
 export const YENI_OZELLIKLER: YeniOzellik[] = [
     {
+        id: 'seccadeli-acilis',
+        platformlar: ['android', 'ios'],
+        surum: '0.103.0',
+        tarih: '2027-01-01',
+        baslik: 'Uygulamaya seccadeden girilir',
+        aciklama: 'Her açılışta vaktin renginde bir seccade serilir, mihrabında kalan süre yazar ve içeri girersiniz.',
+        detaylar: [
+            'Beş vaktin beş ayrı seccadesi vardır',
+            'Günü tamamlama hatırlatması gece sessizliğinde ses çıkarmaz',
+            'Hatırlatmalar geldiği hâlde birkaç gün hiç işaretlemezseniz daha az hatırlatmayı önerir',
+        ],
+        ikon: 'mosque',
+    },
+    {
         id: 'hassas-algilama',
         platformlar: ['android'],
         surum: '0.102.0',

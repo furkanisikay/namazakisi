@@ -23,7 +23,6 @@ export const kaza: Sozluk['kaza'] = {
     borcYok: 'Долга по намазу-каза {kaza} не осталось.',
     kaydedilemedi: 'Не удалось сохранить каза. Отметить можно в журнале каза.',
   },
-  yukleniyor: 'Загрузка...',
   gunAy: '{gun} {ay}',
   sonGun: cogul({ one: 'Последний {n} день', few: 'Последние {n} дня', many: 'Последние {n} дней', other: 'Последние {n} дня' }),
   kalanKazaOk: 'Осталось каза: {eski} → {yeni}',

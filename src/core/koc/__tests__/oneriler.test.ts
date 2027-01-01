@@ -45,6 +45,21 @@ const sec = (ek: Partial<KocOneriGirdisi>) =>
 const vakit = (gun: string, v: VakitAdi) =>
     muhafizVakitleriniHesapla(KOORDINAT, new Date(ISOTarihiDateNesnesiNeCevir(gun).setHours(12))).find((x) => x.vakit === v && x.tarih === gun)!;
 
+describe('daha az hatırlatma', () => {
+    const iz = (i: number) => ({ [gunEkle(BUGUN, -i)]: { ogle: { ilk: 1, son: 2 } } });
+    const g = { muhafiz: { aktif: true, yogunluk: 'normal', matris }, kilinanlar: {}, hatirlatmaIzleri: iz(3), alarmVar: false };
+    it('hatırlatmalar geldiği hâlde üç gün hiç işaret yoksa sıradaki öğlede önerir', () => {
+        expect(sec(g)).toMatchObject({ id: 'hafifDuzey', vakit: 'ogle', gun: BUGUN });
+    });
+    it('tek işaret, yeni kurulum, kendi düzeni, zaten Hafif ya da ara verilen gün: önermez', () => {
+        expect(sec({ ...g, kilinanlar: { [gunEkle(BUGUN, -2)]: ['ikindi'] } })?.id).not.toBe('hafifDuzey');
+        expect(sec({ ...g, kilinanlar: { [BUGUN]: ['imsak'] } })?.id).not.toBe('hafifDuzey');
+        expect(sec({ ...g, hatirlatmaIzleri: iz(2) })?.id).not.toBe('hafifDuzey');
+        for (const yogunluk of ['ozel', 'hafif', undefined]) expect(sec({ ...g, muhafiz: { aktif: true, yogunluk, matris } })?.id).not.toBe('hafifDuzey');
+        expect(sec({ ...g, ozelGundeMi: (gun) => gun === gunEkle(BUGUN, -1) })?.id).not.toBe('hafifDuzey');
+    });
+});
+
 describe('sesli okuma', () => {
     const kilinanlar = gunler(BUGUN, (_, i) => (i <= 5 ? 'ikindi' : null));
     const izler = (kalanDk: number) =>

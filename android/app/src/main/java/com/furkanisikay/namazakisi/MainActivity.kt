@@ -13,14 +13,14 @@ import com.facebook.react.defaults.DefaultNewArchitectureEntryPoint.fabricEnable
 import com.facebook.react.defaults.DefaultReactActivityDelegate
 
 import expo.modules.ReactActivityDelegateWrapper
+import expo.modules.splashscreen.SplashScreenManager
 import com.furkanisikay.namazakisi.kildim.KildimDerinBaglantiKaydi
 
 class MainActivity : ReactActivity() {
   override fun onCreate(savedInstanceState: Bundle?) {
-    // Set the theme to AppTheme BEFORE onCreate to support
-    // coloring the background, status bar, and navigation bar.
-    // This is required for expo-splash-screen.
-    setTheme(R.style.AppTheme);
+    // super.onCreate'ten ÖNCE: sistem açılış ekranı (simge) JS "çizdim" diyene kadar durur
+    // (`SplashScreen.hide()`), araya boş kare girmez. Sonraki tema: styles.xml postSplashScreenTheme.
+    SplashScreenManager.registerOnActivity(this)
     tuketilmisBaglantiyiBirak(savedInstanceState)
     super.onCreate(null)
     yonKilidiniUygula()

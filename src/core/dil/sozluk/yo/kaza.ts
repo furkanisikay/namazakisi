@@ -21,7 +21,6 @@ export const kaza: Sozluk['kaza'] = {
     kaydedilemedi: 'A kò lè fi Ƙaḍā’ náà pamọ́. Ẹ lè sàmì sí i nínú Àkọsílẹ̀ Ƙaḍā’.',
   },
 
-  yukleniyor: 'Ó ń gbé e wọlé...',
   gunAy: '{gun} {ay}',
   sonGun: cogul({ other: 'Ọjọ́ {n} tó kẹ́yìn' }),
   kalanKazaOk: 'Ƙaḍā’ tó kù {eski} → {yeni}',

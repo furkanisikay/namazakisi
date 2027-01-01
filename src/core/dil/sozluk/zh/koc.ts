@@ -15,6 +15,10 @@ export const koc = {
     baslik: '用语音听{vakit}提醒',
     satir: '{gun}{saat}，时间结束前{sure}播报。',
   },
+  hafifDuzey: {
+    bildirimBaslik: '要我少提醒你一些吗？',
+    bildirimGovde: '每次礼拜只提醒一次。',
+  },
   erkenHatirlatma: {
     bildirimBaslik: '要我早点提醒{vakit}吗？',
     bildirimGovde: '这样更容易安排在工作之间。',

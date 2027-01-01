@@ -35,7 +35,6 @@ export const anaEkran: Sozluk['anaEkran'] = {
   sayfa: {
     gecmisGun: 'Andro lasa no jerena',
     vakit: 'Soalat',
-    yukleniyor: 'Ampidirina...',
     tekrarDene: 'Andramo indray',
     sadeyeDon: "Miverina amin'ny endrika tsotra",
   },

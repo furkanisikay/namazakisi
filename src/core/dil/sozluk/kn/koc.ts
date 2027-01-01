@@ -15,6 +15,10 @@ export const koc = {
     baslik: '{vakit} ಸಮಯವನ್ನು ಗಟ್ಟಿಯಾಗಿ ಕೇಳಿ',
     satir: '{gun} {saat}, ಸಮಯ ಮುಗಿಯುವ {sure} ಮೊದಲು.',
   },
+  hafifDuzey: {
+    bildirimBaslik: 'ನಿನಗೆ ಕಡಿಮೆ ನೆನಪಿಸಲೇ?',
+    bildirimGovde: 'ಪ್ರತಿ ನಮಾಜಿಗೆ ಒಂದೇ ಬಾರಿ.',
+  },
   erkenHatirlatma: {
     bildirimBaslik: '{vakit} ಬಗ್ಗೆ ಬೇಗ ಹೇಳಲೇ?',
     bildirimGovde: 'ಕೆಲಸದ ನಡುವೆ ಸಮಯ ಮಾಡಿಕೊಳ್ಳುವುದು ಸುಲಭ.',

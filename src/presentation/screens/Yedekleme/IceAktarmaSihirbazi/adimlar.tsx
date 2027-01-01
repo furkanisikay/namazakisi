@@ -14,10 +14,10 @@ import {
   Text,
   TouchableOpacity,
   ScrollView,
-  ActivityIndicator,
   Animated,
 } from 'react-native';
 import FontAwesome5 from '@expo/vector-icons/FontAwesome5';
+import { Yukleniyor } from '../../../components/ortak/BosDurum';
 import { YonluIkon } from '../../../components/common/YonluIkon';
 import { styles } from './stiller';
 import { useRenkler } from '../../../../core/theme';
@@ -134,7 +134,7 @@ export const CozumleniyorAdimi: React.FC<{ renkler: Renkler }> = ({ renkler }) =
   const m = useMetin().yedekleme.sihirbaz;
   return (
     <View style={styles.merkezliIcerik}>
-      <ActivityIndicator size="large" color={renkler.birincil} style={{ marginBottom: 20 }} />
+      <Yukleniyor />
       <Text style={[styles.adimBaslik, { color: renkler.metin }]}>{m.inceleniyor}</Text>
       <Text style={[styles.adimAltBaslik, { color: renkler.metinIkincil }]}>{m.inceleniyorAlt}</Text>
     </View>
@@ -406,7 +406,7 @@ export const UygulaniyorAdimi: React.FC<{ renkler: Renkler }> = ({ renkler }) =>
   const m = useMetin().yedekleme.sihirbaz;
   return (
     <View style={styles.merkezliIcerik}>
-      <ActivityIndicator size="large" color={renkler.birincil} style={{ marginBottom: 20 }} />
+      <Yukleniyor />
       <Text style={[styles.adimBaslik, { color: renkler.metin }]}>{m.aktariliyor}</Text>
       <Text style={[styles.yukleniyorMetin, { color: renkler.metinIkincil }]}>{m.aktariliyorAlt}</Text>
     </View>

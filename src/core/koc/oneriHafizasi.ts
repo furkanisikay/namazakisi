@@ -14,6 +14,7 @@ export type KocOneriId =
     | 'gunKisaliyor'
     | 'erkenYatsi'
     | 'sabahAlarmi'
+    | 'hafifDuzey'
     | 'sesliOkuma' | 'erkenHatirlatma' | 'kildimDugmesi' | 'kusluk' | 'kutu';
 
 export interface KocOneriHafizasi {

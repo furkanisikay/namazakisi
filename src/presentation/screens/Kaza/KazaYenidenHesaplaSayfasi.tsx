@@ -12,6 +12,7 @@ import { View, Text, ScrollView, TouchableOpacity, StyleSheet } from 'react-nati
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useNavigation, useRoute, type RouteProp } from '@react-navigation/native';
 import FontAwesome5 from '@expo/vector-icons/FontAwesome5';
+import { Yukleniyor } from '../../components/ortak/BosDurum';
 import { YonluIkon } from '../../components/common/YonluIkon';
 import { useRenkler } from '../../../core/theme';
 import { useAppDispatch } from '../../store/hooks';
@@ -84,7 +85,7 @@ export const KazaYenidenHesaplaSayfasi: React.FC = () => {
   if (!o) {
     return (
       <SafeAreaView style={[stiller.kap, { backgroundColor: renkler.arkaplan }]} edges={['bottom', 'left', 'right']}>
-        <Text style={[stiller.alt, stiller.orta, { color: renkler.metinIkincil }]}>{m.hesaplaniyor}</Text>
+        <Yukleniyor metin={m.hesaplaniyor} style={{ flex: 1 }} />
       </SafeAreaView>
     );
   }
@@ -217,7 +218,6 @@ export const KazaYenidenHesaplaSayfasi: React.FC = () => {
 const stiller = StyleSheet.create({
   kap: { flex: 1 },
   icerik: { padding: 16, paddingBottom: 32 },
-  orta: { textAlign: 'center', marginTop: 32 },
   etiket: { fontSize: 13, fontWeight: '600' },
   buyukSatir: { flexDirection: 'row', alignItems: 'center', gap: 12, marginVertical: 6 },
   eski: { fontSize: 22, fontWeight: '600', textDecorationLine: 'line-through' },

@@ -21,7 +21,6 @@ export const kaza: Sozluk['kaza'] = {
     kaydedilemedi: 'களாவைச் சேமிக்க முடியவில்லை. களா பதிவேட்டில் குறிக்கலாம்.',
   },
 
-  yukleniyor: 'ஏற்றப்படுகிறது...',
   gunAy: '{gun} {ay}',
   sonGun: cogul({ one: 'கடைசி {n} நாள்', other: 'கடைசி {n} நாட்கள்' }),
   kalanKazaOk: 'மீதமுள்ள களா {eski} → {yeni}',

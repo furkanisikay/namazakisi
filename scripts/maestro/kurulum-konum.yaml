@@ -1,0 +1,39 @@
+# Konumla kurulum (android-ozellik-hatti.sh > ilk-acilis): uygulama aciktir, maestro acmaz.
+# ADIM=1 izin reddi, izin ve kible; ADIM=2 "Simdi degil" ve ana ekrandaki "Acin" bandi.
+appId: com.furkanisikay.namazakisi
+---
+- runFlow:
+    when:
+      true: ${ADIM == '1'}
+    commands:
+      - extendedWaitUntil:
+          visible:
+            id: "konum-bul"
+          timeout: 120000
+      - swipe:
+          start: 50%,20%
+          end: 50%,55%
+          duration: 1500
+      - tapOn:
+          id: "konum-bul"
+      - tapOn: "(Don.t allow|İzin verme)"
+      - waitForAnimationToEnd:
+          timeout: 3000
+      - takeScreenshot: ozk/99-kurulum-4-izin-yok
+      - tapOn:
+          id: "konum-bul"
+      - tapOn: "(While using the app|Uygulamayı kullanırken|Uygulama kullanılırken)"
+      - extendedWaitUntil:
+          visible:
+            id: "haber-verin"
+          timeout: 45000
+      - takeScreenshot: ozk/99-kurulum-4a-kible
+- runFlow:
+    when:
+      true: ${ADIM == '2'}
+    commands:
+      - tapOn:
+          id: "simdi-degil"
+      - extendedWaitUntil:
+          visible: "Haber vermeyeceğiz."
+          timeout: 60000

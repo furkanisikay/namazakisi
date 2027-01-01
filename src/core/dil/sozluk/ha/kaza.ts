@@ -21,7 +21,6 @@ export const kaza: Sozluk['kaza'] = {
     kaydedilemedi: 'Ba a iya ajiye ramuwar ba. Kuna iya yi mata alama a Littafin ramuwa.',
   },
 
-  yukleniyor: 'Ana lodawa...',
   gunAy: '{gun} {ay}',
   sonGun: cogul({ one: 'Kwana {n} na ƙarshe', other: 'Kwana {n} na ƙarshe' }),
   kalanKazaOk: 'Ramuwar da ta rage {eski} → {yeni}',

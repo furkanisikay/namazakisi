@@ -38,6 +38,8 @@ const EN_AZ_DURMA_MS = 10 * DK;
 export const HAFTA_ICI_ESIGI = 4;
 const HAFTA_SONU_TAVANI = 1;
 export const TOPLU_GUN_ESIGI = 5;
+/** Hatırlatmalar geldiği hâlde bu kadar gün üst üste hiç işaret yoksa düzey indirmek önerilir. */
+export const ISARETSIZ_GUN_ESIGI = 3;
 export const TAM_GUN_ESIGI = 21;
 /** Yatsının erken ve geç kılındığı geceler ancak ikisinden de bu kadar varsa karşılaştırılır. */
 export const GECE_ESIGI = 5;
@@ -73,7 +75,7 @@ export interface KocOneriGirdisi {
     platform: 'android' | 'ios';
     koordinat: MuhafizKoordinat;
     simdi: Date;
-    muhafiz: { aktif: boolean; matris: MuhafizMatrisi } | null;
+    muhafiz: { aktif: boolean; yogunluk?: string; matris: MuhafizMatrisi } | null;
     /** iPhone'da izin reddedildiyse alarm önerilmez. */
     alarmVar: boolean;
     kuslukAcik: boolean;
@@ -229,6 +231,23 @@ function erkenYatsi(b: Baglam): KocOnerisi | null {
     return { ...vaktinde('erkenYatsi', giris), ek: { esikDk, gece: erken.length, sabah: dolu(erken), gecGece: gec.length, gecSabah: dolu(gec) } };
 }
 
+/**
+ * Hiç işaretlemeyen kişiye en çok bildirim giden kişidir (düğme susturmaz). Kendi düzenini kurana
+ * önerilmez. Pencereden eski bir hatırlatma izi aranır: yeni kurulumda boş kayıt "işaretlemedi" demek değildir.
+ */
+function hafifDuzey(b: Baglam): KocOnerisi | null {
+    if (!b.muhafiz?.aktif || !['normal', 'yogun'].includes(b.muhafiz.yogunluk ?? '')) return null;
+    const { sonGun } = b.gecmis;
+    const ilkGun = gunEkle(sonGun, 1 - ISARETSIZ_GUN_ESIGI);
+    for (let i = 0; i <= ISARETSIZ_GUN_ESIGI; i++) {
+        const gun = gunEkle(sonGun, 1 - i);
+        if (b.ozelGundeMi(gun) || b.kilinanlar[gun]?.length) return null;
+    }
+    if (!Object.keys(b.hatirlatmaIzleri).some((g) => g <= ilkGun)) return null;
+    const giris = siradakiGiris(b, 'ogle');
+    return giris ? vaktinde('hafifDuzey', giris) : null;
+}
+
 export const sesliAcikMi = (matris: MuhafizMatrisi, vakit: MuhafizVakti): boolean =>
     matris[vakit].seviyeler.some((s) => s.kanallar.sesli === true);
 
@@ -290,7 +309,7 @@ function kusluk(b: Baglam): KocOnerisi | null {
     return null;
 }
 
-const SIRA = [bayramSonrasi, sabah, gunKisaliyor, sesliOkuma, erkenHatirlatma, erkenYatsi, kildimDugmesi, kusluk];
+const SIRA = [bayramSonrasi, hafifDuzey, sabah, gunKisaliyor, sesliOkuma, erkenHatirlatma, erkenYatsi, kildimDugmesi, kusluk];
 
 /** Kaç günlük kayıt okunmalı: biten Ramazan, bayram ve öncesindeki iki hafta sığar. */
 export const KOC_KAYIT_GUNU = 50;
