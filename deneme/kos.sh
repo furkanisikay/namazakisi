@@ -15,7 +15,7 @@ for app in glob.glob(kok+'/Applications/Shortcuts*.app')+glob.glob(kok+'/private
   for p in glob.glob(app+'/InfoPlist.loctable'): print('AD',json.dumps({k:(v.get('CFBundleDisplayName') if isinstance(v,dict) else None) for k,v in oku(p).items()},ensure_ascii=False))
   print('AD',json.dumps({p.split('/')[-2]:oku(p).get('CFBundleDisplayName') for p in glob.glob(app+'/*.lproj/InfoPlist.strings')},ensure_ascii=False))
 W=kok+'/System/Library/PrivateFrameworks/'
-ANA=['Set Wallpaper Photo (Action Name)','Time of Day','Run Immediately','Automation','Shortcuts','Allow Running When Locked']
+ANA=['Add Shortcut','ADD_SHORTCUT_BUTTON','My Shortcuts','New Automation','Allow','Every Day','Daily','Set Wallpaper Photo (Action Name)','Time of Day','Run Immediately','Automation','Shortcuts','Allow Running When Locked']
 for f in ('WorkflowKit','WorkflowUI','ActionKit'):
   d={}
   for p in glob.glob(W+f+'.framework/*.lproj/Localizable.strings'):
@@ -72,7 +72,7 @@ xcrun swiftc -O -o /tmp/metin-bul scripts/simulator-metin-bul.swift; xcrun simct
 idb connect $UDID
 xcrun -sdk iphonesimulator clang -fobjc-arc -fmodules -arch arm64 -mios-simulator-version-min=17.0 -framework Foundation deneme/sor.m -o /tmp/sor && codesign -s - -f /tmp/sor && xcrun simctl spawn $UDID /tmp/sor "$PWD/cikti/ayet.shortcut" > cikti/sor.txt 2>&1; grep -vE '^  ' cikti/sor.txt | tail -40
 cp deneme/dosya/ayet.shortcut cikti/imzali.shortcut; (cd deneme/dosya && python3 -m http.server 8123 >/dev/null 2>&1 &)
-xcrun simctl io $UDID recordVideo --codec h264 --force cikti/kayit.mp4 & KP=$!; node deneme/akis.js $UDID; kill -INT $KP; wait $KP
+xcrun simctl io $UDID recordVideo --codec h264 --force cikti/kayit.mp4 & KP=$!; node deneme/akis.js $UDID $SURUM; kill -INT $KP; wait $KP
 DB=$(find "$HOME/Library/Developer/CoreSimulator/Devices/$UDID/data" -iname 'Shortcuts.sqlite' | head -1)
 python3 - "$DB" <<'P'
 import sqlite3,sys,plistlib,json

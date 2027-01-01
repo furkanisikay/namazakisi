@@ -30,16 +30,18 @@ const AYET = /ayeti g.rseli/i, DUVAR = /Foto.raf.n. Ayarla/i, ARA = /lem Aray/i;
   const dok = async (ad, re, x, y) => { const o = oku().filter((q) => re && re.test(q.m))[0]; tap(o ? o.x : x, o ? o.y : y); console.log('dok', ad, o ? o.m : 'konumla', o ? o.x | 0 : x, o ? o.y | 0 : y); await bekle(6); kare(ad); return !!o; };
   const EKLE = /Kestirme Ekle|Kestirmeyi Ekle/; let eklendi = false;
   const dene = async (ad) => { await bekle(6); let o = kare(ad); if (!o.some((q) => EKLE.test(q.m))) { sur(800, 300); await bekle(2); o = kare(ad + '-alt'); } if (!eklendi && o.some((q) => EKLE.test(q.m))) { await dok(ad + '-ekle', EKLE, 220, 890); await bekle(4); kare(ad + '-eklendi'); eklendi = true; console.log('EKLENDI', ad); } else { const k = o.find((q) => /^(Tamam|Bitti)$/.test(q.m)); if (k) { tap(k.x, k.y); await bekle(3); } } };
+  const ON7 = process.argv[3] === '27';
   await blok('ice-aktar', async () => {
-    await ac('shortcuts://', /Kestirmeler|Sürdür/, 'arsiv'); await dok('surdur', /Sürdür/, 220, 890);
-    await ac('shortcuts://import-shortcut?url=http%3A%2F%2Flocalhost%3A8123%2Fayet.shortcut&name=G%C3%BCn%C3%BCn%20ayeti', /./, 'url'); await dene('url2');
-    const h = `${process.env.HOME}/Library/Developer/CoreSimulator/Devices/${U}/data/tmp/Günün ayeti.shortcut`; fs.copyFileSync('deneme/dosya/ayet.shortcut', h);
-    try { sim('openurl', U, 'file://' + encodeURI(h)); await dene('dosya'); } catch (e) { console.log('DUSTU dosya', e.message.slice(0, 200)); }
-    await ac('http://localhost:8123/ayet.shortcut', /./, 'safari'); await dok('safari-indir', /İndir/, 300, 540); await bekle(4); kare('safari-indi'); await dok('safari-ok', null, 40, 900); kare('safari-ok2');
+    await ac('shortcuts://', /Kestirmeler|Sürdür/, 'arsiv'); if (ON7) await dok('surdur', /Sürdür/, 220, 890);
+    const h = `${process.env.HOME}/Library/Developer/CoreSimulator/Devices/${U}/data/tmp/Ayet.shortcut`; fs.copyFileSync('deneme/dosya/ayet.shortcut', h); sim('openurl', U, 'file://' + h); await dene('dosya');
   });
-  await blok('sonra', async () => {
-    await ac('shortcuts://', /Kestirme/, 'liste'); await ac('shortcuts://automations', /Otomasyon/, 'otomasyonlar'); await dok('ac-anahtar', null, 390, 265); await bekle(3); kare('anahtar-acik');
-    for (const ad of ['G%C3%BCn%C3%BCn%20ayeti', 'ayet']) { await ac('shortcuts://run-shortcut?name=' + ad, /./, 'calis'); for (let i = 0; i < 2; i++) { await bekle(4); kare('calis' + i); } if (oku().some((q) => /^Allow$|İzin Ver$/.test(q.m))) { await dok('izin', /^Allow$|^İzin Ver$/, 320, 176); await bekle(8); kare('izin-sonra'); if (oku().some((q) => /^Allow$|İzin Ver$/.test(q.m))) { await dok('izin2', /^Allow$|^İzin Ver$/, 320, 176); await bekle(8); kare('izin-sonra2'); } break; } }
-    await bekle(6); dugme('HOME'); await bekle(3); dugme('LOCK'); await bekle(3); dugme('LOCK'); await bekle(4); kare('son-kilit');
+  await blok('otomasyon', async () => {
+    if (ON7) { await ac('shortcuts://automations', /Otomasyon/, 'otomasyonlar'); tap(371, 276); await bekle(4); kare('anahtar-acik'); await ac('shortcuts://', /Kestirme/, 'liste'); await ac('shortcuts://automations', /Otomasyon/, 'otomasyonlar2'); }
+    else { await ac('shortcuts://create-automation', /Günün belirli/, 'otomasyon'); await adim('saat', /Günün belirli/, null); await adim('hemen', /Hemen Çalıştır/, null); await adim('sonraki', /^Sonraki$/, null); await adim('sec', /^Ayet$/, null); kare('son'); await ac('shortcuts://automations', /Otomasyon/, 'otomasyonlar2'); }
+  });
+  await blok('calistir', async () => {
+    await ac('shortcuts://run-shortcut?name=Ayet', /./, 'calis'); for (let i = 0; i < 3; i++) { await bekle(4); kare('calis' + i); }
+    for (let i = 0; i < 2; i++) { const o = oku().filter((q) => /^Allow$|^İzin Ver$/.test(q.m))[0]; if (!o) break; tap(o.x, o.y); await bekle(8); kare('izin' + i); }
+    await bekle(8); kare('calis-bitti'); dugme('HOME'); await bekle(3); dugme('LOCK'); await bekle(3); dugme('LOCK'); await bekle(4); kare('son-kilit');
   });
 })();
