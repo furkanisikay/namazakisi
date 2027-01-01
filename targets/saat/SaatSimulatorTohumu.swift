@@ -89,10 +89,10 @@ enum SaatSimulatorTohumu {
     static func uyandirmaKaydi() -> SaatUyandirmaKaydi? {
         #if targetEnvironment(simulator)
         guard acilisEkrani == .uyandirma else { return nil }
-        // Kayit yarinindir; karede "Güneşe 34 dk" yazsin diye bitisi su ana gore kurulur.
+        // Sabah tohumunda bitis yukten gelir (07:16); baska vakitte kayit yarinindir, en cok 34 dk yazilir.
         return SaatDeposu.varsayilan.yuk()?.uyandirma.first.map {
             SaatUyandirmaKaydi(
-                id: $0.id, ms: $0.ms, sonMs: SaatDeposu.simdiMs() + 34 * 60_000 + 30_000, tarih: $0.tarih, tur: $0.tur, baslik: $0.baslik, govde: $0.govde
+                id: $0.id, ms: $0.ms, sonMs: min($0.sonMs, SaatDeposu.simdiMs() + 34 * 60_000 + 30_000), tarih: $0.tarih, tur: $0.tur, baslik: $0.baslik, govde: $0.govde
             )
         }
         #else

@@ -145,24 +145,30 @@ GECICI=$(mktemp -d)
 EKSIKLER=""
 
 # Uyandirma karesi SABAHI gostermeli: kendi dilimi (06.xx) ve yukuyle cekilir. Magaza turunda
-# (`SAAT_HEDEF=simdi`, yalniz CI) Mac'in saati de 06:51'e alinir: telefondaki alarm cizimi
-# 06:51 / 07:16 der. Saat simulatoru dilimi acilista okudugu icin yeniden baslatilir.
+# ($1 = 1, `SAAT_HEDEF=simdi`, yalniz CI) Mac'in saati de sabaha alinir: telefondaki alarm
+# cizimi 06:51 / 07:16 der. Acik simulatorun kosedeki saati sonradan degisen Mac saatini
+# gormez: saat KAPALIYKEN 06:43'e alinir, acildiktan sonra 06:51 beklenir.
+SAAT_FARKI=""
 sabahaGec() {
   xcrun simctl shutdown "$SAAT" >/dev/null 2>&1 || true
   TOHUM=$(node scripts/saat-tohum-yuku.js --hedef sabah)
   tohumuUygula
   macDilimi
+  if [ "${1:-0}" = "1" ] && [ "${GITHUB_ACTIONS:-}" = "true" ] && [ "${SAAT_HEDEF:-}" = "simdi" ]; then
+    local once
+    once=$(date +%s)
+    sudo date "$(date +%m%d)0643$(date +%Y).00" && SAAT_FARKI=$((once - $(date +%s)))
+  fi
   saatiAc || true
-}
-dakikayiAyarla() {
-  if [ "${GITHUB_ACTIONS:-}" = "true" ] && [ "${SAAT_HEDEF:-}" = "simdi" ]; then
-    sudo date "$(date +%m%d)0651$(date +%Y).00" || echo "UYARI: dakika ayarlanamadı"
+  if [ -n "$SAAT_FARKI" ]; then
+    while [ "$(date +%H%M)" -lt 0651 ]; do sleep 2; done
+    echo "uyandırma karesi anı: $(date '+%H:%M')"
   fi
 }
-dakikayiGeriAl() {
-  if [ "${GITHUB_ACTIONS:-}" = "true" ] && [ "${SAAT_HEDEF:-}" = "simdi" ]; then
-    sudo sntp -sS time.apple.com >/dev/null 2>&1 || echo "UYARI: Mac saati geri eşitlenemedi"
-  fi
+macSaatiniGeriAl() {
+  [ -n "$SAAT_FARKI" ] || return 0
+  sudo date "$(date -r $(($(date +%s) + SAAT_FARKI)) +%m%d%H%M%Y.%S)" || echo "UYARI: Mac saati geri alınamadı"
+  SAAT_FARKI=""
 }
 
 # Uygulamayi verilen ekranla baslatir (`simctl launch` gecici hatalarina karsi 4 deneme).
@@ -248,10 +254,9 @@ for k in $KARELER; do
   HAM="$CIKTI/$AD.ham.png"
   if [ "$EKRAN" = "uyandirma" ]; then
     ANA_TOHUM="$TOHUM"
-    sabahaGec
-    dakikayiAyarla
+    sabahaGec 1
     kareCek "$AD" "$EKRAN" "$HAM" "$BEKLE" || true
-    dakikayiGeriAl
+    macSaatiniGeriAl
     TOHUM="$ANA_TOHUM"
     tohumuUygula
     macDilimi
