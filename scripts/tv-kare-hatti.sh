@@ -71,17 +71,27 @@ tohumla() {
     adb shell run-as "$PAKET" cp "/data/local/tmp/$d.xml" "shared_prefs/$d.xml"
   done
 }
+# Uygulama one gelmediyse nedenini yazar ve bir kez daha acar.
+baslat() {
+  adb shell am start -W -n "$PAKET/$SINIF.ui.PanoActivity" "$@" >/dev/null
+  sleep 2
+  adb shell dumpsys activity activities | grep -i "ResumedActivity" | grep -q "$PAKET" && return 0
+  echo "UYARI: uygulama one gelmedi ($*)"
+  adb logcat -b crash -d | tail -30 || true
+  adb logcat -d -s ActivityManager:I ActivityTaskManager:I | tail -25 || true
+  adb shell am start -W -n "$PAKET/$SINIF.ui.PanoActivity" "$@" >/dev/null
+}
 # Panoyu istenen anda acar: ac <yerel tarih-saat> [gorunum]
 ac() {
   tohumla "${2:-GOK}"
-  adb shell am start -W -n "$PAKET/$SINIF.ui.PanoActivity" --es an "$1" >/dev/null
-  sleep 4
+  baslat --es an "$1"
+  sleep 2
 }
 # Bir ekrani dogrudan acar (deneme derlemesine ozel `ekran` = PanoActivity.Ekran adi): menu sirasina bagli degil.
 ekran() { # ekran <AD> [an] [bekleme]
   tohumla
-  adb shell am start -W -n "$PAKET/$SINIF.ui.PanoActivity" --es an "${2:-$IKINDI}" --es ekran "$1" >/dev/null
-  sleep "${3:-4}"
+  baslat --es an "${2:-$IKINDI}" --es ekran "$1"
+  sleep "$((${3:-4} > 2 ? ${3:-4} - 2 : 0))"
 }
 IKINDI=2026-12-29T16:12:00
 
