@@ -235,7 +235,7 @@ export const IzinSahnesi: React.FC<{ tur: IzinTuru; en: number; verildi: boolean
             importantForAccessibility="no-hide-descendants"
             pointerEvents="none"
         >
-            {RESIMLER[tur] ? <Image source={RESIMLER[tur]} style={tur === 'dnd' ? st.dikResim : st.resim} resizeMode="cover" /> : null}
+            {RESIMLER[tur] ? <Image source={RESIMLER[tur]} style={tur === 'dnd' ? st.dikResim : st.resim} resizeMode="cover" fadeDuration={0} /> : null}
             {katmanlar[tur]()}
             <Animated.View
                 style={{
