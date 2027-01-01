@@ -61,7 +61,7 @@ Katmanlar: depolama `src/data/local/Depolama.ts` + `LocalNamazServisi` · puan/s
 
 - **`expo-linear-gradient`'in `LinearGradient`'ine `className` YAZMA, biçimi `style` ile ver.** NativeWind onu eşlemez: köşe yuvarlaklığı ve iç boşluk sessizce düşer (tip ve lint hatası vermez). Nöbetçi: `LinearGradientBicimi.test.ts`.
 - **Bir pencereden açılan ikinci pencere (`PaylasimModal`, `BildirimModali`) ilk `<Modal>`'ın İÇİNE konur.** iOS iki kardeş modalı birlikte sunamaz: düğmeye basılır, hiçbir şey açılmaz.
-- **Kapanışı hareketli pencerede (`KutlamaModal`, `KonumIzniDisclosureModali`) ikinci dokunuş `kapaniyor` ref'iyle yutulur.** Kutlamalar sıradadır; ikinci çağrı görülmemiş olan sıradakini siler. Nöbetçi: `KutlamaModal.test.tsx`.
+- **Kapanışı hareketli pencerede (`KutlamaModal`, `IzinKartiKatmani`) ikinci dokunuş `kapaniyor` ref'iyle yutulur.** Kutlamalar sıradadır; ikinci çağrı görülmemiş olan sıradakini siler. Nöbetçi: `KutlamaModal.test.tsx`.
 - **Rozet seviyesi rengi (altın, gümüş, elmas) ve `durum.uyari` yazıda kullanılmaz;** yazı `metin`/`metinIkincil`, renk çerçeve ve zeminde.
 
 ## Seri sekmesi (react-native-svg)

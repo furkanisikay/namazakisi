@@ -123,7 +123,6 @@ export const cihaz: Sozluk['cihaz'] = {
     eklenmedi: 'Nuk u shtua. Mund ta rifreskoni kodin dhe të provoni sërish.',
     yabanciKod: 'Ky kod QR nuk i përket Namaz Akışı. Në pajisjen tjetër hapni “Shfaqni një kod në këtë pajisje”.',
     tvKodu: 'Ky kod i përket një televizori. Shtojeni televizorin nga Pajisjet e mia › Shtoni një televizor.',
-    kameraIzni: 'Për të skanuar kodin nevojitet leja e kamerës. Aktivizoni kamerën te cilësimet e telefonit.',
     kameraYok: 'Kamera nuk u hap në këtë pajisje.',
     agYokIkisi: 'Kjo pajisje nuk duket të jetë në një rrjet lokal. Të dyja pajisjet duhet të jenë në të njëjtin Wi-Fi.',
     ekleyinDokunun: 'Prekni “Shtoni” në {ad}…',
@@ -164,7 +163,6 @@ export const cihaz: Sozluk['cihaz'] = {
       eskiTv:
         'Namaz Akışı në televizor është i vjetëruar. Përditësojeni nga Google Play në televizor; deri atëherë mund ta bartni vendndodhjen me kodin 7-shifror më poshtë.',
       tarayiciYok: 'Kamera nuk u hap në këtë telefon. Shkruani në televizor kodin 7-shifror më poshtë.',
-      kameraIzniYok: 'Për të skanuar kodin nevojitet leja e kamerës. Aktivizoni kamerën te cilësimet e telefonit ose shkruani në televizor kodin 7-shifror më poshtë.',
     },
     eklendiErisim: '{ad} u shtua',
     giris:

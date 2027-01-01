@@ -132,17 +132,6 @@ export const cami: Sozluk['cami'] = {
       'Olupapula lw’entegeka terusobodde kugguka; osobola okuluteekako mu Settings > Notifications > Do Not Disturb access ku ssimu yo.',
     modAyariAcilamadi: 'Olupapula lw’entegeka terusobodde kugguka; osobola okuluteekako mu ntegeka za Totaataaganya/engeri ez’essimu yo.',
   },
-  rehber: {
-    adimlar: ['Noonya Namaz Akışı ku lukalala olugguse.', 'Kkiriza olukusa lwa Totaataaganya.', 'Komawo wano.'],
-    kapat: 'Ggalawo',
-    baslik: 'Olukusa lwa Engeri y’esswala',
-    aciklama:
-      'Okuteekako n’okuggyako engeri eno, twetaaga olukusa lw’essimu yo olwa “Do Not Disturb access”. Ggwe okyalonda essimu n’obubaka bye bikola mu ngeri eno.',
-    gizlilik: 'App tekusaba lukusa; eggulawo lupapula lw’entegeka z’essimu yo lwokka. Tekyetaagisa lukusa lwa SMS wadde olw’essimu.',
-    erisimAyari: 'Ggulawo entegeka z’olukusa',
-    vazgecinErisim: 'Sazaamu',
-    vazgec: 'Sazaamu',
-  },
   ozet: {
     kapali: 'Kiggyiddwako',
     camidesiniz: 'Kati oli ku muzikiti',

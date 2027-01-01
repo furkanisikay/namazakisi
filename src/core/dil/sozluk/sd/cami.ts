@@ -137,17 +137,6 @@ export const cami: Sozluk['cami'] = {
       'سيٽنگن واري اسڪرين کلي نه سگهي؛ ان کي فون جي Settings › Notifications › Do Not Disturb access ۾ چالو ڪري سگهو ٿا.',
     modAyariAcilamadi: 'سيٽنگن واري اسڪرين کلي نه سگهي؛ ان کي فون جي Do Not Disturb/موڊ سيٽنگن ۾ چالو ڪري سگهو ٿا.',
   },
-  rehber: {
-    adimlar: ['کلندڙ فهرست ۾ Namaz Akışı ڳوليو.', 'Do Not Disturb جي رسائي ڏيو.', 'هتي واپس اچو.'],
-    kapat: 'بند ڪريو',
-    baslik: 'نماز موڊ لاءِ رسائي',
-    aciklama:
-      'موڊ چالو ۽ بند ڪرڻ لاءِ اسان کي اوهان جي فون جي “Do Not Disturb access” اجازت گهرجي. موڊ ۾ ڪالون ۽ اطلاع ڇا ڪن، اهو اڃا به اوهان ئي چونڊيو ٿا.',
-    gizlilik: 'ايپ اوهان کان اجازت نٿي گهري؛ صرف فون جي سيٽنگن واري اسڪرين کولي ٿي. SMS يا ڪال جي اجازت جي ضرورت ناهي.',
-    erisimAyari: 'رسائيءَ جون سيٽنگون کوليو',
-    vazgecinErisim: 'منسوخ ڪريو',
-    vazgec: 'منسوخ ڪريو',
-  },
   ozet: {
     kapali: 'بند',
     camidesiniz: 'اوهان هن وقت مسجد ۾ آهيو',

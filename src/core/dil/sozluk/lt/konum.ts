@@ -23,11 +23,6 @@ export const konum: Sozluk['konum'] = {
     butonIpucu: 'Nustato dabartinę jūsų vietovę ir pagal ją atnaujina maldų laikus',
   },
   ayarlar: {
-    izinGerekli: 'Reikia leidimo',
-    izinGerekliMesaj:
-      'Fono vietovės leidimas nesuteiktas. Sistemos nustatymuose eikite į skiltį „Vietovė“ ir įjunkite „Leisti visą laiką“.',
-    izinYokIos: "Nieko tokio: vieta atnaujinama kaskart atidarius programą. Kad ji būtų atnaujinama ir uždarius programą, nustatymuose vietos leidimą pakeiskite į „Visada“.",
-    ayarlaraGit: 'Eiti į nustatymus',
     hataBaslik: 'Įvyko klaida',
     takipHatasi: 'Nustatant vietovės stebėjimą įvyko klaida. Bandykite dar kartą.',
     azOnce: 'Atnaujinta ką tik',
@@ -107,46 +102,5 @@ export const konum: Sozluk['konum'] = {
     ilceSayisi: cogul({ one: 'Rodomas {n} rajonas', few: 'Rodomi {n} rajonai', many: 'Rodoma {n} rajono', other: 'Rodoma {n} rajonų' }),
     sonucYok: 'Pagal „{arama}“ rezultatų nerasta',
     ilceVerisiYok: 'Šios provincijos rajonų duomenų nerasta',
-  },
-  izin: {
-    onPlan: {
-      baslik: 'Vietovės duomenų naudojimas',
-      altBaslik: 'Prieš tęsdami peržiūrėkite, kaip bus naudojama jūsų vietovės informacija.',
-      maddeler: [
-        { baslik: 'Maldų laikai', aciklama: 'GPS koordinatės naudojamos tik jūsų vietovės maldų laikams apskaičiuoti.' },
-        { baslik: 'Kiblos kryptis', aciklama: 'Platuma ir ilguma naudojamos tam, kad kiblos kompasas būtų tiksliai nukreiptas į Kaabą.' },
-        { baslik: 'Tik įrenginyje', aciklama: 'Jūsų duomenys apdorojami ir saugomi tik jūsų įrenginyje. Jie nesiunčiami į mūsų serverius ir neperduodami trečiosioms šalims.' },
-        { baslik: 'Jokios reklamos ar analizės', aciklama: 'Vietovės duomenys niekada nenaudojami reklamai, sekimui ar analizei.' },
-      ],
-      kabulButonMetni: 'Tęsti ir atidaryti leidimų ekraną',
-      reddetButonMetni: 'Ne dabar',
-    },
-    kapatIos: "Šią funkciją galite išjungti programoje arba pakeisti vietovės leidimą iPhone Nustatymai → Namaz Akışı → Vieta.",
-    yedekIos: "Jei kuriate telefono atsarginę kopiją, jie yra ir jūsų pačių kopijoje.",
-    arkaPlan: {
-      baslik: 'Vietovės naudojimas fone',
-      altBaslik: 'Prieš įjungdami automatinį atnaujinimą keliaujant, peržiūrėkite, kaip bus naudojami fono vietovės duomenys.',
-      maddeler: [
-        { baslik: 'Automatinis atnaujinimas keliaujant', aciklama: 'Net kai programa uždaryta, keliaujant tarp miestų maldų laikai tyliai atnaujinami pagal jūsų vietovę.' },
-        { baslik: 'Akumuliatorių tausojantis suveikimas', aciklama: 'Suveikia pagal pasirinktą jautrumo profilį (2–10 km / 5–30 min.); GPS nuolat neskaitomas.' },
-        { baslik: 'Maldos režimas įėjus į mečetę', aciklama: 'Jei įjungsite funkciją „Esu mečetėje“, programa nustatys, kad artėjant maldos laikui esate mečetėje, ir įjungs telefono Maldos režimą.' },
-        { baslik: 'Apdorojama tik įrenginyje', aciklama: 'Fone gauti vietovės duomenys naudojami tik jūsų įrenginyje; jie nesiunčiami į mūsų serverius ir neperduodami trečiosioms šalims.' },
-        { baslik: 'Išjunkite bet kada', aciklama: 'Šią funkciją galite išjungti programoje arba atšaukti leidimą „Leisti visą laiką“ skiltyje „Android“ Nustatymai → Programos → Leidimai.' },
-      ],
-      kabulButonMetni: 'Tęsti ir atidaryti leidimų ekraną',
-      reddetButonMetni: 'Atšaukti',
-    },
-    camideyim: {
-      baslik: 'Vietovė funkcijai „Esu mečetėje“',
-      altBaslik: 'Kad įėjus į mečetę įsijungtų Maldos režimas, vietovės leidimas turi būti „Leisti visą laiką“. Prieš tęsdami peržiūrėkite, kaip jis naudojamas.',
-      maddeler: [
-        { baslik: 'Maldos režimas įėjus į mečetę', aciklama: 'Net kai programa uždaryta, programa nustato, kad artėjant maldos laikui kelias minutes buvote mečetėje, ir įjungia telefono Maldos režimą.' },
-        { baslik: 'Vietovė nuolat neskaitoma', aciklama: 'Aplink netoliese esančias mečetes stebi paties telefono vietovės paslauga; programa atlieka vieną matavimą tik tada, kai laukiate mečetėje.' },
-        { baslik: 'Apdorojama tik įrenginyje', aciklama: 'Į kurią mečetę einate, lieka jūsų telefone; tai nesiunčiama į mūsų serverius ir neperduodama trečiosioms šalims.' },
-        { baslik: 'Išjunkite bet kada', aciklama: 'Galite išjungti funkcijos „Esu mečetėje“ nustatymuose arba atšaukti leidimą „Leisti visą laiką“ skiltyje „Android“ Nustatymai → Programos → Leidimai.' },
-      ],
-      kabulButonMetni: 'Tęsti ir atidaryti leidimų ekraną',
-      reddetButonMetni: 'Atšaukti',
-    },
   },
 };

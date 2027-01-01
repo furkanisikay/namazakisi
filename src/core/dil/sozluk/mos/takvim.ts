@@ -3,23 +3,6 @@ import type { Sozluk } from '../tr';
 
 export const takvim: Sozluk['takvim'] = {
   etkinlikBasligi: '{ad} pʋʋsgo',
-  riza: {
-    maddeler: {
-      saatler: 'Y kalẽndiyẽ wã yɛlã sɩngr la baasg wakat bala la b karemdẽ, la b sẽn yaa "raar zãng" maa "tʋʋm be".',
-      ad: 'Kibarã pʋgẽ, b pa wilgd yellã yʋʋr ye; a yetame "{etkinlik}". Y tõe n tũus n wilg yʋʋrã; y sã n maan woto, a tõe n puk pagr ekraanẽ la nug-lɛɛr maa aplikaasõ nins sẽn wilgd kibarã pʋgẽ. B pa tũud yʋʋrã karengo ne koɛɛg maa alaarm sɩd-sɩd ekraanẽ wakat baa a ye ye.',
-      cihaz: 'Bũmb fãa maanda masĩn-kãngã zug bala. B pa bĩngd y kalẽndiyẽ kibarã ye, b pa maand-a sɛɛb ye, b pa tʋmd-a zĩig baa a ye ye.',
-      kapatma: 'Y tõe n pag kibarã wakat fãa; y tõe n yik kalẽndiyẽ sorã masĩnã seglgã pʋgẽ me.',
-    },
-    vazgecin: 'Bas-y',
-    baslik: 'Y kõta sor tɩ d karem y kalẽndiyẽ wã?',
-    altBaslik: 'B data-a kalẽndiyẽ yɛl n tũud taab kibarã yĩnga',
-    aciklama:
-      'Tɩ d tõe n kõ-y kibar pĩnda yell sã n bas wakat bilf bala pʋʋsg wakatã baasg taoore, d segd n ges kalẽndiyẽ nins sẽn be y masĩnã zugu.',
-    izinNotu: 'Y sã n sak, masĩnã na n kos-y kalẽndiyẽ sore.',
-    vazgec: 'Bas-y',
-    kabulEtiketi: 'M saka, kos-y kalẽndiyẽ sore',
-    kabul: 'M saka',
-  },
   cakisma: {
     yonGerekce: 'Kibarã wata y yellã taoore; a wakatã bee yellã wakatã zugu.',
     baslik: 'Kalẽndiyẽ yɛl n tũud taaba',
@@ -51,9 +34,6 @@ export const takvim: Sozluk['takvim'] = {
     takvimListeHata: 'B pa tõe n karem kalẽndiyẽ wã ye.',
     yakinEtkinlik: 'Yɛla rasem 7 pʋgẽ: {n}',
     yakinEtkinlikYok: 'Yel ka be rasem 7 pʋgẽ ye',
-    izinYokBaslik: 'B pa kõ kalẽndiyẽ sor ye',
-    izinYokTekrar: 'Kibarã data kalẽndiyẽ sor n tʋm. Y tõe n tũus "Allow" sorã fenetrã pʋgẽ.',
-    izinYokAyarlar: 'Kibarã data kalẽndiyẽ sor n tʋm. Y tõe n kõ-a aplikaasõ wã seglgã pʋgẽ, Permissions > Calendar.',
   },
   bilesen: {
     bildirimiKapatin: 'Pag-y koɛɛgã',
@@ -176,13 +156,6 @@ export const takvim: Sozluk['takvim'] = {
     ekleyin: cogul({ one: 'Paas-y kalẽndiyẽ pʋgẽ ({n} raare)', other: 'Paas-y kalẽndiyẽ pʋgẽ ({n} rasem)' }),
     silin: 'Yik-y yɛlã',
     bilgi: 'Y sã n paas naoor fãa, aplikaasõ-kãngã yɛl kʋdemsã yɩkda la b leb n gʋls-b.',
-    rizaBaslik: 'Y kalẽndiyẽ wã sore',
-    rizaMaddeler: {
-      ekler: 'A paasda pʋʋsg wakatã kalẽndiyẽ ning y sẽn tũusã pʋgẽ.',
-      siler: 'A yikda yɛl nins a sẽn paasã bala.',
-      cihaz: 'Bũmb fãa kelgda y masĩnã zugu.',
-    },
-    simdiDegil: 'Pa masã ye',
     eklendi: 'B paasa-a y kalẽndiyẽ wã pʋgẽ',
     vakitlerinizTakvimde: 'Y pʋʋsg wakatã bee y kalẽndiyẽ wã pʋgẽ.',
     eklenecekYok: 'Pʋʋsg ning b sẽn na n paas ka be ye; pak-y a ye yĩngrẽ wã.',

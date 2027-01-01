@@ -5,6 +5,8 @@ import { act, fireEvent, render, waitFor } from '@testing-library/react-native';
 const mockNavigate = jest.fn();
 const mockGoBack = jest.fn();
 let mockParams: { konu?: string } | undefined;
+const mockIzinAl = jest.fn(async (..._a: unknown[]) => true);
+jest.mock('../../components/izin/izinAl', () => ({ izinAl: (...a: unknown[]) => mockIzinAl(...a), modalKapansin: async () => undefined, izinHostuBagla: () => () => undefined }));
 jest.mock('@react-navigation/native', () => ({
   useNavigation: () => ({ navigate: mockNavigate, goBack: mockGoBack }),
   useRoute: () => ({ params: mockParams }),
@@ -102,14 +104,13 @@ describe('TaniGeriBildirimSayfasi', () => {
     await act(async () => {});
   });
 
-  test('bildirimler kapalıysa nedenini söyler ve ayarı açar', async () => {
+  test('bildirimler kapalıysa nedenini söyler ve ortak izin kartını açar', async () => {
     mockIzin.mockResolvedValue('reddedildi');
     mockParams = { konu: 'bildirim' };
-    const ac = jest.spyOn(Linking, 'openSettings').mockResolvedValue();
     const e = await ciz();
     expect(e.getByText('Bildirimler kapalı')).toBeTruthy();
     fireEvent.press(e.getByText('Açın'));
-    expect(ac).toHaveBeenCalled();
+    await waitFor(() => expect(mockIzinAl).toHaveBeenCalledWith('bildirim'));
   });
 
   test('vazgeçince mektup yerinde kalır; e-posta uygulaması yoksa paylaşım önerilir', async () => {

@@ -136,17 +136,6 @@ export const cami: Sozluk['cami'] = {
       'Ekrani i cilësimeve nuk u hap; mund ta aktivizoni te Cilësimet e telefonit > Njoftimet > Qasja te "Mos shqetëso".',
     modAyariAcilamadi: 'Ekrani i cilësimeve nuk u hap; mund ta aktivizoni te cilësimet "Mos shqetëso"/modalitetet e telefonit.',
   },
-  rehber: {
-    adimlar: ['Gjeni Namaz Akışı në listën që hapet.', 'Lejoni qasjen te "Mos shqetëso".', 'Kthehuni këtu.'],
-    kapat: 'Mbyllni',
-    baslik: 'Qasja për Modalitetin e namazit',
-    aciklama:
-      'Për ta aktivizuar dhe çaktivizuar modalitetin, na nevojitet leja "Qasja te Mos shqetëso" e telefonit. Çfarë bëjnë thirrjet dhe njoftimet në modalitet e zgjidhni gjithsesi ju.',
-    gizlilik: 'Aplikacioni nuk ju kërkon leje; vetëm hap ekranin e cilësimeve të telefonit. Nuk nevojitet leje për SMS ose thirrje.',
-    erisimAyari: 'Hapni cilësimet e qasjes',
-    vazgecinErisim: 'Anuloni',
-    vazgec: 'Anuloni',
-  },
   ozet: {
     kapali: 'Joaktiv',
     camidesiniz: 'Tani jeni në xhami',

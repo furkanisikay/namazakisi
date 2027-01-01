@@ -133,17 +133,6 @@ export const cami: Sozluk['cami'] = {
       'Skrin tetapan tidak dapat dibuka; anda boleh menghidupkannya di Tetapan > Pemberitahuan > Akses Jangan Ganggu telefon anda.',
     modAyariAcilamadi: 'Skrin tetapan tidak dapat dibuka; anda boleh menghidupkannya dalam tetapan Jangan Ganggu/mod telefon anda.',
   },
-  rehber: {
-    adimlar: ['Cari Namaz Akışı dalam senarai yang dibuka.', 'Benarkan akses Jangan Ganggu.', 'Kembali ke sini.'],
-    kapat: 'Tutup',
-    baslik: 'Akses untuk mod Solat',
-    aciklama:
-      'Untuk menghidupkan dan mematikan mod, kami memerlukan kebenaran "Akses Jangan Ganggu" telefon anda. Anda tetap memilih apa yang berlaku pada panggilan dan pemberitahuan dalam mod itu.',
-    gizlilik: 'Aplikasi tidak meminta kebenaran daripada anda; ia hanya membuka skrin tetapan telefon anda. Tiada kebenaran SMS atau panggilan diperlukan.',
-    erisimAyari: 'Buka tetapan akses',
-    vazgecinErisim: 'Batal',
-    vazgec: 'Batal',
-  },
   ozet: {
     kapali: 'Mati',
     camidesiniz: 'Anda di masjid sekarang',

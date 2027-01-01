@@ -136,17 +136,6 @@ export const cami: Sozluk['cami'] = {
       'Nhyehyɛe skrin no anbue; wobɛtumi abue no wɔ wo fon Settings > Notifications > Do Not Disturb access mu.',
     modAyariAcilamadi: 'Nhyehyɛe skrin no anbue; wobɛtumi abue no wɔ wo fon Do Not Disturb/tebea nhyehyɛe mu.',
   },
-  rehber: {
-    adimlar: ['Hwehwɛ Namaz Akışı wɔ nsensanee a ebue no mu.', 'Ma Do Not Disturb kwan.', 'San bra ha.'],
-    kapat: 'To mu',
-    baslik: 'Kwan ma Nyamefrɛ tebea',
-    aciklama:
-      'Sɛ yɛbɛbue na yɛadum tebea no a, ɛhia wo fon "Do Not Disturb access" kwan. Wo ara na wopaw deɛ frɛ ne amaneɛbɔ bɛyɛ wɔ tebea no mu.',
-    gizlilik: 'App no mmisa wo kwan; ɛbue wo fon nhyehyɛe skrin nko ara. Ɛnhia SMS anaa frɛ kwan.',
-    erisimAyari: 'Bue kwan nhyehyɛe',
-    vazgecinErisim: 'Gyae',
-    vazgec: 'Gyae',
-  },
   ozet: {
     kapali: 'Ato mu',
     camidesiniz: 'Wowɔ masjid seesei',

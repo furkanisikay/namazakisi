@@ -198,4 +198,7 @@
     <string name="tesbih_subhanallah">सुब्हानल्लाह</string>
     <string name="tesbih_elhamdulillah">अल्हम्दुलिल्लाह</string>
     <string name="tesbih_allahuekber">अल्लाहु अकबर</string>
+    <string name="izin_baslik">तुम्ही आहात तिथल्या वेळा</string>
+    <string name="izin_cumle">नमाजच्या वेळा आणि किब्ला शोधण्यासाठी तुमचे स्थान वापरले जाते.</string>
+    <string name="izin_devam">पुढे सुरू ठेवा</string>
 </resources>

@@ -50,9 +50,6 @@ export const kible: Sozluk['kible'] = {
     izinMetin:
       'Kura wo fon no tee na hwɛ wo ho hyia; Ka’aba agyiraeɛ no bɛda adi wɔ Qibla fam. Ɛhia kamera kwan; wɔnkora mfoni no na ɛmfiri wo fon so da.',
     kamerayiAcin: 'Bue kamera',
-    izinKapaliBaslik: 'Kamera kwan no ato mu',
-    izinKapaliMetin: 'Wobɛtumi de kamera kwan ama wɔ Nhyehyɛe mu ama kamera nhwɛ no. Kompas no yɛ adwuma a ɛnhia.',
-    ayarlariAcin: 'Bue Nhyehyɛe',
     acilamadiBaslik: 'Kamera no anbue',
     acilamadiMetin: 'Kamera no nni hɔ mprempren. Wobɛtumi de kompas no ahwehwɛ Qibla.',
     hesaplaniyor: 'Ɛrehwehwɛ fam no…',

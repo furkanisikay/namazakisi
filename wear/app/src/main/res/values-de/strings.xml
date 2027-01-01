@@ -157,4 +157,6 @@
     <string name="telefonda_acildi">Auf dem Telefon geöffnet</string>
     <string name="telefona_ulasilamadi">Ihr Telefon ist nicht erreichbar</string>
     <string name="pil_vakte_yetmeyebilir">Der Akku der Uhr geht zur Neige. Nehmen Sie Ihr Telefon mit.</string>
+    <string name="izin_baslik">Wissen, wann Gebetszeit ist</string>
+    <string name="izin_devam">Weiter</string>
 </resources>

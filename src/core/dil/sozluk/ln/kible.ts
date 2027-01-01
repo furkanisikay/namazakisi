@@ -49,9 +49,6 @@ export const kible: Sozluk['kible'] = {
     izinMetin:
       'Bosimba telefone na bino semba mpe botala zingazinga; elembo ya Kaaba ekomonana na ngambo ya Qibla. Esengeli ndingisa ya kamera; elilingi ebombamaka te mpe ebimaka te na telefone na bino.',
     kamerayiAcin: 'Bofungola kamera',
-    izinKapaliBaslik: 'Ndingisa ya kamera ekangami',
-    izinKapaliMetin: 'Bokoki kopesa ndingisa ya kamera na Mibongiseli mpɔ na kotala na kamera. Busole esalaka kozanga yango.',
-    ayarlariAcin: 'Bofungola Mibongiseli',
     acilamadiBaslik: 'Kamera efungwami te',
     acilamadiMetin: 'Kamera ezali te sikoyo. Bokoki koyeba Qibla na busole.',
     hesaplaniyor: 'Ezali koluka ngambo…',

@@ -49,9 +49,6 @@ export const kible: Sozluk['kible'] = {
     izinMetin:
       'Pegang ponsel Anda tegak dan lihat sekeliling; tanda Ka’bah muncul di arah kiblat. Untuk itu diperlukan izin kamera; gambar tidak direkam dan tidak keluar dari ponsel Anda.',
     kamerayiAcin: 'Aktifkan kamera',
-    izinKapaliBaslik: 'Izin kamera nonaktif',
-    izinKapaliMetin: 'Untuk tampilan kamera, Anda dapat mengizinkan akses kamera di Pengaturan. Kompas tetap berfungsi tanpa izin.',
-    ayarlariAcin: 'Buka Pengaturan',
     acilamadiBaslik: 'Kamera tidak dapat dibuka',
     acilamadiMetin: 'Kamera saat ini tidak tersedia. Anda dapat menemukan arah kiblat dengan kompas.',
     hesaplaniyor: 'Menghitung arah…',

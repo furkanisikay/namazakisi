@@ -157,4 +157,6 @@
     <string name="telefonda_acildi">Telefonyňyzda açyldy</string>
     <string name="telefona_ulasilamadi">Telefonyňyza ýetip bolmaýar</string>
     <string name="pil_vakte_yetmeyebilir">Sagadyň batareýasy azalýar. Telefonyňyzy ýanyňyza alyň.</string>
+    <string name="izin_baslik">Namaz wagty girende habaryňyz bolsun</string>
+    <string name="izin_devam">Dowam ediň</string>
 </resources>

@@ -12,9 +12,9 @@ describe('durumNotu — ölçebildiğini sorma', () => {
         }
     });
 
-    it('izin: sorulabilir → izin isteği, kalıcı red → uygulama ayarları, verildi → hiçbir şey', () => {
+    it('izin: verilmedikçe AYNI eylem (pencere mi ayar sayfası mı, ortak kart seçer); verildi → hiçbir şey', () => {
         expect(durumNotu('konumIzni', android({ konumIzni: 'sorulabilir' }))?.eylem).toBe('konumIzni');
-        expect(durumNotu('konumIzni', android({ konumIzni: 'reddedildi' }))?.eylem).toBe('uygulamaAyarlari');
+        expect(durumNotu('konumIzni', android({ konumIzni: 'reddedildi' }))?.eylem).toBe('konumIzni');
         expect(durumNotu('konumIzni', android({ konumIzni: 'verildi' }))).toBeNull();
     });
 

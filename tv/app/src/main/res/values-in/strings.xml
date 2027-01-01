@@ -195,4 +195,7 @@
     <string name="tesbih_subhanallah">Subhanallah</string>
     <string name="tesbih_elhamdulillah">Alhamdulillah</string>
     <string name="tesbih_allahuekber">Allahu akbar</string>
+    <string name="izin_baslik">Waktu salat sesuai tempat Anda</string>
+    <string name="izin_cumle">Lokasi Anda digunakan untuk menentukan waktu salat dan kiblat.</string>
+    <string name="izin_devam">Lanjutkan</string>
 </resources>

@@ -132,17 +132,6 @@ export const cami: Sozluk['cami'] = {
       "The settings screen couldn't open; you can turn it on in your phone's Settings > Notifications > Do Not Disturb access.",
     modAyariAcilamadi: "The settings screen couldn't open; you can turn it on in your phone's Do Not Disturb/mode settings.",
   },
-  rehber: {
-    adimlar: ['Find Namaz Akışı in the list that opens.', 'Allow Do Not Disturb access.', 'Come back here.'],
-    kapat: 'Close',
-    baslik: 'Access for Prayer mode',
-    aciklama:
-      'To turn the mode on and off, we need your phone\'s "Do Not Disturb access" permission. You still choose what calls and notifications do in the mode.',
-    gizlilik: "The app doesn't ask you for permission; it only opens your phone's settings screen. No SMS or call permission is needed.",
-    erisimAyari: 'Open access settings',
-    vazgecinErisim: 'Cancel',
-    vazgec: 'Cancel',
-  },
   ozet: {
     kapali: 'Off',
     camidesiniz: "You're at the mosque now",

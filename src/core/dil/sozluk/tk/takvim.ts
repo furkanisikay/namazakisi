@@ -3,23 +3,6 @@ import type { Sozluk } from '../tr';
 
 export const takvim: Sozluk['takvim'] = {
   etkinlikBasligi: '{ad} namazy',
-  riza: {
-    maddeler: {
-      saatler: 'Senenamalaryňyzdaky çäreleriň diňe başlaýan we gutarýan wagtlary hem-de olaryň "bütin gün" ýa-da "meşgul" bolandygy okalýar.',
-      ad: 'Adatça çäräniň ady habarnamada görkezilmeýär; onda "{etkinlik}" ýazylýar. Adyny görkezmegi saýlap bilersiňiz; saýlasaňyz, ol gulp ekranynda hem-de habarnamalary görkezýän sagat, bilezik ýa-da şuňa meňzeş programmalarda hem görünip biler. Ady sesli okamakda ýa-da hakyky budilnik ekranynda hiç haçan ulanylmaýar.',
-      cihaz: 'Hemme zat diňe şu enjamda bolup geçýär. Senenama maglumatyňyz saklanmaýar, ätiýaçlanmaýar we hiç ýere iberilmeýär.',
-      kapatma: 'Duýduryşy islän wagtyňyz öçürip bilersiňiz; senenama rugsadyny ulgam sazlamalarynda hem yzyna alyp bilersiňiz.',
-    },
-    vazgecin: 'Ýatyryň',
-    baslik: 'Senenamaňyzy okamaga rugsat berilsinmi?',
-    altBaslik: 'Senenama gabat gelme duýduryşlary üçin gerek',
-    aciklama:
-      'Bir çäre namaz wagty çykmazdan öň gaty az wagt galdyranda sizi öňünden duýdurmak üçin enjamyňyzdaky senenamalara seretmeli.',
-    izinNotu: 'Kabul edeniňizde ulgam sizden senenama rugsadyny sorar.',
-    vazgec: 'Ýatyryň',
-    kabulEtiketi: 'Kabul edýärin, senenama rugsadyny soraň',
-    kabul: 'Kabul edýärin',
-  },
   cakisma: {
     yonGerekce: 'Duýduryş çäräňizden öň gelýär; onuň wagty çäräniň wagtyna bagly.',
     baslik: 'Senenama gabat gelmesi',
@@ -51,9 +34,6 @@ export const takvim: Sozluk['takvim'] = {
     takvimListeHata: 'Senenamalar okalmady.',
     yakinEtkinlik: '7 günde çäreler: {n}',
     yakinEtkinlikYok: '7 günde çäre ýok',
-    izinYokBaslik: 'Senenama rugsady berilmedi',
-    izinYokTekrar: 'Duýduryşlaryň işlemegi üçin senenama rugsady gerek. Rugsat penjiresinde "Rugsat ber" saýlap bilersiňiz.',
-    izinYokAyarlar: 'Duýduryşlaryň işlemegi üçin senenama rugsady gerek. Ony programmanyň sazlamalarynda Rugsatlar > Senenama bölüminde berip bilersiňiz.',
   },
   bilesen: {
     bildirimiKapatin: 'Habary ýapyň',
@@ -176,13 +156,6 @@ export const takvim: Sozluk['takvim'] = {
     ekleyin: cogul({ one: 'Senenama goşuň ({n} gün)', other: 'Senenama goşuň ({n} gün)' }),
     silin: 'Çäreleri pozuň',
     bilgi: 'Her goşanyňyzda bu programmanyň köne çäreleri pozulýar we täzeden ýazylýar.',
-    rizaBaslik: 'Senenamaňyza girmek',
-    rizaMaddeler: {
-      ekler: 'Namaz wagtlaryny saýlan senenamaňyza goşýar.',
-      siler: 'Diňe özüniň goşan çärelerini pozýar.',
-      cihaz: 'Hemme zat enjamyňyzda galýar.',
-    },
-    simdiDegil: 'Häzir däl',
     eklendi: 'Senenamaňyza goşuldy',
     vakitlerinizTakvimde: 'Namaz wagtlaryňyz senenamaňyzda.',
     eklenecekYok: 'Goşuljak namaz ýok; ýokarda birini açyň.',

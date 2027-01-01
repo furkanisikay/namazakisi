@@ -3,23 +3,6 @@ import type { Sozluk } from '../tr';
 
 export const takvim: Sozluk['takvim'] = {
   etkinlikBasligi: 'Salaadda {ad}',
-  riza: {
-    maddeler: {
-      saatler: 'Waxaa la akhriyaa oo kaliya waqtiyada bilowga iyo dhammaadka dhacdooyinka jadwalladaada, iyo inay yihiin "maalinta oo dhan" ama "mashquul".',
-      ad: 'Si caadi ah magaca dhacdada laguma muujiyo ogeysiiska; wuxuu leeyahay "{etkinlik}". Waxaad dooran kartaa inaad muujiso magaca; haddii aad sidaas samayso, wuxuu sidoo kale ka muuqan karaa shaashadda qufulka iyo saacadaha, xargaha ama barnaamijyada la midka ah ee ogeysiisyada muujiya. Magaca marnaba looma isticmaalo akhrinta codka ama shaashadda alaarmiga dhabta ah.',
-      cihaz: 'Wax walba waxay ka dhacaan qalabkan oo kaliya. Macluumaadka jadwalkaaga lama kaydiyo, kayd looma sameeyo, meelna looma diro.',
-      kapatma: 'Digniinta waad damin kartaa wakhti kasta; waxaad sidoo kale ka noqon kartaa oggolaanshaha jadwalka dejinta nidaamka.',
-    },
-    vazgecin: 'Ka noqo',
-    baslik: 'Ma oggolaanaysaa akhrinta jadwalkaaga?',
-    altBaslik: 'Waxaa loo baahan yahay digniinta isku dhaca jadwalka',
-    aciklama:
-      'Si aan kuugu digno hore marka dhacdo ay waqti aad u yar ka tagto ka hor dhammaadka waqti salaadeed, waxaan u baahanahay inaan eegno jadwallada qalabkaaga.',
-    izinNotu: 'Marka aad aqbasho, nidaamku wuxuu ku weydiin doonaa oggolaanshaha jadwalka.',
-    vazgec: 'Ka noqo',
-    kabulEtiketi: 'Waan aqbalay, codso oggolaanshaha jadwalka',
-    kabul: 'Waan aqbalay',
-  },
   cakisma: {
     yonGerekce: 'Digniintu waxay timaadaa ka hor dhacdadaada; waqtigeedu wuxuu ku xiran yahay waqtiga dhacdada.',
     baslik: 'Isku dhaca jadwalka',
@@ -51,9 +34,6 @@ export const takvim: Sozluk['takvim'] = {
     takvimListeHata: 'Jadwalada lama akhrin karin.',
     yakinEtkinlik: 'Dhacdooyin 7 maalmood gudahood: {n}',
     yakinEtkinlikYok: 'Dhacdo ma jirto 7 maalmood gudahood',
-    izinYokBaslik: 'Oggolaanshaha jadwalka lama bixin',
-    izinYokTekrar: 'Digniinuhu waxay u baahan yihiin oggolaanshaha jadwalka si ay u shaqeeyaan. Waxaad dooran kartaa "Oggolow" daaqadda oggolaanshaha.',
-    izinYokAyarlar: 'Digniinuhu waxay u baahan yihiin oggolaanshaha jadwalka si ay u shaqeeyaan. Waxaad ku bixin kartaa dejinta barnaamijka hoostooda "Permissions > Calendar".',
   },
   bilesen: {
     bildirimiKapatin: 'Iska xir fariinta',
@@ -176,13 +156,6 @@ export const takvim: Sozluk['takvim'] = {
     ekleyin: cogul({ one: 'Ku dar jadwalka ({n} maalin)', other: 'Ku dar jadwalka ({n} maalmood)' }),
     silin: 'Tirtir dhacdooyinka',
     bilgi: 'Mar kasta oo aad ku darto, dhacdooyinkii hore ee barnaamijkan waa la tirtiraa oo dib ayaa loo qoraa.',
-    rizaBaslik: 'Gelitaanka jadwalkaaga',
-    rizaMaddeler: {
-      ekler: 'Wuxuu ku daraa waqtiyada salaadda jadwalka aad doorato.',
-      siler: 'Wuxuu tirtiraa oo kaliya dhacdooyinka uu ku daray.',
-      cihaz: 'Wax walba waxay ku haraan qalabkaaga.',
-    },
-    simdiDegil: 'Hadda maya',
     eklendi: 'Waa lagu daray jadwalkaaga',
     vakitlerinizTakvimde: 'Waqtiyada salaaddaadu waxay ku jiraan jadwalkaaga.',
     eklenecekYok: 'Ma jiraan salaado la darayo; kor ka shid mid.',

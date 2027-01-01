@@ -6,7 +6,7 @@
  * testlerinden taşındı.
  *
  * Ölçülenler: köprü yoksa açıklayıcı boş durum; açmak "Her zaman" konum izni
- * yoksa ÖNCE açıklama (Prominent Disclosure) gösterir; yer satırında "cami değil"
+ * izni ortak karttan (`izinAl`) geçirir; yer satırında "cami değil"
  * native'e doğru kaydı yazar; Namaz modu erişimi yoksa rehber çıkar.
  */
 import React from 'react';
@@ -17,6 +17,8 @@ import { useAppSelector } from '../../store/hooks';
 import { useRenkler } from '../../../core/theme';
 import * as kopru from '../../../../modules/expo-cami-geofence/src';
 
+const mockIzinAl = jest.fn(async (..._a: unknown[]) => true);
+jest.mock('../../components/izin/izinAl', () => ({ izinAl: (...a: unknown[]) => mockIzinAl(...a), modalKapansin: async () => undefined, izinHostuBagla: () => () => undefined }));
 jest.mock('../../store/hooks');
 jest.mock('../../../core/theme', () => ({ useRenkler: jest.fn(), useTema: () => ({ koyuMu: false }) }));
 jest.mock('../../hooks/useDonanimGeriTusu', () => ({ useDonanimGeriTusu: jest.fn() }));
@@ -131,12 +133,13 @@ describe('NamazdaSessizSayfasi — Camiye girince', () => {
         expect(e.queryByTestId('camideyim-ana')).toBeNull();
     });
 
-    it('"Her zaman" izni yoksa açmak ÖNCE açıklamayı gösterir; native henüz yazılmaz', async () => {
+    it('"Her zaman" izni verilmezse native yazılmaz', async () => {
         L.getBackgroundPermissionsAsync.mockResolvedValue({ status: 'denied' } as never);
+        mockIzinAl.mockResolvedValueOnce(false);
         const e = render(<NamazdaSessizSayfasi />);
         await bosalt();
         fireEvent(e.getByLabelText('Camiye girince'), 'valueChange', true);
-        await waitFor(() => expect(e.getByText('Camideyim için Konum')).toBeTruthy());
+        await waitFor(() => expect(mockIzinAl).toHaveBeenCalledWith('cami'));
         expect(k.ayarlariYaz).not.toHaveBeenCalled();
     });
 
@@ -544,15 +547,13 @@ describe('NamazdaSessizSayfasi — Namaz vakitlerinde', () => {
         await waitFor(() => expect(k.namazModuAyarlariniYaz).toHaveBeenCalledWith(expect.objectContaining({ cuma: false })));
     });
 
-    it('erişim yoksa uyarı ve rehber; rehberden ayar ekranı açılır', async () => {
+    it('erişim yoksa uyarı çıkar; düğme ortak kartı açar, verilince etkin mod yeniden kurulur', async () => {
         k.namazModuDurumu.mockResolvedValue({ ...MOD_DURUMU, erisim: false });
-        k.erisimAyariniAc.mockResolvedValue('acildi');
         const e = render(<NamazdaSessizSayfasi />);
         await waitFor(() => expect(e.getByTestId('namaz-modu-erisim-uyarisi')).toBeTruthy());
         fireEvent.press(e.getByLabelText('Erişim verin'));
-        await waitFor(() => expect(e.getByTestId('namaz-modu-rehberi')).toBeTruthy());
-        fireEvent.press(e.getByLabelText('Erişim ayarını açın'));
-        await waitFor(() => expect(k.erisimAyariniAc).toHaveBeenCalled());
+        await waitFor(() => expect(mockIzinAl).toHaveBeenCalledWith('dnd'));
+        await waitFor(() => expect(k.namazModuAyarlariniYaz).toHaveBeenCalledWith(expect.objectContaining({ etkin: true })));
     });
 
     it('kural telefonun ayarından kapatılmışsa uyarı çıkar, düğme mod ayarına götürür', async () => {
@@ -614,20 +615,23 @@ describe('NamazdaSessizSayfasi — Namaz vakitlerinde', () => {
         expect(k.namazModuAyarlariniYaz).not.toHaveBeenCalledWith(expect.objectContaining({ etkin: false }));
     });
 
-    it('etkinleştirme erişim yüzünden kurulamazsa rehber kendiliğinden açılır', async () => {
+    it('etkinleştirme erişim yüzünden kurulamazsa ortak kart açılır; verilmezse bir daha denenmez', async () => {
         k.namazModuDurumu.mockResolvedValue({
             ...MOD_DURUMU,
             erisim: false,
             ayarlar: { ...MOD_DURUMU.ayarlar, etkin: false },
         });
         k.namazModuAyarlariniYaz.mockResolvedValue('erisimYok');
+        mockIzinAl.mockResolvedValueOnce(false);
         const e = render(<NamazdaSessizSayfasi />);
         await bosalt();
         fireEvent(e.getByLabelText('Namaz vakitlerinde'), 'valueChange', true);
-        await waitFor(() => expect(e.getByTestId('namaz-modu-rehberi')).toBeTruthy());
+        await waitFor(() => expect(mockIzinAl).toHaveBeenCalledWith('dnd'));
+        await bosalt();
+        expect(k.namazModuAyarlariniYaz).toHaveBeenCalledTimes(1);
     });
 
-    it('REGRESYON (iç test): erişim VARKEN kural kurulamazsa rehber AÇILMAZ, bilgi verilir', async () => {
+    it('REGRESYON (iç test): erişim VARKEN kural kurulamazsa döngüye girmeden bilgi verilir', async () => {
         const { kisaBildirimGoster } = jest.requireMock('../../components/common/KisaBildirim');
         k.namazModuDurumu.mockResolvedValue({ ...MOD_DURUMU, ayarlar: { ...MOD_DURUMU.ayarlar, etkin: false } });
         k.namazModuAyarlariniYaz.mockResolvedValue('erisimYok');
@@ -635,22 +639,6 @@ describe('NamazdaSessizSayfasi — Namaz vakitlerinde', () => {
         await bosalt();
         fireEvent(e.getByLabelText('Namaz vakitlerinde'), 'valueChange', true);
         await waitFor(() => expect(kisaBildirimGoster).toHaveBeenCalledWith(expect.stringContaining('kurulamadı'), true));
-        expect(e.queryByTestId('namaz-modu-rehberi')).toBeNull();
-        expect(k.erisimAyariniAc).not.toHaveBeenCalled();
-    });
-
-    it('erişim ekranı "zatenVar" derse Ayarlar açılmaz, etkin mod yeniden kurulur', async () => {
-        k.namazModuDurumu.mockResolvedValue({ ...MOD_DURUMU, erisim: false });
-        k.erisimAyariniAc.mockResolvedValue('zatenVar');
-        const e = render(<NamazdaSessizSayfasi />);
-        await waitFor(() => expect(e.getByTestId('namaz-modu-erisim-uyarisi')).toBeTruthy());
-        fireEvent.press(e.getByLabelText('Erişim verin'));
-        await waitFor(() => expect(e.getByTestId('namaz-modu-rehberi')).toBeTruthy());
-        fireEvent.press(e.getByLabelText('Erişim ayarını açın'));
-        await waitFor(() =>
-            expect(k.namazModuAyarlariniYaz).toHaveBeenCalledWith(expect.objectContaining({ etkin: true }))
-        );
-        expect(e.queryByTestId('namaz-modu-rehberi')).toBeNull();
     });
 });
 
@@ -723,15 +711,6 @@ describe('NamazdaSessizSayfasi — İngilizce', () => {
         c.unmount();
         e.unmount();
         platform.restore();
-    });
-
-    it('Namaz modu erişim rehberi İngilizce', async () => {
-        k.namazModuDurumu.mockResolvedValue({ ...MOD_DURUMU, erisim: false });
-        const e = render(<NamazdaSessizSayfasi />);
-        await waitFor(() => expect(e.getByTestId('namaz-modu-erisim-uyarisi')).toBeTruthy());
-        fireEvent.press(e.getByLabelText('Grant access'));
-        await waitFor(() => expect(e.getByTestId('namaz-modu-rehberi')).toBeTruthy());
-        expect(kalan(e.toJSON())).toEqual([]);
     });
 
     it('Camilerim haritası: ipucu, lejant, yer paneli ve ekleme paneli İngilizce', async () => {

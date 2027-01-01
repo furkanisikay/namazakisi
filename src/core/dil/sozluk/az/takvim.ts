@@ -4,23 +4,6 @@ import type { Sozluk } from '../tr';
 /** Təqvim: "event" = tədbir. İnterfeys "siz". */
 export const takvim: Sozluk['takvim'] = {
   etkinlikBasligi: '{ad} namazı',
-  riza: {
-    maddeler: {
-      saatler: 'Təqvimlərinizdəki tədbirlərin yalnız başlama və bitmə saatları, "bütün gün" və "məşğul" məlumatı oxunur.',
-      ad: 'Tədbirin adı standart olaraq bildirişdə göstərilmir; "{etkinlik}" yazılır. Adı göstərməyi özünüz aça bilərsiniz; açsanız, ad bildirişlə birlikdə kilid ekranında və bildirişləri əks etdirən saat, qolbaq və ya oxşar tətbiqlərdə də görünə bilər. Səsli oxumada və həqiqi siqnal ekranında ad heç vaxt göstərilmir.',
-      cihaz: 'Əməliyyat yalnız bu cihazda aparılır. Təqvim məlumatlarınız saxlanılmır, ehtiyat nüsxəyə düşmür və heç yerə göndərilmir.',
-      kapatma: 'Xəbərdarlığı istədiyiniz an söndürə bilərsiniz; təqvim icazəsini sistem parametrlərindən də geri ala bilərsiniz.',
-    },
-    vazgecin: 'Ləğv edin',
-    baslik: 'Təqviminiz oxunsun?',
-    altBaslik: 'Təqvim üst-üstə düşməsi xəbərdarlığı üçün lazımdır',
-    aciklama:
-      'Bir tədbir bitəndə vaxtın çıxmasına çox az qalırsa, sizi əvvəlcədən xəbərdar edə bilməyimiz üçün cihazınızdakı təqvimlərə baxmalıyıq.',
-    izinNotu: 'Qəbul etdikdə sistem sizdən təqvim icazəsi istəyəcək.',
-    vazgec: 'Ləğv et',
-    kabulEtiketi: 'Qəbul edirəm, təqvim icazəsini istəyin',
-    kabul: 'Qəbul edirəm',
-  },
   cakisma: {
     yonGerekce: 'Xəbərdarlıq tədbirinizdən əvvəl gəlir; istiqamət tədbirin saatından asılıdır.',
     baslik: 'Təqvim üst-üstə düşməsi',
@@ -52,9 +35,6 @@ export const takvim: Sozluk['takvim'] = {
     takvimListeHata: 'Təqvimlər oxunmadı.',
     yakinEtkinlik: '7 gündə tədbir: {n}',
     yakinEtkinlikYok: '7 gündə tədbir yoxdur',
-    izinYokBaslik: 'Təqvim icazəsi verilmədi',
-    izinYokTekrar: 'Xəbərdarlığın işləməsi üçün təqvim icazəsi lazımdır. İcazə pəncərəsində "İcazə verin" seçə bilərsiniz.',
-    izinYokAyarlar: 'Xəbərdarlığın işləməsi üçün təqvim icazəsi lazımdır. İcazəni tətbiq parametrlərindən, İcazələr > Təqvim bölməsindən verə bilərsiniz.',
   },
   bilesen: {
     bildirimiKapatin: 'Bildirişi bağlayın',
@@ -177,13 +157,6 @@ export const takvim: Sozluk['takvim'] = {
     ekleyin: cogul({ one: 'Təqvimə əlavə edin ({n} gün)', other: 'Təqvimə əlavə edin ({n} gün)' }),
     silin: 'Tədbirləri silin',
     bilgi: 'Hər əlavə etmədə bu tətbiqin köhnə tədbirləri silinib yenidən yazılır.',
-    rizaBaslik: 'Təqviminizə giriş',
-    rizaMaddeler: {
-      ekler: 'Seçdiyiniz təqvimə namaz vaxtlarını əlavə edir.',
-      siler: 'Yalnız özünün əlavə etdiyi tədbirləri silir.',
-      cihaz: 'Hər şey cihazınızda qalır.',
-    },
-    simdiDegil: 'İndi yox',
     eklendi: 'Təqviminizə əlavə olundu',
     vakitlerinizTakvimde: 'Namaz vaxtlarınız təqviminizdədir.',
     eklenecekYok: 'Əlavə ediləcək vaxt yoxdur; yuxarıdan bir vaxtı açın.',

@@ -123,7 +123,6 @@ export const cihaz: Sozluk['cihaz'] = {
     eklenmedi: 'Inte tillagd. Du kan uppdatera koden och försöka igen.',
     yabanciKod: 'Den här QR-koden tillhör inte Namaz Akışı. Öppna ”Visa en kod på den här enheten” på den andra enheten.',
     tvKodu: 'Den här koden tillhör en tv. Lägg till tv:n från Mina enheter › Lägg till en tv.',
-    kameraIzni: 'Kamerabehörighet behövs för att skanna koden. Slå på kameran i telefonens inställningar.',
     kameraYok: 'Kameran kunde inte öppnas på den här enheten.',
     agYokIkisi: 'Den här enheten verkar inte vara ansluten till ett lokalt nätverk. Båda enheterna måste vara i samma wifi.',
     ekleyinDokunun: 'Tryck på ”Lägg till” på {ad}…',
@@ -164,7 +163,6 @@ export const cihaz: Sozluk['cihaz'] = {
       eskiTv:
         'Namaz Akışı på tv:n är inte uppdaterad. Uppdatera den från Google Play på tv:n; tills dess kan du överföra din plats med den 7-siffriga koden nedan.',
       tarayiciYok: 'Kameran kunde inte öppnas på den här telefonen. Ange den 7-siffriga koden nedan på tv:n.',
-      kameraIzniYok: 'Kamerabehörighet behövs för att skanna koden. Slå på kameran i telefonens inställningar eller ange den 7-siffriga koden nedan på tv:n.',
     },
     eklendiErisim: '{ad} har lagts till',
     giris:

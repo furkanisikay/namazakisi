@@ -50,9 +50,6 @@ export const kible: Sozluk['kible'] = {
     izinMetin:
       "Atsangano mahitsy ny findainao ary jereo manodidina; miseho eo amin'ny lalan'ny Kibla ny marika Kaaba. Mila alalana amin'ny fakantsary izany; tsy voarakitra ny sary ary tsy miala amin'ny findainao mihitsy.",
     kamerayiAcin: 'Alefaso ny fakantsary',
-    izinKapaliBaslik: "Tsy mandeha ny alalana amin'ny fakantsary",
-    izinKapaliMetin: "Afaka manome alalana amin'ny fakantsary ao amin'ny Fikirana ianao ho an'ny fijerena amin'ny fakantsary. Mandeha na tsy misy izany aza ny kompà.",
-    ayarlariAcin: 'Sokafy ny Fikirana',
     acilamadiBaslik: 'Tsy nety nisokatra ny fakantsary',
     acilamadiMetin: "Tsy azo ampiasaina ny fakantsary amin'izao. Afaka mahita ny Kibla amin'ny kompà ianao.",
     hesaplaniyor: 'Tadiavina ny lalana…',

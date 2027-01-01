@@ -23,11 +23,6 @@ export const konum: Sozluk['konum'] = {
     butonIpucu: 'Kuhaon ang inyong karon nga lokasyon ug i-update ang mga oras sa Salah alang niini',
   },
   ayarlar: {
-    izinGerekli: 'Kinahanglan ang pagtugot',
-    izinGerekliMesaj:
-      'Wala gitugoti ang lokasyon sa background. Sa mga setting sa sistema, adto sa "Location" ug i-on ang "Allow all the time".',
-    izinYokIos: "Okay ra: ma-refresh ang inyong lokasyon matag abli ninyo sa app. Kon gusto ninyo nga ma-update bisan sirado ang app, himoa nga \"Always\" ang pagtugot sa lokasyon sa Settings.",
-    ayarlaraGit: 'Adto sa mga setting',
     hataBaslik: 'Adunay sayop',
     takipHatasi: 'Adunay sayop samtang gi-set up ang pagsubay sa lokasyon. Sulayi pag-usab.',
     azOnce: 'Na-update karon lang',
@@ -107,46 +102,5 @@ export const konum: Sozluk['konum'] = {
     ilceSayisi: cogul({ one: '{n} ka distrito ang nalista', other: '{n} ka distrito ang nalista' }),
     sonucYok: 'Walay resulta alang sa "{arama}"',
     ilceVerisiYok: 'Walay datos sa distrito alang niining probinsya',
-  },
-  izin: {
-    onPlan: {
-      baslik: 'Paggamit sa datos sa lokasyon',
-      altBaslik: 'Una kamo mopadayon, susiha kung giunsa paggamit ang impormasyon sa inyong lokasyon.',
-      maddeler: [
-        { baslik: 'Mga oras sa Salah', aciklama: 'Ang mga coordinate sa GPS gamiton lang sa pagkuwenta sa mga oras sa Salah sa inyong nahimutangan.' },
-        { baslik: 'Direksyon sa Qibla', aciklama: 'Ang latitude ug longitude gamiton aron husto nga itumong ang kompas sa Qibla ngadto sa Kaaba.' },
-        { baslik: 'Sa inyong device lang', aciklama: 'Ang inyong datos giproseso ug gitipigan sa inyong device lang. Dili kini ipadala sa among mga server o ipaambit sa ikatulong partido.' },
-        { baslik: 'Walay ad o analytics', aciklama: 'Ang datos sa lokasyon dili gayod gamiton alang sa advertising, pagsubay o analytics.' },
-      ],
-      kabulButonMetni: 'Padayon ug ablihi ang screen sa pagtugot',
-      reddetButonMetni: 'Dili karon',
-    },
-    kapatIos: "Ma-off ninyo kini sa app o usbon ang pagtugot sa lokasyon sa iPhone Settings → Namaz Akışı → Location.",
-    yedekIos: "Kon mag-backup mo sa inyong telepono, naa usab kini sa inyong kaugalingong backup.",
-    arkaPlan: {
-      baslik: 'Paggamit sa lokasyon sa background',
-      altBaslik: 'Una ma-on ang awtomatikong pag-update samtang nagbiyahe, susiha kung giunsa paggamit ang datos sa lokasyon sa background.',
-      maddeler: [
-        { baslik: 'Awtomatikong pag-update samtang nagbiyahe', aciklama: 'Bisan sirado ang app, hilom nga ma-update ang mga oras sa Salah alang sa inyong lokasyon kon mobiyahe kamo tali sa mga siyudad.' },
-        { baslik: 'Pagpalihok nga mahigalaon sa baterya', aciklama: 'Mopalihok sumala sa sensitivity nga inyong gipili (2–10 km / 5–30 min); dili padayon nga basahon ang GPS.' },
-        { baslik: 'Mode sa Salah inig sulod sa masjid', aciklama: 'Kon i-on ninyo ang Anaa sa masjid, mahibaloan sa app nga anaa kamo sa masjid duol sa oras sa Salah ug i-on ang Mode sa Salah sa inyong telepono.' },
-        { baslik: 'Giproseso sa inyong device lang', aciklama: 'Ang datos sa lokasyon nga nakolekta sa background gamiton lang sa inyong device; dili kini ipadala sa among mga server o ipaambit sa ikatulong partido.' },
-        { baslik: 'I-off bisan kanus-a', aciklama: 'Ma-off ninyo kini sa app o bawion ang pagtugot nga "Allow all the time" sa Android Settings → Apps → Permissions.' },
-      ],
-      kabulButonMetni: 'Padayon ug ablihi ang screen sa pagtugot',
-      reddetButonMetni: 'Kanselaha',
-    },
-    camideyim: {
-      baslik: 'Lokasyon alang sa Anaa sa masjid',
-      altBaslik: 'Aron ma-on ang Mode sa Salah inig sulod ninyo sa masjid, kinahanglang "Allow all the time" ang pagtugot sa lokasyon. Una kamo mopadayon, susiha kung giunsa kini paggamit.',
-      maddeler: [
-        { baslik: 'Mode sa Salah inig sulod sa masjid', aciklama: 'Bisan sirado ang app, mahibaloan sa app nga mipabilin kamo og pipila ka minuto sa masjid duol sa oras sa Salah ug i-on ang Mode sa Salah sa inyong telepono.' },
-        { baslik: 'Dili padayon nga basahon ang lokasyon', aciklama: 'Ang kaugalingong serbisyo sa lokasyon sa inyong telepono ang mobantay sa palibot sa duol nga mga masjid; usa ra ka pagbasa ang buhaton sa app kon naghulat kamo sa masjid.' },
-        { baslik: 'Giproseso sa inyong device lang', aciklama: 'Kung asang masjid kamo moadto magpabilin sa inyong telepono; dili kini ipadala sa among mga server o ipaambit sa ikatulong partido.' },
-        { baslik: 'I-off bisan kanus-a', aciklama: 'Ma-off ninyo kini sa mga setting sa Anaa sa masjid o bawion ang pagtugot nga "Allow all the time" sa Android Settings → Apps → Permissions.' },
-      ],
-      kabulButonMetni: 'Padayon ug ablihi ang screen sa pagtugot',
-      reddetButonMetni: 'Kanselaha',
-    },
   },
 };

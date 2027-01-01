@@ -124,7 +124,6 @@ export const cihaz: Sozluk['cihaz'] = {
     eklenmedi: 'Non aggiunto. Può aggiornare il codice e riprovare.',
     yabanciKod: 'Questo codice QR non appartiene a Namaz Akışı. Sull’altro dispositivo apra «Mostrare un codice su questo dispositivo».',
     tvKodu: 'Questo codice appartiene a una TV. Aggiunga la TV da I miei dispositivi › Aggiungere una TV.',
-    kameraIzni: 'Per scansionare il codice serve l’autorizzazione alla fotocamera. Attivi la fotocamera nelle impostazioni del telefono.',
     kameraYok: 'Impossibile aprire la fotocamera su questo dispositivo.',
     agYokIkisi: 'Questo dispositivo non sembra collegato a una rete locale. I due dispositivi devono essere sulla stessa rete Wi-Fi.',
     ekleyinDokunun: 'Tocchi «Aggiungere» su {ad}…',
@@ -165,7 +164,6 @@ export const cihaz: Sozluk['cihaz'] = {
       eskiTv:
         'Namaz Akışı sulla TV non è aggiornata. La aggiorni da Google Play sulla TV; nel frattempo può trasferire la posizione con il codice di 7 cifre qui sotto.',
       tarayiciYok: 'Impossibile aprire la fotocamera su questo telefono. Inserisca sulla TV il codice di 7 cifre qui sotto.',
-      kameraIzniYok: 'Per scansionare il codice serve l’autorizzazione alla fotocamera. Attivi la fotocamera nelle impostazioni del telefono o inserisca sulla TV il codice di 7 cifre qui sotto.',
     },
     eklendiErisim: '{ad} aggiunta',
     giris:

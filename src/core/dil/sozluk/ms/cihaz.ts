@@ -123,7 +123,6 @@ export const cihaz: Sozluk['cihaz'] = {
     eklenmedi: 'Tidak ditambah. Anda boleh memuat semula kod dan mencuba lagi.',
     yabanciKod: 'Kod QR ini bukan milik Namaz Akışı. Pada peranti lain, buka “Tunjukkan kod pada peranti ini”.',
     tvKodu: 'Kod ini milik sebuah TV. Tambah TV dari Peranti saya › Tambah TV.',
-    kameraIzni: 'Kebenaran kamera diperlukan untuk mengimbas kod. Hidupkan kamera dalam tetapan telefon anda.',
     kameraYok: 'Kamera tidak dapat dibuka pada peranti ini.',
     agYokIkisi: 'Peranti ini nampaknya tidak bersambung ke rangkaian setempat. Kedua-dua peranti mesti berada pada Wi-Fi yang sama.',
     ekleyinDokunun: 'Ketik “Tambah” pada {ad}…',
@@ -164,7 +163,6 @@ export const cihaz: Sozluk['cihaz'] = {
       eskiTv:
         'Namaz Akışı pada TV sudah lama. Kemas kininya dari Google Play pada TV; sementara itu anda boleh memindahkan lokasi dengan kod 7 digit di bawah.',
       tarayiciYok: 'Kamera tidak dapat dibuka pada telefon ini. Masukkan kod 7 digit di bawah pada TV.',
-      kameraIzniYok: 'Kebenaran kamera diperlukan untuk mengimbas kod. Hidupkan kamera dalam tetapan telefon anda atau masukkan kod 7 digit di bawah pada TV.',
     },
     eklendiErisim: '{ad} ditambah',
     giris:

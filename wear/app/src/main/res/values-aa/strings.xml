@@ -157,4 +157,6 @@
     <string name="telefonda_acildi">Sinni telefoonal fakime</string>
     <string name="telefona_ulasilamadi">Sinni telefoon ma geyimta</string>
     <string name="pil_vakte_yetmeyebilir">Saaqatih battari ceeltam geytima. Sinni telefoon siinih luk gexa.</string>
+    <string name="izin_baslik">Salat wakti cultek ixxiga</string>
+    <string name="izin_devam">Gexa</string>
 </resources>

@@ -38,7 +38,7 @@ jest.mock('expo-calendar/legacy', () => ({
 }));
 
 import { TakvimCakismaServisi, takvimCakismaTeslimcisiniAyarla } from '../TakvimCakismaServisi';
-import { takvimIzinDurumunuOku, takvimIzniIste } from '../TakvimEtkinlikOkuyucu';
+import { takvimIzinDurumunuOku } from '../TakvimEtkinlikOkuyucu';
 import { DEPOLAMA_ANAHTARLARI } from '../../../core/constants/UygulamaSabitleri';
 import { UYGULAMA_TAKVIM_NOTU } from '../../../core/takvimCakisma/takvimCakismaAyarlari';
 import { gurubKerahatiBaslangiciMs } from '../../../core/vakit/kerahat';
@@ -321,11 +321,10 @@ describe('TakvimCakismaServisi', () => {
 });
 
 describe('TakvimEtkinlikOkuyucu izin yardımcıları', () => {
-    it('durum sorgusu diyalog açmaz; isteme yalnız açıkça çağrılınca', async () => {
+    it('durum sorgusu diyalog açmaz', async () => {
         mockIzin.mockResolvedValue({ status: 'undetermined' });
         await expect(takvimIzinDurumunuOku()).resolves.toBe('verilmedi');
         expect(mockIzinIste).not.toHaveBeenCalled();
-        await expect(takvimIzniIste()).resolves.toEqual({ verildi: true, tekrarSorulabilir: true });
         mockIzin.mockRejectedValue(new Error('x'));
         await expect(takvimIzinDurumunuOku()).resolves.toBe('bilinmiyor');
     });

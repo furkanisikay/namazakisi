@@ -157,4 +157,6 @@
     <string name="telefonda_acildi">ಫೋನ್‌ನಲ್ಲಿ ತೆರೆಯಲಾಗಿದೆ</string>
     <string name="telefona_ulasilamadi">ನಿಮ್ಮ ಫೋನ್ ತಲುಪಲಾಗುತ್ತಿಲ್ಲ</string>
     <string name="pil_vakte_yetmeyebilir">ವಾಚ್‌ನ ಬ್ಯಾಟರಿ ಕಡಿಮೆಯಾಗುತ್ತಿದೆ. ಫೋನ್ ಜೊತೆಯಲ್ಲಿಡಿ.</string>
+    <string name="izin_baslik">ನಮಾಝ್ ಸಮಯವಾದಾಗ ತಿಳಿಯಿರಿ</string>
+    <string name="izin_devam">ಮುಂದುವರಿಸಿ</string>
 </resources>

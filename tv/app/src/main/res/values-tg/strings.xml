@@ -198,4 +198,7 @@
     <string name="tesbih_subhanallah">Субҳоналлоҳ</string>
     <string name="tesbih_elhamdulillah">Алҳамдулиллоҳ</string>
     <string name="tesbih_allahuekber">Аллоҳу акбар</string>
+    <string name="izin_baslik">Вақтҳо мувофиқи ҷои Шумо</string>
+    <string name="izin_cumle">Макони Шумо барои ёфтани вақтҳои намоз ва қибла истифода мешавад.</string>
+    <string name="izin_devam">Идома</string>
 </resources>

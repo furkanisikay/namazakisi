@@ -50,9 +50,6 @@ export const kible: Sozluk['kible'] = {
     izinMetin:
       'Sostenga el teléfono en vertical y mire a su alrededor; la marca de la Kaaba aparece en la dirección de la alquibla. Para ello se necesita el permiso de la cámara; la imagen no se guarda ni sale de su teléfono.',
     kamerayiAcin: 'Activar la cámara',
-    izinKapaliBaslik: 'El permiso de la cámara está desactivado',
-    izinKapaliMetin: 'Puede activar el permiso de la cámara en Ajustes para la vista de cámara. La brújula funciona sin ese permiso.',
-    ayarlariAcin: 'Abrir ajustes',
     acilamadiBaslik: 'No se pudo abrir la cámara',
     acilamadiMetin: 'La cámara no está disponible en este momento. Puede encontrar la alquibla con la brújula.',
     hesaplaniyor: 'Calculando la dirección…',

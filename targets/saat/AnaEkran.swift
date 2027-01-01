@@ -71,7 +71,6 @@ struct AnaEkran: View {
         .onChange(of: evre) { _, yeni in
             guard yeni == .active else { return }
             baglanti.baslat()
-            SaatHatirlatici.paylasilan.izinIste()
             SaatHatirlatici.paylasilan.tazele()
             // watchOS: akilli alarm oturumu YALNIZ etkin uygulamada kurulabilir.
             uyandirici.kur()
@@ -129,6 +128,9 @@ private struct SimdiEkrani: View {
     @State private var secim: Int?
     /// Az once isaretlenen vakit: dua ve "Geri al" bu surede durur
     @State private var kabul: SaatSahneSatiri?
+    /// Bildirim izni hic sorulmadi: sistem penceresinden once aciklama durur
+    @State private var izinSor = false
+    @Environment(\.scenePhase) private var evre
     @State private var tac = 0.0
     @State private var biriktirici = TacBiriktirici(esik: 1)
 
@@ -177,6 +179,8 @@ private struct SimdiEkrani: View {
                 Group {
                     if let kabul {
                         kabulIcerigi(kabul)
+                    } else if izinSor, e != nil {
+                        izinIcerigi
                     } else if let e {
                         anIcerigi(e)
                     } else {
@@ -211,6 +215,9 @@ private struct SimdiEkrani: View {
                 SaatSahne.satirlar(v.durum, simdiMs: SaatDeposu.simdiMs()).first { $0.tarih == tarih && $0.vakit == vakit }
             }
             if let satir, satir.isaretlenebilir { isaretle(satir) } else { WKInterfaceDevice.current().play(.failure) }
+        }
+        .task(id: evre) {
+            if evre == .active { izinSor = await SaatHatirlatici.paylasilan.izinSorulacakMi() }
         }
         .task(id: secim) {
             guard secim != nil, await bekle(Self.secimSaniye) else { return }
@@ -323,6 +330,18 @@ private struct SimdiEkrani: View {
         AltSira {
             SahneDugmesi(simge: "arrow.uturn.backward", etiket: sm.geriAl, aciklama: sm.geriAl) { geriAl(s) }
                 .frame(width: Olcu.en(60))
+        }
+    }
+
+    /// Apple kurali: pencereden onceki ekranda tek dugme, o da pencereyi acar.
+    @ViewBuilder
+    private var izinIcerigi: some View {
+        YaziBlogu(aciklama: sm.izinBaslik) { SahneYazisi(metin: sm.izinBaslik, boy: 11, satir: 4) }
+        AltSira {
+            SahneDugmesi(simge: "bell.fill", etiket: sm.izinDevam, tur: .ana, aciklama: sm.izinDevam) {
+                izinSor = false
+                SaatHatirlatici.paylasilan.izinIste()
+            }
         }
     }
 

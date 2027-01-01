@@ -23,11 +23,6 @@ export const konum: Sozluk['konum'] = {
     butonIpucu: 'Rileva la posizione attuale e aggiorna gli orari di preghiera',
   },
   ayarlar: {
-    izinGerekli: 'Serve un’autorizzazione',
-    izinGerekliMesaj:
-      'L’autorizzazione alla posizione in background non è stata concessa. Nelle impostazioni di sistema, vada su «Posizione» e attivi «Consenti sempre».',
-    izinYokIos: "Nessun problema: la posizione viene aggiornata ogni volta che apre l’app. Per aggiornarla anche ad app chiusa, imposti l’autorizzazione alla posizione su «Sempre» in Impostazioni.",
-    ayarlaraGit: 'Andare alle impostazioni',
     hataBaslik: 'Qualcosa non ha funzionato',
     takipHatasi: 'Si è verificato un problema durante l’impostazione del monitoraggio della posizione. Riprovi.',
     azOnce: 'Aggiornata poco fa',
@@ -107,46 +102,5 @@ export const konum: Sozluk['konum'] = {
     ilceSayisi: cogul({ one: '{n} distretto in elenco', many: '{n} di distretti in elenco', other: '{n} distretti in elenco' }),
     sonucYok: 'Nessun risultato per «{arama}»',
     ilceVerisiYok: 'Nessun dato sui distretti per questa provincia',
-  },
-  izin: {
-    onPlan: {
-      baslik: 'Uso dei dati di posizione',
-      altBaslik: 'Prima di continuare, veda come verranno usate le informazioni sulla sua posizione.',
-      maddeler: [
-        { baslik: 'Orari di preghiera', aciklama: 'Le coordinate GPS servono solo a calcolare gli orari di preghiera per il luogo in cui si trova.' },
-        { baslik: 'Direzione della qibla', aciklama: 'Latitudine e longitudine servono a orientare correttamente la bussola della qibla verso la Kaaba.' },
-        { baslik: 'Solo sul suo dispositivo', aciklama: 'I suoi dati vengono elaborati e conservati solo sul dispositivo. Non vengono inviati ai nostri server né condivisi con terzi.' },
-        { baslik: 'Nessuna pubblicità o analisi', aciklama: 'I dati di posizione non vengono mai usati per pubblicità, tracciamento o analisi.' },
-      ],
-      kabulButonMetni: 'Continuare e aprire la schermata di autorizzazione',
-      reddetButonMetni: 'Non ora',
-    },
-    kapatIos: "Può disattivare questa funzione nell’app o modificare l’autorizzazione alla posizione in Impostazioni dell’iPhone → Namaz Akışı → Posizione.",
-    yedekIos: "Se esegue il backup del telefono, sono presenti anche nel suo backup personale.",
-    arkaPlan: {
-      baslik: 'Uso della posizione in background',
-      altBaslik: 'Prima di attivare gli aggiornamenti automatici in viaggio, veda come verranno usati i dati di posizione in background.',
-      maddeler: [
-        { baslik: 'Aggiornamenti automatici in viaggio', aciklama: 'Anche quando l’app è chiusa, gli orari di preghiera vengono aggiornati silenziosamente per la sua posizione quando si sposta tra città.' },
-        { baslik: 'Attivazione che risparmia batteria', aciklama: 'Si attiva secondo il profilo di sensibilità scelto (2–10 km / 5–30 min); il GPS non viene letto di continuo.' },
-        { baslik: 'Modalità preghiera all’ingresso in moschea', aciklama: 'Se attiva la funzione In moschea, l’app rileva che si trova in una moschea vicino all’orario di preghiera e attiva la modalità preghiera del telefono.' },
-        { baslik: 'Elaborati solo sul suo dispositivo', aciklama: 'I dati di posizione raccolti in background vengono usati solo sul dispositivo; non vengono inviati ai nostri server né condivisi con terzi.' },
-        { baslik: 'Disattivabile in qualsiasi momento', aciklama: 'Può disattivare questa funzione nell’app o revocare l’autorizzazione «Consenti sempre» in Impostazioni di Android → App → Autorizzazioni.' },
-      ],
-      kabulButonMetni: 'Continuare e aprire la schermata di autorizzazione',
-      reddetButonMetni: 'Annullare',
-    },
-    camideyim: {
-      baslik: 'Posizione per In moschea',
-      altBaslik: 'Perché la modalità preghiera si attivi quando entra in moschea, l’autorizzazione alla posizione deve essere «Consenti sempre». Prima di continuare, veda come viene usata.',
-      maddeler: [
-        { baslik: 'Modalità preghiera all’ingresso in moschea', aciklama: 'Anche quando l’app è chiusa, l’app rileva una sosta di qualche minuto in una moschea vicino all’orario di preghiera e attiva la modalità preghiera del telefono.' },
-        { baslik: 'La posizione non viene letta di continuo', aciklama: 'Il servizio di localizzazione del telefono sorveglia l’area intorno alle moschee vicine; l’app fa una sola lettura solo quando lei attende in una moschea.' },
-        { baslik: 'Elaborata solo sul suo dispositivo', aciklama: 'La moschea che frequenta resta sul telefono; non viene inviata ai nostri server né condivisa con terzi.' },
-        { baslik: 'Disattivabile in qualsiasi momento', aciklama: 'Può disattivarla nelle impostazioni di In moschea o revocare l’autorizzazione «Consenti sempre» in Impostazioni di Android → App → Autorizzazioni.' },
-      ],
-      kabulButonMetni: 'Continuare e aprire la schermata di autorizzazione',
-      reddetButonMetni: 'Annullare',
-    },
   },
 };

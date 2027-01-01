@@ -49,9 +49,6 @@ export const kible: Sozluk['kible'] = {
     izinMetin:
       'Ipatindog ang telepono ug tan-aw sa palibot; makita ang marka sa Kaaba sa direksyon sa Qibla. Kinahanglan kini og pagtugot sa kamera; dili irekord ang hulagway ug dili kini mogawas sa inyong telepono.',
     kamerayiAcin: 'I-on ang kamera',
-    izinKapaliBaslik: 'Naka-off ang pagtugot sa kamera',
-    izinKapaliMetin: 'Mahimo ninyong tugotan ang kamera sa Mga setting alang sa view sa kamera. Molihok ang kompas bisan wala kini.',
-    ayarlariAcin: 'Ablihi ang Mga setting',
     acilamadiBaslik: 'Dili maablihan ang kamera',
     acilamadiMetin: 'Dili magamit ang kamera karon. Makit-an ninyo ang Qibla gamit ang kompas.',
     hesaplaniyor: 'Gipangita ang direksyon…',

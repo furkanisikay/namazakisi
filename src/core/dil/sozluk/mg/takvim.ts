@@ -3,23 +3,6 @@ import type { Sozluk } from '../tr';
 
 export const takvim: Sozluk['takvim'] = {
   etkinlikBasligi: 'Soalat {ad}',
-  riza: {
-    maddeler: {
-      saatler: "Ny ora fanombohana sy fiafaran'ny hetsika ao amin'ny tetiandronao ihany no vakiana, sy ny hoe « tontolo andro » na « sahirana » izy ireo.",
-      ad: "Raha tsy ovaina, tsy aseho ao amin'ny fampandrenesana ny anaran'ny hetsika; « {etkinlik} » no voalaza. Azonao fidiana ny hampiseho ny anarana; raha izany, mety hiseho eo amin'ny efijery mihidy sy ao amin'ny famantaranandro, fehin-tanana na fampiharana mitovy amin'izany mamerina ny fampandrenesana izy. Tsy ampiasaina mihitsy amin'ny famakiana mafy na eo amin'ny efijery fanairana tena izy ny anarana.",
-      cihaz: "Ao amin'ity fitaovana ity ihany no misy ny zava-drehetra. Tsy tehirizina, tsy atao tahiry ary tsy alefa na aiza na aiza ny fampahalalana momba ny tetiandronao.",
-      kapatma: "Azonao vonoina amin'ny fotoana rehetra ny fampitandremana; azonao esorina koa ny alalana amin'ny tetiandro ao amin'ny fikirana rafitra.",
-    },
-    vazgecin: 'Foano',
-    baslik: 'Avela hovakiana ve ny tetiandronao?',
-    altBaslik: "Ilaina ho an'ny fampitandremana momba ny fifanindrian'ny tetiandro",
-    aciklama:
-      "Mba hampitandremana anao mialoha rehefa misy hetsika mamela fotoana kely dia kely alohan'ny hifaranan'ny fotoanan'ny soalat, dia mila mijery ny tetiandro ao amin'ny fitaovanao izahay.",
-    izinNotu: "Rehefa manaiky ianao, hangatahin'ny rafitra aminao ny alalana amin'ny tetiandro.",
-    vazgec: 'Foano',
-    kabulEtiketi: "Manaiky aho, angataho ny alalana amin'ny tetiandro",
-    kabul: 'Manaiky aho',
-  },
   cakisma: {
     yonGerekce: "Tonga alohan'ny hetsikao ny fampitandremana; miankina amin'ny oran'ny hetsika ny fotoanany.",
     baslik: 'Fifanindrian\'ny tetiandro',
@@ -51,9 +34,6 @@ export const takvim: Sozluk['takvim'] = {
     takvimListeHata: 'Tsy voavaky ny tetiandro.',
     yakinEtkinlik: 'Hetsika anatin’ny 7 andro: {n}',
     yakinEtkinlikYok: 'Tsy misy hetsika anatin’ny 7 andro',
-    izinYokBaslik: "Tsy nomena ny alalana amin'ny tetiandro",
-    izinYokTekrar: "Mila alalana amin'ny tetiandro ny fampitandremana vao mandeha. Azonao fidiana ny « Avelao » ao amin'ny varavarankelin'ny alalana.",
-    izinYokAyarlar: "Mila alalana amin'ny tetiandro ny fampitandremana vao mandeha. Azonao omena ao amin'ny fikirana ny fampiharana eo amin'ny Alalana > Tetiandro.",
   },
   bilesen: {
     bildirimiKapatin: 'Esory ny hafatra',
@@ -176,13 +156,6 @@ export const takvim: Sozluk['takvim'] = {
     ekleyin: cogul({ one: "Ampidiro ao amin'ny tetiandro ({n} andro)", other: "Ampidiro ao amin'ny tetiandro ({n} andro)" }),
     silin: 'Fafao ny hetsika',
     bilgi: "Isaky ny mampiditra ianao, fafana ary soratana indray ny hetsika taloha an'ity fampiharana ity.",
-    rizaBaslik: "Fidirana amin'ny tetiandronao",
-    rizaMaddeler: {
-      ekler: "Mampiditra ny fotoanan'ny soalat ao amin'ny tetiandro nofidinao.",
-      siler: "Ny hetsika nampidiriny ihany no fafany.",
-      cihaz: "Mijanona ao amin'ny fitaovanao ny zava-drehetra.",
-    },
-    simdiDegil: 'Tsy izao',
     eklendi: "Nampidirina tao amin'ny tetiandronao",
     vakitlerinizTakvimde: "Ao amin'ny tetiandronao ny fotoanan'ny soalatrao.",
     eklenecekYok: 'Tsy misy soalat hampidirina; alefaso iray eo ambony.',

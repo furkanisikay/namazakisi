@@ -136,17 +136,6 @@ export const cami: Sozluk['cami'] = {
       'Di nabukatan su screen nu setting; ma-on nu sya kanu Settings > Notifications > Do Not Disturb access nu telepono nu.',
     modAyariAcilamadi: 'Di nabukatan su screen nu setting; ma-on nu sya sa setting nu Do Not Disturb/mode nu telepono nu.',
   },
-  rehber: {
-    adimlar: ['Tuntayen su Namaz Akışı sa listahan a mabukat.', 'Inggay su kaludep sa Do Not Disturb.', 'Embalingan sya.'],
-    kapat: 'Takepen',
-    baslik: 'Kaludep para sa Mode a sambayang',
-    aciklama:
-      'Para ma-on endu ma-off su mode, kailangan nami su permiso a "Do Not Disturb access" nu telepono nu. Sekanu pan i pedpamili sa galebek nu manga tawag endu notification sa mode.',
-    gizlilik: 'Di pedpangeni su app sa permiso; pedbukatan nin bu su screen nu setting nu telepono nu. Di kailangan su permiso sa SMS atawka tawag.',
-    erisimAyari: 'Bukatan su setting nu kaludep',
-    vazgecinErisim: 'Ibatal',
-    vazgec: 'Ibatal',
-  },
   ozet: {
     kapali: 'Naka-off',
     camidesiniz: 'Lu kanu sa masjid saguna',

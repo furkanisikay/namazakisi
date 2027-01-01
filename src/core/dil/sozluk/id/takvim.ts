@@ -3,23 +3,6 @@ import type { Sozluk } from '../tr';
 
 export const takvim: Sozluk['takvim'] = {
   etkinlikBasligi: 'Salat {ad}',
-  riza: {
-    maddeler: {
-      saatler: 'Hanya jam mulai dan selesai acara di kalender Anda, serta keterangan "sepanjang hari" dan "sibuk", yang dibaca.',
-      ad: 'Secara bawaan, nama acara tidak ditampilkan di notifikasi; yang tertulis "{etkinlik}". Anda dapat memilih untuk menampilkan nama; jika diaktifkan, nama dapat juga muncul di layar kunci dan di jam tangan, gelang, atau aplikasi serupa yang mencerminkan notifikasi. Nama tidak pernah digunakan dalam pembacaan suara maupun di layar alarm sungguhan.',
-      cihaz: 'Semua proses hanya berlangsung di perangkat ini. Informasi kalender Anda tidak disimpan, tidak dicadangkan, dan tidak dikirim ke mana pun.',
-      kapatma: 'Anda dapat menonaktifkan peringatan kapan saja; izin kalender juga dapat dicabut di pengaturan sistem.',
-    },
-    vazgecin: 'Batal',
-    baslik: 'Izinkan kalender Anda dibaca?',
-    altBaslik: 'Diperlukan untuk peringatan bentrok kalender',
-    aciklama:
-      'Agar kami dapat memperingatkan Anda lebih awal saat sebuah acara selesai sangat dekat dengan berakhirnya waktu salat, kami perlu melihat kalender di perangkat Anda.',
-    izinNotu: 'Setelah Anda menyetujui, sistem akan meminta izin kalender.',
-    vazgec: 'Batal',
-    kabulEtiketi: 'Saya setuju, minta izin kalender',
-    kabul: 'Saya setuju',
-  },
   cakisma: {
     yonGerekce: 'Peringatan datang sebelum acara Anda; arahnya bergantung pada jam acara.',
     baslik: 'Bentrok kalender',
@@ -48,9 +31,6 @@ export const takvim: Sozluk['takvim'] = {
     takvimListeHata: 'Kalender tidak dapat dibaca.',
     yakinEtkinlik: 'Acara dalam 7 hari: {n}',
     yakinEtkinlikYok: 'Tidak ada acara dalam 7 hari',
-    izinYokBaslik: 'Izin kalender tidak diberikan',
-    izinYokTekrar: 'Peringatan memerlukan izin kalender agar berfungsi. Anda dapat memilih "Izinkan" di jendela izin.',
-    izinYokAyarlar: 'Peringatan memerlukan izin kalender agar berfungsi. Anda dapat memberikannya di pengaturan aplikasi, bagian Izin > Kalender.',
   },
   bilesen: {
     bildirimiKapatin: 'Tutup pesan',
@@ -173,13 +153,6 @@ export const takvim: Sozluk['takvim'] = {
     ekleyin: cogul({ other: 'Tambahkan ke kalender ({n} hari)' }),
     silin: 'Hapus acara',
     bilgi: 'Setiap kali menambahkan, acara lama dari aplikasi ini dihapus lalu ditulis ulang.',
-    rizaBaslik: 'Akses ke kalender Anda',
-    rizaMaddeler: {
-      ekler: 'Menambahkan waktu salat ke kalender yang Anda pilih.',
-      siler: 'Hanya menghapus acara yang ditambahkannya sendiri.',
-      cihaz: 'Semuanya tetap di perangkat Anda.',
-    },
-    simdiDegil: 'Nanti saja',
     eklendi: 'Ditambahkan ke kalender Anda',
     vakitlerinizTakvimde: 'Waktu salat Anda sudah ada di kalender.',
     eklenecekYok: 'Tidak ada waktu salat untuk ditambahkan; aktifkan salah satu di atas.',

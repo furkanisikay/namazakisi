@@ -123,7 +123,6 @@ export const cihaz: Sozluk['cihaz'] = {
     eklenmedi: 'A kò fi kún un. Ẹ lè ṣe àtúntò kóòdù, kí ẹ sì gbìyànjú lẹ́ẹ̀kan sí i.',
     yabanciKod: 'Kóòdù QR yìí kì í ṣe ti Namaz Akışı. Lórí ẹ̀rọ kejì, ẹ ṣí “Fi kóòdù hàn lórí ẹ̀rọ yìí”.',
     tvKodu: 'Kóòdù yìí jẹ́ ti tẹlifíṣọ̀n. Ẹ fi tẹlifíṣọ̀n kún un láti Àwọn ẹ̀rọ mi › Fi tẹlifíṣọ̀n kún un.',
-    kameraIzni: 'A nílò àṣẹ kámẹ́rà láti ṣàyẹ̀wò kóòdù. Ẹ tan kámẹ́rà nínú ètò fóònù yín.',
     kameraYok: 'Kámẹ́rà kò lè ṣí lórí ẹ̀rọ yìí.',
     agYokIkisi: 'Ó dà bí ẹni pé ẹ̀rọ yìí kò sí lórí nẹ́tíwọ́ọ̀kì àdúgbò. Ẹ̀rọ méjèèjì gbọ́dọ̀ wà lórí Wi-Fi kan náà.',
     ekleyinDokunun: 'Ẹ tẹ “Fi kún un” lórí {ad}…',
@@ -164,7 +163,6 @@ export const cihaz: Sozluk['cihaz'] = {
       eskiTv:
         'Namaz Akışı lórí tẹlifíṣọ̀n kì í ṣe ẹ̀dà tuntun. Ẹ ṣe àfikún rẹ̀ láti Google Play lórí tẹlifíṣọ̀n; títí di ìgbà náà, ẹ lè fi kóòdù oní-nọ́ńbà 7 nísàlẹ̀ gbé ibùdó yín lọ.',
       tarayiciYok: 'Kámẹ́rà kò lè ṣí lórí fóònù yìí. Ẹ tẹ kóòdù oní-nọ́ńbà 7 nísàlẹ̀ sórí tẹlifíṣọ̀n.',
-      kameraIzniYok: 'A nílò àṣẹ kámẹ́rà láti ṣàyẹ̀wò kóòdù. Ẹ tan kámẹ́rà nínú ètò fóònù yín tàbí kí ẹ tẹ kóòdù oní-nọ́ńbà 7 nísàlẹ̀ sórí tẹlifíṣọ̀n.',
     },
     eklendiErisim: 'A ti fi {ad} kún un',
     giris:

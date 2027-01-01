@@ -8,20 +8,19 @@
  * okunur — pil rehberi deseni. `null` = bilinmiyor: ekran o durumda HİÇBİR UYARI
  * göstermez.
  */
-import { useCallback, useEffect, useRef, useState } from 'react';
-import { AppState, Linking } from 'react-native';
-import { alarmIzniAyariniAc } from '../../domain/services/SistemDurumuOkuyucu';
+import { useCallback, useEffect, useState } from 'react';
+import { AppState } from 'react-native';
+import { izinIste as alarmIzniIste } from '../../domain/services/IzinServisi';
 import {
     tamAlarmIzniVarMi,
-    tamEkranAyariniAc,
     tamEkranIzniVarMi,
 } from '../../domain/services/MuhafizAlarmKoprusu';
+import { izinAl } from '../components/izin/izinAl';
 import { kisaBildirimGoster } from '../components/common/KisaBildirim';
 import { metin } from '../../core/dil/aktifDil';
 import type { MuhafizPlatformu } from '../../core/muhafiz/ios/platformYetenekleri';
 import {
     alarmKitDurumu,
-    alarmKitIzniIste,
     type AlarmKitDurumu,
 } from '../../../modules/expo-muhafiz-alarmkit/src';
 
@@ -32,22 +31,13 @@ export interface AlarmIzinleri {
     tamAlarm: boolean | null;
     /** iOS AlarmKit durumu; Android'de/bilinmiyorsa `null`. */
     alarmKit: AlarmKitDurumu | null;
-    /** İzin ayarını açar (Android: tam ekran izni; iOS: uygulamanın Ayarlar sayfası). */
+    /** İzni ortak karttan alır (Android: tam ekran; iOS: alarm). */
     ayariAc: () => Promise<void>;
-    /**
-     * iOS: sistem alarm izni penceresini açar. `yenidenPlanla` (varsayılan true): izin
-     * verilirse muhafız mevcut ayarlarla hemen yeniden planlanır — matris değişmediği için
-     * ekranın kendi planlaması koşmaz. Sonuç durum döner (Android'de `null`).
-     */
-    izinIste: (yenidenPlanla?: boolean) => Promise<AlarmKitDurumu | null>;
-    /**
-     * Android 12+: "Alarmlar ve hatırlatıcılar" (tam alarm) izin ekranını açar; dönüşte
-     * durum yeniden okunur. iOS'ta etkisizdir.
-     */
+    /** iOS: açıklaması gerçek alarm onayında yapılmış alarm izninin penceresi. Android'de `null`. */
+    izinIste: () => Promise<AlarmKitDurumu | null>;
+    /** Android 12+: tam alarm iznini ortak karttan alır. iOS'ta etkisizdir. */
     tamAlarmAyariAc: () => Promise<void>;
 }
-
-type Donus = 'ayar' | 'tamAlarm' | null;
 
 /** Muhafızı mevcut ayarlarla yeniden planlar (tembel: servis native köprü grafiği çeker). */
 function muhafiziYenidenPlanla(): void {
@@ -64,7 +54,6 @@ export function useAlarmIzinleri(etkin: boolean, platform: MuhafizPlatformu = 'a
     const [tamEkran, setTamEkran] = useState<boolean | null>(null);
     const [tamAlarm, setTamAlarm] = useState<boolean | null>(null);
     const [alarmKit, setAlarmKit] = useState<AlarmKitDurumu | null>(null);
-    const donusBekleniyor = useRef<Donus>(null);
     const ios = platform === 'ios';
 
     const oku = useCallback(async (): Promise<boolean | null> => {
@@ -98,67 +87,50 @@ export function useAlarmIzinleri(etkin: boolean, platform: MuhafizPlatformu = 'a
         };
     }, [etkin, ios]);
 
+    // Ayar ekranından dönüşte (kartsız değişiklik dahil) durum tazelenir.
     useEffect(() => {
-        const abonelik = AppState.addEventListener('change', async (durum) => {
-            if (durum !== 'active' || !donusBekleniyor.current) return;
-            const neden = donusBekleniyor.current;
-            donusBekleniyor.current = null;
-            if (neden === 'tamAlarm') {
-                const alarm = await tamAlarmIzniVarMi();
-                setTamAlarm(alarm);
-                if (alarm === true) {
-                    muhafiziYenidenPlanla();
-                    kisaBildirimGoster(metin().muhafizAyar.kanca.tamAlarmAcildi);
-                }
-                return;
-            }
-            if ((await oku()) !== true) return;
-            if (ios) {
-                muhafiziYenidenPlanla();
-                kisaBildirimGoster(metin().muhafizAyar.kanca.iosAlarmAcildi);
-            } else {
-                kisaBildirimGoster(metin().muhafizAyar.kanca.tamEkranAcildi);
-            }
+        if (!etkin) return;
+        const abonelik = AppState.addEventListener('change', (d) => {
+            if (d === 'active') void oku();
         });
         return () => abonelik.remove();
-    }, [oku, ios]);
+    }, [etkin, oku]);
 
-    const ayariAc = useCallback(async () => {
-        donusBekleniyor.current = 'ayar';
-        let acildi = false;
-        if (ios) {
-            try {
-                await Linking.openSettings();
-                acildi = true;
-            } catch {
-                acildi = false;
-            }
-        } else {
-            acildi = await tamEkranAyariniAc();
-        }
-        if (!acildi) {
-            donusBekleniyor.current = null;
-            kisaBildirimGoster(metin().muhafizAyar.kanca.ayarAcilamadi, true);
-        }
-    }, [ios]);
-
-    const izinIste = useCallback(
-        async (yenidenPlanla: boolean = true): Promise<AlarmKitDurumu | null> => {
-            if (!ios) return null;
-            const once = await alarmKitDurumu();
-            const sonra = once === 'belirsiz' ? await alarmKitIzniIste() : once;
-            setAlarmKit(sonra);
-            if (yenidenPlanla && once !== 'izinli' && sonra === 'izinli') muhafiziYenidenPlanla();
-            return sonra;
+    /** Ortak kart; izin bu dokunuşla geldiyse durum okunur, `acildi` mesajı gösterilir. */
+    const al = useCallback(
+        async (tur: 'alarm' | 'tamEkran', acildi: () => string) => {
+            const verildi = await izinAl(tur);
+            await oku();
+            if (!verildi) return;
+            if (tur === 'alarm') muhafiziYenidenPlanla();
+            kisaBildirimGoster(acildi());
         },
-        [ios]
+        [oku]
     );
 
-    const tamAlarmAyariAc = useCallback(async () => {
-        if (ios) return;
-        donusBekleniyor.current = 'tamAlarm';
-        await alarmIzniAyariniAc();
+    const ayariAc = useCallback(
+        () =>
+            ios
+                ? al('alarm', () => metin().muhafizAyar.kanca.iosAlarmAcildi)
+                : al('tamEkran', () => metin().muhafizAyar.kanca.tamEkranAcildi),
+        [al, ios]
+    );
+
+    const izinIste = useCallback(async (): Promise<AlarmKitDurumu | null> => {
+        if (!ios) return null;
+        // Açıklama onay modalında yapıldı → telefonun penceresi kartsız açılır.
+        await alarmIzniIste('alarm');
+        const sonra = await alarmKitDurumu();
+        setAlarmKit(sonra);
+        return sonra;
     }, [ios]);
+
+    const tamAlarmAyariAc = useCallback(
+        async () => {
+            if (!ios) await al('alarm', () => metin().muhafizAyar.kanca.tamAlarmAcildi);
+        },
+        [al, ios]
+    );
 
     return { tamEkran, tamAlarm, alarmKit, ayariAc, izinIste, tamAlarmAyariAc };
 }

@@ -49,9 +49,6 @@ export const kible: Sozluk['kible'] = {
     izinMetin:
       'Halten Sie Ihr Telefon aufrecht und schauen Sie sich um; das Kaaba-Zeichen erscheint in Richtung der Qibla. Dafür ist die Kameraberechtigung nötig; das Bild wird nicht aufgezeichnet und verlässt Ihr Telefon nicht.',
     kamerayiAcin: 'Kamera einschalten',
-    izinKapaliBaslik: 'Die Kameraberechtigung ist aus',
-    izinKapaliMetin: 'Für die Kameraansicht können Sie den Kamerazugriff in den Einstellungen erlauben. Der Kompass funktioniert auch ohne.',
-    ayarlariAcin: 'Einstellungen öffnen',
     acilamadiBaslik: 'Die Kamera konnte nicht geöffnet werden',
     acilamadiMetin: 'Die Kamera ist gerade nicht verfügbar. Mit dem Kompass finden Sie die Qibla-Richtung.',
     hesaplaniyor: 'Richtung wird berechnet…',

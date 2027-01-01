@@ -7,7 +7,7 @@
  * uygulama sessizce susar. Bu karar yalnız İKİ ölçülebilen, HİÇBİR hatırlatmanın gelmemesine
  * ya da geç gelmesine yol açan durumu ana ekrana taşır:
  *
- * - bildirim izni kapalı (yalnız 'reddedildi'; 'belirsiz' = henüz sorulmamış/okunamadı → YOK)
+ * - bildirim izni kapalı ('reddedildi'; hatırlatma açıkken 'sorulmadi' da; 'belirsiz' = okunamadı → YOK)
  * - tam zamanlı hatırlatma izni kapalı (Android 12+; yalnız bir hatırlatma açıkken anlamlı)
  *
  * Yanlış alarm, hiç uyarmamaktan kötüdür: bilinmeyen durum daima "sorun yok" sayılır.
@@ -18,7 +18,7 @@ import { canli } from '../dil/aktifDil';
 export type OnarimTuru = 'bildirimIzni' | 'tamAlarm';
 
 export interface OnarimGirdisi {
-    bildirimIzni: 'verildi' | 'reddedildi' | 'belirsiz';
+    bildirimIzni: 'verildi' | 'reddedildi' | 'sorulmadi' | 'belirsiz';
     tamAlarm: 'verildi' | 'reddedildi' | 'belirsiz';
     /** Muhafız ya da vakit girince bildirimi açık mı (tam alarm yalnız o zaman sorun). */
     hatirlatmaVar: boolean;
@@ -27,7 +27,8 @@ export interface OnarimGirdisi {
 }
 
 export function kurulumOnarimiSec(g: OnarimGirdisi): OnarimTuru | null {
-    if (g.bildirimIzni === 'reddedildi' && !g.ertelenenler.includes('bildirimIzni')) return 'bildirimIzni';
+    const bildirimKapali = g.bildirimIzni === 'reddedildi' || (g.hatirlatmaVar && g.bildirimIzni === 'sorulmadi');
+    if (bildirimKapali && !g.ertelenenler.includes('bildirimIzni')) return 'bildirimIzni';
     if (g.hatirlatmaVar && g.tamAlarm === 'reddedildi' && !g.ertelenenler.includes('tamAlarm')) return 'tamAlarm';
     return null;
 }

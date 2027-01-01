@@ -157,4 +157,6 @@
     <string name="telefonda_acildi">U hap në telefon</string>
     <string name="telefona_ulasilamadi">Telefoni juaj nuk arrihet</string>
     <string name="pil_vakte_yetmeyebilir">Bateria e orës po mbaron. Merreni telefonin me vete.</string>
+    <string name="izin_baslik">Të merrni vesh kur hyn koha e namazit</string>
+    <string name="izin_devam">Vazhdoni</string>
 </resources>

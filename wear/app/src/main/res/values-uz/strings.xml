@@ -158,4 +158,6 @@
     <string name="telefonda_acildi">Telefoningizda ochildi</string>
     <string name="telefona_ulasilamadi">Telefoningizga ulanib boʻlmadi</string>
     <string name="pil_vakte_yetmeyebilir">Соат батареяси камаймоқда. Телефонингизни ёнингизга олинг.</string>
+    <string name="izin_baslik">Намоз вақти кирганда хабардор бўлинг</string>
+    <string name="izin_devam">Давом этиш</string>
 </resources>

@@ -22,11 +22,6 @@ export const konum: Sozluk['konum'] = {
     butonIpucu: 'Haalt uw huidige locatie op en werkt de gebedstijden daarop bij',
   },
   ayarlar: {
-    izinGerekli: 'Toestemming nodig',
-    izinGerekliMesaj:
-      'Toestemming voor locatie op de achtergrond is niet gegeven. Ga in de systeeminstellingen naar "Locatie" en kies "Altijd toestaan".',
-    izinYokIos: "Geen probleem: uw locatie wordt bijgewerkt telkens als u de app opent. Wilt u dat dit ook gebeurt als de app gesloten is, zet dan de locatietoestemming op 'Altijd' in Instellingen.",
-    ayarlaraGit: 'Naar instellingen',
     hataBaslik: 'Er is iets misgegaan',
     takipHatasi: 'Er is iets misgegaan bij het instellen van het volgen van de locatie. Probeer het opnieuw.',
     azOnce: 'Zojuist bijgewerkt',
@@ -106,46 +101,5 @@ export const konum: Sozluk['konum'] = {
     ilceSayisi: cogul({ one: '{n} district in de lijst', other: '{n} districten in de lijst' }),
     sonucYok: 'Geen resultaten voor "{arama}"',
     ilceVerisiYok: 'Geen districtgegevens voor deze provincie',
-  },
-  izin: {
-    onPlan: {
-      baslik: 'Gebruik van locatiegegevens',
-      altBaslik: 'Bekijk voordat u verdergaat hoe uw locatiegegevens worden gebruikt.',
-      maddeler: [
-        { baslik: 'Gebedstijden', aciklama: 'Gps-coördinaten worden alleen gebruikt om de gebedstijden voor uw locatie te berekenen.' },
-        { baslik: 'Richting van de qibla', aciklama: 'Breedte- en lengtegraad worden gebruikt om het qibla-kompas correct op de Kaaba te richten.' },
-        { baslik: 'Alleen op uw apparaat', aciklama: 'Uw gegevens worden alleen op uw apparaat verwerkt en opgeslagen. Ze worden niet naar onze servers gestuurd en niet met derden gedeeld.' },
-        { baslik: 'Geen advertenties of analyse', aciklama: 'Locatiegegevens worden nooit gebruikt voor advertenties, tracking of analyse.' },
-      ],
-      kabulButonMetni: 'Doorgaan en toestemmingsscherm openen',
-      reddetButonMetni: 'Niet nu',
-    },
-    kapatIos: "U kunt deze functie in de app uitzetten of de locatietoestemming wijzigen via iPhone-instellingen → Namaz Akışı → Locatie.",
-    yedekIos: "Als u een back-up van uw telefoon maakt, staan ze ook in uw eigen back-up.",
-    arkaPlan: {
-      baslik: 'Gebruik van locatie op de achtergrond',
-      altBaslik: 'Bekijk voordat automatisch bijwerken op reis wordt aangezet, hoe locatiegegevens op de achtergrond worden gebruikt.',
-      maddeler: [
-        { baslik: 'Automatisch bijwerken op reis', aciklama: 'Ook als de app gesloten is, worden de gebedstijden ongemerkt bijgewerkt voor uw locatie wanneer u tussen steden reist.' },
-        { baslik: 'Batterijvriendelijk activeren', aciklama: 'Wordt geactiveerd volgens het gevoeligheidsprofiel dat u kiest (2–10 km / 5–30 min); de gps wordt niet voortdurend uitgelezen.' },
-        { baslik: 'Gebedsmodus bij binnenkomst in de moskee', aciklama: 'Als u de functie In de moskee aanzet, wordt herkend dat u rond gebedstijd in een moskee bent en wordt de gebedsmodus van uw telefoon aangezet.' },
-        { baslik: 'Alleen op uw apparaat verwerkt', aciklama: 'Locatiegegevens die op de achtergrond worden verzameld, worden alleen op uw apparaat gebruikt; ze worden niet naar onze servers gestuurd en niet met derden gedeeld.' },
-        { baslik: 'Altijd uit te zetten', aciklama: 'U kunt deze functie in de app uitzetten of de toestemming "Altijd toestaan" intrekken via Android-instellingen → Apps → Rechten.' },
-      ],
-      kabulButonMetni: 'Doorgaan en toestemmingsscherm openen',
-      reddetButonMetni: 'Annuleren',
-    },
-    camideyim: {
-      baslik: 'Locatie voor In de moskee',
-      altBaslik: 'Om de gebedsmodus aan te zetten wanneer u een moskee binnengaat, moet de locatietoestemming op "Altijd toestaan" staan. Bekijk voordat u verdergaat hoe die wordt gebruikt.',
-      maddeler: [
-        { baslik: 'Gebedsmodus bij binnenkomst in de moskee', aciklama: 'Ook als de app gesloten is, wordt herkend dat u rond gebedstijd enkele minuten in een moskee bent en wordt de gebedsmodus van uw telefoon aangezet.' },
-        { baslik: 'Locatie wordt niet voortdurend uitgelezen', aciklama: 'De eigen locatiedienst van de telefoon houdt de omgeving van moskeeën in de buurt in de gaten; de app doet alleen één meting wanneer u in een moskee wacht.' },
-        { baslik: 'Alleen op uw apparaat verwerkt', aciklama: 'Naar welke moskee u gaat, blijft op uw telefoon; het wordt niet naar onze servers gestuurd en niet met derden gedeeld.' },
-        { baslik: 'Altijd uit te zetten', aciklama: 'U kunt het uitzetten in de instellingen van In de moskee of de toestemming "Altijd toestaan" intrekken via Android-instellingen → Apps → Rechten.' },
-      ],
-      kabulButonMetni: 'Doorgaan en toestemmingsscherm openen',
-      reddetButonMetni: 'Annuleren',
-    },
   },
 };

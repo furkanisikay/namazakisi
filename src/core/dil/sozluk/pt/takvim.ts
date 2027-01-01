@@ -3,23 +3,6 @@ import type { Sozluk } from '../tr';
 
 export const takvim: Sozluk['takvim'] = {
   etkinlikBasligi: 'Oração de {ad}',
-  riza: {
-    maddeler: {
-      saatler: 'Só são lidas as horas de início e de fim dos eventos dos seus calendários e se são "todo o dia" ou "ocupado".',
-      ad: 'Por predefinição, o nome do evento não aparece na notificação; aparece "{etkinlik}". Pode optar por mostrar o nome; se o fizer, também pode aparecer no ecrã de bloqueio e em relógios, pulseiras ou aplicações semelhantes que espelham as notificações. O nome nunca é usado na leitura em voz alta nem no ecrã do alarme verdadeiro.',
-      cihaz: 'Tudo é feito apenas neste dispositivo. As informações do seu calendário não são guardadas, não entram na cópia de segurança e não são enviadas para lado nenhum.',
-      kapatma: 'Pode desativar o aviso quando quiser; também pode retirar a autorização do calendário nas definições do sistema.',
-    },
-    vazgecin: 'Cancelar',
-    baslik: 'Permitir ler o seu calendário?',
-    altBaslik: 'Necessário para os avisos de conflito com o calendário',
-    aciklama:
-      'Para avisar com antecedência quando um evento deixa muito pouco tempo antes do fim da hora de uma oração, precisamos de consultar os calendários do seu dispositivo.',
-    izinNotu: 'Quando aceitar, o sistema vai pedir-lhe a autorização do calendário.',
-    vazgec: 'Cancelar',
-    kabulEtiketi: 'Aceito, pedir a autorização do calendário',
-    kabul: 'Aceito',
-  },
   cakisma: {
     yonGerekce: 'O aviso chega antes do evento; o momento depende da hora do evento.',
     baslik: 'Conflito com o calendário',
@@ -52,9 +35,6 @@ export const takvim: Sozluk['takvim'] = {
     takvimListeHata: 'Não foi possível ler os calendários.',
     yakinEtkinlik: 'Eventos em 7 dias: {n}',
     yakinEtkinlikYok: 'Sem eventos em 7 dias',
-    izinYokBaslik: 'A autorização do calendário não foi concedida',
-    izinYokTekrar: 'Os avisos precisam da autorização do calendário para funcionar. Pode escolher "Permitir" na janela de autorização.',
-    izinYokAyarlar: 'Os avisos precisam da autorização do calendário para funcionar. Pode concedê-la nas definições da aplicação, em Autorizações > Calendário.',
   },
   bilesen: {
     bildirimiKapatin: 'Fechar a mensagem',
@@ -177,13 +157,6 @@ export const takvim: Sozluk['takvim'] = {
     ekleyin: cogul({ one: 'Adicionar ao calendário ({n} dia)', many: 'Adicionar ao calendário ({n} de dias)', other: 'Adicionar ao calendário ({n} dias)' }),
     silin: 'Eliminar eventos',
     bilgi: 'Sempre que adiciona, os eventos antigos desta aplicação são eliminados e escritos de novo.',
-    rizaBaslik: 'Acesso ao seu calendário',
-    rizaMaddeler: {
-      ekler: 'Adiciona os horários das orações ao calendário que escolher.',
-      siler: 'Elimina apenas os eventos que adicionou.',
-      cihaz: 'Tudo fica no seu dispositivo.',
-    },
-    simdiDegil: 'Agora não',
     eklendi: 'Adicionado ao seu calendário',
     vakitlerinizTakvimde: 'Os horários das suas orações estão no calendário.',
     eklenecekYok: 'Não há orações a adicionar; ative uma acima.',

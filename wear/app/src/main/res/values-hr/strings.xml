@@ -157,4 +157,6 @@
     <string name="telefonda_acildi">Otvoreno na telefonu</string>
     <string name="telefona_ulasilamadi">Telefon nije dostupan</string>
     <string name="pil_vakte_yetmeyebilir">Baterija sata je pri kraju. Ponesite telefon sa sobom.</string>
+    <string name="izin_baslik">Saznajte kad nastupi namaz</string>
+    <string name="izin_devam">Nastavite</string>
 </resources>

@@ -3,22 +3,6 @@ import type { Sozluk } from '../tr';
 
 export const takvim: Sozluk['takvim'] = {
   etkinlikBasligi: '礼拜: {ad}',
-  riza: {
-    maddeler: {
-      saatler: '只读取日历中活动的开始和结束时间，以及它们是否为“全天”或“忙碌”。',
-      ad: '默认情况下，通知中不显示活动名称，而是显示“{etkinlik}”。您可以选择显示名称；这样它也可能出现在锁屏上，以及镜像通知的手表、手环或类似应用中。名称绝不会用于朗读或真实闹钟界面。',
-      cihaz: '一切只在此设备上进行。您的日历信息不会被存储、备份或发送到任何地方。',
-      kapatma: '您可以随时关闭提醒；也可以在系统设置中撤销日历权限。',
-    },
-    vazgecin: '取消',
-    baslik: '允许读取您的日历吗？',
-    altBaslik: '日历冲突提醒需要此权限',
-    aciklama: '为了在活动使礼拜时间结束前所剩时间很少时提前提醒您，我们需要查看您设备上的日历。',
-    izinNotu: '您同意后，系统会向您请求日历权限。',
-    vazgec: '取消',
-    kabulEtiketi: '我同意，请求日历权限',
-    kabul: '我同意',
-  },
   cakisma: {
     yonGerekce: '提醒会在您的活动之前发出；时间取决于活动的时间。',
     baslik: '日历冲突',
@@ -49,9 +33,6 @@ export const takvim: Sozluk['takvim'] = {
     takvimListeHata: '无法读取日历。',
     yakinEtkinlik: '7 天内日程：{n}',
     yakinEtkinlikYok: '7 天内无日程',
-    izinYokBaslik: '未授予日历权限',
-    izinYokTekrar: '提醒需要日历权限才能工作。可以在权限窗口中选择“允许”。',
-    izinYokAyarlar: '提醒需要日历权限才能工作。可以在应用设置的 权限 > 日历 中授予。',
   },
   bilesen: {
     bildirimiKapatin: '关闭消息',
@@ -174,13 +155,6 @@ export const takvim: Sozluk['takvim'] = {
     ekleyin: cogul({ other: '添加到日历（{n}天）' }),
     silin: '删除活动',
     bilgi: '每次添加时，此应用的旧活动都会被删除并重新写入。',
-    rizaBaslik: '访问您的日历',
-    rizaMaddeler: {
-      ekler: '将礼拜时间添加到您选择的日历。',
-      siler: '只删除它添加的活动。',
-      cihaz: '一切都保留在您的设备上。',
-    },
-    simdiDegil: '以后再说',
     eklendi: '已添加到您的日历',
     vakitlerinizTakvimde: '您的礼拜时间已在日历中。',
     eklenecekYok: '没有要添加的礼拜；在上方开启一个。',

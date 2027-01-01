@@ -4,23 +4,6 @@ import type { Sozluk } from '../tr';
 /** Takvim etkinliği = gollal (çoğul golle). */
 export const takvim: Sozluk['takvim'] = {
   etkinlikBasligi: 'Juulde {ad}',
-  riza: {
-    maddeler: {
-      saatler: 'Saa’iiji fuɗɗorde e gasirde golle e kalandaaji mon tan, e so ɗe ko "ñalawma fow" walla "jogiiɗe", njanngetee.',
-      ad: 'E ko woowaa, innde gollal ngal ɓannginaaka e tintinal ngal; hino wi’a "{etkinlik}". Hiɗon mbaawi suɓude ɓanngingol innde ndee; so on waɗii, hino waawi ɓanngude kadi e yaynirde uddaande e montooruuji, ceŋe walla jaaɓe nanndooje ɗe ndokkata tintine. Innde ndee huutortaake abada e janngugol e hito walla e yaynirde alarm goonga.',
-      cihaz: 'Huunde kala hino waɗee e kaɓirgal ngal tan. Humpito kalandar mon mooftaaka, danndaaka, neldetaake e nokku kala.',
-      kapatma: 'Hiɗon mbaawi ñifde jeertinol ngol sahaa kala; hiɗon mbaawi kadi ittude jamirol kalandar e teelte siste.',
-    },
-    vazgecin: 'Haaytee',
-    baslik: 'Jamiree janngugol kalandar mon?',
-    altBaslik: 'Hino haani ngam jeertine hawrondiral kalandar',
-    aciklama:
-      'Ngam jeertinde on adii so gollal accii sahaa seeɗa adii waqutu juulde gasde, min njiɗi ndaarde kalandaaji kaɓirgal mon.',
-    izinNotu: 'So on jaɓii, siste ngo naamnoto on jamirol kalandar.',
-    vazgec: 'Haaytee',
-    kabulEtiketi: 'Mi jaɓii, ƴamee jamirol kalandar',
-    kabul: 'Mi jaɓii',
-  },
   cakisma: {
     yonGerekce: 'Jeertinol ngol hino ara adii gollal mon; sahaa mum rewi e saa’i gollal ngal.',
     baslik: 'Hawrondiral kalandar',
@@ -52,9 +35,6 @@ export const takvim: Sozluk['takvim'] = {
     takvimListeHata: 'Ñalƴanɗe ɗe njanngaaki.',
     yakinEtkinlik: 'Kewuuji e ñalɗi 7: {n}',
     yakinEtkinlikYok: 'Alaa kewu e ñalɗi 7',
-    izinYokBaslik: 'Jamirol kalandar rokkaaka',
-    izinYokTekrar: 'Jeertine ɗin hino haani jamirol kalandar ngam gollude. Hiɗon mbaawi suɓude "Jamir" e henorde jamirol.',
-    izinYokAyarlar: 'Jeertine ɗin hino haani jamirol kalandar ngam gollude. Hiɗon mbaawi rokkude ngol e teelte jaaɓngal ngal e les Jamirooje > Kalandar.',
   },
   bilesen: {
     bildirimiKapatin: 'Uddee ɓatakuru ngu',
@@ -177,13 +157,6 @@ export const takvim: Sozluk['takvim'] = {
     ekleyin: cogul({ one: 'Ɓeydee e kalandar ({n} ñalawma)', other: 'Ɓeydee e kalandar ({n} ñalɗe)' }),
     silin: 'Momtee golle',
     bilgi: 'Sahaa kala ɓeydu-ɗon, golle hiiɗɗe jaaɓngal ngal momtoto, mbinndete kadi.',
-    rizaBaslik: 'Naatgol e kalandar mon',
-    rizaMaddeler: {
-      ekler: 'Hino ɓeyda saa’iiji juulɗe e kalandar mo on suɓi.',
-      siler: 'Hino momta golle ɗe ɓeydi tan.',
-      cihaz: 'Huunde kala heddoto e kaɓirgal mon.',
-    },
-    simdiDegil: 'Wonaa jooni',
     eklendi: 'Ɓeydaama e kalandar mon',
     vakitlerinizTakvimde: 'Saa’iiji juulɗe mon hino e kalandar mon.',
     eklenecekYok: 'Alaa juulde ɓeydoteende; huɓɓinee gooto dow.',

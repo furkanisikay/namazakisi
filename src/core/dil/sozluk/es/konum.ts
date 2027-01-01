@@ -22,11 +22,6 @@ export const konum: Sozluk['konum'] = {
     butonIpucu: 'Obtiene su ubicación actual y actualiza las horas de rezo según ella',
   },
   ayarlar: {
-    izinGerekli: 'Permiso necesario',
-    izinGerekliMesaj:
-      'No se concedió el permiso de ubicación en segundo plano. En los ajustes del sistema, vaya a «Ubicación» y active «Permitir siempre».',
-    izinYokIos: "No pasa nada: su ubicación se actualiza cada vez que abre la aplicación. Para que también se actualice con la aplicación cerrada, ponga el permiso de ubicación en «Siempre» en Ajustes.",
-    ayarlaraGit: 'Ir a ajustes',
     hataBaslik: 'Se produjo un error',
     takipHatasi: 'Se produjo un error al configurar el seguimiento de la ubicación. Vuelva a intentarlo.',
     azOnce: 'Actualizada hace un momento',
@@ -106,46 +101,5 @@ export const konum: Sozluk['konum'] = {
     ilceSayisi: cogul({ one: '{n} distrito en la lista', other: '{n} distritos en la lista', many: '{n} de distritos en la lista' }),
     sonucYok: 'No hay resultados para «{arama}»',
     ilceVerisiYok: 'No hay datos de distritos para esta provincia',
-  },
-  izin: {
-    onPlan: {
-      baslik: 'Uso de los datos de ubicación',
-      altBaslik: 'Antes de continuar, revise cómo se usará su información de ubicación.',
-      maddeler: [
-        { baslik: 'Horas de rezo', aciklama: 'Las coordenadas GPS se usan solo para calcular las horas de rezo del lugar donde está.' },
-        { baslik: 'Dirección de la alquibla', aciklama: 'La latitud y la longitud se usan para orientar correctamente la brújula de la alquibla hacia la Kaaba.' },
-        { baslik: 'Solo en el dispositivo', aciklama: 'Sus datos se procesan y guardan solo en su dispositivo. No se envían a nuestros servidores ni se comparten con terceros.' },
-        { baslik: 'Sin publicidad ni analíticas', aciklama: 'Los datos de ubicación nunca se usan para publicidad, seguimiento ni analíticas.' },
-      ],
-      kabulButonMetni: 'Continuar y abrir la pantalla de permisos',
-      reddetButonMetni: 'Ahora no',
-    },
-    kapatIos: "Puede desactivar esta función en la aplicación o cambiar el permiso de ubicación en Ajustes del iPhone → Namaz Akışı → Ubicación.",
-    yedekIos: "Si hace una copia de seguridad del teléfono, también estarán en su propia copia.",
-    arkaPlan: {
-      baslik: 'Ubicación en segundo plano',
-      altBaslik: 'Antes de activar la actualización automática en viajes, revise cómo se usarán los datos de ubicación en segundo plano.',
-      maddeler: [
-        { baslik: 'Actualización automática en viajes', aciklama: 'Incluso con la aplicación cerrada, cuando viaja de una ciudad a otra, las horas de rezo se actualizan discretamente según su ubicación.' },
-        { baslik: 'Activación que ahorra batería', aciklama: 'Se activa según el perfil de sensibilidad elegido (2–10 km / 5–30 min); el GPS no se lee de forma continua.' },
-        { baslik: 'Modo rezo al entrar en una mezquita', aciklama: 'Si activa «En la mezquita», la aplicación detecta que está en una mezquita cerca de la hora del rezo y activa el modo rezo de su teléfono.' },
-        { baslik: 'Procesado solo en el dispositivo', aciklama: 'Los datos de ubicación obtenidos en segundo plano solo se usan en su dispositivo; no se envían a nuestros servidores ni se comparten con terceros.' },
-        { baslik: 'Desactívelo cuando quiera', aciklama: 'Puede desactivar esta función en la aplicación o retirar el permiso «Siempre» en Ajustes de Android → Aplicaciones → Permisos.' },
-      ],
-      kabulButonMetni: 'Continuar y abrir la pantalla de permisos',
-      reddetButonMetni: 'Cancelar',
-    },
-    camideyim: {
-      baslik: 'Ubicación para «En la mezquita»',
-      altBaslik: 'Para que el modo rezo se active al entrar en una mezquita, el permiso de ubicación debe estar en «Siempre». Antes de continuar, revise cómo se usa.',
-      maddeler: [
-        { baslik: 'Modo rezo al entrar en una mezquita', aciklama: 'Incluso con la aplicación cerrada, detecta que ha permanecido unos minutos en una mezquita cerca de la hora del rezo y activa el modo rezo de su teléfono.' },
-        { baslik: 'Sin lectura continua de la ubicación', aciklama: 'El servicio de ubicación de su teléfono vigila los alrededores de las mezquitas cercanas; la aplicación solo hace una medición cuando usted espera en una mezquita.' },
-        { baslik: 'Procesado solo en el dispositivo', aciklama: 'La mezquita a la que va se queda en su teléfono; no se envía a nuestros servidores ni se comparte con terceros.' },
-        { baslik: 'Desactívelo cuando quiera', aciklama: 'Puede desactivarlo en los ajustes de «En la mezquita» o retirar el permiso «Siempre» en Ajustes de Android → Aplicaciones → Permisos.' },
-      ],
-      kabulButonMetni: 'Continuar y abrir la pantalla de permisos',
-      reddetButonMetni: 'Cancelar',
-    },
   },
 };

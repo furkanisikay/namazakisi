@@ -137,17 +137,6 @@ export const cami: Sozluk['cami'] = {
       'Dili maablihan ang screen sa mga setting; ma-on ninyo kini sa Mga setting > Notifications > Do Not Disturb access sa inyong telepono.',
     modAyariAcilamadi: 'Dili maablihan ang screen sa mga setting; ma-on ninyo kini sa mga setting sa Do Not Disturb/mode sa inyong telepono.',
   },
-  rehber: {
-    adimlar: ['Pangitaa ang Namaz Akışı sa listahan nga maabli.', 'Tugoti ang access sa Do Not Disturb.', 'Balik dinhi.'],
-    kapat: 'Isira',
-    baslik: 'Access alang sa Mode sa Salah',
-    aciklama:
-      'Aron ma-on ug ma-off ang mode, kinahanglan namo ang pagtugot nga "Do Not Disturb access" sa inyong telepono. Kamo gihapon ang mopili kung unsay buhaton sa mga tawag ug pahibalo sa mode.',
-    gizlilik: 'Dili mangayo og pagtugot ang app; ablihan lang niini ang screen sa mga setting sa inyong telepono. Walay kinahanglan nga pagtugot sa SMS o tawag.',
-    erisimAyari: 'Ablihi ang mga setting sa access',
-    vazgecinErisim: 'Kanselaha',
-    vazgec: 'Kanselaha',
-  },
   ozet: {
     kapali: 'Naka-off',
     camidesiniz: 'Anaa kamo sa masjid karon',

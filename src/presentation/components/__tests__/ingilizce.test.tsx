@@ -1,5 +1,5 @@
 /**
- * Ortak bileşenler, konum seçicileri, izin açıklaması, hata ekranı, Kıldım onayı ve tablet
+ * Ortak bileşenler, konum seçicileri, hata ekranı, Kıldım onayı ve tablet
  * ev ekranı İngilizce çizilince Türkçe metin kalmaz (dil çıkarımı nöbetçisi). Yer adları
  * (il, ilçe) veridir; çevrilmez.
  */
@@ -27,7 +27,6 @@ jest.mock('expo-keep-awake', () => ({ useKeepAwake: () => undefined }));
 
 import { ingilizceyeGec, turkceKalanlar } from '../../../__tests__/yardimci/ingilizceDenetimi';
 import { IlIlceSecici } from '../IlIlceSecici';
-import { KonumIzniDisclosureModali } from '../KonumIzniDisclosureModali';
 import { YeniOzellikKarti } from '../YeniOzellikKarti';
 import ErrorBoundary from '../common/ErrorBoundary';
 import { BildirimModali } from '../common/BildirimModali';
@@ -36,7 +35,6 @@ import { SayiGirisModali } from '../common/SayiGirisModali';
 import { KonumYenileButonu } from '../common/KonumYenileButonu';
 import { Yukleniyor } from '../ortak/BosDurum';
 import { KaydedildiIsareti } from '../ortak/Kaydedildi';
-import { RizaModali } from '../ortak/RizaModali';
 import { GeriAlBandiKatmani, geriAlBandiGoster, geriAlBandiniKapat } from '../ortak/GeriAlBandi';
 import { BolumBasligi } from '../ortak/BolumBasligi';
 import { KildimIzinModali } from '../kildim/KildimIzinModali';
@@ -67,27 +65,6 @@ it('il/ilçe seçici: kapalı düğme ve açık il listesi (il adları veri)', (
   expect(e.getAllByText(/°N, .*°E$/).length).toBeGreaterThan(0);
 });
 
-it('konum izni açıklaması: üç tür de İngilizce, maddeler eksiksiz', () => {
-  for (const tip of ['onPlan', 'arkaPlan', 'camideyim'] as const) {
-    expect(kalan(<KonumIzniDisclosureModali gorunur tip={tip} onKabul={bos} onReddet={bos} />)).toEqual([]);
-  }
-  const e = render(<KonumIzniDisclosureModali gorunur tip="arkaPlan" onKabul={bos} onReddet={bos} />);
-  expect(e.getByText('Background location use')).toBeTruthy();
-  expect(e.getByText('Turn it off anytime')).toBeTruthy();
-});
-
-it('konum izni açıklaması iPhone\'da Android yolunu ve Camideyim maddesini göstermez', () => {
-  const { Platform } = require('react-native');
-  const ios = render(<KonumIzniDisclosureModali gorunur tip="arkaPlan" onKabul={bos} onReddet={bos} />);
-  expect(ios.getByText(/iPhone Settings → Namaz Akışı → Location/)).toBeTruthy();
-  expect(ios.queryByText(/Android Settings/)).toBeNull();
-  expect(ios.queryByText('Prayer mode when entering a mosque')).toBeNull();
-  jest.replaceProperty(Platform, 'OS', 'android');
-  const android = render(<KonumIzniDisclosureModali gorunur tip="arkaPlan" onKabul={bos} onReddet={bos} />);
-  expect(android.getByText(/Android Settings/)).toBeTruthy();
-  expect(android.getByText('Prayer mode when entering a mosque')).toBeTruthy();
-});
-
 it('hata ekranı (ErrorBoundary) İngilizce', () => {
   const Patlayan = () => {
     throw new Error('boom');
@@ -107,7 +84,7 @@ it('hata ekranı (ErrorBoundary) İngilizce', () => {
   }
 });
 
-it('ortak parçalar: modal varsayılanları, sayaç, yükleniyor, kaydedildi, rıza, geri al bandı, bölüm başlığı', () => {
+it('ortak parçalar: modal varsayılanları, sayaç, yükleniyor, kaydedildi, geri al bandı, bölüm başlığı', () => {
   expect(kalan(<BildirimModali gorunur tip="bilgi" baslik="Title" mesaj="Body" onKapat={bos} />)).toEqual([]);
   expect(kalan(<SayisalSecici deger={5} min={0} max={10} onChange={bos} renk="#000" />)).toEqual([]);
   expect(kalan(<SayisalSecici deger={5} min={0} max={10} onChange={bos} renk="#000" aciklama="Minutes" />)).toEqual([]);
@@ -119,9 +96,6 @@ it('ortak parçalar: modal varsayılanları, sayaç, yükleniyor, kaydedildi, r�
   expect(kalan(<KonumYenileButonu onPress={bos} />)).toEqual([]);
   expect(kalan(<Yukleniyor gecikmeMs={0} />)).toEqual([]);
   expect(kalan(<KaydedildiIsareti gorunur />)).toEqual([]);
-  expect(
-    kalan(<RizaModali gorunur ikon="bell" baslik="Allow?" maddeler={[]} onaylaEtiketi="Allow" onOnayla={bos} onVazgec={bos} />),
-  ).toEqual([]);
   const bant = render(<GeriAlBandiKatmani />);
   act(() => geriAlBandiGoster({ mesaj: 'Marked', geriAl: bos }));
   expect(bant.getByText('Undo')).toBeTruthy();

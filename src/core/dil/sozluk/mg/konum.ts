@@ -22,11 +22,6 @@ export const konum: Sozluk['konum'] = {
     butonIpucu: "Maka ny toeranao ankehitriny ary manavao ny fotoanan'ny soalat ho azy",
   },
   ayarlar: {
-    izinGerekli: 'Ilaina ny alalana',
-    izinGerekliMesaj:
-      "Tsy nomena ny alalana amin'ny toerana any ambadika. Ao amin'ny fikirana rafitra, mandehana any amin'ny « Toerana » ary alefaso ny « Avela foana ».",
-    izinYokIos: "Tsy maninona: havaozina ny toerana misy anao isaky ny manokatra ny fampiharana ianao. Raha tianao havaozina na dia mikatona aza ny fampiharana, ataovy hoe « Foana » ny alalana momba ny toerana ao amin'ny Fikirana.",
-    ayarlaraGit: "Mankanesa any amin'ny fikirana",
     hataBaslik: 'Nisy zavatra tsy nety',
     takipHatasi: "Nisy zavatra tsy nety nandritra ny fametrahana ny fanarahana ny toerana. Andramo indray.",
     azOnce: 'Nohavaozina vao haingana',
@@ -106,46 +101,5 @@ export const konum: Sozluk['konum'] = {
     ilceSayisi: cogul({ one: 'Distrika {n} voatanisa', other: 'Distrika {n} voatanisa' }),
     sonucYok: 'Tsy misy valiny ho an\'ny « {arama} »',
     ilceVerisiYok: "Tsy misy angon-drakitra momba ny distrika ho an'ity faritany ity",
-  },
-  izin: {
-    onPlan: {
-      baslik: "Fampiasana ny angon-drakitra momba ny toerana",
-      altBaslik: "Alohan'ny hanohizanao, jereo ny fomba hampiasana ny fampahalalana momba ny toeranao.",
-      maddeler: [
-        { baslik: "Fotoanan'ny soalat", aciklama: "Ny koordinata GPS dia ampiasaina hikajiana ny fotoanan'ny soalat ho an'ny toerana misy anao ihany." },
-        { baslik: "Lalan'ny Kibla", aciklama: "Ampiasaina ny fehintany sy ny lavitany mba hampifanarahana tsara ny kompà Kibla mankany amin'ny Kaaba." },
-        { baslik: "Ao amin'ny fitaovanao ihany", aciklama: "Ao amin'ny fitaovanao ihany no karakaraina sy tehirizina ny angon-drakitrao. Tsy alefa any amin'ny mpizara anay na zaraina amin'ny hafa izy." },
-        { baslik: 'Tsy misy dokam-barotra na fanadihadiana', aciklama: "Tsy ampiasaina mihitsy ho an'ny dokam-barotra, fanaraha-maso na fanadihadiana ny angon-drakitra momba ny toerana." },
-      ],
-      kabulButonMetni: "Tohizo ary sokafy ny efijery fanomezan-dalana",
-      reddetButonMetni: 'Tsy izao',
-    },
-    kapatIos: "Azonao vonoina ao amin'ny fampiharana ity asa ity na ovaina ny alalana momba ny toerana ao amin'ny Fikirana iPhone → Namaz Akışı → Toerana.",
-    yedekIos: "Raha manao tahirin'ny findainao ianao, dia ao amin'ny tahirinao manokana koa izy.",
-    arkaPlan: {
-      baslik: 'Fampiasana ny toerana any ambadika',
-      altBaslik: "Alohan'ny handefasana ny fanavaozana ho azy mandritra ny dia, jereo ny fomba hampiasana ny angon-drakitra momba ny toerana any ambadika.",
-      maddeler: [
-        { baslik: 'Fanavaozana ho azy mandritra ny dia', aciklama: "Na dia mihidy aza ny fampiharana, havaozina mangina ho an'ny toeranao ny fotoanan'ny soalat rehefa mandeha eo amin'ny tanàna samihafa ianao." },
-        { baslik: 'Fanentanana mitsitsy bateria', aciklama: "Atomboka araka ny fahatsapana nofidinao (2–10 km / 5–30 min); tsy vakiana tsy an-kijanona ny GPS." },
-        { baslik: "Fomba soalat rehefa miditra amin'ny moske", aciklama: "Raha alefanao ny « Ao amin'ny moske », dia fantatry ny fampiharana fa ao amin'ny moske ianao akaikin'ny fotoanan'ny soalat ary alefany ny Fomba soalat ao amin'ny findainao." },
-        { baslik: "Karakaraina ao amin'ny fitaovanao ihany", aciklama: "Ny angon-drakitra momba ny toerana angonina any ambadika dia ampiasaina ao amin'ny fitaovanao ihany; tsy alefa any amin'ny mpizara anay na zaraina amin'ny hafa." },
-        { baslik: "Vonoy amin'ny fotoana rehetra", aciklama: "Azonao vonoina ao amin'ny fampiharana ity asa ity na esorina ny alalana « Avela foana » ao amin'ny Fikirana Android → Fampiharana → Alalana." },
-      ],
-      kabulButonMetni: "Tohizo ary sokafy ny efijery fanomezan-dalana",
-      reddetButonMetni: 'Foano',
-    },
-    camideyim: {
-      baslik: "Toerana ho an'ny « Ao amin'ny moske »",
-      altBaslik: "Mba handehanan'ny Fomba soalat rehefa miditra amin'ny moske ianao, dia tsy maintsy « Avela foana » ny alalana amin'ny toerana. Alohan'ny hanohizanao, jereo ny fomba hampiasana azy.",
-      maddeler: [
-        { baslik: "Fomba soalat rehefa miditra amin'ny moske", aciklama: "Na dia mihidy aza ny fampiharana, fantany fa nijanona minitra vitsy tao amin'ny moske ianao akaikin'ny fotoanan'ny soalat ary alefany ny Fomba soalat ao amin'ny findainao." },
-        { baslik: 'Tsy vakiana tsy an-kijanona ny toerana', aciklama: "Ny serivisy toeran'ny findainao ihany no manara-maso ny manodidina ny moske akaiky; indray mandeha ihany no mamaky ny toerana ny fampiharana rehefa miandry ao amin'ny moske ianao." },
-        { baslik: "Karakaraina ao amin'ny fitaovanao ihany", aciklama: "Mijanona ao amin'ny findainao ny moske alehanao; tsy alefa any amin'ny mpizara anay na zaraina amin'ny hafa." },
-        { baslik: "Vonoy amin'ny fotoana rehetra", aciklama: "Azonao vonoina ao amin'ny fikirana « Ao amin'ny moske » izy na esorina ny alalana « Avela foana » ao amin'ny Fikirana Android → Fampiharana → Alalana." },
-      ],
-      kabulButonMetni: "Tohizo ary sokafy ny efijery fanomezan-dalana",
-      reddetButonMetni: 'Foano',
-    },
   },
 };

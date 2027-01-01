@@ -18,9 +18,9 @@ describe('BildirimIzinOkuyucu — izinDurumunuOku', () => {
     expect(await izinDurumunuOku()).toBe('reddedildi');
   });
 
-  it("status 'undetermined' iken 'belirsiz' döner", async () => {
+  it("status 'undetermined' iken 'sorulmadi' döner (okunamayandan ayrı)", async () => {
     getPermissionsAsyncMock.mockResolvedValueOnce({ status: 'undetermined' });
-    expect(await izinDurumunuOku()).toBe('belirsiz');
+    expect(await izinDurumunuOku()).toBe('sorulmadi');
   });
 
   it("getPermissionsAsync reddederse 'belirsiz' döner ve fırlatmaz", async () => {

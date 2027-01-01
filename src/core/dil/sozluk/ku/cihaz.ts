@@ -123,7 +123,6 @@ export const cihaz: Sozluk['cihaz'] = {
     eklenmedi: 'Nehate zêdekirin. Hûn dikarin kodê nû bikin û dîsa biceribînin.',
     yabanciKod: 'Ev koda QR ne ya Namaz Akışı ye. Li ser cîhaza din, “Kodekê li ser vê cîhazê nîşan bidin” vekin.',
     tvKodu: 'Ev kod ya TV ye. TV ji Cîhazên min › TV zêde bikin zêde bikin.',
-    kameraIzni: 'Ji bo skankirina kodê destûra kamerayê pêwîst e. Di mîhengên telefona xwe de kamerayê vekin.',
     kameraYok: 'Kamera li ser vê cîhazê venebû.',
     agYokIkisi: 'Xuya ye ku ev cîhaz ne li ser tora herêmî ye. Divê herdu cîhaz li ser heman Wi-Fi bin.',
     ekleyinDokunun: 'Li ser {ad} li “Zêde bikin” bitikînin…',
@@ -164,7 +163,6 @@ export const cihaz: Sozluk['cihaz'] = {
       eskiTv:
         'Namaz Akışı li ser TV ne nûkirî ye. Wê ji Google Play li ser TV nû bikin; heta wê demê hûn dikarin cihê xwe bi koda 7 reqemî ya li jêr derbas bikin.',
       tarayiciYok: 'Kamera li ser vê telefonê venebû. Koda 7 reqemî ya li jêr li ser TV binivîsin.',
-      kameraIzniYok: 'Ji bo skankirina kodê destûra kamerayê pêwîst e. Di mîhengên telefona xwe de kamerayê vekin an koda 7 reqemî ya li jêr li ser TV binivîsin.',
     },
     eklendiErisim: '{ad} hate zêdekirin',
     giris:

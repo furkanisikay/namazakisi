@@ -10,7 +10,6 @@ import { useRenkler } from '../../../core/theme';
 import { ingilizceyeGec, turkceKalanlar } from '../../../__tests__/yardimci/ingilizceDenetimi';
 
 const kopru = require('../../../../modules/expo-tv-esleme/src');
-const kamera = require('expo-camera');
 
 const mockRoute: { params?: Record<string, string> } = {};
 const mockNavigate = jest.fn();
@@ -20,6 +19,8 @@ const mockTvGonder = jest.fn();
 let mockKonum: { lat: number; lng: number } = { lat: 40.9903, lng: 29.0291 };
 let mockGpsAdres = { ilce: 'Kadıköy', il: 'İstanbul' };
 
+const mockIzinAl = jest.fn(async (..._a: unknown[]) => true);
+jest.mock('../../components/izin/izinAl', () => ({ izinAl: (...a: unknown[]) => mockIzinAl(...a), modalKapansin: async () => undefined, izinHostuBagla: () => () => undefined }));
 jest.mock('../../../core/theme', () => ({ useRenkler: jest.fn() }));
 jest.mock('@react-navigation/native', () => ({
     useNavigation: () => ({ navigate: mockNavigate, setParams: mockSetParams }),
@@ -55,7 +56,6 @@ describe('TelevizyonSayfasi (v2)', () => {
         (useRenkler as jest.Mock).mockReturnValue({
             arkaplan: '#fff', kartArkaplan: '#f0f0f0', birincil: '#4CAF50', metin: '#333', metinIkincil: '#666', sinir: '#ccc', hata: '#F44336', bilgi: '#2196F3', basarili: '#4CAF50',
         });
-        kamera.__izinAyarla({ granted: true, status: 'granted' });
         kopru.tvEslemeModuluVarMi.mockReturnValue(true);
         kopru.qrOku.mockResolvedValue(QR);
         mockEsles.mockResolvedValue('onay');
@@ -129,11 +129,11 @@ describe('TelevizyonSayfasi (v2)', () => {
         await waitFor(() => expect(getByTestId('tv-sonuc').props.children).toMatch(/“Hayır” seçildi/));
     });
 
-    it('kamera izni yoksa tarayıcı açılmaz', async () => {
-        kamera.__izinAyarla({ granted: false, status: 'denied' });
+    it('kamera izni verilmezse tarayıcı açılmaz', async () => {
+        mockIzinAl.mockResolvedValueOnce(false);
         const { getByTestId } = render(<TelevizyonSayfasi />);
         fireEvent.press(getByTestId('tv-kodu-okut'));
-        await waitFor(() => expect(getByTestId('tv-sonuc').props.children).toMatch(/kamera izni gerekir/));
+        await waitFor(() => expect(mockIzinAl).toHaveBeenCalledWith('qr'));
         expect(kopru.qrOku).not.toHaveBeenCalled();
     });
 
@@ -155,7 +155,6 @@ describe('TelevizyonSayfasi — İngilizce', () => {
         (useRenkler as jest.Mock).mockReturnValue({
             arkaplan: '#fff', kartArkaplan: '#f0f0f0', birincil: '#4CAF50', metin: '#333', metinIkincil: '#666', sinir: '#ccc', hata: '#F44336', bilgi: '#2196F3', basarili: '#4CAF50',
         });
-        kamera.__izinAyarla({ granted: true, status: 'granted' });
         kopru.tvEslemeModuluVarMi.mockReturnValue(true);
         kopru.qrOku.mockResolvedValue(QR);
         mockEsles.mockResolvedValue('onay');

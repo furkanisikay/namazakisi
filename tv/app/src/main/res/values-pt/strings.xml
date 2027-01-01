@@ -201,4 +201,7 @@
     <string name="tesbih_subhanallah">Subhanallah</string>
     <string name="tesbih_elhamdulillah">Alhamdulillah</string>
     <string name="tesbih_allahuekber">Allahu akbar</string>
+    <string name="izin_baslik">Horários do local onde está</string>
+    <string name="izin_cumle">A sua localização é usada para encontrar as horas da oração e a Quibla.</string>
+    <string name="izin_devam">Continuar</string>
 </resources>

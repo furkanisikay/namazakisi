@@ -201,4 +201,7 @@
     <string name="tesbih_subhanallah">Subhanallah</string>
     <string name="tesbih_elhamdulillah">Alhamdulillah</string>
     <string name="tesbih_allahuekber">Allahu akbar</string>
+    <string name="izin_baslik">Horarios del lugar donde está</string>
+    <string name="izin_cumle">Su ubicación se usa para hallar las horas del rezo y la alquibla.</string>
+    <string name="izin_devam">Continuar</string>
 </resources>

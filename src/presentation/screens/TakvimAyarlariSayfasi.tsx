@@ -2,10 +2,8 @@
  * Takvim Entegrasyonu ("Vakitleri takvime ekleyin") — cihaz takvimine etkinlik yazar.
  *
  * Sade tasarım Dalga 4:
- *   - İZİN AKIŞI: ana anahtar açılırken izin yoksa önce açıklama (`RizaModali`, 3 madde),
- *     modal TAMAMEN kapanınca sistem diyaloğu (`useIzinAkisi`), sonra durum yeniden okunur.
- *     Takvim listesi yalnız izin VERİLMİŞKEN okunur (eskiden okuma izni açıklamasız
- *     istiyordu; red "takvim bulunamadı" diye yanlış teşhis ediliyordu).
+ *   - İZİN AKIŞI: ana anahtar `izinAl('takvimEkle')`'den geçer (izin yoksa ortak kart). Takvim
+ *     listesi yalnız izin VERİLMİŞKEN okunur.
  *   - BEKLEYEN DEĞİŞİKLİK: ayar değişikliği takvime kendiliğinden yazılmaz (uygulama
  *     dışına geri alınamaz yazım) → son aktarımdan beri ayar değiştiyse kalıcı bant
  *     "Takvime aktarılmayı bekleyen değişiklik · Şimdi aktarın" (`aktarimOzeti`).
@@ -60,21 +58,13 @@ import { AyarCapasi } from '../components/ayar/AyarCapasi';
 import { Depolama } from '../../data/local/Depolama';
 import { DEPOLAMA_ANAHTARLARI } from '../../core/constants/UygulamaSabitleri';
 import { aktarimOzeti, bekleyenDegisiklikVarMi, ozettekiTakvim, TAKVIM_AZAMI_GUN } from '../../core/takvim/aktarimOzeti';
-import { RizaModali } from '../components/ortak/RizaModali';
-import { useIzinAkisi } from '../components/ortak/useIzinAkisi';
+import { izinAl } from '../components/izin';
+import { useCihazDurumu } from '../hooks/useCihazDurumu';
 import { DurumSatiri } from '../components/ortak/DurumSatiri';
 import { BolumBasligi } from '../components/ortak/BolumBasligi';
-import { BOS_CIHAZ_DURUMU, durumNotu, type IzinDurumu } from '../../core/cihaz/durumNotlari';
+import { BOS_CIHAZ_DURUMU, durumNotu } from '../../core/cihaz/durumNotlari';
 
-/** Takvim izni yalnız OKUNUR (diyalog açmaz); `expo-calendar/legacy` (kök giriş fırlatır). */
-const takvimIzniOku = async (): Promise<IzinDurumu | null> => {
-    const { alaniOku } = require('../../domain/services/CihazDurumOkuyucu') as typeof import('../../domain/services/CihazDurumOkuyucu');
-    return alaniOku('takvimIzni');
-};
-const takvimIzniIste = async (): Promise<void> => {
-    const C = require('expo-calendar/legacy') as typeof import('expo-calendar/legacy');
-    await C.requestCalendarPermissionsAsync();
-};
+const IZIN_ALANI = ['takvimIzni'] as const;
 
 
 
@@ -471,8 +461,8 @@ const TakvimAyarlariIcerik: React.FC = () => {
     const [olusturmaSonucu, setOlusturmaSonucu] = useState<{ sayi: number } | null>(null);
     const [bildirim, setBildirim] = useState<Bildirim | null>(null);
     const bildirimTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-    const [rizaAcik, setRizaAcik] = useState(false);
-    const izin = useIzinAkisi({ oku: takvimIzniOku, iste: takvimIzniIste });
+    const { durum: cihaz, yenile: izinYenidenOku } = useCihazDurumu(IZIN_ALANI);
+    const izinDurumu = cihaz.takvimIzni;
     // Son başarılı aktarımın ayar özeti (cihaza özgü; yedeklenmez). null = hiç aktarılmadı.
     const [sonAktarim, setSonAktarim] = useState<string | null>(null);
 
@@ -505,52 +495,26 @@ const TakvimAyarlariIcerik: React.FC = () => {
     // Takvim listesi YALNIZ izin verilmişken okunur: okuma yolu (`cihazTakvimleriniGetir`)
     // izin yoksa sistem diyaloğunu açıklamasız açardı.
     useEffect(() => {
-        if (ayarlar.aktif && izin.durum === 'verildi') takvimleriniYenile();
-    }, [ayarlar.aktif, izin.durum]);
+        if (ayarlar.aktif && izinDurumu === 'verildi') takvimleriniYenile();
+    }, [ayarlar.aktif, izinDurumu]);
 
-    // İzin ilk okunuşu bitti mi? (`izin.durum === null` hem "okunuyor" hem "okunamadı"
+    // İzin ilk okunuşu bitti mi? (`izinDurumu === null` hem "okunuyor" hem "okunamadı"
     // demek; ikisini ayırmak için kendi okumamız.)
     const [izinOkundu, setIzinOkundu] = useState(false);
-    const { yenidenOku: izinYenidenOku } = izin;
     const izinOku = useCallback(async () => {
-        const d = await izinYenidenOku();
+        await izinYenidenOku();
         setIzinOkundu(true);
-        return d;
     }, [izinYenidenOku]);
     useEffect(() => {
         void izinOku();
     }, [izinOku]);
 
-    /**
-     * Ana anahtar. Açarken izin durumu önce OKUNUR (henüz okunmadıysa):
-     *   verildi → doğrudan açılır · sorulabilir/bilinmiyor → açıklama (rıza) modalı ·
-     *   kalıcı red → Ayarlar açılır, anahtar KAPALI kalır (izin satırı görünür).
-     * `aktif: true` YALNIZ izin verilmişse yazılır.
-     */
+    /** Ana anahtar: `aktif: true` YALNIZ izin varken yazılır (yoksa önce ortak kart). */
     const anaAnahtariDegistir = async (acik: boolean) => {
-        if (!acik) {
-            dispatch(takvimAyarlariniGuncelle({ aktif: false }));
-            return;
-        }
-        const d = izin.durum ?? (await izinOku());
-        if (d === 'verildi') {
-            dispatch(takvimAyarlariniGuncelle({ aktif: true }));
-        } else if (d === 'reddedildi') {
-            void izin.ayarlariAc();
-        } else {
-            setRizaAcik(true);
-        }
+        if (acik && !(await izinAl('takvimEkle'))) return;
+        await izinOku();
+        dispatch(takvimAyarlariniGuncelle({ aktif: acik }));
     };
-
-    const rizaOnayla = async () => {
-        setRizaAcik(false);
-        // Sistem diyaloğu modal TAMAMEN kapandıktan sonra açılır (şablon bekler).
-        const sonuc = await izin.istekBaslat();
-        if (sonuc === 'verildi') dispatch(takvimAyarlariniGuncelle({ aktif: true }));
-    };
-
-    // Ayarlar'dan izin verip dönen kullanıcı: anahtarı açmak için tekrar dokunur (kendiliğinden
-    // açılmaz — kullanıcının niyeti Ayarlar'a gitmekti, takvime yazmak değil).
 
     /** Silme sonrası: silinmiş etkinlikleri "güncellemeye" çağıran bant kalmasın. */
     const etkinliklerSilindi = useCallback(() => {
@@ -657,13 +621,11 @@ const TakvimAyarlariIcerik: React.FC = () => {
 
     const bekleyenDegisiklik = bekleyenDegisiklikVarMi(sonAktarim, ayarlar, koordinatlar);
     const izinNotu =
-        izin.durum === 'sorulabilir' || izin.durum === 'reddedildi'
-            ? durumNotu('takvimIzni', { ...BOS_CIHAZ_DURUMU, takvimIzni: izin.durum })
+        izinDurumu === 'sorulabilir' || izinDurumu === 'reddedildi'
+            ? durumNotu('takvimIzni', { ...BOS_CIHAZ_DURUMU, takvimIzni: izinDurumu })
             : null;
     // Okuma bitti ama durum bilinmiyor → kart BOŞ kalmaz: sebep + "Tekrar deneyin".
-    const izinOkunamadi = izinOkundu && izin.durum === null;
-    // Anahtar kapalıyken son isteğin sonucu red ise izin satırı pasif görünümde de çıkar.
-    const pasifIzinNotu = !ayarlar.aktif && (izin.sonuc === 'tekrarDene' || izin.sonuc === 'ayarlar') ? izinNotu : null;
+    const izinOkunamadi = izinOkundu && izinDurumu === null;
 
     const olusturButonuMesaji = !ayarlar.takvimId || seciliTakvimSilinmis
         ? ms.takvimSecilmedi
@@ -722,14 +684,6 @@ const TakvimAyarlariIcerik: React.FC = () => {
                     </AyarCapasi>
 
                     {/* ── Pasif ── */}
-                    {pasifIzinNotu && (
-                        <DurumSatiri
-                            testID="takvim-izin-satiri"
-                            style={{ marginBottom: 16 }}
-                            durum={pasifIzinNotu}
-                            onEylem={(e) => (e === 'takvimIzni' ? setRizaAcik(true) : izin.ayarlariAc())}
-                        />
-                    )}
                     {!ayarlar.aktif && <OzellikBilgi />}
 
                     {/* ── Aktif ── */}
@@ -767,7 +721,7 @@ const TakvimAyarlariIcerik: React.FC = () => {
                                 <BolumBasligi
                                     metin={ms.hangiTakvim}
                                     ikon="calendar-alt"
-                                    sag={izin.durum === 'verildi' && listeGorunur ? (
+                                    sag={izinDurumu === 'verildi' && listeGorunur ? (
                                     <TouchableOpacity
                                         onPress={takvimleriniYenile}
                                         className="flex-row items-center gap-1 px-3 rounded-lg"
@@ -788,7 +742,8 @@ const TakvimAyarlariIcerik: React.FC = () => {
                                     <DurumSatiri
                                         testID="takvim-izin-satiri"
                                         durum={izinNotu}
-                                        onEylem={(e) => (e === 'takvimIzni' ? setRizaAcik(true) : izin.ayarlariAc())}
+                                        onEylem={() => izinAl('takvimEkle')}
+                                        onSonra={() => void izinOku()}
                                     />
                                 ) : izinOkunamadi ? (
                                     <View testID="takvim-izin-okunamadi" className="flex-row items-center py-2">
@@ -805,7 +760,7 @@ const TakvimAyarlariIcerik: React.FC = () => {
                                             <Text className="text-sm font-bold" style={{ color: renkler.birincilMetin }}>{sozluk.ortak.tekrarDeneyin}</Text>
                                         </TouchableOpacity>
                                     </View>
-                                ) : izin.durum !== 'verildi' ? null : seciliTakvim && !listeGorunur ? (
+                                ) : izinDurumu !== 'verildi' ? null : seciliTakvim && !listeGorunur ? (
                                     <View testID="takvim-secili-satir" className="flex-row items-center" style={{ minHeight: 44 }}>
                                         <View className="w-3 h-3 rounded-full mr-3" style={{ backgroundColor: seciliTakvim.color }} />
                                         <Text className="flex-1 text-base font-semibold" style={{ color: renkler.metin }} numberOfLines={1}>
@@ -1053,24 +1008,6 @@ const TakvimAyarlariIcerik: React.FC = () => {
                 secilenTakvimAdi={ayarlar.takvimAdi}
                 cihazTakvimleri={cihazTakvimleri}
                 onSilindi={etkinliklerSilindi}
-            />
-
-            {/* İzin açıklaması (rıza) — kabulde sistem diyaloğu modal kapandıktan SONRA açılır */}
-            <RizaModali
-                gorunur={rizaAcik}
-                ikon="calendar-alt"
-                baslik={ms.rizaBaslik}
-                maddeler={[
-                    { ikon: 'calendar-plus', metin: ms.rizaMaddeler.ekler },
-                    { ikon: 'shield-alt', metin: ms.rizaMaddeler.siler },
-                    { ikon: 'mobile-alt', metin: ms.rizaMaddeler.cihaz },
-                ]}
-                onaylaEtiketi={sozluk.ortak.devamEdin}
-                vazgecEtiketi={ms.simdiDegil}
-                onOnayla={() => void rizaOnayla()}
-                onVazgec={() => setRizaAcik(false)}
-                onKapandi={izin.modalKapandi}
-                testID="takvim-riza-modali"
             />
 
             {/* Oluşturma Başarı Modalı */}

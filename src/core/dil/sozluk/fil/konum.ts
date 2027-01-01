@@ -23,11 +23,6 @@ export const konum: Sozluk['konum'] = {
     butonIpucu: 'Kinukuha ang kasalukuyang lokasyon at ina-update ang mga oras ng dasal para rito',
   },
   ayarlar: {
-    izinGerekli: 'Kailangan ang pahintulot',
-    izinGerekliMesaj:
-      'Hindi naibigay ang pahintulot sa lokasyon sa background. Sa mga setting ng system, pumunta sa "Lokasyon" at piliin ang "Payagan sa lahat ng pagkakataon".',
-    izinYokIos: "Ayos lang: nare-refresh ang inyong lokasyon tuwing bubuksan ninyo ang app. Para ma-update din ito kahit sarado ang app, gawing \"Palagi\" ang pahintulot sa lokasyon sa Settings.",
-    ayarlaraGit: 'Pumunta sa mga setting',
     hataBaslik: 'Nagkaproblema',
     takipHatasi: 'Nagkaproblema habang sine-set up ang pagsubaybay sa lokasyon. Subukang muli.',
     azOnce: 'Na-update ngayon lang',
@@ -107,46 +102,5 @@ export const konum: Sozluk['konum'] = {
     ilceSayisi: cogul({ one: '{n} distrito ang nakalista', other: '{n} distrito ang nakalista' }),
     sonucYok: 'Walang resulta para sa "{arama}"',
     ilceVerisiYok: 'Walang datos ng distrito para sa lalawigang ito',
-  },
-  izin: {
-    onPlan: {
-      baslik: 'Paggamit ng datos ng lokasyon',
-      altBaslik: 'Bago magpatuloy, suriin kung paano gagamitin ang impormasyon ng inyong lokasyon.',
-      maddeler: [
-        { baslik: 'Mga oras ng dasal', aciklama: 'Ginagamit lang ang mga GPS coordinate para kalkulahin ang mga oras ng dasal sa inyong kinaroroonan.' },
-        { baslik: 'Direksyon ng Qiblah', aciklama: 'Ginagamit ang latitude at longitude para maitapat nang tama ang compass ng Qiblah sa Kaaba.' },
-        { baslik: 'Sa inyong device lang', aciklama: 'Pinoproseso at iniimbak lang ang inyong datos sa inyong device. Hindi ito ipinapadala sa aming mga server o ibinabahagi sa iba.' },
-        { baslik: 'Walang ad o analytics', aciklama: 'Hindi kailanman ginagamit ang datos ng lokasyon para sa advertising, pagsubaybay o analytics.' },
-      ],
-      kabulButonMetni: 'Magpatuloy at buksan ang screen ng pahintulot',
-      reddetButonMetni: 'Hindi ngayon',
-    },
-    kapatIos: "Mao-off ninyo ang feature na ito sa app o mapapalitan ang pahintulot sa lokasyon sa Settings ng iPhone → Namaz Akışı → Lokasyon.",
-    yedekIos: "Kung mag-back up kayo ng telepono, nasa sarili rin ninyong backup ang mga ito.",
-    arkaPlan: {
-      baslik: 'Paggamit ng lokasyon sa background',
-      altBaslik: 'Bago i-on ang awtomatikong pag-update habang naglalakbay, suriin kung paano gagamitin ang datos ng lokasyon sa background.',
-      maddeler: [
-        { baslik: 'Awtomatikong pag-update habang naglalakbay', aciklama: 'Kahit nakasara ang app, tahimik na ina-update ang mga oras ng dasal para sa inyong lokasyon kapag naglalakbay kayo sa pagitan ng mga lungsod.' },
-        { baslik: 'Pag-trigger na tipid sa baterya', aciklama: 'Na-trigger ayon sa napili ninyong sensitivity (2–10 km / 5–30 min); hindi tuloy-tuloy na binabasa ang GPS.' },
-        { baslik: 'Mode ng dasal pagpasok sa masjid', aciklama: 'Kung i-on ninyo ang feature na Nasa masjid, natutukoy ng app na nasa masjid kayo malapit sa oras ng dasal at ino-on nito ang Mode ng dasal ng inyong telepono.' },
-        { baslik: 'Pinoproseso sa inyong device lang', aciklama: 'Ginagamit lang sa inyong device ang datos ng lokasyon na kinokolekta sa background; hindi ito ipinapadala sa aming mga server o ibinabahagi sa iba.' },
-        { baslik: 'I-off anumang oras', aciklama: 'Mao-off ninyo ang feature na ito sa app o mababawi ang pahintulot na "Payagan sa lahat ng pagkakataon" sa Mga setting ng Android → Mga app → Mga pahintulot.' },
-      ],
-      kabulButonMetni: 'Magpatuloy at buksan ang screen ng pahintulot',
-      reddetButonMetni: 'Kanselahin',
-    },
-    camideyim: {
-      baslik: 'Lokasyon para sa Nasa masjid',
-      altBaslik: 'Para ma-on ang Mode ng dasal pagpasok ninyo sa masjid, kailangang nakatakda sa "Payagan sa lahat ng pagkakataon" ang pahintulot sa lokasyon. Bago magpatuloy, suriin kung paano ito ginagamit.',
-      maddeler: [
-        { baslik: 'Mode ng dasal pagpasok sa masjid', aciklama: 'Kahit nakasara ang app, natutukoy ng app na ilang minuto na kayong nasa masjid malapit sa oras ng dasal at ino-on nito ang Mode ng dasal ng inyong telepono.' },
-        { baslik: 'Hindi tuloy-tuloy na binabasa ang lokasyon', aciklama: 'Binabantayan ng sariling serbisyo ng lokasyon ng telepono ang paligid ng mga kalapit na masjid; isang beses lang kumukuha ng lokasyon ang app kapag naghihintay kayo sa masjid.' },
-        { baslik: 'Pinoproseso sa inyong device lang', aciklama: 'Nananatili sa inyong telepono kung aling masjid ang pinupuntahan ninyo; hindi ito ipinapadala sa aming mga server o ibinabahagi sa iba.' },
-        { baslik: 'I-off anumang oras', aciklama: 'Mao-off ninyo ito sa mga setting ng Nasa masjid o mababawi ang pahintulot na "Payagan sa lahat ng pagkakataon" sa Mga setting ng Android → Mga app → Mga pahintulot.' },
-      ],
-      kabulButonMetni: 'Magpatuloy at buksan ang screen ng pahintulot',
-      reddetButonMetni: 'Kanselahin',
-    },
   },
 };

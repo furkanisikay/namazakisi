@@ -22,11 +22,6 @@ export const konum: Sozluk['konum'] = {
     butonIpucu: 'Cihê we yê niha digire û demên nimêjê li gorî wê nû dike',
   },
   ayarlar: {
-    izinGerekli: 'Destûr pêwîst e',
-    izinGerekliMesaj:
-      'Destûra cihê di paşxanê de nehate dayîn. Di mîhengên pergalê de herin “Location” û “Allow all the time” vekin.',
-    izinYokIos: "Ne pirsgirêk e: her gava ku hûn sepanê vedikin cihê we tê nûkirin. Heke hûn dixwazin dema sepan girtî be jî were nûkirin, di Settings de destûra cihê bikin \"Always\".",
-    ayarlaraGit: 'Herin mîhengan',
     hataBaslik: 'Tiştek çewt çû',
     takipHatasi: 'Di dema sazkirina şopandina cih de tiştek çewt çû. Dîsa biceribînin.',
     azOnce: 'Niha hate nûkirin',
@@ -106,46 +101,5 @@ export const konum: Sozluk['konum'] = {
     ilceSayisi: cogul({ one: '{n} navçe hate rêzkirin', other: '{n} navçe hatin rêzkirin' }),
     sonucYok: 'Ji bo “{arama}” encam tune',
     ilceVerisiYok: 'Ji bo vê parêzgehê daneyên navçeyan tune',
-  },
-  izin: {
-    onPlan: {
-      baslik: 'Bikaranîna daneyên cih',
-      altBaslik: 'Berî ku hûn bidomînin, binêrin ka agahiyên cihê we dê çawa bên bikaranîn.',
-      maddeler: [
-        { baslik: 'Demên nimêjê', aciklama: 'Koordînatên GPS tenê ji bo hesabkirina demên nimêjê yên cihê ku hûn lê ne têne bikaranîn.' },
-        { baslik: 'Aliyê Qibleyê', aciklama: 'Firehî û dirêjî ji bo ku qiblenima rast ber bi Kabeyê ve bê danîn têne bikaranîn.' },
-        { baslik: 'Tenê li ser cîhaza we', aciklama: 'Daneyên we tenê li ser cîhaza we têne pêvajokirin û parastin. Ji serverên me re nayên şandin û bi kesên sêyem re nayên parvekirin.' },
-        { baslik: 'Bê reklam û analîz', aciklama: 'Daneyên cih qet ji bo reklam, şopandin an analîzê nayên bikaranîn.' },
-      ],
-      kabulButonMetni: 'Bidomînin û dîmena destûrê vekin',
-      reddetButonMetni: 'Ne niha',
-    },
-    kapatIos: "Hûn dikarin vê taybetiyê di sepanê de bigirin an destûra cihê di iPhone Settings → Namaz Akışı → Location de biguherînin.",
-    yedekIos: "Heke hûn paşekefta telefona xwe çêkin, ew di paşekefta we bi xwe de jî hene.",
-    arkaPlan: {
-      baslik: 'Bikaranîna cih di paşxanê de',
-      altBaslik: 'Berî ku nûkirinên otomatîk ên di rêwîtiyê de vebin, binêrin ka daneyên cihê paşxanê dê çawa bên bikaranîn.',
-      maddeler: [
-        { baslik: 'Nûkirinên otomatîk di rêwîtiyê de', aciklama: 'Heke sepan girtî be jî, gava hûn di navbera bajaran de rêwîtiyê dikin demên nimêjê bi bêdengî li gorî cihê we têne nûkirin.' },
-        { baslik: 'Destpêkirina dostê pîlê', aciklama: 'Li gorî profîla hestiyariyê ya ku hûn hilbijêrin (2–10 km / 5–30 deq) dest pê dike; GPS bi berdewamî nayê xwendin.' },
-        { baslik: 'Moda nimêjê gava dikevin mizgeftê', aciklama: 'Heke hûn taybetiya Li mizgeftê vekin, sepan nas dike ku hûn nêzîkî dema nimêjê li mizgeftê ne û moda nimêjê ya telefona we vedike.' },
-        { baslik: 'Tenê li ser cîhaza we tê pêvajokirin', aciklama: 'Daneyên cih ên ku di paşxanê de têne berhevkirin tenê li ser cîhaza we têne bikaranîn; ji serverên me re nayên şandin û bi kesên sêyem re nayên parvekirin.' },
-        { baslik: 'Her dem bigirin', aciklama: 'Hûn dikarin vê taybetiyê di sepanê de bigirin an destûra “Allow all the time” di Android Settings → Apps → Permissions de paşde bistînin.' },
-      ],
-      kabulButonMetni: 'Bidomînin û dîmena destûrê vekin',
-      reddetButonMetni: 'Betal bikin',
-    },
-    camideyim: {
-      baslik: 'Cih ji bo Li mizgeftê',
-      altBaslik: 'Ji bo ku moda nimêjê gava hûn dikevin mizgeftê vebe, divê destûra cih li ser “Allow all the time” be. Berî ku hûn bidomînin, binêrin ka çawa tê bikaranîn.',
-      maddeler: [
-        { baslik: 'Moda nimêjê gava dikevin mizgeftê', aciklama: 'Heke sepan girtî be jî, sepan nas dike ku hûn nêzîkî dema nimêjê çend deqîqeyan li mizgeftê mane û moda nimêjê ya telefona we vedike.' },
-        { baslik: 'Cih bi berdewamî nayê xwendin', aciklama: 'Xizmeta cih a telefona we bi xwe li dora mizgeftên nêzîk temaşe dike; sepan tenê gava hûn li mizgeftê li bendê ne carekê dixwîne.' },
-        { baslik: 'Tenê li ser cîhaza we tê pêvajokirin', aciklama: 'Hûn diçin kîjan mizgeftê li ser telefona we dimîne; ji serverên me re nayê şandin û bi kesên sêyem re nayê parvekirin.' },
-        { baslik: 'Her dem bigirin', aciklama: 'Hûn dikarin wê di mîhengên Li mizgeftê de bigirin an destûra “Allow all the time” di Android Settings → Apps → Permissions de paşde bistînin.' },
-      ],
-      kabulButonMetni: 'Bidomînin û dîmena destûrê vekin',
-      reddetButonMetni: 'Betal bikin',
-    },
   },
 };

@@ -157,4 +157,6 @@
     <string name="telefonda_acildi">Byafunguwe kuri telefoni yanyu</string>
     <string name="telefona_ulasilamadi">Telefoni yanyu ntishobora kugerwaho</string>
     <string name="pil_vakte_yetmeyebilir">Bateri y’isaha igiye gushira. Mujyane telefoni yanyu.</string>
+    <string name="izin_baslik">Mumenye igihe cy’iswala kigeze</string>
+    <string name="izin_devam">Gukomeza</string>
 </resources>

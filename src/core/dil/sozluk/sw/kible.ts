@@ -49,9 +49,6 @@ export const kible: Sozluk['kible'] = {
     izinMetin:
       'Shika simu yako wima na utazame pande zote; alama ya Al-Kaaba inaonekana upande wa Kibla. Hii inahitaji ruhusa ya kamera; picha hairekodiwi na haitoki kwenye simu yako.',
     kamerayiAcin: 'Washa kamera',
-    izinKapaliBaslik: 'Ruhusa ya kamera imezimwa',
-    izinKapaliMetin: 'Unaweza kuruhusu kamera katika Mipangilio kwa mwonekano wa kamera. Dira inafanya kazi bila hiyo.',
-    ayarlariAcin: 'Fungua Mipangilio',
     acilamadiBaslik: 'Kamera haikuweza kufunguka',
     acilamadiMetin: 'Kamera haipatikani kwa sasa. Unaweza kupata Kibla kwa dira.',
     hesaplaniyor: 'Inatafuta mwelekeo…',

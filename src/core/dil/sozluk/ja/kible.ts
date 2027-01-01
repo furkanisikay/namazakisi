@@ -49,9 +49,6 @@ export const kible: Sozluk['kible'] = {
     izinMetin:
       'スマートフォンを縦に持って周りを見回すと、キブラの方向にカアバの印が表示されます。カメラの許可が必要です。映像は記録されず、スマートフォンの外に出ることはありません。',
     kamerayiAcin: 'カメラをオンにする',
-    izinKapaliBaslik: 'カメラの許可がオフです',
-    izinKapaliMetin: 'カメラ表示を使うには、設定でカメラへのアクセスを許可してください。コンパスは許可がなくても使えます。',
-    ayarlariAcin: '設定を開く',
     acilamadiBaslik: 'カメラを開けませんでした',
     acilamadiMetin: '今はカメラを使えません。コンパスでキブラを探せます。',
     hesaplaniyor: '方向を調べています…',

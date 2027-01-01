@@ -157,4 +157,6 @@
     <string name="telefonda_acildi">په موبایل کې پرانیستل شو</string>
     <string name="telefona_ulasilamadi">موبایل ته لاسرسی نشته</string>
     <string name="pil_vakte_yetmeyebilir">د ساعت بټرۍ کمېږي. موبایل له ځان سره وساتئ.</string>
+    <string name="izin_baslik">د لمانځه وخت چې شي خبر شئ</string>
+    <string name="izin_devam">ادامه ورکړئ</string>
 </resources>

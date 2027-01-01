@@ -50,9 +50,6 @@ export const kible: Sozluk['kible'] = {
     izinMetin:
       'Håll telefonen upprätt och se dig omkring; Kaba-märket visas i böneriktningen. Det kräver kamerabehörighet; bilden spelas inte in och lämnar aldrig telefonen.',
     kamerayiAcin: 'Slå på kameran',
-    izinKapaliBaslik: 'Kamerabehörigheten är avstängd',
-    izinKapaliMetin: 'Du kan tillåta kameraåtkomst i Inställningar för kameravyn. Kompassen fungerar utan den.',
-    ayarlariAcin: 'Öppna Inställningar',
     acilamadiBaslik: 'Kameran kunde inte öppnas',
     acilamadiMetin: 'Kameran är inte tillgänglig just nu. Du kan hitta Qibla med kompassen.',
     hesaplaniyor: 'Hittar riktningen…',

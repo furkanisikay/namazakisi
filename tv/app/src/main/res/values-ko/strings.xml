@@ -195,4 +195,7 @@
     <string name="tesbih_subhanallah">수브하날라</string>
     <string name="tesbih_elhamdulillah">알함두릴라</string>
     <string name="tesbih_allahuekber">알라후 아크바르</string>
+    <string name="izin_baslik">계신 곳에 맞는 예배 시간</string>
+    <string name="izin_cumle">예배 시간과 키블라를 찾는 데 위치를 사용합니다.</string>
+    <string name="izin_devam">계속</string>
 </resources>

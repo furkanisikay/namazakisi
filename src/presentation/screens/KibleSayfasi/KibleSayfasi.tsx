@@ -1,3 +1,4 @@
+import { izinAl } from '../../components/izin';
 import { Yukleniyor } from '../../components/ortak/BosDurum';
 import { useKibleSonrasi } from '../../hooks/useKibleSonrasi';
 import React, { useCallback, useEffect, useState } from 'react';
@@ -86,10 +87,19 @@ export const KibleSayfasi = () => {
   // daima Pusula — emülatör/simülatör kare hatları ve kamerasız cihazlar bunu görür; Kamera
   // ancak kullanıcı onu seçtiyse VE kamera izni zaten verilmişse açılışta geri gelir
   // (izin diyaloğu ekrana kendiliğinden fırlamaz).
+  const kameraKullanilmaz = kible.pusulaVar === false || kible.vektorGuvenilir === false;
   const setMod = useCallback((yeni: Mod) => {
     setModHam(yeni);
     void Depolama.hamYaz(DEPOLAMA_ANAHTARLARI.KIBLE_MODU, yeni).catch(() => undefined);
   }, []);
+  /** Kamera izni sekmeye dokununca, ortak karttan alınır; verilmezse pusulada kalınır. */
+  const moduSec = useCallback(
+    async (yeni: Mod) => {
+      if (yeni === 'kamera' && !kameraKullanilmaz && !(await izinAl('kible'))) return;
+      setMod(yeni);
+    },
+    [kameraKullanilmaz, setMod],
+  );
   useEffect(() => {
     let iptal = false;
     void (async () => {
@@ -107,7 +117,7 @@ export const KibleSayfasi = () => {
   }, []);
 
   const pusulaya = useCallback(() => setMod('pusula'), [setMod]);
-  const kameraya = useCallback(() => setMod('kamera'), [setMod]);
+  const kameraya = useCallback(() => void moduSec('kamera'), [moduSec]);
 
   let govde: React.ReactNode;
   if (!goruldu || (!odakta && mod === 'kamera')) {
@@ -124,14 +134,13 @@ export const KibleSayfasi = () => {
       <View style={styles.orta}>
         {!izinSorunu && <Text style={[styles.hataMetni, { color: renkler.metin }]}>{kible.hata}</Text>}
         {izinSorunu && (
-          // Sorulabiliyorsa açıklama → sistem diyaloğu; kalıcı redde Ayarlar. Dönüşte `useKible` okur.
           <DurumSatiri
             testID="kible-izin-satiri"
             style={{ marginTop: 16, alignSelf: 'stretch' }}
             durum={{
               tip: 'uyari',
               metin: m.sayfa.izinKapali,
-              eylem: kible.izinTekrarSorulabilir ? 'konumIzni' : 'uygulamaAyarlari',
+              eylem: 'konumIzni',
             }}
             onSonra={() => void kible.izinIste()}
           />
@@ -182,7 +191,7 @@ export const KibleSayfasi = () => {
             <TouchableOpacity
               key={tab.key}
               style={[styles.tabButton, mod === tab.key && { backgroundColor: renkler.birincil }]}
-              onPress={() => setMod(tab.key)}
+              onPress={() => void moduSec(tab.key)}
               accessibilityLabel={tab.a11yLabel}
               accessibilityRole="tab"
               accessibilityState={{ selected: mod === tab.key }}

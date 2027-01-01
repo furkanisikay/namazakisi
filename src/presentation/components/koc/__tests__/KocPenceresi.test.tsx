@@ -1,4 +1,3 @@
-import { tr } from '../../../../core/dil/sozluk/tr';
 import * as React from 'react';
 import { Dimensions, Platform, StyleSheet } from 'react-native';
 import type { NafileAyarlari } from '../../../../core/nafile/nafileTipleri';
@@ -15,6 +14,8 @@ import { KocPenceresi, type KocPenceresiOnerisi } from '../KocPenceresi';
 jest.mock('@expo/vector-icons/FontAwesome5', () => 'FontAwesome5');
 jest.mock('react-native-safe-area-context', () => ({ useSafeAreaInsets: () => ({ top: 0, bottom: 0, left: 0, right: 0 }) }));
 const mockIzin = { izinIste: jest.fn(), tamAlarm: true as boolean, tamAlarmAyariAc: jest.fn(), ayariAc: jest.fn() };
+const mockIzinAl = jest.fn(async (..._a: unknown[]) => true);
+jest.mock('../../../components/izin/izinAl', () => ({ izinAl: (...a: unknown[]) => mockIzinAl(...a), modalKapansin: async () => undefined, izinHostuBagla: () => () => undefined }));
 const mockRizaVer = jest.fn();
 const mockPlanla = jest.fn();
 const mockKabul = jest.fn((..._a: unknown[]) => Promise.resolve());
@@ -85,10 +86,10 @@ it('tek dokunuşla kurar, aynı yerden kapatır', async () => {
 it.each(['ios', 'android'] as const)('%s izin vermezse alarm açılmış görünmez', async (os) => {
     jest.replaceProperty(Platform, 'OS', os);
     mockIzin.tamAlarm = false;
-    mockIzin.izinIste.mockResolvedValue('reddedildi');
+    mockIzinAl.mockResolvedValueOnce(false);
     const { alarmVar } = await ac();
     await fireEvent.press(screen.getByTestId('koc-birincil'));
-    await waitFor(() => expect(screen.getByText(tr.cihaz.durum.tamAlarm)).toBeTruthy());
+    await waitFor(() => expect(mockIzinAl).toHaveBeenCalledWith('alarm'));
     expect(alarmVar()).toBe(false);
     expect(mockRizaVer).not.toHaveBeenCalled();
 });

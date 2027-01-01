@@ -28,7 +28,6 @@ export type OkumaSonucu =
     | { tur: 'okundu'; metin: string }
     | { tur: 'iptal' }
     | { tur: 'tarayiciYok' }
-    | { tur: 'kameraIzniYok' }
     /** iOS: tarayıcı açıldı; okuma `iosOkumaDinle` geri çağrısına gelir. */
     | { tur: 'acildi' };
 
@@ -39,17 +38,6 @@ const DENEME_SAYISI = Platform.OS === 'ios' ? 8 : 3;
 const DENEME_ARASI_MS = Platform.OS === 'ios' ? 2000 : 1500;
 
 const bekle = (ms: number) => new Promise<void>((cozul) => setTimeout(cozul, ms));
-
-/** Kamera izni (Kıble ile ortak). Tembel yükleme: expo-camera yalnız tarama anında gerekir. */
-async function kameraIzniVarMi(): Promise<boolean> {
-    try {
-        const { Camera } = require('expo-camera') as typeof import('expo-camera');
-        const izin = await Camera.requestCameraPermissionsAsync();
-        return izin.granted === true;
-    } catch {
-        return false;
-    }
-}
 
 /**
  * iOS: VisionKit tarayıcısı SÖZLE DEĞİL OLAYLA çalışır. `launchScanner` tarayıcı açılınca
@@ -74,8 +62,8 @@ export const TvEslemeServisi = {
         return Platform.OS === 'ios';
     },
 
+    /** Kamera izni çağıran ekranda alınmış olmalı (`izinAl('qr')`). */
     async qrOku(): Promise<OkumaSonucu> {
-        if (!(await kameraIzniVarMi())) return { tur: 'kameraIzniYok' };
         if (Platform.OS === 'ios') return iosTarayiciAc();
         try {
             const metin = await TvKopru.qrOku();

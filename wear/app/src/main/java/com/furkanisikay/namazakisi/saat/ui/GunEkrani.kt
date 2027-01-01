@@ -1,5 +1,6 @@
 package com.furkanisikay.namazakisi.saat.ui
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -15,6 +16,7 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
@@ -54,6 +56,7 @@ fun GunEkrani(
     bekleyen: Set<String>,
     guncellemeGerekli: Boolean,
     bildirimIzni: Boolean,
+    onIzin: () -> Unit,
     simdi: Long,
     bugun: String,
     jest: BilekJesti.Istek,
@@ -169,7 +172,7 @@ fun GunEkrani(
                     }
                     if (yuk != null && !bildirimIzni) {
                         item(key = "izin") {
-                            BilgiMetni(stringResource(R.string.bildirim_izni))
+                            BilgiMetni(stringResource(R.string.bildirim_izni), Modifier.clickable(role = Role.Button, onClick = onIzin))
                         }
                     }
                     items(satirlar, key = { "${it.tarih}_${it.vakit}" }) { satir ->

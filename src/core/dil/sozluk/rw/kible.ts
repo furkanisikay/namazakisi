@@ -49,9 +49,6 @@ export const kible: Sozluk['kible'] = {
     izinMetin:
       'Mufate telefoni yanyu ihagaze maze murebe hirya no hino; ikimenyetso cya Al Ka’abat kigaragara mu cyerekezo cya Qibla. Ibi bikenera uruhushya rwa kamera; ishusho ntibikwa kandi ntiva na rimwe muri telefoni yanyu.',
     kamerayiAcin: 'Gufungura kamera',
-    izinKapaliBaslik: 'Uruhushya rwa kamera rurafunze',
-    izinKapaliMetin: 'Mushobora kwemera kamera muri Igenamiterere kugira ngo murebe na kamera. Kompasi ikora hatari rwo.',
-    ayarlariAcin: 'Gufungura Igenamiterere',
     acilamadiBaslik: 'Kamera ntiyashoboye gufunguka',
     acilamadiMetin: 'Kamera ntiboneka ubu. Mushobora kubona Qibla mukoresheje kompasi.',
     hesaplaniyor: 'Icyerekezo kiri gushakishwa…',

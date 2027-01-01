@@ -22,11 +22,6 @@ export const konum: Sozluk['konum'] = {
     butonIpucu: 'Ezwaka esika na bino ya sikoyo mpe ebongisaka bangonga ya losambo mpɔ na yango',
   },
   ayarlar: {
-    izinGerekli: 'Ndingisa esengeli',
-    izinGerekliMesaj:
-      'Ndingisa ya esika na nsima epesami te. Na mibongiseli ya sistɛmi, bokende na "Location" mpe bofungola "Allow all the time".',
-    izinYokIos: "Ezali mabe te: esika na bino ebongwanaka mbala nyonso bofungoli aplikasiɔ. Soki bolingi ebongwana ata aplikasiɔ ekangami, tyá ndingisa ya esika \"Always\" na Settings.",
-    ayarlaraGit: 'Bokende na mibongiseli',
     hataBaslik: 'Likambo mɔkɔ esalemi mabe',
     takipHatasi: 'Likambo mɔkɔ esalemi mabe ntango ya kobongisa kolanda esika. Bomeka lisusu.',
     azOnce: 'Ebongwani sikoyo',
@@ -106,46 +101,5 @@ export const konum: Sozluk['konum'] = {
     ilceSayisi: cogul({ one: 'Commune {n} na liste', other: 'Bacommune {n} na liste' }),
     sonucYok: 'Elɔkɔ mɔkɔ te emonani mpɔ na "{arama}"',
     ilceVerisiYok: 'Sango ya bacommune ezali te mpɔ na etuka oyo',
-  },
-  izin: {
-    onPlan: {
-      baslik: 'Kosalela sango ya esika',
-      altBaslik: 'Liboso ya kokoba, botala ndɛngɛ sango ya esika na bino ekosalelama.',
-      maddeler: [
-        { baslik: 'Bangonga ya losambo', aciklama: 'Bilembo ya GPS esalelamaka kaka mpɔ na kotanga bangonga ya losambo mpɔ na esika bozali.' },
-        { baslik: 'Ngambo ya Qibla', aciklama: 'Latitude mpe longitude esalelamaka mpɔ na kobongisa busole ya Qibla malamu na ngambo ya Kaaba.' },
-        { baslik: 'Kaka na esaleli na bino', aciklama: 'Sango na bino esalelamaka mpe ebombamaka kaka na esaleli na bino. Etindamaka te na ba serveur na biso mpe epesamaka te na bato mosusu.' },
-        { baslik: 'Piblisite te, analyse te', aciklama: 'Sango ya esika esalelamaka soki moke te mpɔ na piblisite, kolanda bato to analyse.' },
-      ],
-      kabulButonMetni: 'Bokoba mpe bofungola ekran ya ndingisa',
-      reddetButonMetni: 'Sikoyo te',
-    },
-    kapatIos: "Bokoki kokanga mosala oyo na aplikasiɔ to kobongola ndingisa ya esika na iPhone Settings → Namaz Akışı → Location.",
-    yedekIos: "Soki bosali sauvegarde ya telefone na bino, ezali mpe na sauvegarde na bino moko.",
-    arkaPlan: {
-      baslik: 'Kosalela esika na nsima',
-      altBaslik: 'Liboso kobongola yango mɔkɔ na mobembo efungwama, botala ndɛngɛ sango ya esika na nsima ekosalelama.',
-      maddeler: [
-        { baslik: 'Kobongola yango mɔkɔ na mobembo', aciklama: 'Ata soki aplikasiɔ ekangami, bangonga ya losambo ebongwanaka na kimia mpɔ na esika na bino ntango bozali kosala mobembo kati na bingumba.' },
-        { baslik: 'Kobanda oyo ebatelaka batri', aciklama: 'Ebandaka na kolanda bokasi oyo boponi (2–10 km / miniti 5–30); GPS etangamaka te ntango nyɔnsɔ.' },
-        { baslik: 'Ndɛngɛ ya losambo ntango bokoti na moskeye', aciklama: 'Soki bofungoli Nazali na moskeye, aplikasiɔ eyebaka ete bozali na moskeye pene na ntango ya losambo mpe efungolaka Ndɛngɛ ya losambo ya telefone na bino.' },
-        { baslik: 'Esalelamaka kaka na esaleli na bino', aciklama: 'Sango ya esika oyo ezwami na nsima esalelamaka kaka na esaleli na bino; etindamaka te na ba serveur na biso mpe epesamaka te na bato mosusu.' },
-        { baslik: 'Bokanga yango ntango nyɔnsɔ', aciklama: 'Bokoki kokanga mosala oyo na aplikasiɔ to kolongola ndingisa "Allow all the time" na Android Settings → Apps → Permissions.' },
-      ],
-      kabulButonMetni: 'Bokoba mpe bofungola ekran ya ndingisa',
-      reddetButonMetni: 'Botika',
-    },
-    camideyim: {
-      baslik: 'Esika mpɔ na Nazali na moskeye',
-      altBaslik: 'Mpɔ ete Ndɛngɛ ya losambo efungwama ntango bokoti na moskeye, ndingisa ya esika esengeli kozala "Allow all the time". Liboso ya kokoba, botala ndɛngɛ esalelamaka.',
-      maddeler: [
-        { baslik: 'Ndɛngɛ ya losambo ntango bokoti na moskeye', aciklama: 'Ata soki aplikasiɔ ekangami, aplikasiɔ eyebaka ete bofandi miniti moke na moskeye pene na ntango ya losambo mpe efungolaka Ndɛngɛ ya losambo ya telefone na bino.' },
-        { baslik: 'Esika etangamaka te ntango nyɔnsɔ', aciklama: 'Mosala ya esika ya telefone na bino yango mɔkɔ etalaka zingazinga ya bamoskeye ya pene; aplikasiɔ ezwaka esika mbala mɔkɔ kaka ntango bozali kozela na moskeye.' },
-        { baslik: 'Esalelamaka kaka na esaleli na bino', aciklama: 'Moskeye nini bokendaka etikalaka na telefone na bino; etindamaka te na ba serveur na biso mpe epesamaka te na bato mosusu.' },
-        { baslik: 'Bokanga yango ntango nyɔnsɔ', aciklama: 'Bokoki kokanga yango na mibongiseli ya Nazali na moskeye to kolongola ndingisa "Allow all the time" na Android Settings → Apps → Permissions.' },
-      ],
-      kabulButonMetni: 'Bokoba mpe bofungola ekran ya ndingisa',
-      reddetButonMetni: 'Botika',
-    },
   },
 };

@@ -3,16 +3,16 @@
  *
  * Açılışta ve uygulamaya HER dönüşte (kullanıcı sistem ayarından izni açıp geri gelince bant
  * kendiliğinden kalksın) bildirim izni ile tam zamanlı alarm iznini YAN ETKİSİZ okur — izin
- * İSTEMEZ (`BildirimIzinOkuyucu`; `BildirimServisi.izinIste` diyalog açardı). "Şimdi değil"
+ * İSTEMEZ (`BildirimIzinOkuyucu`). "Şimdi değil"
  * 7 gün diskte hatırlanır (`KURULUM_ONARIM_ERTELEME`, cihaza özgü, yedeklenmez): bilerek
  * kapatan kullanıcı her açılışta dürtülmez, ama sorun kalıcı olarak da susturulmaz.
  */
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { AppState, Linking, Platform } from 'react-native';
+import { AppState } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { izinDurumunuOku, type BildirimIzinDurumu } from '../../domain/services/BildirimIzinOkuyucu';
 import { tamAlarmDurumunuOku, type TamAlarmDurumu } from '../../domain/services/SistemDurumuOkuyucu';
-import { durumEylemiUygula, ANDROID_BILDIRIM_IZNI_API } from '../../domain/services/DurumEylemleri';
+import { izinAl } from '../components/izin/izinAl';
 import { gecerliErtelemeler, kurulumOnarimiSec, type OnarimTuru } from '../../core/anaEkran/kurulumOnarimi';
 import { DEPOLAMA_ANAHTARLARI } from '../../core/constants/UygulamaSabitleri';
 import { useAppSelector } from '../store/hooks';
@@ -70,17 +70,10 @@ export function useKurulumOnarimi(): { sorun: OnarimTuru | null; onar: () => voi
     const onar = useCallback(() => {
         if (!sorun) return;
         void (async () => {
-            await durumEylemiUygula(sorun);
-            if (sorun !== 'bildirimIzni') return;
-            // Android 12 ve altında eylem ZATEN uygulama bildirim ayarlarını açar; ikinci niyet yok.
-            if (Platform.OS === 'android' && Number(Platform.Version) < ANDROID_BILDIRIM_IZNI_API) return;
-            // Bir kez reddedilmiş izinde sistem diyaloğu bir daha AÇILMAZ (Android 13+ / iOS):
-            // istek sessizce "reddedildi" döner → kullanıcıyı uygulamanın ayar sayfasına götür.
-            const sonra = await izinDurumunuOku();
-            if (sonra === 'reddedildi') await Linking.openSettings().catch(() => undefined);
-            if (bagli.current) setIzin(sonra);
+            await izinAl(sorun === 'bildirimIzni' ? 'bildirim' : 'alarm');
+            if (bagli.current) await oku();
         })();
-    }, [sorun]);
+    }, [sorun, oku]);
 
     const ertele = useCallback(() => {
         if (!sorun) return;

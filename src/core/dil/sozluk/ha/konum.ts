@@ -22,11 +22,6 @@ export const konum: Sozluk['konum'] = {
     butonIpucu: 'Yana samo wurinku na yanzu kuma yana sabunta lokutan salla bisa gare shi',
   },
   ayarlar: {
-    izinGerekli: 'Ana buƙatar izini',
-    izinGerekliMesaj:
-      'Ba a ba da izinin wuri a bango ba. A saitunan tsarin, ku je "Location" ku kunna "Allow all the time".',
-    izinYokIos: "Babu matsala: ana sabunta wurinku duk lokacin da kuka buɗe manhajar. Idan kuna son a sabunta shi ko manhajar a rufe take, ku sa izinin wuri ya zama \"Always\" a Settings.",
-    ayarlaraGit: 'Je zuwa saituna',
     hataBaslik: 'An sami matsala',
     takipHatasi: 'An sami matsala yayin saita bin diddigin wuri. Sake gwadawa.',
     azOnce: 'An sabunta yanzu-yanzu',
@@ -106,46 +101,5 @@ export const konum: Sozluk['konum'] = {
     ilceSayisi: cogul({ one: 'An jera gunduma {n}', other: 'An jera gundumomi {n}' }),
     sonucYok: 'Babu sakamako ga "{arama}"',
     ilceVerisiYok: 'Babu bayanan gundumomi na wannan lardi',
-  },
-  izin: {
-    onPlan: {
-      baslik: 'Amfani da bayanan wuri',
-      altBaslik: 'Kafin ku ci gaba, ku duba yadda za a yi amfani da bayanan wurinku.',
-      maddeler: [
-        { baslik: 'Lokutan salla', aciklama: 'Ana amfani da wuraren GPS ne kawai don lissafa lokutan salla na inda kuke.' },
-        { baslik: 'Hanyar Alƙibla', aciklama: 'Ana amfani da layin ƙasa da layin tsawo don daidaita kamfas na Alƙibla daidai zuwa Kaʼaba.' },
-        { baslik: 'A naʼurarku kaɗai', aciklama: 'Ana sarrafa bayananku kuma ana adana su a naʼurarku kaɗai. Ba a aika su zuwa sabobinmu ko raba su da wasu ba.' },
-        { baslik: 'Babu talla ko nazari', aciklama: 'Ba a taɓa amfani da bayanan wuri don talla, bin diddigi ko nazari ba.' },
-      ],
-      kabulButonMetni: 'Ci gaba zuwa shafin izini',
-      reddetButonMetni: 'Ba yanzu ba',
-    },
-    kapatIos: "Kuna iya kashe wannan fasali a manhajar ko ku canza izinin wuri a iPhone Settings → Namaz Akışı → Location.",
-    yedekIos: "Idan kun yi ajiyar madadin wayarku, za su kasance a ajiyarku ta kanku ma.",
-    arkaPlan: {
-      baslik: 'Amfani da wuri a bango',
-      altBaslik: 'Kafin a kunna sabuntawa kai tsaye yayin tafiya, ku duba yadda za a yi amfani da bayanan wuri a bango.',
-      maddeler: [
-        { baslik: 'Sabuntawa kai tsaye yayin tafiya', aciklama: 'Ko da manhajar a rufe take, ana sabunta lokutan salla na wurinku a hankali idan kuna tafiya tsakanin birane.' },
-        { baslik: 'Farawa mai kula da batir', aciklama: 'Ana farawa bisa ga matakin hankalin da kuka zaɓa (km 2–10 / minti 5–30); ba a karanta GPS ba tsayawa.' },
-        { baslik: 'Yanayin salla idan an shiga masallaci', aciklama: 'Idan kuka kunna fasalin A masallaci, manhajar tana gano cewa kuna masallaci kusa da lokacin salla kuma tana kunna Yanayin salla na wayarku.' },
-        { baslik: 'Ana sarrafawa a naʼurarku kaɗai', aciklama: 'Bayanan wurin da aka tattara a bango ana amfani da su a naʼurarku kaɗai; ba a aika su zuwa sabobinmu ko raba su da wasu ba.' },
-        { baslik: 'Kashe shi a kowane lokaci', aciklama: 'Kuna iya kashe wannan fasali a manhajar ko ku janye izinin "Allow all the time" a Android Settings → Apps → Permissions.' },
-      ],
-      kabulButonMetni: 'Ci gaba zuwa shafin izini',
-      reddetButonMetni: 'Soke',
-    },
-    camideyim: {
-      baslik: 'Wuri don A masallaci',
-      altBaslik: 'Don Yanayin salla ya kunna idan kuka shiga masallaci, dole ne a saita izinin wuri zuwa "Allow all the time". Kafin ku ci gaba, ku duba yadda ake amfani da shi.',
-      maddeler: [
-        { baslik: 'Yanayin salla idan an shiga masallaci', aciklama: 'Ko da manhajar a rufe take, manhajar tana gano cewa kun zauna ʼyan mintuna a masallaci kusa da lokacin salla kuma tana kunna Yanayin salla na wayarku.' },
-        { baslik: 'Ba a karanta wuri ba tsayawa', aciklama: 'Ayyukan wuri na wayarku ne ke lura da yankin da ke kewaye da masallatan kusa; manhajar tana ɗaukar karatu ɗaya ne kawai idan kuna jira a masallaci.' },
-        { baslik: 'Ana sarrafawa a naʼurarku kaɗai', aciklama: 'Masallacin da kuke zuwa yana zama a wayarku; ba a aika shi zuwa sabobinmu ko raba shi da wasu ba.' },
-        { baslik: 'Kashe shi a kowane lokaci', aciklama: 'Kuna iya kashe shi a saitunan A masallaci ko ku janye izinin "Allow all the time" a Android Settings → Apps → Permissions.' },
-      ],
-      kabulButonMetni: 'Ci gaba zuwa shafin izini',
-      reddetButonMetni: 'Soke',
-    },
   },
 };

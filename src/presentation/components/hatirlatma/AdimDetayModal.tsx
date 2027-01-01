@@ -32,6 +32,7 @@ import {
     useWindowDimensions,
     LayoutAnimation,
 } from 'react-native';
+import { IzinKartiKatmani } from '../izin';
 import { Anahtar } from '../common/Anahtar';
 import FontAwesome5 from '@expo/vector-icons/FontAwesome5';
 import { YonluIkon } from '../common/YonluIkon';
@@ -854,7 +855,7 @@ export const AdimDetayModal: React.FC<AdimDetayModalProps> = ({
                                                                 iosSurum,
                                                             })}
                                                             onIzinAyari={() => void alarmIzinleri.ayariAc()}
-                                                            onAlarmIzni={() => void alarmIzinleri.izinIste()}
+                                                            onAlarmIzni={() => void alarmIzinleri.ayariAc()}
                                                             onTamAlarm={() => void alarmIzinleri.tamAlarmAyariAc()}
                                                         />
                                                     </View>
@@ -1022,7 +1023,7 @@ export const AdimDetayModal: React.FC<AdimDetayModalProps> = ({
                             }
                             // iOS: sistem alarm izni (AlarmKit) anahtar YAZILMADAN ÖNCE istenir —
                             // matris değişince ekranın planlaması izin sonucuyla koşsun.
-                            void alarmIzinleri.izinIste(false).finally(() => alarmiYaz(true, { alarmOnayi: true }));
+                            void alarmIzinleri.izinIste().finally(() => alarmiYaz(true, { alarmOnayi: true }));
                         }}
                         onIptal={() => setAlarmOnayAcik(false)}
                     />
@@ -1070,6 +1071,8 @@ export const AdimDetayModal: React.FC<AdimDetayModalProps> = ({
                     />
                 )}
             </View>
+                {/* İzin kartı bu modalın ağacında çizilir (iOS iki kardeş modal sunamaz). */}
+                <IzinKartiKatmani />
         </Modal>
     );
 };

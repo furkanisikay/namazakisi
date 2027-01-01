@@ -467,7 +467,7 @@ export class KonumTakipServisi {
      */
     public async baslat(): Promise<boolean> {
         try {
-            if (!(await this.izinleriIste())) return false;
+            if (!(await this.izinlerVarMi())) return false;
 
             // 3. Surum gecisi: eski foreground service'li gorev varsa durdur.
             await eskiTakipGoreviniTemizle();
@@ -512,7 +512,7 @@ export class KonumTakipServisi {
      */
     public async camiIzlemesiniKur(): Promise<'tamam' | 'izinYok' | 'konumYok'> {
         try {
-            if (!(await this.izinleriIste())) return 'izinYok';
+            if (!(await this.izinlerVarMi())) return 'izinYok';
             const profil = await aktifProfilGetir();
             const merkez = await this.bolgeMerkeziniBelirle(profil);
             if (!merkez) return 'konumYok';
@@ -537,37 +537,11 @@ export class KonumTakipServisi {
         }
     }
 
-    /** Ön plan ve "Her zaman" konum iznini ister; ikisi de verildiyse true. */
-    private async izinleriIste(): Promise<boolean> {
-        // 1. Once foreground izni kontrol et ve iste
-        const { status: mevcutOnPlanIzni } = await Location.getForegroundPermissionsAsync();
-        Logger.info('KonumTakip', 'Mevcut on plan izni:', mevcutOnPlanIzni);
-
-        if (mevcutOnPlanIzni !== 'granted') {
-            const { status: onPlanIzni } = await Location.requestForegroundPermissionsAsync();
-            if (onPlanIzni !== 'granted') {
-                Logger.info('KonumTakip', 'On plan izni reddedildi');
-                return false;
-            }
-        }
-
-        // 2. Arka plan izni kontrol et
-        const { status: mevcutArkaPlanIzni, canAskAgain } = await Location.getBackgroundPermissionsAsync();
-        Logger.info('KonumTakip', 'Mevcut arka plan izni:', { izin: mevcutArkaPlanIzni, tekrarSorulabilir: canAskAgain });
-
-        if (mevcutArkaPlanIzni !== 'granted') {
-            // Android 11+ icin requestBackgroundPermissionsAsync() sistem ayarlarini acar
-            Logger.info('KonumTakip', 'Arka plan izni isteniyor (Android 11+ icin ayarlar sayfasi acilacak)...');
-            const { status: arkaPlanIzni } = await Location.requestBackgroundPermissionsAsync();
-            Logger.info('KonumTakip', 'Arka plan izni sonucu:', arkaPlanIzni);
-
-            if (arkaPlanIzni !== 'granted') {
-                Logger.info('KonumTakip', 'Arka plan izni reddedildi veya beklemede');
-                return false;
-            }
-        }
-
-        return true;
+    /** Yalnız OKUR; izni ekran `izinAl('yol' | 'cami')` ile önceden alır. */
+    private async izinlerVarMi(): Promise<boolean> {
+        const { status } = await Location.getBackgroundPermissionsAsync();
+        Logger.info('KonumTakip', 'Arka plan izni:', status);
+        return status === 'granted';
     }
 
     /**

@@ -22,11 +22,6 @@ export const konum: Sozluk['konum'] = {
     butonIpucu: 'Kifuna ekifo kyo ekya kati ne kizza obuggya ebiseera by’esswala',
   },
   ayarlar: {
-    izinGerekli: 'Olukusa lwetaagisa',
-    izinGerekliMesaj:
-      'Olukusa lw’ekifo mu nnyuma teruweereddwa. Mu ntegeka za sisitemu, genda ku “Location” oteekeko “Allow all the time”.',
-    izinYokIos: "Si kizibu: ekifo kyo kizzibwa buggya buli lw'oggula app. Bw'oba oyagala kizzibwe buggya ne bwe app eba nzigale, kola olukusa lw'ekifo \"Always\" mu Settings.",
-    ayarlaraGit: 'Genda mu ntegeka',
     hataBaslik: 'Waliwo ekitatambudde bulungi',
     takipHatasi: 'Waliwo ekitatambudde bulungi nga okulondoola ekifo kuteekebwateekebwa. Ddamu ogezeeko.',
     azOnce: 'Kizziddwa obuggya kati kati',
@@ -106,46 +101,5 @@ export const konum: Sozluk['konum'] = {
     ilceSayisi: cogul({ one: 'Ekitundu {n} kiri ku lukalala', other: 'Ebitundu {n} biri ku lukalala' }),
     sonucYok: 'Tewali kivudde mu kunoonya “{arama}”',
     ilceVerisiYok: 'Tewali bikwata ku bitundu by’essaza lino',
-  },
-  izin: {
-    onPlan: {
-      baslik: 'Enkozesa y’ebikwata ku kifo',
-      altBaslik: 'Nga tonnagenda mu maaso, kebera engeri ebikwata ku kifo kyo gye binaakozesebwamu.',
-      maddeler: [
-        { baslik: 'Ebiseera by’esswala', aciklama: 'Koodineeti za GPS zikozesebwa kubala biseera by’esswala eby’ekifo w’oli byokka.' },
-        { baslik: 'Oluuyi lwa Kibula', aciklama: 'Latitudo ne longitudo bikozesebwa okutereeza kampasi ya Kibula okutunuulira Kaaba obulungi.' },
-        { baslik: 'Ku kyuma kyo kyokka', aciklama: 'Ebikukwatako bikolebwako era biterekebwa ku kyuma kyo kyokka. Tebisindikibwa ku seeva zaffe era tebigabanibwa n’abantu abalala.' },
-        { baslik: 'Tewali birango wadde okwekenneenya', aciklama: 'Ebikwata ku kifo tebikozesebwa ku birango, okulondoola wadde okwekenneenya.' },
-      ],
-      kabulButonMetni: 'Genda mu maaso oggulewo olupapula lw’olukusa',
-      reddetButonMetni: 'Si kati',
-    },
-    kapatIos: "Osobola okuggyako ekintu kino mu app oba okukyusa olukusa lw’ekifo mu iPhone Settings → Namaz Akışı → Location.",
-    yedekIos: "Bw’okola kopi y’essimu yo, bibeera ne mu kopi yo ggwe kennyini.",
-    arkaPlan: {
-      baslik: 'Enkozesa y’ekifo mu nnyuma',
-      altBaslik: 'Nga okuzza obuggya kwokka ng’otambula tekunnateekebwako, kebera engeri ebikwata ku kifo mu nnyuma gye binaakozesebwamu.',
-      maddeler: [
-        { baslik: 'Okuzza obuggya kwokka ng’otambula', aciklama: 'Ne bwe kiba nga app eggaddwa, ebiseera by’esswala bizzibwa obuggya mu kasirise ku kifo kyo bw’otambula wakati w’ebibuga.' },
-        { baslik: 'Okutandika okukekkereza bbaatule', aciklama: 'Kitandika okusinziira ku butuufu bw’olonze (km 2–10 / eddakiika 5–30); GPS tesomebwa buli kiseera.' },
-        { baslik: 'Engeri y’esswala ng’oyingira omuzikiti', aciklama: 'Bw’oteekako “Ndi ku muzikiti”, app ezuula nti oli ku muzikiti ng’ekiseera ky’esswala kisembedde n’eteekako Engeri y’esswala ku ssimu yo.' },
-        { baslik: 'Kikolebwako ku kyuma kyo kyokka', aciklama: 'Ebikwata ku kifo ebikuŋŋaanyizibwa mu nnyuma bikozesebwa ku kyuma kyo kyokka; tebisindikibwa ku seeva zaffe era tebigabanibwa n’abantu abalala.' },
-        { baslik: 'Kiggyeko ekiseera kyonna', aciklama: 'Osobola okuggyako ekintu kino mu app oba okuggyawo olukusa “Allow all the time” mu Android Settings → Apps → Permissions.' },
-      ],
-      kabulButonMetni: 'Genda mu maaso oggulewo olupapula lw’olukusa',
-      reddetButonMetni: 'Sazaamu',
-    },
-    camideyim: {
-      baslik: 'Ekifo kya “Ndi ku muzikiti”',
-      altBaslik: 'Engeri y’esswala esobole okwetandikira ng’oyingira omuzikiti, olukusa lw’ekifo lulina okuteekebwa ku “Allow all the time”. Nga tonnagenda mu maaso, kebera engeri gye lukozesebwamu.',
-      maddeler: [
-        { baslik: 'Engeri y’esswala ng’oyingira omuzikiti', aciklama: 'Ne bwe kiba nga app eggaddwa, app ezuula nti omaze eddakiika ntono ku muzikiti ng’ekiseera ky’esswala kisembedde, n’eteekako Engeri y’esswala ku ssimu yo.' },
-        { baslik: 'Ekifo tekisomebwa buli kiseera', aciklama: 'Empeereza y’ekifo ey’essimu yo yennyini ekuuma ekitundu ekiriraanye emizikiti egy’okumpi; app esoma omulundi gumu gwokka ng’olindirira ku muzikiti.' },
-        { baslik: 'Kikolebwako ku kyuma kyo kyokka', aciklama: 'Omuzikiti gw’ogendako gusigala ku ssimu yo; tegusindikibwa ku seeva zaffe era tegugabanibwa n’abantu abalala.' },
-        { baslik: 'Kiggyeko ekiseera kyonna', aciklama: 'Osobola okukiggyako mu ntegeka za “Ndi ku muzikiti” oba okuggyawo olukusa “Allow all the time” mu Android Settings → Apps → Permissions.' },
-      ],
-      kabulButonMetni: 'Genda mu maaso oggulewo olupapula lw’olukusa',
-      reddetButonMetni: 'Sazaamu',
-    },
   },
 };

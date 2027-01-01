@@ -132,17 +132,6 @@ export const cami: Sozluk['cami'] = {
       'Seglg ekraanã pa tõog n pak ye; y tõe n pak-a y telefõnã Seglgo > Notifications > Do Not Disturb access pʋgẽ.',
     modAyariAcilamadi: 'Seglg ekraanã pa tõog n pak ye; y tõe n pak-a y telefõnã Do Not Disturb/mood seglgã pʋgẽ.',
   },
-  rehber: {
-    adimlar: ['Bao-y Namaz Akışı sõdg ning sẽn pakã pʋgẽ.', 'Kõ-y Do Not Disturb sore.', 'Leb-y ka.'],
-    kapat: 'Pag-y',
-    baslik: 'Pʋʋsg mood sore',
-    aciklama:
-      'D sẽn na n pak la d pag mood wã, d data y telefõnã "Do Not Disturb access" sore. Yãmb n nan tũusd boolg la kibar sẽn na n maan mood wã pʋgẽ.',
-    gizlilik: 'Aplikaasõ wã pa kosd-y sor ye; a pakda y telefõnã seglg ekraanã bala. B pa dat SMS maa boolg sor ye.',
-    erisimAyari: 'Pak-y sorã seglgã',
-    vazgecinErisim: 'Bas-y',
-    vazgec: 'Bas-y',
-  },
   ozet: {
     kapali: 'Pagame',
     camidesiniz: 'Y bee miisrẽ masã',

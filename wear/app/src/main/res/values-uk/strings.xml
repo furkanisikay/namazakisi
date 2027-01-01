@@ -157,4 +157,6 @@
     <string name="telefonda_acildi">Відкрито на телефоні</string>
     <string name="telefona_ulasilamadi">Телефон недоступний</string>
     <string name="pil_vakte_yetmeyebilir">Батарея годинника сідає. Візьміть телефон із собою.</string>
+    <string name="izin_baslik">Дізнавайтеся про настання часу молитви</string>
+    <string name="izin_devam">Продовжити</string>
 </resources>

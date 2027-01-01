@@ -198,4 +198,7 @@
     <string name="tesbih_subhanallah">ஸுப்ஹானல்லாஹ்</string>
     <string name="tesbih_elhamdulillah">அல்ஹம்துலில்லாஹ்</string>
     <string name="tesbih_allahuekber">அல்லாஹு அக்பர்</string>
+    <string name="izin_baslik">நீங்கள் இருக்கும் இடத்தின் நேரங்கள்</string>
+    <string name="izin_cumle">தொழுகை நேரங்களையும் கிப்லாவையும் அறிய உங்கள் இருப்பிடம் பயன்படுத்தப்படுகிறது.</string>
+    <string name="izin_devam">தொடர்க</string>
 </resources>

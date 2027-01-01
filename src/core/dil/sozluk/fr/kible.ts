@@ -49,9 +49,6 @@ export const kible: Sozluk['kible'] = {
     izinMetin:
       'Tenez votre téléphone à la verticale et regardez autour de vous ; le repère de la Kaaba apparaît dans la direction de la Qibla. L’autorisation de la caméra est nécessaire ; l’image n’est pas enregistrée et ne quitte jamais votre téléphone.',
     kamerayiAcin: 'Activer la caméra',
-    izinKapaliBaslik: 'L’autorisation de la caméra est désactivée',
-    izinKapaliMetin: 'Vous pouvez autoriser la caméra dans les Réglages pour la vue caméra. La boussole fonctionne sans cette autorisation.',
-    ayarlariAcin: 'Ouvrir les réglages',
     acilamadiBaslik: 'Impossible d’ouvrir la caméra',
     acilamadiMetin: 'La caméra n’est pas disponible pour le moment. Vous pouvez trouver la Qibla avec la boussole.',
     hesaplaniyor: 'Calcul de la direction…',

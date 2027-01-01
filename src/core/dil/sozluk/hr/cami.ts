@@ -133,17 +133,6 @@ export const cami: Sozluk['cami'] = {
       'Zaslon postavki nije se mogao otvoriti; možete ga uključiti u Postavke > Obavijesti > Pristup značajki Ne uznemiravaj na telefonu.',
     modAyariAcilamadi: 'Zaslon postavki nije se mogao otvoriti; možete ga uključiti u postavkama značajke Ne uznemiravaj / načina rada na telefonu.',
   },
-  rehber: {
-    adimlar: ['Pronađite Namaz Akışı na popisu koji se otvori.', 'Dopustite pristup značajki Ne uznemiravaj.', 'Vratite se ovamo.'],
-    kapat: 'Zatvorite',
-    baslik: 'Pristup za način za namaz',
-    aciklama:
-      'Da bi se način uključivao i isključivao, potrebno je dopuštenje „Pristup značajki Ne uznemiravaj“ na telefonu. I dalje sami birate što se u tom načinu događa s pozivima i obavijestima.',
-    gizlilik: 'Aplikacija od vas ne traži dopuštenje; samo otvara zaslon postavki telefona. Nije potrebno dopuštenje za SMS ni pozive.',
-    erisimAyari: 'Otvorite postavke pristupa',
-    vazgecinErisim: 'Odustanite',
-    vazgec: 'Odustanite',
-  },
   ozet: {
     kapali: 'Isključeno',
     camidesiniz: 'Sada ste u džamiji',

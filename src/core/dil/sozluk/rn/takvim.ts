@@ -3,23 +3,6 @@ import type { Sozluk } from '../tr';
 
 export const takvim: Sozluk['takvim'] = {
   etkinlikBasligi: 'Isengesho rya {ad}',
-  riza: {
-    maddeler: {
-      saatler: 'Hasomwa gusa isaha ibikorwa vyo muri kalendari zanyu bitanguriraho n’iyo birangiriraho, n’uko ari ”umusi wose” canke ”mwahugiye”.',
-      ad: 'Mu buryo busanzwe izina ry’igikorwa ntiryerekanwa mu imenyesha; handikwa ngo ”{etkinlik}”. Murashobora guhitamwo kwerekana izina; nimwabikora, rishobora no kuboneka ku rupapuro rwo kwugara no mu masaha, ku tuboko canke mu zindi porogarama zisubiramwo amamenyesha. Izina ntirikoreshwa na rimwe mu gusoma n’ijwi canke ku rupapuro rw’inzogera nyayo.',
-      cihaz: 'Vyose biba kuri iki gikoresho gusa. Amakuru ya kalendari yanyu ntabikwa, ntashirwa mu ngoboka kandi ntarungikwa ahandi.',
-      kapatma: 'Murashobora kuzimya iyo menyesha igihe cose; murashobora kandi gukuraho uruhusha rwa kalendari mu mahitamwo ya sisitemu.',
-    },
-    vazgecin: 'Mureke',
-    baslik: 'Mwemere ko kalendari yanyu isomwa?',
-    altBaslik: 'Bikenewe ku mamenyesha y’ihuriranya rya kalendari',
-    aciklama:
-      'Kugira tubamenyeshe hakiri kare iyo igikorwa gisiga igihe gito cane imbere y’uko igihe c’isengesho kirangira, dukeneye kuraba kalendari ziri ku gikoresho canyu.',
-    izinNotu: 'Nimwemera, sisitemu izobasaba uruhusha rwa kalendari.',
-    vazgec: 'Mureke',
-    kabulEtiketi: 'Ndemeye, musabe uruhusha rwa kalendari',
-    kabul: 'Ndemeye',
-  },
   cakisma: {
     yonGerekce: 'Imenyesha rishika imbere y’igikorwa canyu; igihe ryishikirako giterwa n’isaha y’igikorwa.',
     baslik: 'Ihuriranya rya kalendari',
@@ -51,9 +34,6 @@ export const takvim: Sozluk['takvim'] = {
     takvimListeHata: 'Kalendari ntizasomwe.',
     yakinEtkinlik: 'Ibikorwa mu misi 7: {n}',
     yakinEtkinlikYok: 'Nta gikorwa mu misi 7',
-    izinYokBaslik: 'Uruhusha rwa kalendari ntirwatanzwe',
-    izinYokTekrar: 'Amamenyesha akenera uruhusha rwa kalendari kugira akore. Murashobora guhitamwo ”Allow” mu kadirisha k’uruhusha.',
-    izinYokAyarlar: 'Amamenyesha akenera uruhusha rwa kalendari kugira akore. Murashobora kurutanga mu mahitamwo ya porogarama muri Permissions > Calendar.',
   },
   bilesen: {
     bildirimiKapatin: 'Mwugare ubutumwa',
@@ -176,13 +156,6 @@ export const takvim: Sozluk['takvim'] = {
     ekleyin: cogul({ one: 'Mushire muri kalendari (umusi {n})', other: 'Mushire muri kalendari (imisi {n})' }),
     silin: 'Mufute ibikorwa',
     bilgi: 'Uko mwongeyeko, ibikorwa vya kera vy’iyi porogarama birafutwa bigasubira kwandikwa.',
-    rizaBaslik: 'Ugushikira kalendari yanyu',
-    rizaMaddeler: {
-      ekler: 'Ishira ibihe vy’isengesho muri kalendari muhisemwo.',
-      siler: 'Ifuta gusa ibikorwa yongeyemwo.',
-      cihaz: 'Vyose biguma ku gikoresho canyu.',
-    },
-    simdiDegil: 'Si ubu',
     eklendi: 'Vyashizwe muri kalendari yanyu',
     vakitlerinizTakvimde: 'Ibihe vyanyu vy’isengesho biri muri kalendari yanyu.',
     eklenecekYok: 'Nta sengesho ryo kwongeramwo; mufungure rimwe hejuru.',

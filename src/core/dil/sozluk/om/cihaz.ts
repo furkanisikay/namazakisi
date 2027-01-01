@@ -123,7 +123,6 @@ export const cihaz: Sozluk['cihaz'] = {
     eklenmedi: "Hin dabalamne. Koodii haaromsitanii irra deebi'anii yaaluu dandeessu.",
     yabanciKod: 'Koodiin QR kun kan Namaz Akışı miti. Meeshaa isa kaan irratti “Meeshaa kana irratti koodii agarsiisi” banaa.',
     tvKodu: 'Koodiin kun kan TV ti. TV Meeshaalee koo › TV dabalaa irraa dabalaa.',
-    kameraIzni: "Koodii sakatta'uuf eeyyamni kaameraa barbaachisa. Qindaa'ina bilbila keessanii keessatti kaameraa banaa.",
     kameraYok: 'Kaameraan meeshaa kana irratti banamuu hin dandeenye.',
     agYokIkisi: "Meeshaan kun neetworkii naannoo irra kan jiru hin fakkaatu. Meeshaaleen lamaanuu Wi-Fi tokko irra ta'uu qabu.",
     ekleyinDokunun: '{ad} irratti “Dabalaa” tuqaa…',
@@ -164,7 +163,6 @@ export const cihaz: Sozluk['cihaz'] = {
       eskiTv:
         'Namaz Akışı TV irra jiru haaromfamaa miti. TV irratti Google Play irraa haaromsaa; hanga sanatti koodii lakkoofsa 7 gadii jiruun bakka keessan dabarsuu dandeessu.',
       tarayiciYok: 'Kaameraan bilbila kana irratti banamuu hin dandeenye. Koodii lakkoofsa 7 gadii jiru TV irratti galchaa.',
-      kameraIzniYok: "Koodii sakatta'uuf eeyyamni kaameraa barbaachisa. Qindaa'ina bilbila keessanii keessatti kaameraa banaa ykn koodii lakkoofsa 7 gadii jiru TV irratti galchaa.",
     },
     eklendiErisim: '{ad} dabalameera',
     giris:

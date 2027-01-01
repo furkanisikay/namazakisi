@@ -132,17 +132,6 @@ export const cami: Sozluk['cami'] = {
       'Shaashadda dejinta lama furi karin; waxaad ka shidi kartaa Dejinta taleefankaaga > "Notifications" > "Do Not Disturb access".',
     modAyariAcilamadi: 'Shaashadda dejinta lama furi karin; waxaad ka shidi kartaa dejinta "Ha i khalkhalin"/qaabka taleefankaaga.',
   },
-  rehber: {
-    adimlar: ['Ka raadi Namaz Akışı liiska furmaya.', 'Oggolow gelitaanka "Do Not Disturb".', 'Halkan ku soo noqo.'],
-    kapat: 'Xir',
-    baslik: 'Gelitaanka qaabka Salaadda',
-    aciklama:
-      'Si qaabka loo shido loona damiyo, waxaan u baahanahay oggolaanshaha "Do Not Disturb access" ee taleefankaaga. Weli adiga ayaa dooranaya waxa wicitaannada iyo ogeysiisyadu ku sameeyaan qaabka.',
-    gizlilik: 'Barnaamijku oggolaansho kuma weydiinayo; wuxuu kaliya furaa shaashadda dejinta taleefankaaga. Oggolaansho SMS ama wicitaan looma baahna.',
-    erisimAyari: 'Fur dejinta gelitaanka',
-    vazgecinErisim: 'Ka noqo',
-    vazgec: 'Ka noqo',
-  },
   ozet: {
     kapali: 'Dansan',
     camidesiniz: 'Hadda waxaad joogtaa masjidka',

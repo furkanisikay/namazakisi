@@ -50,9 +50,6 @@ export const kible: Sozluk['kible'] = {
     izinMetin:
       'Țineți telefonul vertical și priviți în jur; semnul Kaabei apare în direcția Qiblei. Este necesară permisiunea pentru cameră; imaginea nu este înregistrată și nu părăsește telefonul.',
     kamerayiAcin: 'Porniți camera',
-    izinKapaliBaslik: 'Permisiunea pentru cameră este dezactivată',
-    izinKapaliMetin: 'Puteți permite accesul la cameră din Setări pentru vizualizarea cu camera. Busola funcționează și fără ea.',
-    ayarlariAcin: 'Deschideți Setările',
     acilamadiBaslik: 'Camera nu a putut fi deschisă',
     acilamadiMetin: 'Camera nu este disponibilă acum. Puteți găsi Qibla cu busola.',
     hesaplaniyor: 'Se caută direcția…',

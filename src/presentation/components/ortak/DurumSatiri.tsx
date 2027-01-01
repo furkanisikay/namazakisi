@@ -13,10 +13,8 @@
  * `useCihazDurumu` zaten yeniden okur (AppState), `onSonra` izin diyaloğu gibi aynı
  * ekranda biten eylemlerden hemen sonra tazelemek içindir.
  *
- * KONUM İZNİ AÇIKLAMASIZ İSTENMEZ: `konumIzni` eylemi sistem diyaloğunu doğrudan açmaz;
- * önce Prominent Disclosure (`KonumIzniDisclosureModali`, sihirbazla aynı metin)
- * gösterilir, kabul edilirse `useIzinAkisi` şablonu modal kapandıktan sonra ister ve
- * durumu yeniden okur. Vazgeç/geri tuşu = hiçbir şey istenmez.
+ * İZİN EYLEMLERİ doğrudan sistem penceresi açmaz: `izinAl` önce ortak açıklama kartını
+ * gösterir (`EYLEM_IZNI`), izin zaten varsa kart çıkmadan yalnız durum yeniden okunur.
  */
 import * as React from 'react';
 import { Text, TouchableOpacity, View, type StyleProp, type ViewStyle } from 'react-native';
@@ -24,34 +22,20 @@ import FontAwesome5 from '@expo/vector-icons/FontAwesome5';
 import { useRenkler } from '../../../core/theme';
 import { EYLEM_ETIKETLERI, type DurumEylemi, type DurumNotu } from '../../../core/cihaz/durumNotlari';
 import { kisaBildirimGoster } from '../common/KisaBildirim';
-import { KonumIzniDisclosureModali } from '../KonumIzniDisclosureModali';
-import { useIzinAkisi } from './useIzinAkisi';
+import { izinAl } from '../izin/izinAl';
 import { metin } from '../../../core/dil/aktifDil';
-import type { IzinDurumu } from '../../../core/cihaz/durumNotlari';
+import type { IzinTuru } from '../../../core/cihaz/izinTurleri';
 
-const konumIzniOku = async (): Promise<IzinDurumu | null> => {
-    const { alaniOku } = require('../../../domain/services/CihazDurumOkuyucu') as typeof import('../../../domain/services/CihazDurumOkuyucu');
-    return alaniOku('konumIzni');
-};
-const konumIzniIste = async (): Promise<void> => {
-    const { konumIzniIste: iste } = require('../../../domain/services/DurumEylemleri') as typeof import('../../../domain/services/DurumEylemleri');
-    await iste();
-};
-
-/** Açıklama (rıza) adımı + izin akışı şablonu; yalnız konum izni satırında bağlanır. */
-const KonumIzniAkisi: React.FC<{ gorunur: boolean; onKapat: () => void; onSonra?: () => void }> = ({ gorunur, onKapat, onSonra }) => {
-    const izin = useIzinAkisi({ oku: konumIzniOku, iste: konumIzniIste });
-    return (
-        <KonumIzniDisclosureModali
-            gorunur={gorunur}
-            tip="onPlan"
-            onKabul={() => {
-                onKapat();
-                void izin.istekBaslat().then(() => onSonra?.());
-            }}
-            onReddet={onKapat}
-        />
-    );
+/** İzin isteyen eylemler → ortak kartın türü. */
+const EYLEM_IZNI: Partial<Record<DurumEylemi, IzinTuru>> = {
+    bildirimIzni: 'bildirim',
+    konumIzni: 'konum',
+    takvimIzni: 'takvim',
+    tamAlarm: 'alarm',
+    tamEkran: 'tamEkran',
+    dnd: 'dnd',
+    alarmIzni: 'alarm',
+    canliGuncellemeAyari: 'sayac',
 };
 
 export interface CihazdaYok {
@@ -79,7 +63,6 @@ const yokMu = (d: DurumSatiriDurumu): d is CihazdaYok => (d as CihazdaYok).yok =
 export const DurumSatiri: React.FC<DurumSatiriProps> = ({ durum, onEylem, onSonra, style, testID }) => {
     const renkler = useRenkler();
     const [mesgul, setMesgul] = React.useState(false);
-    const [aciklamaAcik, setAciklamaAcik] = React.useState(false);
     if (!durum) return null;
 
     if (yokMu(durum)) {
@@ -104,19 +87,16 @@ export const DurumSatiri: React.FC<DurumSatiriProps> = ({ durum, onEylem, onSonr
     const eylem = durum.eylem;
     const etiket = eylem ? (durum.eylemEtiketi ?? EYLEM_ETIKETLERI[eylem]) : null;
 
-    // Konum izni (sorulabilir) özel yol: önce açıklama, sonra şablonla istek.
-    const aciklamaliIzin = eylem === 'konumIzni' && !onEylem;
+    const izinTuru = eylem ? EYLEM_IZNI[eylem] : undefined;
 
     const bas = async () => {
         if (!eylem || mesgul) return;
-        if (aciklamaliIzin) {
-            setAciklamaAcik(true);
-            return;
-        }
         setMesgul(true);
         try {
             if (onEylem) {
                 await onEylem(eylem);
+            } else if (izinTuru) {
+                await izinAl(izinTuru);
             } else {
                 // Tembel: eylemler native köprü çeker (test ve iOS güvenliği).
                 const { durumEylemiUygula } = require('../../../domain/services/DurumEylemleri') as typeof import('../../../domain/services/DurumEylemleri');
@@ -165,7 +145,6 @@ export const DurumSatiri: React.FC<DurumSatiriProps> = ({ durum, onEylem, onSonr
                     <Text style={{ fontSize: 14, fontWeight: '700', textAlign: 'center', color: renkler.birincilMetin }}>{etiket}</Text>
                 </TouchableOpacity>
             ) : null}
-            {aciklamaliIzin ? <KonumIzniAkisi gorunur={aciklamaAcik} onKapat={() => setAciklamaAcik(false)} onSonra={onSonra} /> : null}
         </View>
     );
 };

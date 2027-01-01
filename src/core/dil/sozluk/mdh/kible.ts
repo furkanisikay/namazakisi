@@ -50,9 +50,6 @@ export const kible: Sozluk['kible'] = {
     izinMetin:
       "Pakatindega su telepono nu endu ilay sa palibut; mailay su tanda nu Ka'bah sa tampal nu Qiblat. Kailangan sya su permiso sa kamera; di pedtagu su ladawan endu di pedlyu sa telepono nu.",
     kamerayiAcin: 'I-on su kamera',
-    izinKapaliBaslik: 'Naka-off su permiso sa kamera',
-    izinKapaliMetin: 'Makaenggay kanu sa permiso sa kamera kanu Manga setting para sa ilay sa kamera. Pedgalebek su kompas apiya da sya.',
-    ayarlariAcin: 'Bukatan su Manga setting',
     acilamadiBaslik: 'Di nabukatan su kamera',
     acilamadiMetin: 'Di magamit su kamera saguna. Matuntay nu su Qiblat sa kompas.',
     hesaplaniyor: 'Pedtuntayen su tampal…',

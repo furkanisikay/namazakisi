@@ -201,4 +201,7 @@
     <string name="tesbih_subhanallah">Субханаллах</string>
     <string name="tesbih_elhamdulillah">Елхамдулиллах</string>
     <string name="tesbih_allahuekber">Аллаху екбер</string>
+    <string name="izin_baslik">Времена за место где сте</string>
+    <string name="izin_cumle">Ваша локација служи за времена намаза и киблу.</string>
+    <string name="izin_devam">Наставите</string>
 </resources>

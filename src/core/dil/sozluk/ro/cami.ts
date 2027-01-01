@@ -142,17 +142,6 @@ export const cami: Sozluk['cami'] = {
       'Ecranul de setări nu s-a putut deschide; îl puteți activa din Setările telefonului > Notificări > Acces la Nu deranjați.',
     modAyariAcilamadi: 'Ecranul de setări nu s-a putut deschide; îl puteți activa din setările Nu deranjați/moduri ale telefonului.',
   },
-  rehber: {
-    adimlar: ['Găsiți Namaz Akışı în lista care se deschide.', 'Permiteți accesul la Nu deranjați.', 'Reveniți aici.'],
-    kapat: 'Închideți',
-    baslik: 'Acces pentru Modul rugăciune',
-    aciklama:
-      'Ca să activăm și să dezactivăm modul, avem nevoie de permisiunea „Acces la Nu deranjați” a telefonului. În continuare, alegeți ce fac apelurile și notificările în mod.',
-    gizlilik: 'Aplicația nu vă cere permisiuni; doar deschide ecranul de setări al telefonului. Nu este necesară permisiunea pentru SMS sau apeluri.',
-    erisimAyari: 'Deschideți setările de acces',
-    vazgecinErisim: 'Anulați',
-    vazgec: 'Anulați',
-  },
   ozet: {
     kapali: 'Dezactivat',
     camidesiniz: 'Sunteți acum la moschee',

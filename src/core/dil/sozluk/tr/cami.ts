@@ -141,18 +141,6 @@ export const cami = {
       'Ayar ekranı açılamadı; telefonunuzun Ayarlar > Bildirimler > Rahatsız Etmeyin erişimi bölümünden açabilirsiniz.',
     modAyariAcilamadi: 'Ayar ekranı açılamadı; telefonunuzun Rahatsız Etmeyin/mod ayarlarından açabilirsiniz.',
   },
-  /** Rahatsız Etmeyin erişimi rehberi. */
-  rehber: {
-    adimlar: ["Açılan listede Namaz Akışı'nı bulun.", 'Rahatsız Etmeyin erişimine izin verin.', 'Buraya geri dönün.'],
-    kapat: 'Kapat',
-    baslik: 'Namaz modu için erişim',
-    aciklama:
-      'Modu açıp kapatabilmemiz için telefonunuzun "Rahatsız Etmeyin erişimi" iznine ihtiyaç var. Aramaların ve bildirimlerin modda ne yapacağını yine siz seçersiniz.',
-    gizlilik: 'Uygulama sizden izin istemez; yalnızca telefonunuzun ayar ekranını açar. SMS ya da arama izni gerekmez.',
-    erisimAyari: 'Erişim ayarını açın',
-    vazgecinErisim: 'Vazgeçin',
-    vazgec: 'Vazgeç',
-  },
   /** Ayarlar satırı özeti (`camideyimOzetiOlustur`, `iosSessizOzeti`). */
   ozet: {
     kapali: 'Kapalı',

@@ -157,4 +157,6 @@
     <string name="telefonda_acildi">ഫോണിൽ തുറന്നു</string>
     <string name="telefona_ulasilamadi">ഫോണുമായി ബന്ധപ്പെടാനാവുന്നില്ല</string>
     <string name="pil_vakte_yetmeyebilir">വാച്ചിലെ ബാറ്ററി തീരാറായി. ഫോൺ കൂടെ കരുതുക.</string>
+    <string name="izin_baslik">നമസ്കാര സമയമായാൽ അറിയൂ</string>
+    <string name="izin_devam">തുടരുക</string>
 </resources>

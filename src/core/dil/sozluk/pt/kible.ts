@@ -50,9 +50,6 @@ export const kible: Sozluk['kible'] = {
     izinMetin:
       'Segure o telemóvel na vertical e olhe à sua volta; a marca da Caaba aparece na direção da Quibla. Para isso é necessária a autorização da câmara; a imagem não é gravada e nunca sai do telemóvel.',
     kamerayiAcin: 'Ativar a câmara',
-    izinKapaliBaslik: 'A autorização da câmara está desativada',
-    izinKapaliMetin: 'Pode permitir o acesso à câmara nas Definições para usar a vista de câmara. A bússola funciona sem ela.',
-    ayarlariAcin: 'Abrir Definições',
     acilamadiBaslik: 'Não foi possível abrir a câmara',
     acilamadiMetin: 'A câmara não está disponível neste momento. Pode encontrar a Quibla com a bússola.',
     hesaplaniyor: 'A calcular a direção…',

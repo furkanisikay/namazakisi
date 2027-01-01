@@ -8,6 +8,7 @@ import FontAwesome5 from '@expo/vector-icons/FontAwesome5';
 import { useNavigation, useRoute, type RouteProp } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { izinAl } from '../components/izin';
 import { UYGULAMA } from '../../core/constants/UygulamaSabitleri';
 import { bicim } from '../../core/dil/aktifDil';
 import { githubAdresi, SORUN_KONULARI, type Mektup, type MektupTuru, type SorunKonusu } from '../../core/tani/mektup';
@@ -118,7 +119,7 @@ export const TaniGeriBildirimSayfasi: React.FC = () => {
     // Ayarlardan dönünce izin yeniden okunur, açıldıysa ipucu kendiliğinden gider.
     React.useEffect(() => {
         if (konu !== 'bildirim') return;
-        const oku = () => void izinDurumunuOku().then((d) => setBildirimKapali(d === 'reddedildi'));
+        const oku = () => void izinDurumunuOku().then((d) => setBildirimKapali(d === 'reddedildi' || d === 'sorulmadi'));
         oku();
         const abone = AppState.addEventListener('change', (d) => d === 'active' && oku());
         return () => abone.remove();
@@ -190,7 +191,7 @@ export const TaniGeriBildirimSayfasi: React.FC = () => {
     const ipucu =
         !sorun ? null
         : konu === 'bildirim' && bildirimKapali ?
-            { metin: s.anaEkran.onarim.bildirimBaslik, dugme: s.gununAyeti.acin, onPress: () => void Linking.openSettings() }
+            { metin: s.anaEkran.onarim.bildirimBaslik, dugme: s.gununAyeti.acin, onPress: () => void izinAl('bildirim').then((v) => v && setBildirimKapali(false)) }
         : konu === 'vakit' ?
             {
                 metin: [sehir, (HESAP_PROFILLERI[aktifHesapAyari().profil] ?? HESAP_PROFILLERI.diyanet).kisaAd].filter(Boolean).join(', '),

@@ -3,23 +3,6 @@ import type { Sozluk } from '../tr';
 
 export const takvim: Sozluk['takvim'] = {
   etkinlikBasligi: 'Rugăciunea {ad}',
-  riza: {
-    maddeler: {
-      saatler: 'Se citesc doar orele de început și de sfârșit ale evenimentelor din calendare și dacă sunt „toată ziua” sau „ocupat”.',
-      ad: 'Implicit, numele evenimentului nu apare în notificare; scrie „{etkinlik}”. Puteți alege să afișați numele; în acest caz, poate apărea și pe ecranul de blocare și în ceasuri, brățări sau aplicații similare care preiau notificările. Numele nu este folosit niciodată la citirea cu voce tare sau pe ecranul alarmei reale.',
-      cihaz: 'Totul se întâmplă doar pe acest dispozitiv. Informațiile din calendar nu sunt stocate, nu sunt incluse în backup și nu sunt trimise nicăieri.',
-      kapatma: 'Puteți dezactiva alerta oricând; puteți revoca și permisiunea pentru calendar din setările sistemului.',
-    },
-    vazgecin: 'Anulați',
-    baslik: 'Permiteți citirea calendarului?',
-    altBaslik: 'Necesară pentru alertele de suprapunere cu calendarul',
-    aciklama:
-      'Ca să vă avertizăm din timp când un eveniment lasă foarte puțin timp înainte de sfârșitul timpului unei rugăciuni, trebuie să ne uităm la calendarele de pe dispozitiv.',
-    izinNotu: 'Când acceptați, sistemul vă va cere permisiunea pentru calendar.',
-    vazgec: 'Anulați',
-    kabulEtiketi: 'Accept, cereți permisiunea pentru calendar',
-    kabul: 'Accept',
-  },
   cakisma: {
     yonGerekce: 'Alerta sosește înaintea evenimentului; momentul ei depinde de ora evenimentului.',
     baslik: 'Suprapunere cu calendarul',
@@ -52,9 +35,6 @@ export const takvim: Sozluk['takvim'] = {
     takvimListeHata: 'Calendarele nu au putut fi citite.',
     yakinEtkinlik: 'Evenimente în 7 zile: {n}',
     yakinEtkinlikYok: 'Niciun eveniment în 7 zile',
-    izinYokBaslik: 'Permisiunea pentru calendar nu a fost acordată',
-    izinYokTekrar: 'Alertele au nevoie de permisiunea pentru calendar. Puteți alege „Permiteți” în fereastra de permisiune.',
-    izinYokAyarlar: 'Alertele au nevoie de permisiunea pentru calendar. O puteți acorda în setările aplicației, la Permisiuni > Calendar.',
   },
   bilesen: {
     bildirimiKapatin: 'Închideți mesajul',
@@ -185,13 +165,6 @@ export const takvim: Sozluk['takvim'] = {
     }),
     silin: 'Ștergeți evenimentele',
     bilgi: 'La fiecare adăugare, evenimentele vechi ale acestei aplicații sunt șterse și scrise din nou.',
-    rizaBaslik: 'Accesul la calendar',
-    rizaMaddeler: {
-      ekler: 'Adaugă orele de rugăciune în calendarul ales.',
-      siler: 'Șterge doar evenimentele adăugate de ea.',
-      cihaz: 'Totul rămâne pe dispozitiv.',
-    },
-    simdiDegil: 'Nu acum',
     eklendi: 'Adăugat în calendar',
     vakitlerinizTakvimde: 'Orele de rugăciune sunt în calendar.',
     eklenecekYok: 'Nu există rugăciuni de adăugat; activați una mai sus.',

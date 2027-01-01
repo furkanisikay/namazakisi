@@ -12,6 +12,8 @@ package expo.modules.camigeofence.cekirdek
  * (kurala özgü sayfa) bilinen sorunlu üreticide atlamaktır.
  */
 enum class AyarHedefi {
+    /** `NOTIFICATION_POLICY_ACCESS_DETAIL_SETTINGS`: uygulamanın kendi anahtarı; belgelenmemiş, açılmazsa liste denenir. */
+    DND_UYGULAMA,
     /** `Settings.ACTION_NOTIFICATION_POLICY_ACCESS_SETTINGS` */
     DND_ERISIMI,
     /** `Settings.ACTION_AUTOMATIC_ZEN_RULE_SETTINGS` + kural kimliği (API 35+) */
@@ -36,7 +38,7 @@ object AyarEkraniKarari {
      */
     fun erisimEkranlari(erisimVar: Boolean): List<AyarHedefi> =
         if (erisimVar) emptyList()
-        else listOf(AyarHedefi.DND_ERISIMI, AyarHedefi.MODLAR, AyarHedefi.UYGULAMA_AYRINTI)
+        else listOf(AyarHedefi.DND_UYGULAMA, AyarHedefi.DND_ERISIMI, AyarHedefi.MODLAR, AyarHedefi.UYGULAMA_AYRINTI)
 
     /**
      * Modun ayar ekranı yolu. Kurala özgü sayfa yalnız API 35+, kural kimliği

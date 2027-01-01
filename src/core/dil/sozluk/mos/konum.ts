@@ -22,11 +22,6 @@ export const konum: Sozluk['konum'] = {
     butonIpucu: 'A baoda y zĩig ning sẽn be masã la a teegd pʋʋsg wakatã a yĩnga',
   },
   ayarlar: {
-    izinGerekli: 'B data sore',
-    izinGerekliMesaj:
-      'B pa kõ zĩig sor wakat fãa yĩnga ye. Masĩnã seglgã pʋgẽ, kẽng-y "Location" pʋgẽ la y pak "Allow all the time".',
-    izinYokIos: "Yell ka be ye: y sã n yek aplikaasã wakat fãa, b tedgda y zĩigã. Y sã n data t'a tedg baa aplikaasã sã n pag, maan zĩig sorã \"Always\" Seglgo pʋgẽ.",
-    ayarlaraGit: 'Kẽng-y seglgã pʋgẽ',
     hataBaslik: 'Bũmb n tudge',
     takipHatasi: 'Bũmb n tudg zĩig tũubã seglgã pʋgẽ. Leb-y n maan.',
     azOnce: 'B teega-a masã',
@@ -106,46 +101,5 @@ export const konum: Sozluk['konum'] = {
     ilceSayisi: cogul({ one: '{n} departemã sẽn be sõdgẽ', other: '{n} departemã sẽn be sõdgẽ' }),
     sonucYok: 'B pa yã bũmb "{arama}" yĩnga ye',
     ilceVerisiYok: 'Departemã kibar ka be provẽnse-kãngã yĩnga ye',
-  },
-  izin: {
-    onPlan: {
-      baslik: 'Zĩig kibar tũubu',
-      altBaslik: 'Y sẽn na n kell taoore, ges-y b sẽn na n tũ y zĩig kibarã to-to.',
-      maddeler: [
-        { baslik: 'Pʋʋsg wakato', aciklama: 'B tũuda GPS zĩig sõorã n sõd pʋʋsg wakatã y zĩigã yĩnga bala.' },
-        { baslik: 'Kiblã wɛɛngã', aciklama: 'B tũuda latitid la lõngitid n segl Kiblã busolã sõma Kaaba wɛɛngẽ.' },
-        { baslik: 'Y telefõnã pʋgẽ bala', aciklama: 'B maanda la b bĩngd y kibarã y telefõnã pʋgẽ bala. B pa tʋmd-a tõnd serveer-rãmbẽ ye, b pa wilgd-a neb a taab me ye.' },
-        { baslik: 'Piblisite ka be, gesg ka be', aciklama: 'B pa tũud zĩig kibarã piblisite, pʋg-tũubu maa gesg yĩnga wakat baa a ye ye.' },
-      ],
-      kabulButonMetni: 'Kell-y taoore la y pak sorã ekraanã',
-      reddetButonMetni: 'Pa masã ye',
-    },
-    kapatIos: "Y tõe n pag tʋʋm-kãngã aplikaasõ wã pʋgẽ maa y teek zĩig sorã iPhone Seglgo → Namaz Akışı → Location pʋgẽ.",
-    yedekIos: "Yã n maan-y y telefõnã kopi, b bee y mens kopi wã pʋgẽ me.",
-    arkaPlan: {
-      baslik: 'Zĩig tũub poorẽ',
-      altBaslik: 'B sẽn na n pak teekr a meng sor zug taoore, ges-y b sẽn na n tũ zĩig kibar poorẽ to-to.',
-      maddeler: [
-        { baslik: 'Teekr a meng sor zug', aciklama: 'Baa aplikaasõ wã sã n pagame, pʋʋsg wakatã teegda sɩbg-sɩbg y zĩigã yĩnga y sã n kẽng tẽns sʋka.' },
-        { baslik: 'Sɩngr sẽn zoe batiri', aciklama: 'A sɩngda sɩd-sɩd ning y sẽn tũusã (2–10 km / 5–30 min); b pa karemd GPS wakat fãa ye.' },
-        { baslik: 'Pʋʋsg mood y sã n kẽ miisrẽ', aciklama: 'Y sã n pak M be miisrẽ, aplikaasõ wã bãngda tɩ y bee miisrẽ pʋʋsg wakatã pẽnem la a pakd y telefõnã Pʋʋsg mood.' },
-        { baslik: 'Y telefõnã pʋgẽ bala', aciklama: 'Zĩig kibar b sẽn tigims poorẽ, b tũuda-a y telefõnã pʋgẽ bala; b pa tʋmd-a tõnd serveer-rãmbẽ ye, b pa wilgd-a neb a taab me ye.' },
-        { baslik: 'Pag-y-a wakat fãa', aciklama: 'Y tõe n pag tʋʋm-kãngã aplikaasõ wã pʋgẽ maa y yik "Allow all the time" sorã Android Seglgo → Apps → Permissions pʋgẽ.' },
-      ],
-      kabulButonMetni: 'Kell-y taoore la y pak sorã ekraanã',
-      reddetButonMetni: 'Bas-y',
-    },
-    camideyim: {
-      baslik: 'Zĩiga, M be miisrẽ yĩnga',
-      altBaslik: 'Tɩ Pʋʋsg mood pak y sã n kẽ miisrẽ, zĩig sorã segd n yɩ "Allow all the time". Y sẽn na n kell taoore, ges-y b sẽn tũud-a to-to.',
-      maddeler: [
-        { baslik: 'Pʋʋsg mood y sã n kẽ miisrẽ', aciklama: 'Baa aplikaasõ wã sã n pagame, a bãngda tɩ y zĩnda miisrẽ minit bilf pʋʋsg wakatã pẽnem la a pakd y telefõnã Pʋʋsg mood.' },
-        { baslik: 'B pa karemd zĩigã wakat fãa ye', aciklama: 'Y telefõnã meng zĩig tʋʋmd n gũud miisr nins sẽn pẽneg-y zĩigẽ wã; aplikaasõ wã karemda zĩigã noor a ye bala y sã n gũud miisrẽ.' },
-        { baslik: 'Y telefõnã pʋgẽ bala', aciklama: 'Miisr ning y sẽn kẽngdẽ kelgda y telefõnã pʋgẽ; b pa tʋmd-a tõnd serveer-rãmbẽ ye, b pa wilgd-a neb a taab me ye.' },
-        { baslik: 'Pag-y-a wakat fãa', aciklama: 'Y tõe n pag-a M be miisrẽ seglgã pʋgẽ maa y yik "Allow all the time" sorã Android Seglgo → Apps → Permissions pʋgẽ.' },
-      ],
-      kabulButonMetni: 'Kell-y taoore la y pak sorã ekraanã',
-      reddetButonMetni: 'Bas-y',
-    },
   },
 };

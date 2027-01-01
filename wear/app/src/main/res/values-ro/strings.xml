@@ -157,4 +157,6 @@
     <string name="telefonda_acildi">Deschis pe telefon</string>
     <string name="telefona_ulasilamadi">Telefonul nu poate fi accesat</string>
     <string name="pil_vakte_yetmeyebilir">Bateria ceasului este pe terminate. Luați telefonul cu dvs.</string>
+    <string name="izin_baslik">Aflați când intră ora rugăciunii</string>
+    <string name="izin_devam">Continuați</string>
 </resources>

@@ -47,7 +47,7 @@ export interface PilDurumu {
 }
 
 export interface SaglikGirdisi {
-  izinDurumu: 'verildi' | 'reddedildi' | 'belirsiz';
+  izinDurumu: 'verildi' | 'reddedildi' | 'sorulmadi' | 'belirsiz';
   konumModu: 'oto' | 'manuel';
   sonGpsGuncellemesi: string | null; // ISO
   akilliTakipAktif: boolean;
@@ -77,9 +77,12 @@ export function kurulumSagligi(g: SaglikGirdisi): Sorun[] {
   const sorunlar: Sorun[] = [];
   const m = metin().ayarlar.saglik;
 
-  // NÖBETÇİ: yalnız 'reddedildi' tetikler. 'belirsiz' henüz sorulmamış demektir
-  // — yanlış alarm vermemek uyarıyı hiç göstermemekten daha kötüdür.
-  if (g.izinDurumu === 'reddedildi') {
+  // Pil, tam alarm ve hiç sorulmamış bildirim izni yalnız bir hatırlatma AÇIKKEN anlamlıdır: hatırlatması olmayan
+  // kullanıcıya "hatırlatmalarınız gecikebilir" demek gürültüdür.
+  const hatirlatmaVar = g.muhafizAktif || g.acikVakitBildirimSayisi > 0;
+
+  // NÖBETÇİ: 'belirsiz' (okunamadı) tetiklemez; yanlış alarm, hiç uyarmamaktan kötüdür.
+  if (g.izinDurumu === 'reddedildi' || (hatirlatmaVar && g.izinDurumu === 'sorulmadi')) {
     sorunlar.push({
       id: 'bildirimIzni',
       seviye: 'kritik',
@@ -100,10 +103,6 @@ export function kurulumSagligi(g: SaglikGirdisi): Sorun[] {
       eylem: { tip: 'sayfa', sayfa: 'KonumAyarlari' },
     });
   }
-
-  // Pil ve tam alarm yalnız bir hatırlatma AÇIKKEN anlamlıdır: hatırlatması olmayan
-  // kullanıcıya "hatırlatmalarınız gecikebilir" demek gürültüdür.
-  const hatirlatmaVar = g.muhafizAktif || g.acikVakitBildirimSayisi > 0;
 
   if (hatirlatmaVar && g.tamAlarm === 'reddedildi') {
     sorunlar.push({

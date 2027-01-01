@@ -107,14 +107,9 @@ export type DurumKosulu =
     | 'alarmSesi'
     | 'canliGuncelleme';
 
-/**
- * İzin satırı: kalıcı red → uygulama ayarları; tekrar sorulabilir → izin isteği.
- * `verildi` ve bilinmiyor → `null`.
- */
-function izinNotu(durum: IzinDurumu | null, metin: string, istekEylemi: DurumEylemi): DurumNotu | null {
-    if (durum === 'sorulabilir') return { tip: 'uyari', metin, eylem: istekEylemi };
-    if (durum === 'reddedildi') return { tip: 'uyari', metin, eylem: 'uygulamaAyarlari' };
-    return null;
+/** İzin satırı; eylem ortak kartı açar, kart pencere mi ayar sayfası mı kendisi bilir. */
+function izinNotu(durum: IzinDurumu | null, metin: string, eylem: DurumEylemi): DurumNotu | null {
+    return durum === 'sorulabilir' || durum === 'reddedildi' ? { tip: 'uyari', metin, eylem } : null;
 }
 
 /**

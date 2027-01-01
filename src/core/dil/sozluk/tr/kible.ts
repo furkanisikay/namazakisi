@@ -50,9 +50,6 @@ export const kible = {
     izinMetin:
       'Telefonunuzu dik tutup çevrenize baktığınızda Kâbe işareti kıble yönünde belirir. Bunun için kamera izni gerekiyor; görüntü kaydedilmez ve telefonunuzdan çıkmaz.',
     kamerayiAcin: 'Kamerayı açın',
-    izinKapaliBaslik: 'Kamera izni kapalı',
-    izinKapaliMetin: 'Kameralı görünüm için Ayarlar’dan kamera iznini açabilirsiniz. Pusula izinsiz de çalışır.',
-    ayarlariAcin: 'Ayarları açın',
     acilamadiBaslik: 'Kamera açılamadı',
     acilamadiMetin: 'Kamera şu an kullanılamıyor. Pusula ile kıble yönünü bulabilirsiniz.',
     hesaplaniyor: 'Yön hesaplanıyor…',

@@ -195,4 +195,7 @@
     <string name="tesbih_subhanallah">赞主清净</string>
     <string name="tesbih_elhamdulillah">一切赞颂全归真主</string>
     <string name="tesbih_allahuekber">真主至大</string>
+    <string name="izin_baslik">时间随您所在地而定</string>
+    <string name="izin_cumle">您的位置用于计算礼拜时间和朝向。</string>
+    <string name="izin_devam">继续</string>
 </resources>

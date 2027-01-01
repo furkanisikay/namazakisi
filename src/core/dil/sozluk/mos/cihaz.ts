@@ -123,7 +123,6 @@ export const cihaz: Sozluk['cihaz'] = {
     eklenmedi: 'B pa paas-a ye. Y tõe n leb n wilg koodã la y leb n maan.',
     yabanciKod: 'QR kood-kãngã pa Namaz Akışı rẽnd ye. Masĩn a to wã zugu, pak-y “Wilg-y kood masĩn-kãngã zugu”.',
     tvKodu: 'Kood-kãngã yaa TV rẽnda. Paas-y TV wã M masĩni › Paas-y TV pʋgẽ.',
-    kameraIzni: 'B data kameera sor n karem koodã. Pak-y kameerã y telefõnã seglgã pʋgẽ.',
     kameraYok: 'Kameerã pa tõog n pak masĩn-kãngã zug ye.',
     agYokIkisi: 'A pa wõnd masĩn-kãngã bee zak-lagm pʋgẽ ye. Masĩn a yiibã segd n be Wi-Fi a ye pʋgẽ.',
     ekleyinDokunun: 'Dig-y “Paas-y” {ad} zugu…',
@@ -164,7 +163,6 @@ export const cihaz: Sozluk['cihaz'] = {
       eskiTv:
         'Namaz Akışı TV wã zugu yaa kʋdre. Teeg-y-a Google Play pʋgẽ TV wã zugu; n tãag rẽ, y tõe n tʋm y zĩigã ne kood ning sẽn tar sõor 7 tẽngrã.',
       tarayiciYok: 'Kameerã pa tõog n pak telefõn-kãngã zug ye. Gʋls-y kood ning sẽn tar sõor 7 tẽngrã TV wã zugu.',
-      kameraIzniYok: 'B data kameera sor n karem koodã. Pak-y kameerã y telefõnã seglgã pʋgẽ maa y gʋls kood ning sẽn tar sõor 7 tẽngrã TV wã zugu.',
     },
     eklendiErisim: 'B paasa {ad}',
     giris:

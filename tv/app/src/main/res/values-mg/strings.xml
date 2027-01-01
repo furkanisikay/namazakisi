@@ -198,4 +198,7 @@
     <string name="tesbih_subhanallah">Subhanallah</string>
     <string name="tesbih_elhamdulillah">Alhamdulillah</string>
     <string name="tesbih_allahuekber">Allahu akbar</string>
+    <string name="izin_baslik">Fotoana araka ny toerana misy anao</string>
+    <string name="izin_cumle">Ampiasaina hahitana ny fotoanan\'ny soalat sy ny Kibla ny toerana misy anao.</string>
+    <string name="izin_devam">Tohizo</string>
 </resources>

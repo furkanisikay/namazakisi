@@ -209,4 +209,7 @@
     <string name="sahur_deneyin">Şimdi deneyin</string>
     <string name="sahur_kapatin">Televizyonu şimdi kapatın</string>
     <string name="sahur_kapatin_alt">Bir dakika sonra kendiliğinden açılması gerekir.</string>
+    <string name="izin_baslik">Vakitler bulunduğunuz yere göre</string>
+    <string name="izin_cumle">Vakitleri ve kıbleyi bulmak için konumunuz kullanılır.</string>
+    <string name="izin_devam">Devam</string>
 </resources>

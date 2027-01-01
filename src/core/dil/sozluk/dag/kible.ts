@@ -53,9 +53,6 @@ export const kible: Sozluk['kible'] = {
     izinMetin:
       'Gbibimi ya yi tilifoŋ ka di zani ka lihi yi gilisi; Ka’aba dalibu ni yi polo Alichibla soli ni. Di bɔrila kamera soli; bɛ bi sabiri foto maa, di mi bi yiri yi tilifoŋ ni.',
     kamerayiAcin: 'Yoomi ya kamera',
-    izinKapaliBaslik: 'Kamera soli kpariya',
-    izinKapaliMetin: 'Yi ni tooi ti kamera soli Malizali ni n-ti kamera lihibu. Kɔmpas tumdi ka di kani.',
-    ayarlariAcin: 'Yoomi ya Malizali',
     acilamadiBaslik: 'Kamera bi tooi yooi',
     acilamadiMetin: 'Kamera kani pumpɔŋɔ. Yi ni tooi nya Alichibla ni kɔmpas.',
     hesaplaniyor: 'Soli maa bɔri…',

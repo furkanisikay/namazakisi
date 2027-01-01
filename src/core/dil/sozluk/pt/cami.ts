@@ -133,17 +133,6 @@ export const cami: Sozluk['cami'] = {
       'Não foi possível abrir o ecrã de definições; pode ativá-lo em Definições > Notificações > Acesso a Não incomodar do telemóvel.',
     modAyariAcilamadi: 'Não foi possível abrir o ecrã de definições; pode ativá-lo nas definições de Não incomodar/modos do telemóvel.',
   },
-  rehber: {
-    adimlar: ['Encontre o Namaz Akışı na lista que se abre.', 'Permita o acesso a Não incomodar.', 'Volte aqui.'],
-    kapat: 'Fechar',
-    baslik: 'Acesso para o Modo oração',
-    aciklama:
-      'Para ativar e desativar o modo, precisamos da autorização "Acesso a Não incomodar" do telemóvel. Continua a escolher o que fazem as chamadas e as notificações nesse modo.',
-    gizlilik: 'A aplicação não lhe pede nenhuma autorização; só abre o ecrã de definições do telemóvel. Não é necessária autorização de SMS nem de chamadas.',
-    erisimAyari: 'Abrir as definições de acesso',
-    vazgecinErisim: 'Cancelar',
-    vazgec: 'Cancelar',
-  },
   ozet: {
     kapali: 'Desativado',
     camidesiniz: 'Está agora na mesquita',

@@ -132,17 +132,6 @@ export const cami: Sozluk['cami'] = {
       'Urupapuro rw’igenamiterere ntirwashoboye gufunguka; mushobora kurufungura muri Igenamiterere rya telefoni yanyu > Amamenyesha > Uruhushya rwa «Kutabangamirwa».',
     modAyariAcilamadi: 'Urupapuro rw’igenamiterere ntirwashoboye gufunguka; mushobora kubifungura mu igenamiterere ry’uburyo bwo kutabangamirwa bwa telefoni yanyu.',
   },
-  rehber: {
-    adimlar: ['Mushake Namaz Akışı ku rutonde rufunguka.', 'Mwemere uruhushya rwa «Kutabangamirwa».', 'Mugaruke hano.'],
-    kapat: 'Gufunga',
-    baslik: 'Uruhushya rw’Uburyo bw’iswala',
-    aciklama:
-      'Kugira ngo uburyo bufungurwe kandi bufungwe, dukeneye uruhushya rwa «Kutabangamirwa» rwa telefoni yanyu. Ni mwe mukomeza guhitamo icyo amahamagara n’amamenyesha bikora muri ubwo buryo.',
-    gizlilik: 'Porogaramu ntibasaba uruhushya; ifungura gusa urupapuro rw’igenamiterere rya telefoni yanyu. Nta ruhushya rwa SMS cyangwa rw’amahamagara rukenewe.',
-    erisimAyari: 'Gufungura igenamiterere ry’uruhushya',
-    vazgecinErisim: 'Kureka',
-    vazgec: 'Kureka',
-  },
   ozet: {
     kapali: 'Bifunze',
     camidesiniz: 'Ubu muri ku musigiti',

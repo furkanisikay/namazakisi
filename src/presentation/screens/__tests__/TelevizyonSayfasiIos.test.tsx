@@ -12,6 +12,8 @@ const mockLaunch = jest.fn(async () => undefined);
 const mockDismiss = jest.fn(async () => undefined);
 const mockFetch = jest.fn();
 
+const mockIzinAl = jest.fn(async (..._a: unknown[]) => true);
+jest.mock('../../components/izin/izinAl', () => ({ izinAl: (...a: unknown[]) => mockIzinAl(...a), modalKapansin: async () => undefined, izinHostuBagla: () => () => undefined }));
 jest.mock('expo-camera', () => ({
     CameraView: {
         launchScanner: (...a: unknown[]) => mockLaunch(...(a as [])),
@@ -21,7 +23,6 @@ jest.mock('expo-camera', () => ({
             return { remove: () => mockOkumaDinleyicileri.splice(mockOkumaDinleyicileri.indexOf(cb), 1) };
         },
     },
-    Camera: { requestCameraPermissionsAsync: async () => ({ granted: true }) },
 }));
 jest.mock('../../../core/theme', () => ({ useRenkler: jest.fn() }));
 jest.mock('@react-navigation/native', () => ({

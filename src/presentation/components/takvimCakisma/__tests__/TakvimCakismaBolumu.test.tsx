@@ -1,6 +1,6 @@
 /**
  * Takvim çakışması ayar bölümü (issue #291) — AÇIK RIZA akışı:
- * anahtar özelliği doğrudan AÇMAZ; açıklama modalı + sistem izni şarttır.
+ * anahtar özelliği izinsiz AÇMAZ; izin ortak açıklama kartından (`izinAl`) geçer.
  */
 import React from 'react';
 import { Provider } from 'react-redux';
@@ -62,11 +62,11 @@ jest.mock('../../../../domain/services/TakvimCakismaServisi', () => ({
     TakvimCakismaServisi: { getInstance: () => ({ hatirlatmalariGuncelle: (...a: unknown[]) => mockPlanla(...a) }) },
 }));
 const mockIzinDurumu = jest.fn();
-const mockIzinIste = jest.fn();
+const mockIzinAl = jest.fn(async (..._a: unknown[]) => true);
+jest.mock('../../../components/izin/izinAl', () => ({ izinAl: (...a: unknown[]) => mockIzinAl(...a), modalKapansin: async () => undefined, izinHostuBagla: () => () => undefined }));
 const mockTakvimListesi = jest.fn();
 jest.mock('../../../../domain/services/TakvimEtkinlikOkuyucu', () => ({
     takvimIzinDurumunuOku: (...a: unknown[]) => mockIzinDurumu(...a),
-    takvimIzniIste: (...a: unknown[]) => mockIzinIste(...a),
     cakismaTakvimleriniListele: (...a: unknown[]) => mockTakvimListesi(...a),
 }));
 
@@ -91,7 +91,7 @@ beforeEach(() => {
     jest.clearAllMocks();
     mockDisk = takvimCakismaAyarlariniNormalize(null);
     mockIzinDurumu.mockResolvedValue('verilmedi');
-    mockIzinIste.mockResolvedValue({ verildi: true, tekrarSorulabilir: true });
+    mockIzinAl.mockResolvedValue(true);
     mockTakvimListesi.mockResolvedValue({
         durum: 'tamam',
         takvimler: [
@@ -102,68 +102,36 @@ beforeEach(() => {
 });
 
 describe('TakvimCakismaBolumu', () => {
-    it('anahtar özelliği DOĞRUDAN açmaz: önce açıklama, kabul + izinle açılır (rıza kaydıyla)', async () => {
-        const { getByLabelText, findByText, store } = kur();
+    it('anahtar önce izni (gerekirse açıklama kartını) bekler; verilince rıza kaydıyla açılır', async () => {
+        const { getByLabelText, store } = kur();
         fireEvent(getByLabelText('Takvim çakışması uyarısı'), 'valueChange', true);
 
-        expect(await findByText('Takviminiz okunsun mu?')).toBeTruthy();
-        expect(store.getState().takvimCakisma.ayarlar.aktif).toBe(false);
-        expect(mockIzinIste).not.toHaveBeenCalled();
-
-        fireEvent.press(getByLabelText('Kabul ediyorum, takvim iznini isteyin'));
-        // İzin, rıza modalı kapanırken AYNI ANDA istenmez (Samsung iç testi): önce modal kapanır.
-        expect(mockIzinIste).not.toHaveBeenCalled();
         await waitFor(() => expect(store.getState().takvimCakisma.ayarlar.aktif).toBe(true));
-        expect(mockIzinIste).toHaveBeenCalledTimes(1);
+        expect(mockIzinAl).toHaveBeenCalledWith('takvim');
         expect(store.getState().takvimCakisma.ayarlar.rizaZamani).toEqual(expect.any(String));
         expect(mockPlanla).toHaveBeenCalledWith(KONUM);
     });
 
-    it('Hatırlatmalar sayfasından "aç" isteğiyle gelinince açıklama kendiliğinden açılır; yine rızasız AÇILMAZ', async () => {
-        const { findByText, store } = kur({ acilistaAc: true });
-        expect(await findByText('Takviminiz okunsun mu?')).toBeTruthy();
+    it('Hatırlatmalar sayfasından "aç" isteğiyle gelinince izin istenir; verilmezse AÇILMAZ', async () => {
+        mockIzinAl.mockResolvedValue(false);
+        const { store } = kur({ acilistaAc: true });
+        await waitFor(() => expect(mockIzinAl).toHaveBeenCalledWith('takvim'));
         expect(store.getState().takvimCakisma.ayarlar.aktif).toBe(false);
-        expect(mockIzinIste).not.toHaveBeenCalled();
     });
 
-    it('açma isteği olmadan açıklama kendiliğinden açılmaz', async () => {
-        const { queryByText } = kur();
+    it('açma isteği olmadan izin istenmez', async () => {
+        kur();
         await waitFor(() => expect(mockIzinDurumu).toHaveBeenCalled());
-        expect(queryByText('Takviminiz okunsun mu?')).toBeNull();
+        expect(mockIzinAl).not.toHaveBeenCalled();
     });
 
-    it('vazgeçilirse hiçbir şey yazılmaz ve izin istenmez', async () => {
-        const { getByLabelText, findByText, store } = kur();
+    it('izin verilmezse hiçbir şey yazılmaz', async () => {
+        mockIzinAl.mockResolvedValue(false);
+        const { getByLabelText, store } = kur();
         fireEvent(getByLabelText('Takvim çakışması uyarısı'), 'valueChange', true);
-        await findByText('Takviminiz okunsun mu?');
-        fireEvent.press(getByLabelText('Vazgeç'));
-        await waitFor(() => expect(mockIzinIste).not.toHaveBeenCalled());
+        await waitFor(() => expect(mockIzinAl).toHaveBeenCalled());
         expect(store.getState().takvimCakisma.ayarlar.aktif).toBe(false);
-    });
-
-    it('sistem izni kalıcı reddedilmişse özellik AÇILMAZ ve ayarlara yönlendiren bilgi çıkar', async () => {
-        mockIzinIste.mockResolvedValue({ verildi: false, tekrarSorulabilir: false });
-        const { getByLabelText, findByText, store } = kur();
-        fireEvent(getByLabelText('Takvim çakışması uyarısı'), 'valueChange', true);
-        await findByText('Takviminiz okunsun mu?');
-        fireEvent.press(getByLabelText('Kabul ediyorum, takvim iznini isteyin'));
-        expect(await findByText('Takvim izni verilmedi')).toBeTruthy();
-        expect(await findByText('Ayarları açın')).toBeTruthy();
-        expect(store.getState().takvimCakisma.ayarlar.aktif).toBe(false);
-    });
-
-    it('diyalog yeniden açılabiliyorsa "Tekrar deneyin" sunulur ve ikinci denemede açılır', async () => {
-        mockIzinIste
-            .mockResolvedValueOnce({ verildi: false, tekrarSorulabilir: true })
-            .mockResolvedValueOnce({ verildi: true, tekrarSorulabilir: true });
-        const { getByLabelText, findByText, store } = kur();
-        fireEvent(getByLabelText('Takvim çakışması uyarısı'), 'valueChange', true);
-        await findByText('Takviminiz okunsun mu?');
-        fireEvent.press(getByLabelText('Kabul ediyorum, takvim iznini isteyin'));
-        fireEvent.press(await findByText('Tekrar deneyin'));
-        await waitFor(() => expect(store.getState().takvimCakisma.ayarlar.aktif).toBe(true));
-        expect(mockIzinIste).toHaveBeenCalledTimes(2);
-        expect(store.getState().takvimCakisma.ayarlar.rizaZamani).toEqual(expect.any(String));
+        expect(mockDisk.rizaZamani).toBeUndefined();
     });
 
     it('açıkken izin geri alınmışsa uyarı ve "İzin verin" düğmesi görünür', async () => {
@@ -237,7 +205,7 @@ describe('TakvimCakismaBolumu', () => {
 
 describe('TakvimCakismaBolumu — İngilizce', () => {
     const YASAKLI = ['Takvim', 'dk\\b', 'kala', 'Kapat', 'Bildirim', 'Tekrar', 'Vakit', 'vakit'];
-    it('açık bölüm (izin kapalı satırı dahil) ve rıza modalı İngilizce', async () => {
+    it('açık bölüm (izin kapalı satırı dahil) İngilizce', async () => {
         const { ingilizceyeGec, turkceKalanlar } = require('../../../../__tests__/yardimci/ingilizceDenetimi') as typeof import('../../../../__tests__/yardimci/ingilizceDenetimi');
         const geri = ingilizceyeGec();
         try {
@@ -245,9 +213,6 @@ describe('TakvimCakismaBolumu — İngilizce', () => {
             const e = kur();
             await e.findByText('Show the event name');
             expect(turkceKalanlar(e.toJSON() as never, YASAKLI)).toEqual([]);
-            const riza = kur({ acilistaAc: true });
-            await riza.findByText('Allow reading your calendar?');
-            expect(turkceKalanlar(riza.toJSON() as never, YASAKLI)).toEqual([]);
         } finally {
             act(() => geri());
         }

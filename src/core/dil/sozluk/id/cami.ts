@@ -134,17 +134,6 @@ export const cami: Sozluk['cami'] = {
       'Layar pengaturan tidak dapat dibuka; Anda dapat membukanya di Pengaturan > Notifikasi > Akses Jangan Ganggu di ponsel Anda.',
     modAyariAcilamadi: 'Layar pengaturan tidak dapat dibuka; Anda dapat membukanya dari pengaturan Jangan Ganggu/mode di ponsel Anda.',
   },
-  rehber: {
-    adimlar: ['Temukan Namaz Akışı di daftar yang terbuka.', 'Izinkan akses Jangan Ganggu.', 'Kembali ke sini.'],
-    kapat: 'Tutup',
-    baslik: 'Akses untuk Mode salat',
-    aciklama:
-      'Agar kami dapat mengaktifkan dan menonaktifkan mode, diperlukan izin "Akses Jangan Ganggu" di ponsel Anda. Anda tetap memilih sendiri apa yang dilakukan panggilan dan notifikasi dalam mode ini.',
-    gizlilik: 'Aplikasi tidak meminta izin dari Anda; hanya membuka layar pengaturan ponsel. Tidak perlu izin SMS atau panggilan.',
-    erisimAyari: 'Buka pengaturan akses',
-    vazgecinErisim: 'Batal',
-    vazgec: 'Batal',
-  },
   ozet: {
     kapali: 'Nonaktif',
     camidesiniz: 'Anda sedang di masjid',

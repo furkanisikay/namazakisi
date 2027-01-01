@@ -54,9 +54,6 @@ export const kible: Sozluk['kible'] = {
     izinMetin:
       'Sinni telefoon soolisaay alle ubla; Kaqbah calaamat kiblat gital ubbulta. Kaamera idni faxxima; suura ma dacrisimtaay sinni telefoonak ma yawqa.',
     kamerayiAcin: 'Kaamera faka',
-    izinKapaliBaslik: 'Kaamera idni alifime',
-    izinKapaliMetin: 'Kaamerah ubla, Massossiyya addal kaamera idni acuwaanam duddan. Kompaas toh malik taamitta.',
-    ayarlariAcin: 'Massossiyya faka',
     acilamadiBaslik: 'Kaamera fakime wee',
     acilamadiMetin: 'Kaamera asaaku mali. Kiblat kompaasat geyaanam duddan.',
     hesaplaniyor: 'Gita geyimta…',

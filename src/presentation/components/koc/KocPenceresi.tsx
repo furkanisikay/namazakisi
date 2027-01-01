@@ -9,6 +9,7 @@ import * as React from 'react';
 import { Animated, Easing, Image, Modal, Platform, Pressable, StyleSheet, Text, TouchableOpacity, useWindowDimensions, View } from 'react-native';
 import FontAwesome5 from '@expo/vector-icons/FontAwesome5';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { izinAl, IzinKartiKatmani } from '../izin';
 import { bicim, sayili } from '../../../core/dil/aktifDil';
 import { dakikaKisa } from '../../../core/dil/sure';
 import type { KocOneriId } from '../../../core/koc/oneriHafizasi';
@@ -23,7 +24,6 @@ import { NAFILE_ADLARI } from '../../../core/nafile/nafileTipleri';
 import { useRenkler } from '../../../core/theme';
 import { bugunuAl } from '../../../core/utils/TarihYardimcisi';
 import { kocOnerisiKabulEdildi } from '../../../domain/services/KocOneriServisi';
-import { useAlarmIzinleri } from '../../hooks/useAlarmIzinleri';
 import { useDonanimGeriTusu } from '../../hooks/useDonanimGeriTusu';
 import { useGenelRiza } from '../../hooks/useGenelRiza';
 import { useHareketAzalt } from '../../hooks/useHareketAzalt';
@@ -107,9 +107,7 @@ export const KocPenceresi: React.FC<{ oneri: KocPenceresiOnerisi; onKapat: () =>
     const koordinatlar = useAppSelector((d) => d.konum.koordinatlar);
     const matris = React.useMemo(() => muhafizMatrisiniCoz(muhafiz), [muhafiz]);
     const { planlamayiKuyrugaAl } = useMuhafizPlanlama();
-    const izinler = useAlarmIzinleri(alarmMi(oneri), Platform.OS === 'ios' ? 'ios' : 'android');
     const riza = useGenelRiza();
-    const [izinYok, setIzinYok] = React.useState(false);
 
     // Bildirimden soğuk açılışta ayarlar henüz okunmamıştır (`aktif: false` başlangıç hâli): varsayılan
     // matris üzerine yazılırsa kişinin ayarı silinir. Öneri zaten yalnız muhafız açıkken gelir.
@@ -175,10 +173,7 @@ export const KocPenceresi: React.FC<{ oneri: KocPenceresiOnerisi; onKapat: () =>
     };
     const kur = async () => {
         if (alarmMi(oneri)) {
-            if (Platform.OS === 'ios' ? (await izinler.izinIste(false)) !== 'izinli' : izinler.tamAlarm === false) {
-                setIzinYok(true);
-                return;
-            }
+            if (!(await izinAl('alarm'))) return;
             riza.ver({ alarmOnayi: true });
         }
         if (oneri.id === 'sesliOkuma') riza.ver({ sesliOnayi: true });
@@ -197,13 +192,10 @@ export const KocPenceresi: React.FC<{ oneri: KocPenceresiOnerisi; onKapat: () =>
             : hafif
               ? { baslik: k.hafifDuzey.bildirimBaslik, satir: k.hafifDuzey.bildirimGovde, kur: metinler.ortak.evet }
               : k[oneri.id as 'sesliOkuma' | 'erkenHatirlatma' | 'kusluk'];
-    const izinAc = () => void (Platform.OS === 'ios' ? izinler.ayariAc() : izinler.tamAlarmAyariAc()).then(() => setIzinYok(false));
     const kurEtiketi = m.kur ?? metinler.muhafizAyar.sesliOnay.acin;
     const [etiket, eylem] = kuruldu
         ? [metinler.seri.paylasim.tamam, onKapat]
-        : izinYok
-          ? [metinler.cihaz.eylemEtiketleri.alarmIzni, izinAc]
-          : [kurEtiketi, () => void kur()];
+        : [kurEtiketi, () => void kur()];
 
     const serit = metinler.muhafizAyar.serit;
     const planCumlesi = plan && bicim(serit.girisSon, { ilk: saatYaz(plan.ilk), son: saatYaz(plan.son), sayi: sayili(serit.toplam, plan.sayi) });
@@ -221,9 +213,7 @@ export const KocPenceresi: React.FC<{ oneri: KocPenceresiOnerisi; onKapat: () =>
     const sesli = metinler.muhafizAyar.sesliOnay;
     const ek =
         alarmMi(oneri)
-            ? izinYok && !kuruldu
-                ? metinler.cihaz.durum.tamAlarm
-                : k.sabahAlarmi.ek
+            ? k.sabahAlarmi.ek
             : oneri.id === 'sesliOkuma'
               ? Platform.OS === 'ios'
                   ? sesli.iosSessiz
@@ -280,6 +270,7 @@ export const KocPenceresi: React.FC<{ oneri: KocPenceresiOnerisi; onKapat: () =>
                     {kuruldu ? ikincil('koc-ikincil', metinler.kaza.temizlik.geriAlin, () => cevir(false)) : ikincil('koc-ikincil', k.gerekYok, onKapat)}
                 </View>
             </View>
+            <IzinKartiKatmani />
         </Modal>
     );
 };

@@ -157,4 +157,6 @@
     <string name="telefonda_acildi">మీ ఫోన్‌లో తెరుచుకుంది</string>
     <string name="telefona_ulasilamadi">మీ ఫోన్‌ను చేరుకోవడం సాధ్యం కాదు</string>
     <string name="pil_vakte_yetmeyebilir">వాచ్ బ్యాటరీ తగ్గిపోతోంది. ఫోన్‌ను మీతో ఉంచుకోండి.</string>
+    <string name="izin_baslik">నమాజ్ సమయం రాగానే తెలుసుకోండి</string>
+    <string name="izin_devam">కొనసాగించండి</string>
 </resources>

@@ -133,17 +133,6 @@ export const cami: Sozluk['cami'] = {
       'Inställningsskärmen kunde inte öppnas; du kan slå på det i telefonens Inställningar > Aviseringar > Åtkomst till Stör ej.',
     modAyariAcilamadi: 'Inställningsskärmen kunde inte öppnas; du kan slå på det i telefonens inställningar för Stör ej/lägen.',
   },
-  rehber: {
-    adimlar: ['Hitta Namaz Akışı i listan som öppnas.', 'Tillåt åtkomst till Stör ej.', 'Kom tillbaka hit.'],
-    kapat: 'Stäng',
-    baslik: 'Åtkomst för Böneläge',
-    aciklama:
-      'För att slå på och av läget behöver vi telefonens behörighet ”Åtkomst till Stör ej”. Du väljer fortfarande vad samtal och aviseringar gör i läget.',
-    gizlilik: 'Appen ber dig inte om någon behörighet; den öppnar bara telefonens inställningsskärm. Ingen sms- eller samtalsbehörighet behövs.',
-    erisimAyari: 'Öppna åtkomstinställningar',
-    vazgecinErisim: 'Avbryt',
-    vazgec: 'Avbryt',
-  },
   ozet: {
     kapali: 'Av',
     camidesiniz: 'Du är i moskén nu',

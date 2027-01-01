@@ -9,6 +9,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AppState } from 'react-native';
 import * as Location from 'expo-location';
+import { izinAl } from '../components/izin/izinAl';
 import { useAppSelector } from '../store/hooks';
 import {
     camideyimAyarlariniNormalize,
@@ -192,11 +193,7 @@ export function useCamideyim(): CamideyimDurumu {
 
     const bulundugumYeriEkle = useCallback(async (): Promise<boolean> => {
         try {
-            const izin = await Location.getForegroundPermissionsAsync();
-            if (izin?.status !== 'granted') {
-                const istek = await Location.requestForegroundPermissionsAsync();
-                if (istek?.status !== 'granted') return false;
-            }
+            if (!(await izinAl('konum'))) return false;
             const konum = await Location.getCurrentPositionAsync({ accuracy: Location.Accuracy.High });
             if (!konum?.coords) return false;
             await yerEkle({ lat: konum.coords.latitude, lng: konum.coords.longitude });

@@ -49,9 +49,6 @@ export const kible: Sozluk['kible'] = {
     izinMetin:
       'Houd uw telefoon rechtop en kijk om u heen; het Kaaba-teken verschijnt in de richting van de qibla. Hiervoor is cameratoestemming nodig; het beeld wordt niet opgenomen en verlaat uw telefoon niet.',
     kamerayiAcin: 'Camera aanzetten',
-    izinKapaliBaslik: 'Cameratoestemming staat uit',
-    izinKapaliMetin: 'Voor de cameraweergave kunt u cameratoegang toestaan in Instellingen. Het kompas werkt ook zonder.',
-    ayarlariAcin: 'Instellingen openen',
     acilamadiBaslik: 'De camera kon niet worden geopend',
     acilamadiMetin: 'De camera is nu niet beschikbaar. U kunt de qibla vinden met het kompas.',
     hesaplaniyor: 'Richting wordt bepaald…',

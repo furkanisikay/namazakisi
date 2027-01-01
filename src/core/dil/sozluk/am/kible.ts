@@ -50,9 +50,6 @@ export const kible: Sozluk['kible'] = {
     izinMetin:
       'ስልክዎን ቀጥ አድርገው ይያዙና ዙሪያውን ይመልከቱ፤ የካዕባ ምልክቱ በቂብላ አቅጣጫ ይታያል። ይህ የካሜራ ፈቃድ ይፈልጋል፤ ምስሉ አይቀረጽም፣ ከስልክዎም አይወጣም።',
     kamerayiAcin: 'ካሜራውን አብራ',
-    izinKapaliBaslik: 'የካሜራ ፈቃድ ጠፍቷል',
-    izinKapaliMetin: 'ለካሜራ እይታ በቅንብሮች ውስጥ የካሜራ መዳረሻን መፍቀድ ይችላሉ። ኮምፓሱ ያለ እሱ ይሠራል።',
-    ayarlariAcin: 'ቅንብሮችን ክፈት',
     acilamadiBaslik: 'ካሜራው ሊከፈት አልቻለም',
     acilamadiMetin: 'ካሜራው አሁን አይገኝም። ቂብላን በኮምፓሱ ማግኘት ይችላሉ።',
     hesaplaniyor: 'አቅጣጫውን በማግኘት ላይ…',

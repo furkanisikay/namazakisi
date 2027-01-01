@@ -39,7 +39,6 @@ jest.mock('../../store/konumSlice', () => ({
 jest.mock('../../store/konumYayma', () => ({ konumuYay: () => ({ type: 'test/yay' }) }));
 jest.mock('expo-location', () => ({
   getForegroundPermissionsAsync: jest.fn(async () => ({ status: 'granted' })),
-  requestForegroundPermissionsAsync: jest.fn(async () => ({ status: 'granted' })),
   getCurrentPositionAsync: jest.fn(),
   Accuracy: { Balanced: 3 },
 }));
@@ -60,9 +59,8 @@ jest.mock('../../components/IlIlceSecici', () => ({
     return null;
   },
 }));
-jest.mock('../../components/KonumIzniDisclosureModali', () => ({
-  KonumIzniDisclosureModali: () => null,
-}));
+const mockIzinAl = jest.fn(async (..._a: unknown[]) => true);
+jest.mock('../../components/izin/izinAl', () => ({ izinAl: (...a: unknown[]) => mockIzinAl(...a), modalKapansin: async () => undefined, izinHostuBagla: () => () => undefined }));
 jest.mock('@expo/vector-icons/FontAwesome5', () => {
   const { Text } = require('react-native');
   return (props: any) => <Text>{props.name}</Text>;
@@ -169,41 +167,15 @@ describe('KonumAyarlariSayfasi — izin/hata bildirim modalı', () => {
     await waitFor(() => expect(getByTestId('manuel-bolge-turkiye').props.accessibilityState).toMatchObject({ selected: true }));
   });
 
-  it('iPhone: izin verilmezse hata değil, açılışta yenileme yedeği anlatılır (#249)', async () => {
-    servisMock.baslat.mockResolvedValue(false);
-    const { getByText, getByTestId, UNSAFE_getByType } = SayfaYukle();
+  it.each(['ios', 'android'] as const)('%s: izin verilmezse takip başlatılmaz, anahtar kapalı kalır', async (os) => {
+    jest.replaceProperty(Platform, 'OS', os);
+    mockIzinAl.mockResolvedValueOnce(false);
+    const { getByTestId, UNSAFE_getByType } = SayfaYukle();
     await waitFor(() => expect(getByTestId('konum-durum-karti')).toBeTruthy());
-
     fireEvent(UNSAFE_getByType(Switch), 'valueChange', true);
-
-    await waitFor(() => expect(getByText(/uygulamayı her açtığınızda konumunuz yenilenir/)).toBeTruthy());
-  });
-
-  it('takip başlatılamazsa "İzin Gerekli" onay modalı (Alert DEĞİL) gösterilir', async () => {
-    jest.replaceProperty(Platform, 'OS', 'android');
-    servisMock.baslat.mockResolvedValue(false);
-    const { getByText, getByTestId, UNSAFE_getByType } = SayfaYukle();
-    await waitFor(() => expect(getByTestId('konum-durum-karti')).toBeTruthy());
-
-    // Seyahatte otomatik güncelleme switch'ini AÇ
-    fireEvent(UNSAFE_getByType(Switch), 'valueChange', true);
-
-    await waitFor(() => {
-      expect(getByText('İzin Gerekli')).toBeTruthy();
-      expect(getByText('Ayarlara Git')).toBeTruthy();
-    });
-  });
-
-  it('"Ayarlara Git"e basınca Linking.openSettings çağrılır', async () => {
-    servisMock.baslat.mockResolvedValue(false);
-    const { getByText, getByTestId, getByLabelText, UNSAFE_getByType } = SayfaYukle();
-    await waitFor(() => expect(getByTestId('konum-durum-karti')).toBeTruthy());
-
-    fireEvent(UNSAFE_getByType(Switch), 'valueChange', true);
-    await waitFor(() => expect(getByText('Ayarlara Git')).toBeTruthy());
-
-    fireEvent.press(getByLabelText('Ayarlara Git'));
-    expect(Linking.openSettings).toHaveBeenCalledTimes(1);
+    await waitFor(() => expect(mockIzinAl).toHaveBeenCalledWith('yol'));
+    expect(servisMock.baslat).not.toHaveBeenCalled();
+    expect(UNSAFE_getByType(Switch).props.value).toBe(false);
   });
 
   it('takip başlatma hata fırlatırsa tema-uyumlu hata modalı gösterilir', async () => {
@@ -378,7 +350,6 @@ describe('KonumAyarlariSayfasi — GPS turu ve yayma', () => {
     (useAppSelector as unknown as jest.Mock).mockImplementation((sec: (d: { konum: unknown }) => unknown) =>
       sec({ konum: { ...konumState, konumModu: 'manuel' } })
     );
-    (Location.requestForegroundPermissionsAsync as jest.Mock).mockResolvedValue({ status: 'granted' });
   });
 
   it('seçilen şehir kaydın ardından bütün tüketicilere yayılır', async () => {
@@ -413,14 +384,20 @@ describe('KonumAyarlariSayfasi — GPS turu ve yayma', () => {
     });
   });
 
-  it.each([
-    ['izin yok', () => (Location.requestForegroundPermissionsAsync as jest.Mock).mockResolvedValue({ status: 'denied' }), tr.konum.yenile.izinYok],
-    ['ölçüm yok', () => (Location.getCurrentPositionAsync as jest.Mock).mockRejectedValue(new Error('kapalı')), tr.kurulum.konum.bulunamadi],
-  ])('konum alınamazsa nedeni söylenir (%s)', async (_ad, hazirla, mesaj) => {
-    hazirla();
+  it('konum alınamazsa nedeni söylenir', async () => {
+    (Location.getCurrentPositionAsync as jest.Mock).mockRejectedValue(new Error('kapalı'));
     const e = await ac();
     fireEvent.press(e.getByLabelText(sozluk.otoSec));
-    expect(await e.findByText(mesaj)).toBeTruthy();
+    expect(await e.findByText(tr.kurulum.konum.bulunamadi)).toBeTruthy();
+    expect(konumAyarlariniGuncelle).not.toHaveBeenCalled();
+  });
+
+  it('izin verilmezse konum okunmaz, seçim değişmez', async () => {
+    mockIzinAl.mockResolvedValueOnce(false);
+    const e = await ac();
+    fireEvent.press(e.getByLabelText(sozluk.otoSec));
+    await waitFor(() => expect(mockIzinAl).toHaveBeenCalledWith('konum'));
+    expect(Location.getCurrentPositionAsync).not.toHaveBeenCalled();
     expect(konumAyarlariniGuncelle).not.toHaveBeenCalled();
   });
 });

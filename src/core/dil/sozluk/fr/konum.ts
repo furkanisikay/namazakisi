@@ -22,11 +22,6 @@ export const konum: Sozluk['konum'] = {
     butonIpucu: 'Obtient votre position actuelle et met à jour les heures de prière en conséquence',
   },
   ayarlar: {
-    izinGerekli: 'Autorisation requise',
-    izinGerekliMesaj:
-      'L’autorisation de localisation en arrière-plan n’a pas été accordée. Dans les réglages du système, allez dans « Localisation » et activez « Toujours autoriser ».',
-    izinYokIos: "Pas de souci : votre position est actualisée à chaque ouverture de l’application. Pour qu’elle le soit aussi application fermée, réglez l’autorisation de localisation sur « Toujours » dans Réglages.",
-    ayarlaraGit: 'Aller aux réglages',
     hataBaslik: 'Une erreur est survenue',
     takipHatasi: 'Une erreur est survenue lors de la configuration du suivi de position. Réessayez.',
     azOnce: 'Mis à jour à l’instant',
@@ -106,46 +101,5 @@ export const konum: Sozluk['konum'] = {
     ilceSayisi: cogul({ one: '{n} district affiché', many: '{n} de districts affichés', other: '{n} districts affichés' }),
     sonucYok: 'Aucun résultat pour « {arama} »',
     ilceVerisiYok: 'Aucune donnée de district pour cette province',
-  },
-  izin: {
-    onPlan: {
-      baslik: 'Utilisation des données de localisation',
-      altBaslik: 'Avant de continuer, voyez comment vos informations de localisation seront utilisées.',
-      maddeler: [
-        { baslik: 'Heures de prière', aciklama: 'Les coordonnées GPS servent uniquement à calculer les heures de prière de l’endroit où vous êtes.' },
-        { baslik: 'Direction de la Qibla', aciklama: 'La latitude et la longitude servent à orienter correctement la boussole de la Qibla vers la Kaaba.' },
-        { baslik: 'Uniquement sur l’appareil', aciklama: 'Vos données sont traitées et conservées uniquement sur votre appareil. Elles ne sont pas envoyées à nos serveurs ni partagées avec des tiers.' },
-        { baslik: 'Ni publicité ni statistiques', aciklama: 'Les données de localisation ne sont jamais utilisées pour la publicité, le suivi ou les statistiques.' },
-      ],
-      kabulButonMetni: 'Continuer et ouvrir l’écran d’autorisation',
-      reddetButonMetni: 'Pas maintenant',
-    },
-    kapatIos: "Vous pouvez désactiver cette fonction dans l’application ou modifier l’autorisation de localisation dans Réglages de l’iPhone → Namaz Akışı → Position.",
-    yedekIos: "Si vous sauvegardez votre téléphone, elles figurent aussi dans votre propre sauvegarde.",
-    arkaPlan: {
-      baslik: 'Localisation en arrière-plan',
-      altBaslik: 'Avant d’activer la mise à jour automatique en voyage, voyez comment les données de localisation en arrière-plan seront utilisées.',
-      maddeler: [
-        { baslik: 'Mise à jour automatique en voyage', aciklama: 'Même quand l’application est fermée, les heures de prière sont mises à jour discrètement selon votre position lorsque vous voyagez d’une ville à l’autre.' },
-        { baslik: 'Déclenchement économe en batterie', aciklama: 'Déclenché selon le profil de sensibilité choisi (2–10 km / 5–30 min) ; le GPS n’est pas lu en continu.' },
-        { baslik: 'Mode prière en entrant dans une mosquée', aciklama: 'Si vous activez « À la mosquée », l’application détecte que vous êtes dans une mosquée à l’approche de l’heure de prière et active le mode prière de votre téléphone.' },
-        { baslik: 'Traitement uniquement sur l’appareil', aciklama: 'Les données de localisation recueillies en arrière-plan ne sont utilisées que sur votre appareil ; elles ne sont pas envoyées à nos serveurs ni partagées avec des tiers.' },
-        { baslik: 'Désactivable à tout moment', aciklama: 'Vous pouvez désactiver cette fonction dans l’application ou retirer l’autorisation « Toujours » dans Paramètres Android → Applications → Autorisations.' },
-      ],
-      kabulButonMetni: 'Continuer et ouvrir l’écran d’autorisation',
-      reddetButonMetni: 'Annuler',
-    },
-    camideyim: {
-      baslik: 'Localisation pour « À la mosquée »',
-      altBaslik: 'Pour que le mode prière s’active quand vous entrez dans une mosquée, l’autorisation de localisation doit être réglée sur « Toujours ». Avant de continuer, voyez comment elle est utilisée.',
-      maddeler: [
-        { baslik: 'Mode prière en entrant dans une mosquée', aciklama: 'Même quand l’application est fermée, elle détecte que vous êtes resté quelques minutes dans une mosquée à l’approche de l’heure de prière et active le mode prière de votre téléphone.' },
-        { baslik: 'Pas de lecture continue de la position', aciklama: 'Le service de localisation de votre téléphone surveille les abords des mosquées proches ; l’application ne fait une seule mesure que lorsque vous attendez dans une mosquée.' },
-        { baslik: 'Traitement uniquement sur l’appareil', aciklama: 'La mosquée où vous allez reste sur votre téléphone ; elle n’est pas envoyée à nos serveurs ni partagée avec des tiers.' },
-        { baslik: 'Désactivable à tout moment', aciklama: 'Vous pouvez la désactiver dans les réglages « À la mosquée » ou retirer l’autorisation « Toujours » dans Paramètres Android → Applications → Autorisations.' },
-      ],
-      kabulButonMetni: 'Continuer et ouvrir l’écran d’autorisation',
-      reddetButonMetni: 'Annuler',
-    },
   },
 };

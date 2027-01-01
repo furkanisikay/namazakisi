@@ -133,17 +133,6 @@ export const cami: Sozluk['cami'] = {
       'Het instellingenscherm kon niet worden geopend; u kunt het aanzetten via Instellingen > Meldingen > Toegang tot Niet storen op uw telefoon.',
     modAyariAcilamadi: 'Het instellingenscherm kon niet worden geopend; u kunt het aanzetten in de instellingen voor Niet storen/modi van uw telefoon.',
   },
-  rehber: {
-    adimlar: ['Zoek Namaz Akışı in de lijst die opent.', 'Sta toegang tot Niet storen toe.', 'Kom hier terug.'],
-    kapat: 'Sluiten',
-    baslik: 'Toegang voor de gebedsmodus',
-    aciklama:
-      'Om de modus aan en uit te zetten, hebben we de toestemming "Toegang tot Niet storen" van uw telefoon nodig. Wat oproepen en meldingen in de modus doen, kiest u nog steeds zelf.',
-    gizlilik: 'De app vraagt u niet om toestemming; hij opent alleen het instellingenscherm van uw telefoon. Er is geen sms- of beltoestemming nodig.',
-    erisimAyari: 'Toegangsinstellingen openen',
-    vazgecinErisim: 'Annuleren',
-    vazgec: 'Annuleren',
-  },
   ozet: {
     kapali: 'Uit',
     camidesiniz: 'U bent nu in de moskee',

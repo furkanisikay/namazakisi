@@ -22,11 +22,6 @@ export const konum: Sozluk['konum'] = {
     butonIpucu: 'Wuxuu helaa goobtaada hadda wuxuuna u cusboonaysiiyaa waqtiyada salaadda',
   },
   ayarlar: {
-    izinGerekli: 'Oggolaansho ayaa loo baahan yahay',
-    izinGerekliMesaj:
-      'Oggolaanshaha goobta xilliga gadaasha lama bixin. Dejinta nidaamka, aad "Location" oo shid "Allow all the time".',
-    izinYokIos: "Dhib malahan: goobtaada waa la cusboonaysiiyaa mar kasta oo aad furto barnaamijka. Haddii aad rabto in la cusboonaysiiyo xitaa marka barnaamijku xiran yahay, Dejinta ka dhig oggolaanshaha goobta \"Always\".",
-    ayarlaraGit: 'U gudub dejinta',
     hataBaslik: 'Wax khalad ah ayaa dhacay',
     takipHatasi: 'Wax khalad ah ayaa dhacay intii la dejinayay raadraaca goobta. Isku day mar kale.',
     azOnce: 'Hadda ayaa la cusboonaysiiyay',
@@ -106,46 +101,5 @@ export const konum: Sozluk['konum'] = {
     ilceSayisi: cogul({ one: '{n} degmo ayaa liiska ku jirta', other: '{n} degmo ayaa liiska ku jira' }),
     sonucYok: 'Natiijo looma helin "{arama}"',
     ilceVerisiYok: 'Xog degmo looma hayo gobolkan',
-  },
-  izin: {
-    onPlan: {
-      baslik: 'Isticmaalka xogta goobta',
-      altBaslik: 'Intaadan sii wadin, eeg sida macluumaadka goobtaada loo isticmaali doono.',
-      maddeler: [
-        { baslik: 'Waqtiyada salaadda', aciklama: 'Isku-duwayaasha GPS waxaa loo isticmaalaa oo kaliya xisaabinta waqtiyada salaadda ee meesha aad joogto.' },
-        { baslik: 'Jihada Qiblada', aciklama: 'Loolka iyo dhererka waxaa loo isticmaalaa in jiheeyaha Qiblada si sax ah loogu toosiyo Kacbada.' },
-        { baslik: 'Qalabkaaga oo kaliya', aciklama: 'Xogtaada waxaa lagu habeeyaa laguna kaydiyaa qalabkaaga oo kaliya. Looma diro adeegayaashayada lamana wadaago dhinac saddexaad.' },
-        { baslik: 'Xayaysiis iyo falanqayn ma jiro', aciklama: 'Xogta goobta marnaba looma isticmaalo xayaysiis, raadraac ama falanqayn.' },
-      ],
-      kabulButonMetni: 'Sii wad oo fur shaashadda oggolaanshaha',
-      reddetButonMetni: 'Hadda maya',
-    },
-    kapatIos: "Astaantan waxaad ka damin kartaa barnaamijka ama waxaad beddeli kartaa oggolaanshaha goobta Dejinta iPhone → Namaz Akışı → Location.",
-    yedekIos: "Haddii aad taleefankaaga kayd u samayso, waxay sidoo kale ku jirtaa kaydkaaga gaarka ah.",
-    arkaPlan: {
-      baslik: 'Isticmaalka goobta xilliga gadaasha',
-      altBaslik: 'Ka hor inta aan la shidin cusboonaysiinta tooska ah inta la safrayo, eeg sida xogta goobta gadaasha loo isticmaali doono.',
-      maddeler: [
-        { baslik: 'Cusboonaysiin toos ah inta la safrayo', aciklama: 'Xitaa marka barnaamijku xiran yahay, waqtiyada salaadda si aamusan ayaa loogu cusboonaysiiyaa goobtaada marka aad u safarto magaalooyin kala duwan.' },
-        { baslik: 'Kicin batari-badbaadin ah', aciklama: 'Waxaa lagu kiciyaa iyadoo loo eegayo heerka dareenka aad doorato (2–10 km / 5–30 daqiiqo); GPS si joogto ah looma akhriyo.' },
-        { baslik: 'Qaabka Salaadda marka masjid la galo', aciklama: 'Haddii aad shiddo astaanta "Masjidka ayaan joogaa", barnaamijku wuxuu ogaanayaa inaad masjid joogto waqtiga salaadda agtiisa wuxuuna shidayaa qaabka Salaadda ee taleefankaaga.' },
-        { baslik: 'Waxaa lagu habeeyaa qalabkaaga oo kaliya', aciklama: 'Xogta goobta ee gadaasha laga ururiyo waxaa loo isticmaalaa qalabkaaga oo kaliya; looma diro adeegayaashayada lamana wadaago dhinac saddexaad.' },
-        { baslik: 'Dami wakhti kasta', aciklama: 'Astaantan waxaad ka damin kartaa barnaamijka ama waxaad ka noqon kartaa oggolaanshaha "Allow all the time" Dejinta Android → Apps → Permissions.' },
-      ],
-      kabulButonMetni: 'Sii wad oo fur shaashadda oggolaanshaha',
-      reddetButonMetni: 'Ka noqo',
-    },
-    camideyim: {
-      baslik: 'Goobta "Masjidka ayaan joogaa"',
-      altBaslik: 'Si qaabka Salaaddu u shidmo marka aad masjid gasho, oggolaanshaha goobta waa in loo dejiyaa "Allow all the time". Intaadan sii wadin, eeg sida loo isticmaalo.',
-      maddeler: [
-        { baslik: 'Qaabka Salaadda marka masjid la galo', aciklama: 'Xitaa marka barnaamijku xiran yahay, barnaamijku wuxuu ogaanayaa inaad dhowr daqiiqo joogtay masjid waqtiga salaadda agtiisa wuxuuna shidayaa qaabka Salaadda ee taleefankaaga.' },
-        { baslik: 'Goobta si joogto ah looma akhriyo', aciklama: 'Adeegga goobta ee taleefankaaga lafteeda ayaa ilaaliya aagga masaajidda u dhow; barnaamijku hal akhris oo kaliya ayuu qaataa marka aad masjid ku sugayso.' },
-        { baslik: 'Waxaa lagu habeeyaa qalabkaaga oo kaliya', aciklama: 'Masjidka aad aaddo wuxuu ku haraa taleefankaaga; looma diro adeegayaashayada lamana wadaago dhinac saddexaad.' },
-        { baslik: 'Dami wakhti kasta', aciklama: 'Waxaad ka damin kartaa dejinta "Masjidka ayaan joogaa" ama waxaad ka noqon kartaa oggolaanshaha "Allow all the time" Dejinta Android → Apps → Permissions.' },
-      ],
-      kabulButonMetni: 'Sii wad oo fur shaashadda oggolaanshaha',
-      reddetButonMetni: 'Ka noqo',
-    },
   },
 };

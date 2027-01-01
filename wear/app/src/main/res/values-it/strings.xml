@@ -157,4 +157,6 @@
     <string name="telefonda_acildi">Aperto sul telefono</string>
     <string name="telefona_ulasilamadi">Il telefono non è raggiungibile</string>
     <string name="pil_vakte_yetmeyebilir">La batteria dell’orologio si sta esaurendo. Porti il telefono con sé.</string>
+    <string name="izin_baslik">Sappia quando entra l’ora della preghiera</string>
+    <string name="izin_devam">Continuare</string>
 </resources>

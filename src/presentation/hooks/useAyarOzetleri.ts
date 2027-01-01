@@ -12,6 +12,7 @@
  */
 import { useSistemKosullari } from './useSistemKosullari';
 import { useCallback, useState } from 'react';
+import { AppState } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
 import { useAppDispatch, useAppSelector } from '../store/hooks';
 import { useTema } from '../../core/theme';
@@ -121,7 +122,7 @@ export function useAyarOzetleri(sistem?: Pick<SistemDurumu, 'pil' | 'tamAlarm'>)
       // Takvim çakışması da açılışta yüklenmez; "Hatırlatmalar" özeti onu sayar.
       dispatch(takvimCakismaAyarlariniYukle());
 
-      (async () => {
+      const oku = async () => {
         const [izinDurumu, sonDisaAktarmaISO] = await Promise.all([
           izinDurumunuOku(),
           Depolama.oku<string>(DEPOLAMA_ANAHTARLARI.SON_DISA_AKTARMA),
@@ -129,10 +130,14 @@ export function useAyarOzetleri(sistem?: Pick<SistemDurumu, 'pil' | 'tamAlarm'>)
         if (!iptal) {
           setAsyncVeri({ izinDurumu, sonDisaAktarmaISO });
         }
-      })();
+      };
+      void oku();
+      // İzin kartından ya da ayar sayfasından dönüşte sağlık satırı tazelenir.
+      const abonelik = AppState.addEventListener('change', (d) => d === 'active' && void oku());
 
       return () => {
         iptal = true;
+        abonelik.remove();
       };
     }, [dispatch])
   );

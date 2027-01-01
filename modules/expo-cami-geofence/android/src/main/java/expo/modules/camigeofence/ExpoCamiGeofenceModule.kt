@@ -57,6 +57,8 @@ class ExpoCamiGeofenceModule : Module() {
     }
 
     private fun hedefNiyeti(c: Context, hedef: AyarHedefi): Intent? = when (hedef) {
+        AyarHedefi.DND_UYGULAMA ->
+            Intent("android.settings.NOTIFICATION_POLICY_ACCESS_DETAIL_SETTINGS").setData(Uri.fromParts("package", c.packageName, null))
         AyarHedefi.DND_ERISIMI -> Intent(Settings.ACTION_NOTIFICATION_POLICY_ACCESS_SETTINGS)
         AyarHedefi.KURAL_AYARI -> {
             val id = NamazModu.kuralId(c)

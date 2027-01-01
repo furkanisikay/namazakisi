@@ -3,23 +3,6 @@ import type { Sozluk } from '../tr';
 
 export const takvim: Sozluk['takvim'] = {
   etkinlikBasligi: '{ad} prayer',
-  riza: {
-    maddeler: {
-      saatler: 'Only the start and end times of events in your calendars, and whether they are "all day" or "busy", are read.',
-      ad: 'By default the event name isn’t shown in the notification; it says "{etkinlik}". You can choose to show the name; if you do, it may also appear on the lock screen and in watches, bands or similar apps that mirror notifications. The name is never used in read aloud or on the real alarm screen.',
-      cihaz: 'Everything happens only on this device. Your calendar information isn’t stored, isn’t backed up and isn’t sent anywhere.',
-      kapatma: 'You can turn off the alert anytime; you can also revoke calendar permission in system settings.',
-    },
-    vazgecin: 'Cancel',
-    baslik: 'Allow reading your calendar?',
-    altBaslik: 'Needed for calendar clash alerts',
-    aciklama:
-      'To warn you in advance when an event leaves very little time before a prayer time ends, we need to look at the calendars on your device.',
-    izinNotu: 'When you accept, the system will ask you for calendar permission.',
-    vazgec: 'Cancel',
-    kabulEtiketi: 'I accept, request calendar permission',
-    kabul: 'I accept',
-  },
   cakisma: {
     yonGerekce: 'The alert arrives before your event; its timing depends on the event’s time.',
     baslik: 'Calendar clash',
@@ -51,9 +34,6 @@ export const takvim: Sozluk['takvim'] = {
     takvimListeHata: 'Couldn’t read calendars.',
     yakinEtkinlik: 'Events in 7 days: {n}',
     yakinEtkinlikYok: 'No events in 7 days',
-    izinYokBaslik: 'Calendar permission not granted',
-    izinYokTekrar: 'Alerts need calendar permission to work. You can choose "Allow" in the permission window.',
-    izinYokAyarlar: 'Alerts need calendar permission to work. You can grant it in the app settings under Permissions > Calendar.',
   },
   bilesen: {
     bildirimiKapatin: 'Dismiss the message',
@@ -176,13 +156,6 @@ export const takvim: Sozluk['takvim'] = {
     ekleyin: cogul({ one: 'Add to calendar ({n} day)', other: 'Add to calendar ({n} days)' }),
     silin: 'Delete events',
     bilgi: 'Each time you add, this app’s old events are deleted and written again.',
-    rizaBaslik: 'Access to your calendar',
-    rizaMaddeler: {
-      ekler: 'Adds prayer times to the calendar you choose.',
-      siler: 'Deletes only the events it added.',
-      cihaz: 'Everything stays on your device.',
-    },
-    simdiDegil: 'Not now',
     eklendi: 'Added to your calendar',
     vakitlerinizTakvimde: 'Your prayer times are in your calendar.',
     eklenecekYok: 'No prayers to add; turn one on above.',

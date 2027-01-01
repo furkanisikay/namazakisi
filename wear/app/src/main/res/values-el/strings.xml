@@ -157,4 +157,6 @@
     <string name="telefonda_acildi">Άνοιξε στο τηλέφωνο</string>
     <string name="telefona_ulasilamadi">Το τηλέφωνό σας δεν είναι προσβάσιμο</string>
     <string name="pil_vakte_yetmeyebilir">Η μπαταρία του ρολογιού εξαντλείται. Πάρτε το τηλέφωνο μαζί σας.</string>
+    <string name="izin_baslik">Μάθετε πότε μπαίνει η ώρα της προσευχής</string>
+    <string name="izin_devam">Συνέχεια</string>
 </resources>

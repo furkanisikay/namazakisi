@@ -26,11 +26,6 @@ export const konum: Sozluk['konum'] = {
     butonIpucu: 'Di nyari yi pumpɔŋɔ luɣili ka mali jiŋli saha palli',
   },
   ayarlar: {
-    izinGerekli: 'Bɛ bɔrila soli',
-    izinGerekliMesaj:
-      'Bɛ bi ti luɣili soli din tumdi nyaaŋa. Tilifoŋ malizali ni, chaŋmi ya “Luɣili” ka yooi “Allow all the time”.',
-    izinYokIos: "Di bi shɛli: saha kam yi ni yooi app maa, bɛ ni pahi yi shee. Yi yi bɔra ka di pahi hali app maa ni kpa, taɣimi Location soli \"Always\" Settings ni.",
-    ayarlaraGit: 'Chaŋmi ya malizali ni',
     hataBaslik: 'Chirimbu niŋya',
     takipHatasi: 'Chirimbu niŋ luɣili dolibu zaligu ni. Lahi niŋmi ya.',
     azOnce: 'Bɛ taɣi li pumpɔŋɔ',
@@ -110,46 +105,5 @@ export const konum: Sozluk['konum'] = {
     ilceSayisi: cogul({ one: 'Tiŋa {n}', other: 'Tiŋa {n}' }),
     sonucYok: 'Shɛli kani “{arama}” zuɣu',
     ilceVerisiYok: 'Tiŋa lahabali kani tiŋgbani yaɣili ŋɔ zuɣu',
-  },
-  izin: {
-    onPlan: {
-      baslik: 'Luɣili lahabali zaŋ tumbu',
-      altBaslik: 'Pɔi ka yi chaŋ tooni, lihimi ya shɛm bɛ ni zaŋ yi luɣili lahabali tum.',
-      maddeler: [
-        { baslik: 'Jiŋli saha', aciklama: 'Bɛ zaŋdi GPS luɣili n-kali jiŋli saha yi ni be luɣ’ shɛli koŋko.' },
-        { baslik: 'Alichibla soli', aciklama: 'Bɛ zaŋdi Latitude mini Longitude n-zali Alichibla kɔmpas ka di kpa Ka’aba viɛnyɛla.' },
-        { baslik: 'Yi tilifoŋ zuɣu koŋko', aciklama: 'Bɛ tumdi yi lahabali ka zali li yi tilifoŋ zuɣu koŋko. Bɛ bi tumdi li ti sɛɛva nima, bɛ mi bi tiri ninsalinima shɛba.' },
-        { baslik: 'Kpaŋmaŋa mini lihibu kani', aciklama: 'Bɛ bi zaŋdi luɣili lahabali n-ti kpaŋmaŋa, dolibu bee lihibu abada.' },
-      ],
-      kabulButonMetni: 'Chaŋmi ya tooni ka yooi soli yaɣili',
-      reddetButonMetni: 'Pa pumpɔŋɔ',
-    },
-    kapatIos: "Yi ni tooi kpari nahingbaŋ ŋɔ app maa ni bee ka taɣi Location soli iPhone Settings → Namaz Akışı → Location ni.",
-    yedekIos: "Yi yi nammi yi tilifoŋ gubu, di beni yi maŋmaŋa gubu ni gba.",
-    arkaPlan: {
-      baslik: 'Luɣili zaŋ tumbu nyaaŋa',
-      altBaslik: 'Pɔi ka taɣibu din niŋdi di maŋ sochɛndi ni yooi, lihimi ya shɛm bɛ ni zaŋ luɣili lahabali nyaaŋa tum.',
-      maddeler: [
-        { baslik: 'Taɣibu din niŋdi di maŋ sochɛndi ni', aciklama: 'Hali app maa yi kpariya, bɛ taɣiri jiŋli saha ka kukoli kani n-doli yi luɣili yi yi sochɛndi tiŋa sunsuuni.' },
-        { baslik: 'Piligibu din zɔri baatri', aciklama: 'Di piligiri la ni tabili shɛli yi ni piri (2–10 km / 5–30 min); bɛ bi karindi GPS saha kam.' },
-        { baslik: 'Jiŋli soli jiŋli kpɛbu ni', aciklama: 'Yi yi yooi “N be jiŋli ni”, app maa ni baŋ ni yi be jiŋli ni jiŋli saha miriya ka yooi yi tilifoŋ Jiŋli soli.' },
-        { baslik: 'Bɛ tumdi li yi tilifoŋ zuɣu koŋko', aciklama: 'Luɣili lahabali bɛ ni laɣim nyaaŋa tumdi yi tilifoŋ zuɣu koŋko; bɛ bi tumdi li ti sɛɛva nima, bɛ mi bi tiri ninsalinima shɛba.' },
-        { baslik: 'Kparimi ya li saha kam', aciklama: 'Yi ni tooi kpari nahingbaŋ ŋɔ app maa ni bee ka yihi “Allow all the time” soli Android Settings → Apps → Permissions ni.' },
-      ],
-      kabulButonMetni: 'Chaŋmi ya tooni ka yooi soli yaɣili',
-      reddetButonMetni: 'Nyahimi ya',
-    },
-    camideyim: {
-      baslik: 'Luɣili n-ti “N be jiŋli ni”',
-      altBaslik: 'Yi yi bɔri ni Jiŋli soli yooi yi yi kpe jiŋli ni, luɣili soli tu ni di nyɛ “Allow all the time”. Pɔi ka yi chaŋ tooni, lihimi ya shɛm bɛ ni zaŋ li tum.',
-      maddeler: [
-        { baslik: 'Jiŋli soli jiŋli kpɛbu ni', aciklama: 'Hali app maa yi kpariya, app maa ni baŋ ni yi be jiŋli ni minti biɛla jiŋli saha miriya ka yooi yi tilifoŋ Jiŋli soli.' },
-        { baslik: 'Bɛ bi karindi luɣili saha kam', aciklama: 'Yi tilifoŋ luɣili tuma n-guri jiŋa din miri yi sani; app maa karindi li sahayini yi yi guhiri jiŋli ni koŋko.' },
-        { baslik: 'Bɛ tumdi li yi tilifoŋ zuɣu koŋko', aciklama: 'Jiŋli shɛli yi ni chaŋdi kpalimdi yi tilifoŋ zuɣu; bɛ bi tumdi li ti sɛɛva nima, bɛ mi bi tiri ninsalinima shɛba.' },
-        { baslik: 'Kparimi ya li saha kam', aciklama: 'Yi ni tooi kpari li “N be jiŋli ni” malizali ni bee ka yihi “Allow all the time” soli Android Settings → Apps → Permissions ni.' },
-      ],
-      kabulButonMetni: 'Chaŋmi ya tooni ka yooi soli yaɣili',
-      reddetButonMetni: 'Nyahimi ya',
-    },
   },
 };

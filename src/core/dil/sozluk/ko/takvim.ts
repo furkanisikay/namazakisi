@@ -3,23 +3,6 @@ import type { Sozluk } from '../tr';
 
 export const takvim: Sozluk['takvim'] = {
   etkinlikBasligi: '{ad} 예배',
-  riza: {
-    maddeler: {
-      saatler: '캘린더에 있는 일정의 시작·종료 시간과 "종일" 또는 "바쁨" 여부만 읽습니다.',
-      ad: '기본적으로 알림에는 일정 이름 대신 "{etkinlik}"이라고 표시됩니다. 이름을 표시하도록 선택할 수 있으며, 그러면 잠금 화면과 알림을 미러링하는 시계, 밴드 등의 앱에도 나타날 수 있습니다. 이름은 소리 내어 읽기나 실제 알람 화면에는 절대 사용하지 않습니다.',
-      cihaz: '모든 처리는 이 기기에서만 이루어집니다. 캘린더 정보는 저장하지 않고, 백업하지 않으며, 어디로도 보내지 않습니다.',
-      kapatma: '알림은 언제든 끌 수 있으며, 시스템 설정에서 캘린더 권한을 철회할 수도 있습니다.',
-    },
-    vazgecin: '취소',
-    baslik: '캘린더 읽기를 허용할까요?',
-    altBaslik: '캘린더 겹침 알림에 필요합니다',
-    aciklama:
-      '일정 때문에 예배 시간이 끝나기 전 시간이 거의 없을 때 미리 알려 드리려면 기기의 캘린더를 확인해야 합니다.',
-    izinNotu: '동의하면 시스템이 캘린더 권한을 요청합니다.',
-    vazgec: '취소',
-    kabulEtiketi: '동의하고 캘린더 권한 요청',
-    kabul: '동의',
-  },
   cakisma: {
     yonGerekce: '알림은 일정 전에 오며, 시점은 일정 시간에 따라 달라집니다.',
     baslik: '캘린더 겹침',
@@ -50,9 +33,6 @@ export const takvim: Sozluk['takvim'] = {
     takvimListeHata: '캘린더를 읽을 수 없습니다.',
     yakinEtkinlik: '7일 내 일정: {n}',
     yakinEtkinlikYok: '7일 내 일정 없음',
-    izinYokBaslik: '캘린더 권한이 허용되지 않았습니다',
-    izinYokTekrar: '알림이 작동하려면 캘린더 권한이 필요합니다. 권한 창에서 "허용"을 선택할 수 있습니다.',
-    izinYokAyarlar: '알림이 작동하려면 캘린더 권한이 필요합니다. 앱 설정의 권한 > 캘린더에서 허용할 수 있습니다.',
   },
   bilesen: {
     bildirimiKapatin: '메시지 닫기',
@@ -175,13 +155,6 @@ export const takvim: Sozluk['takvim'] = {
     ekleyin: cogul({ other: '캘린더에 추가({n}일)' }),
     silin: '일정 삭제',
     bilgi: '추가할 때마다 이 앱이 만든 이전 일정은 삭제되고 다시 기록됩니다.',
-    rizaBaslik: '캘린더 접근',
-    rizaMaddeler: {
-      ekler: '선택한 캘린더에 예배 시간을 추가합니다.',
-      siler: '앱이 추가한 일정만 삭제합니다.',
-      cihaz: '모든 정보는 기기에 남습니다.',
-    },
-    simdiDegil: '나중에',
     eklendi: '캘린더에 추가했습니다',
     vakitlerinizTakvimde: '예배 시간이 캘린더에 추가되었습니다.',
     eklenecekYok: '추가할 예배가 없습니다. 위에서 하나를 켜세요.',

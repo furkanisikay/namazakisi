@@ -22,11 +22,6 @@ export const konum: Sozluk['konum'] = {
     butonIpucu: '현재 위치를 가져와 예배 시간을 업데이트합니다',
   },
   ayarlar: {
-    izinGerekli: '권한 필요',
-    izinGerekliMesaj:
-      '백그라운드 위치 권한이 허용되지 않았습니다. 시스템 설정의 "위치"에서 "항상 허용"을 켜세요.',
-    izinYokIos: "괜찮습니다. 앱을 열 때마다 위치가 새로 고쳐집니다. 앱이 닫혀 있을 때도 업데이트되게 하려면 설정에서 위치 권한을 '항상'으로 바꾸세요.",
-    ayarlaraGit: '설정으로 이동',
     hataBaslik: '문제가 발생했습니다',
     takipHatasi: '위치 추적을 설정하는 중 문제가 발생했습니다. 다시 시도하세요.',
     azOnce: '방금 업데이트됨',
@@ -106,46 +101,5 @@ export const konum: Sozluk['konum'] = {
     ilceSayisi: cogul({ other: '구 {n}개' }),
     sonucYok: '"{arama}"에 대한 결과가 없습니다',
     ilceVerisiYok: '이 주의 구 데이터가 없습니다',
-  },
-  izin: {
-    onPlan: {
-      baslik: '위치 데이터 사용',
-      altBaslik: '계속하기 전에 위치 정보가 어떻게 사용되는지 확인하세요.',
-      maddeler: [
-        { baslik: '예배 시간', aciklama: 'GPS 좌표는 현재 위치의 예배 시간을 계산하는 데만 사용합니다.' },
-        { baslik: '예배 방향', aciklama: '위도와 경도는 예배 방향 나침반이 카으바를 정확히 가리키도록 맞추는 데 사용합니다.' },
-        { baslik: '기기에만 저장', aciklama: '데이터는 기기에서만 처리하고 저장합니다. 서버로 보내지 않으며 제3자와 공유하지 않습니다.' },
-        { baslik: '광고·분석 없음', aciklama: '위치 데이터는 광고, 추적, 분석에 절대 사용하지 않습니다.' },
-      ],
-      kabulButonMetni: '계속하고 권한 화면 열기',
-      reddetButonMetni: '나중에',
-    },
-    kapatIos: "앱에서 이 기능을 끄거나 iPhone 설정 → Namaz Akışı → 위치에서 위치 권한을 변경할 수 있습니다.",
-    yedekIos: "휴대폰을 백업하면 본인의 백업에도 포함됩니다.",
-    arkaPlan: {
-      baslik: '백그라운드 위치 사용',
-      altBaslik: '여행 중 자동 업데이트를 켜기 전에 백그라운드 위치 데이터가 어떻게 사용되는지 확인하세요.',
-      maddeler: [
-        { baslik: '여행 중 자동 업데이트', aciklama: '앱이 닫혀 있어도 도시 간을 이동하면 예배 시간이 현재 위치에 맞춰 조용히 업데이트됩니다.' },
-        { baslik: '배터리를 아끼는 감지', aciklama: '선택한 민감도 프로필(2–10km / 5–30분)에 따라 작동하며, GPS를 계속 읽지 않습니다.' },
-        { baslik: '성원에 들어가면 예배 모드', aciklama: '성원에 있어요 기능을 켜면 예배 시간 무렵 성원에 있는 것을 감지해 휴대전화의 예배 모드를 켭니다.' },
-        { baslik: '기기에서만 처리', aciklama: '백그라운드에서 수집한 위치 데이터는 기기에서만 사용합니다. 서버로 보내지 않으며 제3자와 공유하지 않습니다.' },
-        { baslik: '언제든 끄기', aciklama: '앱에서 이 기능을 끄거나 Android 설정 → 애플리케이션 → 권한에서 "항상 허용" 권한을 철회할 수 있습니다.' },
-      ],
-      kabulButonMetni: '계속하고 권한 화면 열기',
-      reddetButonMetni: '취소',
-    },
-    camideyim: {
-      baslik: '성원에 있어요를 위한 위치',
-      altBaslik: '성원에 들어갈 때 예배 모드가 켜지려면 위치 권한을 "항상 허용"으로 설정해야 합니다. 계속하기 전에 어떻게 사용되는지 확인하세요.',
-      maddeler: [
-        { baslik: '성원에 들어가면 예배 모드', aciklama: '앱이 닫혀 있어도 예배 시간 무렵 성원에 몇 분 머문 것을 감지해 휴대전화의 예배 모드를 켭니다.' },
-        { baslik: '위치를 계속 읽지 않음', aciklama: '휴대전화의 자체 위치 서비스가 가까운 성원 주변을 지켜보며, 앱은 성원에서 기다리고 있을 때만 위치를 한 번 읽습니다.' },
-        { baslik: '기기에서만 처리', aciklama: '어느 성원에 가는지는 휴대전화에만 남습니다. 서버로 보내지 않으며 제3자와 공유하지 않습니다.' },
-        { baslik: '언제든 끄기', aciklama: '성원에 있어요 설정에서 끄거나 Android 설정 → 애플리케이션 → 권한에서 "항상 허용" 권한을 철회할 수 있습니다.' },
-      ],
-      kabulButonMetni: '계속하고 권한 화면 열기',
-      reddetButonMetni: '취소',
-    },
   },
 };

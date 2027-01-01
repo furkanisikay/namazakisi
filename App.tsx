@@ -6,6 +6,7 @@
 
 import React, { useEffect, useState } from 'react';
 import { StatusBar, View, StyleSheet, AppState, AppStateStatus, Platform, DeviceEventEmitter } from 'react-native';
+import { IzinKartiKatmani } from './src/presentation/components/izin';
 import { WearSenkronServisi } from './src/domain/services/WearSenkronServisi';
 import { TvSenkronServisi } from './src/domain/services/TvSenkronServisi';
 import { CihazEsServisi } from './src/domain/services/CihazEsServisi';
@@ -272,10 +273,8 @@ const arkaplanMuhafiziBildirimleriniPlanla = async () => {
       CamideyimServisi.getInstance().konumaBagliTazele(konumState.koordinatlar).catch(() => {});
     }
 
-    // 2. Servis ayarlarini ve bildirim iznini paralel yukle (birbirinden bagimsiz)
-    // Bildirim izni yalnizca kurulum tamamlandiktan sonra istenir;
-    // sihirbaz acikken OS dialog'u gostermemek icin bu kontrol gereklidir.
-    const kurulumTamamlandi = await kurulumOkumasi;
+    // 2. Servis ayarlarini paralel yukle (birbirinden bagimsiz)
+    await kurulumOkumasi;
     await Promise.all([
       store.dispatch(muhafizAyarlariniYukle()).unwrap(),
       store.dispatch(vakitSayacAyarlariniYukle()),
@@ -292,7 +291,8 @@ const arkaplanMuhafiziBildirimleriniPlanla = async () => {
       // TEK RIZA (Dalga 3): onay modalı ikinci kez sorulmasın diye açılışta hidrate
       // edilir (eski yüzey onayları da bu okumada bir kez ortak kayda göç eder).
       store.dispatch(hatirlatmaRizalariniYukle()),
-      kurulumTamamlandi ? BildirimServisi.getInstance().izinIste() : Promise.resolve(),
+      // İzin açılışta İSTENMEZ (`izinAl`); kanallar hazır dursun.
+      BildirimServisi.getInstance().temelKanallariKur().catch(() => undefined),
     ]);
 
     const state = store.getState();
@@ -631,6 +631,8 @@ const AppIcerik: React.FC = () => {
       <YonDegisimiModali />
       {/* Kısa bilgi mesajları (iOS). Android sistem toastını kullanır. */}
       <KisaBildirimKatmani />
+      {/* İzin açıklama kartı (`izinAl`): telefonun penceresinden önce çıkar. */}
+      <IzinKartiKatmani />
       {/* "Geri al" bandı: şaşırtabilecek ama geri alınabilir eylemler (`geriAlBandiGoster`). */}
       <GeriAlBandiKatmani />
       {/* Cihazlar arası eşitleme (issue #288): açılış + öne geliş turu; kapalıyken etkisiz. */}

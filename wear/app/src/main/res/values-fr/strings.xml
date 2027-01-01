@@ -157,4 +157,6 @@
     <string name="telefonda_acildi">Ouvert sur votre téléphone</string>
     <string name="telefona_ulasilamadi">Impossible de joindre votre téléphone</string>
     <string name="pil_vakte_yetmeyebilir">La batterie de la montre faiblit. Gardez votre téléphone avec vous.</string>
+    <string name="izin_baslik">Soyez averti à l’heure de la prière</string>
+    <string name="izin_devam">Continuer</string>
 </resources>

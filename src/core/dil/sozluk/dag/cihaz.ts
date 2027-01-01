@@ -124,7 +124,6 @@ export const cihaz: Sozluk['cihaz'] = {
     eklenmedi: 'Bɛ bi pahi li. Yi ni tooi mali kood maa palli ka lahi niŋ.',
     yabanciKod: 'QR kood ŋɔ pa Namaz Akışı dini. Kpatuɣili shɛli zuɣu, yoomi ya “Wuhimi ya kood kpatuɣili ŋɔ zuɣu”.',
     tvKodu: 'Kood ŋɔ nyɛla TV dini. Pahimi ya TV maa N kpatuɣa › Pahimi ya TV ni.',
-    kameraIzni: 'Bɛ bɔrila kamera soli n-ti karim kood maa. Yoomi ya kamera yi tilifoŋ malizali ni.',
     kameraYok: 'Kamera bi tooi yooi kpatuɣili ŋɔ zuɣu.',
     agYokIkisi: 'Kamani kpatuɣili ŋɔ bi be yiŋa intanɛt ni. Kpatuɣa ayi maa zaa tu ni bɛ be Wi-Fi yini ni.',
     ekleyinDokunun: 'Dihimi ya “Pahimi ya” {ad} zuɣu…',
@@ -165,7 +164,6 @@ export const cihaz: Sozluk['cihaz'] = {
       eskiTv:
         'Namaz Akışı din be TV zuɣu pa palli. Malimi ya li palli Google Play ni TV zuɣu; hali saha maa, yi ni tooi zaŋ yi luɣili chaŋ ni kood din mali kalinli 7 din be gbunni ŋɔ.',
       tarayiciYok: 'Kamera bi tooi yooi tilifoŋ ŋɔ zuɣu. Kpɛhimi ya kood din mali kalinli 7 din be gbunni ŋɔ TV zuɣu.',
-      kameraIzniYok: 'Bɛ bɔrila kamera soli n-ti karim kood maa. Yoomi ya kamera yi tilifoŋ malizali ni bee ka kpɛhi kood din mali kalinli 7 din be gbunni ŋɔ TV zuɣu.',
     },
     eklendiErisim: 'Bɛ pahi {ad}',
     giris:

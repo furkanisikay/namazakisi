@@ -22,11 +22,6 @@ export const konum: Sozluk['konum'] = {
     butonIpucu: 'Mendapatkan lokasi semasa anda dan mengemas kini waktu solat berdasarkannya',
   },
   ayarlar: {
-    izinGerekli: 'Kebenaran diperlukan',
-    izinGerekliMesaj:
-      'Kebenaran lokasi latar belakang tidak diberikan. Dalam tetapan sistem, pergi ke "Lokasi" dan hidupkan "Benarkan sepanjang masa".',
-    izinYokIos: "Tidak mengapa: lokasi anda dimuat semula setiap kali anda membuka aplikasi. Untuk dikemas kini juga semasa aplikasi ditutup, tetapkan kebenaran lokasi kepada \"Sentiasa\" dalam Seting.",
-    ayarlaraGit: 'Pergi ke tetapan',
     hataBaslik: 'Ralat berlaku',
     takipHatasi: 'Ralat berlaku semasa menyediakan penjejakan lokasi. Cuba lagi.',
     azOnce: 'Dikemas kini sebentar tadi',
@@ -106,46 +101,5 @@ export const konum: Sozluk['konum'] = {
     ilceSayisi: cogul({ other: '{n} daerah disenaraikan' }),
     sonucYok: 'Tiada hasil untuk "{arama}"',
     ilceVerisiYok: 'Tiada data daerah untuk wilayah ini',
-  },
-  izin: {
-    onPlan: {
-      baslik: 'Penggunaan data lokasi',
-      altBaslik: 'Sebelum meneruskan, semak cara maklumat lokasi anda akan digunakan.',
-      maddeler: [
-        { baslik: 'Waktu solat', aciklama: 'Koordinat GPS digunakan hanya untuk mengira waktu solat bagi lokasi anda.' },
-        { baslik: 'Arah kiblat', aciklama: 'Latitud dan longitud digunakan untuk menjajarkan kompas kiblat dengan tepat ke arah Kaabah.' },
-        { baslik: 'Dalam peranti sahaja', aciklama: 'Data anda diproses dan disimpan dalam peranti anda sahaja. Ia tidak dihantar ke pelayan kami atau dikongsi dengan pihak ketiga.' },
-        { baslik: 'Tiada iklan atau analitik', aciklama: 'Data lokasi tidak sekali-kali digunakan untuk iklan, penjejakan atau analitik.' },
-      ],
-      kabulButonMetni: 'Teruskan dan buka skrin kebenaran',
-      reddetButonMetni: 'Bukan sekarang',
-    },
-    kapatIos: "Anda boleh mematikan ciri ini dalam aplikasi atau menukar kebenaran lokasi di Seting iPhone → Namaz Akışı → Lokasi.",
-    yedekIos: "Jika anda membuat sandaran telefon, data ini juga ada dalam sandaran anda sendiri.",
-    arkaPlan: {
-      baslik: 'Penggunaan lokasi latar belakang',
-      altBaslik: 'Sebelum kemas kini automatik semasa perjalanan dihidupkan, semak cara data lokasi latar belakang akan digunakan.',
-      maddeler: [
-        { baslik: 'Kemas kini automatik semasa perjalanan', aciklama: 'Walaupun aplikasi ditutup, waktu solat dikemas kini secara senyap mengikut lokasi anda apabila anda bergerak antara bandar.' },
-        { baslik: 'Pencetus jimat bateri', aciklama: 'Dicetuskan mengikut profil kepekaan yang anda pilih (2–10 km / 5–30 min); GPS tidak dibaca secara berterusan.' },
-        { baslik: 'Mod Solat apabila memasuki masjid', aciklama: 'Jika anda menghidupkan ciri Di masjid, aplikasi mengesan bahawa anda berada di masjid berhampiran waktu solat dan menghidupkan mod Solat telefon anda.' },
-        { baslik: 'Diproses dalam peranti sahaja', aciklama: 'Data lokasi yang diperoleh di latar belakang digunakan dalam peranti anda sahaja; ia tidak dihantar ke pelayan kami atau dikongsi dengan pihak ketiga.' },
-        { baslik: 'Matikan bila-bila masa', aciklama: 'Anda boleh mematikan ciri ini dalam aplikasi atau menarik balik kebenaran "Benarkan sepanjang masa" di Tetapan Android → Apl → Kebenaran.' },
-      ],
-      kabulButonMetni: 'Teruskan dan buka skrin kebenaran',
-      reddetButonMetni: 'Batal',
-    },
-    camideyim: {
-      baslik: 'Lokasi untuk Di masjid',
-      altBaslik: 'Supaya mod Solat dapat dihidupkan apabila anda memasuki masjid, kebenaran lokasi mesti ditetapkan kepada "Benarkan sepanjang masa". Sebelum meneruskan, semak cara ia digunakan.',
-      maddeler: [
-        { baslik: 'Mod Solat apabila memasuki masjid', aciklama: 'Walaupun aplikasi ditutup, aplikasi mengesan bahawa anda berada beberapa minit di masjid berhampiran waktu solat dan menghidupkan mod Solat telefon anda.' },
-        { baslik: 'Lokasi tidak dibaca secara berterusan', aciklama: 'Perkhidmatan lokasi telefon anda sendiri memantau kawasan sekitar masjid berhampiran; aplikasi hanya membuat satu bacaan apabila anda menunggu di masjid.' },
-        { baslik: 'Diproses dalam peranti sahaja', aciklama: 'Masjid yang anda kunjungi kekal dalam telefon anda; ia tidak dihantar ke pelayan kami atau dikongsi dengan pihak ketiga.' },
-        { baslik: 'Matikan bila-bila masa', aciklama: 'Anda boleh mematikannya dalam tetapan Di masjid atau menarik balik kebenaran "Benarkan sepanjang masa" di Tetapan Android → Apl → Kebenaran.' },
-      ],
-      kabulButonMetni: 'Teruskan dan buka skrin kebenaran',
-      reddetButonMetni: 'Batal',
-    },
   },
 };

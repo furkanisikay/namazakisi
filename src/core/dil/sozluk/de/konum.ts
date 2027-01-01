@@ -22,11 +22,6 @@ export const konum: Sozluk['konum'] = {
     butonIpucu: 'Ermittelt Ihren aktuellen Standort und aktualisiert die Gebetszeiten',
   },
   ayarlar: {
-    izinGerekli: 'Berechtigung nötig',
-    izinGerekliMesaj:
-      'Die Berechtigung für den Standort im Hintergrund wurde nicht erteilt. Gehen Sie in den Systemeinstellungen zu „Standort“ und aktivieren Sie „Immer zulassen“.',
-    izinYokIos: "Kein Problem: Ihr Standort wird bei jedem Öffnen der App aktualisiert. Damit er auch bei geschlossener App aktualisiert wird, stellen Sie die Standortberechtigung in den Einstellungen auf „Immer“.",
-    ayarlaraGit: 'Zu den Einstellungen',
     hataBaslik: 'Ein Fehler ist aufgetreten',
     takipHatasi: 'Beim Einrichten der Standortverfolgung ist ein Fehler aufgetreten. Versuchen Sie es erneut.',
     azOnce: 'Gerade eben aktualisiert',
@@ -106,46 +101,5 @@ export const konum: Sozluk['konum'] = {
     ilceSayisi: cogul({ one: '{n} Bezirk aufgelistet', other: '{n} Bezirke aufgelistet' }),
     sonucYok: 'Keine Ergebnisse für „{arama}“',
     ilceVerisiYok: 'Für diese Provinz liegen keine Bezirksdaten vor',
-  },
-  izin: {
-    onPlan: {
-      baslik: 'Verwendung der Standortdaten',
-      altBaslik: 'Bevor Sie fortfahren, sehen Sie sich an, wie Ihre Standortdaten verwendet werden.',
-      maddeler: [
-        { baslik: 'Gebetszeiten', aciklama: 'GPS-Koordinaten werden nur verwendet, um die Gebetszeiten für Ihren Standort zu berechnen.' },
-        { baslik: 'Qibla-Richtung', aciklama: 'Breiten- und Längengrad werden verwendet, um den Qibla-Kompass korrekt auf die Kaaba auszurichten.' },
-        { baslik: 'Nur auf dem Gerät', aciklama: 'Ihre Daten werden nur auf Ihrem Gerät verarbeitet und gespeichert. Sie werden nicht an unsere Server gesendet und nicht mit Dritten geteilt.' },
-        { baslik: 'Keine Werbung und Analyse', aciklama: 'Standortdaten werden niemals für Werbung, Tracking oder Analysen verwendet.' },
-      ],
-      kabulButonMetni: 'Weiter und Berechtigungsdialog öffnen',
-      reddetButonMetni: 'Nicht jetzt',
-    },
-    kapatIos: "Sie können diese Funktion in der App ausschalten oder die Standortberechtigung unter iPhone-Einstellungen → Namaz Akışı → Standort ändern.",
-    yedekIos: "Wenn Sie Ihr Telefon sichern, sind sie auch in Ihrer eigenen Sicherung enthalten.",
-    arkaPlan: {
-      baslik: 'Standort im Hintergrund',
-      altBaslik: 'Bevor die automatische Aktualisierung auf Reisen eingeschaltet wird, sehen Sie sich an, wie die Standortdaten im Hintergrund verwendet werden.',
-      maddeler: [
-        { baslik: 'Automatische Aktualisierung auf Reisen', aciklama: 'Auch wenn die App geschlossen ist, werden die Gebetszeiten bei Reisen zwischen Städten still an Ihren Standort angepasst.' },
-        { baslik: 'Akkuschonende Auslösung', aciklama: 'Wird nach dem gewählten Genauigkeitsprofil ausgelöst (2–10 km / 5–30 Min.); GPS wird nicht ständig gelesen.' },
-        { baslik: 'Gebetsmodus beim Betreten einer Moschee', aciklama: 'Wenn Sie die Funktion „In der Moschee“ einschalten, wird erkannt, dass Sie sich kurz vor einer Gebetszeit in einer Moschee aufhalten, und der Gebetsmodus Ihres Telefons wird eingeschaltet.' },
-        { baslik: 'Nur auf dem Gerät verarbeitet', aciklama: 'Im Hintergrund erfasste Standortdaten werden nur auf Ihrem Gerät verwendet; sie werden nicht an unsere Server gesendet und nicht mit Dritten geteilt.' },
-        { baslik: 'Jederzeit ausschaltbar', aciklama: 'Sie können diese Funktion in der App ausschalten oder die Berechtigung „Immer zulassen“ unter Android-Einstellungen → Apps → Berechtigungen widerrufen.' },
-      ],
-      kabulButonMetni: 'Weiter und Berechtigungsdialog öffnen',
-      reddetButonMetni: 'Abbrechen',
-    },
-    camideyim: {
-      baslik: 'Standort für „In der Moschee“',
-      altBaslik: 'Damit sich der Gebetsmodus beim Betreten einer Moschee einschalten kann, muss die Standortberechtigung auf „Immer zulassen“ stehen. Bevor Sie fortfahren, sehen Sie sich an, wie sie verwendet wird.',
-      maddeler: [
-        { baslik: 'Gebetsmodus beim Betreten einer Moschee', aciklama: 'Auch wenn die App geschlossen ist, wird erkannt, dass Sie sich kurz vor einer Gebetszeit einige Minuten in einer Moschee aufhalten, und der Gebetsmodus Ihres Telefons wird eingeschaltet.' },
-        { baslik: 'Kein ständiges Auslesen des Standorts', aciklama: 'Der Ortungsdienst Ihres Telefons überwacht die Umgebung nahe gelegener Moscheen; die App misst nur einmal, wenn Sie in einer Moschee verweilen.' },
-        { baslik: 'Nur auf dem Gerät verarbeitet', aciklama: 'Welche Moschee Sie besuchen, bleibt auf Ihrem Telefon; es wird nicht an unsere Server gesendet und nicht mit Dritten geteilt.' },
-        { baslik: 'Jederzeit ausschaltbar', aciklama: 'Sie können es in den Einstellungen von „In der Moschee“ ausschalten oder die Berechtigung „Immer zulassen“ unter Android-Einstellungen → Apps → Berechtigungen widerrufen.' },
-      ],
-      kabulButonMetni: 'Weiter und Berechtigungsdialog öffnen',
-      reddetButonMetni: 'Abbrechen',
-    },
   },
 };

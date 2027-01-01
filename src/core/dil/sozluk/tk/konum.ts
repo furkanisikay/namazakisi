@@ -22,11 +22,6 @@ export const konum: Sozluk['konum'] = {
     butonIpucu: 'Häzirki ýerleşişiňizi alýar we namaz wagtlaryny oňa görä täzeleýär',
   },
   ayarlar: {
-    izinGerekli: 'Rugsat gerek',
-    izinGerekliMesaj:
-      'Fon ýerleşiş rugsady berilmedi. Ulgam sazlamalarynda "Ýerleşiş" bölümine geçip, "Hemişe rugsat ber" saýlawyny açyň.',
-    izinYokIos: "Zyýany ýok: programmany her açanyňyzda ýerleşişiňiz täzelenýär. Programma ýapyk wagty hem täzelenmegini isleseňiz, Sazlamalarda ýerleşiş rugsadyny \"Hemişe\" ediň.",
-    ayarlaraGit: 'Sazlamalara geçiň',
     hataBaslik: 'Bir näsazlyk ýüze çykdy',
     takipHatasi: 'Ýerleşiş yzarlamasy sazlananda bir näsazlyk ýüze çykdy. Gaýtadan synanyşyň.',
     azOnce: 'Ýaňy täzelendi',
@@ -106,46 +101,5 @@ export const konum: Sozluk['konum'] = {
     ilceSayisi: cogul({ one: '{n} etrap görkezildi', other: '{n} etrap görkezildi' }),
     sonucYok: '"{arama}" boýunça netije ýok',
     ilceVerisiYok: 'Bu welaýat üçin etrap maglumaty ýok',
-  },
-  izin: {
-    onPlan: {
-      baslik: 'Ýerleşiş maglumatynyň ulanylyşy',
-      altBaslik: 'Dowam etmezden öň ýerleşiş maglumatyňyzyň nähili ulanyljakdygy bilen tanyşyň.',
-      maddeler: [
-        { baslik: 'Namaz wagtlary', aciklama: 'GPS koordinatalary diňe bolýan ýeriňiziň namaz wagtlaryny hasaplamak üçin ulanylýar.' },
-        { baslik: 'Kybla ugry', aciklama: 'Giňlik we uzaklyk kybla kompasyny Kagba tarap dogry ugrukdyrmak üçin ulanylýar.' },
-        { baslik: 'Diňe enjamyňyzda', aciklama: 'Maglumatlaryňyz diňe enjamyňyzda işlenýär we saklanýar. Olar serwerlerimize iberilmeýär we üçünji taraplar bilen paýlaşylmaýar.' },
-        { baslik: 'Mahabat we analitika ýok', aciklama: 'Ýerleşiş maglumaty hiç haçan mahabat, yzarlamak ýa-da analitika üçin ulanylmaýar.' },
-      ],
-      kabulButonMetni: 'Dowam ediň we rugsat ekranyny açyň',
-      reddetButonMetni: 'Häzir däl',
-    },
-    kapatIos: "Bu aýratynlygy programmada öçürip ýa-da iPhone Sazlamalar → Namaz Akışı → Ýerleşiş bölüminde ýerleşiş rugsadyny üýtgedip bilersiňiz.",
-    yedekIos: "Telefonyňyzyň ätiýaçlyk nusgasyny döretseňiz, öz nusgaňyzda-da bolýar.",
-    arkaPlan: {
-      baslik: 'Fon ýerleşişiniň ulanylyşy',
-      altBaslik: 'Syýahatda awtomatik täzelenme açylmazdan öň fon ýerleşiş maglumatynyň nähili ulanyljakdygy bilen tanyşyň.',
-      maddeler: [
-        { baslik: 'Syýahatda awtomatik täzelenme', aciklama: 'Programma ýapyk bolsa-da, şäherleriň arasynda syýahat edeniňizde namaz wagtlary ýerleşişiňize görä sessiz täzelenýär.' },
-        { baslik: 'Batareýany tygşytlaýan işledilme', aciklama: 'Saýlan duýgurlyk profiliňize görä işledilýär (2–10 km / 5–30 min); GPS yzygiderli okalmaýar.' },
-        { baslik: 'Metjide girende Namaz tertibi', aciklama: 'Metjitdemen aýratynlygyny açsaňyz, programma namaz wagtyna ýakyn metjitdedigiňizi anyklap, telefonyňyzyň Namaz tertibini açýar.' },
-        { baslik: 'Diňe enjamyňyzda işlenýär', aciklama: 'Fonda ýygnalan ýerleşiş maglumaty diňe enjamyňyzda ulanylýar; serwerlerimize iberilmeýär we üçünji taraplar bilen paýlaşylmaýar.' },
-        { baslik: 'Islän wagtyňyz öçüriň', aciklama: 'Bu aýratynlygy programmada öçürip ýa-da Android Sazlamalar → Programmalar → Rugsatlar bölüminde "Hemişe rugsat ber" rugsadyny yzyna alyp bilersiňiz.' },
-      ],
-      kabulButonMetni: 'Dowam ediň we rugsat ekranyny açyň',
-      reddetButonMetni: 'Ýatyryň',
-    },
-    camideyim: {
-      baslik: 'Metjitdemen üçin ýerleşiş',
-      altBaslik: 'Metjide girende Namaz tertibiniň açylmagy üçin ýerleşiş rugsady "Hemişe rugsat ber" bolmaly. Dowam etmezden öň onuň nähili ulanylýandygy bilen tanyşyň.',
-      maddeler: [
-        { baslik: 'Metjide girende Namaz tertibi', aciklama: 'Programma ýapyk bolsa-da, namaz wagtyna ýakyn metjitde birnäçe minut bolandygyňyzy anyklap, telefonyňyzyň Namaz tertibini açýar.' },
-        { baslik: 'Ýerleşiş yzygiderli okalmaýar', aciklama: 'Telefonyňyzyň öz ýerleşiş hyzmaty golaýdaky metjitleriň töweregini gözegçilikde saklaýar; programma diňe metjitde garaşyp duranyňyzda bir gezek okaýar.' },
-        { baslik: 'Diňe enjamyňyzda işlenýär', aciklama: 'Haýsy metjide barýandygyňyz telefonyňyzda galýar; serwerlerimize iberilmeýär we üçünji taraplar bilen paýlaşylmaýar.' },
-        { baslik: 'Islän wagtyňyz öçüriň', aciklama: 'Ony Metjitdemen sazlamalarynda öçürip ýa-da Android Sazlamalar → Programmalar → Rugsatlar bölüminde "Hemişe rugsat ber" rugsadyny yzyna alyp bilersiňiz.' },
-      ],
-      kabulButonMetni: 'Dowam ediň we rugsat ekranyny açyň',
-      reddetButonMetni: 'Ýatyryň',
-    },
   },
 };

@@ -157,4 +157,6 @@
     <string name="telefonda_acildi">Aberto no telemóvel</string>
     <string name="telefona_ulasilamadi">Não é possível contactar o telemóvel</string>
     <string name="pil_vakte_yetmeyebilir">A bateria do relógio está a acabar. Leve o telemóvel consigo.</string>
+    <string name="izin_baslik">Saiba quando entra a hora da oração</string>
+    <string name="izin_devam">Continuar</string>
 </resources>

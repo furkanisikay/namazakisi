@@ -3,23 +3,6 @@ import type { Sozluk } from '../tr';
 
 export const takvim: Sozluk['takvim'] = {
   etkinlikBasligi: 'Sallar {ad}',
-  riza: {
-    maddeler: {
-      saatler: 'Lokacin farawa da ƙarewar taruka a kalandarku kaɗai ake karantawa, da ko suna "duk yini" ko "a shagaltar".',
-      ad: 'Bisa ga asali ba a nuna sunan taro a sanarwa; tana cewa "{etkinlik}". Kuna iya zaɓar a nuna sunan; idan kuka yi haka, yana iya bayyana a allon kulle da a agogo, munduwa ko makamantan manhajojin da ke kwafin sanarwa. Ba a taɓa amfani da sunan a karatu da murya ko a shafin ainihin ƙararrawa ba.',
-      cihaz: 'Komai yana faruwa a wannan naʼura kaɗai. Ba a adana bayanan kalandarku, ba a yi musu ajiyar madadi kuma ba a aika su koʼina ba.',
-      kapatma: 'Kuna iya kashe faɗakarwar a kowane lokaci; kuna kuma iya janye izinin kalanda a saitunan tsarin.',
-    },
-    vazgecin: 'Soke',
-    baslik: 'A ba da izinin karanta kalandarku?',
-    altBaslik: 'Ana buƙata don faɗakarwar karo da kalanda',
-    aciklama:
-      'Don mu gargaɗe ku tun da wuri idan wani taro ya bar ɗan lokaci kaɗan kafin lokacin salla ya fita, muna buƙatar duba kalandar da ke naʼurarku.',
-    izinNotu: 'Idan kuka amince, tsarin zai tambaye ku izinin kalanda.',
-    vazgec: 'Soke',
-    kabulEtiketi: 'Na amince, nemi izinin kalanda',
-    kabul: 'Na amince',
-  },
   cakisma: {
     yonGerekce: 'Faɗakarwar tana zuwa kafin taronku; lokacinta ya dogara ga lokacin taron.',
     baslik: 'Karo da kalanda',
@@ -51,9 +34,6 @@ export const takvim: Sozluk['takvim'] = {
     takvimListeHata: 'Ba a iya karanta kalandar ba.',
     yakinEtkinlik: 'Abubuwa cikin kwana 7: {n}',
     yakinEtkinlikYok: 'Babu abu cikin kwana 7',
-    izinYokBaslik: 'Ba a ba da izinin kalanda ba',
-    izinYokTekrar: 'Faɗakarwa na buƙatar izinin kalanda don aiki. Kuna iya zaɓar "Allow" a tagar izini.',
-    izinYokAyarlar: 'Faɗakarwa na buƙatar izinin kalanda don aiki. Kuna iya ba da shi a saitunan manhaja a ƙarƙashin Izini > Kalanda.',
   },
   bilesen: {
     bildirimiKapatin: 'Rufe saƙon',
@@ -176,13 +156,6 @@ export const takvim: Sozluk['takvim'] = {
     ekleyin: cogul({ one: 'Ƙara a kalanda (kwana {n})', other: 'Ƙara a kalanda (kwana {n})' }),
     silin: 'Share taruka',
     bilgi: 'Duk lokacin da kuka ƙara, ana share tsofaffin tarukan wannan manhaja a sake rubuta su.',
-    rizaBaslik: 'Samun damar kalandarku',
-    rizaMaddeler: {
-      ekler: 'Yana ƙara lokutan salla a kalandar da kuka zaɓa.',
-      siler: 'Yana share tarukan da ya ƙara kaɗai.',
-      cihaz: 'Komai yana zama a naʼurarku.',
-    },
-    simdiDegil: 'Ba yanzu ba',
     eklendi: 'An ƙara a kalandarku',
     vakitlerinizTakvimde: 'Lokutan sallarku suna kalandarku.',
     eklenecekYok: 'Babu sallolin da za a ƙara; ku kunna ɗaya a sama.',

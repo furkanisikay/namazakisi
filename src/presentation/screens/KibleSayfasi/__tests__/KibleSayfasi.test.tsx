@@ -1,6 +1,6 @@
 import React from 'react';
 import { render, fireEvent, act, waitFor } from '@testing-library/react-native';
-import { AppState, I18nManager, StyleSheet, type ViewStyle } from 'react-native';
+import { I18nManager, StyleSheet, type ViewStyle } from 'react-native';
 import { KibleSayfasi } from '../KibleSayfasi';
 import { kalibrasyonOturumunuSifirla } from '../KalibrasyonRehberi';
 import { useKible } from '../../../hooks/useKible';
@@ -9,6 +9,8 @@ import { useRenkler } from '../../../../core/theme';
 import { HaptikServisi } from '../../../../core/feedback/HaptikServisi';
 import { ingilizceyeGec, turkceKalanlar } from '../../../../__tests__/yardimci/ingilizceDenetimi';
 
+const mockIzinAl = jest.fn(async (..._a: unknown[]) => true);
+jest.mock('../../../components/izin/izinAl', () => ({ izinAl: (...a: unknown[]) => mockIzinAl(...a), modalKapansin: async () => undefined, izinHostuBagla: () => () => undefined }));
 jest.mock('../../../hooks/useKible', () => {
   const gercek = jest.requireActual('../../../hooks/useKible');
   return { ...gercek, useKible: jest.fn() };
@@ -126,9 +128,9 @@ describe('KibleSayfasi', () => {
     expect(queryByTestId('back-button')).toBeNull();
   });
 
-  it('dış site / WebView YOK: kamera modu kendi görünümümüz', () => {
+  it('dış site / WebView YOK: kamera modu kendi görünümümüz', async () => {
     const { getByLabelText, getByTestId, queryByTestId } = render(<KibleSayfasi />);
-    fireEvent.press(getByLabelText('Kamera modu'));
+    await act(async () => fireEvent.press(getByLabelText('Kamera modu')));
     expect(queryByTestId('mock-webview')).toBeNull();
     expect(getByTestId('kible-mod-aciklamasi').props.children).toContain('dik tutun');
   });
@@ -151,9 +153,9 @@ describe('KibleSayfasi', () => {
     expect(e.getByTestId('kible-yon-cumlesi')).toBe(ilk);
   });
 
-  it('kamera görünümü sekmeden çıkınca kaldırılır (kamera bırakılır)', () => {
+  it('kamera görünümü sekmeden çıkınca kaldırılır (kamera bırakılır)', async () => {
     const e = render(<KibleSayfasi />);
-    fireEvent.press(e.getByLabelText('Kamera modu'));
+    await act(async () => fireEvent.press(e.getByLabelText('Kamera modu')));
     (useIsFocused as jest.Mock).mockReturnValue(false);
     e.rerender(<KibleSayfasi />);
     expect(e.queryByTestId('kamera-yon-cumlesi')).toBeNull();
@@ -193,10 +195,10 @@ describe('KibleSayfasi', () => {
     expect(HaptikServisi.basariTitresimi).toHaveBeenCalledTimes(1); // çıkışta titreşim yok
   });
 
-  it('telefon dikken pusulada "Kamerayla görün" önerisi kamera moduna geçirir', () => {
+  it('telefon dikken pusulada "Kamerayla görün" önerisi kamera moduna geçirir', async () => {
     (useKible as jest.Mock).mockReturnValue(kibleDurumu({ ozet: ozet({ dik: true }) }));
     const { getByLabelText } = render(<KibleSayfasi />);
-    fireEvent.press(getByLabelText('Kamerayla görün'));
+    await act(async () => fireEvent.press(getByLabelText('Kamerayla görün')));
     expect(getByLabelText('Kamera modu').props.accessibilityState).toEqual({ selected: true });
   });
 
@@ -217,22 +219,22 @@ describe('KibleSayfasi', () => {
       expect(queryByTestId('kible-kalibrasyon-belirgin')).toBeNull();
     });
 
-    it('alan bozulmasında metal/mıknatıs ipucu; kamera görünümünde de AYNI rehber', () => {
+    it('alan bozulmasında metal/mıknatıs ipucu; kamera görünümünde de AYNI rehber', async () => {
       kamera.__izinAyarla({ granted: true, canAskAgain: true, status: 'granted' });
       (useKible as jest.Mock).mockReturnValue(kibleDurumu({ teshis: { alanBozuk: true, tutarsiz: false } }));
       const { getByTestId, getByLabelText } = render(<KibleSayfasi />);
       expect(getByTestId('kalibrasyon-metal-ipucu')).toBeTruthy();
-      fireEvent.press(getByLabelText('Kamera modu'));
+      await act(async () => fireEvent.press(getByLabelText('Kamera modu')));
       expect(getByTestId('kalibrasyon-rehberi')).toBeTruthy();
       expect(getByTestId('kalibrasyon-metal-ipucu')).toBeTruthy();
     });
 
-    it('"Şimdi değil" kapatır ve o oturumda (mod değişse de) yeniden açılmaz', () => {
+    it('"Şimdi değil" kapatır ve o oturumda (mod değişse de) yeniden açılmaz', async () => {
       (useKible as jest.Mock).mockReturnValue(kibleDurumu({ pusulaDogrulugu: 0 }));
       const { getByLabelText, queryByTestId } = render(<KibleSayfasi />);
       fireEvent.press(getByLabelText('Şimdi değil'));
       expect(queryByTestId('kalibrasyon-rehberi')).toBeNull();
-      fireEvent.press(getByLabelText('Kamera modu'));
+      await act(async () => fireEvent.press(getByLabelText('Kamera modu')));
       fireEvent.press(getByLabelText('Pusula modu'));
       expect(queryByTestId('kalibrasyon-rehberi')).toBeNull();
     });
@@ -309,53 +311,30 @@ describe('KibleSayfasi', () => {
   });
 
   describe('kamera modu', () => {
-    it('izin yoksa önce açıklama; "Kamerayı açın" sistem iznini ister', async () => {
-      const { getByLabelText, getByText } = render(<KibleSayfasi />);
-      fireEvent.press(getByLabelText('Kamera modu'));
-      expect(getByText('Kıbleyi kamerayla görün')).toBeTruthy();
+    it('izin yoksa ortak kart açılır; verilmezse pusulada kalınır, sistem penceresi doğrudan istenmez', async () => {
+      mockIzinAl.mockResolvedValueOnce(false);
+      const { getByLabelText } = render(<KibleSayfasi />);
+      await act(async () => fireEvent.press(getByLabelText('Kamera modu')));
+      expect(mockIzinAl).toHaveBeenCalledWith('kible');
       expect(kamera.__istek).not.toHaveBeenCalled();
-      await act(async () => {
-        fireEvent.press(getByLabelText('Kamerayı açın'));
-      });
-      expect(kamera.__istek).toHaveBeenCalledTimes(1);
-    });
-
-    it('izin kalıcı reddedildiyse Ayarlar + pusulaya dönüş', () => {
-      kamera.__izinAyarla({ granted: false, canAskAgain: false, status: 'denied' });
-      const { getByLabelText, getByText } = render(<KibleSayfasi />);
-      fireEvent.press(getByLabelText('Kamera modu'));
-      expect(getByText('Kamera izni kapalı')).toBeTruthy();
-      expect(getByLabelText('Ayarları açın')).toBeTruthy();
-      fireEvent.press(getByLabelText('Pusulayı kullanın'));
       expect(getByLabelText('Pusula modu').props.accessibilityState).toEqual({ selected: true });
     });
 
-    it('Ayarlardan dönünce kamera izni yeniden okunur', async () => {
-      kamera.__izinAyarla({ granted: false, canAskAgain: false, status: 'denied' });
-      const dinle = AppState.addEventListener as jest.Mock;
-      dinle.mockClear();
-      const { getByLabelText } = render(<KibleSayfasi />);
-      fireEvent.press(getByLabelText('Kamera modu'));
-      kamera.__oku.mockClear();
-      await act(async () => dinle.mock.calls.forEach(([ad, cb]) => ad === 'change' && cb('active')));
-      expect(kamera.__oku).toHaveBeenCalledTimes(1);
-    });
-
-    it('izin varken kamera önizlemesi + Kâbe işareti; dik değilse "dik tutun"', () => {
+    it('izin varken kamera önizlemesi + Kâbe işareti; dik değilse "dik tutun"', async () => {
       kamera.__izinAyarla({ granted: true, canAskAgain: true, status: 'granted' });
       const { getByLabelText, getByTestId, UNSAFE_root } = render(<KibleSayfasi />);
-      fireEvent.press(getByLabelText('Kamera modu'));
+      await act(async () => fireEvent.press(getByLabelText('Kamera modu')));
       expect(UNSAFE_root.findAll((n: { type: unknown }) => n.type === 'CameraView').length).toBeGreaterThan(0);
       expect(getByTestId('kamera-kabe-isareti')).toBeTruthy();
       expect(getByTestId('kamera-yon-cumlesi').props.children).toBe('Telefonunuzu dik tutun');
     });
 
-    it('yerdeki yol kamera görünümünde çizilir, ekran okuyucudan gizlidir ve kare aboneliğine bağlanır', () => {
+    it('yerdeki yol kamera görünümünde çizilir, ekran okuyucudan gizlidir ve kare aboneliğine bağlanır', async () => {
       kamera.__izinAyarla({ granted: true, canAskAgain: true, status: 'granted' });
       const durum = kibleDurumu();
       (useKible as jest.Mock).mockReturnValue(durum);
       const { getByLabelText, getByTestId } = render(<KibleSayfasi />);
-      fireEvent.press(getByLabelText('Kamera modu'));
+      await act(async () => fireEvent.press(getByLabelText('Kamera modu')));
       const yol = getByTestId('kible-yolu', { includeHiddenElements: true });
       expect(yol.props.accessibilityElementsHidden).toBe(true);
       expect(yol.props.pointerEvents).toBe('none');
@@ -363,11 +342,11 @@ describe('KibleSayfasi', () => {
       expect((durum.abone as jest.Mock).mock.calls.length).toBeGreaterThanOrEqual(2);
     });
 
-    it('eksenler bu cihazda güvenilmezse kamera görünümü açılmaz, pusula önerilir', () => {
+    it('eksenler bu cihazda güvenilmezse kamera görünümü açılmaz, pusula önerilir', async () => {
       kamera.__izinAyarla({ granted: true, canAskAgain: true, status: 'granted' });
       (useKible as jest.Mock).mockReturnValue(kibleDurumu({ vektorGuvenilir: false }));
       const { getByLabelText, getByText, UNSAFE_root } = render(<KibleSayfasi />);
-      fireEvent.press(getByLabelText('Kamera modu'));
+      await act(async () => fireEvent.press(getByLabelText('Kamera modu')));
       expect(getByText('Kamera görünümü bu telefonda kullanılamıyor')).toBeTruthy();
       expect(UNSAFE_root.findAll((n: { type: unknown }) => n.type === 'CameraView').length).toBe(0);
     });
@@ -395,10 +374,10 @@ describe('KibleSayfasi', () => {
       expect(ltrAtasiVar(getByTestId('kible-yon-cumlesi') as never)).toBe(false);
     });
 
-    it('kamera görünümü soldan sağa sabit (sağ/sol okları fiziksel dönüş yönü)', () => {
+    it('kamera görünümü soldan sağa sabit (sağ/sol okları fiziksel dönüş yönü)', async () => {
       kamera.__izinAyarla({ granted: true, canAskAgain: true, status: 'granted' });
       const { getByLabelText, getByTestId } = render(<KibleSayfasi />);
-      fireEvent.press(getByLabelText('Kamera modu'));
+      await act(async () => fireEvent.press(getByLabelText('Kamera modu')));
       expect(ltrAtasiVar(getByTestId('kamera-kabe-isareti') as never)).toBe(true);
     });
   });
@@ -451,27 +430,20 @@ describe('KibleSayfasi — İngilizce', () => {
     expect(statik.getByText(/London\u2069, Kaaba is \u20682,\d{3} km\u2069 away/)).toBeTruthy();
   });
 
-  const kameraModu = () => {
+  const kameraModu = async () => {
     const e = render(<KibleSayfasi />);
-    fireEvent.press(e.getByLabelText('Camera mode'));
+    await act(async () => fireEvent.press(e.getByLabelText('Camera mode')));
     return e;
   };
-  it('kamera: izin açıklaması', () => {
-    expect(kalan(kameraModu().toJSON())).toEqual([]);
-  });
-  it('kamera: kalıcı ret', () => {
-    kamera.__izinAyarla({ granted: false, canAskAgain: false, status: 'denied' });
-    expect(kalan(kameraModu().toJSON())).toEqual([]);
-  });
-  it('kamera: dik değil', () => {
+  it('kamera: dik değil', async () => {
     kamera.__izinAyarla({ granted: true, canAskAgain: true, status: 'granted' });
-    const dik = kameraModu();
+    const dik = await kameraModu();
     expect(kalan(dik.toJSON())).toEqual([]);
     expect(dik.getByText('Hold your phone upright')).toBeTruthy();
   });
-  it('kamera: güvenilmez eksen', () => {
+  it('kamera: güvenilmez eksen', async () => {
     kamera.__izinAyarla({ granted: true, canAskAgain: true, status: 'granted' });
     (useKible as jest.Mock).mockReturnValue(kibleDurumu({ vektorGuvenilir: false }));
-    expect(kalan(kameraModu().toJSON())).toEqual([]);
+    expect(kalan((await kameraModu()).toJSON())).toEqual([]);
   });
 });

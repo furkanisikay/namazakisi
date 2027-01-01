@@ -10,7 +10,6 @@ const SINIR = 240;
 
 /** Bilerek uzun bırakılan metinler (yol → neden). */
 const IZINLI = new Set<string>([
-    'takvim.riza.maddeler.ad', // rıza: adın nerelerde görünebileceği eksiksiz söylenmeli
     'kaza.hesap.gocmisUyari', // geri dönmeyen değişiklik öncesi uyarı
     'nowBar.tani.samsungIpucu', // başka uygulamada izlenecek yol
     'nowBar.sayfa.iosSinir', // sistem sınırı: sessiz sapma bırakılmaz

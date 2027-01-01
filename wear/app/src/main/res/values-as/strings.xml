@@ -157,4 +157,6 @@
     <string name="telefonda_acildi">আপোনাৰ ফ’নত খোলা হ’ল</string>
     <string name="telefona_ulasilamadi">আপোনাৰ ফ’নৰ সৈতে সংযোগ কৰিব পৰা নাই</string>
     <string name="pil_vakte_yetmeyebilir">ঘড়ীৰ বেটাৰী কমি আহিছে। ফ’নটো লগত ৰাখক।</string>
+    <string name="izin_baslik">নামাজৰ সময় হ’লেই জানক</string>
+    <string name="izin_devam">অব্যাহত ৰাখক</string>
 </resources>

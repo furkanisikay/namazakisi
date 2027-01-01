@@ -3,23 +3,6 @@ import type { Sozluk } from '../tr';
 
 export const takvim: Sozluk['takvim'] = {
   etkinlikBasligi: '{ad}-gebed',
-  riza: {
-    maddeler: {
-      saatler: 'Alleen de begin- en eindtijden van afspraken in uw agenda’s en of ze "hele dag" of "bezet" zijn, worden gelezen.',
-      ad: 'Standaard staat de naam van de afspraak niet in de melding; er staat "{etkinlik}". U kunt ervoor kiezen de naam te tonen; dan kan die ook op het vergrendelscherm verschijnen en in horloges, polsbandjes of vergelijkbare apps die meldingen doorsturen. Bij voorlezen en op het scherm van het echte alarm wordt de naam nooit gebruikt.',
-      cihaz: 'Alles gebeurt alleen op dit apparaat. Uw agendagegevens worden niet opgeslagen, niet in de back-up opgenomen en nergens naartoe gestuurd.',
-      kapatma: 'U kunt de waarschuwing altijd uitzetten; u kunt de agendatoestemming ook intrekken in de systeeminstellingen.',
-    },
-    vazgecin: 'Annuleren',
-    baslik: 'Mag uw agenda worden gelezen?',
-    altBaslik: 'Nodig voor de waarschuwing bij overlappende afspraken',
-    aciklama:
-      'Om u vooraf te waarschuwen als een afspraak zo laat eindigt dat er weinig tijd overblijft voordat de gebedstijd afloopt, moeten we de agenda’s op uw apparaat bekijken.',
-    izinNotu: 'Als u akkoord gaat, vraagt het systeem u om agendatoestemming.',
-    vazgec: 'Annuleren',
-    kabulEtiketi: 'Ik ga akkoord, agendatoestemming vragen',
-    kabul: 'Ik ga akkoord',
-  },
   cakisma: {
     yonGerekce: 'De waarschuwing komt vóór uw afspraak; het moment hangt af van de tijd van de afspraak.',
     baslik: 'Overlappende afspraak',
@@ -51,9 +34,6 @@ export const takvim: Sozluk['takvim'] = {
     takvimListeHata: 'Agenda’s konden niet worden gelezen.',
     yakinEtkinlik: 'Afspraken in 7 dagen: {n}',
     yakinEtkinlikYok: 'Geen afspraken in 7 dagen',
-    izinYokBaslik: 'Agendatoestemming niet gegeven',
-    izinYokTekrar: 'Voor de waarschuwing is agendatoestemming nodig. U kunt in het toestemmingsvenster "Toestaan" kiezen.',
-    izinYokAyarlar: 'Voor de waarschuwing is agendatoestemming nodig. U kunt die geven in de app-instellingen, onder Rechten > Agenda.',
   },
   bilesen: {
     bildirimiKapatin: 'Bericht sluiten',
@@ -176,13 +156,6 @@ export const takvim: Sozluk['takvim'] = {
     ekleyin: cogul({ one: 'Aan agenda toevoegen ({n} dag)', other: 'Aan agenda toevoegen ({n} dagen)' }),
     silin: 'Afspraken verwijderen',
     bilgi: 'Bij elke toevoeging worden de oude afspraken van deze app verwijderd en opnieuw geschreven.',
-    rizaBaslik: 'Toegang tot uw agenda',
-    rizaMaddeler: {
-      ekler: 'Voegt gebedstijden toe aan de agenda die u kiest.',
-      siler: 'Verwijdert alleen de afspraken die het zelf heeft toegevoegd.',
-      cihaz: 'Alles blijft op uw apparaat.',
-    },
-    simdiDegil: 'Niet nu',
     eklendi: 'Aan uw agenda toegevoegd',
     vakitlerinizTakvimde: 'Uw gebedstijden staan in uw agenda.',
     eklenecekYok: 'Geen gebeden om toe te voegen; zet er hierboven een aan.',

@@ -1,20 +1,7 @@
 /**
- * İzin akışı ŞABLONU (sade tasarım, Dalga 1) — tek desen, her izin için:
- *
- *   1. Bağlam: ekran ya da `RizaModali` neden gerektiğini söyler (≤ 3 madde).
- *   2. Kullanıcı kabul eder → `istekBaslat()`; modalı kapatın. Sistem diyaloğu modal
- *      TAMAMEN kapandıktan sonra açılır: `kapanisBeklemeMs` (Android ~400 ms, iOS
- *      ~1000 ms) ya da iOS'ta `Modal.onDismiss` → `modalKapandi()`. (Kapanmakta olan RN
- *      Modal penceresiyle eşzamanlı istek Samsung'da "izin verilmedi" okutuyordu; Android'de
- *      `onDismiss` HİÇ çağrılmaz, ona bağlanmayın. `InteractionManager` kullanmayın.)
- *   3. İstekten sonra durum YENİDEN okunur ve üç sonuçtan biri döner:
- *      `verildi` · `tekrarDene` (yine sorulabilir) · `ayarlar` (kalıcı red → Ayarlar).
- *   4. Kullanıcı Ayarlar'dan dönünce (`AppState` 'active') durum kendiliğinden okunur.
- *
- * Kullanım:
- *   const izin = useIzinAkisi({ oku: konumIzniOku, iste: konumIzniIste });
- *   <RizaModali gorunur={acik} onOnayla={() => { setAcik(false); izin.istekBaslat(); }} … />
- *   izin.sonuc === 'ayarlar' → <DurumSatiri durum={{ tip:'uyari', metin:'…', eylem:'uygulamaAyarlari' }} />
+ * Kendi ekranı izni ZATEN anlatan akış (bugün yalnız kurulum sihirbazı): istek → durum YENİDEN
+ * okunur → `verildi` · `tekrarDene` · `ayarlar`. Ayarlar'dan dönünce (`AppState` 'active')
+ * durum kendiliğinden okunur. Başka HER yerde `izinAl(tur)` kullanın (`components/izin`).
  */
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { AppState, Linking, Platform } from 'react-native';

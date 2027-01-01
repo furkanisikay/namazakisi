@@ -198,4 +198,7 @@
     <string name="tesbih_subhanallah">Subhanallah</string>
     <string name="tesbih_elhamdulillah">Elhamdulilah</string>
     <string name="tesbih_allahuekber">Allahu ekber</string>
+    <string name="izin_baslik">Kohët sipas vendit ku jeni</string>
+    <string name="izin_cumle">Vendndodhja juaj përdoret për kohët e namazit dhe kiblën.</string>
+    <string name="izin_devam">Vazhdoni</string>
 </resources>

@@ -4,23 +4,6 @@ import type { Sozluk } from '../tr';
 export const takvim: Sozluk['takvim'] = {
   /** "Prière de Asr" elizyon hatası olurdu → iki nokta kalıbı. */
   etkinlikBasligi: 'Prière : {ad}',
-  riza: {
-    maddeler: {
-      saatler: 'Seules les heures de début et de fin des événements de vos agendas, ainsi que les indications « toute la journée » et « occupé », sont lues.',
-      ad: 'Par défaut, le nom de l’événement n’apparaît pas dans la notification ; elle indique « {etkinlik} ». Vous pouvez choisir d’afficher le nom ; dans ce cas, il peut aussi apparaître sur l’écran de verrouillage et dans les montres, bracelets ou applications similaires qui reproduisent les notifications. Le nom n’est jamais utilisé dans la lecture à voix haute ni sur l’écran de la véritable alarme.',
-      cihaz: 'Tout se fait uniquement sur cet appareil. Vos informations d’agenda ne sont pas conservées, ne sont pas sauvegardées et ne sont envoyées nulle part.',
-      kapatma: 'Vous pouvez désactiver l’alerte à tout moment ; vous pouvez aussi retirer l’autorisation d’accès à l’agenda dans les réglages du système.',
-    },
-    vazgecin: 'Annuler',
-    baslik: 'Autoriser la lecture de votre agenda ?',
-    altBaslik: 'Nécessaire pour l’alerte de conflit d’agenda',
-    aciklama:
-      'Pour vous prévenir à l’avance quand un événement laisse très peu de temps avant la fin d’une heure de prière, nous devons consulter les agendas de votre appareil.',
-    izinNotu: 'Si vous acceptez, le système vous demandera l’autorisation d’accès à l’agenda.',
-    vazgec: 'Annuler',
-    kabulEtiketi: 'J’accepte, demander l’autorisation d’accès à l’agenda',
-    kabul: 'J’accepte',
-  },
   cakisma: {
     yonGerekce: 'L’alerte arrive avant votre événement ; son moment dépend de l’heure de l’événement.',
     baslik: 'Conflit d’agenda',
@@ -53,9 +36,6 @@ export const takvim: Sozluk['takvim'] = {
     takvimListeHata: 'Impossible de lire les agendas.',
     yakinEtkinlik: 'Événements sur 7 jours : {n}',
     yakinEtkinlikYok: 'Aucun événement sur 7 jours',
-    izinYokBaslik: 'Accès à l’agenda non autorisé',
-    izinYokTekrar: 'L’alerte a besoin de l’accès à l’agenda pour fonctionner. Vous pouvez choisir « Autoriser » dans la fenêtre d’autorisation.',
-    izinYokAyarlar: 'L’alerte a besoin de l’accès à l’agenda pour fonctionner. Vous pouvez l’accorder dans les réglages de l’application, sous Autorisations > Agenda.',
   },
   bilesen: {
     bildirimiKapatin: 'Fermer le message',
@@ -178,13 +158,6 @@ export const takvim: Sozluk['takvim'] = {
     ekleyin: cogul({ one: 'Ajouter à l’agenda ({n} jour)', many: 'Ajouter à l’agenda ({n} de jours)', other: 'Ajouter à l’agenda ({n} jours)' }),
     silin: 'Supprimer des événements',
     bilgi: 'À chaque ajout, les anciens événements de cette application sont supprimés puis réécrits.',
-    rizaBaslik: 'Accès à votre agenda',
-    rizaMaddeler: {
-      ekler: 'Ajoute les heures de prière à l’agenda que vous choisissez.',
-      siler: 'Supprime uniquement les événements qu’elle a ajoutés.',
-      cihaz: 'Tout reste sur votre appareil.',
-    },
-    simdiDegil: 'Pas maintenant',
     eklendi: 'Ajouté à votre agenda',
     vakitlerinizTakvimde: 'Vos heures de prière sont dans votre agenda.',
     eklenecekYok: 'Aucune prière à ajouter ; activez-en une ci-dessus.',

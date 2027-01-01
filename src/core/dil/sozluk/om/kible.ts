@@ -53,9 +53,6 @@ export const kible: Sozluk['kible'] = {
     izinMetin:
       "Bilbila keessan ol qajeelchaa qabadhaatii naannoo ilaalaa; mallattoon Ka'abaa kallattii qiblaatti mul'ata. Kun eeyyama kaameraa barbaada; suuraan hin galmeeffamu, bilbila keessan irraas gonkumaa hin ba'u.",
     kamerayiAcin: 'Kaameraa banaa',
-    izinKapaliBaslik: 'Eeyyamni kaameraa cufaa dha',
-    izinKapaliMetin: "Mul'ata kaameraaf Qindaa'ina keessatti kaameraa hayyamuu dandeessu. Kompaasiin isa malee ni hojjeta.",
-    ayarlariAcin: "Qindaa'ina banaa",
     acilamadiBaslik: 'Kaameraan banamuu hin dandeenye',
     acilamadiMetin: 'Kaameraan amma hin jiru. Qiblaa kompaasiin argachuu dandeessu.',
     hesaplaniyor: 'Kallattiin barbaadamaa jira…',

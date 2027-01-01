@@ -1,20 +1,15 @@
 /**
  * Namaz modu (issue #277) ekran durumu + Rahatsız Etmeyin erişim rehberi akışı.
  *
- * Erişim deseni pil rehberinin aynısı (`usePilRehberi`): izin İSTENMEZ, sistem
- * ekranı açılır; dönüşte (`AppState` 'active') durum yeniden okunur ve erişim
- * verildiyse kısa bir onay gösterilir — verilmediyse sessiz kalınır.
- * Kaynak native'dir (`NamazModu` SharedPreferences); Redux'a yazılmaz.
- *
- * v0.31.0 iç testi (Samsung): erişim ZATEN verilmişken kullanıcı erişim ekranına
- * gönderildi ve Ayarlar çöktü. Rehber artık yalnız taze okunan durum erişimin
- * gerçekten YOK olduğunu söylerse açılır; erişim varken kural kurulamazsa kısa
- * bir bilgi verilir, Ayarlar'a yönlendirilmez. Native de erişim varken
- * yönlendirmez (`zatenVar`).
+ * Erişim ortak karttan alınır (`izinAl('dnd')`): kart yalnız taze okunan durum erişimin
+ * gerçekten YOK olduğunu söylerse çıkar. Erişim varken kural kurulamazsa kısa bir bilgi
+ * verilir, Ayarlar'a yönlendirilmez (v0.31.0 iç testi, Samsung: gereksiz yönlendirme
+ * Ayarlar'ı çökertmişti). Kaynak native'dir (`NamazModu` SharedPreferences); Redux'a yazılmaz.
  */
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { AppState } from 'react-native';
 import { useAppSelector } from '../store/hooks';
+import { izinAl } from '../components/izin/izinAl';
 import { kisaBildirimGoster } from '../components/common/KisaBildirim';
 import { metin } from '../../core/dil/aktifDil';
 import {
@@ -30,10 +25,8 @@ export interface NamazModuEkranDurumu {
     yuklendi: boolean;
     ayarlar: NamazModuAyarlari;
     durum: kopru.NamazModuDurumu | null;
-    rehberGorunur: boolean;
-    rehberiAc: () => void;
-    rehberiKapat: () => void;
-    erisimAyariniAc: () => Promise<void>;
+    /** Rahatsız Etmeyin erişimini ortak karttan alır; erişim varsa kart çıkmaz. */
+    erisimAl: () => Promise<void>;
     modAyarlariniAc: () => Promise<void>;
     guncelle: (d: Partial<NamazModuAyarlari>) => Promise<void>;
     /** Native'den yeniden oku (başka ekrandan dönünce). */
@@ -50,8 +43,6 @@ export function useNamazModu(): NamazModuEkranDurumu {
     const [durum, setDurum] = useState<kopru.NamazModuDurumu | null>(null);
     const [ayarlar, setAyarlar] = useState<NamazModuAyarlari>(VARSAYILAN_NAMAZ_MODU_AYARLARI);
     const [yuklendi, setYuklendi] = useState(false);
-    const [rehberGorunur, setRehberGorunur] = useState(false);
-    const donusBekleniyor = useRef(false);
     const ayarlarRef = useRef(ayarlar);
     ayarlarRef.current = ayarlar;
 
@@ -70,12 +61,16 @@ export function useNamazModu(): NamazModuEkranDurumu {
     const yaz = useCallback(
         async (yeni: NamazModuAyarlari) => {
             setAyarlar(yeni);
-            const sonuc = await kopru.namazModuAyarlariniYaz(yeni);
+            let sonuc = await kopru.namazModuAyarlariniYaz(yeni);
             await CamideyimServisi.getInstance().planlariGonder(koordinatRef.current);
             const d = await yenile();
             if (sonuc === 'erisimYok' && d?.erisim !== true) {
-                setRehberGorunur(true);
-            } else if (yeni.etkin && (sonuc === 'erisimYok' || sonuc === 'hata')) {
+                if (!(await izinAl('dnd'))) return;
+                sonuc = await kopru.namazModuAyarlariniYaz(yeni);
+                await CamideyimServisi.getInstance().planlariGonder(koordinatRef.current);
+                await yenile();
+            }
+            if (yeni.etkin && (sonuc === 'erisimYok' || sonuc === 'hata')) {
                 // Erişim var ama telefon modu kurmadı: Ayarlar'a göndermek çözmez.
                 kisaBildirimGoster(metin().cami.namazModu.kurulamadi, true);
             }
@@ -87,35 +82,16 @@ export function useNamazModu(): NamazModuEkranDurumu {
         yenile().catch(() => setYuklendi(true));
         const abonelik = AppState.addEventListener('change', async (s) => {
             if (s !== 'active') return;
-            const beklenen = donusBekleniyor.current;
-            donusBekleniyor.current = false;
-            const d = await yenile().catch(() => null);
-            if (beklenen && d?.erisim) {
-                // Erişim verildi: etkin ayar kuralı şimdi kurabilsin.
-                if (ayarlarRef.current.etkin) await yaz(ayarlarRef.current).catch(() => undefined);
-                kisaBildirimGoster(metin().cami.namazModu.hazir);
-            }
+            await yenile().catch(() => null);
         });
         return () => abonelik.remove();
-    }, [yenile, yaz]);
+    }, [yenile]);
 
-    const erisimAyariniAc = useCallback(async () => {
-        setRehberGorunur(false);
-        donusBekleniyor.current = true;
-        const sonuc = await kopru.erisimAyariniAc();
-        if (sonuc === 'zatenVar') {
-            // Yönlendirme yapılmadı: erişim zaten var, kuralı şimdi kurmayı dene.
-            donusBekleniyor.current = false;
-            await yenile().catch(() => null);
-            // Etkinse kuralı kurmayı dene (kurulamazsa `yaz` kendi bilgisini verir).
-            if (ayarlarRef.current.etkin) await yaz(ayarlarRef.current).catch(() => undefined);
-            else kisaBildirimGoster(metin().cami.namazModu.erisimZatenAcik);
-            return;
-        }
-        if (sonuc !== 'acildi') {
-            donusBekleniyor.current = false;
-            kisaBildirimGoster(metin().cami.namazModu.ayarAcilamadi, true);
-        }
+    const erisimAl = useCallback(async () => {
+        if (!(await izinAl('dnd'))) return;
+        // Etkinse kural şimdi kurulabilir (kurulamazsa `yaz` kendi bilgisini verir).
+        if (ayarlarRef.current.etkin) await yaz(ayarlarRef.current).catch(() => undefined);
+        else await yenile().catch(() => null);
     }, [yenile, yaz]);
 
     const modAyarlariniAc = useCallback(async () => {
@@ -128,10 +104,7 @@ export function useNamazModu(): NamazModuEkranDurumu {
         yuklendi,
         ayarlar,
         durum,
-        rehberGorunur,
-        rehberiAc: useCallback(() => setRehberGorunur(true), []),
-        rehberiKapat: useCallback(() => setRehberGorunur(false), []),
-        erisimAyariniAc,
+        erisimAl,
         modAyarlariniAc,
         guncelle: useCallback((d: Partial<NamazModuAyarlari>) => yaz({ ...ayarlarRef.current, ...d }), [yaz]),
         yenile,

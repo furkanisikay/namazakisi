@@ -157,4 +157,6 @@
     <string name="telefonda_acildi">Opened on your phone</string>
     <string name="telefona_ulasilamadi">Your phone can\'t be reached</string>
     <string name="pil_vakte_yetmeyebilir">Watch battery is running low. Keep your phone with you.</string>
+    <string name="izin_baslik">Know when it’s time to pray</string>
+    <string name="izin_devam">Continue</string>
 </resources>

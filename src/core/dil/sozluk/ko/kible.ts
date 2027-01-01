@@ -50,9 +50,6 @@ export const kible: Sozluk['kible'] = {
     izinMetin:
       '휴대전화를 세워서 들고 주위를 둘러보세요. 예배 방향에 카으바 표시가 나타납니다. 카메라 권한이 필요하며, 화면은 녹화되지 않고 휴대전화 밖으로 나가지 않습니다.',
     kamerayiAcin: '카메라 켜기',
-    izinKapaliBaslik: '카메라 권한이 꺼져 있습니다',
-    izinKapaliMetin: '카메라 보기를 쓰려면 설정에서 카메라 접근을 허용할 수 있습니다. 나침반은 권한 없이도 작동합니다.',
-    ayarlariAcin: '설정 열기',
     acilamadiBaslik: '카메라를 열 수 없습니다',
     acilamadiMetin: '지금은 카메라를 사용할 수 없습니다. 나침반으로 예배 방향을 찾을 수 있습니다.',
     hesaplaniyor: '방향을 찾는 중…',

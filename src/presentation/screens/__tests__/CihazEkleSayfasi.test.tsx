@@ -24,6 +24,8 @@ let mockTur: 'tablet' | 'telefon' = 'tablet';
 const mockEsles = jest.fn();
 const mockQrOku = jest.fn();
 
+const mockIzinAl = jest.fn(async (..._a: unknown[]) => true);
+jest.mock('../../components/izin/izinAl', () => ({ izinAl: (...a: unknown[]) => mockIzinAl(...a), modalKapansin: async () => undefined, izinHostuBagla: () => () => undefined }));
 jest.mock('../../../core/theme', () => ({ useRenkler: jest.fn() }));
 jest.mock('../../../domain/services/CihazEsServisi', () => ({
     CihazEsServisi: { getInstance: () => mockServis },

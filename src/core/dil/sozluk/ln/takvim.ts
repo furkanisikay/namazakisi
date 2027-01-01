@@ -3,23 +3,6 @@ import type { Sozluk } from '../tr';
 
 export const takvim: Sozluk['takvim'] = {
   etkinlikBasligi: 'Losambo ya {ad}',
-  riza: {
-    maddeler: {
-      saatler: 'Kaka ngonga ya ebandeli mpe ya nsuka ya makambo na manaka na bino, mpe soki ezali "mokɔlɔ mobimba" to "mosala", nde etangamaka.',
-      ad: 'Na ndɛngɛ ya liboso, nkombo ya likambo emonanaka te na liyebisi; ekomamaka "{etkinlik}". Bokoki kopona kolakisa nkombo; soki bosali bongo, ekoki komonana mpe na ekran ya kokanga mpe na bamontre, babracelet to ba aplikasiɔ oyo emonisaka mayebisi. Nkombo esalelamaka soki moke te na kotanga na mongongo to na ekran ya alarme ya solo.',
-      cihaz: 'Nyɔnsɔ esalemaka kaka na esaleli oyo. Sango ya manaka na bino ebombamaka te, esalelamaka te na sauvegarde mpe etindamaka esika mɔkɔ te.',
-      kapatma: 'Bokoki kokanga liyebisi ntango nyɔnsɔ; bokoki mpe kolongola ndingisa ya manaka na mibongiseli ya sistɛmi.',
-    },
-    vazgecin: 'Botika',
-    baslik: 'Bopesa ndingisa ya kotanga manaka na bino?',
-    altBaslik: 'Esengeli mpɔ na mayebisi ya kokutana na manaka',
-    aciklama:
-      'Mpɔ na kokebisa bino liboso ntango likambo etiki ntango moke mpenza liboso ntango ya losambo esila, tosengeli kotala manaka oyo ezali na esaleli na bino.',
-    izinNotu: 'Soki bondimi, sistɛmi ekosɛnga bino ndingisa ya manaka.',
-    vazgec: 'Botika',
-    kabulEtiketi: 'Nandimi, bosɛnga ndingisa ya manaka',
-    kabul: 'Nandimi',
-  },
   cakisma: {
     yonGerekce: 'Liyebisi eyaka liboso ya likambo na bino; ntango na yango etaleli ngonga ya likambo.',
     baslik: 'Kokutana na manaka',
@@ -51,9 +34,6 @@ export const takvim: Sozluk['takvim'] = {
     takvimListeHata: 'Manaka etángami te.',
     yakinEtkinlik: 'Makambo na mikɔlɔ 7: {n}',
     yakinEtkinlikYok: 'Likambo ata moko te na mikɔlɔ 7',
-    izinYokBaslik: 'Ndingisa ya manaka epesami te',
-    izinYokTekrar: 'Mayebisi esengeli ndingisa ya manaka mpɔ na kosala. Bokoki kopona "Allow" na lininisa ya ndingisa.',
-    izinYokAyarlar: 'Mayebisi esengeli ndingisa ya manaka mpɔ na kosala. Bokoki kopesa yango na mibongiseli ya aplikasiɔ na Permissions > Calendar.',
   },
   bilesen: {
     bildirimiKapatin: 'Bolongola sango',
@@ -176,13 +156,6 @@ export const takvim: Sozluk['takvim'] = {
     ekleyin: cogul({ one: 'Bobakisa na manaka (mokɔlɔ {n})', other: 'Bobakisa na manaka (mikɔlɔ {n})' }),
     silin: 'Bolongola makambo',
     bilgi: 'Mbala nyɔnsɔ bobakisi, makambo ya kala ya aplikasiɔ oyo elongwamaka mpe ekomamaka lisusu.',
-    rizaBaslik: 'Kokɔta na manaka na bino',
-    rizaMaddeler: {
-      ekler: 'Ebakisaka bangonga ya losambo na manaka oyo boponi.',
-      siler: 'Elongolaka kaka makambo oyo yango ebakisaki.',
-      cihaz: 'Nyɔnsɔ etikalaka na esaleli na bino.',
-    },
-    simdiDegil: 'Sikoyo te',
     eklendi: 'Ebakisami na manaka na bino',
     vakitlerinizTakvimde: 'Bangonga na bino ya losambo ezali na manaka na bino.',
     eklenecekYok: 'Losambo ya kobakisa ezali te; bofungola mɔkɔ likolo.',

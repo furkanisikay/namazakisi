@@ -137,17 +137,6 @@ export const cami: Sozluk['cami'] = {
       'Hindi mabuksan ang screen ng mga setting; mao-on ninyo ito sa Mga setting > Mga notification > Access sa Huwag Istorbohin ng inyong telepono.',
     modAyariAcilamadi: 'Hindi mabuksan ang screen ng mga setting; mao-on ninyo ito sa mga setting ng Huwag Istorbohin/mode ng inyong telepono.',
   },
-  rehber: {
-    adimlar: ['Hanapin ang Namaz Akışı sa listahang bubukas.', 'Payagan ang access sa Huwag Istorbohin.', 'Bumalik dito.'],
-    kapat: 'Isara',
-    baslik: 'Access para sa Mode ng dasal',
-    aciklama:
-      'Para ma-on at ma-off ang mode, kailangan namin ang pahintulot na "Access sa Huwag Istorbohin" ng inyong telepono. Kayo pa rin ang pipili kung ano ang gagawin ng mga tawag at notification sa mode.',
-    gizlilik: 'Hindi kayo hinihingan ng app ng pahintulot; binubuksan lang nito ang screen ng mga setting ng telepono. Hindi kailangan ng pahintulot sa SMS o tawag.',
-    erisimAyari: 'Buksan ang mga setting ng access',
-    vazgecinErisim: 'Kanselahin',
-    vazgec: 'Kanselahin',
-  },
   ozet: {
     kapali: 'Naka-off',
     camidesiniz: 'Nasa masjid kayo ngayon',

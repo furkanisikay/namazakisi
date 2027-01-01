@@ -50,9 +50,6 @@ export const kible: Sozluk['kible'] = {
     izinMetin:
       'Giữ điện thoại thẳng đứng và nhìn xung quanh; dấu Ka‘bah sẽ hiện theo hướng Qiblah. Việc này cần quyền máy ảnh; hình ảnh không được ghi lại và không rời khỏi điện thoại của bạn.',
     kamerayiAcin: 'Bật máy ảnh',
-    izinKapaliBaslik: 'Quyền máy ảnh đang tắt',
-    izinKapaliMetin: 'Bạn có thể cho phép truy cập máy ảnh trong Cài đặt để dùng chế độ máy ảnh. La bàn vẫn hoạt động mà không cần quyền này.',
-    ayarlariAcin: 'Mở Cài đặt',
     acilamadiBaslik: 'Không thể mở máy ảnh',
     acilamadiMetin: 'Máy ảnh hiện không dùng được. Bạn có thể tìm Qiblah bằng la bàn.',
     hesaplaniyor: 'Đang tìm hướng…',

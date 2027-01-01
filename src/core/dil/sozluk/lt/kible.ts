@@ -50,9 +50,6 @@ export const kible: Sozluk['kible'] = {
     izinMetin:
       'Laikykite telefoną vertikaliai ir apsidairykite; Kaabos ženklas pasirodys kiblos kryptimi. Tam reikia kameros leidimo; vaizdas neįrašomas ir neišeina iš jūsų telefono.',
     kamerayiAcin: 'Įjungti kamerą',
-    izinKapaliBaslik: 'Kameros leidimas išjungtas',
-    izinKapaliMetin: 'Kameros rodiniui kameros leidimą galite įjungti nustatymuose. Kompasas veikia ir be jo.',
-    ayarlariAcin: 'Atidaryti nustatymus',
     acilamadiBaslik: 'Nepavyko atidaryti kameros',
     acilamadiMetin: 'Kamera šiuo metu nepasiekiama. Kiblos kryptį galite rasti kompasu.',
     hesaplaniyor: 'Nustatoma kryptis…',

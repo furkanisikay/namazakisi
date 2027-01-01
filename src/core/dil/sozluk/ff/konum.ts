@@ -23,11 +23,6 @@ export const konum: Sozluk['konum'] = {
     butonIpucu: 'Heɓay nokkuure mon jooni, hesɗitina saa’iiji juulɗe ngam mayre',
   },
   ayarlar: {
-    izinGerekli: 'Jamirol hino haani',
-    izinGerekliMesaj:
-      'Jamirol nokkuure e caggal rokkaaka. E teelte siste, yahee e "Nokkuure", huɓɓinee "Jamir sahaa kala".',
-    izinYokIos: "Alaa caɗeele: nokku mon hesɗitintee sahaa kala nde uddittaa jaaɓngal ngal. So aɗa yiɗi nde hesɗitinee hay so jaaɓngal ngal uddaama, waɗ jamirol nokku \"Sahaa kala\" e Teelte.",
-    ayarlaraGit: 'Yahee e teelte',
     hataBaslik: 'Huunde bonii',
     takipHatasi: 'Huunde bonii tuma teeltugol rewindaade nokkuure. Etee kadi.',
     azOnce: 'Hesɗitinaama jooni jooni',
@@ -107,46 +102,5 @@ export const konum: Sozluk['konum'] = {
     ilceSayisi: cogul({ one: '{n} diiwaancel limtaama', other: '{n} diiwaancele limtaama' }),
     sonucYok: 'Alaa njaltudi ngam "{arama}"',
     ilceVerisiYok: 'Alaa keɓe diiwaancele ngam diiwaan ngoo',
-  },
-  izin: {
-    onPlan: {
-      baslik: 'Huutoragol keɓe nokkuure',
-      altBaslik: 'Adii jokkude, ndaaree no humpito nokkuure mon huutortee.',
-      maddeler: [
-        { baslik: 'Saa’iiji juulɗe', aciklama: 'Koordine GPS huutortee tan ngam hiisude saa’iiji juulɗe nokku ɗo ngonuɗon.' },
-        { baslik: 'Baŋŋe qibla', aciklama: 'Latitud e longitud huutortee ngam feewnude busol qibla no feewi faade Kaaba.' },
-        { baslik: 'E kaɓirgal mon tan', aciklama: 'Keɓe mon hino golliree, mooftee e kaɓirgal mon tan. Neldetaake e sarwooji amen, senndetaake e goɗɗo.' },
-        { baslik: 'Alaa bayyinooje walla ƴeewndo', aciklama: 'Keɓe nokkuure huutortaake abada ngam bayyinooje, rewindaade walla ƴeewndo.' },
-      ],
-      kabulButonMetni: 'Jokkee, udditee yaynirde jamirol',
-      reddetButonMetni: 'Wonaa jooni',
-    },
-    kapatIos: "Hiɗon mbaawi ñifde ɗum e jaaɓngal ngal walla waylude jamirol nokku e Teelte iPhone → Namaz Akışı → Nokku.",
-    yedekIos: "So on tafii kopi danndugol telefoŋ mon, eɗe ngoodi kadi e kopi mon.",
-    arkaPlan: {
-      baslik: 'Huutoragol nokkuure e caggal',
-      altBaslik: 'Adii hesɗitine e hoore mum e safaru huɓɓineede, ndaaree no keɓe nokkuure e caggal huutortee.',
-      maddeler: [
-        { baslik: 'Hesɗitine e hoore mum e safaru', aciklama: 'Hay so jaaɓngal ngal uddaama, saa’iiji juulɗe hino hesɗitinee e deƴƴere ngam nokkuure mon so hiɗon e safaru hakkunde saareeji.' },
-        { baslik: 'Fuɗɗorde reenoore battiri', aciklama: 'Hino fuɗɗoo rewrude e tolno ngo on suɓi (2–10 km / 5–30 hj); GPS janngetaake sahaa kala.' },
-        { baslik: 'Mode juulde so naatii e juulirde', aciklama: 'So on huɓɓinii E juulirde, jaaɓngal ngal hino anndi ko on e juulirde ɓadii waqutu juulde, huɓɓina Mode juulde talifon mon.' },
-        { baslik: 'Golliree e kaɓirgal mon tan', aciklama: 'Keɓe nokkuure mooftaaɗe e caggal huutortee e kaɓirgal mon tan; neldetaake e sarwooji amen, senndetaake e goɗɗo.' },
-        { baslik: 'Ñifee ɗum sahaa kala', aciklama: 'Hiɗon mbaawi ñifde ɗum e jaaɓngal ngal walla ittude jamirol "Jamir sahaa kala" e Teelte Android → Jaaɓe → Jamirooje.' },
-      ],
-      kabulButonMetni: 'Jokkee, udditee yaynirde jamirol',
-      reddetButonMetni: 'Haaytee',
-    },
-    camideyim: {
-      baslik: 'Nokkuure ngam E juulirde',
-      altBaslik: 'Ngam Mode juulde huɓɓineede so on naatii e juulirde, jamirol nokkuure ngol hino haani wonde "Jamir sahaa kala". Adii jokkude, ndaaree no huutortee.',
-      maddeler: [
-        { baslik: 'Mode juulde so naatii e juulirde', aciklama: 'Hay so jaaɓngal ngal uddaama, jaaɓngal ngal hino anndi ko on njooɗii hojomaaji seeɗa e juulirde ɓadii waqutu juulde, huɓɓina Mode juulde talifon mon.' },
-        { baslik: 'Nokkuure janngetaake sahaa kala', aciklama: 'Carwol nokkuure talifon mon hino reena sara juulirɗe ɓadiiɗe; jaaɓngal ngal janngay laawol go’o tan so hiɗon sabbi e juulirde.' },
-        { baslik: 'Golliree e kaɓirgal mon tan', aciklama: 'Juulirde nde njahatton heddoto e talifon mon; neldetaake e sarwooji amen, senndetaake e goɗɗo.' },
-        { baslik: 'Ñifee ɗum sahaa kala', aciklama: 'Hiɗon mbaawi ñifde ɗum e teelte E juulirde walla ittude jamirol "Jamir sahaa kala" e Teelte Android → Jaaɓe → Jamirooje.' },
-      ],
-      kabulButonMetni: 'Jokkee, udditee yaynirde jamirol',
-      reddetButonMetni: 'Haaytee',
-    },
   },
 };

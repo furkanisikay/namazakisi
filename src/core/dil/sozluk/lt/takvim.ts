@@ -4,23 +4,6 @@ import type { Sozluk } from '../tr';
 /** Galininkas sayıdan sonra ("gausite 2 įspėjimus", "ištrinti 5 įvykius"); dakika kısaltması "min." hâl taşımaz. */
 export const takvim: Sozluk['takvim'] = {
   etkinlikBasligi: '{ad} malda',
-  riza: {
-    maddeler: {
-      saatler: 'Nuskaitomas tik jūsų kalendorių įvykių pradžios ir pabaigos laikas bei informacija „visą dieną“ ir „užimta“.',
-      ad: 'Pagal numatytuosius nustatymus įvykio pavadinimas pranešime nerodomas; rašoma „{etkinlik}“. Pavadinimo rodymą galite įjungti patys; tada pavadinimas kartu su pranešimu gali būti matomas užrakinimo ekrane ir laikrodžio, apyrankės ar panašiose pranešimus atkartojančiose programose. Skaitant garsiai ir tikro žadintuvo ekrane pavadinimas niekada nerodomas.',
-      cihaz: 'Viskas atliekama tik šiame įrenginyje. Jūsų kalendoriaus informacija nesaugoma, į atsarginę kopiją netraukiama ir niekur nesiunčiama.',
-      kapatma: 'Įspėjimą galite išjungti bet kada; kalendoriaus leidimą taip pat galite atšaukti sistemos nustatymuose.',
-    },
-    vazgecin: 'Atšaukti',
-    baslik: 'Ar nuskaityti jūsų kalendorių?',
-    altBaslik: 'Reikia kalendoriaus sutapimo įspėjimui',
-    aciklama:
-      'Kad galėtume iš anksto įspėti, kai pasibaigus įvykiui iki maldos laiko pabaigos lieka labai mažai laiko, turime peržiūrėti jūsų įrenginio kalendorius.',
-    izinNotu: 'Kai sutiksite, sistema paprašys kalendoriaus leidimo.',
-    vazgec: 'Atšaukti',
-    kabulEtiketi: 'Sutinku, paprašyti kalendoriaus leidimo',
-    kabul: 'Sutinku',
-  },
   cakisma: {
     yonGerekce: 'Įspėjimas ateina prieš jūsų įvykį; kryptis priklauso nuo įvykio laiko.',
     baslik: 'Kalendoriaus sutapimas',
@@ -54,9 +37,6 @@ export const takvim: Sozluk['takvim'] = {
     takvimListeHata: 'Nepavyko perskaityti kalendorių.',
     yakinEtkinlik: 'Įvykiai per 7 dienas: {n}',
     yakinEtkinlikYok: 'Per 7 dienas įvykių nėra',
-    izinYokBaslik: 'Kalendoriaus leidimas nesuteiktas',
-    izinYokTekrar: 'Kad įspėjimas veiktų, reikia kalendoriaus leidimo. Leidimo lange galite pasirinkti „Leisti“.',
-    izinYokAyarlar: 'Kad įspėjimas veiktų, reikia kalendoriaus leidimo. Jį galite suteikti programos nustatymuose, skiltyje Leidimai > Kalendorius.',
   },
   bilesen: {
     bildirimiKapatin: 'Uždaryti pranešimą',
@@ -179,13 +159,6 @@ export const takvim: Sozluk['takvim'] = {
     ekleyin: cogul({ one: 'Įtraukti į kalendorių ({n} diena)', few: 'Įtraukti į kalendorių ({n} dienos)', many: 'Įtraukti į kalendorių ({n} dienos)', other: 'Įtraukti į kalendorių ({n} dienų)' }),
     silin: 'Ištrinti įvykius',
     bilgi: 'Kiekvieną kartą įtraukiant ankstesni šios programos įvykiai ištrinami ir įrašomi iš naujo.',
-    rizaBaslik: 'Prieiga prie jūsų kalendoriaus',
-    rizaMaddeler: {
-      ekler: 'Į pasirinktą kalendorių įtraukia maldų laikus.',
-      siler: 'Ištrina tik pačios įtrauktus įvykius.',
-      cihaz: 'Viskas lieka jūsų įrenginyje.',
-    },
-    simdiDegil: 'Ne dabar',
     eklendi: 'Įtraukta į jūsų kalendorių',
     vakitlerinizTakvimde: 'Jūsų maldų laikai yra kalendoriuje.',
     eklenecekYok: 'Nėra ką įtraukti; įjunkite maldą viršuje.',

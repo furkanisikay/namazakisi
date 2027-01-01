@@ -123,7 +123,6 @@ export const cihaz: Sozluk['cihaz'] = {
     eklenmedi: '추가되지 않았습니다. 코드를 새로 고치고 다시 시도할 수 있습니다.',
     yabanciKod: '이 QR 코드는 Namaz Akışı의 코드가 아닙니다. 다른 기기에서 “이 기기에 코드 표시”를 여세요.',
     tvKodu: '이 코드는 TV의 코드입니다. 내 기기 › TV 추가에서 TV를 추가하세요.',
-    kameraIzni: '코드를 스캔하려면 카메라 권한이 필요합니다. 휴대전화 설정에서 카메라를 켜세요.',
     kameraYok: '이 기기에서 카메라를 열 수 없습니다.',
     agYokIkisi: '이 기기가 로컬 네트워크에 연결되어 있지 않은 것 같습니다. 두 기기가 같은 Wi-Fi에 있어야 합니다.',
     ekleyinDokunun: '{ad} 기기에서 “추가”를 탭하세요…',
@@ -164,7 +163,6 @@ export const cihaz: Sozluk['cihaz'] = {
       eskiTv:
         'TV의 Namaz Akışı가 최신 버전이 아닙니다. TV의 Google Play에서 업데이트하세요. 그때까지는 아래의 7자리 코드로 위치를 전달할 수 있습니다.',
       tarayiciYok: '이 휴대전화에서 카메라를 열 수 없습니다. 아래 7자리 코드를 TV에 입력하세요.',
-      kameraIzniYok: '코드를 스캔하려면 카메라 권한이 필요합니다. 휴대전화 설정에서 카메라를 켜거나 아래 7자리 코드를 TV에 입력하세요.',
     },
     eklendiErisim: '{ad} 추가됨',
     giris:

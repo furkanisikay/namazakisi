@@ -4,23 +4,6 @@ import type { Sozluk } from '../tr';
 /** Takvim etkinliği "dwumadie" (Gana'da tören/etkinlik anlamında yaygın). */
 export const takvim: Sozluk['takvim'] = {
   etkinlikBasligi: '{ad} Nyamefrɛ',
-  riza: {
-    maddeler: {
-      saatler: 'Dwumadie a ɛwɔ wo kalenda mu no mfiaseɛ ne awieɛ berɛ, ne sɛ ɛyɛ "da mũ" anaa "adwuma wom" nko ara na wɔkenkan.',
-      ad: 'Daa no, dwumadie no din nna adi wɔ amaneɛbɔ no mu; ɛka sɛ "{etkinlik}". Wobɛtumi apaw sɛ wɔnkyerɛ din no; sɛ woyɛ saa a, ebetumi ada adi wɔ skrin a wato mu so ne wɔɔkye, nsabɔ anaa app afoforo a ɛkyerɛ amaneɛbɔ mu nso. Wɔmfa din no nni dwuma wɔ nne kenkan anaa alaam ankasa skrin so da.',
-      cihaz: 'Biribiara si wɔ afidie yi so nko ara. Wɔnkora wo kalenda nsɛm, wɔnsie bi nkora, na wɔmfa nkɔ baabiara.',
-      kapatma: 'Wobɛtumi adum kɔkɔbɔ no berɛ biara; wobɛtumi ayi kalenda kwan no nso wɔ sistem nhyehyɛe mu.',
-    },
-    vazgecin: 'Gyae',
-    baslik: 'Wobɛma kwan ma wɔakenkan wo kalenda?',
-    altBaslik: 'Ɛhia ma kalenda nhyiamu kɔkɔbɔ',
-    aciklama:
-      'Sɛ yɛbɛbɔ wo kɔkɔ ntɛm sɛ dwumadie bi rennya berɛ kakra mma wo ansa na Nyamefrɛ berɛ aba awieɛ a, ɛsɛ sɛ yɛhwɛ kalenda a ɛwɔ wo afidie so.',
-    izinNotu: 'Sɛ wopene so a, sistem no bɛbisa wo kalenda kwan.',
-    vazgec: 'Gyae',
-    kabulEtiketi: 'Mepene so, bisa kalenda kwan',
-    kabul: 'Mepene so',
-  },
   cakisma: {
     yonGerekce: 'Kɔkɔbɔ no ba ansa na wo dwumadie ahyɛ ase; ne berɛ gyina dwumadie no berɛ so.',
     baslik: 'Kalenda nhyiamu',
@@ -52,9 +35,6 @@ export const takvim: Sozluk['takvim'] = {
     takvimListeHata: 'Wɔantumi ankenkan kalenda no.',
     yakinEtkinlik: 'Dwumadi wɔ nnafua 7 mu: {n}',
     yakinEtkinlikYok: 'Dwumadi biara nni nnafua 7 mu',
-    izinYokBaslik: 'Wɔamfa kalenda kwan amma',
-    izinYokTekrar: 'Kɔkɔbɔ no hia kalenda kwan ansa na ayɛ adwuma. Wobɛtumi apaw "Allow" wɔ kwan mfensere no mu.',
-    izinYokAyarlar: 'Kɔkɔbɔ no hia kalenda kwan ansa na ayɛ adwuma. Wobɛtumi de ama wɔ app nhyehyɛe mu wɔ Permissions > Calendar ase.',
   },
   bilesen: {
     bildirimiKapatin: 'Yi nkra no',
@@ -177,13 +157,6 @@ export const takvim: Sozluk['takvim'] = {
     ekleyin: cogul({ one: 'Fa ka kalenda ho (da {n})', other: 'Fa ka kalenda ho (nna {n})' }),
     silin: 'Popa dwumadie',
     bilgi: 'Berɛ biara a wode bɛka ho no, wɔpopa app yi dwumadie dada no na wɔsan kyerɛw.',
-    rizaBaslik: 'Kwan a ɛkɔ wo kalenda mu',
-    rizaMaddeler: {
-      ekler: 'Ɛde Nyamefrɛ mmerɛ ka kalenda a woapaw no ho.',
-      siler: 'Ɛpopa dwumadie a ɛno ara de kaa ho nko ara.',
-      cihaz: 'Biribiara tena wo afidie so.',
-    },
-    simdiDegil: 'Ɛnnɛ deɛ, daabi',
     eklendi: 'Wɔde aka wo kalenda ho',
     vakitlerinizTakvimde: 'Wo Nyamefrɛ mmerɛ wɔ wo kalenda mu.',
     eklenecekYok: 'Nyamefrɛ biara nni hɔ a wɔde bɛka ho; bue baako wɔ soro hɔ.',

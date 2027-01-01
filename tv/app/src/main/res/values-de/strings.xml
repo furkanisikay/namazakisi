@@ -198,4 +198,7 @@
     <string name="tesbih_subhanallah">Subhanallah</string>
     <string name="tesbih_elhamdulillah">Alhamdulillah</string>
     <string name="tesbih_allahuekber">Allahu akbar</string>
+    <string name="izin_baslik">Gebetszeiten für Ihren Ort</string>
+    <string name="izin_cumle">Ihr Standort wird für die Gebetszeiten und die Qibla verwendet.</string>
+    <string name="izin_devam">Weiter</string>
 </resources>

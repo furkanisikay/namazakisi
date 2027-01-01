@@ -3,23 +3,6 @@ import type { Sozluk } from '../tr';
 
 export const takvim: Sozluk['takvim'] = {
   etkinlikBasligi: '{ad}-bön',
-  riza: {
-    maddeler: {
-      saatler: 'Bara start- och sluttiderna för händelserna i dina kalendrar, och om de är ”heldag” eller ”upptagen”, läses.',
-      ad: 'Som standard visas inte händelsens namn i aviseringen; det står ”{etkinlik}”. Du kan välja att visa namnet; gör du det kan det även synas på låsskärmen och i klockor, armband eller liknande appar som speglar aviseringar. Namnet används aldrig vid uppläsning eller på skärmen för det riktiga alarmet.',
-      cihaz: 'Allt sker bara på den här enheten. Din kalenderinformation lagras inte, säkerhetskopieras inte och skickas inte någonstans.',
-      kapatma: 'Du kan stänga av varningen när som helst; du kan också återkalla kalenderbehörigheten i systeminställningarna.',
-    },
-    vazgecin: 'Avbryt',
-    baslik: 'Tillåta att din kalender läses?',
-    altBaslik: 'Behövs för varningar om kalenderkrockar',
-    aciklama:
-      'För att i förväg varna dig när en händelse lämnar mycket lite tid innan en bönetid slutar behöver vi titta på kalendrarna på din enhet.',
-    izinNotu: 'När du godkänner ber systemet dig om kalenderbehörighet.',
-    vazgec: 'Avbryt',
-    kabulEtiketi: 'Jag godkänner, begär kalenderbehörighet',
-    kabul: 'Jag godkänner',
-  },
   cakisma: {
     yonGerekce: 'Varningen kommer före din händelse; när den kommer beror på händelsens tid.',
     baslik: 'Kalenderkrock',
@@ -51,9 +34,6 @@ export const takvim: Sozluk['takvim'] = {
     takvimListeHata: 'Kunde inte läsa kalendrarna.',
     yakinEtkinlik: 'Händelser inom 7 dagar: {n}',
     yakinEtkinlikYok: 'Inga händelser inom 7 dagar',
-    izinYokBaslik: 'Kalenderbehörighet beviljades inte',
-    izinYokTekrar: 'Varningarna behöver kalenderbehörighet för att fungera. Du kan välja ”Tillåt” i behörighetsfönstret.',
-    izinYokAyarlar: 'Varningarna behöver kalenderbehörighet för att fungera. Du kan ge den i appinställningarna under Behörigheter > Kalender.',
   },
   bilesen: {
     bildirimiKapatin: 'Stäng meddelandet',
@@ -176,13 +156,6 @@ export const takvim: Sozluk['takvim'] = {
     ekleyin: cogul({ one: 'Lägg till i kalendern ({n} dag)', other: 'Lägg till i kalendern ({n} dagar)' }),
     silin: 'Radera händelser',
     bilgi: 'Varje gång du lägger till raderas appens gamla händelser och skrivs på nytt.',
-    rizaBaslik: 'Åtkomst till din kalender',
-    rizaMaddeler: {
-      ekler: 'Lägger till bönetider i den kalender du väljer.',
-      siler: 'Raderar bara de händelser som den har lagt till.',
-      cihaz: 'Allt stannar på din enhet.',
-    },
-    simdiDegil: 'Inte nu',
     eklendi: 'Tillagt i kalendern',
     vakitlerinizTakvimde: 'Dina bönetider finns i kalendern.',
     eklenecekYok: 'Inga böner att lägga till; slå på en ovan.',

@@ -123,7 +123,6 @@ export const cihaz: Sozluk['cihaz'] = {
     eklenmedi: 'Goşulmady. Kody täzeläp, gaýtadan synanyşyp bilersiňiz.',
     yabanciKod: 'Bu QR kod Namaz Akışı-na degişli däl. Beýleki enjamda “Bu enjamda kod görkeziň” bölümini açyň.',
     tvKodu: 'Bu kod telewizora degişli. Telewizory Enjamlarym › Telewizor goşuň bölüminden goşuň.',
-    kameraIzni: 'Kody skanirlemek üçin kamera rugsady gerek. Telefonyňyzyň sazlamalarynda kamerany açyň.',
     kameraYok: 'Bu enjamda kamera açylmady.',
     agYokIkisi: 'Bu enjam ýerli tora birikmedik ýaly. Iki enjam hem şol bir Wi-Fi-da bolmaly.',
     ekleyinDokunun: '{ad} enjamynda “Goşuň” düwmesine basyň…',
@@ -164,7 +163,6 @@ export const cihaz: Sozluk['cihaz'] = {
       eskiTv:
         'Telewizordaky Namaz Akışı könelipdir. Ony telewizordaky Google Play-den täzeläň; oňa çenli ýerleşişiňizi aşakdaky 7 sanly kod bilen geçirip bilersiňiz.',
       tarayiciYok: 'Bu telefonda kamera açylmady. Aşakdaky 7 sanly kody telewizorda giriziň.',
-      kameraIzniYok: 'Kody skanirlemek üçin kamera rugsady gerek. Telefonyňyzyň sazlamalarynda kamerany açyň ýa-da aşakdaky 7 sanly kody telewizorda giriziň.',
     },
     eklendiErisim: '{ad} goşuldy',
     giris:

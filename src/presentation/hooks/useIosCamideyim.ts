@@ -8,6 +8,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { AppState } from 'react-native';
 import * as Location from 'expo-location';
+import { izinAl } from '../components/izin/izinAl';
 import { useAppSelector } from '../store/hooks';
 import { kullaniciYeriKimligi, VARSAYILAN_CAMIDEYIM_AYARLARI, type CamideyimAyarlari } from '../../core/cami/camideyimAyarlari';
 import { KULLANICI_YERI_ALAN_M, type YerKaydi } from '../../core/cami/camiTipleri';
@@ -81,8 +82,7 @@ export function useIosCamideyim(): CamideyimDurumu {
 
     const bulundugumYeriEkle = useCallback(async (): Promise<boolean> => {
         try {
-            const izin = await Location.getForegroundPermissionsAsync();
-            if (izin?.status !== 'granted' && (await Location.requestForegroundPermissionsAsync())?.status !== 'granted') return false;
+            if (!(await izinAl('konum'))) return false;
             const konum = await Location.getCurrentPositionAsync({ accuracy: Location.Accuracy.High });
             if (!konum?.coords) return false;
             await yerEkle({ lat: konum.coords.latitude, lng: konum.coords.longitude });

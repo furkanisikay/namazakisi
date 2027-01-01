@@ -96,7 +96,7 @@ describe('NamazdaSessizIosSayfasi', () => {
         const ekran = render(<NamazdaSessizIosSayfasi />);
         await waitFor(() => expect(ekran.getByTestId('cami-yok')).toBeTruthy());
     });
-    it('camiye giriş/çıkış anahtarı: açınca kaydeder, izin yoksa nedenini ve ayar düğmesini gösterir', async () => {
+    it('camiye giriş/çıkış anahtarı: açınca kaydeder, izin yoksa nedenini gösterir, düğme yeniden ister', async () => {
         const ekran = render(<NamazdaSessizIosSayfasi />);
         expect(ekran.getByText('Çıkınca "Kıldınız mı?" diye sorulsun')).toBeTruthy();
         expect(ekran.queryByTestId('cami-bildirimi-izin')).toBeNull();
@@ -104,12 +104,11 @@ describe('NamazdaSessizIosSayfasi', () => {
         expect(mockCamiBildirimi.degistir).toHaveBeenCalledWith(true);
 
         Object.assign(mockCamiBildirimi, { acik: true, sorun: 'izin' });
-        const ayar = jest.spyOn(Linking, 'openSettings').mockResolvedValue(undefined);
+        mockCamiBildirimi.degistir.mockClear();
         ekran.rerender(<NamazdaSessizIosSayfasi />);
         expect(ekran.getByText('Konum izni "Her zaman" değil; uygulama kapalıyken camide olduğunuz anlaşılamaz.')).toBeTruthy();
         fireEvent.press(ekran.getByTestId('cami-bildirimi-izin-ac'));
-        expect(ayar).toHaveBeenCalled();
-        ayar.mockRestore();
+        expect(mockCamiBildirimi.degistir).toHaveBeenCalledWith(true);
 
         // Konum alınamadıysa izin değil konum söylenir.
         Object.assign(mockCamiBildirimi, { sorun: 'konum' });

@@ -49,9 +49,6 @@ export const kible: Sozluk['kible'] = {
     izinMetin:
       'Taleefankaaga si toos ah u qabo oo hareerahaaga eeg; calaamadda Kacbadu waxay ka muuqanaysaa jihada Qiblada. Tani waxay u baahan tahay oggolaanshaha kamaradda; sawirka lama duubo mana ka baxo taleefankaaga.',
     kamerayiAcin: 'Shid kamaradda',
-    izinKapaliBaslik: 'Oggolaanshaha kamaradda waa dansan yahay',
-    izinKapaliMetin: 'Waxaad ka oggolaan kartaa gelitaanka kamaradda Dejinta si aad u hesho muuqaalka kamaradda. Jiheeyuhu la\'aanteed wuu shaqeeyaa.',
-    ayarlariAcin: 'Fur Dejinta',
     acilamadiBaslik: 'Kamaradda lama furi karin',
     acilamadiMetin: 'Kamaradda hadda lama heli karo. Waxaad Qiblada ku heli kartaa jiheeyaha.',
     hesaplaniyor: 'Jihada waa la raadinayaa…',
