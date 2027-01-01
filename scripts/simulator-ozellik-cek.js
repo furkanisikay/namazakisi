@@ -636,9 +636,15 @@ async function sahurdaAc(dk) {
             s.idb('ui', 'button', 'HOME');
             await bekle(3000);
             s.simctl('location', UDID || 'booted', 'set', MESCIT);
-            const yer = await bildirimiBekle(/Camidesiniz/i, 6 * 60000, 'cami girisi (uygulama kapali)', '91-cami-ani-giris');
-            if (!yer) return;
-            if (!(await merkezdeAc(/Camidesiniz/i))) return;
+            // Giris bildirimi sessizdir (bant yok) ve 3 dk kalinca duser: yalniz Bildirim Merkezi'nde gorunur.
+            await bekle(4 * 60000);
+            s.idb('ui', 'swipe', '100', '2', '100', '800', '--duration', '0.6');
+            await bekle(2500);
+            const yer = yaziBul(/Camidesiniz/i);
+            cek('91-cami-ani-giris');
+            if (!yer) return console.error('  UYARI: Bildirim Merkezinde Camidesiniz yok');
+            s.idb('ui', 'tap', ...yer, '--duration', '1.5');
+            await bekle(6000);
             cek('92-cami-ani-dugmeler');
             const kildim = yaziBul(new RegExp(`^${m('Kıldım')}$`, 'i'));
             if (!kildim) return;
