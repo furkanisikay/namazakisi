@@ -314,7 +314,7 @@ const SETLER = {
                 zemin: 'acik',
                 vakit: 2,
                 kaynak: ['yatay-01-bugun.png'],
-                yakin: { x: 0.172, y: 0.402, w: 0.266, h: 0.358, genislik: 0.24, ust: 0.395, yer: 'sol', kay: 0.155 },
+                yakin: { x: 0.172, y: 0.283, w: 0.266, h: 0.491, genislik: 0.24, ust: 0.285, yer: 'sol', kay: 0.155 },
                 iddialar: ['ipad'],
             }),
             kare('02-muhafiz', {
@@ -685,7 +685,7 @@ const IPUCLARI = {
     iphone: {
         '01-muhafiz': { metin: 'Vakit daraldıkça sıklaşır', hedef: { x: 0.762, y: 0.553 }, dilHedef: { en: { x: 0.762, y: 0.578 } }, yon: 'sol' },
         '02-sabah': { metin: 'Her sabah\nvakte göre kayar', hedef: { x: 0.585, y: 0.43 }, yon: 'sag' },
-        '03-takvim': { metin: 'Toplantı vakti yutuyor', hedef: { x: 0.36, y: 0.775 }, yon: 'ust' },
+        '03-takvim': { metin: 'Toplantı vakti yutuyor', hedef: { x: 0.415, y: 0.775 }, yon: 'ust' },
         '05-saat': { metin: 'Bilekten işaretleyin', hedef: { x: 0.735, y: 0.739 }, yon: 'alt' },
         '07-kible': { metin: 'Yöne dönünce söyler', hedef: { x: 0.618, y: 0.705 }, yon: 'sol' },
         '08-kaza': { metin: 'Kıldıkça düşer', hedef: { x: 0.345, y: 0.43 }, yon: 'sag' },
