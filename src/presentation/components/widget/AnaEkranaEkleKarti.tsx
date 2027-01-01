@@ -21,15 +21,19 @@ const KUTULAR: { ad: KutuAdi; oran: number }[] = [
     { ad: 'ayet', oran: 300 / 180 },
 ];
 
+/** Son çizim: sayfaya dönünce kutu boş başlamaz, yenisi gelince değişir. */
+const sonResim: Partial<Record<KutuAdi, string>> = {};
+
 const KutuResmi: React.FC<{ ad: KutuAdi; oran: number; etiket: string }> = ({ ad, oran, etiket }) => {
     const renkler = useRenkler();
     const azalt = useHareketAzalt();
-    const [adres, setAdres] = React.useState<string | null>(null);
+    const [adres, setAdres] = React.useState<string | null>(sonResim[ad] ?? null);
     React.useEffect(() => {
         let iptal = false;
         kutuOnizlemesi(ad)
             .then((a) => {
-                if (!iptal) setAdres(a);
+                if (a) sonResim[ad] = a;
+                if (!iptal && a) setAdres(a);
             })
             .catch((e) => Logger.warn('AnaEkranaEkle', 'Kutu resmi alinamadi', e));
         return () => {
@@ -38,6 +42,7 @@ const KutuResmi: React.FC<{ ad: KutuAdi; oran: number; etiket: string }> = ({ ad
     }, [ad]);
     return (
         <View
+            testID={adres ? `kutu-resmi-${ad}` : undefined}
             accessible
             accessibilityRole="image"
             accessibilityLabel={etiket}

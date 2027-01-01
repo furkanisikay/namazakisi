@@ -14,8 +14,8 @@ appId: com.furkanisikay.namazakisi
     text: "(Saat ve widget|Watch and widgets)\\..*"
 - extendedWaitUntil:
     visible:
-      id: "kutu-ekle-genis"
-    timeout: 20000
+      id: "kutu-resmi-genis"
+    timeout: 30000
 - waitForAnimationToEnd:
     timeout: 4000
 - takeScreenshot: ozk/140-saat-ve-widget
@@ -23,6 +23,10 @@ appId: com.furkanisikay.namazakisi
     start: 85%, 25%
     end: 15%, 25%
     duration: 500
+- extendedWaitUntil:
+    visible:
+      id: "kutu-resmi-ayet"
+    timeout: 30000
 - waitForAnimationToEnd:
     timeout: 2000
 - takeScreenshot: ozk/141-kutular-devami
@@ -35,7 +39,9 @@ appId: com.furkanisikay.namazakisi
 - waitForAnimationToEnd:
     timeout: 5000
 - takeScreenshot: ozk/142-kutu-penceresi
-- pressKey: Back
+- tapOn: "(Add to home screen|Ana ekrana ekle)"
+- waitForAnimationToEnd:
+    timeout: 5000
 # Ikinci temada dugme zaten eklidir, satir "Eklendi" der.
 - tapOn:
     id: "hizli-ayar-dugme"
@@ -107,3 +113,27 @@ appId: com.furkanisikay.namazakisi
 - waitForAnimationToEnd:
     timeout: 6000
 - takeScreenshot: ozk/149-yedek-paylasim
+# Eklenen kutu ve dugme telefonda: kutu ana ekranin ilk bos sayfasina duser.
+- pressKey: Home
+- waitForAnimationToEnd:
+    timeout: 4000
+- takeScreenshot: ozk/155-ana-ekran
+- swipe:
+    start: 90%, 45%
+    end: 10%, 45%
+    duration: 400
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: ozk/156-ana-ekran-ikinci
+- swipe:
+    start: 50%, 1%
+    end: 50%, 80%
+    duration: 400
+- swipe:
+    start: 50%, 20%
+    end: 50%, 90%
+    duration: 400
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: ozk/157-hizli-ayar-paneli
+- pressKey: Home

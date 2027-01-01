@@ -351,8 +351,9 @@ export const IceAktarmaSihirbaziSayfasi: React.FC<IceAktarmaProps> = ({ route })
           key={i}
           style={[
             styles.nokta,
+            { backgroundColor: renkler.sinir },
             i === noktaIndeks && [styles.noktaAktif, { backgroundColor: renkler.birincil }],
-            i < noktaIndeks && styles.noktaTamamlandi,
+            i < noktaIndeks && { backgroundColor: renkler.birincil },
           ]}
         />
       ))}
@@ -529,7 +530,8 @@ export const IceAktarmaSihirbaziSayfasi: React.FC<IceAktarmaProps> = ({ route })
         ) : (
           <View style={styles.geriButon} />
         )}
-        {renderNoktalar()}
+        {/* Dosyaya dokunarak gelen ilk adımları atlar; nokta sayısı yanıltırdı. */}
+        {gelenUri ? null : renderNoktalar()}
         <View style={styles.geriButon} />
       </View>
 

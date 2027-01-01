@@ -21,9 +21,8 @@ export const styles = StyleSheet.create({
 
   // ── İlerleme noktaları ──
   noktaKapsayici: { flexDirection: 'row', gap: 5, alignItems: 'center' },
-  nokta: { width: 7, height: 7, borderRadius: 3.5, backgroundColor: '#e5e7eb' },
+  nokta: { width: 7, height: 7, borderRadius: 3.5 },
   noktaAktif: { width: 20 },
-  noktaTamamlandi: { backgroundColor: '#10b981' },
 
   // ── İçerik ──
   icerikAlani: { flex: 1, paddingHorizontal: 24 },
@@ -32,7 +31,7 @@ export const styles = StyleSheet.create({
   merkezliIcerik: { flex: 1, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 16 },
 
   // ── Buton alanı ──
-  butonAlani: { paddingHorizontal: 24, paddingBottom: 44, gap: 8, alignItems: 'center' },
+  butonAlani: { paddingHorizontal: 24, paddingTop: 12, paddingBottom: 44, gap: 8, alignItems: 'center' },
   buton: {
     flexDirection: 'row', alignItems: 'center', justifyContent: 'center',
     paddingVertical: 16, borderRadius: 14, gap: 9, width: '100%',
