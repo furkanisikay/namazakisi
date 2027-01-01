@@ -178,6 +178,16 @@ yukari_kaydir
 yukari_kaydir
 kare 12-gun-alti 1 || true
 
+# --- 27 / 28: bildirim izni aciklamasi, ardindan sistem penceresi (izin sonra geri verilir) ---
+adb shell pm revoke "$PAKET" android.permission.POST_NOTIFICATIONS || true
+ana_ac
+if hazir_bekle '^Devam'; then
+  kare 27-izin-aciklama 1 || true
+  dokun_desen '^Devam' && { kare 28-izin-penceresi 3 || true; }
+fi
+adb shell am force-stop "$PAKET"
+adb shell pm grant "$PAKET" android.permission.POST_NOTIFICATIONS || true
+
 # --- 03: "Kıldım" (su anki vakit kilinmamis tohumlandi) — tek dokunus, dua ve "Geri al" ---
 ana_ac
 if dokun_desen 'kıldım olarak işaretleyin'; then

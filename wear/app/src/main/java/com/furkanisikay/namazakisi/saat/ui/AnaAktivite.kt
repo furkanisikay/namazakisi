@@ -159,7 +159,7 @@ class AnaAktivite : ComponentActivity() {
         val camiDepo = CamiDurumDeposu(this)
         lifecycle.addObserver(AmbientLifecycleObserver(this, ambientGeriCagrisi))
         // Ekran görüntüsü hattı açıklama ekranına takılmasın.
-        izinAnlatildi = ekranGoruntusuKipi || izinTercihi.getBoolean(ANLATILDI, false)
+        izinAnlatildi = izinTercihi.getBoolean(ANLATILDI, false)
         setContent {
             var surum by remember { mutableIntStateOf(0) }
             val kapsam = rememberCoroutineScope()

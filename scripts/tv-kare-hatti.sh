@@ -86,6 +86,15 @@ tus "$ILERI" 0.5
 tus KEYCODE_DPAD_CENTER 3
 kare 02-sehir-ara 0 || true
 adb shell am force-stop "$PAKET"
+# "Şehrimi bul" -> konum aciklamasi -> televizyonun izin penceresi
+adb shell am start -W -n "$PAKET/$SINIF.ui.PanoActivity" --es an "$IKINDI"
+sleep 8
+tus "$ILERI" 0.5
+tus KEYCODE_DPAD_CENTER 3
+kare 02b-konum-aciklama 0 || true
+tus KEYCODE_DPAD_CENTER 3
+kare 02c-konum-penceresi 0 || true
+adb shell am force-stop "$PAKET"
 adb shell am start -W -n "$PAKET/$SINIF.ui.PanoActivity" --es an "$IKINDI"
 sleep 8
 tus KEYCODE_DPAD_CENTER 2
