@@ -55,6 +55,7 @@ import {
   iceAktarmayiUygula,
   durumuSifirla,
 } from '../../../store/yedeklemeSlice';
+import { kutlamalariTemizle } from '../../../store/seriSlice';
 import { zarfiCoz, mevcutVeriyiTopla } from '../../../../domain/services/YedeklemeServisi';
 import { farkCikar, telefonBosMu } from '../../../../domain/services/YedekBirlestirmeServisi';
 import { Logger } from '../../../../core/utils/Logger';
@@ -164,9 +165,11 @@ export const IceAktarmaSihirbaziSayfasi: React.FC<IceAktarmaProps> = ({ route })
   // ─── Çıkış ───────────────────────────────────────────────────────────────
 
   const sihirbazdanCik = useCallback(() => {
+    // Geri gelen seviye ve rozetler yeni kazanılmadı; kutlanmaz.
+    if (durum === 'tamam') dispatch(kutlamalariTemizle());
     dispatch(durumuSifirla());
     navigation.goBack();
-  }, [dispatch, navigation]);
+  }, [dispatch, navigation, durum]);
 
   const buguneGec = useCallback(() => {
     sihirbazdanCik();

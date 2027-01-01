@@ -52,6 +52,7 @@ jest.mock('../../../../store/hooks', () => ({
   useAppDispatch: jest.fn(),
   useAppSelector: jest.fn(),
 }));
+jest.mock('../../../../store/seriSlice', () => ({ kutlamalariTemizle: () => ({ type: 'seri/kutlamalariTemizle' }) }));
 jest.mock('../../../../store/yedeklemeSlice', () => ({
   iceAktarmayiUygula: jest.fn((arg) => ({ type: 'yedekleme/iceAktar', payload: arg })),
   durumuSifirla: jest.fn(() => ({ type: 'yedekleme/durumuSifirla' })),
@@ -315,6 +316,8 @@ describe('IceAktarmaSihirbaziSayfasi', () => {
     fireEvent.press(e.getByText('Bugüne geçin'));
     expect(mockNavigation.goBack).toHaveBeenCalled();
     expect(kok.navigate).toHaveBeenCalledWith('AnaSayfa');
+    // NÖBETÇİ: yedekle geri gelen seviye ana ekranda "yeni seviye" diye kutlanmaz.
+    expect(mockDispatch).toHaveBeenCalledWith({ type: 'seri/kutlamalariTemizle' });
   });
 
   it('NÖBETÇİ: dokunulan dosya sınırı aşıyorsa belleğe alınmaz', async () => {

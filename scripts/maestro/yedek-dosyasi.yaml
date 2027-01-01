@@ -41,18 +41,6 @@ appId: com.furkanisikay.namazakisi
       - tapOn: "Bugüne geçin"
       - waitForAnimationToEnd:
           timeout: 6000
-      # Geri gelen kayitla kazanilan rozetlerin kutlamasi ana ekranda acilir.
-      - repeat:
-          times: 4
-          while:
-            visible:
-              id: "kutlama-devam"
-          commands:
-            - takeScreenshot: ozk/154-geri-yukleme-kutlamasi
-            - tapOn:
-                id: "kutlama-devam"
-            - waitForAnimationToEnd:
-                timeout: 3000
       - takeScreenshot: ozk/153-geri-yuklenen-ana-ekran
-      # Ana ekran bugunde acilmali; ileriki gunde vakit karti (kalan sure) yoktur.
+      # Ana ekran bugunde, ustunde kutlama penceresi olmadan acilmali.
       - assertVisible: "Kalan süre"
