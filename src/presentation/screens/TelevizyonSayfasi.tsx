@@ -21,7 +21,7 @@ import { useRenkler } from '../../core/theme';
 import { useAppSelector } from '../store/hooks';
 import { konumMetniHesapla } from '../../core/ayarlar/konumMetni';
 import { koduBicimle, konumuKodla } from '../../core/tv/eslemeKodu';
-import { eslesmeQrCoz, tvQrSurumu, type EslesmeQr } from '../../core/cihazAgi/eslesme';
+import { eslesmeQrAlanlari, eslesmeQrCoz, tvQrSurumu, type EslesmeQr } from '../../core/cihazAgi/eslesme';
 import { TvEslemeServisi } from '../../domain/services/TvEslemeServisi';
 import { esles, type EslesmeSonucu } from '../../domain/services/CihazEslesmeServisi';
 import { TvSenkronServisi } from '../../domain/services/TvSenkronServisi';
@@ -31,7 +31,7 @@ import type { TvDerinParametreleri } from '../../navigation/ayarlarEkranlari';
 import { bicim, metin } from '../../core/dil/aktifDil';
 import { useMetin } from '../hooks/useMetin';
 
-type Hata = Exclude<EslesmeSonucu, 'onay' | 'iptal'> | 'gecersizQr' | 'cihazKodu' | 'eskiTv' | 'tarayiciYok' | 'kameraIzniYok';
+type Hata = Exclude<EslesmeSonucu, 'onay' | 'iptal'> | 'gecersizQr' | 'eskiTv' | 'tarayiciYok' | 'kameraIzniYok';
 
 /** Hata cümlesi (sözlük `cihaz.tv.hata`); ulaşılamadıysa iPhone'a yerel ağ izni notu eklenir. */
 function hataMetni(hata: Hata): string {
@@ -44,7 +44,7 @@ type Rota = { params?: TvDerinParametreleri };
 export const TelevizyonSayfasi: React.FC = () => {
     const renkler = useRenkler();
     const m = useMetin().cihaz.tv;
-    const navigation = useNavigation() as unknown as { navigate: (ekran: string) => void; setParams?: (p: object) => void };
+    const navigation = useNavigation() as unknown as { navigate: (ekran: string) => void; replace: (ekran: string, p: object) => void; setParams?: (p: object) => void };
     const route = useRoute() as unknown as Rota;
     const konum = useAppSelector((s) => s.konum);
 
@@ -101,14 +101,15 @@ export const TelevizyonSayfasi: React.FC = () => {
             return;
         }
         if (qr.tur !== 'tv') {
-            setDurum('hata');
-            setHata('cihazKodu');
+            // Kod doğru, sayfa yanlış: öbür sayfa aynı kodla açılır. `replace`: iki sayfa birlikte
+            // açık kalırsa iPhone'da tarayıcı olayını ikisi de dinler.
+            navigation.replace('CihazEkle', eslesmeQrAlanlari(okunan));
             return;
         }
         setHata(null);
         setDurum('hazir');
         setOnayBekleyen(qr);
-    }, []);
+    }, [navigation]);
 
     const eslestir = useCallback(
         async (qr: EslesmeQr) => {

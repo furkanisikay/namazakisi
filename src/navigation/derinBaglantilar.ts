@@ -12,6 +12,8 @@
  *   kökü durur ki geri tuşu boşa düşmesin)
  * - `namazakisi://tv?v=1&a=…&p=…&k=…` → Ayarlar > Cihazlarım > TV ekleyin; TV ekranındaki QR'ın
  *   kendisidir (iPhone kamerası doğrudan açar), sayfa konumu TV'ye gönderir
+ * - `namazakisi://cihaz?v=2&…` → Ayarlar > Cihaz ekleyin; öbür telefon ya da tabletteki kare
+ *   kodun kendisidir, sayfa yalnız bağlantı onayını açar
  * - `namazakisi://kildim` → bir EKRAN değil, EYLEMDİR: içinde bulunulan vakti kılındı
  *   olarak işaretler. Navigasyondan `filter` ile dışlanır, `useKildimDerinBaglantisi`
  *   işler. Android kısayolu ise uygulamayı hiç açmadan native `KildimKisayolActivity`
@@ -41,6 +43,7 @@ type AyarlarDerinParamList = {
     AyarlarAna: undefined;
     CamideyimAyarlari: undefined;
     TelevizyonAyarlari: undefined;
+    CihazEkle: undefined;
     GununAyeti: undefined;
     /** Bağlantısı yok; cuma hatırlatması ve hutbe sorusu açar (`useBildirimGezinmesi`). */
     CumaHutbesi: { tarih?: string } | undefined;
@@ -66,6 +69,8 @@ const AYARLAR_YOLLARI: PathConfig<AyarlarDerinParamList> = {
         CamideyimAyarlari: 'camideyim',
         // TV QR'ı (iPhone kamerası): sorgu alanları sayfa parametresi olur, sayfa doğrular.
         TelevizyonAyarlari: 'tv',
+        // Telefon ↔ tablet kare kodu; aynı kural, sayfa yalnız onay sorar.
+        CihazEkle: 'cihaz',
         // Günün ayeti widget'ına dokunma (Android ve iOS widget'ı aynı adresi açar).
         GununAyeti: 'gunun-ayeti',
     },

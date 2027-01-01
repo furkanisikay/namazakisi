@@ -62,6 +62,12 @@ describe('ekran eşlemesi', () => {
         expect(sekme?.state?.routes.map((r) => r.name)).toEqual(['AyarlarAna', 'CamideyimAyarlari']);
     });
 
+    it('cihaz kare kodu → Ayarlar yığını, sorgu alanları sayfaya parametre olur', () => {
+        const sekme = durum('cihaz?v=2&a=192.168.1.5&p=47555&d=Salon%20tableti')?.routes[0].state?.routes[0];
+        expect(sekme?.state?.routes.map((r) => r.name)).toEqual(['AyarlarAna', 'CihazEkle']);
+        expect(sekme?.state?.routes[1].params).toEqual({ v: '2', a: '192.168.1.5', p: '47555', d: 'Salon tableti' });
+    });
+
     it('gunun-ayeti (widget dokunuşu) → Ayarlar yığını, altında AyarlarAna', () => {
         const sekme = durum('gunun-ayeti')?.routes[0].state?.routes[0];
         expect(sekme?.name).toBe('Ayarlar');

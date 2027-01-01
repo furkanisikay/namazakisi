@@ -1,0 +1,28 @@
+# tohum: esitleme
+# hazirlik: guc-tasarrufu
+# profil: telefon
+# Kisa yollar: pil rehberindeki dugme uygulamanin Pil sayfasini dogrudan acar (uygulama bilgisi degil);
+# telefon/tablet kare kodunun baglantisi yalniz onay penceresini acar (adres ve sir ornektir).
+appId: com.furkanisikay.namazakisi
+---
+- runFlow: _ayarlar.yaml
+- extendedWaitUntil:
+    visible:
+      id: "sistem-durumu-cipi"
+    timeout: 15000
+- tapOn:
+    id: "sistem-durumu-cipi"
+- extendedWaitUntil:
+    visible:
+      id: "pil-rehberi"
+    timeout: 10000
+- takeScreenshot: ozk/120-pil-rehberi
+- tapOn: "(Ayarları açın|Open settings)"
+- waitForAnimationToEnd:
+    timeout: 6000
+- takeScreenshot: ozk/121-pil-sayfasi
+- openLink: "namazakisi://cihaz?v=2&a=192.168.1.50&p=47555&i=0123456789abcdef&s=AwoRGB8mLTQ7QklQV15lbHN6gYiPlp2kq7K5wMfO1dw&d=Salon%20tableti&t=tablet"
+- extendedWaitUntil:
+    visible: ".*Salon tableti.*"
+    timeout: 20000
+- takeScreenshot: ozk/122-cihaz-kodu-onayi

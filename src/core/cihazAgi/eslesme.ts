@@ -57,6 +57,9 @@ export function tvQrSurumu(metin: string | null | undefined): number | null {
     return Number.isInteger(v) ? v : null;
 }
 
+/** QR'ın sorgu alanları: derin bağlantının sayfaya verdiği parametrelerle aynı şekil. */
+export const eslesmeQrAlanlari = (metin: string): Record<string, string> => sorgu(DESEN.exec(metin.trim())?.[2] ?? '');
+
 export function eslesmeQrCoz(metin: string | null | undefined): EslesmeQr | null {
     const m = metin ? DESEN.exec(metin.trim()) : null;
     if (!m) return null;

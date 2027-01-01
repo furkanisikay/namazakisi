@@ -422,11 +422,11 @@ export async function pilOptimizasyonuMuafMi(): Promise<boolean | null> {
     }
 }
 
-export type AcilanPilEkrani = 'uygulama' | 'pil';
+export type AcilanPilEkrani = 'uygulamaPili' | 'uygulama' | 'pil';
 
 /**
- * Uygulama bilgisi ekranini acar (Pil → Kisitlanmamis); olmazsa pil
- * optimizasyonu listesini. Izin ISTEMEZ. Acilan ekrani dondurur; hicbiri
+ * Uygulamanin Pil sayfasini acar (Samsung'da ve acilmazsa uygulama bilgisini,
+ * o da olmazsa pil optimizasyonu listesini). Izin ISTEMEZ. Acilan ekrani dondurur; hicbiri
  * acilamazsa `null`. Asla firlatmaz. Samsung'un "Asla uyumayan" listesi BILINCLI
  * hedef degil: okunamayan ayri bir durumdur (PilAyarlari.kt).
  */
@@ -434,7 +434,7 @@ export async function pilAyarlariniAc(): Promise<AcilanPilEkrani | null> {
     if (Platform.OS !== 'android' || !ExpoCountdownNotification?.pilAyarlariniAc) return null;
     try {
         const sonuc = await ExpoCountdownNotification.pilAyarlariniAc();
-        return sonuc === 'pil' || sonuc === 'uygulama' ? sonuc : null;
+        return sonuc === 'uygulamaPili' || sonuc === 'uygulama' || sonuc === 'pil' ? sonuc : null;
     } catch {
         return null;
     }
