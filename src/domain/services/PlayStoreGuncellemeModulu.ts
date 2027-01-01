@@ -10,7 +10,7 @@ import { NativeModules, NativeEventEmitter, Platform } from 'react-native';
 const { PlayStoreGuncelleme } = NativeModules;
 
 /** Uygulamanın kurulum kaynağı */
-export type KurulumKaynagi = 'play_store' | 'sideload' | 'unknown';
+export type KurulumKaynagi = 'play_store' | 'baska_magaza' | 'sideload' | 'unknown';
 
 /** guncellemeDurumunuKontrolEt sonucu */
 export interface PlayStoreGuncellemeDurumu {
@@ -53,6 +53,7 @@ export const PlayStoreModulu = {
   /**
    * Uygulamanın hangi kaynaktan kurulduğunu döner.
    * "play_store" → Google Play Store
+   * "baska_magaza" → Huawei, Samsung gibi öbür mağazalar (güncellemeyi mağaza getirir)
    * "sideload"   → APK ile manuel kurulum (GitHub vb.)
    * "unknown"    → Tespit edilemedi
    */
