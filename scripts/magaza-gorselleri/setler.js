@@ -28,6 +28,7 @@
  * takvim, telefonSaat, ikiTelefon) | rozet / bildirim (uygulamanin GERCEK metni) |
  * kosul (gelecek ozellik: `--kosul` verilmeden uretilmez) | magazaDisi (galeri siniri).
  */
+const { MAGAZA_GUNU } = require('../mac-saati');
 
 /** Ham ekran goruntusu cihaz turleri: hangi boyutlar hangi cihaza aittir. */
 const CIHAZ_TURLERI = {
@@ -75,10 +76,10 @@ const ANDROID_OZEL_IDDIALAR = [
 const APPLE_WATCH_IDDIALARI = ['apple-watch-gosterim', 'apple-watch-hatirlatma', 'apple-watch-uyandirma'];
 
 /**
- * Kilit ekranindaki tarih KOSU GUNUNDEN uretilir (sabit metin kosu gunuyle celisiyordu).
+ * Kilit ekranindaki tarih, yanindaki cihaz kareleriyle ayni gundur (mac-saati.js > MAGAZA_GUNU).
  * Istanbul (UTC+3, yaz saati yok) takvim gunu; ay/gun adlari sabit tablodan (Intl'e baglanma).
  */
-function kosuGunuMetni(simdi = new Date()) {
+function magazaGunuMetni(simdi = new Date(`${MAGAZA_GUNU}T12:00:00+03:00`)) {
     const GUNLER = ['Pazar', 'Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi'];
     const AYLAR = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
     const d = new Date(simdi.getTime() + 3 * 3600 * 1000);
@@ -88,7 +89,7 @@ function kosuGunuMetni(simdi = new Date()) {
 /** Sabah alarmi ornegi: saat ve vaktin sonu Wear ve Apple Watch uyandirma kareleriyle AYNI (06:51 / 07:16). */
 const SABAH_ALARMI = {
     saat: '06:51',
-    tarih: kosuGunuMetni(),
+    tarih: magazaGunuMetni(),
     vakitAdi: 'Sabah',
     vaktinSonu: '07:16',
     baslik: 'Sabah · 25 dk kaldı ⏰',
@@ -312,7 +313,7 @@ const SETLER = {
                 zemin: 'acik',
                 vakit: 2,
                 kaynak: ['yatay-01-bugun.png'],
-                yakin: { x: 0.205, y: 0.42, w: 0.27, h: 0.37, genislik: 0.23, ust: 0.3, yer: 'sol' },
+                yakin: { x: 0.172, y: 0.402, w: 0.266, h: 0.35, genislik: 0.23, ust: 0.3, yer: 'sol' },
                 iddialar: ['ipad'],
             }),
             kare('02-muhafiz', {
@@ -327,14 +328,14 @@ const SETLER = {
                 zemin: 'acik',
                 vakit: 1,
                 kaynak: ['yatay-03-ayarlar-camideyim.png'],
-                yakin: { x: 0.41, y: 0.08, w: 0.585, h: 0.42, genislik: 0.36, ust: 0.33 },
+                yakin: { x: 0.41, y: 0.08, w: 0.585, h: 0.395, genislik: 0.36, ust: 0.33 },
                 iddialar: ['ios-camide-odak'],
             }),
             kare('04-kaza', {
                 ...ORTAK.kaza,
                 alt: 'Kalan borç ve her hareketin geçmişi yan yana.',
                 kaynak: ['yatay-04-kaza.png'],
-                yakin: { x: 0.185, y: 0.075, w: 0.255, h: 0.22, genislik: 0.26, ust: 0.3, yer: 'sol' },
+                yakin: { x: 0.166, y: 0.087, w: 0.235, h: 0.197, genislik: 0.26, ust: 0.3, yer: 'sol' },
             }),
             kare('05-seri', { ...ORTAK.seri, kaynak: ['yatay-05-ilerleme.png'] }),
             kare('06-ev-ekrani', {
@@ -760,4 +761,4 @@ SETLER['iphone-orta'] = { ...SETLER.iphone, boyut: { gen: 1206, yuk: 2622 } };
 /** Magaza mockup'larinin eski `--platform` adlari -> set. */
 const PLATFORM_SETI = { ios: 'iphone', ipad: 'ipad', android: 'play-telefon' };
 
-module.exports = { kosuGunuMetni, SETLER, CIHAZ_TURLERI, ANDROID_OZEL_IDDIALAR, APPLE_WATCH_IDDIALARI, PLATFORM_SETI, SABAH_ALARMI };
+module.exports = { magazaGunuMetni, SETLER, CIHAZ_TURLERI, ANDROID_OZEL_IDDIALAR, APPLE_WATCH_IDDIALARI, PLATFORM_SETI, SABAH_ALARMI };

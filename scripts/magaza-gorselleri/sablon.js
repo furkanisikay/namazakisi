@@ -118,7 +118,7 @@ function cerceve(tur, gorsel, gen, k, z, secenek = {}) {
     const tabletMi = tur === 'tablet' || tur === 'ipad' || tur === 'ipadYatay';
     const cerc = tabletMi ? (tur === 'tablet' ? 22 : 30) * k : 16 * k;
     // Android durum cubugu kenara dayali: buyuk yaricap "9:41"in ilk rakamini keser.
-    const yaricap = tabletMi ? (tur === 'tablet' ? 46 : 64) * k : secenek.yaricap || 96 * k;
+    const yaricap = tabletMi ? (tur === 'tablet' ? 46 : 24) * k : secenek.yaricap || 96 * k;
     return (
         `<div style="width:${gen}px;padding:${cerc}px;background:#0E0E11;border-radius:${yaricap + cerc}px;box-shadow:${golge}">` +
         ekran(yaricap).replace('height:' + (oran * 100).toFixed(3) + '%;', '') +
@@ -767,13 +767,15 @@ function yatay(kare, b, gorseller, cihazTuru) {
     const tvMi = cihazTuru === 'tv';
     const ust = yuk * (kare.alt ? 0.235 : 0.19);
     const altPay = yuk * 0.035;
-    const oran = g ? (g.boyut.yuk * (1 - (kare.kirpAlt || 0))) / g.boyut.gen : 0.6;
+    // iPadOS sag alt koseye pencere boyutlandirma tutamaci cizer: alt serit kesilir.
+    const kirpAlt = kare.kirpAlt ?? (cihazTuru === 'ipadYatay' ? 0.03 : 0);
+    const oran = g ? (g.boyut.yuk * (1 - kirpAlt)) / g.boyut.gen : 0.6;
     // Cerceve payi: TV'de ayaklik, tablette kenarlik.
     const ekstraYuk = tvMi ? 0.06 : 0.035;
     const cihazGen = Math.min(gen * 0.9, (yuk - ust - altPay) / (oran + ekstraYuk));
     const sol = (gen - cihazGen) / 2;
     const cihaz = g
-        ? `<div style="position:absolute;left:${sol}px;top:${ust}px">${cerceve(cihazTuru, g.url, cihazGen, k * 1.4, z, { boyut: g.boyut, kirpAlt: kare.kirpAlt })}</div>`
+        ? `<div style="position:absolute;left:${sol}px;top:${ust}px">${cerceve(cihazTuru, g.url, cihazGen, k * 1.4, z, { boyut: g.boyut, kirpAlt })}</div>`
         : '';
     let ek = '';
     if (kare.rozet)

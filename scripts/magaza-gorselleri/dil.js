@@ -9,6 +9,7 @@
  */
 const fs = require('fs');
 const path = require('path');
+const { MAGAZA_GUNU } = require('../mac-saati');
 
 const KLASOR = path.join(__dirname, 'metinler');
 
@@ -55,7 +56,7 @@ function t(tr, degerler) {
 
 /**
  * Kilit ekranindaki tarih (Istanbul takvim gunu). Turkcede sabit tablo (setler.js >
- * kosuGunuMetni); diger dillerde Intl (Node tam ICU tasir; bu betik cihazda kosmaz).
+ * magazaGunuMetni); diger dillerde Intl (Node tam ICU tasir; bu betik cihazda kosmaz).
  */
 function gunMetni(simdi, dil = etkin) {
     return new Intl.DateTimeFormat(dil, { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'Europe/Istanbul' }).format(simdi);
@@ -69,7 +70,7 @@ function yerellestir(nesne) {
         if (o && typeof o === 'object') {
             const yeni = {};
             for (const [k, v] of Object.entries(o)) {
-                if (k === 'tarih' && typeof v === 'string') yeni[k] = gunMetni(new Date());
+                if (k === 'tarih' && typeof v === 'string') yeni[k] = gunMetni(new Date(`${MAGAZA_GUNU}T12:00:00+03:00`));
                 else yeni[k] = gez(v, k);
             }
             return yeni;
