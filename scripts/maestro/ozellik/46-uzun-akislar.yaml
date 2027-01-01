@@ -1,0 +1,40 @@
+# tohum: ozellik
+# profil: telefon
+# Adimi cok olan ekranlarin bugunku halleri: saat ve widget, bileklik rehberi, geri yukleme.
+appId: com.furkanisikay.namazakisi
+---
+- runFlow: _ayarlar.yaml
+- runFlow:
+    file: _liste-kaydir.yaml
+    env:
+      HEDEF: "(Saat ve widget|Watch and widgets)\\..*"
+- tapOn:
+    text: "(Saat ve widget|Watch and widgets)\\..*"
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: ozk/130-saat-ve-widget
+- scrollUntilVisible:
+    element:
+      id: "bileklik-rehberi-baslik"
+    direction: DOWN
+    timeout: 60000
+- tapOn:
+    id: "bileklik-rehberi-baslik"
+- waitForAnimationToEnd:
+    timeout: 2000
+- scroll
+- takeScreenshot: ozk/131-bileklik-rehberi
+- pressKey: Back
+- runFlow:
+    file: _liste-kaydir.yaml
+    env:
+      HEDEF: "(Yedek ve eşitleme|Backup and sync)\\..*"
+- tapOn:
+    text: "(Yedek ve eşitleme|Backup and sync)\\..*"
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: ozk/132-yedek
+- tapOn: "(Yedekten geri yükleyin|Restore from.*)"
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: ozk/133-geri-yukleme
