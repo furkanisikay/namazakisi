@@ -140,4 +140,7 @@ Kaynak bağlantısının adresi sayfadan alınmaz, ekranda sabittir. Android'de 
 
 ## Televizyon
 - **Televizyon aynı `sayfa.html`'i kullanır**, kumanda katmanı `tv/rehber/`'dedir ve sayfadaki öğe adlarına bağlıdır. Kaynakta öğe adı ya da `M` metin yolu değişirse televizyonu da dene (kurallar: [wear-tv](wear-tv.md)).
-- `ayar.tv` açıkken sayfa çözünürlüğü yarıya kadar düşürür; yine yetişemezse `yavas` iletisini yollar.
+- **Yavaş televizyonda figür hazır karelerden oynar (`tv/rehber/hazir.js`):** kumaşı işlemci hesaplar (sunucuda kare başına 11 ms, ucuz televizyonda tahminen bunun 6-10 katı), çözünürlük düşürmek bunu hızlandırmaz. Üst üste iki ölçüm 90 ms'yi aşarsa sayfa `yavas` olayını atar, seçim cihazda saklanır (`hafif`). Hangi karenin gösterileceğini aynı hareket planı söyler; ses, geri sarma ve işaretler değişmez. Yakın bakış canlı çizilir, yanındaki cemaat çizilmez.
+- **Figür, kıyafet, oda ya da hareket verisi değişince kareleri yeniden çek:** `node scripts/rehber/kareler.cjs` (figür başına ~9 dk) → `tv/rehber/kare-*.bin`. Eski kareler hata vermez, eski figürü gösterir.
+- **Televizyonda WebView'a `MATCH_PARENT` ölçüsü verilir:** Compose içine ölçüsüz konan WebView sayfanın yüksekliğini 0 sayar; `bottom`/`inset` ile yerleşen her şey (sahne, kartlar) kaybolur, tarayıcıdaki denemede görünmez.
+- **Büyük paketleri (`ayetler.bin`) Kotlin'de düzenli ifadeyle açma:** JVM testinde geçer, cihazda eşleşmedi; `mealAc` tırnaklara bakar.

@@ -6,6 +6,7 @@ import android.os.Handler
 import android.os.Looper
 import android.util.Log
 import android.view.View
+import android.view.ViewGroup
 import android.webkit.JavascriptInterface
 import android.webkit.RenderProcessGoneDetail
 import android.webkit.WebResourceRequest
@@ -152,6 +153,8 @@ private class RehberSayfasi(
 
     @SuppressLint("SetJavaScriptEnabled")
     val web = WebView(context).apply {
+        // Ölçü verilmezse WebView sayfanın yüksekliğini 0 sayar: alta yaslanan her şey ve sahne kaybolur.
+        layoutParams = ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT)
         setBackgroundColor(AndroidRenk.TRANSPARENT)
         isFocusable = false
         importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_YES
@@ -176,6 +179,7 @@ private class RehberSayfasi(
             override fun onPageFinished(view: WebView, url: String) {
                 val stil = JSONObject.quote(metin("tv.css"))
                 view.evaluateJavascript("{const s=document.createElement('style');s.textContent=$stil;document.head.append(s)}", null)
+                view.evaluateJavascript(metin("hazir.js"), null)
                 view.evaluateJavascript(metin("tv.js"), null)
             }
 

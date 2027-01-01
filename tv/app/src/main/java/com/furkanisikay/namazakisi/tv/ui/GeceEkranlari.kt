@@ -118,7 +118,7 @@ fun TesrikEkrani(g: PanoGirdisi, rehber: (RehberHedefi) -> Unit, onGeri: () -> U
     val sira = g.ozel.tesrikSirasi(p.durum.tarih, p.durum.aktif)
     Box(Modifier.fillMaxSize()) {
         Sahne(SahneTarifi(R.drawable.sahne_bayram, CanliCizim.BAYRAM), p.simdi)
-        Column(Modifier.fillMaxSize().background(Color(0x80060A1C)).padding(start = 56.dp, top = 44.dp, end = 56.dp, bottom = 35.dp)) {
+        Column(Modifier.fillMaxSize().background(Color(0xA6060A1C)).padding(start = 56.dp, top = 44.dp, end = 56.dp, bottom = 35.dp)) {
             SahneYazisi(soz("ozelGun.tesrik"), 40.sp)
             SahneYazisi(soz("ozelGun.tesrikNeZaman"), 23.sp, Modifier.widthIn(max = 720.dp), satir = 2, agirlik = FontWeight.Medium, buyuk = false, enKucuk = .7f)
             Spacer(Modifier.height(12.dp))
@@ -154,7 +154,7 @@ fun NiyetEkrani(g: PanoGirdisi, gun: LocalDate, onGeri: () -> Unit) {
     SoruSahnesi(
         SahneTarifi(R.drawable.sahne_sahur, CanliCizim.SAHUR), stringResource(R.string.oruc_niyet), soz("rehber.sayfa.niyet.kalben"),
         listOf(Dugme(stringResource(R.string.tamam), R.drawable.ic_tamam, onGeri)),
-        onGeri = onGeri, ust = "${Bicim.tarih(gun, dil)}. $saatler".yerelRakam(),
+        onGeri = onGeri, ust = "${Bicim.tarih(gun, dil)}\n$saatler".yerelRakam(),
     )
 }
 

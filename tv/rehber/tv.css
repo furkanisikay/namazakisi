@@ -4,7 +4,7 @@
 html,body{width:960px;height:540px;overflow:hidden;background:#0c1a1d;cursor:none}
 body,body button{font-family:system-ui,sans-serif}body{display:block!important;color:#fff;-webkit-user-select:none;user-select:none}
 #cubuk,#sahne .kisi,.odak,#butun,#ipucu,.kumanda,#buyut,#panel .secimler,#panel .kucuk,#panel .duzey,#panel .ikili,#panel .ipnot,#panel #rek{display:none!important}
-#sahne{position:absolute!important;inset:0}
+#sahne{position:absolute!important;inset:0}#hazir{position:absolute;inset:0;width:100%;height:100%}#hazir[hidden]{display:none}
 #golge{position:absolute;inset:0;pointer-events:none;background:linear-gradient(var(--yon),rgba(var(--koyu),.97) 0,rgba(var(--koyu),.93) 36%,rgba(var(--koyu),.5) 50%,rgba(var(--koyu),0) 62%),linear-gradient(0deg,rgba(var(--koyu),.9) 0,rgba(var(--koyu),0) 30%);transition:opacity .4s}
 /* kılarken: telefondaki metin alanı, uzaktan okunacak boyda */
 #panel{position:absolute!important;inset:0;width:auto;height:auto!important;max-height:none!important;padding:34px 0 0!important;padding-inline-start:48px!important;background:none!important;box-shadow:none!important;margin:0!important;display:block!important;transition:opacity .3s;pointer-events:none}

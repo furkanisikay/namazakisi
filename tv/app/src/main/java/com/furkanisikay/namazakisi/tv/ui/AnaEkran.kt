@@ -209,7 +209,7 @@ fun AnaEkran(g: PanoGirdisi, yollar: AnaEkranYollari?) {
             Modifier
                 .fillMaxSize()
                 // Dünya ve ayet görünümünde şeridin arkası menü kapalıyken de koyulur: kum rengi ve ışıklı pencereler yazıyı yutar.
-                .yaziPerdesi(if (an == null && g.ayar.gorunum in PERDELI) maxOf(menuOrani, .7f) else menuOrani, sagdanSola)
+                .yaziPerdesi(if (an is An.Bayram || an == null && g.ayar.gorunum in PERDELI) maxOf(menuOrani, .7f) else menuOrani, sagdanSola)
                 .graphicsLayer {
                     alpha = 1f - .38f * gece
                     translationX = dx.dp.toPx() * .7f
@@ -491,8 +491,8 @@ private fun VakitGirdiYazisi(an: An.VakitGirdi, p: PanoAni, g: PanoGirdisi, yoll
     val nasil = Dugme(soz("ozelGun.nasilKilinir"), R.drawable.ic_rehber) { g.ayar.kapat(an); yollar?.rehber(null) }
     val tamam = Dugme(stringResource(R.string.tamam), R.drawable.ic_tamam) { g.ayar.kapat(an) }
     if (asama != GirisAsamasi.SAHNE) {
-        UstSatir(g.il.ad, stringResource(R.string.vakit_girdi, namazAdi(an.vakit)))
         if (asama == GirisAsamasi.OKU) EzanOkuma(ezan, an.vakit, halkali = !an.iftar) { asama = GirisAsamasi.DUA } else EzanDuasi(listOf(birlikte, nasil, tamam))
+        UstSatir(g.il.ad, stringResource(R.string.vakit_girdi, namazAdi(an.vakit)))
         return
     }
     UstSatir(g.il.ad)

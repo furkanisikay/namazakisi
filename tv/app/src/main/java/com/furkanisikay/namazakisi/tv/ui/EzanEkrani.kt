@@ -81,7 +81,7 @@ fun EzanOkuma(secim: EzanSecimi, vakit: Vakit, halkali: Boolean, modifier: Modif
     val cumle = dilimler[sira].cumle
     val anlam = when (cumle) {
         0 -> soz("rehber.sayfa.anlam.tekbir")
-        1, 2 -> soz("rehber.sayfa.anlam.sehadet")
+        1, 2 -> soz("rehber.sayfa.anlam.sehadet").let { s -> cumlelerine(s).takeIf { it.size == 2 }?.get(cumle - 1) ?: s }
         3 -> stringResource(R.string.haydi_namaza)
         // "Namaz uykudan hayırlıdır. Haydi kurtuluşa!"
         4 -> cumlelerine(soz(UYKUDAN)).last()
@@ -91,7 +91,7 @@ fun EzanOkuma(secim: EzanSecimi, vakit: Vakit, halkali: Boolean, modifier: Modif
     Box(Modifier.fillMaxSize()) {
         if (halkali && caliyor && !sessiz) SesHalkalari()
         Column(modifier.fillMaxSize().padding(start = 56.dp, top = 92.dp, end = 56.dp, bottom = 35.dp)) {
-            key(cumle) { OkumaYazisi(cumleler[cumle], anlam, Modifier.weight(1f).widthIn(max = 560.dp).belir(), boy = 66.sp, satir = 2) }
+            key(cumle) { OkumaYazisi(cumleler[cumle], anlam, Modifier.weight(1f).widthIn(max = 440.dp).belir(), boy = 66.sp, satir = 2) }
             Spacer(Modifier.height(14.dp))
             Row(Modifier.widthIn(max = 470.dp).fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(5.dp)) {
                 dilimler.forEachIndexed { i, d ->
@@ -129,7 +129,7 @@ fun EzanDuasi(dugmeler: List<Dugme>) {
     val dua = OkumaDeposu.al(LocalContext.current).ezanDuasi
     val odak = remember { FocusRequester() }
     IlkOdak(odak)
-    Column(Modifier.fillMaxSize().padding(start = 56.dp, top = 84.dp, end = 56.dp, bottom = 35.dp)) {
+    Column(Modifier.fillMaxSize().background(Color(0xA6060A1C)).padding(start = 56.dp, top = 84.dp, end = 56.dp, bottom = 35.dp)) {
         OkumaYazisi(dua, EZAN_DUASI_ANLAMI[stringResource(R.string.dil_kodu)], Modifier.weight(1f).widthIn(max = 620.dp).belir(), boy = 38.sp, satir = 4)
         SahneYazisi(if (stringResource(R.string.dil_kodu) == "tr") "Buhârî, Ezân 8" else "Bukhārī, Adhān 8", 17.sp, renk = SOLUK, buyuk = false)
         Spacer(Modifier.height(14.dp))

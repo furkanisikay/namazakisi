@@ -119,4 +119,13 @@ class YeniAnlarTest {
         }
         assertEquals(emptyList<String>(), eksik)
     }
+
+    @Test
+    fun `ezberde gosterilen meal paketten acilir`() {
+        val paket = File("../../assets/rehber/ayetler.bin").readText()
+        val tr = mealAc(paket, "tr")!!
+        assertTrue(tr.getString("baslik").isNotBlank())
+        assertTrue(tr.getJSONObject("ayetler").getString("1:2").isNotBlank())
+        assertNull(mealAc(paket, "yok"))
+    }
 }

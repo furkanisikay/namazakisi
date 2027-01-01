@@ -46,7 +46,7 @@ object Rehber {
             .put("ses", sozluk.al("cihaz.durum.turkceTts")).put("hata", sozluk.al("genel.tani.bildir.baslik"))
             .put("kapat", sozluk.al("ortak.kapatin")).put("yeniden", sozluk.al("ortak.tekrarDeneyin"))
             .put("kabul", sozluk.al("samimiyet.kabulDuasi")).put("aciklama", sozluk.dal("nafile.aciklamalar"))
-            .put("veri", JSONObject(listOf("oda", "erkek", "kadin", "ayetler").associateWith { "$it.bin" }))
+            .put("veri", JSONObject(listOf("oda", "erkek", "kadin", "ayetler", "kare-erkek", "kare-kadin").associateWith { "$it.bin" }))
             .put("yazi", JSONArray())
             .put("tema", JSONObject(mapOf("koyu" to true, "zemin" to "#0F2A30", "yazi" to "#FFFFFF", "soluk" to "#B8C7C9", "cizgi" to "#2A4449")))
             .put("saklanan", JSONObject(saklanan.toString()).put("cins", if (kadin) "kadin" else "erkek").put("ipucu", true).put("film", true))

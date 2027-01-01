@@ -64,7 +64,8 @@ class EzberSuresi(val no: Int, val ad: Okuma, val ayetler: List<Okuma>) {
  * `baslik` (yayımcı) ve `ayetler` ("112:1" → metin). Dilin meali yoksa null.
  */
 fun mealAc(paket: String, dil: String): JSONObject? {
-    val b64 = Regex("\"([A-Za-z0-9+/=]{100,})\"").find(paket)?.groupValues?.get(1) ?: return null
+    // Düzenli ifade kullanılmaz: Android'inki bu uzunlukta (yüz binlerce harf) sessizce eşleşmiyor.
+    val b64 = paket.substringBeforeLast('"').substringAfterLast('"')
     val json = GZIPInputStream(Base64.getDecoder().decode(b64).inputStream()).bufferedReader().use { it.readText() }
     return JSONObject(json).getJSONObject("meal").optJSONObject(dil)
 }

@@ -205,7 +205,7 @@ ekran EZBER
 kare 75-ezber-secimi 0 || true
 tus KEYCODE_DPAD_CENTER 6
 kare 75b-ezber-hafiz 0 || true
-for _ in 1 2 3 4 5; do tus KEYCODE_DPAD_RIGHT 0.5; done
+for _ in 1 2 3 4 5 6 7 8 9; do tus KEYCODE_DPAD_RIGHT 0.5; done
 kare 75c-ezber-gizli 3 || true
 ekran YAZ
 kare 76-bize-yazin 0 || true
@@ -368,11 +368,13 @@ sleep 1.5
 tus KEYCODE_DPAD_CENTER 2
 wait "$KAYIT" || true
 adb pull /sdcard/rehber.mp4 "$VIDEO/tv-rehber.mp4" >/dev/null 2>&1 || echo "UYARI: rehber videosu alinamadi"
+adb logcat -c || true
 EK_AYAR='<string name="ezan">YAKIN</string>'
 ac 2026-12-29T17:50:50
 adb shell rm -f /sdcard/ezan.mp4 || true
 adb shell screenrecord --time-limit 30 /sdcard/ezan.mp4 || true
 adb pull /sdcard/ezan.mp4 "$VIDEO/tv-ezan.mp4" >/dev/null 2>&1 || echo "UYARI: ezan videosu alinamadi"
+adb logcat -d -s AndroidRuntime:E ActivityManager:I ActivityTaskManager:I | tail -40 || true
 EK_AYAR=""
 adb shell settings put global animator_duration_scale 0 || true
 

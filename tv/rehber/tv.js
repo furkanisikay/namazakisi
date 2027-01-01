@@ -147,7 +147,7 @@
   let eski = '', vs = null;
   function kare() {
     requestAnimationFrame(kare); const k = H(), v = R().sahne()?.kam.view, g = mod === 'sec' || mod === 'rekat' ? [1.3, -505, 46] : [1, k.odak === 'butun' ? -205 : -225, 32];
-    if (RTL) g[1] = 960 * g[0] - 960 - g[1]; if (v) { const u = vs ? .12 : 1; vs ||= [...g]; g.forEach((x, i) => vs[i] += (x - vs[i]) * u); v.width = 960 * vs[0]; v.height = 540 * vs[0]; v.offsetX = vs[1]; v.offsetY = vs[2]; }
+    if (RTL) g[1] = 960 - 960 * g[0] - g[1]; if (v) { const u = vs ? .12 : 1; vs ||= [...g]; g.forEach((x, i) => vs[i] += (x - vs[i]) * u); v.width = 960 * vs[0]; v.height = 540 * vs[0]; v.offsetX = vs[1]; v.offsetY = vs[2]; }
     B.classList.toggle('sirada', !$('#sirada').hidden); if (mod !== 'kil') return; if (!oynuyor() && $('#sirada').hidden) { if (k.a[k.no].yap !== 'say' || seritSon) B.classList.add('serit'); } else if (performance.now() > seritSon) B.classList.remove('serit');
     const a = k.a[k.no], o = $('#oku .okunan'); // uzun ayet: Arapçası, okunuşu ve anlamı okundukça birlikte akar
     for (const x of $$('#oku .satir')) if (!x.dataset.olcu) { x.dataset.olcu = 1; x.classList.toggle('uzun', x.offsetHeight > 330); }
